@@ -32,11 +32,6 @@ static inline void *BteMessagePayload(s16 *message, u16 event) {
     return message + 4;
 }
 
-#pragma push
-#pragma always_inline on
-static inline void *SetState802F9FC4(u8 *p, u8 v) { p[0x6C] = v; return p; }
-#pragma pop
-
 typedef s32 SdpInitResult;
 
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
