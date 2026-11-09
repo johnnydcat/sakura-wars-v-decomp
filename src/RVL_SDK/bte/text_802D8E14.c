@@ -859,7 +859,7 @@ void fn_802D9560(void **arg0) { M2C_UNK fn_802D5CB0(s32); void *p=*arg0; if(p) {
 
 void fn_802D95A4(void *arg0) {
 M2C_UNK memset(void*,s32,s32); void *memcpy(void*,const void*,u32);
-s32 fn_802E2184(void*); typedef BteFlowSpec Arg802E616C; s32 fn_802E616C(Arg802E616C*); void fn_802DFB04(BtePacketTypes); s32 fn_802E2474(u16); void fn_802DF738(u16);
+s32 fn_802E2184(void*); s32 fn_802E616C(Arg802E616C*); void fn_802DFB04(BtePacketTypes); s32 fn_802E2474(u16); void fn_802DF738(u16);
 s32 fn_802E0180(s32); s32 fn_802E20B0(void (*)(u8*,u8*));
 void fn_802DAFE4(void*,s32,s32,s32,s8); void fn_802DAE8C(s32); void fn_802DB6E4(s32,u32,u32,u8*);
 void fn_802DBEAC(void); void fn_802F1CAC(void); s32 fn_802EA404(void);
