@@ -2820,6 +2820,7 @@ if (spec->argument_options != 7) *value = -*value;
 }
 #pragma push
 #pragma auto_inline off
+#pragma optimization_level 3
 s32 fn_8021B564(void *reader,void *context,const char *formatArg,va_list args,s32 secure) {
 void *__va_arg(va_list,s32);
 char *fn_8021AED0(char*,scan_format*);
