@@ -15832,7 +15832,7 @@ static inline void SITransferNext(s32 chan) {
  void fn_8034B0C0(void *);
  u64 __OSGetSystemTime(void);
  s32 i;
- SiPacket *packets=Packet_804F72E0;
+ SiPacket *packets=&Packet_804F72E0[0];
  SiPacket *packet;
  for(i=0;i<4;++i) {
   ++chan;
@@ -15898,8 +15898,8 @@ void SIInterruptHandler(s32 arg0, s32 arg1) {
  u32 fn_80359390(void);
  s32 SITransfer(s32,void *,s32,void *,s32,void *,s64);
  void GetTypeCallback(s32,s32);
- u8 *base=(u8 *)Packet_804F72E0;
  u32 reg;
+ u8 *base=(u8 *)Packet_804F72E0;
  reg=*(volatile u32 *)0xCD006434;
  if((reg&0xC0000000U)==0xC0000000U) {
   s32 chan;
