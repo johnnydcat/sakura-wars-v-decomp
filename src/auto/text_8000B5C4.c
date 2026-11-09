@@ -3164,7 +3164,7 @@ s32 fn_8000F2F4(s32 arg0) {
         }
     }
     if (entry->id == id) {
-        fn_8000F39C(entry->unkC);
+        fn_8000F39C((Arg8000F39C) entry->unkC);
         return 1;
     }
     fn_8000ED4C(lbl_803B3AE8);
@@ -29792,14 +29792,12 @@ extern "C" void fn_8004B8E0(void *arg0) {
     f32 scale;
     void *obj;
     u32 flags;
-    const void *d;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
         return;
     }
-    d = M2C_FIELD(arg0, void **, 0x2C);
-    raw = M2C_FIELD(d, u32 *, 0xC);
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
     scale = fn_80023768(ABDA_SWAP32(raw),
                         M2C_FIELD(arg0, f32 *, 0x34),
                         ReadParticleFloat398CC(arg0, 0x10),
