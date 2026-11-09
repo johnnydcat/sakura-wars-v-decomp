@@ -6730,7 +6730,6 @@ s32 fn_802E822C(s32 arg0,BteArg822C arg1) {
 #pragma push
 #pragma scheduling 7400
 #pragma push
-#pragma scheduling off
 #pragma global_optimizer off
 void fn_802E82E8(void *arg0,u32 arg1) {
     void *fn_802E0E18(void *);
@@ -8666,7 +8665,7 @@ s32 fn_802ECFCC(u8 *a, u8 b) {
 #pragma push
 #pragma scheduling 750
 void fn_802ED07C(void *arg0, void *arg1) {
-#pragma scheduling on
+#pragma scheduling 7400
  s32 strlen(const char *);
  void fn_802E96E8(void *);
  u8 *p=arg0; const u8 *name=arg1;
@@ -12826,7 +12825,8 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
 #pragma pop
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma scheduling 750
+#pragma optimization_level 3
 void fn_802F784C(BteArg784C arg0, s32 arg1, u32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041ED20[];
     void *fn_802F88B0();
@@ -12844,7 +12844,7 @@ void fn_802F784C(BteArg784C arg0, s32 arg1, u32 arg2, s32 arg3) {
         return;
     }
     if (arg2 != 0 && arg2 < M2C_FIELD(p, u16 *, 0x14)) M2C_FIELD(p, u16 *, 0x14) = arg2;
-    fn_802FD194((void *)arg0);
+    fn_802FD194(arg0);
     if ((cb = M2C_FIELD(p, void (**)(s32, u8), 0x8C)) != NULL && (M2C_FIELD(p, u32 *, 0x88) & 0x200))
         cb(0x200, p[0]);
     if ((cb = M2C_FIELD(p, void (**)(s32, u8), 0x90)) != NULL) cb(0, p[0]);
