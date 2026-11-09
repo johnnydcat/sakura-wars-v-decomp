@@ -47267,7 +47267,7 @@ void *fn_80290E2C(s32 arg0) {
     end = offset[1];
     first = lbl_80415778[0];
     size = end - first;
-    memcpy(dst, (const u8 *) arg0 + first, size);
+    memcpy(dst, (u8 *) arg0 + first, size);
     begin = offset[1];
     memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
     begin = offset[2];
