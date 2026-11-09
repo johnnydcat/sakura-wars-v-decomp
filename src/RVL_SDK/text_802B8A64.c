@@ -3510,31 +3510,6 @@ s32 fn_802BECB0(void) {
 #pragma fp_contract off
 #pragma function_align 4
 #pragma opt_propagation off
-static inline void Calib_802BEE30(u8 *info, u8 *base, u16 *table0, u16 *table1, u32 crc) {
- extern const f64 lbl_80575270;
- u16 x[3],y[3];
- s32 i,j;
- u16 *v;u8 *out;
- if(M2C_FIELD(info,u32*,4)==crc) {
- v=(u16*)(base+0x400);out=base+0x430;
- for(i=0;i<4;i++,v+=3,out+=0x38) {
- u16 first=v[0];
- for(j=0;j<3;j++){if(M2C_FIELD(info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
- {u16 *px=x,*py=y; f64 *m=(f64*)out,*b=(f64*)(out+0x18);
- for(j=0;j<2;j++,px++,py++,m++,b++) {
- f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
- if(lbl_80575270==dx||lbl_80575270==dy) {
- *m=lbl_80575270;*b=(f64)py[0];
- }else{
- *m=dy/dx;
- *b=(f64)py[0]-*m*(f64)px[0];
- }
- }
- }
- }
- { extern s32 lbl_80570310; lbl_80570310=1; }
- }
-}
 void fn_802BEE30(s32 arg0, s32 arg1) {
  extern u32 lbl_804A6778[];
  extern const u32 lbl_80575260,lbl_80575268;
