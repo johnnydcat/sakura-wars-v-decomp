@@ -11687,7 +11687,7 @@ void fn_802F442C(void *arg0) {
 void fn_802F475C(s32 lcb, void *data, u16 len) {
 void *fn_802F69F8(s32,s32);void fn_802F1CB0(void*,u32,void*);void *fn_802F6AB0(u32);void *fn_802F6748(void*);
 void fn_802F59A0(void*,s16,s32,u16);void fn_802F5708(void*,u16,s32,u16,u16);void fn_802F6050(void*,u8*,s32,s32);
-void fn_802F62D8(void*,s32,s32,u32);typedef u32 Arg6508L; typedef const u8 *Arg6508P; void fn_802F6508(void*,s32,Arg6508P,Arg6508L);void fn_802F66A4(void*,s32,u32);
+void fn_802F62D8(void*,s32,s32,u32);void fn_802F6508(void*,s32,Arg6508P,Arg6508L);void fn_802F66A4(void*,s32,u32);
 extern u8 lbl_8041E828[];extern u8 lbl_804DBFA0[];extern u8 lbl_804D89B0[];
 u8 id;u8 *limit;u8 *messages=lbl_8041E828;u8 *end=(u8*)data+len;u8 *next=data;u8 *cfgStart;
 u8 code;u16 reason;u16 lcid;u16 rcid;u8 *ccb;void *rcb;void (*cb)(s32);
