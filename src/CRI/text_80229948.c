@@ -11582,23 +11582,9 @@ extern "C" s32 fn_80240194(s32 arg0p) {
         total = b + a;
         *(s32 *)(found + 0x18) = total;
         *(s32 *)(found + 0x14) = total * 8 / 10;
-        a = 0;
-        *(s32 *)(found + 0x50) = a;
-        *(s32 *)(found + 0x70) = a;
-        *(s32 *)(found + 0x90) = a;
-        *(s32 *)(found + 0xB0) = a;
-        *(s32 *)(found + 0xD0) = a;
-        *(s32 *)(found + 0xF0) = a;
-        *(s32 *)(found + 0x110) = a;
-        *(s32 *)(found + 0x130) = a;
-        *(s32 *)(found + 0x150) = a;
-        *(s32 *)(found + 0x170) = a;
-        *(s32 *)(found + 0x190) = a;
-        *(s32 *)(found + 0x1B0) = a;
-        *(s32 *)(found + 0x1D0) = a;
-        *(s32 *)(found + 0x1F0) = a;
-        *(s32 *)(found + 0x210) = a;
-        *(s32 *)(found + 0x230) = a;
+        for (i = 0; i < 16; i++) {
+            *(s32 *)(found + 0x50 + i * 0x20) = 0;
+        }
         found[0] = 1;
     }
     fn_80240C14(sp8);
@@ -26957,31 +26943,43 @@ void fn_802609AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 
 #pragma use_lmw_stmw on
 u32 fn_802609C4(u8 *arg0, u8 *arg1) {
-    u32 hi = M2C_FIELD(arg0, u32 *, 0x980);
-    u32 lo = M2C_FIELD(arg0, u32 *, 0x984);
-    s32 bits = M2C_FIELD(arg0, s32 *, 0x988);
-    u32 v;
-    u8 b;
-    u32 n, s, code;
-    s32 i;
-    v = hi >> 16;
-    if (bits > 0x10) v |= lo >> (0x30 - bits);
-    b = M2C_FIELD(M2C_FIELD(arg1, u8 **, 0x2C), u8 *, v >> 9);
-    n = b >> 4;
-    s = b & 0xF;
-    i = 0;
-    if (n != 0) {
-        u32 mask = M2C_FIELD(M2C_FIELD(arg0, s16 **, 0x9B0), s16 *, s);
-        s += n;
-        code = (v & mask) >> (16 - s);
-        if (!(code & (1U << (n - 1)))) {
-            code += 1 - ((1U << (n - 1)) << 1);
+    u32 current = M2C_FIELD(arg0, u32 *, 0x980);
+    u32 next = M2C_FIELD(arg0, u32 *, 0x984);
+    s32 count = M2C_FIELD(arg0, s32 *, 0x988);
+    u32 *stream = M2C_FIELD(arg0, u32 **, 0x98C);
+    u32 bits = current >> 16;
+    if (count > 0x10) bits |= next >> (0x30 - count);
+    {
+        u8 size = M2C_FIELD(arg1, u8 **, 0x2C)[bits >> 9];
+        s32 value = size >> 4;
+        s32 len = size & 15;
+        u32 code;
+        if (value != 0) {
+            s16 mask = M2C_FIELD(arg0, s16 **, 0x9B0)[len];
+            len += value;
+            code = (bits & mask) >> (16 - len);
+            if (!(code & (1U << (value - 1)))) {
+                code += 1 - (1U << value);
+            }
+            value = code << 3;
         }
-        i = code << 3;
+        count += len;
+        if (count >= 32) {
+            count -= 32;
+            current = next << count;
+            next = *stream++;
+        } else {
+            current <<= len;
+        }
+        {
+            s32 *dc = M2C_FIELD(arg1, s32 **, 0x28);
+            value += *dc;
+            *dc = value;
+            M2C_FIELD(arg1, s16 **, 0x1C)[0] = (s16) (value << 3);
+        }
+        M2C_FIELD(arg1, s32 *, 0x10) = 0;
+        M2C_FIELD(arg1, s32 *, 0x14) = 0;
     }
-    M2C_FIELD(M2C_FIELD(arg1, s32 **, 0x28), s32 *, 0) += i;
-    M2C_FIELD(arg1, s32 *, 0x10) = 0;
-    M2C_FIELD(arg1, s32 *, 0x14) = 0;
     return M2C_FIELD(arg1, s32 *, 0x14);
 }
 #pragma use_lmw_stmw reset
@@ -27001,7 +26999,7 @@ extern "C" s32 fn_80264004(void *arg0,u8 *arg1){
  if(count)bits|=next>>(32-count);
  size=M2C_FIELD(arg1,u8**,0x2c)[bits>>22];
  value=size>>4;len=size&15;
- if(value){bits<<=len;s32 v=(s32)bits>>1;v^=0x80000000;len+=value;value=((u32)v>>31)+(v>>(31-value));}
+ if(value){s32 v=(s32)(bits<<len)>>1;v^=0x80000000;len+=value;value=((u32)v>>31)+(v>>(31-value));}
  count+=len;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}
  else current<<=len;
