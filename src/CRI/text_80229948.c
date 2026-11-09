@@ -8053,9 +8053,9 @@ void fn_802371E8(void) {
 #pragma use_lmw_stmw on
 s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8) {
     extern const s32 lbl_803CC5B8[];
-    s32 hi;
-    s16 x;
     s32 j;
+    s16 x;
+    s32 hi;
     s32 sample;
     u8 *p;
     s16 *out;
@@ -8076,9 +8076,10 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
         if (sample & 0x8000) {
             return i;
         }
-        j = statep[0];
-        x = ((sample ^ j) & 0x1FFF) + 1;
-        statep[0] = (arg_sp8 + j * arg7) & 0x7FFF;
+        hi = statep[0];
+        x = (sample ^ hi) & 0x1FFF;
+        x++;
+        statep[0] = (arg_sp8 + hi * arg7) & 0x7FFF;
         p += 2;
         for (j = 0; j < 16; j++) {
             sample = *(s8 *)p++;
@@ -26097,7 +26098,7 @@ fn_8025E67C((u8*)arg0+0xA90,q2,M2C_FIELD(arg0,s32*,0xCEC));
 
 #pragma opt_propagation off
 void fn_8025E2F8(void *arg0) {
- void fn_8025E518(void *,s32,s32 *,void *,void *);
+ void fn_8025E518();
  void fn_8025E67C(void *,void *,s32);
  s32 offsets[2];
  s32 a,b,c,e,d;
