@@ -441,6 +441,7 @@ extern __declspec(section ".data") s32 lbl_80489FDC;
 extern __declspec(section ".rodata") const f32 lbl_803D1E8C;
 static inline void CriSetInitError519EC(u8 *state, s32 error) { M2C_FIELD(state,s32 *,0x68)=error; }
 #pragma push
+#pragma dont_inline off
 #pragma always_inline on
 static inline void CriValidateRange_802704B0(s32 state) {
  s32 second[2], first[2];
@@ -32091,10 +32092,10 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
             fn_8028280C(temp);
         }
         obj = M2C_FIELD(arg0, s32 *, 0x2670);
-        b = M2C_FIELD(arg0, s32 *, 0xB0);
         a = M2C_FIELD(arg0, s32 *, 0xAC);
-        M2C_FIELD(arg0, s32 *, 0x940) = a;
+        b = M2C_FIELD(arg0, s32 *, 0xB0);
         M2C_FIELD(arg0, s32 *, 0x944) = b;
+        M2C_FIELD(arg0, s32 *, 0x940) = a;
         M2C_FIELD(arg0, s32 *, 0x948) = M2C_FIELD(arg0, s32 *, 0xB4);
         if (obj == 0) {
             state = 0;
@@ -44297,17 +44298,15 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
                 if (index != 1) {
                     arg4++;
                 }
-                seps = (s8 *)&lbl_803D2880[0x27];
-                len = 0;
                 a = (s8 *)arg4;
-                while (*a != 0) {
-                    s = seps;
-                    while (*s != 0) {
-                        if (*a == *s) goto next;
-                        s++;
+                seps = (s8 *)&lbl_803D2880[0x27];
+                for (len = 0; *a != 0; a++, len++) {
+                    for (s = seps; *s != 0; s++) {
+                        if (*a != *s) {
+                        } else {
+                            goto next;
+                        }
                     }
-                    a++;
-                    len++;
                 }
             }
         }
