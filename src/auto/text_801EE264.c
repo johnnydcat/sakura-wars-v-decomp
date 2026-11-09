@@ -12,6 +12,9 @@ static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
 
 typedef struct { s32 x, y, z, w; } MoveVector3848;
+void *fn_8000FBB0(s32);
+void fn_80362BB0(void *);
+static inline void *GetGfx801F260C(s32 n) { void *p = fn_8000FBB0(n); fn_80362BB0(p); return M2C_FIELD(p, void **, 0x120); }
 extern s32 lbl_80408988[];
 extern u8 lbl_803C6B18[];
 extern f32 lbl_805743D8, lbl_805743FC, lbl_80574418, lbl_8057441C, lbl_80574420, lbl_80574424, lbl_80574428, lbl_8057442C, lbl_80574430, lbl_80574434, lbl_80574438, lbl_8057443C, lbl_80574440, lbl_80574444, lbl_80574448, lbl_8057444C, lbl_80574450;
@@ -1630,9 +1633,7 @@ void fn_801F151C(void *arg0) {
     void fn_801F3280(u32, s32);
     extern char lbl_803C7628[];
     extern void *lbl_8043B948[4];
-    s32 k;
     u8 *cursor;
-    s32 r;
 
     switch (M2C_FIELD(arg0, s32 *, 0x1C0)) {
     default:
@@ -1641,6 +1642,7 @@ void fn_801F151C(void *arg0) {
     case 0: {
         u8 *q;
         s32 i;
+        s32 r;
         for (q = arg0, i = 0; i < M2C_FIELD(arg0, s32 *, 0x1B8); q += 4, i++) {
             r = fn_8001BB14(0xD0);
             if (r != 0) {
@@ -1656,6 +1658,8 @@ void fn_801F151C(void *arg0) {
         s32 data;
         u8 *q;
         s32 j;
+        s32 r;
+        s32 k;
         data = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x48);
         if (data == 0) goto error;
         if (M2C_FIELD(arg0, s32 *, 0x1CC) == 0) {
@@ -1685,7 +1689,7 @@ void fn_801F151C(void *arg0) {
             }
             M2C_FIELD(arg0, void **, 0x6C) = cursor;
             if (cursor == 0) goto error;
-            for (k = 0, cursor = arg0; k < M2C_FIELD(arg0, s32 *, 0x1B8); cursor += 4, k++) {
+            for (cursor = arg0, k = 0; k < M2C_FIELD(arg0, s32 *, 0x1B8); cursor += 4, k++) {
                 if (M2C_FIELD(cursor, s32 *, 0x3C) == 0) goto error;
                 fn_8001FB40(M2C_FIELD(cursor, s32 *, 0x3C), fn_800BE474(data, k + 1), 0);
             }
@@ -1697,7 +1701,7 @@ void fn_801F151C(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x1CC) = 1;
             return;
         }
-        for (k = 0, cursor = arg0; k < M2C_FIELD(arg0, s32 *, 0x1B8); cursor += 4, k++) {
+        for (cursor = arg0, k = 0; k < M2C_FIELD(arg0, s32 *, 0x1B8); cursor += 4, k++) {
             if (fn_80020690(M2C_FIELD(cursor, s32 *, 0x3C), fn_800BE474(data, k + 1), 1) == 0) return;
         }
         M2C_FIELD(arg0, s32 *, 0x1CC) = 0;
@@ -1738,17 +1742,18 @@ void fn_801F151C(void *arg0) {
         return;
     }
     case 6: {
-        void *pad;
+        s32 r;
+        s32 k;
         if (M2C_FIELD(arg0, s32 *, 0x1B4) >= 4) {
             fn_8000FB90(0);
         } else {
             fn_8000FB90(1);
         }
-        for (k = 0, cursor = arg0; k < M2C_FIELD(arg0, s32 *, 0x1B8); cursor += 4, k++) {
+        for (cursor = arg0, k = 0; k < M2C_FIELD(arg0, s32 *, 0x1B8); cursor += 4, k++) {
             fn_8001A7F8(M2C_FIELD(cursor, s32 *, 0x5C), lbl_805743D8);
         }
         fn_801F37E4(arg0);
-        pad = lbl_8043B948[0];
+        cursor = lbl_8043B948[0];
         fn_80095D1C(0x1003);
         if (fn_801E9438(M2C_FIELD(arg0, s32 *, 0x34), 3) || fn_801E79CC(M2C_FIELD(arg0, s32 *, 0x34)) ||
             fn_801E79A8(M2C_FIELD(arg0, s32 *, 0x34)) || fn_801E79E0(M2C_FIELD(arg0, s32 *, 0x34))) {
@@ -1760,7 +1765,7 @@ void fn_801F151C(void *arg0) {
             if (r >= 0) {
                 M2C_FIELD((u8 *)arg0 + r * 16, s32 *, 0x78) = data;
                 if (M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x1BC) * 16, s32 *, 0x78) < 5 &&
-                    (M2C_FIELD(pad, u32 *, 0x4C) & 0x440)) {
+                    (M2C_FIELD(cursor, u32 *, 0x4C) & 0x440)) {
                     M2C_FIELD(arg0, s32 *, 0x1BC) = -1;
                 }
             }
