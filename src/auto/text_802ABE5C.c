@@ -424,6 +424,12 @@ s32 fn_802AC360(void *arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_802B1890(void *, void **);
 extern "C" M2C_UNK OSSleepThread(void *);
+static inline void Sched_unlink(void *list, ListNode *node, VJob *job) {
+    void *sp8 = node;
+    fn_802B1890(list, &sp8);
+    job->unkC = 0;
+    job->slot2();
+}
 #pragma push
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -441,40 +447,36 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
         u8 unk34[8];
     } Self;
     Self *self = (Self *) arg0;
+    s32 level = OSDisableInterrupts();
     void *sp8;
-    s32 zero;
-    s32 level;
     VJob *job;
     s32 i;
     ListNode *it;
     ListNode *cur;
     JobList *list;
 
-    level = OSDisableInterrupts();
     if (arg1 == self->current) {
         arg1->slot3();
         while (arg1 == self->current) {
             OSSleepThread(self->unk34);
         }
     } else {
-        i = 0;
-        zero = 0;
-        do {
+        for (i = 0; i < 3; i++) {
             list = &self->lists[i];
-            for (it = list->head.next; it != &list->head;) {
+            it = list->head.next;
+            while (it != &list->head) {
                 cur = it;
                 it = it->next;
                 job = (VJob *) ((u8 *) cur - 4);
                 if (job == arg1) {
                     sp8 = cur;
                     fn_802B1890(list, &sp8);
-                    job->unkC = zero;
+                    job->unkC = 0;
                     job->slot2();
                     break;
                 }
             }
-            i++;
-        } while (i < 3);
+        }
     }
     OSRestoreInterrupts(level);
 }
@@ -1068,6 +1070,7 @@ void fn_802AD1B0(void *arg0) {
     fn_802AF370(fn_802AF000(), arg0);
     M2C_FIELD(arg0, u8 *, 0x9C) = 0;
     OSRestoreInterrupts(level);
+    return;
 }
 #pragma pop
 
@@ -2375,11 +2378,12 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
 #pragma dont_inline reset
 #pragma push
 #pragma scheduling off
-void fn_802AFCB0(void **arg0, s32 *arg1) {
-    s32 off = arg1[4];
-    *arg0 = 0;
-    if (off + (s32) arg1) {
-        *arg0 = (char *) (off + (s32) arg1) + 8;
+void fn_802AFCB0(void **arg0, void *arg1) {
+    s32 off = ((s32 *) arg1)[4];
+    s32 zero = 0;
+    *arg0 = (void *) zero;
+    if (off + (u32) arg1 != 0) {
+        *arg0 = (char *) (off + (u32) arg1) + 8;
     }
 }
 #pragma pop
