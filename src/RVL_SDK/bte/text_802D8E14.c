@@ -8714,7 +8714,7 @@ s32 fn_802ECFCC(u8 *a, u8 b) {
 
 #pragma push
 #pragma scheduling 7400
-void fn_802ED07C(void *arg0, void *arg1) {
+void fn_802ED07C(void *arg0, BteName07C arg1) {
  s32 strlen(const char *);
  void fn_802E96E8(void *);
  u8 *p=arg0; const u8 *name=arg1;
