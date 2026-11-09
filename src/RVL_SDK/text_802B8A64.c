@@ -593,8 +593,7 @@ static inline u8 *WudGetDev802C(u32 i) {
     s32 level;
     u8 *dev;
     level = OSDisableInterrupts();
-    if (i <= 9) dev = ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i];
-    else dev = ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
+    dev = (i <= 9) ? ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i] : ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
     OSRestoreInterrupts(level);
     return dev;
 }
@@ -3467,7 +3466,7 @@ s32 fn_802BECB0(void) {
     u8 *p = buf;
     s32 n;
     u32 crc;
-    u16 x0=v[0];
+    u16 x0=M2C_FIELD(lbl_804A6778,u16*,0x400);
     u16 x1=v[3];
     u16 x2=v[6];
     u16 x3=v[9];
@@ -3491,7 +3490,7 @@ s32 fn_802BECB0(void) {
     buf[18] = (x9 >> 8) & 0xFF; buf[19] = x9 & 0xFF;
     buf[20] = (x10 >> 8) & 0xFF; buf[21] = x10 & 0xFF;
     buf[22] = (x11 >> 8) & 0xFF; buf[23] = x11 & 0xFF;
-    buf[24] = e[0];
+    buf[24] = M2C_FIELD(lbl_804A6778,u8*,0x418);
     buf[25] = e[1];
     buf[26] = e[2];
     buf[27] = e[3];
@@ -7456,10 +7455,13 @@ s32 fn_802CD480(void) {
     if (base[0x6E7]) {
         for (i = 0; i < 16; i++) {
             u8 *dev = WudGetDev802C(i);
-            if (dev[0x59] != 8) continue;
-            *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
-            fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
-            return 14;
+            u8 *addr;
+            if (dev[0x59] == 8) {
+                addr = dev + 0x40;
+                *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
+                fn_802E475C(lbl_804AA480[0x70A], (s32)addr, data);
+                return 14;
+            }
         }
     }
     fn_8034B0C0(base + 0x710);
