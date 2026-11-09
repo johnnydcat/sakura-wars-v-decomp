@@ -1378,7 +1378,8 @@ found:
 
 void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
     s32 fn_80331AC0(void *, void *, u32);
-    void fn_80331B90(void *, s32, u16);
+    typedef void *Arg80331B90;
+void fn_80331B90(Arg80331B90, s32, u16);
     s32 glyph;
     void *node;
 
@@ -1472,8 +1473,8 @@ static inline void GetGlyphInl_unused(void *font, s32 out, u16 code) {
 
 void fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
     u8 *widths;
-    void *font = M2C_FIELD(arg0, void **, 0x14);
-    u8 *sheet = M2C_FIELD(font, u8 **, 8);
+    void *font;
+    u8 *sheet;
     u32 cellsPerSheet;
     u32 sheetNo;
     u32 px;
@@ -1483,6 +1484,8 @@ void fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
     u32 cols;
     u32 rem;
 
+    font = M2C_FIELD(arg0, void **, 0x14);
+    sheet = M2C_FIELD(font, u8 **, 8);
     cols = M2C_FIELD(sheet, u16 *, 0xC);
     cellsPerSheet = cols * M2C_FIELD(sheet, u16 *, 0xE);
     sheetNo = arg2 / cellsPerSheet;
