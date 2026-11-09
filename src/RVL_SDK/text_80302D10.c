@@ -9281,7 +9281,6 @@ void __GXPEInit(void) {
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma peephole off
 void fn_80313770(void) {
  void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
  u8 *gx=__GXData;
