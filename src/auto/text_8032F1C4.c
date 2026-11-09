@@ -2957,9 +2957,10 @@ extern "C" s32 fn_80334160(void *arg0, f32 *rect, u8 *str, s32 maxLen) {
     ctx.c = 0;
     ctx.printer = arg0;
     ctx.pos = (s32)str;
-    fn = ((FontObj80336 *)fn_8032FA00(arg0))->read;
+    font = (FontObj80336 *)fn_8032FA00(arg0);
     flag = 0;
     x = lbl_803D8520[0];
+    fn = font->read;
     it.pos = 0;
     it.read = fn;
     rect[0] = x;
