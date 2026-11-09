@@ -55,7 +55,7 @@ static inline s32 MslWIsUpper(u16 c) {
     return flag;
 }
 struct decimal;
-void fn_80216344(struct decimal *, struct decimal *, struct decimal *);
+void fn_80216344();
 u64 fn_80215FCC(f64);
 #pragma function_align 4
 static const f64 atanhi[4] = {4.63647609000806093515e-01, 7.85398163397448278999e-01, 9.82793723247329054082e-01, 1.57079632679489655800e+00};
@@ -569,7 +569,7 @@ void fn_80216268(u8 *d, u64 x) {
 #pragma push
 #pragma dont_inline off
 void fn_80216344(decimal *arg0,decimal *arg1,decimal *arg2) {
-decimal *out=arg0; decimal *a=arg1; decimal *b=arg2;
+decimal *out=arg0; const decimal *a=arg1; const decimal *b=arg2;
 u32 carry; u8 buffer[72]; s32 k=a->sig.length+b->sig.length-1;
 u8 *p=&buffer[k]; u8 *q; u8 *end=++p;
 s32 j,i,n; u8 *pa,*pb; s32 len;
@@ -577,7 +577,7 @@ carry=0; out->sign=0;
 while(k>0) {
 j=b->sig.length-1; i=k-j-1;
 if(i<0) {i=0;j=k-1;}
-pa=a->sig.text+i;pb=b->sig.text+j;
+pa=(u8*)(a->sig.text+i);pb=(u8*)(b->sig.text+j);
 n=j+1;
 if(n>a->sig.length-i)n=a->sig.length-i;
 while(n-->0) carry+=*pa++ * *pb--;
@@ -817,7 +817,7 @@ void fn_80216BB8(decimal *out, const decimal *a, const decimal *b) {
  while(p>start){if(*--p!=0)break;}
  out->sig.length=p-start+1;
 }
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 void fn_80217094(decimal *dst, f64 x) {
     decimal a;
     decimal b;
@@ -826,8 +826,8 @@ void fn_80217094(decimal *dst, f64 x) {
     s8 sign;
     decimal *d;
     s32 n;
-    d = dst;
     sign = fn_80218968(x) != 0;
+    d = dst;
     if (x == 0.0) {
         d->sign = sign; d->exp = 0; d->sig.length = 1; d->sig.text[0] = 0;
         return;
@@ -852,7 +852,7 @@ void fn_80217094(decimal *dst, f64 x) {
     fn_80216344(d, &a, &b);
     d->sign = sign;
 }
-#pragma opt_common_subs reset
+#pragma opt_lifetimes reset
 void fn_802171F8(const decform *f, f64 x, decimal *d) {
  s16 digits = f->digits;
  int i;
@@ -1556,8 +1556,7 @@ void fn_802188BC(void *dst, const void *src, u32 n) {
     u8 *d;
 
     d = (u8 *) dst + n;
-    src = (const void *) ((const u8 *) src + n);
-    s = (const u8 *) src;
+    s = (const u8 *) src + n;
     i = (u32) d & 3;
     if (i != 0) {
         n -= i;
@@ -2832,13 +2831,13 @@ u64 fn_8021DEBC(s32,s32,void*,void*,s32*,s32*,s32*);
 M2C_UNK fn_8021DAA8(s32,s32,void*,s32*,s32*,s32*,s32*);
 f64 fn_8021C728(s32,void*,void*,s32*,s32*);
 extern f32 lbl_8056F5A0[];
+scan_format spec;
 s64 signed64=0;
 u64 unsigned64;
 void *original;
 void *originalString;
 s32 scanned,negative,overflow;
 char c;
-scan_format spec;
 s32 (*read)(void*,s32,s32)=(s32(*)(void*,s32,s32))reader;
 char formatChar;
 s32 chars,assigned,converted;
