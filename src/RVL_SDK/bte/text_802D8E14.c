@@ -8484,7 +8484,7 @@ u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
 }
 #pragma scheduling reset
 
-#pragma scheduling 603
+#pragma scheduling 750
 s32 fn_802EC958(void *arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -13199,13 +13199,14 @@ extern u8 lbl_804DC788[];
 s32 value;
 u16 i=0; s32 n;
 u8 *base,*p;
+u8 *ret;
 for(n=0;n<5;n++,i++) {
 base=lbl_804DC788+i*0xA4;
 p=base+0x68;
 if(base[0x69] && M2C_FIELD(p,s32*,0x6C)==0) {
 value=p[0xD];
 if(value==arg0) return p;
-if((arg0&1) && (s32)(arg0-1)==value) { ++p[0xD]; return p; }
+if((arg0&1) && (s32)(arg0-1)==value) { ret=p; ++p[0xD]; return ret; }
 }
 }
 return 0;
