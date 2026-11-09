@@ -8,6 +8,7 @@ extern const f32 lbl_805731D0, lbl_805731D4, lbl_805731D8, lbl_805731DC;
 extern const f32 lbl_80573204;
 typedef union ScriptWord16D1F8 { u64 v; struct { s32 hi, lo; } i; } ScriptWord16D1F8;
 typedef struct ScriptPair16D1F8 { s32 hi, lo; } ScriptPair16D1F8;
+typedef M2C_UNK Ret801757AC;
 static inline void AssignScriptPairA260(void *dst, const ScriptWord16D1F8 *src) {
 M2C_FIELD(dst, s32 *, 0) = src->i.hi;
 M2C_FIELD(dst, s32 *, 4) = src->i.lo;
@@ -3610,9 +3611,8 @@ s32 fn_801688D0(void *arg0, u32 *arg1) {
         goto fail;
     }
     fn_8037EDD0(M2C_FIELD(lbl_8056FF90, s32 *, 8), (s32)arg1, size);
-    p = lbl_8056FF88;
     list = M2C_FIELD(lbl_8056FF90, s32 *, 8);
-    fn_80184E94(p != NULL ? M2C_FIELD(p, void **, 0x98) : NULL, fn_800BE474(list, 1));
+    fn_80184E94(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 1));
     fn_80184E94(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 2));
     fn_80184E94(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 3));
     p = fn_8000D760(0x7C);
@@ -6654,7 +6654,7 @@ extern "C" s32 fn_8016E764(void *arg0,void *arg1) {
 extern const u8 lbl_803C0D70[];
 s32 raw; u32 size; u8 *p,*end; u32 i; DelObj4 *obj;
 if(M2C_FIELD(arg1,u32*,0)==0x55414352) {
-size=M2C_FIELD(arg1,u32*,4); raw=M2C_FIELD(arg1,u32*,8);
+raw=M2C_FIELD(arg1,u32*,8); size=M2C_FIELD(arg1,u32*,4);
 raw=(((raw<<8)&0xFF0000)|(raw<<24)|((raw>>8)&0xFF00)|((u32)raw>>24));
 size=((size>>24)|((size>>8)&0xFF00)) | ((size<<24)|((size<<8)&0xFF0000));
 p=(u8*)arg1+raw;
