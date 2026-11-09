@@ -6946,7 +6946,7 @@ u8 fn_802E8B20(void *arg0) {
  s32 fn_802F6EAC(u8*);
  u8 fn_802E8F00(u8*);
  s32 fn_802EC068(u16);
- s32 fn_802EC0E4(u8,s8);
+ s32 fn_802EC0E4(BteHandleC0E4,s8);
  u8 *msg=lbl_8041C240;
  BteSecurityState *p=arg0;
  u8 *link;
@@ -8164,7 +8164,6 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
 }
 #pragma pop
 #pragma push
-#pragma optimization_level 2
 #pragma scheduling 604
 u8 fn_802EB944(s32 a, BteArg944 b) {
     void *fn_802D5BC0(s32);
