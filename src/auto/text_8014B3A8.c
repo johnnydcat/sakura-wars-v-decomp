@@ -1,5 +1,6 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
+typedef void Ret80153488;
 #pragma cplusplus on
 extern "C" s32 fn_80188764(void);
 static inline bool MenuTrigger8014(u64 mask) {
@@ -2390,6 +2391,7 @@ s32 fn_8014F5EC(void *arg0) {
     s32 var_r0;
     s32 kind;
     void *obj;
+    u32 id;
 
     ret = 0;
     confirm = 0;
@@ -2619,9 +2621,9 @@ s32 fn_8014F5EC(void *arg0) {
         fn_801528EC((s32)arg0);
         fn_80152B84((s32)arg0);
         fn_80152EF0((s32)arg0);
-        obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-        if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(obj, u32 *, 0x454)) {
-            fn_8019C7D0(lbl_8056FF88, M2C_FIELD(obj, u32 *, 0x454), 0);
+        id = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u32 *, 0x454);
+        if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != id) {
+            fn_8019C7D0(lbl_8056FF88, id, 0);
         }
     }
     if (motion >= 0) {
@@ -2804,15 +2806,16 @@ extern "C" s32 fn_80150234(void *arg0) {
     u32 cur;
     int dir;
     s32 locked;
-    u32 *list;
+    register u32 *list;
     s32 var_r0;
     long n;
     s32 mode;
     long next;
     s32 idx;
+    void *target;
     s32 count;
     Rec8014 *r2;
-    void *obj;
+    register void *obj;
     Rec8014 *rec;
 
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
@@ -2838,9 +2841,8 @@ extern "C" s32 fn_80150234(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F6C;
             fn_8016FB80(1);
             fn_8015351C(arg0, M2C_FIELD(lbl_8056FFBC, void **, 0x68));
-            obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(obj, u32 *, 0x454)) {
-                fn_8019C7D0(lbl_8056FF88, M2C_FIELD(obj, u32 *, 0x454), 0);
+            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u32 *, 0x454)) {
+                fn_8019C7D0(lbl_8056FF88, M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u32 *, 0x454), 0);
             }
             ((SoundIface *)((u8 *)arg0 + 0x34))->play(0x78);
         }
@@ -2853,7 +2855,6 @@ extern "C" s32 fn_80150234(void *arg0) {
         mode = 0;
     }
     if (mode) {
-        void *target;
         M2C_FIELD(lbl_8056FFBC, s32 *, 0x90) = 0;
         if (mode == 2) {
             M2C_FIELD(arg0, s32 *, 0x48) = 0;
