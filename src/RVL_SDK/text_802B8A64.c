@@ -12764,4 +12764,16 @@ s32 fn_802C7040(void *arg0,s32 arg1,s32 arg2,s32 arg3,void (*arg4)(s32,s32)) {
 }
 #pragma global_optimizer reset
 #pragma dont_inline off
+static inline void SendGammaTable(const u8 *table) {
+    void fn_802BCB80(s32);
+    M2C_UNK fn_802BCF60(u8, u8 *, s32);
+    u8 buf[0x1B];
+    s32 i;
 
+    buf[0] = 0x40;
+    for (i = 1; i < 0x1B; i++) {
+        buf[i] = table[i - 1];
+    }
+    fn_802BCF60(0xE0, buf, 0x1B);
+    fn_802BCB80(2);
+}
