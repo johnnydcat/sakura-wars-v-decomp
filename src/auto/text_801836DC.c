@@ -27751,7 +27751,7 @@ void fn_801BBE88(void *arg0) {
     void fn_8039E338(void *, void *, void *);
     void fn_8039E5C8(void *, void *, void *);
     void fn_8039EA04(void *, void *, s32);
-    M2C_UNK fn_801C8D28();
+    Ret801C8D28 fn_801C8D28();
     s32 rot[4];
     u8 mtx[0x30];
     s32 state;
