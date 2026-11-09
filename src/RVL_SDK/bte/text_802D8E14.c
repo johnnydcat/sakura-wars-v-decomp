@@ -8501,6 +8501,8 @@ s32 fn_802EC820(BteCommandHeader *p,u32 a) {
 #pragma global_optimizer on
 #pragma opt_lifetimes off
 #pragma scheduling 750
+#pragma opt_lifetimes off
+#pragma scheduling 7400
 u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
@@ -8515,6 +8517,8 @@ u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
  fn_802E96E8(p);
  return 1;
 }
+#pragma opt_lifetimes reset
+#pragma scheduling reset
 #pragma opt_lifetimes reset
 #pragma scheduling reset
 
@@ -10221,7 +10225,7 @@ return 1;
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 7450
+#pragma scheduling 602
 s32 fn_802F16D4(u16 arg0,void *arg1) {
 void fn_802F1CB0(void*,u32,void*);
 void *fn_802F69F8(s32,s32);
