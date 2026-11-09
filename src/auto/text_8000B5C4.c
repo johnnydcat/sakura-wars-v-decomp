@@ -17052,14 +17052,12 @@ extern "C" M2C_UNK fn_8002AEFC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern M2C_UNK lbl_803E55A0[16];
     f32 other;
     f32 one;
-    u32 flags;
 
     fn_80022978(arg0);
-    flags = M2C_FIELD(arg0, u32 *, 0x14);
     other = lbl_805710AC;
     one = lbl_805710A8;
     M2C_FIELD(arg0, void **, 0x4) = lbl_803E55A0;
-    M2C_FIELD(arg0, u32 *, 0x14) = flags | 0x40;
+    M2C_FIELD(arg0, u32 *, 0x14) |= 0x40;
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
     M2C_FIELD(arg0, f32 *, 0x34) = one;
     M2C_FIELD(arg0, f32 *, 0x38) = one;
