@@ -8,7 +8,7 @@ extern const f32 lbl_805731D0, lbl_805731D4, lbl_805731D8, lbl_805731DC;
 extern const f32 lbl_80573204;
 typedef union ScriptWord16D1F8 { u64 v; struct { s32 hi, lo; } i; } ScriptWord16D1F8;
 typedef struct ScriptPair16D1F8 { s32 hi, lo; } ScriptPair16D1F8;
-typedef M2C_UNK Ret801757AC;
+typedef void Ret801757AC;
 static inline void AssignScriptPairA260(void *dst, const ScriptWord16D1F8 *src) {
 M2C_FIELD(dst, s32 *, 0) = src->i.hi;
 M2C_FIELD(dst, s32 *, 4) = src->i.lo;
