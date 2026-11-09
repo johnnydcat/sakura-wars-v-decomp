@@ -8131,8 +8131,8 @@ s32 mix2,j;
 s8 *p=(s8*)arg0;
 s16 *outA=(s16*)arg2,*outB=(s16*)arg4;
 s16 *histA=(s16*)arg3,*histB=(s16*)arg5,*statep=(s16*)arg8;
-blocks=arg1/2;
 hist1=histA[0];hist2=histA[1];hist3=histB[0];hist4=histB[1];
+blocks=arg1/2;
 for(i=0;i<blocks;i++) {
 sample1=*(s16*)p;if(sample1&0x8000)return i*2;
 x1=((sample1^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
@@ -17614,6 +17614,7 @@ void fn_8024C624(s32 arg0, s32 arg1, void *info) {
     s32 var_r29;
     u32 var_r28;
     s32 var_r27;
+    s32 err;
     s32 var_r0_2;
     s32 var_r0_6;
     s32 sp38[2];
@@ -17630,16 +17631,16 @@ void fn_8024C624(s32 arg0, s32 arg1, void *info) {
     s32 spC;
     s32 sp8;
 
-    M2C_FIELD(info, s32 *, 0x1c) = -1;
+    err = -1;
+    M2C_FIELD(info, s32 *, 0x1c) = err;
     if (arg1 < 0x800 || arg0 == 0) return;
-    var_r27 = 2;
-    do {
+    for (var_r27 = 2; var_r27 <= 3; var_r27++) {
         temp_r3 = fn_80282778(arg0 + ((var_r27 - 1) << 11), arg1 - ((var_r27 - 1) << 11), sp40);
         if (temp_r3 == 0) {
             fn_8024E658((s32) (lbl_803CEA50 + 0x27b));
         } else if (fn_80282818(temp_r3, &sp30) != 1 || sp30 != 1) {
-            M2C_FIELD(info, s32 *, 0x1c) = -1;
-            M2C_FIELD(info, s32 *, 0x20) = -1;
+            M2C_FIELD(info, s32 *, 0x1c) = err;
+            M2C_FIELD(info, s32 *, 0x20) = err;
             fn_8028280C(temp_r3);
         } else {
             M2C_FIELD(info, s32 *, 0x1c) = (fn_80282BD4(temp_r3, &sp24) != 1) ? -1 : sp24;
@@ -17686,8 +17687,7 @@ void fn_8024C624(s32 arg0, s32 arg1, void *info) {
             fn_8028280C(temp_r3);
             return;
         }
-        var_r27 += 1;
-    } while (var_r27 <= 3);
+    }
 }
 #pragma pop
 
@@ -22807,33 +22807,32 @@ s32 fn_80257470(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     extern const s16 lbl_803D1428[];
+    s32 n;
     s32 e;
     s32 shift;
     s32 len;
-    s32 n;
-    u32 v;
     u32 buf;
     u32 w;
     u32 next;
+    u32 bit;
+    u32 v;
     s32 pos;
     u32 *p;
-    u32 bit;
 
     p = (u32 *)(arg0 & ~3);
     pos = (arg0 - (s32)p) * 8;
+    v = p[0];
+    v <<= pos;
     w = p[1];
-    next = p[0];
-    next <<= pos;
     if (pos != 0) {
         buf = w << pos;
-        next |= w >> (32 - pos);
+        v |= w >> (32 - pos);
     } else {
         buf = w;
     }
-    w = next;
     next = p[2];
     p += 3;
-    if (w != 0x101) {
+    if (v != 0x101) {
         return 0;
     }
     if (pos >= 27) {
@@ -22877,7 +22876,7 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     }
     switch (v) {
     case 22:
-    case 23: {
+    case 23:
         pos += 5;
         if (pos >= 32) {
             pos -= 32;
@@ -22886,9 +22885,8 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
         } else {
             buf <<= 5;
         }
-    break;
-    }
-    case 11: {
+        break;
+    case 11:
         pos += 6;
         if (pos >= 32) {
             pos -= 32;
@@ -22897,18 +22895,17 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
         } else {
             buf <<= 6;
         }
-    break;
-    }
+        break;
     default:
         return 0;
     }
     n = arg2 - 1;
     do {
-        v = buf >> 21;
+        e = buf >> 21;
         if (pos > 21) {
-            v |= next >> (53 - pos);
+            e |= next >> (53 - pos);
         }
-        if (v != 8) {
+        if ((u32)e != 8) {
             break;
         }
         pos += 11;
@@ -22931,19 +22928,19 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
         pos -= shift;
         if (pos != 0) {
             buf |= next >> (len - pos);
-            v = buf >> shift;
+            shift = buf >> shift;
             buf = next << pos;
         } else {
-            v = buf >> shift;
+            shift = buf >> shift;
             buf = next;
         }
         next = *p++;
     } else {
-        v = buf >> shift;
+        shift = buf >> shift;
         pos += len;
         buf <<= len;
     }
-    if (v != (u32)e >> 8) {
+    if ((u32)shift != (u32)e >> 8) {
         return 0;
     }
     v = buf >> 26;
@@ -22952,22 +22949,20 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     }
     switch (v) {
     case 22:
-    case 23: {
+    case 23:
         pos += 5;
         if (pos >= 32) {
             pos -= 32;
             p++;
         }
-    break;
-    }
-    case 11: {
+        break;
+    case 11:
         pos += 6;
         if (pos >= 32) {
             pos -= 32;
             p++;
         }
-    break;
-    }
+        break;
     default:
         return 0;
     }
@@ -30209,7 +30204,7 @@ void fn_8026E328(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80270D38(arg0, arg4, arg3);
 }
 
-#pragma use_lmw_stmw on
+#pragma optimization_level 3
 s32 fn_8026E334(void *arg0) {
     s32 fn_8027E748(s32, s32);
     s32 fn_80270350(s32, s32, s32);
@@ -30303,7 +30298,7 @@ s32 fn_8026E334(void *arg0) {
     }
     return result;
 }
-#pragma use_lmw_stmw reset
+#pragma optimization_level reset
 
 #pragma use_lmw_stmw on
 void fn_8026E5B8(void *arg0, void *arg1, s32 arg2, s32 *arg3) {
@@ -31385,9 +31380,10 @@ s32 fn_802704B0(void *arg0,s32 arg1,s32 arg2,s32 arg3){
  u32 pos;
  void ***other, ***obj;
  u8 *state;
- state=(u8*)arg0+arg1*0x74+0x13C8;result=0;obj=M2C_FIELD(state,void ****,4);
+ u8 *base;
+ base=(u8*)arg0+arg1*0x74;state=base+0x13C8;result=0;obj=M2C_FIELD(state,void ****,4);
  if(arg2==0)return 0;
- if(M2C_FIELD((u8*)arg0+arg1*0x74,s32*,0x13BC)==0 || obj==0)return 0;
+ if(M2C_FIELD(base,s32*,0x13BC)==0 || obj==0)return 0;
  opposite=arg3==0;
  ((void (*)(void*,s32,s32,s32*))(*obj)[6])(obj,arg3,arg2,range);
  ((void (*)(void*,s32,s32*))(*obj)[8])(obj,opposite,range);
