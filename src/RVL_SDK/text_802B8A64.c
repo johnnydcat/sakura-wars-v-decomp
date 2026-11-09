@@ -587,7 +587,7 @@ extern u8 lbl_804AC628[];
 #include "stdarg.h"
 extern u8 lbl_804AA480[1872];
 extern s32 lbl_805703B0;
-static inline u8 *WudGetDev802C(u8 i) {
+static inline u8 *WudGetDev802C(u32 i) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
@@ -11706,7 +11706,7 @@ s32 fn_802D6A90(void) {
 }
 
 #pragma global_optimizer off
-#pragma scheduling 604
+#pragma scheduling 7400
 void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
