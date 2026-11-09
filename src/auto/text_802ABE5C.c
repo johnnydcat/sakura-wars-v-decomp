@@ -2014,16 +2014,6 @@ void fn_802AF100(u8 *arg0, u8 *arg1, u32 arg2) {
 
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
-static inline ListNode *fn_802AF1B0_findPos(u8 *list, u8 *obj) {
-    ListNode *it = (ListNode *)(list + 8);
-    while (it != M2C_FIELD(list, ListNode **, 8)) {
-        ListNode *q = it->prev;
-        if (M2C_FIELD(q, s32 *, -0x54) <= M2C_FIELD(obj, s32 *, 0xA8)) break;
-        it = q;
-    }
-    return it;
-}
-
 void *fn_802AF1B0(u8 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 s32 fn_802ACF70(void *, s32,s32,s32,s32,s32);
 s32 fn_8029B430(void);
