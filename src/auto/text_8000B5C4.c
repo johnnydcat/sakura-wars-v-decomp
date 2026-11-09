@@ -30998,7 +30998,7 @@ void *fn_8004E9D0(void *arg0, s32 arg1) {
 #pragma dont_inline off
 
 void fn_8004EA28(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    void fn_8004E940(void *, void *, M2C_UNK, M2C_UNK);
+    void *fn_8004E940();
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x38);
