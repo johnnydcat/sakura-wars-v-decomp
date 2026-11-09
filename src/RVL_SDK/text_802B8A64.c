@@ -8864,7 +8864,7 @@ void fn_802D0650(s32 arg0) {
  s32 n;
  u8 count;
  s32 bytes;
- BteRec13_802D0650 *recs;
+ BteCfg_802D0650 *cfg;
  if((((u8)lbl_805703C6==(u8)lbl_805703C5)&&(arg0!=0))||(arg0==0)) {
   fn_802D33E0((s32)(base+0x8B0));
   fn_802E1240(fn_802D0620);
@@ -8875,8 +8875,8 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- recs=(BteRec13_802D0650 *)(base+0x1A4);
- memcpy(msg+1,recs[(u8)lbl_805703C5].b+1,bytes);
+ cfg=(BteCfg_802D0650 *)base;
+ memcpy(msg+1,cfg->rec[(u8)lbl_805703C5].b+1,bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
@@ -10277,7 +10277,8 @@ s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
 }
 
 static inline s32 ArchiveLower(s32 ch, u8 *loc) {
-    BOOL big = TRUE;
+    BOOL big;
+    big = TRUE;
     if ((u32)ch <= 0xFF) big = FALSE;
     if (big) return ch;
     return M2C_FIELD(loc, u8 **, 0x10)[ch];
