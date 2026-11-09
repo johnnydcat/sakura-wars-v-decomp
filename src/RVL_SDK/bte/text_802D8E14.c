@@ -7058,8 +7058,6 @@ s32 fn_802E90FC() {
     return 0;
 }
 
-#pragma push
-#pragma dont_inline off
 static inline void BtuHcifDisconnectEvt(u8 *p) {
     s32 fn_802F35CC(u16, u8);
     u16 handle;
@@ -13554,8 +13552,7 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 }
 #pragma global_optimizer reset
 
-#pragma push
-#pragma opt_lifetimes off
+#pragma scheduling 750
 void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     M2C_UNK memset(void*,s32,s32);
@@ -13617,7 +13614,7 @@ void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
         break;
     }
 }
-#pragma pop
+#pragma scheduling reset
 
 #pragma switch_tables on
 #pragma global_optimizer off
