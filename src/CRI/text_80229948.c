@@ -11212,40 +11212,38 @@ void fn_803087A0(void);
 s32 fn_80308C10(void *);
 void *arg0=object;
 u32 start;
-u8 *p=lbl_804552B8;
+CriFsaGlob8023F7E4 *g=(CriFsaGlob8023F7E4*)lbl_804552B8;
 u8 *msg;
+CriFsaSub8023F7E4 *sub;
 u32 now, elapsed, wrap;
 s32 result;
-void (*cb)(s32,u8*,void*);
 if (!arg0) {
 msg=lbl_803CD380+0x118;
-cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
-if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
+if(g->cb) g->cb(g->context,msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-M2C_FIELD(p+12,s32*,8)=1;
+sub=&g->sub;
+sub->state=1;
 result=fn_80308C10((u8*)arg0+0x28);
-M2C_FIELD(p+12,s32*,8)=0;
+sub->state=0;
 if(result<0) {
 msg=lbl_803CD380+0x16f;
-cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
-if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
+if(g->cb) g->cb(g->context,msg,arg0);
 } else {
 start=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 wrap=-1-start;
 while((M2C_FIELD(arg0,s32*,12)==0 || M2C_FIELD(arg0,s32*,12)==10)==0) {
 result=fn_803086D0((u8*)arg0+0x28);
-M2C_FIELD(arg0,s32*,12)=result; M2C_FIELD(p,s32*,12)=result;
+M2C_FIELD(arg0,s32*,12)=result; M2C_FIELD(g,s32*,12)=result;
 now=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 elapsed=now>=start ? now-start : wrap+now;
 if((elapsed << __cntlzw(elapsed ^ 2000)) >> 31) {
 msg=lbl_803CD380+0x18a;
-cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
-if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
+if(g->cb) g->cb(g->context,msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; M2C_FIELD(p+12,u8*,4)=0;
+M2C_FIELD(arg0,u8*,2)=0; sub->busy=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
@@ -22150,8 +22148,8 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
-    for (i = 0; i < 17; i++) {
-        b[i] = 0;
+    for (i = 17; i < 34; i++) {
+        a[i] = 0;
     }
     for (i = 17; i < 34; i++) {
         b[i] = 0;
@@ -43620,6 +43618,7 @@ void fn_80288B94(void *arg0, s32 arg1, u8 *arg2) {
 }
 
 #pragma global_optimizer off
+#pragma opt_lifetimes off
 void fn_80288C80(void *arg0,u8 *arg1,u8 *arg2) {
 extern s32 lbl_8048A698[];
 extern const f32 lbl_803D2500[];
