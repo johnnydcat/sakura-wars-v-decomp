@@ -40213,30 +40213,31 @@ s32 fn_80062D24(void *arg0,void *arg1,void *arg2,void *arg3) {
 s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     f32 fn_80377D60(void *, void *, void *, s32);
     f32 fn_803A1194(void *);
-    void fn_803A1100(s32, s32);
     extern const f32 lbl_805716F4;
+    register void *self = arg0;
+    register void *dst = arg3;
     Vec4_80048EF0 sp38;
     Vec4_80048EF0 sp28;
     Vec4_80048EF0 sp18;
     Vec4_80048EF0 sp8;
 
-    if (fn_80377D60(&sp38, &sp28, arg0, arg1) > lbl_805716F4) {
+    if (fn_80377D60(&sp38, &sp28, self, arg1) > lbl_805716F4) {
         return 0;
     }
-    if (arg3 != NULL) {
-        fn_803A1240(&sp8, &sp38, arg0);
+    if (dst != NULL) {
+        fn_803A1240(&sp8, &sp38, self);
         sp18 = sp8;
-        M2C_FIELD(arg3, f32 *, 0x60) = sp18.x;
-        M2C_FIELD(arg3, f32 *, 0x64) = sp18.y;
-        M2C_FIELD(arg3, f32 *, 0x68) = sp18.z;
-        M2C_FIELD(arg3, f32 *, 0x6C) = sp18.w;
-        M2C_FIELD(arg3, f32 *, 0) = sp38.x;
-        M2C_FIELD(arg3, f32 *, 4) = sp38.y;
-        M2C_FIELD(arg3, f32 *, 8) = sp38.z;
-        M2C_FIELD(arg3, f32 *, 0xC) = sp38.w;
-        M2C_FIELD(arg3, f32 *, 0x70) = fn_803A1194((void *)((s32)arg3 + 0x60));
-        fn_803A1100((s32)arg3 + 0x60, (s32)arg3 + 0x60);
-        M2C_FIELD(arg3, s32 *, 0x78) = arg1;
+        M2C_FIELD(dst, f32 *, 0x60) = sp18.x;
+        M2C_FIELD(dst, f32 *, 0x64) = sp18.y;
+        M2C_FIELD(dst, f32 *, 0x68) = sp18.z;
+        M2C_FIELD(dst, f32 *, 0x6C) = sp18.w;
+        M2C_FIELD(dst, f32 *, 0) = sp38.x;
+        M2C_FIELD(dst, f32 *, 4) = sp38.y;
+        M2C_FIELD(dst, f32 *, 8) = sp38.z;
+        M2C_FIELD(dst, f32 *, 0xC) = sp38.w;
+        M2C_FIELD(dst, f32 *, 0x70) = fn_803A1194((u8 *) dst + 0x60);
+        Vec4Normalize_inl((void *)((s32) dst + 0x60));
+        M2C_FIELD(dst, s32 *, 0x78) = arg1;
     }
     return 1;
 }
