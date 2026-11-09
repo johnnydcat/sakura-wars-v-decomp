@@ -154,7 +154,7 @@ static M2C_UNK Control_804EF140[100];
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
 typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
-extern PlayRecordWork lbl_804EEE20;
+static PlayRecordWork lbl_804EEE20;
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
@@ -13864,10 +13864,11 @@ void __OSStopPlayRecord(void) {
     u64 OSGetTime(void);
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
-    PlayRecordWork *work=&lbl_804EEE20;
+    PlayRecordWork2 *work=(PlayRecordWork2*)&lbl_804EEE20;
     s32 enabled;
     s64 start;
-    u32 sum, *p, *rec;
+    u32 sum, *p;
+    PlayRecordData *rec;
     s32 i;
     enabled=OSDisableInterrupts();
     PlayRecordTerminate_805707C0=1;
@@ -13882,13 +13883,13 @@ void __OSStopPlayRecord(void) {
     if(PlayRecordState_8056F960==4) {
         fn_8034B0C0(work->alarm);
         OSRestoreInterrupts(enabled);
-        rec=work->record+0;
-        M2C_FIELD(rec,s64*,0x60)=OSGetTime();
-        p=rec+1;
+        rec=&work->record;
+        rec->time=OSGetTime();
+        p=&rec->data[0];
         sum=0;
         for(i=31;i;i--) sum+=*p++;
-        work->record[0]=sum;
-        fn_803472B0((s32*)work->file,(s32)(work->record+0),0x80);
+        work->record.checksum=sum;
+        fn_803472B0((s32*)work->file,(s32)&work->record,0x80);
         fn_80347F90(work->file);
         goto done;
     }
@@ -14966,13 +14967,14 @@ void fn_80357DC0(u32 arg0) {
  extern u8 ConfBuf_804EF2E0[];
  u8 *base=ConfBuf_804EF2E0;
  u16 offset;
- s32 size;
+ u32 size;
  u16 *ids;
  u16 *item;
  u16 end;
  u16 *first;
  u16 *last;
  u16 *p;
+ u16 v;
  u32 i;
  if(arg0<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0) {
  ids=(u16*)(base+ItemIDOffsetTblOffset_80570818);
@@ -14981,19 +14983,19 @@ void fn_80357DC0(u32 arg0) {
  item=(u16*)(base+offset);
  first=(u16*)(base+6);
  last=first+ItemNumTotal_80570810;
- end=*last;
  p=item;
- p+=1;
  size=item[1]-item[0]+2;
- memmove(item,p,item[0]-(offset+2));
+ end=*last;
+ memmove(item,p+1,item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
- if(p<item) *p=*p-2; else *p=*p-size;
+ if(p<item) *p-=2; else *p-=size;
  }
  memmove(base+item[0],item[0]+(base+size),end-(item[0]+size));
  memset(base+(end-size),0,size);
  for(i=0;i<lbl_80570814;i++) {
- if(ids[-i]>=offset) {
- if(ids[-i]>offset) ids[-i]-=2; else ids[-i]=0;
+ v=ids[-i];
+ if(v>=offset) {
+ if(v>offset) ids[-i]=v-2; else ids[-i]=0;
  }
  }
  ItemRestSize_8057080C+=size;
