@@ -32553,8 +32553,6 @@ s32 fn_80272890(void *arg0) {
     }
     return -1;
 }
-#pragma peephole reset
-#pragma opt_common_subs reset
 void *fn_802728C4(void) {
     extern u8 lbl_80477270[];
     return lbl_80477270 + 0x21C;
