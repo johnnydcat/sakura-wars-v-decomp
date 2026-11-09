@@ -1,6 +1,6 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
-typedef void Ret80153488;
+typedef s32 Ret80153488;
 #pragma cplusplus on
 extern "C" s32 fn_80188764(void);
 static inline bool MenuTrigger8014(u64 mask) {
@@ -4193,23 +4193,18 @@ case 4: ((SoundIface*)((u8*)arg0+0x34))->play(109); break;
 }
 }
 #pragma optimization_level 3
-extern "C" void fn_80153488(void *arg0, s32 arg1) {
+extern "C" Ret80153488 fn_80153488(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
-        return;
+        return (Ret80153488)((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
     case 1:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
-        return;
+        return (Ret80153488)((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
     case 2:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
-        return;
+        return (Ret80153488)((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
     case 3:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
-        return;
+        return (Ret80153488)((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
     case 4:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
-        return;
+        return (Ret80153488)((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
     }
 }
 #pragma optimization_level reset
