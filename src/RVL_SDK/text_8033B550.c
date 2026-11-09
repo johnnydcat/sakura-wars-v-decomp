@@ -15847,6 +15847,25 @@ static inline void SITransferNext(s32 chan) {
   }
  }
 }
+static inline void SITransferNext2(s32 chan, SiPacket *packets) {
+ s32 fn_80359B40(s32,void *,s32,void *,s32,void *);
+ void fn_8034B0C0(void *);
+ u64 __OSGetSystemTime(void);
+ s32 i;
+ SiPacket *packet;
+ for(i=0;i<4;++i) {
+  ++chan;
+  chan%=4;
+  packet=&packets[chan];
+  if(packet->chan!=-1 && *(s64 *)packet->pad18<=(s64)((u64 (*)(void))__OSGetSystemTime)()) {
+   if(fn_80359B40(packet->chan,packet->output,packet->outputBytes,packet->input,packet->inputBytes,packet->callback)) {
+    fn_8034B0C0(&((struct { u8 pad[0x30]; } *)((u8 *)packets+0xC0))[chan]);
+    packet->chan=-1;
+   }
+   break;
+  }
+ }
+}
 static inline s32 SIIsChanBusy(s32 chan) {
  return Packet_804F72E0[chan].chan!=-1 || Si_80435820[0]==chan;
 }
@@ -15879,8 +15898,8 @@ void SIInterruptHandler(s32 arg0, s32 arg1) {
  u32 fn_80359390(void);
  s32 SITransfer(s32,void *,s32,void *,s32,void *,s64);
  void GetTypeCallback(s32,s32);
- u32 reg;
  u8 *base=(u8 *)Packet_804F72E0;
+ u32 reg;
  reg=*(volatile u32 *)0xCD006434;
  if((reg&0xC0000000U)==0xC0000000U) {
   s32 chan;
