@@ -8560,15 +8560,27 @@ void fn_802CF8C0(s32 arg0, s32 arg1) {
 
 #pragma push
 #pragma global_optimizer on
+static inline void ResetDevices802CF8E0(void) {
+M2C_UNK memset(void*,s32,s32);
+s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
+u8 *state;
+s32 level;
+level=OSDisableInterrupts();
+state=lbl_804AA480;
+memset(state+0xE4,0,0x3C0);memset(state+0x4A4,0,0x240);
+state[0x12]=0;state[0x13]=0;state[0x6E4]=0;state[0x6E5]=0;state[0x6E6]=0;
+OSRestoreInterrupts(level);
+}
 void fn_802CF8E0(void) {
 void fn_802D33E0(s32,...);
 extern char lbl_804198B0[];
 M2C_UNK memset(void*,s32,s32);
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
+s32 level;
 u8 *state=lbl_804AA480;
 s32 n;
 u8 *dev;
-s32 i,level,j;
+s32 i,j;
 fn_802D33E0((s32)lbl_804198B0);
 for(n=0;n<16;n++) {
 lbl_804AB240[(u8)n]=0;
