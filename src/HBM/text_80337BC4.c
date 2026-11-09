@@ -1391,16 +1391,14 @@ void fn_8033A300(SeqTrack *arg0) {
 #pragma dont_inline on
 #pragma opt_propagation off
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
 f32 fn_8033A3A0(void *arg0) {
 extern const f32 lbl_803D8558[];
 extern f32 lbl_804266B8[252];
-register s32 value;
-f32 *base;
+f32 *base=lbl_804266B8;
+s32 value;
 s32 whole;
 s32 fraction;
 value=M2C_FIELD(arg0,s32 *,0x28)/65536;
-base=lbl_804266B8;
 if(value>0) {
 f32 *fine=base;
 f32 *octave=base+100;
