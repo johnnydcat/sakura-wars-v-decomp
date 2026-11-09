@@ -9656,11 +9656,10 @@ void OSCreateAlarm(void*);s64 OSGetTime(void);void fn_8034B030(void*,s64,s64,voi
 void OSPanic(const char*,s32,const char*,...);
 extern u8 lbl_80419158[];extern char lbl_8056F680[6];
 void (*cb2)(s32,s32);
-u8 *p;
+s32 state; u8 *p;
 u8 *str=lbl_80419158;
 s32 level,result;void (*cb)(s32);
 s32 inner;
-s32 state;
 u8 *base=lbl_804AA480;
 switch(arg1[0]){
 case 8:{
@@ -9676,7 +9675,7 @@ result=-(u32)(WudBusy802CFE00()!=0);OSRestoreInterrupts(level);
 if(cb)cb(result);else {
 p=lbl_804AA480;
 fn_802D33E0((s32)(str+0x800));
-level=OSDisableInterrupts();state=(s8)p[0x708];OSRestoreInterrupts(level);
+level=OSDisableInterrupts();state=(s8)(*(s8*)(p+0x708));OSRestoreInterrupts(level);
 if((u32)state==3 && !WudBusy802CFE00()){
 inner=OSDisableInterrupts();p[13]=1;OSCreateAlarm(p+0x710);
 fn_8034B030(p+0x710,OSGetTime(),(u64)((*(u32*)0x800000F8/4)/1000*20),(void(*)(void))fn_802CE760);OSRestoreInterrupts(inner);
