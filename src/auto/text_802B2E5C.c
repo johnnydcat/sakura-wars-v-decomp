@@ -481,7 +481,7 @@ return rect[2] - rect[0];
 
 #pragma push
 #pragma opt_propagation off
-f32 fn_802B3AD0(Obj802B42E0 *arg0, char *fmt, ...) {
+f32 fn_802B3AD0(const Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
 void fn_802B5230();
@@ -498,9 +498,9 @@ f32 v50t;
 f32 v4Ct;
 void * v48t;
 f32 v44t;
-u8 v43t;
-u8 v42t;
-u16 v40t;
+s32 v43t;
+s32 v42t;
+s32 v40t;
 s32 v15;
 s32 v14;
 s32 v13;
@@ -530,7 +530,6 @@ if (lbl_80570218 != NULL) buf = (char *)lbl_80570218;
 else buf = (char *)__alloca(lbl_8056F5D8);
 n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
 if (n > lbl_8056F5D8 - 1) n = lbl_8056F5D8 - 1;
-{
 v0 = arg0->head.v[0];
 v1 = arg0->head.v[1];
 v2 = arg0->head.v[2];
@@ -588,7 +587,6 @@ obj.tail.unk60 = v60t;
 ((M2C_UNK (*)(void *, void *, char *, s32))fn_802B5230)(&obj, rect, buf, n);
 fn_802B31E0(&obj, 0);
 return rect[3] - rect[1];
-}
 }
 #pragma pop
 
