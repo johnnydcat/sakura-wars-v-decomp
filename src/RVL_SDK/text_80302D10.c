@@ -4134,13 +4134,13 @@ void fn_80309730(u32 arg0) {
     s32 fn_80347320(void *, void *, s32, void *, void *);
     void fn_803095D0();
     extern void (*lbl_80570540[2])(s32, s32);
-    extern u8 lbl_804E5EE0[];
     void (*cb)(s32, s32);
-    NandState *work = (NandState *) lbl_804E5EE0;
+    u8 *buf;
 
     if (arg0 == 0x80) {
-        work->bufs[1].index = (work->bufs[1].index + 1) % 7;
-        if (fn_80347320(&work->file[0], &work->bufs[1], 0x80, fn_803095D0, work->block) != 0) {
+        buf = lbl_804E60C0;
+        M2C_FIELD(buf, u32 *, 0x18) = (M2C_FIELD(buf, u32 *, 0x18) + 1) % 7;
+        if (fn_80347320(lbl_804E5EE0, buf, 0x80, fn_803095D0, lbl_804E5F6C) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
@@ -4473,11 +4473,10 @@ s32 DVDSetAutoFatalMessaging(s32 arg0) {
     void __DVDShowFatalMessage();
     extern s32 FatalFunc_80570548;
     M2C_UNK level = OSDisableInterrupts();
-    s32 old = FatalFunc_80570548 ? 1 : 0;
-    s32 func;
+    s32 old = FatalFunc_80570548 != 0;
+    s32 func = 0;
 
-    func = 0;
-    if (arg0) {
+    if (arg0 != 0) {
         func = (s32) __DVDShowFatalMessage;
     }
     FatalFunc_80570548 = func;
@@ -8566,13 +8565,13 @@ void fn_803125F0(void) {
     u32 tex;
     void *gx;
 
-    *(volatile u8 *) 0xCC008000 = 8;
+    ((volatile GXWritePipe *)0xCC008000)->byte = 8;
     gx = __GXData;
-    *(volatile u8 *) 0xCC008000 = 0x50;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x14);
-    *(volatile u8 *) 0xCC008000 = 8;
-    *(volatile u8 *) 0xCC008000 = 0x60;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x18);
+    ((volatile GXWritePipe *)0xCC008000)->byte = 0x50;
+    ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x14);
+    ((volatile GXWritePipe *)0xCC008000)->byte = 8;
+    ((volatile GXWritePipe *)0xCC008000)->byte = 0x60;
+    ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x18);
     if (M2C_FIELD(gx, u8 *, 0x525) != 0) {
         nrm = 2;
     } else {
@@ -8581,9 +8580,9 @@ void fn_803125F0(void) {
     cols = (u32) (33 - __cntlzw((M2C_FIELD(gx, u32 *, 0x14) >> 13) & 0xF)) >> 1;
     tex = (u32) (33 - __cntlzw(M2C_FIELD(gx, u32 *, 0x18) & 0xFFFF)) >> 1;
     tex = (tex << 4) | cols;
-    *(volatile u8 *) 0xCC008000 = 0x10;
-    *(volatile u32 *) (0xCC008000L) = 0x1008;
-    *(volatile u32 *) (0xCC008000L) = tex | (nrm << 2);
+    ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+    ((volatile GXWritePipe *)0xCC008000)->word = 0x1008;
+    ((volatile GXWritePipe *)0xCC008000)->word = tex | (nrm << 2);
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
 #pragma scheduling reset
@@ -9591,13 +9590,12 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
     u32 reg0;
     u32 reg1;
     u32 reg2;
-    u32 cmd = 0x61;
 
     reg0 = 0;
     reg0 = __rlwimi(reg0, arg0[0], 0, 24, 31);
     reg0 = __rlwimi(reg0, arg0[3], 8, 16, 23);
     reg0 = __rlwimi(reg0, 0x4F, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = cmd;
+    *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg0;
     reg1 = 0;
     reg1 = __rlwimi(reg1, arg0[2], 0, 24, 31);
@@ -9606,10 +9604,10 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
     reg2 = 0;
     reg2 = __rlwimi(reg2, arg1, 0, 8, 31);
     reg2 = __rlwimi(reg2, 0x51, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = cmd;
+    *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg1;
-    *(volatile u8 *) 0xCC008000 = cmd;
+    *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg2;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
@@ -10293,25 +10291,24 @@ M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
     arg0[1] = reg4;
 }
 
-void fn_803153E0(void *arg0, s32 arg1) {
+void fn_803153E0(u32 *arg0, s32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
-    void *gx = __GXData;
     u32 *p;
     u32 reg;
 
-    p = ((u32 *(*)(s32)) M2C_FIELD(gx, void **, 0x51C))(arg1);
+    p = ((u32 *(*)(s32)) M2C_FIELD(__GXData, void **, 0x51C))(arg1);
     __GXFlushTextureState();
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(arg0, u32 *, 4);
+    *(volatile u32 *) 0xCC008000 = arg0[1];
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = p[0];
     __GXFlushTextureState();
-    reg = __rlwimi(M2C_FIELD(arg0, u32 *, 0), p[0], 0, 22, 31);
+    reg = __rlwimi(arg0[0], p[0], 0, 22, 31);
     p[1] = reg;
-    p[2] = M2C_FIELD(arg0, u32 *, 4);
-    p[3] = M2C_FIELD(arg0, u32 *, 8);
-    M2C_FIELD(arg0, u32 *, 0) = reg;
+    p[2] = arg0[1];
+    p[3] = arg0[2];
+    arg0[0] = reg;
 }
 
 void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32 arg5) {
@@ -11353,7 +11350,7 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
 void fn_80316C30(u32 arg0, u32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
-    void *gx = __GXData;
+    void *gx = *(void * const *)&__GXData;
 
     M2C_FIELD(gx, u32 *, 0x7C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x7C), arg1, 22, 9, 9);
     *(volatile u8 *) 0xCC008000 = 0x61;
@@ -11439,12 +11436,12 @@ void fn_80316E10(s32 arg0, s32 arg1) {
     extern void *__GXData;
     void fn_80313770(void);
     void fn_80313B40(void);
-    s32 *gx = (s32 *)__GXData;
+    s32 *gx = *(s32 *const *)&__GXData;
 
-    if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
+    if (gx[0x5FC / 4]) {
         fn_80313770();
     }
-    if (M2C_FIELD(gx, s32 *, 0) == 0) {
+    if (!gx[0]) {
         fn_80313B40();
     }
     *(volatile u8 *)0xCC008000 = 0x40;
