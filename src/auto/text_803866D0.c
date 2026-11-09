@@ -751,21 +751,6 @@ static inline u64 SwapU64(u64 v) {
     return r.q;
 }
 
-static inline u64 SwapU64Decl(u64 v) {
-    union {
-        u64 q;
-        u32 w[2];
-    } r;
-    u32 b;
-    u32 a;
-
-    a = ((u32 *)&v)[0];
-    r.w[1] = __lwbrx(&a, 0);
-    b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(&b, 0);
-    return r.q;
-}
-
 
 typedef struct { s32 x; s32 y; } SwPair;
 
@@ -2941,21 +2926,24 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 a;
-    u16 b;
     u16 spA;
     u16 sp8;
+    u16 a;
+    u16 b;
     s32 i;
     u16 *p;
 
     i = M2C_FIELD(arg0, s16 *, 0);
     if (i != 0) {
-        for (p = M2C_FIELD(arg0, u16 **, 4); i > 0; i--, p += 2) {
+        p = M2C_FIELD(arg0, u16 **, 4);
+        while (i > 0) {
             spA = p[1];
             a = __lhbrx(&spA, 0);
-            sp8 = *p;
+            sp8 = p[0];
             b = __lhbrx(&sp8, 0);
-            fn_8039EBFC(&lbl_8056D908[a * 0x30], &arg1[b * 0x30], 0x30);
+            fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
+            i--;
+            p += 2;
         }
     }
     return lbl_8056D908;
@@ -6276,19 +6264,16 @@ void fn_80392D70(void *arg0, void **arg1) {
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
-    u32 bytes;
-
     if (arg0 == 8) {
         return (((arg3 >> 3) + (arg4 >> 2) * ((arg1 + 7) >> 3)) << 5) + ((arg3 & 7) + ((arg4 & 3) << 3));
     }
     if (arg0 == 4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
-    bytes = arg0 >> 3;
     arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
     arg2 = arg3 >> 2;
-    arg0 = (arg3 & 3) + ((arg4 & 3) << 2);
-    return (((arg1 + arg2) << 4) + arg0) * bytes;
+    arg3 = (arg3 & 3) + ((arg4 & 3) << 2);
+    return (((arg2 + arg1) << 4) + arg3) * (arg0 >> 3);
 }
 #pragma pop
 
@@ -14968,7 +14953,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 x;
-    s32 b, a, c, d;
+    s32 a, b, c, d;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
         return 0;
