@@ -1506,6 +1506,7 @@ void *fn_800F0778(void *arg0, s32 arg1) {
 
 #pragma fp_contract off
 void fn_800F07E4(void *arg0) {
+#pragma scheduling 602
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
     M2C_UNK fn_801AF97C(void *, s32);
@@ -1562,6 +1563,7 @@ void fn_800F07E4(void *arg0) {
             }
         }
     }
+#pragma scheduling reset
 }
 #pragma fp_contract reset
 
@@ -20839,9 +20841,12 @@ void fn_80112F6C(void *arg0) {
     }
     for (i = 6; i > 0; i--) {
         if (o->recs[i].dist < o->recs[i - 1].dist) {
-            fn_8037EDD0((s32)sp28, (s32)&o->recs[i - 1], 0x2C);
-            fn_8037EDD0((s32)&o->recs[i - 1], (s32)&o->recs[i], 0x2C);
-            fn_8037EDD0((s32)&o->recs[i], (s32)sp28, 0x2C);
+            p = (u8 *)&o->recs[i - 1];
+            fn_8037EDD0((s32)sp28, (s32)p, 0x2C);
+            q = p;
+            p = (u8 *)&o->recs[i];
+            fn_8037EDD0((s32)q, (s32)p, 0x2C);
+            fn_8037EDD0((s32)p, (s32)sp28, 0x2C);
             i = 7;
         }
     }
@@ -44176,11 +44181,11 @@ extern "C" s32 fn_80141BE0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s
     u32 i;
 
     w1.v = fn_803AD5E0(arg1, 0);
-    M2C_FIELD(arg0, s32 *, 0x14) = w1.i.lo;
-    M2C_FIELD(arg0, s32 *, 0x18) = w1.i.hi;
+    M2C_FIELD(arg0, s32 *, 0x18) = w1.i.lo;
+    M2C_FIELD(arg0, s32 *, 0x14) = w1.i.hi;
     w2.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
-    M2C_FIELD(arg0, s32 *, 0x14) = w2.i.lo;
-    M2C_FIELD(arg0, s32 *, 0x18) = w2.i.hi;
+    M2C_FIELD(arg0, s32 *, 0x18) = w2.i.lo;
+    M2C_FIELD(arg0, s32 *, 0x14) = w2.i.hi;
     idx = fn_801CD8C4((void *) arg0, arg3, fn_801CD7AC((void *) arg0));
     if (idx >= M2C_FIELD(arg2, u32 *, 0x20)) {
         value = 0;
