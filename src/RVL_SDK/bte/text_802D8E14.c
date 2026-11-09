@@ -21,6 +21,8 @@ typedef struct BteSlot802F3C40 {
     u8 pad5B;
 } BteSlot802F3C40;
 typedef struct BteLinkView { s32 unk0; s32 state; u8 pad8[8]; u8 timer[0x18]; u16 handle; u8 pad2A[6]; u8 mode; } BteLinkView;
+typedef u32 Arg6508L;
+typedef const u8 *Arg6508P;
 
 
 
@@ -12687,6 +12689,7 @@ void fn_802F73BC(u32 arg0) {
 #pragma scheduling 750
 #pragma scheduling 7400
 void fn_802F7458(void *arg0,u8 arg1,u16 arg2,u8 arg3,u8 arg4) {
+#pragma scheduling 750
  void *fn_802F88B0(s32,u32);
  void *fn_802F8904(u32);
  void fn_802F8658(void*);
