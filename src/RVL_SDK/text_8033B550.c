@@ -8222,7 +8222,6 @@ M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(0),arg1);
 } else { OSReport(lbl_80427934,lbl_8042791C); M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(-117),arg1); }
 } else M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 }
-#pragma peephole reset
 #pragma pop
 s32 reserveFileDescriptor(void) {
     s32 OSDisableInterrupts();
