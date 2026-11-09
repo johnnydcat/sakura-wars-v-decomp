@@ -5265,7 +5265,7 @@ void fn_802E3DC0(u8 *arg0) {
  if(base[0x27c0]>=2U)fn_802D87A0((void*)0xd0001,lbl_8041BE88,*arg0);
  status=10;
  }else status=0;
- if(!base[0x1847]){base[0x1844]=0;if(callback)callback(&status);return;}
+ if(!base[0x1847]){u8 zero=0;base[0x1844]=zero;if(callback)callback(&status);return;}
  if(status){fn_802E4258(10);base[0x1844]=0;base[0x1848]=0;base[0x1847]=0;return;}
  if(base[0x1847]==1){
  status=fn_802E3CDC(base[0x1837],base+0x1838);
@@ -17791,8 +17791,6 @@ s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     return 1;
 }
 #pragma pop
-#pragma scheduling reset
-#pragma scheduling reset
 void fn_802DF3D8(u32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802EC9DC(void *,s8);
 u32 i;
