@@ -2502,16 +2502,17 @@ M2C_UNK fn_800A6B68(Variant*,s32,s32);
 M2C_UNK fn_8037D0E8(void*,s32);
 extern s32 lbl_803C7360[];
 Variant v;
-s32 kind, index, value, stage, major, minor, n, n2;
+s32 kind, index, value, stage, minor, n, type, major;
 kind=fn_801E7A80(M2C_FIELD(arg0,s32*,0x34));
 stage=M2C_FIELD(M2C_FIELD(arg0,void**,0x34),s32*,0x45C);
 value=0;
 index=lbl_803C7360[M2C_FIELD(arg0,s32*,0x1B4)+kind*6]-1;
 fn_800A6B68(&v,1,3);
-if(v.type==0)n=v.value.i;else if(v.type==1)n=(s32)v.value.f;else n=0;
+type=v.type;
+if(type==0)n=v.value.i;else if(type==1)n=(s32)v.value.f;else n=0;
 major=n/100;
-if(v.type==0)n2=v.value.i;else if(v.type==1)n2=(s32)v.value.f;else n2=0;
-minor=n2%100;
+if(type==0)n=v.value.i;else if(type==1)n=(s32)v.value.f;else n=0;
+minor=n%100;
 if(stage==20 || kind==2){if (&v.obj != NULL) { void *obj = v.obj; if (obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0); } return;}
 switch(M2C_FIELD(arg0,s32*,0x1B4)){
 case 0:
@@ -2533,9 +2534,10 @@ case 2:
 if(kind==0){
 if(major<9){switch(major){
 case 3:case 8:value=100;break;
+case 5:goto v300;
 default:value=200;break;
 case 7:if(minor>=3)goto high;
-case 5:value=300;break;
+v300:value=300;break;
 }}else {high:value=400;}
 }else {if (&v.obj != NULL) { void *obj = v.obj; if (obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0); } return;}
 break;
@@ -4443,7 +4445,7 @@ void fn_801F7020(void *arg0, void *arg1) {
     f32 f31;
     s32 handle;
 
-    d = *(const AnimEntry7708 *)((u8 *)lbl_803C7708 + (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34))) * 0x30);
+    d = lbl_803C7708[fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34))];
     r31 = 1;
     params[7] = d.a[3];
     f31 = d.scale;
