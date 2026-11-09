@@ -1947,7 +1947,6 @@ s32 fn_8022A338(s32 arg0) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-#pragma opt_lifetimes off
 s32 fn_8022A378(s32 arg0) {
 extern const u8 lbl_803CA7C8[];
 M2C_UNK fn_80237FF8(s32); void fn_802371E4(void); void fn_802371E8(void);
