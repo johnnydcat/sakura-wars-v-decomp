@@ -15966,7 +15966,7 @@ void *fn_801B9E38(void*,s32);
 void fn_800B4068(void*,void*);s32 fn_800A8804(void*);
 void fn_800B43DC(void*,s32,void*);void fn_800B4614(void*,s32,void*);
 s16 fn_80169714(s32,s32);s32 fn_801CC084(s32);
-void fn_801BBE88(void*);M2C_UNK fn_801C8D28(void*);
+void fn_801BBE88(void*);Ret801C8D28 fn_801C8D28(void*);
 s32 fn_801B2D10(void*,s32);void fn_801B3040(void*,s32,s32);
 void *fn_801B3700(void*,void*,s32,s32);void *fn_801BAF78(void*,s32,s32,s32);
 M2C_UNK fn_8000ECA8(const char*,...);M2C_UNK fn_8000ED4C(char*,...);
