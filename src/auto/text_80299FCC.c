@@ -1265,11 +1265,12 @@ cur->notify(begin,end);
 }
 }
 template <class T> static inline void NotifyRangeNodesNextT(s32 begin, s32 end) {
-T *node;
-for(node=(T*)GetRangeList()->next; node!=(T*)&GetRangeList()->next; ) {
-T *next=(T*)node->next;
-node->notify(begin,end);
-node=next;
+T *cur;
+T *node=(T*)GetRangeList()->next;
+while(node!=(T*)&GetRangeList()->next) {
+cur=node;
+node=(T*)node->next;
+cur->notify(begin,end);
 }
 }
 #pragma cplusplus on
@@ -1293,7 +1294,7 @@ extern "C" Ret8029B690 fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) 
 s32 begin=start;
 s32 end=begin+size;
 fn_803519D0(fn_802A7B20()+0x354);
-NotifyRangeNodesT<RangeNode>(begin,end);
+NotifyRangeNodesNextT<RangeNode>(begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
