@@ -282,6 +282,7 @@ void fn_8018CEA4();
 extern "C" u32 fn_801B2D10(void *, s32);
 extern "C" void *fn_801B3700(void *, s32, s32, s32);
 extern "C" M2C_UNK fn_801C8D28(void *);
+extern "C" M2C_UNK fn_801CAD48(void *, void *, s32, s32, s32);
 extern "C" M2C_UNK fn_8039E270(void *, void *);
 extern "C" void *fn_8000D7B8(s32);
 extern "C" void *fn_8036A790(void *);
