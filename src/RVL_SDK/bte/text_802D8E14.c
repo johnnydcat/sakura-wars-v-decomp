@@ -9840,8 +9840,8 @@ if(enabled)p[1]=p[1]|0x20;else p[1]=p[1]&~0x20;
 }
 }
 
-#pragma scheduling on
 #pragma push
+#pragma scheduling 604
 #pragma global_optimizer off
 void fn_802F0988(u32 handle,void *buffer) {
 extern u8 lbl_804DBB98[],lbl_8041D24C[];
