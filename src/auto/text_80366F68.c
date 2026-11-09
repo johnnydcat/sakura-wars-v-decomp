@@ -6229,7 +6229,7 @@ void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  p=(void**)fn_8037CF7C(n*8,0);M2C_FIELD(arg0,void***,0x40)=p;
  if(!p){fn_8036A57C(3,0x20);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;}
  p+=n;M2C_FIELD(arg0,s32*,0x3C)=n;M2C_FIELD(arg0,void***,0x44)=p;
- for(i=0;i<n;i++)*p++=0;
+ for(i=n;i>0;i--)*p++=0;
  owner=lbl_80570A28;
  p=M2C_FIELD(arg0,void***,0x44);q=M2C_FIELD(arg0,void***,0x40);
  for(i=0;i<M2C_FIELD(arg0,s32*,0x3C);i++,p++,q++){
@@ -15764,11 +15764,13 @@ void fn_80382E20(void *arg0) {
 
 #pragma push
 #pragma opt_lifetimes off
+#pragma scheduling 7400
 void *fn_80382E3C(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
 Param80382E3C s;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
+s32 zero0=0;
 void *a, *b;
 if(!arg1 || !arg0)return NULL;
 if(!arg2)arg2=lbl_8056B760;
@@ -15800,11 +15802,11 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.fields[10]=v10;
 *(volatile s32*)&s.fields[11]=v11;
 *(void*volatile*)&s.param=arg2;
-*(volatile s32*)&s.zero2=0;
-*(volatile s32*)&s.zero1=0;
+*(volatile s32*)&s.zero2=zero0;
+*(volatile s32*)&s.zero1=zero0;
 *(void*volatile*)&s.a=a;
 *(void*volatile*)&s.b=b;
-*(void*volatile*)&s.result=NULL;
+*(void*volatile*)&s.result=(void*)zero0;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
