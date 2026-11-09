@@ -26124,7 +26124,7 @@ void fn_8025E2F8(void *arg0) {
 }
 #pragma opt_propagation reset
 void fn_8025E3FC(void *arg0) {
-void fn_8025E518(void *,s32,s32 *,void *,void *);
+void fn_8025E518();
 void fn_8025E83C(void *,void *,s32);
 s32 offsets[2];
 s32 a,b,c,e,d;
