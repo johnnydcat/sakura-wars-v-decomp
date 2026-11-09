@@ -27444,7 +27444,7 @@ void fn_80046CCC(s32 *arg0) {
 }
 
 void fn_80046D0C(void *arg0, f32 farg0) {
-M2C_UNK fn_80046DF0();
+Ret80046DF0 fn_80046DF0();
 M2C_UNK fn_8004726C(s32 *);
 extern f32 lbl_805713A8;
 u32 raw;
