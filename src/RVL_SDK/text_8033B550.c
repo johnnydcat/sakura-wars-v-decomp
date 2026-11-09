@@ -151,7 +151,6 @@ static inline void InitExpUsedBlock(ExpBlock *block, u32 size, u32 direction, u3
 }
 extern void *BootInfo_805706F0;
 static M2C_UNK Control_804EF140[100];
-static u8 ConfBuf_804EF2E0[0x4000] __attribute__((aligned(32)));
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 extern PlayRecordWork lbl_804EEE20;
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
@@ -14837,7 +14836,6 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     SCParsedItem item;
     u8 *tbl;
     u8 *endEntry;
-    s32 ok;
 
     entry = lbl_80435628;
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
@@ -14851,13 +14849,18 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         end += pad;
         memcpy(end, "SCed", 4);
     }
-    if ((u32)(arg0 + 6) > (u32)end) {
-        ok = 0;
-    } else {
-        ok = 1;
-        count = arg0[5] | (arg0[4] << 8);
+    {
+        u8 hi;
+        s32 ok;
+        if ((u32)(arg0 + 6) > (u32)end) {
+            ok = 0;
+        } else {
+            hi = arg0[4];
+            ok = 1;
+            count = (hi << 8) | arg0[5];
+        }
+        if (ok == 0) goto fail;
     }
-    if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
     offset = (u8 *)(ids + count + 1) - arg0;
     i = 0;
