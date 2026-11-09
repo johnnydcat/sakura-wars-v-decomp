@@ -7063,7 +7063,7 @@ void fn_802E9130(u8 *msg) {
     void fn_802E99DC(u8 *);
     void fn_802E9D14(u8 *, s32);
     void fn_802EA02C(u8 *);
-    void fn_802EA2AC(u8 *);
+    void fn_802EA2AC();
     void fn_802E9ADC(u8 *);
     void fn_802EE180(u32, u32, u32);
     s32 fn_802F35CC(u16, u8);
@@ -7606,30 +7606,30 @@ void fn_802EA2AC(u8 *arg0) {
  void fn_802E8424(u8 *,u8 *,u8);
  u8 key[16];
  u8 addr[6];
- const u8 *type = arg0 + 22;
- addr[5]=arg0[0];
- addr[4]=arg0[1];
- addr[3]=arg0[2];
- addr[2]=arg0[3];
- addr[1]=arg0[4];
- addr[0]=arg0[5];
- key[15]=arg0[6];
- key[14]=arg0[7];
- key[13]=arg0[8];
- key[12]=arg0[9];
- key[11]=arg0[10];
- key[10]=arg0[11];
- key[9]=arg0[12];
- key[8]=arg0[13];
- key[7]=arg0[14];
- key[6]=arg0[15];
- key[5]=arg0[16];
- key[4]=arg0[17];
- key[3]=arg0[18];
- key[2]=arg0[19];
- key[1]=arg0[20];
- key[0]=arg0[21];
- fn_802E8424(addr,key,*type);
+ u8 *p = arg0;
+ addr[5]=*p++;
+ addr[4]=*p++;
+ addr[3]=*p++;
+ addr[2]=*p++;
+ addr[1]=*p++;
+ addr[0]=*p++;
+ key[15]=*p++;
+ key[14]=*p++;
+ key[13]=*p++;
+ key[12]=*p++;
+ key[11]=*p++;
+ key[10]=*p++;
+ key[9]=*p++;
+ key[8]=*p++;
+ key[7]=*p++;
+ key[6]=*p++;
+ key[5]=*p++;
+ key[4]=*p++;
+ key[3]=*p++;
+ key[2]=*p++;
+ key[1]=*p++;
+ key[0]=*p++;
+ fn_802E8424(addr,key,*p);
 }
 #pragma pop
 void fn_802EA38C(void) {
@@ -8222,13 +8222,15 @@ s32 fn_802EC0E4(u8 a,s8 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCom
 #pragma scheduling reset
 s32 fn_802EC170(u8 *arg0,s32 arg1,s32 arg2,u32 arg3) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- BteCommandHeader *p=fn_802D5BC0(2);
- if(!p)return 0;
- p->offset=0;
- p->len=13;
- p->data[0]=0x19;p->data[1]=4;p->data[2]=10;
- p->data[3]=arg0[5];p->data[4]=arg0[4];p->data[5]=arg0[3];p->data[6]=arg0[2];p->data[7]=arg0[1];p->data[8]=arg0[0];
- p->data[9]=arg1;p->data[10]=arg2;p->data[11]=arg3;p->data[12]=arg3>>8;
+ u8 *p;
+ u8 *pp;
+ if((p=fn_802D5BC0(2))==NULL)return 0;
+ pp=p+2;
+ *(u16*)pp=13; pp+=2;
+ *(u16*)pp=0; pp+=4;
+ *pp++=0x19;*pp++=4;*pp++=10;
+ *pp++=arg0[5];*pp++=arg0[4];*pp++=arg0[3];*pp++=arg0[2];*pp++=arg0[1];*pp++=arg0[0];
+ *pp++=arg1;*pp++=arg2;*pp++=arg3;*pp++=arg3>>8;
  fn_802E96E8(p);return 1;
 }
 #pragma scheduling 7400
@@ -13832,12 +13834,10 @@ M2C_FIELD(arg0,u8*,0x6C)=4;
 
 void fn_802FB874(void *, s32);
 #pragma push
-#pragma scheduling 603
+#pragma schedule twice
 void fn_802FA0B8(void *arg0, void *arg1) {
     extern u8 lbl_804DC788[];
     extern u8 lbl_8041F464[];
-    u8 *msg;
-    void *obj;
 
     if (lbl_804DC788[0x414] >= 4) {
         fn_802D87A0((void *) 0x90003, lbl_8041F464, (u32) arg1);
@@ -13847,18 +13847,16 @@ void fn_802FA0B8(void *arg0, void *arg1) {
     } else {
         M2C_FIELD(arg0, u16 *, 0x6A) = 0x29A;
     }
-    msg = arg1;
     M2C_FIELD(arg1, u8 *, 2) = 0;
     M2C_FIELD(arg1, u8 *, 0x20) = 0;
     M2C_FIELD(arg1, u8 *, 6) = 0;
     M2C_FIELD(arg1, u16 *, 0) = 0;
-    fn_802F178C(M2C_FIELD(arg0, u16 *, 0x68), msg);
+    fn_802F178C(M2C_FIELD(arg0, u16 *, 0x68), arg1);
     M2C_FIELD(arg0, u8 *, 0x6F) = 1;
     if (M2C_FIELD(arg0, u8 *, 0x6C) == 2 && M2C_FIELD(arg0, u8 *, 0x6E)) {
         if (M2C_FIELD(arg0, u8 *, 0x6D)) {
-            obj = arg0;
             M2C_FIELD(arg0, u8 *, 0x6C) = 3;
-            fn_802FB874(obj, 0);
+            fn_802FB874(arg0, 0);
             return;
         }
         M2C_FIELD(arg0, u8 *, 0x6C) = 4;
@@ -15269,9 +15267,6 @@ M2C_UNK fn_802FD26C(void *arg0) {
  fn_802D8E00((u8 *)arg0+0x70);
 }
 
-#pragma push
-#pragma dont_inline on
-#pragma opt_common_subs off
 void fn_802FD2C4(void *arg0) {
  extern u8 lbl_804DC788[],lbl_8041F890[];
  void fn_802D8D90(void*,s16,s32);
@@ -15282,13 +15277,13 @@ void fn_802FD2C4(void *arg0) {
  if(M2C_FIELD(arg0,u8*,0x74)) {
  M2C_FIELD(arg0,u8*,0x74)=0;
  fn_802F9564((s32)arg0,8,0);
- } else {
+ return;
+ }
  if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,lbl_8041F890,2);
  M2C_FIELD(arg0,void**,0x10)=arg0;
  fn_802D8D90(arg0,0xB,2);
- }
 }
-#pragma pop
+#pragma scheduling 750
 void fn_802FD388(void *arg0) {
  M2C_UNK fn_802F9564(M2C_UNK,M2C_UNK,s16 *);
  void fn_802FA1A8(void *,s32,s32);
