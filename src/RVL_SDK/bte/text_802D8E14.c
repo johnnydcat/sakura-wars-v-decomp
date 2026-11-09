@@ -3799,7 +3799,7 @@ u8 fn_802E0BAC(s32 arg0) {
     s32 fn_802E26BC(s32, s32);
     u8 *p = BtmFindStoredDeviceE0BAC((void *)arg0);
     if (p == NULL) return 0;
-    fn_802E26BC(arg0, (p[0x76] = 0, 0));
+    fn_802E26BC((p[0x76] = 0, arg0), 0);
     return 1;
 }
 #pragma pop
@@ -8193,16 +8193,18 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
 #pragma scheduling on
 
 #pragma push
+#pragma optimization_level 4
+#pragma global_optimizer on
+#pragma opt_common_subs on
+#pragma opt_propagation on
 #pragma scheduling 604
 s32 fn_802EBF38(void *a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 *q=(u8*)a;
  BteCommandHeader *p=fn_802D5BC0(2);
- u16 off;
  if(!p)return 0;
- off=0;
  p->len=9;
- p->offset=off;
+ p->offset=0;
  p->data[0]=14; p->data[1]=4; p->data[2]=6;
  p->data[3]=q[5];p->data[4]=q[4];p->data[5]=q[3];p->data[6]=q[2];p->data[7]=q[1];p->data[8]=q[0];
  fn_802E96E8(p);return 1;
@@ -8465,7 +8467,7 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
 #pragma scheduling reset
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 604
+#pragma scheduling 602
 s32 fn_802EC9DC(void *arg0, s8 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -8476,8 +8478,8 @@ s32 fn_802EC9DC(void *arg0, s8 arg1) {
     if ((p = fn_802D5BC0(2)) == NULL) {
         return 0;
     }
-    pp = (u8 *)(p + 0) + 8;
     p->len = 0xA;
+    pp = (u8 *)(p + 0) + 8;
     p->offset = 0;
     *pp++ = (u8)0x080B;
     *pp++ = (u8)(0x080B >> 8);
