@@ -11036,12 +11036,6 @@ void fn_802F2FE8(u8 *arg0,BtePacket *packet) {
 
 #pragma push
 #pragma opt_lifetimes off
-static inline void BteStateStartTimer318C(u8 *timer, s32 state, s16 event, s32 timeout) {
-    void fn_802D8D90(void *, s16, s32);
-    M2C_FIELD(timer, s32 *, -12) = state;
-    fn_802D8D90(timer, event, timeout);
-}
-
 void fn_802F318C(void *arg0) {
     typedef struct { s32 unk0; s32 state; u8 pad[8]; u8 timer[0x20]; u8 mode; } Ccb;
     void *fn_802D5BC0(s32);
@@ -17147,7 +17141,6 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     s32 i;
     u8 *p;
     u8 type;
-    u8 *src;
     arg0[0]=9;
     arg0[1]=M2C_FIELD(arg1,u16*,8)>>8;
     arg0[2]=M2C_FIELD(arg1,u16*,8);
@@ -17157,18 +17150,19 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
         arg0[3]=(type<<3)|5;
         arg0[4]=arg1[0];
         p=arg0+5;
-        for(i=0;i<(s32)arg1[0];i++) { src=M2C_FIELD(arg1,u8**,4); *p++=src[i]; }
+        for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
         return p;
     }
     switch(arg1[0]) {
-    case 1: arg0[3]=type<<3; p=arg0+4; break;
-    case 2: arg0[3]=(type<<3)|1; p=arg0+4; break;
-    case 4: arg0[3]=(type<<3)|2; p=arg0+4; break;
-    case 8: arg0[3]=(type<<3)|3; p=arg0+4; break;
-    case 16: arg0[3]=(type<<3)|4; p=arg0+4; break;
-    default: arg0[3]=(type<<3)|5; arg0[4]=arg1[0]; p=arg0+5; break;
+    case 1: p=arg0+4; arg0[3]=type<<3; break;
+    case 2: p=arg0+4; arg0[3]=(type<<3)|1; break;
+    case 4: p=arg0+4; arg0[3]=(type<<3)|2; break;
+    case 8: p=arg0+4; arg0[3]=(type<<3)|3; break;
+    case 16: p=arg0+4; arg0[3]=(type<<3)|4; break;
+    default: p=arg0+5; arg0[3]=(type<<3)|5; arg0[4]=arg1[0]; break;
     }
-    for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
+    i=0;
+    for(;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
     return p;
 }
 #pragma pop
