@@ -6355,7 +6355,6 @@ void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
 #pragma scheduling 7400
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 602
 void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
     extern u8 lbl_804D8ED8[], lbl_8041C3E0[], lbl_8041C440[];
     void *fn_802E0ED0(void *);
@@ -10105,11 +10104,7 @@ if(!p) { p=fn_802F6A54(arg0); if(!p) {
 if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,"L2CAP - no RCB available, PSM: 0x%04x",arg0);
 return 0;
 }}
-((BteWordPair *)((u8*)p+4))[0] = ((BteWordPair *)arg1)[0];
-((BteWordPair *)((u8*)p+4))[1] = ((BteWordPair *)arg1)[1];
-((BteWordPair *)((u8*)p+4))[2] = ((BteWordPair *)arg1)[2];
-((BteWordPair *)((u8*)p+4))[3] = ((BteWordPair *)arg1)[3];
-((BteWordPair *)((u8*)p+4))[4] = ((BteWordPair *)arg1)[4];
+*(BteCallbacks10 *)((u8*)p+4)=*(BteCallbacks10 *)arg1;
 return 1;
 }
 #pragma pop
