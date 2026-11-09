@@ -4118,7 +4118,7 @@ void fn_802E1728(void) {
     void fn_802ED394(void *, void *);
     s32 fn_802ECB20(void);
     void fn_802D8D90(void *, s16, s32);
-    void fn_802ED07C(void *, void *);
+    void fn_802ED07C(void *, BteName07C);
     void fn_802E6288(u8, void *, u8);
     void *memcpy(void *, const void *, u32);
     s32 memset(void *, s32, s32);
