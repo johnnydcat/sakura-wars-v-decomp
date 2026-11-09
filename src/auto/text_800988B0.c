@@ -133,10 +133,10 @@ s32 fn_80098B54(s32 arg0) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_80098B7C(void *arg0, void *arg1) {
+extern "C" s32 fn_80098B7C(void *arg0, const void *arg1) {
 M2C_UNK fn_800BB284(void *,s32,f32,f32);
-f32 x=(f32)M2C_FIELD(arg1,s32*,8);
-f32 y=(f32)M2C_FIELD(arg1,s32*,12);
+f32 x=(f32)M2C_FIELD(arg1,const s32*,8);
+f32 y=(f32)M2C_FIELD(arg1,const s32*,12);
 fn_800BB284((u8*)arg0+0x130,1,x,y);
 return 1;
 }
@@ -145,7 +145,7 @@ extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1);
 #pragma global_optimizer off
 extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1) {
     M2C_UNK fn_800BC29C(void *, s32, s32);
-    s32 v = GetUnk8_988BE0(arg1);
+    s32 v = arg1->unk8;
     s32 w = arg0->unk1D0;
     fn_800BC29C(&arg0->sub, w, v);
     return 1;
