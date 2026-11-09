@@ -6152,6 +6152,14 @@ extern "C" void fn_800AE0E4(void *arg0) {
 }
 
 #pragma cplusplus off
+extern const f64 lbl_80571D88;
+typedef union FloatBitsAE144 { f64 d; u32 words[2]; } FloatBitsAE144;
+static inline f32 U32ToFloatAE144(u32 value) {
+    FloatBitsAE144 bits;
+    bits.words[0] = 0x43300000;
+    bits.words[1] = value ^ 0x80000000;
+    return (f32)(bits.d - lbl_80571D88);
+}
 #pragma global_optimizer off
 void fn_800AE144(void *arg0) {
 M2C_UNK fn_8039E28C();
