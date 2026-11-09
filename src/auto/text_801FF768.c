@@ -3,23 +3,21 @@
 #include "common.h"
 
 typedef struct { s32 x, y, z; } V3_1FF768;
-typedef struct { V3_1FF768 v; s32 pad[2]; } Ent_1FF768;
-typedef struct { s32 hdr[2]; Ent_1FF768 e[5]; s32 pad2[15]; V3_1FF768 def[4]; } Tbl_1FF768;
-static inline void V3Copy_1FF768(V3_1FF768 *dst, const V3_1FF768 *src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-}
+typedef struct { u8 pad[8]; V3_1FF768 v; } Ent_1FF768;
+typedef struct { Ent_1FF768 entries[5]; u8 pad[0x44]; } Tbl_1FF768;
+Tbl_1FF768 lbl_80409EC8 = { { { { 0 }, { 1, 1, 1 } } } };
+V3_1FF768 lbl_80409F70 = { 1, 1, 1 };
+V3_1FF768 lbl_80409F7C = { 1, 1, 1 };
+V3_1FF768 lbl_80409F88 = { 1, 1, 1 };
+V3_1FF768 lbl_80409F94 = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_801FF768(void) {
-    extern Tbl_1FF768 lbl_80409EC8;
-    extern const V3_1FF768 lbl_803C9750[];
-    Tbl_1FF768 *t = &lbl_80409EC8;
-    V3Copy_1FF768(&t->e[0].v, &t->def[0]);
-    V3Copy_1FF768(&t->e[1].v, &t->def[1]);
-    V3Copy_1FF768(&t->e[2].v, &t->def[2]);
-    V3Copy_1FF768(&t->e[3].v, &t->def[3]);
-    V3Copy_1FF768(&t->e[4].v, &lbl_803C9750[0]);
+    extern const V3_1FF768 lbl_803C9750;
+    lbl_80409EC8.entries[0].v = lbl_80409F70;
+    lbl_80409EC8.entries[1].v = lbl_80409F7C;
+    lbl_80409EC8.entries[2].v = lbl_80409F88;
+    lbl_80409EC8.entries[3].v = lbl_80409F94;
+    lbl_80409EC8.entries[4].v = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
