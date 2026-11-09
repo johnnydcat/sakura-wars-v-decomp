@@ -911,7 +911,6 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     extern const f32 lbl_80575040, lbl_80575044, lbl_80575048, lbl_8057504C, lbl_80575050;
     f32 pos[3];
     f32 scale[4];
-    s32 i;
     f32 fade;
     f32 vol;
     f32 pan;
@@ -1035,11 +1034,14 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     fn_802AD7D0(M2C_FIELD(arg0, s32 *, 0xD0), M2C_FIELD(arg0, s32 *, 0x58));
     fn_802AD7F0(M2C_FIELD(arg0, s32 *, 0xD0), f25);
     fn_802AD820(M2C_FIELD(arg0, s32 *, 0xD0), f24);
-    for (i = 0; i < 3; i++) {
-        fn_802AD860(M2C_FIELD(arg0, s32 *, 0xD0), i, pos[i]);
-    }
-    for (i = 0; i < 4; i++) {
-        fn_802AD8A0(M2C_FIELD(arg0, s32 *, 0xD0), i, scale[i]);
+    {
+        s32 i;
+        for (i = 0; i < 3; i++) {
+            fn_802AD860(M2C_FIELD(arg0, s32 *, 0xD0), i, pos[i]);
+        }
+        for (i = 0; i < 4; i++) {
+            fn_802AD8A0(M2C_FIELD(arg0, s32 *, 0xD0), i, scale[i]);
+        }
     }
 }
 #pragma cplusplus off
@@ -1734,18 +1736,19 @@ void fn_8029C140(void *arg0, s32 arg1) {
 #pragma opt_common_subs off
 s32 fn_8029C1E0(void *arg0, void *arg1)
 {
+  u8 *node;
   u8 *new_var;
   s32 pos;
-  u8 *node;
-  s32 priority;
   s32 best;
   s32 p;
   s32 sum;
   u8 *obj;
   u8 *candidate;
+  s32 sum2;
+  s32 priority;
   fn_803519D0(fn_802A7B20() + 0x354);
-  sum = (M2C_FIELD(arg1, u8 *, 0x98)) + (M2C_FIELD(arg1, s32 *, 0x50));
-  priority = (sum > 127) ? (127) : ((sum < 0) ? (0) : (sum));
+  sum2 = (M2C_FIELD(arg1, u8 *, 0x98)) + (M2C_FIELD(arg1, s32 *, 0x50));
+  priority = (sum2 > 127) ? (127) : ((sum2 < 0) ? (0) : (sum2));
   if ((M2C_FIELD(arg0, s32 *, 0xC)) == 0)
   {
     fn_80351AB0(fn_802A7B20() + 0x354);
@@ -1874,7 +1877,7 @@ M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_80342420(s32);s32 fn_80342390(u32,u32,s32);
 void *fn_80342450(s32,s32,s32);M2C_UNK fn_802B1930(s32,s32*,void*);
 s32 pos1;void *block,*nn;GroupLink *link;u32 start,end;s32 ok;
-if(arg0->handle){if(arg0->handle!=0){if(arg0->count)link=&arg0->head;while(arg0->count){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);fn_80342420(arg0->handle);arg0->handle=0;}}
+if(arg0->handle){if(arg0->handle!=0){if(arg0->count)link=&arg0->head;while(arg0->count!=0){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);fn_80342420(arg0->handle);arg0->handle=0;}}
 end=arg1+arg2;start=(arg1+3)&~3;
 if(start>end) return 0;
 arg0->handle=fn_80342390(start,end-start,0);
@@ -2185,6 +2188,9 @@ void fn_8029D1C0(s32 arg0) {
 }
 
 s32 fn_8029E1F0(s32, u8 **, void *, void *, s32);
+static inline u8 SeqReadByte8029D1D0(void *track) {
+ return *M2C_FIELD(track,u8**,0x20)++;
+}
 #pragma dont_inline off
 #pragma cplusplus on
 #pragma global_optimizer off
@@ -2195,7 +2201,7 @@ extern "C" s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
  s32 mode=0, type, override=0, active=1;
  u32 cmd = *M2C_FIELD(arg1,u8**,0x20)++;
  s32 value,note,pitch; s32 b,a; u32 velocity;
- s32 v81,vE; u32 hi,mid,last;
+ s32 v81,vE; u8 hi,mid,last;
  b = arg2;
  
  if(cmd==0xA2) {active=M2C_FIELD(arg1,u8*,0x24)!=0; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
