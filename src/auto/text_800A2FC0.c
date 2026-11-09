@@ -5027,7 +5027,7 @@ s32 fn_800AB7B4(void *arg0) {
 s32 pos, length, offset;
 s32 hi;
 u8 *dst;
-u8 a,b,c,bit;
+u8 b,a,c,bit;
 dst=M2C_FIELD(arg0,u8**,0x2c);pos=0;
 for(;;){
 bit=ReadBitAB7B4(arg0);
@@ -5048,7 +5048,8 @@ else { length=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);length++; }
 }else{
 a=ReadBitAB7B4(arg0);
 b=ReadBitAB7B4(arg0);
-length=b+(a<<1)+2;
+length=(a<<1)+b;
+length+=2;
 offset=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);
 offset-=0x100;
 }
@@ -8606,7 +8607,7 @@ void fn_800B3604(void *arg0, void *arg1, void **arg2) {
     }
     n = M2C_FIELD(arg1, s32 *, 0x14);
     if (n < 8) {
-        M2C_FIELD(arg0, u16 *, 8) &= ~(3 << (n * 2));
+        M2C_FIELD(arg0, u16 *, 8) = M2C_FIELD(arg0, u16 *, 8) & ~(3 << (n * 2));
     }
     M2C_FIELD(arg0, u32 *, 4) |= M2C_FIELD(arg1, u32 *, 0x24);
 }
@@ -31815,7 +31816,7 @@ flags=M2C_FIELD(file,u32*,4);
 if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
 {
-void *data,*map,*rs;
+void *map,*data,*rs;
 data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
@@ -32963,14 +32964,12 @@ void fn_800E6F10(void *arg0) {
             M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
             goto close;
         }
-        if (M2C_FIELD(obj121, u32 *, 4) & 0x400) {
-            goto cancel;
+        if (M2C_FIELD(obj121, volatile u32 *, 4) & 0x400) {
+            M2C_FIELD(obj121, u32 *, 4) |= 0x1000;
+            goto close;
         }
         break;
-    case 23:
-    cancel:
-        M2C_FIELD(obj121, u32 *, 4) |= 0x1000;
-        goto close;
+    default:
         break;
     close:
         M2C_FIELD(arg0, s32 *, 0x58) = 25;
