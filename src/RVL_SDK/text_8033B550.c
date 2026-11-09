@@ -3491,16 +3491,18 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     }
 
     {
+        f32 sx = -kp->dpd_hori.y;
+        f32 sy = -kp->accXY.y;
         f32 hx, hy, cx, cy, tx, ty;
         hx = kp->dpd_hori.x * kp->accHori.x + kp->dpd_hori.y * kp->accHori.y;
-        hy = -kp->dpd_hori.y * kp->accHori.x + kp->dpd_hori.x * kp->accHori.y;
+        hy = sx * kp->accHori.x + kp->dpd_hori.x * kp->accHori.y;
         cx = 0.5f * (kp->obj[0].x + kp->obj[1].x);
         cy = 0.5f * (kp->obj[0].y + kp->obj[1].y);
         ty = hy * cx + hx * cy;
         tx = hx * cx - hy * cy;
         vec.x = kp->scale * (kp->center.x - tx);
         vec.y = kp->scale * (kp->center.y - ty);
-        pos.x = -kp->accXY.y * vec.x + kp->accXY.x * vec.y;
+        pos.x = sy * vec.x + kp->accXY.x * vec.y;
         pos.y = -kp->accXY.x * vec.x - kp->accXY.y * vec.y;
     }
     if (kp->dpd_valid == 0) {
@@ -10616,6 +10618,10 @@ static inline void FillXfbColors8034EE50(u8 *p, const GXColor *color) {
     }
 }
 
+static inline void DrawMsg8034EE50(u8 *xfb, GXColor fg, u8 *fontData, const char *msg) {
+    ((void (*)(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *))fn_8034E810)(xfb, 640, 480, (u8 *)&fg, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)msg);
+}
+
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -10636,7 +10642,7 @@ void fn_8034EE50(void) {
     void fn_8034E810(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *);
     void fn_8034EB40(s16, s16);
     extern OSFatalParam lbl_804EE2E8;
-    GXColor bgColor, bgInput, fgColor;
+    GXColor bgColor;
     u8 *fontData;
     u8 *xfb;
     const char *s;
@@ -10652,8 +10658,10 @@ void fn_8034EE50(void) {
     fontData = ((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(0xA1004, 32);
     fn_8034FB10(fontData, ((s32 (*)(void))OSGetArenaLo)());
     xfb = ((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(640 * 480 * 2, 32);
-    bgInput = fp->bg;
-    bgColor = RGB2YUV(bgInput);
+    {
+        GXColor bgInput = fp->bg;
+        bgColor = RGB2YUV(bgInput);
+    }
     FillXfbColors8034EE50(xfb, &bgColor);
     fn_802BC580(xfb);
     ((void (*)(s16, s16))fn_8034EB40)(640, 480);
@@ -10661,8 +10669,10 @@ void fn_8034EE50(void) {
     retrace = fn_802BC670();
     while ((s32)(fn_802BC670() - retrace) < 2) {
     }
-    fgColor = RGB2YUV(fp->fg);
-    ((void (*)(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *))fn_8034E810)(xfb, 640, 480, (u8 *)&fgColor, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)fp->msg);
+    {
+        GXColor fgColor = RGB2YUV(fp->fg);
+        ((void (*)(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *))fn_8034E810)(xfb, 640, 480, (u8 *)&fgColor, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)fp->msg);
+    }
     DCFlushRange(xfb, 640 * 480 * 2);
     fn_802BC5F0(0);
     fn_802BC460();
