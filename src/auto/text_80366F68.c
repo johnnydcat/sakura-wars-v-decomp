@@ -3852,7 +3852,7 @@ r=(((u32)color>>7)&0xF8);b=((color<<3)&0xF8);g=(((u32)color>>2)&0xF8);
 r|=3;b|=3;g|=3;
 result=0x8000|(((r&0xF8)>>3)|(((b&0xF8)<<7)|((g&0xF8)<<2)));
 }else{
-result=((((((color&0x7C00)>>7)|3)&0xF0)>>4)|((((((color<<3)&0xF8)|3)&0xF0)<<4)|(((((color&0x3E0)>>2)|3)&0xF0))))|((((a?-1:0)&0xE0))<<7);
+result=((((((color&0x7C00)>>7)|3)&0xF0)>>4)|((((((color<<3)&0xF8)|3)&0xF0)<<4)|(((((color&0x3E0)>>2)|3)&0xF0))))|(((a?-1:0)<<7)&0x7000);
 }
 *dest++=result;
 }
@@ -9223,30 +9223,87 @@ s32 fn_8037686C(const CollSphere *arg0, const CollCapsule *arg1) {
 #pragma opt_propagation on
 #pragma opt_prologue on
 #pragma scheduling reset
-s32 fn_80376954(const f32 *arg0,const f32 *arg1){
-f32 fn_803A1194(void*);M2C_UNK fn_803A1100(f32*,f32*);f32 fn_803796EC(const void*,const void*);
-M2C_UNK fn_803A1010(void*,void*);f32 fn_80377790(void*,void*,f32*);M2C_UNK fn_803A1240(void*,s32,s32);f32 fn_8039DF18(f32);
-extern const f32 lbl_805757B4,lbl_805757B8;
-f32 copy2[4],copy1[4],center[4],mid[4],delta[4],axis1[4],axis2[4],axis3[4],edge1[4],edge2[4],edge3[4],extent[4],hit[4];
-f32 len1,len2,len3,d,total,projection;
-f32 az,ay,ax,bz,by,bx,cz,cy,cx;
-CopyCollisionVector((CollVec4*)edge1,arg0[4]*lbl_805757B8,arg0[5]*lbl_805757B8,arg0[6]*lbl_805757B8,lbl_805757B4);
-CopyCollisionVector((CollVec4*)edge2,arg0[8]*lbl_805757B8,arg0[9]*lbl_805757B8,arg0[10]*lbl_805757B8,lbl_805757B4);
-CopyCollisionVector((CollVec4*)edge3,arg0[12]*lbl_805757B8,arg0[13]*lbl_805757B8,arg0[14]*lbl_805757B8,lbl_805757B4);
-len1=fn_803A1194(edge1);len2=fn_803A1194(edge2);len3=fn_803A1194(edge3);
-CopyCollisionVector((CollVec4*)center,(arg0[12]+(arg0[4]+arg0[8]))/2.0f+arg0[0],(arg0[13]+(arg0[5]+arg0[9]))/2.0f+arg0[1],(arg0[14]+(arg0[6]+arg0[10]))/2.0f+arg0[2],lbl_805757B4);
-CopyCollisionVector((CollVec4*)mid,(arg1[0]+arg1[4])/2.0f,(arg1[1]+arg1[5])/2.0f,(arg1[2]+arg1[6])/2.0f,lbl_805757B4);
-CopyCollisionVector((CollVec4*)extent,(arg1[4]-arg1[0])/2.0f,(arg1[5]-arg1[1])/2.0f,(arg1[6]-arg1[2])/2.0f,lbl_805757B4);
-CopyCollisionVector((CollVec4*)delta,mid[0]-center[0],mid[1]-center[1],mid[2]-center[2],lbl_805757B4);
-fn_803A1100(axis1,(f32*)arg0+4);fn_803A1100(axis2,(f32*)arg0+8);fn_803A1100(axis3,(f32*)arg0+12);
-d=fn_803796EC(axis1,delta);projection=fn_803796EC(axis1,extent);if(d>projection+(len1+arg1[8]))return 0;
-d=fn_803796EC(axis2,delta);projection=fn_803796EC(axis2,extent);if(d>projection+(len2+arg1[8]))return 0;
-d=fn_803796EC(axis3,delta);projection=fn_803796EC(axis3,extent);if(d>projection+(len3+arg1[8]))return 0;
-fn_803A1010(copy1,(void*)arg1);fn_803A1010(copy2,extent);fn_80377790(center,copy1,hit);
-fn_803A1240(axis1,(s32)hit,(s32)center);fn_803A1100(axis1,axis1);
-d=fn_8039DF18(axis1[2]*delta[2]+(axis1[0]*delta[0]+axis1[1]*delta[1]));
-total=fn_803796EC(edge3,axis1)+(fn_803796EC(edge1,axis1)+fn_803796EC(edge2,axis1));
-return !(d>arg1[8]+total);
+s32 fn_80376954(const f32 *arg0, const f32 *arg1)
+{
+  f32 fn_803A1194(void *);
+  M2C_UNK fn_803A1100(f32 *, f32 *);
+  f32 fn_803796EC(const void *, const void *);
+  M2C_UNK fn_803A1010(void *, void *);
+  f32 fn_80377790(void *, void *, f32 *);
+  M2C_UNK fn_803A1240(void *, s32, s32);
+  f32 fn_8039DF18(f32);
+  extern const f32 lbl_805757B4;
+  extern const f32 lbl_805757B8;
+  f32 copy2[4];
+  f32 copy1[4];
+  f32 center[4];
+  f32 mid[4];
+  f32 delta[4];
+  f32 axis1[4];
+  f32 axis2[4];
+  f32 axis3[4];
+  f32 edge1[4];
+  float new_var;
+  f32 edge2[4];
+  f32 edge3[4];
+  f32 extent[4];
+  f32 hit[4];
+  f32 len1;
+  f32 len2;
+  f32 len3;
+  f32 d;
+  f32 total;
+  f32 projection;
+  f32 az;
+  f32 ay;
+  f32 ax;
+  f32 bz;
+  f32 by;
+  f32 bx;
+  f32 cz;
+  f32 cy;
+  f32 cx;
+  CopyCollisionVector((CollVec4 *) edge1, arg0[4] * lbl_805757B8, arg0[5] * lbl_805757B8, arg0[6] * lbl_805757B8, lbl_805757B4);
+  CopyCollisionVector((CollVec4 *) edge2, arg0[8] * lbl_805757B8, arg0[9] * lbl_805757B8, arg0[10] * lbl_805757B8, lbl_805757B4);
+  CopyCollisionVector((CollVec4 *) edge3, arg0[12] * lbl_805757B8, arg0[13] * lbl_805757B8, arg0[14] * lbl_805757B8, lbl_805757B4);
+  len1 = fn_803A1194(edge1);
+  len2 = fn_803A1194(edge2);
+  len3 = fn_803A1194(edge3);
+  CopyCollisionVector((CollVec4 *) center, ((arg0[12] + (arg0[4] + arg0[8])) / 2.0f) + arg0[0], ((arg0[13] + (arg0[5] + arg0[9])) / 2.0f) + arg0[1], ((arg0[14] + (arg0[6] + arg0[10])) / 2.0f) + arg0[2], lbl_805757B4);
+  CopyCollisionVector((CollVec4 *) mid, (arg1[0] + arg1[4]) / 2.0f, (arg1[1] + arg1[5]) / 2.0f, (arg1[2] + arg1[6]) / 2.0f, lbl_805757B4);
+  new_var = (arg1[5] - arg1[1]) / 2.0f;
+  CopyCollisionVector((CollVec4 *) extent, (arg1[4] - arg1[0]) / 2.0f, new_var, (arg1[6] - arg1[2]) / 2.0f, lbl_805757B4);
+  CopyCollisionVector((CollVec4 *) delta, mid[0] - center[0], mid[1] - center[1], mid[2] - center[2], lbl_805757B4);
+  fn_803A1100(axis1, ((f32 *) arg0) + 4);
+  fn_803A1100(axis2, ((f32 *) arg0) + 8);
+  fn_803A1100(axis3, ((f32 *) arg0) + 12);
+  d = fn_803796EC(axis1, delta);
+  projection = fn_803796EC(axis1, extent);
+  if (d > (projection + (len1 + arg1[8])))
+  {
+    return 0;
+  }
+  d = fn_803796EC(axis2, delta);
+  projection = fn_803796EC(axis2, extent);
+  if (d > (projection + (len2 + arg1[8])))
+  {
+    return 0;
+  }
+  d = fn_803796EC(axis3, delta);
+  projection = fn_803796EC(axis3, extent);
+  if (d > (projection + (len3 + arg1[8])))
+  {
+    return 0;
+  }
+  fn_803A1010(copy1, (void *) arg1);
+  fn_803A1010(copy2, extent);
+  fn_80377790(center, copy1, hit);
+  fn_803A1240(axis1, (s32) hit, (s32) center);
+  fn_803A1100(axis1, axis1);
+  d = fn_8039DF18((axis1[2] * delta[2]) + ((axis1[0] * delta[0]) + (axis1[1] * delta[1])));
+  total = fn_803796EC(edge3, axis1);
+  total = total + (fn_803796EC(edge1, axis1) + fn_803796EC(edge2, axis1));
+  return !(d > (arg1[8] + total));
 }
 #pragma pop
 
@@ -11395,6 +11452,7 @@ if(!fn_8037A984(arg0,&cmd4,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x24),M
 #pragma pop
 
 #pragma global_optimizer off
+#pragma opt_strength_reduction off
 s32 fn_8037B180(void *arg0) {
  extern Cmd12 lbl_80439428;
  extern u8 lbl_803DA160[];
@@ -12703,8 +12761,8 @@ void fn_8037D88C(s32 arg0, s32 arg1) {
         M2C_FIELD(node, u32 *, 0x28)--;
         return;
     }
+    M2C_FIELD(node, u32 *, 0) = magic & 0x7FFFFFFF;
     block = M2C_FIELD(node, u8 **, 0xC);
-    M2C_FIELD(node, u32 *, 0) &= 0x7FFFFFFF;
     if (block != NULL) {
         M2C_FIELD(block, u8 **, 0x8) = M2C_FIELD(node, u8 **, 0x8);
     }
@@ -13019,6 +13077,8 @@ f32 fn_8037E0B4(void *arg0, f32 farg0)
   return (farg0 * ((*((f32 *) (((char *) arg0) + 8))) * farg0)) + ((temp_f5 * ((*((f32 *) (((char *) arg0) + 0))) * temp_f5)) + (temp_f5 * ((lbl_805757D8 * farg0) * (*(new_var = (f32 *) (((char *) arg0) + (4 ^ 0)))))));
 }
 
+#pragma push
+#pragma opt_common_subs off
 void fn_8037E0EC(f32 *dst, const f32 *src, f32 x, f32 y) {
 extern f32 lbl_805757D0, lbl_805757D8, lbl_805757E0, lbl_805757E4, lbl_805757E8;
 f32 a[3], b[3], c[3];
@@ -13038,8 +13098,8 @@ f32 cross;
 a[2]=xx;
 cross=twoX*y+yy;
 b[2]=cross;
-b[1]=k2*y+(k4*x*y-twoYY);
 b[0]=cross-k2*y;
+b[1]=k2*y+(k4*x*y-twoYY);
 a[0]=k1+(xx-k2*x);
 a[1]=k3*xx+twoX;
 c[0]=twoYY;
@@ -13066,6 +13126,7 @@ dst[2]=d2; dst[6]=d6; dst[10]=d10;
 }
 dst[15]=src[3];
 }
+#pragma pop
 
 #pragma dont_inline off
 f32 *fn_8037E240(f32 *arg0) {
@@ -13437,10 +13498,10 @@ void fn_8037EAF8(void *arg0, void *arg1, f32 t) {
 void fn_8037EB04(void *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  f64 fn_80224580(f32,f32);
  extern f32 lbl_805757E8,lbl_805757F4,lbl_805757D4,lbl_805757D8,lbl_805757E0,lbl_805757D0;
- s32 i;
  f32 h[4],t2,t3,threeT2,startTime,endTime;
  u8 *base;
  f32 *pos;
+ s32 i;
  if(t<lbl_805757E8)t=lbl_805757E8;
  else { f32 end=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);if(t>=end)t=end-lbl_805757F4; }
  if(M2C_FIELD(arg0,s32*,0x20)||M2C_FIELD(arg0,s32*,0x24)) {
@@ -13474,6 +13535,7 @@ base=M2C_FIELD(arg0,u8**,0x14);pos=(f32*)(base+12);
  *arg2=h[0]*M2C_FIELD(pos,f32*,(i*0x58))+h[1]*M2C_FIELD(pos,f32*,((i+1)*0x58))+h[2]*M2C_FIELD(base+(i*0x58),f32*,44)+h[3]*M2C_FIELD(base+((i+1)*0x58),f32*,28);
 base=M2C_FIELD(arg0,u8**,0x14);pos=(f32*)(base+16);
  *arg3=h[0]*M2C_FIELD(pos,f32*,(i*0x58))+h[1]*M2C_FIELD(pos,f32*,((i+1)*0x58))+h[2]*M2C_FIELD(base+(i*0x58),f32*,48)+h[3]*M2C_FIELD(base+((i+1)*0x58),f32*,32);
+ (void)0;
 }
 void fn_8037ED84(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 arg_sp8) {
 #pragma global_optimizer reset
@@ -15859,12 +15921,12 @@ s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma scheduling 7400
 void *fn_803837CC(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B48[],lbl_8056B760[];
 Param80382E3C s;
-s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
+s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0; void *b;
 if(!arg1 || !arg0)return NULL;
 if(!arg2)arg2=lbl_8056B760;
 v0=M2C_FIELD(arg0,s32*,0);
@@ -15896,7 +15958,8 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
 *(void*volatile*)&s.a=lbl_80439B48;
-*(void*volatile*)&s.b=lbl_8056B740;
+b=lbl_8056B740;
+*(void*volatile*)&s.b=b;
 *(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
@@ -15907,7 +15970,7 @@ return s.result;
 #pragma push
 #pragma cplusplus on
 #pragma opt_propagation off
-extern "C" s32 fn_803838E4(const void *arg0, const void *arg1) {
+extern "C" s32 fn_803838E4(void *arg0, void *arg1) {
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
 u32 count=M2C_FIELD(arg1,u32*,0x10);
