@@ -1391,6 +1391,7 @@ void fn_8033A300(SeqTrack *arg0) {
 #pragma dont_inline on
 #pragma opt_propagation off
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 f32 fn_8033A3A0(void *arg0) {
 extern const f32 lbl_803D8558[];
 extern f32 lbl_804266B8[252];
