@@ -257,6 +257,7 @@ static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
 }
 extern u8 lbl_804D89B0[136], lbl_804DB6A0[944];
 typedef struct BteFlowSpec { u32 words[6]; } BteFlowSpec;
+typedef struct BteFlowSpecFields { u8 qos_flags; u8 service_type; u32 token_rate; u32 token_bucket_size; u32 peak_bandwidth; u32 latency; u32 delay_variation; } BteFlowSpecFields;
 typedef struct BteWordPair { u32 first, second; } BteWordPair;
 typedef struct BteWordQuad { u32 w[4]; } BteWordQuad;
 typedef struct BtePacket { u16 event, length, offset, layer; u8 data[1]; } BtePacket;
@@ -1581,7 +1582,7 @@ void fn_802DAEF0(s32 arg0) {
  for(i=0;i<lbl_804D8B74[0x4D];i++) fn_802E03D8(lbl_804D8B74+i*11,fn_802DB35C);
  }
  if(M2C_FIELD(lbl_804D8B74,u16 *,0x70)) {
- ((void (*)(s32,s32,s32,void (*)(s32),void *))fn_802D92DC)((s32)(lbl_804D8B74+0x54),0,M2C_FIELD(lbl_804D8B74,u16 *,0x70)*1000+(M2C_FIELD(lbl_804D8B74,void (**)(s32),0x5C)=fn_802DAEF0,0),fn_802DAEF0,lbl_804D8B74);
+ ((void (*)(s32,s32,s32,void (*)(s32),void *))fn_802D92DC)((s32)(lbl_804D8B74+0x54),0,M2C_FIELD(lbl_804D8B74,u16 *,0x70)*1000,M2C_FIELD(lbl_804D8B74,void (**)(s32),0x5C)=fn_802DAEF0,lbl_804D8B74);
  }
 }
 #pragma scheduling reset
@@ -7362,14 +7363,17 @@ void fn_802E9950(void *arg0) {
 #pragma push
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
- u8 status=arg0[0];
- u16 handle=arg0[1]+(arg0[2]<<8);
- M2C_FIELD(&spec,u8*,0)=arg0[3];
- M2C_FIELD(&spec,u8*,1)=arg0[4];
- spec.words[1]=arg0[5]+(arg0[6]<<8)+(arg0[7]<<16)+(arg0[8]<<24);
- spec.words[3]=arg0[9]+(arg0[10]<<8)+(arg0[11]<<16)+(arg0[12]<<24);
- spec.words[4]=arg0[13]+(arg0[14]<<8)+(arg0[15]<<16)+(arg0[16]<<24);
- spec.words[5]=arg0[17]+(arg0[18]<<8)+(arg0[19]<<16)+(arg0[20]<<24);
+ u16 handle;
+ u8 status;
+ u8 *p=arg0;
+ status=*p++;
+ handle=((u16)(*p)+(((u16)(*(p+1)))<<8)); p+=2;
+ M2C_FIELD(&spec,u8*,0)=*p++;
+ M2C_FIELD(&spec,u8*,1)=*p++;
+ spec.words[1]=(((u32)(*p))+((((u32)(*(p+1))))<<8)+((((u32)(*(p+2))))<<16)+((((u32)(*(p+3))))<<24)); p+=4;
+ spec.words[3]=(((u32)(*p))+((((u32)(*(p+1))))<<8)+((((u32)(*(p+2))))<<16)+((((u32)(*(p+3))))<<24)); p+=4;
+ spec.words[4]=(((u32)(*p))+((((u32)(*(p+1))))<<8)+((((u32)(*(p+2))))<<16)+((((u32)(*(p+3))))<<24)); p+=4;
+ spec.words[5]=(((u32)(*p))+((((u32)(*(p+1))))<<8)+((((u32)(*(p+2))))<<16)+((((u32)(*(p+3))))<<24)); p+=4;
  fn_802E01C4(status,handle,&spec);
 }
 #pragma pop
@@ -11947,8 +11951,8 @@ void fn_802F5708(void *arg0,u16 arg1,s32 arg2,u16 arg3,u16 arg4) {
  void *fn_802F5644(u16,s32,s32,s32);
  void fn_802F3974(void*,s32,void*);
  u16 len;
- u8 *p;
  u8 *q;
+ u8 *p;
  if(arg1==1) len=2;
  else len=arg1==2?4:0;
  p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),(u16)(len+2),1,arg2);
