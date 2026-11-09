@@ -886,10 +886,9 @@ fn_802D8EF8((s32)fn_802DB4AC);
 void fn_802D96B4(void) {
 extern const u8 lbl_805753D0[8]; M2C_UNK fn_802E2BAC(u8,M2C_UNK,M2C_UNK); M2C_UNK fn_802E3028(u8,M2C_UNK,M2C_UNK); void fn_802DBF14(void);u16 fn_802DFBEC(void);void fn_802DB2D4(void);void fn_802D9764(void);
 u8 *timer;
-void (*cb)(void);
 fn_802F1B90(lbl_805753D0,0);fn_802D9310();fn_802E2BAC(0,0,0);fn_802E3028(0,0,0);fn_802DBF14();
-if(fn_802DFBEC()==0) { cb=fn_802DB2D4; timer=lbl_804D8B74+0x74; M2C_FIELD(timer,void(**)(void),8)=cb;fn_802D92DC((s32)timer,0,1000); }
-else {cb=fn_802D9764; timer=lbl_804D8B74+0x74;lbl_804D8B74[0x72]=1;M2C_FIELD(timer,void(**)(void),8)=cb;fn_802D92DC((s32)timer,0,5000);}
+if(fn_802DFBEC()==0) { timer=lbl_804D8B74+0x74; M2C_FIELD(timer,void(**)(void),8)=fn_802DB2D4;fn_802D92DC((s32)timer,0,1000); }
+else {timer=lbl_804D8B74+0x74;lbl_804D8B74[0x72]=1;M2C_FIELD(timer,void(**)(void),8)=fn_802D9764;fn_802D92DC((s32)timer,0,5000);}
 }
 #pragma pop
 void fn_802D9764(void) {
@@ -8115,8 +8114,9 @@ void fn_802EB488(u8 *arg0) {
 
 s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 a0,a1,a2; u8 *p=fn_802D5BC0(2); if(!p)return 0;
- M2C_FIELD(p,s16*,2)=8; M2C_FIELD(p,s16*,4)=0;
+ u16 len,off; u8 a0,a1,a2; u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ len=8; off=0;
+ M2C_FIELD(p,u16*,2)=len; M2C_FIELD(p,u16*,4)=off;
  a2=a[2]; p[8]=1; a1=a[1]; p[9]=4; a0=a[0]; p[10]=5;
  p[11]=a2;p[12]=a1;p[13]=a0;p[14]=b;p[15]=c;
  fn_802E96E8(p);return 1;
@@ -14698,8 +14698,8 @@ if(M2C_FIELD(arg0,u8 *,0x6D)!=0) flag=0;
 bits=(flag*2)&0xFE;
 buffer=fn_802D5BC0(2);
 if(buffer) {
-p=buffer+0x11;
 M2C_FIELD(buffer,u16 *,4)=9;
+p=buffer+8+M2C_FIELD(buffer,u16 *,4);
 p[1]=0x73;
 p[0]=bits|1|((arg1&255)<<2);
 p[2]=1;
@@ -14737,13 +14737,6 @@ fn_802FD638(arg0,(s32)buffer);
 
 #pragma push
 #pragma global_optimizer on
-static inline void BteFillCmd802FBA98(u8 *p, u8 hdr, u8 op) {
-    u8 fn_802FCEBC(u16,u8*,u8);
-    p[0]=hdr;
-    p[1]=op;
-    p[2]=1;
-    p[3]=fn_802FCEBC(3,p,op);
-}
 void fn_802FBA98(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
