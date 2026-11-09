@@ -423,7 +423,7 @@ config->scale=scale;
 #pragma push
 #pragma opt_common_subs off
 void fn_801D7708(void *arg0) {
-    extern f32 lbl_80573BE0;
+    extern F32_80573BE0 lbl_80573BE0;
     extern u32 lbl_8043B210[];
     f32 z;
     f32 t;
