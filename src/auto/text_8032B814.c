@@ -262,7 +262,7 @@ void fn_8032BCD0(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + ((arg2 * 2) & 0xFFFFFFFC)), s32 *, 0xD8);
 }
 
-void fn_8032BCF0(Obj8032B814 *arg0, u32 arg1, Color8032B814 *arg2) {
+void fn_8032BCF0(Obj8032B814 *arg0, u32 arg1, const Color8032B814 *arg2) {
     Color8032B814 color = *arg2;
 
     arg0->colors[arg1 >> 1].c[0] = color.c[0];
@@ -416,7 +416,7 @@ extern "C" void fn_8032BD70(void *arg0) {
         f1 = box[2];
         f0 = box[0];
         f29 = f1 - f0;
-        fn_80330A20(&state, box[0], box[1]);
+        fn_80330A20(&state, ((Rect32 *)box)->l, ((Rect32 *)box)->t);
         count = M2C_FIELD(arg0, u16 *, 0xFA);
         if(count>0) {
         f31 = tbl[0];
@@ -463,7 +463,7 @@ Context32 ctx={writer,start,0,0,0};
 Reader32 reader;
 Rect32 saved,rect;
 u16 (Reader32::*next)()=fn_8032FA00(writer)->next;
-s32 spaced=0;u16 *previous=0;f32 x=lbl_803D84A0[0];
+s32 spaced=0;u16 *previous=0;f32 x=lbl_803D84A0[0];f32 lim=limit;
 reader.p=(u16 *)spaced;reader.next=next;
 out->l=x;out->r=x;
 f32 h=fn_80335280(writer);f32 zero=lbl_803D84A0[0];out->t=zero>h?h:zero;
@@ -483,7 +483,7 @@ out->t=out->t>rect.t?rect.t:out->t;
 out->r=out->r<rect.r?rect.r:out->r;
 out->b=out->b<rect.b?rect.b:out->b;
 x=fn_80330A70(writer);
-if(out->r-out->l>limit) {*overflow=1;break;}
+if(out->r-out->l>lim) {*overflow=1;break;}
 if(result==4)return count;
 if(result==1)spaced=0;
 else if(result==2)spaced=1;
@@ -495,7 +495,7 @@ if(fn_803308C0(writer))x+=fn_803308D0(writer);
 else {f32 scale=fn_80330680(writer);f32 w=(f32)fn_8032FA00(writer)->width(ch);f32 advance=w*scale;x+=advance;}
 f32 left=out->l;if(left>x)left=x;
 f32 right=out->r;out->l=left;if(right<x)right=x;out->r=right;
-if(out->r-out->l>limit){*overflow=1;break;}
+if(out->r-out->l>lim){*overflow=1;break;}
 }
 previous=reader.p;ch=(reader.*reader.next)();saved=*out;
 }
