@@ -4139,6 +4139,7 @@ s32 fn_80169A2C(void *arg0, s32 arg1, s32 arg2) {
     return lvl == 0 ? 0 : lvl - 1;
 }
 
+#pragma opt_propagation reset
 s32 fn_80169C08(void *arg0) {
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
