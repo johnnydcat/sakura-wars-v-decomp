@@ -858,7 +858,7 @@ void fn_802D9560(void **arg0) { M2C_UNK fn_802D5CB0(s32); void *p=*arg0; if(p) {
 
 void fn_802D95A4(void *arg0) {
 M2C_UNK memset(void*,s32,s32); void *memcpy(void*,const void*,u32);
-s32 fn_802E2184(void*); s32 fn_802E616C(BteFlowSpec*); void fn_802DFB04(BtePacketTypes); s32 fn_802E2474(u16); void fn_802DF738(u16);
+s32 fn_802E2184(void*); typedef BteFlowSpec Arg802E616C; s32 fn_802E616C(Arg802E616C*); void fn_802DFB04(BtePacketTypes); s32 fn_802E2474(u16); void fn_802DF738(u16);
 s32 fn_802E0180(s32); s32 fn_802E20B0(void (*)(u8*,u8*));
 void fn_802DAFE4(void*,s32,s32,s32,s8); void fn_802DAE8C(s32); void fn_802DB6E4(s32,u32,u32,u8*);
 void fn_802DBEAC(void); void fn_802F1CAC(void); s32 fn_802EA404(void);
@@ -1651,13 +1651,14 @@ void fn_802DB2D4(void) {
 void fn_802DB2F0(u8 *arg0) {
     void fn_802D8E14(void *, void *);
     u8 evt[8];
-    u8 *p = arg0;
+    void (*cb)(s32, void *);
 
-    if (p[0] == 0) {
-        fn_802D8E14(evt, p + 3);
+    if (arg0[0] == 0) {
+        fn_802D8E14(evt, arg0 + 3);
         evt[6] = 1;
-        evt[7] = p[2];
-        (*(void (**)(u8, void *))(lbl_804D8B74 + 0x50))(7, evt);
+        evt[7] = arg0[2];
+        cb = *(void (**)(s32, void *))(lbl_804D8B74 + 0x50);
+        cb(7, evt);
     }
 }
 #pragma pop
@@ -6249,9 +6250,9 @@ s32 fn_802E60E4(void *arg0) {
 #pragma scheduling 750
 s32 fn_802E616C(BteFlowSpec *arg0) {
  extern u8 lbl_8041C240[];
- u8 level;
- *(BteFlowSpec *)(lbl_804D8ED8+0x190C)=(level=lbl_804D8ED8[0x27C0],*arg0);
- if(level>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
+ u8 *base = lbl_804D8ED8;
+ *(BteFlowSpec *)(base+0x190C)=*arg0;
+ if(base[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
  return 1;
 }
 #pragma scheduling reset
@@ -8599,12 +8600,10 @@ fn_802E96E8(p);
 s32 fn_802ECD38(u8 b) {
     void *fn_802D5BC0(s32); void fn_802E96E8(void *);
     u8 *p;
-    u16 off;
 
     if (!(p = fn_802D5BC0(2))) return 0;
-    off = 0;
     *(u16 *)(p + 2) = 4;
-    *(u16 *)(p + 4) = off;
+    *(u16 *)(p + 4) = 0;
     p[8] = 0xA;
     p[9] = 0xC;
     p[10] = 1;
@@ -8754,6 +8753,7 @@ void fn_802ED268(void *arg0, u16 arg1, u16 arg2) {
 }
 
 #pragma push
+#pragma opt_lifetimes off
 #pragma scheduling 604
 s32 fn_802ED2AC(u8 b) {
 void *fn_802D5BC0(s32); void fn_802E96E8(void *);
