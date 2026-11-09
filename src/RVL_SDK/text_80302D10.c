@@ -5362,7 +5362,7 @@ s32 fn_8030BA40(s32 arg0) {
 }
 
 #pragma opt_lifetimes off
-s32 fn_8030BA50(void *arg0) {
+s32 fn_8030BA50(Arg8030BA50 arg0) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
 extern s32 lbl_8056F780, lbl_8057055C, lbl_80570560, lbl_80570568;
