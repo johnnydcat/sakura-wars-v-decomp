@@ -11210,7 +11210,8 @@ s32 fn_80308C10(void *);
 void *arg0=object;
 u32 start;
 u8 *p=lbl_804552B8;
-u8 *msg, *sub;
+u8 *msg;
+s32 *sub;
 u32 now, elapsed, wrap;
 s32 result;
 void (*cb)(s32,u8*,void*);
@@ -11220,9 +11221,9 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=p+12; SetWord8023F7E4(sub,1);
+sub=(s32*)(p+12)+2; *sub=1;
 result=fn_80308C10((u8*)arg0+0x28);
-SetWord8023F7E4(sub,0);
+*sub=0;
 if(result<0) {
 msg=lbl_803CD380+0x16f;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -11242,7 +11243,7 @@ if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; M2C_FIELD(sub,u8*,4)=0;
+M2C_FIELD(arg0,u8*,2)=0; M2C_FIELD(p+12,u8*,4)=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
@@ -11464,7 +11465,6 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u16 *, 0x50) = 0;
         M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
@@ -15144,6 +15144,8 @@ u8 *p;
 s32 i;
 s32 h;
 u32 addr, end, mid;
+u16 one = 1;
+u16 ten = 10;
 if ((u8 *)arg0 == NULL) return;
 if (arg1 == ((u8 *)arg0 == NULL ? -1 : (((u8 *)arg0)[1] >> 1) & 1)) return;
 fn_8024750C();
@@ -15162,14 +15164,14 @@ addr = M2C_FIELD(p, u32 *, 0x10) + 0x80000000;
 end += addr;
 mid = addr + arg1;
 end -= 2;
-cmd[0] = 1;
-cmd[1] = 10;
+cmd[0] = one;
+cmd[1] = ten;
 cmd[2] = addr >> 17;
-cmd[3] = (u16)(addr >> 1);
+cmd[3] = addr >> 1;
 cmd[4] = end >> 17;
-cmd[5] = (u16)(end >> 1);
+cmd[5] = end >> 1;
 cmd[6] = mid >> 17;
-cmd[7] = (u16)(mid >> 1);
+cmd[7] = mid >> 1;
 fn_8035D890(h, cmd);
 fn_8035D820(M2C_FIELD(p, s32 *, 8), 1);
 }
@@ -17158,7 +17160,7 @@ void fn_8024B954(void *a, void *b, void *c) {
 
 extern f32 lbl_803CE9F0[];
 void fn_8024BAC8(void *arg0, void *arg1) {
-    const f32 *m = arg0;
+    f32 *m = arg0;
     f32 *out = arg1;
     f32 m02, m11, m21, m00, m01, m10, m12, m20, m22, det, s;
     f32 m01m10, m02m10, m02m11;
@@ -31502,26 +31504,23 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
     u8 *entry;
-    s32 *dst;
+    CfgSlot_80270088 *dst;
 
     if (CheckCfg_80270088(arg1) != 0) {
         return fn_80272BE8(arg0, 0xFF000408);
     }
     entry = (u8 *)arg0 + SelectSlot_80270088(arg0) * 0x74;
-    dst = (s32 *)(entry + 0x13C8);
     if (M2C_FIELD(entry, s32 *, 0x13B8) != 4) {
         return fn_80272BE8(arg0, 0xFF000409);
     }
+    dst = (CfgSlot_80270088 *)(entry + 0x13C8);
     arg0 = (u32)arg1[1] != 0;
     fn_80272DCC(&sp8);
     M2C_FIELD(entry, s32 *, 0x13BC) = arg0;
-    *(Cfg24_80270088 *)dst = *(Cfg24_80270088 *)arg1;
-    dst[6] = 0;
-    dst[7] = 0;
-    dst[8] = 0;
-    dst[9] = 0;
+    dst->cfg = *(Cfg24_80270088 *)arg1;
+    dst->w[0] = dst->w[1] = dst->w[2] = dst->w[3] = 0;
     fn_80272DD0(&sp8);
-    fn_8027D944(dst + 10);
+    fn_8027D944(dst + 1);
     return 0;
 }
 #pragma pop
@@ -35389,9 +35388,8 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     void fn_802708D4(void *, s32, s32);
     s32 fn_80272BE8(s32, s32);
     void fn_8027C910(void *, s32, s32);
-    struct Copy44 { s32 w[11]; };
-    struct Copy44 *src;
-    struct Copy44 *dst;
+    s32 *src;
+    s32 *dst;
     s32 *state;
     s32 prev;
     s32 t0;
@@ -35399,12 +35397,22 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     s32 delta;
     s32 err;
 
-    src = (struct Copy44 *)((u8 *)arg0 + 0xE58);
-    dst = (struct Copy44 *)((u8 *)arg0 + 0xE84);
+    src = (s32 *)((u8 *)arg0 + 0xE58);
+    dst = (s32 *)((u8 *)arg0 + 0xE84);
     state = M2C_FIELD(arg0, s32 **, 0x2068);
     prev = *state;
     if (M2C_FIELD(arg0, s32 *, 0xE7C) < M2C_FIELD(arg0, s32 *, 0xED4)) {
-        *dst = *src;
+        dst[0] = src[0];
+        dst[1] = src[1];
+        dst[2] = src[2];
+        dst[3] = src[3];
+        dst[4] = src[4];
+        dst[5] = src[5];
+        dst[6] = src[6];
+        dst[7] = src[7];
+        dst[8] = src[8];
+        dst[9] = src[9];
+        dst[10] = src[10];
     }
     t0 = fn_80243920((void *)arg1, 0, 1);
     t1 = ((s32 (*)(s32, s32))fn_80257DA4)(prev, arg1);
