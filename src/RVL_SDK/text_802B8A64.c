@@ -12406,8 +12406,8 @@ s32 fn_802D82A0(void) {
 u16 fn_802D82B0(s32 type,u8 *data,u16 size,u16 *unused) {
  M2C_UNK memcpy(void *,void *,s32);
  extern u8 lbl_804D5140[];
- u8 *packet0,*aligned0,*packet2,*aligned2;
  s32 result=0;
+ u8 *packet2,*aligned2,*aligned0,*packet0;
  if(lbl_804D5140[0x29]!=2)return 0;
  switch(type) {
  case 0:
