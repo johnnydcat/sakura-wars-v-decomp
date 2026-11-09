@@ -321,7 +321,7 @@ void *fn_801D7408(void *arg0, s32 arg1) {
 }
 
 void fn_801D7474(void *arg0) {
-    extern f32 lbl_80573BE0;
+    extern F32_80573BE0 lbl_80573BE0;
     f32 temp_f0;
     s32 temp_r4;
     u32 temp_r0;
