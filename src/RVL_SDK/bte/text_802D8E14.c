@@ -8690,7 +8690,7 @@ void fn_802ECE0C(void *arg0,u32 count,s32 arg2,s32 arg3) {
 #pragma optimization_level 4
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 603
+#pragma scheduling 604
 #pragma opt_lifetimes off
 s32 fn_802ECFCC(u8 *a, u8 b) {
     void *fn_802D5BC0(s32);
