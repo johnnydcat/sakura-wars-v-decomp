@@ -1,7 +1,6 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-typedef struct Rec803BD4E0 { u8 b[0x1C]; } Rec803BD4E0;
 static inline void CopyActor732C(void *dst, void *src) {
  M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(src,f32*,0x98);
  M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(src,f32*,0x9C);
