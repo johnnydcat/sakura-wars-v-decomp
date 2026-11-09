@@ -862,7 +862,6 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 typedef Triple BteLblType[];
-inline void Triple_Set(Triple *dst, Triple *src) { *dst = *src; }
 #pragma push
 #pragma pool_data on
 void fn_800D1F78(void *); void fn_800D1FEC(void *); void fn_800D2064(void *); void fn_800D2174(void *); void fn_800D2C44(void *); void fn_800D25A8(void *); void fn_800D28EC(void *); void fn_800D29B0(void *);
@@ -19148,6 +19147,7 @@ extern "C" void fn_800C8A48(void *arg0) {
 #pragma dont_inline off
 extern const f32 lbl_80571F98,lbl_80571F9C,lbl_80571FA0;
 extern u8 lbl_80570B6C;
+struct CmpFields { char pad[0x5c]; s32 f5c; s32 f60; };
 s32 a,b,count,direction,old,id;void *node;u32 flags;
 switch(M2C_FIELD(arg0,s32*,0x4c)){
 case 0:if(M2C_FIELD(arg0,s32*,0xa8)){fn_800C91EC(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F98;}M2C_FIELD(arg0,s32*,0x4c)++;break;
@@ -19156,8 +19156,8 @@ if(M2C_FIELD(arg0,s32*,0x50)==0 && M2C_FIELD(arg0,s32*,0x54)==-1){SetStateDA7B8(
 M2C_FIELD(arg0,s32*,0x4c)++;break;
 case 2:
 if(M2C_FIELD(arg0,s32*,0x58)){
-fn_800C9264(arg0,&a,0);if(a!=M2C_FIELD(arg0,s32*,0x5c)){fn_800C9520(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}
-else{fn_800C9264(arg0,0,&b);if(b!=M2C_FIELD(arg0,s32*,0x60)){fn_800C95B0(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}}}
+fn_800C9264(arg0,&a,0);if(a!=((CmpFields*)arg0)->f5c){fn_800C9520(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}
+else{fn_800C9264(arg0,0,&b);if(b!=((CmpFields*)arg0)->f60){fn_800C95B0(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}}}
 M2C_FIELD(arg0,s32*,0x4c)++;break;
 case 3:if(!M2C_FIELD(arg0,s32*,0x58)){fn_800C93A0(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}M2C_FIELD(arg0,s32*,0x4c)++;break;
 case 4:fn_800C9640(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;M2C_FIELD(arg0,s32*,0x4c)++;break;
