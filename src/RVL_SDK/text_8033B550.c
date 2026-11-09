@@ -4378,6 +4378,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
 void fn_80340C20(s32 arg0, s32 arg1) {
     struct Chan { u8 b[0x578]; };
     struct G { struct Chan ch[4]; u8 pad[0x1610 - 0x15E0]; f64 a[4]; f64 c[4]; };
+    extern struct G lbl_804E8200_g;
     extern u8 lbl_804E8200[];
     extern f64 lbl_805754E0;
     extern u8 lbl_8057067A, lbl_8057067B, lbl_8057067C, lbl_8057067D, lbl_8057067E;
@@ -4385,15 +4386,14 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     void fn_80340F00();
     s32 fn_802C2E40(s32, void (*)(void));
     void fn_802C7410(s32);
+    struct G *g;
     u8 *p;
-    f64 v;
     u32 off;
     u32 i;
     void (*cb)(s32, s32);
-    f64 *d1;
-    f64 *d2;
 
-    p = ((struct G *)lbl_804E8200)->ch[arg0].b;
+    g = (struct G *)lbl_804E8200;
+    p = (u8 *)&g->ch[0] + arg0 * 0x578;
     if (arg1 == 0) {
         M2C_FIELD(p, u32 *, 0x570) = 0;
         M2C_FIELD(p, u8 *, 0x574) = 1;
@@ -4403,9 +4403,8 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         M2C_FIELD(p, u8 *, 0x557) = 0;
         M2C_FIELD(p, u8 *, 0x559) = 0;
         if (arg0 == 3) {
-            v = lbl_805754E0;
-            d1 = ((struct G *)lbl_804E8200)->a;
-            d2 = ((struct G *)lbl_804E8200)->c;
+            f64 *d1 = g->a;
+            f64 *d2 = g->c;
             lbl_8057067E = 0;
             lbl_8057067D = 0;
             lbl_8057067C = 0;
@@ -4413,8 +4412,8 @@ void fn_80340C20(s32 arg0, s32 arg1) {
             lbl_80570678 = 0;
             lbl_8057067B = 0;
             for (i = 0; i < 4; i++) {
-                d1[i] = v;
-                d2[i] = v;
+                d1[i] = lbl_805754E0;
+                d2[i] = lbl_805754E0;
             }
         }
     } else {
@@ -10063,35 +10062,35 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     char *strcpy(char *, const char *);
     u32 strlen(const char *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    s32 *argv;
     u8 *s;
     u8 *top;
     s32 *dst;
     u32 j;
     s32 n;
     u32 offset;
+    u8 *base;
 
-    memset(arg0, 0, 0x2000);
-    argv = arg2;
+    base = arg0;
+    memset(base, 0, 0x2000);
     if (arg1 == 0) {
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+        M2C_FIELD(base, s32 *, 8) = 0;
     } else {
-        top = (u8 *)arg0 + 0x2000;
+        top = base + 0x2000;
         n = arg1;
         while (--arg1 >= 0) {
-            s = (u8 *)argv[arg1];
+            s = (u8 *)arg2[arg1];
             top -= strlen((char *)s) + 1;
             strcpy((char *)top, (char *)s);
-            argv[arg1] = (s32)(top - (u8 *)arg0);
+            arg2[arg1] = top - base;
         }
-        offset=(u32)(top-(u8 *)arg0)&~3;
-        dst=(s32 *)((u8 *)arg0+offset);
-        dst-=n+1;
+        offset = (u32)(top - base) & ~3;
+        dst = (s32 *)(base + offset);
+        dst -= n + 1;
         for (j = 0; j < n + 1; j++) {
-            dst[j] = argv[j];
+            dst[j] = arg2[j];
         }
         dst[-1] = n;
-        M2C_FIELD(arg0, s32 *, 8) = (s32)((u8 *)dst - 4 - (u8 *)arg0);
+        M2C_FIELD(base, s32 *, 8) = (u8 *)(dst - 1) - base;
     }
     return 1;
 }
