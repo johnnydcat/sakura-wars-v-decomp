@@ -1504,6 +1504,8 @@ static inline u32 VIGetCurrentFieldEvenOdd(void) {
     return ((u32)equ << __cntlzw(equ ^ nhalf)) >> 31;
 }
 
+static volatile u16 __VIRegsBA380[59] : 0xCC002000;
+
 static inline s32 VISetRegsBA380(u8 *base) {
     extern volatile u32 lbl_80570280;
     extern volatile u32 lbl_80570288;
