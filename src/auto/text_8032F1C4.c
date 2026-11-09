@@ -1376,7 +1376,7 @@ found:
     return *GetCharWidthsFromIndex(arg0, (u16) glyph != 0xFFFF ? glyph : M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u16 *, 2));
 }
 
-typedef void *Arg80331B90;
+typedef const void *Arg80331B90;
 void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
     s32 fn_80331AC0(void *, void *, u32);
     void fn_80331B90(Arg80331B90, s32, u16);
