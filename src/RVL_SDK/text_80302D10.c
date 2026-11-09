@@ -2460,7 +2460,7 @@ extern u32 lbl_804E5D00[];
 M2C_UNK level;
 level=OSDisableInterrupts();
 if(lbl_805704A0==0) M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
-else M2C_FIELD((lbl_805704A0-1)*0x14+__ErrorInfo,u32*,0x28)=arg0;
+else *(u32*)((lbl_805704A0-1)*0x14+((u8*)__ErrorInfo+0x28))=arg0;
 OSRestoreInterrupts(level);
 if(arg0==0x10)fn_80309DF0(0x1234568,(void(*)(s32,s32))fn_80304B20);
 else if(arg0==0x20)fn_80309DF0(0x1234569,(void(*)(s32,s32))fn_80304B20);
