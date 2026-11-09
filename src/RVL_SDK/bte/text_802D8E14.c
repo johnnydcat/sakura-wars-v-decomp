@@ -5772,7 +5772,7 @@ void fn_802E505C(s32 arg0) {
 void fn_802E510C(u8 status,u8 handle,u8 mode,u16 interval) {
  s32 fn_802E6084(void);
  s32 fn_802EBFD8(s32,u16);
- s32 fn_802EC0E4(u8,s8);
+ s32 fn_802EC0E4(BteHandleC0E4,s8);
  s32 fn_802EC9DC(void*,s8);
  s32 fn_802E4E28(u32,u8,void*);
  u8 *link;
