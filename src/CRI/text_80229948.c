@@ -31614,11 +31614,6 @@ s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma opt_propagation off
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 CriPosInRange_802704B0(u32 pos, u32 *r){ return pos>=r[0] && pos<r[0]+r[1]; }
-#pragma pop
 s32 fn_802704B0(void *arg0,s32 arg1,s32 arg2,s32 arg3){
  typedef struct { s32 pad0; void ***obj; u8 pad8[0x10]; u32 pos; s32 len; s32 cnt0; s32 cnt1; u8 pad28[0x74-0x28-0xC]; } St;
  typedef struct { u8 pad0[0xC]; St st; } Ch;
