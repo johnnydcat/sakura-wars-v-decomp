@@ -4099,8 +4099,8 @@ void fn_802E1728(void) {
     if (lbl_804D8ED8[0x27C0] >= 4U) {
         fn_802D8780((void *) 0xD0003, lbl_8041BAC0);
     }
-    if (M2C_FIELD(lbl_804D8ED8, void (**)(s32), 0x620)) {
-        cb = M2C_FIELD(lbl_804D8ED8, void (**)(s32), 0x620);
+    cb = M2C_FIELD(lbl_804D8ED8, void (**)(s32), 0x620);
+    if (cb) {
         M2C_FIELD(lbl_804D8ED8, void **, 0x620) = 0;
         cb(0);
         return;
@@ -7781,7 +7781,7 @@ fn_802F16D4(arg1,p+0x24);
 #pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
-#pragma scheduling 7400
+#pragma scheduling 604
 void fn_802EA740(u16 arg0, s32 arg1) {
   M2C_UNK fn_802D5CB0(s32);
   void *fn_802D6360(void *);
