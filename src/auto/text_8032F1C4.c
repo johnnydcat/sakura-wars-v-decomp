@@ -2,7 +2,7 @@
 #include "common.h"
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 extern const f32 lbl_803D84F8[], lbl_803D84FC[];
-const f64 lbl_803D8510 = 4503599627370496.0;
+extern const f64 lbl_803D8510;
 void fn_80336F20(void*,f32*,s32,s32);
 M2C_UNK fn_80220720();
 M2C_UNK fn_8032F9B0();
@@ -1745,6 +1745,7 @@ s32 fn_80335360(void *);
 f32 f0, f2, f4, f5, f6, f7, f30;
 f32 temp_f0, temp_f1, temp_f3, temp_f4, var_f31;
 s32 temp_r31, temp_r4;
+void *temp_r30;
 void *r29;
 void *r31;
 void *r30;
@@ -1761,29 +1762,29 @@ f0 = fn_80330A80(r30) + fn_803307E0(arg3[0]);
 f6 = rect[1];
 f7 = rect[0];
 f5 = rect[2];
-rect[1] = (f32)__fsel(f0 - f6, f6, f0);
-rect[0] = (f32)__fsel(f5 - f7, f7, f5);
-rect[2] = (f32)__fsel(f5 - f7, f5, f7);
-rect[3] = (f32)__fsel(f0 - f6, f0, f6);
+rect[1] = __fsel(f0 - f6, f6, f0);
+rect[0] = __fsel(f5 - f7, f7, f5);
+rect[2] = __fsel(f5 - f7, f5, f7);
+rect[3] = __fsel(f0 - f6, f0, f6);
 return 3;
 case 9:
 r29 = arg3[0];
 rect[0] = fn_80330A70(r29);
-r30 = arg3[0];
-temp_r31 = fn_80335360(r30);
+temp_r30 = arg3[0];
+temp_r31 = fn_80335360(temp_r30);
 if (temp_r31 > 0) {
-if (fn_803308C0(r30) != 0) {
-var_f31 = fn_803308D0(r30);
+if (fn_803308C0(temp_r30) != 0) {
+var_f31 = fn_803308D0(temp_r30);
 } else {
-var_f31 = fn_80330770(r30);
+var_f31 = fn_80330770(temp_r30);
 }
-temp_f1 = fn_80330A70(r30);
+temp_f1 = fn_80330A70(temp_r30);
 temp_f3 = ((f32 *)arg3)[2];
 temp_f4 = temp_f1 - temp_f3;
 temp_f1 = (f32) temp_r31 * var_f31;
 temp_r4 = (s32) (temp_f4 / temp_f1);
 temp_f0 = temp_f1 * (f32) (temp_r4 + 1);
-fn_80330A30(r30, temp_f3 + temp_f0);
+fn_80330A30(temp_r30, temp_f3 + temp_f0);
 }
 rect[2] = fn_80330A70(r29);
 rect[1] = fn_80330A80(r29);
@@ -1792,10 +1793,10 @@ f2 = rect[1];
 f6 = rect[0];
 f0 = f2 + f0;
 f4 = rect[2];
-rect[0] = (f32)__fsel(f4 - f6, f6, f4);
-rect[2] = (f32)__fsel(f4 - f6, f4, f6);
-rect[1] = (f32)__fsel(f0 - f2, f2, f0);
-rect[3] = (f32)__fsel(f0 - f2, f0, f2);
+rect[0] = __fsel(f4 - f6, f6, f4);
+rect[2] = __fsel(f4 - f6, f4, f6);
+rect[1] = __fsel(f0 - f2, f2, f0);
+rect[3] = __fsel(f0 - f2, f0, f2);
 return 1;
 default:
 return 0;
