@@ -9,7 +9,7 @@ typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
 typedef struct { BteDevBody802EA2AC body; BteDevTail802EA2AC tail; } BteDevInfo802EA2AC;
-typedef s8 BteArg822C;
+typedef u8 BteArg822C;
 typedef u16 BtePacketTypes;
 typedef struct BteHalf5 { u16 v[5]; } BteHalf5;
 typedef struct BteHalf7 { u16 v[7]; } BteHalf7;
@@ -10234,14 +10234,16 @@ void fn_802F1CB0(void*,u32,void*);
 void *fn_802F69F8(s32,s32);
 extern u8 lbl_8041D948[],lbl_8041D968[];
 void *p;
+void *ev;
 if(lbl_804DBFA0[0]>=3U) fn_802D87A0((void*)0x80002,lbl_8041D948,arg0);
 p=fn_802F69F8(0,arg0);
 if(!p) {
 if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,lbl_8041D968,arg0);
 return 0;
 }
-M2C_FIELD(arg1,u8 *,0x24)=0;
-fn_802F1CB0(p,0x17,arg1);
+ev=arg1;
+M2C_FIELD(ev,u8 *,0x24)=0;
+fn_802F1CB0(p,0x17,ev);
 return 1;
 }
 #pragma pop
