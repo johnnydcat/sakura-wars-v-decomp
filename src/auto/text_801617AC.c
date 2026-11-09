@@ -42,6 +42,7 @@ group[2].tag=SwapTag(0x534C4855);
 static inline void InitFourthTags(TagEntry *group) {
 group[0].tag=SwapTag(0x534C4847);
 }
+#pragma pop
 
 #pragma opt_common_subs off
 void fn_801617AC(void) {
