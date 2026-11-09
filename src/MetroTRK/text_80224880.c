@@ -1007,27 +1007,11 @@ u8 *fn_802253A4(u8 *arg0) {
     return arg0;
 }
 
-static inline u32 TRKTranslateAddr(u32 addr) {
-    extern u8 gTRKCPUState[1072];
-    extern s32 lbl_805700A8;
-
-    if (addr >= (u32) lbl_805700A8 && addr < (u32) lbl_805700A8 + 0x4000 && (M2C_FIELD(gTRKCPUState, u32 *, 0x238) & 3)) {
-        return addr;
-    }
-    if (addr < 0x03000000) {
-        return (addr & 0x3FFFFFFF) | 0x80000000;
-    }
-    if (addr >= 0x10000000 && addr < 0x1C000000) {
-        return (addr & 0x3FFFFFFF) | 0x90000000;
-    }
-    return addr;
-}
-
 static inline void TRKCopyVector(u32 offset) {
     M2C_UNK fn_80224D90(void *, M2C_UNK);
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
     extern u8 gTRKInterruptVectorTable[];
-    u8 *dest = (u8 *) TRKTranslateAddr(offset);
+    u8 *dest = fn_802253A4((u8 *) offset);
     fn_80224EF0((void *) dest, gTRKInterruptVectorTable + offset, 0x100);
     fn_80224D90((void *) dest, 0x100);
 }
