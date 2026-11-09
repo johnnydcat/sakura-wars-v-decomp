@@ -368,8 +368,10 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
         v2 = lbl_804E7398->v[2].y;
         v1 = lbl_804E7398->v[3].x;
         v0 = lbl_804E7398->v[3].y;
-        i = arg0->unk1;
-        if (i < arg1) do {
+        for (i = arg0->unk1; i < arg1; i++) {
+            if (arg0->unk4 == NULL) {
+                continue;
+            }
             dst = arg0->unk4[i].v;
             dst[0].x = v7;
             dst[0].y = v6;
@@ -382,8 +384,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
             dst = &arg0->unk4[i].v[3];
             dst->x = v1;
             dst->y = v0;
-            i++;
-        } while(i < arg1);
+        }
         arg0->unk1 = arg1;
     }
 }
@@ -451,6 +452,7 @@ void fn_80325540(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma scheduling 7400
 void fn_80325630(s32 a, s32 b, s32 arg2, s32 c, Color32 *colors) {
 Color32 *arg4=colors;
 Pair32 *arg0=(Pair32 *)a;
@@ -493,6 +495,7 @@ for(i=0;i<arg2;i++) {
 *(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][2].y;
 }
 }
+#pragma scheduling reset
 
 #pragma cplusplus on
 extern "C" void fn_80325630(s32,s32,s32,s32,Color32 *);
@@ -2341,6 +2344,8 @@ void fn_8032A690(void) {
 
 }
 
+#pragma global_optimizer reset
+#pragma peephole reset
 #pragma cplusplus on
 extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
     if (arg1 == 0x10) {
