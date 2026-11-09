@@ -460,14 +460,11 @@ static inline BOOL fn_8015FCAC_isDone(void *arg0) {
 static inline s32 fn_8015FCAC_state(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x4C);
 }
-static inline BOOL fn_8015FCAC_skip(void *arg0) {
+static inline bool fn_8015FCAC_skip(void *arg0) {
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return TRUE;
+        return true;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 5) {
-        return TRUE;
-    }
-    return FALSE;
+    return M2C_FIELD(arg0, s32 *, 0x4C) == 5;
 }
 #pragma push
 #pragma opt_lifetimes off
