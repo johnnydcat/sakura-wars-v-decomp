@@ -45237,9 +45237,10 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
+ xmin=arg1-arg3;
  map=M2C_FIELD(arg0,void **,0x34);
- xmin=arg1-arg3; xmax=arg1+arg3;
- if(M2C_FIELD(map,void **,0x7C)==NULL) {
+ xmax=arg1+arg3;
+ if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
@@ -45366,12 +45367,12 @@ extern "C" void fn_8014549C(const void *arg0, const void *arg1, s16 *arg2, s16 *
     *arg2 = fn_80381544(f1);
     hand = M2C_FIELD(arg0, void **, 0x34);
     obj = M2C_FIELD(arg0, void **, 0x38);
-    f1 = M2C_FIELD(hand, f32 *, 0x74);
+    f3 = M2C_FIELD(hand, f32 *, 0x74);
     f2 = M2C_FIELD(obj, f32 *, 0x264);
-    f0 = f2 - lbl_80572ED0 * f1;
-    f3 = lbl_80572ED8;
-    f3 = f3 > f0 ? f3 : f0;
-    f1 = f3 / M2C_FIELD(hand, f32 *, 0x74);
+    f0 = f2 - lbl_80572ED0 * f3;
+    f1 = lbl_80572ED8;
+    f1 = f1 > f0 ? f1 : f0;
+    f1 = f1 / M2C_FIELD(hand, f32 *, 0x74);
     if (f1 < lbl_80572ED8) {
         f1 = -(f32) fn_80223EB0(-f1);
     } else {
