@@ -40,6 +40,12 @@ static inline s32 MslIsSpace(s32 c) {
     if(outside)return 0;
     return M2C_FIELD(M2C_FIELD(lbl_8040B970,u8**,0x38),u16**,8)[c]&0x100;
 }
+static inline s32 MslIsSpaceFrom(u8 *base, s32 c) {
+    s32 outside=1;
+    if((u32)c<=255)outside=0;
+    if(outside)return 0;
+    return M2C_FIELD(M2C_FIELD(base,u8**,0x38),u16**,8)[c]&0x100;
+}
 static inline s32 MslIsUpper(s32 c) {
     s32 outside = 1;
     if ((u32)c <= 255) outside = 0;
@@ -978,8 +984,7 @@ u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
     u32 written;
     u32 bytes;
     u32 n;
-    const u8 *line;
-    u8 *saved_buffer;
+    u8 *line;
     u32 saved_size;
     s32 ioresult;
     const u8 *arg0=data;
@@ -1057,7 +1062,7 @@ u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
         }
     }
     if (total != 0 && !always_buffer) {
-        saved_buffer = file->buffer;
+        line = file->buffer;
         saved_size = file->buffer_size;
         file->buffer = (u8 *)arg0;
         file->buffer_size = total;
@@ -1068,7 +1073,7 @@ u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
         } else {
             written += bytes;
         }
-        file->buffer = saved_buffer;
+        file->buffer = line;
         file->buffer_size = saved_size;
         __prep_buffer(file);
         file->buffer_len = 0;
@@ -4870,7 +4875,7 @@ f64 fn_80220EC8(f64 x,f64 y) {
  if(ix>=-1022) hx=(hx&0xfffff)|0x100000;
  else {n=-1022-ix;if(n<=31) {hx=(hx<<n)|(lx>>(32-n));lx<<=n;} else {hx=lx<<(n-32);lx=0;}}
  if(iy>=-1022) hy=(hy&0xfffff)|0x100000;
- else {i=-1022-iy;if(i<=31) {hy=(hy<<i)|(ly>>(32-i));ly<<=i;} else {hy=ly<<(i-32);ly=0;}}
+ else {n=-1022-iy;if(n<=31) {hy=(hy<<n)|(ly>>(32-n));ly<<=n;} else {hy=ly<<(n-32);ly=0;}}
  n=ix-iy;shift=n+2;tail=ly>>shift;
  while(n--) {
  hz=hx-hy;lz=lx-ly;
