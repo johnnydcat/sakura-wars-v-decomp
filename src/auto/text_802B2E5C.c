@@ -1716,6 +1716,118 @@ f32 fn_802B61A0(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x54) + (f * m);
 }
 
+#pragma push
+#pragma opt_propagation off
+#pragma scheduling 750
+f32 fn_802B6220(const Obj802B42E0 *arg0, char *fmt, ...) {
+extern void *lbl_80570220;
+extern s32 lbl_8056F5DC;
+void fn_802B7B90();
+M2C_UNK fn_80220694();
+Obj802B42E0 obj;
+f32 rect[4];
+va_list ap;
+extern const f32 lbl_80575244;
+void * v60t;
+s32 v5Ct;
+s32 v58t;
+f32 v54t;
+f32 v50t;
+f32 v4Ct;
+void * v48t;
+f32 v44t;
+s32 v43t;
+s32 v42t;
+s32 v40t;
+s32 v15;
+s32 v14;
+s32 v13;
+s32 v12;
+s32 v11;
+s32 v10;
+s32 v9;
+s32 v8;
+s32 v7;
+s32 v6;
+s32 v5;
+s32 v4;
+s32 v3;
+s32 v2;
+s32 v1;
+s32 v0;
+s32 n;
+char *buf;
+rect[0] = lbl_80575244;
+rect[1] = lbl_80575244;
+rect[2] = lbl_80575244;
+rect[3] = lbl_80575244;
+*(u32 *)&ap = 0x02000000;
+ap->overflow_arg_area = (char *)&ap + 0xE0;
+ap->reg_save_area = (char *)&ap - 0x60;
+if (lbl_80570220 != NULL) buf = (char *)lbl_80570220;
+else buf = (char *)__alloca(lbl_8056F5DC);
+n = fn_80220694(buf, lbl_8056F5DC, fmt, ap);
+if (n > lbl_8056F5DC - 1) n = lbl_8056F5DC - 1;
+v0 = arg0->head.v[0];
+v1 = arg0->head.v[1];
+v2 = arg0->head.v[2];
+v3 = arg0->head.v[3];
+v4 = arg0->head.v[4];
+v5 = arg0->head.v[5];
+v6 = arg0->head.v[6];
+v7 = arg0->head.v[7];
+v8 = arg0->head.v[8];
+v9 = arg0->head.v[9];
+v10 = arg0->head.v[10];
+v11 = arg0->head.v[11];
+v12 = arg0->head.v[12];
+v13 = arg0->head.v[13];
+v14 = arg0->head.v[14];
+v15 = arg0->head.v[15];
+v40t = arg0->tail.unk40;
+v42t = arg0->tail.unk42;
+v43t = arg0->tail.unk43;
+v44t = arg0->tail.unk44;
+v48t = arg0->tail.unk48;
+v4Ct = arg0->tail.unk4C;
+v50t = arg0->tail.unk50;
+v54t = arg0->tail.unk54;
+v58t = arg0->tail.unk58;
+v5Ct = arg0->tail.unk5C;
+v60t = arg0->tail.unk60;
+obj.head.v[0] = v0;
+obj.head.v[1] = v1;
+obj.head.v[2] = v2;
+obj.head.v[3] = v3;
+obj.head.v[4] = v4;
+obj.head.v[5] = v5;
+obj.head.v[6] = v6;
+obj.head.v[7] = v7;
+obj.head.v[8] = v8;
+obj.head.v[9] = v9;
+obj.head.v[10] = v10;
+obj.head.v[11] = v11;
+obj.head.v[12] = v12;
+obj.head.v[13] = v13;
+obj.head.v[14] = v14;
+obj.head.v[15] = v15;
+obj.tail.unk40 = v40t;
+obj.tail.unk42 = v42t;
+obj.tail.unk43 = v43t;
+obj.tail.unk44 = v44t;
+obj.tail.unk48 = v48t;
+obj.tail.unk4C = v4Ct;
+obj.tail.unk50 = v50t;
+obj.tail.unk54 = v54t;
+obj.tail.unk58 = v58t;
+obj.tail.unk5C = v5Ct;
+obj.tail.unk60 = v60t;
+((M2C_UNK (*)(void *, void *, char *, s32))fn_802B7B90)(&obj, rect, buf, n);
+fn_802B31E0(&obj, 0);
+return rect[2] - rect[0];
+}
+#pragma pop
+
 f32 fn_802B69A0(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B7B90();
 extern const f32 lbl_80575244;
