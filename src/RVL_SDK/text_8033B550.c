@@ -1105,9 +1105,9 @@ typedef struct OSPanicMessages {
  char frame[1];
 } OSPanicMessages;
 extern char lbl_804282F0[];
-extern u8 lbl_804F7600[4608];
-extern u8 lbl_804F8800[4608];
-extern u8 lbl_804F9A00[3456];
+u8 lbl_804F7600[4608];
+u8 lbl_804F8800[4608];
+u8 lbl_804F9A00[3456];
 typedef struct AXBufferStorage { s32 a[1152]; s32 b[1152]; s32 c[864]; } AXBufferStorage;
 extern u8 lbl_804E9878[], lbl_804EC278[];
 extern u8 *lbl_80570690;
