@@ -12267,7 +12267,7 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_prologue reset
 #pragma opt_lifetimes off
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
- f32 fn_8039EDB4(s32,s32,f32,f32);
+ f32 fn_8039EDB4(CurveArg8039EDB4,s32,f32,f32);
  
  s32 index;
  f32 temp1;
