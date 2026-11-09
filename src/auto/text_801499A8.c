@@ -271,11 +271,8 @@ void fn_80149A94(void *arg0) {
  void fn_8014A30C(void *);
  s32 fn_80188764(void);
  s32 st, v;
- u32 mask,bits;
- void *input;
- if(M2C_FIELD(arg0,u32*,4)&0x40000000) return;
+ if((M2C_FIELD(arg0,u32*,4)&0x40000000) || M2C_FIELD(arg0,s32*,0x4C)==0) return;
  st=M2C_FIELD(arg0,s32*,0x4C);
- switch(st) {case 0: goto done; default: break;}
  if((u32)(st-2)<=1) goto first;
  if(st<5) goto done;
  if(st<=6) goto second;
@@ -575,7 +572,7 @@ extern "C" void fn_8014A4C4(void *arg0)
       {
         new_var[1] = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
         groups = M2C_FIELD(new_var[1], u32 *, 0xB7C);
-        id = group_index_value(M2C_FIELD(lbl_8056FF68, u32 *, 8), new_var[1], groups, id);
+        id = group_index_known_n(new_var[1], id, M2C_FIELD(lbl_8056FF68, u32 *, 8), groups);
         prev = id - 1;
         next = id + 1;
         if (fn_8019F8C0(((u8 *) arg0) + 0x34) == 0x12)
@@ -874,8 +871,8 @@ s32 fn_8014B0F8(void *arg0, u32 arg1) {
     extern void *lbl_8056FF68;
     extern const s32 lbl_803BFC10[26][2];
     s32 kind;
-    s32 idx;
     u32 n;
+    s32 idx;
     const s32 (*entry)[2];
     s32 i;
     u32 count;
