@@ -44386,7 +44386,8 @@ s32 fn_80289F34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  {u32 offset=((cur-(u8*)arg1)&~2047)+2048;
  cur=(u8*)arg1+offset;
  if(cur>=end) break;
- if(remaining-(s64)offset<=0) break;
+ if(remaining-(s64)offset>0) continue;
+ break;
  }
  } else {
  if(count==0 && (u32)M2C_FIELD(entry,s32*,0)!=remaining) remaining=M2C_FIELD(entry,s32*,0);
