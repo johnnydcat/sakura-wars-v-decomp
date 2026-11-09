@@ -15,6 +15,22 @@ static inline void SetColor188CC(void *p, f32 *c) {
  M2C_FIELD(p,f32*,0xBC)=c[0]; M2C_FIELD(p,f32*,0xC0)=c[1]; M2C_FIELD(p,f32*,0xC4)=c[2]; M2C_FIELD(p,f32*,0xC8)=c[3];
  MarkDirty188CC(p);
 }
+static inline void ResetColor188CC(void *self) {
+ M2C_UNK fn_801C0370(s32);
+ M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
+ extern s32 lbl_8056FFBC;
+ extern const f32 lbl_805728B0,lbl_805728B4,lbl_805728B8,lbl_805728BC;
+ f32 q[4]; void *p; s32 zero;
+ fn_801C0370(M2C_FIELD(M2C_FIELD(self,void **,0x4C),s32 *,0x46C));
+ zero=0;
+ p=M2C_FIELD(lbl_8056FFBC,void **,0xBB4);
+ M2C_FIELD(p,s32 *,0xEC)=zero;
+ MarkDirty188CC(p);
+ q[0]=lbl_805728B0; q[1]=lbl_805728B4; q[2]=lbl_805728B8; q[3]=lbl_805728BC;
+ fn_803A11D0(q,q,M2C_FIELD(M2C_FIELD(self,void **,0x4C),s32 *,0x46C)+0xBC);
+ SetColor188CC(p,q);
+ M2C_FIELD(self,s32 *,0x88)=zero;
+}
 static inline int Lookup379A4(s32 queue,s32 id,s32 index) { int fn_8019F208(s32,s32,s32); return fn_8019F208(queue,id,index); }
 
 extern s32 lbl_8056FFBC;
@@ -23822,7 +23838,7 @@ case 148: Actor_Call19C8(p,6); break;
 }
 
 #pragma global_optimizer off
-void fn_801188CC(s32 arg0, s32 arg1) {
+void fn_801188CC(void *arg0, s32 arg1) {
 M2C_UNK fn_801C0370(s32);
 M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
 extern s32 lbl_8056FFBC;
@@ -23831,15 +23847,12 @@ f32 q[4]; void *p; s32 zero;
 if (arg1==0x2C) {
 fn_801C0370(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x46C));
 zero=0;
-p=M2C_FIELD((void *)lbl_8056FFBC,void **,0xBB4);
+p=M2C_FIELD(lbl_8056FFBC,void **,0xBB4);
 M2C_FIELD(p,s32 *,0xEC)=zero;
-M2C_FIELD(p,s32 *,0xA4)|=0x2000000;
-M2C_FIELD(p,s32 *,0xB0)|=0x40;
+MarkDirty188CC(p);
 q[0]=lbl_805728B0; q[1]=lbl_805728B4; q[2]=lbl_805728B8; q[3]=lbl_805728BC;
 fn_803A11D0(q,q,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x46C)+0xBC);
-M2C_FIELD(p,f32 *,0xBC)=q[0]; M2C_FIELD(p,f32 *,0xC0)=q[1]; M2C_FIELD(p,f32 *,0xC4)=q[2]; M2C_FIELD(p,f32 *,0xC8)=q[3];
-M2C_FIELD(p,s32 *,0xA4)|=0x2000000;
-M2C_FIELD(p,s32 *,0xB0)|=0x40;
+SetColor188CC(p,q);
 M2C_FIELD(arg0,s32 *,0x88)=zero;
 }
 }
@@ -42819,6 +42832,7 @@ extern "C" void *fn_8013E738(void *arg0) {
     extern f32 lbl_80572E38;
     f64 temp_f1;
     f32 temp_f2;
+    void *result;
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
@@ -42827,7 +42841,8 @@ extern "C" void *fn_8013E738(void *arg0) {
     temp_f2 = (f32) temp_f1;
     M2C_FIELD(arg0, f32 *, 0x4D0) = temp_f2 / lbl_80572E38;
     M2C_FIELD(arg0, f32 *, 0x4CC) = temp_f1;
-    return arg0;
+    result = arg0;
+    return result;
 }
 #pragma pop
 
