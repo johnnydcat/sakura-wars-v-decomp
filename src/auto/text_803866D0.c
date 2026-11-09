@@ -12225,7 +12225,7 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
  f32 first,second;
  double result;
  u32 count,table;
- const u32 rawTable=M2C_FIELD(arg0,const u32 *,8);
+ u32 rawTable=arg0->f8;
  s32 index;
  raw0=rawTable;
  arg1=input;
@@ -12241,18 +12241,18 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
  result=(time-startTime)*(second-first)+first;
  }
  } else {
- raw2=M2C_FIELD(arg0,u32 *,4);
+ raw2=arg0->f4;
  count=__lwbrx(&raw2,0);
  raw1=rawTable;
  table=__lwbrx(&raw1,0);
  index=fn_8039EC84((u16 *)table,0,count,(u16)arg1);
  startTime=lbl_80575BAC;
  if(index!=0) {
- { s32 previous=index-1; half[1]=M2C_FIELD(arg0,u16 **,8)[previous]; }
+ { s32 previous=index-1; half[1]=((u16 *)arg0->f8)[previous]; }
  frame=(u16)__lhbrx(&half[1],0);
  fn_8039AE10(&startTime,&frame);
  }
- half[0]=M2C_FIELD(arg0,u16 **,8)[index];
+ half[0]=((u16 *)arg0->f8)[index];
  frame=(u16)__lhbrx(&half[0],0);
  fn_8039AE10(&duration,&frame);
  time-=startTime;
