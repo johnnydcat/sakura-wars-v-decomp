@@ -10290,7 +10290,7 @@ static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
         s32 a;
         a = ArchiveLower(*string++, loc);
         b = ArchiveLower(*path++, loc);
-        if (a != b) return FALSE;
+        if (b != a) return FALSE;
     }
     if (*path == '/' || *path == 0) return TRUE;
     return FALSE;
