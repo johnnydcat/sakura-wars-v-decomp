@@ -1255,15 +1255,13 @@ void fn_802DA2BC(void *arg0){
  if(p){*p=0x207;fn_802D92C0((s32)p);}
 }
 
-#pragma push
-#pragma dont_inline on
-#pragma peephole off
-#pragma global_optimizer off
 static inline void fn_802DA30C_start(u8 *timer, void (*cb)(void), s32 ms) {
     void fn_802D92DC(s32,s32,s32);
     M2C_FIELD(timer, void (**)(void), 8) = cb;
     fn_802D92DC((s32)timer, 0, ms);
 }
+
+#pragma push
 
 void fn_802DA30C(void *arg0){
  void fn_802DA750(void);
@@ -1726,7 +1724,7 @@ p = base + offset;
 p[7] = b;
 p[6] = a;
 fn_802D8E14(p, arg3);
-(base + offset)[8] = 1;
+(lbl_804D8AC8 + offset)[8] = 1;
 if ((u8)lbl_80570448 >= 4U) fn_802D87E0((void *)0x503, lbl_8041AADC, p[7], p[6], (base+offset)[8]);
 }
 return;
