@@ -713,11 +713,10 @@ static inline u64 SwapU64Ptrs(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
     u32 *pa = &a;
-    u32 *pb = &b;
     a = ((u32 *)&v)[0];
     r.w[1] = __lwbrx(pa, 0);
     b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(pb, 0);
+    r.w[0] = __lwbrx(&b, 0);
     return r.q;
 }
 
@@ -1261,7 +1260,6 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
     f32 a;
     f32 one;
     f32 aa;
-    f32 bb;
     f32 b;
 
     fn_8039EBF0((M2C_UNK) arg0, 0x50);
@@ -1278,14 +1276,13 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
             } else if (type == 2 || type == 0x12) {
                 one = lbl_805758D0;
                 a = M2C_FIELD(arg0, f32 *, 0x20);
-                bb = M2C_FIELD(arg0, f32 *, 0x24);
-                b = bb;
+                b = M2C_FIELD(arg0, f32 *, 0x24);
                 aa = a * a;
                 M2C_FIELD(arg0, f32 *, 0x28) = aa;
                 M2C_FIELD(arg0, f32 *, 0x20) = one / a;
                 M2C_FIELD(arg0, f32 *, 0x24) = one / b;
-                bb *= b;
-                M2C_FIELD(arg0, f32 *, 0x2C) = bb;
+                b *= b;
+                M2C_FIELD(arg0, f32 *, 0x2C) = b;
             }
             M2C_FIELD(arg0, void **, 0x50) = arg1;
             return 1;
@@ -7556,7 +7553,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             y = M2C_FIELD(data,f32 *,4);
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
             p = M2C_FIELD(data,u64 **,8);
-            if (p) *p = SwapU64Local(*p);
+            if (p) *p = SwapU64Ptrs(*p);
             arg0[0] = (u32)data;
             arg0[1] = (u32)arg1;
             return 1;
@@ -12199,10 +12196,10 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
 }
 
 #pragma opt_prologue reset
-#pragma scheduling 750
+#pragma opt_lifetimes off
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 fn_8039EDB4(s32,s32,f32,f32);
-
+ 
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
@@ -12238,7 +12235,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  }
  }
 }
-#pragma scheduling reset
+#pragma opt_lifetimes reset
 
 #pragma dont_inline on
 
