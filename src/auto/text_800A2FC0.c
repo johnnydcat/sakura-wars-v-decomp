@@ -6164,7 +6164,7 @@ static inline f32 U32ToFloatAE144(u32 value) {
     return (f32)(bits.d - lbl_80571D88);
 }
 #pragma pop
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_800AE144(void *arg0) {
 M2C_UNK fn_8039E28C();
 void fn_800B3CA0(void*,s32,s32,void*,void*);
@@ -8982,7 +8982,6 @@ s32 fn_800B4068(void *arg0, void *arg1) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     void fn_800B4350(void *);
-    void *p;
     u8 *v;
     u8 *base;
     u8 *end;
@@ -9008,11 +9007,7 @@ s32 fn_800B4068(void *arg0, void *arg1) {
     size = Swap32_B071C(M2C_FIELD(arg1, u32 *, 4)) + Swap32_B071C(M2C_FIELD(arg1, u32 *, 8));
     M2C_FIELD(arg0, void **, 0x14) = (void *) fn_8000D7B8(size);
     fn_8037EDD0((s32) M2C_FIELD(arg0, void **, 0x14), (s32) arg1, size);
-    p = M2C_FIELD(arg0, void **, 0x14);
-    {
-        u32 off = Swap32_B071C(M2C_FIELD(p, u32 *, 8));
-        v = (u8 *) p + off;
-    }
+    v = (u8 *) M2C_FIELD(arg0, void **, 0x14) + Swap32_B071C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), u32 *, 8));
     M2C_FIELD(arg0, void **, 0x18) = v;
     t1 = v + 0x10;
     M2C_FIELD(v, void **, 0) = t1;
