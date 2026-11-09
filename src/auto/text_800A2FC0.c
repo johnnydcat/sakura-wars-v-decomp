@@ -6152,7 +6152,7 @@ extern "C" void fn_800AE0E4(void *arg0) {
 }
 
 #pragma cplusplus off
-extern const f64 lbl_80571D88;
+const f64 lbl_80571D88 = 4503601774854144.0;
 typedef union FloatBitsAE144 { f64 d; u32 words[2]; } FloatBitsAE144;
 #pragma push
 #pragma dont_inline off
