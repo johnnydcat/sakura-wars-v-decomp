@@ -445,7 +445,7 @@ void fn_802B0C30(void *arg0, u32 arg1, u32 arg2) {
 
 void fn_802B0D90(void *arg0) {
 s32 fn_802A7B20(void);M2C_UNK fn_803519D0(s32);M2C_UNK fn_80351AB0(s32);M2C_UNK fn_802A7FC0(s32,void*);
-s32 fn_8029B430(void);M2C_UNK fn_8029B550(s32,void*);M2C_UNK fn_802B1200(void*);M2C_UNK fn_8029AE70(void*);M2C_UNK fn_8029B410(s32);
+s32 fn_8029B430(void);M2C_UNK fn_8029B550(s32,void*);Ret802B1200 fn_802B1200(void*);M2C_UNK fn_8029AE70(void*);M2C_UNK fn_8029B410(s32);
 s32 fn_802B1040(void*,s32,s32);
 void *part,*node;s32 flag;u8 state;
 fn_803519D0(fn_802A7B20()+0x354);
