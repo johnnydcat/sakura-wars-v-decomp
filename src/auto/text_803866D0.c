@@ -716,11 +716,13 @@ static inline u64 SwapU64Local2(u64 v) {
 static inline u64 SwapU64Ptrs(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
+    u32 *pb = &b;
     u32 *pa = &a;
-    a = ((u32 *)&v)[0];
+    u32 *w = (u32 *)&v;
+    a = w[0];
     r.w[1] = __lwbrx(pa, 0);
-    b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(&b, 0);
+    b = w[1];
+    r.w[0] = __lwbrx(pb, 0);
     return r.q;
 }
 
@@ -12201,7 +12203,7 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
 
 #pragma opt_prologue reset
 #pragma opt_lifetimes off
-void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
+void fn_8039EF84(s32 dst, s32 arg1, f32 time, const f32 scale) {
  f32 fn_8039EDB4(s32,s32,f32,f32);
  
  s32 index;
