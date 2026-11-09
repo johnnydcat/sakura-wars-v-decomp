@@ -2157,7 +2157,7 @@ extern u8 lbl_8056E558[96];
     s32 var_r3;
     s32 *engineState;
     u8 *flagsBase;
-    u32 *temp_r6;
+    void *temp_r6;
     s32 var_r9;
     s8 temp_r0_5;
     s8 temp_r7;
@@ -2334,7 +2334,7 @@ texDone:
     var_r10 = 0U;
     M2C_FIELD(flagsBase,u32*,0x28) = 0;
     while (var_r10 < (u32) M2C_FIELD(lbl_8056D8B8,u32*,0x0)) {
-        temp_r6 = (u32 *)(flagsBase + var_r9);
+        temp_r6 = flagsBase + var_r9;
         M2C_FIELD(flagsBase,u32*,0x24) = (s32) (M2C_FIELD(flagsBase,u32*,0x24) | M2C_FIELD(temp_r6,u32*,0x14));
         temp_r0_4 = M2C_FIELD(temp_r6,u32*,0x14);
         if(temp_r0_4==0x20)goto white;if((s32)temp_r0_4==0)goto normal;goto flagsDone;
@@ -3670,10 +3670,10 @@ void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f3
     void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
     M2C_UNK fn_8038D124(void *, void *, void *, s32);
     extern u8 lbl_8056EA30[48];
-    u8 *buf;
-    void *p, *q, *r;
     s32 result1, result2, idx1, idx2;
     u8 *end;
+    u8 *buf;
+    void *p, *q, *r;
     p = *arg0;
     q = *arg1;
     r = *arg2;
@@ -6272,7 +6272,7 @@ static inline void SwizzleTexel80392E38(u8 *tex, u8 *dst, u8 *src, u32 sx, u32 s
 #pragma opt_lifetimes on
 s32 fn_80392E38(u8 *arg0) {
  M2C_UNK memcpy(); void DCFlushRange(void *,u32);
- register u32 so; u32 x,y,sy; s32 step,bpp; u32 w,h,i; s32 size,rowSize; u32 sx,syb; u8 *src,*dst; u8 fmt;
+ u32 x,y,sy; s32 step,bpp; u32 w,h,i; s32 size,rowSize; u32 sx,syb; u8 *src,*dst; u8 fmt;
  if (*(s32 *)(arg0+0x58)!=0) return 0;
  fmt=arg0[0x20]; step=8/fmt; *(s32 *)(arg0+0x58)=1;
  w=(u32)*(u16 *)(arg0+4)>>2; h=(u32)*(u16 *)(arg0+6)>>2;
@@ -6282,10 +6282,7 @@ s32 fn_80392E38(u8 *arg0) {
  fn_80388C98(); dst=(u8*)fn_80388CAC(size); lbl_80570B70=(s32)dst; src=*(u8**)(arg0+0x2C);
  for(i=0;i<16;i++){sx=w*(i&3);syb=h*(i>>2);
  for(y=0;y<h;y++){sy=syb+y;for(x=0;x<w;x+=step){
- s32 d;
- so=fn_80392D90(arg0[0x20],*(u16*)(arg0+4),*(u16*)(arg0+6),sx+x,sy);
- d=fn_80392D90(arg0[0x20],w,h,x,y);
- CopyBytes80392E38(dst+d,src+so,bpp);
+ SwizzleTexel80392E38(arg0,dst,src,sx+x,sy,x,y,w,h,bpp);
  }}dst+=rowSize;}
  memcpy(src,lbl_80570B70,size);DCFlushRange(src,size);return 0;
 }
@@ -7733,7 +7730,9 @@ idxp+=2;count--;
 }
 }
 
+#pragma push
 #pragma dont_inline on
+#pragma opt_propagation off
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
@@ -7812,21 +7811,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = *(const s32 *)((const u8 *)tbl->dst + ((flags >> 11) & 0xC));
+            v = tbl->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = *(const s32 *)((const u8 *)tbl->src + ((flags >> 14) & 0x3C));
+            v = tbl->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = *(const s32 *)((const u8 *)tbl->op + ((flags >> 19) & 0xC));
+            v = tbl->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -7895,7 +7894,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
 }
-#pragma dont_inline reset
+#pragma pop
 
 #pragma use_lmw_stmw on
 void fn_803967D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
@@ -11030,8 +11029,8 @@ void fn_8039C9B0(void)
   o[0x4 / 4] = v[0x3C / 4];
   o[0x0 / 4] = v[0x40 / 4];
   a = fn_8039DF18(x);
-  b = fn_8039DF18(y);
-  o[0x2C / 4] = lbl_80575A90 - ((a >= b) ? (a) : (b));
+  y = fn_8039DF18(y);
+  o[0x2C / 4] = lbl_80575A90 - ((a >= y) ? (a) : (y));
   c = fn_8039DF18(v[0x28 / 4] - v[0x18 / 4]);
   y = fn_8039DF18(v[0x2C / 4] - v[0x1C / 4]);
   a = fn_8039DF18(v[0x28 / 4] - v[0x20 / 4]);
@@ -11333,7 +11332,7 @@ fn_80316660(0,color,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
 void fn_8039D200(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
 
-    lbl_8056E020[arg0 + 1] = arg1 != 0;
+    lbl_8056E020[arg0 + 1] = !!arg1;
 }
 #pragma pop
 #pragma global_optimizer off
@@ -16770,9 +16769,9 @@ void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; u32 n; n=0; q=arg1+(index+=4); if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n*4; goto valid_command;}
+   case 1: {u32 *q; u32 n; index+=4; n=0; q=(u32*)((u8*)arg1+index*4); if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n*4; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 *q; u32 n; n=0; q=arg1+(index+=8); if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
+   case 3: {u32 *q; u32 n; index+=8; n=0; q=(u32*)((u8*)arg1+index*4); if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
