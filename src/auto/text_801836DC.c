@@ -20171,7 +20171,7 @@ s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2, void *arg3) {
 #pragma global_optimizer reset
 void fn_801AC3BC(void *arg0, struct V4 *arg1, void *arg2) {
     void *fn_8000FBB0(s32);
-    M2C_UNK fn_801C8D28(void *);
+    Ret801C8D28 fn_801C8D28(void *);
     M2C_UNK fn_803A1100(struct Quat *, struct Quat *);
     struct V4 fn_803A11D0(const struct V4 *, s32);
     M2C_UNK fn_803A1240(struct Quat *, s32, s32);
