@@ -31,7 +31,7 @@ cy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x1a),M2C_FIELD(previous,s16*,0x1a))>
 dx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x20),M2C_FIELD(previous,s16*,0x20))>2;
 dy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x22),M2C_FIELD(previous,s16*,0x22))>2;
 
-return dy|((bx|ax|cy|dx)|(by|ay|cx));
+return dy|((dx|(cx|(bx|ax)))|(cy|(by|ay)));
 }
 static inline s32 WpadFilterFF50(void *state,s32 index,s32 changed){
 if(changed){
@@ -3417,7 +3417,6 @@ void fn_802BEBD0(void) {
 #pragma opt_propagation off
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
-#pragma opt_common_subs off
     extern u32 lbl_804A6778[];
     extern s32 lbl_80570314;
     u8 buf[28];
