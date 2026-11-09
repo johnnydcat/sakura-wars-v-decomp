@@ -7,6 +7,7 @@ static inline void BteStopTimer029C(u8 *base) {
     fn_802D8E00(base + 0x5C8);
 }
 typedef u8 BteArg944;
+typedef void *BteArg784C;
 typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
@@ -3592,8 +3593,7 @@ void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  u8 data[28];
  void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618);
  fn_802D8E00(lbl_804D8ED8+0x600);
- M2C_FIELD(lbl_804D8ED8,u32*,0x618)=0;
- if(callback) {
+ if((M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618)=0,callback)) {
  data[26]=arg0; M2C_FIELD(data,u16*,24)=arg1;
  if(arg2) {
  data[0]=M2C_FIELD(arg2,u8*,0); data[1]=M2C_FIELD(arg2,u8*,1);
