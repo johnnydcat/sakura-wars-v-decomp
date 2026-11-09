@@ -5181,6 +5181,14 @@ return 1;
 return 3;
 }
 
+s16 *fn_802D5A20(s32);M2C_UNK fn_802D5CB0(s32);
+static inline void fn_802E3DC0_freeBuf(void) {
+ u8 *state=lbl_804D8ED8;
+ s16 *p=M2C_FIELD(state,s16**,0x16dc);
+ if(p){fn_802D5CB0((s32)p);M2C_FIELD(state,void**,0x16dc)=0;}
+ M2C_FIELD(state,u16*,0x16e0)=0;
+ M2C_FIELD(state,u16*,0x16e2)=0;
+}
 #pragma global_optimizer on
 #pragma push
 #pragma opt_lifetimes off
@@ -13278,8 +13286,9 @@ void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
     if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,msg+0x1c,arg1);
     switch(arg1) {
     case 6:
-        ((u16*)(obj+0x62))[4]=0x29a;
-        if(!(M2C_FIELD(obj,u16*,0x68)=fn_802F1310(3,obj+0x62))) fn_802F725C(obj,1);
+        M2C_FIELD(obj+0x62,u16*,8)=0x29a;
+        M2C_FIELD(obj,u16*,0x68)=fn_802F1310(3,obj+0x62);
+        if(!M2C_FIELD(obj,u16*,0x68)) fn_802F725C(obj,1);
         else {
             fn_802F9548(obj,M2C_FIELD(obj,u16*,0x68));
             M2C_FIELD(obj,u8*,0x6c)=1;
