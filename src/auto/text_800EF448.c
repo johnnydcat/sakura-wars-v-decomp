@@ -13747,8 +13747,8 @@ void fn_801056B0(void *arg0,s32 arg1) {
     void **p;
     void *obj;
     s32 flag;
-    f32 nx,ny,nz;
     f32 x,y,z;
+    f32 nx,ny,nz;
     obj=M2C_FIELD(arg0,void**,0x4C);
     M2C_FIELD(obj,f32*,0xBC)=M2C_FIELD(obj,f32*,0xDC);
     M2C_FIELD(obj,f32*,0xC0)=M2C_FIELD(obj,f32*,0xE0);
@@ -13783,7 +13783,8 @@ void fn_801056B0(void *arg0,s32 arg1) {
                 nx=x+lbl_80572654;
                 nz=z+lbl_80572634;
                 M2C_FIELD(obj,f32*,0xBC)=nx;
-                M2C_FIELD(obj,f32*,0xC0)=ny;
+                x=ny;
+                M2C_FIELD(obj,f32*,0xC0)=x;
                 M2C_FIELD(obj,f32*,0xC4)=nz;
                 M2C_FIELD(obj,f32*,0xC8)=lbl_80572638;
                 M2C_FIELD(obj,u32*,0xA4)|=0x02000000;
@@ -41167,8 +41168,8 @@ extern "C" void fn_8013BD84(void *arg0) {
     y = M2C_FIELD(arg0, f32 *, 0xC0);
     q.x = x;
     q.y = y;
+    q.z = z = M2C_FIELD(arg0, f32 *, 0xC4);
     q.w = M2C_FIELD(arg0, f32 *, 0xC8);
-    z = M2C_FIELD(arg0, f32 *, 0xC4);
     q.y = fn_8039E128(lbl_80572DBC);
     q.z = z;
     x = q.x;
