@@ -1454,7 +1454,7 @@ void fn_802DA994(u8 *arg0) {
 }
 #pragma dont_inline reset
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 604
 void fn_802DAA20(u8 *arg0) {
 #pragma dont_inline on
  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK fn_8021C474(void*,s32,s32);
