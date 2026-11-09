@@ -13207,7 +13207,7 @@ static inline void *FindLCID_802F9174(u32 arg0) {
  s32 index=arg0-0x40;
  void *p;
  if(index>=10) {
-  if(lbl_804DC788[0x414]>=1) fn_802D87A0((void*)0x90000,lbl_8041F088,arg0);
+  if(lbl_804DC788[0x414]>=1) fn_802D87A0((void*)0x90000,(u8*)((u32)lbl_8041F088),arg0);
   p=0;
  } else {
   p=M2C_FIELD(lbl_804DC788+index*4,void**,0x3C);
@@ -13225,6 +13225,7 @@ static inline void *FindLCID_802F9174(u32 arg0) {
 #pragma dont_inline on
 #pragma global_optimizer on
 #pragma dont_inline off
+#pragma opt_lifetimes off
 void fn_802F9174(u32 arg0,void *arg1) {
  extern u8 lbl_804DC788[];
  M2C_UNK fn_802D5CB0(s32);
@@ -13266,6 +13267,7 @@ void fn_802F9174(u32 arg0,void *arg1) {
  if(lbl_804DC788[5])fn_802FD570(q,lbl_804DC788[5]);
  }else{fn_802FA1A8(q,event,0);fn_802D5CB0((s32)arg1);}
 }
+#pragma opt_lifetimes reset
 #pragma dont_inline on
 
 #pragma global_optimizer reset
