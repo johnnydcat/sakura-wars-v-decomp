@@ -9799,7 +9799,7 @@ Ret801757AC fn_801757AC(void *arg0) {
 #pragma use_lmw_stmw reset
 
 void fn_80175938(void) {
-    M2C_UNK fn_801757AC();
+    Ret801757AC fn_801757AC();
     fn_801757AC();
 }
 
