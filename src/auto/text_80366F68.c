@@ -1,7 +1,7 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 typedef void *Arg8037E640;
-typedef s32 S32_80439B48;
+typedef const s32 S32_80439B48;
 
 
 typedef struct { u32 words[20]; } PadExtension80;
