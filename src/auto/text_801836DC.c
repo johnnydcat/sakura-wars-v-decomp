@@ -19631,7 +19631,7 @@ void fn_801AB468(void *arg0) {
 void fn_801AB478(s32 self){
  void *arg0=(void*)self;
  void fn_801AC5E4(void*);void fn_801ABF18(void*,void*);s32 fn_801AC0AC(void*,void*);
- void *fn_8000FBB0(s32); M2C_UNK fn_801C8D28(void*);
+ void *fn_8000FBB0(s32); Ret801C8D28 fn_801C8D28(void*);
  M2C_UNK fn_800AED0C(void*,s32,s32,s32,s32);M2C_UNK fn_800AEDE4(void*,s32);
  M2C_UNK fn_8001A7F8(void*,f32);
  M2C_UNK fn_803A12B0(struct Quat*,struct Quat*,f32);M2C_UNK fn_803A1100(struct Quat*,struct Quat*);
