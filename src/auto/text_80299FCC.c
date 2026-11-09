@@ -232,6 +232,11 @@ static inline void *initListNode(void *node) {
     return node;
 }
 
+static inline void initListLink(void *node, void *link) {
+    M2C_FIELD(node, void **, 0xC) = link;
+    M2C_FIELD(node, void **, 0x10) = link;
+}
+
 static inline BOOL appendListNode(void *arg0) {
     void *fn_80342450(s32, s32, s32);
     M2C_UNK fn_802B1930(s32, s32 *, void *);
