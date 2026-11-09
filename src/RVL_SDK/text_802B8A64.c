@@ -105,11 +105,7 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void fn_80358F10(void *);
 
-struct { f32 offX[4], offY[4], centerX[4], centerY[4], angle[4]; } lbl_804AA400;
-#define lbl_804AA410 (lbl_804AA400.offY)
-#define lbl_804AA420 (lbl_804AA400.centerX)
-#define lbl_804AA430 (lbl_804AA400.centerY)
-#define lbl_804AA440 (lbl_804AA400.angle)
+f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
@@ -6492,7 +6488,7 @@ M2C_FIELD(*arg1,u8*,0x49)=data[20];
 }
 }
 #pragma opt_common_subs off
-void fn_802CA230(u8 chan, u8 *data, void *out) {
+void fn_802CA230(u8 chan, const u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     M2C_FIELD(out, u16 *, 0) = (data[1] | (data[2] << 8)) & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
