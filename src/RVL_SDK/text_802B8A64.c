@@ -166,6 +166,16 @@ length=next+(left-remaining);
 }
 return length;
 }
+static inline u32 AppendArchivePath5(u8 *buf,u32 length,const s8 *src,u32 capacity) {
+u32 left,remaining; u8 *dst;
+if(length==capacity) return length;
+buf[length++]='/';
+left=capacity-length;
+dst=buf+length; remaining=left;
+while(remaining!=0 && *src!=0) { *dst++=*src++; remaining--; }
+length+=left-remaining;
+return length;
+}
 typedef struct GkiBufferHeader { struct GkiBufferHeader *next; u8 pool, status, type, reserved; } GkiBufferHeader;
 extern u8 lbl_80417600[];
 extern u8 lbl_80570338,lbl_8057033C,lbl_80570374,lbl_80570376,lbl_80570384;
