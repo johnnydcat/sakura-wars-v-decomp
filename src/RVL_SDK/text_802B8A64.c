@@ -167,11 +167,11 @@ length=next+(left-remaining);
 return length;
 }
 static inline u32 AppendArchivePath5(u8 *buf,u32 length,const s8 *src,u32 capacity) {
-u8 *dst; u32 left,remaining;
+u32 left,remaining; u8 *dst;
 if(length==capacity) return length;
 buf[length++]='/';
-left=capacity-length;
-dst=buf+length; remaining=left;
+remaining=left=capacity-length;
+dst=buf+length;
 while(remaining!=0 && *src!=0) { *dst++=*src++; remaining--; }
 length+=left-remaining;
 return length;
