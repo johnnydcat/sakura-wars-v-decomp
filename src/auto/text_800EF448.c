@@ -4562,16 +4562,6 @@ void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-#pragma push
-#pragma always_inline on
-static inline void SetListFlagB0(u32 *list) {
-    u32 i;
-    for (i = 0; i < list[0]; i++) {
-        M2C_FIELD(((void **)(list + 1))[i], u32 *, 0xB0) |= 1;
-    }
-}
-#pragma pop
-
 void fn_800F5CFC(void *arg0) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057241C;
