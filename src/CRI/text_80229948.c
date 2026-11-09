@@ -30180,20 +30180,19 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
         for (;;) {
             ((void (*)(void)) -1)();
         }
-    } else {
-        lbl_80476174[0] = arg1;
-        fn_80286564(arg1, 0, (u32)((arg0 - 1) * 0x130 + 0x140) >> 2);
-        p = (s32 *) lbl_80476174[0];
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0;
-        M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
-        p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
-        CriInitSlotsDest8026DA70(p,arg0);
-        fn_8026C194();
-        fn_8026D804();
-        return 0;
     }
+    lbl_80476174[0] = arg1;
+    fn_80286564(arg1, 0, (u32)((arg0 - 1) * 0x130 + 0x140) >> 2);
+    p = (s32 *) lbl_80476174[0];
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
+    p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
+    CriInitSlotsDest8026DA70(p,arg0);
+    fn_8026C194();
+    fn_8026D804();
+    return 0;
 }
 #pragma opt_dead_code reset
 void fn_8026DBE0(void) {
