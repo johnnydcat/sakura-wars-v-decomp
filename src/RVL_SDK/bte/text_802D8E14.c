@@ -12189,13 +12189,15 @@ p[9]=M2C_FIELD(arg1,u16*,46);p[10]=M2C_FIELD(arg1,u16*,46)>>8;
 #pragma push
 #pragma scheduling 604
 void fn_802F6050(void *arg0,u8 *arg1,s32 arg2,s32 arg3) {
+#pragma scheduling 602
 void *memcpy(void*,const void*,u32); void *fn_802D5BC0(s32); void fn_802F3974(void*,s32,void*);
 u8 *packet,*out,*start,*end; s32 size; u16 len; s32 first,second; s32 count; u8 type;
 packet=fn_802D5BC0(2);
 if(!packet){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB64);return;}
 out=packet+10;
-M2C_FIELD(packet,u16*,4)=0;start=out;end=arg1+arg2;first=arg3+10;second=arg3+6;
+M2C_FIELD(packet,u16*,4)=0;start=out;first=arg3+10;second=arg3+6;
 packet[8]=M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u16*,0x28)|0x2000;
+end=arg1+arg2;
 packet[9]=(M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u16*,0x28)|0x2000)>>8;
 out[2]=first;out[3]=(first)>>8;out[4]=1;out[5]=0;out[6]=5;
 out[7]=M2C_FIELD(arg0,u8*,0x36);out[8]=second;out[9]=(second)>>8;
@@ -12216,6 +12218,7 @@ break;
 }
 len=out-start-2;start[0]=len;start[1]=len>>8;M2C_FIELD(packet,u16*,2)=len+4;
 fn_802F3974(M2C_FIELD(arg0,void**,0x10),(s32)arg0,packet);
+#pragma scheduling reset
 }
 #pragma pop
 #pragma opt_common_subs reset
@@ -12290,10 +12293,10 @@ void fn_802F6508(void *arg0, s32 arg1, Arg6508P arg2, Arg6508L arg3) {
 void fn_802F3974(void*,s32,void*); void *fn_802F5644(u16,s32,s32,s32);
 u16 max; u8 *p,*out; s32 i;
 max=M2C_FIELD(lbl_804D89B0,u16*,0x7e)<0x294 ? M2C_FIELD(lbl_804D89B0,u16*,0x7c):0x294;
-if(arg3>(u16)(max-12))arg3=0;
+if((u32)arg3>(u16)(max-12))arg3=0;
 p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),arg3,9,arg1);
 if(!p){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB44);}
-else {out=p+0x14;if(arg3){for(i=0;i<(s32)arg3;i++)*out++=arg2[i];} fn_802F3974(arg0,0,p);}
+else {out=p+0x14;if(arg3){for(i=0;i<arg3;i++)*out++=arg2[i];} fn_802F3974(arg0,0,p);}
 }
 #pragma pop
 
@@ -12687,8 +12690,8 @@ void fn_802F73BC(u32 arg0) {
 }
 
 #pragma scheduling 750
-#pragma scheduling 7400
 void fn_802F7458(void *arg0,u8 arg1,u16 arg2,u8 arg3,u8 arg4) {
+ struct BteConnView { u8 pad[0x24]; u8 dlci[1]; };
  void *fn_802F88B0(s32,u32);
  void *fn_802F8904(u32);
  void fn_802F8658(void*);
@@ -12698,8 +12701,6 @@ void fn_802F7458(void *arg0,u8 arg1,u16 arg2,u8 arg3,u8 arg4) {
  void *memcpy(void*,const void*,u32);
  extern u8 lbl_804DC788[],lbl_8041EC90[],lbl_8041ECB0[];
  u8 *p;
- u8 *q;
- s32 c;
  u16 v;
  s32 x;
  u8 y;
@@ -12713,9 +12714,7 @@ void fn_802F7458(void *arg0,u8 arg1,u16 arg2,u8 arg3,u8 arg4) {
    if(lbl_804DC788[0x414]>=4U) fn_802D8780((void*)0x90003,lbl_8041ECB0);
    return;
   }
-  c=p[0];
-  q=(u8*)arg0+arg1;
-  q[0x24]=c;
+  ((struct BteConnView*)arg0)->dlci[arg1]=p[0];
  }
  memcpy(p+6,(u8*)arg0+0x62,6);
  fn_802F8658(p);
