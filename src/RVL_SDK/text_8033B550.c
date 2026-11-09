@@ -27,8 +27,8 @@ static inline s32 EffectivePriorityB(void *thread) {
     return priority;
 }
 static inline s32 EffectivePriorityC(void *thread) {
-    s32 priority, op;
-    void *mutex, *owner;
+    s32 op, priority;
+    void *owner, *mutex;
     priority = M2C_FIELD(thread, s32 *, 0x2D4);
     for (mutex = M2C_FIELD(thread, void **, 0x2F4); mutex; mutex = M2C_FIELD(mutex, void **, 0x10)) {
         owner = M2C_FIELD(mutex, void **, 0);
@@ -10960,6 +10960,12 @@ s32 ybase, xbase, x, y;
 s32 sx, sy, dx;
 s32 sourceRow, sourceY, destRow, destY;
 u8 *data, *palette;
+u8 *dst;
+s32 offset;
+u8 color, old;
+s32 pixel;
+s32 sourceOffset;
+s32 mask;
 u16 enc = fn_8034F730();
 
 next=((s32 (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,(void**)&font,&glyph);
@@ -10978,12 +10984,6 @@ sourceY=(sy%8)*2;
 destRow=arg1+(y/8)*stride;
 destY=(y%8)*4;
 for(x=0;x<font->width;x++) {
-u8 *dst;
-s32 offset;
-u8 color, old;
-s32 pixel;
-s32 sourceOffset;
-s32 mask;
 sx=xbase+x; dx=arg2+x;
 dst=(u8*)(destRow+(dx/8)*32+destY);
 offset=(dx%8)/2;
@@ -12956,8 +12956,8 @@ OSRestoreInterrupts(level);return 0;
 #pragma always_inline on
 #pragma dont_inline off
 #pragma always_inline on
-#pragma push
-#pragma opt_lifetimes off
+#pragma dont_inline off
+#pragma always_inline on
 s32 fn_803540A0(void *arg0) {
     void *fn_803535C0(void *, s32);
     s32 OSDisableInterrupts(void);
@@ -12998,8 +12998,7 @@ s32 fn_803540A0(void *arg0) {
         else M2C_FIELD(next, void **, 0x2E4) = prev2;
         if (!prev2) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = next;
         else M2C_FIELD(prev2, void **, 0x2E0) = next;
-        effective = EffectivePriorityA0(arg0);
-        M2C_FIELD(arg0, s32 *, 0x2D0) = effective;
+        M2C_FIELD(arg0, s32 *, 0x2D0) = EffectivePriorityC(arg0);
         queue = M2C_FIELD(arg0, void **, 0x2DC);
         for (p = M2C_FIELD(queue, void **, 0); p && M2C_FIELD(p, s32 *, 0x2D0) <= M2C_FIELD(arg0, s32 *, 0x2D0); p = M2C_FIELD(p, void **, 0x2E0)) {
         }
@@ -13034,7 +13033,8 @@ s32 fn_803540A0(void *arg0) {
     OSRestoreInterrupts(enabled);
     return orig;
 }
-#pragma pop
+#pragma always_inline reset
+#pragma dont_inline reset
 #pragma push
 #pragma dont_inline on
 s32 fn_80354340(s32 arg0) {
@@ -15083,11 +15083,10 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     memcpy(p, arg2, arg3);
     tbl = (u16 *) (base + ItemIDOffsetTblOffset_80570818);
     tbl[-(s32) arg0] = (u16) ((u8 *) last - base);
-    count = ItemNumTotal_80570810 + 1;
+    ItemNumTotal_80570810 = ItemNumTotal_80570810 + 1;
     ItemRestSize_8057080C -= total + 2;
     last[1] = last[0] + total;
-    ItemNumTotal_80570810 = count;
-    M2C_FIELD(base, u16 *, 4) = (u16) count;
+    M2C_FIELD(base, u16 *, 4) = (u16) ItemNumTotal_80570810;
     lbl_8057081D = 1;
     return 1;
 fail:
@@ -15366,7 +15365,8 @@ static inline void FinishConfSave587B0(void) {
     }
     BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
 }
-#pragma global_optimizer off
+#pragma push
+#pragma opt_propagation off
 void fn_803587B0(void (*callbackAddress)(s32)){
 extern M2C_UNK Control_804EF140[100];
 extern u8 BgJobStatus_80570808,lbl_8057081D;
@@ -15377,7 +15377,7 @@ M2C_UNK memcpy(void*,void*,s32);
 M2C_UNK fn_803545C0(M2C_UNK*);
 void (*arg0)(s32)=callbackAddress;
 u8 *base=(u8*)Control_804EF140;
-u8 *ctrl=base+0;
+u8 *ctrl=(u8*)&Control_804EF140[0];
 u8 *end,*job;
 void (*callback)(s32);
 s32 level;
@@ -15438,7 +15438,7 @@ arg0(status);
 OSRestoreInterrupts(level);
 }
 }
-#pragma global_optimizer reset
+#pragma pop
 void fn_803589D0(s32 result, void *arg1) {
     extern M2C_UNK Control_804EF140[100];
     extern const char ConfFileName_803D86F0[];
