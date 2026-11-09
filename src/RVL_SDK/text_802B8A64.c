@@ -1545,19 +1545,15 @@ static inline s32 VISetRegsBA380(u8 *base) {
     extern u32 lbl_805702A8;
     u64 fn_80215E54(u64, int);
     s32 regIndex;
-    u16 *shdw;
-    u8 *hv;
     if (!(lbl_80570280 == 1 && VIGetCurrentFieldEvenOdd() == 0)) {
-        shdw = (u16 *)base;
         while (*(volatile u64 *)&lbl_80570288) {
             regIndex = VICntlzd(*(volatile u64 *)&lbl_80570288);
-            __VIRegsBA380[regIndex] = shdw[regIndex];
+            __VIRegsBA380[regIndex] = lbl_804A65E8[regIndex];
             *(volatile u64 *)&lbl_80570288 &= ~fn_80215E54(1, 63 - regIndex);
         }
-        hv = base + 0xf0;
         lbl_80570280 = 0;
-        lbl_805702B4 = M2C_FIELD(hv, void **, 0x54);
-        CurrTvMode_805702B0 = M2C_FIELD(hv, u32 *, 0x28);
+        lbl_805702B4 = M2C_FIELD(base + 0xf0, void **, 0x54);
+        CurrTvMode_805702B0 = M2C_FIELD(base + 0xf0, u32 *, 0x28);
         lbl_805702A8 = lbl_805702AC;
         return 1;
     }
