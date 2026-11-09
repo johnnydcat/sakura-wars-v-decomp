@@ -165,7 +165,12 @@ typedef struct { s32 v[15]; } DirectionTable15860;
 extern const Vec4i_ED64 lbl_803BCFB8;
 extern const DirectionTable15860 lbl_803BCFC8;
 static inline Vec4f_ED64 ActorPositionFC6F0(void *obj) {
- return *(Vec4f_ED64 *)((u8 *)obj + 0xBC);
+ Vec4f_ED64 pos;
+ pos.v[0]=M2C_FIELD(obj,f32*,0xBC);
+ pos.v[1]=M2C_FIELD(obj,f32*,0xC0);
+ pos.v[2]=M2C_FIELD(obj,f32*,0xC4);
+ pos.v[3]=M2C_FIELD(obj,f32*,0xC8);
+ return pos;
 }
 extern const Vec4f_ED64 lbl_803BD4D0;
 extern f32 lbl_80572988, lbl_8057298C;
@@ -42647,6 +42652,8 @@ extern "C" M2C_UNK fn_8013E878(void *arg0, s32 arg1) {
 
 extern "C" s32 fn_8013F3E0(void *arg0, void *arg1);
 extern "C" s32 fn_8013F544(void *arg0, void *arg1);
+#pragma push
+#pragma dont_inline off
 extern "C" void fn_8013E914(void *arg0) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF88;
@@ -42876,6 +42883,7 @@ extern "C" void fn_8013E914(void *arg0) {
         break;
     }
 }
+#pragma pop
 
 #pragma cplusplus reset
 #pragma dont_inline off
