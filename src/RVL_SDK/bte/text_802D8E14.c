@@ -8114,9 +8114,8 @@ void fn_802EB488(u8 *arg0) {
 
 s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u16 len,off; u8 a0,a1,a2; u8 *p=fn_802D5BC0(2); if(!p)return 0;
- len=8; off=0;
- M2C_FIELD(p,u16*,2)=len; M2C_FIELD(p,u16*,4)=off;
+ u8 a0,a1,a2; u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ M2C_FIELD(p,s16*,2)=8; M2C_FIELD(p,s16*,4)=0;
  a2=a[2]; p[8]=1; a1=a[1]; p[9]=4; a0=a[0]; p[10]=5;
  p[11]=a2;p[12]=a1;p[13]=a0;p[14]=b;p[15]=c;
  fn_802E96E8(p);return 1;
@@ -8696,18 +8695,19 @@ s32 fn_802ECFCC(u8 *a, u8 b) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     u8 *p = fn_802D5BC0(2);
+    u8 *q = a;
     if (!p) return 0;
     *(u16 *)(p + 2) = 10;
     *(u16 *)(p + 4) = 0;
     p[8] = 0x12;
     p[9] = 0xC;
     p[10] = 7;
-    p[11] = a[5];
-    p[12] = a[4];
-    p[13] = a[3];
-    p[14] = a[2];
-    p[15] = a[1];
-    p[16] = a[0];
+    p[11] = q[5];
+    p[12] = q[4];
+    p[13] = q[3];
+    p[14] = q[2];
+    p[15] = q[1];
+    p[16] = q[0];
     p[17] = b;
     fn_802E96E8(p);
     return 1;
@@ -10220,6 +10220,7 @@ return 1;
 
 #pragma push
 #pragma opt_lifetimes off
+#pragma scheduling 604
 s32 fn_802F16D4(u16 arg0,void *arg1) {
 void fn_802F1CB0(void*,u32,void*);
 void *fn_802F69F8(s32,s32);
