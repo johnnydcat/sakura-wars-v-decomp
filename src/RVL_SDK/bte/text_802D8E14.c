@@ -4029,7 +4029,7 @@ void fn_802D8D90(void *,s16,s32);
 s32 fn_802ECB20(void);
 void fn_802ED698(void *);
 void fn_802ED394(void *,void *);
-void fn_802ED07C(void *,void *);
+void fn_802ED07C(void *,BteName07C);
 void fn_802E6288(u8,void *,u8);
 s32 fn_802ED5DC(void);
 s32 fn_802ED6C0(void);
