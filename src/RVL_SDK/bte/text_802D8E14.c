@@ -6812,7 +6812,8 @@ void fn_802E85D0(u8 *arg0) {
 
 #pragma global_optimizer off
 #pragma push
-#pragma opt_propagation off
+#pragma global_optimizer reset
+#pragma opt_propagation reset
 void fn_802E8700(void) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041C9D8[];
