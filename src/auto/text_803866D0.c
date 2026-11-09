@@ -579,7 +579,8 @@ extern f32 lbl_80570B84;
 extern f32 lbl_80570B88;
 extern f32 lbl_805759B0;
 extern f32 lbl_805759B4, lbl_805759B8, lbl_805759BC, lbl_805759C0, lbl_805759C4;
-extern f32 lbl_8056FBB8, lbl_8056FBBC, lbl_8056FBC4, lbl_8056FBC8;
+extern f32 lbl_8056FBB8, lbl_8056FBBC;
+extern const f32 lbl_8056FBC4, lbl_8056FBC8;
 extern f32 lbl_8056DEF0[16], lbl_8056DF30[16];
 extern u8 lbl_80570B6C;
 extern f32 lbl_805759C8;
@@ -3208,7 +3209,6 @@ void fn_8038C79C(f32 farg0, f32 farg1, f32 farg2) {
 #pragma push
 #pragma global_optimizer off
 void fn_8038C7AC(void *arg0, const void *arg1) {
-#pragma scheduling 750
  void fn_8039E528(void *,const void *);
  M2C_UNK fn_803A1100(f32 *,f32 *);
  f32 fn_803A1194(const f32 *);
@@ -3262,6 +3262,8 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  extern u8 lbl_8056D8B8[];
  extern f32 lbl_8056DC08[14];
  extern f32 lbl_805758F0;
+ struct Item { u32 a; u32 b; Mesh803898D0 *original; };
+ struct Group { u32 a; u32 b; u32 count; struct Item *items; };
  f32 world[12], normal[12];
  Color4b color;
  u32 mode;
@@ -3269,7 +3271,7 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  u32 i,j;
  s32 count;
  Mesh803898D0 *buffer;
- void *group;
+ struct Group *group;
  f32 threshold;
  u32 pass;
  if(M2C_FIELD(arg1,s32*,0)==0)return;
@@ -3281,18 +3283,18 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  fn_80388CC8();
  count=0;
  for(i=0;i<M2C_FIELD(arg1,u32*,0);i++){
- group=(u8*)M2C_FIELD(arg1,void**,4)+i*16;
- for(j=0;j<M2C_FIELD(group,u32*,8);j++)count++;
+ group=M2C_FIELD(arg1,struct Group**,4)+i;
+ for(j=0;j<group->count;j++)count++;
  }
  buffer=(Mesh803898D0*)fn_80388CAC(count*56);
  out=buffer;
  threshold=lbl_805758F0;
  for(i=0;i<M2C_FIELD(arg1,u32*,0);i++){
- group=(u8*)M2C_FIELD(arg1,void**,4)+i*16;
- for(j=0;j<M2C_FIELD(group,u32*,8);j++){
- void *item=(u8*)M2C_FIELD(group,void**,12)+j*12;
+ group=M2C_FIELD(arg1,struct Group**,4)+i;
+ for(j=0;j<group->count;j++){
+ struct Item *item=group->items+j;
  u8 *matrices=fn_8038BD7C(item,arg2);
- Mesh803898D0 *original=M2C_FIELD(item,Mesh803898D0**,8);
+ Mesh803898D0 *original=item->original;
  if(!original)fn_8039EBF0((s32)out,56);
  else{
  f32 *selected,*vertices,*normals;
@@ -3318,10 +3320,9 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  else{fn_80313CE0(lbl_8056FB80[mode]);fn_803169A0(3,1,1,5);}
  out=buffer;
  for(i=0;i<M2C_FIELD(arg1,u32*,0);i++){
- group=(u8*)M2C_FIELD(arg1,void**,4)+i*16;
- for(j=0;j<M2C_FIELD(group,u32*,8);j++){
- void *item=(u8*)M2C_FIELD(group,void**,12)+j*12;
- Mesh803898D0 *original=M2C_FIELD(item,Mesh803898D0**,8);
+ group=M2C_FIELD(arg1,struct Group**,4)+i;
+ for(j=0;j<group->count;j++){
+ Mesh803898D0 *original=group->items[j].original;
  if(original)fn_8038BBF8(out,original);
  out++;
  }
@@ -16766,13 +16767,15 @@ s32 fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
  u32 v3, v2, v1;
- u32 *swap1=&v1;
- u32 *swap2=&v2;
+ u32 *swap1;
+ u32 *swap2;
  s32 again;
  u32 index=0;
  s32 done=0;
  u32 size1=M2C_FIELD(arg0,u32*,0x1D0);
  u32 size2=M2C_FIELD(arg0,u32*,0x1D4);
+ swap1=&v1;
+ swap2=&v2;
  do {
   u32 *p=arg1+index;
   u32 cmd=0x9000;
