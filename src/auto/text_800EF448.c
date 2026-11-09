@@ -147,16 +147,6 @@ if(ratio<lbl_80572450) ratio=lbl_80572450;
 return ratio;
 }
 
-static inline BOOL F92E0FirstLow(void) {
-M2C_UNK fn_8019F2E8();
-extern s32 lbl_8056FFBC;
-extern const f32 lbl_80572450, lbl_80572458;
-void *obj;
-obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
-if (obj != NULL && F92E0Ratio(obj, lbl_80572450) <= lbl_80572458) return (s32) obj;
-return 0;
-}
-
 extern u8 lbl_803FC1E0[];
 
 extern const f32 lbl_805728D0;
