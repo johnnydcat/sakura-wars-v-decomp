@@ -10833,9 +10833,9 @@ void fn_80316170(s32 arg0, u32 *arg1) {
     reg = (arg0 * 2 + 0xE0) << 24;
     reg = __rlwimi(reg, color, 8, 24, 31);
     reg = __rlwimi(reg, color, 12, 12, 19);
-    reg2 = (arg0 * 2 + 0xE1) << 24;
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
+    reg2 = (arg0 * 2 + 0xE1) << 24;
     gx = __GXData;
     reg2 = __rlwimi(reg2, color, 24, 24, 31);
     reg2 = __rlwimi(reg2, color, 28, 12, 19);
@@ -10992,7 +10992,7 @@ Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, 
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(gx, s16 *, 2) = 0;
+    M2C_FIELD(gx, u16 *, 2) = 0;
 }
 #pragma global_optimizer reset
 
@@ -11695,6 +11695,7 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 
 #pragma push
 #pragma opt_lifetimes off
+#pragma scheduling 604
 void fn_80317280(s32 arg0, s32 arg1) {
  extern void *__GXData;
  void *gx;
