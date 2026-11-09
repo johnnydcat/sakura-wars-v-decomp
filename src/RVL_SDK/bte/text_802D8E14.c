@@ -7437,7 +7437,8 @@ u8 address[6];
 u8 params[16];
 u8 *p=arg2;
 u16 handle;
-u8 status;
+u8 *pbda;
+s32 ijk;
 s32 opcode=arg0;
 switch(opcode) {
 case 0x801: case 0x803: case 0x804: case 0x805: case 0x806:
@@ -7459,9 +7460,10 @@ c13:fn_802E01C4(arg1,0,0);return;
 c80b:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 c405:
 if(p){
-address[5]=p[1];address[4]=p[2];address[3]=p[3];address[2]=p[4];address[1]=p[5];address[0]=p[6];
-status=arg1;
-((void (*)(u8 *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,status,0);((void (*)(u8,u16,u8 *))fn_802F32E0)(arg1,0xFFFF,address);
+p++;
+pbda=address+5;
+for(ijk=0;ijk<6;ijk++)*pbda--=*p++;
+((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
 }return;
 c428:
 if(p){
@@ -8134,7 +8136,7 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     fn_802E96E8(p);
     return 1;
 }
-#pragma scheduling 7400
+#pragma scheduling on
 
 #pragma push
 #pragma opt_common_subs off
@@ -10397,7 +10399,8 @@ fn_802F6854(arg0);cb(evt,0);break;
 case 21:
 if(!arg2 || !M2C_FIELD(arg2,u16*,10)) {
 fn_802F58C8(arg0,0,0);
-fn_802D8D90((void*)((u32)arg0+0x18),(M2C_FIELD(arg0,s32*,4)=5,3),30);
+M2C_FIELD(arg0,u32*,4)=5;
+fn_802D8D90((u8*)arg0+24,3,30);
 } else {fn_802F58C8(arg0,M2C_FIELD(arg2,u16*,10),M2C_FIELD(arg2,u16*,12));fn_802D8D90((u8*)arg0+24,3,120);}
 break;
 case 22:
@@ -10407,7 +10410,7 @@ fn_802F58C8(arg0,2,0);
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,lbl_8041DDC0,M2C_FIELD(arg0,u16*,0x14));
 fn_802F6854(arg0);cb(evt,0);break;
 case 19:fn_802D5CB0((s32)arg2);break;
-case 26:fn_802F6204(arg0);fn_802D8D90((void*)((u32)arg0+0x18),(M2C_FIELD(arg0,s32*,4)=7,3),30);break;
+case 26:fn_802F6204(arg0);M2C_FIELD(arg0,u32*,4)=7;fn_802D8D90((u8*)arg0+24,3,30);break;
 case 4: return;
 case 5: return;
 case 6: return;
