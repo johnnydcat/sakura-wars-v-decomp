@@ -3612,7 +3612,7 @@ void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  }
  #pragma push
  #pragma opt_common_subs off
- s32 fn_802E029C(void *arg0, void (*arg1)(u8 *)) {
+s32 fn_802E029C(void *arg0, void (*arg1)(u8 *)) {
 extern u8 lbl_8041B91C[];
 void fn_802D8D90(void *,s16,s32);
 M2C_UNK fn_802D8E00(void *);
@@ -3627,6 +3627,7 @@ if(p){
 fn_802D8D90(lbl_804D8ED8+0x5C8,9,3);
 M2C_FIELD(lbl_804D8ED8,void (**)(u8 *),0x5E0)=arg1;
 if(!(u8)fn_802ED79C(M2C_FIELD(p,u16 *,0))){
+M2C_FIELD(lbl_804D8ED8,u8 *,0x5E3)=0;
 M2C_FIELD(lbl_804D8ED8,void (**)(u8 *),0x5E0)=NULL;
 fn_802D8E00(lbl_804D8ED8+0x5C8);
 return 3;
@@ -6729,6 +6730,7 @@ s32 fn_802E822C(s32 arg0,BteArg822C arg1) {
 #pragma push
 #pragma scheduling 7400
 #pragma push
+#pragma scheduling off
 #pragma global_optimizer off
 void fn_802E82E8(void *arg0,u32 arg1) {
     void *fn_802E0E18(void *);
