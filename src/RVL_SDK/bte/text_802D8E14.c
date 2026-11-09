@@ -5766,20 +5766,19 @@ void fn_802E505C(s32 arg0) {
     u8 state = lbl_804D8ED8[0x564];
     u8 *p;
     u8 *q;
-    u32 status;
+    s32 status;
 
     if (state >= 4) return;
     p = lbl_804D8ED8 + state * 0x22;
     if (arg0 == 0) {
-        status = 4;
-        p[0x4EC] = 4;
+        p[0x4EC] = status = 4;
     } else {
         status = 5;
     }
     if (lbl_804D8ED8[0x565] != 0x80) {
         q = lbl_804D8ED8 + lbl_804D8ED8[0x565] * 8;
         if (q[0x558] & 2) {
-            (*(void (**)(void *, u32, s32, s32))(q + 0x554))(
+            (*(void (**)(void *, s32, s32, s32))(q + 0x554))(
                 lbl_804D8ED8 + 0x3C + lbl_804D8ED8[0x564] * 0x11C,
                 status, 0, arg0);
         }
@@ -14687,7 +14686,7 @@ fn_802FD638(arg0,(s32)buffer);
 
 #pragma global_optimizer off
 #pragma push
-#pragma global_optimizer on
+#pragma scheduling 604
 void fn_802FB924(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
@@ -14695,17 +14694,17 @@ M2C_UNK fn_802FD638(void*,s32);
 u8 *p,*buffer;
 u8 flag=1;
 u32 bits;
-if(M2C_FIELD(arg0,u8*,0x6D)!=0) flag=0;
+if(M2C_FIELD(arg0,u8 *,0x6D)!=0) flag=0;
 bits=(flag*2)&0xFE;
 buffer=fn_802D5BC0(2);
 if(buffer) {
 p=buffer+0x11;
-M2C_FIELD(buffer,u16*,4)=9;
+M2C_FIELD(buffer,u16 *,4)=9;
 p[1]=0x73;
-p[0]=(bits|1)|((arg1&255)<<2);
+p[0]=bits|1|((arg1&255)<<2);
 p[2]=1;
 p[3]=fn_802FCEBC(3,p,0x73);
-M2C_FIELD(buffer,u16*,2)=4;
+M2C_FIELD(buffer,u16 *,2)=4;
 fn_802FD638(arg0,(s32)buffer);
 }
 }
@@ -14892,7 +14891,7 @@ pp=p->data+p->offset;
 *pp++=(arg2?2:0)|0x51;
 *pp++=5;
 *pp++=((arg1&255)<<2)|3;
-*pp++=arg3|1;
+*pp=arg3|1;
 p->len=4;
 fn_802FBB48((void*)arg0,0,p);
 }
