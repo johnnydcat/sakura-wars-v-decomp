@@ -36194,13 +36194,13 @@ void fn_8005ADD0(void *arg0) {
 }
 
 #pragma opt_propagation on
+typedef Vec4_8003EB0C Arg8005B4CC;
 #pragma opt_common_subs on
 void fn_8005AEF4(void *arg0,s32 arg1,f32 dt) {
 s32 fn_8005B1CC(void *, f32);
 f32 fn_800232F0(void *,s32,s32,f32,f32,f32);
 M2C_UNK fn_803A1308();
 void fn_8005B3FC(void *, void *, M2C_UNK *, void *);
-typedef Vec4_8003EB0C Arg8005B4CC;
 void fn_8005B4CC(void *, Vec4_8003EB0C *, s32, Arg8005B4CC *);
 extern const f32 lbl_80571600;
 Vec4_8003EB0C a;
