@@ -16798,7 +16798,7 @@ extern "C" void fn_801A54EC(void *arg0) {
 #pragma push
 #pragma opt_propagation off
 void fn_801A5624(void *arg0) {
- M2C_UNK fn_801C8D28(void *);
+ Ret801C8D28 fn_801C8D28(void *);
  M2C_UNK fn_803A12B0(struct Quat *,struct Quat *,f32);
  void fn_801B424C(void *,s32,s32,s32,s32,s32);
  extern void *lbl_8056FFC8;
