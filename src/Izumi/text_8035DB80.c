@@ -1,7 +1,7 @@
 /* Functions from 0x8035DB80 to 0x80365A94, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 
-typedef f32 F80575600;
+typedef const f32 F80575600;
 
 static inline s32 TextureFlags(s32 enabled) {
     s32 flags = 0;
@@ -1552,7 +1552,7 @@ void *fn_8035E538(void *arg0, const f32 *arg1, const f32 *arg2, s32 arg3) {
 #pragma push
 #pragma opt_lifetimes off
 void *fn_8035E644(void *arg0, s32 arg1) {
- extern f32 lbl_80575600;
+ extern F80575600 lbl_80575600;
  extern u8 lbl_804389C0[32];
  M2C_UNK fn_8035F2E4(void *,s32);
  M2C_UNK fn_8035EF20(void *,u8 *);
