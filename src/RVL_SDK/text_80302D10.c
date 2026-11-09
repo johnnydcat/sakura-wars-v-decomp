@@ -90,6 +90,8 @@ return offset >> __DVDLayoutFormat;
 
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
 typedef union GXWritePipe { u8 byte; u32 word; } GXWritePipe;
+#pragma push
+#pragma always_inline on
 static inline void GXWriteFogRegID(u32 value, u32 id) {
  value=__rlwimi(value,id,24,0,7);
  ((volatile GXWritePipe*)0xCC008000)->byte=0x61;
@@ -99,6 +101,7 @@ static inline void GXWriteFogReg(u32 value) {
  ((volatile GXWritePipe*)0xCC008000)->byte=0x61;
  ((volatile GXWritePipe*)0xCC008000)->word=value;
 }
+#pragma pop
 typedef struct GXTexRegs { u32 mode0, mode1, image0, image3, user, format, tlut; u16 load; u8 type, flags; } GXTexRegs;
 typedef struct GXTexRegionRegs { u32 image1, image2; } GXTexRegionRegs;
 static inline u32 GXStageCoord(void *orders, u32 stage) {
@@ -4140,12 +4143,10 @@ void fn_80309730(u32 arg0) {
     extern u8 lbl_804E5EE0[];
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
-    s32 i = 0;
-    s32 next = 1;
 
     if (arg0 == 0x80) {
-        work->bufs[next].index = (work->bufs[next].index + 1) % 7;
-        if (fn_80347320(&work[i], &work[i].bufs[next], 0x80, fn_803095D0, work[i].block) != 0) {
+        work->bufs[1].index = (work->bufs[1].index + 1) % 7;
+        if (fn_80347320(&work->file[0], &work->bufs[1], 0x80, fn_803095D0, work->block) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
@@ -4193,19 +4194,24 @@ void fn_803098E0(s32 arg0) {
     extern u8 lbl_804E5EE0[];
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
-    u8 *work = lbl_804E5EE0;
+    volatile u8 *work = lbl_804E5EE0;
+    volatile u8 *err;
+
     if (arg0 == 0) {
-        s32 i = 0;
-        u8 *b = work + 0x160;
-        lbl_8057053C = i;
-        *(s32 *)(b + 0x18) = 1;
-        if (fn_80347320(work + i, work + 0x1e0, 0x80, fn_803095D0, work + 0x8c) != 0) {
+        lbl_8057053C = 0;
+        err = work + 0x160;
+        M2C_FIELD(err, s32 *, 0x18) = 1;
+        if (fn_80347320((void *) (work + 0), (void *) (work + 0x1e0), 0x80, fn_803095D0, (void *) (work + 0x8c)) != 0) {
             cb = lbl_80570540[0];
-            if (cb != NULL) cb(2, 0);
+            if (cb != NULL) {
+                cb(2, 0);
+            }
         }
     } else {
         cb = lbl_80570540[0];
-        if (cb != NULL) cb(2, 0);
+        if (cb != NULL) {
+            cb(2, 0);
+        }
     }
 }
 #pragma opt_common_subs reset
@@ -8531,7 +8537,7 @@ void fn_80312380(u32 arg0, u32 arg1) {
     }
 }
 
-#pragma opt_lifetimes off
+#pragma scheduling 7400
 void fn_803125F0(void) {
     extern void *__GXData;
     u32 nrm;
@@ -8555,11 +8561,11 @@ void fn_803125F0(void) {
     tex = (u32) (33 - __cntlzw(M2C_FIELD(gx, u32 *, 0x18) & 0xFFFF)) >> 1;
     tex = (tex << 4) | cols;
     *(volatile u8 *) 0xCC008000 = 0x10;
-    *(volatile u32 *) 0xCC008000 = 0x1008;
-    *(volatile u32 *) 0xCC008000 = tex | (nrm << 2);
+    *(volatile u32 *) (0xCC008000L) = 0x1008;
+    *(volatile u32 *) (0xCC008000L) = tex | (nrm << 2);
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
-#pragma opt_lifetimes reset
+#pragma scheduling reset
 #pragma opt_lifetimes off
 void fn_803126A0(void) {
 extern void *__GXData;
@@ -9522,7 +9528,7 @@ void fn_803140C0(u32 arg0) {
 
 u32 fn_803140F0(f32 farg0) {
     extern void *__GXData;
-    extern f32 lbl_80575418;
+    extern const f32 lbl_80575418;
     u32 fn_802158B4(f32);
     void *gx;
     u32 scale;
@@ -9530,7 +9536,7 @@ u32 fn_803140F0(f32 farg0) {
     u32 height;
     u32 lines;
 
-    scale = (u32) (lbl_80575418 / farg0) & 0x1FF;
+    scale = fn_802158B4(lbl_80575418 / farg0) & 0x1FF;
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
     M2C_FIELD(gx, u16 *, 2) = 0;
@@ -9563,12 +9569,13 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
     u32 reg0;
     u32 reg1;
     u32 reg2;
+    u32 cmd = 0x61;
 
     reg0 = 0;
     reg0 = __rlwimi(reg0, arg0[0], 0, 24, 31);
     reg0 = __rlwimi(reg0, arg0[3], 8, 16, 23);
     reg0 = __rlwimi(reg0, 0x4F, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u8 *) 0xCC008000 = cmd;
     *(volatile u32 *) 0xCC008000 = reg0;
     reg1 = 0;
     reg1 = __rlwimi(reg1, arg0[2], 0, 24, 31);
@@ -9577,10 +9584,10 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
     reg2 = 0;
     reg2 = __rlwimi(reg2, arg1, 0, 8, 31);
     reg2 = __rlwimi(reg2, 0x51, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u8 *) 0xCC008000 = cmd;
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg1;
-    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u8 *) 0xCC008000 = cmd;
     *(volatile u32 *) 0xCC008000 = reg2;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
@@ -10260,10 +10267,11 @@ M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
 void fn_803153E0(void *arg0, s32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
+    void *gx = __GXData;
     u32 *p;
     u32 reg;
 
-    p = (*(u32 *(**)(s32))((u8 *)__GXData + 0x51C))(arg1);
+    p = ((u32 *(*)(s32)) M2C_FIELD(gx, void **, 0x51C))(arg1);
     __GXFlushTextureState();
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(arg0, u32 *, 4);
@@ -10674,21 +10682,28 @@ void __GXFlushTextureState(void) {
 #pragma push
 #pragma global_optimizer off
 void fn_80315F90(s32 arg0, s32 arg1) {
-    extern u32 lbl_80422730[4][5];
+    extern u32 lbl_80422730[20];
     extern void *__GXData;
-    u32 (*tbl)[5] = lbl_80422730;
-    void *gx;
-    u8 *regs;
+    u32 *base;
+    u32 *pa;
+    u32 *pb;
     u32 *a;
     u32 *b;
+    void *gx;
+    u8 *regs;
     u32 reg;
 
+    base = lbl_80422730;
     if (arg0 == 0) {
-        a = &tbl[0][arg1];
-        b = &tbl[2][arg1];
+        pa = base;
+        pb = base + 10;
+        a = &pa[arg1];
+        b = &pb[arg1];
     } else {
-        a = &tbl[1][arg1];
-        b = &tbl[3][arg1];
+        pa = base + 5;
+        pb = base + 15;
+        a = &pa[arg1];
+        b = &pb[arg1];
     }
     gx = __GXData;
     regs = (u8 *) gx + arg0 * 4;
@@ -10958,26 +10973,27 @@ void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
     void *gx;
     u32 reg;
     u32 reg1;
+    s32 fmt;
 
     reg = 0;
     reg = __rlwimi(reg, arg2, 0, 8, 31);
     reg = __rlwimi(reg, 0xF4, 24, 0, 7);
     switch (arg1) {
     case 17:
-        arg1 = 0;
+        fmt = 0;
         break;
     case 19:
-        arg1 = 1;
+        fmt = 1;
         break;
     case 22:
-        arg1 = 2;
+        fmt = 2;
         break;
     default:
-        arg1 = 2;
+        fmt = 2;
         break;
     }
     reg1 = 0;
-    reg1 = __rlwimi(reg1, arg1, 0, 30, 31);
+    reg1 = __rlwimi(reg1, fmt, 0, 30, 31);
     reg1 = __rlwimi(reg1, arg0, 2, 28, 29);
     reg1 = __rlwimi(reg1, 0xF5, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
@@ -11675,27 +11691,31 @@ void fn_803172C0(u32 arg0) {
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
 #pragma global_optimizer reset
+#pragma global_optimizer off
 void fn_803172F0(s32 arg0) {
     extern void *__GXData;
-    void *gx = __GXData;
+    volatile u32 *pipe = (volatile u32 *) 0xCC008000;
+    void *gx;
 
+    gx = __GXData;
     if (arg0 < 5) {
-        ((volatile GXWritePipe *)0xCC008000)->byte = 8;
-        ((volatile GXWritePipe *)0xCC008000)->byte = 0x30;
-        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x80);
-        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
-        ((volatile GXWritePipe *)0xCC008000)->word = 0x1018;
-        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x80);
+        *(volatile u8 *) pipe = 8;
+        *(volatile u8 *) pipe = 0x30;
+        *pipe = M2C_FIELD(gx, u32 *, 0x80);
+        *(volatile u8 *) pipe = 0x10;
+        *pipe = 0x1018;
+        *pipe = M2C_FIELD(gx, u32 *, 0x80);
     } else {
-        ((volatile GXWritePipe *)0xCC008000)->byte = 8;
-        ((volatile GXWritePipe *)0xCC008000)->byte = 0x40;
-        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x84);
-        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
-        ((volatile GXWritePipe *)0xCC008000)->word = 0x1019;
-        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x84);
+        *(volatile u8 *) pipe = 8;
+        *(volatile u8 *) pipe = 0x40;
+        *pipe = M2C_FIELD(gx, u32 *, 0x84);
+        *(volatile u8 *) pipe = 0x10;
+        *pipe = 0x1019;
+        *pipe = M2C_FIELD(gx, u32 *, 0x84);
     }
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
+#pragma global_optimizer reset
 
 void fn_80317380(u32 perf0, u32 perf1) {
     void *gx = __GXData;
