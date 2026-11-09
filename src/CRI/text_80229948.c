@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef void Ret80240B80;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
 #pragma push
 #pragma sdata_threshold 0
@@ -14508,18 +14509,21 @@ s32 result; s32 old;
 if(state->unk3F8) result=((s32 (*)(s32 *))state->unk3F8)(arg0);
 else {
 if(state->callbacks[0].fn) {
-state->callbacks[0].fn(M2C_FIELD(state->callbacks, s32 *, 4));
+HookCallback *cb=&state->callbacks[0];
+(*cb).fn((&cb[0])->arg);
 if(state->depth==0) state->state=1;
 state->depth++;
 }
 old=*arg0; *arg0=1; result=old!=1;
 if(state->callbacks[1].fn) {
+HookCallback *cb;
 state->depth--;
 if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-state->callbacks[1].fn(M2C_FIELD(state->callbacks + 1, s32 *, 4));
+cb=&state->callbacks[1];
+cb->fn(cb->arg);
 }
 }
 return result;
@@ -30445,7 +30449,7 @@ void fn_8026E328(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_8026E334(void *const arg0) {
+extern "C" s32 fn_8026E334(void *arg0) {
     s32 fn_8027E748(s32, s32);
     s32 fn_80270350(s32, s32, s32);
     s32 fn_802704A8(s32, s32, s32);
@@ -30479,7 +30483,7 @@ extern "C" s32 fn_8026E334(void *const arg0) {
 
     obj = lbl_8047726C[0];
     if (obj) {
-        M2C_FIELD(lbl_80415030, void **, 0xC) = (void*)arg0;
+        M2C_FIELD(lbl_80415030, void **, 0xC) = arg0;
         M2C_FIELD(*(void **)obj, void (**)(void *, void *), 0x24)(obj, lbl_80415030 + 4);
     }
     if (fn_8027E748((s32)arg0, 6) == 0) {
@@ -30496,7 +30500,7 @@ extern "C" s32 fn_8026E334(void *const arg0) {
             result = r;
         } else {
             ofs = b;
-            M2C_FIELD(vt, void (**)(void *, s32, s32, s32 *), 0x3C)((void*)arg0, a, b, &len);
+            M2C_FIELD(vt, void (**)(void *, s32, s32, s32 *), 0x3C)(arg0, a, b, &len);
             r = fn_802704A8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B4), len);
             result = 0;
             if (r != 0) {
@@ -30504,7 +30508,7 @@ extern "C" s32 fn_8026E334(void *const arg0) {
             }
             if (result == 0) {
                 void *vt2 = M2C_FIELD(arg0, void **, 0x20AC);
-                fn_8027089C((void*)arg0, M2C_FIELD(arg0, s32 *, 0x20B4), &info);
+                fn_8027089C(arg0, M2C_FIELD(arg0, s32 *, 0x20B4), &info);
                 fn_80270A2C((void *)info, &lo, &hi);
                 M2C_FIELD(arg0, s64 *, 0x9C8) = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9C8), M2C_FIELD(arg0, u32 *, 0x9CC), lo);
                 M2C_FIELD(arg0, s64 *, 0x9D0) = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9D0), M2C_FIELD(arg0, u32 *, 0x9D4), hi);
@@ -30520,7 +30524,7 @@ extern "C" s32 fn_8026E334(void *const arg0) {
             fn_80270988((s32)arg0, next, 1);
         }
         fn_8026EC24((s32)arg0, ofs);
-        fn_8026ED68((void*)arg0);
+        fn_8026ED68(arg0);
         vt = M2C_FIELD(arg0, void **, 0x20AC);
         h = M2C_FIELD(vt, void **, 0);
         r = fn_8027E748((s32)arg0, 0x1B);
@@ -31617,8 +31621,7 @@ s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_802704B0(void *arg0,s32 arg1,s32 arg2,s32 arg3){
  typedef struct { s32 pad0; void ***obj; u8 pad8[0x10]; u32 pos; s32 len; s32 cnt0; s32 cnt1; u8 pad28[0x74-0x28-0xC]; } St;
  typedef struct { u8 pad0[0xC]; St st; } Ch;
- s32 range[2], extra[2];
- u32 second[2], first[2];
+ s32 range[2], extra[2], second[2], first[2];
  void ***other;
  s32 opposite,total,result,left;
  u32 pos;
@@ -31640,13 +31643,13 @@ s32 fn_802704B0(void *arg0,s32 arg1,s32 arg2,s32 arg3){
  if(arg3==1 && arg1==1){
  other=state->obj;
  total=((s32 (*)(void*,s32))(*other)[9])(other,1);
- ((void (*)(void*,s32,s32,u32*))(*other)[6])(other,1,0x7FFFFFFF,first);
- if((s32)first[1]<total){
- ((void (*)(void*,s32,s32,u32*))(*other)[6])(other,1,0x7FFFFFFF,second);
- ((void (*)(void*,s32,u32*))(*other)[7])(other,1,second);
+ ((void (*)(void*,s32,s32,s32*))(*other)[6])(other,1,0x7FFFFFFF,first);
+ if(first[1]<total){
+ ((void (*)(void*,s32,s32,s32*))(*other)[6])(other,1,0x7FFFFFFF,second);
+ ((void (*)(void*,s32,s32*))(*other)[7])(other,1,second);
  }else{second[0]=0;second[1]=0;}
- ((void (*)(void*,s32,u32*))(*other)[7])(other,1,first);
- if(!(first[0]<=(pos=state->pos) && pos<first[0]+first[1]) && !(second[0]<=pos && pos<second[0]+second[1])){
+ ((void (*)(void*,s32,s32*))(*other)[7])(other,1,first);
+ if(((u32)first[0]>(pos=state->pos) || pos>=(u32)(first[0]+first[1])) && ((u32)second[0]>pos || pos>=(u32)(second[0]+second[1]))){
  state->pos=0;state->len=0;
  }
  }
@@ -31818,11 +31821,11 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma global_optimizer on
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s32 carry = arg1 > arg2;
-    s32 hi = arg0;
+    s64 hi = arg1 > arg2;
 
+    hi += arg0;
     arg1 = arg2;
-    return (((s64) carry + (s64) hi) << 32) | arg1;
+    return (hi << 32) | arg1;
 }
 #pragma global_optimizer reset
 
@@ -43682,7 +43685,7 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
         src = (u32 *) arg1;
         dst = (s32 *) arg2;
         scale = M2C_FIELD(constants, const f64 *, 0x10) / (farValue - nearValue);
-        a = M2C_FIELD(constants, const f64 *, 0x30) * farValue * scale;
+        a = (M2C_FIELD(constants, const f64 *, 0x30) * farValue) * scale;
         b = farValue * (M2C_FIELD(constants, const f64 *, 0x30) * scale * nearValue);
         for (i = 0; i < 0x100; i++) {
             if (*src == 0) {
