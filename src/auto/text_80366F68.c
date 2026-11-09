@@ -11138,7 +11138,7 @@ one:
 #pragma opt_strength_reduction off
 #pragma dont_inline off
 static inline void CopyCmd12Entry(Cmd12 *dst, const Cmd12 *src) { *dst = *src; }
-#pragma dont_inline on
+#pragma dont_inline off
 extern "C" s32 fn_8037ABB4(void *arg0) {
 extern Cmd12 lbl_80439428;
 extern u8 lbl_803DA160[];
