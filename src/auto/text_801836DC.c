@@ -4,6 +4,7 @@
 typedef struct VTable801C8D28 { u8 pad[0x60]; void (*call)(void *); } VTable801C8D28;
 typedef struct Obj801C8D28 { u8 pad[0x10]; VTable801C8D28 *vt; } Obj801C8D28;
 typedef void VOID;
+typedef void *Arg801A1444;
 typedef const void *Arg801A64EC;
 typedef void Ret801BC0DC;
 typedef void Ret801C8D28;
@@ -5631,6 +5632,7 @@ if(p) M2C_FIELD(p,f32*,0xfc)=scale;
 
 #pragma cplusplus reset
 #pragma cplusplus reset
+#pragma cplusplus reset
 #pragma global_optimizer off
 void fn_8018D7CC(void *arg0) {
     void fn_801A2FA0(void*,s32);
@@ -9671,9 +9673,11 @@ static void fn_80197728(void *arg0);
 #pragma global_optimizer on
 void fn_80197718(void *arg0, s32 arg1) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    if (arg1 != 0x1E) {
-        return;
+    if (arg1 == 0x1E) {
+        goto set;
     }
+    return;
+set:
     M2C_FIELD(arg0, s32 *, 0x60) = 1;
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
 }
@@ -12676,28 +12680,31 @@ void fn_8019DFC4(s32 arg0) {
     fn_8019DBA8(arg0);
 }
 
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_8019DFF8(void) {
     M2C_UNK fn_8000ED4C(char *, ...);
     M2C_UNK fn_8008F54C();
     extern const char lbl_803C2668[];
-    extern struct { u32 a; u32 b; u32 c[5]; u32 h; } lbl_804060D0;
+    extern u32 lbl_804060D0[];
     extern s32 *lbl_8056FF90;
     u32 sum;
     s32 i;
 
-    lbl_804060D0.a = lbl_8056FF90[0];
-    lbl_804060D0.b = lbl_8056FF90[1];
+    lbl_804060D0[0] = lbl_8056FF90[0];
+    lbl_804060D0[1] = lbl_8056FF90[1];
     sum = 0;
     for (i = 0; i < 5; i++) {
-        sum += lbl_804060D0.c[i];
+        sum += lbl_804060D0[2 + i];
     }
-    if (sum > lbl_804060D0.b) {
+    if (sum > lbl_804060D0[1]) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
         return 0;
     }
     fn_8008F54C();
     return 1;
 }
+#pragma pop
 
 void *fn_8019E080(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
