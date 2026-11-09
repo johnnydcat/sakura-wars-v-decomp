@@ -705,9 +705,9 @@ static inline void SwapU64Ptr(u64 *p) {
     u32 a, b;
     u32 *pb = &b;
     u32 *pa = &a;
+    b = ((u32 *)&v)[1];
     a = ((u32 *)&v)[0];
     r.w[1] = __lwbrx(pa, 0);
-    b = ((u32 *)&v)[1];
     r.w[0] = __lwbrx(pb, 0);
     *p = r.q;
 }
@@ -1484,7 +1484,7 @@ s32 fn_803882DC(void *arg0, void *arg1) {
             M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
             block = (u64 *) M2C_FIELD(data, void **, 8);
             if (block != NULL) {
-                *block = SwapU64Local2(*block);
+                SwapU64Ptr(block);
             }
             M2C_FIELD(arg0, void **, 0) = var_r29;
             M2C_FIELD(arg0, void **, 4) = arg1;
@@ -12244,7 +12244,9 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  temp2=*values;
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
- if(*curves) *arg0+=fn_8039EDB4(*curves,index,time,scale);
+ {s32 curve=*curves;
+ if(curve) *arg0+=fn_8039EDB4(curve,*&index,*&time,scale);
+ }
  curves++; values++;
  }
  bits <<= 1; arg0++;
