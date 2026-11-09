@@ -6159,7 +6159,6 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     M2C_UNK fn_80013D00(s32,s32,f32);
     s32 sprintf(char *,const char *,...);
     extern char lbl_803B6F6C[];
-    extern const f32 lbl_80570E4C,lbl_80570E5C;
     if(fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==5 || fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==0)
         fn_80013BF8((void*)arg0,0);
     sprintf((char*)arg0+0x698,(char*)lbl_803B6F6C+0x61,arg1,arg2);
@@ -6173,9 +6172,9 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),0,-128);
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),1,-128);
     }
-    M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
-    M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
-    fn_80013D00(arg0,0,M2C_FIELD(arg0,f32*,0x68C));
+    M2C_FIELD(arg0,f32*,0x68C)=1.0f;
+    M2C_FIELD(arg0,f32*,0x694)=0.0f;
+    fn_80013D00(arg0,0,1.0f);
     return 0;
 }
 #pragma opt_common_subs reset
@@ -36810,7 +36809,7 @@ void fn_8005CF6C(void *arg0, f32 *arg1, void *arg2, f32 *arg3) {
 #pragma push
 #pragma opt_common_subs on
 #pragma global_optimizer on
-void fn_8005D03C(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3) {
+void fn_8005D03C(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, const Vec4_8003EB0C *arg3) {
  M2C_UNK fn_8036B194(void *, void *, s32, s32);
  M2C_UNK fn_8039E528(f32 *, void *);
  M2C_UNK fn_8039E5C8(f32 *, void *, f32 *);
@@ -36830,9 +36829,9 @@ void fn_8005D03C(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3)
  }
  break;
  }
- case 0: case 1: { f32 w,z,y,x; x=arg3->x; y=arg3->y; z=arg3->z; w=arg3->w; M2C_FIELD(arg1,volatile f32*,0)=x; M2C_FIELD(arg1,volatile f32*,4)=y; M2C_FIELD(arg1,volatile f32*,8)=z; M2C_FIELD(arg1,volatile f32*,12)=w; break; }
+ case 0: case 1: { f32 w,z,y,x; x=arg3->x; y=arg3->y; z=arg3->z; w=arg3->w; arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w; break; }
  case 2: {
- f32 z,y,x;
+ f32 x,y,z;
  fn_8039E528((f32 *)arg1,(void *)arg2);
  x=arg1->x+arg3->x; y=arg1->y+arg3->y; z=arg1->z+arg3->z;
  arg1->x=x; arg1->y=y; arg1->z=z;
