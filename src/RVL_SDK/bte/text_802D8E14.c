@@ -12780,7 +12780,7 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
             fn_802FB3DC(arg0, arg1, 0, 1);
             return;
         }
-        arg0[arg1 + 0x24] = *(u8 *)p;
+        arg0[arg1 + 0x24] = *(u8 *)fn_802F8904;
     }
     if (arg2 != 0 && arg2 < M2C_FIELD(p, u16 *, 0x14)) {
         M2C_FIELD(p, u16 *, 0x14) = arg2;
@@ -13258,8 +13258,6 @@ p->blocked=1; fn_802FB6D4((s32)p->link,p->channel,0);
 }
 #pragma pop
 #pragma pop
-static inline void StoreFp_802F8C30(void *v, void **q) { *q = v; }
-
 #pragma opt_lifetimes off
 void fn_802F8C30(void) {
     u8 fn_802F10E4(s32, void *);
@@ -13273,9 +13271,8 @@ void fn_802F8C30(void) {
     void fn_802F9414();
     extern u8 lbl_804DC788[];
     void **p;
-    void *f = (void *)fn_802F8CAC;
 
-    *(p = (void **)(lbl_804DC788 + 0x14)) = f;
+    *(p = (void **)(lbl_804DC788 + 0x14)) = (void *)fn_802F8CAC;
     p[1] = (void *)fn_802F8D38;
     p[2] = NULL;
     p[3] = (void *)fn_802F8E3C;
