@@ -847,7 +847,7 @@ extern "C" M2C_UNK fn_8039E270(void *, s32);
 extern "C" M2C_UNK fn_801C19FC(s32);
 extern "C" void fn_801ACBC8(void *);
 extern "C" void fn_801ACBDC(void *);
-extern "C" M2C_UNK fn_801C8D28(void *);
+extern "C" Ret801C8D28 fn_801C8D28(void *);
 
 static inline s32 ScaleToInt(f32 value) {
     extern const f32 lbl_80573924;
