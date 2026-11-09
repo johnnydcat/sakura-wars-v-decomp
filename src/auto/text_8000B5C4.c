@@ -6529,6 +6529,7 @@ for(i=0;i<8;i++) if(!self->slots[i]) { self->index=i; return; }
 #pragma dont_inline on
 #pragma global_optimizer on
 #pragma optimization_level 4
+#pragma opt_common_subs off
 #pragma opt_dead_assignments off
 extern "C" M2C_UNK fn_80014458(const void *arg0) {
     void OSPanic(void *, s32, void *, ...);
