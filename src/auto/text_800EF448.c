@@ -6539,7 +6539,7 @@ void fn_800F9270(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 static inline f32 F92E0Ratio(const void *actor, f32 fallback) {
  f32 fn_80381560(s32);
  extern const f32 lbl_80572450,lbl_80572454;
- s32 current,max;
+ s32 max,current;
  f32 denom,ratio;
  max=M2C_FIELD(actor,s16*,0x6C);
  if(max<=0) return fallback;
@@ -6555,10 +6555,10 @@ s32 fn_800F92E0(void) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572450, lbl_80572454, lbl_80572458;
     extern const s32 lbl_803BC648[6];
+    void *obj;
     void *objs[6];
     s32 ids[6];
     const s32 *src;
-    void *obj;
     f32 ratio;
     f32 value;
     u32 i, k, count;
@@ -20861,7 +20861,7 @@ void fn_80112F6C(void *arg0) {
                 dot = fn_803A10FC(sp18, sp8);
                 if (!(dot < lbl_80572800)) {
                     d = fn_80377728(r27, r24);
-                    if (d <= lbl_80572804) {
+                    if (!(d > lbl_80572804)) {
                         if (fn_80377790(r24, r26, 0) < lbl_8057280C * d + lbl_80572808) {
                             M2C_FIELD(r23, s32 *, 0xC0) = 0;
                         }
@@ -20872,10 +20872,10 @@ void fn_80112F6C(void *arg0) {
                 r23 += 0x2C;
             }
         }
+        r29 += 0x2C;
         r28 += 0x2C;
         r27 += 0x2C;
         r26 += 0x2C;
-        r29 += 0x2C;
     }
 }
 
