@@ -9903,13 +9903,13 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- const char *messages = lbl_804282F0;
+ char *messages = lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(messages,file,line);
+ OSReport((char *)((u32)messages + 0),file,line);
  OSReport(messages+0x18);
  i=0;
  frame=OSGetStackPointer();
@@ -10632,7 +10632,7 @@ void fn_8034EE50(void) {
     void fn_8034E810(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *);
     void fn_8034EB40(s16, s16);
     extern OSFatalParam lbl_804EE2E8;
-    GXColor fgColor, bgColor;
+    GXColor bgColor, bgInput, fgColor;
     u8 *fontData;
     u8 *xfb;
     const char *s;
@@ -10648,7 +10648,9 @@ void fn_8034EE50(void) {
     fontData = ((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(0xA1004, 32);
     fn_8034FB10(fontData, ((s32 (*)(void))OSGetArenaLo)());
     xfb = ((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(640 * 480 * 2, 32);
-    bgColor = RGB2YUV(fp->bg);
+    bgInput = fp->bg;
+    bgColor = RGB2YUV(bgInput);
+    FillXfbColors8034EE50(xfb, &bgColor);
     fn_802BC580(xfb);
     ((void (*)(s16, s16))fn_8034EB40)(640, 480);
     fn_802BC460();
@@ -11083,17 +11085,17 @@ s32 fn_803503F0(void *arg0) {
 #pragma opt_propagation off
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-void *font; s32 glyph; s32 sheet, rem, row, col; M2C_UNK result;
-result = ((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
+u8 *font; s32 glyph; s32 sheet, rem, row, col; M2C_UNK result;
+result = ((M2C_UNK (*)(s32,const u8*,u8**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
-*arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
+*arg1 = font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
 rem = sheet*M2C_FIELD(font,u16*,0x1A);
 rem = glyph-rem*M2C_FIELD(font,u16*,0x1C);
 row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
 col=rem-row*M2C_FIELD(font,u16*,0x1A);
 *arg2=col*M2C_FIELD(font,u16*,0x10);
 *arg3 = row*M2C_FIELD(font,u16*,0x12);
-if(arg4) *arg4 = *((u8*)font+M2C_FIELD(font,u16*,0x22)+glyph);
+if(arg4) *arg4 = (font+M2C_FIELD(font,u16*,0x22))[glyph];
 return result;
 }
 #pragma opt_propagation reset
@@ -14281,6 +14283,7 @@ s32 fn_80347A50(void *, void *);
 s32 fn_80346F80(void *);
 s32 fn_80346BC0(void *, s32, s32);
 s32 fn_80356A50(void);
+static inline s32 CreateSave_80356A50(void *path, s32 attr) { return fn_80346BC0(path, 0x3F, attr); }
 void fn_803525C0(void);
 s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
 s32 fn_803540A0(void *);
@@ -14345,21 +14348,19 @@ unsigned char file[0x8C];
 s32 ret;
 s32 opened=0;
 ret=fn_80346BC0(lbl_80435558,63,0);
-if(ret==0 || ret==-6) {
+if(ret!=0 && ret!=-6) goto end;
 ret=fn_80347D80((s32)lbl_80435558,file,2);
-if(ret==0) {
+if(ret!=0) goto end;
 opened=1;
 ret=ESP_InitLib();
-if(ret==0) {
+if(ret!=0) goto end;
 memset(title,0,32);
 ret=ESP_GetTitleId(title);
-if(ret==0) {
+if(ret!=0) goto end;
 ret=fn_803472B0((s32 *)file,(s32)title,32);
-if(ret>=0) { if(ret!=32) ret=-8; else ret=0; }
-}
-}
-}
-}
+if(ret<0) goto end;
+if(ret!=32) ret=-8; else ret=0;
+end:
 if(opened) fn_80347F90(file);
 if(ret==0) return 1;
 return 0;
