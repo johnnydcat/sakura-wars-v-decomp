@@ -31214,8 +31214,8 @@ void fn_8026FF2C(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 
 #pragma global_optimizer off
 void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
-    void *temp_r8;
     s32 flag;
+    void *temp_r8;
 
     flag = arg2[arg3] != 0;
     temp_r8 = (u8 *) arg0 + (arg3 * 0x74);
@@ -46946,7 +46946,7 @@ return dst;
 
 #pragma push
 #pragma global_optimizer off
-void *fn_80290E2C(s32 arg0) {
+void *fn_80290E2C_tmp(s32 arg0) {
     M2C_UNK memcpy(void *, const void *, u32);
     s32 base;
     s32 *offset = lbl_80415778;
