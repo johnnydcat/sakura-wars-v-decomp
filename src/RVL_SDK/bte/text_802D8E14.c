@@ -11023,7 +11023,7 @@ void fn_802F318C(void *arg0) {
     void *fn_802D5BC0(s32);
     M2C_UNK fn_802D5CB0(s32);
     u8 *fn_802F551C(void *);
-    u8 *fn_802F5348(void *);
+    u8 *fn_802F5348(BteAddr5348);
     u8 fn_802F5634(void);
     void fn_802D8D90(void *,s16,s32);
     extern u8 lbl_804DBFA0[],lbl_8041E5B8[],lbl_8041E5D8[];
