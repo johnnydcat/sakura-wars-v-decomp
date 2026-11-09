@@ -2258,10 +2258,13 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma dont_inline off
 static inline void FreeNode8032(DtorObj8032 *p) {
     M2C_UNK fn_803427E0(s32, s32);
     fn_803427E0(lbl_804E73B8[0], (s32) p);
 }
+#pragma pop
 #pragma push
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
