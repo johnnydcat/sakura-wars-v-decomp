@@ -1,5 +1,6 @@
 /* Functions from 0x802B02DC to 0x802B2310, found by decomp-toolkit. */
 #include "common.h"
+typedef M2C_UNK Ret802B1200;
 #pragma cplusplus on
 struct WsdSource {
     virtual void v0();
@@ -885,8 +886,8 @@ s32 fn_802B19E0(M2C_UNK arg0, s32 arg1, void *arg2) {
     }
 }
 
-#pragma push
-s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
+#pragma cplusplus on
+extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
     f32 fn_802B3220(void *);
     f32 fn_802B3280(void *);
     f32 fn_802B3840(void *);
@@ -967,7 +968,7 @@ f32 __repair_temp_f0_1;
         return 0;
     }
 }
-#pragma pop
+#pragma cplusplus reset
 void fn_802B1D00(M2C_UNK arg0, void *arg1) {
     f32 fn_802B3840(void *);
     f32 temp_f1;
@@ -1066,6 +1067,91 @@ s32 fn_802B1E90(M2C_UNK arg0, s32 arg1, void *arg2) {
                 M2C_FIELD(temp_r31, f32 *, 0x2C) = base + add;
             }
         }
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
+    f32 fn_802B3220(void *);
+    f32 fn_802B3280(void *);
+    f32 fn_802B61A0(void *);
+    f32 temp_f0;
+    f32 res;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f4;
+    f32 temp_f5;
+    f32 temp_f6;
+    f32 temp_f7;
+    f32 temp_f31;
+    f32 temp_f30;
+    f32 var_f1;
+    s32 temp_r30_2;
+    void *temp_r30;
+    void *temp_r31;
+    void *temp_r29;
+
+    switch (arg2) {
+    case 10:
+        temp_r30 = M2C_FIELD(arg3, void **, 0);
+        M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(temp_r30, f32 *, 0x2C);
+        M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(temp_r30, f32 *, 0x30);
+        temp_r31 = M2C_FIELD(arg3, void **, 0);
+        temp_f31 = M2C_FIELD(arg3, f32 *, 8);
+        temp_f30 = M2C_FIELD(temp_r31, f32 *, 0x30);
+        temp_f1 = fn_802B61A0(temp_r31);
+        M2C_FIELD(temp_r31, f32 *, 0x2C) = temp_f31;
+        M2C_FIELD(temp_r31, f32 *, 0x30) = (f32) (temp_f30 + temp_f1);
+        M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(temp_r30, f32 *, 0x2C);
+        temp_f30 = M2C_FIELD(temp_r30, f32 *, 0x30);
+        temp_f0 = temp_f30 + fn_802B3280(M2C_FIELD(arg3, void **, 0));
+        temp_f6 = M2C_FIELD(arg1, f32 *, 4);
+        temp_f7 = M2C_FIELD(arg1, f32 *, 0);
+        temp_f5 = M2C_FIELD(arg1, f32 *, 8);
+        temp_f2 = temp_f0 - temp_f6;
+        temp_f3 = temp_f5 - temp_f7;
+        M2C_FIELD(arg1, f32 *, 4) = __fsel(temp_f2, temp_f6, temp_f0);
+        M2C_FIELD(arg1, f32 *, 0) = __fsel(temp_f3, temp_f7, temp_f5);
+        M2C_FIELD(arg1, f32 *, 8) = __fsel(temp_f3, temp_f5, temp_f7);
+        M2C_FIELD(arg1, f32 *, 0xC) = __fsel(temp_f2, temp_f0, temp_f6);
+        return 3;
+    case 9:
+        temp_r29 = M2C_FIELD(arg3, void **, 0);
+        M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(temp_r29, f32 *, 0x2C);
+        temp_r31 = M2C_FIELD(arg3, void **, 0);
+        temp_r30_2 = M2C_FIELD(temp_r31, s32 *, 0x58);
+        if (temp_r30_2 > 0) {
+            if (M2C_FIELD(temp_r31, u8 *, 0x43) != 0) {
+                var_f1 = M2C_FIELD(temp_r31, f32 *, 0x44);
+            } else {
+                var_f1 = fn_802B3220(temp_r31);
+            }
+            {
+                f32 period = (f32) temp_r30_2 * var_f1;
+                f32 base;
+                f32 pos;
+                f32 add;
+                pos = M2C_FIELD(temp_r31, f32 *, 0x2C);
+                base = M2C_FIELD(arg3, f32 *, 8);
+                pos -= base;
+                add = period * (f32) ((s32) (pos / period) + 1);
+                M2C_FIELD(temp_r31, f32 *, 0x2C) = base + add;
+            }
+        }
+        M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(temp_r29, f32 *, 0x2C);
+        M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(temp_r29, f32 *, 0x30);
+        res = fn_802B3280(temp_r29);
+        temp_f2 = M2C_FIELD(arg1, f32 *, 4);
+        temp_f6 = M2C_FIELD(arg1, f32 *, 0);
+        res = temp_f2 + res;
+        temp_f4 = M2C_FIELD(arg1, f32 *, 8);
+        M2C_FIELD(arg1, f32 *, 0) = __fsel(temp_f4 - temp_f6, temp_f6, temp_f4);
+        M2C_FIELD(arg1, f32 *, 8) = __fsel(temp_f4 - temp_f6, temp_f4, temp_f6);
+        M2C_FIELD(arg1, f32 *, 4) = __fsel(res - temp_f2, temp_f2, res);
+        M2C_FIELD(arg1, f32 *, 0xC) = __fsel(res - temp_f2, res, temp_f2);
         return 1;
     default:
         return 0;
