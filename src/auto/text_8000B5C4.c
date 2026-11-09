@@ -7703,6 +7703,10 @@ s32 fn_800165BC(void *arg0) {
     return -1;
 }
 
+M2C_UNK fn_80360E3C();
+M2C_UNK fn_80360E18();
+M2C_UNK fn_80360EA0();
+s32 fn_80017BB0(void);
 #pragma push
 #pragma dont_inline on
 void fn_80016608(void *arg0) {
