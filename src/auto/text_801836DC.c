@@ -21277,7 +21277,7 @@ void fn_801AE478(void *arg0, s32 arg1) {
     void fn_801AE640(void *);
     void fn_801AE6F4(void *);
     s32 fn_8019F284(void *, s32);
-    M2C_UNK fn_801C8D28(void *);
+    Ret801C8D28 fn_801C8D28(void *);
     extern void *lbl_8056FFBC;
     void *obj;
 
