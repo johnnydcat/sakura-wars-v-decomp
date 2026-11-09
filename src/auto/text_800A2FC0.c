@@ -258,8 +258,7 @@ M2C_FIELD(p,u8*,0x2034)=8;
 value=M2C_FIELD(p,u8*,0x2035);
 {
 u8 bit=value&1;
-value>>=1;
-M2C_FIELD(p,u8*,0x2035)=value;
+M2C_FIELD(p,u8*,0x2035)=value>>1;
 return bit;
 }
 }
