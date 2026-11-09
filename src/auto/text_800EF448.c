@@ -6539,7 +6539,7 @@ void fn_800F9270(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 static inline f32 F92E0Ratio(const void *actor, f32 fallback) {
  f32 fn_80381560(s32);
  extern const f32 lbl_80572450,lbl_80572454;
- s32 max,current;
+ s32 current,max;
  f32 denom,ratio;
  max=M2C_FIELD(actor,s16*,0x6C);
  if(max<=0) return fallback;
@@ -6564,12 +6564,11 @@ s32 fn_800F92E0(void) {
     u32 i, k, count;
     s32 flag;
     void *tmp;
-    void *first;
 
-    first = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
-    if (first != NULL) {
-        if (F92E0Ratio(first, lbl_80572450) <= lbl_80572458) {
-            return (s32) first;
+    obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
+    if (obj != NULL) {
+        if (F92E0Ratio(obj, lbl_80572450) <= lbl_80572458) {
+            return (s32) obj;
         }
     }
     src = lbl_803BC648;
@@ -20797,8 +20796,8 @@ void fn_80112F6C(void *arg0) {
     void *obj;
     f32 d;
     f32 dot;
-    u8 *r29;
     u8 *r28;
+    u8 *r29;
     u8 *r27;
     u8 *r26;
     u8 *r25;
@@ -20860,7 +20859,7 @@ void fn_80112F6C(void *arg0) {
             for (; j < 7; j++) {
                 fn_803A1100(sp8, r25);
                 dot = fn_803A10FC(sp18, sp8);
-                if (dot >= lbl_80572800) {
+                if (!(dot < lbl_80572800)) {
                     d = fn_80377728(r27, r24);
                     if (d <= lbl_80572804) {
                         if (fn_80377790(r24, r26, 0) < lbl_8057280C * d + lbl_80572808) {
