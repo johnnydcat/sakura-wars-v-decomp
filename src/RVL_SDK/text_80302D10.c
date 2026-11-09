@@ -1667,7 +1667,7 @@ void fn_80304B00(void) {
 
 void fn_80304B20(void) {
     s32 fn_8030BA40(s32);
-    extern s32 fn_8030BA50(void *);
+    extern s32 fn_8030BA50(Arg8030BA50);
     extern s32 lbl_80570514;
     extern s32 lbl_805704B4;
     void fn_803049F0();
@@ -9490,6 +9490,8 @@ void fn_80313F60(u32 arg0) {
     M2C_FIELD(gx, u32 *, 0x238) = reg;
 }
 
+#pragma push
+#pragma scheduling 750
 void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern void *__GXData;
     void fn_80314CB0(s32, s32, s32, s32 *, s32 *, s32 *);
@@ -9526,6 +9528,7 @@ void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *reg = __rlwimi(*reg, arg3, 9, 22, 22);
     *reg = __rlwimi(*reg, shift, 4, 25, 27);
 }
+#pragma pop
 
 void fn_803140A0(u32 arg0) {
     extern void *__GXData;
