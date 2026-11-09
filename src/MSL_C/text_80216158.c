@@ -2444,7 +2444,7 @@ s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format,
                 return -1;
             }
             if (char_ptr == 0) {
-                char_ptr = "";
+                char_ptr = (char *)(doubleHexStrings + 0x24);
             }
             if (format_spec.alternate_form) {
                 length = *(u8 *) char_ptr;
