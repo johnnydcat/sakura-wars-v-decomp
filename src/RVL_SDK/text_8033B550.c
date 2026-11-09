@@ -3450,7 +3450,7 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
 
     {
         f32 r = kp->dpd_dist / kp->dpd_scale;
-        f32 ad, d;
+        f32 d, ad;
         if (kp->dpd_valid == 0) {
             kp->dist = r;
             kp->dist_vec = 0.0f;
@@ -10961,7 +10961,7 @@ if((u16)ch) {encoding=1;font=lbl_80570738;}
 return (s32)p;
 }
 
-#pragma opt_loop_invariants off
+#pragma opt_loop_invariants on
 s32 fn_8034FEF0(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 extern u16 lbl_8056F948;
 extern void *lbl_80570730;
@@ -11015,7 +11015,6 @@ dst[offset]=old|(u8)(color&mask);
 if(arg4) *arg4=((u8*)font+font->widthOffset)[glyph];
 return next;
 }
-#pragma opt_loop_invariants reset
 void fn_8034BE40(void *, s32);
 void fn_80350180(void *obj, void *srcp, void *dstp) {
     u8 *arg0 = obj;
@@ -15808,15 +15807,15 @@ u32 fn_80359390(void) {
  *(volatile u32*)0xCD006434=(*(volatile u32*)0xCD006434|0x80000000)&~1;
  if(*(volatile s32*)&Si_80435820[0]!=-1) {
  lbl_804F7360[*(volatile s32*)&Si_80435820[0]]=((u64 (*)(void))__OSGetSystemTime)();
- words=Si_80435820[2]>>2;
+ words=(u32)Si_80435820[2]>>2;
  dest=(u8*)Si_80435820[3];
  for(i=0;i<words;i++) {
- *(u32*)dest=((u32*)0xCD006400)[32+i];
+ *(u32*)dest=__SIRegs[32+i];
  dest+=4;
  }
  bytes=*(volatile u32*)&Si_80435820[2]&3;
  if(bytes) {
- value=((u32*)0xCD006400)[32+i];
+ value=__SIRegs[32+i];
  for(j=0;j<bytes;j++) *dest++=value>>((3-j)*8);
  }
  if(*(volatile u32*)0xCD006434&0x20000000) {
