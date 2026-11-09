@@ -1277,7 +1277,7 @@ void *fn_80318B20(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80318B60(void *arg0, void *arg1) {
+extern "C" void fn_80318B60(void *arg0, const void *arg1) {
     extern s32 lbl_804E71A8[];
 
     lbl_804E71A8[0] = 0;
