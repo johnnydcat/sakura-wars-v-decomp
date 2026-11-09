@@ -3,7 +3,7 @@
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
 typedef void *BteArg784C;
-typedef u8 BteArgE180;
+typedef u32 BteArgE180;
 typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
@@ -1137,10 +1137,10 @@ void fn_802D9E6C(u8 *arg0) {
     u8 event[0x108];
     u8 *node;
     s16 *p;
-    u8 *cb;
+    u8 *const cb = lbl_804D8AF8;
     s32 notFound = 1;
 
-    for (cb = lbl_804D8AF8; (M2C_FIELD(cb, s32 *, 4) = fn_802E3754(M2C_FIELD(cb, s32 *, 4))) != 0;) {
+    while ((M2C_FIELD(cb, s32 *, 4) = fn_802E3754(M2C_FIELD(cb, s32 *, 4))) != 0) {
         node = M2C_FIELD(cb, u8 **, 4);
         if (node[0x10] != 0) {
             fn_802D8E14(event, node + 2);
