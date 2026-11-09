@@ -1205,36 +1205,36 @@ static u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
  char *name1;
  char *name0;
  char *name2;
- u32 len0,prefix0;char *out;s32 left,available;s32 parent0;
+ u32 len0,prefix0;char *out;s32 left,available;
  if(entry==0) return 0;
  name0=FstStringStart_8057048C+(FstStart_80570490[entry].flagsAndName&0xffffff);
- parent0=FstStart_80570490[entry].position;
- {u32 len1,prefix1;char *out;s32 left,available;s32 parent1;
- if(parent0==0){len0=0;}else {
- name1=FstStringStart_8057048C+(FstStart_80570490[parent0].flagsAndName&0xffffff);
- parent1=FstStart_80570490[parent0].position;
- {u32 len2;char *out;s32 left,available;s32 parent2;
- if(parent1==0){len1=0;}else {
- name2=FstStringStart_8057048C+(FstStart_80570490[parent1].flagsAndName&0xffffff);
- parent2=FstStart_80570490[parent1].position;
- len2=fn_80304040(parent2,path,maxlen);
+ entry=FstStart_80570490[entry].position;
+ {u32 len1,prefix1;char *out;s32 left,available;
+ if(entry==0){len0=0;}else {
+ name1=FstStringStart_8057048C+(FstStart_80570490[entry].flagsAndName&0xffffff);
+ entry=FstStart_80570490[entry].position;
+ {u32 len2;char *out;s32 left,available;
+ if(entry==0){len1=0;}else {
+ name2=FstStringStart_8057048C+(FstStart_80570490[entry].flagsAndName&0xffffff);
+ entry=FstStart_80570490[entry].position;
+ len2=fn_80304040(entry,path,maxlen);
  if(len2==maxlen){len1=len2;}else {
  path[len2++]='/';
- out=path+len2;left=available=maxlen-len2;
+ available=maxlen-len2;out=path+len2;left=available;
  while(left && *name2){*out++=*name2++;left--;}
  len1=len2+(available-left);
  }
  }}
  if(len1==maxlen){len0=len1;}else {
  prefix1=len1+1;path[len1]='/';
- out=path+prefix1;left=available=maxlen-prefix1;
+ available=maxlen-prefix1;out=path+prefix1;left=available;
  while(left && *name1){*out++=*name1++;left--;}
  len0=prefix1+(available-left);
  }
  }}
  if(len0==maxlen) return len0;
  prefix0=len0+1;path[len0]='/';
- out=path+prefix0;left=available=maxlen-prefix0;
+ available=maxlen-prefix0;out=path+prefix0;left=available;
  while(left && *name0){*out++=*name0++;left--;}
  return prefix0+(available-left);
 }
@@ -5467,13 +5467,11 @@ DVDAsyncRequest *entry;
 u8 *requests;
 s32 offset;
 s32 index;
-s32 active;
-active=1;
 entry=&lbl_804E6160[lbl_80570560];
 requests=(u8 *)lbl_804E6160;
 index=lbl_80570560;
 offset=index<<5;
-lbl_80570558=active;
+lbl_80570558=1;
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -5484,8 +5482,8 @@ OSReport(messages+0x2A8);
 while(1) {}
 }
 *(s32 *)((u32)requests+offset)=arg3;
-entry->active=active;
-entry->busy=active;
+entry->active=1;
+entry->busy=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=&lbl_804E6160[index];
@@ -5547,20 +5545,19 @@ extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-s32 result;
-char *messages;
+char *messages=lbl_804210D0;
 DVDAsyncRequest *block;
-u32 offset;
-s32 index;
-u8 *requests;
 DVDAsyncRequest *entry;
-messages=lbl_804210D0;
+u8 *base;
+s32 offset,index,result;
+s32 active;
 if((u32)arg0&31){OSReport(messages+0xC8C);return 0;}
-entry=&lbl_804E6160[lbl_80570560];
-requests=(u8*)lbl_804E6160;
+active=1;
 index=lbl_80570560;
+lbl_80570558=active;
 offset=index<<5;
-lbl_80570558=1;
+base=(u8*)lbl_804E6160;
+entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -5570,13 +5567,15 @@ if(entry->magic!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
-*(s32 *)((u32)requests+offset)=(s32)arg3;
-entry->busy=entry->active=1;
+*(s32*)((u8*)lbl_804E6160+offset)=(s32)arg3;
+entry->active=active;
+entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 lbl_8057056C=arg1;
 block=&lbl_804E6160[index];
-if(++lbl_8057055C>=4)lbl_8057055C=0;
+lbl_8057055C++;
+if(lbl_8057055C>=4) lbl_8057055C=0;
 lbl_80570574[lbl_8057055C<<5]=0x71;
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),u32*,4)=arg1;
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),u32*,8)=arg2;
@@ -6597,9 +6596,12 @@ void EXIInit(void) {
     extern u8 Ecb_804E6320[];
     u32 id;
     u32 zero;
-    if ((*(volatile u32 *)0xCD00680C & 1) != 1 &&
-        (*(volatile u32 *)0xCD006820 & 1) != 1 &&
-        (*(volatile u32 *)0xCD006834 & 1) != 1) {
+
+    if ((*(volatile u32 *)0xCD00680C & 1) == 1 ||
+        (*(volatile u32 *)0xCD006820 & 1) == 1 ||
+        (*(volatile u32 *)0xCD006834 & 1) == 1) {
+        goto skip;
+    }
         __OSMaskInterrupts(0x7F8000);
         zero = 0;
         *(volatile u32 *)0xCD006800 = zero;
@@ -6614,7 +6616,7 @@ void EXIInit(void) {
         __OSSetInterruptHandler(0xE, EXTIntrruptHandler);
         __OSSetInterruptHandler(0xF, EXIIntrruptHandler);
         __OSSetInterruptHandler(0x10, TCIntrruptHandler);
-    }
+skip:
     EXIGetID(0, 2, (u32 *) &IDSerialPort1_80570590);
     if (__OSInIPL != 0) {
         *(volatile u32 *)0x800030C4 = zero;
@@ -6629,7 +6631,6 @@ void EXIInit(void) {
         __OSEnableBarnacle(0, 2);
     }
     OSRegisterVersion(__EXIVersion);
-    #pragma opt_common_subs reset
     #pragma global_optimizer reset
 }
 s32 EXILock(s32 arg0, s32 arg1, M2C_UNK arg2) {
