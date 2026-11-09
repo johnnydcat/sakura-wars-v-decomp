@@ -2119,6 +2119,14 @@ static inline void BtVertexDesc(u8 *arg0, u32 *pa, u32 *pb, u32 baseoff) {
     *pb &= 0x3FFFFFFF;
 }
 #pragma pop
+
+#pragma push
+#pragma dont_inline off
+static inline u32 BtAddrStep(u32 addr, u32 stride, s32 mode) {
+    return mode ? addr + stride : addr;
+}
+#pragma pop
+
 void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     extern volatile u32 lbl_80570278;
     extern volatile u32 lbl_8057027C;
@@ -2134,7 +2142,6 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     {
         s32 mode;
         u32 addr;
-        u32 addr2;
         u32 tmp;
         s32 odd;
         u32 stride;
@@ -2143,11 +2150,11 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
         odd = M2C_FIELD(arg0, u16 *, 0xA);
         addr = stride * M2C_FIELD(arg0, u16 *, 0xE) + (M2C_FIELD(arg0, u32 *, 0x30) + ((M2C_FIELD(arg0, u16 *, 0x16) << 1) & ~0x1F));
         *arg1 = addr;
-        addr2 = (mode == 0) ? addr : addr + stride;
-        *arg2 = addr2;
+        addr = (mode == 0) ? addr : addr + stride;
+        *arg2 = addr;
         if (odd % 2 == 1) {
             tmp = *arg1;
-            *arg1 = addr2;
+            *arg1 = addr;
             *arg2 = tmp;
         }
         *arg1 &= 0x3FFFFFFF;
@@ -2156,7 +2163,6 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
         s32 mode;
         u32 addr;
-        u32 addr2;
         u32 tmp;
         s32 odd;
         u32 stride;
@@ -2165,11 +2171,11 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
         odd = M2C_FIELD(arg0, u16 *, 0xA);
         addr = stride * M2C_FIELD(arg0, u16 *, 0xE) + (M2C_FIELD(arg0, u32 *, 0x48) + ((M2C_FIELD(arg0, u16 *, 0x16) << 1) & ~0x1F));
         *arg3 = addr;
-        addr2 = (mode == 0) ? addr : addr + stride;
-        *arg4 = addr2;
+        addr = (mode == 0) ? addr : addr + stride;
+        *arg4 = addr;
         if (odd % 2 == 1) {
             tmp = *arg3;
-            *arg3 = addr2;
+            *arg3 = addr;
             *arg4 = tmp;
         }
         *arg3 &= 0x3FFFFFFF;
@@ -3756,11 +3762,10 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
 }
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
 f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
-s32 i,sign,b2,b1,b0,qpart,spart,hpart;
+s32 i,sign,b2,b1,b0,qpart,spart,hpart,base;
 s32 predictor,step,delta,remainder,half,quarter;
 memset(output,0,(count+1)/2);
 if(!(flags&1)) {predictor=0;step=127;delta=0;remainder=0;half=0;quarter=0;}
@@ -3773,12 +3778,12 @@ remainder=__abs(sample-predictor);
 if(remainder>=step){b2=1;remainder-=step;}
 half=step/2;if(remainder>=half){b1=1;remainder-=half;}
 quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
-qpart=quarter*b0;spart=step*b2;hpart=half*b1;
-delta=(1-sign*2)*((qpart+spart)+(quarter/2+hpart));
+qpart=quarter*b0;spart=step*b2;hpart=half*b1;base=quarter/2;
+delta=(1-sign*2)*((qpart+spart)+(base+hpart));
 if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
 predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
-output[i/2]|=(u8)(sign*8+(b0+(b1*2+b2*4)))<<(((i&1)-1)&4);
-step=(s32)(step*table[b0+(b1*2+b2*4)]);
+output[i/2]|=(u8)(sign*8+(b0+(b2*4+b1*2)))<<(((i&1)-1)&4);
+step=(s32)(step*table[b1*2+(b0+b2*4)]);
 if(step<=127)step=127;if(step>=0x6000)step=0x6000;
 }
 state[0]=predictor;state[1]=step;state[2]=delta;state[3]=remainder;state[4]=half;state[5]=quarter;
@@ -9640,7 +9645,7 @@ void OSCreateAlarm(void*);s64 OSGetTime(void);void fn_8034B030(void*,s64,s64,voi
 void OSPanic(const char*,s32,const char*,...);
 extern u8 lbl_80419158[];extern char lbl_8056F680[6];
 void (*cb2)(s32,s32);
-u8 *p; s32 state;
+u8 *p; s32 state; s32 inner;
 u8 *str=lbl_80419158;
 s32 level,result;void (*cb)(s32);
 u8 *base=lbl_804AA480;
@@ -9660,7 +9665,6 @@ p=lbl_804AA480;
 fn_802D33E0((s32)(str+0x800));
 level=OSDisableInterrupts();state=(s8)p[0x708];OSRestoreInterrupts(level);
 if((u32)state==3 && !WudBusy802CFE00()){
-s32 inner;
 inner=OSDisableInterrupts();p[13]=1;OSCreateAlarm(p+0x710);
 fn_8034B030(p+0x710,OSGetTime(),(u64)((*(u32*)0x800000F8/4)/1000*20),(void(*)(void))fn_802CE760);OSRestoreInterrupts(inner);
 }}break;
@@ -10325,6 +10329,7 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
     s32 length;
     u32 dir;
     u32 *fst;
+    u32 *row;
     u32 entry;
     s8 *str;
     BOOL isDir;
@@ -10361,7 +10366,7 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
         loc = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
         length = ptr - path;
         end=fst[dir*3+2];
-        for (++dir; dir < end; dir = (fst[dir * 3] & 0xFF000000) ? fst[dir * 3 + 2] : dir + 1) {
+        for (++dir; dir < end; dir = (row = &fst[dir * 3], (fst[dir * 3] & 0xFF000000)) ? row[2] : dir + 1) {
         again:
             entry = fst[dir * 3];
             if (!(entry & 0xFF000000) && isDir == TRUE) {
