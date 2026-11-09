@@ -24,14 +24,6 @@ static inline void *BteMessagePayload(s16 *message, u16 event) {
     message[0] = event;
     return message + 4;
 }
-static inline void *BteSetLinkState3EC(u8 *p, u8 state) {
-    p[0x474] = state;
-    return 0;
-}
-static inline u8 BteClearRxLen3EC(u8 *p) {
-    *(u16 *)(p + 0x46C) = 0;
-    return 0;
-}
 
 typedef s32 SdpInitResult;
 
@@ -1644,14 +1636,12 @@ void fn_802DB2D4(void) {
 void fn_802DB2F0(u8 *arg0) {
     void fn_802D8E14(void *, void *);
     u8 evt[8];
-    void (*cb)(s32, void *);
 
     if (arg0[0] == 0) {
         fn_802D8E14(evt, arg0 + 3);
         evt[6] = 1;
         evt[7] = arg0[2];
-        cb = M2C_FIELD(lbl_804D8B74, void (**)(s32, void *), 0x50);
-        cb(7, evt);
+        (*(void (**)(s32, void *))(lbl_804D8B74 + 0x50))(7, evt);
     }
 }
 #pragma pop
@@ -2889,7 +2879,7 @@ void fn_802DE098(void) {
     }
 }
 
-#pragma opt_common_subs off
+#pragma scheduling 602
 void fn_802DE0D0(s16 arg0) {
     s16 *fn_802D5A20(s32);
     M2C_UNK fn_802D92C0(s32);
@@ -2897,10 +2887,12 @@ void fn_802DE0D0(s16 arg0) {
     s16 *p = fn_802D5A20(8);
     if (p) {
         memset(p, 0, 8);
-        fn_802D92C0((p[0] = 0x1701, p[3] = arg0, (s32) p));
+        p[0] = 0x1701;
+        p[3] = arg0;
+        fn_802D92C0((s32) p);
     }
 }
-#pragma opt_common_subs reset
+#pragma scheduling reset
 #pragma push
 #pragma global_optimizer off
 void fn_802DE134(void *arg0, s8 arg1, s8 arg2) {
@@ -2956,7 +2948,18 @@ void fn_802DE1E8(s16 arg0, s32 arg1) {
 void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);u8 *p=(u8*)fn_802D5A20(28);if(p){memset(p,0,28);M2C_FIELD(p,u16*,0)=0x170A;M2C_FIELD(p,u16*,16)=11;M2C_FIELD(p,u16*,6)=255;M2C_FIELD(p,u16*,14)=arg1;p[18]=arg2;p[19]=arg3;memcpy(&p[20],arg4,8);fn_802D8E14(&p[8],arg0);fn_802D92C0((s32)p);}}
 #pragma pop
 #pragma scheduling 750
-void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(28);if(p){memset(p,0,28);p[0]=0x170A;p[8]=12;p[3]=arg0;fn_802D92C0((s32)p);}}
+void fn_802DE320(s16 arg0) {
+    M2C_UNK memset(void*,s32,s32);
+    s16 *fn_802D5A20(s32);
+    volatile s16 *p = (volatile s16*)fn_802D5A20(28);
+    if (p) {
+        memset((void*)p, 0, 28);
+        p[0] = 0x170A;
+        p[8] = 12;
+        p[3] = arg0;
+        fn_802D92C0((s32)p);
+    }
+}
 #pragma scheduling reset
 #pragma pop
 #pragma scheduling 604
@@ -7732,13 +7735,14 @@ void fn_802EA544(void) {
 #pragma opt_lifetimes reset
 
 #pragma global_optimizer off
+#pragma scheduling 7400
 void fn_802EA5B4(const void *arg0, u16 arg1, u32 arg2, s32 arg3) {
 extern u8 lbl_8056F718[8],lbl_8041CCE0[],lbl_8041CD24[];
 s32 fn_8021864C(void*,void*,s32);
 void *memcpy(void*,const void*,u32);
 s32 fn_802F185C(u16);
 u16 i;
-u8 *p,*d;
+u8 *p;
 p=lbl_804DB6A0+0xac;
 for(i=0;i<8;i++,p+=0x60){
 if(p[0]==1 && M2C_FIELD(p,u16*,0x10)==arg2 && (!p[8] || fn_8021864C((void*)arg0,p+9,6)==0))break;
@@ -7750,9 +7754,8 @@ if(lbl_804DB6A0[0x28]>=2)fn_802D8780((void*)0xe0001,lbl_8056F718);
 fn_802F185C(arg1);
 return;
 }
-d=p+9;
 p[0]=3;
-memcpy(d,arg0,6U);
+memcpy(&p[9],arg0,6);
 M2C_FIELD(p,u16*,6)=arg1;
 fn_802F1544((void*)arg0,arg3,arg1,0,0);
 if(lbl_804DB6A0[0x28]>=4)fn_802D87A0((void*)0xe0003,lbl_8041CD24,M2C_FIELD(p,u16*,6));
@@ -9382,8 +9385,7 @@ offset=i*0x34;
 p=lbl_804DBB98;
 if(!p[offset]) {
 p[offset]=1;
-entry=p+offset;
-memcpy(entry+1,arg0,6);
+memcpy((entry=p+offset)+1,arg0,6);
 entry=p+offset; entry[10]=0; entry[12]=0;
 }
 *(s16 *)(lbl_804DBB98+offset+8)=arg1;
@@ -16470,7 +16472,6 @@ if(lbl_804DCBA0[0x4630]>=4) fn_802D87A0((void*)0xa0003,lbl_8041FBD0,*(u16*)(p+0x
 void fn_803006AC(u16 handle, u32 reason) {
     ConnEntry *fn_80301CC4(u32);
     void fn_80301DC8(ConnEntry *);
-
     extern u8 lbl_804DCBA0[];
     extern u8 lbl_8041FB58[];
     u8 *msg = lbl_8041FB58;
@@ -16479,11 +16480,9 @@ void fn_803006AC(u16 handle, u32 reason) {
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xa0001, msg + 0xB0, handle);
     } else if (reason == 0 && conn->state == 1) {
-        u8 state = 2;
-        u8 *bte = lbl_804DCBA0;
-        conn->state = state;
-        fn_802F16D4(handle, bte);
-        if (lbl_804DCBA0[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
+        conn->state = 2;
+        fn_802F16D4(handle, &lbl_804DCBA0[0]);
+        if ((&lbl_804DCBA0[0])[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
     } else {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87C0((void *)0xa0001, msg + 0x108, reason, conn->handle);
         if (conn->callback) {
