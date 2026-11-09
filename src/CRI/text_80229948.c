@@ -17001,12 +17001,12 @@ M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f
 }
 
 void fn_8024B348(s32 *arg0, s32 *arg1) {
+#pragma scheduling off
  u32 *dest; u32 *src;
- s32 inner, outer, extra, i, j;
- u32 stride;
+ s32 stride, inner, outer, extra, i, j, r;
  u32 w, a, b;
  inner=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
- stride=(u32)arg0[3]>>2;
+ stride=arg0[3]>>2;
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
  for(j=0;j<outer;j++) {
  for(i=0;i<inner;i++) {
@@ -17039,6 +17039,7 @@ void fn_8024B348(s32 *arg0, s32 *arg1) {
  }
  src+=stride*4-inner; dest+=extra*16;
  }
+#pragma scheduling reset
 }
 
 #pragma use_lmw_stmw on
@@ -17644,6 +17645,7 @@ void fn_8024C624(s32 arg0, s32 arg1, void *info) {
     s32 var_r29;
     s32 var_r27;
     s32 var_r0_2;
+    s32 var_r0_6;
     u64 sp38;
     s32 sp40[9];
     s32 sp30;
@@ -17695,7 +17697,11 @@ void fn_8024C624(s32 arg0, s32 arg1, void *info) {
                     if (fn_80282D64(temp_r3, (u8) var_r28, &sp10) != 1) {
                         var_r29 = 0;
                     } else {
-                        var_r29 = (var_r29 > sp10) ? var_r29 : sp10;
+                        var_r0_6 = sp10;
+                        if (var_r29 > var_r0_6) {
+                            var_r0_6 = var_r29;
+                        }
+                        var_r29 = var_r0_6;
                     }
                 }
                 var_r28 += 1;
@@ -26778,13 +26784,13 @@ void fn_80260324(void *arg0) {
  u32 *dst;
  u8 *p;
  s32 stride,i;
- u32 a,b,c,d,e,x0,x1,x2,x3,y0,y1,y2,y3,t0,t1,t2,t3;
+ u32 a,b,c,d,e,x0,x1,x2,x3,y0,y1,y2,y3,t0,lo,hi;
  p=M2C_FIELD(arg0,u8**,0x24);
  dst=M2C_FIELD(arg0,u32**,0x18);
  stride=M2C_FIELD(arg0,s32*,0x20);
  switch((u32)p&3) {
 case 0:
-
+lo=0x01010101;hi=0xFEFEFEFE;
 for(i=0;i<16;i++){
 __dcbt(p,stride);
 a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);e=M2C_FIELD(p,u8*,16);
@@ -26796,14 +26802,15 @@ x2=c;
 y2=(c<<8)|(d>>24);
 x3=d;
 y3=(d<<8)|e;
-t0=x0^y0;dst[0]=(x0&y0)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
-t0=x1^y1;dst[1]=(x1&y1)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
-t0=x2^y2;dst[16]=(x2&y2)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
-t0=x3^y3;dst[17]=(x3&y3)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x0^y0;dst[0]=((t0&hi)>>1)+((t0&lo)+(x0&y0));
+t0=x1^y1;dst[1]=((t0&hi)>>1)+((t0&lo)+(x1&y1));
+t0=x2^y2;dst[16]=((t0&hi)>>1)+((t0&lo)+(x2&y2));
+t0=x3^y3;dst[17]=((t0&hi)>>1)+((t0&lo)+(x3&y3));
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
 break;
 case 1:
+lo=0x01010101;hi=0xFEFEFEFE;
 p-=1;
 for(i=0;i<16;i++){
 __dcbt(p,stride);
@@ -26816,14 +26823,15 @@ x2=(c<<8)|(d>>24);
 y2=(c<<16)|(d>>16);
 x3=(d<<8)|(e>>24);
 y3=(d<<16)|(e>>16);
-t0=x0^y0;dst[0]=(x0&y0)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
-t0=x1^y1;dst[1]=(x1&y1)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
-t0=x2^y2;dst[16]=(x2&y2)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
-t0=x3^y3;dst[17]=(x3&y3)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x0^y0;dst[0]=((t0&hi)>>1)+((t0&lo)+(x0&y0));
+t0=x1^y1;dst[1]=((t0&hi)>>1)+((t0&lo)+(x1&y1));
+t0=x2^y2;dst[16]=((t0&hi)>>1)+((t0&lo)+(x2&y2));
+t0=x3^y3;dst[17]=((t0&hi)>>1)+((t0&lo)+(x3&y3));
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
 break;
 case 2:
+lo=0x01010101;hi=0xFEFEFEFE;
 p-=2;
 for(i=0;i<16;i++){
 __dcbt(p,stride);
@@ -26836,14 +26844,15 @@ x2=(c<<16)|(d>>16);
 y2=(c<<24)|(d>>8);
 x3=(d<<16)|(e>>16);
 y3=(d<<24)|(e>>8);
-t0=x0^y0;dst[0]=(x0&y0)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
-t0=x1^y1;dst[1]=(x1&y1)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
-t0=x2^y2;dst[16]=(x2&y2)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
-t0=x3^y3;dst[17]=(x3&y3)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x0^y0;dst[0]=((t0&hi)>>1)+((t0&lo)+(x0&y0));
+t0=x1^y1;dst[1]=((t0&hi)>>1)+((t0&lo)+(x1&y1));
+t0=x2^y2;dst[16]=((t0&hi)>>1)+((t0&lo)+(x2&y2));
+t0=x3^y3;dst[17]=((t0&hi)>>1)+((t0&lo)+(x3&y3));
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
 break;
 case 3:
+lo=0x01010101;hi=0xFEFEFEFE;
 p-=3;
 for(i=0;i<16;i++){
 __dcbt(p,stride);
@@ -26856,10 +26865,10 @@ x2=(c<<24)|(d>>8);
 y2=d;
 x3=(d<<24)|(e>>8);
 y3=e;
-t0=x0^y0;dst[0]=(x0&y0)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
-t0=x1^y1;dst[1]=(x1&y1)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
-t0=x2^y2;dst[16]=(x2&y2)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
-t0=x3^y3;dst[17]=(x3&y3)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x0^y0;dst[0]=((t0&hi)>>1)+((t0&lo)+(x0&y0));
+t0=x1^y1;dst[1]=((t0&hi)>>1)+((t0&lo)+(x1&y1));
+t0=x2^y2;dst[16]=((t0&hi)>>1)+((t0&lo)+(x2&y2));
+t0=x3^y3;dst[17]=((t0&hi)>>1)+((t0&lo)+(x3&y3));
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
 break;
@@ -30985,12 +30994,13 @@ typedef struct { Cfg24_80270088 cfg; s32 w[4]; } CfgSlot_80270088;
 static inline CfgSlot_80270088 *GetSlot_80270088(u8 *entry) {
     return (CfgSlot_80270088 *)(entry + 0x13C8);
 }
-static inline void SetCfg_80270088(CfgSlot_80270088 *dst, Cfg24_80270088 *src) {
+static inline CfgSlot_80270088 *SetCfg_80270088(CfgSlot_80270088 *dst, Cfg24_80270088 *src) {
     dst->cfg = *src;
     dst->w[0] = 0;
     dst->w[1] = 0;
     dst->w[2] = 0;
     dst->w[3] = 0;
+    return dst;
 }
 
 static inline s32 SelectSlot_80270088(s32 arg0) {
@@ -31505,7 +31515,7 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
     u8 *entry;
-    CfgSlot_80270088 *dst;
+    register CfgSlot_80270088 *dst;
 
     if (CheckCfg_80270088(arg1) != 0) {
         return fn_80272BE8(arg0, 0xFF000408);
@@ -44702,6 +44712,7 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_802900A0(s32, s32, s32, s32);
     void *fn_80290E2C(s32);
+    s8 *seps;
     u8 *end;
     s32 len;
     u32 parent;
@@ -44711,7 +44722,7 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
     u8 *ent;
     s32 n;
     s32 ret;
-    s8 *seps;
+    s8 *name;
 
     end = (u8 *)arg1 + 0x800;
     cur = end;
@@ -44745,8 +44756,9 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
                 if (index != 1) {
                     arg4++;
                 }
+                name = (s8 *)arg4;
                 seps = (s8 *)&lbl_803D2880[0x27];
-                len = IsoSegLen_8028A7F0(seps, (s8 *)arg4);
+                len = IsoSegLen_8028A7F0(seps, name);
             }
         }
         index++;
