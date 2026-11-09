@@ -8457,8 +8457,6 @@ void fn_802EC640(u8 *p,u8 *a,u8 b) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
-#pragma scheduling 602
 s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
   void *fn_802D5BC0(s32); void fn_802E96E8(void*);
   u8 *q;
@@ -14756,7 +14754,6 @@ buffer=fn_802D5BC0(2);
 if(buffer) {
 p=buffer+0x11;
 M2C_FIELD(buffer,u16 *,4)=9;
-p[2]=1;
 p[0]=bits|1|((u8)arg1<<2);
 p[3]=fn_802FCEBC(3,p,p[1]=0x53);
 M2C_FIELD(buffer,u16 *,2)=4;
