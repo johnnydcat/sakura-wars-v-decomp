@@ -699,33 +699,6 @@ static inline u64 SwapU64Local(u64 v) {
     return r.q;
 }
 
-static inline void SwapU64Ptr(u64 *p) {
-    union { u64 q; u32 w[2]; } r;
-    u64 v = *p;
-    u32 a, b;
-    u32 *pb = &b;
-    u32 *pa = &a;
-    b = ((u32 *)&v)[1];
-    a = ((u32 *)&v)[0];
-    r.w[1] = __lwbrx(pa, 0);
-    r.w[0] = __lwbrx(pb, 0);
-    *p = r.q;
-}
-
-static inline u64 SwapU64Local2(u64 v) {
-    union { u64 q; u32 w[2]; } r;
-    u32 *pb;
-    u32 *pa;
-    u32 a, b;
-    pb = &b;
-    pa = &a;
-    a = ((u32 *)&v)[0];
-    r.w[1] = __lwbrx(pa, 0);
-    b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(pb, 0);
-    return r.q;
-}
-
 static inline u64 SwapU64Ptrs(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -12245,7 +12218,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4(curve,*&index,*&time,scale);
+ if(curve) *arg0+=fn_8039EDB4(curve,index,time,scale);
  }
  curves++; values++;
  }
@@ -16098,7 +16071,7 @@ fn_803A5810(arg0+0x10);
 fn_803A5824((void*)arg0,fn_803A326C((void*)arg2));
 a=*(f32*)&t[7]; g=*(f32*)&t[5]; r=*(f32*)&t[4]; b=*(f32*)&t[6];
 color.a=a; color.r=r; color.g=g; color.b=b;
-M2C_FIELD(arg0,u32*,0x38)=((((s32)(lbl_80575C38*color.g)<<8)&0xFF00) | (u8)(s32)(lbl_80575C38*color.r)) | (((s32)(lbl_80575C38*color.a)<<24) | (((s32)(lbl_80575C38*color.b)&255)<<16));
+M2C_FIELD(arg0,u32*,0x38)=((((s32)(lbl_80575C38*g)<<8)&0xFF00) | (u8)(s32)(lbl_80575C38*r)) | (((s32)(lbl_80575C38*a)<<24) | (((s32)(lbl_80575C38*b)&255)<<16));
 fn_803A580C(arg0);
 fn_803A57F4(arg0);
 M2C_FIELD(arg0,f32*,0x3C)=*(f32*)&t[8];
