@@ -2,7 +2,7 @@
 #include "common.h"
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
-typedef const void *BteArg784C;
+typedef void *BteArg784C;
 typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
@@ -1056,18 +1056,14 @@ void fn_802D9C48(u8 *arg0)
       {
         lbl_804D8AF8[0x78] = 1;
       }
-      {
-        u8 *g = lbl_804D8AF8;
-        u8 zero = 0;
-        g[0x79] = zero;
-        fn_802E61E4((s32) fn_802DA954);
-        g[0x70] = zero;
-        M2C_FIELD(g, s32 *, 0x10) = zero;
-        M2C_FIELD(g, s32 *, 0xC) = M2C_FIELD(g, s32 *, 8);
-        g[0x20] = zero;
-        fn_802D8E14(g + 0x1A, (*((u8 **) (g + 4))) + 2);
-        fn_802DA5B0((s32) ((M2C_FIELD(g, u8 **, 4)) + 2));
-      }
+      lbl_804D8AF8[0x79] = 0;
+      fn_802E61E4((s32) fn_802DA954);
+      lbl_804D8AF8[0x70] = 0;
+      M2C_FIELD(lbl_804D8AF8, s32 *, 0x10) = 0;
+      M2C_FIELD(lbl_804D8AF8, s32 *, 0xC) = M2C_FIELD(lbl_804D8AF8, s32 *, 8);
+      lbl_804D8AF8[0x20] = 0;
+      fn_802D8E14(lbl_804D8AF8 + 0x1A, (*((u8 **) (lbl_804D8AF8 + 4))) + 2);
+      fn_802DA5B0((s32) ((M2C_FIELD(lbl_804D8AF8, u8 **, 4)) + 2));
     }
     else
     {
