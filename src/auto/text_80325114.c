@@ -765,14 +765,15 @@ void *fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1) {
 extern "C" void fn_803263C0(void *arg0,s32 arg1) {
  ListIter8032 a(0), b(0), c(0);
  u8 *end1,*end2,*end3;
- u8 *obj=(u8*)arg0;
- Type80326 *wanted2;
  Type80326 *wanted=lbl_804E73D0;
+ u8 *self=(u8*)arg0;
+ u8 *obj;
+ Type80326 *wanted2;
  s32 value=arg1;
- SetTree80326(obj,value,wanted);
- end1=obj+0x14;
+ SetTree80326(self,value,wanted);
+ end1=self+0x14;
  wanted2=lbl_804E73D0;
- for(a=ListIter8032(M2C_FIELD(obj,void**,0x14));a!=ListIter8032(end1);a++) {
+ for(a=ListIter8032(M2C_FIELD(self,void**,0x14));a!=ListIter8032(end1);a++) {
  obj=(u8*)a.node-4;
  SetTree80326(obj,value,wanted2);
  end2=obj+0x14;
@@ -2342,10 +2343,12 @@ void fn_8032A660(void) {
 
 #pragma cplusplus on
 extern "C" s32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
-    if (arg1 == 0x10) {
+    switch (arg1) {
+    case 0x10:
         return M2C_FIELD(arg0, u8 *, 0xCD);
+    default:
+        return arg0->s11(arg1);
     }
-    return arg0->s11(arg1);
 }
 #pragma cplusplus reset
 
@@ -2355,10 +2358,14 @@ void fn_8032A690(void) {
 
 #pragma cplusplus on
 extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
-    if (arg1 == 0x10)
+    switch (arg1) {
+    case 0x10:
         M2C_FIELD(arg0, u8 *, 0xCD) = arg2;
-    else
+        break;
+    default:
         arg0->s12(arg1, arg2);
+        break;
+    }
 }
 #pragma cplusplus reset
 
@@ -2594,7 +2601,7 @@ extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
     struct It { void *p; } end, it, pos;
     void *cur;
 
-    if (arg0->child != NULL) {
+    if (arg0->child) {
         arg0->child->s3();
     }
     end.p = &arg0->head;
