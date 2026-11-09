@@ -9837,19 +9837,20 @@ static inline void fn_80175A34_inline(void *arg0) {
 #pragma push
 #pragma global_optimizer off
 void fn_80175A34(void *arg0, s32 arg1) {
-    void fn_80175A44(void *);
-
-    if (arg1 == 0xB) fn_80175A44(arg0);
-}
-#pragma pop
-void fn_80175A44(void *arg0) {
     void fn_80175A60(void *, u32);
     extern void *lbl_8056FF68;
 
+    switch (arg1) {
+    case 0xB:
+        goto body;
+    }
+    return;
+body:
     if (M2C_FIELD(arg0, s32 *, 0x114) != 0) {
         fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
     }
 }
+#pragma pop
 
 void fn_80175A60(void *arg0, u32 arg1);
 void fn_80175BA8(void *arg0, u32 arg1);
