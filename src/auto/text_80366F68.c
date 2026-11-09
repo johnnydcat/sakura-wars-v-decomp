@@ -10321,7 +10321,14 @@ void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg
 
 #pragma push
 #pragma global_optimizer off
-s32 fn_80379434(s32 arg0, s32 arg1) {
+#pragma push
+#pragma dont_inline off
+static inline BOOL fn_80379434_bad(f32 a, f32 b, f32 pa, f32 pb) {
+    extern const f32 lbl_805757B0, lbl_805757BC;
+    return a < lbl_805757BC && (lbl_805757B0 != pb || (lbl_805757B0 != pa && b < lbl_805757BC));
+}
+#pragma pop
+s32 fn_80379434(const f32 *arg0, const f32 *arg1) {
     f32 fn_8039DF18(f32);
     extern const f32 lbl_805757B0, lbl_805757BC;
     f32 ax, ay, az, bx, by, bz;
@@ -10332,31 +10339,31 @@ s32 fn_80379434(s32 arg0, s32 arg1) {
     ry = rx;
     rz = rx;
     count = 0;
-    ax = fn_8039DF18(M2C_FIELD(arg0, f32 *, 0));
-    ay = fn_8039DF18(M2C_FIELD(arg0, f32 *, 4));
-    az = fn_8039DF18(M2C_FIELD(arg0, f32 *, 8));
-    bx = fn_8039DF18(M2C_FIELD(arg1, f32 *, 0));
-    by = fn_8039DF18(M2C_FIELD(arg1, f32 *, 4));
-    bz = fn_8039DF18(M2C_FIELD(arg1, f32 *, 8));
-    if ((ax < lbl_805757BC && (lbl_805757B0 != M2C_FIELD(arg1, f32 *, 0) || (lbl_805757B0 != M2C_FIELD(arg0, f32 *, 0) && bx < lbl_805757BC)))
-        || (ay < lbl_805757BC && (lbl_805757B0 != M2C_FIELD(arg1, f32 *, 4) || (lbl_805757B0 != M2C_FIELD(arg0, f32 *, 4) && by < lbl_805757BC)))
-        || (az < lbl_805757BC && (lbl_805757B0 != M2C_FIELD(arg1, f32 *, 8) || (lbl_805757B0 != M2C_FIELD(arg0, f32 *, 8) && bz < lbl_805757BC)))) {
+    ax = fn_8039DF18(arg0[0]);
+    ay = fn_8039DF18(arg0[1]);
+    az = fn_8039DF18(arg0[2]);
+    bx = fn_8039DF18(arg1[0]);
+    by = fn_8039DF18(arg1[1]);
+    bz = fn_8039DF18(arg1[2]);
+    if ((ax < lbl_805757BC && (lbl_805757B0 != arg1[0] || (lbl_805757B0 != arg0[0] && bx < lbl_805757BC)))
+        || (ay < lbl_805757BC && (lbl_805757B0 != arg1[1] || (lbl_805757B0 != arg0[1] && by < lbl_805757BC)))
+        || (az < lbl_805757BC && (lbl_805757B0 != arg1[2] || (lbl_805757B0 != arg0[2] && bz < lbl_805757BC)))) {
         return 0;
     }
     if (ax < lbl_805757BC && bx < lbl_805757BC) {
         count = 1;
     } else {
-        rx = M2C_FIELD(arg0, f32 *, 0) / M2C_FIELD(arg1, f32 *, 0);
+        rx = arg0[0] / arg1[0];
     }
     if (ay < lbl_805757BC && by < lbl_805757BC) {
-        count += 1;
+        count++;
     } else {
-        ry = M2C_FIELD(arg0, f32 *, 4) / M2C_FIELD(arg1, f32 *, 4);
+        ry = arg0[1] / arg1[1];
     }
     if (az < lbl_805757BC && bz < lbl_805757BC) {
-        count += 1;
+        count++;
     } else {
-        rz = M2C_FIELD(arg0, f32 *, 8) / M2C_FIELD(arg1, f32 *, 8);
+        rz = arg0[2] / arg1[2];
     }
     ax = fn_8039DF18(rx - ry);
     ry = fn_8039DF18(ry - rz);
