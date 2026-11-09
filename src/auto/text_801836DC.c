@@ -119,6 +119,24 @@ static inline void *StageEntry85888(s32 index) {
     if (stage != NULL) return M2C_FIELD(stage, u8 **, 0x20) + index * 0x17C;
     return NULL;
 }
+static inline s32 FindStage85888(u32 id, void **out) {
+    extern s32 lbl_8056FF68;
+    s32 j;
+    s32 found = -1;
+    void *entry = NULL;
+    u32 count = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), u32 *, 0x1C);
+    for (j = 0; j < count; j++) {
+        void *e = StageEntry85888(j);
+        if ((((u32 *)lbl_8056FF68)[M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0] & 0xF) == (((u32 *)lbl_8056FF68)[j + 0xB0] & 0xF) &&
+            M2C_FIELD(e, u32 *, 0x150) == id) {
+            found = j;
+            entry = e;
+            break;
+        }
+    }
+    *out = entry;
+    return found;
+}
 static inline u32 Swap32_85888(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
 static inline u32 GetFlagsD1618(void *p) { return M2C_FIELD(p,u32*,4); }
 static inline void AddFlagsD1618(void *p,u32 flags) { M2C_FIELD(p,u32*,4)|=flags; }
@@ -10230,7 +10248,7 @@ extern "C" void fn_801996B4(void *arg0) {
 }
 
 #pragma opt_common_subs off
-extern "C" void fn_80199718(void *arg0) {
+extern "C" void fn_80199718(void *self) {
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
     M2C_UNK fn_801A64EC(Arg801A64EC, s32);
     f32 fn_800B4758(s32);
@@ -10254,6 +10272,7 @@ extern "C" void fn_80199718(void *arg0) {
     void *data;
     void **it;
     u32 i;
+    void *arg0;
     void *actor;
     void *current;
     s32 ok;
@@ -10266,6 +10285,7 @@ extern "C" void fn_80199718(void *arg0) {
     void *res;
     BOOL inRange;
 
+    arg0 = self;
     fn_803ABC60();
     if (M2C_FIELD(arg0, u32 *, 0x48) & 3) {
         return;
@@ -10306,14 +10326,13 @@ extern "C" void fn_80199718(void *arg0) {
                 if (M2C_FIELD(p, void **, 0x21C) == NULL) {
                     id = 0;
                 } else {
-                    void *tbl;
+                    u32 idx = fn_801B2D10(p, 0x13);
+                    void *tbl = M2C_FIELD(p, void **, 0x21C);
                     u8 *e;
-                    i = fn_801B2D10(p, 0x13);
-                    tbl = M2C_FIELD(p, void **, 0x21C);
-                    if (i >= M2C_FIELD(M2C_FIELD(tbl, void **, 0x18), u32 *, 8)) {
+                    if (idx >= M2C_FIELD(M2C_FIELD(tbl, void **, 0x18), u32 *, 8)) {
                         e = 0;
                     } else {
-                        e = M2C_FIELD(tbl, u8 **, 0x1C) + i * 0xC;
+                        e = M2C_FIELD(tbl, u8 **, 0x1C) + idx * 0xC;
                     }
                     if (e != 0) {
                         if (e[9] == 0) {
