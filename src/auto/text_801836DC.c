@@ -592,12 +592,7 @@ static inline s32 WrapAngleS16(s32 v) {
     return a;
 }
 static inline s32 WrapAngleSplit(s32 v) {
-    s32 a;
-    if (v >= 0) {
-        a = v & 0xFFFF;
-    } else {
-        a = (v & 0xFFFF) | 0xFFFF0000;
-    }
+    s32 a = (v >= 0) ? (s32)(u16)v : (s32)((u16)v | 0xFFFF0000);
     if (a >= 0x8000) {
         a -= 0xFFFF;
     } else if (a < -0x8000) {
@@ -9717,7 +9712,20 @@ extern "C" void *fn_80197A58(void *arg0) {
     return temp_r3;
 }
 
-extern "C" void fn_80197B48(void *arg0) { fn_803ABC60(); }
+extern "C" void fn_80197B48(void *arg0) {
+    void *a;
+    fn_803ABC60();
+    if (M2C_FIELD(arg0, u32 *, 0x48) & 3) return;
+    a = M2C_FIELD(arg0, void **, 0x4C);
+    if (!(M2C_FIELD(a, u32 *, 0xA8) & 1)) return;
+    if (((s32 (*)(void *))(*(void ***)((u8 *)a + 0x10))[0x74 / 4])(a) == 0) {
+        if (fn_801C128C(M2C_FIELD(arg0, void **, 0x4C)) == 0 && fn_801887C4() == 0 &&
+            !(M2C_FIELD(a = M2C_FIELD(arg0, void **, 0x4C), u32 *, 0xAC) & 0x400)) {
+            fn_801BFC14((s32)a);
+            return;
+        }
+    }
+}
 
 #pragma global_optimizer off
 extern "C" void fn_8019862C(void *arg0) {
