@@ -12421,7 +12421,6 @@ if(lbl_8056FF6C==0) { s32 sum=mask+M2C_FIELD(lbl_8056FF68,s32*,0x24C); if(lbl_80
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
-#pragma scheduling 7400
 void fn_8010351C(void *arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8(void *, s32);
     s32 fn_8019F284(s32, s32);
@@ -20353,18 +20352,19 @@ void fn_80112010(void *arg0) {
 void *fn_80112058(void *arg0) {
  M2C_UNK fn_8018C9F0(void *);
  extern const f32 lbl_805727E0;
- s32 count;
+ u32 count;
  void **items;
  u32 i;
- void *item;
  fn_8018C9F0(arg0);
  M2C_FIELD(arg0, void **, 0x10) = lbl_803FC1E0;
  M2C_FIELD(arg0, void **, 0x34) = lbl_803FC1E0 + 0x38;
  M2C_FIELD(arg0, s32 *, 0x88) = 0;
  M2C_FIELD(arg0, f32 *, 0x8C) = lbl_805727E0;
- count = M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0);
+ i = 0;
+ count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
  items = (void **)((u8 *)lbl_8056FFBC + 0xBB4);
- for (i = 0; i < (u32)count; i++) {
+ for (; i < count; i++) {
+ void *item;
  M2C_FIELD(items[i], s32 *, 0xEC) = 0;
  item = items[i];
  M2C_FIELD(item, u32 *, 0xA4) |= 0x02000000;
@@ -32599,7 +32599,7 @@ void fn_8012C16C(void *arg0)
     fn_8035E844(cam, info);
     fn_8035E898(cam, pos);
     pos[1] = lbl_80572B88;
-    if ((M2C_FIELD(arg0, u32 *, 0x454)) != lbl_8056FF10)
+    if (!(M2C_FIELD(arg0, u32 *, 0x454) == lbl_8056FF10))
     {
       lbl_8056FF10 = *((u32 *) (new_var + 0x454));
       rz = 0;
@@ -34527,7 +34527,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
     s32 fn_8012FD78(void *, void *);
     f32 fn_80377728(void *, void *);
     M2C_UNK fn_8039EBFC(void *, void *, s32);
-    register s32 idx;
+    s32 idx;
     void *p1;
     void *p0;
     const Vec4 *entry;
