@@ -36004,15 +36004,12 @@ s32 fn_801CE60C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     u64 fn_803AD5E0(s32, s32);
     u64 fn_803AD7F8(void *);
     u64 fn_803AD888(void *, s32);
-    s64 fn_803ADAB8(void *, s32);
     s32 fn_803AD524(void *, s32);
-    extern const char lbl_803C4D3C[];
     extern const f32 lbl_80573938;
     extern const f32 lbl_8057393C;
-    extern const f64 lbl_80573940;
     Word801CE w, x, y, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15;
     Pose801CE *pose;
-    s32 count, found;
+    s32 count;
     s32 i, j;
     void *node, *item, *v;
     f32 fBottom, fTop;
@@ -36072,15 +36069,7 @@ s32 fn_801CE60C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
             t2.v = (s64)fn_803AD6E0((void *)&w, (s32)(lbl_803C4D3C + 0x31), 0);
             w = t2;
             while (fn_803AD36C((void *)&w) == 0) {
-                found = 0;
-                t3.v = fn_803ADAB8((void *)&w, (s32)(lbl_803C4D3C + 0x37));
-                if (arg1 == t3.i.lo) {
-                    t4.v = fn_803ADAB8((void *)&w, (s32)(lbl_803C4D3C + 0x3B));
-                    if (arg2 == t4.i.lo) {
-                        found = 1;
-                    }
-                }
-                if (found) {
+                if (Match801CE(&w, arg1, arg2, &t3, &t4)) {
                     break;
                 }
                 t5.v = (s64)fn_803AD888((void *)&w, (s32)(lbl_803C4D3C + 0x31));
@@ -36089,7 +36078,6 @@ s32 fn_801CE60C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
             if (fn_803AD36C((void *)&w) == 0) {
                 s32 n, k;
                 n = fn_803AD524((void *)&w, (s32)(lbl_803C4D3C + 0x3F));
-                found = 1;
                 k = 0;
                 while (k < n) {
                     t6.v = (s64)fn_803AD6E0((void *)&w, (s32)(lbl_803C4D3C + 0x3F), k);
@@ -36112,7 +36100,7 @@ s32 fn_801CE60C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
                     y = t14;
                     t15.v = (s64)fn_803AD394((void *)&y);
                     pose->w = (f32)t15.i.lo;
-                    pose->flag = found;
+                    pose->flag = 1;
                     k++;
                 }
                 return n;
