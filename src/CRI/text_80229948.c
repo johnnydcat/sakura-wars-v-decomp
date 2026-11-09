@@ -12731,6 +12731,7 @@ extern u8 lbl_803CDBF8[];
 u8 sp48[64], sp8[64];
 u8 *message;
 u8 *arg;
+void (*callback)(s32,s32);
 if(!arg0) {
 message=lbl_803CDBF8+0xC;
 arg=lbl_803CDBF8+0xD7;
@@ -12747,7 +12748,15 @@ fn_8024992C(sp8,64,message);
 fn_80244D04(sp8);
 return;
 }
-if(M2C_FIELD(arg2,s32 *,4)>0) HookDiscardActive(arg0,arg1,arg2);
+if(M2C_FIELD(arg2,s32 *,4)>0) {
+if(M2C_FIELD(arg2,s32 *,0)==0) {
+} else if(arg1!=0 && arg1!=1) {
+M2C_FIELD(arg2,s32 *,4)=0;
+M2C_FIELD(arg2,s32 *,0)=0;
+callback=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
+if(callback!=0) callback(M2C_FIELD(arg0,s32 *,0x20),-3);
+}
+}
 }
 #pragma global_optimizer reset
 
@@ -38438,12 +38447,12 @@ void fn_8027E224(void *arg0) {
     void fn_8027E31C(void *);
     u8 *temp_r30;
     s32 *temp_r29;
-    s32 temp_r3;
     s32 temp_r4;
     s32 var_r5;
     s32 var_r6;
     s32 var_r0;
     s32 temp_r0;
+    s32 temp_r3;
 
     temp_r29 = &M2C_FIELD(arg0, s32 *, 0x2674);
     temp_r30 = M2C_FIELD(arg0, u8 **, 0x2670);
@@ -40216,8 +40225,6 @@ void fn_80281100(void *arg0, s32 arg1, s32 arg2) {
 s32 fn_80281114(void) {
     return 0;
 }
-
-static s32 s_dead802811F4;
 
 #pragma push
 #pragma sdata_threshold 0
