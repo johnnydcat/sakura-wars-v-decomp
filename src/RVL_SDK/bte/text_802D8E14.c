@@ -2727,7 +2727,7 @@ u8 *e = ev;
 M2C_FIELD(ev,u16*,0) = 0;
 saved = arg1[8];
 e[1] = arg0[0x16];
-status = fn_802EEC9C(arg0[0x16],M2C_FIELD(arg1,volatile u8*,8),arg1[9],M2C_FIELD(arg1,u16*,0xc),arg1[0xa],M2C_FIELD(arg1,u32*,0x10));
+status = fn_802EEC9C(M2C_FIELD(arg0,volatile u8*,0x16),M2C_FIELD(arg1,volatile u8*,8),arg1[9],M2C_FIELD(arg1,u16*,0xc),arg1[0xa],M2C_FIELD(arg1,u32*,0x10));
 if(status) {
 if((u8)lbl_80570448>=1U) fn_802D87A0((void*)0x500,lbl_8041AF10,status);
 ev[0]=6;
@@ -7882,8 +7882,10 @@ default:status=0x114;break;
 M2C_FIELD(arg1,u16 *,0)=status;
 if(lbl_804DB6A0[0x28]>=4U)fn_802D87A0((void*)0xE0003,"   GAP Remote Name Complete Event (status 0x%04x)",status);
 break;
-case 0:
-case 1:
+case 5:
+case 6:
+case 7:
+case 8:
 default:
 break;
 }
