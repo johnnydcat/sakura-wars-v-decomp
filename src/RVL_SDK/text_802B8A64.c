@@ -3164,7 +3164,6 @@ void fn_802BD6C0(void) {
         break;
     }
 }
-#pragma pop
 
 M2C_UNK fn_802BE440(void *arg0) {
  void fn_802BCB80(s32);
