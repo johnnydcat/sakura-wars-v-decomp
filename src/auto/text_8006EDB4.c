@@ -13,6 +13,10 @@ typedef struct Table8006EDB4 {
     Entry8006EDB4 a2[2];
     Entry8006EDB4 a3[8];
 } Table8006EDB4;
+typedef struct Tbl0_8006EDB4 { void *name; s32 a; s32 b; } Tbl0_8006EDB4;
+typedef struct Tbl1_8006EDB4 { void *name; s32 a; s32 b; } Tbl1_8006EDB4;
+typedef struct Tbl2_8006EDB4 { void *name; s32 a; s32 b; } Tbl2_8006EDB4;
+typedef struct Tbl3_8006EDB4 { void *name; s32 a; s32 b; } Tbl3_8006EDB4;
 
 #pragma use_lmw_stmw on
 void fn_8006EDB4(void) {
@@ -29,22 +33,18 @@ void fn_8006EDB4(void) {
     extern u8 lbl_8056EEF0;
     extern u8 lbl_8056EEF8;
     extern u8 lbl_8056EF00;
-    u8 *base;
-    u8 *q;
-    u8 *r;
-    u8 *s;
-
-    base = lbl_8043BB28;
-    q = base + 0x18;
-    r = base + 0x58;
-    s = base + 0x70;
+    u8 *s = lbl_8043BB28 + 0x70;
+    u8 *r = lbl_8043BB28 + 0x58;
+    u8 *a = lbl_8043BB28;
+    u8 *q = lbl_8043BB28 + 0x18;
+    u8 *base = lbl_8043BB28;
     M2C_FIELD(s, s32 *, 0x34) = 5;
     M2C_FIELD(base, u8 **, 0x0) = &lbl_8056EEC0;
-    M2C_FIELD(base, s32 *, 0x4) = 0;
-    M2C_FIELD(base, s32 *, 0x8) = 1;
-    M2C_FIELD(base, u8 **, 0xC) = &lbl_8056EEC8;
-    M2C_FIELD(base, s32 *, 0x10) = 1;
-    M2C_FIELD(base, s32 *, 0x14) = 1;
+    M2C_FIELD(a, s32 *, 0x4) = 0;
+    M2C_FIELD(a, s32 *, 0x8) = 1;
+    M2C_FIELD(a, u8 **, 0xC) = &lbl_8056EEC8;
+    M2C_FIELD(a, s32 *, 0x10) = 1;
+    M2C_FIELD(a, s32 *, 0x14) = 1;
     M2C_FIELD(base, u8 **, 0x18) = &lbl_8056EED0;
     M2C_FIELD(q, s32 *, 0x4) = -1;
     M2C_FIELD(q, s32 *, 0x8) = 1;
@@ -90,3 +90,4 @@ void fn_8006EDB4(void) {
     M2C_FIELD(s, s32 *, 0x58) = 6;
     M2C_FIELD(s, s32 *, 0x5C) = 1;
 }
+#pragma use_lmw_stmw reset
