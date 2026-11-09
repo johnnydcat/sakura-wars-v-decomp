@@ -4214,17 +4214,15 @@ void fn_803098E0(s32 arg0) {
     s32 fn_80347320(void *, void *, s32, void *, void *);
     void fn_803095D0();
     extern void (*lbl_80570540[2])(s32, s32);
-    extern u8 lbl_804E5EE0[];
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
-    volatile u8 *work = lbl_804E5EE0;
-    volatile u8 *err;
+    u8 *err;
 
     if (arg0 == 0) {
         lbl_8057053C = 0;
-        err = work + 0x160;
+        err = lbl_804E6040;
         M2C_FIELD(err, s32 *, 0x18) = 1;
-        if (fn_80347320((void *) (work + 0), (void *) (work + 0x1e0), 0x80, fn_803095D0, (void *) (work + 0x8c)) != 0) {
+        if (fn_80347320(lbl_804E5EE0, lbl_804E60C0, 0x80, fn_803095D0, lbl_804E5F6C) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
@@ -9337,12 +9335,11 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
 }
 #pragma pop
 #pragma push
-#pragma opt_lifetimes off
 #pragma dont_inline off
 void fn_803139F0(const s32 arg0,const s32 arg1,const s16 arg2){
 extern void *__GXData;
 void fn_80313770(void);
-void *gx=__GXData;
+void *gx=*(void *const *)&__GXData;
 if(M2C_FIELD(gx,s32*,0x5FC))fn_80313770();
 if(M2C_FIELD(gx,s32*,0)==0){
 GXFlushPrimitive(gx);
