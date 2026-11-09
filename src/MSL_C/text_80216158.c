@@ -2098,7 +2098,6 @@ return_zero:
 #pragma readonly_strings on
 #pragma sdata_threshold 0
 char *float2str(f64 value, char *buff, print_format format) {
-    static const char strs[37] = "-INF\0-inf\0INF\0inf\0-NAN\0-nan\0NAN\0nan\0";
     M2C_UNK strcpy(void *, void *);
     decimal dec;
     decform form;
