@@ -2951,13 +2951,10 @@ void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset
 void fn_802DE320(s16 arg0) {
     M2C_UNK memset(void*,s32,s32);
     s16 *fn_802D5A20(s32);
-    volatile s16 *p = (volatile s16*)fn_802D5A20(28);
+    s16 *p = fn_802D5A20(28);
     if (p) {
-        memset((void*)p, 0, 28);
-        p[0] = 0x170A;
-        p[8] = 12;
-        p[3] = arg0;
-        fn_802D92C0((s32)p);
+        memset(p, 0, 28);
+        fn_802D92C0((p[0] = 0x170A, p[8] = 12, p[3] = arg0, (s32)p));
     }
 }
 #pragma scheduling reset
@@ -7761,6 +7758,7 @@ fn_802F1544((void*)arg0,arg3,arg1,0,0);
 if(lbl_804DB6A0[0x28]>=4)fn_802D87A0((void*)0xe0003,lbl_8041CD24,M2C_FIELD(p,u16*,6));
 fn_802F16D4(arg1,p+0x24);
 }
+#pragma pop
 #pragma scheduling reset
 
 #pragma push
