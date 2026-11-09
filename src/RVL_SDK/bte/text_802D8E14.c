@@ -1570,6 +1570,12 @@ void fn_802DAEB4(void *arg0) {
 }
 
 #pragma scheduling on
+#pragma dont_inline off
+static inline void fn_802DAEF0_start_timer(u8 *timer, void (*cb)(s32), s32 ms) {
+ M2C_FIELD(timer,void(**)(s32),8)=cb;
+ fn_802D92DC((s32)timer,0,ms);
+}
+#pragma dont_inline on
 void fn_802DAEF0(s32 arg0) {
  void fn_802DB2F0(u8 *); void fn_802DB35C(u8 *);
  s32 fn_802E029C(void *, void (*)(u8 *)); s32 fn_802E03D8(void *, void (*)(u8 *));
@@ -7606,30 +7612,30 @@ void fn_802EA2AC(u8 *arg0) {
  void fn_802E8424(u8 *,u8 *,u8);
  u8 key[16];
  u8 addr[6];
- u8 *p = arg0;
- addr[5]=*p++;
- addr[4]=*p++;
- addr[3]=*p++;
- addr[2]=*p++;
- addr[1]=*p++;
- addr[0]=*p++;
- key[15]=*p++;
- key[14]=*p++;
- key[13]=*p++;
- key[12]=*p++;
- key[11]=*p++;
- key[10]=*p++;
- key[9]=*p++;
- key[8]=*p++;
- key[7]=*p++;
- key[6]=*p++;
- key[5]=*p++;
- key[4]=*p++;
- key[3]=*p++;
- key[2]=*p++;
- key[1]=*p++;
- key[0]=*p++;
- fn_802E8424(addr,key,*p);
+ addr[5]=arg0[0];
+ addr[4]=arg0[1];
+ addr[3]=arg0[2];
+ addr[2]=arg0[3];
+ addr[1]=arg0[4];
+ addr[0]=arg0[5];
+ key[15]=arg0[6];
+ key[14]=arg0[7];
+ key[13]=arg0[8];
+ key[12]=arg0[9];
+ key[11]=arg0[10];
+ key[10]=arg0[11];
+ key[9]=arg0[12];
+ key[8]=arg0[13];
+ key[7]=arg0[14];
+ key[6]=arg0[15];
+ key[5]=arg0[16];
+ key[4]=arg0[17];
+ key[3]=arg0[18];
+ key[2]=arg0[19];
+ key[1]=arg0[20];
+ key[0]=arg0[21];
+ arg0 += 22;
+ fn_802E8424(addr,key,*arg0);
 }
 #pragma pop
 void fn_802EA38C(void) {
@@ -13818,23 +13824,23 @@ if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,lbl_8041F440,(u32)arg1,ar
 if(*arg1) {
 if(M2C_FIELD(arg0,u8*,0x6D)) {fn_802F725C(arg0,*arg1);fn_802F185C(M2C_FIELD(arg0,u16*,0x68));}
 fn_802FD098(arg0);
-return;
-}
+} else {
 M2C_FIELD(arg0,u8*,0x6E)=1;
 if(M2C_FIELD(arg0,u8*,0x6C)==2 && M2C_FIELD(arg0,u8*,0x6F)) {
 if(M2C_FIELD(arg0,u8*,0x6D)) {
-M2C_FIELD(arg0,u8*,0x6C)=3;
+((u8*)arg0)[0x6C]=3;
 fn_802FB874(arg0,0);
-return;
+} else {
+((u8*)arg0)[0x6C]=4;
 }
-M2C_FIELD(arg0,u8*,0x6C)=4;
+}
 }
 }
 #pragma pop
 
 void fn_802FB874(void *, s32);
 #pragma push
-#pragma schedule twice
+#pragma scheduling 603
 void fn_802FA0B8(void *arg0, void *arg1) {
     extern u8 lbl_804DC788[];
     extern u8 lbl_8041F464[];
