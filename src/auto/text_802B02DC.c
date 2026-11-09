@@ -526,7 +526,7 @@ extern "C" s32 fn_802B1040(void *arg0, WsdSource *arg1, u32 arg2) {
 
 #pragma push
 #pragma fp_contract off
-extern "C" M2C_UNK fn_802B1200(void *arg0) {
+extern "C" Ret802B1200 fn_802B1200(void *arg0) {
  s32 fn_802A7B20(void);
  M2C_UNK fn_803519D0(s32);
  M2C_UNK fn_80351AB0(s32);
