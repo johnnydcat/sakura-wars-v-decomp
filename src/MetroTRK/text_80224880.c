@@ -3576,7 +3576,7 @@ asm void fn_8022963C(f64 *arg0) {
 #pragma push
 #pragma global_optimizer reset
 #pragma use_lmw_stmw on
-#pragma scheduling 7450
+#pragma scheduling off
 s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
     s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
     extern const u32 lbl_803CA740[10];
