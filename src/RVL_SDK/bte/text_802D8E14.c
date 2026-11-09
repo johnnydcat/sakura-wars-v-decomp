@@ -8467,7 +8467,7 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
 #pragma scheduling reset
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 602
+#pragma scheduling 604
 s32 fn_802EC9DC(void *arg0, s8 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -14661,6 +14661,8 @@ fn_802FD638(arg0,(s32)buffer);
 }
 #pragma pop
 
+#pragma push
+#pragma global_optimizer on
 void fn_802FBA98(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
@@ -14682,6 +14684,7 @@ M2C_FIELD(buffer,u16 *,2)=4;
 fn_802FD638(arg0,(s32)buffer);
 }
 }
+#pragma pop
 
 #pragma push
 #pragma opt_lifetimes off
