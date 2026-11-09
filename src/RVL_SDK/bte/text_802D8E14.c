@@ -7252,7 +7252,7 @@ void fn_802E96E8(void *arg0) {
 
 #pragma opt_store_scheduling off
 void fn_802E9874(u8 *arg0) {
- void fn_802E58C0(u8,void *,s32,void *);
+ 
  void fn_802E7DAC(void *,s32,u8,u8);
  s32 fn_802F32E0(u8,s32,void *);
  M2C_UNK memset(void *,s32,s32);
@@ -8085,12 +8085,11 @@ void fn_802EBAB8(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u1
 #pragma optimization_level 4
 s32 fn_802EBB14(u8 *address,u8 *key) {
 void *fn_802D5BC0(s32);void fn_802E96E8(void*);
-u16 len=0x19,off=0;
-BteCommandHeader *p=fn_802D5BC0(2);s32 i;
+u8 *p=fn_802D5BC0(2);s32 i;
 if(!p)return 0;
-p->len=len;p->offset=off;p->data[0]=0xB;p->data[1]=4;p->data[2]=0x16;
-for(i=0;i<6;i++)p->data[3+i]=address[5-i];
-for(i=0;i<16;i++)p->data[9+i]=key[15-i];
+*(u16*)(p+2)=0x19;*(u16*)(p+4)=0;p[8]=0xB;p[9]=4;p[10]=0x16;
+for(i=0;i<6;i++)p[11+i]=address[5-i];
+for(i=0;i<16;i++)p[17+i]=key[15-i];
 fn_802E96E8(p);return 1;
 }
 #pragma pop
@@ -9930,12 +9929,11 @@ void fn_802F10B8(void) {
 u8 fn_802F10E4(s32 arg0, void *arg1) {
 void *fn_802F6AB0(u32);
 void *fn_802F6A54(s32);
-typedef struct { void (*cb[10])(void); } ApplInfo;
-typedef struct { u16 psm; u16 pad; ApplInfo api; } Rcb;
-Rcb *p;
-const ApplInfo *src = arg1;
+typedef struct { u32 lo, hi; } Pair;
+u8 *p;
+u32 *src = arg1;
 if(lbl_804DBFA0[0]>=3U) fn_802D87A0((void*)0x80002,"L2CAP - L2CA_Register() called for PSM: 0x%04x",arg0);
-if(!src->cb[4] || !src->cb[3] || !src->cb[8] || !src->cb[5]) {
+if(!src[4] || !src[3] || !src[8] || !src[5]) {
 if(lbl_804DBFA0[0]>=1U) fn_802D87A0((void*)0x80000,"L2CAP - no cb registering PSM: 0x%04x",arg0);
 return 0;
 }
@@ -9943,12 +9941,11 @@ if((arg0&0x101)!=1) {
 if(lbl_804DBFA0[0]>=1U) fn_802D87A0((void*)0x80000,"L2CAP - invalid PSM value, PSM: 0x%04x",arg0);
 return 0;
 }
-p=fn_802F6AB0(arg0);
-if(!p) { p=fn_802F6A54(arg0); if(!p) {
+if((p=fn_802F6AB0(arg0))==NULL && (p=fn_802F6A54(arg0))==NULL) {
 if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,"L2CAP - no RCB available, PSM: 0x%04x",arg0);
 return 0;
-}}
-p->api=*src;
+}
+*(BteCallbacks10 *)(p+4)=*(BteCallbacks10 *)src;
 return 1;
 }
 #pragma scheduling reset
@@ -11996,12 +11993,12 @@ fn_802F3974(arg0,0,packet);
 #pragma scheduling reset
 void fn_802F6508(void *arg0, s32 arg1, const u8 *arg2, u32 arg3) {
 void fn_802F3974(void*,s32,void*); void *fn_802F5644(u16,s32,s32,s32);
-u16 max; u8 *p,*out; s32 i;
+u16 max; u8 *p; u8 *out; s32 i;
 max=M2C_FIELD(lbl_804D89B0,u16*,0x7e)<0x294 ? M2C_FIELD(lbl_804D89B0,u16*,0x7c):0x294;
 if(arg3>(u16)(max-12))arg3=0;
 p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),arg3,9,arg1);
-if(!p){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB44);}
-else {out=p+0x14;if(arg3){for(i=0;i<(s32)arg3;i++){*out=arg2[i];out=out+1;}} fn_802F3974(arg0,0,p);}
+if(p==NULL){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB44);return;}
+out=p+0x14;if(arg3){for(i=0;i<(s32)arg3;i++)*out++=arg2[i];} fn_802F3974(arg0,0,p);
 }
 
 #pragma global_optimizer reset
