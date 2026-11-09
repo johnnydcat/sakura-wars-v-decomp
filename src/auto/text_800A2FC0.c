@@ -9788,8 +9788,8 @@ void fn_800B5660(void *arg0) {
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
         cur = M2C_FIELD(arg0, f32 *, 0x48) * ((f32) (u32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44)) + M2C_FIELD(arg0, f32 *, 0x3C);
-        M2C_FIELD(arg0, f32 *, 0x3C) = cur;
         max = M2C_FIELD(arg0, f32 *, 0x44);
+        M2C_FIELD(arg0, f32 *, 0x3C) = cur;
         if (max >= lbl_80571DD0 && cur >= max) {
             if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
                 while (M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x44)) {
@@ -16878,21 +16878,20 @@ void fn_800C4170(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
 
 #pragma cplusplus on
 extern "C" void fn_800C4224(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void *end = (u8 *)arg0 + 0x54;
-    void *node = M2C_FIELD(arg0, void **, 0x50);
-    arg2 %= 3;
-    while (node != end) {
+    u8 *list = (u8 *)arg0;
+    void *node;
+    s32 remainder = arg2 % 3;
+    for (node = *(void **)(list + 0x50); node != list + 0x54; node = M2C_FIELD(node, void **, 0x28)) {
         if (M2C_FIELD(node, void **, 0x14) == arg1 &&
             M2C_FIELD(node, void **, 0x18) == (void *)arg3 &&
             M2C_FIELD(node, s32 *, 0x20) == arg4 &&
-            arg2 == M2C_FIELD(node, s32 *, 0x1C) % 3) {
+            remainder == M2C_FIELD(node, s32 *, 0x1C) % 3) {
             M2C_FIELD(M2C_FIELD(node, void **, 0x24), void **, 0x28) = M2C_FIELD(node, void **, 0x28);
             M2C_FIELD(M2C_FIELD(node, void **, 0x28), void **, 0x24) = M2C_FIELD(node, void **, 0x24);
-            if (M2C_FIELD(arg0, void **, 0xC0) == node) M2C_FIELD(arg0, s32 *, 0x14) = 6;
+            if (M2C_FIELD(list, void **, 0xC0) == node) M2C_FIELD(list, s32 *, 0x14) = 6;
             delete (VDeleteC4224 *)node;
             return;
         }
-        node = M2C_FIELD(node, void **, 0x28);
     }
 }
 #pragma cplusplus reset
@@ -30960,7 +30959,7 @@ void fn_800E26B0(void *arg0) {
     s32 itemIndex, groupIndex, searchIndex;
     s32 type;
     s32 value;
-    s32 idx;
+    u8 *entry;
     s32 count;
     s32 a, done;
     s32 entryId, entryType;
@@ -31033,10 +31032,10 @@ void fn_800E26B0(void *arg0) {
         for (itemIndex = 0; (u32)itemIndex < 0x48; itemIndex++) {
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, p);
-                idx = M2C_FIELD(arg0, s32 *, 0x514);
+                entry = (u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10;
                 entryType=q[1];
                 rawId=((u8*)q)[0];
-                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = entryType;
+                M2C_FIELD(entry, s32 *, 0xA0) = entryType;
                 entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
