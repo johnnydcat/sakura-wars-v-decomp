@@ -1136,12 +1136,11 @@ return 1;
 }
 #pragma pop
 #pragma push
-#pragma opt_lifetimes on
 extern "C" void fn_802A9640(void *arg0) {
     u8 *p;
     s32 i;
-    s32 enabled;
     u8 *v;
+    s32 enabled;
     s32 mgr;
     void *obj;
 
