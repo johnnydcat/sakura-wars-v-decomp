@@ -20123,8 +20123,7 @@ void fn_802519E0(M2C_UNK arg0, s32 arg1) {
     fn_8024E658(arg1);
 }
 
-#pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 void fn_802519EC(void *arg0) {
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
@@ -20171,7 +20170,6 @@ M2C_FIELD(g,s32 *,0)++;
 obj=M2C_FIELD(g,void **,8);
 if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+0x6C);
 }
-#pragma pop
 #pragma push
 #pragma scheduling reset
 void fn_80251C54(void *arg0) {
@@ -30058,8 +30056,8 @@ if((u32)mask==0x80000) goto endcode;
 if((u32)mask==0x10000) goto pack;
 if((u32)mask==0x20000) goto system;
 if((u32)mask==0xffff0000) goto all;
-if((u32)mask==0x40000) goto packet;
-goto general;
+if((u32)mask!=0x40000) goto general;
+goto packet;
 any:result=CriFindPrefix(data,size);return (s32)result;
 endcode:result=CriFindCode(data,size,0xb9);return (s32)result;
 pack:result=CriFindCode(data,size,0xba);return (s32)result;
