@@ -1438,8 +1438,9 @@ static inline u8 *GetCharWidthsInl(void *font, u16 code) {
     void *blk;
     for (blk = M2C_FIELD(font, void **, 0xC); blk != NULL; blk = M2C_FIELD(blk, void **, 4)) {
         if (M2C_FIELD(blk, u16 *, 0) <= code && code <= M2C_FIELD(blk, u16 *, 2)) {
-            blk = (u8 *)blk + (code - M2C_FIELD(blk, u16 *, 0)) * 3;
-            return (u8 *)blk + 8;
+            u8 *w = (u8 *)blk;
+            w += (code - M2C_FIELD(blk, u16 *, 0)) * 3;
+            return w + 8;
         }
     }
     return (u8 *)font + 4;
