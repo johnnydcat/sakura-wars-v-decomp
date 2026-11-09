@@ -4,7 +4,7 @@
 typedef void VOID;
 typedef const void *Arg801A64EC;
 typedef void Ret801BC0DC;
-typedef M2C_UNK Ret801C8D28;
+typedef void Ret801C8D28;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
