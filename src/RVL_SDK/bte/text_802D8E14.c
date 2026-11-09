@@ -1,6 +1,11 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef M2C_UNK BteResult0A24;
+static inline void BteStopTimer029C(u8 *base) {
+    M2C_UNK fn_802D8E00(void *);
+    M2C_FIELD(base, void **, 0x5E0) = NULL;
+    fn_802D8E00(base + 0x5C8);
+}
 typedef u8 BteArg944;
 typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
@@ -1033,7 +1038,6 @@ void fn_802D9C48(u8 *arg0)
     notFound = 0;
     if (M2C_FIELD(lbl_804D8AF8, s32 *, 8))
     {
-      u8 *g;
       if (((u8) fn_802DFB14(v + 2)) != 0)
       {
         lbl_804D8AF8[0x78] = 0;
@@ -1042,15 +1046,18 @@ void fn_802D9C48(u8 *arg0)
       {
         lbl_804D8AF8[0x78] = 1;
       }
-      g = lbl_804D8AF8;
-      g[0x79] = 0;
-      fn_802E61E4((s32) fn_802DA954);
-      g[0x70] = 0;
-      M2C_FIELD(g, s32 *, 0x10) = 0;
-      M2C_FIELD(g, s32 *, 0xC) = M2C_FIELD(g, s32 *, 8);
-      g[0x20] = 0;
-      fn_802D8E14(g + 0x1A, (*((u8 **) (g + 4))) + 2);
-      fn_802DA5B0((s32) ((M2C_FIELD(g, u8 **, 4)) + 2));
+      {
+        u8 *g = lbl_804D8AF8;
+        u8 zero = 0;
+        g[0x79] = zero;
+        fn_802E61E4((s32) fn_802DA954);
+        g[0x70] = zero;
+        M2C_FIELD(g, s32 *, 0x10) = zero;
+        M2C_FIELD(g, s32 *, 0xC) = M2C_FIELD(g, s32 *, 8);
+        g[0x20] = zero;
+        fn_802D8E14(g + 0x1A, (*((u8 **) (g + 4))) + 2);
+        fn_802DA5B0((s32) ((M2C_FIELD(g, u8 **, 4)) + 2));
+      }
     }
     else
     {
@@ -2287,24 +2294,23 @@ void fn_802DE3E0(void*,s32,void*);
 void fn_802DEAF0(void*,s32,u16,void*,s32,s32);
 s32 fn_802DEBAC(void*,u32);
 u8 fn_802EE9E0(void*,u16,u8*);
-u8 sp[2]; u8 *p; u8 status;
-sp[0]=16;
-p=*(u8**)&lbl_804D8CA8[0x210];
+u8 sp9; u8 sp8=16; u8 *p; u8 status;
+p=*(u8**)(lbl_804D8CA8+0x210);
 if(arg0==0) {
-if(p[0x14]) arg1|=0x8000;
+if(p[0x14]) arg1=arg1|0x8000;
 if((u8)lbl_80570448>=4U) fn_802D87E0((void*)0x503,lbl_8041ABA8,(u32)p,arg0,arg1);
-if((u8)fn_802DEBAC(p,arg2[0x64])) {
+if((u8)fn_802DEBAC(p,arg2[0x64])!=0) {
 if(p[0x16]==255) {
-status=fn_802EE9E0(p+8,arg1,&sp[1]);sp[0]=status;
+status=fn_802EE9E0(p+8,arg1,&sp9);sp8=status;
 if(status==0) {
-(lbl_804D8CA8+sp[1])[0x214]=p[0x12];
-fn_802DEAF0(p,sp[1],arg1,arg2+0x68,arg2[0x64],p[0x15]);
+(lbl_804D8CA8+sp9)[0x214]=p[0x12];
+fn_802DEAF0(p,sp9,arg1,arg2+0x68,arg2[0x64],p[0x15]);
 } else p[0x15]=0;
 }
-} else sp[0]=0xFF;
+} else sp8=255;
 }
-fn_802D9560((void**)&lbl_804D8CA8[0x228]);
-fn_802DE3E0(p,0x1707,sp);
+fn_802D9560((void**)(lbl_804D8CA8+0x228));
+fn_802DE3E0(p,0x1707,&sp8);
 }
 
 #pragma push
@@ -6738,8 +6744,8 @@ void fn_802E82E8(void *arg0,u32 arg1) {
         }
         if(*(s32 *)(lbl_804D8ED8+0x194C) && !fn_8021864C(lbl_804D8ED8+0x1954,p+0x1C,6)) {
             fn_802D8E00(lbl_804D8ED8+0x193C);
-            *(u8 **)(lbl_804D8ED8+0x194C)=NULL;
-            memset(lbl_804D8ED8+0x1954,255,6);
+            ((s32 *)lbl_804D8ED8)[0x194C/4]=0;
+            memset(&lbl_804D8ED8[0x1954],255,6);
             if(*(void **)(lbl_804D8ED8+0x191C))
                 (*(void (**)(void *,void *,void *,s32))(lbl_804D8ED8+0x191C))(p+0x1C,p+0x22,p+0x35,14);
         }
@@ -8407,8 +8413,8 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=arg0;
  if(!p) { p=fn_802D5BC0(2); if(!p)return 0; }
- p->len=13;
- p->offset=0;
+ M2C_FIELD(p,u16*,2)=13;
+ M2C_FIELD(p,u16*,4)=0;
  p->data[0]=3;p->data[1]=8;p->data[2]=10;
  p->data[3]=(u8)a;p->data[4]=(u8)(a>>8);p->data[5]=(u8)b;p->data[6]=(u8)(b>>8);
  p->data[7]=(u8)c;p->data[8]=(u8)(c>>8);p->data[9]=(u8)d;p->data[10]=(u8)(d>>8);
@@ -8653,16 +8659,18 @@ s32 fn_802ECFCC(u8 *a, u8 b) {
 #pragma push
 #pragma scheduling 750
 void fn_802ED07C(void *arg0, void *arg1) {
- s32 strlen(const char *); void fn_802E96E8(void *);
- BteCommandHeader *p=arg0; u8 *name=arg1;
- u16 length; u8 *out; s32 i;
- length=strlen((const char *)name)+1;
- p->len=0xFB;
- out=&p->data[3];
- p->offset=0;
- p->data[0]=0x13;p->data[1]=0xC;p->data[2]=0xF8;
- i=0;
- while(i<length) { *out++=name[i]; i++; }
+ s32 strlen(const char *);
+ void fn_802E96E8(void *);
+ u8 *p=arg0; char *name=arg1;
+ u16 length;
+ u8 *out;
+ s32 i;
+ length=strlen(name)+1;
+ M2C_FIELD(p,u16 *,2)=0xFB;
+ M2C_FIELD(p,u16 *,4)=0;
+ p[8]=0x13;p[9]=0xC;p[10]=0xF8;
+ out=p+11;
+ for(i=0;i<length;i++) { *out=name[i]; out++; }
  fn_802E96E8(p);
 }
 #pragma pop
