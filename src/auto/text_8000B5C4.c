@@ -5245,6 +5245,7 @@ extern "C" s32 fn_80012054(s32 arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+char *AddLen800120F4(u32 len, char *base);
 extern "C" s32 fn_800120F4(s32 arg0) {
     u32 fn_800145BC(char *);
     char *strcpy(char *, const char *);
@@ -5260,9 +5261,9 @@ extern "C" s32 fn_800120F4(s32 arg0) {
 
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
-    len = strlen(sp8);
     p = sp8;
-    ((char *)((char *) len + (u32) p))[-4] = '\0';
+    len = strlen(sp8);
+    ((char *)(len + (u32) p))[-4] = '\0';
     temp_r3 = fn_800145BC(p);
     for (i = 0; i < 0x180; i++) {
         if (temp_r3 == lbl_8043B348[i]) {
@@ -45131,6 +45132,14 @@ void fn_8006EB50(void) {
 
 }
 
+static inline void Report8006EB54(f32 x, f32 y, s32 *a, s32 *b, void *p) {
+    void fn_8039F0F0(f32, f32, const char *, ...);
+    fn_8039F0F0(x, y, (const char *) a + 0x208,
+        M2C_FIELD(p, s32 *, 0xA0), a[M2C_FIELD(p, s32 *, 0x9C)],
+        M2C_FIELD(p, s32 *, 0x94), M2C_FIELD(p, s32 *, 0x98),
+        b[M2C_FIELD(p, s32 *, 0xA4)], M2C_FIELD(p, s32 *, 0xAC));
+}
+
 #pragma opt_common_subs off
 void fn_8006EB54(void *arg0) {
 void *fn_8007F9D4(s32, M2C_UNK);
@@ -45141,13 +45150,13 @@ s32 y;
 void *p;
 s32 x;
 char *base=lbl_803E7708;
-s32 *a;
+register s32 *a;
 s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-a=&((s32 *)base)[x-300];
+a=(s32 *)base;
 b=(s32 *)(base+0x10);
 while(p) {
 fn_8039F0F0((f32)x,(f32)y,base+0x208,
