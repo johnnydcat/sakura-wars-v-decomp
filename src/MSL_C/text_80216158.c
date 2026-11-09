@@ -55,7 +55,7 @@ static inline s32 MslWIsUpper(u16 c) {
     return flag;
 }
 struct decimal;
-void fn_80216344();
+void fn_80216344(struct decimal *, const struct decimal *, const struct decimal *);
 u64 fn_80215FCC(f64);
 #pragma function_align 4
 static const f64 atanhi[4] = {4.63647609000806093515e-01, 7.85398163397448278999e-01, 9.82793723247329054082e-01, 1.57079632679489655800e+00};
@@ -568,10 +568,10 @@ void fn_80216268(u8 *d, u64 x) {
 
 #pragma push
 #pragma dont_inline off
-void fn_80216344(decimal *arg0,decimal *arg1,decimal *arg2) {
+void fn_80216344(decimal *arg0,const decimal *arg1,const decimal *arg2) {
 decimal *out=arg0; const decimal *a=arg1; const decimal *b=arg2;
 u32 carry; u8 buffer[72]; s32 k=a->sig.length+b->sig.length-1;
-u8 *p=&buffer[k]; u8 *q; u8 *end=++p;
+u8 *base=buffer; u8 *p=base+k; u8 *q; u8 *end=++p;
 s32 j,i,n; u8 *pa,*pb; s32 len;
 carry=0; out->sign=0;
 while(k>0) {
