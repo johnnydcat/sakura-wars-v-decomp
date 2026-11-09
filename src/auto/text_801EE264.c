@@ -9,13 +9,6 @@ static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 12) = w;
 }
 
-static inline void SetEffectPositionYX(void *p, f32 y, f32 x, f32 z, f32 w) {
-    M2C_FIELD(p, f32 *, 4) = y;
-    M2C_FIELD(p, f32 *, 0) = x;
-    M2C_FIELD(p, f32 *, 8) = z;
-    M2C_FIELD(p, f32 *, 12) = w;
-}
-
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
 
 typedef struct { s32 x, y, z, w; } MoveVector3848;
@@ -2638,10 +2631,10 @@ void fn_801F32E8(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, void **, 0x1E0) = obj;
         z = lbl_80574418 + fn_8039E128(lbl_8057441C);
         f30 = lbl_80574420 + fn_8039E128(lbl_8057441C);
-        SetEffectPosition((u8 *)arg0 + 0x1E4, f30, lbl_805743FC, z, lbl_805743D8);
+        SetEffectPositionYX((u8 *)arg0 + 0x1E4, lbl_805743FC, f30, z, lbl_805743D8);
         z = lbl_80574424 + fn_8039E128(lbl_8057441C);
         f30 = lbl_80574428 + fn_8039E128(lbl_8057441C);
-        SetEffectPosition((u8 *)arg0 + 0x250, f30, lbl_805743FC, z, lbl_805743D8);
+        SetEffectPositionYX((u8 *)arg0 + 0x250, lbl_805743FC, f30, z, lbl_805743D8);
         ep = (u8 *)arg0;
         for (j = 0; j < 2; j++) {
             a = fn_80381544((f32) (u32) fn_8039E1C8(0x168)) - 0xB4;
@@ -2670,10 +2663,10 @@ void fn_801F32E8(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, void **, 0x1E0) = obj;
         f29 = lbl_8057441C + fn_8039E128(lbl_8057442C);
         f30 = lbl_80574430 + fn_8039E128(lbl_80574434);
-        SetEffectPosition((u8 *)arg0 + 0x1E4, f30, lbl_80574438, f29, lbl_805743D8);
+        SetEffectPositionYX((u8 *)arg0 + 0x1E4, lbl_80574438, f30, f29, lbl_805743D8);
         f29 = lbl_8057443C + fn_8039E128(lbl_8057442C);
         f30 = lbl_80574440 + fn_8039E128(lbl_80574434);
-        SetEffectPosition((u8 *)arg0 + 0x250, f30, lbl_80574444, f29, lbl_805743D8);
+        SetEffectPositionYX((u8 *)arg0 + 0x250, lbl_80574444, f30, f29, lbl_805743D8);
         f28 = lbl_80574448 + fn_8039E128(lbl_8057442C);
         f29 = lbl_805743D8;
         f30 = lbl_8057442C;
