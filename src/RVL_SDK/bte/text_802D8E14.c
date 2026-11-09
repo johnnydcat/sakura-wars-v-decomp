@@ -5314,7 +5314,7 @@ if(arg1)rssi=*arg0++;
 if(!(u8)fn_802E3AFC(address)) {
 u8 (*filter)(void*,void*)=M2C_FIELD(base,u8 (**)(void*,void*),0x184c);
 if(!filter || filter(address,cod)) {
-entry=BtmFindInquiryEntry3FE0b(base,address);
+entry=BtmFindInquiryEntry3FE0(base,address);
 if(!entry) {entry=fn_802E3BD8(address);fresh=1;}
 else if(M2C_FIELD(entry,u32*,4)==M2C_FIELD(base,u32*,0x16c0))fresh=0;
 if(fresh==1) {
@@ -15012,7 +15012,7 @@ case 0xEF:
 
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 604
+#pragma scheduling 7400
 void fn_802FC898(void *arg0, void *arg1)
 {
   void *fn_802D5BC0(s32);
