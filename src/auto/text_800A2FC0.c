@@ -544,6 +544,10 @@ v->color=-1;
 }
 static inline void InitQuad3C0658(QuadVertex *v,void *obj,const f32 *p) {
 extern const f32 lbl_80571F4C;
+ f32 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
+ f32 h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
+ f32 u=(p[0]-M2C_FIELD(obj,f32*,0x3C))/w;
+ f32 t=(p[1]-M2C_FIELD(obj,f32*,0x40))/h;
  v->x=p[0];v->y=p[1];v->z=lbl_80571F4C;
  v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((p[0]-M2C_FIELD(obj,f32*,0x3C))/(M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C)))+M2C_FIELD(obj,f32*,0x50);
  v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((p[1]-M2C_FIELD(obj,f32*,0x40))/(M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40)))+M2C_FIELD(obj,f32*,0x54);
