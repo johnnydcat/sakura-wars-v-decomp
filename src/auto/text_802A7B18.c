@@ -1291,7 +1291,6 @@ M2C_FIELD(arg0,s32*,2852)=zero;
 #pragma dont_inline on
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-#pragma global_optimizer off
 s32 fn_802A99C0(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
