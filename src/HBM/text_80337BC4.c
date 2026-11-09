@@ -1419,7 +1419,6 @@ return negative[-whole]*fine[fraction];
 return lbl_803D8558[0];
 }
 #pragma opt_common_subs reset
-#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma dont_inline reset
 
