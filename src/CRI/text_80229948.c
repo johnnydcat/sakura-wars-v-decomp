@@ -12749,14 +12749,17 @@ fn_80244D04(sp8);
 return;
 }
 if(M2C_FIELD(arg2,s32 *,4)>0) {
-if(M2C_FIELD(arg2,s32 *,0)==0) {
-} else if(arg1!=0 && arg1!=1) {
+if(M2C_FIELD(arg2,s32 *,0)!=0) goto do_body;
+goto tail;
+do_body:
+if(arg1!=0 && arg1!=1) {
 M2C_FIELD(arg2,s32 *,4)=0;
 M2C_FIELD(arg2,s32 *,0)=0;
 callback=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
 if(callback!=0) callback(M2C_FIELD(arg0,s32 *,0x20),-3);
 }
 }
+tail: ;
 }
 #pragma global_optimizer reset
 
@@ -26447,7 +26450,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
 
 #pragma global_optimizer reset
 #pragma push
-#pragma opt_propagation off
+#pragma scheduling 750
 void fn_8025F704(void *arg0, s32 arg1)
 {
   s32 limit;
@@ -38146,6 +38149,7 @@ s32 fn_8027DA1C(void *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3) {
 s32 fn_80272BE8(M2C_UNK,M2C_UNK);
 u8 *p;
 CriQueueEntry *entries;
+CriQueueEntry *dst;
 s32 index,next,count,result,wrapped;
 *arg3=0;
 if(arg2->time<0) return 0;
@@ -38156,7 +38160,8 @@ if(M2C_FIELD(p,s32 *,0x13F8)==M2C_FIELD(p,s32 *,0x13F4)) {
 *arg3=1; result=-1;
 } else {
 index=M2C_FIELD(p,s32 *,0x13FC);
-*(entries+index)=*arg2;
+dst=entries+index;
+*dst=*arg2;
 next=index+1;
 wrapped=next-M2C_FIELD(p,s32 *,0x13F4);
 if(next<M2C_FIELD(p,s32 *,0x13F4)) wrapped=next;
@@ -38447,12 +38452,11 @@ void fn_8027E224(void *arg0) {
     void fn_8027E31C(void *);
     u8 *temp_r30;
     s32 *temp_r29;
+    s32 temp_r3;
     s32 temp_r4;
     s32 var_r5;
     s32 var_r6;
-    s32 var_r0;
     s32 temp_r0;
-    s32 temp_r3;
 
     temp_r29 = &M2C_FIELD(arg0, s32 *, 0x2674);
     temp_r30 = M2C_FIELD(arg0, u8 **, 0x2670);
@@ -38465,7 +38469,7 @@ void fn_8027E224(void *arg0) {
                 var_r6 = M2C_FIELD(temp_r30, s32 *, 0xDD4);
             }
             if (var_r6 >= 0) {
-                var_r0 = -1;
+                s32 var_r0 = -1;
                 temp_r4 = (s32) arg0 + 0x1FD8;
                 temp_r3 = M2C_FIELD((s32) arg0 + M2C_FIELD(arg0, s32 *, 0x1FEC) * 0x74, s32 *, 0x1408);
                 temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
