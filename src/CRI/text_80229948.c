@@ -14303,12 +14303,13 @@ void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8*,...);
 HookState *state=&lbl_80460E38;
+HookCallback *cb;
 HookCallback *entry;
 void (*unlock)(s32);
 s32 offset;
 if(state->callbacks[0].fn) {
-unlock=state->callbacks[0].fn;
-unlock((&state->callbacks[0])->arg);
+cb=state->callbacks;
+cb->fn(((s32*)cb)[1]);
 if(state->depth==0) state->state=1;
 state->depth++;
 }
@@ -14324,8 +14325,8 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-unlock=state->callbacks[1].fn;
-unlock((&state->callbacks[1])->arg);
+cb=state->callbacks+1;
+cb->fn(((s32*)cb)[1]);
 }
 }
 #pragma opt_common_subs reset
@@ -17064,6 +17065,8 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  if(mode==0) fn_8024B348(a,b); else fn_8024B4D8(a,b,(u8 *)mode);
 }
 #pragma pop
+
+typedef struct Blk8046D908 { u8 m0[0x400]; u8 m1[0x400]; u8 m2[0x400]; u8 pad[0x58]; } Blk8046D908;
 
 #pragma push
 #pragma global_optimizer off
@@ -32543,14 +32546,15 @@ s32 fn_80272868(void *arg0) {
 
 #pragma dont_inline off
 s32 fn_80272890(void *arg0) {
-    void *temp_r3;
+    s32 n;
 
-    temp_r3 = (u8 *)arg0 + 0xE4;
-    if (M2C_FIELD(arg0, s32 *, 0x88) == 0) {
+    n = M2C_FIELD(arg0, s32 *, 0x88);
+    arg0 = (u8 *)arg0 + 0xE4;
+    if (n == 0) {
         return -1;
     }
-    if (M2C_FIELD(temp_r3, s32 *, 0x14) != 0) {
-        return M2C_FIELD(temp_r3, s32 *, 0x18);
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        return M2C_FIELD(arg0, s32 *, 0x18);
     }
     return -1;
 }
