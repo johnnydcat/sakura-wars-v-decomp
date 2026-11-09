@@ -2569,6 +2569,7 @@ fn_802D9560(&packet);
 #pragma push
 #pragma global_optimizer off
 #pragma dont_inline on
+#pragma opt_common_subs off
 #pragma global_optimizer on
 void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     void fn_802D8E14(void *, void *);
@@ -7458,9 +7459,9 @@ c13:fn_802E01C4(arg1,0,0);return;
 c80b:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 c405:
 if(p){
-status=p[1];
-address[5]=status;address[4]=p[2];address[3]=p[3];address[2]=p[4];address[1]=p[5];address[0]=p[6];
-((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
+address[5]=p[1];address[4]=p[2];address[3]=p[3];address[2]=p[4];address[1]=p[5];address[0]=p[6];
+status=arg1;
+((void (*)(u8 *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,status,0);((void (*)(u8,u16,u8 *))fn_802F32E0)(arg1,0xFFFF,address);
 }return;
 c428:
 if(p){
