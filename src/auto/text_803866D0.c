@@ -7168,7 +7168,6 @@ fn_80316EE0((u8*)lbl_8056DEF0,1);
 }
 }
 #pragma opt_lifetimes reset
-#pragma pop
 
 void fn_80394D28(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_8056E558[96];
