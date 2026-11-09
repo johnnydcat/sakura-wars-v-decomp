@@ -119,24 +119,6 @@ static inline void *StageEntry85888(s32 index) {
     if (stage != NULL) return M2C_FIELD(stage, u8 **, 0x20) + index * 0x17C;
     return NULL;
 }
-static inline s32 FindStage85888(u32 id, void **out) {
-    extern s32 lbl_8056FF68;
-    s32 j;
-    s32 found = -1;
-    void *entry = NULL;
-    u32 count = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), u32 *, 0x1C);
-    for (j = 0; j < count; j++) {
-        void *e = StageEntry85888(j);
-        if ((((u32 *)lbl_8056FF68)[M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0] & 0xF) == (((u32 *)lbl_8056FF68)[j + 0xB0] & 0xF) &&
-            M2C_FIELD(e, u32 *, 0x150) == id) {
-            found = j;
-            entry = e;
-            break;
-        }
-    }
-    *out = entry;
-    return found;
-}
 static inline u32 Swap32_85888(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
 static inline u32 GetFlagsD1618(void *p) { return M2C_FIELD(p,u32*,4); }
 static inline void AddFlagsD1618(void *p,u32 flags) { M2C_FIELD(p,u32*,4)|=flags; }
