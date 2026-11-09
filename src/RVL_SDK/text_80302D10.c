@@ -4876,7 +4876,6 @@ return 1;
 #pragma pop
 #pragma global_optimizer off
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 s32 fn_8030AB90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -4890,7 +4889,7 @@ char *messages=lbl_804210D0;
 DVDAsyncRequest *block;
 DVDAsyncRequest *entry;
 u32 *vec;
-DVDAsyncRequest *base;
+u8 *base;
 s32 offset,index,result;
 s32 active;
 if(arg5 && (arg5&31)) return 0;
@@ -4902,11 +4901,11 @@ index=lbl_80570560;
 active=1;
 lbl_80570558=active;
 offset=index<<5;
-base=(DVDAsyncRequest*)pool;
-entry=(DVDAsyncRequest*)((u8*)base+offset);
+base=pool;
+entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1) {OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED) {OSReport(messages+0x2A8);while(1){}}
-*(s32*)((u8*)base+offset)=arg6;
+*(s32*)(base+offset)=arg6;
 entry->active=active;entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
