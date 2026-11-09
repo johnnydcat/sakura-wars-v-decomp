@@ -3063,6 +3063,17 @@ extern "C" void fn_80186EC0(void *arg0) {
     }
 }
 
+static inline void SetColor186FD8(void *q, void *p) {
+    M2C_UNK fn_8001A7F8(void *, f32);
+    extern void *lbl_8056FFC8;
+    extern f32 lbl_8057330C;
+    f32 w, z, y, x;
+    M2C_FIELD(q, s32 *, 0x90) = 1;
+    z = M2C_FIELD(p, f32 *, 8); y = M2C_FIELD(p, f32 *, 4); x = M2C_FIELD(p, f32 *, 0); w = M2C_FIELD(p, f32 *, 0xC);
+    M2C_FIELD(q, f32 *, 0xA0) = w; M2C_FIELD(q, f32 *, 0x94) = x; M2C_FIELD(q, f32 *, 0x98) = y; M2C_FIELD(q, f32 *, 0x9C) = z;
+    fn_8001A7F8(q, (M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000 ? lbl_8057330C : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50));
+}
+
 extern "C" void fn_80186FD8(void *arg0) {
  M2C_UNK fn_8001A7F8(void *,f32);
  extern s32 lbl_805709A0;
@@ -3091,10 +3102,9 @@ extern "C" void fn_80186FD8(void *arg0) {
  q=M2C_FIELD(arg0,s32 *,0x64)==3 ? M2C_FIELD(arg0,void **,0xCC):M2C_FIELD(arg0,void **,0xB8);
  if(q) {
  f32 w2,z2,y2,x2;
- p=M2C_FIELD(lbl_8056FFBC,void **,0x50);
- p=(u8 *)p+M2C_FIELD(arg0,u32 *,0x64)*16;
+ f32 *v=(f32 *)M2C_FIELD(lbl_8056FFBC,void **,0x50)+M2C_FIELD(arg0,u32 *,0x64)*4;
  M2C_FIELD(q,s32 *,0x90)=1;
- z2=M2C_FIELD(p,f32 *,0x9AC); y2=M2C_FIELD(p,f32 *,0x9A8); x2=M2C_FIELD(p,f32 *,0x9A4); w2=M2C_FIELD(p,f32 *,0x9B0);
+ z2=v[0x9AC/4]; y2=v[0x9A8/4]; x2=v[0x9A4/4]; w2=v[0x9B0/4];
  M2C_FIELD(q,f32 *,0xA0)=w2; M2C_FIELD(q,f32 *,0x94)=x2; M2C_FIELD(q,f32 *,0x98)=y2; M2C_FIELD(q,f32 *,0x9C)=z2;
  delta=(M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0x0ED00000)==0x0ED00000 ? lbl_8057330C:M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
  fn_8001A7F8(q,delta);
@@ -9768,13 +9778,13 @@ void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    arg1 = (s32) fn_801B3700(temp, (void *) arg1, -1, 0);
-    if (arg1 == 0) {
+    arg2 = fn_801B3700(temp, (void *) arg1, -1, 0);
+    if (arg2 == NULL) {
         return;
     }
-    fn_801B3040((void *) arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
-    fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
-    M2C_FIELD((void *) arg1, u32 *, 0xE8) |= 3;
+    fn_801B3040(arg2, M2C_FIELD(temp, s32 *, 0x90), arg3);
+    fn_8039E270((u8 *) arg2 + 0x114, (s32) sp8);
+    M2C_FIELD(arg2, u32 *, 0xE8) |= 3;
 }
 #pragma pop
 
