@@ -185,9 +185,9 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x38),u32*,4)|=0x10000000;
 M2C_FIELD(arg0,s32*,0x34)++;break;
 case 12:
 if(M2C_FIELD(a,u32*,4)&0x80000000)return;
-state20:M2C_FIELD(arg0,s32*,0x34)=20;
 case 20:
-M2C_FIELD(c,f32*,0xB0)=0;fn_8007655C(c,0.0f);
+state20:M2C_FIELD(arg0,s32*,0x34)=20;
+M2C_FIELD(c,s32*,0xB0)=0;fn_8007655C(c,0.0f);
 fn_800A6B68(&v4,2,0);fn_80076590(c,255.0f,ScriptFloat12240(&v4));ReleaseValue12E34((PlainValue12E34*)&v4.obj);
 M2C_FIELD(arg0,s32*,0x34)++;break;
 case 21:{
