@@ -765,6 +765,10 @@ static inline u64 SwapU64Both(u64 v) {
     return r.q;
 }
 
+static inline void SwapU64InPlace(u64 *p) {
+    *p = SwapU64(*p);
+}
+
 typedef struct { s32 x; s32 y; } SwPair;
 
 static inline SwPair SwPair_Swap(SwPair v) {
