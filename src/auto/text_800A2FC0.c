@@ -1,5 +1,15 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+extern const f64 lbl_80571E08;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 SignedFloatE1E08(s32 value) {
+ union { f64 d; u32 words[2]; } bits;
+ bits.words[0]=0x43300000; bits.words[1]=(u32)value^0x80000000;
+ return (f32)(bits.d-lbl_80571E08);
+}
+#pragma pop
 typedef const void *Arg800B4E48T;
 void fn_800C6094(void *);
 #pragma push
@@ -17100,15 +17110,17 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 spC;
     u32 sp8;
     u32 i;
+    u32 n;
 
     sp48 = M2C_FIELD(arg0, u32 *, 0x14);
-    M2C_FIELD(arg0, u32 *, 0x14) = __lwbrx(&sp48, 0);
+    n = __lwbrx(&sp48, 0);
+    M2C_FIELD(arg0, u32 *, 0x14) = n;
     sp44 = M2C_FIELD(arg0, u32 *, 0x10);
     M2C_FIELD(arg0, u32 *, 0x10) = __lwbrx(&sp44, 0);
     sp40 = M2C_FIELD(arg0, u32 *, 0x20);
     M2C_FIELD(arg0, u32 *, 0x20) = __lwbrx(&sp40, 0);
-    if (M2C_FIELD(arg0, u32 *, 0x14) != 0) {
-        M2C_FIELD(arg0, u32 *, 0x14) += (u32) arg0;
+    if (n != 0) {
+        M2C_FIELD(arg0, u32 *, 0x14) = n + (u32) arg0;
         for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x10); ++i) {
             sp3C = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x14), u32 *, i * 4);
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x14), u32 *, i * 4) = __lwbrx(&sp3C, 0);
