@@ -186,7 +186,10 @@ success=0;fn_8009429C(arg0,&success);return;
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma opt_dead_assignments off
+#pragma opt_dead_code off
+#pragma opt_propagation off
+#pragma opt_common_subs off
 extern "C" void fn_802137F0(void *arg0) {
 void *fn_800D9724(void);s32 fn_800D9760(void);void *fn_8001787C(s32);
 s32 fn_8000FD20(void);void *fn_800C015C(void*,void*,s32,s32);
@@ -204,8 +207,8 @@ u8 *data,*chunk;void *p; s32 manager,other;void *owner;char *name; s32 len;
 switch(M2C_FIELD(arg0,s32*,0x58)){
 case 0:
 M2C_FIELD(arg0,void**,0x94)=fn_800D9724();M2C_FIELD(arg0,s32*,0x98)=fn_800D9760();M2C_FIELD(arg0,s32*,0x9c)=0;
-p=fn_8001787C(0x94);if(p)p=fn_800C015C(p,arg0,fn_8000FD20(),0xfffe);
-M2C_FIELD(arg0,void**,0xa0)=p;fn_800C01F0(p,0xff000000,lbl_80574A5C,lbl_80574A5C,lbl_80574A60);
+owner=fn_8001787C(0x94);if(owner)owner=fn_800C015C(owner,arg0,fn_8000FD20(),0xfffe);
+M2C_FIELD(arg0,void**,0xa0)=owner;fn_800C01F0(owner,0xff000000,lbl_80574A5C,lbl_80574A5C,lbl_80574A60);
 fn_800BF478(M2C_FIELD(arg0,void**,0xa0),1);fn_800BF484(M2C_FIELD(arg0,void**,0xa0));M2C_FIELD(arg0,s32*,0x58)++;
 case 1:
 if(fn_800BF544(M2C_FIELD(arg0,void**,0xa0)))break;
@@ -221,7 +224,7 @@ p=fn_800A8C9C(chunk,0x53504552,0);if(!fn_800A3438(fn_800A6B18(),p))goto failed;
 data=M2C_FIELD(arg0,u8**,0x94);chunk=data+swapSaveWord(M2C_FIELD(data,u32*,8))+0x10;
 fn_803AD26C(&word);fn_803AD31C(&word,fn_800A8C9C(chunk,0x4748534c,0));
 temp.value=fn_803AD6E0(&word,lbl_803C96B0+0x14,0);word=temp;copy=word;
-owner=fn_80095D08();M2C_FIELD(owner,SaveWord137F0*,0x88)=copy;
+owner=fn_80095D08();M2C_FIELD(owner,u32*,0x88)=copy.words.hi;M2C_FIELD(owner,u32*,0x8c)=copy.words.lo;
 assigned=copy;param=(u8*)owner+0x88;fn_8009497C(arg0,owner,3,&param);M2C_FIELD(arg0,s32*,0x58)++;break;
 case 3:
 data=M2C_FIELD(arg0,u8**,0x94);chunk=data+swapSaveWord(M2C_FIELD(data,u32*,8))+0x10;
@@ -231,9 +234,7 @@ fn_800BF4E8(M2C_FIELD(arg0,void**,0xa0));M2C_FIELD(arg0,s32*,0x58)++;break;
 case 4:
 if(fn_800BF544(M2C_FIELD(arg0,void**,0xa0)))break;
 {void *child=M2C_FIELD(arg0,void**,0xa0);if(child){
-
 ((VChild*)child)->destroy();
-
 M2C_FIELD(arg0,void**,0xa0)=0;}}
 M2C_FIELD(arg0,s32*,0x58)++;
 case 5:
@@ -242,9 +243,7 @@ case 10:
 recover:
 M2C_FIELD(arg0,s32*,0x58)=10;
 {void *child=M2C_FIELD(arg0,void**,0xa0);if(child){
-
 ((VChild*)child)->destroy();
-
 M2C_FIELD(arg0,void**,0xa0)=0;}}
 owner=(void*)fn_80095D1C(0x1000);name=lbl_803C96B0+0x1c;
 p=M2C_FIELD(owner,void**,0xbc);if(p&&--M2C_FIELD(p,s32*,8)==0)fn_8037D0E8(p,0);
@@ -256,8 +255,9 @@ failed:
 M2C_FIELD(arg0,s32*,0x58)=11;error=-1;fn_8009429C(arg0,&error);break;
 }
 }
-#pragma use_frame_pointer reset
-#pragma global_optimizer reset
+#pragma opt_propagation reset
+#pragma opt_dead_code reset
+#pragma opt_dead_assignments reset
 #pragma cplusplus off
 
 #pragma global_optimizer off
