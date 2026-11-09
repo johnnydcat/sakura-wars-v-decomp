@@ -29657,7 +29657,7 @@ void *fn_8004BAB0(void *arg0, s32 arg1) {
 }
 
 void fn_8004BB08(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    void fn_8004BA20(void *, void *, M2C_UNK, M2C_UNK);
+    void *fn_8004BA20();
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x38);
