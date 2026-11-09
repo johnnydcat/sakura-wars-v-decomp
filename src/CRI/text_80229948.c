@@ -44435,7 +44435,7 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
     s32 fn_8028F9B0(void *, s32, s32, s32 *);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_802900A0(s32, s32, s32, s32);
-    void *fn_80290E2C(u8 *);
+    void *fn_80290E2C(s32);
     u8 *end;
     s32 len;
     u32 parent;
@@ -44470,7 +44470,7 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
             sector++;
             ent = cur;
         }
-        ent = fn_80290E2C((u8 *)ent);
+        ent = fn_80290E2C((s32)ent);
         if (M2C_FIELD(ent, u16 *, 8) == parent) {
             if (index == 1 || (ent[0] == len && IsoNameEq_8028A7F0((s8 *)ent + 0xA, (s8 *)arg4, len))) {
                 arg4 += len;
