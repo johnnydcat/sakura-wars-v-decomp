@@ -232,9 +232,15 @@ static inline void *initListNode(void *node) {
     return node;
 }
 
+typedef struct NodeLinkInit {
+    s32 unk0[3];
+    void *next;
+    void *prev;
+} NodeLinkInit;
+
 static inline void initListLink(void *node, void *link) {
-    M2C_FIELD(node, void **, 0xC) = link;
-    M2C_FIELD(node, void **, 0x10) = link;
+    ((NodeLinkInit *) node)->next = link;
+    ((NodeLinkInit *) node)->prev = link;
 }
 
 static inline BOOL appendListNode(void *arg0) {
