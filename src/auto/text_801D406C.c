@@ -42,5 +42,4 @@ lbl_80407678[3].pos = lbl_80407760;
 lbl_80407678[4].pos = lbl_8040776C;
 lbl_80407678[5].pos=lbl_803C9750;
 }
-#pragma pop
 #pragma use_lmw_stmw reset
