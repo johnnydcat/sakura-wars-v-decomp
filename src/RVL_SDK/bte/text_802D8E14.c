@@ -28,8 +28,6 @@ static inline void *BteMessagePayload(s16 *message, u16 event) {
 
 typedef s32 SdpInitResult;
 
-static inline void BteWritePayloadU16(u8 *p, u16 v) { p[0]=(u8)v; p[1]=(u8)(v>>8); }
-
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
 
 typedef struct BteHidConnView { u8 pad0[0xD]; u8 handle; u8 padE[0x5A]; u8 state; u8 pad69[3]; u8 *link; } BteHidConnView;
@@ -8331,14 +8329,15 @@ s32 fn_802EC3E0(u32 a) {
 #pragma opt_propagation reset
 #pragma scheduling reset
 
-#pragma opt_lifetimes off
+#pragma push
+#pragma optimization_level 3
 s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
  BtHdrView *h; u8 *p;
  if((h=fn_802D5BC0(2))==0) return 0;
- h->len=20;h->offset=0;
  p=(u8*)(h+1);
- p[0]=0x28;p[1]=4;p[2]=17;p+=3;
+ h->len=20;h->offset=0;
+ *p++=0x28;*p++=4;*p++=17;
  *p++=arg0;*p++=arg0>>8;
  *p++=arg1;*p++=arg1>>8;*p++=arg1>>16;*p++=arg1>>24;
  *p++=arg2;*p++=arg2>>8;*p++=arg2>>16;*p++=arg2>>24;
@@ -8346,7 +8345,7 @@ s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  *p++=arg5;*p++=arg6;*p++=arg6>>8;
  fn_802E96E8(h);return 1;
 }
-#pragma opt_lifetimes reset
+#pragma pop
 
 void fn_802EC558(void *arg0, u8 *arg1, u32 arg2, u32 arg3, s16 arg4, u16 arg5, u8 arg6, u16 arg7) {
  void fn_802E96E8(void *);
@@ -15916,12 +15915,12 @@ return 0;
 #pragma opt_lifetimes off
 u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
  u16 i;u8 *length;s32 j;
- *out++=0x35; length=out++;
- for(i=0;i<count;i++){
+ out[0]=0x35; out++;
+ length=out++;
+ for(i=0;i<count;i++,entry+=0x14){
  if(M2C_FIELD(entry,u16*,0)==2){out[0]=0x19;out[1]=M2C_FIELD(entry,u16*,4)>>8;out[2]=M2C_FIELD(entry,u16*,4);out+=3;}
  else if(M2C_FIELD(entry,u16*,0)==4){out[0]=0x1A;out[1]=M2C_FIELD(entry,u32*,4)>>24;out[2]=M2C_FIELD(entry,u32*,4)>>16;out[3]=M2C_FIELD(entry,u32*,4)>>8;out[4]=M2C_FIELD(entry,u32*,4);out+=5;}
  else{*out++=0x1C;for(j=0;j<M2C_FIELD(entry,u16*,0);j++)*out++=(entry+j)[4];}
- entry+=0x14;
  }
  *length=out-length-1;return out;
 }
