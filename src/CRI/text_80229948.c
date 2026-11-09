@@ -1034,6 +1034,11 @@ static inline void HookCallback_Invoke(HookCallback *cb) {
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
+#pragma cplusplus on
+static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
+    return cb.arg;
+}
+#pragma cplusplus reset
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
     /* 0x04 */ volatile s32 depth;
@@ -8149,9 +8154,8 @@ s32 mix2,j;
 s8 *p=(s8*)arg0;
 s16 *outA=(s16*)arg2,*outB=(s16*)arg4;
 s16 *histA=(s16*)arg3,*histB=(s16*)arg5,*statep=(s16*)arg8;
-blocks=arg1/2;
 hist1=histA[0];hist2=histA[1];hist3=histB[0];hist4=histB[1];
-for(i=0;i<blocks;i++) {
+for(i=0,blocks=arg1/2;i<blocks;i++) {
 sample1=*(s16*)p;if(sample1&0x8000)return i*2;
 x1=((sample1^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
 sample2=*(s16*)(p+0x12);if(sample2&0x8000)return i*2;
@@ -8164,7 +8168,7 @@ hist2=((arg6*hist1+arg7*hist2)>>12)+hi1*x1;
 if((u32)(hist2+0x8000)>0xFFFF) {if(hist2 < -0x8000) hist2=-0x8000;else if(hist2>0x7FFF) hist2=0x7FFF;}
 hist4=((arg6*hist3+arg7*hist4)>>12)+(b2>>4)*x2;
 if((u32)(hist4+0x8000)>0xFFFF) {if(hist4 < -0x8000) hist4=-0x8000;else if(hist4>0x7FFF) hist4=0x7FFF;}
-{ s32 sum=hist2+hist4; mix1=sum*7/10; }
+mix1=(hist2+hist4)*7/10;
 if((u32)(mix1+0x8000)>0xFFFF) {if(mix1 < -0x8000) mix1=-0x8000;else if(mix1>0x7FFF) mix1=0x7FFF;}
 outB[0]=mix1;outA[0]=mix1;
 lo2=lbl_803CC5B8[b2&15];lo1=lbl_803CC5B8[b1&15];
@@ -8172,7 +8176,7 @@ hist1=((arg6*hist2+arg7*hist1)>>12)+lo1*x1;
 if((u32)(hist1+0x8000)>0xFFFF) {if(hist1 < -0x8000) hist1=-0x8000;else if(hist1>0x7FFF) hist1=0x7FFF;}
 hist3=((arg6*hist4+arg7*hist3)>>12)+lo2*x2;
 if((u32)(hist3+0x8000)>0xFFFF) {if(hist3 < -0x8000) hist3=-0x8000;else if(hist3>0x7FFF) hist3=0x7FFF;}
-{ s32 sum2=hist1+hist3; mix2=sum2*7/10; }
+mix2=(hist1+hist3)*7/10;
 if((u32)(mix2+0x8000)>0xFFFF) {if(mix2 < -0x8000) mix2=-0x8000;else if(mix2>0x7FFF) mix2=0x7FFF;}
 outB[1]=mix2;outB+=2;outA[1]=mix2;outA+=2;
 }
@@ -19190,7 +19194,7 @@ void fn_8024F6C8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *ar
     }
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction on
 s32 fn_8024F868(void *arg0) {
  M2C_UNK fn_8024E658(s32,...);
  s32 fn_80255568(void);
@@ -26769,13 +26773,13 @@ void fn_80260324(void *arg0) {
  u32 *dst;
  u8 *p;
  s32 stride,i;
- u32 a,b,c,d,e,x0,x1,x2,x3,y0,y1,y2,y3,t0,lo,hi;
+ u32 a,b,c,d,e,x0,x1,x2,x3,y0,y1,y2,y3,t0,t1,t2,t3;
  p=M2C_FIELD(arg0,u8**,0x24);
  dst=M2C_FIELD(arg0,u32**,0x18);
  stride=M2C_FIELD(arg0,s32*,0x20);
  switch((u32)p&3) {
 case 0:
-lo=0x01010101;hi=0xFEFEFEFE;
+
 for(i=0;i<16;i++){
 __dcbt(p,stride);
 a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);e=M2C_FIELD(p,u8*,16);
@@ -26787,15 +26791,14 @@ x2=c;
 y2=(c<<8)|(d>>24);
 x3=d;
 y3=(d<<8)|e;
-t0=x0^y0;dst[0]=((t0&hi)>>1)+((t0&lo)+(x0&y0));
-t0=x1^y1;dst[1]=((t0&hi)>>1)+((t0&lo)+(x1&y1));
-t0=x2^y2;dst[16]=((t0&hi)>>1)+((t0&lo)+(x2&y2));
-t0=x3^y3;dst[17]=((t0&hi)>>1)+((t0&lo)+(x3&y3));
+t0=x0^y0;dst[0]=(x0&y0)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x1^y1;dst[1]=(x1&y1)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x2^y2;dst[16]=(x2&y2)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x3^y3;dst[17]=(x3&y3)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
 break;
 case 1:
-lo=0x01010101;hi=0xFEFEFEFE;
 p-=1;
 for(i=0;i<16;i++){
 __dcbt(p,stride);
@@ -26808,15 +26811,14 @@ x2=(c<<8)|(d>>24);
 y2=(c<<16)|(d>>16);
 x3=(d<<8)|(e>>24);
 y3=(d<<16)|(e>>16);
-t0=x0^y0;dst[0]=((t0&hi)>>1)+((t0&lo)+(x0&y0));
-t0=x1^y1;dst[1]=((t0&hi)>>1)+((t0&lo)+(x1&y1));
-t0=x2^y2;dst[16]=((t0&hi)>>1)+((t0&lo)+(x2&y2));
-t0=x3^y3;dst[17]=((t0&hi)>>1)+((t0&lo)+(x3&y3));
+t0=x0^y0;dst[0]=(x0&y0)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x1^y1;dst[1]=(x1&y1)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x2^y2;dst[16]=(x2&y2)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x3^y3;dst[17]=(x3&y3)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
 break;
 case 2:
-lo=0x01010101;hi=0xFEFEFEFE;
 p-=2;
 for(i=0;i<16;i++){
 __dcbt(p,stride);
@@ -26829,15 +26831,14 @@ x2=(c<<16)|(d>>16);
 y2=(c<<24)|(d>>8);
 x3=(d<<16)|(e>>16);
 y3=(d<<24)|(e>>8);
-t0=x0^y0;dst[0]=((t0&hi)>>1)+((t0&lo)+(x0&y0));
-t0=x1^y1;dst[1]=((t0&hi)>>1)+((t0&lo)+(x1&y1));
-t0=x2^y2;dst[16]=((t0&hi)>>1)+((t0&lo)+(x2&y2));
-t0=x3^y3;dst[17]=((t0&hi)>>1)+((t0&lo)+(x3&y3));
+t0=x0^y0;dst[0]=(x0&y0)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x1^y1;dst[1]=(x1&y1)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x2^y2;dst[16]=(x2&y2)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x3^y3;dst[17]=(x3&y3)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
 break;
 case 3:
-lo=0x01010101;hi=0xFEFEFEFE;
 p-=3;
 for(i=0;i<16;i++){
 __dcbt(p,stride);
@@ -26850,10 +26851,10 @@ x2=(c<<24)|(d>>8);
 y2=d;
 x3=(d<<24)|(e>>8);
 y3=e;
-t0=x0^y0;dst[0]=((t0&hi)>>1)+((t0&lo)+(x0&y0));
-t0=x1^y1;dst[1]=((t0&hi)>>1)+((t0&lo)+(x1&y1));
-t0=x2^y2;dst[16]=((t0&hi)>>1)+((t0&lo)+(x2&y2));
-t0=x3^y3;dst[17]=((t0&hi)>>1)+((t0&lo)+(x3&y3));
+t0=x0^y0;dst[0]=(x0&y0)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x1^y1;dst[1]=(x1&y1)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x2^y2;dst[16]=(x2&y2)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
+t0=x3^y3;dst[17]=(x3&y3)+(t0&0x01010101)+((t0&0xFEFEFEFE)>>1);
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
 break;
