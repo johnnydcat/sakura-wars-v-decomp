@@ -53,6 +53,13 @@ static inline s32 CriGetStat80253520(void *h) { if (h == NULL) return 0; return 
 #pragma pop
 #pragma push
 #pragma dont_inline off
+void fn_8026C194(void);
+void fn_8026D804(void);
+static inline s32 CriStart8026DA70(void) {
+    fn_8026C194();
+    fn_8026D804();
+    return 0;
+}
 static inline void CriInitSlotsDest8026DA70(void *entries, s32 count) {
  s32 i;
  s32 *base=(s32*)entries;
@@ -30141,9 +30148,11 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
     p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
     CriInitSlotsDest8026DA70(p,arg0);
-    fn_8026C194();
-    fn_8026D804();
-    return 0;
+    if (1) {
+        fn_8026C194();
+        fn_8026D804();
+        return 0;
+    }
 }
 #pragma opt_dead_code reset
 void fn_8026DBE0(void) {
