@@ -10185,6 +10185,9 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
 #pragma push
 #pragma opt_propagation off
 #pragma opt_common_subs off
+typedef struct Blk8039B500 { u8 pad[0x5C]; s32 f; } Blk8039B500;
+typedef struct BlkA8039B500 { u8 pad[0xC]; u32 flags; } BlkA8039B500;
+typedef struct BlkB8039B500 { u8 pad[0x38]; u32 mode; } BlkB8039B500;
 void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern s32 lbl_8056EB40[];
     extern s32 lbl_8056E020[];
@@ -10931,78 +10934,86 @@ void fn_8039C85C(void) {
     fn_8039C9B0();
 }
 
-void fn_8039C9B0(void) {
-    extern const f32 lbl_80575A84;
-    extern const f32 lbl_80575A80;
-    extern const f32 lbl_80575A7C;
-    extern const f32 lbl_80575A90;
-    f32 fn_8039DF18(f32);
-    f32 fn_8039DF20(f32);
-    f32 *g = (f32 *)lbl_8056E020;
-    f32 *v = (f32 *)lbl_8056E500;
-    f32 *o = (f32 *)lbl_8056E420;
-    f32 y;
-    f32 k;
-    f32 a;
-    f32 c;
-    f32 b, d;
-    f32 x, w;
-    f32 h;
-    f32 sb;
-    f64 m;
-
-    if (((s32 *)g)[0x64 / 4] == 0) {
-        k = lbl_80575A84;
-    } else {
-        k = lbl_80575A80;
-    }
-    x = g[0x80 / 4] + (v[0x28 / 4] - lbl_80575A84 * g[0x78 / 4]);
-    y = (g[0x84 / 4] + (v[0x2C / 4] - lbl_80575A84 * g[0x7C / 4])) * k;
-    w = v[0x34 / 4] * k;
-    if (((s32 *)g)[0x98 / 4] == 0) {
-        o[0x18 / 4] = lbl_80575A7C;
-        o[0x10 / 4] = v[0x38 / 4] * v[0x30 / 4];
-        o[0x14 / 4] = -v[0x38 / 4] * w;
-    } else {
-        o[0x10 / 4] = v[0x30 / 4];
-        o[0x14 / 4] = -w;
-        o[0x18 / 4] = lbl_80575A80;
-    }
-    o[0x4 / 4] = v[0x3C / 4];
-    o[0x0 / 4] = v[0x40 / 4];
-    a = fn_8039DF18(x);
-    b = fn_8039DF18(y);
-    o[0x2C / 4] = lbl_80575A90 - (a >= b ? a : b);
-    c = fn_8039DF18(v[0x28 / 4] - v[0x18 / 4]);
-    y = fn_8039DF18(v[0x2C / 4] - v[0x1C / 4]);
-    a = fn_8039DF18(v[0x28 / 4] - v[0x20 / 4]);
-    d = fn_8039DF18(v[0x2C / 4] - v[0x24 / 4]);
-    b = y * k;
-    d = d * k;
-    o[0xC / 4] = (c >= a ? c : a);
-    m = (b >= d ? b : d);
-    o[0x1C / 4] = m;
-    o[0x38 / 4] = o[0x14 / 4] / (f32)m;
-    o[0x30 / 4] = o[0x10 / 4] / o[0xC / 4];
-    o[0x34 / 4] = -o[0x30 / 4];
-    o[0x3C / 4] = -o[0x38 / 4];
-    y = v[0x38 / 4];
-    a = v[0x30 / 4] * o[0xC / 4];
-    k = (v[0x34 / 4] * (f32)m) / k;
-    c = lbl_80575A80 / fn_8039DF20(y * y + a * a);
-    sb = lbl_80575A80 / fn_8039DF20(y * y + k * k);
-    o[0x40 / 4] = lbl_80575A7C;
-    o[0x44 / 4] = -y * sb;
-    o[0x48 / 4] = -k * sb;
-    o[0x50 / 4] = lbl_80575A7C;
-    o[0x54 / 4] = y * sb;
-    o[0x60 / 4] = y * c;
-    o[0x58 / 4] = -k * sb;
-    o[0x64 / 4] = lbl_80575A7C;
-    o[0x68 / 4] = -a * c;
-    o[0x70 / 4] = -y * c;
-    o[0x74 / 4] = lbl_80575A7C;
-    o[0x78 / 4] = -a * c;
+void fn_8039C9B0(void)
+{
+  extern const f32 lbl_80575A84;
+  extern const f32 lbl_80575A80;
+  extern const f32 lbl_80575A7C;
+  extern const f32 lbl_80575A90;
+  f32 fn_8039DF18(f32);
+  f32 fn_8039DF20(f32);
+  f32 *g = (f32 *) lbl_8056E020;
+  f32 *v = (f32 *) lbl_8056E500;
+  f32 *o = (f32 *) lbl_8056E420;
+  f32 y;
+  f32 k;
+  f32 a;
+  f32 c;
+  f32 b;
+  f32 d;
+  f32 x;
+  f32 w;
+  f32 h;
+  f32 sb;
+  f64 m;
+  if ((((s32 *) g)[0x64 / 4] == 0) != 0)
+  {
+    k = lbl_80575A84;
+  }
+  else
+  {
+    k = lbl_80575A80;
+  }
+  x = g[0x80 / 4] + (v[0x28 / 4] - (lbl_80575A84 * g[0x78 / 4]));
+  y = (g[0x84 / 4] + (v[0x2C / 4] - (lbl_80575A84 * g[0x7C / 4]))) * k;
+  w = v[0x34 / 4] * k;
+  if (((s32 *) g)[0x98 / 4] == 0)
+  {
+    o[0x18 / 4] = lbl_80575A7C;
+    o[0x10 / 4] = v[0x38 / 4] * v[0x30 / 4];
+    o[0x14 / 4] = (-v[0x38 / 4]) * w;
+  }
+  else
+  {
+    o[0x10 / 4] = v[0x30 / 4];
+    o[0x14 / 4] = -w;
+    o[0x18 / 4] = lbl_80575A80;
+  }
+  o[0x4 / 4] = v[0x3C / 4];
+  o[0x0 / 4] = v[0x40 / 4];
+  a = fn_8039DF18(x);
+  b = fn_8039DF18(y);
+  o[0x2C / 4] = lbl_80575A90 - ((a >= b) ? (a) : (b));
+  c = fn_8039DF18(v[0x28 / 4] - v[0x18 / 4]);
+  y = fn_8039DF18(v[0x2C / 4] - v[0x1C / 4]);
+  a = fn_8039DF18(v[0x28 / 4] - v[0x20 / 4]);
+  d = fn_8039DF18(v[0x2C / 4] - v[0x24 / 4]);
+  b = y * k;
+  d = d * k;
+  o[0xC / 4] = (c >= a) ? (c) : (a);
+  m = (b >= d) ? (b) : (d);
+  o[0x1C / 4] = m;
+  o[0x38 / 4] = o[0x14 / 4] / ((f32) m);
+  o[0x30 / 4] = o[0x10 / 4] / o[0xC / 4];
+  o[0x34 / 4] = -o[0x30 / 4];
+  o[0x3C / 4] = -o[0x38 / 4];
+  y = v[0x38 / 4];
+  a = v[0x30 / 4] * o[0xC / 4];
+  k = (v[0x34 / 4] * ((f32) m)) / k;
+  c = lbl_80575A80 / fn_8039DF20((y * y) + (a * a));
+  sb = lbl_80575A80 / fn_8039DF20((y * y) + (k * k));
+  o[0x40 / 4] = lbl_80575A7C;
+  o[0x44 / 4] = (-v[0x38 / 4]) * sb;
+  o[0x48 / 4] = (-k) * sb;
+  o[0x50 / 4] = lbl_80575A7C;
+  o[0x54 / 4] = v[0x38 / 4] * sb;
+  o[0x60 / 4] = y * c;
+  o[0x58 / 4] = (-k) * sb;
+  o[0x64 / 4] = lbl_80575A7C;
+  o[0x68 / 4] = (-a) * c;
+  o[0x70 / 4] = (-y) * c;
+  o[0x74 / 4] = lbl_80575A7C;
+  o[0x78 / 4] = (-a) * c;
 }
 
 void fn_8039CC5C(s32 arg0) {
