@@ -9735,7 +9735,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs on
-M2C_UNK fn_801757AC(void *arg0) {
+Ret801757AC fn_801757AC(void *arg0) {
     M2C_UNK fn_8000D810(void *);
     void fn_8006063C(void *, void *);
     void fn_80175C1C(void *arg0, u32 arg1);
