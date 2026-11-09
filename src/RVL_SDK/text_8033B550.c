@@ -13852,18 +13852,8 @@ void __OSStartPlayRecord(void) {
     }
 }
 
-static inline void PlayRecordUpdate(u32 *record) {
-    u32 sum, *cursor;
-    s32 i;
-    M2C_FIELD(record,u64*,0x60)=OSGetTime();
-    cursor=record+1;
-    sum=0;
-    for(i=31;i;i--) sum+=*cursor++;
-    record[0]=sum;
-}
-
 #pragma push
-#pragma auto_inline off
+#pragma dont_inline on
 #pragma opt_unroll_loops off
 #pragma global_optimizer off
 void __OSStopPlayRecord(void) {
@@ -15000,9 +14990,9 @@ void fn_80357DC0(u32 arg0) {
  memmove(base+item[0],item[0]+(base+size),end-(item[0]+size));
  memset(base+(end-size),0,size);
  for(i=0;i<lbl_80570814;i++) {
- u16 *q=&ids[-i];
- if(*q<offset) continue;
- if(*q>offset) *q=*q-2; else *q=0;
+ if(ids[-i]>=offset) {
+ if(ids[-i]>offset) ids[-i]-=2; else ids[-i]=0;
+ }
  }
  ItemRestSize_8057080C+=size;
  ItemNumTotal_80570810--;
