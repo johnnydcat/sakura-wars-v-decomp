@@ -17095,7 +17095,7 @@ extern "C" s32 fn_801CC868(s32, s32);
 extern "C" f32 fn_8039E128(f32);
 extern "C" s32 fn_801A60F4(void *arg0) {
 s32 fn_801B8264(void *,s32,void *);
-M2C_UNK fn_801C8D28(void *);
+Ret801C8D28 fn_801C8D28(void *);
 void fn_8035F194(s32);void fn_8035F18C(s32);
 s32 fn_8035F1AC(s32,void *,void *,void *);
 extern void *lbl_8056FF88;
