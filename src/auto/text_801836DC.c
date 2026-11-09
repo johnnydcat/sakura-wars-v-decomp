@@ -9,7 +9,7 @@ typedef const void *Arg801A64EC;
 typedef void Ret801BC0DC;
 typedef void Ret801C8D28;
 typedef void Ret801C3E70;
-typedef M2C_UNK Ret801BC2B8;
+typedef void Ret801BC2B8;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -20474,11 +20474,13 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     void fn_801CAC58(void *);
     void fn_801CBE8C(void *);
     void *src;
+    u8 *vt;
     s32 flagsA, flagsB;
 
     fn_801A3E10(arg0, (s32)arg1, (s32)arg2, arg3, arg4);
-    M2C_FIELD(arg0,void**,0x10)=lbl_80406808;
-    M2C_FIELD(arg0,void**,0x34)=lbl_80406808+0x38;
+    vt = lbl_80406808;
+    M2C_FIELD(arg0,void**,0x10)=vt;
+    M2C_FIELD(arg0,void**,0x34)=vt+0x38;
     M2C_FIELD(arg0,s32*,0x4CC)=0;
     M2C_FIELD(arg0,f32*,0x4D0)=lbl_80573600;
     M2C_FIELD(arg0,s32*,0x4D4)=0;
@@ -20487,14 +20489,12 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     M2C_FIELD(arg0,s32*,0x4E0)=0;
     M2C_FIELD(arg0,f32*,0x4E4)=M2C_FIELD(arg4,f32*,0x54);
     src=M2C_FIELD(arg0,void**,0x240);
-    flagsA=M2C_FIELD(arg0,s32*,0xA4)|0x02000000;
-    flagsB=M2C_FIELD(arg0,s32*,0xB0)|0x40;
     M2C_FIELD(arg0,f32*,0xBC)=M2C_FIELD(src,f32*,0x18);
     M2C_FIELD(arg0,f32*,0xC0)=M2C_FIELD(src,f32*,0x1C);
     M2C_FIELD(arg0,f32*,0xC4)=M2C_FIELD(src,f32*,0x20);
     M2C_FIELD(arg0,f32*,0xC8)=M2C_FIELD(src,f32*,0x24);
-    M2C_FIELD(arg0,s32*,0xA4)=flagsA;
-    M2C_FIELD(arg0,s32*,0xB0)=flagsB;
+    M2C_FIELD(arg0,s32*,0xA4)=flagsA=M2C_FIELD(arg0,s32*,0xA4)|0x02000000;
+    M2C_FIELD(arg0,s32*,0xB0)=flagsB=M2C_FIELD(arg0,s32*,0xB0)|0x40;
     M2C_FIELD(arg0,s32*,0xEC)=M2C_FIELD(src,s32*,0x28);
     M2C_FIELD(arg0,s32*,0xF0)=M2C_FIELD(src,s32*,0x2C);
     M2C_FIELD(arg0,s32*,0xF4)=M2C_FIELD(src,s32*,0x30);
@@ -30020,16 +30020,18 @@ typedef struct {
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
-    register u32 a;
-    register u32 b;
-    register u32 lo;
-    register u32 hi;
+    s32 ia;
+    u32 a;
+    u32 b;
+    u32 lo;
+    u32 hi;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
     }
     var_r3 = 0;
-    a = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4);
+    ia = M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0;
+    a = *(u32 *) (lbl_8056FF68 + ia * 4);
     b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
     lo = a & 0xF;
     hi = (a >> 4) & 0xF;
