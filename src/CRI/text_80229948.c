@@ -1,5 +1,16 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma sdata_threshold 0
+#pragma sbss_threshold 0
+static u32 s_savedInfo[9];
+static u8 s_saved28[8];
+static u8 s_saved30[0x40];
+static s32 s_saved70[1];
+static s32 s_saved74;
+static s32 s_saved78;
+static s32 s_saved7C;
+#pragma pop
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
@@ -8699,8 +8710,7 @@ static inline f32 CriDot32(const f32 *a, const f32 *b) {
 #pragma pop
 #pragma pop
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
+#pragma sdata_threshold 0
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *base = c;
     f32 *lo = out;
@@ -15674,9 +15684,9 @@ void fn_8024909C(void) {
 
     if (base[0xE4] != 1) {
         sub = (s32 *) (base + 4);
-        old = sub[6];
         base[0x11] = 1;
-        fn_803546C0((s32) (base + 0xE6), base[4]);
+        old = sub[6];
+        fn_803546C0((s32) (base + 0xE6), *sub);
         i = 0;
         do {
             fn_803540A0(base + 0xE6);
@@ -15721,9 +15731,8 @@ void fn_80249188(void) {
         fn_80245990(lbl_80450E24[0]++, tmp);
         if (p[0x390 / 4] == 0) {
             fn_803540A0(&p[0x398 / 4]);
-            func = (void (*)(s32)) M2C_FIELD(entry, volatile s32 *, 0);
-            if (func != NULL) {
-                func(M2C_FIELD(entry, volatile s32 *, 4));
+            if ((func = (void (*)(s32)) M2C_FIELD(entry, volatile s32 *, 0)) != NULL) {
+                func(((volatile s32 *) entry)[1]);
             }
         }
     }
@@ -25811,15 +25820,19 @@ void fn_8025DE08(void) {
     extern void fn_8026077C();
     extern void *lbl_80473A00[8];
     extern void *lbl_80473A20[8];
+    void **a;
 
-    lbl_80473A00[0] = fn_8025A3F0;
-    lbl_80473A00[1] = fn_8025AD5C;
-    lbl_80473A00[2] = fn_8025A8D0;
-    lbl_80473A00[3] = fn_8025AF9C;
-    lbl_80473A00[4] = fn_8025A3F0;
-    lbl_80473A00[5] = fn_8025AD5C;
-    lbl_80473A00[6] = fn_8025A8D0;
-    lbl_80473A00[7] = fn_8025A8D0;
+    a = lbl_80473A00;
+    do {
+    a[0] = fn_8025A3F0;
+    a[1] = fn_8025AD5C;
+    a[2] = fn_8025A8D0;
+    a[3] = fn_8025AF9C;
+    a[4] = fn_8025A3F0;
+    a[5] = fn_8025AD5C;
+    a[6] = fn_8025A8D0;
+    a[7] = fn_8025A8D0;
+    } while (0);
     lbl_80473A20[0] = fn_8025F81C;
     lbl_80473A20[1] = fn_80260324;
     lbl_80473A20[2] = fn_8025FE6C;
@@ -26600,7 +26613,6 @@ void fn_8025F81C(void *arg0) {
     }
     }
 }
-#pragma push
 #pragma use_lmw_stmw on
 void fn_8025FE6C(void *arg0) {
     u32 *dst;
@@ -26637,10 +26649,10 @@ void fn_8025FE6C(void *arg0) {
             t1 = x1 ^ y1;
             t2 = x2 ^ y2;
             t3 = x3 ^ y3;
-            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
-            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
-            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
-            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
+            dst[0] = AvgPel8025A8D0(x0, y0);
+            dst[1] = AvgPel8025A8D0(x1, y1);
+            dst[16] = AvgPel8025A8D0(x2, y2);
+            dst[17] = AvgPel8025A8D0(x3, y3);
             a += stride;
             b += stride;
             dst += 2;
@@ -26660,18 +26672,18 @@ void fn_8025FE6C(void *arg0) {
             b1 = M2C_FIELD(b, u32 *, 4);
             b2 = M2C_FIELD(b, u32 *, 8);
             b3 = M2C_FIELD(b, u32 *, 12);
-            x0 = (a1 >> 24) | (a0 << 8); y0 = (b1 >> 24) | (b0 << 8);
-            x1 = (a2 >> 24) | (a1 << 8); y1 = (b2 >> 24) | (b1 << 8);
-            x2 = (a3 >> 24) | (a2 << 8); y2 = (b3 >> 24) | (b2 << 8);
-            x3 = M2C_FIELD(a, u8 *, 16) | (a3 << 8); y3 = M2C_FIELD(b, u8 *, 16) | (b3 << 8);
+            x0 = (a0 << 8) | (a1 >> 24); y0 = (b0 << 8) | (b1 >> 24);
+            x1 = (a1 << 8) | (a2 >> 24); y1 = (b1 << 8) | (b2 >> 24);
+            x2 = (a2 << 8) | (a3 >> 24); y2 = (b2 << 8) | (b3 >> 24);
+            x3 = (a3 << 8) | M2C_FIELD(a, u8 *, 16); y3 = (b3 << 8) | M2C_FIELD(b, u8 *, 16);
             t0 = x0 ^ y0;
             t1 = x1 ^ y1;
             t2 = x2 ^ y2;
             t3 = x3 ^ y3;
-            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
-            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
-            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
-            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
+            dst[0] = AvgPel8025A8D0(x0, y0);
+            dst[1] = AvgPel8025A8D0(x1, y1);
+            dst[16] = AvgPel8025A8D0(x2, y2);
+            dst[17] = AvgPel8025A8D0(x3, y3);
             a += stride;
             b += stride;
             dst += 2;
@@ -26689,18 +26701,18 @@ void fn_8025FE6C(void *arg0) {
             b1 = M2C_FIELD(b, u32 *, 4);
             b2 = M2C_FIELD(b, u32 *, 8);
             b3 = M2C_FIELD(b, u32 *, 12);
-            x0 = (a1 >> 16) | (M2C_FIELD(a, u16 *, 2) << 16); y0 = (b1 >> 16) | (M2C_FIELD(b, u16 *, 2) << 16);
-            x1 = (a2 >> 16) | (a1 << 16); y1 = (b2 >> 16) | (b1 << 16);
-            x2 = (a3 >> 16) | (a2 << 16); y2 = (b3 >> 16) | (b2 << 16);
+            x0 = (M2C_FIELD(a, u16 *, 2) << 16) | (a1 >> 16); y0 = (M2C_FIELD(b, u16 *, 2) << 16) | (b1 >> 16);
+            x1 = (a1 << 16) | (a2 >> 16); y1 = (b1 << 16) | (b2 >> 16);
+            x2 = (a2 << 16) | (a3 >> 16); y2 = (b2 << 16) | (b3 >> 16);
             x3 = M2C_FIELD(a, u16 *, 16) | (a3 << 16); y3 = M2C_FIELD(b, u16 *, 16) | (b3 << 16);
             t0 = x0 ^ y0;
             t1 = x1 ^ y1;
             t2 = x2 ^ y2;
             t3 = x3 ^ y3;
-            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
-            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
-            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
-            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
+            dst[0] = AvgPel8025A8D0(x0, y0);
+            dst[1] = AvgPel8025A8D0(x1, y1);
+            dst[16] = AvgPel8025A8D0(x2, y2);
+            dst[17] = AvgPel8025A8D0(x3, y3);
             a += stride;
             b += stride;
             dst += 2;
@@ -26720,18 +26732,18 @@ void fn_8025FE6C(void *arg0) {
             b1 = M2C_FIELD(b, u32 *, 4);
             b2 = M2C_FIELD(b, u32 *, 8);
             b3 = M2C_FIELD(b, u32 *, 12);
-            x0 = (a1 >> 8) | (a0 << 24); y0 = (b1 >> 8) | (b0 << 24);
-            x1 = (a2 >> 8) | (a1 << 24); y1 = (b2 >> 8) | (b1 << 24);
-            x2 = (a3 >> 8) | (a2 << 24); y2 = (b3 >> 8) | (b2 << 24);
-            x3 = (M2C_FIELD(a, u32 *, 16) >> 8) | (a3 << 24); y3 = (M2C_FIELD(b, u32 *, 16) >> 8) | (b3 << 24);
+            x0 = (a0 << 24) | (a1 >> 8); y0 = (b0 << 24) | (b1 >> 8);
+            x1 = (a1 << 24) | (a2 >> 8); y1 = (b1 << 24) | (b2 >> 8);
+            x2 = (a2 << 24) | (a3 >> 8); y2 = (b2 << 24) | (b3 >> 8);
+            x3 = (a3 << 24) | (M2C_FIELD(a, u32 *, 16) >> 8); y3 = (b3 << 24) | (M2C_FIELD(b, u32 *, 16) >> 8);
             t0 = x0 ^ y0;
             t1 = x1 ^ y1;
             t2 = x2 ^ y2;
             t3 = x3 ^ y3;
-            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
-            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
-            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
-            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
+            dst[0] = AvgPel8025A8D0(x0, y0);
+            dst[1] = AvgPel8025A8D0(x1, y1);
+            dst[16] = AvgPel8025A8D0(x2, y2);
+            dst[17] = AvgPel8025A8D0(x3, y3);
             a += stride;
             b += stride;
             dst += 2;
@@ -26740,7 +26752,7 @@ void fn_8025FE6C(void *arg0) {
         break;
     }
 }
-#pragma pop
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -43034,9 +43046,11 @@ void fn_80287830(void) {
     void fn_80287C70(void);
     Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
+    u8 *s;
 
     if (p->unk0 < 1) {
-        p->unk8 = lbl_803D2460;
+        s = lbl_803D2460;
+        p->unk8 = s;
         memset(&p->unk10, 0, 0x528);
         q = &p->unk10;
         q->unk4 = 8;
