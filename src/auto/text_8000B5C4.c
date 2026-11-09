@@ -3159,7 +3159,9 @@ s32 fn_8000F2F4(s32 arg0) {
     return 0;
 }
 
+#pragma push
 #pragma cplusplus on
+#pragma opt_propagation off
 extern "C" void fn_8000F39C(s32 arg0) {
 extern s32 lbl_8043B210[24];
 extern const f32 lbl_80570CA0, lbl_80570CA4, lbl_80570CA8;
@@ -3233,7 +3235,7 @@ dest->unk44=lbl_80570CA4;
 dest->unk48=lbl_80570CA8;
 dest->unk4C=lbl_80570CA8;
 }
-#pragma cplusplus reset
+#pragma pop
 void fn_8000F4B0(s32 arg0) {
     s32 fn_8000F60C(u32);
     s32 fn_8000F660(u32);
@@ -6171,8 +6173,9 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),0,-128);
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),1,-128);
     }
-    StoreTailF13A44((void*)arg0,lbl_80570E4C,lbl_80570E5C);
-    fn_80013D00((s32)arg0,0,lbl_80570E4C);
+    M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
+    M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
+    fn_80013D00(arg0,0,M2C_FIELD(arg0,f32*,0x68C));
     return 0;
 }
 #pragma opt_common_subs reset
@@ -6306,7 +6309,6 @@ f32 fn_80013D24(s32 arg0, s32 arg1) {
 
 #pragma push
 #pragma cplusplus on
-#pragma scheduling 750
 #pragma global_optimizer off
 #pragma opt_common_subs off
 #pragma fp_contract off
@@ -6327,7 +6329,7 @@ M2C_FIELD(p,f32*,0x690)=farg0*M2C_FIELD(arg0,f32*,0x150);
 prev=M2C_FIELD(p,f32*,0x68C);
 scale=(f32)(u32)lbl_8043B210[0];
 denom=scale*M2C_FIELD(lbl_8043B210,f32*,0x44);
-M2C_FIELD((u8*)arg0+off,f32*,0x694)=(M2C_FIELD(p,f32*,0x690)-prev)/(f32)(u32)fn_8038155C(lbl_8043B210,(lbl_80570E78*farg1)/denom,scale);
+M2C_FIELD((u8*)arg0+off,f32*,0x694)=(M2C_FIELD(p,f32*,0x690)-prev)/(f32)(u32)fn_8038155C(lbl_8043B210,lbl_80570E78*farg1/denom,scale);
 }
 }
 }
@@ -11999,6 +12001,7 @@ s32 fn_8001F110(void *arg0, u32 arg1) {
 #pragma cplusplus on
 extern "C" s32 fn_8001F974(void *, s32, s32, u32, s32);
 extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
+    s32 fn_8001F974(void *, s32, s32, u32, s32);
     u32 a, b, c;
     f32 d, e, f, g, h, i, j, k, l, m, n, o, qq, rr;
     u32 s, t;
@@ -12011,9 +12014,10 @@ extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     void *obj;
     void *p;
 
-    obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 0x28)[arg1];
+    obj = M2C_FIELD(arg0, void **, 0xC);
+    obj = M2C_FIELD(obj, void ***, 0x28)[arg1];
     if (arg2 < M2C_FIELD(obj, u32 *, 0x40)) {
-        p = M2C_FIELD(obj, void ***, 0x44)[arg2];
+        p = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 0x28)[arg1], void ***, 0x44)[arg2];
         a = M2C_FIELD(p, u32 *, 0); M2C_FIELD(p, u32 *, 0) = __lwbrx(&a, 0);
         p = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 0x28)[arg1], void ***, 0x44)[arg2];
         b = M2C_FIELD(p, u32 *, 4); M2C_FIELD(p, u32 *, 4) = __lwbrx(&b, 0);
@@ -25560,13 +25564,13 @@ void fn_80042D48(void *arg0) {
 selected:
     entry = M2C_FIELD(M2C_FIELD(table, void ***, 4)[idx], f32 **, 4);
     fn_8039E28C((u8 *) arg0 + 0x30);
-    SetVec4W_80050C8C(&va, SwapF32p_8004747C(&entry[0]), SwapF32p_8004747C(&entry[1]), SwapF32p_8004747C(&entry[2]));
+    SetVec4W_80050C8C(&va, SwapF32p_8004747C(entry), SwapF32p_8004747C(entry + 1), SwapF32p_8004747C(entry + 2));
     fn_8039E338((s32) arg0 + 0x30, (s32) arg0 + 0x30, (s32) &va);
     fn_8039EA48((s32) arg0 + 0x30, (s32) arg0 + 0x30,
         (rx = fn_80381544(lbl_80571324 * SwapF32p_8004747C(entry + 3))),
         (ry = fn_80381544(lbl_80571324 * SwapF32p_8004747C(entry + 4))),
         (rz = fn_80381544(lbl_80571324 * SwapF32p_8004747C(entry + 5))));
-    SetVec4W_80050C8C(&vb, SwapF32p_8004747C(&entry[6]), SwapF32p_8004747C(&entry[7]), SwapF32p_8004747C(&entry[8]));
+    SetVec4W_80050C8C(&vb, SwapF32p_8004747C(entry + 6), SwapF32p_8004747C(entry + 7), SwapF32p_8004747C(entry + 8));
     fn_8039E3D0((s32) arg0 + 0x30, (s32) arg0 + 0x30, &vb);
 }
 #pragma global_optimizer reset
@@ -36602,7 +36606,7 @@ void fn_8005C6C8(void *arg0) {
 void fn_8005C7EC(void *arg0, s32 arg1, f32 delta) {
 s32 fn_8005CAC4(void *,s32);
 void fn_8005CF6C(void *,f32 *,void *,f32 *);
-void fn_8005D03C(void *,Vec4_8003EB0C *,s32,Vec4_8003EB0C *);
+void fn_8005D03C();
 M2C_UNK fn_803A1308();
 extern const f32 lbl_80571628;
 Vec4_8003EB0C a,b;
