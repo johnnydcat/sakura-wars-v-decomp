@@ -79,6 +79,7 @@ fn_802D8D90(timer,event,timeout);
 }
 #pragma push
 #pragma dont_inline off
+#pragma always_inline on
 static inline void BteStartTimer92DC(void *timer, void (*callback)(void), s32 timeout) {
 void fn_802D92DC(s32,s32,s32);
 M2C_FIELD(timer,void(**)(void),8)=callback;
