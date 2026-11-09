@@ -26592,7 +26592,7 @@ void fn_80044958(void *arg0) {
 
 void fn_80044A7C(void *arg0, f32 farg0) {
 s32 fn_80044D10(void *);
-M2C_UNK fn_803A0F2C(void *,void *,void *);
+Ret803A0F2C fn_803A0F2C(void *,void *,void *);
 extern const f32 lbl_80571360;
 u32 start,n;
 s32 changed;
