@@ -576,8 +576,7 @@ void fn_80200490(s32 arg0, s32 arg1)
       fn_80362998(lbl_805709A0, M2C_FIELD(arg0, s32 *, 0xA8));
       fn_80362420(base, 96, 3, 1);
     }
-  }
-#pragma scheduling reset
+      }
 }
 void fn_802006A8(s32 arg0, s32 arg1) {
     void fn_80200490(s32, s32);
