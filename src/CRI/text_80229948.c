@@ -10931,6 +10931,7 @@ u8 *fn_8023ED88(void) {
 }
 #pragma push
 #pragma global_optimizer off
+#pragma opt_loads off
 void fn_8023EDFC(u8 *arg0) {
  M2C_UNK DCInvalidateRange();
  s32 size, excess, bytes, total, count, limit, result, received, completed;
@@ -10949,8 +10950,8 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  size=M2C_FIELD(arg0,s32*,0x24)*M2C_FIELD(arg0,s32*,0x10);
  DCInvalidateRange(M2C_FIELD(arg0,void**,8),size);
  total=M2C_FIELD(arg0,s32*,0x1C)+M2C_FIELD(arg0,s32*,0x24);
- limit=M2C_FIELD(arg0,s32*,0x14);
  bytes=total*M2C_FIELD(arg0,s32*,0x10);
+ limit=M2C_FIELD(arg0,s32*,0x14);
  M2C_FIELD(arg0,s32*,0x20)=size;
  M2C_FIELD(arg0,s32*,0x1C)=total;
  if(limit<bytes) {
@@ -10975,6 +10976,7 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  }
  }
 }
+#pragma opt_loads reset
 #pragma pop
 void fn_8023EF4C(void) {
     void fn_8023EDFC(u8 *);
@@ -12669,9 +12671,10 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  void fn_80249918(void *,s32,void *);
  void fn_8024992C(void *,s32,void *);
  extern u8 lbl_803CDBF8[336];
+ s32 remaining;
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining, n;
+ s32 n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -15642,11 +15645,11 @@ void fn_8035DAE0(s32,s32);
 #pragma push
 #pragma opt_lifetimes off
 void fn_80248E40(void *arg0, s32 arg1) {
- u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
+ u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d,e;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15; e=-960;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
@@ -15657,11 +15660,11 @@ void fn_80248E40(void *arg0, s32 arg1) {
  if(m4) c=M2C_FIELD(arg0,s32*,0xD8);
  if(m8) d=M2C_FIELD(arg0,s32*,0xDC);
  if(m15) {
- fn_803459B0(M2C_FIELD(p,s32*,8),0,a,b,c,d,-960,-960,-960,-960);
+ fn_803459B0(M2C_FIELD(p,s32*,8),0,a,b,c,d,-960,-960,e,e);
  fn_8035DAE0(M2C_FIELD(p,s32*,8),1);
  } else fn_8035DAE0(M2C_FIELD(p,s32*,8),0);
  }
- fn_80247510(); p+=4; i+=1;
+ fn_80247510(); p+=4; i++;
  }
  }
 }
@@ -15886,11 +15889,6 @@ void fn_80249288(void) {
 
 void fn_80249358(void) {
     ((M2C_UNK (*)())fn_80245764)();
-}
-
-static inline void CriCreateThread4935C(void *thread, void *func, u8 *stack, s32 size, s32 prio) {
-    s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
-    fn_80353A10(thread, func, 0, stack + size, size, prio, 1);
 }
 
 #pragma push
@@ -32198,9 +32196,9 @@ s32 fn_80271B58(s32 arg0, s32 arg1, void *arg2) {
         }
         b7 = p[7];
         b4 = p[4];
-        offset = (s32)(p - (u8 *) arg0);
-        arg0 += offset + 1;
-        arg1 -= offset + 1;
+        offset = (s32)p - arg0;
+        arg0 = offset + arg0 + 1;
+        arg1 = arg1 - (offset + 1);
         b5 = p[5];
         b6 = p[6];
         b8 = p[8];
@@ -36134,11 +36132,11 @@ void fn_80279B8C(void) {
 void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern SavedState lbl_80489F58;
     SavedState *state = &lbl_80489F58;
-    SavedHead *head = (SavedHead *) &state->info;
-    s32 *sizes = (s32 *) state->unk28;
-    s32 *out = (s32 *) state->unk30;
+    SavedHead *head = (SavedHead *) &lbl_80489F58.info;
+    s32 *sizes = (s32 *) lbl_80489F58.unk28;
+    s32 *out = (s32 *) lbl_80489F58.unk30;
     s32 i;
-    s32 zero=0;
+    s32 zero = 0;
     *head = *(SavedHead *) arg0;
     head->words[4] = zero;
     state->info.words[8] = 0;
