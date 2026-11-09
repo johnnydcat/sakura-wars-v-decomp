@@ -5960,7 +5960,6 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     void *obj;
     void *buf;
     s32 *p;
-    s32 zero;
 
     fn_800137A0(arg0);
     obj = (void *)fn_8000D760(0x1D0);
@@ -5978,17 +5977,16 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     }
     fn_803B3008(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), (s32) (lbl_803B6F6C + 0x67));
     fn_803B2280(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0));
-    zero = 0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 1;
     obj = M2C_FIELD(arg0, void **, 0x6C);
     M2C_FIELD(arg0, s32 *, 0xBC) = arg3;
     M2C_FIELD(arg0, s32 *, 0xC0) = arg4;
-    M2C_FIELD(arg0, s32 *, 0xC4) = zero;
+    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
     M2C_FIELD(arg0, s32 *, 0xC8) = arg5;
     fn_803B0320((s32) obj, lbl_80570E7C);
     fn_800138F0(arg0, fn_8000FBD0());
     tbl = *(Tbl7 *) lbl_803B6F50;
-    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = zero;
+    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 0;
     p = tbl.w;
     while (*p != 0) {
         if (fn_8021C530(arg2, *p) == 0) {
@@ -23653,7 +23651,7 @@ void fn_8003CF78(void *arg0,s32 arg1,f32 dt) {
  extern const f32 lbl_80571234;
  f32 limit0,limit1;
  f32 vec[4]; u32 u0; f32 v0; u32 u1; f32 v1; u32 u2; f32 v2;
- f32 t; f32 one,zero;
+ f32 t; f32 total; f32 one,zero;
  void *p; s32 i; u32 raw; u32 raw2; void *p2;
  if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
  t=M2C_FIELD(arg0,f32*,0x54)+dt;
