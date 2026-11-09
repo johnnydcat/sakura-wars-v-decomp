@@ -1579,10 +1579,10 @@ void *fn_8035E644(void *arg0, s32 arg1) {
  fn_803A15E0(a->unkE0,a->mtx);
  fn_803A15EC(sp8,a->mtx);
  z=-sp8[2];
+ a->unk1C=0;
  flags=a->flags;
  a->flags=flags|0x20000000;
  a->unkF0=lbl_80575600*z;
- a->unk1C=0;
  return a;
 }
 #pragma pop
