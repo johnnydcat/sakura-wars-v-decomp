@@ -210,7 +210,7 @@ extern "C" s32 fn_801B3688(const void *, s32);
 extern "C" void fn_80191700(s32);
 #pragma cplusplus reset
 static inline void SoundRequest_Clear(void *p) { M2C_UNK fn_802A6B00(void *); if (p) fn_802A6B00(p); }
-static inline s32 SoundRequest_Type(void *p, s32 id, s32 kind) { s32 fn_801A1444(void *,s32); if(kind>=0) return kind; return fn_801A1444(p,id); }
+static inline s32 SoundRequest_Type(void *p, s32 id, s32 kind) { s32 fn_801A1444(Arg801A1444,s32); if(kind>=0) return kind; return fn_801A1444(p,id); }
 s32 fn_80020690(s32,s32,s32);
 s32 fn_800B065C(s32);
 void *fn_800BE474(void *,u32);
@@ -10727,11 +10727,12 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     extern M2C_UNK lbl_80405DD8[6];
     extern struct UpdateObj *lbl_8056FF60;
     void *var_r3;
+    void *temp_r0;
 
     fn_8019F090((void *) arg0);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    *(M2C_UNK **)arg0 = lbl_80405DD8;
+    ((s32 *)arg0)[1] = arg1;
+    ((s32 *)arg0)[2] = 0;
     if (arg1 == 0) {
         M2C_FIELD(arg0, void **, 0xC) = NULL;
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
@@ -10742,7 +10743,8 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
             M2C_FIELD(arg1, s32 *, 8) = arg0;
             M2C_FIELD(arg0, void **, 0xC) = NULL;
         } else {
-            for (; M2C_FIELD(var_r3, void **, 0x10) != NULL; var_r3 = M2C_FIELD(var_r3, void **, 0x10)) {
+            while ((temp_r0 = M2C_FIELD(var_r3, void **, 0x10)) != NULL) {
+                var_r3 = temp_r0;
             }
             M2C_FIELD(arg0, void **, 0xC) = var_r3;
             M2C_FIELD(var_r3, s32 *, 0x10) = arg0;
@@ -30019,21 +30021,23 @@ typedef struct {
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
+    u8 *tbl;
     u32 a;
     u32 b;
+    u32 lo;
+    u32 hi;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
     }
     var_r3 = 0;
-    a = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4);
-    b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
-    {
-        u32 lo = a & 0xF;
-        u32 hi = (a >> 4) & 0xF;
-        if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
-            var_r3 = 1;
-        }
+    tbl = (u8 *) lbl_8056FF68;
+    a = *(u32 *) (tbl + (M2C_FIELD(tbl, s32 *, 8) + 0xB0) * 4);
+    b = *(u32 *) (tbl + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
+    lo = a & 0xF;
+    hi = (a >> 4) & 0xF;
+    if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
+        var_r3 = 1;
     }
     return var_r3;
 }
