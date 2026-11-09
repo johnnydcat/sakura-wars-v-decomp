@@ -1201,8 +1201,8 @@ extern "C" void fn_802A9640(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x102) = 0;
     M2C_FIELD(arg0, u8 *, 0x103) = 0;
     M2C_FIELD(arg0, u8 *, 0x101) = 0;
-#pragma pop
 }
+#pragma pop
 
 #pragma dont_inline reset
 #pragma cplusplus reset
