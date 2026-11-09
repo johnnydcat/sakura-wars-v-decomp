@@ -1283,13 +1283,6 @@ node=(T*)node->next;
 cur->notify(begin,end);
 }
 }
-template <class T> static inline void NotifyRangeNodesRefT(T *&node, s32 begin, s32 end) {
-while(node!=(T*)&GetRangeList()->next) {
-T *cur=node;
-node=(T*)node->next;
-cur->notify(begin,end);
-}
-}
 #pragma cplusplus on
 #pragma opt_propagation off
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
@@ -3129,9 +3122,8 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     p[4] = -1; p[5] = -1; p[6] = -1; p[7] = -1;
     p[8] = -1; p[9] = -1; p[10] = -1; p[11] = -1;
     p[12] = -1; p[13] = -1; p[14] = -1; p[15] = -1;
-    q = (s32 *)((u8 *)arg0 + 0x100);
     for (i = 0; i < 16; i++) {
-        q[i] = 0;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0;
     }
     return (M2C_UNK) arg0;
 }
