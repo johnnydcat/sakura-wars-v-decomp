@@ -32,6 +32,7 @@ typedef struct Fn8023FF6CQuad { s32 x, y, z, w; } Fn8023FF6CQuad;
 #pragma always_inline on
 static inline void CriSetEntryActive(void *entry) { M2C_FIELD(entry,s32*,0x50)=1; }
 static inline void CriSetReady(void *h, u8 v) { M2C_FIELD(h,u8*,2)=v; }
+static inline s32 CriGetStat80253520(void *h) { if (h == NULL) return 0; return M2C_FIELD(h,s32*,0); }
 #pragma pop
 #pragma push
 #pragma dont_inline off
