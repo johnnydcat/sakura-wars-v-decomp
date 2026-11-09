@@ -2131,23 +2131,23 @@ char *float2str(f64 value, char *buff, print_format format) {
     case 'I':
         if (value < lbl_80574AB8) {
             s = buff - 5;
-            if (MslIsUpper(format.conversion_char)) strcpy(s, (void *)(strs + 0));
-            else strcpy(s, (void *)(strs + 5));
+            if (MslIsUpper(format.conversion_char)) strcpy(s, "-INF");
+            else strcpy(s, "-inf");
         } else {
             s = buff - 4;
-            if (MslIsUpper(format.conversion_char)) strcpy(s, (void *)(strs + 10));
-            else strcpy(s, (void *)(strs + 14));
+            if (MslIsUpper(format.conversion_char)) strcpy(s, "INF");
+            else strcpy(s, "inf");
         }
         return s;
     case 'N':
         if (dec.sign) {
             s = buff - 5;
-            if (MslIsUpper(format.conversion_char)) strcpy(s, (void *)(strs + 18));
-            else strcpy(s, (void *)(strs + 23));
+            if (MslIsUpper(format.conversion_char)) strcpy(s, "-NAN");
+            else strcpy(s, "-nan");
         } else {
             s = buff - 4;
-            if (MslIsUpper(format.conversion_char)) strcpy(s, (void *)(strs + 28));
-            else strcpy(s, (void *)(strs + 32));
+            if (MslIsUpper(format.conversion_char)) strcpy(s, "NAN");
+            else strcpy(s, "nan");
         }
         return s;
     }
@@ -2208,9 +2208,8 @@ char *float2str(f64 value, char *buff, print_format format) {
                 *--p = '0';
             }
         }
-        s = (char *)dec.sig.text + dec.sig.length;
-        for (n = dec.sig.length; --n;) {
-            *--p = *--s;
+        for (n = dec.sig.length, q = dec.sig.text + dec.sig.length; --n;) {
+            *--p = *--q;
         }
         if (format.precision || format.alternate_form) {
             *--p = radix_marker;
@@ -2243,12 +2242,12 @@ char *float2str(f64 value, char *buff, print_format format) {
         if (int_digits + frac_digits > 509) {
             return 0;
         }
-        s = (char *)dec.sig.text + dec.sig.length;
+        q = dec.sig.text + dec.sig.length;
         for (digits = 0; digits < format.precision - frac_digits; digits++) {
             *--p = '0';
         }
         for (digits = 0; digits < frac_digits && digits < dec.sig.length; digits++) {
-            *--p = *--s;
+            *--p = *--q;
         }
         for (; digits < frac_digits; digits++) {
             *--p = '0';
@@ -2261,7 +2260,7 @@ char *float2str(f64 value, char *buff, print_format format) {
                 *--p = '0';
             }
             for (; digits < int_digits; digits++) {
-                *--p = *--s;
+                *--p = *--q;
             }
         } else {
             *--p = '0';
@@ -4255,7 +4254,9 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
                 *--p = '0';
             }
         }
-        for (n = d.sig.length, q = d.sig.text + d.sig.length; --n;) {
+        q = d.sig.text + d.sig.length;
+        n = d.sig.length;
+        for (; --n;) {
             *--p = *--q;
         }
         if (format->precision || format->alternate_form) {
