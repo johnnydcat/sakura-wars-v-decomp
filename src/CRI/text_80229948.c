@@ -31215,28 +31215,28 @@ void fn_8026FF2C(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma global_optimizer off
 void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
     s32 flag;
-    void *temp_r8;
+    s32 *p;
 
     flag = arg2[arg3] != 0;
-    temp_r8 = (u8 *) arg0 + (arg3 * 0x74);
-    M2C_FIELD(temp_r8, s32 *, 0x0) = 2;
-    M2C_FIELD(temp_r8, s32 *, 0x4) = flag;
-    M2C_FIELD(temp_r8, s32 *, 0x8) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0xC) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x4C) = 9;
-    M2C_FIELD(temp_r8, s32 *, 0x50) = 9;
-    M2C_FIELD(temp_r8, s32 *, 0x10) = arg1[arg3];
-    M2C_FIELD(temp_r8, s32 *, 0x14) = arg2[arg3];
-    M2C_FIELD(temp_r8, s32 *, 0x18) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x1C) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x20) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x24) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x28) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x2C) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x30) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x34) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x38) = 0;
-    M2C_FIELD(temp_r8, s32 *, 0x3C) = 0;
+    p = (s32 *) ((u8 *) arg0 + (arg3 * 0x74));
+    p[0] = 2;
+    p[1] = flag;
+    p[2] = 0;
+    p[3] = 0;
+    p[19] = 9;
+    p[20] = 9;
+    p[4] = arg1[arg3];
+    p[5] = arg2[arg3];
+    p[6] = 0;
+    p[7] = 0;
+    p[8] = 0;
+    p[9] = 0;
+    p[10] = 0;
+    p[11] = 0;
+    p[12] = 0;
+    p[13] = 0;
+    p[14] = 0;
+    p[15] = 0;
 }
 #pragma global_optimizer reset
 
@@ -44436,7 +44436,7 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
     s32 fn_8028F9B0(void *, s32, s32, s32 *);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_802900A0(s32, s32, s32, s32);
-    void *fn_80290E2C(s32);
+    void *fn_80290E2C(u8 *);
     u8 *end;
     s32 len;
     u32 parent;
@@ -44471,7 +44471,7 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
             sector++;
             ent = cur;
         }
-        ent = fn_80290E2C((s32)ent);
+        ent = fn_80290E2C((u8 *)ent);
         if (M2C_FIELD(ent, u16 *, 8) == parent) {
             if (index == 1 || (ent[0] == len && IsoNameEq_8028A7F0((s8 *)ent + 0xA, (s8 *)arg4, len))) {
                 arg4 += len;
