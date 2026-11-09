@@ -4870,11 +4870,11 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  void *prev; void *next; u8 *base;
  u32 bytes;
  prev=M2C_FIELD(arg1,void**,8);
- end=arg3+(u8*)arg2;
+ end=(u8*)(arg3+arg2);
+ base=(u8*)arg1-((M2C_FIELD(arg1,u16*,2)>>8)&127);
  header=(u8*)(arg2-16);
  next=M2C_FIELD(arg1,void**,12);
  start=header;
- base=(u8*)arg1-((M2C_FIELD(arg1,u16*,2)>>8)&127);
  arg3=(u32)arg1+M2C_FIELD(arg1,u32*,4)+16;
  if(prev) M2C_FIELD(prev,void**,12)=next; else M2C_FIELD(arg0,void**,0)=next;
  if(next) M2C_FIELD(next,void**,8)=prev; else M2C_FIELD(arg0,void**,4)=prev;
@@ -8196,8 +8196,10 @@ if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
+u32 *blocks;
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,&M2C_FIELD(arg1,u32 *,0xAC),&M2C_FIELD(arg1,u32 *,0xB0),(void*)fn_80348F90,arg1);
+blocks=&M2C_FIELD(arg1,u32 *,0xAC);
+arg0=fn_8030FE40((void*)path,blocks,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -9850,20 +9852,20 @@ asm void fn_8034C6E0(void *arg0, void *arg1, void *arg2) {
 void OSDumpContext(void *input) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
- u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; void *old; char *messages=lbl_80428110;
- OSReport(&messages[0],arg0);
- for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
+ u8 context[712]; u32 i; u32 *q; void *frame; s32 enabled; u8 *arg0=input; void *old; char *messages=lbl_80428110;
+ OSReport(messages,arg0);
+ for(q=(u32 *)arg0,i=0;i<16;i++,q++) OSReport(messages+0x48,i,*(u32 *)q,*(u32 *)q,i+16,*(u32 *)((u8 *)q+0x40),*(u32 *)((u8 *)q+0x40));
  OSReport(messages+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
  OSReport(messages+0xA8,M2C_FIELD(arg0,u32 *,0x198),M2C_FIELD(arg0,u32 *,0x19C));
  OSReport(messages+0xD8);
- for(p=(u32 *)arg0,i=0;i<4;i++,p++) OSReport(messages+0xEC,i,*(u32 *)((u8 *)p+0x1A4),i+4,*(u32 *)((u8 *)p+0x1B4));
+ for(q=(u32 *)arg0,i=0;i<4;i++,q++) OSReport(messages+0xEC,i,*(u32 *)((u8 *)q+0x1A4),i+4,*(u32 *)((u8 *)q+0x1B4));
  if(M2C_FIELD(arg0,u16 *,0x1A2)&1) {
  enabled=OSDisableInterrupts(); old=*(void **)0x800000D4;
  OSClearContext(context);
  OSSetCurrentContext(context); OSReport(messages+0x110);
- for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x124,i,fn_802158B4(*(f64 *)((u8 *)p+0x90)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x98))); }
+ for(q=(u32 *)arg0,i=0;i<32;i+=2,q+=4) { OSReport(messages+0x124,i,fn_802158B4(*(f64 *)((u8 *)q+0x90)),i+1,fn_802158B4(*(f64 *)((u8 *)q+0x98))); }
  OSReport(messages+0x140);
- for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x154,i,fn_802158B4(*(f64 *)((u8 *)p+0x1C8)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x1D0))); }
+ for(q=(u32 *)arg0,i=0;i<32;i+=2,q+=4) { OSReport(messages+0x154,i,fn_802158B4(*(f64 *)((u8 *)q+0x1C8)),i+1,fn_802158B4(*(f64 *)((u8 *)q+0x1D0))); }
  OSClearContext(context);
  OSSetCurrentContext(old); OSRestoreInterrupts(enabled);
  }
@@ -10971,12 +10973,6 @@ s32 ybase, xbase, x, y;
 s32 sx, sy, dx;
 s32 sourceRow, sourceY, destRow, destY;
 u8 *data, *palette;
-u8 *dst;
-s32 offset;
-u8 color, old;
-s32 pixel;
-s32 sourceOffset;
-s32 mask;
 u16 enc = fn_8034F730();
 
 next=((s32 (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,(void**)&font,&glyph);
@@ -10995,6 +10991,12 @@ sourceY=(sy%8)*2;
 destRow=arg1+(y/8)*stride;
 destY=(y%8)*4;
 for(x=0;x<font->width;x++) {
+u8 *dst;
+s32 offset;
+u8 color, old;
+s32 pixel;
+s32 sourceOffset;
+s32 mask;
 sx=xbase+x; dx=arg2+x;
 dst=(u8*)(destRow+(dx/8)*32+destY);
 offset=(dx%8)/2;
@@ -13758,7 +13760,7 @@ void fn_80355780(void) {
 #pragma use_lmw_stmw off
 #pragma optimization_level 4
 #pragma global_optimizer off
-#pragma opt_unroll_loops on
+#pragma opt_unroll_loops off
 #pragma use_frame_pointer off
 void PlayRecordCallback_80355790(s32 result,s32 unused){
 extern u8 lbl_80435360[];
@@ -15090,10 +15092,11 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     memcpy(p, arg2, arg3);
     tbl = (u16 *) (base + ItemIDOffsetTblOffset_80570818);
     tbl[-(s32) arg0] = (u16) ((u8 *) last - base);
-    ItemNumTotal_80570810 = ItemNumTotal_80570810 + 1;
+    count = ItemNumTotal_80570810 + 1;
     ItemRestSize_8057080C -= total + 2;
     last[1] = last[0] + total;
-    M2C_FIELD(base, u16 *, 4) = (u16) ItemNumTotal_80570810;
+    ItemNumTotal_80570810 = count;
+    M2C_FIELD(base, u16 *, 4) = (u16) count;
     lbl_8057081D = 1;
     return 1;
 fail:
