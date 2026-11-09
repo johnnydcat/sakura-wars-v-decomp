@@ -10278,9 +10278,8 @@ s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
 }
 
 static inline s32 ArchiveLower(s32 ch, u8 *loc) {
+    s32 c = ch;
     BOOL big = TRUE;
-    s32 c;
-    c = ch;
     if ((u32)c <= 0xFF) big = FALSE;
     if (big) return c;
     return M2C_FIELD(loc, u8 **, 0x10)[c];
@@ -12257,7 +12256,7 @@ extern u32 lbl_80570420,lbl_8057041C;
 extern s32 lbl_80570428,lbl_8057042C,lbl_8056F6A4,lbl_8056F6A0;
 extern u8 lbl_8056F6A8[4],lbl_8056F6AC[4];
 s32 handle;
-u32 pid,vid;
+u32 vid,pid;
 u32 mode;
 u8 *state;
 u8 pool;
@@ -12280,12 +12279,12 @@ M2C_FIELD(lbl_804D5140,s32*,0x14)=0x57e;
 M2C_FIELD(lbl_804D5140,s32*,0x18)=0x305;
 }
 state=lbl_804D5140;
+pid=M2C_FIELD(state,u32*,0x18);
+vid=M2C_FIELD(state,u32*,0x14);
 state[0x10]=0;
 state[0x11]=0;
 state[0x12]=0;
 state[0x13]=0;
-pid=M2C_FIELD(state,u32*,0x18);
-vid=M2C_FIELD(state,u32*,0x14);
 if(lbl_80570420==1){
 if(lbl_8057041C==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,vid,pid);
 else if(lbl_8057041C==1)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
