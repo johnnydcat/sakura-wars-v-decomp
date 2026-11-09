@@ -23445,7 +23445,7 @@ void *fn_800AA4B4(void*,s32,s32);
 void fn_8036B194(void*,void*,void*,s32);
 void fn_801B3670(void*);
 M2C_UNK fn_8001A7F8(void*,f32);
-M2C_UNK fn_801C8D28(void*);
+Ret801C8D28 fn_801C8D28(void*);
 extern const f32 lbl_80573694;
 extern s32 lbl_805709A0;
 f32 mat[12];
