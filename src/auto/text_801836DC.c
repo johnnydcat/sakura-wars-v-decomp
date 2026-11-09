@@ -8873,7 +8873,7 @@ void fn_801C410C(void*,s32,s32,s32);void fn_8019FC44(s32,s32,f32);
 s32 fn_801B46F8(void*,void*);void fn_8019C7D0(void*,s32,s32);
 void fn_801CAC58(void*);void fn_801CBE8C(void*);Ret801C8D28 fn_801C8D28(void*);
 void fn_8016FB80(s32);void fn_8016F954(s32);void fn_8016F840(void*,s32);
-s32 fn_80168D2C(s32);s32 fn_80184268(void*,s32,s32);M2C_UNK fn_801C3E70(void*);void fn_801B8538(void*);
+s32 fn_80168D2C(s32);s32 fn_80184268(void*,s32,s32);Ret801C3E70 fn_801C3E70(void*);void fn_801B8538(void*);
 extern s32 lbl_8056FFB0;extern void *lbl_8056FFBC,*lbl_8056FFC8,*lbl_8056FF30;
 extern const f32 lbl_80573458,lbl_8057345C,lbl_80573460,lbl_80573464;
 M2C_UNK fn_803ABC60(); void fn_801BE378(void*);
