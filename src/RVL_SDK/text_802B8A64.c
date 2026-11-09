@@ -9773,7 +9773,7 @@ void fn_802D2640(u8 *arg0) {
     u8 *allocated;
     fn_802D33E0((s32)(str+0xF24));
     level=OSDisableInterrupts();
-    if(base[0x6E9]==0) {
+    if(lbl_804AA480[0x6E9]==0) {
      q=base; allocated=0;
      for(j=0;j<10;q+=0x60,j++) if(q[0x13D]==0) {fn_802D33E0((s32)(str+0x2CC),j);allocated=(base+0xE4)+j*0x60;break;}
     } else allocated=*M2C_FIELD(base,u8***,0x18);
@@ -11886,7 +11886,7 @@ void fn_802D6F60(void) {
     memset(lbl_804AC628, 0, 0x28AE0);
     fn_802D5750();
     fn_802D69D0();
-    M2C_FIELD(lbl_804AC628, u8 *, 0x28802) = 1;
+    M2C_FIELD(lbl_804AC628, u8 *, (short)0x28802) = 1;
     M2C_FIELD(lbl_804AC628, s32 *, 0x287E8) = 0;
     M2C_FIELD(lbl_804AC628, s32 *, 0x28848) = 0;
     M2C_FIELD(lbl_804AC628, u16 *, 0x2880C) = 0;
