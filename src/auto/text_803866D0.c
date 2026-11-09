@@ -252,7 +252,7 @@ extern s32 lbl_8056E500[];
 extern const f32 lbl_80575908;
 extern u32 lbl_8056D620[6];
 extern f32 lbl_8056FB34, lbl_8056FB38, lbl_8056FB3C, lbl_8056FB40, lbl_8056FB44, lbl_8056FB48, lbl_8056FB4C, lbl_8056FB50, lbl_8056FB58, lbl_8056FB5C;
-extern volatile s32 lbl_8056FB54;
+extern const s32 lbl_8056FB54;
 extern const f32 lbl_80575910, lbl_80575914;
 static inline f32 GetRenderScale(void) { extern s32 lbl_8056E500[]; return M2C_FIELD(lbl_8056E500, f32 *, 0x40); }
 static inline void SetRenderScale(f32 value) { extern s32 lbl_8056E500[]; M2C_FIELD(lbl_8056E500, f32 *, 0x40) = value; }
