@@ -12698,7 +12698,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)+=M2C_FIELD(arg3,s32*,4);
+ M2C_FIELD(arg0,s32*,0x10)+=arg2;
  M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
@@ -14341,12 +14341,11 @@ void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8*,...);
 HookState *state=&lbl_80460E38;
-HookCallback *cb;
 HookCallback *entry;
 void (*unlock)(s32);
 s32 offset;
 if(state->callbacks[0].fn) {
-HookCallback_Invoke(&state->callbacks[0]);
+state->callbacks[0].fn((&state->callbacks[0])[arg0-arg0].arg);
 if(state->depth==0) state->state=1;
 state->depth++;
 }
@@ -14362,7 +14361,7 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-HookCallback_Invoke(&state->callbacks[1]);
+state->callbacks[1].fn(state->callbacks[1].arg);
 }
 }
 #pragma opt_common_subs reset
@@ -15662,7 +15661,7 @@ void fn_80248E40(void *arg0, s32 arg1) {
  fn_8035DAE0(M2C_FIELD(p,s32*,8),1);
  } else fn_8035DAE0(M2C_FIELD(p,s32*,8),0);
  }
- fn_80247510(); p+=4; i++;
+ fn_80247510(); p+=4; i+=1;
  }
  }
 }
@@ -15889,6 +15888,11 @@ void fn_80249358(void) {
     ((M2C_UNK (*)())fn_80245764)();
 }
 
+static inline void CriCreateThread4935C(void *thread, void *func, u8 *stack, s32 size, s32 prio) {
+    s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
+    fn_80353A10(thread, func, 0, stack + size, size, prio, 1);
+}
+
 #pragma push
 #pragma global_optimizer on
 #pragma opt_propagation off
@@ -15917,13 +15921,13 @@ void fn_8024935C(void) {
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    fn_80353A10(p + 0x1E, fn_80249158, 0, stack + 0x1000, 0x1000, thread[1], 1);
+    fn_80353A10(p + 0x1E, fn_80249158, 0, stack += 0x1000, 0x1000, thread[1], 1);
     stack = (u8 *)(p + 0x744);
-    fn_80353A10(p + 0x67E, fn_80249188, 0, stack + 0x2000, 0x2000, thread[3], 1);
+    fn_80353A10(p + 0x67E, fn_80249188, 0, stack += 0x2000, 0x2000, thread[3], 1);
     stack = (u8 *)(p + 0x100A);
-    fn_80353A10(p + 0xF44, fn_80249230, 0, stack + 0x2000, 0x2000, thread[4], 1);
+    fn_80353A10(p + 0xF44, fn_80249230, 0, stack += 0x2000, 0x2000, thread[4], 1);
     stack = (u8 *)(p + 0x180A);
-    fn_80353A10(p + 0xE6, fn_80249288, 0, stack + 0x2000, 0x2000, thread[6], 1);
+    fn_80353A10(p + 0xE6, fn_80249288, 0, stack += 0x2000, 0x2000, thread[6], 1);
     lbl_8046A1C0[0] = fn_80353450();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
@@ -20279,7 +20283,7 @@ void fn_80251D28(void) {
     }
     p = (s32 *) (g + 0x10);
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
-        M2C_FIELD(g, s32 *, 4) = 0;
+        M2C_FIELD(p, s32 *, -0xC) = 0;
         entry = (s32 *) ((u8 *) p + 0x70);
         count = 0;
         i = 0;
@@ -25286,7 +25290,7 @@ void fn_8025AF9C(void *arg0) {
              | __rlwimi(((p1+2)<<14)&0xFF0000,p0+2,22,0,7);
         out[1]=__rlwimi(((p6+2)<<6)&0xFF00,p7+2,30,24,31)
              | __rlwimi(((p5+2)<<14)&0xFF0000,p4+2,22,0,7);
-        out+=2; a+=stride; b+=stride;
+        a+=stride; b+=stride; out+=2;
     }
 }
 #pragma use_lmw_stmw reset
@@ -25334,7 +25338,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025DC58();
     if (arg0 != 0) {
         p = fn_8025DD2C(arg0 + 0x5B0);
-        M2C_FIELD(base, s32 **, 0x400) = p - 0x20;
+        *(s32 **)(base + 0x400) = p - 0x20;
         fn_802864A0(p - 0x20, (s32 *)(base + 0x408), 0x20);
         M2C_FIELD(base, s32 **, 0x488) = p - 0x40;
         fn_802864A0(p - 0x40, (s32 *)(base + 0x490), 0x20);
@@ -32195,7 +32199,7 @@ s32 fn_80271B58(s32 arg0, s32 arg1, void *arg2) {
         b7 = p[7];
         b4 = p[4];
         offset = (s32)(p - (u8 *) arg0);
-        arg0 = arg0 + offset + 1;
+        arg0 += offset + 1;
         arg1 -= offset + 1;
         b5 = p[5];
         b6 = p[6];
@@ -45021,11 +45025,8 @@ s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  if(arg2==1) goto current;
  if(arg2==2) goto end;
  goto invalid;
- {
  current: arg1=M2C_FIELD(arg0,s32 *,0x14)+arg1; goto bounds;
  end: arg1=size+arg1; goto bounds;
- }
- goto bounds;
  invalid: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
  bounds:
  if(arg1<0 || arg1>size) return fn_8028FD98(lbl_803D28B0,0x149,lbl_803D28B0+0x18,0,-205);
