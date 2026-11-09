@@ -3060,19 +3060,7 @@ typedef struct GammaMsg {
     GammaTable table;
 } GammaMsg;
 
-static inline void SendGammaTable(const u8 *table) {
-    void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(u8, u8 *, s32);
-    u8 buf[0x1B];
-    s32 i;
-
-    buf[0] = 0x40;
-    for (i = 1; i < 0x1B; i++) {
-        buf[i] = table[i - 1];
-    }
-    fn_802BCF60(0xE0, buf, 0x1B);
-    fn_802BCB80(2);
-}
+static inline void SendGammaTable(const u8 *table);
 
 void fn_802BD540(u8 arg0) {
     void fn_802BCB80(s32);
@@ -3143,49 +3131,37 @@ void fn_802BD6C0(void) {
     switch (lbl_80570308) {
     case 2:
         switch (lbl_8056F620) {
-        case 0:
-            SendGammaTable(lbl_80416E40 + 0x420);
+        case 0: { s32 off = 0x420; SendGammaTable(lbl_80416E40 + off); }
             break;
-        case 1:
-            SendGammaTable(lbl_80416E40 + 0x474);
+        case 1: { s32 off = 0x474; SendGammaTable(lbl_80416E40 + off); }
             break;
-        case 2:
-            SendGammaTable(lbl_80416E40 + 0x51C);
+        case 2: { s32 off = 0x51C; SendGammaTable(lbl_80416E40 + off); }
             break;
-        case 5:
-            SendGammaTable(lbl_80416E40 + 0x4C8);
+        case 5: { s32 off = 0x4C8; SendGammaTable(lbl_80416E40 + off); }
             break;
         }
         break;
     case 3:
         switch (lbl_8056F620) {
-        case 0:
-            SendGammaTable(lbl_80416E40 + 0x43C);
+        case 0: { s32 off = 0x43C; SendGammaTable(lbl_80416E40 + off); }
             break;
-        case 1:
-            SendGammaTable(lbl_80416E40 + 0x490);
+        case 1: { s32 off = 0x490; SendGammaTable(lbl_80416E40 + off); }
             break;
-        case 2:
-            SendGammaTable(lbl_80416E40 + 0x538);
+        case 2: { s32 off = 0x538; SendGammaTable(lbl_80416E40 + off); }
             break;
-        case 5:
-            SendGammaTable(lbl_80416E40 + 0x4E4);
+        case 5: { s32 off = 0x4E4; SendGammaTable(lbl_80416E40 + off); }
             break;
         }
         break;
     case 4:
         switch (lbl_8056F620) {
-        case 0:
-            SendGammaTable(lbl_80416E40 + 0x458);
+        case 0: { s32 off = 0x458; SendGammaTable(lbl_80416E40 + off); }
             break;
-        case 1:
-            SendGammaTable(lbl_80416E40 + 0x4AC);
+        case 1: { s32 off = 0x4AC; SendGammaTable(lbl_80416E40 + off); }
             break;
-        case 2:
-            SendGammaTable(lbl_80416E40 + 0x554);
+        case 2: { s32 off = 0x554; SendGammaTable(lbl_80416E40 + off); }
             break;
-        case 5:
-            SendGammaTable(lbl_80416E40 + 0x500);
+        case 5: { s32 off = 0x500; SendGammaTable(lbl_80416E40 + off); }
             break;
         }
         break;
