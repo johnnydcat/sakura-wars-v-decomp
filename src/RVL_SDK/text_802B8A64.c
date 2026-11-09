@@ -590,8 +590,8 @@ extern s32 lbl_805703B0;
 static inline u8 *WudGetDev802C(u32 i) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    u8 *dev;
     s32 level;
+    u8 *dev;
     level = OSDisableInterrupts();
     if (i <= 9) dev = ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i];
     else dev = ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
@@ -6731,12 +6731,12 @@ void fn_802C9480(s32,void**,u32,void*,s32);
 void fn_802CC4E0(s32,void*,u16,s32);
 M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
-u8 *p=lbl_804A6CD0[(u8)arg0];
 void *sp8=arg2;
-M2C_FIELD(arg2,u16*,0)=((arg1[2]<<8)|arg1[1])&0x9F1F;
+u8 *p=lbl_804A6CD0[(u8)arg0];
+*(u16*)arg2=(u16)(arg1[1]|(arg1[2]<<8))&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
-M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
+M2C_FIELD(p,s32*,0x848)=(arg1[1]&0x80)!=0;
 fn_802C9480(arg0,&sp8,p[0x8CB],arg1+3,10);
 memcpy(lbl_804AA450,arg1+13,9);
 fn_802CC4E0(arg0,arg1+13,9,0);
@@ -11706,16 +11706,18 @@ s32 fn_802D6A90(void) {
 }
 
 #pragma global_optimizer off
+#pragma opt_store_scheduling off
 void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
-s32 bad;
+s32 repeat=arg2;
 s32 index=fn_802D7190();
+s32 bad;
 s32 limit,delta;
 s32 current;
 bad=0;
 if(arg1<=0)arg1=1;
-arg2=arg2?arg1:0;
+repeat=repeat?arg1:0;
 fn_802D71D0();
 #define G(o) M2C_FIELD(lbl_804AC628+0x30000,s32 *,o)
 delta=G(-0x77c4)-G(-0x77c8);
@@ -11725,11 +11727,11 @@ if(arg0==0)goto timer0;
 if(arg0==1)goto timer1;
 goto invalid;
 timer0:
-G(-0x7780+(u8)index*4)=arg2;
+G(-0x7780+(u8)index*4)=repeat;
 G(-0x77a0+(u8)index*4)=limit;
 goto done;
 timer1:
-G(-0x7740+(u8)index*4)=arg2;
+G(-0x7740+(u8)index*4)=repeat;
 G(-0x7760+(u8)index*4)=limit;
 goto done;
 invalid:bad=1;
@@ -11741,6 +11743,7 @@ G(-0x77c8)=arg1;
 #undef G
 fn_802D71A0();
 }
+#pragma opt_store_scheduling reset
 #pragma global_optimizer reset
 
 #pragma opt_common_subs off
