@@ -77,11 +77,19 @@ void fn_802D8D90(void*,s16,s32);
 M2C_FIELD(timer,void(**)(void),0x10)=callback;
 fn_802D8D90(timer,event,timeout);
 }
+#pragma push
+#pragma dont_inline off
 static inline void BteStartTimer92DC(void *timer, void (*callback)(void), s32 timeout) {
 void fn_802D92DC(s32,s32,s32);
 M2C_FIELD(timer,void(**)(void),8)=callback;
 fn_802D92DC((s32)timer,0,timeout);
 }
+static inline void BteStopTimer92FC(u8 *flag, void *timer) {
+void fn_802D92FC(s32);
+*flag=0;
+fn_802D92FC((s32)timer);
+}
+#pragma pop
 u8 fn_802FE9A8(s32,s32,s32,s32,void*);
 extern u8 lbl_8041C814[];
 extern u8 lbl_8041E5B8[];
@@ -1614,8 +1622,7 @@ fn_802D92FC((s32)(lbl_804D8AF8+0x40));fn_802DA750();
 }
 if(lbl_804D8B74[0x72] && fn_802DFBEC()==0) {
 lbl_804D8B74[0x72]=0;fn_802D92FC((s32)(lbl_804D8B74+0x74));
-M2C_FIELD(lbl_804D8B74+0x74,void (**)(void),8)=fn_802DB2D4;
-fn_802D92DC((s32)(lbl_804D8B74+0x74),0,1000);
+BteStartTimer92DC(lbl_804D8B74+0x74,fn_802DB2D4,1000);
 }
 fn_802D8E14(event,addr);event[6]=fn_802DFC48();
 M2C_FIELD(lbl_804D8B74,void (**)(s32,void *),0x50)(6,event);
@@ -2498,7 +2505,6 @@ void fn_802DD2B4(void *arg0, void *arg1) {
     case 5:
     case 7:
     case 9:
-        memset(evB, 0, 0xA);
         evB[1] = M2C_FIELD(arg0, u8 *, 0x16);
         switch (M2C_FIELD(arg1, s32 *, 8)) {
         case 0: v = 0; break;
@@ -2522,6 +2528,8 @@ void fn_802DD2B4(void *arg0, void *arg1) {
     case 0:
     case 1:
     case 3:
+        if ((u8)lbl_80570448 >= 5U) fn_802D8780((void *)0x504, str + 0x23C);
+        break;
     default:
         if ((u8)lbl_80570448 >= 5U) fn_802D8780((void *)0x504, str + 0x23C);
         break;
