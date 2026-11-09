@@ -1398,17 +1398,17 @@ void fn_802AD8A0(void *arg0,s32 arg1,f32 farg0){
 }
 
 #pragma opt_lifetimes off
-void fn_802AD8E0(void *arg0,s32 arg1,void *arg2){
+void fn_802AD8E0(void *arg0,s32 arg1,const void *arg2){
  void *p=(char *)arg0+arg1*0x18;
  f32 f,e,d,c,b,a;
- a=M2C_FIELD(arg2,f32 *,0);
- b=M2C_FIELD(arg2,f32 *,4);
- c=M2C_FIELD(arg2,f32 *,8);
- d=M2C_FIELD(arg2,f32 *,12);
+ a=M2C_FIELD(arg2,const f32 *,0);
+ b=M2C_FIELD(arg2,const f32 *,4);
+ c=M2C_FIELD(arg2,const f32 *,8);
+ d=M2C_FIELD(arg2,const f32 *,12);
  M2C_FIELD(p,f32 *,44)=a;
- e=M2C_FIELD(arg2,f32 *,16);
+ e=M2C_FIELD(arg2,const f32 *,16);
  M2C_FIELD(p,f32 *,48)=b;
- f=M2C_FIELD(arg2,f32 *,20);
+ f=M2C_FIELD(arg2,const f32 *,20);
  M2C_FIELD(p,f32 *,52)=c;
  M2C_FIELD(p,f32 *,56)=d;
  M2C_FIELD(p,f32 *,60)=e;
@@ -1733,11 +1733,12 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     f32 L, R, center, front;
     f32 l0, r0, l1, r1, l2, r2;
     f32 sub, t;
-    f32 gain = lbl_80575184;
-    f32 g0 = lbl_80575184, g1 = lbl_80575184, g2 = lbl_80575184, g3 = lbl_80575184;
+    f32 gain, g0, g1, g2, g3;
     u32 flags;
     s32 i;
 
+    gain = lbl_80575184;
+    g0 = gain; g1 = gain; g2 = gain; g3 = gain;
     flags = M2C_FIELD(arg0, u32 *, 0xBC);
     if (flags & 1) {
         gain = M2C_FIELD(arg0, f32 *, 0xC0);
@@ -1776,14 +1777,14 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     default: mode.type = 0; break;
     }
     if (M2C_FIELD(arg0, s32 *, 0x8C) > 1 && M2C_FIELD(arg0, s32 *, 0xF4) == 1) {
-        sub = M2C_FIELD(arg0, f32 *, 0xAC) + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x34);
+        f32 pan = M2C_FIELD(arg0, f32 *, 0xAC) + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x34);
         t = M2C_FIELD(arg0, f32 *, 0xB0) + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x38);
         if (arg1 == 0) {
-            L = fn_802AF8D0(&mode, sub);
+            L = fn_802AF8D0(&mode, pan);
             R = lbl_80575184;
         } else if (arg1 == 1) {
             L = lbl_80575184;
-            R = fn_802AF8D0(&mode, -sub);
+            R = fn_802AF8D0(&mode, -pan);
         }
         front = fn_802AF9B0((s32 *) &mode, t);
         t = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - t);
@@ -2374,11 +2375,11 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
 #pragma dont_inline reset
 #pragma push
 #pragma scheduling off
-void fn_802AFCB0(void **arg0, void *arg1) {
-    s32 off = ((s32 *) arg1)[4];
-    *arg0 = NULL;
-    if (off + (u32) arg1 != 0) {
-        *arg0 = (char *) (off + (u32) arg1) + 8;
+void fn_802AFCB0(void **arg0, s32 *arg1) {
+    s32 off = arg1[4];
+    *arg0 = 0;
+    if (off + (s32) arg1) {
+        *arg0 = (char *) (off + (s32) arg1) + 8;
     }
 }
 #pragma pop
