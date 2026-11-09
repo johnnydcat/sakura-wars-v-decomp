@@ -2,8 +2,26 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct { s32 x, y, z; } CopyVec3;
-inline void CopyVec3_Set(CopyVec3 *d, const CopyVec3 *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
-inline void CopyVec3_SetArr(s32 *d, const s32 *s) { d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; }
+
+typedef struct {
+    u8 pad[8];
+    CopyVec3 v;
+} Entry80097F10;
+
+typedef struct {
+    Entry80097F10 entries[9];
+    u8 pad[0x4C];
+} Table80097F10;
+
+static Table80097F10 lbl_803EAE60_tbl = { { { { 1 } } } };
+static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
 void fn_80097F10(void) {
     extern s32 lbl_803EAE60[];
