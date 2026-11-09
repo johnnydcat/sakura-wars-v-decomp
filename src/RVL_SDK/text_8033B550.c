@@ -9912,7 +9912,7 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport((char *)((u32)messages + 0),file,line);
+ OSReport(messages,file,line);
  OSReport(messages+0x18);
  i=0;
  frame=OSGetStackPointer();
@@ -11093,6 +11093,19 @@ s32 fn_803503F0(void *arg0) {
 }
 
 #pragma opt_propagation off
+typedef struct FontHeader803505D0 {
+    u8 pad0[0x10];
+    u16 cellWidth;
+    u16 cellHeight;
+    s32 sheetSize;
+    u8 pad18[2];
+    u16 sheetColumn;
+    u16 sheetRow;
+    u8 pad1E[4];
+    u16 widthTable;
+    u32 sheetImage;
+} FontHeader803505D0;
+
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
 u8 *font; s32 glyph; s32 col, row, rem, sheet; M2C_UNK result;
@@ -14341,8 +14354,14 @@ void fn_80356890(void) {
 #pragma dont_inline on
 #pragma opt_propagation reset
 #pragma dont_inline on
+#pragma opt_propagation reset
+#pragma dont_inline on
+#pragma opt_propagation reset
+#pragma dont_inline on
+#pragma opt_propagation reset
+#pragma dont_inline on
 #pragma opt_propagation off
-#pragma optimization_level 3
+#pragma optimization_level reset
 s32 fn_80356A50(void) {
 extern char lbl_80435558[17];
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -14373,6 +14392,12 @@ if(ret==0) return 1;
 return 0;
 }
 #pragma optimization_level reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
 #pragma opt_propagation reset
 #pragma dont_inline reset
 #pragma opt_propagation reset
