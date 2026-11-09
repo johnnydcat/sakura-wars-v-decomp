@@ -32155,7 +32155,7 @@ s32 fn_801C548C(void *arg0) {
  struct HitList { s32 n; void *items[1]; };
  extern void *lbl_8056FFBC;
  extern void *lbl_80570010;
- s32 fn_801C8D28(void *);
+ Ret801C8D28 fn_801C8D28(void *);
  s32 fn_803767F0(void *,void *);
  s32 fn_80377264(void *,void *);
  void *actor;
