@@ -3205,8 +3205,8 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  lbl_8056DC08[3]=ratio;
  lbl_8056DC08[10]=fn_803A10FC(lbl_8056DC08+4,lbl_80439BD8);
  dot=fn_803A10FC(lbl_8056DC08+4,lbl_80439BE8);
- angle=lbl_8056DC08[10];
  limit=lbl_8056DC08[7]*lbl_8056FB64;
+ angle=lbl_8056DC08[10];
  zero=lbl_805758F0;
  one=lbl_805758E8;
  scale=M2C_FIELD(arg0,f32*,0x3C);
@@ -8181,15 +8181,13 @@ s32 fn_803970B4(void *arg0, u32 arg1, f32 farg0) {
 
 #pragma push
 #pragma scheduling 750
-s32 fn_80397160(void *arg0, void *arg1, u32 arg2, f32 farg0) {
+s32 fn_80397160(void *arg0, const void *arg1, u32 arg2, f32 farg0) {
     extern f32 lbl_80575A08;
     void *p;
     f32 lo;
     f32 hi;
-    s32 count;
 
-    count = M2C_FIELD(arg1, s32 *, 4);
-    p = (void *) (M2C_FIELD(arg1, s32 *, 0xC) + fn_80396DC8((u16 *) M2C_FIELD(arg1, s32 *, 8), 0, count, (u16) arg2) * 16);
+    p = (void *) (M2C_FIELD(arg1, s32 *, 0xC) + fn_80396DC8((u16 *) M2C_FIELD(arg1, s32 *, 8), 0, M2C_FIELD(arg1, s32 *, 4), (u16) arg2) * 16);
     M2C_FIELD(arg0, u16 *, 0x1C) = M2C_FIELD(p, s32 *, 4);
     M2C_FIELD(arg0, u16 *, 0x1E) = M2C_FIELD(p, s32 *, 8);
     if (M2C_FIELD(p, u16 *, 0) != 1) {
@@ -9019,23 +9017,20 @@ void fn_803987C8(s32 arg0, u8 *arg1, s32 arg2, u32 arg3, void (*arg4)(s32, s32, 
 
 #pragma use_lmw_stmw on
 #pragma push
-#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
 void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, s32)) {
     u8 *p;
     u32 count;
     u32 i;
     s32 n;
 
-    count = (u32) (arg3 * arg2) >> 1;
-    p = arg1;
     i = 0;
     n = 0;
-    while (i < count) {
+    p = arg1;
+    count = (u32) (arg3 * arg2) >> 1;
+    for (; i < count; i++, p++, n += 2) {
         arg4(arg0, n, *p & 0xF);
         arg4(arg0, n + 1, (*p >> 4) & 0xF);
-        i++;
-        p++;
-        n += 2;
     }
 }
 #pragma pop
