@@ -31754,7 +31754,7 @@ return fn_80377728(arg4,arg5);
 
 #pragma push
 #pragma opt_common_subs on
-M2C_UNK fn_801C3E70(void *arg0) {
+Ret801C3E70 fn_801C3E70(void *arg0) {
     s32 fn_801C3EDC(void *, s32, void *);
     void *p;
 
