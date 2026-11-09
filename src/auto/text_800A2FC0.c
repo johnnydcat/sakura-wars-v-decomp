@@ -6164,7 +6164,7 @@ static inline f32 U32ToFloatAE144(u32 value) {
     return (f32)(bits.d - lbl_80571D88);
 }
 #pragma pop
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_800AE144(void *arg0) {
 M2C_UNK fn_8039E28C();
 void fn_800B3CA0(void*,s32,s32,void*,void*);
@@ -6545,7 +6545,7 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), u16 *, 0x42);
     mgr = lbl_805709A0;
     fn_80362BB0(mgr);
-    M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), s16 *, 0x42) = arg2 % 65536;
+    M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = arg2 % 65536;
     if (arg3) {
         M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
         fn_80362950(lbl_805709A0);
