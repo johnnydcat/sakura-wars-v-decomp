@@ -1672,12 +1672,7 @@ s32 fn_802DB3C8(u8 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s
 }
 
 #pragma cplusplus on
-extern "C" static inline u8 *BteEntry_802DB4AC(u8 i) {
-    extern u8 lbl_804D8AC8[];
-    return lbl_804D8AC8 + (i - 1) * 9;
-}
-
-void fn_802DB4AC(s32 op, u8 a, u8 b, void *arg3) {
+extern "C" void fn_802DB4AC(s32 op, u8 a, u8 b, void *arg3) {
 extern u8 *lbl_8056F6B4;
 extern u8 lbl_804D8C78[], lbl_804D8AC8[], lbl_8041AADC[], lbl_8041AB18[];
 extern s8 lbl_80570448;
@@ -9516,7 +9511,7 @@ if(*(u16*)(p+0x14)) fn_802F185C(*(u16*)(p+0x14));
 }
 }
 
-#pragma scheduling 7400
+#pragma scheduling on
 void fn_802EF3D0(void *arg0,u16 arg1,u16 arg2,s32 arg3) {
 extern u8 lbl_804DBB98[],lbl_8041D208[];
 void fn_802E7030(void *,s32,s32,s32,u32,void (*)(void *,void *,s8),void *);
