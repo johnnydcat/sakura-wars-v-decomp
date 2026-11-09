@@ -8984,15 +8984,15 @@ void *fn_800FD600(void *arg0) {
 }
 
 #pragma push
-#pragma inline all
+#pragma auto_inline off
 void fn_800FD644(void *arg0, s32 arg1) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     extern s32 lbl_8056FFBC;
     extern const Vec4 lbl_803BC830;
     Vec4 q;
     void *p;
-    s32 b;
     s32 a;
+    s32 b;
 
     if (arg1 == 0x2C) {
         q = lbl_803BC830;
