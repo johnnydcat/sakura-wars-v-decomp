@@ -18227,7 +18227,7 @@ extern "C" M2C_UNK fn_80373900();
 extern "C" s32 fn_800C6EC8(void *arg0);
 extern "C" s32 fn_800C6EC8(void *arg0) {
     extern s32 lbl_8056FE9C, lbl_8056FEA0;
-    extern f32 lbl_80571F78;
+    extern F32_71F78 lbl_80571F78;
     void *item, *group, *entry, *tmp, *g2, *data;
     f32 save;
     s32 flag, index, key, idx;
