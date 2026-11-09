@@ -14737,6 +14737,13 @@ fn_802FD638(arg0,(s32)buffer);
 
 #pragma push
 #pragma global_optimizer on
+static inline void BteFillCmd802FBA98(u8 *p, u8 hdr, u8 op) {
+    u8 fn_802FCEBC(u16,u8*,u8);
+    p[0]=hdr;
+    p[1]=op;
+    p[2]=1;
+    p[3]=fn_802FCEBC(3,p,op);
+}
 void fn_802FBA98(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
@@ -14886,12 +14893,11 @@ void fn_802FBB48(void*,s32,void*);
 BteCommandHeader *p=fn_802D5BC0(2);
 u8 *pp;
 if(p) {
-p->offset=12;
-pp=p->data+p->offset;
-*pp++=0x51|(arg2?2:0);
+pp=p->data+(p->offset=12);
+*pp++=(arg2?2:0)|0x51;
 *pp++=5;
-*pp++=3|((arg1&255)<<2);
-*pp++=1|arg3;
+*pp++=((arg1&255)<<2)|3;
+*pp++=arg3|1;
 p->len=4;
 fn_802FBB48((void*)arg0,0,p);
 }
