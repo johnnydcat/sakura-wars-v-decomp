@@ -497,7 +497,6 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma force_active on
 #pragma pool_data off
 u8 lbl_804AA480[1872]={0};
-#pragma pool_data on
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -8862,6 +8861,7 @@ void fn_802D0650(s32 arg0) {
  s32 n;
  u8 count;
  s32 bytes;
+ u8 *p;
  if((((u8)lbl_805703C6==(u8)lbl_805703C5)&&(arg0!=0))||(arg0==0)) {
   fn_802D33E0((s32)(base+0x8B0));
   fn_802E1240(fn_802D0620);
@@ -8872,7 +8872,8 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- memcpy(msg+1,base+0x1A4+(u8)lbl_805703C5*0xD+1,bytes);
+ p=base+0x1A4;
+ memcpy(msg+1,p+(u8)lbl_805703C5*0xD+1,bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
