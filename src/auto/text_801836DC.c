@@ -4,6 +4,7 @@
 typedef void VOID;
 typedef const void *Arg801A64EC;
 typedef void Ret801BC0DC;
+typedef M2C_UNK Ret801C8D28;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -36423,54 +36424,56 @@ void fn_801CFC7C(void *arg0)
   s32 val;
   u32 flags;
   flags = M2C_FIELD(arg0, u32 *, 4);
-  if (flags & 0x20000000)
+  if (!(flags & 0x20000000))
   {
-    if (flags & 0x8000)
-    {
-      fn_800AED0C(state, 3, 0, 1, 1);
-      ctx = lbl_805709A0;
-      fn_8039E28C(fn_80362980(ctx));
-      s1 = ((M2C_FIELD(arg0, f32 *, 0x58)) / lbl_80573988) * (*((f32 *) (new_var = ((s8 *) arg0) + 0x4C)));
-      s2 = ((M2C_FIELD(arg0, f32 *, 0x54)) / lbl_80573988) * (*((f32 *) (new_var = ((s8 *) arg0) + 0x4C)));
-      mat = (void *) fn_80362980(ctx);
-      Vec4Copy_Init(&vec, s2, s1, lbl_80573970);
-      fn_8039E338(mat, mat, &vec);
-      sub = M2C_FIELD(arg0, void **, 0x38);
-      val = ((M2C_FIELD(sub, u32 *, 4)) & 0x20000000) ? (M2C_FIELD(sub, s32 *, 0x3C)) : (0);
-      fn_803629A8((void *) ctx, val, 0);
-      k = lbl_8057398C * (M2C_FIELD(arg0, f32 *, 0x4C));
-      if (k < lbl_80573970)
-      {
-        k = lbl_80573970;
-      }
-      vtx[0].x = -k;
-      vtx[0].y = -k;
-      vtx[0].z = lbl_80573970;
-      vtx[0].u = lbl_80573970;
-      vtx[0].v = lbl_80573970;
-      vtx[0].color = 0xFFFFFFFF;
-      vtx[1].x = -k;
-      vtx[1].y = lbl_80573990 + k;
-      vtx[1].z = lbl_80573970;
-      vtx[1].u = lbl_80573970;
-      vtx[1].v = lbl_80573974;
-      vtx[1].color = 0xFFFFFFFF;
-      vtx[2].x = lbl_80573994 + k;
-      vtx[2].y = -k;
-      vtx[2].z = lbl_80573970;
-      vtx[2].u = lbl_80573974;
-      vtx[2].v = lbl_80573970;
-      vtx[2].color = 0xFFFFFFFF;
-      vtx[3].x = lbl_80573994 + k;
-      vtx[3].y = lbl_80573990 + k;
-      vtx[3].z = lbl_80573970;
-      vtx[3].u = lbl_80573974;
-      vtx[3].v = lbl_80573974;
-      vtx[3].color = 0xFFFFFFFF;
-      fn_80362428(vtx, 4, 1);
-      fn_800AEDE4(state, -1);
-    }
+    return;
   }
+  if (flags & 0x8000)
+  {
+    fn_800AED0C(state, 3, 0, 1, 1);
+    ctx = lbl_805709A0;
+    fn_8039E28C(fn_80362980(ctx));
+    s1 = ((M2C_FIELD(arg0, f32 *, 0x58)) / lbl_80573988) * (*((f32 *) (new_var = ((s8 *) arg0) + 0x4C)));
+    s2 = ((M2C_FIELD(arg0, f32 *, 0x54)) / lbl_80573988) * (*((f32 *) (new_var = ((s8 *) arg0) + 0x4C)));
+    mat = (void *) fn_80362980(ctx);
+    Vec4Copy_Init(&vec, s2, s1, lbl_80573970);
+    fn_8039E338(mat, mat, &vec);
+    sub = M2C_FIELD(arg0, void **, 0x38);
+    val = ((M2C_FIELD(sub, u32 *, 4)) & 0x20000000) ? (M2C_FIELD(sub, s32 *, 0x3C)) : (0);
+    fn_803629A8((void *) ctx, val, 0);
+    k = lbl_8057398C * (M2C_FIELD(arg0, f32 *, 0x4C));
+    if (k < lbl_80573970)
+    {
+      k = lbl_80573970;
+    }
+    vtx[0].x = -k;
+    vtx[0].y = -k;
+    vtx[0].z = lbl_80573970;
+    vtx[0].u = lbl_80573970;
+    vtx[0].v = lbl_80573970;
+    vtx[0].color = 0xFFFFFFFF;
+    vtx[1].x = -k;
+    vtx[1].y = lbl_80573990 + k;
+    vtx[1].z = lbl_80573970;
+    vtx[1].u = lbl_80573970;
+    vtx[1].v = lbl_80573974;
+    vtx[1].color = 0xFFFFFFFF;
+    vtx[2].x = lbl_80573994 + k;
+    vtx[2].y = -k;
+    vtx[2].z = lbl_80573970;
+    vtx[2].u = lbl_80573974;
+    vtx[2].v = lbl_80573970;
+    vtx[2].color = 0xFFFFFFFF;
+    vtx[3].x = lbl_80573994 + k;
+    vtx[3].y = lbl_80573990 + k;
+    vtx[3].z = lbl_80573970;
+    vtx[3].u = lbl_80573974;
+    vtx[3].v = lbl_80573974;
+    vtx[3].color = 0xFFFFFFFF;
+    fn_80362428(vtx, 4, 1);
+    fn_800AEDE4(state, -1);
+  }
+  return;
 }
 
 #pragma optimization_level 2
