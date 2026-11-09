@@ -34308,7 +34308,7 @@ s32 fn_80275DD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
   s32 chunk2[2];
   s32 stream;
   s32 status;
-  void *sub;
+  CriInfo44 *sub;
   s32 limit;
   s32 result;
   s32 limit2;
@@ -34336,15 +34336,16 @@ s32 fn_80275DD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
   }
   if (arg2 == 0x80)
   {
-    sub = ((u8 *) arg0) + 0xe2c;
+    sub = (CriInfo44 *) (((u8 *) arg0) + 0xe00);
+    sub++;
     channel = M2C_FIELD(arg0, s32 *, 0x2070);
     if ((M2C_FIELD(arg0, s32 *, 0x2080)) < 0)
     {
       M2C_FIELD(arg0, s32 *, 0x2080) = fn_802707F8((s32) arg0, channel) + 4;
     }
-    if ((M2C_FIELD(sub, s32 *, 0x24)) < 0)
+    if (sub->words[9] < 0)
     {
-      *((CriInfo44 *) sub) = M2C_FIELD(arg0, CriInfo44 *, 0xe00);
+      *sub = M2C_FIELD(arg0, CriInfo44 *, 0xe00);
     }
   }
   if ((arg2 == 0x80) && fn_80270BDC((s32) arg0))
