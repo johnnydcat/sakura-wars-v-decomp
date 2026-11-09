@@ -33828,7 +33828,6 @@ Ret801C8D28 fn_801C8D28(void *arg0) {
 }
 
 #pragma dont_inline off
-#pragma opt_common_subs off
 M2C_UNK fn_801C8F18(void *arg0) {
 extern const f32 lbl_805738B8;
 M2C_UNK fn_800AA6C8(void*,void*);
