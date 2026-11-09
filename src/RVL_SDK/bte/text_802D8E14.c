@@ -2322,7 +2322,7 @@ fn_802DE3E0(p,0x1707,&sp8);
 
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling off
+#pragma peephole off
 void fn_802DCD18(u8 *p, const u8 *q) {
     extern u8 lbl_804D8CA8[], lbl_8041AC00[], lbl_8041AC30[];
     extern u8 *lbl_8056F6D0;
@@ -5944,7 +5944,7 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
     const u8 *info = arg3;
     u16 buf[3];
     u16 state;
-    u16 a,b;
+    u16 b, a;
     s32 flag = 0;
     u32 i;
 
@@ -10070,10 +10070,9 @@ void fn_802F10B8(void) {
 u8 fn_802F10E4(s32 arg0, void *arg1) {
 void *fn_802F6AB0(u32);
 void *fn_802F6A54(s32);
-u8 *p;
-u32 *src = arg1;
+void *p;
 if(lbl_804DBFA0[0]>=3U) fn_802D87A0((void*)0x80002,"L2CAP - L2CA_Register() called for PSM: 0x%04x",arg0);
-if(!src[4] || !src[3] || !src[8] || !src[5]) {
+if(!((BteCallbacks10 *)arg1)->word[4] || !((BteCallbacks10 *)arg1)->word[3] || !((BteCallbacks10 *)arg1)->word[8] || !((BteCallbacks10 *)arg1)->word[5]) {
 if(lbl_804DBFA0[0]>=1U) fn_802D87A0((void*)0x80000,"L2CAP - no cb registering PSM: 0x%04x",arg0);
 return 0;
 }
@@ -10081,14 +10080,14 @@ if((arg0&0x101)!=1) {
 if(lbl_804DBFA0[0]>=1U) fn_802D87A0((void*)0x80000,"L2CAP - invalid PSM value, PSM: 0x%04x",arg0);
 return 0;
 }
-if((p=fn_802F6AB0(arg0))==NULL && (p=fn_802F6A54(arg0))==NULL) {
+p=fn_802F6AB0(arg0);
+if(!p) { p=fn_802F6A54(arg0); if(!p) {
 if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,"L2CAP - no RCB available, PSM: 0x%04x",arg0);
 return 0;
-}
+}}
 {
-u64 *d = (u64 *)(p + 4);
-u64 *s = (u64 *)src;
-d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3]; d[4] = s[4];
+struct Rcb { u32 psm; BteCallbacks10 api; } *rcb = p;
+rcb->api = *(BteCallbacks10 *)arg1;
 }
 return 1;
 }
