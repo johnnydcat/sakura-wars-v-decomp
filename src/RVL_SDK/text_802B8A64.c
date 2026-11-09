@@ -1522,8 +1522,8 @@ static inline s32 VISetRegsBA380(u8 *base) {
             *(volatile u64 *)&lbl_80570288 &= ~fn_80215E54(1, 63 - regIndex);
         }
         lbl_80570280 = 0;
-        lbl_805702B4 = M2C_FIELD(base + 0xf0, void **, 0x54);
-        CurrTvMode_805702B0 = M2C_FIELD(base + 0xf0, u32 *, 0x28);
+        lbl_805702B4 = M2C_FIELD((u8 *)lbl_804A65E8 + 0xf0, void **, 0x54);
+        CurrTvMode_805702B0 = M2C_FIELD((u8 *)lbl_804A65E8 + 0xf0, u32 *, 0x28);
         lbl_805702A8 = lbl_805702AC;
         return 1;
     }
@@ -1538,15 +1538,11 @@ void fn_802BA380(s16 intr, void *context) {
     extern void *lbl_805702B4;
     extern s32 lbl_80570244;
     extern volatile u32 lbl_805702E8;
-    extern volatile u32 lbl_80570280;
-    extern volatile u32 lbl_80570288;
     extern s32 lbl_805702D4, lbl_805702D0;
     extern s32 lbl_805702E0, lbl_805702DC;
     extern u32 lbl_80570254;
     extern s32 lbl_80570258, lbl_8057025C, lbl_80570260, lbl_80570250;
     extern s32 lbl_805702A0, lbl_8057029C, lbl_80570264, lbl_8057024C, lbl_805702D8;
-    extern volatile u32 lbl_805702AC;
-    extern u32 lbl_805702A8;
     extern s32 lbl_805702F8;
     extern volatile u32 lbl_805702E4;
     extern u32 CurrTvMode_805702B0;
@@ -1574,24 +1570,17 @@ void fn_802BA380(s16 intr, void *context) {
     void fn_803545C0(void *);
     void fn_803091B0(void);
     void fn_803091A0(void *, s32);
-    u64 fn_80215E54(u64, int);
 
     u8 exceptionContext[0x2C8];
     s16 a, b;
-    u16 v, v18, v1a;
-    u32 reg, mode, level, x, y, x2, xor;
+    u16 v;
+    u32 reg, mode, level, hct, vct;
     s32 tv;
     u32 cur;
     u8 *base = (u8 *)lbl_804A65E8;
-    s32 mask;
-    s32 i, n;
+    s32 i;
     u32 bit;
     s32 *p;
-    u64 val;
-    u32 hi, lo;
-    s32 done;
-    u16 *src;
-    volatile u16 *regs;
 
     reg = 0;
     v = *(volatile u16 *)0xCC002030;
@@ -1619,13 +1608,8 @@ void fn_802BA380(s16 intr, void *context) {
         OSClearContext(exceptionContext);
         OSSetCurrentContext(exceptionContext);
         if (lbl_80570268 != 0) {
-            x = *(volatile u16 *)0xCC00202C & 0x7FF;
-            do {
-                y = *(volatile u16 *)0xCC00202E & 0x7FF;
-                x2 = x;
-                x = *(volatile u16 *)0xCC00202C & 0x7FF;
-            } while (x2 != x);
-            fn_802BC810(y, x, &a, &b);
+            VIGetCurrentDisplayPos(&hct, &vct);
+            fn_802BC810(hct, vct, &a, &b);
             lbl_80570268(a, b);
         }
         OSClearContext(exceptionContext);
@@ -1640,54 +1624,14 @@ void fn_802BA380(s16 intr, void *context) {
         ((void (*)(u32))lbl_805702C0)(lbl_805702EC);
     }
     if (lbl_80570248 != 0) {
-        x = *(volatile u16 *)0xCC00202C & 0x7FF;
-        do {
-            y = *(volatile u16 *)0xCC00202E & 0x7FF;
-            x2 = x;
-            x = *(volatile u16 *)0xCC00202C & 0x7FF;
-        } while (x2 != x);
-        if (x != 1 && x != (((u32)(*(u16 *)((u8 *)lbl_805702B4 + 0x18)) >> 1) + 1)) {
+        VIGetCurrentDisplayPos(&hct, &vct);
+        if (vct != 1 && vct != (((u32)(*(u16 *)((u8 *)lbl_805702B4 + 0x18)) >> 1) + 1)) {
             lbl_80570244++;
         }
     }
 
     if (lbl_805702E8 != 0) {
-        if (lbl_80570280 == 1) {
-            x = *(volatile u16 *)0xCC00202C & 0x7FF;
-            do {
-                y = *(volatile u16 *)0xCC00202E & 0x7FF;
-                x2 = x;
-                x = *(volatile u16 *)0xCC00202C & 0x7FF;
-            } while (x2 != x);
-            v18 = *(u16 *)((u8 *)lbl_805702B4 + 0x18);
-            v1a = *(u16 *)((u8 *)lbl_805702B4 + 0x1a);
-            xor = v18 ^ (((x - 1) << 1) + (y - 1) / v1a);
-            if ((((u32)v18 << __cntlzw(xor)) >> 31) == 0) {
-                goto fail;
-            }
-        }
-        mask = -1;
-        src = (u16 *)lbl_804A65E8;
-        regs = (volatile u16 *)0xCC000000;
-        while (*(volatile u64 *)&lbl_80570288 != 0) {
-            val = *(volatile u64 *)&lbl_80570288;
-            hi = (u32)(val >> 32);
-            lo = (u32)val & (u32)mask;
-            n = __cntlzw(hi);
-            n = (n < 32) ? n : (s32)__cntlzw(lo) + 32;
-            *(regs + n + 0x1000) = src[n];
-            *(volatile u64 *)&lbl_80570288 &= ~fn_80215E54(1, 63 - n);
-        }
-        lbl_80570280 = 0;
-        lbl_805702B4 = M2C_FIELD(base + 0xf0, void **, 0x54);
-        CurrTvMode_805702B0 = M2C_FIELD(base + 0xf0, u32 *, 0x28);
-        lbl_805702A8 = lbl_805702AC;
-        done = 1;
-        goto check;
-    fail:
-        done = 0;
-    check:
-        if (done) {
+        if (VISetRegsBA380(base)) {
             lbl_805702E8 = 0;
             fn_8035A4B0();
         }
@@ -1778,25 +1722,25 @@ void fn_802BA380(s16 intr, void *context) {
 
     if (lbl_805702D4 != 0 && lbl_805702D0 != 0 && M2C_FIELD(base, s32 *, 0x148) != 0) {
         if (lbl_805702E0 == 1) {
-            if ((u32)lbl_8057025C < 0xFFFFFFFFU) lbl_8057025C++;
+            if (*(volatile u32 *)&lbl_8057025C < 0xFFFFFFFFU) (*(volatile u32 *)&lbl_8057025C)++;
         }
         if (lbl_805702DC == 1) {
-            if ((u32)lbl_80570260 < 0xFFFFFFFFU) lbl_80570260++;
+            if (*(volatile u32 *)&lbl_80570260 < 0xFFFFFFFFU) (*(volatile u32 *)&lbl_80570260)++;
         }
     } else {
         if ((u32)lbl_8057025C >= (u32)lbl_80570250) lbl_805702A0 = 1;
         if ((u32)lbl_80570260 >= (u32)lbl_80570258) fn_803091B0();
         lbl_8057025C = 0;
         lbl_80570260 = 0;
-        lbl_80570250 = lbl_80570254;
+        lbl_80570250 = *(volatile u32 *)&lbl_80570254;
     }
 
-    if (lbl_8056F608 != lbl_805702E0) {
-        if (lbl_805702E0 == 0) {
+    if (lbl_8056F608 != *(volatile s32 *)&lbl_805702E0) {
+        if (*(volatile s32 *)&lbl_805702E0 == 0) {
             if ((u32)lbl_8057025C >= (u32)lbl_80570250) lbl_805702A0 = 1;
         }
         lbl_8057025C = 0;
-        lbl_80570250 = lbl_80570254;
+        lbl_80570250 = *(volatile u32 *)&lbl_80570254;
     }
     if ((u32)lbl_8057025C == (u32)lbl_80570250) lbl_8057029C = 1;
 
@@ -1813,8 +1757,8 @@ void fn_802BA380(s16 intr, void *context) {
         }
     }
 
-    if (lbl_8056F60C != lbl_805702DC) {
-        if (lbl_805702DC == 0) {
+    if (lbl_8056F60C != *(volatile s32 *)&lbl_805702DC) {
+        if (*(volatile s32 *)&lbl_805702DC == 0) {
             if ((u32)lbl_80570260 >= (u32)lbl_80570258) fn_803091B0();
         }
         lbl_80570260 = 0;
@@ -1838,7 +1782,7 @@ void fn_802BA380(s16 intr, void *context) {
     lbl_8056F608 = lbl_805702E0;
     lbl_8056F60C = lbl_805702DC;
     if ((u32)lbl_80570254 > (u32)lbl_8057025C && lbl_80570264 == 0) {
-        lbl_80570250 = lbl_80570254;
+        lbl_80570250 = *(volatile u32 *)&lbl_80570254;
     }
 }
 
