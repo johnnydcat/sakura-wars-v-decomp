@@ -150,7 +150,7 @@ static inline void InitExpUsedBlock(ExpBlock *block, u32 size, u32 direction, u3
  block->flags=flags.value;
 }
 extern void *BootInfo_805706F0;
-M2C_UNK Control_804EF140[100];
+static M2C_UNK Control_804EF140[100];
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 extern PlayRecordWork lbl_804EEE20;
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
@@ -13856,10 +13856,10 @@ void __OSStopPlayRecord(void) {
     u64 OSGetTime(void);
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
-    u8 *base=(u8 *)&lbl_804EEE20;
+    PlayRecordWork *work = &lbl_804EEE20;
     s32 enabled;
     s64 start;
-    u32 sum, *p, *rec;
+    u32 sum, *rec, *cursor;
     s32 i;
     enabled=OSDisableInterrupts();
     PlayRecordTerminate_805707C0=1;
@@ -13872,20 +13872,20 @@ void __OSStopPlayRecord(void) {
         goto done;
     }
     if(PlayRecordState_8056F960==4) {
-        fn_8034B0C0(base+0x80);
+        fn_8034B0C0(work->alarm);
         OSRestoreInterrupts(enabled);
-        M2C_FIELD(base,s64*,0x60)=OSGetTime();
-        rec=(u32*)base;
-        p=rec+1;
+        rec=&work->record[0];
+        M2C_FIELD(rec,s64*,0x60)=OSGetTime();
+        cursor=rec+1;
         sum=0;
-        for(i=31;i;i--) sum+=*p++;
-        *rec=sum;
-        fn_803472B0((s32*)(base+0xB0),(s32)rec,0x80);
-        fn_80347F90(base+0xB0);
+        for(i=31;i;i--) sum+=*cursor++;
+        work->record[0]=sum;
+        fn_803472B0((s32*)work->file,(s32)&work->record[0],0x80);
+        fn_80347F90(work->file);
         goto done;
     }
     if(PlayRecordRetry_805707C8) {
-        fn_8034B0C0(base+0x80);
+        fn_8034B0C0(work->alarm);
         OSRestoreInterrupts(enabled);
     } else {
         OSRestoreInterrupts(enabled);
@@ -13900,9 +13900,9 @@ void __OSStopPlayRecord(void) {
     }
     switch(PlayRecordState_8056F960) {
     case 4: break;
-    case 2: case 3: case 5: fn_80347F90(base+0xB0); break;
-    case 1: if(!PlayRecordLastError_805707CC && !PlayRecordRetry_805707C8) fn_80347F90(base+0xB0); break;
-    case 6: if(PlayRecordRetry_805707C8) fn_80347F90(base+0xB0); break;
+    case 2: case 3: case 5: fn_80347F90(work->file); break;
+    case 1: if(!PlayRecordLastError_805707CC && !PlayRecordRetry_805707C8) fn_80347F90(work->file); break;
+    case 6: if(PlayRecordRetry_805707C8) fn_80347F90(work->file); break;
     }
 done:
     PlayRecordState_8056F960=9;
