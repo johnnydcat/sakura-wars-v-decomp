@@ -7895,9 +7895,9 @@ void fn_802364F4(void *arg0) {
  left=base+offset;
  if(M2C_FIELD(arg0,s8 *,0xE)==2){
  right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset);
- for(i=0;i<n;i++){left[i]=((src[i*2]>>8)&0xFF)|((src[i*2]&0xFF)<<8);right[i]=((src[i*2+1]>>8)&0xFF)|((src[i*2+1]&0xFF)<<8);}
+ for(i=0;i<n;i++){left[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
  }else{
- for(i=0;i<n;i++) left[i]=((src[i]>>8)&0xFF)|((src[i]&0xFF)<<8);
+ for(i=0;i<n;i++) left[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
  }
  { s32 bytes=n*2; s32 channels=M2C_FIELD(arg0,s8 *,0xE); M2C_FIELD(arg0,s32 *,0x90)=n; bytes = (u32)channels * (u32)bytes; M2C_FIELD(arg0,s32 *,4)=2; M2C_FIELD(arg0,s32 *,0x94)=bytes; }
  }
@@ -34045,14 +34045,14 @@ if(last) { *arg2=fn_802573D0(last); return last; }
 
 static inline void fn_80275DD0_sync(void *arg0)
 {
-  CriInfo44 *sub = (CriInfo44 *) ((u8 *) arg0 + 0xe2c);
+  CriInfo44 *info = (CriInfo44 *) ((u8 *) arg0 + 0xe00);
   if (M2C_FIELD(arg0, s32 *, 0x2080) < 0)
   {
     M2C_FIELD(arg0, s32 *, 0x2080) = fn_802707F8((s32) arg0, M2C_FIELD(arg0, s32 *, 0x2070)) + 4;
   }
-  if (sub->words[9] < 0)
+  if (info[1].words[9] < 0)
   {
-    *sub = M2C_FIELD(arg0, CriInfo44 *, 0xe00);
+    info[1] = info[0];
   }
 }
 
@@ -47437,8 +47437,9 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma opt_lifetimes off
-s32 fn_80292680(s32 arg0,s32 arg1,s32 arg2,s32 arg3,const u8 *arg4,s32 arg5) {
+s32 fn_80292680(s32 arg0,s32 arg1,s32 arg2,s32 arg3,u8 *arg4,s32 arg5) {
 s32 fn_80291C34(u8*,s32,u16*,u16*,u16*);
+u8 *key;
 u8 output[8],params[4],input[4];
 u16 c,b,a;
 u8 *dst;
@@ -47446,15 +47447,16 @@ u32 selector;
 s32 j,i;
 s32 k,offset,blocks,base,empty;
 u32 state;
+key=arg4;
 if(arg2%arg5!=0 || arg1%arg2!=0)return -100;
-if(arg4==NULL || arg5==0)return -100;
-for(k=0;k<arg5;k++){if(arg4[k]!=0){empty=0;goto key_checked;}}
+if(key==NULL || arg5==0)return -100;
+for(k=0;k<arg5;k++){if(key[k]!=0){empty=0;goto key_checked;}}
 empty=1;
 key_checked: if(empty)return 0;
 offset=0;
 for(i=0;i<arg1/arg2;i++){
 offset=i*arg2;
-state=arg4[5];
+state=key[5];
 for(j=0;j<arg2;j+=arg5){
 u32 seed=state*(arg3+i);
 dst=(u8*)arg0+(j+offset);
@@ -47465,7 +47467,7 @@ fn_80291C34(input,4,&a,&b,&c);
 selector=(s16)a%9;
 params[1]=b;params[3]=c;params[0]=(s32)b>>8;params[2]=(s32)c>>8;
 }
-if(arg4!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector]((u8*)arg4,params,output);
+if(arg4!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector](key,params,output);
 state=selector+j;
 for(k=0;k<arg5;k++){
 dst[k]=output[k]^dst[k];
