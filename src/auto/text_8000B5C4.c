@@ -20580,7 +20580,7 @@ void fn_8003417C(void *arg0) {
 #pragma dont_inline off
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma cplusplus reset
+#pragma cplusplus on
 void fn_800341BC(void *arg0, f32 dt) {
 void *fn_8001FE80(void *,s32);
 void fn_8036AFA8(void *,u32,void *,u32);
@@ -27969,7 +27969,7 @@ M2C_UNK fn_8004822C();
 extern const f32 lbl_805713E0, lbl_805713E4;
 Vec4_80048EF0 sp38, sp28;
 u32 initial, mode;
-f32 rawf, start, end, remain;
+f32 remain, rawf, start, end;
 void *p;
 if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
 initial = M2C_FIELD(arg0, u32 *, 0x70);
