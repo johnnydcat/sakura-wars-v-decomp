@@ -1,48 +1,42 @@
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+typedef struct { u32 w[3]; } BteSrc3_98794;
+typedef struct { u32 w[3]; u32 pad[2]; } BteDst5_98794;
 
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 void fn_80098794(void) {
- extern u8 lbl_803EAFC0[],lbl_803C9750[];
- u8 *base=lbl_803EAFC0;
-s32 *p0=(s32*)(base+256);
-s32 *p1=(s32*)(base+268);
-s32 *p2=(s32*)(base+280);
-s32 *p3=(s32*)(base+292);
-s32 *p4=(s32*)(base+304);
-s32 *p5=(s32*)(base+316);
-s32 *p6=(s32*)(base+328);
-s32 *p7=(s32*)(base+340);
-M2C_FIELD(base,s32*,8)=p0[0];
-M2C_FIELD(base,s32*,12)=p0[1];
-M2C_FIELD(base,s32*,16)=p0[2];
-M2C_FIELD(base,s32*,28)=p1[0];
-M2C_FIELD(base,s32*,32)=p1[1];
-M2C_FIELD(base,s32*,36)=p1[2];
-M2C_FIELD(base,s32*,48)=p2[0];
-M2C_FIELD(base,s32*,52)=p2[1];
-M2C_FIELD(base,s32*,56)=p2[2];
-M2C_FIELD(base,s32*,68)=p3[0];
-M2C_FIELD(base,s32*,72)=p3[1];
-M2C_FIELD(base,s32*,76)=p3[2];
-M2C_FIELD(base,s32*,88)=p4[0];
-M2C_FIELD(base,s32*,92)=p4[1];
-M2C_FIELD(base,s32*,96)=p4[2];
-M2C_FIELD(base,s32*,108)=p5[0];
-M2C_FIELD(base,s32*,112)=p5[1];
-M2C_FIELD(base,s32*,116)=p5[2];
-M2C_FIELD(base,s32*,128)=p6[0];
-M2C_FIELD(base,s32*,132)=p6[1];
-M2C_FIELD(base,s32*,136)=p6[2];
-M2C_FIELD(base,s32*,148)=p7[0];
-M2C_FIELD(base,s32*,152)=p7[1];
-M2C_FIELD(base,s32*,156)=p7[2];
-M2C_FIELD(base,s32*,168)=M2C_FIELD(lbl_803C9750,s32*,0);
-M2C_FIELD(base,s32*,172)=M2C_FIELD(lbl_803C9750,s32*,4);
-M2C_FIELD(base,s32*,176)=M2C_FIELD(lbl_803C9750,s32*,8);
+    extern u8 lbl_803EAFC0[];
+    extern u8 lbl_803C9750[];
+    M2C_FIELD(lbl_803EAFC0, s32 *, 8) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x100);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0xC) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x104);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x10) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x108);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x1C) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x10C);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x20) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x110);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x24) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x114);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x30) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x118);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x34) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x11C);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x38) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x120);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x44) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x124);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x48) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x128);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x4C) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x12C);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x58) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x130);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x5C) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x134);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x60) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x138);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x6C) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x13C);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x70) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x140);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x74) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x144);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x80) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x148);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x84) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x14C);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x88) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x150);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x94) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x154);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x98) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x158);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0x9C) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x15C);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0xA8) = M2C_FIELD(lbl_803C9750, s32 *, 0);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0xAC) = M2C_FIELD(lbl_803C9750, s32 *, 4);
+    M2C_FIELD(lbl_803EAFC0, s32 *, 0xB0) = M2C_FIELD(lbl_803C9750, s32 *, 8);
 }
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
