@@ -4001,14 +4001,14 @@ if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
 
 #pragma push
 #pragma dont_inline off
-#pragma global_optimizer off
+#pragma global_optimizer on
 s32 fn_802BFF50(void *state,void *current,void *previous){
-s32 x,y,z,ax;
 u32 changed=0;
 s32 leftScale,rightScale,triggerScale,i;
 if(M2C_FIELD(state,u32*,0x8b8)!=14 &&
 (M2C_FIELD(current,s8*,0x29)==0||M2C_FIELD(current,s8*,0x29)==-7) &&
 (M2C_FIELD(previous,s8*,0x29)==0||M2C_FIELD(previous,s8*,0x29)==-7)){
+s32 x,y;
 x=M2C_FIELD(current,u16*,0)!=M2C_FIELD(previous,u16*,0);
 y=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,4),M2C_FIELD(previous,s16*,4))>12;
 y|=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,2),M2C_FIELD(previous,s16*,2))>12;
@@ -4038,13 +4038,15 @@ changed|=M2C_FIELD(current,u16*,0x2a)!=M2C_FIELD(previous,u16*,0x2a);
 changed|=WpadAbsDeltaFF50(M2C_FIELD(current,u8*,0x2c),M2C_FIELD(previous,u8*,0x2c))>1;
 changed|=WpadAbsDeltaFF50(M2C_FIELD(current,u8*,0x2d),M2C_FIELD(previous,u8*,0x2d))>1;
 break;
-case 12:
+case 12:{
+s32 x,y,z,ax;
 y=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x2c),M2C_FIELD(previous,u16*,0x2c))>50;
 x=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x2a),M2C_FIELD(previous,u16*,0x2a))>50;
 z=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x2e),M2C_FIELD(previous,u16*,0x2e))>50;
 ax=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x30),M2C_FIELD(previous,u16*,0x30))>50;
 changed=(u8)(changed|WpadFilterFF50(state,2,ax|((z|x)|y)));
 break;
+}
 case 13:case 14:
 changed|=M2C_FIELD(current,u8*,0x46)!=M2C_FIELD(previous,u8*,0x46);
 changed|=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x44),M2C_FIELD(previous,u16*,0x44))>32;
@@ -4054,8 +4056,6 @@ break;
 }
 return (u8)changed;
 }
-#pragma global_optimizer reset
-#pragma pop
 
 #pragma opt_propagation off
 void fn_802C0850(u32 arg0, void *arg1) {
