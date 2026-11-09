@@ -5515,7 +5515,7 @@ s32 fn_802E46A0(u8 flags, u8 *idx, void *cb) {
 s32 fn_802E475C(u32 arg0,void *arg1,BteLinkOptions *arg2) {
  extern const u8 lbl_805753C0[4],lbl_805753C4[4];
  s32 fn_8021864C(void*,void*,s32);s32 fn_802E4E28(u32,u8,void*);
- u32 i;u32 mode;u8 *p;u8 *state;s32 index;
+ u32 i;u8 *p;u32 mode;u8 *state;s32 index;
  if(arg0>=2U)arg0=0x80;
  if(!arg2)return 5;
  mode=arg2->flags&~0x10;
@@ -5529,12 +5529,12 @@ s32 fn_802E475C(u32 arg0,void *arg1,BteLinkOptions *arg2) {
  }
  if((u8)mode==state[0x20] && (!(u8)mode || (arg2->value0>=M2C_FIELD(state,u16*,0x1e) && arg2->value2<=M2C_FIELD(state,u16*,0x1e))))return 0;
  if(arg0!=0x80 && ((lbl_804D8ED8+(u8)arg0*8)[0x558]&1)){
- const BteLinkOptions *src=arg2;
+ const u16 *src=(const u16 *)arg2;
  u16 *dst=(u16*)(state+arg0*10);
- u16 a,b;
- a=src->value0;b=src->value2;dst[0]=a;dst[1]=b;
- a=src->value4;b=src->value6;dst[2]=a;dst[3]=b;
- dst[4]=M2C_FIELD(src,u16*,8);
+ u16 b,a;
+ a=src[0];b=src[1];dst[0]=a;dst[1]=b;
+ a=src[2];b=src[3];dst[2]=a;dst[3]=b;
+ dst[4]=src[4];
  state[0x21]=1;
  }
  if(state[0x20]==1 || state[0x20]==4 || lbl_804D8ED8[0x564]!=4)return 13;
@@ -12690,8 +12690,8 @@ void fn_802F73BC(u32 arg0) {
 }
 
 #pragma scheduling 750
+#pragma scheduling 7400
 void fn_802F7458(void *arg0,u8 arg1,u16 arg2,u8 arg3,u8 arg4) {
- struct BteConnView { u8 pad[0x24]; u8 dlci[1]; };
  void *fn_802F88B0(s32,u32);
  void *fn_802F8904(u32);
  void fn_802F8658(void*);
@@ -12714,7 +12714,7 @@ void fn_802F7458(void *arg0,u8 arg1,u16 arg2,u8 arg3,u8 arg4) {
    if(lbl_804DC788[0x414]>=4U) fn_802D8780((void*)0x90003,lbl_8041ECB0);
    return;
   }
-  ((struct BteConnView*)arg0)->dlci[arg1]=p[0];
+  ((u8*)arg0+0x24)[arg1]=p[0];
  }
  memcpy(p+6,(u8*)arg0+0x62,6);
  fn_802F8658(p);
