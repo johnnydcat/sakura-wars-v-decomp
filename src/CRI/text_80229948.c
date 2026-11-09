@@ -10122,6 +10122,8 @@ void fn_8023C20C(s32 arg0) {
         memset((u8 *) arg0 + 0x3BC, 0, 8);
     }
 }
+#pragma push
+#pragma scheduling 604
 s32 fn_8023C3CC(s32 arg0) {
  s32 fn_8023B5D8(void *);
  s32 fn_8023C5BC(void *,void *);
@@ -10139,12 +10141,11 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- status=1;
- self[0x349]=status;
+ self[0x349]=1;
  M2C_FIELD(self,s32 *,0x34C)=0;
- status=0;
- return status;
+ return 0;
 }
+#pragma pop
 
 #pragma dont_inline off
 
@@ -14603,8 +14604,10 @@ s32 fn_80245F84(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, voi
 s32 fn_802460A4(Unk80236408 *arg0,s32 arg1,s32 arg2) {
 s16 value;
 s16 extra;
+s32 ret;
 arg0->unk2=1;
-if(fn_80245F84(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&extra)<0) return 0;
+ret=fn_80245F84(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&extra);
+if(ret<0) return 0;
 arg0->unk1C=0;
 arg0->unk26=0;
 arg0->unk24=0;
@@ -26430,7 +26433,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
 
 #pragma global_optimizer reset
 #pragma push
-#pragma scheduling 750
+#pragma global_optimizer off
 void fn_8025F704(void *arg0, s32 arg1)
 {
   s32 limit;
@@ -42686,12 +42689,11 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
  return result;
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction reset
 void fn_8028678C(s32 arg0) {
     extern volatile s32 lbl_8048A028[];
     extern const s8 lbl_803D2208[];
     volatile s32 *s = lbl_8048A028;
-    volatile u64 *timer;
     s32 sp8;
 
     if (fn_8023D288((s8 *) lbl_803D2208, &sp8) == 0) {
@@ -42700,15 +42702,13 @@ void fn_8028678C(s32 arg0) {
     s[0]++;
     if (s[0] <= 1 || s[1] != arg0) {
         s[1] = arg0;
-        timer = (volatile u64 *) ((u8 *) s + 8);
         if (arg0 == -1) {
-            *timer = 1;
+            *(volatile u64 *) &s[2] = 1;
         } else {
-            *timer = (u64) (*(u32 *) 0x800000F8 >> 2);
+            *(volatile u64 *) &s[2] = (u64) (*(u32 *) 0x800000F8 >> 2);
         }
     }
 }
-#pragma opt_strength_reduction reset
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
 
