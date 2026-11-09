@@ -6,16 +6,12 @@ extern const f64 lbl_803D8510;
 void fn_80336F20(void*,f32*,s32,s32);
 M2C_UNK fn_80220720();
 M2C_UNK fn_8032F9B0();
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline f32 UnsignedFloat8032F1C4(u32 value) {
     union { f64 d; u32 words[2]; } bits;
     bits.words[0] = 0x43300000;
     bits.words[1] = value;
     return (f32)(bits.d - lbl_803D8510);
 }
-#pragma pop
 typedef struct TextRec333 { s32 w[16]; u16 h40; u8 b42,b43; f32 f44; s32 i48; f32 f4C,f50; u32 i54; s32 i58,i5C; } TextRec333;
 typedef struct TextColorBytes32F { u8 r,g,b,a; } TextColorBytes32F;
 typedef union TextColor32F { u32 value; TextColorBytes32F c; } TextColor32F;
