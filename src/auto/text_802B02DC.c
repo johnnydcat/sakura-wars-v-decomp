@@ -245,7 +245,7 @@ s32 fn_802B0810(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     s32 fn_8029B430(void);
     M2C_UNK fn_8029B550(s32, void *);
     M2C_UNK fn_8029B520(s32, void *);
-    M2C_UNK fn_802B1200(void *);
+    Ret802B1200 fn_802B1200(void *);
     M2C_UNK fn_8029AE70(void *);
     M2C_UNK fn_8029B410(s32);
     void *node;
