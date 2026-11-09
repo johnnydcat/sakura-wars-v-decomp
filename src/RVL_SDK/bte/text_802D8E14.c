@@ -14435,31 +14435,31 @@ void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
     M2C_UNK fn_802FD26C(void *);
     u8 flags=arg2[9];
     u8 *p=fn_802F88B0((s32)arg0,arg2[0]);
-    u8 data[5];
+    struct { u8 a, b, c, d, e; } data;
     if(p) {
-        data[0]=0;
-        if(flags&4) data[0]|=1;
-        if(flags&8) data[0]|=2;
-        if(flags&0x40) data[0]|=4;
-        if(flags&0x80) data[0]|=8;
-        data[4]=(flags>>1)&1;
-        data[1]=arg2[10]?arg2[11]:0;
-        data[2]=0;
-        data[3]=1;
+        data.a=0;
+        if(flags&4) data.a|=1;
+        if(flags&8) data.a|=2;
+        if(flags&0x40) data.a|=4;
+        if(flags&0x80) data.a|=8;
+        data.e=(flags>>1)&1;
+        data.b=arg2[10]?arg2[11]:0;
+        data.c=0;
+        data.d=1;
         if(arg1) {
-            fn_802FBED0((s32)arg0,arg2[0],0,(s32)data);
+            fn_802FBED0((s32)arg0,arg2[0],0,(s32)&data);
             if((*(u8 **)(p+0x6C))[0x72]!=2) {
-                u8 value=data[4];
+                u8 value=data.e;
                 p[0x63]=value;
                 if(value!=p[0x24]) fn_802F829C(arg0,arg2[0],(u8)(value==0));
             }
-            fn_802F7BF8(arg0,arg2[0],data);
+            fn_802F7BF8(arg0,arg2[0],&data);
             return;
         }
         if(p[0x69]&8) {
             p[0x69]=p[0x69]&~8;
             fn_802FD26C(p);
-            fn_802F7D70(*(void **)(p+0x6C),p[0xD],data);
+            fn_802F7D70(*(void **)(p+0x6C),p[0xD],&data);
         }
     }
 }
@@ -15743,7 +15743,6 @@ u8 fn_802FE4E0(u8 arg0) {
     return lbl_804DCBA0[0x4630];
 }
 
-static inline u16 *Input802FE504(void *p) { return (u16 *)p; }
 #pragma global_optimizer off
 void *fn_802FE504(s32 arg0,void *input){
 u8 fn_803029B0(u8 *,u32,u8 *,u32);
