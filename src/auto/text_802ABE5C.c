@@ -762,23 +762,6 @@ void fn_802AC980(void *arg0) {
 
 #pragma push
 #pragma opt_propagation off
-static inline void SeqSetAllPan802ACA20(u8 *self) {
-    M2C_UNK fn_802968E0(void *, u8, f32);
-    s32 off;
-    void *slot;
-    s32 j;
-    s32 i;
-    for (j = 0, off = 0; j < M2C_FIELD(self, s32 *, 0x90); j++) {
-        slot = self + off;
-        for (i = 0; i < M2C_FIELD(self, s32 *, 0x8C); i++) {
-            if (M2C_FIELD(slot, void **, 0xC) != 0) {
-                fn_802968E0(M2C_FIELD(slot, void **, 0xC), M2C_FIELD(self, u8 *, 0xA5), M2C_FIELD(self, f32 *, 0xB8));
-            }
-            slot = (u8 *) slot + 0x10;
-        }
-        off += 4;
-    }
-}
 void fn_802ACA20(void *arg0) {
     M2C_UNK fn_80296460(void *, f32, s32);
     M2C_UNK fn_80296750(void *, u16);
