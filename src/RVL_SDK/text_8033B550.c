@@ -11093,32 +11093,19 @@ s32 fn_803503F0(void *arg0) {
 }
 
 #pragma opt_propagation off
-typedef struct FontHeader803505D0 {
-    u8 pad0[0x10];
-    u16 cellWidth;
-    u16 cellHeight;
-    s32 sheetSize;
-    u8 pad18[2];
-    u16 sheetColumn;
-    u16 sheetRow;
-    u8 pad1E[4];
-    u16 widthTable;
-    u32 sheetImage;
-} FontHeader803505D0;
-
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-u8 *font; s32 glyph; s32 col, row, rem, sheet; M2C_UNK result;
+u8 *font; s32 glyph; s32 sheet, rem, row, col; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,u8**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
 *arg1 = font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
 rem = sheet*M2C_FIELD(font,u16*,0x1A);
 rem = glyph-rem*M2C_FIELD(font,u16*,0x1C);
-row = rem / M2C_FIELD(font,u16*,0x1A);
+row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
 col=rem-row*M2C_FIELD(font,u16*,0x1A);
 *arg2=col*M2C_FIELD(font,u16*,0x10);
 *arg3 = row*M2C_FIELD(font,u16*,0x12);
-if(arg4) *arg4 = (font+M2C_FIELD(font,u16*,0x22))[glyph];
+if(arg4 != NULL) *arg4 = *(font+M2C_FIELD(font,u16*,0x22)+glyph);
 return result;
 }
 #pragma opt_propagation reset
