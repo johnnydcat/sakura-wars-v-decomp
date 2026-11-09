@@ -10471,7 +10471,6 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
 #pragma global_optimizer off
 #pragma dont_inline on
 #pragma opt_lifetimes off
-#pragma scheduling 604
 void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
     void fn_802F6854(void *);
     void fn_802D8D90(void *, s16, s32);
@@ -17288,8 +17287,9 @@ u32 count;
  value=(p[2]<<8)+p[3];
  M2C_FIELD((u8*)arg2+*arg2*4,u16*,4)=value;p+=4;
  } else return 0;
- count=1+*arg2;
- *arg2=(u16)count;
+ count=*arg2;
+ count+=1;
+ *arg2=count;
  if((u16)count>=16) return 0;
  }
  return p;
