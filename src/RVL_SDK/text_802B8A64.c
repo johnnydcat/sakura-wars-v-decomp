@@ -8947,7 +8947,7 @@ void fn_802D0650(s32 arg0) {
 }
 
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 750
 void fn_802D0740(s32 arg0) {
 void fn_802D33E0(s32,...);
 void fn_802E1240(void (*)(void));
