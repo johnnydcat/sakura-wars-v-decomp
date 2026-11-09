@@ -1,10 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static inline void BteCopy3B(u8 *dst, const u8 *src) {
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-}
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
 typedef void *BteArg784C;
@@ -2373,17 +2368,14 @@ void fn_802DCD18(u8 *p, const u8 *q) {
 }
 #pragma pop
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 750
 void fn_802DCEAC(u8 *arg0,u8 *arg1) {
 M2C_UNK memset(void*,s32,s32); void fn_802DE3E0(void*,s32,void*); void fn_802DEA70(u8*); void fn_802DEC00(void);
 s32 fn_802EEB70(u32); u32 fn_802EEC38(u32); s32 fn_802EEE7C(void*,u8);
 extern u8 lbl_8041AC80[],lbl_8041ACA0[],lbl_804D8CA8[],lbl_8056F6F8[8];
 u8 event[8];u8 status;
 if((u8)lbl_80570448>=5U)fn_802D87A0((void*)0x504,lbl_8041AC80,*arg1);
-#pragma push
-#pragma scheduling 604
 memset(event,0,8);event[7]=arg0[0x16];fn_802D8E14(event,arg0+8);
-#pragma pop
 status=*arg1;
 if(!status) {
 if(!arg0[0x19]){
@@ -5436,12 +5428,15 @@ void (*callback)(void *);
 u8 flags;
 u8 *dst;
 u16 count;
+s32 testArg3;
+void (*cb)(void *);
 base=lbl_804D8ED8;
 callback=M2C_FIELD(base,void (**)(void *),0x167c);
 flags=base[0x16ae];
 fn_802D8E00(base+0x1680);
+testArg3=arg3;
 base[0x16ae]=0;
-if(arg3==0) {
+if(testArg3==0) {
 dst=event+4;
 count=arg2<248U?arg2:248;
 M2C_FIELD(event,u16*,2)=count;
@@ -5454,8 +5449,9 @@ event[4]=0;
 }
 memset(base+0x16a8,0,6);
 if(flags&1) {
+cb=callback;
 M2C_FIELD(base,void (**)(void *),0x167c)=0;
-if(callback!=0) callback(event);
+if(cb!=0) callback(event);
 }
 }
 #pragma pop
