@@ -7707,6 +7707,7 @@ M2C_UNK fn_80360E3C();
 M2C_UNK fn_80360E18();
 M2C_UNK fn_80360EA0();
 s32 fn_80017BB0(void);
+#pragma cplusplus off
 #pragma push
 #pragma dont_inline on
 void fn_80016608(void *arg0) {
@@ -23655,15 +23656,15 @@ void fn_8003CF78(void *arg0,s32 arg1,f32 dt) {
  extern const f32 lbl_80571234;
  f32 limit0,limit1;
  f32 vec[4]; u32 u0; f32 v0; u32 u1; f32 v1; u32 u2; f32 v2;
- f32 t; f32 total;
+ f32 t; f32 one,zero;
  void *p; s32 i; u32 raw; u32 raw2; void *p2;
  if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
  t=M2C_FIELD(arg0,f32*,0x54)+dt;
  M2C_FIELD(arg0,f32*,0x50)=dt;
- total=M2C_FIELD(arg0,f32*,0x58)+dt;
+ v1=M2C_FIELD(arg0,f32*,0x58)+dt;
  p=M2C_FIELD(arg0,void**,0x2C);
  M2C_FIELD(arg0,f32*,0x54)=t;
- M2C_FIELD(arg0,f32*,0x58)=total;
+ M2C_FIELD(arg0,f32*,0x58)=v1;
  v0=M2C_FIELD(p,f32*,0x54); u0=__lwbrx(&v0,0);
  limit0=*(f32*)&u0;
  if(t>=limit0) {
@@ -23671,7 +23672,7 @@ void fn_8003CF78(void *arg0,s32 arg1,f32 dt) {
  if((s32)ABDA_SWAP32(raw)==2) {
  v1=M2C_FIELD(p,f32*,0x60); u1=__lwbrx(&v1,0);
  limit1=*(f32*)&u1;
- if(total>=limit1) goto done;
+ if(v1>=limit1) goto done;
  }
  p2=M2C_FIELD(arg0,void**,0x2C);
  raw2=M2C_FIELD(p2,u32*,0x5C);
