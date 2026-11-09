@@ -11170,7 +11170,8 @@ s32 fn_802F3688(u32 arg0) {
 }
 
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 7400
+#pragma global_optimizer off
 void fn_802F36F8(void *arg0) {
 #pragma push
 #pragma optimization_level 3
@@ -17160,6 +17161,8 @@ u8 *fn_80301E00(u8 *arg0,u16 *arg1,u16 arg2) {
 #pragma global_optimizer off
 #pragma opt_strength_reduction on
 #pragma global_optimizer off
+#pragma scheduling 7450
+#pragma global_optimizer off
 u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     s32 i;
     u8 *p;
@@ -17187,6 +17190,8 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
     return p;
 }
+#pragma scheduling reset
+#pragma global_optimizer reset
 #pragma opt_strength_reduction off
 #pragma global_optimizer reset
 #pragma opt_store_scheduling reset
