@@ -6729,7 +6729,6 @@ s32 fn_802E822C(s32 arg0,BteArg822C arg1) {
 #pragma push
 #pragma scheduling 7400
 #pragma push
-#pragma scheduling 602
 #pragma global_optimizer off
 void fn_802E82E8(void *arg0,u32 arg1) {
     void *fn_802E0E18(void *);
