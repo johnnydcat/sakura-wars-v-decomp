@@ -529,10 +529,6 @@ typedef struct {
     s16 c[128];
 } T;
 extern T lbl_80425598;
-#pragma peephole off
-static inline s16 loadB127(u8 *p) { return *(s16 *)(p + 254); }
-static inline s32 loadA127(u8 *p) { return *(s32 *)(p + 508); }
-#pragma peephole reset
 static inline u16 HbmDbToVolume(s32 db) {
     if (db <= -904) return 0;
     if (db >= 60) return 0xFF64;
@@ -564,7 +560,7 @@ void fn_80337BD0(void *arg0) {
         q = (u8 *)t->c;
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
         M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(p + i2 + (254 - i2));
+        M2C_FIELD(arg0, s32 *, 0x24) = loadB127(p);
         M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
@@ -575,7 +571,7 @@ void fn_80337BD0(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
         M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 508);
+        M2C_FIELD(arg0, s32 *, 0x24) = loadA127(p);
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
