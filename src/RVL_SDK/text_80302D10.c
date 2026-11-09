@@ -8255,9 +8255,8 @@ void GXSetGPFifo(void *arg0) {
 s32 fn_80311F50(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    extern void *__piReg;
-    extern void *__cpReg;
-    extern u8 lbl_804E6A84[];
+         extern void *__piReg;
+     extern u8 lbl_804E6A84[];
     extern u8 lbl_804E6A60[];
     extern u8 lbl_805705E8;
     extern u8 lbl_805705E9;
