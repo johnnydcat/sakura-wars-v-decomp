@@ -1592,36 +1592,6 @@ OSRestoreInterrupts(irq);
 extern "C" void fn_802AAA00(void*);
 extern "C" void fn_802AAE50(void*);
 extern "C" u32 fn_802ADAE0(void*);
-static inline void SoundVoiceStep(void *self, void *voice) {
-bool valid=false;
-void **ref=M2C_FIELD(voice,void***,0xC);
-if(ref) {
-bool inner=false;
-void *data=*ref;
-if(data && M2C_FIELD(data,u16*,0x38)==1) inner=true;
-if(inner) valid=true;
-}
-if(valid) {
-const SoundTypeNode *wanted;
-SoundTyped *obj;
-obj=M2C_FIELD(self,SoundTyped**,0x808);
-wanted=&lbl_805701F8;
-obj=SoundTypeCast(obj,wanted);
-bool active;
-if(obj==0) active=false;
-else active=fn_803087A0()>1U;
-if(active) { M2C_FIELD(self,u8*,0x109)=1; fn_802AB080(self); }
-if(!M2C_FIELD(self,u8*,0x10D) && !M2C_FIELD(self,u8*,0x10A) && !M2C_FIELD(self,u8*,0x109)) {
-s32 end=fn_802ADAE0(voice)/M2C_FIELD(self,u32*,0xE8);
-while(M2C_FIELD(self,s32*,0x138)!=end) {
-if(!M2C_FIELD(self,u8*,0x109) && M2C_FIELD(self,s32*,0x174) && M2C_FIELD(self,s32*,0x148)>=M2C_FIELD(self,s32*,0x124)-2) {
-M2C_FIELD(self,u8*,0x106)=1; M2C_FIELD(self,u8*,0x109)=1; fn_802AB080(self); return;
-}
-fn_802AAA00(self); fn_802AAE50(self);
-}
-}
-}
-}
 #pragma global_optimizer off
 #pragma global_optimizer on
 extern "C" void fn_802AA710(void *arg0) {
