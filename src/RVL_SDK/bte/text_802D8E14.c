@@ -5,7 +5,7 @@ typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
 typedef struct { BteDevBody802EA2AC body; BteDevTail802EA2AC tail; } BteDevInfo802EA2AC;
 typedef s8 BteArg822C;
-typedef s16 BtePacketTypes;
+typedef u16 BtePacketTypes;
 typedef struct BteHalf5 { u16 v[5]; } BteHalf5;
 typedef struct BteHalf7 { u16 v[7]; } BteHalf7;
 typedef struct BteSlot802F3C40 {
@@ -6050,7 +6050,7 @@ void fn_802E5B9C(u32 arg0, s16 arg1) {
             M2C_FIELD(p, u8 *, 0xD) = 0;
             M2C_FIELD(p, u32 *, 0x10) = 0;
             (*(void (**)(u16)) (p + 4))(i);
-            return;
+            break;
         }
     }
 }
@@ -12427,12 +12427,9 @@ void fn_802F6CF0(void *arg0, void *arg1) {
     void *p;
     void *obj;
     u16 v;
-    u16 t;
 
     if (M2C_FIELD(arg1, u8 *, 2) != 0) {
-        t = M2C_FIELD(arg1, u16 *, 4);
-        M2C_FIELD(arg0, u16 *, 0x38) = t;
-        if (t > 0x69B) {
+        if ((M2C_FIELD(arg0, u16 *, 0x38) = M2C_FIELD(arg1, u16 *, 4)) > 0x69B) {
             M2C_FIELD(arg1, u16 *, 4) = 0x69B;
             M2C_FIELD(arg0, u16 *, 0x38) = 0x69B;
         }
