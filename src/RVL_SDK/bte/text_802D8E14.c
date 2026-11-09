@@ -3387,17 +3387,6 @@ void fn_802DF84C(u8 *arg0) {
     }
 }
 #pragma function_align reset
-static inline u8 *BtmFindConnDA7B8(void *address) {
-extern u8 lbl_804D8ED8[];
-s32 fn_8021864C(void*,void*,s32);
-u32 i;
-u8 *p;
-p=lbl_804D8ED8+0x34;
-for(i=0;i<4;i++,p+=0x11C) {
-if(p[0x119] && fn_8021864C(p+8,address,6)==0)return p;
-}
-return 0;
-}
 #pragma global_optimizer off
 void fn_802DF8D8(u8 *arg0) {
 void *fn_802E0E18();s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
@@ -5323,7 +5312,7 @@ if(arg1)rssi=*arg0++;
 if(!(u8)fn_802E3AFC(address)) {
 u8 (*filter)(void*,void*)=M2C_FIELD(base,u8 (**)(void*,void*),0x184c);
 if(!filter || filter(address,cod)) {
-entry=BtmFindInquiryEntry3FE0(base,address);
+entry=BtmFindInquiryEntry3FE0b(base,address);
 if(!entry) {entry=fn_802E3BD8(address);fresh=1;}
 else if(M2C_FIELD(entry,u32*,4)==M2C_FIELD(base,u32*,0x16c0))fresh=0;
 if(fresh==1) {
