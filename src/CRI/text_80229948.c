@@ -14136,13 +14136,12 @@ M2C_UNK fn_80244D08(void) {
 }
 #pragma pop
 #pragma opt_propagation reset
-#pragma opt_propagation off
+#pragma opt_common_subs off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
-    HookCallback *cb;
 
     if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
@@ -14152,12 +14151,10 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb = state->callbacks;
-        cb++;
-        cb->fn(cb->arg);
+        state->callbacks[1].fn(HookCallback_GetArgRef(state->callbacks[1]));
     }
 }
-#pragma opt_propagation reset
+#pragma opt_common_subs reset
 #pragma opt_propagation reset
 
 void fn_80244E00(const u8 *fmt, ...) {
@@ -26388,8 +26385,8 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
         Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
         off = arg0[0];
         s = ((u8 **)arg1)[1];
-        s += off;
         d = ((u8 **)arg2)[1];
+        s += off;
         d += off;
         Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
     }
@@ -31827,10 +31824,11 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma global_optimizer on
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s32 carry = arg1 > arg2;
+    s64 r = arg1 > arg2;
 
     arg1 = arg2;
-    return (((s64) carry + arg0) << 32) | arg1;
+    r += (s64) arg0;
+    return (r << 32) | arg1;
 }
 #pragma global_optimizer reset
 
@@ -35398,19 +35396,31 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     s32 fn_80272BE8(s32, s32);
     void fn_8027C910(void *, s32, s32);
     struct Copy44 { s32 w[11]; };
+    struct Copy44 *dst;
+    struct Copy44 *src = (struct Copy44 *)((u8 *)arg0 + 0xE2C);
     s32 *state;
     s32 prev;
     s32 t0;
     s32 t1;
-    s32 delta;
     s32 err;
+    s32 delta;
 
+    src++;
     state = M2C_FIELD(arg0, s32 **, 0x2068);
+    dst = src + 1;
     prev = *state;
-    if (M2C_FIELD(arg0, s32 *, 0xE7C) < M2C_FIELD(arg0, s32 *, 0xED4)) {
-        struct Copy44 *src = (struct Copy44 *)((u8 *)arg0 + 0xE58);
-        struct Copy44 *dst = (struct Copy44 *)((u8 *)arg0 + 0xE84);
-        *dst = *src;
+    if (src->w[9] < M2C_FIELD(arg0, s32 *, 0xED4)) {
+        dst->w[0] = src->w[0];
+        dst->w[1] = src->w[1];
+        dst->w[2] = src->w[2];
+        dst->w[3] = src->w[3];
+        dst->w[4] = src->w[4];
+        dst->w[5] = src->w[5];
+        dst->w[6] = src->w[6];
+        dst->w[7] = src->w[7];
+        dst->w[8] = src->w[8];
+        dst->w[9] = M2C_FIELD(arg0, s32 *, 0xE7C);
+        dst->w[10] = src->w[10];
     }
     t0 = fn_80243920((void *)arg1, 0, 1);
     t1 = ((s32 (*)(s32, s32))fn_80257DA4)(prev, arg1);
@@ -35752,28 +35762,31 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 
 void fn_802790B4(u8 *arg0) {
 typedef struct { s32 v[8]; } Blk20;
-typedef struct { s32 state; Blk20 blk; s32 t; s32 n; } Dst790B4;
-typedef struct { s32 pad; Blk20 blk; } Src790B4;
+typedef struct { s32 w[11]; } Rec2C;
 void fn_8027F824(s32 *, s32 *, s32 *);
-Src790B4 *src = (Src790B4 *)(arg0 + 0xE58);
-s32 *base = (s32 *)(arg0 + 0xDD4);
-Dst790B4 *dst = (Dst790B4 *)(arg0 + 0xEB0);
+Rec2C *base;
+Rec2C *dst;
+Rec2C *rec = (Rec2C *)(arg0 + 0xDA8);
 Blk20 tmp;
 s32 t, n;
 s32 flag;
-if (dst->state == 0) {
+Rec2C *src;
+base = rec + 1;
+src = rec + 4;
+dst = rec + 6;
+if (dst->w[0] == 0) {
 flag = 0;
-tmp = src->blk;
+tmp = *(Blk20 *)&src->w[1];
 switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
 case 2: flag = 1; break;
 case 3: flag = 1; break;
 }
 if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
 fn_8027F824(tmp.v, &t, &n);
-dst->blk = tmp;
-dst->t = t - base[9];
-dst->n = n;
-dst->state = 1;
+*(Blk20 *)&dst->w[1] = tmp;
+dst->w[9] = t - base->w[9];
+dst->w[10] = n;
+dst->w[0] = 1;
 }
 }
 
