@@ -529,6 +529,10 @@ typedef struct {
     s16 c[128];
 } T;
 extern T lbl_80425598;
+#pragma peephole off
+static inline s16 loadB127(u8 *p) { return *(s16 *)(p + 254); }
+static inline s32 loadA127(u8 *p) { return *(s32 *)(p + 508); }
+#pragma peephole reset
 static inline u16 HbmDbToVolume(s32 db) {
     if (db <= -904) return 0;
     if (db >= 60) return 0xFF64;
@@ -645,7 +649,7 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #define F(o) M2C_FIELD(e, s32 *, o)
 
     state = (ControllerInitState *)lbl_804E7428;
-    e = state->entries + state->voices[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
+    e = state->entries + (&state->voices[0])[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
     *(void **)e = arg0;
     M2C_FIELD(e, s32 *, 0x4) = 0;
     M2C_FIELD(e, s32 *, 0x8) = arg1;
@@ -1470,12 +1474,11 @@ void fn_8033A620(void *arg0)
 {
   void *info;
   void *out;
-  void *data;
   int new_var;
   void *coef;
   u32 start;
-  u32 base;
   u32 end;
+  u32 base;
   u32 offset;
   info = M2C_FIELD(arg0, void **, 0x10);
   out = M2C_FIELD(arg0, void **, 4);
@@ -1512,16 +1515,17 @@ void fn_8033A620(void *arg0)
   }
   else
   {
+    u32 last;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    data = M2C_FIELD(arg0, void **, 0x18);
-    end = (M2C_FIELD(data, u32 *, 8)) - 1;
+    last = (M2C_FIELD((M2C_FIELD(arg0, void **, 0x18)), u32 *, 8)) - 1;
     coef = M2C_FIELD(arg0, void **, 0x1C);
-    base = (M2C_FIELD((M2C_FIELD(arg0, void **, 8)), u32 *, 0x24)) + (M2C_FIELD(data, u32 *, 4));
+    base = (M2C_FIELD((M2C_FIELD(arg0, void **, 8)), u32 *, 0x24)) + (M2C_FIELD((M2C_FIELD(arg0, void **, 0x18)), u32 *, 4));
     M2C_FIELD(out, u32 *, 0x96) = 0;
     M2C_FIELD(out, u32 *, 0x9A) = base;
-    offset = end % 14;
-    end /= 14;
-    new_var = (offset + base) + (end * 16);
+    offset = last % 14;
+    last /= 14;
+    offset += base;
+    new_var = offset + (last * 16);
     M2C_FIELD(out, u32 *, 0x9E) = new_var + 2;
     M2C_FIELD(out, u32 *, 0xA2) = base + 2;
     M2C_FIELD(out, u32 *, 166) = M2C_FIELD(coef, u32 *, 0);
