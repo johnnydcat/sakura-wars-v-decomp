@@ -145,7 +145,6 @@ s32 fn_802F1544(void *,s32,u16,s32,s32);
 extern const u16 lbl_80575398, lbl_8057539A;
 extern const u16 lbl_803D7C30[];
 typedef struct BteSearchUuid {u16 size; u16 pad; union { u16 uuid; u32 uuid32; u8 uuid128[16]; }; } BteSearchUuid;
-typedef struct BteUuidWords { u32 words[5]; } BteUuidWords;
 typedef u16 SdpInitCount;
 typedef struct SdpInitDatabase { u32 size, remaining; void *record; u16 uuidCount, reserved; BteSearchUuid uuids[3]; u16 attrCount, attrs[12]; u8 pad66[2]; void *free; } SdpInitDatabase;
 typedef struct BteCallbacks10 { u32 word[10]; } BteCallbacks10;
@@ -2044,8 +2043,7 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
  q=map+k*3;
  if(q[0]==p[7] && (q[1]==0xFF || q[1]==p[8])) break;
  }
- q=map+k*3;
- table=lbl_8056F6BC+q[2]*0x4A;
+ table=lbl_8056F6BC+M2C_FIELD(map+k*3,u8*,2)*0x4A;
  allowed|=table[0]; mode=table+p[9]*8; a=mode[2];
  if(!(excluded&a)) {
  table+=M2C_FIELD(lbl_804D8C78+off2,u8*,9)*8;b=table[2];candidates|=b;
@@ -7096,8 +7094,8 @@ void fn_802E9130(u8 *msg) {
         fn_802E9950(p + 0xA);
         break;
     case 0x5: {
-        u16 handle;
         u8 reason;
+        u16 handle;
         handle = (p[0xB] + (p[0xC] << 8)) & 0xFFF;
         reason = p[0xD];
         if (!((u8 (*)(u16, u8))fn_802F35CC)(handle, reason)) {
@@ -7159,9 +7157,9 @@ void fn_802E9130(u8 *msg) {
         }
         break;
     case 0x12: {
+        u8 role;
         u8 bd[6];
         u8 status = p[0xA];
-        u8 role;
         bd[5] = p[0xB];
         bd[4] = p[0xC];
         bd[3] = p[0xD];
