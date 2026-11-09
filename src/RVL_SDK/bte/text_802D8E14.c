@@ -885,10 +885,11 @@ fn_802D8EF8((s32)fn_802DB4AC);
 #pragma dont_inline on
 void fn_802D96B4(void) {
 extern const u8 lbl_805753D0[8]; M2C_UNK fn_802E2BAC(u8,M2C_UNK,M2C_UNK); M2C_UNK fn_802E3028(u8,M2C_UNK,M2C_UNK); void fn_802DBF14(void);u16 fn_802DFBEC(void);void fn_802DB2D4(void);void fn_802D9764(void);
-u8 *timer;
+void (*cb)(void);
+u8 *tp;
 fn_802F1B90(lbl_805753D0,0);fn_802D9310();fn_802E2BAC(0,0,0);fn_802E3028(0,0,0);fn_802DBF14();
-if(fn_802DFBEC()==0) { timer=lbl_804D8B74+0x74; M2C_FIELD(timer,void(**)(void),8)=fn_802DB2D4;fn_802D92DC((s32)timer,0,1000); }
-else {timer=lbl_804D8B74+0x74;lbl_804D8B74[0x72]=1;M2C_FIELD(timer,void(**)(void),8)=fn_802D9764;fn_802D92DC((s32)timer,0,5000);}
+if(fn_802DFBEC()==0) { cb=fn_802DB2D4; tp=lbl_804D8B74+0x74; M2C_FIELD(tp,void(**)(void),8)=cb;fn_802D92DC((s32)tp,0,1000); }
+else {cb=fn_802D9764; tp=lbl_804D8B74+0x74;lbl_804D8B74[0x72]=1;M2C_FIELD(tp,void(**)(void),8)=cb;fn_802D92DC((s32)tp,0,5000);}
 }
 #pragma pop
 void fn_802D9764(void) {
@@ -8456,10 +8457,13 @@ void fn_802EC640(u8 *p,u8 *a,u8 b) {
  fn_802E96E8(p);
 }
 
+#pragma push
+#pragma opt_lifetimes off
+#pragma scheduling 604
 s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
   void *fn_802D5BC0(s32); void fn_802E96E8(void*);
   u8 *q;
-  if(p==NULL){p=fn_802D5BC0(2);if(p==NULL)return 0;}
+  if(!p){p=fn_802D5BC0(2);if(!p)return 0;}
   q=p->data;
   p->len=9;
   p->offset=0;
@@ -8467,6 +8471,7 @@ s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
   *q++=a;*q++=a>>8;*q++=b;*q++=b>>8;*q++=c;*q++=c>>8;
   fn_802E96E8(p);return 1;
 }
+#pragma pop
 #pragma push
 #pragma scheduling 604
 s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
@@ -14751,7 +14756,7 @@ if(buffer) {
 p=buffer+0x11;
 M2C_FIELD(buffer,u16 *,4)=9;
 p[1]=0x53;
-p[0]=bits|1|((arg1&255)<<2);
+p[0]=bits|1|((u8)arg1<<2);
 p[2]=1;
 p[3]=fn_802FCEBC(3,p,0x53);
 M2C_FIELD(buffer,u16 *,2)=4;
@@ -14823,13 +14828,13 @@ M2C_UNK fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
 void fn_802FBDC8(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 void fn_802FBB48(void*,s32,void*);
-void *p=fn_802D5BC0(2);
+u8 *p=fn_802D5BC0(2);
 if(p) {
-M2C_FIELD(p,u16 *,4)=12;
-M2C_FIELD(p,u8 *,20)=(arg1?2:0)|0xA1;
-M2C_FIELD(p,u8 *,21)=1;
-M2C_FIELD(p,u16 *,2)=2;
-fn_802FBB48(arg0,0,p);
+*(u16*)(p+4)=12;
+p[20]=(arg1?2:0)|0xA1;
+p[21]=1;
+*(u16*)(p+2)=2;
+fn_802FBB48(arg0,0,(void*)p);
 }
 }
 #pragma pop
