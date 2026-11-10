@@ -10309,6 +10309,15 @@ void fn_800B6B1C(void) {
 
 }
 
+static inline void InitInts800B6B20(void *p, s32 zero, s32 one, s32 neg, s32 three) {
+    M2C_FIELD(p, s32 *, 0xCC) = M2C_FIELD(p, s32 *, 0xD0) = M2C_FIELD(p, s32 *, 0xD4) = zero;
+    M2C_FIELD(p, s32 *, 0xD8) = one;
+    M2C_FIELD(p, s32 *, 0x74) = neg;
+    M2C_FIELD(p, s32 *, 0x78) = neg;
+    M2C_FIELD(p, s32 *, 0x7C) = neg;
+    M2C_FIELD(p, s32 *, 0x80) = neg;
+    M2C_FIELD(p, s32 *, 0x94) = three;
+}
 void fn_800B6B20(void *arg0) {
     extern const f32 lbl_80571DF8;
     extern const f32 lbl_80571DFC;
@@ -35615,12 +35624,19 @@ s32 fn_800ED0C0(u32);
 u8 *arg0=(u8 *)base;
 u32 arg1=(u32)size;
 const u32 *arg2=(const u32 *)info;
-u32 value;
+register u32 value;
 u32 shift,mask;
 value=ReadBoundedWord(arg0,arg1,arg2[0]);
 shift=(arg2[1]+24)-(arg2[2]-1);
 mask=fn_800ED0C0(arg2[2]);
-WriteBoundedWord(arg0,arg1,arg2,(value&~(mask<<shift))|((arg3&mask)<<shift));
+value=(value&~(mask<<shift))|((arg3&mask)<<shift);
+if(arg2[0]+3<arg1) *(arg0+arg2[0]+3)=value;
+value>>=8;
+if(arg2[0]+2<arg1) *(arg0+arg2[0]+2)=value;
+value>>=8;
+if(arg2[0]+1<arg1) *(arg0+arg2[0]+1)=value;
+value>>=8;
+if(arg2[0]<arg1) arg0[arg2[0]]=value;
 return 1;
 }
 #pragma global_optimizer reset
