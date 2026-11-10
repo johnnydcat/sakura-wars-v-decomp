@@ -17009,7 +17009,7 @@ u8 *fn_803025B0(u8*,u32,u16*);
 void fn_80302124(void*,s32,u32,char*);
 void *fn_802FE504();
 u8 *fn_802FE774(u8*,u16,u16);
-u8 *fn_80301FD0(u8*,u32*);
+u8 *fn_80301FD0();
 void *fn_802D5BC0(s32);
 void fn_802D8780(void*,const void*);
 s32 fn_802F19A4(s32,void*);
