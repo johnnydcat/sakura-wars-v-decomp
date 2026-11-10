@@ -22213,14 +22213,14 @@ void fn_802864A0(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
 u8 *perm;
-struct { u8 *p; } scratch;
+u8 *work;
 s8 *ip;
 s8 *t1;
 s8 *t2;
 s32 off;
 struct { s32 n; } index;
 s32 j;
-scratch.p=lbl_80471DA8;
+work=lbl_80471DA8;
 perm=lbl_803D1258;
 for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
 ip=tbl;
@@ -22229,21 +22229,21 @@ t2=(s8*)(perm+0x60);
 off=0;
 for(index.n=0;index.n<8;index.n++) {
 u8 *dst=(u8*)(arg0+off);
-dst[0x1120]=tbl[t1[0]]; scratch.p[ip[0]]=t2[0];
-dst[0x1121]=tbl[t1[1]]; scratch.p[ip[1]]=t2[1];
-dst[0x1122]=tbl[t1[2]]; scratch.p[ip[2]]=t2[2];
-dst[0x1123]=tbl[t1[3]]; scratch.p[ip[3]]=t2[3];
-dst[0x1124]=tbl[t1[4]]; scratch.p[ip[4]]=t2[4];
-dst[0x1125]=tbl[t1[5]]; scratch.p[ip[5]]=t2[5];
-dst[0x1126]=tbl[t1[6]]; scratch.p[ip[6]]=t2[6];
-dst[0x1127]=tbl[t1[7]]; scratch.p[ip[7]]=t2[7];
+dst[0x1120]=tbl[t1[0]]; work[ip[0]]=t2[0];
+dst[0x1121]=tbl[t1[1]]; work[ip[1]]=t2[1];
+dst[0x1122]=tbl[t1[2]]; work[ip[2]]=t2[2];
+dst[0x1123]=tbl[t1[3]]; work[ip[3]]=t2[3];
+dst[0x1124]=tbl[t1[4]]; work[ip[4]]=t2[4];
+dst[0x1125]=tbl[t1[5]]; work[ip[5]]=t2[5];
+dst[0x1126]=tbl[t1[6]]; work[ip[6]]=t2[6];
+dst[0x1127]=tbl[t1[7]]; work[ip[7]]=t2[7];
 off+=8;
 ip+=8;
 t1+=8;
 t2+=8;
 }
-M2C_FIELD(scratch.p+0x40,u8**,8)=(u8*)arg0+0x1120;
-M2C_FIELD(scratch.p+0x4C,u8**,8)=scratch.p;
+M2C_FIELD(work+0x40,u8**,8)=(u8*)arg0+0x1120;
+M2C_FIELD(work+0x4C,u8**,8)=work;
 fn_802864A0((s32*)((u8*)arg0+0x1100),(s32*)perm,8);
 memcpy((u8*)arg0+0x11E0,perm+0xA0,0x20);
 M2C_FIELD(arg0,s32*,0x1200)=lbl_804739F8-0x10;
@@ -35970,6 +35970,8 @@ s32 fn_80279A5C(void *arg0,void *arg1,s32 *arg2) {
  *arg2=1;return 0;
 }
 #pragma global_optimizer reset
+#pragma push
+#pragma peephole off
 void fn_80279B8C(void) {
     M2C_UNK memset();
 
@@ -35977,6 +35979,7 @@ void fn_80279B8C(void) {
     memset(s_saved28, 0, 8);
     memset(s_saved30, 0, 0x40);
 }
+#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
