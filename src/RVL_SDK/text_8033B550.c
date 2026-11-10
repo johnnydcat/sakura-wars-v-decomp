@@ -17912,4 +17912,4 @@ extern u8 lbl_804E8080[128];
 u8 lbl_804F7600[4608];
 u8 lbl_804F8800[4608];
 u8 lbl_804F9A00[3456];
-typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
+
