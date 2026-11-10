@@ -576,6 +576,15 @@ static inline void *World_FindPartner(void *self, u32 group) {
     return found;
 }
 
+static inline BOOL Actor_IsBusyFlags(void *a) {
+    u32 flags = M2C_FIELD(a, u32 *, 0xAC);
+    if (flags & 4) return TRUE;
+    if (flags & 8) return TRUE;
+    if (flags & 0x800) return TRUE;
+    if (flags & 0x1000) return TRUE;
+    return FALSE;
+}
+
 M2C_UNK fn_801BE2D0();
 M2C_UNK fn_801BE340();
 M2C_UNK fn_801B43D8(void *, s32);
@@ -12959,14 +12968,12 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern const char lbl_803C2878[];
     extern f32 lbl_80573508;
-    u32 flags;
 
-    flags = M2C_FIELD(arg0, u32 *, 4);
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, f32 *, 0x6C) = lbl_80573508;
     M2C_FIELD(arg0, s32 *, 0x64) = arg1;
     M2C_FIELD(arg0, s32 *, 0x68) = arg2;
-    M2C_FIELD(arg0, u32 *, 4) = flags | 2;
+    M2C_FIELD(arg0, s32 *, 4) |= 2;
     fn_8000ECA8(lbl_803C2878 + 0x92, arg2);
 }
 
