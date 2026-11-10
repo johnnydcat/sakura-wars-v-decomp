@@ -13211,9 +13211,10 @@ void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma global_optimizer off
 static inline void CriRingAdvance42DE4(s32 *pos, s32 *avail, s32 *total, s32 size, s32 n, s32 *req) {
-s32 oldTotal=*total;
+s32 newPosition=*pos+n;
 s32 oldAvailable=*avail;
-*pos=(*pos+n)%size;
+s32 oldTotal=*total;
+*pos=newPosition%size;
 *avail=oldAvailable-req[1];
 *total=oldTotal+req[1];
 }
