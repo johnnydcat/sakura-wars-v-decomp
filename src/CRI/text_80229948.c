@@ -70,6 +70,12 @@ static inline void CriInitSlotsDest8026DA70(void *entries, s32 count) {
  s32 *base=(s32*)entries;
  for(i=0;i<count;i++) base[i*0x4C]=1;
 }
+static inline s32 CriInitSlotsRet8026DA70(void *entries, s32 count) {
+ s32 i;
+ s32 *base=(s32*)entries;
+ for(i=0;i<count;i++) base[i*0x4C]=1;
+ return 0;
+}
 static inline s32 CriInitSlotsStart8026DA70(void *entries, s32 count) {
  s32 i;
  s32 *base=(s32*)entries;
@@ -15655,8 +15661,9 @@ void fn_80248E40(void *arg0, s32 arg1) {
  u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
+ i=0; p=arg0;
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
@@ -20285,17 +20292,17 @@ void fn_80251D28(void) {
     s32 *entry;
     s32 i, count;
     void *obj;
-    s32 *p;
+    u32 p;
 
     g = lbl_8046E730;
     obj = M2C_FIELD(g, void **, 8);
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    p = (s32 *) (g + 0x10);
+    p = (u32) (g + 0x10);
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
         M2C_FIELD(g, s32 *, 4) = 0;
-        entry = (s32 *) ((u8 *) p + 0x70);
+        entry = (s32 *) (p + 0x70);
         count = 0;
         i = 0;
         do {
