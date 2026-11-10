@@ -7470,9 +7470,11 @@ extern s32 lbl_80570A50;
 s32 busy;
 s32 i;
 fn_803540A0((s32)lbl_80510138);
-for(busy=1;busy;fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000))) {
+busy=1;
+while(busy) {
 busy=0;
 for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
+fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 }
 lbl_80570A50=0;
 while(!fn_80353460((s32)lbl_80510138))
@@ -15968,16 +15970,17 @@ return s.result;
 #pragma push
 #pragma cplusplus on
 #pragma opt_propagation off
-extern "C" s32 fn_803838E4(void *arg0, void *arg1) {
+extern "C" s32 fn_803838E4(void *arg0, const s32 *arg1) {
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
-u32 count=M2C_FIELD(arg1,u32*,0x10);
+u32 count;
 f32 *tri;
 u32 i;
 HitRecord60 *dst;
+tri=(f32*)((u8*)arg1+arg1[6]*16);
+count=arg1[4];
 lbl_80570AC0=0;
 i=0;
-tri=(f32*)((u8*)arg1+M2C_FIELD(arg1,u32*,0x18)*16);
 for(;i<count;tri+=12,i++) {
 if(((HitTest*)arg0)->test(tri)) {
 f32 v11;
