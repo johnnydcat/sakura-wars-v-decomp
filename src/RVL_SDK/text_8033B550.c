@@ -10576,7 +10576,7 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     while ((s32)(fn_802BC670() - retrace) < 1) {
     }
     start = OSGetTime();
-    while (fn_80351DD0(0, 0) == 0 && (s64)((OSGetTime)() - start) < (*(u32 *)0x800000F8 / 4 / 1000) * 1000) {
+    while (fn_80351DD0(0, 0) == 0 && (s64)(OSGetTime() - start) < (*(u32 *)0x800000F8 / 4 / 1000) * 1000) {
     }
     OSDisableInterrupts();
     fn_80351DD0(1, 0);
@@ -10598,12 +10598,9 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     } else {
         OSSetArenaHi(*(s32 *)0x80000038);
     }
-    {
-        OSFatalParam *fp = &lbl_804EE2E8;
-        fp->fg = fg;
-        fp->bg = bg;
-        fp->msg = msg;
-    }
+    lbl_804EE2E8.fg = fg;
+    lbl_804EE2E8.bg = bg;
+    lbl_804EE2E8.msg = msg;
     fn_8034C650(fn_8034EE50, OSGetArenaHi());
 #pragma pop
 }
