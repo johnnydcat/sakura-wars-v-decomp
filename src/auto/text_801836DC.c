@@ -20714,7 +20714,7 @@ void fn_801ACBDC(void *arg0) {
  if (check) {
   flag = 0;
   if (M2C_FIELD(lbl_8056FFBC,f32 *,0x30A4) >= fn_800B4758(M2C_FIELD(arg0,s32 *,0x238) + 0x7D4)
-      && fn_801C9A28(arg0, &pos, &dir)) {
+      && SWCALL_801C9A28(arg0, &pos, &dir)) {
    void *g = lbl_8056FFBC;
    flag = 1;
    M2C_FIELD(arg0,f32 *,0xBC) = M2C_FIELD(g,f32 *,0x74);
@@ -29811,9 +29811,9 @@ void fn_801BFC14(s32 arg0) {
     void *self;
     void *p;
     void *obj;
-    u8 *list;
     u32 i;
     u8 *ptr;
+    void *e;
     s32 state;
     BOOL is0;
 
@@ -29863,16 +29863,13 @@ void fn_801BFC14(s32 arg0) {
             if (M2C_FIELD(obj, s32 *, 0x2F20) != 0) {
                 is0 = fn_801C113C(self) == 0;
                 if (is0) {
-                    list = (u8 *) lbl_8056FFBC + 0x228;
+                    void **list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
                     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
-                    for (i = 0; i < count; i++) {
-                        void *e;
-                        s32 hit;
-                        e = (void *) M2C_FIELD(list, s32 *, i * 4);
+                    for (i = 0; i < count; list++, i++) {
+                        e = *list;
 #pragma cplusplus on
-                        hit = ((ActorVt *) self)->v43(e);
+                        if (((ActorVt *) self)->v43(e) != 0) {
 #pragma cplusplus reset
-                        if (hit != 0) {
                             fn_801C8D28(e);
                             if (fn_803767F0((u8 *) M2C_FIELD(self, void **, 0x8C) + 0x2F24, (u8 *) e + 0x278) != 0) {
                                 obj = M2C_FIELD(self, void **, 0x8C);
@@ -29882,17 +29879,14 @@ void fn_801BFC14(s32 arg0) {
                         }
                     }
                 } else {
-                    list = (u8 *) lbl_8056FFBC + 0x228;
+                    void **list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
                     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
                     ptr = (u8 *) M2C_FIELD(self, void **, 0x8C) + 0x2F64;
-                    for (i = 0; i < count; i++) {
-                        void *e;
-                        s32 hit;
-                        e = (void *) M2C_FIELD(list, s32 *, i * 4);
+                    for (i = 0; i < count; list++, i++) {
+                        e = *list;
 #pragma cplusplus on
-                        hit = ((ActorVt *) self)->v43(e);
+                        if (((ActorVt *) self)->v43(e) != 0) {
 #pragma cplusplus reset
-                        if (hit != 0) {
                             fn_801C8D28(e);
                             if (fn_80377264(ptr, (u8 *) e + 0x278) != 0) {
                                 obj = M2C_FIELD(self, void **, 0x8C);
