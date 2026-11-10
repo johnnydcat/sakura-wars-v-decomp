@@ -2939,23 +2939,21 @@ ok:
     if (sound != 0) fn_8000CD34(sound, 0, 0);
 skip:
     id1 = VariantInt(&arg0->a) * 16;
-    {
-        s32 id2 = VariantInt(&arg0->a) * 16 + 1;
-        value1 = fn_800A6B68(1, id1);
-        a = VariantInt(&value1);
-        b = VariantInt(&arg0->b);
-        out1.obj = 0; out1.value.i = a + b; out1.type = 0;
-        fn_800A6BDC(1, id1, &out1);
-        REL(out1)
-        REL(value1)
-        value2 = fn_800A6B68(1, id2);
-        a = VariantInt(&value2);
-        b = VariantInt(&arg0->b);
-        out2.obj = 0; out2.value.i = a + b; out2.type = 0;
-        fn_800A6BDC(1, id2, &out2);
-        REL(out2)
-        REL(value2)
-    }
+    id2 = VariantInt(&arg0->a) * 16 + 1;
+    value1 = fn_800A6B68(1, id1);
+    a = VariantInt(&value1);
+    b = VariantInt(&arg0->b);
+    out1.obj = 0; out1.value.i = a + b; out1.type = 0;
+    fn_800A6BDC(1, id1, &out1);
+    REL(out1)
+    REL(value1)
+    value2 = fn_800A6B68(1, id2);
+    a = VariantInt(&value2);
+    b = VariantInt(&arg0->b);
+    out2.obj = 0; out2.value.i = a + b; out2.type = 0;
+    fn_800A6BDC(1, id2, &out2);
+    REL(out2)
+    REL(value2)
     handle = fn_80095D1C(0x1011);
     fn_802143DC(handle, VariantInt(&arg0->a), VariantInt(&arg0->b));
     empty.obj = 0; empty.value.i = 0; empty.type = 0;
