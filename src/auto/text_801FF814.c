@@ -501,7 +501,7 @@ void fn_80200400(void *arg0) {
     }
 }
 
-s32 fn_802158B4(f32);
+u8 fn_802158B4(f32);
 f32 fn_8039DFA8(s32);
 f32 fn_8039DFF4(s32);
 void fn_80362998(s32, s32);
@@ -517,8 +517,8 @@ void fn_80200490(s32 arg0, s32 arg1)
   f32 *p;
   s32 i;
   u8 alpha;
-  f32 y;
-  f32 x;
+  f32 yy;
+  f32 xx;
   f32 height;
   f32 width;
   f32 radius;
@@ -549,15 +549,15 @@ void fn_80200490(s32 arg0, s32 arg1)
         p[0] = cx;
         p[1] = cy;
         p[2] = z;
-        y = (radius * fn_8039DFA8(angle)) + cy;
+        yy = (radius * fn_8039DFA8(angle)) + cy;
         p[6] = (radius * fn_8039DFF4(angle)) + cx;
         next = (i + 1) << 11;
-        p[7] = y;
+        p[7] = yy;
         p[8] = z;
-        y = (radius * fn_8039DFA8(next)) + cy;
-        x = (radius * fn_8039DFF4(next)) + cx;
-        p[12] = x;
-        p[13] = y;
+        yy = (radius * fn_8039DFA8(next)) + cy;
+        xx = (radius * fn_8039DFF4(next)) + cx;
+        p[12] = xx;
+        p[13] = yy;
         p[14] = z;
         p[3] = p[0] / width;
         p[4] = p[1] / height;
@@ -565,8 +565,8 @@ void fn_80200490(s32 arg0, s32 arg1)
         p[9] = p[6] / width;
         p[10] = p[7] / height;
         ((u32 *) p)[11] = color;
-        p[15] = x / width;
-        p[16] = y / height;
+        p[15] = xx / width;
+        p[16] = yy / height;
         ((u32 *) p)[17] = color;
         ++i;
         angle += 0x800;
@@ -576,7 +576,7 @@ void fn_80200490(s32 arg0, s32 arg1)
       fn_80362998(lbl_805709A0, M2C_FIELD(arg0, s32 *, 0xA8));
       fn_80362420(base, 96, 3, 1);
     }
-      }
+  }
 }
 void fn_802006A8(s32 arg0, s32 arg1) {
     void fn_80200490(s32, s32);
