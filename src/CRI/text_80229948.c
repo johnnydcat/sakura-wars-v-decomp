@@ -2689,14 +2689,14 @@ fn_8022ED38(M2C_FIELD(p,void**,4),(s32)(device+16),M2C_FIELD(p,s32*,0x30),sp14,(
 if(fn_8022F074(M2C_FIELD(p,void**,4))==4){fn_8022EE88(M2C_FIELD(p,void**,4));status=-1;}else status=0;
 }
 if(status<0){
-{ void *entry; struct { s32 n; } index; u16 serial;
-index.n=lbl_8044ED58%16; entry=lbl_8044EC38+index.n*16;
+{
+index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 serial=M2C_FIELD(lbl_8044ED38,u16*,6)+1;
 M2C_FIELD(entry,u8*,0)=3;M2C_FIELD(entry,u8*,1)=0;
 M2C_FIELD(entry,u16*,2)=serial;
 M2C_FIELD(entry,s32*,4)=(s32)p;M2C_FIELD(entry,s32*,8)=-1;
 M2C_FIELD(lbl_8044ED38,u16*,6)=serial;
-M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index.n+1;
+M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index+1;
 }
 if(p){
 for(;;){
@@ -2707,22 +2707,22 @@ fn_8022CC3C();
 if((s32)M2C_FIELD(p,u8*,1)==2)fn_8022BF7C(p);
 if(M2C_FIELD(p,void**,4)){M2C_FIELD(p,u8*,0)=0;handle=M2C_FIELD(p,void**,4);M2C_FIELD(p,void**,4)=0;fn_8022EE88(handle);fn_8022EA50(handle);}
 memset(p,0,0x34);
-{ void *entry; struct { s32 n; } index; u16 serial;
-index.n=lbl_8044ED58%16; entry=lbl_8044EC38+index.n*16;
+{
+index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 M2C_FIELD(entry,u8*,0)=3;M2C_FIELD(entry,u8*,1)=1;
 M2C_FIELD(entry,u16*,2)=M2C_FIELD(lbl_8044ED38,u16*,6);
 M2C_FIELD(entry,s32*,4)=(s32)p;M2C_FIELD(entry,s32*,8)=-1;
-M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index.n+1;
+M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index+1;
 }
 }
 p=0;
 }}
-{ void *entry; struct { s32 n; } index; u16 serial;
-index.n=lbl_8044ED58%16; entry=lbl_8044EC38+index.n*16;
+{
+index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 M2C_FIELD(entry,u8*,0)=2;M2C_FIELD(entry,u8*,1)=1;
 M2C_FIELD(entry,u16*,2)=M2C_FIELD(lbl_8044ED38,u16*,4);
 M2C_FIELD(entry,s32*,4)=(s32)arg0;M2C_FIELD(entry,s32*,8)=arg1;
-M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index.n+1;
+M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index+1;
 }
 fn_802371E8();return p;
 }
@@ -8007,7 +8007,7 @@ return value;
 void fn_802364F4(void *arg0) {
  s32 fn_802335FC();
  u16 *src=M2C_FIELD(arg0,u16 **,0x48);
- u16 *left,*right;
+ struct {u16 *value;} left; u16 *right;
  s32 offset;
  u16 *base;
  s32 i,n;
@@ -8018,12 +8018,12 @@ void fn_802364F4(void *arg0) {
  if(n>M2C_FIELD(arg0,s32 *,0x6C)) n=M2C_FIELD(arg0,s32 *,0x6C);
  if(n>M2C_FIELD(arg0,s32 *,0x4C)) n=M2C_FIELD(arg0,s32 *,0x4C);
  base=M2C_FIELD(arg0,u16 **,0x5C);
- left=base+offset;
+ left.value=base+offset;
  if(M2C_FIELD(arg0,s8 *,0xE)==2){
  right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset);
- for(i=0;i<n;i++){left[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
+ for(i=0;i<n;i++){left.value[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
  }else{
- for(i=0;i<n;i++) left[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
+ for(i=0;i<n;i++) left.value[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
  }
  { s32 bytes=n*2; s32 channels=M2C_FIELD(arg0,s8 *,0xE); M2C_FIELD(arg0,s32 *,0x90)=n; bytes = (u32)channels * (u32)bytes; M2C_FIELD(arg0,s32 *,4)=2; M2C_FIELD(arg0,s32 *,0x94)=bytes; }
  }
@@ -22221,16 +22221,16 @@ s8 *ip;
 s8 *t1;
 s8 *t2;
 s32 off;
-s32 i;
+struct { s32 n; } index;
 s32 j;
 work=lbl_80471DA8;
 perm=lbl_803D1258;
-for(i=0;i<64;i++) tbl[i]=i;
+for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
 ip=tbl;
 t1=(s8*)(perm+0x20);
 t2=(s8*)(perm+0x60);
 off=0;
-for(i=0;i<8;i++) {
+for(index.n=0;index.n<8;index.n++) {
 u8 *dst=(u8*)(arg0+off);
 dst[0x1120]=tbl[t1[0]]; work[ip[0]]=t2[0];
 dst[0x1121]=tbl[t1[1]]; work[ip[1]]=t2[1];
@@ -22438,28 +22438,29 @@ void fn_80255FE8(s32 arg0) {
 
 #pragma global_optimizer on
 #pragma push
+#pragma global_optimizer off
 #pragma opt_propagation off
 M2C_UNK fn_80256028(s32 arg0) {
-    s32 *entries = (s32 *)(arg0 + 0xAD8);
-    s32 buffer = arg0 + 0x380;
+    u32 base = (u32) arg0 + 0xAD8;
+    u32 buffer = (u32) arg0 + 0x380;
     s32 mode = 4;
 
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
     M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    entries[0] = buffer;
-    entries[2] = buffer;
-    entries[4] = buffer;
-    entries[6] = buffer;
-    entries[8] = buffer;
-    entries[10] = buffer;
-    entries[1] = 8;
-    entries[3] = 8;
-    entries[5] = 8;
-    entries[7] = 8;
-    entries[9] = 8;
-    entries[11] = 8;
+    M2C_FIELD((void *) base, s32 *, 0x0) = buffer;
+    M2C_FIELD((void *) base, s32 *, 0x8) = buffer;
+    M2C_FIELD((void *) base, s32 *, 0x10) = buffer;
+    M2C_FIELD((void *) base, s32 *, 0x18) = buffer;
+    M2C_FIELD((void *) base, s32 *, 0x20) = buffer;
+    M2C_FIELD((void *) base, s32 *, 0x28) = buffer;
+    M2C_FIELD((void *) base, s32 *, 0x4) = 8;
+    M2C_FIELD((void *) base, s32 *, 0xC) = 8;
+    M2C_FIELD((void *) base, s32 *, 0x14) = 8;
+    M2C_FIELD((void *) base, s32 *, 0x1C) = 8;
+    M2C_FIELD((void *) base, s32 *, 0x24) = 8;
+    M2C_FIELD((void *) base, s32 *, 0x2C) = 8;
 }
 #pragma pop
 #pragma global_optimizer off
@@ -28935,113 +28936,104 @@ void fn_8026BCBC(void *arg0, s32 arg1) {
 
 #pragma use_lmw_stmw on
 void fn_8026BE60(s16 *blk) {
-    s16 *p;
+    struct {s16 *p;} cursor;
     s32 i;
     s32 x7, x6, x5, x4, x3, x2, x1, x0;
     s32 z13, z12, z11, z10, z5;
     s32 t13, t12, t11, t10, t3, t2, t1, t0;
     s32 tmp7, tmp6, tmp5, tmp4;
     u32 dc;
-    s32 odd1, odd3, even2, odd2;
 
-    p = blk;
-    for (i = 0; i < 8; i++, p += 8) {
-        x1 = p[1];
-        x0 = p[0];
-        if (x1 == 0 && (((u32 *)p)[1] | ((u32 *)p)[2] | ((u32 *)p)[3]) == 0) {
+    cursor.p = blk;
+    for (i = 0; i < 8; i++, cursor.p += 8) {
+        x1 = cursor.p[1];
+        x0 = cursor.p[0];
+        if (x1 == 0 && (((u32 *)cursor.p)[1] | ((u32 *)cursor.p)[2] | ((u32 *)cursor.p)[3]) == 0) {
             if (x0 != 0) {
                 dc = (x0 << 16) | (u16)x0;
-                ((u32 *)p)[3] = dc;
-                ((u32 *)p)[2] = dc;
-                ((u32 *)p)[1] = dc;
-                ((u32 *)p)[0] = dc;
+                ((u32 *)cursor.p)[3] = dc;
+                ((u32 *)cursor.p)[2] = dc;
+                ((u32 *)cursor.p)[1] = dc;
+                ((u32 *)cursor.p)[0] = dc;
             }
             continue;
         }
-        x7 = p[7];
-        x3 = p[3];
-        x5 = p[5];
-        x2 = p[2];
-        x6 = p[6];
-        x4 = p[4];
+        x7 = cursor.p[7];
+        x3 = cursor.p[3];
+        x5 = cursor.p[5];
+        x2 = cursor.p[2];
+        x6 = cursor.p[6];
+        x4 = cursor.p[4];
         z12 = x1 - x7;
         z10 = x5 - x3;
         z13 = x3 + x5;
         z11 = x1 + x7;
-        odd1 = z12 * 0x11518;
         z5 = (z10 - z12) * 0xC3EF;
-        odd3 = z10 * 0x29CF6;
-        even2 = (x2 - x6) * 0x16A0A;
-        odd2 = (z11 - z13) * 0x16A0A;
         tmp7 = (z13 + z11) << 16;
-        tmp6 = odd1 - z5 - tmp7;
-        tmp5 = odd2 - tmp6;
-        tmp4 = -((z5 - odd3) + tmp5);
+        tmp6 = z12 * 0x11518 - z5 - tmp7;
+        tmp5 = (z11 - z13) * 0x16A0A - tmp6;
+        tmp4 = -((z5 - z10 * 0x29CF6) + tmp5);
 
         x0 <<= 16;
         x4 <<= 16;
         t10 = x0 + x4;
         t11 = x0 - x4;
         t13 = (x6 + x2) << 16;
-        t12 = even2 - t13;
+        t12 = (x2 - x6) * 0x16A0A - t13;
         t0 = t10 + t13;
         t3 = t10 - t13;
         t1 = t11 + t12;
         t2 = t11 - t12;
 
-        p[0] = (t0 + tmp7 + 0x8000) >> 16;
-        p[1] = (t1 + tmp6 + 0x8000) >> 16;
-        p[2] = (t2 + tmp5 + 0x8000) >> 16;
-        p[3] = (t3 + tmp4 + 0x8000) >> 16;
-        p[4] = (t3 - tmp4 + 0x8000) >> 16;
-        p[5] = (t2 - tmp5 + 0x8000) >> 16;
-        p[6] = (t1 - tmp6 + 0x8000) >> 16;
-        p[7] = (t0 - tmp7 + 0x8000) >> 16;
+        cursor.p[0] = (t0 + tmp7 + 0x8000) >> 16;
+        cursor.p[1] = (t1 + tmp6 + 0x8000) >> 16;
+        cursor.p[2] = (t2 + tmp5 + 0x8000) >> 16;
+        cursor.p[3] = (t3 + tmp4 + 0x8000) >> 16;
+        cursor.p[4] = (t3 - tmp4 + 0x8000) >> 16;
+        cursor.p[5] = (t2 - tmp5 + 0x8000) >> 16;
+        cursor.p[6] = (t1 - tmp6 + 0x8000) >> 16;
+        cursor.p[7] = (t0 - tmp7 + 0x8000) >> 16;
     }
 
-    p = blk;
+    cursor.p = blk;
     i = 8;
     while (i--) {
-        x1 = p[8];
-        x7 = p[56];
-        x3 = p[24];
-        x5 = p[40];
-        x2 = p[16];
-        x6 = p[48];
-        x0 = p[0] << 16;
-        x4 = p[32] << 16;
+        x1 = cursor.p[8];
+        x7 = cursor.p[56];
+        x3 = cursor.p[24];
+        x5 = cursor.p[40];
+        x2 = cursor.p[16];
+        x6 = cursor.p[48];
+        x0 = cursor.p[0] << 16;
+        x4 = cursor.p[32] << 16;
         z12 = x1 - x7;
         z10 = x5 - x3;
         z13 = x3 + x5;
         z11 = x1 + x7;
-        odd1 = z12 * 0x11518;
         z5 = (z10 - z12) * 0xC3EF;
-        odd3 = z10 * 0x29CF6;
-        even2 = (x2 - x6) * 0x16A0A;
-        odd2 = (z11 - z13) * 0x16A0A;
         tmp7 = (z13 + z11) << 16;
-        tmp6 = odd1 - z5 - tmp7;
-        tmp5 = odd2 - tmp6;
-        tmp4 = -((z5 - odd3) + tmp5);
+        tmp6 = z12 * 0x11518 - z5 - tmp7;
+        tmp5 = (z11 - z13) * 0x16A0A - tmp6;
+        tmp4 = -((z5 - z10 * 0x29CF6) + tmp5);
 
         t10 = x0 + x4;
         t11 = x0 - x4;
         t13 = (x6 + x2) << 16;
-        t12 = even2 - t13;
+        t12 = (x2 - x6) * 0x16A0A - t13;
         t0 = t10 + t13;
         t3 = t10 - t13;
         t1 = t11 + t12;
         t2 = t11 - t12;
 
-        p[0] = (t0 + tmp7 + 0x200000) >> 22;
-        p[8] = (t1 + tmp6 + 0x200000) >> 22;
-        p[16] = (t2 + tmp5 + 0x200000) >> 22;
-        p[24] = (t3 + tmp4 + 0x200000) >> 22;
-        p[32] = (t3 - tmp4 + 0x200000) >> 22;
-        p[40] = (t2 - tmp5 + 0x200000) >> 22;
-        p[48] = (t1 - tmp6 + 0x200000) >> 22;
-        p[56] = (t0 - tmp7 + 0x200000) >> 22;
-        p++;
+        cursor.p[0] = (t0 + tmp7 + 0x200000) >> 22;
+        cursor.p[8] = (t1 + tmp6 + 0x200000) >> 22;
+        cursor.p[16] = (t2 + tmp5 + 0x200000) >> 22;
+        cursor.p[24] = (t3 + tmp4 + 0x200000) >> 22;
+        cursor.p[32] = (t3 - tmp4 + 0x200000) >> 22;
+        cursor.p[40] = (t2 - tmp5 + 0x200000) >> 22;
+        cursor.p[48] = (t1 - tmp6 + 0x200000) >> 22;
+        cursor.p[56] = (t0 - tmp7 + 0x200000) >> 22;
+        cursor.p++;
     }
 }
 
