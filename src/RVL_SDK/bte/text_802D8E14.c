@@ -2359,12 +2359,12 @@ void fn_802DCD18(u8 *p, const u8 *q) {
     u8 status;
     u8 sp8;
     s16 *buf;
-    u8 active;
+    struct { u8 value; } active;
     status = 0x10;
-    active = p[0x15];
+    active.value = p[0x15];
     p[0x14] = q[0xE];
     p[0x1B] = q[0xF];
-    if (active != 0) {
+    if (active.value != 0) {
         status = 0;
         if ((u8)lbl_80570448 >= 5U) fn_802D8780((void *)0x504, lbl_8041AC00);
         if (p[0x16] == 0xFF) {
@@ -7785,10 +7785,10 @@ t[39]=0;t[40]=0;t[41]=(void *)fn_802EAE3C;t[42]=(void *)fn_802EAF4C;
 }
 #pragma pop
 
+void *memcpy(void *, const void *, u32);
 #pragma push
 #pragma always_inline on
 static inline void CopyBd6_802EA5B4(u8 *dst, const void *src) {
-  void *memcpy(void *, const void *, u32);
   memcpy(dst, src, 6);
 }
 #pragma global_optimizer off
@@ -16714,8 +16714,8 @@ void fn_803006AC(u16 handle, u32 reason) {
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xa0001, msg + 0xB0, handle);
     } else if (reason == 0 && conn->state == 1) {
-        { u8 state=2; u8 *control=lbl_804DCBA0; conn->state=state;
-        fn_802F16D4(handle, control); }
+        { struct {u8 value;} state; state.value=2; *(u8 *)conn=state.value; }
+        fn_802F16D4(handle, lbl_804DCBA0 + 0);
         if ((lbl_804DCBA0 + 0)[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
     } else {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87C0((void *)0xa0001, msg + 0x108, reason, conn->handle);
