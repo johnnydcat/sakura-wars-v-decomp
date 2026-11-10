@@ -40144,12 +40144,12 @@ static inline u64 GetTime802811F4(void *arg0) {
         cb = M2C_FIELD(arg0, void (**)(s32, s32 *, s32 *), 0x107C);
         if (cb != NULL) {
             cb(M2C_FIELD(arg0, s32 *, 0x1090), &spC, &sp8);
-            lbl_8048A000 = (u64)spC;
-            return (u64)sp8;
+            lbl_8048A000 = (u64)sp8;
+            return (u64)spC;
         }
     }
     lbl_8048A000 = (u64)M2C_FIELD(lbl_80477270, s32 *, 0x1A8);
-    return (u64)((s32)M2C_FIELD(lbl_80477270, s32 *, 0x19C) * (s32)M2C_FIELD(lbl_80477270, s32 *, 0x1AC));
+    return M2C_FIELD(lbl_80477270, s32 *, 0x19C);
 }
 
 u64 fn_802811F4(void *arg0) {
