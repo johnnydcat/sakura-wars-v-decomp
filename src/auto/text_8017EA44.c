@@ -5,6 +5,8 @@ typedef struct Record17EA44 { u32 a,b,c; } Record17EA44;
 #pragma cplusplus on
 class TableOwner17EA44 {};
 typedef void (TableOwner17EA44::*Member17EA44)();
+typedef struct Dst17EA44 { Member17EA44 m; u8 pad[16]; } Dst17EA44;
+typedef struct Tab17EA44 { u8 head[8]; Dst17EA44 d[33]; u8 gap[0x6C]; Member17EA44 s[33]; } Tab17EA44;
 #pragma cplusplus reset
 extern u8 lbl_80404398[];
 
