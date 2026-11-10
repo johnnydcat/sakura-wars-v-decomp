@@ -1180,6 +1180,7 @@ typedef struct HookState {
 } HookState;
 extern HookState lbl_80460E38;
 static s32 lbl_80460E48[0x46];
+typedef struct HookCallbackPtr80244D08 { HookCallback *p; } HookCallbackPtr80244D08;
 static struct HookSlot s_slots[8][6];
 static HookCallback lbl_804611A0[8];
 static s32 s_running[8];
@@ -3416,14 +3417,15 @@ void fn_802451B4(M2C_UNK,s32);void fn_80245DA8(void);void fn_8022D2CC(void);void
 void fn_80241900(void);M2C_UNK fn_80242720(void);void fn_80243A74(void);void fn_802371E0(void);void fn_802371B0(void);
 void fn_80244ED8(s32);M2C_UNK fn_802305E0(s32);
 extern u8 lbl_803CAFF8[];
-Unk8022CEE0 *state=&lbl_80450E10;
+struct { Unk8022CEE0 *p; } state;
 u8 *p;s32 i;s32 n;
-p=(u8 *)state;
-n=state->count;
+state.p=&lbl_80450E10;
+p=(u8 *)state.p;
+n=state.p->count;
 if(n<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));}
-else if(--state->count==0){
+else if(--state.p->count==0){
 fn_80230878();fn_80249860();fn_802299FC();fn_8022E7CC();fn_8023FD20();fn_802371DC();
-fn_802451B4(2,1);fn_802451B4(4,state->unk10);fn_802451B4(5,state->unk8);
+fn_802451B4(2,1);fn_802451B4(4,state.p->unk10);fn_802451B4(5,state.p->unk8);
 fn_80245DA8();fn_8022D2CC();fn_80237FB0();fn_80241900();fn_80242720();fn_80243A74();fn_802371E0();fn_802371B0();
 p+=0x20;
 for(i=0;i<16;i++,p+=0xC4){if((s8)*p!=0){fn_80244ED8((s32)(lbl_803CAFF8+0x7E));fn_802305E0((s32)p);}}
@@ -14308,11 +14310,12 @@ void fn_80244D04(void *arg0) {
 #pragma opt_propagation off
 M2C_UNK fn_80244D08(void) {
  extern HookState lbl_80460E38;
+ extern s32 lbl_80460E48[];
  HookState *state = &lbl_80460E38;
  if (state->callbacks[0].fn) {
- state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
- if (state->depth == 0) state->state = 1;
- return state->depth++;
+   state->callbacks[0].fn(lbl_80460E48[1]);
+   if (state->depth == 0) state->state = 1;
+   return state->depth++;
  }
 }
 #pragma pop
@@ -17341,7 +17344,7 @@ void fn_8024B788(s32 arg0) {
     base[0x312] = arg0;
     base[0x313] = arg0 + 0x1000;
     base[0x314] = arg0 + 0x2000;
-    fn_8024B954(&lbl_8046D908, lbl_8046D908[1], lbl_8046D908[2]);
+    fn_8024B954(&lbl_8046D908[0][0], &lbl_8046D908[1][0], &lbl_8046D908[2][0]);
     fn_8024B7D4();
 }
 #pragma pop
@@ -40370,7 +40373,7 @@ extern const char lbl_803D2114[];extern s32 lbl_804761A0;
 char text[256];
 U64Pair elapsed;
 s64 latest;
-s64 predicted,amount,steps,shift,average, input;
+s64 predicted,delta,limit,amount,steps,shift,average, input;
 u32 *log=lbl_8048A008;
 s32 i,sum,mean,difference,length,value,previous,count,index;
 s64 t,rate,out,in;
@@ -40403,7 +40406,6 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  M2C_FIELD(arg0,s32*,0x1A0)++;
  }
 }else if(M2C_FIELD(arg0,s32*,0xC)==1){
- s64 delta,limit;
  delta=arg1->a-predicted;
  limit=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x148)/M2C_FIELD(arg0,s64*,0x150);
  if((delta<0?-delta:delta)>limit){
@@ -43811,26 +43813,27 @@ void fn_80289254(void) {
 #pragma scheduling off
 #pragma optimization_level 3
 #pragma optimization_level 4
-s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_8028AEDC(s32, s32, s32);
+#pragma opt_propagation off
+M2C_UNK fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_8028AEDC(s32, s32, s32);
     s32 mode;
 
     switch (arg2) {
     case 0:
         mode = 0;
-        goto tail;
+        break;
     case 1:
         mode = 1;
-        goto tail;
+        break;
     case 2:
         mode = 2;
-        goto tail;
+        break;
     default:
         return -0xCD;
     }
-tail:
     return fn_8028AEDC(arg0, arg1, mode);
 }
+#pragma opt_propagation reset
 #pragma optimization_level 4
 #pragma scheduling reset
 
@@ -45778,8 +45781,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
         lbl_8057010C = -0x68;
         return -0x68;
     }
-    obj = (u8 *) fn_8028C014((s8 *) arg0, arg1);
-    if (obj == NULL) {
+    if ((obj = (u8 *) fn_8028C014((s8 *) arg0, arg1)) == NULL) {
         const u8 *a = lbl_803D2B50 + 0x4B;
         const u8 *b = lbl_803D2B50 + 0x1A;
         if (!lbl_80570108) { lbl_8057010C = -203; return -203; }
