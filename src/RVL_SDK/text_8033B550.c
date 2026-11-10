@@ -163,8 +163,6 @@ typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; 
 typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
 typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
 PlayRecordWork lbl_804EEE20;
-u64 OSGetTime(void);
-static inline void PlayRecordStamp_80355790(PlayRecordData *rec) { u32 sum; s32 i; u32 *p; rec->time=OSGetTime(); sum=0; p=rec->data; for(i=0;i<31;i++)sum+=*p++; rec->checksum=sum; }
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
