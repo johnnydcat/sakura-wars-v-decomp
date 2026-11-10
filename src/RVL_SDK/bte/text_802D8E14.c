@@ -14560,7 +14560,7 @@ void fn_802FB3DC(void *arg0, s32 arg1, M2C_UNK arg2, u16 arg3) {
     fn_802FA1A8(temp, 0xB, (M2C_UNK) &sp8);
 }
 
-typedef M2C_UNK Ret802FBCE0;
+typedef void Ret802FBCE0;
 void fn_802FB44C(void *arg0,s32 arg1,s32 arg2) {
  Ret802FBCE0 fn_802FBCE0(void*,s32,s32,s32,s32,s32);
  M2C_UNK fn_802FD1EC(void*,s32);
