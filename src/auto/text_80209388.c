@@ -2962,6 +2962,7 @@ skip:
     REL(empty)
 #undef REL
 }
+#pragma scheduling reset
 #pragma opt_lifetimes reset
 
 #pragma dont_inline off
