@@ -2,7 +2,7 @@
 #include "common.h"
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
-typedef u8 *Arg802E9ADC;
+typedef const u8 *Arg802E9ADC;
 typedef u16 BteHandleC0E4;
 typedef void *BteArg784C;
 typedef u32 BteArgE180;
@@ -7406,7 +7406,7 @@ void fn_802E99DC(u8 *arg0) {
 
 #pragma push
 #pragma scheduling 750
-void fn_802E9ADC(u8 *arg0)
+void fn_802E9ADC(Arg802E9ADC arg0)
 {
   void *memcpy(void *, const void *, u32);
   u8 status;
@@ -11869,14 +11869,16 @@ void fn_802F521C(s32 arg0) {
  u8 *next;
  u8 *queue=lbl_804DBFA0+0x7c0;
  u32 timeout;
+ u16 *tp;
  if(M2C_FIELD(queue,u16*,8)) {
  if(!arg0) {fn_802D8E00(lbl_804DBFA0+0x7cc);if(lbl_804DBFA0[0]>=2U)fn_802D8780((void*)0x80001,lbl_8041EAFC);}
  else if(lbl_804DBFA0[0]>=2U)fn_802D8780((void*)0x80001,lbl_8041EB10);
  p=(u8*)fn_802D64D0((s32*)queue);
  while(p) {
  next=fn_802D64E0(p);
- if(!arg0 || !(timeout=M2C_FIELD(p,u16*,6)) || (timeout=timeout-1,M2C_FIELD(p,s16*,6)=timeout,(s16)timeout==0)) {
- fn_802D6400(queue,p);M2C_FIELD(p,u16*,6)=0xffff;fn_802F442C(p);
+ tp=(u16*)(p+6);
+ if(!arg0 || !(timeout=*tp) || (timeout=timeout-1,*tp=timeout,(u16)timeout==0)) {
+ fn_802D6400(queue,p);*tp=0xffff;fn_802F442C(p);
  }
  p=next;
  }
