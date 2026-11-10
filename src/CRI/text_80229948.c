@@ -15922,7 +15922,6 @@ void fn_8024935C(void) {
     extern void fn_80249188();
     extern void fn_80249230();
     extern void fn_80249288();
-    s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
     s32 fn_80353450();
     s32 fn_803547B0();
     M2C_UNK fn_803546C0(s32, s32);
@@ -15939,13 +15938,17 @@ void fn_8024935C(void) {
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    fn_80353A10(p + 0x1E, fn_80249158, 0, stack + 0x1000, 0x1000, thread[1], 1);
+    stack += 0x1000;
+    fn_80353A10(p + 0x1E, fn_80249158, 0, stack, 0x1000, thread[1], 1);
     stack = (u8 *)(p + 0x744);
-    fn_80353A10(p + 0x67E, fn_80249188, 0, stack + 0x2000, 0x2000, thread[3], 1);
+    stack += 0x2000;
+    fn_80353A10(p + 0x67E, fn_80249188, 0, stack, 0x2000, thread[3], 1);
     stack = (u8 *)(p + 0x100A);
-    fn_80353A10(p + 0xF44, fn_80249230, 0, stack + 0x2000, 0x2000, thread[4], 1);
+    stack += 0x2000;
+    fn_80353A10(p + 0xF44, fn_80249230, 0, stack, 0x2000, thread[4], 1);
     stack = (u8 *)(p + 0x180A);
-    fn_80353A10(p + 0xE6, fn_80249288, 0, stack + 0x2000, 0x2000, thread[6], 1);
+    stack += 0x2000;
+    fn_80353A10(p + 0xE6, fn_80249288, 0, stack, 0x2000, thread[6], 1);
     lbl_8046A1C0[0] = fn_80353450();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
@@ -34826,6 +34829,7 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
 }
 
 #pragma use_lmw_stmw on
+#pragma opt_propagation off
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
