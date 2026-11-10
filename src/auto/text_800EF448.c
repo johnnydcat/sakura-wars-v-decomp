@@ -40731,34 +40731,6 @@ f32 fn_800B4758(s32);
 M2C_UNK fn_801CE010(void *, void *);
 M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
 }
-static inline void Collect_8013AC4C(void *arg0, u32 *count, void **list) {
-    extern s32 lbl_8056FFBC;
-    u32 i;
-    u32 n;
-    void **src;
-    void *o;
-    void *owner;
-    void *base2;
-    s32 flag;
-    *count = 0;
-    i = 0;
-    base2 = (void *)lbl_8056FFBC;
-    n = M2C_FIELD(base2, u32 *, 0x3B4);
-    src = (void **)((s8 *)base2 + 0x228);
-    for (; i < n; i++, src++) {
-        o = *src;
-        M2C_FIELD(o, u32 *, 0xA4) &= ~0x01000000;
-        owner = M2C_FIELD(arg0, void **, 0x2C);
-        if (owner != o && M2C_FIELD(owner, u32 *, 0x454) == M2C_FIELD(o, u32 *, 0x454)) {
-            flag = fn_801CC084(M2C_FIELD(o, s32 *, 0x94)) == 0;
-            if (flag) {
-                M2C_FIELD(o, u32 *, 0xA4) |= 0x01000000;
-                list[*count] = o;
-                (*count)++;
-            }
-        }
-    }
-}
 extern "C" void fn_8013AC4C(void *arg0) {
     extern s32 lbl_8056FF88, lbl_8056FF18;
     extern s32 lbl_8056FFBC, lbl_8056FF6C;
