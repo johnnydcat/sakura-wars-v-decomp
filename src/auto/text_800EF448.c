@@ -20530,8 +20530,8 @@ static inline void fn_80112058_reset(s32 count, void **items) {
 void *fn_80112058(void *arg0) {
  M2C_UNK fn_8018C9F0(void *);
  extern const f32 lbl_805727E0;
- s32 count;
- void **items;
+ struct { void **p; } items;
+ struct { s32 n; } count;
  u32 i;
  fn_8018C9F0(arg0);
  M2C_FIELD(arg0, void **, 0x10) = lbl_803FC1E0;
@@ -20539,12 +20539,12 @@ void *fn_80112058(void *arg0) {
  M2C_FIELD(arg0, s32 *, 0x88) = 0;
  M2C_FIELD(arg0, f32 *, 0x8C) = lbl_805727E0;
  i = 0;
- count = M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0);
- items = (void **)((u8 *)lbl_8056FFBC + 0xBB4);
- for (; i < (u32)count; i++) {
+ items.p = (void **)((u8 *)lbl_8056FFBC + 0xBB4);
+ count.n = M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0);
+ for (; i < (u32)count.n; i++) {
  void *item;
- M2C_FIELD(items[i], s32 *, 0xEC) = 0;
- item = items[i];
+ M2C_FIELD(items.p[i], s32 *, 0xEC) = 0;
+ item = items.p[i];
  M2C_FIELD(item, u32 *, 0xA4) |= 0x02000000;
  M2C_FIELD(item, u32 *, 0xB0) |= 0x40;
  }
