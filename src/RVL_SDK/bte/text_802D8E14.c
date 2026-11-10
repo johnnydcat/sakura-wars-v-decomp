@@ -4063,7 +4063,7 @@ s32 fn_802E13A0(u8 arg0,u8 arg1) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_store_scheduling off
+#pragma scheduling 601
 void fn_802E1490(void *arg0) {
 void *fn_802D5BC0(s32);
 void fn_802D8D90(void *,s16,s32);
@@ -4120,12 +4120,11 @@ break;
 case 2:
 count=lbl_804D8ED8[0x64F];
 count=count-1;
-if((u8)count==0) {
 lbl_804D8ED8[0x64F]=count;
+if((u8)count==0) {
 lbl_804D8ED8[0x64E]=0; lbl_804D8ED8[0x64F]=5;
 fn_802D8D90(lbl_804D8ED8+0x574,1,4); fn_802ECB20();
 } else {
-lbl_804D8ED8[0x64F]=count;
 fn_802D8D90(lbl_804D8ED8+0x574,1,1);
 p=fn_802D5BC0(2); if(p) fn_802ED698(p);
 }
@@ -4133,12 +4132,11 @@ break;
 case 3:
 count=lbl_804D8ED8[0x64F];
 count=count-1;
-if((u8)count==0) {
 lbl_804D8ED8[0x64F]=count;
+if((u8)count==0) {
 lbl_804D8ED8[0x64E]=0; lbl_804D8ED8[0x64F]=5;
 fn_802D8D90(lbl_804D8ED8+0x574,1,4); fn_802ECB20();
 } else {
-lbl_804D8ED8[0x64F]=count;
 fn_802D8D90(lbl_804D8ED8+0x574,1,1);
 fn_802ED5DC(); fn_802ED6C0(); fn_802E49E4();
 }
