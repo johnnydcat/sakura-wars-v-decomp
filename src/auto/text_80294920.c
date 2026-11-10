@@ -404,7 +404,7 @@ struct VAlloc {
 struct VObj {
     virtual void slot0();
     virtual void slot1();
-    virtual bool slot2(s32, s32);
+    virtual s32 slot2(s32, s32);
     virtual void slot3();
     virtual void slot4();
     virtual void slot5();
@@ -726,31 +726,13 @@ void fn_80295400(void *arg0, s16 arg1) {
 #pragma optimization_level 4
 #pragma opt_propagation on
 #pragma push
-#pragma opt_lifetimes off
-#pragma opt_propagation off
+#pragma scheduling 750
 extern "C" void fn_80295460(void *arg0) {
  M2C_UNK fn_80296FC0(void *,void *,s32);
  U16Pair buf[12];
- s32 inner;
  ScopedInterruptLock outer;
- void *obj;
  if(M2C_FIELD(arg0,void **,0)==NULL) {return;}
- inner=OSDisableInterrupts();
- obj=M2C_FIELD(arg0,void **,0);
- if(obj==NULL) OSRestoreInterrupts(inner);
- else {
- u16 *dst;
- s32 nv;
- nv = M2C_FIELD(arg0,volatile u16 *,8);
- dst = (u16 *)((u8 *)M2C_FIELD(arg0,void * volatile *,0) + 0x92);
- nv += M2C_FIELD(obj,s16 *,0x94)*0x60;
- M2C_FIELD(arg0,volatile u16 *,8)=nv;
- *dst=M2C_FIELD(arg0,volatile u16 *,8);
- M2C_FIELD(M2C_FIELD(arg0,void **,0),u16 *,0x94)=0;
- obj=M2C_FIELD(arg0,void **,0);
- M2C_FIELD(obj,u32 *,0x1C)|=0x100;
- OSRestoreInterrupts(inner);
- }
+ StopVoiceRamp(arg0);
  buf[0].value=M2C_FIELD(arg0,u16 *,0x1e); buf[0].zero=0;
 buf[1].value=M2C_FIELD(arg0,u16 *,0x20); buf[1].zero=0;
 buf[2].value=M2C_FIELD(arg0,u16 *,0x24); buf[2].zero=0;
