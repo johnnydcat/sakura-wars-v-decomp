@@ -4425,6 +4425,12 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 #pragma push
 #pragma scheduling off
 static inline void fn_8022EDE4_sub(u8 *p) {
+    void fn_802371DC(void);
+    void fn_802371E0(void);
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    fn_802371E4();
+    fn_802371DC();
     if ((s32) p[1] == 2 && (s32) p[2] == 1) {
         u8 prev = p[0x4B];
         p[0x4C] = 1;
@@ -4441,28 +4447,18 @@ void fn_8022EDE4(s32 arg0) {
     void fn_802371E0(void);
     void fn_802371E4(void);
     void fn_802371E8(void);
-    u8 *p = (u8 *)arg0;
-    s32 prev;
 
     fn_802371E4();
     fn_802371E4();
     fn_802371DC();
-    if ((s32) p[1] == 2 && (s32) p[2] == 1) {
-        prev = p[0x4B];
-        p[0x4C] = 1;
-        if (prev == 1) {
-            p[0x4B] = 0;
-        }
-    } else {
-        p[1] = 1;
-    }
+    fn_8022EDE4_sub((u8 *)arg0);
     fn_802371E0();
     fn_802371E8();
     fn_802371DC();
-    if ((s32) p[0x4D] == 1) {
-        p[0x4A] = 1;
+    if ((s32) M2C_FIELD(arg0, u8 *, 0x4D) == 1) {
+        M2C_FIELD(arg0, u8 *, 0x4A) = 1;
     }
-    p[0x49] = 0;
+    M2C_FIELD(arg0, u8 *, 0x49) = 0;
     fn_802371E0();
     fn_802371E8();
 }
