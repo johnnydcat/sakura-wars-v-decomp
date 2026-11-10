@@ -12571,10 +12571,6 @@ if(p[0] && M2C_FIELD(p,u16 *,0x28)!=0xFFFF) fn_802F35CC(M2C_FIELD(p,u16 *,0x28),
 }
 
 #pragma global_optimizer off
-static inline void fn_802F6EAC_SetState(u8 *obj, s32 state) {
-    *(s32 *)(obj + 4) = state;
-}
-
 s32 fn_802F6EAC(u8 *arg0) {
     s32 fn_802E60E4(void *);
     s32 fn_802DF1BC(void *,u8,s32);
