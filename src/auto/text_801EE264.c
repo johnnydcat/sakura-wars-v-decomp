@@ -4631,7 +4631,7 @@ extern f32 lbl_80574598;
 void fn_801F7FE8(void *);
 void fn_801F7A9C(void *);
 #pragma opt_propagation on
-void fn_801F7588(s32 arg0, s32 arg1, s32 arg2) {
+void fn_801F7588(Arg801F7588 arg0, s32 arg1, s32 arg2) {
     f32 pos[3];
 
     fn_801F7A9C((void *)arg0);
