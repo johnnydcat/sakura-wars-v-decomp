@@ -1836,9 +1836,9 @@ static inline s32 GetObjPriority(u8 *obj) {
 #pragma opt_loop_invariants off
 s32 fn_8029C3E0(void *arg0, s32 arg1) {
     u8 *node;
+    s32 sum;
     u8 *best;
     u8 *list;
-    s32 sum;
     s32 bestPriority;
     s32 priority;
     s32 value;
@@ -1853,7 +1853,8 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
         node = M2C_FIELD(arg0, u8 **, 4);
         while (node != (list + 4)) {
             u8 *obj = node - 0x108;
-            sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
+            sum = M2C_FIELD(node, u8 *, -0x70);
+            sum += M2C_FIELD(node, s32 *, -0xB8);
             priority = sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
             if (bestPriority > priority) {
                 best = obj;
@@ -1993,10 +1994,17 @@ void *fn_8029C870(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma opt_propagation off
 s32 fn_8029C920(void *arg0) {
- s32 fn_80342610(s32,s32); M2C_UNK fn_803426F0(s32,s32);
- if(fn_80342610(M2C_FIELD(arg0,s32*,0),M2C_FIELD(arg0,s32*,4))==0) return -1;
- if(!appendListNode(arg0)) {fn_803426F0(M2C_FIELD(arg0,s32*,0),0); return -1;}
- return M2C_FIELD(arg0,s32*,4)-1;
+    s32 fn_80342610(s32, s32);
+    M2C_UNK fn_803426F0(s32, s32);
+
+    if (fn_80342610(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4)) == 0) {
+        return -1;
+    }
+    if (!appendListNode(arg0)) {
+        fn_803426F0(M2C_FIELD(arg0, s32 *, 0), 0);
+        return -1;
+    }
+    return M2C_FIELD(arg0, s32 *, 4) - 1;
 }
 #pragma pop
 
