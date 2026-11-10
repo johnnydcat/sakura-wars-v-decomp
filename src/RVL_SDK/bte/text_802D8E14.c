@@ -17701,12 +17701,6 @@ void fn_802E7B34(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma scheduling 750
-static inline void fn_802E7C30_notify(u8 *p,u8 result) {
-if(M2C_FIELD(p,void(**)(void*,u32,u8),4)) {
-M2C_FIELD(p,void(**)(void*,u32,u8),4)(p+0x1C,M2C_FIELD(p,u32*,8),result);
-M2C_FIELD(p,u32*,4)=0;
-}
-}
 void fn_802E7C30(void *arg0,u32 arg1) {
 void *fn_802E0E18(void*); u8 fn_802E8B20(void*); void fn_802E901C(void); void fn_802D8D90(void*,s16,s32);
 extern u8 lbl_8041C8B0[];
