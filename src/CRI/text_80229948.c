@@ -745,6 +745,17 @@ static inline f64 CriIntToDouble8026B944(s32 value) {
 static inline s32 CriFloorCoefficient(f64 x) { if (CriIntToDouble8026B944((s32)x) > x) return (s32)x-1; return (s32)x; }
 static inline s32 CriFloorPlain8026B944(f64 x) { if ((f64)(s32)x > x) return (s32)x-1; return (s32)x; }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CriReverseRow8026B944(s16 *src, s16 *dst) {
+s16 *s=src,*d=dst;
+s32 j;
+for(j=0;j<64;j++) *d++=*s++;
+d=dst;
+for(j=0;j<64;j++) *--s=*d++;
+}
+#pragma pop
 extern const f32 lbl_803CE9C0[12];
 typedef struct CriCoefficientTables { s32 handle; s32 pad4; f64 products[8][8]; s16 scaled1[8][8]; s16 scaled2[8][8]; } CriCoefficientTables;
 extern u8 lbl_80473E58[];
