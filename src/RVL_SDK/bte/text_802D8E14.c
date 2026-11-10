@@ -5247,8 +5247,7 @@ return 3;
 
 #pragma global_optimizer on
 static inline void Fail802E3DC0(u8 *b, s32 err) { void fn_802E4258(s32); b[0x1844]=0; fn_802E4258(err); }
-#pragma push
-#pragma scheduling 7400
+#pragma dont_inline off
 void fn_802E3DC0(const u8 *arg0) {
  extern u8 lbl_8041BE88[];extern const u8 lbl_805753B8[4],lbl_805753BC[4];
  void fn_802E4258(s32);s32 fn_802EB69C(u8*,u8,u8);s32 fn_802EB7A4(s32,u32,u8*,u8,u8);
@@ -5268,7 +5267,7 @@ void fn_802E3DC0(const u8 *arg0) {
  if(base[0x1847]==1){
  status=fn_802E3CDC(base[0x1837],base+0x1838);
  if(status==1){base[0x1847]=2;}
- else{base[0x1844]=0;fn_802E4258(10);}
+ else{Fail802E3DC0(base,10);}
  return;
  }
  base[0x1847]=3;base[0x1844]=0;
@@ -5288,7 +5287,6 @@ void fn_802E3DC0(const u8 *arg0) {
  if(!(u8)fn_802EB69C(lap,base[0x1835],0))fn_802E4258(3);
  }
 }
-#pragma pop
 #pragma push
 #pragma auto_inline on
 #pragma dont_inline off
@@ -13671,7 +13669,7 @@ void fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     void fn_802D87A0(void *, const void *, u32);
     void fn_802D87C0(void *, const void *, u32, u32);
     void fn_802FA0B8(void *, void *);
-    void fn_802F9FC4(void *, u16 *);
+    void fn_802F9FC4();
     void fn_802F7F64(u32);
     u8 *msg = jumptable_8041F1C8;
 
@@ -15963,7 +15961,7 @@ return 0;
 #pragma scheduling 7450
 u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
  u16 i;u8 *length;s32 j;
- *out=0x35; length=++out; out++;
+ *out++=0x35; length=out++;
  for(i=0;i<count;i++,entry+=0x14){
  if(M2C_FIELD(entry,u16*,0)==2){out[0]=0x19;out[1]=M2C_FIELD(entry,u16*,4)>>8;out[2]=M2C_FIELD(entry,u16*,4);out+=3;}
  else if(M2C_FIELD(entry,u16*,0)==4){out[0]=0x1A;out[1]=M2C_FIELD(entry,u32*,4)>>24;out[2]=M2C_FIELD(entry,u32*,4)>>16;out[3]=M2C_FIELD(entry,u32*,4)>>8;out[4]=M2C_FIELD(entry,u32*,4);out+=5;}
