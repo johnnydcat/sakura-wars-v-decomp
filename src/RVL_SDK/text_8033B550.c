@@ -15564,7 +15564,6 @@ void fn_803589D0(s32 result, void *arg1) {
         return;
     }
 }
-#pragma opt_common_subs reset
 #pragma dont_inline off
 
 #pragma global_optimizer reset
