@@ -1656,9 +1656,11 @@ typedef struct {
 void fn_80229948(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  extern u8 lbl_803CA768[]; extern S8044E4F0 lbl_8044E4F0;
- register S8044E4F0 *p=&lbl_8044E4F0;
- s32 count = p->count;
- p->name=lbl_803CA768;
+ S8044E4F0 *p=&lbl_8044E4F0;
+ u8 *name=lbl_803CA768;
+ s32 count;
+ count = p->count;
+ p->name=name;
  if(count==0){memset(p->a,0,0x340);memset(p->b,0,0x400);memset(p->c,0xFF,0x100);memset(p->d,0,0x20);p->e=0;p->f=0;p->g=0;p->h=0;p->i=-1;p->j=1;}
  p->count++;
 }
@@ -12709,14 +12711,12 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  return;
  }
  if(arg1==1) {
- n=M2C_FIELD(arg0,s32*,0xC);
- if(n<arg2)arg2=n;
+ if(M2C_FIELD(arg0,s32*,0xC)<arg2)arg2=M2C_FIELD(arg0,s32*,0xC);
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
  M2C_FIELD(arg0,s32*,0x10)+=arg2;
- n=M2C_FIELD(arg3,s32*,4);
- M2C_FIELD(arg0,s32*,0xC)=remaining-n;
+ M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -14357,7 +14357,8 @@ HookCallback *entry;
 void (*unlock)(s32);
 s32 offset;
 if(state->callbacks[0].fn) {
-state->callbacks[0].fn((&state->callbacks[0])[arg0-arg0].arg);
+HookCallback *cb=state->callbacks;
+cb->fn(cb[0].arg);
 if(state->depth==0) state->state=1;
 state->depth++;
 }
@@ -14373,7 +14374,8 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-state->callbacks[1].fn(state->callbacks[1].arg);
+{HookCallback *cb=state->callbacks+1;
+cb->fn(cb->arg);}
 }
 }
 #pragma opt_common_subs reset
@@ -25144,7 +25146,7 @@ void fn_8025B0C0(s32 arg0) {
     void fn_8025DC58(void);
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
-    extern u8 lbl_80472390[];
+    static u8 lbl_80472390[0x6F0];
     u8 *base = lbl_80472390;
     s32 *p;
 
@@ -25154,7 +25156,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC((s32 *)(base + 0x400) - 0x100);
+    fn_8025C3FC(base);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -44874,10 +44876,11 @@ s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  if(!arg0) return fn_8028FD98(lbl_803D28B0,0x12E,lbl_803D28B0+0x18,0,-101);
  if(M2C_FIELD(arg0,s16 *,0x34)!=1) return fn_8028FD98(lbl_803D28B0,0x131,lbl_803D28B0+0x18,0,-101);
  size=M2C_FIELD(arg0,s32 *,0x18);
- if(arg2==0) goto bounds;
+ if(arg2==0) goto zero;
  if(arg2==1) goto current;
  if(arg2==2) goto end;
  goto invalid;
+ zero: arg1=arg1; goto bounds;
  current: arg1=M2C_FIELD(arg0,s32 *,0x14)+arg1; goto bounds;
  end: arg1=size+arg1; goto bounds;
  invalid: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
