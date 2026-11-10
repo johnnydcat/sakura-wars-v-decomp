@@ -2519,6 +2519,13 @@ void fn_80306710(void) {
 
     MotorState_80570510 = 1;
     switch (lbl_80570524) {
+    case 0: case 3: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
+    case 14: case 16: case 17: case 18: case 19: case 20: case 21: case 22:
+    case 23: case 24: case 25: case 26: case 27: case 28: case 29: case 30:
+    case 31: case 32: case 33: case 34: case 35: case 36: case 37: case 38:
+    case 39: case 40: case 41:
+    default:
+        break;
     case 4:
     case 5:
     case 13:
@@ -3466,6 +3473,7 @@ void fn_80307B20(u32 arg0) {
 }
 #pragma global_optimizer reset
 #pragma global_optimizer reset
+#pragma scheduling on
 
 #pragma dont_inline on
 #pragma global_optimizer reset
@@ -3811,6 +3819,7 @@ s32 __DVDGetCoverStatus(void) {
     void fn_80308E30(s32);
     extern s32 lbl_805704E4;
     extern s64 lbl_80570508;
+    extern u32 lbl_8057050C;
     s32 status;
 
     lbl_805704E4 = 0;
@@ -3821,7 +3830,7 @@ s32 __DVDGetCoverStatus(void) {
         return 0;
     }
     status = fn_8030C3D0();
-    if (__OSGetSystemTime() - lbl_80570508 < (s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100)) {
+    if (__OSGetSystemTime() - (((s64)(*(volatile u32 *)&lbl_80570508) << 32) | (*(volatile u32 *)&lbl_8057050C)) < (s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100)) {
         return 0;
     }
     return (status & 1) ? 1 : 2;
@@ -8591,15 +8600,15 @@ void fn_803125F0(void) {
     u32 nrm;
     u32 cols;
     u32 tex;
-    void *gx;
+    u8 *gx;
 
-    ((volatile GXWritePipe *) 0xCC008000)->byte = 8;
-    gx = __GXData;
-    ((volatile GXWritePipe *) 0xCC008000)->byte = 0x50;
-    ((volatile GXWritePipe *) 0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x14);
-    ((volatile GXWritePipe *) 0xCC008000)->byte = 8;
-    ((volatile GXWritePipe *) 0xCC008000)->byte = 0x60;
-    ((volatile GXWritePipe *) 0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x18);
+    *(volatile u8 *) 0xCC008000 = 8;
+    gx = (u8 *) __GXData;
+    *(volatile u8 *) 0xCC008000 = 0x50;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x14);
+    *(volatile u8 *) 0xCC008000 = 8;
+    *(volatile u8 *) 0xCC008000 = 0x60;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x18);
     if (M2C_FIELD(gx, u8 *, 0x525) != 0) {
         nrm = 2;
     } else {
@@ -8607,10 +8616,10 @@ void fn_803125F0(void) {
     }
     cols = (u32) (33 - __cntlzw((M2C_FIELD(gx, u32 *, 0x14) >> 13) & 0xF)) >> 1;
     tex = (u32) (33 - __cntlzw(M2C_FIELD(gx, u32 *, 0x18) & 0xFFFF)) >> 1;
-    ((volatile GXWritePipe *) 0xCC008000)->byte = 0x10;
-    ((volatile GXWritePipe *) 0xCC008000)->word = 0x1008;
+    *(volatile u8 *) 0xCC008000 = 0x10;
+    *(volatile u32 *) 0xCC008000 = 0x1008;
     tex = (tex << 4) | cols;
-    ((volatile GXWritePipe *) 0xCC008000)->word = tex | (nrm << 2);
+    *(volatile u32 *) 0xCC008000 = tex | (nrm << 2);
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
 #pragma pop
@@ -9086,7 +9095,7 @@ void fn_80313320(void) {
     extern void *__GXData;
     extern u8 lbl_80570610;
     extern M2C_UNK lbl_80570608;
-    M2C_UNK level = OSDisableInterrupts();
+    u32 level = OSDisableInterrupts();
     void *gx;
     *(volatile u8 *)0xCC008000 = 0x61;
     gx = __GXData;
@@ -9579,19 +9588,19 @@ u32 fn_803140F0(f32 farg0) {
     extern void *__GXData;
     extern const f32 lbl_80575418;
     u32 fn_802158B4(f32);
-    u32 scale;
     u32 reg;
     u32 height;
+    u32 scale;
     u32 lines;
     u32 s;
     void *gx;
 
     scale = fn_802158B4(lbl_80575418 / farg0) & 0x1FF;
+    *(volatile u8 *) 0xCC008000 = 0x61;
     reg = 0;
     reg = __rlwimi(reg, scale, 0, 23, 31);
-    reg = __rlwimi(reg, 0x4E, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
+    reg = __rlwimi(reg, 0x4E, 24, 0, 7);
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
     M2C_FIELD(gx, u32 *, 0x23C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x23C),
