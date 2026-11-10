@@ -96,10 +96,6 @@ void fn_802D8D90(void*,s16,s32);
 void (**slot)(void) = (void (**)(void))(timer + 0x10);
 fn_802D8D90(timer, event, (*slot = callback, timeout));
 }
-static inline void BtmSetState64E(u8 *base, u8 timer, u8 state) {
-base[0x64E] = state;
-base[0x64F] = timer;
-}
 typedef s32 BteAttrId;
 u8 fn_802FE9A8(s32,BteAttrId,s32,s32,void*);
 extern u8 lbl_8041C814[];
