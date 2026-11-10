@@ -9824,6 +9824,7 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
+    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
     *(s32 *)(arg0 + 0x4CC) = 0;
     *(s32 *)(arg0 + 0x4D8) = 0;
     *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
@@ -14578,7 +14579,7 @@ void *fn_80106BA4(void *arg0) {
     M2C_UNK fn_80192BB8(void *);
     M2C_UNK fn_801C19C8(s32, s32, void *);
     extern u8 lbl_803FADF8[88];
-    extern const f32 lbl_80572680;
+    extern F32_80572680 lbl_80572680;
 
     f32 v;
     u8 *p;
