@@ -7,7 +7,7 @@ typedef struct InitData { u8 tags[0x200]; InitRecord records[4]; u8 pad[0xA0]; I
 extern u8 lbl_804084A8[];
 extern InitTriple lbl_803C9750;
 typedef struct InitTags { u32 w[0x80]; } InitTags;
-typedef struct InitTable { u8 pad[8]; InitTriple cb; u8 pad2[0x8]; } InitEntry;
+typedef struct InitTable { u8 pad[8]; InitTriple cb; } InitEntry;
 InitTags lbl_804084A8_t = { { 1 } };
 static InitEntry lbl_804086A8[12] = { { { 1 } } };
 static InitTriple lbl_80408798 = { 1, 1, 1 };
