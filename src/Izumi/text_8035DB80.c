@@ -1383,10 +1383,12 @@ void fn_8035E150(void *arg0) {
     void fn_80392750(s32);
     void fn_803927B0(s32);
     u32 mode;
+    u8 bits;
 
     fn_80392710(lbl_803D8758[M2C_FIELD(arg0, u8 *, 0x4D) & 7]);
-    mode = (M2C_FIELD(arg0, u8 *, 0x4D) >> 3) & 7;
-    if (!((M2C_FIELD(arg0, u8 *, 0x4D) >> 3) & 4)) {
+    bits = M2C_FIELD(arg0, u8 *, 0x4D);
+    mode = (bits >> 3) & 7;
+    if (!((bits >> 3) & 4)) {
         if (mode >= 4) {
             mode = 3;
         }
@@ -4151,8 +4153,9 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_UNK fn_8039E270();
  void *p;
  s32 m;
- u32 flags;
+ struct Word { u32 value; } flags;
  u32 mask;
+ struct Word masked;
  void *child;
  u32 count, bits;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
@@ -4171,10 +4174,11 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  bits=M2C_FIELD(arg0->unk120,u32*,0x10);
  bits=M2C_FIELD(child,u32*,8)|bits;
  M2C_FIELD(child,u32*,8)=bits;
- flags=M2C_FIELD(arg0->unk120,u16*,0x42)&mask;
- flags=M2C_FIELD(p,u32*,0)|(flags<<12);
- flags|=arg1<<28;
- M2C_FIELD(p,u32*,0)=flags|((arg2&15)<<8);
+ masked=*(struct Word *)&mask;
+ flags.value=M2C_FIELD(arg0->unk120,u16*,0x42)&masked.value;
+ flags.value=M2C_FIELD(p,u32*,0)|(flags.value<<12);
+ flags.value|=arg1<<28;
+ M2C_FIELD(p,u32*,0)=flags.value|((arg2&15)<<8);
  return (s32)p;
 }
 #pragma use_lmw_stmw reset
@@ -4525,11 +4529,11 @@ void fn_803634F0(s32 arg0,s32 low,s32 high) {
 SortEntry803634 *a=(SortEntry803634*)arg0;
 u64 pivot=a[low+(high-low)/2].key;
 s32 i=low,j=high;
-SortEntry803634 tmp;
 while(i<j) {
 if(a[i].key<pivot) {i++; continue;}
 if(a[j].key>pivot) {j--; continue;}
-{ tmp.key=a[i].key; tmp.value=a[i].value; tmp.extra=a[i].extra;
+{ SortEntry803634 tmp;
+tmp.key=a[i].key; tmp.value=a[i].value; tmp.extra=a[i].extra;
 a[i].key=a[j].key; a[i].value=a[j].value; a[i].extra=a[j].extra;
 a[j].key=tmp.key; a[j].value=tmp.value; a[j].extra=tmp.extra; }
 i++; j--;
@@ -4559,6 +4563,15 @@ void fn_80363674(M2C_UNK arg0, M2C_UNK arg1) {
     fn_8036367C(arg0, arg1, 0);
 }
 
+#pragma push
+#pragma dont_inline off
+static inline void reset8036367C(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 0x128) = 0;
+    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x130) = 0;
+    M2C_FIELD(arg0, s32 *, 0x188) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18C) = 0x3FF;
+}
 s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
     extern const f32 lbl_80575668;
     extern const f32 lbl_8057566C;
@@ -5601,8 +5614,8 @@ s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3) {
 extern const f32 lbl_80575690;
 f32 temp_f2;
-u16 var_r7;
-u16 var_r8;
+register u16 var_r8;
+register u16 var_r7;
 if(M2C_FIELD(arg0,s32*,0xE44)==0)return 0;
 var_r8=0;var_r7=0;
 if(arg3&1)var_r8=1;
