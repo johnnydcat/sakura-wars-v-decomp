@@ -10760,10 +10760,7 @@ static inline void BteForwardPacket(void *ccb, void *data) {
     fn_802F2FE8((u8 *)ccb, (BtePacket *)data);
 }
 
-#pragma push
-#pragma opt_lifetimes off
-#pragma dont_inline off
-#pragma auto_inline on
+#pragma scheduling 750
 void fn_802F2A4C(void *arg0,u32 event,void *data) {
 void fn_802F6854(void*);
 void fn_802F2FE8(u8*,BtePacket*);
@@ -10772,7 +10769,7 @@ M2C_UNK fn_802D8E00(void*);
 s32 fn_802F6B68(void*,void*);
 void fn_802F5D58(void*,void*);
 void fn_802F6204(void*);
-void fn_802F6CF0();
+void fn_802F6CF0(void*,void*);
 void fn_802F5A60(void*,void*);
 u8 *str=jumptable_8041DD80;
 void (*closed)(u16,s32)=M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,s32),0x18);
@@ -10801,13 +10798,13 @@ M2C_FIELD(arg0,u8*,0x34)=flags;
 fn_802F5D58(arg0,data);
 }break;
 case 17:
-M2C_FIELD(arg0,u32*,4)=8;fn_802D8D90((u8*)arg0+24,3,30);
+fn_802D8D90((u8*)arg0+24,3,(M2C_FIELD(arg0,u32*,4)=8,30));
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x54c,M2C_FIELD(arg0,u16*,0x14));
 M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,s32),0x18)(M2C_FIELD(arg0,u16*,0x14),1);break;
 case 19:
 M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,void*),0x24)(M2C_FIELD(arg0,u16*,0x14),data);break;
-case 26:fn_802F6204(arg0);M2C_FIELD(arg0,u32*,4)=7;fn_802D8D90((u8*)arg0+24,3,30);break;
-case 29:M2C_FIELD(data,u16*,0)=M2C_FIELD(arg0,u16*,0x14);fn_802F2FE8((u8*)arg0,(BtePacket*)data);break;
+case 26:fn_802F6204(arg0);fn_802D8D90((u8*)arg0+24,(M2C_FIELD(arg0,u32*,4)=7,3),30);break;
+case 29:fn_802F2FE8((u8*)arg0,(M2C_FIELD(data,u16*,0)=M2C_FIELD(arg0,u16*,0x14),(BtePacket*)data));break;
 case 23:fn_802F6CF0(arg0,data);fn_802F5A60(arg0,data);
 M2C_FIELD(arg0,u32*,4)=5;M2C_FIELD(arg0,u8*,0x34)=0;fn_802D8D90((u8*)arg0+24,3,30);break;
 case 4: return;
@@ -10831,7 +10828,6 @@ case 27: return;
 case 28: return;
 }
 }
-#pragma pop
 #pragma pop
 
 #pragma pop
@@ -12172,7 +12168,7 @@ p[9]=M2C_FIELD(arg1,u16*,46);p[10]=M2C_FIELD(arg1,u16*,46)>>8;
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 601
 void fn_802F6050(void *arg0,u8 *arg1,s32 arg2,s32 arg3) {
 #pragma scheduling 602
 void *memcpy(void*,const void*,u32); void *fn_802D5BC0(s32); void fn_802F3974(void*,s32,void*);
@@ -15522,7 +15518,7 @@ s32 fn_802FDA14(void *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-#pragma scheduling 604
+#pragma scheduling 750
 s32 fn_802FDA70(void *arg0, s32 arg1, s32 arg2) {
 ConnEntry *fn_80300CC0(void *);
 ConnEntry *p=fn_80300CC0(arg0);
