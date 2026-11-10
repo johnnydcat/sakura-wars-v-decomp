@@ -17679,11 +17679,6 @@ void fn_802E7B34(s32 arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma global_optimizer off
-static inline u8 BteResetPending(u8 *p, u32 state) {
-u8 fn_802E8B20(void*);
-p[0x7F]=state;
-return fn_802E8B20(p);
-}
 void fn_802E7C30(void *arg0,u32 arg1) {
 void *fn_802E0E18(void*); u8 fn_802E8B20(void*); void fn_802E901C(void); void fn_802D8D90(void*,s16,s32);
 extern u8 lbl_8041C8B0[];
