@@ -15461,6 +15461,7 @@ OSRestoreInterrupts(level);
 }
 }
 #pragma pool_data reset
+#pragma dont_inline off
 void fn_803589D0(s32 result, void *arg1) {
     extern M2C_UNK Control_804EF140[100];
     extern const char ConfFileName_803D86F0[];
