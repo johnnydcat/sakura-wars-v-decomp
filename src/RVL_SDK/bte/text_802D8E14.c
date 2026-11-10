@@ -2638,7 +2638,7 @@ fn_802D9560(&packet);
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma global_optimizer on
-#pragma scheduling 604
+#pragma scheduling 7450
 void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     void fn_802D8E14(void *, void *);
     void fn_802D8FDC(s32, s32, s32);
@@ -8190,7 +8190,6 @@ s32 fn_802EBCB4(u8 *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommand
 
 #pragma scheduling 7400
 #pragma scheduling 7450
-#pragma scheduling 7450
 s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -8199,27 +8198,25 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     u8 *addr = arg0;
     u8 *key = arg2;
     s32 i;
+    s32 n = len;
     p = fn_802D5BC0(2);
-    if (!p) return 0;
+    if (p == NULL) {
+        return 0;
+    }
     p->len = 0x1A;
     p->offset = 0;
-    pp = &p->data[0x0A];
-    p->data[0] = 0xD;
-    p->data[1] = 4;
-    p->data[2] = 0x17;
-    p->data[3] = addr[5];
-    p->data[4] = addr[4];
-    p->data[5] = addr[3];
-    p->data[6] = addr[2];
-    p->data[7] = addr[1];
-    p->data[8] = addr[0];
-    p->data[9] = len;
-    for (i = 0; i < len; i++) *pp++ = *key++;
+    pp = p->data;
+    *pp++ = 0xD;
+    *pp++ = 4;
+    *pp++ = 0x17;
+    for (i = 0; i < 6; i++) *pp++ = addr[5 - i];
+    *pp++ = n;
+    for (i = 0; i < n; i++) *pp++ = *key++;
     for (; i < 16; i++) *pp++ = 0;
     fn_802E96E8(p);
     return 1;
 }
-#pragma scheduling reset
+#pragma scheduling 7450
 #pragma scheduling 7400
 #pragma scheduling on
 
