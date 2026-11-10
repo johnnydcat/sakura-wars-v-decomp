@@ -15367,17 +15367,15 @@ void fn_802FD388(void *arg0) {
 #pragma peephole off
 void fn_802FD3C4(void *arg0,void *arg1,s8 arg2) {
  void fn_802FA1A8(void *,s32,s32);
- s8 sp8=arg2;
- u8 v;
- if(M2C_FIELD(arg1,u8 *,1) == 0) return;
- v = M2C_FIELD(arg1,u8 *,0x68);
+ s8 sp8=arg2; u8 v;
+ if(M2C_FIELD(arg1,u8 *,1)) {
+ v=M2C_FIELD(arg1,u8 *,0x68);
  if(v==2) goto send;
  if(v==3) goto send;
- goto end;
+ }
+ return;
 send:
  fn_802FA1A8(arg1,15,(s32)&sp8);
-end:
- ;
 }
 #pragma pop
 
