@@ -18545,30 +18545,6 @@ void fn_800C7938(void *arg0, s32 arg1) {
 }
 
 #pragma opt_lifetimes off
-static inline void FillItems800C79B4(void *self, void *group, void **out, u32 count) {
- s32 fn_8001B544(s32);
- void *fn_8000D760(s32);
- void *item;
- s32 found;
- void *old;
- u32 i;
- s32 offset;
- for(i=0,offset=0;i<count;offset+=4,out++,i++) {
- if(i>=M2C_FIELD(M2C_FIELD(group,void**,0x14),u32*,0x14))item=0;
- else item=M2C_FIELD(M2C_FIELD(group,void**,0x18),void**,offset);
- found=fn_800C7494(self,item);
- if(found>=0)old=M2C_FIELD(self,void***,0x74)[found]; else old=0;
- if(old && M2C_FIELD(old,s32*,0x1C) && !fn_8001B544(M2C_FIELD(old,s32*,0x1C))) {
- M2C_FIELD(old,void**,0x18)=item;
- *out=old;
- M2C_FIELD(self,void***,0x74)[found]=0;
- } else {
- void *p=fn_8000D760(0x24);
- if(p)p=fn_800C1374(p,M2C_FIELD(self,void**,0x14),item,(s32)fn_800C7790);
- *out=p;
- }
- }
-}
 s32 fn_800C79B4(void *arg0) {
  s32 fn_8000D7B8(s32);
  void *fn_8000D760(s32);
