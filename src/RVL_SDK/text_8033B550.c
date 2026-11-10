@@ -10138,25 +10138,23 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  u32 offset;
  u8 *base;
  u8 *top;
- s32 *entry;
  base=arg0;
  memset(base,0,0x2000);
  if(arg1==0) M2C_FIELD(base,s32*,8)=0;
  else {
- n=arg1;
  top=base+0x2000;
- entry=arg2+arg1;
- while(--arg1, --entry, arg1>=0) {
+ n=arg1;
+ while(--arg1>=0) {
  if(arg1<2 || arg1%2) {
- s=(u8*)*entry;
+ s=(u8*)arg2[arg1];
  top-=strlen((char*)s)+1;
  strcpy((char*)top,(char*)s);
- *entry=top-base;
+ arg2[arg1]=top-base;
  } else {
- s=(u8*)*entry;
+ s=(u8*)arg2[arg1];
  top-=fn_80220720(s)*4+1;
  fn_8034D3B0((s8*)top,(s8*)s);
- *entry=top-base;
+ arg2[arg1]=top-base;
  }
  }
  offset=(u32)(top-base)&~3;
