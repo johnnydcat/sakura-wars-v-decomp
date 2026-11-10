@@ -12,7 +12,7 @@ typedef struct SiPacket {
     u8 pad18[8];
 } SiPacket;
 #endif
-SiPacket Packet_804F72E0[4];
+static SiPacket Packet_804F72E0[4];
 static s64 lbl_804F7360[4];
 static s64 TypeTime_804F7380[4];
 static u8 Alarm_804F73A0[4][0x30];
@@ -16041,7 +16041,7 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     SiPacket *packet;
     s64 now;
     s64 fire;
-    packet = &Packet_804F72E0[chan];
+    packet = Packet_804F72E0 + chan;
     enabled = OSDisableInterrupts();
     if (packet->chan != -1 || Si_80435820[0] == chan) {
         OSRestoreInterrupts(enabled);
