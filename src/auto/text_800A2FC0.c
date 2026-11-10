@@ -27,10 +27,6 @@ a=*alpha;
 static inline u32 KeepSwapB474(u32 v) {
     return __rlwimi(__rlwimi(__rlwimi(v << 24, v, 8, 8, 15), v, 24, 16, 23), v, 8, 24, 31);
 }
-static inline u32 LoadSwapB474(u32 *p, u32 i) {
-    u32 v = p[i];
-    return __rlwimi(__rlwimi(__rlwimi(v << 24, v, 8, 8, 15), v, 24, 16, 23), v, 8, 24, 31);
-}
 
 #pragma pop
 typedef struct MenuItemE26B0 { s32 id, copy, status, type; } MenuItemE26B0;
@@ -14010,20 +14006,16 @@ void *fn_800BE474(void *arg0, u32 arg1) {
     u32 x;
     u32 *p;
     u32 off;
-    u8 *base = (u8 *) arg0;
 
     x = M2C_FIELD(arg0, u32 *, 0x10);
     if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
         return NULL;
     }
     x = M2C_FIELD(arg0, u32 *, 0x14);
-    p = (u32 *) (base + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
-    x = *(u32 *) ((u8 *) p + arg1 * 4);
+    p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
+    x = p[arg1];
     off = __rlwimi(__rlwimi(__rlwimi(x << 24, x, 8, 8, 15), x, 24, 16, 23), x, 8, 24, 31);
-    if (off != 0) {
-        return base + off;
-    }
-    return NULL;
+    return off != 0 ? (u8 *) arg0 + off : NULL;
 }
 
 u32 fn_800BE4E4(void *arg0, u32 arg1) {
@@ -35607,7 +35599,7 @@ M2C_UNK fn_800ED39C(const void *arg0, s32 arg1) {
         total += p->size;
         p++;
     }
-    return (total + 7) / 8;
+    return (u32) (total + 7) >> 3;
 }
 
 M2C_UNK fn_800ED424(const void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
