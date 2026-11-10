@@ -1,6 +1,9 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 typedef const void *Arg800B4E48T;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void ResetMatrix800EC114(void) {
     extern void *lbl_805709A0;
     extern const f32 lbl_80572328;
