@@ -723,6 +723,18 @@ static inline u64 SwapU64Local(u64 v) {
     return r.q;
 }
 
+static inline u64 SwapU64Pair(u64 v) {
+    union { u64 q; u32 w[2]; } r;
+    u32 a, b;
+    u32 *pa = &a;
+    u32 *pb = &b;
+    a = ((u32 *)&v)[0];
+    b = ((u32 *)&v)[1];
+    r.w[1] = __lwbrx(pa, 0);
+    r.w[0] = __lwbrx(pb, 0);
+    return r.q;
+}
+
 static inline u64 SwapU64Ptrs(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -3549,10 +3561,10 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
+u32 hdr=*(const u32*)arg0;
 s32 mode=0;
-u32 type=*(u32*)arg0>>28;
-lbl_80570AF0=type;
-switch(type) {
+lbl_80570AF0=hdr>>28;
+switch(hdr>>28) {
 case 0: case 1:
 if(lbl_8056FB10!=-1) return;
 break;
@@ -6306,7 +6318,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
     arg2 = arg3 >> 2;
     arg3 = (arg3 & 3) + ((arg4 & 3) << 2);
-    return (((arg2 + arg1) << 4) + arg3) * (arg0 >> 3);
+    return (arg3 + ((arg2 + arg1) << 4)) * (arg0 >> 3);
 }
 #pragma pop
 
@@ -8366,7 +8378,7 @@ void fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 fn_803A0DFC(const f32 *);
     u32 fn_803A0E70(u32, u32);
     void *out;
-    u32 a, c;
+    u32 a, b, c;
 
     out = (void *)arg0;
     if (arg4 > 0) {
@@ -8393,7 +8405,8 @@ void fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         fn_80396CBC(out, M2C_FIELD(arg1, f32 *, 8));
         fn_80396D00(out, M2C_FIELD(arg1, f32 *, 0xC), M2C_FIELD(arg1, f32 *, 0x10));
         a = M2C_FIELD(out, u32 *, 0x94);
-        a |= M2C_FIELD(arg1, u32 *, 0x18);
+        b = M2C_FIELD(arg1, u32 *, 0x18);
+        a = b | a;
         c = M2C_FIELD(arg1, u32 *, 0x14);
         M2C_FIELD(out, u32 *, 0x94) = a;
         M2C_FIELD(out, u32 *, 0x90) = fn_803A0E70(M2C_FIELD(out, u32 *, 0x90), c);
@@ -11598,6 +11611,8 @@ return;
 case 0x7DE:
 if(lbl_80575B40==b && lbl_80575B08==a) SetCursor39D(&lbl_80439E38,0);
 else SetCursorDefault39D(a,b);
+return;
+default:
 return;
 }
 }
@@ -15830,6 +15845,7 @@ M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2) {
     u32 t[20];
     u32 *p;
     s32 i;
+    f32 *s;
     if (arg0 != 0 && arg1 != 0 && arg2 != 0) {
         fn_8039EBFC(t, arg1, 0x50);
         p = t;
@@ -15845,10 +15861,11 @@ M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, f32 *, 0x14) = *(f32 *) &t[1];
         M2C_FIELD(arg0, f32 *, 0x18) = *(f32 *) &t[2];
         fn_803A5454(arg0, &t[8], fn_803A5324(t[8]), fn_803A5770);
-        c[3] = *(f32 *)&t[15];
-        c[0] = *(f32 *)&t[12];
-        c[1] = *(f32 *)&t[13];
-        c[2] = *(f32 *)&t[14];
+        s = (f32 *)&t[12];
+        c[3] = s[3];
+        c[0] = s[0];
+        c[1] = s[1];
+        c[2] = s[2];
         M2C_FIELD(arg0, u32 *, 0x38) = ((u8)(s32)(lbl_80575C38*c[0]) + ((u8)(s32)(lbl_80575C38*c[1]) << 8)) | (((u8)(s32)(lbl_80575C38*c[3]) << 24) + ((u8)(s32)(lbl_80575C38*c[2]) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
@@ -15868,9 +15885,8 @@ M2C_UNK fn_803A5A88(s32 arg0, s32 arg1, s32 arg2) {
     void fn_803A57F4();
     void fn_803A5854();
     extern const f32 lbl_80575C38;
-    typedef struct { f32 r, g, b, a; } Col;
     u32 x;
-    Col c;
+    f32 c[4];
     u32 t[16];
     u32 *p;
     s32 i;
@@ -15890,11 +15906,11 @@ M2C_UNK fn_803A5A88(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, f32 *, 0x14) = *(f32 *) &t[1];
         M2C_FIELD(arg0, f32 *, 0x18) = *(f32 *) &t[2];
         fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
-        c.a = *(f32 *) &t[11];
-        c.r = *(f32 *) &t[8];
-        c.g = *(f32 *) &t[9];
-        c.b = *(f32 *) &t[10];
-        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
+        c[3] = *(f32 *) &t[11];
+        c[0] = *(f32 *) &t[8];
+        c[1] = *(f32 *) &t[9];
+        c[2] = *(f32 *) &t[10];
+        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c[1]) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c[0]) & 0xFF)) | (((s32)(lbl_80575C38 * c[3]) << 24) | (((s32)(lbl_80575C38 * c[2]) & 0xFF) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[12];
@@ -16135,10 +16151,7 @@ M2C_UNK fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
         c.r = *(f32 *) &t[8];
         c.g = *(f32 *) &t[9];
         c.b = *(f32 *) &t[10];
-        {
-            const Col *cp = &c;
-            M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * cp->g) & 0xFF) << 8) | ((s32)(lbl_80575C38 * cp->r) & 0xFF)) | (((s32)(lbl_80575C38 * cp->a) << 24) | (((s32)(lbl_80575C38 * cp->b) & 0xFF) << 16));
-        }
+        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[12];
@@ -16165,7 +16178,7 @@ Color4f color;
 u32 x;
 u32 *p;
 s32 i;
-f32 a,r,g,b;
+f32 r,g,b,a;
 if(arg0 && arg1 && arg2) {
 fn_8039EBFC(t,arg1,0x30);
 p=t;
