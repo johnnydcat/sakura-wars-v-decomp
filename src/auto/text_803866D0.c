@@ -728,9 +728,9 @@ static inline u64 SwapU64Pair(u64 v) {
     u32 a, b;
     u32 *pa = &a;
     u32 *pb = &b;
-    a = ((u32 *)&v)[0];
+    a = (u32)(v >> 32);
     r.w[1] = __lwbrx(pa, 0);
-    b = ((u32 *)&v)[1];
+    b = (u32)v;
     r.w[0] = __lwbrx(pb, 0);
     return r.q;
 }
@@ -7628,7 +7628,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             y = M2C_FIELD(data,f32 *,4);
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
             p = M2C_FIELD(data,u64 **,8);
-            if (p) *p = SwapU64Local(*p);
+            if (p) *p = SwapU64Pair(*p);
             arg0[0] = (u32)data;
             arg0[1] = (u32)arg1;
             return 1;
