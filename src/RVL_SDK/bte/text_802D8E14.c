@@ -1498,6 +1498,7 @@ void fn_802DAA20(u8 *arg0) {
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
  p=(u8*)fn_802D5A20(0x110);
  if(p) {fn_802D8E14(p+8,lbl_804D8AF8+0x1a); fn_8021C474(p+14,(s32)(arg0+4),32); *(u16*)p=0x204; fn_802D92C0((s32)p);}
+ return;
 #pragma dont_inline reset
 }
 #pragma scheduling reset
@@ -8473,22 +8474,16 @@ u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
 #pragma opt_lifetimes reset
 #pragma scheduling reset
 
-#pragma scheduling 604
-#pragma opt_lifetimes on
+#pragma scheduling 7450
+#pragma opt_lifetimes off
 s32 fn_802EC958(void *arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     BteCommandHeader *p = arg0;
-    u8 *pp;
     if (p == NULL && (p = fn_802D5BC0(2)) == NULL) return 0;
-    pp = (u8 *)(p + 0) + 8;
     p->len = 5;
     p->offset = 0;
-    *pp++ = 6;
-    *pp++ = 8;
-    *pp++ = 2;
-    *pp++ = arg1;
-    *pp++ = arg1 >> 8;
+    p->data[0] = 6; p->data[1] = 8; p->data[2] = 2; p->data[3] = arg1; p->data[4] = arg1 >> 8;
     fn_802E96E8(p);
     return 1;
 }
