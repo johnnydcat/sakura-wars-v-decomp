@@ -25,7 +25,6 @@ extern u8 lbl_80426AA8[];
 static inline u32 AdpcmAddressA620(u32 sample,u32 base) { u32 block=sample/14; u32 offset=sample%14; return offset+base+block*16+2; }
 static inline u32 AdpcmNibbleA620(u32 sample) { u32 block=sample/14; u32 offset=sample%14; return block*16+offset+2; }
 typedef struct ControllerInitState { s8 channels[16]; s8 voices[96]; s32 mode; u8 *entries; u8 storage[0x640]; s32 initialized; } ControllerInitState;
-static inline s32 VoiceIndex37EA0(const s8 *voices, s32 ch) { return voices[ch]; }
 static inline void FillBytes37C70(s8 *q, s32 n) { s32 j; for(j=0;j<n;j++) *q++=-1; }
 
 static inline void SendControllerB3E0(void *arg0, s32 channel) {
@@ -641,14 +640,12 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 flags;
     ControllerInitState *state;
     u16 *p;
-    s8 *voices;
 
 #define DB2VOL(x) HbmDbToVolume(x)
 #define F(o) M2C_FIELD(e, s32 *, o)
 
     state = (ControllerInitState *)lbl_804E7428;
-    voices = &lbl_804E7428[0x10];
-    e = state->entries + voices[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
+    e = state->entries + VoiceIndex37EA0(state->voices, M2C_FIELD(arg0, s32 *, 0x18)) * 0x64;
     *(void **)e = arg0;
     M2C_FIELD(e, s32 *, 0x4) = 0;
     M2C_FIELD(e, s32 *, 0x8) = arg1;
