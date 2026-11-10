@@ -5996,6 +5996,7 @@ fn_802E5378(3,13,arg0,0);
 #pragma global_optimizer reset
 
 #pragma push
+#pragma opt_propagation off
 void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
     extern u8 lbl_804D8ED8[];
     s32 fn_8021864C(void *, void *, s32);
@@ -6036,9 +6037,9 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
                 } else if ((s32)arg3 != 0) {
                     u16 *d = (u16 *)(entry + 0x24);
                     const u16 *s = arg3;
-                    u16 a, b;
-                    a = s[0]; b = s[1]; d[0] = a; d[1] = b;
-                    a = s[2]; b = s[3]; d[2] = a; d[3] = b;
+                    u16 b, a;
+                    b = s[1]; a = s[0]; d[0] = a; d[1] = b;
+                    b = s[3]; a = s[2]; d[2] = a; d[3] = b;
                     d[4] = s[4];
                     d[5] = s[5];
                     d[6] = s[6];
@@ -7849,8 +7850,9 @@ void fn_802EA740(u16 arg0, s32 arg1) {
   void (*cb)(u16,s32);
   if(!p) return;
   if(arg1==0 && p[0]==2) {
-   M2C_FIELD(p,s8*,0)=3;
-   fn_802F16D4(arg0,p+0x24);
+   q=p+0x24;
+   M2C_FIELD(p,u8*,0)=3;
+   fn_802F16D4(arg0,q);
    return;
   }
   cb=(void (*)(u16,s32))M2C_FIELD(p,void**,0x20);
@@ -12422,7 +12424,7 @@ void fn_802F6854(void *arg0) {
     u8 *p = M2C_FIELD(arg0, u8 **, 0x10);
     u8 *q;
     u8 r;
-    u16 v;
+    s32 v;
     void *zero;
 
     if (M2C_FIELD(arg0, u8 *, 0) == 0) return;
@@ -12436,7 +12438,7 @@ void fn_802F6854(void *arg0) {
     if (M2C_FIELD(p, u8 **, 8) == (u8 *)arg0) {
         q = M2C_FIELD(arg0, u8 **, 8);
         M2C_FIELD(p, u8 **, 8) = q;
-        if (q != 0) M2C_FIELD(q, void **, 0xc) = zero;
+        if (q) M2C_FIELD(q, void **, 0xc) = zero;
     } else if (M2C_FIELD(p, u8 **, 0xc) == (u8 *)arg0) {
         q = M2C_FIELD(arg0, u8 **, 0xc);
         M2C_FIELD(p, u8 **, 0xc) = q;
@@ -12461,16 +12463,16 @@ void fn_802F6854(void *arg0) {
         if (v == 0) {
             r = (u8)fn_802E822C(M2C_FIELD(p, u16 *, 0x28), 0x13);
             if (r == 1) {
-                M2C_FIELD(p, s32 *, 4) = 5;
                 v = 0x1e;
-            } else if (r == 0) {
                 M2C_FIELD(p, s32 *, 4) = 5;
+            } else if (r == 0) {
                 v = 0xffff;
+                M2C_FIELD(p, s32 *, 4) = 5;
             } else {
                 v = 1;
             }
         }
-        if (v != 0xffff) fn_802D8D90(p + 0x10, 2, v);
+        if ((u16)v != 0xffff) fn_802D8D90(p + 0x10, 2, (u16)v);
     }
 }
 #pragma pop
@@ -14116,8 +14118,8 @@ break;
 case 4: fn_802D5CB0((s32)arg2);break;
 case 5:
 p=M2C_FIELD(arg0,void**,0x6c);
-M2C_FIELD(arg0,u8*,0x68)=0;
-fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(M2C_FIELD(arg0,void**,0x6c),u16*,0x6a),1);
+*(u8*)((u32)arg0+0x68)=0;
+fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(p,u16*,0x6a),1);
 break;
 default:
 invalid:
@@ -14819,7 +14821,7 @@ data=(u8 *)p+8+p->offset;
 *data++=flag|1|((u8)arg1<<2);
 *data++=(credits?0x10:0)|0xEF;
 if(p->length<=127){
-*data++=1|(u16)(p->length<<1);
+*data++=1|(p->length<<1);
 p->length+=3;
 }else{
 *data++=(p->length&0x7F)<<1;
@@ -14827,7 +14829,7 @@ p->length+=3;
 p->length+=4;
 }
 if(credits){*data++=credits;p->length++;}
-data=(u8 *)p+8+p->offset+p->length++;
+data=(u8 *)p+8+(p->length++)+p->offset;
 *data=((u8 (*)(u16,u8 *))fn_802FCEBC)(2,(u8 *)p+8+p->offset);
 if(!arg1)fn_802FD638(arg0,(s32)p);
 else fn_802F19A4(M2C_FIELD(arg0,u16 *,0x68),p);
@@ -16551,18 +16553,18 @@ void fn_80300448(void) {
     void fn_80300BEC(u32, s32);
     void fn_80300E70(u32);
     extern u8 lbl_804DCBA0[];
-    u32 zero;
     u8 *p;
+    u32 zero;
 
     memset(lbl_804DCBA0, 0, 0x4634);
-    p = lbl_804DCBA0;
-    zero = 0;
+    p = &lbl_804DCBA0[0];
     M2C_FIELD(p, u16 *, 0x4) = 0x100;
     M2C_FIELD(p, u8 *, 0x2) = 1;
     M2C_FIELD(p, u8 *, 0x20) = 1;
     M2C_FIELD(p, u16 *, 0x22) = 0xFFFF;
     M2C_FIELD(p, u16 *, 0x462C) = 0xF0;
     M2C_FIELD(p, u16 *, 0x462E) = 0x15;
+    zero = 0;
     if (fn_802E6338(0, (const u8 *)"Service Discovery", 0, 0, 1, 0, 0) == 0) {
         if (p[0x4630] >= 1) {
             fn_802D8780((void *)0xA0000, "Security Registration Server failed");
