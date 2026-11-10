@@ -16140,7 +16140,7 @@ void fn_802FF950(ConnEntry *arg0, void *arg1, void *arg2) {
 void fn_80300DD4(ConnEntry*,u16);
 void *fn_802D5BC0(s32);
 u8 *fn_802FFC24(void*,u8*,u32);
-u8 *fn_80301E00(u8*,u16*,u16);
+u8 *fn_80301E00(u8*,Arg80301E00*,u16);
 u8 *fn_80302800(u8*,u8,u32*);
 void *memcpy(void*,const void*,u32);
 s32 fn_802F19A4(s32,void*);
