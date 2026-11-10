@@ -2703,7 +2703,7 @@ extern "C" void fn_8000E018(u8 arg0, s32 arg1, s32 arg2) {
     buf = (u8 *) arg1;
     n = (u32) arg2;
     for (i = 1; i < n; i++) {
-        buf[i] = (u8) (buf[i] + (u8) (buf[i - 1] + (arg0 + (u8) i)));
+        buf[i] = buf[i] + ((buf[i-1] + (arg0 + (i & 255))) & 255);
     }
     for (i = 0; i < n; i++) {
         buf[i] = lbl_803DF4F0[(i % 3) * 0x100 + buf[i]];
@@ -15528,7 +15528,7 @@ extern "C" void fn_80026DE4(void *arg0) {
 s32 fn_8037D2CC(s32,s32,s32); s32 fn_8037E314(s32,s32,s32);
 void fn_8036EB8C(s32,void*,void*); void fn_80027540(void*,f32);
 extern s32 lbl_8056FDA0; extern s32 lbl_805709A0; extern const f32 lbl_80571034;
-void *data; s32 obj, count; f32 low,high;
+const void *data; s32 obj, count; f32 low,high;
 data=M2C_FIELD(arg0,void**,0x2C);
 if(SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x40)) > SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x6C)))
 { count=fn_80381544(lbl_80571034*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x40))/SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))); M2C_FIELD(arg0,s32*,0x6C)=count; }
@@ -35483,7 +35483,7 @@ for(k=0;k<M2C_FIELD(arg0,u32*,0x74);k++,s+=0x4c){if(t>one2)t=one2;fn_8037EAF8((u
 if(M2C_FIELD(arg0,s32*,0x14c))fn_8037EAF8((u8*)arg0+0x34,(u8*)arg0+0x150,lbl_805715CC);
 }
 #pragma pop
-#pragma opt_propagation on
+#pragma opt_common_subs off
 void fn_80059364(void *arg0) {
 f32 fn_8039E128(f32);
 void fn_80059B48(void *, f32 *, const f32 *, const f32 *);
@@ -35534,7 +35534,7 @@ pos.x+=d2.x; pos.y+=d2.y; pos.z+=d2.z; pos.w+=d2.w;
 }
 }
 }
-#pragma opt_propagation off
+#pragma opt_common_subs reset
 
 #pragma dont_inline off
 #pragma opt_common_subs off
@@ -35550,8 +35550,8 @@ void fn_80059708(void *arg0, s32 arg1) {
  Vec4_8003EB0C sum, delta0, delta1;
  Vec4_8003EB0C tview, tsum, tdelta0, tdelta1;
  u8 *node, *previous, *out, *camera;
- Vec4_8003EB0C *position;
  u32 i;
+ Vec4_8003EB0C *position;
  camera=M2C_FIELD(lbl_805709A0,u8 **,0x24);
  fn_803A1240(&tview,camera+0xD0,camera+0xC0);
  view=tview;
@@ -35596,27 +35596,15 @@ void fn_80059708(void *arg0, s32 arg1) {
    CopyVec4_80014FB4(&color,(Vec4_8003EB0C *)(node+0x38));
   }
   previous=(u8 *)position;
- { u32 packed;
- s32 r=(s32)(lbl_805715D0*color.x);
- s32 g=(s32)(lbl_805715D0*color.y);
- s32 a=(s32)(lbl_805715D0*color.w);
- s32 b=(s32)(lbl_805715D0*color.z);
- f32 x=position->x+side.x, z=position->z+side.z, y=position->y+side.y;
- packed=(u8)r;
- packed|=(g<<8)&0xFF00;
- { u32 high=(b<<16)&0xFF0000; high|=a<<24; packed|=high; }
+ { u32 packed=PackColor8002B424(lbl_805715D0,&color.x);
+ f32 z=position->z+side.z, x=position->x+side.x, y=position->y+side.y;
  M2C_FIELD(out,f32 *,0)=x;
  M2C_FIELD(out,f32 *,4)=y;
  M2C_FIELD(out,f32 *,8)=z;
  M2C_FIELD(out,u32 *,20)=packed;
  }
- { u32 packed;
- s32 r=(s32)(lbl_805715D0*color.x);
- s32 g=(s32)(lbl_805715D0*color.y);
- s32 a=(s32)(lbl_805715D0*color.w);
- s32 b=(s32)(lbl_805715D0*color.z);
- f32 x=position->x-side.x, z=position->z-side.z, y=position->y-side.y;
- packed=((u8)r | ((g<<8)&0xFF00)) | (((b<<16)&0xFF0000) | (a<<24));
+ { u32 packed=PackColor8002B424(lbl_805715D0,&color.x);
+ f32 z=position->z-side.z, x=position->x-side.x, y=position->y-side.y;
  M2C_FIELD(out,f32 *,24)=x;
  M2C_FIELD(out,f32 *,28)=y;
  M2C_FIELD(out,f32 *,32)=z;
@@ -45198,8 +45186,10 @@ if(M2C_FIELD(pad,u32*,0x4C)&0x80) {{f32 base=M2C_FIELD(obj,f32*,0xBC);M2C_FIELD(
 #pragma cplusplus reset
 #pragma pop
 
-#pragma opt_propagation off
-#pragma opt_lifetimes off
+#pragma push
+#pragma opt_propagation on
+#pragma opt_lifetimes on
+#pragma global_optimizer on
 void fn_8006E780(void *arg0) {
  extern char lbl_803E7708[];
  extern s32 lbl_805709A0;
@@ -45234,14 +45224,15 @@ void fn_8006E780(void *arg0) {
  p=fn_8007F8AC(mgr,M2C_FIELD(M2C_FIELD(arg0,void**,0x108),s32*,0xf4));
  if(p) o=M2C_FIELD(p,void**,0xb8);
  if(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),void**,8)!=arg0) return;
- s.y=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x1c);
- s.x=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x18)+M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc)*0x14;
+ p=M2C_FIELD(arg0,void**,0x38);
+ s.x=M2C_FIELD(p,s32*,0x18)+M2C_FIELD(p,s32*,0xc)*0x14;
+ s.y=M2C_FIELD(p,s32*,0x1c);
  if(o) {
-  PrintXY8006E780((f32)s.y,(f32)s.x,str+0x178,M2C_FIELD(o,f32*,0x9c),M2C_FIELD(o,f32*,0xa0));
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x178,M2C_FIELD(o,f32*,0x9c),M2C_FIELD(o,f32*,0xa0));
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  PrintXY8006E780((f32)s.y,(f32)s.x,str+0x18c,M2C_FIELD(o,f32*,0xbc),M2C_FIELD(o,f32*,0xc0));
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x18c,M2C_FIELD(o,f32*,0xbc),M2C_FIELD(o,f32*,0xc0));
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  PrintXY8006E780((f32)s.y,(f32)s.x,str+0x1a0,M2C_FIELD(o,f32*,0xac),M2C_FIELD(o,f32*,0xb0));
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1a0,M2C_FIELD(o,f32*,0xac),M2C_FIELD(o,f32*,0xb0));
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
   fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1b4,M2C_FIELD(o,s32*,0xd4));
   f5=M2C_FIELD(o,f32*,0xac);
@@ -45284,8 +45275,7 @@ void fn_8006E780(void *arg0) {
   fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1fc);
  }
 }
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
+#pragma pop
 
 void fn_8006EB50(void) {
 
