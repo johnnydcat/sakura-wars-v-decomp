@@ -9895,22 +9895,29 @@ void fn_800B5660(void *arg0) {
 void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
     extern char lbl_803B9430[];
     void *group, *item, *node;
-    const char *actionName, *keyName;
+    struct {const char *p;} actionName,keyName;
     s32 i;
 
-    group = AppendGroupWrappedB5738(arg1, arg2);
+    group=fn_803AF448(arg1);
+M2C_FIELD(group,s32*,4)=1; M2C_FIELD(group,s32*,0x10)=2;
+ReleaseValueB5738(group);
+{void *str; s32 len; const char *name=arg2; if(name && *name) {len=strlen((s32)name); if(!name || len<=0)str=0; else str=fn_803ACD98((u8*)group+8,(char*)name,len,0); M2C_FIELD(group,void**,8)=str;} else M2C_FIELD(group,void**,8)=0;}
     AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x3C));
     AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x40));
     AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x44));
     AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x48));
     AppendIntB5738(group, M2C_FIELD(arg0,s32*,0x4C));
     AppendIntB5738(group, M2C_FIELD(arg0,s32*,0x50));
-    AppendIntB5738(group, (u16)M2C_FIELD(arg0,u32*,4));
+    {u16 value=(u16)M2C_FIELD(arg0,u32*,4); void *entry=fn_803AF448(group);
+M2C_FIELD(entry,s32*,4)=0; M2C_FIELD(entry,s32*,0x10)=0; M2C_FIELD(entry,s32*,0xC)=value; ReleaseValueB5738(entry); M2C_FIELD(entry,void**,8)=0;}
     item=M2C_FIELD(arg0,void**,0x34);
     if(item) {
-        actionName=lbl_803B9430+0x6E;
+        actionName.p=lbl_803B9430+0x6E;
         for(;item;item=M2C_FIELD(item,void**,0x24)) {
-            node=AppendGroupWrappedB5738(group, actionName);
+            node=fn_803AF448(group);
+M2C_FIELD(node,s32*,4)=1; M2C_FIELD(node,s32*,0x10)=2;
+ReleaseValueB5738(node);
+{void *str; s32 len; const char *name=actionName.p; if(name && *name) {len=strlen((s32)name); if(!name || len<=0)str=0; else str=fn_803ACD98((u8*)node+8,(char*)name,len,0); M2C_FIELD(node,void**,8)=str;} else M2C_FIELD(node,void**,8)=0;}
             AppendIntB5738(node, M2C_FIELD(item,s32*,0x18));
             AppendIntB5738(node, M2C_FIELD(item,s32*,0x1C));
             AppendIntB5738(node, M2C_FIELD(item,s32*,0x20));
@@ -9919,9 +9926,12 @@ void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
             AppendIntB5738(node, M2C_FIELD(item,s32*,0xC));
             i=0;
             if(M2C_FIELD(item,s32*,0x10)>0) {
-                keyName=lbl_803B9430+0x75;
+                keyName.p=lbl_803B9430+0x75;
                 for(;i<M2C_FIELD(item,s32*,0x10);i++) {
-                    void *child=AppendGroupWrappedB5738(node, keyName);
+                    void *child=fn_803AF448(node);
+M2C_FIELD(child,s32*,4)=1; M2C_FIELD(child,s32*,0x10)=2;
+ReleaseValueB5738(child);
+{void *str; s32 len; const char *name=keyName.p; if(name && *name) {len=strlen((s32)name); if(!name || len<=0)str=0; else str=fn_803ACD98((u8*)child+8,(char*)name,len,0); M2C_FIELD(child,void**,8)=str;} else M2C_FIELD(child,void**,8)=0;}
                     AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0));
                     AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,4));
                     AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,8));
