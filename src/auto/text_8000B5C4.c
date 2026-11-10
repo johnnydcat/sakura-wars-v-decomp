@@ -32548,7 +32548,6 @@ s32 fn_80051528(void) {
 
 #pragma dont_inline off
 #pragma global_optimizer off
-#pragma opt_lifetimes off
 void fn_80051530(void *arg0) {
 void fn_800537EC(void *); s32 fn_80053948(void *); s32 fn_800539CC(void *);
 s32 fn_8037D2CC(s32,s32,s32); f32 fn_80381560(s32);
