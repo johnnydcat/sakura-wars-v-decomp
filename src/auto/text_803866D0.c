@@ -67,6 +67,7 @@ static inline V4M V4M_Add(const void *a, const void *b) { V4M r; fn_803A11D0(&r.
 static inline V4M V4M_ScaleV(V4M a, f32 s) { V4M r; fn_803A12B0(&r.x, &a.x, s); return r; }
 static inline V4M V4M_AddV(V4M a, const void *b) { V4M r; fn_803A11D0(&r.x, &a.x, (const f32 *)b); return r; }
 static inline void V4M_Set(V4M *d, V4M s) { f32 x = s.x, y = s.y, z = s.z, w = s.w; d->x = x; d->y = y; d->z = z; d->w = w; }
+static inline void V4M_AddTo(V4M *d, V4M s) { d->x += s.x; d->y += s.y; d->z += s.z; }
 typedef struct { s32 v[3]; } TexSetupTriple;
 typedef struct { TexSetupTriple v[4]; } TexSetupTable;
 typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
@@ -2510,6 +2511,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     extern f32 lbl_80439BC8[];
     extern const f32 lbl_80575908;
     extern f32 lbl_8057590C, lbl_805758E8;
+#define CP(d, s) ((d).x = (s).x, (d).y = (s).y, (d).z = (s).z, (d).w = (s).w)
     TriVtx tv[3];
     f32 mtx[12];
     V4M a2;
@@ -2524,7 +2526,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     V4M e2;
     V4M dir;
     V4M rnd;
-    V4M t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17;
+    V4M t0, t1, t2, t3, t5, t7, t9, t11, t13, t14, t15, t16, t17;
     f32 f24, f25, f26, f27, f28, f29, f30, f31;
     f32 s, c;
     s32 n;
@@ -2542,16 +2544,16 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     s32 *pt;
     u8 *pb;
     s32 k;
-    u8 *ib;
+    u16 *ix;
     f32 *cfg;
 
     n = M2C_FIELD(arg0, s32 *, 0x1C);
     cnt = 0;
     for (i = 0, off = 0; i < n - 2; i++, off += 2) {
-        ib = M2C_FIELD(arg0, u8 **, 0x20);
-        tri[0] = *(u16 *)(ib + off);
-        tri[1] = ((u16 *)(ib + off))[1];
-        tri[2] = ((u16 *)(ib + off))[2];
+        ix = (u16 *)(M2C_FIELD(arg0, u8 **, 0x20) + off);
+        tri[0] = ix[0];
+        tri[1] = ix[1];
+        tri[2] = ix[2];
         if ((tri[0] - tri[2]) * ((tri[0] - tri[1]) * (tri[1] - tri[2])) != 0) {
             cnt += 3;
         }
@@ -2594,10 +2596,10 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     f31 = lbl_805758E8;
     lim = n - 2;
     for (i = 0, off = 0; i < lim; i++, off += 2) {
-        ib = M2C_FIELD(arg0, u8 **, 0x20);
-        tri[0] = *(u16 *)(ib + off);
-        tri[1] = ((u16 *)(ib + off))[1];
-        tri[2] = ((u16 *)(ib + off))[2];
+        ix = (u16 *)(M2C_FIELD(arg0, u8 **, 0x20) + off);
+        tri[0] = ix[0];
+        tri[1] = ix[1];
+        tri[2] = ix[2];
         if ((tri[0] - tri[2]) * ((tri[0] - tri[1]) * (tri[1] - tri[2])) == 0) {
             continue;
         }
@@ -2612,26 +2614,23 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         center.z = f30 * (tv[2].pos.z + (tv[0].pos.z + tv[1].pos.z));
         if (i % 2 != 0) {
             t0 = V4M_Sub(&tv[1].pos, &tv[0].pos);
-            e1 = t0;
+            CP(e1, t0);
             t1 = V4M_Sub(&tv[0].pos, &tv[2].pos);
-            e2 = t1;
+            CP(e2, t1);
             fn_803A1018(&nrm.x, &e1.x, &e2.x);
         } else {
             t2 = V4M_Sub(&tv[0].pos, &tv[1].pos);
-            e1 = t2;
+            CP(e1, t2);
             t3 = V4M_Sub(&tv[0].pos, &tv[2].pos);
-            e2 = t3;
+            CP(e2, t3);
             fn_803A1018(&nrm.x, &e1.x, &e2.x);
         }
-        t4 = V4M_Sub(&tv[0].pos, &center);
-        t5 = V4M_Scale(&t4, f28);
-        a0 = t5;
-        t6 = V4M_Sub(&tv[1].pos, &center);
-        t7 = V4M_Scale(&t6, f28);
-        a1 = t7;
-        t8 = V4M_Sub(&tv[2].pos, &center);
-        t9 = V4M_Scale(&t8, f28);
-        a2 = t9;
+        t5 = V4M_ScaleV(V4M_Sub(&tv[0].pos, &center), f28);
+        CP(a0, t5);
+        t7 = V4M_ScaleV(V4M_Sub(&tv[1].pos, &center), f28);
+        CP(a1, t7);
+        t9 = V4M_ScaleV(V4M_Sub(&tv[2].pos, &center), f28);
+        CP(a2, t9);
         fn_8039E750(&a0.x, mtx, &a0.x);
         fn_8039E750(&a1.x, mtx, &a1.x);
         fn_8039E750(&a2.x, mtx, &a2.x);
@@ -2641,13 +2640,11 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         rnd.x = fn_8039E128(f31) - f29;
         rnd.y = fn_8039E128(lbl_805758E8) - f29;
         rnd.z = fn_8039E128(lbl_805758E8) - f29;
-        t10 = V4M_Scale(&rnd, f26);
-        t11 = V4M_Add(&t10, &nrm);
-        dir = t11;
+        t11 = V4M_AddV(V4M_Scale(&rnd, f26), &nrm);
+        CP(dir, t11);
         fn_803A1100(&dir.x, &dir.x);
-        t12 = V4M_Scale(&dir, f24);
-        t13 = V4M_Scale(&t12, f25);
-        t14 = V4M_Add(&t13, &col2);
+        t13 = V4M_ScaleV(V4M_Scale(&dir, f24), f25);
+        t14 = V4M_AddV(t13, &col2);
         center.x += t14.x;
         center.y += t14.y;
         center.z += t14.z;
@@ -2678,6 +2675,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0) = outIdx;
     M2C_FIELD(arg0, u8 **, 8) = buf1;
     M2C_FIELD(arg0, u8 **, 0x14) = buf2;
+#undef CP
 }
 
 void fn_8038B270(Mesh803898D0 *arg0, const f32 *arg1) {
