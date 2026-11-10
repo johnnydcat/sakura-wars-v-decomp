@@ -12272,7 +12272,10 @@ fn_802F3974(M2C_FIELD(arg0,void**,0x10),0,pkt);
 #pragma scheduling 604
 #pragma scheduling off
 #pragma scheduling 750
+#pragma push
+#pragma inline all
 static inline u8 *fn_802F5D58_put_tag(u8 *p, u8 type, u8 len) { p[0]=type; p[1]=len; return p; }
+#pragma pop
 void fn_802F5D58(void *arg0,void *arg1) {
 void *fn_802F5644(u16,s32,s32,s32);
 void fn_802F3974(void*,s32,void*);
