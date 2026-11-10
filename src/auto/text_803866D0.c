@@ -3257,7 +3257,7 @@ void fn_8038C79C(f32 farg0, f32 farg1, f32 farg2) {
 #pragma dont_inline on
 #pragma push
 #pragma global_optimizer off
-void fn_8038C7AC(void *arg0, const void *arg1) {
+void fn_8038C7AC(const void *arg0, const void *arg1) {
  void fn_8039E528(void *,const void *);
  M2C_UNK fn_803A1100(f32 *,f32 *);
  f32 fn_803A1194(const f32 *);
@@ -3267,7 +3267,7 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  extern s32 lbl_8056E500[];
  extern f32 lbl_80439BD8[4],lbl_80439BE8[4];
  extern f32 lbl_8056FB64,lbl_8056FB68,lbl_805758E8,lbl_805758F0;
- f32 angle,limit,scale,one,value,neg,ratio,length,dot,zero;
+ f32 scale,limit,angle,one,value,neg,ratio,length,dot;
  fn_8039E528(lbl_8056DC08,arg1);
  fn_803A1100(lbl_8056DC08+4,(f32*)(lbl_8056E558+0x50));
  length=fn_803A1194((f32*)(lbl_8056E558+0x50));
@@ -3278,19 +3278,14 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  lbl_8056DC08[3]=ratio;
  lbl_8056DC08[10]=fn_803A10FC(lbl_8056DC08+4,lbl_80439BD8);
  dot=fn_803A10FC(lbl_8056DC08+4,lbl_80439BE8);
- limit=lbl_8056DC08[7]*lbl_8056FB64;
- angle=lbl_8056DC08[10];
- zero=lbl_805758F0;
- one=lbl_805758E8;
- scale=M2C_FIELD(arg0,f32*,0x3C);
  lbl_8056DC08[11]=dot;
- lbl_8056DC08[12]=one;
- lbl_8056DC08[13]=scale;
- lbl_8056DC08[8]=limit;
- if(angle>zero) {
- value=(one/angle)*(scale*(lbl_8056FB68*angle+one));
+ lbl_8056DC08[12]=lbl_805758E8;
+ lbl_8056DC08[13]=((const f32*)arg0)[15];
+ lbl_8056DC08[8]=lbl_8056DC08[7]*lbl_8056FB64;
+ if(lbl_8056DC08[10]>lbl_805758F0) {
+ value=(lbl_805758E8/lbl_8056DC08[10])*(lbl_8056DC08[13]*(lbl_8056FB68*lbl_8056DC08[10]+lbl_805758E8));
  lbl_8056DC08[12]=value;
- if(value<limit) lbl_8056DC08[8]=value;
+ if(value<lbl_8056DC08[8]) lbl_8056DC08[8]=value;
  }
 }
 #pragma pop
@@ -16551,7 +16546,7 @@ s32 fn_803A715C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma push
 #pragma opt_strength_reduction off
-void fn_803A7214(s32 arg0, u32 *arg1, s32 arg2) {
+void fn_803A7214(void *arg0, const u32 *arg1, const void *arg2) {
 #pragma dont_inline on
 void fn_803A580C();
 f32 fn_803A58AC();
@@ -16575,8 +16570,8 @@ uv[3]=fn_803A58AC(M2C_FIELD(arg1,s32*,84),1);
 count=0;offset=0;
 for(i=0;i<M2C_FIELD(arg2,s32*,52);i++){
 if(fn_803A351C((void*)arg2,i)){
-M2C_FIELD(arg0,f32*,60+i*8)=uv[offset];
-M2C_FIELD(arg0,f32*,64+i*8)=uv[offset+1];
+((f32*)((u8*)arg0+i*8))[15]=uv[offset];
+((f32*)((u8*)arg0+i*8))[16]=uv[offset+1];
 count++;offset+=2;if(count>=2)break;
 }}
 M2C_FIELD(arg0,s32*,76)=M2C_FIELD(arg1,s32*,12);fn_803A5854((void*)arg0);
