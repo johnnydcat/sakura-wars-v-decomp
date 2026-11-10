@@ -1013,7 +1013,7 @@ void fn_802D9B34(void *arg0) {
  if(((u8 (*)(void*,s32))fn_802E347C)(lbl_804D8AF8+0x1a,(s32)fn_802DAA20)!=1) {
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
  p=(u8*)fn_802D5A20(0x110);
- if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);value=0;p[14]=value;M2C_FIELD(p,u16*,0)=0x204;fn_802D92C0((s32)p);}
+ if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);p[14]=0;fn_802D92C0((M2C_FIELD(p,u16*,0)=0x204,(s32)p));}
  }
 }
  #pragma pop
@@ -3602,22 +3602,21 @@ s32 fn_802E0180(s32 arg0) {
 void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  M2C_UNK fn_802D8E00(void*);
  extern u8 lbl_8041B8F4[];
- void (*callback)(void*);
- u8 data[28];
- callback=M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618);
+ struct { u8 a,b; u8 p0[2]; u32 c; u32 p1; u32 d,e,f; u16 g; u8 h; u8 p2; } data;
+ void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618);
  fn_802D8E00(lbl_804D8ED8+0x600);
- M2C_FIELD(lbl_804D8ED8,s32*,0x618)=0;
+ M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618)=NULL;
  if(callback) {
- data[26]=arg0; M2C_FIELD(data,u16*,24)=arg1;
+ data.h=arg0; data.g=arg1;
  if(arg2) {
- data[0]=M2C_FIELD(arg2,u8*,0); data[1]=M2C_FIELD(arg2,u8*,1);
- M2C_FIELD(data,u32*,4)=M2C_FIELD(arg2,u32*,4);
- M2C_FIELD(data,u32*,12)=M2C_FIELD(arg2,u32*,12);
- M2C_FIELD(data,u32*,16)=M2C_FIELD(arg2,u32*,16);
- M2C_FIELD(data,u32*,20)=M2C_FIELD(arg2,u32*,20);
+ data.a=M2C_FIELD(arg2,u8*,0); data.b=M2C_FIELD(arg2,u8*,1);
+ data.c=M2C_FIELD(arg2,u32*,4);
+ data.d=M2C_FIELD(arg2,u32*,12);
+ data.e=M2C_FIELD(arg2,u32*,16);
+ data.f=M2C_FIELD(arg2,u32*,20);
  }
  if(lbl_804D8ED8[0x27C0]>=5U) fn_802D87A0((void*)0xD0004,lbl_8041B8F4,M2C_FIELD(arg2,u32*,20));
- callback(data);
+ callback(&data);
  }
 }
  #pragma push
@@ -14561,8 +14560,9 @@ void fn_802FB3DC(void *arg0, s32 arg1, M2C_UNK arg2, u16 arg3) {
     fn_802FA1A8(temp, 0xB, (M2C_UNK) &sp8);
 }
 
+typedef M2C_UNK Ret802FBCE0;
 void fn_802FB44C(void *arg0,s32 arg1,s32 arg2) {
- M2C_UNK fn_802FBCE0(void*,s32,s32,s32,s32,s32);
+ Ret802FBCE0 fn_802FBCE0(void*,s32,s32,s32,s32,s32);
  M2C_UNK fn_802FD1EC(void*,s32);
  u8 *p=fn_802F88B0((s32)arg0,arg1);
  u8 mode; u16 limit; u8 credit; s32 mask;
