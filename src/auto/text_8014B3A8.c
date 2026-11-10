@@ -3841,7 +3841,8 @@ fn_80151CFC(arg0,11,fn_801523E0(arg0,(s32)arg1,3));
 #pragma use_lmw_stmw reset
 
 static inline s32 Len80152358(s32 arg0) {
-    if (isNotReady(arg0)) {
+    s32 fn_801C113C(s32);
+    if (fn_801C113C(arg0) == 0) {
         return 4;
     }
     return 5;
