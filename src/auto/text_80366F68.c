@@ -4244,7 +4244,6 @@ M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=saved;
 if(r1 && r2) return 1;
 return 0;
 }
-#pragma scheduling reset
 #pragma pop
 
 s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
