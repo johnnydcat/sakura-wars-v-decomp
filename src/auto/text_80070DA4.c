@@ -28,11 +28,11 @@ static inline void Finish74134(void *p) {
     fn_8009429C(p,&zero);
 }
 static inline void *GetCell74134(void *p) {
-    void *result;
     u8 *data=M2C_FIELD(p,u8**,0x368);
     s32 row=M2C_FIELD(p,s32*,0x360);
     s32 col=M2C_FIELD(p,s32*,0x35C);
     s32 width;
+    void *result;
     if(!data || col>(width=M2C_FIELD(p,s32*,0x36C)+2) || row>M2C_FIELD(p,s32*,0x370))result=0;
     else result=data+(col+row*width)*12;
     return result;
@@ -1187,6 +1187,7 @@ void fn_80074134(void *arg0) {
     s32 zero;
     s32 done;
     u32 flags;
+    u32 masked;
     void *entry;
     void *obj;
     s32 v;
@@ -1267,10 +1268,11 @@ void fn_80074134(void *arg0) {
     state2:
         M2C_FIELD(arg0,s32*,0x58)=2;
         if(fn_80073678(arg0)>0)return;
-        v=0;
         flags=M2C_FIELD(arg0,u32*,4);
+        v=0;
         M2C_FIELD(arg0,s32*,0x38C)=v;
-        M2C_FIELD(arg0,u32*,4)=flags&~0x6000;
+        masked=flags&~0x6000;
+        M2C_FIELD(arg0,u32*,4)=masked;
         M2C_FIELD(arg0,s32*,0x388)=v;
         zero=v;
         fn_8009429C(arg0,&zero);
