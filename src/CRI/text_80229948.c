@@ -20284,24 +20284,6 @@ static inline s32 Unk80251D28_Stop(Unk80251D28Sub *s) {
 }
 
 #pragma opt_common_subs off
-static inline s32 fn_80251D28_CountActive(u8 *s) {
-    s32 *entry;
-    s32 i, count;
-
-    entry = (s32 *) (s + 0x70);
-    count = 0;
-    i = 0;
-    do {
-        if (*entry == 1) {
-            fn_80251514(entry);
-            count++;
-        }
-        i++;
-        entry = (s32 *) ((u8 *) entry + 0x690);
-    } while (i < 8);
-    return count;
-}
-
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
