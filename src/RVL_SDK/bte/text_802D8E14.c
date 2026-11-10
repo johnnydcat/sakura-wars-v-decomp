@@ -6488,7 +6488,6 @@ if(lbl_804D8ED8[0x27c0]>=1U)fn_802D8780((void*)0xD0000,msg+0x2e4);
 if(lbl_804D8ED8[0x197b]){lbl_804D8ED8[0x197b]=0;if(lbl_804D8ED8[0x27c0]>=5U)fn_802D87A0((void*)0xD0004,msg+0x2fc,lbl_804D8ED8[0x1978]==3);fn_802ED2AC(lbl_804D8ED8[0x1978]==3);}
 return 3;
 }
-#pragma pop
 #pragma opt_propagation off
 
 #pragma global_optimizer off
