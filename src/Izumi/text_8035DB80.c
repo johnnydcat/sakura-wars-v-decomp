@@ -1382,17 +1382,15 @@ void fn_8035E150(void *arg0) {
     void fn_80392710(s32);
     void fn_80392750(s32);
     void fn_803927B0(s32);
-    struct { u8 pad:2; u8 mode:3; u8 low:3; } *f = (void *)((u8 *)arg0 + 0x4D);
     u32 mode;
 
-    fn_80392710(lbl_803D8758[f->low]);
-    if (!(f->mode & 4)) {
-        mode = f->mode;
+    fn_80392710(lbl_803D8758[M2C_FIELD(arg0, u8 *, 0x4D) & 7]);
+    mode = (M2C_FIELD(arg0, u8 *, 0x4D) >> 3) & 7;
+    if (!((M2C_FIELD(arg0, u8 *, 0x4D) >> 3) & 4)) {
         if (mode >= 4) {
             mode = 3;
         }
-        mode = lbl_803D8768[mode];
-        fn_80392750(mode);
+        fn_80392750(lbl_803D8768[mode]);
     } else {
         fn_803927B0(0);
     }
@@ -3125,6 +3123,7 @@ void fn_8036108C(s32 arg0, void *arg1) {
 
 #pragma global_optimizer off
 #pragma opt_lifetimes on
+#pragma global_optimizer off
 s32 fn_803610E8(void *arg0, s32 arg1) {
     M2C_UNK fn_80388968(s32);
     M2C_UNK fn_80388A78(s32, s32, s32);
@@ -3159,13 +3158,12 @@ s32 fn_803610E8(void *arg0, s32 arg1) {
     s32 c;
     s32 none;
     void *p;
-    s32 context;
-    void *self;
+    s32 context = arg1;
+    void *self = arg0;
     s32 e, a, b;
     s32 idx;
     f32 x, y, z, w;
 
-    self=arg0; context=arg1;
     p = *M2C_FIELD(self, void ***, 8);
     fn_80362CB8((void *)context, M2C_FIELD(p, void **, 0x88));
     none = -1;
@@ -3339,6 +3337,7 @@ s32 fn_803610E8(void *arg0, s32 arg1) {
     }
     return 1;
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus off
 s32 fn_80361698(void *arg0) {
@@ -4242,6 +4241,7 @@ s32 fn_80362CB8(void *arg0, void *arg1) {
 
 #pragma push
 #pragma dont_inline on
+#pragma scheduling 7400
 s32 fn_80362D40(s32 arg0, s32 arg1) {
     void *v = (void *)arg1;
 
