@@ -7343,17 +7343,18 @@ void fn_802E9874(u8 *arg0) {
  s32 handle;
  u8 kind, encryption;
  int new_var;
- new_var=arg0[1]+(arg0[2]<<8);
- status=arg0[0];
- addr[5]=arg0[3];
+ const u8 *p = arg0;
+ new_var=p[1]+(p[2]<<8);
+ status=p[0];
+ addr[5]=p[3];
  handle=new_var&0xFFF;
- addr[4]=arg0[4];
- addr[3]=arg0[5];
- addr[2]=arg0[6];
- addr[1]=arg0[7];
- addr[0]=arg0[8];
- kind=arg0[9];
- encryption=arg0[10];
+ addr[4]=p[4];
+ addr[3]=p[5];
+ addr[2]=p[6];
+ addr[1]=p[7];
+ addr[0]=p[8];
+ kind=p[9];
+ encryption=p[10];
  if(kind==1) {
  fn_802E7DAC(addr,handle,status,encryption);
  fn_802F32E0(status,handle,addr);
@@ -7633,32 +7634,11 @@ void fn_802EA154(void) {
 }
 #pragma pop
 
-static inline void BteCopyKeyNotif802EA2AC(u8 *src, u8 *type) {
- void fn_802E8424(u8 *,u8 *,u8);
- u8 key[16];
- u8 addr[6];
- addr[5] = src[0]; addr[4] = src[1]; addr[3] = src[2]; addr[2] = src[3]; addr[1] = src[4]; addr[0] = src[5];
- key[15] = src[6]; key[14] = src[7]; key[13] = src[8]; key[12] = src[9];
- key[11] = src[10]; key[10] = src[11]; key[9] = src[12]; key[8] = src[13];
- key[7] = src[14]; key[6] = src[15]; key[5] = src[16]; key[4] = src[17];
- key[3] = src[18]; key[2] = src[19]; key[1] = src[20]; key[0] = src[21];
- fn_802E8424(addr, key, *type);
-}
-
-#pragma push
-#pragma opt_unroll_count 16
+#pragma dont_inline off
 void fn_802EA2AC(u8 *arg0) {
- void fn_802E8424(u8 *,u8 *,u8);
- u8 key[16];
- u8 addr[6];
- u8 *p = arg0;
- u8 *d;
- int n;
- for (n = 0, d = &addr[5]; n < 6; n++) *d-- = *p++;
- for (n = 0, d = &key[15]; n < 16; n++) *d-- = *p++;
- fn_802E8424(addr,key,*p);
+ BteCopyKeyNotif802EA2AC(arg0, arg0 + 22);
 }
-#pragma pop
+#pragma dont_inline on
 void fn_802EA38C(void) {
     void fn_802E2A78(void);
     M2C_UNK fn_802E4644();
