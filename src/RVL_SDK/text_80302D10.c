@@ -11094,7 +11094,6 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
   u32 bitsA;
   u32 bitsC;
   u32 color;
-  u32 idEE;
   void *gx;
   f32 spC;
   f32 sp8;
