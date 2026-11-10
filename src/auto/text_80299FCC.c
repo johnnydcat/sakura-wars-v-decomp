@@ -3180,6 +3180,7 @@ M2C_UNK fn_8029F3C0(void *arg0) {
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma global_optimizer off
+#pragma scheduling 604
 extern "C" M2C_UNK fn_8029F510(s32 arg0,s32 arg1) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
@@ -3192,8 +3193,8 @@ extern u8 lbl_80415C70[];
 s32 i; void *part; void *part2; s32 offset; void *p; 
 if(arg0) {
 M2C_FIELD(arg0,void**,0)=lbl_80415C70;
-M2C_FIELD(arg0,u8**,0xBC)=M2C_FIELD(arg0,u8**,0)+0x24;
-M2C_FIELD(arg0,u8**,0xC8)=M2C_FIELD(arg0,u8**,0xBC)+0x14;
+M2C_FIELD(arg0,u8**,0xBC)=lbl_80415C70+0x24;
+M2C_FIELD(arg0,u8**,0xC8)=lbl_80415C70+0x38;
 fn_803519D0(fn_802A7B20()+0x354);
 fn_803519D0(fn_802A7B20()+0x354);
 if(M2C_FIELD(arg0,u8*,0xCD)) {
@@ -3226,6 +3227,7 @@ if(arg1>0) fn_8000D810((void*)arg0);
 return (s32)arg0;
 #pragma cplusplus reset
 }
+#pragma scheduling reset
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma opt_common_subs reset
