@@ -817,39 +817,38 @@ void fn_80216BB8(decimal *out, const decimal *a, const decimal *b) {
  out->sig.length=p-start+1;
 }
 #pragma opt_lifetimes off
-void fn_80217094(decimal *const dst, f64 x) {
-    s8 sign;
-    decimal *d;
-    decimal a;
-    decimal b;
-    union { f64 d; u32 w[2]; } bits;
-    s32 exponent;
-    s32 n;
-    d = dst;
-    sign = fn_80218968(x) != 0;
+void fn_80217094(decimal *dst, f64 x) {
+    s8 sign = (s8)(fn_80218968(x) != 0);
     if (x == 0.0) {
-        d->sign = sign; d->exp = 0; d->sig.length = 1; d->sig.text[0] = 0;
+        dst->sign = sign; dst->exp = 0; dst->sig.length = 1; dst->sig.text[0] = 0;
         return;
     }
     if (fn_80218980(x) <= 2) {
-        d->sign = sign; d->exp = 0; d->sig.length = 1;
-        d->sig.text[0] = fn_80218980(x) == 1 ? 'N' : 'I';
+        dst->sign = sign; dst->exp = 0; dst->sig.length = 1;
+        dst->sig.text[0] = fn_80218980(x) == 1 ? 'N' : 'I';
         return;
     }
     if (sign) x = -x;
-    x = fn_80224240(x, &exponent);
-    bits.d = x;
     {
-        u32 high = bits.w[0] | 0x100000;
-        u32 low = bits.w[1];
-        s32 t = countTrailingBits(low);
-        if (low == 0) t = countTrailingBits(high) + 32;
-        n = 53 - t;
+        s32 exponent;
+        union { f64 d; u32 w[2]; } bits;
+        s32 n;
+        decimal a;
+        decimal b;
+        x = fn_80224240(x, &exponent);
+        bits.d = x;
+        {
+            u32 high = bits.w[0] | 0x100000;
+            u32 low = bits.w[1];
+            s32 t = countTrailingBits(low);
+            if (low == 0) t = countTrailingBits(high) + 32;
+            n = 53 - t;
+        }
+        fn_802166B8(&b, exponent - n);
+        fn_80216268((u8 *)&a, fn_80215FCC(fn_802242C8(x, n)));
+        fn_80216344(dst, &a, &b);
+        dst->sign = sign;
     }
-    fn_802166B8(&b, exponent - n);
-    fn_80216268((u8 *)&a, fn_80215FCC(fn_802242C8(x, n)));
-    fn_80216344(d, &a, &b);
-    d->sign = sign;
 }
 #pragma opt_lifetimes reset
 void fn_802171F8(const decform *f, f64 x, decimal *d) {
@@ -2660,15 +2659,14 @@ s32 sprintf(char *s, const char *format, ...) {
 #pragma push
 #pragma opt_pointer_aliasing off
 char *fn_8021AED0(char *s, scan_format *format) {
-    s32 i;
-    u8 *p;
     s32 c;
     s32 flag_found;
     s32 invert;
+    s32 i;
+    u8 *p;
     scan_format f = lbl_803C9D88;
 
-    c = *++s;
-    if (c == '%') {
+    if ((c = *++s) == '%') {
         f.conversion_char = c;
         *format = f;
         return s + 1;
@@ -2811,7 +2809,7 @@ char *fn_8021AED0(char *s, scan_format *format) {
     }
 
     *format = f;
-    return s + 1;
+    return ++s;
 }
 #pragma pop
 
@@ -2825,7 +2823,7 @@ if (spec->argument_options != 7) *value = -*value;
 #pragma auto_inline off
 s32 fn_8021B564(void *reader,void *context,const char *formatArg,va_list args,s32 secure) {
 void *__va_arg(va_list,s32);
-char *fn_8021AED0(char*,scan_format*);
+char *fn_8021AED0();
 u64 fn_8021DEBC(s32,s32,void*,void*,s32*,s32*,s32*);
 M2C_UNK fn_8021DAA8(s32,s32,void*,s32*,s32*,s32*,s32*);
 f64 fn_8021C728(s32,void*,void*,s32*,s32*);
@@ -2834,9 +2832,9 @@ s64 signed64=0;
 u64 unsigned64;
 void *original;
 void *originalString;
-scan_format spec;
 s32 scanned,negative,overflow;
 char c;
+scan_format spec;
 s32 (*read)(void*,s32,s32)=(s32(*)(void*,s32,s32))reader;
 char formatChar;
 s32 chars,assigned,converted;
@@ -4268,7 +4266,7 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
             *--p = point;
         }
         *--p = d.sig.text[0];
-        if (*(volatile char *)&d.sign) {
+        if (*(volatile s8 *)&d.sign != 0) {
             *--p = '-';
         } else if (format->sign_options == 1) {
             *--p = '+';
@@ -4348,9 +4346,6 @@ extern const char lbl_803CA3C0[];
 s32 fn_8021FC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 check) {
     extern const u16 lbl_8040C088[];
     extern const char lbl_803CA3C0[];
-    s32 total = 0;
-    u16 *format_ptr = (u16 *) format;
-    u16 *percent;
     u16 pad = ' ';
     wprint_format format_spec;
     s32 value;
@@ -4361,6 +4356,9 @@ s32 fn_8021FC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 
     s32 length;
     s32 num_u16s;
     const u16 *wide_lits = lbl_8040C088;
+    s32 total = 0;
+    u16 *format_ptr = (u16 *) format;
+    u16 *percent;
     void *__va_arg(va_list, s32);
     const u16 *fn_8021E500(const u16 *, va_list *, wprint_format *);
     u16 *fn_802207D0(u16 *, u32);
