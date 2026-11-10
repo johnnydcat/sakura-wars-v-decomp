@@ -34966,6 +34966,16 @@ static inline s32 FrameSizeRaw_80277C5C(s32 rw, s32 rh) {
     return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
 }
 
+static inline void SetPlanes_80277C5C(void *out, s32 base, s32 W, s32 H) {
+    s32 pitchY = (W + 31) / 32 * 32;
+    s32 pitchC = (W / 2 + 31) / 32 * 32;
+    M2C_FIELD(out, s16 *, 0xE) = pitchY;
+    M2C_FIELD(out, s16 *, 0xC) = pitchC;
+    M2C_FIELD(out, s32 *, 0x8) = base;
+    M2C_FIELD(out, s32 *, 0x0) = base + H * pitchY;
+    M2C_FIELD(out, s32 *, 0x4) = M2C_FIELD(out, s32 *, 0x0) + (H / 2) * pitchC;
+}
+
 static inline s32 FrameSize_80277C5C(s32 w, s32 h) {
     return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
 }
@@ -34990,8 +35000,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 count, buf, total, n, i, m;
     void *out;
 
-    sizeA = FrameSize_80277C5C((self->w + 15) / 16 * 16, (self->h + 15) / 16 * 16);
-    sizeB = FrameSize_80277C5C((dim[0] + 15) / 16 * 16, (dim[1] + 15) / 16 * 16);
+    sizeA = FrameSizeRaw_80277C5C(self->w, self->h);
+    sizeB = FrameSizeRaw_80277C5C(dim[0], dim[1]);
     W = (dim[0] + 15) / 16 * 16;
     H = (dim[1] + 15) / 16 * 16;
     count = self->count;
