@@ -8114,7 +8114,7 @@ return result;
 }
 #pragma use_frame_pointer reset
 #pragma global_optimizer reset
-s32 fn_80348D20(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+__declspec(noinline) s32 fn_80348D20(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 nandConvertErrorCode();
     s32 fn_80348A40();
     extern s32 s_libState_805706A8;
