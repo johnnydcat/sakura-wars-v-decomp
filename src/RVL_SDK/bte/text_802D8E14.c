@@ -13577,7 +13577,7 @@ void fn_802F9174(u32 arg0,void *arg1) {
  u8 *q;
  u8 event;
  messages=lbl_8041F088;
- p=FindLCID2_802F9174(arg0,lbl_8041F088);
+ p=FindLCID_802F9174(arg0);
  if(!p) {
  if(lbl_804DC788[0x414]>=2)fn_802D87A0((void*)0x90001,messages+0xc8,arg0);
  fn_802D5CB0((s32)arg1);return;
