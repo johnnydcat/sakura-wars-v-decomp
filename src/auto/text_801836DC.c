@@ -13667,7 +13667,7 @@ void fn_8019F990(void *arg0) {
 }
 
 #pragma opt_propagation off
-static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z, u32 limit)
+static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z)
 {
   M2C_UNK fn_8000FB90(s32);
   M2C_UNK fn_800B3E2C(void *, s32);
@@ -13683,6 +13683,7 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z, u32 limit)
   void *ctx;
   s32 mode;
   u32 old;
+  u32 limit = 65536;
   fn_8000FB90(i);
   ctx = (void *) lbl_805709A0;
   fn_800B3E2C(rect, M2C_FIELD(ctx, s32 *, 0x28));
