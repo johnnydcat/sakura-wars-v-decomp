@@ -13740,81 +13740,17 @@ void fn_8019F9F4(u8 *p)
 {
   M2C_UNK fn_8000FC28();
   M2C_UNK fn_8000FC40();
-  M2C_UNK fn_8000FB90(s32);
-  M2C_UNK fn_800B3E2C(void *, s32);
-  void fn_80362410(void *, s32, s32);
-  M2C_UNK fn_80362950(s32);
-  M2C_UNK fn_80362980(s32);
-  M2C_UNK fn_80362968(s32);
-  M2C_UNK fn_8039E28C();
-  extern s32 lbl_805709A0;
   extern const f32 lbl_80573528;
-  u32 limit;
   f32 z;
   s32 i;
   fn_8000FC28();
   z = lbl_80573528;
-  for (i = 0, limit = 65536; i < 4; p += 0x14, i++)
+  for (i = 0; i < 4; i++, p += 0x14)
   {
     u32 color = M2C_FIELD(p, u32 *, 0x44);
     if (color >> 24)
     {
-      DrawQuad v;
-      f32 rect[4];
-      f32 left, top, bottom, right;
-      s32 mode;
-      void *ctx;
-      u32 old;
-      fn_8000FB90(i);
-      ctx = (void *) lbl_805709A0;
-      fn_800B3E2C(rect, M2C_FIELD(ctx, s32 *, 0x28));
-      top = rect[1];
-      left = rect[0];
-      bottom = rect[3];
-      right = rect[2];
-      M2C_FIELD((&v), f32 *, 0) = left;
-      M2C_FIELD((&v), f32 *, 4) = top;
-      M2C_FIELD((&v), f32 *, 8) = z;
-      v.words[3] = color;
-      M2C_FIELD((&v), f32 *, 16) = left;
-      M2C_FIELD((&v), f32 *, 20) = bottom;
-      M2C_FIELD((&v), f32 *, 24) = z;
-      v.words[7] = color;
-      M2C_FIELD((&v), f32 *, 32) = right;
-      M2C_FIELD((&v), f32 *, 36) = top;
-      M2C_FIELD((&v), f32 *, 40) = z;
-      v.words[11] = color;
-      M2C_FIELD((&v), f32 *, 48) = right;
-      M2C_FIELD((&v), f32 *, 52) = bottom;
-      M2C_FIELD((&v), f32 *, 56) = z;
-      v.words[15] = color;
-      old = M2C_FIELD((M2C_FIELD(ctx, void **, 0x120)), u16 *, 0x42);
-      if (old != 65535)
-      {
-        fn_80362BB0((s32) ctx);
-        M2C_FIELD((M2C_FIELD(ctx, void **, 0x120)), u16 *, 0x42) = limit - 1;
-      }
-      mode = M2C_FIELD((M2C_FIELD(ctx, void **, 0x120)), s8 *, 0x4c);
-      if (mode != 3)
-      {
-        fn_80362BB0((s32) ctx);
-        M2C_FIELD((M2C_FIELD(ctx, void **, 0x120)), u8 *, 0x4c) = 3;
-      }
-      fn_80362950(lbl_805709A0);
-      fn_80362980(lbl_805709A0);
-      fn_8039E28C();
-      fn_80362410(&v, 4, 1);
-      fn_80362968(lbl_805709A0);
-      if (mode != 3)
-      {
-        fn_80362BB0((s32) ctx);
-        M2C_FIELD((M2C_FIELD(ctx, void **, 0x120)), u8 *, 0x4c) = mode;
-      }
-      if (old != 65535)
-      {
-        fn_80362BB0((s32) ctx);
-        M2C_FIELD((M2C_FIELD(ctx, void **, 0x120)), u16 *, 0x42) = old & (limit - 1);
-      }
+      DrawFade8019F9F4(color, i, z);
     }
   }
   fn_8000FC40();
