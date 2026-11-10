@@ -8203,6 +8203,8 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 
 #pragma push
 #pragma opt_propagation off
+#pragma peephole off
+#pragma scheduling 7400
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
@@ -15488,10 +15490,7 @@ BgJobStatus_80570808=M2C_FIELD(base,s32*,0x188);
 }
 }else{
 if(arg0){
-if(status!=1)goto busy;
-goto invoke;
-busy:status=2;
-invoke:
+if(status==1)status=1;else status=2;
 arg0(status);
 }
 OSRestoreInterrupts(level);
