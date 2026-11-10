@@ -24,6 +24,7 @@ extern s32 lbl_805705F0;
 extern volatile u16 *__memReg;
 extern void *__cpReg;
 extern void *__GXData;
+typedef M2C_UNK Ret80315350;
 typedef struct GXColorS10 { s16 r, g, b, a; } GXColorS10;
 typedef enum {
     GXVA80312380_0 = 0, GXVA80312380_1, GXVA80312380_2, GXVA80312380_3,
