@@ -6266,7 +6266,7 @@ u8 *p=lbl_804D8ED8;
 s32 n=0;
 s32 v;
 s32 i;
-for(i=0;i<3;i++,p+=0x34){
+for(i=3;i>0;i--,p+=0x34){
 v=M2C_FIELD(p,u16*,0x185C);
 switch (v) {
 default:
@@ -7737,7 +7737,7 @@ s32 fn_802EA404(void) {
 }
 #pragma pop
 typedef struct { u8 pad0[0x20]; void (*cb1)(s32); void (*cb2)(s32); u8 mode; } BteGlob804DB6A0;
-#pragma scheduling 7450
+#pragma scheduling 603
 void fn_802EA4E4(void) {
  M2C_UNK memset(void*,s32,s32);
  void fn_802EB258(s32);
@@ -8126,13 +8126,17 @@ s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
 #pragma scheduling reset
 
 #pragma global_optimizer on
+#pragma push
 #pragma scheduling 604
+#pragma opt_propagation off
 s32 fn_802EB744(void) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=fn_802D5BC0(2);
- if(p==NULL){return 0;}else{p->len=3;p->offset=0;p->data[0]=2;p->data[1]=4;p->data[2]=0;fn_802E96E8(p);return 1;}
+ if(!p)return 0;
+ p->len=3;p->offset=0;p->data[0]=2;p->data[1]=4;p->data[2]=0;
+ fn_802E96E8(p);return 1;
 }
-#pragma scheduling reset
+#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
@@ -8948,8 +8952,22 @@ fn_802E96E8(arg0);
 #pragma pop
 
 #pragma global_optimizer on
-#pragma scheduling 7450
+#pragma scheduling 604
+#pragma opt_lifetimes off
 s32 fn_802ED5DC(void) {
+void *fn_802D5BC0(s32); void fn_802E96E8(void *);
+u8 *p=fn_802D5BC0(2);
+if (!p) return 0;
+*(u16 *)(p+2)=3;
+*(u16 *)(p+4)=0;
+p[8]=1; p[9]=0x10; p[10]=0;
+fn_802E96E8(p); return 1;
+}
+#pragma opt_lifetimes reset
+#pragma scheduling reset
+
+#pragma scheduling 750
+s32 fn_802ED63C(void) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     u8 *p = fn_802D5BC0(2);
@@ -8957,29 +8975,9 @@ s32 fn_802ED5DC(void) {
     if (!p) return 0;
     *(u16 *)(p + 2) = 3;
     *(u16 *)(p + 4) = 0;
-    p[8] = 1;
+    p[8] = 3;
     p[9] = 0x10;
-    p[10] = *(u16 *)(p + 4);
-    fn_802E96E8(p);
-    return 1;
-}
-#pragma scheduling reset
-
-#pragma scheduling 750
-s32 fn_802ED63C(void) {
-    void *fn_802D5BC0(s32);
-    void fn_802E96E8(void *);
-    void *p;
-
-    p = fn_802D5BC0(2);
-    if (p == NULL) {
-        return 0;
-    }
-    M2C_FIELD(p, u16 *, 2) = 3;
-    M2C_FIELD(p, u16 *, 4) = 0;
-    M2C_FIELD(p, u8 *, 8) = 3;
-    M2C_FIELD(p, u8 *, 9) = 0x10;
-    M2C_FIELD(p, u8 *, 0xA) = 0;
+    p[10] = 0;
     fn_802E96E8(p);
     return 1;
 }
