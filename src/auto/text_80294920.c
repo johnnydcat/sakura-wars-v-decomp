@@ -404,7 +404,7 @@ struct VAlloc {
 struct VObj {
     virtual void slot0();
     virtual void slot1();
-    virtual s32 slot2(s32, s32);
+    virtual bool slot2(s32, s32);
     virtual void slot3();
     virtual void slot4();
     virtual void slot5();
@@ -2693,7 +2693,7 @@ extern "C" void fn_80299DF0(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" bool fn_80299EC0(VObj **arg0, s32 arg1) {
+extern "C" s32 fn_80299EC0(VObj **arg0, s32 arg1) {
     if (*arg0 == NULL) {
         return 0;
     } else {
