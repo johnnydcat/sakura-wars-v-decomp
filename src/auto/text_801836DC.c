@@ -68,7 +68,8 @@ typedef struct ActorTailAC8C0 { s32 state; f32 time; s32 unk4D4, unk4D8, unk4DC,
 
 #include "ActorSpawnVt.h"
 void fn_8018609C(s32);
-s32 fn_801CD344(s32, s32);
+typedef s32 Arg801CD344;
+s32 fn_801CD344(Arg801CD344, s32);
 void *fn_801CC8E8(void *, void *, const char *, s32);
 s32 fn_800116AC(void);
 void fn_801CCE20(void *, s32, s32);
@@ -14402,7 +14403,7 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
         s32 v11c;
     };
     extern const char lbl_803C2BB0[];
-    struct Self *self = (struct Self *) arg0;
+    struct Self * __restrict self = (struct Self *) arg0;
     void *obj;
 
     fn_801A0730(arg0);
@@ -17952,9 +17953,9 @@ void fn_8036E950(void);
 void fn_8036E958(u32,f32,f32,f32,f32,f32);
 void fn_8036E95C(u32,void*,f32,f32,f32,f32,f32);
 u32 fn_803A0C8C(f32,s32,u32);
-s32 i;
 s32 j;
 const u32 *indices;
+s32 i;
 void *vi;
 void *vertices;
 u32 saved;
@@ -35410,8 +35411,7 @@ s32 fn_801CD344(s32 arg0, s32 arg1) {
     s32 name;
     void *table;
     char *p;
-    table=M2C_FIELD(arg0,void**,0x18);
-    if (table==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
+    if ((table=M2C_FIELD(arg0,void**,0x18))==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
     else name=M2C_FIELD(table,s32**,0)[(u8)arg1];
     fn_8021C474((s32)lbl_8044B738,name,0xFF);
     if ((s8)lbl_8044B738[0]==0) {
