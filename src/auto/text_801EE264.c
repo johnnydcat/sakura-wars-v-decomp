@@ -3463,7 +3463,7 @@ void fn_801F4FFC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_801E61AC(s32);
     s32 fn_801E7ABC(s32);
     void fn_801E9400(s32, s32, s32);
-    void fn_801F7588(s32, s32, s32);
+    void fn_801F7588(Arg801F7588, s32, s32);
     s32 temp;
 
     M2C_FIELD(arg0, s32 *, 0x78) = M2C_FIELD(arg0, s32 *, 0x74);
