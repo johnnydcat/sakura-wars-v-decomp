@@ -4,7 +4,6 @@ typedef void *Arg8037E640;
 typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
-typedef struct { s32 value; } S32Arg68424;
 
 
 #pragma push
@@ -1331,23 +1330,25 @@ void *fn_80372FA8(void);
 M2C_UNK fn_8039F0F0(void *, ...);
 extern u8 lbl_803D89E0[];
 extern u32 lbl_805709D0;
+struct PBox { void *value; } obj;
 struct YBox { s32 value; } y;
 s32 size;
 s32 indent;
 void *info;
+obj.value = arg0;
 y = *(struct YBox *)&arg2;
-size=M2C_FIELD(arg0,s32 *,0x204);
+size=M2C_FIELD(obj.value,s32 *,0x204);
 rect[0]=x;rect[1]=y.value;rect[2]=size*24;rect[3]=size*4;
 info=fn_80372FA8();
-indent=M2C_FIELD(arg0,s32 *,0x204)*4;
+indent=M2C_FIELD(obj.value,s32 *,0x204)*4;
 fn_8039F0F0(lbl_803D89E0+0xD9,(f32)x,(f32)y.value);
 indent=x+indent;
-y.value+=M2C_FIELD(arg0,s32 *,0x204);
+y.value+=M2C_FIELD(obj.value,s32 *,0x204);
 fn_8039F0F0(lbl_803D89E0+0xE9,(f32)indent,(f32)y.value,lbl_805709D0);
-size=M2C_FIELD(arg0,s32 *,0x204);
+size=M2C_FIELD(obj.value,s32 *,0x204);
 y.value+=size;
 fn_8039F0F0(lbl_803D89E0+0xFB,(f32)indent,(f32)y.value,size,M2C_FIELD(info,u32 *,0),M2C_FIELD(info,u32 *,4));
-size=M2C_FIELD(arg0,s32 *,0x204);
+size=M2C_FIELD(obj.value,s32 *,0x204);
 y.value+=size;
 fn_8039F0F0(lbl_803D89E0+0x10D,(f32)indent,(f32)y.value,size,M2C_FIELD(info,u32 *,0x18),M2C_FIELD(info,u32 *,0x1C));
 }
