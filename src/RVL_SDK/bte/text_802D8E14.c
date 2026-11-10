@@ -54,7 +54,7 @@ static inline void BteBuildCommandC364(u8 *p, u16 value) {
 extern u8 lbl_8041F7A8[],lbl_8056F730[7],lbl_8056F738[7];
 s32 fn_802F1B90(const void*,u16);
 typedef struct SdpDeviceIdResult { u16 spec, vendor, vendorSource, product, version; u8 primary; u8 url[80], description[80], documentation[80]; } SdpDeviceIdResult;
-typedef SdpDeviceIdResult *BteRec802FE030;
+typedef void *BteRec802FE030;
 typedef struct BteSecurityState { void *service; u8 pad4[12]; u32 mask[2]; u16 handle; u8 pad1A[0x5C]; u8 flags; u8 pad77[8]; u8 state, origin, requirements; } BteSecurityState;
 extern u8 lbl_8041C240[];
 extern u8 lbl_804D8ED8[];
