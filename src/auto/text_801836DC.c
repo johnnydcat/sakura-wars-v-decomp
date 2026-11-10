@@ -294,8 +294,9 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
     u32 index;
+    void *list = M2C_FIELD(p, void **, 0x21C);
     M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
-    if (M2C_FIELD(p, void **, 0x21C) == NULL) {
+    if (list == NULL) {
         next = NULL;
     } else {
         index = fn_801B2D10(p, id);
@@ -16556,8 +16557,8 @@ block_64:
 block_77:
                 temp_r3_9 = (void *)(fn_8019F2E8((u8*)lbl_8056FFBC + 0x64, M2C_FIELD(M2C_FIELD(arg0,void**,0x238),s32*,0x784), 0));
                 M2C_FIELD(arg0,void**,0x46C) = temp_r3_9;
-                M2C_FIELD(arg0,s32*,0x470) = (s32) M2C_FIELD(M2C_FIELD(arg0,void**,0x238),s32*,0x788);
                 temp_r0_2 = (s32)(M2C_FIELD(arg0,s32*,0x90));
+                M2C_FIELD(arg0,s32*,0x470) = (s32) M2C_FIELD(M2C_FIELD(arg0,void**,0x238),s32*,0x788);
                 M2C_FIELD(arg0,s16*,0x362) = (s16) temp_r0_2;
                 if (temp_r3_9 != 0) {
                     M2C_FIELD(temp_r3_9,s32*,0xA4) = (s32) (M2C_FIELD(temp_r3_9,s32*,0xA4) | 0x800000);
@@ -22524,7 +22525,8 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
         } else {
             var_f1 = lbl_80573638;
         }
-        temp_f0 = (var_f31 * (var_f30 * var_f29_2)) + var_f1;
+        temp_f0 = var_f30 * var_f29_2;
+        temp_f0 = (var_f31 * temp_f0) + var_f1;
         var_f29 = temp_f0 * M2C_FIELD(M2C_FIELD(arg2, void **, 0x238), f32 *, 0x380);
         var_f29 = -var_f29;
         break;
@@ -22546,7 +22548,8 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
         } else {
             var_f1_2 = lbl_80573638;
         }
-        temp_f0 = (var_f31 * (var_f30_2 * var_f29)) + var_f1_2;
+        temp_f0 = var_f30_2 * var_f29;
+        temp_f0 = (var_f31 * temp_f0) + var_f1_2;
         var_f29 = temp_f0 * M2C_FIELD(M2C_FIELD(arg2, void **, 0x238), f32 *, 0x384);
         var_f29 = -var_f29;
         break;
@@ -22649,7 +22652,9 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
         } else {
             var_f1_5 = lbl_80573638;
         }
-        temp_f0 = (var_f31 * (var_f29 * (var_f30_4 * var_f28))) + var_f1_5;
+        temp_f0 = var_f30_4 * var_f28;
+        temp_f0 = var_f29 * temp_f0;
+        temp_f0 = (var_f31 * temp_f0) + var_f1_5;
         var_f29 = temp_f0 * M2C_FIELD(M2C_FIELD(arg2, void **, 0x238), f32 *, 0x388);
         var_f29 = -var_f29;
         break;
