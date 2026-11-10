@@ -1,5 +1,18 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u32 GXNumLines140F0(u32 height, u32 scale) {
+    u32 lines = (((height - 1) << 8) / scale) + 1;
+    if ((u32)(scale - 0x81) <= 0x7E) {
+        while ((scale & 1) == 0) scale >>= 1;
+        if (height % scale == 0) lines++;
+    }
+    if (lines > 0x400) lines = 0x400;
+    return lines;
+}
+#pragma pop
 
 typedef const void *Arg8030BA50;
 typedef void Ret80316400;
@@ -8591,7 +8604,7 @@ void fn_803125F0(void) {
     *(volatile u32 *) 0xCC008000 = 0x1008;
     tex = (tex << 4) | cols;
     *(volatile u32 *) 0xCC008000 = tex | (nrm << 2);
-    *(u16 *)((u8 *)gx + 2) = 1;
+    M2C_FIELD(gx, u16 *, 2) = 1;
 }
 #pragma scheduling reset
 #pragma opt_lifetimes off
@@ -9259,12 +9272,12 @@ void __GXPEInit(void) {
 #pragma opt_lifetimes off
 void fn_80313770(void) {
  void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
- u8 *gx=__GXData;
+ void *gx=__GXData;
  u32 dirty=M2C_FIELD(gx,u32*,0x5FC);
  if(dirty&1) fn_80315670();
  if(dirty&2) fn_80315F20();
  if(dirty&4) {
- u8 *data;
+ void *data;
  *(volatile u8*)0xCC008000=0x61;
  data=__GXData;
  *(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x254);
@@ -9554,6 +9567,8 @@ void fn_803140C0(u32 arg0) {
     M2C_FIELD(gx, u32 *, 0x24C) = reg;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 u32 fn_803140F0(f32 farg0) {
     extern void *__GXData;
     extern const f32 lbl_80575418;
@@ -9591,6 +9606,7 @@ u32 fn_803140F0(f32 farg0) {
     }
     return lines;
 }
+#pragma pop
 
 #pragma opt_lifetimes off
 void fn_803141C0(u8 *arg0, u32 arg1) {
@@ -10304,6 +10320,8 @@ M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
     arg0[1] = reg4;
 }
 
+#pragma push
+#pragma optimization_level 2
 void fn_803153E0(const void *arg0, const void *arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
@@ -10323,6 +10341,7 @@ void fn_803153E0(const void *arg0, const void *arg1) {
     p[3] = M2C_FIELD(arg0, u32 *, 8);
     M2C_FIELD((void *)arg0, u32 *, 0) = reg;
 }
+#pragma pop
 
 void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32 arg5) {
     u32 reg;
@@ -10723,39 +10742,36 @@ void __GXFlushTextureState(void) {
 void fn_80315F90(s32 arg0, s32 arg1) {
     extern u32 lbl_80422730[20];
     extern void *__GXData;
-    u32 *base;
-    u32 *pa;
-    u32 *pb;
-    u32 *a;
-    u32 *b;
+    const u32 *base = lbl_80422730;
+    const u32 *pa;
+ const u32 *pb;
+ const u32 *a;
+    const u32 *b;
     void *gx;
-    u32 *regs;
-    u32 reg;
-
-    base = lbl_80422730;
+    u8 *regs;
+    u32 value;
+ u32 reg;
     if (arg0 == 0) {
-        pa = base;
-        pb = base + 10;
-        a = &pa[arg1];
-        b = &pb[arg1];
+        pa = base; pb = base + 10;
+ a = pa + arg1; b = pb + arg1;
     } else {
-        pa = base + 5;
-        pb = base + 15;
-        a = &pa[arg1];
-        b = &pb[arg1];
+        pa = base + 5; pb = base + 15;
+ a = pa + arg1; b = pb + arg1;
     }
     gx = __GXData;
-    regs = (u32 *) gx + arg0;
-    reg = regs[0x60];
-    reg = __rlwimi(reg & 0xFF000000, *a, 0, 8, 31);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg;
-    regs[0x60] = reg;
-    reg = regs[0x70];
-    reg = __rlwimi(reg & 0xFF00000F, *b, 0, 8, 27);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg;
-    regs[0x70] = reg;
+    regs = (u8 *)gx + arg0 * 4;
+    reg = M2C_FIELD(regs, u32 *, 0x180) & 0xFF000000;
+    value = *a;
+ reg = __rlwimi(reg, value, 0, 8, 31);
+    *(volatile u8 *)0xCC008000 = 0x61;
+    *(volatile u32 *)0xCC008000 = reg;
+    M2C_FIELD(regs, u32 *, 0x180) = reg;
+    reg = M2C_FIELD(regs, u32 *, 0x1C0) & 0xFF00000F;
+    value = *b;
+ reg = __rlwimi(reg, value, 0, 8, 27);
+    *(volatile u8 *)0xCC008000 = 0x61;
+    *(volatile u32 *)0xCC008000 = reg;
+    M2C_FIELD(regs, u32 *, 0x1C0) = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 #pragma pop
