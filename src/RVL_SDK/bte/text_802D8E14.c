@@ -4090,7 +4090,6 @@ if(cb) cb(0);
 
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 7450
 void fn_802E1728(void) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041BAC0[];
@@ -8572,18 +8571,18 @@ s32 fn_802ECB20(void) {
 M2C_UNK fn_802ECB7C(void *arg0,s32 enabled,u32 type,u8 *data,s32 len) {
 void fn_802E96E8(void*);
 BteCommandHeader *p=arg0;u8 *pp;s32 i;
-pp=p->data;
 p->offset=0;
+pp=p->data;
 *pp++=5;*pp++=0xC;
 if(enabled) {
 p->len=len+5;
 *pp++=len+2;*pp++=enabled;*pp++=type;
 if(type==1) {
 *pp++=data[2];*pp++=data[1];*pp++=data[0];*pp++=data[5];*pp++=data[4];*pp++=data[3];
-data+=6;len=(u8)(len-6);
+len=(u8)(len-6);data+=6;
 }else if(type==2) {
 *pp++=data[5];*pp++=data[4];*pp++=data[3];*pp++=data[2];*pp++=data[1];*pp++=data[0];
-data+=6;len=(u8)(len-6);
+len=(u8)(len-6);data+=6;
 }
 if(len)for(i=0;i<len;i++)*pp++=data[i];
 } else {p->len=4;*pp++=1;*pp++=enabled;}
