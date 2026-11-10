@@ -3756,7 +3756,7 @@ void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f3
 #pragma use_lmw_stmw on
 M2C_UNK fn_8038D85C(void *arg0, void *arg1) {
     extern u8 lbl_8056EA30[48];
-    M2C_UNK fn_8038D124(void *, void *, void *, s32);
+    Ret8038D124 fn_8038D124(void *, void *, void *, s32);
     void fn_8039E2A8(s32, s32, s32);
     s32 i;
     u8 *dst;
