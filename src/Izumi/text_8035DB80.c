@@ -5601,32 +5601,6 @@ s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
     return fn_80365934(arg0, arg1, arg2, temp_r3);
 }
 
-static inline void DecodeXY80365934(s32 flags, u16 *x, u16 *y) {
-    *x = 0; *y = 0;
-    if (flags & 1) *x = 1;
-    if (flags & 2) *y = 1;
-    if (flags & 4) *x += 2;
-    if (flags & 8) *y += 2;
-    if (flags & 16) *x += 4;
-    if (flags & 32) *y += 4;
-    if (flags & 64) *x += 8;
-    if (flags & 128) *y += 8;
-}
-
-static inline u16 DecodeX80365934(s32 flags, u16 *y) {
-    u16 x = 0;
-    *y = 0;
-    if (flags & 1) x = 1;
-    if (flags & 2) *y = 1;
-    if (flags & 4) x += 2;
-    if (flags & 8) *y += 2;
-    if (flags & 16) x += 4;
-    if (flags & 32) *y += 4;
-    if (flags & 64) x += 8;
-    if (flags & 128) *y += 8;
-    return x;
-}
-
 #pragma scheduling 750
 s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3) {
 extern const f32 lbl_80575690;
