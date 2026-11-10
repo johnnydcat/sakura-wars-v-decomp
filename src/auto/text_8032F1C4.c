@@ -1584,15 +1584,9 @@ s32 fn_80331CF0(M2C_UNK arg0, s32 arg1, void *arg2) {
     return 0;
 }
 
+
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 Select80331E50(f32 condition, f32 positive, f32 negative) {
-    return __fsel(condition, positive, negative);
-}
-#pragma pop
-#pragma push
-#pragma fp_contract off
+#pragma opt_propagation off
 s32 fn_80331E50(void *arg0, f32 *rect, s32 type, void **arg3) {
 f32 fn_80330770(void *);
 f32 fn_803307E0(void *);
