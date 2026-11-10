@@ -37194,14 +37194,6 @@ void fn_801D0F50(void *arg0) {
 
 #pragma push
 #pragma scheduling on
-static inline s32 fn_801D0FF0_kind(void *arg0) {
-    s32 kind = 4;
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x800) {
-        kind = 5;
-    }
-    return kind;
-}
-
 void fn_801D0FF0(void *arg0) {
     extern const f32 lbl_805739F8, lbl_805739FC, lbl_80573A28;
     extern const char lbl_803C4E48[];
