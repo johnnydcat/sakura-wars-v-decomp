@@ -15,7 +15,7 @@ extern u16 lbl_8056F648[4],lbl_8056F650[4];
 #pragma dont_inline off
 static inline s32 WpadAbsDeltaFF50(s32 a,s32 b){s32 delta=a-b;if(delta<0)delta=b-a;return delta;}
 static inline s32 WpadThresholdFF50(s32 a,s32 b,s32 limit){s32 delta=a-b;if(delta<0)delta=b-a;return delta>limit;}
-static inline s32 WpadMotionFF50(void *current,void *previous,s32 offset,s32 limit) {
+static inline s32 WpadMotionFF50(const void *current,const void *previous,s32 offset,s32 limit) {
 s32 y,x,z;
 y=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,offset+2),M2C_FIELD(previous,s16*,offset+2))>limit;
 x=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,offset),M2C_FIELD(previous,s16*,offset))>limit;
@@ -1605,12 +1605,12 @@ void fn_802BA380(s16 intr, void *context) {
     s16 a, b;
     u16 v;
     u32 reg, mode, level, hct, vct;
+    s32 tv;
     u32 cur;
     u8 *base = (u8 *)lbl_804A65E8;
     s32 i;
     u32 bit;
     s32 *p;
-    s32 tv;
 
     reg = 0;
     v = *(volatile u16 *)0xCC002030;
@@ -4051,7 +4051,7 @@ if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
 #pragma dont_inline off
 #pragma global_optimizer on
 s32 fn_802BFF50(void *state,void *current,void *previous){
-s32 x,y,z,ax;
+s32 x,y,z,ax,f;
 s32 leftScale,rightScale,triggerScale,i;
 u32 changed=0;
 if(M2C_FIELD(state,u32*,0x8b8)!=14 &&
@@ -4061,8 +4061,10 @@ x=M2C_FIELD(current,u16*,0)!=M2C_FIELD(previous,u16*,0);
 y=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,4),M2C_FIELD(previous,s16*,4))>12;
 z=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,2),M2C_FIELD(previous,s16*,2))>12;
 ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,6),M2C_FIELD(previous,s16*,6))>12;
-changed=(u8)(x|WpadFilterFF50(state,0,ax|(z|y)));
-changed=(u8)(changed|WpadFilterFF50(state,1,WpadIRFF50(current,previous)));
+f=WpadFilterFF50(state,0,ax|(z|y));
+changed=(u8)(x|f);
+f=WpadFilterFF50(state,1,WpadIRFF50(current,previous));
+changed=(u8)(changed|f);
 }
 if(M2C_FIELD(current,s8*,0x29)==0 && M2C_FIELD(previous,s8*,0x29)==0){
 switch(M2C_FIELD(state,u32*,0x8b8)){
