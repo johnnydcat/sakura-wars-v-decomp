@@ -3526,7 +3526,7 @@ void fn_8031D050(void *arg0) {
     s32 k2, r2;
     const s32 *tbl2;
     f32 t;
-    t = pool[194] * (f32)(u8)fn_802C5290();
+    t = pool[194] * fn_802C5290();
     M2C_FIELD(arg0, s32 *, 0x84) = (s32)(pool[193] + t);
     fn_802C52D0(0x7F, t);
     for (cursor = arg0, i = 0; i < 4; i++, cursor += 4) {
@@ -3925,39 +3925,37 @@ case 19:
 void fn_8031F2F0(void *arg0,s32 arg1) {
 extern void *lbl_80423A50[];
 extern const s32 lbl_803D8110[];
-#pragma opt_common_subs off
-void *anim;
-void **names;
-u8 *ch;
+struct List {s32 *p;} list;
+
 s32 i;
 void *p;
-names=&lbl_80423A50[arg1*4];
+list.p=(s32 *)lbl_80423A50+arg1*4;
+
 for(i=0;i<4;i++) {
 if(i<M2C_FIELD((u8 *)arg0+arg1*24,u8 *,0x1C0)) {
 #pragma cplusplus on
-p=((VBinder *)M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10))->s13(names[i],1);
+p=((VBinder *)M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10))->s13((void *)list.p[i],1);
 #pragma cplusplus reset
 M2C_FIELD(p,u8 *,0xCF)=(M2C_FIELD(p,u8 *,0xCF)&0xFE)|1;
 } else {
 #pragma cplusplus on
-p=((VBinder *)M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10))->s13(names[i],1);
+p=((VBinder *)M2C_FIELD(M2C_FIELD(arg0,void **,0x238),void **,0x10))->s13((void *)list.p[i],1);
 #pragma cplusplus reset
 M2C_FIELD(p,u8 *,0xCF)=M2C_FIELD(p,u8 *,0xCF)&0xFE;
 }
 }
-ch=(u8 *)arg0+arg1*24;
-if(ch[0x1C0]<2) {
+if(M2C_FIELD((u8 *)arg0+arg1*24,u8 *,0x1C0)<2) {
 {s32 k; const s32 *tbl=lbl_803D8110; for(k=0;k<74;tbl+=2,k++) { if(arg1+31==tbl[0] && tbl[1]==21) { i=k; goto found21; } } i=-1; } found21:
-anim=M2C_FIELD((u8 *)arg0+i*4,void **,0x2F0); fn_80317BF0(anim); M2C_FIELD(anim,s32 *,0x14)=1;
+list=*(struct List *)((u8 *)arg0+i*4+0x2F0); fn_80317BF0(list.p); M2C_FIELD(list.p,s32 *,0x14)=1;
 } else {
 {s32 k; const s32 *tbl=lbl_803D8110; for(k=0;k<74;tbl+=2,k++) { if(arg1+31==tbl[0] && tbl[1]==17) { i=k; goto found17; } } i=-1; } found17:
-anim=M2C_FIELD((u8 *)arg0+i*4,void **,0x2F0); fn_80317BF0(anim); M2C_FIELD(anim,s32 *,0x14)=1;
+list=*(struct List *)((u8 *)arg0+i*4+0x2F0); fn_80317BF0(list.p); M2C_FIELD(list.p,s32 *,0x14)=1;
 }
 if(M2C_FIELD(arg0,s32 *,0x7C)<100) M2C_FIELD(arg0,s32 *,0x7C)=0;
 #pragma dont_inline on
 fn_8031A280(M2C_FIELD((u8 *)arg0+arg1*4,s32 **,0x2AC));
-#pragma opt_common_subs reset
 #pragma global_optimizer reset
+
 }
 
 #pragma dont_inline reset
