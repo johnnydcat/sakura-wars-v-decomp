@@ -14455,13 +14455,11 @@ extern void (*__OSExpireCallback)(void);
 s32 fn_80354340(s32); void fn_803525C0(void);
 s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
 s32 fn_803540A0(void *);
-u8 *stack; s32 thread; s32 rc; s32 zero;
+s32 thread; u8 *stack;
 if (__OSExpireCallback != NULL) { __OSExpireCallback(); return; }
 for(thread=*(s32*)0x800000DC;thread!=0;thread=*(s32*)(thread+0x2FC)) fn_80354340(thread);
 stack=(u8*)(*(s32*)0x80003128-0x1320);
-zero=0;
-rc=fn_80353A10(stack,fn_80356B90,NULL,stack+0x1320,0x1000,zero,0);
-if (rc==0) fn_803525C0();
+if (fn_80353A10(stack,fn_80356B90,NULL,stack+0x1320,0x1000,0,0)==0) fn_803525C0();
 fn_803540A0(stack);
 }
 #pragma pop
@@ -16123,7 +16121,7 @@ M2C_UNK SIGetType(s32 chan) {
 
 #pragma pop
 typedef struct SiXY_80435848 { u16 line; u8 count; u8 pad; } SiXY_80435848;
-static SiXY_80435848 XYNTSC_80435848[12] = {
+SiXY_80435848 XYNTSC_80435848[12] = {
     {0x00F6, 0x02}, {0x000E, 0x13}, {0x001E, 0x09}, {0x002C, 0x06}, {0x0034, 0x05}, {0x0041, 0x04}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0083, 0x02}, {0x0083, 0x02}, {0x0083, 0x02}
 };
 static SiXY_80435848 XYPAL_80435878[12] = {
