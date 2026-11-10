@@ -217,7 +217,8 @@ void fn_80092828(void *arg0) {
             idx1 = 5;
             idx2 = 4;
         }
-        M2C_FIELD(p->obj, f32 *, 0x2C) = (f32)M2C_FIELD(lbl_8043B210, u32 *, 0) * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
+        scale = (f32)M2C_FIELD(lbl_8043B210, u32 *, 0);
+        M2C_FIELD(p->obj, f32 *, 0x2C) = scale * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
         p->unk98 = fn_80092AF8(arg0, (s16)fn_8037F71C(p->obj, idx1), p->unk98);
         p->unk9C = fn_80092AF8(arg0, -(s16)fn_8037F71C(p->obj, idx2), p->unk9C);
         if (M2C_FIELD(p->obj, u32 *, 0x4C) & 0x02000000) {
@@ -497,15 +498,6 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
     void fn_8000ED4C(const char *, ...);
     extern char lbl_803EAA48[];
     u32 kg, kr, kb, ka;
-    u32 c;
-    s32 i;
-    u32 gray;
-    s32 g;
-    u32 inv;
-    s32 r;
-    s32 b;
-    u32 t;
-    u32 s;
 
     switch (M2C_FIELD(arg0, s32 *, 0x14)) {
     default:
@@ -513,7 +505,10 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
     case 0:
         fn_8037EDD0(dst, src, n * 4);
         break;
-    case 3:
+    case 3: {
+        u32 c;
+        s32 i;
+        u32 gray;
         kr = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x18));
         kg = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x1C));
         kb = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x20));
@@ -524,7 +519,11 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
                      (((u8)((gray * kr + 0xFF) >> 8) << 24) | ((u8)((gray * kg + 0xFF) >> 8) << 16));
         }
         break;
-    case 5:
+    }
+    case 5: {
+        u32 c;
+        s32 i;
+        u32 gray;
         kr = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x18));
         kg = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x1C));
         kb = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x20));
@@ -535,7 +534,17 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
                      (((u8)((gray * kr + 0xFF) >> 8) << 24) | ((u8)((gray * kg + 0xFF) >> 8) << 16));
         }
         break;
-    case 6:
+    }
+    case 6: {
+        u32 inv;
+        s32 g;
+        u32 gray;
+        s32 i;
+        u32 c;
+        s32 r;
+        s32 b;
+        u32 s;
+        u32 t;
         kr = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x18));
         kg = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x1C));
         kb = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x20));
@@ -543,12 +552,12 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
         inv = 0xFF - ka;
         for (i = 0; i < n; i++) {
             c = *src;
+            b = (c >> 8) & 0xFF;
             g = (c >> 16) & 0xFF;
             r = c >> 24;
-            b = (c >> 8) & 0xFF;
             s = ((u32)g * 0x96 + 0xFF) >> 8;
-            t = ((u32)r * 0x4C + 0xFF) >> 8;
-            gray = (((u32)b * 0x1D + 0xFF) >> 8) + (t + s);
+            t = (((u32)r * 0x4C + 0xFF) >> 8) + s;
+            gray = (((u32)b * 0x1D + 0xFF) >> 8) + t;
             s = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x30));
             t = (gray * kb + 0xFF) >> 8;
             b = s + ((b * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
@@ -564,13 +573,16 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
             g = s + ((g * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
             if (g > 0xFF) g = 0xFF;
             if (g < 0) g = 0;
+            *dst++ = ((u8)c | ((u8)b << 8)) | (((u8)r << 24) | ((u8)g << 16));
             src++;
-            *dst++ = (((u8)b << 8) | (c & 0xFF)) | (((u8)r << 24) | ((u8)g << 16));
         }
         break;
+    }
     case 1:
     case 2:
-    case 4:
+    case 4: {
+        u32 c;
+        s32 i;
         for (i = 0; i < n; i++) {
             c = *src++;
             *dst++ = ((arg0[0x234 + ((c >> 8) & 0xFF)] << 8) | (c & 0xFF)) |
@@ -578,7 +590,9 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
         }
         break;
     }
+    }
 }
+#pragma scheduling reset
 #pragma opt_unroll_loops reset
 
 #pragma function_align reset
