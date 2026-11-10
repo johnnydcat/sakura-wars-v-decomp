@@ -2485,7 +2485,7 @@ void fn_802DD25C(void *arg0, void *arg1) {
  fn_802D9560(&sp8);
 }
 
-#pragma optimization_level 4
+#pragma optimization_level 3
 #pragma dont_inline on
 void fn_802DD2B4(void *arg0, void *arg1) {
     extern u8 lbl_8041ABA8[], lbl_804D8CA8[];
@@ -3404,7 +3404,7 @@ void fn_802DF84C(u8 *arg0) {
 void fn_802DF8D8(u8 *arg0) {
 void *fn_802E0E18();s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
 s32 fn_8021864C(void*,void*,s32);void *memcpy(void*,const void*,u32);
-u8 *p=lbl_804D8ED8+0x34;u16 mask,handle;u8 *q;u32 i;u8 version;u32 allowed,supported;void *dev;u16 value;
+u8 *p=lbl_804D8ED8+0x34;u16 mask,value,handle;u8 *q;u32 i;u8 version;u32 allowed,supported;void *dev;
 if(arg0[0]==0) {
 handle=arg0[1]+(arg0[2]<<8);
 for(i=0;i<4;i++,p+=0x11C) {
