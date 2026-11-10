@@ -20498,10 +20498,12 @@ void fn_80112010(void *arg0) {
     fn_80196500(arg0);
 }
 
-static inline void fn_80112058_reset(void **items, u32 count) {
+static inline void fn_80112058_reset(u8 *mgr) {
     void *item;
-    u32 i;
-    for (i = 0; i < count; i++) {
+    u32 i = 0;
+    s32 count = M2C_FIELD(mgr, s32 *, 0xBB0);
+    void **items = (void **)(mgr + 0xBB4);
+    for (; i < (u32)count; i++) {
         M2C_FIELD(items[i], s32 *, 0xEC) = 0;
         item = items[i];
         M2C_FIELD(item, u32 *, 0xA4) |= 0x02000000;
