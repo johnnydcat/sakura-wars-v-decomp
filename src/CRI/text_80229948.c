@@ -369,7 +369,7 @@ s32 len;u32 i;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
 for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
 }
-static inline u8 *CriLookupNameE338a3(u8 *base,u8 *entry,s8 *name) {
+static inline u8 *CriLookupNameE338a3(u8 *base,s8 *name,u8 *entry) {
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
 s32 len;u32 i;
 len=strlen(name);i=0;
@@ -10740,7 +10740,7 @@ if(!path[0]){len=strlen((s8*)base+0x350);if(!*(s8*)(base+0x350))path[0]=0;else m
 {
 lookup=name;
 if(!lookup)lookup=(s8*)base+0x350;
-found=CriLookupNameE338a3(base,(u8*)(base+0x150),lookup);
+found=CriLookupNameE338b(lookup,base);
 if(!found)ret=0;else {query=M2C_FIELD(found,s32(**)(s32,s32,s32,s32),0x60);if(query)ret=query(0,100,0,0);else ret=0;}
 if(ret==1){fn_80249918(base+0x35C,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0+0x115),lookup,base+0x35C);}
 }
