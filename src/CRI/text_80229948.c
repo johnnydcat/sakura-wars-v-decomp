@@ -44577,12 +44577,13 @@ static inline s32 IsoSegLen_8028A7F0(s8 *seps, s8 *a) {
     }
     return len;
 }
-static inline s32 IsoSegLenB_8028A7F0(s8 *a, s8 *seps) {
+static inline s32 IsoSegLenB_8028A7F0(s8 *a, s8 *sepList) {
     s32 len = 0;
     s8 c;
+    s8 *seps = sepList;
     while ((c = *a) != 0) {
-        s8 ch;
         s8 *s = seps;
+        s8 ch;
         while ((ch = *s) != 0) {
             if (c == ch) {
                 return len;
