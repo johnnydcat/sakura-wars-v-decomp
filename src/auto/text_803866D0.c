@@ -1067,10 +1067,7 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1;view[3]=temp_f2;
     fn_80316110(0, 0, 0, 0, 1, 0);
     fn_803169A0(1, 1, 0, 5);
     fn_80315350(tex0,0);
-    {
-        Color4f *src = (Color4f*)table;
-        cC0 = *src;
-    }
+    cC0 = *(Color4f*)table;
     fn_80386AB4(&cC0, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     fn_80316400(7, 0U, 0, 7, 0);
     fn_80316A90(1);
@@ -1378,6 +1375,24 @@ void fn_80388134(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x10) = M2C_FIELD(arg1, f32 *, 0x0);
     M2C_FIELD(arg0, f32 *, 0x14) = M2C_FIELD(arg1, f32 *, 0x4);
     M2C_FIELD(arg0, f32 *, 0x18) = M2C_FIELD(arg1, f32 *, 0x8);
+}
+
+static inline void SetScaleY_80388150(void *arg0, f32 farg0) {
+    extern f32 lbl_805758D0;
+    f32 one = lbl_805758D0;
+
+    M2C_FIELD(arg0, f32 *, 0x2C) = farg0 * farg0;
+    farg0 = one / farg0;
+    M2C_FIELD(arg0, f32 *, 0x24) = farg0;
+}
+
+static inline void SetScaleX_80388150(void *arg0, f32 farg0) {
+    extern f32 lbl_805758D0;
+    f32 one = lbl_805758D0;
+
+    M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
+    farg0 = one / farg0;
+    M2C_FIELD(arg0, f32 *, 0x20) = farg0;
 }
 
 void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
