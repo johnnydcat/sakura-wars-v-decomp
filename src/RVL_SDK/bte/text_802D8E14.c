@@ -1486,19 +1486,18 @@ void fn_802DA994(u8 *arg0) {
  if(p) {fn_802D8E14(p+8,*(u8**)(lbl_804D8AF8+4)+2); fn_8021C474(p+14,(s32)(arg0+4),32); BteSendEvt(p,0x204);}
 }
 #pragma dont_inline reset
-#pragma push
-#pragma scheduling 750
+#pragma scheduling 7450
+#pragma dont_inline on
 void fn_802DAA20(u8 *arg0) {
 #pragma dont_inline on
  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK fn_8021C474(void*,s32,s32);
- s16 *p;
+ u8 *p;
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
- p=fn_802D5A20(0x110);
- if(p==NULL) return;
- fn_802D8E14((u8*)p+8,lbl_804D8AF8+0x1a); fn_8021C474((u8*)p+14,(s32)(arg0+4),32); *(volatile s16*)p=0x204; fn_802D92C0((s32)p);
+ p=(u8*)fn_802D5A20(0x110);
+ if(p) {fn_802D8E14(p+8,lbl_804D8AF8+0x1a); fn_8021C474(p+14,(s32)(arg0+4),32); *(u16*)p=0x204; fn_802D92C0((s32)p);}
 #pragma dont_inline reset
 }
-#pragma pop
+#pragma scheduling reset
 #pragma dont_inline reset
 void fn_802DAAA8(void) {
     M2C_UNK fn_802E3564();
@@ -8529,18 +8528,12 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     BteCommandHeader *p = arg0;
-    u8 *pp;
     if (p == NULL && (p = fn_802D5BC0(2)) == NULL) return 0;
     p->len = 5;
     p->offset = 0;
-    pp = (u8 *)(p + 0) + 8 + p->offset;
-    *pp++ = 6;
-    *pp++ = 8;
-    *pp++ = 2;
-    *pp++ = (u8)arg1;
-    *pp++ = (u8)(arg1 >> 8);
+    p->data[0] = 6; p->data[1] = 8; p->data[2] = 2; p->data[3] = (u8)arg1; p->data[4] = (u8)(arg1 >> 8);
     fn_802E96E8(p);
-    return 1;
+    return TRUE;
 }
 #pragma scheduling reset
 
@@ -14683,13 +14676,6 @@ fn_802FA1A8(fn_802F88B0(),14,c);
 
 #pragma push
 #pragma opt_strength_reduction reset
-u8 fn_802FCEBC(u16,u8*,u8);
-static inline void BuildHdr_802FB874(u8 *p, u8 hdr, u8 len) {
-p[0]=hdr;
-p[1]=len;
-p[2]=1;
-p[3]=fn_802FCEBC(3,p,len);
-}
 void fn_802FB874(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
