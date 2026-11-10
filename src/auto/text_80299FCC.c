@@ -258,10 +258,7 @@ static inline BOOL appendListNode(void *arg0) {
     if (node != NULL) {
         M2C_FIELD(node, s32 *, 0) = 0;
         M2C_FIELD(node, s32 *, 4) = 0;
-        M2C_FIELD(node, s32 *, 0xC) = 0;
-        M2C_FIELD(node, s32 *, 0x10) = 0;
-        M2C_FIELD(node, s32 *, 8) = 0;
-        initListLink(node, (u8 *) node + 0xC);
+        InitCallbackList((NotifyList *)((u8 *)node + 8));
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
@@ -1873,9 +1870,9 @@ void fn_8029C4B0(void *arg0) {
 void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1800(void*,s32);
  M2C_UNK fn_8000D810(void*);
- if(arg0!=0) {
- if(arg0->handle!=0)ClearGroupList(arg0);
- if(&arg0->count!=0)fn_802B1800(&arg0->count,0);
+ if(arg0) {
+ if(arg0->handle)ClearGroupList(arg0);
+ if(&arg0->count)fn_802B1800(&arg0->count,0);
  if(arg1>0)fn_8000D810(arg0);
  }
  return arg0;
@@ -2952,12 +2949,10 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_8034B500(s32);
     void fn_8034B0C0(void *);
-    s32 level;
     u8 *obj;
+    s32 level = OSDisableInterrupts();
 
-    level = OSDisableInterrupts();
-    obj = (u8 *)fn_8034B500(arg0);
-    if (obj[7] != 0) {
+    if ((obj = (u8 *)fn_8034B500(arg0))[7] != 0) {
         fn_8034B0C0(obj + 0x40);
         obj[6] = 0;
     }
