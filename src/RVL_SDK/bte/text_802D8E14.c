@@ -88,11 +88,14 @@ typedef struct BteHidCbTable { u8 pad[0x340]; void (*callback)(u8, s32, s32, s32
 extern u8 lbl_8041D5C0[];
 
 static inline void BteWriteDeviceIdU16(u8 **p, const u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
+#pragma push
+#pragma always_inline on
 static inline void BteStartCallbackTimer(void *timer, s16 event, void (*callback)(void), s32 timeout) {
 void fn_802D8D90(void*,s16,s32);
 M2C_FIELD(timer,void(**)(void),0x10)=callback;
 fn_802D8D90(timer,event,timeout);
 }
+#pragma pop
 static inline void BteStartTimerCb2(u8 *timer, void (*callback)(void), s16 event, s32 timeout) {
 void fn_802D8D90(void*,s16,s32);
 void (**slot)(void) = (void (**)(void))(timer + 0x10);
@@ -11730,7 +11733,7 @@ lbl_804DBFA0[0]=0;
 #pragma pop
 
 #pragma global_optimizer off
-void fn_802F442C(void *arg0) {
+void fn_802F442C(void * const arg0) {
  M2C_UNK fn_802D5CB0(s32);
  M2C_UNK fn_802D60E0(void *,void *);
  void fn_802D8D90(void *,s16,s32);
@@ -17817,10 +17820,10 @@ void fn_802E77F0(u16 handle, u32 status)
     u8 *dev;
     u8 *dev2;
     u8 saved;
-    u32 old;
+    u8 old;
     u8 res;
     u8 queued;
-    u32 mode;
+    s32 mode;
 
     dev = fn_802E0E18((void *)handle);
     if (lbl_804D8ED8[0x27C0] >= 4)
