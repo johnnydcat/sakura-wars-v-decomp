@@ -426,7 +426,7 @@ static inline void BteClearS16x16(s16 *p) {
 
 extern "C" s32 fn_8029CF10(void *);
 extern "C" const f32 lbl_80575100, lbl_80575104;
-#pragma scheduling 750
+#pragma opt_lifetimes off
 extern "C" void fn_802A1290(void *arg0) {
 M2C_UNK fn_8029CF10(void *);
 extern const f32 lbl_80575100, lbl_80575104;
@@ -492,7 +492,7 @@ s32 i;
     M2C_FIELD(arg0,f32 *,0xA0) = (f32) lbl_80575104;
     for(i=0;i<16;i++) M2C_FIELD(arg0,s16 *,0xA4+i*2)=-1;
 }
-#pragma scheduling reset
+#pragma opt_lifetimes reset
 #pragma cplusplus reset
 void fn_802A1420(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
@@ -2073,9 +2073,9 @@ s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  if(!InitTableA_802A4860(arg0,arg1,&cursor,end))return 0;
  if(!InitTableB_802A4860(arg0,arg1,&cursor,end))return 0;
 if(fn_802A2690(arg1,info)){
- if(!InitPoolB_802A4860(arg0,0x44,&cursor,end,info[0],0x4B4))return 0;
- if(!InitPoolB_802A4860(arg0,0x6C,&cursor,end,info[2],0x10B4))return 0;
- if(!InitPoolB_802A4860(arg0,0x94,&cursor,end,info[5],0x234))return 0;
+ if(!InitPool_802A4860(arg0,0x44,&cursor,end,info[0],0x4B4))return 0;
+ if(!InitPool_802A4860(arg0,0x6C,&cursor,end,info[2],0x10B4))return 0;
+ if(!InitPool_802A4860(arg0,0x94,&cursor,end,info[5],0x234))return 0;
 size=((s32*)info)[1]*0xD0;next=(size+cursor+3)&~3;
  if(next-end>0)ok=0;
  else{fn_8029E540((u8*)arg0+0xBC,cursor,size);ok=1;}
@@ -2166,6 +2166,28 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
 
 #pragma push
 #pragma opt_loop_invariants off
+static inline void SortList802A4D90(s32 *list, u8 *lock, void *ctor, void *dtor) {
+M2C_UNK fn_802B1890(s32,s32*);M2C_UNK fn_802B1930(s32,s32*,s32);
+M2C_UNK fn_80215630(void*,void*,void*,s32,s32); M2C_UNK fn_80215728(void*,void*,s32,s32);
+M2C_UNK fn_803519D0(s32);M2C_UNK fn_80351AB0(s32);
+s32 buckets[128][3];s32 end,removed,position,first;
+s32 n; s32 *bucket;void *node; s32 priority;
+fn_803519D0((s32)lock);
+fn_80215630(buckets,ctor,dtor,12,128);
+while(list[0]){
+node=(void*)list[1];first=(s32)node;fn_802B1890((s32)list,&first);
+priority=M2C_FIELD(node,u8*,-0x58)+M2C_FIELD(node,s32*,-0xA0);
+priority=priority>127?127:(priority<0?0:priority);
+bucket=buckets[priority];position=(s32)(bucket+1);fn_802B1930((s32)bucket,&position,(s32)node);
+}
+bucket=buckets[0];n=0;
+do{if(bucket[0]){while(bucket[0]){
+node=(void*)bucket[1];removed=(s32)node;fn_802B1890((s32)bucket,&removed);
+end=(s32)(list+1);fn_802B1930((s32)list,&end,(s32)node);
+}}n++;bucket+=3;}while(n<128);
+fn_80215728(buckets,dtor,12,128);fn_80351AB0((s32)lock);
+}
+
 void fn_802A4D90(void *arg0) {
 void fn_802A6EF0(void*); M2C_UNK fn_802B1890(s32,s32*);M2C_UNK fn_802B1930(s32,s32*,s32);
 M2C_UNK fn_80215630(void*,void*,void*,s32,s32); M2C_UNK fn_80215728(void*,void*,s32,s32);
@@ -2366,6 +2388,9 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     s32 transp;
     s32 bank;
     s32 s1, s2, s3;
+    s32 key;
+    s32 sum;
+    s32 voice;
     s32 ch;
     s32 prio;
     s32 c;
@@ -2379,9 +2404,6 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     u8 *it;
     s32 lock;
     s32 sel;
-    s32 key;
-    s32 sum;
-    s32 voice;
 #define CLAMP(d, v) if ((v) > 0x7F) d = 0x7F; else d = (v) & ~((v) >> 0x1F);
 #define FIND(S, LOCK, FREE, CNT, HEAD, ALLOC, INS, SP) \
         CLAMP(c, sum) \
@@ -2597,7 +2619,7 @@ extern f32 lbl_80575130;
 
     sp8 = M2C_FIELD(arg3, s32 *, 0x8);
     var_r23 = 0;
-    spC = var_r23;
+    spC = 0;
     var_r22 = 0;
     if (arg6 != 0) {
         var_r23 = arg6;
