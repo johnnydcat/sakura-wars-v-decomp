@@ -655,14 +655,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
     return *(f32 *)&u;
 }
 
-static inline f32 SwapF32p_8005F35C(f32 *p) {
-    u32 u;
-    f32 v;
-    v = *p;
-    u = SwapU32p_8004747C(&v);
-    return *(f32 *)&u;
-}
-
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
