@@ -775,7 +775,7 @@ void fn_8007AE78(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-inline void fn_8007AFAC_finish(void *arg0) {
+static inline void fn_8007AFAC_finish(void *arg0, s32 *out) {
     M2C_FIELD(arg0, s32 *, 0x58)++;
     M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (s8) M2C_FIELD(arg0, s32 *, 0xA4);
     M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (s16) M2C_FIELD(arg0, s32 *, 0xAC);
