@@ -10738,6 +10738,7 @@ s32 fn_8034F440(u32 arg0, u16 arg1) {
     return 0;
 }
 
+typedef struct YazHdr8034F580 { u32 tag; s32 size; s32 link; s32 data; u32 flags[1]; } YazHdr8034F580;
 #pragma push
 #pragma optimization_level 3
 void fn_8034F580(u8 *src, u8 *dst) {
@@ -14438,6 +14439,8 @@ s32 fn_80356B90(void) {
 
 #pragma push
 #pragma dont_inline on
+#pragma push
+#pragma scheduling 604
 void __OSPlayTimeAlarmExpired(void) {
 extern void (*__OSExpireCallback)(void);
 s32 fn_80354340(s32); void fn_803525C0(void);
@@ -14447,9 +14450,10 @@ s32 thread; u8 *stack;
 if (__OSExpireCallback != NULL) { __OSExpireCallback(); return; }
 for(thread=*(s32*)0x800000DC;thread!=0;thread=*(s32*)(thread+0x2FC)) fn_80354340(thread);
 stack=(u8*)(*(s32*)0x80003128-0x1320);
-if (((s32 (*)(void*,void*,void*,void*,u32,s32,u16))fn_80353A10)(stack,fn_80356B90,NULL,(void*)*(s32*)0x80003128,0x1000,0,0)==0) fn_803525C0();
+if (fn_80353A10(stack,fn_80356B90,NULL,stack+0x1320,0x1000,0,0)==0) fn_803525C0();
 fn_803540A0(stack);
 }
+#pragma pop
 
 M2C_UNK __OSGetPlayTime(void *arg0, s32 *arg1, s32 *arg2) {
     M2C_UNK memcpy(void*,void*,s32);
