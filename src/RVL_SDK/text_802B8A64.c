@@ -2172,7 +2172,9 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     u32 *arg4 = p4;
     s32 big;
     u32 flags;
+    u32 lo;
     u32 v1, v2, v3, v4;
+    u16 *regs;
 
     {
         s32 mode;
@@ -2221,42 +2223,51 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
         *arg3 >>= 5;
         *arg4 >>= 5;
     }
+    regs = (u16 *)lbl_804A6660;
     flags = lbl_80570278;
     v1 = *arg1;
-    M2C_FIELD(lbl_804A6660, u16 *, 0x1E) = v1;
-    lbl_8057027C = lbl_8057027C;
+    lo = lbl_8057027C;
+    regs[0xF] = v1;
+    lbl_8057027C = lo;
     lbl_80570278 = flags | 0x10000;
-    M2C_FIELD(lbl_804A6660, u16 *, 0x1C) = (big << 12) | (v1 >> 16) | (M2C_FIELD(arg0, u8 *, 0x3C) << 8);
+    regs[0xE] = (big << 12) | (v1 >> 16) | (M2C_FIELD(arg0, u8 *, 0x3C) << 8);
     flags = lbl_80570278;
-    lbl_8057027C = lbl_8057027C;
+    lo = lbl_8057027C;
+    lbl_8057027C = lo;
     lbl_80570278 = flags | 0x20000;
+    flags = lbl_80570278;
     v2 = *arg2;
-    flags = lbl_80570278;
-    lbl_8057027C = lbl_8057027C;
+    lo = lbl_8057027C;
+    lbl_8057027C = lo;
     lbl_80570278 = flags | 0x1000;
-    M2C_FIELD(lbl_804A6660, u16 *, 0x26) = v2;
     flags = lbl_80570278;
-    lbl_8057027C = lbl_8057027C;
-    M2C_FIELD(lbl_804A6660, u16 *, 0x24) = v2 >> 16;
+    lo = lbl_8057027C;
+    regs[0x13] = v2;
+    lbl_8057027C = lo;
+    regs[0x12] = v2 >> 16;
     lbl_80570278 = flags | 0x2000;
     if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
         v3 = *arg3;
         flags = lbl_80570278;
-        lbl_8057027C = lbl_8057027C;
+        lo = lbl_8057027C;
+        lbl_8057027C = lo;
         lbl_80570278 = flags | 0x4000;
-        M2C_FIELD(lbl_804A6660, u16 *, 0x22) = v3;
         flags = lbl_80570278;
-        lbl_8057027C = lbl_8057027C;
+        lo = lbl_8057027C;
+        regs[0x11] = v3;
+        lbl_8057027C = lo;
         lbl_80570278 = flags | 0x8000;
-        M2C_FIELD(lbl_804A6660, u16 *, 0x20) = v3 >> 16;
         flags = lbl_80570278;
+        regs[0x10] = v3 >> 16;
+        lo = lbl_8057027C;
         v4 = *arg4;
-        lbl_8057027C = lbl_8057027C;
-        M2C_FIELD(lbl_804A6660, u16 *, 0x2A) = v4;
+        regs[0x15] = v4;
+        lbl_8057027C = lo;
         lbl_80570278 = flags | 0x400;
         flags = lbl_80570278;
-        lbl_8057027C = lbl_8057027C;
-        M2C_FIELD(lbl_804A6660, u16 *, 0x28) = v4 >> 16;
+        lo = lbl_8057027C;
+        regs[0x14] = v4 >> 16;
+        lbl_8057027C = lo;
         lbl_80570278 = flags | 0x800;
     }
 }
@@ -3139,26 +3150,50 @@ void fn_802BD6C0(void) {
     switch (lbl_80570308) {
     case 2:
         switch (lbl_8056F620) {
-        case 0: SendGammaTable(lbl_80416E40 + 0x420); break;
-        case 1: SendGammaTable(lbl_80416E40 + 0x474); break;
-        case 2: SendGammaTable(lbl_80416E40 + 0x51C); break;
-        case 5: SendGammaTable(lbl_80416E40 + 0x4C8); break;
+        case 0:
+            SendGammaTable(lbl_80416E40 + 0x420);
+            break;
+        case 1:
+            SendGammaTable(lbl_80416E40 + 0x474);
+            break;
+        case 2:
+            SendGammaTable(lbl_80416E40 + 0x51C);
+            break;
+        case 5:
+            SendGammaTable(lbl_80416E40 + 0x4C8);
+            break;
         }
         break;
     case 3:
         switch (lbl_8056F620) {
-        case 0: SendGammaTable(lbl_80416E40 + 0x43C); break;
-        case 1: SendGammaTable(lbl_80416E40 + 0x490); break;
-        case 2: SendGammaTable(lbl_80416E40 + 0x538); break;
-        case 5: SendGammaTable(lbl_80416E40 + 0x4E4); break;
+        case 0:
+            SendGammaTable(lbl_80416E40 + 0x43C);
+            break;
+        case 1:
+            SendGammaTable(lbl_80416E40 + 0x490);
+            break;
+        case 2:
+            SendGammaTable(lbl_80416E40 + 0x538);
+            break;
+        case 5:
+            SendGammaTable(lbl_80416E40 + 0x4E4);
+            break;
         }
         break;
     case 4:
         switch (lbl_8056F620) {
-        case 0: SendGammaTable(lbl_80416E40 + 0x458); break;
-        case 1: SendGammaTable(lbl_80416E40 + 0x4AC); break;
-        case 2: SendGammaTable(lbl_80416E40 + 0x554); break;
-        case 5: SendGammaTable(lbl_80416E40 + 0x500); break;
+        case 0:
+            SendGammaTable(lbl_80416E40 + 0x458);
+            break;
+        case 1:
+            SendGammaTable(lbl_80416E40 + 0x4AC);
+            break;
+        case 2:
+            SendGammaTable(lbl_80416E40 + 0x554);
+            break;
+        case 5:
+            SendGammaTable(lbl_80416E40 + 0x500);
+            break;
         }
         break;
     case 1:
@@ -3772,8 +3807,8 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
 #pragma opt_common_subs off
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
-const f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
-s32 i,sign,b2,b1,b0,qpart,spart,hpart,base;
+f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
+s32 i,sign,b2,b1,b0,qpart,spart,hpart;
 s32 predictor,step,delta,remainder,half,quarter;
 memset(output,0,(count+1)/2);
 if(!(flags&1)) {predictor=0;step=127;delta=0;remainder=0;half=0;quarter=0;}
@@ -3786,8 +3821,8 @@ remainder=__abs(sample-predictor);
 if(remainder>=step){b2=1;remainder-=step;}
 half=step/2;if(remainder>=half){b1=1;remainder-=half;}
 quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
-qpart=quarter*b0;spart=step*b2;hpart=half*b1;base=quarter/2;
-delta=(1-sign*2)*((qpart+spart)+(base+hpart));
+qpart=quarter*b0;spart=step*b2;hpart=half*b1;
+delta=(1-sign*2)*((qpart+spart)+(quarter/2+hpart));
 if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
 predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
 output[i/2]|=(u8)(sign*8+(b0+(b2*4+b1*2)))<<(((i&1)-1)&4);
@@ -6504,7 +6539,7 @@ M2C_FIELD(*arg1,u8*,0x49)=data[20];
 #pragma opt_common_subs off
 void fn_802CA230(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
-    M2C_FIELD(out, u16 *, 0) = ((data[1] & 0x1F) | (data[2] << 8)) & 0x9F9F;
+    M2C_FIELD(out, u16 *, 0) = ((data[1] & 0x1F) | (data[2] << 8)) & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
     if (M2C_FIELD(p, s32 *, 0x8B8) == 0) M2C_FIELD(out, s8 *, 0x29) = 0;
     else M2C_FIELD(out, s8 *, 0x29) = -4;
@@ -8930,7 +8965,7 @@ if((u32)lbl_805703D0==(u32)lbl_805703CC) {
 n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
 n=n<19?n:19;
 count=n; bytes=count*13; msg1[0]=count;
-memcpy(msg1+1,(u8 *)((BteCfg_802D0650 *)base)->rec+1,bytes);
+{ u8 *records=base+0x1A4; memcpy(msg1+1,records+1,bytes); }
 lbl_805703C5+=count;
 fn_802D33E0((s32)(base+0x8C0));
 fn_802E223C(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650);
@@ -10889,7 +10924,7 @@ if(M2C_FIELD(arg0,f32*,308)<lbl_80575344 || M2C_FIELD(arg0,f32*,308)>lbl_8057534
 if(M2C_FIELD(arg0,f32*,320)<lbl_80575344 || M2C_FIELD(arg0,f32*,320)>lbl_80575348) return 0;
 if(M2C_FIELD(arg0,f32*,324)<lbl_80575344 || M2C_FIELD(arg0,f32*,324)>lbl_80575348) return 0;
 gain=M2C_FIELD(arg0,f32*,0x130);
-delayTable=lbl_8041A650;
+delayTable=base;
 t=(u32*)(delayTable+mode*12);
 gainTable=base+0x60;
 f=(f32*)(gainTable+mode*12);
@@ -11152,7 +11187,7 @@ L_802D551C:
 #pragma opt_lifetimes off
 void fn_802D5530(u8 index,u32 size,u16 count,u8 *buffer){
 u16 i;u8 *last=0;
-u32 aligned=(size+3)&~3;
+s32 aligned=(size+3)&~3;
 u16 stride=aligned+12;
 u8 *base=lbl_804AC628+0x54;
 u8 *table=base+0x30000;
@@ -11165,10 +11200,9 @@ M2C_FIELD(table+index*16,u16*,-0x7668)=0;
 M2C_FIELD(table+index*16,u16*,-0x7666)=0;
 M2C_FIELD(table+index*16,u8**,-0x7674)=buffer;
 for(i=0;i<count;i++){
-last=buffer;
 buffer[5]=0xf0;buffer[4]=index;buffer[6]=0;
 *(u32*)(buffer+aligned+8)=0xddbaddba;
-*(u8**)buffer=buffer+stride;buffer=*(u8**)buffer;
+*(u8**)buffer=buffer+stride;last=buffer;buffer=*(u8**)buffer;
 }
 *(u8**)last=0;
 M2C_FIELD(base+0x30000+index*16,u8**,-0x7670)=last;
@@ -11756,16 +11790,20 @@ fn_802D71A0();
 #pragma opt_common_subs off
 void fn_802D6C00(s32 arg0) {
     s32 fn_802D7190(void);
-    s32 i = fn_802D7190();
+    u32 i = fn_802D7190();
 
     switch (arg0) {
     case 0:
-        *((s32 *)(lbl_804AC628 + 0x28880) + (u8)i) = 0;
-        *((s32 *)(lbl_804AC628 + 0x28860) + (u8)i) = 0;
+        i = (u8)i;
+        i *= 4;
+        *(s32 *)(lbl_804AC628 + 0x28880 + i) = 0;
+        *(s32 *)(lbl_804AC628 + 0x28860 + i) = 0;
         break;
     case 1:
-        *((s32 *)(lbl_804AC628 + 0x288C0) + (u8)i) = 0;
-        *((s32 *)(lbl_804AC628 + 0x288A0) + (u8)i) = 0;
+        i = (u8)i;
+        i *= 4;
+        *(s32 *)(lbl_804AC628 + 0x288C0 + i) = 0;
+        *(s32 *)(lbl_804AC628 + 0x288A0 + i) = 0;
         break;
     }
 }
