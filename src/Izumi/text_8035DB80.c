@@ -4557,14 +4557,6 @@ void fn_80363674(M2C_UNK arg0, M2C_UNK arg1) {
     fn_8036367C(arg0, arg1, 0);
 }
 
-static inline void Obj80362_ResetState(Obj80362 *o) {
-    o->unk128 = 0;
-    o->unk12C = 0;
-    o->unk130 = 0;
-    o->unk188 = 0;
-    o->unk18C = 0x3FF;
-}
-
 #pragma push
 #pragma opt_propagation off
 s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
