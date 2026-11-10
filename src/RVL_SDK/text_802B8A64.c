@@ -10346,13 +10346,13 @@ s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
 static inline s32 ArchiveLower(s32 ch, u8 *loc) {
     BOOL big = TRUE;
     if ((u32)ch <= 0xFF) big = FALSE;
-    if (!big) ch = M2C_FIELD(loc, u8 **, 0x10)[ch];
-    return ch;
+    if (big) return ch;
+    return M2C_FIELD(loc, u8 **, 0x10)[ch];
 }
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
     while (*string) {
-        if (ArchiveLower(*string++, loc) != ArchiveLower(*path++, loc)) return FALSE;
+        if (ArchiveLower(*path++, loc) != ArchiveLower(*string++, loc)) return FALSE;
     }
     if (*path == '/' || *path == 0) return TRUE;
     return FALSE;
