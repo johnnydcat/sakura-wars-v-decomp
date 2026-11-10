@@ -8279,6 +8279,7 @@ s32 fn_802EBCB4(u8 *a) {
 
 #pragma scheduling 7400
 #pragma scheduling 7450
+#pragma scheduling 7450
 s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -8288,23 +8289,27 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     u8 *key = arg2;
     s32 i;
     p = fn_802D5BC0(2);
-    if (p == NULL) {
-        return 0;
-    }
+    if (!p) return 0;
     p->len = 0x1A;
     p->offset = 0;
-    pp = p->data;
-    *pp++ = 0xD;
-    *pp++ = 4;
-    *pp++ = 0x17;
-    for (i = 0; i < 6; i++) *pp++ = addr[5 - i];
-    *pp++ = len;
+    pp = &p->data[0x0A];
+    p->data[0] = 0xD;
+    p->data[1] = 4;
+    p->data[2] = 0x17;
+    p->data[3] = addr[5];
+    p->data[4] = addr[4];
+    p->data[5] = addr[3];
+    p->data[6] = addr[2];
+    p->data[7] = addr[1];
+    p->data[8] = addr[0];
+    p->data[9] = len;
     for (i = 0; i < len; i++) *pp++ = *key++;
     for (; i < 16; i++) *pp++ = 0;
     fn_802E96E8(p);
     return 1;
 }
 #pragma scheduling reset
+#pragma scheduling 7400
 #pragma scheduling on
 
 #pragma push
@@ -10605,11 +10610,9 @@ void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
 #pragma push
 #pragma global_optimizer off
 #pragma scheduling 750
-#pragma opt_store_scheduling on
 #pragma push
 #pragma opt_lifetimes off
 void fn_802F24AC(void *arg0,u32 arg1,void *arg2) {
-#pragma scheduling 601
 void fn_802F6854(void*);
 void fn_802F58C8(void*,s32,u32);
 void fn_802F6204(void*);
@@ -10666,7 +10669,6 @@ case 27: return;
 case 28: return;
 case 29: return;
 }
-#pragma scheduling reset
 }
 #pragma pop
 
@@ -14819,9 +14821,9 @@ BtePacket *p=arg2;
 enabled=1;
 if(M2C_FIELD(arg0,u8 *,0x6D)==0)enabled=0;
 flag=(enabled<<1)&0xFE;
-p->offset-=3;
+p->offset=p->offset-3;
 n=p->length;
-if(n>127)p->offset--;
+if(n>127)p->offset=p->offset-1;
 if(arg1)credits=(u8)p->layer;
 else credits=0;
 if(credits)p->offset--;
