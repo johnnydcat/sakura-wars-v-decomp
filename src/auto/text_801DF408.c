@@ -267,6 +267,23 @@ void fn_801DFB6C(void *arg0) {
 typedef struct DFBB4Data { u8 pad0[0x218]; s32 anim[12]; f32 speedLow[12]; f32 speedHigh[12]; } DFBB4Data;
 #pragma fp_contract off
 #pragma opt_common_subs off
+#pragma fp_contract off
+#pragma opt_common_subs off
+#pragma fp_contract off
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma fp_contract off
+#pragma opt_common_subs off
+#pragma fp_contract off
+#pragma opt_common_subs off
+#pragma fp_contract off
+#pragma opt_common_subs off
+#pragma fp_contract off
+#pragma opt_common_subs off
+#pragma fp_contract off
+#pragma opt_common_subs off
+#pragma fp_contract off
+#pragma opt_common_subs off
 void fn_801DFBB4(void *arg0) {
 M2C_UNK fn_8009429C(void *,s32*);
 void fn_80096DC8(s32,s32,s32*,s32*); void fn_80096E58(s32,s32,s32*,s32*,f32*);
@@ -306,7 +323,7 @@ if(done) { M2C_FIELD(arg0,u32*,4)|=0x2000; fn_801DF678(arg0); fn_801DF810((s32)a
 index=M2C_FIELD(M2C_FIELD(arg0,void **,0x94),s32*,0x40);
 if(index!=M2C_FIELD(arg0,s32*,0xA8)) {
 M2C_FIELD(arg0,s32*,0xA8)=index;
-{ s32 value=((const s32*)(data+0x218))[index]; fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0xA0),void **,0x38),s32*,0x30),2,&value); }
+{ s32 value; i=index*4; p=(void*)(data+0x218); value=*(const s32*)((const u8*)p+i); fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0xA0),void **,0x38),s32*,0x30),2,&value); }
 index=lbl_80408648[M2C_FIELD(arg0,s32*,0xA8)][0];
 if(index>=0) { s32 value=0;fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0xA0),void **,0x38),s32*,index*4),3,&value); }
 if(lbl_80408648[M2C_FIELD(arg0,s32*,0xA8)][1]>=0) {
@@ -317,8 +334,11 @@ fn_800BDB64(3);
 }
 }
 if(M2C_FIELD(arg0,f32*,0x9C)>lbl_80573EA4) M2C_FIELD(arg0,f32*,0x9C)-=(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);
-if(M2C_FIELD(arg0,f32*,0x9C)>lbl_80573EA4) fn_801DF5EC(arg0,((const f32*)(data+0x278))[M2C_FIELD(arg0,s32*,0xA8)]);
-else fn_801DF5EC(arg0,((const f32*)(data+0x248))[M2C_FIELD(arg0,s32*,0xA8)]);
+{
+const f32 *tbl;
+if(M2C_FIELD(arg0,f32*,0x9C)>lbl_80573EA4) { tbl=(const f32*)(data+0x278); fn_801DF5EC(arg0,tbl[M2C_FIELD(arg0,s32*,0xA8)]); }
+else { tbl=(const f32*)(data+0x248); fn_801DF5EC(arg0,tbl[M2C_FIELD(arg0,s32*,0xA8)]); }
+}
 break;
 stop: M2C_FIELD(arg0,s32*,0x58)=10;
 case 10:
