@@ -98,12 +98,6 @@ fn_802D8D90(timer, event, (*slot = callback, timeout));
 }
 typedef s32 BteAttrId;
 u8 fn_802FE9A8(s32,BteAttrId,s32,s32,void*);
-static inline void SetBoolAttr802EA404(s32 handle, u16 id) {
-    u8 cfg[2];
-    cfg[0] = 0;
-    cfg[1] = 1;
-    fn_802FE9A8(handle, id, 1, 2, cfg);
-}
 extern u8 lbl_8041C814[];
 extern u8 lbl_8041E5B8[];
 typedef struct BteDiscoveryResult { u16 event; u8 header[6]; u8 address[6]; char name[250]; u32 services; u8 status; } BteDiscoveryResult;
@@ -8415,12 +8409,12 @@ void fn_802EC640(u8 *p,u8 *a,u8 b) {
 s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
   void *fn_802D5BC0(s32); void fn_802E96E8(void*);
   u8 *q;
-  if(!p){p=fn_802D5BC0(2);if(!p)return 0;}
-  p->len=9;
+  if(p==NULL){p=fn_802D5BC0(2);if(p==NULL)return 0;}
   q=p->data;
+  p->len=9;
   p->offset=0;
-  *q++=1;*q++=8;*q++=6;
-  *q++=a;*q++=a>>8;*q++=b;*q++=b>>8;*q++=c;*q++=c>>8;
+  q[0]=1;q[1]=8;q[2]=6;
+  q[3]=(u8)a;q[4]=(u8)(a>>8);q[5]=(u8)b;q[6]=(u8)(b>>8);q[7]=(u8)c;q[8]=(u8)(c>>8);
   fn_802E96E8(p);return 1;
 }
 #pragma scheduling reset
