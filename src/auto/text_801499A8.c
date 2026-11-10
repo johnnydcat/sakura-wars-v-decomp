@@ -165,11 +165,12 @@ static inline s32 group_index_value(u32 value, void *mgr, u32 groups, s32 id) {
  u32 i;
  u32 *list;
  GroupEntry *e;
- void *manager=mgr;
+ struct {void *p;} manager;
  u32 n;
- e=group_find_n_w(manager,id,groups);
+ manager.p=mgr;
+ e=group_find_n_w(manager.p,id,groups);
  if(e) n=e->count; else n=0;
- e=group_find_n_w(manager,id,groups);
+ e=group_find_n_w(manager.p,id,groups);
  if(e) list=e->list; else list=NULL;
  for(i=0;i<n;list++,i++) { if(value==*list) return i; }
  return -1;
