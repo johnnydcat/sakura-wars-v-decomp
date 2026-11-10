@@ -6223,7 +6223,7 @@ void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  void *fn_8000D760(s32);
  void *fn_803745D0(void*,void*,s32,s32);
  extern u8 lbl_80439350[32];extern void *lbl_80570A28;
- void **p; s32 i; void **q; u8 *src,*scan; s32 remaining; s32 n; void *owner,*obj; s32 zero;u8 *vtable;u32 tag,magic,chunk;
+ void **p; void **q; s32 i; u8 *src; u8 *scan; u32 remaining; s32 n; void *owner,*obj; s32 zero;u8 *vtable;u32 tag,magic,chunk;
  fn_8035F2E4(arg0,0);
  zero=0;vtable=lbl_80439350;tag=0x58455448;
  M2C_FIELD(arg0,void**,0x10)=vtable;
@@ -6234,9 +6234,9 @@ void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  magic=M2C_FIELD(arg1,u32*,0);
  if(magic!=fn_8037EF34(0x48544558)){fn_8036A57C(3,0x1C);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;}
  n=0;src=(u8*)arg1+SwapU32_80370FFC(M2C_FIELD(arg1,u32*,8));scan=src;remaining=SwapU32_80370FFC(M2C_FIELD(arg1,u32*,4));
- while(remaining>0 && (chunk=M2C_FIELD(scan,u32*,0),chunk==fn_8037EF34(0x48545346))){
+ while((s32)remaining>0 && (chunk=M2C_FIELD(scan,u32*,0),chunk==fn_8037EF34(0x48545346))){
  n++;remaining-=SwapU32_80370FFC(M2C_FIELD(scan,u32*,4))+SwapU32_80370FFC(M2C_FIELD(scan,u32*,8));
- scan=SwapU32_80370FFC(M2C_FIELD(scan,u32*,4))+(SwapU32_80370FFC(M2C_FIELD(scan,u32*,8))+scan);
+ scan=(u8*)(SwapU32_80370FFC(M2C_FIELD(scan,u32*,4))+(SwapU32_80370FFC(M2C_FIELD(scan,u32*,8))+(u32)scan));
  }
  if(!n){fn_8036A57C(1,0x25);return arg0;}
  p=(void**)fn_8037CF7C(n*8,0);M2C_FIELD(arg0,void***,0x40)=p;
@@ -9254,7 +9254,6 @@ s32 fn_80376954(const f32 *arg0, const f32 *arg1)
   f32 axis2[4];
   f32 axis3[4];
   f32 edge1[4];
-  float new_var;
   f32 edge2[4];
   f32 edge3[4];
   f32 extent[4];
@@ -9282,8 +9281,7 @@ s32 fn_80376954(const f32 *arg0, const f32 *arg1)
   len3 = fn_803A1194(edge3);
   CopyCollisionVector((CollVec4 *) center, ((arg0[12] + (arg0[4] + arg0[8])) / 2.0f) + arg0[0], ((arg0[13] + (arg0[5] + arg0[9])) / 2.0f) + arg0[1], ((arg0[14] + (arg0[6] + arg0[10])) / 2.0f) + arg0[2], lbl_805757B4);
   CopyCollisionVector((CollVec4 *) mid, (arg1[0] + arg1[4]) / 2.0f, (arg1[1] + arg1[5]) / 2.0f, (arg1[2] + arg1[6]) / 2.0f, lbl_805757B4);
-  new_var = (arg1[5] - arg1[1]) / 2.0f;
-  CopyCollisionVector((CollVec4 *) extent, (arg1[4] - arg1[0]) / 2.0f, new_var, (arg1[6] - arg1[2]) / 2.0f, lbl_805757B4);
+  CopyCollisionVector((CollVec4 *) extent, (arg1[4] - arg1[0]) / 2.0f, (arg1[5] - arg1[1]) / 2.0f, (arg1[6] - arg1[2]) / 2.0f, lbl_805757B4);
   CopyCollisionVector((CollVec4 *) delta, mid[0] - center[0], mid[1] - center[1], mid[2] - center[2], lbl_805757B4);
   fn_803A1100(axis1, ((f32 *) arg0) + 4);
   fn_803A1100(axis2, ((f32 *) arg0) + 8);
@@ -9315,9 +9313,7 @@ s32 fn_80376954(const f32 *arg0, const f32 *arg1)
   fn_803A1240(axis1, (s32) hit, (s32) center);
   fn_803A1100(axis1, axis1);
   d = fn_8039DF18((axis1[2] * delta[2]) + ((axis1[0] * delta[0]) + (axis1[1] * delta[1])));
-  total = fn_803796EC(edge3, axis1);
-  total = total + (fn_803796EC(edge1, axis1) + fn_803796EC(edge2, axis1));
-  return !(d > (arg1[8] + total));
+  return !(d > (arg1[8] + (fn_803796EC(edge3, axis1) + (fn_803796EC(edge1, axis1) + fn_803796EC(edge2, axis1)))));
 }
 #pragma pop
 
