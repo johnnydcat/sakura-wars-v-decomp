@@ -158,12 +158,16 @@ static inline void StopVoiceRamp(void *arg0) {
  M2C_UNK OSRestoreInterrupts(s32);
  s32 inner;
  void *obj;
+ u16 *dst;
+ u16 nv;
  inner=OSDisableInterrupts();
  obj=M2C_FIELD(arg0,void **,0);
  if(obj==NULL) OSRestoreInterrupts(inner);
  else {
- M2C_FIELD(arg0,u16 *,8)+=M2C_FIELD(obj,s16 *,0x94)*0x60;
- M2C_FIELD(M2C_FIELD(arg0,void **,0),u16 *,0x92)=M2C_FIELD(arg0,u16 *,8);
+ nv=M2C_FIELD(arg0,volatile u16 *,8) + M2C_FIELD(obj,s16 *,0x94)*0x60;
+ dst=(u16 *)((u8 *)M2C_FIELD(arg0,void * volatile *,0) + 0x92);
+ M2C_FIELD(arg0,volatile u16 *,8)=nv;
+ *dst=M2C_FIELD(arg0,volatile u16 *,8);
  M2C_FIELD(M2C_FIELD(arg0,void **,0),u16 *,0x94)=0;
  obj=M2C_FIELD(arg0,void **,0);
  M2C_FIELD(obj,u32 *,0x1C)|=0x100;
@@ -721,6 +725,9 @@ void fn_80295400(void *arg0, s16 arg1) {
 #pragma cplusplus on
 #pragma optimization_level 4
 #pragma opt_propagation on
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 extern "C" void fn_80295460(void *arg0) {
  M2C_UNK fn_80296FC0(void *,void *,s32);
  U16Pair buf[12];
@@ -733,8 +740,10 @@ extern "C" void fn_80295460(void *arg0) {
  if(obj==NULL) OSRestoreInterrupts(inner);
  else {
  u16 *dst;
- u16 nv = M2C_FIELD(arg0,volatile u16 *,8) + M2C_FIELD(obj,s16 *,0x94)*0x60;
+ s32 nv;
+ nv = M2C_FIELD(arg0,volatile u16 *,8);
  dst = (u16 *)((u8 *)M2C_FIELD(arg0,void * volatile *,0) + 0x92);
+ nv += M2C_FIELD(obj,s16 *,0x94)*0x60;
  M2C_FIELD(arg0,volatile u16 *,8)=nv;
  *dst=M2C_FIELD(arg0,volatile u16 *,8);
  M2C_FIELD(M2C_FIELD(arg0,void **,0),u16 *,0x94)=0;
@@ -756,6 +765,7 @@ buf[10].value=M2C_FIELD(arg0,u16 *,0x2e); buf[10].zero=0;
 buf[11].value=M2C_FIELD(arg0,u16 *,0x34); buf[11].zero=0;
  fn_80296FC0(arg0,buf,1);
 }
+#pragma pop
 extern "C" void fn_802955B0(VoiceAddressState *arg0, s16 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
 
 u16 mode; u16 params[8]; u32 start,loop,end,p,base; s32 format; ScopedInterruptLock lock;
