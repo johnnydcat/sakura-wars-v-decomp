@@ -5711,6 +5711,7 @@ s32 fn_8030C570(void *arg0)
   s32 offset;
   u32 entry;
   s32 result, command, index;
+  s32 busy;
   u8 *block;
   char *messages=lbl_804210D0;
   command=lbl_8057055C+1;
@@ -5723,7 +5724,8 @@ s32 fn_8030C570(void *arg0)
   base=(u32)lbl_804E6160;
   offset=index<<5;
   entry=(u32)&lbl_804E6160[index];
-  if((u32)(M2C_FIELD(entry,u8*,8)!=0)==1) {
+  busy=M2C_FIELD(entry,u8*,8);
+  if((u32)(busy!=0)==1) {
   OSReport(messages+0x240);
   OSReport(messages+0x278);
   while(1) {}
@@ -5771,13 +5773,13 @@ extern u8 lbl_80570558;
 extern M2C_UNK lbl_804E6300[24];
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-u32 busy; s32 index; DVDAsyncRequest *entry; u8 *base; s32 offset; u32 active; s32 result, next;
+s32 index; u32 busy; DVDAsyncRequest *entry; u8 *base; s32 offset; u32 active; s32 result;
 DVDAsyncRequest *block;
 char *messages=lbl_804210D0;
-next=lbl_8057055C+1;
-lbl_8057055C=next;
-if(next>=4) { next=0; lbl_8057055C=0; }
-lbl_80570574[next<<5]=0x96;
+index=lbl_8057055C+1;
+lbl_8057055C=index;
+if(index>=4) { index=0; lbl_8057055C=0; }
+lbl_80570574[index<<5]=0x96;
 index=lbl_80570560;
 active=1; lbl_80570558=active;
 base=(u8 *)lbl_804E6160;
@@ -7473,7 +7475,6 @@ void *fn_80310750(u32 arg0) {
 }
 
 #pragma opt_propagation off
-typedef struct GxPtrB10780 { void *p; } GxPtrB10780;
 static inline u32 GXReadMemCounter(void) {
     u32 hi, lo, old;
     hi = __memReg[0x27];
