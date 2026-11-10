@@ -11144,7 +11144,7 @@ L_802D551C:
 
 #pragma global_optimizer on
 #pragma push
-#pragma opt_propagation on
+#pragma opt_propagation off
 #pragma opt_lifetimes off
 void fn_802D5530(u8 index,u32 size,u16 count,u8 *buffer){
 u16 i;u8 *last=0;
