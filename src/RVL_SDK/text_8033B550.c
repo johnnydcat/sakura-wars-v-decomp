@@ -15004,12 +15004,6 @@ void fn_80357DC0(u32 arg0) {
  }
 }
 #pragma pop
-static inline u8 *ConfPutItemName(u8 *p, u32 type, u8 *name, u32 len) {
-    M2C_UNK memcpy(void *, void *, s32);
-    p[0] = (u8) (type | (len - 1));
-    memcpy(p + 1, name, len);
-    return p + len + 1;
-}
 #pragma global_optimizer off
 s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     M2C_UNK memcpy(void *, void *, s32);
@@ -17081,8 +17075,8 @@ void fn_8035C270(void) {
 
     M2C_FIELD(lbl_804FB5E0, u32 *, 0x10) = lbl_8056FAAC;
     M2C_FIELD(lbl_804FB5E0, void **, 0xC) = lbl_80436980;
-    lbl_805708E0 = 0;
     M2C_FIELD(lbl_804FB5E0, s32 *, 4) = 0;
+    lbl_805708E0 = 0;
     M2C_FIELD(lbl_804FB5E0, s32 *, 0x14) = 0;
     M2C_FIELD(lbl_804FB5E0, void **, 0x18) = lbl_804FB640;
     M2C_FIELD(lbl_804FB5E0, s32 *, 0x1C) = 0x40;
