@@ -1592,10 +1592,12 @@ void fn_802DAEB4(void *arg0) {
 }
 
 #pragma scheduling on
+#pragma always_inline on
 static inline void StartTimer_802DAEF0(u8 *tp, s32 type, s32 ms, void (*cb)(s32)) {
  M2C_FIELD(tp,void(**)(s32),8)=cb;
  fn_802D92DC((s32)tp,type,ms);
 }
+#pragma always_inline off
 void fn_802DAEF0(s32 arg0) {
  void fn_802DB2F0(u8 *); void fn_802DB35C(u8 *);
  s32 fn_802E029C(void *, void (*)(u8 *)); s32 fn_802E03D8(void *, void (*)(u8 *));
@@ -14764,8 +14766,7 @@ if(!arg1)fn_802FD638(arg0,(s32)p);
 else fn_802F19A4(M2C_FIELD(arg0,u16 *,0x68),p);
 }
 #pragma pop
-#pragma push
-#pragma scheduling 604
+#pragma scheduling 7450
 M2C_UNK fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  void *fn_802D5BC0(s32); void fn_802FBB48(void *,s32,void *);
  extern u8 lbl_804DC788[];
@@ -14782,7 +14783,7 @@ M2C_UNK fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  fn_802FBB48(arg0,0,p);
  }
 }
-#pragma pop
+#pragma scheduling reset
 
 #pragma push
 #pragma scheduling on
