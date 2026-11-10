@@ -1219,7 +1219,9 @@ static inline u32 myStrncpy(char *dest, char *src, u32 maxlen) {
  while (i > 0 && *src != 0) { *dest++ = *src++; i--; }
  return maxlen - i;
 }
-#pragma dont_inline on
+#pragma dont_inline off
+#pragma inline_recursion on
+#pragma inline_depth(2)
 static u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
  extern FSTEntry *FstStart_80570490;
  extern char *FstStringStart_8057048C;
@@ -5462,6 +5464,7 @@ extern DVDAsyncRequest lbl_804E6160[4];
 extern s32 lbl_8056F780, lbl_8057055C, lbl_80570560;
 extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
+struct { s32 v; } active;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 char *messages=lbl_804210D0;
@@ -5475,7 +5478,8 @@ entry=&lbl_804E6160[lbl_80570560];
 requests=(u8 *)lbl_804E6160;
 index=lbl_80570560;
 offset=index<<5;
-lbl_80570558=1;
+active.v=1;
+lbl_80570558=active.v;
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -5486,8 +5490,8 @@ OSReport(messages+0x2A8);
 while(1) {}
 }
 *(s32 *)((u32)requests+offset)=arg3;
-entry->active=1;
-entry->busy=1;
+entry->active=active.v;
+entry->busy=active.v;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=&lbl_804E6160[index];
