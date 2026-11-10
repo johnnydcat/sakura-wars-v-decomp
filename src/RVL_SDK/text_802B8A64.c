@@ -10388,8 +10388,9 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
     s32 length;
     u32 dir;
     u32 *fst;
-    u32 entry;
     u32 *row;
+    u32 *cur;
+    u32 entry;
     s8 *str;
     BOOL isDir;
     BOOL same;
@@ -10426,17 +10427,20 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
         length = ptr - path;
         end=fst[dir*3+2];
         for (++dir; dir < end; dir = (row = &fst[dir * 3], (row[0] & 0xFF000000)) ? row[2] : dir + 1) {
+            cur = &fst[dir * 3];
         again:
-            entry = fst[dir * 3];
+            entry = cur[0];
             if (!(entry & 0xFF000000) && isDir == TRUE) {
                 continue;
             }
             str = M2C_FIELD(handle, s8 **, 0x10) + (entry & 0xFFFFFF);
             if (str[0] == '.' && str[1] == '\0') {
+                cur += 3;
                 dir++;
                 goto again;
             }
-            if (ArchiveSame(path,str,loc) == TRUE) {
+            same=ArchiveSame(path,str,loc);
+            if (same == TRUE) {
                 goto found;
             }
         }
