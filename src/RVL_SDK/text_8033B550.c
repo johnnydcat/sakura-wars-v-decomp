@@ -7410,7 +7410,7 @@ s32 fn_803472B0(s32 *arg0, s32 arg1, s32 arg2) {
     return -0x80;
 }
 
-s32 fn_80347320(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+__declspec(noinline) s32 fn_80347320(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     M2C_UNK fn_80310480(s32, s32, s32, void *, void *);
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
