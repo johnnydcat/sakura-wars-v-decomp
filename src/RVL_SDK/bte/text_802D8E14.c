@@ -2309,7 +2309,7 @@ void fn_802DCB40(void) {
 }
 
 #pragma global_optimizer off
-typedef u8 *Arg802DCBE4;
+typedef const u8 *Arg802DCBE4;
 void fn_802DCBE4(s32 arg0,u16 arg1,Arg802DCBE4 arg2) {
 extern u8 lbl_804D8CA8[],lbl_8041ABA8[];
 void fn_802DE3E0(void*,s32,void*);
@@ -2326,7 +2326,7 @@ if(p[0x16]==255) {
 status=fn_802EE9E0(p+8,arg1,&sp9);sp8=status;
 if(status==0) {
 (lbl_804D8CA8+sp9)[0x214]=p[0x12];
-fn_802DEAF0(p,sp9,arg1,arg2+0x68,arg2[0x64],p[0x15]);
+fn_802DEAF0(p,sp9,arg1,(void*)(arg2+0x68),arg2[0x64],p[0x15]);
 } else p[0x15]=0;
 }
 } else sp8=255;
