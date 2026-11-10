@@ -10307,6 +10307,11 @@ void fn_802F1F90();
 void fn_802F2100(void*,u32,void*);
 void fn_802F2268(void*,u32,void*);
 void fn_802F24AC(void*,u32,void*);
+static inline void fn_802F24AC_setstate(void *obj,u32 state,s32 ticks) {
+ void fn_802D8D90(void*,s16,s32);
+ M2C_FIELD(obj,u32*,4)=state;
+ fn_802D8D90((u8*)obj+24,3,ticks);
+}
 typedef const void *Arg802F2684;
 void fn_802F2684(void*,u32,Arg802F2684);
 void fn_802F2A4C(void*,u32,void*);
