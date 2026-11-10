@@ -19474,6 +19474,8 @@ static inline void fn_80031924_Apply(void *p, void *obj, f32 s) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma opt_propagation off
 extern "C" void fn_80031924(void *arg0) {
 s32 fn_80381544(f32);
 f32 fn_80022DB8(void *,u32);
@@ -19485,11 +19487,12 @@ t=fn_8039DFA8(fn_80381544(lbl_80571144*(M2C_FIELD(arg0,f32*,0x40)*t+ReadSwapF32(
 p=M2C_FIELD(arg0,u8**,0x2C);
 t=lbl_80571138+t;
 SetRandomVector((f32*)((u8*)arg0+0x30),
-ReadSwapF32((f32*)(p+8))+t*M2C_FIELD(arg0,f32*,0x44),
-ReadSwapF32((f32*)(p+0x10))+t*M2C_FIELD(arg0,f32*,0x48),
-ReadSwapF32((f32*)(p+0x18))+t*M2C_FIELD(arg0,f32*,0x4C),
-ReadSwapF32((f32*)(p+0x20))+t*M2C_FIELD(arg0,f32*,0x50));
+t*M2C_FIELD(arg0,f32*,0x44)+ReadSwapF32((f32*)(p+8)),
+t*M2C_FIELD(arg0,f32*,0x48)+ReadSwapF32((f32*)(p+0x10)),
+t*M2C_FIELD(arg0,f32*,0x4C)+ReadSwapF32((f32*)(p+0x18)),
+t*M2C_FIELD(arg0,f32*,0x50)+ReadSwapF32((f32*)(p+0x20)));
 }
+#pragma pop
 #pragma cplusplus reset
 #pragma cplusplus reset
 void fn_80031A3C(void *arg0) {
@@ -36676,7 +36679,7 @@ void fn_8005BC84(void *arg0) {
 }
 
 void fn_8005BCC4(void *arg0, void *arg1) {
-    M2C_UNK fn_80022F6C(void *, void *, s32, void *, s32);
+    M2C_UNK fn_80022F6C();
     u32 raw;
     s32 type;
 
