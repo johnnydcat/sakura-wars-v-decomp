@@ -475,8 +475,8 @@ for(i=0;i<arg2;i++) {
 *(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][1].x;
 *(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][1].y;
 }
-{ f32 x=arg0->x, y=arg0->y;
-*(volatile f32 *)0xCC008000=x+arg1->x;
+{ f32 x=arg0->x+arg1->x; f32 y=arg0->y;
+*(volatile f32 *)0xCC008000=x;
 *(volatile f32 *)0xCC008000=y+arg1->y;
 }
 if(arg4) *(volatile u32 *)0xCC008000=arg4[3].word;
@@ -637,6 +637,7 @@ s32 i;
 void *value;
 void *node;
 void *insert;
+void *list;
 M2C_FIELD(arg0,s32*,4)=0;
 M2C_FIELD(arg0,void**,0)=lbl_80423E68;
 M2C_FIELD(arg0,s32*,8)=0;
@@ -653,7 +654,9 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-fn_803311B0((u8*)arg0+0xC,(end=(u8*)arg0+0x10,&end),insert);
+end=(u8*)arg0+0x10;
+list=(u8*)arg0+0xC;
+fn_803311B0(list,&end,insert);
 }
 }
 }
@@ -698,27 +701,25 @@ void *fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0,
 #pragma opt_strength_reduction off
 #pragma cplusplus on
 extern "C" void *fn_80326230(void *arg0, s32 arg1) {
-    void *end;
-    void *it;
-    void *pos;
+    struct It { void *p; } it, end, pos;
     u8 *cur;
     DtorObj8032 *obj;
 
-    if ((s32) arg0 != 0) {
-        end = (u8 *) arg0 + 4;
-        it = M2C_FIELD(arg0, void **, 4);
-        while (it != end) {
-            cur = (u8 *) it;
-            it = M2C_FIELD(it, void **, 0);
-            pos = cur;
-            fn_80331160(arg0, &pos);
+    if (arg0) {
+        it.p = M2C_FIELD(arg0, void **, 4);
+        end.p = (u8 *) arg0 + 4;
+        while (it.p != end.p) {
+            cur = (u8 *) it.p;
+            it.p = M2C_FIELD(it.p, void **, 0);
+            pos.p = cur;
+            fn_80331160(arg0, &pos.p);
             if (cur[0x24] == 0) {
                 obj = (DtorObj8032 *) (cur - 4);
                 obj->~DtorObj8032();
                 fn_803427E0(lbl_804E73B8[0], (s32) obj);
             }
         }
-        if ((s32) arg0 != 0) {
+        if (arg0) {
             fn_803310D0(arg0, 0);
         }
         if (arg1 > 0) {
@@ -882,7 +883,7 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  group=1;p=(void*)fn_803427D0(lbl_804E73B8[0],12);
  if(p){if(p){
  M2C_FIELD(p,void**,4)=0;M2C_FIELD(p,void**,8)=0;M2C_FIELD(p,u32*,0)=0;
- M2C_FIELD(p,void**,8)=M2C_FIELD(p,void**,4)=(u8*)p+4;
+ M2C_FIELD(p,u32*,4)=(u32)p+4;M2C_FIELD(p,u32*,8)=(u32)p+4;
  }}else p=0;
  M2C_FIELD(arg0,void**,0x14)=p;
  }else if(M2C_FIELD(arg0,void**,0x14)&&depth==1){
@@ -1234,8 +1235,8 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     M2C_FIELD(arg0, void **, 0x20) = (u8 *) arg0 + 0x1C;
     fn_80215630((u8 *) arg0 + 0x3C, (void *) fn_80327390, (void *) fn_803250B0, 4, 4);
 
-    v4c = M2C_FIELD(arg0, u32 *, 0x4C) & 0x1F;
     v50 = M2C_FIELD(arg0, u32 *, 0x50) & 0x1F;
+    v4c = M2C_FIELD(arg0, u32 *, 0x4C) & 0x1F;
     M2C_FIELD(arg0, s16 *, 0x24) = ((const s16 *) lbl_803D8448)[0];
     M2C_FIELD(arg0, s16 *, 0x26) = ((const s16 *) lbl_803D8448)[1];
     M2C_FIELD(arg0, s16 *, 0x28) = ((const s16 *) lbl_803D8448)[2];
@@ -2278,11 +2279,10 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
             it = M2C_FIELD(it, void **, 0);
             sp8 = current;
             fn_80331160((char *) arg0 + 0x10, &sp8);
-            if (M2C_FIELD(current, u8 *, 0xCC) == 0) {
-                child = (DtorObj8032 *) ((char *) current - 4);
-                child->~DtorObj8032();
-                fn_803427E0(lbl_804E73B8[0], (s32) child);
-            }
+            if (M2C_FIELD(current, u8 *, 0xCC) != 0) continue;
+            child = (DtorObj8032 *) ((char *) current - 4);
+            child->~DtorObj8032();
+            fn_803427E0(lbl_804E73B8[0], (s32) child);
         }
         ((VObj8032A3 *) arg0)->s18(0);
         child = M2C_FIELD(arg0, DtorObj8032 **, 0x28);
@@ -2357,14 +2357,11 @@ void fn_8032A690(void) {
 
 #pragma cplusplus on
 extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
-    switch (arg1) {
-    case 0x10:
+    if (arg1 == 0x10) {
         M2C_FIELD(arg0, u8 *, 0xCD) = arg2;
-        break;
-    default:
-        arg0->s12(arg1, arg2);
-        break;
+        return;
     }
+    arg0->s12(arg1, arg2);
 }
 #pragma cplusplus reset
 
