@@ -4462,7 +4462,7 @@ s32 DVDSetAutoFatalMessaging(s32 arg0) {
     s32 old = FatalFunc_80570548 != 0;
     s32 func = 0;
 
-    if (arg0 != 0) {
+    if (arg0 > 0 || arg0 < 0) {
         func = (s32) __DVDShowFatalMessage;
     }
     FatalFunc_80570548 = func;
@@ -7731,7 +7731,7 @@ void __GXInitGX(void) {
     void fn_803140A0(u32);
     void fn_803140C0(u32);
     u32 fn_803140F0(f32);
-    void fn_803141C0(u8 *, u32);
+    void fn_803141C0();
     void fn_80314240(s32, u8 *, s32, u8 *);
     void fn_80314430(s32);
     void fn_803146F0(void);
@@ -8562,17 +8562,12 @@ void fn_803125F0(void) {
     *(volatile u8 *) 0xCC008000 = 8;
     *(volatile u8 *) 0xCC008000 = 0x60;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x18);
-    if (M2C_FIELD(gx, u8 *, 0x525) != 0) {
-        nrm = 2;
-    } else {
-        nrm = M2C_FIELD(gx, u8 *, 0x524) != 0;
-    }
+    nrm = M2C_FIELD(gx, u8 *, 0x525) ? 2 : (M2C_FIELD(gx, u8 *, 0x524) != 0);
     cols = (u32) (33 - __cntlzw((M2C_FIELD(gx, u32 *, 0x14) >> 13) & 0xF)) >> 1;
     tex = (u32) (33 - __cntlzw(M2C_FIELD(gx, u32 *, 0x18) & 0xFFFF)) >> 1;
-    tex <<= 4;
-    tex |= cols;
     *(volatile u8 *) 0xCC008000 = 0x10;
     *(volatile u32 *) 0xCC008000 = 0x1008;
+    tex = (tex << 4) | cols;
     *(volatile u32 *) 0xCC008000 = tex | (nrm << 2);
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
@@ -9755,8 +9750,8 @@ M2C_FIELD(gx,u16*,2)=0;
 #pragma opt_lifetimes off
 void fn_803146F0(void) {
     extern void *__GXData;
-    u32 reg1 = 0x560003FF;
     u32 reg0 = 0x550003FF;
+    u32 reg1 = 0x560003FF;
     void *gx;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
@@ -10270,9 +10265,7 @@ M2C_FIELD(gx,u16*,2)=0;
 #pragma global_optimizer on
 M2C_UNK fn_80315350(u8 *arg0, s32 arg1) {
     void fn_803151E0(u8 *, s32, s32);
-    u8 *obj = arg0;
-    s32 id = arg1;
-    fn_803151E0(obj, M2C_FIELD(__GXData, s32 (**)(u8 *, s32), 0x518)(obj, id), id);
+    fn_803151E0(arg0, (*(s32 (**)(u8 *, s32))((u8 *)*(void *const *)&__GXData + 0x518))(arg0, arg1), arg1);
 }
 #pragma pop
 
@@ -10866,13 +10859,13 @@ void fn_803161D0(s32 arg0, u32 *arg1) {
     *(volatile u32 *) 0xCC008000 = reg1;
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg1;
-    M2C_FIELD(__GXData, u16 *, 2) = 0;
+    *(u16 *)((u8 *)__GXData + 2) = 0;
 }
 #pragma opt_lifetimes reset
 
 #pragma global_optimizer off
 void fn_80316240(s32 arg0, const u32 *arg1) {
- u32 reg1, reg0;
+ u32 reg0, reg1;
  u32 color=*arg1;
  void *gx=__GXData;
  reg0=(arg0*2+0xE0)<<24;
@@ -10975,8 +10968,8 @@ M2C_FIELD(gx,u16 *,2)=0;
 #pragma opt_lifetimes off
 Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
     extern void *__GXData;
-    void *gx;
     u32 reg;
+    void *gx;
 
     reg = 0xF3000000;
     reg = __rlwimi(reg, arg1, 0, 24, 31);
@@ -10987,7 +10980,7 @@ Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, 
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(gx, u16 *, 2) = 0;
+    M2C_FIELD(gx, s16 *, 2) = 0;
 }
 #pragma opt_lifetimes reset
 
