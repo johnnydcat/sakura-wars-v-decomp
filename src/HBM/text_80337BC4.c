@@ -538,6 +538,9 @@ static inline u16 HbmDbToVolume(s32 db) {
 static inline u16 HbmMixVolume(s32 a, s32 b) {
     return HbmDbToVolume(a + b);
 }
+static inline s32 HbmVoiceIndex37EA0(s8 *voices, s32 index) {
+    return voices[index];
+}
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 void fn_80337BD0(void *arg0) {
@@ -560,7 +563,7 @@ void fn_80337BD0(void *arg0) {
         q = (u8 *)t->c;
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
         M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(p + 127 * sizeof(s16));
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(p + 254);
         M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
@@ -571,7 +574,7 @@ void fn_80337BD0(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
         M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 127 * sizeof(s32));
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 508);
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
@@ -630,6 +633,7 @@ void fn_80337E90(s32 arg0) {
     lbl_804E7498[0] = arg0;
 }
 
+#pragma opt_strength_reduction off
 void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -640,12 +644,14 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 flags;
     ControllerInitState *state;
     u16 *p;
+    s32 voice;
 
 #define DB2VOL(x) HbmDbToVolume(x)
 #define F(o) M2C_FIELD(e, s32 *, o)
 
     state = (ControllerInitState *)lbl_804E7428;
-    e = state->entries + VoiceIndex37EA0(state->voices, M2C_FIELD(arg0, s32 *, 0x18)) * 0x64;
+    voice = state->voices[M2C_FIELD(arg0, s32 *, 0x18)];
+    e = state->entries + voice * 0x64;
     *(void **)e = arg0;
     M2C_FIELD(e, s32 *, 0x4) = 0;
     M2C_FIELD(e, s32 *, 0x8) = arg1;
@@ -729,6 +735,7 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #undef F
 #undef DB2VOL
 }
+#pragma opt_strength_reduction reset
 
 #pragma push
 #pragma auto_inline off
@@ -1668,22 +1675,16 @@ void fn_8033AAA0(u8 *arg0) {
     void fn_803394E0(s32);
     void fn_803387F0(void *);
     u8 *temp_r30;
-    s32 idx;
+    u32 idx;
     u8 *entry;
-    u8 *p;
 
     temp_r30 = M2C_FIELD(arg0, u8 **, 0x14);
     idx = fn_803394C0(M2C_FIELD(arg0, s32 *, 0x18));
     fn_803394E0(idx);
     entry = fn_8033AAA0_entry(idx);
     fn_803387F0(arg0);
-    p = temp_r30 + (entry[0xC] << 9);
-    p += entry[0xD] << 2;
-    if (M2C_FIELD(p, u8 **, 0x408) == entry) {
-        M2C_FIELD(p, u8 **, 0x408) = NULL;
-    }
-    M2C_FIELD(entry, s32 *, 0x8) = 0;
-    M2C_FIELD(temp_r30, s32 *, 0x404) = M2C_FIELD(temp_r30, s32 *, 0x404) - 1;
+    fn_8033AAA0_unlink(temp_r30, entry);
+    M2C_FIELD(temp_r30, s32 *, 0x404) -= 1;
 }
 #pragma opt_lifetimes reset
 
