@@ -1238,7 +1238,8 @@ M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
 #pragma push
 #pragma opt_propagation on
 static inline s32 AngleFixed8015(s32 degrees) {
-    return (degrees << 16) / 360;
+    s32 fixed = degrees << 16;
+    return fixed / 360;
 }
 
 void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
@@ -1246,24 +1247,23 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     f32 fn_8015A540(void *, f32);
     extern const f32 lbl_8057305C;
     extern const f32 lbl_80573054;
+    Rot8015 base;
+    Rot8015 sub;
+    s32 angle;
+    void *node;
+    s32 offset;
+    s32 i;
 
     if (delta == 0) {
         return;
     }
     if (lbl_8057305C != speed) {
-        Rot8015 base;
-        Rot8015 sub;
-        s32 angle;
-        void *node;
-        s32 offset;
-        s32 i;
-
         if (self->rot + delta >= 360) {
             fn_8015A0F0(self, -360, 0, lbl_8057305C);
         } else if (self->rot + delta <= -360) {
             fn_8015A0F0(self, 360, 0, lbl_8057305C);
         }
-        angle = ((self->rot + delta) << 16) / 360;
+        angle = AngleFixed8015(self->rot + delta);
         node = self->nodes[12];
         base.cur = M2C_FIELD(node, s32 *, 0xD4);
         base.a = lbl_80573054;
@@ -1277,21 +1277,21 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
             sub.cur = M2C_FIELD(node, s32 *, 0xD4);
             sub.a = lbl_80573054;
             sub.type = 1;
-            sub.angle = (lbl_803C0250[i - 13][0] << 16) / 360 + angle;
+            sub.angle = AngleFixed8015(lbl_803C0250[i - 13][0]) + angle;
             sub.b = speed;
             sub.c = lbl_80573054;
             fn_8037EDD0((u8 *)node + 0x19C, &sub, 0x18);
         }
     } else {
-        s32 a = ((self->rot + delta) << 16) / 360;
-        s32 i;
-        void *n = self->nodes[12];
-        M2C_FIELD(n, s32 *, 0xD4) = a;
-        M2C_FIELD(n, u32 *, 0xF0) |= 0x80000000;
-        for (i = 13; i < 21; i++) {
-            n = self->nodes[i];
-            M2C_FIELD(n, s32 *, 0xD4) = a + (lbl_803C0250[i - 13][0] << 16) / 360;
-            M2C_FIELD(n, u32 *, 0xF0) |= 0x80000000;
+        const s32 (*row)[4] = lbl_803C0250;
+        s32 a = AngleFixed8015(self->rot + delta);
+        node = self->nodes[12];
+        M2C_FIELD(node, s32 *, 0xD4) = a;
+        M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
+        for (i = 13, offset = 0x34; i < 21; i++, offset += 4, row++) {
+            node = M2C_FIELD(self->nodes, void **, offset);
+            M2C_FIELD(node, s32 *, 0xD4) = a + AngleFixed8015((*row)[0]);
+            M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
         }
     }
     self->rot = (self->rot + delta) % 360;
