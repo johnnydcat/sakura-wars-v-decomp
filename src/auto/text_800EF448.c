@@ -31955,12 +31955,15 @@ extern "C" void fn_8012AE5C(void *arg0) {
  void *fn_801B437C(s32);
  extern M2C_UNK lbl_8056FF88,lbl_8056FFBC;
  extern const f32 lbl_80572B04,lbl_80572B30,lbl_80572B4C,lbl_80572B50,lbl_80572B54,lbl_80572B58,lbl_80572B5C,lbl_80572B60;
- s32 b; void *copy;
- void *obj,*p;
+ s32 b;
+ void *obj;
+ s32 a;
  s32 id;
   void **table;
  u32 i,count;
- void *target; s32 a;
+ void *target;
+ void *p;
+ void *copy;
  bool inactive;
  
  f32 f31,f30,f29,f28,f27,f26,t;
@@ -31974,12 +31977,12 @@ extern "C" void fn_8012AE5C(void *arg0) {
  }
  inactive = !fn_801C113C(M2C_FIELD(arg0,void**,0x4C));
  if(inactive) {
-  target=M2C_FIELD(lbl_8056FFBC,void**,0xBB4);
+  void *first=M2C_FIELD(lbl_8056FFBC,void**,0xBB4);
   f26=lbl_80572B30; f30=f26;
   f27=lbl_80572B50; f28=lbl_80572B4C; f29=lbl_80572B58; f31=lbl_80572B5C;
   while(f26<=f31) {
    obj=M2C_FIELD(arg0,void**,0x4C);
-   b=M2C_FIELD(target,s32*,0x90);
+   b=M2C_FIELD(first,s32*,0x90);
    a=M2C_FIELD(obj,s32*,0x90);
    fn_801AF724(id,a,b,0,1,((f27*f26+f28)+fn_8039E128(obj,lbl_80572B54))-f29,lbl_80572B04,lbl_80572B04);
    f26+=f30;
