@@ -728,9 +728,9 @@ static inline u64 SwapU64Shift(u64 v) {
     u32 a, b;
     u32 *pb = &b;
     u32 *pa = &a;
-    a = (u32)(v >> 32);
+    a = ((u32 *)&v)[0];
     r.w[1] = __lwbrx(pa, 0);
-    b = ((u32 *)&v)[1];
+    b = (u32)v;
     r.w[0] = __lwbrx(pb, 0);
     return r.q;
 }
@@ -1531,7 +1531,7 @@ s32 fn_803882DC(void *arg0, void *arg1) {
             M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
             block = (u64 *) M2C_FIELD(data, void **, 8);
             if (block != NULL) {
-                *block = SwapU64Local(*block);
+                *block = SwapU64Shift(*block);
             }
             M2C_FIELD(arg0, void **, 0) = var_r29;
             M2C_FIELD(arg0, void **, 4) = arg1;
