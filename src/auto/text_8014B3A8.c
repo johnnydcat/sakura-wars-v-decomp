@@ -1358,8 +1358,9 @@ extern "C" void fn_8039E528(void *, void *);
 struct Rec8014 { s32 key; u32 count; s32 pad[2]; };
 typedef struct { u8 pad[0x1B8]; void *items[0x63]; s32 index; } Items532E4;
 static inline s32 Kind8014F5EC(void *a) {
-    if (M2C_FIELD(a, s32 *, 0x48) == 3) return 4;
-    return 3;
+    s32 k = 3;
+    if (M2C_FIELD(a, s32 *, 0x48) == 3) k = 4;
+    return k;
 }
 static inline s32 findIndexU32(u32 *list, u32 n, u32 value) {
     u32 i;
