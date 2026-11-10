@@ -1500,11 +1500,10 @@ void fn_802DA994(u8 *arg0) {
 void fn_802DAA20(u8 *arg0) {
 #pragma dont_inline on
  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK fn_8021C474(void*,s32,s32);
- u8 *p;
- u16 ev;
+ struct { u8 *ptr; } packet;
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
- p=(u8*)fn_802D5A20(0x110);
- if(p) {fn_802D8E14(p+8,lbl_804D8AF8+0x1a); fn_8021C474(p+14,(s32)(arg0+4),32); ev=0x204; *(u16*)p=ev; fn_802D92C0((s32)p);}
+ packet.ptr=(u8*)fn_802D5A20(0x110);
+ if(packet.ptr) {fn_802D8E14(packet.ptr+8,lbl_804D8AF8+0x1a); fn_8021C474(packet.ptr+14,(s32)(arg0+4),32); *(u16*)packet.ptr=0x204; fn_802D92C0((s32)packet.ptr);}
 #pragma dont_inline reset
 }
 #pragma scheduling reset
@@ -1897,21 +1896,22 @@ s16 *p=fn_802D5A20(0x110);
 if(p){p[0]=0x103;M2C_FIELD(p,s8*,8)=arg0;M2C_FIELD(p,s8*,9)=arg1;fn_802D92C0((s32)p);}
 }
 
-#pragma scheduling 7450
-void fn_802DBA94(void *arg0,s32 arg1,s32 arg2) {
+#pragma push
+#pragma scheduling 7400
+void fn_802DBA94(const void *arg0,s32 arg1,s32 arg2) {
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
  void *memcpy(void*,const void*,u32);
- u16 *p=(u16*)fn_802D5A20(0x1C);
+ u8 *p=(u8*)fn_802D5A20(0x1C);
  if(p) {
- *p=0x200;
- memcpy((u8*)p+8,arg0,10);
+ M2C_FIELD(p,u16*,0)=0x200;
+ memcpy(p+8,arg0,10);
  M2C_FIELD(p,s32*,0x14)=arg1;
  M2C_FIELD(p,s32*,0x18)=arg2;
  fn_802D92C0((s32)p);
  }
 }
-#pragma scheduling reset
+#pragma pop
 #pragma scheduling reset
 void fn_802DBB18(void) {
  s16 *fn_802D5A20(s32);
@@ -8463,14 +8463,14 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma optimization_level reset
-#pragma scheduling 604
+#pragma scheduling 7450
 #pragma opt_lifetimes off
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
+ s32 i = 0;
  if(p==NULL && (p=fn_802D5BC0(2))==NULL) return 0;
- p->offset=0;
  p->len=5;
- p->offset=0;
+ p->offset=i;
  p->data[0]=4; p->data[1]=8; p->data[2]=2; p->data[3]=a; p->data[4]=a>>8;
  fn_802E96E8(p);return 1;
 }
@@ -8509,13 +8509,12 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     BteCommandHeader *p = arg0;
-    if (p == NULL) {
-        p = fn_802D5BC0(2);
-        if (p == NULL) return 0;
-    }
-    p->len = 5;
+ u8 *d;
+    if (p == NULL && (p = fn_802D5BC0(2)) == NULL) return 0;
+    d = p->data;
+ p->len = 3 + sizeof(arg1);
     p->offset = 0;
-    p->data[0] = 6; p->data[1] = 8; p->data[2] = 2; p->data[3] = arg1; p->data[4] = arg1 >> 8;
+    *d++ = 6; *d++ = 8; *d++ = sizeof(arg1); *d++ = arg1; *d = arg1 >> 8;
     fn_802E96E8(p);
     return 1;
 }
