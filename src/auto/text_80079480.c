@@ -778,10 +778,12 @@ void fn_8007AE78(void *arg0) {
 #pragma push
 #pragma dont_inline off
 static inline void fn_8007AFAC_finish(void *arg0, s32 *out) {
+    u32 flags;
     M2C_FIELD(arg0, s32 *, 0x58)++;
+    flags = M2C_FIELD(arg0, u32 *, 4);
     M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (s8) M2C_FIELD(arg0, s32 *, 0xA4);
     M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (s16) M2C_FIELD(arg0, s32 *, 0xAC);
-    M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
+    M2C_FIELD(arg0, u32 *, 4) = flags | 0x8000;
     M2C_FIELD(arg0, s32 *, 0x20C) = 0;
     *out = 0;
 }
