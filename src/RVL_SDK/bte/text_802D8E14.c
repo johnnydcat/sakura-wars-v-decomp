@@ -15775,7 +15775,7 @@ static inline void BteCopyIdField(u8 *dst, const u8 *src, u32 len) {
     for (i = 0; i < (s32)n; i++) dst[i] = *src++;
 }
 
-u16 fn_802FE030(void *arg0, s32 *arg1) {
+u16 fn_802FE030(BteRec802FE030 arg0, s32 *arg1) {
 u8 *fn_802FE718(u32);
 u8 *fn_802FE774(u8*,u16,u16);
 M2C_UNK memset(void*,s32,s32);
