@@ -3277,7 +3277,7 @@ s32 fn_802DECFC(u32 arg0) {
 #pragma global_optimizer off
 static inline void BtmSetPacketTypes802DED80(u8 *p) {
 s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
-u8 *q;u32 allowed,supported;u16 mask,value;u8 version;
+u8 *q;u32 supported,allowed;u16 value,mask;u8 version;
 supported=*(u16*)(lbl_804D8ED8+0x654);version=lbl_804D8ED8[0x636];allowed=supported&0xCC18;mask=allowed&~0x3306;
 if(version>=3)mask=allowed|(supported&0x3306);
 if(lbl_804D8ED8[0x27C0]>=4)fn_802D87A0((void*)0xD0003,lbl_8041B6B0,mask);
@@ -10449,7 +10449,7 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
 #pragma global_optimizer off
 #pragma dont_inline on
 #pragma opt_lifetimes off
-void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
+void fn_802F2268(void *arg0, u32 arg1, const void *arg2) {
     void fn_802F6854(void *);
     void fn_802D8D90(void *, s16, s32);
     s32 fn_802D5CB0(s32);
@@ -10471,7 +10471,7 @@ void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
         closed(id, 0);
         break;
     case 11:
-        M2C_FIELD(arg0, u16 *, 0x16) = M2C_FIELD(arg2, u16 *, 0xe);
+        M2C_FIELD(arg0, u16 *, 0x16) = M2C_FIELD(arg2, const u16 *, 0xe);
         M2C_FIELD(arg0, u32 *, 4) = 5;
         fn_802D8D90((u8 *)arg0 + 0x18, 3, 30);
         if (lbl_804DBFA0[0] >= 3) fn_802D87A0((void *)0x80002, str + 0x2bc, M2C_FIELD(arg0, u16 *, 0x14));
@@ -10485,9 +10485,9 @@ void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
         }
         break;
     case 13:
-        if (lbl_804DBFA0[0] >= 3) fn_802D87C0((void *)0x80002, str + 0x318, M2C_FIELD(arg0, u16 *, 0x14), M2C_FIELD(arg2, u16 *, 0xa));
+        if (lbl_804DBFA0[0] >= 3) fn_802D87C0((void *)0x80002, str + 0x318, M2C_FIELD(arg0, u16 *, 0x14), M2C_FIELD(arg2, const u16 *, 0xa));
         fn_802F6854(arg0);
-        cfm(id, M2C_FIELD(arg2, u16 *, 0xa));
+        cfm(id, M2C_FIELD(arg2, const u16 *, 0xa));
         break;
     case 30:
         if (lbl_804DBFA0[0] >= 3) fn_802D87A0((void *)0x80002, str + 0x358, M2C_FIELD(arg0, u16 *, 0x14));
