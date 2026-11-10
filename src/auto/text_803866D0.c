@@ -1380,9 +1380,10 @@ void fn_80388134(void *arg0, const void *arg1) {
 
 void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
     extern f32 lbl_805758D0;
+    f32 sq1 = farg1 * farg1;
     f32 one = lbl_805758D0;
 
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg1 * farg1;
+    M2C_FIELD(arg0, f32 *, 0x2C) = sq1;
     M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
     farg0 = one / farg0;
     M2C_FIELD(arg0, f32 *, 0x20) = farg0;
@@ -7842,21 +7843,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl->dst[(flags >> 13) & 3];
+            v = (&tbl[0])->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 16) & 0xF];
+            v = (&tbl[0])->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 21) & 3];
+            v = (&tbl[0])->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -19521,6 +19522,13 @@ static inline s32 fn_803ACF94_alloc(void *arg0, s32 size) {
 }
 
 static inline s32 fn_803ACF94_copy(void *arg0, void *data, s32 size) {
+    if (data == NULL || size <= 0) {
+        return 0;
+    }
+    return fn_803ACD98(arg0, data, size);
+}
+
+static inline s32 fn_803ACF94_copy2(void *arg0, s32 size, void *data) {
     if (data == NULL || size <= 0) {
         return 0;
     }
