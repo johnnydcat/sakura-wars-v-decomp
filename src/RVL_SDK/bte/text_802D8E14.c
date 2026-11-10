@@ -2429,6 +2429,12 @@ void fn_802DD014(u8 *arg0, u8 *arg1) {
     }
 }
 
+static inline void fn_802DD07C_notify(u8 *arg0, void *event) {
+    extern u8 lbl_804D8CA8[];
+    arg0[0x1A]=1;
+    (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
+}
+
 #pragma push
 #pragma opt_lifetimes off
 void fn_802DD07C(u8 *arg0,u8 *arg1) {
@@ -2451,8 +2457,9 @@ void fn_802DD07C(u8 *arg0,u8 *arg1) {
             (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
         } else *(u16 *)(arg0+0x10)=2;
     } else {
-        u8 *ev=event;
+        void *ev;
         arg0[0x1A]=1;
+        ev=event;
         (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,ev);
     }
     arg0[0x19]=0;
@@ -13671,9 +13678,13 @@ void fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
         fn_802F9FC4((void *)arg0, (u16 *)arg2);
         break;
     case 14:
-        ((u8 *)arg0)[0x6C] = 0;
+        M2C_FIELD(arg0, u8 *, 0x6C) = 0;
         fn_802F7F64(arg0);
         break;
+    case 7:
+    case 8:
+    case 10:
+    case 13:
     default:
         if (lbl_804DC788[0x414] >= 4U) fn_802D87C0((void *)0x90003, msg + 0x70, arg1, M2C_FIELD(arg0, u8 *, 0x6C));
         break;
@@ -13790,22 +13801,20 @@ if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void *)0x90003,lbl_8041F388,arg1);
 switch(arg1){
 case 5:case 8:
 fn_802FD120(obj,3);
-obj[0x6c]=6;
+*(obj+0x6c)=6;
 fn_802FBA98(obj,0);
-break;
+return;
 case 14:
-obj[0x6c]=0;
+*(obj+0x6c)=0;
 fn_802F7F64((u32)obj);
-break;
+return;
 case 3:
 fn_802FB924(obj,0);
 if(obj[0x6d])fn_802F185C(M2C_FIELD(obj,u16 *,0x68));
 fn_802F7F64((u32)obj);
-break;
-default:
-if(lbl_804DC788[0x414]>=4U)fn_802D87C0((void *)0x90003,lbl_8041F238,arg1,obj[0x6c]);
-break;
+return;
 }
+if(lbl_804DC788[0x414]>=4U)fn_802D87C0((void *)0x90003,lbl_8041F238,arg1,obj[0x6c]);
 }
 #pragma pop
 
@@ -15410,7 +15419,8 @@ void fn_802FD418(void *arg0) {
  if(M2C_FIELD(link+i,u8 *,0x24)) { link[0x74]=0; goto done; }
  }
  if(link[0x74]) {
- fn_802F9564((M2C_UNK)link,8,(link[0x74]=0,(s16*)0));
+ link[0x74]=0;
+ fn_802F9564((M2C_UNK)link,8,0);
  } else {
  if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void*)0x90003,str+0x10,2);
  M2C_FIELD(link,void **,0x10)=link;
