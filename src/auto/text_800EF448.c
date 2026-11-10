@@ -4599,7 +4599,6 @@ void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
 void fn_800F5CFC(void *arg0) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057241C;
-    u32 i;
 
     fn_8018CEA4(arg0);
     if (M2C_FIELD(arg0, u32 *, 0x4) & 0x40000000) {
@@ -4612,8 +4611,8 @@ void fn_800F5CFC(void *arg0) {
         return;
     }
     {
-        s32 mgr = lbl_8056FFBC;
-        void **list = (void **)(mgr + 0xBB4);
+        u32 i;
+        void **list = (void **)(lbl_8056FFBC + 0xBB4);
         u32 n = ((u32 *)list)[-1];
         for (i = 0; i < n; i++) {
             M2C_FIELD(list[i], u32 *, 0xB0) |= 1;
@@ -6367,10 +6366,10 @@ void fn_800F8CE0(void *arg0) {
         return;
     }
     {
-        s32 mgr = lbl_8056FFBC;
-        u32 n = M2C_FIELD(mgr, u32 *, 0xBB0);
+        void **list = (void **)(lbl_8056FFBC + 0xBB4);
+        u32 n = ((u32 *)list)[-1];
         for (i = 0; i < n; i++) {
-            M2C_FIELD(((void **)mgr)[i + 0x2ED], u32 *, 0xB0) |= 1;
+            M2C_FIELD(list[i], u32 *, 0xB0) |= 1;
         }
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
@@ -17208,11 +17207,6 @@ void fn_8010C698(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_r3 != NULL) {
         fn_8010C9A0(temp_r3, arg0, arg1, arg2, arg3);
     }
-}
-
-static inline u8 *Obj8010C708(u32 idx) {
-    extern s32 lbl_8056FFBC;
-    return (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + idx * 0x17C;
 }
 
 #pragma push
