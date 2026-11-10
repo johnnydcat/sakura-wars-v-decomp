@@ -8245,6 +8245,8 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
@@ -8290,6 +8292,7 @@ p+=0x12;
 histA[0]=hist1;histA[1]=hist2;histB[0]=hist3;histB[1]=hist4;
 return arg1;
 }
+#pragma pop
 #pragma dummy_end_marker_never_used
 
 #pragma push
@@ -15064,7 +15067,7 @@ void fn_80247580(void) {
     fn_80247514();
 }
 
-typedef union { s32 v; s32 a[1]; } Count80461348;
+typedef union { s32 v; s32 a[1]; u8 big[0x1000]; } Count80461348;
 #pragma optimization_level 0
 #pragma peephole on
 void fn_80247584(void) {
