@@ -9077,7 +9077,6 @@ fn_802D5380();
 }
 
 #pragma global_optimizer off
-#pragma scheduling 602
 void fn_80313320(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
