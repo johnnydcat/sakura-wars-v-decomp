@@ -10,7 +10,6 @@ u8 lbl_804E97E0[0x30];
 u8 lbl_804E8200[0x15E0];
 #pragma push
 #pragma pool_data on
-#pragma force_active on
 static M2C_UNK Control_804EF140[100];
 static u8 ConfBuf_804EF2E0[0x4000] __attribute__((aligned(32)));
 static u8 lbl_804F32E0[0x4000] __attribute__((aligned(32)));
