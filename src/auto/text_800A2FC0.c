@@ -56,19 +56,16 @@ extern u8 lbl_8056F4B0[8];
 #pragma dont_inline off
 #pragma always_inline on
 static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
-    const u8 *p = base + pos;
     u32 value = 0;
-    u32 i;
-    if (pos < size) value = p[0];
-    i = pos + 1;
-    value <<= 8;
-    if (i < size) value |= p[1];
-    i++;
-    value <<= 8;
-    if (i < size) value |= p[2];
-    i++;
-    value <<= 8;
-    if (i < size) value |= p[3];
+    u32 i = pos;
+    base += pos;
+    if (i < size) value = base[0];
+    i++; value <<= 8;
+    if (i < size) value |= base[1];
+    i++; value <<= 8;
+    if (i < size) value |= base[2];
+    i++; value <<= 8;
+    if (i < size) value |= base[3];
     return value;
 }
 static inline void WriteBoundedWord(u8 *base, u32 size, const u32 *pos, u32 value) {
@@ -7167,7 +7164,7 @@ s32 *fn_800BE5A4(s32 *);
 s32 index;
 u8 *table;
 u32 end;
-u32 size,offset;
+u32 b,size,offset;
 void *p;
 s32 *cur;
 s32 count=fn_800BE65C(arg1);
@@ -7183,10 +7180,11 @@ table=(u8 *)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x2C),(s32)table,M2C_FIELD(arg0,s32 *,0x24)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x30),(s32)table+M2C_FIELD(arg0,s32 *,0x24)*4,M2C_FIELD(arg0,s32 *,0x24)*4);
 size=(((u32)arg1[1]>>24)|(((u32)arg1[1]>>8)&0xff00))|(((u32)arg1[1]<<24)|(((u32)arg1[1]<<8)&0xff0000));
-offset=(u32)arg1[2]<<24;
-offset=(((u32)arg1[2]<<8)&0xff0000)|(offset&0xff00ffff);
-offset=(((u32)arg1[2]>>8)&0xff00)|(offset&0xffff00ff);
-offset=((u32)arg1[2]>>24)|(offset&0xffffff00);
+b=arg1[2];
+offset=b<<24;
+offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
+offset=((b>>8)&0xff00)|(offset&0xffff00ff);
+offset=(b>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
 end=size+(u32)cur;
 for(index=0;cur && (u32)cur<end;) {
@@ -31357,42 +31355,40 @@ void fn_800E3108(void *arg0) {
     s32 fn_800E35D8(void *);
     u8 *q;
     s32 i;
-    s32 res;
     void *o;
-    struct SelfW { void *p; } self;
-    void *saved;
+    void *self;
+    s32 res;
 
-    saved = arg0;
-    self = *(struct SelfW *) &saved;
-    o = M2C_FIELD(self.p, void **, 0x94);
+    self = arg0;
+    o = M2C_FIELD(self, void **, 0x94);
     res = (M2C_FIELD(o, u32 *, 4) & 0x20000000) ? M2C_FIELD(o, s32 *, 0x34) : 0;
-    if (fn_800E35D8(self.p) == 2) {
+    if (fn_800E35D8(self) == 2) {
 #pragma cplusplus on
-        if (M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120)->v06(1);
-        if (M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120)->v06(2);
-        if (M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120)->v06(3);
-        if (fn_800E3554(self.p, 0) != 0) {
-            o = M2C_FIELD(self.p, void **, 0xAC);
+        if (M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120)->v06(1);
+        if (M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120)->v06(2);
+        if (M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120)->v06(3);
+        if (fn_800E3554(self, 0) != 0) {
+            o = M2C_FIELD(self, void **, 0xAC);
             fn_8001FFA0(res, (M2C_FIELD(o, u32 *, 4) & 0x20000000) ? M2C_FIELD(o, s32 *, 0x3C) : 0, 0x48544558, 0, 0, 0);
-            if (M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120)->v03(1, 1);
+            if (M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120)->v03(1, 1);
         }
-        if (fn_800E3554(self.p, 1) != 0) {
-            o = M2C_FIELD(self.p, void **, 0xB0);
+        if (fn_800E3554(self, 1) != 0) {
+            o = M2C_FIELD(self, void **, 0xB0);
             fn_8001FFA0(res, (M2C_FIELD(o, u32 *, 4) & 0x20000000) ? M2C_FIELD(o, s32 *, 0x3C) : 0, 0x48544558, 1, 0, 0);
-            o = M2C_FIELD(self.p, void **, 0xB0);
+            o = M2C_FIELD(self, void **, 0xB0);
             fn_8001FFA0(res, (M2C_FIELD(o, u32 *, 4) & 0x20000000) ? M2C_FIELD(o, s32 *, 0x3C) : 0, 0x48544558, 2, 0, 0);
-            if (M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120)->v03(2, 1);
-            if (M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120)->v03(3, 1);
+            if (M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120)->v03(2, 1);
+            if (M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120)->v03(3, 1);
         }
     } else {
-        q = (u8 *) self.p;
+        q = (u8 *)self;
         for (i = 0; i < 3; i++, q += 4) {
             if (M2C_FIELD(q, void **, 0xAC) != NULL && (M2C_FIELD(M2C_FIELD(q, void **, 0xAC), u32 *, 4) & 0x20000000)) {
                 fn_8001FFA0(res, GetRes3C_E3108(M2C_FIELD(q, void **, 0xAC)), 0x48544558, i, 0, 0);
-                if (M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120)->v06(i + 1);
-                if (M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120)->v03(i + 1, 1);
+                if (M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120)->v06(i + 1);
+                if (M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120)->v03(i + 1, 1);
             } else {
-                if (M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self.p, void **, 0x98), VMotion **, 0x120)->v06(i + 1);
+                if (M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120) != NULL) M2C_FIELD(M2C_FIELD(self, void **, 0x98), VMotion **, 0x120)->v06(i + 1);
             }
         }
 #pragma cplusplus reset
