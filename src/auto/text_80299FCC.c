@@ -254,6 +254,8 @@ static inline BOOL appendListNode(void *arg0) {
     void *block;
     void *node;
     s32 end;
+    s32 *p;
+    s32 self;
 
     block = fn_80342450(M2C_FIELD(arg0, s32 *, 0), 0x14, 4);
     if (block == NULL) {
@@ -261,12 +263,15 @@ static inline BOOL appendListNode(void *arg0) {
     }
     node = block;
     if (node != NULL) {
-        M2C_FIELD(node, s32 *, 0) = 0;
-        M2C_FIELD(node, s32 *, 4) = 0;
-        M2C_FIELD(node, s32 *, 0xC) = 0;
-        M2C_FIELD(node, s32 *, 0x10) = 0;
-        M2C_FIELD(node, s32 *, 8) = 0;
-        initListLink(node, (u8 *) node + 0xC);
+        p = (s32 *) node;
+        p[0] = 0;
+        p[1] = 0;
+        self = (s32) (p + 3);
+        p[3] = 0;
+        p[4] = 0;
+        p[2] = 0;
+        p[3] = self;
+        p[4] = self;
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
@@ -932,7 +937,7 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     u8 alpha;
     s32 cur, max;
     u16 count, total;
-    s32 mode;
+    union { s32 v; } mode;
 
     if (M2C_FIELD(arg0, u8 *, 0x36) == 0) {
         return;
@@ -1008,7 +1013,6 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     f26 += M2C_FIELD(arg0, f32 *, 0x50);
     f25 = lbl_80575044;
     f25 *= M2C_FIELD(arg0, f32 *, 0x5C);
-    mode = M2C_FIELD(arg0, u8 *, 0x3C);
     f24 = lbl_80575040;
     f24 += M2C_FIELD(arg0, f32 *, 0x60);
     pos[0] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x64);
@@ -1018,6 +1022,7 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     scale[1] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x74);
     scale[2] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x78);
     scale[3] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x7C);
+    mode.v = M2C_FIELD(arg0, u8 *, 0x3C);
     if (arg1 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
             max = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -1048,7 +1053,7 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     fn_802AD6E0(M2C_FIELD(arg0, s32 *, 0xD0), pan);
     fn_802AD700(M2C_FIELD(arg0, s32 *, 0xD0), f26);
     fn_802AD720(M2C_FIELD(arg0, s32 *, 0xD0), M2C_FIELD(arg0, u8 *, 0x3B), M2C_FIELD(arg0, f32 *, 0x54));
-    fn_802AD790(M2C_FIELD(arg0, s32 *, 0xD0), mode);
+    fn_802AD790(M2C_FIELD(arg0, s32 *, 0xD0), mode.v);
     fn_802AD7D0(M2C_FIELD(arg0, s32 *, 0xD0), M2C_FIELD(arg0, s32 *, 0x58));
     fn_802AD7F0(M2C_FIELD(arg0, s32 *, 0xD0), f25);
     fn_802AD820(M2C_FIELD(arg0, s32 *, 0xD0), f24);
@@ -2245,8 +2250,8 @@ extern "C" s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
  void *bank = M2C_FIELD(arg1,void**,0xC4);
  s32 mode=0, type, override=0, active=1;
  u32 cmd = *M2C_FIELD(arg1,u8**,0x20)++;
- s32 value,note,pitch; s32 b,a; u32 velocity;
- s32 v81,vE; u32 hi,mid,last;
+ s32 value,note,pitch; s32 b,a; register u32 velocity;
+ s32 v81,vE; u32 last;
  b = arg2;
  
  if(cmd==0xA2) {active=M2C_FIELD(arg1,u8*,0x24)!=0; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
@@ -2291,16 +2296,19 @@ goto end_0;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,v81,0);goto end_0;
  case_0_0x88:
  a=*M2C_FIELD(arg1,u8**,0x20)++;
- hi=*M2C_FIELD(arg1,u8**,0x20)++; mid=*M2C_FIELD(arg1,u8**,0x20)++; last=*M2C_FIELD(arg1,u8**,0x20)++;
- b=(hi<<8)|mid; b<<=8; b|=last;
+ b=(*M2C_FIELD(arg1,u8**,0x20)++<<8)|*M2C_FIELD(arg1,u8**,0x20)++;
+ last=*M2C_FIELD(arg1,u8**,0x20)++;
+ b<<=8; b|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,b);goto end_0;
  case_0_0x89:
- hi=*M2C_FIELD(arg1,u8**,0x20)++; mid=*M2C_FIELD(arg1,u8**,0x20)++; last=*M2C_FIELD(arg1,u8**,0x20)++;
- a=(hi<<8)|mid; a<<=8; a|=last;
+ a=(*M2C_FIELD(arg1,u8**,0x20)++<<8)|*M2C_FIELD(arg1,u8**,0x20)++;
+ last=*M2C_FIELD(arg1,u8**,0x20)++;
+ a<<=8; a|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,0);goto end_0;
  case_0_0x8A:
- hi=*M2C_FIELD(arg1,u8**,0x20)++; mid=*M2C_FIELD(arg1,u8**,0x20)++; last=*M2C_FIELD(arg1,u8**,0x20)++;
- a=(hi<<8)|mid; a<<=8; a|=last;
+ a=(*M2C_FIELD(arg1,u8**,0x20)++<<8)|*M2C_FIELD(arg1,u8**,0x20)++;
+ last=*M2C_FIELD(arg1,u8**,0x20)++;
+ a<<=8; a|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,0);goto end_0;
  
 end_0:;
