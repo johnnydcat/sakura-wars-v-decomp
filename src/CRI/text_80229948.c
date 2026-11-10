@@ -5,6 +5,7 @@ typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
+typedef struct Big8027E92C { u8 pad2AC[0x2AC]; void *p2AC; } Big8027E92C;
 extern u32 s_savedInfo[9];
 extern u8 s_saved28[8];
 extern u8 s_saved30[0x40];
@@ -10837,7 +10838,7 @@ if(!path[0]){len=strlen((s8*)base+0x350);if(!*(s8*)(base+0x350))path[0]=0;else m
 {
 lookup=name;
 if(!lookup)lookup=(s8*)base+0x350;
-found=CriLookupNameE338f(base,lookup);
+found=CriLookupNameE338a(base,lookup);
 if(!found)ret=0;else {query=M2C_FIELD(found,s32(**)(s32,s32,s32,s32),0x60);if(query)ret=query(0,100,0,0);else ret=0;}
 if(ret==1){fn_80249918(base+0x35C,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0+0x115),lookup,base+0x35C);}
 }
@@ -25419,31 +25420,12 @@ s32 v,i;
 s32 j,k;
 s16 *q;
 s16 *p=(s16*)lbl_80472E80;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
+for(i=0;i<8;i++) *p++=0x240;
 *p++=0x23B;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
+for(i=0;i<6;i++) *p++=0x240;
 *p++=0x22B;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-for(k=0x210;k>0x150;k-=16) *p++=k|11;
+for(i=0;i<8;i++) *p++=0x240;
+for(k=0x210;k>0x150;k-=16) { s32 o=k|11; *p++=o; }
 *p++=0x15a; *p++=0x15a;
 *p++=0x14a; *p++=0x14a;
 *p++=0x13a; *p++=0x13a;
