@@ -765,9 +765,9 @@ void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
 
 #pragma opt_lifetimes on
 #pragma opt_loop_invariants off
-static inline void CallNodes80294320(void *end, void *node) {
+static inline void CallNodes80294320(void *node) {
 void *current;
-while(end!=node){
+while((void *)(fn_802939F0()+0xC)!=node){
 current=node; node=*(void **)node;
 M2C_FIELD(current,void (**)(void *),8)(current);
 }
