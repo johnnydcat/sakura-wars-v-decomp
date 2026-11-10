@@ -17351,19 +17351,19 @@ static inline void fn_803A966C_set(void *obj, f32 x, f32 y, f32 z, f32 r, f32 g,
 
 #pragma dont_inline off
 #pragma auto_inline off
-#pragma opt_lifetimes off
 void fn_803A966C(void *arg0, void *arg1)
 {
   void fn_803A580C();
   void fn_803A57F4();
   extern f32 lbl_80575C2C;
-  f32 b;
-  f32 g;
-  f32 r;
-  f32 d;
-  f32 z;
-  f32 y;
   f32 x;
+  f32 y;
+  f32 z;
+  f32 r;
+  float new_var;
+  f32 g;
+  f32 b;
+  f32 d;
   if ((arg0 != NULL) && (arg1 != NULL))
   {
     d = lbl_80575C2C;
@@ -17376,7 +17376,8 @@ void fn_803A966C(void *arg0, void *arg1)
     M2C_FIELD(arg0, f32 *, 0) = x;
     M2C_FIELD(arg0, f32 *, 4) = y;
     M2C_FIELD(arg0, f32 *, 8) = z;
-    M2C_FIELD(arg0, f32 *, 0x10) = r / d;
+    new_var = r / d;
+    M2C_FIELD(arg0, f32 *, 0x10) = new_var;
     M2C_FIELD(arg0, s32 *, 0x38) = -1;
     M2C_FIELD(arg0, f32 *, 0x18) = b / d;
     M2C_FIELD(arg0, f32 *, 0x14) = g / d;
@@ -17385,7 +17386,6 @@ void fn_803A966C(void *arg0, void *arg1)
     M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(arg1, s32 *, 0xC);
   }
 }
-#pragma opt_lifetimes reset
 #pragma dont_inline reset
 #pragma auto_inline reset
 
