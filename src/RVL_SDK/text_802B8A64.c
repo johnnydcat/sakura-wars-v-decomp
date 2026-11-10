@@ -8708,7 +8708,7 @@ M2C_UNK memset(void*,s32,s32); M2C_UNK memcpy(void*,void*,s32);
 s32 level,inner,busy;
 u8 count;
 u8 *buf,*address,*name,*key;
-DevLruNode *node;
+DevLruNode *node; s32 i;
 u8 *base=lbl_804AA480;
 fn_802D33E0((s32)lbl_804198F4);
 level=OSDisableInterrupts();
@@ -11255,14 +11255,6 @@ L_802D551C:
     addi r1, r1, 0x10
     blr
 }
-
-typedef struct GKI_FCB {
-    struct GKI_FCB *p_next;
-    u8 id;
-    u8 type;
-    u8 status;
-    u8 pad;
-} GKI_FCB;
 
 #pragma global_optimizer on
 #pragma push
