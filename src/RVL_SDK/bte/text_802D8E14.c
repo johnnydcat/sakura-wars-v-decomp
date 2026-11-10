@@ -12281,8 +12281,8 @@ fn_802F3974(arg0,0,packet);
 #pragma scheduling 7450
 void fn_802F6508(void *arg0, s32 arg1, Arg6508P arg2, Arg6508L arg3) {
 void fn_802F3974(void*,s32,void*); void *fn_802F5644(u16,s32,s32,s32);
-u8 *p,*out; s32 i; u16 max;
-max=M2C_FIELD(lbl_804D89B0,u16*,0x7e)<0x294 ? M2C_FIELD(lbl_804D89B0,u16*,0x7c):0x294;
+u16 max; u8 *p,*out; s32 i;
+if(M2C_FIELD(lbl_804D89B0,u16*,0x7e)<0x294) max=M2C_FIELD(lbl_804D89B0,u16*,0x7c); else max=0x294;
 if((u32)arg3>(u16)(max-12))arg3=0;
 p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),arg3,9,arg1);
 if(!p){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB44);}
@@ -12338,21 +12338,6 @@ return p;
 #pragma scheduling reset
 
 #pragma scheduling reset
-static inline u16 BtaHhIdleTimeout(u8 *p) {
-    s32 fn_802E822C(s32, BteArg822C);
-    u8 r;
-    if (M2C_FIELD(p, u16 *, 0x58) != 0) return M2C_FIELD(p, u16 *, 0x58);
-    r = (u8)fn_802E822C(M2C_FIELD(p, u16 *, 0x28), 0x13);
-    if (r == 1) {
-        M2C_FIELD(p, s32 *, 4) = 5;
-        return 0x1e;
-    }
-    if (r == 0) {
-        M2C_FIELD(p, s32 *, 4) = 5;
-        return 0xffff;
-    }
-    return 1;
-}
 #pragma push
 #pragma global_optimizer off
 void fn_802F6854(void *arg0) {
