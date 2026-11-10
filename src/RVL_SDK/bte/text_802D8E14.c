@@ -3682,6 +3682,7 @@ return 1;
 return 7;
 }
 #pragma pop
+#pragma opt_propagation off
 void fn_802E0514(u8 *arg0) {
 M2C_UNK fn_802D8E00(void *);
 extern u8 lbl_8041B98C[];
@@ -3712,6 +3713,7 @@ if(p[0x119] && handle==M2C_FIELD(p,u16 *,0)){memcpy(result+3,p+8,6);break;}
 callback(result);
 }
 }
+#pragma opt_propagation reset
 
 #pragma global_optimizer on
 #pragma push
@@ -6766,9 +6768,9 @@ void fn_802E82E8(void *arg0,u32 arg1) {
             else
                 (*(void (**)(void *,void *,void *,s32))(lbl_804D8ED8+0x191C))(p+0x1C,p+0x22,p+0x35,5);
         }
-        if(*(s32 *)(lbl_804D8ED8+0x194C) && !fn_8021864C(lbl_804D8ED8+0x1954,p+0x1C,6)) {
+        if(*(s32 *)(lbl_804D8ED8+0x194C) && fn_8021864C(lbl_804D8ED8+0x1954,p+0x1C,6)==0) {
             fn_802D8E00(lbl_804D8ED8+0x193C);
-            *(u8 **)(lbl_804D8ED8+0x194C)=NULL;
+            *(s32 *)(lbl_804D8ED8+0x194C)=0;
             memset(lbl_804D8ED8+0x1954,255,6);
             if(*(void **)(lbl_804D8ED8+0x191C))
                 (*(void (**)(void *,void *,void *,s32))(lbl_804D8ED8+0x191C))(p+0x1C,p+0x22,p+0x35,14);
@@ -7554,7 +7556,8 @@ if(p){
 p++;
 pbda=address+5;
 for(ijk=0;ijk<6;ijk++)*pbda--=*p++;
-((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,-1,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,-1,address);
+((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);
+((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
 }return;
 c428:
 if(p){
@@ -15733,6 +15736,31 @@ u8 fn_802FE4E0(u8 arg0) {
     return lbl_804DCBA0[0x4630];
 }
 
+u8 fn_803029B0(u8 *,u32,u8 *,u32);
+u8 fn_802FE640(u8 *,u32,u8 *,u32,s32);
+static inline u16 Match802FE504(u8 *record,u16 *arg1){
+u16 i;
+u8 *query,*uuid;
+u16 j;
+u8 *entry;
+i=0;
+while(i<*arg1){
+entry=record+12;
+query=(u8 *)arg1+i*18;
+uuid=query+4;
+for(j=0;j<M2C_FIELD(record,u16 *,8);j++,entry+=12){
+if(entry[10]==3){
+if(fn_803029B0(M2C_FIELD(entry,u8 **,4),M2C_FIELD(entry,u32 *,0),uuid,M2C_FIELD(query,u16 *,2)))break;
+}else if(entry[10]==6){
+if(fn_802FE640(M2C_FIELD(entry,u8 **,4),M2C_FIELD(entry,u32 *,0),uuid,M2C_FIELD(query,u16 *,2),0))break;
+}
+}
+if(j==M2C_FIELD(record,u16 *,8))break;
+i++;
+}
+return i;
+}
+
 #pragma global_optimizer off
 void *fn_802FE504(s32 arg0,void *input){
 u8 fn_803029B0(u8 *,u32,u8 *,u32);
@@ -16781,7 +16809,7 @@ ConnEntry *fn_80300CC0(Arg80300CC0 addr) {
     }
     conn->pad_01[0] |= 1;
     memcpy(conn->pad_01 + 1, addr, 6);
-    conn->state = 1;
+    *(u8 *)conn = 1;
     handle = fn_802F1310(1, (void *)addr);
     if (handle != 0) {
         conn->handle = handle;
