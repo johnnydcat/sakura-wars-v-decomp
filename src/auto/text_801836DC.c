@@ -13679,10 +13679,10 @@ static inline void DrawFade8019F9F4(u32 color, s32 i, f32 z, u32 limit)
   extern s32 lbl_805709A0;
   DrawQuad v;
   f32 rect[4];
-  f32 left, top, bottom, right;
+  f32 right, bottom, top, left;
+  u32 old;
   s32 mode;
   void *ctx;
-  u32 old;
   fn_8000FB90(i);
   ctx = (void *) lbl_805709A0;
   fn_800B3E2C(rect, M2C_FIELD(ctx, s32 *, 0x28));
