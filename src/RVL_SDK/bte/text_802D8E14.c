@@ -7147,7 +7147,7 @@ void fn_802E9130(u8 *msg) {
     void fn_802E99DC(u8 *);
     void fn_802E9D14(u8 *, s32);
     void fn_802EA02C(u8 *);
-    void fn_802EA2AC(u8 *);
+    void fn_802EA2AC(Arg802EA2AC);
     void fn_802E9ADC(Arg802E9ADC);
     void fn_802EE180(u32, u32, u32);
     s32 fn_802F35CC(u16, u8);
