@@ -20973,7 +20973,7 @@ static inline u32 StageEntryCount_801AD3F0(void) {
     return e ? M2C_FIELD(e, u32 *, 4) : 0;
 }
 static inline u32 *StageEntryList_801AD3F0(void) {
-    u8 *e = FindStageEntry_801AD3F0();
+    u8 *e = FindStageEntryIn_801AD3F0(M2C_FIELD(lbl_8056FFBC, void **, 0x50), M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
     return e ? M2C_FIELD(e, u32 **, 8) : 0;
 }
 static inline s32 StageEntryIndex_801AD3F0(u32 key) {
