@@ -18,6 +18,7 @@ static TagTable lbl_80407F50 = { { { 1 } } };
 static TagTriple lbl_80408048 = { 1, 1, 1 };
 static TagTriple lbl_80408054 = { 1, 1, 1 };
 static TagTriple lbl_80408060 = { 1, 1, 1 };
+static inline u32 SwapTag(u32 tag) { return __lwbrx(&tag, 0); }
 static inline void InitTagEntry(TagEntry *entry, const TagTriple *action) { entry->action = *action; }
 
 #pragma use_lmw_stmw on
@@ -34,10 +35,10 @@ v5=0x58585858; lbl_8044B870[5]=__lwbrx(&v5,0);
 v6=0x4E464141; lbl_8044B870[6]=__lwbrx(&v6,0);
 v7=0x4E464142; lbl_8044B870[7]=__lwbrx(&v7,0);
 v8=0x4E464143; lbl_8044B870[8]=__lwbrx(&v8,0);
-*(TagTriple*)(lbl_80407DE0+0x178)=*(TagTriple*)(lbl_80407DE0+0x268);
-*(TagTriple*)(lbl_80407DE0+0x18c)=*(TagTriple*)(lbl_80407DE0+0x274);
-*(TagTriple*)(lbl_80407DE0+0x1a0)=*(TagTriple*)(lbl_80407DE0+0x280);
-*(TagTriple*)(lbl_80407DE0+0x1b4)=lbl_803C9750;
+lbl_80407F50.e[0].action=lbl_80408048;
+lbl_80407F50.e[1].action=lbl_80408054;
+lbl_80407F50.e[2].action=lbl_80408060;
+lbl_80407F50.e[3].action=lbl_803C9750;
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
