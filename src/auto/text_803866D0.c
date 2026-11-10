@@ -2778,10 +2778,13 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
         if (i == 1) {
             scale = -scale;
         }
-        x = scale * arg1[i][0];
-        y = scale * arg1[i][1];
-        z = scale * arg1[i][2];
+        z = arg1[i][0];
+        y = arg1[i][1];
+        x = scale * z;
+        z = arg1[i][2];
+        y = scale * y;
         arg0[i][0] = x;
+        z = scale * z;
         arg0[i][1] = y;
         arg0[i][2] = z;
         arg0[i][3] = lbl_80575908;
