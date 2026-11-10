@@ -2137,19 +2137,6 @@ void fn_802AB7A0(s32 arg0) {
     fn_802A8E50(arg0 - 0xB4);
 }
 
-typedef struct {
-    f32 a;
-    f32 b;
-    s32 c;
-    s32 d;
-} Item802AB7B0;
-static inline void Item802AB7B0_Init(Item802AB7B0 *p, f32 v) {
-    p->a = v;
-    p->b = v;
-    p->c = 0;
-    p->d = 0;
-}
-
 #pragma opt_unroll_loops off
 #pragma push
 #pragma opt_unroll_count 1
