@@ -28,6 +28,8 @@ typedef struct CriThreads4935C {
 } CriThreads4935C;
 typedef struct CriFsSlotD7BC { void *obj; void *handle; } CriFsSlotD7BC;
 typedef struct CriFsTableD7BC { u8 pad0[0x10]; CriFsSlotD7BC slots[40]; } CriFsTableD7BC;
+typedef struct CriZeroSub559F8 { s64 pre[17]; s64 arr[62]; } CriZeroSub559F8;
+typedef struct CriZeroObj559F8 { s64 first[17]; CriZeroSub559F8 sub; } CriZeroObj559F8;
 void __dcbi(void *, unsigned int);
 void __dcbz_l(void *, unsigned int);
 typedef struct Fn8023FF6CQuad { s32 x, y, z, w; } Fn8023FF6CQuad;
