@@ -265,7 +265,7 @@ static inline BOOL appendListNode(void *arg0) {
         M2C_FIELD(node, s32 *, 0xC) = 0;
         M2C_FIELD(node, s32 *, 0x10) = 0;
         M2C_FIELD(node, s32 *, 8) = 0;
-        initListLink(node, (u8 *) node + 0xC);
+        initListLink(node, &M2C_FIELD(node, s32 *, 0xC));
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
@@ -1333,7 +1333,7 @@ extern "C" Ret8029B690 fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) 
 s32 begin=start;
 s32 end=begin+size;
 RangeLock354 lock;
-NotifyRangeNodesT<RangeNode>(begin,end);
+NotifyRangeNodesAdvT<RangeNode>(begin,end);
 }
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
@@ -1835,18 +1835,20 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
     u8 *best;
     s32 bestPriority;
     s32 priority;
-    u8 *obj;
+    s32 value;
 
     if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
         return 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0) >= M2C_FIELD(arg0, s32 *, 0xC)) {
+        node = M2C_FIELD(arg0, u8 **, 4);
+        arg0 = (u8 *) arg0 + 4;
         bestPriority = 0x80;
         best = NULL;
-        node = M2C_FIELD(arg0, u8 **, 4);
-        while ((u8 *) arg0 + 4 != node) {
-            obj = node - 0x108;
-            priority = GetPriority(obj);
+        while (arg0 != node) {
+            u8 *obj = node - 0x108;
+            value = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
+            priority = value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
             if (bestPriority > priority) {
                 best = obj;
                 bestPriority = priority;
@@ -1856,7 +1858,8 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
         if (best == NULL) {
             return 0;
         }
-        priority = GetPriority(best);
+        value = M2C_FIELD(best, u8 *, 0x98) + M2C_FIELD(best, s32 *, 0x50);
+        priority = value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
         if (arg1 < priority) {
             return 0;
         }
