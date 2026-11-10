@@ -5909,7 +5909,8 @@ i++;p+=0x34;
 #pragma scheduling 750
 #pragma opt_loop_align off
 #pragma scheduling 604
-void fn_802E56E0(u8 *arg0, void *arg1, u8 arg2) {
+typedef void *Arg802E56E0;
+void fn_802E56E0(u8 *arg0, Arg802E56E0 arg1, u8 arg2) {
 s32 fn_8021864C(void*,void*,s32);
 void *memcpy(void*,const void*,u32);
 BteSyncRequest event;
@@ -14817,10 +14818,10 @@ Ret802FBCE0 fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5)
  if(p) {
  M2C_FIELD(p,u16 *,4)=12;
  out=p+8+M2C_FIELD(p,u16 *,4);
- *out++=(arg2?2:0)|0x81;
+ *out++=0x81|(arg2?2:0);
  *out++=0x11;*out++=arg1;*out++=arg4;
  if(arg2) *out++=0;else *out++=lbl_804DC788[11];
- *out++=0;*out++=arg3;*out++=(u32)arg3>>8;*out++=0;*out=arg5;
+ *out++=0;*out++=arg3;*out++=(arg3>>8)&0xFF;*out++=0;*out=arg5;
  M2C_FIELD(p,u16 *,2)=10;
  fn_802FBB48(arg0,0,p);
  }
