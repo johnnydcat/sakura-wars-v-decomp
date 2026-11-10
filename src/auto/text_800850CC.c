@@ -1699,7 +1699,7 @@ void fn_80089C18(void *arg0) {
             } else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) {
                 value = M2C_FIELD(arg0, f32 *, 0x14);
             } else {
-                value = 0.0f;
+                value = lbl_805719D0;
             }
             arg = value;
             fn_800943B0(param, 0x01201001, (s32 *) &arg);
