@@ -7818,6 +7818,7 @@ fn_802F1544((void*)arg0,arg3,*(u16*)(p+6),0,0);
 if(lbl_804DB6A0[0x28]>=4)fn_802D87A0((void*)0xe0003,lbl_8041CD24,M2C_FIELD(p,u16*,6));
 fn_802F16D4(arg1,p+0x24);
 }
+#pragma pop
 #pragma optimization_level reset
 
 #pragma push
@@ -13236,7 +13237,7 @@ void fn_802F84C4(void *arg0,s32 arg1) {
  if(p[2]!=3 && p[2]!=0){
  u8 a,b,old;
  a=p[0xf]|0x10; old=p[0x5f]; b=old&~0xb;
- p[0x5f]=b;p[0xf]=a;
+ p[0xf]=a;p[0x5f]=b;
  events=((s32 (*)(void*,u32,u32,u32))fn_802F89FC)(p,old,b,a);
  if(M2C_FIELD(p,u32*,0x88)&0x8000)events|=0x8000;
  }
