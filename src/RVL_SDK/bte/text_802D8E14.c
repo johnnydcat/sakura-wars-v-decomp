@@ -14700,6 +14700,16 @@ fn_802FD638(arg0,(s32)buffer);
 #pragma global_optimizer off
 #pragma push
 #pragma global_optimizer on
+#pragma push
+#pragma dont_inline off
+u8 fn_802FCEBC(u16,u8*,u8);
+static inline void BuildHdr_802FB924(u8 *p, u8 hdr, u8 len) {
+p[0]=hdr;
+p[1]=len;
+p[2]=1;
+p[3]=fn_802FCEBC(3,p,len);
+}
+#pragma pop
 void fn_802FB924(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
