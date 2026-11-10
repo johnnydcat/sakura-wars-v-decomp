@@ -23,6 +23,10 @@ static inline void SetSlotLow8019C804(s32 id, u32 lo) {
  if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value&~15)|(lo&15);
  }
 }
+static inline u32 ReadSlot8019C804(s32 id) {
+ extern s32 lbl_8056FF68;
+ return M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
+}
 #pragma pop
 #pragma push
 #pragma dont_inline off
