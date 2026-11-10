@@ -1382,19 +1382,17 @@ void fn_8035E150(void *arg0) {
     void fn_80392710(s32);
     void fn_80392750(s32);
     void fn_803927B0(s32);
+    struct { u8 pad:2; u8 mode:3; u8 low:3; } *f = (void *)((u8 *)arg0 + 0x4D);
     u32 mode;
-    u8 bits;
-    u32 ofs;
 
-    fn_80392710(lbl_803D8758[M2C_FIELD(arg0, u8 *, 0x4D) & 7]);
-    bits = M2C_FIELD(arg0, u8 *, 0x4D);
-    mode = (bits >> 3) & 7;
-    if (!((bits >> 3) & 4)) {
+    fn_80392710(lbl_803D8758[f->low]);
+    if (!(f->mode & 4)) {
+        mode = f->mode;
         if (mode >= 4) {
             mode = 3;
         }
-        ofs = mode * 4;
-        fn_80392750(*(const s32 *)((const u8 *)lbl_803D8768 + ofs));
+        mode = lbl_803D8768[mode];
+        fn_80392750(mode);
     } else {
         fn_803927B0(0);
     }
@@ -5601,6 +5599,18 @@ s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     return fn_80365934(arg0, arg1, arg2, temp_r3);
+}
+
+static inline void DecodeXY80365934(s32 flags, u16 *x, u16 *y) {
+    *x = 0; *y = 0;
+    if (flags & 1) *x = 1;
+    if (flags & 2) *y = 1;
+    if (flags & 4) *x += 2;
+    if (flags & 8) *y += 2;
+    if (flags & 16) *x += 4;
+    if (flags & 32) *y += 4;
+    if (flags & 64) *x += 8;
+    if (flags & 128) *y += 8;
 }
 
 #pragma scheduling 750
