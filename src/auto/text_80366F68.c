@@ -7458,15 +7458,6 @@ void fn_80373558(void) {
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
-static inline s32 AnyPending_803735D4(void) {
-    extern PendingEntry lbl_8050D938[0x200];
-    s32 i;
-    for (i = 0; i < 512; i++) {
-        if (lbl_8050D938[i].active) return 1;
-    }
-    return 0;
-}
-
 void fn_803735D4(void) {
 void fn_80354900(u64);
 s32 fn_80353460(s32);
