@@ -8302,14 +8302,16 @@ s32 fn_802EC068(u16 a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommand
 
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 604
+#pragma scheduling 7450
 s32 fn_802EC0E4(BteHandleC0E4 a,s8 b){
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=fn_802D5BC0(2);
+ u8 *d;
  if(!p)return 0;
  p->len=6;
  p->offset=0;
- p->data[0]=0x13;p->data[1]=4;p->data[2]=3;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;
+ d=p->data;
+ *d++=0x13;*d++=4;*d++=3;*d++=a;*d++=a>>8;*d++=b;
  fn_802E96E8(p);
  return 1;
 }
@@ -9272,25 +9274,26 @@ void fn_802EE2D8(void) {
  lbl_804DBA50[0x6F]=1;
 }
 
+#pragma scheduling 7450
 s32 fn_802EE324(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     SdpInitResult fn_802FD69C(void *, s32, SdpInitCount, void *, SdpInitCount, s32);
     s32 fn_802FDA14(void *, s32, s32);
     void fn_802EE3EC(s32);
     extern u8 lbl_804DBB98[];
-    s16 spC;
-    s16 sp8;
-    if (M2C_FIELD(&lbl_804DBB98, u8 *, 0x380) != 0) return 0x10;
-    sp8 = 2;
-    spC = 0x1124;
-    M2C_FIELD(&lbl_804DBB98, s32 *, 0x388) = arg1;
-    fn_802FD69C((void *)arg1, arg2, 1, &sp8, 0, 0);
+    BteSearchUuid uuid;
+    if (lbl_804DBB98[0x380] != 0) return 0x10;
+    uuid.size = 2;
+    uuid.uuid = 0x1124;
+    M2C_FIELD(lbl_804DBB98, s32 *, 0x388) = arg1;
+    fn_802FD69C((void *)arg1, arg2, 1, &uuid, 0, 0);
     if ((u8)fn_802FDA14(arg0, arg1, (s32)&fn_802EE3EC) != 0) {
-        M2C_FIELD(&lbl_804DBB98, s32 *, 0x384) = arg3;
-        M2C_FIELD(&lbl_804DBB98, u8 *, 0x380) = 1;
+        M2C_FIELD(lbl_804DBB98, s32 *, 0x384) = arg3;
+        lbl_804DBB98[0x380] = 1;
         return 0;
     }
     return 3;
 }
+#pragma scheduling reset
 
 #pragma opt_store_scheduling off
 void fn_802EE3EC(s32 arg0) {
@@ -14700,16 +14703,6 @@ fn_802FD638(arg0,(s32)buffer);
 #pragma global_optimizer off
 #pragma push
 #pragma global_optimizer on
-#pragma push
-#pragma dont_inline off
-u8 fn_802FCEBC(u16,u8*,u8);
-static inline void BuildHdr_802FB924(u8 *p, u8 hdr, u8 len) {
-p[0]=hdr;
-p[1]=len;
-p[2]=1;
-p[3]=fn_802FCEBC(3,p,len);
-}
-#pragma pop
 void fn_802FB924(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
