@@ -11633,7 +11633,7 @@ void fn_800B9538(void *arg0) {
     void *var_r31;
 
     var_r31 = M2C_FIELD(arg0, void **, 0x1610);
-    if (M2C_FIELD(arg0, u8 *, 6) & 0x80) {
+    if (M2C_FIELD(arg0, volatile u32 *, 4) & 0x8000) {
         M2C_FIELD(arg0, s32 *, 4) &= ~0x8000;
         while (var_r31 != NULL) {
             fn_800BB8A8(var_r31);
