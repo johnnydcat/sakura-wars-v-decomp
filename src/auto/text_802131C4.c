@@ -9,7 +9,7 @@ static Vec3_802131C4 lbl_8040B3A4 = {1,1,1};
 static Vec3_802131C4 lbl_8040B3B0 = {1,1,1};
 extern const Vec3_802131C4 lbl_803C9750;
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma dont_inline off
 void fn_802131C4(void) {
     Vec3_802131C4 *d = (Vec3_802131C4 *)lbl_8040B308;
