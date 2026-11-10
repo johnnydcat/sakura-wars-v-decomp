@@ -14985,7 +14985,6 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma auto_inline off
 #pragma push
 #pragma peephole off
-#pragma scheduling 604
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 x;
