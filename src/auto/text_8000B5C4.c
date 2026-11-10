@@ -10670,7 +10670,6 @@ extern "C" s32 fn_8001BB20(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
     return arg0;
 }
-#pragma scheduling reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 void *fn_8001BDDC(void *arg0, s32 arg1) {
