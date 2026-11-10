@@ -177,10 +177,15 @@ extern const Vec4i_ED64 lbl_803BCFB8;
 extern const DirectionTable15860 lbl_803BCFC8;
 static inline Vec4f_ED64 ActorPositionFC6F0(void *obj) {
  Vec4f_ED64 pos;
- pos.v[0]=M2C_FIELD(obj,f32*,0xBC);
- pos.v[1]=M2C_FIELD(obj,f32*,0xC0);
- pos.v[2]=M2C_FIELD(obj,f32*,0xC4);
- pos.v[3]=M2C_FIELD(obj,f32*,0xC8);
+ f32 fx,fy,fz,fw;
+ fx=M2C_FIELD(obj,f32*,0xBC);
+ fy=M2C_FIELD(obj,f32*,0xC0);
+ fz=M2C_FIELD(obj,f32*,0xC4);
+ fw=M2C_FIELD(obj,f32*,0xC8);
+ pos.v[0]=fx;
+ pos.v[1]=fy;
+ pos.v[2]=fz;
+ pos.v[3]=fw;
  return pos;
 }
 extern const Vec4f_ED64 lbl_803BD4D0;
@@ -28763,7 +28768,7 @@ f32 fn_80377728(void*,void*);
 M2C_UNK fn_8039EBA4(void*); M2C_UNK fn_8039E338(void*,void*,void*); M2C_UNK fn_8039E270(void*,void*);
 extern s32 lbl_8056FFBC,lbl_8056FF88;
 f32 mat[12]; union {f32 f[4]; s32 i[4];} v;
-struct {const u8 *p;} pointSet; const u8 *weights,*base=(const u8*)lbl_803BDAA0;
+const u8 *points,*weights,*base=(const u8*)lbl_803BDAA0;
 void **list; u32 count; void *manager; s32 resource; u32 i; void *actor;
 void *owner,*entry,*table,*effect; u32 index; s32 region,key;
 f32 c31,c30,c29,c28; f64 farLimit; f32 c26; f64 nearLimit; f32 c24,c23,c22,c21,value,height; f32 distance; f32 result;
@@ -28780,8 +28785,8 @@ else entry=(u8*)M2C_FIELD(table,void**,0x1C)+index*12;
 if(entry) {if(!M2C_FIELD(entry,u8*,9))resource=0;else resource=M2C_FIELD(entry,s32*,4);} else resource=0;
 }
 fn_801AF97C(manager,0);
-pointSet.p=base+0x6C8; weights=pointSet.p-0x50;
-c24=lbl_805729FC;c22=M2C_FIELD(pointSet.p,f32*,8);c23=M2C_FIELD(pointSet.p,f32*,0x18);c26=M2C_FIELD(pointSet.p,f32*,0x28);
+points=base+0x6C8; weights=points-0x50;
+c24=lbl_805729FC;c22=M2C_FIELD(points,f32*,8);c23=M2C_FIELD(points,f32*,0x18);c26=M2C_FIELD(points,f32*,0x28);
 nearLimit=lbl_8056FF00;farLimit=lbl_8056FF08;c28=lbl_80572A00;c21=lbl_805729F8;c29=lbl_80572A04;c30=lbl_80572A08;c31=lbl_80572A0C;
 for(i=0;i<count;list++,i++){
 actor=*list;
@@ -28796,7 +28801,7 @@ height=M2C_FIELD(actor,f32*,0x264);
 distance=fn_80377728((u8*)M2C_FIELD(arg0,void**,0x4C)+0xBC,(u8*)actor+0xBC)-height;
 if(distance<(f32)nearLimit)region=0;else if(distance<(f32)farLimit)region=1;else region=2;
 value=M2C_FIELD(weights,f32*,M2C_FIELD(arg0,s32*,0x60)*12+region*4);
-value+=c28*fn_80377728((u8*)actor+0xBC,(void*)(pointSet.p+region*16));
+value+=c28*fn_80377728((u8*)actor+0xBC,(void*)(points+region*16));
 }
 result=fn_801AFD10(manager,M2C_FIELD(arg0,void**,0x4C),actor,0,M2C_FIELD(arg0,s32*,0x60),1);
 fn_801AF724(manager,M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x90),M2C_FIELD(actor,s32*,0x90),0,1,value,result,lbl_80572A04);
@@ -29925,7 +29930,7 @@ void fn_80125AD8(void *arg0,s32 arg1) {
  extern f32 lbl_803BE900[];
  extern const f32 lbl_80572A6C,lbl_80572A90,lbl_80572A94,lbl_80572A98,lbl_80572A9C,lbl_80572AA0,lbl_80572AA4,lbl_80572AA8,lbl_80572AAC;
  f32 matrix[12]; UnkVec4_1045 v;
- f32 *tbl;
+ struct {f32 *p;} tbl;
  void *manager; u32 value; u32 count; u8 *table; u32 i;
  void *owner; void *effect;
  void *table2,*entry; u32 type,index,kind; s32 key;
@@ -29948,24 +29953,24 @@ start:
  if(entry){if(M2C_FIELD(entry,u8*,9)==0)value=0;else value=M2C_FIELD(entry,s32*,4);}else value=0;
  }
  fn_801AF97C(manager,0);
- tbl=lbl_803BE900;
+ tbl.p=lbl_803BE900;
  for(i=0;i<count;i++){
  owner=M2C_FIELD(table,void**,i*4);
  height=M2C_FIELD(owner,f32*,0x264);
  d=fn_80377728((u8*)M2C_FIELD(arg0,void**,0x4C)+0xBC,(u8*)owner+0xBC)-height;
  if(d<lbl_80572A94)kind=0;else if(d<lbl_80572A98)kind=1;else kind=2;
  type=M2C_FIELD(arg0,u32*,0x60);
- d=tbl[type*3+kind];
+ d=((f32 (*)[3])tbl.p)[type][kind];
  fn_801AFD10(manager,M2C_FIELD(arg0,void**,0x4C),owner,0,type,1);
  fn_801AF724(manager,M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x90),M2C_FIELD(owner,s32*,0x90),0,1,d,lbl_80572A90,lbl_80572A90);
- if(type==4){
+ if(M2C_FIELD(arg0,u32*,0x60)==4){
  s32 k;
  for(k=0;k<3;k++)fn_801AF724(manager,M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x90),M2C_FIELD(owner,s32*,0x90),0,1,lbl_80572A9C*fn_80381560(k+1)+d,lbl_80572A90,lbl_80572A90);
  }
  type=M2C_FIELD(arg0,u32*,0x60);
  if(type)fn_801B444C(owner,type+0x2773,d);
  if(value){
- effect=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),value,type+0x2774,0);
+ effect=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),value,M2C_FIELD(arg0,u32*,0x60)+0x2774,0);
  if(effect){
  M2C_FIELD(effect,f32*,0xFC)=d;
  switch(M2C_FIELD(owner,s32*,0x94)){
@@ -29973,7 +29978,7 @@ start:
  fn_801B3040(effect,M2C_FIELD(owner,s32*,0x90),-1);
  fn_801C8D28(owner);
  v.x=M2C_FIELD(owner,f32*,0x29C);v.y=M2C_FIELD(owner,f32*,0x2A0);v.z=M2C_FIELD(owner,f32*,0x2A4);v.w=M2C_FIELD(owner,f32*,0x2A8);
- v.x=lbl_80572A90;v.y=M2C_FIELD(owner,f32*,0x2A0)+lbl_80572AA0;v.z=lbl_80572AA4;
+ v.x=lbl_80572A90;v.y+=lbl_80572AA0;v.z=lbl_80572AA4;
  break;
  case 0xBBB:
  fn_801B3040(effect,M2C_FIELD(M2C_FIELD(owner,void**,0x46C),s32*,0x90),0x42);
