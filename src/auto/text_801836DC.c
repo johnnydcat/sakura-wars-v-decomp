@@ -21010,11 +21010,10 @@ static inline u32 *StageEntryList_801AD3F0(void) {
     return e ? M2C_FIELD(e, u32 **, 8) : 0;
 }
 static inline s32 StageEntryIndex_801AD3F0(u32 key) {
-    struct { u32 value; } n;
-    n.value = StageEntryCount_801AD3F0();
-    u32 *list = StageEntryList_801AD3F0();
+    u32 n = StageEntryCount_801AD3F0();
+    struct { u32 *p; } list; list.p = StageEntryList_801AD3F0();
     s32 i;
-    for (i = 0; i < n.value; list++, i++) if (key == *list) return i;
+    for (i = 0; i < n; list.p++, i++) if (key == *list.p) return i;
 
     return -1;
 }
@@ -21112,12 +21111,12 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
         break;
     }
     case 0xA: {
-        struct { s32 value; } idx1, idx2;
+        s32 idx1, idx2;
         if (M2C_FIELD(arg0, void **, 0x140) == NULL) break;
-        idx1.value = StageEntryIndex_801AD3F0(M2C_FIELD(lbl_8056FFBC, u32 *, 0x14));
-        idx2.value = StageEntryIndex_801AD3F0(M2C_FIELD(lbl_8056FF68, u32 *, 8));
-        if (idx1.value >= 0 && (u32)idx1.value < M2C_FIELD(arg0, u32 *, 0x14C)) {
-            s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx1.value];
+        idx1 = StageEntryIndex_801AD3F0(M2C_FIELD(lbl_8056FFBC, u32 *, 0x14));
+        idx2 = StageEntryIndex_801AD3F0(M2C_FIELD(lbl_8056FF68, u32 *, 8));
+        if (idx1 >= 0 && (u32)idx1 < M2C_FIELD(arg0, u32 *, 0x14C)) {
+            s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx1];
             void *cam;
             rec[0] = 1;
             cam = M2C_FIELD(arg0, void **, 0x140);
@@ -21128,8 +21127,8 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
             rec[7] = M2C_FIELD(cam, s32 *, 0xF4);
             rec[8] = M2C_FIELD(cam, s32 *, 0xF8);
         }
-        if (idx2.value >= 0 && (u32)idx2.value < M2C_FIELD(arg0, u32 *, 0x14C)) {
-            s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx2.value];
+        if (idx2 >= 0 && (u32)idx2 < M2C_FIELD(arg0, u32 *, 0x14C)) {
+            s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx2];
             if (rec[0] != 0) {
                 M2C_FIELD(arg0, V4b *, 0x100) = *(V4b *)(rec + 1);
                 M2C_FIELD(arg0, s32 *, 0x110) = rec[5];
@@ -37249,12 +37248,11 @@ void fn_801D0FF0(void *arg0) {
         fn_801CFE44(M2C_FIELD(arg0, void **, 0xCC), 1, 1, 0);
         node = fn_8001787C(0x8C);
         if (node) {
-            void *self = arg0;
             s32 kind = 4;
             if (M2C_FIELD(arg0, u32 *, 4) & 0x800) {
                 kind = 5;
             }
-            node = (void *)fn_800CC838(node, self, kind);
+            node = (void *)fn_800CC838(node, (void *)(s32)arg0, kind);
         }
         M2C_FIELD(arg0, void **, 0xD0) = node;
         M2C_FIELD(arg0, s32 *, 0x58)++;
