@@ -138,7 +138,7 @@ static inline void SetQuad8002B424(QuadVertex8001D424 *v, f32 x0, f32 y0, f32 x1
     v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=1.0f;v[3].v=1.0f;v[3].color=color;
 }
 extern const f32 lbl_80571030, lbl_80571034, lbl_80571044;
-extern const f64 lbl_80571038;
+const f64 lbl_80571038 = 4503601774854144.0;
 extern const f32 lbl_805710D8, lbl_805710DC, lbl_805710E0, lbl_805710F0;
 extern const f64 lbl_805710E8;
 extern s32 lbl_8056FDA0;
@@ -15803,7 +15803,7 @@ p=self->uv;
 denom=fn_80381560(abda_swap32s(M2C_FIELD(self->data,u32*,0x14)));
 width=(p[17]-p[15])/denom;
 fn_8035E844(M2C_FIELD(lbl_805709A0,s32*,0x24),(f32*)&camera);
-for(j=0,i=0,vertexOffset=0;j<self->vertexCount;i++,j+=2,vertexOffset+=48){
+for(vertexOffset=0,i=0,j=0;j<self->vertexCount;i++,j+=2,vertexOffset+=48){
 fn_8037EAF8(self->curveA,&a,time);
 fn_8037EAF8(self->curveB,&b,time);
 fn_803A1240(&dir,&b,&a);fn_803A1100((s32)&dir,(s32)&dir);
@@ -21754,8 +21754,7 @@ void fn_80035C10(void *arg0, s32 arg1) {
     f32 fn_8039DF18(f32); f32 fn_80022DB8(void *,u32);
     f64 fn_80224580(f32,f32); f64 fn_802240F0(f64);
     extern const f32 lbl_80571188, lbl_8057118C;
-    f32 length, end, advance;
-    f64 start;
+    f32 length, end, start, advance;
     s32 cycles;
     void *bank, *data;
     u32 v;
@@ -21843,8 +21842,8 @@ void fn_80035C10(void *arg0, s32 arg1) {
         end=F(0x48);
     }
     data=P(0x3C);
-    F(0x44)=start;
     U(0x50)=SW(data,0x10);
+    F(0x44)=start;
     F(0x64)=SF(data,0x20);
     F(0x68)=SF(data,0x24);
     length=fn_8039DF18(F(0x48)-(f32)start);
