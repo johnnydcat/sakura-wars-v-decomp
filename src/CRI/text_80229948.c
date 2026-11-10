@@ -20,8 +20,6 @@ static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 lo = (x & 0x01010101) + (a & b);
  return lo + ((x & 0xFEFEFEFE) >> 1);
 }
-static inline u32 LoadHeadU32_8025A8D0(const void *p) { return M2C_FIELD(p, u32 *, 0); }
-static inline u16 LoadHeadU16_8025A8D0(const void *p) { return M2C_FIELD(p, u16 *, 2); }
 typedef struct CriThreads4935C {
  u8 pad0[0x10]; s32 config[7]; u8 pad2C[0x9F8-0x2C];
  u8 stack0[0x1000]; u8 pad19F8[0x318];
