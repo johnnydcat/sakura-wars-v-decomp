@@ -907,11 +907,7 @@ extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern u8 lbl_803D1550[];
-#pragma push
-#pragma pool_data on
-static u8 lbl_80472390[0x400];
-static s32 lbl_80472790[0x22];
-#pragma pop
+extern u8 lbl_80472390[];
 extern s32 lbl_80415778[6];
 extern u8 lbl_8048AA20[4160];
 extern u8 *lbl_80570114;
