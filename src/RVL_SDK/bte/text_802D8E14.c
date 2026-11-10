@@ -3281,7 +3281,8 @@ s32 fn_802DECFC(u32 arg0) {
 #pragma global_optimizer off
 static inline void BtmSetLinkPolicy802DFC58(void *address,u16 value) {
 s32 fn_802ED4D8(s32,u16);
-u8 *q=BtmFindConnection802DFC58(address);
+u8 *q;
+q=BtmFindConnection802DFC58(address);
 if(q){*(u16*)(q+0x10E)=value;if(!q[0x11A])fn_802ED4D8(*(u16*)q,value);}
 }
 static inline void BtmSetPacketTypes802DED80(u8 *p) {
