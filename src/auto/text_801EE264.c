@@ -10,6 +10,13 @@ static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 12) = w;
 }
 
+static inline void SetEffectPositionW(void *p, f32 w, f32 z, f32 x, f32 y) {
+    M2C_FIELD(p, f32 *, 4) = y;
+    M2C_FIELD(p, f32 *, 0) = x;
+    M2C_FIELD(p, f32 *, 8) = z;
+    M2C_FIELD(p, f32 *, 12) = w;
+}
+
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
 
 typedef struct { s32 x, y, z, w; } MoveVector3848;
@@ -3305,8 +3312,7 @@ void fn_801F4A54(void *arg0) {
     s32 v;
     void *obj;
     f32 *m;
-    f32 *d;
-    const V4 *s;
+    V4 *d;
     V4 col;
     V4 col2;
     V4 t1;
@@ -3323,8 +3329,7 @@ void fn_801F4A54(void *arg0) {
     fn_8000FC28();
     fn_8000FB90(1);
     fn_80362950(lbl_805709A0);
-    s = (const V4 *) (tbl + 0x370);
-    col = *s;
+    col = *(const V4 *) (tbl + 0x370);
     m = fn_80362980(lbl_805709A0);
     fn_8039E338(m, m, (u8 *) arg0 + 0xE0);
     v = M2C_FIELD(arg0, s32 *, 0x110);
@@ -3353,25 +3358,24 @@ void fn_801F4A54(void *arg0) {
     fn_80362BB0(obj);
     M2C_FIELD(M2C_FIELD(obj, u8 **, 0x120), s16 *, 0x42) = 0x83;
     fn_80362BB0(obj);
-    d = M2C_FIELD(obj, f32 **, 0x120);
-    d[0] = col.v[0];
-    d[1] = col.v[1];
-    d[2] = col.v[2];
-    d[3] = col.v[3];
+    d = M2C_FIELD(obj, V4 **, 0x120);
+    d->v[0] = col.v[0];
+    d->v[1] = col.v[1];
+    d->v[2] = col.v[2];
+    d->v[3] = col.v[3];
     if (fn_801F4FE8(arg0, 0xB)) {
         fn_80362BB0(obj);
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 2);
         fn_80362BB0(obj);
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 8);
-        s = (const V4 *) (tbl + 0x380);
-        col2 = *s;
+        col2 = *(const V4 *) (tbl + 0x380);
         col2.v[3] = M2C_FIELD(arg0, f32 *, 0xDC);
         fn_80362BB0(obj);
-        d = M2C_FIELD(obj, f32 **, 0x120);
-        d[0] = col2.v[0];
-        d[1] = col2.v[1];
-        d[2] = col2.v[2];
-        d[3] = col2.v[3];
+        d = M2C_FIELD(obj, V4 **, 0x120);
+        d->v[0] = col2.v[0];
+        d->v[1] = col2.v[1];
+        d->v[2] = col2.v[2];
+        d->v[3] = col2.v[3];
     } else if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) != 1) {
         if ((((s32 (*)(s32, void *)) fn_801E7B80)(M2C_FIELD(arg0, s32 *, 0x34), (u8 *) arg0 + 0xE0) % 10) & 4) {
             fn_80362BB0(obj);
@@ -3422,8 +3426,7 @@ void fn_801F4A54(void *arg0) {
     t2.v[1] = lbl_805744A0;
     fn_8039E338(m, m, &t2);
     m = fn_80362980(lbl_805709A0);
-    s = (const V4 *) tbl;
-    t3 = *s;
+    t3 = *(const V4 *) tbl;
     t3.v[1] = lbl_80574494;
     fn_8039E3D0(m, m, &t3);
     fn_8036B730(M2C_FIELD(arg0, s32 *, 0x58));
