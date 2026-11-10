@@ -192,13 +192,14 @@ extern "C" void fn_80074A1C(void *arg0) {
     fn_8036ECD0(screen, &x, &y);
     {
         struct Vtx vtx[4];
-        f32 bottom,right,px,py,zero,tu,tv;
-px=x; py=y;
-        tu=w/w;
-        right=px+w/sw;
-        tv=h/h;
-        bottom=py+h/sh;
-        zero=lbl_80571860;
+        f32 bottom, right, px, py, zero, tu, tv;
+        px = x;
+        py = y;
+        tu = w / w;
+        right = px + w / sw;
+        tv = h / h;
+        bottom = py + h / sh;
+        zero = lbl_80571860;
         register unsigned color = ((s32)M2C_FIELD(arg0, f32 *, 0xA0) << 24) | 0xFFFFFF;
         vtx[0].x = px;
         vtx[0].y = py;
