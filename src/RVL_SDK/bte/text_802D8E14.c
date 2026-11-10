@@ -10783,7 +10783,7 @@ M2C_UNK fn_802D8E00(void*);
 s32 fn_802F6B68(void*,void*);
 void fn_802F5D58(void*,void*);
 void fn_802F6204(void*);
-void fn_802F6CF0(void*,void*);
+void fn_802F6CF0();
 void fn_802F5A60(void*,void*);
 u8 *str=jumptable_8041DD80;
 void (*closed)(u16,s32)=M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,s32),0x18);
