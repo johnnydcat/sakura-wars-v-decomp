@@ -7352,7 +7352,7 @@ s32 fn_80347020(const char *arg0, s32 arg1, void *arg2) {
 
 #pragma pop
 
-s32 fn_80347100(const char *arg0, s32 arg1, void *arg2) {
+__declspec(noinline) s32 fn_80347100(const char *arg0, s32 arg1, void *arg2) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
@@ -10443,7 +10443,7 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  for(currentX=x,col=0;col<24;currentX++,col++){
  s32 shade; s32 off;
  shade=*(rowData+(col&~7)); shade=((u32)shade>>((7-(col&7))*4))&15;
- if(shade){off=2*((s32)col+rowOffset);shade=(s32)color[0]*shade;
+ if(shade){off=2*(rowOffset+(s32)col);shade=(s32)color[0]*shade;
  shade = (shade*239)/255; dst[off]=shade/15+16;
  if(currentX&1){dst[off-1]=color[1];dst[off+1]=color[2];}
  else {dst[off-1]=color[2];dst[off+1]=color[1];}
