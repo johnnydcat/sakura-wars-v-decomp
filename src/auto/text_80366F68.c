@@ -9672,7 +9672,7 @@ f32 fn_80377D60(s32 out0, s32 out1, void *line0, void *line1) {
 f32 fn_803787CC(void *,void *,void *);
 f32 fn_8037872C(const void *,const void *);
 f32 fn_80377728(const void *,const void *);
-f32 fn_80377790(void *,void *,f32 *);
+f32 fn_80377790();
 s32 fn_80379434();
 f32 fn_8039DF18(f32);
 M2C_UNK fn_803A1010(void *,void *);
@@ -13377,14 +13377,17 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 f = lbl_805757F0;
     f32 w = lbl_805757EC - t;
     f32 scale = lbl_805757D0 - p[0x11];
-    f32 x, y, z;
+    f32 d, e;
 
-    x = b[2] - p[2];
-    p[10] = scale * (x * c + (x * w + f * ((a[2] - p[2]) - x * c)));
-    y = b[3] - p[3];
-    p[11] = scale * (y * c + (y * w + f * ((a[3] - p[3]) - y * c)));
-    z = b[4] - p[4];
-    p[12] = scale * (z * c + (z * w + f * ((a[4] - p[4]) - z * c)));
+    d = b[2] - p[2];
+    e = a[2] - p[2];
+    p[10] = scale * (d * c + (d * w + f * (e - d * c)));
+    d = b[3] - p[3];
+    e = a[3] - p[3];
+    p[11] = scale * (d * c + (d * w + f * (e - d * c)));
+    d = b[4] - p[4];
+    e = a[4] - p[4];
+    p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
 void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
@@ -15766,9 +15769,10 @@ void fn_80382E20(void *arg0) {
 #pragma opt_lifetimes off
 void *fn_80382E3C(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
-extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
+extern s32 lbl_80439B38[],lbl_8056B740[],lbl_8056B760[];
 Param80382E3C s;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
+void *a,*b;
 if(!arg1 || !arg0)return NULL;
 if(!arg2)arg2=lbl_8056B760;
 v0=M2C_FIELD(arg0,s32*,0);
@@ -15799,8 +15803,10 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(void*volatile*)&s.param=arg2;
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
-*(void*volatile*)&s.a=lbl_80439B38;
-*(void*volatile*)&s.b=lbl_8056B740;
+a=lbl_80439B38;
+b=lbl_8056B740;
+*(void*volatile*)&s.a=a;
+*(void*volatile*)&s.b=b;
 *(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
@@ -15949,7 +15955,7 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(void*volatile*)&s.param=arg2;
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
-s.a=(void*)lbl_80439B48;
+*(void*volatile*)&s.a=(void*)lbl_80439B48;
 s.b=lbl_8056B740;
 *(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
@@ -16099,17 +16105,17 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
 #pragma opt_lifetimes on
 M2C_UNK fn_80383BFC(s32 arg0_,s32 arg1,s32 arg2_) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
-extern s32 lbl_8056B740[],lbl_80439B58[],lbl_8056B760[];
+extern s32 lbl_8056B760[];
+extern s32 lbl_80439B58[];
+extern s32 lbl_8056B740[];
 void *arg0=(void*)arg0_;
 void *arg2=(void*)arg2_;
 Param80382E3C s;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
-void *pa, *pb;
 if(!arg1 || !arg0)return 0;
 if(!arg2)arg2=lbl_8056B760;
 v0=M2C_FIELD(arg0,s32*,0);
 v1=M2C_FIELD(arg0,s32*,4);
-pa=lbl_80439B58;
 v2=M2C_FIELD(arg0,s32*,8);
 v3=M2C_FIELD(arg0,s32*,12);
 v4=M2C_FIELD(arg0,s32*,16);
@@ -16120,7 +16126,6 @@ v8=M2C_FIELD(arg0,s32*,32);
 v9=M2C_FIELD(arg0,s32*,36);
 v10=M2C_FIELD(arg0,s32*,40);
 v11=M2C_FIELD(arg0,s32*,44);
-pb=lbl_8056B740;
 *(volatile s32*)&s.count=arg1;
 *(volatile s32*)&s.fields[0]=v0;
 *(volatile s32*)&s.fields[1]=v1;
@@ -16137,8 +16142,8 @@ pb=lbl_8056B740;
 *(void*volatile*)&s.param=arg2;
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
-*(void*volatile*)&s.a=pa;
-*(void*volatile*)&s.b=pb;
+*(void*volatile*)&s.a=lbl_80439B58;
+*(void*volatile*)&s.b=lbl_8056B740;
 *(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
@@ -16518,12 +16523,12 @@ void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8038E4B0(s32);
 
     if (M2C_FIELD(arg1, const u32 *, 0) >> 28 == 3) {
-        if (M2C_FIELD(arg1, const s16 *, 0x14)) {
+        if (M2C_FIELD(arg1, const s16 *, 0x14) != 0) {
             fn_8038E4B0(arg3);
         }
         fn_80384504(arg0, arg1, arg2, arg3, arg4);
+        return;
     }
-    return;
 }
 #pragma peephole reset
 
