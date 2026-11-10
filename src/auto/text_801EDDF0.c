@@ -8,6 +8,13 @@ static Entry801EDDF0 tblB_801EDDF0[2];
 static Entry801EDDF0 tblC_801EDDF0[36];
 static Entry801EDDF0 tblD_801EDDF0[9];
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void InitEntry801EDDF0(Entry801EDDF0 *entry, u8 *name, s32 id) {
+ entry->name=name; entry->id=id; entry->flag=1;
+}
+#pragma pop
 #pragma use_lmw_stmw on
 void fn_801EDDF0(void) {
     extern u8 lbl_803C66C8[];
