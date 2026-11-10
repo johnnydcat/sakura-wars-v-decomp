@@ -2694,6 +2694,7 @@ extern "C" void fn_8000DFC0(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma scheduling 7450
 extern "C" void fn_8000E018(u8 arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_803DF4F0[];
     u8 *buf;
