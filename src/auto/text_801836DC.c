@@ -32368,32 +32368,6 @@ extern "C" s32 fn_80377264(void *,void *);
 #pragma use_lmw_stmw on
 #pragma push
 #pragma opt_propagation off
-static inline void fn_801C548C_Collect(void *arg0, void *actor, s32 *count, void **out) {
- extern void *lbl_8056FFBC;
- Ret801C8D28 fn_801C8D28(void *);
- s32 fn_803767F0(void *,void *);
- s32 fn_80377264(void *,void *);
- u32 n,i;
- void **p;
- void *other;
- n=M2C_FIELD(lbl_8056FFBC,u32 *,0x3B4);
- p=(void **)((u8 *)lbl_8056FFBC+0x228);
- for(i=0;i<n;i++,p++) {
- other=*p;
- if(other && other!=actor && M2C_FIELD(M2C_FIELD(actor,void **,0x10),s32 (**)(void *,void *),0xB4)(actor,other) && M2C_FIELD(actor,u32 *,0x454)==M2C_FIELD(other,u32 *,0x454)) {
- if(Actor_IsZero(actor)) {
- fn_801C8D28(other);
- if(fn_803767F0((u8 *)M2C_FIELD(arg0,void **,0x48)+0x2F24,(u8 *)other+0x278)) goto add;
- } else {
- fn_801C8D28(other);
- if(fn_80377264((u8 *)M2C_FIELD(arg0,void **,0x48)+0x2F64,(u8 *)other+0x278)) goto add;
- }
- continue;
- add:
- out[*count]=other; (*count)++;
- }
- }
-}
 void fn_801C548C(void *arg0) {
  extern void *lbl_8056FFBC;
  extern void *lbl_80570010;
