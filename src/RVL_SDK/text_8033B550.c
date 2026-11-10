@@ -8273,6 +8273,7 @@ return 0;
 #pragma push
 #pragma global_optimizer off
 #pragma dont_inline on
+#pragma opt_common_subs off
 void asyncRoutine(s32 result) {
 s32 fn_80310300(s32,s32,s32,void *,void *);
 M2C_UNK fn_803103B0(s32,s32,s32,void *,void *);
@@ -8285,14 +8286,12 @@ void *fn_80348DF0(void);
 u64 OSGetTime(void);
 void fn_80354AB0(s64,void *);
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
-extern char s_message_804EDC40[],lbl_80427974[];
+extern char lbl_80427974[];
 extern s32 s_stage_805706B4,lbl_8056F8E0;
 extern void (*s_callback_805706B0)(s32);
 s32 calendar[10];
 char name[64];
 s32 len,stage;
-char *header,*record;
-char *base=s_message_804EDC40;
 stage=++s_stage_805706B4;
 if(stage==2){
 if(result>=0){
@@ -8302,7 +8301,7 @@ if(fn_80310300(result,0,0,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_c
 }
 else if(stage==3){
 if(result==0){
-if(fn_803103B0(lbl_8056F8E0,(s32)(base+0x100),(unsigned short)0x100,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
+if(fn_803103B0(lbl_8056F8E0,(s32)s_rBuf_804EDD40,(unsigned short)0x100,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
 }else if(s_callback_805706B0)s_callback_805706B0(0);
 }
 else if(stage==4){
@@ -8312,29 +8311,27 @@ if(fn_80310300(lbl_8056F8E0,0,0,(void *)asyncRoutine,0)!=0){if(s_callback_805706
 }
 else if(stage==5){
 if(result==0){
-header=base+0x100;
-header[0xff]=0;
-result=fn_8021E40C(header);
-memset(base+0x200,0x20,0xfe);
+s_rBuf_804EDD40[0xff]=0;
+result=fn_8021E40C(s_rBuf_804EDD40);
+memset(s_wBuf_804EDE40,0x20,0xfe);
 fn_80354AB0(OSGetTime(),calendar);
 fn_8021C474(name,(char *)fn_80348DF0()+7,0x11);
 name[8]='-';name[17]=0;
-len=fn_8021AD08(base+0x200,0x100,lbl_80427974,result%63+1,calendar[5],calendar[4]+1,calendar[3],calendar[2],calendar[1],calendar[0],(short)name,base+0);
-if(len<0x100){record=base+0x200;record[len]=' ';}
-record=base+0x200;
-record[0xfe]=13;record[0xff]=10;
-if(fn_80310480(lbl_8056F8E0,(s32)(base+0x200),0x100,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
+len=fn_8021AD08(s_wBuf_804EDE40,0x100,lbl_80427974,result%63+1,calendar[5],calendar[4]+1,calendar[3],calendar[2],calendar[1],calendar[0],(short)name,s_message_804EDC40);
+if(len<0x100){s_wBuf_804EDE40[len]=' ';}
+s_wBuf_804EDE40[0xfe]=13;s_wBuf_804EDE40[0xff]=10;
+if(fn_80310480(lbl_8056F8E0,(s32)s_wBuf_804EDE40,0x100,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
 }else if(s_callback_805706B0)s_callback_805706B0(0);
 }
 else if(stage==6){
 if(result==0x100){
-len=fn_8021E40C(base+0x100);
+len=fn_8021E40C(s_rBuf_804EDD40);
 if(fn_80310300(lbl_8056F8E0,len<<8,0,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
 }else if(s_callback_805706B0)s_callback_805706B0(0);
 }
 else if(stage==7){
-if(result==(fn_8021E40C(base+0x100)<<8)){
-if(fn_80310480(lbl_8056F8E0,(s32)(base+0x200),(u32)0x100,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
+if(result==(fn_8021E40C(s_rBuf_804EDD40)<<8)){
+if(fn_80310480(lbl_8056F8E0,(s32)s_wBuf_804EDE40,(u32)0x100,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
 }else if(s_callback_805706B0)s_callback_805706B0(0);
 }
 else if(stage==8){
