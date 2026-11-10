@@ -655,6 +655,10 @@ static inline int SwapGE_80035C10(u32 b, u32 a) {
     return ABDA_SWAP32(a) >= ABDA_SWAP32(b);
 }
 
+static inline f32 Span_80035C10(f32 a, f32 b) {
+    return a - b;
+}
+
 static inline u32 SwapU32p_8004747C(void *p) {
     return __lwbrx(p, 0);
 }
@@ -21705,6 +21709,7 @@ void fn_80035C10(void *arg0, s32 arg1) {
 #define SW(p,o) SwapU32_80048E44(M2C_FIELD(p,u32*,o))
 #define SWM(p,o) ABDA_SWAP32(M2C_FIELD(p,u32*,o))
 #define SF(p,o) SwapF32p_8004747C(&M2C_FIELD(p,f32*,o))
+#define CHK(n) SwapGE_80035C10(M2C_FIELD(bank,u32*,n), M2C_FIELD(data,u32*,0))
     if (arg1) {
         switch ((s32)SW(P(0x2C),0)) {
         case 0:
@@ -21727,38 +21732,38 @@ void fn_80035C10(void *arg0, s32 arg1) {
     case 0:
         if(SWM(P(0x3C),0x14)==0) {
         data=P(0x3C);bank=P(0x54);
-        if(SWM(data,0)>=SWM(bank,8)) { U(0)|=0x40000000;return; }
+        if(CHK(8)) { U(0)|=0x40000000;return; }
         P(0x70)=fn_8001FE80(P(8),SW(M2C_FIELD(bank,void***,12)[SW(data,0)],0));
         length=fn_8035FA74(P(0x70));
             fn_8003649C(arg0);
         } else {
         data=P(0x3C);bank=P(0x54);
-        if(SWM(data,0)>=SWM(bank,16)) { U(0)|=0x40000000;return; }
+        if(CHK(16)) { U(0)|=0x40000000;return; }
         P(0x70)=fn_8001FE80(P(8),SW(M2C_FIELD(bank,void***,20)[SW(data,0)],0));
         length=fn_8036F7A4(P(0x70));
         }
         break;
     case 4:
         data=P(0x3C);bank=P(0x54);
-        if(SWM(data,0)>=SWM(bank,0)) { U(0)|=0x40000000;return; }
+        if(CHK(0)) { U(0)|=0x40000000;return; }
         P(0x70)=fn_8001FE80(P(8),SW(M2C_FIELD(bank,void***,4)[SW(data,0)],0));
         length=fn_8036FD98(P(0x70));
         break;
     case 5:
         data=P(0x3C);bank=P(0x54);
-        if(SWM(data,0)>=SWM(bank,8)) { U(0)|=0x40000000;return; }
+        if(CHK(8)) { U(0)|=0x40000000;return; }
         P(0x70)=fn_8001FE80(P(8),SW(M2C_FIELD(bank,void***,12)[SW(data,0)],0));
         length=fn_8035F120(P(0x70));
         break;
     case 7:
         data=P(0x3C);bank=P(0x54);
-        if(SWM(data,0)>=SWM(bank,8)) { U(0)|=0x40000000;return; }
+        if(CHK(8)) { U(0)|=0x40000000;return; }
         P(0x70)=fn_8001FE80(P(8),SW(M2C_FIELD(bank,void***,12)[SW(data,0)],0));
         length=fn_8035F120(P(0x70));
         break;
     case 6:
         data=P(0x3C);bank=P(0x54);
-        if(SWM(data,0)>=SWM(bank,8)) { U(0)|=0x40000000;return; }
+        if(CHK(8)) { U(0)|=0x40000000;return; }
         P(0x70)=fn_8001FE80(P(8),SW(M2C_FIELD(bank,void***,12)[SW(data,0)],0));
         length=fn_8036F618(P(0x70));
         break;
@@ -21805,6 +21810,7 @@ void fn_80035C10(void *arg0, s32 arg1) {
 #undef SW
 #undef SWM
 #undef SF
+#undef CHK
 }
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
