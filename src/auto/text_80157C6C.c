@@ -1238,9 +1238,8 @@ M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
 #pragma push
 #pragma opt_propagation on
 static inline s32 AngleFixed8015(s32 degrees) {
-    struct { s32 value; } fixed;
-    fixed.value = degrees << 16;
-    return fixed.value / 360;
+    s32 fixed = degrees << 16;
+    return fixed / 360;
 }
 
 void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
@@ -1285,14 +1284,13 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
         }
     } else {
         s32 a = AngleFixed8015(self->rot + delta);
-        struct {void *p;} n;
-        n.p = self->nodes[12];
-        M2C_FIELD(n.p, s32 *, 0xD4) = a;
-        M2C_FIELD(n.p, u32 *, 0xF0) |= 0x80000000;
+        void *n = self->nodes[12];
+        M2C_FIELD(n, s32 *, 0xD4) = a;
+        M2C_FIELD(n, u32 *, 0xF0) |= 0x80000000;
         for (i = 13; i < 21; i++) {
-            n.p = self->nodes[i];
-            M2C_FIELD(n.p, s32 *, 0xD4) = a + AngleFixed8015(lbl_803C0250[i - 13][0]);
-            M2C_FIELD(n.p, u32 *, 0xF0) |= 0x80000000;
+            n = self->nodes[i];
+            M2C_FIELD(n, s32 *, 0xD4) = a + AngleFixed8015(lbl_803C0250[i - 13][0]);
+            M2C_FIELD(n, u32 *, 0xF0) |= 0x80000000;
         }
     }
     self->rot = (self->rot + delta) % 360;
