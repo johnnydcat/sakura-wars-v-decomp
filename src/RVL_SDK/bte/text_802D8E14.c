@@ -10389,6 +10389,7 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
     }
 }
 #pragma opt_lifetimes reset
+#pragma scheduling reset
 
 #pragma global_optimizer off
 void fn_802F1F90(void *arg0,u32 arg1,void *arg2) {
