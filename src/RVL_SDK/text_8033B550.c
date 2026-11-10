@@ -15981,13 +15981,13 @@ extern "C" void SIInit(void) {
 }
 #pragma cplusplus reset
 #pragma pop
+typedef struct SiAlarm {
+    u8 pad[0x30];
+} SiAlarm;
+extern SiAlarm lbl_804F73A0[];
 void fn_80359D50(void *alarm, void *context) {
-    typedef struct SiAlarm {
-        u8 pad[0x30];
-    } SiAlarm;
     s32 fn_80359B40(s32, void *, s32, void *, s32, void *);
     extern SiPacket Packet_804F72E0[4];
-    extern SiAlarm lbl_804F73A0[];
     SiPacket *packet;
     s32 chan;
 
