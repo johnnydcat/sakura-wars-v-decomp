@@ -29,4 +29,4 @@ void fn_80157B44(void) {
     M2C_FIELD(lbl_80402800, u32 *, 0x2B0) = SwapTag(0x41474252);
 }
 #pragma opt_propagation reset
-__declspec(section ".ctors") static void (*const lbl_803B3124)(void) = fn_80157B44;
+__declspec(section ".ctors") void (*const lbl_803B3124)(void) = fn_80157B44;
