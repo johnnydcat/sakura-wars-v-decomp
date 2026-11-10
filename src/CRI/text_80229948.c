@@ -17184,15 +17184,17 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
+#pragma push
+#pragma opt_common_subs off
 void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     u8 *src;
     s32 extra;
     s32 inner;
     s32 i;
     s32 j;
+    u32 *dest;
     s32 outer;
     s32 stride;
-    u32 *dest;
 
     inner = arg1[1] / 4;
     outer = arg1[2] / 4;
@@ -17228,6 +17230,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
         src += arg0[3] - arg1[1];
     }
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 #pragma push
 #pragma opt_propagation off
@@ -28716,10 +28719,29 @@ forward+=8;
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 void fn_8026B588(f64 *arg0, f64 *arg1, f64 *mtx) {
-extern const f64 lbl_803D1640[];
-f64 tmp[64]; s32 i,j,k; f64 sum;
-for(i=0;i<8;i++) for(j=0;j!=8;j++) {sum=lbl_803D1640[0];for(k=0;k!=8;k++) sum+=mtx[k*8+j]*arg0[i*8+k];tmp[i*8+j]=sum;}
-for(i=0;i<8;i++) for(j=0;j!=8;j++) {sum=lbl_803D1640[0];for(k=0;k!=8;k++) sum+=mtx[k*8+j]*tmp[k*8+i];arg1[j*8+i]=sum;}
+    extern const f64 lbl_803D1640[];
+    f64 tmp[64];
+    s32 i, j, k;
+    f64 sum;
+
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < 8; j++) {
+            sum = lbl_803D1640[0];
+            for (k = 0; k < 8; k++) {
+                sum += mtx[k * 8 + j] * arg0[i * 8 + k];
+            }
+            tmp[i * 8 + j] = sum;
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        for (j = 0; j < 8; j++) {
+            sum = lbl_803D1640[0];
+            for (k = 0; k < 8; k++) {
+                sum += mtx[k * 8 + j] * tmp[k * 8 + i];
+            }
+            arg1[j * 8 + i] = sum;
+        }
+    }
 }
 
 #pragma dont_inline off
@@ -42528,11 +42550,6 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
 }
 
 #pragma opt_strength_reduction reset
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline volatile s32 *CriTimer8028678C(volatile s32 *s) { return s + 2; }
-#pragma pop
 void fn_8028678C(s32 arg0) {
     typedef struct { volatile s32 count, mode; volatile u64 timer; } CriTimeState8028678C;
     extern volatile s32 lbl_8048A028[];
