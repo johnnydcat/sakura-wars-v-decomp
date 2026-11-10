@@ -593,7 +593,8 @@ static inline u8 *WudGetDev802C(u32 i) {
     s32 level;
     u8 *dev;
     level = OSDisableInterrupts();
-    dev = (i <= 9) ? ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i] : ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
+    if (i <= 9) dev = ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i];
+    else dev = ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
     OSRestoreInterrupts(level);
     return dev;
 }
@@ -7447,14 +7448,16 @@ s32 fn_802CD480(void) {
     s32 i;
 
     if (base[0x6E7]) {
-        for (i = 0; i < 16; i++) {
+        i = 0;
+        do {
             dev = WudGetDev802C(i);
             if (dev[0x59] == 8) {
                 *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
                 fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
                 return 14;
             }
-        }
+            i++;
+        } while (i < 16);
     }
     fn_8034B0C0(base + 0x710);
     if (lbl_805703B0 == 0) {
@@ -8068,12 +8071,9 @@ s32 fn_802CE780(void) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
  M2C_UNK memset(void *,s32,s32);
- u8 *p; void *q; s32 offset; u8 *base; s32 i; s32 level;
- base=lbl_804AA480;
+ u8 *p; void *q; s32 offset; u8 *base=lbl_804AA480; s32 i; s32 level;
  if(base[0xE]==0) {
- i=0;
- offset=0;
- for(;i<16;i++,offset+=0x60) {
+ for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
  if((u32)i<=9) p=base+0xE4+offset;
  else p=base+0x4A4+((u32)i-10)*0x60;
