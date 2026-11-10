@@ -729,8 +729,8 @@ static inline u64 SwapU64Pair(u64 v) {
     u32 *pa = &a;
     u32 *pb = &b;
     a = ((u32 *)&v)[0];
-    b = ((u32 *)&v)[1];
     r.w[1] = __lwbrx(pa, 0);
+    b = ((u32 *)&v)[1];
     r.w[0] = __lwbrx(pb, 0);
     return r.q;
 }
