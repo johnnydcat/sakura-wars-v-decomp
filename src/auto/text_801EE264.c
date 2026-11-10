@@ -3473,7 +3473,7 @@ void fn_801F4FFC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (arg3 != 0) {
             fn_801F4F70(arg0, 10, 1);
         }
-        fn_801F7588(M2C_FIELD(arg0, s32 *, 0x60), arg2, fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34)));
+        fn_801F7588((Arg801F7588)M2C_FIELD(arg0, s32 *, 0x60), arg2, fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34)));
         if (fn_801E61AC(M2C_FIELD(arg0, s32 *, 0x34)) == 2) {
             fn_801E9400(M2C_FIELD(arg0, s32 *, 0x34), 0x17, 1);
             temp = fn_80095D1C(0x1013);
