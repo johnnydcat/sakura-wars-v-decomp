@@ -9782,6 +9782,14 @@ s32 fn_8019773C(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x5C) >= lbl_8057349C;
 }
 
+static inline void ClearFlagsRange977C8(u32 count, u8 *mgr) {
+    void **list = (void **)(mgr + 0x228);
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        M2C_FIELD(list[i], u32 *, 0xA4) &= ~0x01000000;
+    }
+}
 #pragma push
 #pragma opt_common_subs off
 void fn_801977C8(void) {
@@ -18645,7 +18653,7 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
     return 1;
 }
 
-void *fn_801A8EBC(void *arg0) {
+void *fn_801A8EBC(const void *arg0) {
     s32 fn_801A9228(s32);
     s32 fn_8019F8C0(void *);
     s32 fn_80169A2C(s32, s32, s32);
@@ -18683,7 +18691,7 @@ void *fn_801A8EBC(void *arg0) {
     if (flags & 8) return NULL;
     if (flags & 0x800) return NULL;
     if (flags & 0x1000) return NULL;
-    if (Actor_CanPair(arg0, player) == 0) return NULL;
+    if (Actor_CanPair((void *)arg0, player) == 0) return NULL;
     found = NULL;
     {
         void **list;
