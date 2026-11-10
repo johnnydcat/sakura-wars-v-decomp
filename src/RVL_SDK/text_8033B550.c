@@ -1305,6 +1305,8 @@ typedef struct OSMutexThread {
     OSMutex *mutexHead;
     OSMutex *mutexTail;
 } OSMutexThread;
+#ifndef SI_PACKET_DEFINED
+#define SI_PACKET_DEFINED
 typedef struct SiPacket {
     s32 chan;
     void *output;
@@ -1314,6 +1316,7 @@ typedef struct SiPacket {
     void *callback;
     u8 pad18[8];
 } SiPacket;
+#endif
 SiPacket Packet_804F72E0[4];
 static s64 lbl_804F7360[4];
 static s64 TypeTime_804F7380[4];
