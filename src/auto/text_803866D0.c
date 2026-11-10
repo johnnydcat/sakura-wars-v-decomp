@@ -2763,6 +2763,7 @@ static inline void ScaleVecB6B8(f32 *dst, const f32 *src, f32 s, f32 w) {
 #pragma opt_strength_reduction off
 #pragma push
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
     f32 fn_80346AB0(f32 (*)[4]);
     extern const f32 lbl_80575908;
