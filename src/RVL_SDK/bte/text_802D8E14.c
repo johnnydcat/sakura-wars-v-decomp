@@ -3326,9 +3326,6 @@ value=*(u16*)(lbl_804D8ED8+0x4C6);q=BtmFindConnection802DFC58(p+8);
 if(q){*(u16*)(q+0x10E)=value;if(!q[0x11A])fn_802ED4D8(*(u16*)q,value);}
 if(M2C_FIELD(lbl_804D8ED8,void(**)(void*,void*,void*,void*,s32),0x4C8))M2C_FIELD(lbl_804D8ED8,void(**)(void*,void*,void*,void*,s32),0x4C8)(p+8,p+0xE,p+0x11,p+0x110,1);
 }
-static inline void BtmInitConnection802DED80(u8 *p,u16 handle,u8 mode,u8 inUse) {
-p[0x119]=inUse;*(u16*)p=handle;p[0x11A]=mode;*(u16*)(p+4)=0;
-}
 #pragma scheduling on
 void fn_802DED80(void *arg0,void *arg1,void *arg2,s32 arg3,u8 arg4) {
 void *fn_802E0E18();s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
@@ -6787,14 +6784,14 @@ s32 fn_802E822C(s32 arg0,BteArg822C arg1) {
  void *fn_802E0E18();
  u8 fn_802EB944(s32,BteArg944);
  extern u8 lbl_804D8ED8[];
- u32 old;
+ u8 old;
  u8 *p=fn_802E0E18(arg0);
  if(!p)return 5;
  if(p[0x81]&0x40) {lbl_804D8ED8[0x197E]=arg1;return 0;}
  old=p[0x7F];
  if(old==5)return 1;
  p[0x7F]=5;
- if(fn_802EB944(arg0,arg1))return 1;
+ if(((u8(*)(s32,s32))fn_802EB944)(arg0,(u8)arg1))return 1;
  p[0x7F]=old;
  return 3;
 }
