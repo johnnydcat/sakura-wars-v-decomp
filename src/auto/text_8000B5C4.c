@@ -14880,7 +14880,7 @@ u32 bits6; f32 raw6;
 u32 bits7; f32 raw7;
 u32 bits8; f32 raw8;
 u32 bits9; f32 raw9;
-const void *data; s32 remainder,obj; f32 high,low0,low5,low7,low9, numerator, sample, upper5, upper7;
+u8 *data; s32 remainder,obj; f32 high,low0,low5,low7,low9, numerator, sample, upper5, upper7;
 
 if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32*,0x68))<1) goto fail;
 raw1=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc); bits1=__lwbrx(&raw1,0); low0=(*(f32*)&bits1);
@@ -14915,7 +14915,7 @@ M2C_FIELD(arg0,s32*,0x70)=fn_800241D8(M2C_FIELD(arg0,void **,0x28));
 if(!M2C_FIELD(arg0,s32*,0x70))goto fail;
 fn_8036EB8C(M2C_FIELD(lbl_805709A0,s32*,0x28),(u8*)arg0+0x5C,(u8*)arg0+0x60);
 
-data=M2C_FIELD(arg0,void **,0x2c);
+data=(u8*)M2C_FIELD(arg0,void **,0x2c);
 raw3=M2C_FIELD(data,f32*,0x28); bits3=__lwbrx(&raw3,0);
 M2C_FIELD(arg0,f32*,0x54)=(*(f32*)&bits3)*lbl_80571014;
 raw5=M2C_FIELD(data,f32*,0x2c); bits5=__lwbrx(&raw5,0); low5=(*(f32*)&bits5);
@@ -16636,7 +16636,9 @@ void fn_80029C64(void *arg0) {
     } while (i < 3);
 }
 
+#pragma cplusplus on
 void fn_80029CDC(void *arg0, void *arg1, f32 arg2) {
+#pragma cplusplus reset
     M2C_UNK fn_8035E844(s32, f32 *);
     M2C_UNK fn_8035E898(s32, void *);
     M2C_UNK fn_803A1240(void *, void *, void *);
@@ -35474,11 +35476,12 @@ fn_8037E458((u8*)arg0+0x34,M2C_FIELD(arg0,void**,0x60),M2C_FIELD(arg0,u32*,0x64)
 {
 f32 t;
 f32 step;
-f32 one2=lbl_805715C4;
+struct { f32 v; } one2;
 u8 *s;
 u32 k;
-t=lbl_805715C0;step=one2/(M2C_FIELD(arg0,f32*,0x78)-one2);s=M2C_FIELD(arg0,u8**,0x70);
-for(k=0;k<M2C_FIELD(arg0,u32*,0x74);k++,s+=0x4c){if(t>one2)t=one2;fn_8037EAF8((u8*)arg0+0x34,s,t);t+=step;}
+one2.v=lbl_805715C4;
+t=lbl_805715C0;step=one2.v/(M2C_FIELD(arg0,f32*,0x78)-one2.v);s=M2C_FIELD(arg0,u8**,0x70);
+for(k=0;k<M2C_FIELD(arg0,u32*,0x74);k++,s+=0x4c){if(t>one2.v)t=one2.v;fn_8037EAF8((u8*)arg0+0x34,s,t);t+=step;}
 }
 if(M2C_FIELD(arg0,s32*,0x14c))fn_8037EAF8((u8*)arg0+0x34,(u8*)arg0+0x150,lbl_805715CC);
 }
