@@ -14528,7 +14528,7 @@ static inline void Actor_SetRot4_69BC(void *p, const f32 *c, s32 x, s32 y, s32 z
     M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
 }
 
-#pragma scheduling 7400
+#pragma scheduling reset
 void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     s32 fn_8019F2E8(s32, s32, s32);
