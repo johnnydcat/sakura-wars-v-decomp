@@ -48374,12 +48374,3 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  *(s16*)arg3=(s16)(lbl_803CC5F8.scale*(-c*c));
 }
 #pragma global_optimizer reset
-#pragma sdata_threshold 0
-#pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
