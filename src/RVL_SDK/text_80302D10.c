@@ -10347,7 +10347,7 @@ void fn_803153E0(const void *arg0, const void *arg1) {
     p[3] = M2C_FIELD(arg0, u32 *, 8);
     M2C_FIELD((void *)arg0, u32 *, 0) = reg;
 }
-#pragma scheduling on
+#pragma scheduling reset
 #pragma pop
 
 void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32 arg5) {
