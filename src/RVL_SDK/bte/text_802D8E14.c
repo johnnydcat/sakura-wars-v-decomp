@@ -6593,6 +6593,7 @@ s32 fn_802E7D6C(void) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma scheduling 7450
 void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
     void *fn_802E0ED0(void *);
     void *fn_802E0CF8(void *);
@@ -8117,13 +8118,15 @@ s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  fn_802E96E8(p);return 1;
 }
 #pragma pop
+#pragma push
 #pragma scheduling 604
+#pragma opt_lifetimes on
 u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     u8 *a = arg0;
-    BteCommandPacket *p = fn_802D5BC0(2);
-    if (p == NULL) return 0;
+    BteCommandPacket *p;
+    if ((p = fn_802D5BC0(2)) == NULL) return 0;
     p->length = 16;
     p->offset = 0;
     p->opcodeLow = 5;
@@ -8145,7 +8148,9 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     fn_802E96E8(p);
     return 1;
 }
+#pragma opt_lifetimes reset
 #pragma scheduling reset
+#pragma pop
 #pragma push
 #pragma scheduling 7450
 u8 fn_802EB944(s32 a,BteArg944 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);u8 *d;if(!p)return 0;d=p->data;p->len=6;p->offset=0;d[0]=6;d[1]=4;d[2]=3;d[3]=a;d[4]=(u32)a>>8;d[5]=b;fn_802E96E8(p);return 1;}
@@ -8252,14 +8257,15 @@ s32 fn_802EC0E4(BteHandleC0E4 a,s8 b){
 #pragma scheduling 7450
 s32 fn_802EC170(u8 *arg0,s32 arg1,s32 arg2,u32 arg3) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- u8 *p;
- p=fn_802D5BC0(2);
- if((s32)p==0)return 0;
- *(u16*)(p+2)=13;*(u16*)(p+4)=0;
- p[8]=0x19;p[9]=4;p[10]=10;
- p[11]=arg0[5];p[12]=arg0[4];p[13]=arg0[3];p[14]=arg0[2];p[15]=arg0[1];p[16]=arg0[0];
- p[17]=arg1;p[18]=arg2;p[19]=arg3;p[20]=arg3>>8;
- fn_802E96E8(p);return 1;
+ BteCommandHeader *h; u8 *p;
+ h=fn_802D5BC0(2);
+ if((s32)h==0)return 0;
+ p=h->data;
+ h->len=13;h->offset=0;
+ p[0]=0x19;p[1]=4;p[2]=10;
+ p[3]=arg0[5];p[4]=arg0[4];p[5]=arg0[3];p[6]=arg0[2];p[7]=arg0[1];p[8]=arg0[0];
+ p[9]=arg1;p[10]=arg2;p[11]=arg3;p[12]=arg3>>8;
+ fn_802E96E8(h);return 1;
 }
 #pragma scheduling reset
 #pragma scheduling 7400
