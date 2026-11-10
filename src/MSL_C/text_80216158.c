@@ -90,6 +90,9 @@ typedef struct print_format {
     s32 field_width;
     s32 precision;
 } print_format;
+typedef print_format *Double2HexFmt;
+#define DOUBLE2HEX_ARG(f) (&(f))
+#define DOUBLE2HEX_PTR(f) (f)
 typedef struct scan_format {
     u8 suppress;
     u8 field_width_specified;
@@ -4363,6 +4366,7 @@ s32 fn_8021FC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 
     u16 *u16_ptr;
     s32 length;
     s32 num_u16s;
+    const u16 *wide_lits = lbl_8040C088;
     void *__va_arg(va_list, s32);
     const u16 *fn_8021E500(const u16 *, va_list *, wprint_format *);
     u16 *fn_802207D0(u16 *, u32);
@@ -4416,7 +4420,9 @@ u32 strlen(s8 *);
                 temp = format_spec;
                 if ((u16_ptr = fn_8021ECD4(llvalue, &buffer[0x200], &temp)) == 0) goto fail;
             } else {
-                if ((u16_ptr = fn_8021EA90(value, &buffer[0x200], format_spec)) == 0) goto fail;
+                wprint_format temp;
+                temp = format_spec;
+                if ((u16_ptr = fn_8021EA90(value, &buffer[0x200], temp)) == 0) goto fail;
             }
             length = buffer_end - u16_ptr;
             break;
@@ -4445,7 +4451,9 @@ u32 strlen(s8 *);
                 temp = format_spec;
                 if ((u16_ptr = fn_8021ECD4(llvalue, &buffer[0x200], &temp)) == 0) goto fail;
             } else {
-                if ((u16_ptr = fn_8021EA90(value, &buffer[0x200], format_spec)) == 0) goto fail;
+                wprint_format temp;
+                temp = format_spec;
+                if ((u16_ptr = fn_8021EA90(value, &buffer[0x200], temp)) == 0) goto fail;
             }
             length = buffer_end - u16_ptr;
             break;
@@ -4481,7 +4489,7 @@ u32 strlen(s8 *);
 if(format_spec.argument_options==5) {
 u16_ptr=*(u16**)__va_arg(arg,1);
 if(check && !u16_ptr){__msl_runtime_constraint_violation_s(0,0,-1);return -1;}
-if(!u16_ptr)u16_ptr=(u16*)L"";
+if(!u16_ptr)u16_ptr=(u16*)(wide_lits+0x36);
 if(format_spec.alternate_form){length=(u8)*u16_ptr++;if(format_spec.precision_specified&&length>format_spec.precision)length=format_spec.precision;}
 else if(format_spec.precision_specified){u16 *found;length=format_spec.precision;found=fn_8021E4D8(u16_ptr,0,length);if(found)length=found-u16_ptr;}
 else length=fn_80220720(u16_ptr);
@@ -4495,32 +4503,33 @@ else len=strlen((s8*)str);
 if((length=fn_802183B0(buffer,(s8*)str,len))<0)goto fail;u16_ptr=buffer;
 }break;}
         case 'n': {
+            s32 *ptr;
             if (check) {
                 __msl_runtime_constraint_violation_s(0, 0, -1);
                 return -1;
             }
-            u16_ptr = *(u16 **) __va_arg(arg, 1);
+            ptr = *(s32 **) __va_arg(arg, 1);
             switch (format_spec.argument_options) {
             case 0:
-                *(s32 *) u16_ptr = total;
+                *ptr = total;
                 break;
             case 2:
-                *(s16 *) u16_ptr = (s16) total;
+                *(s16 *) ptr = (s16) total;
                 break;
             case 3:
-                *(s32 *) u16_ptr = total;
+                *ptr = total;
                 break;
             case 6:
-                *(s64 *) u16_ptr = total;
+                *(s64 *) ptr = total;
                 break;
             case 7:
-                *(s32 *) u16_ptr = total;
+                *ptr = total;
                 break;
             case 8:
-                *(s32 *) u16_ptr = total;
+                *ptr = total;
                 break;
             case 4:
-                *(s64 *) u16_ptr = total;
+                *(s64 *) ptr = total;
                 break;
             default:
                 break;
