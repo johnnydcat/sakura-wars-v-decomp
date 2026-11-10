@@ -10188,7 +10188,6 @@ s32 fn_8023C3CC(s32 arg0) {
  void fn_8023C960(void *,void *,void *,void *,void *);
  u8 *self=(u8 *)arg0;
  s32 status;
- struct {u8 ready; s32 result;} state;
  if(!M2C_FIELD(self,void **,0x350)) return -1;
  status=fn_8023B5D8(M2C_FIELD(self,void **,0x350));
  if(status==-1) return -1;
@@ -10198,11 +10197,9 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- state.ready=1;
- state.result=0;
- self[0x349]=state.ready;
- M2C_FIELD(self,s32 *,0x34C)=state.result;
- return state.result;
+ self[0x349]=1;
+ M2C_FIELD(self,s32 *,0x34C)=0;
+ return 0;
 }
 #pragma pop
 
@@ -16094,11 +16091,10 @@ static inline void CriSignal80249608(struct ThreadState80249608 *t, s32 *p) {
     M2C_UNK fn_803546C0(s32,s32);
     extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
     s32 enabled;
-    if (t->state != 0x10) {
-        enabled = OSDisableInterrupts(); OSDisableScheduler();
-        p[0x70/4] = 1; fn_803546C0(lbl_8046A1C0[0], lbl_8046A1C4[0]); p[0x70/4] = 0;
-        OSEnableScheduler(); OSRestoreInterrupts(enabled);
-    }
+    if (t->state == 0x10) return;
+    enabled = OSDisableInterrupts(); OSDisableScheduler();
+    p[0x70/4] = 1; fn_803546C0(lbl_8046A1C0[0], lbl_8046A1C4[0]); p[0x70/4] = 0;
+    OSEnableScheduler(); OSRestoreInterrupts(enabled);
 }
 #pragma global_optimizer off
 void fn_80249608(void) {
@@ -38199,12 +38195,12 @@ void fn_8027E224(void *arg0) {
     void fn_8027E31C(void *);
     u8 *temp_r30;
     s32 *temp_r29;
-    s32 temp_r3;
+    u32 temp_r3;
     s32 temp_r4;
     s32 var_r5;
     s32 var_r6;
-    s32 temp_r0;
     s32 var_r0;
+    s32 temp_r0;
 
     temp_r29 = &M2C_FIELD(arg0, s32 *, 0x2674);
     temp_r30 = M2C_FIELD(arg0, u8 **, 0x2670);
@@ -38222,7 +38218,7 @@ void fn_8027E224(void *arg0) {
                 temp_r4 = (s32) arg0 + 0x1FD8;
                 temp_r3 = M2C_FIELD((s32) arg0 + M2C_FIELD(arg0, s32 *, 0x1FEC) * 0x74, s32 *, 0x1408);
                 temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
-                if (temp_r3 >= 0) {
+                if ((s32)temp_r3 >= 0) {
                     var_r0 = temp_r3;
                 }
                 if (var_r0 != -1) {
