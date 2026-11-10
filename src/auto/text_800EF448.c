@@ -286,6 +286,10 @@ static inline void AddPos8013E914(void *p, f32 x, f32 y, f32 z) {
     ActorPos8013E914 *a = (ActorPos8013E914 *)p;
     SetPos8013E914(p, a->x + x, a->y + y, a->z + z, 1.0f);
 }
+static inline f32 PosLen8013E914(void *p) {
+    f32 fn_803A1194(void *);
+    return fn_803A1194(&((ActorPos8013E914 *)p)->x);
+}
 static inline void SetPosV8013E914(void *p, const f32 *v) {
     M2C_FIELD(p, f32 *, 0xBC) = v[0];
     M2C_FIELD(p, f32 *, 0xC0) = v[1];
@@ -43105,7 +43109,7 @@ extern "C" void fn_8013E914(void *arg0) {
                 fn_803A1100(&t, &t);
                 fn_803A12B0(&t, &t, scale);
                 t.y *= 0.5f;
-                d = M2C_FIELD(p, f32 *, 0xBC) * M2C_FIELD(p, f32 *, 0xBC) + M2C_FIELD(p, f32 *, 0xC4) * M2C_FIELD(p, f32 *, 0xC4);
+                d = ((ActorPos8013E914 *)p)->x * ((ActorPos8013E914 *)p)->x + ((ActorPos8013E914 *)p)->z * ((ActorPos8013E914 *)p)->z;
                 if (M2C_FIELD(arg0, s32 *, 0x38) & 1) {
                     AddPos8013E914(p, t.x, t.y, 0.0f);
                     if (fn_8013F3E0(arg0, p) != 0 && d >= 136000.0f) {
