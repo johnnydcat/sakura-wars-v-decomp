@@ -82,11 +82,10 @@ void *fn_802056EC(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-static inline void Timer_Init57B0(void *t, f32 v) {
-    s32 zero = 0;
+static inline void Timer_Init57B0(void *t, f32 v, s32 id) {
     M2C_FIELD(t, f32 *, 4) = v;
-    M2C_FIELD(t, s32 *, 8) = -1;
-    M2C_FIELD(t, s32 *, 0) = zero;
+    M2C_FIELD(t, s32 *, 8) = id;
+    M2C_FIELD(t, s32 *, 0) = 0;
 }
 
 #pragma opt_common_subs off
