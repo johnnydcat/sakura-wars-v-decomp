@@ -6,6 +6,10 @@ extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
 
 
+static inline void SetHandler8036E(void *obj, void *fn, s32 ctx) {
+ M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = fn;
+ M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = ctx;
+}
 typedef struct { u32 words[20]; } PadExtension80;
 static inline f32 DeltaLenSq(const void *a, const void *b, f32 *delta) {
  const f32 *p=(const f32*)a,*q=(const f32*)b;
@@ -2791,6 +2795,7 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     register f32 temp_f3;
     unsigned long temp_r5;
     f32 temp_f4;
+    f32 *p;
 
     temp_f3 = (f32) farg1;
     temp_r5 = M2C_FIELD(arg0, u32 *, 0x60);
@@ -2798,7 +2803,8 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    M2C_FIELD((s32)arg0, f32 *, 0x68) = (f32) farg1;
+    p = (f32 *)((u8 *)arg0 + 0x68);
+    *p = farg1;
     if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
@@ -12669,7 +12675,6 @@ s32 fn_8037D510(s32 arg0, s32 arg1, s32 arg2, s32 name) {
     u32 hdr;
     u32 rem;
     u8 *blk;
-    s32 len;
 
     if (heap == NULL) {
         fn_80379EB8(lbl_803DA3E8 + 0x17, name);
@@ -12684,33 +12689,31 @@ s32 fn_8037D510(s32 arg0, s32 arg1, s32 arg2, s32 name) {
         fn_80379DBC(lbl_803DA3E8 + 0x30, name);
         return 0;
     }
-    blk = heap + hdr;
-    len = (heap + size) - blk;
-    blk -= 0x30;
-    *(s32 *)(heap + 0x4) = 0xC;
+    blk = heap + hdr - 0x30;
     *(s32 *)(heap + 0x0) = 0x42485A49;
+    *(s32 *)(heap + 0x4) = 0xC;
     *(u8 **)(heap + 0x8) = heap;
     *(u32 *)(heap + 0xC) = size;
     *(u32 *)(heap + 0x10) = align;
-    *(u8 **)(heap + 0x18) = blk;
     *(u8 **)(heap + 0x14) = blk;
+    *(u8 **)(heap + 0x18) = blk;
+    *(s32 *)(heap + 0x1C) = 0;
     *(s32 *)(heap + 0x20) = 1;
+    *(s32 *)(heap + 0x24) = 0;
     *(s32 *)(heap + 0x28) = 1;
     *(s32 *)(heap + 0x2C) = name;
-    *(s32 *)(heap + 0x34) = 0x10;
-    *(s32 *)(heap + 0x1C) = 0;
-    *(s32 *)(heap + 0x24) = 0;
     *(s32 *)(heap + 0x30) = 0;
-    *(s32 *)(blk + 0x4) = 0;
+    *(s32 *)(heap + 0x34) = 0x10;
     *(s32 *)(blk + 0x0) = 0x485A49;
+    *(s32 *)(blk + 0x4) = 0;
     *(s32 *)(blk + 0x8) = 0;
     *(s32 *)(blk + 0xC) = 0;
     *(s32 *)(blk + 0x10) = 0;
     *(s32 *)(blk + 0x14) = 0;
     *(u8 **)(blk + 0x18) = heap;
-    *(s32 *)(blk + 0x1C) = len;
-    *(s32 *)(blk + 0x24) = 0;
+    *(s32 *)(blk + 0x1C) = (u32)(heap + size) - (u32)(blk + 0x30);
     *(s32 *)(blk + 0x20) = 0;
+    *(s32 *)(blk + 0x24) = 0;
     *(s32 *)(blk + 0x28) = 0;
     *(s32 *)(blk + 0x2C) = 0;
     return 1;
@@ -13260,7 +13263,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
-    Key58 *src;
+    const Key58 *src;
     Key58 *dst;
     u32 i;
 
@@ -13272,7 +13275,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         return 0;
     }
-    src = (Key58 *)arg1;
+    src = (const Key58 *)arg1;
     for (i = 0; i != (u32)arg2; i++, src++) {
         dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
         dst->f0 = src->f0;
@@ -13382,11 +13385,11 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *a = (f32 *)arg2;
     f32 *b = (f32 *)arg3;
     f32 t = (a[0] - p[0]) / (lbl_805757D8 * (b[0] - p[0]));
-    f32 c = lbl_805757DC;
-    f32 f = lbl_805757F0;
-    f32 w = lbl_805757EC - t;
-    f32 scale = lbl_805757D0 - p[0x11];
-    f32 d, e;
+    f32 c, w, f, scale, d, e;
+    c = lbl_805757DC;
+    w = lbl_805757EC - t;
+    f = lbl_805757F0;
+    scale = lbl_805757D0 - p[0x11];
 
     d = b[2] - p[2];
     e = a[2] - p[2];
@@ -15967,8 +15970,8 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
 *(void*volatile*)&s.a=(void*)lbl_80439B48;
-s.b=lbl_8056B740;
-*(void*volatile*)&s.result=NULL;
+*(void*volatile*)&s.b=lbl_8056B740;
+*(void*volatile*)&s.result=(void*)s.zero1;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
@@ -16537,7 +16540,6 @@ void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
             fn_8038E4B0(arg3);
         }
         fn_80384504(arg0, arg1, arg2, arg3, arg4);
-        return;
     }
 }
 #pragma peephole reset
