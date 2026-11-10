@@ -594,7 +594,7 @@ struct V4 {
 typedef struct SphereC92AC { struct V4 center; f32 radius; } SphereC92AC;
 struct V4 fn_803A11D0(const struct V4 *, s32);
 M2C_UNK fn_803A1240(struct Quat *, s32, s32);
-static inline struct V4 V4_Make(f32 x, f32 y, f32 z, f32 w) { struct V4 r; r.x=x; r.y=y; r.z=z; r.w=w; return r; }
+static inline void V4_Set(struct V4 *d, f32 x, f32 y, f32 z, f32 w) { d->x=x; d->y=y; d->z=z; d->w=w; }
 static inline struct V4 V4_NegateXYZ(const struct V4 *v) { struct V4 r; r.x=-v->x; r.y=-v->y; r.z=-v->z; r.w=v->w; return r; }
 static inline void V4_CopyFloats(struct V4 *d, const struct V4 *s) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;d->x=x;d->y=y;d->z=z;d->w=w; }
 static inline void V4_CopyFloatsOrdered(struct V4 *d, const struct V4 *s) { f32 x,y,z,w; x=s->x;y=s->y;z=s->z;w=s->w;*(volatile f32 *)&d->x=x;*(volatile f32 *)&d->y=y;*(volatile f32 *)&d->z=z;*(volatile f32 *)&d->w=w; }
@@ -31046,7 +31046,8 @@ extern f32 lbl_80573868,lbl_8057386C,lbl_80573870;
 s32 params[5];
 struct V4 direction,position,temp;
 void *gfx;
-u32 count,j;
+u32 j,count;
+s32 offset1;
 s32 offset;
 void *camera,*p,*entry,*owner;
 s32 id;
@@ -31057,8 +31058,8 @@ count=M2C_FIELD(p,u32*,0x1C0);
 fn_8019B1C4();
 {
 u32 i;
-for(i=0,offset=0;i<count;offset+=4,i++) {
-p=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+offset,void**,0x34);
+for(i=0,offset1=0;i<count;offset1+=4,i++) {
+p=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+offset1,void**,0x34);
 if(M2C_FIELD(p,u32*,0xB0)&0x400) fn_801B1968(p);
 }
 }
@@ -34429,7 +34430,7 @@ cand.z=z;
 cand.w=one;
 if(cand.y>out.y){out.y=cand.y;M2C_FIELD(arg0,s32*,0x4C8)=M2C_FIELD(item,s32*,0x90);}
 }
-V4_CopyFloatsOrdered((struct V4*)arg1,&out);
+*(struct Quat*)arg1=*(struct Quat*)&out;
 fn_80174E6C(obj,-1);}
 } else {
 fn_803787CC(&center,((struct V4*)arg1),(u8*)fn_801C116C((void*)arg0)+0x70);
@@ -34439,7 +34440,7 @@ resource=fn_801C116C((void*)arg0)+32;fn_803A1018((f32*)&dir,&delta,resource);
 e=V4_NegateXYZ(&dir);V4_CopyFloats(&dir,&e);
 fn_803A1100((struct Quat*)&dir,(struct Quat*)&dir);
 f=V4_Scale(&dir,M2C_FIELD(fn_801C1198((void*)arg0),f32*,0x20));
-g=V4_Sub(&center,&f);V4_CopyFloatsOrdered(((struct V4*)arg1),&g);
+g=V4_Sub(&center,&f);V4_CopyFloats(((struct V4*)arg1),&g);
 }
 if(((struct V4*)arg2)){((struct V4*)arg2)->x=center.x;((struct V4*)arg2)->y=center.y;((struct V4*)arg2)->z=center.z;((struct V4*)arg2)->w=center.w;}
 if(lbl_805738BC==dir.x && lbl_805738BC==dir.y && lbl_805738BC==dir.z){if(M2C_FIELD(arg0,s32*,0x94)==0x4E3A)dir.x=lbl_805738C0;else dir.z=lbl_805738C8;}
