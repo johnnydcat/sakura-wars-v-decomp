@@ -11183,18 +11183,6 @@ s32 fn_802F3688(u32 arg0) {
     return 1;
 }
 
-static inline u16 fn_802F36F8_timeout(void *arg0, u8 r) {
-    if (r == 1) {
-        M2C_FIELD(arg0, s32 *, 4) = 5;
-        return 0x1E;
-    }
-    if (r == 0) {
-        M2C_FIELD(arg0, s32 *, 4) = 5;
-        return 0xFFFF;
-    }
-    return 1;
-}
-
 #pragma push
 #pragma scheduling 7400
 void fn_802F36F8(void *arg0) {
@@ -11232,11 +11220,11 @@ void fn_802F36F8(void *arg0) {
             u8 r = (u8)fn_802E822C(M2C_FIELD(arg0, u16 *, 0x28), 0x13);
             u16 v;
             if (r == 1) {
-                M2C_FIELD(arg0, s32 *, 4) = 5;
                 v = 0x1E;
-            } else if (r == 0) {
                 M2C_FIELD(arg0, s32 *, 4) = 5;
+            } else if (r == 0) {
                 v = 0xFFFF;
+                M2C_FIELD(arg0, s32 *, 4) = 5;
             } else {
                 v = 1;
             }
@@ -11246,7 +11234,6 @@ void fn_802F36F8(void *arg0) {
         }
     }
 }
-#pragma pop
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
