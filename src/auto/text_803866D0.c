@@ -2958,10 +2958,10 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 spA;
-    u16 sp8;
     u16 a;
     u16 b;
+    u16 spA;
+    u16 sp8;
     s32 i;
     u16 *p;
 
@@ -16876,6 +16876,7 @@ checked_command: if(!valid) break;
 #pragma push
 #pragma dont_inline off
 #pragma use_lmw_stmw on
+#pragma scheduling 604
 void fn_803A8004(void *arg0, u8 *data, u32 size) {
     u8 buf[0x4008];
     VifStateA9C20 s;
@@ -17649,18 +17650,21 @@ return valid;
 #pragma opt_common_subs off
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
-const u8 *p,*src; u8 *dst; s32 *values;
+const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
 s32 kind,num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
 u32 hdr,low,mask;
 if(count>0) {
 if(!data) return 0;
+rowv=(s32*)((u8*)state+0x2C);
+colv=(s32*)((u8*)state+0x40);
 M2C_FIELD(state,const u8 **,0x54)=data; M2C_FIELD(state,u32*,0x58)=count*4;
 M2C_FIELD(state,const u8 **,0x5C)=data; M2C_FIELD(state,const u8 **,0x60)=data;
 do {
 p=M2C_FIELD(state,const u8 **,0x5C); word=*(u32*)p; hdr=__lwbrx(&word,0);
-num=(hdr>>16)&255; M2C_FIELD(state,s32*,0x64)=hdr&0x7F000000; M2C_FIELD(state,u32*,0x6C)=hdr&65535;
+low=hdr&65535; kind=hdr&0x7F000000; num=(hdr>>16)&255;
+M2C_FIELD(state,s32*,0x64)=kind; M2C_FIELD(state,u32*,0x6C)=low;
 if(!num)num=256;
-kind=M2C_FIELD(state,s32*,0x64); M2C_FIELD(state,s32*,0x68)=num;
+M2C_FIELD(state,s32*,0x68)=num;
 switch(kind) {
 case 0: p+=4;goto success;
 case 0x01000000: low=M2C_FIELD(state,u32*,0x6C); M2C_FIELD(state,s32*,8)=1; M2C_FIELD(state,s32*,0)=low&255; M2C_FIELD(state,s32*,4)=(low>>8)&255; p+=4; goto success;
@@ -17696,11 +17700,11 @@ M2C_FIELD(state,u8*,38)=(mask>>28)&3;
 M2C_FIELD(state,u8*,39)=(mask>>30)&3;
 M2C_FIELD(state,s32*,0x28)=1; p+=8;goto success;
 case 0x30000000:
-src=p;dst=(u8*)state;values=(s32*)((u8*)state+0x2C);
+src=p;dst=(u8*)state;values=rowv;
 for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; M2C_FIELD(dst,u32*,0x2C)=rowWord;dst+=4; *values++=__lwbrx(&rowWord,0); }
 M2C_FIELD(state,s32*,0x3C)=1;p+=20;goto success;
 case 0x31000000:
-src=p;dst=(u8*)state;values=(s32*)((u8*)state+0x40);
+src=p;dst=(u8*)state;values=colv;
 for(i=0;i<4;i++){ src+=4; colWord=*(u32*)src; M2C_FIELD(dst,u32*,0x40)=colWord;dst+=4; *values++=__lwbrx(&colWord,0); }
 M2C_FIELD(state,s32*,0x50)=1;p+=20;goto success;
 case 0x4A000000:p+=4; p+=num*8;goto success;
@@ -17715,20 +17719,21 @@ out[0]=kind&0x10000000;out[1]=kind&0x0F000000;
 vn=(u32)kind>>26&3;vl=(u32)kind>>24&3;out[2]=vn;out[3]=vl;
 out[4]=low&0x8000;out[5]=low&0x4000;out[6]=low&1023;out[7]=(low<<2)&0xFFC;out[8]=n;
 bytes=UnpackStateBytesA9C20(state,vn,vl,n);
+outp=out;
 switch(out[1]){
-case 0:fn_803A2EE8((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
-case 16777216:fn_803A2EFC((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
-case 33554432:fn_803A2F10((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
-case 67108864:fn_803A2F24((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
-case 83886080:fn_803A2F38((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
-case 100663296:fn_803A2F4C((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
-case 134217728:fn_803A2F60((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
-case 150994944:fn_803A2F74((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
-case 167772160:fn_803A2F88((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
-case 201326592:fn_803A2F9C((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
-case 218103808:fn_803A2FB0((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
-case 234881024:fn_803A2FC4((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
-case 251658240:fn_803A2FD8((s32)&M2C_FIELD(state,u8*,0x70),(s32)state,(s32)out,(s32)p);break;
+case 0:fn_803A2EE8(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
+case 16777216:fn_803A2EFC(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
+case 33554432:fn_803A2F10(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
+case 67108864:fn_803A2F24(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
+case 83886080:fn_803A2F38(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
+case 100663296:fn_803A2F4C(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
+case 134217728:fn_803A2F60(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
+case 150994944:fn_803A2F74(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
+case 167772160:fn_803A2F88(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
+case 201326592:fn_803A2F9C(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
+case 218103808:fn_803A2FB0(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
+case 234881024:fn_803A2FC4(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
+case 251658240:fn_803A2FD8(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
 }
 p+=4;if(bytes>0)p+=bytes;goto success;
 }
@@ -19688,7 +19693,7 @@ extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
     } else {
         data = lbl_8056FC10;
     }
-    reader->read(data + reader->unk8);
+    return reader->read(data + reader->unk8);
 }
 #pragma optimization_level reset
 #pragma peephole reset
