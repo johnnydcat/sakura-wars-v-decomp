@@ -17906,3 +17906,4 @@ void *fn_802E0E18(void *arg0) {
 #pragma dont_inline reset
 extern u8 lbl_8041A9E0[], lbl_8041A9F4[];
 extern u8 lbl_8041F494[], lbl_8041F718[];
+typedef struct BteRange802E4AAC { u16 v[5]; } BteRange802E4AAC;
