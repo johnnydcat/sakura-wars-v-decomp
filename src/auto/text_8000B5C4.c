@@ -4915,7 +4915,7 @@ void fn_80011C48(void) {
 }
 
 void fn_80011C4C(void) {
-    M2C_UNK fn_80014458(s32);
+    void fn_80014458(s32);
     extern s32 lbl_8056FCF0;
     fn_80014458(lbl_8056FCF0);
 }
@@ -5261,16 +5261,13 @@ extern "C" s32 fn_800120F4(s32 arg0) {
     s32 i;
     u32 temp_r3;
     u32 len;
-    u32 p;
-    char *q;
-
+    char *p;
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
-    q = sp8;
-    p = (u32) sp8;
     len = strlen(sp8);
-    ((char *)(len + p))[-4] = '\0';
-    temp_r3 = fn_800145BC(q);
+    p = sp8;
+    ((char *)(len + (u32)p))[-4] = '\0';
+    temp_r3 = fn_800145BC(p);
     for (i = 0; i < 0x180; i++) {
         if (temp_r3 == lbl_8043B348[i]) {
             var_r31 = lbl_803B5D08[i].c;
@@ -18450,7 +18447,7 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  s32 changed;
  u32 flag;
  void *data;
- f32 raw,t,scale,curve,duration;
+ f32 t,raw,scale,curve,duration;
  u32 shape;
  extern const f32 lbl_80571104;
  if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
