@@ -437,6 +437,7 @@ typedef struct CollVec4 {
     f32 z;
     f32 w;
 } CollVec4;
+static inline f32 CollLenSq(const CollVec4 *v) { return v->x * v->x + v->y * v->y + v->z * v->z; }
 static inline void SetCollisionVector(CollVec4 *dst, f32 w, f32 z, f32 y, f32 x) { dst->x=x;dst->y=y;dst->z=z;dst->w=w; }
 static inline void CopyCollisionVectorRef(CollVec4 *dst, const CollVec4 *src) { f32 w,z,y,x; x=src->x;y=src->y;z=src->z;w=src->w;dst->x=x;dst->y=y;dst->z=z;dst->w=w; }
 static inline void CopyCollisionVector(CollVec4 *dst, f32 x, f32 y, f32 z, f32 w) { dst->x=x;dst->y=y;dst->z=z;dst->w=w; }
@@ -1441,10 +1442,9 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1F4), u64 *, 0x60) & 0xA00) {
                 if (M2C_FIELD(arg0, s32 *, 0x214) != 0) {
                     f = lbl_805756A8;
-                    count = 0;
                     M2C_FIELD(arg0, s32 *, 0x214)--;
-                    lbl_805709D8 = count;
-                    lbl_805709D4 = count;
+                    lbl_805709D8 = 0;
+                    lbl_805709D4 = 0;
                     M2C_FIELD(arg0, f32 *, 0x218) = f;
                 }
             }
