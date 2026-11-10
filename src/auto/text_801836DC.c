@@ -20515,16 +20515,6 @@ static inline void SyncFromSrcAC8C0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
 }
 
-static inline void InitTailAC8C0(void *arg0, f32 one, f32 w) {
-    M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
-    M2C_FIELD(arg0, f32 *, 0x4D0) = one;
-    M2C_FIELD(arg0, s32 *, 0x4D4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4D8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4DC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4E0) = 0;
-    M2C_FIELD(arg0, f32 *, 0x4E4) = w;
-}
-
 #pragma push
 #pragma scheduling 604
 void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
