@@ -285,10 +285,18 @@ static inline void *Actor_MotionEntry(const void *p, s32 id) {
     return M2C_FIELD(table, u8 **, 0x1C) + index * 12;
 }
 static inline void *Actor_SwapMotion(void *p, s32 id) {
-    void *prev = M2C_FIELD(p, void **, 0x1BC);
+    void *table = M2C_FIELD(p, void **, 0x21C);
     void *next;
-    next = Actor_MotionEntry(p, id);
-    M2C_FIELD(p, void **, 0x1C0) = prev;
+    u32 index;
+    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
+    if (!table) {
+        next = NULL;
+    } else {
+        index = fn_801B2D10(p, id);
+        table = M2C_FIELD(p, void **, 0x21C);
+        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
+        else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
+    }
     M2C_FIELD(p, void **, 0x1BC) = next;
     return M2C_FIELD(p, void **, 0x1BC);
 }
