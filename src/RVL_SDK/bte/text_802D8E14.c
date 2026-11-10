@@ -3297,7 +3297,7 @@ if(*(u16*)(lbl_804D8ED8+0x4C4))fn_802DF548(p+8,(u16*)(lbl_804D8ED8+0x4C4));
 BtmSetLinkPolicy802DFC58(p+8,*(u16*)(lbl_804D8ED8+0x4C6));
 if(M2C_FIELD(lbl_804D8ED8,void(**)(void*,void*,void*,void*,s32),0x4C8))M2C_FIELD(lbl_804D8ED8,void(**)(void*,void*,void*,void*,s32),0x4C8)(p+8,p+0xE,p+0x11,p+0x110,1);
 }
-#pragma scheduling on
+#pragma scheduling 604
 void fn_802DED80(void *arg0,void *arg1,void *arg2,s32 arg3,u8 arg4) {
 void *fn_802E0E18();s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
 void fn_802E4A5C(s32);u8 fn_802EC2E8(u16);u8 fn_802EC364(u16);s32 fn_802EC3E0(u32);
@@ -10091,7 +10091,7 @@ void fn_802F10B8(void) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma scheduling 7450
 u8 fn_802F10E4(s32 arg0, void *arg1) {
 void *fn_802F6AB0(u32);
 void *fn_802F6A54(s32);
@@ -10110,7 +10110,7 @@ if(!p) { p=fn_802F6A54(arg0); if(!p) {
 if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,"L2CAP - no RCB available, PSM: 0x%04x",arg0);
 return 0;
 }}
-*(BteCallbacks10 *)((u8*)p+4)=*(BteCallbacks10 *)arg1;
+*(BteCallbacks10 *)((u8*)p+4)=*(const BteCallbacks10 *)arg1;
 return 1;
 }
 #pragma pop
@@ -11220,11 +11220,11 @@ void fn_802F36F8(void *arg0) {
             u8 r = (u8)fn_802E822C(M2C_FIELD(arg0, u16 *, 0x28), 0x13);
             u16 v;
             if (r == 1) {
+                M2C_FIELD(arg0, s32 *, 4) = 5;
                 v = 0x1E;
-                M2C_FIELD(arg0, s32 *, 4) = 5;
             } else if (r == 0) {
-                v = 0xFFFF;
                 M2C_FIELD(arg0, s32 *, 4) = 5;
+                v = 0xFFFF;
             } else {
                 v = 1;
             }
@@ -17139,7 +17139,7 @@ void fn_80301DC8(ConnEntry *conn) {
 }
 
 #pragma scheduling on
-#pragma scheduling 750
+#pragma scheduling 7400
 u8 *fn_80301E00(u8 *arg0,u16 *arg1,u16 arg2) {
  u8 *p; u16 length; u16 i;
  if(arg1) length=arg2*3; else length=5;
@@ -17242,7 +17242,7 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 u8 *fn_80302260(u8 *arg0, u32 limit, u16 *out) {
-u32 len; u32 type; u32 size; u8 entry_size; u8 header; u8 *end; int i; u8 *p;
+u32 len; u32 type; u32 size; u32 entry_size; u8 header; u8 *end; int i; u8 *p;
 p=arg0+1; *out=0; type=*arg0 >> 3; size=*arg0&7; if (type!=6) return 0;
 switch (size) { case 1: len=2; break; case 2: len=4; break; case 4: len=16; break; case 5: len=*p++; break; case 6: len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; }
 if(len>=limit)return 0; end=p+len;
