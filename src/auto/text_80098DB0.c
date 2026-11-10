@@ -5,8 +5,8 @@ typedef struct { s32 a, b, c; } Triple98;
 extern u8 lbl_803EB120[];
 extern Triple98 lbl_803C9750;
 typedef struct { s32 id; void *ptr; Triple98 v; } Entry98;
-typedef struct { Entry98 e[10]; } Table98;
-Table98 lbl_803EB120_t;
+typedef struct { Entry98 e[10]; u8 pad[0x50]; } Table98;
+Table98 lbl_803EB120_t = { { { 1 } } };
 static Triple98 lbl_803EB238 = { 1, 1, 1 };
 static Triple98 lbl_803EB244 = { 1, 1, 1 };
 static Triple98 lbl_803EB250 = { 1, 1, 1 };
@@ -22,25 +22,15 @@ static Triple98 lbl_803EB298 = { 1, 1, 1 };
 #pragma peephole off
 #pragma global_optimizer off
 void fn_80098DB0(void) {
-    Triple98 *d = (Triple98 *)(lbl_803EB120 + 0);
-    Triple98 *p0=(Triple98 *)(lbl_803EB120 + 280);
-    Triple98 *p1=(Triple98 *)(lbl_803EB120 + 292);
-    Triple98 *p2=(Triple98 *)(lbl_803EB120 + 304);
-    Triple98 *p3=(Triple98 *)(lbl_803EB120 + 316);
-    Triple98 *p4=(Triple98 *)(lbl_803EB120 + 328);
-    Triple98 *p5=(Triple98 *)(lbl_803EB120 + 340);
-    Triple98 *p6=(Triple98 *)(lbl_803EB120 + 352);
-    Triple98 *p7=(Triple98 *)(lbl_803EB120 + 364);
-    Triple98 *p8=(Triple98 *)(lbl_803EB120 + 376);
-    *(Triple98 *)((u8 *)d + 8) = *p0;
-    *(Triple98 *)((u8 *)d + 28) = *p1;
-    *(Triple98 *)((u8 *)d + 48) = *p2;
-    *(Triple98 *)((u8 *)d + 68) = *p3;
-    *(Triple98 *)((u8 *)d + 88) = *p4;
-    *(Triple98 *)((u8 *)d + 108) = *p5;
-    *(Triple98 *)((u8 *)d + 128) = *p6;
-    *(Triple98 *)((u8 *)d + 148) = *p7;
-    *(Triple98 *)((u8 *)d + 168) = *p8;
-    *(Triple98 *)((u8 *)d + 188) = lbl_803C9750;
+    lbl_803EB120_t.e[0].v = lbl_803EB238;
+    lbl_803EB120_t.e[1].v = lbl_803EB244;
+    lbl_803EB120_t.e[2].v = lbl_803EB250;
+    lbl_803EB120_t.e[3].v = lbl_803EB25C;
+    lbl_803EB120_t.e[4].v = lbl_803EB268;
+    lbl_803EB120_t.e[5].v = lbl_803EB274;
+    lbl_803EB120_t.e[6].v = lbl_803EB280;
+    lbl_803EB120_t.e[7].v = lbl_803EB28C;
+    lbl_803EB120_t.e[8].v = lbl_803EB298;
+    lbl_803EB120_t.e[9].v = lbl_803C9750;
 }
 #pragma pop
