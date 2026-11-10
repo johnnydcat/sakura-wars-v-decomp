@@ -285,8 +285,11 @@ static inline void *Actor_MotionEntry(const void *p, s32 id) {
     return M2C_FIELD(table, u8 **, 0x1C) + index * 12;
 }
 static inline void *Actor_SwapMotion(void *p, s32 id) {
-    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
-    M2C_FIELD(p, void **, 0x1BC) = Actor_MotionEntry(p, id);
+    void *prev = M2C_FIELD(p, void **, 0x1BC);
+    void *next;
+    next = Actor_MotionEntry(p, id);
+    M2C_FIELD(p, void **, 0x1C0) = prev;
+    M2C_FIELD(p, void **, 0x1BC) = next;
     return M2C_FIELD(p, void **, 0x1BC);
 }
 static inline void *Actor_MotionRes(void *p, s32 id) {
@@ -22471,9 +22474,9 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
         var_f30 = lbl_80573648;
         var_f30 = var_f30 > temp_f0_2 ? var_f30 : temp_f0_2;
         if ((s32) M2C_FIELD(M2C_FIELD(arg1, void **, 0x238), s32 *, 0x328) == 1) {
-            var_f29 = M2C_FIELD(temp_r30, f32 *, 0x14);
+            var_f29_2 = M2C_FIELD(temp_r30, f32 *, 0x14);
         } else {
-            var_f29 = *(f32 *) ((u8 *) temp_r30 + (arg4 * 4));
+            var_f29_2 = *(f32 *) ((u8 *) temp_r30 + (arg4 * 4));
         }
         if (arg5 != 0) {
             var_f1 = fn_8039E128(M2C_FIELD(temp_r30, f32 *, 0x34));
@@ -22482,7 +22485,7 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
         } else {
             var_f1 = lbl_80573638;
         }
-        temp_f0 = (var_f31 * (var_f30 * var_f29)) + var_f1;
+        temp_f0 = (var_f31 * (var_f30 * var_f29_2)) + var_f1;
         var_f29 = temp_f0 * M2C_FIELD(M2C_FIELD(arg2, void **, 0x238), f32 *, 0x380);
         var_f29 = -var_f29;
         break;
@@ -22967,9 +22970,7 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, u32 *, 0x1B4) = id;
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
     fn_801B39C0(arg0, old);
-    M2C_FIELD(arg0, void **, 0x1C0) = M2C_FIELD(arg0, void **, 0x1BC);
-    M2C_FIELD(arg0, void **, 0x1BC) = Actor_MotionEntry((void *)arg0, id);
-    if (M2C_FIELD(arg0, void **, 0x1BC) == NULL) {
+    if (Actor_SwapMotion((void *)arg0, id) == NULL) {
         return 0;
     }
     zero = lbl_80573674;
