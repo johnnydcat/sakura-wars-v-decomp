@@ -32318,7 +32318,7 @@ extern "C" void *fn_801CE0D8(void);
 #pragma opt_lifetimes off
 extern "C" void fn_801C4BD0(void *arg0, u32 arg1) {
 extern const char lbl_803C4670[];
-extern f32 lbl_8057386C;
+extern F32C801C lbl_8057386C;
 extern s32 lbl_8056FF6C;
 
 void *obj;
