@@ -16086,10 +16086,6 @@ s32 fn_803A62DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma opt_propagation off
-typedef struct { f32 r, g, b, a; } Col803A6394;
-static inline u32 PackColor803A6394(const Col803A6394 *c, f32 k) {
-    return ((((s32)(k * c->g) & 0xFF) << 8) | ((s32)(k * c->r) & 0xFF)) | (((s32)(k * c->a) << 24) | (((s32)(k * c->b) & 0xFF) << 16));
-}
 M2C_UNK fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
     extern const f32 lbl_80575C38;
     void fn_8039EBFC();
