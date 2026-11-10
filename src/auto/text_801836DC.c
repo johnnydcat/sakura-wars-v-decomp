@@ -262,8 +262,11 @@ static inline u8 *Motion_Part(const void *set, u8 index) {
     if (index >= M2C_FIELD(set, u8 *, 9)) return NULL;
     return M2C_FIELD(set, u8 **, 4) + index * 12;
 }
-static inline void Motion_SegApplyFloats(const void *actor, const void *seg) {
+static inline void Model_SetParam(u8 *model, s32 i, f32 v) {
     M2C_UNK fn_8038DC5C(void *, s32, f32);
+    fn_8038DC5C(model + 0x40, i, v);
+}
+static inline void Motion_SegApplyFloats(const void *actor, const void *seg) {
     s32 off;
     s32 i;
     if (M2C_FIELD(seg, s32 *, 0) != 0) {
