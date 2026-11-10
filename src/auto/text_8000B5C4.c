@@ -3967,6 +3967,12 @@ return 0;
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma dont_inline on
+#pragma cplusplus on
+#pragma dont_inline on
+#pragma cplusplus on
+#pragma dont_inline on
+#pragma cplusplus on
+#pragma dont_inline on
 extern "C" s32 fn_80010514(const void *arg0) {
  void fn_80379EB8(u8 *, ...);
  M2C_UNK fn_8000ECA8(const void *, ...);
@@ -3985,17 +3991,12 @@ extern "C" s32 fn_80010514(const void *arg0) {
  extern const f32 lbl_80570CE0;
  struct { const u8 *name; s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; s32 g; } info;
  u32 size;
- s32 n = M2C_FIELD(arg0, s32 *, 0x40) + 1;
- s32 a = M2C_FIELD(arg0, s32 *, 0x48) * 0x30 + 0x4C;
- s32 b = M2C_FIELD(arg0, s32 *, 0x44);
- s32 x = M2C_FIELD(arg0, s32 *, 0x34);
- s32 y = M2C_FIELD(arg0, s32 *, 0x38);
  lbl_8056FC98 = 0;
  lbl_8056FC9C = 0;
- lbl_8056FC90 = x;
- lbl_8056FC94 = y;
- size = n * 0x3C;
- size += b * a + 0x10D0;
+ lbl_8056FC90 = M2C_FIELD(arg0, s32 *, 0x34);
+ lbl_8056FC94 = M2C_FIELD(arg0, s32 *, 0x38);
+ size = (M2C_FIELD(arg0, s32 *, 0x40) + 1) * 0x3C;
+ size = size + M2C_FIELD(arg0, s32 *, 0x44) * (M2C_FIELD(arg0, s32 *, 0x48) * 0x30 + 0x4C) + 0x10D0;
  fn_8000ECA8(lbl_803B3F30, size, fn_8000F60C(3));
  if (size > fn_8000F60C(3)) {
   fn_80379EB8((u8 *)lbl_803B3F30 + 0x2F);
@@ -4020,6 +4021,9 @@ extern "C" s32 fn_80010514(const void *arg0) {
  return 1;
 #pragma dont_inline reset
 }
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -13722,7 +13726,8 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
 }
 
 #pragma opt_strength_reduction reset
-M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
+#pragma cplusplus off
+M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, const void *arg3, s32 arg4) {
  M2C_UNK fn_8039E338(s32,s32,s32);
  M2C_UNK fn_8039E544();
  M2C_UNK fn_8039E528(f32 *, void *);
@@ -13731,7 +13736,7 @@ M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
  s32 fn_8035EB38(s32);
  extern s32 lbl_805709A0;
  f32 m4[12], m3[12], v4[4], v[4], v3[4];
- f32 *src=arg3;
+ const f32 *src=arg3;
  s32 obj;
  if(type==0) {return fn_8039E338((s32)arg1,(s32)arg1,(s32)arg3);}
  if(type==2) {return fn_8039E544(arg1,arg3);}
@@ -13755,6 +13760,7 @@ M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
 end:
  return obj;
 }
+#pragma cplusplus reset
 
 #pragma opt_common_subs off
 void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
@@ -19609,7 +19615,8 @@ extern "C" void fn_80031CF8(void *arg0) {
   r = M2C_FIELD(arg0, f32*, 0x34);
   ang = fn_80381544(lbl_8057114C * r);
   obj = NULL;
-  x = M2C_FIELD(M2C_FIELD(arg0, void**, 0x2C), u32*, 0x18);
+  data = M2C_FIELD(arg0, const f32 **, 0x2C);
+  x = M2C_FIELD(data, u32*, 0x18);
   mode = ABDA_SWAP32(x);
   if (mode == 0) {
    obj = M2C_FIELD(M2C_FIELD(arg0, void**, 0x28), void**, 0x20);
