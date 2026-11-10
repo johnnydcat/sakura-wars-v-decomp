@@ -2732,7 +2732,6 @@ extern "C" void fn_80166BF0(void *arg0) {
 s32 held;
 u32 flags;
     f32 rate;
-    s32 held13;
 
     if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || M2C_FIELD(arg0, s32 *, 0x4C) == 9) {
         return;
@@ -2780,13 +2779,14 @@ M2C_FIELD(arg0,u32 *,4)=flags&~1;
         break;
     case 8:
         if (fn_8014BFF0(arg0) != 0) {
+            s32 busy;
             sub = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
-            held = 0;
+            busy = 0;
             obj = M2C_FIELD(sub,void **,0x8C);
             if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
-                held = 1;
+                busy = 1;
             }
-            if (!held) {
+            if (!busy) {
                 if (fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)) == NULL ||
                     (M2C_FIELD(fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)), u32 *, 0x54) & 0x100000)) {
                     M2C_FIELD(obj, u32 *, 4) &= ~0x10;
@@ -3583,6 +3583,7 @@ s32 fn_801688D0(void *arg0, u32 *arg1) {
     void *p;
     s32 list;
     u32 sizeB;
+    struct {void *p;} manager, storage;
 
     bufA = NULL;
     bufB = NULL;
@@ -3629,8 +3630,10 @@ s32 fn_801688D0(void *arg0, u32 *arg1) {
         goto fail;
     }
     fn_8037EDD0(M2C_FIELD(lbl_8056FF90, s32 *, 8), (s32)arg1, size);
-    list = M2C_FIELD(lbl_8056FF90, s32 *, 8);
-    fn_80184E94(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 1));
+    manager.p = lbl_8056FF88;
+    storage.p = lbl_8056FF90;
+    list = M2C_FIELD(storage.p, s32 *, 8);
+    fn_80184E94(manager.p ? M2C_FIELD(manager.p, void **, 0x98) : NULL, fn_800BE474(list, 1));
     fn_80184E94(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 2));
     fn_80184E94(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 3));
     p = fn_8000D760(0x7C);
