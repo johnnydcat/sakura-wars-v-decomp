@@ -13706,7 +13706,7 @@ void fn_802F9AA0(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     void fn_802D87A0(void *, const void *, u32);
     void fn_802D87C0(void *, const void *, u32, u32);
     void fn_802FA0B8(void *, void *);
-    void fn_802F9FC4(void *, u16 *);
+    void fn_802F9FC4();
     void fn_802F7F64(u32);
     void fn_802FD194(void *);
     s32 fn_802F185C(u16);
