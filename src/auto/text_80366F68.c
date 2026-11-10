@@ -4191,7 +4191,7 @@ s32 fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma dont_inline off
-#pragma scheduling 7450
+#pragma scheduling 604
 s32 fn_8036D84C(void *arg0,s32 arg1) {
 s32 fn_80372F34(s32); M2C_UNK fn_8039EBFC(void *,s32,s32);
 s32 fn_80362440(void *,s32,s32); s32 fn_80362438(void *,s32,s32,s32); void fn_80362BB0(void *);
