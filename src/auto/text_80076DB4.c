@@ -389,6 +389,22 @@ extern "C" s32 fn_8007816C(s32);
 extern "C" void *fn_8001787C(s32);
 extern "C" void *fn_800AEEC0(void *, void *, void *, void *, u32, s32, s32);
 extern "C" void *fn_8007823C(void *, s32, u32, u32);
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void *MakeChild776B4(void *owner, s32 x, s32 y) {
+    void *child = fn_8001787C(0x168);
+    if (child != NULL) {
+        void *s1 = M2C_FIELD(owner, void **, 0x4C);
+        u32 f = M2C_FIELD(owner, u32 *, 4) & 0x8000;
+        void *s2;
+        s1 = REF_STR(s1);
+        s2 = M2C_FIELD(owner, void **, 0x50);
+        child = fn_800AEEC0(child, owner, REF_STR(s2), s1, f, x, y);
+    }
+    return child;
+}
+#pragma pop
 #pragma dont_inline on
 #pragma optimize_for_size off
 #pragma opt_dead_code on
@@ -427,8 +443,6 @@ extern "C" void fn_800776B4(void *arg0) {
     extern u8 lbl_8043BBF8[];
     extern u8 lbl_803E85C0[];
     extern s32 lbl_8056FDFC[1];
-    s32 y;
-    s32 x;
     void *obj;
     void *child;
     void *s1;
@@ -436,6 +450,8 @@ extern "C" void fn_800776B4(void *arg0) {
     u32 f;
     u32 flags;
     u32 v;
+    s32 y;
+    s32 x;
     s32 mode;
 
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
