@@ -30941,11 +30941,6 @@ value=0; if(first) value=2; return value;
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
-static inline s32 setEntryKind(u8 *row, const s8 *e) {
-    M2C_FIELD(row, s32 *, 0xA0) = e[1];
-    return e[0];
-}
-
 void fn_800E26B0(void *arg0) {
     void fn_8009429C(void *, s32 *);
     M2C_UNK fn_80094348(void *, s32);
