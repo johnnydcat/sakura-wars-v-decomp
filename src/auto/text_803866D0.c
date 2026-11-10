@@ -738,6 +738,21 @@ static inline u64 SwapU64Ptrs(u64 v) {
     return r.q;
 }
 
+static inline u64 SwapU64DC78(u64 v) {
+    union {
+        u64 q;
+        u32 w[2];
+    } r;
+    u32 b;
+    u32 a;
+
+    a = ((u32 *)&v)[0];
+    b = ((u32 *)&v)[1];
+    r.w[1] = __lwbrx(&a, 0);
+    r.w[0] = __lwbrx(&b, 0);
+    return r.q;
+}
+
 static inline u64 SwapU64(u64 v) {
     union {
         u64 q;
@@ -3930,13 +3945,16 @@ u8 *fn_8039B1D8(u8 *);
 void fn_8039AFEC(u8 *,s32);
 void fn_80382D68(s32,s32);
 u8 *chunk,*data;
-s32 j;
 u32 w0;
 f32 f;
 u32 w1;
 s16 h0,h1;
 u16 h2;
 s16 h3;
+u8 *p;
+s32 off,half;
+s32 i;
+s32 k,offset,j;
 *(void**)arg0=0; M2C_FIELD(arg0,void**,4)=0;
 if(fn_8039B1D0((s32*)arg1)==0x484D4F54) {
 chunk=fn_8039B1D8(arg1);
@@ -3948,9 +3966,7 @@ h0=M2C_FIELD(data,s16*,4); M2C_FIELD(data,s16*,4)=__lhbrx(&h0,0);
 h1=M2C_FIELD(data,s16*,6); M2C_FIELD(data,s16*,6)=__lhbrx(&h1,0);
 f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
-u8 *p;
-s32 off,half;
-s32 i=0;
+i=0;
 if(M2C_FIELD(data,s16*,4)>0) {
 for(off=0,half=0;i<M2C_FIELD(data,s16*,4);off+=16,half+=2,i++) {
 p=M2C_FIELD(data,u8**,12)+off;
@@ -3958,9 +3974,9 @@ M2C_FIELD(p,u64*,0)=SwapU64(M2C_FIELD(p,u64*,0));
 h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0)=__lhbrx(&h2,0);
 }
 }
-for(s32 k=0,offset=0;k<M2C_FIELD(data,s16*,6);offset+=16,k++) {
+for(k=0,offset=0;k<M2C_FIELD(data,s16*,6);offset+=16,k++) {
 h3=*(s16*)(M2C_FIELD(data,u8**,24)+offset); *(s16*)(M2C_FIELD(data,u8**,24)+offset)=__lhbrx(&h3,0);
-for(s32 j=0;j<14;j++) {M2C_FIELD(data,u8**,24)[offset+j+2] = SwapByteDC78(M2C_FIELD(data,u8**,24)[offset+j+2]);}
+for(j=0;j<14;j++) {M2C_FIELD(data,u8**,24)[offset+j+2] = SwapByteDC78(M2C_FIELD(data,u8**,24)[offset+j+2]);}
 }
 *(void**)arg0=data; M2C_FIELD(arg0,void**,4)=arg1;
 return 1;
@@ -7173,7 +7189,7 @@ f64 fn_80223C80(f64);
 void fn_80346570(void *,f32,f32,f32,f32);
 M2C_UNK fn_80346660(u8 *,f32,f32,f32,f32,f32,f32);
 M2C_UNK fn_80316EE0(u8 *,s32);
-f32 x,y,aspect,near,far,angle,ox,oy;
+f32 x,y,aspect,near,far,angle,ox,oy,sx,sy;
 f32 *p;
 fn_8039C840();
 p=(f32*)lbl_8056E500;
@@ -7182,10 +7198,10 @@ if(arg0) {
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
-{f32 tx=p[10]; f32 ty=p[11]; f32 sy, sx;
 sy=lbl_8056FBC4*p[19]; sx=lbl_8056FBC8*p[20];
 ox=lbl_805759B4-(lbl_805759C4-lbl_8056FBC4/x);
 oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
+{f32 tx=p[10]; f32 ty=p[11];
 x=ty/sx; y=tx/sy;}
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
@@ -16822,17 +16838,16 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 s32 fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
  u32 v3, v2, v1;
- u32 *swap1;
- u32 *swap2;
+ u32 *swap1=&v1;
+ u32 *swap2=&v2;
  s32 again;
  u32 index=0;
  s32 done=0;
  u32 size1=M2C_FIELD(arg0,u32*,0x1D0);
  u32 size2=M2C_FIELD(arg0,u32*,0x1D4);
- swap1=&v1;
- swap2=&v2;
  do {
   u32 *p=arg1+index;
   u32 cmd=0x9000;
@@ -16843,9 +16858,9 @@ void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; u32 n; index+=4; n=0; if((q=arg1+index)!=0) {v2=*q; n=__lwbrx(swap2,0);} index+=n<<2; goto valid_command;}
+   case 1: {u32 *q; u32 n; index+=4; n=0; q=arg1+index; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n*4; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 *q; u32 n; index+=8; n=0; if((q=arg1+index)!=0) {v3=*q; n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
+   case 3: {u32 *q; u32 n; index+=8; n=0; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
@@ -16862,6 +16877,7 @@ checked_command: if(!valid) break;
   if(!done && index<0x1000) again=1; else again=0;
  } while(again);
 }
+#pragma opt_lifetimes reset
 
 #pragma push
 #pragma dont_inline off
