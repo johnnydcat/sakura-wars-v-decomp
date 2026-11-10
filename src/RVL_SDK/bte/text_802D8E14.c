@@ -13368,7 +13368,6 @@ p->blocked=1; fn_802FB6D4((s32)p->link,p->channel,0);
 #pragma scheduling 7400
 #pragma pop
 #pragma opt_lifetimes off
-#pragma scheduling 750
 void fn_802F8C30(void) {
     u8 fn_802F10E4(s32, void *);
     void fn_802F8CAC(void *, u16, s32, u8);
