@@ -508,6 +508,8 @@ void fn_80362998(s32, s32);
 void fn_80362420(void *, s32, s32, s32);
 #pragma global_optimizer reset
 #pragma scheduling reset
+#pragma push
+#pragma opt_propagation off
 void fn_80200490(s32 arg0, s32 arg1)
 {
   s32 angle;
@@ -517,6 +519,7 @@ void fn_80200490(s32 arg0, s32 arg1)
   f32 *p;
   s32 i;
   s32 alpha;
+  struct {const f32 *p;} center;
   f32 y;
   f32 x;
   f32 height;
@@ -533,10 +536,11 @@ void fn_80200490(s32 arg0, s32 arg1)
     M2C_FIELD(arg0, f32 *, 0xA4) = M2C_FIELD(arg0, f32 *, 0xA0);
     if (alpha)
     {
-      color = (alpha << 24) | 0xFFFFFF;
+      center.p = lbl_805746C8;
       base = __alloca(0x900);
-      cy = lbl_805746C8[1];
-      cx = lbl_805746C8[0];
+      color = (alpha << 24) | 0xFFFFFF;
+      cy = center.p[1];
+      cx = center.p[0];
       z = lbl_805746F4;
       p = base;
       radius = lbl_80574718;
@@ -578,6 +582,7 @@ void fn_80200490(s32 arg0, s32 arg1)
     }
   }
 }
+#pragma pop
 void fn_802006A8(s32 arg0, s32 arg1) {
     void fn_80200490(s32, s32);
     fn_80200490(arg1, arg0);
