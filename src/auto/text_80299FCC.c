@@ -182,31 +182,6 @@ static inline void ClearGroupList(GroupList *arg0) {
  }
 }
 
-static inline void ClearGroupList2(GroupList *arg0, GroupLink *link) {
- M2C_UNK fn_802B1800(void*,s32);
- M2C_UNK fn_802B1960(s32,s32);
- M2C_UNK fn_80342420(s32);
- M2C_UNK fn_80342570(s32,s32);
- CallbackGroup *group;
-   CallbackNode *node;
-     if(arg0->handle!=0) {
-   while(arg0->count!=0) {
-    group=link->next;
-      if(group!=0) {
-    node=&group->head;
-    while(node!=group->head.prev) {
-    node=node->next;
-    if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
-   }
-            if(&group->count!=0)fn_802B1800(&group->count,0);
-   }
- fn_802B1960((s32)&arg0->count,(s32)group);
- }
- fn_80342570(arg0->handle,3);
- fn_80342420(arg0->handle);
- arg0->handle=0;
- }
-}
 
 
 static inline s32 GetPriority(void *obj) {
@@ -2485,7 +2460,7 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     u8 c;
     s32 idx;
     s16 *p;
- struct Byte { u8 value; } first, second;
+ struct Byte { u8 value; } second, first;
 
     switch (arg4) {
     case 1:
