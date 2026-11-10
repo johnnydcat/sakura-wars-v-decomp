@@ -15661,9 +15661,8 @@ void fn_80248E40(void *arg0, s32 arg1) {
  u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
- i=0; p=arg0;
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
@@ -15674,7 +15673,7 @@ void fn_80248E40(void *arg0, s32 arg1) {
  if(m4) c=M2C_FIELD(arg0,s32*,0xD8);
  if(m8) d=M2C_FIELD(arg0,s32*,0xDC);
  if(m15) {
- fn_803459B0(M2C_FIELD(p,s32*,8),0,a,b,c,d,-960,-960,-960,-960);
+ fn_803459B0(M2C_FIELD(p,s32*,8),i-i,a,b,c,d,-960,-960,-960,-960);
  fn_8035DAE0(M2C_FIELD(p,s32*,8),1);
  } else fn_8035DAE0(M2C_FIELD(p,s32*,8),0);
  }
@@ -20282,7 +20281,7 @@ static inline s32 Unk80251D28_Stop(Unk80251D28Sub *s) {
 }
 
 #pragma opt_common_subs off
-static s32 fn_80251D28_CountActive(u8 *s) {
+static inline s32 fn_80251D28_CountActive(u8 *s) {
     s32 *entry;
     s32 i, count;
 
@@ -36139,7 +36138,6 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 *t = (s32 *)(arg0 + 0x38F8);
     s32 addr;
-    s32 i;
 
     if (base == 0 || count == 0 || stride == 0) {
         t[0] = 0; t[1] = 0; t[2] = 0; t[3] = 0; t[4] = 0; t[5] = 0; t[6] = 0; t[7] = 0;
@@ -36158,10 +36156,14 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     t[2] = stride;
     t[3] = base;
     addr = base + stride;
-    for (i = 0; i < (count - 1 < 16 ? count - 1 : 16); i++) {
-        t[5 + i * 2] = addr;
-        addr += stride;
-        t[6 + i * 2] = 0;
+    {
+        s32 i;
+        for (i = 0; i < (count - 1 < 16 ? count - 1 : 16); i++) {
+            t[5] = addr;
+            addr += stride;
+            t[6] = 0;
+            t += 2;
+        }
     }
     return 0;
 }
