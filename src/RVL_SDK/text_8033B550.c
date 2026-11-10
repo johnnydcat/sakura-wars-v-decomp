@@ -15386,7 +15386,7 @@ void fn_803587A0(void) {
 }
 
 #pragma global_optimizer off
-#pragma always_inline on
+#pragma always_inline off
 static inline void FinishConfSave587B0(void) {
     extern u8 BgJobStatus_80570808,lbl_8057081D;
     M2C_UNK fn_803545C0(M2C_UNK *);
