@@ -144,7 +144,7 @@ return 1;
 extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, MsgArg988BE0 arg1);
 #pragma push
 #pragma opt_propagation off
-extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1) {
+extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, MsgArg988BE0 arg1) {
     M2C_UNK fn_800BC29C(void *, s32, s32);
     void *p = arg1;
     s32 v = M2C_FIELD(p, s32 *, 8);
