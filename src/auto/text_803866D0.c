@@ -19525,6 +19525,13 @@ static inline s32 fn_803ACF94_copy(void *arg0, void *data, s32 size) {
     return fn_803ACD98(arg0, data, size);
 }
 
+static inline s32 fn_803ACF94_alloc4(void *arg0, s32 size, s32 flag) {
+    if (size <= 0) {
+        return 0;
+    }
+    return fn_803ACD20(arg0, size, flag);
+}
+
 static inline s32 fn_803ACF94_copy4(void *arg0, void *data, s32 size, s32 flag) {
     if (data == NULL || size <= 0) {
         return 0;
@@ -19543,8 +19550,6 @@ static inline s32 fn_803ACF94_copy2(void *arg0, s32 size, void *data) {
 s32 fn_803ACF94(void *arg0, void *arg1, s32 arg2) {
     s32 fn_803ACE58();
     s32 count;
-    void *data;
-    s32 size;
 
     if (arg1 == NULL) {
         return fn_803ACF94_alloc(arg0, arg2);
@@ -19552,12 +19557,7 @@ s32 fn_803ACF94(void *arg0, void *arg1, s32 arg2) {
     count = M2C_FIELD(arg1, s32 *, 8);
     if (count > 1) {
         M2C_FIELD(arg1, s32 *, 8) = count - 1;
-        data = (u8 *) arg1 + 0xC;
-        size = M2C_FIELD(arg1, s32 *, 4);
-        if (data == NULL || size <= 0) {
-            return 0;
-        }
-        return fn_803ACD98(arg0, data, size, arg2);
+        return fn_803ACF94_copy4(arg0, (u8 *) arg1 + 0xC, M2C_FIELD(arg1, s32 *, 4), arg2);
     }
     return fn_803ACE58(arg0, arg1, arg2);
 }
