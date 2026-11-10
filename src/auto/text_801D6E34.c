@@ -403,26 +403,27 @@ static inline void *TableEntry_801D76C8(s32 *base, s32 index) {
     return &base[index];
 }
 
-#pragma global_optimizer on
+#pragma scheduling 750
+static const s32 lbl_803C5058[22] = {
+    0xFFEEBA31, 0xFF71DF5E, 0xFF55E3E4, 0xFF55E3E4, 0xFF55E3E4, 0xFF4D96F9, 0xFF594FE1,
+    0xFFFFFF9E, 0xFFC8FFDB, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFCFFFFF, 0xFFDBEAFF,
+    1, 1, 1, 0, 0, 1, 1, 0};
+
 void fn_801D76C8(void *arg0) {
     static const s32 colorsA[7] = {0xFFEEBA31, 0xFF71DF5E, 0xFF55E3E4, 0xFF55E3E4, 0xFF55E3E4, 0xFF4D96F9, 0xFF594FE1};
     static const s32 colorsB[7] = {0xFFFFFF9E, 0xFFC8FFDB, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFCFFFFF, 0xFFDBEAFF};
     static const s32 flags[8] = {1, 1, 1, 0, 0, 1, 1, 0};
     extern f32 lbl_80573BF8;
     Config801D76C8 *config = (Config801D76C8 *)((u8 *)arg0 + 0x48);
-    const s32 *a = colorsA;
-    const s32 *b = colorsB;
-    const s32 *c = flags;
     f32 scale = lbl_80573BF8;
 
     config->count = 7;
-    config->first = (void *)a;
-    config->second = (void *)b;
+    config->first = (void *)colorsA;
+    config->second = (void *)colorsB;
     config->color = 0xC0222D34;
-    config->third = (void *)c;
+    config->third = (void *)flags;
     config->scale = scale;
 }
-#pragma global_optimizer reset
 #pragma push
 #pragma opt_common_subs off
 void fn_801D7708(void *arg0) {
