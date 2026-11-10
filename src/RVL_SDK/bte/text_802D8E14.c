@@ -15559,7 +15559,7 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
 
 #pragma opt_common_subs reset
 
-typedef void *Arg80300CC0;
+typedef const void *Arg80300CC0;
 
 s32 fn_802FDA14(void *arg0, s32 arg1, s32 arg2) {
     ConnEntry *fn_80300CC0(Arg80300CC0);
@@ -16781,7 +16781,9 @@ ConnEntry *fn_80300CC0(Arg80300CC0 addr) {
     }
     conn->pad_01[0] |= 1;
     memcpy(conn->pad_01 + 1, addr, 6);
-    if ((handle = fn_802F1310(conn->state = 1, addr)) != 0) {
+    conn->state = 1;
+    handle = fn_802F1310(1, (void *)addr);
+    if (handle != 0) {
         conn->handle = handle;
         return conn;
     }
