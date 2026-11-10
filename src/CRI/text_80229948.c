@@ -486,6 +486,8 @@ static inline void CriCopySamples35CA8(s16 *dst, s16 *src, s32 count) { for (; c
 extern u8 lbl_8046E730[], lbl_803CFFB0[];
 extern __declspec(section ".rodata") const f32 lbl_803D2220, lbl_803D2224;
 typedef union CriIntFloat80231BE4 { f64 d; u32 words[2]; } CriIntFloat80231BE4;
+extern __declspec(section ".rodata") const f64 lbl_803CC7C0;
+extern __declspec(section ".rodata") const f32 lbl_803CC7B8;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -22191,15 +22193,21 @@ static inline void ClearTail_802559F8(s64 *p) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma push
+#pragma opt_strength_reduction off
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
     s32 h0, h1, h2, h3, h4, h5;
-    s64 *a = (s64 *) arg0;
-    s64 *b = (s64 *) ((u8 *) arg0 + 0x88);
+    s64 *a;
+    s64 *b;
     u8 *desc;
     s32 i;
 
+    a = (s64 *) arg0;
+    b = (s64 *) ((u8 *) arg0 + 0x88);
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
@@ -22247,6 +22255,7 @@ s32 fn_802559F8(void *arg0) {
     M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
     return 0;
 }
+#pragma pop
 
 #pragma use_lmw_stmw on
 s32 fn_80255EA0(void *arg0) {
