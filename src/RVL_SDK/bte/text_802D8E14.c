@@ -3712,7 +3712,7 @@ callback(result);
 #pragma push
 #pragma global_optimizer on
 #pragma optimization_level 4
-typedef const u8 Arg802E0630;
+typedef u8 Arg802E0630;
 void fn_802E0630(Arg802E0630 *arg0) {
 M2C_UNK fn_802D8E00(void *);
 void *memcpy(void *,const void *,u32);
