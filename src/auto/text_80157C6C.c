@@ -2344,12 +2344,11 @@ void fn_8015C4A0(void *arg0) {
 
     M2C_FIELD(arg0, s32 *, 0x19C) = M2C_FIELD(arg0, s32 *, 0x198);
     for (i = 0; i < 5; i++) {
-        lbl_80402718[i].flag = 1;
-        if (i == 0) {
-            break;
+        if (i == 1) {
+            continue;
         }
+        lbl_80402718[i].flag = 1;
     }
-    M2C_FIELD(arg0, s32 *, 0x19C) = M2C_FIELD(arg0, s32 *, 0x19C);
 }
 #pragma pop
 #pragma global_optimizer reset
