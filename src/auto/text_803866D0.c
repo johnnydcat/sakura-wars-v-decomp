@@ -1803,7 +1803,7 @@ void fn_80388C98(void);
 s32 fn_80388CAC(s32);
 void fn_8038E668(u16*,u16*,s32);
 void fn_8038E8B8(s32,s32,s32,s32,s32,s32*);
-void fn_8038D0F4(void);
+void fn_8038D0F4();
 void fn_803887BC(void*,void*,void*);
 void fn_8039E2A8(s32,s32,s32);
 extern u8 lbl_8056EA30[48];
