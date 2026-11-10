@@ -15072,24 +15072,24 @@ typedef union { s32 v; s32 a[1]; u8 big[0x1000]; } Count80461348;
 #pragma peephole on
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-extern s32 lbl_80461348[];
+extern Count80461348 lbl_80461348;
 extern const char *const lbl_803CE2DC;
 extern u8 lbl_80461350[];
 const char *version = lbl_803CE2DC;
-if (lbl_80461348[0] == 0) memset(lbl_80461350,0,0xE40);
-lbl_80461348[0]++;
+if (lbl_80461348.v == 0) memset(lbl_80461350,0,0xE40);
+lbl_80461348.v++;
 }
 #pragma peephole reset
 #pragma optimization_level reset
 void fn_802475DC(void) {
     M2C_UNK fn_80247B38(s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80461348[];
+    extern Count80461348 lbl_80461348;
     extern u8 lbl_80461350[];
     u8 *p;
     s32 i;
 
-    if (--lbl_80461348[0] == 0) {
+    if (--lbl_80461348.a[0] == 0) {
         p = lbl_80461350;
         for (i = 0; i < 0x10; i++) {
             if ((s32) *p == 1) {
