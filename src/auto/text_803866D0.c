@@ -1279,6 +1279,7 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
     fn_80316B70(0);
     return 1;
 }
+#pragma pop
 #pragma fp_contract reset
 void fn_80387F70(void) {
 
