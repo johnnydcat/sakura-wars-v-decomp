@@ -7633,6 +7633,18 @@ void fn_802EA154(void) {
 }
 #pragma pop
 
+static inline void BteCopyKeyNotif802EA2AC(u8 *src, u8 *type) {
+ void fn_802E8424(u8 *,u8 *,u8);
+ u8 key[16];
+ u8 addr[6];
+ addr[5] = src[0]; addr[4] = src[1]; addr[3] = src[2]; addr[2] = src[3]; addr[1] = src[4]; addr[0] = src[5];
+ key[15] = src[6]; key[14] = src[7]; key[13] = src[8]; key[12] = src[9];
+ key[11] = src[10]; key[10] = src[11]; key[9] = src[12]; key[8] = src[13];
+ key[7] = src[14]; key[6] = src[15]; key[5] = src[16]; key[4] = src[17];
+ key[3] = src[18]; key[2] = src[19]; key[1] = src[20]; key[0] = src[21];
+ fn_802E8424(addr, key, *type);
+}
+
 #pragma push
 #pragma opt_unroll_count 16
 void fn_802EA2AC(u8 *arg0) {
