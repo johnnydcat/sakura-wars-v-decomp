@@ -22228,8 +22228,6 @@ void fn_802559B8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC6C) = lbl_80471E04[2][1];
 }
 
-#pragma push
-#pragma opt_propagation off
 static inline void ClearTail_802559F8(s64 *p) {
     s32 i;
     for (i = 17; i < 34; i++) p[i] = 0;
@@ -22237,7 +22235,6 @@ static inline void ClearTail_802559F8(s64 *p) {
     for (i = 51; i < 68; i++) p[i] = 0;
     for (i = 68; i < 79; i++) p[i] = 0;
 }
-#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
@@ -22267,18 +22264,7 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 17; i++) {
         b[i] = 0;
     }
-    for (i = 0; i < 17; i++) {
-        b[i + 17] = 0;
-    }
-    for (i = 0; i < 17; i++) {
-        b[i + 34] = 0;
-    }
-    for (i = 0; i < 17; i++) {
-        b[i + 51] = 0;
-    }
-    for (i = 0; i < 11; i++) {
-        b[i + 68] = 0;
-    }
+    ClearTail_802559F8(b);
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
     M2C_FIELD(desc, void **, 0x20) = (u8 *) arg0 + 0x300;
