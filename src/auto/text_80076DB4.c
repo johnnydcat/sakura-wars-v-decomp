@@ -392,27 +392,26 @@ extern "C" void *fn_8007823C(void *, s32, u32, u32);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void SetupChild776B4(void *owner, void *obj) {
+static inline void SetupChild776B4(void *owner, void *obj, void **pt3, void **pt4) {
     s32 y, x;
     u32 v;
-    void *t3;
-    void *t4;
     void *child;
     void *s1;
     void *s2;
     u32 f;
     u32 raw = M2C_FIELD(obj, u32 *, 4);
-    v = (raw << 24) | ((raw << 8) & 0xFF0000);
+    v = raw << 24;
+    v = (v & 0xFF00FFFF) | ((raw << 8) & 0xFF0000);
     v = (v & 0xFFFF00FF) | ((raw >> 8) & 0xFF00);
     v = (v & 0xFFFFFF00) | (raw >> 24);
     x = (v & 0xFFFFF) << 11;
     y = (v >> 20) << 11;
-    fn_8008EE00(&t3, 4, v);
-    REF_SET(M2C_FIELD(owner, void **, 0x4C), t3);
-    REF_RELEASE(t3);
-    fn_8008F074(&t4, 4);
-    REF_SET(M2C_FIELD(owner, void **, 0x50), t4);
-    REF_RELEASE(t4);
+    fn_8008EE00(pt3, 4, v);
+    REF_SET(M2C_FIELD(owner, void **, 0x4C), *pt3);
+    REF_RELEASE(*pt3);
+    fn_8008F074(pt4, 4);
+    REF_SET(M2C_FIELD(owner, void **, 0x50), *pt4);
+    REF_RELEASE(*pt4);
     child = fn_8001787C(0x168);
     if (child != NULL) {
         s1 = M2C_FIELD(owner, void **, 0x4C);
@@ -422,6 +421,11 @@ static inline void SetupChild776B4(void *owner, void *obj) {
         child = fn_800AEEC0(child, owner, REF_STR(s2), s1, f, x, y);
     }
     M2C_FIELD(owner, void **, 0x44) = child;
+}
+static inline void SetupChild776B4(void *owner, void *obj) {
+    void *t3;
+    void *t4;
+    SetupChild776B4(owner, obj, &t3, &t4);
 }
 #pragma pop
 #pragma dont_inline on
