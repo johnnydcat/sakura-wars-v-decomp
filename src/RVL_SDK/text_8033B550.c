@@ -7246,7 +7246,7 @@ return nandConvertErrorCode(rc);
 }
 }
 
-s32 fn_80346DD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+__declspec(noinline) s32 fn_80346DD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized(void);
     void nandGenerateAbsPath(char *, const char *);
