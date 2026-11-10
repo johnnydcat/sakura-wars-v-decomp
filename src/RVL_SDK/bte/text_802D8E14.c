@@ -9443,9 +9443,11 @@ if(i==16) return 3;
 offset=i*0x34;
 p=lbl_804DBB98;
 if(!p[offset]) {
-entry=p+offset;
 p[offset]=1;
-memcpy(entry+1,arg0,6);
+entry=p;
+entry+=offset;
+entry++;
+memcpy(entry,arg0,6);
 entry=p+offset; entry[10]=0; entry[12]=0;
 }
 *(s16 *)(lbl_804DBB98+offset+8)=arg1;
@@ -12283,7 +12285,7 @@ fn_802F3974(arg0,0,packet);
 #pragma opt_loop_invariants on
 #pragma opt_lifetimes on
 #pragma opt_dead_code on
-#pragma scheduling 7400
+#pragma scheduling 7450
 void fn_802F6508(void *arg0, s32 arg1, Arg6508P arg2, Arg6508L arg3) {
 void fn_802F3974(void*,s32,void*); void *fn_802F5644(u16,s32,s32,s32);
 u16 max; u8 *p,*out; s32 i;
