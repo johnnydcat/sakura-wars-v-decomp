@@ -2585,4 +2585,3 @@ M2C_UNK *fn_802B02C0(void) {
     extern M2C_UNK lbl_805701E0;
     return &lbl_805701E0;
 }
-static inline s32 RelativeOffset802AFCB0(void *p) { return ((s32 *)p)[4]; }
