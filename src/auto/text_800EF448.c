@@ -172,6 +172,7 @@ static inline BOOL IsTypeCategory(s32 type, s32 category) {
 
 typedef struct { s32 v[4]; } Vec4i_ED64;
 typedef struct { f32 v[4]; } Vec4f_ED64;
+typedef struct { void *value; } Ptr800FDC48;
 typedef struct { s32 v[15]; } DirectionTable15860;
 extern const Vec4i_ED64 lbl_803BCFB8;
 extern const DirectionTable15860 lbl_803BCFC8;
@@ -4598,6 +4599,7 @@ void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
 void fn_800F5CFC(void *arg0) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057241C;
+    struct {u32 value;} index;
 
     fn_8018CEA4(arg0);
     if (M2C_FIELD(arg0, u32 *, 0x4) & 0x40000000) {
@@ -4610,11 +4612,10 @@ void fn_800F5CFC(void *arg0) {
         return;
     }
     {
-        u32 i;
         void **list = (void **)(lbl_8056FFBC + 0xBB4);
         u32 n = ((u32 *)list)[-1];
-        for (i = 0; i < n; i++) {
-            M2C_FIELD(list[i], u32 *, 0xB0) |= 1;
+        for (index.value = 0; index.value < n; index.value++) {
+            u32 *flags=(u32 *)((u8 *)list[index.value]+0xB0); *flags |= 1;
         }
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
@@ -6352,7 +6353,7 @@ void fn_800F8CA8(void *arg0) {
 #pragma opt_lifetimes off
 void fn_800F8CE0(void *arg0) {
     extern s32 lbl_8056FFBC;
-    u32 i;
+    struct { u32 value; } index;
 
     fn_8018CEA4(arg0);
     if (M2C_FIELD(arg0, u32 *, 0x4) & 0x40000000) {
@@ -6367,11 +6368,11 @@ void fn_800F8CE0(void *arg0) {
     {
         void **list = (void **)(lbl_8056FFBC + 0xBB4);
         u32 n = ((u32 *)list)[-1];
-        for (i = 0; i < n; i++) {
-            M2C_FIELD(list[i], u32 *, 0xB0) = M2C_FIELD(list[i], u32 *, 0xB0) | 1;
+        for (index.value = 0; index.value < n; index.value++) {
+            M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
         }
     }
-    M2C_FIELD(arg0, s32 *, 0x88) = M2C_FIELD(arg0, s32 *, 0x88) + 1;
+    M2C_FIELD(arg0, s32 *, 0x88)++;
 }
 #pragma opt_lifetimes reset
 #pragma opt_common_subs reset
@@ -45897,11 +45898,12 @@ extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
  s32 fn_80145B7C(void *const *,s32,s32,u32);
  extern s32 lbl_8056FF20;
  s16 ymax,y,x,xmin,xmax;
- void **map; void *cell; s32 n;
+ void **map; void *cell; s32 n; s32 flag;
  if(++lbl_8056FF20==0) lbl_8056FF20++;
  map=M2C_FIELD(arg0,void ***,0x34);
  xmin=arg1-arg3; xmax=arg1+arg3;
- if(map[0x7C/4]==0) {
+ flag=M2C_FIELD(map,s32 *,0x7C);
+ if(flag==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
