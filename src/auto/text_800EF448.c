@@ -32846,9 +32846,10 @@ void fn_8012C130(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+extern u32 lbl_8056FF10;
 #pragma push
 #pragma always_inline on
-static inline int NeqU32_12C16C(u32 a, u32 b) { return a != b; }
+static inline int GlobalDiffersFrom_12C16C(u32 v) { return lbl_8056FF10 != v; }
 #pragma pop
 #pragma push
 #pragma scheduling 750
