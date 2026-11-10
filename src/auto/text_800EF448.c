@@ -74,6 +74,11 @@ static inline void SetActorFlagsFD644(void *p, s32 value) {
  M2C_FIELD(p,s32*,0xA4)=a;
  M2C_FIELD(p,s32*,0xB0)=b;
 }
+static inline void ResetStateFD64(void *p, f32 z) {
+ M2C_FIELD(p,s32*,0x4CC)=0;
+ M2C_FIELD(p,s32*,0x4D8)=0;
+ M2C_FIELD(p,f32*,0x4DC)=z;
+}
 typedef struct ActorTableRec28 { u8 data[28]; } ActorTableRec28;
 typedef struct ActorTableSetAB4C {
  ActorTableRec28 first[5], second[0x35], last[2];
@@ -9808,8 +9813,9 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    *(s32 *)(arg0 + 0x4D8) = *(s32 *)(arg0 + 0x4CC) = 0;
     *(f32 *)(arg0 + 0x4DC) = *(f32 *)&lbl_80572528;
+    *(s32 *)(arg0 + 0x4CC) = 0;
+    *(s32 *)(arg0 + 0x4D8) = 0;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -14515,8 +14521,8 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 zero;
 
     if (arg1 == 0x2C) {
-        zero=lbl_80572680;
         alpha=lbl_8057267C;
+        zero=lbl_80572680;
         Actor_SetColor69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), zero, zero, zero, alpha);
         Actor_SetRot69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), 0, -0x4000, 0);
         {
