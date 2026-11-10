@@ -9756,7 +9756,7 @@ s32 fn_800FED50(void *arg0) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_propagation off
+#pragma opt_propagation reset
 #pragma scheduling reset
 void fn_800FED64(s32 arg0, s32 arg1) {
     extern Vec4i_ED64 lbl_803BC860;
@@ -18086,13 +18086,15 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     void *obj;
     void *p;
     void *actor;
+    s32 id;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBAF0;
+    id = 0x1ADB2;
     M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), 0x1ADB2);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), id);
     obj = M2C_FIELD(arg0, void **, 0x2C);
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
