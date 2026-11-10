@@ -44579,6 +44579,23 @@ static inline s32 IsoSegLen_8028A7F0(s8 *seps, s8 *a) {
     }
     return len;
 }
+static inline s32 IsoSegLenB_8028A7F0(s8 *a, s8 *seps) {
+    s32 len = 0;
+    s8 c;
+    while ((c = *a) != 0) {
+        s8 *s = seps;
+        s8 ch;
+        while ((ch = *s) != 0) {
+            if (c == ch) {
+                return len;
+            }
+            s++;
+        }
+        a++;
+        len++;
+    }
+    return len;
+}
 static inline s8 *IsoFindSep_8028A7F0(s8 *s, s8 c) {
     for (; *s != 0; s++) {
         if (c == *s) {
@@ -47612,7 +47629,7 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  u16 b,a;
  s32 hash=0;
  s32 n=strlen(arg0);
- s32 j,i,k;
+ s32 j,i;
  u32 v;
  u8 hi,lo,mid;
  for(i=0;i<n;i++) {
@@ -47629,11 +47646,14 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  arg1[5]=mid;
  arg1[6]=hash;
  arg1[7]=hi;
+ {
+ s32 k;
  for(k=0;k<8;k+=2) {
  fn_80291C34(arg1+k,2,&a,&b,&c);
  v=a;
  arg1[k+1]=v;
  arg1[k]=(s32)v>>8;
+ }
  }
  return 0;
 }
