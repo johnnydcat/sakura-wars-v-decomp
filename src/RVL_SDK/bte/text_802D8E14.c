@@ -12178,17 +12178,16 @@ p[9]=M2C_FIELD(arg1,u16*,46);p[10]=M2C_FIELD(arg1,u16*,46)>>8;
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 7450
 void fn_802F6050(void *arg0,u8 *arg1,s32 arg2,s32 arg3) {
-#pragma scheduling 602
+#pragma scheduling 7450
 void *memcpy(void*,const void*,u32); void *fn_802D5BC0(s32); void fn_802F3974(void*,s32,void*);
 u8 *packet,*out,*start,*end; s32 size; u16 len; s32 first,second; s32 count; u8 type;
 packet=fn_802D5BC0(2);
 if(!packet){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB64);return;}
 out=packet+10;
-M2C_FIELD(packet,u16*,4)=0;start=out;first=arg3+10;second=arg3+6;
+M2C_FIELD(packet,u16*,4)=0;start=out;end=arg1+arg2;first=arg3+10;second=arg3+6;
 packet[8]=M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u16*,0x28)|0x2000;
-end=arg1+arg2;
 packet[9]=(M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u16*,0x28)|0x2000)>>8;
 out[2]=first;out[3]=(first)>>8;out[4]=1;out[5]=0;out[6]=5;
 out[7]=M2C_FIELD(arg0,u8*,0x36);out[8]=second;out[9]=(second)>>8;
@@ -16484,18 +16483,18 @@ void fn_80300448(void) {
     void fn_80300BEC(u32, s32);
     void fn_80300E70(u32);
     extern u8 lbl_804DCBA0[];
-    u8 *p;
     u32 zero;
+    u8 *p;
 
     memset(lbl_804DCBA0, 0, 0x4634);
-    p = &lbl_804DCBA0[0];
+    p = lbl_804DCBA0;
+    zero = 0;
     M2C_FIELD(p, u16 *, 0x4) = 0x100;
     M2C_FIELD(p, u8 *, 0x2) = 1;
     M2C_FIELD(p, u8 *, 0x20) = 1;
     M2C_FIELD(p, u16 *, 0x22) = 0xFFFF;
     M2C_FIELD(p, u16 *, 0x462C) = 0xF0;
     M2C_FIELD(p, u16 *, 0x462E) = 0x15;
-    zero = 0;
     if (fn_802E6338(0, (const u8 *)"Service Discovery", 0, 0, 1, 0, 0) == 0) {
         if (p[0x4630] >= 1) {
             fn_802D8780((void *)0xA0000, "Security Registration Server failed");
