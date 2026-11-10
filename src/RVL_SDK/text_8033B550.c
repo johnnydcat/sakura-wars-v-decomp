@@ -10,6 +10,7 @@ u8 lbl_804E97E0[0x30];
 u8 lbl_804E8200[0x15E0];
 #pragma push
 #pragma pool_data on
+#pragma force_active on
 static M2C_UNK Control_804EF140[100];
 static u8 ConfBuf_804EF2E0[0x4000] __attribute__((aligned(32)));
 static u8 lbl_804F32E0[0x4000] __attribute__((aligned(32)));
@@ -15421,7 +15422,8 @@ static inline void FinishConfSave587B0(void) {
     BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
 }
 #pragma push
-#pragma opt_propagation on
+#pragma dont_inline off
+#pragma inline_depth(8)
 void fn_803587B0(void (*callbackAddress)(s32)){
 extern M2C_UNK Control_804EF140[100];
 extern u8 BgJobStatus_80570808,lbl_8057081D;
@@ -15489,7 +15491,7 @@ BgJobStatus_80570808=M2C_FIELD(base,s32*,0x188);
 }
 }else{
 if(arg0){
-if(status==1)status=(u8)status;else status=2;
+status=SCBusyResult587B0(status);
 arg0(status);
 }
 OSRestoreInterrupts(level);
