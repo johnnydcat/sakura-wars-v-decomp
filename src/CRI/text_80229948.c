@@ -25251,6 +25251,7 @@ for(i=0x10;i>=0x10;i-=16) { v0=i|0x4403; v1=i|0x402; for(j=0;j<16;j++) q[j]=v0; 
 
 #pragma global_optimizer on
 #pragma use_lmw_stmw on
+#pragma opt_propagation off
 void fn_8025B6D8(void) {
 extern s16 lbl_80472D40[128],lbl_80472E40[32];
 s32 v,i;
