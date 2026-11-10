@@ -3851,7 +3851,7 @@ extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma cplusplus off
 #pragma dont_inline on
-#pragma opt_common_subs on
+#pragma scheduling 750
 void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
