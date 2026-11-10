@@ -580,14 +580,15 @@ void fn_80337BD0(void *arg0) {
 #pragma opt_strength_reduction reset
 #pragma opt_propagation reset
 
-#pragma opt_strength_reduction off
+#pragma push
+#pragma opt_common_subs off
 void fn_80337C70(void) {
 s32 fn_8035A570(void);
 void fn_80337BD0(void *);
 extern s8 lbl_804E7428[16];
 ControllerInitState *state=(ControllerInitState*)lbl_804E7428; s32 off; s32 i; u8 *p; s32 j;
 if(fn_8035A570() && state->initialized==0) {
-{ s8 *q=state->channels; for(j=0;j<16;j++) *q++=-1; }
+{ s8 *q=(s8 *)(ControllerInitState *)lbl_804E7428; for(j=0;j<16;j++) *q++=-1; }
 { s8 *q=state->voices; for(j=0;j<96;j++) *q++=-1; }
 state->entries=state->storage;
 for(i=0,off=0;i<16;i++,off+=0x64) {
@@ -617,7 +618,7 @@ state->mode=1;
 state->initialized=1;
 }
 }
-#pragma opt_strength_reduction reset
+#pragma pop
 void fn_80337E70(void) {
     extern s32 lbl_804E749C[8];
     extern s32 lbl_804E7AE0[8];
@@ -1666,16 +1667,30 @@ static inline void fn_8033AAA0_unlink(u8 *tbl, u8 *entry) {
 #pragma push
 #pragma opt_propagation off
 void fn_8033AAA0(u8 *arg0) {
- s32 fn_803394C0(s32); void fn_803394E0(s32); void fn_803387F0(void *);
- u8 *table; u8 *entry; s32 idx; u8 *orig;
- table=M2C_FIELD(arg0,u8**,0x14);
- idx=fn_803394C0(M2C_FIELD(arg0,s32*,0x18));
- fn_803394E0(idx);
- orig=arg0;
- entry=fn_8033AAA0_entry(idx);
- fn_803387F0(orig);
- fn_8033AAA0_unlink(table,entry);
- M2C_FIELD(table,s32*,0x404)-=1;
+    s32 fn_803394C0(s32);
+    void fn_803394E0(s32);
+    void fn_803387F0(void *);
+    extern s32 lbl_804E7AEC[8];
+    u8 *entry;
+    u8 *temp_r30;
+    u8 *row;
+    s32 idx;
+    u8 *p;
+
+    entry = arg0;
+    temp_r30 = M2C_FIELD(entry, u8 **, 0x14);
+    idx = fn_803394C0(M2C_FIELD(entry, s32 *, 0x18));
+    fn_803394E0(idx);
+    row = (u8 *)lbl_804E7AEC[0] + idx * 0x4C;
+    fn_803387F0(entry);
+    entry = row;
+    p = temp_r30 + (entry[0xC] << 9);
+    p += entry[0xD] << 2;
+    if (M2C_FIELD(p, u8 **, 0x408) == entry) {
+        M2C_FIELD(p, u8 **, 0x408) = NULL;
+    }
+    M2C_FIELD(entry, s32 *, 0x8) = 0;
+    M2C_FIELD(temp_r30, s32 *, 0x404) = M2C_FIELD(temp_r30, s32 *, 0x404) - 1;
 }
 #pragma pop
 #pragma opt_lifetimes reset
