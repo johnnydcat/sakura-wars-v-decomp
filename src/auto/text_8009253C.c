@@ -17,9 +17,6 @@ typedef struct Value80093760 {
     s32 type;
 } Value80093760;
 void fn_8037D0E8(void *, s32);
-static inline void Fill_80093C3C(u32 *p, u32 *end, u32 v) {
-    for (; p < end; p++) *p = v;
-}
 static inline void AssignEvent80093760(Event80093760 *node, Value80093760 *value) {
     void *obj;
     node->unk4 = 0;
