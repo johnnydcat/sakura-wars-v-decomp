@@ -4520,7 +4520,8 @@ void fn_80340F00(s32 arg0) {
     extern f32 lbl_8056F890;
     extern f32 lbl_805754A8, lbl_805754B4, lbl_805754BC, lbl_80575508, lbl_8057550C, lbl_80575510, lbl_80575514;
     extern f64 lbl_805754E0;
-    extern const Acc80340F00 lbl_80575500;
+    extern const s32 lbl_80575500;
+    extern const u16 lbl_80575504;
     s32 fn_802C2DB0(s32, s32);
     void fn_802C3740(s32, void *);
     u8 fn_802C2FC0(s32);
@@ -4553,7 +4554,8 @@ void fn_80340F00(s32 arg0) {
     void (*cb)(s32);
 
     p = ((Pad80340F00 *)lbl_804E8200)[arg0].data;
-    acc = lbl_80575500;
+    *(s32 *)acc.v = lbl_80575500;
+    *(u16 *)(acc.v + 2) = lbl_80575504;
     if (fn_802C2DB0(arg0, (s32)&status) == -1) {
         goto end;
     }
@@ -5413,9 +5415,8 @@ void fn_80342930(void *arg0) {
     s32 right;
     s32 invLeft;
     s32 invRight;
-    AiTables *tables;
+    AiTables *const tables = &lbl_80426B88;
 
-    tables = &lbl_80426B88;
     left = M2C_FIELD(arg0, s32 *, 0x18);
     right = M2C_FIELD(arg0, s32 *, 0x1C);
     invLeft = 0x7F - left;
@@ -9564,7 +9565,7 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf(&msg[0x1B4 - 0x1B4]);
+            DBPrintf((&msg[0x1B4]) - 0x1B4);
             while (PPCMfl2cr() & 1) {
             }
         }
@@ -9906,12 +9907,14 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  void PPCHalt(void);
  va_list ap;
  char *messages = lbl_804282F0;
+ const char *location;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(messages,file,line);
+ location = messages;
+ OSReport(location,file,line);
  OSReport(messages+0x18);
  i=0;
  frame=OSGetStackPointer();
@@ -11098,6 +11101,7 @@ s32 fn_803503F0(void *arg0) {
  return 1;
 }
 
+typedef struct Sheet803505D0 { s32 value; } Sheet803505D0;
 #pragma opt_propagation off
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
@@ -14368,8 +14372,8 @@ s32 ESP_GetTitleId(void *);
 unsigned char title[32] __attribute__((aligned(32)));
 unsigned char file[0x8C];
 s32 ret;
-s32 opened;
-ret=fn_80346BC0(lbl_80435558,63,opened=0);
+s32 opened=0;
+ret=fn_80346BC0(lbl_80435558,63,0);
 if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
 if(ret==0) {
