@@ -115,17 +115,10 @@ lbl_80570188=1;
 }
 return (NotifyList*)lbl_8048BF24;
 }
-static inline NotifyList *GetRangeListL(void) {
-s32 level=OSDisableInterrupts();
-if(lbl_80570188==0){
-NotifyList *list=(NotifyList*)lbl_8048BF24;
-InitRangeList(list);
-__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
-lbl_80570188=1;
-}
-OSRestoreInterrupts(level);
-return (NotifyList*)lbl_8048BF24;
-}
+struct RangeIter {
+void *node;
+RangeIter(void *n) : node(n) {}
+};
 static inline RangeNode *RangeBegin() { return (RangeNode*)GetRangeList()->next; }
 static inline RangeNode *RangeEnd() { return (RangeNode*)&GetRangeList()->next; }
 #pragma cplusplus reset
