@@ -39,7 +39,5 @@ v8=0x4E464143; lbl_8044B870[8]=__lwbrx(&v8,0);
 *(TagTriple*)(lbl_80407DE0+0x1a0)=*(TagTriple*)(lbl_80407DE0+0x280);
 *(TagTriple*)(lbl_80407DE0+0x1b4)=lbl_803C9750;
 }
-#pragma opt_propagation reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma global_optimizer reset
