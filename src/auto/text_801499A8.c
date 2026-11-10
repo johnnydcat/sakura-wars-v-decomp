@@ -148,6 +148,16 @@ static inline s32 group_index_known(void *mgr, s32 id, u32 value) {
  for(i=0;i<n;list++,i++) { if(value==*list) return i; }
  return -1;
 }
+static inline s32 group_index_known2(void *mgr, s32 id, u32 value) {
+ u32 groups;
+ u32 i,n;
+ u32 *list;
+ groups=M2C_FIELD(mgr,u32*,0xB7C);
+ n=group_count_n(mgr,id,groups);
+ list=group_list_n(mgr,id,groups);
+ for(i=0;i<n;list++,i++) { if(value==*list) return i; }
+ return -1;
+}
 static inline s32 group_index_known_n(void *mgr, s32 id, u32 value, u32 groups) {
   u32 i;
   u32 *list;
@@ -864,8 +874,7 @@ void fn_8014B02C(void *arg0, s32 arg1) {
     }
 }
 
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 s32 fn_8014B0F8(void *arg0, u32 arg1) {
     s32 fn_8019F8C0(void *);
     extern void *lbl_8056FF68;
@@ -907,7 +916,7 @@ s32 fn_8014B0F8(void *arg0, u32 arg1) {
     }
     return -1;
 }
-#pragma pop
+#pragma opt_propagation reset
 void *fn_8014B2C0(void *arg0, s32 arg1) {
     M2C_UNK fn_8014B4FC(void *, s32);
     M2C_UNK fn_80017884(void *);
