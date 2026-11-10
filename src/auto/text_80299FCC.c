@@ -1345,7 +1345,7 @@ extern "C" Ret8029B690 fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) 
 s32 begin=start;
 s32 end=begin+size;
 RangeLock354 lock;
-NotifyRangeNodesAdvT<RangeNode>(begin,end);
+NotifyRangeAggregateT<RangeNode>(begin,end);
 }
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
