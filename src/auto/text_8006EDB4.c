@@ -14,6 +14,21 @@ typedef struct Table8006EDB4 {
     Entry8006EDB4 a3[8];
 } Table8006EDB4;
 
+#pragma push
+#pragma pool_data on
+u8 lbl_8043BB28[0x18];
+static u8 selectionOptions8006CD08[0x40];
+static u8 selectionMode8006CD08[0x18];
+static u8 selectionBlend8006CD08[0x60];
+#pragma pop
+
+void BtePoolOrder8006EDB4(void) {
+    lbl_8043BB28[0] = 0;
+    selectionOptions8006CD08[0] = 0;
+    selectionMode8006CD08[0] = 0;
+    selectionBlend8006CD08[0] = 0;
+}
+
 #pragma use_lmw_stmw on
 void fn_8006EDB4(void) {
     extern u8 lbl_803E7708[];
