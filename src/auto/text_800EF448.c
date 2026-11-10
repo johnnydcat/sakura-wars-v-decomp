@@ -9812,7 +9812,6 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
-#pragma scheduling reset
 }
 #pragma pop
 void *fn_800FEF04(void *arg0) {
