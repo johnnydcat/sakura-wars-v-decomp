@@ -8483,8 +8483,8 @@ extern "C" void *fn_80193FC0(void *arg0) {
     f32 f;
 
     fn_801BE204(arg0);
-    vt = lbl_80405958;
     zero = 0;
+    vt = lbl_80405958;
     f = lbl_80573440;
     M2C_FIELD(arg0, u8 **, 0x10) = vt;
     vt += 0x38;
@@ -10801,13 +10801,13 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     M2C_FIELD(arg0, s32 *, 8) = 0;
-    if (!arg1) {
+    if (arg1 == 0) {
         M2C_FIELD(arg0, void **, 0xC) = NULL;
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
         var_r3 = M2C_FIELD(arg1, void **, 8);
-        if (!var_r3) {
+        if (var_r3 == NULL) {
             M2C_FIELD(arg1, s32 *, 8) = arg0;
             M2C_FIELD(arg0, void **, 0xC) = NULL;
         } else {
@@ -19835,6 +19835,7 @@ void fn_801AB468(void *arg0) {
 #pragma global_optimizer off
 #pragma opt_propagation off
 #pragma auto_inline off
+#pragma scheduling 7450
 void fn_801AB478(s32 self){
  void *arg0=(void*)self;
  void fn_801AC5E4(void*);void fn_801ABF18(void*,void*);s32 fn_801AC0AC(void*,void*);
@@ -20556,6 +20557,7 @@ static inline void SyncFromSrcAC8C0(void *arg0) {
 
 #pragma push
 #pragma scheduling 604
+#pragma opt_lifetimes off
 void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     extern u8 lbl_80406808[];
     extern f32 lbl_80573600;
@@ -30099,13 +30101,16 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     u32 b;
     u32 lo;
     u32 hi;
+    u32 idx;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
     }
     var_r3 = 0;
-    a = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4);
-    b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
+    idx = M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0;
+    a = *(u32 *) (lbl_8056FF68 + idx * 4);
+    idx = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
+    b = *(u32 *) (lbl_8056FF68 + idx * 4);
     lo = a & 0xF;
     hi = (a >> 4) & 0xF;
     if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
