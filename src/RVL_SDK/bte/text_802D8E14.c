@@ -12278,7 +12278,7 @@ fn_802F3974(arg0,0,packet);
 #pragma opt_loop_invariants on
 #pragma opt_lifetimes on
 #pragma opt_dead_code on
-#pragma scheduling 7450
+#pragma scheduling 750
 void fn_802F6508(void *arg0, s32 arg1, Arg6508P arg2, Arg6508L arg3) {
 void fn_802F3974(void*,s32,void*); void *fn_802F5644(u16,s32,s32,s32);
 u16 max; u8 *p,*out; s32 i;
@@ -12349,8 +12349,7 @@ void fn_802F6854(void *arg0) {
     void fn_802D8D90(void *, s16, s32);
     u8 *p = M2C_FIELD(arg0, u8 **, 0x10);
     u8 *q;
-    u16 v;
-    u8 r;
+    u32 v;
     void *zero;
 
     if (M2C_FIELD(arg0, u8 *, 0) == 0) return;
@@ -12387,18 +12386,18 @@ void fn_802F6854(void *arg0) {
     if (M2C_FIELD(p, u8 *, 0) != 0 && M2C_FIELD(p, s32 *, 4) == 4 && M2C_FIELD(p, u8 **, 8) == 0) {
         v = M2C_FIELD(p, u16 *, 0x58);
         if (v == 0) {
-            r = (u8)fn_802E822C(M2C_FIELD(p, u16 *, 0x28), 0x13);
-            if (r == 1) {
+            v = fn_802E822C(M2C_FIELD(p, u16 *, 0x28), 0x13);
+            if ((u8)v == 1) {
                 M2C_FIELD(p, s32 *, 4) = 5;
                 v = 0x1e;
-            } else if (r == 0) {
+            } else if ((u8)v == 0) {
                 M2C_FIELD(p, s32 *, 4) = 5;
                 v = 0xffff;
             } else {
                 v = 1;
             }
         }
-        if (v != 0xffff) fn_802D8D90(p + 0x10, 2, v);
+        if ((u16)v != 0xffff) fn_802D8D90(p + 0x10, 2, (u16)v);
     }
 }
 #pragma pop
