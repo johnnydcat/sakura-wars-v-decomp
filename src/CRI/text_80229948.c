@@ -484,13 +484,12 @@ typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
+ s32 j;
  slot=slots;
- for(i=0;i<32;i+=4,slot+=0x1f4) {
-  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
-  if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
-  if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
-  if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
-  if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
+ for(i=0;i<8;i++) {
+  for(j=0;j<5;j++,slot+=0x64) {
+   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
+  }
  }
  return 0;
 }
