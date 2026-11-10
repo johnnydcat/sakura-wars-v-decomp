@@ -265,16 +265,26 @@ static inline s32 Param2_8013E914(void *obj) {
     if (ent[9] <= 1) return 0;
     return M2C_FIELD(ent, s32 *, 4) + 0xC;
 }
+typedef struct ActorPos8013E914 {
+    u8 pad0[0xA4];
+    u32 flagsA4;
+    u8 padA8[8];
+    u32 flagsB0;
+    u8 padB4[8];
+    f32 x, y, z, w;
+} ActorPos8013E914;
 static inline void SetPos8013E914(void *p, f32 x, f32 y, f32 z, f32 w) {
-    M2C_FIELD(p, f32 *, 0xBC) = x;
-    M2C_FIELD(p, f32 *, 0xC0) = y;
-    M2C_FIELD(p, f32 *, 0xC4) = z;
-    M2C_FIELD(p, f32 *, 0xC8) = w;
-    M2C_FIELD(p, u32 *, 0xA4) |= 0x2000000;
-    M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
+    ActorPos8013E914 *a = (ActorPos8013E914 *)p;
+    a->x = x;
+    a->y = y;
+    a->z = z;
+    a->w = w;
+    a->flagsA4 |= 0x2000000;
+    a->flagsB0 |= 0x40;
 }
 static inline void AddPos8013E914(void *p, f32 x, f32 y, f32 z) {
-    SetPos8013E914(p, M2C_FIELD(p, f32 *, 0xBC) + x, M2C_FIELD(p, f32 *, 0xC0) + y, M2C_FIELD(p, f32 *, 0xC4) + z, 1.0f);
+    ActorPos8013E914 *a = (ActorPos8013E914 *)p;
+    SetPos8013E914(p, a->x + x, a->y + y, a->z + z, 1.0f);
 }
 static inline void SetPosV8013E914(void *p, const f32 *v) {
     M2C_FIELD(p, f32 *, 0xBC) = v[0];
@@ -43165,7 +43175,6 @@ extern "C" void fn_8013E914(void *arg0) {
         }
         ActorVt_v18(M2C_FIELD(arg0, void **, 0x2C), 0xC);
         M2C_FIELD(arg0, s32 *, 0x34) = 3;
-        break;
     case 3:
         for (i = 0; i < n; i++) {
             p = base[i];
@@ -43190,7 +43199,6 @@ extern "C" void fn_8013E914(void *arg0) {
         ActorVt_v18(M2C_FIELD(arg0, void **, 0x2C), 0xD);
         ActorVt_v18(M2C_FIELD(arg0, void **, 0x2C), 0xE);
         M2C_FIELD(arg0, s32 *, 0x34) = 4;
-        break;
     case 4:
         for (i = 0; i < n; i++) {
             p = base[i];
