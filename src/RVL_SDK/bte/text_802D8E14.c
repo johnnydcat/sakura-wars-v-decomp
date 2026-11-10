@@ -5289,7 +5289,7 @@ return 3;
 
 #pragma global_optimizer on
 #pragma push
-#pragma scheduling 7450
+#pragma scheduling 7400
 void fn_802E3DC0(u8 *arg0) {
  extern u8 lbl_8041BE88[];extern const u8 lbl_805753B8[4],lbl_805753BC[4];
  void fn_802E4258(s32);s32 fn_802EB69C(u8*,u8,u8);s32 fn_802EB7A4(s32,u32,u8*,u8,u8);
@@ -9693,7 +9693,7 @@ void fn_802EF3D0(void *arg0,u16 arg1,u16 arg2,s32 arg3) {
 extern u8 lbl_804DBB98[],lbl_8041D208[];
 void fn_802E7030(void *,s32,s32,s32,u32,void (*)(void *,void *,s8),void *);
 s32 fn_8021864C(void*,void*,s32);
-s32 valid; s32 i; u8 *messages=lbl_8041D208; BteHidRecord *p; u32 flag;
+s32 valid; s32 i; u8 *messages=lbl_8041D208; BteHidRecord *p;
 valid=1;
 if(lbl_804DBB98[0x401]>=4U) fn_802D87C0((void*)0x1e0003,messages+0x58,arg2,arg1);
 for(i=0,p=(BteHidRecord*)lbl_804DBB98;i<16;i++,p++) if(p->active && fn_8021864C(arg0,p->address,6)==0) break;
@@ -9703,15 +9703,15 @@ if(arg2==0x13) {
 if(p->control==0) {if(lbl_804DBB98[0x401]>=2U) fn_802D8780((void*)0x1e0001,messages+0x8c);valid=0;}
 if(p->state!=2) {if(lbl_804DBB98[0x401]>=2U) fn_802D87A0((void*)0x1e0001,messages+0xc0,p->state);valid=0;}
 } else if(p->state!=0) {if(lbl_804DBB98[0x401]>=2U) fn_802D87A0((void*)0x1e0001,messages+0xf0,p->state);valid=0;}
-if(!valid) {fn_802F1544(arg0,arg3,arg1,4,0);return;}
-if(arg2==0x11) {
+if(!valid) {fn_802F1544(arg0,arg3,arg1,4,0);}
+else if(arg2==0x11) {
 p->unk11=0;p->unk1A=0x100;p->control=arg1;p->unk12=arg3;p->state=6;
-flag=(u32)(-((p->flags>>15)&1)+2);
-fn_802E7030(p->address,0x11,0,6,flag,(void (*)(void*,void*,s8))fn_802EF2A0,p);return;
-}
+fn_802E7030(p->address,0x11,0,6,-((p->flags>>15)&1)+2,(void (*)(void*,void*,s8))fn_802EF2A0,p);
+} else {
 p->state=3;p->interrupt=arg1;
 fn_802F1544(arg0,arg3,arg1,0,0);fn_802F16D4(arg1,lbl_804DBB98+0x344);
 if(lbl_804DBB98[0x401]>=4U) fn_802D87C0((void*)0x1e0003,messages+0x120,arg2,arg1);
+}
 }
 #pragma scheduling reset
 #pragma push
