@@ -789,10 +789,11 @@ static inline void SetVec3One_800376C4(f32 *dst, f32 x, f32 y, f32 z) {
 
 static inline void CenterBoundsW_8005E058(void *arg0, f32 x, f32 y, f32 z, f32 w) {
  extern const f32 lbl_8057165C;
- f32 dx=M2C_FIELD(arg0,f32 *,0x54)-x;
- f32 dy=M2C_FIELD(arg0,f32 *,0x58)-y;
- f32 dz=M2C_FIELD(arg0,f32 *,0x5C)-z;
+ f32 dx,dy,dz;
  M2C_FIELD(arg0,f32 *,0x50)=w;
+ dx=M2C_FIELD(arg0,f32 *,0x54)-x;
+ dy=M2C_FIELD(arg0,f32 *,0x58)-y;
+ dz=M2C_FIELD(arg0,f32 *,0x5C)-z;
  M2C_FIELD(arg0,f32 *,0x5C)=dz*lbl_8057165C;
  M2C_FIELD(arg0,f32 *,0x58)=dy*lbl_8057165C;
  M2C_FIELD(arg0,f32 *,0x54)=dx*lbl_8057165C;
@@ -3952,12 +3953,12 @@ extern "C" s32 fn_80010514(const void *arg0) {
  extern s32 lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C;
  extern const f32 lbl_80570CE0;
  struct { const u8 *name; s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; s32 g; } info;
+ u32 size;
  s32 n = M2C_FIELD(arg0, s32 *, 0x40) + 1;
  s32 a = M2C_FIELD(arg0, s32 *, 0x48) * 0x30 + 0x4C;
  s32 b = M2C_FIELD(arg0, s32 *, 0x44);
  s32 x = M2C_FIELD(arg0, s32 *, 0x34);
  s32 y = M2C_FIELD(arg0, s32 *, 0x38);
- u32 size;
  lbl_8056FC98 = 0;
  lbl_8056FC9C = 0;
  lbl_8056FC90 = x;
@@ -15517,9 +15518,9 @@ void *ctx;
 s32 old;
 void *restore,*state;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
-if(M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)!=0) goto body;
-goto done;
-body:
+switch(M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)) {
+case 0: goto end;
+}
 ctx=(void*)lbl_805709A0;
 fn_80363004(ctx);
 fn_803629A8(ctx,M2C_FIELD(arg0,s32*,0x34),M2C_FIELD(arg0,s32*,0x70));
@@ -15546,7 +15547,8 @@ fn_80362968((void*)lbl_805709A0);
 restore=(void*)lbl_805709A0;
 SetSlot_800373F4(restore,old);
 fn_80363074(ctx);
-done: ;
+end:
+return;
 }
 #pragma pop
 #pragma opt_propagation reset
@@ -19549,16 +19551,19 @@ void fn_80031CB8(void *arg0) {
 
 #pragma push
 #pragma cplusplus on
+#pragma opt_lifetimes off
+#pragma cplusplus on
+#pragma opt_propagation off
 extern "C" void fn_80031CF8(void *arg0) {
  s32 fn_80381544(f32);
  f32 fn_8039DFA8(s32);
  f32 fn_8039DFF4(s32);
  extern const f32 lbl_8057114C;
- const f32 *data;
  u32 b;
  f32 vb;
  u32 a;
  f32 va;
+ const f32 *data;
  f32 c;
  f32 z, ya;
  u32 x, y;
@@ -19603,6 +19608,7 @@ extern "C" void fn_80031CF8(void *arg0) {
   fn_803A1010((u8*)obj + 0x7C, (u8*)arg0 + 0x3C);
 #pragma pop
 }
+#pragma cplusplus reset
 #pragma cplusplus reset
 void fn_80031E68(void *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 3U) {
