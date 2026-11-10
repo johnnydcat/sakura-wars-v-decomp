@@ -7286,7 +7286,6 @@ void fn_802E9130(u8 *msg) {
         return;
     }
 }
-#pragma scheduling reset
 
 #pragma push
 #pragma global_optimizer off
