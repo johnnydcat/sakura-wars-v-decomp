@@ -3313,7 +3313,7 @@ void fn_801F4A54(void *arg0) {
     s32 v;
     void *obj;
     f32 *m;
-    V4 *d;
+    f32 *d;
     V4 col;
     V4 col2;
     V4 t1;
@@ -3359,11 +3359,11 @@ void fn_801F4A54(void *arg0) {
     fn_80362BB0(obj);
     M2C_FIELD(M2C_FIELD(obj, u8 **, 0x120), s16 *, 0x42) = 0x83;
     fn_80362BB0(obj);
-    d = M2C_FIELD(obj, V4 **, 0x120);
-    d->v[0] = col.v[0];
-    d->v[1] = col.v[1];
-    d->v[2] = col.v[2];
-    d->v[3] = col.v[3];
+    d = M2C_FIELD(obj, f32 **, 0x120);
+    d[0] = col.v[0];
+    d[1] = col.v[1];
+    d[2] = col.v[2];
+    d[3] = col.v[3];
     if (fn_801F4FE8(arg0, 0xB)) {
         fn_80362BB0(obj);
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 2);
@@ -3372,11 +3372,11 @@ void fn_801F4A54(void *arg0) {
         col2 = *(const V4 *) (tbl + 0x380);
         col2.v[3] = M2C_FIELD(arg0, f32 *, 0xDC);
         fn_80362BB0(obj);
-        d = M2C_FIELD(obj, V4 **, 0x120);
-        d->v[0] = col2.v[0];
-        d->v[1] = col2.v[1];
-        d->v[2] = col2.v[2];
-        d->v[3] = col2.v[3];
+        d = M2C_FIELD(obj, f32 **, 0x120);
+        d[0] = col2.v[0];
+        d[1] = col2.v[1];
+        d[2] = col2.v[2];
+        d[3] = col2.v[3];
     } else if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) != 1) {
         if ((((s32 (*)(s32, void *)) fn_801E7B80)(M2C_FIELD(arg0, s32 *, 0x34), (u8 *) arg0 + 0xE0) % 10) & 4) {
             fn_80362BB0(obj);
@@ -3623,12 +3623,15 @@ void fn_801F5328(void *arg0, s32 arg1) {
     }
 }
 
-#pragma scheduling 7450
+#pragma scheduling 604
 M2C_UNK fn_801F53B0(s32 arg0, M2C_UNK arg1) {
     extern const f32 lbl_80574488;
+    f32 z;
     fn_801F5328((void *) arg0, arg1);
-    ClearGauge1801F53B0((void *) arg0, lbl_80574488);
+    z = lbl_80574488;
+    M2C_FIELD(arg0, f32 *, 0xCC) = z;
     M2C_FIELD(arg0, s32 *, 0x94) = -1;
+    M2C_FIELD(arg0, f32 *, 0xD0) = z;
 }
 #pragma scheduling reset
 
@@ -4778,6 +4781,7 @@ extern const f32 lbl_803C7AF8[];
 extern const f32 lbl_80574578,lbl_8057457C,lbl_8057459C,lbl_805745A0;
 RouteNode7ADC node,other;
 f32 point[4],position[4],goal[4],candidate[4];
+s32 *pz;
 const RouteNode7ADC *table; s32 i,index,current,newGoal; f32 distance,best,x,z;
 const u8 *base=(const u8*)lbl_803C7AF8;
 switch(arg1) {
@@ -4790,7 +4794,7 @@ case 5: table=(const RouteNode7ADC*)(base+3336); break;
 default: M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
 node=table[M2C_FIELD(arg0,s32*,0x68)];
-*(u32*)&point[0]=0; *(u32*)&point[2]=0; *(u32*)&point[1]=0; *(u32*)&point[3]=0;
+pz=(s32*)point; pz[0]=0; pz[2]=0; pz[1]=0; pz[3]=0;
 point[0]=node.x; point[2]=node.z;
 ((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,point);
 if(fn_80377728((u8*)arg0+0x3C,(u8*)arg0+0x4C)>lbl_8057459C) { M2C_FIELD(arg0,s32*,0x7C)=0; return; }
