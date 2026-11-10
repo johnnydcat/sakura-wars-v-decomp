@@ -1219,9 +1219,7 @@ static inline u32 myStrncpy(char *dest, char *src, u32 maxlen) {
  while (i > 0 && *src != 0) { *dest++ = *src++; i--; }
  return maxlen - i;
 }
-#pragma dont_inline off
-#pragma inline_recursion on
-#pragma inline_depth(2)
+#pragma dont_inline on
 static u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
  extern FSTEntry *FstStart_80570490;
  extern char *FstStringStart_8057048C;
