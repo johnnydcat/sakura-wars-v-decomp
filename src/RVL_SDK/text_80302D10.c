@@ -25,7 +25,7 @@ extern u8 lbl_805705E9, lbl_80570600;
 extern s32 lbl_805705F0;
 extern volatile u16 *__memReg;
 extern void *__cpReg;
-extern void *__GXData;
+extern GXDataPointer __GXData;
 typedef void Ret80315350;
 typedef const u8 Arg80315350;
 typedef struct GXColorS10 { s16 r, g, b, a; } GXColorS10;
