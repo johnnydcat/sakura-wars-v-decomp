@@ -13210,7 +13210,7 @@ void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma global_optimizer off
-static void CriRingAdvance42DE4(s32 *pos, s32 *avail, s32 *total, s32 size, s32 n, s32 *req) {
+static inline void CriRingAdvance42DE4(s32 *pos, s32 *avail, s32 *total, s32 size, s32 n, s32 *req) {
 s32 oldTotal=*total;
 s32 oldAvailable=*avail;
 *pos=(*pos+n)%size;
@@ -17150,7 +17150,8 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
             dest[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
             dest[1] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
             src += 4;
-            r1 = src + stride;
+            r1 = src;
+            r1 += stride;
             r2 = r1 + stride;
             r3 = r2 + stride;
             a=lut[r1[-4]]; b=lut[r1[-3]]; c=lut[r1[-2]]; d=lut[r1[-1]];
@@ -17165,7 +17166,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
             src = r3 + stride - 4 - stride * 4 + 4;
             dest += 16;
         }
-        src += stride * 3;
+        src += stride * 4 - stride;
         dest += extra * 16;
         src += arg0[3] - arg1[1];
     }
@@ -28847,18 +28848,18 @@ void fn_8026B588(f64 *arg0, f64 *arg1, f64 *mtx) {
         for (j = 0; j < 8; j++) {
             sum = lbl_803D1640[0];
             for (k = 0; k < 8; k++) {
-                sum += mtx[j + k * 8] * arg0[k + i * 8];
+                sum += mtx[k * 8 + j] * arg0[i * 8 + k];
             }
-            tmp[j + i * 8] = sum;
+            tmp[i * 8 + j] = sum;
         }
     }
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 8; j++) {
             sum = lbl_803D1640[0];
             for (k = 0; k < 8; k++) {
-                sum += mtx[j + k * 8] * tmp[i + k * 8];
+                sum += mtx[k * 8 + j] * tmp[k * 8 + i];
             }
-            arg1[i + j * 8] = sum;
+            arg1[j * 8 + i] = sum;
         }
     }
 }
