@@ -13204,11 +13204,9 @@ M2C_FIELD(arg3,s32*,4)=available;
 if(available<arg2) arg2=available;
 M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
+oldTotal=state->total28;oldAvailable=state->available10;
 newPosition=state->position14+arg2;capacity=state->size;
-oldTotal=state->total28;
-oldAvailable=state->available10;
-remainder=newPosition/capacity;
-state->position14=newPosition-remainder*capacity;
+state->position14= (remainder=newPosition%capacity);
 state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total28=oldTotal+M2C_FIELD(arg3,s32*,4);
 }
@@ -13220,11 +13218,9 @@ M2C_FIELD(arg3,s32*,4)=available;
 if(available<arg2) arg2=available;
 M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
+oldTotal=state->total30;oldAvailable=state->availableC;
 newPosition=state->position18+arg2;capacity=state->size;
-oldTotal=state->total30;
-oldAvailable=state->availableC;
-remainder=newPosition/capacity;
-state->position18=newPosition-remainder*capacity;
+state->position18= (remainder=newPosition%capacity);
 state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total30=oldTotal+M2C_FIELD(arg3,s32*,4);
 }
@@ -17093,6 +17089,7 @@ void fn_8024B348(s32 *arg0, s32 *arg1) {
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 void fn_8024B4D8(s32 *arg0, s32 *arg1, u8 *lut) {
+#pragma scheduling 7450
     u8 *src;
     s32 extra;
     s32 inner;
@@ -17134,6 +17131,7 @@ void fn_8024B4D8(s32 *arg0, s32 *arg1, u8 *lut) {
         dest += extra * 16;
         src += arg0[3] - arg1[1];
     }
+#pragma scheduling reset
 }
 #pragma use_lmw_stmw reset
 #pragma push
@@ -39023,8 +39021,7 @@ void fn_8027EDBC(void) {
                     M2C_FIELD(*(void **) obj, void (**)(void *, void *), 0x24)(obj, message + 4);
                 }
             }
-            M2C_FIELD(p, s32 *, 0x50) = TRUE;
-            M2C_FIELD(message, s32 *, 0) = M2C_FIELD(message, s32 *, 0);
+            M2C_FIELD(p, s32 *, 0x50) = 1;
         }
     }
 }
@@ -45558,10 +45555,7 @@ u8 *p=(u8*)name;
 for(;n>0;n--,p++) {u8 c=*p; if((u8)(c-'a')<=25U) *p=c-32;}
 }
 if(fn_8028BF1C((s32)name,0)) return NULL;
-{
-u8 *p=base;
-for(index=0;index<count;p+=0x34,index++) if(!M2C_FIELD(p,s8*,0x16)) break;
-}
+index=CriFindFreeSlot8028C014(base,count);
 if(index>=count) return NULL;
 count=index*0x34;
 entry=base+count;
@@ -45570,12 +45564,7 @@ fn_80249920((s32)(entry+0x16),9,(s32)name,8);
 M2C_FIELD(entry,s32*,0)=value;
 M2C_FIELD(entry,s32*,0x20)=0;
 memset(entry+0x24,0,8);
-{
-s32 n=M2C_FIELD(lbl_80570108,s32*,8);
-s32 c=M2C_FIELD(lbl_80570108,s32*,12);
-if(index<0 || index>n) work=NULL;
-else work=M2C_FIELD(lbl_80570108,u8**,0x28)+n*0x34+index*(c*0x30+0x18);
-}
+work=CriWork8028C014(index);
 if(!work) {
 if(entry) memset(entry,0,0x34);
 if(entry==M2C_FIELD(lbl_80570108,u8**,0x2C)) M2C_FIELD(lbl_80570108,u8**,0x2C)=NULL;
@@ -47725,7 +47714,7 @@ void fn_802923D8(void *arg0, u8 *dst) {
 
 #pragma use_lmw_stmw on
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 s32 fn_80292438(s8 *arg0, u8 *arg1) {
  u32 strlen(s8 *);
  s32 fn_80291C34(u8 *,s32,u16 *,u16 *,u16 *);
