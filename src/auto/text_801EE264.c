@@ -3623,15 +3623,13 @@ void fn_801F5328(void *arg0, s32 arg1) {
     }
 }
 
-#pragma scheduling 604
+#pragma scheduling 7450
 M2C_UNK fn_801F53B0(s32 arg0, M2C_UNK arg1) {
     extern const f32 lbl_80574488;
-    f32 z;
     fn_801F5328((void *) arg0, arg1);
-    z = lbl_80574488;
-    M2C_FIELD(arg0, f32 *, 0xCC) = z;
+    M2C_FIELD(arg0, f32 *, 0xCC) = lbl_80574488;
     M2C_FIELD(arg0, s32 *, 0x94) = -1;
-    M2C_FIELD(arg0, f32 *, 0xD0) = z;
+    M2C_FIELD(arg0, f32 *, 0xD0) = lbl_80574488;
 }
 #pragma scheduling reset
 
