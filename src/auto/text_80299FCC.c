@@ -1301,10 +1301,10 @@ return next;
 }
 template <class T> static inline void NotifyRangeAggregateT(s32 begin, s32 end) {
 struct Iterator { T *p; } node;
-node=*(Iterator *)&GetRangeList()->next;
+node=*(struct Iterator *)&GetRangeList()->next;
 while(node.p!=(T*)&GetRangeList()->next) {
 T *cur=node.p;
-node=*(Iterator *)&node.p->next;
+node=*(struct Iterator *)&node.p->next;
 cur->notify(begin,end);
 }
 }
@@ -2454,10 +2454,10 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     u16 *fn_802A01D0(void *, s32);
     s32 fn_802A2100(void *, s32);
     u16 fn_802AFB40(void);
-    struct { s16 value; } lower;
+    s16 lo;
     u16 hi;
     s32 val;
-    u8 c;
+    struct { u8 value; } byte;
     s32 idx;
     s16 *p;
 
@@ -2465,15 +2465,15 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     case 1:
         return *(*arg1)++;
     case 2:
-        c = *(*arg1)++;
-        return (u16)((c << 8) | *(*arg1)++);
+        byte.value = *(*arg1)++;
+        return (u16)((byte.value << 8) | *(*arg1)++);
     case 3:
         val = 0;
         do {
-            c = *(*arg1)++;
+            byte.value = *(*arg1)++;
             val <<= 7;
-            val |= c & 0x7F;
-        } while (c & 0x80);
+            val |= byte.value & 0x7F;
+        } while (byte.value & 0x80);
         return val;
     case 5:
         idx = *(*arg1)++;
@@ -2489,13 +2489,13 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
         }
         return (s32)p;
     case 4:
-        c = *(*arg1)++;
-        lower.value = (u16)((c << 8) | *(*arg1)++);
+        byte.value = *(*arg1)++;
+        lo = (u16)((byte.value << 8) | *(*arg1)++);
         hi = (u16)((*(*arg1)++ << 8) | *(*arg1)++);
         val = fn_802AFB40();
-        val *= (s16)hi - lower.value + 1;
+        val *= (s16)hi - lo + 1;
         val >>= 16;
-        return val + lower.value;
+        return val + lo;
     }
     return arg0;
 }
