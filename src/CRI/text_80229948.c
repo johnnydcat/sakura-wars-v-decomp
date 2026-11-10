@@ -5652,19 +5652,19 @@ void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  else *arg1=M2C_FIELD(arg0,s32*,0x9C);
  fn_80230D78(arg0,&spC,&sp8);
  u.words[1]=(u32)spC^0x80000000; v.words[1]=(u32)sp8^0x80000000;
- a=u.d-M2C_FIELD(constants,const f64*,8); b=v.d-M2C_FIELD(constants,const f64*,8);
+ a=(f32)(u.d-M2C_FIELD(constants,const f64*,8)); b=(f32)(v.d-M2C_FIELD(constants,const f64*,8));
  u.words[1]=(u32)*arg1^0x80000000; v.words[1]=(u32)M2C_FIELD(state,s32*,0x38)^0x80000000;
- c=u.d-M2C_FIELD(constants,const f64*,8); d=v.d-M2C_FIELD(constants,const f64*,8);
+ c=(f32)(u.d-M2C_FIELD(constants,const f64*,8)); d=(f32)(v.d-M2C_FIELD(constants,const f64*,8));
  diff=M2C_FIELD(constants,const f32*,0x14)*(a/b-c/d);
  M2C_FIELD(state,f32*,0x40)=diff;
  if(diff>M2C_FIELD(constants,const f32*,0x18)||diff<M2C_FIELD(constants,const f32*,0x1C)){
  if(lbl_8040C3FC==1U){saved=state->unk20;state->unk20=0;fn_80230F34(arg0,&spC,&sp8);state->unk20=saved;M2C_FIELD(state,s32*,0x3C)++;}
  u.words[1]=(u32)M2C_FIELD(state,s32*,0x38)^0x80000000;
- a=u.d-M2C_FIELD(constants,const f64*,8);
+ a=(f32)(u.d-M2C_FIELD(constants,const f64*,8));
  v.words[1]=(u32)spC^0x80000000;
- b=v.d-M2C_FIELD(constants,const f64*,8);
+ b=(f32)(v.d-M2C_FIELD(constants,const f64*,8));
  u.words[1]=(u32)sp8^0x80000000;
- c=u.d-M2C_FIELD(constants,const f64*,8);
+ c=(f32)(u.d-M2C_FIELD(constants,const f64*,8));
  M2C_FIELD(arg0,s32*,0x9C)=fn_802158B4(a*(b/c));
  M2C_FIELD(arg0,s32*,0xA0)=lbl_80450E24[0];
  }
@@ -5673,11 +5673,11 @@ void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  sp8=fn_8022E63C(M2C_FIELD(arg0,void**,4));
  spC*=16/((s32(*)(void*))fn_8022E64C)(M2C_FIELD(arg0,void**,4));
  v.words[1]=(u32)M2C_FIELD(state,s32*,0x38)^0x80000000;
- a=v.d-M2C_FIELD(constants,const f64*,8);
+ a=(f32)(v.d-M2C_FIELD(constants,const f64*,8));
  u.words[1]=(u32)spC^0x80000000;
- b=u.d-M2C_FIELD(constants,const f64*,8);
+ b=(f32)(u.d-M2C_FIELD(constants,const f64*,8));
  v.words[1]=(u32)sp8^0x80000000;
- c=v.d-M2C_FIELD(constants,const f64*,8);
+ c=(f32)(v.d-M2C_FIELD(constants,const f64*,8));
  *arg1=(s32)(a*(b/c));
  *arg1=M2C_FIELD(arg0,s32*,0x9C)+*arg1+1;
  }else *arg1=0;
@@ -9437,7 +9437,7 @@ void fn_8023A540(void) {
         fn_8023BF80(spC, sp8);
         fn_8023BF84();
     }
-    lbl_80454C08[0]++;
+    lbl_80454C08[0] += 1;
 }
 #pragma optimization_level reset
 void fn_8023A5EC(void) {
@@ -11252,18 +11252,18 @@ if(!arg2){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x14E;if
 valid=1;if(M2C_FIELD(arg0,s8*,2)!=1 && M2C_FIELD(arg0,s8*,2)!=0)valid=0;if(!valid)return 0;
 length=M2C_FIELD(arg0,s32*,12);valid2=1;if(length!=0 && length!=10)valid2=0;if(!valid2)return 0;
 if(ReadSlotBusy(base+0x18))return 0;
-if(!arg1){CriSetReadStat(arg0,base+12,1);return 0;}
+if(!arg1){M2C_FIELD(arg0,u8*,2)=1;sub=base+12;sub[4]=1;return 0;}
 M2C_FIELD(arg0,s32*,0x20)=0;M2C_FIELD(arg0,s32*,8)=arg2;M2C_FIELD(arg0,s32*,0x24)=arg1;
 slot=base+0x18;
 for(i=0;i<40;i++,slot+=0x64)if((s32)slot[0]==1)fn_8023EDFC(slot);
 block=M2C_FIELD(arg0,s32*,0x10);offset=M2C_FIELD(arg0,s32*,0x1C)*block;
 size=M2C_FIELD(arg0,s32*,0x24)*block;length=M2C_FIELD(arg0,s32*,0x14);
-if(offset+size>length){size=length-offset;if(size<0){CriSetReadStat(arg0,base+12,1);return arg1;}}
+if(offset+size>length){size=length-offset;if(size<0){M2C_FIELD(arg0,u8*,2)=1;sub=base+12;sub[4]=1;return arg1;}}
 aligned=(size+31)&~31;DCInvalidateRange((void*)arg2,aligned);
 if(!lbl_80456270[0])result=fn_80304210((u8*)arg0+0x28,arg2,aligned,offset,fn_8023FBA4,2);
 else result=fn_80304300((u8*)arg0+0x28,arg2,aligned,offset,2);
 if(!result)return 0;
-CriSetReadStat(arg0,base+12,2);return M2C_FIELD(arg0,s32*,0x24);
+M2C_FIELD(arg0,u8*,2)=2;sub=base+12;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 }
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
@@ -14188,26 +14188,25 @@ M2C_UNK fn_80244D08(void) {
 }
 #pragma pop
 #pragma opt_propagation reset
-#pragma opt_dead_assignments off
+#pragma opt_common_subs off
+#pragma opt_propagation off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
-    HookCallback *cb = &state->callbacks[1];
 
-    if (cb->fn != NULL) {
-        state->depth = state->depth - 1;
+    if (state->callbacks[1].fn != NULL) {
+        state->depth--;
         if (state->depth == 0) {
-            if (state->state != 1) {
-                fn_80244E00(lbl_803CE0E0, state->state, 1);
-            }
+            if (state->state != 1) fn_80244E00(lbl_803CE0E0, state->state, 1);
             state->state = 0;
         }
-        cb->fn(cb->arg);
+        state->callbacks[1].fn(HookCallback_GetArg(&(&state->callbacks[0])[1]));
     }
 }
-#pragma opt_dead_assignments reset
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
 #pragma opt_propagation reset
 
 void fn_80244E00(const u8 *fmt, ...) {
@@ -17146,14 +17145,13 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     dest = (u32 *) arg1[0];
     for (j = 0; j < outer; j++) {
         for (i = 0; i < inner; i++) {
-            u32 a, b, c, d;
             u8 *r1, *r2, *r3;
+            u32 a, b, c, d;
             a=lut[src[0]]; b=lut[src[1]]; c=lut[src[2]]; d=lut[src[3]];
             dest[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
             dest[1] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
             src += 4;
-            r1 = src;
-            r1 += stride;
+            r1 = src + stride;
             r2 = r1 + stride;
             r3 = r2 + stride;
             a=lut[r1[-4]]; b=lut[r1[-3]]; c=lut[r1[-2]]; d=lut[r1[-1]];
@@ -22343,26 +22341,22 @@ void fn_80255FE8(s32 arg0) {
 
 #pragma global_optimizer on
 M2C_UNK fn_80256028(s32 arg0) {
-    s32 *entries = (s32 *)(arg0 + 0xAD8);
     s32 buffer = arg0 + 0x380;
-    s32 mode = 4;
+    s32 *entries = (s32 *)(arg0 + 0xAD8);
+    s32 mode;
+    s32 i;
 
+    mode = 4;
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
     M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    entries[0] = buffer;
-    entries[2] = buffer;
-    entries[4] = buffer;
-    entries[6] = buffer;
-    entries[8] = buffer;
-    entries[10] = buffer;
-    entries[1] = 8;
-    entries[3] = 8;
-    entries[5] = 8;
-    entries[7] = 8;
-    entries[9] = 8;
-    entries[11] = 8;
+    for (i = 0; i < 12; i += 2) {
+        entries[i] = buffer;
+    }
+    for (i = 1; i < 12; i += 2) {
+        entries[i] = 8;
+    }
 }
 #pragma global_optimizer off
 void fn_80256080(void *arg0) {
@@ -31722,10 +31716,11 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma global_optimizer on
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s32 carry = arg1 > arg2;
+    s64 r = arg1 > arg2;
 
     arg1 = arg2;
-    return (((s64) carry + arg0) << 32) | arg1;
+    r += arg0;
+    return (r << 32) | arg1;
 }
 #pragma global_optimizer reset
 
@@ -32497,6 +32492,7 @@ s32 fn_80272868(void *arg0) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma optimization_level 1
 s32 fn_80272890(void *arg0) {
     void *temp_r3;
 
@@ -32509,6 +32505,7 @@ s32 fn_80272890(void *arg0) {
     }
     return -1;
 }
+#pragma optimization_level reset
 void *fn_802728C4(void) {
     extern u8 lbl_80477270[];
     return lbl_80477270 + 0x21C;
