@@ -1999,8 +1999,8 @@ if(!M2C_FIELD(arg0,void **,12) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,
 if(!M2C_FIELD(arg0,void **,16) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,144)) flags&=~4096U;
 if(!M2C_FIELD(arg0,void **,24) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,180)) flags&=~8192U;
 if(!M2C_FIELD(arg0,void **,40) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,72)) flags&=~1024U;
-weights=(f32*)((u8*)arg2+slot*4);
 m200=flags&512; src16=src*16; dst16=dst*16; m100=flags&256; m800=flags&0x800; dst4=dst*4; src4=src*4; m1000=flags&4096; src8=src*8; dst8=dst*8; m2000=flags&8192;
+weights=(f32*)((u8*)arg2+slot*4);
 off16=off4=off8=0;
 for(i=0;i<count;i++) {
 if(m200) {
@@ -11770,7 +11770,7 @@ void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
 #pragma scheduling off
 void fn_8039E2BC(s32 arg0, s32 arg1) {
 f32 *m=(f32*)arg0, *v=(f32*)arg1;
-f32 a,b,c,t0,t1,t2,x,y;
+f32 a,b,c,t0,t1,t2,y,x;
 y=v[1];
 t0=m[1];
 t1=m[5];
@@ -12618,8 +12618,8 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 b;
 
     x = q[0];
-    y = q[1];
     two = lbl_80575BD0;
+    y = q[1];
     z = q[2];
     w = q[3];
     x2 = two * x;
@@ -15803,8 +15803,9 @@ f32 fn_803A58AC(s32 arg0) {
     extern s32 lbl_80570C2C;
     f32 var_f1;
 
-    if (lbl_80570C2C) {
-    }
+    do {
+        if (lbl_80570C2C) break;
+    } while (0);
     var_f1 = (f32) arg0 / lbl_80575C30;
     if (var_f1 > lbl_80575C34) {
         var_f1 = (f32) arg0 / lbl_80575C30;
@@ -17327,6 +17328,19 @@ void fn_803A9610(s32 arg0, s32 arg1) {
         fn_803A5594(arg0, arg1 + 0x20, fn_803A57D8);
     }
 }
+
+typedef union { f64 d; u32 words[2]; } IntFloatA966C;
+extern const f64 lbl_80575C18;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 SignedIntToFloatA966C(s32 value) {
+    IntFloatA966C bits;
+    bits.words[0] = 0x43300000;
+    bits.words[1] = (u32)value ^ 0x80000000;
+    return (f32)(bits.d - lbl_80575C18);
+}
+#pragma pop
 
 static inline void fn_803A966C_set(void *obj, f32 x, f32 y, f32 z, f32 r, f32 g, f32 b) {
     M2C_FIELD(obj, f32 *, 0) = x;
@@ -19631,6 +19645,7 @@ extern "C" s32 fn_803AD0C0(void *arg0) {
     VReader *reader = (VReader *) arg0;
     void *node;
     u8 *data;
+    s32 result;
 
     node = reader->unk4;
     if (node == NULL) {
@@ -19643,7 +19658,8 @@ extern "C" s32 fn_803AD0C0(void *arg0) {
     } else {
         data = lbl_8056FC10;
     }
-    return reader->read(data + reader->unk8);
+    result = reader->read(data + reader->unk8);
+    return result;
 }
 #pragma peephole reset
 #pragma cplusplus reset
