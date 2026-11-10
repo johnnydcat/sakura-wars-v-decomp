@@ -2,7 +2,7 @@
 #include "common.h"
 typedef struct { u8 v[616]; } UIInitTable;
 typedef struct { u8 v[0x118]; } UIInitPart0;
-typedef struct { UIInitPart0 p0; u8 rest[616-0x118]; } UIInitTable2;
+typedef struct { u8 t0[0x118]; u8 t1[0xA8]; u8 t2[0x70]; u8 t3[0x38]; } UIInitTableParts;
 typedef struct { u32 v[4]; } UIInitVec;
 typedef struct { u32 v[8]; } UIInitColors;
 extern u8 lbl_80402F08[];
@@ -522,8 +522,7 @@ extern const f32 lbl_8057310C;
 s32 i,id;
 fn_8014B810(arg0,19,arg1,0);
 id=200;
-for(i=0;i<19;id++,i++) {
-void *o;
+for(i=0;i<19;i++,id=id+1) {
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xE8)=id;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xF0)|=0x1000;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],f32 *,0x1F8)=lbl_8057310C;
