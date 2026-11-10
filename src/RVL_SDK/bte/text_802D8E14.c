@@ -26,6 +26,10 @@ typedef struct BteSlot802F3C40 {
     u8 pad5B;
 } BteSlot802F3C40;
 typedef struct BteLinkView { s32 unk0; s32 state; u8 pad8[8]; u8 timer[0x18]; u16 handle; u8 pad2A[6]; u8 mode; } BteLinkView;
+static inline void BteLinkSetState(u8 *p, s32 state, u16 handle) {
+    M2C_FIELD(p,s32*,4)=state;
+    M2C_FIELD(p,u16*,0x28)=handle;
+}
 typedef s32 Arg6508L;
 typedef struct Bte8ED8Sec { u8 pad[0x191C]; void (*cb)(void *, void *, void *, s32); u8 pad1920[0x1C]; u8 timer[0x10]; s32 active; u8 pad1950[4]; u8 addr[6]; } Bte8ED8Sec;
 typedef u8 *Arg6508P;
@@ -1060,6 +1064,7 @@ void fn_802D9C48(u8 *arg0)
     if (M2C_FIELD(lbl_804D8AF8, s32 *, 8))
     {
       u8 *b;
+      u8 zero;
       if (((u8) fn_802DFB14(v + 2)) != 0)
       {
         lbl_804D8AF8[0x78] = 0;
@@ -1069,12 +1074,13 @@ void fn_802D9C48(u8 *arg0)
         lbl_804D8AF8[0x78] = 1;
       }
       b = lbl_804D8AF8;
-      b[0x79] = 0;
+      zero = 0;
+      b[0x79] = zero;
       fn_802E61E4((s32) fn_802DA954);
-      b[0x70] = 0;
-      M2C_FIELD(b, s32 *, 0x10) = 0;
+      b[0x70] = zero;
+      M2C_FIELD(b, s32 *, 0x10) = zero;
       M2C_FIELD(b, s32 *, 0xC) = M2C_FIELD(b, s32 *, 8);
-      b[0x20] = 0;
+      b[0x20] = zero;
       fn_802D8E14(b + 0x1A, (*((u8 **) (b + 4))) + 2);
       fn_802DA5B0((s32) ((M2C_FIELD(b, u8 **, 4)) + 2));
     }
@@ -1114,7 +1120,6 @@ void fn_802D9C48(u8 *arg0)
         }
         M2C_FIELD(lbl_804D8AF8, s32 *, 4) = fn_802E3754(M2C_FIELD(lbl_804D8AF8, s32 *, 4));
       }
-
     }
   }
   if (notFound)
@@ -1735,14 +1740,17 @@ if (lbl_804D8C78[k * 9 + 7] == tbl[j * 3]) found = 1;
 }
 }
 if (!found) {
+u8 one = 1;
 base = lbl_804D8AC8;
 offset = (i - 1) * 9;
 p = base + offset;
 p[7] = b;
 p[6] = a;
 fn_802D8E14(p, arg3);
-(base + offset)[8] = 1;
-if ((u8)lbl_80570448 >= 4U) fn_802D87E0((void *)0x503, lbl_8041AADC, p[7], p[6], (base+offset)[8]);
+(base + offset)[8] = one;
+if ((u8)lbl_80570448 >= 4U) {
+fn_802D87E0((void *)0x503, lbl_8041AADC, p[7], p[6], (base + offset)[8]);
+}
 }
 return;
 }
@@ -6031,22 +6039,24 @@ s32 fn_802E5A60(u32 arg0) {
     u8 fn_802EB944(s32, BteArg944);
     u8 *base = lbl_804D8ED8 + arg0 * 0x34;
     u16 state;
-    u16 none;
+    s32 status;
 
     if (arg0 >= 3U || (state = *(u16*)(base + 0x185C)) == 0) return 7;
     if (*(u16*)(base + 0x185E) == 0xFFFF || state == 6) {
-        none = 0xFFFF;
-        *(u16*)(base + 0x185E) = none;
+        *(u16*)(base + 0x185E) = 0xFFFF;
         *(u16*)(base + 0x185C) = 0;
         *(u32*)(base + 0x1864) = 0;
-        return 0;
+        status = 0;
+    } else {
+        *(u16*)(base + 0x185C) = 5;
+        if (!fn_802EB944(*(u16*)(base + 0x185E), 0x13)) {
+            *(u16*)(base + 0x185C) = state;
+            status = 3;
+        } else {
+            status = 1;
+        }
     }
-    *(u16*)(base + 0x185C) = 5;
-    if (!fn_802EB944(*(u16*)(base + 0x185E), 0x13)) {
-        *(u16*)(base + 0x185C) = state;
-        return 3;
-    }
-    return 1;
+    return status;
 }
 #pragma pop
 void fn_802E5B18(s32 arg0) {
@@ -7416,12 +7426,11 @@ void fn_802E9950(void *arg0) {
     }
 }
 
-#pragma push
+#pragma optimization_level 1
 void fn_802E99DC(u8 *arg0) {
- u16 handle;
- u8 status;
  BteFlowSpec spec;
- status=arg0[0];
+ u16 handle;
+ u8 status=arg0[0];
  handle=arg0[1]+(arg0[2]<<8);
  M2C_FIELD(&spec,u8*,0)=arg0[3];
  M2C_FIELD(&spec,u8*,1)=arg0[4];
@@ -7431,7 +7440,7 @@ void fn_802E99DC(u8 *arg0) {
  spec.words[5]=arg0[17]+(arg0[18]<<8)+(arg0[19]<<16)+(arg0[20]<<24);
  fn_802E01C4(status,handle,&spec);
 }
-#pragma pop
+#pragma optimization_level reset
 
 #pragma push
 #pragma scheduling 750
@@ -7950,9 +7959,9 @@ if(ev<3) { if(ev>=2) goto c2; goto end; }
 if(ev>=5) goto end;
 goto c4;
 c2:
-data=&event;
 event.value=M2C_FIELD(arg1,u8 *,1);
 event.status=M2C_FIELD(arg1,u8 *,0)==0?0:0x114;
+data=&event;
 if(lbl_804DB6A0[0x28]>=4U) fn_802D87C0((void*)0xE0003,"   GAP Inquiry Complete Event (Status 0x%04x, Result(s) %d)",event.status,event.value);
 goto end;
 c3:
@@ -8197,6 +8206,7 @@ s32 fn_802EBCB4(u8 *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommand
 
 #pragma scheduling 7400
 #pragma scheduling 7450
+#pragma scheduling 7450
 s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -8217,11 +8227,15 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     *pp++ = 0x17;
     for (i = 0; i < 6; i++) *pp++ = addr[5 - i];
     *pp++ = len;
-    for (i = 0; i < len; i++) *pp++ = *key++;
+    i = 0;
+    if (len) {
+        for (; i < len; i++) *pp++ = *key++;
+    }
     for (; i < 16; i++) *pp++ = 0;
     fn_802E96E8(p);
     return 1;
 }
+#pragma scheduling reset
 #pragma scheduling 7450
 #pragma scheduling 7400
 #pragma scheduling on
@@ -8278,19 +8292,21 @@ s32 fn_802EC0E4(BteHandleC0E4 a,s8 b){
 #pragma pop
 #pragma scheduling reset
 #pragma scheduling 7450
+#pragma optimization_level 1
 s32 fn_802EC170(u8 *arg0,s32 arg1,s32 arg2,u32 arg3) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- BteCommandHeader *h; u8 *p;
- h=fn_802D5BC0(2);
- if((s32)h==0)return 0;
- p=h->data;
- h->len=13;h->offset=0;
- p[0]=0x19;p[1]=4;p[2]=10;
- p[3]=arg0[5];p[4]=arg0[4];p[5]=arg0[3];p[6]=arg0[2];p[7]=arg0[1];p[8]=arg0[0];
- p[9]=arg1;p[10]=arg2;p[11]=arg3;p[12]=arg3>>8;
- fn_802E96E8(h);return 1;
+ u8 *p; u16 *h;
+ p=fn_802D5BC0(2);
+ if((s32)p==0)return 0;
+ h=(u16*)(p+2);
+ h[0]=13;h[1]=0;
+ p[8]=0x19;p[9]=4;p[10]=10;
+ p[11]=arg0[5];p[12]=arg0[4];p[13]=arg0[3];p[14]=arg0[2];p[15]=arg0[1];p[16]=arg0[0];
+ p[17]=arg1;p[18]=arg2;p[19]=arg3;p[20]=arg3>>8;
+ fn_802E96E8(p);return 1;
 }
-#pragma scheduling reset
+#pragma optimization_level reset
+#pragma scheduling 604
 #pragma scheduling 7400
 #pragma push
 #pragma scheduling 604
@@ -8573,22 +8589,24 @@ s32 fn_802ECA8C(s32 arg0, u16 arg1) {
 #pragma opt_lifetimes off
 #pragma scheduling 604
 #pragma scheduling 604
-#pragma scheduling 750
+#pragma scheduling 604
+#pragma opt_lifetimes off
 s32 fn_802ECB20(void) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void *);
- BteCommandHeader *p = fn_802D5BC0(2);
- u8 *d;
- if ((s32)p == 0) return 0;
- d = p->data;
- p->len=3;
- p->offset=0;
- d[0]=p->len;
- d[1]=12;
- d[2]=p->offset;
+ BteCommandHeader *p;
+ u8 *pp;
+ if ((p = fn_802D5BC0(2)) == NULL) return 0;
+ pp = p->data;
+ p->len = 3;
+ p->offset = 0;
+ *pp++ = (u8)0x0C03;
+ *pp++ = (u8)(0x0C03 >> 8);
+ *pp++ = 0;
  fn_802E96E8(p);
  return 1;
 }
+#pragma opt_lifetimes reset
 #pragma scheduling reset
 
 #pragma push
