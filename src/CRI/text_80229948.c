@@ -5,17 +5,13 @@ typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
-#pragma push
-#pragma sdata_threshold 0
-#pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
-#pragma pop
+extern u32 s_savedInfo[9];
+extern u8 s_saved28[8];
+extern u8 s_saved30[0x40];
+extern s32 s_saved70[1];
+extern s32 s_saved74;
+extern s32 s_saved78;
+extern s32 s_saved7C;
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
@@ -10841,7 +10837,7 @@ if(!path[0]){len=strlen((s8*)base+0x350);if(!*(s8*)(base+0x350))path[0]=0;else m
 {
 lookup=name;
 if(!lookup)lookup=(s8*)base+0x350;
-found=CriLookupNameE338b(lookup,base);
+found=CriLookupNameE338f(base,lookup);
 if(!found)ret=0;else {query=M2C_FIELD(found,s32(**)(s32,s32,s32,s32),0x60);if(query)ret=query(0,100,0,0);else ret=0;}
 if(ret==1){fn_80249918(base+0x35C,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0+0x115),lookup,base+0x35C);}
 }
@@ -14625,7 +14621,6 @@ void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
     s32 *counts;
-    s32 zero;
 
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
@@ -14633,15 +14628,14 @@ void fn_80245CF0(void) {
         memset(&state->callbacks[1], 0, 8);
         memset(&state->extra[0], 0, 8);
         memset(&state->extra[1], 0, 8);
-        counts = &state->counts[0];
-        zero = 0;
-        *counts++ = zero;
-        *counts++ = zero;
-        *counts++ = zero;
-        *counts++ = zero;
-        *counts++ = zero;
-        *counts = zero;
-        state->unk3F8 = zero;
+        counts = state->counts;
+        counts[0] = 0;
+        counts[1] = 0;
+        counts[2] = 0;
+        counts[3] = 0;
+        counts[4] = 0;
+        counts[5] = 0;
+        state->unk3F8 = 0;
     }
     state->unk0++;
 }
@@ -25425,11 +25419,30 @@ s32 v,i;
 s32 j,k;
 s16 *q;
 s16 *p=(s16*)lbl_80472E80;
-for(i=0;i<8;i++) *p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
 *p++=0x23B;
-for(i=0;i<6;i++) *p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
 *p++=0x22B;
-for(i=0;i<8;i++) *p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
 for(k=0x210;k>0x150;k-=16) *p++=k|11;
 *p++=0x15a; *p++=0x15a;
 *p++=0x14a; *p++=0x14a;
