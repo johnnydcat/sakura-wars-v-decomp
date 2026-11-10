@@ -58,13 +58,14 @@ extern u8 lbl_8056F4B0[8];
 static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
     const u8 *p = base + pos;
     u32 value = 0;
-    if (pos < size) value = p[0];
-    pos++; value <<= 8;
-    if (pos < size) value |= p[1];
-    pos++; value <<= 8;
-    if (pos < size) value |= p[2];
-    pos++; value <<= 8;
-    if (pos < size) value |= p[3];
+    u32 i = pos;
+    if (i < size) value = p[0];
+    i++; value <<= 8;
+    if (i < size) value |= p[1];
+    i++; value <<= 8;
+    if (i < size) value |= p[2];
+    i++; value <<= 8;
+    if (i < size) value |= p[3];
     return value;
 }
 static inline void WriteBoundedWord(u8 *base, u32 size, const u32 *pos, u32 value) {
@@ -5581,7 +5582,7 @@ void fn_800AC6A4(void *arg0) {
     void *mtx;
     void *data;
     s32 lastTex;
-    f32 sc, half, one, scale, w, h, f255, zero;
+    f32 sc, half, one, w, h, f255, zero, scale;
     f32 rad;
     s32 i, j, k, hasTex, cull, multi, nquads, ntris, a, b, n;
     s32 tex0, tex1;
@@ -9527,7 +9528,7 @@ f32 fn_800B4E48(void *arg0, Arg800B4E48T arg1, f32 farg0) {
     f32 *p = (f32 *)arg1;
 
     temp_f4 = lbl_80571DD4 - farg0;
-    return (farg0 * (p[2] * farg0)) + ((temp_f4 * (p[0] * temp_f4)) + (temp_f4 * ((lbl_80571DE0 * p[1]) * farg0)));
+    return (farg0 * (p[2] * farg0)) + ((temp_f4 * (p[0] * temp_f4)) + (temp_f4 * (farg0 * (lbl_80571DE0 * p[1]))));
 }
 #pragma optimization_level reset
 
@@ -9857,6 +9858,7 @@ void fn_800B5660(void *arg0) {
 void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
     extern char lbl_803B9430[];
     void *group, *item, *node;
+    const char *actionName, *keyName;
     s32 i;
 
     group = AppendGroupB5738(arg1, arg2);
@@ -9869,7 +9871,7 @@ void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
     AppendIntB5738(group, (u16)M2C_FIELD(arg0,u32*,4));
     item=M2C_FIELD(arg0,void**,0x34);
     if(item) {
-        const char *actionName=lbl_803B9430+0x6E;
+        actionName=lbl_803B9430+0x6E;
         for(;item;item=M2C_FIELD(item,void**,0x24)) {
             node=AppendGroupB5738(group, actionName);
             AppendIntB5738(node, M2C_FIELD(item,s32*,0x18));
@@ -9880,7 +9882,7 @@ void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
             AppendIntB5738(node, M2C_FIELD(item,s32*,0xC));
             i=0;
             if(M2C_FIELD(item,s32*,0x10)>0) {
-                const char *keyName=lbl_803B9430+0x75;
+                keyName=lbl_803B9430+0x75;
                 for(;i<M2C_FIELD(item,s32*,0x10);i++) {
                     void *child=AppendGroupB5738(node, keyName);
                     AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0));
@@ -10292,7 +10294,7 @@ void fn_800B6AC0(void *arg0) {
 
     fn_800B6B20(arg0);
     M2C_FIELD(arg0, s32 *, 0xE4) = fn_8000FD20();
-    M2C_FIELD(arg0, u32 *, 0xF0) = 0x8000C000;
+    M2C_FIELD(arg0, void **, 0xF0) = (void *)0x8000C000;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0x7F;
     M2C_FIELD(arg0, s32 *, 0xEC) = 0x7F;
     M2C_FIELD(arg0, s32 *, 0xDC) = -1;
@@ -14066,7 +14068,8 @@ void *fn_800BE474(void *arg0, u32 arg1) {
     x = M2C_FIELD(arg0, u32 *, 0x14);
     p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
     x = p[arg1];
-    off = x << 24;
+    off = x;
+    off <<= 24;
     off = __rlwimi(off, x, 8, 8, 15);
     off = __rlwimi(off, x, 24, 16, 23);
     off = __rlwimi(off, x, 8, 24, 31);
@@ -28618,6 +28621,7 @@ extern "C" void fn_800DD498(void *arg0) {
     s32 cid;
     s32 id;
     s32 selectMode;
+    s32 *s;
 
     state = M2C_FIELD(arg0, s32 *, 0x4C);
     switch (state) {
@@ -28664,11 +28668,19 @@ extern "C" void fn_800DD498(void *arg0) {
     case 6:
         if (fn_800D657C() != 0) {
             if (fn_8000C308() != 0) {
-                CopyStateC8A48(arg0, tbl + 0x30);
+                s = (s32 *)(tbl + 0x30);
+                M2C_FIELD(arg0, s32 *, 0x38) = s[1];
+                M2C_FIELD(arg0, s32 *, 0x34) = s[0];
+                M2C_FIELD(arg0, s32 *, 0x3C) = s[2];
+                M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
-            CopyStateC8A48(arg0, tbl + 0x3C);
+            s = (s32 *)(tbl + 0x3C);
+            M2C_FIELD(arg0, s32 *, 0x38) = s[1];
+            M2C_FIELD(arg0, s32 *, 0x34) = s[0];
+            M2C_FIELD(arg0, s32 *, 0x3C) = s[2];
+            M2C_FIELD(arg0, s32 *, 0x4C) = 0;
             break;
         }
         delta = 0;
@@ -28742,23 +28754,43 @@ extern "C" void fn_800DD498(void *arg0) {
                 switch (id) {
                 case 0:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x48);
+                    s = (s32 *)(tbl + 0x48);
+                    M2C_FIELD(arg0, s32 *, 0x38) = s[1];
+                    M2C_FIELD(arg0, s32 *, 0x34) = s[0];
+                    M2C_FIELD(arg0, s32 *, 0x3C) = s[2];
+                    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                     break;
                 case 1:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x54);
+                    s = (s32 *)(tbl + 0x54);
+                    M2C_FIELD(arg0, s32 *, 0x38) = s[1];
+                    M2C_FIELD(arg0, s32 *, 0x34) = s[0];
+                    M2C_FIELD(arg0, s32 *, 0x3C) = s[2];
+                    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                     break;
                 case 2:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x60);
+                    s = (s32 *)(tbl + 0x60);
+                    M2C_FIELD(arg0, s32 *, 0x38) = s[1];
+                    M2C_FIELD(arg0, s32 *, 0x34) = s[0];
+                    M2C_FIELD(arg0, s32 *, 0x3C) = s[2];
+                    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                     break;
                 case 3:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x6C);
+                    s = (s32 *)(tbl + 0x6C);
+                    M2C_FIELD(arg0, s32 *, 0x38) = s[1];
+                    M2C_FIELD(arg0, s32 *, 0x34) = s[0];
+                    M2C_FIELD(arg0, s32 *, 0x3C) = s[2];
+                    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                     break;
                 case 4:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x78);
+                    s = (s32 *)(tbl + 0x78);
+                    M2C_FIELD(arg0, s32 *, 0x38) = s[1];
+                    M2C_FIELD(arg0, s32 *, 0x34) = s[0];
+                    M2C_FIELD(arg0, s32 *, 0x3C) = s[2];
+                    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                     break;
                 }
             } else {
@@ -32441,6 +32473,7 @@ break;
 #pragma opt_common_subs off
 void fn_800E5C68(s32 arg0) {
     struct Str { u8 pad[8]; s32 ref; };
+    struct TBox { u8 *value; };
     void fn_8000ECA8(const void *, ...);
     s32 fn_800785A0(s32);
     void fn_8037D0E8(void *, s32);
@@ -32449,26 +32482,28 @@ void fn_800E5C68(s32 arg0) {
     extern const u8 lbl_803BB628[];
     extern char *lbl_803F7308[];
     extern void *lbl_8056FC10;
-    u8 *tbl;
+    struct TBox t;
     struct Str *str;
     struct Str *p;
     s32 ko;
     s32 offset;
     const ItemTable803BB5B8 *e;
     s32 n, i, j, k;
+    char *name;
 
     e = &lbl_803BB5B8[arg0];
     n = (e->count + 8) / 9;
-    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
-    tbl = e->tbl;
+    name = lbl_803F7308[arg0];
+    fn_8000ECA8(lbl_803BB628 + 0x18, name);
+    t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
         for (j = 0; j < 3; j++) {
             str = NULL;
             offset = i * 0x7E + j * 0x2A;
             for (k = 0, ko = 0; k < 3; k++, ko += 0xE) {
-                if (fn_800785A0(*(s16 *)&tbl[ko + offset]) != 0) {
-                    fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&tbl[ko + offset]);
+                if (fn_800785A0(*(s16 *)&t.value[ko + offset]) != 0) {
+                    fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&t.value[ko + offset]);
                 } else {
                     fn_803AC8AC(&str, lbl_803BB628 + 0x49);
                 }
