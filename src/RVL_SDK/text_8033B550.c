@@ -15403,6 +15403,7 @@ void fn_803587A0(void) {
 
 #pragma global_optimizer off
 #pragma always_inline on
+static inline u32 SCBusyResult587B0(u32 status) { if (status == 1) return status; return 2; }
 static inline void FinishConfSave587B0(void) {
     extern u8 BgJobStatus_80570808,lbl_8057081D;
     M2C_UNK fn_803545C0(M2C_UNK *);
@@ -15488,7 +15489,7 @@ BgJobStatus_80570808=M2C_FIELD(base,s32*,0x188);
 }
 }else{
 if(arg0){
-if(status==1)status=1;else status=2;
+if(status==1)status=(u8)status;else status=2;
 arg0(status);
 }
 OSRestoreInterrupts(level);
