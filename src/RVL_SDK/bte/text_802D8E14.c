@@ -38,11 +38,6 @@ static inline void *BteMessagePayload(s16 *message, u16 event) {
     return message + 4;
 }
 
-static inline void BteHidSetState(u8 *p) {
-    p[0] = 6;
-    M2C_FIELD(p, u16 *, 0xa) = 0x100;
-}
-
 typedef s32 SdpInitResult;
 
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
@@ -3040,7 +3035,7 @@ void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 
 #pragma scheduling reset
 
 #pragma global_optimizer off
-void fn_802DE3E0(void *obj, s32 arg1, void *data) {
+void fn_802DE3E0(void *arg0, s32 arg1, void *arg2) {
     extern char lbl_8041B0D0[];
     extern u8 lbl_804D8CA8[];
     extern u8 *lbl_803D7E78[];
@@ -3048,7 +3043,7 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
     M2C_UNK memset(void *, s32, s32);
     char *fn_802DE880(u32);
     char *msg = lbl_8041B0D0;
-    u16 evt = 0;
+    struct { u16 value; } event = {0};
     u8 buf[32];
     u8 state;
     u8 next;
@@ -3056,20 +3051,22 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
     char *newName;
     u8 *row;
     u8 act;
+    void *obj = arg0;
+    void *data = arg2;
 
     memset(buf, 0, 0x20);
     if (!obj) {
         if (!M2C_FIELD(lbl_804D8CA8, void **, 0x224)) return;
         switch (arg1) {
         case 0x1700:
-            evt = 2;
+            event.value = 2;
             fn_802D8E14(buf, (u8 *)data + 8);
             buf[6] = 9;
             buf[7] = 0xFF;
             break;
         case 0x170A:
-            evt = M2C_FIELD(data, u16 *, 0x10);
-            if (evt == 0xB) {
+            event.value = M2C_FIELD(data, u16 *, 0x10);
+            if (event.value == 0xB) {
                 fn_802D8E14(buf, (u8 *)data + 8);
                 buf[6] = 9;
                 buf[7] = 0xFF;
@@ -3079,26 +3076,26 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
             }
             break;
         case 0x1708:
-            evt = M2C_FIELD(data, u8 *, 8);
-            if (evt == 7 || evt == 5 || evt == 9) {
+            event.value = M2C_FIELD(data, u8 *, 8);
+            if (event.value == 7 || event.value == 5 || event.value == 9) {
                 buf[0] = 0xD;
                 buf[1] = M2C_FIELD(data, u16 *, 6);
-            } else if (evt != 10 && evt != 1) {
+            } else if (event.value != 10 && event.value != 1) {
                 buf[1] = M2C_FIELD(data, u16 *, 6);
                 buf[0] = 0xD;
             }
             break;
         case 0x1701:
             buf[0] = 0xD;
-            evt = 3;
+            event.value = 3;
             buf[1] = M2C_FIELD(data, u16 *, 6);
             break;
         default:
             if ((u8)lbl_80570448 >= 1U) fn_802D87A0((void *)0x500, msg, M2C_FIELD(data, u16 *, 6));
             break;
         }
-        if (evt) {
-            M2C_FIELD(lbl_804D8CA8, void (**)(u16, void *, void *), 0x224)(evt, buf, lbl_804D8CA8);
+        if (event.value) {
+            M2C_FIELD(lbl_804D8CA8, void (**)(u16, void *, void *), 0x224)(event.value, buf, lbl_804D8CA8);
         }
         return;
     }
