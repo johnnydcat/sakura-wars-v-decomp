@@ -3599,7 +3599,7 @@ for(i=0,offset=0;i<count;p++,offset+=4,i++) {
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-static inline void fn_80151B28_digits(void *arg0, s16 *arg1, s32 n, s32 arg3) {
+static inline void fn_80151B28_digits(void *arg0, s16 *arg1, s32 arg3, s32 n) {
     f32 fn_803819B8(s32, s32);
     extern char lbl_803BFFA0[];
     s16 div;
