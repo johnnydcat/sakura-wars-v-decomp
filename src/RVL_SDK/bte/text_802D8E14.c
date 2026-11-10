@@ -2546,7 +2546,7 @@ void fn_802DD2B4(void *arg0, void *arg1) {
         switch (st) {
         case 0: st = 0; break;
         case 1: case 2: case 3: case 4: st = (u8)st; break;
-        case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15: st = 5; break;
+        case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15: st = 5;
         default: st = 5; break;
         }
         evA[0] = st;
@@ -2561,7 +2561,7 @@ void fn_802DD2B4(void *arg0, void *arg1) {
         switch (st) {
         case 0: st = 0; break;
         case 1: case 2: case 3: case 4: st = (u8)st; break;
-        case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15: st = 5; break;
+        case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15: st = 5;
         default: st = 5; break;
         }
         evB[0] = st;
@@ -5358,6 +5358,7 @@ u8 period,rep,count;
 u8 *base=lbl_804D8ED8;
 u8 i;
 u8 *entry;
+u32 search;
 u32 fresh=1;
 void (*callback)(void*);
 u8 scanMode=0;
@@ -5376,7 +5377,7 @@ if(arg1)rssi=*arg0++;
 if(!(u8)fn_802E3AFC(address)) {
 u8 (*filter)(void*,void*)=M2C_FIELD(base,u8 (**)(void*,void*),0x184c);
 if(!filter || filter(address,cod)) {
-entry=BtmFindInquiryEntry3FE0(base,address);
+entry=BtmFindInquiryEntry3FE0c(base,address,&search);
 if(!entry) {entry=fn_802E3BD8(address);fresh=1;}
 else if(M2C_FIELD(entry,u32*,4)==M2C_FIELD(base,u32*,0x16c0))fresh=0;
 if(fresh==1) {
