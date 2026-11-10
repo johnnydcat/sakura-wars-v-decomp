@@ -2962,7 +2962,6 @@ skip:
 #undef REL
 }
 #pragma opt_propagation reset
-#pragma opt_lifetimes reset
 
 #pragma dont_inline off
 void fn_80210B4C(void *arg0) {
