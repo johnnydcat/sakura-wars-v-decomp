@@ -167,6 +167,15 @@ static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
     return -1;
 }
 
+static inline s32 HBMButtonsIdle(void *a0, s32 flag, s32 d, s32 c, s32 b, s32 a) {
+    if (flag != 2
+        || M2C_FIELD(M2C_FIELD((u8 *)a0 + a * 4, void **, 0x2F0), s32 *, 0x14) == 1
+        || M2C_FIELD(M2C_FIELD((u8 *)a0 + b * 4, void **, 0x2F0), s32 *, 0x14) == 1
+        || M2C_FIELD(M2C_FIELD((u8 *)a0 + c * 4, void **, 0x2F0), s32 *, 0x14) == 1
+        || M2C_FIELD(M2C_FIELD((u8 *)a0 + d * 4, void **, 0x2F0), s32 *, 0x14) == 1) return 0;
+    return 1;
+}
+
 #pragma pop
 extern s32 lbl_80422EA0[28];
 typedef struct HBMSource8031 {
@@ -1316,8 +1325,8 @@ link=M2C_FIELD(arg1,u8**,4);
 self=arg0;
 end=(u8*)arg1+4;
 zero=0;
-for(;link!=end;link=M2C_FIELD(link,u8**,0)){
 counter=lbl_804E71A8;
+for(;link!=end;link=M2C_FIELD(link,u8**,0)){
 if(M2C_FIELD(self,s32*,0x14)){
 node=fn_803427D0(M2C_FIELD(self,s32*,0x14),0x30);
 entry=fn_803427D0(M2C_FIELD(self,s32*,0x14),0x10);
@@ -1856,8 +1865,9 @@ void *alarm;
 channel = M2C_FIELD(arg0, s32 *, 0);
 if (fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), channel) == 0) {
 if (M2C_FIELD(arg0, u8 *, 0x42)) {
-if (!M2C_FIELD(arg0, u8 *, 0x43)) {
-M2C_FIELD(arg0, u64 *, 0x38) = OSGetTime();
+if (M2C_FIELD(arg0, u8 *, 0x43) == 0) {
+u64 t;
+M2C_FIELD(arg0, u64 *, 0x38) = t = OSGetTime();
 M2C_FIELD(arg0, u8 *, 0x43) = 1;
 } else if (((u32)OSGetTime() - M2C_FIELD(arg0, u32 *, 0x3c)) / (*(u32*)0x800000F8/4/1000) >= 1000) {
 M2C_FIELD(arg0, u8 *, 0x42) = 0;
@@ -4183,10 +4193,9 @@ void fn_8031F890(void *arg0, void *arg1) {
                     M2C_FIELD(o2, u8 *, 0xCF) &= 0xFE;
                 }
             }
-            o = (u8 *) arg0 + i;
-            if (M2C_FIELD(o, u8 *, 0x80) == 0) {
+            if (M2C_FIELD((u8 *) arg0 + i, u8 *, 0x80) == 0) {
                 M2C_FIELD(arg0, s32 *, 0x88) = i;
-                M2C_FIELD(o, u8 *, 0x80) = 1;
+                M2C_FIELD((u8 *) arg0 + i, u8 *, 0x80) = 1;
                 fn_8031A190(M2C_FIELD(obj, void **, 0x2AC), (s32) anim);
                 {
                     const s32 *tbl = (const s32 *) (pool + 0x68 / 4);
@@ -4799,12 +4808,11 @@ break;
 }
 #pragma opt_lifetimes reset
 
-#pragma push
 #pragma dont_inline on
 s32 fn_80322680(s32 arg0, s32 arg1) {
     return 0;
 }
-#pragma pop
+#pragma dont_inline reset
 
 #pragma global_optimizer on
 #pragma dont_inline off
