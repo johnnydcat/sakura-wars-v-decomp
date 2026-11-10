@@ -10414,8 +10414,8 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         closed(id, 0);
         break;
     case 3:
-        M2C_FIELD(arg0, u32 *, 4) = 1;
         ch = M2C_FIELD(arg0, u8 **, 0x10);
+        M2C_FIELD(arg0, u32 *, 4) = 1;
         fn_802E6BCC(ch + 0x2a,
                     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x30), u16 *, 2),
                     M2C_FIELD(ch, u16 *, 0x28),
@@ -10436,8 +10436,8 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         break;
     case 7:
         fn_802F5804(arg0);
-        M2C_FIELD(arg0, u32 *, 4) = 3;
         p = (u8 *) arg0 + 0x18;
+        M2C_FIELD(arg0, u32 *, 4) = 3;
         fn_802D8D90(p, 3, 0x3c);
         break;
     case 8:
@@ -10446,8 +10446,8 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         failed(id, 3);
         break;
     case 10:
-        M2C_FIELD(arg0, u32 *, 4) = 2;
         ch = M2C_FIELD(arg0, u8 **, 0x10);
+        M2C_FIELD(arg0, u32 *, 4) = 2;
         fn_802E6BCC(ch + 0x2a,
                     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x30), u16 *, 2),
                     M2C_FIELD(ch, u16 *, 0x28),
@@ -13518,26 +13518,6 @@ void fn_802F9050(u32 arg0,s32 arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void *FindLCID2_802F9174(u32 arg0, u8 *messages) {
- extern u8 lbl_804DC788[];
- s32 index=arg0-0x40;
- void *p;
- if(index>=10) {
-  if(lbl_804DC788[0x414]>=1) fn_802D87A0((void*)0x90000,messages,arg0);
-  p=0;
- } else {
-  p=M2C_FIELD(lbl_804DC788+index*4,void**,0x3C);
-  if(p && M2C_FIELD(p,u16*,0x68)!=arg0) {
-   if(lbl_804DC788[0x414]>=2) fn_802D87C0((void*)0x90001,messages+0x1c,arg0,M2C_FIELD(p,u16*,0x68));
-   p=0;
-  }
- }
- return p;
-}
-#pragma pop
 static inline void *FindLCID_802F9174(u32 arg0) {
  extern u8 lbl_804DC788[];
  s32 index=arg0-0x40;
