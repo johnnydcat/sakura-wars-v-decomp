@@ -362,6 +362,42 @@ static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  }
  return 0;
  }
+ static inline s32 CriScanAdx7169Ce(u8 *src,s32 size,void *out,s32 *length){
+ struct { s32 count; } cnt;
+ u8 *p;
+ cnt.count=0x800;if(size<0x800)cnt.count=size;
+ { u8 *s=src;
+ memcpy(lbl_804761B8,s,cnt.count); }
+ p=lbl_804761B8;
+ while(cnt.count>0){
+ if(fn_8026E040(p,cnt.count,length)){
+ M2C_FIELD(out,const u8**,12)=lbl_803D1778;
+ M2C_FIELD(out,u8*,0x28)=p[7];
+ M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
+ return 1;
+ }
+ p+=4;cnt.count-=4;
+ }
+ return 0;
+ }
+ static inline s32 CriScanAdx7169Cf(u8 *src,s32 size,void *out,s32 *length){
+ struct { u8 *p; } ptr;
+ s32 count;
+ count=0x800;if(size<0x800)count=size;
+ { u8 *s=src;
+ memcpy(lbl_804761B8,s,count); }
+ ptr.p=lbl_804761B8;
+ while(count>0){
+ if(fn_8026E040(ptr.p,count,length)){
+ M2C_FIELD(out,const u8**,12)=lbl_803D1778;
+ M2C_FIELD(out,u8*,0x28)=ptr.p[7];
+ M2C_FIELD(out,u32*,0x2C)=(ptr.p[11]|(ptr.p[10]<<8))|((ptr.p[8]<<24)|(ptr.p[9]<<16));
+ return 1;
+ }
+ ptr.p+=4;count-=4;
+ }
+ return 0;
+ }
  #pragma pop
 
 typedef struct CriHeaderC77C { u32 value; u8 bytes[8]; s32 count; struct { u8 id,flag; u16 size; } entries[50]; } CriHeaderC77C;
@@ -8945,8 +8981,8 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *hi2 = out + 63;
     s32 i;
     f32 total;
- struct {f32 v;} result;
-    struct {f32 v;} accum;
+ struct {f32 v;} accum;
+    struct {f32 v;} result;
 
 #define DOT32(a, b) \
     accum.v = a[0]*b[0]; accum.v += a[1]*b[1]; accum.v += a[2]*b[2]; accum.v += a[3]*b[3]; accum.v += a[4]*b[4]; accum.v += a[5]*b[5]; accum.v += a[6]*b[6]; accum.v += a[7]*b[7]; \
@@ -10470,12 +10506,12 @@ void fn_8023C960(void *arg0,void *arg1,void *arg2,void *arg3,void *arg4) {
 #pragma dont_inline off
 #pragma use_lmw_stmw off
 void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32 arg6) {
+s32 a0=arg0,a6=arg6;
 extern s32 lbl_80411EC0[];
 s32 count=M2C_FIELD(arg1,s32*,4),bands=M2C_FIELD(arg1,s32*,16),bound=M2C_FIELD(arg1,s32*,20);
 u8 *table=M2C_FIELD(arg1,u8**,24);
 s32 band,channel,offset=0;u8 *scaleBase=(u8*)arg3+(arg4<<7);
 CriIntFloat80231BE4 ua,ub;
-s32 a0=arg0,a6=arg6;
 ua.words[0]=0x43300000;ub.words[0]=0x43300000;
 for(band=0;band<bands;band++,offset+=4,table+=384){
 f32 *base=(f32*)(arg5+offset),*out=base;
@@ -32038,7 +32074,10 @@ void fn_8027169C(s32 arg0,s32 arg1,void *arg2){
  else{fn_8026C298((void*)handle,(s32)p,end-p,&offset,&flags);fn_8026DFA8((s32*)handle);payload=p+offset;}
  available=end-payload;size=limit;if(available<limit)size=available;
  if(size>0){
- found=CriTryAdxFour7169C(payload,size,arg2,&l0,&l1,&l2,&l3);
+ if(CriScanAdx7169Cd(payload,size,arg2,&l0))found=1;
+ else if(CriScanAdx7169Cd(payload+2,size-2,arg2,&l1))found=1;
+ else if(CriScanAdx7169Cd(payload+1,size-1,arg2,&l2))found=1;
+ else found=CriScanAdx7169Cd(payload+3,size-3,arg2,&l3)!=0;
  if(found)break;
  payload=CriScanMpeg7169Db(payload,size,&header);
  if(payload){
