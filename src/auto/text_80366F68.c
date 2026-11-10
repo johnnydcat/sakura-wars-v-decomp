@@ -13382,6 +13382,9 @@ M2C_FIELD(arg2,f32*,0x20)=var_f4*(a*dy+b*dx);
 M2C_FIELD(arg2,f32*,0x30)=var_f5*(c*dy+d*dx);
 }
 
+static inline f32 BlendE794(f32 d, f32 e, f32 c, f32 w, f32 f) {
+    return d * c + (d * w + f * (e - d * c));
+}
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757D0;
     extern f32 lbl_805757D8;
@@ -16218,29 +16221,31 @@ s32 fn_80383D94(s32 arg0) {
     s32 result = 0;
     u32 cap;
     s32 count;
+    u32 size;
     u8 *dst;
     s32 i;
 
     cap = hdr->unk4;
     count = lbl_80570AC0;
     hdr->unk8 = count;
-    if (((u32) (count * 0x30) >> 4) + 2 < cap) {
+    size = ((u32) (count * 0x30) >> 4) + 2;
+    if (size < cap) {
         hdr->unk30 = count;
         hdr->unk38 = 2;
         hdr->unk3C = 0;
-        if (count != 0) {
-            dst = (u8 *) hdr->data;
-            hdr->unk24 = lbl_8056B770[0].unk2C;
-            hdr->unk20 = 0;
-            hdr->unk2C = lbl_8056B770[0].unk28;
-            hdr->unk28 = 0;
-            for (i = 0; i < count; i++) {
-                fn_8039EBFC(dst, (s32) lbl_8056B770[i].data, 0x30);
-                dst += 0x30;
-            }
-            result = 1;
+        if (count == 0) goto done;
+        dst = (u8 *) hdr->data;
+        hdr->unk24 = lbl_8056B770[0].unk2C;
+        hdr->unk20 = 0;
+        hdr->unk2C = lbl_8056B770[0].unk28;
+        hdr->unk28 = 0;
+        for (i = 0; i < count; i++) {
+            fn_8039EBFC(dst, (s32) lbl_8056B770[i].data, 0x30);
+            dst += 0x30;
         }
+        result = 1;
     }
+done:
     return result;
 }
 #pragma opt_lifetimes reset
@@ -16642,7 +16647,7 @@ s32 fn_803855D0(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
  CollVec4 edge1,edge2,delta,normal,cross1,cross2,d,e;
  CollVec4 t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t14,t13,t15,t16,t18,t17,t19,t20,t22,t21;
  CollVec4 raw1,raw2,raw3,raw4,raw5,raw6,raw7,raw8,raw9,raw10,raw11,raw12,raw13,raw14,raw15,raw16,raw17,raw18,raw19,raw20,raw21,raw22;
- f32 distance,u,inv,v,len2,rr;
+ f32 distance,u,inv,v,rr,len2;
  f32 pw,pz,py,px;
  fn_803A1240(&raw1,(s32)(arg1+1),(s32)arg1);
  t1=raw1;
