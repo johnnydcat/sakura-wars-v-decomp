@@ -9,7 +9,7 @@ typedef struct S3 {
 } S3;
 
 s32 lbl_8040B3C0[25] = {1};
-static u8 lbl_8040B424[0x7C] = {1};
+static u8 lbl_8040B424[0x80] = {1};
 static S3 lbl_8040B4A4 = {1};
 static S3 lbl_8040B4B0 = {1};
 static S3 lbl_8040B4BC = {1};
@@ -21,7 +21,6 @@ static S3 lbl_8040B4C8 = {1};
 void fn_80214264(void) {
     extern const S3 lbl_803C9750;
     S3 *d = (S3 *)lbl_8040B3C0;
-    d[0].c = 0;
     *(S3 *)((u8 *)d + 8) = lbl_8040B4A4;
     *(S3 *)((u8 *)d + 0x1C) = lbl_8040B4B0;
     *(S3 *)((u8 *)d + 0x30) = lbl_8040B4BC;
