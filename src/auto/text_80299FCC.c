@@ -261,12 +261,14 @@ static inline BOOL appendListNode(void *arg0) {
     }
     node = block;
     if (node != NULL) {
-        M2C_FIELD(node, s32 *, 0) = 0;
-        M2C_FIELD(node, s32 *, 4) = 0;
-        M2C_FIELD(node, s32 *, 0xC) = 0;
-        M2C_FIELD(node, s32 *, 0x10) = 0;
-        M2C_FIELD(node, s32 *, 8) = 0;
-        initListLink(node, (void *) ((u32) node + 0xC));
+        NodeLinkInit *n = (NodeLinkInit *) node;
+        n->unk0[0] = 0;
+        n->unk0[1] = 0;
+        n->next = 0;
+        n->prev = 0;
+        n->unk0[2] = 0;
+        n->next = (void *) ((u8 *) node + 0xC);
+        n->prev = (void *) ((u8 *) node + 0xC);
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
