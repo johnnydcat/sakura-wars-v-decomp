@@ -6895,7 +6895,7 @@ void fn_802E8700(void) {
 
 #pragma always_inline on
 #pragma dont_inline off
-#pragma auto_inline off
+#pragma auto_inline on
 #pragma scheduling off
 void fn_802E8774(u8 *arg0) {
 #pragma auto_inline on
