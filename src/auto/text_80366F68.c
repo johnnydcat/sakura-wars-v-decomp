@@ -248,13 +248,9 @@ static inline void HeapNode8037_unlink(HeapNode8037 **head, HeapNode8037 *blk) {
     }
 }
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
-#pragma push
-#pragma pool_data off
-#pragma force_active on
-u8 lbl_80510450[0x100];
-u8 lbl_80510550[0x100];
-u8 lbl_80510650[32];
-#pragma pop
+extern u8 lbl_80510450[0x100];
+extern u8 lbl_80510550[0x100];
+extern u8 lbl_80510650[32];
 #define init75B94 (*(Init75B94 *)lbl_80510650)
 extern char lbl_803D9ED8[];
 extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
@@ -8760,7 +8756,6 @@ struct {s32 n,m,k; void *memory;} cfg;
 char *a=0,*b=0;
 void *obj;
 s32 n,m,k;
-(void)lbl_80510450; (void)lbl_80510550;
 if(!arg0) return 0;
 if(lbl_80570A58) {fn_80379EB8(lbl_803D9ED8); return 1;}
 fn_8037EEDC(&init75B94,0,0x20); fn_8037EEDC(lbl_80510450,0,0x100); fn_8037EEDC(lbl_80510550,0,0x100);
