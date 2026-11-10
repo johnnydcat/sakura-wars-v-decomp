@@ -45450,6 +45450,41 @@ void fn_801443AC(void *arg0) {
 }
 
 #pragma cplusplus on
+struct TileVec {
+    f32 x, y, z, w;
+    TileVec &operator=(const TileVec &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
+};
+struct TileCapsule {
+    TileVec a;
+    TileVec b;
+    f32 r;
+};
+struct TileSphere {
+    TileVec c;
+    f32 r;
+};
+inline TileVec TileVecAdd(const TileVec &a, const TileVec &b) {
+    M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
+    TileVec r;
+    fn_803A11D0((f32 *)&r, (f32 *)&a, (s32)&b);
+    return r;
+}
+inline TileVec TileVecSub(const TileVec &a, const TileVec &b) {
+    M2C_UNK fn_803A1240(void *, void *, void *);
+    TileVec r;
+    fn_803A1240(&r, (void *)&a, (void *)&b);
+    return r;
+}
+inline TileVec TileVecScale(TileVec a, f32 k) {
+    void fn_803A12B0(void *, void *, f32);
+    TileVec r;
+    fn_803A12B0(&r, &a, k);
+    return r;
+}
+inline f32 TileVecLen(TileVec a) {
+    f32 fn_803A1194(void *);
+    return fn_803A1194(&a);
+}
 extern "C" void fn_80144624(void *arg0, void *arg1){
 s32 fn_80142D30(void*,s16,s32);
 void fn_80142AF8(void*,void*,s32,s32,s32);
