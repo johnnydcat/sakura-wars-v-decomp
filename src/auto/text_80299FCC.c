@@ -115,9 +115,9 @@ lbl_80570188=1;
 }
 return (NotifyList*)lbl_8048BF24;
 }
-struct RangeIter {
-void *node;
-RangeIter(void *n) : node(n) {}
+struct RangeLock354 {
+RangeLock354() { fn_803519D0(fn_802A7B20()+0x354); }
+~RangeLock354() { fn_80351AB0(fn_802A7B20()+0x354); }
 };
 static inline RangeNode *RangeBegin() { return (RangeNode*)GetRangeList()->next; }
 static inline RangeNode *RangeEnd() { return (RangeNode*)&GetRangeList()->next; }
