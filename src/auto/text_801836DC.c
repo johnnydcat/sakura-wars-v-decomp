@@ -9782,7 +9782,7 @@ s32 fn_8019773C(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x5C) >= lbl_8057349C;
 }
 
-static inline void ClearFlagsRange977C8(u32 count, u8 *mgr, u32 i) {
+static inline void ClearFlagsRange977C8(u32 count, u32 i, u8 *mgr) {
     void **list = (void **)(mgr + 0x228);
 
     for (; i < count; i++) {
@@ -9794,7 +9794,7 @@ static inline void ClearFlagsRange977C8(u32 count, u8 *mgr, u32 i) {
 void fn_801977C8(void) {
     extern void *lbl_8056FFBC;
 
-    ClearFlagsRange977C8(M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4), (u8 *) lbl_8056FFBC, 0);
+    ClearFlagsRange977C8(M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4), 0, (u8 *) lbl_8056FFBC);
 }
 #pragma pop
 void fn_801978C4(s32 arg0) {
