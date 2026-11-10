@@ -6458,6 +6458,7 @@ void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
 
 #pragma global_optimizer off
 #pragma opt_propagation reset
+#pragma opt_lifetimes reset
 s32 fn_802E6800(void *arg0, u8 arg1, void *arg2, void *arg3) {
 void *fn_802E0ED0(void*); void *fn_802E0CF8(void*);
 s32 fn_802ED2AC(u8); void *memcpy(void*,const void*,u32); s32 fn_802ECD38(u8); s32 fn_802EC068(u16); u8 fn_802EB864(void*,s32,u8,u8,s32,s32);
@@ -6977,6 +6978,7 @@ void fn_802E8AD0(void *arg0, s32 arg1) {
 #pragma push
 #pragma global_optimizer off
 #pragma dont_inline on
+#pragma scheduling 603
 u8 fn_802E8B20(void *arg0) {
  extern u8 lbl_8041C240[],lbl_804D8ED8[],lbl_804DBFA0[];
  u8 *fn_802F5348(BteAddr5348);
@@ -10672,9 +10674,7 @@ case 29: return;
 }
 #pragma scheduling 750
 
-#pragma push
-#pragma dont_inline on
-#pragma global_optimizer off
+#pragma opt_store_scheduling on
 void fn_802F2684(Self802F2684 arg0, u32 event, Arg802F2684 data)
 {
   void fn_802F6854(void *);
@@ -10836,7 +10836,7 @@ void fn_802F2684(Self802F2684 arg0, u32 event, Arg802F2684 data)
     case 29: return;
   }
 }
-#pragma pop
+#pragma opt_store_scheduling reset
 
 #pragma push
 #pragma opt_lifetimes off
