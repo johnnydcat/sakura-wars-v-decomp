@@ -73,6 +73,9 @@ static inline u32 packColor8032BD70(const Color16_8032BD70 *in) {
     out.c[3]=clamp8032BD70(in->v[3]);
     return *(u32*)&out;
 }
+static inline f32 width8032BD70(const f32 *b) {
+    return b[2] - b[0];
+}
 
 #pragma cplusplus on
 struct Flags8032B814 { u8 owned:1; u8 rest:7; };
@@ -398,8 +401,8 @@ extern "C" void fn_8032BD70(void *arg0) {
         switch(dv) { default:f7=tbl[0];break; case 1:f7=tbl[4];break; case 2:f7=tbl[5];break; }
 
         f3 = box[3]; f2 = box[1]; f1 = box[2]; f0 = box[0];
-        f4 = Sub8032BD70(f3,f2);
-        f5 = Sub8032BD70(f1,f0);
+        f4 = f3 - f2;
+        f5 = f1 - f0;
         f3 = M2C_FIELD(arg0, f32 *, 0x50) - f4;
         f1 = M2C_FIELD(arg0, f32 *, 0x4C) - f5;
         f2 = origin[1] + f3 * f7;
@@ -413,10 +416,8 @@ extern "C" void fn_8032BD70(void *arg0) {
         switch(idx) { default:f28=tbl[0];break; case 1:f28=tbl[4];break; case 2:f28=tbl[5];break; }
 
         text = (u16 *)M2C_FIELD(arg0, u32 *, 0xD4);
-        f1 = box[2];
-        f0 = box[0];
-        f29 = f1 - f0;
-        fn_80330A20(&state, ((Rect32 *)box)->l, ((Rect32 *)box)->t);
+        f29 = box[2] - box[0];
+        fn_80330A20(&state, box[0], box[1]);
         count = M2C_FIELD(arg0, u16 *, 0xFA);
         if(count>0) {
         f31 = tbl[0];
@@ -463,7 +464,7 @@ Context32 ctx={writer,start,0,0,0};
 Reader32 reader;
 Rect32 saved,rect;
 u16 (Reader32::*next)()=fn_8032FA00(writer)->next;
-s32 spaced=0;u16 *previous=0;f32 x=lbl_803D84A0[0];f32 lim=limit;
+s32 spaced=0;u16 *previous=0;f32 x=lbl_803D84A0[0];
 reader.p=(u16 *)spaced;reader.next=next;
 out->l=x;out->r=x;
 f32 h=fn_80335280(writer);f32 zero=lbl_803D84A0[0];out->t=zero>h?h:zero;
@@ -483,7 +484,7 @@ out->t=out->t>rect.t?rect.t:out->t;
 out->r=out->r<rect.r?rect.r:out->r;
 out->b=out->b<rect.b?rect.b:out->b;
 x=fn_80330A70(writer);
-if(out->r-out->l>lim) {*overflow=1;break;}
+if(out->r-out->l>limit) {*overflow=1;break;}
 if(result==4)return count;
 if(result==1)spaced=0;
 else if(result==2)spaced=1;
@@ -495,7 +496,7 @@ if(fn_803308C0(writer))x+=fn_803308D0(writer);
 else {f32 scale=fn_80330680(writer);f32 w=(f32)fn_8032FA00(writer)->width(ch);f32 advance=w*scale;x+=advance;}
 f32 left=out->l;if(left>x)left=x;
 f32 right=out->r;out->l=left;if(right<x)right=x;out->r=right;
-if(out->r-out->l>lim){*overflow=1;break;}
+if(out->r-out->l>limit){*overflow=1;break;}
 }
 previous=reader.p;ch=(reader.*reader.next)();saved=*out;
 }
