@@ -267,11 +267,12 @@ void fn_80209AF4(void *arg0)
   s32 td;
   s32 te;
   void *obj;
+  void *table;
   void *state;
   s32 count;
   s32 value;
-  u8 *new_var;
   s32 q;
+  u8 *new_var;
   s32 p = fn_80095D1C(0x1002);
   void *manager;
   q = fn_80095D1C(0x1000);
@@ -2904,6 +2905,7 @@ void fn_802104E4(void *arg0) {
 }
 
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_802105AC(VarObj802105AC *arg0) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     extern char lbl_803C962C[];
