@@ -401,7 +401,7 @@ static inline void SetupChild776B4(void *owner, void *obj, void **pt3, void **pt
     u32 f;
     u32 raw = M2C_FIELD(obj, u32 *, 4);
     v = raw << 24;
-    v = (v & 0xFF00FFFF) | ((raw << 8) & 0xFF0000);
+    v |= (raw << 8) & 0xFF0000;
     v = (v & 0xFFFF00FF) | ((raw >> 8) & 0xFF00);
     v = (v & 0xFFFFFF00) | (raw >> 24);
     x = (v & 0xFFFFF) << 11;
@@ -550,7 +550,11 @@ extern "C" void fn_800776B4(void *arg0) {
         if (obj == NULL) {
             goto state31;
         }
-        SetupChild776B4(arg0, obj);
+        {
+        void *t3;
+        void *t4;
+        SetupChild776B4(arg0, obj, &t3, &t4);
+        }
         M2C_FIELD(arg0, s32 *, 0x34)++;
         break;
     case 21:
