@@ -781,6 +781,7 @@ static inline void fn_8007AFAC_finish(void *arg0, s32 *out) {
     M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (s16) M2C_FIELD(arg0, s32 *, 0xAC);
     M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
     M2C_FIELD(arg0, s32 *, 0x20C) = 0;
+    *out = 0;
 }
 
 void fn_8007AFAC(void *arg0) {
