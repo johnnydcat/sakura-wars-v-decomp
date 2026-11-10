@@ -2658,7 +2658,7 @@ s32 sprintf(char *s, const char *format, ...) {
 
 #pragma push
 #pragma opt_pointer_aliasing off
-char *fn_8021AED0(char *s, scan_format *format) {
+char *fn_8021AED0(const char *s, scan_format *format) {
     s32 c;
     s32 flag_found;
     s32 invert;
@@ -2669,7 +2669,7 @@ char *fn_8021AED0(char *s, scan_format *format) {
     if ((c = *++s) == '%') {
         f.conversion_char = c;
         *format = f;
-        return s + 1;
+        return (char *)s + 1;
     }
 
     if (c == '*') {
@@ -2686,7 +2686,7 @@ char *fn_8021AED0(char *s, scan_format *format) {
         if (f.field_width == 0) {
             f.conversion_char = 0xff;
             *format = f;
-            return s + 1;
+            return (char *)s + 1;
         }
         f.field_width_specified = 1;
     }
@@ -2809,7 +2809,7 @@ char *fn_8021AED0(char *s, scan_format *format) {
     }
 
     *format = f;
-    return ++s;
+    return (char *)s + 1;
 }
 #pragma pop
 
