@@ -10142,11 +10142,9 @@ data_size = bytes_copied = 1;
 }
 if (seg_req) {
 memcpy(p_out, (u8 *)arg5 + ((u16 *)arg5)[2] + 8, bytes_copied);
-{u16 len; u16 offset; offset = ((u16 *)arg5)[2]; len = ((u16 *)arg5)[1];
-offset += bytes_copied; len -= bytes_copied;
+{u16 offset = ((u16 *)arg5)[2] + bytes_copied; u16 len = ((u16 *)arg5)[1] - bytes_copied;
 ((u16 *)arg5)[1] = len;
-((u16 *)arg5)[2] = offset;
-}
+((u16 *)arg5)[2] = offset;}
 } else if (use_data == 1) {
 *(p_out + bytes_copied) = (u8)(data & 0xFF);
 } else if (use_data == 2) {
@@ -12273,6 +12271,8 @@ fn_802F3974(M2C_FIELD(arg0,void**,0x10),0,pkt);
 #pragma scheduling off
 #pragma scheduling 750
 #pragma push
+#pragma dont_inline off
+#pragma auto_inline on
 #pragma inline all
 static inline u8 *fn_802F5D58_put_tag(u8 *p, u8 type, u8 len) { p[0]=type; p[1]=len; return p; }
 #pragma pop
@@ -13648,14 +13648,14 @@ void fn_802F9174(u32 arg0,void *arg1) {
  void fn_802FC898(void*,void*);
  void fn_802FD570(void*,s32);
  void fn_802FA1A8(void*,M2C_UNK,M2C_UNK);
- struct {u8 *p;} messages;
+ const u8 *messages;
  void *p;
  u8 *q;
  u8 event;
- messages.p=lbl_8041F088;
+ messages=lbl_8041F088;
  p=FindLCID_802F9174(arg0);
  if(!p) {
- if(lbl_804DC788[0x414]>=2)fn_802D87A0((void*)0x90001,messages.p+0xc8,arg0);
+ if(lbl_804DC788[0x414]>=2)fn_802D87A0((void*)0x90001,messages+0xc8,arg0);
  fn_802D5CB0((s32)arg1);return;
  }
  event=fn_802FC324(p,lbl_804DC788,arg1);
