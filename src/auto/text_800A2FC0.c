@@ -29636,6 +29636,7 @@ void *fn_800DF998(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void fn_800DFDE8(s32);
     void fn_800DFDF0(void *);
     extern u8 lbl_803EDB70[];
+extern const s32 lbl_803BA698[5];
     extern f32 lbl_80572160;
     u8 *obj = arg0;
     s32 *p;
@@ -29689,7 +29690,7 @@ void *fn_800DF998(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(obj, s32 *, 0x7C) = ((s32 (*)(void *))fn_800DFDE0)(obj);
     M2C_FIELD(obj, s32 *, 0x80) = ((s32 (*)(void *))fn_800DFDE8)(obj);
     {
-        struct { s32 values[5]; } table = {{2, 3, 4, 5, 6}};
+        struct Ids { s32 values[5]; } table = *(const struct Ids *)lbl_803BA698;
         fn_80007BE4(table.values, 5);
         p = table.values;
         for (i = 0, off = 0; i < 5; i++, p++, off += 0x18) {
