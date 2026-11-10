@@ -17,6 +17,9 @@ typedef struct Value80093760 {
     s32 type;
 } Value80093760;
 void fn_8037D0E8(void *, s32);
+static inline void Fill_80093C3C(u32 *p, u32 *end, u32 v) {
+    for (; p < end; p++) *p = v;
+}
 static inline void AssignEvent80093760(Event80093760 *node, Value80093760 *value) {
     void *obj;
     node->unk4 = 0;
@@ -184,6 +187,9 @@ void fn_800927F4(s32 arg0) {
     fn_80093E54(arg0);
 }
 
+#pragma push
+#pragma opt_loop_invariants off
+#pragma opt_propagation off
 void fn_80092828(void *arg0) {
     extern u8 lbl_8043B210[];
     extern const f32 lbl_80571A50, lbl_80571A54, lbl_80571A58, lbl_80571A5C, lbl_80571A60, lbl_80571A64;
@@ -206,7 +212,7 @@ void fn_80092828(void *arg0) {
     dirs = (const f32 *)(base + 0x40);
     angles = (const f32 *)(base + 0x28);
     p = (Sub8009 *)arg0;
-    for (i = 0; i < 2; i++, p = (Sub8009 *)((u8 *)p + 0x1C)) {
+    for (i = 0; i < 2; i++) {
         if (i == 0) {
             idx1 = 1;
             idx2 = 0;
@@ -214,8 +220,7 @@ void fn_80092828(void *arg0) {
             idx1 = 5;
             idx2 = 4;
         }
-        scale = (f32)*(u32 *)lbl_8043B210;
-        M2C_FIELD(p->obj, f32 *, 0x2C) = scale * ((f32 *)lbl_8043B210)[17];
+        M2C_FIELD(p->obj, f32 *, 0x2C) = (f32)M2C_FIELD(lbl_8043B210, u32 *, 0) * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
         p->unk98 = fn_80092AF8(arg0, (s16)fn_8037F71C(p->obj, idx1), p->unk98);
         p->unk9C = fn_80092AF8(arg0, -(s16)fn_8037F71C(p->obj, idx2), p->unk9C);
         if (M2C_FIELD(p->obj, u32 *, 0x4C) & 0x02000000) {
@@ -254,8 +259,10 @@ void fn_80092828(void *arg0) {
         p->unkA4 = f26;
         p->unkA8 = f1;
         p->unkAC = f2;
+        p = (Sub8009 *)((u8 *)p + 0x1C);
     }
 }
+#pragma pop
 
 s32 fn_80092AF8(void *arg0, s32 arg1, s32 arg2) {
     extern const s32 lbl_803B8678[];
@@ -486,17 +493,22 @@ break;
 }
 }
 
+#pragma opt_unroll_loops off
 void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
     void *fn_8037EDD0(void *, const void *, u32);
     s32 fn_802158B4(f32);
     void fn_8000ED4C(const char *, ...);
     extern char lbl_803EAA48[];
-    s32 i;
+    u32 kg, kr, kb, ka;
     u32 c;
+    s32 i;
     u32 gray;
-    u32 kg, kr, kb, ka, inv;
-    s32 r, g, b;
-    u32 ur, ug, ub;
+    s32 g;
+    u32 inv;
+    s32 r;
+    s32 b;
+    u32 t;
+    u32 s;
 
     switch (M2C_FIELD(arg0, s32 *, 0x14)) {
     default:
@@ -534,17 +546,25 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
         inv = 0xFF - ka;
         for (i = 0; i < n; i++) {
             c = *src;
-            ug = (c >> 16) & 0xFF;
-            ur = c >> 24;
-            ub = (c >> 8) & 0xFF;
-            gray = ((ur * 0x4C + 0xFF) >> 8) + ((ug * 0x96 + 0xFF) >> 8) + ((ub * 0x1D + 0xFF) >> 8);
-            b = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x30)) + ((ub * inv + 0xFF) >> 8) + (((((gray * kb + 0xFF) >> 8)) * ka + 0xFF) >> 8);
+            g = (c >> 16) & 0xFF;
+            r = c >> 24;
+            b = (c >> 8) & 0xFF;
+            s = ((u32)g * 0x96 + 0xFF) >> 8;
+            t = ((u32)r * 0x4C + 0xFF) >> 8;
+            gray = (((u32)b * 0x1D + 0xFF) >> 8) + (t + s);
+            s = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x30));
+            t = (gray * kb + 0xFF) >> 8;
+            b = s + ((b * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
             if (b > 0xFF) b = 0xFF;
             if (b < 0) b = 0;
-            r = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x28)) + ((ur * inv + 0xFF) >> 8) + (((((gray * kr + 0xFF) >> 8)) * ka + 0xFF) >> 8);
+            s = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x28));
+            t = (gray * kr + 0xFF) >> 8;
+            r = s + ((r * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
             if (r > 0xFF) r = 0xFF;
             if (r < 0) r = 0;
-            g = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x2C)) + ((ug * inv + 0xFF) >> 8) + (((((gray * kg + 0xFF) >> 8)) * ka + 0xFF) >> 8);
+            s = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x2C));
+            t = (gray * kg + 0xFF) >> 8;
+            g = s + ((g * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
             if (g > 0xFF) g = 0xFF;
             if (g < 0) g = 0;
             src++;
@@ -562,6 +582,7 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
         break;
     }
 }
+#pragma opt_unroll_loops reset
 
 #pragma function_align reset
 void fn_80093760(void *arg0,void *arg1) {
@@ -828,9 +849,6 @@ void fn_80093DC0(void *arg0, s32 arg1) {
     }
 }
 
-#pragma push
-#pragma dont_inline on
-#pragma global_optimizer on
 #pragma opt_common_subs off
 void fn_80093E54(s32 self) {
 s32 fn_80094D18(void*);
@@ -985,7 +1003,7 @@ goto idle;
 }
 M2C_FIELD(arg0,void**,0x64)=0;
 }
-#pragma pop
+#pragma opt_common_subs on
 
 #pragma dont_inline on
 void fn_8009429C(void *arg0, s32 *arg1) {
