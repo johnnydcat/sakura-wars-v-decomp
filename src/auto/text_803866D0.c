@@ -4,6 +4,7 @@ typedef const void *Arg8038CDD8;
 extern s32 lbl_8056E020[];
 extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056E558[];
+static inline u8 *BlockE020(u32 off) { return (u8 *)lbl_8056E020 + off; }
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
