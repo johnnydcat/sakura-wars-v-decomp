@@ -4,7 +4,7 @@
 extern u8 lbl_803E8C10[];
 
 static inline u32 ChunkSwap32(u32 value) { return (__rlwinm(value,24,16,23) | (value>>24)) | (__rlwinm(value,8,8,15) | (value<<24)); }
-static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+(offset+p); }
+static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+(p+offset); }
 static inline u32 ChunkSize(u8 *p) { u32 size=M2C_FIELD(p,u32*,4),offset=M2C_FIELD(p,u32*,8);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+offset; }
 static inline u8 *ChunkPayload(u8 *p) { return p+ChunkSwap32(M2C_FIELD(p,u32*,8)); }
 
@@ -247,17 +247,16 @@ void *fn_800A8C9C();void *fn_800A8D38(void*,s32,s32,s32);void fn_8009429C(void*,
 void fn_800179FC(void*,void*,...);void fn_8037EDD0(void*,void*,s32);
 extern M2C_UNK lbl_803E8AF8[25];
 
+u8 *end,*chunk;
+u8 *messages=(u8*)lbl_803E8AF8;
 s32 resultError,resultEarly,resultDone;
 u32 v0,v1;f32 f0,f1,f2,f3,f4,f5;u32 v2,v3,a,b,c,d;f32 f6,f7;
 s16 h0,h1,h2,h3,j0,j1,j2,j3;u16 h4,h5;
 u8 *header,*entry,*items,*found,*node,*p,*prev;
 s16 *shorts;
 s32 size,id1,id2,i,j,index,count;
-u8 *cameraData;
 u32 flags;
 void *obj=arg0;
-u8 *messages=(u8*)lbl_803E8AF8;
-u8 *chunk,*end;
 switch(M2C_FIELD(obj,s32*,0x58)){
 case -1:
 error:
@@ -399,17 +398,17 @@ M2C_FIELD(obj,s32*,0x58)=40;
 if(M2C_FIELD(obj,void**,0x534)){fn_800179FC(obj,messages+0xe4);M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
 header=M2C_FIELD(obj,u8**,0x540);size=ChunkSize(header);
 p=(u8*)fn_80010E2C(size,0);M2C_FIELD(obj,void**,0x534)=p;if(p)fn_8037EDD0(p,M2C_FIELD(obj,void**,0x540),size);
-cameraData=ChunkPayload(M2C_FIELD(obj,u8**,0x534));
-h4=M2C_FIELD(cameraData,u16*,0);M2C_FIELD(cameraData,u16*,0)=__lhbrx(&h4,0);
-h5=M2C_FIELD(cameraData,u16*,2);M2C_FIELD(cameraData,u16*,2)=__lhbrx(&h5,0);
-p=cameraData+4;for(i=0;i<M2C_FIELD(cameraData,u16*,2);i++,p+=4){d=M2C_FIELD(p,u32*,0);M2C_FIELD(p,u32*,0)=__lwbrx(&d,0);}
+header=ChunkPayload(M2C_FIELD(obj,u8**,0x534));
+h4=M2C_FIELD(header,u16*,0);M2C_FIELD(header,u16*,0)=__lhbrx(&h4,0);
+h5=M2C_FIELD(header,u16*,2);M2C_FIELD(header,u16*,2)=__lhbrx(&h5,0);
+p=header+4;for(i=0;i<M2C_FIELD(header,u16*,2);i++,p+=4){d=M2C_FIELD(p,u32*,0);M2C_FIELD(p,u32*,0)=__lwbrx(&d,0);}
 M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;
 case 50:
 palette:
 M2C_FIELD(obj,s32*,0x58)=50;
 if(M2C_FIELD(obj,void**,0xe0)){fn_800179FC(obj,messages+0x100);M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
 header=M2C_FIELD(obj,u8**,0x540);size=ChunkSize(header);
-p=(u8*)fn_80010E2C(size,0);M2C_FIELD(obj,void**,0xe0)=p;if(p)fn_8037EDD0(p,M2C_FIELD(obj,u8**,0x540),size);
+p=(u8*)fn_80010E2C(size,0);M2C_FIELD(obj,void**,0xe0)=p;if(p)fn_8037EDD0(p,M2C_FIELD(obj,void**,0x540),size);
 M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;
 case 60:
 sync:
@@ -431,7 +430,8 @@ M2C_FIELD(obj,u32*,4)|=0x8000;resultDone=0;fn_8009429C(obj,&resultDone);break;
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
-#pragma dont_inline off
+#pragma push
+#pragma opt_common_subs off
 void fn_8007DF10(void *arg0) {
     void *fn_8001787C(s32);
     void *fn_8000D760(s32);
@@ -570,7 +570,7 @@ void fn_8007DF10(void *arg0) {
                     found = p;
                     break;
                 }
-                chunk = fn_800A8D38(chunk, 0x4D4E4341, 1, 0);
+                chunk = fn_800A8D38(chunk, raw, 1, 0);
             }
             if (found == NULL) {
                 p = M2C_FIELD(arg0, void **, 0x538);
@@ -609,7 +609,7 @@ void fn_8007DF10(void *arg0) {
         break;
     }
 }
-#pragma dont_inline reset
+#pragma pop
 void *fn_8007E4F0(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
 
