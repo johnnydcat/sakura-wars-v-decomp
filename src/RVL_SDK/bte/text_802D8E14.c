@@ -9668,6 +9668,7 @@ void fn_802EF628(void *arg0) {
 #pragma pop
 
 #pragma opt_propagation reset
+#pragma scheduling 750
 void fn_802EF774(void *arg0,u8 *arg1,s32 arg2) {
 extern u8 lbl_804DBB98[],lbl_8041D208[];
 u16 fn_802F1310(s32,void*);
@@ -9697,6 +9698,7 @@ if(lbl_804DBB98[0x401]>=4U) fn_802D8780((void*)0x1e0003,messages+0x44);
 if (*(u16*)(q+0x14) || *(u16*)(q+0x16)) { q[0x10]=5; if(*(u16*)(q+0x16)) fn_802F185C(*(u16*)(q+0x16)); if(*(u16*)(q+0x14)) fn_802F185C(*(u16*)(q+0x14)); } else q[0x10]=0;
 }
 }
+#pragma scheduling reset
 void fn_802EF988(u32 arg0,s32 arg1) {
 s32 fn_802F185C(u16);
 extern u8 lbl_804DBB98[],lbl_8041D208[];
@@ -12168,7 +12170,7 @@ p[9]=M2C_FIELD(arg1,u16*,46);p[10]=M2C_FIELD(arg1,u16*,46)>>8;
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma push
-#pragma scheduling 8240
+#pragma scheduling 604
 void fn_802F6050(void *arg0,u8 *arg1,s32 arg2,s32 arg3) {
 void *memcpy(void*,const void*,u32); void *fn_802D5BC0(s32); void fn_802F3974(void*,s32,void*);
 u8 *packet,*out,*start,*end; s32 size; u16 len; s32 first,second; s32 count; u8 type;
