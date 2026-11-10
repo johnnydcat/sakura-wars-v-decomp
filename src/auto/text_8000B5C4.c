@@ -724,6 +724,13 @@ static inline f32 ReadParticleFloat398CC(void *obj, s32 offset) {
     return *(f32 *)&bits;
 }
 
+static inline f32 ReadSwapF32_27540(f32 *p) {
+    struct { f32 value; } v;
+    u32 u;
+    v.value = *p;
+    u = __lwbrx(&v.value, 0);
+    return *(f32 *)&u;
+}
 static inline f32 ReadSwapF32(f32 *p) {
     f32 v = *p;
     u32 u = __lwbrx(&v, 0);
@@ -15669,7 +15676,8 @@ extern "C" void fn_80027540(void *arg0, f32 arg1) {
     u8 *res;
     s32 off1, off2, i, k, n, j;
     f32 f7, f27, f26;
-    f32 v18, v40, v3C, v38, v34, v6C, v68, v64, v60;
+ struct {f32 value;} swapped;
+    f32 v18, v3C, v38, v34, v6C, v68, v64, v60;
 
     (void) arg1;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
@@ -15685,8 +15693,8 @@ extern "C" void fn_80027540(void *arg0, f32 arg1) {
         M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+off1, f32 *, 0x0) = lbl_80571030;
         M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+off1, f32 *, 0x4) = lbl_80571030;
         M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+off1, f32 *, 0x8) = lbl_80571030;
-        v40 = ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x40));
-        M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x38)+off2, s32 *, 0x0) = fn_80381544(lbl_80571034 * (v40 - f27));
+        swapped.value = ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x40));
+        M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x38)+off2, s32 *, 0x0) = fn_80381544(lbl_80571034 * (swapped.value - f27));
         if (M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x38)+off2, s32 *, 0x0) < 0) M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x38)+off2, s32 *, 0x0) = 0;
         f7 = fn_80381560(M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x38)+off2, s32 *, 0x0)) / lbl_80571034;
         SetColF_8003E18C(&color,f7,ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x34)),ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x38)),ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x3C)));
@@ -16637,7 +16645,7 @@ void fn_80029C64(void *arg0) {
 }
 
 #pragma cplusplus on
-void fn_80029CDC(void *arg0, void *arg1, f32 arg2) {
+extern "C" void fn_80029CDC(void *arg0, void *arg1, f32 arg2) {
 #pragma cplusplus reset
     M2C_UNK fn_8035E844(s32, f32 *);
     M2C_UNK fn_8035E898(s32, void *);
