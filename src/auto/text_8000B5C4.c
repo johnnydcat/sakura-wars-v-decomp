@@ -643,10 +643,6 @@ static inline u32 SwapU32_80048E44(u32 x) {
     return ABDA_SWAP32(x);
 }
 
-static inline u32 HdrSwapU32_800564BC(void *obj, s32 off) {
-    return SwapU32_80048E44(M2C_FIELD(M2C_FIELD(obj, u8 **, 0x2C), u32 *, off));
-}
-
 static inline u32 SwapU32p_8004747C(void *p) {
     return __lwbrx(p, 0);
 }
@@ -34228,16 +34224,18 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 count;
     u32 end;
     u32 start;
-#define HDR(off) M2C_FIELD(M2C_FIELD(arg0, const u8 **, 0x2C), const u32 *, off)
+    u32 wide;
+#define HDR(off) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u32 *, off)
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E6AB8;
     count = fn_80056F2C(arg0);
     M2C_FIELD(arg0, s32 *, 0x3C) = SwapU32_80048E44(HDR(4));
-    if (SwapU32_80048E44(HDR(8)) == 0) {
+    wide = HDR(8);
+    if (SwapU32_80048E44(wide) == 0) {
         M2C_FIELD(arg0, s32 *, 0x40) = M2C_FIELD(arg0, s32 *, 0x3C);
     } else {
-        M2C_FIELD(arg0, s32 *, 0x40) = SwapU32_80048E44(HDR(8));
+        M2C_FIELD(arg0, s32 *, 0x40) = SwapU32_80048E44(wide);
     }
     M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x3C) * M2C_FIELD(arg0, s32 *, 0x40);
     if (count != 0
