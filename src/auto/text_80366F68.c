@@ -248,11 +248,13 @@ static inline void HeapNode8037_unlink(HeapNode8037 **head, HeapNode8037 *blk) {
     }
 }
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
+#pragma push
+#pragma pool_data off
 #pragma force_active on
 u8 lbl_80510450[0x100];
 u8 lbl_80510550[0x100];
 u8 lbl_80510650[32];
-#pragma force_active reset
+#pragma pop
 #define init75B94 (*(Init75B94 *)lbl_80510650)
 extern char lbl_803D9ED8[];
 extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
@@ -6672,9 +6674,9 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    out[0] = x + (t * farg0);
-    out[1] = y + (sp8[1] * farg0);
-    out[2] = z + (sp8[2] * farg0);
+    out[0] = (t * farg0) + x;
+    out[1] = (sp8[1] * farg0) + y;
+    out[2] = (sp8[2] * farg0) + z;
 }
 
 #pragma use_lmw_stmw on
@@ -8758,6 +8760,7 @@ struct {s32 n,m,k; void *memory;} cfg;
 char *a=0,*b=0;
 void *obj;
 s32 n,m,k;
+(void)lbl_80510450; (void)lbl_80510550;
 if(!arg0) return 0;
 if(lbl_80570A58) {fn_80379EB8(lbl_803D9ED8); return 1;}
 fn_8037EEDC(&init75B94,0,0x20); fn_8037EEDC(lbl_80510450,0,0x100); fn_8037EEDC(lbl_80510550,0,0x100);
@@ -9557,6 +9560,7 @@ extern "C" f32 fn_80377790(void *a,void *b,f32 *arg2) {
 }
 #pragma pop
 
+#pragma push
 #pragma opt_propagation off
 f32 fn_803778A8(const f32 *arg0, const f32 *arg1, s32 output) {
     f32 fn_8039DF18(f32);
@@ -9594,7 +9598,7 @@ f32 fn_803778A8(const f32 *arg0, const f32 *arg1, s32 output) {
     }
     return distance;
 }
-#pragma opt_propagation reset
+#pragma pop
 
 #pragma opt_common_subs off
 f32 fn_80377A4C(const f32 *arg0, f32 *arg1, f32 *arg2) {
@@ -12760,8 +12764,7 @@ if(!block){fail:return NULL;}
  return alloc+0x30;
 }
 
-#pragma push
-#pragma opt_lifetimes reset
+#pragma scheduling 7450
 void fn_8037D88C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_80379DBC(void *, ...);
@@ -12859,7 +12862,7 @@ void fn_8037D88C(s32 arg0, s32 arg1) {
     }
     *link = node;
 }
-#pragma pop
+#pragma scheduling reset
 
 M2C_UNK fn_8037DAC4(void *arg0, s32 arg1) {
     M2C_UNK fn_80379EB8(void *, ...);
