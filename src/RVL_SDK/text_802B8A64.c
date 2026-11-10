@@ -1,5 +1,9 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+
+static inline u32 ReadLittleEndianWord(const u8 *p) {
+    return (((((p[3] << 8) + p[2]) << 8) + p[1]) << 8) + p[0];
+}
 typedef struct { u8 b[13]; } BteRec13_802D0650;
 typedef struct { u8 pad[0x1A4]; BteRec13_802D0650 rec[32]; } BteCfg_802D0650;
 static u8 lbl_80419240[8] = { 0 };
@@ -8564,28 +8568,28 @@ extern u8 lbl_804AA480[1872];extern char lbl_80419878[];
 fn_802D33E0((s32)lbl_80419878,arg0,lbl_804AA480[17]);lbl_804AA480[17]=3;
 }
 
-#pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_802CF800(void) {
 s32 SCCheckStatus(void);void fn_803587B0(s32);s32 fn_80358F20(void *);s32 fn_80358F40(void *);
 void fn_8034B0C0(void *);void fn_802DB968(void);
 extern s32 lbl_805703AC;
-u8 *state=lbl_804AA480;
+struct {u8 *p;} st;
 s32 result;
-switch((s32)state[17]) {
+st.p=lbl_804AA480;
+switch((s32)st.p[17]) {
 case 1:
 result=lbl_805703AC;
 if((u32)SCCheckStatus()!=1) {
 result &= fn_80358F20(lbl_804AAD38);
 result &= fn_80358F40(lbl_804AC3E0);
-if(result) {state[17]=2;fn_803587B0((s32)fn_802CF7B0);}
-else state[17]=3;
+if(result) {st.p[17]=2;fn_803587B0((s32)fn_802CF7B0);}
+else st.p[17]=3;
 }
 break;
-case 3:fn_8034B0C0(state+0x710);fn_802DB968();break;
+case 3:fn_8034B0C0(st.p+0x710);fn_802DB968();break;
 }
 }
-#pragma pop
+#pragma opt_lifetimes reset
 void fn_802CF8C0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802CF800();
@@ -8922,6 +8926,7 @@ void fn_802D0650(s32 arg0) {
  s32 n;
  u8 count;
  s32 bytes;
+ BteRec13_802D0650 *recs;
  if((((u8)lbl_805703C6==(u8)lbl_805703C5)&&(arg0!=0))||(arg0==0)) {
   fn_802D33E0((s32)(base+0x8B0));
   fn_802E1240(fn_802D0620);
@@ -8932,7 +8937,7 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- memcpy(&msg[1],(u8*)((u32)(base+0x1A4)+(u8)lbl_805703C5*0xD)+1,bytes);
+ memcpy(&msg[1],(recs=(BteRec13_802D0650 *)(base+0x1A4), recs[(u8)lbl_805703C5].b+1),bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
