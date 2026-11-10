@@ -1941,19 +1941,20 @@ u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  i=0;
  memset(data,0,8);
  if(arg3!=0) {
-  for(;bits!=0 && i<0x17U;i++) {
+  while(bits!=0 && i<0x17U) {
    mask=1<<i;
    if(bits&mask) {
     bits&=~mask;
     bit=lbl_803D7C60[i];
     data[(bit>>5)&0xFF]|=1<<(bit-(bit&0x1FE0));
    }
+   i++;
   }
  }
  fn_802D70B0();
- first=fn_802E0A24(first,0,0,0,data,second);
+ bits=fn_802E0A24(first,0,0,0,data,second);
  fn_802D70C0();
- return (u8)first==0;
+ return (u8)bits==0;
 }
 #pragma pop
 u8 fn_802DBCCC(s32 arg0) {
@@ -7343,24 +7344,23 @@ void fn_802E9874(u8 *arg0) {
  s32 handle;
  u8 kind, encryption;
  int new_var;
- const u8 *p = arg0;
- new_var=p[1]+(p[2]<<8);
- status=p[0];
- addr[5]=p[3];
+ new_var=arg0[1]+(arg0[2]<<8);
+ status=arg0[0];
+ addr[5]=arg0[3];
  handle=new_var&0xFFF;
- addr[4]=p[4];
- addr[3]=p[5];
- addr[2]=p[6];
- addr[1]=p[7];
- addr[0]=p[8];
- kind=p[9];
- encryption=p[10];
+ addr[4]=arg0[4];
+ addr[3]=arg0[5];
+ addr[2]=arg0[6];
+ addr[1]=arg0[7];
+ addr[0]=arg0[8];
+ kind=arg0[9];
+ encryption=arg0[10];
  if(kind==1) {
  fn_802E7DAC(addr,handle,status,encryption);
  fn_802F32E0(status,handle,addr);
  } else {
- memset(data,0,14);
- memcpy(data+4,addr,6);
+ memset(data,0,sizeof(data));
+ memcpy(&data[4],addr,sizeof(addr));
  fn_802E58C0(status,addr,handle,data);
  }
 }
@@ -11555,10 +11555,7 @@ void fn_802F418C(void) {
 }
 
 #pragma push
-#pragma optimization_level 3
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
+#pragma global_optimizer on
 void fn_802F41F8(void *arg0) {
  M2C_UNK fn_802D5CB0(s32);
  void fn_802D6220(void *,void *);
@@ -11571,18 +11568,15 @@ void fn_802F41F8(void *arg0) {
  if(!link) {
  if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,lbl_8041E7F0,handle);
  fn_802D5CB0((s32)arg0);
- return;
- }
- if(M2C_FIELD(link,s32*,4)==4) {
+ } else if(M2C_FIELD(link,s32*,4)==4) {
  M2C_FIELD(arg0,u16*,6)=0;
  fn_802D6220(link+0x44,arg0);
  link[0x40]=0;
  fn_802F3974(link,0,0);
- return;
- }
+ } else {
  fn_802D5CB0((s32)arg0);
+ }
 }
-#pragma pop
 #pragma pop
 void fn_802F42D4(void *arg0) {
     u8 *fn_802F551C(void *);
@@ -14889,6 +14883,13 @@ Ret802FBED0 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma push
 #pragma scheduling 7400
+static inline void bte_put4(u8 *pp, u8 a, u8 b, u8 c, u8 d) {
+pp[0]=a;
+pp[1]=b;
+pp[2]=c;
+pp[3]=d;
+}
+
 M2C_UNK fn_802FBFF0(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 void *fn_802D5BC0(s32);
 void fn_802FBB48(void*,s32,void*);
