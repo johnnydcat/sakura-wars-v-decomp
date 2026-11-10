@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct HookOwner57B40 { s32 address; } HookOwner57B40;
 typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
@@ -15843,7 +15844,7 @@ void fn_80249188(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
     void (*func)(s32);
-    volatile u8 *entry;
+    register volatile u8 *entry;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
@@ -17226,7 +17227,7 @@ void fn_8024B788(s32 arg0) {
     base[0x312] = arg0;
     base[0x313] = arg0 + 0x1000;
     base[0x314] = arg0 + 0x2000;
-    fn_8024B954(&lbl_8046D908[0], &lbl_8046D908[1], &lbl_8046D908[2]);
+    fn_8024B954((u8 *)lbl_8046D908 + 0x400 - 0x400, lbl_8046D908[1], lbl_8046D908[2]);
     fn_8024B7D4();
 }
 #pragma pop
@@ -38889,22 +38890,23 @@ s32 fn_8027F204(void *arg0, s32 *arg1, s32 *arg2)
 #pragma pop
 #pragma push
 #pragma optimization_level 2
+#pragma global_optimizer off
 s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
+    u8 *sub;
     s32 temp_r6;
-    s32 *sub = (s32 *) ((u8 *) arg0 + 0xEB0);
-    s32 h;
 
+    sub = (u8 *) arg0 + 0xEB0;
     *arg1 = M2C_FIELD(arg0, s32 *, 0x1028);
-    *arg2 = temp_r6 = M2C_FIELD(arg0, s32 *, 0x102C);
+    temp_r6 = M2C_FIELD(arg0, s32 *, 0x102C);
+    *arg2 = temp_r6;
     if (temp_r6 == 1) {
         return 0;
     }
     if (temp_r6 == M2C_FIELD(arg0, s32 *, 0xEE0)) {
         *arg1 += M2C_FIELD(arg0, s32 *, 0xEDC);
-    } else if (sub[0]) {
-        h = sub[10];
-        *arg1 += fn_802865DC(sub[9], temp_r6, h);
+    } else if (M2C_FIELD(sub, s32 *, 0) != 0) {
+        *arg1 += fn_802865DC(M2C_FIELD(sub, s32 *, 0x24), temp_r6, M2C_FIELD(sub, s32 *, 0x28));
     }
     return 0;
 }
@@ -39127,7 +39129,7 @@ void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma push
 #pragma opt_reorder off
-#pragma opt_common_subs off
+#pragma optimization_level 3
 void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 sub; s32 b; s32 a; s32 secs; s32 hours; s32 mins; s32 ticks; s32 ms;
  ms=1000; ms/=arg4;
@@ -39139,18 +39141,30 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  ticks=arg0/arg4;
  sub=M2C_FIELD(arg1,s16*,0x1E);
  a=a+b; mins=mins*60; hours=hours*3600;
- *arg2=sub*(ms/2)+(ticks*(hours+(secs+mins))+a*ms);
+ *arg2=sub*(ms/2)+(ticks*(hours+(u32)(secs+mins))+a*ms);
  *arg3=ticks;
 }
-#pragma opt_common_subs reset
+#pragma optimization_level reset
+#pragma opt_lifetimes reset
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 temp_r30;
-
-    temp_r30 = 0x3E8 / arg4;
-    *arg2 = (M2C_FIELD(arg1, s16 *, 0x1E) * ((s32) (((u32) temp_r30 >> 0x1FU) + temp_r30) >> 1)) + (((0x5DC0 / arg4) * ((M2C_FIELD(arg1, s32 *, 8) * 0xE10) + (M2C_FIELD(arg1, s32 *, 0x10) + (M2C_FIELD(arg1, s32 *, 0xC) * 0x3C)))) + ((M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * temp_r30));
-    *arg3 = arg0 / arg4;
+ s32 a=24000, b=1000;
+ s32 m,h,sec,ms,frac,result,quotient;
+ a/=arg4;
+ b/=arg4;
+ m=M2C_FIELD(arg1,s32*,0xC);
+ h=M2C_FIELD(arg1,s32*,8);
+ sec=M2C_FIELD(arg1,s32*,0x10);
+ ms=M2C_FIELD(arg1,s32*,0x14)+M2C_FIELD(arg1,s32*,0x18);
+ frac=M2C_FIELD(arg1,s16*,0x1E);
+ sec+=m*60;
+ sec=h*3600+sec;
+ quotient=arg0/arg4;
+ result=a*sec+ms*b;
+ result=frac*(b/2)+result;
+ *arg2=result;
+ *arg3=quotient;
 }
 #pragma pop
 #pragma push
@@ -42581,9 +42595,11 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     sp10[1] = arg2;
     if (fn_80244A28(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
         fn_80287F10(temp_r31, 0, 0);
+goto done;
     } else {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
+done:
     *(s32 *)((u8 *)arg0 + 0x14) = 1;
     return;
 }
@@ -42903,6 +42919,7 @@ void fn_80287830(void) {
     void fn_80287C70(void);
     Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
+Unk8048A038 *state;
 
     if (p->unk0 < 1) {
         p->unk8 = lbl_803D2460;
@@ -42914,8 +42931,9 @@ void fn_80287830(void) {
         fn_80289068();
         fn_80287E20();
         fn_80287C70();
-        p->unk4 = 0;
-        p->unk0 += 1;
+state=p;
+        state->unk4 = 0;
+        state->unk0 += 1;
     }
 }
 #pragma pop
