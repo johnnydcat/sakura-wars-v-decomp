@@ -36845,10 +36845,6 @@ s32 fn_8027B170(s32 arg0) {
 }
 
 #pragma dont_inline off
-static inline s64 ElapsedB220(u64 now, u64 start) {
-    return (s64) (now - start);
-}
-
 void fn_8027B220(s32 arg) {
 void *arg0=(void*)arg;
 f32 fn_80215E78(s64);
