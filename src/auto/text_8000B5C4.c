@@ -37985,7 +37985,7 @@ void fn_8005E858(void *arg0) {
 }
 
 void fn_8005E898(void *arg0, void *arg1) {
-    M2C_UNK fn_80022F6C(void *, void *, s32, void *, s32);
+    M2C_UNK fn_80022F6C();
     u32 flags;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
