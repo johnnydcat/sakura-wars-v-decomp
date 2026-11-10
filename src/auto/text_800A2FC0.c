@@ -24,6 +24,7 @@ static inline void ResetMatrix800EC114(void) {
     M2C_FIELD(sp8, f32 *, 8) = lbl_80572328;
     fn_8039E338(m, m, sp8);
 }
+#pragma pop
 typedef const f32 F32_71F78;
 void fn_800C6094(void *);
 #pragma push
