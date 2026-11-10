@@ -1,15 +1,6 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef const void *Arg8030BA50;
-static inline BOOL IsLoggedCommand80307570(u32 cmd) {
-    switch (cmd) {
-    case 2: case 3: case 5: case 13: case 14: case 15: case 16:
-    case 24: case 25: case 26: case 27: case 28: case 29: case 30: case 31: case 32: case 33:
-    case 34: case 35: case 36: case 37: case 38: case 39: case 40: case 41: case 42:
-        return TRUE;
-    }
-    return FALSE;
-}
 typedef void Ret80316400;
 typedef struct DSPTaskMessages { u8 text[0x140]; } DSPTaskMessages;
 static inline u32 AppendDVDPathComponent(char *path,u32 len,char *name,u32 maxlen) {
