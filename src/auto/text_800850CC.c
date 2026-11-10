@@ -1,7 +1,7 @@
 /* Functions from 0x800850CC to 0x8008CB24, found by decomp-toolkit. */
 #include "common.h"
-static inline f32 VariantFloat86A50(void *p) { if(M2C_FIELD(p,s32*,0x4C)==0) return (f32)M2C_FIELD(p,s32*,0x3C); if(M2C_FIELD(p,s32*,0x4C)==1) return M2C_FIELD(p,f32*,0x3C); return 0.0f; }
 extern f32 lbl_805719D0;
+static inline f32 VariantFloat86A50(void *p) { if(M2C_FIELD(p,s32*,0x4C)==0) return (f32)M2C_FIELD(p,s32*,0x3C); if(M2C_FIELD(p,s32*,0x4C)==1) return M2C_FIELD(p,f32*,0x3C); return lbl_805719D0; }
 extern const f32 lbl_805719E0;
 
 typedef struct {
