@@ -25,7 +25,6 @@ extern u8 lbl_80426AA8[];
 static inline u32 AdpcmAddressA620(u32 sample,u32 base) { u32 block=sample/14; u32 offset=sample%14; return offset+base+block*16+2; }
 static inline u32 AdpcmNibbleA620(u32 sample) { u32 block=sample/14; u32 offset=sample%14; return block*16+offset+2; }
 typedef struct ControllerInitState { s8 channels[16]; s8 voices[96]; s32 mode; u8 *entries; u8 storage[0x640]; s32 initialized; } ControllerInitState;
-s8 lbl_804E7428[16];
 static inline void FillBytes37C70(s8 *q, s32 n) { s32 j; for(j=0;j<n;j++) *q++=-1; }
 
 static inline void SendControllerB3E0(void *arg0, s32 channel) {
@@ -582,7 +581,6 @@ void fn_80337BD0(void *arg0) {
 
 #pragma opt_strength_reduction off
 void fn_80337C70(void) {
-#pragma opt_propagation off
 s32 fn_8035A570(void);
 void fn_80337BD0(void *);
 extern s8 lbl_804E7428[16];
@@ -617,7 +615,6 @@ fn_80337BD0(p);
 state->mode=1;
 state->initialized=1;
 }
-#pragma opt_propagation reset
 }
 #pragma opt_strength_reduction reset
 void fn_80337E70(void) {
