@@ -1200,10 +1200,12 @@ void fn_802D9E6C(u8 *arg0) {
 void fn_802D9FD8(void *arg0){
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
+ void (**cb)(s32,void*);
  s16 *p=fn_802D5A20(0x110);
  if(p){*p=0x207;fn_802D92C0((s32)p);}
+ cb=(void (**)(s32,void*))lbl_804D8AF8;
  M2C_FIELD(arg0,s32*,0x108)=0;
- M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
+ cb[0](2,(u8*)arg0+8);
 }
  #pragma push
  #pragma global_optimizer on
@@ -7737,7 +7739,7 @@ s32 fn_802EA404(void) {
 }
 #pragma pop
 typedef struct { u8 pad0[0x20]; void (*cb1)(s32); void (*cb2)(s32); u8 mode; } BteGlob804DB6A0;
-#pragma scheduling 603
+#pragma scheduling 7450
 void fn_802EA4E4(void) {
  M2C_UNK memset(void*,s32,s32);
  void fn_802EB258(s32);
@@ -8128,7 +8130,7 @@ s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
 #pragma global_optimizer on
 #pragma push
 #pragma scheduling 604
-#pragma opt_propagation off
+#pragma opt_dead_code off
 s32 fn_802EB744(void) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=fn_802D5BC0(2);
@@ -8953,17 +8955,17 @@ fn_802E96E8(arg0);
 
 #pragma global_optimizer on
 #pragma scheduling 604
-#pragma opt_lifetimes off
+#pragma opt_common_subs off
 s32 fn_802ED5DC(void) {
 void *fn_802D5BC0(s32); void fn_802E96E8(void *);
 u8 *p=fn_802D5BC0(2);
 if (!p) return 0;
 *(u16 *)(p+2)=3;
 *(u16 *)(p+4)=0;
-p[8]=1; p[9]=0x10; p[10]=0;
+p[8]=(u8)0x1001; p[9]=0x1001 >> 8; p[10]=0;
 fn_802E96E8(p); return 1;
 }
-#pragma opt_lifetimes reset
+#pragma opt_common_subs reset
 #pragma scheduling reset
 
 #pragma scheduling 750
@@ -8995,8 +8997,7 @@ void fn_802ED698(void *arg0) {
 
 #pragma push
 #pragma scheduling 604
-#pragma scheduling 7450
-#pragma opt_lifetimes off
+#pragma opt_store_scheduling on
 s32 fn_802ED6C0(void) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -9012,8 +9013,7 @@ s32 fn_802ED6C0(void) {
     fn_802E96E8(p);
     return 1;
 }
-#pragma opt_lifetimes reset
-#pragma scheduling reset
+#pragma opt_store_scheduling reset
 #pragma scheduling 604
 #pragma scheduling 604
 #pragma scheduling 7450
