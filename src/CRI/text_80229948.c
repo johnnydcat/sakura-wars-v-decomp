@@ -492,7 +492,6 @@ extern __declspec(section ".rodata") const f32 lbl_803CC7B8;
 #pragma dont_inline off
 #pragma always_inline on
 static inline f32 CriSampleFloat3CD28(s32 value) {
-extern const f64 lbl_803CC7C0;
 CriIntFloat80231BE4 number;
 number.words[0]=0x43300000;
 number.words[1]=(u32)value ^ 0x80000000;
