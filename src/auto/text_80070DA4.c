@@ -291,15 +291,6 @@ void fn_800712C0(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline on
-static inline s32 fn_80071328_len(void *arg0, s32 i) {
-    u8 *s = M2C_FIELD(arg0, u8 ***, 0xA4)[i];
-    return s != NULL ? M2C_FIELD(s, s32 *, 4) : 0;
-}
-static inline char *fn_80071328_str(void *arg0, s32 i) {
-    extern char *lbl_8056FC10;
-    u8 *s = M2C_FIELD(arg0, u8 ***, 0xA4)[i];
-    return s != NULL ? (char *)(s + 0xC) : lbl_8056FC10;
-}
 s32 fn_80071328(void *arg0, u32 *arg1) {
     extern char *lbl_8056FC10;
     M2C_UNK fn_8037EDD0(void *, void *, s32);
