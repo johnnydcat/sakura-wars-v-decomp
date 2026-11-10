@@ -15577,7 +15577,7 @@ s32 fn_802FDA14(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma scheduling 750
 s32 fn_802FDA70(void *arg0, s32 arg1, s32 arg2) {
-ConnEntry *fn_80300CC0(void *);
+ConnEntry *fn_80300CC0(Arg80300CC0);
 ConnEntry *p=fn_80300CC0(arg0);
 if(p==NULL) return 0;
 M2C_FIELD(p,s32 *,0x410)=arg1;
