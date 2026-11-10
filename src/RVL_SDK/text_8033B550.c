@@ -10517,14 +10517,6 @@ typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 typedef struct OSFatalParam { GXColor fg; GXColor bg; const char *msg; } OSFatalParam;
 #pragma push
-#pragma always_inline on
-static inline void SetFatalParam8034(OSFatalParam *fp, const GXColor *fg, const GXColor *bg, const char *msg) {
-    fp->fg = *fg;
-    fp->bg = *bg;
-    fp->msg = msg;
-}
-#pragma pop
-#pragma push
 #pragma dont_inline on
 void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     s32 OSDisableInterrupts(void);
