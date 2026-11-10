@@ -9789,6 +9789,7 @@ s32 fn_800FED50(void *arg0) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma opt_aliasing on
 void fn_800FED64(s32 arg0, s32 arg1) {
     extern Vec4i_ED64 lbl_803BC860;
     extern Vec4i_ED64 lbl_803BC870;
@@ -9812,7 +9813,6 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     void *p;
     u32 temp;
     u32 temp_a4;
-    struct ResetFields { u32 count; f32 time; } *state;
 
     obj = fn_800FED50((void *)arg0);
     if (obj != 0) {
@@ -9846,10 +9846,9 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    state = (struct ResetFields *)(arg0 + 0x4D8);
-    *(u32 *)(arg0 + 0x4CC) = 0;
-    state->count = 0;
-    state->time = lbl_80572528;
+    *(void **)(arg0 + 0x4CC) = NULL;
+    *(void **)(arg0 + 0x4D8) = NULL;
+    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
     if (lbl_8056FF6C == 0) {
         *(u32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -14534,7 +14533,7 @@ static inline void Actor_SetRot4_69BC(void *p, const f32 *c, s32 x, s32 y, s32 z
     M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
 }
 
-#pragma scheduling reset
+#pragma scheduling 7400
 void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     s32 fn_8019F2E8(s32, s32, s32);
@@ -14543,9 +14542,8 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern s32 lbl_8056FFBC;
     extern const UnkVec3 lbl_803BC9D8;
-    extern F32_8057267C lbl_8057267C;
-    extern F32_80572680 lbl_80572680;
-    extern const f32 lbl_80572684, lbl_80572688;
+    extern f32 lbl_8057267C;
+    extern const f32 lbl_80572680, lbl_80572684, lbl_80572688;
     Vec4 q;
     UnkVec3 v;
     void *obj;
@@ -14556,9 +14554,8 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 zero;
 
     if (arg1 == 0x2C) {
-        alpha = lbl_8057267C;
-        zero = lbl_80572680;
-        Actor_SetColor69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), zero, lbl_80572680, lbl_80572680, alpha);
+        zero = lbl_80572680, alpha = lbl_8057267C;
+        Actor_SetColor69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), zero, zero, zero, alpha);
         Actor_SetRot69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), 0, -0x4000, 0);
         {
             void *p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
@@ -18207,13 +18204,13 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     void *actor;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
-    s32 zero = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBAF0;
-    s32 owner = M2C_FIELD(arg0, s32 *, 0x2C);
+    struct { s32 value; } owner;
+    owner.value = M2C_FIELD(arg0, s32 *, 0x2C);
     M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
-    M2C_FIELD(arg0, s32 *, 0x34) = zero;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
-    fn_801B3A84(owner, 0x1ADB2);
+    fn_801B3A84(owner.value, 0x1ADB2);
     obj = M2C_FIELD(arg0, void **, 0x2C);
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
