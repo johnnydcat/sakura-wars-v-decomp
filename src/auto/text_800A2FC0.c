@@ -259,7 +259,6 @@ static inline void SwapWordPtrAD508(u32 *p) { u32 value=*p; *p=__lwbrx(&value,0)
 static inline void SwapHalfPtrAD508(u16 *p) { u16 value=*p; *p=__lhbrx(&value,0); }
 static inline void SwapSignedHalfPtrAD508(s16 *p) { s16 value=*p; *p=__lhbrx(&value,0); }
 static inline u8 ReadByteAB7B4(void *p) { return ~*M2C_FIELD(p,u8**,0x20)++; }
-static inline s32 LenAB7B4(u8 a, u8 b) { return a+a+b+2; }
 static inline u8 ReadBitAB7B4(void *p) {
 u8 value;
 if (--M2C_FIELD(p,u8*,0x2034)==0) {
