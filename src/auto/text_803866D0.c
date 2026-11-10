@@ -3723,7 +3723,7 @@ node=M2C_FIELD(node,void**,4);
 #pragma opt_lifetimes off
 void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f32 farg2) {
     void fn_8038E078(s32, s32, s32, s32, f32);
-    void fn_8038E594(s32, s32, s32, s32);
+    void fn_8038E594();
     M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
     s32 fn_8038E7DC(void *, void *);
     void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
@@ -12643,10 +12643,10 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 b;
 
     x = q[0];
-    two = lbl_80575BD0;
     y = q[1];
     z = q[2];
     w = q[3];
+    two = lbl_80575BD0;
     x2 = two * x;
     y2 = two * y;
     z2 = two * z;
@@ -17692,7 +17692,7 @@ M2C_FIELD(state,const u8 **,0x54)=data; M2C_FIELD(state,u32*,0x58)=count*4;
 M2C_FIELD(state,const u8 **,0x5C)=data; M2C_FIELD(state,const u8 **,0x60)=data;
 do {
 p=M2C_FIELD(state,const u8 **,0x5C); word=*(u32*)p; hdr=__lwbrx(&word,0);
-low=hdr&65535; kind=hdr&0x7F000000; num=(hdr>>16)&255;
+kind=hdr&0x7F000000; low=hdr&65535; num=(hdr>>16)&255;
 M2C_FIELD(state,s32*,0x64)=kind; M2C_FIELD(state,u32*,0x6C)=low;
 if(!num)num=256;
 M2C_FIELD(state,s32*,0x68)=num;
