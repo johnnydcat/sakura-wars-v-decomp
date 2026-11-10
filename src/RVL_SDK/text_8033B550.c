@@ -158,7 +158,7 @@ static inline void InitExpUsedBlock(ExpBlock *block, u32 size, u32 direction, u3
  block->flags=flags.value;
 }
 extern void *BootInfo_805706F0;
-static M2C_UNK Control_804EF140[100];
+M2C_UNK Control_804EF140[100];
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
 typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
@@ -4228,7 +4228,7 @@ s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);void OSRegisterVe
 void fn_802C1990(void); s32 fn_802C1A50(void); s32 fn_802C2E40(s32,void (*)(void)); s32 fn_802C2ED0(s32,void (*)(s32,s32));
 void fn_80340F00(void);void fn_80340C20(s32,s32);void fn_802C3350(s32,s32);u8 fn_802C5700(void);s8 fn_802C5790(s32);void fn_802C7410(s32);
 f64 fn_80224028(f32);f64 fn_80224434();f64 fn_802247DC(f32);
-extern u8 lbl_804E8200[];extern const char *lbl_8056F818;
+extern const char *lbl_8056F818;
 extern f32 lbl_8056F81C,lbl_8056F830,lbl_8056F848,lbl_8056F894;
 extern u32 lbl_8056F820,lbl_8056F824,lbl_8056F828,lbl_8056F82C,lbl_80570650,lbl_80570654;
 extern u8 lbl_80570664,lbl_8057067A,lbl_8057067B,lbl_8057067C,lbl_8057067D,lbl_8057067E;extern u16 lbl_80570678;
@@ -4256,22 +4256,18 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
     f32 *temp_r14;
     u8 *temp_r3;
     u8 *var_r16;
-
-    WpadWork803407D0 *base=(WpadWork803407D0 *)lbl_804E8200;
     u32 j;
     if ((s32) lbl_80570664 == 0) {
         fn_802C1990();
-        memset(base, 0, 0x15E0);
+        memset(lbl_804E8200, 0, 0x15E0);
         lbl_8056F848 = lbl_805754B4 + (f32) fn_802C5700();
         var_r17 = 0;
-        
         temp_f29 = lbl_805754B4;
         temp_f30 = lbl_805754E0;
         temp_f31 = lbl_805754A8;
-        var_r19 = base->ch[0];
+        var_r19 = lbl_804E8200;
         temp_r18 = arg1 >> 2U;
         var_r31 = 0;
-
         do {
             M2C_FIELD(var_r19, s32 *, 0x550) = fn_802C2ED0(var_r17, fn_80340C20);
             M2C_FIELD(var_r19, s32 *, 0x54C) = fn_802C2E40(var_r17, &fn_80340F00);
@@ -4282,7 +4278,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
             lbl_8057067A = 0;
             lbl_80570678 = 0;
             lbl_8057067B = 0;
-            for(j=0;j<4;j++){ base->a[j]=temp_f30; base->b[j]=temp_f30; }
+            for(j=0;j<4;j++){ lbl_804E9810[j]=temp_f30; lbl_804E9830[j]=temp_f30; }
             M2C_FIELD(var_r19, u8 *, 0x556) = 1;
             M2C_FIELD(var_r19, u8 *, 0x559) = fn_802C5790(var_r17);
             var_f27 = lbl_805754B4;
@@ -4349,7 +4345,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
             }
             var_r17 += 1;
             var_r31 = var_r17 * 0x38;
-            var_r19 = base->ch[var_r17];
+            var_r19 = lbl_804E8200 + var_r17 * 0x578;
         } while (var_r17 < 4);
         fn_802C7410(1);
         temp_f28_2 = lbl_8056F830;
@@ -4360,7 +4356,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
         lbl_80570680 = temp_f0_3;
         OSRestoreInterrupts(interrupts);
         var_r15 = 3;
-        var_r16 = base->ch[3];
+        var_r16 = lbl_804E8200 + 0x1068;
         do {
             if (fn_802C1A50() == 3) {
                 fn_802C3350(var_r15, 0);
@@ -4369,7 +4365,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
             M2C_FIELD(var_r16, u8 *, 0x554) = 1;
             var_r16 -= 0x578;
         } while (var_r15 >= 0);
-        temp_r14 = base->mtx;
+        temp_r14 = (f32 *)lbl_804E97E0;
         temp_r14[0] = lbl_805754B4;
         temp_r14[1] = lbl_805754A8;
         temp_r14[2] = lbl_805754A8;
