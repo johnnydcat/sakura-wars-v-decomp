@@ -10516,6 +10516,11 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 typedef struct OSFatalParam { GXColor fg; GXColor bg; const char *msg; } OSFatalParam;
+static inline void SetFatalParam8034(OSFatalParam *fp, GXColor fg, GXColor bg, const char *msg) {
+    fp->fg = fg;
+    fp->bg = bg;
+    fp->msg = msg;
+}
 #pragma push
 #pragma dont_inline on
 void OSFatal(GXColor fg, GXColor bg, const char *msg) {
@@ -10590,9 +10595,12 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     } else {
         OSSetArenaHi(*(s32 *)0x80000038);
     }
-    lbl_804EE2E8.fg = fg;
-    lbl_804EE2E8.bg = bg;
-    lbl_804EE2E8.msg = msg;
+    {
+        OSFatalParam *fp = &lbl_804EE2E8;
+        fp->fg = fg;
+        fp->bg = bg;
+        fp->msg = msg;
+    }
     fn_8034C650(fn_8034EE50, OSGetArenaHi());
 #pragma pop
 }
