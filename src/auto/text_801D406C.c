@@ -27,6 +27,12 @@ static Vec3 lbl_80407754 = { 1, 1, 1 };
 static Vec3 lbl_80407760 = { 1, 1, 1 };
 static Vec3 lbl_8040776C = { 1, 1, 1 };
 
+static inline void HeapReset801D406C(Heap801D406C *h, u32 size) {
+    u32 p = h->unk0 + 8;
+    h->unk8 = p + size;
+    h->unk4 = p;
+}
+
 #pragma use_lmw_stmw on
 void fn_801D406C(void) {
 u32 *heap=(u32*)&lbl_8044B838;
