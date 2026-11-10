@@ -35970,8 +35970,6 @@ s32 fn_80279A5C(void *arg0,void *arg1,s32 *arg2) {
  *arg2=1;return 0;
 }
 #pragma global_optimizer reset
-#pragma push
-#pragma peephole off
 void fn_80279B8C(void) {
     M2C_UNK memset();
 
@@ -35979,7 +35977,6 @@ void fn_80279B8C(void) {
     memset(s_saved28, 0, 8);
     memset(s_saved30, 0, 0x40);
 }
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
