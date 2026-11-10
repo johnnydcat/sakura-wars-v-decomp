@@ -818,20 +818,22 @@ void fn_80216BB8(decimal *out, const decimal *a, const decimal *b) {
 }
 #pragma opt_lifetimes off
 void fn_80217094(decimal *const dst, f64 x) {
+    s8 sign;
+    decimal *d;
     decimal a;
     decimal b;
     union { f64 d; u32 w[2]; } bits;
     s32 exponent;
-    s8 sign;
     s32 n;
+    d = dst;
     sign = fn_80218968(x) != 0;
     if (x == 0.0) {
-        dst->sign = sign; dst->exp = 0; dst->sig.length = 1; dst->sig.text[0] = 0;
+        d->sign = sign; d->exp = 0; d->sig.length = 1; d->sig.text[0] = 0;
         return;
     }
     if (fn_80218980(x) <= 2) {
-        dst->sign = sign; dst->exp = 0; dst->sig.length = 1;
-        dst->sig.text[0] = fn_80218980(x) == 1 ? 'N' : 'I';
+        d->sign = sign; d->exp = 0; d->sig.length = 1;
+        d->sig.text[0] = fn_80218980(x) == 1 ? 'N' : 'I';
         return;
     }
     if (sign) x = -x;
@@ -846,8 +848,8 @@ void fn_80217094(decimal *const dst, f64 x) {
     }
     fn_802166B8(&b, exponent - n);
     fn_80216268((u8 *)&a, fn_80215FCC(fn_802242C8(x, n)));
-    fn_80216344(dst, &a, &b);
-    dst->sign = sign;
+    fn_80216344(d, &a, &b);
+    d->sign = sign;
 }
 #pragma opt_lifetimes reset
 void fn_802171F8(const decform *f, f64 x, decimal *d) {
@@ -2285,6 +2287,7 @@ extern const char doubleHexStrings[37];
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format, va_list arg, s32 check) {
+    char *char_ptr;
     s32 length;
     s32 total;
     s32 num_chars;
@@ -2295,7 +2298,6 @@ s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format,
     s64 llvalue;
     char buffer[0x200];
     char pad = ' ';
-    char *char_ptr;
     void *__va_arg(va_list, s32);
     const char *parse_format_80218A0C(const char *, va_list *, print_format *);
     char *strchr(const char *, int);
@@ -2306,7 +2308,6 @@ s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format,
     char *long2str(s32, char *, print_format *);
     char *longlong2str(s64, char *, print_format *);
     char *float2str(f64, char *, print_format);
-    char *double2hex(char *, print_format *, f64);
 
     format_ptr = (char *) format;
     total = 0;
@@ -2405,7 +2406,11 @@ s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format,
             } else {
                 dvalue = *(f64 *) __va_arg(arg, 3);
             }
-            if ((char_ptr = float2str(dvalue, &buffer[0x200], format_spec)) == 0) goto fail;
+            {
+                print_format temp;
+                temp = format_spec;
+                if ((char_ptr = float2str(dvalue, &buffer[0x200], temp)) == 0) goto fail;
+            }
             length = &buffer[0x1FF] - char_ptr;
             break;
         }
