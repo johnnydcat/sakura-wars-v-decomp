@@ -1293,6 +1293,15 @@ node=(T*)node->next;
 cur->notify(begin,end);
 }
 }
+template <class T> static inline T *NotifyAdvanceT(T *cur, s32 begin, s32 end) {
+T *next=(T*)cur->next;
+cur->notify(begin,end);
+return next;
+}
+template <class T> static inline void NotifyRangeNodesAdvT(s32 begin, s32 end) {
+T *node=(T*)GetRangeList()->next;
+while(node!=(T*)&GetRangeList()->next) node=NotifyAdvanceT<T>(node,begin,end);
+}
 template <class T> static inline void NotifyRangeNodesNextT(s32 begin, s32 end) {
 T *cur;
 T *node=(T*)GetRangeList()->next;
@@ -1323,9 +1332,8 @@ typedef void Ret8029B690;
 extern "C" Ret8029B690 fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
-fn_803519D0(fn_802A7B20()+0x354);
+RangeLock354 lock;
 NotifyRangeNodesT<RangeNode>(begin,end);
-fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
@@ -1873,9 +1881,9 @@ void fn_8029C4B0(void *arg0) {
 void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1800(void*,s32);
  M2C_UNK fn_8000D810(void*);
- if(arg0) {
- if(arg0->handle)ClearGroupList(arg0);
- if(&arg0->count)fn_802B1800(&arg0->count,0);
+ if(arg0!=0) {
+ if(arg0->handle!=0)ClearGroupList(arg0);
+ if(&arg0->count!=0)fn_802B1800(&arg0->count,0);
  if(arg1>0)fn_8000D810(arg0);
  }
  return arg0;
