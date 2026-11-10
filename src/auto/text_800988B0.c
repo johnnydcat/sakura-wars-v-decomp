@@ -14,6 +14,7 @@ typedef struct {
     s32 unk4;
     s32 unk8;
 } Msg800988B0;
+typedef Msg800988B0 *MsgArg988BE0;
 
 extern u8 lbl_803EB1E8[];
 #pragma push
@@ -145,8 +146,8 @@ extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1);
 #pragma opt_propagation off
 extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1) {
     M2C_UNK fn_800BC29C(void *, s32, s32);
-    Msg800988B0 *msg = (Msg800988B0 *)(void *)arg1;
-    s32 v = msg->unk8;
+    void *p = arg1;
+    s32 v = M2C_FIELD(p, s32 *, 8);
     s32 w = arg0->unk1D0;
     fn_800BC29C(&arg0->sub, w, v);
     return 1;
