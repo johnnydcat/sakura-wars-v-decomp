@@ -26,3 +26,5 @@ void fn_8007CB14(void) {
     lbl_803E8A18[1].v = lbl_803E8AD4;
     lbl_803E8A18[2].v = lbl_803C9750;
 }
+
+__declspec(section ".ctors") static void (*const lbl_803B30B0)(void) = fn_8007CB14;
