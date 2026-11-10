@@ -726,31 +726,6 @@ static inline u64 SwapU64Local(u64 v) {
     return r.q;
 }
 
-typedef struct { u32 v; } W32X;
-typedef struct { u32 *p; } WPX;
-static inline u64 SwapU64X1(u64 v) {
-    union { u64 q; u32 w[2]; } r;
-    W32X a, b;
-    a.v = ((u32 *)&v)[0];
-    r.w[1] = __lwbrx(&a.v, 0);
-    b.v = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(&b.v, 0);
-    return r.q;
-}
-
-static inline u64 SwapU64X2(u64 v) {
-    union { u64 q; u32 w[2]; } r;
-    u32 a, b;
-    WPX pa, pb;
-    pa.p = &a;
-    pb.p = &b;
-    a = ((u32 *)&v)[0];
-    r.w[1] = __lwbrx(pa.p, 0);
-    b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(pb.p, 0);
-    return r.q;
-}
-
 static inline u64 SwapU64Ptrs(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -7677,7 +7652,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             y = M2C_FIELD(data,f32 *,4);
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
             p = M2C_FIELD(data,u64 **,8);
-            if (p) *p = SwapU64X5(*p);
+            if (p) *p = SwapU64X15(*p);
             arg0[0] = (u32)data;
             arg0[1] = (u32)arg1;
             return 1;
@@ -7856,14 +7831,14 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
-    struct { f32 u0,v0,u1,v1; } r;
+    f32 r[4];
     f32 s[4];
     u32 kw;
     f32 a0; u32 b0; f32 a1; u32 b1; f32 a2; u32 b2; f32 a3; u32 b3;
     f32 a4; u32 b4; f32 a5; u32 b5; f32 a6; u32 b6; f32 a7; u32 b7;
     s32 v;
     s32 key;
-    u32 m;
+    struct {u32 value;} color;
     u32 c2, c3, c0, c1;
     u32 c;
     f32 tmp;
@@ -7969,15 +7944,15 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         seq = M2C_FIELD(node, u8 **, 0x98);
         frame = M2C_FIELD(anim, u8 **, 0x14);
         uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1C) * 8 + 4);
-        a0 = uv[0]; b0 = __lwbrx(&a0, 0); r.u0 = *(f32 *)&b0;
-        a1 = uv[2]; b1 = __lwbrx(&a1, 0); r.u1 = *(f32 *)&b1;
-        a2 = uv[1]; b2 = __lwbrx(&a2, 0); r.v0 = *(f32 *)&b2;
-        a3 = uv[3]; b3 = __lwbrx(&a3, 0); r.v1 = *(f32 *)&b3;
+        a0 = uv[0]; b0 = __lwbrx(&a0, 0); r[0] = *(f32 *)&b0;
+        a1 = uv[2]; b1 = __lwbrx(&a1, 0); r[2] = *(f32 *)&b1;
+        a2 = uv[1]; b2 = __lwbrx(&a2, 0); r[1] = *(f32 *)&b2;
+        a3 = uv[3]; b3 = __lwbrx(&a3, 0); r[3] = *(f32 *)&b3;
         if (!(flags & 1)) {
-            vt[0].u = vt[1].u = r.u0;
-            vt[2].u = vt[3].u = r.u1;
-            vt[0].v = vt[2].v = r.v0;
-            vt[1].v = vt[3].v = r.v1;
+            vt[0].u = vt[1].u = r[0];
+            vt[2].u = vt[3].u = r[2];
+            vt[0].v = vt[2].v = r[1];
+            vt[1].v = vt[3].v = r[3];
         } else {
             uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1E) * 8 + 4);
             a4 = uv[0]; b4 = __lwbrx(&a4, 0); s[0] = *(f32 *)&b4;
@@ -7985,10 +7960,10 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             a6 = uv[1]; b6 = __lwbrx(&a6, 0); s[1] = *(f32 *)&b6;
             a7 = uv[3]; b7 = __lwbrx(&a7, 0); s[3] = *(f32 *)&b7;
             t = M2C_FIELD(seq, f32 *, 0x3C);
-            vt[0].u = vt[1].u = r.u0 + t * (s[0] - r.u0);
-            vt[2].u = vt[3].u = r.u1 + t * (s[2] - r.u1);
-            vt[0].v = vt[2].v = r.v0 + t * (s[1] - r.v0);
-            vt[1].v = vt[3].v = r.v1 + t * (s[3] - r.v1);
+            vt[0].u = vt[1].u = r[0] + t * (s[0] - r[0]);
+            vt[2].u = vt[3].u = r[2] + t * (s[2] - r[2]);
+            vt[0].v = vt[2].v = r[1] + t * (s[1] - r[1]);
+            vt[1].v = vt[3].v = r[3] + t * (s[3] - r[3]);
         }
         if (flags & 0x01000000) {
             tmp = vt[0].u; vt[0].u = vt[2].u; vt[2].u = tmp;
@@ -8005,10 +7980,10 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         c3 = c >> 24;
         c2 = (c >> 16) & 0xFF;
 #define MULC(m) (((((c0 * ((m) & 0xFF) + 0xFF) >> 8) | ((c1 * (((m) >> 8) & 0xFF) + 0xFF) & 0xFFFFFF00))) | ((((c3 * ((m) >> 24) + 0xFF) << 16) & 0xFF000000) | (((c2 * (((m) >> 16) & 0xFF) + 0xFF) << 8) & 0xFFFF0000)))
-        m = M2C_FIELD(seq, u32 *, 0x20); vt[0].c = MULC(m);
-        m = M2C_FIELD(seq, u32 *, 0x24); vt[1].c = MULC(m);
-        m = M2C_FIELD(seq, u32 *, 0x28); vt[2].c = MULC(m);
-        m = M2C_FIELD(seq, u32 *, 0x2C); vt[3].c = MULC(m);
+        color.value = M2C_FIELD(seq, u32 *, 0x20); vt[0].c = MULC(color.value);
+        color.value = M2C_FIELD(seq, u32 *, 0x24); vt[1].c = MULC(color.value);
+        color.value = M2C_FIELD(seq, u32 *, 0x28); vt[2].c = MULC(color.value);
+        color.value = M2C_FIELD(seq, u32 *, 0x2C); vt[3].c = MULC(color.value);
 #undef MULC
         fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
@@ -13823,7 +13798,7 @@ s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  if(!(M2C_FIELD(header,u16 *,12)&0x100)) fn_8039AFEC(header,1);
  x=M2C_FIELD(data,u32 *,0); M2C_FIELD(data,u32 *,0)=__lwbrx(&x,0);
  y=M2C_FIELD(data,f32 *,4); M2C_FIELD(data,u32 *,4)=__lwbrx(&y,0);
- p=M2C_FIELD(data,u64 **,8); if(p) { union {u64 q; u32 w[2];} v,r; u32 b,a; WPX pb,pa; pb.p=&b; pa.p=&a; v.q=*p; a=v.w[0]; r.w[1]=__lwbrx(pa.p,0); b=v.w[1]; r.w[0]=__lwbrx(pb.p,0); *p=r.q; }
+ p=M2C_FIELD(data,u64 **,8); if(p) *p=SwapU64Local(*(const u64 *)p);
  arg0[0]=(u32)data; arg0[1]=(u32)arg1; return 1;
  }}
  fn_80382D68(3,11); return 0;
