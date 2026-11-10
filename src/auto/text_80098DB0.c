@@ -2,8 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct { s32 a, b, c; } Triple98;
-extern u8 lbl_803EB120[];
-extern Triple98 lbl_803C9750;
+extern const Triple98 lbl_803C9750;
 typedef struct { s32 id; void *ptr; Triple98 v; } Entry98;
 typedef struct { Entry98 e[10]; u8 pad[0x50]; } Table98;
 Table98 lbl_803EB120_t = { { { 1 } } };
