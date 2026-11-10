@@ -16219,7 +16219,8 @@ void fn_80249794(s32 *arg0) {
  void fn_8023D67C(void *);
  extern u8 lbl_803CE8D8[];
  extern CriInitOptions49794 lbl_803CE8D4;
- s32 options=lbl_803CE8D4.value;
+ CriInitOptions49794 options;
+ options=lbl_803CE8D4;
  fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8,fn_80240C18,0);
  fn_8023E840((s32)fn_8024978C,0);
@@ -25786,64 +25787,10 @@ void fn_8025D9C8(void) {
 
 #pragma use_lmw_stmw on
 #pragma optimization_level 2
-static inline void Init5DC58(u8 *self, u8 *tbl) {
-    *(u8 **) (self + 0x1630) = self + 0x730;
-    *(u8 **) (self + 0x1634) = self + 0x930;
-    *(u8 **) (self + 0x1638) = self + 0x9B0;
-    *(u8 **) (self + 0x163C) = self + 0xAB0;
-    *(u8 **) (self + 0x1640) = self + 0xAF0;
-    *(u8 **) (self + 0x1644) = self + 0xBF0;
-    *(u8 **) (self + 0x660) = self + 0x668;
-    *(u8 **) (self + 0x6A8) = self + 0x6B0;
-    *(u8 **) (self + 0x510) = self + 0x518;
-    *(u8 **) (self + 0x618) = self + 0x620;
-    *(u8 **) (self + 0x1648) = self;
-    *(u8 **) (self + 0x400) = self + 0x408;
-    *(u8 **) (self + 0x488) = self + 0x490;
-    *(u8 **) (self + 0x164C) = self + 0xC30;
-    *(u8 **) (self + 0x1650) = self + 0x1030;
-    *(u8 **) (self + 0x1654) = tbl;
-    *(u8 **) (self + 0x1658) = tbl + 0x20;
-    *(u8 **) (self + 0x165C) = tbl + 0x40;
-    *(u8 **) (self + 0x1660) = tbl + 0x60;
-    *(u8 **) (self + 0x1664) = tbl + 0x80;
-    *(u8 **) (self + 0x1668) = tbl + 0xA0;
-    *(u8 **) (self + 0x166C) = self + 0x1430;
-}
 void fn_8025DC58(void) {
     extern u8 lbl_803D1550[];
     extern u8 lbl_80472390[];
-    u8 *base;
-    u8 *self;
-    u8 *tbl;
-    u8 *tab;
-
-    base = lbl_80472390;
-    self = lbl_80472390;
-    tbl = lbl_803D1550;
-    tab = lbl_803D1550;
-    *(u8 **) (base + 0x1630) = base + 0x730;
-    *(u8 **) (base + 0x1634) = base + 0x930;
-    *(u8 **) (base + 0x1638) = base + 0x9B0;
-    *(u8 **) (base + 0x163C) = base + 0xAB0;
-    *(u8 **) (base + 0x1640) = base + 0xAF0;
-    *(u8 **) (base + 0x1644) = base + 0xBF0;
-    *(u8 **) (base + 0x660) = base + 0x668;
-    *(u8 **) (base + 0x6A8) = base + 0x6B0;
-    *(u8 **) (base + 0x510) = base + 0x518;
-    *(u8 **) (base + 0x618) = base + 0x620;
-    *(u8 **) (base + 0x1648) = self;
-    *(u8 **) (base + 0x400) = base + 0x408;
-    *(u8 **) (base + 0x488) = base + 0x490;
-    *(u8 **) (base + 0x164C) = base + 0xC30;
-    *(u8 **) (base + 0x1650) = base + 0x1030;
-    *(u8 **) (base + 0x1654) = tab;
-    *(u8 **) (base + 0x1658) = tbl + 0x20;
-    *(u8 **) (base + 0x165C) = tbl + 0x40;
-    *(u8 **) (base + 0x1660) = tbl + 0x60;
-    *(u8 **) (base + 0x1664) = tbl + 0x80;
-    *(u8 **) (base + 0x1668) = tbl + 0xA0;
-    *(u8 **) (base + 0x166C) = base + 0x1430;
+    Init5DC58(lbl_80472390, lbl_803D1550);
 }
 #pragma optimization_level reset
 
