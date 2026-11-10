@@ -3513,11 +3513,10 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     }
 
     {
-        f32 sx = -kp->dpd_hori.y;
         f32 sy = -kp->accXY.y;
         f32 hx, hy, cx, cy, tx, ty;
         hx = kp->dpd_hori.x * kp->accHori.x + kp->dpd_hori.y * kp->accHori.y;
-        hy = sx * kp->accHori.x + kp->dpd_hori.x * kp->accHori.y;
+        hy = -kp->dpd_hori.y * kp->accHori.x + kp->dpd_hori.x * kp->accHori.y;
         cx = 0.5f * (kp->obj[0].x + kp->obj[1].x);
         cy = 0.5f * (kp->obj[0].y + kp->obj[1].y);
         ty = hy * cx + hx * cy;
@@ -4551,7 +4550,6 @@ void fn_80340F00(s32 arg0) {
     u16 n;
     u32 i;
     f64 *q;
-    f64 avg3,avg2,avg1,avg0;
     void (*cb)(s32);
 
     p = ((Pad80340F00 *)lbl_804E8200)[arg0].data;
@@ -4718,16 +4716,13 @@ void fn_80340F00(s32 arg0) {
                 break;
             case 2:
                 if (M2C_FIELD(s, s8 *, 0x29) == 0) {
-                    q = lbl_804E9810;
                     n = ++lbl_80570678;
-                    avg3=q[3];avg2=q[2];avg1=q[1];avg0=q[0];
-                    q[0] = ((s32)(n - 1) * avg0 + M2C_FIELD(s, u16 *, 0x2A)) / n;
-                    q[1] = ((s32)(n - 1) * avg1 + M2C_FIELD(s, u16 *, 0x2C)) / n;
-                    q[2] = ((s32)(n - 1) * avg2 + M2C_FIELD(s, u16 *, 0x2E)) / n;
-                    q[3] = ((s32)(n - 1) * avg3 + M2C_FIELD(s, u16 *, 0x30)) / n;
+                    for (i = 0; i < 4; i++) {
+                        lbl_804E9810[i] = ((s32)(n - 1) * lbl_804E9810[i] + M2C_FIELD(s, u16 *, 0x2A + i * 2)) / n;
+                    }
                     if ((f32)n > lbl_8056F890) {
                         lbl_8057067A = 3;
-                        fn_802BF470(q, 4);
+                        fn_802BF470(lbl_804E9810, 4);
                     }
                 }
                 break;
@@ -8558,7 +8553,7 @@ void OSInit(void) {
  void __OSGetExecParams(s32 *);
  void OSReport(const char *, ...);
  void InquiryCallback(s32,void *);
- void *bi; void *p;
+ u8 *bi; void *p;
  u32 required, revision, version, date;
  GXColor bg, fg;
  OSIOSVersion ios;
@@ -8574,12 +8569,12 @@ void OSInit(void) {
  PPCMthid4(0x83900000); PPCDisableSpeculation(); PPCSetFpNonIEEEMode();
  BootInfo_805706F0=(void *)0x80000000;
  BI2DebugFlag_805706EC=0; __DVDLongFileNameFlag=0;
- bi=*(void **)0x800000F4;
- if(bi) { BI2DebugFlag_805706EC=(u32 *)((u8 *)bi+12); __PADSpec=M2C_FIELD(bi,s32 *,0x24); *(u8 *)0x800030E8=M2C_FIELD(bi,u32 *,12); *(u8 *)0x800030E9=__PADSpec; }
+ bi=*(u8 **)0x800000F4;
+ if(bi) { BI2DebugFlag_805706EC=(u32 *)(bi+12); __PADSpec=*(s32 *)(bi+0x24); *(u8 *)0x800030E8=*(u32 *)(bi+12); *(u8 *)0x800030E9=__PADSpec; }
  else if(*(u32 *)0x80000034) { BI2DebugFlagHolder_805706E8=*(u8 *)0x800030E8; BI2DebugFlag_805706EC=&BI2DebugFlagHolder_805706E8; __PADSpec=*(u8 *)0x800030E9; }
  __DVDLongFileNameFlag=1;
  p=*(void **)0x8000310C;
- if(!p) { p=__ArenaLo; if(!((u32)__ArenaLo&0x30000000)) { p=M2C_FIELD(BootInfo_805706F0,void **,0x30)?M2C_FIELD(BootInfo_805706F0,void **,0x30):p;
+ if(!p) { p=__ArenaLo; if(!((u32)__ArenaLo&0x30000000)) { if(!M2C_FIELD(BootInfo_805706F0,void **,0x30)) {} else p=M2C_FIELD(BootInfo_805706F0,void **,0x30);
  if(!M2C_FIELD(BootInfo_805706F0,void **,0x30)&&BI2DebugFlag_805706EC&&*BI2DebugFlag_805706EC<2) p=(void *)(((u32)_stack_addr+31)&~31);
  } else p=(void *)memcpy; }
  OSSetMEM1ArenaLo((s32)p);
@@ -15009,6 +15004,12 @@ void fn_80357DC0(u32 arg0) {
  }
 }
 #pragma pop
+static inline u8 *ConfPutItemName(u8 *p, u32 type, u8 *name, u32 len) {
+    M2C_UNK memcpy(void *, void *, s32);
+    p[0] = (u8) (type | (len - 1));
+    memcpy(p + 1, name, len);
+    return p + len + 1;
+}
 #pragma global_optimizer off
 s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     M2C_UNK memcpy(void *, void *, s32);
@@ -17077,31 +17078,29 @@ void fn_8035C270(void) {
     s32 fn_80302F30(void);
     void fn_80302E70(void);
     void *fn_80302F40(void *);
-    u8 *task = lbl_804FB5E0;
-    u8 *code = lbl_80436980;
 
-    M2C_FIELD(task, s32 *, 4) = 0;
+    M2C_FIELD(lbl_804FB5E0, u32 *, 0x10) = lbl_8056FAAC;
+    M2C_FIELD(lbl_804FB5E0, void **, 0xC) = lbl_80436980;
     lbl_805708E0 = 0;
-    M2C_FIELD(task, void **, 0xC) = code;
-    M2C_FIELD(task, u32 *, 0x10) = lbl_8056FAAC;
-    M2C_FIELD(task, s32 *, 0x14) = 0;
-    M2C_FIELD(task, void **, 0x18) = lbl_804FB640;
-    M2C_FIELD(task, s32 *, 0x1C) = 0x40;
-    M2C_FIELD(task, s32 *, 0x20) = 0xCD2;
-    M2C_FIELD(task, u16 *, 0x24) = lbl_8056FAA8;
-    M2C_FIELD(task, u16 *, 0x26) = lbl_8056FAAA;
-    M2C_FIELD(task, void **, 0x28) = fn_8035C1E0;
-    M2C_FIELD(task, void **, 0x2C) = fn_8035C1F0;
-    M2C_FIELD(task, void **, 0x30) = fn_8035C250;
-    M2C_FIELD(task, void **, 0x34) = fn_8035C260;
+    M2C_FIELD(lbl_804FB5E0, s32 *, 4) = 0;
+    M2C_FIELD(lbl_804FB5E0, s32 *, 0x14) = 0;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x18) = lbl_804FB640;
+    M2C_FIELD(lbl_804FB5E0, s32 *, 0x1C) = 0x40;
+    M2C_FIELD(lbl_804FB5E0, s32 *, 0x20) = 0xCD2;
+    M2C_FIELD(lbl_804FB5E0, u16 *, 0x24) = lbl_8056FAA8;
+    M2C_FIELD(lbl_804FB5E0, u16 *, 0x26) = lbl_8056FAAA;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x28) = fn_8035C1E0;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x2C) = fn_8035C1F0;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x30) = fn_8035C250;
+    M2C_FIELD(lbl_804FB5E0, void **, 0x34) = fn_8035C260;
     lbl_805708DC = 0;
-    OSInitThreadQueue((void *)&lbl_805708D0);
-    if (!fn_80302F30()) {
+    OSInitThreadQueue(&lbl_805708D0);
+    if (fn_80302F30() == 0) {
         fn_80302E70();
     }
     fn_80302F40(lbl_804FB5E0);
-    while (!lbl_805708E0) {
-    }
+    do {
+    } while (lbl_805708E0 == 0);
 }
 #pragma opt_lifetimes reset
 
