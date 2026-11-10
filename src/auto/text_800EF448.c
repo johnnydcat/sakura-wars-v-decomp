@@ -9777,11 +9777,10 @@ s32 fn_800FED50(void *arg0) {
     return fn_8019F2E8(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x4CC), 0, lbl_8056FFBC);
 }
 
-static inline void ResetSelectFD64(s32 self) {
-    extern const f32 lbl_80572528;
-    *(s32 *)(self + 0x4CC) = 0;
-    *(s32 *)(self + 0x4D8) = 0;
-    *(f32 *)(self + 0x4DC) = lbl_80572528;
+static inline void ResetSelectFD64(s32 self, f32 f, s32 z) {
+    *(s32 *)(self + 0x4CC) = z;
+    *(s32 *)(self + 0x4D8) = z;
+    *(f32 *)(self + 0x4DC) = f;
 }
 
 #pragma push
@@ -9809,6 +9808,7 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     void *p;
     u32 temp;
     u32 temp_a4;
+    s32 zero;
 
     obj = fn_800FED50((void *)arg0);
     if (obj != 0) {
@@ -9842,9 +9842,12 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    *(f32 *)(arg0 + 0x4DC) = (*(s32 *)(arg0 + 0x4CC) = 0, *(s32 *)(arg0 + 0x4D8) = 0, lbl_80572528);
+    zero = 0;
+    *(s32 *)(arg0 + 0x4CC) = zero;
+    *(s32 *)(arg0 + 0x4D8) = zero;
+    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
     if (lbl_8056FF6C == 0) {
-        *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
+        *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = zero;
     }
 }
 #pragma pop
