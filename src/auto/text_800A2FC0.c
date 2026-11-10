@@ -4411,7 +4411,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
  M2C_FIELD(record,u32*,0x68)=0;M2C_FIELD(record,u32*,0x6C)=0;M2C_FIELD(record,u32*,0x70)=0;M2C_FIELD(record,u32*,0x74)=0;
  M2C_FIELD(record,f32*,0x78)=lbl_80571CF8;
- { f32 value=(f32)(f64)*(f32*)record; *(u32*)record=__lwbrx(&value,0); }
+ SwapFloatAD508((f32*)(record+0));
  SwapFloatAD508((f32*)(record+4));
  SwapFloatAD508((f32*)(record+8));
  SwapFloatAD508((f32*)(record+12));
@@ -31781,11 +31781,6 @@ extern "C" void fn_800E4040(void *arg0) {
     }
     p = M2C_FIELD(arg0, VTask **, 0x220);
     if (p) { p->v11(); M2C_FIELD(arg0, void **, 0x220) = 0; }
-}
-
-static inline void *FindRes_800E4204(void *arg0, u32 tag) {
- void *file=M2C_FIELD(arg0,void**,0xc0);
- return ((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),tag,M2C_FIELD(file,s32*,0x4c));
 }
 
 #pragma use_lmw_stmw on
