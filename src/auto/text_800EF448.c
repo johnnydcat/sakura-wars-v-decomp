@@ -9756,6 +9756,7 @@ s32 fn_800FED50(void *arg0) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma opt_propagation off
 #pragma scheduling reset
 void fn_800FED64(s32 arg0, s32 arg1) {
     extern Vec4i_ED64 lbl_803BC860;
@@ -9813,9 +9814,7 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    *(f32 *)(arg0 + 0x4DC) = *(f32 *)&lbl_80572528;
-    *(s32 *)(arg0 + 0x4CC) = 0;
-    *(s32 *)(arg0 + 0x4D8) = 0;
+    ResetStateFD64((void *)arg0, lbl_80572528);
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -14521,9 +14520,9 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 zero;
 
     if (arg1 == 0x2C) {
-        alpha=lbl_8057267C;
         zero=lbl_80572680;
-        Actor_SetColor69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), zero, zero, zero, alpha);
+        alpha=lbl_8057267C;
+        Actor_SetColor69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), alpha, zero, zero, zero);
         Actor_SetRot69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), 0, -0x4000, 0);
         {
             void *p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
@@ -18071,7 +18070,7 @@ s32 fn_8010E1D8(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
+#pragma scheduling 7450
 extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     extern const f32 lbl_80572780;
     extern void *lbl_8056FF68;
@@ -18083,13 +18082,11 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     void *obj;
     void *p;
     void *actor;
-    s32 zero;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
-    zero = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBAF0;
-    M2C_FIELD(arg0, s32 *, 0x34) = zero;
     M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), 0x1ADB2);
     obj = M2C_FIELD(arg0, void **, 0x2C);
@@ -18128,7 +18125,7 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     fn_8000ECA8(lbl_803BCBA0);
     return self;
 }
-#pragma opt_common_subs reset
+#pragma scheduling reset
 #pragma cplusplus reset
 void fn_8010EAA4(void) {
 
