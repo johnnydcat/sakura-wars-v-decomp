@@ -538,9 +538,7 @@ static inline u16 HbmDbToVolume(s32 db) {
 static inline u16 HbmMixVolume(s32 a, s32 b) {
     return HbmDbToVolume(a + b);
 }
-static inline s32 HbmVoiceIndex37EA0(s8 *voices, s32 index) {
-    return voices[index];
-}
+
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 void fn_80337BD0(void *arg0) {
