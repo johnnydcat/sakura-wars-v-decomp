@@ -1314,7 +1314,15 @@ typedef struct SiPacket {
     void *callback;
     u8 pad18[8];
 } SiPacket;
-extern SiPacket Packet_804F72E0[4];
+SiPacket Packet_804F72E0[4];
+s64 lbl_804F7360[4];
+s64 TypeTime_804F7380[4];
+u8 Alarm_804F73A0[4][0x30];
+u32 lbl_804F7460[4][2];
+s32 lbl_804F7480[4];
+u8 lbl_804F7490[0x20];
+u32 CmdFixDevice_804F74B0[4];
+void *TypeCallback_804F74C0[4][4];
 #pragma cplusplus on
 extern "C" void OSRegisterVersion(const char *id);
 extern "C" s32 __OSSetInterruptHandler(s32, s32);
@@ -8205,8 +8213,9 @@ if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
+void *cb=(void*)fn_80348F90;
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+arg0=fn_8030FE40((void*)path,&M2C_FIELD(arg1, u32 *, 0xAC),&M2C_FIELD(arg1, u32 *, 0xB0),cb,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -13891,7 +13900,7 @@ void __OSStopPlayRecord(void) {
         sum=0;
         for(i=31;i;i--) sum+=*p++;
         work->record.checksum=sum;
-        fn_803472B0((s32*)work->file,(s32)&work->record,0x80);
+        fn_803472B0((s32*)work->file,(s32)work,0x80);
         fn_80347F90(work->file);
         goto done;
     }
@@ -15090,8 +15099,9 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
         goto fail;
     }
     ids = (u16 *) (base + 6);
-    last = &ids[ItemNumTotal_80570810];
-    memmove(ids[0] + base + 2, ids[0] + base, ids[ItemNumTotal_80570810] - ids[0]);
+    count = ItemNumTotal_80570810;
+    last = &ids[count];
+    memmove(ids[0] + base + 2, ids[0] + base, ids[count] - ids[0]);
     do {
         *ids += 2;
         ids++;
@@ -16040,14 +16050,15 @@ void GetTypeCallback(s32 chan,s32 error){
 extern u32 Type_80435838[4],lbl_8057082C;
 u64 __OSGetSystemTime(void);
 u8 *base=(u8*)Packet_804F72E0;
-u32 type,fix,id,mask,old; s32 i;void (*f)(s32,u32);
+u32 type,fix,id,mask,old; s32 i;void (**f)(s32,u32);
 Type_80435838[chan]&=~0x80;
 Type_80435838[chan]|=error;
-((s64*)(base+0xA0))[chan]=__OSGetSystemTime();
+*(s64*)((base+0xA0)+chan*8)=__OSGetSystemTime();
 type=Type_80435838[chan];mask=0x80000000U>>chan;old=lbl_8057082C;lbl_8057082C=old&~mask;fix=old&mask;
 if((error&15)||(type&0x18000000)!=0x08000000||!(type&0x80000000)||(type&0x04000000)){
 fn_80352E50(chan,0);type=Type_80435838[chan];
-for(i=0;i<4;i++){f=((void(**)(s32,u32))(base+0x1E0))[chan*4+i];if(f){((void(**)(s32,u32))(base+0x1E0))[chan*4+i]=0;f(chan,type);}}return;}
+f=(void(**)(s32,u32))((base+0x1E0)+chan*16);
+for(i=0;i<4;i++,f++){if(*f){void(*g)(s32,u32)=*f;*f=0;g(chan,type);}}return;}
 id=(u32)fn_80352DD0(chan)<<8;
 if(fix && (id&0x100000)){
 Type_80435838[chan]=0x80;((u32*)(base+0x1D0))[chan]=(id&0xCFFF00)|0x4E100000;
@@ -16065,7 +16076,8 @@ id=(type&0xCFFF00)|0x100000;fn_80352E50(chan,(u16)(id>>8));
 SITransfer(chan,&((u32*)(base+0x1D0))[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;
 }else fn_80352E50(chan,0);
 type=Type_80435838[chan];
-for(i=0;i<4;i++){f=((void(**)(s32,u32))(base+0x1E0))[chan*4+i];if(f){((void(**)(s32,u32))(base+0x1E0))[chan*4+i]=0;f(chan,type);}}
+f=(void(**)(s32,u32))((base+0x1E0)+chan*16);
+for(i=0;i<4;i++,f++){if(*f){void(*g)(s32,u32)=*f;*f=0;g(chan,type);}}
 #pragma pop
 }
 M2C_UNK SIGetType(s32 chan) {
@@ -16966,11 +16978,12 @@ s32 fn_8035BED0(void) {
  M2C_FIELD(lbl_804FA880,s64 *,24)=OSGetTime();
  if(lbl_805708E4) ((void (*)(void))lbl_805708E4)();
  M2C_FIELD(lbl_804FA880,s64 *,32)=OSGetTime();
- buffers[0]=(u8*)lbl_804FA8C0+lbl_805708C0*2;
+ next=lbl_805708C0;
+ buffers[0]=(u8*)lbl_804FA8C0+next*2;
  buffers[1]=(u8*)buffers[0]+0x168;
  buffers[2]=(u8*)buffers[0]+0x2D0;
  buffers[3]=(u8*)buffers[0]+0x438;
- next=lbl_805708C0+18;
+ next+=18;
  if(next>=lbl_805708C4) next=0;
  if(lbl_805708BC>=lbl_805708C0 && lbl_805708BC<lbl_805708C0+18) lbl_805708BC=next;
  lbl_805708C0=next;
