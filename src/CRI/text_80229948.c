@@ -1,21 +1,21 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
+#pragma push
+#pragma sdata_threshold 0
+#pragma sbss_threshold 0
+static unsigned int s_savedInfo[9];
+static unsigned char s_saved28[8];
+static unsigned char s_saved30[0x40];
+static int s_saved70[1];
+static int s_saved74;
+static int s_saved78;
+static int s_saved7C;
+#pragma pop
 #include "common.h"
 typedef struct HookOwner57B40 { s32 address; } HookOwner57B40;
 typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
-#pragma push
-#pragma sdata_threshold 0
-#pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
-#pragma pop
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
