@@ -2594,13 +2594,6 @@ extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
 
 #pragma push
 #pragma opt_loop_invariants off
-static inline void EraseEntry8032(ListOwner8032 *owner, void *cur) {
-    struct { void *p; } pos;
-    pos.p = cur;
-    fn_80331160(&owner->size, &pos.p);
-    M2C_FIELD(cur, void **, 8) = NULL;
-    M2C_FIELD(cur, u16 *, 0xC) = 0;
-}
 extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
     struct It { void *p; } end, it;
     void *cur;
