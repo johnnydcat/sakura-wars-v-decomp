@@ -787,54 +787,6 @@ static inline u64 SwapU64Both(u64 v) {
     return r.q;
 }
 
-typedef union { u64 q; u32 w[2]; } U64U;
-static inline u64 SwapU64X15(u64 v) {
-    union { u64 q; u32 w[2]; } r;
-    U64U *pv = (U64U *)&v;
-    u32 a, b;
-    u32 *pb = &b;
-    u32 *pa = &a;
-    a = pv->w[0];
-    r.w[1] = __lwbrx(pa, 0);
-    b = pv->w[1];
-    r.w[0] = __lwbrx(pb, 0);
-    return r.q;
-}
-static inline U64U SwapU64X10(U64U v) {
-    U64U r;
-    u32 a, b;
-    u32 *pb = &b;
-    u32 *pa = &a;
-    a = v.w[0];
-    r.w[1] = __lwbrx(pa, 0);
-    b = v.w[1];
-    r.w[0] = __lwbrx(pb, 0);
-    return r;
-}
-static inline u64 SwapU64X6(U64U v) {
-    U64U r;
-    u32 a, b;
-    u32 *pb = &b;
-    u32 *pa = &a;
-    a = v.w[0];
-    r.w[1] = __lwbrx(pa, 0);
-    b = v.w[1];
-    r.w[0] = __lwbrx(pb, 0);
-    return r.q;
-}
-
-static u64 SwapU64X5(u64 v) {
-    union { u64 q; u32 w[2]; } r;
-    u32 a, b;
-    u32 *pb = &b;
-    u32 *pa = &a;
-    a = ((u32 *)&v)[0];
-    r.w[1] = __lwbrx(pa, 0);
-    b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(pb, 0);
-    return r.q;
-}
-
 static inline void SwapU64InPlace(u64 *p) {
     *p = SwapU64(*p);
 }
