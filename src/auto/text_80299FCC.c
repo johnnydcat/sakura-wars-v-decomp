@@ -458,6 +458,15 @@ typedef struct AlarmOwner {
     u8 padA0[8];
 } AlarmOwner;
 
+void fn_8034B0C0(void *);
+
+static inline void AlarmOwner_CancelAll(AlarmOwner *o) {
+    fn_8034B0C0(o->alarm0);
+    o->unk6 = 0;
+    fn_8034B0C0(o->alarm1);
+    o->unk7 = 0;
+}
+
 typedef struct ListHead {
     s32 count;
     void *next;
@@ -1294,7 +1303,7 @@ M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
 fn_803519D0(fn_802A7B20()+0x354);
-NotifyRangeNodesFrom((NotifyNode*)RangeBegin(),begin,end);
+NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
@@ -2405,6 +2414,9 @@ void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     fn_802A2120(arg1, arg2, arg3, arg4, arg5);
 }
 
+#pragma push
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
 s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     u16 *fn_802A01D0(void *, s32);
     s32 fn_802A2100(void *, s32);
@@ -2453,6 +2465,7 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     }
     return arg0;
 }
+#pragma pop
 
 s32 fn_8029E360(s32 arg0, s32 arg1, s32 *arg2) {
     u8 *p;
@@ -3541,12 +3554,14 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  s32 fn_802A15F0(void *, s32);
  M2C_UNK fn_802A1450(void *);
  s32 offset;
+ void *empty;
  void *slot, *channel;
  s32 busy, i;
  void *p;
  fn_803519D0(fn_802A7B20()+0x354);
  busy=0;
  i=0;
+ empty=(void*)busy;
  offset=0;
  do {
  slot=(void *)((u32)arg0+offset);
@@ -3560,7 +3575,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  else {
  fn_802A1450(p);
  M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(slot,void**,0x100));
- M2C_FIELD(slot,void**,0x100)=NULL;
+ M2C_FIELD(slot,void**,0x100)=empty;
  fn_80351AB0(fn_802A7B20()+0x354);
  }
  }
