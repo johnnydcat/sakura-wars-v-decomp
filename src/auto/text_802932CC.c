@@ -773,15 +773,6 @@ M2C_FIELD(current,void (**)(void *),8)(current);
 }
 }
 
-static inline void CallAllNodes80294320(void) {
-void *current;
-void *node=M2C_FIELD(fn_802939F0(),void **,0xC);
-while((void *)(fn_802939F0()+0xC)!=node){
-current=node; node=*(void **)node;
-M2C_FIELD(current,void (**)(void *),8)(current);
-}
-}
-
 void fn_80294320(void) {
 void *p;
 p=fn_802939F0();
