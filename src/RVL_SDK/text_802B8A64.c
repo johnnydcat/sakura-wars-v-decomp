@@ -597,7 +597,6 @@ static inline u8 *WudGetDev802C(u32 i) {
     OSRestoreInterrupts(level);
     return dev;
 }
-static inline u8 *WudBase802C(void) { return lbl_804AA480; }
 static inline u8 *WudGetDev802COfs(u32 i, s32 ofs) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -8069,9 +8068,12 @@ s32 fn_802CE780(void) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
  M2C_UNK memset(void *,s32,s32);
- u8 *p; void *q; s32 offset; u8 *const base=lbl_804AA480; s32 i; s32 level;
+ u8 *p; void *q; s32 offset; u8 *base; s32 i; s32 level;
+ base=lbl_804AA480;
  if(base[0xE]==0) {
- for(i=0,offset=0;i<16;i++,offset+=0x60) {
+ i=0;
+ offset=0;
+ for(;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
  if((u32)i<=9) p=base+0xE4+offset;
  else p=base+0x4A4+((u32)i-10)*0x60;
