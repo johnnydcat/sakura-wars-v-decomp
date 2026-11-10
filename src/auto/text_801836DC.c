@@ -8284,6 +8284,7 @@ extern "C" void *fn_80193AF0(void *arg0) {
     ((StateObj *) ((u8 *) arg0 + 0x34))->SetState(0x56);
     return arg0;
 }
+#pragma scheduling reset
 #pragma cplusplus reset
 
 void fn_80193B68(void *arg0) {
