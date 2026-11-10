@@ -4696,8 +4696,6 @@ void fn_801E9BBC(void *arg0) {
 #pragma opt_common_subs off
 #pragma push
 #pragma dont_inline on
-void *fn_803AF448(void*);
-static inline void AddInt_801E9BC4(void *root, s32 value) {void *node=fn_803AF448(root);M2C_FIELD(node,s32*,4)=0;M2C_FIELD(node,s32*,16)=0;M2C_FIELD(node,s32*,12)=value;{void *ref=M2C_FIELD(node,void**,8);if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}M2C_FIELD(node,void**,8)=0;}
 void fn_801E9BC4(void *arg0,void *arg1,s8 *arg2) {
 void *fn_803AF448(void*);
 void *fn_803ACD98(void*,s8*,s32,s32);
