@@ -8588,7 +8588,7 @@ void fn_801943A4(void *arg0) {
 M2C_UNK fn_803ABC60();s32 fn_80188764(void);
 void fn_801940B4(void*);void fn_801A5B18(void*,s32,s32,s32,s32,f32);
 void *fn_801B3780(void*,s32,s32,s32,s32);M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
-s32 fn_801CD344(s32,s32);void *fn_801CC8E8(void*,void*,const char*,s32);
+s32 fn_801CD344(Arg801CD344,s32);void *fn_801CC8E8(void*,void*,const char*,s32);
 s32 fn_800116AC(void);void fn_801CCE20(void*,s32,s32);
 void *fn_8000D760(s32);void *fn_800AF588(void*,void*,void*);s32 fn_8001BB14(s32);
 void *fn_8001E1F0(void*,void*);M2C_UNK fn_8001FB40(s32,s32,s32);
