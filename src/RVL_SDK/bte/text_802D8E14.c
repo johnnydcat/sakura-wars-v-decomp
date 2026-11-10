@@ -3653,11 +3653,6 @@ return 7;
 #pragma push
 #pragma global_optimizer on
 #pragma opt_common_subs off
-static inline void BteCancelPending802E03D8(void) {
-M2C_UNK fn_802D8E00(void *);
-fn_802D8E00(lbl_804D8ED8+0x5e4);
-M2C_FIELD(lbl_804D8ED8,s32*,0x5fc)=0;
-}
 s32 fn_802E03D8(void *arg0,void (*arg1)(u8 *)) {
 extern u8 lbl_8041B950[];
 void fn_802D8D90(void *,s16,s32);
