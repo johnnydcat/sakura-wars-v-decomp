@@ -15962,6 +15962,7 @@ void SIInterruptHandler(s32 arg0, s32 arg1) {
   for(i=0;i<4;++i) if(cbs[i]) cbs[i](arg0,arg1);
  }
 }
+#pragma opt_propagation reset
 
 #pragma push
 #pragma dont_inline on
