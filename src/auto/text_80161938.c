@@ -3432,7 +3432,6 @@ extern "C" void fn_801684B0(void *arg0) {
     u64 val;
     u64 prev;
     s32 flags;
-
     flags = M2C_FIELD(arg0, s32 *, 0xA4);
     if ((flags & 1) || (M2C_FIELD(arg0, s32 *, 0x4) & 0x40000000)) return;
     prev = 0;
@@ -6578,14 +6577,15 @@ extern const u8 lbl_803C0D70[];
 s32 offset;
 u32 end;
 u8 *p;
-u32 b,a,i;
+u32 i;
+struct {u32 value;} off,size;
 if(M2C_FIELD(arg1,u32*,0)==0x55475233){
-b=M2C_FIELD(arg1,u32*,8);
-a=M2C_FIELD(arg1,u32*,4);
-b=((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U | (b>>24));
-a=(((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U))); 
-p=(u8*)arg1+b;
-end=a+(u32)p;
+size.value=M2C_FIELD(arg1,u32*,4);
+off.value=M2C_FIELD(arg1,u32*,8);
+off.value=((((((off.value<<8)&0xFF0000U)|(off.value<<24))&0xFFFF00FFU)|((off.value>>8)&0xFF00U))&0xFFFFFF00U | (off.value>>24));
+size.value=(((size.value>>24)|((size.value>>8)&0xFF00U))|((size.value<<24)|((size.value<<8)&0xFF0000U))); 
+p=(u8*)arg1+off.value;
+end=size.value+(u32)p;
 if(M2C_FIELD(arg0,void**,0x24)){
 offset=0;
 while(p && (u32)p<end){
@@ -9936,12 +9936,10 @@ void fn_80175A34(void *arg0, s32 arg1) {
     void fn_80175A60(void *, u32);
     extern void *lbl_8056FF68;
 
-    switch (arg1) {
-    case 0xB:
+    if (arg1 == 0xB) {
         if (M2C_FIELD(arg0, s32 *, 0x114) != 0) {
             fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
         }
-        break;
     }
 }
 #pragma pop
