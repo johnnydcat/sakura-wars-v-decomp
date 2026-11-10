@@ -3581,7 +3581,7 @@ if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 void fn_8038D268(s32 arg0) {
     void fn_8038E668(u16 *, u16 *, s32);
     void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
-    M2C_UNK fn_8038D124(void *, void *, void *, s32);
+    Ret8038D124 fn_8038D124(void *, void *, void *, s32);
     extern u8 lbl_8056EA30[48];
     u8 *buf;
     s32 n;
