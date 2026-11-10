@@ -16,6 +16,7 @@ typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
+typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
