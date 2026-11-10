@@ -38878,27 +38878,26 @@ void fn_8027EDBC(void) {
         if (M2C_FIELD(p, s32 *, 0x106C) == -1) ok = 0;
         else ok = M2C_FIELD(p, s32 *, 0x58) == 4;
         if (ok) M2C_FIELD(p, s32 *, 0x106C) += step;
-        if (fn_8027E748((s32) p, 0x47) == 1) {
-            fn_80272DCC(&lockB);
-            cb = ((s32 (**)(void *, s32 *, s32 *)) ((u8 *) p + 0xD98))[fn_8027E748((s32) p, 0xF)];
-            if (cb == NULL) cb = fn_8027F380;
-            cb(p, &x, &y);
-            fn_80272DD0(&lockB);
-            if (M2C_FIELD(p, s32 *, 0x1028) != x || M2C_FIELD(p, s32 *, 0x102C) != y) {
-                if (fn_8027E748((s32) p, 0x47) == 1) M2C_FIELD(p, s32 *, 0x1070) = M2C_FIELD(p, s32 *, 0x1044);
-                else M2C_FIELD(p, s32 *, 0x1070) = M2C_FIELD(p, s32 *, 0x1084);
-                M2C_FIELD(p, s32 *, 0x1028) = x;
-                M2C_FIELD(p, s32 *, 0x102C) = y;
-                obj = lbl_8047726C[0];
-                if (obj) {
-                    M2C_FIELD(message, void **, 0xC) = p;
-                    M2C_FIELD(message, void **, 0x18) = px;
-                    M2C_FIELD(message, void **, 0x24) = py;
-                    M2C_FIELD(*(void **) obj, void (**)(void *, void *), 0x24)(obj, message + 4);
-                }
+        if (fn_8027E748((s32) p, 0x47) != 1) continue;
+        fn_80272DCC(&lockB);
+        cb = ((s32 (**)(void *, s32 *, s32 *)) ((u8 *) p + 0xD98))[fn_8027E748((s32) p, 0xF)];
+        if (cb == NULL) cb = fn_8027F380;
+        cb(p, &x, &y);
+        fn_80272DD0(&lockB);
+        if (M2C_FIELD(p, s32 *, 0x1028) != x || M2C_FIELD(p, s32 *, 0x102C) != y) {
+            if (fn_8027E748((s32) p, 0x47) == 1) M2C_FIELD(p, s32 *, 0x1070) = M2C_FIELD(p, s32 *, 0x1044);
+            else M2C_FIELD(p, s32 *, 0x1070) = M2C_FIELD(p, s32 *, 0x1084);
+            M2C_FIELD(p, s32 *, 0x1028) = x;
+            M2C_FIELD(p, s32 *, 0x102C) = y;
+            obj = lbl_8047726C[0];
+            if (obj != NULL) {
+                *(void **)(message + 0xC) = p;
+                *(s32 **)(message + 0x18) = px;
+                *(s32 **)(message + 0x24) = py;
+                (*(void (**)(void *, void *))(*(u8 **)obj + 0x24))(obj, message + 4);
             }
-            M2C_FIELD(p, s32 *, 0x50) = 1;
         }
+        M2C_FIELD(p, s32 *, 0x50) = 1;
     }
 }
 #pragma opt_lifetimes reset
@@ -44578,9 +44577,10 @@ static inline s32 IsoSegLen_8028A7F0(s8 *seps, s8 *a) {
 static inline s32 IsoSegLenB_8028A7F0(s8 *a, s8 *sepList) {
     s32 len = 0;
     s8 c;
+    s8 *s;
     s8 *seps = sepList;
     while ((c = *a) != 0) {
-        s8 *s = seps;
+        s = seps;
         while (*s != 0) {
             if (c == *s) {
                 return len;
