@@ -949,9 +949,8 @@ void fn_803394E0(s32 arg0) {
 void fn_80339510(void *arg0) {
  extern s8 lbl_804E7428[16];
  extern s8 lbl_804E7438[96];
- s8 *p = &lbl_804E7438[(s32)arg0];
- s32 v = *p;
- if (v >= 0) { *p = lbl_804E7428[v] = -1; }
+ s32 v = lbl_804E7438[(s32)arg0];
+ if (v >= 0) { lbl_804E7438[(s32)arg0] = lbl_804E7428[v] = -1; }
 }
 
 M2C_UNK fn_80339540(void *arg0) {
@@ -1477,6 +1476,7 @@ void fn_8033A620(void *arg0)
 {
   void *info;
   void *out;
+  void *data;
   int new_var;
   void *coef;
   u32 start;
@@ -1498,7 +1498,8 @@ void fn_8033A620(void *arg0)
     M2C_FIELD(out, u32 *, 0x9A) = ((offset + base) + (start * 16)) + 2;
     offset = end % 14;
     end /= 14;
-    new_var = (offset + base) + (end * 16);
+    new_var = offset + base;
+    new_var = (end * 16) + new_var;
     M2C_FIELD(out, u32 *, 0x9E) = new_var + 2;
     M2C_FIELD(out, u32 *, 0xA2) = base + 2;
     M2C_FIELD(out, u32 *, 166) = M2C_FIELD(coef, u32 *, 0);
@@ -1518,10 +1519,10 @@ void fn_8033A620(void *arg0)
   }
   else
   {
-    void *data;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
     data = M2C_FIELD(arg0, void **, 0x18);
-    end = (M2C_FIELD(data, u32 *, 8)) - 1;
+    end = M2C_FIELD(data, u32 *, 8);
+    end--;
     coef = M2C_FIELD(arg0, void **, 0x1C);
     base = (M2C_FIELD((M2C_FIELD(arg0, void **, 8)), u32 *, 0x24)) + (M2C_FIELD(data, u32 *, 4));
     M2C_FIELD(out, u32 *, 0x96) = 0;
