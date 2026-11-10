@@ -574,15 +574,15 @@ extern "C" Ret802B1200 fn_802B1200(void *arg0) {
  if(v<=1) surround+=(f32)(v+1)/lbl_805751F8;
  else surround+=(f32)v/lbl_805751F8;
  fx=lbl_805751F4;
+ aux=lbl_805751F4;
  fxOffset=M2C_FIELD(arg0,f32*,0x14);
  fx+=fxOffset;
  surround+=(f32)v*lbl_805751FC;
  }
+ auxOffset=(f32)M2C_FIELD(arg0,u8*,0x111)/lbl_80575200-lbl_805751F0;
  surroundBase=M2C_FIELD(arg0,f32*,0x10);
  surround+=surroundBase;
  priority=M2C_FIELD(arg0,f32*,0x18);
- aux=lbl_805751F4;
- auxOffset=(f32)M2C_FIELD(arg0,u8*,0x111)/lbl_80575200-lbl_805751F0;
  aux+=auxOffset;
  aux+=M2C_FIELD(arg0,f32*,0x28);
  channels[0]=M2C_FIELD(arg0,u8*,0x10E);
@@ -703,6 +703,8 @@ void fn_802B1760(s32 arg0) {
     M2C_UNK fn_802AFF90(s32);
     fn_802AFF90(arg0 - 0xC0);
 }
+
+static inline s32 AdpcmMul(s32 a, s32 b) { return a * b; }
 
 s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
     s32 result;
@@ -892,7 +894,7 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
     f32 fn_802B3280(void *);
     f32 fn_802B3840(void *);
     f32 temp_f0;
-f32 __repair_temp_f0_1;
+    f32 __repair_temp_f0_1;
     f32 temp_f1;
     f32 temp_f2;
     f32 temp_f3;
@@ -928,10 +930,10 @@ f32 __repair_temp_f0_1;
         temp_f5 = M2C_FIELD(arg1, f32 *, 8);
         temp_f2=temp_f0-temp_f6;
         temp_f3=temp_f5-temp_f7;
-        M2C_FIELD(arg1, f32 *, 4) = __fsel(temp_f2, temp_f6, temp_f0);
-        M2C_FIELD(arg1, f32 *, 0) = __fsel(temp_f3, temp_f7, temp_f5);
-        M2C_FIELD(arg1, f32 *, 8) = __fsel(temp_f3, temp_f5, temp_f7);
-        M2C_FIELD(arg1, f32 *, 0xC) = __fsel(temp_f2, temp_f0, temp_f6);
+        M2C_FIELD(arg1, f32 *, 4) = (f32)__fsel(temp_f2, temp_f6, temp_f0);
+        M2C_FIELD(arg1, f32 *, 0) = (f32)__fsel(temp_f3, temp_f7, temp_f5);
+        M2C_FIELD(arg1, f32 *, 8) = (f32)__fsel(temp_f3, temp_f5, temp_f7);
+        M2C_FIELD(arg1, f32 *, 0xC) = (f32)__fsel(temp_f2, temp_f0, temp_f6);
         return 3;
     case 9:
         temp_r29 = M2C_FIELD(arg3, void **, 0);
@@ -959,10 +961,10 @@ f32 __repair_temp_f0_1;
         temp_f6 = M2C_FIELD(arg1, f32 *, 0);
         __repair_temp_f0_1 = temp_f2 + __repair_temp_f0_1;
         temp_f4 = M2C_FIELD(arg1, f32 *, 8);
-        M2C_FIELD(arg1, f32 *, 0) = __fsel(temp_f4 - temp_f6, temp_f6, temp_f4);
-        M2C_FIELD(arg1, f32 *, 8) = __fsel(temp_f4 - temp_f6, temp_f4, temp_f6);
-        M2C_FIELD(arg1, f32 *, 4) = __fsel(__repair_temp_f0_1 - temp_f2, temp_f2, __repair_temp_f0_1);
-        M2C_FIELD(arg1, f32 *, 0xC) = __fsel(__repair_temp_f0_1 - temp_f2, __repair_temp_f0_1, temp_f2);
+        M2C_FIELD(arg1, f32 *, 0) = (f32)__fsel(temp_f4 - temp_f6, temp_f6, temp_f4);
+        M2C_FIELD(arg1, f32 *, 8) = (f32)__fsel(temp_f4 - temp_f6, temp_f4, temp_f6);
+        M2C_FIELD(arg1, f32 *, 4) = (f32)__fsel(__repair_temp_f0_1 - temp_f2, temp_f2, __repair_temp_f0_1);
+        M2C_FIELD(arg1, f32 *, 0xC) = (f32)__fsel(__repair_temp_f0_1 - temp_f2, __repair_temp_f0_1, temp_f2);
         return 1;
     default:
         return 0;
