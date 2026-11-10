@@ -1199,9 +1199,9 @@ void fn_802D9FD8(void *arg0){
  M2C_FIELD(arg0,s32*,0x108)=0;
   M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
  }
-  #pragma scheduling reset
+   #pragma scheduling reset
  #pragma push
- #pragma global_optimizer off
+ #pragma global_optimizer on
  void fn_802DA03C(void *arg0) {
 void *fn_802FDAFC(void*,u16,void*);void *fn_802FDAD4(void**,u32);
 M2C_UNK fn_802D5CB0(s32);void fn_802DA5B0(s32);
@@ -1226,10 +1226,9 @@ fn_802DA5B0((s32)(lbl_804D8AF8+0x1a));return;
 fn_802E6234(fn_802DA954);
 p=fn_802D5A20(0x110);
 if(p) {
-u8 *addr=lbl_804D8AF8+0x1a;
 p[0]=0x208;M2C_FIELD(p,u8*,0x10c)=0;
 M2C_FIELD(p,u32*,0x108)=M2C_FIELD(lbl_804D8AF8,u32*,0x10);
-fn_802D8E14((u8*)p+8,addr);
+fn_802D8E14((u8*)p+8,lbl_804D8AF8+0x1a);
 name=lbl_804D8AF8+0x20;
 if(*(s8*)(lbl_804D8AF8+0x20)==0) {cached=fn_802E0C58(lbl_804D8AF8+0x1a);if(cached)name=cached;}
 fn_8021C474((u8*)p+14,(s32)name,32);fn_802D92C0((s32)p);
