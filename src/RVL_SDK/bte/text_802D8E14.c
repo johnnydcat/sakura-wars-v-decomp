@@ -7567,7 +7567,7 @@ other:if((arg0&0xFC00)==0xFC00)((void (*)(void *,u16,s32))fn_802E2338)(p,arg0,1)
 #pragma pop
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling 601
+#pragma scheduling 602
 void fn_802EA02C(u8 *arg0) {
 void *fn_802D6360(void *);
 u8 fn_802D6500(void *);
@@ -12524,15 +12524,14 @@ void fn_802F6CF0(void *arg0, void *arg1) {
     void *p;
     void *obj;
     u16 v;
-    u16 t;
 
     if (M2C_FIELD(arg1, u8 *, 2) != 0) {
-        t = M2C_FIELD(arg1, u16 *, 4);
-        M2C_FIELD(arg0, u16 *, 0x38) = t;
+        u16 t = M2C_FIELD(arg1, u16 *, 4);
+        u16 *dst = &M2C_FIELD(arg0, u16 *, 0x38);
+        *dst = t;
         if (t > 0x69B) {
-            t = 0x69B;
-            M2C_FIELD(arg1, u16 *, 4) = t;
-            M2C_FIELD(arg0, u16 *, 0x38) = t;
+            M2C_FIELD(arg1, u16 *, 4) = 0x69B;
+            *dst = 0x69B;
         }
     }
     if (M2C_FIELD(arg1, u8 *, 6) != 0) {
