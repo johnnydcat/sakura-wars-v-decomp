@@ -5269,14 +5269,15 @@ extern "C" s32 fn_800120F4(s32 arg0) {
     u32 temp_r3;
     u32 len;
     char *p;
+
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
     len = strlen(sp8);
-    p = sp8;
-    ((char *)(len + (u32)p))[-4] = 0;
-    temp_r3 = fn_800145BC(p);
+    p = sp8 + (len - 4);
+    *p = '\0';
+    temp_r3 = fn_800145BC(sp8);
     for (i = 0; i < 0x180; i++) {
-        if (lbl_8043B348[i] == temp_r3) {
+        if (temp_r3 == lbl_8043B348[i]) {
             var_r31 = lbl_803B5D08[i].c;
             break;
         }
@@ -15215,17 +15216,17 @@ extern "C" void fn_800264C8(void *arg0) {
     extern const f32 lbl_8057102C;
     s32 i;
     void *self = arg0;
+    u32 u;
+    f32 v;
     s32 val;
+    f32 f;
     void *entry;
     for (i = 0; i < M2C_FIELD(self, s32 *, 0x34) / 2; i++) {
         s32 offset = i * 0x30;
-        u32 u;
-        f32 v;
-        f32 f;
         v = M2C_FIELD(M2C_FIELD(self, void **, 0x2C), f32 *, 8);
         u = __lwbrx(&v, 0);
         f = *(f32 *)&u;
-        val = fn_80381544(lbl_8057102C * (M2C_FIELD(M2C_FIELD(self, u8 **, 0x78) + i * 4, f32 *, 0) - M2C_FIELD(self, f32 *, 0x50) * (M2C_FIELD(self, f32 *, 0x4C) - f)));
+        val = fn_80381544(lbl_8057102C * (M2C_FIELD(self, f32 **, 0x78)[i] - M2C_FIELD(self, f32 *, 0x50) * (M2C_FIELD(self, f32 *, 0x4C) - f)));
         if (val < 0) val = 0;
         entry = M2C_FIELD(self, u8 **, 0x74) + offset;
         M2C_FIELD(entry, u32 *, 0x14) = (val << 24) | (M2C_FIELD(entry, u32 *, 0x14) & 0xFFFFFF);
