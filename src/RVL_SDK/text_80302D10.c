@@ -1118,7 +1118,7 @@ s32 fn_803039D0(const char *pathPtr) {
     extern char lbl_804201C8[];
     void OSPanic(const char *, int, const char *, ...);
     const char *ptr;
-    u32 dirLookAt;
+    struct {u32 value;} directory;
     u32 i;
     const char *origPathPtr = pathPtr;
     const char *extentionStart;
@@ -1127,29 +1127,29 @@ s32 fn_803039D0(const char *pathPtr) {
     s32 isDir;
     u32 length;
 
-    dirLookAt = lbl_80570478;
+    directory.value = lbl_80570478;
 
     while (1) {
         if (*pathPtr == '\0') {
-            return (s32)dirLookAt;
+            return (s32)directory.value;
         } else if (*pathPtr == '/') {
-            dirLookAt = 0;
+            directory.value = 0;
             pathPtr++;
             continue;
         } else if (*pathPtr == '.') {
             if (*(pathPtr + 1) == '.') {
                 if (*(pathPtr + 2) == '/') {
-                    dirLookAt = FstStart_80570490[dirLookAt].position;
+                    directory.value = FstStart_80570490[directory.value].position;
                     pathPtr += 3;
                     continue;
                 } else if (*(pathPtr + 2) == '\0') {
-                    return (s32)FstStart_80570490[dirLookAt].position;
+                    return (s32)FstStart_80570490[directory.value].position;
                 }
             } else if (*(pathPtr + 1) == '/') {
                 pathPtr += 2;
                 continue;
             } else if (*(pathPtr + 1) == '\0') {
-                return (s32)dirLookAt;
+                return (s32)directory.value;
             }
         }
 
@@ -1182,7 +1182,7 @@ s32 fn_803039D0(const char *pathPtr) {
         isDir = (*ptr != '\0');
         length = (u32)(ptr - pathPtr);
 
-        for (i = dirLookAt + 1; i < FstStart_80570490[dirLookAt].length;
+        for (i = directory.value + 1; i < FstStart_80570490[directory.value].length;
              i = (FstStart_80570490[i].flagsAndName & 0xFF000000) ? FstStart_80570490[i].length : (i + 1)) {
             if (((FstStart_80570490[i].flagsAndName & 0xFF000000) == 0) && (isDir == TRUE)) {
                 continue;
@@ -1197,7 +1197,7 @@ s32 fn_803039D0(const char *pathPtr) {
         if (!isDir) {
             return (s32)i;
         }
-        dirLookAt = i;
+        directory.value = i;
         pathPtr += length + 1;
     }
 }
@@ -2955,7 +2955,7 @@ motor0:M2C_FIELD(block,s32*,12)=1;fn_80307570((void*)lbl_80570530);return;
 
 void fn_80307B20();
 #pragma push
-#pragma switch_tables on
+#pragma opt_branch off
 void fn_80307570(void *arg0) {
     extern volatile u32 lbl_805704A0;
     extern u32 lbl_80570534;
@@ -2986,7 +2986,9 @@ void fn_80307570(void *arg0) {
     s32 OSRestoreInterrupts(s32);
     s32 OSGetTick(void);
     u32 state, size;
-    s32 a2, a1;
+    struct { s32 value; } a2;
+s32 a1;
+u32 logState;
     u8 *info;
     s32 level;
     u8 *base;
@@ -3023,16 +3025,17 @@ void fn_80307570(void *arg0) {
     case 40:
     case 41:
     case 42:
-        a2 = M2C_FIELD(arg0, s32 *, 0x14);
+        logState=state;
+        a2.value = M2C_FIELD(arg0, s32 *, 0x14);
         a1 = M2C_FIELD(arg0, s32 *, 0x10);
         level = OSDisableInterrupts();
         if (lbl_805704A0 >= 5) {
             lbl_805704A0 = 0;
         }
         info = __ErrorInfo;
-        M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = state;
+        M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = logState;
         M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = a1;
-        M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = a2;
+        M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = a2.value;
         tick = OSGetTick();
         offset = lbl_805704A0 * 0x14;
         lbl_805704A0 = lbl_805704A0 + 1;
@@ -3065,14 +3068,14 @@ void fn_80307570(void *arg0) {
                 size = 0x80000;
             }
             M2C_FIELD(arg0, s32 *, 0x1C) = size;
-            a2 = M2C_FIELD(arg0, s32 *, 8);
+            a2.value = M2C_FIELD(arg0, s32 *, 8);
             a1 = M2C_FIELD(arg0, s32 *, 0x10) + (M2C_FIELD(arg0, u32 *, 0x20) >> 2);
             level = OSDisableInterrupts();
             if (lbl_805704A0 >= 5) {
                 lbl_805704A0 = 0;
             }
             info = __ErrorInfo;
-            M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = a2;
+            M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = a2.value;
             M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = a1;
             M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = size;
             tick = OSGetTick();
@@ -3127,14 +3130,14 @@ void fn_80307570(void *arg0) {
                 size = 0x80000;
             }
             M2C_FIELD(arg0, s32 *, 0x1C) = size;
-            a2 = M2C_FIELD(arg0, s32 *, 8);
+            a2.value = M2C_FIELD(arg0, s32 *, 8);
             a1 = M2C_FIELD(arg0, s32 *, 0x10) + (M2C_FIELD(arg0, u32 *, 0x20) >> 2);
             level = OSDisableInterrupts();
             if (lbl_805704A0 >= 5) {
                 lbl_805704A0 = 0;
             }
             info = __ErrorInfo;
-            M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = a2;
+            M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = a2.value;
             M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = a1;
             M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = size;
             tick = OSGetTick();
@@ -7492,6 +7495,7 @@ static inline u32 GXReadMemCounter(void) {
 }
 
 s32 fn_80310780(s32 arg0) {
+extern void *__GXData;
 u32 old,hi,lo,count;
 s64 now;
 if(arg0==0){
@@ -8941,7 +8945,7 @@ void fn_80312F50(void) {
     void fn_80313770(void);
     void fn_802D5380(void);
 
-    if (M2C_FIELD(__GXData, s32 *, 0x5FC) != 0) {
+    if (*(volatile s32 *)((u8 *)__GXData + 0x5FC) != 0) {
         fn_80313770();
     }
     *(volatile s32 *)0xCC008000 = 0;
@@ -9606,7 +9610,6 @@ u32 fn_803140F0(f32 farg0) {
 void fn_803141C0(u8 *arg0, u32 arg1) {
     extern void *__GXData;
     void *gx;
-    u8 *pipe = (u8 *) 0xCC008000;
     u32 reg0;
     u32 reg1;
     u32 reg2;
@@ -9615,8 +9618,8 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
     reg0 = __rlwimi(reg0, arg0[0], 0, 24, 31);
     reg0 = __rlwimi(reg0, arg0[3], 8, 16, 23);
     reg0 = __rlwimi(reg0, 0x4F, 24, 0, 7);
-    *(volatile u8 *) pipe = 0x61;
-    *(volatile u32 *) pipe = reg0;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg0;
     reg1 = 0;
     reg1 = __rlwimi(reg1, arg0[2], 0, 24, 31);
     reg1 = __rlwimi(reg1, arg0[1], 8, 16, 23);
@@ -9624,11 +9627,11 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
     reg2 = 0;
     reg2 = __rlwimi(reg2, arg1, 0, 8, 31);
     reg2 = __rlwimi(reg2, 0x51, 24, 0, 7);
-    *(volatile u8 *) pipe = 0x61;
+    *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
-    *(volatile u32 *) pipe = reg1;
-    *(volatile u8 *) pipe = 0x61;
-    *(volatile u32 *) pipe = reg2;
+    *(volatile u32 *) 0xCC008000 = reg1;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg2;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 #pragma opt_lifetimes reset
@@ -9781,16 +9784,17 @@ M2C_FIELD(gx,u16*,2)=0;
 
 void fn_803146F0(void) {
     extern void *__GXData;
+    struct W { u32 v; } reg1;
     u32 reg0 = 0x550003FF;
-    u32 reg1 = 0x560003FF;
-    void *gx;
+    struct GXRef { void *p; } gx;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg0;
-    gx = __GXData;
+    gx = *(struct GXRef *)&__GXData;
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
-    M2C_FIELD(gx, u16 *, 2) = 0;
+    reg1.v = 0x560003FF;
+    *(volatile u32 *) 0xCC008000 = reg1.v;
+    M2C_FIELD(gx.p, u16 *, 2) = 0;
 }
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     M2C_FIELD(arg0, f32 *, 0x10) = farg0;
@@ -10296,9 +10300,11 @@ M2C_FIELD(gx,u16*,2)=0;
 #pragma opt_lifetimes off
 Ret80315350 fn_80315350(Arg80315350 *arg0, s32 arg1) {
  void fn_803151E0(u8 *, s32, s32);
- s32 (*callback)(Arg80315350 *, s32) = M2C_FIELD(__GXData,s32 (**)(Arg80315350 *,s32),0x518);
- s32 id = callback(arg0,arg1);
- fn_803151E0((u8 *)arg0,id,arg1);
+ struct GXRef { void *p; } gx;
+ s32 (*callback)(Arg80315350 *, s32);
+ gx = *(struct GXRef *)&__GXData;
+ callback = M2C_FIELD(gx.p,s32 (**)(Arg80315350 *,s32),0x518);
+ fn_803151E0((u8 *)arg0,callback(arg0,arg1),arg1);
 }
 #pragma pop
 
@@ -10544,6 +10550,7 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     extern void *__GXData;
     void *gx;
     u32 reg;
+    struct { u32 v; } id;
 
     reg = 0;
     reg = __rlwimi(reg, arg1, 0, 30, 31);
@@ -10555,7 +10562,8 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     reg = __rlwimi(reg, arg6, 16, 13, 15);
     reg = __rlwimi(reg, arg8, 19, 12, 12);
     reg = __rlwimi(reg, arg7, 20, 11, 11);
-    reg = __rlwimi(reg, arg0 + 0x10, 24, 0, 7);
+    id.v = arg0 + 0x10;
+    reg = __rlwimi(reg, id.v, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
@@ -10739,31 +10747,35 @@ void fn_80315F90(s32 arg0, s32 arg1) {
     extern void *__GXData;
     const u32 *base = lbl_80422730;
     const u32 *pa;
- const u32 *pb;
- const u32 *a;
+    const u32 *pb;
+    const u32 *a;
     const u32 *b;
     void *gx;
     u32 *regs;
     u32 value;
- u32 reg;
+    u32 reg;
     if (arg0 == 0) {
-        pa = base; pb = base + 10;
- a = pa + arg1; b = pb + arg1;
+        pa = lbl_80422730;
+        pb = base + 10;
+        a = pa + arg1;
+        b = pb + arg1;
     } else {
-        pa = base + 5; pb = base + 15;
- a = pa + arg1; b = pb + arg1;
+        pa = base + 5;
+        pb = base + 15;
+        a = pa + arg1;
+        b = pb + arg1;
     }
     gx = __GXData;
     regs = (u32 *)gx + arg0;
     reg = regs[0x60] & 0xFF000000;
     value = *a;
- reg = __rlwimi(reg, value, 0, 8, 31);
+    reg = __rlwimi(reg, value, 0, 8, 31);
     *(volatile u8 *)0xCC008000 = 0x61;
     *(volatile u32 *)0xCC008000 = reg;
     regs[0x60] = reg;
     reg = regs[0x70] & 0xFF00000F;
     value = *b;
- reg = __rlwimi(reg, value, 0, 8, 27);
+    reg = __rlwimi(reg, value, 0, 8, 27);
     *(volatile u8 *)0xCC008000 = 0x61;
     *(volatile u32 *)0xCC008000 = reg;
     regs[0x70] = reg;
@@ -10845,19 +10857,19 @@ void fn_80316110(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 #pragma opt_propagation off
 void fn_80316170(s32 arg0, u32 *arg1) {
+#pragma global_optimizer on
     extern void *__GXData;
-    void *gx;
-    u32 reg2;
-    u32 reg;
     u32 color = *arg1;
+    u32 reg;
+    u32 reg2;
+    void *gx;
 
     reg = (arg0 * 2 + 0xE0) << 24;
     reg = __rlwimi(reg, color, 8, 24, 31);
     reg = __rlwimi(reg, color, 12, 12, 19);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    reg2 = arg0 * 2 + 0xE1;
-    reg2 <<= 24;
+    reg2 = (arg0 * 2 + 0xE1) << 24;
     gx = __GXData;
     reg2 = __rlwimi(reg2, color, 24, 24, 31);
     reg2 = __rlwimi(reg2, color, 28, 12, 19);
@@ -10868,6 +10880,7 @@ void fn_80316170(s32 arg0, u32 *arg1) {
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg2;
     M2C_FIELD(gx, u16 *, 2) = 0;
+#pragma global_optimizer reset
 }
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
@@ -10876,8 +10889,8 @@ void fn_80316170(s32 arg0, u32 *arg1) {
 #pragma opt_lifetimes off
 void fn_803161D0(s32 arg0, u32 *arg1) {
     extern void *__GXData;
-    u32 reg1;
     u32 reg0;
+    u32 reg1;
     u32 w0 = arg1[0];
     u32 w1 = arg1[1];
 
@@ -10902,6 +10915,7 @@ void fn_803161D0(s32 arg0, u32 *arg1) {
 #pragma push
 #pragma opt_lifetimes off
 void fn_80316240(s32 arg0, const u32 *arg1) {
+#pragma opt_lifetimes off
  u32 reg0, reg1;
  u32 color=*arg1;
  void *gx=__GXData;
@@ -10918,6 +10932,7 @@ void fn_80316240(s32 arg0, const u32 *arg1) {
  *(volatile u8*)0xCC008000=0x61;
  *(volatile u32*)0xCC008000=reg1;
  M2C_FIELD(gx,u16*,2)=0;
+#pragma opt_lifetimes reset
 }
 #pragma pop
 
@@ -11017,7 +11032,10 @@ Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, 
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(gx, s16 *, 2) = 0;
+    {
+        u16 zero = 0;
+        M2C_FIELD(gx, u16 *, 2) = zero;
+    }
 }
 #pragma opt_lifetimes reset
 
@@ -11365,13 +11383,13 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern void *__GXData;
-    u32 reg = 0;
+    struct Reg { u32 v; } reg = {0};
 
-    reg = __rlwimi(reg, 0x44, 24, 0, 7);
-    reg = __rlwimi(reg, arg1, 0, 31, 31);
-    reg = __rlwimi(reg, arg0, 1, 30, 30);
+    reg.v = __rlwimi(reg.v, 0x44, 24, 0, 7);
+    reg.v = __rlwimi(reg.v, arg1, 0, 31, 31);
+    reg.v = __rlwimi(reg.v, arg0, 1, 30, 30);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg;
+    *(volatile u32 *) 0xCC008000 = reg.v;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
@@ -11381,11 +11399,9 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
 void fn_80316C30(u32 arg0, u32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
-    void *gx = __GXData;
-    u32 value = M2C_FIELD(gx, u32 *, 0x7C);
+    void *gx = *(void *const *)&__GXData;
 
-    value = __rlwimi(value, arg1, 22, 9, 9);
-    M2C_FIELD(gx, u32 *, 0x7C) = value;
+    M2C_FIELD(gx, u32 *, 0x7C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x7C), arg1, 22, 9, 9);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x7C);
     __GXFlushTextureState();
@@ -11468,20 +11484,18 @@ void fn_80316E10(s32 arg0, s32 arg1) {
     extern void *__GXData;
     void fn_80313770(void);
     void fn_80313B40(void);
-    s32 *gx;
+    struct { void *p; } gx;
+    gx.p = __GXData;
 
-    gx = __GXData;
-    if (gx[0x5FC / 4] == 0) goto clean;
-    {
+    if (M2C_FIELD(gx.p, s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
-clean:
-    if (!gx[0]) {
+    if (M2C_FIELD(gx.p, s32 *, 0) == 0) {
         fn_80313B40();
     }
     *(volatile u8 *)0xCC008000 = 0x40;
-    *(volatile u32 *)0xCC008000 = arg0;
-    *(volatile u32 *)0xCC008000 = arg1;
+    *(volatile s32 *)0xCC008000 = arg0;
+    *(volatile s32 *)0xCC008000 = arg1;
 }
 #pragma opt_common_subs reset
 #pragma scheduling reset
@@ -11743,16 +11757,15 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 #pragma opt_lifetimes on
 void fn_80317280(s32 arg0, s32 arg1) {
  extern void *__GXData;
- volatile u8 *fifo=(volatile u8 *)0xCC008000;
- void *gx;
  u32 reg=0;
+ struct GXRef { void *p; } gx;
  reg=__rlwimi(reg,arg0+0x156,31,22,31);
  reg=__rlwimi(reg,arg1+0x156,9,12,21);
  reg=__rlwimi(reg,0x59,24,0,7);
- *fifo=0x61;
- gx=__GXData;
- *(volatile u32 *)fifo=reg;
- M2C_FIELD(gx,u16 *,2)=0;
+ *(volatile u8 *)0xCC008000=0x61;
+ gx=*(struct GXRef *)&__GXData;
+ *(volatile u32 *)0xCC008000=reg;
+ M2C_FIELD(gx.p,u16 *,2)=0;
 }
 #pragma pop
 
@@ -11764,7 +11777,7 @@ void fn_803172C0(u32 arg0) {
     flag = (u16 *)__GXData + 1;
     *(volatile u32 *)0xCC008000 = 0x1005;
     *(volatile u32 *)0xCC008000 = arg0;
-    *flag = (u16)1;
+    *flag = 1;
 }
 #pragma opt_propagation reset
 #pragma global_optimizer off
