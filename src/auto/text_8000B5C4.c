@@ -655,6 +655,14 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
     return *(f32 *)&u;
 }
 
+static inline f32 SwapF32p_8005F35C(f32 *p) {
+    u32 u;
+    f32 v;
+    v = *p;
+    u = SwapU32p_8004747C(&v);
+    return *(f32 *)&u;
+}
+
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
@@ -10594,9 +10602,8 @@ extern "C" s32 fn_8001BB20(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     void *p;
     s32 off;
     u32 i;
-    u32 n;
-    u32 flags;
     s32 ok;
+    u32 n;
 
     fn_8001BAB4((void *) arg0);
     zero = 0;
@@ -10626,8 +10633,7 @@ extern "C" s32 fn_8001BB20(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
     }
     ok = M2C_FIELD(arg0, s32 *, 0x98);
-    flags = M2C_FIELD(arg0, u32 *, 0x9C);
-    M2C_FIELD(arg0, u32 *, 0x9C) = flags | 8;
+    M2C_FIELD(arg0, u32 *, 0x9C) |= 8;
     if (ok != 0) {
         for (n = 0, off = 0; n < M2C_FIELD(arg0, u32 *, 0xAC); off += 4, n++) {
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x98) + off, s32 *, 0) = 0;
@@ -29731,26 +29737,26 @@ void fn_8004B79C(void *arg0) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
 void fn_8004B81C(void *arg0) {
     f32 fn_80022DB8(void *, u32);
     extern f32 lbl_80571454;
     u32 raw;
-    f32 t;
     f32 k;
-    u32 u;
-    f32 v;
+    f32 t;
 
     if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8);
         t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
         t = t * t;
         k = lbl_80571454;
-        v = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4);
         k = k * t;
-        u = __lwbrx(&v, 0);
-        M2C_FIELD(arg0, f32 *, 0x34) = k * *(f32 *)&u;
+        M2C_FIELD(arg0, f32 *, 0x34) = k * SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4));
     }
 }
+#pragma dont_inline off
+#pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
@@ -39739,9 +39745,9 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
     struct Quat sp18;
     struct Quat sp8;
-    f32 b, c, a;
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
+    f32 b, c, a;
     a = M2C_FIELD(arg2, f32 *, 0x60);
     c = M2C_FIELD(arg2, f32 *, 0x68);
     x = -a;
