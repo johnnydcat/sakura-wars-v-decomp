@@ -5937,11 +5937,11 @@ i=0; p=(BteSyncRecord*)(lbl_804D8ED8+0x1854);
 do {
 u32 state=p->state;
 if(((state==1 && p->flagD) || state==3) && fn_8021864C(p->address,arg0,6)==0) {
-p->type=arg2; p->flagD=1;
+p->flagD=1; p->type=arg2;
 memcpy(p->address,arg0,6);
 if(!p->callback){fn_802E5378((u16)i,0,arg0,0);return;}
-memcpy(event.address,arg0,6);memcpy(event.deviceClass,arg1,3);p->state=2;
-event.type=arg2;event.index=i;
+memcpy(event.address,arg0,6);memcpy(event.deviceClass,arg1,3);
+event.type=arg2;p->state=2;event.index=i;
 p->callback(2,&event);return;
 } i++;p++;
 }while(i<3);
@@ -7792,7 +7792,7 @@ fn_802F16D4(arg1,p+0x24);
 #pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
-#pragma scheduling 602
+#pragma scheduling 7400
 void fn_802EA740(u16 arg0, s32 arg1) {
   M2C_UNK fn_802D5CB0(s32);
   void *fn_802D6360(void *);
