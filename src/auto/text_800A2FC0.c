@@ -131,14 +131,6 @@ void *node=fn_803AF448(parent);
 M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,s32*,0x10)=1; M2C_FIELD(node,f32*,0xC)=value;
 ReleaseValueB5738(node); M2C_FIELD(node,void**,8)=0;
 }
-static inline void *AppendGroupWrappedB5738(void *parent,const char *name) {
-struct {void *p;} node; void *str; s32 len;
-node.p=fn_803AF448(parent);
-M2C_FIELD(node.p,s32*,4)=1; M2C_FIELD(node.p,s32*,0x10)=2;
-ReleaseValueB5738(node.p);
-if(name && *name) {len=strlen(name); if(!name || len<=0) str=0; else str=fn_803ACD98((u8*)node.p+8,(char*)name,len,0); M2C_FIELD(node.p,void**,8)=str;} else M2C_FIELD(node.p,void**,8)=0;
-return node.p;
-}
 static inline void *AppendGroupB5738(void *parent,const char *name) {
 void *node=fn_803AF448(parent); void *str; s32 len;
 M2C_FIELD(node,s32*,4)=1; M2C_FIELD(node,s32*,0x10)=2;
