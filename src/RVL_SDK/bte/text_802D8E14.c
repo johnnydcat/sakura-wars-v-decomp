@@ -11414,7 +11414,7 @@ void fn_802F3EBC(u16 arg0) {
 #pragma push
 #pragma global_optimizer on
 #pragma opt_lifetimes off
-#pragma opt_propagation off
+#pragma opt_common_subs off
 void *fn_802F3ED0(u8 *arg0) {
     void *memcpy(void *, const void *, u32);
     void *fn_802F55A4(u32);
