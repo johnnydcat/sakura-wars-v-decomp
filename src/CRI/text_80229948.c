@@ -26556,6 +26556,7 @@ void fn_8025FE6C(void *arg0) {
     u8 *b;
     s32 stride;
     s32 i;
+    u32 a1, a2, a3, b1, b2, b3;
     u32 x0, x1, x2, x3, y0, y1, y2, y3;
 
     b = M2C_FIELD(arg0, u8 **, 0x28);
@@ -26589,17 +26590,14 @@ void fn_8025FE6C(void *arg0) {
         a -= 1;
         b -= 1;
         for (i = 0; i < 16; i++) {
-            u32 a0, a1, a2, a3, b0, b1, b2, b3;
             __dcbt(b, stride);
-            a0 = M2C_FIELD(a, u32 *, 0);
             a1 = M2C_FIELD(a, u32 *, 4);
             a2 = M2C_FIELD(a, u32 *, 8);
             a3 = M2C_FIELD(a, u32 *, 12);
-            b0 = M2C_FIELD(b, u32 *, 0);
             b1 = M2C_FIELD(b, u32 *, 4);
             b2 = M2C_FIELD(b, u32 *, 8);
             b3 = M2C_FIELD(b, u32 *, 12);
-            x0 = (a0 << 8) | (a1 >> 24); y0 = (b0 << 8) | (b1 >> 24);
+            x0 = (M2C_FIELD(a, u32 *, 0) << 8) | (a1 >> 24); y0 = (M2C_FIELD(b, u32 *, 0) << 8) | (b1 >> 24);
             x1 = (a1 << 8) | (a2 >> 24); y1 = (b1 << 8) | (b2 >> 24);
             x2 = (a2 << 8) | (a3 >> 24); y2 = (b2 << 8) | (b3 >> 24);
             x3 = (a3 << 8) | M2C_FIELD(a, u8 *, 16); y3 = (b3 << 8) | M2C_FIELD(b, u8 *, 16);
@@ -44583,8 +44581,8 @@ static inline s32 IsoSegLenB_8028A7F0(s8 *a, s8 *seps) {
     s32 len = 0;
     s8 c;
     while ((c = *a) != 0) {
-        s8 *s = seps;
         s8 ch;
+        s8 *s = seps;
         while ((ch = *s) != 0) {
             if (c == ch) {
                 return len;
@@ -44661,7 +44659,6 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_802900A0(s32, s32, s32, s32);
     void *fn_80290E2C(s32);
-    s8 *seps;
     u8 *end;
     s32 len;
     u32 parent;
@@ -44671,7 +44668,7 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
     u8 *ent;
     s32 n;
     s32 ret;
-    s8 *name;
+    s8 *seps;
 
     end = (u8 *)arg1 + 0x800;
     cur = end;
@@ -44705,9 +44702,8 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
                 if (index != 1) {
                     arg4++;
                 }
-                name = (s8 *)arg4;
                 seps = (s8 *)&lbl_803D2880[0x27];
-                len = IsoSegLen_8028A7F0(seps, name);
+                len = IsoSegLenB_8028A7F0((s8 *)arg4, seps);
             }
         }
         index++;
