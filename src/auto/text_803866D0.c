@@ -11774,11 +11774,11 @@ void fn_8039E2BC(s32 arg0, s32 arg1) {
 f32 *m=(f32*)arg0, *v=(f32*)arg1;
 f32 t2,c,t1,b,t0,a,y,x;
 y=v[1];
-t0=m[1];
-t1=m[5];
-a=y*t0;
+t1=m[1];
+c=m[5];
+a=y*t1;
 t2=m[9];
-b=y*t1;
+b=y*c;
 x=v[0];
 c=y*t2;
 t0=m[0];
@@ -11797,10 +11797,10 @@ b=y*t1+b;
 t1=m[7];
 c=y*t2+c;
 t2=m[11];
-a=t0+a;
-b=t1+b;
-c=t2+c;
-m[3]=a; m[7]=b; m[11]=c;
+t0=t0+a;
+t1=t1+b;
+t2=t2+c;
+m[3]=t0; m[7]=t1; m[11]=t2;
 }
 #pragma opt_lifetimes reset
 #pragma scheduling reset
