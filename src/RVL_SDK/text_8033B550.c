@@ -15882,7 +15882,7 @@ static inline void SITransferNext2(s32 chan, SiPacket *packets) {
   packet=&packets[chan];
   if(packet->chan!=-1 && *(s64 *)packet->pad18<=(s64)((u64 (*)(void))__OSGetSystemTime)()) {
    if(fn_80359B40(packet->chan,packet->output,packet->outputBytes,packet->input,packet->inputBytes,packet->callback)) {
-          fn_8034B0C0(&((struct { u8 pad[0x30]; } *)((u8 *)Packet_804F72E0+0xC0))[chan]);
+          fn_8034B0C0((u8 *)packets + 0xC0 + chan*0x30);
       packet->chan=-1;
      }
      break;
@@ -16585,6 +16585,7 @@ void fn_8035AE60(void **arg0) {
 
 #pragma global_optimizer reset
 #pragma dont_inline on
+#pragma opt_common_subs off
 void fn_8035AE80(void) {
 extern s32 lbl_80570880,lbl_8057087C,lbl_80570878,lbl_80570874,lbl_80570870,lbl_8057086C,lbl_80570850,lbl_8057084C,lbl_80570848;
 extern u8 lbl_8057088C,lbl_80570888,lbl_80570884;
@@ -16638,6 +16639,7 @@ lbl_80570850=((u32)lbl_80570850+1)%3;
 lbl_8057084C=((u32)lbl_8057084C+1)%3;
 lbl_80570848=((u32)lbl_80570848+1)%3;
 }
+#pragma opt_common_subs reset
 void fn_8035B230(s32 arg0, s32 arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
