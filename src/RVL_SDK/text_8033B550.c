@@ -14967,13 +14967,6 @@ s32 fn_80357C40(void *input, u8 *arg1) {
  return item->dataLength!=0;
 }
 
-static inline void SkipHeader80357DC0(u16 *item, u32 len) {
-    void *memmove(void *, const void *, u32);
-    u16 *src = item;
-    src++;
-    memmove(item, src, len);
-}
-
 #pragma push
 #pragma opt_propagation off
 void fn_80357DC0(u32 arg0) {
