@@ -7133,9 +7133,11 @@ void fn_802E9130(u8 *msg) {
     case 0x5: {
         u8 reason;
         u16 handle;
+        u8 found;
         handle = (p[0xB] + (p[0xC] << 8)) & 0xFFF;
         reason = p[0xD];
-        if (!((u8 (*)(u16, u8))fn_802F35CC)(handle, reason)) {
+        found = ((u8 (*)(u16, u8))fn_802F35CC)(handle, reason);
+        if (!found) {
             ((void (*)(u16, u8))fn_802E5B9C)(handle, reason);
         }
         ((void (*)(u16, u8))fn_802E82E8)(handle, reason);
@@ -8352,6 +8354,8 @@ s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  fn_802E96E8(h);return 1;
 }
 #pragma pop
+#pragma scheduling reset
+#pragma opt_lifetimes reset
 
 void fn_802EC558(void *arg0, u8 *arg1, u32 arg2, u32 arg3, s16 arg4, u16 arg5, u8 arg6, u16 arg7) {
  void fn_802E96E8(void *);
@@ -9458,7 +9462,8 @@ s32 fn_802EEB70(u32 idx) {
     {
         u8 *b2 = base; u8 *p2;
         if (b2[0x400] && idx <= 16 && (p2 = b2 + offset, p2[0])) {
-            p2[12] = 1; fn_802D8E00(p2 + 0x1C);
+            u8 *arg = p2 + 0x1C;
+            p2[12] = 1; fn_802D8E00(arg);
             if (p2[10] == 1) {
                 p2[12] = 1; fn_802EF1FC(idx);
             }
