@@ -17489,7 +17489,7 @@ s32 fn_801A672C(void *arg0) {
     void *var_r3;
     if (M2C_FIELD(arg0, u32 *, 0xB4) & 8) return 1;
     M2C_FIELD(arg0, u32 *, 0xB4) = M2C_FIELD(arg0, volatile u32 *, 0xB4) | 8;
-    temp_r31 = fn_801CD344(M2C_FIELD(arg0, s32 *, 0x21C), 8);
+    temp_r31 = fn_801CD344((Arg801CD344)M2C_FIELD(arg0, s32 *, 0x21C), 8);
     var_r3 = fn_8001787C(0x58);
     if (var_r3 != NULL) var_r3 = fn_801CC8E8(var_r3, arg0, lbl_803C2EF8 + 0x27, temp_r31);
     M2C_FIELD(arg0, void **, 0x4BC) = var_r3;
