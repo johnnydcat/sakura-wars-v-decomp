@@ -30893,7 +30893,7 @@ M2C_UNK fn_8000ECA8(const char *,...);
 M2C_UNK fn_8000ED4C(char *,...);
 extern u8 lbl_80406FD8[];
 extern const char lbl_803C4670[];
-extern f32 lbl_80573868,lbl_8057386C;
+extern F32C801C lbl_80573868,lbl_8057386C;
 extern void *lbl_80570010;
 void *p; s32 parent; s32 parent4;
 fn_800177E8(arg0,arg1);
