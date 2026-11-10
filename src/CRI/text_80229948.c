@@ -1114,9 +1114,6 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
-static inline HookCallback *HookCallbackAt(HookState *state, s32 index) {
-    return &state->callbacks[index];
-}
 static s32 lbl_80460E48[0x46];
 static struct HookSlot s_slots[8][6];
 static HookCallback lbl_804611A0[8];
@@ -38196,8 +38193,8 @@ void fn_8027E224(void *arg0) {
     void fn_8027E31C(void *);
     u8 *temp_r30;
     s32 *temp_r29;
-    s32 temp_r3;
-    u8 *temp_r4;
+    struct { s32 value; } index;
+    s32 temp_r4;
     s32 var_r5;
     s32 var_r6;
     s32 var_r0;
@@ -38205,8 +38202,8 @@ void fn_8027E224(void *arg0) {
 
     temp_r29 = &M2C_FIELD(arg0, s32 *, 0x2674);
     temp_r30 = M2C_FIELD(arg0, u8 **, 0x2670);
-    temp_r3 = fn_80270BDC((s32) arg0);
-    if (temp_r3 == 0) {
+    index.value = fn_80270BDC((s32) arg0);
+    if (index.value == 0) {
         var_r5 = 0;
         if (M2C_FIELD(temp_r30, s32 *, 0xDAC) <= 0) {
             if (temp_r29[1] == -3) {
@@ -38216,11 +38213,11 @@ void fn_8027E224(void *arg0) {
             }
             if (var_r6 >= 0) {
                 var_r0 = -1;
-                temp_r4 = (u8 *) arg0 + 0x1FD8;
-                temp_r3 = M2C_FIELD((s32) arg0 + M2C_FIELD(arg0, s32 *, 0x1FEC) * 0x74, s32 *, 0x1408);
-                temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
-                if (temp_r3 >= 0) {
-                    var_r0 = temp_r3;
+                temp_r4 = (s32) arg0 + 0x1FD8;
+                index.value = M2C_FIELD((s32) arg0 + M2C_FIELD(arg0, s32 *, 0x1FEC) * 0x74, s32 *, 0x1408);
+                index.value = M2C_FIELD(temp_r4 + index.value * 0x44, s32 *, 0x20);
+                if (index.value >= 0) {
+                    var_r0 = index.value;
                 }
                 if (var_r0 != -1) {
                     M2C_FIELD(temp_r30, s32 *, 0xDAC) = var_r6 + var_r0;
