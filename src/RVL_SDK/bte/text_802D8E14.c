@@ -13776,6 +13776,7 @@ void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 #pragma scheduling on
 #pragma push
 #pragma schedule_z off
+inline void bta_set_state_9D34(M2C_UNK cb, u8 state) { M2C_FIELD(cb, u8 *, 0x6c) = state; }
 void fn_802F9D34(M2C_UNK obj,M2C_UNK arg1,s16 *arg2){
 
 extern u8 lbl_804DC788[],lbl_8041F388[],lbl_8041F238[];
