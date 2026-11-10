@@ -7,11 +7,6 @@ static inline s32 SwapTag(s32 tag) {
     return __lwbrx(&v, 0);
 }
 
-static inline u32 SwapTagU(u32 tag) {
-    u32 v = tag;
-    return __lwbrx(&v, 0);
-}
-
 #pragma opt_propagation off
 void fn_80157B44(void) {
     extern s32 lbl_80402800[];
