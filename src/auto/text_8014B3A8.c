@@ -3606,14 +3606,16 @@ static inline void fn_80151B28_digits(void *arg0, s16 *arg1, s32 arg3, s32 n) {
     s16 *p;
     s16 i;
 
+    s32 rem = arg3;
+
     div = fn_803819B8(10, n - 1);
     for (i = 0, p = arg1; i < (s16)n; i++, p++) {
-        *p = (s16)arg3 / div;
+        *p = (s16)rem / div;
         if ((u16)*p > 9) {
             fn_8014BF38(arg0, (s32)(lbl_803BFFA0 + 0xEB), i, arg1[i]);
             return;
         }
-        arg3 -= (s16)(div * *p);
+        rem -= (s16)(div * *p);
         div /= 10;
     }
 }
