@@ -14,7 +14,7 @@ typedef struct {
     s32 unk4;
     s32 unk8;
 } Msg800988B0;
-typedef Msg800988B0 *MsgArg988BE0;
+typedef const Msg800988B0 *MsgArg988BE0;
 
 extern u8 lbl_803EB1E8[];
 #pragma push
