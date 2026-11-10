@@ -3543,6 +3543,13 @@ void fn_80168898(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
+static inline void *Mgr801688D0(void) {
+    extern void *lbl_8056FF88;
+    void *v;
+    v = lbl_8056FF88;
+    return v;
+}
+
 #pragma use_lmw_stmw on
 #pragma push
 #pragma opt_propagation off
