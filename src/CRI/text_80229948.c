@@ -856,6 +856,11 @@ extern u8 lbl_803D27E8[];
 s32 fn_80289840(s32, s32, void *, void *);
 typedef struct CriPair { s32 a, b; } CriPair;
 typedef struct CriTriple { s32 a, b, c; } CriTriple;
+static inline void CopyTripleWords_80271E20(s32 *dst, const s32 *src) {
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+}
 typedef struct CriHeaderState {
  u8 pad[0x349];
  u8 ready;
@@ -4707,12 +4712,12 @@ static inline void CriFinish8022F270(void *arg0) {
 typedef struct Zero8022F2E8 { s32 v; } Zero8022F2E8;
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
- s32 zero;
+ Zero8022F2E8 zero;
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
- zero = 0;
- M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,u8 *,2)=(u8)zero; M2C_FIELD(arg0,s32 *,0x28)=zero;
+ zero.v = 0;
+ M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,u8 *,2)=(u8)zero.v; M2C_FIELD(arg0,s32 *,0x28)=zero.v;
  fn_802371E0(); fn_802371E4(); fn_802371DC();
  if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
  M2C_FIELD(arg0,u8 *,0x4C)=1;
@@ -10197,8 +10202,8 @@ s32 fn_8023C3CC(s32 arg0) {
  void fn_8023C6DC(void *,void *);
  void fn_8023C7D0(void *,void *,void *);
  void fn_8023C960(void *,void *,void *,void *,void *);
- u8 *self=(u8 *)arg0;
  s32 status;
+ u8 *self=(u8 *)arg0;
  if(!M2C_FIELD(self,void **,0x350)) return -1;
  status=fn_8023B5D8(M2C_FIELD(self,void **,0x350));
  if(status==-1) return -1;
@@ -17198,8 +17203,8 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
             u32 a, b, c, d;
             a=lut[src[0]]; b=lut[src[1]]; c=lut[src[2]]; d=lut[src[3]];
             dest[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            dest[1] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
             src += 4;
+            dest[1] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
             r1 = src + stride;
             r2 = r1 + stride;
             r3 = r2 + stride;
@@ -28708,29 +28713,10 @@ forward+=8;
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 void fn_8026B588(f64 *arg0, f64 *arg1, f64 *mtx) {
-    extern const f64 lbl_803D1640[];
-    f64 tmp[64];
-    s32 i, j, k;
-    f64 sum;
-
-    for (i = 0; i < 8; i++) {
-        for (j = 0; j < 8; j++) {
-            sum = lbl_803D1640[0];
-            for (k = 0; k < 8; k++) {
-                sum += mtx[k * 8 + j] * arg0[i * 8 + k];
-            }
-            tmp[i * 8 + j] = sum;
-        }
-    }
-    for (i = 0; i < 8; i++) {
-        for (j = 0; j < 8; j++) {
-            sum = lbl_803D1640[0];
-            for (k = 0; k < 8; k++) {
-                sum += mtx[k * 8 + j] * tmp[k * 8 + i];
-            }
-            arg1[j * 8 + i] = sum;
-        }
-    }
+extern const f64 lbl_803D1640[];
+f64 tmp[64]; s32 i,k; struct {s32 n;} col; f64 sum;
+for(i=0;i<8;i++) for(col.n=0;col.n<8;col.n++) {sum=lbl_803D1640[0];for(k=0;k<8;k++) sum+=mtx[k*8+col.n]*arg0[i*8+k];tmp[i*8+col.n]=sum;}
+for(i=0;i<8;i++) for(col.n=0;col.n<8;col.n++) {sum=lbl_803D1640[0];for(k=0;k<8;k++) sum+=mtx[k*8+col.n]*tmp[k*8+i];arg1[col.n*8+i]=sum;}
 }
 
 #pragma dont_inline off
@@ -42684,17 +42670,19 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_r11;
     s32 temp_r31;
     s32 temp_r9;
+    u32 temp_r5;
+    u32 temp_r8;
 
     temp_r10 = arg2 / 2 * 2;
-    temp_r31 = temp_r10 / 2;
     temp_r11 = arg1 / 2 * 2;
+    temp_r31 = temp_r10 / 2;
     temp_r9 = temp_r11 / 2;
-    y = (temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4));
-    yh = M2C_FIELD(arg0, s32 *, 0xC) - temp_r10;
-    u = (temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14));
-    uh = M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31;
-    v = (temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24));
-    vh = M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31;
+    y = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
+    yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - temp_r10);
+    u = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)));
+    uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31);
+    v = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
+    vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
     M2C_FIELD(arg0, s32 *, 4) = y;
     M2C_FIELD(arg0, s32 *, 0xC) = yh;
     M2C_FIELD(arg0, s32 *, 0x14) = u;
@@ -43134,8 +43122,8 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     arg0[21] = arg2;
     arg0[22] = -1;
     arg0[25] = 0;
-    arg0[0] = 1;
-    return;
+    if ((arg0[0] = 1)) {
+    }
 }
 #pragma pop
 void fn_80287BC4(s32 *arg0) {
@@ -47591,7 +47579,7 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  s32 hash=0;
  s32 n=strlen(arg0);
  s32 j,i,k;
- s32 ch;
+ s8 ch;
  u32 v;
  u8 hi,lo,mid;
  for(i=0;i<n;i++) {
