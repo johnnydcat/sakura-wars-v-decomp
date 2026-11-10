@@ -185,11 +185,6 @@ for(i=0;i<16;i++,p+=0x88)
 if((p[0x76]&0x80) && fn_8021864C(p+0x1c,address,6)==0) return p;
 return 0;
 }
-static inline void BtmClearStoredE0BAC(u8 *p, s32 address) {
-s32 fn_802E26BC(s32, s32);
-p[0x76]=0;
-fn_802E26BC(address,0);
-}
 #pragma pop
 extern u8 lbl_8041BFCC[],lbl_8041C01C[];
 #pragma push
@@ -3829,9 +3824,11 @@ return 1;
 #pragma opt_lifetimes off
 u8 fn_802E0BAC(s32 arg0) {
     s32 fn_802E26BC(s32, s32);
-    u8 *p = BtmFindStoredDeviceE0BAC((void *)arg0);
+    s32 a = arg0;
+    u8 *p = BtmFindStoredDeviceE0BAC((void *)a);
     if (p == NULL) return 0;
-    fn_802E26BC(arg0, (p[0x76] = 0));
+    p[0x76] = 0;
+    fn_802E26BC(a, 0);
     return 1;
 }
 #pragma pop
@@ -4384,14 +4381,10 @@ s32 fn_802E1F6C(s32 arg0) {
 #pragma scheduling 750
 void fn_802E2024(u8 *arg0,s32 arg1) {
  M2C_UNK fn_802D8E00(void*);
- void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x5A8);
+ s32 callback=M2C_FIELD(lbl_804D8ED8,s32*,0x5A8);
  fn_802D8E00(lbl_804D8ED8+0x590);
- M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x5A8)=NULL;
- if(callback!=NULL) {
-  void *data=NULL;
-  if(arg0[0]==0) {callback(&arg0[1]); return;}
-  callback(data);
- }
+ M2C_FIELD(lbl_804D8ED8,s32*,0x5A8)=0;
+ if(callback!=0) {if(arg0[0]==0)((void(*)(void*))callback)(&arg0[1]);else ((void(*)(void*))callback)(NULL);}
 }
 s32 fn_802E20B0(void (*arg0)(u8 *, u8 *)) {
     extern u8 lbl_804D8ED8[];
@@ -8190,7 +8183,22 @@ return 0;
 }
 #pragma pop
 #pragma scheduling 7450
-s32 fn_802EBCB4(u8 *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=9;p->offset=0;p->data[0]=12;p->data[1]=4;p->data[2]=6;p->data[3]=a[5];p->data[4]=a[4];p->data[5]=a[3];p->data[6]=a[2];p->data[7]=a[1];p->data[8]=a[0];fn_802E96E8(p);return 1;}
+s32 fn_802EBCB4(u8 *a){
+ void *fn_802D5BC0(s32);void fn_802E96E8(void*);
+ BteCommandHeader *p;
+ u8 *pp;
+ s32 i;
+ if ((p = fn_802D5BC0(2)) == NULL) return 0;
+ pp = (u8 *)(p + 0) + 8;
+ p->len = 9;
+ p->offset = 0;
+ *pp++ = 12;
+ *pp++ = 4;
+ *pp++ = 6;
+ for (i = 0; i < 6; i++) *pp++ = a[5 - i];
+ fn_802E96E8(p);
+ return 1;
+}
 #pragma scheduling reset
 
 #pragma scheduling 7400
