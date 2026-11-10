@@ -5984,7 +5984,7 @@ fn_802E5378(3,13,arg0,0);
 
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 7450
+#pragma scheduling 604
 void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
     extern u8 lbl_804D8ED8[];
     s32 fn_8021864C(void *, void *, s32);
@@ -11413,8 +11413,9 @@ void fn_802F3C40(u16 arg0, void *arg1) {
  if(!active || p[0x5A]==1) {
  M2C_FIELD(p,u16*,0x34)=quota; M2C_FIELD(p,u16*,0x36)=quota;
  } else {M2C_FIELD(p,u16*,0x34)=3; M2C_FIELD(p,u16*,0x36)=3;}
- n=M2C_FIELD(p,u16*,0x3A)=M2C_FIELD(p,u16*,0x34)*120/100;
- M2C_FIELD(p,u16*,0x3C)=n>3 ? n-3 : 0;
+ n=M2C_FIELD(p,u16*,0x34)*120/100;
+ M2C_FIELD(p,u16*,0x3A)=n;
+ M2C_FIELD(p,u16*,0x3C)=n>3 ? n-3 : (u16)0;
  M2C_FIELD(p,u16*,0x3E)=n+2;
  if(lbl_804DBFA0[0]>=5) fn_802D8840((void*)0x80004,lbl_8041E768,(u16)i,p[0x5A],M2C_FIELD(p,u16*,0x36),M2C_FIELD(p,u16*,0x3A),M2C_FIELD(p,u16*,0x3C),M2C_FIELD(p,u16*,0x3E));
  }
@@ -14792,14 +14793,14 @@ fn_802FD638(arg0,(s32)buffer);
 void fn_802FBB48(void *arg0,s32 arg1,void *arg2) {
 u8 fn_802FCEBC(u16,u8 *,u8);
 M2C_UNK fn_802FD638(void *,s32);
-s32 cr;
-u8 flag;
+s32 enabled;
+u32 flag;
 u8 credits;
 u8 *data;
 BtePacket *p=arg2;
-cr=1;
-if(!M2C_FIELD(arg0,u8 *,0x6D))cr=0;
-flag=cr<<1;
+enabled=1;
+if(M2C_FIELD(arg0,u8 *,0x6D)==0)enabled=0;
+flag=(enabled<<1)&0xFE;
 p->offset-=3;
 if(p->length>127)p->offset--;
 if(arg1)credits=(u8)p->layer;
