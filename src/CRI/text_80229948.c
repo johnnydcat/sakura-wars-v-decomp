@@ -15727,11 +15727,6 @@ void fn_80248F88(void) {
     ((volatile s32 *) base)[0x10]++;
 }
 
-static inline volatile s32 *CriSettings8024909C(void) {
-    extern volatile s32 lbl_80462198[];
-    return (volatile s32 *) lbl_80462198 + 4;
-}
-
 void fn_80249034(void) {
     s32 fn_80353450();
     M2C_UNK fn_80354340(void *);
