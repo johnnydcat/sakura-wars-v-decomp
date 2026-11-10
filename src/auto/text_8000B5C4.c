@@ -655,10 +655,6 @@ static inline int SwapGE_80035C10(u32 b, u32 a) {
     return ABDA_SWAP32(a) >= ABDA_SWAP32(b);
 }
 
-static inline f32 Span_80035C10(f32 a, f32 b) {
-    return a - b;
-}
-
 static inline u32 SwapU32p_8004747C(void *p) {
     return __lwbrx(p, 0);
 }
