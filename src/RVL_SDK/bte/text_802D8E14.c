@@ -6459,8 +6459,6 @@ void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
 #pragma global_optimizer off
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
-#pragma push
-#pragma scheduling 603
 s32 fn_802E6800(void *arg0, u8 arg1, void *arg2, void *arg3) {
 void *fn_802E0ED0(void*); void *fn_802E0CF8(void*);
 s32 fn_802ED2AC(u8); void *memcpy(void*,const void*,u32); s32 fn_802ECD38(u8); s32 fn_802EC068(u16); u8 fn_802EB864(void*,s32,u8,u8,s32,s32);
