@@ -1545,6 +1545,7 @@ static inline s32 VISetRegsBA380(u8 *base) {
     extern u32 lbl_805702A8;
     u64 fn_80215E54(u64, int);
     s32 regIndex;
+    u8 *hv;
     if (!(lbl_80570280 == 1 && VIGetCurrentFieldEvenOdd() == 0)) {
         while (*(volatile u64 *)&lbl_80570288) {
             regIndex = VICntlzd(*(volatile u64 *)&lbl_80570288);
