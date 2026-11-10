@@ -8119,6 +8119,7 @@ s32 fn_803119E0(void) {
 #pragma global_optimizer on
 void GXSetCPUFifo(void *arg0) {
     typedef struct { u32 w[8]; u8 wrap, bind_cpu, bind_gp, pad; } FifoCopy;
+    extern void *__GXData;
     extern u8 lbl_804E6A84[];
     extern u8 lbl_805705E8,lbl_80570600;
     extern void *__piReg;
