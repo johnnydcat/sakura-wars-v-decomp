@@ -773,14 +773,19 @@ M2C_FIELD(current,void (**)(void *),8)(current);
 }
 }
 
-void fn_80294320(void) {
-void *node; void *current; void *p;
-p=fn_802939F0();
-node=M2C_FIELD(p,void **,0xC);
+static inline void CallAllNodes80294320(void) {
+void *current;
+void *node=M2C_FIELD(fn_802939F0(),void **,0xC);
 while((void *)(fn_802939F0()+0xC)!=node){
-current=node; node=M2C_FIELD(node,void **,0);
+current=node; node=*(void **)node;
 M2C_FIELD(current,void (**)(void *),8)(current);
 }
+}
+
+void fn_80294320(void) {
+void *p;
+p=fn_802939F0();
+CallNodes80294320(M2C_FIELD(p,void **,0xC));
 if(M2C_FIELD(fn_802939F0(),void (**)(void *),0x14)!=NULL){
 p=fn_802939F0();
 M2C_FIELD(p,void (**)(void *),0x14)(p);
