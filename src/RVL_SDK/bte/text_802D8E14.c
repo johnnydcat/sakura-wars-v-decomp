@@ -14005,13 +14005,9 @@ break;
 #pragma push
 #pragma opt_propagation off
 typedef struct BteStateA3AC { u8 pad[0x68]; u8 state; u8 pad69[3]; void *connection; } BteStateA3AC;
-static inline void fn_802FA3AC_reset(void *p, void *arg0) {
-void fn_802F784C(void *,s32,u32,s32);
-M2C_FIELD(arg0,u8*,0x68)=0;
-fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(p,u16*,0x6a),1);
-}
 #pragma optimization_level 4
 #pragma global_optimizer on
+#pragma dont_inline off
 void fn_802FA3AC(void *arg0,u32 arg1,void *arg2) {
 extern u8 lbl_804DC788[],lbl_8041F494[],lbl_8041F514[];
 void fn_802FD418(void *);
@@ -14052,9 +14048,7 @@ fn_802FB924(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd));
 break;
 case 4: fn_802D5CB0((s32)arg2);break;
 case 5:
-p=M2C_FIELD(arg0,void**,0x6c);
-M2C_FIELD(arg0,u8*,0x68)=0;
-fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(p,u16*,0x6a),1);
+fn_802FA3AC_reset(M2C_FIELD(arg0,void**,0x6c),arg0);
 break;
 default:
 invalid:
