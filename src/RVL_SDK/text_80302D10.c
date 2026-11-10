@@ -363,13 +363,13 @@ typedef struct Locale {
 
 static inline BOOL isSame(s8 *path, s8 *name) {
     extern Locale lbl_8040B970;
-    struct {s8 *p;} cursor;
+    s8 *cursor;
     struct {s32 value;} first;
     s32 b;
     BOOL big;
-    cursor.p = name;
-    while (*cursor.p != '\0') {
-        first.value = *cursor.p++;
+    cursor = name;
+    while (*cursor != '\0') {
+        first.value = *cursor++;
         big = TRUE;
         if ((u32)first.value <= 0xFF) big = FALSE;
         first.value = big ? first.value : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[first.value];
