@@ -2429,7 +2429,7 @@ s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format,
             {
                 print_format temp;
                 temp = format_spec;
-                if ((char_ptr = double2hex(&buffer[0x200], &temp, dvalue)) == 0) goto fail;
+                if ((char_ptr = double2hex(&buffer[0x200], DOUBLE2HEX_ARG(temp), dvalue)) == 0) goto fail;
             }
             length = &buffer[0x1FF] - char_ptr;
             break;
