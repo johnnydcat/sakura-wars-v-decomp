@@ -7391,11 +7391,11 @@ void fn_802E9950(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling 750
 void fn_802E99DC(u8 *arg0) {
- BteFlowSpec spec;
- u8 status=arg0[0];
  u16 handle;
+ u8 status;
+ BteFlowSpec spec;
+ status=arg0[0];
  handle=arg0[1]+(arg0[2]<<8);
  M2C_FIELD(&spec,u8*,0)=arg0[3];
  M2C_FIELD(&spec,u8*,1)=arg0[4];
@@ -14664,7 +14664,7 @@ M2C_FIELD(buffer,u16*,4)=9;
 p[1]=0x3F;
 p[0]=(flag|1)|((arg1&255)<<2);
 p[2]=1;
-p[3]=fn_802FCEBC(3,p,0x3F);
+p[3]=fn_802FCEBC(3,p,p[1]);
 M2C_FIELD(buffer,u16*,2)=4;
 fn_802FD638(arg0,(s32)buffer);
 }
