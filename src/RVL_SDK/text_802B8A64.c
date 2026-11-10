@@ -3523,9 +3523,9 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
- info=base+0x418;
- info[0]=lbl_8057032C;
- if(M2C_FIELD(info,u32*,4)==fn_802BECB0()) {
+ base[0x418]=lbl_8057032C;
+ {u32 crc=fn_802BECB0();info=base+0x418;
+ if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
  u16 first=v[0];
@@ -3543,6 +3543,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  }
  }
  lbl_80570310=1;
+ }
  }
  }
 }
@@ -11143,7 +11144,7 @@ L_802D551C:
 
 #pragma global_optimizer on
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 #pragma opt_lifetimes off
 void fn_802D5530(u8 index,u32 size,u16 count,u8 *buffer){
 u16 i;u8 *last=0;
@@ -12316,9 +12317,9 @@ extern u8 lbl_80570419,lbl_80570424;
 extern u32 lbl_80570420,lbl_8057041C;
 extern s32 lbl_80570428,lbl_8057042C,lbl_8056F6A4,lbl_8056F6A0;
 extern u8 lbl_8056F6A8[4],lbl_8056F6AC[4];
-s32 handle;
-u32 vid,pid;
 u32 mode;
+u32 vid,pid;
+s32 handle;
 u8 *state;
 u8 pool;
 memset(lbl_804D5140,0,0x4c);
@@ -12347,8 +12348,9 @@ state[0x13]=0;
 pid=M2C_FIELD(state,u32*,0x18);
 vid=M2C_FIELD(state,u32*,0x14);
 if(lbl_80570420==1){
-if(lbl_8057041C==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,vid,pid);
-else if(lbl_8057041C==1)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
+mode=lbl_8057041C;
+if(mode==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,vid,pid);
+else if(mode==1)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
 }else handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
 if(handle>=0)lbl_8056F6A4=handle;
 if(handle<0)return;
