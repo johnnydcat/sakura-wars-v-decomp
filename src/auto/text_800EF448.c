@@ -7764,7 +7764,6 @@ void *fn_800FAF68(void *arg0) {
     return arg0;
 }
 #pragma pop
-#pragma scheduling reset
 void fn_800FB234(s32 arg0) {
     M2C_UNK fn_801B3A84(s32, s32);
     M2C_UNK fn_801A0DC8(s32, s32);
