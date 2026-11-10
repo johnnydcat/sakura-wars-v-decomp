@@ -1298,6 +1298,15 @@ T *next=(T*)cur->next;
 cur->notify(begin,end);
 return next;
 }
+template <class T> static inline void NotifyRangeAggregateT(s32 begin, s32 end) {
+struct Iterator { T *p; } node;
+node=*(Iterator *)&GetRangeList()->next;
+while(node.p!=(T*)&GetRangeList()->next) {
+T *cur=node.p;
+node=*(Iterator *)&node.p->next;
+cur->notify(begin,end);
+}
+}
 template <class T> static inline void NotifyRangeNodesAdvT(s32 begin, s32 end) {
 T *node=(T*)GetRangeList()->next;
 while(node!=(T*)&GetRangeList()->next) node=NotifyAdvanceT<T>(node,begin,end);
