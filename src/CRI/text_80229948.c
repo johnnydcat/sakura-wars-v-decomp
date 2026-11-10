@@ -497,6 +497,10 @@ number.words[0]=0x43300000;
 number.words[1]=(u32)value ^ 0x80000000;
 return (f32)(number.d-lbl_803CC7C0);
 }
+static inline f32 CriConvSample3CD28(CriIntFloat80231BE4 *u,s32 value) {
+u->words[1]=(u32)value ^ 0x80000000;
+return (f32)(u->d-lbl_803CC7C0);
+}
 #pragma pop
 extern const f64 lbl_803CB468[];
 extern const u8 lbl_803CB460[];
@@ -10304,7 +10308,7 @@ void fn_8023C960(void *arg0,void *arg1,void *arg2,void *arg3,void *arg4) {
 #pragma dont_inline off
 #pragma use_lmw_stmw off
 void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32 arg6) {
-extern const f32 lbl_803CC7B8;extern s32 lbl_80411EC0[];
+extern s32 lbl_80411EC0[];
 s32 count=M2C_FIELD(arg1,s32*,4),bands=M2C_FIELD(arg1,s32*,16),bound=M2C_FIELD(arg1,s32*,20);
 u8 *table=M2C_FIELD(arg1,u8**,24);
 s32 band,channel,offset=0;u8 *scaleBase=(u8*)arg3+(arg4<<7);
