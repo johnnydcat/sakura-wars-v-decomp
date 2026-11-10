@@ -3541,8 +3541,7 @@ s32 fn_80243798(void *);
 s32 fn_8024385C(void *);
 void *fn_80234EA0(s32,s32,s32,s32);
 void fn_8023559C(void *,s32,s32);
- typedef void *Arg8022D9F4;
- void fn_8022D9F4(Arg8022D9F4,s32 *,s32 *,s32 *);
+ 
 u8 *self;
 s32 a,b,c,i;
 void *first=values[0];
