@@ -12278,7 +12278,7 @@ fn_802F3974(arg0,0,packet);
 #pragma opt_loop_invariants on
 #pragma opt_lifetimes on
 #pragma opt_dead_code on
-#pragma scheduling 750
+#pragma scheduling 7400
 void fn_802F6508(void *arg0, s32 arg1, Arg6508P arg2, Arg6508L arg3) {
 void fn_802F3974(void*,s32,void*); void *fn_802F5644(u16,s32,s32,s32);
 u16 max; u8 *p,*out; s32 i;
