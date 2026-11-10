@@ -4,7 +4,7 @@
 extern u8 lbl_803E8C10[];
 
 static inline u32 ChunkSwap32(u32 value) { return (__rlwinm(value,24,16,23) | (value>>24)) | (__rlwinm(value,8,8,15) | (value<<24)); }
-static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+(offset+p); }
+static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return (u8*)(size+(offset+(u32)p)); }
 static inline u32 ChunkSize(u8 *p) { u32 size=M2C_FIELD(p,u32*,4),offset=M2C_FIELD(p,u32*,8);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+offset; }
 static inline u8 *ChunkPayload(u8 *p) { return p+ChunkSwap32(M2C_FIELD(p,u32*,8)); }
 
@@ -247,7 +247,7 @@ void *fn_800A8C9C();void *fn_800A8D38(void*,s32,s32,s32);void fn_8009429C(void*,
 void fn_800179FC(void*,void*,...);void fn_8037EDD0(void*,void*,s32);
 extern M2C_UNK lbl_803E8AF8[25];
 
-u8 *chunk;
+u8 *end,*chunk;
 u8 *messages=(u8*)lbl_803E8AF8;
 s32 resultError,resultEarly,resultDone;
 u32 v0,v1;f32 f0,f1,f2,f3,f4,f5;u32 v2,v3,a,b,c,d;f32 f6,f7;
@@ -312,8 +312,7 @@ pal16:M2C_FIELD(obj,s32*,0x528)=16;goto palEnd;
 pal256:M2C_FIELD(obj,s32*,0x528)=256;
 palEnd:;
 }
-chunk=header+M2C_FIELD(header,s32*,4);
-{u8 *end=ChunkNext(M2C_FIELD(obj,u8**,0x540));
+chunk=header+M2C_FIELD(header,s32*,4);end=ChunkNext(M2C_FIELD(obj,u8**,0x540));
 for(;chunk<end;chunk=ChunkNext(chunk)){
 flags=M2C_FIELD(chunk,u32*,0);
 if(flags==0x4d444347)goto graphic;
@@ -361,7 +360,6 @@ M2C_FIELD(node,s32*,12)=0;M2C_FIELD(node,void**,16)=M2C_FIELD(obj,void**,0xd4);M
 M2C_FIELD(obj,s32*,0xe4)++;
 }continue;
 unknown:fn_800179FC(obj,messages+0x78);break;
-}
 }
 M2C_FIELD(obj,s32*,0x58)++;break;
 case 21:
@@ -445,6 +443,7 @@ void fn_8007DF10(void *arg0) {
     void fn_8009429C(void *, s32 *);
     void fn_800179FC(void *, void *, ...);
     extern u8 lbl_803E8B5C[];
+    void *mdcg;
     s32 sp64, sp60, sp5C, sp58, sp54, sp50, sp4C;
     u32 v0, v1;
     f32 f0, f1, f2, f3, f4, f5;
@@ -564,10 +563,10 @@ void fn_8007DF10(void *arg0) {
                         if (id2 == M2C_FIELD(q, s16 *, 2)) break;
                     }
                     if (j == M2C_FIELD(p, s32 *, 8)) break;
-                    chunk = fn_800A8D38((u8 *) p + M2C_FIELD(p, u32 *, 0), 0x4D444347, j, 0);
+                    mdcg = fn_800A8D38((u8 *) p + M2C_FIELD(p, u32 *, 0), 0x4D444347, j, 0);
                     p = fn_8001787C(0x50);
                     if (p != NULL) {
-                        p = fn_800AC25C(p, arg0, chunk);
+                        p = fn_800AC25C(p, arg0, mdcg);
                     }
                     found = p;
                     break;
