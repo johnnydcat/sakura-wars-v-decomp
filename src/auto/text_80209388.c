@@ -2904,8 +2904,6 @@ void fn_802104E4(void *arg0) {
     }
 }
 
-#pragma opt_lifetimes off
-#pragma opt_propagation off
 void fn_802105AC(VarObj802105AC *arg0) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     extern char lbl_803C962C[];
