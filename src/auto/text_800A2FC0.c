@@ -1,6 +1,26 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 typedef const void *Arg800B4E48T;
+static inline void ResetMatrix800EC114(void) {
+    extern void *lbl_805709A0;
+    extern const f32 lbl_80572328;
+    M2C_UNK fn_80362950(void *);
+    s32 fn_80362980(void *);
+    M2C_UNK fn_8039E28C(...);
+    M2C_UNK fn_8039E338(void *, void *, void *);
+    s32 sp8[4];
+    void *m;
+    fn_80362950(lbl_805709A0);
+    fn_80362980(lbl_805709A0);
+    fn_8039E28C();
+    m = (void *) fn_80362980(lbl_805709A0);
+    M2C_FIELD(sp8, s32 *, 8) = 0;
+    sp8[0] = 0;
+    sp8[1] = 0;
+    sp8[3] = 0;
+    M2C_FIELD(sp8, f32 *, 8) = lbl_80572328;
+    fn_8039E338(m, m, sp8);
+}
 typedef const f32 F32_71F78;
 void fn_800C6094(void *);
 #pragma push
@@ -5129,16 +5149,15 @@ extern "C" void fn_800ABB80(void *arg0) {
     u32 magic;
     u8 *p;
     u32 nextSize, nextOffset;
-    u8 *flags;
     u16 v;
     s32 swapped;
-    u8 *d;
     u32 finalSize, finalOffset;
     u32 used;
     void *obj;
     u8 *dest;
     u32 destOffset, sourceOffset, sourceSize;
     u8 *source;
+    u8 *flags;
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x80000000)) {
         return;
@@ -18215,10 +18234,11 @@ extern "C" void fn_800C7790(s32, s32, s32);
 extern "C" M2C_UNK fn_8036C3AC();
 extern "C" M2C_UNK fn_80373900();
 extern "C" s32 fn_800C6EC8(void *arg0);
+#pragma cplusplus on
 extern "C" s32 fn_800C6EC8(void *arg0) {
     extern s32 lbl_8056FE9C, lbl_8056FEA0;
     extern F32_71F78 lbl_80571F78;
-    void *item, *group, *entry, *tmp, *g2, *data;
+    void *group, *item, *entry, *tmp, *g2, *data;
     f32 save;
     s32 flag, index, key, idx;
 
@@ -18347,6 +18367,7 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
     }
     return 1;
 }
+#pragma cplusplus off
 #pragma cplusplus off
 
 s32 fn_800C7494(void *arg0, void *arg1) {
@@ -36657,7 +36678,10 @@ s32 fn_800BA140(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
                     + M2C_FIELD(entry, f32 *, 4);
     }
 done:
-    return (fade >= M2C_FIELD(arg0, f32 *, 0x98)) ? count : count;
+    if (fade >= M2C_FIELD(arg0, f32 *, 0x98)) {
+        return count;
+    }
+    return count;
 }
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
@@ -36689,7 +36713,8 @@ void fn_800CFB4C(void *arg0) {
     extern const f32 lbl_80572044;
     extern const f32 lbl_80572048;
     extern const f32 lbl_8057204C;
-    u8 *tbl = (u8 *)lbl_803ECFA0;
+    s32 *tbl = lbl_803ECFA0;
+    s32 *src;
     s32 dir;
     s32 v;
     s32 saved;
@@ -36721,7 +36746,11 @@ void fn_800CFB4C(void *arg0) {
             if (dir != 0) {
                 fn_800D17D4(arg0);
                 fn_800D0CD0(arg0, 4);
-                { const Triple *state=(const Triple*)(tbl+0x30); M2C_FIELD(arg0,s32*,0x38)=state->unk4; M2C_FIELD(arg0,s32*,0x34)=state->unk0; M2C_FIELD(arg0,s32*,0x3C)=state->unk8; M2C_FIELD(arg0,s32*,0x4C)=0; }
+                src = (s32 *)((u8 *)tbl + 0x30);
+                M2C_FIELD(arg0, s32 *, 0x38) = src[1];
+                M2C_FIELD(arg0, s32 *, 0x34) = src[0];
+                M2C_FIELD(arg0, s32 *, 0x3C) = src[2];
+                M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 return;
             }
         }
@@ -36903,7 +36932,11 @@ void fn_800CFB4C(void *arg0) {
                 fn_800D17D4(arg0);
                 fn_8000CD34(1, 0, 0);
                 fn_800D0CD0(arg0, 3);
-                { const Triple *state=(const Triple*)(tbl+0x3C); M2C_FIELD(arg0,s32*,0x38)=state->unk4; M2C_FIELD(arg0,s32*,0x34)=state->unk0; M2C_FIELD(arg0,s32*,0x3C)=state->unk8; M2C_FIELD(arg0,s32*,0x4C)=0; }
+                src = (s32 *)((u8 *)tbl + 0x3C);
+                M2C_FIELD(arg0, s32 *, 0x38) = src[1];
+                M2C_FIELD(arg0, s32 *, 0x34) = src[0];
+                M2C_FIELD(arg0, s32 *, 0x3C) = src[2];
+                M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572044;
                 return;
             }
@@ -36911,7 +36944,11 @@ void fn_800CFB4C(void *arg0) {
             fn_800D17D4(arg0);
             fn_8000CD34(2, 0, 0);
             fn_800D0CD0(arg0, 4);
-            { const Triple *state=(const Triple*)(tbl+0x48); M2C_FIELD(arg0,s32*,0x38)=state->unk4; M2C_FIELD(arg0,s32*,0x34)=state->unk0; M2C_FIELD(arg0,s32*,0x3C)=state->unk8; M2C_FIELD(arg0,s32*,0x4C)=0; }
+            src = (s32 *)((u8 *)tbl + 0x48);
+            M2C_FIELD(arg0, s32 *, 0x38) = src[1];
+            M2C_FIELD(arg0, s32 *, 0x34) = src[0];
+            M2C_FIELD(arg0, s32 *, 0x3C) = src[2];
+            M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         }
         break;
     }
