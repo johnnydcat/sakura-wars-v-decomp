@@ -2963,10 +2963,10 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 a;
-    u16 b;
     u16 spA;
     u16 sp8;
+    u16 a;
+    u16 b;
     s32 i;
     u16 *p;
 
@@ -6309,6 +6309,9 @@ void fn_80392D70(void *arg0, void **arg1) {
     M2C_FIELD(temp_r4, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 6);
 }
 
+static inline u32 TileAddr80392D90(u32 w, u32 x, u32 y) {
+    return (((x >> 2) + (y >> 2) * ((w + 3) >> 2)) << 4) + ((x & 3) + ((y & 3) << 2));
+}
 #pragma dont_inline on
 #pragma push
 #pragma opt_propagation off
@@ -15012,8 +15015,8 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma peephole off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
+    s32 b, a, c, d, f, e, g, h;
     s32 x;
-    s32 a, b, c, d;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
         return 0;
@@ -15024,7 +15027,13 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     b = (x & 0x200) >> 3;
     c = (x & 0x400) >> 5;
     d = (x & 0x800) >> 7;
-    *arg0 = (f32) ((a + d) + (c + b) + (((x >> 9) & 8) + ((x >> 0xB) & 4) + (((x >> 0xF) & 1) + ((x >> 0xD) & 2))));
+    e = (x >> 9) & 8;
+    f = (x >> 0xB) & 4;
+    g = (x >> 0xF) & 1;
+    h = (x >> 0xD) & 2;
+    b += c;
+    a += d;
+    *arg0 = (f32) ((b + a) + ((e + f) + (g + h)));
     return 1;
 }
 #pragma pop
