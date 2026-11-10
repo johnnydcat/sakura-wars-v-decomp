@@ -939,6 +939,7 @@ typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8D;
 typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8E;
 typedef struct { Unk802580C8A a; Unk802580C8B b; Unk802580C8C c; Unk802580C8D d; Unk802580C8E e; } Unk802580C8;
 typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x14]; } Unk802580C8Entry;
+typedef struct { u32 a[2][5]; u32 b[2][2][5]; u32 c[2][5]; u32 d[2][5]; u32 e[2][5]; } Unk80471E28;
 static void ReleaseSlot_8026FE60(s32 type, void **slot) {
 void *obj;
 if(type==5) {
@@ -24006,6 +24007,7 @@ s32 fn_80258D30(void *arg0, void **arg1)
   s32 idx;
   s32 tableIndex;
   u32 tableValue;
+  u32 *tableA;
   u8 *tableB;
   u8 *tableC;
   u8 *tableD;
@@ -24161,7 +24163,7 @@ s32 fn_80258D30(void *arg0, void **arg1)
       acc = acc << 1;
       bits += 1;
     }
-    if ((bits + 1) > 0x1D)
+    if (bits >= 0x1D)
     {
       bits -= 0x1D;
       if (bits != 0)
@@ -24188,6 +24190,7 @@ s32 fn_80258D30(void *arg0, void **arg1)
     M2C_FIELD(arg0, u32 *, 0xCBC) = 0x1B - v;
     M2C_FIELD(arg0, u32 *, 0xCC0) = 1 << v;
   }
+  tableA = (u32 *) tbl;
   tableB = tbl + 0x28;
   tableC = tbl + 0x78;
   tableD = tbl + 0xA0;
@@ -24199,7 +24202,7 @@ s32 fn_80258D30(void *arg0, void **arg1)
   tableValue = *((u32 *) (lbl_803D1470 + idx));
   M2C_FIELD(arg0, u32 *, 0xC60) = tableValue;
   tableIndex = idx + (sel * 0x14);
-  M2C_FIELD(arg0, u32 *, 0xC64) = *((u32 *) (tbl + tableIndex));
+  M2C_FIELD(arg0, u32 *, 0xC64) = tableA[tableIndex];
   M2C_FIELD(arg0, u32 *, 0xC70) = *((u32 *) ((idx + tableB) + ((tableMode * 0x28) + (sel * 0x14))));
   M2C_FIELD(arg0, u32 *, 0xC78) = *((u32 *) (tableD + tableIndex));
   tableValue = *((u32 *) (tableC + tableIndex));
@@ -25809,7 +25812,7 @@ s32 *fn_8025DD2C(s32 *arg0) {
     p = arg0 - 0x9C; slots[2] = p; fn_802864A0(p, tbl[2], 8);
     p = arg0 - 0xA4; slots[1] = p; fn_802864A0(p, tbl[1], 8);
     i = 0;
-    p = arg0 - 0xAC; slots[i] = p; fn_802864A0(p, tbl[i], 8);
+    p = arg0 - 0xAC; slots[i] = p; fn_802864A0(p, (s32 *)lbl_803D1550, 8);
     return arg0 - 0xAC;
 }
 #pragma pop
