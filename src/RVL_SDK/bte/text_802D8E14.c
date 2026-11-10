@@ -2435,6 +2435,8 @@ void fn_802DD014(u8 *arg0, u8 *arg1) {
 }
 
 #pragma opt_lifetimes on
+#pragma push
+#pragma opt_propagation on
 void fn_802DD07C(u8 *arg0,u8 *arg1) {
 M2C_UNK memset(void *,s32,s32);
 HidSendResult fn_802EEC9C(u8,s32,u8,s32,s32,s32);
@@ -2452,6 +2454,7 @@ else *(u16 *)(arg0+0x10)=2;
 } else { arg0[0x1A] = !arg0[0x1B]; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
 arg0[0x19]=0;
 }
+#pragma pop
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
@@ -7622,17 +7625,16 @@ M2C_UNK fn_802D5CB0(s32);
 void fn_802E96E8(void *);
 void fn_802E9E2C(u16,u8,void *);
 extern u8 lbl_8041CC68[];
-const u8 *input=arg0;
 u8 status;
 u16 opcode;
 u8 *p;
 u8 *data;
 u8 *packet;
-status=input[0];
-M2C_FIELD(lbl_804D89B0,u16*,0x80)=input[1];
+status=arg0[0];
+M2C_FIELD(lbl_804D89B0,u16*,0x80)=arg0[1];
 packet=0;
 data=0;
-opcode=input[2]+(input[3]<<8);
+opcode=arg0[2]+(arg0[3]<<8);
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
 packet=fn_802D6360(lbl_804D89B0+0x70);
 if(packet!=0) {
@@ -13865,20 +13867,18 @@ void fn_802F9AA0(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     }
 }
 #pragma pop
-typedef struct BteByte9C14 { u8 value; } BteByte9C14;
 #pragma opt_lifetimes off
 void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], lbl_8041F364[], lbl_8041F238[];
     void fn_802FB9D4(void *, s32, s32);
     void fn_802FB924(void *, s32);
     u8 *obj = (u8 *)arg0;
-    BteByte9C14 state, active;
+    s32 c5, c1;
 
     if (lbl_804DC788[0x414] >= 4U) fn_802D87A0((void *)0x90003, lbl_8041F364, arg1);
     switch (arg1) {
     case 14:
-        state.value = 0;
-        obj[0x6C] = state.value;
+        obj[0x6C] = 0;
         fn_802F7F64(arg0);
         break;
     case 0:
@@ -13889,10 +13889,10 @@ void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
             fn_802FB9D4(obj, 0, 1);
         } else {
             fn_802FB924(obj, 0);
-            state.value = 5;
-            active.value = 1;
-            obj[0x6C] = state.value;
-            obj[0x71] = active.value;
+            c5 = 5;
+            c1 = 1;
+            obj[0x6C] = c5;
+            obj[0x71] = c1;
         }
         break;
     default:
@@ -14961,19 +14961,21 @@ Ret802FBED0 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  u8 t=a3[1];
  u8 d;
  u8 *q;
- struct {u32 value;} count;
+ u32 n;
+struct {u32 value;} second;
  p=fn_802D5BC0(2);
  if(p) {
-  count.value=2+(t!=0);
+  n=2+(t!=0);
   M2C_FIELD(p,u16*,4)=12;
   q=p+20;
   *q++=(arg2?2:0)|0xE1;
-  *q++=((u8)count.value*2)|1;
+  *q++=((u8)n*2)|1;
   *q++=((arg1&255)<<2)|3;
   d=a3[4];
-  *q++=(((f0>>0)&1)?4:0)|(d?2:0)|(((f0>>2)&1)?0x40:0)|(((f0>>3)&1)?0x80:0)|((((f0>>1)&1)?8:0)|1);
+  second.value=(((f0>>1)&1)?8:0)|1;
+  *q++=(((f0>>0)&1)?4:0)|(d?2:0)|(((f0>>2)&1)?0x40:0)|(((f0>>3)&1)?0x80:0)|second.value;
   if(t) *q=(t<<4)|3;
-  M2C_FIELD(p,u16*,2)=(u8)count.value+2;
+  M2C_FIELD(p,u16*,2)=(u8)n+2;
   fn_802FBB48((void*)arg0,0,p);
  }
 }
