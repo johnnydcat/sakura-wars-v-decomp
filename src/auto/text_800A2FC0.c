@@ -56,16 +56,15 @@ extern u8 lbl_8056F4B0[8];
 #pragma dont_inline off
 #pragma always_inline on
 static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
+    const u8 *p = base + pos;
     u32 value = 0;
-    u32 i = pos;
-    base += pos;
-    if (i < size) value = base[0];
-    i++; value <<= 8;
-    if (i < size) value |= base[1];
-    i++; value <<= 8;
-    if (i < size) value |= base[2];
-    i++; value <<= 8;
-    if (i < size) value |= base[3];
+    if (pos < size) value = p[0];
+    pos++; value <<= 8;
+    if (pos < size) value |= p[1];
+    pos++; value <<= 8;
+    if (pos < size) value |= p[2];
+    pos++; value <<= 8;
+    if (pos < size) value |= p[3];
     return value;
 }
 static inline void WriteBoundedWord(u8 *base, u32 size, const u32 *pos, u32 value) {
