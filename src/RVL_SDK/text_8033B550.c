@@ -2702,7 +2702,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         } else {
           if (__mailboxAck_8056F810 > 0) {
             if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-              empty = 0 - __responses_804E7FC0[0];
+              empty = (u32)(0ULL - (unsigned long long)__responses_804E7FC0[0]);
               empty = empty + __responses_804E7FC0[1];
             } else {
               empty = __responses_804E7FC0[0] == __responses_804E7FC0[1];
@@ -10435,7 +10435,7 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
 
 void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
  s32 fn_8034FEF0(const u8*,s32,s32,s32,s32*);
- u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row;
+ u32 glyph[72]; u32 tile; s32 advance; struct RO8034E810 { s32 value; } rowOffset; u8 *dst; s32 x; u32 row;
  nextLine:
  if(height-24<top) return;
  x=left;dst=buffer+2*(left+top*width);
@@ -10444,13 +10444,13 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  if(width-48<x){top+=lineHeight;goto nextLine;}
  for(row=0;row<24;row++){tile=(row&7)+(row>>3)*24;glyph[tile]=0;glyph[tile+8]=0;glyph[tile+16]=0;}
  text=((s8*(*)(const u8*,s32,s32,s32,s32*))fn_8034FEF0)((const u8*)text,(s32)glyph,0,6,&advance);
- for(row=0,rowOffset=0;row<24;row++,rowOffset+=width){
+ for(row=0,rowOffset.value=0;row<24;row++,rowOffset.value+=width){
  u32 *rowData=&glyph[(row&7)+(row>>3)*24];
  s32 currentX; u32 col;
  for(currentX=x,col=0;col<24;currentX++,col++){
  s32 shade; s32 off;
  shade=*(rowData+(col&~7)); shade=((u32)shade>>((7-(col&7))*4))&15;
- if(shade){off=2*((s32)col+rowOffset);shade=(s32)color[0]*shade;
+ if(shade){off=2*((s32)col+rowOffset.value);shade=(s32)color[0]*shade;
  shade = (shade*239)/255; dst[off]=shade/15+16;
  if(currentX&1){dst[off-1]=color[1];dst[off+1]=color[2];}
  else {dst[off-1]=color[2];dst[off+1]=color[1];}
@@ -10993,7 +10993,7 @@ s32 sheet, rem, stride;
 s32 index, row, col;
 s32 ybase, xbase, x, y;
 s32 sx, sy, dx;
-s32 sourceRow, sourceY, destRow;
+s32 sourceRow, sourceY, destRow, rowBase;
 u32 destY;
 u8 *data, *palette;
 u16 enc = fn_8034F730();
@@ -11024,7 +11024,8 @@ s32 pixel;
 s32 sourceOffset;
 s32 mask;
 sx=xbase+x; dx=arg2+x;
-dst=(u8*)(destRow+(dx/8)*32+destY);
+rowBase=destRow+(dx/8)*32;
+dst=(u8*)(rowBase+destY);
 offset=(dx%8)/2;
 sourceOffset=(s32)((font->sheetWidth*4)&~31)/2*sourceRow;
 sourceOffset+=(sx/8)*16;
@@ -15412,18 +15413,18 @@ static inline u32 SCBusyResult587B0(u32 status) { if (status == 1) return status
 static inline void FinishConfSave587B0(void) {
     extern u8 BgJobStatus_80570808,lbl_8057081D;
     M2C_UNK fn_803545C0(M2C_UNK *);
-    u8 *end=(u8*)Control_804EF140;
+    struct {u8 *p;} state = {(u8*)Control_804EF140};
     void (*callback)(s32);
     u32 zero;
-    if(M2C_FIELD(end,s32*,0x188))lbl_8057081D=1;
-    callback=M2C_FIELD(end,void (**)(s32),0x184);
+    if(M2C_FIELD(state.p,s32*,0x188))lbl_8057081D=1;
+    callback=M2C_FIELD(state.p,void (**)(s32),0x184);
     if(callback){
         zero=0;
-        M2C_FIELD(end,void (**)(s32),0x184)=(void (*)(s32))zero;
-        callback(M2C_FIELD(end,s32*,0x188));
-        if(M2C_FIELD(end,u32*,0)!=zero)fn_803545C0((M2C_UNK*)end);
+        M2C_FIELD(state.p,void (**)(s32),0x184)=(void (*)(s32))zero;
+        callback(M2C_FIELD(state.p,s32*,0x188));
+        if(M2C_FIELD(state.p,u32*,0)!=zero)fn_803545C0((M2C_UNK*)state.p);
     }
-    BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
+    BgJobStatus_80570808=M2C_FIELD(state.p,s32*,0x188);
 }
 #pragma push
 #pragma dont_inline off
