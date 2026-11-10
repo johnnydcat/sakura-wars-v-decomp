@@ -293,20 +293,6 @@ static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  }
  return 0;
 }
-static inline void CriSetMpegB70EA4(void *out,CriAudioHeader7169C *h,CriAudioHeader7169C *dst,s32 zero){
- M2C_FIELD(out,u8*,0x28)=lbl_803D1850[h->mode];
- M2C_FIELD(out,s32*,0x2c)=lbl_803D1860[h->rate];
- M2C_FIELD(out,s32*,12)=zero;
- *dst=*h;
-}
-static inline void CriSetMpeg70EA4(void *out,CriAudioHeader7169C *h){
- CriAudioHeader7169C *dst=&lbl_804769B8;
- s32 zero=0;
- M2C_FIELD(out,u8*,0x28)=lbl_803D1850[h->mode];
- M2C_FIELD(out,s32*,0x2c)=lbl_803D1860[h->rate];
- M2C_FIELD(out,s32*,12)=zero;
- *dst=*h;
-}
 #pragma pop
 
 typedef struct CriHeaderC77C { u32 value; u8 bytes[8]; s32 count; struct { u8 id,flag; u16 size; } entries[50]; } CriHeaderC77C;
