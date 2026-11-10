@@ -630,20 +630,6 @@ static inline void ClearField248Bits(s32 mask) {
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
-static inline void SetListFlagB0(s32 mgr) {
-    u32 i;
-    u32 n = M2C_FIELD(mgr, u32 *, 0xBB0);
-    void **list = (void **)(mgr + 0xBB4);
-
-    for (i = 0; i < n; i++) {
-        M2C_FIELD(list[i], u32 *, 0xB0) |= 1;
-    }
-}
-#pragma pop
-
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
 static inline void AddField24CBits(s32 owner) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
