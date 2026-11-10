@@ -10347,6 +10347,7 @@ void fn_803153E0(const void *arg0, const void *arg1) {
     p[3] = M2C_FIELD(arg0, u32 *, 8);
     M2C_FIELD((void *)arg0, u32 *, 0) = reg;
 }
+#pragma scheduling on
 #pragma pop
 
 void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32 arg5) {
@@ -11489,13 +11490,12 @@ void fn_80316E10(s32 arg0, s32 arg1) {
     extern void *__GXData;
     void fn_80313770(void);
     void fn_80313B40(void);
-    struct { void *p; } gx;
-    gx.p = __GXData;
+    void *gx = __GXData;
 
-    if (M2C_FIELD(gx.p, s32 *, 0x5FC) != 0) {
+    if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
-    if (M2C_FIELD(gx.p, s32 *, 0) == 0) {
+    if (M2C_FIELD(gx, s32 *, 0) == 0) {
         fn_80313B40();
     }
     *(volatile u8 *)0xCC008000 = 0x40;
