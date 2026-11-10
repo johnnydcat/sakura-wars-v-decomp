@@ -45519,33 +45519,6 @@ inline void TileVecSetFlat(TileVec &d, const TileVec &s, f32 y) {
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma cplusplus on
-inline s32 TileCheckView(void *arg0, s32 x, s32 y, u8 dir, const TileVec &pos) {
-    void fn_80142AF8(void *, void *, s16, s32, s32);
-    s32 fn_8014525C(void *, s32, s32, s32, s32, s32);
-    extern const f32 lbl_80572ED0;
-    s32 nx, ny;
-    TileCapsule *cam;
-    TileSphere v;
-    TileVec o;
-    TileCapsule buf;
-    nx = x + (s16)-((dir >> 2) & 1);
-    ny = y + (s16)-(dir & 1);
-    nx += (s16)((dir >> 3) & 1);
-    ny += (s16)((dir >> 1) & 1);
-    cam = (TileCapsule *)((u8 *)M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 0x238) + 0x294);
-    TileVecSet(v.c, TileVecScale(TileVecAdd(cam->a, cam->b), lbl_80572ED0));
-    if (!M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), s32 *, 0x7C)) v.r = cam->r;
-    else v.r = lbl_80572ED0 * TileVecLen(TileVecSub(cam->b, cam->a)) + cam->r;
-    if ((s16)nx == M2C_FIELD(arg0, s16 *, 0x40) && (s16)ny == M2C_FIELD(arg0, s16 *, 0x42)) {
-        TileVecSet(buf.a, TileVecAdd(v.c, *(TileVec *)((u8 *)M2C_FIELD(arg0, void **, 0x38) + 0xBC)));
-    } else {
-        fn_80142AF8(M2C_FIELD(arg0, void **, 0x34), &o, nx, (s16)ny, M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x45C));
-        TileVecSet(buf.a, TileVecAdd(v.c, o));
-    }
-    TileVecSet(buf.b, TileVecAdd(v.c, pos));
-    buf.r = v.r;
-    return fn_8014525C(arg0, x, y, M2C_FIELD(arg0, s16 *, 0x3C), M2C_FIELD(arg0, s16 *, 0x3E), (s32)&buf);
-}
 extern "C" void fn_80144624(void *arg0, void *arg1){
 s32 fn_80142D30(void*,s16,s32);
 void fn_80142AF8(void*,void*,s16,s32,s32);
