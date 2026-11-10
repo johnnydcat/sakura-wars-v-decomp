@@ -44666,7 +44666,6 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
     u8 *ent;
     s32 n;
     s32 ret;
-    s8 *seps;
 
     end = (u8 *)arg1 + 0x800;
     cur = end;
@@ -44700,8 +44699,7 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
                 if (index != 1) {
                     arg4++;
                 }
-                seps = (s8 *)&lbl_803D2880[0x27];
-                len = IsoSegLenB_8028A7F0((s8 *)arg4, seps);
+                len = IsoSegLenB_8028A7F0((s8 *)arg4, (s8 *)&lbl_803D2880[0x27]);
             }
         }
         index++;
