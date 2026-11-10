@@ -14470,7 +14470,7 @@ void fn_8010692C(void *arg0) {
     }
 }
 
-static inline void Actor_SetColor69BC(void *p, f32 r, f32 g, f32 b, f32 a) {
+static inline void Actor_SetColor69BC(void *p, f32 a, f32 b, f32 g, f32 r) {
     M2C_FIELD(p, f32 *, 0xBC) = r;
     M2C_FIELD(p, f32 *, 0xC0) = g;
     M2C_FIELD(p, f32 *, 0xC4) = b;
