@@ -3355,8 +3355,9 @@ void fn_80230878(void);void fn_80249860(void);void fn_8022E7CC(void);void fn_802
 void fn_802451B4(M2C_UNK,s32);void fn_80245DA8(void);void fn_8022D2CC(void);void fn_80237FB0(void);
 void fn_80241900(void);M2C_UNK fn_80242720(void);void fn_80243A74(void);void fn_802371E0(void);void fn_802371B0(void);
 void fn_80244ED8(s32);M2C_UNK fn_802305E0(s32);
-Unk8022CEE0 *state=&lbl_80450E10;u8 *p;s32 i;
-if(state->count<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));}
+Unk8022CEE0 *state=&lbl_80450E10;u8 *p;s32 i;s32 n;
+n=state->count;
+if(n<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));}
 else if(--state->count==0){
 fn_80230878();fn_80249860();fn_802299FC();fn_8022E7CC();fn_8023FD20();fn_802371DC();
 fn_802451B4(2,1);fn_802451B4(4,state->unk10);fn_802451B4(5,state->unk8);
@@ -4694,6 +4695,7 @@ static inline void CriFinish8022F270(void *arg0) {
 #pragma pop
 
 #pragma opt_lifetimes reset
+#pragma optimization_level 3
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
  fn_802371E4();
@@ -4709,6 +4711,7 @@ void fn_8022F2E8(s32 arg0) {
  for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
  fn_802371E8();
 }
+#pragma optimization_level reset
 #pragma peephole off
 #pragma peephole reset
 #pragma opt_lifetimes reset
@@ -10965,6 +10968,11 @@ s32 fn_8023ECFC(void *arg0) {
 }
 
 typedef struct W8023ED88 { u32 v; } W8023ED88;
+static inline void TouchW8023ED88(volatile W8023ED88 *p) {
+    volatile W8023ED88 t;
+    t = *p;
+    *p = t;
+}
 #pragma push
 #pragma global_optimizer on
 u8 *fn_8023ED88(void) {
