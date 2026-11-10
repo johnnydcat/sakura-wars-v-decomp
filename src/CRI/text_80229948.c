@@ -34966,16 +34966,6 @@ static inline s32 FrameSizeRaw_80277C5C(s32 rw, s32 rh) {
     return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
 }
 
-static inline void SetPlanes_80277C5C(void *out, s32 base, s32 W, s32 H) {
-    s32 pitchY = (W + 31) / 32 * 32;
-    s32 pitchC = (W / 2 + 31) / 32 * 32;
-    M2C_FIELD(out, s16 *, 0xE) = pitchY;
-    M2C_FIELD(out, s16 *, 0xC) = pitchC;
-    M2C_FIELD(out, s32 *, 0x8) = base;
-    M2C_FIELD(out, s32 *, 0x0) = base + H * pitchY;
-    M2C_FIELD(out, s32 *, 0x4) = M2C_FIELD(out, s32 *, 0x0) + (H / 2) * pitchC;
-}
-
 static inline s32 FrameSize_80277C5C(s32 w, s32 h) {
     return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
 }
