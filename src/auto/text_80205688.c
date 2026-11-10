@@ -1065,10 +1065,6 @@ return;
 #pragma push
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-static inline void LogMissing80208E28(void *self, const u8 *msg) {
- M2C_UNK fn_800179FC(void*,const u8*,...);
- fn_800179FC(self,msg+0x8d,M2C_FIELD(self,s32*,0xf0));
-}
 s32 fn_80208E28(void *arg0,s32 arg1) {
  M2C_UNK fn_800179FC(void*,const u8*,...);
  s32 fn_8001ED38(s32); u32 fn_8001FEB8(s32,s32);
