@@ -1197,11 +1197,12 @@ void fn_802D9FD8(void *arg0){
  s16 *p=fn_802D5A20(0x110);
  if(p){*p=0x207;fn_802D92C0((s32)p);}
  M2C_FIELD(arg0,s32*,0x108)=0;
- M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
-}
-#pragma push
-#pragma global_optimizer on
-void fn_802DA03C(void *arg0) {
+  M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
+ }
+ #pragma scheduling reset
+ #pragma push
+ #pragma global_optimizer on
+ void fn_802DA03C(void *arg0) {
 void *fn_802FDAFC(void*,u16,void*);void *fn_802FDAD4(void**,u32);
 M2C_UNK fn_802D5CB0(s32);void fn_802DA5B0(s32);
 void fn_802DA954(s32,s32,s32);M2C_UNK fn_802E6234(void(*)(s32,s32,s32));
@@ -9689,7 +9690,7 @@ if(*(u16*)(p+0x14)) fn_802F185C(*(u16*)(p+0x14));
 }
 
 #pragma scheduling on
-void fn_802EF3D0(void *arg0,u16 arg1,u16 arg2,s32 arg3) {
+void fn_802EF3D0(void *arg0,u16 arg1,u16 arg2,u8 arg3) {
 extern u8 lbl_804DBB98[],lbl_8041D208[];
 void fn_802E7030(void *,s32,s32,s32,u32,void (*)(void *,void *,s8),void *);
 s32 fn_8021864C(void*,void*,s32);
@@ -9703,15 +9704,14 @@ if(arg2==0x13) {
 if(p->control==0) {if(lbl_804DBB98[0x401]>=2U) fn_802D8780((void*)0x1e0001,messages+0x8c);valid=0;}
 if(p->state!=2) {if(lbl_804DBB98[0x401]>=2U) fn_802D87A0((void*)0x1e0001,messages+0xc0,p->state);valid=0;}
 } else if(p->state!=0) {if(lbl_804DBB98[0x401]>=2U) fn_802D87A0((void*)0x1e0001,messages+0xf0,p->state);valid=0;}
-if(!valid) {fn_802F1544(arg0,arg3,arg1,4,0);}
-else if(arg2==0x11) {
+if(!valid) {fn_802F1544(arg0,arg3,arg1,4,0);return;}
+if(arg2==0x11) {
 p->unk11=0;p->unk1A=0x100;p->control=arg1;p->unk12=arg3;p->state=6;
-fn_802E7030(p->address,0x11,0,6,-((p->flags>>15)&1)+2,(void (*)(void*,void*,s8))fn_802EF2A0,p);
-} else {
+fn_802E7030(p->address,0x11,0,6,-((p->flags>>15)&1)+2,(void (*)(void*,void*,s8))fn_802EF2A0,p);return;
+}
 p->state=3;p->interrupt=arg1;
 fn_802F1544(arg0,arg3,arg1,0,0);fn_802F16D4(arg1,lbl_804DBB98+0x344);
 if(lbl_804DBB98[0x401]>=4U) fn_802D87C0((void*)0x1e0003,messages+0x120,arg2,arg1);
-}
 }
 #pragma scheduling reset
 #pragma push
