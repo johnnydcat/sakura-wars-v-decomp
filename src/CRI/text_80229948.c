@@ -20197,6 +20197,7 @@ u8 *g=lbl_8046E730;
 u8 *constants=lbl_803CFC88;
 void *obj;
 s32 *cfg;
+s32 *err;
 if(!arg0) {fn_8024E658((s32)lbl_803CFFB0);return;}
 obj=M2C_FIELD(g,void **,8);
 if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+4);
@@ -20214,7 +20215,7 @@ fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
 fn_8022CDB0();fn_802426C4();fn_802418A4();fn_80243A18();
-if(fn_8024E7F0()!=0) {M2C_FIELD(g+16,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
+if(fn_8024E7F0()!=0) {err=(s32 *)(g+16);err[0x68/4]=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
 fn_80251C54(cfg);
 lbl_80471D8C=0;
 if(fn_80251E80((s32)(M2C_FIELD(constants,f32 *,0x320)* *(f32 *)config+M2C_FIELD(constants,f32 *,0x31C)))!=0) fn_8024E658((s32)(lbl_803CFFB0+0x4C));
@@ -31723,13 +31724,11 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma global_optimizer on
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s64 r;
-    s32 carry = arg1 > arg2;
+    s64 c = arg1 > arg2;
 
     arg1 = arg2;
-    r = carry;
-    r += arg0;
-    return (r << 32) | arg1;
+    c = arg0 + c;
+    return (c << 32) | arg1;
 }
 #pragma global_optimizer reset
 
@@ -44583,9 +44582,8 @@ static inline s32 IsoSegLenB_8028A7F0(s8 *a, s8 *sepList) {
     s8 *seps = sepList;
     while ((c = *a) != 0) {
         s8 *s = seps;
-        s8 ch;
-        while ((ch = *s) != 0) {
-            if (c == ch) {
+        while (*s != 0) {
+            if (c == *s) {
                 return len;
             }
             s++;
