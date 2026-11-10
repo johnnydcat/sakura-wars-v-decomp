@@ -148,16 +148,6 @@ static inline s32 group_index_known(void *mgr, s32 id, u32 value) {
  for(i=0;i<n;list++,i++) { if(value==*list) return i; }
  return -1;
 }
-static inline s32 group_index_known2(void *mgr, s32 id, u32 value) {
- u32 *list;
- u32 n,i;
- u32 groups;
- groups=M2C_FIELD(mgr,u32*,0xB7C);
- n=group_count_n(mgr,id,groups);
- list=group_list_n(mgr,id,groups);
- for(i=0;i<n;list++,i++) { if(value==*list) return i; }
- return -1;
-}
 static inline s32 group_index_known_n(void *mgr, s32 id, u32 value, u32 groups) {
   u32 i;
   u32 *list;
