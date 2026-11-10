@@ -2015,9 +2015,9 @@ s32 fn_802ACF70(void *, s32,s32,s32,s32,s32);
 s32 fn_8029B430(void);
 M2C_UNK fn_8029B520(s32,void *);
 M2C_UNK fn_802B1930(void *,void **,void *);
+struct Iterator { ListNode *value; } iter;
 ListNode *pos;
 s32 outer; s32 count; u8 *obj; u8 *node; u8 *end;
-ListNode *p;
 ListNode *prev;
 u8 *arg0=self;
 outer=OSDisableInterrupts();
@@ -2042,13 +2042,14 @@ M2C_FIELD(obj,s32 *,0xA8)=(u8)arg3;
 count=OSDisableInterrupts();
 node=obj+0xFC;
 fn_802B1960((s32)arg0+0x10,(s32)node);
-p=(ListNode *)(arg0+8);
-while(p!=M2C_FIELD(arg0,ListNode **,8)){
-prev=p->prev;
+iter.value=(ListNode *)(arg0+8);
+while(iter.value!=M2C_FIELD(arg0,ListNode **,8)){
+prev=iter.value->prev;
 if(M2C_FIELD(prev,s32 *,-0x54)<=M2C_FIELD(obj,s32 *,0xA8))break;
-p=prev;
+iter=*(struct Iterator *)&prev;
 }
-fn_802B1930(arg0+4,(void**)(pos=p,&pos),node);
+pos=iter.value;
+fn_802B1930(arg0+4,(void**)&pos,node);
 OSRestoreInterrupts(count);
 end=arg0+8;
 while(node!=end){
@@ -2368,10 +2369,11 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
 #pragma dont_inline reset
 #pragma scheduling off
 void fn_802AFCB0(void **arg0, void *arg1) {
- struct Offset {s32 value;} offset;
- offset=*(struct Offset *)((char *)arg1+0x10);
- *arg0=NULL;
- if(offset.value+(u32)arg1) *arg0=(char *)(offset.value+(u32)arg1)+8;
+    s32 off = ((s32 *) arg1)[4];
+    *arg0 = NULL;
+    if (off + (u32) arg1 != 0) {
+        *arg0 = (char *) (off + (u32) arg1) + 8;
+    }
 }
 #pragma scheduling reset
 #pragma scheduling reset
