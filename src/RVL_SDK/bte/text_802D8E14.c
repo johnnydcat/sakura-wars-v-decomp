@@ -5821,8 +5821,7 @@ void fn_802E510C(u8 status,u8 handle,u8 mode,u16 interval) {
 }
 #pragma pop
 
-#pragma push
-#pragma opt_propagation off
+#pragma scheduling 7400
 void fn_802E5334(void) {
     typedef struct { s32 a, b, c, d; } Blk16;
     extern u8 lbl_803D7E98[];
@@ -5832,7 +5831,7 @@ void fn_802E5334(void) {
     M2C_FIELD(lbl_804D8ED8, Blk16 *, 0x18F8) = *(Blk16 *)lbl_803D7E98;
     M2C_FIELD(lbl_804D8ED8, u8 *, 0x1909) = 2;
 }
-#pragma pop
+#pragma scheduling reset
 
 #pragma push
 #pragma opt_lifetimes off
@@ -7708,7 +7707,7 @@ s32 fn_802EA404(void) {
     return 1;
 }
 #pragma pop
-#pragma scheduling 604
+#pragma scheduling 7450
 void fn_802EA4E4(void) {
  M2C_UNK memset(void*,s32,s32);
  void fn_802EB258(s32);
@@ -8586,6 +8585,7 @@ fn_802E96E8(p);
 #pragma pop
 #pragma scheduling 604
 #pragma scheduling 7450
+#pragma scheduling 604
 s32 fn_802ECD38(u8 b) {
     void *fn_802D5BC0(s32); void fn_802E96E8(void *);
     BteCommandHeader *p = fn_802D5BC0(2);
@@ -8596,8 +8596,10 @@ s32 fn_802ECD38(u8 b) {
     p->data[1] = 0xC;
     p->data[2] = 1;
     p->data[3] = b;
-    fn_802E96E8(p); return 1;
+    fn_802E96E8(p);
+    return 1;
 }
+#pragma scheduling 7400
 #pragma pop
 void fn_802ECDAC(u8 *p, u8 *a, u8 b) {
     void fn_802E96E8(void *);
@@ -8976,15 +8978,19 @@ s32 fn_802ED720(u16 arg0) {
 #pragma scheduling 7400
 #pragma scheduling 604
 #pragma scheduling 604
+#pragma scheduling 604
+#pragma scheduling 604
 s32 fn_802ED79C(u16 arg0) {
 void *fn_802D5BC0(s32); void fn_802E96E8(void *);
 u8 *p=fn_802D5BC0(2);
 if(!p)return 0;
 *(u16 *)(p+2)=5;*(u16 *)(p+4)=0;
-p[8]=5;p[9]=0x14;p[10]=2;p[11]=arg0&0xFF;p[12]=(arg0>>8)&0xFF;
+p[8]=5;p[9]=0x14;p[10]=2;p[11]=arg0;p[12]=arg0>>8;
 fn_802E96E8(p);return 1;
 }
-#pragma scheduling reset
+#pragma scheduling 7400
+#pragma scheduling 601
+#pragma scheduling 7400
 #pragma scheduling 750
 #pragma scheduling reset
 
@@ -10503,7 +10509,7 @@ void fn_802F2268(void *arg0, u32 arg1, const void *arg2) {
         break;
     case 11:
         M2C_FIELD(arg0, u16 *, 0x16) = M2C_FIELD(arg2, const u16 *, 0xe);
-        M2C_FIELD(arg0, u32 *, 4) = 5;
+        ((BteLinkControl *)arg0)->state = 5;
         fn_802D8D90((u8 *)arg0 + 0x18, 3, 30);
         if (lbl_804DBFA0[0] >= 3) fn_802D87A0((void *)0x80002, str + 0x2bc, M2C_FIELD(arg0, u16 *, 0x14));
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), void (**)(u16, u16), 0x8)(M2C_FIELD(arg0, u16 *, 0x14), 0);
