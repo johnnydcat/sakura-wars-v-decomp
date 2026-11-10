@@ -8203,7 +8203,7 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 #pragma push
 #pragma opt_propagation off
 #pragma peephole off
-#pragma scheduling 7450
+#pragma scheduling 602
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
@@ -15481,16 +15481,19 @@ base=(u8*)Control_804EF140;
 if(M2C_FIELD(base,s32*,0x188))lbl_8057081D=1;
 callback=M2C_FIELD(base,void (**)(s32),0x184);
 if(callback){
-zero=0;
-M2C_FIELD(base,void (**)(s32),0x184)=(void (*)(s32))zero;
+level=0;
+M2C_FIELD(base,void (**)(s32),0x184)=(void (*)(s32))level;
 callback(M2C_FIELD(base,s32*,0x188));
-if(M2C_FIELD(base,u32*,0)!=zero)fn_803545C0((M2C_UNK*)base);
+if(M2C_FIELD(base,u32*,0)!=(u32)level)fn_803545C0((M2C_UNK*)base);
 }
 BgJobStatus_80570808=M2C_FIELD(base,s32*,0x188);
 }
 }else{
 if(arg0){
-if(status==1){}else status=2;
+if(status!=1)goto busy;
+goto invoke;
+busy:status=2;
+invoke:
 arg0(status);
 }
 OSRestoreInterrupts(level);
