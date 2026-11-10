@@ -1550,11 +1550,6 @@ void *fn_800F0778(void *arg0, s32 arg1) {
     return arg0;
 }
 
-extern const f32 lbl_803BC278[];
-#pragma push
-#pragma always_inline on
-static inline f32 ScoreTableEntry278(s32 idx) { return lbl_803BC278[idx]; }
-#pragma pop
 #pragma fp_contract off
 void fn_800F07E4(void *arg0) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
