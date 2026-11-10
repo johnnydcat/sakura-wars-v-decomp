@@ -9976,7 +9976,7 @@ f32 fn_8037872C(const void *arg0, const void *arg1) {
 #pragma dont_inline on
 f32 fn_803787CC(void *arg0, void *arg1, void *arg2) {
     f32 fn_80377728(const void *, const void *);
-    f32 fn_80377790(void *, void *, f32 *);
+    f32 fn_80377790();
     f32 fn_8037872C(const void *, const void *);
     M2C_UNK fn_8039EBFC(void *, s32, s32);
     M2C_UNK fn_803A1010(void *, void *);
