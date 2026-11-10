@@ -2904,21 +2904,6 @@ void fn_802104E4(void *arg0) {
 }
 
 #pragma opt_lifetimes off
-static inline void AddVar802105AC(VarObj802105AC *o, s32 id) {
-    Variant fn_800A6B68(s32, s32);
-    void fn_800A6BDC(s32, s32, Variant *);
-    Variant value, out;
-    s32 a, b, count;
-    void *obj;
-    value = fn_800A6B68(1, id);
-    a = VariantInt(&value);
-    b = VariantInt(&o->b);
-    out.obj = 0; out.value.i = a + b; out.type = 0;
-    fn_800A6BDC(1, id, &out);
-    if (&out.obj != NULL) { obj = out.obj; if (obj) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
-    if (&value.obj != NULL) { obj = value.obj; if (obj) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
-}
-
 void fn_802105AC(VarObj802105AC *arg0) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     extern char lbl_803C962C[];
