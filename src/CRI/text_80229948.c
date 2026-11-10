@@ -25329,7 +25329,7 @@ for(i=0;i<8;i++) *p++=0x240;
 for(i=0;i<6;i++) *p++=0x240;
 *p++=0x22B;
 for(i=0;i<8;i++) *p++=0x240;
-for(k=0x210;k>=0x160;k-=16) { s32 t=k|11; *p++=t; }
+for(k=0x210;k>0x150;k-=16) *p++=k|11;
 *p++=0x15a; *p++=0x15a;
 *p++=0x14a; *p++=0x14a;
 *p++=0x13a; *p++=0x13a;
@@ -26676,12 +26676,14 @@ void fn_8025FE6C(void *arg0) {
 #pragma use_lmw_stmw reset
 #pragma pop
 
+#pragma dont_inline off
 #pragma use_lmw_stmw on
+#pragma dont_inline off
 void fn_80260324(void *arg0) {
  u32 *dst;
  u8 *p;
  s32 stride,i;
- u32 a,b,c,d,e,x0,x1,x2,x3,y0,y1,y2,y3,t0,t1,t2,t3;
+ u32 a,b,c,d,e,x0,x1,x2,x3,y0,y1,y2,y3;
  p=M2C_FIELD(arg0,u8**,0x24);
  dst=M2C_FIELD(arg0,u32**,0x18);
  stride=M2C_FIELD(arg0,s32*,0x20);
@@ -26698,10 +26700,10 @@ x2=c;
 y2=(c<<8)|(d>>24);
 x3=d;
 y3=(d<<8)|e;
-t0=x0^y0;dst[0]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x0&y0));
-t0=x1^y1;dst[1]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x1&y1));
-t0=x2^y2;dst[16]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x2&y2));
-t0=x3^y3;dst[17]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x3&y3));
+dst[0]=AvgPel8025A8D0(x0,y0);
+dst[1]=AvgPel8025A8D0(x1,y1);
+dst[16]=AvgPel8025A8D0(x2,y2);
+dst[17]=AvgPel8025A8D0(x3,y3);
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
 break;
@@ -26718,10 +26720,10 @@ x2=(c<<8)|(d>>24);
 y2=(c<<16)|(d>>16);
 x3=(d<<8)|(e>>24);
 y3=(d<<16)|(e>>16);
-t0=x0^y0;dst[0]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x0&y0));
-t0=x1^y1;dst[1]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x1&y1));
-t0=x2^y2;dst[16]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x2&y2));
-t0=x3^y3;dst[17]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x3&y3));
+dst[0]=AvgPel8025A8D0(x0,y0);
+dst[1]=AvgPel8025A8D0(x1,y1);
+dst[16]=AvgPel8025A8D0(x2,y2);
+dst[17]=AvgPel8025A8D0(x3,y3);
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
 break;
@@ -26738,10 +26740,10 @@ x2=(c<<16)|(d>>16);
 y2=(c<<24)|(d>>8);
 x3=(d<<16)|(e>>16);
 y3=(d<<24)|(e>>8);
-t0=x0^y0;dst[0]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x0&y0));
-t0=x1^y1;dst[1]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x1&y1));
-t0=x2^y2;dst[16]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x2&y2));
-t0=x3^y3;dst[17]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x3&y3));
+dst[0]=AvgPel8025A8D0(x0,y0);
+dst[1]=AvgPel8025A8D0(x1,y1);
+dst[16]=AvgPel8025A8D0(x2,y2);
+dst[17]=AvgPel8025A8D0(x3,y3);
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
 break;
@@ -26758,16 +26760,15 @@ x2=(c<<24)|(d>>8);
 y2=d;
 x3=(d<<24)|(e>>8);
 y3=e;
-t0=x0^y0;dst[0]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x0&y0));
-t0=x1^y1;dst[1]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x1&y1));
-t0=x2^y2;dst[16]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x2&y2));
-t0=x3^y3;dst[17]=((t0&0xFEFEFEFE)>>1)+((t0&0x01010101)+(x3&y3));
+dst[0]=AvgPel8025A8D0(x0,y0);
+dst[1]=AvgPel8025A8D0(x1,y1);
+dst[16]=AvgPel8025A8D0(x2,y2);
+dst[17]=AvgPel8025A8D0(x3,y3);
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
 break;
 }
 }
-#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 void fn_8026077C(void *arg0) {
@@ -36844,6 +36845,10 @@ s32 fn_8027B170(s32 arg0) {
 }
 
 #pragma dont_inline off
+static inline s64 ElapsedB220(u64 now, u64 start) {
+    return (s64) (now - start);
+}
+
 void fn_8027B220(s32 arg) {
 void *arg0=(void*)arg;
 f32 fn_80215E78(s64);
