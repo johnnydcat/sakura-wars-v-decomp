@@ -1212,7 +1212,6 @@ s16 *fn_802D5A20(s32);void *fn_802E0C58(void*);
 M2C_UNK fn_8021C474(void*,s32,s32);M2C_UNK fn_802D92C0(s32);
 u16 status=M2C_FIELD(arg0,u16*,8);
 void *record=0;u16 uuid;s16 *p,*errorPacket;u8 *errorName,*name;void *cached; s32 found=0;
-u8 result;
 if(status==0 || status==0xfff0 || status==0xfff4) {
 uuid=lbl_803D7C30[lbl_804D8AF8[0x70]-1];
 if(status==0xfff4 || (record=fn_802FDAFC(M2C_FIELD(lbl_804D8AF8,void**,0x14),uuid,0))!=0) {
@@ -1237,14 +1236,14 @@ if(*(s8*)(lbl_804D8AF8+0x20)==0) {cached=fn_802E0C58(lbl_804D8AF8+0x1a);if(cache
 fn_8021C474((u8*)p+14,(s32)name,32);fn_802D92C0((s32)p);
 }
 } else {
+
 if(status==0xfff1 || (u16)(status+10)<=1U)lbl_804D8AF8[0x78]=0;
 fn_802D5CB0(M2C_FIELD(lbl_804D8AF8,s32*,0x14));
 M2C_FIELD(lbl_804D8AF8,s32*,0x14)=0;
 fn_802E6234(fn_802DA954);
 errorPacket=fn_802D5A20(0x110);
 if(errorPacket) {
-result=1;
-errorPacket[0]=0x208;M2C_FIELD(errorPacket,u8*,0x10c)=result;
+errorPacket[0]=0x208;M2C_FIELD(errorPacket,u8*,0x10c)=1;
 M2C_FIELD(errorPacket,u32*,0x108)=M2C_FIELD(lbl_804D8AF8,u32*,0x10);
 fn_802D8E14((u8*)errorPacket+8,lbl_804D8AF8+0x1a);
 errorName=lbl_804D8AF8+0x20;
@@ -3287,7 +3286,7 @@ if(q){*(u16*)(q+0x10E)=value;if(!q[0x11A])fn_802ED4D8(*(u16*)q,value);}
 }
 static inline void BtmSetPacketTypes802DED80(u8 *p) {
 s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
-u8 *q;u32 supported,allowed;u16 value,mask;u8 version;
+u32 supported,allowed;u16 mask;u8 version;
 supported=*(u16*)(lbl_804D8ED8+0x654);version=lbl_804D8ED8[0x636];allowed=supported&0xCC18;mask=allowed&~0x3306;
 if(version>=3)mask=allowed|(supported&0x3306);
 if(lbl_804D8ED8[0x27C0]>=4)fn_802D87A0((void*)0xD0003,lbl_8041B6B0,mask);
