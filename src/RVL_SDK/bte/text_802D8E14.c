@@ -6897,7 +6897,7 @@ void fn_802E8700(void) {
 #pragma always_inline on
 #pragma dont_inline off
 #pragma auto_inline on
-#pragma scheduling off
+#pragma scheduling 750
 void fn_802E8774(u8 *arg0) {
 s32 fn_802ED2AC(u8);
 void *memcpy(void*,const void*,u32);
