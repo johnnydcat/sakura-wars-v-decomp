@@ -17486,7 +17486,7 @@ s32 fn_801A672C(void *arg0) {
     void *fn_8001787C(s32);
     void *fn_801CC8E8(void *, void *, const char *, s32);
     void fn_801CCE20(void *, s32, s32);
-    s32 fn_801CD344(s32, s32);
+    s32 fn_801CD344(Arg801CD344, s32);
     extern const char lbl_803C2EF8[];
     s32 temp_r31;
     void *var_r3;
