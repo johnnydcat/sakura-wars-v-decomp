@@ -293,6 +293,12 @@ static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  }
  return 0;
 }
+static inline void CriSetMpegB70EA4(void *out,CriAudioHeader7169C *h,CriAudioHeader7169C *dst,s32 zero){
+ M2C_FIELD(out,u8*,0x28)=lbl_803D1850[h->mode];
+ M2C_FIELD(out,s32*,0x2c)=lbl_803D1860[h->rate];
+ M2C_FIELD(out,s32*,12)=zero;
+ *dst=*h;
+}
 static inline void CriSetMpeg70EA4(void *out,CriAudioHeader7169C *h){
  CriAudioHeader7169C *dst=&lbl_804769B8;
  s32 zero=0;
@@ -25296,30 +25302,11 @@ s32 v,i;
 s32 j,k;
 s16 *q;
 s16 *p=(s16*)lbl_80472E80;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
+for(i=0;i<8;i++) *p++=0x240;
 *p++=0x23B;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
+for(i=0;i<6;i++) *p++=0x240;
 *p++=0x22B;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
-*p++=0x240;
+for(i=0;i<8;i++) *p++=0x240;
 for(k=0x210;k>=0x160;k-=16) *p++=k|11;
 *p++=0x15a; *p++=0x15a;
 *p++=0x14a; *p++=0x14a;
@@ -31876,15 +31863,7 @@ M2C_FIELD(arg2,u8*,0x28)=0;M2C_FIELD(arg2,s32*,0x2c)=0;
 if(!CriTryContainer70EA4((u8*)arg0,arg1,arg2,&rate) && !fn_80271B58((s32)arg0,arg1,arg2)) {
 if(!CriTryAdxFour7169C((u8*)arg0,arg1,arg2,&l0,&l1,&l2,&l3)) {
 arg0=(s32)CriScanMpeg7169C((u8*)arg0,arg1,&header);
-if(arg0) {
-CriAudioHeader7169C *dst=&lbl_804769B8;
-s32 zero=0;
-CriAudioHeader7169C *src=&header;
-M2C_FIELD(arg2,u8*,0x28)=lbl_803D1850[src->mode];
-M2C_FIELD(arg2,s32*,0x2c)=lbl_803D1860[src->rate];
-M2C_FIELD(arg2,s32*,12)=zero;
-*dst=*src;
-}
+if(arg0) CriSetMpeg70EA4(arg2,&header);
 }
 }
 if(M2C_FIELD(arg2,s32*,8)||M2C_FIELD(arg2,s32*,12)||M2C_FIELD(arg2,s32*,16)==-1)M2C_FIELD(arg2,u8*,0)=1;
