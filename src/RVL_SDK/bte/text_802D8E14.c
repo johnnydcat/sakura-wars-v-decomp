@@ -453,16 +453,7 @@ typedef struct ConnEntry {
     u16 status;
     u8 pad_474[4];
 } ConnEntry;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ConnEntrySetCallback(ConnEntry *p, s32 arg, s32 callback, u8 pending, u8 enabled) {
-    p->pad_474[0] = pending;
-    M2C_FIELD(p, s32 *, 0x410) = arg;
-    M2C_FIELD(p, s32 *, 0x414) = callback;
-    p->pad_474[1] = enabled;
-}
-#pragma pop
+
 #pragma push
 #pragma dont_inline off
 static inline s32 BteMarkReady(u8 *p, u8 set, u8 mask) {
@@ -1677,13 +1668,16 @@ void fn_802DB2D4(void) {
 #pragma opt_lifetimes on
 #pragma opt_propagation on
 void fn_802DB2F0(u8 *arg0) {
-void fn_802D8E14(void *, void *);
-u8 evt[8];
-if (arg0[0] == 0) {
-fn_802D8E14(evt,arg0+3);
-evt[6]=1; evt[7]=arg0[2];
-(*(void (**)(s32, void *))(lbl_804D8B74+0x50))(7,evt);
-}}
+    void fn_802D8E14(void *, void *);
+    u8 evt[8];
+
+    if (arg0[0] == 0) {
+        fn_802D8E14(evt, arg0 + 3);
+        evt[6] = 1;
+        evt[7] = arg0[2];
+        (*(void (**)(s32, void *))(lbl_804D8B74 + 0x50))(7, evt);
+    }
+}
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 #pragma scheduling reset
@@ -6902,7 +6896,7 @@ void fn_802E8700(void) {
     if (M2C_FIELD(p, u8 *, 0x27C0) >= 4) {
         fn_802D8780((void *) 0xD0003, lbl_8041C9D8);
     }
-    M2C_FIELD(p, u32 *, 0x194C) = 0;
+    M2C_FIELD(p, volatile u32 *, 0x194C) = 0;
     memset(lbl_804D8ED8 + 0x1954, 0xFF, 6);
     fn_802EBF38(p + 0x27B4);
 }
@@ -7758,32 +7752,21 @@ void fn_802EA4E4(void) {
 }
 #pragma scheduling reset
 #pragma global_optimizer off
+#pragma push
 #pragma opt_lifetimes off
 void fn_802EA544(void) {
- typedef struct { void *f[10]; } CbTbl;
- void fn_802EA5B4(const void *,u16,u32,s32);
- void fn_802EA740(u16,s32);
- void fn_802EA91C(u32,u8 *);
- void fn_802EAA58(u32,u16 *);
- void fn_802EAC44(u32,s32);
- void fn_802EAE3C(u32,s32);
- void fn_802EAF4C(u32,s32);
- CbTbl *t;
- void *first;
- first = (void*)fn_802EA5B4;
- t = (CbTbl *)(lbl_804DB6A0 + 0x84);
- t->f[0]=first;
- t->f[1]=(void*)fn_802EA740;
- t->f[2]=0;
- t->f[3]=(void*)fn_802EA91C;
- t->f[4]=(void*)fn_802EAA58;
- t->f[5]=(void*)fn_802EAC44;
- t->f[6]=0;
- t->f[7]=0;
- t->f[8]=(void*)fn_802EAE3C;
- t->f[9]=(void*)fn_802EAF4C;
+void fn_802EA5B4(const void *,u16,u32,s32);
+void fn_802EA740(u16,s32); void fn_802EA91C(u32,u8 *);
+void fn_802EAA58(u32,u16 *); void fn_802EAC44(u32,s32);
+void fn_802EAE3C(u32,s32); void fn_802EAF4C(u32,s32);
+void **t;
+void *first=(void *)fn_802EA5B4;
+t=(void **)lbl_804DB6A0;
+t[33]=first; t[34]=(void *)fn_802EA740; t[35]=0;
+t[36]=(void *)fn_802EA91C;t[37]=(void *)fn_802EAA58;t[38]=(void *)fn_802EAC44;
+t[39]=0;t[40]=0;t[41]=(void *)fn_802EAE3C;t[42]=(void *)fn_802EAF4C;
 }
-#pragma opt_lifetimes reset
+#pragma pop
 
 #pragma global_optimizer off
 #pragma optimization_level 3
@@ -11575,6 +11558,8 @@ void *fn_802F3ED0(u8 *arg0) {
     return ret;
 }
 #pragma pop
+#pragma push
+#pragma peephole off
 s32 fn_802F40A0(void) {
     extern u8 lbl_804DBFA0[];
     u8 *obj = *(u8 **)(lbl_804DBFA0 + 0x7BC);
@@ -11591,6 +11576,7 @@ s32 fn_802F40A0(void) {
     *(u8 **)(obj + 0x50) = NULL;
     return 1;
 }
+#pragma pop
 
 void fn_802F410C(void *arg0, u8 arg1) {
     u8 *fn_802F551C(void *);
