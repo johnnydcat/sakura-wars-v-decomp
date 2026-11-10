@@ -10966,22 +10966,24 @@ s32 fn_8023ECFC(void *arg0) {
 typedef struct W8023ED88 { u32 v; } W8023ED88;
 #pragma push
 #pragma global_optimizer on
-#pragma opt_strength_reduction off
+#pragma scheduling off
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     volatile W8023ED88 t;
-    volatile W8023ED88 *p;
+    W8023ED88 *p;
+    u8 *base;
 
-    p = (W8023ED88 *)lbl_804552B8;
+    base = lbl_804552B8;
+    p = (W8023ED88 *)base;
     t = *p;
     *p = t;
     memset(lbl_80456278, 0, 0x100);
-    M2C_FIELD(p, s32 *, 4) = 0;
-    M2C_FIELD(p, s32 *, 8) = 0;
-    memset((u8 *)p + 0xC, 0, 0xC);
+    M2C_FIELD(base, s32 *, 4) = 0;
+    M2C_FIELD(base, s32 *, 8) = 0;
+    memset(base + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
 #pragma pop
