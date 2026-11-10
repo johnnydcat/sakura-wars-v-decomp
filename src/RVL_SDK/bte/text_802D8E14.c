@@ -3042,8 +3042,8 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
             if ((u8)lbl_80570448 >= 1U) fn_802D87A0((void *)0x500, msg, M2C_FIELD(data, u16 *, 6));
             break;
         }
-        if (evt) {
-            M2C_FIELD(lbl_804D8CA8, void (**)(u16, void *, void *), 0x224)(evt, buf, lbl_804D8CA8);
+        if (evt != 0) {
+            (*(void (**)(u16, void *, void *))(lbl_804D8CA8 + 0x224))(evt, buf, lbl_804D8CA8);
         }
         return;
     }
@@ -9796,7 +9796,6 @@ void fn_802EFCD0(u32 handle, void *arg1)
 }
 
 #pragma global_optimizer off
-#pragma scheduling 603
 void fn_802EFF78(u32 arg0,u16 *arg1) {
 extern u8 lbl_804DBB98[],lbl_8041D208[];
 s32 fn_802F185C(u16);
@@ -9805,6 +9804,7 @@ u8 i;
 u8 *q=0;
 u8 *p;
 u8 *entry;
+u8 *base=lbl_804DBB98;
 if(lbl_804DBB98[0x401]>=4U)fn_802D87C0((void*)0x1e0003,messages+0x274,arg0,*arg1);
 for(i=0;i<16;i++) {
 entry=lbl_804DBB98+i*0x34;
@@ -9828,13 +9828,12 @@ return;
 if(arg0==*(u16*)(q+4))q[1]|=4;else q[1]|=0x10;
 if((q[1]&0x1e)==0x1e && q[0]==3) {
 q[0]=4;
-(lbl_804DBB98+i*0x34)[0xa]=1;
+(base+i*0x34)[0xa]=1;
 (*(void (**)(u32,u32,u32,u32))(lbl_804DBB98+0x340))(i,0,0,0);
 }
 }
 }
 #pragma global_optimizer reset
-#pragma scheduling reset
 
 #pragma global_optimizer reset
 void fn_802F0284(u32 handle,s32 arg1) {
