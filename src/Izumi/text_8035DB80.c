@@ -4557,6 +4557,14 @@ void fn_80363674(M2C_UNK arg0, M2C_UNK arg1) {
     fn_8036367C(arg0, arg1, 0);
 }
 
+static inline void Obj80362_ResetState(Obj80362 *o) {
+    o->unk128 = 0;
+    o->unk12C = 0;
+    o->unk130 = 0;
+    o->unk188 = 0;
+    o->unk18C = 0x3FF;
+}
+
 #pragma push
 #pragma opt_propagation off
 s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
@@ -4589,7 +4597,6 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
     s32 ok;
     s32 pass;
     s32 r;
-    s32 zero;
     s32 (*cb)(void *, void *);
 
     ent = M2C_FIELD(arg0, u8 **, 0x19C);
@@ -4644,13 +4651,15 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
         ent += 0x10;
     }
     fn_8036365C(M2C_FIELD(arg0, s32 *, 0x19C), M2C_FIELD(arg0, s32 *, 0x1B0));
-    zero = 0;
-    M2C_FIELD(arg0, s32 *, 0x128) = zero;
-    ok = 1;
-    M2C_FIELD(arg0, s32 *, 0x12C) = zero;
-    M2C_FIELD(arg0, s32 *, 0x130) = zero;
-    M2C_FIELD(arg0, s32 *, 0x188) = zero;
-    M2C_FIELD(arg0, s32 *, 0x18C) = 0x3FF;
+    {
+        Obj80362 *o = (Obj80362 *)arg0;
+        o->unk128 = 0;
+        ok = 1;
+        o->unk12C = 0;
+        o->unk130 = 0;
+        o->unk188 = 0;
+        o->unk18C = 0x3FF;
+    }
     fn_8039B2C0();
     if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
         fn_8036F1D4(M2C_FIELD(arg0, s32 *, 0x28));
@@ -5182,7 +5191,6 @@ s32 fn_803649E0(void *arg0, s32 arg1, u16 arg2, u32 arg3)
   u32 off;
   u32 a;
   u32 b;
-  u8 empty;
   if (!(M2C_FIELD(arg0, void **, 0xE3C)))
     return 0;
   pixel = 0;
@@ -5208,13 +5216,12 @@ s32 fn_803649E0(void *arg0, s32 arg1, u16 arg2, u32 arg3)
     case 2: shift = 3; break;
     case 4: shift = 1; break;
   }
-  empty = 0;
   for (row = 0; row < (M2C_FIELD(arg0, u16 *, 0xDE2)); row++)
   {
     src = ret + i;
     for (col = 0; col < (M2C_FIELD(arg0, u16 *, 0xDE0)); col += 2)
     {
-      hi = (lo = 0);
+      lo = (hi = 0);
       byte = *src;
       switch (M2C_FIELD(arg0, s32 *, 0xDD8))
       {
@@ -5247,7 +5254,7 @@ s32 fn_803649E0(void *arg0, s32 arg1, u16 arg2, u32 arg3)
       if (pixel)
         (M2C_FIELD(arg0, u8 **, 0xE3C))[off] = (u8) ((hi << 4) | lo);
       else
-        (M2C_FIELD(arg0, u8 **, 0xE3C))[off] = empty;
+        (M2C_FIELD(arg0, u8 **, 0xE3C))[off] = pixel;
       pixel = 0;
     }
   }
