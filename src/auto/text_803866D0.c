@@ -11802,6 +11802,7 @@ b=t1+b;
 c=t2+c;
 m[3]=a; m[7]=b; m[11]=c;
 }
+#pragma opt_lifetimes reset
 #pragma scheduling reset
 
 void fn_8039E338(s32 arg0, s32 arg1, s32 arg2) {
