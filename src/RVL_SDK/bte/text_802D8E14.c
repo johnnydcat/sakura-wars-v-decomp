@@ -2602,11 +2602,13 @@ void fn_802D90D4(u32,u32,u32);
 void fn_802D9560(void**);
 u8 ev[10];
 void *packet;
+void *input;
 u8 *payload;
 u8 *name;
 u8 *msg=lbl_8041ABA8;
-packet=M2C_FIELD(arg1,void**,12);
-payload=(u8*)packet+M2C_FIELD(packet,u16*,4);
+input=M2C_FIELD(arg1,void**,12);
+packet=input;
+payload=(u8*)input+M2C_FIELD(input,u16*,4);
 if((u8)lbl_80570448>=5U) {
 switch(M2C_FIELD(arg0,u16*,0x10)) {
 case 4:name=msg+0x16c;break;
@@ -2626,8 +2628,11 @@ switch(M2C_FIELD(arg0,u16*,0x10)) {
 case 8:ev[2]=payload[8];break;
 case 4:memcpy(ev+2,packet,8);break;
 case 6:ev[2]=payload[8];break;
-case 5:case 7:case 9:
+case 5:goto log;
+case 7:goto log;
+case 9:goto log;
 default:
+log:
 if((u8)lbl_80570448>=5U) {
 switch(M2C_FIELD(arg0,u16*,0x10)) {
 case 4:name=msg+0x16c;break;
@@ -7582,8 +7587,8 @@ u8 address[6];
 u8 params[16];
 u8 *p=arg2;
 u16 handle;
-struct Byte {u8 value;} first;
 u8 *pbda;
+u16 invalid;
 s32 ijk;
 s32 opcode=arg0;
 switch(opcode) {
@@ -7606,12 +7611,11 @@ c13:fn_802E01C4(arg1,0,0);return;
 c80b:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 c405:
 if(p){
-first=*(struct Byte *)(p+1);
-address[5]=first.value;
-p+=2;
-pbda=address+4;
-for(ijk=0;ijk<5;ijk++)*pbda--=*p++;
-((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
+p++;
+pbda=address+5;
+for(ijk=0;ijk<6;ijk++)*pbda--=*p++;
+invalid=(u16)0xFFFF;
+((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,invalid,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
 }return;
 c428:
 if(p){
@@ -7831,7 +7835,7 @@ fn_802F16D4(arg1,p+0x24);
 #pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
-#pragma scheduling off
+#pragma scheduling 7400
 void fn_802EA740(u16 arg0, s32 arg1) {
   M2C_UNK fn_802D5CB0(s32);
   void *fn_802D6360(void *);
@@ -8260,7 +8264,7 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     for (i = 0; i < 6; i++) *pp++ = addr[5 - i];
     *pp++ = len;
     i = 0;
-    if (len) {
+    if (len > 0) {
         for (; i < len; i++) *pp++ = *key++;
     }
     for (; i < 16; i++) *pp++ = 0;
@@ -17305,11 +17309,11 @@ void fn_80301DC8(ConnEntry *conn) {
 #pragma scheduling on
 #pragma scheduling 750
 u8 *fn_80301E00(u8 *arg0,u16 *arg1,u16 arg2) {
- u8 *p; u16 length; u16 i; u8 k;
+ u8 *p; u16 length; u16 i;
  if(arg1) length=arg2*3; else length=5;
  if(length>255) {arg0[0]=0x36;p=arg0+3;arg0[1]=length>>8;arg0[2]=length;}
  else {arg0[1]=length;p=arg0+2;arg0[0]=0x35;}
- if(!arg1) {k=0x0A;p[0]=k;p[1]=0;p[2]=0;p[3]=0xFF;p[4]=0xFF;p+=5;}
+ if(!arg1) {u8 *q=p;q[0]=0x0A;q[1]=0;q[2]=0;q[3]=0xFF;q[4]=0xFF;p=q+5;}
  else {for(i=0;i<arg2;i++) {p[0]=9;p[1]=*arg1>>8;p[2]=*arg1++;p+=3;}}
  return p;
 }
