@@ -6551,7 +6551,6 @@ void fn_800AECB8(void *arg0, u32 arg1) {
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    typedef struct { u16 v : 16; } BF16;
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FB90(s32);
     M2C_UNK fn_80362BB0(void *);
@@ -6560,6 +6559,7 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern u8 lbl_803EC2B0[];
     extern void *lbl_805709A0;
     void *mgr;
+    u64 value;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
@@ -6570,7 +6570,8 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), u16 *, 0x42);
     mgr = lbl_805709A0;
     fn_80362BB0(mgr);
-    ((BF16 *)((s8 *)M2C_FIELD(mgr, void **, 0x120) + 0x42))->v = arg2;
+    value = (u32)arg2;
+    M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = value & 0xFFFF;
     if (arg3) {
         M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
         fn_80362950(lbl_805709A0);
@@ -33000,14 +33001,13 @@ void fn_800E6F10(void *arg0) {
             M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
             goto close;
         }
-        if (M2C_FIELD(obj121, u32 *, 4) & 0x400) {
-            goto cancel;
+        if (M2C_FIELD(obj121, volatile u32 *, 4) & 0x400) {
+            M2C_FIELD(obj121, u32 *, 4) |= 0x1000;
+            goto close;
+            break;
         }
         break;
     case 23:
-    cancel:
-        M2C_FIELD(obj121, u32 *, 4) |= 0x1000;
-        goto close;
         break;
     close:
         M2C_FIELD(arg0, s32 *, 0x58) = 25;
@@ -35001,6 +35001,7 @@ fn_8000FC40();
 }
 #pragma cplusplus off
 }
+#pragma push
 #pragma opt_lifetimes off
 void fn_800EC114(void *arg0) {
     extern void *lbl_805709A0;
@@ -35048,7 +35049,7 @@ void fn_800EC114(void *arg0) {
         fn_8000FC40();
     }
 }
-#pragma opt_lifetimes reset
+#pragma pop
 
 s32 fn_800EC200(void *obj, s32 arg1) {
     struct StateEC200 { u8 pad[0x38]; s32 unk38; };
