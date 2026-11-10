@@ -22246,8 +22246,7 @@ static inline void ClearTail_802559F8(s64 *p) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-#pragma push
-#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
@@ -22306,7 +22305,7 @@ s32 fn_802559F8(void *arg0) {
     M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
     return 0;
 }
-#pragma pop
+#pragma opt_common_subs reset
 
 #pragma use_lmw_stmw on
 s32 fn_80255EA0(void *arg0) {
@@ -24939,7 +24938,6 @@ void fn_8025A3F0(void *arg0) {
 #pragma pop
 
 #pragma dont_inline off
-#pragma scheduling 7450
 void fn_8025A8D0(void *arg0) {
 u32 *out; u8 *a,*b; s32 stride,i; u32 align;
 u32 am,bm,a0,b0,a1,b1;
@@ -24977,7 +24975,6 @@ a+=stride; b+=stride; out+=2;
 } break;
 }
 }
-#pragma scheduling reset
 asm void fn_8025AD5C(void *arg0) {
     nofralloc
     lwz r7, 0x24(r3)
