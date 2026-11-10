@@ -1306,7 +1306,8 @@ M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
-fn_803519D0(fn_802A7B20()+0x354);
+s32 base=fn_802A7B20()+0x354;
+fn_803519D0(base);
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
@@ -1825,7 +1826,7 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
     u8 *best;
     s32 bestPriority;
     s32 priority;
-    s32 value;
+    u8 *obj;
 
     if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
         return 0;
@@ -1835,9 +1836,8 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
         best = NULL;
         node = M2C_FIELD(arg0, u8 **, 4);
         while ((u8 *) arg0 + 4 != node) {
-            u8 *obj = node - 0x108;
-            priority = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
-            priority = priority > 0x7F ? 0x7F : (priority < 0 ? 0 : priority);
+            obj = node - 0x108;
+            priority = GetPriority(obj);
             if (bestPriority > priority) {
                 best = obj;
                 bestPriority = priority;
@@ -1847,9 +1847,8 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
         if (best == NULL) {
             return 0;
         }
-        value = M2C_FIELD(best, u8 *, 0x98) + M2C_FIELD(best, s32 *, 0x50);
-        value = value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
-        if (arg1 < value) {
+        priority = GetPriority(best);
+        if (arg1 < priority) {
             return 0;
         }
     }
@@ -2142,7 +2141,7 @@ f32 fn_8029D000(Arg8029D000 arg0) {
  phase=(s32)(lbl_805750B0*(lbl_805750B4*M2C_FIELD(arg0,f32 *,0x14)));
  if(phase<0x20) value=lbl_803D5610[phase];
  else if(phase<0x40) value=lbl_803D5610[0x40-phase];
- else if(phase<0x60) value=-(lbl_803D5610+phase)[-0x40];
+ else if(phase<0x60) { phase-=0x40; value=-lbl_803D5610[phase]; }
  else value=-lbl_803D5610[0x20-(phase-0x60)];
  result=(f32)value/lbl_805750B8;
  result*=M2C_FIELD(arg0,f32 *,0);
@@ -2219,6 +2218,7 @@ extern "C" s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
  u32 cmd = *M2C_FIELD(arg1,u8**,0x20)++;
  s32 value,note,pitch; s32 b,a; u32 velocity;
  s32 v81,vE; u32 hi,mid,last;
+ u8 *p;
  b = arg2;
  
  if(cmd==0xA2) {active=M2C_FIELD(arg1,u8*,0x24)!=0; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
@@ -2262,16 +2262,22 @@ goto end_0;
  v81=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,v81,0);goto end_0;
  case_0_0x88:
- a=SeqReadByte8029D1D0(arg1);
- hi=SeqReadByte8029D1D0(arg1); mid=SeqReadByte8029D1D0(arg1); last=SeqReadByte8029D1D0(arg1);
+ p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; a=*p;
+ p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; hi=*p;
+ p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; mid=*p;
+ p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; last=*p;
  b=(hi<<8)|mid; b<<=8; b|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,b);goto end_0;
  case_0_0x89:
- hi=SeqReadByte8029D1D0(arg1); mid=SeqReadByte8029D1D0(arg1); last=SeqReadByte8029D1D0(arg1);
+ p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; hi=*p;
+ p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; mid=*p;
+ p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; last=*p;
  a=(hi<<8)|mid; a<<=8; a|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,0);goto end_0;
  case_0_0x8A:
- hi=SeqReadByte8029D1D0(arg1); mid=SeqReadByte8029D1D0(arg1); last=SeqReadByte8029D1D0(arg1);
+ p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; hi=*p;
+ p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; mid=*p;
+ p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; last=*p;
  a=(hi<<8)|mid; a<<=8; a|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,0);goto end_0;
  
@@ -3558,19 +3564,15 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  s32 fn_802A15F0(void *, s32);
  M2C_UNK fn_802A1450(void *);
  s32 offset;
- void *empty;
  void *slot, *channel;
  s32 busy, i;
  void *p;
  fn_803519D0(fn_802A7B20()+0x354);
  busy=0;
- i=0;
- empty=(void*)busy;
- offset=0;
- do {
+ for(i=0, offset=0; i<16; i++, offset+=4) {
  slot=(void *)((u32)arg0+offset);
  channel=M2C_FIELD(slot,void**,0x100);
- if(channel) {
+ if(!channel) continue;
  fn_802A1520(channel);
  if(fn_802A15F0(channel,arg1)<0) {
  fn_803519D0(fn_802A7B20()+0x354);
@@ -3579,14 +3581,12 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  else {
  fn_802A1450(p);
  M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(slot,void**,0x100));
- M2C_FIELD(slot,void**,0x100)=empty;
+ M2C_FIELD(slot,void**,0x100)=NULL;
  fn_80351AB0(fn_802A7B20()+0x354);
  }
  }
  if(M2C_FIELD(channel,u8*,5)!=0) busy=1;
  }
- i++; offset+=4;
- } while(i<16);
  if(busy==0) {fn_80351AB0(fn_802A7B20()+0x354);return 1;}
  fn_80351AB0(fn_802A7B20()+0x354);
  return 0;
@@ -3848,7 +3848,8 @@ extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
     fn_8029FA60((u8 *) arg0 + 0x110, arg1, arg2);
-    if (arg4 > 0) {
+    if (arg4 <= 0) {
+    } else {
         fn_8029FD30((void *) ((s32) arg0 + 0x110), arg3, arg4);
     }
     M2C_FIELD(arg0, u8 *, 0x289) = 1;
