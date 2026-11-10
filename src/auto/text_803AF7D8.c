@@ -5,6 +5,7 @@
 typedef struct { u8 pad[0x40]; u32 upper:16; u32 index:16; u8 pad44[8]; u8 mode; u8 upperFlags:5; u8 flags:3; } GradientRenderState;
 static inline void SetGradientColor(f32 *out, f32 a, f32 r, f32 g, f32 b) { out[3]=a; out[2]=r; out[1]=g; out[0]=b; }
 typedef struct { f32 x,y,z,u,v; u32 color; } GradientVertex;
+static inline void UnpackGradientColor(f32 *out, u32 c, f32 k) { out[3]=k*(f32)(c>>24); out[2]=k*(f32)((c>>16)&0xFF); out[1]=k*(f32)((c>>8)&0xFF); out[0]=k*(f32)(c&0xFF); }
 static inline void SetGradientVertex(GradientVertex *v, f32 x, f32 y, f32 z, f32 u, f32 t, u32 color) { v->x=x;v->y=y;v->z=z;v->u=u;v->v=t;v->color=color; }
 
 #pragma push
@@ -968,7 +969,7 @@ asm void fn_803B0D68(void *arg0) {
 }
 #pragma pop
 
-void fn_803B1B38();
+void fn_803B1B38(void *, u32);
 asm void fn_803B0D7C(void *arg0) {
     nofralloc
     li r11, 0x160
@@ -998,7 +999,10 @@ asm s32 fn_803B0DA4(u8 *arg0, u32 arg1) {
     b fn_803B1CC8
 }
 
-asm void fn_803B0DB8(void) {
+#pragma push
+#pragma dont_inline on
+#pragma optimization_level 1
+asm void fn_803B0DB8(void *arg0) {
     nofralloc
     li r11, 0x160
     lwzx r11, r3, r11
@@ -1006,8 +1010,9 @@ asm void fn_803B0DB8(void) {
     subi r3, r3, 0x68
     b fn_803B034C
 }
+#pragma pop
 
-asm void fn_803B0DCC(void) {
+asm void fn_803B0DCC(void *arg0) {
     nofralloc
     li r11, 0x160
     lwzx r11, r3, r11
@@ -1016,7 +1021,7 @@ asm void fn_803B0DCC(void) {
     b fn_803B09DC
 }
 
-asm void fn_803B0DE0(void) {
+asm void fn_803B0DE0(void *arg0, s32 arg1) {
     nofralloc
     li r11, 0x160
     lwzx r11, r3, r11
@@ -1633,8 +1638,8 @@ s32 fn_803B1D98(void *arg0, void *arg1) {
     return 0;
 }
 
-#pragma cplusplus on
-extern "C" asm void fn_803B1DDC(void) {
+#pragma dont_inline on
+asm void fn_803B1DDC(void *arg0, s32 arg1) {
     nofralloc
     li r11, 0x160
     lwzx r11, r3, r11
@@ -1642,7 +1647,9 @@ extern "C" asm void fn_803B1DDC(void) {
     subi r3, r3, 0x18
     b fn_803B14DC
 }
+#pragma dont_inline reset
 
+#pragma cplusplus on
 void fn_803B1DF0(VStream *arg0, void *arg1) {
     if (arg0 == NULL || arg1 == NULL) {
         fn_80379EB8(lbl_803DC210);
