@@ -25251,7 +25251,6 @@ for(i=0x10;i>=0x10;i-=16) { v0=i|0x4403; v1=i|0x402; for(j=0;j<16;j++) q[j]=v0; 
 
 #pragma global_optimizer on
 #pragma use_lmw_stmw on
-#pragma opt_propagation off
 void fn_8025B6D8(void) {
 extern s16 lbl_80472D40[128],lbl_80472E40[32];
 s32 v,i;
@@ -38560,6 +38559,7 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
+void *p = arg1;
 
     M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
     M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
@@ -38727,7 +38727,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x274) = 0;
     M2C_FIELD(arg1, s32 *, 0x278) = 0;
     M2C_FIELD(arg1, s32 *, 0x27C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x2AC) = 0;
+    M2C_FIELD(arg1, void **, 0x2AC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
     M2C_FIELD(arg1, s32 *, 0x2EC) = 0;
@@ -38752,7 +38752,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    M2C_FIELD(arg1, void **, 0x2D8) = M2C_FIELD(arg1, void **, 0x2AC);
+    M2C_FIELD(p, void **, 0x2D8) = M2C_FIELD(p, void **, 0x2AC);
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;
