@@ -7142,6 +7142,7 @@ static inline void BtuHcifEncryptionChangeEvt(u8 *p) {
     fn_802DF3D8(handle, status, enable);
     ((void (*)(u16, u8, u8))fn_802E7C30)(handle, status, enable);
 }
+#pragma pop
 
 void fn_802E9130(u8 *msg) {
     extern u8 lbl_804D8ED8[];
