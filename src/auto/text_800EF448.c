@@ -177,15 +177,10 @@ extern const Vec4i_ED64 lbl_803BCFB8;
 extern const DirectionTable15860 lbl_803BCFC8;
 static inline Vec4f_ED64 ActorPositionFC6F0(void *obj) {
  Vec4f_ED64 pos;
- f32 fx,fy,fz,fw;
- fx=M2C_FIELD(obj,f32*,0xBC);
- fy=M2C_FIELD(obj,f32*,0xC0);
- fz=M2C_FIELD(obj,f32*,0xC4);
- fw=M2C_FIELD(obj,f32*,0xC8);
- pos.v[0]=fx;
- pos.v[1]=fy;
- pos.v[2]=fz;
- pos.v[3]=fw;
+ pos.v[0]=M2C_FIELD(obj,f32*,0xBC);
+ pos.v[1]=M2C_FIELD(obj,f32*,0xC0);
+ pos.v[2]=M2C_FIELD(obj,f32*,0xC4);
+ pos.v[3]=M2C_FIELD(obj,f32*,0xC8);
  return pos;
 }
 extern const Vec4f_ED64 lbl_803BD4D0;
@@ -29930,7 +29925,7 @@ void fn_80125AD8(void *arg0,s32 arg1) {
  extern f32 lbl_803BE900[];
  extern const f32 lbl_80572A6C,lbl_80572A90,lbl_80572A94,lbl_80572A98,lbl_80572A9C,lbl_80572AA0,lbl_80572AA4,lbl_80572AA8,lbl_80572AAC;
  f32 matrix[12]; UnkVec4_1045 v;
- struct {f32 *p;} tbl;
+
  void *manager; u32 value; u32 count; u8 *table; u32 i;
  void *owner; void *effect;
  void *table2,*entry; u32 type,index,kind; s32 key;
@@ -29953,14 +29948,14 @@ start:
  if(entry){if(M2C_FIELD(entry,u8*,9)==0)value=0;else value=M2C_FIELD(entry,s32*,4);}else value=0;
  }
  fn_801AF97C(manager,0);
- tbl.p=lbl_803BE900;
+
  for(i=0;i<count;i++){
  owner=M2C_FIELD(table,void**,i*4);
  height=M2C_FIELD(owner,f32*,0x264);
  d=fn_80377728((u8*)M2C_FIELD(arg0,void**,0x4C)+0xBC,(u8*)owner+0xBC)-height;
  if(d<lbl_80572A94)kind=0;else if(d<lbl_80572A98)kind=1;else kind=2;
  type=M2C_FIELD(arg0,u32*,0x60);
- d=((f32 (*)[3])tbl.p)[type][kind];
+ d=((f32 (*)[3])lbl_803BE900)[type][kind];
  fn_801AFD10(manager,M2C_FIELD(arg0,void**,0x4C),owner,0,type,1);
  fn_801AF724(manager,M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x90),M2C_FIELD(owner,s32*,0x90),0,1,d,lbl_80572A90,lbl_80572A90);
  if(M2C_FIELD(arg0,u32*,0x60)==4){
