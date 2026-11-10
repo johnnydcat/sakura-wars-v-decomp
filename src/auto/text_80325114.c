@@ -2310,7 +2310,7 @@ void fn_8032A530(u8 *arg0, u8 *arg1) {
 void fn_8032A580(void *arg0, void *arg1, void * __restrict arg2) {
  u64 fn_8032B1C0(void *); extern const f32 lbl_803D8478[];
  union {u64 u; f32 f[2];} a,b; u64 r;
- f32 h; f32 d; f32 w; f32 y; f32 x; s32 neg;
+ f32 h; f32 d; f32 w; f32 y; f32 x; f32 s; s32 neg;
  M2C_FIELD(arg0,f32 *,0)=lbl_803D8478[0];
  M2C_FIELD(arg0,f32 *,4)=lbl_803D8478[0];
  M2C_FIELD(arg0,f32 *,8)=lbl_803D8478[0];
@@ -2322,8 +2322,9 @@ void fn_8032A580(void *arg0, void *arg1, void * __restrict arg2) {
  d-=M2C_FIELD(arg2,f32 *,0x38);
  M2C_FIELD(arg0,f32 *,4)=y;
  w=M2C_FIELD(arg1,f32 *,0x4C);
- w+=x;
- M2C_FIELD(arg0,f32 *,8)=w;
+ s=x;
+ s+=w;
+ M2C_FIELD(arg0,f32 *,8)=s;
  h=y+M2C_FIELD(arg1,f32 *,0x50);
  M2C_FIELD(arg0,f32 *,12)=h;
  neg=d<lbl_803D8478[0];
@@ -2707,35 +2708,35 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
-    struct { f32 x, y; } v;
+    f32 v[2];
     u8 mode;
 
     mode = M2C_FIELD(arg0, u8 *, 0xCC);
-    v.x = lbl_803D8478[0];
-    v.y = lbl_803D8478[0];
+    v[0] = lbl_803D8478[0];
+    v[1] = lbl_803D8478[0];
     switch (mode % 3) {
     default:
-        v.x = lbl_803D8478[0];
+        v[0] = lbl_803D8478[0];
         break;
     case 1:
-        v.x = -M2C_FIELD(arg0, f32 *, 0x4C) * lbl_803D8490[0];
+        v[0] = -M2C_FIELD(arg0, f32 *, 0x4C) * lbl_803D8490[0];
         break;
     case 2:
-        v.x = -M2C_FIELD(arg0, f32 *, 0x4C);
+        v[0] = -M2C_FIELD(arg0, f32 *, 0x4C);
         break;
     }
     switch (mode / 3) {
     default:
-        v.y = lbl_803D8478[0];
+        v[1] = lbl_803D8478[0];
         break;
     case 1:
-        v.y = -M2C_FIELD(arg0, f32 *, 0x50) * lbl_803D8490[0];
+        v[1] = -M2C_FIELD(arg0, f32 *, 0x50) * lbl_803D8490[0];
         break;
     case 2:
-        v.y = -M2C_FIELD(arg0, f32 *, 0x50);
+        v[1] = -M2C_FIELD(arg0, f32 *, 0x50);
         break;
     }
-    return *(u64 *) &v;
+    return *(u64 *) v;
 }
 #pragma pop
 
