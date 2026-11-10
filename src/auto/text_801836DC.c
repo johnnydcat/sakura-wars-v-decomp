@@ -34367,10 +34367,13 @@ struct V4 d,delta;
 s32 angles[4];
 struct V4 axis,cross;
 struct V4 b,a,c,e,g,f,other;
+u32 count;void **list;u32 i;
 void *world,*sub,*shape,*item;s32 *resource;
 struct V4 *result;
-s32 mode,value,id;u32 i,count;void **list;f32 top,m,z,one,half;
-f32 ox,oz;
+s32 mode,value,id;
+f32 ox,top,oz;
+f32 bx,bm,bz;
+f32 z,m,one,half;
 
 M2C_FIELD(arg0,s32*,0x4C8)=-1;
 mode=*fn_801C116C((void*)arg0);
@@ -34396,11 +34399,11 @@ oz=((struct V4*)arg1)->z;ox=((struct V4*)arg1)->x;
 out.x=ox;out.y=top;out.z=oz;out.w=lbl_805738C0;
 }else if(M2C_FIELD(shape,s32*,0x40)==1){
 s1.p=((Box1*)shape)->p;s1.q=((Box1*)shape)->q;s1.h=((Box1*)shape)->h;
-m=((struct V4*)&s1.p)->y>((struct V4*)&s1.q)->y?((struct V4*)&s1.p)->y:((struct V4*)&s1.q)->y;
-oz=((struct V4*)arg1)->z;
-top=s1.h+m;
-ox=((struct V4*)arg1)->x;
-out.x=ox;out.y=top;out.z=oz;out.w=lbl_805738C0;
+bz=((struct V4*)arg1)->z;
+bm=((struct V4*)&s1.p)->y>((struct V4*)&s1.q)->y?((struct V4*)&s1.p)->y:((struct V4*)&s1.q)->y;
+bx=((struct V4*)arg1)->x;
+bm=s1.h+bm;
+out.x=bx;out.y=bm;out.z=bz;out.w=lbl_805738C0;
 }else{
 out.x=result->x;out.y=result->y;out.z=result->z;out.w=result->w;
 }
@@ -34426,7 +34429,7 @@ cand.z=z;
 cand.w=one;
 if(cand.y>out.y){out.y=cand.y;M2C_FIELD(arg0,s32*,0x4C8)=M2C_FIELD(item,s32*,0x90);}
 }
-V4_CopyFloats((struct V4*)arg1,&out);
+V4_CopyFloatsOrdered((struct V4*)arg1,&out);
 fn_80174E6C(obj,-1);}
 } else {
 fn_803787CC(&center,((struct V4*)arg1),(u8*)fn_801C116C((void*)arg0)+0x70);
@@ -34436,7 +34439,7 @@ resource=fn_801C116C((void*)arg0)+32;fn_803A1018((f32*)&dir,&delta,resource);
 e=V4_NegateXYZ(&dir);V4_CopyFloats(&dir,&e);
 fn_803A1100((struct Quat*)&dir,(struct Quat*)&dir);
 f=V4_Scale(&dir,M2C_FIELD(fn_801C1198((void*)arg0),f32*,0x20));
-g=V4_Sub(&center,&f);V4_CopyFloats(((struct V4*)arg1),&g);
+g=V4_Sub(&center,&f);V4_CopyFloatsOrdered(((struct V4*)arg1),&g);
 }
 if(((struct V4*)arg2)){((struct V4*)arg2)->x=center.x;((struct V4*)arg2)->y=center.y;((struct V4*)arg2)->z=center.z;((struct V4*)arg2)->w=center.w;}
 if(lbl_805738BC==dir.x && lbl_805738BC==dir.y && lbl_805738BC==dir.z){if(M2C_FIELD(arg0,s32*,0x94)==0x4E3A)dir.x=lbl_805738C0;else dir.z=lbl_805738C8;}
