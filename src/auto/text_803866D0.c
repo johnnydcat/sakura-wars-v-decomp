@@ -5582,9 +5582,6 @@ M2C_UNK fn_80391A10(void *arg0, s32 *arg1, s32 arg2, f32 farg0) {
 }
 
 #pragma scheduling 750
-static inline f32 fn_80391A9C_Add(const f32 *a, const f32 *b) {
-return *a+*b;
-}
 void fn_80391A9C(u8 *arg0,void *arg1,s32 *arg2,s32 arg3,f32 time) {
 s32 fn_802158B4();
 f64 fn_80224580(f64,f64);
