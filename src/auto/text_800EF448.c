@@ -531,6 +531,11 @@ static inline s32 ActorSubResFDC48(void *owner, s32 id) {
     return 0;
 }
 
+static inline s32 ActorSubResOfFDC48(void *self) {
+    void *owner = M2C_FIELD(self, void **, 0x4C);
+    return ActorSubResFDC48(owner, M2C_FIELD(self, s32 *, 0x60) + 0x1B);
+}
+
 static inline void Actor_SetF0(void *arg0, s32 x) {
     M2C_FIELD(arg0, s32 *, 0xF0) = x;
     M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
@@ -47829,10 +47834,10 @@ void *mark7;
 s32 b,a; s32 e,d,c,sum,hi,lo; void **list; u8 *entry; void *target,*obj;
 if(M2C_FIELD(arg0,s32*,0x19C)==6 && M2C_FIELD(arg0,s32*,0x48)==2) {
 entry=(u8*)&lbl_80401440[M2C_FIELD(arg0,s32*,0x198)];
+list=M2C_FIELD(arg0,void***,0x60);
 lo=M2C_FIELD(entry,s32*,0x14)*2;
 hi=M2C_FIELD(entry,s32*,0x20)+M2C_FIELD(entry,s32*,0x1C);
 lo=M2C_FIELD(entry,s32*,0xC)+lo;
-list=M2C_FIELD(arg0,void***,0x60);
 target=list[hi+lo+1];
 if(fn_8014924C(arg0,0,2)) {
 hi=M2C_FIELD(entry,s32*,0x24)+M2C_FIELD(entry,s32*,0x20);
