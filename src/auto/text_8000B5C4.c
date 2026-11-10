@@ -651,10 +651,8 @@ static inline u32 SwapU32_80048E44(u32 x) {
     return ABDA_SWAP32(x);
 }
 
-static inline int SwapGE_80035C10(u32 a, u32 b) {
-    u32 x = a;
-    u32 y = b;
-    return ABDA_SWAP32(x) >= ABDA_SWAP32(y);
+static inline int SwapGE_80035C10(u32 b, u32 a) {
+    return ABDA_SWAP32(a) >= ABDA_SWAP32(b);
 }
 
 static inline u32 SwapU32p_8004747C(void *p) {
