@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline u8 ClearPairTimer7DAC(s32 *timer) { *timer = 0; return 14; }
 struct BtePairStateView6800 { u8 reserved[0x80]; u8 mode; u8 state; };
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
@@ -6716,6 +6717,7 @@ void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
     s32 i;
     s32 v;
     s32 *clear;
+    struct {s32 value;} zero;
     void (*cb4)(void *, void *, void *, s32);
     void (*cb5)(void *, void *, void *, void *, u8);
     void (*done)(void *, void *, u8);
@@ -6758,10 +6760,10 @@ void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
             p[0x76] = p[0x76] & ~0x10;
             if (M2C_FIELD(lbl_804D8ED8, s32 *, 0x194C) != 0) {
                 fn_802D8E00(lbl_804D8ED8 + 0x193C);
-                z = 0;
+                zero.value = 0;
                 arg2 = 0xE;
                 clear = (s32 *)(lbl_804D8ED8 + 0x194C);
-                *clear = z;
+                *clear = zero.value;
             }
             if (lbl_804D8ED8[0x27BF] == 0xE) arg2 = 0xE;
             cb4 = M2C_FIELD(lbl_804D8ED8, void (**)(void *, void *, void *, s32), 0x191C);
@@ -17114,7 +17116,7 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  void fn_802D8780(void *,const void *);
  s32 fn_802F19A4(s32,void *);
  extern u8 lbl_8041FEDC[];
- u8 *out;
+ struct { u8 *p; } out;
  u8 *length;
  u8 more=0;
  u16 query[146];
@@ -17151,18 +17153,18 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  }
  start=buffer+0x11;
  M2C_FIELD(buffer,u16*,4)=9;
- out=start;
- *out++=3;*out++=arg1>>8;*out++=arg1;
- length=out;out+=2;
- *out++=count>>8;*out++=count;
- *out++=n>>8;*out++=n;
+ out.p=start;
+ *out.p++=3;*out.p++=arg1>>8;*out.p++=arg1;
+ length=out.p;out.p+=2;
+ *out.p++=count>>8;*out.p++=count;
+ *out.p++=n>>8;*out.p++=n;
  for(i=index;i<index+n;i++) {
-  *out++=handles[i]>>24;*out++=handles[i]>>16;*out++=handles[i]>>8;*out++=handles[i];
+  *out.p++=handles[i]>>24;*out.p++=handles[i]>>16;*out.p++=handles[i]>>8;*out.p++=handles[i];
  }
- if(more) {*out++=2;*out++=M2C_FIELD(arg0,u16*,0x476)>>8;*out++=M2C_FIELD(arg0,u16*,0x476);}
- else {*out++=0;}
- {u16 size=out-length-2;length[0]=size>>8;length[1]=size;}
- M2C_FIELD(buffer,u16*,2)=out-start;
+ if(more) {*out.p++=2;*out.p++=M2C_FIELD(arg0,u16*,0x476)>>8;*out.p++=M2C_FIELD(arg0,u16*,0x476);}
+ else {*out.p++=0;}
+ {u16 size=out.p-length-2;length[0]=size>>8;length[1]=size;}
+ M2C_FIELD(buffer,u16*,2)=out.p-start;
  fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 }
 #pragma pop
@@ -17308,8 +17310,8 @@ if(p[0]!=2){fn_80302124(arg0,id,5,0);return;}
 remaining=(p[1]<<8)+p[2];
 if(remaining!=M2C_FIELD(arg0,u16*,0x476)){fn_80302124(arg0,id,5,0);return;}
 } else {
-M2C_FIELD(arg0,u16*,0x476)=0;
 out=(u8*)arg0+0x29;
+M2C_FIELD(arg0,u16*,0x476)=0;
 record=fn_802FE504(0,&uuids);
 while(record) {
 ranges=saved;
