@@ -10934,7 +10934,8 @@ void fn_8001C2F8(void *arg0) {
     }
 }
 
-s32 fn_8001C394(void *arg0, void *arg1, u32 arg2, void *arg3) {
+#pragma cplusplus on
+extern "C" s32 fn_8001C394(void *arg0, void *arg1, u32 arg2, void *arg3) {
 f32 fn_8039E128(f32);
 extern const f32 lbl_80570F98,lbl_80570F9C;
 if(arg2>M2C_FIELD(arg0,u32*,0xAC)-1)goto fail;
@@ -10950,8 +10951,8 @@ if(!(M2C_FIELD(arg0,u32*,0x9C)&8))goto fail;
 if(!(M2C_FIELD(arg1,f32*,0x20)<lbl_80570F98)){
 if(!(M2C_FIELD(arg0,f32*,0x68)-M2C_FIELD(arg1,f32*,0x14)<M2C_FIELD(arg1,f32*,0x20)))goto fail;
 }
-if(fn_8039E128(lbl_80570F9C)<M2C_FIELD(arg1,f32*,0x24))goto success;
-goto fail;
+if(!(fn_8039E128(lbl_80570F9C)<M2C_FIELD(arg1,f32*,0x24)))goto fail;
+goto success;
 }else{
 if(M2C_FIELD(arg3,f32*,0xAC)<M2C_FIELD(arg1,f32*,0x14))goto fail;
 if(!(M2C_FIELD(arg3,u16*,0xDA)&8) && M2C_FIELD(arg3,f32*,0xAC)>=M2C_FIELD(arg1,f32*,0x14)){
@@ -10964,11 +10965,13 @@ if(!(M2C_FIELD(arg0,u32*,0x9C)&8))goto fail;
 if(!(M2C_FIELD(arg1,f32*,0x20)<lbl_80570F98)){
 if(!(M2C_FIELD(arg3,f32*,0xAC)-M2C_FIELD(arg1,f32*,0x14)<M2C_FIELD(arg1,f32*,0x20)))goto fail;
 }
-if(fn_8039E128(lbl_80570F9C)<M2C_FIELD(arg1,f32*,0x24))goto success;
+if(!(fn_8039E128(lbl_80570F9C)<M2C_FIELD(arg1,f32*,0x24)))goto fail;
+goto success;
 }
 fail:return 0;
 success:return 1;
 }
+#pragma cplusplus reset
 
 u32 fn_8001C524(void *arg0, void *arg1) {
 f32 posA[4], posB[4];
