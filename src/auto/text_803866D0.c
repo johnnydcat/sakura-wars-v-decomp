@@ -813,6 +813,18 @@ static inline u64 SwapU64Both(u64 v) {
 }
 
 typedef union { u64 q; u32 w[2]; } U64U;
+static inline u64 SwapU64X15(u64 v) {
+    union { u64 q; u32 w[2]; } r;
+    U64U *pv = (U64U *)&v;
+    u32 a, b;
+    u32 *pb = &b;
+    u32 *pa = &a;
+    a = pv->w[0];
+    r.w[1] = __lwbrx(pa, 0);
+    b = pv->w[1];
+    r.w[0] = __lwbrx(pb, 0);
+    return r.q;
+}
 static inline U64U SwapU64X10(U64U v) {
     U64U r;
     u32 a, b;
@@ -3606,7 +3618,10 @@ void fn_8038D0F4(void *arg0) {
 #pragma scheduling 7400
 typedef void Ret8038D124;
 #pragma scheduling 750
-#pragma optimization_level 2
+#pragma push
+#pragma scheduling reset
+#pragma optimization_level reset
+#pragma use_lmw_stmw on
 Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038C8B4();
@@ -3636,7 +3651,7 @@ fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
 if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
-#pragma optimization_level reset
+#pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -12337,22 +12352,23 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 
 #pragma opt_prologue reset
 #pragma opt_lifetimes reset
+#pragma opt_prologue off
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
- f32 t[1];
+ f32 t;
  f32 *arg0=(f32*)dst;
  u64 bits;
  s32 *curves;
  f32 *values;
- t[0]=time;
+ t=time;
  bits=M2C_FIELD(arg1,u64*,0);
  curves=M2C_FIELD(arg1,s32**,8);
  values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,t);
+ fn_8039ADDC(&index,&t);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12370,7 +12386,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  if(*curves) {
-  *arg0+=fn_8039EDB4((CurveArg8039EDB4)*curves,index,t[0],scale);
+  *arg0+=fn_8039EDB4((CurveArg8039EDB4)*curves,index,t,scale);
  }
  curves++; values++;
  }
@@ -13807,7 +13823,7 @@ s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  if(!(M2C_FIELD(header,u16 *,12)&0x100)) fn_8039AFEC(header,1);
  x=M2C_FIELD(data,u32 *,0); M2C_FIELD(data,u32 *,0)=__lwbrx(&x,0);
  y=M2C_FIELD(data,f32 *,4); M2C_FIELD(data,u32 *,4)=__lwbrx(&y,0);
- p=M2C_FIELD(data,u64 **,8); if(p) *p=SwapU64X2(*p);
+ p=M2C_FIELD(data,u64 **,8); if(p) { union {u64 q; u32 w[2];} v,r; u32 b,a; WPX pb,pa; pb.p=&b; pa.p=&a; v.q=*p; a=v.w[0]; r.w[1]=__lwbrx(pa.p,0); b=v.w[1]; r.w[0]=__lwbrx(pb.p,0); *p=r.q; }
  arg0[0]=(u32)data; arg0[1]=(u32)arg1; return 1;
  }}
  fn_80382D68(3,11); return 0;
