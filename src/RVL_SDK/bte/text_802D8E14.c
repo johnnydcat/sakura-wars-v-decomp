@@ -4090,6 +4090,7 @@ if(cb) cb(0);
 
 #pragma push
 #pragma global_optimizer off
+#pragma scheduling 7450
 void fn_802E1728(void) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041BAC0[];
@@ -14110,7 +14111,8 @@ void fn_802FA548(u8 *arg0, u32 event, u8 *arg2) {
         return;
     case 3:
         fn_802E7454((s32)(*(u8 **)(arg0 + 0x6C) + 0x62));
-        arg0[0x68] = 0;
+        arg2 = 0;
+        arg0[0x68] = (u8)(u32)arg2;
         fn_802FB924(*(void **)(arg0 + 0x6C), arg0[0xD]);
         fn_802F7EFC(*(void **)(arg0 + 0x6C), arg0[0xD]);
         break;
