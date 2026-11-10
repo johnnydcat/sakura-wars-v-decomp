@@ -935,6 +935,7 @@ static inline bool IsMode_62FC8(void *actor, s32 m) { return fn_801C113C(actor) 
 #pragma push
 #pragma opt_common_subs off
 #pragma scheduling on
+#pragma opt_propagation off
 extern "C" void fn_80162FC8(void *arg0) {
 extern QuatA040 lbl_803C4968, lbl_803C4958;
 extern const f32 lbl_80573138, lbl_8057313C, lbl_80573140, lbl_80573144, lbl_80573148;
@@ -8648,7 +8649,6 @@ extern const f32 lbl_80573260, lbl_8057325C;
 extern void *lbl_8056FFC8,*lbl_8056FF30;
 s32 fn_80381544(f32); M2C_UNK fn_800B167C(s32,void*); M2C_UNK fn_800B15F8(s32,void*); void fn_80171F90(void*,void*,void*,void*);
 s32 fn_8037F970(s32); s32 fn_801887C4(void);
-struct AxisMgr { u8 pad[0x3094]; f32 axis[2]; };
 f32 pos[4],rot[4];
 void *target; void *clock; u32 flags; s32 changed,active,held,angle,wrapped,delta; u8 mode; f32 scale,rate,axis,value,zero;
 if(!(M2C_FIELD(arg0,u32*,4)&0x20000000))return;
@@ -8685,8 +8685,11 @@ M2C_FIELD(arg0,s32*,0x70)+=fn_80381544(fn_80381560(delta)/scale);changed=1;
 }
 }
 }else{
-if(lbl_80573258!=((struct AxisMgr*)lbl_8056FFBC)->axis[0]){
-f32 *axisPtr=((struct AxisMgr*)lbl_8056FFBC)->axis;
+u8 *mgr=lbl_8056FFBC;
+if(lbl_80573258!=*(f32*)(mgr+0x3094)){
+f32 *axisPtr;
+mgr+=0x3094;
+axisPtr=(f32*)mgr;
 rate=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0xed00000)==0xed00000)?lbl_80573258:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 rate=M2C_FIELD(M2C_FIELD(arg0,void**,0x58),f32*,0)*rate;
 value=rate * *axisPtr;
