@@ -2913,7 +2913,7 @@ void fn_802105AC(VarObj802105AC *arg0) {
     void fn_8000CD34(s32, s32, s32);
     void fn_802143DC(s32, s32, s32);
     Variant err, value1, out1, value2, out2, empty;
-    s32 id2, id1, sound, a, b, handle, count;
+    s32 id1, sound, a, b, handle, count;
     void *obj;
 #define REL(v) if (&v.obj != NULL) { obj = v.obj; if (obj) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
 
@@ -2938,21 +2938,23 @@ ok:
     if (sound != 0) fn_8000CD34(sound, 0, 0);
 skip:
     id1 = VariantInt(&arg0->a) * 16;
-    id2 = VariantInt(&arg0->a) * 16 + 1;
-    value1 = fn_800A6B68(1, id1);
-    a = VariantInt(&value1);
-    b = VariantInt(&arg0->b);
-    out1.obj = 0; out1.value.i = a + b; out1.type = 0;
-    fn_800A6BDC(1, id1, &out1);
-    REL(out1)
-    REL(value1)
-    value2 = fn_800A6B68(1, id2);
-    a = VariantInt(&value2);
-    b = VariantInt(&arg0->b);
-    out2.obj = 0; out2.value.i = a + b; out2.type = 0;
-    fn_800A6BDC(1, id2, &out2);
-    REL(out2)
-    REL(value2)
+    {
+        s32 id2 = VariantInt(&arg0->a) * 16 + 1;
+        value1 = fn_800A6B68(1, id1);
+        a = VariantInt(&value1);
+        b = VariantInt(&arg0->b);
+        out1.obj = 0; out1.value.i = a + b; out1.type = 0;
+        fn_800A6BDC(1, id1, &out1);
+        REL(out1)
+        REL(value1)
+        value2 = fn_800A6B68(1, id2);
+        a = VariantInt(&value2);
+        b = VariantInt(&arg0->b);
+        out2.obj = 0; out2.value.i = a + b; out2.type = 0;
+        fn_800A6BDC(1, id2, &out2);
+        REL(out2)
+        REL(value2)
+    }
     handle = fn_80095D1C(0x1011);
     fn_802143DC(handle, VariantInt(&arg0->a), VariantInt(&arg0->b));
     empty.obj = 0; empty.value.i = 0; empty.type = 0;
@@ -2961,6 +2963,8 @@ skip:
     REL(empty)
 #undef REL
 }
+#pragma opt_lifetimes reset
+
 #pragma dont_inline off
 void fn_80210B4C(void *arg0) {
  s32 fn_800160C8(void); s32 fn_80200808(s32,s32);
