@@ -2961,39 +2961,16 @@ void fn_8029EF20(s32 arg0) {
     OSRestoreInterrupts(temp_r31);
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void Stop8029EF70(s32 arg0) {
-    s32 OSDisableInterrupts();
-    M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_8034B500(s32);
-    void fn_8034B0C0(void *);
-    u8 *obj;
-    s32 level;
-
-    level = OSDisableInterrupts();
-    obj = (u8 *)fn_8034B500(arg0);
-    if (obj[7] != 0) {
-        fn_8034B0C0(obj + 0x40);
-        obj[6] = 0;
-    }
-    obj[7] = 0;
-    OSRestoreInterrupts(level);
-}
-#pragma pop
-
 void fn_8029EF70(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_8034B500(s32);
     void fn_8034B0C0(void *);
-    u8 *obj;
     s32 level;
+    u8 *obj;
 
-    obj = (u8 *)arg0;
     level = OSDisableInterrupts();
-    obj = (u8 *)fn_8034B500((s32)obj);
+    obj = (u8 *)fn_8034B500(arg0);
     if (obj[7] != 0) {
         fn_8034B0C0(obj + 0x40);
         obj[6] = 0;
