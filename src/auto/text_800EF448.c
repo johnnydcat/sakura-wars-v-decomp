@@ -141,11 +141,6 @@ extern "C" M2C_UNK fn_801AF97C(void *,s32);
 extern "C" f32 fn_8039E128(f32);
 #pragma cplusplus reset
 static inline s32 ActorHasFlags255DC(void *actor, u32 flags) { return (M2C_FIELD(actor,u32 *,0xAC) & flags) != 0; }
-static inline s16 ClampAxis43794(s32 v, s16 limit) {
-    if (v < 0) return 0;
-    if (v >= limit) return (s16)(limit - 1);
-    return (s16)v;
-}
 static inline f32 ActorRatio40024(void *actor, f32 fallback) {
 f32 fn_80381560(s32);
 extern const f32 lbl_80572EA0,lbl_80572EA4;
