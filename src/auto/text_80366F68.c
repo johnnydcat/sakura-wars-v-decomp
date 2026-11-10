@@ -13382,9 +13382,11 @@ M2C_FIELD(arg2,f32*,0x20)=var_f4*(a*dy+b*dx);
 M2C_FIELD(arg2,f32*,0x30)=var_f5*(c*dy+d*dx);
 }
 
+#pragma dont_inline off
 static inline f32 BlendE794(f32 d, f32 e, f32 c, f32 w, f32 f) {
     return d * c + (d * w + f * (e - d * c));
 }
+#pragma dont_inline on
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757D0;
     extern f32 lbl_805757D8;
