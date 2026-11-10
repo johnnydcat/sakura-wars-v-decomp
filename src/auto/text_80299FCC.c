@@ -267,8 +267,8 @@ static inline BOOL appendListNode(void *arg0) {
         p[0] = 0;
         p[1] = 0;
         self = (s32) (p + 3);
-        p[3] = 0;
-        p[4] = 0;
+        M2C_FIELD(node, volatile s32 *, 0xC) = 0;
+        M2C_FIELD(node, volatile s32 *, 0x10) = 0;
         p[2] = 0;
         p[3] = self;
         p[4] = self;
