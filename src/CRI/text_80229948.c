@@ -25479,8 +25479,6 @@ void fn_8025C00C(void) {
     }
 }
 
-#pragma opt_common_subs reset
-#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 s32 fn_8025C3FC(void *arg0) {
  s16 *p=arg0;
