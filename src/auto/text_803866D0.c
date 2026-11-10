@@ -16876,23 +16876,26 @@ checked_command: if(!valid) break;
 #pragma push
 #pragma dont_inline off
 #pragma use_lmw_stmw on
-#pragma scheduling 604
+#pragma scheduling 7400
 void fn_803A8004(void *arg0, u8 *data, u32 size) {
     u8 buf[0x4008];
     VifStateA9C20 s;
     s32 out[9]; u32 colWord,rowWord,maskWord,word;
-    const u8 *p,*src; u8 *dst; s32 *values;
-    s32 kind,num,valid,more,bytes,i,vn,vl,n;
-    u32 hdr,low,mask;
+    const u8 *src; u8 *dst; s32 *values;
+    s32 kind,num,valid,more,i,vn,vl,n;
+    u32 hdr,low;
+    register u32 mask;
     s32 k;
     VifStateA9C20 *st;
-    register u32 *wordp = &word;
+    register s32 *colp = (s32 *)&colWord;
     register u32 *rowp = &rowWord;
-    register u32 *colp = &colWord;
+    register u32 *wordp = &word;
+    s32 bytes;
+    const u8 *p;
     register s32 *outp = out;
-    register u8 *statep = (u8 *)&s;
     register s32 *rowvp = (s32 *)s.row;
     register s32 *colvp = (s32 *)s.col;
+    register u8 *statep = (u8 *)&s;
 
     s.cl = 1;
     s.wl = 1;
@@ -16969,21 +16972,21 @@ low=st->immediate;n=st->num;
 outp[0]=kind&0x10000000;outp[1]=kind&0x0F000000;
 vn=(u32)kind>>26&3;vl=(u32)kind>>24&3;outp[2]=vn;outp[3]=vl;
 outp[4]=low&0x8000;outp[5]=low&0x4000;outp[6]=low&1023;outp[7]=(low<<2)&0xFFC;outp[8]=n;
-bytes=UnpackStateBytesA9C20((s32)st,vn,vl,n);
+bytes=UnpackStateBytesA9C20((s32)&s,vn,vl,n);
 switch(outp[1]){
-case 0:fn_803A2EE8((s32)buf,(s32)st,(s32)outp,(s32)p);break;
-case 16777216:fn_803A2EFC((s32)buf,(s32)st,(s32)outp,(s32)p);break;
-case 33554432:fn_803A2F10((s32)buf,(s32)st,(s32)outp,(s32)p);break;
-case 67108864:fn_803A2F24((s32)buf,(s32)st,(s32)outp,(s32)p);break;
-case 83886080:fn_803A2F38((s32)buf,(s32)st,(s32)outp,(s32)p);break;
-case 100663296:fn_803A2F4C((s32)buf,(s32)st,(s32)outp,(s32)p);break;
-case 134217728:fn_803A2F60((s32)buf,(s32)st,(s32)outp,(s32)p);break;
-case 150994944:fn_803A2F74((s32)buf,(s32)st,(s32)outp,(s32)p);break;
-case 167772160:fn_803A2F88((s32)buf,(s32)st,(s32)outp,(s32)p);break;
-case 201326592:fn_803A2F9C((s32)buf,(s32)st,(s32)outp,(s32)p);break;
-case 218103808:fn_803A2FB0((s32)buf,(s32)st,(s32)outp,(s32)p);break;
-case 234881024:fn_803A2FC4((s32)buf,(s32)st,(s32)outp,(s32)p);break;
-case 251658240:fn_803A2FD8((s32)buf,(s32)st,(s32)outp,(s32)p);break;
+case 0:fn_803A2EE8((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 16777216:fn_803A2EFC((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 33554432:fn_803A2F10((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 67108864:fn_803A2F24((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 83886080:fn_803A2F38((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 100663296:fn_803A2F4C((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 134217728:fn_803A2F60((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 150994944:fn_803A2F74((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 167772160:fn_803A2F88((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 201326592:fn_803A2F9C((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 218103808:fn_803A2FB0((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 234881024:fn_803A2FC4((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
+case 251658240:fn_803A2FD8((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
 }
 p+=4;if(bytes>0)p+=bytes;goto success;
 }
@@ -16993,7 +16996,7 @@ success:st->next=p;valid=1;goto parsed;
 failure:valid=0;
 parsed:;
 if(!valid)return;
-if(st->kind==0x17000000) fn_803A7E60(arg0,(u32 *)buf,st);
+if(st->kind==0x17000000) fn_803A7E60(arg0,(u32 *)buf,&s);
 p=st->next;
 if((u32)(p-st->data)<st->size) {st->current=p;more=1;}else more=0;
     } while(more);
