@@ -14,6 +14,7 @@ static inline void SetHandler8036E(void *obj, void *fn, s32 ctx) {
 }
 #pragma pop
 typedef struct { u32 words[20]; } PadExtension80;
+typedef struct { s32 i0,i1,i2,i3,i4,i5; f32 f6,f7; s32 i8,i9,i10,i11; f32 f12; s32 i13,i14,i15,i16; f32 f17,f18,f19,f20; s32 i21,i22; u8 b23,b24,b25,b26; } PadSample60;
 static inline f32 DeltaLenSq(const void *a, const void *b, f32 *delta) {
  const f32 *p=(const f32*)a,*q=(const f32*)b;
  f32 y=p[1]-q[1];
