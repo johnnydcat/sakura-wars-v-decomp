@@ -352,48 +352,60 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     qd[i1] = qc[i1] = T[a + i1] + size[1] / ((f32)(T[by + i1] - T[a + i1]) * s[i1]);
 }
 
+static inline void DrawPiece8032(Vec2f8032 *out, Vec2f8032 p, f32 *size, f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *uv, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by, s32 *colors, s32 ret, u8 arg4) {
+    void fn_80325B90(void *, void *, u8, s32, void *, u8);
+    *out = p;
+    SetPieceUV8032(qa, qb, qc, qd, size, kind, tex, a, bx, by);
+    fn_80325B90(out, size, 1, (s32)uv, (void *)((u32)colors & -(ret != 0)), arg4);
+}
+
 #pragma push
 #pragma sdata2_threshold 0
 #pragma push
 #pragma sdata2_threshold 0
 #pragma opt_propagation off
 extern "C" void fn_8032D680(void *arg0, Vec2f8032 *arg1, void *arg2, Rect8032 *arg3, u8 arg4) {
-s32 fn_80325490(void*,u8);
-void fn_80325540(s32,u8);
-void fn_80325B90(void*,void*,u8,s32,void*,u8);
-extern const f32 lbl_803D84B8[];
-f32 uv[4][2];
-s32 colors[4];
-s32 ret;
-f32 width = M2C_FIELD(arg0,f32*,0x4C);
-f32 height=M2C_FIELD(arg0,f32*,0x50);
-ret=M2C_FIELD(arg2,Sub8032D570**,4)->v0C(fn_80325490(0,arg4),arg4);
-fn_80325540(ret,1);
-Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2,void**,4),0);
-f32 size[2];
-Vec2f8032 pos;
-colors[0]=-1; colors[1]=-1; colors[2]=-1; colors[3]=-1;
-size[0]=lbl_803D84B8[0]; size[1]=lbl_803D84B8[0];
-pos=Vec2f8032(arg1->x,arg1->y);
-size[0]=width-arg3->x1;
-size[1]=arg3->y0;
-SetPieceUV8032(uv[0],uv[1],uv[2],uv[3],size,0,tex,0,2,4);
-fn_80325B90(&pos,size,1,(s32)uv,(void*)((u32)colors&-(ret!=0)),arg4);
-pos=Vec2f8032(arg1->x+M2C_FIELD(arg0,f32*,0x4C)-arg3->x1,arg1->y);
-size[0]=arg3->x1;
-size[1]=height-arg3->y1;
-SetPieceUV8032(uv[1],uv[0],uv[3],uv[2],size,1,tex,2,0,6);
-fn_80325B90(&pos,size,1,(s32)uv,(void*)((u32)colors&-(ret!=0)),arg4);
-pos.y=arg1->y+M2C_FIELD(arg0,f32*,0x50)-arg3->y1; pos.x=arg1->x+arg3->x0;
-size[0]=width-arg3->x0;
-size[1]=arg3->y1;
-SetPieceUV8032(uv[3],uv[2],uv[1],uv[0],size,4,tex,6,4,2);
-fn_80325B90(&pos,size,1,(s32)uv,(void*)((u32)colors&-(ret!=0)),arg4);
-pos.y=arg1->y+arg3->y0; pos.x=arg1->x;
-size[0]=arg3->x0;
-size[1]=height-arg3->y0;
-SetPieceUV8032(uv[2],uv[3],uv[0],uv[1],size,2,tex,4,6,0);
-fn_80325B90(&pos,size,1,(s32)uv,(void*)((u32)colors&-(ret!=0)),arg4);
+    s32 fn_80325490(void *, u8);
+    void fn_80325540(s32, u8);
+    void fn_80325B90(void *, void *, u8, s32, void *, u8);
+    extern const f32 lbl_803D84B8[];
+    f32 uv[4][2];
+    s32 colors[4];
+    Vec2f8032 pos;
+    f32 size[2];
+    s32 ret;
+    void *self = arg0;
+
+    ret = M2C_FIELD(arg2, Sub8032D570 **, 4)->v0C(fn_80325490(0, arg4), arg4);
+    fn_80325540(ret, 1);
+    Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 4), 0);
+    colors[0] = -1; colors[1] = -1; colors[2] = -1; colors[3] = -1;
+    size[0] = lbl_803D84B8[0];
+    size[1] = lbl_803D84B8[0];
+
+    pos = *arg1;
+    size[0] = M2C_FIELD(self, f32 *, 0x4C) - arg3->x1;
+    size[1] = arg3->y0;
+    SetPieceUV8032(uv[0], uv[1], uv[2], uv[3], size, 0, tex, 0, 2, 4);
+    fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
+
+    pos = Vec2f8032(arg1->x + M2C_FIELD(self, f32 *, 0x4C) - arg3->x1, arg1->y);
+    size[0] = arg3->x1;
+    size[1] = M2C_FIELD(self, f32 *, 0x50) - arg3->y1;
+    SetPieceUV8032(uv[1], uv[0], uv[3], uv[2], size, 1, tex, 2, 0, 6);
+    fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
+
+    pos = Vec2f8032(arg1->x + arg3->x0, arg1->y + M2C_FIELD(self, f32 *, 0x50) - arg3->y1);
+    size[0] = M2C_FIELD(self, f32 *, 0x4C) - arg3->x0;
+    size[1] = arg3->y1;
+    SetPieceUV8032(uv[3], uv[2], uv[1], uv[0], size, 4, tex, 6, 4, 2);
+    fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
+
+    pos = Vec2f8032(arg1->x, arg1->y + arg3->y0);
+    size[0] = arg3->x0;
+    size[1] = M2C_FIELD(self, f32 *, 0x50) - arg3->y0;
+    SetPieceUV8032(uv[2], uv[3], uv[0], uv[1], size, 2, tex, 4, 6, 0);
+    fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
 }
 #pragma pop
 
