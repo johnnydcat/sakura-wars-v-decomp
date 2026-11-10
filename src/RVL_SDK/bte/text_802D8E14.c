@@ -3887,7 +3887,6 @@ void *fn_802E0C58(void *arg0) {
 #pragma global_optimizer off
 #pragma push
 #pragma scheduling 750
-#pragma peephole off
 void *fn_802E0CF8(void *arg0) {
 M2C_UNK memset(void*,s32,s32); void *memcpy(void*,const void*,u32);
 u16 fn_802DFC58(void*); void *fn_802E0F58(void); s16 *fn_802E35DC(void*);
@@ -13880,11 +13879,13 @@ void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     void fn_802FB9D4(void *, s32, s32);
     void fn_802FB924(void *, s32);
     u8 *obj = (u8 *)arg0;
+    BteByte9C14 state, active;
 
     if (lbl_804DC788[0x414] >= 4U) fn_802D87A0((void *)0x90003, lbl_8041F364, arg1);
     switch (arg1) {
     case 14:
-        obj[0x6C] = 0;
+        state.value = 0;
+        obj[0x6C] = state.value;
         fn_802F7F64(arg0);
         break;
     case 0:
@@ -13895,8 +13896,10 @@ void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
             fn_802FB9D4(obj, 0, 1);
         } else {
             fn_802FB924(obj, 0);
-            obj[0x6C] = 5;
-            obj[0x71] = 1;
+            state.value = 5;
+            active.value = 1;
+            obj[0x6C] = state.value;
+            obj[0x71] = active.value;
         }
         break;
     default:
