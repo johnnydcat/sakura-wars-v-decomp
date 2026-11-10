@@ -10343,6 +10343,7 @@ s32 count=M2C_FIELD(arg1,s32*,4),bands=M2C_FIELD(arg1,s32*,16),bound=M2C_FIELD(a
 u8 *table=M2C_FIELD(arg1,u8**,24);
 s32 band,channel,offset=0;u8 *scaleBase=(u8*)arg3+(arg4<<7);
 CriIntFloat80231BE4 ua,ub;
+s32 a0=arg0,a6=arg6;
 ua.words[0]=0x43300000;ub.words[0]=0x43300000;
 for(band=0;band<bands;band++,offset+=4,table+=384){
 f32 *base=(f32*)(arg5+offset),*out=base;
@@ -10351,7 +10352,7 @@ for(channel=0;channel<(band<bound?count:1);channel++,alloc+=32,scale+=96,out+=96
 s32 index=*alloc;
 if(index){
 u8 *entry=table+index*24;
-f32 factor=((f32*)arg6)[*scale];
+f32 factor=((f32*)a6)[*scale];
 f32 bias=M2C_FIELD(entry,f32*,20)*factor;
 f32 mult=M2C_FIELD(entry,f32*,16)*factor;
 s32 n,value;
@@ -10359,18 +10360,18 @@ if(M2C_FIELD(entry,s32*,8)==3){
 n=M2C_FIELD(entry,s32*,4);
 if(n<=8){
 s32 shifted,mask;
-value=fn_8023B534((void*)arg0,n*4-n);
+value=fn_8023B534((void*)a0,n*4-n);
 shifted=value>>n;mask=lbl_80411EC0[n];
 out[64]=mult*CriConvSample3CD28(&ua,value&mask)+bias;
 out[32]=mult*CriConvSample3CD28(&ub,shifted&mask)+bias;
 out[0]=CriConvSample3CD28(&ua,shifted>>n)*mult+bias;
 }else{
-out[0]=CriConvSample3CD28(&ub,fn_8023B534((void*)arg0,n))*mult+bias;
-out[32]=CriConvSample3CD28(&ua,fn_8023B534((void*)arg0,n))*mult+bias;
-out[64]=CriConvSample3CD28(&ub,fn_8023B534((void*)arg0,n))*mult+bias;
+out[0]=CriConvSample3CD28(&ub,fn_8023B534((void*)a0,n))*mult+bias;
+out[32]=CriConvSample3CD28(&ua,fn_8023B534((void*)a0,n))*mult+bias;
+out[64]=CriConvSample3CD28(&ub,fn_8023B534((void*)a0,n))*mult+bias;
 }
 }else{
-n=M2C_FIELD(entry,s32*,0);value=fn_8023B534((void*)arg0,M2C_FIELD(entry,s32*,4));
+n=M2C_FIELD(entry,s32*,0);value=fn_8023B534((void*)a0,M2C_FIELD(entry,s32*,4));
 if(n==3){
 out[0]=CriConvSample3CD28(&ua,value%3)*mult+bias;out[32]=CriConvSample3CD28(&ub,(value/3)%3)*mult+bias;out[64]=CriConvSample3CD28(&ua,((value/3)/3)%3)*mult+bias;
 }else if(n==5){
@@ -10963,14 +10964,16 @@ s32 fn_8023ECFC(void *arg0) {
 }
 
 typedef struct W8023ED88 { u32 v; } W8023ED88;
+#pragma push
 #pragma global_optimizer on
+#pragma opt_strength_reduction off
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     volatile W8023ED88 t;
-    W8023ED88 *p;
+    volatile W8023ED88 *p;
 
     p = (W8023ED88 *)lbl_804552B8;
     t = *p;
@@ -26461,21 +26464,21 @@ void fn_8025F81C(void *arg0) {
     }
     case 2:
     case 6: {
-        u32 *dst = M2C_FIELD(arg0, u32 **, 0x18);
-        s32 stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
+        s32 stride;
         s32 i;
+        u32 *dst;
         u8 *p = a;
-        u32 a1, a2, a3, h0, h3, x0, x1, x2, x3;
+        u32 a1, a2, a3, x0, x1, x2, x3;
+        dst = M2C_FIELD(arg0, u32 **, 0x18);
+        stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
         for (i = 0; i < 16; i++) {
             a1 = M2C_FIELD(p, u32 *, 2);
             a2 = M2C_FIELD(p, u32 *, 6);
             a3 = M2C_FIELD(p, u32 *, 10);
-            h0 = M2C_FIELD(p, u16 *, 0);
-            h3 = M2C_FIELD(p, u16 *, 14);
-            x0 = (h0 << 16) | (a1 >> 16);
+            x0 = (M2C_FIELD(p, u16 *, 0) << 16) | (a1 >> 16);
             x1 = (a1 << 16) | (a2 >> 16);
             x2 = (a2 << 16) | (a3 >> 16);
-            x3 = h3 | (a3 << 16);
+            x3 = M2C_FIELD(p, u16 *, 14) | (a3 << 16);
             dst[0] = x0;
             dst[1] = x1;
             dst[16] = x2;
@@ -26488,11 +26491,13 @@ void fn_8025F81C(void *arg0) {
     }
     case 1:
     case 5: {
-        u32 *dst = M2C_FIELD(arg0, u32 **, 0x18);
-        s32 stride = M2C_FIELD(arg0, s32 *, 0x20);
+        s32 stride;
         s32 i;
+        u32 *dst;
         u8 *p = a;
         u32 a0, a1, a2, a3, x0, x1, x2, x3;
+        stride = M2C_FIELD(arg0, s32 *, 0x20);
+        dst = M2C_FIELD(arg0, u32 **, 0x18);
         for (i = 0; i < 16; i++) {
             __dcbt(p, stride);
             a0 = M2C_FIELD(p, u32 *, -1);
@@ -26515,11 +26520,13 @@ void fn_8025F81C(void *arg0) {
     }
     case 3:
     case 7: {
-        u32 *dst = M2C_FIELD(arg0, u32 **, 0x18);
-        s32 stride = M2C_FIELD(arg0, s32 *, 0x20);
+        s32 stride;
         s32 i;
+        u32 *dst;
         u8 *p = a;
         u32 a0, a1, a2, a3, x0, x1, x2, x3;
+        stride = M2C_FIELD(arg0, s32 *, 0x20);
+        dst = M2C_FIELD(arg0, u32 **, 0x18);
         for (i = 0; i < 16; i++) {
             __dcbt(p, stride);
             a0 = M2C_FIELD(p, u32 *, -3);
@@ -26544,121 +26551,60 @@ void fn_8025F81C(void *arg0) {
 }
 #pragma use_lmw_stmw on
 void fn_8025FE6C(void *arg0) {
-    u32 *dst;
-    u8 *a;
-    u8 *b;
-    s32 stride;
-    s32 i;
-    u32 a1, a2, a3, b1, b2, b3;
-    u32 x0, x1, x2, x3, y0, y1, y2, y3;
-
-    b = M2C_FIELD(arg0, u8 **, 0x28);
-    a = M2C_FIELD(arg0, u8 **, 0x24);
-    dst = M2C_FIELD(arg0, u32 **, 0x18);
-    stride = M2C_FIELD(arg0, s32 *, 0x20);
-    __dcbt(b, 0);
-    switch ((u32) a & 3) {
-    case 0:
-        for (i = 0; i < 16; i++) {
-            __dcbt(b, stride);
-            x0 = M2C_FIELD(a, u32 *, 0);
-            y0 = M2C_FIELD(b, u32 *, 0);
-            x1 = M2C_FIELD(a, u32 *, 4);
-            y1 = M2C_FIELD(b, u32 *, 4);
-            x2 = M2C_FIELD(a, u32 *, 8);
-            y2 = M2C_FIELD(b, u32 *, 8);
-            x3 = M2C_FIELD(a, u32 *, 12);
-            y3 = M2C_FIELD(b, u32 *, 12);
-            dst[0] = AvgPel8025A8D0(x0, y0);
-            dst[1] = AvgPel8025A8D0(x1, y1);
-            dst[16] = AvgPel8025A8D0(x2, y2);
-            dst[17] = AvgPel8025A8D0(x3, y3);
-            a += stride;
-            b += stride;
-            dst += 2;
-            if (i == 7) dst += 16;
-        }
-        break;
-    case 1:
-        a -= 1;
-        b -= 1;
-        for (i = 0; i < 16; i++) {
-            __dcbt(b, stride);
-            a1 = M2C_FIELD(a, u32 *, 4);
-            a2 = M2C_FIELD(a, u32 *, 8);
-            a3 = M2C_FIELD(a, u32 *, 12);
-            b1 = M2C_FIELD(b, u32 *, 4);
-            b2 = M2C_FIELD(b, u32 *, 8);
-            b3 = M2C_FIELD(b, u32 *, 12);
-            x0 = (M2C_FIELD(a, u32 *, 0) << 8) | (a1 >> 24); y0 = (M2C_FIELD(b, u32 *, 0) << 8) | (b1 >> 24);
-            x1 = (a1 << 8) | (a2 >> 24); y1 = (b1 << 8) | (b2 >> 24);
-            x2 = (a2 << 8) | (a3 >> 24); y2 = (b2 << 8) | (b3 >> 24);
-            x3 = (a3 << 8) | M2C_FIELD(a, u8 *, 16); y3 = (b3 << 8) | M2C_FIELD(b, u8 *, 16);
-            dst[0] = AvgPel8025A8D0(x0, y0);
-            dst[1] = AvgPel8025A8D0(x1, y1);
-            dst[16] = AvgPel8025A8D0(x2, y2);
-            dst[17] = AvgPel8025A8D0(x3, y3);
-            a += stride;
-            b += stride;
-            dst += 2;
-            if (i == 7) dst += 16;
-        }
-        break;
-    case 2:
-        a -= 2;
-        b -= 2;
-        for (i = 0; i < 16; i++) {
-            u32 c1, c2, c3, d1, d2, d3;
-            __dcbt(b, stride);
-            c1 = M2C_FIELD(a, u32 *, 4);
-            c2 = M2C_FIELD(a, u32 *, 8);
-            c3 = M2C_FIELD(a, u32 *, 12);
-            d1 = M2C_FIELD(b, u32 *, 4);
-            d2 = M2C_FIELD(b, u32 *, 8);
-            d3 = M2C_FIELD(b, u32 *, 12);
-            x0 = (M2C_FIELD(a, u16 *, 2) << 16) | (c1 >> 16); y0 = (M2C_FIELD(b, u16 *, 2) << 16) | (d1 >> 16);
-            x1 = (c1 << 16) | (c2 >> 16); y1 = (d1 << 16) | (d2 >> 16);
-            x2 = (c2 << 16) | (c3 >> 16); y2 = (d2 << 16) | (d3 >> 16);
-            x3 = M2C_FIELD(a, u16 *, 16) | (c3 << 16); y3 = M2C_FIELD(b, u16 *, 16) | (d3 << 16);
-            dst[0] = AvgPel8025A8D0(x0, y0);
-            dst[1] = AvgPel8025A8D0(x1, y1);
-            dst[16] = AvgPel8025A8D0(x2, y2);
-            dst[17] = AvgPel8025A8D0(x3, y3);
-            a += stride;
-            b += stride;
-            dst += 2;
-            if (i == 7) dst += 16;
-        }
-        break;
-    case 3:
-        a -= 3;
-        b -= 3;
-        for (i = 0; i < 16; i++) {
-            u32 c0, c1, c2, c3, d0, d1, d2, d3;
-            __dcbt(b, stride);
-            c0 = M2C_FIELD(a, u32 *, 0);
-            c1 = M2C_FIELD(a, u32 *, 4);
-            c2 = M2C_FIELD(a, u32 *, 8);
-            c3 = M2C_FIELD(a, u32 *, 12);
-            d0 = M2C_FIELD(b, u32 *, 0);
-            d1 = M2C_FIELD(b, u32 *, 4);
-            d2 = M2C_FIELD(b, u32 *, 8);
-            d3 = M2C_FIELD(b, u32 *, 12);
-            x0 = (c0 << 24) | (c1 >> 8); y0 = (d0 << 24) | (d1 >> 8);
-            x1 = (c1 << 24) | (c2 >> 8); y1 = (d1 << 24) | (d2 >> 8);
-            x2 = (c2 << 24) | (c3 >> 8); y2 = (d2 << 24) | (d3 >> 8);
-            x3 = (c3 << 24) | (M2C_FIELD(a, u32 *, 16) >> 8); y3 = (d3 << 24) | (M2C_FIELD(b, u32 *, 16) >> 8);
-            dst[0] = AvgPel8025A8D0(x0, y0);
-            dst[1] = AvgPel8025A8D0(x1, y1);
-            dst[16] = AvgPel8025A8D0(x2, y2);
-            dst[17] = AvgPel8025A8D0(x3, y3);
-            a += stride;
-            b += stride;
-            dst += 2;
-            if (i == 7) dst += 16;
-        }
-        break;
-    }
+u32 *out; u8 *a,*b; s32 stride,i; u32 align;
+u32 am,bm,an,bn,ao,bo,a0,b0,a1,b1,a2,b2,a3,b3;
+b=M2C_FIELD(arg0,u8**,0x28); a=M2C_FIELD(arg0,u8**,0x24);
+align=(u32)a&3; out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
+__dcbt(b,0);
+switch(align) {
+case 0: for(i=0;i<16;i++) {
+__dcbt(b,stride);
+a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
+a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
+out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
+out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(a3,b3);
+a+=stride; b+=stride; out+=2; if(i==7) out+=16;
+} break;
+case 1: a-=1; b-=1; for(i=0;i<16;i++) {
+__dcbt(b,stride);
+am=*(u32*)(a+4); bm=*(u32*)(b+4);
+an=*(u32*)(a+8); bn=*(u32*)(b+8);
+ao=*(u32*)(a+12); bo=*(u32*)(b+12);
+a0=(*(u32*)a<<8)|(am>>24); b0=(*(u32*)b<<8)|(bm>>24);
+a1=(am<<8)|(an>>24); b1=(bm<<8)|(bn>>24);
+a2=(an<<8)|(ao>>24); b2=(bn<<8)|(bo>>24);
+a3=(ao<<8)|*(u8*)(a+16); b3=(bo<<8)|*(u8*)(b+16);
+out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
+out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(a3,b3);
+a+=stride; b+=stride; out+=2; if(i==7) out+=16;
+} break;
+case 2: a-=2; b-=2; for(i=0;i<16;i++) {
+__dcbt(b,stride);
+am=*(u32*)(a+4); bm=*(u32*)(b+4);
+an=*(u32*)(a+8); bn=*(u32*)(b+8);
+ao=*(u32*)(a+12); bo=*(u32*)(b+12);
+a0=(*(u16*)(a+2)<<16)|(am>>16); b0=(*(u16*)(b+2)<<16)|(bm>>16);
+a1=(am<<16)|(an>>16); b1=(bm<<16)|(bn>>16);
+a2=(an<<16)|(ao>>16); b2=(bn<<16)|(bo>>16);
+a3=(ao<<16)|*(u16*)(a+16); b3=(bo<<16)|*(u16*)(b+16);
+out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
+out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(a3,b3);
+a+=stride; b+=stride; out+=2; if(i==7) out+=16;
+} break;
+case 3: a-=3; b-=3; for(i=0;i<16;i++) {
+__dcbt(b,stride);
+am=*(u32*)(a+4); bm=*(u32*)(b+4);
+an=*(u32*)(a+8); bn=*(u32*)(b+8);
+ao=*(u32*)(a+12); bo=*(u32*)(b+12);
+a0=(*(u32*)a<<24)|(am>>8); b0=(*(u32*)b<<24)|(bm>>8);
+a1=(am<<24)|(an>>8); b1=(bm<<24)|(bn>>8);
+a2=(an<<24)|(ao>>8); b2=(bn<<24)|(bo>>8);
+a3=(ao<<24)|(*(u32*)(a+16)>>8); b3=(bo<<24)|(*(u32*)(b+16)>>8);
+out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
+out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(a3,b3);
+a+=stride; b+=stride; out+=2; if(i==7) out+=16;
+} break;
+}
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -34550,8 +34496,8 @@ u8 *state;
 void *decoder;
 u8 *packet;
 void *logger,*other,*display;
-s32 mode,height,changed,found,codec,enabled,test,delta,limit,channel,first,lastTime;
-s32 feature;
+s32 feature,mode,height,changed,found,codec,enabled,test,delta,limit,channel,first,lastTime;
+
 void (*callback)(s32,s32,s32);
 s32 cbarg;
 s32 *base,*last,*latest;
@@ -34760,7 +34706,8 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
             }
         }
     }
-    i = M2C_FIELD(arg1, s32 *, 0x14) % 64;
+    k = M2C_FIELD(arg1, s32 *, 0x14);
+    i = k % 64;
     ring[i].a = M2C_FIELD(arg0, s16 *, 0xDD0);
     e = &ring[i];
     if (arg2 != 0) {
