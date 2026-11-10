@@ -45219,25 +45219,12 @@ void fn_8006EB50(void) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-void fn_8039F0F0(f32,f32,const char *,...);
-static inline void Emit8006EB54(void *p, s32 *a, s32 *b, const char *str, s32 x, s32 y) {
-    fn_8039F0F0((f32)x,(f32)y,str,
-    M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
-    M2C_FIELD(p,s32 *,0x94),M2C_FIELD(p,s32 *,0x98),
-    b[M2C_FIELD(p,s32 *,0xA4)],M2C_FIELD(p,s32 *,0xAC));
-}
-#pragma pop
-
-#pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 void fn_8006EB54(void *arg0) {
 void *fn_8007F9D4(s32, M2C_UNK);
 void *fn_8007FA0C(s32, void *, M2C_UNK);
-void fn_8039F0F0(f32,f32,const char *,...);
 extern char lbl_803E7708[];
 s32 y;
 void *p;
@@ -45249,13 +45236,10 @@ if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-b=(s32 *)(base+0x10);
 a=(s32 *)base;
+b=(s32 *)(base+0x10);
 while(p) {
-fn_8039F0F0((f32)x,(f32)y,base+0x208,
-M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
-M2C_FIELD(p,s32 *,0x94),M2C_FIELD(p,s32 *,0x98),
-b[M2C_FIELD(p,s32 *,0xA4)],M2C_FIELD(p,s32 *,0xAC));
+Emit8006EB54(p,a,b,base+0x208,x,y);
 y+=12;
 p=fn_8007FA0C(M2C_FIELD(arg0,s32 *,0x34),p,-1);
 }
