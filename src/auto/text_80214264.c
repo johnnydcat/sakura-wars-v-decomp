@@ -8,7 +8,7 @@ typedef struct S3 {
     u32 c;
 } S3;
 
-s32 lbl_8040B3C0[25] = {1};
+s32 lbl_8040B3C0[0x45] = {1};
 static u8 lbl_8040B424[0x80] = {1};
 static u8 lbl_8040B4A4[12] __attribute__((aligned(4))) = {1};
 static u8 lbl_8040B4B0[12] __attribute__((aligned(4))) = {1};
