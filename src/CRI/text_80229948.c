@@ -489,8 +489,9 @@ static inline s32 ReadSlotBusy(u8 *slots) {
  s32 j;
  slot=slots;
  for(i=0;i<8;i++) {
-  for(j=0;j<5;j++,slot+=0x64) {
+  for(j=0;j<5;j++) {
    if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
+   slot+=0x64;
   }
  }
  return 0;
@@ -4924,8 +4925,8 @@ void fn_8022F8CC(void *arg0) {
     s32 fn_8023E278(void *);
     M2C_UNK fn_8023807C(s32, s32);
     extern u8 lbl_803CB2D8[];
-    s64 value;
     s32 count;
+    s64 value;
     void *p;
 
     if ((s8) M2C_FIELD(arg0, u8 *, 2) != 0) {
@@ -39226,7 +39227,8 @@ void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma push
 #pragma opt_reorder off
-#pragma optimization_level 3
+#pragma push
+#pragma optimization_level 2
 void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 sub; s32 b; s32 a; s32 secs; s32 hours; s32 mins; s32 ticks; s32 ms;
  ms=1000; ms/=arg4;
@@ -39241,7 +39243,7 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  *arg2=sub*(ms/2)+(ticks*(hours+(u32)(secs+mins))+a*ms);
  *arg3=ticks;
 }
-#pragma optimization_level reset
+#pragma pop
 #pragma opt_lifetimes reset
 #pragma push
 #pragma opt_lifetimes off
