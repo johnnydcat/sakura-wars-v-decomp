@@ -45694,6 +45694,18 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-103,a,b,997);
 return fn_8028CABC(arg0,arg1,(s32*)arg2);
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CriRelease8028CABC(void *obj) {
+    extern void *lbl_80570108;
+    if (obj != NULL) {
+        memset(obj, 0, 0x34);
+        if (obj == M2C_FIELD(lbl_80570108, void **, 0x2C)) M2C_FIELD(lbl_80570108, void **, 0x2C) = NULL;
+    }
+}
+#pragma pop
+
 s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     extern s32 lbl_8057010C;
     extern u8 lbl_8048A910[], lbl_803D2B50[];
