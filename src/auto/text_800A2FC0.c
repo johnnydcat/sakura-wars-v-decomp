@@ -55,6 +55,7 @@ extern u8 lbl_8056F4B0[8];
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+typedef struct WordE274 { u32 value; } WordE274;
 static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
     const u8 *p = base + pos;
     u32 value = 0;
