@@ -56,10 +56,6 @@ typedef struct SdpDeviceIdResult { u16 spec, vendor, vendorSource, product, vers
 typedef struct BteSecurityState { void *service; u8 pad4[12]; u32 mask[2]; u16 handle; u8 pad1A[0x5C]; u8 flags; u8 pad77[8]; u8 state, origin, requirements; } BteSecurityState;
 extern u8 lbl_8041C240[];
 extern u8 lbl_804D8ED8[];
-s32 fn_802EC068(u16);
-s32 fn_802EC0E4(BteHandleC0E4,s8);
-static inline u8 BtmSecStartAuth(BteSecurityState *p) { p->state=1; return fn_802EC068(p->handle); }
-static inline u8 BtmSecStartEncrypt(BteSecurityState *p) { if(!fn_802EC0E4(p->handle,1)) return 0; p->state=2; return 1; }
 static inline void BtuHcifFlowSpecCompEvt(u8 *p) { (void)p; }
 static inline u8 *BtmFindService6BCC(u32 id) {
 u8 *rec=lbl_804D8ED8+0x1990; s32 i;
@@ -8409,13 +8405,15 @@ s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
 s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=arg0;
+ u8 *q;
  if(!p) { p=fn_802D5BC0(2); if(!p)return 0; }
+ q=p->data;
  p->len=13;
  p->offset=0;
- p->data[0]=3;p->data[1]=8;p->data[2]=10;
- p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=b>>8;
- p->data[7]=c;p->data[8]=c>>8;p->data[9]=d;p->data[10]=d>>8;
- p->data[11]=e;p->data[12]=e>>8;
+ q[0]=3;q[1]=8;q[2]=10;
+ q[3]=a;q[4]=a>>8;q[5]=b;q[6]=b>>8;
+ q[7]=c;q[8]=c>>8;q[9]=d;q[10]=d>>8;
+ q[11]=e;q[12]=e>>8;
  fn_802E96E8(p);return 1;
 }
 #pragma scheduling reset
