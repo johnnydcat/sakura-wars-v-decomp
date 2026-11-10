@@ -30796,8 +30796,8 @@ extern "C" void fn_8004D754(void *arg0) {
  void *obj;
  flags=M2C_FIELD(arg0,u32 *,0);
  if((flags&0x40000000)||!(flags&0x10000000)) return;
- raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x14);
  va=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x1C);
+ raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x14);
  ua=__lwbrx(&va,0);
  va=*(f32 *)&ua;
  vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18);
@@ -36878,7 +36878,7 @@ void fn_8005C260(void *arg0) {
 }
 
 void fn_8005C2A0(void *arg0, void *arg1) {
-    M2C_UNK fn_80022F6C(void *, void *, s32, void *, s32);
+    M2C_UNK fn_80022F6C();
     u32 raw;
     s32 type;
 
