@@ -14,21 +14,26 @@ typedef struct Entry {
     Vec3 pos;
 } Entry;
 
-typedef struct Table800746D4 {
-    Entry entries[7];
-    u8 pad[0x2EC];
-    Vec3 src[6];
-} Table800746D4;
-
-static Table800746D4 lbl_803E7FC0 = { { { 1 } } };
+static Entry lbl_803E7FC0[7] = { { 1 } };
+static u8 lbl_803E804C[0x2EC] = { 1 };
+static Vec3 lbl_803E8338 = { 1.0f };
+static Vec3 lbl_803E8344 = { 1.0f };
+static Vec3 lbl_803E8350 = { 1.0f };
+static Vec3 lbl_803E835C = { 1.0f };
+static Vec3 lbl_803E8368 = { 1.0f };
+static Vec3 lbl_803E8374 = { 1.0f };
 extern const Vec3 lbl_803C9750;
 
 #pragma push
 #pragma use_lmw_stmw on
 #pragma scheduling 750
 void fn_800746D4(void) {
-    s32 i;
-    for (i = 0; i < 6; i++) lbl_803E7FC0.entries[i].pos = lbl_803E7FC0.src[i];
-    lbl_803E7FC0.entries[6].pos = lbl_803C9750;
+    lbl_803E7FC0[0].pos = lbl_803E8338;
+    lbl_803E7FC0[1].pos = lbl_803E8344;
+    lbl_803E7FC0[2].pos = lbl_803E8350;
+    lbl_803E7FC0[3].pos = lbl_803E835C;
+    lbl_803E7FC0[4].pos = lbl_803E8368;
+    lbl_803E7FC0[5].pos = lbl_803E8374;
+    lbl_803E7FC0[6].pos = lbl_803C9750;
 }
 #pragma pop
