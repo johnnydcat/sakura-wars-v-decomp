@@ -4,8 +4,8 @@ void fn_8039F0F0(f32, f32, const char *, ...);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void PrintXY8006E780(f32 x, f32 y, char *base, f32 a, f32 b) {
-    fn_8039F0F0(x, y, base, a, b);
+static inline void PrintXY8006E780(s32 x, s32 y, char *base, f32 a, f32 b) {
+    fn_8039F0F0((f32)x, (f32)y, base, a, b);
 }
 #pragma pop
 typedef void Ret803A0F2C;
