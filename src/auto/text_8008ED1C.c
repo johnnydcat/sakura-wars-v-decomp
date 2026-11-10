@@ -3,7 +3,7 @@
 #include "common.h"
 
 typedef struct {
-    f32 x, y, z;
+    s32 x, y, z;
 } Vec3f;
 
 typedef struct {
