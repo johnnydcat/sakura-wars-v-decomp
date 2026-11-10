@@ -9782,11 +9782,10 @@ s32 fn_8019773C(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x5C) >= lbl_8057349C;
 }
 
-static inline void ClearFlagsRange977C8(u32 count, u8 *mgr) {
+static inline void ClearFlagsRange977C8(u32 count, u8 *mgr, u32 i) {
     void **list = (void **)(mgr + 0x228);
-    u32 i;
 
-    for (i = 0; i < count; i++) {
+    for (; i < count; i++) {
         M2C_FIELD(list[i], u32 *, 0xA4) &= ~0x01000000;
     }
 }
@@ -9794,15 +9793,8 @@ static inline void ClearFlagsRange977C8(u32 count, u8 *mgr) {
 #pragma opt_common_subs off
 void fn_801977C8(void) {
     extern void *lbl_8056FFBC;
-    u32 n;
-    void **list;
-    u32 i;
 
-    list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
-    n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
-    for (i = 0; i < n; i++) {
-        M2C_FIELD(list[i], u32 *, 0xA4) &= ~0x01000000;
-    }
+    ClearFlagsRange977C8(M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4), (u8 *) lbl_8056FFBC, 0);
 }
 #pragma pop
 void fn_801978C4(s32 arg0) {
@@ -18653,7 +18645,7 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
     return 1;
 }
 
-void *fn_801A8EBC(const void *arg0) {
+void *fn_801A8EBC(void *arg0) {
     s32 fn_801A9228(s32);
     s32 fn_8019F8C0(void *);
     s32 fn_80169A2C(s32, s32, s32);
@@ -18664,6 +18656,7 @@ void *fn_801A8EBC(const void *arg0) {
     extern s32 lbl_8056FF68;
     s32 type;
     u32 group;
+    void *self;
     s32 enabled;
     void *player;
     s32 st;
@@ -18676,22 +18669,23 @@ void *fn_801A8EBC(const void *arg0) {
     type = M2C_FIELD(arg0, s32 *, 0x94);
     enabled = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
     group = M2C_FIELD(arg0, u32 *, 0x454);
+    self = arg0;
     if (player == arg0) return NULL;
     if (fn_801A9228(8) != 0) return NULL;
-    st = fn_8019F8C0((char *)arg0 + 0x34);
+    st = fn_8019F8C0((char *)self + 0x34);
     if (enabled == 0) return NULL;
     if (st == 5 && type == 4) return NULL;
     if (type == 7) return NULL;
-    if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94)) && type != 0x69) return NULL;
-    if (M2C_FIELD(arg0, u32 *, 0xA4) & 0x01000000) return NULL;
+    if (!isUnset(M2C_FIELD(self, s32 *, 0x94)) && type != 0x69) return NULL;
+    if (M2C_FIELD(self, u32 *, 0xA4) & 0x01000000) return NULL;
     if (!(M2C_FIELD(player, u32 *, 0xA4) & 0x04000000)) return NULL;
     if (group != M2C_FIELD(player, u32 *, 0x454)) return NULL;
-    flags = M2C_FIELD(arg0, u32 *, 0xAC);
+    flags = M2C_FIELD(self, u32 *, 0xAC);
     if (flags & 4) return NULL;
     if (flags & 8) return NULL;
     if (flags & 0x800) return NULL;
     if (flags & 0x1000) return NULL;
-    if (Actor_CanPair((void *)arg0, player) == 0) return NULL;
+    if (Actor_CanPair(self, player) == 0) return NULL;
     found = NULL;
     {
         void **list;
@@ -18700,7 +18694,7 @@ void *fn_801A8EBC(const void *arg0) {
         void *e;
         n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         list = (void **)((char *)lbl_8056FFBC + 0x228);
-        if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
+        if (isUnset(M2C_FIELD(self, s32 *, 0x94))) {
             for (i = 0; i < n; i++, list++) {
                 e = *list;
                 if ((M2C_FIELD(e, u32 *, 0xA4) & 0x01000000) && isUnset(M2C_FIELD(e, s32 *, 0x94))
