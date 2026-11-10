@@ -9109,24 +9109,18 @@ void fn_803987C8(s32 arg0, u8 *arg1, s32 arg2, u32 arg3, void (*arg4)(s32, s32, 
 #pragma push
 #pragma opt_propagation off
 void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, s32)) {
-    register u8 *p;
     u32 count;
     u32 i;
     s32 n;
-    s32 m;
 
     count = (u32) (arg3 * arg2) >> 1;
-    p = arg1;
     i = 0;
     n = 0;
-    m = 0;
     while (i < count) {
-        arg4(arg0, n, *p & 0xF);
-        arg4(arg0, n + 1, (*p >> 4) & 0xF);
+        arg4(arg0, n, arg1[i] & 0xF);
+        arg4(arg0, n + 1, (arg1[i] >> 4) & 0xF);
         i++;
-        p++;
         n += 2;
-        m = n;
     }
 }
 #pragma pop
