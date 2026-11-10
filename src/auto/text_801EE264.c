@@ -2735,10 +2735,8 @@ extern MoveVector3848 lbl_803C7618;
         M2C_FIELD(var_r24, s32 *, 0x248) = temp_r0;
         if (temp_r0 < 0) {
             temp_r0_2 = fn_80381544((f32)(u32)fn_8039E1C8(0x5A)) - 45;
-            temp_r0_2 <<= 16;
-            M2C_FIELD(var_r24,s32*,0x234) += temp_r0_2 / 360;
+            M2C_FIELD(var_r24,s32*,0x234) += (s32)(temp_r0_2 << 16) / 360;
             temp_r0_2 = M2C_FIELD(var_r24,s32*,0x234);
-            M2C_FIELD(var_r24, s32 *, 0x234) = temp_r0_2;
             var_r4 = (u16) temp_r0_2 | 0xFFFF0000;
             if (temp_r0_2 >= 0) {
                 var_r4 = (u16) temp_r0_2;
@@ -3272,8 +3270,7 @@ done:;
 #pragma push
 #pragma opt_propagation off
 void fn_801F4A54(void *arg0) {
-    typedef struct { f32 x, y, z, w; } V4;
-    typedef struct { V4 t0; u8 pad[0x360]; V4 c370; V4 c380; } Tbl;
+    typedef struct { f32 v[4]; } V4;
     s32 fn_801F4FE8(void *, s32);
     M2C_UNK fn_8036AEF4(s32, s32);
     M2C_UNK fn_8036AF3C(s32, f32);
@@ -3303,18 +3300,19 @@ void fn_801F4A54(void *arg0) {
     extern s32 lbl_805709A0;
     extern const f32 lbl_8057448C, lbl_80574494, lbl_80574498, lbl_8057449C, lbl_805744A0;
     extern const f32 lbl_803C76F8[];
-    const Tbl *tbl;
+    const u8 *tbl;
     s32 v;
     void *obj;
     f32 *m;
     f32 *d;
+    const V4 *s;
     V4 col;
     V4 col2;
     V4 t1;
     V4 t2;
     V4 t3;
 
-    tbl = (const Tbl *) lbl_803C76F8;
+    tbl = (const u8 *) lbl_803C76F8;
     if (M2C_FIELD(arg0, s32 *, 0x70) != 4 || !fn_801F4FE8(arg0, 1)) return;
     fn_8036AEF4(M2C_FIELD(arg0, s32 *, 0x58), M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x80) * 4, s32 *, 0x44));
     fn_8036AF3C(M2C_FIELD(arg0, s32 *, 0x58), M2C_FIELD(arg0, f32 *, 0xD0));
@@ -3324,7 +3322,8 @@ void fn_801F4A54(void *arg0) {
     fn_8000FC28();
     fn_8000FB90(1);
     fn_80362950(lbl_805709A0);
-    col = tbl->c370;
+    s = (const V4 *) (tbl + 0x370);
+    col = *s;
     m = fn_80362980(lbl_805709A0);
     fn_8039E338(m, m, (u8 *) arg0 + 0xE0);
     v = M2C_FIELD(arg0, s32 *, 0x110);
@@ -3336,7 +3335,7 @@ void fn_801F4A54(void *arg0) {
         ((s32 *)&t1)[1] = 0;
         ((s32 *)&t1)[2] = 0;
         ((s32 *)&t1)[3] = 0;
-        t1.z = lbl_80574494;
+        t1.v[2] = lbl_80574494;
         fn_8039E338(m, m, &t1);
     }
     if (M2C_FIELD(arg0, f32 *, 0xBC) < lbl_8057448C && M2C_FIELD(arg0, s32 *, 0x94) != -1) {
@@ -3354,23 +3353,24 @@ void fn_801F4A54(void *arg0) {
     M2C_FIELD(M2C_FIELD(obj, u8 **, 0x120), s16 *, 0x42) = 0x83;
     fn_80362BB0(obj);
     d = M2C_FIELD(obj, f32 **, 0x120);
-    d[0] = col.x;
-    d[1] = col.y;
-    d[2] = col.z;
-    d[3] = col.w;
+    d[0] = col.v[0];
+    d[1] = col.v[1];
+    d[2] = col.v[2];
+    d[3] = col.v[3];
     if (fn_801F4FE8(arg0, 0xB)) {
         fn_80362BB0(obj);
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 2);
         fn_80362BB0(obj);
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 8);
-        col2 = tbl->c380;
-        col2.w = M2C_FIELD(arg0, f32 *, 0xDC);
+        s = (const V4 *) (tbl + 0x380);
+        col2 = *s;
+        col2.v[3] = M2C_FIELD(arg0, f32 *, 0xDC);
         fn_80362BB0(obj);
         d = M2C_FIELD(obj, f32 **, 0x120);
-        d[0] = col2.x;
-        d[1] = col2.y;
-        d[2] = col2.z;
-        d[3] = col2.w;
+        d[0] = col2.v[0];
+        d[1] = col2.v[1];
+        d[2] = col2.v[2];
+        d[3] = col2.v[3];
     } else if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) != 1) {
         if ((((s32 (*)(s32, void *)) fn_801E7B80)(M2C_FIELD(arg0, s32 *, 0x34), (u8 *) arg0 + 0xE0) % 10) & 4) {
             fn_80362BB0(obj);
@@ -3418,11 +3418,12 @@ void fn_801F4A54(void *arg0) {
     ((s32 *)&t2)[1] = 0;
     ((s32 *)&t2)[2] = 0;
     ((s32 *)&t2)[3] = 0;
-    t2.y = lbl_805744A0;
+    t2.v[1] = lbl_805744A0;
     fn_8039E338(m, m, &t2);
     m = fn_80362980(lbl_805709A0);
-    t3 = tbl->t0;
-    t3.y = lbl_80574494;
+    s = (const V4 *) tbl;
+    t3 = *s;
+    t3.v[1] = lbl_80574494;
     fn_8039E3D0(m, m, &t3);
     fn_8036B730(M2C_FIELD(arg0, s32 *, 0x58));
     fn_80363074(obj);
@@ -4624,12 +4625,12 @@ void fn_801F7578(s32 arg0, s32 arg1) {
 
 extern f32 lbl_8057458C;
 extern f32 lbl_80574590;
+typedef s32 Arg801F7588;
 extern f32 lbl_80574594;
 extern f32 lbl_80574598;
 void fn_801F7FE8(void *);
 void fn_801F7A9C(void *);
-#pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 void fn_801F7588(s32 arg0, s32 arg1, s32 arg2) {
     f32 pos[3];
 
@@ -4733,7 +4734,6 @@ void fn_801F7588(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x68) = -1;
     fn_801F7FE8((void *)arg0);
 }
-#pragma pop
 
 s32 fn_801F7A94(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x5C);
