@@ -131,9 +131,12 @@ extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_8057085
 extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
 typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u16 format, columns, rows, sheetWidth, sheetHeight, widthOffset; u32 imageOffset; } Font8034FEF0;
-u8 DefaultThread_804EE358[0x318];
-u8 lbl_804EE670[256];
-u8 lbl_804EE770[712];
+#pragma push
+#pragma pool_data on
+static u8 DefaultThread_804EE358[0x318] = {0};
+static u8 lbl_804EE670[256] = {0};
+static u8 lbl_804EE770[712] = {0};
+#pragma pop
 extern __declspec(section ".sdata") char lbl_8056F940[];
 
 u8 lbl_804FA880[64];
@@ -17095,7 +17098,7 @@ void fn_8035C260(void) {
 }
 
 #pragma dont_inline on
-#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
 void fn_8035C270(void) {
     extern u8 lbl_804FB5E0[96];
     extern u8 lbl_804FB640[64];
@@ -17134,7 +17137,6 @@ void fn_8035C270(void) {
     do {
     } while (lbl_805708E0 == 0);
 }
-#pragma opt_lifetimes reset
 
 #pragma global_optimizer off
 #pragma opt_common_subs off
