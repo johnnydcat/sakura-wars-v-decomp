@@ -39280,7 +39280,7 @@ void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 
 #pragma opt_propagation off
 void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
- s32 a, u, b, t, remainder;
+ s32 a, b, u, t, remainder;
  a = 60000;
  a /= arg4;
  b = 1000;
@@ -40113,7 +40113,7 @@ static inline u64 GetFallbackTime802811F4(void) {
 extern u64 lbl_8048A000;
 extern u8 lbl_80477270[804];
 lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8);
-return M2C_FIELD(lbl_80477270,s32 *,0x19C);
+return (u64)M2C_FIELD(lbl_80477270,s32 *,0x19C) * M2C_FIELD(lbl_80477270,s32 *,0x1AC);
 }
 u64 fn_802811F4(void *arg0) {
 s32 fn_802868B4(void);
