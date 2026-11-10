@@ -230,18 +230,19 @@ static inline void ApplyScale_801D2AD8(void *arg0, s32 arg1, void *p, f32 farg0)
                 (M2C_FIELD(p, f32 *, 0x98) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0xA0),
                 farg0);
 }
+static inline void *GetCtx_801D2AD8(void) {
+    void *fn_80095D1C(s32);
+    void *p = fn_80095D1C(0x11C);
+    SetMgrId_801D2AD8();
+    return p;
+}
 void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
     void *fn_80095D1C(s32);
-    void fn_801D2CA8(void *, s32, f32, f32, f32);
-    void *p;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
-        p = fn_80095D1C(0x11C);
+        void *p = fn_80095D1C(0x11C);
         SetMgrId_801D2AD8();
-        fn_801D2CA8(arg0, arg1,
-                    (M2C_FIELD(p, f32 *, 0x94) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0x9C),
-                    (M2C_FIELD(p, f32 *, 0x98) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0xA0),
-                    farg0);
+        ApplyScale_801D2AD8(arg0, arg1, p, farg0);
     }
 }
 void fn_801D2BC0(void *arg0, const f32 *arg1, u32 arg2) {
