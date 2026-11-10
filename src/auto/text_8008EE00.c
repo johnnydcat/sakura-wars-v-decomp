@@ -1,5 +1,6 @@
 /* Functions from 0x8008EE00 to 0x8008F680, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Rest8008F54C { s32 value; } Rest8008F54C;
 #include "stdarg.h"
 
 #pragma cplusplus on
@@ -281,15 +282,18 @@ void fn_80094714(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
 extern u8 lbl_803EA8B0[30], lbl_803EA8D0[24];
 s32 sp28,sp24,sp20,sp1C,sp18,sp14,sp10;
 s32 rest,a3,a2,a4,a5,a6,a0;
+s32 sum;
 s32 obj;
 if((obj=lbl_8056FE08)==0){fn_8000ED4C(lbl_803EA8B0);return 0;}
 a5=arg0[5];a4=arg0[4];a6=arg0[6];a2=arg0[2];a3=arg0[3];
-rest=arg0[1]-(a2+a3+(a4+a6+a5));
+sum=a2+a3+(a4+a6+a5);
+rest=arg0[1]-sum;
 if(rest<0){fn_8000ED4C(lbl_803EA8D0);return 0;}
 a0=arg0[0];sp14=a6;sp18=a5;sp10=rest;sp1C=a4;sp20=a3;sp24=a2;sp28=a0;
 fn_80094714(obj,0x01031000,&sp28,&sp24,&sp20,&sp1C,&sp18,&sp14,&sp10);
 return 1;
 }
+#pragma scheduling reset
 
 s32 fn_8008F638(void) {
     void fn_8000ED4C(void *, ...);
