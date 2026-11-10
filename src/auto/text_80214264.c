@@ -10,10 +10,18 @@ typedef struct S3 {
 
 s32 lbl_8040B3C0[25] = {1};
 static u8 lbl_8040B424[0x80] = {1};
-u8 lbl_8040B4A4[12] = {1};
-u8 lbl_8040B4B0[12] = {1};
-u8 lbl_8040B4BC[12] = {1};
-u8 lbl_8040B4C8[12] = {1};
+static u32 lbl_8040B4A4 __attribute__((section(".data"))) = 1;
+static u32 lbl_8040B4A8 __attribute__((section(".data"))) = 1;
+static u32 lbl_8040B4AC __attribute__((section(".data"))) = 1;
+static u32 lbl_8040B4B0 __attribute__((section(".data"))) = 1;
+static u32 lbl_8040B4B4 __attribute__((section(".data"))) = 1;
+static u32 lbl_8040B4B8 __attribute__((section(".data"))) = 1;
+static u32 lbl_8040B4BC __attribute__((section(".data"))) = 1;
+static u32 lbl_8040B4C0 __attribute__((section(".data"))) = 1;
+static u32 lbl_8040B4C4 __attribute__((section(".data"))) = 1;
+static u32 lbl_8040B4C8 __attribute__((section(".data"))) = 1;
+static u32 lbl_8040B4CC __attribute__((section(".data"))) = 1;
+static u32 lbl_8040B4D0 __attribute__((section(".data"))) = 1;
 
 #pragma push
 #pragma optimization_level 2
