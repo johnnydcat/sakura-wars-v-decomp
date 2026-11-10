@@ -17,6 +17,12 @@ extern s32 lbl_80408988[];
 extern u8 lbl_803C6B18[];
 extern f32 lbl_805743D8, lbl_805743FC, lbl_80574418, lbl_8057441C, lbl_80574420, lbl_80574424, lbl_80574428, lbl_8057442C, lbl_80574430, lbl_80574434, lbl_80574438, lbl_8057443C, lbl_80574440, lbl_80574444, lbl_80574448, lbl_8057444C, lbl_80574450;
 const f64 lbl_80574458 = 4503599627370496.0;
+static inline void SetEffectPos32E8(void *p, f32 x, f32 y, f32 z) {
+    M2C_FIELD(p, f32 *, 4) = y;
+    M2C_FIELD(p, f32 *, 0) = x;
+    M2C_FIELD(p, f32 *, 8) = z;
+    M2C_FIELD(p, f32 *, 12) = lbl_805743D8;
+}
 extern f32 lbl_805743DC, lbl_805743F0, lbl_80574460, lbl_80574464, lbl_80574468, lbl_8057446C, lbl_80574470, lbl_80574474;
 static inline u32 SwapLoadE3FC(u32 x) { return ((x>>8)&0xFF00)|(x>>24)|(((x<<8)&0xFF0000)|(x<<24)); }
 typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
@@ -4766,8 +4772,7 @@ void fn_801F7AD4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x90) = arg1;
 }
 
-#pragma push
-#pragma dont_inline on
+#pragma scheduling 750
 void fn_801F7ADC(void *arg0,s32 arg1) {
 s32 fn_801E7ABC(s32); void fn_801F52EC(s32,s32);
 f32 fn_80377728(void*,void*); M2C_UNK fn_803A1010();
@@ -4775,7 +4780,7 @@ extern const f32 lbl_803C7AF8[];
 extern const f32 lbl_80574578,lbl_8057457C,lbl_8057459C,lbl_805745A0;
 RouteNode7ADC node,other;
 f32 point[4],position[4],goal[4],candidate[4];
-const RouteNode7ADC *table; const RouteNode7ADC *cur; s32 i,index,current,newGoal; f32 distance,best,x,z;
+const RouteNode7ADC *table; s32 i,index,current,newGoal; f32 distance,best,x,z;
 const u8 *base=(const u8*)lbl_803C7AF8;
 switch(arg1) {
 case 0: table=(const RouteNode7ADC*)(base+16); break;
@@ -4786,8 +4791,7 @@ case 4: table=(const RouteNode7ADC*)(base+2616); break;
 case 5: table=(const RouteNode7ADC*)(base+3336); break;
 default: M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
-cur=&table[M2C_FIELD(arg0,s32*,0x68)];
-node=*cur;
+node=table[M2C_FIELD(arg0,s32*,0x68)];
 *(u32*)&point[0]=0; *(u32*)&point[2]=0; *(u32*)&point[1]=0; *(u32*)&point[3]=0;
 point[0]=node.x; point[2]=node.z;
 ((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,point);
@@ -4841,7 +4845,7 @@ if(distance<best) { best=distance; M2C_FIELD(arg0,s32*,0x68)=index; }
 }
 }
 }
-#pragma pop
+#pragma scheduling reset
 
 #pragma global_optimizer off
 #pragma dont_inline off
