@@ -1,12 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void SetBteFlag7E(void *state, u8 flag) {
-    M2C_FIELD(state, u8 *, 0x7E) = flag;
-}
-#pragma pop
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
 typedef u8 *Arg802E9ADC;
@@ -1823,6 +1816,8 @@ void fn_802DB88C(void) {
 
 }
 
+#pragma push
+#pragma optimization_level 4
 #pragma scheduling 7400
 void fn_802DB890(void) {
  extern s32 lbl_804D8A38[104];
@@ -1831,11 +1826,12 @@ void fn_802DB890(void) {
  void fn_802DB88C(void);
  void fn_802E12DC(u32);
  void *p;
- ((u8*)&lbl_804D8A38[0x1F])[2]=1;
- if((p=fn_802D5BC0(2))!=NULL)fn_802ED1F4(p,0);
+ M2C_FIELD(lbl_804D8A38,u8*,0x7E)=1;
+ if((p=fn_802D5BC0(2)) == NULL) {
+ } else { fn_802ED1F4(p,0); }
  fn_802E12DC((u32)fn_802DB88C);
 }
-#pragma scheduling reset
+#pragma pop
 
 s32 fn_802DB8E0(s32 arg0) {
 #pragma dont_inline on
@@ -16126,7 +16122,7 @@ fn_802D8D90((u8*)arg0+8,5,30);
 #pragma pop
 #pragma pop
 
-#pragma scheduling 604
+#pragma scheduling 750
 void fn_802FF3EC(ConnEntry *arg0) {
     void fn_802FF950(ConnEntry *, void *, void *);
     void fn_802FF2BC(ConnEntry *, u8, void *);
