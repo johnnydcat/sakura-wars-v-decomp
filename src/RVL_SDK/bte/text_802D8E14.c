@@ -13541,7 +13541,6 @@ static inline void *FindLCID_802F9174(u32 arg0) {
 #pragma dont_inline on
 #pragma global_optimizer on
 #pragma dont_inline off
-#pragma opt_propagation off
 void fn_802F9174(u32 arg0,void *arg1) {
  extern u8 lbl_804DC788[];
  M2C_UNK fn_802D5CB0(s32);
