@@ -9666,7 +9666,7 @@ filter1=__rlwimi(filter1,0,6,20,25);
 filter1=__rlwimi(filter1,0,12,14,19);
 }
 pipe->byte=0x61;
-gx=*(void *volatile *)&__GXData;
+gx=*(void *const *)&__GXData;
 pipe->word=filter0;
 pipe->byte=0x61;pipe->word=filter1;
 M2C_FIELD(gx,u16*,2)=0;
@@ -11094,6 +11094,7 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
   u32 bitsA;
   u32 bitsC;
   u32 color;
+  u32 idEE;
   void *gx;
   f32 spC;
   f32 sp8;
@@ -11154,6 +11155,7 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
     a = __rlwimi(0, temp_r3, 0, 8, 31);
     b = __rlwimi(0, var_r28 + 1, 0, 27, 31);
     a = __rlwimi(a, 0xEF, 24, 0, 7);
+    b = __rlwimi(b, 0xF0, 24, 0, 7);
     *((volatile u8 *) 0xCC008000) = 0x61;
     *((volatile u32 *) 0xCC008000) = a;
     sp8 = var_f31;
@@ -11163,6 +11165,7 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
   color = *arg1;
   bitsA = *((u32 *) (&spC));
   bitsC = *((u32 *) (&sp8));
+  idEE = 0xEE;
   a = __rlwimi(0, bitsA, 20, 21, 31);
   a = __rlwimi(a, bitsA, 20, 13, 20);
   a = __rlwimi(a, bitsA, 20, 12, 12);
