@@ -977,23 +977,18 @@ M2C_UNK fn_80339540(void *arg0) {
     OSRestoreInterrupts(level);
 }
 
-#pragma optimization_level 3
+#pragma opt_strength_reduction off
 void fn_803395D0(void) {
-    s32 fn_8035A570(void);
-    extern void *lbl_804E7AE8[];
-    AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
-    s32 i;
-
-    if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        table->unk4 = table->unk8;
-        for (i = 0; i < 16; i++) {
-            table->unk4[i].unk8 = 0;
-        }
-        table->unk0 = 0;
-        table->unk4C8 = 1;
-    }
-}
-#pragma optimization_level reset
+s32 fn_8035A570(void);
+extern void *lbl_804E7AE8[];
+AlarmTable *table=(AlarmTable*)lbl_804E7AE8;
+s32 i;
+if(fn_8035A570()!=0 && table->unk4C8==0){
+table->unk4=table->unk8;
+for(i=0;i<16;i++){AlarmEntry *entry=table->unk4; entry[i].unk8=0;}
+table->unk0=0; table->unk4C8=1;
+}}
+#pragma opt_strength_reduction reset
 
 #pragma pop
 
@@ -1666,14 +1661,8 @@ static inline void fn_8033AAA0_unlink(u8 *tbl, u8 *entry) {
     M2C_FIELD(entry, s32 *, 0x8) = 0;
 }
 
-static inline void fn_8033AAA0_finish(u8 *arg0, u8 *table, s32 idx) {
- void fn_803387F0(void *);
- u8 *entry=fn_8033AAA0_entry(idx);
- fn_803387F0(arg0);
- fn_8033AAA0_unlink(table,entry);
- M2C_FIELD(table,s32*,0x404)-=1;
-}
-
+#pragma push
+#pragma opt_propagation off
 void fn_8033AAA0(u8 *arg0) {
  s32 fn_803394C0(s32); void fn_803394E0(s32); void fn_803387F0(void *);
  u8 *table; u8 *entry; s32 idx; u8 *orig;
@@ -1681,13 +1670,12 @@ void fn_8033AAA0(u8 *arg0) {
  idx=fn_803394C0(M2C_FIELD(arg0,s32*,0x18));
  fn_803394E0(idx);
  orig=arg0;
- table=(u8*)table;
  entry=fn_8033AAA0_entry(idx);
- arg0=entry;
  fn_803387F0(orig);
- fn_8033AAA0_unlink(table,arg0);
+ fn_8033AAA0_unlink(table,entry);
  M2C_FIELD(table,s32*,0x404)-=1;
 }
+#pragma pop
 #pragma opt_lifetimes reset
 
 #pragma pop
