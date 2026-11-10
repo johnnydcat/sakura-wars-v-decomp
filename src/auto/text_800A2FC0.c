@@ -7150,9 +7150,6 @@ return 0;
 }
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
-static inline u32 SwapU32_800AFEDC(u32 v) {
-    return ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000));
-}
 s32 fn_800AFEDC(void *arg0,s32 *arg1) {
 #pragma use_lmw_stmw on
 s32 fn_800BE65C(s32 *);
