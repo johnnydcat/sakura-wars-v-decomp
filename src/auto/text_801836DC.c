@@ -10786,7 +10786,6 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
-#pragma push
 #pragma scheduling 604
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *fn_8019F090(void *);
@@ -10819,7 +10818,7 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma pop
+#pragma scheduling reset
 
 #pragma push
 #pragma auto_inline off
@@ -12011,7 +12010,7 @@ void fn_8019C7D0(void *arg0, s32 arg1, s32 arg2) {
 #pragma global_optimizer off
 s32 fn_801C2B50(void*);
 #pragma optimization_level reset
-#pragma dont_inline on
+#pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma cplusplus on
@@ -12754,13 +12753,15 @@ s32 fn_8019DFF8(void) {
     extern u32 lbl_804060D0[8];
     extern s32 *lbl_8056FF90;
     u32 sum;
+    u32 v;
     s32 i;
 
     lbl_804060D0[0] = lbl_8056FF90[0];
-    sum = 0;
     lbl_804060D0[1] = lbl_8056FF90[1];
-    for (i = 2; i < 7; i++) {
-        sum += lbl_804060D0[i];
+    sum = 0;
+    for (i = 0; i < 5; i++) {
+        v = lbl_804060D0[i + 2];
+        sum += v;
     }
     if (sum > lbl_804060D0[1]) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
@@ -28231,12 +28232,13 @@ Ret801BC2B8 fn_801BC2B8(void *arg0, s32 arg1) {
         }
         break;
     case 0x26: case 0x2D: case 0x34: case 0x3B: case 0x42: case 0x49: case 0x50: case 0x57: case 0x5E: case 0x61:
-        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) != arg0) {
-            if (M2C_FIELD(arg0, s32 *, 0x54) & 2) {
-                fn_801CBD98(arg0);
-            }
-            break;
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) == arg0) {
+            return;
         }
+        if (M2C_FIELD(arg0, s32 *, 0x54) & 2) {
+            fn_801CBD98(arg0);
+        }
+        break;
     default:
         break;
     }
