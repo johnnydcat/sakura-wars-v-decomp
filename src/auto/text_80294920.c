@@ -1613,7 +1613,6 @@ static inline void PoolReturnVoice(u8 *pool, u8 *voice) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
 void *fn_80297890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_UNK __register_global_object(void *, void *, void *);
  M2C_UNK fn_802B1960(void *, void *);
@@ -1625,16 +1624,15 @@ void *fn_80297890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern s8 lbl_80570170;
  M2C_UNK fn_802B1890(void *, void **);
  s32 fn_8035A8F0(s32, void *, void *);
- s32 outer, inner;
  void *sp14, *sp10, *spC, *sp8;
  s32 result;
  u8 *voice;
  s32 level, level2;
- u8 *list0, *list1, *list2;
  u8 *self;
  u8 *node;
  u8 *link;
  void (*callback)(void *, s32, s32);
+ s32 outer, inner;
  outer=OSDisableInterrupts();
  inner=OSDisableInterrupts();
  if(((VoicePool *)arg0)->pending.count) {
@@ -1645,16 +1643,15 @@ void *fn_80297890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(callback) callback(node,1,M2C_FIELD(node,s32 *,0x3C));
  self=lbl_8048BEBC;
  if(lbl_80570170==0) {
- list0=self+4;list1=self+0x10;list2=self+0x1C;
  M2C_FIELD(self,s32 *,0)=0;
- M2C_FIELD(self,void **,4)=list0;
- M2C_FIELD(self,void **,8)=list0;
+ M2C_FIELD(self,void **,4)=self+4;
+ M2C_FIELD(self,void **,8)=self+4;
  M2C_FIELD(self,s32 *,0xC)=0;
- M2C_FIELD(self,void **,0x10)=list1;
- M2C_FIELD(self,void **,0x14)=list1;
+ M2C_FIELD(self,void **,0x10)=self+0x10;
+ M2C_FIELD(self,void **,0x14)=self+0x10;
  M2C_FIELD(self,s32 *,0x18)=0;
- M2C_FIELD(self,void **,0x1C)=list2;
- M2C_FIELD(self,void **,0x20)=list2;
+ M2C_FIELD(self,void **,0x1C)=self+0x1C;
+ M2C_FIELD(self,void **,0x20)=self+0x1C;
  M2C_FIELD(self,u8 *,0x24)=0;
  __register_global_object(self,fn_80297730,lbl_8048BEB0);
  lbl_80570170=1;
