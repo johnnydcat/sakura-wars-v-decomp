@@ -1377,24 +1377,6 @@ void fn_80388134(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x18) = M2C_FIELD(arg1, f32 *, 0x8);
 }
 
-static inline void SetScaleY_80388150(void *arg0, f32 farg0) {
-    extern f32 lbl_805758D0;
-    f32 one = lbl_805758D0;
-
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg0 * farg0;
-    farg0 = one / farg0;
-    M2C_FIELD(arg0, f32 *, 0x24) = farg0;
-}
-
-static inline void SetScaleX_80388150(void *arg0, f32 farg0) {
-    extern f32 lbl_805758D0;
-    f32 one = lbl_805758D0;
-
-    M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
-    farg0 = one / farg0;
-    M2C_FIELD(arg0, f32 *, 0x20) = farg0;
-}
-
 void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
     extern f32 lbl_805758D0;
     f32 one = lbl_805758D0;
