@@ -4184,8 +4184,8 @@ void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u16 *dst = (u16 *)arg0;
     u16 *a = (u16 *)arg1;
     u16 *b = (u16 *)arg2;
-    u16 x;
-    u16 y;
+    register u16 x;
+    register u16 y;
 
     while (arg3-- > 0) {
         x = *a++;
@@ -11498,21 +11498,6 @@ void fn_8039D3AC(s32 arg0) {
     M2C_FIELD(lbl_8056E020, s32 *, 0xA8) = arg0;
     fn_8039B2D0(1);
 }
-
-static void SetCursorCase39D_7D1(f32, f32);
-static void SetCursorCase39D_7D2(f32, f32);
-static void SetCursorCase39D_7D3(f32, f32);
-static void SetCursorCase39D_7D4(f32, f32);
-static void SetCursorCase39D_7D5(f32, f32);
-static void SetCursorCase39D_7D6(f32, f32);
-static void SetCursorCase39D_7D7(f32, f32);
-static void SetCursorCase39D_7D8(f32, f32);
-static void SetCursorCase39D_7D9(f32, f32);
-static void SetCursorCase39D_7DA(f32, f32);
-static void SetCursorCase39D_7DB(f32, f32);
-static void SetCursorCase39D_7DC(f32, f32);
-static void SetCursorCase39D_7DD(f32, f32);
-static void SetCursorCase39D_7DE(f32, f32);
 
 #pragma push
 #pragma dont_inline off
