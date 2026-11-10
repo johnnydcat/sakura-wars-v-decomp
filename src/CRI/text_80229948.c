@@ -308,24 +308,6 @@ static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  }
  return 0;
  }
- static inline s32 CriScanAdx7169Cb(u8 *src,s32 size,void *out,s32 *length){
- u8 *p;
- s32 count;
- count=0x800;if(size<0x800)count=size;
- { u8 *s=src;
- memcpy(lbl_804761B8,s,count); }
- p=lbl_804761B8;
- while(count>0){
- if(fn_8026E040(p,count,length)){
- M2C_FIELD(out,const u8**,12)=lbl_803D1778;
- M2C_FIELD(out,u8*,0x28)=p[7];
- M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
- return 1;
- }
- p+=4;count-=4;
- }
- return 0;
- }
  static inline s32 CriScanAdx7169Cc(u8 *src,s32 size,void *out,s32 *length){
  s32 count;
  struct { u8 *p; } ptr;
@@ -361,96 +343,6 @@ static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  p+=4;cnt.count-=4;
  }
  return 0;
- }
- static inline s32 CriScanAdx7169Ce(u8 *src,s32 size,void *out,s32 *length){
- struct { s32 count; } cnt;
- u8 *p;
- cnt.count=0x800;if(size<0x800)cnt.count=size;
- { u8 *s=src;
- memcpy(lbl_804761B8,s,cnt.count); }
- p=lbl_804761B8;
- while(cnt.count>0){
- if(fn_8026E040(p,cnt.count,length)){
- M2C_FIELD(out,const u8**,12)=lbl_803D1778;
- M2C_FIELD(out,u8*,0x28)=p[7];
- M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
- return 1;
- }
- p+=4;cnt.count-=4;
- }
- return 0;
- }
- static inline s32 CriScanAdx7169Cf(u8 *src,s32 size,void *out,s32 *length){
- struct { u8 *p; } ptr;
- s32 count;
- count=0x800;if(size<0x800)count=size;
- { u8 *s=src;
- memcpy(lbl_804761B8,s,count); }
- ptr.p=lbl_804761B8;
- while(count>0){
- if(fn_8026E040(ptr.p,count,length)){
- M2C_FIELD(out,const u8**,12)=lbl_803D1778;
- M2C_FIELD(out,u8*,0x28)=ptr.p[7];
- M2C_FIELD(out,u32*,0x2C)=(ptr.p[11]|(ptr.p[10]<<8))|((ptr.p[8]<<24)|(ptr.p[9]<<16));
- return 1;
- }
- ptr.p+=4;count-=4;
- }
- return 0;
- }
- static inline s32 CriScanAdx7169Cg(u8 *src,s32 size,void *out,s32 *length){
- struct { u8 *p; } ptr;
- struct { s32 count; } cnt;
- cnt.count=0x800;if(size<0x800)cnt.count=size;
- { u8 *s=src;
- memcpy(lbl_804761B8,s,cnt.count); }
- ptr.p=lbl_804761B8;
- while(cnt.count>0){
- if(fn_8026E040(ptr.p,cnt.count,length)){
- M2C_FIELD(out,const u8**,12)=lbl_803D1778;
- M2C_FIELD(out,u8*,0x28)=ptr.p[7];
- M2C_FIELD(out,u32*,0x2C)=(ptr.p[11]|(ptr.p[10]<<8))|((ptr.p[8]<<24)|(ptr.p[9]<<16));
- return 1;
- }
- ptr.p+=4;cnt.count-=4;
- }
- return 0;
- }
- static inline s32 CriScanAdx7169Ch(u8 *src,s32 size,void *out,s32 *length){
- struct { s32 count; } cnt;
- struct { u8 *p; } ptr;
- cnt.count=0x800;if(size<0x800)cnt.count=size;
- { u8 *s=src;
- memcpy(lbl_804761B8,s,cnt.count); }
- ptr.p=lbl_804761B8;
- while(cnt.count>0){
- if(fn_8026E040(ptr.p,cnt.count,length)){
- M2C_FIELD(out,const u8**,12)=lbl_803D1778;
- M2C_FIELD(out,u8*,0x28)=ptr.p[7];
- M2C_FIELD(out,u32*,0x2C)=(ptr.p[11]|(ptr.p[10]<<8))|((ptr.p[8]<<24)|(ptr.p[9]<<16));
- return 1;
- }
- ptr.p+=4;cnt.count-=4;
- }
- return 0;
- }
- static inline s32 CriTryAdxPair7169C(u8 *src,s32 size,void *out,s32 *l0,s32 *l1){
- if(CriScanAdx7169C(src,size,out,l0))return 1;
- if(CriScanAdx7169C(src+2,size-2,out,l1))return 1;
- return 0;
- }
- static inline s32 CriTryAdxPairB7169C(u8 *src,s32 size,void *out,s32 *l0,s32 *l1){
- if(CriScanAdx7169C(src,size,out,l0))return 1;
- return CriScanAdx7169C(src+2,size-2,out,l1)!=0;
- }
- static inline s32 CriTryAdxPairCc7169C(u8 *src,s32 size,void *out,s32 *l0,s32 *l1){
- if(CriScanAdx7169Cc(src,size,out,l0))return 1;
- if(CriScanAdx7169Cc(src+2,size-2,out,l1))return 1;
- return 0;
- }
- static inline s32 CriTryAdxPairD7169C(u8 *src,s32 size,void *out,s32 *l0,s32 *l1){
- if(CriScanAdx7169Cc(src,size,out,l0))return 1;
- return CriScanAdx7169Cc(src+2,size-2,out,l1);
  }
  #pragma pop
 
