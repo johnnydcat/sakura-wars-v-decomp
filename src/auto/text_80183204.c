@@ -12,11 +12,9 @@ typedef struct Table80183204 {
 extern Table80183204 lbl_80404938;
 
 static inline void CopyVec3i80183204(Vec3i80183204 *dst, const Vec3i80183204 *src) {
-    struct { const Vec3i80183204 *p; } source;
-    source.p = src;
-    dst->x = source.p->x;
-    dst->y = source.p->y;
-    dst->z = source.p->z;
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
 }
 
 #pragma use_lmw_stmw on
