@@ -4704,12 +4704,15 @@ static inline void CriFinish8022F270(void *arg0) {
 
 #pragma opt_lifetimes reset
 #pragma optimization_level 3
+typedef struct Zero8022F2E8 { s32 v; } Zero8022F2E8;
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
+ s32 zero;
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
- M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,u8 *,2)=0; M2C_FIELD(arg0,s32 *,0x28)=0;
+ zero = 0;
+ M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,u8 *,2)=(u8)zero; M2C_FIELD(arg0,s32 *,0x28)=zero;
  fn_802371E0(); fn_802371E4(); fn_802371DC();
  if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
  M2C_FIELD(arg0,u8 *,0x4C)=1;
@@ -31294,18 +31297,20 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 sp8;
     u8 *rec;
     CfgSlot_80270088 *dst;
+    s32 self;
 
     if (CheckCfg_80270088(arg1) != 0) {
         return fn_80272BE8(arg0, 0xFF000408);
     }
     rec = (u8 *)arg0 + SelectSlot_80270088(arg0) * 0x74 + 0x13B8;
+    self = arg0;
     dst = (CfgSlot_80270088 *)(rec + 0x10);
     if (M2C_FIELD(rec, s32 *, 0) != 4) {
-        return fn_80272BE8(arg0, 0xFF000409);
+        return fn_80272BE8(self, 0xFF000409);
     }
-    arg0 = (u32)arg1[1] != 0;
+    self = (u32)arg1[1] != 0;
     fn_80272DCC((M2C_UNK *)&sp8);
-    M2C_FIELD(rec, s32 *, 4) = arg0;
+    M2C_FIELD(rec, s32 *, 4) = self;
     dst->cfg = *(Cfg24_80270088 *)arg1;
     dst->w[0] = 0;
     dst->w[1] = 0;
