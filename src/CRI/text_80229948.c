@@ -1114,6 +1114,9 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
+static inline HookCallback *HookCallbackAt(HookState *state, s32 index) {
+    return &state->callbacks[index];
+}
 static s32 lbl_80460E48[0x46];
 static struct HookSlot s_slots[8][6];
 static HookCallback lbl_804611A0[8];
@@ -9836,22 +9839,22 @@ typedef struct Unk8023B1D0 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; 
 void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  s32 first,second,total;
- const void *stream;
+ s32 *sizes;
  if(arg0!=0) {
  memset((void *)arg0,0,0x2C);
  M2C_FIELD(arg0,s32 *,0x10)=0;
- stream = (const void *)arg1;
- M2C_FIELD(arg0,const void **,4)=stream;
- first=M2C_FIELD(*(void *const *)stream,s32 (**)(s32,s32),0x24)(arg1,0);
- second=M2C_FIELD(*(void *const *)stream,s32 (**)(s32,s32),0x24)(arg1,1);
+ M2C_FIELD(arg0,s32 *,4)=arg1;
+ first=M2C_FIELD(*(void **)arg1,s32 (**)(s32,s32),0x24)(arg1,0);
+ second=M2C_FIELD(*(void **)arg1,s32 (**)(s32,s32),0x24)(arg1,1);
  total=second+first;
-  M2C_FIELD(arg0,s32 *,0x18)=total/4;
+ sizes=(s32 *)(arg0+0x14);
+  sizes[1]=total/4;
  M2C_FIELD(arg0,s32 *,0x24)=0;
  M2C_FIELD(arg0,s32 *,0x1C)=0;
  M2C_FIELD(arg0,s32 *,0x20)=0;
  M2C_FIELD(arg0,s32 *,0x28)=0;
  M2C_FIELD(arg0,s32 *,0)=1;
- M2C_FIELD(arg0,s32 *,0x14)=total;
+ sizes[0]=total;
  }
 }
 #pragma pop
@@ -16102,7 +16105,6 @@ void fn_80249608(void) {
  extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
  M2C_UNK fn_803546C0(s32,s32); M2C_UNK fn_803540A0(volatile void *); void OSCancelThread(void *); s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
  s32 *p=(s32 *)lbl_80462198;
- s32 i;
  s32 enabled;
  if(--p[1]==0) {
  p[0x9E8/4]=0; fn_803546C0((s32)p+0x398,1);
@@ -16111,8 +16113,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  fn_803540A0((u8 *)p+0x78);
  while(p[0x9D4/4]==0) fn_803540A0((u8 *)p+0x78);
- i = 5;
- if((p + 4)[i]!=0x10) {
+ if(p[0x24/4]!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
@@ -38195,8 +38196,8 @@ void fn_8027E224(void *arg0) {
     void fn_8027E31C(void *);
     u8 *temp_r30;
     s32 *temp_r29;
-    u32 temp_r3;
-    s32 temp_r4;
+    s32 temp_r3;
+    u8 *temp_r4;
     s32 var_r5;
     s32 var_r6;
     s32 var_r0;
@@ -38215,10 +38216,10 @@ void fn_8027E224(void *arg0) {
             }
             if (var_r6 >= 0) {
                 var_r0 = -1;
-                temp_r4 = (s32) arg0 + 0x1FD8;
+                temp_r4 = (u8 *) arg0 + 0x1FD8;
                 temp_r3 = M2C_FIELD((s32) arg0 + M2C_FIELD(arg0, s32 *, 0x1FEC) * 0x74, s32 *, 0x1408);
                 temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
-                if ((s32)temp_r3 >= 0) {
+                if (temp_r3 >= 0) {
                     var_r0 = temp_r3;
                 }
                 if (var_r0 != -1) {
