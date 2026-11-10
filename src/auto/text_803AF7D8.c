@@ -8,6 +8,7 @@ typedef struct { f32 x,y,z,u,v; u32 color; } GradientVertex;
 #pragma push
 #pragma always_inline on
 static inline void UnpackGradientColor(f32 *out, u32 c, f32 k) { out[3]=k*(f32)(c>>24); out[2]=k*(f32)((c>>16)&0xFF); out[1]=k*(f32)((c>>8)&0xFF); out[0]=k*(f32)(c&0xFF); }
+#pragma pop
 static inline void SetGradientVertex(GradientVertex *v, f32 x, f32 y, f32 z, f32 u, f32 t, u32 color) { v->x=x;v->y=y;v->z=z;v->u=u;v->v=t;v->color=color; }
 
 #pragma push
