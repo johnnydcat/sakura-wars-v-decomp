@@ -16622,7 +16622,6 @@ void fn_803006AC(u16 handle, u32 reason) {
 }
 #pragma pop
 #pragma push
-#pragma scheduling 821
 void fn_8030083C(u32 handle, u8 *arg1) {
     ConnEntry *fn_80301CC4(u32);
     s32 fn_802F178C(u32, u8 *);
