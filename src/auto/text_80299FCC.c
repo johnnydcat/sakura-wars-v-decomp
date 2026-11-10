@@ -260,14 +260,12 @@ static inline BOOL appendListNode(void *arg0) {
     }
     node = block;
     if (node != NULL) {
-        s32 *words = (s32 *)node;
-        words[0] = 0;
-        words[1] = 0;
-        words[3] = 0;
-        words[4] = 0;
-        words[2] = 0;
-        ((NodeLinkInit *)node)->next = (u8 *)node + 0xC;
-        M2C_FIELD(node, void **, 0x10) = (u8 *)node + 0xC;
+        M2C_FIELD(node, s32 *, 0) = 0;
+        M2C_FIELD(node, s32 *, 4) = 0;
+        M2C_FIELD(node, s32 *, 0xC) = 0;
+        M2C_FIELD(node, s32 *, 0x10) = 0;
+        M2C_FIELD(node, s32 *, 8) = 0;
+        initListLink(node, (u8 *) node + 0xC);
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
@@ -1840,6 +1838,7 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
     u8 *node;
     u8 *best;
     u8 *list;
+    s32 sum;
     s32 bestPriority;
     s32 priority;
     s32 value;
@@ -1854,8 +1853,8 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
         node = M2C_FIELD(arg0, u8 **, 4);
         while (node != (list + 4)) {
             u8 *obj = node - 0x108;
-            value = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
-            priority = value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
+            sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
+            priority = sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
             if (bestPriority > priority) {
                 best = obj;
                 bestPriority = priority;
