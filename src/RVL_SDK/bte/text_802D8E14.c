@@ -8739,15 +8739,15 @@ void fn_802ED07C(void *arg0, BteName07C arg1) {
 s32 strlen(const char *);
 void fn_802E96E8(void *);
 u8 *p=arg0; const char *name=arg1;
-u16 length;
-struct {u8 *p;} dest;
+struct {u16 value;} len;
+u8 *out;
 s32 i;
-length=strlen(name)+1;
+len.value=strlen(name)+1;
 M2C_FIELD(p,u16 *,2)=0xFB;
 M2C_FIELD(p,u16 *,4)=0;
 p[8]=0x13;p[9]=0xC;p[10]=0xF8;
-dest.p=p+11;
-for(i=0;i<length;i++) *dest.p++=name[i];
+out=p+11;
+for(i=0;i<len.value;i++) *out++=name[i];
 fn_802E96E8(p);
 }
 #pragma pop
@@ -12563,7 +12563,6 @@ M2C_FIELD(arg1,u8 *,0x24)=0;
 }
 return result;
 }
-#pragma opt_propagation off
 #pragma global_optimizer reset
 #pragma scheduling on
 #pragma scheduling on
