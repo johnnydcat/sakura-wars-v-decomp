@@ -22,38 +22,27 @@ static inline u32 SwapInitTag(u32 tag) { return __lwbrx(&tag,0); }
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma global_optimizer on
-#pragma opt_propagation off
-#pragma opt_common_subs off
-#pragma peephole off
-void fn_801E0300(void) {
-InitTriple *s0,*s1,*s2;
-u8 *base;
-u32 *tags;
-u8 *table;
-base=lbl_804084A8;
-s0=(InitTriple *)(base+0x2f0);
-s1=(InitTriple *)(base+0x2fc);
-s2=(InitTriple *)(base+0x308);
-table=base+0x200;
-tags=(u32 *)(base+0);
-tags[11]=SwapInitTag(0x574c4741);
-tags[25]=SwapInitTag(0x574c5041);
-tags[32]=SwapInitTag(0x574c5042);
-tags[39]=SwapInitTag(0x574c5043);
-tags[46]=SwapInitTag(0x574c5044);
-tags[53]=SwapInitTag(0x574c5045);
-tags[60]=SwapInitTag(0x574c5046);
-tags[67]=SwapInitTag(0x574c5047);
-tags[74]=SwapInitTag(0x574c5048);
-tags[81]=SwapInitTag(0x574c5741);
-tags[88]=SwapInitTag(0x574c4b41);
-*(InitTriple *)(table+0x8)=*s0;
-*(InitTriple *)(table+0x1c)=*s1;
-*(InitTriple *)(table+0x30)=*s2;
-*(InitTriple *)(table+0x44)=lbl_803C9750;
-}
-#pragma peephole reset
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 #pragma opt_propagation reset
+#pragma opt_common_subs reset
+#pragma peephole reset
+#pragma scheduling 750
+void fn_801E0300(void) {
+lbl_804084A8_t.w[11]=SwapInitTag(0x574c4741);
+lbl_804084A8_t.w[25]=SwapInitTag(0x574c5041);
+lbl_804084A8_t.w[32]=SwapInitTag(0x574c5042);
+lbl_804084A8_t.w[39]=SwapInitTag(0x574c5043);
+lbl_804084A8_t.w[46]=SwapInitTag(0x574c5044);
+lbl_804084A8_t.w[53]=SwapInitTag(0x574c5045);
+lbl_804084A8_t.w[60]=SwapInitTag(0x574c5046);
+lbl_804084A8_t.w[67]=SwapInitTag(0x574c5047);
+lbl_804084A8_t.w[74]=SwapInitTag(0x574c5048);
+lbl_804084A8_t.w[81]=SwapInitTag(0x574c5741);
+lbl_804084A8_t.w[88]=SwapInitTag(0x574c4b41);
+lbl_804086A8[0].cb=lbl_80408798;
+lbl_804086A8[1].cb=lbl_804087A4;
+lbl_804086A8[2].cb=lbl_804087B0;
+lbl_804086A8[3].cb=lbl_803C9750;
+}
 #pragma peephole reset
 #pragma opt_propagation reset
