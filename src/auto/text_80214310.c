@@ -254,7 +254,19 @@ s32 fn_80214964(void) {
 
 #pragma scheduling 750
 #pragma push
-#pragma scheduling 604
+#pragma dont_inline off
+#pragma always_inline on
+static inline void Finish80214A08(s32 level) {
+    M2C_UNK OSRestoreInterrupts(s32);
+    extern u8 lbl_80570050;
+    extern s32 lbl_80570058;
+    lbl_80570058 = 0;
+    lbl_80570050 = 0;
+    OSRestoreInterrupts(level);
+}
+#pragma pop
+#pragma push
+#pragma scheduling reset
 s32 fn_80214A08(void *arg0, u32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
