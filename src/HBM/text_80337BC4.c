@@ -559,8 +559,8 @@ void fn_80337BD0(void *arg0) {
         j2 = j * 2;
         q = (u8 *)t->c;
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
-        M2C_FIELD(arg0, s32 *, 0x20) = *(s16 *)p;
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(q - 2);
+        M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(p + 127 * sizeof(s16));
         M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
@@ -570,8 +570,8 @@ void fn_80337BD0(void *arg0) {
         p = (u8 *)t->a;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
-        M2C_FIELD(arg0, s32 *, 0x20) = *(s32 *)p;
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 508);
+        M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 127 * sizeof(s32));
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
@@ -1649,6 +1649,11 @@ void fn_8033AA60(void *arg0) {
 }
 
 #pragma opt_lifetimes off
+static inline u8 *fn_8033AAA0_entry(s32 idx) {
+    extern s32 lbl_804E7AEC[8];
+    return (u8 *)lbl_804E7AEC[0] + idx * 0x4C;
+}
+
 void fn_8033AAA0(u8 *arg0) {
     s32 fn_803394C0(s32);
     void fn_803394E0(s32);
