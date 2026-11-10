@@ -1319,8 +1319,10 @@ M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
+NotifyNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
+node=(NotifyNode*)GetRangeList()->next;
+NotifyRangeNodesFrom(node,begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
@@ -1764,6 +1766,7 @@ s32 fn_8029C1E0(void *arg0, void *arg1)
   u8 *node;
   u8 *new_var;
   s32 pos;
+  s32 sum;
   s32 best;
   s32 p;
   u8 *obj;
@@ -1785,8 +1788,9 @@ s32 fn_8029C1E0(void *arg0, void *arg1)
     for (node = M2C_FIELD(arg0, u8 **, 4); node != (new_var + 4); node = *((u8 **) node))
     {
       u8 *candidate = node - 0x108;
-      s32 sum = (M2C_FIELD(candidate, u8 *, 0x98)) + (M2C_FIELD(candidate, s32 *, 0x50));
-      if (sum > 127) p = 127; else if (sum < 0) p = 0; else p = sum;
+      sum = M2C_FIELD(node, u8 *, -0x70);
+      sum += M2C_FIELD(node, s32 *, -0xB8);
+      p = (sum > 127) ? (127) : ((sum < 0) ? (0) : (sum));
       if (best > p)
       {
         obj = candidate;
@@ -2016,21 +2020,20 @@ else {if(arg1<arg0->count)link=&arg0->head;while(arg1<arg0->count){CallbackGroup
 s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void **list = (void **)arg0;
     s32 level;
-    u8 *p;
-    u32 i;
     u32 count;
     u32 elemSize;
+    u8 *p;
+    u32 i;
     void *node;
 
     level = OSDisableInterrupts();
     p = (u8 *)((arg1 + 3) & ~3);
     elemSize = (arg3 + 3) & ~3;
     count = (u32)(arg2 - (p - (u8 *)arg1)) / elemSize;
-    node = *list;
     for (i = 0; i < count; i++) {
-        *(void **)p = node;
-        *list = p;
         node = p;
+        *(void **)node = *list;
+        *list = node;
         p += elemSize;
     }
     OSRestoreInterrupts(level);
@@ -2440,7 +2443,6 @@ void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma opt_strength_reduction off
 s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     u16 *fn_802A01D0(void *, s32);
     s32 fn_802A2100(void *, s32);
@@ -2480,7 +2482,8 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
         }
         return (s32)p;
     case 4:
-        lo = (u16)((*(*arg1)++ << 8) | *(*arg1)++);
+        c = *(*arg1)++;
+        lo = (u16)((c << 8) | *(*arg1)++);
         hi = (u16)((*(*arg1)++ << 8) | *(*arg1)++);
         val = fn_802AFB40();
         val *= (s16)hi - lo + 1;
