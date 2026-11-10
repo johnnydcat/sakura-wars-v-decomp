@@ -6069,7 +6069,7 @@ check5:
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 M2C_UNK fn_800ADB50(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height) {
 M2C_UNK fn_80362950(void*); M2C_UNK fn_80363004(void*); M2C_UNK fn_80362BB0(void*); M2C_UNK fn_80362980(void*); M2C_UNK fn_80363074(void*); M2C_UNK fn_80362968(void*);
 M2C_UNK fn_8035E06C(void*,s32,s32); M2C_UNK fn_8039E28C();
@@ -9785,7 +9785,7 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
             u32 c0,c1,c2,c3;
             switch (arg3) {
             case 0:
-                c0=obj->colors[0]; c1=obj->colors[1]; c2=obj->colors[2]; c3=obj->colors[3];
+                c2=obj->colors[2]; c0=obj->colors[0]; c1=obj->colors[1]; c3=obj->colors[3];
                 c0 = (c0 & 0xFFFFFF) | (v << 24);
                 c1 = (v << 24) | (c1 & 0xFFFFFF);
                 c2 = (v << 24) | (c2 & 0xFFFFFF);
@@ -9793,7 +9793,7 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 1:
-                c0=obj->colors[0]; c1=obj->colors[1]; c2=obj->colors[2]; c3=obj->colors[3];
+                c2=obj->colors[2]; c0=obj->colors[0]; c1=obj->colors[1]; c3=obj->colors[3];
                 c0 = (c0 & 0xFFFFFF00) | (v & 0xFF);
                 c1 = (v & 0xFF) | (c1 & 0xFFFFFF00);
                 c2 = (v & 0xFF) | (c2 & 0xFFFFFF00);
@@ -9801,7 +9801,7 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 2:
-                c0=obj->colors[0]; c1=obj->colors[1]; c2=obj->colors[2]; c3=obj->colors[3];
+                c1=obj->colors[1]; c2=obj->colors[2]; c3=obj->colors[3]; c0=obj->colors[0];
                 c1 = (c1 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
                 c2 = (c2 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
                 c3 = (c3 & 0xFFFF00FF) | ((v << 8) & 0xFF00);
@@ -9809,7 +9809,7 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 3:
-                c0=obj->colors[0]; c1=obj->colors[1]; c2=obj->colors[2]; c3=obj->colors[3];
+                c1=obj->colors[1]; c2=obj->colors[2]; c3=obj->colors[3]; c0=obj->colors[0];
                 c1 = (c1 & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
                 c2 = (c2 & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
                 c3 = (c3 & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
