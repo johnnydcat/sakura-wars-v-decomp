@@ -2461,6 +2461,7 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     s32 idx;
     s16 *p;
  struct Byte { u8 value; } second, first;
+ u16 word;
 
     switch (arg4) {
     case 1:
@@ -2492,7 +2493,9 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     case 4:
         first=*(struct Byte *)(*arg1)++;
         second=*(struct Byte *)(*arg1)++;
-        lo=(u16)((first.value<<8)|second.value);
+        word=first.value<<8;
+        word|=second.value;
+        lo=word;
         hi = (u16)((*(*arg1)++ << 8) | *(*arg1)++);
         val = fn_802AFB40();
         val *= (s16)hi - lo + 1;
