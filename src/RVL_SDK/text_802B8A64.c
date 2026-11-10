@@ -10350,9 +10350,9 @@ static inline s32 ArchiveLower(s32 ch, u8 *loc) {
 }
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
-    s32 a, b;
-    BOOL big;
     while (*string) {
+        s32 a, b;
+        BOOL big;
         a = *string++;
         big = TRUE;
         if ((u32)a <= 0xFF) big = FALSE;
@@ -10400,8 +10400,8 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
     s32 length;
     u32 dir;
     u32 *fst;
-    u32 *row;
     u32 entry;
+    u32 *row;
     s8 *str;
     BOOL isDir;
     BOOL same;
