@@ -1618,8 +1618,6 @@ static inline void PoolReturnVoice(u8 *pool, u8 *voice) {
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma dont_inline off
-#pragma auto_inline off
 void *fn_80297890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_UNK __register_global_object(void *, void *, void *);
  M2C_UNK fn_802B1960(void *, void *);
