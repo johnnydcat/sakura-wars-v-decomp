@@ -42,12 +42,6 @@ static inline void SetColor3_80179C40(void *temp, f32 *a, void *self){
     }else fn_800B15F8(temp,a);
 }
 
-static inline f32 ParamFloat_80179C40(void *p){
-    if(M2C_FIELD(p,s32*,0x10)==0) return (f32)M2C_FIELD(p,s32*,0);
-    else if(M2C_FIELD(p,s32*,0x10)==1) return M2C_FIELD(p,f32*,0);
-    return 0.0f;
-}
-
 void fn_80179570(s32 arg0) {
     M2C_UNK fn_801790A8(s32);
     fn_801790A8(arg0 - 4);
