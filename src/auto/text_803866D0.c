@@ -5604,7 +5604,7 @@ M2C_UNK fn_80391A10(void *arg0, s32 *arg1, s32 arg2, f32 farg0) {
 }
 
 #pragma scheduling 750
-void fn_80391A9C(u8 *arg0,void *arg1,s32 *arg2,s32 arg3,f32 time) {
+void fn_80391A9C(u8 *arg0,void *arg1,Arg2_80391A9C arg2,s32 arg3,f32 time) {
 s32 fn_802158B4();
 f64 fn_80224580(f64,f64);
 void fn_803922EC(void *,void *,u32,s32);
