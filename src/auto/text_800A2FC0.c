@@ -6069,7 +6069,7 @@ check5:
 }
 
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 M2C_UNK fn_800ADB50(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height) {
 M2C_UNK fn_80362950(void*); M2C_UNK fn_80363004(void*); M2C_UNK fn_80362BB0(void*); M2C_UNK fn_80362980(void*); M2C_UNK fn_80363074(void*); M2C_UNK fn_80362968(void*);
 M2C_UNK fn_8035E06C(void*,s32,s32); M2C_UNK fn_8039E28C();
