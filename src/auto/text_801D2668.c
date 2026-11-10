@@ -216,6 +216,13 @@ s32 *fn_801D2A28(void *arg0, u32 arg1, s32 arg2) {
 }
 
 #pragma global_optimizer on
+static inline void SetMgrId_801D2AD8(void) {
+    s32 fn_8007ECAC(void);
+    void fn_80362998(s32, s32);
+    extern s32 lbl_805709A0;
+    s32 mgr = lbl_805709A0;
+    fn_80362998(mgr, fn_8007ECAC());
+}
 void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
     s32 fn_8007ECAC(void);
     void *fn_80095D1C(s32);
