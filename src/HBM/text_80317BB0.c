@@ -12,7 +12,6 @@ typedef struct HBMVoiceWork {
     f32 pos[3];
 } HBMVoiceWork;
 int fn_8031AB70(s32,s32,s32);
-static inline f32 HBMToFloat_1C150(u16 v) { return v; }
 extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[],lbl_804E73D8[];
 #pragma cplusplus on
 struct HBMLayoutD5F0 {
