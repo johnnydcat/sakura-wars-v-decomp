@@ -33802,7 +33802,7 @@ s32 fn_801C8BE8(void *arg0, s32 arg1) {
 s32 fn_801C8C84(void *arg0, s32 arg1) {
     M2C_UNK fn_80142AF8(s32, s32, s16, s16, M2C_UNK);
     s32 fn_80145E14(s32, s16 *, s16 *);
-    M2C_UNK fn_801CAD48(s32, s32, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_801CAD48();
     s16 spA;
     s16 sp8;
     s32 temp_r0;
