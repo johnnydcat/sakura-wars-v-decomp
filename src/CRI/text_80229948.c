@@ -11571,7 +11571,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { const struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -24231,13 +24231,14 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     struct { s32 value; } n;
-    struct { s32 ret; s32 found; } result;
+    struct { s32 value; } ret;
+    struct { s32 value; } found;
     s32 size;
 
     self = (u8 *) arg0;
     buf = (u8 *) arg1;
-    result.ret = 0;
-    result.found = 0;
+    ret.value = 0;
+    found.value = 0;
     i = 4;
     n.value = M2C_FIELD(self, s32 *, 0xD58);
     while (i < arg2 - 3) {
@@ -24247,10 +24248,10 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
         i++;
     }
     if (i == arg2 - 3) {
-        result.ret = -1;
+        ret.value = -1;
     }
     if (n.value == 1) {
-        result.found = fn_80259508(self, buf, i);
+        found.value = fn_80259508(self, buf, i);
     }
     obj = ((struct Ent *) (self + 0xD5C))[n.value].obj;
     if (obj != NULL) {
@@ -24274,10 +24275,10 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(self, s32 *, 0xD94) = size;
         memcpy(M2C_FIELD(self, s32 *, 0xD8C), buf, size);
     }
-    if (result.found != 0) {
-        result.ret = result.found;
+    if (found.value != 0) {
+        ret.value = found.value;
     }
-    return result.ret;
+    return ret.value;
 }
 #pragma use_lmw_stmw reset
 
@@ -26758,7 +26759,7 @@ break;
 }
 }
 
-#pragma use_lmw_stmw on
+#pragma scheduling 750
 void fn_8026077C(void *arg0) {
     s32 count;
     u32 *out;
@@ -26799,7 +26800,7 @@ void fn_8026077C(void *arg0) {
         if(count==7) out+=16;
     }
 }
-#pragma use_lmw_stmw reset
+#pragma scheduling reset
 
 void fn_8026097C(void) {
 
@@ -31287,23 +31288,31 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
 s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 fn_80272BE8(s32, s32);
     M2C_UNK fn_80272DCC(M2C_UNK *);
+    M2C_UNK fn_80272DD0(M2C_UNK *);
+    void fn_8027D944(void *);
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
-    u8 *entry;
+    u8 *rec;
     CfgSlot_80270088 *dst;
 
     if (CheckCfg_80270088(arg1) != 0) {
         return fn_80272BE8(arg0, 0xFF000408);
     }
-    entry = (u8 *)arg0 + SelectSlot_80270088(arg0) * 0x74;
-    dst = (CfgSlot_80270088 *)(entry + 0x13C8);
-    if (M2C_FIELD(entry, s32 *, 0x13B8) != 4) {
+    rec = (u8 *)arg0 + SelectSlot_80270088(arg0) * 0x74 + 0x13B8;
+    dst = (CfgSlot_80270088 *)(rec + 0x10);
+    if (M2C_FIELD(rec, s32 *, 0) != 4) {
         return fn_80272BE8(arg0, 0xFF000409);
     }
     arg0 = (u32)arg1[1] != 0;
-    fn_80272DCC(&sp8);
-    M2C_FIELD(entry, s32 *, 0x13BC) = arg0;
-    Apply_80270088(dst, (Cfg24_80270088 *)arg1, &sp8);
+    fn_80272DCC((M2C_UNK *)&sp8);
+    M2C_FIELD(rec, s32 *, 4) = arg0;
+    dst->cfg = *(Cfg24_80270088 *)arg1;
+    dst->w[0] = 0;
+    dst->w[1] = 0;
+    dst->w[2] = 0;
+    dst->w[3] = 0;
+    fn_80272DD0((M2C_UNK *)&sp8);
+    fn_8027D944(dst + 1);
     return 0;
 }
 #pragma pop
@@ -43493,7 +43502,9 @@ u16 *dst=(u16*)arg2;
 f64 nearValue=M2C_FIELD(arg0,f32*,0x3C);
 f64 farValue=M2C_FIELD(arg0,f32*,0x40);
 f64 scale,a,b;
+struct {f64 value;} t;
 const f32 *constants=lbl_803D2500;
+u32 one;
 s32 i;
 union { f64 d; u32 w[2]; } u;
 if(lbl_8048A698[1]==1) {
@@ -43520,9 +43531,12 @@ src+=16;dst+=16;
 scale=M2C_FIELD(constants,const f64*,0x10)/(farValue-nearValue);
 a=M2C_FIELD(constants,const f64*,0x18)*farValue;
 a=a*scale;
-b=farValue*(M2C_FIELD(constants,const f64*,0x18)*scale*nearValue);
+t.value=M2C_FIELD(constants,const f64*,0x18)*scale;
+t.value*=nearValue;
+b=farValue*t.value;
+one=1;
 for(i=0;i<256;i++) {
-if(*src==0) *src=1;
+if(*src==0) *src=one;
 u.w[1]=*src;
 u.w[0]=0x43300000;
 *dst=(s16)(a-b/(farValue*(u.d-M2C_FIELD(constants,const f64*,0x28))/M2C_FIELD(constants,const f64*,0x20)));
