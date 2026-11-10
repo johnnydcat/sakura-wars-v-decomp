@@ -3530,6 +3530,9 @@ void fn_8022D2CC(void) {
     }
 }
 
+typedef void *Arg8022D9F4;
+void fn_8022D9F4(Arg8022D9F4, s32 *, s32 *, s32 *);
+
 #pragma use_lmw_stmw on
 void *fn_8022D300(s32 arg0,s32 count,void **values) {
 extern u8 lbl_80451AA0[];
