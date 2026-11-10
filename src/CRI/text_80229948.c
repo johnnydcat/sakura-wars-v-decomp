@@ -5,6 +5,7 @@ typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
+typedef struct CriCscTbl49CF4 { f32 y[256]; f32 cb[256]; f32 cr[256]; f32 d[256]; f32 e[256]; } CriCscTbl49CF4;
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
@@ -17259,25 +17260,26 @@ extern u8 lbl_8046D908[3][0x400];
 extern u8 lbl_80412488[];
 extern const f32 lbl_803CE9A8[];
 void fn_8024BAC8(void *,void *);
+CriColor908 *s=(CriColor908 *)lbl_8046D908;
 f32 *a,*b,*c,*m;
 s32 i;
 const f32 *k=lbl_803CE9A8;
-fn_8024BAC8(lbl_80412488,lbl_8046D908[3]);
-a=(f32*)lbl_8046D908[0];
-b=(f32*)lbl_8046D908[1];
-c=(f32*)lbl_8046D908[2];
-m=(f32*)lbl_8046D908[3];
+fn_8024BAC8(lbl_80412488,s->m);
+a=s->a;
+b=s->b;
+c=s->c;
+m=s->m;
 for(i=0;i<256;i++) {
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+1]=m[0]**a+k[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+2]=m[3]**a+k[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+3]=m[6]**a+k[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4]=k[2];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+1]=m[1]*(*b-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+2]=m[4]*(*b-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+3]=m[7]*(*b-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+1]=m[2]*(*c-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+2]=m[5]*(*c-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+3]=m[8]*(*c-k[4]);
+s->out0[i*4+1]=m[0]**a+k[5];
+s->out0[i*4+2]=m[3]**a+k[5];
+s->out0[i*4+3]=m[6]**a+k[5];
+s->out0[i*4]=k[2];
+s->out1[i*4+1]=m[1]*(*b-k[4]);
+s->out1[i*4+2]=m[4]*(*b-k[4]);
+s->out1[i*4+3]=m[7]*(*b-k[4]);
+s->out2[i*4+1]=m[2]*(*c-k[4]);
+s->out2[i*4+2]=m[5]*(*c-k[4]);
+s->out2[i*4+3]=m[8]*(*c-k[4]);
 a++; b++; c++;
 }
 }
@@ -20352,6 +20354,7 @@ static inline u8 *Unk80251D28_SubOf(u8 *g) {
 }
 
 #pragma opt_propagation off
+#pragma opt_strength_reduction off
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
@@ -20402,6 +20405,7 @@ void fn_80251D28(void) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 0x6C);
     }
 }
+#pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
 s32 fn_80251E60(s32 arg0) {
     M2C_FIELD(lbl_8046E740, s32 *, 0x68) = arg0;
@@ -26087,7 +26091,8 @@ fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 #pragma use_lmw_stmw on
 void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
 extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
-s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr2,ptr3;
+u32 mode,tableoff;
+s32 hx,hy,offx,offy,chromaY,ptr2,ptr3;
 struct {s32 value;} address;
 struct Coord {u32 value;} ycoord;
 u32 x;
