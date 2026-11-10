@@ -353,11 +353,11 @@ static inline BOOL isSame(s8 *path, s8 *string) {
         a = *string++;
         big = TRUE;
         if ((u32)a <= 0xFF) big = FALSE;
-        if (!big) a = lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[a];
+        a = big ? a : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[a];
         b = *path++;
         big = TRUE;
         if ((u32)b <= 0xFF) big = FALSE;
-        if (!big) b = lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
+        b = big ? b : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
         if (b != a) {
             return FALSE;
         }
