@@ -1,5 +1,6 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
+static inline s32 RelativeOffset802AFCB0(void *p) { return ((s32 *)p)[4]; }
 
 typedef struct InterruptState802ACF70 { s32 level; } InterruptState802ACF70;
 
