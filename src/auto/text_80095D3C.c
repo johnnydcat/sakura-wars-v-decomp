@@ -14,7 +14,7 @@ typedef struct Entry {
     Vec3 pos;
 } Entry;
 
-Entry lbl_803EAB48[16];
+extern Entry lbl_803EAB48[];
 extern Vec3 lbl_803C9750;
 
 static inline void Vec3_Copy(Vec3 *dst, const Vec3 *src) {
