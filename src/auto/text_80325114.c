@@ -63,10 +63,6 @@ typedef struct {
     f32 x;
     f32 y;
 } Pair32;
-#pragma push
-#pragma dont_inline off
-static inline void EmitPairSum80325630(Pair32 *p, Pair32 *q) { *(volatile f32 *)0xCC008000=p->x+q->x; *(volatile f32 *)0xCC008000=p->y+q->y; }
-#pragma pop
 typedef struct { f32 x,y,angle,sx,sy; } Transform32;
 typedef struct { u32 w0, w1; f32 f2; u32 w3, w4; } Entry8032;
 typedef struct { u8 b0, b1, b2, b3; } QuadByte8032;
