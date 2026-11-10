@@ -6654,9 +6654,12 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    out[0] = (t * farg0) + x;
-    out[1] = (sp8[1] * farg0) + y;
-    out[2] = (sp8[2] * farg0) + z;
+    t = (t * farg0) + x;
+    out[0] = t;
+    t = (sp8[1] * farg0) + y;
+    out[1] = t;
+    t = (sp8[2] * farg0) + z;
+    out[2] = t;
 }
 
 #pragma use_lmw_stmw on
@@ -12331,29 +12334,23 @@ u32 fn_8037CEBC(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
     s32 fn_8037D184(void *, s32);
     M2C_UNK fn_8037EEDC(void *, s32, s32);
     s32 fn_80379B6C(void);
-    u32 key;
-    u32 fill;
-    u8 mask;
+    u32 dst;
     s32 count;
-    u8 *dst;
 
-    dst = arg0;
-    count = fn_8037D184(dst, 0);
-    mask = arg3;
-    fill = arg2;
-    key = arg1;
-    if (mask == 0) {
-        fn_8037EEDC(dst, fill, count);
+    dst = (u32)arg0;
+    count = fn_8037D184(arg0, 0);
+    if (arg3 == 0) {
+        fn_8037EEDC((void *)dst, arg2, count);
     } else {
-        fill &= (u8)~mask;
+        arg2 &= (u8)~arg3;
         while (count != 0) {
-            key ^= fn_80379B6C();
+            arg1 ^= fn_80379B6C();
             count--;
-            *dst = fill | ((u8)key & mask);
+            *(u8 *)dst = arg2 | ((u8)arg1 & arg3);
             dst++;
         }
     }
-    return key;
+    return arg1;
 }
 #pragma opt_lifetimes reset
 
