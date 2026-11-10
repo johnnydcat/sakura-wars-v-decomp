@@ -15071,8 +15071,8 @@ s32 fn_803A3CF4(u64 *arg0, void *arg1) {
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
-    v.q = SwapU64(*arg0);
-    M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[(((u64)v.w[0] << 32 | v.w[1])) & 3];
+    v.q = SwapU64Tmp(*arg0);
+    M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[v.q & 3];
     M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[(((u64)v.w[0] << 32 | v.w[1]) >> 2) & 3];
     return 1;
 }
