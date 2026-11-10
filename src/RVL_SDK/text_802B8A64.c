@@ -2163,6 +2163,8 @@ static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLin
     *tfbb &= 0x3FFFFFFF;
     *bfbb &= 0x3FFFFFFF;
 }
+#pragma push
+#pragma opt_common_subs off
 void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     extern volatile u32 lbl_80570278;
     extern volatile u32 lbl_8057027C;
@@ -2237,8 +2239,8 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     lo = lbl_8057027C;
     lbl_8057027C = lo;
     lbl_80570278 = flags | 0x20000;
-    flags = lbl_80570278;
     v2 = *arg2;
+    flags = lbl_80570278;
     lo = lbl_8057027C;
     lbl_8057027C = lo;
     lbl_80570278 = flags | 0x1000;
@@ -2258,7 +2260,7 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
         lo = lbl_8057027C;
         regs[0x11] = v3;
         lbl_8057027C = lo;
-        lbl_80570278 = flags | 0x8000;
+        lbl_80570278 = (((unsigned long long)flags << 32) | (1ULL << 47)) >> 32;
         flags = lbl_80570278;
         regs[0x10] = v3 >> 16;
         lo = lbl_8057027C;
@@ -2273,6 +2275,7 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
         lbl_80570278 = flags | 0x800;
     }
 }
+#pragma pop
 
 void fn_802BB7B0(u8 *arg0, s32 arg1, s32 arg2) {
     extern volatile u32 lbl_80570278;
@@ -3808,9 +3811,9 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
 #pragma opt_common_subs off
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
-f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
 s32 i,sign,b2,b1,b0,qpart,spart,hpart;
 s32 predictor,step,delta,remainder,half,quarter;
+f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
 memset(output,0,(count+1)/2);
 if(!(flags&1)) {predictor=0;step=127;delta=0;remainder=0;half=0;quarter=0;}
 else {predictor=state[0];step=state[1];delta=state[2];remainder=state[3];half=state[4];quarter=state[5];}
@@ -6083,7 +6086,7 @@ void (*callback)(s32,s32);
 fn_802CC980((s32)lbl_80417CF8);
 level=OSDisableInterrupts();
 if(!M2C_FIELD(p,s32*,0x8DC)) { OSRestoreInterrupts(level);return; }
-M2C_FIELD(p,s32*,0x840)=(s32)__rlwnm(data[3],(s32)(data[3]&0),30,30)>>1;
+M2C_FIELD(p,s32*,0x840)=(s32)__rlwnm(data[3],0,30,30)>>1;
 M2C_FIELD(p,s32*,0x844)=data[3]&1;
 p[0x84D]=(data[3]>>4)&15;
 p[0x84E]=0;
@@ -6152,7 +6155,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  u8 *p=*(u8**)((u8*)lbl_804A6CD0+index);
  s32 level;
  u32 high,word;
- u16 low,address;
+ u16 low; struct {u16 value;} address;
  u8 count;
  s16 offset;
  u8 *q;
@@ -6168,11 +6171,11 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  M2C_FIELD(p,s32*,0x8bc)=0;
  }
  word=M2C_FIELD(p,u32*,0x978);low=word;high=word>>16;
- count=(arg1[3]>>4)+1;address=(arg1[4]<<8)|arg1[5];
- offset=address-low;
- if(address>=low && address<=low+M2C_FIELD(p,u16*,0x980)){
+ count=(arg1[3]>>4)+1;address.value=(arg1[4]<<8)|arg1[5];
+ offset=address.value-low;
+ if(address.value>=low && address.value<=low+M2C_FIELD(p,u16*,0x980)){
  memcpy(M2C_FIELD(p,u8**,0x974)+offset,arg1+6,count);
- if(low+M2C_FIELD(p,u16*,0x980)==address+count){
+ if(low+M2C_FIELD(p,u16*,0x980)==address.value+count){
  s32 error;
  fn_802CC980((s32)(strings+0x47c),M2C_FIELD(p,u32*,0x978));
  fn_802CC980((s32)(strings+0x490),M2C_FIELD(p,u16*,0x980));
@@ -12173,8 +12176,8 @@ packet=M2C_FIELD(arg1,void**,offset);
 packet=M2C_FIELD(arg1,void**,offset);
 got=((s32 (*)(u8,void*,u16))fn_802D82A0)((u8)port,(u8*)packet+M2C_FIELD(packet,u16*,2)+8,M2C_FIELD((u16*)arg1+(u16)arg0,u16*,0xC));
 packet=M2C_FIELD(arg1,void**,offset);total+=got;
-M2C_FIELD(packet,u16*,2)+=got;
-M2C_FIELD((u16*)arg1+(u16)arg0,u16*,0xC)-=got;
+M2C_FIELD(packet,u16*,2)=M2C_FIELD(packet,u16*,2)+got;
+M2C_FIELD((u16*)arg1+(u16)arg0,u16*,0xC)=M2C_FIELD((u16*)arg1+(u16)arg0,u16*,0xC)-got;
 if(M2C_FIELD((u16*)arg1+(u16)arg0,u16*,0xC)==0){
 if(M2C_FIELD((u8*)arg1+arg0,u8*,0x14)==2&&!fn_802F40A0((void*)(u32)got))M2C_FIELD((u8*)arg1+arg0,u8*,0x1A)=0;
 else{M2C_FIELD((u8*)arg1+arg0,u8*,0x1A)=0;complete=1;}
