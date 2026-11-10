@@ -25,7 +25,7 @@ extern volatile u16 *__memReg;
 extern void *__cpReg;
 extern void *__GXData;
 typedef void Ret80315350;
-typedef u8 Arg80315350;
+typedef const u8 Arg80315350;
 typedef struct GXColorS10 { s16 r, g, b, a; } GXColorS10;
 typedef enum {
     GXVA80312380_0 = 0, GXVA80312380_1, GXVA80312380_2, GXVA80312380_3,
@@ -10275,9 +10275,9 @@ M2C_FIELD(gx,u16*,2)=0;
 #pragma push
 #pragma scheduling on
 #pragma global_optimizer on
-Ret80315350 fn_80315350(u8 *arg0, s32 arg1) {
+Ret80315350 fn_80315350(Arg80315350 *arg0, s32 arg1) {
     void fn_803151E0(u8 *, s32, s32);
-    fn_803151E0(arg0, (*(s32 (**)(u8 *, s32))((u8 *)*(void *const *)&__GXData + 0x518))(arg0, arg1), arg1);
+    fn_803151E0((u8 *)arg0, (*(s32 (**)(Arg80315350 *, s32))((u8 *)*(void *const *)&__GXData + 0x518))(arg0, arg1), arg1);
 }
 #pragma pop
 
