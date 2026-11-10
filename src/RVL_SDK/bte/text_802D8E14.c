@@ -215,7 +215,7 @@ typedef struct BteLinkOptions { u16 value0, value2, value4, value6; u8 flags, re
 #pragma pack(pop)
 extern u8 lbl_8041EC48[],lbl_8041EC60[];
 typedef s32 HidSendResult;
-typedef struct BteByte { u8 value; } BteByte;
+typedef struct BtePtr { void *p; } BtePtr;
 #pragma options align=packed
 typedef struct BtePortParameters { u8 baud, dataBits, stopBits, parity, parityType, flow, xon, xoff, mask; } BtePortParameters;
 typedef struct BtePortControl { u8 pad0[0x51]; BtePortParameters params; } BtePortControl;
@@ -14316,6 +14316,7 @@ void fn_802FD5FC(void*);
 void fn_802FB924(void*,s32);
 M2C_UNK fn_802F7EFC(void*,s32);
 void fn_802F8004(u32);
+BteRfcommPort *port=(BteRfcommPort*)arg0;
 switch(arg1) {
 case 9:
 if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void*)0x90000,lbl_8041F494,M2C_FIELD(arg0,u8*,0x68),arg1);
@@ -14342,10 +14343,10 @@ case 2:
 fn_802F7EFC(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd));
 fn_802FD418(arg0);break;
 case 3: {
-u8 dlci=*(volatile u8*)((u32)arg0+0xd);
+u8 dlci=((volatile BteRfcommPort*)port)->dlci;
 M2C_FIELD(arg0,u8*,0x68)=0;
-fn_802FB924(M2C_FIELD(arg0,void**,0x6c),dlci);
-fn_802F7EFC(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd));break;
+fn_802FB924(port->connection,dlci);
+fn_802F7EFC(port->connection,port->dlci);break;
 }
 case 4:fn_802F809C(M2C_FIELD(arg0,s32*,0x6c),M2C_FIELD(arg0,u8*,0xd),arg2);break;
 case 5:
