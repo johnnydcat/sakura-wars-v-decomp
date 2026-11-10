@@ -1010,7 +1010,7 @@ void fn_802D9B34(void *arg0) {
  if(((u8 (*)(void*,s32))fn_802E347C)(lbl_804D8AF8+0x1a,(s32)fn_802DAA20)!=1) {
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
  p=(u8*)fn_802D5A20(0x110);
- if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);p[14]=FALSE;M2C_FIELD(p,u16*,0)=0x204|0;fn_802D92C0((s32)p);}
+ if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);value=0;p[14]=value;M2C_FIELD(p,u16*,0)=0x204;fn_802D92C0((s32)p);}
  }
 }
  #pragma pop
@@ -12864,13 +12864,13 @@ fn_802FB610(arg0,arg1,(s32)arg2,arg3);
 #pragma global_optimizer reset
 #pragma dont_inline reset
 
-#pragma optimization_level 3
-#pragma dont_inline off
+#pragma scheduling 7400
 void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041EC10[];
     void *fn_802F88B0();
-    void fn_802FB630();
+    void fn_802FB810();
     void fn_802F84C4(void *, s32);
+    void fn_802FB630();
     u8 *str = lbl_8041EC10;
     u8 *p = fn_802F88B0(arg0, arg1);
     if (lbl_804DC788[0x414] >= 4U) fn_802D8780((void *)0x90003, str + 0x150);
@@ -12878,7 +12878,7 @@ void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x160);
     } else if (arg3 != 0) {
         p[0xE] = 0xE;
-        fn_802F7AE0_close(arg0, p);
+        fn_802FB810(arg0, p[0xD]);
         fn_802F84C4(p, 0xE);
     } else if (!(p[0x64] & 1)) {
         fn_802FB630(M2C_FIELD(p, s32 *, 0x6C), p[0xD], p + 0x5A);
@@ -12886,8 +12886,7 @@ void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x178);
     }
 }
-#pragma dont_inline reset
-#pragma optimization_level reset
+#pragma scheduling reset
 #pragma push
 #pragma opt_common_subs off
 void fn_802F7BF8(void *a,u8 b,void *arg2) {
@@ -16995,7 +16994,7 @@ void fn_803018A8(void *arg0,u16 id,u16 limit,u8 *input,u8 *end) {
 u8 *fn_80302260(u8*,u32,u16*);
 u8 *fn_803025B0(u8*,u32,u16*);
 void fn_80302124(void*,s32,u32,char*);
-void *fn_802FE504(s32,void*);
+void *fn_802FE504();
 u8 *fn_802FE774(u8*,u16,u16);
 u8 *fn_80301FD0(u8*,u32*);
 void *fn_802D5BC0(s32);
