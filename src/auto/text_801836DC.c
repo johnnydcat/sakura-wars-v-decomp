@@ -294,9 +294,8 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
     u32 index;
-    u32 list = (u32)M2C_FIELD(p, void **, 0x21C);
     M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
-    if (list == 0) {
+    if (M2C_FIELD(p, void **, 0x21C) == NULL) {
         next = NULL;
     } else {
         index = fn_801B2D10(p, id);
@@ -16336,8 +16335,8 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     fn_8039E28C((s32)((u8*)arg0 + 0x150));
     fn_8039E28C((s32)((u8*)arg0 + 0x368));
     fn_8037EEDC((u8*)arg0 + 0x1F0, 0, 0x28);
-    flags=M2C_FIELD(arg0,u32*,0xA4)|0x02000000;
     temp_r4 = (void **)(M2C_FIELD(arg0,void**,0x8C));
+    flags=M2C_FIELD(arg0,u32*,0xA4)|0x02000000;
     temp_r0 = (s32)(M2C_FIELD(arg4,s32*,0x14));
     M2C_FIELD(arg0,u32*,0xA4)=flags|0x40;
     temp_r30 = (void *)(*temp_r4);
@@ -16469,7 +16468,7 @@ block_27:
                         fn_800B43DC(M2C_FIELD(arg0,void**,0x21C), 1, (void*)((s32)var_r5));
                         temp_r4_7 = (s32)(M2C_FIELD(temp_r30,s32**,0x2C));
                         temp_r3_5 = (s32)(M2C_FIELD(arg4,s32*,0x4));
-                        if ((temp_r4_7 == 0) || ((u32) temp_r3_5 >= (u32) M2C_FIELD(temp_r30,s32*,0x34))) {
+                        if ((temp_r4_7 == 0) || ((u32) temp_r3_5 >= (u32) M2C_FIELD(temp_r30,s32**,0x34))) {
                             var_r5_2 = (s32)(0);
                         } else {
                             var_r5_2 = (s32)(M2C_FIELD(temp_r4_7,s32*,temp_r3_5*4));
@@ -19253,8 +19252,8 @@ void fn_801A9A14(void *arg0, s32 arg1, s32 arg2) {
         sx = M2C_FIELD(arg1, f32 *, 0x278) + M2C_FIELD(arg1, f32 *, 0x288);
         sy = M2C_FIELD(arg1, f32 *, 0x298) + m;
         param.pos.z = z;
-        param.pos.x = lbl_805735D0 * sx;
         param.pos.y = sy;
+        param.pos.x = lbl_805735D0 * sx;
         param.pos.w = lbl_805735CC;
         object.p = fn_8001787C(0xE8);
         if (object.p != NULL) {
@@ -23111,13 +23110,7 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
                     fn_8036AEF4(M2C_FIELD(slot, void **, 0), M2C_FIELD(seg, s32 *, 4));
                     fn_8036AF2C(M2C_FIELD(slot, void **, 0), M2C_FIELD(seg, s32 *, 8));
                     fn_8036AF20(M2C_FIELD(slot, void **, 0), M2C_FIELD(seg, s32 *, 0xC));
-                    if (M2C_FIELD(seg, s32 *, 0) != 0) {
-                        s32 i;
-                        s32 o;
-                        for (i = 0, o = 0; i < 2; i++, o += 4) {
-                            Model_SetParam(*(u8 **)seg, i, *(f32 *)(M2C_FIELD(arg0, u8 **, 0x238) + o + 0x3A8));
-                        }
-                    }
+                    Motion_SegApplyFloats((void *)arg0, seg);
                 }
             }
         }
