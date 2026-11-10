@@ -10352,7 +10352,7 @@ static inline s32 ArchiveLower(s32 ch, u8 *loc) {
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
     while (*string) {
-        if (ArchiveLower(*path++, loc) != ArchiveLower(*string++, loc)) return FALSE;
+        if (ArchiveLower(*string++, loc) != ArchiveLower(*path++, loc)) return FALSE;
     }
     if (*path == '/' || *path == 0) return TRUE;
     return FALSE;
