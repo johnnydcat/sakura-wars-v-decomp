@@ -25,6 +25,7 @@ extern u8 lbl_80426AA8[];
 static inline u32 AdpcmAddressA620(u32 sample,u32 base) { u32 block=sample/14; u32 offset=sample%14; return offset+base+block*16+2; }
 static inline u32 AdpcmNibbleA620(u32 sample) { u32 block=sample/14; u32 offset=sample%14; return block*16+offset+2; }
 typedef struct ControllerInitState { s8 channels[16]; s8 voices[96]; s32 mode; u8 *entries; u8 storage[0x640]; s32 initialized; } ControllerInitState;
+s8 lbl_804E7428[16];
 static inline void FillBytes37C70(s8 *q, s32 n) { s32 j; for(j=0;j<n;j++) *q++=-1; }
 
 static inline void SendControllerB3E0(void *arg0, s32 channel) {
@@ -559,8 +560,8 @@ void fn_80337BD0(void *arg0) {
         j2 = j * 2;
         q = (u8 *)t->c;
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
-        M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = loadB127(p);
+        M2C_FIELD(arg0, s32 *, 0x20) = *(s16 *)p;
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(q - 2);
         M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
@@ -570,8 +571,8 @@ void fn_80337BD0(void *arg0) {
         p = (u8 *)t->a;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
-        M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = loadA127(p);
+        M2C_FIELD(arg0, s32 *, 0x20) = *(s32 *)p;
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 508);
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
@@ -581,6 +582,7 @@ void fn_80337BD0(void *arg0) {
 
 #pragma opt_strength_reduction off
 void fn_80337C70(void) {
+#pragma opt_propagation off
 s32 fn_8035A570(void);
 void fn_80337BD0(void *);
 extern s8 lbl_804E7428[16];
@@ -615,6 +617,7 @@ fn_80337BD0(p);
 state->mode=1;
 state->initialized=1;
 }
+#pragma opt_propagation reset
 }
 #pragma opt_strength_reduction reset
 void fn_80337E70(void) {
@@ -640,14 +643,13 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 flags;
     ControllerInitState *state;
     u16 *p;
-    s32 *f;
+    s32 t;
 
 #define DB2VOL(x) HbmDbToVolume(x)
-#define F(o) f[(o) / 4]
+#define F(o) M2C_FIELD(e, s32 *, o)
 
     state = (ControllerInitState *)lbl_804E7428;
     e = state->entries + state->voices[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
-    f = (s32 *)e;
     *(void **)e = arg0;
     M2C_FIELD(e, s32 *, 0x4) = 0;
     M2C_FIELD(e, s32 *, 0x8) = arg1;
@@ -662,8 +664,10 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         M2C_FIELD(e, u16 *, 0x34) = DB2VOL(F(0x14) + F(0x20));
         M2C_FIELD(e, u16 *, 0x38) = DB2VOL(F(0x14) + F(0x20));
         M2C_FIELD(e, u16 *, 0x3C) = DB2VOL(F(0x14) + F(0x24) - 30);
-        M2C_FIELD(e, u16 *, 0x40) = DB2VOL(F(0xC) + (F(0x20) + F(0x14)));
-        M2C_FIELD(e, u16 *, 0x44) = DB2VOL(F(0xC) + (F(0x20) + F(0x14)));
+        t = F(0x20) + F(0x14);
+        M2C_FIELD(e, u16 *, 0x40) = DB2VOL(F(0xC) + t);
+        t = F(0x20) + F(0x14);
+        M2C_FIELD(e, u16 *, 0x44) = DB2VOL(F(0xC) + t);
         M2C_FIELD(e, u16 *, 0x48) = DB2VOL(F(0x14) + F(0xC) + F(0x24) - 30);
         M2C_FIELD(e, u16 *, 0x4C) = 0;
         M2C_FIELD(e, u16 *, 0x50) = 0;
@@ -673,8 +677,10 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         M2C_FIELD(e, u16 *, 0x60) = 0;
         break;
     case 1:
-        M2C_FIELD(e, u16 *, 0x34) = DB2VOL(F(0x18) + (F(0x20) + F(0x14)));
-        M2C_FIELD(e, u16 *, 0x38) = DB2VOL(F(0x1C) + (F(0x20) + F(0x14)));
+        t = F(0x20) + F(0x14);
+        M2C_FIELD(e, u16 *, 0x34) = DB2VOL(F(0x18) + t);
+        t = F(0x20) + F(0x14);
+        M2C_FIELD(e, u16 *, 0x38) = DB2VOL(F(0x1C) + t);
         M2C_FIELD(e, u16 *, 0x3C) = DB2VOL(F(0x14) + F(0x24) - 30);
         M2C_FIELD(e, u16 *, 0x40) = DB2VOL((F(0x20) + F(0x18)) + (F(0x14) + F(0xC)));
         M2C_FIELD(e, u16 *, 0x44) = DB2VOL((F(0x20) + F(0x1C)) + (F(0x14) + F(0xC)));
@@ -687,10 +693,14 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         M2C_FIELD(e, u16 *, 0x60) = 0;
         break;
     case 2:
-        M2C_FIELD(e, u16 *, 0x34) = DB2VOL(F(0x18) + (F(0x20) + F(0x14)));
-        M2C_FIELD(e, u16 *, 0x38) = DB2VOL(F(0x1C) + (F(0x20) + F(0x14)));
-        M2C_FIELD(e, u16 *, 0x3C) = DB2VOL(F(0x28) + (F(0x24) + F(0x14)));
-        M2C_FIELD(e, u16 *, 0x58) = DB2VOL(F(0x2C) + (F(0x24) + F(0x14)));
+        t = F(0x20) + F(0x14);
+        M2C_FIELD(e, u16 *, 0x34) = DB2VOL(F(0x18) + t);
+        t = F(0x20) + F(0x14);
+        M2C_FIELD(e, u16 *, 0x38) = DB2VOL(F(0x1C) + t);
+        t = F(0x24) + F(0x14);
+        M2C_FIELD(e, u16 *, 0x3C) = DB2VOL(F(0x28) + t);
+        t = F(0x24) + F(0x14);
+        M2C_FIELD(e, u16 *, 0x58) = DB2VOL(F(0x2C) + t);
         M2C_FIELD(e, u16 *, 0x40) = DB2VOL((F(0x20) + F(0x18)) + (F(0x14) + F(0xC)));
         M2C_FIELD(e, u16 *, 0x44) = DB2VOL((F(0x20) + F(0x1C)) + (F(0x14) + F(0xC)));
         M2C_FIELD(e, u16 *, 0x48) = DB2VOL((F(0x24) + F(0x28)) + (F(0x14) + F(0xC)));
@@ -942,8 +952,9 @@ void fn_803394E0(s32 arg0) {
 void fn_80339510(void *arg0) {
  extern s8 lbl_804E7428[16];
  extern s8 lbl_804E7438[96];
- s32 v = lbl_804E7438[(s32)arg0];
- if (v >= 0) { lbl_804E7438[(s32)arg0] = lbl_804E7428[v] = -1; }
+ s8 *p = &lbl_804E7438[(s32)arg0];
+ s32 v = *p;
+ if (v >= 0) { *p = lbl_804E7428[v] = -1; }
 }
 
 M2C_UNK fn_80339540(void *arg0) {
@@ -1393,24 +1404,21 @@ void fn_8033A300(SeqTrack *arg0) {
 #pragma opt_common_subs off
 f32 fn_8033A3A0(void *arg0) {
 extern const f32 lbl_803D8558[];
-extern f32 lbl_804266B8[252];
-f32 *base=lbl_804266B8;
+static f32 fine[100] = {1.0f};
+static f32 octave[12] = {1.0f};
+static f32 semitone[12] = {1.0f};
+static f32 negative[128] = {1.0f};
 s32 value;
 s32 whole;
 s32 fraction;
 value=M2C_FIELD(arg0,s32 *,0x28)/65536;
 if(value>0) {
-f32 *fine=base;
-f32 *octave=base+100;
-f32 *semitone=base+112;
 s32 oct=value/1200;
 s32 semi=(value%1200)/100;
 f32 scale=octave[oct]*semitone[semi];
 return fine[value%100]*scale;
 }
 if(value<0) {
-f32 *negative=base+124;
-f32 *fine=base;
 whole=value/100;
 fraction=value%100;
 if(fraction!=0) { fraction+=100; whole--; }
@@ -1513,17 +1521,18 @@ void fn_8033A620(void *arg0)
   }
   else
   {
-    u32 last;
+    void *data;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    last = (M2C_FIELD((M2C_FIELD(arg0, void **, 0x18)), u32 *, 8)) - 1;
+    data = M2C_FIELD(arg0, void **, 0x18);
+    end = (M2C_FIELD(data, u32 *, 8)) - 1;
     coef = M2C_FIELD(arg0, void **, 0x1C);
-    base = (M2C_FIELD((M2C_FIELD(arg0, void **, 8)), u32 *, 0x24)) + (M2C_FIELD((M2C_FIELD(arg0, void **, 0x18)), u32 *, 4));
+    base = (M2C_FIELD((M2C_FIELD(arg0, void **, 8)), u32 *, 0x24)) + (M2C_FIELD(data, u32 *, 4));
     M2C_FIELD(out, u32 *, 0x96) = 0;
     M2C_FIELD(out, u32 *, 0x9A) = base;
-    offset = last % 14;
-    last /= 14;
+    offset = end % 14;
+    end /= 14;
     offset += base;
-    new_var = offset + (last * 16);
+    new_var = offset + (end * 16);
     M2C_FIELD(out, u32 *, 0x9E) = new_var + 2;
     M2C_FIELD(out, u32 *, 0xA2) = base + 2;
     M2C_FIELD(out, u32 *, 166) = M2C_FIELD(coef, u32 *, 0);
@@ -1656,22 +1665,23 @@ void fn_8033AAA0(u8 *arg0) {
     void fn_803394E0(s32);
     void fn_803387F0(void *);
     extern s32 lbl_804E7AEC[8];
-    u8 *p;
-    struct { s32 idx; } s;
+    s32 idx;
     u8 *temp_r30;
-    u8 *entry;
+    u8 *p;
 
     temp_r30 = M2C_FIELD(arg0, u8 **, 0x14);
-    s.idx = fn_803394C0(M2C_FIELD(arg0, s32 *, 0x18));
-    fn_803394E0(s.idx);
-    entry = (u8 *)lbl_804E7AEC[0] + s.idx * 0x4C;
-    fn_803387F0(arg0);
-    p = temp_r30 + (entry[0xC] << 9);
-    p += entry[0xD] << 2;
-    if (M2C_FIELD(p, u8 **, 0x408) == entry) {
-        M2C_FIELD(p, u8 **, 0x408) = NULL;
+    idx = fn_803394C0(M2C_FIELD(arg0, s32 *, 0x18));
+    fn_803394E0(idx);
+    {
+        u8 *entry = (u8 *)lbl_804E7AEC[0] + idx * 0x4C;
+        fn_803387F0(arg0);
+        p = temp_r30 + (entry[0xC] << 9);
+        p += entry[0xD] << 2;
+        if (M2C_FIELD(p, u8 **, 0x408) == entry) {
+            M2C_FIELD(p, u8 **, 0x408) = NULL;
+        }
+        M2C_FIELD(entry, s32 *, 0x8) = 0;
     }
-    M2C_FIELD(entry, s32 *, 0x8) = 0;
     M2C_FIELD(temp_r30, s32 *, 0x404) = M2C_FIELD(temp_r30, s32 *, 0x404) - 1;
 }
 #pragma opt_lifetimes reset
