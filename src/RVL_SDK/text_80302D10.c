@@ -361,20 +361,23 @@ typedef struct Locale {
     u8 pad3C[0xC];
 } Locale;
 
-static inline BOOL isSame(s8 *path, register s8 *string) {
+static inline BOOL isSame(s8 *path, s8 *name) {
     extern Locale lbl_8040B970;
-    s32 a, b;
+    struct {s8 *p;} cursor;
+    struct {s32 value;} first;
+    s32 b;
     BOOL big;
-    while (*string != '\0') {
-        a = *string++;
+    cursor.p = name;
+    while (*cursor.p != '\0') {
+        first.value = *cursor.p++;
         big = TRUE;
-        if ((u32)a <= 0xFF) big = FALSE;
-        a = big ? a : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[a];
+        if ((u32)first.value <= 0xFF) big = FALSE;
+        first.value = big ? first.value : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[first.value];
         b = *path++;
         big = TRUE;
         if ((u32)b <= 0xFF) big = FALSE;
         b = big ? b : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
-        if (b != a) {
+        if (b != first.value) {
             return FALSE;
         }
     }
