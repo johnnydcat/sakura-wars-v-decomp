@@ -6,13 +6,17 @@ typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
 typedef struct Big8027E92C { u8 pad2AC[0x2AC]; void *p2AC; } Big8027E92C;
-extern u32 s_savedInfo[9];
-extern u8 s_saved28[8];
-extern u8 s_saved30[0x40];
-extern s32 s_saved70[1];
-extern s32 s_saved74;
-extern s32 s_saved78;
-extern s32 s_saved7C;
+#pragma push
+#pragma sdata_threshold 0
+#pragma sbss_threshold 0
+static u32 s_savedInfo[9];
+static u8 s_saved28[8];
+static u8 s_saved30[0x40];
+static s32 s_saved70[1];
+static s32 s_saved74;
+static s32 s_saved78;
+static s32 s_saved7C;
+#pragma pop
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
@@ -25514,7 +25518,8 @@ void fn_8025C00C(void) {
     s16 *p = lbl_804728A8;
     s16 *q;
     u16 v0, v1;
-    s32 i, j;
+    s32 i, j, m;
+    s32 t0, t1;
 
     for (i = 0; i < 24; i++) *p++ = 0x7F;
     for (i = 16; i >= 11; i--) {
@@ -25540,13 +25545,12 @@ void fn_8025C00C(void) {
     }
     q = lbl_804729B0;
     for (i = 0; i < 2; i++) *q++ = 0x7F;
-    for (i = 4; i >= 4; i--) {
-        v0 = i | 0x700; v1 = (u8)-i | 0x700;
-        for (j = 0; j < 16; j++) p[j] = v0;
-        p += 16;
-        for (j = 0; j < 16; j++) p[j] = v1;
-        p += 16;
-    }
+    m = 4;
+    t0 = m | 0x700; t1 = (u8)-m | 0x700;
+    for (j = 0; j < 16; j++) p[j] = t0;
+    p += 16;
+    for (j = 0; j < 16; j++) p[j] = t1;
+    p += 16;
     for (i = 3; i >= 3; i--) {
         v0 = i | 0x500; v1 = (u8)-i | 0x500;
         for (j = 0; j < 1; j++) q[j] = v0;
@@ -38692,7 +38696,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    M2C_FIELD(arg1, void **, 0x2D8) = M2C_FIELD(arg1, void **, 0x2AC);
+    M2C_FIELD(arg1, void **, 0x2D8) = ((Big8027E92C *) arg1)->p2AC;
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;
