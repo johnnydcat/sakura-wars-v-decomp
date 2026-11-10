@@ -392,17 +392,37 @@ extern "C" void *fn_8007823C(void *, s32, u32, u32);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void *MakeChild776B4(void *owner, s32 x, s32 y) {
-    void *child = fn_8001787C(0x168);
+static inline void SetupChild776B4(void *owner, void *obj) {
+    s32 x, y;
+    u32 v;
+    void *t3;
+    void *t4;
+    void *child;
+    void *s1;
+    void *s2;
+    u32 f;
+    u32 raw = M2C_FIELD(obj, u32 *, 4);
+    v = raw << 24;
+    v = (v & 0xFF00FFFF) | ((raw << 8) & 0xFF0000);
+    v = (v & 0xFFFF00FF) | ((raw >> 8) & 0xFF00);
+    v = (v & 0xFFFFFF00) | (raw >> 24);
+    x = (v & 0xFFFFF) << 11;
+    y = (v >> 20) << 11;
+    fn_8008EE00(&t3, 4, v);
+    REF_SET(M2C_FIELD(owner, void **, 0x4C), t3);
+    REF_RELEASE(t3);
+    fn_8008F074(&t4, 4);
+    REF_SET(M2C_FIELD(owner, void **, 0x50), t4);
+    REF_RELEASE(t4);
+    child = fn_8001787C(0x168);
     if (child != NULL) {
-        void *s1 = M2C_FIELD(owner, void **, 0x4C);
-        u32 f = M2C_FIELD(owner, u32 *, 4) & 0x8000;
-        void *s2;
+        s1 = M2C_FIELD(owner, void **, 0x4C);
+        f = M2C_FIELD(owner, u32 *, 4) & 0x8000;
         s1 = REF_STR(s1);
         s2 = M2C_FIELD(owner, void **, 0x50);
         child = fn_800AEEC0(child, owner, REF_STR(s2), s1, f, x, y);
     }
-    return child;
+    M2C_FIELD(owner, void **, 0x44) = child;
 }
 #pragma pop
 #pragma dont_inline on
