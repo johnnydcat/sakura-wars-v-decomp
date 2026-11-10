@@ -3891,14 +3891,11 @@ void *fn_802E0CF8(void *arg0) {
 M2C_UNK memset(void*,s32,s32); void *memcpy(void*,const void*,u32);
 u16 fn_802DFC58(void*); void *fn_802E0F58(void); s16 *fn_802E35DC(void*);
 u8 *p=0; u8 *scan=lbl_804D8ED8; s32 i; u8 *info; u8 *base;
-u8 flag,zero;
 for(i=0;i<16;scan+=0x88,i++) {
 if(!(scan[0x1FA6]&0x80)){base=lbl_804D8ED8+i*0x88; p=base+0x1F30;break;}
 }
 if(!p)p=fn_802E0F58();
-memset(p,0,0x88);
-flag=0x80;zero=0;
-p[0x76]=flag;p[0x85]=zero;
+memset(p,0,0x88);p[0x76]=0x80;p[0x85]=0;
 info=(u8*)fn_802E35DC(arg0);
 if(info)memcpy(p+0x22,info+8,3);else memcpy(p+0x22,lbl_804D8ED8+0x27BA,3);
 memcpy(p+0x1C,arg0,6); M2C_FIELD(p,s16*,0x18)=fn_802DFC58(arg0);
@@ -7625,18 +7622,17 @@ M2C_UNK fn_802D5CB0(s32);
 void fn_802E96E8(void *);
 void fn_802E9E2C(u16,u8,void *);
 extern u8 lbl_8041CC68[];
+const u8 *input=arg0;
 u8 status;
-struct Credit {u8 value;} credit;
 u16 opcode;
 u8 *p;
 u8 *data;
 u8 *packet;
-status=arg0[0];
-credit=*(struct Credit*)(arg0+1);
-M2C_FIELD(lbl_804D89B0,u16*,0x80)=credit.value;
+status=input[0];
+M2C_FIELD(lbl_804D89B0,u16*,0x80)=input[1];
 packet=0;
 data=0;
-opcode=arg0[2]+(arg0[3]<<8);
+opcode=input[2]+(input[3]<<8);
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
 packet=fn_802D6360(lbl_804D89B0+0x70);
 if(packet!=0) {
@@ -11659,7 +11655,6 @@ void fn_802F42D4(void *arg0) {
 #pragma global_optimizer on
 #pragma push
 #pragma opt_strength_reduction off
-#pragma scheduling 604
 void fn_802F4318(void) {
 M2C_UNK memset(void*,s32,s32);
 s32 i;
@@ -11925,16 +11920,14 @@ void fn_802F521C(s32 arg0) {
  u8 *next;
  u8 *queue=lbl_804DBFA0+0x7c0;
  u32 timeout;
- u16 *tp;
  if(M2C_FIELD(queue,u16*,8)) {
  if(!arg0) {fn_802D8E00(lbl_804DBFA0+0x7cc);if(lbl_804DBFA0[0]>=2U)fn_802D8780((void*)0x80001,lbl_8041EAFC);}
  else if(lbl_804DBFA0[0]>=2U)fn_802D8780((void*)0x80001,lbl_8041EB10);
  p=(u8*)fn_802D64D0((s32*)queue);
  while(p) {
  next=fn_802D64E0(p);
- tp=(u16*)(p+6);
- if(!arg0 || !(timeout=*tp) || (timeout=timeout-1,*tp=timeout,(u16)timeout==0)) {
- fn_802D6400(queue,p);*tp=0xffff;fn_802F442C(p);
+ if(!arg0 || !(timeout=M2C_FIELD(p,u16*,6)) || (timeout=timeout-1,M2C_FIELD(p,u16*,6)=timeout,(u16)timeout==0)) {
+ fn_802D6400(queue,p);M2C_FIELD(p,u16*,6)=0xffff;fn_802F442C(p);
  }
  p=next;
  }
