@@ -15776,6 +15776,7 @@ static inline void BteCopyIdField(u8 *dst, const u8 *src, u32 len) {
     for (i = 0; i < (s32)n; i++) dst[i] = *src++;
 }
 
+#pragma scheduling 604
 u16 fn_802FE030(BteRec802FE030 arg0, s32 *arg1) {
 u8 *fn_802FE718(u32);
 u8 *fn_802FE774(u8*,u16,u16);
@@ -15791,9 +15792,9 @@ attr=fn_802FE774(rec,514,514); if(attr){u8 *p=M2C_FIELD(attr,u8**,4);M2C_FIELD(a
 attr=fn_802FE774(rec,515,515); if(attr){u8 *p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,8)=(p[0]<<8)+p[1];}
 attr=fn_802FE774(rec,517,517); if(attr){u8 *p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,4)=(p[0]<<8)+p[1];}
 attr=fn_802FE774(rec,516,516);if(attr)M2C_FIELD(arg0,u8*,10)=*M2C_FIELD(attr,u8**,4);
-attr=fn_802FE774(rec,11,11);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((u8*)arg0)[i+11]=*p++;}
-attr=fn_802FE774(rec,257,257);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((u8*)arg0)[i+91]=*p++;}
-attr=fn_802FE774(rec,10,10);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((u8*)arg0)[i+171]=*p++;}
+attr=fn_802FE774(rec,11,11);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((SdpDeviceIdResult*)arg0)->url[i]=*p++;}
+attr=fn_802FE774(rec,257,257);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((SdpDeviceIdResult*)arg0)->description[i]=*p++;}
+attr=fn_802FE774(rec,10,10);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((SdpDeviceIdResult*)arg0)->documentation[i]=*p++;}
 }else *arg1=0;return status;
 }
 #pragma pop
