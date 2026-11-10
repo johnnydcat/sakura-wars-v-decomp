@@ -82,6 +82,7 @@ if(entry[0]&&entry[0x10]&&(handle==M2C_FIELD(entry,u16*,0x14)||handle==M2C_FIELD
 if(*index!=16)p=lbl_804DBB98+*index*0x34+0x10;
 return p;
 }
+typedef struct BteHidCbTable { u8 pad[0x340]; void (*callback)(u8, s32, s32, s32); } BteHidCbTable;
 
 extern u8 lbl_8041D5C0[];
 
@@ -3069,8 +3070,8 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
             if ((u8)lbl_80570448 >= 1U) fn_802D87A0((void *)0x500, msg, M2C_FIELD(data, u16 *, 6));
             break;
         }
-        if (evt != 0) {
-            (*(void (**)(u16, void *, void *))(lbl_804D8CA8 + 0x224))(evt, buf, lbl_804D8CA8);
+        if (evt) {
+            M2C_FIELD(lbl_804D8CA8, void (**)(u16, void *, void *), 0x224)(evt, buf, lbl_804D8CA8);
         }
         return;
     }
