@@ -150,9 +150,8 @@ if(other)M2C_FIELD(other,s32*,8)++;
 
 static inline void PushInt8009B1B0(void *root,s32 value) {
  void *fn_803AF448(void*);
- s32 v=value;
  void *p=fn_803AF448(root),*obj;
- M2C_FIELD(p,s32*,4)=0;M2C_FIELD(p,s32*,0x10)=0;M2C_FIELD(p,s32*,12)=v;
+ M2C_FIELD(p,s32*,4)=0;M2C_FIELD(p,s32*,0x10)=0;M2C_FIELD(p,s32*,12)=value;
  obj=M2C_FIELD(p,void**,8);
  if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);
  M2C_FIELD(p,void**,8)=0;
