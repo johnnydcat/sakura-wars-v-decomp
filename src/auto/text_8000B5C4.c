@@ -7892,6 +7892,7 @@ s32 fn_800169EC(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x48) - 0xD) == 0;
 }
 
+#pragma opt_store_scheduling off
 #pragma cplusplus on
 extern "C" void fn_80016A00(void *arg0) {
     extern void *lbl_8043B948[4];
@@ -8106,6 +8107,7 @@ extern "C" void fn_80016A00(void *arg0) {
     }
 }
 #pragma cplusplus reset
+#pragma opt_store_scheduling reset
 
 s32 fn_80016F4C(void) {
     extern s32 lbl_8056FD30;
@@ -32635,6 +32637,7 @@ return;
 fail:
 M2C_FIELD(arg0,u32*,0)|=0x40000000;
 }
+#pragma opt_lifetimes on
 
 void fn_80051A70(void *arg0, void *arg1, f32 farg0) {
     M2C_UNK fn_803A1010();
@@ -35383,7 +35386,6 @@ fn_8037ED84(M2C_FIELD(arg0,u8**,0x60)+curveOffset,SwapF32p_8004747C(data),positi
 SwapF32p_8004747C(data+9),SwapF32p_8004747C(data+10),SwapF32p_8004747C(data+11),SwapF32p_8004747C(data+12),SwapF32p_8004747C(data+13));
 }
 fn_8037E458((u8*)arg0+0x34,M2C_FIELD(arg0,void**,0x60),M2C_FIELD(arg0,u32*,0x64));
-#pragma opt_lifetimes off
 {
 f32 t;
 f32 step;
@@ -35393,7 +35395,6 @@ u32 k;
 t=lbl_805715C0;step=one2/(M2C_FIELD(arg0,f32*,0x78)-one2);s=M2C_FIELD(arg0,u8**,0x70);
 for(k=0;k<M2C_FIELD(arg0,u32*,0x74);k++,s+=0x4c){if(t>one2)t=one2;fn_8037EAF8((u8*)arg0+0x34,s,t);t+=step;}
 }
-#pragma opt_lifetimes on
 if(M2C_FIELD(arg0,s32*,0x14c))fn_8037EAF8((u8*)arg0+0x34,(u8*)arg0+0x150,lbl_805715CC);
 }
 #pragma pop
