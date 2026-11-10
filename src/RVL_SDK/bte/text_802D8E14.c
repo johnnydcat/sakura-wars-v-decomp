@@ -3696,7 +3696,7 @@ handle=arg0[0]+(arg0[1]<<8);
 arg0+=2;
 mode=*arg0++;
 result[2]=mode;
-if(lbl_804D8ED8[0x27C0]>=4)((void (*)(void *,void *,s32))fn_802D87C0)((void *)0xD0003,lbl_8041B98C,(s8)mode);
+if(lbl_804D8ED8[0x27C0]>=4)((void (*)(u32,void *,s32))fn_802D87C0)(0xD0003,lbl_8041B98C,(s8)mode);
 for(i=0;i<4;i++,p+=0x11C){
 if(p[0x119] && handle==M2C_FIELD(p,u16 *,0)){memcpy(result+3,p+8,6);break;}
 }
@@ -7627,7 +7627,6 @@ void fn_802EA154(void) {
  u8 *base;
  u8 *packet;
  u16 opcode;
- u16 call_op;
  M2C_FIELD(lbl_804D89B0,u16*,0x80)=1;
  packet=fn_802D6360(lbl_804D89B0+0x70);
  if(!packet){fn_802D8780((void*)0x70001,lbl_8041CC90);return;}
@@ -7638,7 +7637,7 @@ void fn_802EA154(void) {
  switch((s32)opcode) {
  case 0xd:case 0x401:case 0x405:case 0x419:case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
  fn_802E9E2C(opcode,31,base+10);break;
- default:call_op=opcode;status=0x1F;fn_802E9BBC(call_op,&status,1);break;
+ default:status=31;fn_802E9BBC(opcode,&status,sizeof(status));break;
  }
  fn_802D5CB0((s32)packet);
  fn_802E2A58((void*)2);
@@ -13737,7 +13736,6 @@ void fn_802F9AA0(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 }
 #pragma pop
 #pragma opt_lifetimes off
-#pragma scheduling 7450
 void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], lbl_8041F364[], lbl_8041F238[];
     void fn_802FB9D4(void *, s32, s32);
