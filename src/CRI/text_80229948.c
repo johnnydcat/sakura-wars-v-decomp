@@ -326,6 +326,42 @@ static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  }
  return 0;
  }
+ static inline s32 CriScanAdx7169Cc(u8 *src,s32 size,void *out,s32 *length){
+ s32 count;
+ struct { u8 *p; } ptr;
+ count=0x800;if(size<0x800)count=size;
+ { u8 *s=src;
+ memcpy(lbl_804761B8,s,count); }
+ ptr.p=lbl_804761B8;
+ while(count>0){
+ if(fn_8026E040(ptr.p,count,length)){
+ M2C_FIELD(out,const u8**,12)=lbl_803D1778;
+ M2C_FIELD(out,u8*,0x28)=ptr.p[7];
+ M2C_FIELD(out,u32*,0x2C)=(ptr.p[11]|(ptr.p[10]<<8))|((ptr.p[8]<<24)|(ptr.p[9]<<16));
+ return 1;
+ }
+ ptr.p+=4;count-=4;
+ }
+ return 0;
+ }
+ static inline s32 CriScanAdx7169Cd(u8 *src,s32 size,void *out,s32 *length){
+ u8 *p;
+ struct { s32 count; } cnt;
+ cnt.count=0x800;if(size<0x800)cnt.count=size;
+ { u8 *s=src;
+ memcpy(lbl_804761B8,s,cnt.count); }
+ p=lbl_804761B8;
+ while(cnt.count>0){
+ if(fn_8026E040(p,cnt.count,length)){
+ M2C_FIELD(out,const u8**,12)=lbl_803D1778;
+ M2C_FIELD(out,u8*,0x28)=p[7];
+ M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
+ return 1;
+ }
+ p+=4;cnt.count-=4;
+ }
+ return 0;
+ }
  #pragma pop
 
 typedef struct CriHeaderC77C { u32 value; u8 bytes[8]; s32 count; struct { u8 id,flag; u16 size; } entries[50]; } CriHeaderC77C;
@@ -8900,7 +8936,7 @@ static inline f32 CriDot32(const f32 *a, const f32 *b) {
 #pragma pop
 #pragma pop
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *base = c;
     f32 *lo = out;
@@ -8909,22 +8945,22 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *hi2 = out + 63;
     s32 i;
     f32 total;
- f32 accum[1];
-    f32 result[1];
+ struct {f32 v;} result;
+    struct {f32 v;} accum;
 
 #define DOT32(a, b) \
-    accum[0] = a[0]*b[0]; accum[0] += a[1]*b[1]; accum[0] += a[2]*b[2]; accum[0] += a[3]*b[3]; accum[0] += a[4]*b[4]; accum[0] += a[5]*b[5]; accum[0] += a[6]*b[6]; accum[0] += a[7]*b[7]; \
-    accum[0] += a[8]*b[8]; accum[0] += a[9]*b[9]; accum[0] += a[10]*b[10]; accum[0] += a[11]*b[11]; accum[0] += a[12]*b[12]; accum[0] += a[13]*b[13]; accum[0] += a[14]*b[14]; accum[0] += a[15]*b[15]; \
-    accum[0] += a[16]*b[16]; accum[0] += a[17]*b[17]; accum[0] += a[18]*b[18]; accum[0] += a[19]*b[19]; \
-    result[0] = accum[0]; result[0] += a[20]*b[20]; result[0] += a[21]*b[21]; result[0] += a[22]*b[22]; result[0] += a[23]*b[23]; \
-    result[0] += a[24]*b[24]; result[0] += a[25]*b[25]; result[0] += a[26]*b[26]; result[0] += a[27]*b[27]; result[0] += a[28]*b[28]; result[0] += a[29]*b[29]; result[0] += a[30]*b[30]; result[0] += a[31]*b[31];
+    accum.v = a[0]*b[0]; accum.v += a[1]*b[1]; accum.v += a[2]*b[2]; accum.v += a[3]*b[3]; accum.v += a[4]*b[4]; accum.v += a[5]*b[5]; accum.v += a[6]*b[6]; accum.v += a[7]*b[7]; \
+    accum.v += a[8]*b[8]; accum.v += a[9]*b[9]; accum.v += a[10]*b[10]; accum.v += a[11]*b[11]; accum.v += a[12]*b[12]; accum.v += a[13]*b[13]; accum.v += a[14]*b[14]; accum.v += a[15]*b[15]; \
+    accum.v += a[16]*b[16]; accum.v += a[17]*b[17]; accum.v += a[18]*b[18]; accum.v += a[19]*b[19]; \
+    result.v = accum.v; result.v += a[20]*b[20]; result.v += a[21]*b[21]; result.v += a[22]*b[22]; result.v += a[23]*b[23]; \
+    result.v += a[24]*b[24]; result.v += a[25]*b[25]; result.v += a[26]*b[26]; result.v += a[27]*b[27]; result.v += a[28]*b[28]; result.v += a[29]*b[29]; result.v += a[30]*b[30]; result.v += a[31]*b[31];
 
     i = 16;
     do {
         DOT32(in, c)
         c += 32;
-        *lo++ = result[0];
-        *hi-- = -result[0];
+        *lo++ = result.v;
+        *hi-- = -result.v;
     } while (--i);
     c = base + 0x420;
     out[16] = lbl_803CC6D8[0];
@@ -8932,8 +8968,8 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     do {
         DOT32(in, c)
         c += 32;
-        *lo2++ = result[0];
-        *hi2-- = result[0];
+        *lo2++ = result.v;
+        *hi2-- = result.v;
     } while (--i);
     total = in[0]; total += in[1]; total += in[2]; total += in[3]; total += in[4]; total += in[5]; total += in[6]; total += in[7];
     total += in[8]; total += in[9]; total += in[10]; total += in[11]; total += in[12]; total += in[13]; total += in[14]; total += in[15];
