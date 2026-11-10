@@ -392,18 +392,12 @@ extern "C" void *fn_8007823C(void *, s32, u32, u32);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void SetupChild776B4(void *owner, void *obj, void **pt3, void **pt4) {
+static inline void SetupChild776B4(void *owner, u32 v, void **pt3, void **pt4) {
     s32 y, x;
-    u32 v;
     void *child;
     void *s1;
     void *s2;
     u32 f;
-    u32 raw = M2C_FIELD(obj, u32 *, 4);
-    v = raw << 24;
-    v |= (raw << 8) & 0xFF0000;
-    v = (v & 0xFFFF00FF) | ((raw >> 8) & 0xFF00);
-    v = (v & 0xFFFFFF00) | (raw >> 24);
     x = (v & 0xFFFFF) << 11;
     y = (v >> 20) << 11;
     fn_8008EE00(pt3, 4, v);
@@ -422,10 +416,14 @@ static inline void SetupChild776B4(void *owner, void *obj, void **pt3, void **pt
     }
     M2C_FIELD(owner, void **, 0x44) = child;
 }
-static inline void SetupChild776B4(void *owner, void *obj) {
-    void *t3;
-    void *t4;
-    SetupChild776B4(owner, obj, &t3, &t4);
+static inline void SetupChild776B4(void *owner, void *obj, void **pt3, void **pt4) {
+    u32 v;
+    u32 raw = M2C_FIELD(obj, u32 *, 4);
+    v = raw << 24;
+    v = (v & 0xFF00FFFF) | ((raw << 8) & 0xFF0000);
+    v = (v & 0xFFFF00FF) | ((raw >> 8) & 0xFF00);
+    v = (v & 0xFFFFFF00) | (raw >> 24);
+    SetupChild776B4(owner, v, pt3, pt4);
 }
 #pragma pop
 #pragma dont_inline on
