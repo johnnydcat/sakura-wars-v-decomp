@@ -6459,6 +6459,8 @@ void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
 #pragma global_optimizer off
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
+#pragma push
+#pragma scheduling 604
 s32 fn_802E6800(void *arg0, u8 arg1, void *arg2, void *arg3) {
 void *fn_802E0ED0(void*); void *fn_802E0CF8(void*);
 s32 fn_802ED2AC(u8); void *memcpy(void*,const void*,u32); s32 fn_802ECD38(u8); s32 fn_802EC068(u16); u8 fn_802EB864(void*,s32,u8,u8,s32,s32);
@@ -6488,6 +6490,7 @@ if(lbl_804D8ED8[0x27c0]>=1U)fn_802D8780((void*)0xD0000,msg+0x2e4);
 if(lbl_804D8ED8[0x197b]){lbl_804D8ED8[0x197b]=0;if(lbl_804D8ED8[0x27c0]>=5U)fn_802D87A0((void*)0xD0004,msg+0x2fc,lbl_804D8ED8[0x1978]==3);fn_802ED2AC(lbl_804D8ED8[0x1978]==3);}
 return 3;
 }
+#pragma pop
 #pragma opt_propagation off
 
 #pragma global_optimizer off
