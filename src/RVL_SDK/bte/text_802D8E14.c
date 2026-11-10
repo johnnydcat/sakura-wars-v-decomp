@@ -7084,7 +7084,7 @@ static inline void BtuHcifEncryptionChangeEvt(u8 *p) {
     ((void (*)(u16, u8, u8))fn_802E7C30)(handle, status, enable);
 }
 
-#pragma scheduling 7450
+#pragma scheduling 750
 void fn_802E9130(u8 *msg) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041CC50[];
