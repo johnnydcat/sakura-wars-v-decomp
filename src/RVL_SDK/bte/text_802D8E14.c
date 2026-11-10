@@ -12188,6 +12188,7 @@ fn_802F3974(arg0,0,p);
 }
 }
 #pragma scheduling reset
+static inline u8 *fn_802F5A60_put(u8 *p, u8 type, u8 len) { p[0]=type; p[1]=len; return p; }
 #pragma scheduling 7400
 #pragma scheduling 603
 void fn_802F5A60(void *a0, void *a1) {
