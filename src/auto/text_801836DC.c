@@ -9782,20 +9782,22 @@ s32 fn_8019773C(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x5C) >= lbl_8057349C;
 }
 
-static inline void ClearFlagsRange977C8(u32 count, const u8 *mgr) {
-    void **list = (void **)(mgr + 0x228);
-    u32 i;
-
-    for (i = 0; i < count; i++) {
-        M2C_FIELD(list[i], u32 *, 0xA4) &= ~0x01000000;
-    }
+static inline u32 GetCount977C8(const void *mgr) {
+    return M2C_FIELD(mgr, u32 *, 0x3B4);
 }
 #pragma push
 #pragma opt_common_subs off
 void fn_801977C8(void) {
     extern void *lbl_8056FFBC;
+    u32 n;
+    void **list;
+    u32 i;
 
-    ClearFlagsRange977C8(M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4), (const u8 *) lbl_8056FFBC);
+    list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
+    n = GetCount977C8(lbl_8056FFBC);
+    for (i = 0; i < n; i++) {
+        M2C_FIELD(list[i], u32 *, 0xA4) &= ~0x01000000;
+    }
 }
 #pragma pop
 void fn_801978C4(s32 arg0) {
