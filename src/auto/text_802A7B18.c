@@ -25,7 +25,7 @@ typedef struct StreamChannel92E0 { u8 *data; s32 w4,w8,wC,w10,w14,w18,w1C,w20; u
 #pragma global_optimizer off
 static inline s32 StreamIsAdpcm99C0(void *p) { return M2C_FIELD(p,s32 *,0xC0)==3; }
 #pragma pop
-typedef struct SoundVoiceRefAA710 { void *value; } SoundVoiceRefAA710;
+typedef struct SoundWord9F30 { u32 value; } SoundWord9F30;
 typedef struct BankReaderHeader { void *stream; u8 *data; } BankReaderHeader;
 typedef struct BankRegionInfo { u8 volume, pan; u8 pad[2]; s32 count; u8 entries[32]; } BankRegionInfo;
 #pragma cplusplus on
@@ -1621,9 +1621,9 @@ extern "C" u32 fn_802ADAE0(void*);
 #pragma global_optimizer on
 extern "C" void fn_802AA710(void *arg0) {
 void *voice;
-
 if(M2C_FIELD(arg0,u8*,0x102) && M2C_FIELD(arg0,u8*,0xB58)) {
-voice=M2C_FIELD(arg0,void**,0xB5C);
+void *&voiceSlot=M2C_FIELD(arg0,void**,0xB5C);
+voice=voiceSlot;
 if(voice) {
 bool valid=false;
 void **ref=M2C_FIELD(voice,void***,0xC);
