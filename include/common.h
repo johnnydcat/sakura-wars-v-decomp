@@ -15,6 +15,7 @@ typedef float f32;
 typedef double f64;
 typedef int BOOL;
 typedef struct { u32 value; } U32Value;
+typedef struct { f32 value; } F32Value;
 #define TRUE 1
 #define FALSE 0
 #ifndef NULL
