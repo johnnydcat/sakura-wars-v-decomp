@@ -31727,7 +31727,7 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s64 c = arg1 > arg2;
 
     arg1 = arg2;
-    c = arg0 + c;
+    c = (s64)arg0 + c;
     return (c << 32) | arg1;
 }
 #pragma global_optimizer reset
@@ -44576,10 +44576,9 @@ static inline s32 IsoSegLen_8028A7F0(s8 *seps, s8 *a) {
     }
     return len;
 }
-static inline s32 IsoSegLenB_8028A7F0(s8 *a, s8 *sepList) {
+static inline s32 IsoSegLenB_8028A7F0(s8 *a, s8 *seps) {
     s32 len = 0;
     s8 c;
-    s8 *seps = sepList;
     while ((c = *a) != 0) {
         s8 *s = seps;
         while (*s != 0) {
