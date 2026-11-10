@@ -12653,7 +12653,6 @@ void fn_8039F828(f32 *m, const f32 *q) {
     m[2] = a + b;
     m[8] = a - b;
 }
-#pragma scheduling reset
 #pragma opt_propagation reset
 
 void fn_8039F8DC(f32 * __restrict out, f32 * __restrict m, s32 *order) {
