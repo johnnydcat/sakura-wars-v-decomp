@@ -2659,6 +2659,7 @@ void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     u8 st;
     u32 reason;
     u8 i;
+    u8 code;
 
     reason = M2C_FIELD(arg1, u32 *, 8);
     if (arg0[0x17]) {
@@ -2668,7 +2669,11 @@ void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     res[0] = M2C_FIELD(arg1, u32 *, 8);
     if ((reason & 0x700) || reason == 0xF || reason == 0xE || arg0[0x1A] == 0) {
         buf[7] = arg0[0x16];
-        buf[6] = (reason == 0xF) ? 0xC : 6;
+        code = 6;
+        if (reason == 0xF) {
+            code = 0xC;
+        }
+        buf[6] = code;
         fn_802D8E14(buf, (void *)((u8 *)arg0 + 8));
         fn_802EEDDC(arg0[0x16]);
         M2C_FIELD(lbl_804D8CA8, void (**)(u8, void *), 0x224)(2, buf);
@@ -8273,6 +8278,7 @@ s32 fn_802EBCB4(u8 *a) {
 #pragma pop
 
 #pragma scheduling 7400
+#pragma scheduling 7450
 s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -8293,11 +8299,12 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     *pp++ = 0x17;
     for (i = 0; i < 6; i++) *pp++ = addr[5 - i];
     *pp++ = len;
-    for (i = 0; i < len; i++) { *pp = *key; pp++; key++; }
+    for (i = 0; i < len; i++) *pp++ = *key++;
     for (; i < 16; i++) *pp++ = 0;
     fn_802E96E8(p);
     return 1;
 }
+#pragma scheduling reset
 #pragma scheduling on
 
 #pragma push
@@ -10597,7 +10604,7 @@ void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 601
+#pragma scheduling 602
 #pragma push
 #pragma opt_lifetimes off
 void fn_802F24AC(void *arg0,u32 arg1,void *arg2) {
