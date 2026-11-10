@@ -8396,6 +8396,7 @@ void __GXFifoInit(void) {
 void fn_803121E0(void) {
  M2C_UNK OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(M2C_UNK);
+ extern void *__GXData;
  extern void *__piReg;
  s32 enabled;
  void *gx;
