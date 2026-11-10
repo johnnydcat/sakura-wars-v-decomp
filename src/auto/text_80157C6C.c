@@ -1900,6 +1900,7 @@ void fn_8015B674(void *arg0, s32 arg1) {
     extern const f32 lbl_805730A0;
     extern f32 lbl_805730A4;
     s32 data;
+const void *input=arg0;
 
     data = fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
     if (arg1 != 8 && arg1 != 2 && data == 0) {
@@ -2008,7 +2009,7 @@ void fn_8015B674(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x40;
         break;
     case 42:
-        if ((M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (M2C_FIELD(arg0, u32 *, 4) & 0x40)) && !(M2C_FIELD(arg0, u32 *, 4) & 0x80)) {
+        if ((M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (M2C_FIELD(input, const u32 *, 4) & 0x40)) && !(M2C_FIELD(input, const u32 *, 4) & 0x80)) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 7;
         }
         clearFlag10IfFree(arg0);
@@ -3183,7 +3184,7 @@ u8 *entry;
 s32 part;
 u32 k;
 entry=(u8 *)arg0;
-for(k=0,part=7;k<M2C_FIELD(arg0,u32*,0x1C4);entry+=4,k++,part+=3){
+for(k=0;k<M2C_FIELD(arg0,u32*,0x1C4);entry+=4,k++){
 M2C_FIELD(arg0,s32**,0x1A4)[k]=fn_80163DF0(M2C_FIELD(entry,void**,0x1A8),0x69);
 if(M2C_FIELD(arg0,s32**,0x1A4)[k]==0){
 fn_8015DCDC(arg0);
@@ -3194,6 +3195,7 @@ return;
 s32 tag=0x534C4B43;
 key=__lwbrx(&tag,0);
 }
+part=7+k*3;
 #pragma cplusplus on
 key=((Model *)M2C_FIELD(arg0,void***,0x60)[part])->find(key);
 #pragma cplusplus reset
