@@ -2344,8 +2344,7 @@ fn_802DE3E0(p,0x1707,buf);
 }
 #pragma pop
 
-#pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_802DCD18(u8 *p, const u8 *q) {
     extern u8 lbl_804D8CA8[], lbl_8041AC00[], lbl_8041AC30[];
     extern u8 *lbl_8056F6D0;
@@ -2359,12 +2358,12 @@ void fn_802DCD18(u8 *p, const u8 *q) {
     u8 status;
     u8 sp8;
     s16 *buf;
-    struct { u8 value; } active;
+    u8 active;
     status = 0x10;
-    active.value = p[0x15];
+    active = p[0x15];
     p[0x14] = q[0xE];
     p[0x1B] = q[0xF];
-    if (active.value != 0) {
+    if (active != 0) {
         status = 0;
         if ((u8)lbl_80570448 >= 5U) fn_802D8780((void *)0x504, lbl_8041AC00);
         if (p[0x16] == 0xFF) {
@@ -2390,7 +2389,7 @@ void fn_802DCD18(u8 *p, const u8 *q) {
     }
     if (status != 0) fn_802DE3E0(p, 0x1707, &status);
 }
-#pragma pop
+#pragma global_optimizer reset
 #pragma push
 #pragma scheduling 750
 void fn_802DCEAC(u8 *arg0,u8 *arg1) {
@@ -7785,12 +7784,6 @@ t[39]=0;t[40]=0;t[41]=(void *)fn_802EAE3C;t[42]=(void *)fn_802EAF4C;
 }
 #pragma pop
 
-void *memcpy(void *, const void *, u32);
-#pragma push
-#pragma always_inline on
-static inline void CopyBd6_802EA5B4(u8 *dst, const void *src) {
-  memcpy(dst, src, 6);
-}
 #pragma global_optimizer off
 #pragma optimization_level 3
 void fn_802EA5B4(const void *arg0, u16 arg1, u32 arg2, s32 arg3) {
@@ -16714,8 +16707,8 @@ void fn_803006AC(u16 handle, u32 reason) {
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xa0001, msg + 0xB0, handle);
     } else if (reason == 0 && conn->state == 1) {
-        { struct {u8 value;} state; state.value=2; *(u8 *)conn=state.value; }
-        fn_802F16D4(handle, lbl_804DCBA0 + 0);
+        conn->state = 2;
+        fn_802F16D4(handle, (void *)(reason=(u32)lbl_804DCBA0));
         if ((lbl_804DCBA0 + 0)[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
     } else {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87C0((void *)0xa0001, msg + 0x108, reason, conn->handle);
