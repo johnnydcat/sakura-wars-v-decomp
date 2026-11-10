@@ -3472,6 +3472,7 @@ void fn_80307B20(u32 arg0) {
     DVDLowRequestError(fn_80304D30);
 }
 #pragma global_optimizer reset
+#pragma opt_branch reset
 #pragma global_optimizer reset
 #pragma scheduling on
 
