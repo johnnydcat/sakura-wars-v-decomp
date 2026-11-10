@@ -1,6 +1,12 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
 #pragma cplusplus on
+extern "C" const f32 lbl_80575170;
+inline void *operator new(unsigned long, void *p) { return p; }
+struct FadeItemAB7B0 { f32 a,b; s32 c,d; FadeItemAB7B0() : a(lbl_80575170), b(lbl_80575170), c(0), d(0) {} };
+struct FadeArrayAB7B0 { FadeItemAB7B0 items[7]; };
+#pragma cplusplus reset
+#pragma cplusplus on
 struct SoundCommandB730 { virtual s32 slot0(); virtual s32 slot1(); virtual s32 slot2(); };
 extern "C" s32 OSDisableInterrupts(void);
 extern "C" M2C_UNK OSRestoreInterrupts(s32);
@@ -1176,7 +1182,7 @@ extern "C" void fn_802A9640(void *arg0) {
     }
     OSRestoreInterrupts(enabled);
     p = (u8 *) arg0;
-    for (enabled = 0; enabled < M2C_FIELD(arg0, s32 *, 0x810); enabled++) {
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x810); i++) {
         if (M2C_FIELD(p, s32 *, 0x818) != 0) {
             fn_802A8290(M2C_FIELD(arg0, void **, 0x804), M2C_FIELD(p, s32 *, 0x818));
             M2C_FIELD(p, s32 *, 0x818) = 0;
