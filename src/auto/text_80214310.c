@@ -257,12 +257,20 @@ s32 fn_80214964(void) {
 #pragma scheduling reset
 s32 fn_80214A08(void *arg0, u32 arg1) {
     s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_8021516C(u32, s32 *, s32);
+    extern u8 lbl_80570050;
     extern u32 lbl_80570054;
-    s32 level = OSDisableInterrupts();
+    extern s32 lbl_80570058;
+    s32 level;
+    s32 lv;
 
+    level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, arg0, (arg1 + 3) & ~3);
-    Finish80214A08(level);
+    lv = level;
+    lbl_80570058 = 0;
+    lbl_80570050 = 0;
+    OSRestoreInterrupts(lv);
     return 0;
 }
 #pragma pop
@@ -463,6 +471,7 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 }
 
 #pragma opt_propagation off
+#pragma optimization_level 3
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     s32 data;
     s32 cmd;
