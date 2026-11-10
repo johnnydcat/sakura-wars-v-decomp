@@ -537,16 +537,14 @@ void fn_80294DC0(void *arg0, s16 arg1) {
     OSRestoreInterrupts(level);
 }
 
-void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
- s32 OSDisableInterrupts(void);
- M2C_UNK OSRestoreInterrupts(s32);
+#pragma cplusplus on
+extern "C" void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
  void *fn_802939F0(void);
  void *fn_80294050(void*);
+ ScopedInterruptLock level;
+ s32 format;
  u32 base,end,address;
- s32 level,format;
- format=OSDisableInterrupts();
- level=format;
- if(!M2C_FIELD(arg0,void**,0)) { OSRestoreInterrupts(level);return; }
+ if(!M2C_FIELD(arg0,void**,0)) return;
  address=(u32)fn_80294050(fn_802939F0());
  format=M2C_FIELD(arg0,s32*,0x14);
  if(address) address+=0x80000000;
@@ -560,8 +558,8 @@ void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
  SetVoiceAddress(arg0,base);
  SetField9E(arg0,end);
  SetField96(arg0,0);
- OSRestoreInterrupts(level);
 }
+#pragma cplusplus reset
 #pragma opt_propagation reset
 
 s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
@@ -1778,6 +1776,7 @@ void fn_80297CC0(void *arg0) {
  u8 *node;
  u8 *link;
  void (*callback)(void *, s32, s32);
+ if(M2C_FIELD(arg0,s32 *,0x18)) {
  while(M2C_FIELD(arg0,s32 *,0x18)) {
  { link=M2C_FIELD(arg0,u8 **,0x1C);
  callback=M2C_FIELD(link,void (**)(void *,s32,s32),-8);
@@ -1805,10 +1804,11 @@ void fn_80297CC0(void *arg0) {
  level2=OSDisableInterrupts();
  if(node[0x1D]) { node+=0x40; fn_802B1960(self+0x18,node); }
  else { node+=0x40; fn_802B1960(self,node); }
- sp8=list1=lbl_8048BEBC+0x10;
+ sp8=lbl_8048BEBC+0x10;
  fn_802B1930(self+0xC,&sp8,node);
  OSRestoreInterrupts(level2);
  OSRestoreInterrupts(level);
+ }
  }
 }
 #pragma pop
