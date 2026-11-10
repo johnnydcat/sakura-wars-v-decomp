@@ -7760,7 +7760,7 @@ void fn_802EA544(void) {
 void fn_802EA5B4(const void *arg0, u16 arg1, u32 arg2, s32 arg3) {
 extern u8 lbl_8056F718[8],lbl_8041CCE0[],lbl_8041CD24[];
 s32 fn_8021864C(void*,void*,s32);
-void *memcpy(void*,const void*,u32);
+void *memcpy(void*,const void*,unsigned long);
 s32 fn_802F185C(u16);
 u16 i;
 u8 *p;
@@ -7775,11 +7775,11 @@ if(lbl_804DB6A0[0x28]>=2)fn_802D8780((void*)0xe0001,lbl_8056F718);
 fn_802F185C(arg1);
 return;
 }
-*p=3;
-memcpy(p+9,arg0,6);
-*(u16*)(p+6)=arg1;
+p[0]=3;
+memcpy(p+9,arg0,sizeof(u8[6]));
+M2C_FIELD(p,u16*,6)=arg1;
 fn_802F1544((void*)arg0,arg3,arg1,0,0);
-if(lbl_804DB6A0[0x28]>=4)fn_802D87A0((void*)0xe0003,lbl_8041CD24,*(u16*)(p+6));
+if(lbl_804DB6A0[0x28]>=4)fn_802D87A0((void*)0xe0003,lbl_8041CD24,M2C_FIELD(p,u16*,6));
 fn_802F16D4(arg1,p+0x24);
 }
 #pragma scheduling reset
@@ -11402,6 +11402,11 @@ void fn_802F3EBC(u16 arg0) {
     extern u8 lbl_804DBFA0[];
     *(u16 *)(lbl_804DBFA0 + 2) = arg0;
     *(u16 *)(lbl_804DBFA0 + 4) = arg0;
+}
+
+static inline void BteSetCurLink(void *link) {
+    extern u8 lbl_804DBFA0[];
+    M2C_FIELD(lbl_804DBFA0, void **, 0x7BC) = link;
 }
 
 #pragma push
@@ -17130,7 +17135,7 @@ u8 *fn_80301E00(u8 *arg0,Arg80301E00 *arg1,u16 arg2) {
  if(arg1) length=arg2*3; else length=5;
  if(length>255) {arg0[0]=0x36;p=arg0+3;arg0[1]=length>>8;arg0[2]=length;}
  else {arg0[1]=length;p=arg0+2;arg0[0]=0x35;}
- if(!arg1) {p[0]=10;p[1]=0;p[2]=0;p[3]=255;p[4]=255;p+=5;}
+ if(!arg1) {u8 *q=p; q[0]=10;q[1]=0;q[2]=0;q[3]=255;q[4]=255;p=q+5;}
  else {for(i=0;i<arg2;i++) {p[0]=9;p[1]=*arg1>>8;p[2]=*arg1++;p+=3;}}
  return p;
 }
