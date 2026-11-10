@@ -471,7 +471,6 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 }
 
 #pragma opt_propagation off
-#pragma optimization_level 3
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     s32 data;
     s32 cmd;
