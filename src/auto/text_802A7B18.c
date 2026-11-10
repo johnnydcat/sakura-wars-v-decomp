@@ -203,6 +203,12 @@ static inline void VList_Call2(VNode **head) {
         cur->slot2();
     }
 }
+extern "C" u32 OSGetTick();
+struct TickTimerA8020 {
+    u32 start;
+    void begin() { start = OSGetTick(); }
+    u32 elapsed() { return OSGetTick() - start; }
+};
 extern "C" {
 void *fn_802939F0(void);
 void fn_80294060(void *, void *, void *);
@@ -550,16 +556,18 @@ extern "C" void fn_8029A410();
 extern "C" void fn_8029A5A0();
 extern "C" void fn_802AFB40();
 extern "C" void fn_802AF410();
+#pragma cplusplus on
 #pragma opt_common_subs off
 extern "C" void fn_802A8020(void *arg0)
 {
-  u32 start;
+  struct TickBox { u32 value; };
+  TickBox start;
   u8 *new_var;
   s32 lock;
   lock = ((s32) arg0) + 0x354;
   fn_803519D0(lock);
   VList_Call1((VNode **) (((u8 *) arg0) + 0x37C));
-  start = OSGetTick();
+  start.value = OSGetTick();
   fn_802976A0();
   fn_80297CC0();
   fn_802939F0();
@@ -571,11 +579,12 @@ extern "C" void fn_802A8020(void *arg0)
   fn_802AFB40();
   fn_802AF000();
   fn_802AF410();
-  *((u32 *) (((u8 *) arg0) + 0x390)) = OSGetTick() - start;
+  *((u32 *) (((u8 *) arg0) + 0x390)) = OSGetTick() - start.value;
   VList_Call2((VNode **) (((u8 *) arg0) + 0x37C));
   fn_80351AB0(lock);
 }
 #pragma opt_common_subs reset
+#pragma cplusplus reset
 #pragma cplusplus reset
 
 void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
@@ -597,6 +606,8 @@ void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
 }
 
 s32 OSRestoreInterrupts(s32);
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_802A81A0(BitPool *arg0) {
 s32 offset; u8 bits; u8 *p; s32 level; s32 count; s32 i; u32 mask; s32 j;
 level=OSDisableInterrupts();
@@ -614,6 +625,7 @@ OSRestoreInterrupts(level);return (s32)arg0;
 }}}
 OSRestoreInterrupts(level);return 0;
 }
+#pragma pop
 
 void fn_802A8290(void *arg0, s32 arg1) {
     s32 OSDisableInterrupts(void);
@@ -826,7 +838,8 @@ extern "C" s32 fn_802A8AE0(void *arg0, u16 *arg1, u16 *arg2, s32 arg3, s32 arg4)
 #pragma cplusplus on
 extern "C" void *fn_802A8CA0(void *arg0) {
     typedef struct {
-        u8 pad[0x178];
+        void **vtable;
+ u8 pad[0x174];
         void *head;
         void *tail;
         s32 count;
@@ -849,9 +862,9 @@ extern "C" void *fn_802A8CA0(void *arg0) {
 
     self = (Self *)arg0;
     fn_80298840(self);
-    vtbl = (void **)lbl_80415E00;
+    vtbl = reinterpret_cast<void **>(lbl_80415E00);
     zero = 0;
-    ((void ***)self)[0] = vtbl;
+    self->vtable = vtbl;
     M2C_FIELD(self, s32 *, 0xB4) = zero;
     M2C_FIELD(self, s32 *, 0xB8) = zero;
     M2C_FIELD(self, void ***, 0xBC) = &vtbl[9];
@@ -1022,35 +1035,33 @@ extern "C" M2C_UNK fn_802AC3E0(s32, s32);
 extern "C" M2C_UNK fn_802AD4A0(s32);
 extern "C" M2C_UNK fn_802AD1B0(s32);
 #pragma opt_lifetimes reset
-extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u8 *q;
-    s32 c;
-    s32 b;
-    s32 a;
-    s32 p;
-
-    fn_803519D0(fn_802A7B20() + 0x354);
-    M2C_FIELD(arg0, s32 *, 0x808) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x14C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x150) = arg3;
-    M2C_FIELD(arg0, u8 *, 0x104) = 0;
-    M2C_FIELD(arg0, u8 *, 0x105) = 0;
-    M2C_FIELD(arg0, u8 *, 0x106) = 0;
-    M2C_FIELD(arg0, u8 *, 0x101) = 1;
-    p = arg0 != 0 ? arg0 + 0xB4 : arg0;
-    fn_802A7F50(fn_802A7B20(), p);
-    q = (u8 *)arg0 + 0x154;
-    a = M2C_FIELD(arg0, s32 *, 0x808);
-    b = M2C_FIELD(arg0, s32 *, 0x14C);
-    c = M2C_FIELD(arg0, s32 *, 0x150);
-    M2C_FIELD(q, s32 *, 0x10) = arg0;
-    M2C_FIELD(q, s32 *, 0x14) = a;
-    M2C_FIELD(q, s32 *, 0x18) = b;
-    M2C_FIELD(q, s32 *, 0x1C) = c;
-    fn_802AC070(fn_802ABEE0(), (s32)q, 1);
-    fn_80351AB0(fn_802A7B20() + 0x354);
-    return 1;
+#pragma push
+#pragma scheduling 604
+#pragma opt_propagation off
+extern "C" s32 fn_802A9200(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
+u8 *q; s32 c,b,a,p;
+fn_803519D0(fn_802A7B20()+0x354);
+M2C_FIELD(arg0,s32 *,0x808)=arg1;
+M2C_FIELD(arg0,s32 *,0x14C)=arg2;
+M2C_FIELD(arg0,s32 *,0x150)=arg3;
+M2C_FIELD(arg0,u8 *,0x104)=0;
+M2C_FIELD(arg0,u8 *,0x105)=0;
+M2C_FIELD(arg0,u8 *,0x106)=0;
+M2C_FIELD(arg0,u8 *,0x101)=1;
+p=arg0;if(arg0!=0)p=arg0+0xB4;
+fn_802A7F50(fn_802A7B20(),p);
+q=(u8 *)arg0+0x154;
+a=M2C_FIELD(arg0,s32 *,0x808);
+b=M2C_FIELD(arg0,s32 *,0x14C);
+c=M2C_FIELD(arg0,s32 *,0x150);
+M2C_FIELD(q,s32 *,0x10)=arg0;
+M2C_FIELD(q,s32 *,0x14)=a;
+M2C_FIELD(q,s32 *,0x18)=b;
+M2C_FIELD(q,s32 *,0x1C)=c;
+fn_802AC070(fn_802ABEE0(),(s32)q,1);
+fn_80351AB0(fn_802A7B20()+0x354);return 1;
 }
+#pragma pop
 
 #pragma push
 #pragma opt_lifetimes off
@@ -2146,7 +2157,7 @@ void fn_802AB7A0(s32 arg0) {
 
 #pragma opt_unroll_loops off
 #pragma push
-#pragma opt_unroll_count 1
+#pragma optimization_level 2
 void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct {
         f32 a;
@@ -2158,8 +2169,8 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_802A8CA0(void *);
     extern u8 lbl_80415E78[];
     extern const f32 lbl_80575170;
-    Item *p;
     Item *end;
+    Item *p;
     u32 n;
 
     fn_802989B0(arg0, arg2, arg3);
