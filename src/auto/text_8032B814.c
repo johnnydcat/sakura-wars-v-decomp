@@ -406,10 +406,10 @@ extern "C" void fn_8032BD70(void *arg0) {
         dv = (u8) (M2C_FIELD(arg0, u8 *, 0xFC) / 3);
         switch(dv) { default:f7=tbl[0];break; case 1:f7=tbl[4];break; case 2:f7=tbl[5];break; }
 
-        f3 = box[3]; f2 = box[1]; f1 = box[2]; f0 = box[0];
-        f4 = f3 - f2;
-        f5 = f1 - f0;
-        f3 = M2C_FIELD(arg0, f32 *, 0x50) - f4;
+        f4 = height8032BD70(box);
+        f5 = width8032BD70(box);
+        f2 = M2C_FIELD(arg0, f32 *, 0x50);
+        f3 = f2 - f4;
         f1 = M2C_FIELD(arg0, f32 *, 0x4C) - f5;
         f2 = origin[1] + f3 * f7;
         f1 = origin[0] + f1 * f6;
