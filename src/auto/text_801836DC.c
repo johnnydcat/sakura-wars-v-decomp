@@ -34538,7 +34538,6 @@ fn_801CDF8C(arg4,(s32)&axis,(s32)&cross,(s32)&dir,((struct V4*)arg1));
 }
 }return 1;
 }
-#pragma global_optimizer reset
 
 #pragma pop
 
