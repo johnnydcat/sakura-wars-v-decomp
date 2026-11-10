@@ -2957,7 +2957,7 @@ void fn_802DE134(void *arg0, s8 arg1, s8 arg2) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 604
+#pragma scheduling 7450
 void fn_802DE1E8(s16 arg0, s32 arg1) {
  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK memset(void *, s32, s32);
  BteCommandHeader *p = (BteCommandHeader*)fn_802D5A20(0x14);
