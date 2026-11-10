@@ -1837,7 +1837,7 @@ fn_8038E668((u16*)idx,M2C_FIELD(p,u16**,8),M2C_FIELD(p,s16*,4));
 scale = ((f32*)lbl_8056E500)[16];
 ((f32*)lbl_8056E500)[16]=lbl_8056FB08;
 end = buf+n*0x30;
-fn_8038D0F4();
+fn_8038D0F4(lbl_8056EA30);
 while(arg2>0) {
 fn_8039E2A8((s32)mtx,(s32)lbl_8056EA30,arg1);
 fn_8038E8B8((s32)buf,M2C_FIELD(p,s32*,0x10),M2C_FIELD(p,s32*,0xC),idx,M2C_FIELD(p,s16*,4),mtx);
@@ -4111,7 +4111,8 @@ void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
  for(;count>0;count--,out+=12,a+=12,b+=12) {
  f32 bx=b[4], by=b[5], bz=b[6], bw=b[7];
  f32 ax=a[4], ay=a[5], az=a[6], aw=a[7];
- f32 x=a[0]*s+b[0]*t, y=a[1]*s+b[1]*t, z=a[2]*s+b[2]*t;
+ f32 x,y,z;
+ x=a[0]*s+b[0]*t; y=a[1]*s+b[1]*t; z=a[2]*s+b[2]*t;
  out[0]=x; out[1]=y; out[2]=z;
  if(ay*by+ax*bx+az*bz+aw*bw>lbl_80575958) {
  out[4]=ax*s+bx*t; out[5]=ay*s+by*t; out[6]=az*s+bz*t; out[7]=aw*s+bw*t;
