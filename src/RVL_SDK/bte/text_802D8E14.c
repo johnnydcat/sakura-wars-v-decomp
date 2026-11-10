@@ -2449,7 +2449,7 @@ if(arg0[0x1B]) {
 event[6]=fn_802EEC9C(handle,7,arg0[0x1B],0,0,0);
 if(event[6]) { event[6]=8; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
 else *(u16 *)(arg0+0x10)=2;
-} else { arg0[0x1A]=1; (*(void (**)(s32,u8 (*)[8]))(lbl_804D8CA8+0x224))(2,&event); }
+} else { arg0[0x1A] = !arg0[0x1B]; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
 arg0[0x19]=0;
 }
 #pragma pop
@@ -11660,7 +11660,7 @@ void fn_802F42D4(void *arg0) {
 #pragma global_optimizer on
 #pragma push
 #pragma opt_strength_reduction off
-#pragma scheduling 7450
+#pragma scheduling 604
 void fn_802F4318(void) {
 M2C_UNK memset(void*,s32,s32);
 s32 i;
