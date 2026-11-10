@@ -18592,9 +18592,8 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
         return 0;
     case 11:
         return 0;
-    default:
-        return fn_801C8284(arg0, arg1);
     }
+    return fn_801C8284(arg0, arg1);
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -20500,9 +20499,9 @@ void fn_80112010(void *arg0) {
 }
 
 static inline void fn_80112058_reset(void **items, u32 count) {
+    void *item;
     u32 i;
     for (i = 0; i < count; i++) {
-        void *item;
         M2C_FIELD(items[i], s32 *, 0xEC) = 0;
         item = items[i];
         M2C_FIELD(item, u32 *, 0xA4) |= 0x02000000;
