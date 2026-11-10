@@ -25329,7 +25329,7 @@ for(i=0;i<8;i++) *p++=0x240;
 for(i=0;i<6;i++) *p++=0x240;
 *p++=0x22B;
 for(i=0;i<8;i++) *p++=0x240;
-for(k=0x210;k>=0x160;k-=16) *p++=k|11;
+for(k=0x210;k>=0x160;k-=16) { s32 t=k|11; *p++=t; }
 *p++=0x15a; *p++=0x15a;
 *p++=0x14a; *p++=0x14a;
 *p++=0x13a; *p++=0x13a;
@@ -25479,6 +25479,8 @@ void fn_8025C00C(void) {
     }
 }
 
+#pragma opt_common_subs reset
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 s32 fn_8025C3FC(void *arg0) {
  s16 *p=arg0;
