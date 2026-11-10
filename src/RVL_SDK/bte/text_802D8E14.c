@@ -2924,7 +2924,7 @@ void fn_802DE010(s8 arg0,s32 arg1) {
  s32 q;
  fn_802D70B0(); fn_802D92AC(0x17,(s32)lbl_805753B0); fn_802D70C0();
  p=fn_802D5A20(0x34);
- if(p) {memset(p,0,0x34); q=(s32)p; M2C_FIELD(p,u16 *,0)=0x170C; M2C_FIELD(p,s32 *,0x30)=arg1; M2C_FIELD(p,s8 *,8)=arg0; fn_802D92C0(q);}
+ if(p) {memset(p,0,0x34); q=(s32)p; M2C_FIELD(p,s32 *,0x30)=arg1; M2C_FIELD(p,u16 *,0)=0x170C; M2C_FIELD(p,s8 *,8)=arg0; fn_802D92C0(q);}
 }
 #pragma scheduling reset
 void fn_802DE098(void) {
@@ -8472,7 +8472,7 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma optimization_level reset
-#pragma scheduling 604
+#pragma scheduling 7400
 #pragma opt_lifetimes off
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
@@ -14898,20 +14898,20 @@ fn_802FBB48(arg0,0,p);
 }
 #pragma pop
 #pragma push
-#pragma opt_strength_reduction off
 void fn_802FBE4C(void *arg0, s32 arg1) {
  void *fn_802D5BC0(s32);
  void fn_802FBB48(void *,s32,void *);
  u8 *p=fn_802D5BC0(2);
+ void *h;
  if(p) {
+ h=p;
  M2C_FIELD(p,u16 *,4)=12;
  p[0x14]=(arg1?2:0)|0x61;
  p[0x15]=1;
  M2C_FIELD(p,u16 *,2)=2;
- fn_802FBB48(arg0,0,p);
+ fn_802FBB48(arg0,0,h);
  }
 }
-#pragma opt_strength_reduction reset
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
