@@ -3516,7 +3516,6 @@ void fn_80317BF0(void *);
 void fn_80319D50(void *);
 void fn_80319D70(void *, f32);
 #pragma dont_inline on
-#pragma sdata2_threshold 0
 void fn_8031D050(void *arg0) {
     const f32 *pool = lbl_803D80A8;
     void *p;
