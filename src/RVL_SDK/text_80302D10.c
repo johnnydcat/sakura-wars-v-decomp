@@ -17,6 +17,8 @@ static inline u32 GXNumLines140F0(u32 height, u32 scale) {
 typedef const void *Arg8030BA50;
 typedef void Ret80316400;
 typedef struct DSPTaskMessages { u8 text[0x140]; } DSPTaskMessages;
+#pragma push
+#pragma always_inline on
 static inline u32 AppendDVDPathComponent(char *path,u32 len,char *name,u32 maxlen) {
 s32 left,available;
 char *out;
