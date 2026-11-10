@@ -20293,13 +20293,15 @@ extern u8 lbl_8046E730[];
 static inline u8 *Unk80251D28_Sub(void) {
     return lbl_8046E730 + 0x10;
 }
+static inline u8 *Unk80251D28_SubOf(u8 *g) {
+    return g + 0x10;
+}
 
 #pragma opt_common_subs off
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
     typedef void (*Fn)(void *, void *);
-    extern u8 lbl_8046E730[];
     extern u8 lbl_8041258C[];
     u8 *g;
     s32 *entry;
@@ -20312,7 +20314,7 @@ void fn_80251D28(void) {
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    p = g + 0x10;
+    p = Unk80251D28_Sub();
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
         M2C_FIELD(g, s32 *, 4) = 0;
         count = 0;
@@ -31712,11 +31714,10 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma global_optimizer on
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s64 hi = (s32)(arg1 > arg2);
+    s32 carry = arg1 > arg2;
 
     arg1 = arg2;
-    hi = (s64)arg0 + hi;
-    return (hi << 32) | arg1;
+    return ((u64)((s64)carry + arg0) << 32) | arg1;
 }
 #pragma global_optimizer reset
 
