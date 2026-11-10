@@ -1342,14 +1342,19 @@ void fn_80296DE0(void *arg0) {
 #pragma global_optimizer off
 
 #pragma global_optimizer reset
+#pragma opt_propagation off
 void fn_80296F90(void *arg0, s32 arg1) {
- M2C_FIELD(arg0,u16*,8)=0x8000;
+ u16 v = 0x8000;
+ s32 z = 0;
+ u8 one = 1;
+ M2C_FIELD(arg0,u16*,8)=v;
  M2C_FIELD(arg0,s32*,0)=arg1;
- M2C_FIELD(arg0,u8*,0xC)=1;
- M2C_FIELD(arg0,s32*,4)=0;
- M2C_FIELD(arg0,u16*,0xA)=0;
- M2C_FIELD(arg0,u16*,0xE)=0x8000;
+ M2C_FIELD(arg0,s32*,4)=z;
+ M2C_FIELD(arg0,u8*,0xC)=one;
+ M2C_FIELD(arg0,u16*,0xE)=v;
+ M2C_FIELD(arg0,u16*,0xA)=z;
 }
+#pragma opt_propagation reset
 
 M2C_UNK fn_80296FC0(void *arg0, void *arg1, s32 arg2) {
 typedef struct { u16 v[24]; } Mix;
