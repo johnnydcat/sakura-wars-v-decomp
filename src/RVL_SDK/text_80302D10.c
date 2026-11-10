@@ -9779,7 +9779,6 @@ void fn_803146F0(void) {
     *(volatile u32 *) 0xCC008000 = reg1;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
-#pragma opt_lifetimes reset
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     M2C_FIELD(arg0, f32 *, 0x10) = farg0;
     M2C_FIELD(arg0, f32 *, 0x14) = farg1;
