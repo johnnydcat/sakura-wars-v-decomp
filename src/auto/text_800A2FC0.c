@@ -7126,7 +7126,7 @@ s32 *fn_800BE5A4(s32 *);
 s32 index;
 u8 *table;
 u32 end;
-u32 offset,b,a,size;
+u32 offset,b,a;
 void *p;
 s32 *cur;
 s32 count=fn_800BE65C(arg1);
@@ -7147,8 +7147,8 @@ offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((b>>8)&0xff00)|(offset&0xffff00ff);
 offset=(b>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
-size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
-end=size+(u32)cur;
+a=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
+end=a+(u32)cur;
 for(index=0;cur && (u32)cur<end;) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
 else {
@@ -19874,30 +19874,27 @@ extern "C" s32 fn_8000C308(void);
 extern "C" void fn_800CA540(void *arg0) {
 #pragma dont_inline on
 s32 fn_8000C308(void);
-static Triple s1 = {0};
-static Triple s3 = {0};
-static Triple s2 = {0};
-static Triple sd = {0};
-switch(M2C_FIELD(arg0,s32 *,0x4C)) {
+StateObj34 *obj = (StateObj34 *)arg0;
+switch(obj->unk4C) {
 case 0:
 fn_800C9F20(M2C_FIELD(arg0,void **,0x5C),4,-1);
-M2C_FIELD(arg0,s32 *,0x4C)++;
+obj->unk4C++;
 break;
 case 1:
 switch(fn_800C9FA4(M2C_FIELD(arg0,void **,0x5C))) {
 case 1:
-M2C_FIELD(arg0,Triple *,0x34)=s1;
-M2C_FIELD(arg0,s32 *,0x4C)=0; break;
+obj->state=&StateObj34::StateA;
+obj->unk4C=0; break;
 case 3:
-M2C_FIELD(arg0,Triple *,0x34)=s3;
-M2C_FIELD(arg0,s32 *,0x4C)=0; break;
+obj->state=&StateObj34::StateB;
+obj->unk4C=0; break;
 case 2:
-M2C_FIELD(arg0,Triple *,0x34)=s2;
-M2C_FIELD(arg0,s32 *,0x4C)=0; break;
+obj->state=&StateObj34::StateC;
+obj->unk4C=0; break;
 default:
 if(fn_8000C308()) {
-M2C_FIELD(arg0,Triple *,0x34)=sd;
-M2C_FIELD(arg0,s32 *,0x4C)=0;
+obj->state=&StateObj34::StateD;
+obj->unk4C=0;
 } break;
 } break;
 }
@@ -33283,10 +33280,10 @@ extern "C" void fn_800E79F4(void *arg0) {
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case 0:
         M2C_FIELD(arg0, s32 *, 0x268) = 0;
-        for (i = 0; i < 0x28; i++) {
-            ok = (fn_801D2958(M2C_FIELD(arg0, s32 *, 0x25C), 1, i) != 0);
+        for (count = 0; count < 0x28; count++) {
+            ok = (fn_801D2958(M2C_FIELD(arg0, s32 *, 0x25C), 1, count) != 0);
             if (ok) {
-                M2C_FIELD(arg0, s32 *, 0x268) = i + 1;
+                M2C_FIELD(arg0, s32 *, 0x268) = count + 1;
             }
         }
         M2C_FIELD(arg0, s32 *, 0x260) = 0;
