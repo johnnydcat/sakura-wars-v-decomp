@@ -20498,6 +20498,11 @@ void fn_80112010(void *arg0) {
     fn_80196500(arg0);
 }
 
+static inline void fn_80112058_setFlags(void *item) {
+    M2C_FIELD(item, u32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(item, u32 *, 0xB0) |= 0x40;
+}
+
 static inline void fn_80112058_reset(u8 *mgr) {
     void *item;
     u32 i = 0;
