@@ -10340,7 +10340,7 @@ static inline s32 ArchiveLower(s32 ch, u8 *loc) {
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
     while (*string) {
         s32 a, b;
-        BOOL big2, big1;
+        BOOL big1, big2;
         a = *string++;
         big1 = TRUE;
         if ((u32)a <= 0xFF) big1 = FALSE;
