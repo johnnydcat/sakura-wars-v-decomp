@@ -5290,6 +5290,22 @@ void fn_802E3DC0(const u8 *arg0) {
  }
 }
 #pragma pop
+static inline void BtmReportInquiry3FE0(u8 *base,u8 *entry,u8 rep,u8 period,u8 scanMode,u8 *cod,u16 clock,s32 arg1,u8 rssi,void (*callback)(void*)) {
+s32 fn_802D6A90(void);
+s32 fn_802EB744(void);
+u8 *data=entry+8;
+entry[0x13]=rep;entry[0x14]=period;entry[0x15]=scanMode;
+entry[0x10]=cod[0];entry[0x11]=cod[1];entry[0x12]=cod[2];
+M2C_FIELD(entry,u16*,8)=clock|0x8000;
+if(arg1)data[0xe]=rssi;else data[0xe]=0x7f;
+M2C_FIELD(entry,s32*,0)=fn_802D6A90();
+M2C_FIELD(entry,u32*,4)=M2C_FIELD(base,u32*,0x16c0);
+base[0x183f]++;
+if(!(base[0x1848]&4) && base[0x1836] && base[0x183f]==base[0x1836])fn_802EB744();
+entry[0x18]=0;
+if(callback)callback(data);
+if(M2C_FIELD(base,void (**)(void*,s32),0x16bc))M2C_FIELD(base,void (**)(void*,s32),0x16bc)(entry+8,1);
+}
 #pragma push
 #pragma auto_inline on
 #pragma dont_inline off
