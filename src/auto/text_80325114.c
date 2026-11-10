@@ -1207,20 +1207,22 @@ void fn_80327390(s32 *arg0) {
 
 #pragma cplusplus on
 extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
+    u8 nu, nt, nj, nrec;
+    u8 nlayer, ntrans;
     u8 *p;
-    u8 *q;
+    u32 off;
     u8 *tsrc;
     u8 *rsrc;
+    u32 cur;
+    u8 b12, b23, b24, b25, b27;
+    u32 njr, ntr, nur;
+    u8 *q;
     u8 *d2;
     u8 *s2;
     u32 i;
     u8 ii;
     u32 v4c, v50;
     u32 flags;
-    u8 nlayer, ntrans, nrec, nj, nt, nu;
-    u32 njr, ntr, nur;
-    u8 b12, b23, b24, b25, b27;
-    u32 off, cur;
     VFn8032 fn;
     void *res;
     u8 tmpl[16];
@@ -2131,15 +2133,14 @@ extern "C" void fn_80329FE0(s32 arg0, Handler *arg1) {
 }
 #pragma cplusplus off
 
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, void *arg1) {
     M2C_UNK fn_80331160(void *, void **);
-    struct It { void *p; } it, end, pos;
-    register void *cur;
+    struct It { void *p; } it, pos;
+    void *cur;
 
-    end.p = &arg0->head;
-    it.p = arg0->head;
-    while (it.p != end.p) {
+    it = *(struct It *) &arg0->head;
+    while (it.p != (void *) &arg0->head) {
         cur = it.p;
         it.p = M2C_FIELD(it.p, void **, 0);
         if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
@@ -2150,7 +2151,7 @@ void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, void *arg
         }
     }
 }
-#pragma opt_propagation reset
+#pragma opt_lifetimes reset
 
 #pragma cplusplus on
 extern "C" void fn_8032A080(Handler *arg0) {
