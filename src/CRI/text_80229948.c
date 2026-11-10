@@ -32128,10 +32128,10 @@ void fn_8027169C(s32 arg0,s32 arg1,void *arg2){
  else{fn_8026C298((void*)handle,(s32)p,end-p,&offset,&flags);fn_8026DFA8((s32*)handle);payload=p+offset;}
  available=end-payload;size=limit;if(available<limit)size=available;
  if(size>0){
- if(CriScanAdx7169Ce(payload,size,arg2,&l0))found=1;
- else if(CriScanAdx7169Ce(payload+2,size-2,arg2,&l1))found=1;
- else if(CriScanAdx7169Ce(payload+1,size-1,arg2,&l2))found=1;
- else found=CriScanAdx7169Ce(payload+3,size-3,arg2,&l3)!=0;
+ if(CriScanAdx7169Cc(payload,size,arg2,&l0))found=1;
+ else if(CriScanAdx7169Cd(payload+2,size-2,arg2,&l1))found=1;
+ else if(CriScanAdx7169C(payload+1,size-1,arg2,&l2))found=1;
+ else found=CriScanAdx7169C(payload+3,size-3,arg2,&l3)!=0;
  if(found)break;
  payload=CriScanMpeg7169Db(payload,size,&header);
  if(payload){
