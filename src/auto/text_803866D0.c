@@ -723,6 +723,8 @@ static inline u64 SwapU64Local(u64 v) {
     return r.q;
 }
 
+static inline void OrFlags80397450(u32 *dst, u32 a, u32 b) { *dst = a | b; }
+
 static inline u64 SwapU64Ptrs(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -7607,7 +7609,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
     u8 *data;
     u32 x;
     f32 y;
-    u32 *p;
+    u64 *p;
     if (fn_8039B1D0((s32 *)arg1) == 0x4853434D) {
         header = fn_8039B1D8(arg1);
         if (fn_8039B1D0((s32 *)header) == 0x4B46534D) {
@@ -7617,8 +7619,8 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             M2C_FIELD(data,u32 *,0) = __lwbrx(&x,0);
             y = M2C_FIELD(data,f32 *,4);
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
-            p = M2C_FIELD(data,u32 **,8);
-            if (p) *(u64 *)p = SwapU64Local(*(u64 *)p);
+            p = M2C_FIELD(data,u64 **,8);
+            if (p) *p = SwapU64Local(*p);
             arg0[0] = (u32)data;
             arg0[1] = (u32)arg1;
             return 1;
