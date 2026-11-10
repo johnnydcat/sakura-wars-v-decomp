@@ -14516,7 +14516,7 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 == 0x2C) {
         zero=lbl_80572680;
         alpha=lbl_8057267C;
-        Actor_SetColor69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), alpha, zero, zero, zero);
+        Actor_SetColor69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), zero, zero, zero, alpha);
         Actor_SetRot69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), 0, -0x4000, 0);
         {
             void *p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
@@ -18079,8 +18079,8 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     s32 id;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBAF0;
     id = 0x1ADB2;
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBAF0;
     M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
