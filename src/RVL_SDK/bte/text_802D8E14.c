@@ -9997,7 +9997,6 @@ if(enabled)p[1]=p[1]|0x20;else p[1]=p[1]&~0x20;
 
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 7450
 void fn_802F0988(u32 handle,void *buffer) {
 extern u8 lbl_804DBB98[],lbl_8041D24C[];
 M2C_UNK fn_802D5CB0(s32);s32 fn_802F185C(u16);
