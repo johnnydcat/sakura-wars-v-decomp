@@ -4,7 +4,6 @@ typedef struct WudBodyFC60 { u8 *value; } WudBodyFC60;
 
 typedef struct { u8 b[13]; } BteRec13_802D0650;
 typedef struct { u8 pad[0x1A4]; BteRec13_802D0650 rec[32]; } BteCfg_802D0650;
-typedef struct { u8 pad0[0xE8]; u8 buf[0xBC]; BteRec13_802D0650 rec[32]; } BteBase_802D0740;
 static u8 lbl_80419240[8] = { 0 };
 static inline u32 ReadU32BE802D0BC0(const u8 *p) {
     return (((((p[3] << 8) + p[2]) << 8) + p[1]) << 8) + p[0];
