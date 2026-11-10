@@ -644,14 +644,12 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 flags;
     ControllerInitState *state;
     u16 *p;
-    s32 voice;
 
 #define DB2VOL(x) HbmDbToVolume(x)
 #define F(o) M2C_FIELD(e, s32 *, o)
 
     state = (ControllerInitState *)lbl_804E7428;
-    voice = state->voices[M2C_FIELD(arg0, s32 *, 0x18)];
-    e = state->entries + voice * 0x64;
+    e = ((ControllerInitState *)lbl_804E7428)->entries + ((ControllerInitState *)lbl_804E7428)->voices[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
     *(void **)e = arg0;
     M2C_FIELD(e, s32 *, 0x4) = 0;
     M2C_FIELD(e, s32 *, 0x8) = arg1;
