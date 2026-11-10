@@ -4440,6 +4440,8 @@ static inline void fn_8022EDE4_sub(u8 *p) {
     } else {
         p[1] = 1;
     }
+    fn_802371E0();
+    fn_802371E8();
 }
 
 void fn_8022EDE4(s32 arg0) {
