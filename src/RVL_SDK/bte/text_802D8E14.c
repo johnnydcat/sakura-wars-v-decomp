@@ -6911,10 +6911,10 @@ if(reject) {
 if(lbl_804D8ED8[0x27c0]>=2) fn_802D87E0((void*)0xd0001,msg+0x85c,base[0x1979],M2C_FIELD(base,u32*,0x1910),(u32)device);
 fn_802EBF38(arg0);
 }
-}
 #pragma scheduling reset
 #pragma auto_inline reset
 #pragma dont_inline reset
+}
 
 #pragma global_optimizer reset
 
