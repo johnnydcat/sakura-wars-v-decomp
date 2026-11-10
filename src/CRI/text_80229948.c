@@ -463,14 +463,13 @@ typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
- slot=slots;
  for(i=0;i<32;i+=4) {
+  slot=slots+i*0x7d;
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
   if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
   if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
   if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
   if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
-  slot+=0x1f4;
  }
  return 0;
 }
@@ -7916,7 +7915,7 @@ return value;
 }
 
 #pragma use_lmw_stmw on
-#pragma scheduling 7400
+#pragma use_lmw_stmw on
 void fn_802364F4(void *arg0) {
  s32 fn_802335FC();
  u16 *src=M2C_FIELD(arg0,u16 **,0x48);
@@ -7934,7 +7933,7 @@ void fn_802364F4(void *arg0) {
  left=base+offset;
  if(M2C_FIELD(arg0,s8 *,0xE)==2){
  right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset);
- for(i=0;i<n;i++){left[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
+ for(i=0;i<n;i++){u16 *s=&src[i*2];left[i]=((s[0]&0xFF)<<8)|((s[0]>>8)&0xFF);right[i]=((s[1]&0xFF)<<8)|((s[1]>>8)&0xFF);}
  }else{
  for(i=0;i<n;i++) left[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
  }
@@ -7945,7 +7944,7 @@ void fn_802364F4(void *arg0) {
  M2C_FIELD(arg0,s32 *,4)=3;
  }
 }
-#pragma scheduling reset
+#pragma use_lmw_stmw reset
 #pragma opt_strength_reduction reset
 
 #pragma dont_inline on
@@ -35443,16 +35442,19 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     void fn_8027C910(void *, s32, s32);
     struct Copy44 { s32 w[11]; };
     struct Copy44 *dst;
-    struct Copy44 *src = (struct Copy44 *)((u8 *)arg0 + 0xE2C);
-    s32 *state = M2C_FIELD(arg0, s32 **, 0x2068);
-    s32 prev = *state;
+    struct Copy44 *src;
+    s32 *state;
+    s32 prev;
     s32 t0;
     s32 t1;
     s32 err;
     s32 delta;
 
+    src = (struct Copy44 *)((u8 *)arg0 + 0xE2C);
     src++;
     dst = src + 1;
+    state = M2C_FIELD(arg0, s32 **, 0x2068);
+    prev = *state;
     if (src->w[9] < M2C_FIELD(arg0, s32 *, 0xED4)) {
         dst->w[0] = src->w[0];
         dst->w[1] = src->w[1];
