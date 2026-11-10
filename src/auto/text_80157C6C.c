@@ -1236,7 +1236,7 @@ M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
 #pragma pop
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     typedef struct { s32 type; f32 a, b, c; s32 cur; s32 angle; } Rot8015;
     f32 fn_8015A540(void *, f32);
