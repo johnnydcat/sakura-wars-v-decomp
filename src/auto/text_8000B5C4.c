@@ -25694,7 +25694,7 @@ void fn_80042C28(s32 *arg0) {
 }
 
 void fn_80042C6C(void *arg0, f32 farg0) {
-    void fn_80042D48();
+    void fn_80042D48(void *);
     extern const f32 lbl_80571320;
     s32 flags;
     u32 raw;
