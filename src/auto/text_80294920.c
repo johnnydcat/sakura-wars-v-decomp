@@ -1762,31 +1762,6 @@ M2C_UNK fn_80297C20(void *arg0, void *arg1) {
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma dont_inline off
-static inline u8 *GetPool80297CC0(void) {
- M2C_UNK __register_global_object(void *, void *, void *);
- extern u8 lbl_8048BEBC[], lbl_8048BEB0[];
- extern s8 lbl_80570170;
- u8 *self=lbl_8048BEBC;
- u8 *list0, *list1, *list2;
- if(lbl_80570170==0) {
- list0=self+4;list1=self+0x10;list2=self+0x1C;
- M2C_FIELD(self,s32 *,0)=0;
- M2C_FIELD(self,void **,4)=list0;
- M2C_FIELD(self,void **,8)=list0;
- M2C_FIELD(self,s32 *,0xC)=0;
- M2C_FIELD(self,void **,0x10)=list1;
- M2C_FIELD(self,void **,0x14)=list1;
- M2C_FIELD(self,s32 *,0x18)=0;
- M2C_FIELD(self,void **,0x1C)=list2;
- M2C_FIELD(self,void **,0x20)=list2;
- M2C_FIELD(self,u8 *,0x24)=0;
- __register_global_object(self,fn_80297730,lbl_8048BEB0);
- lbl_80570170=1;
- }
- return self;
-}
-#pragma dont_inline on
 void fn_80297CC0(void *arg0) {
  M2C_UNK __register_global_object(void *, void *, void *);
  M2C_UNK fn_802B1960(void *, void *);
