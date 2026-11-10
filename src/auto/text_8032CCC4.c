@@ -352,20 +352,6 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     qd[i1] = qc[i1] = T[a + i1] + size[1] / ((f32)(T[by + i1] - T[a + i1]) * s[i1]);
 }
 
-static inline void SetPieceUV8032b(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, f32 tx, f32 ty, s32 a, s32 bx, s32 by) {
-    extern u8 lbl_80424138[];
-    u8 *T = lbl_80424138 + kind * 10;
-    f32 s[2];
-    u8 i1 = T[9];
-    u8 i2 = T[8];
-    s[0] = tx;
-    s[1] = ty;
-    qa[i2] = qc[i2] = (f32)UnsignedToDouble8032(T[a + i2]);
-    qa[i1] = qb[i1] = (f32)UnsignedToDouble8032(T[a + i1]);
-    qd[i2] = qb[i2] = (f32)UnsignedToDouble8032(T[a + i2]) + size[0] / ((f32)SignedToDouble8032(T[bx + i2] - T[a + i2]) * s[i2]);
-    qd[i1] = qc[i1] = (f32)UnsignedToDouble8032(T[a + i1]) + size[1] / ((f32)SignedToDouble8032(T[by + i1] - T[a + i1]) * s[i1]);
-}
-
 #pragma push
 #pragma sdata2_threshold 0
 #pragma push
