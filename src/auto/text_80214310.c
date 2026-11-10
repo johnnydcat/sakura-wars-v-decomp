@@ -497,6 +497,7 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     return err == 0;
 }
 #pragma opt_propagation reset
+#pragma optimization_level 4
 
 s32 strlen(u8 *arg0) {
     u8 *p;
