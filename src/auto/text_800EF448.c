@@ -7659,7 +7659,6 @@ void fn_800FAEF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 7450
 void *fn_800FAF68(void *arg0) {
     M2C_UNK fn_801A3E10();
     s32 fn_801B2D98(s32, s32, s32);
