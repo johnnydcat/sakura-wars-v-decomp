@@ -34,7 +34,7 @@ static inline u32 SwapOffset6E3B4(u32 b) {
  return (b>>24) | ((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U);
 }
 static inline u32 SwapSize6E3B4(u32 a) {
- return (((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U)));
+ return ((a>>24)|((a>>8)&0xFF00U))|((a<<8)&0xFF0000U)|(a<<24);
 }
 typedef struct { u32 b31 : 1; u32 pad1 : 14; u32 b15 : 1; u32 pad2 : 16; } Flags647BC_F0;
 typedef struct { u32 pad : 29; u32 b2 : 1; u32 b1 : 1; u32 b0 : 1; } Flags647BC_13C;
