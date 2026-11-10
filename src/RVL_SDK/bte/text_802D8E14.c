@@ -7688,6 +7688,37 @@ void fn_802EA154(void) {
 #pragma scheduling reset
 
 #pragma push
+#pragma dont_inline off
+static inline void BteCopyKeyNotif802EA2AC(u8 *src, u8 *type) {
+ u8 key[16];
+ u8 addr[6];
+ addr[5] = src[0];
+ addr[4] = src[1];
+ addr[3] = src[2];
+ addr[2] = src[3];
+ addr[1] = src[4];
+ addr[0] = src[5];
+ key[15] = src[6];
+ key[14] = src[7];
+ key[13] = src[8];
+ key[12] = src[9];
+ key[11] = src[10];
+ key[10] = src[11];
+ key[9] = src[12];
+ key[8] = src[13];
+ key[7] = src[14];
+ key[6] = src[15];
+ key[5] = src[16];
+ key[4] = src[17];
+ key[3] = src[18];
+ key[2] = src[19];
+ key[1] = src[20];
+ key[0] = src[21];
+ fn_802E8424(addr, key, *type);
+}
+#pragma pop
+
+#pragma push
 #pragma global_optimizer off
 void fn_802EA2AC(Arg802EA2AC arg0) {
  u8 key[16];
@@ -12009,7 +12040,8 @@ void fn_802F541C(void *arg) {
     fn_802F3C40(count, lbl_804DBFA0);
     cb = M2C_FIELD(arg0, void (**)(s32), 0x54);
     if (cb != 0) {
-        M2C_FIELD(arg0, u32 *, 0x54) = 0;
+        M2C_FIELD(arg0, u16 *, 0x54) = 0;
+        M2C_FIELD(arg0, u16 *, 0x56) = 0;
         cb(1);
     }
 }
@@ -13181,6 +13213,7 @@ void fn_802F829C(void *arg0, s32 arg1, u8 arg2) {
 #pragma pop
 #pragma push
 #pragma global_optimizer off
+#pragma opt_lifetimes off
 #pragma opt_store_scheduling off
 s32 fn_802F83CC(void *arg0) {
  void *fn_802D6360(void *);
@@ -16078,7 +16111,9 @@ return 0;
 
 #pragma push
 #pragma scheduling 7400
-#pragma scheduling 7450
+#pragma push
+#pragma opt_common_subs off
+#pragma opt_pointer_aliasing off
 u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
  u16 i;u8 *length;s32 j;
  *out++=0x35; length=out++;
@@ -16089,6 +16124,7 @@ u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
  }
  *length=out-length-1;return out;
 }
+#pragma pop
 #pragma scheduling reset
 #pragma scheduling 7450
 void fn_802FF2BC(ConnEntry *arg0,u8 arg1,void *arg2) {
