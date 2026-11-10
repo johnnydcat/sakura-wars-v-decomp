@@ -3694,6 +3694,18 @@ void fn_8022D6A8(void *arg0) {
 
 s32 fn_802355C0(s32);
 
+static inline void fn_8022D9F4_Limits(Arg8022D9F4 self, s32 *outMax, s32 *outRest) {
+ s32 half;
+ s32 count;
+ half=M2C_FIELD(self,s32 *,0x20)/2;
+ count=M2C_FIELD(self,s32 *,0x38);
+ if(half<count) count=half;
+ *outMax=count;
+ count=M2C_FIELD(self,s32 *,0x3C);
+ if(count>=0) *outRest=count-M2C_FIELD(self,s32 *,0x40);
+ else *outRest=0x1FFFFFFF;
+}
+
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
@@ -3704,6 +3716,8 @@ void fn_8022D9F4(Arg8022D9F4 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  u8 *objects;
  void *first;
  s32 i;
+ s32 count;
+ s32 half;
  objects=(u8 *)arg0;
  info=(s32)arg0+0x1C;
  i=0;
@@ -3713,7 +3727,13 @@ void fn_8022D9F4(Arg8022D9F4 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  M2C_FIELD(*obj,void (**)(void *,s32,s32,void *),0x18)(obj,0,0x4000,(void *)info);
  }
  *arg1=(M2C_FIELD(arg0,s32 *,0x1C)-fn_802436D4(first))/2;
- fn_8022D9F4_limits((void *)arg0,arg2,arg3);
+ half=M2C_FIELD(arg0,s32 *,0x20)/2;
+ count=M2C_FIELD(arg0,s32 *,0x38);
+ if(half<count) count=half;
+ *arg2=count;
+ count=M2C_FIELD(arg0,s32 *,0x3C);
+ if(count>=0) *arg3=count-M2C_FIELD(arg0,s32 *,0x40);
+ else *arg3=0x1FFFFFFF;
  fn_802355A8(M2C_FIELD(arg0,void **,4));
 }
 #pragma pop
@@ -14180,14 +14200,15 @@ M2C_UNK fn_80244D08(void) {
 }
 #pragma pop
 #pragma opt_propagation reset
-#pragma opt_propagation off
+#pragma opt_dead_assignments off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
+    HookCallback *cb = &state->callbacks[1];
 
-    if (state->callbacks[1].fn != NULL) {
+    if (cb->fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
             if (state->state != 1) {
@@ -14195,10 +14216,10 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        HookCallback_Invoke(state->callbacks + 1);
+        cb->fn(cb->arg);
     }
 }
-#pragma opt_propagation reset
+#pragma opt_dead_assignments reset
 #pragma opt_propagation reset
 
 void fn_80244E00(const u8 *fmt, ...) {
@@ -20314,7 +20335,7 @@ void fn_80251D28(void) {
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    p = Unk80251D28_Sub();
+    p = Unk80251D28_SubOf(g);
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
         M2C_FIELD(g, s32 *, 4) = 0;
         count = 0;
@@ -31717,7 +31738,7 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
 
     arg1 = arg2;
-    return ((u64)((s64)carry + arg0) << 32) | arg1;
+    return (((s64) carry + arg0) << 32) | arg1;
 }
 #pragma global_optimizer reset
 
@@ -35998,7 +36019,7 @@ s32 fn_80279A5C(void *arg0,void *arg1,s32 *arg2) {
 void fn_80279B8C(void) {
     M2C_UNK memset();
 
-    memset(s_savedInfo, 0, 0x24);
+    memset(s_savedInfo, 0, sizeof(s_savedInfo));
     memset(s_saved28, 0, 8);
     memset(s_saved30, 0, 0x40);
 }
