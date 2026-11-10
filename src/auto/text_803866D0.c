@@ -1756,7 +1756,7 @@ void fn_80388C98(void);
 s32 fn_80388CAC(s32);
 void fn_8038E668(u16 *,u16 *,s32);
 void fn_8038E8B8(s32,s32,s32,s32,s32,s32 *);
-void fn_8038D0F4(void);
+void fn_8038D0F4();
 void fn_803885D4(void *,void *,void *);
 void fn_803887BC(void *,void *,void *);
 extern s32 lbl_8056E500[];
@@ -7626,7 +7626,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             y = M2C_FIELD(data,f32 *,4);
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
             p = M2C_FIELD(data,u64 **,8);
-            if (p) *p = SwapU64Local(*p);
+            if (p) *p = SwapU64X2(*p);
             arg0[0] = (u32)data;
             arg0[1] = (u32)arg1;
             return 1;
@@ -7817,7 +7817,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     u32 c;
     f32 tmp;
     f32 t;
-    f32 *uv;
+    struct {f32 *p;} uv;
     u8 *seq;
     u8 *frame;
     u8 *node;
@@ -7917,22 +7917,22 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_80395B20((f32 *)&vt[3], (f32 *)node);
         seq = M2C_FIELD(node, u8 **, 0x98);
         frame = M2C_FIELD(anim, u8 **, 0x14);
-        uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1C) * 8 + 4);
-        a0 = uv[0]; b0 = __lwbrx(&a0, 0); r[0] = *(f32 *)&b0;
-        a1 = uv[2]; b1 = __lwbrx(&a1, 0); r[2] = *(f32 *)&b1;
-        a2 = uv[1]; b2 = __lwbrx(&a2, 0); r[1] = *(f32 *)&b2;
-        a3 = uv[3]; b3 = __lwbrx(&a3, 0); r[3] = *(f32 *)&b3;
+        uv.p = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1C) * 8 + 4);
+        a0 = uv.p[0]; b0 = __lwbrx(&a0, 0); r[0] = *(f32 *)&b0;
+        a1 = uv.p[2]; b1 = __lwbrx(&a1, 0); r[2] = *(f32 *)&b1;
+        a2 = uv.p[1]; b2 = __lwbrx(&a2, 0); r[1] = *(f32 *)&b2;
+        a3 = uv.p[3]; b3 = __lwbrx(&a3, 0); r[3] = *(f32 *)&b3;
         if (!(flags & 1)) {
             vt[0].u = vt[1].u = r[0];
             vt[2].u = vt[3].u = r[2];
             vt[0].v = vt[2].v = r[1];
             vt[1].v = vt[3].v = r[3];
         } else {
-            uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1E) * 8 + 4);
-            a4 = uv[0]; b4 = __lwbrx(&a4, 0); s[0] = *(f32 *)&b4;
-            a5 = uv[2]; b5 = __lwbrx(&a5, 0); s[2] = *(f32 *)&b5;
-            a6 = uv[1]; b6 = __lwbrx(&a6, 0); s[1] = *(f32 *)&b6;
-            a7 = uv[3]; b7 = __lwbrx(&a7, 0); s[3] = *(f32 *)&b7;
+            uv.p = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1E) * 8 + 4);
+            a4 = uv.p[0]; b4 = __lwbrx(&a4, 0); s[0] = *(f32 *)&b4;
+            a5 = uv.p[2]; b5 = __lwbrx(&a5, 0); s[2] = *(f32 *)&b5;
+            a6 = uv.p[1]; b6 = __lwbrx(&a6, 0); s[1] = *(f32 *)&b6;
+            a7 = uv.p[3]; b7 = __lwbrx(&a7, 0); s[3] = *(f32 *)&b7;
             t = M2C_FIELD(seq, f32 *, 0x3C);
             vt[0].u = vt[1].u = r[0] + t * (s[0] - r[0]);
             vt[2].u = vt[3].u = r[2] + t * (s[2] - r[2]);
@@ -10232,16 +10232,19 @@ static inline void fn_8039B318_flush(u8 *b, s32 i) {
     }
 }
 
+#pragma push
+#pragma global_optimizer on
 M2C_UNK fn_8039B318(void) {
     static s32 s0[0x480 / 4];
-    static u32 s1[0x60 / 4];
-    static u32 s2[0x58 / 4];
-    static u32 s3[0x60 / 4];
-    static u32 s4[0xC0 / 4];
-    static u32 s5[0x40 / 4];
+    static u8 s1[0x60];
+    static u8 s2[0x58];
+    static u8 s3[0x60];
+    static u8 s4[0xC0];
+    static u8 s5[0x40];
 
-    if (s0[0x2C] != 0) {
-        fn_8039BBA8(s0);
+    s32 *state = s0;
+    if (state[0x2C] != 0) {
+        fn_8039BBA8(state);
     }
     if (fn_8039B2F8(0x10) == 0) {
         fn_8039B2E4(0x10);
@@ -10264,6 +10267,7 @@ M2C_UNK fn_8039B318(void) {
         fn_8039B314(s4, 0xC, 0x34);
     }
 }
+#pragma pop
 
 #pragma global_optimizer on
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
@@ -12296,7 +12300,7 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 }
 
 #pragma opt_prologue reset
-#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  s32 index;
  f32 temp1;
@@ -12338,7 +12342,6 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  }
  }
 }
-#pragma opt_lifetimes reset
 
 #pragma dont_inline on
 
