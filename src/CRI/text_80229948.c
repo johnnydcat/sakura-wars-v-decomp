@@ -1681,15 +1681,15 @@ typedef struct {
     s32 j;
 } S8044E4F0;
 
-#pragma optimization_level 3
+#pragma optimization_level 2
 void fn_80229948(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  extern u8 lbl_803CA768[]; extern S8044E4F0 lbl_8044E4F0;
  S8044E4F0 *p=&lbl_8044E4F0;
  u8 *name=lbl_803CA768;
  s32 count;
- count = p->count;
  p->name=name;
+ count = p->count;
  if(count==0){memset(p->a,0,0x340);memset(p->b,0,0x400);memset(p->c,0xFF,0x100);memset(p->d,0,0x20);p->e=0;p->f=0;p->g=0;p->h=0;p->i=-1;p->j=1;}
  p->count++;
 }
