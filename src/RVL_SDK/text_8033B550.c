@@ -3,11 +3,11 @@
 static char s_message_804EDC40[0x100];
 static char s_rBuf_804EDD40[0x100];
 static char s_wBuf_804EDE40[0x100];
-M2C_UNK Control_804EF140[100];
-f64 lbl_804E9830[4];
 f64 lbl_804E9810[4];
+f64 lbl_804E9830[4];
 u8 lbl_804E97E0[0x30];
 u8 lbl_804E8200[0x15E0];
+M2C_UNK Control_804EF140[100];
 typedef struct WpadWork803407D0 { u8 ch[4][0x578]; f32 mtx[12]; f64 a[4]; f64 b[4]; } WpadWork803407D0;
 #pragma push
 #pragma always_inline on
@@ -9565,7 +9565,7 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf((char *)((u32)msg | 0));
+            DBPrintf(&msg[0x1B4 - 0x1B4]);
             while (PPCMfl2cr() & 1) {
             }
         }
@@ -10424,7 +10424,7 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
 
 void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
  s32 fn_8034FEF0(const u8*,s32,s32,s32,s32*);
- u32 glyph[72]; u32 tile; s32 advance; u8 *dst; s32 x; u32 row; s32 rowOffset;
+ u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row;
  nextLine:
  if(height-24<top) return;
  x=left;dst=buffer+2*(left+top*width);
@@ -11096,7 +11096,7 @@ extern void *lbl_80570730;
 u8 *font; s32 glyph; s32 sheet, rem, row, col; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,u8**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
-*arg1 = font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
+*(u8**)arg1 = font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
 rem = sheet*M2C_FIELD(font,u16*,0x1A);
 rem = glyph-rem*M2C_FIELD(font,u16*,0x1C);
 row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
@@ -14358,8 +14358,8 @@ s32 ESP_GetTitleId(void *);
 unsigned char title[32] __attribute__((aligned(32)));
 unsigned char file[0x8C];
 s32 ret;
-s32 opened=0;
-ret=fn_80346BC0(lbl_80435558,(1|2|4|8|16|32),0);
+s32 opened;
+ret=fn_80346BC0(lbl_80435558,63,opened=0);
 if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
 if(ret==0) {
@@ -14871,7 +14871,8 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         ok = 0;
     } else {
         ok = 1;
-        count = (arg0[4] << 8) | arg0[5];
+        v = arg0[4];
+        count = (v << 8) | arg0[5];
     }
     if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
