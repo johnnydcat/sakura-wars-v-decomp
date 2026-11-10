@@ -262,6 +262,15 @@ static inline u8 *Motion_Part(const void *set, u8 index) {
     if (index >= M2C_FIELD(set, u8 *, 9)) return NULL;
     return M2C_FIELD(set, u8 **, 4) + index * 12;
 }
+static inline void Motion_SegApplyFloats(const void *actor, const void *seg) {
+    M2C_UNK fn_8038DC5C(void *, s32, f32);
+    s32 i, off;
+    if (M2C_FIELD(seg, s32 *, 0) != 0) {
+        for (i = 0, off = 0; i < 2; i++, off += 4) {
+            fn_8038DC5C(M2C_FIELD(seg, u8 **, 0) + 0x40, i, *(f32 *)(off + M2C_FIELD(actor, u8 **, 0x238) + 0x3A8));
+        }
+    }
+}
 static inline void *Actor_MotionEntry(const void *p, s32 id) {
     void *table;
     u32 index;
