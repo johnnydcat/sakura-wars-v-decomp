@@ -7588,7 +7588,7 @@ u8 params[16];
 u8 *p=arg2;
 u16 handle;
 u8 *pbda;
-u32 invalid;
+u16 invalid;
 s32 ijk;
 s32 opcode=arg0;
 switch(opcode) {
@@ -7611,10 +7611,10 @@ c13:fn_802E01C4(arg1,0,0);return;
 c80b:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 c405:
 if(p){
+invalid=(u16)0xFFFF;
 p++;
 pbda=address+5;
 for(ijk=0;ijk<6;ijk++)*pbda--=*p++;
-invalid=(u16)0xFFFF;
 ((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,invalid,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
 }return;
 c428:
@@ -7836,7 +7836,6 @@ fn_802F16D4(arg1,p+0x24);
 #pragma optimization_level 4
 #pragma optimize_for_size off
 #pragma scheduling 7400
-#pragma opt_propagation off
 void fn_802EA740(u16 arg0, s32 arg1) {
   M2C_UNK fn_802D5CB0(s32);
   void *fn_802D6360(void *);
