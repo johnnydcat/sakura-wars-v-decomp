@@ -20291,25 +20291,6 @@ static inline s32 Unk80251D28_Stop(Unk80251D28Sub *s) {
     }
     return count;
 }
-static inline void Unk80251D28_StopAll(Unk80251D28Sub *s) {
-    void fn_80254510(void *, s32);
-    s32 *e;
-    s32 i, count;
-    e = (s32 *) ((u8 *) s + 0x70);
-    count = 0;
-    for (i = 0; i < 8; i++) {
-        if (*e == 1) {
-            fn_80251514(e);
-            count++;
-        }
-        e = (s32 *) ((u8 *) e + 0x690);
-    }
-    if (count == 0) {
-        fn_80254510(0, 1);
-        fn_8024E774();
-        fn_80254510(0, 0);
-    }
-}
 
 #pragma opt_common_subs off
 void fn_80251D28(void) {
