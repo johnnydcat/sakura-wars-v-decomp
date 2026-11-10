@@ -7084,7 +7084,6 @@ static inline void BtuHcifEncryptionChangeEvt(u8 *p) {
     ((void (*)(u16, u8, u8))fn_802E7C30)(handle, status, enable);
 }
 
-#pragma scheduling 750
 void fn_802E9130(u8 *msg) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041CC50[];
@@ -7132,13 +7131,10 @@ void fn_802E9130(u8 *msg) {
         fn_802E9950(p + 0xA);
         break;
     case 0x5: {
-        u8 *q = p + 0xA;
         u8 reason;
         u16 handle;
-        q++;
-        handle = (q[0] + (q[1] << 8)) & 0xFFF;
-        q += 2;
-        reason = *q;
+        handle = (p[0xB] + (p[0xC] << 8)) & 0xFFF;
+        reason = p[0xD];
         if (!((u8 (*)(u16, u8))fn_802F35CC)(handle, reason)) {
             ((void (*)(u16, u8))fn_802E5B9C)(handle, reason);
         }
