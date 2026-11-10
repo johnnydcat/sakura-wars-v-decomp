@@ -9750,8 +9750,8 @@ s32 fn_800FED50(void *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
-#pragma opt_store_scheduling off
+#pragma global_optimizer on
+#pragma scheduling 7400
 void fn_800FED64(s32 arg0, s32 arg1) {
     extern Vec4i_ED64 lbl_803BC860;
     extern Vec4i_ED64 lbl_803BC870;
@@ -9808,9 +9808,8 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    *(s32 *)(arg0 + 0x4CC) = 0;
-    *(s32 *)(arg0 + 0x4D8) = 0;
-    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
+    *(s32 *)(arg0 + 0x4D8) = *(s32 *)(arg0 + 0x4CC) = 0;
+    *(f32 *)(arg0 + 0x4DC) = *(f32 *)&lbl_80572528;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -14495,7 +14494,7 @@ static inline void Actor_SetRot4_69BC(void *p, const f32 *c, s32 x, s32 y, s32 z
     M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
 }
 
-#pragma scheduling 750
+#pragma scheduling reset
 void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     s32 fn_8019F2E8(s32, s32, s32);
@@ -17120,6 +17119,7 @@ void fn_8010C708(void *arg0) {
     unsigned i;
     void *p;
     u32 state, t;
+    u8 *tbl;
 
     buf.spec[0] = 0;
     buf.spec[1] = 0;
@@ -17136,8 +17136,9 @@ void fn_8010C708(void *arg0) {
         p = buf.items[i];
         state = M2C_FIELD(p, s32 *, 0x454);
         switch (state) { case 0: t=1; break; case 1: t=2; break; default: continue; }
-        obj1 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + state * 0x17C;
-        obj2 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + t * 0x17C;
+        tbl = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20);
+        obj1 = tbl + state * 0x17C;
+        obj2 = tbl + t * 0x17C;
         fn_801C16CC(p, t);
         f3 = M2C_FIELD(obj2, f32 *, 0x94);
         y = M2C_FIELD(obj1, f32 *, 0x94);
