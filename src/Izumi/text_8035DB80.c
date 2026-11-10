@@ -4241,7 +4241,6 @@ s32 fn_80362CB8(void *arg0, void *arg1) {
 
 #pragma push
 #pragma dont_inline on
-#pragma scheduling 7400
 s32 fn_80362D40(s32 arg0, s32 arg1) {
     void *v = (void *)arg1;
 
