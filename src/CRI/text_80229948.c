@@ -20,6 +20,8 @@ static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 lo = (x & 0x01010101) + (a & b);
  return lo + ((x & 0xFEFEFEFE) >> 1);
 }
+static inline u32 LoadHeadU32_8025A8D0(const void *p) { return M2C_FIELD(p, u32 *, 0); }
+static inline u16 LoadHeadU16_8025A8D0(const void *p) { return M2C_FIELD(p, u16 *, 2); }
 typedef struct CriThreads4935C {
  u8 pad0[0x10]; s32 config[7]; u8 pad2C[0x9F8-0x2C];
  u8 stack0[0x1000]; u8 pad19F8[0x318];
@@ -36855,19 +36857,30 @@ s32 fn_8027BAC8(s32);s32 fn_8027BD80(s32);s32 fn_8027BFA4(s32);s32 fn_8027C124(v
 void fn_8027DE08(void*);s32 fn_8027EFFC(void*);s32 fn_8027F368(void*,s32*,s32*);
 s32 fn_80280BE8(s32,s32);s32 fn_80280C78(void*,s32,s32,s32*,s32);
 u64 fn_8028111C(void*);u64 fn_802811F4(void*);void fn_80281310(void*,s64);s32 fn_80286470(s32,s32,s32,s32);
+
     s32 sp10;
     s32 spC;
     s32 sp8;
+    f32 temp_f31;
     s32 temp_r0;
     s32 temp_r28;
+    s32 temp_r27;
+    s32 temp_r31;
     s32 temp_r4;
+    s32 temp_r6;
+    s32 temp_r6_2;
+    s32 temp_r7;
     u64 temp_ret;
+    u64 temp_ret_2;
+    u64 temp_ret_4;
     s32 var_r0;
     s32 var_r0_2;
     s32 var_r0_3;
     s32 var_r3;
     s32 var_r3_2;
-    s32 temp_r27;
+    u32 temp_r30;
+    u32 temp_r5;
+    u64 temp_ret_3;
 
     temp_r27 = M2C_FIELD(arg0,s32*,0x54);
     if (((u32) (temp_r27 - 1) <= 3U) && ((s32) M2C_FIELD(arg0,s32*,0x50) != 0)) {
@@ -36876,33 +36889,35 @@ u64 fn_8028111C(void*);u64 fn_802811F4(void*);void fn_80281310(void*,s64);s32 fn
             temp_r28 = fn_802709D8((s32)arg0, M2C_FIELD(arg0,s32*,0x1FEC)) != 0;
             if ((s32) M2C_FIELD(arg0,s32*,0x64) != 1) {
                 temp_ret = fn_8028111C(arg0);
+                temp_r30 = (u32) (u64) temp_ret;
+                temp_r31 = temp_ret >> 32;
                 if ((u32) (temp_r27 - 2) <= 2U) {
                     fn_80280BE8((s32)arg0, 2);
                     fn_8027DE08(arg0);
                 }
                 var_r3 = M2C_FIELD(arg0,s32*,0x54);
-                switch (var_r3) {
-                case 1:
+                switch (var_r3) {                   /* switch 1; irregular */
+                case 1:                             /* switch 1 */
                     temp_r4 = M2C_FIELD(arg0,s32*,0x58);
                     if (((u32) (temp_r4 - 2) <= 2U) || (temp_r4 == 6)) {
                         var_r3 = 2;
                     }
                     break;
-                case 2:
+                case 2:                             /* switch 1 */
                     var_r3 = fn_8027B6A0(arg0, temp_r28);
                     break;
-                case 3:
+                case 3:                             /* switch 1 */
                     temp_r0 = M2C_FIELD(arg0,s32*,0x58);
                     temp_r28 = var_r3;
-                    switch (temp_r0) {
-                    case 2:
+                    switch (temp_r0) {              /* switch 2; irregular */
+                    case 2:                         /* switch 2 */
                         temp_r28 = 2;
                         break;
-                    case 3:
+                    case 3:                         /* switch 2 */
                         temp_r28 = 3;
                         break;
-                    case 4:
-                    case 6:
+                    case 4:                         /* switch 2 */
+                    case 6:                         /* switch 2 */
                         if ((s32) M2C_FIELD(arg0,s32*,0xA54) == 0) {
                             var_r0 = 1;
                         } else if ((s32) M2C_FIELD(arg0,s32*,0xA30) == 0) {
