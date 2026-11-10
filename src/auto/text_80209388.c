@@ -2914,7 +2914,7 @@ void fn_802105AC(VarObj802105AC *arg0) {
     void fn_8000CD34(s32, s32, s32);
     void fn_802143DC(s32, s32, s32);
     Variant err, value1, out1, value2, out2, empty;
-    s32 id1, sound, a, b, handle, count;
+    s32 id2, id1, sound, a, b, handle, count;
     void *obj;
 #define REL(v) if (&v.obj != NULL) { obj = v.obj; if (obj) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
 
