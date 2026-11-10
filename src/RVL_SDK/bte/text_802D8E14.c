@@ -2485,7 +2485,7 @@ void fn_802DD25C(void *arg0, void *arg1) {
  fn_802D9560(&sp8);
 }
 
-#pragma optimization_level 3
+#pragma optimization_level 4
 #pragma dont_inline on
 void fn_802DD2B4(void *arg0, void *arg1) {
     extern u8 lbl_8041ABA8[], lbl_804D8CA8[];
