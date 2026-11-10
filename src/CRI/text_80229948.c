@@ -8246,7 +8246,7 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
 #pragma push
-#pragma opt_lifetimes off
+#pragma global_optimizer on
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
@@ -15068,7 +15068,7 @@ void fn_80247580(void) {
 }
 
 typedef union { s32 v; s32 a[1]; u8 big[0x1000]; } Count80461348;
-#pragma optimization_level 0
+#pragma optimization_level 1
 #pragma peephole on
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -30281,7 +30281,7 @@ extern "C" s32 fn_8026E334(const void *arg0) {
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
     extern u8 lbl_80415030[];
-    s32 result;
+    struct Res8026E334 { s32 value; } result;
     s32 pos[7];
     s32 len;
     s32 hi;
@@ -30303,11 +30303,11 @@ extern "C" s32 fn_8026E334(const void *arg0) {
         M2C_FIELD(*(void **)obj, void (**)(void *, void *), 0x24)(obj, lbl_80415030 + 4);
     }
     if (fn_8027E748((s32)arg0, 6) == 0) {
-        result = 0;
+        result.value = 0;
         goto end;
     }
     if (fn_802709D8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B8)) == 1) {
-        result = 0;
+        result.value = 0;
         goto end;
     }
     vt = M2C_FIELD(arg0, void **, 0x20AC);
@@ -30316,17 +30316,17 @@ extern "C" s32 fn_8026E334(const void *arg0) {
     a = pos[0];
     b = pos[1];
     if (r != 0) {
-        result = r;
+        result.value = r;
         goto mid;
     }
     ofs = b;
     M2C_FIELD(vt, void (**)(void *, s32, s32, s32 *), 0x3C)((void *)arg0, a, b, &len);
     r = fn_802704A8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B4), len);
-    result = 0;
+    result.value = 0;
     if (r != 0) {
-        result = r;
+        result.value = r;
     }
-    if (result != 0) {
+    if (result.value != 0) {
         goto mid;
     }
     {
@@ -30363,7 +30363,7 @@ end:
         M2C_FIELD(lbl_80415030, void **, 0x8C) = (u8 *)arg0 + 0x9D8;
         M2C_FIELD(*(void **)obj, void (**)(void *, void *), 0x24)(obj, lbl_80415030 + 0x6C);
     }
-    return result;
+    return result.value;
 }
 #pragma cplusplus reset
 
