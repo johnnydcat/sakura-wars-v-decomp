@@ -12955,13 +12955,6 @@ void fn_8019E6A8(void *arg0) {
     }
 }
 
-static inline void fn_8019E710_SetTimer(void *obj, s32 a, s32 b, s32 c, f32 d) {
-    M2C_FIELD(obj, s32 *, 0x64) = a;
-    M2C_FIELD(obj, s32 *, 0x68) = b;
-    M2C_FIELD(obj, s32 *, 0x60) = c;
-    M2C_FIELD(obj, f32 *, 0x6C) = d;
-}
-
 void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern const char lbl_803C2878[];
@@ -17799,8 +17792,8 @@ s32 rot[4];
 struct Quat offset,t0,t1,t2;
 struct Quat trans1,scale1,trans2,scale2,scale3;
 f32 length,radius,alpha;
-u8 *part=(u8*)((u32)lbl_8056FFBC+0x2f88);
-const f32 *angles=(const f32*)((u32)lbl_8056FFBC+0x2fac);
+u8 *part=(u8*)lbl_8056FFBC+0x2f88;
+f32 *angles=(f32*)((u8*)lbl_8056FFBC+0x2fac);
 void *m;
 fn_803A1240(&t0,(s32)part+0x10,(s32)part);
 direction=t0;
