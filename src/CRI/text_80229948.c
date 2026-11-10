@@ -523,7 +523,7 @@ return (f32)(u->d-lbl_803CC7C0);
 #pragma pop
 extern const f64 lbl_803CB468[];
 extern const u8 lbl_803CB460[];
-extern u32 lbl_8040C3FC;
+extern __declspec(section ".data") u32 lbl_8040C3FC;
 typedef struct CriMemoryFile41178 { u8 active, state; u8 pad2[2]; s32 block, size, blocks, position, transferred, requested; u8 name[20]; s32 offset, bytes; } CriMemoryFile41178;
 extern s32 lbl_80453658[];
 extern s32 lbl_80453670[];
@@ -15250,6 +15250,7 @@ M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
  u8 *p=base;
  u8 *a,*b,*c;
  s32 i,k,j,state;
+struct {s32 value;} polled;
  u8 flags;
  void *obj;
  void **vt;
@@ -15273,9 +15274,9 @@ M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
  fn_80247510();
  }else if(arg1==0) {
  for(i=0;i<(s8)base[3];p+=4,i++) {
- for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x58)==0)break;
+ for(j=0;j<200;j++)if((polled.value=M2C_FIELD(p,volatile s32*,0x58))==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0xd5));return;}
- for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x68)==0)break;
+ for(j=0;j<200;j++)if((polled.value=M2C_FIELD(p,volatile s32*,0x68))==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0x10b));return;}
  }
  base[1]&=2;
@@ -30285,7 +30286,7 @@ extern "C" s32 fn_8026E334(const void *arg0) {
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
     extern u8 lbl_80415030[];
-    const void *self;
+    s32 self;
     s32 pos[7];
     s32 len;
     s32 hi;
@@ -30300,25 +30301,25 @@ extern "C" s32 fn_8026E334(const void *arg0) {
     s32 b;
     void *vt;
     s32 ofs;
-    register struct Res8026E334 { s32 value; } result;
+    struct Res8026E334 { s32 value; } result;
 
-    self = arg0;
+    self = (s32) arg0;
     obj = lbl_8047726C[0];
     if (obj) {
         M2C_FIELD(lbl_80415030, void **, 0xC) = (void *)self;
         M2C_FIELD(*(void **)obj, void (**)(void *, void *), 0x24)(obj, lbl_80415030 + 4);
     }
-    if (fn_8027E748((s32)self, 6) == 0) {
+    if (fn_8027E748(self, 6) == 0) {
         result.value = 0;
         goto end;
     }
-    if (fn_802709D8((s32)self, M2C_FIELD(self, s32 *, 0x20B8)) == 1) {
+    if (fn_802709D8(self, M2C_FIELD(self, s32 *, 0x20B8)) == 1) {
         result.value = 0;
         goto end;
     }
     vt = M2C_FIELD(self, void **, 0x20AC);
     ofs = 0;
-    r = fn_80270350((s32)self, M2C_FIELD(self, s32 *, 0x20B4), (s32)pos);
+    r = fn_80270350(self, M2C_FIELD(self, s32 *, 0x20B4), (s32)pos);
     a = pos[0];
     b = pos[1];
     if (r != 0) {
@@ -30327,7 +30328,7 @@ extern "C" s32 fn_8026E334(const void *arg0) {
     }
     ofs = b;
     M2C_FIELD(vt, void (**)(void *, s32, s32, s32 *), 0x3C)((void *)self, a, b, &len);
-    r = fn_802704A8((s32)self, M2C_FIELD(self, s32 *, 0x20B4), len);
+    r = fn_802704A8(self, M2C_FIELD(self, s32 *, 0x20B4), len);
     result.value = 0;
     if (r != 0) {
         result.value = r;
@@ -30348,15 +30349,15 @@ extern "C" s32 fn_8026E334(const void *arg0) {
 mid:
     next = M2C_FIELD(self, s32 *, 0x20B8);
     cur = M2C_FIELD(self, s32 *, 0x20B4);
-    if (fn_802709A0((s32)self, next) != 1 && fn_802709A0((s32)self, cur) == 1
+    if (fn_802709A0(self, next) != 1 && fn_802709A0(self, cur) == 1
         && fn_80230D1C(*M2C_FIELD(self, void ***, 0x20AC)) == 3) {
-        fn_80270988((s32)self, next, 1);
+        fn_80270988(self, next, 1);
     }
-    fn_8026EC24((s32)self, ofs);
+    fn_8026EC24(self, ofs);
     fn_8026ED68((void *)self);
     vt = M2C_FIELD(self, void **, 0x20AC);
     h = M2C_FIELD(vt, void **, 0);
-    r = fn_8027E748((s32)self, 0x1B);
+    r = fn_8027E748(self, 0x1B);
     if (M2C_FIELD(vt, s32 *, 0x44) != r) {
         M2C_FIELD(vt, s32 *, 0x44) = r;
         fn_802316D0(h, r);
