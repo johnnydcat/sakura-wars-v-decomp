@@ -3405,7 +3405,7 @@ void fn_802DF84C(u8 *arg0) {
 void fn_802DF8D8(u8 *arg0) {
 void *fn_802E0E18();s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
 s32 fn_8021864C(void*,void*,s32);void *memcpy(void*,const void*,u32);
-u8 *p=lbl_804D8ED8+0x34;u16 mask,value,handle;u8 *q;u32 i;u8 version;u32 allowed,supported;void *dev;
+u8 *p=lbl_804D8ED8+0x34;u32 mask;u8 *q;u16 value,handle;u32 i;u8 version;u32 allowed,supported;void *dev;
 if(arg0[0]==0) {
 handle=arg0[1]+(arg0[2]<<8);
 for(i=0;i<4;i++,p+=0x11C) {
@@ -3413,9 +3413,9 @@ if(p[0x119] && *(u16*)p==handle) {
 p[0x110]=arg0[3];p[0x111]=arg0[4];p[0x112]=arg0[5];p[0x113]=arg0[6];p[0x114]=arg0[7];p[0x115]=arg0[8];p[0x116]=arg0[9];p[0x117]=arg0[10];
 dev=fn_802E0E18(handle);if(dev)memcpy((u8*)dev+0x77,p+0x110,8);
 supported=*(u16*)(lbl_804D8ED8+0x654);version=lbl_804D8ED8[0x636];allowed=supported&0xCC18;mask=allowed&~0x3306;
-if(version>=3) mask=allowed|(supported&0x3306);
-if(lbl_804D8ED8[0x27C0]>=4)fn_802D87A0((void*)0xD0003,lbl_8041B6B0,mask);
-if((u8)fn_802EBFD8(*(u16*)p,mask))*(u16*)(p+2)=mask;
+if(version>=3) mask=(u16)(allowed|(supported&0x3306));
+if(lbl_804D8ED8[0x27C0]>=4)fn_802D87A0((void*)0xD0003,lbl_8041B6B0,(u16)mask);
+if((u8)fn_802EBFD8(*(u16*)p,(u16)mask))*(u16*)(p+2)=mask;
 if(*(u16*)(lbl_804D8ED8+0x4C4))fn_802DF548(p+8,(u16*)(lbl_804D8ED8+0x4C4));
 value=*(u16*)(lbl_804D8ED8+0x4C6);q=BtmFindConnection802DFC58(p+8);
 if(q){*(u16*)(q+0x10E)=value;if(!q[0x11A])fn_802ED4D8(*(u16*)q,value);}
@@ -6226,11 +6226,6 @@ return n;
 }
 #pragma push
 #pragma peephole off
-static inline BOOL fn_802E6084_isActive(s32 v) {
-    if (v >= 7) return FALSE;
-    if (v >= 2) return TRUE;
-    return FALSE;
-}
 s32 fn_802E6084(void) {
 extern u8 lbl_804D8ED8[];
 u8 *p=lbl_804D8ED8;
@@ -6239,10 +6234,11 @@ s32 v;
 s32 i;
 for(i=0;i<3;i++,p+=0x34){
 v=M2C_FIELD(p,u16*,0x185C);
-if(v<7) { if(2<=v) goto inc; }
-continue;
-inc:
-n++;
+switch (v < 7) {
+case 1:
+    if (2 <= v) n++;
+    break;
+}
 }
 return n;
 }
@@ -16656,10 +16652,8 @@ void fn_80300978(u32 handle, u16 *arg1) {
             fn_802D87A0((void *) 0xA0001, msg + 0x138, handle);
         }
     } else if (*arg1 == 0) {
-        u8 flags = M2C_FIELD(conn, u8 *, 1);
-        flags |= 4;
-        M2C_FIELD(conn, u8 *, 1) = flags;
-        if (flags & 2) {
+        u32 flags = M2C_FIELD(conn, u8 *, 1) | 4;
+        if (M2C_FIELD(conn, u8 *, 1) = flags, flags & 2) {
             M2C_FIELD(conn, u8 *, 0) = 3;
             if (M2C_FIELD(conn, u8 *, 1) & 1) {
                 fn_802FF3EC(conn);
