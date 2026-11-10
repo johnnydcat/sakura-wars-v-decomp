@@ -104,6 +104,10 @@ static inline void GXWriteFogReg(u32 value) {
  ((volatile GXWritePipe*)0xCC008000)->word=value;
 }
 #pragma pop
+static inline void GXWriteRasReg(u32 value) {
+ ((volatile GXWritePipe*)0xCC008000)->byte=0x61;
+ ((volatile GXWritePipe*)0xCC008000)->word=value;
+}
 typedef struct GXTexRegs { u32 mode0, mode1, image0, image3, user, format, tlut; u16 load; u8 type, flags; } GXTexRegs;
 typedef struct GXTexRegionRegs { u32 image1, image2; } GXTexRegionRegs;
 static inline u32 GXStageCoord(void *orders, u32 stage) {
@@ -5758,8 +5762,7 @@ extern u8 lbl_80570558;
 extern M2C_UNK lbl_804E6300[24];
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-u32 index, offset;
-s32 result, next;
+s32 index, offset, result, next;
 DVDAsyncRequest *entry, *block;
 char *messages=lbl_804210D0;
 next=lbl_8057055C+1;
@@ -8913,9 +8916,9 @@ void fn_80312F50(void) {
     extern void *__GXData;
     void fn_80313770(void);
     void fn_802D5380(void);
-    void *const gx = __GXData;
 
-    if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
+    if (M2C_FIELD(__GXData, s32 *, 0x5FC) == 0) {
+    } else {
         fn_80313770();
     }
     *(volatile s32 *)0xCC008000 = 0;
@@ -9756,12 +9759,15 @@ M2C_FIELD(gx,u16*,2)=0;
 #pragma opt_lifetimes off
 void fn_803146F0(void) {
     extern void *__GXData;
+    u32 reg1 = 0x560003FF;
+    u32 reg0 = 0x550003FF;
     void *gx;
-    *(volatile u8 *)0xCC008000 = 0x61;
-    *(volatile u32 *)0xCC008000 = 0x550003FF;
+
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg0;
     gx = __GXData;
-    *(volatile u8 *)0xCC008000 = 0x61;
-    *(volatile u32 *)0xCC008000 = 0x560003FF;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg1;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 #pragma opt_lifetimes reset
@@ -11428,24 +11434,29 @@ s32 fn_80316D60(void) {
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma dont_inline on
-#pragma scheduling 750
+#pragma dont_inline on
 void fn_80316E10(s32 arg0, s32 arg1) {
     extern void *__GXData;
     void fn_80313770(void);
     void fn_80313B40(void);
-    s32 *gx = *(s32 *const *)&__GXData;
+    void *gx;
+    s32 a1;
+    s32 a0;
 
-    if (gx[0x5FC / 4]) {
+    gx = __GXData;
+    a1 = arg1;
+    a0 = arg0;
+    if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
-    if (!gx[0]) {
+    if (M2C_FIELD(gx, s32 *, 0) == 0) {
         fn_80313B40();
     }
     *(volatile u8 *)0xCC008000 = 0x40;
-    *(volatile s32 *)0xCC008000 = arg0;
-    *(volatile s32 *)0xCC008000 = arg1;
+    *(volatile s32 *)0xCC008000 = a0;
+    *(volatile s32 *)0xCC008000 = a1;
 }
-#pragma scheduling reset
+#pragma dont_inline off
 void fn_80316E90(void) {
  extern void *__GXData;
  void *gx;
@@ -11535,10 +11546,9 @@ asm M2C_UNK fn_80316FA0(M2C_UNK *arg0, M2C_UNK arg1) {
 #pragma scheduling off
 void fn_80316FF0(const f32 *arg0, u32 arg1) {
     const __vec2x32float__ *src = (const __vec2x32float__ *)arg0;
-    volatile __vec2x32float__ *dst;
+    volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)0xCC008000;
     *(volatile u8 *)0xCC008000 = 0x10;
     *(volatile u32 *)0xCC008000 = (arg1 * 3 + 0x400) | 0x80000;
-    dst = (volatile __vec2x32float__ *)0xCC008000;
     {
     f32 f;
     __vec2x32float__ e;
@@ -11720,14 +11730,12 @@ void fn_80317280(s32 arg0, s32 arg1) {
 #pragma global_optimizer off
 void fn_803172C0(u32 arg0) {
     extern void *__GXData;
-    u32 command;
-    void *gx;
+    u16 *flag;
     *(volatile u8 *)0xCC008000 = 0x10;
-    command = 0x1005;
-    gx = __GXData;
-    *(volatile u32 *)0xCC008000 = command;
+    flag = (u16 *)__GXData + 1;
+    *(volatile u32 *)0xCC008000 = 0x1005;
     *(volatile u32 *)0xCC008000 = arg0;
-    M2C_FIELD(gx, u16 *, 2) = 1;
+    *flag = 1;
 }
 #pragma global_optimizer reset
 #pragma global_optimizer off
