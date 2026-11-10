@@ -31,7 +31,7 @@ extern "C" f32 fn_80381560(s32);
 #pragma cplusplus off
 typedef struct { u32 v[8]; } Params673B4;
 static inline u32 SwapOffset6E3B4(u32 b) {
- return (b>>24) | ((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U);
+ return ((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U | (b>>24));
 }
 static inline u32 SwapSize6E3B4(u32 a) {
  return (((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U)));
