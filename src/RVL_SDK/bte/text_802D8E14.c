@@ -16065,7 +16065,7 @@ if(len) {if(len>16U){fn_80300DD4(arg0,5);return;}fn_802FF2BC(arg0,len,p+1);retur
 M2C_FIELD(arg0,u8*,0x474)=2;fn_802FF6A8(arg0,(void *)len,0);
 }
 #pragma opt_common_subs reset
-typedef const u16 Arg80301E00;
+typedef u16 Arg80301E00;
 void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
  void fn_80300DD4(ConnEntry*,u16);
  void *fn_802D5BC0(s32);
