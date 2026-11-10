@@ -2670,7 +2670,7 @@ void fn_8031B830(void) {
     }
 }
 
-typedef M2C_UNK Ret8031CBB0;
+typedef void Ret8031CBB0;
 
 void fn_8031B8A0(void) {
     M2C_UNK OSRegisterVersion(s32);
