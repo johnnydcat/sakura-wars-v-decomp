@@ -15388,8 +15388,8 @@ M2C_UNK fn_802FD26C(void *arg0) {
  fn_802D8E00((u8 *)arg0+0x70);
 }
 
+M2C_UNK fn_802F9564(M2C_UNK, M2C_UNK, s16 *);
 static inline void fn_802FD2C4_send(void *p, s32 ev) {
-    M2C_UNK fn_802F9564(M2C_UNK, M2C_UNK, s16 *);
     M2C_FIELD(p, u8 *, 0x74) = 0;
     fn_802F9564((s32)p, ev, 0);
 }
