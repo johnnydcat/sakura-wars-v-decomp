@@ -5984,6 +5984,7 @@ fn_802E5378(3,13,arg0,0);
 
 #pragma push
 #pragma opt_propagation off
+#pragma scheduling 7450
 void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
     extern u8 lbl_804D8ED8[];
     s32 fn_8021864C(void *, void *, s32);
@@ -11394,11 +11395,10 @@ if(((u8*)arg0)[0x41] && M2C_FIELD(arg0,u16*,0x4c)<=M2C_FIELD(arg0,u16*,0x3c)) {
 #pragma opt_lifetimes off
 void fn_802F3C40(u16 arg0, void *arg1) {
  u32 i;
- BteSlot802F3C40 *p;
+ u8 *p;
  u16 quota;
  s32 active=0;
  u16 n;
- u16 lo;
  u8 *base=lbl_804DBFA0;
  s32 count=M2C_FIELD(base,u16*,0x7B8);
  if(count) {
@@ -11406,21 +11406,19 @@ void fn_802F3C40(u16 arg0, void *arg1) {
  if(base[0x64] && base[0xBE]==1) active++;
  if(base[0xC0] && base[0x11A]==1) active++;
  if(base[0x11C] && base[0x176]==1) active++;
- i=0; p=(BteSlot802F3C40 *)(lbl_804DBFA0+8);
+ i=0; p=lbl_804DBFA0+8;
  quota=M2C_FIELD(lbl_804DBFA0,u16*,2)/count+1;
  do {
- if(p->active) {
- if(!active || p->f5A==1) {
- p->f34=quota; p->f36=quota;
- } else {p->f34=3; p->f36=3;}
- n=p->f34*120/100;
- p->f3A=n;
- lo=n>3 ? n-3 : 0;
- p->f3C=lo;
- p->f3E=n+2;
- if(lbl_804DBFA0[0]>=5) fn_802D8840((void*)0x80004,lbl_8041E768,(u16)i,p->f5A,p->f36,p->f3A,p->f3C,p->f3E);
+ if(p[0]) {
+ if(!active || p[0x5A]==1) {
+ M2C_FIELD(p,u16*,0x34)=quota; M2C_FIELD(p,u16*,0x36)=quota;
+ } else {M2C_FIELD(p,u16*,0x34)=3; M2C_FIELD(p,u16*,0x36)=3;}
+ n=M2C_FIELD(p,u16*,0x3A)=M2C_FIELD(p,u16*,0x34)*120/100;
+ M2C_FIELD(p,u16*,0x3C)=n>3 ? n-3 : 0;
+ M2C_FIELD(p,u16*,0x3E)=n+2;
+ if(lbl_804DBFA0[0]>=5) fn_802D8840((void*)0x80004,lbl_8041E768,(u16)i,p[0x5A],M2C_FIELD(p,u16*,0x36),M2C_FIELD(p,u16*,0x3A),M2C_FIELD(p,u16*,0x3C),M2C_FIELD(p,u16*,0x3E));
  }
- i++;p++;
+ i++;p+=0x5C;
  }while(i<4);
  }
 }
@@ -16598,8 +16596,7 @@ fn_802D87A0((void*)0xa0003,lbl_8041FBD0,*(u16*)(p+0x22));
 #pragma push
 #pragma opt_lifetimes off
 #pragma push
-#pragma opt_common_subs on
-#pragma opt_propagation off
+#pragma optimization_level 3
 void fn_803006AC(u16 handle, u32 reason) {
     ConnEntry *fn_80301CC4(u32);
     void fn_80301DC8(ConnEntry *);
@@ -16611,7 +16608,12 @@ void fn_803006AC(u16 handle, u32 reason) {
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xa0001, msg + 0xB0, handle);
     } else if (reason == 0 && conn->state == 1) {
-        fn_802F16D4(handle, (conn->state = 2, &lbl_804DCBA0[0]));
+        u8 *p = &conn->state;
+        u8 *bte;
+        u8 st = 2;
+        bte = lbl_804DCBA0;
+        *p = st;
+        fn_802F16D4(handle, bte);
         if (lbl_804DCBA0[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
     } else {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87C0((void *)0xa0001, msg + 0x108, reason, conn->handle);
