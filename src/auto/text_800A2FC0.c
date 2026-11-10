@@ -18245,7 +18245,7 @@ extern "C" s32 fn_800C6EC8(void *arg0);
 extern "C" s32 fn_800C6EC8(void *arg0) {
     extern s32 lbl_8056FE9C, lbl_8056FEA0;
     extern F32_71F78 lbl_80571F78;
-    void *group, *item, *entry, *tmp, *g2, *data;
+    void *group, *item, *entry, *tmp, *data;
     f32 save;
     s32 flag, index, key, idx;
 
@@ -18354,8 +18354,8 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
             break;
         case 12:
             index = M2C_FIELD(data, s32 *, 0x14);
-            g2 = ScnElem1C(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(arg0, s32 *, 0x48));
-            key = (s32)ScnElem18(g2, index);
+            tmp = ScnElem1C(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(arg0, s32 *, 0x48));
+            key = (s32)ScnElem18(tmp, index);
             idx = fn_800C7494(arg0, (void *)key);
             if (idx >= 0) {
                 M2C_FIELD(M2C_FIELD(arg0, void ***, 0x74)[idx], u32 *, 4) |= 0x8000000;
@@ -33721,7 +33721,7 @@ extern "C" void fn_800E8B40(PotPage *arg0)
   M2C_UNK fn_8000CD34(s32, s32, s32);
   extern const f32 lbl_805722C0;
   extern char lbl_803BB9F8[];
-  static s32 lbl_8056FEF8;
+  extern s32 lbl_8056FEF8;
   char buf[64];
   void *p;
   s32 bits;
@@ -36503,7 +36503,7 @@ s32 fn_800BA140(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
             advance = lbl_80571E40;
             break;
         case 1:
-            advance = (lineHeight - h) * lbl_80571E54;
+            advance = (lineHeight - h) / 2.0f;
             break;
         case 2:
             advance = lineHeight - h;
@@ -36562,7 +36562,7 @@ s32 fn_800BA140(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
                         offsetY = lbl_80571E40;
                         break;
                     case 1:
-                        offsetY = (M2C_FIELD(entry, f32 *, 8) - h) * lbl_80571E54;
+                        offsetY = (M2C_FIELD(entry, f32 *, 8) - h) / 2.0f;
                         break;
                     case 2:
                         offsetY = M2C_FIELD(entry, f32 *, 8) - h;
@@ -36573,18 +36573,16 @@ s32 fn_800BA140(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
                         color = M2C_FIELD(glyph, u32 *, 0x18);
                         color = (color & 0xFFFFFF) | ((((color >> 24) * alpha + 0xFF) << 16) & 0xFF000000);
                         for (col = 0; col < 3; col++) {
-                            tp = tbl + col;
                             for (row = 0; row < 3; row++) {
-                                if (tp[1] != 0) {
+                                if (tbl[col + row * 3 + 1] != 0) {
                                     if (count + 4 > arg3) {
                                         fn_8000ED4C((char *) (lbl_803B9640 + 0x70));
                                         return count;
                                     }
                                     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
                                         x = (f32) (col - 1) * M2C_FIELD(glyph, f32 *, 0x14)
-                                          + ((M2C_FIELD(arg0, f32 *, 0x24) + M2C_FIELD(arg0, f32 *, 0x2C)) - lineAdvance);
-                                        x = x - offsetY;
-                                        x = x - M2C_FIELD(glyph, f32 *, 4);
+                                          + ((M2C_FIELD(arg0, f32 *, 0x24) + M2C_FIELD(arg0, f32 *, 0x2C)) - lineAdvance)
+                                          - offsetY - M2C_FIELD(glyph, f32 *, 4);
                                         y = (f32) (row - 1) * M2C_FIELD(glyph, f32 *, 0x14)
                                           + (M2C_FIELD(arg0, f32 *, 0x28) + advance);
                                     } else {
@@ -36600,7 +36598,6 @@ s32 fn_800BA140(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
                                         count += 4;
                                     }
                                 }
-                                tp += 3;
                             }
                         }
                     }
@@ -36642,7 +36639,7 @@ s32 fn_800BA140(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     }
 done:
     if (fade >= M2C_FIELD(arg0, f32 *, 0x98)) {
-        return count;
+        fade = lbl_80571E40;
     }
     return count;
 }
