@@ -923,9 +923,10 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     f32 f23;
     f32 vol2;
     f32 sum;
+    f32 fo;
     u8 alpha;
     s32 cur, max;
-    u16 total, count;
+    u16 count, total;
     u8 mode;
 
     if (M2C_FIELD(arg0, u8 *, 0x36) == 0) {
@@ -946,7 +947,8 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     if (count >= total) {
         alpha = M2C_FIELD(arg0, u8 *, 0xA1);
     } else {
-        alpha = M2C_FIELD(arg0, u8 *, 0xA0) + count * (M2C_FIELD(arg0, u8 *, 0xA1) - M2C_FIELD(arg0, u8 *, 0xA0)) / total;
+        u8 a0 = M2C_FIELD(arg0, u8 *, 0xA0);
+        alpha = a0 + count * (M2C_FIELD(arg0, u8 *, 0xA1) - a0) / total;
     }
     fade *= alpha / lbl_80575048;
     vol = lbl_80575044;
@@ -967,7 +969,18 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     }
     sum = lbl_80575040;
     sum += (f32)(M2C_FIELD(arg0, s32 *, 0xA8) - M2C_FIELD(arg0, s32 *, 0xAC));
-    sum += SoundFadeOffset(arg0);
+    if (M2C_FIELD(arg0, f32 *, 0x84) == 0.0f) {
+        fo = 0.0f;
+    } else {
+        s32 c = M2C_FIELD(arg0, s32 *, 0x88);
+        s32 e = M2C_FIELD(arg0, s32 *, 0x8C);
+        if (c >= e) {
+            fo = 0.0f;
+        } else {
+            fo = M2C_FIELD(arg0, f32 *, 0x84) * (f32)(e - c) / (f32)e;
+        }
+    }
+    sum += fo;
     sum += M2C_FIELD(arg0, f32 *, 0x80);
     if (M2C_FIELD(arg0, u8 *, 0x34) == 0) {
         sum += pitch;
@@ -2191,7 +2204,9 @@ void fn_8029D1C0(s32 arg0) {
 
 s32 fn_8029E1F0(s32, u8 **, void *, void *, s32);
 static inline u8 SeqReadByte8029D1D0(void *track) {
- return *M2C_FIELD(track,u8**,0x20)++;
+ u8 *p = M2C_FIELD(track,u8**,0x20);
+ M2C_FIELD(track,u8**,0x20) = p + 1;
+ return *p;
 }
 #pragma dont_inline off
 #pragma cplusplus on
