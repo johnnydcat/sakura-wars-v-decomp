@@ -1,6 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+typedef f32 F32C801C;
 typedef struct VTable801C8D28 { u8 pad[0x60]; void (*call)(void *); } VTable801C8D28;
 static inline u32 SdbEntry801C0458(s32 idx) {
     extern s32 lbl_8056FF68;
@@ -14412,7 +14413,7 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     void *obj;
 
     fn_801A0730(arg0);
-    if (!self->ready) {
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 1)) {
         self->state = 0;
         self->failed = 1;
         return 0;
@@ -14428,9 +14429,13 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     }
     self->child = (ActorVt *) obj;
     self->v114 = arg1;
-    self->v118 = fn_80012054(arg1);
-    self->busy = 1;
-    self->state = 1;
+    {
+        s32 r = fn_80012054(arg1);
+        u32 flags = M2C_FIELD(arg0, u32 *, 4);
+        self->v118 = r;
+        self->state = 1;
+        M2C_FIELD(arg0, u32 *, 4) = flags | 0x80000000;
+    }
     return 1;
 }
 #pragma cplusplus reset
@@ -28243,15 +28248,14 @@ Ret801BC2B8 fn_801BC2B8(void *arg0, s32 arg1) {
         break;
     case 0x26: case 0x2D: case 0x34: case 0x3B: case 0x42: case 0x49: case 0x50: case 0x57: case 0x5E: case 0x61:
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) == arg0) {
-            return;
+            break;
         }
         if (M2C_FIELD(arg0, s32 *, 0x54) & 2) {
             fn_801CBD98(arg0);
         }
         break;
-    default:
-        break;
     }
+    return;
 }
 
 void fn_801BC388(void *arg0, s32 arg1) {
@@ -30099,21 +30103,17 @@ typedef struct {
 #pragma cplusplus on
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
+    u32 ib;
     s32 var_r3;
-    u32 a;
-    u32 b;
-    u32 lo;
-    u32 hi;
-    u32 idx;
+    u32 a, b, lo, hi;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
     }
     var_r3 = 0;
-    idx = M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0;
-    a = *(u32 *) (lbl_8056FF68 + idx * 4);
-    idx = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
-    b = *(u32 *) (lbl_8056FF68 + idx * 4);
+    ib = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
+    a = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4);
+    b = *(u32 *) (lbl_8056FF68 + ib * 4);
     lo = a & 0xF;
     hi = (a >> 4) & 0xF;
     if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
