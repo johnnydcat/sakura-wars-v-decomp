@@ -47813,7 +47813,6 @@ void fn_80148CE8(void *arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma global_optimizer off
-static inline s32 EntryBase48D34(u8 *e) { return M2C_FIELD(e,s32*,0xC)+M2C_FIELD(e,s32*,0x14)*2; }
 extern "C" void fn_80148D34(void *arg0) {
 s32 fn_8014924C(void*,s32,s32);
 void fn_80165394(void*,s32,s32,s32,f32,f32);
