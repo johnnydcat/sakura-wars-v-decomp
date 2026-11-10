@@ -32847,10 +32847,6 @@ void fn_8012C130(s32 arg0) {
 }
 
 #pragma push
-#pragma always_inline on
-static inline int NeqU32_12C16C(u32 b, u32 a) { return b != a; }
-#pragma pop
-#pragma push
 #pragma scheduling 750
 void fn_8012C16C(void *arg0)
 {
