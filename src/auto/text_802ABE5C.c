@@ -2100,7 +2100,7 @@ void fn_802AF410(void *arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     void fn_802AC980(void *);
     void fn_802ACA20(void *);
-    M2C_UNK fn_802ACCB0(void *);
+    Ret802ACCB0 fn_802ACCB0(void *);
     void **it;
     void **end;
     void **cur;
