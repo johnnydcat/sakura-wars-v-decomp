@@ -31693,9 +31693,9 @@ M2C_UNK fn_801C3858(void *arg0) {
 }
 
 void fn_801C3994(void *arg0, f32 farg0, f32 farg1) {
-    extern f32 lbl_80573868;
-    extern f32 lbl_8057386C;
-    extern f32 lbl_80573874;
+    extern F32C801C lbl_80573868;
+    extern F32C801C lbl_8057386C;
+    extern F32C801C lbl_80573874;
 
     if (farg1 <= lbl_80573874) {
         f32 zero = lbl_8057386C;
