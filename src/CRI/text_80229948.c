@@ -14221,7 +14221,7 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  HookState *state=&lbl_80460E38;
  s32 result;
  if(state->callbacks[0].fn) {
- state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
+ state->callbacks[0].fn(lbl_80460E48[1]);
  if(state->depth==0) state->state=1;
  ++state->depth;
  }
@@ -14232,7 +14232,7 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
  state->state=0;
  }
- state->callbacks[1].fn(((HookCallback *)lbl_80460E48)[1].arg);
+ state->callbacks[1].fn(lbl_80460E48[3]);
  }
  return result;
 }
@@ -39280,7 +39280,7 @@ void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 
 #pragma opt_propagation off
 void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
- s32 a, b, u, t, remainder;
+ s32 a, u, b, t, remainder;
  a = 60000;
  a /= arg4;
  b = 1000;
@@ -40113,7 +40113,7 @@ static inline u64 GetFallbackTime802811F4(void) {
 extern u64 lbl_8048A000;
 extern u8 lbl_80477270[804];
 lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8);
-return (u64)M2C_FIELD(lbl_80477270,s32 *,0x19C) * M2C_FIELD(lbl_80477270,s32 *,0x1AC);
+return M2C_FIELD(lbl_80477270,s32 *,0x19C);
 }
 u64 fn_802811F4(void *arg0) {
 s32 fn_802868B4(void);
