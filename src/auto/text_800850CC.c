@@ -32,16 +32,7 @@ static inline f32 VariantFloat(const Variant *v) {
  if(v->type==1) return v->value.f;
  return lbl_805719D0;
 }
-static inline s32 VariantIntAt(void *p, s32 t, s32 v) {
- if(M2C_FIELD(p,s32*,t)==0) return M2C_FIELD(p,s32*,v);
- if(M2C_FIELD(p,s32*,t)==1) return (s32)M2C_FIELD(p,f32*,v);
- return 0;
-}
-static inline f32 VariantFloatAt(void *p, s32 t, s32 v) {
- if(M2C_FIELD(p,s32*,t)==0) return (f32)M2C_FIELD(p,s32*,v);
- if(M2C_FIELD(p,s32*,t)==1) return M2C_FIELD(p,f32*,v);
- return lbl_805719D0;
-}
+
 
 void fn_800850CC(void *arg0) {
     s32 fn_80095D1C(s32);
@@ -381,8 +372,8 @@ void fn_80085CAC(void *arg0) {
 void fn_80085F38(void *arg0) {
  s32 fn_80095D1C(s32); void *fn_8007F9D4(s32,s32); void *fn_8007FA0C(s32,void*,s32);
  M2C_UNK fn_8009AE54(s32,Variant*); M2C_UNK fn_8037D0E8(void*,M2C_UNK);
- Variant v; s32 manager; void *self; s32 id; void *obj; void *node; void *child; s32 count; s32 side; f32 amount;
- self=arg0;
+ Variant v; s32 manager; s32 self; s32 id; void *obj; void *node; void *child; s32 count; s32 side; f32 amount;
+ self=(s32)arg0;
  if(M2C_FIELD(self,s32*,0x10)<4) {
  obj=M2C_FIELD(self,void**,0x54);
  M2C_FIELD(self,s32*,0x50)=0; M2C_FIELD(self,s32*,0x60)=0;
