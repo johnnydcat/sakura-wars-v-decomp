@@ -405,16 +405,21 @@ static inline void *TableEntry_801D76C8(s32 *base, s32 index) {
 
 #pragma global_optimizer on
 void fn_801D76C8(void *arg0) {
-    extern s32 lbl_803C5058[];
+    static const s32 colorsA[7] = {0xFFEEBA31, 0xFF71DF5E, 0xFF55E3E4, 0xFF55E3E4, 0xFF55E3E4, 0xFF4D96F9, 0xFF594FE1};
+    static const s32 colorsB[7] = {0xFFFFFF9E, 0xFFC8FFDB, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFCFFFFF, 0xFFDBEAFF};
+    static const s32 flags[8] = {1, 1, 1, 0, 0, 1, 1, 0};
     extern f32 lbl_80573BF8;
-    f32 scale = lbl_80573BF8;
     Config801D76C8 *config = (Config801D76C8 *)((u8 *)arg0 + 0x48);
+    const s32 *a = colorsA;
+    const s32 *b = colorsB;
+    const s32 *c = flags;
+    f32 scale = lbl_80573BF8;
 
     config->count = 7;
-    config->first = TableEntry_801D76C8(lbl_803C5058, 0);
-    config->second = TableEntry_801D76C8(lbl_803C5058, 7);
+    config->first = (void *)a;
+    config->second = (void *)b;
     config->color = 0xC0222D34;
-    config->third = TableEntry_801D76C8(lbl_803C5058, 14);
+    config->third = (void *)c;
     config->scale = scale;
 }
 #pragma global_optimizer reset
@@ -423,18 +428,11 @@ void fn_801D76C8(void *arg0) {
 void fn_801D7708(void *arg0) {
     extern F32_80573BE0 lbl_80573BE0;
     extern u32 lbl_8043B210[];
-    f32 z;
     f32 t;
-    f32 frames;
-    f32 v;
 
-    frames = (f32)lbl_8043B210[0];
-    t = frames * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
-    z = lbl_80573BE0;
-    v = M2C_FIELD(arg0, f32 *, 0x44) - t;
-    M2C_FIELD(arg0, f32 *, 0x44) = v;
-    if (v < z) {
-        M2C_FIELD(arg0, f32 *, 0x44) = z;
+    M2C_FIELD(arg0, f32 *, 0x44) -= FrameStep_801D7708();
+    if (M2C_FIELD(arg0, f32 *, 0x44) < lbl_80573BE0) {
+        M2C_FIELD(arg0, f32 *, 0x44) = lbl_80573BE0;
     }
     if (M2C_FIELD(arg0, u32 *, 0x4) & 0x8000) {
         t = FrameStep_801D7708();
