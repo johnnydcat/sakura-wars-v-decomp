@@ -5737,4 +5737,3 @@ extern "C" s32 fn_80318040(VItem80318 *arg0, s32 arg1,s32 arg2,s32 arg3,s32 arg4
  }
  return result;
 }
-static inline f32 HBMToFloat_1C150(u16 v) { return v; }
