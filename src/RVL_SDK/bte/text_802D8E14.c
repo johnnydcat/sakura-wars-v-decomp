@@ -15767,17 +15767,7 @@ return status;
 }
 
 #pragma global_optimizer on
-#pragma push
-#pragma dont_inline off
-#pragma opt_common_subs reset
-static inline void BteCopyIdField(u8 *dst, const u8 *src, u32 len) {
-    u32 n = 80; s32 i;
-    if (len < 80U) n = len;
-    for (i = 0; i < (s32)n; i++) dst[i] = *src++;
-}
-
-#pragma scheduling 604
-u16 fn_802FE030(BteRec802FE030 arg0, s32 *arg1) {
+u16 fn_802FE030(void *arg0, s32 *arg1) {
 u8 *fn_802FE718(u32);
 u8 *fn_802FE774(u8*,u16,u16);
 M2C_UNK memset(void*,s32,s32);
@@ -15797,7 +15787,6 @@ attr=fn_802FE774(rec,257,257);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(at
 attr=fn_802FE774(rec,10,10);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((SdpDeviceIdResult*)arg0)->documentation[i]=*p++;}
 }else *arg1=0;return status;
 }
-#pragma pop
 u8 fn_802FE4E0(u8 arg0) {
     if (arg0 != 0xFF) {
         lbl_804DCBA0[0x4630] = arg0;
