@@ -779,7 +779,7 @@ extern "C" void fn_8014ADEC(void *arg0) {
     ret |= fn_8014AF38(arg0, 2);
     M2C_FIELD(arg0, s32 *, 4) &= ~8;
     if (ret != 0 && fn_8019F184() != 5) {
-        fn_801A1818(1, 0, 1, -1, 0.0f);
+        fn_801A1818(1, 0, 1, -1, lbl_80572F14);
     }
     if (lbl_8056FF88 != NULL) {
         p = M2C_FIELD(lbl_8056FF88, void **, 0x80);
