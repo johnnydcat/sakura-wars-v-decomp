@@ -1314,7 +1314,7 @@ typedef struct SiPacket {
     void *callback;
     u8 pad18[8];
 } SiPacket;
-static SiPacket Packet_804F72E0[4];
+SiPacket Packet_804F72E0[4];
 static s64 lbl_804F7360[4];
 static s64 TypeTime_804F7380[4];
 static u8 Alarm_804F73A0[4][0x30];
@@ -16007,10 +16007,10 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     void OSSetAlarm(void *, u64, void *);
     s32 fn_80359B40(s32, void *, s32, void *, s32, void *);
     void fn_80359D50(void *, void *);
-    SiPacket *packet;
     s32 enabled;
+    SiPacket *packet;
     s64 now;
-
+    s64 fire;
 
     packet = &Packet_804F72E0[chan];
     enabled = OSDisableInterrupts();
@@ -16020,12 +16020,12 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     }
     now = __OSGetSystemTime();
     if (delay == 0) {
-        delay = now;
+        fire = now;
     } else {
-        delay = ((s64 *) ((u8 *) Packet_804F72E0 + 0x80))[chan] + delay;
+        fire = lbl_804F7360[chan] + delay;
     }
-    if (now < delay) {
-        OSSetAlarm((u8 *) Packet_804F72E0 + 0xC0 + chan * 0x30, delay - now, fn_80359D50);
+    if (now < fire) {
+        OSSetAlarm(Alarm_804F73A0[chan], fire - now, fn_80359D50);
     } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback)) {
         OSRestoreInterrupts(enabled);
         return 1;
@@ -16036,7 +16036,7 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     packet->input = input;
     packet->inputBytes = inputBytes;
     packet->callback = callback;
-    *(s64 *) packet->pad18 = delay;
+    *(s64 *) packet->pad18 = fire;
     OSRestoreInterrupts(enabled);
     return 1;
 }
