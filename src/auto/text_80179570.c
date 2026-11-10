@@ -42,6 +42,12 @@ static inline void SetColor3_80179C40(void *temp, f32 *a, void *self){
     }else fn_800B15F8(temp,a);
 }
 
+static inline f32 ParamFloat_80179C40(void *p){
+    if(M2C_FIELD(p,s32*,0x10)==0) return (f32)M2C_FIELD(p,s32*,0);
+    else if(M2C_FIELD(p,s32*,0x10)==1) return M2C_FIELD(p,f32*,0);
+    return 0.0f;
+}
+
 void fn_80179570(s32 arg0) {
     M2C_UNK fn_801790A8(s32);
     fn_801790A8(arg0 - 4);
@@ -292,7 +298,6 @@ void fn_80179C40(void *arg0){
  M2C_UNK fn_8016F840(u32,s32);
  M2C_UNK fn_8016F920(u32,s32);
  s32 fn_802158B4(f32);
- void fn_800B15F8(void*,void*);
  void fn_800B167C(void*,void*);
  extern void *lbl_8056FF88,*lbl_8056FFC8;
  extern const f32 lbl_80573290;
@@ -333,21 +338,7 @@ void fn_80179C40(void *arg0){
   else if(M2C_FIELD(arg0,s32*,0x4C)==1)f4=M2C_FIELD(arg0,f32*,0x3C);
   else f4=lbl_80573290;
   a[0]=f2;a[1]=f3;a[2]=f4;a[3]=lbl_805732A0;
-  if(M2C_FIELD(arg0,f32*,0x2D8)==lbl_80573290){
-   M2C_FIELD(temp,f32*,0x30)=a[0];
-   M2C_FIELD(temp,f32*,0x34)=a[1];
-   M2C_FIELD(temp,f32*,0x38)=a[2];
-   M2C_FIELD(temp,f32*,0x3C)=a[3];
-   M2C_FIELD(temp,f32*,0x50)=a[0];
-   M2C_FIELD(temp,f32*,0x54)=a[1];
-   M2C_FIELD(temp,f32*,0x58)=a[2];
-   M2C_FIELD(temp,f32*,0x5C)=a[3];
-   M2C_FIELD(temp,f32*,0x40)=a[0];
-   M2C_FIELD(temp,f32*,0x44)=a[1];
-   M2C_FIELD(temp,f32*,0x48)=a[2];
-   M2C_FIELD(temp,f32*,0x4C)=a[3];
-   M2C_FIELD(temp,s32*,0x6C)=1;
-  }else fn_800B15F8(temp,a);
+  SetColor3_80179C40(temp,a,arg0);
   if(M2C_FIELD(arg0,s32*,0x60)==0)f2=(f32)M2C_FIELD(arg0,s32*,0x50);
   else if(M2C_FIELD(arg0,s32*,0x60)==1)f2=M2C_FIELD(arg0,f32*,0x50);
   else f2=lbl_80573290;
