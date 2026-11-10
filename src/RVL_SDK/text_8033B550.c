@@ -162,7 +162,7 @@ static M2C_UNK Control_804EF140[100];
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
 typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
-extern PlayRecordWork lbl_804EEE20;
+PlayRecordWork lbl_804EEE20;
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
@@ -2957,7 +2957,6 @@ void fn_8033D690(void *arg0) {
     s32 clear=0;
     s8 *p;
     minus=lbl_805754B0; one=lbl_805754B4; lo=lbl_805754B8;
-    p = (s8 *)arg0 + 0x114;
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
     hi=lbl_805754BC;
     zero=lbl_805754A8;
@@ -3014,6 +3013,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0, Vec2D690 *, 0x4ec);
     M2C_FIELD(arg0, u16 *, 0x4fc)=lbl_8056F840;
     M2C_FIELD(arg0, u16 *, 0x138)=clear;
+    p = (s8 *)arg0 + 0x114;
     do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0xf0);
     p=(s8 *)arg0+0x12c;
     do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0x120);
