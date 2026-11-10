@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct WpadWork803407D0 { u8 ch[4][0x578]; f32 mtx[12]; f64 a[4]; f64 b[4]; } WpadWork803407D0;
 #pragma push
 #pragma always_inline on
 static inline s32 EffectivePriorityA0(void *thread) {
@@ -15902,10 +15903,9 @@ void SIInterruptHandler(s32 arg0, s32 arg1) {
  u32 fn_80359390(void);
  s32 SITransfer(s32,void *,s32,void *,s32,void *,s64);
  void GetTypeCallback(s32,s32);
+ u8 *base=(u8 *)Packet_804F72E0;
  u32 reg;
- u8 *base;
  reg=*(volatile u32 *)0xCD006434;
- base=(u8 *)Packet_804F72E0;
  if((reg&0xC0000000U)==0xC0000000U) {
   s32 chan;
   u32 sr;
