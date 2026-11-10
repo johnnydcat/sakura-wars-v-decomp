@@ -15897,6 +15897,26 @@ static inline void SITransferNext(s32 chan) {
   }
  }
 }
+static inline void SITransferNextBase(s32 chan, u8 *base) {
+ s32 fn_80359B40(s32,void *,s32,void *,s32,void *);
+ void fn_8034B0C0(void *);
+ u64 __OSGetSystemTime(void);
+ s32 i;
+ SiPacket *packets=(SiPacket *)base;
+ SiPacket *packet;
+ for(i=0;i<4;++i) {
+  ++chan;
+  chan%=4;
+  packet=&packets[chan];
+  if(packet->chan!=-1 && *(s64 *)packet->pad18<=(s64)((u64 (*)(void))__OSGetSystemTime)()) {
+   if(fn_80359B40(packet->chan,packet->output,packet->outputBytes,packet->input,packet->inputBytes,packet->callback)) {
+    fn_8034B0C0(base+0xC0+chan*0x30);
+    packet->chan=-1;
+   }
+   break;
+  }
+ }
+}
 static inline void SITransferNext2(s32 chan, SiPacket *packets) {
  s32 fn_80359B40(s32,void *,s32,void *,s32,void *);
  void fn_8034B0C0(void *);
