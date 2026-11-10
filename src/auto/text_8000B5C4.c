@@ -32344,18 +32344,11 @@ M2C_FIELD(arg0,f32*,0x38)=M2C_FIELD(arg0,f32*,0x34);
 void fn_80050C8C(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_8036AF3C(s32, void *, f32);
     s32 fn_8036AFF0(void *, void *, s32);
-    s32 fn_80381544(f32);
-    M2C_UNK fn_8039E338(s32, s32, s32);
-    M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
-    M2C_UNK fn_8039E3D0(s32, s32, void *);
     extern const f32 lbl_805714D8;
-    extern const f32 lbl_805714DC;
     f32 *p = arg1;
     u8 mtx[0x30];
     Vec4W_80050C8C t;
     Vec4W_80050C8C s;
-    f32 a5, a6, a7;
-    s32 rz, ry, rx;
     u32 id;
 
     if (SwapF32p_8004747C(&p[0]) >= lbl_805714D8) {
@@ -32363,19 +32356,7 @@ void fn_80050C8C(void *arg0, void *arg1, void *arg2) {
     }
     id = ((u32 *)p)[1];
     fn_8036AFF0(arg2, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24));
-    a7 = SwapF32p_8004747C(&p[7]);
-    rz = fn_80381544(lbl_805714DC * a7);
-    a6 = SwapF32p_8004747C(&p[6]);
-    ry = fn_80381544(lbl_805714DC * a6);
-    a5 = SwapF32p_8004747C(&p[5]);
-    rx = fn_80381544(lbl_805714DC * a5);
-    SetVec4W_80050C8C(&t, SwapF32p_8004747C(&p[2]), SwapF32p_8004747C(&p[3]), SwapF32p_8004747C(&p[4]));
-    fn_8039E338((s32)mtx, (s32)mtx, (s32)&t);
-    fn_8039EA48((s32)mtx, (s32)mtx, rx, ry, rz);
-    SetVec4W_80050C8C(&s, SwapF32p_8004747C(&p[8]), SwapF32p_8004747C(&p[9]), SwapF32p_8004747C(&p[10]));
-    fn_8039E3D0((s32)mtx, (s32)mtx, &s);
-    id = ((u32 *)p)[1];
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void (**)(s32, void *, u32, f32), 0x74)(3, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24), SwapF32p_8004747C(&p[0]));
+    SRTDraw_80050C8C(arg0, mtx, p, &t, &s, SwapAngle_80050C8C(SwapF32p_8004747C(&p[5])), SwapAngle_80050C8C(SwapF32p_8004747C(&p[6])), SwapAngle_80050C8C(SwapF32p_8004747C(&p[7])));
 }
 #pragma opt_lifetimes reset
 
