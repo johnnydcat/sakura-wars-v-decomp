@@ -172,7 +172,7 @@ static inline void ClearGroupList(GroupList *arg0) {
     node=node->next;
     if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
    }
-     if(&group->count!=NULL)fn_802B1800(&group->count,0);
+            if(&group->count)fn_802B1800(&group->count,0);
    }
  fn_802B1960((s32)&arg0->count,(s32)group);
  }
@@ -2960,14 +2960,17 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK fn_8034B500(s32);
     void fn_8034B0C0(void *);
     u8 *obj;
-    s32 level = OSDisableInterrupts();
+    s32 level;
 
-    if ((obj = (u8 *)fn_8034B500(arg0))[7] != 0) {
-        fn_8034B0C0(obj + 0x40);
+    level = OSDisableInterrupts();
+    obj = (u8 *)fn_8034B500(arg0);
+    if (obj[7]) {
+        fn_8034B0C0(&obj[0x40]);
         obj[6] = 0;
     }
     obj[7] = 0;
     OSRestoreInterrupts(level);
+    return;
 }
 
 #pragma dont_inline off
@@ -3213,13 +3216,13 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     fn_80298900();
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
-    M2C_FIELD(arg0, s8 *, 0xCD) = 0;
-    M2C_FIELD(arg0, s8 *, 0xCE) = 0;
+    M2C_FIELD(arg0, u8 *, 0xCD) = FALSE;
+    M2C_FIELD(arg0, u8 *, 0xCE) = FALSE;
     M2C_FIELD(arg0, f32 *, 0xD4) = value1;
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, f32 *, 0xE0) = value2;
     M2C_FIELD(arg0, f32 *, 0xD0) = value1;
-    M2C_FIELD(arg0, s32 *, 0x160) = 0;
+    M2C_FIELD(arg0, void **, 0x160) = NULL;
     M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
     M2C_FIELD(arg0, s16 *, 0xEC) = 0x78;
     M2C_FIELD(arg0, s8 *, 0xEA) = 0x30;
@@ -3233,7 +3236,6 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, void **, 0x100 + i * 4) = NULL;
     }
-#pragma opt_common_subs off
 }
 #pragma opt_common_subs reset
 #pragma opt_common_subs reset
@@ -3580,7 +3582,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  else {
  fn_802A1450(p);
  M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(slot,void**,0x100));
- M2C_FIELD(slot,void**,0x100)=NULL;
+ M2C_FIELD(slot,void**,0x100)=(void *)busy;
  fn_80351AB0(fn_802A7B20()+0x354);
  }
  }
@@ -3847,8 +3849,7 @@ extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
     fn_8029FA60((u8 *) arg0 + 0x110, arg1, arg2);
-    if (arg4 <= 0) {
-    } else {
+    if (arg4 > 0) {
         fn_8029FD30((void *) ((s32) arg0 + 0x110), arg3, arg4);
     }
     M2C_FIELD(arg0, u8 *, 0x289) = 1;
