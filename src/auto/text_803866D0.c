@@ -5628,6 +5628,23 @@ M2C_FIELD(arg1,s32*,0xC)++;
 #pragma scheduling reset
 
 #pragma global_optimizer off
+static inline void RotateAxis80391CBC(f32 *v, const f32 *axis, f32 s, f32 c, f32 *x, f32 *y, f32 *z) {
+    extern const f32 lbl_80575988;
+    f32 t = lbl_80575988 - c;
+    f32 ax = axis[0];
+    f32 ay = axis[1];
+    f32 az = axis[2];
+    f32 tx = t * ax;
+    f32 ty = t * ay;
+    f32 tz = t * az;
+    f32 px = *x;
+    f32 py = *y;
+    f32 pz = *z;
+    v[0] = pz * (s * ay + tx * az) + (px * (tx * ax + c) + py * (-s * az + tx * ay));
+    v[1] = pz * (-s * ax + ty * az) + (py * (ty * ay + c) + px * (s * az + ty * ax));
+    v[2] = pz * (tz * az + c) + (px * (-s * ay + tz * ax) + py * (s * ax + tz * ay));
+}
+
 void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 farg0) {
     f32 fn_8039227C(f32);
     M2C_UNK fn_8039E040(f32 *, f32 *, s32);
@@ -10290,8 +10307,6 @@ typedef struct BlkB8039B500 { u8 pad[0x38]; u32 mode; } BlkB8039B500;
 #pragma global_optimizer on
 void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern s32 lbl_8056EB40[];
-    extern u8 lbl_8056E4A0[];
-    extern u8 lbl_8056E558[];
     s32 v;
     u32 mode;
 
@@ -10299,9 +10314,9 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = lbl_8056EB40[1];
     v = lbl_8056EB40[2];
     *arg2 = v;
-    if (M2C_FIELD(lbl_8056E020, s32 *, 0x5C) != 0) {
-        if (M2C_FIELD(lbl_8056E4A0, u32 *, 0xC) & 1) {
-            mode = M2C_FIELD(lbl_8056E558, u32 *, 0x38);
+    if (M2C_FIELD(BlockE020(0), s32 *, 0x5C) != 0) {
+        if (M2C_FIELD(BlockE020(0x480), u32 *, 0xC) & 1) {
+            mode = M2C_FIELD(BlockE020(0x538), u32 *, 0x38);
             if (mode == 2) {
                 *arg1 = v;
                 *arg0 = v;
@@ -10319,8 +10334,8 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
             *arg2 = v;
             *arg1 = v;
         }
-    } else if (M2C_FIELD(lbl_8056E4A0, u32 *, 0xC) & 1) {
-        mode = M2C_FIELD(lbl_8056E558, u32 *, 0x38);
+    } else if (M2C_FIELD(BlockE020(0x480), u32 *, 0xC) & 1) {
+        mode = M2C_FIELD(BlockE020(0x538), u32 *, 0x38);
         if (mode == 2) {
             *arg1 = v;
             *arg0 = v;
@@ -11376,8 +11391,9 @@ fn_80316660(0,color,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
 #pragma optimization_level 3
 void fn_8039D200(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
+    u32 n = -arg1;
 
-    (&lbl_8056E020[arg0])[1] = arg1 != 0;
+    lbl_8056E020[arg0 + 1] = (n | arg1) >> 31;
 }
 #pragma pop
 #pragma global_optimizer off
@@ -20521,19 +20537,17 @@ s32 tag,attrsize,len;
 u8 *attrs;
 s32 childsize,childlen;
 u8 *tail;
-s32 totalsize,totallen,shift,shift2;
+s32 totalsize,totallen,shift,id,shift2;
 u8 *node,*p;
 p=M2C_FIELD(arg2,u8**,8);
 if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
 p=M2C_FIELD(arg2,u8**,8);
-{
-s32 id=fn_803AE4B4((void*)arg0,p?p+12:lbl_8056FC10);
+id=fn_803AE4B4((void*)arg0,p?p+12:lbl_8056FC10);
 len=fn_803AEB8C((void*)arg0,id);
 tag=(len-1)<<4;
 out=(u8*)arg1+1;
 *(u8*)arg1=tag|15;
 fn_803AEBE8((void*)arg0,out,id,len);
-}
 out+=len;sizepos=out;
 fn_803AEBE8((void*)arg0,out,0,4);
 endpos=out+4;
