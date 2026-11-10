@@ -95,6 +95,13 @@ static inline BOOL isNotReady(s32 arg0) {
     return fn_801C113C(arg0) == 0;
 }
 
+static inline s32 readyLen(s32 arg0) {
+    if (isNotReady(arg0)) {
+        return 4;
+    }
+    return 5;
+}
+
 #pragma cplusplus on
 struct ModelPose152F {
  u8 pad[4];
@@ -3611,13 +3618,12 @@ void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
     }
     div = fn_803819B8(10, arg2 - 1);
     for (i = 0, p = arg1; i < (s16)arg2; i++, p++) {
-        s16 d = (s16)arg3 / div;
-        *p = d;
-        if ((u16)d > 9) {
+        *p = (s16)arg3 / div;
+        if ((u16)*p > 9) {
             fn_8014BF38(arg0, (s32)(lbl_803BFFA0 + 0xEB), i, arg1[i]);
             return;
         }
-        arg3 -= (s16)(div * d);
+        arg3 -= (s16)(div * *p);
         div /= 10;
     }
 }
