@@ -1514,7 +1514,7 @@ s32 fn_802DAAAC(void *arg0,s32 arg1,s32 arg2,s32 arg3,u32 arg4){
 
 void fn_802DAB74(void *arg0) {void *memcpy(void*,const void*,u32);u8 event[0x110];u16 n;fn_802D8E14(event,lbl_804D8B74+0xF8);event[0xFE]=lbl_804D8B74[0xFE];event[0xFF]=lbl_804D8B74[0xFF];event[0x100]=lbl_804D8B74[0x100];if(arg0 && M2C_FIELD(arg0,u16*,0)==0){n=M2C_FIELD(arg0,u16*,2);memcpy(event+6,(u8*)arg0+4,n<32?n:32);event[38]=0;}else event[6]=0;M2C_FIELD(lbl_804D8B74,void(**)(s32,void*),0x50)(2,event);}
 
-#pragma global_optimizer off
+#pragma scheduling 750
 s32 fn_802DAC34(void *arg0,u8 *arg1,u8 *arg2) {
 void fn_802E347C(void *,s32);
 M2C_UNK fn_8021C474(void *,s32,s32);
@@ -1531,10 +1531,10 @@ fn_802D8E14(event,arg0);
 event[0xFE]=arg1[0];event[0xFF]=arg1[1];event[0x100]=arg1[2];
 fn_8021C474(event+6,(s32)arg2,32);
 event[0x26]=0;
-M2C_FIELD(lbl_804D8B74,void (**)(s32,void *),0x50)(2,event);
+(*(void (**)(s32,void *))(lbl_804D8B74+0x50))(2,event);
 return 1;
 }
-#pragma global_optimizer reset
+#pragma scheduling reset
 #pragma global_optimizer on
 
 s32 fn_802DAD64(void) {
@@ -2309,7 +2309,8 @@ void fn_802DCB40(void) {
 }
 
 #pragma global_optimizer off
-void fn_802DCBE4(s32 arg0,u16 arg1,u8 *arg2) {
+typedef u8 *Arg802DCBE4;
+void fn_802DCBE4(s32 arg0,u16 arg1,Arg802DCBE4 arg2) {
 extern u8 lbl_804D8CA8[],lbl_8041ABA8[];
 void fn_802DE3E0(void*,s32,void*);
 void fn_802DEAF0(void*,s32,u16,void*,s32,s32);
@@ -2429,8 +2430,7 @@ void fn_802DD014(u8 *arg0, u8 *arg1) {
     }
 }
 
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_802DD07C(u8 *arg0,u8 *arg1) {
     M2C_UNK memset(void *,s32,s32);
     HidSendResult fn_802EEC9C(u8,s32,u8,s32,s32,s32);
@@ -2451,14 +2451,14 @@ void fn_802DD07C(u8 *arg0,u8 *arg1) {
             (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
         } else *(u16 *)(arg0+0x10)=2;
     } else {
-        void *ev;
-        arg0[0x1A]=1;
-        ev=event;
-        (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,ev);
+        *(u8 *)(arg0+0x1A)=TRUE;
+        (*(void (**)(u8,void *))(lbl_804D8CA8+0x224))(2,event);
     }
     arg0[0x19]=0;
 }
 #pragma pop
+#pragma push
+#pragma opt_lifetimes off
 
 #pragma scheduling 7450
 void fn_802DD1A4(void *arg0,void *arg1) {
