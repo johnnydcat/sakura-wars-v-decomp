@@ -115,7 +115,11 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void fn_80358F10(void *);
 
-f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
+extern f32 lbl_804AA400[];
+#define lbl_804AA410 (lbl_804AA400 + 4)
+#define lbl_804AA420 (lbl_804AA400 + 8)
+#define lbl_804AA430 (lbl_804AA400 + 12)
+#define lbl_804AA440 (lbl_804AA400 + 16)
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
@@ -4171,9 +4175,7 @@ if(changed)fn_802BCB70();
 }
 }
 
-#pragma dont_inline off
-#pragma global_optimizer on
-#pragma opt_strength_reduction off
+#pragma scheduling 7400
 void fn_802C0AB0(void) {
 s32 fn_802D0020(void);s32 fn_802D0500(s32);s32 fn_802D0560(s32);
 void fn_802C26D0(void*,s32);void fn_802C2B90(s32,s32);
@@ -4198,50 +4200,50 @@ if(pending)return;
 if(lbl_80570336==60000){DCInvalidateRange((s32)0x800031A2,1);fn_802CC980((s32)(strings+0x128));fn_802CC980((s32)(strings+0x150),*(u8*)0x800031A2);if((s8)lbl_80570374!=*(u8*)0x800031A2){s32 level=OSDisableInterrupts();lbl_80570374=*(u8*)0x800031A2;OSRestoreInterrupts(level);fn_802D0410((s8)lbl_80570374);}}
 if(SCCheckStatus()==0){fn_802D2D20();if(lbl_80570376){u32 setting=fn_80358F50();u8 v,volume;if(setting<1)setting=1;if(setting>5)setting=5;lbl_8057037D=setting;lbl_8057037C=fn_80359030()==1;lbl_80570378=fn_80358FC0()==1;v=fn_80359090();volume=v;if(v==0)volume=0;if(v>=127)volume=127;lbl_80570377=volume;lbl_80570376=0;}}
 {
-s32 dispatchStatus; u8 *dev; s32 sent; u8 *p; u8 *q; void **slot;u8 *tick;u8 *idle;s32 chan;
+s32 dispatchStatus; struct { u8 *p; } dev; struct { s32 value; } sent; u8 *p; s32 dispatchStatus2; u8 *q; void **slot;u8 *tick;u8 *idle;s32 chan;
 chan=0;slot=lbl_804A6CD0;tick=&lbl_80570338;idle=&lbl_8057033C;
 do{
 p=*slot;
 if(M2C_FIELD(p,s32*,0x8D8)){
-s32 sent2;sent=0;
+s32 sent2;sent.value=0;
 if(*tick==5){WudCommand7200 sendCopy,copy,cmd;u8 address[6];if(WpadPeek0AB0(p+0x5EC,&cmd) && (cmd.command==0x12 || M2C_FIELD(p,s32*,0x840))){copy=cmd;{s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 u64 __OSGetSystemTime(void);s32 fn_802D2AD0(u32);void fn_802E0748(void*);
 M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
-s32 level;dev=*slot;level=OSDisableInterrupts();
-if(dev[0x8C0])dispatchStatus=-2;
+s32 level;dev.p=*slot;level=OSDisableInterrupts();
+if(dev.p[0x8C0])dispatchStatus=-2;
 else{u8 *q=*slot;s32 inner=OSDisableInterrupts();dispatchStatus=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(inner);}
 OSRestoreInterrupts(level);
 if(dispatchStatus==0){void fn_802BFC60(s32,void*);sendCopy=copy;fn_802BFC60(chan,&sendCopy);}
 if(dispatchStatus==-2){
-if((s32)((s64)(__OSGetSystemTime()-M2C_FIELD(dev,u64*,0x908))/(u32)(*(u32*)0x800000F8>>2))>1 && lbl_8057037E){
+if((s32)((s64)(__OSGetSystemTime()-M2C_FIELD(dev.p,u64*,0x908))/(u32)(*(u32*)0x800000F8>>2))>1 && lbl_8057037E){
 u8 *q;s32 h;u8 id;void *src;
-M2C_FIELD(dev,u64*,0x908)=__OSGetSystemTime();
+M2C_FIELD(dev.p,u64*,0x908)=__OSGetSystemTime();
 q=*slot;level=OSDisableInterrupts();h=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(level);
 if(h!=-1){q=*slot;level=OSDisableInterrupts();id=q[0x8C3];OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}
 }}
-if(dispatchStatus==0){WpadPop0AB0(p+0x5EC);sent=1;*tick=0;}}}}
+if(dispatchStatus==0){WpadPop0AB0(p+0x5EC);sent.value=1;*tick=0;}}}}
 *tick=*tick==5?*tick:*tick+1;
 {WudCommand7200 sendCopy,copy,cmd;u8 address[6];
-q=*slot;if(sent)sent2=1;else{
+q=*slot;if(sent.value)sent2=1;else{
 if(WpadPeek0AB0(q+0x160,&cmd)){copy=cmd;{s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 u64 __OSGetSystemTime(void);s32 fn_802D2AD0(u32);void fn_802E0748(void*);
 M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
-s32 level;dev=*slot;level=OSDisableInterrupts();
-if(dev[0x8C0])dispatchStatus=-2;
-else{u8 *q=*slot;s32 inner=OSDisableInterrupts();dispatchStatus=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(inner);}
+s32 level;dev.p=*slot;level=OSDisableInterrupts();
+if(dev.p[0x8C0])dispatchStatus2=-2;
+else{u8 *q=*slot;s32 inner=OSDisableInterrupts();dispatchStatus2=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(inner);}
 OSRestoreInterrupts(level);
-if(dispatchStatus==0){void fn_802BFC60(s32,void*);sendCopy=copy;fn_802BFC60(chan,&sendCopy);}
-if(dispatchStatus==-2){
-if((s32)((s64)(__OSGetSystemTime()-M2C_FIELD(dev,u64*,0x908))/(u32)(*(u32*)0x800000F8>>2))>1 && lbl_8057037E){
+if(dispatchStatus2==0){void fn_802BFC60(s32,void*);sendCopy=copy;fn_802BFC60(chan,&sendCopy);}
+if(dispatchStatus2==-2){
+if((s32)((s64)(__OSGetSystemTime()-M2C_FIELD(dev.p,u64*,0x908))/(u32)(*(u32*)0x800000F8>>2))>1 && lbl_8057037E){
 u8 *q;s32 h;u8 id;void *src;
-M2C_FIELD(dev,u64*,0x908)=__OSGetSystemTime();
+M2C_FIELD(dev.p,u64*,0x908)=__OSGetSystemTime();
 q=*slot;level=OSDisableInterrupts();h=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(level);
 if(h!=-1){q=*slot;level=OSDisableInterrupts();id=q[0x8C3];OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}
 }}
-if(dispatchStatus==0){WpadPop0AB0(q+0x160);sent2=1;}else goto normal_fail;}}
+if(dispatchStatus2==0){WpadPop0AB0(q+0x160);sent2=1;}else goto normal_fail;}}
 else {normal_fail: sent2=0;}
 }}
-if((sent|sent2)==1 || WpadCount0AB0((u8*)*slot+0x160)>0)M2C_FIELD(*slot,s32*,0x8D0)=0;
+if((sent.value|sent2)==1 || WpadCount0AB0((u8*)*slot+0x160)>0)M2C_FIELD(*slot,s32*,0x8D0)=0;
 else if(*idle==5){void fn_802BFC60(s32,void*);WudCommand7200 copy,cmd;cmd.command=0x10;cmd.length=1;M2C_FIELD(*slot,s32*,0x8D0)=0;cmd.data[0]=0;cmd.callback=0;copy=cmd;fn_802BFC60(chan,&copy);}
 *idle=M2C_FIELD(*slot,s32*,0x8D0)?*idle+1:0;
 fn_802C0910(chan);fn_802BFE40(chan);
@@ -4256,9 +4258,7 @@ lbl_80570336=lbl_80570336==(u16)60000?0:lbl_80570336+1;
 fn_802DE38C();
 }
 }
-#pragma opt_strength_reduction reset
-#pragma global_optimizer reset
-#pragma dont_inline reset
+#pragma scheduling reset
 
 #pragma global_optimizer reset
 
