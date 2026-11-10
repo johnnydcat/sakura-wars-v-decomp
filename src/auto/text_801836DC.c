@@ -8609,7 +8609,7 @@ p=fn_801B3780(M2C_FIELD(arg0,void**,0x4C),M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void*
 fn_801A0C20(M2C_FIELD(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x9C):NULL,s32*,0x48),0x22,0,1,-1,lbl_80573440);
 camera=M2C_FIELD(lbl_8056FFBC,void**,0x50);fn_8019CE94(lbl_8056FF88,M2C_FIELD(camera,f32*,0x1B8),M2C_FIELD(camera,f32*,0x1BC));M2C_FIELD(arg0,s32*,0x60)++;
 stage1:
-textId=fn_801CD344(M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x21C),4);
+textId=fn_801CD344((Arg801CD344)M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x21C),4);
 if(!textId || !*(s8*)textId)goto loaded;
 loaderObj=fn_8001787C(0x58);if(loaderObj)loaderObj=fn_801CC8E8(loaderObj,arg0,lbl_803C24B0,textId);
 M2C_FIELD(arg0,void**,0x64)=loaderObj;if(!loaderObj)goto end;
