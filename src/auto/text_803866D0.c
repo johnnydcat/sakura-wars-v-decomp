@@ -723,8 +723,6 @@ static inline u64 SwapU64Local(u64 v) {
     return r.q;
 }
 
-static inline void OrFlags80397450(u32 *dst, u32 a, u32 b) { *dst = a | b; }
-
 static inline u64 SwapU64Ptrs(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -3544,16 +3542,15 @@ void fn_8038D0F4(void) {
 #pragma scheduling 750
 #pragma scheduling 7400
 typedef void Ret8038D124;
+#pragma scheduling 750
 Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-u32 *hdr=(u32*)arg0;
-s32 mode;
-u32 type=*hdr>>28;
-mode=0;
+s32 mode=0;
+u32 type=*(u32*)arg0>>28;
 lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
@@ -3570,11 +3567,10 @@ if(!lbl_80570B34) {
 fn_8038C7AC(arg0,arg1);
 fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
 }
-} else if(*hdr&0x8000) {
+} else if(*(u32*)arg0&0x8000) {
 if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
-#pragma scheduling reset
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -16139,7 +16135,10 @@ M2C_UNK fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
         c.r = *(f32 *) &t[8];
         c.g = *(f32 *) &t[9];
         c.b = *(f32 *) &t[10];
-        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
+        {
+            const Col *cp = &c;
+            M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * cp->g) & 0xFF) << 8) | ((s32)(lbl_80575C38 * cp->r) & 0xFF)) | (((s32)(lbl_80575C38 * cp->a) << 24) | (((s32)(lbl_80575C38 * cp->b) & 0xFF) << 16));
+        }
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[12];
