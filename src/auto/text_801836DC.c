@@ -5428,7 +5428,7 @@ void fn_8018CEA4(void *arg0) {
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
     s32 fn_8039E1C8(s32);
     void fn_801B42C4(void *, s32, s32, s32, s32);
-    void fn_8018D7CC(void *);
+    void fn_8018D7CC();
     extern void *lbl_8056FF40, *lbl_8056FF88, *lbl_8056FFBC;
     extern f32 lbl_805733A8;
     s32 active;
@@ -30075,7 +30075,8 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
     lo = a & 0xF;
     hi = (a >> 4) & 0xF;
-    if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
+    a = b & 0xF;
+    if (lo == a && hi == ((b >> 4) & 0xF)) {
         var_r3 = 1;
     }
     return var_r3;
