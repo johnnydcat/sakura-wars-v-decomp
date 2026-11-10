@@ -6948,9 +6948,10 @@ if(lbl_804D8ED8[0x27c0]>=2) fn_802D87E0((void*)0xd0001,msg+0x85c,base[0x1979],M2
 fn_802EBF38(arg0);
 }
 #pragma scheduling reset
+#pragma auto_inline reset
+#pragma dont_inline reset
 }
 
-#pragma pop
 #pragma global_optimizer reset
 
 void fn_802E8AD0(void *arg0, s32 arg1) {
