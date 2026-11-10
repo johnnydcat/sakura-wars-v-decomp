@@ -18,8 +18,6 @@ static Triple98 lbl_803EB298 = { 1, 1, 1 };
 
 #pragma push
 #pragma use_lmw_stmw on
-#pragma peephole off
-#pragma global_optimizer off
 void fn_80098DB0(void) {
     lbl_803EB120_t.e[0].v = lbl_803EB238;
     lbl_803EB120_t.e[1].v = lbl_803EB244;
