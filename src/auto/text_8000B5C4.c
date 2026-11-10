@@ -37823,7 +37823,7 @@ void fn_8005E2E4(void *arg0) {
 }
 
 void fn_8005E324(void *arg0, void *arg1) {
-    M2C_UNK fn_80022F6C(void *, void *, s32, void *, s32);
+    M2C_UNK fn_80022F6C();
     u32 raw;
     s32 type;
 
