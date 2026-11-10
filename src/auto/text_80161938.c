@@ -9930,22 +9930,19 @@ static inline void fn_80175A34_inline(void *arg0) {
     }
 }
 
-static void fn_80175A44(void *arg0);
-
 #pragma push
 #pragma global_optimizer off
 void fn_80175A34(void *arg0, s32 arg1) {
-    if (arg1 != 0xB) return;
-    fn_80175A44(arg0);
-}
-
-#pragma dont_inline on
-static void fn_80175A44(void *arg0) {
     void fn_80175A60(void *, u32);
     extern void *lbl_8056FF68;
 
-    if (M2C_FIELD(arg0, s32 *, 0x114) == 0) return;
-    fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
+    switch (arg1) {
+    case 0xB:
+        if (M2C_FIELD(arg0, s32 *, 0x114) != 0) {
+            fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
+        }
+        break;
+    }
 }
 #pragma pop
 
