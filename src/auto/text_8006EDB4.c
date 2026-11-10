@@ -13,10 +13,10 @@ typedef struct Table8006EDB4 {
     Entry8006EDB4 a2[2];
     Entry8006EDB4 a3[8];
 } Table8006EDB4;
-static Entry8006EDB4 lbl_8043BB98[8];
-static Entry8006EDB4 lbl_8043BB80[2];
-static Entry8006EDB4 lbl_8043BB40[5];
 static Entry8006EDB4 lbl_8043BB28_0[2];
+static Entry8006EDB4 lbl_8043BB40[5];
+static Entry8006EDB4 lbl_8043BB80[2];
+static Entry8006EDB4 lbl_8043BB98[8];
 
 #pragma use_lmw_stmw on
 void fn_8006EDB4(void) {
