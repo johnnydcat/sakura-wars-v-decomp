@@ -190,15 +190,6 @@ void fn_80214890(s32 arg0, s32 arg1) {
 }
 #pragma scheduling reset
 
-extern void (*lbl_80570048)(s32);
-extern u8 lbl_80570050;
-static inline void SetCallback802148B4(u8 **out, void (*cb)(s32)) {
-    void fn_80214E88(void);
-    *out = &lbl_80570050;
-    lbl_80570048 = cb;
-    fn_80214E88();
-}
-
 #pragma scheduling on
 #pragma scheduling on
 #pragma opt_lifetimes off
