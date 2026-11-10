@@ -1,10 +1,14 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline u32 PackTevColor803161D0(u32 id, u32 low, u32 high) {
  u32 reg = id << 24;
  reg = __rlwimi(reg,low,16,21,31);
  return __rlwimi(reg,high,12,9,19);
 }
+#pragma pop
 typedef const void *Arg8030BA50;
 typedef void Ret80316400;
 typedef struct DSPTaskMessages { u8 text[0x140]; } DSPTaskMessages;
@@ -8935,7 +8939,7 @@ void fn_80312F50(void) {
     void fn_80313770(void);
     void fn_802D5380(void);
 
-    if (M2C_FIELD(__GXData, const u32 *, 0x5FC)) {
+    if (M2C_FIELD(__GXData, s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
     *(volatile s32 *)0xCC008000 = 0;
