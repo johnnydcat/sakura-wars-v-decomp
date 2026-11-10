@@ -47934,7 +47934,6 @@ void fn_80148CE8(void *arg0) {
 
 #pragma push
 #pragma cplusplus on
-#pragma scheduling 7450
 #pragma global_optimizer off
 extern "C" void fn_80148D34(void *arg0) {
 s32 fn_8014924C(void*,s32,s32);
