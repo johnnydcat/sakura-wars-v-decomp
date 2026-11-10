@@ -2593,17 +2593,18 @@ extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
     arg0->s16(0, arg1);
 }
 
-#pragma push
-#pragma opt_loop_invariants off
+#pragma cplusplus reset
+#pragma opt_loop_invariants on
+#pragma opt_loop_invariants on
 extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
-    struct It { void *p; } end, it, pos;
+    struct It { void *p; } pos;
     void *cur;
 
     if (arg0->child != NULL) {
         arg0->child->s3();
     }
-    end.p = &arg0->head;
-    for (it.p = arg0->head; it.p != end.p;) {
+    struct It it = *(struct It *) &arg0->head;
+    while (it.p != (void *) &arg0->head) {
         cur = it.p;
         it.p = M2C_FIELD(it.p, void **, 0);
         if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
@@ -2614,7 +2615,7 @@ extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
         }
     }
 }
-#pragma pop
+#pragma cplusplus on
 
 #pragma cplusplus reset
 
