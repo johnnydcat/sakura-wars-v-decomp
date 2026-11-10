@@ -7115,9 +7115,6 @@ s32 fn_802E90FC() {
     return 0;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline void BtuHcifDisconnectEvt(u8 *p) {
     s32 fn_802F35CC(u16, u8);
     u16 handle;
