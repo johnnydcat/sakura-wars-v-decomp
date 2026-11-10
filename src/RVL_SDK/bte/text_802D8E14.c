@@ -10388,7 +10388,7 @@ case 8: fn_802F2E8C(p,event,data); break; } }
 
 #pragma push
 #pragma dont_inline on
-#pragma opt_lifetimes off
+#pragma opt_store_scheduling on
 void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
     void fn_802F6854(void *);
     void fn_802F5804(void *);
@@ -10466,7 +10466,7 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         break;
     }
 }
-#pragma opt_lifetimes reset
+#pragma opt_store_scheduling reset
 #pragma scheduling reset
 
 #pragma global_optimizer off
@@ -13518,6 +13518,26 @@ void fn_802F9050(u32 arg0,s32 arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void *FindLCID2_802F9174(u32 arg0, u8 *messages) {
+ extern u8 lbl_804DC788[];
+ s32 index=arg0-0x40;
+ void *p;
+ if(index>=10) {
+  if(lbl_804DC788[0x414]>=1) fn_802D87A0((void*)0x90000,messages,arg0);
+  p=0;
+ } else {
+  p=M2C_FIELD(lbl_804DC788+index*4,void**,0x3C);
+  if(p && M2C_FIELD(p,u16*,0x68)!=arg0) {
+   if(lbl_804DC788[0x414]>=2) fn_802D87C0((void*)0x90001,messages+0x1c,arg0,M2C_FIELD(p,u16*,0x68));
+   p=0;
+  }
+ }
+ return p;
+}
+#pragma pop
 static inline void *FindLCID_802F9174(u32 arg0) {
  extern u8 lbl_804DC788[];
  s32 index=arg0-0x40;
