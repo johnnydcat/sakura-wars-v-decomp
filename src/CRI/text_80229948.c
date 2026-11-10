@@ -76,6 +76,10 @@ static inline s32 CriInitSlotsRet8026DA70(void *entries, s32 count) {
  for(i=0;i<count;i++) base[i*0x4C]=1;
  return 0;
 }
+static inline s32 CriSetup8026DA70(void *entries, s32 count) {
+ CriInitSlotsDest8026DA70(entries, count);
+ return CriStart8026DA70();
+}
 static inline s32 CriInitSlotsStart8026DA70(void *entries, s32 count) {
  s32 i;
  s32 *base=(s32*)entries;
