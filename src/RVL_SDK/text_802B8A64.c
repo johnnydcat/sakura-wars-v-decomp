@@ -2316,11 +2316,11 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
     extern volatile u32 lbl_8057027C;
     extern u8 lbl_804A6660[];
     extern u8 lbl_804A66D8[];
-    s32 mul2, t, u;
-    u16 v12, v10, vE, vC, s16;
+    s32 mul2, u;
+    u16 vC, vE, v10, v12, s16;
     s32 mul;
     s32 flag;
-    u32 flags;
+    u64 flags;
 
     flag = arg8;
     if ((u32)(M2C_FIELD(lbl_804A66D8, u32 *, 0x24) - 2) <= 1) {
@@ -2331,14 +2331,14 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
         mul2 = 1;
     }
     if (arg0 % 2 == 0) {
-        t = mul2 * (((mul * arg3) - arg1) - arg0);
+        s32 t = mul2 * (((mul * arg3) - arg1) - arg0);
         u = mul2 * arg0;
         vC = arg6 + t;
         vE = arg4 + u;
         v10 = arg7 + t;
         v12 = arg5 + u;
     } else {
-        t = mul2 * (((mul * arg3) - arg1) - arg0);
+        s32 t = mul2 * (((mul * arg3) - arg1) - arg0);
         u = mul2 * arg0;
         vC = arg7 + t;
         vE = arg5 + u;
@@ -2347,33 +2347,33 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
     }
     s16 = (u16)(arg1 / mul);
     if (flag != 0) {
-        t = (s16 << 1) - 2;
+        s32 t = (s16 << 1) - 2;
         vC += 2;
         v10 += 2;
         vE += t;
         v12 += t;
         s16 = 0;
     }
-    flags = lbl_80570278;
+    flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
     M2C_FIELD(lbl_804A6660, u16 *, 0) = arg2 | (s16 << 4);
-    lbl_8057027C = lbl_8057027C;
-    lbl_80570278 = flags | 0x80000000;
-    flags = lbl_80570278;
+    lbl_8057027C = (u32)flags;
+    lbl_80570278 = (u32)((flags | ((u64)0x80000000 << 32)) >> 32);
+    flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
     M2C_FIELD(lbl_804A6660, u16 *, 0xC) = vC;
-    lbl_8057027C = lbl_8057027C;
-    lbl_80570278 = flags | 0x01000000;
-    flags = lbl_80570278;
+    lbl_8057027C = (u32)flags;
+    lbl_80570278 = (u32)((flags | ((u64)0x01000000 << 32)) >> 32);
+    flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
     M2C_FIELD(lbl_804A6660, u16 *, 0xE) = vE;
-    lbl_8057027C = lbl_8057027C;
-    lbl_80570278 = flags | 0x02000000;
-    flags = lbl_80570278;
+    lbl_8057027C = (u32)flags;
+    lbl_80570278 = (u32)((flags | ((u64)0x02000000 << 32)) >> 32);
+    flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
     M2C_FIELD(lbl_804A6660, u16 *, 0x10) = v10;
-    lbl_8057027C = lbl_8057027C;
-    lbl_80570278 = flags | 0x00400000;
-    flags = lbl_80570278;
+    lbl_8057027C = (u32)flags;
+    lbl_80570278 = (u32)((flags | ((u64)0x00400000 << 32)) >> 32);
+    flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
     M2C_FIELD(lbl_804A6660, u16 *, 0x12) = v12;
-    lbl_8057027C = lbl_8057027C;
-    lbl_80570278 = flags | 0x00800000;
+    lbl_8057027C = (u32)flags;
+    lbl_80570278 = (u32)((flags | ((u64)0x00800000 << 32)) >> 32);
 }
 #pragma opt_lifetimes reset
 
@@ -8992,17 +8992,17 @@ void fn_802D0740(s32);
 extern u8 lbl_80419158[];
 extern s32 lbl_805703C8,lbl_805703D0,lbl_805703CC;
 u8 *base=lbl_80419158;
-u8 msg[256];
+struct {u8 bytes[256];} packet;
 u8 n;
-s32 i;
+struct {s32 value;} index;
 fn_802D33E0((s32)(base+0x8F8));
 if(arg0) {
 n=(u32)lbl_805703D0<251?(u32)lbl_805703D0:251;
-msg[0]=lbl_805703C8; msg[1]=(u32)lbl_805703C8>>8; msg[2]=(u32)lbl_805703C8>>16; msg[3]=(u32)lbl_805703C8>>24;
-for(i=0;i<n;i++) msg[i+4]=((u8 *)(i+((u32)base+0xE8)))[8];
+packet.bytes[0]=lbl_805703C8; packet.bytes[1]=(u32)lbl_805703C8>>8; packet.bytes[2]=(u32)lbl_805703C8>>16; packet.bytes[3]=(u32)lbl_805703C8>>24;
+for(index.value=0;index.value<n;index.value++) packet.bytes[index.value+4]=((u8 *)(index.value+((u32)base+0xE8)))[8];
 lbl_805703CC=n;
 fn_802D33E0((s32)(base+0x8D8),n);
-fn_802E223C(0xFC4C,(u8)(n+4),msg,(void (*)(void))fn_802D0740);
+fn_802E223C(0xFC4C,(u8)(n+4),packet.bytes,(void (*)(void))fn_802D0740);
 } else {
 fn_802D33E0((s32)(base+0x8B0));
 fn_802E1240(fn_802D0620);
@@ -10573,7 +10573,7 @@ u32 fn_802D4020(void *arg0, u32 arg1, u8 *arg2, u32 arg3)
       }
     }
   }
-  if (len0 == new_var)
+  if (len0 == maxlen)
   {
     return len0;
   }
