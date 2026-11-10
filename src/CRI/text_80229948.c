@@ -297,6 +297,24 @@ static inline s32 CriScanAdx7169CB(u8 *src,s32 size,void *out,s32 *length){
  }
  return 0;
 }
+static inline s32 CriScanAdx7169CD(u8 *src,void *out,s32 size,s32 *length){
+ s32 count;
+ u8 *p;
+ count=0x800;if(size<0x800)count=size;
+ { u8 *s=src;
+ memcpy(lbl_804761B8,s,count); }
+ p=lbl_804761B8;
+ while(count>0){
+ if(fn_8026E040(p,count,length)){
+ M2C_FIELD(out,const u8**,12)=lbl_803D1778;
+ M2C_FIELD(out,u8*,0x28)=p[7];
+ M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
+ return 1;
+ }
+ p+=4;count-=4;
+ }
+ return 0;
+}
 static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  for(;size>=4;p++,size--){
  if(p[0]==255 && (p[1]&0xF8)==0xF8){
@@ -8808,26 +8826,28 @@ static inline f32 CriDot32(const f32 *a, const f32 *b) {
 #pragma push
 #pragma sdata_threshold 0
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
-    f32 *base = c;
     f32 *lo = out;
+    f32 *base = c;
     f32 *hi = out + 32;
     f32 *lo2 = out + 33;
     f32 *hi2 = out + 63;
     s32 i;
     f32 sum;
+    f32 t;
 
 #define DOT32(a, b) \
     sum = a[0]*b[0]; sum += a[1]*b[1]; sum += a[2]*b[2]; sum += a[3]*b[3]; sum += a[4]*b[4]; sum += a[5]*b[5]; sum += a[6]*b[6]; sum += a[7]*b[7]; \
     sum += a[8]*b[8]; sum += a[9]*b[9]; sum += a[10]*b[10]; sum += a[11]*b[11]; sum += a[12]*b[12]; sum += a[13]*b[13]; sum += a[14]*b[14]; sum += a[15]*b[15]; \
-    sum += a[16]*b[16]; sum += a[17]*b[17]; sum += a[18]*b[18]; sum += a[19]*b[19]; sum += a[20]*b[20]; sum += a[21]*b[21]; sum += a[22]*b[22]; sum += a[23]*b[23]; \
-    sum += a[24]*b[24]; sum += a[25]*b[25]; sum += a[26]*b[26]; sum += a[27]*b[27]; sum += a[28]*b[28]; sum += a[29]*b[29]; sum += a[30]*b[30]; sum += a[31]*b[31];
+    sum += a[16]*b[16]; sum += a[17]*b[17]; sum += a[18]*b[18]; sum += a[19]*b[19]; \
+    t = sum; t += a[20]*b[20]; t += a[21]*b[21]; t += a[22]*b[22]; t += a[23]*b[23]; \
+    t += a[24]*b[24]; t += a[25]*b[25]; t += a[26]*b[26]; t += a[27]*b[27]; t += a[28]*b[28]; t += a[29]*b[29]; t += a[30]*b[30]; t += a[31]*b[31];
 
     i = 16;
     do {
         DOT32(in, c)
         c += 32;
-        *lo++ = sum;
-        *hi-- = -sum;
+        *lo++ = t;
+        *hi-- = -t;
     } while (--i);
     c = base + 0x420;
     out[16] = lbl_803CC6D8;
@@ -8835,8 +8855,8 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     do {
         DOT32(in, c)
         c += 32;
-        *lo2++ = sum;
-        *hi2-- = sum;
+        *lo2++ = t;
+        *hi2-- = t;
     } while (--i);
     sum = in[0]; sum += in[1]; sum += in[2]; sum += in[3]; sum += in[4]; sum += in[5]; sum += in[6]; sum += in[7];
     sum += in[8]; sum += in[9]; sum += in[10]; sum += in[11]; sum += in[12]; sum += in[13]; sum += in[14]; sum += in[15];
@@ -22220,6 +22240,10 @@ static inline void ClearTail_802559F8(s64 *p) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
@@ -22234,21 +22258,10 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
-    for (i = 17; i < 34; i++) {
-        a[i] = 0;
-    }
-    for (i = 17; i < 34; i++) {
+    for (i = 0; i < 17; i++) {
         b[i] = 0;
     }
-    for (i = 34; i < 51; i++) {
-        b[i] = 0;
-    }
-    for (i = 51; i < 68; i++) {
-        b[i] = 0;
-    }
-    for (i = 68; i < 79; i++) {
-        b[i] = 0;
-    }
+    ClearTail_802559F8(b);
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
     M2C_FIELD(desc, void **, 0x20) = (u8 *) arg0 + 0x300;
