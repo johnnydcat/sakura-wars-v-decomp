@@ -14194,8 +14194,9 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
+    HookCallback *cb = &state->callbacks[1];
 
-    if (state->callbacks[1].fn != NULL) {
+    if (cb->fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
             if (state->state != 1) {
@@ -14203,7 +14204,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(HookCallback_GetArgRef(state->callbacks[1]));
+        cb->fn(cb->arg);
     }
 }
 #pragma opt_common_subs reset
@@ -38301,10 +38302,6 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
     return 0;
 }
 
-static inline s32 ClampIndex8027E224(s32 v) {
-    return v >= 0 ? v : -1;
-}
-
 #pragma push
 #pragma optimization_level 1
 void fn_8027E224(void *arg0) {
@@ -38312,16 +38309,17 @@ void fn_8027E224(void *arg0) {
     void fn_8027E31C(void *);
     u8 *temp_r30;
     s32 *temp_r29;
+    s32 temp_r3;
     s32 temp_r4;
     s32 var_r5;
     s32 var_r6;
-    s32 temp_r3;
-    s32 var_r0;
     s32 temp_r0;
+    s32 var_r0;
 
     temp_r29 = &M2C_FIELD(arg0, s32 *, 0x2674);
     temp_r30 = M2C_FIELD(arg0, u8 **, 0x2670);
-    if (fn_80270BDC((s32) arg0) == 0) {
+    temp_r3 = fn_80270BDC((s32) arg0);
+    if (temp_r3 == 0) {
         var_r5 = 0;
         if (M2C_FIELD(temp_r30, s32 *, 0xDAC) <= 0) {
             if (temp_r29[1] == -3) {
@@ -38330,9 +38328,13 @@ void fn_8027E224(void *arg0) {
                 var_r6 = M2C_FIELD(temp_r30, s32 *, 0xDD4);
             }
             if (var_r6 >= 0) {
+                var_r0 = -1;
                 temp_r4 = (s32) arg0 + 0x1FD8;
-                temp_r3 = M2C_FIELD(temp_r4 + M2C_FIELD((s32) arg0 + M2C_FIELD(arg0, s32 *, 0x1FEC) * 0x74, s32 *, 0x1408) * 0x44, s32 *, 0x20);
-                var_r0 = temp_r3 >= 0 ? temp_r3 : -1;
+                temp_r3 = M2C_FIELD((s32) arg0 + M2C_FIELD(arg0, s32 *, 0x1FEC) * 0x74, s32 *, 0x1408);
+                temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
+                if (temp_r3 >= 0) {
+                    var_r0 = temp_r3;
+                }
                 if (var_r0 != -1) {
                     M2C_FIELD(temp_r30, s32 *, 0xDAC) = var_r6 + var_r0;
                     var_r5 = 1;
