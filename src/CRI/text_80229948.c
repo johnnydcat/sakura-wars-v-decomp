@@ -2,6 +2,7 @@
 #include "common.h"
 typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
+static inline s64 criAdd64(s64 a, s64 b) { return a + b; }
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
 #pragma push
@@ -31712,11 +31713,11 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 #pragma global_optimizer on
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     u32 lo = arg2;
-    s64 hi;
+    u64 hi;
 
     arg2 = arg1 > arg2;
     hi = (s32) arg2;
-    hi = hi + arg0;
+    hi += arg0;
     return (hi << 32) | lo;
 }
 #pragma global_optimizer reset
@@ -38020,8 +38021,7 @@ if(M2C_FIELD(p,s32 *,0x13F8)==M2C_FIELD(p,s32 *,0x13F4)) {
 index=M2C_FIELD(p,s32 *,0x13FC);
 entries[index]=*arg2;
 next=index+1;
-wrapped=next-M2C_FIELD(p,s32 *,0x13F4);
-if(next<M2C_FIELD(p,s32 *,0x13F4)) wrapped=next;
+wrapped=next<M2C_FIELD(p,s32 *,0x13F4) ? next : next-M2C_FIELD(p,s32 *,0x13F4);
 count=M2C_FIELD(p,s32 *,0x13F8)+1;
 M2C_FIELD(p,s32 *,0x13F8)=count;
 M2C_FIELD(p,s32 *,0x13FC)=wrapped;
