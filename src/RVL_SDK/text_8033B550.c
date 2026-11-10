@@ -15880,17 +15880,17 @@ u32 fn_80359390(void) {
 static inline void SITransferNext(s32 chan) {
  s32 fn_80359B40(s32,void *,s32,void *,s32,void *);
  void fn_8034B0C0(void *);
- u64 __OSGetSystemTime(void);
- s32 i;
+  u64 __OSGetSystemTime(void);
+ struct I { s32 v; } i;
  SiPacket *packets=&Packet_804F72E0[0];
  SiPacket *packet;
- for(i=0;i<4;++i) {
+ for(i.v=0;i.v<4;++i.v) {
   ++chan;
   chan%=4;
   packet=&packets[chan];
   if(packet->chan!=-1 && *(s64 *)packet->pad18<=(s64)((u64 (*)(void))__OSGetSystemTime)()) {
    if(fn_80359B40(packet->chan,packet->output,packet->outputBytes,packet->input,packet->inputBytes,packet->callback)) {
-         fn_8034B0C0(&Alarm_804F73A0[chan]);
+          fn_8034B0C0(&Alarm_804F73A0[chan]);
      packet->chan=-1;
    }
    break;
