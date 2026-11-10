@@ -2638,7 +2638,7 @@ fn_802D9560(&packet);
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma global_optimizer on
-#pragma scheduling 7450
+#pragma scheduling 750
 void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     void fn_802D8E14(void *, void *);
     void fn_802D8FDC(s32, s32, s32);
@@ -5937,7 +5937,7 @@ p->flagD=1; p->type=arg2;
 memcpy(p->address,arg0,6);
 if(!p->callback){fn_802E5378((u16)i,0,arg0,0);return;}
 memcpy(event.address,arg0,6);memcpy(event.deviceClass,arg1,3);
-event.type=arg2;event.index=i;p->state=2;
+event.type=arg2;p->state=2;event.index=i;
 p->callback(2,&event);return;
 } i++;p++;
 }while(i<3);
