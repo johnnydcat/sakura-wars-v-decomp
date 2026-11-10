@@ -38547,7 +38547,6 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
-typedef struct { u8 pad0[0x2AC]; void *f2AC; u8 pad2[0x28]; void *f2D8; } S8027E92C;
 #pragma scheduling on
 #pragma opt_propagation off
 #pragma global_optimizer off
