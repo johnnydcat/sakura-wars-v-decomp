@@ -267,8 +267,8 @@ static inline void Model_SetParam(u8 *model, s32 i, f32 v) {
     fn_8038DC5C(model + 0x40, i, v);
 }
 static inline void Motion_SegApplyFloats(const void *actor, const void *seg) {
-    s32 i;
     s32 off;
+    s32 i;
     if (M2C_FIELD(seg, s32 *, 0) != 0) {
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             Model_SetParam(*(u8 **)seg, i, *(f32 *)(M2C_FIELD(actor, u8 **, 0x238) + off + 0x3A8));
