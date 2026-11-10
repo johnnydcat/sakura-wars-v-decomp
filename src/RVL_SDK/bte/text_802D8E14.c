@@ -9997,6 +9997,7 @@ if(enabled)p[1]=p[1]|0x20;else p[1]=p[1]&~0x20;
 
 #pragma push
 #pragma global_optimizer off
+#pragma scheduling 7450
 void fn_802F0988(u32 handle,void *buffer) {
 extern u8 lbl_804DBB98[],lbl_8041D24C[];
 M2C_UNK fn_802D5CB0(s32);s32 fn_802F185C(u16);
@@ -11381,7 +11382,7 @@ if(arg2) {
 }
 if(((u8*)arg0)[0x40]) return;
 if(!(u8)fn_802E492C(p+0x2a,&mode) && mode==3 && M2C_FIELD(arg0,u16*,0x4c)) {
- options.flags=0;
+ M2C_FIELD(&options,u16*,8)=0;
  fn_802E475C(0x80,p+0x2a,&options);
  fn_802D8D90(p+0x10,2,1);
  return;
@@ -12139,10 +12140,10 @@ u8 *pkt;
 u8 id;
 id=++M2C_FIELD(M2C_FIELD(arg0,u8**,0x10),u8*,0x31);
 arg0[0x35]=id;
-if(arg1[2]) len=4;
-if(arg1[0x20]) len+=4;
-if(arg1[6]) len+=0x18;
-if(arg1[0x24]) len+=0xB;
+if(arg1[2]) len=(u16)(len+4);
+if(arg1[0x20]) len=(u16)(len+4);
+if(arg1[6]) len=(u16)(len+0x18);
+if(arg1[0x24]) len=(u16)(len+0xB);
 pkt=(u8*)fn_802F5644(M2C_FIELD(M2C_FIELD(arg0,u8**,0x10),u16*,0x28),(u16)(len+4),4,arg0[0x35]);
 if(!pkt) {
 if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB44);
@@ -12216,7 +12217,7 @@ void fn_802F3974(void*,s32,void*);
 u16 len=0;
 u8 *packet,*p;
 u16 hdr;
-#pragma scheduling 603
+#pragma scheduling 602
 if(M2C_FIELD(arg1,u8*,2)) len=4;
 if(M2C_FIELD(arg1,u8*,0x20)) len=(u16)(len+4);
 if(M2C_FIELD(arg1,u8*,6)) len=(u16)(len+24);
