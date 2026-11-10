@@ -3530,7 +3530,7 @@ void fn_8022D2CC(void) {
     }
 }
 
-typedef void *Arg8022D9F4;
+typedef const void *Arg8022D9F4;
 void fn_8022D9F4(Arg8022D9F4, s32 *, s32 *, s32 *);
 
 #pragma use_lmw_stmw on
@@ -3704,7 +3704,7 @@ void fn_8022D6A8(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
-void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+void fn_8022D9F4(Arg8022D9F4 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  s32 fn_802355A8(void *);
  s32 fn_802355C0(s32);
  s32 fn_802436D4(void *);
@@ -3714,8 +3714,8 @@ void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  s32 i;
  s32 count;
  s32 half;
+ objects=(u8 *)arg0;
  info=(s32)arg0+0x1C;
- objects=arg0;
  i=0;
  first=M2C_FIELD(arg0,void **,0xC);
  for(;i<fn_802355C0(M2C_FIELD(arg0,s32 *,4));info+=8,objects+=4,i++) {
