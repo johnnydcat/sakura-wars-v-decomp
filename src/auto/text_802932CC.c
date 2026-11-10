@@ -766,9 +766,14 @@ void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
 #pragma opt_lifetimes on
 #pragma opt_loop_invariants off
 void fn_80294320(void) {
-void *p;
+struct It { void *p; } it;
+void *p; void *cur;
 p=fn_802939F0();
-CallNodes80294320(M2C_FIELD(p,void **,0xC));
+it=*(struct It *)((u8 *)p+0xC);
+while(it.p!=(void *)(fn_802939F0()+0xC)){
+cur=it.p; it=*(struct It *)it.p;
+M2C_FIELD(cur,void (**)(void *),8)(cur);
+}
 if(M2C_FIELD(fn_802939F0(),void (**)(void *),0x14)!=NULL){
 p=fn_802939F0();
 M2C_FIELD(p,void (**)(void *),0x14)(p);
