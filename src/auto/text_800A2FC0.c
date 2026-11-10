@@ -904,12 +904,12 @@ s32 lbl_803ED060[3]={0,-1,(s32)fn_800D1F78};
 Triple lbl_803ED06C={0,-1,(s32)fn_800D1FEC};
 Triple lbl_803ED078={0,-1,(s32)fn_800D2064};
 Triple lbl_803ED084={0,-1,(s32)fn_800D2174};
-Triple menuStateD2174_4={0,-1,(s32)fn_800D2C44};
-Triple menuStateD2174_5={0,-1,(s32)fn_800D2C44};
-Triple menuStateD2174_6={0,-1,(s32)fn_800D25A8};
-Triple menuStateD2174_7={0,-1,(s32)fn_800D28EC};
-Triple menuStateD2174_8={0,-1,(s32)fn_800D29B0};
-Triple menuStateD2174_9={0,-1,(s32)fn_800D2174};
+static Triple menuStateD2174_4={0,-1,(s32)fn_800D2C44};
+static Triple menuStateD2174_5={0,-1,(s32)fn_800D2C44};
+static Triple menuStateD2174_6={0,-1,(s32)fn_800D25A8};
+static Triple menuStateD2174_7={0,-1,(s32)fn_800D28EC};
+static Triple menuStateD2174_8={0,-1,(s32)fn_800D29B0};
+static Triple menuStateD2174_9={0,-1,(s32)fn_800D2174};
 #pragma pop
 
 static inline s32 SelectModeD2174(void *self) {
