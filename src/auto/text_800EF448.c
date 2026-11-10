@@ -531,11 +531,6 @@ static inline s32 ActorSubResFDC48(void *owner, s32 id) {
     return 0;
 }
 
-static inline s32 ActorSubResOfFDC48(void *self) {
-    void *owner = M2C_FIELD(self, void **, 0x4C);
-    return ActorSubResFDC48(owner, M2C_FIELD(self, s32 *, 0x60) + 0x1B);
-}
-
 static inline void Actor_SetF0(void *arg0, s32 x) {
     M2C_FIELD(arg0, s32 *, 0xF0) = x;
     M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
