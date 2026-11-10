@@ -10482,6 +10482,7 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
 #pragma global_optimizer off
 #pragma dont_inline on
 #pragma opt_lifetimes off
+#pragma scheduling 7450
 void fn_802F2268(void *arg0, u32 arg1, const void *arg2) {
     void fn_802F6854(void *);
     void fn_802D8D90(void *, s16, s32);
