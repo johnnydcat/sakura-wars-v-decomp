@@ -8499,7 +8499,6 @@ extern "C" void *fn_80193FC0(void *arg0) {
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v18(0x52);
     return arg0;
 }
-#pragma scheduling reset
 #pragma cplusplus reset
 
 void fn_80194068(void *arg0) {
