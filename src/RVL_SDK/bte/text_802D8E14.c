@@ -15738,7 +15738,7 @@ u8 fn_802FE4E0(u8 arg0) {
 
 u8 fn_803029B0(u8 *,u32,u8 *,u32);
 u8 fn_802FE640(u8 *,u32,u8 *,u32,s32);
-static inline u16 Match802FE504(u8 *record,u16 *arg1){
+static inline u16 Match802FE504_unused(u8 *record,u16 *arg1){
 u16 i;
 u8 *query,*uuid;
 u16 j;
