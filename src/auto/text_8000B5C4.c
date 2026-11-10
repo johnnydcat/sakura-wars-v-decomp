@@ -1,10 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void StoreStart80035C10(f32 *dest, f64 value) { *dest = value; }
-#pragma pop
+
 void fn_8039F0F0(f32, f32, const char *, ...);
 #pragma push
 #pragma dont_inline off
@@ -15784,7 +15780,7 @@ fn_8037ED84(self->nodesB+j*0x58,self->times[j],(self->posB+j*4)[0],(self->posB+j
 self->index=self->capacity-1;
 raw=M2C_FIELD(self->data,u32*,0x10);
 denom=fn_80381560(self->samples);
-step=fn_80381560(abda_swap32s(raw))/denom;
+step=fn_80381560(abda_swap32s(raw)); step/=denom;
 }else step=time/fn_80381560(self->samples);
 p=self->posA+self->index*4;
 Vec3Set_80025B28((Vec3_80025B28*)p,(Vec3_80025B28*)&a);p[3]=lbl_80571044;
@@ -21754,7 +21750,8 @@ void fn_80035C10(void *arg0, s32 arg1) {
     f32 fn_8039DF18(f32); f32 fn_80022DB8(void *,u32);
     f64 fn_80224580(f32,f32); f64 fn_802240F0(f64);
     extern const f32 lbl_80571188, lbl_8057118C;
-    f32 length, end, start, advance;
+    f32 length, end, advance;
+    f32 start;
     s32 cycles;
     void *bank, *data;
     u32 v;
@@ -21824,7 +21821,7 @@ void fn_80035C10(void *arg0, s32 arg1) {
         break;
     default: U(0)|=0x40000000;return;
     }
-    if (!(U(0)&8)) {
+    if ((U(0)&8)==0) {
         F(0x40)=SF(P(0x3C),8);
         if(F(0x40)<lbl_80571188) F(0x40)=lbl_80571188;
         data=P(0x3C);
@@ -21842,11 +21839,12 @@ void fn_80035C10(void *arg0, s32 arg1) {
         end=F(0x48);
     }
     data=P(0x3C);
-    U(0x50)=SW(data,0x10);
+    v=M2C_FIELD(data,u32*,0x10);
+    U(0x50)=SwapU32_80048E44(v);
     F(0x44)=start;
     F(0x64)=SF(data,0x20);
     F(0x68)=SF(data,0x24);
-    length=fn_8039DF18(F(0x48)-(f32)start);
+    length=fn_8039DF18(F(0x48)-F(0x44));
     advance=lbl_80571188;
     if(SW(P(0x3C),0x18)) {
         advance=F(0x4C)*fn_80022DB8(arg0,SW(P(0x3C),0x18));
