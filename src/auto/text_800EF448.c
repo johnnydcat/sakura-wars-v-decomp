@@ -14599,7 +14599,7 @@ void fn_80106C04(void *arg0) {
     M2C_UNK fn_801B2D98(s32, s32, s32);
     M2C_UNK fn_803ABC68(void *);
     extern void *lbl_8056FFC8;
-    extern const f32 lbl_80572680;
+    extern F32_80572680 lbl_80572680;
     extern const f32 lbl_8057268C;
     f32 var_f1;
 
