@@ -856,11 +856,14 @@ extern u8 lbl_803D27E8[];
 s32 fn_80289840(s32, s32, void *, void *);
 typedef struct CriPair { s32 a, b; } CriPair;
 typedef struct CriTriple { s32 a, b, c; } CriTriple;
+#pragma push
+#pragma always_inline on
 static inline void CopyTripleWords_80271E20(s32 *dst, const s32 *src) {
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
 }
+#pragma pop
 typedef struct CriHeaderState {
  u8 pad[0x349];
  u8 ready;
@@ -17190,6 +17193,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     u32 *dest;
     s32 outer;
     s32 stride;
+    u8 *r1, *r2, *r3;
 
     inner = arg1[1] / 4;
     outer = arg1[2] / 4;
@@ -17199,12 +17203,12 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     dest = (u32 *) arg1[0];
     for (j = 0; j < outer; j++) {
         for (i = 0; i < inner; i++) {
-            u8 *r1, *r2, *r3;
+
             u32 a, b, c, d;
             a=lut[src[0]]; b=lut[src[1]]; c=lut[src[2]]; d=lut[src[3]];
             dest[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            src += 4;
             dest[1] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
+            src += 4;
             r1 = src + stride;
             r2 = r1 + stride;
             r3 = r2 + stride;
@@ -28714,9 +28718,9 @@ forward+=8;
 #pragma use_lmw_stmw reset
 void fn_8026B588(f64 *arg0, f64 *arg1, f64 *mtx) {
 extern const f64 lbl_803D1640[];
-f64 tmp[64]; s32 i,k; struct {s32 n;} col; f64 sum;
-for(i=0;i<8;i++) for(col.n=0;col.n<8;col.n++) {sum=lbl_803D1640[0];for(k=0;k<8;k++) sum+=mtx[k*8+col.n]*arg0[i*8+k];tmp[i*8+col.n]=sum;}
-for(i=0;i<8;i++) for(col.n=0;col.n<8;col.n++) {sum=lbl_803D1640[0];for(k=0;k<8;k++) sum+=mtx[k*8+col.n]*tmp[k*8+i];arg1[col.n*8+i]=sum;}
+f64 tmp[64]; s32 i,j,k; f64 sum;
+for(i=0;i<8;i++) for(j=0;j!=8;j++) {sum=lbl_803D1640[0];for(k=0;k!=8;k++) sum+=mtx[k*8+j]*arg0[i*8+k];tmp[i*8+j]=sum;}
+for(i=0;i<8;i++) for(j=0;j!=8;j++) {sum=lbl_803D1640[0];for(k=0;k!=8;k++) sum+=mtx[k*8+j]*tmp[k*8+i];arg1[j*8+i]=sum;}
 }
 
 #pragma dont_inline off
@@ -44955,18 +44959,13 @@ done:
         return -0xC8;
     }
     if (ret != 0) {
-#pragma opt_propagation off
-        s32 zero = 0;
-        s32 two = 2;
-        s32 one = 1;
         M2C_FIELD(arg0, s32 *, 0x20) = arg1;
-        M2C_FIELD(arg0, s16 *, 0x38) = two;
-        M2C_FIELD(arg0, s16 *, 0x36) = one;
-        M2C_FIELD(arg0, s32 *, 0x24) = zero;
-        M2C_FIELD(arg0, s32 *, 0x28) = zero;
+        M2C_FIELD(arg0, s16 *, 0x38) = 2;
+        M2C_FIELD(arg0, s16 *, 0x36) = 1;
+        M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = ret;
         M2C_FIELD(arg0, s32 *, 0x30) = arg2;
-#pragma opt_propagation reset
     } else {
         M2C_FIELD(arg0, s16 *, 0x38) = 1;
     }
@@ -45390,8 +45389,8 @@ u8 *base;
 void *work;
 void *handle;
 if (strlen(name)-1>7U) return NULL;
-count=M2C_FIELD(lbl_80570108,s32*,8);
 channels=M2C_FIELD(lbl_80570108,s32*,12);
+count=M2C_FIELD(lbl_80570108,s32*,8);
 base=M2C_FIELD(lbl_80570108,u8**,0x28);
 if(name) {
 s32 n=strlen(name)+1;
@@ -45401,8 +45400,7 @@ for(;n>0;n--,p++) {u8 c=*p; if((u8)(c-'a')<=25U) *p=c-32;}
 if(fn_8028BF1C((s32)name,0)) return NULL;
 {
 u8 *p=base;
-index=0;
-while(index<count) { if(!M2C_FIELD(p,s8*,0x16)) break; p+=0x34; index++; }
+for(index=0;index<count;p+=0x34,index++) if(!M2C_FIELD(p,s8*,0x16)) break;
 }
 if(index>=count) return NULL;
 count=index*0x34;
@@ -47579,7 +47577,7 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  s32 hash=0;
  s32 n=strlen(arg0);
  s32 j,i,k;
- s8 ch;
+ s32 ch;
  u32 v;
  u8 hi,lo,mid;
  for(i=0;i<n;i++) {
@@ -47596,11 +47594,11 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  arg1[5]=mid;
  arg1[6]=hash;
  arg1[7]=hi;
- for(k=0;k<8;k+=2) {
- fn_80291C34(arg1+k,2,&a,&b,&c);
+ for(n=0;n<8;n+=2) {
+ fn_80291C34(arg1+n,2,&a,&b,&c);
  v=a;
- arg1[k+1]=v;
- arg1[k]=(s32)v>>8;
+ arg1[n+1]=v;
+ arg1[n]=(s32)v>>8;
  }
  return 0;
 }
