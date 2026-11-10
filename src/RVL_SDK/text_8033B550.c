@@ -15462,14 +15462,13 @@ OSRestoreInterrupts(level);
 }
 #pragma pool_data reset
 #pragma dont_inline off
-#pragma opt_common_subs off
 void fn_803589D0(s32 result, void *arg1) {
     extern M2C_UNK Control_804EF140[100];
     extern const char ConfFileName_803D86F0[];
     extern const char lbl_803D86E0[];
     extern u8 lbl_804F32E0[];
     extern u8 BgJobStatus_80570808, lbl_8057081D;
-    register SCControl *ctrl = (SCControl *)Control_804EF140;
+    SCControl *ctrl = (SCControl *)Control_804EF140;
     u8 *end;
 
     switch (M2C_FIELD(ctrl, u8 *, 0x158)) {
