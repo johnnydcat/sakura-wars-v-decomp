@@ -58,6 +58,8 @@ typedef struct BteSecurityState { void *service; u8 pad4[12]; u32 mask[2]; u16 h
 extern u8 lbl_8041C240[];
 extern u8 lbl_804D8ED8[];
 static inline void BtuHcifFlowSpecCompEvt(u8 *p) { (void)p; }
+void *memcpy(void *,const void *,u32);
+static inline void BteInitConn5E8(u8 *p, void *addr) { p[0]=2; memcpy(p+2,addr,6); }
 static inline u8 *BtmFindService6BCC(u32 id) {
 u8 *rec=lbl_804D8ED8+0x1990; s32 i;
 for(i=0;i<24;i++,rec+=0x3c) if((rec[0xe]&0x80) && M2C_FIELD(rec,u16*,0xc)==id) return rec;
@@ -16574,14 +16576,16 @@ void *memcpy(void *,const void *,u32);
 extern u8 lbl_804DCBA0[];
 extern char lbl_8041FBD0[];
 u8 *p = (u8*)fn_80301D54();
-if(p == NULL) return;
-*p=2;
-memcpy(&p[2],arg0,6);
+if(p != NULL) {
+u8 state = 2;
+p[0]=state;
+memcpy(p+2,arg0,6);
 *(u16*)&p[0x22]=arg1;
 fn_802F1544(arg0,arg3,arg1,0,0);
 fn_802F16D4(arg1,lbl_804DCBA0);
-if(lbl_804DCBA0[0x4630]<4) return;
+if(lbl_804DCBA0[0x4630]>=4)
 fn_802D87A0((void*)0xa0003,lbl_8041FBD0,*(u16*)&p[0x22]);
+}
 }
 #pragma pop
 #pragma push
