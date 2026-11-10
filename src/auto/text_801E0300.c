@@ -6,57 +6,54 @@ typedef struct InitRecord { u32 id, ptr; InitTriple callback; } InitRecord;
 typedef struct InitData { u8 tags[0x200]; InitRecord records[4]; u8 pad[0xA0]; InitTriple callbacks[3]; } InitData;
 extern u8 lbl_804084A8[];
 extern InitTriple lbl_803C9750;
+typedef struct InitTags { u32 w[0x80]; } InitTags;
+typedef struct InitTable { u8 pad[8]; InitTriple cb; u8 pad2[0x8]; } InitEntry;
+InitTags lbl_804084A8_t = { { 1 } };
+static InitEntry lbl_804086A8[12] = { { { 1 } } };
+static InitTriple lbl_80408798 = { 1, 1, 1 };
+static InitTriple lbl_804087A4 = { 1, 1, 1 };
+static InitTriple lbl_804087B0 = { 1, 1, 1 };
 static inline u32 SwapInitTag(u32 tag) { return __lwbrx(&tag,0); }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma opt_propagation off
+#pragma peephole off
 #pragma use_lmw_stmw on
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma opt_propagation off
+#pragma opt_common_subs off
+#pragma peephole off
 void fn_801E0300(void) {
-u8 *base=lbl_804084A8;
+InitTriple *s0,*s1,*s2;
+u8 *base;
+u32 *tags;
 u8 *table;
-InitTriple *src0,*src1,*src2;
-u32 a,b,c,d,e,f,g,h,i,j,k;
-u32 value;
-a=0x574c4741;
-value=__lwbrx(&a,0);
-M2C_FIELD(base,u32 *,44)=value;
-b=0x574c5041;
-value=__lwbrx(&b,0);
-M2C_FIELD(base,u32 *,100)=value;
-c=0x574c5042;
-value=__lwbrx(&c,0);
-M2C_FIELD(base,u32 *,128)=value;
-d=0x574c5043;
-value=__lwbrx(&d,0);
-M2C_FIELD(base,u32 *,156)=value;
-e=0x574c5044;
-value=__lwbrx(&e,0);
-M2C_FIELD(base,u32 *,184)=value;
-f=0x574c5045;
-value=__lwbrx(&f,0);
-M2C_FIELD(base,u32 *,212)=value;
-g=0x574c5046;
-value=__lwbrx(&g,0);
-M2C_FIELD(base,u32 *,240)=value;
-h=0x574c5047;
-value=__lwbrx(&h,0);
-M2C_FIELD(base,u32 *,268)=value;
-i=0x574c5048;
-value=__lwbrx(&i,0);
-M2C_FIELD(base,u32 *,296)=value;
-j=0x574c5741;
-value=__lwbrx(&j,0);
-M2C_FIELD(base,u32 *,324)=value;
-k=0x574c4b41;
-value=__lwbrx(&k,0);
-M2C_FIELD(base,u32 *,352)=value;
+base=lbl_804084A8;
+s0=(InitTriple *)(base+0x2f0);
+s1=(InitTriple *)(base+0x2fc);
+s2=(InitTriple *)(base+0x308);
 table=base+0x200;
-src0=(InitTriple *)(base+0x2F0);
-src1=(InitTriple *)(base+0x2FC);
-src2=(InitTriple *)(base+0x308);
-M2C_FIELD(table,InitTriple *,8)=*src0;
-M2C_FIELD(table,InitTriple *,28)=*src1;
-M2C_FIELD(table,InitTriple *,48)=*src2;
-M2C_FIELD(table,InitTriple *,0x44)=lbl_803C9750;
+tags=(u32 *)(base+0);
+tags[11]=SwapInitTag(0x574c4741);
+tags[25]=SwapInitTag(0x574c5041);
+tags[32]=SwapInitTag(0x574c5042);
+tags[39]=SwapInitTag(0x574c5043);
+tags[46]=SwapInitTag(0x574c5044);
+tags[53]=SwapInitTag(0x574c5045);
+tags[60]=SwapInitTag(0x574c5046);
+tags[67]=SwapInitTag(0x574c5047);
+tags[74]=SwapInitTag(0x574c5048);
+tags[81]=SwapInitTag(0x574c5741);
+tags[88]=SwapInitTag(0x574c4b41);
+*(InitTriple *)(table+0x8)=*s0;
+*(InitTriple *)(table+0x1c)=*s1;
+*(InitTriple *)(table+0x30)=*s2;
+*(InitTriple *)(table+0x44)=lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
-#pragma global_optimizer reset
+#pragma peephole reset
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
+#pragma peephole reset
+#pragma opt_propagation reset
