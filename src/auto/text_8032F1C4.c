@@ -2,7 +2,7 @@
 #include "common.h"
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 extern const f32 lbl_803D84F8[], lbl_803D84FC[];
-__declspec(section ".rodata") const f64 lbl_803D8510 = 4503599627370496.0;
+extern const f64 lbl_803D8510;
 void fn_80336F20(void*,f32*,s32,s32);
 M2C_UNK fn_80220720();
 M2C_UNK fn_8032F9B0();
