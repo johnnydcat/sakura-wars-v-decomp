@@ -13875,6 +13875,7 @@ void __OSStopPlayRecord(void) {
     s64 start;
     u32 sum, *p;
     s32 i;
+    PlayRecordData *rec;
     enabled=OSDisableInterrupts();
     PlayRecordTerminate_805707C0=1;
     if(PlayRecordState_8056F960==7) goto stopped;
@@ -13888,12 +13889,13 @@ void __OSStopPlayRecord(void) {
     if(PlayRecordState_8056F960==4) {
         fn_8034B0C0(work->alarm);
         OSRestoreInterrupts(enabled);
-        work->record.time=OSGetTime();
-        p=work->record.data;
+        rec=&work->record;
+        rec->time=OSGetTime();
+        p=rec->data;
         sum=0;
         for(i=31;i;i--) sum+=*p++;
         work->record.checksum=sum;
-        fn_803472B0((s32*)work->file,(s32)work,0x80);
+        fn_803472B0((s32*)work->file,(s32)&work->record,0x80);
         fn_80347F90(work->file);
         goto done;
     }
@@ -14965,6 +14967,13 @@ s32 fn_80357C40(void *input, u8 *arg1) {
  return item->dataLength!=0;
 }
 
+static inline void SkipHeader80357DC0(u16 *item, u32 len) {
+    void *memmove(void *, const void *, u32);
+    u16 *src = item;
+    src++;
+    memmove(item, src, len);
+}
+
 #pragma push
 #pragma opt_propagation off
 void fn_80357DC0(u32 arg0) {
@@ -14975,7 +14984,7 @@ void fn_80357DC0(u32 arg0) {
  extern u8 ConfBuf_804EF2E0[];
  u8 *base=ConfBuf_804EF2E0;
  u16 offset;
- u32 size;
+ s32 size;
  u16 *ids;
  u16 *item;
  u16 end;
@@ -14992,11 +15001,11 @@ void fn_80357DC0(u32 arg0) {
  first=(u16*)(base+6);
  last=first+ItemNumTotal_80570810;
  p=item;
- end=*last;
  size=item[1]-item[0]+2;
- memmove(item,p+1,item[0]-(offset+2));
+ end=*last;
+ memmove(item,(u16*)((u32)p+2),item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
- if(p<item) *p-=2; else *p-=size;
+ if(p<item) *p=*p-2; else *p=*p-size;
  }
  memmove(base+item[0],item[0]+(base+size),end-(item[0]+size));
  memset(base+(end-size),0,size);
