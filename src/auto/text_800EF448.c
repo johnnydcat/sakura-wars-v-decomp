@@ -42237,26 +42237,19 @@ fn_8035E06C(M2C_FIELD(mgr,s32 *,0x120),-17,0);
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
 extern "C" void fn_8013D62C(void *arg0,s32 arg1) {
-#pragma dont_inline on
  M2C_UNK fn_801BC2B8(s32);
- extern void *lbl_8056FF68;
- extern s32 lbl_8056FF6C,lbl_8056FFBC;
+ extern s32 lbl_8056FFBC;
  void **list;
  void *entry;
- s32 flags,i,count;
- s32 *reg;
+ s32 i,count;
  fn_801BC2B8((s32)arg0);
  switch(arg1) {
  case 8:
- reg=(s32*)lbl_8056FF68;
- flags=M2C_FIELD(reg,s32*,0x248);
- if(flags&0x100) {
- if(lbl_8056FF6C==0) {
- flags-=0x100;
- if(flags==0) M2C_FIELD(reg,s32*,0x248)=flags;
- }
- }
+ ClearField248Bits(0x100);
  break;
  case 15:
  if(M2C_FIELD(arg0,s32*,0x4CC)==0) {
@@ -42277,6 +42270,7 @@ extern "C" void fn_8013D62C(void *arg0,s32 arg1) {
  break;
  }
 }
+#pragma pop
 #pragma cplusplus reset
 
 s32 fn_8013D780(s32 arg0, s32 arg1) {
@@ -42523,7 +42517,7 @@ extern "C" void fn_8013DBF8(void *arg0, s32 arg1)
       f32 w;
       f32 z = (M2C_FIELD(arg0, f32 *, 0xC4)) + lbl_80572E20;
       f32 oy = M2C_FIELD(arg0, f32 *, 0xC0);
-      f32 y = oy + lbl_80572E24;
+      f32 y = ActorAddOffsetD63C(oy, lbl_80572E24);
       w = lbl_80572E28;
       M2C_FIELD(arg0, volatile f32 *, 0xBC) = (M2C_FIELD(arg0, f32 *, 0xBC)) + lbl_80572E20;
       M2C_FIELD(arg0, volatile f32 *, 0xC4) = z;
@@ -45762,8 +45756,8 @@ extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
  if(++lbl_8056FF20==0) lbl_8056FF20++;
- map=M2C_FIELD(arg0,void **,0x34);
  xmin=arg1-arg3; xmax=arg1+arg3;
+ map=M2C_FIELD(arg0,void **,0x34);
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
