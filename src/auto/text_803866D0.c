@@ -11769,9 +11769,10 @@ void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma scheduling off
+#pragma opt_lifetimes off
 void fn_8039E2BC(s32 arg0, s32 arg1) {
 f32 *m=(f32*)arg0, *v=(f32*)arg1;
-f32 a,b,c,t0,t1,t2,y,x;
+f32 t2,c,t1,b,t0,a,y,x;
 y=v[1];
 t0=m[1];
 t1=m[5];
@@ -16883,8 +16884,7 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     s32 out[9]; u32 colWord,rowWord,maskWord,word;
     const u8 *src; u8 *dst; s32 *values;
     s32 kind,num,valid,more,i,vn,vl,n;
-    u32 hdr,low;
-    register u32 mask;
+    u32 hdr,low,mask;
     s32 k;
     VifStateA9C20 *st;
     register s32 *colp = (s32 *)&colWord;
