@@ -1379,10 +1379,11 @@ void fn_80388134(void *arg0, const void *arg1) {
 
 void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
     extern f32 lbl_805758D0;
+    f32 y2 = farg1 * farg1;
     f32 one = lbl_805758D0;
 
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg1 * farg1;
     M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
+    M2C_FIELD(arg0, f32 *, 0x2C) = y2;
     farg0 = one / farg0;
     M2C_FIELD(arg0, f32 *, 0x20) = farg0;
     farg1 = one / farg1;
@@ -8972,24 +8973,23 @@ void fn_80398650(s32 arg0, s32 arg1, u8 arg2) {
 
 #pragma opt_lifetimes off
 void fn_80398658(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
-    u16 sp8;
-    u32 v;
+    u16 raw = arg2[arg3];
+    u32 v = (u16) __lhbrx(&raw, 0);
     u32 b;
     u32 g;
     u32 r;
     u8 a;
     u16 out;
-
-    sp8 = arg2[arg3];
-    v = __lhbrx(&sp8, 0);
-    g = ((v >> 2) & 0xF8) | 3;
     a = -((v >> 15) & 1);
     r = ((v >> 7) & 0xF8) | 3;
+    g = ((v >> 2) & 0xF8) | 3;
     b = ((v << 3) & 0xF8) | 3;
     if (a >= 0xE0) {
-        out = ((b << 7) & 0x7C00) | ((g << 2) & 0x3E0) | (0x8000 | ((r >> 3) & 0x1F));
+        u32 greenBlue = ((b << 7) & 0x7C00) | ((g << 2) & 0x3E0);
+        u32 redAlpha = ((r >> 3) & 31) | 0x8000;
+        out = greenBlue | redAlpha;
     } else {
-        out = ((b << 4) & 0xF00) | (g & 0xF0) | ((r >> 4) & 0xF) | ((a << 7) & 0x7000);
+        out = ((((b << 4) & 0xF00) | (g & 0xF0)) | ((r >> 4) & 15)) | ((a << 7) & 0x7000);
     }
     arg0[arg1] = out;
 }
