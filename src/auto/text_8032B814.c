@@ -309,6 +309,9 @@ extern "C" s32 fn_8032C490(f32 *, void *, u16 *, s32, u8 *, f32);
 extern "C" void fn_8032CB30(f32 *, void *, u16 *, s32, f32);
 extern "C" void fn_80336660(void *, s32, s32);
 extern "C" void fn_803367C0(void *, char *);
+static inline void setPos8032BD70(void *s, const f32 *b) {
+    fn_80330A20(s, b[0], b[1]);
+}
 #pragma fp_contract off
 extern "C" void fn_8032BD70(void *arg0) {
     const f32 *tbl;
@@ -416,14 +419,14 @@ extern "C" void fn_8032BD70(void *arg0) {
         switch(idx) { default:f28=tbl[0];break; case 1:f28=tbl[4];break; case 2:f28=tbl[5];break; }
 
         text = (u16 *)M2C_FIELD(arg0, u32 *, 0xD4);
-        f29 = box[2] - box[0];
+        f29 = width8032BD70(box);
         fn_80330A20(&state, box[0], box[1]);
         count = M2C_FIELD(arg0, u16 *, 0xFA);
         if(count>0) {
-        f31 = tbl[0];
+        f32 zero = tbl[0];
         while(count>0) {
             f30 = M2C_FIELD(arg0, f32 *, 0x4C);
-            chunk[0] = f31; chunk[1] = f31; chunk[2] = f31; chunk[3] = f31;
+            chunk[0] = zero; chunk[1] = zero; chunk[2] = zero; chunk[3] = zero;
             line.head[0] = state.head[0]; line.head[1] = state.head[1];
             line.head[2] = state.head[2]; line.head[3] = state.head[3];
             line.head[4] = state.head[4]; line.head[5] = state.head[5];
@@ -436,7 +439,7 @@ extern "C" void fn_8032BD70(void *arg0) {
             line.unk44 = state.unk44; line.unk48 = state.unk48;
             line.unk4C = state.unk4C; line.unk50 = state.unk50;
             line.unk54 = state.unk54; line.unk58 = state.unk58; line.unk5C = state.unk5C;
-            fn_80330A20(&line, f31, f31);
+            fn_80330A20(&line, zero, zero);
             result = fn_8032C490(chunk, &line, text, count, &overflow, f30);
             f30 = chunk[2] - chunk[0];
             fn_80335180(&line, -1);
