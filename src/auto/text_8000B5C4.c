@@ -660,11 +660,17 @@ static inline u32 SwapU32p_8004747C(void *p) {
 }
 
 static inline f32 SwapF32p_8004747C(f32 *p) {
-    f32 v;
-    u32 u;
-    v = *p;
-    u = SwapU32p_8004747C(&v);
-    return *(f32 *)&u;
+ f32 v;
+ u32 u;
+ v = *p;
+ u = SwapU32p_8004747C(&v);
+ return *(f32 *)&u;
+}
+extern f32 lbl_805715C4;
+extern const f32 lbl_805715C8;
+f32 fn_8039E128(f32);
+static inline f32 ScaleSwap_80058EAC(f32 *p, f32 base, f32 one) {
+ return SwapF32p_8004747C(p) * (fn_8039E128(lbl_805715C8) - one) + base;
 }
 
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
@@ -11350,13 +11356,12 @@ lasttex=0;lastmode=-1;
 fn_80362950(ctx);fn_8039E28C((void*)fn_80362980(ctx));fn_8036E2B0();fn_8036E4CC(1,1);
 arr=(Unk8001D20CEntry*)M2C_FIELD(arg0,void **,0x84);fn_8001D2AC(arg0,arr,M2C_FIELD(arg0,u32 *,0x80));fn_8036E664(3);
 scale=lbl_80570FA8;
-j=0;
-while(j<M2C_FIELD(arg0,u32 *,0x80)) {
+for(j=0;j<M2C_FIELD(arg0,u32 *,0x80);arr++,j++) {
 node=(void*)arr->unk0;
 texture=M2C_FIELD(node,u32 *,0x6C);
 if(lasttex!=texture||lastmode!=M2C_FIELD(node,u32 *,0x70)) {
 lastmode=M2C_FIELD(node,u32 *,0x70);lasttex=texture;
-if(!texture) goto next;
+if(!texture) continue;
 fn_8036E4D0(texture,lastmode);
 }
 renderdesc=M2C_FIELD(node,void **,0x94);
@@ -11372,8 +11377,6 @@ y=M2C_FIELD(node,f32*,0x80); x=M2C_FIELD(node,f32*,0x74); M2C_FIELD(lbl_803E50D8
 y=M2C_FIELD(node,f32*,0x78); x=M2C_FIELD(node,f32*,0x7C); M2C_FIELD(lbl_803E50D8,f32*,0x3C)=x; M2C_FIELD(lbl_803E50D8,f32*,0x40)=y;
 y=M2C_FIELD(node,f32*,0x80); x=M2C_FIELD(node,f32*,0x7C); M2C_FIELD(lbl_803E50D8,f32*,0x54)=x; M2C_FIELD(lbl_803E50D8,f32*,0x58)=y;
 fn_8036E7B4(lbl_803E50D8,4,4,(u8*)node+8);
-next:
-arr++;j++;
 }
 fn_8036E3A4();fn_80362968(ctx);
 }
@@ -29803,6 +29806,7 @@ void fn_8004B79C(void *arg0) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma dont_inline off
 void fn_8004B81C(void *arg0) {
     f32 fn_80022DB8(void *, u32);
     extern f32 lbl_80571454;
@@ -29816,13 +29820,14 @@ void fn_8004B81C(void *arg0) {
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8);
         t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
         t = t * t;
-        k = lbl_80571454;
         v = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4);
+        k = lbl_80571454;
         k = k * t;
         u = __lwbrx(&v, 0);
         M2C_FIELD(arg0, f32 *, 0x34) = k * *(f32 *)&u;
     }
 }
+#pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
@@ -35384,6 +35389,7 @@ fn_8037ED84(M2C_FIELD(arg0,u8**,0x60)+curveOffset,SwapF32p_8004747C(data),positi
 SwapF32p_8004747C(data+9),SwapF32p_8004747C(data+10),SwapF32p_8004747C(data+11),SwapF32p_8004747C(data+12),SwapF32p_8004747C(data+13));
 }
 fn_8037E458((u8*)arg0+0x34,M2C_FIELD(arg0,void**,0x60),M2C_FIELD(arg0,u32*,0x64));
+#pragma opt_lifetimes off
 {
 f32 t;
 f32 step;
@@ -35393,6 +35399,7 @@ u32 k;
 t=lbl_805715C0;step=one2/(M2C_FIELD(arg0,f32*,0x78)-one2);s=M2C_FIELD(arg0,u8**,0x70);
 for(k=0;k<M2C_FIELD(arg0,u32*,0x74);k++,s+=0x4c){if(t>one2)t=one2;fn_8037EAF8((u8*)arg0+0x34,s,t);t+=step;}
 }
+#pragma opt_lifetimes on
 if(M2C_FIELD(arg0,s32*,0x14c))fn_8037EAF8((u8*)arg0+0x34,(u8*)arg0+0x150,lbl_805715CC);
 }
 #pragma pop
@@ -39546,7 +39553,7 @@ void fn_8006164C(void *arg0, void *arg1) {
     } Vec4;
     Vec4 sp18;
     Vec4 sp8;
-    Vec4 q;
+    register Vec4 q;
     f32 px, py, pz;
 
     fn_803A1240(&sp8, arg1, arg0);
