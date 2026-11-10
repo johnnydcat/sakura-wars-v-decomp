@@ -11107,7 +11107,7 @@ typedef struct FontPtr803505D0 { u8 *p; } FontPtr803505D0;
 #pragma opt_propagation off
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-u8 *font; s32 glyph; s32 rem, row, col; Sheet803505D0 sheet; M2C_UNK result;
+u8 *font; s32 glyph; Sheet803505D0 sheet; s32 rem, row, col; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,u8**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet.value = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
 *(u8**)arg1 = font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet.value;
@@ -13102,7 +13102,7 @@ s32 fn_80354340(s32 arg0) {
             else M2C_FIELD(tail,void**,0x2E0)=thread;
             M2C_FIELD(thread,void**,0x2E4)=tail;
             queue=M2C_FIELD(thread,void**,0x2DC);
-            M2C_FIELD(thread,void**,0x2E0)=0;
+            M2C_FIELD(thread,u32*,0x2E0)=0U;
             M2C_FIELD(queue,void**,4)=thread;
             owner=M2C_FIELD(thread,void**,0x2F0);
             if(owner) {
@@ -14461,11 +14461,12 @@ extern void (*__OSExpireCallback)(void);
 s32 fn_80354340(s32); void fn_803525C0(void);
 s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
 s32 fn_803540A0(void *);
-s32 thread; u8 *stack;
+s32 thread; u8 *stack; u8 *arg;
 if (__OSExpireCallback != NULL) { __OSExpireCallback(); return; }
 for(thread=*(s32*)0x800000DC;thread!=0;thread=*(s32*)(thread+0x2FC)) fn_80354340(thread);
 stack=(u8*)(*(s32*)0x80003128-0x1320);
-if (fn_80353A10(stack,fn_80356B90,NULL,stack+0x1320,0x1000,0,0)==0) fn_803525C0();
+arg=stack;
+if (fn_80353A10(arg,fn_80356B90,NULL,stack+0x1320,0x1000,0,0)==0) fn_803525C0();
 fn_803540A0(stack);
 }
 #pragma pop
@@ -17911,3 +17912,4 @@ extern u8 lbl_804E8080[128];
 u8 lbl_804F7600[4608];
 u8 lbl_804F8800[4608];
 u8 lbl_804F9A00[3456];
+typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
