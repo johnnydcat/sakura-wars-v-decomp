@@ -2204,33 +2204,33 @@ void fn_801F2204(void *arg0) {
 
 void fn_801F260C(void *arg0) {
 
-s32 fn_8000FB90(s32);                                   
-void *fn_8000FBB0(s32);           
-M2C_UNK fn_800179FC(void *, void *, ...);                      
-s32 fn_800B9CC8(void *, s32, s32, s32, s32, s32, s32);          
-s32 fn_800BA014(void *);                              
-s32 fn_800BBAC0(void *, s32);                           
-s32 *fn_801E6934(s32, s32);                        
-void *fn_801E69EC(s32);                             
-s32 fn_801E7994(s32);                               
-s32 fn_801E7A04(s32);                               
-s32 fn_801E8F64(s32, void *);                            
-s32 fn_801E95D0(s32);                               
-void fn_801F1B30(void *, s32, s32);                        
-s32 fn_8035E06C(s32, s32, s32);                           
-s32 fn_8035EB38(s32);                               
-s32 fn_80362950(s32);                                 
-s32 fn_80362968(s32);                                 
-f32 *fn_80362980(s32);                               
-void fn_80362BB0(void *);                                    
-s32 fn_8036ED9C(void *, s32, void *, f32 *, f32 *);         
-s32 fn_8036FD1C(void *, s32);                         
-f32 fn_8036FD98(void *);                            
-s32 fn_8036FDD4(void *, f32);                         
-s32 fn_8036FED8(void *, s32);                           
-f32 fn_80381560(s32);                               
-s32 fn_8039E28C();                                    
-void fn_8039E338(void *, void *, void *);                          
+s32 fn_8000FB90(s32);
+void *fn_8000FBB0(s32);
+M2C_UNK fn_800179FC(void *, void *, ...);
+s32 fn_800B9CC8(void *, s32, s32, s32, s32, s32, s32);
+s32 fn_800BA014(void *);
+s32 fn_800BBAC0(void *, s32);
+s32 *fn_801E6934(s32, s32);
+void *fn_801E69EC(s32);
+s32 fn_801E7994(s32);
+s32 fn_801E7A04(s32);
+s32 fn_801E8F64(s32, void *);
+s32 fn_801E95D0(s32);
+void fn_801F1B30(void *, s32, s32);
+s32 fn_8035E06C(s32, s32, s32);
+s32 fn_8035EB38(s32);
+s32 fn_80362950(s32);
+s32 fn_80362968(s32);
+f32 *fn_80362980(s32);
+void fn_80362BB0(void *);
+s32 fn_8036ED9C(void *, s32, void *, f32 *, f32 *);
+s32 fn_8036FD1C(void *, s32);
+f32 fn_8036FD98(void *);
+s32 fn_8036FDD4(void *, f32);
+s32 fn_8036FED8(void *, s32);
+f32 fn_80381560(s32);
+s32 fn_8039E28C();
+void fn_8039E338(void *, void *, void *);
 extern u8 lbl_803C7010[];
 extern f32 lbl_803C75E8[];
 extern char lbl_803C7628[];
@@ -2278,16 +2278,17 @@ extern f32 lbl_80574408;
     void *temp_r16_2;
     void *temp_r16_3;
     void *temp_r16_4;
-    void *temp_r18;
     void *temp_r24;
     void *temp_r3_2;
     void *temp_r3_3;
     void *temp_r3_4;
     s32 var_r18;
 
-    temp_r18 = fn_8000FBB0(1);
-    fn_80362BB0(temp_r18);
-    fn_8035E06C(M2C_FIELD(temp_r18, s32 *, 0x120), -1, 0x800);
+    {
+        void *ctx = fn_8000FBB0(1);
+        fn_80362BB0(ctx);
+        fn_8035E06C(M2C_FIELD(ctx, s32 *, 0x120), -1, 0x800);
+    }
     fn_8000FB90(2);
     fn_80362950(lbl_805709A0);
     camera = M2C_FIELD(fn_8000FBB0(1), void **, 0x28);
@@ -3622,14 +3623,19 @@ void fn_801F5328(void *arg0, s32 arg1) {
     }
 }
 
-#pragma dont_inline on
+#pragma scheduling 7450
+static inline void ClearGauge1801F53B0(void *p, f32 v) {
+    M2C_FIELD(p, f32 *, 0xCC) = v;
+    M2C_FIELD(p, f32 *, 0xD0) = v;
+}
+
 M2C_UNK fn_801F53B0(s32 arg0, M2C_UNK arg1) {
     fn_801F5328((void *) arg0, arg1);
     M2C_FIELD(arg0, f32 *, 0xCC) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x94) = -1;
     M2C_FIELD(arg0, f32 *, 0xD0) = 0.0f;
 }
-#pragma dont_inline reset
+#pragma scheduling reset
 
 s32 fn_801F53F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x80);
