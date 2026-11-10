@@ -106,13 +106,11 @@ static inline s32 __count_trailing_zero(f64 x) {
     union { f64 d; u32 w[2]; } bits;
     u32 high;
     u32 low;
-    s32 t;
     bits.d = x;
     high = bits.w[0] | 0x100000;
     low = bits.w[1];
-    t = countTrailingBits(low);
-    if (low == 0) t = countTrailingBits(high) + 32;
-    return t;
+    if (low == 0) return countTrailingBits(high) + 32;
+    return countTrailingBits(low);
 }
 typedef struct decimal {
     char sign;
@@ -832,7 +830,6 @@ void fn_80216BB8(decimal *out, const decimal *a, const decimal *b) {
 void fn_80217094(decimal *dst, f64 x) {
     decimal a;
     decimal b;
-    union { f64 d; u32 w[2]; } bits;
     s32 exponent;
     s8 sign;
     s32 n;
@@ -849,14 +846,7 @@ void fn_80217094(decimal *dst, f64 x) {
     }
     if (sign) x = -x;
     frac = fn_80224240(x, &exponent);
-    bits.d = frac;
-    {
-        u32 high = bits.w[0] | 0x100000;
-        u32 low = bits.w[1];
-        s32 t = countTrailingBits(low);
-        if (low == 0) t = countTrailingBits(high) + 32;
-        n = 53 - t;
-    }
+    n = 53 - __count_trailing_zero(frac);
     fn_802166B8(&b, exponent - n);
     fn_80216268((u8 *)&a, fn_80215FCC(fn_802242C8(frac, n)));
     fn_80216344(dst, &a, &b);
