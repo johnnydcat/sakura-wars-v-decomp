@@ -2656,7 +2656,6 @@ void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     u8 st;
     u32 reason;
     u8 i;
-    u8 code;
 
     reason = M2C_FIELD(arg1, u32 *, 8);
     if (arg0[0x17]) {
@@ -2666,11 +2665,7 @@ void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     res[0] = M2C_FIELD(arg1, u32 *, 8);
     if ((reason & 0x700) || reason == 0xF || reason == 0xE || arg0[0x1A] == 0) {
         buf[7] = arg0[0x16];
-        code = 6;
-        if (reason == 0xF) {
-            code = 0xC;
-        }
-        buf[6] = code;
+        buf[6] = (reason == 0xF) ? 0xC : 6;
         fn_802D8E14(buf, (void *)((u8 *)arg0 + 8));
         fn_802EEDDC(arg0[0x16]);
         M2C_FIELD(lbl_804D8CA8, void (**)(u8, void *), 0x224)(2, buf);
@@ -5925,7 +5920,7 @@ i++;p+=0x34;
 #pragma global_optimizer on
 #pragma scheduling 750
 #pragma opt_loop_align off
-#pragma scheduling 7400
+#pragma scheduling 604
 void fn_802E56E0(u8 *arg0, void *arg1, u8 arg2) {
 s32 fn_8021864C(void*,void*,s32);
 void *memcpy(void*,const void*,u32);
@@ -7950,9 +7945,9 @@ if(ev<3) { if(ev>=2) goto c2; goto end; }
 if(ev>=5) goto end;
 goto c4;
 c2:
+data=&event;
 event.value=M2C_FIELD(arg1,u8 *,1);
 event.status=M2C_FIELD(arg1,u8 *,0)==0?0:0x114;
-data=&event;
 if(lbl_804DB6A0[0x28]>=4U) fn_802D87C0((void*)0xE0003,"   GAP Inquiry Complete Event (Status 0x%04x, Result(s) %d)",event.status,event.value);
 goto end;
 c3:
