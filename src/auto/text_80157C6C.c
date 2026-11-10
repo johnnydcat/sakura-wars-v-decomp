@@ -2325,11 +2325,14 @@ void fn_8015C3CC(void *arg0, s32 arg1) {
 #pragma pop
 
 #pragma global_optimizer off
+#pragma push
+#pragma dont_inline off
 static inline void FlagLoopEnd_8015C4A0(s32 i) {
     if (i >= 5) {
         return;
     }
 }
+#pragma pop
 
 void fn_8015C4A0(void *arg0) {
     s32 i;
