@@ -8464,7 +8464,7 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
 #pragma scheduling reset
 #pragma optimization_level reset
 #pragma scheduling 604
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  if(p==NULL && (p=fn_802D5BC0(2))==NULL) return 0;
