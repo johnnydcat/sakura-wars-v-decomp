@@ -1448,8 +1448,10 @@ if(p && *(s8 *)p){n=strlen(p);result=StrRef_create(arg0,p,n);*arg0=result;}else 
 done:;
 }
 #pragma opt_propagation reset
-void fn_8009B1B0(Variant *arg0,void *arg1,const char *arg2) {
+#pragma opt_lifetimes off
+void fn_8009B1B0(const Variant *arg0,void *arg1,const char *arg2) {
  void *fn_803AF448(void*);s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
+ Variant *self=(Variant *)arg0;
  void *root,*p,*obj;
  s32 value,len;
  f32 f;
@@ -1458,22 +1460,27 @@ void fn_8009B1B0(Variant *arg0,void *arg1,const char *arg2) {
  M2C_FIELD(p,s32*,4)=1;M2C_FIELD(p,s32*,0x10)=2;
  obj=M2C_FIELD(p,void**,8);if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);
  if(arg2 && *(s8*)arg2) {len=strlen(arg2);if(!arg2 || len<=0)obj=0;else obj=(void*)fn_803ACD98((u8*)p+8,arg2,len,0);M2C_FIELD(p,void**,8)=obj;}else M2C_FIELD(p,void**,8)=0;
- if(arg0->type==0)goto c0;
- if(arg0->type==1)goto c1;
- if(arg0->type==2)goto c2;
+ if(self->type==0)goto c0;
+ if(self->type==1)goto c1;
+ if(self->type==2)goto c2;
  return;
  c0: {
- PushInt8009B1B0(root,VariantInt(arg0));
+ PushInt8009B1B0(root,VariantInt(self));
  return; }
  c1: {
- PushFloat8009B1B0(root,VariantFormatFloat(arg0));
+ PushFloat8009B1B0(root,VariantFormatFloat(self));
  return; }
  c2: {
- PushString8009B1B0(root,VariantFormatString(arg0));
- PushInt8009B1B0(root,arg0->unk8);
- PushInt8009B1B0(root,arg0->unkC);
+ PushString8009B1B0(root,VariantFormatString(self));
+ PushInt8009B1B0(root,self->unk8);
+ value=arg0->unkC;
+ p=fn_803AF448(root);
+ M2C_FIELD(p,s32*,4)=0;M2C_FIELD(p,s32*,0x10)=0;M2C_FIELD(p,s32*,12)=value;
+ obj=M2C_FIELD(p,void**,8);if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);
+ M2C_FIELD(p,void**,8)=0;
  }
 }
+#pragma opt_lifetimes reset
 #pragma dont_inline reset
 
 #pragma pop
