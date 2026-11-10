@@ -43088,7 +43088,7 @@ extern "C" void fn_8013E914(void *arg0) {
                 if (M2C_FIELD(p, s32 *, 0x94) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94)) continue;
                 if (M2C_FIELD(p, s32 *, 0x94) == 0x44C) continue;
                 if (fn_8013F544(arg0, p) != 0) continue;
-                fn_803A1240(&t, &dir, &M2C_FIELD(p, f32 *, 0xBC));
+                fn_803A1240(&t, &dir, (u8 *)p + 0xBC);
                 fn_803A1100(&t, &t);
                 fn_803A12B0(&t, &t, scale);
                 t.y *= 0.5f;
@@ -43107,7 +43107,7 @@ extern "C" void fn_8013E914(void *arg0) {
                 fn_801CBE8C((s32)p);
                 fn_801C8D28(p);
                 if (M2C_FIELD(arg0, s32 *, 0x3C) == 0 && d < 136000.0f) {
-                    if (fn_803A1194(&M2C_FIELD(p, f32 *, 0xBC)) > 290.0f) {
+                    if (fn_803A1194((u8 *)p + 0xBC) > 290.0f) {
                         AddPos8013E914(p, 2.0f * t.x, -0.8f, 2.0f * t.z);
                     } else {
                         AddPos8013E914(p, t.x, -2.0f, t.z);
@@ -45480,18 +45480,25 @@ inline TileVec TileVecSub(const TileVec &a, const TileVec &b) {
     fn_803A1240(&r, (void *)&a, (void *)&b);
     return r;
 }
-inline TileVec TileVecScale(TileVec a, f32 k) {
+inline TileVec TileVecScale(const TileVec &a, f32 k) {
     void fn_803A12B0(void *, void *, f32);
     TileVec r;
-    fn_803A12B0(&r, &a, k);
+    fn_803A12B0(&r, (void *)&a, k);
     return r;
 }
-inline f32 TileVecLen(TileVec a) {
+inline f32 TileVecLen(const TileVec &a) {
     f32 fn_803A1194(void *);
-    return fn_803A1194(&a);
+    return fn_803A1194((void *)&a);
+}
+inline void TileVecSetFlat(TileVec &d, const TileVec &s, f32 y) {
+    d.x = s.x;
+    d.z = s.z;
+    d.w = s.w;
+    d.y = y;
 }
 #pragma cplusplus on
 #pragma dont_inline off
+#pragma cplusplus on
 extern "C" void fn_80144624(void *arg0, void *arg1){
 s32 fn_80142D30(void*,s16,s32);
 void fn_80142AF8(void*,void*,s32,s32,s32);
@@ -45682,6 +45689,7 @@ if(!(M2C_FIELD(ev,void**,0x6A60)=M2C_FIELD(arg1,void**,0)))M2C_FIELD(ev,void**,0
 fn_8037D388(M2C_FIELD((u8*)arg0+0x180000,s32*,0x6A54),(s32)arg1,0);
 if(!r21)M2C_FIELD(r29,u32*,4)&=~0x0C000000;
 }
+#pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 
