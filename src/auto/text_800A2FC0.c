@@ -968,8 +968,6 @@ extern "C" static inline void SetStateDA7B8(void *obj, const Triple *state) {
 }
 #pragma cplusplus reset
 
-static inline s32 IsChanged_800C8A48(s32 now, s32 cur) { return cur != now; }
-
 typedef struct Sub20 {
     s32 unk0;
     void *unk4;
