@@ -261,8 +261,7 @@ static inline BOOL appendListNode(void *arg0) {
         M2C_FIELD(node, s32 *, 0xC) = 0;
         M2C_FIELD(node, s32 *, 0x10) = 0;
         M2C_FIELD(node, s32 *, 8) = 0;
-        ((NodeLinkInit *)node)->next = &((NodeLinkInit *)node)->next;
-        M2C_FIELD(node, void **, 0x10) = &((NodeLinkInit *)node)->next;
+        initListLink(node, (u8 *) node + 0xC);
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
@@ -1921,7 +1920,7 @@ void fn_8029C780(GroupList *arg0) {
     GroupLink *link;
 
     if (arg0->handle != 0) {
-        if (arg0->count) link = &arg0->head;
+        link = arg0->count ? &arg0->head : link;
         while (arg0->count != 0) {
             CallbackNode *node;
             CallbackGroup *group = link->next;
