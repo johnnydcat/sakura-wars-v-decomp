@@ -48116,7 +48116,3 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
-typedef struct PtrList8011052C {
-    s32 count;
-    void *items[1];
-} PtrList8011052C;
