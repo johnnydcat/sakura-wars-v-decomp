@@ -2,6 +2,7 @@
 #include "common.h"
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
+typedef u8 *Arg802E9ADC;
 typedef u16 BteHandleC0E4;
 typedef void *BteArg784C;
 typedef u32 BteArgE180;
@@ -11857,7 +11858,7 @@ event4:
  fn_802F521C(1);
 }
 
-#pragma scheduling 7450
+#pragma scheduling 604
 void fn_802F521C(s32 arg0) {
  extern char lbl_8041EAFC[],lbl_8041EB10[];
  void *fn_802D64E0(void*);
@@ -11875,7 +11876,7 @@ void fn_802F521C(s32 arg0) {
  p=(u8*)fn_802D64D0((s32*)queue);
  while(p) {
  next=fn_802D64E0(p);
- if(!arg0 || !(timeout=M2C_FIELD(p,u16*,6)) || (timeout=timeout-1,M2C_FIELD(p,u16*,6)=timeout,(u16)timeout==0)) {
+ if(!arg0 || !(timeout=M2C_FIELD(p,u16*,6)) || (timeout=timeout-1,M2C_FIELD(p,s16*,6)=timeout,(s16)timeout==0)) {
  fn_802D6400(queue,p);M2C_FIELD(p,u16*,6)=0xffff;fn_802F442C(p);
  }
  p=next;
@@ -12051,7 +12052,7 @@ void fn_802F58C8(void *arg0,s32 arg1,u32 arg2){
  void *fn_802F5644(u16,s32,s32,s32);void fn_802F3974(void*,s32,void*);
  u8 *p=fn_802F5644(M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u16*,0x28),8,3,M2C_FIELD(arg0,u8*,0x36));
  if(!p){if(lbl_804DBFA0[0]>=2U)fn_802D8780((void*)0x80001,lbl_8041EB44);}
- else{p[0x14]=M2C_FIELD(arg0,u16*,0x14);p[0x15]=M2C_FIELD(arg0,u16*,0x14)>>8;p[0x16]=M2C_FIELD(arg0,u16*,0x16);p[0x17]=M2C_FIELD(arg0,u16*,0x16)>>8;p[0x18]=arg1;p[0x19]=arg1>>8;p[0x1A]=arg2;p[0x1B]=arg2>>8;fn_802F3974(M2C_FIELD(arg0,void**,0x10),0,p);}
+ else{p[0x14]=M2C_FIELD(arg0,u16*,0x14);p[0x15]=M2C_FIELD(arg0,u16*,0x14)>>8;p[0x16]=M2C_FIELD(arg0,u16*,0x16);p[0x17]=M2C_FIELD(arg0,u16*,0x16)>>8;p[0x18]=arg1;p[0x19]=arg1>>8;p[0x1A]=arg2;p[0x1B]=(u16)arg2>>8;fn_802F3974(M2C_FIELD(arg0,void**,0x10),0,p);}
 }
 #pragma scheduling reset
 #pragma scheduling 7450
