@@ -10651,7 +10651,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     u8 *base020, *base678;
     s32 n, i;
     u8 *p15;
-    u8 *baseB7D0;
+    const u8 *baseB7D0;
     f32 sp38[4];
     f32 sp28[4];
     f32 sp18[4];
@@ -10659,7 +10659,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     f32 f30, f29, f4, f3;
 
     base020 = (u8 *) lbl_8056E020;
-    baseB7D0 = (u8 *) lbl_803DB7D0;
+    baseB7D0 = lbl_803DB7D0;
     base678 = lbl_8056E678;
     if (M2C_FIELD(base020, u32 *, 0xB0) & 2) {
         M2C_FIELD(base020, u32 *, 0xB0) = (M2C_FIELD(base020, u32 *, 0xB0) & ~2) | (M2C_FIELD(base020, u32 *, 0xAC) & 0x7FF0);
@@ -10669,7 +10669,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         if (M2C_FIELD(base020, u32 *, 0xAC) & 4) {
             fn_803A0C68(base678 + 0x78, base020 + 0xE8);
         } else {
-            fn_803A0C68(base678 + 0x78, baseB7D0);
+            fn_803A0C68(base678 + 0x78, baseB7D0 + 0x0);
         }
     }
     if (M2C_FIELD(base020, u32 *, 0xB0) & 8) {
@@ -16584,7 +16584,7 @@ M2C_FIELD(arg0,s32*,76)=M2C_FIELD(arg1,s32*,12);fn_803A5854((void*)arg0);
 #pragma opt_strength_reduction reset
 M2C_UNK fn_803A73D0(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039EBFC();
-    void fn_803A7214(s32, u32 *, s32);
+    void fn_803A7214();
     M2C_UNK fn_803A5454(s32, u32 *, u8, f32 (*)(s32));
     u32 x;
     u32 t[24];
