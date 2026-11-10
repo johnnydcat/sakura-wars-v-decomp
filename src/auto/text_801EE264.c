@@ -4625,7 +4625,6 @@ void fn_801F7578(s32 arg0, s32 arg1) {
 
 extern f32 lbl_8057458C;
 extern f32 lbl_80574590;
-typedef s32 Arg801F7588;
 extern f32 lbl_80574594;
 extern f32 lbl_80574598;
 void fn_801F7FE8(void *);
