@@ -6671,33 +6671,41 @@ return 0;
 
 #pragma cplusplus on
 extern "C" s32 *fn_800BE5A4(s32 *);
-extern "C" s32 fn_8016E764(void *arg0,void *arg1) {
+extern "C" s32 fn_8016E764(void *arg0, void *arg1) {
+s32 *fn_800BE5A4(s32 *);
 extern const u8 lbl_803C0D70[];
-s32 raw; u32 size; u8 *p,*end; u32 i; DelObj4 *obj;
-if(M2C_FIELD(arg1,u32*,0)==0x55414352) {
-raw=M2C_FIELD(arg1,s32*,8); size=M2C_FIELD(arg1,u32*,4);
-raw=(((raw<<8)&0xFF0000)|(raw<<24)|((raw>>8)&0xFF00)|((u32)raw>>24));
-size=((size>>24)|((size>>8)&0xFF00)) | ((size<<24)|((size<<8)&0xFF0000));
-p=(u8*)arg1+raw;
-end=(u8*)size+(u32)p;
-if(M2C_FIELD(arg0,void**,0x2C)!=0) {
-i=0;
-while(p!=0 && p<end) {
-obj=M2C_FIELD(arg0,DelObj4***,0x2C)[i];
-if(obj==0)goto fail;
-fn_8001FB40(obj,p,0); i++; p=(u8*)fn_800BE5A4((s32*)p);
+s32 offset;
+u32 end;
+u8 *p;
+u32 i;
+struct {u32 value;} off,size;
+if(M2C_FIELD(arg1,u32*,0)==0x55414352){
+size.value=M2C_FIELD(arg1,u32*,4);
+off.value=M2C_FIELD(arg1,u32*,8);
+off.value=((((((off.value<<8)&0xFF0000U)|(off.value<<24))&0xFFFF00FFU)|((off.value>>8)&0xFF00U))&0xFFFFFF00U | (off.value>>24));
+size.value=(((size.value>>24)|((size.value>>8)&0xFF00U))|((size.value<<24)|((size.value<<8)&0xFF0000U))); 
+p=(u8*)arg1+off.value;
+end=size.value+(u32)p;
+if(M2C_FIELD(arg0,void**,0x2C)){
+offset=0;
+while(p && (u32)p<end){
+void *obj=*(void**)((u8*)M2C_FIELD(arg0,void**,0x2C)+offset);
+if(!obj) goto fail;
+fn_8001FB40(obj,p,0);
+offset+=4;
+p=(u8*)fn_800BE5A4((s32*)p);
 }
 return 1;
 }
 }
 fail:
 fn_8000ED4C((const char*)lbl_803C0D70+0x213);
-if(M2C_FIELD(arg0,s32*,0x38)!=0){
+if(M2C_FIELD(arg0,s32*,0x38)){
 for(i=0;i<M2C_FIELD(arg0,u32*,0x34);i++){
-obj=M2C_FIELD(arg0,DelObj4***,0x2C)[i];
-if(obj!=0){delete obj; M2C_FIELD(arg0,DelObj4***,0x2C)[i]=0;}
+DelObj4 *obj=M2C_FIELD(arg0,DelObj4***,0x2C)[i];
+if(obj){delete obj;M2C_FIELD(arg0,DelObj4***,0x2C)[i]=0;}
 }
-if(M2C_FIELD(arg0,void**,0x2C)!=0){fn_8000D82C(M2C_FIELD(arg0,s32*,0x2C));M2C_FIELD(arg0,s32*,0x2C)=0;}
+if(M2C_FIELD(arg0,s32*,0x2C)){fn_8000D82C(M2C_FIELD(arg0,s32*,0x2C)); M2C_FIELD(arg0,s32*,0x2C)=0;}
 }
 return 0;
 }
