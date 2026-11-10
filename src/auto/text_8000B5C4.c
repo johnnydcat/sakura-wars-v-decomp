@@ -45541,4 +45541,4 @@ M2C_FIELD(arg0,u32 *,0)|=0x40000000;
 extern u8 lbl_8043BA68[192];
 extern const u8 lbl_803B8170[];
 extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
-static inline void StoreStart80035C10(f32 *dest, f64 value) { *dest = value; }
+
