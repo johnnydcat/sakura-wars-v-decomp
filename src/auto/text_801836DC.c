@@ -2,6 +2,10 @@
 #pragma function_align 4
 #include "common.h"
 typedef struct VTable801C8D28 { u8 pad[0x60]; void (*call)(void *); } VTable801C8D28;
+static inline u32 SdbEntry801C0458(s32 idx) {
+    extern s32 lbl_8056FF68;
+    return ((u32 *)lbl_8056FF68)[idx];
+}
 typedef struct Obj801C8D28 { u8 pad[0x10]; VTable801C8D28 *vt; } Obj801C8D28;
 typedef void VOID;
 typedef const void *Arg801A1444;
