@@ -23422,26 +23422,6 @@ void fn_80257E4C(void *arg0) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 CopyDecoderBlock80257EB0(void *arg1, void *arg0) {
-    typedef struct {
-        u32 words[0x20];
-    } Block80;
-    M2C_UNK fn_80257BE8();
-    s32 fn_8025A390();
-    void *owner = arg0;
-    void *out = arg1;
-
-    if (fn_8025A390() != 0) {
-        return fn_80257BE8(NULL, 0xFF03020C);
-    }
-    *(Block80 *) out = *(Block80 *) ((u8 *) owner + 0xB5C);
-    return 0;
-}
-
-#pragma pop
 
 s32 fn_80257EB0(void *arg0, void *arg1) {
     typedef struct {
@@ -43688,7 +43668,7 @@ s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
     default:
         return -0xCD;
     }
-    fn_8028AEDC(arg0, arg1, mode);
+    return fn_8028AEDC(arg0, arg1, mode);
 }
 #pragma optimization_level 4
 #pragma scheduling reset
