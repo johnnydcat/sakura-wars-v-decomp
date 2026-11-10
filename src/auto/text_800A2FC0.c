@@ -387,6 +387,18 @@ static inline void *ScnElem18(void *o, u32 i) {
     if (i >= M2C_FIELD(M2C_FIELD(o, void **, 0x14), u32 *, 0x14)) return NULL;
     return M2C_FIELD(o, void ***, 0x18)[i];
 }
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void *ScnElemC59B0(void *o, u32 i) {
+ struct Header { void *p; } header;
+ struct Count { u32 value; } count;
+ header=*(struct Header*)((u8*)o+0x14);
+ count=*(struct Count*)((u8*)header.p+0x10);
+ if(i>=count.value) return NULL;
+ return M2C_FIELD(o,void***,0x18)[i];
+}
+#pragma pop
 static inline void *ScnElem18b(void *o, u32 i) {
     if (i >= M2C_FIELD(M2C_FIELD(o, void **, 0x14), u32 *, 0x10)) return NULL;
     return M2C_FIELD(o, void ***, 0x18)[i];
@@ -11551,9 +11563,9 @@ void fn_8036491C(void *,s32);
 extern M2C_UNK lbl_803EC750[14];
 extern const char lbl_803B9640[];
 extern s32 lbl_8056FE78;
-u8 *a,*b,*c,*d,*e,*base;
 void *font;
 u32 magic, offset, size;
+u8 *a,*b,*c,*d,*e,*base;
 s32 i;
 FontOwnerB8F94 *owner=arg0;
 fn_800177E8(arg0,arg1);
