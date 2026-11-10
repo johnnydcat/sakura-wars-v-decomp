@@ -55,6 +55,9 @@ static inline const u8 *ActorTableAtEEE8(const u8 *base, s32 offset) {
 static inline f32 ActorAddOffsetD63C(f32 base, f32 offset) {
     return base + offset;
 }
+static inline f32 ActorTableF32AtEEE8(const u8 *p, s32 offset) {
+    return *(const f32 *)(p + offset);
+}
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
@@ -16254,7 +16257,7 @@ extern "C" void fn_8010AF74(void *arg0) {
 extern M2C_UNK lbl_8056FF88;
 extern const f32 lbl_80572720,lbl_80572724,lbl_80572728,lbl_8057272C,lbl_80572730,lbl_80572734,lbl_80572738,lbl_8057273C,lbl_80572740,lbl_80572744,lbl_80572748,lbl_8057274C,lbl_80572750;
 void **list; void *manager; u32 i,count; void *actor;
-s32 a,b,j,kind; u32 mode; f32 start,end,distance,value,angle;
+s32 a,b,j,kind; u32 mode; f32 angle,distance,value,end,start;
 count=M2C_FIELD(lbl_8056FFBC,u32*,0xBB0);
 list=(void**)(lbl_8056FFBC+0xBB4);
 if(lbl_8056FF88)manager=M2C_FIELD(lbl_8056FF88,void**,0x88);else manager=NULL;
@@ -28626,9 +28629,12 @@ else entry=(u8*)M2C_FIELD(table,void**,0x1C)+index*12;
 if(entry) {if(!M2C_FIELD(entry,u8*,9))resource=0;else resource=M2C_FIELD(entry,s32*,4);} else resource=0;
 }
 fn_801AF97C(manager,0);
+#pragma push
+#pragma peephole off
 points=base+0x6C8; weights=points-0x50;
 c24=lbl_805729FC;c22=M2C_FIELD(points,f32*,8);c23=M2C_FIELD(points,f32*,0x18);c26=M2C_FIELD(points,f32*,0x28);
 nearLimit=lbl_8056FF00;farLimit=lbl_8056FF08;c28=lbl_80572A00;c21=lbl_805729F8;c29=lbl_80572A04;c30=lbl_80572A08;c31=lbl_80572A0C;
+#pragma pop
 for(i=0;i<count;list++,i++){
 actor=*list;
 if(M2C_FIELD(arg0,u32*,0x60)==1){
