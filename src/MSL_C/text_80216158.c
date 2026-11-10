@@ -102,6 +102,18 @@ extern const scan_format lbl_803C9D88;
 static inline s32 countTrailingBits(u32 value) {
     return 32 - __cntlzw((value - 1) & ~value);
 }
+static inline s32 __count_trailing_zero(f64 x) {
+    union { f64 d; u32 w[2]; } bits;
+    u32 high;
+    u32 low;
+    s32 t;
+    bits.d = x;
+    high = bits.w[0] | 0x100000;
+    low = bits.w[1];
+    t = countTrailingBits(low);
+    if (low == 0) t = countTrailingBits(high) + 32;
+    return t;
+}
 typedef struct decimal {
     char sign;
     char unk1;
@@ -818,7 +830,14 @@ void fn_80216BB8(decimal *out, const decimal *a, const decimal *b) {
 }
 #pragma opt_lifetimes off
 void fn_80217094(decimal *dst, f64 x) {
-    s8 sign = (s8)(fn_80218968(x) != 0);
+    decimal a;
+    decimal b;
+    union { f64 d; u32 w[2]; } bits;
+    s32 exponent;
+    s8 sign;
+    s32 n;
+    f64 frac;
+    sign = fn_80218968(x) != 0;
     if (x == 0.0) {
         dst->sign = sign; dst->exp = 0; dst->sig.length = 1; dst->sig.text[0] = 0;
         return;
@@ -829,26 +848,19 @@ void fn_80217094(decimal *dst, f64 x) {
         return;
     }
     if (sign) x = -x;
+    frac = fn_80224240(x, &exponent);
+    bits.d = frac;
     {
-        s32 exponent;
-        union { f64 d; u32 w[2]; } bits;
-        s32 n;
-        decimal a;
-        decimal b;
-        x = fn_80224240(x, &exponent);
-        bits.d = x;
-        {
-            u32 high = bits.w[0] | 0x100000;
-            u32 low = bits.w[1];
-            s32 t = countTrailingBits(low);
-            if (low == 0) t = countTrailingBits(high) + 32;
-            n = 53 - t;
-        }
-        fn_802166B8(&b, exponent - n);
-        fn_80216268((u8 *)&a, fn_80215FCC(fn_802242C8(x, n)));
-        fn_80216344(dst, &a, &b);
-        dst->sign = sign;
+        u32 high = bits.w[0] | 0x100000;
+        u32 low = bits.w[1];
+        s32 t = countTrailingBits(low);
+        if (low == 0) t = countTrailingBits(high) + 32;
+        n = 53 - t;
     }
+    fn_802166B8(&b, exponent - n);
+    fn_80216268((u8 *)&a, fn_80215FCC(fn_802242C8(frac, n)));
+    fn_80216344(dst, &a, &b);
+    dst->sign = sign;
 }
 #pragma opt_lifetimes reset
 void fn_802171F8(const decform *f, f64 x, decimal *d) {
@@ -4266,7 +4278,7 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
             *--p = point;
         }
         *--p = d.sig.text[0];
-        if (*(volatile s8 *)&d.sign != 0) {
+        if (*(volatile char *)&d.sign) {
             *--p = '-';
         } else if (format->sign_options == 1) {
             *--p = '+';
