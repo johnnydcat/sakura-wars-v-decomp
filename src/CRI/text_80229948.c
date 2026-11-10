@@ -8806,6 +8806,7 @@ static inline f32 CriDot32(const f32 *a, const f32 *b) {
 #pragma pop
 #pragma push
 #pragma sdata_threshold 0
+#pragma scheduling 7400
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *lo = out;
     f32 *base = c;
@@ -22246,7 +22247,7 @@ static inline void ClearTail_802559F8(s64 *p) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
+#pragma opt_strength_reduction on
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
@@ -22305,7 +22306,7 @@ s32 fn_802559F8(void *arg0) {
     M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
     return 0;
 }
-#pragma opt_common_subs reset
+#pragma opt_strength_reduction reset
 
 #pragma use_lmw_stmw on
 s32 fn_80255EA0(void *arg0) {
