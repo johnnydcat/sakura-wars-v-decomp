@@ -4872,8 +4872,8 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  u8 *start; u8 *end; u8 *header;
  void *prev; void *next; u8 *base;
  u32 bytes;
- end=(u8*)(arg3+arg2);
  prev=M2C_FIELD(arg1,void**,8);
+ end=arg3+(u8*)arg2;
  header=(u8*)(arg2-16);
  next=M2C_FIELD(arg1,void**,12);
  start=header;
@@ -14799,8 +14799,8 @@ index=ctrl->unk15A+1;
 ctrl->unk15A=index;
 if((u8)index < 2) {
 ctrl->unk159=0;
-if (NANDPrivateOpenAsync((s32)ctrl->unk164[(u8)index],(s32)ctrl->unk8,1,(s32)OpenCallbackFromReload,ctrl->unk94)==0) return;
-goto again;
+if (NANDPrivateOpenAsync((s32)ctrl->unk164[(u8)index],(s32)ctrl->unk8,1,(s32)OpenCallbackFromReload,ctrl->unk94)!=0) goto again;
+return;
 }
 if (ctrl->unk160 == 0) { status=3; } else {
 buf=(u8 *)ctrl->unk16C[0];
@@ -15086,9 +15086,8 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
         goto fail;
     }
     ids = (u16 *) (base + 6);
-    count = ItemNumTotal_80570810;
-    last = &ids[count];
-    memmove(ids[0] + base + 2, ids[0] + base, ids[count] - ids[0]);
+    last = &ids[ItemNumTotal_80570810];
+    memmove(ids[0] + base + 2, ids[0] + base, ids[ItemNumTotal_80570810] - ids[0]);
     do {
         *ids += 2;
         ids++;
@@ -16056,34 +16055,33 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
 void GetTypeCallback(s32 chan,s32 error){
 extern u32 Type_80435838[4],lbl_8057082C;
 u64 __OSGetSystemTime(void);
-struct SIBss { u8 pkt[0xA0]; s64 typeTime[4]; u8 pad[0x110]; u32 cmdFix[4]; void (*cb[4][4])(s32,u32); };
-struct SIBss *base=(struct SIBss*)Packet_804F72E0;
+u8 *base=(u8*)Packet_804F72E0;
 u32 type,fix,id,mask,old; s32 i;void (*f)(s32,u32);
 Type_80435838[chan]&=~0x80;
 Type_80435838[chan]|=error;
-base->typeTime[chan]=__OSGetSystemTime();
+((s64*)(base+0xA0))[chan]=__OSGetSystemTime();
 type=Type_80435838[chan];mask=0x80000000U>>chan;old=lbl_8057082C;lbl_8057082C=old&~mask;fix=old&mask;
 if((error&15)||(type&0x18000000)!=0x08000000||!(type&0x80000000)||(type&0x04000000)){
 fn_80352E50(chan,0);type=Type_80435838[chan];
-for(i=0;i<4;i++){f=base->cb[chan][i];if(f){base->cb[chan][i]=0;f(chan,type);}}return;}
+for(i=0;i<4;i++){f=((void(**)(s32,u32))(base+0x1E0))[chan*4+i];if(f){((void(**)(s32,u32))(base+0x1E0))[chan*4+i]=0;f(chan,type);}}return;}
 id=(u32)fn_80352DD0(chan)<<8;
 if(fix && (id&0x100000)){
-Type_80435838[chan]=0x80;base->cmdFix[chan]=(id&0xCFFF00)|0x4E100000;
-SITransfer(chan,&base->cmdFix[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
+Type_80435838[chan]=0x80;((u32*)(base+0x1D0))[chan]=(id&0xCFFF00)|0x4E100000;
+SITransfer(chan,&((u32*)(base+0x1D0))[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
 if(type&0x100000){
 u32 bits=type&0xCFFF00;
 if((id&0xCFFF00)!=bits){
 if(!(id&0x100000))id=bits|0x100000;
 fn_80352E50(chan,(u16)(id>>8));
-base->cmdFix[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
-SITransfer(chan,&base->cmdFix[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
+((u32*)(base+0x1D0))[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
+SITransfer(chan,&((u32*)(base+0x1D0))[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
 }else if(type&0x40000000){
 id=(type&0xCFFF00)|0x100000;fn_80352E50(chan,(u16)(id>>8));
-base->cmdFix[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
-SITransfer(chan,&base->cmdFix[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;
+((u32*)(base+0x1D0))[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
+SITransfer(chan,&((u32*)(base+0x1D0))[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;
 }else fn_80352E50(chan,0);
 type=Type_80435838[chan];
-for(i=0;i<4;i++){f=base->cb[chan][i];if(f){base->cb[chan][i]=0;f(chan,type);}}
+for(i=0;i<4;i++){f=((void(**)(s32,u32))(base+0x1E0))[chan*4+i];if(f){((void(**)(s32,u32))(base+0x1E0))[chan*4+i]=0;f(chan,type);}}
 #pragma pop
 }
 M2C_UNK SIGetType(s32 chan) {
