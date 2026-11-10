@@ -1,13 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void BteReverseKey16(u8 *dst, const u8 *src) {
-    s32 i;
-    for (i=0;i<16;i++) dst[i]=src[15-i];
-}
-#pragma pop
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
 typedef u8 *Arg802E9ADC;
@@ -14147,6 +14139,7 @@ typedef struct BteStateA3AC { u8 pad[0x68]; u8 state; u8 pad69[3]; void *connect
 #pragma optimization_level 4
 #pragma global_optimizer on
 #pragma dont_inline off
+#pragma opt_propagation off
 void fn_802FA3AC(void *arg0,u32 arg1,void *arg2) {
 extern u8 lbl_804DC788[],lbl_8041F494[],lbl_8041F514[];
 void fn_802FD418(void *);
@@ -14156,6 +14149,7 @@ void fn_802F784C(void *,s32,u32,s32);
 M2C_UNK fn_802FD1EC(void*,s32);
 M2C_UNK fn_802FD26C(void*);
 M2C_UNK fn_802D5CB0(s32);
+struct Ptr { void *value; } ptr;
 void *p;
 switch(arg1){
 case 9: case 11:
@@ -14187,8 +14181,9 @@ fn_802FB924(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd));
 break;
 case 4: fn_802D5CB0((s32)arg2);break;
 case 5:
-p=M2C_FIELD(arg0,void**,0x6c);
-fn_802F784C(p,(M2C_FIELD(arg0,u8*,0x68)=0, M2C_FIELD(arg0,u8*,0xd)),M2C_FIELD(p,u16*,0x6a),1);
+ptr=*(struct Ptr *)((u8*)arg0+0x6c);
+M2C_FIELD(arg0,u8*,0x68)=0;
+fn_802F784C(ptr.value,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(ptr.value,u16*,0x6a),1);
 break;
 default:
 invalid:
@@ -14196,6 +14191,7 @@ if(lbl_804DC788[0x414]>=2U)fn_802D87A0((void*)0x90001,lbl_8041F514,arg1);
 break;
 }
 }
+#pragma opt_propagation reset
 #pragma pop
 #pragma optimization_level 3
 #pragma scheduling 7400
@@ -14884,10 +14880,9 @@ BtePacket *p=arg2;
 enabled=1;
 if(M2C_FIELD(arg0,u8 *,0x6D)==0)enabled=0;
 flag=(enabled<<1)&0xFE;
-offset=p->offset;
-n=p->length;
-offset-=3;
+offset=p->offset-3;
 p->offset=offset;
+n=p->length;
 if(n>127)p->offset--;
 if(arg1)credits=(u8)p->layer;
 else credits=0;
