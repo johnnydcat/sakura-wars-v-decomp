@@ -1,9 +1,9 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
-static char s_message_804EDC40[0x100];
-static char s_rBuf_804EDD40[0x100];
-static char s_wBuf_804EDE40[0x100];
+char s_message_804EDC40[0x100];
+char s_rBuf_804EDD40[0x100];
+char s_wBuf_804EDE40[0x100];
 f64 lbl_804E9810[4];
 f64 lbl_804E9830[4];
 u8 lbl_804E97E0[0x30];
@@ -2965,9 +2965,11 @@ void fn_8033D690(void *arg0) {
     extern u32 lbl_8057066C;
     s32 clear=0;
     s8 *p;
+    u16 flags;
     minus=lbl_805754B0; one=lbl_805754B4; lo=lbl_805754B8;
     p = (s8 *)arg0 + 0x114;
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
+    flags=M2C_FIELD(arg0,u16*,0x504);
     hi=lbl_805754BC;
     zero=lbl_805754A8;
     M2C_FIELD(arg0, f32 *, 0x528)=minus+lbl_8056F844;
@@ -2986,7 +2988,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0,s32 *,4)=clear;
     M2C_FIELD(arg0,s32 *,0)=clear;
     M2C_FIELD(arg0, u16 *, 0x500)=clear;
-    M2C_FIELD(arg0, u16 *, 0x502)=M2C_FIELD(arg0, u16 *, 0x504);
+    M2C_FIELD(arg0, u16 *, 0x502)=flags;
     M2C_FIELD(arg0, u8 *, 0x5e)=clear;
     M2C_FIELD(arg0, u8 *, 0x4fe)=clear;
     g0=*(u32 *)&lbl_80570668; g1=lbl_8057066C;
@@ -13103,7 +13105,7 @@ s32 fn_80354340(s32 arg0) {
             else M2C_FIELD(tail,void**,0x2E0)=thread;
             M2C_FIELD(thread,void**,0x2E4)=tail;
             queue=M2C_FIELD(thread,void**,0x2DC);
-            M2C_FIELD(thread,u32*,0x2E0)=0U;
+            M2C_FIELD(thread,void**,0x2E0)=0;
             M2C_FIELD(queue,void**,4)=thread;
             owner=M2C_FIELD(thread,void**,0x2F0);
             if(owner) {
@@ -13880,11 +13882,11 @@ void __OSStopPlayRecord(void) {
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
     PlayRecordWork2 *work=(PlayRecordWork2*)&lbl_804EEE20;
+    PlayRecordData *rec;
     s32 enabled;
     s64 start;
     u32 sum, *p;
     s32 i;
-    PlayRecordData *rec;
     enabled=OSDisableInterrupts();
     PlayRecordTerminate_805707C0=1;
     if(PlayRecordState_8056F960==7) goto stopped;
@@ -13898,13 +13900,13 @@ void __OSStopPlayRecord(void) {
     if(PlayRecordState_8056F960==4) {
         fn_8034B0C0(work->alarm);
         OSRestoreInterrupts(enabled);
-        rec=&work->record;
+        rec=(PlayRecordData*)((u8*)&lbl_804EEE20);
         rec->time=OSGetTime();
         p=rec->data;
         sum=0;
         for(i=31;i;i--) sum+=*p++;
         work->record.checksum=sum;
-        fn_803472B0((s32*)work->file,(s32)&work->record,0x80);
+        fn_803472B0((s32*)work->file,(s32)rec,0x80);
         fn_80347F90(work->file);
         goto done;
     }
@@ -14994,7 +14996,7 @@ void fn_80357DC0(u32 arg0) {
  u16 *first;
  u16 *last;
  u16 *p;
- u16 v;
+ struct {u16 value;} entry;
  u32 i;
  if(arg0<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0) {
  ids=(u16*)(base+ItemIDOffsetTblOffset_80570818);
@@ -15006,16 +15008,16 @@ void fn_80357DC0(u32 arg0) {
  p=item;
  size=item[1]-item[0]+2;
  end=*last;
- memmove(item,p+1,item[0]-(offset+2));
+ memmove(item,(const u16 *)((u32)p+2),item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
  if(p<item) *p-=2; else *p-=size;
  }
  memmove(base+item[0],item[0]+(base+size),end-(item[0]+size));
  memset(base+(end-size),0,size);
  for(i=0;i<lbl_80570814;i++) {
- v=ids[-i];
- if(v>=offset) {
- if(v>offset) ids[-i]=v-2; else ids[-i]=0;
+ entry.value=ids[-i];
+ if(entry.value>=offset) {
+ if(entry.value>offset) ids[-i]=entry.value-2; else ids[-i]=0;
  }
  }
  ItemRestSize_8057080C+=size;
