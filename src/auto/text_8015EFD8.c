@@ -460,53 +460,25 @@ static inline BOOL fn_8015FCAC_isDone(void *arg0) {
 static inline s32 fn_8015FCAC_state(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x4C);
 }
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_common_subs off
 extern "C" void fn_8015FCAC(void *arg0) {
-    DelObj *owned;
-    s32 i;
-
-    if (!(!(M2C_FIELD(arg0, u32 *, 4) & 0x40000000) && M2C_FIELD(arg0, s32 *, 0x4C) != 5)) {
-        return;
-    }
-    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
-    case 0:
-        owned = M2C_FIELD(arg0, DelObj **, 0x194);
-        if (owned != NULL) {
-            delete owned;
-            M2C_FIELD(arg0, void **, 0x194) = NULL;
-        }
-        M2C_FIELD(arg0, void **, 0x194) = fn_80163DF0(M2C_FIELD(arg0, s32 *, 0x198), 0xC9);
-        fn_8014BEA0(arg0);
-        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
-            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], u32 *, 0xF0) &= ~0x8000;
-        }
-        if (M2C_FIELD(arg0, void **, 0x194) == NULL) {
-            break;
-        }
-        fn_80160744(arg0);
-        M2C_FIELD(arg0, s32 *, 0x4C) = 1;
-        M2C_FIELD(arg0, f32 *, 0x54) = lbl_80573108;
-    case 1:
-        if (fn_8014BFF0(arg0) == 0) {
-            break;
-        }
-        M2C_FIELD(arg0, s32 *, 0x4C) = 2;
-    case 2:
-        fn_801610A8(arg0);
-        break;
-    case 3:
-        fn_80161028(arg0);
-        M2C_FIELD(arg0, s32 *, 0x4C) = 4;
-        M2C_FIELD(arg0, f32 *, 0x54) = lbl_80573108;
-    case 4:
-        if (fn_8014BFF0(arg0) != 0) {
-            M2C_FIELD(arg0, s32 *, 0x4C) = 5;
-        }
-        break;
-    }
-}
-#pragma pop
+struct State {s32 value;}; State state; DelObj *owned; s32 i;
+if((M2C_FIELD(arg0,u32*,4)&0x40000000)||M2C_FIELD(arg0,s32*,0x4C)==5)return;
+state=*(State*)((u8*)arg0+0x4C); switch(state.value){
+case 0:
+owned=M2C_FIELD(arg0,DelObj**,0x194);
+if(owned!=NULL){delete owned;M2C_FIELD(arg0,void**,0x194)=NULL;}
+M2C_FIELD(arg0,void**,0x194)=fn_80163DF0(M2C_FIELD(arg0,s32*,0x198),0xC9);
+fn_8014BEA0(arg0);
+for(i=0;i<M2C_FIELD(arg0,s32*,0x64);i++)M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[i],u32*,0xF0)&=~0x8000;
+if(M2C_FIELD(arg0,void**,0x194)==NULL)break;
+fn_80160744(arg0);M2C_FIELD(arg0,s32*,0x4C)=1;M2C_FIELD(arg0,f32*,0x54)=lbl_80573108;
+case 1:if(fn_8014BFF0(arg0)==0)break;M2C_FIELD(arg0,s32*,0x4C)=2;
+case 2:fn_801610A8(arg0);break;
+case 3:fn_80161028(arg0);M2C_FIELD(arg0,s32*,0x4C)=4;M2C_FIELD(arg0,f32*,0x54)=lbl_80573108;
+case 4:if(fn_8014BFF0(arg0)!=0)M2C_FIELD(arg0,s32*,0x4C)=5;break;
+}}
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 void fn_8015FE0C(void *arg0) {
@@ -551,6 +523,7 @@ s32 i,id;
 fn_8014B810(arg0,19,arg1,0);
 id=200;
 for(i=0;i<19;id++,i++) {
+void *o;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xE8)=id;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xF0)|=0x1000;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],f32 *,0x1F8)=lbl_8057310C;
@@ -726,7 +699,6 @@ void fn_801606E4(void *arg0) {
 #pragma pop
 
 #pragma cplusplus on
-#pragma dont_inline on
 extern "C" void fn_80160744(void *arg0) {
 UIInitColors colors;
 UIInitVec vec;
@@ -755,7 +727,7 @@ case 2:kind=0;break;
 default:fn_8014BF38(arg0,lbl_803C0628+0x4D,mode);break;
 }
 fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void * *, 0x60), void * *, 0), kind, 0, -1, lbl_80573114, lbl_80573114);
-fn_8014B938(arg0,(u8 (*)[0x118])table);
+fn_8014B938(arg0,table+0);
 fn_801610FC(arg0,(s32)lbl_8056FFBC+0xBB4,M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0));
 n=fn_80161720(arg0,M2C_FIELD(lbl_8056FFBC, void * *, 0x68));
 M2C_FIELD(arg0, s32 *, 0x48)=n;
@@ -849,7 +821,6 @@ p=M2C_FIELD(M2C_FIELD(arg0, void * *, 0x60), void * *, 0x44);M2C_FIELD(p, s32 *,
 } else {color=-1;p=M2C_FIELD(M2C_FIELD(arg0, void * *, 0x60), void * *, 0x44);M2C_FIELD(p, u16 *, 0x128)&=0xBFFF;p=M2C_FIELD(M2C_FIELD(arg0, void * *, 0x60), void * *, 0x44);M2C_FIELD(p, s32 *, 0xF0)&=~0x8000;}
 p=M2C_FIELD(arg0, void * *, 0x194);if(p)M2C_FIELD(p, s32 *, 0x74)=color;
 }
-#pragma dont_inline reset
 #pragma cplusplus reset
 
 void fn_80161028(void *arg0) {
