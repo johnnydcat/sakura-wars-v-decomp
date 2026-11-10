@@ -2937,11 +2937,11 @@ void fn_802DE134(void *arg0, s8 arg1, s8 arg2) {
     p = fn_802D5A20(0x10);
     if (p) {
         memset(p, 0, 0x10);
-        p[0] = 0x1700;
-        p[3] = 0xFF;
-        ((s8 *)p)[0xE] = arg2;
-        ((s8 *)p)[0xF] = arg1;
-        fn_802D8E14(&p[4], arg0);
+        M2C_FIELD(p, u16 *, 0) = 0x1700;
+        M2C_FIELD(p, u16 *, 6) = 0xFF;
+        M2C_FIELD(p, u8 *, 0xE) = arg2;
+        M2C_FIELD(p, u8 *, 0xF) = arg1;
+        fn_802D8E14(p + 4, arg0);
         fn_802D92C0((s32) p);
         return;
     }
@@ -8082,8 +8082,8 @@ void fn_802EB488(u8 *arg0) {
 #pragma scheduling 7450
 s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 a0,a1,a2; u8 *p=fn_802D5BC0(2); if(!p)return 0;
- M2C_FIELD(p,u16*,2)=8; M2C_FIELD(p,u16*,4)=0;
+ u8 a0,a1,a2; u16 *h; u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ h=(u16*)p; h[1]=8; h[2]=0;
  a2=a[2]; p[8]=1; a1=a[1]; p[9]=4; a0=a[0]; p[10]=5;
  p[11]=a2;p[12]=a1;p[13]=a0;p[14]=b;p[15]=c;
  fn_802E96E8(p);return 1;
@@ -16622,6 +16622,7 @@ void fn_803006AC(u16 handle, u32 reason) {
 }
 #pragma pop
 #pragma push
+#pragma scheduling 821
 void fn_8030083C(u32 handle, u8 *arg1) {
     ConnEntry *fn_80301CC4(u32);
     s32 fn_802F178C(u32, u8 *);
