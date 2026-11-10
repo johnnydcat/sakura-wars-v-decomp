@@ -17215,7 +17215,6 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
 }
 #pragma pop
 
-typedef struct { u8 a[0x400]; u8 b[0x400]; u8 c[0x400]; u8 pad[0x48]; s32 x; s32 y; s32 z; u8 tail[4]; } Blob8046D908;
 #pragma push
 #pragma global_optimizer off
 void fn_8024B788(s32 arg0) {
@@ -17227,7 +17226,7 @@ void fn_8024B788(s32 arg0) {
     base[0x312] = arg0;
     base[0x313] = arg0 + 0x1000;
     base[0x314] = arg0 + 0x2000;
-    fn_8024B954(lbl_8046D908[0], lbl_8046D908[1], lbl_8046D908[2]);
+    fn_8024B954(&lbl_8046D908[0], &lbl_8046D908[1], &lbl_8046D908[2]);
     fn_8024B7D4();
 }
 #pragma pop
@@ -23430,13 +23429,11 @@ s32 fn_80257EB0(void *arg0, void *arg1) {
     } Block80;
     M2C_UNK fn_80257BE8();
     s32 fn_8025A390();
-    void *out = arg1;
-    void *owner = arg0;
 
     if (fn_8025A390() != 0) {
         return fn_80257BE8(NULL, 0xFF03020C);
     }
-    *(Block80 *) out = *(Block80 *) ((u8 *) owner + 0xB5C);
+    *(Block80 *) arg1 = *(Block80 *) ((u8 *) arg0 + 0xB5C);
     return 0;
 }
 #pragma pop
