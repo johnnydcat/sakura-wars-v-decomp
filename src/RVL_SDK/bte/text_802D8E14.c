@@ -3294,7 +3294,7 @@ if(*(u16*)(lbl_804D8ED8+0x4C4))fn_802DF548(p+8,(u16*)(lbl_804D8ED8+0x4C4));
 BtmSetLinkPolicy802DFC58(p+8,*(u16*)(lbl_804D8ED8+0x4C6));
 if(M2C_FIELD(lbl_804D8ED8,void(**)(void*,void*,void*,void*,s32),0x4C8))M2C_FIELD(lbl_804D8ED8,void(**)(void*,void*,void*,void*,s32),0x4C8)(p+8,p+0xE,p+0x11,p+0x110,1);
 }
-#pragma scheduling 7450
+#pragma scheduling on
 void fn_802DED80(void *arg0,void *arg1,void *arg2,s32 arg3,u8 arg4) {
 void *fn_802E0E18();s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
 void fn_802E4A5C(s32);u8 fn_802EC2E8(u16);u8 fn_802EC364(u16);s32 fn_802EC3E0(u32);
@@ -14592,9 +14592,7 @@ Ret802FBED0 fn_802FBED0(s32,s32,s32,s32);
 M2C_UNK fn_802FD1EC(void*,s32);
 void *p=fn_802F88B0(a,b);
 if(M2C_FIELD(p,u8*,2)!=2 || (u32)M2C_FIELD(p,u8*,0x68)!=4) return;
-M2C_FIELD(p,u8*,0x5E)=c==0;
-M2C_FIELD(p,u8*,0x69)|=8;
-fn_802FBED0(a,b,1,(s32)p+0x5A);
+fn_802FBED0(a,b,(M2C_FIELD(p,u8*,0x5E)=c==0, M2C_FIELD(p,u8*,0x69)|=8, 1),(s32)p+0x5A);
 fn_802FD1EC(p,0x3C);
 }
 #pragma scheduling reset
