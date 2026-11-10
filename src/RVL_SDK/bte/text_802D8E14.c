@@ -9980,7 +9980,7 @@ p[0]=5;
 if(handle==M2C_FIELD(p,u16 *,4)) M2C_FIELD(p,u16 *,4)=0;
 else M2C_FIELD(p,u16 *,6)=0;
 if(!M2C_FIELD(p,u16 *,4) && !M2C_FIELD(p,u16 *,6)) {
-p[0]=0;M2C_FIELD(lbl_804DBB98+i*0x34,u8 *,10)=0;
+M2C_FIELD(lbl_804DBB98+i*0x34,u8 *,10)=p[0]=0;
 if(!arg1) reason=((u16 (*)(void))fn_802DFC48)();
 result=M2C_FIELD(p,u16 *,10);
 if(reason==5 || reason==6 || reason==14 || reason==24 || reason==38 || reason==41 || reason==37 || reason==23)result=15;
@@ -12188,7 +12188,6 @@ fn_802F3974(arg0,0,p);
 }
 }
 #pragma scheduling reset
-static inline u8 *fn_802F5A60_put(u8 *p, u8 type, u8 len) { p[0]=type; p[1]=len; return p; }
 #pragma scheduling 7400
 #pragma scheduling 603
 void fn_802F5A60(void *a0, void *a1) {
