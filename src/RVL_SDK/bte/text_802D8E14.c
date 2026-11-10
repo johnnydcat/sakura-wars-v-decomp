@@ -7793,6 +7793,11 @@ void fn_802EA544(void) {
 }
 #pragma opt_lifetimes reset
 
+static inline void BteCopy6_802EA5B4(void *dst, const void *src) {
+void *memcpy(void *,const void *,u32);
+memcpy(dst,src,6);
+}
+
 #pragma global_optimizer off
 #pragma scheduling 750
 void fn_802EA5B4(const void *arg0, u16 arg1, u32 arg2, s32 arg3) {
