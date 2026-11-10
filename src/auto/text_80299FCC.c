@@ -164,7 +164,6 @@ static inline void ClearGroupList(GroupList *arg0) {
    CallbackNode *node;
      if(arg0->handle!=0) {
      link=&arg0->head;
-     if(link==0)return;
    while(arg0->count!=0) {
     group=link->next;
       if(group!=0) {
