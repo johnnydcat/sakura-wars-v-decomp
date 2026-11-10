@@ -28649,7 +28649,7 @@ s32 fn_801BD224(void *arg0) {
         return 1;
     }
     M2C_FIELD(arg0, u32 *, 0xB4) = M2C_FIELD(arg0, volatile u32 *, 0xB4) | 0x10;
-    temp_r31 = fn_801CD344(M2C_FIELD(arg0, s32 *, 0x21C), 4);
+    temp_r31 = fn_801CD344((Arg801CD344)M2C_FIELD(arg0, s32 *, 0x21C), 4);
     var_r3 = fn_8001787C(0x58);
     if (var_r3 != NULL) {
         var_r3 = fn_801CC8E8(var_r3, arg0, lbl_803C3618, temp_r31);
