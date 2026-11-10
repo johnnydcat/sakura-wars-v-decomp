@@ -738,7 +738,10 @@ extern s32 lbl_804124B0[];
 #pragma always_inline on
 static inline f64 CriIntToDouble8026B944(s32 value) {
     extern const f64 lbl_803D1648[];
-    return *(const f64 *)(u32[2]){0x43300000u, (u32)value ^ 0x80000000u} - lbl_803D1648[13];
+    CriIntFloat80231BE4 number;
+    number.words[0] = 0x43300000;
+    number.words[1] = (u32)value ^ 0x80000000;
+    return number.d - lbl_803D1648[13];
 }
 static inline s32 CriFloorCoefficient(f64 x) { if (CriIntToDouble8026B944((s32)x) > x) return (s32)x-1; return (s32)x; }
 static inline s32 CriFloorPlain8026B944(f64 x) { if ((f64)(s32)x > x) return (s32)x-1; return (s32)x; }
@@ -8000,12 +8003,11 @@ return value;
 #pragma use_lmw_stmw on
 void fn_802364F4(void *arg0) {
  s32 fn_802335FC();
- struct {u16 *value;} src;
+ u16 *src=M2C_FIELD(arg0,u16 **,0x48);
  u16 *left,*right;
  s32 offset;
  u16 *base;
  s32 i,n;
- src.value=M2C_FIELD(arg0,u16 **,0x48);
  if(M2C_FIELD(arg0,s32 *,4)==1 && fn_802335FC(M2C_FIELD(arg0,s32 *,8))==0){
  ((void (*)(s32,void *,void *,void *))M2C_FIELD(arg0,void **,0x78))(M2C_FIELD(arg0,s32 *,0x7C),&((s32 *)arg0)[26],&((s32 *)arg0)[27],&((s32 *)arg0)[28]);
  offset=M2C_FIELD(arg0,s32 *,0x68);
@@ -8016,9 +8018,9 @@ void fn_802364F4(void *arg0) {
  left=base+offset;
  if(M2C_FIELD(arg0,s8 *,0xE)==2){
  right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset);
- for(i=0;i<n;i++){left[i]=((src.value[i*2]&0xFF)<<8)|((src.value[i*2]>>8)&0xFF);right[i]=((src.value[i*2+1]&0xFF)<<8)|((src.value[i*2+1]>>8)&0xFF);}
+ for(i=0;i<n;i++){left[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
  }else{
- for(i=0;i<n;i++) left[i]=((src.value[i]&0xFF)<<8)|((src.value[i]>>8)&0xFF);
+ for(i=0;i<n;i++) left[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
  }
  { s32 bytes=n*2; s32 channels=M2C_FIELD(arg0,s8 *,0xE); M2C_FIELD(arg0,s32 *,0x90)=n; bytes = (u32)channels * (u32)bytes; M2C_FIELD(arg0,s32 *,4)=2; M2C_FIELD(arg0,s32 *,0x94)=bytes; }
  }
