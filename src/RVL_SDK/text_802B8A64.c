@@ -599,6 +599,17 @@ static inline u8 *WudGetDev802C(u32 i) {
     OSRestoreInterrupts(level);
     return dev;
 }
+typedef struct WudPointer802C {u8 *value;} WudPointer802C;
+static inline WudPointer802C WudGetPointer802C(u32 i) {
+ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+ s32 level; u8 *raw; WudPointer802C dev;
+ level=OSDisableInterrupts();
+ if(i<=9) raw=((u8 (*)[0x60])(lbl_804AA480+0xE4))[i];
+ else raw=((u8 (*)[0x60])(lbl_804AA480+0x4A4))[i-10];
+ dev=*(WudPointer802C *)&raw;
+ OSRestoreInterrupts(level);
+ return dev;
+}
 static inline u8 *WudGetDev802COfs(u32 i, s32 ofs) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -6738,7 +6749,8 @@ M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-M2C_FIELD(arg2,s16*,0)=((arg1[2]<<8)|arg1[1])&0x9F1F;
+u32 lo=arg1[1];
+M2C_FIELD(arg2,s16*,0)=((arg1[2]<<8)|lo)&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
