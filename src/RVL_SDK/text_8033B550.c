@@ -3,10 +3,10 @@
 static char s_message_804EDC40[0x100];
 static char s_rBuf_804EDD40[0x100];
 static char s_wBuf_804EDE40[0x100];
-u8 lbl_804E8200[0x15E0];
-u8 lbl_804E97E0[0x30];
-f64 lbl_804E9810[4];
 f64 lbl_804E9830[4];
+f64 lbl_804E9810[4];
+u8 lbl_804E97E0[0x30];
+u8 lbl_804E8200[0x15E0];
 typedef struct WpadWork803407D0 { u8 ch[4][0x578]; f32 mtx[12]; f64 a[4]; f64 b[4]; } WpadWork803407D0;
 #pragma push
 #pragma always_inline on
@@ -4392,21 +4392,18 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
 #pragma push
 #pragma optimization_level 3
 void fn_80340C20(s32 arg0, s32 arg1) {
-    extern u8 lbl_804E8200[];
     extern f64 lbl_805754E0;
     extern u8 lbl_8057067A, lbl_8057067B, lbl_8057067C, lbl_8057067D, lbl_8057067E;
     extern u16 lbl_80570678;
     void fn_80340F00();
     s32 fn_802C2E40(s32, void (*)(void));
     void fn_802C7410(s32);
-    typedef struct { u8 e[4][0x578]; u8 pad[0x30]; f64 a[4]; f64 b[4]; } G;
-    G *g = (G *) lbl_804E8200;
     u8 *p;
     u32 off;
     u32 i;
     void (*cb)(s32, s32);
 
-    p = g->e[arg0];
+    p = lbl_804E8200 + arg0 * 0x578;
     if (arg1 == 0) {
         M2C_FIELD(p, u32 *, 0x570) = 0;
         M2C_FIELD(p, u8 *, 0x574) = 1;
@@ -4423,8 +4420,8 @@ void fn_80340C20(s32 arg0, s32 arg1) {
             lbl_80570678 = 0;
             lbl_8057067B = 0;
             for (i = 0; i < 4; i++) {
-                g->a[i] = lbl_805754E0;
-                g->b[i] = lbl_805754E0;
+                lbl_804E9810[i] = lbl_805754E0;
+                lbl_804E9830[i] = lbl_805754E0;
             }
         }
     } else {
