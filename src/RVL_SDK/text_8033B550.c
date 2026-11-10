@@ -15863,14 +15863,14 @@ static inline void SITransferNext2(s32 chan, SiPacket *packets) {
   packet=&packets[chan];
   if(packet->chan!=-1 && *(s64 *)packet->pad18<=(s64)((u64 (*)(void))__OSGetSystemTime)()) {
    if(fn_80359B40(packet->chan,packet->output,packet->outputBytes,packet->input,packet->inputBytes,packet->callback)) {
-    fn_8034B0C0(&((struct { u8 pad[0x30]; } *)((u8 *)packets+0xC0))[chan]);
-    packet->chan=-1;
+          fn_8034B0C0(&((struct { u8 pad[0x30]; } *)((u8 *)Packet_804F72E0+0xC0))[chan]);
+      packet->chan=-1;
+     }
+     break;
+    }
    }
-   break;
   }
- }
-}
-static inline s32 SIIsChanBusy(s32 chan) {
+ static inline s32 SIIsChanBusy(s32 chan) {
  return Packet_804F72E0[chan].chan!=-1 || Si_80435820[0]==chan;
 }
 static inline u32 SIGetStatusInl(s32 chan) {
