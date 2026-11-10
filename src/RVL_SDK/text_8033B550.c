@@ -131,12 +131,9 @@ extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_8057085
 extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
 typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u16 format, columns, rows, sheetWidth, sheetHeight, widthOffset; u32 imageOffset; } Font8034FEF0;
-#pragma push
-#pragma pool_data on
-static u8 DefaultThread_804EE358[0x318] = {0};
-static u8 lbl_804EE670[256] = {0};
-static u8 lbl_804EE770[712] = {0};
-#pragma pop
+u8 DefaultThread_804EE358[0x318];
+u8 lbl_804EE670[256];
+u8 lbl_804EE770[712];
 extern __declspec(section ".sdata") char lbl_8056F940[];
 
 u8 lbl_804FA880[64];
@@ -2639,6 +2636,7 @@ s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 #pragma push
 #pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   extern s32 hid_8056F814;
@@ -10992,6 +10990,7 @@ Font8034FEF0 *font;
 s32 glyph;
 s32 next;
 s32 sheet, rem, stride;
+s32 index, row, col;
 s32 ybase, xbase, x, y;
 s32 sx, sy, dx;
 s32 sourceRow, sourceY, destRow;
@@ -11002,11 +11001,14 @@ u16 enc = fn_8034F730();
 next=((s32 (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,(void**)&font,&glyph);
 stride=((arg3*4)/8)<<5;
 sheet=font->columns*font->rows;
-rem=glyph%sheet;
-ybase=(rem/font->columns)*font->height;
-xbase=(rem%font->columns)*font->width;
+index=glyph/sheet;
+rem=glyph-index*sheet;
+row=rem/font->columns;
+col=rem-row*font->columns;
+ybase=row*font->height;
+xbase=col*font->width;
 data=(u8*)font+font->imageOffset;
-data+=((u32)((glyph/sheet)*font->sheetSize))>>1;
+data+=((u32)(index*font->sheetSize))>>1;
 palette=(u8*)font+0x2C;
 for(y=0;y<font->height;y++) {
 sy=ybase+y;
