@@ -128,6 +128,12 @@ u8 *p=base+0x16e4;
 for(*index=0;*index<12;(*index)++,p+=28)if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;
 return 0;
 }
+static inline u8 *BtmFindInquiryEntry3FE0d(u8 *base,void *address,u32 *index) {
+s32 fn_8021864C(void*,void*,s32);
+u8 *p=base+0x16e4;
+for(;*index<12;(*index)++,p+=28)if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;
+return 0;
+}
 #pragma pop
 typedef struct BteHidConnection { u8 state,flags,unk2,pad3; u16 control,interrupt,unk8,unkA; } BteHidConnection;
 typedef struct BteHidRecord { u8 active,address[6],pad7; u16 flags; u8 padA[6]; u8 state,unk11,unk12,pad13; u16 control,interrupt,unk18,unk1A; u8 rest[24]; } BteHidRecord;
@@ -5358,7 +5364,7 @@ u8 period,rep,count;
 u8 *base=lbl_804D8ED8;
 u8 i;
 u8 *entry;
-u32 search;
+struct { u32 n; } search = {0};
 u32 fresh=1;
 void (*callback)(void*);
 u8 scanMode=0;
@@ -5377,7 +5383,7 @@ if(arg1)rssi=*arg0++;
 if(!(u8)fn_802E3AFC(address)) {
 u8 (*filter)(void*,void*)=M2C_FIELD(base,u8 (**)(void*,void*),0x184c);
 if(!filter || filter(address,cod)) {
-entry=BtmFindInquiryEntry3FE0c(base,address,&search);
+entry=BtmFindInquiryEntry3FE0c(base,address,&search.n);
 if(!entry) {entry=fn_802E3BD8(address);fresh=1;}
 else if(M2C_FIELD(entry,u32*,4)==M2C_FIELD(base,u32*,0x16c0))fresh=0;
 if(fresh==1) {
