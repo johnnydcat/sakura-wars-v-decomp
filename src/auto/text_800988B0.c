@@ -146,10 +146,7 @@ extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, MsgArg988BE0 arg1);
 #pragma opt_propagation off
 extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, MsgArg988BE0 arg1) {
     M2C_UNK fn_800BC29C(void *, s32, s32);
-    void *p = arg1;
-    s32 v = M2C_FIELD(p, s32 *, 8);
-    s32 w = arg0->unk1D0;
-    fn_800BC29C(&arg0->sub, w, v);
+    fn_800BC29C(&arg0->sub, arg0->unk1D0, arg1->unk8);
     return 1;
 }
 #pragma pop
