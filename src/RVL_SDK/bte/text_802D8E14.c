@@ -8335,18 +8335,6 @@ s32 fn_802EC3E0(u32 a) {
 }
 #pragma scheduling reset
 
-static inline void BuildCmd802EC45C(u8 *p, s16 arg0, u32 arg1, u32 arg2, s16 arg3, s16 arg4, u8 arg5, u16 arg6) {
- void fn_802E96E8(void *);
- M2C_FIELD(p,u16 *,2)=20;M2C_FIELD(p,u16 *,4)=0;
- p[8]=0x28;p[9]=4;p[10]=17;
- p[11]=arg0;p[12]=arg0>>8;
- p[13]=arg1;p[14]=arg1>>8;p[15]=arg1>>16;p[16]=arg1>>24;
- p[17]=arg2;p[18]=arg2>>8;p[19]=arg2>>16;p[20]=arg2>>24;
- p[21]=arg3;p[22]=arg3>>8;p[23]=arg4;p[24]=arg4>>8;
- p[25]=arg5;p[26]=arg6;p[27]=arg6>>8;
- fn_802E96E8(p);
-}
-
 #pragma opt_lifetimes on
 #pragma scheduling 750
 s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
