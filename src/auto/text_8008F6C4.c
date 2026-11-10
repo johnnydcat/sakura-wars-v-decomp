@@ -245,6 +245,7 @@ void fn_8008F73C(s32 *arg0, const Variant *arg1) {
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     typedef struct {
         void *vtable;
@@ -290,7 +291,7 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     const char *s;
     void *obj;
     s32 count;
-    register s32 c;
+    s32 c;
     void **tmp2obj, **tmp1obj;
     const char *ch;
     s32 zero=0;
@@ -308,6 +309,14 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     }
 #define APPEND_CH() \
     if ((s8) c != 0) { \
+        s = ch; \
+        len = strlen((s32) &it.ch); \
+        cur = *arg0; \
+        cur = String_AppendBuffer(arg0, cur, s, len); \
+        *arg0 = cur; \
+    }
+#define APPEND_NUM() \
+    if ((s8) num != 0) { \
         s = ch; \
         len = strlen((s32) &it.ch); \
         cur = *arg0; \
@@ -341,8 +350,8 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
                 if ((s32)it.ch == 0x63) {
                     APPEND(color)
                     fn_803AD110(&it, 1);
-                    while (it.state != 2 && (c=it.ch) != 0x3E) {
-                        APPEND_CH()
+                    while (it.state != 2 && (num=it.ch) != 0x3E) {
+                        APPEND_NUM()
                         fn_803AD110(&it, 1);
                     }
                     APPEND(close)
@@ -351,8 +360,8 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
                     tag = fn_8008F6C4(&it);
                     if (tag == -1) {
                         APPEND(unknown)
-                        while (it.state != 2 && (c=it.ch) != 0x3E) {
-                            APPEND_CH()
+                        while (it.state != 2 && (num=it.ch) != 0x3E) {
+                            APPEND_NUM()
                             fn_803AD110(&it, 1);
                         }
                         APPEND(endtag)
@@ -420,8 +429,10 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     fn_803AD01C(&it, 0);
 #undef APPEND
 #undef APPEND_CH
+#undef APPEND_NUM
 #undef RELEASE
 }
+#pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 #pragma pop
 #pragma use_lmw_stmw reset
