@@ -777,13 +777,11 @@ void fn_8007AE78(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline off
-static inline void fn_8007AFAC_finish(void *arg0, s32 *out) {
-    u32 flags;
+static inline void fn_8007AFAC_finish(void *arg0, u32 flags, s32 *out) {
     M2C_FIELD(arg0, s32 *, 0x58)++;
-    flags = M2C_FIELD(arg0, u32 *, 4);
     M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (s8) M2C_FIELD(arg0, s32 *, 0xA4);
     M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (s16) M2C_FIELD(arg0, s32 *, 0xAC);
-    M2C_FIELD(arg0, u32 *, 4) = flags | 0x8000;
+    M2C_FIELD(arg0, u32 *, 4) = flags;
     M2C_FIELD(arg0, s32 *, 0x20C) = 0;
     *out = 0;
 }
@@ -940,7 +938,6 @@ void fn_8007AFAC(void *arg0) {
         return;
     case 4: {
         s32 count;
-        u32 flags;
         count = 0;
         node = (void *) fn_80079A30(arg0, -1);
         while (node != NULL) {
@@ -954,12 +951,18 @@ void fn_8007AFAC(void *arg0) {
         } else {
             fn_80079CF0(arg0);
         }
-        M2C_FIELD(arg0, s32 *, 0x58)++;
-        flags = M2C_FIELD(arg0, u32 *, 4);
-        M2C_FIELD(arg0, s32 *, 0xA4) = (s8) M2C_FIELD(arg0, s32 *, 0xA4);
-        M2C_FIELD(arg0, s32 *, 0xAC) = (s16) M2C_FIELD(arg0, s32 *, 0xAC);
-        M2C_FIELD(arg0, u32 *, 4) = flags | 0x8000;
-        sp8 = (M2C_FIELD(arg0, s32 *, 0x20C) = 0);
+        {
+            u32 flags;
+            s32 zero;
+            M2C_FIELD(arg0, s32 *, 0x58)++;
+            zero = 0;
+            flags = M2C_FIELD(arg0, u32 *, 4);
+            M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (s8) M2C_FIELD(arg0, s32 *, 0xA4);
+            M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (s16) M2C_FIELD(arg0, s32 *, 0xAC);
+            M2C_FIELD(arg0, u32 *, 4) = flags | 0x8000;
+            M2C_FIELD(arg0, s32 *, 0x20C) = zero;
+            sp8 = zero;
+        }
         fn_8009429C(arg0, &sp8);
         break;
     }
