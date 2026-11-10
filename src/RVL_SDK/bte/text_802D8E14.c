@@ -7131,10 +7131,13 @@ void fn_802E9130(u8 *msg) {
         fn_802E9950(p + 0xA);
         break;
     case 0x5: {
+        u8 *q = p + 0xA;
         u8 reason;
         u16 handle;
-        handle = (p[0xB] + (p[0xC] << 8)) & 0xFFF;
-        reason = p[0xD];
+        q++;
+        handle = (q[0] + (q[1] << 8)) & 0xFFF;
+        q += 2;
+        reason = *q;
         if (!((u8 (*)(u16, u8))fn_802F35CC)(handle, reason)) {
             ((void (*)(u16, u8))fn_802E5B9C)(handle, reason);
         }
@@ -7286,6 +7289,7 @@ void fn_802E9130(u8 *msg) {
         return;
     }
 }
+#pragma scheduling reset
 
 #pragma push
 #pragma global_optimizer off
@@ -13904,9 +13908,10 @@ s32 fn_802F185C(u16);
 void fn_802FD098(u8 *);
 void fn_802FB874(void *,s32);
 extern u8 lbl_804DC788[],lbl_8041F440[];
+u16 n;
 if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,lbl_8041F440,(u32)arg1,arg1 ? *arg1 : 0);
-if(*arg1) {
-if(M2C_FIELD(arg0,u8*,0x6D)) {fn_802F725C(arg0,*arg1);fn_802F185C(M2C_FIELD(arg0,u16*,0x68));}
+if((n=*arg1)!=0) {
+if(M2C_FIELD(arg0,u8*,0x6D)) {fn_802F725C(arg0,n);fn_802F185C(M2C_FIELD(arg0,u16*,0x68));}
 fn_802FD098(arg0);
 return;
 }
@@ -13914,7 +13919,7 @@ M2C_FIELD(arg0,u8*,0x6E)=1;
 if(M2C_FIELD(arg0,u8*,0x6C)==2 && M2C_FIELD(arg0,u8*,0x6F)) {
 if(M2C_FIELD(arg0,u8*,0x6D)) {
 M2C_FIELD(arg0,u8*,0x6C)=3;
-fn_802FB874(arg0,0);
+fn_802FB874(arg0,n);
 return;
 }
 M2C_FIELD(arg0,u8*,0x6C)=4;
@@ -16304,8 +16309,8 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
     void fn_802D87A0(void *, const void *, u32);
     extern u8 lbl_804DCBA0[];
     extern char lbl_8041F9F8[];
-    char *strings;
     s32 size;
+    char *strings;
     u8 *out;
     s32 flag;
     u32 depth;
@@ -16313,7 +16318,7 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
     u8 type;
     u8 *cur, *dst, *node;
     u32 len;
-    s32 field, i, d;
+    s32 field, i, d, sz;
 
     type = *arg0;
     strings = lbl_8041F9F8;
@@ -16321,9 +16326,10 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
     depth = arg5 & 0x7F;
     arg0 = fn_80302800(arg0 + 1, type, &len);
     field = (type >> 3) & 0xF;
-    size = 0xC;
-    if ((len &= 0xFFF) > 4) size = (s32)len + 8;
-    size = (size + 3) & ~3;
+    sz = 0xC;
+    len &= 0xFFF;
+    if (len > 4) sz = (s32)len + 8;
+    size = (sz + 3) & ~3;
     if (M2C_FIELD(arg1, u32 *, 4) < (u32)size) return 0;
     out = M2C_FIELD(arg1, void **, 0x68);
     M2C_FIELD(out, u16 *, 4) = arg3;
