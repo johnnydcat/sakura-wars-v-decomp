@@ -7588,7 +7588,7 @@ u8 params[16];
 u8 *p=arg2;
 u16 handle;
 u8 *pbda;
-u16 invalid;
+u32 invalid;
 s32 ijk;
 s32 opcode=arg0;
 switch(opcode) {
@@ -7836,6 +7836,7 @@ fn_802F16D4(arg1,p+0x24);
 #pragma optimization_level 4
 #pragma optimize_for_size off
 #pragma scheduling 7400
+#pragma opt_propagation off
 void fn_802EA740(u16 arg0, s32 arg1) {
   M2C_UNK fn_802D5CB0(s32);
   void *fn_802D6360(void *);
