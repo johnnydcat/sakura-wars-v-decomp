@@ -1333,6 +1333,7 @@ M2C_FIELD(fileInfo,s32*,0x38)=0;
 M2C_FIELD(fileInfo,s32*,0xc)=0;
 return 1;
 }
+#pragma dont_inline off
 s32 fn_80304010(void) {
 #pragma global_optimizer reset
 #pragma scheduling reset
