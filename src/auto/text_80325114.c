@@ -63,6 +63,10 @@ typedef struct {
     f32 x;
     f32 y;
 } Pair32;
+#pragma push
+#pragma dont_inline off
+static inline void EmitPairSum80325630(Pair32 *p, Pair32 *q) { *(volatile f32 *)0xCC008000=p->x+q->x; *(volatile f32 *)0xCC008000=p->y+q->y; }
+#pragma pop
 typedef struct { f32 x,y,angle,sx,sy; } Transform32;
 typedef struct { u32 w0, w1; f32 f2; u32 w3, w4; } Entry8032;
 typedef struct { u8 b0, b1, b2, b3; } QuadByte8032;
@@ -336,17 +340,16 @@ void fn_80325260(void *arg0, u8 arg1) {
 }
 
 #pragma push
-#pragma optimization_level 3
-#pragma opt_unroll_loops off
+#pragma optimize_for_size on
 void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     extern const f32 lbl_803D8428[];
     extern const f32 lbl_803D842C[];
     extern s8 lbl_804E7390[];
     extern Quad32 lbl_804E7398[];
-    Quad32 *def;
-    f32 v0, v1, v2, v3, v4, v5, v6, v7;
-    Pair32 *dst;
     s32 i;
+    Pair32 *dst;
+    f32 v0, v1, v2, v3, v4, v5, v6, v7;
+    Quad32 *def;
 
     if (arg0->unk4 != NULL && arg1 <= arg0->unk0) {
         if (lbl_804E7390[0] == 0) {
@@ -370,20 +373,18 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
         v1 = lbl_804E7398->v[3].x;
         v0 = lbl_804E7398->v[3].y;
         for (i = arg0->unk1; i < arg1; i++) {
-            if (arg0->unk4 != NULL) {
-                dst = arg0->unk4[i].v;
-                dst[0].x = v7;
-                dst[0].y = v6;
-                dst = &arg0->unk4[i].v[1];
-                dst->x = v5;
-                dst->y = v4;
-                dst = &arg0->unk4[i].v[2];
-                dst->x = v3;
-                dst->y = v2;
-                dst = &arg0->unk4[i].v[3];
-                dst->x = v1;
-                dst->y = v0;
-            }
+            dst = arg0->unk4[i].v;
+            dst[0].x = v7;
+            dst[0].y = v6;
+            dst = &arg0->unk4[i].v[1];
+            dst->x = v5;
+            dst->y = v4;
+            dst = &arg0->unk4[i].v[2];
+            dst->x = v3;
+            dst->y = v2;
+            dst = &arg0->unk4[i].v[3];
+            dst->x = v1;
+            dst->y = v0;
         }
         arg0->unk1 = arg1;
     }
@@ -2344,11 +2345,13 @@ void fn_8032A660(void) {
 #pragma cplusplus on
 #pragma optimize_for_size on
 extern "C" s32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
+    s32 r;
     if (arg1 == 0x10) {
-        return M2C_FIELD(arg0, u8 *, 0xCD);
+        r = M2C_FIELD(arg0, u8 *, 0xCD);
     } else {
-        return arg0->s11(arg1);
+        r = arg0->s11(arg1);
     }
+    return r;
 }
 #pragma pop
 
