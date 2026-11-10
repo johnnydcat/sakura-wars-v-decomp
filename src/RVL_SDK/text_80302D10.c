@@ -11165,7 +11165,6 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
   color = *arg1;
   bitsA = *((u32 *) (&spC));
   bitsC = *((u32 *) (&sp8));
-  idEE = 0xEE;
   a = __rlwimi(0, bitsA, 20, 21, 31);
   a = __rlwimi(a, bitsA, 20, 13, 20);
   a = __rlwimi(a, bitsA, 20, 12, 12);
