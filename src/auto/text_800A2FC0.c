@@ -67,6 +67,15 @@ static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
     if (pos < size) value |= p[3];
     return value;
 }
+static inline void WriteBoundedWord(u8 *base, u32 size, const u32 *pos, u32 value) {
+    if (*pos + 3 < size) *(base + *pos + 3) = value;
+    value >>= 8;
+    if (*pos + 2 < size) *(base + *pos + 2) = value;
+    value >>= 8;
+    if (*pos + 1 < size) *(base + *pos + 1) = value;
+    value >>= 8;
+    if (*pos < size) base[*pos] = value;
+}
 #pragma pop
 #pragma push
 #pragma dont_inline off
@@ -35550,13 +35559,14 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-s32 fn_800ED274(s32 base,s32 size,void *info,u32 arg3) {
+s32 fn_800ED274(s32 base,s32 size,const void *info,u32 arg3) {
 s32 fn_800ED0C0(u32);
 u8 *arg0=(u8 *)base;
 u32 arg1=(u32)size;
-u32 *arg2=(u32 *)info;
+const u32 *arg2=(const u32 *)info;
+u32 value;
 u32 shift,mask;
-u32 value=ReadBoundedWord(arg0,arg1,arg2[0]);
+value=ReadBoundedWord(arg0,arg1,arg2[0]);
 shift=(arg2[1]+24)-(arg2[2]-1);
 mask=fn_800ED0C0(arg2[2]);
 value&=~(mask<<shift);
