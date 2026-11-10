@@ -10531,19 +10531,6 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 }
 #pragma pop
 #pragma opt_lifetimes off
-static inline void fn_80315BA0_row(const f32 *col, u32 scale, u32 addr) {
-    extern const f32 lbl_80575458;
-    s32 a = (s32) (lbl_80575458 * col[0]) & 0x7FF;
-    s32 b = (s32) (lbl_80575458 * col[3]) & 0x7FF;
-    u32 reg = 0;
-    reg = __rlwimi(reg, a, 0, 21, 31);
-    reg = __rlwimi(reg, b, 11, 10, 20);
-    reg = __rlwimi(reg, scale, 22, 8, 9);
-    reg = __rlwimi(reg, addr, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg;
-}
-
 void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2) {
     extern void *__GXData;
     extern const f32 lbl_80575458;
