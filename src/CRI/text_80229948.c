@@ -14190,9 +14190,9 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
-    HookCallback *cb;
+    HookCallback *cb = &state->callbacks[1];
 
-    if (state->callbacks[1].fn != NULL) {
+    if (cb->fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
             if (state->state != 1) {
@@ -14200,7 +14200,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn((cb = &state->callbacks[1])->arg);
+        cb->fn(((volatile HookCallback *)cb)->arg);
     }
 }
 #pragma opt_common_subs reset
@@ -15907,6 +15907,10 @@ void fn_80249358(void) {
     ((M2C_UNK (*)())fn_80245764)();
 }
 
+s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
+static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
+    fn_80353A10(th, fn, 0, stack + size, size, prio, 1);
+}
 #pragma push
 #pragma global_optimizer on
 #pragma opt_propagation off
