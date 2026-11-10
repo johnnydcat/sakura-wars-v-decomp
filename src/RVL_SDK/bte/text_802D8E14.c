@@ -6898,8 +6898,6 @@ void fn_802E8700(void) {
 #pragma auto_inline on
 #pragma scheduling off
 void fn_802E8774(u8 *arg0) {
-#pragma auto_inline on
-#pragma scheduling reset
 s32 fn_802ED2AC(u8);
 void *memcpy(void*,const void*,u32);
 s32 fn_8021864C(void*,void*,s32);
@@ -6950,10 +6948,10 @@ if(lbl_804D8ED8[0x27c0]>=2) fn_802D87E0((void*)0xd0001,msg+0x85c,base[0x1979],M2
 fn_802EBF38(arg0);
 }
 #pragma scheduling reset
-#pragma auto_inline reset
 #pragma dont_inline reset
 }
 
+#pragma auto_inline off
 #pragma global_optimizer reset
 
 void fn_802E8AD0(void *arg0, s32 arg1) {
