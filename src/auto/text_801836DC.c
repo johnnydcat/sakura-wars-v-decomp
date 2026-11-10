@@ -34069,7 +34069,6 @@ fn_801B7C8C((s32)actor);
 #pragma dont_inline reset
 
 #pragma pop
-#pragma scheduling 7450
 s32 fn_801C9A28(void *actor, void *pointArg, void *dirArg) {
 void fn_80174E00(void*,s32);M2C_UNK fn_80174E6C(void*,s32);void fn_80175364(void*,s32);void fn_8006063C(void*,void*);
 void *fn_80060E00(void*,void*,void*,void*,s32);
