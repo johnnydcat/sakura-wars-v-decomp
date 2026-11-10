@@ -6768,8 +6768,8 @@ void fn_802E82E8(void *arg0,u32 arg1) {
         }
         if(*(s32 *)(lbl_804D8ED8+0x194C) && !fn_8021864C(lbl_804D8ED8+0x1954,p+0x1C,6)) {
             fn_802D8E00(lbl_804D8ED8+0x193C);
-            ((s32 *)(lbl_804D8ED8+0x193C))[4]=0;
-            ((void (*)(void *,s32,u32))memset)(lbl_804D8ED8+0x1954,0xFF,6);
+            *(u8 **)(lbl_804D8ED8+0x194C)=NULL;
+            memset(lbl_804D8ED8+0x1954,255,6);
             if(*(void **)(lbl_804D8ED8+0x191C))
                 (*(void (**)(void *,void *,void *,s32))(lbl_804D8ED8+0x191C))(p+0x1C,p+0x22,p+0x35,14);
         }
@@ -16758,7 +16758,7 @@ fn_802D5CB0(arg1);
 #pragma push
 #pragma opt_common_subs off
 #pragma scheduling on
-ConnEntry *fn_80300CC0(void *addr) {
+ConnEntry *fn_80300CC0(Arg80300CC0 addr) {
     ConnEntry *fn_80301D54(void);
     void fn_80301DC8(ConnEntry *);
     u16 fn_802F1310(s32, void *);
