@@ -10038,6 +10038,7 @@ default:fn_802D5CB0((s32)buffer);break;
 #pragma pop
 #pragma global_optimizer on
 #pragma opt_common_subs off
+#pragma opt_store_scheduling on
 s32 fn_802F0D20(u8 dhandle, s32 trans_type, u8 param, s32 data, s32 report_id, s32 arg5) {
 #pragma dont_inline on
 
@@ -10119,6 +10120,7 @@ blank_datc = 1;
 } while (data_size != 0 || blank_datc);
 return 0;
 }
+#pragma opt_store_scheduling reset
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
 #pragma scheduling reset
@@ -17577,7 +17579,6 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
   u8 result;
   s32 flags;
   void (*cb)(void *, void *, void *);
-  volatile unsigned int new_var2;
   int new_var;
   void (*notify)(void *, void *, void *, void *, u8);
   void (*done)(void *, void *, u8);
