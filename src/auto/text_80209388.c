@@ -272,7 +272,6 @@ void fn_80209AF4(void *arg0)
   s32 count;
   s32 value;
   s32 q;
-  u8 *new_var;
   s32 p = fn_80095D1C(0x1002);
   void *manager;
   q = fn_80095D1C(0x1000);
@@ -328,7 +327,6 @@ void fn_80209AF4(void *arg0)
       goto send;
     }
       value = VariantInt((Variant *) (((u8 *) arg0) + 80));
-      new_var = ((u8 *) arg0) + 40;
       if (value != ((M2C_FIELD(manager, void **, 0xb0)) ? (M2C_FIELD((M2C_FIELD(manager, void **, 0xb0)), u16 *, 14)) : (0)))
     {
       goto send;
@@ -361,7 +359,7 @@ void fn_80209AF4(void *arg0)
     }
       send:
     ta = VariantInt((Variant *) (((u8 *) arg0) + 20));
-      tb = VariantInt((Variant *) new_var);
+      tb = VariantInt((Variant *) (((u8 *) arg0) + 40));
       tc = VariantInt((Variant *) (((u8 *) arg0) + 60));
       td = VariantInt((Variant *) (((u8 *) arg0) + 80));
       te = VariantInt((Variant *) (((u8 *) arg0) + 100));
