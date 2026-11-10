@@ -24,6 +24,13 @@ typedef struct {
     Vec3 src[3];
 } Src;
 
+typedef struct { u8 pad[8]; Vec3 v; } Ent8007F3BC;
+static Ent8007F3BC sTable8007F3BC[4] = { 0 };
+static u8 sPad8007F3BC[0x40] = { 0 };
+static Vec3 sSrcA8007F3BC = { 0 };
+static Vec3 sSrcB8007F3BC = { 0 };
+static Vec3 sSrcC8007F3BC = { 0 };
+
 #pragma opt_common_subs off
 void fn_8007F3BC(void) {
     extern u8 lbl_803E8CC0[];
