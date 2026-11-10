@@ -10522,11 +10522,14 @@ if(!path[0]){len=strlen((s8*)base+0x350);if(!*(s8*)(base+0x350))path[0]=0;else m
 {
 s8 *lookup=name;
 if(!lookup)lookup=(s8*)base+0x350;
-p=CriLookupNameE338b(lookup,base);
+{s32 l;u32 k;u8 *entry;
+l=strlen(lookup);entry=base+0x150;k=0;
+for(;;){if(fn_8021C64C(lookup,(s8*)entry+4,l)==0){u32 off=k<<4;u8 *slots=base+0x150;p=*(u8**)(slots+off);break;}k++;entry+=16;if(k>=32){p=0;break;}}
+}
 if(!p)ret=0;else {query=M2C_FIELD(p,s32(**)(s32,s32,s32,s32),0x60);if(query)ret=query(0,100,0,0);else ret=0;}
 if(ret==1){fn_80249918(base+0x35C,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0+0x115),lookup,base+0x35C);}
 }
-found=CriLookupNameE338(base,name);
+found=CriLookupNameE338a(base,name);
 if(!found){len=strlen((s8*)base+0x350);if(!*(s8*)(base+0x350))path[0]=0;else memcpy(name,base+0x350,len+1);found=CriLookupNameE338c(base,name);
 if(!found)found=0;else fn_80249918(file,0x129,(s8*)a0);}
 done:
@@ -22222,24 +22225,24 @@ s32 fn_802559F8(void *arg0) {
     s32 i;
 
     a = (s64 *) arg0;
-    b = (s64 *) ((u8 *) arg0 + 0x88);
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
+    b = (s64 *) ((u8 *) arg0 + 0x88);
     for (i = 0; i < 17; i++) {
         b[i] = 0;
     }
-    for (i = 17; i < 34; i++) {
-        b[i] = 0;
+    for (i = 0; i < 17; i++) {
+        b[i + 17] = 0;
     }
-    for (i = 34; i < 51; i++) {
-        b[i] = 0;
+    for (i = 0; i < 17; i++) {
+        b[i + 34] = 0;
     }
-    for (i = 51; i < 68; i++) {
-        b[i] = 0;
+    for (i = 0; i < 17; i++) {
+        b[i + 51] = 0;
     }
-    for (i = 68; i < 79; i++) {
-        b[i] = 0;
+    for (i = 0; i < 11; i++) {
+        b[i + 68] = 0;
     }
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
