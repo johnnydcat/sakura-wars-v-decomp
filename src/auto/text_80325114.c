@@ -2350,9 +2350,7 @@ void fn_8032A690(void) {
 
 }
 
-#pragma push
 #pragma cplusplus on
-#pragma optimize_for_size on
 extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
     if (arg1 == 0x10) {
         M2C_FIELD(arg0, u8 *, 0xCD) = arg2;
@@ -2361,7 +2359,7 @@ extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
     arg0->s12(arg1, arg2);
     return;
 }
-#pragma pop
+#pragma cplusplus reset
 
 void fn_8032A6C0(void) {
 
