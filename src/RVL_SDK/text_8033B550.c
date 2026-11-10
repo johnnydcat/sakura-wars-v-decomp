@@ -8203,7 +8203,7 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 #pragma push
 #pragma opt_propagation off
 #pragma peephole off
-#pragma scheduling 7400
+#pragma scheduling 604
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
@@ -9866,7 +9866,7 @@ void OSDumpContext(void *input) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
  u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; void *old; char *messages=lbl_80428110;
- OSReport(messages,arg0);
+ OSReport((char *)((u32)messages + 0U),arg0);
  for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
  OSReport(messages+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
  OSReport(messages+0xA8,M2C_FIELD(arg0,u32 *,0x198),M2C_FIELD(arg0,u32 *,0x19C));
@@ -15440,11 +15440,12 @@ s32 level;
 void (*operation)(s32,void*);
 u32 status;
 u32 zero;s32 dirty;
+u32 nullAddress;
 level=OSDisableInterrupts();
 status=BgJobStatus_80570808;
 if(status==0){
-BgJobStatus_80570808=1;
-if(arg0==0)arg0=(void (*)(s32))fn_803587A0;
+nullAddress=0;BgJobStatus_80570808=1;
+if((u32)arg0==nullAddress)arg0=(void (*)(s32))fn_803587A0;
 M2C_FIELD(ctrl,void (**)(s32),0x184)=arg0;
 M2C_FIELD(ctrl,s32*,0x188)=0;
 M2C_FIELD(ctrl,u8*,0x159)=0;
@@ -15456,9 +15457,10 @@ end=(u8*)Control_804EF140;
 if(M2C_FIELD(end,s32*,0x188))lbl_8057081D=1;
 callback=M2C_FIELD(end,void (**)(s32),0x184);
 if(callback){
-M2C_FIELD(end,void (**)(s32),0x184)=0;
+zero=0;
+M2C_FIELD(end,void (**)(s32),0x184)=(void (*)(s32))zero;
 callback(M2C_FIELD(end,s32*,0x188));
-if(M2C_FIELD(end,void **,0)!=0)fn_803545C0((M2C_UNK*)end);
+if(M2C_FIELD(end,u32*,0)!=zero)fn_803545C0((M2C_UNK*)end);
 }
 BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
 return;
