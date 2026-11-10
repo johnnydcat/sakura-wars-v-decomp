@@ -353,11 +353,11 @@ static inline BOOL isSame(s8 *path, s8 *string) {
         a = *string++;
         big = TRUE;
         if ((u32)a <= 0xFF) big = FALSE;
-        a = big ? a : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[a];
+        if (!big) a = lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[a];
         b = *path++;
         big = TRUE;
         if ((u32)b <= 0xFF) big = FALSE;
-        b = big ? b : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
+        if (!big) b = lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
         if (b != a) {
             return FALSE;
         }
@@ -4790,7 +4790,7 @@ char *messages=lbl_804210D0;
 DVDAsyncRequest *block,*entry;
 u32 *vec;
 u8 *base;
-s32 offset,index,result,next;
+s32 offset,index,result;
 s32 active;
 if(arg1 && (arg1&31)){OSReport(messages+0x360);return 0;}
 if(arg3 && (arg3&31)){OSReport(messages+0x398);return 0;}
@@ -4808,10 +4808,9 @@ entry->active=active;entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4)lbl_80570560=0;
 block=(DVDAsyncRequest*)(pool+(index<<5));
-next=lbl_8057055C+1;
-lbl_8057055C=next;
-if(next>=4){next=0;lbl_8057055C=0;}
-lbl_80570574[next<<5]=0x8B;
+lbl_8057055C++;
+if(lbl_8057055C>=4)lbl_8057055C=0;
+lbl_80570574[lbl_8057055C<<5]=0x8B;
 vec=(u32*)(pool+0xC0);
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),s32*,4)=arg0;
 vec[1]=0x20;
@@ -4865,14 +4864,14 @@ if(entry->magic!=0xFEEBDAED) {OSReport(messages+0x2A8);while(1){}}
 entry->active=active;entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
-block=&((DVDAsyncRequest*)pool)[index];
+block=(DVDAsyncRequest*)(pool+(index<<5));
 lbl_8057055C++;
 if(lbl_8057055C>=4) lbl_8057055C=0;
 lbl_80570574[lbl_8057055C<<5]=0x94;
 vec=(u32*)(pool+0xC0);
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),s32*,4)=arg0;
 vec[1]=0x20;
-*(u32*)(pool+0xC0)=(u32)(lbl_80570574+(lbl_8057055C<<5));
+vec[0]=(u32)(lbl_80570574+(lbl_8057055C<<5));
 vec[2]=arg1;
 vec[3]=0xD8;
 vec[4]=arg3;
@@ -9598,7 +9597,6 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
 #pragma global_optimizer reset
 void fn_80314240(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
 u32 reg0,reg1,reg2,reg3,filter0,filter1;
-void *gx;
 volatile GXWritePipe *pipe=(volatile GXWritePipe*)0xCC008000;
 if(arg0) {
 reg0=0;
@@ -9658,11 +9656,15 @@ filter1=__rlwimi(filter1,21,0,26,31);
 filter1=__rlwimi(filter1,0,6,20,25);
 filter1=__rlwimi(filter1,0,12,14,19);
 }
-pipe->byte=0x61;
-gx=*(void *const *)&__GXData;
-pipe->word=filter0;
-pipe->byte=0x61;pipe->word=filter1;
-M2C_FIELD(gx,u16*,2)=0;
+{
+volatile GXWritePipe *p=(volatile GXWritePipe*)0xCC008000;
+u16 *gx;
+p->byte=0x61;
+gx=(u16*)__GXData;
+p->word=filter0;
+p->byte=0x61;p->word=filter1;
+gx[1]=0;
+}
 }
 
 void fn_80314430(s32 arg0) {
