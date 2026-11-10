@@ -398,6 +398,42 @@ static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  }
  return 0;
  }
+ static inline s32 CriScanAdx7169Cg(u8 *src,s32 size,void *out,s32 *length){
+ struct { u8 *p; } ptr;
+ struct { s32 count; } cnt;
+ cnt.count=0x800;if(size<0x800)cnt.count=size;
+ { u8 *s=src;
+ memcpy(lbl_804761B8,s,cnt.count); }
+ ptr.p=lbl_804761B8;
+ while(cnt.count>0){
+ if(fn_8026E040(ptr.p,cnt.count,length)){
+ M2C_FIELD(out,const u8**,12)=lbl_803D1778;
+ M2C_FIELD(out,u8*,0x28)=ptr.p[7];
+ M2C_FIELD(out,u32*,0x2C)=(ptr.p[11]|(ptr.p[10]<<8))|((ptr.p[8]<<24)|(ptr.p[9]<<16));
+ return 1;
+ }
+ ptr.p+=4;cnt.count-=4;
+ }
+ return 0;
+ }
+ static inline s32 CriScanAdx7169Ch(u8 *src,s32 size,void *out,s32 *length){
+ struct { s32 count; } cnt;
+ struct { u8 *p; } ptr;
+ cnt.count=0x800;if(size<0x800)cnt.count=size;
+ { u8 *s=src;
+ memcpy(lbl_804761B8,s,cnt.count); }
+ ptr.p=lbl_804761B8;
+ while(cnt.count>0){
+ if(fn_8026E040(ptr.p,cnt.count,length)){
+ M2C_FIELD(out,const u8**,12)=lbl_803D1778;
+ M2C_FIELD(out,u8*,0x28)=ptr.p[7];
+ M2C_FIELD(out,u32*,0x2C)=(ptr.p[11]|(ptr.p[10]<<8))|((ptr.p[8]<<24)|(ptr.p[9]<<16));
+ return 1;
+ }
+ ptr.p+=4;cnt.count-=4;
+ }
+ return 0;
+ }
  #pragma pop
 
 typedef struct CriHeaderC77C { u32 value; u8 bytes[8]; s32 count; struct { u8 id,flag; u16 size; } entries[50]; } CriHeaderC77C;
@@ -32074,10 +32110,10 @@ void fn_8027169C(s32 arg0,s32 arg1,void *arg2){
  else{fn_8026C298((void*)handle,(s32)p,end-p,&offset,&flags);fn_8026DFA8((s32*)handle);payload=p+offset;}
  available=end-payload;size=limit;if(available<limit)size=available;
  if(size>0){
- if(CriScanAdx7169Cd(payload,size,arg2,&l0))found=1;
- else if(CriScanAdx7169Cd(payload+2,size-2,arg2,&l1))found=1;
- else if(CriScanAdx7169Cd(payload+1,size-1,arg2,&l2))found=1;
- else found=CriScanAdx7169Cd(payload+3,size-3,arg2,&l3)!=0;
+ if(CriScanAdx7169Ce(payload,size,arg2,&l0))found=1;
+ else if(CriScanAdx7169Ce(payload+2,size-2,arg2,&l1))found=1;
+ else if(CriScanAdx7169Ce(payload+1,size-1,arg2,&l2))found=1;
+ else found=CriScanAdx7169Ce(payload+3,size-3,arg2,&l3)!=0;
  if(found)break;
  payload=CriScanMpeg7169Db(payload,size,&header);
  if(payload){
