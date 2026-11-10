@@ -8083,7 +8083,7 @@ s32 fn_802CE780(void) {
  void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
  M2C_UNK memset(void *,s32,s32);
  u8 *p; void *q; s32 offset; u8 *base=lbl_804AA480; s32 i; s32 level;
- if(base[0xE]==0) {
+ if(lbl_804AA480[0xE]==0) {
  for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
  if((u32)i<=9) p=base+0xE4+offset;
@@ -11830,13 +11830,15 @@ s32 fn_802D6A90(void) {
 
 #pragma global_optimizer off
 #pragma scheduling 7400
+extern u8 lbl_804AC628[];
+static inline s32 *TimerHdr802D6AB0(void) { return (s32 *)(lbl_804AC628 + 0x30000); }
 void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
 s32 repeat=arg2;
 s32 index=fn_802D7190();
 s32 bad;
-s32 limit,delta;
+s32 delta,limit;
 s32 current;
 bad=0;
 if(arg1<=0)arg1=1;
