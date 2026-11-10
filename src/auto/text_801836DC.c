@@ -264,10 +264,10 @@ static inline u8 *Motion_Part(const void *set, u8 index) {
 }
 static inline void Motion_SegApplyFloats(const void *actor, const void *seg) {
     M2C_UNK fn_8038DC5C(void *, s32, f32);
-    s32 i, off;
+    s32 i;
     if (M2C_FIELD(seg, s32 *, 0) != 0) {
-        for (i = 0, off = 0; i < 2; i++, off += 4) {
-            fn_8038DC5C(M2C_FIELD(seg, u8 **, 0) + 0x40, i, *(f32 *)(off + M2C_FIELD(actor, u8 **, 0x238) + 0x3A8));
+        for (i = 0; i < 2; i++) {
+            fn_8038DC5C(M2C_FIELD(seg, u8 **, 0) + 0x40, i, ((f32 *)(M2C_FIELD(actor, u8 **, 0x238) + 0x3A8))[i]);
         }
     }
 }
@@ -22923,7 +22923,6 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8036AF68(s32, f32);
     M2C_UNK fn_800AA45C(void *);
     M2C_UNK fn_800AA110(void *, s32);
-    M2C_UNK fn_8038DC5C(void *, s32, f32);
     M2C_UNK fn_8000D82C(void *);
     void *fn_8000D7B8(s32);
     void fn_8037EEDC(void *, s32, s32);
@@ -22944,20 +22943,12 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 n58, n48;
     s32 t1, t2;
     s32 off;
-    s32 i;
     u32 j;
     u8 *slot;
     u32 flags;
     void *obj;
     f32 cur;
     f32 zero;
-
-#define SEG_FLOATS(s) \
-    if (M2C_FIELD(s, s32 *, 0) != 0) { \
-        for (i = 0, off = 0; i < 2; i++, off += 4) { \
-            fn_8038DC5C(M2C_FIELD(s, u8 **, 0) + 0x40, i, *(f32 *)(off + M2C_FIELD(arg0, u8 **, 0x238) + 0x3A8)); \
-        } \
-    }
 
     sel = -1;
     id = fn_801B2D10((void *)arg0, arg1);
@@ -23026,7 +23017,7 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             fn_800AA45C(M2C_FIELD(arg0, void **, 0x3EC));
             fn_800AA110(M2C_FIELD(arg0, void **, 0x3EC), Actor_ListAt((void *)arg0, 1));
         }
-        SEG_FLOATS(seg)
+        Motion_SegApplyFloats((void *)arg0, seg);
     }
     for (j = 0, off = 0; j < M2C_FIELD(arg0, u32 *, 0x1B0); off += 0xC, j++) {
         obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x1AC) + off);
@@ -23070,7 +23061,7 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
                     fn_8036AEF4(M2C_FIELD(slot, void **, 0), M2C_FIELD(seg, s32 *, 4));
                     fn_8036AF2C(M2C_FIELD(slot, void **, 0), M2C_FIELD(seg, s32 *, 8));
                     fn_8036AF20(M2C_FIELD(slot, void **, 0), M2C_FIELD(seg, s32 *, 0xC));
-                    SEG_FLOATS(seg)
+                    Motion_SegApplyFloats((void *)arg0, seg);
                 }
             }
         }
@@ -23095,7 +23086,6 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 fail:
     fn_8000ED4C(lbl_803C3450, M2C_FIELD(arg0, s32 *, 0x90), id);
     return 0;
-#undef SEG_FLOATS
 }
 #pragma opt_strength_reduction reset
 void fn_801B1968(void *arg0) {
