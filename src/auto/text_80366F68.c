@@ -6988,9 +6988,11 @@ s32 fn_80362470(void); s32 fn_80360FBC(void); u64 fn_80382C50(void);
 void fn_80373558(void);
 s32 params[6]; u8 *root=lbl_8050D480; u8 *state=root+0x360; s32 a,b,result,ok; void *heap; s32 base,size2,size,size3;u64 time;
 fn_8037EDD0(state,arg0,0x40);fn_80370188();
+{s32 p0=M2C_FIELD(arg0,s32*,0x24),p1=M2C_FIELD(arg0,s32*,0x34),p2=M2C_FIELD(arg0,s32*,0x2c),p3=M2C_FIELD(arg0,s32*,0x18),p4=M2C_FIELD(arg0,s32*,0x1c),p5=M2C_FIELD(arg0,s32*,0x20);
 a=(((M2C_FIELD(arg0,s32*,4)*((M2C_FIELD(arg0,s32*,8)+31)&~31)*4+8191)&~8191)>>13)*96;
+params[0]=p0;params[1]=p1;params[2]=p2;
 b=0x4000-a;
-{s32 p0=M2C_FIELD(arg0,s32*,0x24),p1=M2C_FIELD(arg0,s32*,0x34),p2=M2C_FIELD(arg0,s32*,0x2c),p3=M2C_FIELD(arg0,s32*,0x18),p4=M2C_FIELD(arg0,s32*,0x1c),p5=M2C_FIELD(arg0,s32*,0x20);params[0]=p0;params[1]=p1;params[2]=p2;params[3]=p3;params[4]=p4;params[5]=p5;}
+params[3]=p3;params[4]=p4;params[5]=p5;}
 fn_803A0488(params,arg1,M2C_FIELD(arg0,s32*,0x28));fn_8038EB6C();base=fn_8039ADCC();
 size=(M2C_FIELD(arg0,s32*,0x34)+63)&~63;size2=(M2C_FIELD(arg0,s32*,0x30)+63)&~63;
 M2C_FIELD(state,s32*,0x7c)=base;M2C_FIELD(state,s32*,0x8c)=base+=size;
@@ -7456,6 +7458,15 @@ void fn_80373558(void) {
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
+static inline s32 AnyPending_803735D4(void) {
+    extern PendingEntry lbl_8050D938[0x200];
+    s32 i;
+    for (i = 0; i < 512; i++) {
+        if (lbl_8050D938[i].active) return 1;
+    }
+    return 0;
+}
+
 void fn_803735D4(void) {
 void fn_80354900(u64);
 s32 fn_80353460(s32);
@@ -9555,24 +9566,23 @@ f32 fn_803778A8(const f32 *arg0, const f32 *arg1, s32 output) {
     y=arg0[1]-arg1[1];
     x=arg0[0]-arg1[0];
     z=arg0[2]-arg1[2];
+    delta[1]=y;
+    delta[0]=x;
+    delta[2]=z;
     delta[3]=lbl_805757B4;
-    delta[1]=y; delta[0]=x; delta[2]=z;
-    distance=__fabs(dir[1]*y+dir[0]*x+dir[2]*z);
+    distance=__fabsf(dir[1]*delta[1]+dir[0]*delta[0]+dir[2]*delta[2]);
     if(arg2) {
-        y=dir[1]*distance+arg0[1];
-        x=dir[0]*distance+arg0[0];
-        z=dir[2]*distance+arg0[2];
+        point[1]=dir[1]*distance+arg0[1];
+        point[0]=dir[0]*distance+arg0[0];
+        point[2]=dir[2]*distance+arg0[2];
         point[3]=lbl_805757B4;
-        point[1]=y; point[0]=x; point[2]=z;
-        x-=arg1[0]; y-=arg1[1]; z-=arg1[2];
-        if(fn_8039DF18(arg1[5]*y+arg1[4]*x+arg1[6]*z)<lbl_805757BC) {
+        if(fn_8039DF18(arg1[5]*(point[1]-arg1[1])+arg1[4]*(point[0]-arg1[0])+arg1[6]*(point[2]-arg1[2]))<lbl_805757BC) {
             arg2[0]=point[0]; arg2[1]=point[1]; arg2[2]=point[2]; arg2[3]=lbl_805757B4;
         } else {
-            z=-dir[2]*distance+arg0[2];
-            y=-dir[1]*distance+arg0[1];
-            x=-dir[0]*distance+arg0[0];
+            arg2[0]=-dir[0]*distance+arg0[0];
+            arg2[1]=-dir[1]*distance+arg0[1];
+            arg2[2]=-dir[2]*distance+arg0[2];
             arg2[3]=lbl_805757B4;
-            arg2[1]=y; arg2[0]=x; arg2[2]=z;
         }
     }
     return distance;
