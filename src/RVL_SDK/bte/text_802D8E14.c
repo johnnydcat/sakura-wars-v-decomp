@@ -1,6 +1,7 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef M2C_UNK BteResult0A24;
+typedef struct { u8 b[10]; } Bytes10_32C8;
 typedef u8 BteArg944;
 typedef u8 *Arg802E9ADC;
 typedef u16 BteHandleC0E4;
@@ -7582,12 +7583,10 @@ u16 opcode;
 u8 *p;
 u8 *data;
 u8 *packet;
-u8 credits;
 status=arg0[0];
-credits=arg0[1];
+M2C_FIELD(lbl_804D89B0,u16*,0x80)=arg0[1];
 packet=0;
 data=0;
-M2C_FIELD(lbl_804D89B0,u16*,0x80)=credits;
 opcode=arg0[2]+(arg0[3]<<8);
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
 packet=fn_802D6360(lbl_804D89B0+0x70);
@@ -11372,7 +11371,6 @@ void fn_802F3C40(u16 arg0, void *arg1) {
  u16 quota;
  s32 active=0;
  u16 n;
- s32 raw;
  u8 *base=lbl_804DBFA0;
  s32 count=M2C_FIELD(base,u16*,0x7B8);
  if(count) {
@@ -11387,9 +11385,8 @@ void fn_802F3C40(u16 arg0, void *arg1) {
  if(!active || p[0x5A]==1) {
  M2C_FIELD(p,u16*,0x34)=quota; M2C_FIELD(p,u16*,0x36)=quota;
  } else {M2C_FIELD(p,u16*,0x34)=3; M2C_FIELD(p,u16*,0x36)=3;}
- raw=M2C_FIELD(p,u16*,0x34)*120/100;
- n=raw;
- M2C_FIELD(p,u16*,0x3A)=raw;
+ n=M2C_FIELD(p,u16*,0x34)*120/100;
+ M2C_FIELD(p,u16*,0x3A)=n;
  M2C_FIELD(p,u16*,0x3C)=n>3 ? n-3 : 0;
  M2C_FIELD(p,u16*,0x3E)=n+2;
  if(lbl_804DBFA0[0]>=5) fn_802D8840((void*)0x80004,lbl_8041E768,(u16)i,p[0x5A],M2C_FIELD(p,u16*,0x36),M2C_FIELD(p,u16*,0x3A),M2C_FIELD(p,u16*,0x3C),M2C_FIELD(p,u16*,0x3E));
