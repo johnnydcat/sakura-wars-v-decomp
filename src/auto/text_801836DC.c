@@ -294,9 +294,7 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
     u32 index;
-    void *list = M2C_FIELD(p, void **, 0x21C);
-    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
-    if (list == NULL) {
+    if (M2C_FIELD(p, void **, 0x21C) == NULL) {
         next = NULL;
     } else {
         index = fn_801B2D10(p, id);
@@ -304,6 +302,7 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
         if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
         else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
     }
+    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
     M2C_FIELD(p, void **, 0x1BC) = next;
     return M2C_FIELD(p, void **, 0x1BC);
 }
@@ -16192,6 +16191,7 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
 
     BOOL ordinary;
     void *command,*handle;
+    u32 flags;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r31;
@@ -16226,7 +16226,6 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     s32 temp_r4_3;
     u32 var_r25;
     void **temp_r4;
-    u32 flags;
     void **temp_r4_4;
     void **var_r0;
     void *temp_r30;
@@ -19027,7 +19026,7 @@ void fn_801A9A14(void *arg0, s32 arg1, s32 arg2) {
     s32 found;
     u32 i;
     u32 j;
-    f32 z, m, sx, sy;
+    f32 sx, z, m, sy;
     void *base;
     BOOL cond;
 
@@ -19253,8 +19252,8 @@ void fn_801A9A14(void *arg0, s32 arg1, s32 arg2) {
         sx = M2C_FIELD(arg1, f32 *, 0x278) + M2C_FIELD(arg1, f32 *, 0x288);
         sy = M2C_FIELD(arg1, f32 *, 0x298) + m;
         param.pos.z = z;
-        param.pos.y = sy;
         param.pos.x = lbl_805735D0 * sx;
+        param.pos.y = sy;
         param.pos.w = lbl_805735CC;
         object.p = fn_8001787C(0xE8);
         if (object.p != NULL) {
