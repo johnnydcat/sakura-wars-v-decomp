@@ -19535,7 +19535,7 @@ extern "C" void fn_8011052C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34)++;
     case 2: {
         count = (s32 *)(lbl_8056FFBC + 0xBB0);
-        list = (void **)(lbl_8056FFBC + 0xBB4);
+        list = (void **)(count + 1);
         *count = 0;
         n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         src = (void **)(lbl_8056FFBC + 0x228);
@@ -19564,7 +19564,7 @@ extern "C" void fn_8011052C(void *arg0) {
             idx = M2C_FIELD(arg0, s32 *, 0x3C) - 1;
             if (idx > 5) idx = 5;
             if (idx < 0) idx = 0;
-            angle = -fn_800B4758(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x238) + idx * 8 + 0x7AC);
+            angle = -fn_800B4758(idx * 8 + M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x238) + 0x7AC);
             for (k = 0; k < *count; k++) {
                 fn_801AF724(field88, M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x90), M2C_FIELD(*list, s32 *, 0x90), 0, 1, lbl_805727B8, angle, lbl_805727B8);
                 list++;
@@ -48116,3 +48116,7 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
+typedef struct PtrList8011052C {
+    s32 count;
+    void *items[1];
+} PtrList8011052C;
