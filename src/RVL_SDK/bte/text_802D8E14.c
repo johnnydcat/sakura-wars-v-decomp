@@ -15738,28 +15738,6 @@ u8 fn_802FE4E0(u8 arg0) {
 
 u8 fn_803029B0(u8 *,u32,u8 *,u32);
 u8 fn_802FE640(u8 *,u32,u8 *,u32,s32);
-static inline u16 Match802FE504_unused(u8 *record,u16 *arg1){
-u16 i;
-u8 *query,*uuid;
-u16 j;
-u8 *entry;
-i=0;
-while(i<*arg1){
-entry=record+12;
-query=(u8 *)arg1+i*18;
-uuid=query+4;
-for(j=0;j<M2C_FIELD(record,u16 *,8);j++,entry+=12){
-if(entry[10]==3){
-if(fn_803029B0(M2C_FIELD(entry,u8 **,4),M2C_FIELD(entry,u32 *,0),uuid,M2C_FIELD(query,u16 *,2)))break;
-}else if(entry[10]==6){
-if(fn_802FE640(M2C_FIELD(entry,u8 **,4),M2C_FIELD(entry,u32 *,0),uuid,M2C_FIELD(query,u16 *,2),0))break;
-}
-}
-if(j==M2C_FIELD(record,u16 *,8))break;
-i++;
-}
-return i;
-}
 
 #pragma global_optimizer off
 void *fn_802FE504(s32 arg0,void *input){
