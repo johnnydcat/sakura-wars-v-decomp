@@ -3565,7 +3565,7 @@ void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4)
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw on
 
-void fn_8038D0F4(void) {
+void fn_8038D0F4(void *arg0) {
     void fn_80388E20();
     M2C_UNK fn_80394B80(M2C_UNK);
     M2C_UNK fn_8039B318();
@@ -7638,7 +7638,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             y = M2C_FIELD(data,f32 *,4);
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
             p = M2C_FIELD(data,u64 **,8);
-            if (p) *p = SwapU64X2(*p);
+            if (p) *p = SwapU64X5(*p);
             arg0[0] = (u32)data;
             arg0[1] = (u32)arg1;
             return 1;
@@ -7829,9 +7829,9 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     u32 c;
     f32 tmp;
     f32 t;
-    struct {f32 *p;} uv;
+    f32 *uv;
     u8 *seq;
-    u8 *frame;
+    struct Frame {u8 *p;} frame;
     u8 *node;
     u32 flags;
     u8 *anim;
@@ -7928,23 +7928,23 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_80395B20((f32 *)&vt[2], (f32 *)node);
         fn_80395B20((f32 *)&vt[3], (f32 *)node);
         seq = M2C_FIELD(node, u8 **, 0x98);
-        frame = M2C_FIELD(anim, u8 **, 0x14);
-        uv.p = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1C) * 8 + 4);
-        a0 = uv.p[0]; b0 = __lwbrx(&a0, 0); r[0] = *(f32 *)&b0;
-        a1 = uv.p[2]; b1 = __lwbrx(&a1, 0); r[2] = *(f32 *)&b1;
-        a2 = uv.p[1]; b2 = __lwbrx(&a2, 0); r[1] = *(f32 *)&b2;
-        a3 = uv.p[3]; b3 = __lwbrx(&a3, 0); r[3] = *(f32 *)&b3;
+        frame = *(struct Frame *)(anim + 0x14);
+        uv = *(f32 **)(frame.p + M2C_FIELD(seq, u16 *, 0x1C) * 8 + 4);
+        a0 = uv[0]; b0 = __lwbrx(&a0, 0); r[0] = *(f32 *)&b0;
+        a1 = uv[2]; b1 = __lwbrx(&a1, 0); r[2] = *(f32 *)&b1;
+        a2 = uv[1]; b2 = __lwbrx(&a2, 0); r[1] = *(f32 *)&b2;
+        a3 = uv[3]; b3 = __lwbrx(&a3, 0); r[3] = *(f32 *)&b3;
         if (!(flags & 1)) {
             vt[0].u = vt[1].u = r[0];
             vt[2].u = vt[3].u = r[2];
             vt[0].v = vt[2].v = r[1];
             vt[1].v = vt[3].v = r[3];
         } else {
-            uv.p = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1E) * 8 + 4);
-            a4 = uv.p[0]; b4 = __lwbrx(&a4, 0); s[0] = *(f32 *)&b4;
-            a5 = uv.p[2]; b5 = __lwbrx(&a5, 0); s[2] = *(f32 *)&b5;
-            a6 = uv.p[1]; b6 = __lwbrx(&a6, 0); s[1] = *(f32 *)&b6;
-            a7 = uv.p[3]; b7 = __lwbrx(&a7, 0); s[3] = *(f32 *)&b7;
+            uv = *(f32 **)(frame.p + M2C_FIELD(seq, u16 *, 0x1E) * 8 + 4);
+            a4 = uv[0]; b4 = __lwbrx(&a4, 0); s[0] = *(f32 *)&b4;
+            a5 = uv[2]; b5 = __lwbrx(&a5, 0); s[2] = *(f32 *)&b5;
+            a6 = uv[1]; b6 = __lwbrx(&a6, 0); s[1] = *(f32 *)&b6;
+            a7 = uv[3]; b7 = __lwbrx(&a7, 0); s[3] = *(f32 *)&b7;
             t = M2C_FIELD(seq, f32 *, 0x3C);
             vt[0].u = vt[1].u = r[0] + t * (s[0] - r[0]);
             vt[2].u = vt[3].u = r[2] + t * (s[2] - r[2]);
