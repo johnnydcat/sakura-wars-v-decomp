@@ -9480,7 +9480,7 @@ u8 fn_802EE8FC(void) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
-#pragma scheduling 750
+#pragma scheduling 7450
 u8 fn_802EE9E0(void *arg0, u16 arg1, u8 *arg2) {
 void *memcpy(void *, const void *, unsigned long);
 extern u8 lbl_804DBB98[];
