@@ -7329,7 +7329,7 @@ M2C_UNK fn_803ABC60();
 M2C_UNK fn_800A6B68(void*,s32,s32);
 M2C_UNK fn_8037D0E8(void*,s32);
 void fn_801C0CC0(void*);
-s32 fn_801CD344(s32,s32);
+s32 fn_801CD344(Arg801CD344,s32);
 char *strcpy(char*,const char*);
 void *fn_801CC8E8(void*,void*,const char*,s32);
 void fn_801CCE20(void*,s32,s32);
