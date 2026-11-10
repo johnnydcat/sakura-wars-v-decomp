@@ -7378,7 +7378,7 @@ case 1:
 p=M2C_FIELD(arg0,void**,0x4C);
 if(M2C_FIELD(p,u32*,0xAC)&9){M2C_FIELD(arg0,s32*,0x60)=8;return;}
 if(StageHasPending193BB0(lbl_8056FFBC)){fn_801C0CC0(p);return;}
-strcpy((char*)arg0+0x70,(const char*)fn_801CD344(M2C_FIELD(p,s32*,0x21C),2));
+strcpy((char*)arg0+0x70,(const char*)fn_801CD344((Arg801CD344)M2C_FIELD(p,s32*,0x21C),2));
 p=fn_8001787C(0x58);
 if(p)p=fn_801CC8E8(p,arg0,lbl_803C2240,(s32)arg0+0x70);
 M2C_FIELD(arg0,void**,0x64)=p;
