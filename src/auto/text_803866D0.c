@@ -723,18 +723,6 @@ static inline u64 SwapU64Local(u64 v) {
     return r.q;
 }
 
-static inline u64 SwapU64Pair(u64 v) {
-    union { u64 q; u32 w[2]; } r;
-    u32 a, b;
-    u32 *pa = &a;
-    u32 *pb = &b;
-    a = (u32)(v >> 32);
-    r.w[1] = __lwbrx(pa, 0);
-    b = (u32)v;
-    r.w[0] = __lwbrx(pb, 0);
-    return r.q;
-}
-
 static inline u64 SwapU64Ptrs(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
