@@ -3696,16 +3696,16 @@ void fn_8022D6A8(void *arg0) {
 #pragma use_lmw_stmw reset
 
 s32 fn_802355C0(s32);
-static inline void fn_8022D9F4_setAll(void *arg0) {
- s32 info;
- u8 *objects;
- s32 i;
- objects=arg0;
- info=(s32)arg0+0x1C;
- for(i=0;i<fn_802355C0(M2C_FIELD(arg0,s32 *,4));info+=8,objects+=4,i++) {
- void **obj=M2C_FIELD(objects,void ***,0xC);
- M2C_FIELD(*obj,void (**)(void *,s32,s32,void *),0x18)(obj,0,0x4000,(void *)info);
- }
+static inline void fn_8022D9F4_limits(void *arg0, s32 *arg2, s32 *arg3) {
+ s32 count;
+ s32 half;
+ half=M2C_FIELD(arg0,s32 *,0x20)/2;
+ count=M2C_FIELD(arg0,s32 *,0x38);
+ if(half<count) count=half;
+ *arg2=count;
+ count=M2C_FIELD(arg0,s32 *,0x3C);
+ if(count>=0) *arg3=count-M2C_FIELD(arg0,s32 *,0x40);
+ else *arg3=0x1FFFFFFF;
 }
 
 #pragma push
