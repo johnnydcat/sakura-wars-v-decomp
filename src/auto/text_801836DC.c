@@ -20930,10 +20930,9 @@ static inline u32 *StageEntryList_801AD3F0(void) {
     return e ? M2C_FIELD(e, u32 **, 8) : 0;
 }
 static inline s32 StageEntryIndex_801AD3F0(u32 key) {
-    s32 i;
-    u32 *list;
     u32 n = StageEntryCount_801AD3F0();
-    list = StageEntryList_801AD3F0();
+    u32 *list = StageEntryList_801AD3F0();
+    s32 i;
     for (i = 0; i < n; list++, i++) if (key == *list) return i;
 
     return -1;
