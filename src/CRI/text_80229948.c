@@ -5,7 +5,6 @@ typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
-typedef struct Big8027E92C { u8 pad2AC[0x2AC]; void *p2AC; } Big8027E92C;
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
