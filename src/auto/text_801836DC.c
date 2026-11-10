@@ -7901,7 +7901,7 @@ extern "C" void fn_80192DD4(void *arg0) {
 c0:
     M2C_FIELD(arg0, s32 *, 0x60) = v + 1;
 c1:
-    p = (void *)fn_801CD344(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x21C), 5);
+    p = (void *)fn_801CD344((Arg801CD344)M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x21C), 5);
     if (p == 0 || *(s8 *)p == 0) goto c3;
     e = fn_8001787C(0x58);
     if (e != 0) {
