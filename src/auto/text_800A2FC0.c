@@ -5163,7 +5163,6 @@ extern "C" void fn_800ABB80(void *arg0) {
     u8 *dest;
     u32 destOffset, sourceOffset, sourceSize;
     u8 *source;
-    u8 *flags;
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x80000000)) {
         return;
@@ -5229,11 +5228,11 @@ extern "C" void fn_800ABB80(void *arg0) {
         nextOffset = M2C_FIELD(p, u32 *, 8);
         fn_80379A38(hdr, (s32) (p + Swap32_B071C(nextOffset)));
         fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x50), Swap32_B071C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), u32 *, 8)));
-        flags = M2C_FIELD(arg0, u8 **, 0x54);
-        v = M2C_FIELD(flags, u16 *, 0xC);
+        p = M2C_FIELD(arg0, u8 **, 0x54);
+        v = M2C_FIELD(p, u16 *, 0xC);
         swapped = (u16) ((v >> 8) | (v << 8));
         swapped &= ~0x400;
-        M2C_FIELD(flags, u16 *, 0xC) = (swapped >> 8) | (swapped << 8);
+        M2C_FIELD(p, u16 *, 0xC) = (swapped >> 8) | (swapped << 8);
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), u32 *, 4) = Swap32_B071C(hdr[0]);
         M2C_FIELD(arg0, s32 *, 0x38)++;
     case 11:
@@ -9845,7 +9844,6 @@ void fn_800B5660(void *arg0) {
 void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
     extern char lbl_803B9430[];
     void *group, *item, *node;
-    const char *actionName, *keyName;
     s32 i;
 
     group = AppendGroupB5738(arg1, arg2);
@@ -9858,7 +9856,7 @@ void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
     AppendIntB5738(group, (u16)M2C_FIELD(arg0,u32*,4));
     item=M2C_FIELD(arg0,void**,0x34);
     if(item) {
-        actionName=lbl_803B9430+0x6E;
+        const char *actionName=lbl_803B9430+0x6E;
         for(;item;item=M2C_FIELD(item,void**,0x24)) {
             node=AppendGroupB5738(group, actionName);
             AppendIntB5738(node, M2C_FIELD(item,s32*,0x18));
@@ -9869,7 +9867,7 @@ void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
             AppendIntB5738(node, M2C_FIELD(item,s32*,0xC));
             i=0;
             if(M2C_FIELD(item,s32*,0x10)>0) {
-                keyName=lbl_803B9430+0x75;
+                const char *keyName=lbl_803B9430+0x75;
                 for(;i<M2C_FIELD(item,s32*,0x10);i++) {
                     void *child=AppendGroupB5738(node, keyName);
                     AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0));
@@ -10457,7 +10455,7 @@ s32 dst=out;
     s32 i;
     u32 a;
     u32 c;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i != 2; i++) {
         c = colors[0];
         if (c != 0xFFFFFFFF) {
             a = M2C_FIELD(dst, u32 *, 0x74);
@@ -35659,7 +35657,7 @@ s32 fn_800ED510(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4) {
 
 #pragma use_lmw_stmw on
 s32 fn_800ED5C4(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4, u32 arg5) {
-    M2C_UNK fn_800ED274(s32, s32, void *, u32);
+    M2C_UNK fn_800ED274();
     M2C_UNK fn_800ED424(const void *, s32, s32, s32, void *);
     s32 fn_800ED4A4(const void *, s32, s32);
     u32 sp8[3];
