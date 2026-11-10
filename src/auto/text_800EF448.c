@@ -2,10 +2,6 @@
 #pragma function_align 4
 #include "common.h"
 typedef f32 F32_8057267C;
-typedef struct PtrList8011052C {
-    s32 count;
-    void *items[1];
-} PtrList8011052C;
 typedef const f32 F32_80572680;
 typedef const f32 F32_80572BC8;
 typedef const f32 F32_80572BCC;
@@ -10445,7 +10441,6 @@ M2C_UNK fn_80100050(void *arg0, s32 arg1)
   M2C_UNK fn_801B4100(s32, s32, s32);
   M2C_UNK fn_801B4074(s32, s32, s32, s32);
   M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
-  extern M2C_UNK lbl_8056FF88;
   extern s32 lbl_8056FFBC;
   extern const Vec4 lbl_803BC8E8;
   typedef struct 
@@ -10469,7 +10464,7 @@ M2C_UNK fn_80100050(void *arg0, s32 arg1)
   s32 b;
   s32 key;
   w = lbl_803BC8D8;
-  fn_801AF97C((lbl_8056FF88) ? (M2C_FIELD(((void *) lbl_8056FF88), void **, 0x88)) : (0), 0);
+  fn_801AF97C(GetField88(), 0);
   switch (arg1)
   {
     case 0x2C:
