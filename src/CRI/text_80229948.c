@@ -25317,6 +25317,7 @@ for(k=0x10;k>0;k-=16) {
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
+#pragma opt_unroll_loops reset
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 void fn_8025BA74(void) {
