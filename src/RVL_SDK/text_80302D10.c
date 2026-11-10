@@ -9767,20 +9767,19 @@ if(changed) { *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIE
 M2C_FIELD(gx,u16*,2)=0;
 }
 
-#pragma push
-#pragma auto_inline on
-#pragma always_inline on
-#pragma dont_inline off
 void fn_803146F0(void) {
     extern void *__GXData;
+    u32 reg0 = 0x550003FF;
+    u32 reg1 = 0x560003FF;
     void *gx;
 
-    GXWriteFogReg(0x550003FF);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg0;
     gx = __GXData;
-    GXWriteFogReg(0x560003FF);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg1;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
-#pragma pop
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     M2C_FIELD(arg0, f32 *, 0x10) = farg0;
     M2C_FIELD(arg0, f32 *, 0x14) = farg1;
@@ -11369,14 +11368,15 @@ void fn_80316C30(u32 arg0, u32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
     void *gx = __GXData;
-    volatile u8 *fifo = (volatile u8 *)0xCC008000;
+    u32 value = M2C_FIELD(gx, u32 *, 0x7C);
 
-    M2C_FIELD(gx, u32 *, 0x7C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x7C), arg1, 22, 9, 9);
-    *fifo = 0x61;
-    *(volatile u32 *)fifo = M2C_FIELD(gx, u32 *, 0x7C);
+    value = __rlwimi(value, arg1, 22, 9, 9);
+    M2C_FIELD(gx, u32 *, 0x7C) = value;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x7C);
     __GXFlushTextureState();
-    *fifo = 0x61;
-    *(volatile u32 *)fifo = arg0 | 0x68000000;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = arg0 | 0x68000000;
     __GXFlushTextureState();
 }
 #pragma scheduling reset
