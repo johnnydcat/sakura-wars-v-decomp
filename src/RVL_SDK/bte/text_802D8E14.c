@@ -2346,7 +2346,7 @@ void fn_802DCD18(u8 *p, const u8 *q) {
     void fn_802D9560(void **);
     void fn_802DE3E0(void *, s32, void *);
     s32 fn_802EE324(void *, s32, s32, s32);
-    void fn_802DCBE4(s32, u16, u8 *);
+    void fn_802DCBE4(s32, u16, Arg802DCBE4);
     u8 status;
     u8 sp8;
     s16 *buf;
