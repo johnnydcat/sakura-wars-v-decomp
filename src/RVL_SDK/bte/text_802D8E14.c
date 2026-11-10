@@ -8983,7 +8983,7 @@ s32 fn_802ED63C(void) {
     fn_802E96E8(p);
     return 1;
 }
-#pragma pop
+#pragma scheduling reset
 void fn_802ED698(void *arg0) {
     void fn_802E96E8(void *);
 
