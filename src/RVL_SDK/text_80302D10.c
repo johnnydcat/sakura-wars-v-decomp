@@ -1,6 +1,15 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef const void *Arg8030BA50;
+static inline BOOL IsLoggedCommand80307570(u32 cmd) {
+    switch (cmd) {
+    case 2: case 3: case 5: case 13: case 14: case 15: case 16:
+    case 24: case 25: case 26: case 27: case 28: case 29: case 30: case 31: case 32: case 33:
+    case 34: case 35: case 36: case 37: case 38: case 39: case 40: case 41: case 42:
+        return TRUE;
+    }
+    return FALSE;
+}
 typedef void Ret80316400;
 typedef struct DSPTaskMessages { u8 text[0x140]; } DSPTaskMessages;
 static inline u32 AppendDVDPathComponent(char *path,u32 len,char *name,u32 maxlen) {
@@ -2246,7 +2255,7 @@ tick=OSGetTick();offset=lbl_805704A0*20;lbl_805704A0=lbl_805704A0+1;
 M2C_FIELD(info+offset,s32*,0x2c)=tick;OSRestoreInterrupts(level);
 if(*(u8*)0x80003187==0x80)fn_8030AB90(*lbl_805704EC,(s32)base,__DVDNumTmdBytes_80570500,(s32)(base+0x100),0,0,(s32)fn_803060A0);
 else fn_8030A920(*lbl_805704EC,0,0,0,(s32)(base+0x100),(s32)fn_803060A0);
-}break;default:{u8 *info; M2C_UNK level; s32 partition,tick,offset;
+return;}default:{u8 *info; M2C_UNK level; s32 partition,tick,offset;
 lbl_805704B8=0;fn_8030C880(0);
 partition=*lbl_805704EC;level=OSDisableInterrupts();
 if(lbl_805704A0>=5)lbl_805704A0=0;
@@ -2258,7 +2267,7 @@ tick=OSGetTick();offset=lbl_805704A0*20;lbl_805704A0=lbl_805704A0+1;
 M2C_FIELD(info+offset,s32*,0x2c)=tick;OSRestoreInterrupts(level);
 if(*(u8*)0x80003187==0x80)fn_8030AB90(*lbl_805704EC,(s32)base,__DVDNumTmdBytes_80570500,(s32)(base+0x100),0,0,(s32)fn_80306230);
 else fn_8030A920(*lbl_805704EC,0,0,0,(s32)(base+0x100),(s32)fn_80306230);
-}break;}}
+return;}}}
 else{
 s32 cancelled;
 if(*(volatile s32 *)&lbl_805704B0){u8 *block=(u8*)lbl_80570530;void(*cb)(s32,void*);
@@ -4503,7 +4512,7 @@ s32 __DVDCheckDevice(void) {
  extern u8 CheckBuffer_804E6140[];
  extern volatile s32 lowDone_8056F778,lowIntType_80570550;
  extern const char *__DVDDeviceErrorMessage[];
- Color fg;Color bg;u8 rev[8];u32 version;const char *msg;const char **msgs;u32 offset=0x460A0000;
+ u8 rev[8];u32 version;const char *msg;const char **msgs;Color fg;Color bg;u32 offset=0x460A0000;
  if(OSGetPhysicalMem2Size()==0x8000000)return 1;
  __OSGetIOSRev(rev);
  version=rev[1];
