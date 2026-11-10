@@ -10392,6 +10392,8 @@ fn_80362968(lbl_805709A0);
 #pragma dont_inline off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
+#pragma opt_dead_assignments off
+#pragma opt_dead_code off
 void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_8039E270();
     void fn_8039E2A8(s32, void *, void *);
