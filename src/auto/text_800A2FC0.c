@@ -33721,6 +33721,7 @@ extern "C" void fn_800E8A3C(void *arg0) {
 }
 
 #pragma push
+#pragma global_optimizer off
 extern "C" void fn_800E8B40(PotPage *arg0)
 {
   void *fn_8001BB14(s32);
@@ -33815,7 +33816,7 @@ extern "C" void fn_800E8B40(PotPage *arg0)
       else
       {
         arg0->state = 0;
-        M2C_FIELD(arg0, s32 *, 4) |= 0x08000000;
+        arg0->flags |= 0x08000000;
       }
       break;
   }
