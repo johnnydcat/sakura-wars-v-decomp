@@ -1024,7 +1024,7 @@ void fn_8022540C(void) {
     extern s32 lbl_805700A8;
     extern u32 lbl_8040C168[];
     extern u8 gTRKInterruptVectorTable[];
-    u32 *table;
+    const u32 *table;
     s32 i;
     u32 mask;
     u32 value;
@@ -3439,6 +3439,7 @@ TRKTargetSetStopped(0);return 0;
 #pragma opt_lifetimes off
 s32 fn_802291E4(s32 arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_8044DF58[24];
+    M2C_UNK TRKTargetSetStopped(M2C_UNK);
 
     if (arg2 != 0) {
         return 0x703;
@@ -3446,7 +3447,12 @@ s32 fn_802291E4(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(lbl_8044DF58, s32 *, 4) = 1;
     M2C_FIELD(lbl_8044DF58, s32 *, 0xC) = arg0;
     M2C_FIELD(lbl_8044DF58, s32 *, 0x10) = arg1;
-    TRKDoStep();
+    if (TRKEnableTrace() == 0) {
+        if (M2C_FIELD(lbl_8044DF58, s32 *, 4) == 0 || M2C_FIELD(lbl_8044DF58, s32 *, 4) == 2) {
+            M2C_FIELD(lbl_8044DF58, s32 *, 8)--;
+        }
+    }
+    TRKTargetSetStopped(0);
     return 0;
 }
 #pragma opt_lifetimes reset
@@ -3584,9 +3590,9 @@ s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
     struct Instrs {
         u32 data[10];
     };
+    s32 result = 0;
     struct Instrs instr = *(const struct Instrs *) lbl_803CA740;
     struct Instrs instr2;
-    s32 result = 0;
 
     if (fpr < 32) {
         instr.data[0] = isRead ? (fpr << 21) | 0xD8030000 : (fpr << 21) | 0xC8030000;
