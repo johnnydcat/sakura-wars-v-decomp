@@ -1180,7 +1180,6 @@ typedef struct HookState {
 } HookState;
 extern HookState lbl_80460E38;
 static s32 lbl_80460E48[0x46];
-typedef struct HookCallbackPtr80244D08 { HookCallback *p; } HookCallbackPtr80244D08;
 static struct HookSlot s_slots[8][6];
 static HookCallback lbl_804611A0[8];
 static s32 s_running[8];
@@ -31723,10 +31722,10 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma opt_lifetimes off
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s32 carry = arg1 > arg2;
-
+    struct { s32 value; } carry;
+    carry.value = arg1 > arg2;
     arg1 = arg2;
-    return (((s64) carry + arg0) << 32) | arg1;
+    return (((s64)carry.value + arg0) << 32) | arg1;
 }
 #pragma opt_lifetimes reset
 
@@ -47222,8 +47221,8 @@ return dst;
 #pragma scheduling 602
 void *fn_80290E2C(s32 arg0) {
     M2C_UNK memcpy(void *, const void *, u32);
-    s32 first = lbl_80415778[0];
-    s32 end = lbl_80415778[1];
+    register s32 first = lbl_80415778[0];
+    register s32 end = lbl_80415778[1];
     s32 size;
     s32 begin;
     s32 *offset = lbl_80415778;
