@@ -172,7 +172,7 @@ static inline void ClearGroupList(GroupList *arg0) {
     node=node->next;
     if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
    }
-            if(&group->count!=NULL)fn_802B1800(&group->count,0);
+            if(&group->count!=0)fn_802B1800(&group->count,0);
    }
  fn_802B1960((s32)&arg0->count,(s32)group);
  }
@@ -3244,7 +3244,7 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, void **, 0x100 + i * 4) = NULL;
+        M2C_FIELD(arg0, u32 *, 0x100 + i * 4) = (u32)0.0;
     }
 }
 #pragma opt_common_subs reset
