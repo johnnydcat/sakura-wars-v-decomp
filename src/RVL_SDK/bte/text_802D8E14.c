@@ -13313,6 +13313,7 @@ return M2C_FIELD(arg0,s32*,0x88)&result;
 }
 
 #pragma push
+#pragma push
 #pragma global_optimizer off
 #pragma scheduling on
 struct RfFlowFields {
@@ -13697,22 +13698,21 @@ extern u8 jumptable_8041F1C8[];
 M2C_UNK memset(void*,s32,s32);
 u8 data[0x3c];
 u8 *msg=jumptable_8041F1C8;
-u8 *p = (u8*)arg0;
 if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,msg+0xcc,arg1);
 switch(arg1) {
 case 6:
-if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void*)0x90000,msg+0x3c,p[0x6c],arg1);
+if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void*)0x90000,msg+0x3c,M2C_FIELD(arg0,u8*,0x6c),arg1);
 break;
 case 9:
-if(*(u16*)arg2!=0) { p[0x6c]=0;fn_802F725C(p,*(u16*)arg2);break; }
-p[0x6c]=2;
+if(*(u16*)arg2!=0) { M2C_FIELD(arg0,u8*,0x6c)=0;fn_802F725C((void*)arg0,*arg2);break; }
+M2C_FIELD(arg0,u8*,0x6c)=2;
 if(lbl_804DC788[0x414]>=4U) fn_802D8780((void*)0x90003,msg+0x58);
 memset(data,0,0x3c);
 data[2]=1; M2C_FIELD(data,u16*,4)=0x69b; data[0x20]=0;data[6]=0;
-fn_802F16D4(*(u16*)(p+0x68),data);break;
-case 14:p[0x6c]=0;fn_802F7F64((u32)p);break;
-case 5:p[0x6c]=0;fn_802F185C(*(u16*)(p+0x68));fn_802F7F64((u32)p);break;
-default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,p[0x6c]);break;
+fn_802F16D4(M2C_FIELD(arg0,u16*,0x68),data);break;
+case 14:M2C_FIELD(arg0,u8*,0x6c)=0;fn_802F7F64((u32)arg0);break;
+case 5:M2C_FIELD(arg0,u8*,0x6c)=0;fn_802F185C(M2C_FIELD(arg0,u16*,0x68));fn_802F7F64((u32)arg0);break;
+default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2C_FIELD(arg0,u8*,0x6c));break;
 }
 }
 #pragma pop
@@ -14118,7 +14118,7 @@ case 4: fn_802D5CB0((s32)arg2);break;
 case 5:
 p=M2C_FIELD(arg0,void**,0x6c);
 M2C_FIELD(arg0,u8*,0x68)=0;
-fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(p,u16*,0x6a),1);
+fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(M2C_FIELD(arg0,void**,0x6c),u16*,0x6a),1);
 break;
 default:
 invalid:
