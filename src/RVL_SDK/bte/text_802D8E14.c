@@ -962,19 +962,17 @@ void fn_802D997C(u8 *arg0) {
 }
 
 #pragma scheduling 7450
-void fn_802D9A50(u8 *arg0) {
+void fn_802D9A50(s32 *arg0) {
   s32 fn_802E3890(s32);
   s32 fn_802E32C8(void*,void*,void*);
   void fn_802DA878(void *);
   void fn_802DA908(u8*);
   s32 *p;
-  s32 value;
   fn_802E3890(0);
-  M2C_FIELD(lbl_804D8AF8, s32*, 0) = M2C_FIELD(arg0, s32*, 0x18);
+  M2C_FIELD(lbl_804D8AF8, s32*, 0) = arg0[6];
   p = (s32*)lbl_804D8AF8;
-  value = M2C_FIELD(arg0, s32*, 0x14);
-  p[2] = value;
-  fn_802E32C8(arg0+8,fn_802DA878,fn_802DA908);
+  p[2] = arg0[5];
+  fn_802E32C8(arg0+2,fn_802DA878,fn_802DA908);
 }
 #pragma scheduling reset
 void fn_802D9AB0(void) {
@@ -7745,10 +7743,11 @@ void fn_802EA4E4(void) {
  void fn_802EB258(s32);
  void fn_802EB264(s32);
  void fn_802EA544(void);
+ extern u8 lbl_804DB6A0[944];
  memset(lbl_804DB6A0,0,0x3AC);
- M2C_FIELD(lbl_804DB6A0,void(**)(s32),0x20)=fn_802EB258;
- M2C_FIELD(lbl_804DB6A0,void(**)(s32),0x24)=fn_802EB264;
- lbl_804DB6A0[0x28]=5;
+ ((BteGlob804DB6A0 *)lbl_804DB6A0)->cb1 = fn_802EB258;
+ ((BteGlob804DB6A0 *)lbl_804DB6A0)->cb2 = fn_802EB264;
+ ((BteGlob804DB6A0 *)lbl_804DB6A0)->mode = 5;
  fn_802EA544();
 }
 #pragma scheduling reset
@@ -8966,31 +8965,24 @@ s32 fn_802ED5DC(void) {
 }
 #pragma scheduling reset
 
-#pragma push
-#pragma opt_lifetimes off
-#pragma scheduling 604
+#pragma scheduling 750
 s32 fn_802ED63C(void) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     void *p;
-    u16 len = 3;
-    u16 off = 0;
-    u8 op1 = 3;
-    u8 op2 = 0x10;
 
     p = fn_802D5BC0(2);
     if (p == NULL) {
         return 0;
     }
-    M2C_FIELD(p, u16 *, 2) = len;
-    M2C_FIELD(p, u16 *, 4) = off;
-    M2C_FIELD(p, u8 *, 8) = op1;
-    M2C_FIELD(p, u8 *, 9) = op2;
-    M2C_FIELD(p, u8 *, 0xA) = off;
+    M2C_FIELD(p, u16 *, 2) = 3;
+    M2C_FIELD(p, u16 *, 4) = 0;
+    M2C_FIELD(p, u8 *, 8) = 3;
+    M2C_FIELD(p, u8 *, 9) = 0x10;
+    M2C_FIELD(p, u8 *, 0xA) = 0;
     fn_802E96E8(p);
     return 1;
 }
-#pragma scheduling reset
 #pragma pop
 void fn_802ED698(void *arg0) {
     void fn_802E96E8(void *);
