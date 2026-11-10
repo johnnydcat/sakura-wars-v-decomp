@@ -8203,7 +8203,6 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 7400
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
@@ -8213,10 +8212,8 @@ if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
-u8 *lo=(u8*)arg1+0xAC;
-u8 *hi=(u8*)arg1+0xB0;
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,lo,hi,(void*)fn_80348F90,arg1);
+arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -15441,12 +15438,13 @@ s32 level;
 void (*operation)(s32,void*);
 u32 status;
 u32 zero;s32 dirty;
-struct {u32 value;} nullAddress;
+u32 nullAddress;
+u32 running;
 level=OSDisableInterrupts();
 status=BgJobStatus_80570808;
 if(status==0){
-nullAddress.value=0;BgJobStatus_80570808=1;
-if((u32)arg0==nullAddress.value)arg0=(void (*)(s32))fn_803587A0;
+nullAddress=0;running=1;BgJobStatus_80570808=running;
+if((u32)arg0==nullAddress)arg0=(void (*)(s32))fn_803587A0;
 M2C_FIELD(ctrl,void (**)(s32),0x184)=arg0;
 M2C_FIELD(ctrl,s32*,0x188)=0;
 M2C_FIELD(ctrl,u8*,0x159)=0;
