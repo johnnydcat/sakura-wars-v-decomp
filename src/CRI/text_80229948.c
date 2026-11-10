@@ -13210,6 +13210,14 @@ void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma global_optimizer off
+static void CriRingAdvance42DE4(s32 *pos, s32 *avail, s32 *total, s32 size, s32 n, s32 *req) {
+s32 oldTotal=*total;
+s32 oldAvailable=*avail;
+*pos=(*pos+n)%size;
+*avail=oldAvailable-req[1];
+*total=oldTotal+req[1];
+}
+
 void fn_80242DE4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 void fn_80244D04(void *);
 void fn_80249918(void *,s32,void *);
@@ -17137,26 +17145,27 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     for (j = 0; j < outer; j++) {
         for (i = 0; i < inner; i++) {
             u32 a, b, c, d;
+            u8 *r1, *r2, *r3;
             a=lut[src[0]]; b=lut[src[1]]; c=lut[src[2]]; d=lut[src[3]];
             dest[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
             dest[1] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
             src += 4;
-            a=lut[src[stride-4]]; b=lut[src[stride-3]]; c=lut[src[stride-2]]; d=lut[src[stride-1]];
+            r1 = src + stride;
+            r2 = r1 + stride;
+            r3 = r2 + stride;
+            a=lut[r1[-4]]; b=lut[r1[-3]]; c=lut[r1[-2]]; d=lut[r1[-1]];
             dest[2] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
             dest[3] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
-            src += stride;
-            a=lut[src[stride-4]]; b=lut[src[stride-3]]; c=lut[src[stride-2]]; d=lut[src[stride-1]];
+            a=lut[r2[-4]]; b=lut[r2[-3]]; c=lut[r2[-2]]; d=lut[r2[-1]];
             dest[4] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
             dest[5] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
-            src += stride;
-            a=lut[src[stride-4]]; b=lut[src[stride-3]]; c=lut[src[stride-2]]; d=lut[src[stride-1]];
+            a=lut[r3[-4]]; b=lut[r3[-3]]; c=lut[r3[-2]]; d=lut[r3[-1]];
             dest[6] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
             dest[7] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
-            src += stride;
-            src -= stride * 3;
+            src = r3 + stride - 4 - stride * 4 + 4;
             dest += 16;
         }
-        src += stride * 4 - stride;
+        src += stride * 3;
         dest += extra * 16;
         src += arg0[3] - arg1[1];
     }
@@ -28838,18 +28847,18 @@ void fn_8026B588(f64 *arg0, f64 *arg1, f64 *mtx) {
         for (j = 0; j < 8; j++) {
             sum = lbl_803D1640[0];
             for (k = 0; k < 8; k++) {
-                sum += mtx[k * 8 + j] * arg0[i * 8 + k];
+                sum += mtx[j + k * 8] * arg0[k + i * 8];
             }
-            tmp[i * 8 + j] = sum;
+            tmp[j + i * 8] = sum;
         }
     }
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 8; j++) {
             sum = lbl_803D1640[0];
             for (k = 0; k < 8; k++) {
-                sum += mtx[k * 8 + j] * tmp[k * 8 + i];
+                sum += mtx[j + k * 8] * tmp[i + k * 8];
             }
-            arg1[j * 8 + i] = sum;
+            arg1[i + j * 8] = sum;
         }
     }
 }
@@ -45434,7 +45443,10 @@ u8 *p=(u8*)name;
 for(;n>0;n--,p++) {u8 c=*p; if((u8)(c-'a')<=25U) *p=c-32;}
 }
 if(fn_8028BF1C((s32)name,0)) return NULL;
-index=CriFindFreeSlot8028C014(base,count);
+{
+u8 *p=base;
+for(index=0;index<count;p+=0x34,index++) if(!M2C_FIELD(p,s8*,0x16)) break;
+}
 if(index>=count) return NULL;
 count=index*0x34;
 entry=base+count;
@@ -45443,7 +45455,12 @@ fn_80249920((s32)(entry+0x16),9,(s32)name,8);
 M2C_FIELD(entry,s32*,0)=value;
 M2C_FIELD(entry,s32*,0x20)=0;
 memset(entry+0x24,0,8);
-work=CriWork8028C014(index);
+{
+s32 n=M2C_FIELD(lbl_80570108,s32*,8);
+s32 c=M2C_FIELD(lbl_80570108,s32*,12);
+if(index<0 || index>n) work=NULL;
+else work=M2C_FIELD(lbl_80570108,u8**,0x28)+n*0x34+index*(c*0x30+0x18);
+}
 if(!work) {
 if(entry) memset(entry,0,0x34);
 if(entry==M2C_FIELD(lbl_80570108,u8**,0x2C)) M2C_FIELD(lbl_80570108,u8**,0x2C)=NULL;
