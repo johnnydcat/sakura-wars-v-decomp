@@ -148,11 +148,6 @@ typedef struct HookState {
 
 extern HookState lbl_80460E38;
 
-static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
-static HookCallback lbl_804611A0[8];
-static s32 s_running[8];
-static s32 s_counts[8];
 
 static inline void HookReport(HookState *state, const u8 *message) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
