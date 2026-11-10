@@ -21,8 +21,10 @@ inline void *operator new(unsigned long, void *p) { return p; }
 struct FadeInit80293760 : Fade80294480 {
     FadeInit80293760() {
         extern const f32 lbl_80574FB0;
-        start = end = lbl_80574FB0;
-        max = cur = 0;
+        start = lbl_80574FB0;
+        end = lbl_80574FB0;
+        max = 0;
+        cur = 0;
     }
 };
 struct FadePair80293760 { FadeInit80293760 values[2]; };
