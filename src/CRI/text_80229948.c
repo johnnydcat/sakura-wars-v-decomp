@@ -15072,7 +15072,6 @@ void fn_80247580(void) {
     fn_80247514();
 }
 
-typedef union { s32 v; s32 a[1]; u8 big[0x1000]; } Count80461348;
 #pragma optimization_level 0
 #pragma peephole on
 void fn_80247584(void) {
@@ -30301,7 +30300,7 @@ extern "C" s32 fn_8026E334(const void *arg0) {
     s32 b;
     void *vt;
     s32 ofs;
-    struct Res8026E334 { s32 value; } result;
+    register struct Res8026E334 { s32 value; } result;
 
     self = arg0;
     obj = lbl_8047726C[0];
