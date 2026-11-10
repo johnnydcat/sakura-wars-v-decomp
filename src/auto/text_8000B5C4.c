@@ -19624,9 +19624,7 @@ static inline void SetEmitPos_80031CF8(void *obj, void *src) {
 
 #pragma push
 #pragma cplusplus on
-#pragma opt_lifetimes off
 #pragma cplusplus on
-#pragma opt_propagation off
 extern "C" void fn_80031CF8(void *arg0) {
  s32 fn_80381544(f32);
  f32 fn_8039DFA8(s32);
@@ -19639,7 +19637,6 @@ extern "C" void fn_80031CF8(void *arg0) {
  void *obj;
  f32 r;
  u32 flags;
- f32 *d;
  flags = M2C_FIELD(arg0, u32*, 0);
  if ((flags & 0x40000000) || !(flags & 0x10000000)) {
   return;
@@ -19662,8 +19659,7 @@ extern "C" void fn_80031CF8(void *arg0) {
   c = fn_8039DFF4(ang);
   M2C_FIELD(obj, f32*, 0x9C) = fn_8039DFA8(ang);
   M2C_FIELD(obj, f32*, 0xA0) = c;
-  d = M2C_FIELD(arg0, f32**, 0x2C);
-  SetVec4_80046DF0((f32*)((u8*)obj + 0xAC), M2C_FIELD(arg0, f32*, 0x30), ReadSwapF32(d), ReadSwapF32(d + 1), M2C_FIELD(arg0, f32*, 0x38));
+  SetEmitPos_80031CF8(obj, arg0);
   fn_803A1010((u8*)obj + 0x7C, (u8*)arg0 + 0x3C);
 #pragma pop
 }
@@ -26688,12 +26684,12 @@ curve=*(f32*)&u0;
 if(lbl_80571360==curve) {
 M2C_FIELD(arg0,Vec4_80048EF0 *,0x30)=M2C_FIELD(arg0,Vec4_80048EF0 *,0x50); return;
 }
-v3=M2C_FIELD(p,f32 *,0x14); u3=__lwbrx(&v3,0); curve=*(f32*)&u3;
+v3=M2C_FIELD(p,f32 *,0x14); index=__lwbrx(&v3,0); u3=index; curve=*(f32*)&u3;
 mode=M2C_FIELD(p,u32 *,0x18);
-v2=rawf; u2=__lwbrx(&v2,0); duration=*(f32*)&u2;
+v2=rawf; index=__lwbrx(&v2,0); u2=index; duration=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0);
-p=M2C_FIELD(p,u32 *,0xC);
-fn_800232F0(arg0,ABDA_SWAP32(p),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
+raw=M2C_FIELD(p,u32 *,0xC);
+fn_800232F0(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),*(f32*)&u1-remain,duration,curve);
 fn_803A0F2C((u8*)arg0+0x30,(u8*)arg0+0x40,(u8*)arg0+0x50);
 }
 }
