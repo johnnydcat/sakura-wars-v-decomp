@@ -2,6 +2,9 @@
 #include "common.h"
 typedef void *Arg8037E640;
 typedef const s32 S32_80439B48;
+extern s32 lbl_805709D4;
+extern s32 lbl_805709D8;
+static inline void ResetScroll8036888C(void) { lbl_805709D8 = 0; lbl_805709D4 = 0; }
 
 
 typedef struct { u32 words[20]; } PadExtension80;
@@ -1322,10 +1325,12 @@ void *fn_80372FA8(void);
 M2C_UNK fn_8039F0F0(void *, ...);
 extern u8 lbl_803D89E0[];
 extern u32 lbl_805709D0;
-s32 y=arg2;
-s32 size=M2C_FIELD(arg0,s32 *,0x204);
+s32 y;
+s32 size;
 s32 indent;
 void *info;
+y=arg2;
+size=M2C_FIELD(arg0,s32 *,0x204);
 rect[0]=x;rect[1]=y;rect[2]=size*24;rect[3]=size*4;
 info=fn_80372FA8();
 indent=M2C_FIELD(arg0,s32 *,0x204)*4;
@@ -1437,9 +1442,10 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1F4), u64 *, 0x60) & 0xA00) {
                 if (M2C_FIELD(arg0, s32 *, 0x214) != 0) {
                     f = lbl_805756A8;
+                    count = 0;
                     M2C_FIELD(arg0, s32 *, 0x214)--;
-                    lbl_805709D8 = 0;
-                    lbl_805709D4 = 0;
+                    lbl_805709D8 = count;
+                    lbl_805709D4 = count;
                     M2C_FIELD(arg0, f32 *, 0x218) = f;
                 }
             }
@@ -1750,11 +1756,11 @@ void fn_8036989C(void) {
 typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
 void fn_803698A0(void *arg0, u8 *arg1) {
 M2C_UNK fn_80387F80(void *); void fn_80369D3C(void *,s32); void fn_80369BD8(void *,const void *); void fn_80369B04(s32,s32); void fn_80369B1C(s32,s32); M2C_UNK fn_80369C7C(void *,f32,f32);
-extern const f32 lbl_803D8D38[3][4]; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
-const f32 (*colors)[4]=lbl_803D8D38;
+extern const u8 lbl_803D8D38[48]; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
+const u8 *colors=lbl_803D8D38;
 M2C_FIELD(arg0,s32 *,0)=0x54494C48;M2C_FIELD(arg0,u32 *,4)&=~0x20000000;
 fn_80387F80((u8 *)arg0+0x3C);fn_80369D3C(arg0,2);
-fn_80369BD8(arg0,colors[0]);fn_80369B04((s32)arg0,(s32)colors[1]);fn_80369B1C((s32)arg0,(s32)colors[2]);fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
+fn_80369BD8(arg0,colors);fn_80369B04((s32)arg0,(s32)(colors+0x10));fn_80369B1C((s32)arg0,(s32)(colors+0x20));fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
 }
 #pragma global_optimizer reset
 void fn_80369938(void *arg0, const f32 *arg1, const f32 *arg2) {
@@ -6652,12 +6658,9 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    t = (t * farg0) + x;
-    out[0] = t;
-    t = (sp8[1] * farg0) + y;
-    out[1] = t;
-    t = (sp8[2] * farg0) + z;
-    out[2] = t;
+    out[0] = (t * farg0) + x;
+    out[1] = (sp8[1] * farg0) + y;
+    out[2] = (sp8[2] * farg0) + z;
 }
 
 #pragma use_lmw_stmw on
@@ -12260,8 +12263,7 @@ s32 a,b,size,absolute;
 char *out;
 n=0;
 while(n<=16 && (s8)(ch=((char*)arg2)[n])!=0 && (s8)ch!='+'){
-buf[n]=ch;
-n++;
+*(buf+n++)=ch;
 }
 if(n>16){*(char**)arg1=NULL;return -1;}
 if(((char*)arg2)[n]==0){
@@ -12777,10 +12779,12 @@ void fn_8037D88C(s32 arg0, s32 arg1) {
         M2C_FIELD(node, u32 *, 0x28)--;
         return;
     }
-    block = M2C_FIELD(node, u8 **, 0xC);
-    M2C_FIELD(node, u32 *, 0) = magic & 0x7FFFFFFF;
-    if (block != NULL) {
-        M2C_FIELD(block, u8 **, 0x8) = M2C_FIELD(node, u8 **, 0x8);
+    {
+        u8 *prev = M2C_FIELD(node, u8 **, 0xC);
+        M2C_FIELD(node, u32 *, 0) = magic & 0x7FFFFFFF;
+        if (prev != NULL) {
+            M2C_FIELD(prev, u8 **, 0x8) = M2C_FIELD(node, u8 **, 0x8);
+        }
     }
     block = M2C_FIELD(node, u8 **, 0x8);
     if (block != NULL) {
@@ -16329,13 +16333,11 @@ result=0;
 if(!mesh) return 0;
 nearest=lbl_80575870;
 for(u32 j=0;j<(u32)M2C_FIELD(arg1,s16*,0);j++){
-u16 *pair=M2C_FIELD(arg1,u16**,4)+j*2;
-dstIndex=pair[1];
-u32 d=(u16)__lhbrx(&dstIndex,0);
 u32 *out; u32 *in;
+dstIndex=(M2C_FIELD(arg1,u16**,4)+j*2)[1];
+u32 d=(u16)__lhbrx(&dstIndex,0);
 srcIndex=M2C_FIELD(arg1,u16**,4)[j*2];
-u32 s=(u16)__lhbrx(&srcIndex,0);
-in=(u32*)((u8*)arg2+s*48);
+in=(u32*)((u8*)arg2+(u16)__lhbrx(&srcIndex,0)*48);
 out=(u32*)(lbl_8056CF70+d*48);
 M2C_FIELD(out,u32*,0)=M2C_FIELD(in,u32*,0);
 M2C_FIELD(out,u32*,4)=M2C_FIELD(in,u32*,4);
