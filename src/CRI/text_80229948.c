@@ -2,7 +2,6 @@
 #include "common.h"
 typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
-static inline s64 criAdd64(s64 a, s64 b) { return a + b; }
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
 #pragma push
@@ -31875,9 +31874,10 @@ if(!CriTryAdxFour7169C((u8*)arg0,arg1,arg2,&l0,&l1,&l2,&l3)) {
 arg0=(s32)CriScanMpeg7169C((u8*)arg0,arg1,&header);
 if(arg0) {
 CriAudioHeader7169C *dst=&lbl_804769B8;
-s32 zero=0;
+s32 zero;
 M2C_FIELD(arg2,u8*,0x28)=lbl_803D1850[header.mode];
 M2C_FIELD(arg2,s32*,0x2c)=lbl_803D1860[header.rate];
+zero=0;
 M2C_FIELD(arg2,s32*,12)=zero;
 *dst=header;
 }
