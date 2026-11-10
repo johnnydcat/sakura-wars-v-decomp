@@ -3475,7 +3475,7 @@ s32 fn_802BECB0(void) {
     u16 *v = (u16 *)(base + 0x100);
     u8 *e = (u8 *)(base + 0x106);
     u8 *p = buf;
-    s32 n;
+    struct {s32 value;} count;
     u32 crc;
     u16 x0=v[0];
     u16 x1=v[3];
@@ -3509,8 +3509,8 @@ s32 fn_802BECB0(void) {
         fn_802BEBD0();
     }
     crc = -1;
- n=28;
-    while (--n >= 0) {
+ count.value=28;
+    while (--count.value >= 0) {
         crc = (crc >> 8) ^ base[(u8)crc ^ *p++];
     }
     return crc ^ -1;
@@ -7456,19 +7456,20 @@ s32 fn_802CD480(void) {
     void fn_802E475C(u8, s32, void *);
     void fn_802D33E0(s32, ...);
     extern char lbl_804194A8[];
+    u8 (*offset)[0x60];
     u8 *base = lbl_804AA480;
     void (*cb)(s32, u8);
     s16 data[5];
     s32 level;
-    struct Device {u8 *p;} device;
+    u8 *dev;
     s32 i;
 
     if (base[0x6E7]) {
-        for (i = 0; i < 16; i++) {
-            device.p = WudGetDev802C(i);
-            if (device.p[0x59] == 8) {
+        for (i = 0, offset = 0; i < 16; i++, offset++) {
+            dev = WudGetDev802COfs(i, (s32)offset);
+            if (dev[0x59] == 8) {
                 *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
-                fn_802E475C(lbl_804AA480[0x70A], (s32)(device.p + 0x40), data);
+                fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
                 return 14;
             }
         }
