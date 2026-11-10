@@ -34427,7 +34427,6 @@ void fn_801CAC58(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
 }
 
-#pragma global_optimizer off
 s32 fn_801CAD48(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
 void fn_80174E00(void*,s32);M2C_UNK fn_80174E6C(void*,s32);void fn_80175364(void*,s32);void fn_8006063C(void*,void*);
 s32 fn_80175AB8(void*,s32,void*,void*,void*,s32);
