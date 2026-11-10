@@ -3136,8 +3136,11 @@ v=fn_80362980(lbl_805709A0); b=lbl_803BFF90; b.y=lbl_80572F8C; fn_8039E3D0(v,v,&
 }
 fn_8036B788(M2C_FIELD(arg0,void **,0x368));
 fn_80362968(lbl_805709A0);
-mgr=lbl_805709A0; fn_80362BB0(mgr);
-M2C_FIELD(M2C_FIELD(mgr,void **,0x120),u16 *,0x42)=(u64)saved & 0xFFFFULL;
+{
+u32 restore=(u32)lbl_805709A0;
+fn_80362BB0((void *)restore);
+M2C_FIELD(M2C_FIELD((void *)restore,void **,0x120),u16 *,0x42)=(u64)saved & 0xFFFFULL;
+}
 }
 if(M2C_FIELD(arg0,void **,0x36C)) { fn_8001A974(M2C_FIELD(arg0,void **,0x36C)); fn_8001AAF0(M2C_FIELD(arg0,void **,0x36C)); }
 fn_8000FC40();
@@ -3596,7 +3599,9 @@ for(i=0,offset=0;i<count;p++,offset+=4,i++) {
 }
 #pragma opt_loop_invariants reset
 #pragma global_optimizer reset
+#pragma push
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
     f32 fn_803819B8(s32, s32);
     extern char lbl_803BFFA0[];
@@ -3618,7 +3623,7 @@ void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
         div /= 10;
     }
 }
-#pragma opt_lifetimes reset
+#pragma pop
 void fn_80151C38(void *arg0) {
     s32 off;
     s32 i;
@@ -4194,17 +4199,20 @@ case 4: ((SoundIface*)((u8*)arg0+0x34))->play(109); break;
 }
 #pragma optimization_level 3
 extern "C" Ret80153488 fn_80153488(void *arg0, s32 arg1) {
+    s32 id;
     switch (arg1) {
     case 0:
-        return (Ret80153488)((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
+        return ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
     case 1:
-        return (Ret80153488)((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
+        return ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
     case 2:
-        return (Ret80153488)((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
+        return ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
     case 3:
-        return (Ret80153488)((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
+        return ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
     case 4:
-        return (Ret80153488)((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
+        return ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
+    default:
+        return id;
     }
 }
 #pragma optimization_level reset
