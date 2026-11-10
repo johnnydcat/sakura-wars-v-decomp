@@ -9214,15 +9214,14 @@ s32 fn_802EE324(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_802EE3EC(s32);
     extern u8 lbl_804DBB98[];
     BteSearchUuid uuid;
-    u8 *base = lbl_804DBB98;
-    if (base[0x380] != 0) return 0x10;
+    if (lbl_804DBB98[0x380] != 0) return 0x10;
     uuid.size = 2;
     uuid.uuid = 0x1124;
-    M2C_FIELD(base, s32 *, 0x388) = arg1;
+    *(s32 *)(lbl_804DBB98 + 0x388) = arg1;
     fn_802FD69C((void *)arg1, arg2, 1, &uuid, 0, 0);
-    if ((u8)fn_802FDA14(arg0, arg1, (s32)&fn_802EE3EC) != 0) {
-        M2C_FIELD(base, s32 *, 0x384) = arg3;
-        base[0x380] = 1;
+    if ((u8)fn_802FDA14(arg0, arg1, (s32)fn_802EE3EC)) {
+        *(s32 *)(lbl_804DBB98 + 0x384) = arg3;
+        lbl_804DBB98[0x380] = 1;
         return 0;
     }
     return 3;
@@ -10300,7 +10299,8 @@ void fn_802F2100(void*,u32,void*);
 void fn_802F2268();
 void fn_802F24AC(void*,u32,void*);
 typedef const void *Arg802F2684;
-void fn_802F2684(void*,u32,Arg802F2684);
+typedef void *Self802F2684;
+void fn_802F2684(Self802F2684,u32,Arg802F2684);
 void fn_802F2A4C(void*,u32,void*);
 void fn_802F2CA8(void*,u32,void*);
 void fn_802F2E8C(void*,u32,void*);
@@ -15475,7 +15475,7 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
  void fn_80302CB4(u32,void*);
  extern u8 lbl_804DCBA0[];
  extern u8 lbl_8041F910[];
- u8 *d;
+ SdpInitDatabase *db = arg0;
  BteSearchUuid *src;
  u16 *src16;
  u16 i;
@@ -15484,19 +15484,19 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
   return 0;
  }
  memset(arg0,0,arg1);
- M2C_FIELD(arg0,s32*,0) = arg1 - 0x6c;
- M2C_FIELD(arg0,s32*,4) = arg1 - 0x6c;
- M2C_FIELD(arg0,s32*,8) = 0;
+ db->size = arg1 - 0x6c;
+ db->remaining = arg1 - 0x6c;
+ db->record = 0;
  M2C_FIELD(arg0,void**,0x68) = (u8*)arg0 + 0x6c;
  src = (BteSearchUuid*)arg3;
  for(i = 0; i < (u16)arg2; i++) {
-  ((SdpInitDatabase*)arg0)->uuids[i] = *src++;
+  db->uuids[i] = *src++;
  }
- M2C_FIELD(arg0,u16*,0xc) = arg2;
+ db->uuidCount = arg2;
  src16 = (u16*)arg5;
- for(i = 0; i < (u16)arg4; i++) ((SdpInitDatabase*)arg0)->attrs[i] = *src16++;
+ for(i = 0; i < (u16)arg4; i++) db->attrs[i] = *src16++;
  fn_80302CB4(arg4,arg0);
- M2C_FIELD(arg0,u16*,0x4c) = arg4;
+ db->attrCount = arg4;
  return 1;
 }
 #pragma pop
