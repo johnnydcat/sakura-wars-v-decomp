@@ -6,10 +6,13 @@ extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
 
 
+#pragma push
+#pragma dont_inline off
 static inline void SetHandler8036E(void *obj, void *fn, s32 ctx) {
  M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = fn;
  M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = ctx;
 }
+#pragma pop
 typedef struct { u32 words[20]; } PadExtension80;
 static inline f32 DeltaLenSq(const void *a, const void *b, f32 *delta) {
  const f32 *p=(const f32*)a,*q=(const f32*)b;
@@ -13384,12 +13387,13 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *p = (f32 *)arg1;
     f32 *a = (f32 *)arg2;
     f32 *b = (f32 *)arg3;
-    f32 t = (a[0] - p[0]) / (lbl_805757D8 * (b[0] - p[0]));
-    f32 c, w, f, scale, d, e;
-    c = lbl_805757DC;
-    w = lbl_805757EC - t;
-    f = lbl_805757F0;
-    scale = lbl_805757D0 - p[0x11];
+    f32 len = b[0] - p[0];
+    f32 pos = a[0] - p[0];
+    f32 c = lbl_805757DC;
+    f32 w = lbl_805757EC - pos / (lbl_805757D8 * len);
+    f32 f = lbl_805757F0;
+    f32 scale = lbl_805757D0 - p[0x11];
+    f32 d, e;
 
     d = b[2] - p[2];
     e = a[2] - p[2];
