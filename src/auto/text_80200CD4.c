@@ -11,10 +11,6 @@ static Vec3_80200CD4 lbl_8040A188;
 static Vec3_80200CD4 lbl_8040A194;
 static Vec3_80200CD4 lbl_8040A1A0;
 extern const Vec3_80200CD4 lbl_803C9750;
-static inline void CopyVec3_80200CD4(Vec3_80200CD4 *dst,const Vec3_80200CD4 *src) {
-s32 x=src->x,y=src->y,z=src->z;
-dst->y=y;dst->x=x;dst->z=z;
-}
 
 #pragma scheduling 750
 void fn_80200CD4(void) {
