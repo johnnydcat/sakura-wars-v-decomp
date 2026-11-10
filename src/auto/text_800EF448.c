@@ -1,6 +1,7 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+typedef f32 F32_8057267C;
 typedef const f32 F32_80572BC8;
 typedef const f32 F32_80572BCC;
 typedef struct Data8012233C {
@@ -33836,9 +33837,7 @@ void fn_8012DDF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_propagation off
 void *fn_8012DE60(void *arg0) {
     extern u8 lbl_803FEF88[];
-    extern F32_80572BC8 lbl_80572BC8;
-    extern F32_80572BCC lbl_80572BCC;
-    extern const f32 lbl_80572BD0, lbl_80572BD4;
+    extern const f32 lbl_80572BC8, lbl_80572BCC, lbl_80572BD0, lbl_80572BD4;
     M2C_UNK fn_801A3E10();
     s32 fn_80186764(s32, s32, s32);
     s32 fn_8036A7EC(s32, s32);
