@@ -2047,12 +2047,6 @@ static inline s32 InitHeap_802A4860(void *obj, s32 *cursor, s32 end, s32 count) 
 }
 M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
 void fn_8029CC20(void*,s32,s32,s32);
-static inline void PoolInit_802A4860(u8 *pool, s32 start, s32 size, s32 elem) {
- s32 lock=(s32)(pool+0x10);
- fn_803519D0(lock);
- fn_8029CC20(pool,start,size,elem);
- fn_80351AB0(lock);
-}
 static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
   s32 start, next, size;
   s32 lock;
