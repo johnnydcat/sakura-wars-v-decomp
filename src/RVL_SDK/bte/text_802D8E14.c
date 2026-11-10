@@ -5996,8 +5996,6 @@ fn_802E5378(3,13,arg0,0);
 #pragma global_optimizer reset
 
 #pragma push
-#pragma opt_propagation off
-#pragma scheduling 7400
 void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
     extern u8 lbl_804D8ED8[];
     s32 fn_8021864C(void *, void *, s32);
