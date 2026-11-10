@@ -12865,11 +12865,6 @@ fn_802FB610(arg0,arg1,(s32)arg2,arg3);
 #pragma dont_inline reset
 
 #pragma optimization_level 3
-static inline void fn_802F7AE0_close(void *bd, u8 *p) {
-    void fn_802FB810();
-    void fn_802F84C4(void *, s32);
-    fn_802FB810(bd, p[0xD]);
-}
 #pragma dont_inline off
 void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041EC10[];
