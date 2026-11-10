@@ -3897,7 +3897,7 @@ void *fn_802E0C58(void *arg0) {
 #pragma dont_inline on
 #pragma global_optimizer off
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 750
 void *fn_802E0CF8(void *arg0) {
 M2C_UNK memset(void*,s32,s32); void *memcpy(void*,const void*,u32);
 u16 fn_802DFC58(void*); void *fn_802E0F58(void); s16 *fn_802E35DC(void*);
@@ -12979,6 +12979,8 @@ fn_802FB610(arg0,arg1,(s32)arg2,arg3);
 #pragma dont_inline reset
 
 #pragma optimization_level 4
+#pragma push
+#pragma opt_lifetimes off
 void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041EC10[];
     void *fn_802F88B0();
@@ -12991,16 +12993,17 @@ void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (p == NULL) {
         if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x160);
     } else if (arg3 != 0) {
-        struct Status { u8 value; } st; st.value=0xE;
-        *(struct Status*)(p+0xE)=st;
-        fn_802FB810(arg0, p[0xD]);
-        fn_802F84C4(p, st.value);
+        s32 st = 0xE;
+        *(p+0xE) = (u8)st;
+        fn_802FB810(arg0, *(p+0xD));
+        fn_802F84C4(p, st);
     } else if (!(p[0x64] & 1)) {
         fn_802FB630(M2C_FIELD(p, s32 *, 0x6C), p[0xD], p + 0x5A);
     } else {
         if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x178);
     }
 }
+#pragma pop
 #pragma optimization_level 3
 #pragma push
 #pragma opt_common_subs off
@@ -13931,11 +13934,11 @@ if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void *)0x90003,lbl_8041F388,arg1);
 switch(arg1){
 case 5:case 8:
 fn_802FD120((u8 *)obj,3);
-fn_802FBA98((void *)obj,(M2C_FIELD(obj,u8 *,0x6c)=6,0));
+fn_802FBA98((void *)obj,(M2C_FIELD(obj,volatile u8 *,0x6c)=6,0));
 break;
 case 14:
 a=(u32)obj;
-M2C_FIELD(obj,u8 *,0x6c)=0;
+M2C_FIELD(obj,volatile u8 *,0x6c)=0;
 fn_802F7F64(a);
 break;
 case 3:
