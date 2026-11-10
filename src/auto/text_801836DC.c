@@ -31522,7 +31522,7 @@ extern const char lbl_803C4670[];
 extern s32 lbl_8056FF6C;
 extern s32 lbl_8056FF68;
 extern void *lbl_8056FF88;
-extern f32 lbl_8057386C;
+extern F32C801C lbl_8057386C;
 #pragma opt_strength_reduction off
 Variant v;
 s32 result;
