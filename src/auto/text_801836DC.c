@@ -264,10 +264,11 @@ static inline u8 *Motion_Part(const void *set, u8 index) {
 }
 static inline void Motion_SegApplyFloats(const void *actor, const void *seg) {
     M2C_UNK fn_8038DC5C(void *, s32, f32);
+    s32 off;
     s32 i;
     if (M2C_FIELD(seg, s32 *, 0) != 0) {
-        for (i = 0; i < 2; i++) {
-            fn_8038DC5C(M2C_FIELD(seg, u8 **, 0) + 0x40, i, ((f32 *)(M2C_FIELD(actor, u8 **, 0x238) + 0x3A8))[i]);
+        for (i = 0, off = 0; i < 2; i++, off += 4) {
+            fn_8038DC5C(M2C_FIELD(seg, u8 **, 0) + 0x40, i, *(f32 *)(M2C_FIELD(actor, u8 **, 0x238) + off + 0x3A8));
         }
     }
 }
