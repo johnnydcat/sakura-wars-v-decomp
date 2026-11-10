@@ -1202,9 +1202,10 @@ void fn_802D9FD8(void *arg0){
  M2C_UNK fn_802D92C0(s32);
  s16 *p=fn_802D5A20(0x110);
  if(p){*p=0x207;fn_802D92C0((s32)p);}
- M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(M2C_FIELD(arg0,s32*,0x108)=0,(u8*)arg0+8));
+  M2C_FIELD(arg0,s32*,0x108)=0;
+ M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
 }
- #pragma push
+  #pragma push
  #pragma global_optimizer on
 void fn_802DA03C(void *arg0) {
 void *fn_802FDAFC(void*,u16,void*);void *fn_802FDAD4(void**,u32);
