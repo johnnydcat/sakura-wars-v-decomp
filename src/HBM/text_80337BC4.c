@@ -40,7 +40,6 @@ OSRestoreInterrupts(irq);
 typedef struct { f32 fine[100]; f32 octave[12]; f32 semitone[12]; f32 negative[128]; } PitchTables;
 #include "stdarg.h"
 static inline f32 PitchLookup(const f32 *table, s32 index) { return table[index]; }
-static inline s32 PitchValueA3A0(void *arg0) { return M2C_FIELD(arg0, s32 *, 0x28) / 65536; }
 extern const u8 lbl_803D8570[40];
 typedef struct EnvelopeState { u8 pad0[8]; u8 *owner; u8 channel, voice; u8 padE[0x22]; u32 state; s32 value, position, step, decay, sustain, release; } EnvelopeState;
 
@@ -1385,6 +1384,7 @@ void fn_8033A300(SeqTrack *arg0) {
     fn_803388A0(arg0->unk4, arg0->unk8->unkEC[arg0->unkC]);
 }
 
+#pragma optimization_level 3
 #pragma dont_inline on
 #pragma opt_propagation off
 #pragma opt_common_subs off
@@ -1415,6 +1415,7 @@ return lbl_803D8558[0];
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma dont_inline reset
+#pragma optimization_level reset
 
 #pragma push
 #pragma sdata2_threshold 0
