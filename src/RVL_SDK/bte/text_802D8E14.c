@@ -11407,7 +11407,7 @@ void fn_802F3EBC(u16 arg0) {
 #pragma push
 #pragma global_optimizer on
 #pragma opt_lifetimes off
-#pragma opt_common_subs off
+#pragma opt_propagation off
 void *fn_802F3ED0(u8 *arg0) {
     void *memcpy(void *, const void *, u32);
     void *fn_802F55A4(u32);
@@ -17125,12 +17125,12 @@ void fn_80301DC8(ConnEntry *conn) {
 
 #pragma scheduling on
 #pragma opt_store_scheduling off
-u8 *fn_80301E00(u8 *arg0,u16 *arg1,u16 arg2) {
+u8 *fn_80301E00(u8 *arg0,Arg80301E00 *arg1,u16 arg2) {
  u8 *p; u16 length; u16 i;
  if(arg1) length=arg2*3; else length=5;
  if(length>255) {arg0[0]=0x36;p=arg0+3;arg0[1]=length>>8;arg0[2]=length;}
  else {arg0[1]=length;p=arg0+2;arg0[0]=0x35;}
- if(!arg1) {p[0]=10;p[2]=p[1]=0;p[4]=p[3]=255;p+=5;}
+ if(!arg1) {p[0]=10;p[1]=0;p[2]=0;p[3]=255;p[4]=255;p+=5;}
  else {for(i=0;i<arg2;i++) {p[0]=9;p[1]=*arg1>>8;p[2]=*arg1++;p+=3;}}
  return p;
 }
