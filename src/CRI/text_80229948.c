@@ -42939,13 +42939,13 @@ s32 fn_80287828(void) {
 #pragma peephole off
 #pragma opt_common_subs off
 void fn_80287830(void) {
-    extern Unk8048A038 lbl_8048A038;
+    extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
-    Unk8048A038 *p = &lbl_8048A038;
+    Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
 Unk8048A038 *state;
 
@@ -42966,17 +42966,17 @@ state=p;
 }
 #pragma pop
 void fn_802878BC(void) {
-    extern Unk8048A038 lbl_8048A038;
+    extern u8 lbl_8048A038[];
     void fn_80287E6C(void);
     void fn_80287CB4(void);
     void fn_8028906C(void);
 
-    if (M2C_FIELD(&lbl_8048A038, s32 *, 0) > 0) {
+    if (M2C_FIELD(lbl_8048A038, s32 *, 0) > 0) {
         fn_80287E6C();
         fn_80287CB4();
         fn_8028906C();
         fn_8024BC70();
-        M2C_FIELD(&lbl_8048A038, s32 *, 0) -= 1;
+        M2C_FIELD(lbl_8048A038, s32 *, 0) -= 1;
     }
 }
 
