@@ -12068,8 +12068,11 @@ if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-u32 value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value&~15)|(arg3&15);
+struct { u32 v; } off;
+u32 value;
+off.v=(id+0xB0)*4;
+value=*(u32*)((u8*)lbl_8056FF68+off.v);
+if(!lbl_8056FF6C)*(u32*)((u8*)lbl_8056FF68+off.v)=(value&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -17844,9 +17847,14 @@ s32 rot[4];
 struct Quat offset,t0,t1,t2;
 struct Quat trans1,scale1,trans2,scale2,scale3;
 f32 length,radius,alpha;
-u8 *part=(u8*)lbl_8056FFBC+0x2f88;
-f32 *angles=(f32*)((u8*)lbl_8056FFBC+0x2fac);
+void *base;
+u8 *part;
+f32 *angles;
 void *m;
+base=lbl_8056FFBC;
+part=(u8*)base+0x2f88;
+angles=(f32*)((u8*)base+0x2fac);
+base=0;
 fn_803A1240(&t0,(s32)part+0x10,(s32)part);
 direction=t0;
 length=fn_803A1194(&direction);
@@ -17856,7 +17864,7 @@ fn_803A12B0(&t1,&direction,lbl_805735B0*length);
 offset=t1;
 ((void(*)(void*,void*,void*))fn_803A11D0)(&t2,part,&offset);
 center=t2;
-fn_800B3EF0(rot,*angles++,*angles++,*angles);
+fn_800B3EF0(rot,angles[0],angles[1],angles[2]);
 fn_8039E28C((s32)mat);fn_8039E544((s32)mat,&center);
 fn_8039EA48((s32)mat,(s32)mat,rot[0],rot[1],rot[2]);
 m=(u8*)arg0+0xa4;
@@ -18675,7 +18683,6 @@ void *fn_801A8EBC(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 type;
     u32 group;
-    void *self;
     s32 enabled;
     void *player;
     s32 st;
@@ -18688,23 +18695,22 @@ void *fn_801A8EBC(void *arg0) {
     type = M2C_FIELD(arg0, s32 *, 0x94);
     enabled = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
     group = M2C_FIELD(arg0, u32 *, 0x454);
-    self = arg0;
     if (player == arg0) return NULL;
     if (fn_801A9228(8) != 0) return NULL;
-    st = fn_8019F8C0((char *)self + 0x34);
+    st = fn_8019F8C0((char *)arg0 + 0x34);
     if (enabled == 0) return NULL;
     if (st == 5 && type == 4) return NULL;
     if (type == 7) return NULL;
-    if (!isUnset(M2C_FIELD(self, s32 *, 0x94)) && type != 0x69) return NULL;
-    if (M2C_FIELD(self, u32 *, 0xA4) & 0x01000000) return NULL;
+    if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94)) && type != 0x69) return NULL;
+    if (M2C_FIELD(arg0, u32 *, 0xA4) & 0x01000000) return NULL;
     if (!(M2C_FIELD(player, u32 *, 0xA4) & 0x04000000)) return NULL;
     if (group != M2C_FIELD(player, u32 *, 0x454)) return NULL;
-    flags = M2C_FIELD(self, u32 *, 0xAC);
+    flags = M2C_FIELD(arg0, u32 *, 0xAC);
     if (flags & 4) return NULL;
     if (flags & 8) return NULL;
     if (flags & 0x800) return NULL;
     if (flags & 0x1000) return NULL;
-    if (Actor_CanPair(self, player) == 0) return NULL;
+    if (Actor_CanPair(arg0, player) == 0) return NULL;
     found = NULL;
     {
         void **list;
@@ -18713,7 +18719,7 @@ void *fn_801A8EBC(void *arg0) {
         void *e;
         n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         list = (void **)((char *)lbl_8056FFBC + 0x228);
-        if (isUnset(M2C_FIELD(self, s32 *, 0x94))) {
+        if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
             for (i = 0; i < n; i++, list++) {
                 e = *list;
                 if ((M2C_FIELD(e, u32 *, 0xA4) & 0x01000000) && isUnset(M2C_FIELD(e, s32 *, 0x94))
@@ -28087,8 +28093,9 @@ Ret801BC2B8 fn_801BC2B8(void *arg0, s32 arg1) {
             fn_801CBD98(arg0);
         }
         break;
+    default:
+        return;
     }
-    return;
 }
 
 void fn_801BC388(void *arg0, s32 arg1) {
@@ -29656,13 +29663,13 @@ void fn_801BFC14(s32 arg0) {
     void fn_801A5B18(void *, s32, s32, s32, s32, f32);
     extern void *lbl_8056FFBC;
     extern const f32 lbl_80573830;
-    u32 count;
     void *self;
     void *p;
     void *obj;
     u32 i;
     u8 *ptr;
     void *e;
+    u32 count;
     s32 state;
     BOOL is0;
 
@@ -34140,6 +34147,7 @@ lift=M2C_FIELD(actor,f32*,0x264);M2C_FIELD(lbl_8056FFBC,f32*,0x78)-=lift;
 if(fn_801CA40C(actor,(f32*)((u8*)lbl_8056FFBC+0x74))){fn_80174E6C(capsule,-1);fn_80174E6C(ray,-1);fn_80174E6C(query,-1);return 0;}
 fn_80174E6C(capsule,-1);fn_80174E6C(ray,-1);fn_80174E6C(query,-1);return 1;
 }
+#pragma scheduling reset
 #pragma push
 #pragma opt_common_subs off
 s32 fn_801CA40C(const void *arg0, const f32 *arg1) {
