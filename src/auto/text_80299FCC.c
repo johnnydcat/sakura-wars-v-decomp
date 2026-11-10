@@ -3872,9 +3872,10 @@ extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_8029F7C0((u8 *) arg0 + 0x110, arg1, arg2, temp, arg3);
 }
 
+#pragma cplusplus off
 #pragma dont_inline on
 #pragma opt_common_subs off
-extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
     fn_8029FA60((u8 *) arg0 + 0x110, arg1, arg2);
@@ -3885,6 +3886,7 @@ extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
 }
 #pragma opt_common_subs reset
 #pragma dont_inline off
+#pragma cplusplus on
 extern "C" void fn_802A0AC0(FxObj *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, void **, 0x28C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x27C) = arg2;
