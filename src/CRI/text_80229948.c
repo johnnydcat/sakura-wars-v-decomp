@@ -16021,6 +16021,16 @@ struct ThreadState80249608 { s32 w[5]; s32 state; };
 static inline s32 *ThreadStatePtr80249608(volatile s32 *p) { return (s32 *) ((volatile s32 *) p + 4); }
 static inline s32 ThreadStateState80249608(struct ThreadState80249608 *t) { return t->state; }
 static inline volatile struct ThreadState80249608 *CriSettingsPtr80249608(volatile s32 *p) { return (volatile struct ThreadState80249608 *) (p + 4); }
+static inline void CriSignal80249608(struct ThreadState80249608 *t, s32 *p) {
+    s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_803546C0(s32,s32);
+    extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
+    s32 enabled;
+    if (t->state == 0x10) return;
+    enabled = OSDisableInterrupts(); OSDisableScheduler();
+    p[0x70/4] = 1; fn_803546C0(lbl_8046A1C0[0], lbl_8046A1C4[0]); p[0x70/4] = 0;
+    OSEnableScheduler(); OSRestoreInterrupts(enabled);
+}
 #pragma global_optimizer off
 void fn_80249608(void) {
  extern volatile s32 lbl_80462198[];
@@ -25647,31 +25657,35 @@ void fn_8025DC58(void) {
     extern u8 lbl_80472390[];
     u8 *base;
     u8 *tbl;
+    u8 *self;
+    u8 *first;
 
-    base = lbl_80472390;
     tbl = lbl_803D1550;
-    *(u8 **) (base + 0x1630) = &base[0x730];
-    *(u8 **) (base + 0x1634) = &base[0x930];
-    *(u8 **) (base + 0x1638) = &base[0x9B0];
-    *(u8 **) (base + 0x163C) = &base[0xAB0];
-    *(u8 **) (base + 0x1640) = &base[0xAF0];
-    *(u8 **) (base + 0x1644) = &base[0xBF0];
-    *(u8 **) (base + 0x660) = &base[0x668];
-    *(u8 **) (base + 0x6A8) = &base[0x6B0];
-    *(u8 **) (base + 0x510) = &base[0x518];
-    *(u8 **) (base + 0x618) = &base[0x620];
-    *(u8 **) (base + 0x1648) = (u8 *) (s32) base;
-    *(u8 **) (base + 0x400) = &base[0x408];
-    *(u8 **) (base + 0x488) = &base[0x490];
-    *(u8 **) (base + 0x164C) = &base[0xC30];
-    *(u8 **) (base + 0x1650) = &base[0x1030];
-    *(u8 **) (base + 0x1654) = (u8 *) (s32) tbl;
+    base = lbl_80472390;
+    first = tbl;
+    self = base;
+    *(u8 **) (base + 0x1630) = base + 0x730;
+    *(u8 **) (base + 0x1634) = base + 0x930;
+    *(u8 **) (base + 0x1638) = base + 0x9B0;
+    *(u8 **) (base + 0x163C) = base + 0xAB0;
+    *(u8 **) (base + 0x1640) = base + 0xAF0;
+    *(u8 **) (base + 0x1644) = base + 0xBF0;
+    *(u8 **) (base + 0x660) = base + 0x668;
+    *(u8 **) (base + 0x6A8) = base + 0x6B0;
+    *(u8 **) (base + 0x510) = base + 0x518;
+    *(u8 **) (base + 0x618) = base + 0x620;
+    *(u8 **) (base + 0x1648) = self;
+    *(u8 **) (base + 0x400) = base + 0x408;
+    *(u8 **) (base + 0x488) = base + 0x490;
+    *(u8 **) (base + 0x164C) = base + 0xC30;
+    *(u8 **) (base + 0x1650) = base + 0x1030;
+    *(u8 **) (base + 0x1654) = first;
     *(u8 **) (base + 0x1658) = tbl + 0x20;
     *(u8 **) (base + 0x165C) = tbl + 0x40;
     *(u8 **) (base + 0x1660) = tbl + 0x60;
     *(u8 **) (base + 0x1664) = tbl + 0x80;
     *(u8 **) (base + 0x1668) = tbl + 0xA0;
-    *(u8 **) (base + 0x166C) = &base[0x1430];
+    *(u8 **) (base + 0x166C) = base + 0x1430;
 }
 #pragma opt_lifetimes reset
 
@@ -25703,25 +25717,23 @@ void fn_8025DE08(void) {
     extern void fn_8026077C();
     extern void *lbl_80473A00[8];
     extern void *lbl_80473A20[8];
-    void **a = lbl_80473A00;
-    void **b = lbl_80473A20;
 
-    a[0] = fn_8025A3F0;
-    a[1] = fn_8025AD5C;
-    a[2] = fn_8025A8D0;
-    a[3] = fn_8025AF9C;
-    a[4] = fn_8025A3F0;
-    a[5] = fn_8025AD5C;
-    a[6] = fn_8025A8D0;
-    a[7] = fn_8025A8D0;
-    b[0] = fn_8025F81C;
-    b[1] = fn_80260324;
-    b[2] = fn_8025FE6C;
-    b[3] = fn_8026077C;
-    b[4] = fn_8025F81C;
-    b[5] = fn_80260324;
-    b[6] = fn_8025FE6C;
-    b[7] = fn_8025FE6C;
+    lbl_80473A00[0] = fn_8025A3F0;
+    lbl_80473A00[1] = fn_8025AD5C;
+    lbl_80473A00[2] = fn_8025A8D0;
+    lbl_80473A00[3] = fn_8025AF9C;
+    lbl_80473A00[4] = fn_8025A3F0;
+    lbl_80473A00[5] = fn_8025AD5C;
+    lbl_80473A00[6] = fn_8025A8D0;
+    lbl_80473A00[7] = fn_8025A8D0;
+    lbl_80473A20[0] = fn_8025F81C;
+    lbl_80473A20[1] = fn_80260324;
+    lbl_80473A20[2] = fn_8025FE6C;
+    lbl_80473A20[3] = fn_8026077C;
+    lbl_80473A20[4] = fn_8025F81C;
+    lbl_80473A20[5] = fn_80260324;
+    lbl_80473A20[6] = fn_8025FE6C;
+    lbl_80473A20[7] = fn_8025FE6C;
 }
 
 void fn_8025DEB8(void) {
