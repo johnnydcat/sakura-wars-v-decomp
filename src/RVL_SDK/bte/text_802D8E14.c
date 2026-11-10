@@ -958,7 +958,7 @@ void fn_802D997C(u8 *arg0) {
  } else fn_802E6624(arg0+8,0xB,data);
 }
 
-#pragma scheduling 604
+#pragma scheduling 7450
 void fn_802D9A50(u8 *arg0) {
   s32 fn_802E3890(s32);
   s32 fn_802E32C8(void*,void*,void*);
@@ -966,8 +966,8 @@ void fn_802D9A50(u8 *arg0) {
   void fn_802DA908(u8*);
   s32 *p;
   fn_802E3890(0);
+  M2C_FIELD(lbl_804D8AF8, s32*, 0) = M2C_FIELD(arg0, s32*, 0x18);
   p = (s32*)lbl_804D8AF8;
-  *p = M2C_FIELD(arg0, s32*, 0x18);
   p[2] = M2C_FIELD(arg0, s32*, 0x14);
   fn_802E32C8(arg0+8,fn_802DA878,fn_802DA908);
 }
@@ -6226,6 +6226,11 @@ return n;
 }
 #pragma push
 #pragma peephole off
+static inline BOOL fn_802E6084_isActive(s32 v) {
+    if (v >= 7) return FALSE;
+    if (v >= 2) return TRUE;
+    return FALSE;
+}
 s32 fn_802E6084(void) {
 extern u8 lbl_804D8ED8[];
 u8 *p=lbl_804D8ED8;
@@ -8541,23 +8546,23 @@ s32 fn_802ECA8C(s32 arg0, u16 arg1) {
 #pragma opt_lifetimes off
 #pragma scheduling 604
 #pragma scheduling 604
+#pragma scheduling 750
 s32 fn_802ECB20(void) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void *);
- BteCommandHeader *p;
- u8 *pp;
- if ((s32)(p = fn_802D5BC0(2)) == 0) {
-  return 0;
- }
- pp = (u8 *)(p + 0) + 8;
- p->len = 3;
- p->offset = 0;
- *pp++ = (u8)0x0C03;
- *pp++ = (u8)(0x0C03 >> 8);
- *pp++ = 0;
+ BteCommandHeader *p = fn_802D5BC0(2);
+ u8 *d;
+ if ((s32)p == 0) return 0;
+ d = p->data;
+ p->len=3;
+ p->offset=0;
+ d[0]=p->len;
+ d[1]=12;
+ d[2]=p->offset;
  fn_802E96E8(p);
  return 1;
 }
+#pragma scheduling reset
 
 #pragma push
 #pragma global_optimizer on
@@ -14227,11 +14232,9 @@ case 2:
 fn_802F7EFC(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd));
 fn_802FD418(arg0);break;
 case 3: {
-u8 dlci=M2C_FIELD(arg0,volatile u8*,0xd);
-void *conn;
+u8 dlci=*(volatile u8*)((u32)arg0+0xd);
 M2C_FIELD(arg0,u8*,0x68)=0;
-conn=M2C_FIELD(arg0,void**,0x6c);
-fn_802FB924(conn,dlci);
+fn_802FB924(M2C_FIELD(arg0,void**,0x6c),dlci);
 fn_802F7EFC(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd));break;
 }
 case 4:fn_802F809C(M2C_FIELD(arg0,s32*,0x6c),M2C_FIELD(arg0,u8*,0xd),arg2);break;
