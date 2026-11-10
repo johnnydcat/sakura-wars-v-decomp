@@ -1311,10 +1311,7 @@ M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
 fn_803519D0(fn_802A7B20()+0x354);
-{
-NotifyNode *node=(NotifyNode*)GetRangeList()->next;
-NotifyRangeNodesFrom(node,begin,end);
-}
+NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
