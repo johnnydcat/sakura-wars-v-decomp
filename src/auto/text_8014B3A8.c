@@ -3599,27 +3599,6 @@ for(i=0,offset=0;i<count;p++,offset+=4,i++) {
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-static inline void fn_80151B28_digits(void *arg0, s16 *arg1, s32 arg3, s32 n) {
-    f32 fn_803819B8(s32, s32);
-    extern char lbl_803BFFA0[];
-    s16 div;
-    s16 *p;
-    s16 i;
-
-    s32 rem = arg3;
-
-    div = fn_803819B8(10, n - 1);
-    for (i = 0, p = arg1; i < (s16)n; i++, p++) {
-        *p = (s16)rem / div;
-        if ((u16)*p > 9) {
-            fn_8014BF38(arg0, (s32)(lbl_803BFFA0 + 0xEB), i, arg1[i]);
-            return;
-        }
-        rem -= (s16)(div * *p);
-        div /= 10;
-    }
-}
-
 void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
     f32 fn_803819B8(s32, s32);
     extern char lbl_803BFFA0[];
