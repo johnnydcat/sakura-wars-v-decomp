@@ -9781,6 +9781,7 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     void *p;
     u32 temp;
     u32 temp_a4;
+    f32 z;
 
     obj = fn_800FED50((void *)arg0);
     if (obj != 0) {
@@ -9814,7 +9815,10 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    ResetStateFD64((void *)arg0, lbl_80572528);
+    z = lbl_80572528;
+    *(s32 *)(arg0 + 0x4CC) = 0;
+    *(s32 *)(arg0 + 0x4D8) = 0;
+    *(f32 *)(arg0 + 0x4DC) = z;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -18352,6 +18356,13 @@ extern "C" void fn_8010E498(void *arg0) {
 static inline void SetVtbl8010E650(void *s, u8 *vt) {
     M2C_FIELD(s, u8 **, 0x10) = vt;
     M2C_FIELD(s, u8 **, 0x14) = vt + 0xC;
+}
+static inline s32 InitHdr8010E650(void *s, u8 *vt) {
+    u8 *vt2 = vt + 0xC;
+    M2C_FIELD(s, u8 **, 0x10) = vt;
+    s32 obj = M2C_FIELD(s, s32 *, 0x2C);
+    M2C_FIELD(s, u8 **, 0x14) = vt2;
+    return obj;
 }
 extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     extern const f32 lbl_80572780;
