@@ -363,18 +363,19 @@ typedef struct Locale {
 
 static inline BOOL isSame(s8 *path, s8 *string) {
     extern Locale lbl_8040B970;
-    s32 a, b;
+    s32 a;
+    struct {s32 value;} second;
     BOOL big;
     while (*string != '\0') {
         a = *string++;
         big = TRUE;
         if ((u32)a <= 0xFF) big = FALSE;
         a = big ? a : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[a];
-        b = *path++;
+        second.value = *path++;
         big = TRUE;
-        if ((u32)b <= 0xFF) big = FALSE;
-        b = big ? b : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
-        if (b != a) {
+        if ((u32)second.value <= 0xFF) big = FALSE;
+        second.value = big ? second.value : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[second.value];
+        if (second.value != a) {
             return FALSE;
         }
     }
@@ -4674,7 +4675,7 @@ s32 DVDLowInit(void) {
     extern u8 *lbl_80570574;
     extern s32 lbl_8056F780;
     extern char lbl_8056F788[8];
-    DVDAsyncRequest *request;
+    struct ReqPtr { DVDAsyncRequest *p; } req;
     s32 i;
     u32 lo;
     char *messages = lbl_804210D0;
@@ -4724,15 +4725,15 @@ s32 DVDLowInit(void) {
             return 0;
         }
         if (lbl_80570564 == 0) {
-            i=0;
-            request=lbl_804E6160;
+            req.p = lbl_804E6160;
+            i = 0;
             while(i<4){
-                request->callback=0;
-                request->active=0;
-                request->busy=0;
-                request->magic=0xFEEBDAED;
-                M2C_FIELD(request,s32*,0x10)=i++;
-                request++;
+                req.p->callback=0;
+                req.p->active=0;
+                req.p->busy=0;
+                req.p->magic=0xFEEBDAED;
+                M2C_FIELD(req.p,s32*,0x10)=i++;
+                req.p++;
             }
             lbl_80570560 = 0;
             lbl_80570564 = 1;
@@ -4864,8 +4865,8 @@ if(result){OSReport(messages+0x3D0,result);block->busy=0;return 0;}
 return 1;
 }
 #pragma pop
-#pragma global_optimizer off
-#pragma opt_propagation off
+#pragma push
+#pragma opt_strength_reduction off
 s32 fn_8030AB90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -4878,10 +4879,11 @@ u8 *pool=(u8*)lbl_804E6160;
 char *messages=lbl_804210D0;
 DVDAsyncRequest *block;
 DVDAsyncRequest *entry;
+struct VectorRef {u32 *p;} vector;
 u32 *vec;
 u8 *base;
-s32 offset,index,result;
 s32 active;
+s32 index,offset,result,next;
 if(arg5 && (arg5&31)) return 0;
 if(!arg3) {OSReport(messages+0x458,messages+0x4C8);return 0;}
 if(arg3&31) {OSReport(messages+0x47C,messages+0x4C8);return 0;}
@@ -4890,8 +4892,8 @@ if(arg1&31) {OSReport(messages+0x51C,messages+0x4C8);return 0;}
 index=lbl_80570560;
 active=1;
 lbl_80570558=active;
+base=pool;
 offset=index<<5;
-base=pool+0;
 entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1) {OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED) {OSReport(messages+0x2A8);while(1){}}
@@ -4900,28 +4902,30 @@ entry->active=active;entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=(DVDAsyncRequest*)(pool+(index<<5));
-lbl_8057055C++;
-if(lbl_8057055C>=4) lbl_8057055C=0;
-lbl_80570574[lbl_8057055C<<5]=0x94;
+next=lbl_8057055C+1;
+lbl_8057055C=next;
+if(next>=4) { next=0; lbl_8057055C=0; }
+lbl_80570574[next<<5]=0x94;
 vec=(u32*)(pool+0xC0);
+vector=*(struct VectorRef *)&vec;
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),s32*,4)=arg0;
-vec[1]=0x20;
-vec[0]=(u32)(lbl_80570574+(lbl_8057055C<<5));
-vec[2]=arg1;
-vec[3]=0xD8;
-vec[4]=arg3;
-vec[5]=arg2;
-vec[6]=arg5;
-if(arg5==0) vec[7]=0; else vec[7]=arg4;
+vector.p[1]=0x20;
+*(u32*)(pool+0xC0)=(u32)(lbl_80570574+(lbl_8057055C<<5));
+vector.p[2]=arg1;
+vector.p[3]=0xD8;
+vector.p[4]=arg3;
+vector.p[5]=arg2;
+vector.p[6]=arg5;
+if(arg5==0) vector.p[7]=0; else vector.p[7]=arg4;
 vec=(u32*)(pool+0xC0);
-vec[8]=(u32)(pool+0x120);
-vec[9]=0x20;
-result=fn_8033CA70(lbl_8056F780,0x94,4,1,vec,(M2C_UNK*)fn_8030A350,block);
+vector=*(struct VectorRef *)&vec;
+vector.p[8]=(u32)(pool+0x120);
+vector.p[9]=0x20;
+result=fn_8033CA70(lbl_8056F780,0x94,4,1,vector.p,(M2C_UNK*)fn_8030A350,block);
 if(result) {OSReport(messages+0x3D0,result);block->busy=0;return 0;}
 return 1;
 }
-#pragma opt_propagation reset
-#pragma global_optimizer reset
+#pragma pop
 s32 fn_8030AE00(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
