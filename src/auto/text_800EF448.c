@@ -6576,20 +6576,20 @@ s32 fn_800F92E0(void) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572450, lbl_80572454, lbl_80572458;
     extern const s32 lbl_803BC648[6];
-    void *obj;
     void *objs[6];
     s32 ids[6];
     const s32 *src;
+    void *obj;
     f32 ratio;
     f32 value;
     u32 i, k, count;
     s32 flag;
     void *tmp;
 
-    obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
-    if (obj != NULL) {
-        if (F92E0Ratio(obj, lbl_80572450) <= lbl_80572458) {
-            return (s32) obj;
+    tmp = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
+    if (tmp != NULL) {
+        if (F92E0Ratio(tmp, lbl_80572450) <= lbl_80572458) {
+            return (s32) tmp;
         }
     }
     src = lbl_803BC648;
@@ -7659,6 +7659,7 @@ void fn_800FAEF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma push
 #pragma opt_lifetimes off
+#pragma scheduling 7450
 void *fn_800FAF68(void *arg0) {
     M2C_UNK fn_801A3E10();
     s32 fn_801B2D98(s32, s32, s32);
@@ -42383,7 +42384,6 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     u32 flagsAC;
     u32 flagsA4;
     u32 type;
-    u32 b0;
 
     ((M2C_UNK (*)(void *,void *,s32,s32,s32))fn_801A3E10)(arg0,arg1,arg2,arg3,arg4);
     vt = lbl_8040096C;
@@ -42395,14 +42395,14 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     f4 = f0 + f1;
     type = M2C_FIELD(arg0, u32 *, 0x454);
     flagsAC = M2C_FIELD(arg0, u32 *, 0xAC);
-    b0 = flagsB0 | 0x08000000;
+    flagsB0 |= 0x08000000;
     f0 = lbl_80572E28;
     flagsAC |= 0x2000;
     flagsA4 = M2C_FIELD(arg0, u32 *, 0xA4);
     f2 = M2C_FIELD(arg0, f32 *, 0xC0);
     flagsA4 |= 0x02000000;
     f1 = lbl_80572E24;
-    flagsB0 = b0 | 0x40;
+    flagsB0 |= 0x40;
     f1 = f2 + f1;
     M2C_FIELD(arg0, void **, 0x10) = vt;
     M2C_FIELD(arg0, void **, 0x34) = vt + 0x38;
