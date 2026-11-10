@@ -533,7 +533,7 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma force_active on
 #pragma pool_data off
 u8 lbl_804AA480[1872]={0};
-#pragma pool_data on
+#pragma pool_data off
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -3473,9 +3473,9 @@ s32 fn_802BECB0(void) {
     u16 *v = (u16 *)(base + 0x100);
     u8 *e = (u8 *)(base + 0x106);
     u8 *p = buf;
-    struct {s32 value;} count;
+    s32 n;
     u32 crc;
-    u16 x0=v[0];
+    u32 x0=v[0];
     u16 x1=v[3];
     u16 x2=v[6];
     u16 x3=v[9];
@@ -3507,8 +3507,8 @@ s32 fn_802BECB0(void) {
         fn_802BEBD0();
     }
     crc = -1;
- count.value=28;
-    while (--count.value >= 0) {
+ n=28;
+    while (--n >= 0) {
         crc = (crc >> 8) ^ base[(u8)crc ^ *p++];
     }
     return crc ^ -1;
