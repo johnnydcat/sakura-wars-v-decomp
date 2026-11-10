@@ -8254,6 +8254,7 @@ s32 b2;
 s16 x1,x2;
 s32 blocks;
 s16 sample1,sample2;
+s32 nextState;
 s32 hi1,lo1,lo2;
 s32 b1;
 s32 mix2,j;
@@ -8264,9 +8265,13 @@ blocks=arg1/2;
 hist1=histA[0];hist2=histA[1];hist3=histB[0];hist4=histB[1];
 for(i=0;i<blocks;i++) {
 sample1=*(s16*)p;if(sample1&0x8000)return i*2;
-x1=((sample1^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
+nextState=arg10+*statep*arg9;
+x1=((sample1^*statep)&0x1FFF)+1;
+*statep=nextState&0x7FFF;
 sample2=*(s16*)(p+0x12);if(sample2&0x8000)return i*2;
-x2=((sample2^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
+nextState=arg10+*statep*arg9;
+x2=((sample2^*statep)&0x1FFF)+1;
+*statep=nextState&0x7FFF;
 p+=2;
 for(j=0;j<16;j++){
 b1=p[0];b2=p[0x12];p++;
@@ -15068,7 +15073,7 @@ void fn_80247580(void) {
 }
 
 typedef union { s32 v; s32 a[1]; u8 big[0x1000]; } Count80461348;
-#pragma optimization_level 1
+#pragma optimization_level 0
 #pragma peephole on
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -30281,7 +30286,6 @@ extern "C" s32 fn_8026E334(const void *arg0) {
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
     extern u8 lbl_80415030[];
-    struct Res8026E334 { s32 value; } result;
     s32 pos[7];
     s32 len;
     s32 hi;
@@ -30296,6 +30300,7 @@ extern "C" s32 fn_8026E334(const void *arg0) {
     s32 b;
     void *vt;
     s32 ofs;
+    struct Res8026E334 { s32 value; } result;
 
     obj = lbl_8047726C[0];
     if (obj) {
