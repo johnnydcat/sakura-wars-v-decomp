@@ -409,8 +409,8 @@ void fn_801D76C8(void *arg0) {
     static const s32 colorsB[7] = {0xFFFFFF9E, 0xFFC8FFDB, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFCFFFFF, 0xFFDBEAFF};
     static const s32 flags[8] = {1, 1, 1, 0, 0, 1, 1, 0};
     extern f32 lbl_80573BF8;
-    Config801D76C8 *config = (Config801D76C8 *)((u8 *)arg0 + 0x48);
     f32 scale = lbl_80573BF8;
+    Config801D76C8 *config = (Config801D76C8 *)((u8 *)arg0 + 0x48);
 
     config->count = 7;
     config->first = (void *)colorsA;
@@ -419,6 +419,7 @@ void fn_801D76C8(void *arg0) {
     config->third = (void *)flags;
     config->scale = scale;
 }
+#pragma scheduling reset
 #pragma push
 #pragma opt_common_subs off
 void fn_801D7708(void *arg0) {
