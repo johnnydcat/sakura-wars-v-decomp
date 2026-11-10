@@ -8335,25 +8335,33 @@ s32 fn_802EC3E0(u32 a) {
 }
 #pragma scheduling reset
 
-#pragma push
-#pragma optimization_level 3
+static inline void BuildCmd802EC45C(u8 *p, s16 arg0, u32 arg1, u32 arg2, s16 arg3, s16 arg4, u8 arg5, u16 arg6) {
+ void fn_802E96E8(void *);
+ M2C_FIELD(p,u16 *,2)=20;M2C_FIELD(p,u16 *,4)=0;
+ p[8]=0x28;p[9]=4;p[10]=17;
+ p[11]=arg0;p[12]=arg0>>8;
+ p[13]=arg1;p[14]=arg1>>8;p[15]=arg1>>16;p[16]=arg1>>24;
+ p[17]=arg2;p[18]=arg2>>8;p[19]=arg2>>16;p[20]=arg2>>24;
+ p[21]=arg3;p[22]=arg3>>8;p[23]=arg4;p[24]=arg4>>8;
+ p[25]=arg5;p[26]=arg6;p[27]=arg6>>8;
+ fn_802E96E8(p);
+}
+
+#pragma opt_lifetimes on
+#pragma scheduling 750
 s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- BtHdrView *h; u8 *p;
- u32 c0,c1,c2;
- if((h=fn_802D5BC0(2))==0) return 0;
- p=(u8*)(h+1);
- c0=0x28;c1=4;c2=17;
- h->len=20;h->offset=0;
- *p++=c0;*p++=c1;*p++=c2;
- *p++=arg0;*p++=arg0>>8;
- *p++=arg1;*p++=arg1>>8;*p++=arg1>>16;*p++=arg1>>24;
- *p++=arg2;*p++=arg2>>8;*p++=arg2>>16;*p++=arg2>>24;
- *p++=arg3;*p++=arg3>>8;*p++=arg4;*p++=arg4>>8;
- *p++=arg5;*p++=arg6;*p++=arg6>>8;
- fn_802E96E8(h);return 1;
+ u8 *p=fn_802D5BC0(2);
+ if(!p) return 0;
+ M2C_FIELD(p,u16 *,2)=20;M2C_FIELD(p,u16 *,4)=0;
+ p[8]=0x28;p[9]=4;p[10]=17;
+ p[11]=arg0;p[12]=arg0>>8;
+ p[13]=arg1;p[14]=arg1>>8;p[15]=arg1>>16;p[16]=arg1>>24;
+ p[17]=arg2;p[18]=arg2>>8;p[19]=arg2>>16;p[20]=arg2>>24;
+ p[21]=arg3;p[22]=arg3>>8;p[23]=arg4;p[24]=arg4>>8;
+ p[25]=arg5;p[26]=arg6;p[27]=arg6>>8;
+ fn_802E96E8(p);return 1;
 }
-#pragma pop
 #pragma scheduling reset
 #pragma opt_lifetimes reset
 
