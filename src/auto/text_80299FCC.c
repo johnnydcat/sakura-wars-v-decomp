@@ -931,7 +931,7 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     u8 alpha;
     s32 cur, max;
     u16 count, total;
-    u8 mode;
+    s32 mode;
 
     if (M2C_FIELD(arg0, u8 *, 0x36) == 0) {
         return;
@@ -2233,7 +2233,6 @@ extern "C" s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
  u32 cmd = *M2C_FIELD(arg1,u8**,0x20)++;
  s32 value,note,pitch; s32 b,a; u32 velocity;
  s32 v81,vE; u32 hi,mid,last;
- u8 *p;
  b = arg2;
  
  if(cmd==0xA2) {active=M2C_FIELD(arg1,u8*,0x24)!=0; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
@@ -2277,22 +2276,16 @@ goto end_0;
  v81=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,v81,0);goto end_0;
  case_0_0x88:
- p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; a=*p;
- p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; hi=*p;
- p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; mid=*p;
- p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; last=*p;
+ a=*M2C_FIELD(arg1,u8**,0x20)++;
+ hi=*M2C_FIELD(arg1,u8**,0x20)++; mid=*M2C_FIELD(arg1,u8**,0x20)++; last=*M2C_FIELD(arg1,u8**,0x20)++;
  b=(hi<<8)|mid; b<<=8; b|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,b);goto end_0;
  case_0_0x89:
- p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; hi=*p;
- p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; mid=*p;
- p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; last=*p;
+ hi=*M2C_FIELD(arg1,u8**,0x20)++; mid=*M2C_FIELD(arg1,u8**,0x20)++; last=*M2C_FIELD(arg1,u8**,0x20)++;
  a=(hi<<8)|mid; a<<=8; a|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,0);goto end_0;
  case_0_0x8A:
- p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; hi=*p;
- p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; mid=*p;
- p=M2C_FIELD(arg1,u8**,0x20); M2C_FIELD(arg1,u8**,0x20)=p+1; last=*p;
+ hi=*M2C_FIELD(arg1,u8**,0x20)++; mid=*M2C_FIELD(arg1,u8**,0x20)++; last=*M2C_FIELD(arg1,u8**,0x20)++;
  a=(hi<<8)|mid; a<<=8; a|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,0);goto end_0;
  
@@ -2968,7 +2961,10 @@ void fn_8029EF20(s32 arg0) {
     OSRestoreInterrupts(temp_r31);
 }
 
-void fn_8029EF70(s32 arg0) {
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void Stop8029EF70(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_8034B500(s32);
@@ -2978,13 +2974,32 @@ void fn_8029EF70(s32 arg0) {
 
     level = OSDisableInterrupts();
     obj = (u8 *)fn_8034B500(arg0);
-    if (obj[7]) {
-        fn_8034B0C0(&obj[0x40]);
+    if (obj[7] != 0) {
+        fn_8034B0C0(obj + 0x40);
         obj[6] = 0;
     }
     obj[7] = 0;
     OSRestoreInterrupts(level);
-    return;
+}
+#pragma pop
+
+void fn_8029EF70(s32 arg0) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_8034B500(s32);
+    void fn_8034B0C0(void *);
+    u8 *obj;
+    s32 level;
+
+    obj = (u8 *)arg0;
+    level = OSDisableInterrupts();
+    obj = (u8 *)fn_8034B500((s32)obj);
+    if (obj[7] != 0) {
+        fn_8034B0C0(obj + 0x40);
+        obj[6] = 0;
+    }
+    obj[7] = 0;
+    OSRestoreInterrupts(level);
 }
 
 #pragma dont_inline off
