@@ -104,6 +104,8 @@ typedef void (StateOwnerDD498::*StateFnDD498)();
 #pragma cplusplus reset
 static inline void CopyStateC8A48(void *dst,const void *src) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(src,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(src,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
 static inline void CopyStateOffC8A48(void *dst,const u8 *base,s32 off) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(base+off,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(base+off,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
+typedef struct StateVecDD498 { s32 v[3]; } StateVecDD498;
+static inline void CopyStateVecDD498(void *dst,const StateVecDD498 *src) { M2C_FIELD(dst,s32*,0x38)=src->v[1]; M2C_FIELD(dst,s32*,0x34)=src->v[0]; M2C_FIELD(dst,s32*,0x3C)=src->v[2]; M2C_FIELD(dst,s32*,0x4C)=0; }
 M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800C91EC(void*);void fn_800C9264(void*,s32*,s32*);void fn_800C9520(void*);void fn_800C95B0(void*);void fn_800C93A0(void*);void fn_800C9640(void*);void fn_800C9A94(void*);void fn_800C9B68(void*);void fn_800C9C98(void*);
 s32 fn_800D8434(void*,s32);
@@ -18262,7 +18264,7 @@ extern "C" s32 fn_800C6EC8(void *arg0);
 extern "C" s32 fn_800C6EC8(void *arg0) {
     extern s32 lbl_8056FE9C, lbl_8056FEA0;
     extern F32_71F78 lbl_80571F78;
-    void *group, *item, *entry, *tmp, *data;
+    void *group, *entry, *tmp, *data;
     f32 save;
     s32 flag, index, key, idx;
 
@@ -18272,6 +18274,7 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
     entry = ScnElem1Cb(group, M2C_FIELD(arg0, s32 *, 0x50));
     save = lbl_80571F78;
     for (; (u32)M2C_FIELD(arg0, s32 *, 0x54) < M2C_FIELD(M2C_FIELD(entry, void **, 0x14), u32 *, 0x20); M2C_FIELD(arg0, s32 *, 0x54)++) {
+        void *item;
         flag = 0;
         item = ScnElem18c(entry, M2C_FIELD(arg0, s32 *, 0x54));
         data = M2C_FIELD(item, void **, 0x14);
