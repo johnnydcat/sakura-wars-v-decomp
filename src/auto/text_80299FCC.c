@@ -2025,20 +2025,20 @@ s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void **list = (void **)arg0;
     s32 level;
     u32 count;
-    u32 elemSize;
+    struct { u32 value; } size;
     u8 *p;
     u32 i;
     void *node;
 
     level = OSDisableInterrupts();
     p = (u8 *)((arg1 + 3) & ~3);
-    elemSize = (arg3 + 3) & ~3;
-    count = (u32)(arg2 - (p - (u8 *)arg1)) / elemSize;
+    size.value = (arg3 + 3) & ~3;
+    count = (u32)(arg2 - (p - (u8 *)arg1)) / size.value;
     for (i = 0; i < count; i++) {
         node = p;
         *(void **)node = *list;
         *list = node;
-        p += elemSize;
+        p += size.value;
     }
     OSRestoreInterrupts(level);
     return count;
