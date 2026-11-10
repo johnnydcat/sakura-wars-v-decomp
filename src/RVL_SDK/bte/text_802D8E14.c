@@ -10,7 +10,7 @@ typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
 typedef struct { BteDevBody802EA2AC body; BteDevTail802EA2AC tail; } BteDevInfo802EA2AC;
-typedef s8 BteArg822C;
+typedef s32 BteArg822C;
 typedef const void *BteName07C;
 typedef u16 BtePacketTypes;
 typedef struct BteHalf5 { u16 v[5]; } BteHalf5;
@@ -6777,9 +6777,7 @@ found:
 #pragma pop
 #pragma global_optimizer reset
 
-#pragma push
-#pragma dont_inline on
-#pragma opt_propagation off
+#pragma scheduling 7450
 s32 fn_802E822C(s32 arg0,BteArg822C arg1) {
  void *fn_802E0E18();
  u8 fn_802EB944(s32,BteArg944);
@@ -6791,11 +6789,11 @@ s32 fn_802E822C(s32 arg0,BteArg822C arg1) {
  old=p[0x7F];
  if(old==5)return 1;
  p[0x7F]=5;
- if(((u8(*)(s32,s32))fn_802EB944)(arg0,(u8)arg1))return 1;
+ if(((u8(*)(s32,BteArg822C))fn_802EB944)(arg0,arg1))return 1;
  p[0x7F]=old;
  return 3;
 }
-#pragma pop
+#pragma scheduling reset
 
 #pragma push
 #pragma scheduling 7400
