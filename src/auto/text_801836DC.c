@@ -31045,7 +31045,7 @@ void fn_801C21A0(void *arg0) {
 
 void fn_801C220C(void *arg0) {
     extern void *lbl_8056FFC8;
-    extern f32 lbl_8057386C;
+    extern F32C801C lbl_8057386C;
     extern void *lbl_8056FF7C;
     M2C_UNK fn_8001A7F8(void *, f32);
     f32 step;
