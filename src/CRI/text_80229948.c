@@ -5,7 +5,6 @@ typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
-typedef struct CriCscTbl49CF4 { f32 y[256]; f32 cb[256]; f32 cr[256]; f32 d[256]; f32 e[256]; } CriCscTbl49CF4;
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
@@ -3357,14 +3356,18 @@ void fn_80230878(void);void fn_80249860(void);void fn_8022E7CC(void);void fn_802
 void fn_802451B4(M2C_UNK,s32);void fn_80245DA8(void);void fn_8022D2CC(void);void fn_80237FB0(void);
 void fn_80241900(void);M2C_UNK fn_80242720(void);void fn_80243A74(void);void fn_802371E0(void);void fn_802371B0(void);
 void fn_80244ED8(s32);M2C_UNK fn_802305E0(s32);
-Unk8022CEE0 *state=&lbl_80450E10;u8 *p;s32 i;s32 n;
+extern u8 lbl_803CAFF8[];
+Unk8022CEE0 *state=&lbl_80450E10;
+u8 *p;s32 i;s32 n;
+p=(u8 *)state;
 n=state->count;
 if(n<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));}
 else if(--state->count==0){
 fn_80230878();fn_80249860();fn_802299FC();fn_8022E7CC();fn_8023FD20();fn_802371DC();
 fn_802451B4(2,1);fn_802451B4(4,state->unk10);fn_802451B4(5,state->unk8);
 fn_80245DA8();fn_8022D2CC();fn_80237FB0();fn_80241900();fn_80242720();fn_80243A74();fn_802371E0();fn_802371B0();
-for(p=state->records[0],i=0;i<16;i++,p+=0xC4){if((s8)*p!=0){fn_80244ED8((s32)(lbl_803CAFF8+0x7E));fn_802305E0((s32)p);}}
+p+=0x20;
+for(i=0;i<16;i++,p+=0xC4){if((s8)*p!=0){fn_80244ED8((s32)(lbl_803CAFF8+0x7E));fn_802305E0((s32)p);}}
 }
 }
 #pragma opt_propagation reset
@@ -16340,7 +16343,8 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 void fn_80249CF4(void) {
     
     extern f32 lbl_8046C500[];
-    f32 *a=&lbl_8046C500[0], *b=&lbl_8046C500[256], *c=&lbl_8046C500[512], *d=&lbl_8046C500[768], *e=&lbl_8046C500[1024];
+    f32 *p = lbl_8046C500;
+    f32 *a = p, *b = p + 256, *c = p + 512, *d = p + 768, *e = p + 1024;
     s32 i;
     f32 y, v;
 
@@ -26091,8 +26095,7 @@ fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 #pragma use_lmw_stmw on
 void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
 extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
-u32 mode,tableoff;
-s32 hx,hy,offx,offy,chromaY,ptr2,ptr3;
+s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr2,ptr3;
 struct {s32 value;} address;
 struct Coord {u32 value;} ycoord;
 u32 x;
