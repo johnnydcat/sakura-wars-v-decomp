@@ -2429,12 +2429,6 @@ void fn_802DD014(u8 *arg0, u8 *arg1) {
     }
 }
 
-static inline void fn_802DD07C_notify(u8 *arg0, void *event) {
-    extern u8 lbl_804D8CA8[];
-    arg0[0x1A]=1;
-    (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
-}
-
 #pragma push
 #pragma opt_lifetimes off
 void fn_802DD07C(u8 *arg0,u8 *arg1) {
