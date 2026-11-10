@@ -14522,7 +14522,8 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern s32 lbl_8056FFBC;
     extern const UnkVec3 lbl_803BC9D8;
     extern F32_8057267C lbl_8057267C;
-    extern const f32 lbl_80572680, lbl_80572684, lbl_80572688;
+    extern F32_80572680 lbl_80572680;
+    extern const f32 lbl_80572684, lbl_80572688;
     Vec4 q;
     UnkVec3 v;
     void *obj;
