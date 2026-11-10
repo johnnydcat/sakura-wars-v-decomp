@@ -18,11 +18,7 @@ static inline void SetEffectPositionW(void *p, f32 x, f32 z, f32 w, f32 y) {
 }
 
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline RouteNode7ADC CopyNode7ADC(const RouteNode7ADC *t, s32 i) { return t[i]; }
-#pragma pop
+
 
 typedef struct { s32 x, y, z, w; } MoveVector3848;
 extern s32 lbl_80408988[];
@@ -1644,7 +1640,7 @@ void fn_801F151C(void *arg0) {
     extern char lbl_803C7628[];
     extern void *lbl_8043B948[4];
     u8 *cursor;
-    s32 readyIndex;
+
 
     switch (M2C_FIELD(arg0, s32 *, 0x1C0)) {
     default:
@@ -1672,6 +1668,7 @@ void fn_801F151C(void *arg0) {
         s32 i;
         s32 r;
         s32 k;
+        s32 readyIndex;
         data = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x48);
         if (data == 0) goto error;
         if (M2C_FIELD(arg0, s32 *, 0x1CC) == 0) {
@@ -1753,6 +1750,7 @@ void fn_801F151C(void *arg0) {
         return;
     }
     case 6: {
+        s32 finalIndex;
         s32 r;
         s32 k;
         if (M2C_FIELD(arg0, s32 *, 0x1B4) >= 4) {
@@ -1782,7 +1780,7 @@ void fn_801F151C(void *arg0) {
             }
         }
         cursor = arg0;
-        readyIndex = 0;
+        finalIndex = 0;
         do {
             r = *fn_801E6934(M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(cursor, s32 *, 0x74));
             if (r != 0) {
@@ -1792,9 +1790,9 @@ void fn_801F151C(void *arg0) {
                     fn_800BA7A4(r);
                 }
             }
-            readyIndex++;
+            finalIndex++;
             cursor += 16;
-        } while (readyIndex < 19);
+        } while (finalIndex < 19);
         return;
     }
     }
