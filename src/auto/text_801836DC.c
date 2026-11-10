@@ -20489,13 +20489,11 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     void fn_801CBE8C(void *);
     s32 flagsB, flagsA;
     void *src;
-    u8 *vt;
 
     fn_801A3E10(arg0, (s32)arg1, (s32)arg2, arg3, arg4);
-    vt = lbl_80406808;
-    M2C_FIELD(arg0,u8**,0x10)=vt;
+    M2C_FIELD(arg0,void**,0x10)=lbl_80406808;
     src=M2C_FIELD(arg0,void**,0x240);
-    M2C_FIELD(arg0,u8**,0x34)=vt+0x38;
+    M2C_FIELD(arg0,void**,0x34)=lbl_80406808+0x38;
     M2C_FIELD(arg0,s32*,0x4CC)=0;
     flagsA=M2C_FIELD(arg0,s32*,0xA4)|0x02000000;
     M2C_FIELD(arg0,f32*,0x4D0)=lbl_80573600;
@@ -38087,8 +38085,3 @@ extern "C" void fn_8018F1C8(void *arg0) {
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-static inline void SetStateFlag_801A0B1C(s32 obj, s32 state, u32 flag) {
-    u32 flags = M2C_FIELD(obj, u32 *, 4);
-    M2C_FIELD(obj, s32 *, 0x48) = state;
-    M2C_FIELD(obj, u32 *, 4) = flags | flag;
-}
