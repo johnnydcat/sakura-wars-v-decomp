@@ -57,6 +57,8 @@ typedef struct SdpDeviceIdResult { u16 spec, vendor, vendorSource, product, vers
 typedef struct BteSecurityState { void *service; u8 pad4[12]; u32 mask[2]; u16 handle; u8 pad1A[0x5C]; u8 flags; u8 pad77[8]; u8 state, origin, requirements; } BteSecurityState;
 extern u8 lbl_8041C240[];
 extern u8 lbl_804D8ED8[];
+typedef struct BteConn802E6800 { u8 pad0[0x10]; u32 f10; u32 f14; u16 f18; u16 f1a; u8 pad1c[7]; u8 f23; u8 f24; u8 pad25[0x51]; u8 f76; u8 pad77[8]; u8 f7f; u8 f80; u8 f81; u8 pad82[3]; u8 f85; } BteConn802E6800;
+typedef struct BteCtl802E6800 { u8 pad0[0x20]; u8 f20; u8 pad21[0x195B]; u8 f197c; u8 f197d; u8 f197e; u8 f197f; } BteCtl802E6800;
 static inline void BtuHcifFlowSpecCompEvt(u8 *p) { (void)p; }
 
 static inline u8 *BtmFindService6BCC(u32 id) {
