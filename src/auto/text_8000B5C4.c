@@ -667,14 +667,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
     return *(f32 *)&u;
 }
 
-static inline f32 SwapF32pB_8005F35C(f32 *p) {
-    u32 u;
-    f32 v;
-    v = *p;
-    u = SwapU32p_8004747C(&v);
-    return *(f32 *)&u;
-}
-
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
@@ -35191,9 +35183,8 @@ last=M2C_FIELD(arg0,u32*,0x74)-1-end;fn_80381588(last);
 step=fn_80381560(ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,12)));
 pos=lbl_805715C0;left=0;
 groups=M2C_FIELD(arg0,s32*,0x144)-1;i=0;progress=pos;
-zero=pos;
+M2C_FIELD(arg0,f32*,0x180)=step;zero=pos;
 item=M2C_FIELD(arg0,u8**,0x70);matrix=M2C_FIELD(arg0,u8**,0x6C);
-M2C_FIELD(arg0,f32*,0x180)=step;
 one=lbl_805715C4;
 for(;i<(total=M2C_FIELD(arg0,u32*,0x74));){
 if(i==0)M2C_FIELD(item,u32*,0x30)=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x1C),u32*,4);
