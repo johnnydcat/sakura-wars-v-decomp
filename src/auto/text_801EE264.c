@@ -1,5 +1,6 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
+typedef s32 Arg801F7588;
 extern const f32 lbl_80574488;
 
 static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
@@ -1655,13 +1656,13 @@ void fn_801F151C(void *arg0) {
         s32 data;
         u8 *q;
         s32 j;
+        s32 i;
         s32 r;
         s32 k;
         data = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x48);
         if (data == 0) goto error;
         if (M2C_FIELD(arg0, s32 *, 0x1CC) == 0) {
             {
-                s32 i;
                 u32 size;
                 u32 x;
                 for (q = arg0, j = 0, i = M2C_FIELD(arg0, s32 *, 0x1B8) + 1; j < M2C_FIELD(arg0, s32 *, 0x1B8); q += 4, j++, i++) {
