@@ -630,8 +630,10 @@ static inline void ClearField248Bits(s32 mask) {
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
-static inline void SetListFlagB0(void **list, u32 n) {
+static inline void SetListFlagB0(s32 mgr) {
     u32 i;
+    u32 n = M2C_FIELD(mgr, u32 *, 0xBB0);
+    void **list = (void **)(mgr + 0xBB4);
 
     for (i = 0; i < n; i++) {
         M2C_FIELD(list[i], u32 *, 0xB0) |= 1;
@@ -13795,6 +13797,8 @@ void fn_801056B0(void *arg0,s32 arg1) {
     void **p;
     void *obj;
     s32 flag;
+    f32 x,y,z;
+    f32 nx,ny,nz;
     obj=M2C_FIELD(arg0,void**,0x4C);
     M2C_FIELD(obj,f32*,0xBC)=M2C_FIELD(obj,f32*,0xDC);
     M2C_FIELD(obj,f32*,0xC0)=M2C_FIELD(obj,f32*,0xE0);
@@ -13821,8 +13825,6 @@ void fn_801056B0(void *arg0,s32 arg1) {
                 M2C_FIELD(obj,u32*,0xA4)|=0x02000000;
                 M2C_FIELD(obj,u32*,0xB0)|=0x40;
             } else {
-                f32 x,y,z;
-                f32 nx,ny,nz;
                 obj=*p;
                 x=M2C_FIELD(obj,f32*,0xBC);
                 y=M2C_FIELD(obj,f32*,0xC0);
@@ -19331,14 +19333,21 @@ void *fn_801100C0(const void *arg0) {
     UnkVec4_1045 vec;
     s32 rot[3];
     UnkVec4_1045 tmp;
+    s32 manager;
     void *p;
     fn_803A11D0(&tmp.x, (f32 *)((u8 *)M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C)+0xBC), (s32)(lbl_803BCCB0 + M2C_FIELD(arg0,s32 *,0x6C)*5+1));
-    p = (void *)lbl_8056FF88;
+    manager = lbl_8056FF88;
     vec = tmp;
     rot[2] = 0;
     rot[1] = 0;
     rot[0] = 0;
-    p = fn_801C39F0(p != NULL ? M2C_FIELD(p, s32 *, 0x88) : 0,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x90),0,1,&vec,rot,-1);
+    if (manager != 0) {
+        p = (void *)manager;
+        manager = M2C_FIELD(p, s32 *, 0x88);
+    } else {
+        manager = 0;
+    }
+    p = fn_801C39F0(manager,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x90),0,1,&vec,rot,-1);
     if (p == NULL) return NULL;
     M2C_FIELD(p,f32 *,0xBC) = vec.x;
     M2C_FIELD(p,f32 *,0xC0) = vec.y;
@@ -42527,9 +42536,8 @@ extern "C" void fn_8013DBF8(void *arg0, s32 arg1)
     {
       f32 w;
       f32 z = (M2C_FIELD(arg0, f32 *, 0xC4)) + lbl_80572E20;
-      f32 y;
       f32 oy = M2C_FIELD(arg0, f32 *, 0xC0);
-      y = ActorAddOffsetD63C(oy, lbl_80572E24);
+      f32 y = oy + lbl_80572E24;
       w = lbl_80572E28;
       M2C_FIELD(arg0, volatile f32 *, 0xBC) = (M2C_FIELD(arg0, f32 *, 0xBC)) + lbl_80572E20;
       M2C_FIELD(arg0, volatile f32 *, 0xC4) = z;
