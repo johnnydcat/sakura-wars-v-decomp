@@ -592,12 +592,14 @@ static inline u8 *WudGetDev802C(u32 i) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
-    u8 *dev;
+    struct Device {u8 *p;} dev;
+    u8 *ptr;
     level = OSDisableInterrupts();
-    if (i <= 9) dev = ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i];
-    else dev = ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
+    if (i <= 9) ptr = ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i];
+    else ptr = ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
+    dev = *(struct Device *)&ptr;
     OSRestoreInterrupts(level);
-    return dev;
+    return dev.p;
 }
 static inline u8 *WudGetDev802COfs(u32 i, s32 ofs) {
     s32 OSDisableInterrupts(void);
@@ -8071,16 +8073,16 @@ s32 fn_802CE780(void) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
  M2C_UNK memset(void *,s32,s32);
- u8 *p; void *q; s32 offset; u8 (*base)[1872]=&lbl_804AA480; s32 i; s32 level;
- if((*base)[0xE]==0) {
+ u8 *p; void *q; s32 offset; u8 *base=lbl_804AA480; s32 i; s32 level;
+ if(base[0xE]==0) {
  for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
- if((u32)i<=9) p=*base+0xE4+offset;
- else p=*base+0x4A4+((u32)i-10)*0x60;
+ if((u32)i<=9) p=base+0xE4+offset;
+ else p=base+0x4A4+((u32)i-10)*0x60;
  OSRestoreInterrupts(level);
  if(p[0x59]) {
  if(p[0x5C]==1) {
- (*base)[0xE]=3;
+ base[0xE]=3;
  fn_802E26BC(p+0x40,fn_802D2640);
  p[0x5C]=0;return 2;
  }
@@ -11833,7 +11835,7 @@ bad=0;
 if(arg1<=0)arg1=1;
 repeat=repeat?arg1:0;
 fn_802D71D0();
-#define G(o) M2C_FIELD(TimerHdr802D6AB0(),s32 *,o)
+#define G(o) M2C_FIELD(lbl_804AC628+0x30000,s32 *,o)
 delta=G(-0x77c4)-G(-0x77c8);
 limit=0x7fffffff;
 if(0x7fffffff-delta>arg1)limit=arg1+delta;
