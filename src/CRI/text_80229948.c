@@ -439,6 +439,10 @@ static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  if(CriScanAdx7169C(src+2,size-2,out,l1))return 1;
  return 0;
  }
+ static inline s32 CriTryAdxPairB7169C(u8 *src,s32 size,void *out,s32 *l0,s32 *l1){
+ if(CriScanAdx7169C(src,size,out,l0))return 1;
+ return CriScanAdx7169C(src+2,size-2,out,l1)!=0;
+ }
  #pragma pop
 
 typedef struct CriHeaderC77C { u32 value; u8 bytes[8]; s32 count; struct { u8 id,flag; u16 size; } entries[50]; } CriHeaderC77C;
