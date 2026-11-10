@@ -968,10 +968,12 @@ void fn_802D9A50(u8 *arg0) {
   void fn_802DA878(void *);
   void fn_802DA908(u8*);
   s32 *p;
+  s32 value;
   fn_802E3890(0);
   M2C_FIELD(lbl_804D8AF8, s32*, 0) = M2C_FIELD(arg0, s32*, 0x18);
   p = (s32*)lbl_804D8AF8;
-  p[2] = M2C_FIELD(arg0, s32*, 0x14);
+  value = M2C_FIELD(arg0, s32*, 0x14);
+  p[2] = value;
   fn_802E32C8(arg0+8,fn_802DA878,fn_802DA908);
 }
 #pragma scheduling reset
@@ -3010,7 +3012,7 @@ void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,con
 #pragma scheduling reset
 #pragma pop
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);if(p){memset(p,0,8);*p=0x170E;fn_802D92C0((s32)p);}}
 #pragma pop
 #pragma scheduling reset
@@ -7736,6 +7738,7 @@ s32 fn_802EA404(void) {
     return 1;
 }
 #pragma pop
+typedef struct { u8 pad0[0x20]; void (*cb1)(s32); void (*cb2)(s32); u8 mode; } BteGlob804DB6A0;
 #pragma scheduling 7450
 void fn_802EA4E4(void) {
  M2C_UNK memset(void*,s32,s32);
@@ -8963,25 +8966,32 @@ s32 fn_802ED5DC(void) {
 }
 #pragma scheduling reset
 
-#pragma scheduling 750
+#pragma push
+#pragma opt_lifetimes off
+#pragma scheduling 604
 s32 fn_802ED63C(void) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     void *p;
+    u16 len = 3;
+    u16 off = 0;
+    u8 op1 = 3;
+    u8 op2 = 0x10;
 
     p = fn_802D5BC0(2);
     if (p == NULL) {
         return 0;
     }
-    M2C_FIELD(p, u16 *, 2) = 3;
-    M2C_FIELD(p, u16 *, 4) = 0;
-    M2C_FIELD(p, u8 *, 8) = 3;
-    M2C_FIELD(p, u8 *, 9) = 0x10;
-    M2C_FIELD(p, u8 *, 0xA) = 0;
+    M2C_FIELD(p, u16 *, 2) = len;
+    M2C_FIELD(p, u16 *, 4) = off;
+    M2C_FIELD(p, u8 *, 8) = op1;
+    M2C_FIELD(p, u8 *, 9) = op2;
+    M2C_FIELD(p, u8 *, 0xA) = off;
     fn_802E96E8(p);
     return 1;
 }
 #pragma scheduling reset
+#pragma pop
 void fn_802ED698(void *arg0) {
     void fn_802E96E8(void *);
 
@@ -16126,12 +16136,16 @@ fn_802D8D90((u8*)arg0+8,5,30);
 void fn_802FF3EC(ConnEntry *arg0) {
     void fn_802FF950(ConnEntry *, void *, void *);
     void fn_802FF2BC(ConnEntry *, u8, void *);
+    void *zero;
+
     if (((u8 *)arg0)[0x475] != 0) {
+        zero = NULL;
         ((u8 *)arg0)[0x474] = 3;
-        fn_802FF950(arg0, NULL, NULL);
+        fn_802FF950(arg0, zero, zero);
     } else {
+        zero = NULL;
         *(u16 *)((u8 *)arg0 + 0x46C) = 0;
-        fn_802FF2BC(arg0, 0, NULL);
+        fn_802FF2BC(arg0, 0, zero);
     }
 }
 #pragma scheduling reset
