@@ -1265,6 +1265,7 @@ static u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
 
 #pragma dont_inline off
 #pragma inline_depth(3)
+#pragma dont_inline on
 s32 fn_80303D50(const char *path,void *fileInfo){
 s32 fn_803039D0(const char*);
 M2C_UNK OSReport(const void*,...);
