@@ -10407,6 +10407,7 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
     failed = (void (*)(u16, u16)) M2C_FIELD(hdr, void **, 0x8);
     id = M2C_FIELD(arg0, u16 *, 0x14);
     if (lbl_804DBFA0[0] >= 4U) fn_802D87A0((void *) 0x80003, str + 0x24, arg1);
+#pragma scheduling 602
     switch (arg1) {
     case 0:
         if (lbl_804DBFA0[0] >= 3U) fn_802D87A0((void *) 0x80002, str + 0x40, M2C_FIELD(arg0, u16 *, 0x14));
@@ -10414,8 +10415,8 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         closed(id, 0);
         break;
     case 3:
-        ch = M2C_FIELD(arg0, u8 **, 0x10);
         M2C_FIELD(arg0, u32 *, 4) = 1;
+        ch = M2C_FIELD(arg0, u8 **, 0x10);
         fn_802E6BCC(ch + 0x2a,
                     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x30), u16 *, 2),
                     M2C_FIELD(ch, u16 *, 0x28),
@@ -10436,8 +10437,8 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         break;
     case 7:
         fn_802F5804(arg0);
-        p = (u8 *) arg0 + 0x18;
         M2C_FIELD(arg0, u32 *, 4) = 3;
+        p = (u8 *) arg0 + 0x18;
         fn_802D8D90(p, 3, 0x3c);
         break;
     case 8:
@@ -10446,8 +10447,8 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         failed(id, 3);
         break;
     case 10:
-        ch = M2C_FIELD(arg0, u8 **, 0x10);
         M2C_FIELD(arg0, u32 *, 4) = 2;
+        ch = M2C_FIELD(arg0, u8 **, 0x10);
         fn_802E6BCC(ch + 0x2a,
                     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x30), u16 *, 2),
                     M2C_FIELD(ch, u16 *, 0x28),
@@ -10465,6 +10466,7 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         fn_802F6854(arg0);
         break;
     }
+#pragma scheduling reset
 }
 #pragma opt_store_scheduling reset
 #pragma scheduling reset
@@ -16163,6 +16165,7 @@ M2C_FIELD(arg0,u8*,0x474)=2;fn_802FF6A8(arg0,(void *)len,0);
 }
 #pragma opt_common_subs reset
 typedef u16 Arg80301E00;
+#pragma global_optimizer on
 void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
  void fn_80300DD4(ConnEntry*,u16);
  void *fn_802D5BC0(s32);
