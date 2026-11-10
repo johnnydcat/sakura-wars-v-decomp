@@ -1,9 +1,5 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-u8 lbl_804FA880[64];
-s16 lbl_804FA8C0[4][180];
-u8 lbl_804FAE60[0x300];
-u8 lbl_804FB160[0x480];
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
 char s_message_804EDC40[0x100];
 char s_rBuf_804EDD40[0x100];
@@ -140,12 +136,15 @@ u8 lbl_804EE670[256];
 u8 lbl_804EE770[712];
 extern __declspec(section ".sdata") char lbl_8056F940[];
 
+u8 lbl_804FA880[64];
 extern u8 lbl_804E8040[];
 extern u32 lbl_80429150[];
 extern s16 __OSLastInterrupt;
 extern u64 __OSLastInterruptTime;
 extern u32 __OSLastInterruptSrr0;
-
+s16 lbl_804FA8C0[4][180];
+u8 lbl_804FAE60[0x300];
+u8 lbl_804FB160[0x480];
 extern u8 __OSEVStart[], __OSEVEnd[], __OSDBINTSTART[], __OSDBINTEND[], __OSDBJUMPSTART[], __OSDBJUMPEND[];
 extern u32 __OSEVSetNumber[];
 extern u32 __DBVECTOR[];
@@ -15422,7 +15421,8 @@ static inline void FinishConfSave587B0(void) {
     }
     BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
 }
-#pragma pool_data on
+#pragma push
+#pragma opt_propagation on
 void fn_803587B0(void (*callbackAddress)(s32)){
 extern M2C_UNK Control_804EF140[100];
 extern u8 BgJobStatus_80570808,lbl_8057081D;
@@ -15496,7 +15496,7 @@ arg0(status);
 OSRestoreInterrupts(level);
 }
 }
-#pragma pool_data reset
+#pragma pop
 #pragma dont_inline off
 #pragma opt_propagation off
 #pragma push
