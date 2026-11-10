@@ -11374,9 +11374,9 @@ fn_80316660(0,color,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
 #pragma optimization_level 3
 void fn_8039D200(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
-    u32 n = -arg1;
+    s32 *p = lbl_8056E020;
 
-    lbl_8056E020[arg0 + 1] = (n | arg1) >> 31;
+    p[arg0 + 1] = (arg1 != 0) ? TRUE : FALSE;
 }
 #pragma pop
 #pragma global_optimizer off
