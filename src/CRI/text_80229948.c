@@ -10966,7 +10966,6 @@ s32 fn_8023ECFC(void *arg0) {
 typedef struct W8023ED88 { u32 v; } W8023ED88;
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling off
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
