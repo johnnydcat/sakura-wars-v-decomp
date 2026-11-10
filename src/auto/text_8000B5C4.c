@@ -2710,7 +2710,6 @@ extern "C" void fn_8000E018(u8 arg0, s32 arg1, s32 arg2) {
     }
 }
 #pragma use_lmw_stmw reset
-#pragma scheduling reset
 
 #pragma push
 #pragma dont_inline on
