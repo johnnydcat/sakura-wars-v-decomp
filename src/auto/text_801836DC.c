@@ -31722,7 +31722,7 @@ void *fn_801C39F0(void *arg0, s32 arg1, u32 arg2, s32 arg3, const Vec4Copy *arg4
 
 extern s32 lbl_8056FF6C;
 extern s32 lbl_8056FF68;
-extern f32 lbl_80573868;
+extern F32C801C lbl_80573868;
 extern const char lbl_803C4670[];
 void *fn_80140C68(void *,void *,s32,void *,void *,s32);
 struct { s32 zero; u32 entry[4]; s32 id; Vec4Copy pos; u32 rot[4]; Vec4Copy scale; s32 flag; s32 tail[2]; } data;
