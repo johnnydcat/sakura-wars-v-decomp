@@ -726,6 +726,31 @@ static inline u64 SwapU64Local(u64 v) {
     return r.q;
 }
 
+typedef struct { u32 v; } W32X;
+typedef struct { u32 *p; } WPX;
+static inline u64 SwapU64X1(u64 v) {
+    union { u64 q; u32 w[2]; } r;
+    W32X a, b;
+    a.v = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(&a.v, 0);
+    b.v = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(&b.v, 0);
+    return r.q;
+}
+
+static inline u64 SwapU64X2(u64 v) {
+    union { u64 q; u32 w[2]; } r;
+    u32 a, b;
+    WPX pa, pb;
+    pa.p = &a;
+    pb.p = &b;
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(pa.p, 0);
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(pb.p, 0);
+    return r.q;
+}
+
 static inline u64 SwapU64Ptrs(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -7776,8 +7801,8 @@ idxp+=2;count--;
 
 #pragma push
 #pragma dont_inline on
-#pragma opt_propagation off
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
+    typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
@@ -7802,7 +7827,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noSrc;
     s32 noDst;
     s32 noOp;
-    const s32 *tbl;
+    const BlendTbl *tbl;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -7810,7 +7835,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 dst;
     s32 op;
 
-    tbl = lbl_803DB588;
+    tbl = (const BlendTbl *)lbl_803DB588;
     cfg = M2C_FIELD(arg1, u32 *, 8);
     vt[3].z = z;
     vt[2].z = z;
@@ -7854,21 +7879,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = (&tbl[0])[(flags >> 13) & 3];
+            v = tbl->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = (&tbl[4])[(flags >> 16) & 0xF];
+            v = tbl->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = (&tbl[12])[(flags >> 21) & 3];
+            v = tbl->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -10209,11 +10234,11 @@ static inline void fn_8039B318_flush(u8 *b, s32 i) {
 
 M2C_UNK fn_8039B318(void) {
     static s32 s0[0x480 / 4];
-    static u8 s1[0x60];
-    static u8 s2[0x58];
-    static u8 s3[0x60];
-    static u8 s4[0xC0];
-    static u8 s5[0x40];
+    static u32 s1[0x60 / 4];
+    static u32 s2[0x58 / 4];
+    static u32 s3[0x60 / 4];
+    static u32 s4[0xC0 / 4];
+    static u32 s5[0x40 / 4];
 
     if (s0[0x2C] != 0) {
         fn_8039BBA8(s0);
