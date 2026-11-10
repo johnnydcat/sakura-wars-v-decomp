@@ -1569,8 +1569,7 @@ void fn_800F07E4(void *arg0) {
     }
     if (obj != NULL) {
         fn_801AF97C(obj, 0);
-        i = 0;
-        while (i < count) {
+        for (i = 0; i < count; list++, i++) {
             actor = *list;
             height = M2C_FIELD(actor, f32 *, 0x264);
             height = fn_80377728((void *) (lbl_8056FFBC + 0x550), (u8 *) actor + 0xBC) - height;
@@ -1579,8 +1578,9 @@ void fn_800F07E4(void *arg0) {
                  (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 1) ||
                 (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 0x6D &&
                  (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 3)) {
+                arr = lbl_803BC278;
                 fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
-                    lbl_803BC278[M2C_FIELD(arg0, s32 *, 0x60)] + lbl_805723AC * height, distance, lbl_805723B0);
+                    arr[M2C_FIELD(arg0, s32 *, 0x60)] + lbl_805723AC * height, distance, lbl_805723B0);
             } else {
                 height = lbl_805723AC * height;
                 arr = lbl_803BC288;
@@ -1595,8 +1595,6 @@ void fn_800F07E4(void *arg0) {
                     }
                 }
             }
-            list++;
-            i++;
         }
     }
 }
@@ -33838,7 +33836,9 @@ void fn_8012DDF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_propagation off
 void *fn_8012DE60(void *arg0) {
     extern u8 lbl_803FEF88[];
-    extern const f32 lbl_80572BC8, lbl_80572BCC, lbl_80572BD0, lbl_80572BD4;
+    extern F32_80572BC8 lbl_80572BC8;
+    extern F32_80572BCC lbl_80572BCC;
+    extern const f32 lbl_80572BD0, lbl_80572BD4;
     M2C_UNK fn_801A3E10();
     s32 fn_80186764(s32, s32, s32);
     s32 fn_8036A7EC(s32, s32);
