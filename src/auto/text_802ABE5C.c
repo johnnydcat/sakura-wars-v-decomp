@@ -1,6 +1,5 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
-static inline s32 RelativeOffset802AFCB0(void *p) { return ((s32 *)p)[4]; }
 
 typedef struct InterruptState802ACF70 { s32 level; } InterruptState802ACF70;
 
@@ -2369,9 +2368,10 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
 #pragma dont_inline reset
 #pragma scheduling off
 void fn_802AFCB0(void **arg0, void *arg1) {
- register s32 off = ((s32 *)arg1)[4];
- *arg0 = NULL;
- if (off + (u32)arg1) *arg0 = (char *)(off + (u32)arg1) + 8;
+ struct Offset {s32 value;} offset;
+ offset=*(struct Offset *)((char *)arg1+0x10);
+ *arg0=NULL;
+ if(offset.value+(u32)arg1) *arg0=(char *)(offset.value+(u32)arg1)+8;
 }
 #pragma scheduling reset
 #pragma scheduling reset
