@@ -15018,7 +15018,7 @@ extern const char *const lbl_803CE2DC;
 extern u8 lbl_80461350[];
 const char *version = lbl_803CE2DC;
 if (lbl_80461348[0] == 0) memset(lbl_80461350,0,0xE40);
-*lbl_80461348 += 1;
+lbl_80461348[0]++;
 }
 #pragma peephole reset
 #pragma optimization_level reset
@@ -17215,6 +17215,7 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
 }
 #pragma pop
 
+typedef struct { u8 a[0x400]; u8 b[0x400]; u8 c[0x400]; u8 pad[0x48]; s32 x; s32 y; s32 z; u8 tail[4]; } Blob8046D908;
 #pragma push
 #pragma global_optimizer off
 void fn_8024B788(s32 arg0) {
