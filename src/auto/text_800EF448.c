@@ -141,6 +141,11 @@ extern "C" M2C_UNK fn_801AF97C(void *,s32);
 extern "C" f32 fn_8039E128(f32);
 #pragma cplusplus reset
 static inline s32 ActorHasFlags255DC(void *actor, u32 flags) { return (M2C_FIELD(actor,u32 *,0xAC) & flags) != 0; }
+static inline s16 ClampAxis43794(s32 v, s16 limit) {
+    if (v < 0) return 0;
+    if (v >= limit) return (s16)(limit - 1);
+    return (s16)v;
+}
 static inline f32 ActorRatio40024(void *actor, f32 fallback) {
 f32 fn_80381560(s32);
 extern const f32 lbl_80572EA0,lbl_80572EA4;
@@ -35750,7 +35755,7 @@ void fn_80131268(void *arg0) {
     u32 i;
     void *e;
     void *p;
-    f32 angle, r;
+    f32 angle;
     obj = M2C_FIELD(arg0, void **, 0x2C);
     switch (M2C_FIELD(arg0, u32 *, 0x34)) {
     case 0:
@@ -35776,8 +35781,8 @@ void fn_80131268(void *arg0) {
             n--;
         }
         if (n == 0) {
+            f32 r = lbl_80572C48 + fn_8039E128(lbl_80572C4C);
             f32 s, c;
-            r = lbl_80572C48 + fn_8039E128(lbl_80572C4C);
             angle = fn_8039E128(lbl_80572C50);
             s = r * fn_8039DFA8((s32)angle);
             c = r * fn_8039DFF4((s32)angle);
@@ -36714,7 +36719,7 @@ M2C_FIELD(arg0,s32*,0x4E8)=0; M2C_FIELD(arg0,s32*,0x4CC)=7;
 case 7:
 M2C_FIELD(arg0,u32*,0xB0)|=4;
 M2C_FIELD(arg0,u32*,0xAC)|=0x200;
-mask=Bit800EF448(M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94));
+mask=1<<M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94);
 if(!lbl_8056FF6C){index=mask+M2C_FIELD(lbl_8056FF68,u32*,0x24C);if(!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,u32*,0x24C)=index;}
 fn_801C319C(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,s32*,0x88):0);
 M2C_FIELD(lbl_8056FFBC,s32*,8)=0; M2C_FIELD(arg0,s32*,0x4CC)=11;break;
@@ -40855,7 +40860,6 @@ extern "C" void fn_8013AC4C(void *arg0) {
     extern void *lbl_8056FF68;
     extern u8 lbl_803BF548[];
     extern f32 lbl_80572D98, lbl_80572D9C;
-    u32 n;
     s32 vol;
     void *owner;
     void *table;
@@ -40938,6 +40942,7 @@ extern "C" void fn_8013AC4C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34)++;
     case 3:
         {
+            u32 n;
             void **src;
             u32 *count;
             void **list;
@@ -45219,7 +45224,7 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 swap, rx, ry;
     void *posA, *posB, *obj;
     s16 prevX, prevY;
-    s16 i, count, adx, ady;
+    s16 i, count, adx, ady, steps;
     f32 height, scale;
     u32 flags;
     s32 kind;
@@ -45306,7 +45311,8 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     prevX = x1;
     prevY = y1;
-    for (i = 0; i < count; i++) {
+    steps = count;
+    for (i = 0; i < steps; i++) {
         v40.x += v30.x;
         v40.y += v30.y;
         v40.z += v30.z;
