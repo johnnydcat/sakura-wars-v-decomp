@@ -360,10 +360,10 @@ static inline void SetPieceUV8032b(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size
     u8 i2 = T[8];
     s[0] = tx;
     s[1] = ty;
-    qa[i2] = qc[i2] = T[a + i2];
-    qa[i1] = qb[i1] = T[a + i1];
-    qd[i2] = qb[i2] = T[a + i2] + size[0] / ((f32)(T[bx + i2] - T[a + i2]) * s[i2]);
-    qd[i1] = qc[i1] = T[a + i1] + size[1] / ((f32)(T[by + i1] - T[a + i1]) * s[i1]);
+    qa[i2] = qc[i2] = (f32)UnsignedToDouble8032(T[a + i2]);
+    qa[i1] = qb[i1] = (f32)UnsignedToDouble8032(T[a + i1]);
+    qd[i2] = qb[i2] = (f32)UnsignedToDouble8032(T[a + i2]) + size[0] / ((f32)SignedToDouble8032(T[bx + i2] - T[a + i2]) * s[i2]);
+    qd[i1] = qc[i1] = (f32)UnsignedToDouble8032(T[a + i1]) + size[1] / ((f32)SignedToDouble8032(T[by + i1] - T[a + i1]) * s[i1]);
 }
 
 #pragma push
