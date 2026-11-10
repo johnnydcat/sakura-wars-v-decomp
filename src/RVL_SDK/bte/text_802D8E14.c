@@ -5914,7 +5914,7 @@ i++;p+=0x34;
 #pragma global_optimizer on
 #pragma scheduling 750
 #pragma opt_loop_align off
-#pragma scheduling 604
+#pragma scheduling 7450
 void fn_802E56E0(u8 *arg0, void *arg1, u8 arg2) {
 s32 fn_8021864C(void*,void*,s32);
 void *memcpy(void*,const void*,u32);
@@ -5958,7 +5958,7 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
     const u8 *info = arg3;
     u16 buf[3];
     u16 state;
- u16 b,a;
+ u16 a,b;
     s32 flag = 0;
     u32 i;
 
@@ -5991,9 +5991,9 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
                     }
                 } else if ((s32)arg3 != 0) {
                     a=M2C_FIELD(info,u16*,0); b=M2C_FIELD(info,u16*,2);
- M2C_FIELD(entry,u16*,38)=b; M2C_FIELD(entry,u16*,36)=a;
+ M2C_FIELD(entry,u16*,36)=a; M2C_FIELD(entry,u16*,38)=b;
                     a=M2C_FIELD(info,u16*,4); b=M2C_FIELD(info,u16*,6);
- M2C_FIELD(entry,u16*,42)=b; M2C_FIELD(entry,u16*,40)=a;
+ M2C_FIELD(entry,u16*,40)=a; M2C_FIELD(entry,u16*,42)=b;
                     M2C_FIELD(entry, u16 *, 0x2C) = M2C_FIELD(info, u16 *, 8);
                     M2C_FIELD(entry, u16 *, 0x2E) = M2C_FIELD(info, u16 *, 0xA);
                     M2C_FIELD(entry, u16 *, 0x30) = M2C_FIELD(info, u16 *, 0xC);
@@ -14062,7 +14062,7 @@ case 4: fn_802D5CB0((s32)arg2);break;
 case 5:
 p=M2C_FIELD(arg0,void**,0x6c);
 M2C_FIELD(arg0,u8*,0x68)=0;
-fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(M2C_FIELD(arg0,void**,0x6c),u16*,0x6a),1);
+fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(p,u16*,0x6a),1);
 break;
 default:
 invalid:
