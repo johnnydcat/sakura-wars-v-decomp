@@ -7785,6 +7785,13 @@ t[39]=0;t[40]=0;t[41]=(void *)fn_802EAE3C;t[42]=(void *)fn_802EAF4C;
 }
 #pragma pop
 
+#pragma push
+#pragma always_inline on
+static inline void CopyBd6_802EA5B4(u8 *dst, const void *src) {
+  void *memcpy(void *, const void *, u32);
+  memcpy(dst, src, 6);
+}
+#pragma pop
 #pragma global_optimizer off
 #pragma optimization_level 3
 void fn_802EA5B4(const void *arg0, u16 arg1, u32 arg2, s32 arg3) {
@@ -14341,9 +14348,8 @@ case 2:
 fn_802F7EFC(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd));
 fn_802FD418(arg0);break;
 case 3: {
-u8 dlci;
+s32 dlci=*(volatile u8*)((u32)arg0+0xd);
 M2C_FIELD(arg0,u8*,0x68)=0;
-dlci=*(volatile u8*)((u8*)arg0+0xd);
 fn_802FB924(M2C_FIELD(arg0,void**,0x6c),dlci);
 fn_802F7EFC(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd));break;
 }
