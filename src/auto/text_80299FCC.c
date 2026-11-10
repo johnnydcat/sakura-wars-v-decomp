@@ -258,7 +258,11 @@ static inline BOOL appendListNode(void *arg0) {
     if (node != NULL) {
         M2C_FIELD(node, s32 *, 0) = 0;
         M2C_FIELD(node, s32 *, 4) = 0;
-        InitCallbackList((NotifyList *)((u8 *)node + 8));
+        M2C_FIELD(node, s32 *, 0xC) = 0;
+        M2C_FIELD(node, s32 *, 0x10) = 0;
+        M2C_FIELD(node, s32 *, 8) = 0;
+        ((NodeLinkInit *)node)->next = &((NodeLinkInit *)node)->next;
+        M2C_FIELD(node, void **, 0x10) = &((NodeLinkInit *)node)->next;
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
