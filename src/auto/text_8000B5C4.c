@@ -5242,7 +5242,6 @@ extern "C" s32 fn_80012054(s32 arg0) {
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
     len = strlen(sp8);
-    len += 0;
     p = sp8 + (len - 4);
     *p = '\0';
     temp_r3 = fn_800145BC(sp8);
@@ -45092,7 +45091,7 @@ void fn_8006E780(void *arg0) {
  void *p;
  void *ctx;
  s32 mgr;
- u16 old;
+ s32 old;
  f32 f0,f1,f2,f3,f4,f5,f6;
  fn_80063884(arg0);
  mgr=fn_80095D1C(0x105);
@@ -45140,7 +45139,7 @@ void fn_8006E780(void *arg0) {
   fn_80362968((void *)lbl_805709A0);
   ctx=(void *)lbl_805709A0;
   fn_80362BB0(ctx);
-  M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=old;
+  M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=old & 0xFFFF;
   fn_8000FC40();
  } else {
   fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1c0);
