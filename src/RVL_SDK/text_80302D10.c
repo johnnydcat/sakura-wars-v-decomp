@@ -7745,8 +7745,7 @@ void __GXInitGX(void) {
     M2C_UNK fn_80314AA0(M2C_UNK);
     M2C_UNK fn_80314AD0(s32, s32, s32, s32, s32, s32, s32);
     void fn_80314D70(void *, s32, s32, s32, s32, s32, s32, s32);
-    typedef M2C_UNK Ret80315350;
-Ret80315350 fn_80315350(u8 *, s32);
+    Ret80315350 fn_80315350(u8 *, s32);
     void fn_80315550(void);
     s32 fn_803155A0(s32);
     s32 fn_803155C0(s32);
