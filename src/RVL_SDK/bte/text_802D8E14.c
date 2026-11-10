@@ -5289,7 +5289,7 @@ return 3;
 
 #pragma global_optimizer on
 #pragma push
-#pragma scheduling 601
+#pragma scheduling 7400
 void fn_802E3DC0(u8 *arg0) {
  extern u8 lbl_8041BE88[];extern const u8 lbl_805753B8[4],lbl_805753BC[4];
  void fn_802E4258(s32);s32 fn_802EB69C(u8*,u8,u8);s32 fn_802EB7A4(s32,u32,u8*,u8,u8);
