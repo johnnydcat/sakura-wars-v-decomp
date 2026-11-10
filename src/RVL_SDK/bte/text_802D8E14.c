@@ -7391,7 +7391,7 @@ void fn_802E9950(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling 7450
+#pragma scheduling 750
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
  u8 status=arg0[0];
