@@ -9796,7 +9796,7 @@ void fn_802EFCD0(u32 handle, void *arg1)
 }
 
 #pragma global_optimizer off
-#pragma scheduling 604
+#pragma scheduling 603
 void fn_802EFF78(u32 arg0,u16 *arg1) {
 extern u8 lbl_804DBB98[],lbl_8041D208[];
 s32 fn_802F185C(u16);
