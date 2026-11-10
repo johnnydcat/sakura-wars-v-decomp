@@ -7,6 +7,10 @@ typedef struct {
 } Vec3i;
 
 typedef struct {
+    s32 y, x, z;
+} Vec3YXZ_83BC4;
+
+typedef struct {
     u8 pad[8];
     Vec3i v;
 } Entry80083BC4;
@@ -21,13 +25,13 @@ static Vec3i lbl_803E9338 = { 1, 1, 1 };
 static Vec3i lbl_803E9344 = { 1, 1, 1 };
 static Vec3i lbl_803E9350 = { 1, 1, 1 };
 
+#pragma global_optimizer on
 #pragma scheduling on
 void fn_80083BC4(void) {
     extern const Vec3i lbl_803C9750;
-    Table80083BC4 *t = &lbl_803E9250;
-    t->entries[0].v = lbl_803E9338;
-    t->entries[1].v = lbl_803E9344;
-    t->entries[2].v = lbl_803E9350;
-    t->entries[3].v = lbl_803C9750;
+    lbl_803E9250.entries[0].v = lbl_803E9338;
+    lbl_803E9250.entries[1].v = lbl_803E9344;
+    lbl_803E9250.entries[2].v = lbl_803E9350;
+    lbl_803E9250.entries[3].v = lbl_803C9750;
 }
 #pragma scheduling reset
