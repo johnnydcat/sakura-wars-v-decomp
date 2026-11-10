@@ -11102,21 +11102,22 @@ s32 fn_803503F0(void *arg0) {
 }
 
 typedef struct Sheet803505D0 { s32 value; } Sheet803505D0;
+typedef struct Val803505D0 { s32 value; } Val803505D0;
 typedef struct FontPtr803505D0 { u8 *p; } FontPtr803505D0;
 #pragma opt_propagation off
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-FontPtr803505D0 font; s32 glyph; Sheet803505D0 sheet; s32 rem, row, col; M2C_UNK result;
-result = ((M2C_UNK (*)(s32,const u8*,u8**,s32*))lbl_80570730)(fn_8034F730(),arg0,(u8**)&font,&glyph);
-sheet.value = glyph / (M2C_FIELD(font.p,u16*,0x1A)*M2C_FIELD(font.p,u16*,0x1C));
-*(u8**)arg1 = font.p + M2C_FIELD(font.p,u32*,0x24) + M2C_FIELD(font.p,s32*,0x14)*sheet.value;
-rem = sheet.value*M2C_FIELD(font.p,u16*,0x1A);
-rem = glyph-rem*M2C_FIELD(font.p,u16*,0x1C);
-row = rem / M2C_FIELD(font.p,u16*,(unsigned)0x1A);
-col=rem-row*M2C_FIELD(font.p,u16*,0x1A);
-*arg2=col*M2C_FIELD(font.p,u16*,0x10);
-*arg3 = row*M2C_FIELD(font.p,u16*,0x12);
-if(arg4) *arg4 = (font.p+M2C_FIELD(font.p,u16*,0x22))[glyph];
+u8 *font; s32 glyph; s32 rem, row, col; Sheet803505D0 sheet; M2C_UNK result;
+result = ((M2C_UNK (*)(s32,const u8*,u8**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
+sheet.value = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
+*(u8**)arg1 = font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet.value;
+rem = sheet.value*M2C_FIELD(font,u16*,0x1A);
+rem = glyph-rem*M2C_FIELD(font,u16*,0x1C);
+row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
+col=rem-row*M2C_FIELD(font,u16*,0x1A);
+*arg2=col*M2C_FIELD(font,u16*,0x10);
+*arg3 = row*M2C_FIELD(font,u16*,0x12);
+if(arg4) *arg4 = (font+M2C_FIELD(font,u16*,0x22))[glyph];
 return result;
 }
 #pragma opt_propagation reset
@@ -16034,7 +16035,7 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     } else {
         fire = lbl_804F7360[chan] + delay;
     }
-    if (now < fire) {
+    if (fire > now) {
         OSSetAlarm(Alarm_804F73A0[chan], fire - now, fn_80359D50);
     } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback)) {
         OSRestoreInterrupts(enabled);
