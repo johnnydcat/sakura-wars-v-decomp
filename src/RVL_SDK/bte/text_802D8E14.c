@@ -5575,7 +5575,7 @@ s32 fn_802E46A0(u8 flags, u8 *idx, void *cb) {
 s32 fn_802E475C(u32 arg0,void *arg1,BteLinkOptions *arg2) {
  extern const u8 lbl_805753C0[4],lbl_805753C4[4];
  s32 fn_8021864C(void*,void*,s32);s32 fn_802E4E28(u32,u8,void*);
- u32 i;u32 mode;u8 *p;u8 *state;s32 index;
+ u32 mode;u32 i;u8 *p;u8 *state;s32 index;
  if(arg0>=2U)arg0=0x80;
  if(!arg2)return 5;
  mode=arg2->flags&~0x10;
@@ -5592,8 +5592,8 @@ s32 fn_802E475C(u32 arg0,void *arg1,BteLinkOptions *arg2) {
  const u16 *src=(const u16 *)arg2;
  u16 *dst=(u16*)(state+arg0*10);
  u16 a,b;
- a=src[0];b=src[1];dst[0]=a;dst[1]=b;
- a=src[2];b=src[3];dst[2]=a;dst[3]=b;
+ b=src[1];a=src[0];dst[0]=a;dst[1]=b;
+ b=src[3];a=src[2];dst[2]=a;dst[3]=b;
  dst[4]=src[4];
  state[0x21]=1;
  }
@@ -6158,6 +6158,12 @@ static inline u16 *fn_802E5D68_Opts(u8 *p) {
     union { u8 *b; u16 *h; } u;
     u.b = p + 0x1868;
     return u.h;
+}
+
+static inline u8 *fn_802E5D68_Base(u16 i) {
+    union { u8 *b; u32 *w; } u;
+    u.b = lbl_804D8ED8 + i * 0x34;
+    return u.b;
 }
 
 #pragma global_optimizer off
@@ -7966,7 +7972,7 @@ void fn_802EAF4C(u32 arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma global_optimizer on
+#pragma optimization_level 3
 void fn_802EB080(u32 arg0, void *arg1) {
 u8 *p;
 void *data=arg1;
@@ -8694,11 +8700,10 @@ void fn_802ECE0C(void *arg0,u32 count,s32 arg2,s32 arg3) {
  p[11]=count;
  out=p+12;
  for(i=0;i<(s32)count;i++){
- for(j=0;j<6;j++) out[j]=address[5-j];
+ for(j=0;j<6;j++) *out++=address[5-j];
+ for(j=0;j<16;j++) *out++=key[15-j];
  address+=6;
- for(j=0;j<16;j++) out[6+j]=key[15-j];
  key+=16;
- out+=22;
  }
  fn_802E96E8(p);
 }
@@ -12437,7 +12442,6 @@ void fn_802F6854(void *arg0) {
     void fn_802D8D90(void *, s16, s32);
     u8 *p = M2C_FIELD(arg0, u8 **, 0x10);
     u8 *q;
-    struct Link {u8 *p;} link;
     u16 v;
     u8 r;
     void *zero;
@@ -12459,10 +12463,8 @@ void fn_802F6854(void *arg0) {
         M2C_FIELD(p, u8 **, 0xc) = q;
         M2C_FIELD(q, void **, 8) = zero;
     } else {
-        link = *(struct Link *)((u8 *)arg0 + 8);
-        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xc), u8 **, 8) = link.p;
-        link = *(struct Link *)((u8 *)arg0 + 0xc);
-        M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), u8 **, 0xc) = link.p;
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xc), u8 **, 8) = M2C_FIELD(arg0, u8 **, 8);
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), u8 **, 0xc) = M2C_FIELD(arg0, u8 **, 0xc);
     }
     if (M2C_FIELD(lbl_804DBFA0, u8 **, 0x7b0) == 0) {
         M2C_FIELD(lbl_804DBFA0, u8 **, 0x7b0) = (u8 *)arg0;
@@ -13753,23 +13755,23 @@ void fn_802F97BC(s32 arg0, s32 arg1, s16 *arg2) {
 extern u8 jumptable_8041F1C8[];
 M2C_UNK memset(void*,s32,s32);
 u8 data[0x3c];
-struct { u8 pad[0x68]; u16 handle; u8 pad6a[2]; u8 state; } *obj = (void *)arg0;
+u32 zero;
 u8 *msg=jumptable_8041F1C8;
 if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,msg+0xcc,arg1);
 switch(arg1) {
 case 6:
-if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void*)0x90000,msg+0x3c,obj->state,arg1);
+if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void*)0x90000,msg+0x3c,M2C_FIELD(arg0,u8*,0x6c),arg1);
 break;
 case 9:
-if(*(u16*)arg2!=0) { obj->state=0;fn_802F725C((void*)arg0,*arg2);break; }
-obj->state=2;
+if(*(u16*)arg2!=0) { zero=0; M2C_FIELD(arg0,u8*,0x6c)=zero;fn_802F725C((void*)arg0,*arg2);break; }
+M2C_FIELD(arg0,u8*,0x6c)=2;
 if(lbl_804DC788[0x414]>=4U) fn_802D8780((void*)0x90003,msg+0x58);
 memset(data,0,0x3c);
 data[2]=1; M2C_FIELD(data,u16*,4)=0x69b; data[0x20]=0;data[6]=0;
-fn_802F16D4(obj->handle,data);break;
-case 14:obj->state=0;fn_802F7F64((u32)arg0);break;
-case 5:obj->state=0;fn_802F185C(obj->handle);fn_802F7F64((u32)arg0);break;
-default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,obj->state);break;
+fn_802F16D4(M2C_FIELD(arg0,u16*,0x68),data);break;
+case 14:zero=0; M2C_FIELD(arg0,u8*,0x6c)=zero;fn_802F7F64((u32)arg0);break;
+case 5:zero=0; M2C_FIELD(arg0,u8*,0x6c)=zero;fn_802F185C(M2C_FIELD(arg0,u16*,0x68));fn_802F7F64((u32)arg0);break;
+default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2C_FIELD(arg0,u8*,0x6c));break;
 }
 }
 #pragma pop
