@@ -1,8 +1,8 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-typedef f32 F32_80572BC8;
-typedef f32 F32_80572BCC;
+typedef const f32 F32_80572BC8;
+typedef const f32 F32_80572BCC;
 typedef struct Data8012233C {
     u8 group0[0x70];
     u8 group1[0x4EC];
