@@ -32015,7 +32015,7 @@ extern "C" s32 fn_801C42F8(void *arg0, u8 *arg1) {
 extern "C" s32 fn_801C43D8(s32 arg0, void *data) {
 
 
-extern f32 lbl_8057386C;
+extern F32C801C lbl_8057386C;
 void fn_801CAC58(void*);
 void fn_801A5B18(void*,s32,s32,s32,s32,f32);
 s32 fn_801C5960(void*);
