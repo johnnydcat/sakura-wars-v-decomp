@@ -15890,8 +15890,8 @@ static inline void SITransferNext(s32 chan) {
   packet=&packets[chan];
   if(packet->chan!=-1 && *(s64 *)packet->pad18<=(s64)((u64 (*)(void))__OSGetSystemTime)()) {
    if(fn_80359B40(packet->chan,packet->output,packet->outputBytes,packet->input,packet->inputBytes,packet->callback)) {
-    fn_8034B0C0(&((struct { u8 pad[0x30]; } *)((u8 *)packets+0xC0))[chan]);
-    packet->chan=-1;
+         fn_8034B0C0(&Alarm_804F73A0[chan]);
+     packet->chan=-1;
    }
    break;
   }
@@ -15948,8 +15948,9 @@ void SIInterruptHandler(s32 arg0, s32 arg1) {
  u32 fn_80359390(void);
  s32 SITransfer(s32,void *,s32,void *,s32,void *,s64);
  void GetTypeCallback(s32,s32);
- u8 *base=(u8 *)Packet_804F72E0;
+ struct Base { u8 *p; } base;
  u32 reg;
+ base.p = (u8 *)Packet_804F72E0;
  reg=*(volatile u32 *)0xCD006434;
  if((reg&0xC0000000U)==0xC0000000U) {
   s32 chan;
@@ -15974,17 +15975,17 @@ void SIInterruptHandler(s32 arg0, s32 arg1) {
   vcount=fn_802BC680()+1;
   x=(Si_80435820[1]>>16)&0x3FF;
   for(i=0;i<4;++i) {
-   if(SIGetResponseRaw(i)) ((u32 *)(base+0x1B0))[i]=vcount;
+   if(SIGetResponseRaw(i)) ((u32 *)(base.p+0x1B0))[i]=vcount;
   }
-  vc=(u32 *)(base+0x1B0);
+  vc=(u32 *)(base.p+0x1B0);
   for(i=0;i<4;++i) {
    if(Si_80435820[1]&(0x80000000U>>(24+i))) {
     if(vc[i]==0 || (x>>1)+((volatile u32 *)vc)[i]<vcount) return;
    }
   }
-  vc=(u32 *)(base+0x1B0);
+  vc=(u32 *)(base.p+0x1B0);
   for(i=0;i<4;++i) vc[i]=0;
-  cbs=(void (**)(s32,s32))(base+0x1C0);
+  cbs=(void (**)(s32,s32))(base.p+0x1C0);
   for(i=0;i<4;++i) if(cbs[i]) cbs[i](arg0,arg1);
  }
 }
