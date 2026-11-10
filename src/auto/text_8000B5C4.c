@@ -7725,6 +7725,7 @@ s32 fn_80017BB0(void);
 #pragma cplusplus off
 #pragma push
 #pragma dont_inline on
+#pragma optimization_level 3
 void fn_80016608(void *arg0) {
 extern void *lbl_8043B948[4];
 extern const char lbl_803B7400[];
@@ -7738,22 +7739,19 @@ M2C_UNK fn_80360E18();
 M2C_UNK fn_80360EA0();
 void fn_8039F0F0(f32,f32,const char*,...);
 void *pad = lbl_8043B948[0];
-s32 n;
+const char *base; s32 n; s32 *p;
 fn_80360E3C();
 fn_80360E18(12);
-{
-s32 *p=(s32*)fn_80017BB0();
-const char *base=lbl_803B7400;
-s32 m;
+base=lbl_803B7400;
+p=(s32*)fn_80017BB0();
 fn_8039F0F0(lbl_80570EB8,lbl_80570EB8,base+0x4D,p[0]);
 fn_8039F0F0(lbl_80570EB8,lbl_80570EBC,base+0x4D,p[1]);
 fn_8039F0F0(lbl_80570EC0,lbl_80570EA8,base+0x4D,lbl_8056EC74);
 fn_8039F0F0(lbl_80570EC0,lbl_80570EC4,base+0x50);
 fn_8039F0F0(lbl_80570EC8,lbl_80570EC4,base+0x52);
 fn_8039F0F0(lbl_80570EC0,lbl_80570ECC,base+0x4D,lbl_8056EC74);
-m=(s32)fn_8000F2E4();
-fn_8039F0F0(lbl_80570ED0,lbl_80570ED4,base+0x54,fn_8000F2D8(),m);
-}
+n=(s32)fn_8000F2E4();
+fn_8039F0F0(lbl_80570ED0,lbl_80570ED4,base+0x54,fn_8000F2D8(),n);
 if(M2C_FIELD(pad,u32*,0x64)&1){
  if(--M2C_FIELD(arg0,s32*,0x74)<0){fn_80016564(arg0);M2C_FIELD(arg0,s32*,0x74)=22;}
 }
@@ -10588,7 +10586,6 @@ void fn_8001BB1C(void) {
 #pragma cplusplus on
 extern "C" s32 fn_8037D2CC(s32, s32, s32);
 #pragma cplusplus on
-#pragma scheduling 604
 extern "C" s32 fn_8001BB20(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     extern M2C_UNK lbl_803E5138[4];
     extern s32 lbl_8056FDA0;
@@ -40016,11 +40013,10 @@ f32 fn_803A1194(void *);
 void *next;
 s32 filter;
 s32 handle;
-void *self;
+void *self=arg0;
 void *p;
 handle=M2C_FIELD(arg1,s32*,0x30);
 if(!handle) return 0;
-self=arg0;
 sphere[0]=M2C_FIELD(self,f32*,0);
 sphere[1]=M2C_FIELD(self,f32*,4);
 sphere[2]=M2C_FIELD(self,f32*,8);
