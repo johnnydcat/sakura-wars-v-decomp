@@ -185,23 +185,6 @@ for(i=0;i<16;i++,p+=0x88)
 if((p[0x76]&0x80) && fn_8021864C(p+0x1c,address,6)==0) return p;
 return 0;
 }
-static inline void BteRfcSendCtrl(void *arg0,s32 arg1,u8 cmd,u8 cr) {
-void *fn_802D5BC0(s32);
-u8 fn_802FCEBC(u16,u8*,u8);
-M2C_UNK fn_802FD638(void*,s32);
-u8 *p,*buffer;
-buffer=fn_802D5BC0(2);
-if(buffer) {
-p=buffer+0x11;
-M2C_FIELD(buffer,u16 *,4)=9;
-p[0]=((cr*2)&0xFE)|1|((u8)arg1<<2);
-p[1]=cmd;
-p[2]=1;
-p[3]=fn_802FCEBC(3,p,cmd);
-M2C_FIELD(buffer,u16 *,2)=4;
-fn_802FD638(arg0,(s32)buffer);
-}
-}
 #pragma pop
 extern u8 lbl_8041BFCC[],lbl_8041C01C[];
 #pragma push
