@@ -2638,7 +2638,6 @@ fn_802D9560(&packet);
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma global_optimizer on
-#pragma scheduling 7450
 void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     void fn_802D8E14(void *, void *);
     void fn_802D8FDC(s32, s32, s32);
@@ -8198,7 +8197,6 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     u8 *addr = arg0;
     u8 *key = arg2;
     s32 i;
-    s32 n = len;
     p = fn_802D5BC0(2);
     if (p == NULL) {
         return 0;
@@ -8210,8 +8208,8 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     *pp++ = 4;
     *pp++ = 0x17;
     for (i = 0; i < 6; i++) *pp++ = addr[5 - i];
-    *pp++ = n;
-    for (i = 0; i < n; i++) *pp++ = *key++;
+    *pp++ = len;
+    for (i = 0; i < len; i++) *pp++ = *key++;
     for (; i < 16; i++) *pp++ = 0;
     fn_802E96E8(p);
     return 1;
