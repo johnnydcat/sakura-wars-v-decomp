@@ -7793,11 +7793,12 @@ fn_802F16D4(arg1,p+0x24);
 #pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
-#pragma scheduling 7400
+#pragma scheduling 603
 void fn_802EA740(u16 arg0, s32 arg1) {
   M2C_UNK fn_802D5CB0(s32);
   void *fn_802D6360(void *);
   void fn_802F1280(u32);
+  s32 fn_802F16D4(u16,void *);
   extern u8 lbl_804DB6A0[];
   u8 *p=BteFindChannel802EAE3C(arg0);
   u16 id;
@@ -7806,9 +7807,8 @@ void fn_802EA740(u16 arg0, s32 arg1) {
   void (*cb)(u16,s32);
   if(!p) return;
   if(arg1==0 && p[0]==2) {
-   q=p+0x24;
-   M2C_FIELD(p,u8*,0)=3;
-   fn_802F16D4(arg0,q);
+   *p=3;
+   fn_802F16D4((u16)arg0,(void*)((u32)p+0x24));
    return;
   }
   cb=(void (*)(u16,s32))M2C_FIELD(p,void**,0x20);
@@ -8568,7 +8568,7 @@ s32 fn_802ECB20(void) {
 #pragma push
 #pragma global_optimizer on
 #pragma optimization_level 4
-#pragma scheduling 7400
+#pragma scheduling 750
 M2C_UNK fn_802ECB7C(void *arg0,s32 enabled,u32 type,u8 *data,s32 len) {
 void fn_802E96E8(void*);
 BteCommandHeader *p=arg0;u8 *pp;s32 i;
