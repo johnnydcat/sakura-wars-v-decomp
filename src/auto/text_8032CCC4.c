@@ -340,6 +340,17 @@ static inline f64 SignedToDouble8032(s32 x) {
     u.w[1] = (u32)x ^ 0x80000000;
     return u.d - lbl_803D84C8[0];
 }
+static inline void SetPieceUVNamed8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
+    extern u8 lbl_80424138[];
+    u8 *T = lbl_80424138 + kind * 10;
+    f32 *s = &tex.x;
+    u8 i1 = T[9];
+    u8 i2 = T[8];
+    qa[i2] = qc[i2] = UnsignedToDouble8032(T[a + i2]);
+    qa[i1] = qb[i1] = UnsignedToDouble8032(T[a + i1]);
+    qd[i2] = qb[i2] = (f32)UnsignedToDouble8032(T[a + i2]) + size[0] / ((f32)SignedToDouble8032(T[bx + i2] - T[a + i2]) * s[i2]);
+    qd[i1] = qc[i1] = (f32)UnsignedToDouble8032(T[a + i1]) + size[1] / ((f32)SignedToDouble8032(T[by + i1] - T[a + i1]) * s[i1]);
+}
 static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
     extern u8 lbl_80424138[];
     u8 *T = lbl_80424138 + kind * 10;
@@ -355,8 +366,7 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
 #pragma push
 #pragma sdata2_threshold 0
 #pragma push
-#pragma sdata2_threshold 0
-#pragma opt_propagation off
+#pragma opt_propagation on
 extern "C" void fn_8032D680(void *arg0, Vec2f8032 *arg1, void *arg2, Rect8032 *arg3, u8 arg4) {
     s32 fn_80325490(void *, u8);
     void fn_80325540(s32, u8);
