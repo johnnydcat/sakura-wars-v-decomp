@@ -60,6 +60,7 @@ extern u8 lbl_804D8ED8[];
 static inline void BtuHcifFlowSpecCompEvt(u8 *p) { (void)p; }
 void *memcpy(void *,const void *,u32);
 static inline void BteInitConn5E8(u8 *p, void *addr) { p[0]=2; memcpy(p+2,addr,6); }
+static inline void BteCopyAddr(void *dst, const void *src) { memcpy(dst,src,6); }
 static inline u8 *BtmFindService6BCC(u32 id) {
 u8 *rec=lbl_804D8ED8+0x1990; s32 i;
 for(i=0;i<24;i++,rec+=0x3c) if((rec[0xe]&0x80) && M2C_FIELD(rec,u16*,0xc)==id) return rec;
