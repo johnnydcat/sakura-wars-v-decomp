@@ -12010,7 +12010,7 @@ void fn_8019C7D0(void *arg0, s32 arg1, s32 arg2) {
 #pragma global_optimizer off
 s32 fn_801C2B50(void*);
 #pragma optimization_level reset
-#pragma dont_inline off
+#pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma cplusplus on
