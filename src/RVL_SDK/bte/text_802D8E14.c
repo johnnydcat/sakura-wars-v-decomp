@@ -10604,7 +10604,8 @@ void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 602
+#pragma scheduling 750
+#pragma opt_store_scheduling on
 #pragma push
 #pragma opt_lifetimes off
 void fn_802F24AC(void *arg0,u32 arg1,void *arg2) {
