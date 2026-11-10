@@ -15003,6 +15003,7 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     *arg0 = (f32) (((c + b) + (a + d)) + (((x >> 9) & 8) + ((x >> 0xB) & 4) + (((x >> 0xF) & 1) + ((x >> 0xD) & 2))));
     return 1;
 }
+#pragma scheduling reset
 #pragma pop
 
 void fn_803A3764(s32 high,u32 low,void *arg2) {
