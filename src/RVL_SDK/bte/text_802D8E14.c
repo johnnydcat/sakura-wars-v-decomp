@@ -7792,7 +7792,7 @@ fn_802F16D4(arg1,p+0x24);
 #pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
-#pragma scheduling 603
+#pragma scheduling 7400
 void fn_802EA740(u16 arg0, s32 arg1) {
   M2C_UNK fn_802D5CB0(s32);
   void *fn_802D6360(void *);
@@ -8566,23 +8566,23 @@ s32 fn_802ECB20(void) {
 
 #pragma push
 #pragma global_optimizer on
-#pragma optimization_level 4
+#pragma optimization_level 3
 #pragma scheduling 750
 M2C_UNK fn_802ECB7C(void *arg0,s32 enabled,u32 type,u8 *data,s32 len) {
 void fn_802E96E8(void*);
 BteCommandHeader *p=arg0;u8 *pp;s32 i;
-p->offset=0;
 pp=p->data;
+p->offset=0;
 *pp++=5;*pp++=0xC;
 if(enabled) {
 p->len=len+5;
 *pp++=len+2;*pp++=enabled;*pp++=type;
 if(type==1) {
 *pp++=data[2];*pp++=data[1];*pp++=data[0];*pp++=data[5];*pp++=data[4];*pp++=data[3];
-len=(u8)(len-6);data+=6;
+data+=6;len=(u8)(len-6);
 }else if(type==2) {
 *pp++=data[5];*pp++=data[4];*pp++=data[3];*pp++=data[2];*pp++=data[1];*pp++=data[0];
-len=(u8)(len-6);data+=6;
+data+=6;len=(u8)(len-6);
 }
 if(len)for(i=0;i<len;i++)*pp++=data[i];
 } else {p->len=4;*pp++=1;*pp++=enabled;}
