@@ -1553,9 +1553,8 @@ static inline s32 VISetRegsBA380(u8 *base) {
             *(volatile u64 *)&lbl_80570288 &= ~fn_80215E54(1, 63 - regIndex);
         }
         lbl_80570280 = 0;
-        hv = base + 0xf0;
-        lbl_805702B4 = M2C_FIELD(hv, void **, 0x54);
-        CurrTvMode_805702B0 = M2C_FIELD(hv, u32 *, 0x28);
+        lbl_805702B4 = M2C_FIELD(base + 0xf0, void **, 0x54);
+        CurrTvMode_805702B0 = M2C_FIELD(base + 0xf0, u32 *, 0x28);
         lbl_805702A8 = lbl_805702AC;
         return 1;
     }
