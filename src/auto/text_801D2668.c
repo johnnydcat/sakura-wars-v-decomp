@@ -253,8 +253,6 @@ fn_80362428(v,4,1);
 }}
 
 #pragma dont_inline off
-#pragma push
-#pragma scheduling 7450
 void fn_801D2CA8(void *arg0,s32 arg1,f32 width,f32 height,f32 spread) {
 void fn_80362428(Vert*,s32,s32);
 s32 fn_802158B4(f32);void fn_80362420(Vert*,s32,s32,s32);
@@ -287,7 +285,6 @@ fn_80362428(v,4,1);
 }
 fn_80363074(lbl_805709A0);
 }
-#pragma pop
 void fn_801D2F90(void *arg0) {
 #pragma global_optimizer on
     void fn_8007E92C(void *, s32, f32, f32);
