@@ -1038,41 +1038,27 @@ OSRestoreInterrupts(irq.level);return 1;
 #pragma push
 #pragma global_optimizer off
 void fn_802AD1B0(void *arg0) {
-    s32 OSDisableInterrupts();
-    M2C_UNK OSRestoreInterrupts(s32);
-    s32 fn_802976A0(void);
-    M2C_UNK fn_80297B50(s32, s32);
-    void *fn_802AF000();
-    void fn_802AF370(u8 *, u8 *);
-    s32 level;
-    void *p;
-    void *q;
-    s32 j;
-    s32 i;
-    s32 temp;
-
-    level = OSDisableInterrupts();
-    if (M2C_FIELD(arg0, u8 *, 0x9C) == 0) {
-        OSRestoreInterrupts(level);
-        return;
-    }
-    p = arg0;
-    for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
-        q = p;
-        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
-            temp = M2C_FIELD(q, s32 *, 0xC);
-            if (temp != 0) {
-                fn_80297B50(fn_802976A0(), temp);
-                M2C_FIELD(q, s32 *, 0xC) = 0;
-            }
-            q = (void *) ((char *) q + 4);
-        }
-        p = (void *) ((char *) p + 0x10);
-    }
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
-    fn_802AF370(fn_802AF000(), arg0);
-    M2C_FIELD(arg0, u8 *, 0x9C) = 0;
-    OSRestoreInterrupts(level);
+s32 OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts(s32);
+s32 fn_802976A0(void); M2C_UNK fn_80297B50(s32,s32);
+void *fn_802AF000(); void fn_802AF370(u8 *,u8 *);
+struct {s32 value;} level;
+void *p;void *q;s32 j;s32 i;s32 temp;
+level.value=OSDisableInterrupts();
+if(M2C_FIELD(arg0,u8 *,0x9C)==0){OSRestoreInterrupts(level.value);return;}
+p=arg0;
+for(j=0;j<M2C_FIELD(arg0,s32 *,0x8C);j++){
+q=p;
+for(i=0;i<M2C_FIELD(arg0,s32 *,0x90);i++){
+temp=M2C_FIELD(q,s32 *,0xC);
+if(temp!=0){fn_80297B50(fn_802976A0(),temp);M2C_FIELD(q,s32 *,0xC)=0;}
+q=(u8 *)q+4;
+}
+p=(u8 *)p+0x10;
+}
+M2C_FIELD(arg0,s32 *,0x8C)=0;
+fn_802AF370(fn_802AF000(),arg0);
+M2C_FIELD(arg0,u8 *,0x9C)=0;
+OSRestoreInterrupts(level.value);
 }
 #pragma pop
 
@@ -2380,14 +2366,13 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
     return fn_802AFB70(e.a, e.b, s);
 }
 #pragma dont_inline reset
+#pragma scheduling off
 void fn_802AFCB0(void **arg0, void *arg1) {
-    void *zero = NULL;
-    s32 off = ((s32 *) arg1)[4];
-    *arg0 = zero;
-    if (off + (u32) arg1 != 0) {
-        *arg0 = (char *) (off + (u32) arg1) + 8;
-    }
+ register s32 off = ((s32 *)arg1)[4];
+ *arg0 = NULL;
+ if (off + (u32)arg1) *arg0 = (char *)(off + (u32)arg1) + 8;
 }
+#pragma scheduling reset
 #pragma scheduling reset
 
 void fn_802AFCD0(s32 *arg0, s32 arg1) {
