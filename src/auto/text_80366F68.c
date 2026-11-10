@@ -1765,10 +1765,11 @@ typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
 void fn_803698A0(void *arg0, u8 *arg1) {
 M2C_UNK fn_80387F80(void *); void fn_80369D3C(void *,s32); void fn_80369BD8(void *,const void *); void fn_80369B04(s32,s32); void fn_80369B1C(s32,s32); M2C_UNK fn_80369C7C(void *,f32,f32);
 extern const u8 lbl_803D8D38[48]; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
-const u8 *colors=lbl_803D8D38;
+struct C803D8D38 { u8 v0[0x10]; u8 v1[0x10]; u8 v2[0x10]; };
+struct C803D8D38 *colors=(struct C803D8D38 *)lbl_803D8D38;
 M2C_FIELD(arg0,s32 *,0)=0x54494C48;M2C_FIELD(arg0,u32 *,4)&=~0x20000000;
 fn_80387F80((u8 *)arg0+0x3C);fn_80369D3C(arg0,2);
-fn_80369BD8(arg0,colors);fn_80369B04((s32)arg0,(s32)(colors+0x10));fn_80369B1C((s32)arg0,(s32)(colors+0x20));fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
+fn_80369BD8(arg0,colors->v0);fn_80369B04((s32)arg0,(s32)colors->v1);fn_80369B1C((s32)arg0,(s32)colors->v2);fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -2794,6 +2795,7 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
     *arg3 = M2C_FIELD((u8 *) arg0 + (arg1 - 1) * 4, f32 *, 0x74);
 }
 
+#pragma opt_common_subs off
 #pragma opt_lifetimes off
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
@@ -4438,9 +4440,11 @@ s32 fn_8036E2B0(void) {
     extern s32 lbl_805709F8;
     extern s32 lbl_805709FC;
     extern s32 lbl_80570A00;
-    s32 mgr;
-    void ***obj;
+    void *obj;
     s32 ctx;
+    s32 mgr;
+    s32 *p;
+    s32 m;
 
     mgr = lbl_805709A0;
     obj = fn_80362AA4(mgr, 7, 2);
@@ -4449,21 +4453,23 @@ s32 fn_8036E2B0(void) {
     }
     ctx = fn_80372F34(0x18);
     if (ctx == 0) {
-        obj[2][1] = NULL;
-        obj[2][0] = NULL;
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = NULL;
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = 0;
         return 0;
     }
-    obj[2][1] = (void *) fn_8036E17C;
-    obj[2][0] = (void *) ctx;
+    p = (s32 *)ctx;
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = (void *) fn_8036E17C;
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = ctx;
     M2C_FIELD(mgr, s32 *, 0x124) = 1;
-    M2C_FIELD(ctx, s32 *, 8) = M2C_FIELD(mgr, s32 *, 0x120);
-    M2C_FIELD(mgr, s32 *, 0x184) = 1;
-    fn_80369F88((Struct80369F88 *) M2C_FIELD(mgr, s32 *, 0x180));
-    M2C_FIELD(ctx, s32 *, 0xC) = M2C_FIELD(mgr, s32 *, 0x180);
-    M2C_FIELD(ctx, s32 *, 0) = 0;
-    M2C_FIELD(ctx, s32 *, 4) = 0;
-    M2C_FIELD(ctx, s32 *, 0x10) = 0;
-    M2C_FIELD(ctx, s32 *, 0x14) = 0;
+    m = mgr;
+    M2C_FIELD(p, s32 *, 8) = M2C_FIELD(m, s32 *, 0x120);
+    M2C_FIELD(m, s32 *, 0x184) = 1;
+    fn_80369F88((Struct80369F88 *) M2C_FIELD(m, s32 *, 0x180));
+    M2C_FIELD(p, s32 *, 0xC) = M2C_FIELD(m, s32 *, 0x180);
+    M2C_FIELD(p, s32 *, 0) = 0;
+    M2C_FIELD(p, s32 *, 4) = 0;
+    M2C_FIELD(p, s32 *, 0x10) = 0;
+    M2C_FIELD(p, s32 *, 0x14) = 0;
     lbl_805709F8 = 1;
     lbl_805709FC = ctx;
     lbl_80570A00 = 0;
@@ -6667,9 +6673,9 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    out[0] = (t * farg0) + x;
-    out[1] = (sp8[1] * farg0) + y;
-    out[2] = (sp8[2] * farg0) + z;
+    out[0] = x + (t * farg0);
+    out[1] = y + (sp8[1] * farg0);
+    out[2] = z + (sp8[2] * farg0);
 }
 
 #pragma use_lmw_stmw on
@@ -13400,6 +13406,7 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
+#pragma opt_lifetimes off
 void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
 {
   extern f32 lbl_805757D0;
@@ -13407,16 +13414,16 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
   extern f32 lbl_805757DC;
   extern f32 lbl_805757EC;
   extern f32 lbl_805757F0;
-  f32 base2;
-  f32 base1;
   f32 c;
   f32 k;
+  f32 base0;
+  f32 base1;
+  f32 one;
+  f32 base2;
   f32 w;
   f32 scale;
-  f32 one;
   f32 d;
   f32 e;
-  f32 base0;
   f32 new_var;
   base0 = M2C_FIELD(arg3, f32 *, 8);
   k = lbl_805757DC;
@@ -13436,6 +13443,7 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
   e = base2 - (M2C_FIELD(arg2, f32 *, 0x10));
   M2C_FIELD(arg3, f32 *, 0x20) = scale * ((d * k) + ((d * w) + (c * (e - (d * k)))));
 }
+#pragma opt_lifetimes reset
 
 void fn_8037E91C(void *arg0, void *arg1, void *arg2) {
     f32 scale, dx, dy, dz;
@@ -16113,9 +16121,7 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
 #pragma opt_lifetimes on
 M2C_UNK fn_80383BFC(s32 arg0_,s32 arg1,s32 arg2_) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
-extern s32 lbl_8056B760[];
-extern s32 lbl_80439B58[];
-extern s32 lbl_8056B740[];
+extern s32 lbl_8056B740[],lbl_80439B58[],lbl_8056B760[];
 void *arg0=(void*)arg0_;
 void *arg2=(void*)arg2_;
 Param80382E3C s;
