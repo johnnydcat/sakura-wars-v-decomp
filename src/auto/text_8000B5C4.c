@@ -666,12 +666,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  u = SwapU32p_8004747C(&v);
  return *(f32 *)&u;
 }
-extern f32 lbl_805715C4;
-extern const f32 lbl_805715C8;
-f32 fn_8039E128(f32);
-static inline f32 ScaleSwap_80058EAC(f32 *p, f32 base, f32 one) {
- return SwapF32p_8004747C(p) * (fn_8039E128(lbl_805715C8) - one) + base;
-}
 
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
