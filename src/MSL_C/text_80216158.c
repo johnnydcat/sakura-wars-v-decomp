@@ -2117,10 +2117,12 @@ char *float2str(f64 value, char *buff, print_format format) {
     form.style = 0;
     form.digits = 0x20;
     fn_802171F8(&form, value, &dec);
-    q = dec.sig.text + dec.sig.length;
-    while (dec.sig.length > 1 && (s32)*--q == '0') {
-        dec.sig.length--;
-        dec.exp++;
+    {
+        u8 *t = dec.sig.text + dec.sig.length;
+        while (dec.sig.length > 1 && (s32)*--t == '0') {
+            dec.sig.length--;
+            dec.exp++;
+        }
     }
     switch (dec.sig.text[0]) {
     case '0':
@@ -2656,14 +2658,15 @@ s32 sprintf(char *s, const char *format, ...) {
 #pragma push
 #pragma opt_pointer_aliasing off
 char *fn_8021AED0(char *s, scan_format *format) {
+    s32 i;
+    u8 *p;
     s32 c;
     s32 flag_found;
     s32 invert;
-    s32 i;
-    u8 *p;
     scan_format f = lbl_803C9D88;
 
-    if ((c = *++s) == '%') {
+    c = *++s;
+    if (c == '%') {
         f.conversion_char = c;
         *format = f;
         return s + 1;
