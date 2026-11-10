@@ -14883,13 +14883,6 @@ Ret802FBED0 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma push
 #pragma scheduling 7400
-static inline void bte_put4(u8 *pp, u8 a, u8 b, u8 c, u8 d) {
-pp[0]=a;
-pp[1]=b;
-pp[2]=c;
-pp[3]=d;
-}
-
 M2C_UNK fn_802FBFF0(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 void *fn_802D5BC0(s32);
 void fn_802FBB48(void*,s32,void*);
