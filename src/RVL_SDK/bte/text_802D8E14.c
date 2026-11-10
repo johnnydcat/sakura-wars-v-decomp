@@ -7793,13 +7793,7 @@ void fn_802EA544(void) {
 }
 #pragma opt_lifetimes reset
 
-static inline void BteCopy6_802EA5B4(void *dst, const void *src) {
-void *memcpy(void *,const void *,u32);
-memcpy(dst,src,6);
-}
-
 #pragma global_optimizer off
-#pragma dont_inline off
 void fn_802EA5B4(const void *arg0, u16 arg1, u32 arg2, s32 arg3) {
 extern u8 lbl_8056F718[8],lbl_8041CCE0[],lbl_8041CD24[];
 s32 fn_8021864C(void*,void*,s32);
@@ -9492,7 +9486,7 @@ u8 fn_802EE9E0(void *arg0, u16 arg1, u8 *arg2) {
 void *memcpy(void *, const void *, unsigned long);
 extern u8 lbl_804DBB98[];
 s32 fn_8021864C(void *, void *, s32);
-u8 *p; s32 offset; s32 i; u8 *q; u8 *entry;
+u8 *p; s32 offset; s32 i; u8 *q; u8 *entry; u8 one;
 p=lbl_804DBB98;
 if (!p[0x400]) return 1;
 for(i=0;i<16;i++,p+=0x34) { if(fn_8021864C(arg0,p+1,6)==0) break; }
@@ -9500,10 +9494,11 @@ if(i==16) { q=lbl_804DBB98; for(i=0;i<16;q+=0x34,i++) { if(!*q) break; } }
 if(i==16) return 3;
 offset=i*0x34;
 p=lbl_804DBB98;
-if(p[offset]==0) {
+if(!p[offset]) {
+one=1;
 entry=p+offset;
-p[offset]=1;
-memcpy(&entry[1],arg0,6);
+p[offset]=one;
+memcpy(entry+1,arg0,6);
 entry=p+offset; entry[10]=0; entry[12]=0;
 }
 *(s16 *)(lbl_804DBB98+offset+8)=arg1;
