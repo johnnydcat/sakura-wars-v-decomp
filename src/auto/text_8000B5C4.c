@@ -15526,17 +15526,7 @@ void fn_800273A8(void) {
 
 }
 
-static inline s32 HasMotion_800273AC(void *arg0) {
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x58), s32 *, 4) == 0) {
-        return 0;
-    }
-    return 1;
-}
-
-#pragma opt_propagation off
-#pragma push
-#pragma cplusplus off
-void fn_800273AC(void *arg0) {
+static inline void Draw_800273AC(void *arg0) {
 M2C_UNK fn_803623F8(s32,s32,s32);
 M2C_UNK fn_80362950(void *);
 M2C_UNK fn_80362968(void *);
@@ -15555,8 +15545,7 @@ s32 slot;
 void *ctx;
 s32 old;
 void *restore,*state;
-if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
-if(M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)!=0) {
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)==0) return;
 ctx=(void*)lbl_805709A0;
 fn_80363004(ctx);
 fn_803629A8(ctx,M2C_FIELD(arg0,s32*,0x34),M2C_FIELD(arg0,s32*,0x70));
@@ -15583,9 +15572,58 @@ fn_80362968((void*)lbl_805709A0);
 restore=(void*)lbl_805709A0;
 SetSlot_800373F4(restore,old);
 fn_80363074(ctx);
-} else {
-arg0=arg0;
 }
+
+#pragma opt_propagation off
+#pragma push
+#pragma cplusplus off
+void fn_800273AC(void *arg0) {
+M2C_UNK fn_803623F8(s32,s32,s32);
+M2C_UNK fn_80362950(void *);
+M2C_UNK fn_80362968(void *);
+s32 fn_80362980(void *);
+M2C_UNK fn_803629A8(void *,s32,s32);
+M2C_UNK fn_80362BB0(void *);
+M2C_UNK fn_80363004(void *);
+M2C_UNK fn_80363074(void *);
+M2C_UNK fn_8039E28C(void *);
+s32 fn_80022E30(void *);
+void fn_80028888(void *);
+extern s32 lbl_805709A0;
+extern const f32 lbl_80571030;
+void *current;
+s32 slot;
+void *ctx;
+s32 old;
+void *restore,*state;
+if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
+if(!HasMotion_800273AC(arg0)) return;
+ctx=(void*)lbl_805709A0;
+fn_80363004(ctx);
+fn_803629A8(ctx,M2C_FIELD(arg0,s32*,0x34),M2C_FIELD(arg0,s32*,0x70));
+fn_80362BB0(ctx);
+state=M2C_FIELD(ctx,void**,0x120);
+M2C_FIELD(state,u8*,0x4D)=(M2C_FIELD(state,u8*,0x4D)&0xF8)|1;
+fn_80362BB0(ctx);
+state=M2C_FIELD(ctx,void**,0x120);
+M2C_FIELD(state,u8*,0x4D)=(M2C_FIELD(state,u8*,0x4D)&0xC7)|0x18;
+current=(void*)lbl_805709A0;
+slot=M2C_FIELD(arg0,s32*,0x74);
+old=M2C_FIELD(M2C_FIELD(current,void**,0x120),s8*,0x4C);
+SetSlot_800373F4(current,slot);
+fn_80362950((void*)lbl_805709A0);
+fn_8039E28C((void*)fn_80362980((void*)lbl_805709A0));
+if(fn_80022E30(arg0)) {
+if((M2C_FIELD(arg0,f32*,0x78) <= SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,8)) + SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,0xC)))
+ || SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,8)) < lbl_80571030)
+ fn_80028888(arg0);
+} else {
+fn_803623F8(M2C_FIELD(arg0,s32*,0x30),M2C_FIELD(arg0,s32*,0x5C),1);
+}
+fn_80362968((void*)lbl_805709A0);
+restore=(void*)lbl_805709A0;
+SetSlot_800373F4(restore,old);
+fn_80363074(ctx);
 }
 #pragma pop
 #pragma opt_propagation reset
