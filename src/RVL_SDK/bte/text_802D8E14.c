@@ -4334,7 +4334,7 @@ u8 afhFeatures;
             lbl_804D8ED8[0x27BE] = 0xFFU;
             lbl_804D8ED8[0x27BD] = 0xFFU;
             if ((u8) lbl_804D8ED8[0x27C0] >= 3U) {
-                ((void(*)(void*,const void*,u32,u32,u32,u32))fn_802D8800)((void*)0xD0002, msg + unused * 0, temp_r27, 0xFF, temp_r29, 0xFF);
+                ((void(*)(void*,const void*,u32,u32,u32,u32))fn_802D8800)((void*)0xD0002, (void *)((u32)msg + 0), temp_r27, 0xFF, temp_r29, 0xFF);
             }
             afhFeatures=lbl_804D8ED8[0x645];
             if (((afhFeatures & 8) || (lbl_804D8ED8[0x644] & 0x10) || (afhFeatures & 0x10)) && (((u8) lbl_804D8ED8[0x27BD] != temp_r27) || ((u8) lbl_804D8ED8[0x27BE] != temp_r29)) && (fn_802ED814(temp_r27, temp_r29) != 0)) {
@@ -5246,6 +5246,7 @@ return 3;
 }
 
 #pragma global_optimizer on
+static inline void Fail802E3DC0(u8 *b, s32 err) { void fn_802E4258(s32); b[0x1844]=0; fn_802E4258(err); }
 #pragma push
 #pragma scheduling 7400
 void fn_802E3DC0(const u8 *arg0) {
@@ -9368,7 +9369,7 @@ void fn_802EE3EC(s32 arg0) {
         M2C_FIELD(info, u16 *, 0x66) = M2C_FIELD(n, u16 *, 8);
     }
     M2C_FIELD(lbl_804DBB98, void **, 0x3FC) = rec;
-    M2C_FIELD(lbl_804DBB98, void (**)(s32, u32, void *), 0x384)(0, (u16)flags, lbl_804DBB98 + 0x38C);
+    M2C_FIELD(lbl_804DBB98, void (**)(s32, u16, void *), 0x384)(0, flags, lbl_804DBB98 + 0x38C);
 }
 #pragma opt_store_scheduling reset
 
