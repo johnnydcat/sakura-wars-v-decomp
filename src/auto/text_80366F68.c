@@ -11644,7 +11644,7 @@ state3:M2C_FIELD(arg0,s32*,0x38)++;{ const Cmd12 *p=(const Cmd12*)(base+0xFC); s
 #pragma global_optimizer on
 #pragma cplusplus on
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 extern "C" s32 fn_8037B8E0(void *arg0) {
  extern Cmd12 lbl_80439428;
  extern u8 lbl_803DA160[];
