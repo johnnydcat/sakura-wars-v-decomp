@@ -163,6 +163,8 @@ typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; 
 typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
 typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
 PlayRecordWork lbl_804EEE20;
+u64 OSGetTime(void);
+static inline void PlayRecordStamp_80355790(PlayRecordData *rec) { u32 sum; s32 i; u32 *p; rec->time=OSGetTime(); sum=0; p=rec->data; for(i=0;i<31;i++)sum+=*p++; rec->checksum=sum; }
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
@@ -2677,7 +2679,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         level = OSDisableInterrupts();
         result = 0;
         if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-          full = 0 - __responses_804E7FC0[0];
+          full = (s32)(0 - (s16)0) - (s32)__responses_804E7FC0[0];
           full = full + __responses_804E7FC0[1];
         } else {
           full = 16 <= (__responses_804E7FC0[1] - __responses_804E7FC0[0]);
@@ -2695,7 +2697,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         } else {
           if (__mailboxAck_8056F810 > 0) {
             if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-              empty = 0 - __responses_804E7FC0[0];
+              empty = (s32)(0 - (s16)0) - (s32)__responses_804E7FC0[0];
               empty = empty + __responses_804E7FC0[1];
             } else {
               empty = __responses_804E7FC0[0] == __responses_804E7FC0[1];
@@ -5420,16 +5422,16 @@ void fn_80342930(void *arg0) {
     s16 *vol;
     s16 *sur;
     s32 *vol32;
-    u32 left;
-    u32 right;
-    u32 invLeft;
-    u32 invRight;
+    s32 left;
+    s32 right;
+    s32 invLeft;
+    s32 invRight;
     AiTables *tables;
 
     tables = &lbl_80426B88;
-    left = M2C_FIELD(arg0, u32 *, 0x18);
-    right = M2C_FIELD(arg0, u32 *, 0x1C);
+    left = M2C_FIELD(arg0, s32 *, 0x18);
     invLeft = 0x7F - left;
+    right = M2C_FIELD(arg0, s32 *, 0x1C);
     invRight = 0x7F - right;
     if (lbl_8057069C == 3) {
         vol = tables->volume16;
@@ -8323,15 +8325,15 @@ if(fn_80310300(lbl_8056F8E0,0,0,(void *)asyncRoutine,0)!=0){if(s_callback_805706
 }
 else if(stage==5){
 if(result==0){
-s_rBuf_804EDD40[0xff]='\0';
-len=fn_8021E40C(s_rBuf_804EDD40);
-memset(s_wBuf_804EDE40,' ',0xfe);
+s_rBuf_804EDD40[0xff]=0;
+result=fn_8021E40C(s_rBuf_804EDD40);
+memset(s_wBuf_804EDE40,0x20,0xfe);
 fn_80354AB0(OSGetTime(),calendar);
 fn_8021C474(name,(char *)fn_80348DF0()+7,0x11);
-name[8]='-';name[17]='\0';
-result=fn_8021AD08(s_wBuf_804EDE40,0x100,lbl_80427974,len%63+1,calendar[5],calendar[4]+1,calendar[3],calendar[2],calendar[1],calendar[0],(short)name,s_message_804EDC40);
-if(result<0x100){s_wBuf_804EDE40[result]=' ';}
-s_wBuf_804EDE40[0xfe]='\r';s_wBuf_804EDE40[0xff]='\n';
+name[8]='-';name[17]=(char)(len=0);
+len=fn_8021AD08(s_wBuf_804EDE40,0x100,lbl_80427974,result%63+1,calendar[5],calendar[4]+1,calendar[3],calendar[2],calendar[1],calendar[0],name,s_message_804EDC40);
+if(len<0x100){s_wBuf_804EDE40[len]=' ';}
+s_wBuf_804EDE40[0xfe]=13;s_wBuf_804EDE40[0xff]=10;
 if(fn_80310480(lbl_8056F8E0,(s32)s_wBuf_804EDE40,0x100,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
 }else if(s_callback_805706B0)s_callback_805706B0(0);
 }
@@ -10435,7 +10437,7 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
 
 void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
  s32 fn_8034FEF0(const u8*,s32,s32,s32,s32*);
- u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row;
+ u32 glyph[72]; u32 tile; s32 advance; u8 *dst; s32 x; u32 row; s32 rowOffset;
  nextLine:
  if(height-24<top) return;
  x=left;dst=buffer+2*(left+top*width);
@@ -10450,7 +10452,7 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  for(currentX=x,col=0;col<24;currentX++,col++){
  s32 shade; s32 off;
  shade=*(rowData+(col&~7)); shade=((u32)shade>>((7-(col&7))*4))&15;
- if(shade){off=2*(rowOffset+(s32)col);shade=(s32)color[0]*shade;
+ if(shade){off=2*((s32)col+rowOffset);shade=(s32)color[0]*shade;
  shade = (shade*239)/255; dst[off]=shade/15+16;
  if(currentX&1){dst[off-1]=color[1];dst[off+1]=color[2];}
  else {dst[off-1]=color[2];dst[off+1]=color[1];}
@@ -13777,12 +13779,11 @@ void PlayRecordCallback_80355790(s32 result,s32 unused){
 extern u8 lbl_80435360[];
 extern s32 PlayRecordTerminate_805707C0,PlayRecordLastError_805707CC,PlayRecordTerminated_805707C4,PlayRecordRetry_805707C8,PlayRecordState_8056F960,PlayRecordGet_805707B8,PlayRecordError_805707BC;
 extern s64 lbl_805707D0;
-PlayRecordWork2 *work=(PlayRecordWork2*)&lbl_804EEE20;
+PlayRecordWork *work=&lbl_804EEE20;
 s32 error=0;
 u32 sum;
 s32 i;
 u32 *p;
-PlayRecordData *rec;
 PlayRecordLastError_805707CC=result;
 if(PlayRecordTerminate_805707C0){PlayRecordTerminated_805707C4=1;return;}
 if(!PlayRecordRetry_805707C8){
@@ -13793,7 +13794,7 @@ if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm(work->alarm);OSSetAlarm
 if(result==0){if(!PlayRecordGet_805707B8)PlayRecordState_8056F960=2;else PlayRecordState_8056F960=4;}
 else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=7;return;}break;
 case 2:
-if((u32)result==128){PlayRecordGet_805707B8=1;lbl_805707D0=(&work->record)->time;PlayRecordState_8056F960=3;}
+if((u32)result==128){PlayRecordGet_805707B8=1;lbl_805707D0=((PlayRecordData*)work->record)->time;PlayRecordState_8056F960=3;}
 else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
 case 3:
 if(!result)PlayRecordState_8056F960=4;else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
@@ -13805,7 +13806,7 @@ else PlayRecordState_8056F960=3;
 }else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
 case 6:
 if(PlayRecordError_805707BC){PlayRecordState_8056F960=7;return;}
-if(!result){lbl_805707D0=(&work->record)->time;PlayRecordState_8056F960=1;}
+if(!result){lbl_805707D0=((PlayRecordData*)work->record)->time;PlayRecordState_8056F960=1;}
 else{PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;}break;
 default:PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;
 }
@@ -13813,17 +13814,16 @@ default:PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;
 PlayRecordRetry_805707C8=0;
 switch(PlayRecordState_8056F960){
 case 1:error=fn_80347E10((s32)lbl_80435360,(s32)work->file,3,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
-case 2:error=fn_80347230((s32*)work->file,(s32)&work->record,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
+case 2:error=fn_80347230((s32*)work->file,(s32)work->record,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 3:error=fn_803473A0((s32*)work->file,0,0,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 4:OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(s64)(*(u32*)0x800000F8>>2)*60,fn_80355780);break;
 case 5:
-rec=&work->record;
-rec->time=OSGetTime();
+((PlayRecordData*)work->record)->time=OSGetTime();
 sum=0;
-p=rec->data;
+p=((PlayRecordData*)work->record)->data;
 for(i=0;i<31;i++)sum+=*p++;
-work->record.checksum=sum;
-error=fn_80347320((s32*)work->file,(s32)&work->record,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
+work->record[0]=sum;
+error=fn_80347320((s32*)work->file,(s32)work->record,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 6:error=fn_80348000(work->file,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 }
 if(error){
@@ -15476,6 +15476,7 @@ OSRestoreInterrupts(level);
 }
 #pragma pool_data reset
 #pragma dont_inline off
+#pragma opt_propagation off
 void fn_803589D0(s32 result, void *arg1) {
     extern M2C_UNK Control_804EF140[100];
     extern const char ConfFileName_803D86F0[];
@@ -15916,9 +15917,10 @@ void SIInterruptHandler(s32 arg0, s32 arg1) {
  u32 fn_80359390(void);
  s32 SITransfer(s32,void *,s32,void *,s32,void *,s64);
  void GetTypeCallback(s32,s32);
- u8 *base=(u8 *)Packet_804F72E0;
  u32 reg;
+ u8 *base;
  reg=*(volatile u32 *)0xCD006434;
+ base=(u8 *)Packet_804F72E0;
  if((reg&0xC0000000U)==0xC0000000U) {
   s32 chan;
   u32 sr;
@@ -16049,35 +16051,38 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
 void GetTypeCallback(s32 chan,s32 error){
 extern u32 Type_80435838[4],lbl_8057082C;
 u64 __OSGetSystemTime(void);
-u8 *base=(u8*)Packet_804F72E0;
 u32 type,fix,id,mask,old; s32 i;void (**f)(s32,u32);
 Type_80435838[chan]&=~0x80;
 Type_80435838[chan]|=error;
-*(s64*)((base+0xA0)+chan*8)=__OSGetSystemTime();
+TypeTime_804F7380[chan]=__OSGetSystemTime();
 type=Type_80435838[chan];mask=0x80000000U>>chan;old=lbl_8057082C;lbl_8057082C=old&~mask;fix=old&mask;
 if((error&15)||(type&0x18000000)!=0x08000000||!(type&0x80000000)||(type&0x04000000)){
 fn_80352E50(chan,0);type=Type_80435838[chan];
-f=(void(**)(s32,u32))((base+0x1E0)+chan*16);
+f=(void(**)(s32,u32))TypeCallback_804F74C0[chan];
 for(i=0;i<4;i++,f++){if(*f){void(*g)(s32,u32)=*f;*f=0;g(chan,type);}}return;}
 id=(u32)fn_80352DD0(chan)<<8;
 if(fix && (id&0x100000)){
-Type_80435838[chan]=0x80;((u32*)(base+0x1D0))[chan]=(id&0xCFFF00)|0x4E100000;
-SITransfer(chan,&((u32*)(base+0x1D0))[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
+CmdFixDevice_804F74B0[chan]=(id&0xCFFF00)|0x4E100000;Type_80435838[chan]=0x80;
+SITransfer(chan,&CmdFixDevice_804F74B0[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
 if(type&0x100000){
 u32 bits=type&0xCFFF00;
 if((id&0xCFFF00)!=bits){
-if(!(id&0x100000))id=bits|0x100000;
+if(!(id&0x100000)){id=bits;id|=0x100000;}
 fn_80352E50(chan,(u16)(id>>8));
-((u32*)(base+0x1D0))[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
-SITransfer(chan,&((u32*)(base+0x1D0))[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
+CmdFixDevice_804F74B0[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
+SITransfer(chan,&CmdFixDevice_804F74B0[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
 }else if(type&0x40000000){
-id=(type&0xCFFF00)|0x100000;fn_80352E50(chan,(u16)(id>>8));
-((u32*)(base+0x1D0))[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
-SITransfer(chan,&((u32*)(base+0x1D0))[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;
+id=type&0xCFFF00;id|=0x100000;fn_80352E50(chan,(u16)(id>>8));
+CmdFixDevice_804F74B0[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
+SITransfer(chan,&CmdFixDevice_804F74B0[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;
 }else fn_80352E50(chan,0);
 type=Type_80435838[chan];
-f=(void(**)(s32,u32))((base+0x1E0)+chan*16);
-for(i=0;i<4;i++,f++){if(*f){void(*g)(s32,u32)=*f;*f=0;g(chan,type);}}
+{
+s32 j;
+void (**cb)(s32,u32);
+cb=(void(**)(s32,u32))TypeCallback_804F74C0[chan];
+for(j=0;j<4;j++,cb++){if(*cb){void(*g)(s32,u32)=*cb;*cb=0;g(chan,type);}}
+}
 #pragma pop
 }
 M2C_UNK SIGetType(s32 chan) {
@@ -16590,20 +16595,20 @@ lbl_80570864=lbl_804F7600+lbl_8057084C*0x600;
 lbl_8057085C=lbl_804F8800+lbl_8057084C*0x600;
 lbl_80570858=lbl_804F9A00+lbl_80570850*0x480;
 lbl_80570854=lbl_804F9A00+lbl_8057084C*0x480;
-if(lbl_80570880) {if((u32)lbl_805708A8==2) {void *channels[4];u8 *p=lbl_804F7600+0+lbl_80570848*1536;
+if(lbl_80570880) {if((u32)lbl_805708A8==2) {void *channels[4];u8 *p=lbl_804F7600+lbl_80570848*1536;
 channels[0]=p+0;
 channels[1]=p+384;
 channels[2]=p+768;
 channels[3]=p+1152;
 DCInvalidateRange(p,1536);
 ((void(*)(void**,s32))lbl_80570880)(channels,lbl_80570874);
-DCFlushRangeNoSync(channels[0],1536);} else {void *channels[3];u8 *p=lbl_804F7600+0+lbl_80570848*1536;
+DCFlushRangeNoSync(channels[0],1536);} else {void *channels[3];u8 *p=lbl_804F7600+lbl_80570848*1536;
 channels[0]=p+0;
 channels[1]=p+384;
 channels[2]=p+768;
 DCInvalidateRange(p,1152);
 ((void(*)(void**,s32))lbl_80570880)(channels,lbl_80570874);
-DCFlushRangeNoSync(channels[0],1152);}} else if((&lbl_8057088C)[lbl_80570848]) {u8 *p=lbl_804F7600+0+lbl_80570848*1536;memset(p,0,1536);DCFlushRange(p,1536);(&lbl_8057088C)[lbl_80570848]=0;}
+DCFlushRangeNoSync(channels[0],1152);}} else if((&lbl_8057088C)[lbl_80570848]) {u8 *p=lbl_804F7600+lbl_80570848*1536;memset(p,0,1536);DCFlushRange(p,1536);(&lbl_8057088C)[lbl_80570848]=0;}
 if(lbl_8057087C) {if((u32)lbl_805708A8==2) {void *channels[4];u8 *p=lbl_804F8800+lbl_80570848*1536;
 channels[0]=p+0;
 channels[1]=p+384;
