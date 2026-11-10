@@ -10566,6 +10566,8 @@ s32 dst=out;
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
+#pragma opt_dead_assignments reset
+#pragma opt_dead_code reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
