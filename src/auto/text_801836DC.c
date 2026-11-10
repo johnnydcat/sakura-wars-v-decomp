@@ -30752,7 +30752,7 @@ s32 fn_801C1A50(void *arg0, s32 arg1) {
     void *var_r31;
     void *temp_r30;
 
-    temp_r30 = (void *) fn_801CD344(M2C_FIELD(arg0, s32 *, 0x21C), 6);
+    temp_r30 = (void *) fn_801CD344((Arg801CD344)M2C_FIELD(arg0, s32 *, 0x21C), 6);
     if (temp_r30 == NULL || *(s8 *) temp_r30 == 0) {
         return 0;
     }
