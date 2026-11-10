@@ -237,12 +237,22 @@ static inline void *GetCtx_801D2AD8(void) {
     return p;
 }
 void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
+    s32 fn_8007ECAC(void);
     void *fn_80095D1C(s32);
+    void fn_801D2CA8(void *, s32, f32, f32, f32);
+    void fn_80362998(s32, s32);
+    extern s32 lbl_805709A0;
+    void *p;
+    s32 mgr;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
-        void *p = fn_80095D1C(0x11C);
-        SetMgrId_801D2AD8();
-        ApplyScale_801D2AD8(arg0, arg1, p, farg0);
+        p = fn_80095D1C(0x11C);
+        mgr = lbl_805709A0;
+        fn_80362998(mgr, fn_8007ECAC());
+        fn_801D2CA8(arg0, arg1,
+                    (M2C_FIELD(p, f32 *, 0x94) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0x9C),
+                    (M2C_FIELD(p, f32 *, 0x98) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0xA0),
+                    farg0);
     }
 }
 void fn_801D2BC0(void *arg0, const f32 *arg1, u32 arg2) {
@@ -439,14 +449,16 @@ s32 fn_801D3280(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
+static inline u8 *fn_801D3478_table(void *data) {
+ return (u8 *)data+BSWAP32(M2C_FIELD(data,u32 *,8));
+}
+
 #pragma push
 #pragma global_optimizer off
 s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  void fn_800943B0(void *,s32,s32 *);
  s32 i;
- u8 *table;
- s32 kind;
- void *self;
+ s32 *table;
  u8 *entry;
  u8 *p;
  s32 id;
@@ -454,15 +466,13 @@ s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  fn_801D30B4(arg0,arg2,-1);
  if(M2C_FIELD(arg1,u32 *,0)!=0x41504943) return 0;
  i=0;
- table=(u8 *)arg1+BSWAP32(M2C_FIELD(arg1,u32 *,8));
- kind=arg2;
- self=arg0;
- p=table+M2C_FIELD(table,u32 *,0);
- while(i<M2C_FIELD(table,s32 *,4)) {
- entry=table+i;
- fn_801D2874(self,kind,entry[8],(s32 *)p);
- if(kind==0) {
- id=entry[8]; fn_800943B0(self,0x100D1001,&id);
+ table=(s32 *)((u8 *)arg1+BSWAP32(M2C_FIELD(arg1,u32 *,8)));
+ p=(u8 *)table+table[0];
+ while(i<table[1]) {
+ entry=(u8 *)table+i;
+ fn_801D2874(arg0,arg2,entry[8],(s32 *)p);
+ if(arg2==0) {
+ id=entry[8]; fn_800943B0(arg0,0x100D1001,&id);
  }
  i++;
  a=M2C_FIELD(p,u32 *,4);
