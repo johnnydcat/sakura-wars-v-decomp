@@ -300,6 +300,7 @@ typedef struct SpriteInfo {
 } SpriteInfo;
 
 #pragma dont_inline on
+#pragma dont_inline on
 #pragma paired_single on
 f32 fn_8032F1D0(f32 arg0) {
     extern const f32 lbl_803D84D0[], lbl_803D84D4[];
@@ -310,12 +311,11 @@ f32 fn_8032F1D0(f32 arg0) {
     SinEntry *entry;
     while (x >= lbl_803D84D0[0]) x -= lbl_803D84D0[0];
     i = (u16)x;
-    converted = i;
+    converted = (u16)(u32)i;
     fraction = x - (f32)converted;
     entry = &lbl_80424220[(u8)i];
     x = entry->a + fraction * entry->c;
-    if (arg0 < lbl_803D84D4[0]) x = -x;
-    return x;
+    return arg0 < lbl_803D84D4[0] ? -x : x;
 }
 #pragma paired_single reset
 
@@ -1005,27 +1005,23 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 }
 
 #pragma dont_inline off
+#pragma push
+#pragma peephole off
 void fn_80331020(void *arg0, s32 arg1) {
-    typedef struct {
-        s32 a;
-        s32 b;
-        s32 c;
-    } Triple;
-    extern Triple lbl_80425338[4];
-    Triple *tbl;
-    Triple *s;
-    Triple *d = (Triple *) ((u8 *) arg0 + 4);
-    s32 a;
-    s32 b;
-
-    tbl = lbl_80425338;
-    switch (arg1) {
-    case 0: s = tbl + 0; a = s->a; b = s->b; d->b = b; d->a = a; d->c = s->c; return;
-    case 1: s = tbl + 1; a = s->a; b = s->b; d->b = b; d->a = a; d->c = s->c; return;
-    case 2: s = tbl + 2; a = s->a; b = s->b; d->b = b; d->a = a; d->c = s->c; return;
-    default: s = tbl + 3; a = s->a; b = s->b; d->b = b; d->a = a; d->c = s->c; return;
-    }
+typedef struct {s32 a,b,c;} Triple;
+extern Triple lbl_80425338[4];
+Triple *tbl=lbl_80425338;
+Triple *s;
+Triple *d=(Triple *)((u8 *)arg0+4);
+s32 a,b;
+switch(arg1) {
+case 0: s=tbl+0;a=s->a;b=s->b;d->b=b;d->a=a;d->c=s->c;return;
+case 1: s=tbl+1;a=s->a;b=s->b;d->b=b;d->a=a;d->c=s->c;return;
+case 2: s=tbl+2;a=s->a;b=s->b;d->b=b;d->a=a;d->c=s->c;return;
+default: s=tbl+3;a=s->a;b=s->b;d->b=b;d->a=a;d->c=s->c;return;
 }
+}
+#pragma pop
 void *fn_803310D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *var_r7;
@@ -1588,7 +1584,11 @@ s32 fn_80331CF0(M2C_UNK arg0, s32 arg1, void *arg2) {
     return 0;
 }
 
-#pragma float_store off
+static inline f32 Select80331E50(f32 condition, f32 positive, f32 negative) {
+    return __fsel(condition, positive, negative);
+}
+#pragma push
+#pragma fp_contract off
 s32 fn_80331E50(void *arg0, f32 *rect, s32 type, void **arg3) {
 f32 fn_80330770(void *);
 f32 fn_803307E0(void *);
@@ -1599,17 +1599,18 @@ f32 temp_f0, temp_f1, temp_f3, temp_f4, var_f31;
 s32 temp_r31, temp_r4;
 void *temp_r30;
 void *r29;
-void *r31;
+struct Ref {void *p;} object;
+struct Ref original;
 switch (type) {
 case 10:
-temp_r30 = arg3[0];
-rect[2] = fn_80330A70(temp_r30);
-rect[1] = fn_80330A80(temp_r30);
-r31 = arg3[0];
+original = *(struct Ref *)arg3;
+rect[2] = fn_80330A70(original.p);
+rect[1] = fn_80330A80(original.p);
+object = *(struct Ref *)arg3;
 f30 = ((f32 *)arg3)[2];
-fn_80330A20(r31, f30, fn_80330A80(r31) + fn_803328C0(r31));
-rect[0] = fn_80330A70(temp_r30);
-f0 = fn_80330A80(temp_r30) + fn_803307E0(arg3[0]);
+fn_80330A20(object.p, f30, fn_80330A80(object.p) + fn_803328C0(object.p));
+rect[0] = fn_80330A70(original.p);
+f0 = fn_80330A80(original.p) + fn_803307E0(arg3[0]);
 f6 = rect[1];
 f7 = rect[0];
 f5 = rect[2];
@@ -1655,6 +1656,7 @@ default:
 return 0;
 }
 }
+#pragma pop
 
 void fn_80332090(M2C_UNK arg0, void *arg1) {
     f32 fn_803328C0(void *);
