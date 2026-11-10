@@ -10328,6 +10328,7 @@ M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
 
 #pragma push
 #pragma optimization_level 2
+#pragma scheduling 604
 void fn_803153E0(const void *arg0, const void *arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
