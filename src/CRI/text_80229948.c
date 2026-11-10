@@ -1683,10 +1683,13 @@ typedef struct {
 } S8044E4F0;
 
 #pragma optimization_level 2
+#pragma optimization_level 4
+#pragma optimization_level 2
+#pragma optimization_level 2
 void fn_80229948(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  extern u8 lbl_803CA768[]; extern S8044E4F0 lbl_8044E4F0;
- S8044E4F0 *p=&lbl_8044E4F0;
+ S8044E4F0 *const p=&lbl_8044E4F0;
  u8 *name=lbl_803CA768;
  s32 count;
  p->name=name;
@@ -7726,6 +7729,7 @@ void fn_80235B20(void *arg0) {
         s32 rem;
         s32 cur;
         s32 tmp;
+        s32 extent;
 
         size = M2C_FIELD(arg0, s32 *, 0x58);
         pos = M2C_FIELD(arg0, s32 *, 0x70);
@@ -7738,7 +7742,8 @@ void fn_80235B20(void *arg0) {
         rem = (size - 1) - tmp % size;
         count = M2C_FIELD(arg0, s32 *, 0x4C) / ch;
         cur = M2C_FIELD(arg0, s32 *, 0x6C);
-        if (last < first && (base + first * size - rem) < end60) {
+        extent = first * size;
+        if (last < first && (base + extent - rem) < end60) {
             first += 1;
         }
         if (pos < cur) {
@@ -11566,7 +11571,6 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u16 *, 0x50) = 0;
         M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
@@ -17133,32 +17137,32 @@ M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f
 
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; s32 inner; s32 outer; s32 stride; s32 extra; u32 *dest; u32 *src; s32 i;
- u32 w, a, b;
+ struct Word {u32 value;} word; u32 a; struct {u32 value;} mask;
  inner=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
  stride=arg0[3]>>2;
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
  for(j=0;j<outer;j++) {
  for(i=0;i<inner;i++) {
- w=*src;
- a=__rlwimi((w>>8)&0xff00,w,0,0,7);
- b=__rlwimi((w<<8)&0xff00,w,16,0,7);
+ word=*(struct Word *)src;
+ a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ mask.value=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
  dest[0]&=a|0x00ff00ff;
- dest[1]&=b|0x00ff00ff;
- w=*(src+=stride);
- a=__rlwimi((w>>8)&0xff00,w,0,0,7);
- b=__rlwimi((w<<8)&0xff00,w,16,0,7);
+ dest[1]&=mask.value|0x00ff00ff;
+ src+=stride; word=*(struct Word *)src;
+ a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ mask.value=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
  dest[2]&=a|0x00ff00ff;
- dest[3]&=b|0x00ff00ff;
- w=*(src+=stride);
- a=__rlwimi((w>>8)&0xff00,w,0,0,7);
- b=__rlwimi((w<<8)&0xff00,w,16,0,7);
+ dest[3]&=mask.value|0x00ff00ff;
+ src+=stride; word=*(struct Word *)src;
+ a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ mask.value=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
  dest[4]&=a|0x00ff00ff;
- dest[5]&=b|0x00ff00ff;
- w=*(src+=stride);
- a=__rlwimi((w>>8)&0xff00,w,0,0,7);
- b=__rlwimi((w<<8)&0xff00,w,16,0,7);
+ dest[5]&=mask.value|0x00ff00ff;
+ src+=stride; word=*(struct Word *)src;
+ a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ mask.value=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
  dest[6]&=a|0x00ff00ff;
- dest[7]&=b|0x00ff00ff;
+ dest[7]&=mask.value|0x00ff00ff;
  src+=stride;
  src-=stride*4; src++;
  dest+=16;
@@ -42947,7 +42951,6 @@ void fn_80287830(void) {
     void fn_80287C70(void);
     Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
-Unk8048A038 *state;
 
     if (p->unk0 < 1) {
         p->unk8 = lbl_803D2460;
@@ -42959,9 +42962,8 @@ Unk8048A038 *state;
         fn_80289068();
         fn_80287E20();
         fn_80287C70();
-state=p;
-        state->unk4 = 0;
-        state->unk0 += 1;
+        p->unk4 = 0;
+        p->unk0 += 1;
     }
 }
 #pragma pop
