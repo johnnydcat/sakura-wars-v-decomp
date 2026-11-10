@@ -3375,7 +3375,7 @@ void fn_8031CB20(void *arg0) {
 #pragma push
 #pragma opt_common_subs off
 #pragma dont_inline on
-M2C_UNK fn_8031CBB0(s32 arg0p) {
+Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
  s32 fn_802D4450(void*);
  s32 fn_802C1A10(void);
  void fn_802D52E0(s32,s32);
