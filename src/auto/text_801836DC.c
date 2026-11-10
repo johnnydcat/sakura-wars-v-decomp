@@ -258,7 +258,7 @@ static inline u8 *Motion_Seg(const void *set, u8 index) {
     if (index >= M2C_FIELD(set, u8 *, 8)) return NULL;
     return M2C_FIELD(set, u8 **, 0) + index * 0x28;
 }
-static inline u8 *Motion_Part(void *set, u8 index) {
+static inline u8 *Motion_Part(const void *set, u8 index) {
     if (index >= M2C_FIELD(set, u8 *, 9)) return NULL;
     return M2C_FIELD(set, u8 **, 4) + index * 12;
 }
@@ -23034,15 +23034,13 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     M2C_FIELD(arg0, u32 *, 0x1B0) = 0;
     if (arg3 < 0) {
-        j = 0;
-        while (j < M2C_FIELD(M2C_FIELD(arg0, void **, 0x1BC), u8 *, 8)) {
+        for (j = 0; j < M2C_FIELD(M2C_FIELD(arg0, void **, 0x1BC), u8 *, 8); j++) {
             seg = Motion_Seg(M2C_FIELD(arg0, void **, 0x1BC), j);
             if (M2C_FIELD(seg, s32 *, 0) == 0) {
                 if (M2C_FIELD(seg, s32 *, 4) != 0) sel = j;
             } else if (j != 0) {
                 M2C_FIELD(arg0, u32 *, 0x1B0)++;
             }
-            j++;
         }
         if (M2C_FIELD(arg0, u32 *, 0x1B0) != 0) {
             M2C_FIELD(arg0, void **, 0x1AC) = fn_8000D7B8(M2C_FIELD(arg0, u32 *, 0x1B0) * 12);
