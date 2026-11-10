@@ -1,14 +1,6 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u32 PackTevColor803161D0(u32 id, u32 low, u32 high) {
- u32 reg = id << 24;
- reg = __rlwimi(reg,low,16,21,31);
- return __rlwimi(reg,high,12,9,19);
-}
-#pragma pop
+
 typedef const void *Arg8030BA50;
 typedef void Ret80316400;
 typedef struct DSPTaskMessages { u8 text[0x140]; } DSPTaskMessages;
@@ -10869,11 +10861,12 @@ void fn_80316170(s32 arg0, u32 *arg1) {
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 
+#pragma push
 #pragma opt_lifetimes off
 void fn_803161D0(s32 arg0, u32 *arg1) {
     extern void *__GXData;
-    u32 reg0;
     u32 reg1;
+    u32 reg0;
     u32 w0 = arg1[0];
     u32 w1 = arg1[1];
 
@@ -10893,7 +10886,7 @@ void fn_803161D0(s32 arg0, u32 *arg1) {
     *(volatile u32 *) 0xCC008000 = reg1;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
-#pragma opt_lifetimes reset
+#pragma pop
 
 #pragma push
 #pragma opt_lifetimes off
@@ -11375,15 +11368,15 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
 void fn_80316C30(u32 arg0, u32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
-    u32 *p = (u32 *) ((u8 *) __GXData + 0x7C);
-    u32 v = __rlwimi(*p, arg1, 22, 9, 9);
+    void *gx = __GXData;
+    volatile u8 *fifo = (volatile u8 *)0xCC008000;
 
-    *p = v;
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = *p;
+    M2C_FIELD(gx, u32 *, 0x7C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x7C), arg1, 22, 9, 9);
+    *fifo = 0x61;
+    *(volatile u32 *)fifo = M2C_FIELD(gx, u32 *, 0x7C);
     __GXFlushTextureState();
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = arg0 | 0x68000000;
+    *fifo = 0x61;
+    *(volatile u32 *)fifo = arg0 | 0x68000000;
     __GXFlushTextureState();
 }
 #pragma scheduling reset
