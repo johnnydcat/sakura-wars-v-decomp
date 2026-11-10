@@ -15243,14 +15243,12 @@ memset((void *)arg0,0,0xE4);
 #pragma push
 #pragma scheduling reset
 M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
-#pragma peephole off
  extern const u8 lbl_803CE2E0[];
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
  u8 *base=(u8*)arg0;
  u8 *p=base;
  u8 *a,*b,*c;
  s32 i,k,j,state;
-struct {s32 value;} polled;
  u8 flags;
  void *obj;
  void **vt;
@@ -15273,15 +15271,16 @@ struct {s32 value;} polled;
  p[1]=flags|1; }
  fn_80247510();
  }else if(arg1==0) {
+ 
+
  for(i=0;i<(s8)base[3];p+=4,i++) {
- for(j=0;j<200;j++)if((polled.value=M2C_FIELD(p,volatile s32*,0x58))==0)break;
+ for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x58)==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0xd5));return;}
- for(j=0;j<200;j++)if((polled.value=M2C_FIELD(p,volatile s32*,0x68))==0)break;
+ for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x68)==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0x10b));return;}
  }
  base[1]&=2;
  }else fn_80247528((s32)(lbl_803CE2E0+0x142));
-#pragma peephole reset
 }
 #pragma pop
 #pragma use_lmw_stmw reset
@@ -23524,22 +23523,22 @@ s32 fn_80257EB0(void *arg0, void *arg1) {
     return 0;
 }
 #pragma pop
-#pragma opt_lifetimes off
+#pragma push
+#pragma global_optimizer off
 s32 fn_80257F2C(void *arg0, s32 *arg1) {
     M2C_UNK fn_80257BE8();
     s32 fn_8025A390();
     s32 *out;
-    void *ctx;
+    void *context;
 
-    ctx = arg0;
     out = arg1;
-    if (fn_8025A390(ctx) != 0) {
+    if (fn_8025A390(context = arg0) != 0) {
         return fn_80257BE8(0, 0xFF03020D);
     }
-    *out = M2C_FIELD(ctx, s32 *, 0xC48);
+    *out = M2C_FIELD(context, s32 *, 0xC48);
     return 0;
 }
-#pragma opt_lifetimes reset
+#pragma pop
 #pragma global_optimizer reset
 s32 fn_80257F8C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  s32 fn_8025A390();
@@ -30286,7 +30285,6 @@ extern "C" s32 fn_8026E334(const void *arg0) {
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
     extern u8 lbl_80415030[];
-    s32 self;
     s32 pos[7];
     s32 len;
     s32 hi;
@@ -30297,10 +30295,12 @@ extern "C" s32 fn_8026E334(const void *arg0) {
     s32 cur;
     s32 next;
     s32 r;
+    s32 diff;
     s32 a;
     s32 b;
     void *vt;
     s32 ofs;
+    s32 self;
     struct Res8026E334 { s32 value; } result;
 
     self = (s32) arg0;
@@ -30349,9 +30349,11 @@ extern "C" s32 fn_8026E334(const void *arg0) {
 mid:
     next = M2C_FIELD(self, s32 *, 0x20B8);
     cur = M2C_FIELD(self, s32 *, 0x20B4);
-    if (fn_802709A0(self, next) != 1 && fn_802709A0(self, cur) == 1
-        && fn_80230D1C(*M2C_FIELD(self, void ***, 0x20AC)) == 3) {
-        fn_80270988(self, next, 1);
+    if (fn_802709A0(self, next) != 1 && fn_802709A0(self, cur) == 1) {
+        diff = fn_80230D1C(*M2C_FIELD(self, void ***, 0x20AC)) - 3;
+        if (!diff) {
+            fn_80270988(self, next, 1);
+        }
     }
     fn_8026EC24(self, ofs);
     fn_8026ED68((void *)self);
