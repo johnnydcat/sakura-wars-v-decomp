@@ -262,11 +262,11 @@ static inline u8 *Motion_Part(const void *set, u8 index) {
     if (index >= M2C_FIELD(set, u8 *, 9)) return NULL;
     return M2C_FIELD(set, u8 **, 4) + index * 12;
 }
-static inline void *Actor_MotionEntry(void *p, s32 id) {
+static inline void *Actor_MotionEntry(const void *p, s32 id) {
     void *table;
     u32 index;
     if (!M2C_FIELD(p, void **, 0x21C)) return NULL;
-    index = fn_801B2D10(p, id);
+    index = fn_801B2D10((void *)p, id);
     table = M2C_FIELD(p, void **, 0x21C);
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) return NULL;
     return M2C_FIELD(table, u8 **, 0x1C) + index * 12;
