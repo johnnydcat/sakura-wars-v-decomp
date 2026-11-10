@@ -11499,6 +11499,21 @@ void fn_8039D3AC(s32 arg0) {
     fn_8039B2D0(1);
 }
 
+static void SetCursorCase39D_7D1(f32, f32);
+static void SetCursorCase39D_7D2(f32, f32);
+static void SetCursorCase39D_7D3(f32, f32);
+static void SetCursorCase39D_7D4(f32, f32);
+static void SetCursorCase39D_7D5(f32, f32);
+static void SetCursorCase39D_7D6(f32, f32);
+static void SetCursorCase39D_7D7(f32, f32);
+static void SetCursorCase39D_7D8(f32, f32);
+static void SetCursorCase39D_7D9(f32, f32);
+static void SetCursorCase39D_7DA(f32, f32);
+static void SetCursorCase39D_7DB(f32, f32);
+static void SetCursorCase39D_7DC(f32, f32);
+static void SetCursorCase39D_7DD(f32, f32);
+static void SetCursorCase39D_7DE(f32, f32);
+
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -15807,12 +15822,12 @@ void fn_803A5854(void *arg0) {
 f32 fn_803A58AC(s32 arg0) {
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
-    extern s32 lbl_80570C2C;
+    extern const s32 lbl_80570C2C;
     f32 var_f1;
 
-    do {
-        if (lbl_80570C2C) break;
-    } while (0);
+    if (lbl_80570C2C) {
+        var_f1 = 0.0f;
+    }
     var_f1 = (f32) arg0 / lbl_80575C30;
     if (var_f1 > lbl_80575C34) {
         var_f1 = (f32) arg0 / lbl_80575C30;
