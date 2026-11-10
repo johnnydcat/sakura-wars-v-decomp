@@ -1,21 +1,5 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#ifndef SI_PACKET_DEFINED
-#define SI_PACKET_DEFINED
-typedef struct SiPacket {
-    s32 chan;
-    void *output;
-    s32 outputBytes;
-    void *input;
-    s32 inputBytes;
-    void *callback;
-    u8 pad18[8];
-} SiPacket;
-#endif
-static SiPacket Packet_804F72E0[4];
-static s64 lbl_804F7360[4];
-static s64 TypeTime_804F7380[4];
-static u8 Alarm_804F73A0[4][0x30];
 static char s_message_804EDC40[0x100];
 static char s_rBuf_804EDD40[0x100];
 static char s_wBuf_804EDE40[0x100];
@@ -16041,7 +16025,7 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     SiPacket *packet;
     s64 now;
     s64 fire;
-    packet = Packet_804F72E0 + chan;
+    packet = &Packet_804F72E0[chan];
     enabled = OSDisableInterrupts();
     if (packet->chan != -1 || Si_80435820[0] == chan) {
         OSRestoreInterrupts(enabled);
