@@ -1666,21 +1666,27 @@ static inline void fn_8033AAA0_unlink(u8 *tbl, u8 *entry) {
     M2C_FIELD(entry, s32 *, 0x8) = 0;
 }
 
-void fn_8033AAA0(u8 *arg0) {
-    s32 fn_803394C0(s32);
-    void fn_803394E0(s32);
-    void fn_803387F0(void *);
-    u8 *temp_r30;
-    u32 idx;
-    u8 *entry;
+static inline void fn_8033AAA0_finish(u8 *arg0, u8 *table, s32 idx) {
+ void fn_803387F0(void *);
+ u8 *entry=fn_8033AAA0_entry(idx);
+ fn_803387F0(arg0);
+ fn_8033AAA0_unlink(table,entry);
+ M2C_FIELD(table,s32*,0x404)-=1;
+}
 
-    temp_r30 = M2C_FIELD(arg0, u8 **, 0x14);
-    idx = fn_803394C0(M2C_FIELD(arg0, s32 *, 0x18));
-    fn_803394E0(idx);
-    entry = fn_8033AAA0_entry(idx);
-    fn_803387F0(arg0);
-    fn_8033AAA0_unlink(temp_r30, entry);
-    M2C_FIELD(temp_r30, s32 *, 0x404) -= 1;
+void fn_8033AAA0(u8 *arg0) {
+ s32 fn_803394C0(s32); void fn_803394E0(s32); void fn_803387F0(void *);
+ u8 *table; u8 *entry; s32 idx; u8 *orig;
+ table=M2C_FIELD(arg0,u8**,0x14);
+ idx=fn_803394C0(M2C_FIELD(arg0,s32*,0x18));
+ fn_803394E0(idx);
+ orig=arg0;
+ table=(u8*)table;
+ entry=fn_8033AAA0_entry(idx);
+ arg0=entry;
+ fn_803387F0(orig);
+ fn_8033AAA0_unlink(table,arg0);
+ M2C_FIELD(table,s32*,0x404)-=1;
 }
 #pragma opt_lifetimes reset
 
