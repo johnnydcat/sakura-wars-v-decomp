@@ -637,7 +637,6 @@ s32 i;
 void *value;
 void *node;
 void *insert;
-void *list;
 M2C_FIELD(arg0,s32*,4)=0;
 M2C_FIELD(arg0,void**,0)=lbl_80423E68;
 M2C_FIELD(arg0,s32*,8)=0;
@@ -655,8 +654,7 @@ if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
 end=(u8*)arg0+0x10;
-list=(u8*)arg0+0xC;
-fn_803311B0(list,&end,insert);
+fn_803311B0((u8*)arg0+0xC,&end,insert);
 }
 }
 }
@@ -1666,7 +1664,7 @@ s32 fn_80328CC0(void *arg0) {
     u32 v;
 
     v = M2C_FIELD(arg0, u32 *, 0x4C);
-    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + ((((v >> 13) & 0x1C) + ((v >> 3) & 4)) + M2C_FIELD(arg0, s32 *, 0x58));
+    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
 }
 
 void fn_80328D20(BitObj *arg0, u32 arg1) {
@@ -2135,8 +2133,8 @@ extern "C" void fn_80329FE0(s32 arg0, Handler *arg1) {
 }
 #pragma cplusplus off
 
-#pragma opt_lifetimes off
-void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, const void *arg1) {
+#pragma opt_propagation off
+void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, void *arg1) {
     M2C_UNK fn_80331160(void *, void **);
     struct It { void *p; } it, end, pos;
     register void *cur;
@@ -2154,7 +2152,7 @@ void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, const voi
         }
     }
 }
-#pragma opt_lifetimes reset
+#pragma opt_propagation reset
 
 #pragma cplusplus on
 extern "C" void fn_8032A080(Handler *arg0) {
@@ -2279,14 +2277,14 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
             it = M2C_FIELD(it, void **, 0);
             sp8 = current;
             fn_80331160((char *) arg0 + 0x10, &sp8);
-            if (M2C_FIELD(current, u8 *, 0xCC) != 0) continue;
-            child = (DtorObj8032 *) ((char *) current - 4);
-            child->~DtorObj8032();
-            fn_803427E0(lbl_804E73B8[0], (s32) child);
+            if (M2C_FIELD(current, u8 *, 0xCC) == 0) {
+                child = (DtorObj8032 *) ((char *) current - 4);
+                child->~DtorObj8032();
+                fn_803427E0(lbl_804E73B8[0], (s32) child);
+            }
         }
         ((VObj8032A3 *) arg0)->s18(0);
-        child = M2C_FIELD(arg0, DtorObj8032 **, 0x28);
-        if (child != NULL && M2C_FIELD(child, u8 *, 0x54) == 0) {
+        if ((child = M2C_FIELD(arg0, DtorObj8032 **, 0x28)) != NULL && M2C_FIELD(child, u8 *, 0x54) == 0) {
             child->~DtorObj8032();
             fn_803427E0(lbl_804E73B8[0], M2C_FIELD(arg0, s32 *, 0x28));
         }
@@ -2343,12 +2341,13 @@ void fn_8032A660(void) {
 
 #pragma push
 #pragma cplusplus on
-#pragma peephole off
+#pragma optimize_for_size on
 extern "C" s32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
     if (arg1 == 0x10) {
         return M2C_FIELD(arg0, u8 *, 0xCD);
+    } else {
+        return arg0->s11(arg1);
     }
-    return arg0->s11(arg1);
 }
 #pragma pop
 
@@ -2358,8 +2357,9 @@ void fn_8032A690(void) {
 
 #pragma cplusplus on
 extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
+    u8 *p = (u8 *) arg0;
     if (arg1 == 0x10) {
-        M2C_FIELD(arg0, u8 *, 0xCD) = arg2;
+        p[0xCD] = arg2;
         return;
     }
     arg0->s12(arg1, arg2);
@@ -2594,6 +2594,13 @@ extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
 
 #pragma push
 #pragma opt_loop_invariants off
+static inline void EraseEntry8032(ListOwner8032 *owner, void *cur) {
+    struct { void *p; } pos;
+    pos.p = cur;
+    fn_80331160(&owner->size, &pos.p);
+    M2C_FIELD(cur, void **, 8) = NULL;
+    M2C_FIELD(cur, u16 *, 0xC) = 0;
+}
 extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
     struct It { void *p; } end, it;
     void *cur;
