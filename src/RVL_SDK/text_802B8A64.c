@@ -22,7 +22,7 @@ x=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,offset),M2C_FIELD(previous,s16*,offset
 z=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,offset+4),M2C_FIELD(previous,s16*,offset+4))>limit;
 return z|(x|y);
 }
-static inline s32 WpadIRFF50(void *current,void *previous) {
+static inline s32 WpadIRFF50(const void *current,const void *previous) {
 s32 ay,ax,bx,by,cx,cy,dx,dy;
 ay=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0xa),M2C_FIELD(previous,s16*,0xa))>2;
 ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,8),M2C_FIELD(previous,s16*,8))>2;
