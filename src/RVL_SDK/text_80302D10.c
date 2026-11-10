@@ -9113,7 +9113,6 @@ void fn_80313320(void) {
     }
     OSRestoreInterrupts(level);
 }
-#pragma scheduling reset
 #pragma global_optimizer reset
 
 void fn_803133F0(void) {
