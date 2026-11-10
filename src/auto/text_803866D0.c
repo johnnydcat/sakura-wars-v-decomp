@@ -17329,19 +17329,6 @@ void fn_803A9610(s32 arg0, s32 arg1) {
     }
 }
 
-typedef union { f64 d; u32 words[2]; } IntFloatA966C;
-extern const f64 lbl_80575C18;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 SignedIntToFloatA966C(s32 value) {
-    IntFloatA966C bits;
-    bits.words[0] = 0x43300000;
-    bits.words[1] = (u32)value ^ 0x80000000;
-    return (f32)(bits.d - lbl_80575C18);
-}
-#pragma pop
-
 static inline void fn_803A966C_set(void *obj, f32 x, f32 y, f32 z, f32 r, f32 g, f32 b) {
     M2C_FIELD(obj, f32 *, 0) = x;
     M2C_FIELD(obj, f32 *, 4) = y;
