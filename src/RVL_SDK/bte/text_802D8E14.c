@@ -7794,6 +7794,7 @@ void fn_802EA544(void) {
 #pragma opt_lifetimes reset
 
 #pragma global_optimizer off
+#pragma scheduling 750
 void fn_802EA5B4(const void *arg0, u16 arg1, u32 arg2, s32 arg3) {
 extern u8 lbl_8056F718[8],lbl_8041CCE0[],lbl_8041CD24[];
 s32 fn_8021864C(void*,void*,s32);
@@ -7812,12 +7813,14 @@ if(lbl_804DB6A0[0x28]>=2)fn_802D8780((void*)0xe0001,lbl_8056F718);
 fn_802F185C(arg1);
 return;
 }
-memcpy((p[0]=3,p+9),arg0,6);
+p[0]=3;
+memcpy(p+9,arg0,6);
 M2C_FIELD(p,u16*,6)=arg1;
 fn_802F1544((void*)arg0,arg3,arg1,0,0);
 if(lbl_804DB6A0[0x28]>=4)fn_802D87A0((void*)0xe0003,lbl_8041CD24,M2C_FIELD(p,u16*,6));
 fn_802F16D4(arg1,p+0x24);
 }
+#pragma scheduling reset
 #pragma scheduling reset
 
 #pragma push
@@ -9480,7 +9483,7 @@ u8 fn_802EE8FC(void) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
-#pragma scheduling 7450
+#pragma scheduling 602
 u8 fn_802EE9E0(void *arg0, u16 arg1, u8 *arg2) {
 void *memcpy(void *, const void *, unsigned long);
 extern u8 lbl_804DBB98[];
