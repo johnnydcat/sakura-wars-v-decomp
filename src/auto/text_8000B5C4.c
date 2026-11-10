@@ -854,6 +854,20 @@ static inline void SetVec4W_8005E058(f32 *dst, f32 w, f32 x, f32 y, f32 z) {
     dst[2] = z;
     dst[3] = w;
 }
+static inline void CenterBounds2_8005E058(void *arg0, f32 x, f32 y, f32 z) {
+ extern const f32 lbl_8057165C;
+ f32 *v = &M2C_FIELD(arg0,f32 *,0x50);
+ f32 dx=v[1]-x;
+ f32 dy=v[2]-y;
+ f32 dz=v[3]-z;
+ v[0]=v[4];
+ v[3]=dz*lbl_8057165C;
+ v[2]=dy*lbl_8057165C;
+ v[1]=dx*lbl_8057165C;
+ M2C_FIELD(arg0,f32 *,0x44)=x+v[1];
+ M2C_FIELD(arg0,f32 *,0x48)=y+v[2];
+ M2C_FIELD(arg0,f32 *,0x4C)=z+v[3];
+}
 static inline void CenterBoundsW_8005E058(void *arg0, f32 x, f32 y, f32 z, f32 w) {
  extern const f32 lbl_8057165C;
  f32 dx,dy,dz;
@@ -37761,12 +37775,14 @@ s32 fn_8005E050(void) {
 
 #pragma dont_inline off
 #pragma opt_lifetimes on
+#pragma push
+#pragma opt_propagation on
 void fn_8005E058(void *arg0) {
  f32 fn_8039DF18(f32);
  extern const f32 lbl_80571654,lbl_80571658,lbl_8057165C;
  f32 rx,ry,rz;
  M2C_FIELD(arg0,f32 *,0x40)=lbl_80571658/SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[0]);
- SetVec3One_8005E058(&M2C_FIELD(arg0,f32 *,0x54),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[1]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[3]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[5]));
+ SetVec4_80046DF0(&M2C_FIELD(arg0,f32 *,0x54),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[1]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[3]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[5]),lbl_80571654);
  CenterBounds_8005E058(arg0,SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[2]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[4]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[6]));
  rz=fn_8039DF18(M2C_FIELD(arg0,f32 *,0x5C));
  ry=fn_8039DF18(M2C_FIELD(arg0,f32 *,0x58));
@@ -37774,6 +37790,7 @@ void fn_8005E058(void *arg0) {
  M2C_FIELD(arg0,f32 *,0x54)=rx; M2C_FIELD(arg0,f32 *,0x58)=ry; M2C_FIELD(arg0,f32 *,0x5C)=rz; M2C_FIELD(arg0,f32 *,0x60)=lbl_80571654;
  M2C_FIELD(arg0,u32 *,0)|=0x10000000;
 }
+#pragma pop
 void fn_8005E1EC(void *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
