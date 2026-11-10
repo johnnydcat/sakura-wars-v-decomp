@@ -455,6 +455,8 @@ static inline void SetupChild776B4(void *owner, void *obj) {
 #pragma opt_propagation on
 #pragma dont_inline off
 #pragma always_inline on
+#pragma dont_inline off
+#pragma always_inline on
 extern "C" void fn_800776B4(void *arg0) {
     extern s32 lbl_8056FDF8;
     extern u8 lbl_8043BBF8[];
@@ -635,8 +637,9 @@ extern "C" void fn_800776B4(void *arg0) {
         break;
     }
 }
-#pragma dont_inline on
 #pragma always_inline off
+#pragma dont_inline on
+#pragma opt_common_subs reset
 #pragma optimize_for_size reset
 #pragma optimize_for_size reset
 #pragma optimize_for_size reset
