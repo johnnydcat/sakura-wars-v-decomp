@@ -1,5 +1,6 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef void *GXDataPointer;
 
 typedef const void *Arg8030BA50;
 typedef void Ret80316400;
