@@ -31133,7 +31133,7 @@ M2C_UNK fn_8036E3A4(void);
 M2C_UNK fn_80363074(s32);
 extern s32 lbl_805709A0,lbl_8056FF68;
 extern void *lbl_8056FF88;
-extern f32 lbl_80573868,lbl_8057386C,lbl_80573870;
+extern F32C801C lbl_80573868,lbl_8057386C,lbl_80573870;
 s32 params[5];
 struct V4 direction,position,temp;
 void *gfx;
