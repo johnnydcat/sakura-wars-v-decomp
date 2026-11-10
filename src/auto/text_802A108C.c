@@ -2060,7 +2060,10 @@ static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s3
  size=count*elem;
  next=(size+start+3)&~3;
    if(next-end>0) return 0;
- PoolInit_802A4860((u8*)obj+off,start,size,elem);
+ lock=(s32)obj+off+0x10;
+ fn_803519D0(lock);
+ fn_8029CC20((u8*)obj+off,start,size,elem);
+ fn_80351AB0(lock);
  *cursor=next;
  return 1;
 }
