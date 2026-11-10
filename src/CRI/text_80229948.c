@@ -12689,7 +12689,8 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining, n;
+ u32 remaining;
+ s32 n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -12711,12 +12712,13 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  return;
  }
  if(arg1==1) {
- if(M2C_FIELD(arg0,s32*,0xC)<arg2)arg2=M2C_FIELD(arg0,s32*,0xC);
+ n=M2C_FIELD(arg0,s32*,0xC);
+ if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- remaining=M2C_FIELD(arg0,s32*,0xC);
+ remaining=M2C_FIELD(arg0,u32*,0xC);
  M2C_FIELD(arg0,s32*,0x10)+=arg2;
- M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
+ M2C_FIELD(arg0,u32*,0xC)=remaining-M2C_FIELD(arg3,u32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -15654,8 +15656,8 @@ void fn_80248E40(void *arg0, s32 arg1) {
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
- for(i=0; i<M2C_FIELD(arg0,s8*,2); i++) {
+ p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
  if(m16) fn_803442E0(M2C_FIELD(p,s32*,8),M2C_FIELD(arg0,s32*,0x98));
@@ -15669,7 +15671,7 @@ void fn_80248E40(void *arg0, s32 arg1) {
  fn_8035DAE0(M2C_FIELD(p,s32*,8),1);
  } else fn_8035DAE0(M2C_FIELD(p,s32*,8),0);
  }
- fn_80247510(); p+=4;
+ fn_80247510(); p+=4; i++;
  }
  }
 }
@@ -15973,15 +15975,17 @@ extern "C" void fn_802494A4(s32 arg0) {
     M2C_UNK fn_803540A0(volatile void *);
     extern volatile s32 lbl_80462198[];
     extern void *volatile lbl_803CE860[];
-    volatile s32 *base = lbl_80462198;
+    volatile s32 *base;
+    s32 *settings;
 
     (void) lbl_803CE860[0];
+    base = lbl_80462198;
     if (base[1] == 0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
+        settings = (s32 *) &lbl_80462198[4];
         if (arg0 == 0) {
-            s32 *settings = (s32 *) (base + 4);
             settings[5] = 0x10;
             base[4] = 1;
             settings[1] = 8;
@@ -15989,7 +15993,6 @@ extern "C" void fn_802494A4(s32 arg0) {
             settings[4] = 0xE;
             settings[6] = 0x18;
         } else {
-            s32 *settings = (s32 *) (base + 4);
             settings[5] = M2C_FIELD(arg0, s32 *, 0x10);
             base[4] = M2C_FIELD(arg0, s32 *, 0);
             settings[1] = M2C_FIELD(arg0, s32 *, 4);
@@ -25146,17 +25149,18 @@ void fn_8025B0C0(s32 arg0) {
     void fn_8025DC58(void);
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
-    static u8 lbl_80472390[0x6F0];
-    u8 *base = lbl_80472390;
+    extern u8 lbl_80472390[];
     s32 *p;
+    u8 *base;
 
+    base = lbl_80472390;
     fn_8025B1C4();
     fn_8025B6D8();
     fn_8025BA74();
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(base);
+    fn_8025C3FC((void *)base);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -32039,6 +32043,7 @@ void fn_8027169C(s32 arg0,s32 arg1,void *arg2){
 s32 fn_80271B58(s32 arg0, s32 arg1, void *arg2) {
     extern const s32 lbl_803D1828[10];
     extern u8 lbl_803D1C28[];
+    s32 next;
     u8 *p;
     u8 b7, b4, b5, b6, b8, b9, b10, b11, type;
     s32 offset;
@@ -32051,7 +32056,9 @@ s32 fn_80271B58(s32 arg0, s32 arg1, void *arg2) {
         b7 = p[7];
         b4 = p[4];
         offset = (s32)(p - (u8 *) arg0);
-        arg0 = arg0 + offset + 1;
+        next = offset;
+        next += arg0;
+        arg0 = next + 1;
         arg1 -= offset + 1;
         b5 = p[5];
         b6 = p[6];
@@ -36127,10 +36134,9 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     t[3] = base;
     addr = base + stride;
     for (i = 0; i < (count - 1 < 16 ? count - 1 : 16); i++) {
-        t[5] = addr;
+        t[5 + i * 2] = addr;
         addr += stride;
-        t[6] = 0;
-        t += 2;
+        t[6 + i * 2] = 0;
     }
     return 0;
 }
