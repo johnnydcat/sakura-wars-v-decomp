@@ -12273,9 +12273,11 @@ char *dst;
 void *node;
 s32 a,b,size,absolute;
 char *out;
+struct {char *p;} write;
 n=0;
+write.p=buf;
 while(n<=16 && (s8)(ch=((char*)arg2)[n])!=0 && (s8)ch!='+'){
-buf[n]=ch;
+*write.p++=ch;
 n++;
 }
 if(n>16){*(char**)arg1=NULL;return -1;}
