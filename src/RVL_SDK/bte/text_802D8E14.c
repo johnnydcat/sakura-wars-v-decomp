@@ -7792,7 +7792,7 @@ fn_802F16D4(arg1,p+0x24);
 #pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
-#pragma scheduling 7450
+#pragma scheduling 7400
 void fn_802EA740(u16 arg0, s32 arg1) {
   M2C_UNK fn_802D5CB0(s32);
   void *fn_802D6360(void *);
@@ -8567,6 +8567,7 @@ s32 fn_802ECB20(void) {
 #pragma push
 #pragma global_optimizer on
 #pragma optimization_level 4
+#pragma scheduling 7400
 M2C_UNK fn_802ECB7C(void *arg0,s32 enabled,u32 type,u8 *data,s32 len) {
 void fn_802E96E8(void*);
 BteCommandHeader *p=arg0;u8 *pp;s32 i;
