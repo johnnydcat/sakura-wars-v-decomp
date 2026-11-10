@@ -1071,30 +1071,8 @@ asm void fn_80351730(void *) {
     rfi
 }
 
-u32 SCCheckStatus(void) {
- s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
-   s32 fn_803579F0(u8 *,u32);
- M2C_UNK memcpy(void *,void *,s32); M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
- extern u8 BgJobStatus_80570808, lbl_8057081D;
- extern M2C_UNK Control_804EF140[100]; extern u8 ConfBuf_804EF2E0[];
- u8 *buf; u32 size; s32 enabled; u32 status;
- enabled=OSDisableInterrupts(); status=BgJobStatus_80570808;
- if(status==3) {
- BgJobStatus_80570808=1; OSRestoreInterrupts(enabled);
- if(fn_803579F0(M2C_FIELD(Control_804EF140,void **,0x16C),M2C_FIELD(Control_804EF140,s32 *,0x17C))==0) {
- enabled=OSDisableInterrupts();
- if(ConfBuf_804EF2E0!=M2C_FIELD(Control_804EF140,void **,0x16C)) memcpy(ConfBuf_804EF2E0,M2C_FIELD(Control_804EF140,void **,0x16C),0x4000);
- lbl_8057081D=0; OSRestoreInterrupts(enabled);
- } else {
- enabled=OSDisableInterrupts(); buf=M2C_FIELD(Control_804EF140,u8 **,0x16C); size=0x4000;
- memset(buf,0,size);
- if(size>12) { memcpy(buf,"SCv0",4); memcpy(buf+0x3FFC,"SCed",4); M2C_FIELD(buf,u16 *,6)=8; }
- lbl_8057081D=0; OSRestoreInterrupts(enabled);
- }
- status=0; BgJobStatus_80570808=0;
- } else OSRestoreInterrupts(enabled);
- return status;
-}
+u32 SCCheckStatus(void);
+#define SC_CHECK_STATUS_RELOCATED
 #pragma global_optimizer reset
 typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
