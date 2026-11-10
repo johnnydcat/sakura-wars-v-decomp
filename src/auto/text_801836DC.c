@@ -14326,12 +14326,6 @@ extern "C" void *fn_8000D224(s32, s32, const char *, s32);
 extern "C" s32 fn_80012054(s32);
 extern "C" s32 fn_800121E8();
 extern "C" void *fn_8001787C(s32);
-inline void SetStateFlag_801A0B1C(s32 obj, s32 state, u32 flag) {
-    u32 flags = M2C_FIELD(obj, u32 *, 4);
-    M2C_FIELD(obj, s32 *, 0x48) = state;
-    M2C_FIELD(obj, u32 *, 4) = flags | flag;
-}
-
 extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     struct Self {
         u8 pad0[4];
