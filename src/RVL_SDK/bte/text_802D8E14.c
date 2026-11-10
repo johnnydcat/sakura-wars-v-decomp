@@ -10299,7 +10299,7 @@ void fn_802F2100(void*,u32,void*);
 void fn_802F2268();
 void fn_802F24AC(void*,u32,void*);
 typedef const void *Arg802F2684;
-typedef const void *Self802F2684;
+typedef void *Self802F2684;
 void fn_802F2684(Self802F2684,u32,Arg802F2684);
 void fn_802F2A4C(void*,u32,void*);
 void fn_802F2CA8(void*,u32,void*);
