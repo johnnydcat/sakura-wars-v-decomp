@@ -1357,11 +1357,6 @@ extern "C" void fn_8039759C(void *, s32);
 extern "C" void fn_8039E528(void *, void *);
 struct Rec8014 { s32 key; u32 count; s32 pad[2]; };
 typedef struct { u8 pad[0x1B8]; void *items[0x63]; s32 index; } Items532E4;
-static inline s32 Kind8014F5EC(void *a) {
-    s32 k = 3;
-    if (M2C_FIELD(a, s32 *, 0x48) == 3) k = 4;
-    return k;
-}
 static inline s32 findIndexU32(u32 *list, u32 n, u32 value) {
     u32 i;
     for (i = 0; i < n; i++) {
@@ -2594,11 +2589,7 @@ s32 fn_8014F5EC(void *arg0) {
             var_r0 = (M2C_FIELD(lbl_8056FF40, u64 *, 0x80) & 0x300) != 0;
         }
         if (var_r0 != 0) {
-            kind = 3;
-            if (M2C_FIELD(arg0, s32 *, 0x48) == 3) {
-                kind = 4;
-            }
-            fn_8015334C(arg0, 7, kind, lbl_80572F68);
+            fn_8015334C(arg0, 7, Kind8014F5EC(arg0), lbl_80572F68);
             return 1;
         }
         if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
@@ -2626,9 +2617,9 @@ s32 fn_8014F5EC(void *arg0) {
         fn_801528EC((s32)arg0);
         fn_80152B84((s32)arg0);
         fn_80152EF0((s32)arg0);
-        obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-        if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(obj, u32 *, 0x454)) {
-            fn_8019C7D0(lbl_8056FF88, M2C_FIELD(obj, u32 *, 0x454), 0);
+        id = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u32 *, 0x454);
+        if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != id) {
+            fn_8019C7D0(lbl_8056FF88, id, 0);
         }
     }
     if (motion >= 0) {
