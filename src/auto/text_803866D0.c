@@ -6309,9 +6309,6 @@ void fn_80392D70(void *arg0, void **arg1) {
     M2C_FIELD(temp_r4, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 6);
 }
 
-static inline u32 TileAddr80392D90(u32 w, u32 x, u32 y) {
-    return (((x >> 2) + (y >> 2) * ((w + 3) >> 2)) << 4) + ((x & 3) + ((y & 3) << 2));
-}
 #pragma dont_inline on
 #pragma push
 #pragma opt_propagation off
