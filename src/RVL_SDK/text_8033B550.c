@@ -3,8 +3,9 @@
 static char s_message_804EDC40[0x100];
 static char s_rBuf_804EDD40[0x100];
 static char s_wBuf_804EDE40[0x100];
-f64 lbl_804E9810[4];
+M2C_UNK Control_804EF140[100];
 f64 lbl_804E9830[4];
+f64 lbl_804E9810[4];
 u8 lbl_804E97E0[0x30];
 u8 lbl_804E8200[0x15E0];
 typedef struct WpadWork803407D0 { u8 ch[4][0x578]; f32 mtx[12]; f64 a[4]; f64 b[4]; } WpadWork803407D0;
