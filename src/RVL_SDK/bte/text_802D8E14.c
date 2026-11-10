@@ -12876,10 +12876,10 @@ void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (p == NULL) {
         if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x160);
     } else if (arg3 != 0) {
-        u8 *q = p;
-        q[0xE] = 0xE;
+        s32 st = 0xE;
+        p[0xE] = st;
         fn_802FB810(arg0, p[0xD]);
-        fn_802F84C4(p, 0xE);
+        fn_802F84C4(p, st);
     } else if (!(p[0x64] & 1)) {
         fn_802FB630(M2C_FIELD(p, s32 *, 0x6C), p[0xD], p + 0x5A);
     } else {
@@ -13776,7 +13776,6 @@ void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 #pragma scheduling on
 #pragma push
 #pragma schedule_z off
-static inline void bta_set_state_9D34(M2C_UNK cb, u8 state) { M2C_FIELD(cb, u8 *, 0x6c) = state; }
 void fn_802F9D34(M2C_UNK obj,M2C_UNK arg1,s16 *arg2){
 
 extern u8 lbl_804DC788[],lbl_8041F388[],lbl_8041F238[];
@@ -15671,13 +15670,13 @@ u8 fn_802FE4E0(u8 arg0) {
 }
 
 #pragma global_optimizer off
-void *fn_802FE504(s32 arg0,const void *input){
+void *fn_802FE504(s32 arg0,void *input){
 u8 fn_803029B0(u8 *,u32,u8 *,u32);
 u8 fn_802FE640(u8 *,u32,u8 *,u32,s32);
 extern u8 lbl_804DCBA0[];
 u8 *end;
 u8 *base;
-const u16 *arg1=input;
+u16 *arg1=input;
 u16 i;
 u8 *record;
 u8 *query,*uuid;
