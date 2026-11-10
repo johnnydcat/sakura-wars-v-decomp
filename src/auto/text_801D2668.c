@@ -223,18 +223,21 @@ static inline void SetMgrId_801D2AD8(void) {
     s32 mgr = lbl_805709A0;
     fn_80362998(mgr, fn_8007ECAC());
 }
+static inline void ApplyScale_801D2AD8(void *arg0, s32 arg1, void *p, f32 farg0) {
+    void fn_801D2CA8(void *, s32, f32, f32, f32);
+    fn_801D2CA8(arg0, arg1,
+                (M2C_FIELD(p, f32 *, 0x94) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0x9C),
+                (M2C_FIELD(p, f32 *, 0x98) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0xA0),
+                farg0);
+}
 void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
-    s32 fn_8007ECAC(void);
     void *fn_80095D1C(s32);
     void fn_801D2CA8(void *, s32, f32, f32, f32);
-    void fn_80362998(s32, s32);
-    extern s32 lbl_805709A0;
+    void *p;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
-        void *p = fn_80095D1C(0x11C);
-        s32 mgr = lbl_805709A0;
-
-        fn_80362998(mgr, fn_8007ECAC());
+        p = fn_80095D1C(0x11C);
+        SetMgrId_801D2AD8();
         fn_801D2CA8(arg0, arg1,
                     (M2C_FIELD(p, f32 *, 0x94) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0x9C),
                     (M2C_FIELD(p, f32 *, 0x98) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0xA0),
