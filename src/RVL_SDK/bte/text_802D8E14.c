@@ -12815,8 +12815,7 @@ void fn_802F7608(void *arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4) {
     }
 }
 #pragma pop
-#pragma push
-#pragma opt_lifetimes off
+#pragma scheduling 7450
 void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
     extern u8 lbl_804DC788[], lbl_8041ECFC[];
     void *fn_802F88B0(s32, u32);
@@ -12833,7 +12832,7 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
             fn_802FB3DC(arg0, arg1, 0, 1);
             return;
         }
-        arg0[arg1 + 0x24] = *(u8 *)fn_802F8904;
+        arg0[arg1 + 0x24] = *p;
     }
     if (arg2 != 0 && arg2 < M2C_FIELD(p, u16 *, 0x14)) {
         M2C_FIELD(p, u16 *, 0x14) = arg2;
@@ -12848,7 +12847,7 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
     }
     p[2] = 2;
 }
-#pragma pop
+#pragma scheduling reset
 
 #pragma opt_lifetimes on
 void fn_802F784C(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
@@ -14686,8 +14685,8 @@ if(M2C_FIELD(arg0,u8*,0x6D)==0) enabled=0;
 flag=(enabled<<1)&0xFE;
 buffer=fn_802D5BC0(2);
 if(buffer) {
+p=(u8*)buffer+0x11;
 M2C_FIELD(buffer,u16*,4)=9;
-p=(u8*)buffer+8+M2C_FIELD(buffer,u16*,4);
 p[1]=0x3F;
 p[0]=(flag|1)|((arg1&255)<<2);
 p[2]=1;
