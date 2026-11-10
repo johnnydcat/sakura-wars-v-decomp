@@ -3473,6 +3473,8 @@ void fn_80307B20(u32 arg0) {
 }
 #pragma global_optimizer reset
 #pragma opt_lifetimes reset
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
 #pragma opt_branch reset
 #pragma global_optimizer reset
 #pragma scheduling on
