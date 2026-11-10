@@ -695,6 +695,13 @@ static inline void SRT_80050C8C(u8 *mtx, f32 *p, Vec4W_80050C8C *t, Vec4W_80050C
     fn_8039E3D0((s32)mtx, (s32)mtx, s);
 }
 
+static inline void SRTDraw_80050C8C(void *arg0, u8 *mtx, f32 *p, Vec4W_80050C8C *t, Vec4W_80050C8C *s, s32 rx, s32 ry, s32 rz) {
+    u32 id;
+    SRT_80050C8C(mtx, p, t, s, rx, ry, rz);
+    id = ((u32 *)p)[1];
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void (**)(s32, void *, u32, f32), 0x74)(3, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24), SwapF32p_8004747C(&p[0]));
+}
+
 extern const f32 lbl_80571324;
 static inline s32 SwapAngle_80042D48(f32 v) {
     return fn_80381544(lbl_80571324 * v);
