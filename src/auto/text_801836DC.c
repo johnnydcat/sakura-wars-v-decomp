@@ -14386,16 +14386,13 @@ extern "C" s32 fn_80012054(s32);
 extern "C" s32 fn_800121E8();
 extern "C" void *fn_8001787C(s32);
 extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
-    struct SelfFlags {
+    struct Self {
+        u8 pad0[4];
         u32 busy : 1;
         u32 pad1 : 1;
         u32 failed : 1;
         u32 pad2 : 28;
         u32 ready : 1;
-    };
-    struct Self {
-        u8 pad0[4];
-        struct SelfFlags f;
         u8 pad8[0x40];
         s32 state;
         u8 pad4c[4];
@@ -14410,9 +14407,9 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     void *obj;
 
     fn_801A0730(arg0);
-    if (!self->f.ready) {
+    if (!self->ready) {
         self->state = 0;
-        self->f.failed = 1;
+        self->failed = 1;
         return 0;
     }
     if (self->child != 0) {
@@ -14427,7 +14424,7 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     self->child = (ActorVt *) obj;
     self->v114 = arg1;
     self->v118 = fn_80012054(arg1);
-    self->f.busy = 1;
+    self->busy = 1;
     self->state = 1;
     return 1;
 }
@@ -30749,7 +30746,7 @@ s32 fn_801C1A50(void *arg0, s32 arg1) {
     void *fn_801CC8E8(void *, void *, const char *, s32);
     void fn_801CCE20(void *, s32, s32);
     void fn_801CCE4C(void *, s32, s32);
-    s32 fn_801CD344(s32, s32);
+    s32 fn_801CD344(Arg801CD344, s32);
     M2C_UNK fn_8000ED4C(char *, ...);
     extern const char lbl_803C4630[];
     void *var_r31;
