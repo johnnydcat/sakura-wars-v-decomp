@@ -24939,6 +24939,7 @@ void fn_8025A3F0(void *arg0) {
 #pragma pop
 
 #pragma dont_inline off
+#pragma scheduling 7450
 void fn_8025A8D0(void *arg0) {
 u32 *out; u8 *a,*b; s32 stride,i; u32 align;
 u32 am,bm,a0,b0,a1,b1;
@@ -24976,6 +24977,7 @@ a+=stride; b+=stride; out+=2;
 } break;
 }
 }
+#pragma scheduling reset
 asm void fn_8025AD5C(void *arg0) {
     nofralloc
     lwz r7, 0x24(r3)
