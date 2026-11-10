@@ -389,6 +389,11 @@ extern "C" static inline s32 ActorVt_IsActive(void *obj) { return ((ActorVt *) o
 extern "C" static inline s32 ActorVt_v21(void *obj) { return ((ActorVt *) obj)->v21(); }
 extern "C" static inline void ActorVt_v45(void *obj, s32 arg) { ((ActorVt *) obj)->v45(arg); }
 extern "C" static inline void ActorApply255DC(void *actor, void *self) { M2C_FIELD(self, s32 *, 0x6C) = 1; M2C_FIELD(actor, s32 *, 0xF0) = M2C_FIELD(self, s32 *, 0x68); M2C_FIELD(actor, u32 *, 0xA4) |= 0x2000000; M2C_FIELD(actor, u32 *, 0xB0) |= 0x40; }
+extern "C" static inline s32 ActorActivate255DC(void *self) {
+ s32 result = M2C_FIELD(self, ActorVt **, 0x4C)->v45(3);
+ ActorApply255DC(M2C_FIELD(self, void **, 0x4C), self);
+ return result;
+}
 extern "C" static inline void ActorVt_v48(void *obj) { ((ActorVt *) obj)->v48(); }
 
 extern "C" s32 fn_801CC084(s32);
@@ -12491,6 +12496,7 @@ void fn_8010351C(void *arg0, s32 arg1) {
     s32 idx;
     s32 mask;
     s32 base;
+    struct { s32 v; } flag;
 
     fn_801BC2B8(arg0, arg1);
     switch (arg1) {
@@ -12529,10 +12535,11 @@ void fn_8010351C(void *arg0, s32 arg1) {
         M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x48) = 0;
         break;
     case 0x4A:
+        flag.v = lbl_8056FF6C;
         mask = 1 << M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x94);
-        if (lbl_8056FF6C == 0) {
+        if (flag.v == 0) {
             s32 sum = mask + M2C_FIELD(lbl_8056FF68, s32 *, 0x24C);
-            if (lbl_8056FF6C == 0) M2C_FIELD(lbl_8056FF68, s32 *, 0x24C) = sum;
+            if (flag.v == 0) M2C_FIELD(lbl_8056FF68, s32 *, 0x24C) = sum;
         }
         M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0xAC) &= ~0x20;
         break;
@@ -29743,7 +29750,7 @@ void fn_801255A0(void *arg0) {
 #pragma global_optimizer off
 #pragma dont_inline off
 #pragma cplusplus on
-extern "C" void fn_801255DC(void *arg0) {
+extern "C" void *fn_801255DC(void *arg0) {
  s32 fn_801253E4(void*); s32 fn_801887C4(void*);
  M2C_UNK fn_80197B48(); M2C_UNK fn_801B41DC(s32,s32); M2C_UNK fn_801B4214(s32,s32);
  f32 fn_8039DFA8(s32);
@@ -29765,7 +29772,7 @@ extern "C" void fn_801255DC(void *arg0) {
  else M2C_FIELD(actor,f32 *,0x1A4)=height;
  if(M2C_FIELD(arg0,s32 *,0x64)>=360) M2C_FIELD(arg0,s32 *,0x64)=0;
  actor=M2C_FIELD(arg0,void **,0x4C);
- if(M2C_FIELD(actor,volatile u32 *,0xAC)&4) {M2C_FIELD(actor,volatile u32 *,0xAC)&=~0x400;return;}
+ if(M2C_FIELD(actor,volatile u32 *,0xAC)&4) {M2C_FIELD(actor,volatile u32 *,0xAC)&=~0x400;return actor;}
  M2C_FIELD(actor,u32 *,0x358)&=~2;
  if(fn_801253E4(M2C_FIELD(arg0,void **,0x4C))) {
  actor=M2C_FIELD(arg0,void **,0x4C); M2C_FIELD(actor,u32 *,0xAC)|=0x400;
@@ -29790,6 +29797,7 @@ extern "C" void fn_801255DC(void *arg0) {
  }
  } else {actor=M2C_FIELD(arg0,void **,0x4C);M2C_FIELD(actor,u32 *,0xAC)&=~0x400;}
  actor=M2C_FIELD(arg0,void **,0x4C); M2C_FIELD(actor,u32 *,0x358)|=2;
+return actor;
 }
 #pragma cplusplus reset
 M2C_UNK fn_80125830(void *arg0, s32 arg1) {
@@ -34813,6 +34821,7 @@ void fn_8012ED10(void *arg0) {
 }
 
 #pragma global_optimizer off
+#pragma opt_common_subs off
 void fn_8012FB20(void *arg0, void *arg1) {
     s32 fn_8012FD78(void *, void *);
     f32 fn_80377728(void *, void *);
@@ -34901,6 +34910,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
     M2C_FIELD(p1, u32 *, 0xB0) |= 0x40;
     M2C_FIELD((u8 *)p0 + idx * 4, u32 *, 0x5C) = 1;
 }
+#pragma opt_common_subs reset
 #pragma global_optimizer reset
 
 #pragma use_lmw_stmw reset
