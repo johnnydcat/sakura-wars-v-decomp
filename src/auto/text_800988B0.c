@@ -15,13 +15,6 @@ typedef struct {
     s32 unk8;
 } Msg800988B0;
 typedef const Msg800988B0 *MsgArg988BE0;
-extern const f64 lbl_80571B48;
-static inline f32 IntToFloat988B7C(s32 value) {
-    union { f64 d; u32 words[2]; } bits;
-    bits.words[0] = 0x43300000;
-    bits.words[1] = (u32)value ^ 0x80000000;
-    return (f32)(bits.d - lbl_80571B48);
-}
 
 extern u8 lbl_803EB1E8[];
 #pragma push
