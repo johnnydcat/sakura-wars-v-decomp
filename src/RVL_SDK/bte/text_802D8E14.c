@@ -12891,7 +12891,7 @@ d->mask=s->mask;
 fn_802FB610(arg0,arg1,(s32)arg2,0);
 return;
 }
-M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=p->pad0[0];
+(*(u8 (*)[])((u8*)arg0+arg1+0x24))[0]=*(u8*)p;
 }
 {
 volatile BtePortParameters *d=&p->params;
@@ -17906,4 +17906,3 @@ void *fn_802E0E18(void *arg0) {
 #pragma dont_inline reset
 extern u8 lbl_8041A9E0[], lbl_8041A9F4[];
 extern u8 lbl_8041F494[], lbl_8041F718[];
-typedef struct BteRange802E4AAC { u16 v[5]; } BteRange802E4AAC;
