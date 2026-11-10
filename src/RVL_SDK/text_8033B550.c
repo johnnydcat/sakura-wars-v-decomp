@@ -10739,6 +10739,11 @@ s32 fn_8034F440(u32 arg0, u16 arg1) {
 }
 
 typedef struct YazHdr8034F580 { u32 tag; s32 size; s32 link; s32 data; u32 flags[1]; } YazHdr8034F580;
+static inline s32 YazCopy8034F580(u8 *dst, s32 out, s32 from, s32 count) {
+    s32 i;
+    for (i = 0; i < count; i++, out++, from++) { dst[out] = dst[from - 1]; }
+    return out;
+}
 #pragma push
 #pragma optimization_level 3
 void fn_8034F580(u8 *src, u8 *dst) {
