@@ -1971,11 +1971,11 @@ char *longlong2str(s64 value, char *buff, print_format *format) {
 
 #pragma push
 #pragma dont_inline on
-char *double2hex(char *buff, Double2HexFmt formatArg, f64 value) {
+char *double2hex(char *buff, print_format formatArg, f64 value) {
  extern const char doubleHexStrings[37];
  M2C_UNK strcpy(void*,void*);
  f64 fabs(f64);
- print_format *format = DOUBLE2HEX_PTR(formatArg);
+ print_format *format = &formatArg;
  decimal d;
  print_format temp, expFormat;
  decform form;
