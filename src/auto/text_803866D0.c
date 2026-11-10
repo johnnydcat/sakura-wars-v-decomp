@@ -1378,19 +1378,23 @@ void fn_80388134(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x18) = M2C_FIELD(arg1, f32 *, 0x8);
 }
 
-#pragma opt_propagation off
+#pragma scheduling off
 void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
     extern f32 lbl_805758D0;
+    f32 y2 = farg1 * farg1;
+    f32 x2;
     f32 one = lbl_805758D0;
+    f32 ix;
 
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg1 * farg1;
-    M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
-    farg0 = one / farg0;
-    M2C_FIELD(arg0, f32 *, 0x20) = farg0;
+    x2 = farg0 * farg0;
+    ix = one / farg0;
+    M2C_FIELD(arg0, f32 *, 0x2C) = y2;
+    M2C_FIELD(arg0, f32 *, 0x28) = x2;
+    M2C_FIELD(arg0, f32 *, 0x20) = ix;
     farg1 = one / farg1;
     M2C_FIELD(arg0, f32 *, 0x24) = farg1;
 }
-#pragma opt_propagation reset
+#pragma scheduling reset
 
 void fn_80388178(void *arg0, f32 farg0) {
     extern f32 lbl_805758D0;
@@ -14989,7 +14993,7 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     b = (x & 0x200) >> 3;
     c = (x & 0x400) >> 5;
     d = (x & 0x800) >> 7;
-    *arg0 = (f32) ((c + b) + (a + d) + (((x >> 9) & 8) + ((x >> 0xB) & 4) + (((x >> 0xF) & 1) + ((x >> 0xD) & 2))));
+    *arg0 = (f32) ((a + d) + (c + b) + (((x >> 9) & 8) + ((x >> 0xB) & 4) + (((x >> 0xF) & 1) + ((x >> 0xD) & 2))));
     return 1;
 }
 #pragma pop
@@ -15852,8 +15856,9 @@ M2C_UNK fn_803A5A88(s32 arg0, s32 arg1, s32 arg2) {
     void fn_803A57F4();
     void fn_803A5854();
     extern const f32 lbl_80575C38;
+    typedef struct { f32 r, g, b, a; } Col;
     u32 x;
-    f32 c[4];
+    Col c;
     u32 t[16];
     u32 *p;
     s32 i;
@@ -15873,11 +15878,11 @@ M2C_UNK fn_803A5A88(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, f32 *, 0x14) = *(f32 *) &t[1];
         M2C_FIELD(arg0, f32 *, 0x18) = *(f32 *) &t[2];
         fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
-        c[3] = *(f32 *) &t[11];
-        c[0] = *(f32 *) &t[8];
-        c[1] = *(f32 *) &t[9];
-        c[2] = *(f32 *) &t[10];
-        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c[1]) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c[0]) & 0xFF)) | (((s32)(lbl_80575C38 * c[3]) << 24) | (((s32)(lbl_80575C38 * c[2]) & 0xFF) << 16));
+        c.a = *(f32 *) &t[11];
+        c.r = *(f32 *) &t[8];
+        c.g = *(f32 *) &t[9];
+        c.b = *(f32 *) &t[10];
+        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((((s32)(lbl_80575C38 * c.a)) & 0xFF) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[12];
