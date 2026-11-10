@@ -2788,6 +2788,7 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
         arg0[i][3] = one;
     }
 }
+#pragma opt_lifetimes reset
 #pragma pop
 
 #pragma push
