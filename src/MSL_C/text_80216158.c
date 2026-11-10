@@ -90,9 +90,9 @@ typedef struct print_format {
     s32 field_width;
     s32 precision;
 } print_format;
-typedef print_format *Double2HexFmt;
-#define DOUBLE2HEX_ARG(f) (&(f))
-#define DOUBLE2HEX_PTR(f) (f)
+typedef print_format Double2HexFmt;
+#define DOUBLE2HEX_ARG(f) (f)
+#define DOUBLE2HEX_PTR(f) (&(f))
 typedef struct scan_format {
     u8 suppress;
     u8 field_width_specified;
