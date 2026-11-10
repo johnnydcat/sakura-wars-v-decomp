@@ -21010,10 +21010,10 @@ static inline u32 *StageEntryList_801AD3F0(void) {
     return e ? M2C_FIELD(e, u32 **, 8) : 0;
 }
 static inline s32 StageEntryIndex_801AD3F0(u32 key) {
-    u32 n = StageEntryCount_801AD3F0();
+    s32 n = StageEntryCount_801AD3F0();
     struct { u32 *p; } list; list.p = StageEntryList_801AD3F0();
     s32 i;
-    for (i = 0; i < n; i++) if (key == list.p[i]) return i;
+    for (i = 0; i < n; list.p++, i++) if (key == *list.p) return i;
 
     return -1;
 }
@@ -25574,7 +25574,7 @@ void fn_801B7410(void *arg0) {
     struct {u8 *value;} elem;
     u32 n, i, j;
     void *item;
-    u8 *other;
+    struct {u8 *value;} other;
     u8 *o;
     u8 *p;
     s32 ctx;
@@ -25649,9 +25649,9 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
     pos2[0].w = M2C_FIELD(arg0, f32 *, 0x2A8);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) = 0;
     for (i = 0; i < n; i++) {
-        other = (u8 *) M2C_FIELD(arg0, void **, 0x8C) + i * 0x54;
-        elem.value = other + 0xE74;
-        if (M2C_FIELD(other, s32 *, 0xEC4) == 0) {
+        other.value = (u8 *) M2C_FIELD(arg0, void **, 0x8C) + i * 0x54;
+        elem.value = other.value + 0xE74;
+        if (M2C_FIELD(other.value, s32 *, 0xEC4) == 0) {
             pos2[1].x = M2C_FIELD(elem.value, f32 *, 4);
             pos2[1].y = M2C_FIELD(elem.value, f32 *, 8);
             pos2[1].z = M2C_FIELD(elem.value, f32 *, 0xC);
