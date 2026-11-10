@@ -4426,8 +4426,9 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 #pragma scheduling off
 static inline void fn_8022EDE4_sub(u8 *p) {
     if ((s32) p[1] == 2 && (s32) p[2] == 1) {
+        u8 prev = p[0x4B];
         p[0x4C] = 1;
-        if ((s32) p[0x4B] == 1) {
+        if ((s32) prev == 1) {
             p[0x4B] = 0;
         }
     } else {
