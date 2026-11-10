@@ -5,6 +5,11 @@ typedef struct InitWords801FABD8 { u32 words[3]; } InitWords801FABD8;
 typedef struct SrcTriple801FABD8 { u32 fn, arg, unk; } SrcTriple801FABD8;
 typedef struct DstTriple801FABD8 { u32 fn, arg, unk, pad[4]; } DstTriple801FABD8;
 extern u8 lbl_80409770[];
+#pragma push
+#pragma cplusplus on
+class InitOwner801FABD8;
+typedef void (InitOwner801FABD8::*InitMember801FABD8)();
+#pragma pop
 
 #pragma use_lmw_stmw on
 void fn_801FABD8(void) {
