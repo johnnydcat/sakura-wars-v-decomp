@@ -20200,11 +20200,6 @@ M2C_FIELD(g,s32 *,0)++;
 obj=M2C_FIELD(g,void **,8);
 if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+0x6C);
 }
-static inline void SetMode_80251C54(u8 *p, s32 mode, s32 value) {
-    M2C_FIELD(p, s32 *, 0x38) = mode;
-    M2C_FIELD(p, s32 *, 0x3C) = value;
-    M2C_FIELD(p, s32 *, 0x34F0) = value;
-}
 #pragma push
 #pragma scheduling 750
 void fn_80251C54(void *arg0) {
@@ -20213,10 +20208,9 @@ void fn_80251C54(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
-    s32 zero = 0;
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
-    M2C_FIELD(p, s32 *, 0x5C) = zero;
+    M2C_FIELD(p, s32 *, 0x5C) = 0;
     if (arg0 != NULL) {
         M2C_FIELD(p, f32 *, 4) = M2C_FIELD(arg0, f32 *, 0);
         M2C_FIELD(p, s32 *, 8) = M2C_FIELD(arg0, s32 *, 4);
@@ -20226,12 +20220,9 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, f32 *, 4) = lbl_803CFFAC[0];
         M2C_FIELD(p, s32 *, 8) = 1;
         M2C_FIELD(p, s32 *, 0xC) = 1;
-        M2C_FIELD(p, s32 *, 0x10) = zero;
+        M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    zero = 0;
-    M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = zero;
-    M2C_FIELD(p, s32 *, 0x34F0) = zero;
+    SetMode_80251C54(p, 1, 0);
 }
 #pragma pop
 #pragma opt_store_scheduling reset
