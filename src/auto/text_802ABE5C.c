@@ -239,7 +239,7 @@ static inline ListNode *ListEnd(NodeList *list) {
     return &list->head;
 }
 
-typedef M2C_UNK Ret802ACCB0;
+typedef void Ret802ACCB0;
 static inline void ListCallAll(ListNode *end) {
     Ret802ACCB0 fn_802ACCB0(void *);
     ListNode *it;
@@ -856,7 +856,7 @@ void fn_802ACA20(void *arg0) {
 }
 #pragma pop
 
-M2C_UNK fn_802ACCB0(void *arg0) {
+Ret802ACCB0 fn_802ACCB0(void *arg0) {
     M2C_UNK fn_80296460(void *, f32, s32);
     void fn_80296DE0(void *);
     M2C_UNK fn_8035D820(void *, s32);
@@ -874,7 +874,8 @@ M2C_UNK fn_802ACCB0(void *arg0) {
 
     level = OSDisableInterrupts();
     if (M2C_FIELD(self, u8 *, 0x9C) == 0) {
-        return OSRestoreInterrupts(level);
+        OSRestoreInterrupts(level);
+        return;
     }
     mode = 0;
     if ((M2C_FIELD(self, u16 *, 0xA2) & 1) != 0 && M2C_FIELD(self, u8 *, 0x9D) != 0 && M2C_FIELD(self, u8 *, 0x9E) == 0) {
@@ -958,7 +959,7 @@ M2C_UNK fn_802ACCB0(void *arg0) {
         }
         break;
     }
-    return OSRestoreInterrupts(level);
+    OSRestoreInterrupts(level);
 }
 
 #pragma push
