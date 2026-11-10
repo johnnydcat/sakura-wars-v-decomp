@@ -31769,12 +31769,10 @@ if(!CriTryContainer70EA4((u8*)arg0,arg1,arg2,&rate) && !fn_80271B58((s32)arg0,ar
 if(!CriTryAdxFour7169C((u8*)arg0,arg1,arg2,&l0,&l1,&l2,&l3)) {
 arg0=(s32)CriScanMpeg7169C((u8*)arg0,arg1,&header);
 if(arg0) {
-CriAudioHeader7169C *dst=&lbl_804769B8;
-s32 zero=0;
+M2C_FIELD(arg2,void**,12)=0;
 M2C_FIELD(arg2,u8*,0x28)=lbl_803D1850[header.mode];
-M2C_FIELD(arg2,s32*,0x2c)=lbl_803D1860[header.rate];
-M2C_FIELD(arg2,s32*,12)=zero;
-*dst=header;
+M2C_FIELD(arg2,s32*,0x2C)=lbl_803D1860[header.rate];
+lbl_804769B8=header;
 }
 }
 }
