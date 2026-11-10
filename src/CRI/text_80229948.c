@@ -894,7 +894,7 @@ extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern u8 lbl_803D1550[];
-static u8 lbl_80472390[0x1700];
+extern u8 lbl_80472390[];
 extern s32 lbl_80415778[6];
 extern u8 lbl_8048AA20[4160];
 extern u8 *lbl_80570114;
@@ -25183,18 +25183,17 @@ void fn_8025B0C0(s32 arg0) {
     void fn_8025DC58(void);
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
-    extern u8 lbl_80472390[];
     s32 *p;
-    s32 **base;
+    u8 *base;
 
-    base = (s32 **)lbl_80472390;
+    base = lbl_80472390;
     fn_8025B1C4();
     fn_8025B6D8();
     fn_8025BA74();
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC((void *)&base[0]);
+    fn_8025C3FC((void *)base);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -25204,18 +25203,18 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025DC58();
     if (arg0 != 0) {
         p = fn_8025DD2C(arg0 + 0x5B0);
-        base[0x100] = p - 0x20;
-        fn_802864A0(p - 0x20, (s32 *)&base[0x102], 0x20);
-        base[0x122] = p - 0x40;
-        fn_802864A0(p - 0x40, (s32 *)&base[0x124], 0x20);
-        base[0x144] = p - 0x80;
-        fn_802864A0(p - 0x80, (s32 *)&base[0x146], 0x40);
-        base[0x186] = p - 0x90;
-        fn_802864A0(p - 0x90, (s32 *)&base[0x188], 0x10);
-        base[0x198] = p - 0xA0;
-        fn_802864A0(p - 0xA0, (s32 *)&base[0x19A], 0x10);
-        base[0x1AA] = p - 0xC0;
-        fn_802864A0(p - 0xC0, (s32 *)&base[0x1AC], 0x20);
+        *(s32 **)(base + 0x400) = p - 0x20;
+        fn_802864A0(p - 0x20, (s32 *)(base + 0x408), 0x20);
+        M2C_FIELD(base, s32 **, 0x488) = p - 0x40;
+        fn_802864A0(p - 0x40, (s32 *)(base + 0x490), 0x20);
+        M2C_FIELD(base, s32 **, 0x510) = p - 0x80;
+        fn_802864A0(p - 0x80, (s32 *)(base + 0x518), 0x40);
+        M2C_FIELD(base, s32 **, 0x618) = p - 0x90;
+        fn_802864A0(p - 0x90, (s32 *)(base + 0x620), 0x10);
+        M2C_FIELD(base, s32 **, 0x660) = p - 0xA0;
+        fn_802864A0(p - 0xA0, (s32 *)(base + 0x668), 0x10);
+        M2C_FIELD(base, s32 **, 0x6A8) = p - 0xC0;
+        fn_802864A0(p - 0xC0, (s32 *)(base + 0x6B0), 0x20);
     }
 #pragma pop
 }
