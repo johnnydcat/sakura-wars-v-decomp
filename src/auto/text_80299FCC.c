@@ -182,6 +182,32 @@ static inline void ClearGroupList(GroupList *arg0) {
  }
 }
 
+static inline void ClearGroupList2(GroupList *arg0, GroupLink *link) {
+ M2C_UNK fn_802B1800(void*,s32);
+ M2C_UNK fn_802B1960(s32,s32);
+ M2C_UNK fn_80342420(s32);
+ M2C_UNK fn_80342570(s32,s32);
+ CallbackGroup *group;
+   CallbackNode *node;
+     if(arg0->handle!=0) {
+   while(arg0->count!=0) {
+    group=link->next;
+      if(group!=0) {
+    node=&group->head;
+    while(node!=group->head.prev) {
+    node=node->next;
+    if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
+   }
+            if(&group->count!=0)fn_802B1800(&group->count,0);
+   }
+ fn_802B1960((s32)&arg0->count,(s32)group);
+ }
+ fn_80342570(arg0->handle,3);
+ fn_80342420(arg0->handle);
+ arg0->handle=0;
+ }
+}
+
 
 static inline s32 GetPriority(void *obj) {
     s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
@@ -2456,23 +2482,24 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     s16 lo;
     u16 hi;
     s32 val;
-    struct { u8 value; } byte;
+    u8 c;
     s32 idx;
     s16 *p;
+ struct Byte { u8 value; } first, second;
 
     switch (arg4) {
     case 1:
         return *(*arg1)++;
     case 2:
-        byte.value = *(*arg1)++;
-        return (u16)((byte.value << 8) | *(*arg1)++);
+        c = *(*arg1)++;
+        return (u16)((c << 8) | *(*arg1)++);
     case 3:
         val = 0;
         do {
-            byte.value = *(*arg1)++;
+            c = *(*arg1)++;
             val <<= 7;
-            val |= byte.value & 0x7F;
-        } while (byte.value & 0x80);
+            val |= c & 0x7F;
+        } while (c & 0x80);
         return val;
     case 5:
         idx = *(*arg1)++;
@@ -2488,8 +2515,9 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
         }
         return (s32)p;
     case 4:
-        byte.value = *(*arg1)++;
-        lo = (u16)((byte.value << 8) | *(*arg1)++);
+        first=*(struct Byte *)(*arg1)++;
+        second=*(struct Byte *)(*arg1)++;
+        lo=(u16)((first.value<<8)|second.value);
         hi = (u16)((*(*arg1)++ << 8) | *(*arg1)++);
         val = fn_802AFB40();
         val *= (s16)hi - lo + 1;
