@@ -455,6 +455,16 @@ typedef struct ConnEntry {
 } ConnEntry;
 #pragma push
 #pragma dont_inline off
+#pragma always_inline on
+static inline void ConnEntrySetCallback(ConnEntry *p, s32 arg, s32 callback, u8 pending, u8 enabled) {
+    p->pad_474[0] = pending;
+    M2C_FIELD(p, s32 *, 0x410) = arg;
+    M2C_FIELD(p, s32 *, 0x414) = callback;
+    p->pad_474[1] = enabled;
+}
+#pragma pop
+#pragma push
+#pragma dont_inline off
 static inline s32 BteMarkReady(u8 *p, u8 set, u8 mask) {
     u8 flags = *p | set;
     s32 ready = flags & mask;
@@ -1663,17 +1673,20 @@ void fn_802DB2D4(void) {
 }
 
 #pragma scheduling 7400
+#pragma scheduling 750
+#pragma opt_lifetimes on
+#pragma opt_propagation on
 void fn_802DB2F0(u8 *arg0) {
-    void fn_802D8E14(void *, void *);
-    u8 evt[8];
-
-    if (arg0[0] == 0) {
-        fn_802D8E14(evt, arg0 + 3);
-        evt[6] = 1;
-        evt[7] = arg0[2];
-        (*(void (**)(u8, void *))(lbl_804D8B74 + 0x50))(7, evt);
-    }
-}
+void fn_802D8E14(void *, void *);
+u8 evt[8];
+if (arg0[0] == 0) {
+fn_802D8E14(evt,arg0+3);
+evt[6]=1; evt[7]=arg0[2];
+(*(void (**)(s32, void *))(lbl_804D8B74+0x50))(7,evt);
+}}
+#pragma opt_propagation reset
+#pragma opt_lifetimes reset
+#pragma scheduling reset
 #pragma scheduling 7400
 void fn_802DB35C(u8 *arg0) {
  extern u8 lbl_804D8B74[];
@@ -2935,9 +2948,16 @@ void fn_802DE098(void) {
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
 void fn_802DE0D0(s16 arg0) {
-s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK memset(void *,s32,s32);
-s16 *p=fn_802D5A20(8);
-if(p){memset(p,0,8); p[0]=0x1701; *(u16 *)((u8 *)p+6)=(u16)arg0; fn_802D92C0((s32)p);}
+    s16 *fn_802D5A20(s32);
+    M2C_UNK fn_802D92C0(s32);
+    M2C_UNK memset(void *, s32, s32);
+    s16 *p = fn_802D5A20(8);
+    if (p) {
+        memset(p, 0, 8);
+        M2C_FIELD(p, s16 *, 0) = 0x1701;
+        M2C_FIELD(p, s16 *, 6) = arg0;
+        fn_802D92C0((s32) p);
+    }
 }
 #pragma pop
 #pragma scheduling 7450
