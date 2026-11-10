@@ -13391,13 +13391,13 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
 
     d = b[2] - p[2];
     e = a[2] - p[2];
-    p[10] = (d * c + (d * w + f * (e - d * c))) * scale;
+    p[10] = scale * (d * c + (d * w + f * (e - d * c)));
     d = b[3] - p[3];
     e = a[3] - p[3];
-    p[11] = (d * c + (d * w + f * (e - d * c))) * scale;
+    p[11] = scale * (d * c + (d * w + f * (e - d * c)));
     d = b[4] - p[4];
     e = a[4] - p[4];
-    p[12] = (d * c + (d * w + f * (e - d * c))) * scale;
+    p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
 void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
@@ -16527,7 +16527,7 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 #pragma use_lmw_stmw on
 #pragma peephole off
 #pragma push
-#pragma scheduling 7400
+#pragma opt_prologue on
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
