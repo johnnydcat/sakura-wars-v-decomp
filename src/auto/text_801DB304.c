@@ -22,8 +22,6 @@ static inline void InitTagEntry(TagEntry *entry, const TagTriple *action) { entr
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
-#pragma global_optimizer off
-#pragma opt_propagation off
 #pragma use_lmw_stmw on
 extern "C" void fn_801DB304(void) {
 u32 v0,v1,v2,v3,v4,v5,v6,v7,v8;
