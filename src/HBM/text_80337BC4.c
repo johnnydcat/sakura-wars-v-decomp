@@ -40,6 +40,7 @@ OSRestoreInterrupts(irq);
 typedef struct { f32 fine[100]; f32 octave[12]; f32 semitone[12]; f32 negative[128]; } PitchTables;
 #include "stdarg.h"
 static inline f32 PitchLookup(const f32 *table, s32 index) { return table[index]; }
+static inline s32 PitchValueA3A0(void *arg0) { return M2C_FIELD(arg0, s32 *, 0x28) / 65536; }
 extern const u8 lbl_803D8570[40];
 typedef struct EnvelopeState { u8 pad0[8]; u8 *owner; u8 channel, voice; u8 padE[0x22]; u32 state; s32 value, position, step, decay, sustain, release; } EnvelopeState;
 
