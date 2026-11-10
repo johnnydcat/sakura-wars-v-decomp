@@ -5239,7 +5239,7 @@ extern "C" void fn_800ABB80(void *arg0) {
         fn_80379A38(hdr, (s32) (p + Swap32_B071C(nextOffset)));
         fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x50), Swap32_B071C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), u32 *, 8)));
         p = M2C_FIELD(arg0, u8 **, 0x54);
-        v = M2C_FIELD(p, u16 *, 0xC);
+        v = GetFlagU16_ABB80(p);
         swapped = (u16) ((v >> 8) | (v << 8));
         swapped &= ~0x400;
         M2C_FIELD(p, u16 *, 0xC) = (swapped >> 8) | (swapped << 8);
@@ -5257,7 +5257,7 @@ extern "C" void fn_800ABB80(void *arg0) {
             sourceOffset = M2C_FIELD(source, u32 *, 8);
             destOffset = M2C_FIELD(dest, u32 *, 8);
             sourceSize = M2C_FIELD(source, u32 *, 4);
-            obj = fn_800AB698(obj, (s32)(dest + Swap32_B071C(destOffset)), source + Swap32_B071C(sourceOffset), Swap32_B071C(sourceSize));
+            obj = fn_800AB698(obj, (s32)(dest + Swap32_B071C(destOffset)), (u8 *) source + Swap32_B071C(sourceOffset), Swap32_B071C(sourceSize));
         }
         M2C_FIELD(arg0, void **, 0x48) = obj;
         if (obj == NULL) {
