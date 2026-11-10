@@ -1591,7 +1591,7 @@ void fn_800F07E4(void *arg0) {
                 (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 0x6D &&
                  (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 3)) {
                 fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
-                    (lbl_803BC278 + M2C_FIELD(arg0, s32 *, 0x60))[0] + lbl_805723AC * height, distance, lbl_805723B0);
+                    lbl_803BC278[M2C_FIELD(arg0, s32 *, 0x60)] + lbl_805723AC * height, distance, lbl_805723B0);
             } else {
                 height = lbl_805723AC * height;
                 arr = lbl_803BC288;
@@ -14549,7 +14549,8 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 zero;
 
     if (arg1 == 0x2C) {
-        zero = lbl_80572680, alpha = lbl_8057267C;
+        zero=lbl_80572680;
+        alpha=lbl_8057267C;
         Actor_SetColor69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), zero, zero, zero, alpha);
         Actor_SetRot69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), 0, -0x4000, 0);
         {
@@ -32846,6 +32847,10 @@ void fn_8012C130(s32 arg0) {
 }
 
 #pragma push
+#pragma always_inline on
+static inline int NeqU32_12C16C(u32 a, u32 b) { return a != b; }
+#pragma pop
+#pragma push
 #pragma scheduling 750
 void fn_8012C16C(void *arg0)
 {
@@ -33965,13 +33970,13 @@ void *fn_8012DE60(void *arg0) {
     s32 *arr;
     s32 v;
     s32 p;
-    struct {u8 *p;} vtable;
+    u8 *vtable;
 
     fn_801A3E10(arg0);
-    vtable.p = lbl_803FEF88;
-    M2C_FIELD(arg0, void **, 0x10) = vtable.p;
-    vtable.p += 0x38;
-    M2C_FIELD(arg0, void **, 0x34) = vtable.p;
+    vtable = lbl_803FEF88;
+    M2C_FIELD(arg0, void **, 0x10) = vtable;
+    vtable += 0x38;
+    M2C_FIELD(arg0, void **, 0x34) = vtable;
     M2C_FIELD(arg0, s32 *, 0x52C) = 0;
     M2C_FIELD(arg0, s32 *, 0x534) = 0;
     M2C_FIELD(arg0, s32 *, 0x530) = 0;
