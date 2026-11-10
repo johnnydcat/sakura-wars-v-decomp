@@ -14650,12 +14650,12 @@ void fn_80245CF0(void) {
 #pragma global_optimizer off
 #pragma peephole off
 #pragma opt_propagation off
-#pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state = &lbl_80460E38;
+ HookState *state;
  s32 *counts;
+ state=&lbl_80460E38;
  state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
@@ -14664,11 +14664,10 @@ void fn_80245DA8(void) {
  memset(&state->extra[0],0,8);
  memset(&state->extra[1],0,8);
  counts=state->counts;
- *counts++=0;*counts++=0;*counts++=0;*counts++=0;*counts++=0;*counts=0;
+ counts[0]=0; counts[1]=0; counts[2]=0; counts[3]=0; counts[4]=0; counts[5]=0;
  state->unk3F8=0;
  memset(&state->report,0,8);
 }
-#pragma pop
 #pragma push
 #pragma global_optimizer on
 #pragma peephole on
@@ -15969,8 +15968,8 @@ static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, v
 }
 
 #pragma push
-#pragma opt_propagation off
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 void fn_80249288(void) {
  s32 fn_80245BD0(void);
  M2C_UNK fn_803540A0(volatile void *);
@@ -15979,7 +15978,7 @@ void fn_80249288(void) {
  extern volatile s32 lbl_80462198[];
  volatile s32 *p=lbl_80462198;
  volatile s32 *settings=p+4;
- void (**cb)(s32)=(void (**)(s32))(p+0x1A);
+ volatile s32 *callback=p+0x1A;
  s32 zero=0;
  s32 result;
  void (*func)(s32);
@@ -15991,8 +15990,8 @@ void fn_80249288(void) {
  p[0x44/4]=zero;
  fn_803546C0((s32)(p+0x398/4),settings[6]);
  }
- func=cb[0];
- if(func) func((s32)cb[1]);
+ func=(void (*)(s32))callback[0];
+ if(func) func(callback[1]);
  if(result==0 && p[8/4]==1) fn_803540A0(p+0x6B8/4);
  fn_80354340((void *)(p+0x398/4));
  }
@@ -25787,14 +25786,42 @@ void fn_8025D9C8(void) {
 
 #pragma use_lmw_stmw on
 #pragma optimization_level 2
+static inline void Init5DC58(u8 *self, u8 *tbl) {
+    *(u8 **) (self + 0x1630) = self + 0x730;
+    *(u8 **) (self + 0x1634) = self + 0x930;
+    *(u8 **) (self + 0x1638) = self + 0x9B0;
+    *(u8 **) (self + 0x163C) = self + 0xAB0;
+    *(u8 **) (self + 0x1640) = self + 0xAF0;
+    *(u8 **) (self + 0x1644) = self + 0xBF0;
+    *(u8 **) (self + 0x660) = self + 0x668;
+    *(u8 **) (self + 0x6A8) = self + 0x6B0;
+    *(u8 **) (self + 0x510) = self + 0x518;
+    *(u8 **) (self + 0x618) = self + 0x620;
+    *(u8 **) (self + 0x1648) = self;
+    *(u8 **) (self + 0x400) = self + 0x408;
+    *(u8 **) (self + 0x488) = self + 0x490;
+    *(u8 **) (self + 0x164C) = self + 0xC30;
+    *(u8 **) (self + 0x1650) = self + 0x1030;
+    *(u8 **) (self + 0x1654) = tbl;
+    *(u8 **) (self + 0x1658) = tbl + 0x20;
+    *(u8 **) (self + 0x165C) = tbl + 0x40;
+    *(u8 **) (self + 0x1660) = tbl + 0x60;
+    *(u8 **) (self + 0x1664) = tbl + 0x80;
+    *(u8 **) (self + 0x1668) = tbl + 0xA0;
+    *(u8 **) (self + 0x166C) = self + 0x1430;
+}
 void fn_8025DC58(void) {
     extern u8 lbl_803D1550[];
     extern u8 lbl_80472390[];
     u8 *base;
+    u8 *self;
     u8 *tbl;
+    u8 *tab;
 
     base = lbl_80472390;
+    self = lbl_80472390;
     tbl = lbl_803D1550;
+    tab = lbl_803D1550;
     *(u8 **) (base + 0x1630) = base + 0x730;
     *(u8 **) (base + 0x1634) = base + 0x930;
     *(u8 **) (base + 0x1638) = base + 0x9B0;
@@ -25805,12 +25832,12 @@ void fn_8025DC58(void) {
     *(u8 **) (base + 0x6A8) = base + 0x6B0;
     *(u8 **) (base + 0x510) = base + 0x518;
     *(u8 **) (base + 0x618) = base + 0x620;
-    *(u8 **) (base + 0x1648) = base;
+    *(u8 **) (base + 0x1648) = self;
     *(u8 **) (base + 0x400) = base + 0x408;
     *(u8 **) (base + 0x488) = base + 0x490;
     *(u8 **) (base + 0x164C) = base + 0xC30;
     *(u8 **) (base + 0x1650) = base + 0x1030;
-    *(u8 **) (base + 0x1654) = tbl;
+    *(u8 **) (base + 0x1654) = tab;
     *(u8 **) (base + 0x1658) = tbl + 0x20;
     *(u8 **) (base + 0x165C) = tbl + 0x40;
     *(u8 **) (base + 0x1660) = tbl + 0x60;
