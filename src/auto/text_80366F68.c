@@ -1315,9 +1315,6 @@ y+=M2C_FIELD(arg0,s32*,0x204);
 fn_8039F0F0(lbl_803D89E0+196,(f32)xpos,(f32)y);
 }
 
-static inline void SetRect_80368424(s32 *rect, s32 x, s32 y, s32 w, s32 h) {
-rect[0]=x;rect[1]=y;rect[2]=w;rect[3]=h;
-}
 #pragma push
 #pragma opt_propagation off
 void fn_80368424(void *arg0, s32 x, s32 arg2, s32 *rect) {
@@ -13267,7 +13264,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     src = (Key58 *)arg1;
-    for (i = 0; i != (u32)arg2; i++) {
+    for (i = 0; i != (u32)arg2; i++, src++) {
         dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
         dst->f0 = src->f0;
         dst->i[0] = src->i[0];
@@ -13291,7 +13288,6 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         dst->f[2] = src->f[2];
         dst->f[3] = src->f[3];
         dst->f[4] = src->f[4];
-        src++;
     }
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2 - 1;
