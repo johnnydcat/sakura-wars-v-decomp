@@ -8,23 +8,23 @@ typedef struct S3 {
     u32 c;
 } S3;
 
-typedef struct DstBlob80214264 {
-    u8 head[0xE4];
-    S3 src[4];
-} DstBlob80214264;
-
-DstBlob80214264 lbl_8040B3C0 = {1};
+s32 lbl_8040B3C0[25] = {1};
+static u8 lbl_8040B424[0x80] = {1};
+static u8 lbl_8040B4A4[12] = {1};
+static u8 lbl_8040B4B0[12] = {1};
+static u8 lbl_8040B4BC[12] = {1};
+static u8 lbl_8040B4C8[12] = {1};
 
 #pragma push
 #pragma optimization_level 2
 #pragma use_lmw_stmw on
 void fn_80214264(void) {
     extern const S3 lbl_803C9750;
-    DstBlob80214264 *d = &lbl_8040B3C0;
-    *(S3 *)((u8 *)d + 8) = d->src[0];
-    *(S3 *)((u8 *)d + 0x1C) = d->src[1];
-    *(S3 *)((u8 *)d + 0x30) = d->src[2];
-    *(S3 *)((u8 *)d + 0x44) = d->src[3];
+    S3 *d = (S3 *)lbl_8040B3C0;
+    *(S3 *)((u8 *)d + 8) = *(S3 *)lbl_8040B4A4;
+    *(S3 *)((u8 *)d + 0x1C) = *(S3 *)lbl_8040B4B0;
+    *(S3 *)((u8 *)d + 0x30) = *(S3 *)lbl_8040B4BC;
+    *(S3 *)((u8 *)d + 0x44) = *(S3 *)lbl_8040B4C8;
     *(S3 *)((u8 *)d + 0x58) = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
