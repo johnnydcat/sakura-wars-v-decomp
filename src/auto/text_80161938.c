@@ -2732,6 +2732,7 @@ extern "C" void fn_80166BF0(void *arg0) {
 s32 held;
 u32 flags;
     f32 rate;
+    s32 held13;
 
     if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || M2C_FIELD(arg0, s32 *, 0x4C) == 9) {
         return;
@@ -9728,7 +9729,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  void fn_8006063C(void*,void*);
  void fn_8039E270(void*,s32);
  void fn_80175BA8(void*,u32);
- Ret801757AC fn_801757AC(void*);
+ void fn_801757AC(void*);
  extern const u8 lbl_803C1220[];
  s32 alloc, value, size;
  void *obj, *obj2, *entry, *entry2;
@@ -9743,7 +9744,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  M2C_FIELD(arg0,s32*,0x114)=alloc;
  if(!alloc) goto fail;
  fn_8037EEDC(alloc,0,size);
- for(i=0,off=0;i<count;off+=0x17C,i++) {
+ for(i=(s32)0u,off=0;i<count;off+=0x17C,i++) {
  u8 *tbl;
  module=M2C_FIELD(lbl_8056FFBC,void**,0x50);
  res=module ? (u8*)M2C_FIELD(module,void**,0x20)+off : NULL;
@@ -9751,7 +9752,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  entry=tbl+i*8;
  n=M2C_FIELD(res,u32*,0x108);
  M2C_FIELD(entry,u32*,4)=n;
- M2C_FIELD(tbl,void**,i*8)=NULL;
+ M2C_FIELD(tbl,void**,i*8)=(void*)0;
  if(n) {
  alloc=fn_8000D7B8(n*4);
  M2C_FIELD(entry,s32*,0)=alloc;
