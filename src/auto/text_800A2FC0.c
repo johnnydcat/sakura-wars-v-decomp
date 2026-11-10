@@ -56,16 +56,16 @@ extern u8 lbl_8056F4B0[8];
 #pragma dont_inline off
 #pragma always_inline on
 static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
-    const u8 *p = base + pos;
     u32 value = 0;
     u32 i = pos;
-    if (i < size) value = p[0];
+    base += pos;
+    if (i < size) value = base[0];
     i++; value <<= 8;
-    if (i < size) value |= p[1];
+    if (i < size) value |= base[1];
     i++; value <<= 8;
-    if (i < size) value |= p[2];
+    if (i < size) value |= base[2];
     i++; value <<= 8;
-    if (i < size) value |= p[3];
+    if (i < size) value |= base[3];
     return value;
 }
 static inline void WriteBoundedWord(u8 *base, u32 size, const u32 *pos, u32 value) {
@@ -32487,20 +32487,20 @@ void fn_800E5C68(s32 arg0) {
     struct Str *p;
     s32 ko;
     s32 offset;
+    s32 row;
     const ItemTable803BB5B8 *e;
     s32 n, i, j, k;
-    char *name;
 
     e = &lbl_803BB5B8[arg0];
     n = (e->count + 8) / 9;
-    name = lbl_803F7308[arg0];
-    fn_8000ECA8(lbl_803BB628 + 0x18, name);
+    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
+        row = i * 0x7E;
         for (j = 0; j < 3; j++) {
             str = NULL;
-            offset = i * 0x7E + j * 0x2A;
+            offset = row + j * 0x2A;
             for (k = 0, ko = 0; k < 3; k++, ko += 0xE) {
                 if (fn_800785A0(*(s16 *)&t.value[ko + offset]) != 0) {
                     fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&t.value[ko + offset]);
