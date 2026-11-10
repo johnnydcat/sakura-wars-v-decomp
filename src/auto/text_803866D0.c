@@ -5628,23 +5628,6 @@ M2C_FIELD(arg1,s32*,0xC)++;
 #pragma scheduling reset
 
 #pragma global_optimizer off
-static inline void RotateAxis80391CBC(f32 *v, const f32 *axis, f32 s, f32 c, f32 *x, f32 *y, f32 *z) {
-    extern const f32 lbl_80575988;
-    f32 t = lbl_80575988 - c;
-    f32 ax = axis[0];
-    f32 ay = axis[1];
-    f32 az = axis[2];
-    f32 tx = t * ax;
-    f32 ty = t * ay;
-    f32 tz = t * az;
-    f32 px = *x;
-    f32 py = *y;
-    f32 pz = *z;
-    v[0] = pz * (s * ay + tx * az) + (px * (tx * ax + c) + py * (-s * az + tx * ay));
-    v[1] = pz * (-s * ax + ty * az) + (py * (ty * ay + c) + px * (s * az + ty * ax));
-    v[2] = pz * (tz * az + c) + (px * (-s * ay + tz * ax) + py * (s * ax + tz * ay));
-}
-
 void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 farg0) {
     f32 fn_8039227C(f32);
     M2C_UNK fn_8039E040(f32 *, f32 *, s32);
