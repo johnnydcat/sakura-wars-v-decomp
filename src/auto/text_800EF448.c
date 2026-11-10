@@ -1,6 +1,8 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+typedef const f32 F32_80572BC8;
+typedef const f32 F32_80572BCC;
 typedef struct Data8012233C {
     u8 group0[0x70];
     u8 group1[0x4EC];
@@ -1537,7 +1539,6 @@ void *fn_800F0778(void *arg0, s32 arg1) {
 
 #pragma fp_contract off
 void fn_800F07E4(void *arg0) {
-#pragma scheduling 602
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
     M2C_UNK fn_801AF97C(void *, s32);
@@ -1567,17 +1568,18 @@ void fn_800F07E4(void *arg0) {
     }
     if (obj != NULL) {
         fn_801AF97C(obj, 0);
-        for (i = 0; i < count; list++, i++) {
+        i = 0;
+        while (i < count) {
             actor = *list;
             height = M2C_FIELD(actor, f32 *, 0x264);
             height = fn_80377728((void *) (lbl_8056FFBC + 0x550), (u8 *) actor + 0xBC) - height;
             distance = fn_801AFD10(obj, M2C_FIELD(arg0, void **, 0x4C), actor, 0, M2C_FIELD(arg0, s32 *, 0x60), 1);
             if ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 0x65 &&
-                 M2C_FIELD(arg0, u32 *, 0x60) <= 1) ||
+                 (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 1) ||
                 (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 0x6D &&
-                 M2C_FIELD(arg0, u32 *, 0x60) <= 3)) {
+                 (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 3)) {
                 fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
-                    lbl_803BC278[M2C_FIELD(arg0, u32 *, 0x60)] + lbl_805723AC * height, distance, lbl_805723B0);
+                    lbl_803BC278[M2C_FIELD(arg0, s32 *, 0x60)] + lbl_805723AC * height, distance, lbl_805723B0);
             } else {
                 height = lbl_805723AC * height;
                 arr = lbl_803BC288;
@@ -1592,9 +1594,10 @@ void fn_800F07E4(void *arg0) {
                     }
                 }
             }
+            list++;
+            i++;
         }
     }
-#pragma scheduling reset
 }
 #pragma fp_contract reset
 
@@ -17126,13 +17129,13 @@ void fn_8010C708(void *arg0) {
         s32 spec[8];
     } buf;
     f32 f31, f30, x, z, y, f3, xs;
+    u32 cursor;
     u8 *obj2;
     u8 *obj1;
     u32 count;
     unsigned i;
     void *p;
     u32 state, t;
-    u8 *tbl;
 
     buf.spec[0] = 0;
     buf.spec[1] = 0;
@@ -17145,13 +17148,12 @@ void fn_8010C708(void *arg0) {
     count = fn_801CC49C(buf.items, buf.spec);
     f30 = lbl_80572780;
     f31 = lbl_80572784;
-    for (i = 0; i < count; i++) {
-        p = buf.items[i];
+    for (i = 0, cursor = (u32)buf.items; i < count; cursor += 4, i++) {
+        p = *(void **)cursor;
         state = M2C_FIELD(p, s32 *, 0x454);
         switch (state) { case 0: t=1; break; case 1: t=2; break; default: continue; }
-        tbl = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20);
-        obj1 = tbl + state * 0x17C;
-        obj2 = tbl + t * 0x17C;
+        obj1 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + state * 0x17C;
+        obj2 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + t * 0x17C;
         fn_801C16CC(p, t);
         f3 = M2C_FIELD(obj2, f32 *, 0x94);
         y = M2C_FIELD(obj1, f32 *, 0x94);
@@ -45756,9 +45758,10 @@ extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
  if(++lbl_8056FF20==0) lbl_8056FF20++;
- xmin=arg1-arg3; xmax=arg1+arg3;
  map=M2C_FIELD(arg0,void **,0x34);
- if(M2C_FIELD(map,s32 *,0x7C)==0) {
+ xmin=arg1-arg3; xmax=arg1+arg3;
+ n=M2C_FIELD(map,s32 *,0x7C);
+ if(n==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
