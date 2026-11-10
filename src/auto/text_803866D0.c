@@ -16609,7 +16609,7 @@ M2C_UNK fn_803A73D0(s32 arg0, s32 arg1, s32 arg2) {
 #pragma auto_inline off
 M2C_UNK fn_803A7484(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039EBFC();
-    void fn_803A7214(s32, u32 *, s32);
+    void fn_803A7214();
     u32 x;
     u32 t[24];
     u32 *p;
