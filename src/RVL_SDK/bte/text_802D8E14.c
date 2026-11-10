@@ -6593,7 +6593,6 @@ s32 fn_802E7D6C(void) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 7450
 void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
     void *fn_802E0ED0(void *);
     void *fn_802E0CF8(void *);
