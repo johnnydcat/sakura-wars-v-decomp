@@ -76,12 +76,15 @@ extern "C" { static inline void SetHBMPaneColor(void *pane,u32 index,u8 value) {
 } }
 #pragma cplusplus reset
 typedef struct HBMVoice { u8 pad[0x2E1C]; u8 active; u8 pad2[3]; struct HBMVoice *next,*prev; s32 type; } HBMVoice;
+#pragma push
+#pragma always_inline on
 static inline f32 U16ToFloat8031(u16 value, const f64 *bias) {
     union { f64 d; struct { u32 hi, lo; } w; } convert;
     convert.w.lo = value;
     convert.w.hi = 0x43300000;
     return (f32)(convert.d - *bias);
 }
+#pragma pop
 typedef struct HBMPointerPosition { f32 x, y; } HBMPointerPosition;
 static inline void SetHBMPointerPosition(HBMPointerPosition *p, f32 y, f32 x) { p->y=y; p->x=x; }
 extern f32 lbl_803D83A0[6];
