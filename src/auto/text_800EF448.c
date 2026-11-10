@@ -74,11 +74,6 @@ static inline void SetActorFlagsFD644(void *p, s32 value) {
  M2C_FIELD(p,s32*,0xA4)=a;
  M2C_FIELD(p,s32*,0xB0)=b;
 }
-static inline void ResetStateFD64(void *p, f32 z) {
- M2C_FIELD(p,s32*,0x4CC)=0;
- M2C_FIELD(p,s32*,0x4D8)=0;
- M2C_FIELD(p,f32*,0x4DC)=z;
-}
 typedef struct ActorTableRec28 { u8 data[28]; } ActorTableRec28;
 typedef struct ActorTableSetAB4C {
  ActorTableRec28 first[5], second[0x35], last[2];
