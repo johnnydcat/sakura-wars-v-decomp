@@ -352,13 +352,6 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     qd[i1] = qc[i1] = T[a + i1] + size[1] / ((f32)(T[by + i1] - T[a + i1]) * s[i1]);
 }
 
-static inline void DrawPiece8032(Vec2f8032 *out, Vec2f8032 p, f32 *size, f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *uv, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by, s32 *colors, s32 ret, u8 arg4) {
-    void fn_80325B90(void *, void *, u8, s32, void *, u8);
-    *out = p;
-    SetPieceUV8032(qa, qb, qc, qd, size, kind, tex, a, bx, by);
-    fn_80325B90(out, size, 1, (s32)uv, (void *)((u32)colors & -(ret != 0)), arg4);
-}
-
 #pragma push
 #pragma sdata2_threshold 0
 #pragma push
