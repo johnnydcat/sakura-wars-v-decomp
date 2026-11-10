@@ -1379,11 +1379,10 @@ void fn_80388134(void *arg0, const void *arg1) {
 
 void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
     extern f32 lbl_805758D0;
-    f32 y2 = farg1 * farg1;
     f32 one = lbl_805758D0;
 
+    M2C_FIELD(arg0, f32 *, 0x2C) = farg1 * farg1;
     M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
-    M2C_FIELD(arg0, f32 *, 0x2C) = y2;
     farg0 = one / farg0;
     M2C_FIELD(arg0, f32 *, 0x20) = farg0;
     farg1 = one / farg1;
@@ -2743,6 +2742,15 @@ void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
     fn_8038B430(arg0, 0, arg1, arg2);
 }
 
+static inline void ScaleVecB6B8(f32 *dst, const f32 *src, f32 s, f32 w) {
+    f32 x = s * src[0];
+    f32 y = s * src[1];
+    f32 z = s * src[2];
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    dst[3] = w;
+}
 #pragma push
 #pragma opt_strength_reduction off
 #pragma push
@@ -11367,9 +11375,8 @@ fn_80316660(0,color,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
 #pragma optimization_level 3
 void fn_8039D200(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
-    s32 v = arg1 != 0;
 
-    lbl_8056E020[arg0 + 1] = v;
+    (&lbl_8056E020[arg0])[1] = arg1 != 0;
 }
 #pragma pop
 #pragma global_optimizer off
@@ -14978,7 +14985,7 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     b = (x & 0x200) >> 3;
     c = (x & 0x400) >> 5;
     d = (x & 0x800) >> 7;
-    *arg0 = (f32) ((c + b) + (d + a) + (((x >> 9) & 8) + ((x >> 0xB) & 4) + (((x >> 0xF) & 1) + ((x >> 0xD) & 2))));
+    *arg0 = (f32) ((c + b) + (a + d) + (((x >> 9) & 8) + ((x >> 0xB) & 4) + (((x >> 0xF) & 1) + ((x >> 0xD) & 2))));
     return 1;
 }
 #pragma pop
