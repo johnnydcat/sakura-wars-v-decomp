@@ -883,7 +883,6 @@ void fn_80386A20(const Color4f *arg0) {
     fn_803149C0(4, sp8);
 }
 
-#define COLARG(c) (&(c))
 void fn_80386AB4(Color4f *arg0, s32 width, s32 height, f32 x, f32 y) {
 #pragma dont_inline on
 
