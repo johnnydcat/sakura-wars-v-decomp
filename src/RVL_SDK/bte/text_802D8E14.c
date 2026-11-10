@@ -14581,7 +14581,7 @@ void fn_802FB44C(void *arg0,s32 arg1,s32 arg2) {
 }
 
 void fn_802FB52C(void *a,s32 b,s32 c,s32 d,s32 e) {
-M2C_UNK fn_802FBCE0(void*,s32,s32,s32,s32,s32);
+Ret802FBCE0 fn_802FBCE0(void*,s32,s32,s32,s32,s32);
 if(M2C_FIELD(a,u8*,0x6C)!=5) return;
 fn_802FBCE0(a,b,0,c,d,e);
 }
