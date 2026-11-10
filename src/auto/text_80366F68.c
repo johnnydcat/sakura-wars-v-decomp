@@ -4280,7 +4280,8 @@ extern const f32 lbl_80575718,lbl_8057571C;
 s32 nv;
 V4_8036DB68 *base,*buf,*tmprow,*src;
 s32 n1,n2,rows,pstep,pos,inner,i,idx,angle,j,r14,r3,tmp,astep;
-f32 one,zero,x,y,sx,sy,sz,sinv,cosv,zc,fx,fy;
+f32 one,zero,x,y,sx,sz,sinv,cosv,zc,fx,fy;
+struct { f32 value; } sy;
 void *ctx=(void*)lbl_805709A0;
 V4_8036DB68 *dstrow,*dst;
 s32 sp8=arg4;
@@ -4299,7 +4300,7 @@ astep=0x10000/n2;
 pstep=0x8000/(n1-1);
 rows=arg3-arg2;
 sx=M2C_FIELD(arg0,f32*,0);
-sy=M2C_FIELD(arg0,f32*,4);
+sy.value=M2C_FIELD(arg0,f32*,4);
 sz=M2C_FIELD(arg0,f32*,8);
 nv=rows*n2;
 base=(V4_8036DB68*)(s32)fn_80372F34(nv*16);
@@ -4344,7 +4345,7 @@ sinv=fn_8039DFA8(pos);
 cosv=fn_8039DFF4(pos);
 zc=sz*cosv+farg0;
 fx=sx*sinv;
-fy=sy*sinv;
+fy=sy.value*sinv;
 dstrow=tmprow;
 dst=src;
 for(j=0;j<n2;j++){
@@ -14161,6 +14162,8 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
 #pragma optimization_level 4
 #pragma global_optimizer off
 #pragma peephole off
+#pragma peephole on
+#pragma global_optimizer on
 s32 fn_8037FF10(s32 arg0) {
  M2C_UNK fn_802C1A30(void*,void*);
  M2C_UNK fn_802C6C00(void*);
