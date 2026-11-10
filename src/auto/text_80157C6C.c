@@ -1283,15 +1283,14 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
             fn_8037EDD0((u8 *)node + 0x19C, &sub, 0x18);
         }
     } else {
-        const s32 (*row)[4] = lbl_803C0250;
         s32 a = AngleFixed8015(self->rot + delta);
-        node = self->nodes[12];
-        M2C_FIELD(node, s32 *, 0xD4) = a;
-        M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
-        for (i = 13, offset = 0x34; i < 21; i++, offset += 4, row++) {
-            node = M2C_FIELD(self->nodes, void **, offset);
-            M2C_FIELD(node, s32 *, 0xD4) = a + AngleFixed8015((*row)[0]);
-            M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
+        void *n = self->nodes[12];
+        M2C_FIELD(n, s32 *, 0xD4) = a;
+        M2C_FIELD(n, u32 *, 0xF0) |= 0x80000000;
+        for (i = 13; i < 21; i++) {
+            n = self->nodes[i];
+            M2C_FIELD(n, s32 *, 0xD4) = a + AngleFixed8015(lbl_803C0250[i - 13][0]);
+            M2C_FIELD(n, u32 *, 0xF0) |= 0x80000000;
         }
     }
     self->rot = (self->rot + delta) % 360;
@@ -2004,11 +2003,11 @@ void fn_8015B674(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x40;
         break;
     case 42:
-        if ((M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (M2C_FIELD(arg0, s32 *, 4) & 0x40)) && !(M2C_FIELD(arg0, s32 *, 4) & 0x80)) {
+        if ((M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (M2C_FIELD(arg0, u32 *, 4) & 0x40)) && !(M2C_FIELD(arg0, u32 *, 4) & 0x80)) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 7;
         }
         clearFlag10IfFree(arg0);
-        M2C_FIELD(arg0, s32 *, 4) &= ~0x40;
+        M2C_FIELD(arg0, u32 *, 4) &= ~0x40;
         break;
     case 43:
         fn_8015C3CC(arg0, arg1);
@@ -2363,10 +2362,8 @@ void fn_8015C4D0(void *arg0) {
 
     fn_8015B170(arg0, fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x19C)));
     for (i = 0; i < 5; i++) {
+        if (i == 1) continue;
         lbl_80402718[i].flag = 0;
-        if (lbl_80402718[i].flag == 0 || lbl_80402718[i].flag == 2) {
-            continue;
-        }
     }
 }
 #pragma opt_strength_reduction reset
@@ -3182,7 +3179,7 @@ u8 *entry;
 s32 part;
 u32 k;
 entry=(u8 *)arg0;
-for(k=0,part=7;k<M2C_FIELD(arg0,u32*,0x1C4);entry+=4,part+=3,k++){
+for(k=0,part=7;k<M2C_FIELD(arg0,u32*,0x1C4);entry+=4,k++,part+=3){
 M2C_FIELD(arg0,s32**,0x1A4)[k]=fn_80163DF0(M2C_FIELD(entry,void**,0x1A8),0x69);
 if(M2C_FIELD(arg0,s32**,0x1A4)[k]==0){
 fn_8015DCDC(arg0);
