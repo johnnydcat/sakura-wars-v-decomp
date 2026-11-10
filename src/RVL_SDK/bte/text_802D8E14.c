@@ -1,5 +1,12 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void SetBteFlag7E(void *state, u8 flag) {
+    M2C_FIELD(state, u8 *, 0x7E) = flag;
+}
+#pragma pop
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
 typedef u8 *Arg802E9ADC;
@@ -7173,8 +7180,8 @@ void fn_802E9130(u8 *msg) {
         break;
     case 0x5: {
         u8 reason;
-        u16 handle;
         u8 found;
+        u16 handle;
         handle = (p[0xB] + (p[0xC] << 8)) & 0xFFF;
         reason = p[0xD];
         found = ((u8 (*)(u16, u8))fn_802F35CC)(handle, reason);
@@ -9038,14 +9045,18 @@ s32 fn_802ED720(u16 arg0) {
 #pragma scheduling 604
 #pragma scheduling 604
 #pragma scheduling 604
+#pragma scheduling 604
 s32 fn_802ED79C(u16 arg0) {
 void *fn_802D5BC0(s32); void fn_802E96E8(void *);
+u16 len;
 u8 *p=fn_802D5BC0(2);
 if(!p)return 0;
-*(u16 *)(p+2)=5;*(u16 *)(p+4)=0;
-p[8]=5;p[9]=0x14;p[10]=2;p[11]=arg0;p[12]=arg0>>8;
+len = 5;
+*(u16 *)(p+2)=len;*(u16 *)(p+4)=0;
+p[8]=(u8)len;p[9]=0x14;p[10]=2;p[11]=arg0;p[12]=arg0>>8;
 fn_802E96E8(p);return 1;
 }
+#pragma scheduling reset
 #pragma scheduling 7400
 #pragma scheduling 601
 #pragma scheduling 7400
@@ -11760,7 +11771,7 @@ void fn_802F62D8(void*,s32,s32,u32);void fn_802F6508(void*,s32,Arg6508P,Arg6508L
 extern u8 lbl_8041E828[];extern u8 lbl_804DBFA0[];extern u8 lbl_804D89B0[];
 u8 id;u8 *limit;u8 *messages=lbl_8041E828;u8 *end=(u8*)data+len;u8 *next=data;u8 *cfgStart;
 u8 code;u16 reason;u16 lcid;u16 rcid;u8 *ccb;void *rcb;void (*cb)(s32);
-BOOL rej=0;u16 rejLen;u8 type;u8 optLen;s32 total;u16 cmdLen;u8 *q;
+BOOL rej;u16 rejLen;u8 type;u8 optLen;s32 total;u16 cmdLen;u8 *q;
 struct { u8 pad[8]; u16 psm; u16 result; u16 status; u16 rcid; } ci;
 struct { u16 result; u8 mtuPresent; u8 p0; u16 mtu; u8 qosPresent; u8 p1; u8 qos0; u8 qos1; u8 p2[2]; u32 q[5]; u8 flushPresent; u8 p3; u16 flush; u8 fcrPresent; u8 p4; u8 fcr0; u8 fcr1; u8 fcr2; u8 p5; u16 fcr3; u16 fcr4; u16 fcr5; u8 p6[8]; u16 flags; } cfg;
 
@@ -15770,16 +15781,16 @@ u16 fn_802FE030(void *arg0, s32 *arg1) {
 u8 *fn_802FE718(u32);
 u8 *fn_802FE774(u8*,u16,u16);
 M2C_UNK memset(void*,s32,s32);
-s32 status=9; u8 *rec; u8 *attr;
+s32 status=9; u8 *rec; u8 *attr; u32 n; s32 i; u8 *p;
 if(*arg1==0)*arg1=M2C_FIELD(lbl_804DCBA0,u32*,0x121c);
 rec=fn_802FE718(*arg1);
 if(rec) {
 memset(arg0,0,0xfa); status=0;
-attr=fn_802FE774(rec,512,512); if(attr){u8 *p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,0)=(p[0]<<8)+p[1];}
-attr=fn_802FE774(rec,513,513); if(attr){u8 *p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,2)=(p[0]<<8)+p[1];}
-attr=fn_802FE774(rec,514,514); if(attr){u8 *p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,6)=(p[0]<<8)+p[1];}
-attr=fn_802FE774(rec,515,515); if(attr){u8 *p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,8)=(p[0]<<8)+p[1];}
-attr=fn_802FE774(rec,517,517); if(attr){u8 *p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,4)=(p[0]<<8)+p[1];}
+attr=fn_802FE774(rec,512,512); if(attr){p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,0)=(p[0]<<8)+p[1];}
+attr=fn_802FE774(rec,513,513); if(attr){p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,2)=(p[0]<<8)+p[1];}
+attr=fn_802FE774(rec,514,514); if(attr){p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,6)=(p[0]<<8)+p[1];}
+attr=fn_802FE774(rec,515,515); if(attr){p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,8)=(p[0]<<8)+p[1];}
+attr=fn_802FE774(rec,517,517); if(attr){p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,4)=(p[0]<<8)+p[1];}
 attr=fn_802FE774(rec,516,516);if(attr)M2C_FIELD(arg0,u8*,10)=*M2C_FIELD(attr,u8**,4);
 attr=fn_802FE774(rec,11,11);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((SdpDeviceIdResult*)arg0)->url[i]=*p++;}
 attr=fn_802FE774(rec,257,257);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((SdpDeviceIdResult*)arg0)->description[i]=*p++;}
@@ -16115,7 +16126,7 @@ fn_802D8D90((u8*)arg0+8,5,30);
 #pragma pop
 #pragma pop
 
-#pragma scheduling 7400
+#pragma scheduling 604
 void fn_802FF3EC(ConnEntry *arg0) {
     void fn_802FF950(ConnEntry *, void *, void *);
     void fn_802FF2BC(ConnEntry *, u8, void *);
@@ -16400,6 +16411,7 @@ void *fn_802FFE10(void *arg0, const void *addr) {
     return node;
 }
 
+#pragma optimization_level 3
 u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) {
     u8 *fn_80302800(u8 *, u8, u32 *);
     s32 fn_803028D0(const u8 *);
@@ -16408,16 +16420,17 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
     void fn_802D87A0(void *, const void *, u32);
     extern u8 lbl_804DCBA0[];
     extern char lbl_8041F9F8[];
-    s32 size;
     char *strings;
+    s32 size;
     u8 *out;
     s32 flag;
-    u32 depth;
+    u8 depth;
     u8 *end;
     u8 type;
     u8 *cur, *dst, *node;
+    s32 field, i, d;
+    s32 sz;
     u32 len;
-    s32 field, i, d, sz;
 
     type = *arg0;
     strings = lbl_8041F9F8;
@@ -16466,6 +16479,7 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
             M2C_FIELD(out, u32 *, 8) = ((arg0[0] << 24) + (arg0[1] << 16)) + (arg0[3] + (arg0[2] << 8));
             arg0 += 4;
             break;
+        case 3:
         default:
             dst = out + 8;
             i = 0;
@@ -16492,7 +16506,7 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
                 M2C_FIELD(out, u16 *, 8) = (u16)value;
             }
         } else if ((s32)len == 16) {
-            if (fn_803028D0(arg0)) {
+            if ((u8)fn_803028D0(arg0)) {
                 if (arg0[0] == 0 && arg0[1] == 0) {
                     M2C_FIELD(out, u16 *, 6) = (M2C_FIELD(out, u16 *, 6) & 0xF000) | 2;
                     M2C_FIELD(out, u16 *, 8) = (u16)((arg0[2] << 8) + arg0[3]);
@@ -16530,7 +16544,7 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
         if (flag != 0 || arg3 == 0xD) depth |= 0x80;
         d = (depth & 0xFF) + 1;
         while (arg0 < end) {
-            arg0 = fn_802FFEB0(arg0, arg1, arg2, 0, (s32)out, d);
+            arg0 = fn_802FFEB0(arg0, arg1, arg2, 0, (s32)out, (u8)d);
             if (arg0 == NULL) return 0;
         }
         break;
