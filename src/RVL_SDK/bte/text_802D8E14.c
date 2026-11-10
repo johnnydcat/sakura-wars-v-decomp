@@ -1,10 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u8 ClearPairTimer7DAC(s32 *timer) { *timer = 0; return 14; }
-#pragma pop
 struct BtePairStateView6800 { u8 reserved[0x80]; u8 mode; u8 state; };
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
@@ -6721,7 +6716,6 @@ void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
     s32 i;
     s32 v;
     s32 *clear;
-    struct {s32 value;} zero;
     void (*cb4)(void *, void *, void *, s32);
     void (*cb5)(void *, void *, void *, void *, u8);
     void (*done)(void *, void *, u8);
@@ -6764,10 +6758,9 @@ void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
             p[0x76] = p[0x76] & ~0x10;
             if (M2C_FIELD(lbl_804D8ED8, s32 *, 0x194C) != 0) {
                 fn_802D8E00(lbl_804D8ED8 + 0x193C);
-                zero.value = 0;
+                z = 0;
                 arg2 = 0xE;
-                clear = (s32 *)(lbl_804D8ED8 + 0x194C);
-                *clear = zero.value;
+                M2C_FIELD(lbl_804D8ED8, void **, 0x194C) = NULL;
             }
             if (lbl_804D8ED8[0x27BF] == 0xE) arg2 = 0xE;
             cb4 = M2C_FIELD(lbl_804D8ED8, void (**)(void *, void *, void *, s32), 0x191C);
