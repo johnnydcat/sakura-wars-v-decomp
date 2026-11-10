@@ -261,60 +261,6 @@ static inline s32 CriTryAdxFour7169C(u8 *src,s32 size,void *out,s32 *l0,s32 *l1,
  if(CriScanAdx7169C(src+1,size-1,out,l2))return 1;
  return CriScanAdx7169C(src+3,size-3,out,l3)!=0;
 }
-static inline s32 CriScanAdx7169CA(u8 *src,s32 size,void *out,s32 *length){
- s32 count;
- u8 *p;
- count=0x800;if(size<0x800)count=size;
- { u8 *s=src;
- memcpy(lbl_804761B8,s,count); }
- p=lbl_804761B8;
- while(count>0){
- if(fn_8026E040(p,count,length)){
- M2C_FIELD(out,const u8**,12)=lbl_803D1778;
- M2C_FIELD(out,u8*,0x28)=p[7];
- M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
- return 1;
- }
- p+=4;count-=4;
- }
- return 0;
-}
-static inline s32 CriScanAdx7169CB(u8 *src,s32 size,void *out,s32 *length){
- u8 *p;
- s32 count;
- count=0x800;if(size<0x800)count=size;
- { u8 *s=src;
- memcpy(lbl_804761B8,s,count); }
- p=lbl_804761B8;
- while(count>0){
- if(fn_8026E040(p,count,length)){
- M2C_FIELD(out,const u8**,12)=lbl_803D1778;
- M2C_FIELD(out,u8*,0x28)=p[7];
- M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
- return 1;
- }
- p+=4;count-=4;
- }
- return 0;
-}
-static inline s32 CriScanAdx7169CD(u8 *src,void *out,s32 size,s32 *length){
- s32 count;
- u8 *p;
- count=0x800;if(size<0x800)count=size;
- { u8 *s=src;
- memcpy(lbl_804761B8,s,count); }
- p=lbl_804761B8;
- while(count>0){
- if(fn_8026E040(p,count,length)){
- M2C_FIELD(out,const u8**,12)=lbl_803D1778;
- M2C_FIELD(out,u8*,0x28)=p[7];
- M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
- return 1;
- }
- p+=4;count-=4;
- }
- return 0;
-}
 static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  for(;size>=4;p++,size--){
  if(p[0]==255 && (p[1]&0xF8)==0xF8){
@@ -22244,24 +22190,34 @@ static inline void ClearTail_802559F8(s64 *p) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
     s32 h0, h1, h2, h3, h4, h5;
-    s64 *a;
-    s64 *b;
+    s64 *a = (s64 *) arg0;
+    s64 *b = (s64 *) ((u8 *) arg0 + 0x88);
     u8 *desc;
     s32 i;
 
-    a = (s64 *) arg0;
-    b = (s64 *) ((u8 *) arg0 + 0x88);
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
     for (i = 0; i < 17; i++) {
         b[i] = 0;
     }
-    ClearTail_802559F8(b);
+    for (i = 17; i < 34; i++) {
+        b[i] = 0;
+    }
+    for (i = 34; i < 51; i++) {
+        b[i] = 0;
+    }
+    for (i = 51; i < 68; i++) {
+        b[i] = 0;
+    }
+    for (i = 68; i < 79; i++) {
+        b[i] = 0;
+    }
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
     M2C_FIELD(desc, void **, 0x20) = (u8 *) arg0 + 0x300;
