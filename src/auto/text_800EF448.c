@@ -659,14 +659,6 @@ static inline void AddField24CBits(s32 owner) {
 }
 #pragma pop
 
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline s32 BitOf94(s32 n) {
-    return 1 << n;
-}
-#pragma pop
-
 static inline BOOL Actor_IsKind(void *arg0, s32 kind) {
     return fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == kind;
 }
