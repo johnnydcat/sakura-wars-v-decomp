@@ -2309,7 +2309,7 @@ void fn_802DCB40(void) {
 }
 
 #pragma global_optimizer off
-typedef const u8 *Arg802DCBE4;
+typedef u8 *Arg802DCBE4;
 void fn_802DCBE4(s32 arg0,u16 arg1,Arg802DCBE4 arg2) {
 extern u8 lbl_804D8CA8[],lbl_8041ABA8[];
 void fn_802DE3E0(void*,s32,void*);
