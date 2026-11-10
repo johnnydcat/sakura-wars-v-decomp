@@ -10350,7 +10350,7 @@ static inline s32 ArchiveLower(s32 ch, u8 *loc) {
 }
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
-    s32 a, b;
+    register s32 a, b;
     while (*string) {
         a = ArchiveLower(*string++, loc);
         b = ArchiveLower(*path++, loc);
