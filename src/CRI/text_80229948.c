@@ -4424,6 +4424,17 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 
 #pragma push
 #pragma scheduling off
+static inline void fn_8022EDE4_sub(u8 *p) {
+    if ((s32) p[1] == 2 && (s32) p[2] == 1) {
+        p[0x4C] = 1;
+        if ((s32) p[0x4B] == 1) {
+            p[0x4B] = 0;
+        }
+    } else {
+        p[1] = 1;
+    }
+}
+
 void fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
@@ -14194,7 +14205,6 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
-    s32 i = 1;
 
     if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
@@ -14204,7 +14214,11 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[i].fn(state->callbacks[i].arg);
+        {
+            void (*fn)(s32) = (void (*)(s32))state->callbacks[1].fn;
+            HookCallback *cb = &state->callbacks[1];
+            fn((s32)cb->arg);
+        }
     }
 }
 #pragma opt_common_subs reset
@@ -39281,7 +39295,7 @@ void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     sec = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18);
     t = a * ((M2C_FIELD(arg1, s32 *, 0xC) * 60 + M2C_FIELD(arg1, s32 *, 0x10)) + M2C_FIELD(arg1, s32 *, 8) * 3600);
     t += b * sec;
-    t = (b / 2) * M2C_FIELD(arg1, s16 *, 0x1E) + t;
+    t += (b / 2) * M2C_FIELD(arg1, s16 *, 0x1E);
     remainder = arg0 / arg4;
     *arg2 = t;
     *arg3 = remainder;
@@ -40170,7 +40184,8 @@ cb(M2C_FIELD(arg0,s32 *,0x1090),&spC,&sp8);
 lbl_8048A000=(u64)sp8;
 } else {
 lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8);
-lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8) + ((u64)M2C_FIELD(lbl_80477270,s32 *,0x19C) >> 63 << 64 >> 1);
+((s32 *)&lbl_8048A000)[1]=M2C_FIELD(lbl_80477270,s32 *,0x19C);
+lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8);
 }
 }
 return lbl_8048A000;
