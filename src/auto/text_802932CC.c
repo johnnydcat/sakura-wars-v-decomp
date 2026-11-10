@@ -15,7 +15,18 @@ inline void ListObj802945_release(void *obj) {
 inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
 #pragma cplusplus reset
 
-typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
+#pragma cplusplus on
+typedef struct Fade80294480 { f32 start, end; s32 max, cur; } Fade80294480;
+inline void *operator new(unsigned long, void *p) { return p; }
+struct FadeInit80293760 : Fade80294480 {
+    FadeInit80293760() {
+        extern const f32 lbl_80574FB0;
+        start = end = lbl_80574FB0;
+        max = cur = 0;
+    }
+};
+struct FadePair80293760 { FadeInit80293760 values[2]; };
+#pragma cplusplus reset
 static inline f32 ClampFade80293C80(f32 v) {
 extern const f32 lbl_80574FB0,lbl_80574FB4;
 if(v>lbl_80574FB4) return lbl_80574FB4;
