@@ -876,8 +876,6 @@ f32 fn_80330A80(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x30);
 }
 
-#pragma sdata2_threshold 0
-#pragma sdata2_threshold 0
 #pragma cplusplus on
 extern "C" void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     M2C_UNK fn_803139F0(M2C_UNK, M2C_UNK, M2C_UNK);
