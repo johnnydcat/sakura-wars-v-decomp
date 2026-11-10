@@ -260,12 +260,14 @@ static inline BOOL appendListNode(void *arg0) {
     }
     node = block;
     if (node != NULL) {
-        M2C_FIELD(node, s32 *, 0) = 0;
-        M2C_FIELD(node, s32 *, 4) = 0;
-        M2C_FIELD(node, s32 *, 0xC) = 0;
-        M2C_FIELD(node, s32 *, 0x10) = 0;
-        M2C_FIELD(node, s32 *, 8) = 0;
-        initListLink(node, (u8 *) node + 0xC);
+        NodeLinkInit *n = (NodeLinkInit *)node;
+        n->unk0[0] = 0;
+        n->unk0[1] = 0;
+        n->next = 0;
+        n->prev = 0;
+        n->unk0[2] = 0;
+        n->next = &n->next;
+        n->prev = &n->next;
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
@@ -1927,6 +1929,7 @@ return 1;
 #pragma opt_propagation off
 #pragma global_optimizer on
 #pragma opt_dead_code off
+#pragma opt_propagation on
 void fn_8029C780(GroupList *arg0) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_802B1960(s32, s32);
@@ -1990,17 +1993,10 @@ void *fn_8029C870(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma opt_propagation off
 s32 fn_8029C920(void *arg0) {
-    s32 fn_80342610(s32, s32);
-    M2C_UNK fn_803426F0(s32, s32);
-
-    if (fn_80342610(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4)) == 0) {
-        return -1;
-    }
-    if (!appendListNode(arg0)) {
-        fn_803426F0(M2C_FIELD(arg0, s32 *, 0), 0);
-        return -1;
-    }
-    return M2C_FIELD(arg0, s32 *, 4) - 1;
+ s32 fn_80342610(s32,s32); M2C_UNK fn_803426F0(s32,s32);
+ if(fn_80342610(M2C_FIELD(arg0,s32*,0),M2C_FIELD(arg0,s32*,4))==0) return -1;
+ if(!appendListNode(arg0)) {fn_803426F0(M2C_FIELD(arg0,s32*,0),0); return -1;}
+ return M2C_FIELD(arg0,s32*,4)-1;
 }
 #pragma pop
 
