@@ -19686,8 +19686,7 @@ void fn_803AD10C(void) {
 
 #pragma cplusplus on
 #pragma peephole on
-#pragma peephole off
-#pragma optimization_level 4
+#pragma optimization_level 3
 extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
     extern u8 *lbl_8056FC10;
     VReader *reader = (VReader *) arg0;
