@@ -2498,6 +2498,7 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
     return result;
 }
 
+#pragma dont_inline off
 void fn_8038A7F0(void *arg0, void *arg1) {
     typedef struct { V4M pos; V4M nrm; f32 pad[3]; } TriVtx;
     s32 fn_80388CAC(s32);
@@ -2526,26 +2527,25 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     V4M e2;
     V4M dir;
     V4M rnd;
-    V4M t0, t1, t2, t3, t5, t7, t9, t11, t13, t14, t15, t16, t17;
-    f32 f24, f25, f26, f27, f28, f29, f30, f31;
+    f32 f31, f30, f29, f28, f27, f26, f25, f24;
     f32 s, c;
+    s32 size;
+    s32 j;
     s32 n;
     s32 i;
-    s32 j;
-    s32 size;
+    s32 outIdx;
+    s32 k;
+    u8 *pb;
+    s32 *pt;
+    TriVtx *pv;
+    s32 off;
     u8 *buf1;
     u8 *buf2;
-    s32 outIdx;
     s32 boff;
-    s32 off;
     s32 cnt;
-    s32 lim;
-    TriVtx *pv;
-    s32 *pt;
-    u8 *pb;
-    s32 k;
     u16 *ix;
     f32 *cfg;
+    V4M *src;
 
     n = M2C_FIELD(arg0, s32 *, 0x1C);
     cnt = 0;
@@ -2578,7 +2578,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     f29 = lbl_80575908;
     boff = 0;
     for (k = 0; k < 12; k++) {
-        mtx[k] = 0;
+        ((s32 *)mtx)[k] = 0;
     }
     mtx[0] = c;
     mtx[1] = s * s;
@@ -2594,8 +2594,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     f30 = lbl_8057590C;
     outIdx = 0;
     f31 = lbl_805758E8;
-    lim = n - 2;
-    for (i = 0, off = 0; i < lim; i++, off += 2) {
+    for (i = 0, off = 0; i < n - 2; i++, off += 2) {
         ix = (u16 *)(M2C_FIELD(arg0, u8 **, 0x20) + off);
         tri[0] = ix[0];
         tri[1] = ix[1];
@@ -2603,34 +2602,27 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         if ((tri[0] - tri[2]) * ((tri[0] - tri[1]) * (tri[1] - tri[2])) == 0) {
             continue;
         }
-        tv[0].pos = *(V4M *)(M2C_FIELD(arg0, u8 **, 8) + tri[0] * 16);
-        tv[0].nrm = *(V4M *)(M2C_FIELD(arg0, u8 **, 0x14) + tri[0] * 16);
-        tv[1].pos = *(V4M *)(M2C_FIELD(arg0, u8 **, 8) + tri[1] * 16);
-        tv[1].nrm = *(V4M *)(M2C_FIELD(arg0, u8 **, 0x14) + tri[1] * 16);
-        tv[2].pos = *(V4M *)(M2C_FIELD(arg0, u8 **, 8) + tri[2] * 16);
-        tv[2].nrm = *(V4M *)(M2C_FIELD(arg0, u8 **, 0x14) + tri[2] * 16);
+        src = (V4M *)(M2C_FIELD(arg0, u8 **, 8) + tri[0] * 16); CP(tv[0].pos, *src);
+        src = (V4M *)(M2C_FIELD(arg0, u8 **, 0x14) + tri[0] * 16); CP(tv[0].nrm, *src);
+        src = (V4M *)(M2C_FIELD(arg0, u8 **, 8) + tri[1] * 16); CP(tv[1].pos, *src);
+        src = (V4M *)(M2C_FIELD(arg0, u8 **, 0x14) + tri[1] * 16); CP(tv[1].nrm, *src);
+        src = (V4M *)(M2C_FIELD(arg0, u8 **, 8) + tri[2] * 16); CP(tv[2].pos, *src);
+        src = (V4M *)(M2C_FIELD(arg0, u8 **, 0x14) + tri[2] * 16); CP(tv[2].nrm, *src);
         center.x = f30 * (tv[2].pos.x + (tv[0].pos.x + tv[1].pos.x));
         center.y = f30 * (tv[2].pos.y + (tv[0].pos.y + tv[1].pos.y));
         center.z = f30 * (tv[2].pos.z + (tv[0].pos.z + tv[1].pos.z));
         if (i % 2 != 0) {
-            t0 = V4M_Sub(&tv[1].pos, &tv[0].pos);
-            CP(e1, t0);
-            t1 = V4M_Sub(&tv[0].pos, &tv[2].pos);
-            CP(e2, t1);
+            V4M_Set(&e1, V4M_Sub(&tv[1].pos, &tv[0].pos));
+            V4M_Set(&e2, V4M_Sub(&tv[0].pos, &tv[2].pos));
             fn_803A1018(&nrm.x, &e1.x, &e2.x);
         } else {
-            t2 = V4M_Sub(&tv[0].pos, &tv[1].pos);
-            CP(e1, t2);
-            t3 = V4M_Sub(&tv[0].pos, &tv[2].pos);
-            CP(e2, t3);
+            V4M_Set(&e1, V4M_Sub(&tv[0].pos, &tv[1].pos));
+            V4M_Set(&e2, V4M_Sub(&tv[0].pos, &tv[2].pos));
             fn_803A1018(&nrm.x, &e1.x, &e2.x);
         }
-        t5 = V4M_ScaleV(V4M_Sub(&tv[0].pos, &center), f28);
-        CP(a0, t5);
-        t7 = V4M_ScaleV(V4M_Sub(&tv[1].pos, &center), f28);
-        CP(a1, t7);
-        t9 = V4M_ScaleV(V4M_Sub(&tv[2].pos, &center), f28);
-        CP(a2, t9);
+        V4M_Set(&a0, V4M_ScaleV(V4M_Sub(&tv[0].pos, &center), f28));
+        V4M_Set(&a1, V4M_ScaleV(V4M_Sub(&tv[1].pos, &center), f28));
+        V4M_Set(&a2, V4M_ScaleV(V4M_Sub(&tv[2].pos, &center), f28));
         fn_8039E750(&a0.x, mtx, &a0.x);
         fn_8039E750(&a1.x, mtx, &a1.x);
         fn_8039E750(&a2.x, mtx, &a2.x);
@@ -2640,23 +2632,15 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         rnd.x = fn_8039E128(f31) - f29;
         rnd.y = fn_8039E128(lbl_805758E8) - f29;
         rnd.z = fn_8039E128(lbl_805758E8) - f29;
-        t11 = V4M_AddV(V4M_Scale(&rnd, f26), &nrm);
-        CP(dir, t11);
+        V4M_Set(&dir, V4M_AddV(V4M_Scale(&rnd, f26), &nrm));
         fn_803A1100(&dir.x, &dir.x);
-        t13 = V4M_ScaleV(V4M_Scale(&dir, f24), f25);
-        t14 = V4M_AddV(t13, &col2);
-        center.x += t14.x;
-        center.y += t14.y;
-        center.z += t14.z;
-        tv[0].nrm = nrm;
-        t15 = V4M_Add(&a0, &center);
-        tv[0].pos = t15;
-        t16 = V4M_Add(&a1, &center);
-        tv[1].pos = t16;
-        tv[1].nrm = nrm;
-        t17 = V4M_Add(&a2, &center);
-        tv[2].pos = t17;
-        tv[2].nrm = nrm;
+        V4M_AddTo(&center, V4M_AddV(V4M_ScaleV(V4M_Scale(&dir, f24), f25), &col2));
+        CP(tv[0].nrm, nrm);
+        V4M_Set(&tv[0].pos, V4M_Add(&a0, &center));
+        V4M_Set(&tv[1].pos, V4M_Add(&a1, &center));
+        CP(tv[1].nrm, nrm);
+        V4M_Set(&tv[2].pos, V4M_Add(&a2, &center));
+        CP(tv[2].nrm, nrm);
         pv = tv;
         pt = tri;
         pb = buf1 + boff;
