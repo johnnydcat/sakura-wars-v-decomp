@@ -294,10 +294,12 @@ static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  return 0;
 }
 static inline void CriSetMpeg70EA4(void *out,CriAudioHeader7169C *h){
+ CriAudioHeader7169C *dst=&lbl_804769B8;
+ s32 zero=0;
  M2C_FIELD(out,u8*,0x28)=lbl_803D1850[h->mode];
  M2C_FIELD(out,s32*,0x2c)=lbl_803D1860[h->rate];
- M2C_FIELD(out,s32*,12)=0;
- lbl_804769B8=*h;
+ M2C_FIELD(out,s32*,12)=zero;
+ *dst=*h;
 }
 #pragma pop
 
