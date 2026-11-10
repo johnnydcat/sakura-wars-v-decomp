@@ -1676,18 +1676,14 @@ void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
     OSRestoreInterrupts(state);
 }
 
-#pragma push
-#pragma opt_lifetimes off
-void fn_802AAA00(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_802AAA00(void *arg0) {
     void fn_802AA8F0(void *,s32,s32);
     void fn_802AAC00(void *,s32);
-    s32 OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_802AD590(void *);
     void fn_802ADD10(void *,s32);
     void fn_802ADA60(void *,s32,void *);
     u16 state[3];
-    s32 level;
     u8 *entry;
     s32 i;
     void *obj;
@@ -1714,7 +1710,7 @@ void fn_802AAA00(void *arg0) {
                 if(entry[0]) {
                     obj=M2C_FIELD(entry,void **,4);
                     if(obj && fn_802AD590(obj)==3) {
-                        level=OSDisableInterrupts();
+                        ScopedIrqAAA00 lock;
                         for(j=0;j<M2C_FIELD(entry,s32 *,0xC);j++) {
                             if(j>=2) p=0;
                             else { s32 index=entry[0x10+j]; if(index>=16) p=0; else p=(u8 *)arg0+index*0x34+0x818; }
@@ -1723,7 +1719,6 @@ void fn_802AAA00(void *arg0) {
                             fn_802ADA60(obj,j,state);
                         }
                         fn_802ADD10(obj,1);
-                        OSRestoreInterrupts(level);
                     }
                 }
             }
@@ -1733,7 +1728,7 @@ void fn_802AAA00(void *arg0) {
     }
     if(M2C_FIELD(arg0,s32 *,0x13C)==M2C_FIELD(arg0,s32 *,0x144)-1) fn_802AAC00(arg0,M2C_FIELD(arg0,s32 *,0x138)+1);
 }
-#pragma pop
+#pragma cplusplus reset
 #pragma opt_lifetimes reset
 
 void fn_802AAC00(void *arg0, s32 arg1) {
