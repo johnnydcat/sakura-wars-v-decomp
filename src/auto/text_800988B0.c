@@ -141,7 +141,7 @@ f32 y=(f32)M2C_FIELD(arg1,const s32*,12);
 fn_800BB284((u8*)arg0+0x130,1,x,y);
 return 1;
 }
-extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1);
+extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, MsgArg988BE0 arg1);
 #pragma push
 #pragma opt_propagation off
 extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1) {
