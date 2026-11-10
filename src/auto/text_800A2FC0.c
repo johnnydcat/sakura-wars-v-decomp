@@ -10309,15 +10309,6 @@ void fn_800B6B1C(void) {
 
 }
 
-static inline void InitInts800B6B20(void *p, s32 zero, s32 one, s32 neg, s32 three) {
-    M2C_FIELD(p, s32 *, 0xCC) = M2C_FIELD(p, s32 *, 0xD0) = M2C_FIELD(p, s32 *, 0xD4) = zero;
-    M2C_FIELD(p, s32 *, 0xD8) = one;
-    M2C_FIELD(p, s32 *, 0x74) = neg;
-    M2C_FIELD(p, s32 *, 0x78) = neg;
-    M2C_FIELD(p, s32 *, 0x7C) = neg;
-    M2C_FIELD(p, s32 *, 0x80) = neg;
-    M2C_FIELD(p, s32 *, 0x94) = three;
-}
 void fn_800B6B20(void *arg0) {
     extern const f32 lbl_80571DF8;
     extern const f32 lbl_80571DFC;
