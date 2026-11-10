@@ -82,6 +82,7 @@ typedef struct VifCommandA9C20 { s32 flags,format,vn,vl,mask,unsignedData,addres
 typedef struct VifStateA9C20 { s32 cl,wl,cycleSet,mode,modeSet; u32 mask; u8 selectors[16]; s32 maskSet; u32 row[4]; s32 rowSet; u32 col[4]; s32 colSet; const u8 *data; u32 size; const u8 *current,*next; s32 kind,num; u32 immediate; } VifStateA9C20;
 #pragma push
 #pragma dont_inline off
+static inline s32 VifBufA9C20(s32 state) { return state+0x70; }
 static inline s32 UnpackBytesA9C20(s32 cl,s32 wl,s32 vn,s32 vl,s32 n) {
 s32 q,r,bits,rem;
 if(cl<0 || wl<0 || vn<0 || vl<0 || n<0)return 0;
