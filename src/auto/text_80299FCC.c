@@ -261,14 +261,7 @@ static inline BOOL appendListNode(void *arg0) {
     }
     node = block;
     if (node != NULL) {
-        NodeLinkInit *n = (NodeLinkInit *) node;
-        n->unk0[0] = 0;
-        n->unk0[1] = 0;
-        n->next = 0;
-        n->prev = 0;
-        n->unk0[2] = 0;
-        n->next = (void *) ((u8 *) node + 0xC);
-        n->prev = (void *) ((u8 *) node + 0xC);
+        initListNode(node);
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
