@@ -4,7 +4,6 @@ typedef void *Arg8037E640;
 typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
-static inline void ResetScroll8036888C(void) { lbl_805709D8 = 0; lbl_805709D4 = 0; }
 
 
 typedef struct { u32 words[20]; } PadExtension80;
