@@ -4793,7 +4793,7 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803F89F4;
-    M2C_FIELD(arg0, void **, 0x14) = (u8 *) M2C_FIELD(arg0, void **, 0x10) + 0xC;
+    M2C_FIELD(arg0, void **, 0x14) = lbl_803F89F4 + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572420;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
@@ -4802,7 +4802,7 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     actor = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C);
     if (arg3 != 0) {
         idx = fn_800F6AA4(arg0);
-        if (idx < 0 || idx >= 3 || idx == 3) {
+        if (idx < 0 || idx > 2 || idx == 3) {
             idx = 0;
         }
         n = idx + 0x47;
@@ -20529,8 +20529,11 @@ void *fn_80112058(void *arg0) {
  count = M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0);
  items = (void **)((u8 *)lbl_8056FFBC + 0xBB4);
  for (; i < (u32)count; i++) {
+ void *item;
  M2C_FIELD(items[i], s32 *, 0xEC) = 0;
- fn_80112058_setFlags(items[i]);
+ item = items[i];
+ M2C_FIELD(item, u32 *, 0xA4) |= 0x02000000;
+ M2C_FIELD(item, u32 *, 0xB0) |= 0x40;
  }
  return arg0;
 }
@@ -45440,6 +45443,14 @@ void fn_8014425C(s32 arg0, s32 arg1) {
     fn_801423C4((void *) (arg0 - 0x34), arg1);
 }
 
+static inline void InitTail80144264(s32 *t) {
+    t[1] = 0;
+    t[2] = 0;
+    t[3] = 0;
+    t[4] = 0;
+    t[0] = 0;
+}
+
 #pragma cplusplus on
 #pragma cplusplus on
 extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
@@ -45447,8 +45458,8 @@ extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     M2C_UNK fn_8000D868(s32, s32);
     extern u8 lbl_80401200[];
     extern const u8 lbl_803BF800[];
+    struct Big { void *vt; u8 pad04[0x20]; void *vt2; u8 pad28[0xC]; void *link; s32 u38; u8 pad3C[8]; s32 u44; u8 pad48[0x186A54 - 0x48]; s32 t54; s32 t58; s32 t5C; s32 t60; s32 t64; } *self;
     s32 base;
-    void **p;
 
     base = (s32) arg1;
     if (arg1 != NULL) {
@@ -45456,17 +45467,17 @@ extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     }
     fn_8019A248(arg0, base);
     fn_8000D868(arg0 + 0x14, 0);
-    p = (void **) arg0;
-    p[0] = lbl_80401200;
-    p[9] = lbl_80401200 + 0x14;
-    p[13] = arg1;
-    p[14] = NULL;
-    p[17] = NULL;
-    p[0x61A96] = NULL;
-    p[0x61A97] = NULL;
-    p[0x61A98] = NULL;
-    p[0x61A99] = NULL;
-    p[0x61A95] = NULL;
+    self = (struct Big *) arg0;
+    self->vt = lbl_80401200;
+    self->vt2 = lbl_80401200 + 0x14;
+    self->link = arg1;
+    self->u38 = 0;
+    self->u44 = 0;
+    self->t58 = 0;
+    self->t5C = 0;
+    self->t60 = 0;
+    self->t64 = 0;
+    self->t54 = 0;
     fn_8000ECA8((void *) lbl_803BF800);
     return arg0;
 }
