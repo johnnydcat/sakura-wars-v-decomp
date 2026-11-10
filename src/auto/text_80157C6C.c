@@ -1241,6 +1241,11 @@ static inline s32 AngleFixed8015(s32 degrees) {
     s32 fixed = degrees << 16;
     return fixed / 360;
 }
+static inline void SetOffsetAngle8015(void *node, s32 base, s32 degrees) {
+    s32 angle = AngleFixed8015(degrees);
+    M2C_FIELD(node, s32 *, 0xD4) = base + angle;
+    M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
+}
 
 void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     typedef struct { s32 type; f32 a, b, c; s32 cur; s32 angle; } Rot8015;
