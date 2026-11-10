@@ -23055,9 +23055,7 @@ s32 fn_800398CC(void *arg0, void *arg1, s32 arg2) {
     } else {
         SetVec4_80031B38(position,ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x24)),ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x28)),ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x2c)),lbl_805711C8);
     }
-    cfg=M2C_FIELD(arg0,void **,0x2C);
-    mode=SwapU32_80048E44(M2C_FIELD(cfg,u32 *,0x1c));
-    switch ((s32)mode) {
+    switch ((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x1c))) {
     default:
         radius=fn_8039E128(ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x34)));
         SetVec4_80031B38(offset,fn_8039E128(lbl_805711D8)-lbl_805711C8,fn_8039E128(lbl_805711D8)-lbl_805711C8,fn_8039E128(lbl_805711D8)-lbl_805711C8,lbl_805711C8);
