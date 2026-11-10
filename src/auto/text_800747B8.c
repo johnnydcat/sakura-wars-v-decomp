@@ -169,10 +169,9 @@ extern "C" void fn_80074A1C(void *arg0) {
     struct Vtx { f32 x, y, z, u, v; u32 color; };
     u8 state[0x18];
     f32 w, h, sw, sh, x, y;
-    void *screen;
+    register void *screen;
+    register void *p;
     VChild *child;
-    void *p;
-
     if (M2C_FIELD(arg0, f32 *, 0xA0) <= lbl_80571860) {
         child = M2C_FIELD(arg0, VChild **, 0x94);
         if (child != NULL) {
@@ -183,9 +182,7 @@ extern "C" void fn_80074A1C(void *arg0) {
     }
     if (M2C_FIELD(arg0, void **, 0x94) == NULL) {
         p = fn_8000D760(0x40);
-        if (p != NULL) {
-            p = fn_80370B34(p, 0, 0, 0xF2000000, 0, 0, 0);
-        }
+        if (p != NULL) p = fn_80370B34(p, 0, 0, 0xF2000000, 0, 0, 0);
         M2C_FIELD(arg0, void **, 0x94) = p;
     }
     fn_800AED0C(state, M2C_FIELD(arg0, s32 *, 0x98), M2C_FIELD(arg0, s32 *, 0x9C), 1, 1);
@@ -195,31 +192,38 @@ extern "C" void fn_80074A1C(void *arg0) {
     fn_8036ECD0(screen, &x, &y);
     {
         struct Vtx vtx[4];
-        u32 color = ((s32)M2C_FIELD(arg0, f32 *, 0xA0) << 24) | 0xFFFFFF;
-        vtx[0].x = x;
-        vtx[0].y = y;
-        vtx[0].z = lbl_80571860;
-        vtx[0].u = lbl_80571860;
-        vtx[0].v = lbl_80571860;
+        f32 bottom,right,px,py,zero,tu,tv;
+px=x; py=y;
+        tu=w/w;
+        right=px+w/sw;
+        tv=h/h;
+        bottom=py+h/sh;
+        zero=lbl_80571860;
+        register unsigned color = ((s32)M2C_FIELD(arg0, f32 *, 0xA0) << 24) | 0xFFFFFF;
+        vtx[0].x = px;
+        vtx[0].y = py;
+        vtx[0].z = zero;
+        vtx[0].u = zero;
+        vtx[0].v = zero;
         vtx[0].color = color;
-        vtx[1].x = x;
-        vtx[1].y = y + h / sh;
-        vtx[1].z = lbl_80571860;
-        vtx[1].u = lbl_80571860;
-        vtx[1].v = h / h;
+        vtx[1].x = px;
+        vtx[1].y = bottom;
+        vtx[1].z = zero;
+        vtx[1].u = zero;
+        vtx[1].v = tv;
+        vtx[2].x = right;
         vtx[1].color = color;
-        vtx[2].x = x + w / sw;
-        vtx[2].y = y;
-        vtx[2].z = lbl_80571860;
-        vtx[2].u = w / w;
-        vtx[2].v = lbl_80571860;
+        vtx[2].y = py;
+        vtx[2].z = zero;
+        vtx[2].u = tu;
+        vtx[2].v = zero;
         vtx[2].color = color;
-        vtx[3].x = vtx[2].x;
         vtx[3].y = vtx[1].y;
-        vtx[3].z = lbl_80571860;
+        vtx[3].x = vtx[2].x;
+        vtx[3].z = zero;
         vtx[3].u = vtx[2].u;
         vtx[3].v = vtx[1].v;
-        vtx[3].color = vtx[0].color;
+        vtx[3].color = color;
         fn_80362428(vtx, 4, 1);
     }
     fn_800AEDE4(state, -1);
