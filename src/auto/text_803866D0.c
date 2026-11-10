@@ -9395,7 +9395,7 @@ tex->total=offset;tex->flags=(tex->flags|0x8000)|(format&15);return bytes;
 #pragma use_lmw_stmw on
 s32 fn_80399ADC(void *arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_80398D20();
-    M2C_UNK fn_80398F60(void *,u32,s32,s32,s32,s32);
+    M2C_UNK fn_80398F60();
     void fn_80382D68(s32,s32);
     u32 x;
     u16 y,z;
