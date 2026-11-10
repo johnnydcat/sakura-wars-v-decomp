@@ -164,6 +164,7 @@ static inline void ClearGroupList(GroupList *arg0) {
    CallbackNode *node;
      if(arg0->handle!=0) {
      link=&arg0->head;
+     if(link==0)return;
    while(arg0->count!=0) {
     group=link->next;
       if(group!=0) {
@@ -2453,7 +2454,7 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     u16 *fn_802A01D0(void *, s32);
     s32 fn_802A2100(void *, s32);
     u16 fn_802AFB40(void);
-    s16 lo;
+    struct { s16 value; } lower;
     u16 hi;
     s32 val;
     u8 c;
@@ -2489,12 +2490,12 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
         return (s32)p;
     case 4:
         c = *(*arg1)++;
-        lo = (u16)((c << 8) | *(*arg1)++);
+        lower.value = (u16)((c << 8) | *(*arg1)++);
         hi = (u16)((*(*arg1)++ << 8) | *(*arg1)++);
         val = fn_802AFB40();
-        val *= (s16)hi - lo + 1;
+        val *= (s16)hi - lower.value + 1;
         val >>= 16;
-        return val + lo;
+        return val + lower.value;
     }
     return arg0;
 }
