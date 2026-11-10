@@ -3958,12 +3958,15 @@ h1=M2C_FIELD(data,s16*,6); M2C_FIELD(data,s16*,6)=__lhbrx(&h1,0);
 f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
 u8 *p;
+u64 value;
 s32 off,half;
 s32 i=0;
 if(M2C_FIELD(data,s16*,4)>0) {
 for(off=0,half=0;i<M2C_FIELD(data,s16*,4);off+=16,half+=2,i++) {
 p=M2C_FIELD(data,u8**,12)+off;
-M2C_FIELD(p,u64*,0)=SwapU64(M2C_FIELD(p,u64*,0));
+value=M2C_FIELD(p,u64*,0);
+value=SwapU64(value);
+M2C_FIELD(p,u64*,0)=value;
 h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0)=__lhbrx(&h2,0);
 }
 }
@@ -5578,8 +5581,10 @@ void fn_80391A00(void *arg0, s32 arg1, f32 farg0) {
 }
 
 #pragma use_lmw_stmw on
+typedef s32 *Arg2_80391A9C;
+
 M2C_UNK fn_80391A10(void *arg0, s32 *arg1, s32 arg2, f32 farg0) {
-    void fn_80391A9C(u8 *, void *, s32 *, s32, f32);
+    void fn_80391A9C(u8 *, void *, Arg2_80391A9C, s32, f32);
     u8 *var_r31;
     s32 var_r30;
 
@@ -6328,6 +6333,7 @@ static inline void SwizzleTexel80392E38(u8 *tex, u8 *dst, u8 *src, u32 sx, u32 s
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma opt_lifetimes on
+#pragma opt_loop_invariants on
 s32 fn_80392E38(u8 *arg0) {
  M2C_UNK memcpy(); void DCFlushRange(void *,u32);
  u32 so; u32 x,y,sy; s32 step,bpp; u32 w,h,i; s32 size,rowSize; u32 sx,syb; u8 *src,*dst; u8 fmt;
@@ -6347,6 +6353,7 @@ s32 fn_80392E38(u8 *arg0) {
  }}dst+=rowSize;}
  memcpy(src,lbl_80570B70,size);DCFlushRange(src,size);return 0;
 }
+#pragma opt_loop_invariants reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 s32 fn_80393074(s32 arg0, s32 arg1, s64 arg2) {
@@ -15839,7 +15846,6 @@ M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2) {
     u32 t[20];
     u32 *p;
     s32 i;
-    f32 *s;
     if (arg0 != 0 && arg1 != 0 && arg2 != 0) {
         fn_8039EBFC(t, arg1, 0x50);
         p = t;
@@ -15855,11 +15861,10 @@ M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, f32 *, 0x14) = *(f32 *) &t[1];
         M2C_FIELD(arg0, f32 *, 0x18) = *(f32 *) &t[2];
         fn_803A5454(arg0, &t[8], fn_803A5324(t[8]), fn_803A5770);
-        s = (f32 *)&t[12];
-        c[3] = s[3];
-        c[0] = s[0];
-        c[1] = s[1];
-        c[2] = s[2];
+        c[3] = *(f32 *)&t[15];
+        c[0] = *(f32 *)&t[12];
+        c[1] = *(f32 *)&t[13];
+        c[2] = *(f32 *)&t[14];
         M2C_FIELD(arg0, u32 *, 0x38) = ((u8)(s32)(lbl_80575C38*c[0]) + ((u8)(s32)(lbl_80575C38*c[1]) << 8)) | (((u8)(s32)(lbl_80575C38*c[3]) << 24) + ((u8)(s32)(lbl_80575C38*c[2]) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
@@ -16845,11 +16850,12 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 s32 fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
-#pragma opt_lifetimes off
+#pragma push
+#pragma scheduling 604
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
- u32 v3, v2, v1;
+ u32 v3; struct {u32 value;} v2; u32 v1;
  u32 *swap1=&v1;
- u32 *swap2=&v2;
+ u32 *swap2=&v2.value;
  s32 again;
  u32 index=0;
  s32 done=0;
@@ -16865,7 +16871,7 @@ void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; u32 n; index+=4; n=0; q=arg1+index; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n*4; goto valid_command;}
+   case 1: {u32 *q; u32 n; index+=4; n=0; q=arg1+index; if(q) {v2.value=*q; n=__lwbrx(swap2,0);} index+=n*4; goto valid_command;}
    case 2: index+=16; goto valid_command;
    case 3: {u32 *q; u32 n; index+=8; n=0; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
    case 4: index+=24; goto valid_command;
@@ -16884,7 +16890,7 @@ checked_command: if(!valid) break;
   if(!done && index<0x1000) again=1; else again=0;
  } while(again);
 }
-#pragma opt_lifetimes reset
+#pragma pop
 
 #pragma push
 #pragma dont_inline off
