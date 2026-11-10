@@ -11327,9 +11327,9 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=p+12; M2C_FIELD(sub,s32*,8)=1;
+sub=p+12; SetWord8023F7E4(sub, 1);
 result=fn_80308C10((u8*)arg0+0x28);
-M2C_FIELD(sub,s32*,8)=0;
+SetWord8023F7E4(sub, 0);
 if(result<0) {
 msg=lbl_803CD380+0x16f;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -11571,7 +11571,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { const struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -17137,7 +17137,7 @@ M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f
 
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; s32 inner; s32 outer; s32 stride; s32 extra; u32 *dest; u32 *src; s32 i;
- struct Word {u32 value;} word; u32 a; struct {u32 value;} mask;
+ struct Word {u32 value;} word; u32 a,b;
  inner=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
  stride=arg0[3]>>2;
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
@@ -17145,24 +17145,24 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  for(i=0;i<inner;i++) {
  word=*(struct Word *)src;
  a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
- mask.value=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
+ b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
  dest[0]&=a|0x00ff00ff;
- dest[1]&=mask.value|0x00ff00ff;
+ dest[1]&=b|0x00ff00ff;
  src+=stride; word=*(struct Word *)src;
  a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
- mask.value=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
+ b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
  dest[2]&=a|0x00ff00ff;
- dest[3]&=mask.value|0x00ff00ff;
+ dest[3]&=b|0x00ff00ff;
  src+=stride; word=*(struct Word *)src;
  a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
- mask.value=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
+ b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
  dest[4]&=a|0x00ff00ff;
- dest[5]&=mask.value|0x00ff00ff;
+ dest[5]&=b|0x00ff00ff;
  src+=stride; word=*(struct Word *)src;
  a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
- mask.value=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
+ b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
  dest[6]&=a|0x00ff00ff;
- dest[7]&=mask.value|0x00ff00ff;
+ dest[7]&=b|0x00ff00ff;
  src+=stride;
  src-=stride*4; src++;
  dest+=16;
@@ -24230,17 +24230,16 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     s32 i;
     u8 *buf;
     u8 *self;
-    s32 n;
-    s32 ret;
-    s32 found;
+    struct { s32 value; } n;
+    struct { s32 ret; s32 found; } result;
     s32 size;
 
     self = (u8 *) arg0;
     buf = (u8 *) arg1;
-    found = 0;
-    ret = 0;
+    result.ret = 0;
+    result.found = 0;
     i = 4;
-    n = M2C_FIELD(self, s32 *, 0xD58);
+    n.value = M2C_FIELD(self, s32 *, 0xD58);
     while (i < arg2 - 3) {
         if (fn_802573D0(buf + i) != 0) {
             break;
@@ -24248,12 +24247,12 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
         i++;
     }
     if (i == arg2 - 3) {
-        ret = -1;
+        result.ret = -1;
     }
-    if (n == 1) {
-        found = fn_80259508(self, buf, i);
+    if (n.value == 1) {
+        result.found = fn_80259508(self, buf, i);
     }
-    obj = ((struct Ent *) (self + 0xD5C))[n].obj;
+    obj = ((struct Ent *) (self + 0xD5C))[n.value].obj;
     if (obj != NULL) {
         ((void (*)(void *, s32, s32, BufRange *)) M2C_FIELD(*(void **) obj, void **, 0x18))(obj, 0, i, &sp10);
         memcpy(sp10.start, buf, sp10.size);
@@ -24263,11 +24262,11 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
             memcpy(sp8.start, buf + sp10.size, sp8.size);
             ((void (*)(void *, s32, BufRange *)) M2C_FIELD(*(void **) obj, void **, 0x20))(obj, 1, &sp8);
         }
-        if (((struct Ent *) (self + 0xD5C))[n].cb != NULL) {
-            ((struct Ent *) (self + 0xD5C))[n].cb(((struct Ent *) (self + 0xD5C))[n].arg, n);
+        if (((struct Ent *) (self + 0xD5C))[n.value].cb != NULL) {
+            ((struct Ent *) (self + 0xD5C))[n.value].cb(((struct Ent *) (self + 0xD5C))[n.value].arg, n.value);
         }
     }
-    if (n == 3 && M2C_FIELD(self, s32 *, 0xD8C) != 0) {
+    if (n.value == 3 && M2C_FIELD(self, s32 *, 0xD8C) != 0) {
         size = M2C_FIELD(self, s32 *, 0xD90);
         if (i < size) {
             size = i;
@@ -24275,10 +24274,10 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(self, s32 *, 0xD94) = size;
         memcpy(M2C_FIELD(self, s32 *, 0xD8C), buf, size);
     }
-    if (found != 0) {
-        ret = found;
+    if (result.found != 0) {
+        result.ret = result.found;
     }
-    return ret;
+    return result.ret;
 }
 #pragma use_lmw_stmw reset
 
@@ -47054,14 +47053,16 @@ u8 *dst=lbl_8048AA20;
 s32 begin;
 u8 *src;
 s32 size;
-s32 first;
 s32 end;
-lbl_80570114=arg0;
+s32 first;
+struct Source {u8 *p;} input;
+input=*(struct Source *)&arg0;
+lbl_80570114=input.p;
 first=lbl_80415738[0];
 end=offset[1];
 size=end;
 size-=first;
-memcpy(dst,arg0+first,size);
+memcpy(dst,input.p+first,size);
 begin=offset[1];
 src=lbl_80570114+begin;
 memcpy(dst+1,src,offset[2]-begin);
