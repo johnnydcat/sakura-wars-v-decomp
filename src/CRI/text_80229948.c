@@ -377,7 +377,7 @@ for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x
 }
  static inline u8 *CriLookupNameE338b(s8 *name,u8 *base) {
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
-s32 len;u8 *entry;u32 i;
+u8 *entry;s32 len;u32 i;
 len=strlen(name);entry=base+0x150;i=0;
  for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
  }
@@ -23352,13 +23352,15 @@ s32 fn_80257EB0(void *arg0, void *arg1) {
     } Block80;
     M2C_UNK fn_80257BE8();
     s32 fn_8025A390();
+    Block80 *dst;
+    Block80 *src;
 
+    dst = arg1;
+    src = (Block80 *) ((u8 *) arg0 + 0xB5C);
     if (fn_8025A390() != 0) {
         return fn_80257BE8(NULL, 0xFF03020C);
-    } else {
-        Block80 tmp = *(Block80 *) ((u8 *) arg0 + 0xB5C);
-        *(Block80 *) arg1 = tmp;
     }
+    *dst = *src;
     return 0;
 }
 #pragma opt_lifetimes reset
