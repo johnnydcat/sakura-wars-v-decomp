@@ -5052,7 +5052,7 @@ s32 fn_800AB7B4(void *arg0) {
 s32 pos, length, offset;
 s32 hi;
 u8 *dst;
-u8 a,b,c,bit;
+u8 b,c,bit;
 dst=M2C_FIELD(arg0,u8**,0x2c);pos=0;
 for(;;){
 bit=ReadBitAB7B4(arg0);
@@ -5071,11 +5071,10 @@ length &= 7;
 if(length)length+=2;
 else { length=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);length++; }
 }else{
-a=ReadBit2AB7B4(arg0);
+bit=ReadBitAB7B4(arg0);
 b=ReadBitAB7B4(arg0);
-length=b+(a<<1);
+length=(bit<<1)+b+2;
 offset=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);
-length+=2;
 offset-=0x100;
 }
 offset+=pos;
@@ -5890,8 +5889,8 @@ group=M2C_FIELD(arg0,u8**,0x38)+M2C_FIELD(M2C_FIELD(arg0,u8**,0x38),s32*,0x10);
 for(i=0;i<M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xC);group+=8,i++) {
 id=M2C_FIELD(group,u16*,0);M2C_FIELD(group,u16*,0)=__lhbrx(&id,0);
 count=M2C_FIELD(group,s16*,2);M2C_FIELD(group,s16*,2)=__lhbrx(&count,0);
-offset=M2C_FIELD(group,u32*,4);M2C_FIELD(group,u32*,4)=__lwbrx(&offset,0);
-record=group+M2C_FIELD(group,u32*,4);
+offset=M2C_FIELD(group,u32*,4);
+record=group+(M2C_FIELD(group,u32*,4)=__lwbrx(&offset,0));
 j=0;
 if(M2C_FIELD(group,s16*,2)>0) {
 for(;j<M2C_FIELD(group,s16*,2);j++) {
@@ -14735,7 +14734,7 @@ void fn_800BF750(void *arg0) {
  vertex->u=(umax-u)*((x-left)/(M2C_FIELD(self,f32*,0x44)-left))+u;
  top=M2C_FIELD(self,f32*,0x40);vmax=M2C_FIELD(self,f32*,0x5c);v=M2C_FIELD(self,f32*,0x54);
  vertex->v=(vmax-v)*((y-top)/(M2C_FIELD(self,f32*,0x48)-top))+v;
- vertex->color=-1;
+ vertex->color=0xffffffff;
  }
  M2C_FIELD(M2C_FIELD(self,u8**,0x8c)+offset,s32*,0x5a0)=255;
  M2C_FIELD(M2C_FIELD(self,u8**,0x8c)+offset,s32*,0x5a4)=255;
@@ -31782,6 +31781,11 @@ extern "C" void fn_800E4040(void *arg0) {
     }
     p = M2C_FIELD(arg0, VTask **, 0x220);
     if (p) { p->v11(); M2C_FIELD(arg0, void **, 0x220) = 0; }
+}
+
+static inline void *FindRes_800E4204(void *arg0, u32 tag) {
+ void *file=M2C_FIELD(arg0,void**,0xc0);
+ return ((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),tag,M2C_FIELD(file,s32*,0x4c));
 }
 
 #pragma use_lmw_stmw on
