@@ -1,6 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
-typedef struct ViWordBB890 { s32 value; } ViWordBB890;
+typedef struct WudBodyFC60 { u8 *value; } WudBodyFC60;
 
 typedef struct { u8 b[13]; } BteRec13_802D0650;
 typedef struct { u8 pad[0x1A4]; BteRec13_802D0650 rec[32]; } BteCfg_802D0650;
@@ -2316,8 +2316,8 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
     extern volatile u32 lbl_8057027C;
     extern u8 lbl_804A6660[];
     extern u8 lbl_804A66D8[];
-    s32 mul2, u;
-    u16 vC, vE, v10, v12, s16;
+    s32 mul2, t, u;
+    u16 v10, v12, vC, vE, s16;
     s32 mul;
     s32 flag;
     u64 flags;
@@ -2331,14 +2331,14 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
         mul2 = 1;
     }
     if (arg0 % 2 == 0) {
-        s32 t = mul2 * (((mul * arg3) - arg1) - arg0);
+        t = mul2 * (((mul * arg3) - arg1) - arg0);
         u = mul2 * arg0;
         vC = arg6 + t;
         vE = arg4 + u;
         v10 = arg7 + t;
         v12 = arg5 + u;
     } else {
-        s32 t = mul2 * (((mul * arg3) - arg1) - arg0);
+        t = mul2 * (((mul * arg3) - arg1) - arg0);
         u = mul2 * arg0;
         vC = arg7 + t;
         vE = arg5 + u;
@@ -2347,7 +2347,7 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
     }
     s16 = (u16)(arg1 / mul);
     if (flag != 0) {
-        s32 t = (s16 << 1) - 2;
+        t = (s16 << 1) - 2;
         vC += 2;
         v10 += 2;
         vE += t;
@@ -3527,17 +3527,17 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  u16 table0[3],table1[3],x[3],y[3];
  u8 *base=(u8*)lbl_804A6778;
  s32 i,j;
- u16 *v;u8 *info;u8 *out;
+ u16 *v;struct {u8 *ptr;} header;u8 *out;
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();info=base+0x418;
- if(M2C_FIELD(info,u32*,4)==crc) {
+ {u32 crc=fn_802BECB0();header.ptr=base+0x418;
+ if(M2C_FIELD(header.ptr,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
  u16 first=v[0];
- for(j=0;j<3;j++){if(M2C_FIELD(info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
+ for(j=0;j<3;j++){if(M2C_FIELD(header.ptr,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
  {u16 *px=x,*py=y; f64 *m=(f64*)out,*b=(f64*)(out+0x18);
  for(j=0;j<2;j++,px++,py++,m++,b++) {
  f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
@@ -8992,17 +8992,17 @@ void fn_802D0740(s32);
 extern u8 lbl_80419158[];
 extern s32 lbl_805703C8,lbl_805703D0,lbl_805703CC;
 u8 *base=lbl_80419158;
-struct {u8 bytes[256];} packet;
+u8 msg[256];
 u8 n;
 struct {s32 value;} index;
 fn_802D33E0((s32)(base+0x8F8));
 if(arg0) {
 n=(u32)lbl_805703D0<251?(u32)lbl_805703D0:251;
-packet.bytes[0]=lbl_805703C8; packet.bytes[1]=(u32)lbl_805703C8>>8; packet.bytes[2]=(u32)lbl_805703C8>>16; packet.bytes[3]=(u32)lbl_805703C8>>24;
-for(index.value=0;index.value<n;index.value++) packet.bytes[index.value+4]=((u8 *)(index.value+((u32)base+0xE8)))[8];
+msg[0]=lbl_805703C8; msg[1]=(u32)lbl_805703C8>>8; msg[2]=(u32)lbl_805703C8>>16; msg[3]=(u32)lbl_805703C8>>24;
+for(index.value=0;index.value<n;index.value++) msg[index.value+4]=((u8 *)(index.value+((u32)base+0xE8)))[8];
 lbl_805703CC=n;
 fn_802D33E0((s32)(base+0x8D8),n);
-fn_802E223C(0xFC4C,(u8)(n+4),packet.bytes,(void (*)(void))fn_802D0740);
+fn_802E223C(0xFC4C,(u8)(n+4),msg,(void (*)(void))fn_802D0740);
 } else {
 fn_802D33E0((s32)(base+0x8B0));
 fn_802E1240(fn_802D0620);
