@@ -158,7 +158,7 @@ static inline void InitExpUsedBlock(ExpBlock *block, u32 size, u32 direction, u3
  block->flags=flags.value;
 }
 extern void *BootInfo_805706F0;
-M2C_UNK Control_804EF140[100];
+static M2C_UNK Control_804EF140[100];
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
 typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
