@@ -3871,8 +3871,7 @@ extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma dont_inline on
-#pragma opt_common_subs off
-#pragma scheduling 604
+#pragma opt_common_subs on
 extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
@@ -3882,7 +3881,6 @@ extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     }
     M2C_FIELD(arg0, u8 *, 0x289) = 1;
 }
-#pragma scheduling reset
 #pragma opt_common_subs reset
 #pragma dont_inline off
 extern "C" void fn_802A0AC0(FxObj *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
