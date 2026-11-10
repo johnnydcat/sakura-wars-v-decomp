@@ -1,7 +1,7 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef M2C_UNK BteResult0A24;
-typedef s8 BteArg944;
+typedef u8 BteArg944;
 typedef u8 *Arg802E9ADC;
 typedef u16 BteHandleC0E4;
 typedef void *BteArg784C;
@@ -2483,13 +2483,13 @@ void fn_802DD1A4(void *arg0,void *arg1) {
  void fn_802D8E14(void *,void *);
  M2C_UNK memset(void *,s32,s32);
  extern u8 lbl_8041ACEC[];
- u8 buffer[16]; u8 v; u8 one;
+ u8 buffer[16]; u8 v; u8 *buf;
  if(arg1) v=(u8)M2C_FIELD(arg1,u16 *,6); else v=M2C_FIELD(arg0,u8 *,0x16);
  if((u8)lbl_80570448>=4U) fn_802D87A0((void *)0x503,lbl_8041ACEC,v);
  if(M2C_FIELD(arg0,u8 *,0x15)) {fn_802DE3E0(arg0,0x170B,arg1); return;}
- one=1;
- M2C_FIELD(arg0,u8 *,0x19)=one;
- memset(buffer,0,16); fn_802D8E14(&buffer[8],&M2C_FIELD(arg0,u8 *,8)); fn_802DCD18(arg0,buffer);
+ buf=buffer;
+ M2C_FIELD(arg0,u8 *,0x19)=1;
+ memset(buf,0,16); fn_802D8E14(buf+8,&M2C_FIELD(arg0,u8 *,8)); fn_802DCD18(arg0,buf);
 }
 #pragma scheduling reset
 void fn_802DD25C(void *arg0, void *arg1) {
@@ -8511,8 +8511,8 @@ u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  u8 *pp;
- u16 len = 9;
- u16 off = 0;
+ s32 len = 9;
+ s32 off = 0;
  if(!p){p=fn_802D5BC0(2);if(!p)return 0;}
  p->length=len;
  p->offset=off;
@@ -10261,14 +10261,16 @@ void fn_802F1CB0(void*,u32,void*);
 void *fn_802F69F8(s32,s32);
 extern u8 lbl_8041D948[],lbl_8041D968[];
 void *p;
+struct {void *ptr;} event;
+event.ptr=arg1;
 if(lbl_804DBFA0[0]>=3U) fn_802D87A0((void*)0x80002,lbl_8041D948,arg0);
 p=fn_802F69F8(0,arg0);
 if(!p) {
 if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,lbl_8041D968,arg0);
 return 0;
 }
-M2C_FIELD(arg1,u8 *,0x24)=0;
-fn_802F1CB0(p,0x17,arg1);
+M2C_FIELD(event.ptr,u8 *,0x24)=0;
+fn_802F1CB0(p,0x17,event.ptr);
 return 1;
 }
 #pragma pop
@@ -14760,7 +14762,7 @@ M2C_FIELD(buffer,u16*,4)=9;
 p[1]=0x3F;
 p[0]=(flag|1)|((arg1&255)<<2);
 p[2]=1;
-p[3]=fn_802FCEBC(3,p,p[1]);
+p[3]=fn_802FCEBC(3,p,0x3F);
 M2C_FIELD(buffer,u16*,2)=4;
 fn_802FD638(arg0,(s32)buffer);
 }
@@ -14834,9 +14836,7 @@ if(buffer) {
 p=buffer+0x11;
 M2C_FIELD(buffer,u16 *,4)=9;
 p[0]=bits|1|((u8)arg1<<2);
-p[1]=0x53;
-p[2]=1;
-p[3]=fn_802FCEBC(3,p,0x53);
+p[3]=fn_802FCEBC(3,p,p[1]=0x53);
 M2C_FIELD(buffer,u16 *,2)=4;
 fn_802FD638(arg0,(s32)buffer);
 }
