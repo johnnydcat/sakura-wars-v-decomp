@@ -3846,7 +3846,7 @@ void *fn_802E0C58(void *arg0) {
 #pragma dont_inline on
 #pragma global_optimizer off
 #pragma push
-#pragma scheduling 7450
+#pragma scheduling 750
 void *fn_802E0CF8(void *arg0) {
 M2C_UNK memset(void*,s32,s32); void *memcpy(void*,const void*,u32);
 u16 fn_802DFC58(void*); void *fn_802E0F58(void); s16 *fn_802E35DC(void*);
@@ -14828,7 +14828,7 @@ Ret802FBED0 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
   *q++=((u8)n*2)|1;
   *q++=((arg1&255)<<2)|3;
   d=a3[4];
-  *q++=((f0&1)?4:0)|(d?2:0)|((f0&4)?0x40:0)|((f0&8)?0x80:0)|(((f0&2)?8:0)|1);
+  *q++=((f0&1)?4:0)|(d?2:0)|((f0&4)?0x40:0)|((f0&8)?0x80:0)|(1|((f0&2)?8:0));
   if(t) *q=(t<<4)|3;
   M2C_FIELD(p,u16*,2)=(u8)n+2;
   ((void (*)(void*,s32,void*))fn_802FBB48)((void*)arg0,0,p);
