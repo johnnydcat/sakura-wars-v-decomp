@@ -1103,7 +1103,7 @@ extern "C" M2C_UNK fn_801480E4(s32, s32);
 #pragma use_lmw_stmw on
 extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
     extern void *lbl_8056FF88;
-    s32 old;
+    u32 old;
     s32 mode;
     void *model;
     void *e;
@@ -1121,7 +1121,7 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
     u32 idx;
     BOOL ok;
 
-    old = M2C_FIELD(arg0, s32 *, 0x1C4);
+    old = M2C_FIELD(arg0, u32 *, 0x1C4);
     mode = fn_8019F8C0((void *)((s32)arg0 + 0x34));
     if (mode == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
         arg1 = 0;
@@ -1146,7 +1146,7 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
             M2C_FIELD(arg0, s32 *, 0x1C4) = M2C_FIELD(arg0, s32 *, 0x1C4) + 1;
         }
     }
-    if ((u32)old != M2C_FIELD(arg0, u32 *, 0x1C4) || arg2 != 0) {
+    if (old != M2C_FIELD(arg0, u32 *, 0x1C4) || arg2 != 0) {
     e = FindStageEntry2816();
     M2C_FIELD(arg0, u32 *, 0x1C8) = (e != NULL ? M2C_FIELD(e, u32 **, 8) : (u32 *)0)[M2C_FIELD(arg0, u32 *, 0x1C4)];
     if (M2C_FIELD(arg0, u32 *, 0x1C8) != M2C_FIELD(lbl_8056FF68, u32 *, 8)) {
@@ -8692,7 +8692,8 @@ M2C_FIELD(arg0,s32*,0x70)+=fn_80381544(fn_80381560(delta)/scale);changed=1;
 }
 }
 }else{
-if(lbl_80573258!=*(axisPtr=(f32*)((u8*)lbl_8056FFBC+0x3094))){
+if(lbl_80573258!=M2C_FIELD(lbl_8056FFBC,f32*,0x3094)){
+axisPtr=(f32*)((u8*)lbl_8056FFBC+0x3094);
 rate=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0xed00000)==0xed00000)?lbl_80573258:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 rate=M2C_FIELD(M2C_FIELD(arg0,void**,0x58),f32*,0)*rate;
 value=rate * *axisPtr;
@@ -9929,19 +9930,22 @@ static inline void fn_80175A34_inline(void *arg0) {
     }
 }
 
+static void fn_80175A44(void *arg0);
+
 #pragma push
 #pragma global_optimizer off
 void fn_80175A34(void *arg0, s32 arg1) {
+    if (arg1 != 0xB) return;
+    fn_80175A44(arg0);
+}
+
+#pragma dont_inline on
+static void fn_80175A44(void *arg0) {
     void fn_80175A60(void *, u32);
     extern void *lbl_8056FF68;
 
-    switch (arg1) {
-    case 0xB:
-        if (M2C_FIELD(arg0, s32 *, 0x114) != 0) {
-            fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
-        }
-        break;
-    }
+    if (M2C_FIELD(arg0, s32 *, 0x114) == 0) return;
+    fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
 }
 #pragma pop
 
