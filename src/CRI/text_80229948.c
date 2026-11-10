@@ -371,7 +371,7 @@ for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x
 }
 static inline u8 *CriLookupNameE338a(u8 *base,s8 *name) {
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
-u8 *entry;s32 len;u32 i;
+s32 len;u32 i;u8 *entry;
 len=strlen(name);
 for(entry=base+0x150,i=0;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
 }
@@ -2640,7 +2640,7 @@ fn_8022ED38(M2C_FIELD(p,void**,4),(s32)(device+16),M2C_FIELD(p,s32*,0x30),sp14,(
 if(fn_8022F074(M2C_FIELD(p,void**,4))==4){fn_8022EE88(M2C_FIELD(p,void**,4));status=-1;}else status=0;
 }
 if(status<0){
-{ void *entry; s32 index; u16 serial;
+{ s32 index; void *entry; u16 serial;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 serial=M2C_FIELD(lbl_8044ED38,u16*,6)+1;
 M2C_FIELD(entry,u8*,0)=3;M2C_FIELD(entry,u8*,1)=0;
@@ -2658,7 +2658,7 @@ fn_8022CC3C();
 if((s32)M2C_FIELD(p,u8*,1)==2)fn_8022BF7C(p);
 if(M2C_FIELD(p,void**,4)){M2C_FIELD(p,u8*,0)=0;handle=M2C_FIELD(p,void**,4);M2C_FIELD(p,void**,4)=0;fn_8022EE88(handle);fn_8022EA50(handle);}
 memset(p,0,0x34);
-{ void *entry; s32 index; u16 serial;
+{ s32 index; void *entry;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 
 M2C_FIELD(entry,u8*,0)=3;M2C_FIELD(entry,u8*,1)=1;
@@ -2670,7 +2670,7 @@ M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index+1;
 }
 p=0;
 }}
-{ void *entry; s32 index; u16 serial;
+{ s32 index; void *entry;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 
 M2C_FIELD(entry,u8*,0)=2;M2C_FIELD(entry,u8*,1)=1;
@@ -35453,7 +35453,7 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
 
     src++;
     dst = src + 1;
-    if (M2C_FIELD(arg0, s32 *, 0xE7C) < M2C_FIELD(arg0, s32 *, 0xED4)) {
+    if (src->w[9] < M2C_FIELD(arg0, s32 *, 0xED4)) {
         dst->w[0] = src->w[0];
         dst->w[1] = src->w[1];
         dst->w[2] = src->w[2];
@@ -36189,19 +36189,17 @@ s32 fn_80279D34(void) {
 M2C_UNK memcpy(void *, const void *, unsigned long);
 M2C_UNK fn_80272BE8(s32, s32);
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
+#pragma opt_common_subs off
+#pragma opt_propagation off
 s32 fn_80279DD0(void *arg0) {
 extern SavedState lbl_80489F58;
 M2C_UNK memcpy();
 M2C_UNK fn_80272BE8();
-SavedState *state=&lbl_80489F58;
-SavedInfo *dst;
+SavedInfo *info=&lbl_80489F58.info;
 if(fn_80279D34()) return fn_80272BE8(0,0xFF000F15);
-dst=(SavedInfo *)((u8 *)arg0+0x2780);
-*dst=state->info;
-memcpy(dst+1,state->unk28,8);
-memcpy((u8 *)arg0+0x27AC,state->unk30,0x40);
+*(SavedInfo *)((u8 *)arg0+0x2780)=*info;
+memcpy((u8 *)arg0+0x27A4,lbl_80489F58.unk28,8);
+memcpy((u8 *)arg0+0x27AC,lbl_80489F58.unk30,0x40);
 return 0;
 }
 #pragma pop
