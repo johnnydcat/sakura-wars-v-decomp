@@ -6721,7 +6721,7 @@ fn_801A0C20(M2C_FIELD((lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void **,0x9C):0),s32*
 M2C_FIELD(arg0,s32*,0x60)++;
 case 1:
 if(M2C_FIELD(arg0,s32*,0x84)) p=M2C_FIELD(M2C_FIELD(arg0,void **,0x74),void **,0x21C); else p=M2C_FIELD(M2C_FIELD(arg0,void **,0x78),void **,0x21C);
-name=(char*)fn_801CD344((s32)p,9);
+name=(char*)fn_801CD344((Arg801CD344)p,9);
 if(name && *name) {
 p=fn_8001787C(0x58); if(p) p=fn_801CC8E8(p,arg0,lbl_803C2230,(s32)name);
 M2C_FIELD(arg0,void **,0x6C)=p; if(!p) break;
@@ -35402,7 +35402,7 @@ static inline s32 fn_801CD344_GetName(const void *obj, u8 idx, s32 which) {
 }
 
 #pragma dont_inline off
-s32 fn_801CD344(s32 arg0, s32 arg1) {
+s32 fn_801CD344(Arg801CD344 arg0, s32 arg1) {
     void fn_8021C474(s32,s32,s32);
     M2C_UNK fn_8021AD08(char*,s32,const char*,...);
     extern char lbl_8044B638[256];
@@ -35411,7 +35411,8 @@ s32 fn_801CD344(s32 arg0, s32 arg1) {
     s32 name;
     void *table;
     char *p;
-    if ((table=M2C_FIELD(arg0,void**,0x18))==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
+    table=M2C_FIELD(arg0,void**,0x18);
+    if (table==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
     else name=M2C_FIELD(table,s32**,0)[(u8)arg1];
     fn_8021C474((s32)lbl_8044B738,name,0xFF);
     if ((s8)lbl_8044B738[0]==0) {
