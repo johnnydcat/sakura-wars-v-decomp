@@ -117,6 +117,12 @@ static inline s32 GetGaugeLevel(void *data, s32 kind) {
     return 0;
 }
 
+static inline s32 GaugeLevelInRange(s32 level) {
+    if (level < 1) return 0;
+    if (level > 10) return 0;
+    return 1;
+}
+
 static inline void SetGaugeAngle(void *node, s32 angle) {
 M2C_FIELD(node,s32 *,0xD4)=angle;
 M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
@@ -756,21 +762,21 @@ void fn_80158A6C(void *arg0, s32 arg1) {
     void *obj;
 
     e = &lbl_804027B8[arg1];
-    if (lbl_804027B8[arg1].enabled != 0) {
-        level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), arg1);
-        if (level >= 1) {
-            if (level > 10) {
-                return;
-            }
-            t = fn_80381560(level) - lbl_8057305C;
-            fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
-            obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
-            M2C_FIELD(obj, f32 *, 0xA0) = lbl_80573048;
-            M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
-            if (arg1 == 1) fn_8015927C(arg0, t);
-            else if (arg1 == 0) fn_801590DC(arg0, t);
-        }
-    }
+    if (lbl_804027B8[arg1].enabled == 0) return;
+    level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), arg1);
+    if (level < 1) return;
+    if (level <= 10) goto body;
+    goto end;
+body:
+    t = fn_80381560(level) - lbl_8057305C;
+    fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
+    obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
+    M2C_FIELD(obj, f32 *, 0xA0) = lbl_80573048;
+    M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
+    if (arg1 == 1) fn_8015927C(arg0, t);
+    else if (arg1 == 0) fn_801590DC(arg0, t);
+end:
+    ;
 }
 #pragma pop
 
@@ -2338,12 +2344,11 @@ void fn_8015C4A0(void *arg0) {
     for (i = 0; i < 5; i++) {
         lbl_80402718[i].flag = 1;
         if (i == 0) {
-            goto end;
+            break;
         }
     }
-    return;
-end:
-    return;
+    if (i == 5) {
+    }
 }
 #pragma pop
 #pragma global_optimizer reset
