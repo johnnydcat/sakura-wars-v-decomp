@@ -6369,10 +6369,10 @@ void fn_800F8CE0(void *arg0) {
         void **list = (void **)(lbl_8056FFBC + 0xBB4);
         u32 n = ((u32 *)list)[-1];
         for (i = 0; i < n; i++) {
-            M2C_FIELD(list[i], u32 *, 0xB0) |= 1;
+            M2C_FIELD(list[i], u32 *, 0xB0) = M2C_FIELD(list[i], u32 *, 0xB0) | 1;
         }
     }
-    M2C_FIELD(arg0, s32 *, 0x88)++;
+    M2C_FIELD(arg0, s32 *, 0x88) = M2C_FIELD(arg0, s32 *, 0x88) + 1;
 }
 #pragma opt_lifetimes reset
 #pragma opt_common_subs reset
@@ -9775,6 +9775,13 @@ s32 fn_800FED50(void *arg0) {
     M2C_UNK fn_8019F2E8(s32, s32, M2C_UNK, s32);
     extern s32 lbl_8056FFBC;
     return fn_8019F2E8(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x4CC), 0, lbl_8056FFBC);
+}
+
+static inline void ResetSelectFD64(s32 self) {
+    extern const f32 lbl_80572528;
+    *(s32 *)(self + 0x4CC) = 0;
+    *(s32 *)(self + 0x4D8) = 0;
+    *(f32 *)(self + 0x4DC) = lbl_80572528;
 }
 
 #pragma push
@@ -48000,6 +48007,8 @@ mark7=M2C_FIELD(M2C_FIELD(arg0,void***,0x60),void**,ob3); M2C_FIELD(mark7,u16*,0
 }
 #pragma pop
 #pragma cplusplus on
+#pragma push
+#pragma opt_propagation off
 extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     s32 fn_80148A1C(void *, s32);
     M2C_UNK fn_80164F2C(void *, void *, s32);
@@ -48044,6 +48053,7 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     result = __lwbrx(&sp8,0);
     fn_80164F2C(obj, target, ResolveNode48220(obj, M2C_FIELD(entry, s32 *, 8) + result));
 }
+#pragma pop
 #pragma cplusplus reset
 
 #pragma cplusplus on
