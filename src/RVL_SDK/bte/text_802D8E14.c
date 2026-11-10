@@ -160,7 +160,7 @@ extern u8 lbl_8041E590[];
 s32 fn_802F1544(void *,s32,u16,s32,s32);
 extern const u16 lbl_80575398, lbl_8057539A;
 extern const u16 lbl_803D7C30[];
-typedef struct BteSearchUuid {u16 size; union { u8 uuid128[16]; u32 uuid32; u16 uuid; }; } BteSearchUuid;
+typedef struct BteSearchUuid {u16 size; union { u16 uuid; u32 uuid32; u8 uuid128[16]; }; } BteSearchUuid;
 typedef u16 SdpInitCount;
 typedef struct SdpInitDatabase { u32 size, remaining; void *record; u16 uuidCount, reserved; BteSearchUuid uuids[3]; u16 attrCount, attrs[12]; u8 pad66[2]; void *free; } SdpInitDatabase;
 typedef struct BteCallbacks10 { u32 word[10]; } BteCallbacks10;
@@ -6898,6 +6898,8 @@ void fn_802E8700(void) {
 #pragma auto_inline off
 #pragma scheduling off
 void fn_802E8774(u8 *arg0) {
+#pragma auto_inline on
+#pragma scheduling reset
 s32 fn_802ED2AC(u8);
 void *memcpy(void*,const void*,u32);
 s32 fn_8021864C(void*,void*,s32);
