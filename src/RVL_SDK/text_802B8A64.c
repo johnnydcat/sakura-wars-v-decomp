@@ -4,6 +4,7 @@ typedef struct WudBodyFC60 { u8 *value; } WudBodyFC60;
 
 typedef struct { u8 b[13]; } BteRec13_802D0650;
 typedef struct { u8 pad[0x1A4]; BteRec13_802D0650 rec[32]; } BteCfg_802D0650;
+typedef struct { u8 pad0[0xE8]; u8 buf[0xBC]; u8 rec[0x100]; } BteBase_802D0740;
 static u8 lbl_80419240[8] = { 0 };
 static inline u32 ReadU32BE802D0BC0(const u8 *p) {
     return (((((p[3] << 8) + p[2]) << 8) + p[1]) << 8) + p[0];
@@ -11262,7 +11263,7 @@ L_802D551C:
 #pragma opt_lifetimes off
 void fn_802D5530(u8 index,u32 size,u16 count,u8 *buffer){
 u16 i;u8 *last=0;
-s32 aligned=(size+3)&~3;
+u32 aligned=(size+3)&~3;
 u16 stride=aligned+12;
 u8 *base=lbl_804AC628+0x54;
 u8 *table=base+0x30000;
