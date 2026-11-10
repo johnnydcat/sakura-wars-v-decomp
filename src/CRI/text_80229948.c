@@ -1681,7 +1681,7 @@ typedef struct {
     s32 j;
 } S8044E4F0;
 
-#pragma optimization_level 2
+#pragma optimization_level 3
 void fn_80229948(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  extern u8 lbl_803CA768[]; extern S8044E4F0 lbl_8044E4F0;
@@ -9436,18 +9436,19 @@ void fn_8023A540(void) {
     void fn_8023BF80();
     void fn_8023BF84(void);
     extern s32 lbl_80454C08[];
-    extern const s32 lbl_803CC728[];
-    s32 spC = lbl_803CC728[0];
-    s32 sp8 = lbl_803CC728[0];
+    extern s32 lbl_803CC728[];
+    const s32 *ro = lbl_803CC728;
+    u32 spC = ro[0];
+    u32 sp8 = *(const u32 *)lbl_803CC728;
 
     if (lbl_80454C08[0] == 0) {
-        fn_8023B088(&spC, &sp8);
+        fn_8023B088((s32 *)&spC, (s32 *)&sp8);
         fn_8023BF6C(spC, sp8);
-        fn_8023B0B4(&spC, &sp8);
+        fn_8023B0B4((s32 *)&spC, (s32 *)&sp8);
         fn_8023BF70(spC, sp8);
-        fn_80238448(&spC, &sp8);
+        fn_80238448((s32 *)&spC, (s32 *)&sp8);
         fn_8023BF7C(spC, sp8);
-        fn_8023AD04(&spC, &sp8);
+        fn_8023AD04((s32 *)&spC, (s32 *)&sp8);
         fn_8023BF80(spC, sp8);
         fn_8023BF84();
     }
@@ -10973,16 +10974,14 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_80456278[];
     volatile W8023ED88 t;
     W8023ED88 *p;
-    u8 *base;
 
-    base = lbl_804552B8;
-    p = (W8023ED88 *)base;
+    p = (W8023ED88 *)lbl_804552B8;
     t = *p;
     *p = t;
     memset(lbl_80456278, 0, 0x100);
-    M2C_FIELD(base, s32 *, 4) = 0;
-    M2C_FIELD(base, s32 *, 8) = 0;
-    memset(base + 0xC, 0, 0xC);
+    M2C_FIELD(p, s32 *, 4) = 0;
+    M2C_FIELD(p, s32 *, 8) = 0;
+    memset((u8 *)p + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
 #pragma pop
