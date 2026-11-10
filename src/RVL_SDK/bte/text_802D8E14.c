@@ -3003,19 +3003,7 @@ void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset
 #pragma push
 #pragma scheduling 604
 #pragma scheduling 7450
-void fn_802DE320(s16 arg0) {
-    M2C_UNK memset(void*,s32,s32);
-    M2C_UNK fn_802D92C0(s32);
-    s16 *fn_802D5A20(s32);
-    s16 *p = fn_802D5A20(0x1c);
-    if (p) {
-        memset(p, 0, 0x1c);
-        p[0] = 0x170A;
-        p[8] = 12;
-        p[3] = arg0;
-        fn_802D92C0((s32)p);
-    }
-}
+void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(28);if(p){memset(p,0,28);p[0]=0x170A;p[8]=12;p[3]=arg0;fn_802D92C0((s32)p);}}
 #pragma scheduling reset
 #pragma pop
 #pragma pop
@@ -8374,14 +8362,13 @@ u8 fn_802EC364(u16 arg0) {
 #pragma dont_inline reset
 #pragma push
 #pragma scheduling 604
-#pragma optimization_level 3
 s32 fn_802EC3E0(u32 arg0) {
 void *fn_802D5BC0(s32); void fn_802E96E8(void *);
 BteCommandHeader *p=fn_802D5BC0(2);
 if(!p)return 0;
 p->len=5;p->offset=0;
 p->data[0]=31;p->data[1]=4;p->data[2]=2;
-p->data[3]=arg0;p->data[4]=arg0>>8;
+p->data[3]=arg0;p->data[4]=(u16)arg0>>8;
 fn_802E96E8(p);return 1;
 }
 #pragma pop
@@ -13381,7 +13368,7 @@ p->blocked=1; fn_802FB6D4((s32)p->link,p->channel,0);
 #pragma scheduling 7400
 #pragma pop
 #pragma opt_lifetimes off
-#pragma scheduling 7400
+#pragma scheduling 750
 void fn_802F8C30(void) {
     u8 fn_802F10E4(s32, void *);
     void fn_802F8CAC(void *, u16, s32, u8);
