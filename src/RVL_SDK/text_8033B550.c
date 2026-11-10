@@ -4242,13 +4242,11 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
     s32 var_r4;
     u32 temp_r18;
     u32 var_r5;
-    u8 *temp_r14;
-    u8 *temp_r23;
-    u8 *temp_r24;
+    f32 *temp_r14;
     u8 *temp_r3;
     u8 *var_r16;
 
-    u8 *base=lbl_804E8200;
+    WpadWork803407D0 *base=(WpadWork803407D0 *)lbl_804E8200;
     u32 j;
     if ((s32) lbl_80570664 == 0) {
         fn_802C1990();
@@ -4259,10 +4257,8 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
         temp_f29 = lbl_805754B4;
         temp_f30 = lbl_805754E0;
         temp_f31 = lbl_805754A8;
-        var_r19 = base;
+        var_r19 = base->ch[0];
         temp_r18 = arg1 >> 2U;
-        temp_r23 = base + 0x1610;
-        temp_r24 = base + 0x1630;
         var_r31 = 0;
 
         do {
@@ -4275,7 +4271,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
             lbl_8057067A = 0;
             lbl_80570678 = 0;
             lbl_8057067B = 0;
-            for(j=0;j<4;j++){ ((f64*)temp_r23)[j]=temp_f30; ((f64*)temp_r24)[j]=temp_f30; }
+            for(j=0;j<4;j++){ base->a[j]=temp_f30; base->b[j]=temp_f30; }
             M2C_FIELD(var_r19, u8 *, 0x556) = 1;
             M2C_FIELD(var_r19, u8 *, 0x559) = fn_802C5790(var_r17);
             var_f27 = lbl_805754B4;
@@ -4342,7 +4338,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
             }
             var_r17 += 1;
             var_r31 = var_r17 * 0x38;
-            var_r19 = base + var_r17 * 0x578;
+            var_r19 = base->ch[var_r17];
         } while (var_r17 < 4);
         fn_802C7410(1);
         temp_f28_2 = lbl_8056F830;
@@ -4353,7 +4349,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
         lbl_80570680 = temp_f0_3;
         OSRestoreInterrupts(interrupts);
         var_r15 = 3;
-        var_r16 = base + 0x1068;
+        var_r16 = base->ch[3];
         do {
             if (fn_802C1A50() == 3) {
                 fn_802C3350(var_r15, 0);
@@ -4362,21 +4358,21 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
             M2C_FIELD(var_r16, u8 *, 0x554) = 1;
             var_r16 -= 0x578;
         } while (var_r15 >= 0);
-        temp_r14 = base + 0x15E0;
-        M2C_FIELD(base, f32 *, 0x15E0) = (f32) lbl_805754B4;
-        M2C_FIELD(temp_r14, f32 *, 0x4) = (f32) lbl_805754A8;
-        M2C_FIELD(temp_r14, f32 *, 0x8) = (f32) lbl_805754A8;
-        M2C_FIELD(temp_r14, f32 *, 0xC) = (f32) lbl_805754A8;
-        M2C_FIELD(temp_r14, f32 *, 0x10) = (f32) lbl_805754A8;
-        M2C_FIELD(temp_r14, f32 *, 0x14) = (f32) fn_80224028(lbl_805754FC * lbl_8056F894);
+        temp_r14 = base->mtx;
+        temp_r14[0] = lbl_805754B4;
+        temp_r14[1] = lbl_805754A8;
+        temp_r14[2] = lbl_805754A8;
+        temp_r14[3] = lbl_805754A8;
+        temp_r14[4] = lbl_805754A8;
+        temp_r14[5] = (f32) fn_80224028(lbl_805754FC * lbl_8056F894);
         temp_f3 = (f32) -fn_80224434(lbl_805754FC * lbl_8056F894);
-        M2C_FIELD(temp_r14, f32 *, 0x1C) = (f32) lbl_805754A8;
-        M2C_FIELD(temp_r14, f32 *, 0x18) = temp_f3;
-        M2C_FIELD(temp_r14, f32 *, 0x20) = (f32) lbl_805754A8;
-        M2C_FIELD(temp_r14, f32 *, 0x24) = (f32) fn_80224434(lbl_805754FC * lbl_8056F894);
+        temp_r14[7] = lbl_805754A8;
+        temp_r14[6] = temp_f3;
+        temp_r14[8] = lbl_805754A8;
+        temp_r14[9] = (f32) fn_80224434(lbl_805754FC * lbl_8056F894);
         temp_f1 = (f32) fn_80224028(lbl_805754FC * lbl_8056F894);
-        M2C_FIELD(temp_r14, f32 *, 0x2C) = (f32) lbl_805754A8;
-        M2C_FIELD(temp_r14, f32 *, 0x28) = temp_f1;
+        temp_r14[11] = lbl_805754A8;
+        temp_r14[10] = temp_f1;
         lbl_80570664 = 1;
         OSRegisterVersion(lbl_8056F818);
     }
@@ -8274,6 +8270,7 @@ return 0;
 #pragma push
 #pragma global_optimizer off
 #pragma dont_inline on
+#pragma opt_common_subs off
 void asyncRoutine(s32 result) {
 s32 fn_80310300(s32,s32,s32,void *,void *);
 M2C_UNK fn_803103B0(s32,s32,s32,void *,void *);
@@ -13770,21 +13767,23 @@ void PlayRecordCallback_80355790(s32 result,s32 unused){
 extern u8 lbl_80435360[];
 extern s32 PlayRecordTerminate_805707C0,PlayRecordLastError_805707CC,PlayRecordTerminated_805707C4,PlayRecordRetry_805707C8,PlayRecordState_8056F960,PlayRecordGet_805707B8,PlayRecordError_805707BC;
 extern s64 lbl_805707D0;
-u8 *work=(u8*)&lbl_804EEE20;
+PlayRecordWork2 *work=(PlayRecordWork2*)&lbl_804EEE20;
 s32 error=0;
 u32 sum;
 s32 i;
+u32 *p;
+PlayRecordData *rec;
 PlayRecordLastError_805707CC=result;
 if(PlayRecordTerminate_805707C0){PlayRecordTerminated_805707C4=1;return;}
 if(!PlayRecordRetry_805707C8){
 switch(PlayRecordState_8056F960){
 case 0:PlayRecordState_8056F960=1;break;
 case 1:
-if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm(work+0x80);OSSetAlarm(work+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);return;}
+if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(u64)(*(u32*)0x800000F8>>2),fn_80355780);return;}
 if(result==0){if(!PlayRecordGet_805707B8)PlayRecordState_8056F960=2;else PlayRecordState_8056F960=4;}
 else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=7;return;}break;
 case 2:
-if((u32)result==128){PlayRecordGet_805707B8=1;lbl_805707D0=M2C_FIELD(work,s64*,0x60);PlayRecordState_8056F960=3;}
+if((u32)result==128){PlayRecordGet_805707B8=1;lbl_805707D0=(&work->record)->time;PlayRecordState_8056F960=3;}
 else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
 case 3:
 if(!result)PlayRecordState_8056F960=4;else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
@@ -13796,33 +13795,36 @@ else PlayRecordState_8056F960=3;
 }else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
 case 6:
 if(PlayRecordError_805707BC){PlayRecordState_8056F960=7;return;}
-if(!result){lbl_805707D0=M2C_FIELD(work,s64*,0x60);PlayRecordState_8056F960=1;}
+if(!result){lbl_805707D0=(&work->record)->time;PlayRecordState_8056F960=1;}
 else{PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;}break;
 default:PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;
 }
 }
 PlayRecordRetry_805707C8=0;
 switch(PlayRecordState_8056F960){
-case 1:error=fn_80347E10((s32)lbl_80435360,(s32)(work+0xB0),3,(s32)PlayRecordCallback_80355790,work+0x13C);break;
-case 2:error=fn_80347230((s32*)(work+0xB0),(s32)work,128,(s32)PlayRecordCallback_80355790,work+0x13C);break;
-case 3:error=fn_803473A0((s32*)(work+0xB0),0,0,(s32)PlayRecordCallback_80355790,work+0x13C);break;
-case 4:OSCreateAlarm(work+0x80);OSSetAlarm(work+0x80,(s64)(*(u32*)0x800000F8>>2)*60,fn_80355780);break;
+case 1:error=fn_80347E10((s32)lbl_80435360,(s32)work->file,3,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
+case 2:error=fn_80347230((s32*)work->file,(s32)&work->record,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
+case 3:error=fn_803473A0((s32*)work->file,0,0,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
+case 4:OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(s64)(*(u32*)0x800000F8>>2)*60,fn_80355780);break;
 case 5:
-M2C_FIELD(work,u64*,0x60)=OSGetTime();
-{u32 *cursor=(u32*)(work+4);sum=0;i=31;do {sum+=*cursor++;}while(--i);}
-M2C_FIELD(work,u32*,0)=sum;
-error=fn_80347320((s32*)(work+0xB0),(s32)work,128,(s32)PlayRecordCallback_80355790,work+0x13C);break;
-case 6:error=fn_80348000(work+0xB0,(s32)PlayRecordCallback_80355790,work+0x13C);break;
+rec=&work->record;
+rec->time=OSGetTime();
+sum=0;
+p=rec->data;
+for(i=0;i<31;i++)sum+=*p++;
+work->record.checksum=sum;
+error=fn_80347320((s32*)work->file,(s32)&work->record,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
+case 6:error=fn_80348000(work->file,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 }
 if(error){
-if(error==-3){OSCreateAlarm(work+0x80);OSSetAlarm(work+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);PlayRecordRetry_805707C8=1;}
+if(error==-3){OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(u64)(*(u32*)0x800000F8>>2),fn_80355780);PlayRecordRetry_805707C8=1;}
 else{
 PlayRecordError_805707BC=1;
 switch(PlayRecordState_8056F960){
 case 2:case 3:case 5:
 PlayRecordState_8056F960=6;
-error=fn_80348000(work+0xB0,(s32)PlayRecordCallback_80355790,work+0x13C);
-if(error==-3){PlayRecordRetry_805707C8=1;OSCreateAlarm(work+0x80);OSSetAlarm(work+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);}
+error=fn_80348000(work->file,(s32)PlayRecordCallback_80355790,work->file+0x8C);
+if(error==-3){PlayRecordRetry_805707C8=1;OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(u64)(*(u32*)0x800000F8>>2),fn_80355780);}
 break;
 default:PlayRecordState_8056F960=7;break;
 }
