@@ -35069,6 +35069,7 @@ s32 fn_8005828C(void *arg0) {
     return result;
 }
 
+#pragma opt_lifetimes off
 #pragma dont_inline off
 void *fn_800582EC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 void fn_8037E2BC(void*); f32 fn_80381588(u32); void fn_80059C58(void*,f32*,f32*);
