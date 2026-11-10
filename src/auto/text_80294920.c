@@ -1775,7 +1775,7 @@ void fn_80297CC0(void *arg0) {
  extern u8 lbl_8048BEBC[], lbl_8048BEB0[];
  extern s8 lbl_80570170;
  void *sp8;
- s32 level, level2;
+ struct Level {s32 value;} level,level2; s32 saved;
  u8 *list0, *list1, *list2;
  u8 *self;
  u8 *node;
@@ -1803,16 +1803,16 @@ void fn_80297CC0(void *arg0) {
  __register_global_object(self,fn_80297730,lbl_8048BEB0);
  lbl_80570170=1;
  }
- level=OSDisableInterrupts();
+ saved=OSDisableInterrupts();level=*(struct Level *)&saved;
  if(M2C_FIELD(node,s32 *,0)) fn_8035A870(M2C_FIELD(node,volatile s32 *,0));
  fn_80294970(node,-1);
- level2=OSDisableInterrupts();
+ saved=OSDisableInterrupts();level2=*(struct Level *)&saved;
  if(node[0x1D]) { node+=0x40; fn_802B1960(self+0x18,node); }
  else { node+=0x40; fn_802B1960(self,node); }
  sp8=lbl_8048BEBC+0x10;
  fn_802B1930(self+0xC,&sp8,node);
- OSRestoreInterrupts(level2);
- OSRestoreInterrupts(level);
+ OSRestoreInterrupts(level2.value);
+ OSRestoreInterrupts(level.value);
  }
  }
 }
@@ -2704,12 +2704,10 @@ extern "C" void fn_80299DF0(void *arg0, void *arg1) {
 
 #pragma cplusplus on
 extern "C" s32 fn_80299EC0(VObj **arg0, s32 arg1) {
-    VObj *obj = *arg0;
-
-    if (obj == NULL) {
+    if (*arg0 == NULL) {
         return 0;
     }
-    return obj->slot2(M2C_FIELD(arg0, s32 *, 0xC), arg1);
+    return (*arg0)->slot2(M2C_FIELD(arg0, s32 *, 0xC), arg1);
 }
 #pragma cplusplus reset
 
