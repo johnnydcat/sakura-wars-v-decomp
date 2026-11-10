@@ -13411,13 +13411,13 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
   f32 base1;
   f32 c;
   f32 k;
-  f32 base0;
   f32 w;
   f32 scale;
-  f32 new_var;
   f32 one;
   f32 d;
   f32 e;
+  f32 base0;
+  f32 new_var;
   base0 = M2C_FIELD(arg3, f32 *, 8);
   k = lbl_805757DC;
   c = lbl_805757F0;
@@ -16541,7 +16541,6 @@ void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         fn_80384504(arg0, arg1, arg2, arg3, arg4);
     }
 }
-#pragma pop
 #pragma peephole reset
 
 #pragma use_lmw_stmw on
