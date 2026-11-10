@@ -26,10 +26,6 @@ typedef struct BteSlot802F3C40 {
     u8 pad5B;
 } BteSlot802F3C40;
 typedef struct BteLinkView { s32 unk0; s32 state; u8 pad8[8]; u8 timer[0x18]; u16 handle; u8 pad2A[6]; u8 mode; } BteLinkView;
-static inline void BteLinkSetState(u8 *p, s32 state, u16 handle) {
-    M2C_FIELD(p,s32*,4)=state;
-    M2C_FIELD(p,u16*,0x28)=handle;
-}
 typedef s32 Arg6508L;
 typedef struct Bte8ED8Sec { u8 pad[0x191C]; void (*cb)(void *, void *, void *, s32); u8 pad1920[0x1C]; u8 timer[0x10]; s32 active; u8 pad1950[4]; u8 addr[6]; } Bte8ED8Sec;
 typedef u8 *Arg6508P;
@@ -10840,6 +10836,7 @@ static inline void BteForwardPacket(void *ccb, void *data) {
 }
 
 #pragma scheduling 750
+#pragma scheduling 7400
 void fn_802F2A4C(void *arg0,u32 event,void *data) {
 void fn_802F6854(void*);
 void fn_802F2FE8(u8*,BtePacket*);
@@ -10877,13 +10874,13 @@ M2C_FIELD(arg0,u8*,0x34)=flags;
 fn_802F5D58(arg0,data);
 }break;
 case 17:
-fn_802D8D90((u8*)arg0+24,3,(M2C_FIELD(arg0,u32*,4)=8,30));
+fn_802D8D90((M2C_FIELD(arg0,u32*,4)=8,(u8*)arg0+24),3,30);
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x54c,M2C_FIELD(arg0,u16*,0x14));
 M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,s32),0x18)(M2C_FIELD(arg0,u16*,0x14),1);break;
 case 19:
 M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,void*),0x24)(M2C_FIELD(arg0,u16*,0x14),data);break;
-case 26:fn_802F6204(arg0);fn_802D8D90((u8*)arg0+24,(M2C_FIELD(arg0,u32*,4)=7,3),30);break;
-case 29:fn_802F2FE8((u8*)arg0,(M2C_FIELD(data,u16*,0)=M2C_FIELD(arg0,u16*,0x14),(BtePacket*)data));break;
+case 26:fn_802F6204(arg0);fn_802D8D90((M2C_FIELD(arg0,u32*,4)=7,(u8*)arg0+24),3,30);break;
+case 29:fn_802F2FE8((u8*)(M2C_FIELD(data,u16*,0)=M2C_FIELD(arg0,u16*,0x14),(u8*)arg0),(BtePacket*)data);break;
 case 23:fn_802F6CF0(arg0,data);fn_802F5A60(arg0,data);
 M2C_FIELD(arg0,u32*,4)=5;M2C_FIELD(arg0,u8*,0x34)=0;fn_802D8D90((u8*)arg0+24,3,30);break;
 case 4: return;
@@ -10907,6 +10904,7 @@ case 27: return;
 case 28: return;
 }
 }
+#pragma scheduling reset
 #pragma pop
 
 #pragma pop
@@ -13643,7 +13641,8 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 }
 #pragma global_optimizer reset
 
-#pragma scheduling 750
+#pragma scheduling 7400
+#pragma scheduling reset
 void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     M2C_UNK memset(void*,s32,s32);
@@ -13705,7 +13704,6 @@ void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
         break;
     }
 }
-#pragma scheduling reset
 
 #pragma switch_tables on
 #pragma global_optimizer off
