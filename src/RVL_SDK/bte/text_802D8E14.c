@@ -7702,7 +7702,7 @@ void fn_802EA3B8(void) {
 #pragma optimization_level 2
 s32 fn_802EA404(void) {
     u16 fn_802FDCD0(void *, s32 *);
-    u16 fn_802FE030(BteRec802FE030, s32 *);
+    u16 fn_802FE030(void *, s32 *);
     void fn_802FED40(s32, s32, u32, u16 *);
     M2C_UNK memset(void *, s32, s32);
     struct {
