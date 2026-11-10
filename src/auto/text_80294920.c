@@ -1786,6 +1786,7 @@ static inline u8 *GetPool80297CC0(void) {
  }
  return self;
 }
+#pragma dont_inline on
 void fn_80297CC0(void *arg0) {
  M2C_UNK __register_global_object(void *, void *, void *);
  M2C_UNK fn_802B1960(void *, void *);
