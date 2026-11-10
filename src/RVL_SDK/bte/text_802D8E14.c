@@ -7455,7 +7455,7 @@ void fn_802E9BBC(u16 arg0, void *arg1, u16 arg2) {
  void fn_802E1A70(u8 *,s32);
  void fn_802E2024(u8 *,s32);
  void fn_802E20F0(u8 *,s32);
- void fn_802E0630(u8 *);
+ void fn_802E0630(Arg802E0630 *);
    void fn_802E0514();
  void *fn_802E2338(s32,s16,s32);
  switch(arg0) {
