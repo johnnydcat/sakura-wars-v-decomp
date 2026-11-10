@@ -256,7 +256,6 @@ static inline void ReleaseRefAEFF4(void **slot) {
  if(slot) { void *ref=*slot; if(ref && --M2C_FIELD(ref,s32 *,8)==0) fn_8037D0E8((s32)ref,0); }
 }
 static inline void ReleaseStringAEFF4(void **slot) { if(slot) ReleaseRefAEFF4(slot); }
-static inline s32 RoundUp16AE0A4(s32 n) { return (n + 15) & ~15; }
 #pragma cplusplus on
 struct ChildAEFF4 { virtual ~ChildAEFF4(); };
 #pragma cplusplus reset
@@ -20370,7 +20369,7 @@ M2C_FIELD(base,u16 *,14)=0;
 M2C_FIELD(base,u16 *,12)=0;
 size=fn_803AE2F0((s32)self,(s32)out,input);
 padding=out+size;
-size=(s32)(padding-section)+1;
+size=(s32)((out+size)-out)+5;
 *padding=0xC1;
 padding++;
 *(s32 *)section=(size+15)&~15;
