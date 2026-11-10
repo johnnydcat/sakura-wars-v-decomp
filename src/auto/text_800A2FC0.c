@@ -967,13 +967,13 @@ extern Triple lbl_803ED1CC;
 #pragma pool_data on
 void fn_800D6918(void*); void fn_800D74F0(void*); void fn_800D7588(void*); void fn_800D7A74(void*); void fn_800D7A78(void*); void fn_800D7B60(void*);
 Triple lbl_803ED2E8={0,-1,(s32)fn_800D6918};
-Triple menuStateD6918_1={0,-1,(s32)fn_800D74F0};
-Triple menuStateD6918_2={0,-1,(s32)fn_800D7588};
-Triple menuStateD6918_3={0,-1,(s32)fn_800D7A74};
-Triple menuStateD6918_4={0,-1,(s32)fn_800D7A78};
-Triple menuStateD6918_5={0,-1,(s32)fn_800D7B60};
-Triple menuStateD6918_6={0,-1,(s32)fn_800D6918};
-Triple menuStateD6918_7={0,-1,(s32)fn_800D6918};
+static Triple menuStateD6918_1={0,-1,(s32)fn_800D74F0};
+static Triple menuStateD6918_2={0,-1,(s32)fn_800D7588};
+static Triple menuStateD6918_3={0,-1,(s32)fn_800D7A74};
+static Triple menuStateD6918_4={0,-1,(s32)fn_800D7A78};
+static Triple menuStateD6918_5={0,-1,(s32)fn_800D7B60};
+static Triple menuStateD6918_6={0,-1,(s32)fn_800D6918};
+static Triple menuStateD6918_7={0,-1,(s32)fn_800D6918};
 #pragma pop
 
 #pragma cplusplus on
@@ -9894,23 +9894,23 @@ void fn_800B5660(void *arg0) {
 #pragma opt_common_subs off
 void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
     extern char lbl_803B9430[];
-    struct {void *p;} group; void *item,*node;
+    void *group, *item, *node;
     const char *actionName, *keyName;
     s32 i;
 
-    group.p = AppendGroupB5738(arg1, arg2);
-    AppendFloatB5738(group.p, M2C_FIELD(arg0,f32*,0x3C));
-    AppendFloatB5738(group.p, M2C_FIELD(arg0,f32*,0x40));
-    AppendFloatB5738(group.p, M2C_FIELD(arg0,f32*,0x44));
-    AppendFloatB5738(group.p, M2C_FIELD(arg0,f32*,0x48));
-    AppendIntB5738(group.p, M2C_FIELD(arg0,s32*,0x4C));
-    AppendIntB5738(group.p, M2C_FIELD(arg0,s32*,0x50));
-    AppendIntB5738(group.p, (u16)M2C_FIELD(arg0,u32*,4));
+    group = AppendGroupWrappedB5738(arg1, arg2);
+    AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x3C));
+    AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x40));
+    AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x44));
+    AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x48));
+    AppendIntB5738(group, M2C_FIELD(arg0,s32*,0x4C));
+    AppendIntB5738(group, M2C_FIELD(arg0,s32*,0x50));
+    AppendIntB5738(group, (u16)M2C_FIELD(arg0,u32*,4));
     item=M2C_FIELD(arg0,void**,0x34);
     if(item) {
         actionName=lbl_803B9430+0x6E;
         for(;item;item=M2C_FIELD(item,void**,0x24)) {
-            node=AppendGroupB5738(group.p, actionName);
+            node=AppendGroupWrappedB5738(group, actionName);
             AppendIntB5738(node, M2C_FIELD(item,s32*,0x18));
             AppendIntB5738(node, M2C_FIELD(item,s32*,0x1C));
             AppendIntB5738(node, M2C_FIELD(item,s32*,0x20));
@@ -9921,7 +9921,7 @@ void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
             if(M2C_FIELD(item,s32*,0x10)>0) {
                 keyName=lbl_803B9430+0x75;
                 for(;i<M2C_FIELD(item,s32*,0x10);i++) {
-                    void *child=AppendGroupB5738(node, keyName);
+                    void *child=AppendGroupWrappedB5738(node, keyName);
                     AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0));
                     AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,4));
                     AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,8));
