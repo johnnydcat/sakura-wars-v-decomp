@@ -3046,7 +3046,7 @@ s32 fn_8036B8D8(void *arg0) {
 #pragma use_lmw_stmw on
 s32 fn_8036B8E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_80362AA4(s32, s32, s32);
-    s32 fn_8036B3F4(void *, s32, s32, s32, s32, s32 *);
+    s32 fn_8036B3F4();
     M2C_UNK fn_803610E8();
     extern s32 lbl_805709A0;
     void *obj;
