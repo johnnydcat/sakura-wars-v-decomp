@@ -266,7 +266,7 @@ static inline BOOL appendListNode(void *arg0) {
         M2C_FIELD(node, s32 *, 0xC) = 0;
         M2C_FIELD(node, s32 *, 0x10) = 0;
         M2C_FIELD(node, s32 *, 8) = 0;
-        initListLink(node, (u8 *) node + 0xC);
+        initListLink(node, (void *) ((u32) node + 0xC));
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
