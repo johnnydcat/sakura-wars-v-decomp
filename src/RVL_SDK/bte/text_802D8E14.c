@@ -7812,7 +7812,8 @@ if(lbl_804DB6A0[0x28]>=2)fn_802D8780((void*)0xe0001,lbl_8056F718);
 fn_802F185C(arg1);
 return;
 }
-memcpy(p+9,arg0,(p[0]=3,6));
+p[0]=3;
+memcpy(p+9,arg0,6);
 M2C_FIELD(p,u16*,6)=arg1;
 fn_802F1544((void*)arg0,arg3,arg1,0,0);
 if(lbl_804DB6A0[0x28]>=4)fn_802D87A0((void*)0xe0003,lbl_8041CD24,M2C_FIELD(p,u16*,6));
@@ -16612,8 +16613,7 @@ void fn_803006AC(u16 handle, u32 reason) {
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xa0001, msg + 0xB0, handle);
     } else if (reason == 0 && conn->state == 1) {
-        *(volatile u8 *)&conn->state = 2;
-        fn_802F16D4(handle, lbl_804DCBA0);
+        fn_802F16D4(handle, (conn->state = 2, &lbl_804DCBA0[0]));
         if (lbl_804DCBA0[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
     } else {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87C0((void *)0xa0001, msg + 0x108, reason, conn->handle);
