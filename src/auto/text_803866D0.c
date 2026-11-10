@@ -3533,34 +3533,37 @@ void fn_8038D0F4(void) {
 #pragma scheduling 7400
 typedef void Ret8038D124;
 #pragma scheduling 750
+#pragma optimization_level 2
 Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-u32 hdr=*(const u32*)arg0;
 s32 mode=0;
-lbl_80570AF0=hdr>>28;
-switch(hdr>>28) {
+u32 type;
+lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
+switch(type) {
 case 0: case 1:
-if(lbl_8056FB10!=-1) return;
-break;
+if(lbl_8056FB10==-1) goto go;
+return;
 case 4: case 2:
 if(lbl_8056FB10==-1) return;
 mode=1; break;
 default:return;
 }
+go:
 if(M2C_FIELD(arg0,s16*,0x14)) fn_8038E4B0(arg2,arg0,arg1);
 if(mode) {
 if(!lbl_80570B34) {
 fn_8038C7AC(arg0,arg1);
 fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
 }
-} else if(*(u32*)arg0&0x8000) {
+} else if(M2C_FIELD(arg0,u32*,0)&0x8000) {
 if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
+#pragma optimization_level reset
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -8325,7 +8328,7 @@ void fn_8039740C(void *arg0, s32 arg1) {
     fn_80396C7C(arg0);
 }
 
-#pragma dont_inline off
+#pragma opt_propagation off
 void fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_8039EBFC();
     void fn_8039740C(void *, s32);
@@ -8338,7 +8341,7 @@ void fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 fn_803A0DFC(const f32 *);
     u32 fn_803A0E70(u32, u32);
     void *out;
-    u32 a, b, c;
+    u32 b, a, c;
 
     out = (void *)arg0;
     if (arg4 > 0) {
@@ -8366,9 +8369,8 @@ void fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         fn_80396D00(out, M2C_FIELD(arg1, f32 *, 0xC), M2C_FIELD(arg1, f32 *, 0x10));
         a = M2C_FIELD(out, u32 *, 0x94);
         b = M2C_FIELD(arg1, u32 *, 0x18);
-        a = b | a;
         c = M2C_FIELD(arg1, u32 *, 0x14);
-        M2C_FIELD(out, u32 *, 0x94) = a;
+        M2C_FIELD(out, u32 *, 0x94) = a | b;
         M2C_FIELD(out, u32 *, 0x90) = fn_803A0E70(M2C_FIELD(out, u32 *, 0x90), c);
         arg3 += 4;
         arg4--;
@@ -8379,7 +8381,7 @@ void fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         arg1 += 0x40;
     }
 }
-#pragma dont_inline reset
+#pragma opt_propagation reset
 void fn_8039759C(void *arg0, const f32 *arg1) {
     void fn_8039EB40(void *arg0, const void *arg1);
     extern const f32 lbl_80575A10;
