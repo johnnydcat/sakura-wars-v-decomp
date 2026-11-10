@@ -289,7 +289,7 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *next;
     u32 index;
     M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
-    if (!table) {
+    if (table == NULL) {
         next = NULL;
     } else {
         index = fn_801B2D10(p, id);
