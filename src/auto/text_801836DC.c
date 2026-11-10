@@ -27122,7 +27122,7 @@ extern "C" void fn_801BA068(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x50) = 0;
             break;
         }
-        cfg = (void *)fn_801CD344(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x21C), 7);
+        cfg = (void *)fn_801CD344((Arg801CD344)M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x21C), 7);
         if (cfg == NULL || *(s8 *)cfg == 0) {
             M2C_FIELD(arg0, s32 *, 0x50) = 0;
             break;
