@@ -25317,6 +25317,7 @@ for(k=0x10;k>0;k-=16) {
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
+#pragma opt_propagation reset
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 void fn_8025BA74(void) {
@@ -28922,10 +28923,16 @@ else input[j]=c[15];
 }
 ((void (*)(f64*,f64*))fn_8026B588)(input,output);
 for(j=0;j<64;j++) {
+f64 x;
+s32 v;
 if(output[j]>=c[15]) {
-row[j]=CriFloorCoefficient(c[10]+output[j]);
+x=c[10]+output[j];
+v=CriFloorCoefficient(x);
+row[j]=v;
 } else {
-row[j]=-CriFloorCoefficient(c[10]+-output[j]);
+x=c[10]+-output[j];
+v=CriFloorCoefficient(x);
+row[j]=-v;
 }
 }
 {s16 *src=row,*dst=temp;
@@ -38719,7 +38726,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x274) = 0;
     M2C_FIELD(arg1, s32 *, 0x278) = 0;
     M2C_FIELD(arg1, s32 *, 0x27C) = 0;
-    M2C_FIELD(arg1, void **, 0x2AC) = 0;
+    M2C_FIELD(arg1, s32 *, 0x2AC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
     M2C_FIELD(arg1, s32 *, 0x2EC) = 0;
