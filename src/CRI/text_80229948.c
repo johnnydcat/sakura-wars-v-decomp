@@ -15908,10 +15908,6 @@ void fn_80249358(void) {
 #pragma global_optimizer on
 #pragma opt_propagation off
 #pragma opt_common_subs off
-s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
-static inline void StartThread_8024935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
-    fn_80353A10(th, fn, 0, stack + size, size, prio, 1);
-}
 void fn_8024935C(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
@@ -20298,17 +20294,17 @@ void fn_80251D28(void) {
     s32 *entry;
     s32 i, count;
     void *obj;
-    u32 p;
+    s32 *p;
 
     g = lbl_8046E730;
     obj = M2C_FIELD(g, void **, 8);
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    p = (u32) (g + 0x10);
+    p = (s32 *) (g + 0x10);
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
         M2C_FIELD(g, s32 *, 4) = 0;
-        entry = (s32 *) (p + 0x70);
+        entry = (s32 *) ((u8 *) p + 0x70);
         count = 0;
         i = 0;
         do {
