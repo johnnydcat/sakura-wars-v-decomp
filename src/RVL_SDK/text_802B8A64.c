@@ -3527,17 +3527,17 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  u16 table0[3],table1[3],x[3],y[3];
  u8 *base=(u8*)lbl_804A6778;
  s32 i,j;
- u16 *v;struct {u8 *ptr;} header;u8 *out;
+ u16 *v;u8 *info;u8 *out;
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();header.ptr=base+0x418;
- if(M2C_FIELD(header.ptr,u32*,4)==crc) {
+ {u32 crc=fn_802BECB0();info=base+0x418;
+ if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
  u16 first=v[0];
- for(j=0;j<3;j++){if(M2C_FIELD(header.ptr,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
+ for(j=0;j<3;j++){if(M2C_FIELD(info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
  {u16 *px=x,*py=y; f64 *m=(f64*)out,*b=(f64*)(out+0x18);
  for(j=0;j<2;j++,px++,py++,m++,b++) {
  f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
@@ -4369,8 +4369,9 @@ u8 fn_80358F50(void);u8 fn_80359030(void);u8 fn_80358FC0(void);u8 fn_80359090(vo
 extern u8 lbl_804A6CA0[48],lbl_80570370,lbl_8057037E,lbl_8057037D,lbl_8057037C,lbl_80570377,lbl_80570334,lbl_80570375;
 extern u16 lbl_80570332;extern s32 lbl_80570378;
 void **slot;s32 level;u8 *a,*b,*c;s32 i;u8 *p;u8 *base=lbl_804A6CA0;u32 value;u8 volume,v;
+union { u8 *b; u32 *w; } up;
 level=OSDisableInterrupts();*(volatile u32*)0xCD0000C0 |=0x100;OSRestoreInterrupts(level);
-p=base+0x1040;
+up.b=base+0x1040;p=up.b;
 ((s8*)p)[0]=-1;
 ((s8*)p)[1]=-1;
 ((s8*)p)[2]=-1;
@@ -10573,7 +10574,7 @@ u32 fn_802D4020(void *arg0, u32 arg1, u8 *arg2, u32 arg3)
       }
     }
   }
-  if (len0 == maxlen)
+  if (len0 == new_var)
   {
     return len0;
   }
@@ -11254,6 +11255,14 @@ L_802D551C:
     addi r1, r1, 0x10
     blr
 }
+
+typedef struct GKI_FCB {
+    struct GKI_FCB *p_next;
+    u8 id;
+    u8 type;
+    u8 status;
+    u8 pad;
+} GKI_FCB;
 
 #pragma global_optimizer on
 #pragma push
