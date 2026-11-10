@@ -2961,8 +2961,6 @@ skip:
     REL(empty)
 #undef REL
 }
-#pragma opt_propagation reset
-
 #pragma dont_inline off
 void fn_80210B4C(void *arg0) {
  s32 fn_800160C8(void); s32 fn_80200808(s32,s32);
