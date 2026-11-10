@@ -3719,7 +3719,7 @@ void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f3
     M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
     s32 fn_8038E7DC(void *, void *);
     void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
-    M2C_UNK fn_8038D124(void *, void *, void *, s32);
+    Ret8038D124 fn_8038D124(void *, void *, void *, s32);
     extern u8 lbl_8056EA30[48];
     s32 result1, result2, idx1, idx2;
     u8 *end;
