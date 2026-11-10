@@ -2049,18 +2049,17 @@ static inline s32 InitHeap_802A4860(void *obj, s32 *cursor, s32 end, s32 count) 
 M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
 void fn_8029CC20(void*,s32,s32,s32);
 static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
-      s32 start, size;
-    struct { s32 v; } next;
-    struct { s32 v; } lock;
+      s32 start, next, size;
+    s32 lock;
    start=*cursor;
   size=count*elem;
-  next.v=(size+start+3)&~3;
-    if(next.v-end>0) return 0;
-    lock.v=(s32)((u8*)obj+off+0x10);
-  fn_803519D0(lock.v);
+  next=(size+start+3)&~3;
+    if(next-end>0) return 0;
+    lock=(s32)((u8*)obj+off+0x10);
+  fn_803519D0(lock);
   fn_8029CC20((u8*)obj+off,start,size,elem);
-  fn_80351AB0(lock.v);
-  *cursor=next.v;
+  fn_80351AB0(lock);
+  *cursor=next;
   return 1;
  }
 
