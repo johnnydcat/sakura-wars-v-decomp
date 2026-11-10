@@ -306,16 +306,16 @@ f32 fn_8032F1D0(f32 arg0) {
     extern const f32 lbl_803D84D0[], lbl_803D84D4[];
     extern SinEntry lbl_80424220[];
     f32 x = __fabsf(arg0);
-    u16 i, converted;
+    u16 i;
     f32 fraction;
     SinEntry *entry;
     while (x >= lbl_803D84D0[0]) x -= lbl_803D84D0[0];
     i = (u16)x;
-    converted = (u16)(u32)i;
-    fraction = x - (f32)converted;
+    fraction = x - (f32)(u16)i;
     entry = &lbl_80424220[(u8)i];
     x = entry->a + fraction * entry->c;
-    return arg0 < lbl_803D84D4[0] ? -x : x;
+    if (arg0 < lbl_803D84D4[0]) x = -x;
+    return x;
 }
 #pragma paired_single reset
 
@@ -590,6 +590,9 @@ struct Pair8032FA10 {
     s32 a;
     s32 b;
     void Set(s32 x, s32 y) { a = x; b = y; }
+};
+struct PtrWrap8032FA10 {
+    s32 *p;
 };
 static inline void SetPair8032FA10(s32 *p) {
     p[0] = 0xFF;
@@ -1009,14 +1012,14 @@ void fn_80331020(void *arg0, s32 arg1) {
 typedef struct {s32 a,b,c;} Triple;
 extern Triple lbl_80425338[4];
 Triple *tbl=lbl_80425338;
-Triple *s;
 Triple *d=(Triple *)((u8 *)arg0+4);
+Triple *s;
 s32 a,b;
 switch(arg1) {
-case 0: s=tbl+0;a=s->a;b=s->b;d->b=b;d->a=a;d->c=s->c;return;
-case 1: s=tbl+1;a=s->a;b=s->b;d->b=b;d->a=a;d->c=s->c;return;
-case 2: s=tbl+2;a=s->a;b=s->b;d->b=b;d->a=a;d->c=s->c;return;
-default: s=tbl+3;a=s->a;b=s->b;d->b=b;d->a=a;d->c=s->c;return;
+case 0: a=tbl[0].a;s=tbl+0;b=s->b;d->b=b;d->a=a;d->c=s->c;return;
+case 1: a=tbl[1].a;s=tbl+1;b=s->b;d->b=b;d->a=a;d->c=s->c;return;
+case 2: a=tbl[2].a;s=tbl+2;b=s->b;d->b=b;d->a=a;d->c=s->c;return;
+default: a=tbl[3].a;s=tbl+3;b=s->b;d->b=b;d->a=a;d->c=s->c;return;
 }
 }
 #pragma pop
@@ -1366,12 +1369,14 @@ void fn_803318A0(void *arg0, s8 arg1) {
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
     u8 s[3];
     u32 v;
-    u32 b;
+    u8 b;
+    u8 c;
 
     v = arg0->slot17();
     *(u16 *) s = v >> 16;
-    b = (v >> 8) & 0xFF;
-    s[2] = b;
+    b = v >> 8;
+    c = b;
+    s[2] = c;
     return (s8) b;
 }
 #pragma pop
