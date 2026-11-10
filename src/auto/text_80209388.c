@@ -2963,6 +2963,7 @@ skip:
     REL(empty)
 #undef REL
 }
+#pragma opt_propagation reset
 #pragma opt_lifetimes reset
 
 #pragma dont_inline off
