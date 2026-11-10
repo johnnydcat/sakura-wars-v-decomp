@@ -12984,7 +12984,6 @@ void fn_8019E6A8(void *arg0) {
     }
 }
 
-#pragma scheduling 7450
 void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern const char lbl_803C2878[];
@@ -12997,7 +12996,6 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 4) |= 2;
     fn_8000ECA8(lbl_803C2878 + 0x92, arg2);
 }
-#pragma scheduling reset
 
 void fn_8019E74C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(const char *, ...);
