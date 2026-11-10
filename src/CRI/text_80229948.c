@@ -110,7 +110,16 @@ static inline void *CriWork8028C014(s32 index) {
  s32 n=M2C_FIELD(lbl_80570108,s32*,8);
  s32 c=M2C_FIELD(lbl_80570108,s32*,12);
  if(index<0 || index>n) return NULL;
- return M2C_FIELD(lbl_80570108,u8**,0x28)+n*0x34+index*(c*0x30+0x18);
+   return M2C_FIELD(lbl_80570108,u8**,0x28)+n*0x34+index*(c*0x30+0x18);
+ }
+static inline void CriStrUpper8028C014(s8 *name) {
+ u32 strlen(s8 *);
+ s32 n;
+ u8 *p;
+ if(!name) return;
+ n=strlen(name)+1;
+ p=(u8*)name;
+ for(;n>0;n--,p++) {u8 c=*p; if((u8)(c-'a')<=25U) *p=c-32;}
 }
 #pragma pop
 typedef struct CriCoeffConstants { f32 angle, pad4; f64 root; f32 one, scale, two, pad1C; f64 bias; char copyright[8]; } CriCoeffConstants;
@@ -7949,7 +7958,7 @@ void fn_802364F4(void *arg0) {
  left=base+offset;
  if(M2C_FIELD(arg0,s8 *,0xE)==2){
  right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset);
- for(i=0;i<n;i++){u16 *s=&src[i*2];left[i]=((s[0]&0xFF)<<8)|((s[0]>>8)&0xFF);right[i]=((s[1]&0xFF)<<8)|((s[1]>>8)&0xFF);}
+ for(i=0;i<n;i++){left[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
  }else{
  for(i=0;i<n;i++) left[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
  }
@@ -31714,15 +31723,13 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma global_optimizer on
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
+    s64 r;
     s32 carry = arg1 > arg2;
-    s64 hi;
-    s64 a;
 
     arg1 = arg2;
-    hi = carry;
-    a = arg0;
-    hi = a + hi;
-    return (hi << 32) | arg1;
+    r = carry;
+    r += arg0;
+    return (r << 32) | arg1;
 }
 #pragma global_optimizer reset
 
@@ -47085,7 +47092,7 @@ lbl_80570114=arg0;
 first=lbl_80415738[0];
 end=offset[1];
 size=end-first;
-memcpy(dst,first+arg0,size);
+memcpy(dst,(u8 *)((s32)arg0+first),size);
 begin=offset[1];
 src=lbl_80570114+begin;
 memcpy(dst+1,src,offset[2]-begin);
