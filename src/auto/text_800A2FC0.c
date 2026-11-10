@@ -862,6 +862,7 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 typedef Triple BteLblType[];
+static inline Triple LoadTriple(const Triple *state) { return *state; }
 #pragma push
 #pragma pool_data on
 void fn_800D1F78(void *); void fn_800D1FEC(void *); void fn_800D2064(void *); void fn_800D2174(void *); void fn_800D2C44(void *); void fn_800D25A8(void *); void fn_800D28EC(void *); void fn_800D29B0(void *);
