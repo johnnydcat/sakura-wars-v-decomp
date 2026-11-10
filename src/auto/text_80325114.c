@@ -52,6 +52,7 @@ struct Anim803269 {
 };
 #pragma cplusplus reset
 
+static inline void SetPair8032(f32 *p, f32 x, f32 y) { p[0] = x; p[1] = y; }
 typedef union Color32 {
     u32 word;
     struct { u8 r, g, b, a; } channel;
@@ -2595,7 +2596,7 @@ extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
 #pragma push
 #pragma opt_loop_invariants off
 extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
-    struct It { void *p; } end, it;
+    struct It { void *p; } end, it, pos;
     void *cur;
 
     if (arg0->child != NULL) {
@@ -2606,7 +2607,6 @@ extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
         cur = it.p;
         it.p = M2C_FIELD(it.p, void **, 0);
         if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
-            struct It pos;
             pos.p = cur;
             fn_80331160(&arg0->size, &pos.p);
             M2C_FIELD(cur, void **, 8) = NULL;
