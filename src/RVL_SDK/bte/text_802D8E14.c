@@ -15706,13 +15706,6 @@ else if(M2C_FIELD(arg0,u8*,8)==1)M2C_FIELD(lbl_804DCBA0,s32*,0x121c)=handle;
 return status;
 }
 
-#pragma push
-#pragma always_inline on
-static inline void BteCopyField(u8 *dst, u8 *src, s32 n) {
-    s32 i;
-    for (i = 0; i < n; i++) dst[i] = src[i];
-}
-#pragma pop
 #pragma global_optimizer on
 u16 fn_802FE030(void *arg0, s32 *arg1) {
 u8 *fn_802FE718(u32);
