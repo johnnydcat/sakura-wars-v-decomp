@@ -4234,7 +4234,7 @@ SetBoxVertex(buf+56,low[0],high[1],high[2]);
 buf[59]=lbl_8057571C;
 SetBoxVertex(buf+60,high[0],high[1],high[2]);
 buf[63]=lbl_8057571C;
-saved=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32);
+saved=M2C_FIELD(M2C_FIELD((short)ctx,void **,0x120),s32 *,32);
 fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=color;
 r1=fn_80362440(buf,10,arg1);
@@ -11645,6 +11645,7 @@ state3:M2C_FIELD(arg0,s32*,0x38)++;{ const Cmd12 *p=(const Cmd12*)(base+0xFC); s
 #pragma cplusplus on
 #pragma push
 #pragma opt_lifetimes off
+#pragma global_optimizer off
 extern "C" s32 fn_8037B8E0(void *arg0) {
  extern Cmd12 lbl_80439428;
  extern u8 lbl_803DA160[];
