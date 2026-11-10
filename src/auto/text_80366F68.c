@@ -1403,6 +1403,7 @@ void fn_80368624(void *arg0, s32 x, s32 y, s32 *rect) {
 
 #pragma push
 #pragma dont_inline on
+#pragma scheduling 604
 void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     extern f32 lbl_805756A8;
     extern const f64 lbl_805756B0;
@@ -8159,8 +8160,9 @@ extern "C" void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s3
  extern u8 lbl_80439390[];
  extern u8 lbl_803D9DF0[];
  extern s32 lbl_80570A20;
+ s32 count;
  s32 d,c,b,a;
- s32 count,headerSize;
+ s32 headerSize;
  u32 dataSize;
  s32 size;
  u32 type;
@@ -16332,11 +16334,13 @@ result=0;
 if(!mesh) return 0;
 nearest=lbl_80575870;
 for(u32 j=0;j<(u32)M2C_FIELD(arg1,s16*,0);j++){
-u32 *out; u32 *in;
-dstIndex=(M2C_FIELD(arg1,u16**,4)+j*2)[1];
+u16 *pair=M2C_FIELD(arg1,u16**,4)+j*2;
+dstIndex=pair[1];
 u32 d=(u16)__lhbrx(&dstIndex,0);
+u32 *out; u32 *in;
 srcIndex=M2C_FIELD(arg1,u16**,4)[j*2];
-in=(u32*)((u8*)arg2+(u16)__lhbrx(&srcIndex,0)*48);
+u32 s=(u16)__lhbrx(&srcIndex,0);
+in=(u32*)((u8*)arg2+s*48);
 out=(u32*)(lbl_8056CF70+d*48);
 M2C_FIELD(out,u32*,0)=M2C_FIELD(in,u32*,0);
 M2C_FIELD(out,u32*,4)=M2C_FIELD(in,u32*,4);
@@ -16526,8 +16530,10 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
+    u32 kind;
 
-    if (M2C_FIELD(arg1, const u32 *, 0) >> 28 == 3) {
+    kind = M2C_FIELD(arg1, const u32 *, 0) >> 28;
+    if (kind == 3) {
         if (M2C_FIELD(arg1, const s16 *, 0x14) != 0) {
             fn_8038E4B0(arg3);
         }
