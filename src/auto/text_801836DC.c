@@ -294,15 +294,15 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
     u32 index;
-    if (M2C_FIELD(p, void **, 0x21C) == NULL) {
-        M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
+    void *list = M2C_FIELD(p, void **, 0x21C);
+    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
+    if (list == NULL) {
         next = NULL;
     } else {
         index = fn_801B2D10(p, id);
         table = M2C_FIELD(p, void **, 0x21C);
         if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
         else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
-        M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
     }
     M2C_FIELD(p, void **, 0x1BC) = next;
     return M2C_FIELD(p, void **, 0x1BC);
@@ -19027,7 +19027,7 @@ void fn_801A9A14(void *arg0, s32 arg1, s32 arg2) {
     s32 found;
     u32 i;
     u32 j;
-    f32 z, m, sx, sy;
+    f32 sx, sy, z, m;
     void *base;
     BOOL cond;
 
