@@ -17657,8 +17657,7 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
   }
   if (p[0x7F] == 3)
   {
-    new_var2 = 0;
-    p[0x7F] = new_var2;
+    p[0x7F] = 0;
     if (arg2)
     {
       done = *((void (**)(void *, void *, u8)) (p + 4));
