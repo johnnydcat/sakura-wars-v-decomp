@@ -1,5 +1,10 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline u32 PackTevColor803161D0(u32 id, u32 low, u32 high) {
+ u32 reg = id << 24;
+ reg = __rlwimi(reg,low,16,21,31);
+ return __rlwimi(reg,high,12,9,19);
+}
 typedef const void *Arg8030BA50;
 typedef void Ret80316400;
 typedef struct DSPTaskMessages { u8 text[0x140]; } DSPTaskMessages;
@@ -8930,7 +8935,7 @@ void fn_80312F50(void) {
     void fn_80313770(void);
     void fn_802D5380(void);
 
-    if (M2C_FIELD(__GXData, u32 *, 0x5FC)) {
+    if (M2C_FIELD(__GXData, const u32 *, 0x5FC)) {
         fn_80313770();
     }
     *(volatile s32 *)0xCC008000 = 0;
@@ -9766,19 +9771,20 @@ if(changed) { *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIE
 M2C_FIELD(gx,u16*,2)=0;
 }
 
+#pragma push
+#pragma auto_inline on
+#pragma always_inline on
+#pragma dont_inline off
 void fn_803146F0(void) {
     extern void *__GXData;
-    u32 reg0 = 0x550003FF;
-    u32 reg1 = 0x560003FF;
     void *gx;
 
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg0;
+    GXWriteFogReg(0x550003FF);
     gx = __GXData;
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
+    GXWriteFogReg(0x560003FF);
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
+#pragma pop
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     M2C_FIELD(arg0, f32 *, 0x10) = farg0;
     M2C_FIELD(arg0, f32 *, 0x14) = farg1;
@@ -10280,9 +10286,12 @@ M2C_FIELD(gx,u16*,2)=0;
 #pragma push
 #pragma scheduling on
 #pragma global_optimizer on
+#pragma opt_lifetimes off
 Ret80315350 fn_80315350(Arg80315350 *arg0, s32 arg1) {
-    void fn_803151E0(u8 *, s32, s32);
-    fn_803151E0((u8 *)arg0, (*(s32 (**)(Arg80315350 *, s32))((u8 *)*(void *const *)&__GXData + 0x518))(arg0, arg1), arg1);
+ void fn_803151E0(u8 *, s32, s32);
+ s32 (*callback)(Arg80315350 *, s32) = M2C_FIELD(__GXData,s32 (**)(Arg80315350 *,s32),0x518);
+ s32 id = callback(arg0,arg1);
+ fn_803151E0((u8 *)arg0,id,arg1);
 }
 #pragma pop
 
@@ -10827,7 +10836,7 @@ void fn_80316110(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-#pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_80316170(s32 arg0, u32 *arg1) {
     extern void *__GXData;
     void *gx;
@@ -10840,7 +10849,8 @@ void fn_80316170(s32 arg0, u32 *arg1) {
     reg = __rlwimi(reg, color, 12, 12, 19);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    reg2 = (arg0 * 2 + 0xE1) << 24;
+    reg2 = arg0 * 2 + 0xE1;
+    reg2 <<= 24;
     gx = __GXData;
     reg2 = __rlwimi(reg2, color, 24, 24, 31);
     reg2 = __rlwimi(reg2, color, 28, 12, 19);
@@ -10852,7 +10862,8 @@ void fn_80316170(s32 arg0, u32 *arg1) {
     *(volatile u32 *) 0xCC008000 = reg2;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
-#pragma opt_common_subs reset
+#pragma opt_propagation reset
+#pragma opt_lifetimes reset
 
 #pragma opt_lifetimes off
 void fn_803161D0(s32 arg0, u32 *arg1) {
@@ -10880,7 +10891,8 @@ void fn_803161D0(s32 arg0, u32 *arg1) {
 }
 #pragma opt_lifetimes reset
 
-#pragma global_optimizer off
+#pragma push
+#pragma opt_lifetimes off
 void fn_80316240(s32 arg0, const u32 *arg1) {
  u32 reg0, reg1;
  u32 color=*arg1;
@@ -10899,7 +10911,7 @@ void fn_80316240(s32 arg0, const u32 *arg1) {
  *(volatile u32*)0xCC008000=reg1;
  M2C_FIELD(gx,u16*,2)=0;
 }
-#pragma global_optimizer reset
+#pragma pop
 
 void fn_803162A0(u32 arg0, u32 arg1) {
     extern void *__GXData;
