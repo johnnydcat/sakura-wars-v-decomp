@@ -1,5 +1,8 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static char s_message_804EDC40[0x100];
+static char s_rBuf_804EDD40[0x100];
+static char s_wBuf_804EDE40[0x100];
 typedef struct WpadWork803407D0 { u8 ch[4][0x578]; f32 mtx[12]; f64 a[4]; f64 b[4]; } WpadWork803407D0;
 #pragma push
 #pragma always_inline on
@@ -8316,7 +8319,7 @@ memset(base+0x200,0x20,0xfe);
 fn_80354AB0(OSGetTime(),calendar);
 fn_8021C474(name,(char *)fn_80348DF0()+7,0x11);
 name[8]='-';name[17]=0;
-len=fn_8021AD08(base+0x200,0x100,lbl_80427974,result%63+1,calendar[5],calendar[4]+1,calendar[3],calendar[2],calendar[1],calendar[0],(short)name,s_message_804EDC40);
+len=fn_8021AD08(base+0x200,0x100,lbl_80427974,result%63+1,calendar[5],calendar[4]+1,calendar[3],calendar[2],calendar[1],calendar[0],(short)name,base+0);
 if(len<0x100){record=base+0x200;record[len]=' ';}
 record=base+0x200;
 record[0xfe]=13;record[0xff]=10;
