@@ -7173,11 +7173,11 @@ if(!M2C_FIELD(arg0,s32 *,0x30)) goto fail;
 table=(u8 *)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x2C),(s32)table,M2C_FIELD(arg0,s32 *,0x24)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x30),(s32)table+M2C_FIELD(arg0,s32 *,0x24)*4,M2C_FIELD(arg0,s32 *,0x24)*4);
+size=(((u32)arg1[1]>>24)|(((u32)arg1[1]>>8)&0xff00))|(((u32)arg1[1]<<24)|(((u32)arg1[1]<<8)&0xff0000));
 offset=(u32)arg1[2]<<24;
 offset=(((u32)arg1[2]<<8)&0xff0000)|(offset&0xff00ffff);
 offset=(((u32)arg1[2]>>8)&0xff00)|(offset&0xffff00ff);
 offset=((u32)arg1[2]>>24)|(offset&0xffffff00);
-size=(((u32)arg1[1]>>24)|(((u32)arg1[1]>>8)&0xff00))|(((u32)arg1[1]<<24)|(((u32)arg1[1]<<8)&0xff0000));
 cur=(s32 *)((u8 *)arg1+offset);
 end=size+(u32)cur;
 for(index=0;cur && (u32)cur<end;) {
@@ -23442,20 +23442,18 @@ row=arg1*128; col=arg2*16;
 rowbase=(u32)arg0+row;
 entry=rowbase+col;
 state=M2C_FIELD(entry,s32*,0x150);
-if(state==0) goto empty;
-if(state==8) goto special;
-goto normal;
-empty:
+switch(state) {
+case 0:
 fn_8001B7E4(M2C_FIELD(base,s32*,offset),1,102,8);
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,102,2);
-goto digits;
-special:
+break;
+case 8:
 fn_8001B7E4(M2C_FIELD(base,s32*,offset),1,102,(s8)(state-1));
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,102,1);
-goto digits;
-normal:
+break;
+default:
 fn_8001B7E4(M2C_FIELD(base,s32*,offset),1,102,(s8)(state-1));
-digits:
+}
 if(M2C_FIELD(entry,s32*,0x150)) {
 rowbase=(u32)arg0+row;
 entry=rowbase+col;
