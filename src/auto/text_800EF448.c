@@ -32,6 +32,11 @@ static inline void SetColor188CC(void *p, f32 *c) {
  MarkDirty188CC(p);
 }
 static inline int Lookup379A4(s32 queue,s32 id,s32 index) { int fn_8019F208(s32,s32,s32); return fn_8019F208(queue,id,index); }
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u32 Bit800EF448(s32 n) { return 1u << n; }
+#pragma pop
 
 extern s32 lbl_8056FFBC;
 static inline void *SelectionEntry36434(u32 index,u32 variant) {
@@ -36633,6 +36638,7 @@ s32 i;
 void *obj, *entry, *data, *effect;
 s32 resource;
 u32 index,mask;
+struct { s32 value; } bit;
 fn_803ABC68(arg0);
 if(M2C_FIELD(arg0,u32*,4)&0x40000000) return;
 fn_8013381C(arg0);
@@ -36645,9 +36651,12 @@ count=M2C_FIELD(lbl_8056FFBC,s32*,0x3B4);
 switch(M2C_FIELD(arg0,s32*,0x4CC)){
 case 0:
 mask=M2C_FIELD(lbl_8056FF68,u32*,0x248);
-if(obj && (mask & (1<<M2C_FIELD(obj,s32*,0x94)))){
+if(obj){
+bit.value=M2C_FIELD(obj,s32*,0x94);
+if(mask & (1<<bit.value)){
 fn_801B4100((s32)arg0,20000,30); M2C_FIELD(arg0,s32*,0x4CC)=2;
 break;
+}
 }
 case 1:
 if(M2C_FIELD(arg0,s32*,0x3F8)!=14)fn_80133688(arg0);
@@ -36710,7 +36719,8 @@ M2C_FIELD(arg0,s32*,0x4E8)=0; M2C_FIELD(arg0,s32*,0x4CC)=7;
 case 7:
 M2C_FIELD(arg0,u32*,0xB0)|=4;
 M2C_FIELD(arg0,u32*,0xAC)|=0x200;
-mask=1<<M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94);
+mask=M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94);
+mask=1<<mask;
 if(!lbl_8056FF6C){index=mask+M2C_FIELD(lbl_8056FF68,u32*,0x24C);if(!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,u32*,0x24C)=index;}
 fn_801C319C(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,s32*,0x88):0);
 M2C_FIELD(lbl_8056FFBC,s32*,8)=0; M2C_FIELD(arg0,s32*,0x4CC)=11;break;
