@@ -27108,24 +27108,18 @@ break;
 #pragma cplusplus off
 }
 
+static Triple stateDA7B8_pad[3];
 static Triple stateDA7B8_0, stateDA7B8_1, stateDA7B8_2, stateDA7B8_3, stateDA7B8_4;
 #pragma dont_inline off
 #pragma global_optimizer off
 void fn_800DA7B8(void *input) {
     M2C_UNK fn_8000CD34(s32,s32,s32);
 void fn_800DB170(void*);void fn_800DB208(void*);
-extern s32 lbl_803ED5F8[3];
 extern const f32 lbl_805720AC;
     void *arg0=input;
-    u8 *base=(u8*)lbl_803ED5F8;
     s32 mask;
     s32 temp_r0;
     s32 var_r29;
-    void *temp_r3;
-    void *temp_r3_2;
-    void *temp_r3_3;
-    void *temp_r3_4;
-    void *temp_r3_5;
     void *temp_r4;
     s32 temp_r5;
     s32 temp_r5_2;
@@ -27153,11 +27147,8 @@ extern const f32 lbl_805720AC;
         temp_r5_2 = M2C_FIELD(temp_r4, s32 *, 0x54);
         if ((temp_r5_2 & 0x02000000) || ((mask=0x41000), (temp_r5_2 & mask))) {
             fn_8000CD34(2, 0, 0);
-            temp_r3 = (u8*)base + 0x24;
-            M2C_FIELD(arg0,s32*,0x38)=M2C_FIELD(temp_r3,s32*,4);
-M2C_FIELD(arg0,s32*,0x34)=M2C_FIELD(temp_r3,s32*,0);
-M2C_FIELD(arg0,s32*,0x3C)=M2C_FIELD(temp_r3,s32*,8);
-M2C_FIELD(arg0,s32*,0x4C)=0;
+            M2C_FIELD(arg0,Triple*,0x34)=stateDA7B8_0;
+            M2C_FIELD(arg0,s32*,0x4C)=0;
             return;
         }
         if (temp_r5_2 & 0x01000000) {
@@ -27174,31 +27165,19 @@ if(temp_r0==2) goto state2;
 goto stateDefault;
 {
 state0:
-                temp_r3_2 = (u8*)base + 0x30;
-                M2C_FIELD(arg0,s32*,0x38)=M2C_FIELD(temp_r3_2,s32*,4);
-M2C_FIELD(arg0,s32*,0x34)=M2C_FIELD(temp_r3_2,s32*,0);
-M2C_FIELD(arg0,s32*,0x3C)=M2C_FIELD(temp_r3_2,s32*,8);
+M2C_FIELD(arg0,Triple*,0x34)=stateDA7B8_1;
 M2C_FIELD(arg0,s32*,0x4C)=0;
                 return;
 state1:
-                temp_r3_3 = (u8*)base + 0x3C;
-                M2C_FIELD(arg0,s32*,0x38)=M2C_FIELD(temp_r3_3,s32*,4);
-M2C_FIELD(arg0,s32*,0x34)=M2C_FIELD(temp_r3_3,s32*,0);
-M2C_FIELD(arg0,s32*,0x3C)=M2C_FIELD(temp_r3_3,s32*,8);
+M2C_FIELD(arg0,Triple*,0x34)=stateDA7B8_2;
 M2C_FIELD(arg0,s32*,0x4C)=0;
                 return;
 state2:
-                temp_r3_4 = (u8*)base + 0x48;
-                M2C_FIELD(arg0,s32*,0x38)=M2C_FIELD(temp_r3_4,s32*,4);
-M2C_FIELD(arg0,s32*,0x34)=M2C_FIELD(temp_r3_4,s32*,0);
-M2C_FIELD(arg0,s32*,0x3C)=M2C_FIELD(temp_r3_4,s32*,8);
+M2C_FIELD(arg0,Triple*,0x34)=stateDA7B8_3;
 M2C_FIELD(arg0,s32*,0x4C)=0;
                 return;
 stateDefault:
-                temp_r3_5 = (u8*)base + 0x54;
-                M2C_FIELD(arg0,s32*,0x38)=M2C_FIELD(temp_r3_5,s32*,4);
-M2C_FIELD(arg0,s32*,0x34)=M2C_FIELD(temp_r3_5,s32*,0);
-M2C_FIELD(arg0,s32*,0x3C)=M2C_FIELD(temp_r3_5,s32*,8);
+M2C_FIELD(arg0,Triple*,0x34)=stateDA7B8_4;
 M2C_FIELD(arg0,s32*,0x4C)=0;
                 return;
             }
