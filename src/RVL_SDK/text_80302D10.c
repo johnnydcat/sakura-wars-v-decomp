@@ -104,10 +104,6 @@ static inline void GXWriteFogReg(u32 value) {
  ((volatile GXWritePipe*)0xCC008000)->word=value;
 }
 #pragma pop
-static inline void GXWriteRasReg(u32 value) {
- ((volatile GXWritePipe*)0xCC008000)->byte=0x61;
- ((volatile GXWritePipe*)0xCC008000)->word=value;
-}
 typedef struct GXTexRegs { u32 mode0, mode1, image0, image3, user, format, tlut; u16 load; u8 type, flags; } GXTexRegs;
 typedef struct GXTexRegionRegs { u32 image1, image2; } GXTexRegionRegs;
 static inline u32 GXStageCoord(void *orders, u32 stage) {
