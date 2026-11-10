@@ -31205,8 +31205,8 @@ void fn_801C2630(void *arg0) {
     M2C_UNK fn_8001AAF0(s32);
     extern void *lbl_8056FF7C;
     extern void *lbl_8056FFC8;
-    extern f32 lbl_80573868;
-    extern f32 lbl_8057386C;
+    extern F32C801C lbl_80573868;
+    extern F32C801C lbl_8057386C;
     f32 max;
     f32 speed;
     f32 t;
