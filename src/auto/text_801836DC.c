@@ -7262,7 +7262,7 @@ void *fn_80191708(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x64) = 0;
     M2C_FIELD(arg0, u32 *, 0x6C) = 0;
     memset((u8 *) arg0 + 0x70, 0, 0x100);
-    if (fn_801CD344(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x21C), 2) == 0) {
+    if (fn_801CD344((Arg801CD344)M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x21C), 2) == 0) {
         M2C_FIELD(arg0, u32 *, 0x60) = 0xB;
     }
     temp_r30 = M2C_FIELD(arg0, void **, 0x4C);
