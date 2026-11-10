@@ -572,7 +572,7 @@ extern "C" void fn_8014A4C4(void *arg0)
       {
         new_var[1] = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
         groups = M2C_FIELD(new_var[1], u32 *, 0xB7C);
-        id = group_index_known_n(new_var[1], id, M2C_FIELD(lbl_8056FF68, u32 *, 8), groups);
+        id = group_index_value(M2C_FIELD(lbl_8056FF68, u32 *, 8), new_var[1], groups, id);
         prev = id - 1;
         next = id + 1;
         if (fn_8019F8C0(((u8 *) arg0) + 0x34) == 0x12)
@@ -870,7 +870,7 @@ s32 fn_8014B0F8(void *arg0, u32 arg1) {
     extern void *lbl_8056FF68;
     extern const s32 lbl_803BFC10[26][2];
     s32 kind;
-    u32 n;
+    struct {u32 value;} length;
     s32 idx;
     const s32 (*entry)[2];
     s32 i;
@@ -889,10 +889,10 @@ s32 fn_8014B0F8(void *arg0, u32 arg1) {
         GroupEntry *e;
         count = M2C_FIELD(mgr,u32 *,0xB7C);
         e = group_find_n(mgr,id,count);
-        n = e ? e->count : 0;
+        length.value = e ? e->count : 0;
         e = group_find_n(mgr,id,count);
         list = e ? e->list : NULL;
-        for(j=0;j<n;list++,j++) if(arg1==*list) { idx=j; goto found; }
+        for(j=0;j<length.value;list++,j++) if(arg1==*list) { idx=j; goto found; }
         idx = -1;
         found:;
     }
