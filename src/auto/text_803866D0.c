@@ -5635,7 +5635,7 @@ M2C_FIELD(arg0,u32*,0x40)=cycle|0x80000000;
 } else {
 x=M2C_FIELD(arg0,f32*,0)+M2C_FIELD(arg2,f32*,0);
 y=M2C_FIELD(arg0,f32*,4)+M2C_FIELD(arg2,f32*,4);
-z=M2C_FIELD(arg2,f32*,8)+M2C_FIELD(arg0,f32*,8);
+z=M2C_FIELD(arg0,f32*,8)+M2C_FIELD(arg2,f32*,8);
 M2C_FIELD(arg0,f32*,0)=x;M2C_FIELD(arg0,f32*,4)=y;M2C_FIELD(arg0,f32*,8)=z;
 }
 fn_80391CBC((f32*)out,(f32*)(out+4),(f32*)(out+8),arg0,arg1,t);
