@@ -12336,24 +12336,6 @@ return p;
 }
 #pragma scheduling reset
 
-s32 fn_802E822C(s32, BteArg822C);
-static inline u16 fn_802F6854_timeout(u8 *p) {
-    u16 v = M2C_FIELD(p, u16 *, 0x58);
-    u8 r;
-    if (v == 0) {
-        r = (u8)fn_802E822C(M2C_FIELD(p, u16 *, 0x28), 0x13);
-        if (r == 1) {
-            M2C_FIELD(p, s32 *, 4) = 5;
-            v = 0x1e;
-        } else if (r == 0) {
-            M2C_FIELD(p, s32 *, 4) = 5;
-            v = 0xffff;
-        } else {
-            v = 1;
-        }
-    }
-    return v;
-}
 #pragma scheduling reset
 #pragma push
 #pragma global_optimizer off
@@ -15043,8 +15025,7 @@ case 0xEF:
  }
 }
 
-#pragma push
-#pragma opt_propagation off
+#pragma scheduling 750
 void fn_802FC898(void *arg0, void *arg1)
 {
   void *fn_802D5BC0(s32);
@@ -15270,7 +15251,7 @@ void fn_802FC898(void *arg0, void *arg1)
     }
   }
 }
-#pragma pop
+#pragma scheduling reset
 u8 fn_802FCEBC(u16 len, u8 *data, u8 unused) {
     extern const u8 lbl_803D7EE0[256];
     u8 fcs = 0xFF;
