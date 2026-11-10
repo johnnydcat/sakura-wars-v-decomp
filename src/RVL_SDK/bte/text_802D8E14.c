@@ -1961,10 +1961,10 @@ void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
 u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  BteResult0A24 fn_802E0A24(s32,M2C_UNK,M2C_UNK,M2C_UNK,u32*,s32);
  M2C_UNK memset(void*,s32,s32);
- u32 data[2]; u8 i; u32 bits=arg2; s32 second=arg1; s32 first=arg0; struct {s32 value;} result; u32 mask; u32 bit;
+ u32 data[2]; u8 i; u32 bits=arg2; s32 second=arg1; s32 first=arg0; u32 mask; u32 bit;
  i=0; memset(data,0,8);
- if(arg3!=0) { while(bits!=0 && i<0x17U) { mask=1<<i; if(bits&mask) { bits&=~mask; bit=lbl_803D7C60[i]; data[(bit>>5)&0xFF]|=1<<(bit-(bit&0x1FE0)); } i++; } }
- fn_802D70B0(); result.value=fn_802E0A24(first,0,0,0,data,second); fn_802D70C0(); return (u8)result.value==0;
+ if(arg3!=0) { for(; bits!=0 && i<0x17U; i++) { mask=1<<i; if(bits&mask) { bits&=~mask; bit=lbl_803D7C60[i]; data[(bit>>5)&0xFF]|=1<<(bit-(bit&0x1FE0)); } } }
+ fn_802D70B0(); first=fn_802E0A24(first,0,0,0,data,second); fn_802D70C0(); return (u8)first==0;
 }
 #pragma pop
 u8 fn_802DBCCC(s32 arg0) {
@@ -7688,7 +7688,7 @@ void fn_802EA154(void) {
 #pragma scheduling reset
 
 #pragma dont_inline off
-void fn_802EA2AC(u8 *arg0) {
+void fn_802EA2AC(Arg802EA2AC arg0) {
  u8 key[16];
  u8 addr[6];
  const u8 *type=arg0+22;
@@ -14037,7 +14037,7 @@ void fn_802FA0B8(void *arg0, void *arg1) {
     if (lbl_804DC788[0x414] >= 4) {
         fn_802D87A0((void *) 0x90003, lbl_8041F464, (u32) arg1);
     }
-    M2C_FIELD(arg0, u16 *, 0x6A) = M2C_FIELD(arg1, u8 *, 2) ? (u16)(M2C_FIELD(arg1, u16 *, 4) - 6) : 0x29A;
+    M2C_FIELD(arg0, u16 *, 0x6A) = M2C_FIELD(arg1, u8 *, 2) ? (s16)(M2C_FIELD(arg1, u16 *, 4) - 6) : 0x29A;
     M2C_FIELD(arg1, u8 *, 2) = 0;
     M2C_FIELD(arg1, u8 *, 0x20) = 0;
     M2C_FIELD(arg1, u8 *, 6) = 0;
