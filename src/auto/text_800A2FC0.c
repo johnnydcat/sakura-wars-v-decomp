@@ -1,30 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 typedef const void *Arg800B4E48T;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ResetMatrix800EC114(void) {
-    extern void *lbl_805709A0;
-    extern const f32 lbl_80572328;
-    M2C_UNK fn_80362950(void *);
-    s32 fn_80362980(void *);
-    M2C_UNK fn_8039E28C(...);
-    M2C_UNK fn_8039E338(void *, void *, void *);
-    s32 sp8[4];
-    void *m;
-    fn_80362950(lbl_805709A0);
-    fn_80362980(lbl_805709A0);
-    fn_8039E28C();
-    m = (void *) fn_80362980(lbl_805709A0);
-    M2C_FIELD(sp8, s32 *, 8) = 0;
-    sp8[0] = 0;
-    sp8[1] = 0;
-    sp8[3] = 0;
-    M2C_FIELD(sp8, f32 *, 8) = lbl_80572328;
-    fn_8039E338(m, m, sp8);
-}
-#pragma pop
 typedef const f32 F32_71F78;
 void fn_800C6094(void *);
 #pragma push
