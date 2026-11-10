@@ -8959,11 +8959,10 @@ u8 *base=lbl_80419158;
 s32 n; u8 count; u8 chunk; s32 bytes; s32 i; u32 address,remaining;
 if(arg0) {
 if((u32)lbl_805703D0==(u32)lbl_805703CC) {
-u8 *records;
 n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
 n=n<19?n:19;
-count=n; records=base+0x1A4; bytes=count*13; msg1[0]=count;
-memcpy(&msg1[1],&records[1],bytes);
+count=n; bytes=count*13; msg1[0]=count;
+{ u8 *records=base+0x1A4; memcpy(msg1+1,records+1,bytes); }
 lbl_805703C5+=count;
 fn_802D33E0((s32)(base+0x8C0));
 fn_802E223C(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650);
@@ -10344,17 +10343,16 @@ s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
  return 1;
 }
 
-static inline s32 ArchiveLower(s8 **strp, u8 *loc) {
+static inline s32 ArchiveLower(s32 ch, u8 *loc) {
     BOOL big = TRUE;
-    s32 ch = *(*strp)++;
     if ((u32)ch <= 0xFF) big = FALSE;
-    if (big) return ch;
-    return M2C_FIELD(loc, u8 **, 0x10)[ch];
+    if (!big) ch = M2C_FIELD(loc, u8 **, 0x10)[ch];
+    return ch;
 }
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
     while (*string) {
-        if (ArchiveLower(&string, loc) != ArchiveLower(&path, loc)) return FALSE;
+        if (ArchiveLower(*string++, loc) != ArchiveLower(*path++, loc)) return FALSE;
     }
     if (*path == '/' || *path == 0) return TRUE;
     return FALSE;
