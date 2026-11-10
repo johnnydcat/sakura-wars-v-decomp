@@ -2767,15 +2767,14 @@ static inline void ScaleVecB6B8(f32 *dst, const f32 *src, f32 s, f32 w) {
 void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
     f32 fn_80346AB0(f32 (*)[4]);
     extern const f32 lbl_80575908;
-    const f32 one = lbl_80575908;
-    f32 scale;
-    f32 x;
-    f32 y;
     f32 z;
+    f32 y;
+    f32 x;
+    f32 scale;
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        scale = one / fn_80346AB0(arg1);
+        scale = lbl_80575908 / fn_80346AB0(arg1);
         if (i == 1) {
             scale = -scale;
         }
@@ -2785,7 +2784,7 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
         arg0[i][0] = x;
         arg0[i][1] = y;
         arg0[i][2] = z;
-        arg0[i][3] = one;
+        arg0[i][3] = lbl_80575908;
     }
 }
 #pragma opt_lifetimes reset
@@ -4177,7 +4176,7 @@ void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma scheduling 750
+#pragma scheduling 603
 void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u16 *dst = (u16 *)arg0;
     u16 *a = (u16 *)arg1;
