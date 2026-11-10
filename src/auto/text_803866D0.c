@@ -1378,6 +1378,7 @@ void fn_80388134(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x18) = M2C_FIELD(arg1, f32 *, 0x8);
 }
 
+#pragma opt_propagation off
 void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
     extern f32 lbl_805758D0;
     f32 one = lbl_805758D0;
@@ -1389,6 +1390,7 @@ void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
     farg1 = one / farg1;
     M2C_FIELD(arg0, f32 *, 0x24) = farg1;
 }
+#pragma opt_propagation reset
 
 void fn_80388178(void *arg0, f32 farg0) {
     extern f32 lbl_805758D0;
@@ -7783,9 +7785,9 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     u32 c;
     f32 tmp;
     f32 t;
-    u8 *frame;
     f32 *uv;
     u8 *seq;
+    u8 *frame;
     u8 *node;
     u32 flags;
     u8 *anim;
@@ -16084,6 +16086,10 @@ s32 fn_803A62DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma opt_propagation off
+typedef struct { f32 r, g, b, a; } Col803A6394;
+static inline u32 PackColor803A6394(const Col803A6394 *c, f32 k) {
+    return ((((s32)(k * c->g) & 0xFF) << 8) | ((s32)(k * c->r) & 0xFF)) | (((s32)(k * c->a) << 24) | (((s32)(k * c->b) & 0xFF) << 16));
+}
 M2C_UNK fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
     extern const f32 lbl_80575C38;
     void fn_8039EBFC();
