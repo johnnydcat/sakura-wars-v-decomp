@@ -5,26 +5,16 @@ typedef struct Vec3_80200CD4 { s32 x,y,z; } Vec3_80200CD4;
 typedef struct InitState_80200CD4 {
 u8 pad0[8]; Vec3_80200CD4 a; u8 pad14[8]; Vec3_80200CD4 b; u8 pad28[8]; Vec3_80200CD4 c; u8 pad3C[8]; Vec3_80200CD4 d;
 } InitState_80200CD4;
-extern u8 lbl_8040A138[];
-extern Vec3_80200CD4 lbl_803C9750;
-static inline void CopyVec3_80200CD4(Vec3_80200CD4 *dst,const Vec3_80200CD4 *src) {
-s32 x=src->x,y=src->y,z=src->z;
-dst->y=y;dst->x=x;dst->z=z;
-}
+static InitState_80200CD4 lbl_8040A138;
+static u8 lbl_8040A138_pad[0x40];
+static Vec3_80200CD4 lbl_8040A188;
+static Vec3_80200CD4 lbl_8040A194;
+static Vec3_80200CD4 lbl_8040A1A0;
+extern const Vec3_80200CD4 lbl_803C9750;
 
-static inline void CopyVecs_80200CD4(InitState_80200CD4 *st,const Vec3_80200CD4 *a,const Vec3_80200CD4 *b,const Vec3_80200CD4 *c,const Vec3_80200CD4 *d) {
-st->a=*a;
-st->b=*b;
-st->c=*c;
-st->d=*d;
-}
-
-#pragma opt_common_subs off
-#pragma global_optimizer off
 void fn_80200CD4(void) {
-CopyVec3_80200CD4((Vec3_80200CD4*)(lbl_8040A138+8),(Vec3_80200CD4*)(lbl_8040A138+0x90));
-CopyVec3_80200CD4((Vec3_80200CD4*)(lbl_8040A138+0x1C),(Vec3_80200CD4*)(lbl_8040A138+0x9C));
-CopyVec3_80200CD4((Vec3_80200CD4*)(lbl_8040A138+0x30),(Vec3_80200CD4*)(lbl_8040A138+0xA8));
-CopyVec3_80200CD4((Vec3_80200CD4*)(lbl_8040A138+0x44),&lbl_803C9750);
+lbl_8040A138.a=lbl_8040A188;
+lbl_8040A138.b=lbl_8040A194;
+lbl_8040A138.c=lbl_8040A1A0;
+lbl_8040A138.d=lbl_803C9750;
 }
-#pragma opt_common_subs on
