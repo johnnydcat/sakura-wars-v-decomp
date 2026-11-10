@@ -14378,7 +14378,8 @@ void fn_801066FC(void *arg0, s32 arg1) {
 M2C_UNK fn_801BC2B8();
 s32 fn_801C113C(void *);
 extern s32 lbl_8056FFBC;
-extern f32 lbl_80572670, lbl_80572674, lbl_80572678, lbl_8057267C;
+extern f32 lbl_80572670, lbl_80572674, lbl_80572678;
+    extern F32_8057267C lbl_8057267C;
 void *p; void *q; u32 idle;
 fn_801BC2B8(arg0,arg1);
 if (arg1 == 0x10) {
