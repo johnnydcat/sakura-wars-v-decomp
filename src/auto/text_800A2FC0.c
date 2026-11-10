@@ -90,6 +90,8 @@ struct VObj10_800B14F4 {
 #pragma always_inline on
 static inline void VCall14_800B14F4(void *p) { ((VObj10_800B14F4 *)p)->v14(); }
 #pragma pop
+struct StateOwnerDD498;
+typedef void (StateOwnerDD498::*StateFnDD498)();
 #pragma cplusplus reset
 static inline void CopyStateC8A48(void *dst,const void *src) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(src,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(src,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
 static inline void CopyStateOffC8A48(void *dst,const u8 *base,s32 off) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(base+off,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(base+off,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
@@ -23885,7 +23887,7 @@ void fn_800DB770(void);
 u8 *data=(u8*)&lbl_803ED158; VObj10 *obj; void *p;
 switch(M2C_FIELD(arg0,s32*,0x4C)) {
 case 0: if(fn_800D62DC()==0) { M2C_FIELD(arg0,s32*,0x70)=fn_800D6754(); M2C_FIELD(arg0,s32*,0x4C)=100; } break;
-case 100: { Triple tmp1 = ((Triple*)data)[1]; fn_800D8064((s32)arg0,&tmp1,0); } M2C_FIELD(arg0,s32*,0x4C)++; break;
+case 100: { Triple tmp1 = LoadTriple((const Triple*)(data+0xC)); fn_800D8064((s32)arg0,&tmp1,0); } M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 101: if(!__ptmf_test((s32)arg0+0x50)) M2C_FIELD(arg0,s32*,0x4C)=200; break;
 case 200: fn_800C9F20(M2C_FIELD(arg0,void **,0x70),0,83); M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 201: switch(fn_800C9FA4(M2C_FIELD(arg0,void **,0x70))) { case 1: M2C_FIELD(arg0,s32*,0x4C)=300; break; case 2: M2C_FIELD(arg0,s32*,0x4C)=700; break; } break;
@@ -23897,7 +23899,7 @@ case 400: obj=M2C_FIELD(arg0,VObj10 **,0x74); if(obj) { obj->v11(); M2C_FIELD(ar
 case 401: if(!(M2C_FIELD(M2C_FIELD(arg0,VObj10 **,0x74),u32*,4)&0x80000000)) { switch(M2C_FIELD(M2C_FIELD(arg0,VObj10 **,0x74),s32*,0x74)) { case 1: M2C_FIELD(arg0,s32*,0x4C)=500; break; case 2: M2C_FIELD(arg0,s32*,0x4C)=600; break; case 3: M2C_FIELD(arg0,s32*,0x4C)=200; break; default: M2C_FIELD(arg0,s32*,0x4C)=300; break; } obj=M2C_FIELD(arg0,VObj10 **,0x74); if(obj) { obj->v11(); M2C_FIELD(arg0,VObj10 **,0x74)=0; } } break;
 case 500: fn_800C9F20(M2C_FIELD(arg0,void **,0x70),0,40); M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 501: switch(fn_800C9FA4(M2C_FIELD(arg0,void **,0x70))) { case 1: M2C_FIELD(arg0,s32*,0x4C)=600; break; case 2: M2C_FIELD(arg0,s32*,0x4C)=700; break; default: if(fn_8000C308()) M2C_FIELD(arg0,s32*,0x4C)=300; break; } break;
-case 600: { Triple tmp2 = ((Triple*)data)[2]; fn_800D8064((s32)arg0,&tmp2,0); } M2C_FIELD(arg0,s32*,0x4C)++; break;
+case 600: { Triple tmp2 = LoadTriple((const Triple*)(data+0x18)); fn_800D8064((s32)arg0,&tmp2,0); } M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 601: if(!__ptmf_test((s32)arg0+0x50)) { if(M2C_FIELD(arg0,s32*,0x64)==0) M2C_FIELD(arg0,s32*,0x4C)=900; else M2C_FIELD(arg0,s32*,0x4C)=800; } break;
 case 800: fn_800C9F20(M2C_FIELD(arg0,void **,0x70),0,84); M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 801: if(fn_800C9FA4(M2C_FIELD(arg0,void **,0x70))) { if(fn_800C9FA4(M2C_FIELD(arg0,void **,0x70))==1) M2C_FIELD(arg0,s32*,0x4C)=1000; else M2C_FIELD(arg0,s32*,0x4C)=200; } break;
@@ -23905,7 +23907,7 @@ case 900: fn_800C9F20(M2C_FIELD(arg0,void **,0x70),0,34); M2C_FIELD(arg0,s32*,0x
 case 901: if(fn_800C9FA4(M2C_FIELD(arg0,void **,0x70))) M2C_FIELD(arg0,s32*,0x4C)=1100; break;
 case 1000: fn_800C9F20(M2C_FIELD(arg0,void **,0x70),0,85); M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 1001: if(fn_800C9FA4(M2C_FIELD(arg0,void **,0x70))) M2C_FIELD(arg0,s32*,0x4C)=1200; break;
-case 1100: { Triple tmp3 = ((Triple*)data)[3]; fn_800D8064((s32)arg0,&tmp3,0); } M2C_FIELD(arg0,s32*,0x4C)++; break;
+case 1100: { Triple tmp3 = LoadTriple((const Triple*)(data+0x24)); fn_800D8064((s32)arg0,&tmp3,0); } M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 1101: if(!__ptmf_test((s32)arg0+0x50)) M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 1102: fn_800C9F20(M2C_FIELD(arg0,void **,0x70),0,35); M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 1103: if(fn_800C9FA4(M2C_FIELD(arg0,void **,0x70))) M2C_FIELD(arg0,s32*,0x4C)=1200; break;
