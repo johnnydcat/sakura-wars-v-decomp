@@ -158,7 +158,7 @@ static inline void InitExpUsedBlock(ExpBlock *block, u32 size, u32 direction, u3
  block->flags=flags.value;
 }
 extern void *BootInfo_805706F0;
-static M2C_UNK Control_804EF140[100];
+M2C_UNK Control_804EF140[100];
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
 typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
@@ -4550,6 +4550,8 @@ void fn_80340F00(s32 arg0) {
     s8 v;
     u16 n;
     u32 i;
+    f64 *q;
+    f64 avg3,avg2,avg1,avg0;
     void (*cb)(s32);
 
     p = ((Pad80340F00 *)lbl_804E8200)[arg0].data;
@@ -4716,14 +4718,16 @@ void fn_80340F00(s32 arg0) {
                 break;
             case 2:
                 if (M2C_FIELD(s, s8 *, 0x29) == 0) {
+                    q = lbl_804E9810;
                     n = ++lbl_80570678;
-                    lbl_804E9810[0] = ((s32)(n - 1) * lbl_804E9810[0] + M2C_FIELD(s, u16 *, 0x2A)) / n;
-                    lbl_804E9810[1] = ((s32)(n - 1) * lbl_804E9810[1] + M2C_FIELD(s, u16 *, 0x2C)) / n;
-                    lbl_804E9810[2] = ((s32)(n - 1) * lbl_804E9810[2] + M2C_FIELD(s, u16 *, 0x2E)) / n;
-                    lbl_804E9810[3] = ((s32)(n - 1) * lbl_804E9810[3] + M2C_FIELD(s, u16 *, 0x30)) / n;
+                    avg3=q[3];avg2=q[2];avg1=q[1];avg0=q[0];
+                    q[0] = ((s32)(n - 1) * avg0 + M2C_FIELD(s, u16 *, 0x2A)) / n;
+                    q[1] = ((s32)(n - 1) * avg1 + M2C_FIELD(s, u16 *, 0x2C)) / n;
+                    q[2] = ((s32)(n - 1) * avg2 + M2C_FIELD(s, u16 *, 0x2E)) / n;
+                    q[3] = ((s32)(n - 1) * avg3 + M2C_FIELD(s, u16 *, 0x30)) / n;
                     if ((f32)n > lbl_8056F890) {
                         lbl_8057067A = 3;
-                        fn_802BF470(lbl_804E9810, 4);
+                        fn_802BF470(q, 4);
                     }
                 }
                 break;
