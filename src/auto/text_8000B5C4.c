@@ -35125,8 +35125,6 @@ return arg0;
 }
 M2C_FIELD(arg0,u32*,0)|=0x40000000;return arg0;
 }
-
-#pragma opt_lifetimes reset
 #pragma dont_inline reset
 
 void *fn_80058688(void *arg0, s32 arg1) {
