@@ -342,6 +342,17 @@ static inline void *Actor_SubResource(void *p, s32 id) {
     }
     return result;
 }
+static inline void Actor_SpawnAt(void *actor, void *res, s32 flags, f32 *mtx) {
+    void *fn_801B3700(void *, void *, s32, s32);
+    void fn_801B3040(void *, s32, s32);
+    M2C_UNK fn_8039E270(void *, s32);
+    void *p = fn_801B3700(actor, res, -1, 0);
+    if (p != NULL) {
+        fn_801B3040(p, M2C_FIELD(actor, s32 *, 0x90), flags);
+        fn_8039E270((u8 *) p + 0x114, (s32) mtx);
+        M2C_FIELD(p, u32 *, 0xE8) |= 3;
+    }
+}
 #pragma global_optimizer off
 static inline u32 *ActorTargetCount96AF4(void *p) { return (u32*)((u8*)p+0xBB0); }
 static inline void ActorTargetStorage96AF4(void *p,u32 **count,void ***list) { *count=(u32*)((u8*)p+0xBB0);*list=(void**)((u8*)p+0xBB4); }
@@ -9864,19 +9875,13 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 #pragma opt_propagation off
 void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 fn_8019F284(void *, s32);
-    s32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, void *, s32, s32);
     void fn_801B3040(void *, s32, s32);
     M2C_UNK fn_8036AFF0(void *, void *, s32);
     M2C_UNK fn_8039E414(void *, void *);
     extern s32 lbl_8056FF50;
     f32 sp8[12];
-    void *entry;
-    void *table;
-    void *p;
     void *child;
-    u32 index;
-    s32 id;
     s32 type;
     void *temp;
 
@@ -9884,27 +9889,7 @@ void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     if (temp == NULL || (type = M2C_FIELD(temp, s32 *, 0x94)) == 6 || type == 0xC356) {
         return;
     }
-    id = M2C_FIELD(lbl_8056FF50, s32 *, 0x60) != 0 ? 0xD : 0xB;
-    if (M2C_FIELD(temp, void **, 0x21C) == NULL) {
-        arg1 = 0;
-    } else {
-        index = fn_801B2D10(temp, id);
-        table = M2C_FIELD(temp, void **, 0x21C);
-        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
-            entry = NULL;
-        } else {
-            entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 0xC;
-        }
-        if (entry != NULL) {
-            if (M2C_FIELD(entry, u8 *, 9) == 0) {
-                arg1 = 0;
-            } else {
-                arg1 = M2C_FIELD(entry, s32 *, 4);
-            }
-        } else {
-            arg1 = 0;
-        }
-    }
+    arg1 = (s32) Actor_SubResource(temp, M2C_FIELD(lbl_8056FF50, s32 *, 0x60) != 0 ? 0xD : 0xB);
     child = M2C_FIELD(temp, void **, 0x1A8);
     if (child != NULL) {
         fn_8036AFF0(child, sp8, arg3);
@@ -9918,13 +9903,13 @@ void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    p = fn_801B3700(temp, (void *) arg1, -1, 0);
-    if (p == NULL) {
+    arg1 = (s32) fn_801B3700(temp, (void *) arg1, -1, 0);
+    if (arg1 == 0) {
         return;
     }
-    fn_801B3040(p, M2C_FIELD(temp, s32 *, 0x90), arg3);
-    fn_8039E270((u8 *) p + 0x114, (s32) sp8);
-    M2C_FIELD(p, u32 *, 0xE8) |= 3;
+    fn_801B3040((void *) arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
+    fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
+    M2C_FIELD(arg1, u32 *, 0xE8) |= 3;
 }
 #pragma pop
 
@@ -13632,17 +13617,19 @@ void fn_8019F9F4(u8 *p)
   s32 i;
   fn_8000FC28();
   z = lbl_80573528;
-  for (i = 0, limit = 65536; i < 4; i++, p += 0x14)
+  i = 0;
+  limit = 65536;
+  for (; i < 4; i++)
   {
     u32 color = M2C_FIELD(p, u32 *, 0x44);
-    s32 mode;
-    void *ctx;
-    u32 old;
     if (color >> 24)
     {
       DrawQuad v;
       f32 rect[4];
       f32 left, top, bottom, right;
+      s32 mode;
+      void *ctx;
+      u32 old;
       fn_8000FB90(i);
       ctx = (void *) lbl_805709A0;
       fn_800B3E2C(rect, M2C_FIELD(ctx, s32 *, 0x28));
@@ -13694,6 +13681,7 @@ void fn_8019F9F4(u8 *p)
         M2C_FIELD((M2C_FIELD(ctx, void **, 0x120)), u16 *, 0x42) = old & (limit - 1);
       }
     }
+    p += 0x14;
   }
   fn_8000FC40();
 }
