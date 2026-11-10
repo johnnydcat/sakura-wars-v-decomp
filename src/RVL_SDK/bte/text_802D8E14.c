@@ -7792,7 +7792,7 @@ fn_802F16D4(arg1,p+0x24);
 #pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
-#pragma scheduling 7400
+#pragma scheduling 7450
 void fn_802EA740(u16 arg0, s32 arg1) {
   M2C_UNK fn_802D5CB0(s32);
   void *fn_802D6360(void *);
@@ -12282,11 +12282,11 @@ fn_802F3974(arg0,0,packet);
 void fn_802F6508(void *arg0, s32 arg1, Arg6508P arg2, Arg6508L arg3) {
 void fn_802F3974(void*,s32,void*); void *fn_802F5644(u16,s32,s32,s32);
 u16 max; u8 *p,*out; s32 i;
-if(M2C_FIELD(lbl_804D89B0,u16*,0x7e)<0x294) max=M2C_FIELD(lbl_804D89B0,u16*,0x7c); else max=0x294;
+max=M2C_FIELD(lbl_804D89B0,u16*,0x7e)<0x294 ? M2C_FIELD(lbl_804D89B0,u16*,0x7c):0x294;
 if((u32)arg3>(u16)(max-12))arg3=0;
 p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),arg3,9,arg1);
-if(!p){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB44);}
-else {out=p+0x14;if(arg3){for(i=0;i<arg3;i++)*out++=arg2[i];} fn_802F3974(arg0,0,p);}
+if(!p){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB44);return;}
+out=p+0x14;if(arg3){for(i=0;i<arg3;i++)*out++=arg2[i];} fn_802F3974(arg0,0,p);
 }
 #pragma scheduling reset
 #pragma pop
@@ -12349,7 +12349,8 @@ void fn_802F6854(void *arg0) {
     void fn_802D8D90(void *, s16, s32);
     u8 *p = M2C_FIELD(arg0, u8 **, 0x10);
     u8 *q;
-    u32 v;
+    u16 v;
+    u8 r;
     void *zero;
 
     if (M2C_FIELD(arg0, u8 *, 0) == 0) return;
@@ -12386,18 +12387,18 @@ void fn_802F6854(void *arg0) {
     if (M2C_FIELD(p, u8 *, 0) != 0 && M2C_FIELD(p, s32 *, 4) == 4 && M2C_FIELD(p, u8 **, 8) == 0) {
         v = M2C_FIELD(p, u16 *, 0x58);
         if (v == 0) {
-            v = fn_802E822C(M2C_FIELD(p, u16 *, 0x28), 0x13);
-            if ((u8)v == 1) {
+            r = (u8)fn_802E822C(M2C_FIELD(p, u16 *, 0x28), 0x13);
+            if (r == 1) {
                 M2C_FIELD(p, s32 *, 4) = 5;
                 v = 0x1e;
-            } else if ((u8)v == 0) {
+            } else if (r == 0) {
                 M2C_FIELD(p, s32 *, 4) = 5;
                 v = 0xffff;
             } else {
                 v = 1;
             }
         }
-        if ((u16)v != 0xffff) fn_802D8D90(p + 0x10, 2, (u16)v);
+        if (v != 0xffff) fn_802D8D90(p + 0x10, 2, v);
     }
 }
 #pragma pop
