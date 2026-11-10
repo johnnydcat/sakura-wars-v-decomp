@@ -33722,7 +33722,6 @@ extern "C" void fn_800E8A3C(void *arg0) {
 
 #pragma push
 #pragma optimize_for_size on
-#pragma scheduling 604
 extern "C" void fn_800E8B40(PotPage *arg0)
 {
   void *fn_8001BB14(s32);
