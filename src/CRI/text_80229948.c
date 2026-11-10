@@ -31537,7 +31537,7 @@ s32 fn_802704B0(void *arg0,s32 arg1,s32 arg2,s32 arg3){
  ((void (*)(void*,s32,s32,s32*))(*obj)[6])(obj,arg3,arg2,range);
  ((void (*)(void*,s32,s32*))(*obj)[8])(obj,opposite,range);
  if(range[1]<arg2){
- left=arg2-range[1];opposite=arg3==0;
+ opposite=arg3==0;left=arg2-range[1];
  ((void (*)(void*,s32,s32,s32*))(*obj)[6])(obj,arg3,left,extra);
  ((void (*)(void*,s32,s32*))(*obj)[8])(obj,opposite,extra);
  if(extra[1]<left)result=fn_80272BE8((s32)arg0,0xFF00040B);
