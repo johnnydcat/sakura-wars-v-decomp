@@ -4063,6 +4063,7 @@ s32 fn_802E13A0(u8 arg0,u8 arg1) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma scheduling 602
 void fn_802E1490(void *arg0) {
 void *fn_802D5BC0(s32);
 void fn_802D8D90(void *,s16,s32);
@@ -4089,11 +4090,11 @@ case 0:
 lbl_804D8ED8[0x64E]=0; lbl_804D8ED8[0x64F]=5;
 fn_802D8D90(lbl_804D8ED8+0x574,1,4); fn_802ECB20(); break;
 case 1:
-count=4;
-lbl_804D8ED8[0x64F]=count;
 lbl_804D8ED8[0x64E]=2;
-if(lbl_804D8ED8[0x64E]==0) {
-lbl_804D8ED8[0x64F]=0; lbl_804D8ED8[0x64E]=0;
+lbl_804D8ED8[0x64F]=4;
+count=4;
+if(count==0) {
+lbl_804D8ED8[0x64F]=4; lbl_804D8ED8[0x64E]=4;
 fn_802D8D90(lbl_804D8ED8+0x574,1,4); fn_802ECB20();
 } else {
 fn_802D8D90(lbl_804D8ED8+0x574,1,1);
@@ -4117,7 +4118,8 @@ fn_802ED07C(p,name);
 fn_802E6288(lbl_804D8ED8[0x20],lbl_804D8ED8+0x22,lbl_804D8ED8[0x21]);
 break;
 case 2:
-count=lbl_804D8ED8[0x64F]-1;
+count=lbl_804D8ED8[0x64F];
+count=count-1;
 lbl_804D8ED8[0x64F]=count;
 if((u8)count==0) {
 lbl_804D8ED8[0x64E]=0; lbl_804D8ED8[0x64F]=5;
@@ -4128,7 +4130,8 @@ p=fn_802D5BC0(2); if(p) fn_802ED698(p);
 }
 break;
 case 3:
-count=lbl_804D8ED8[0x64F]-1;
+count=lbl_804D8ED8[0x64F];
+count=count-1;
 lbl_804D8ED8[0x64F]=count;
 if((u8)count==0) {
 lbl_804D8ED8[0x64E]=0; lbl_804D8ED8[0x64F]=5;
@@ -17681,6 +17684,8 @@ void fn_802E7454(s32 arg0) {
 }
 
 #pragma opt_common_subs off
+#pragma push
+#pragma global_optimizer on
 void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
 {
   extern u8 lbl_804D8ED8[];
@@ -17776,7 +17781,7 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
   if (p[0x7F] == 3)
   {
     p[0x7F] = 0;
-    if (arg2)
+    if (arg2 != p[0x7F])
     {
       done = *((void (**)(void *, void *, u8)) (p + 4));
       if (done)
@@ -17800,6 +17805,7 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
     }
   }
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
