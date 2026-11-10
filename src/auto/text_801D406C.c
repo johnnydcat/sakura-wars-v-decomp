@@ -16,7 +16,7 @@ typedef struct Heap801D406C {
     u32 unkC;
 } Heap801D406C;
 
-extern Heap801D406C lbl_8044B838;
+extern volatile Heap801D406C lbl_8044B838;
 extern Vec3 lbl_803C9750;
 
 static Entry801D406C lbl_80407678[6] = { { { 1 } } };
