@@ -10457,7 +10457,7 @@ s32 dst=out;
     s32 i;
     u32 a;
     u32 c;
-    for (i = 0; i != 2; i++) {
+    for (i = 0; i < 2; i++) {
         c = colors[0];
         if (c != 0xFFFFFFFF) {
             a = M2C_FIELD(dst, u32 *, 0x74);
@@ -10563,6 +10563,8 @@ s32 dst=out;
     }
 }
 #pragma global_optimizer reset
+#pragma opt_common_subs reset
+#pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
