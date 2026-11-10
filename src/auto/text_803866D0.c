@@ -3635,7 +3635,7 @@ M2C_UNK fn_8038D328(ObjRef arg0, ObjRef arg1, f32 farg0) {
 void fn_8038D420(void * const *arg0, s32 arg1, s32 arg2) {
 void fn_8038E668(u16 *, u16 *, s32);
 void fn_8038E8B8(s32,s32,s32,s32,s32,s32 *);
-M2C_UNK fn_8038D124(void *,void *,void *,s32);
+Ret8038D124 fn_8038D124(void *,void *,void *,s32);
 void fn_8039E2A8(s32,s32,s32);
 extern u8 lbl_8056EA30[48];
 s32 mtx[12]; u8 *end; u8 *buf; s32 idx; s32 n; void *p;
