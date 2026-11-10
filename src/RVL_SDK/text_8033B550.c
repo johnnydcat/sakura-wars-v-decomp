@@ -12,7 +12,7 @@ u8 lbl_804E8200[0x15E0];
 #pragma pool_data on
 static M2C_UNK Control_804EF140[100];
 static u8 ConfBuf_804EF2E0[0x4000] __attribute__((aligned(32)));
-static u8 lbl_804F32E0[0x4000] __attribute__((aligned(32)));
+static u8 lbl_804F32E0[0x4000] __attribute__((aligned(32))) = {0};
 #pragma pop
 typedef struct WpadWork803407D0 { u8 ch[4][0x578]; f32 mtx[12]; f64 a[4]; f64 b[4]; } WpadWork803407D0;
 #pragma push
