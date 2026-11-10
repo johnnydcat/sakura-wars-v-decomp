@@ -6082,7 +6082,7 @@ ColorVertex v[4];
 s32 info[8];
 f32 width=lbl_80571D50;
 void *mgr=lbl_805709A0;
-f32 used,ratio,x=ax,y=ay,left;
+f32 denom,used,ratio,x=ax,y=ay,left;
 u32 color,i;
 if(arg0) {
 fn_8000FC28(); fn_8000FCF8(); fn_8037D40C(arg0,info,0);
@@ -6093,8 +6093,8 @@ fn_80362BB0(mgr); M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=0xffff;
 fn_80362980(mgr); fn_8039E28C(); fn_80360E3C(); fn_80360E18(10);
 fn_8039F0F0(lbl_803B9118,(s8)arg1,x-lbl_80571D50,lbl_80571D58+y);
 fn_80360EA0(); fn_8036E2B0(); fn_8036E4CC(4,0);
-used=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5])/used;
-used=fn_80381588(info[0]); used=fn_80381588(info[2])/used;
+denom=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5])/denom;
+denom=fn_80381588(info[0]); used=fn_80381588(info[2])/denom;
 v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D54;
 v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D54;
 v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*ratio; v[2].z=lbl_80571D54;
@@ -18050,11 +18050,11 @@ extern "C" void fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *elem;
     s32 flag27, flag26;
     u32 j;
-    u32 pairOff;
     u32 v;
     s32 k, n;
     void *item;
     void *root;
+    u32 pairOff;
 
     if (M2C_FIELD(arg0, void **, 0x14)) {
         fn_8037EEDC((s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x20), 0,
@@ -33722,6 +33722,7 @@ extern "C" void fn_800E8A3C(void *arg0) {
 
 #pragma push
 #pragma optimize_for_size on
+#pragma scheduling 604
 extern "C" void fn_800E8B40(PotPage *arg0)
 {
   void *fn_8001BB14(s32);
