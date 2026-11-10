@@ -940,6 +940,13 @@ void fn_80386C4C(Color4f *arg0, s32 width, s32 height, f32 x, f32 y) {
 }
 
 #pragma fp_contract off
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline off
+static inline void DrawColorRect(const Color4f *c, s32 w, s32 h, f32 x, f32 y) {
+    Color4f t = *c;
+    fn_80386AB4(&t, w, h, x, y);
+}
 s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
 M2C_UNK fn_802158B4();
 M2C_UNK fn_80312C50(s32,s32,s32,s32,s32,s32); M2C_UNK fn_80312EA0(u8);
