@@ -8806,7 +8806,6 @@ static inline f32 CriDot32(const f32 *a, const f32 *b) {
 #pragma pop
 #pragma push
 #pragma sdata_threshold 0
-#pragma scheduling 7400
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *lo = out;
     f32 *base = c;
