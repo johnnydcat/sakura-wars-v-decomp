@@ -25414,6 +25414,8 @@ void fn_8025BEC4(void) {
 
 extern s16 lbl_804728A8[128];
 extern s16 lbl_804729B0[32];
+#pragma use_lmw_stmw on
+#pragma opt_common_subs off
 void fn_8025C00C(void) {
     s16 *p = lbl_804728A8;
     s16 *q;
