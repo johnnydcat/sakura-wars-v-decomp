@@ -22,7 +22,6 @@ typedef union {
     struct { s32 hi; s32 lo; } i;
 } Word;
 typedef struct { s32 hi; s32 lo; } Pair;
-typedef struct { const u8 *p; } MsgPtr80208E28;
 static inline Word *SetWordValue(Word *dst, Word src) {
     *dst = src;
     return dst;
