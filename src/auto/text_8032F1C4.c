@@ -631,6 +631,7 @@ extern "C" void fn_8032FA10(void *arg0) {
     s32 sp8;
     void *o;
     u8 *s;
+    s32 *p;
 #define INIT(sp) \
     if ((s8) s[0] == 0) { \
         M2C_FIELD(s, s32 *, 4) = 0; \
@@ -662,7 +663,8 @@ extern "C" void fn_8032FA10(void *arg0) {
 
     s = lbl_804E73E0;
     M2C_FIELD(s + 8, s32 *, 0) = 0xFF;
-    M2C_FIELD(s + 8, s32 *, 4) = 0;
+    p = (s32 *)(s + 8);
+    M2C_FIELD(p, s32 *, 4) = 0;
     if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
         sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
         sp1C = M2C_FIELD(arg0, s32 *, 4);
@@ -882,13 +884,12 @@ extern "C" void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     M2C_UNK fn_80314D70(void *, u32, s32, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80314FD0(void *, s32, s32, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, f32);
     M2C_UNK fn_80315350(void *, M2C_UNK);
-    typedef TexKeyFields TexKey;
     extern TexKeyFields lbl_804E73E8;
     typedef volatile union { f32 f; u32 u; u16 h; } Fifo;
     Fifo *fifo = (Fifo *)0xCC008000;
-    TexKey key;
+    TexKeyFields key;
     u8 texobj[0x20];
-    u32 w, h;
+    u8 w, h;
     u16 s0, t0, s1, t1;
     f32 x2, y2;
     s32 changed;
@@ -1365,19 +1366,21 @@ void fn_803318A0(void *arg0, s8 arg1) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s8 *, 1) = arg1;
 }
 
+static inline s8 SignByte803318B0(u8 value) {
+    return (s8) value;
+}
+
 #pragma cplusplus on
 #pragma push
 #pragma global_optimizer off
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
     u8 s[3];
     u32 v;
-    u8 b;
 
     v = arg0->slot17();
     *(u16 *) s = v >> 16;
-    b = v >> 8;
-    s[2] = b;
-    return (s8) b;
+    s[2] = v >> 8;
+    return SignByte803318B0(v >> 8);
 }
 #pragma pop
 #pragma cplusplus reset
@@ -1599,17 +1602,16 @@ s32 temp_r31, temp_r4;
 void *temp_r30;
 void *r29;
 void *r31;
-void *r30;
 switch (type) {
 case 10:
-r30 = arg3[0];
-rect[2] = fn_80330A70(r30);
-rect[1] = fn_80330A80(r30);
+temp_r30 = arg3[0];
+rect[2] = fn_80330A70(temp_r30);
+rect[1] = fn_80330A80(temp_r30);
 r31 = arg3[0];
 f30 = ((f32 *)arg3)[2];
 fn_80330A20(r31, f30, fn_80330A80(r31) + fn_803328C0(r31));
-rect[0] = fn_80330A70(r30);
-f0 = fn_80330A80(r30) + fn_803307E0(arg3[0]);
+rect[0] = fn_80330A70(temp_r30);
+f0 = fn_80330A80(temp_r30) + fn_803307E0(arg3[0]);
 f6 = rect[1];
 f7 = rect[0];
 f5 = rect[2];
@@ -1757,6 +1759,7 @@ s32 fn_80332250(M2C_UNK arg0, s32 arg1, void *arg2) {
 #pragma dont_inline off
 
 #pragma dont_inline on
+f32 __fsel(f32, f32, f32);
 s32 fn_803323B0(void *arg0, f32 *rect, s32 type, void **arg3) {
 f32 fn_80330770(void *);
 f32 fn_803307E0(void *);
@@ -1768,16 +1771,17 @@ s32 temp_r31, temp_r4;
 void *temp_r30;
 void *r29;
 void *r31;
+void *r30;
 switch (type) {
 case 10:
-temp_r30 = arg3[0];
-rect[2] = fn_80330A70(temp_r30);
-rect[1] = fn_80330A80(temp_r30);
+r30 = arg3[0];
+rect[2] = fn_80330A70(r30);
+rect[1] = fn_80330A80(r30);
 r31 = arg3[0];
 f30 = ((f32 *)arg3)[2];
 fn_80330A20(r31, f30, fn_80330A80(r31) + fn_80335280(r31));
-rect[0] = fn_80330A70(temp_r30);
-f0 = fn_80330A80(temp_r30) + fn_803307E0(arg3[0]);
+rect[0] = fn_80330A70(r30);
+f0 = fn_80330A80(r30) + fn_803307E0(arg3[0]);
 f6 = rect[1];
 f7 = rect[0];
 f5 = rect[2];
