@@ -45473,6 +45473,21 @@ struct TileSphere {
     TileVec c;
     f32 r;
 };
+struct TileActor {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual s32 v20(void *obj, s32 kind); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual s32 v30(s32 a, s32 b); virtual void v31();
+    virtual s32 v32(s32 a, s32 b); virtual s32 v33(s32 a, s32 b, s32 c); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual s32 v43(void *obj);
+    virtual void v44(); virtual void v45(); virtual void v46(); virtual s32 v47(s32 a, s32 b);
+};
 inline TileVec TileVecAdd(const TileVec &a, const TileVec &b) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     TileVec r;
@@ -45506,7 +45521,7 @@ inline void TileVecSetFlat(TileVec &d, const TileVec &s, f32 y) {
 #pragma cplusplus on
 extern "C" void fn_80144624(void *arg0, void *arg1){
 s32 fn_80142D30(void*,s16,s32);
-void fn_80142AF8(void*,void*,s32,s32,s32);
+void fn_80142AF8(void*,void*,s16,s32,s32);
 s32 fn_80145118(const void*,s16,s16,s16,s16,s32);
 s32 fn_8014525C(void*,s32,s32,s32,s32,s32);
 f32 fn_8039DF18(f32);
@@ -45530,7 +45545,7 @@ TileVec pos;
 TileCapsule buf;
 void *ctl;
 void **n;
-s16 nx,ny;
+s32 nx,ny;
 TileCapsule *cam;
 TileSphere v;
 TileVec o;
@@ -45538,7 +45553,6 @@ void *p;
 u32 mask;
 TileCapsule box;
 TileCapsule seg;
-TileVec t;
 s32 saved,va,vb,vc,k;
 void *r;
 u8 *ob;
@@ -45578,16 +45592,16 @@ M2C_FIELD(r29,u32*,4)|=0x0C000000;
 nx=r25+(s16)-((r22>>2)&1)+(s16)((r22>>3)&1);
 ny=r24+(s16)-(r22&1)+(s16)((r22>>1)&1);
 cam=(TileCapsule*)((u8*)M2C_FIELD(M2C_FIELD(arg0,void**,0x38),void**,0x238)+0x294);
-v.c=TileVecScale(TileVecAdd(cam->a,cam->b),lbl_80572ED0);
+TileVecSet(v.c,TileVecScale(TileVecAdd(cam->a,cam->b),lbl_80572ED0));
 if(!M2C_FIELD(M2C_FIELD(arg0,void**,0x34),s32*,0x7C))v.r=cam->r;
 else v.r=lbl_80572ED0*TileVecLen(TileVecSub(cam->b,cam->a))+cam->r;
-if(nx==M2C_FIELD(arg0,s16*,0x40)&&ny==M2C_FIELD(arg0,s16*,0x42)){
-buf.a=TileVecAdd(v.c,*(TileVec*)((u8*)M2C_FIELD(arg0,void**,0x38)+0xBC));
+if((s16)nx==M2C_FIELD(arg0,s16*,0x40)&&(s16)ny==M2C_FIELD(arg0,s16*,0x42)){
+TileVecSet(buf.a,TileVecAdd(v.c,*(TileVec*)((u8*)M2C_FIELD(arg0,void**,0x38)+0xBC)));
 }else{
-fn_80142AF8(M2C_FIELD(arg0,void**,0x34),&o,nx,ny,M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x45C));
-buf.a=TileVecAdd(v.c,o);
+fn_80142AF8(M2C_FIELD(arg0,void**,0x34),&o,nx,(s16)ny,M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x45C));
+TileVecSet(buf.a,TileVecAdd(v.c,o));
 }
-buf.b=TileVecAdd(v.c,pos);
+TileVecSet(buf.b,TileVecAdd(v.c,pos));
 buf.r=v.r;
 if(fn_8014525C(arg0,r25,r24,M2C_FIELD(arg0,s16*,0x3C),M2C_FIELD(arg0,s16*,0x3E),(s32)&buf))
 M2C_FIELD(r29,u32*,4)|=0x0C000000;
@@ -45624,10 +45638,8 @@ if(M2C_FIELD(ob,s8*,0x84)==2&&(M2C_FIELD(ob,u32*,0x78)>>24)==mask){
 box=*(TileCapsule*)ob;
 box.a.y=lbl_80572ED8;box.b.y=lbl_80572ED8;
 cam=(TileCapsule*)((u8*)M2C_FIELD(M2C_FIELD(arg0,void**,0x38),void**,0x238)+0x294);
-t=TileVecAdd(cam->a,pos);
-seg.a.x=t.x;seg.a.z=t.z;seg.a.w=t.w;seg.a.y=lbl_80572ED8;
-t=TileVecAdd(cam->b,pos);
-seg.b.x=t.x;seg.b.z=t.z;seg.b.w=t.w;seg.b.y=lbl_80572ED8;
+TileVecSetFlat(seg.a,TileVecAdd(cam->a,pos),lbl_80572ED8);
+TileVecSetFlat(seg.b,TileVecAdd(cam->b,pos),lbl_80572ED8);
 seg.r=lbl_80572EDC*cam->r;
 if(fn_803767F0(&box,(s32)&seg)){fn_801C7B98(ctl,r25,r24,10000);break;}
 }
