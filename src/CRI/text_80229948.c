@@ -738,10 +738,7 @@ extern s32 lbl_804124B0[];
 #pragma always_inline on
 static inline f64 CriIntToDouble8026B944(s32 value) {
     extern const f64 lbl_803D1648[];
-    CriIntFloat80231BE4 number;
-    number.words[0] = 0x43300000;
-    number.words[1] = (u32)value ^ 0x80000000;
-    return number.d - lbl_803D1648[13];
+    return *(const f64 *)(u32[2]){0x43300000u, (u32)value ^ 0x80000000u} - lbl_803D1648[13];
 }
 static inline s32 CriFloorCoefficient(f64 x) { if (CriIntToDouble8026B944((s32)x) > x) return (s32)x-1; return (s32)x; }
 static inline s32 CriFloorPlain8026B944(f64 x) { if ((f64)(s32)x > x) return (s32)x-1; return (s32)x; }
@@ -8003,11 +8000,12 @@ return value;
 #pragma use_lmw_stmw on
 void fn_802364F4(void *arg0) {
  s32 fn_802335FC();
- u16 *src=M2C_FIELD(arg0,u16 **,0x48);
- struct {u16 *value;} left; u16 *right;
+ struct {u16 *value;} src;
+ u16 *left,*right;
  s32 offset;
  u16 *base;
  s32 i,n;
+ src.value=M2C_FIELD(arg0,u16 **,0x48);
  if(M2C_FIELD(arg0,s32 *,4)==1 && fn_802335FC(M2C_FIELD(arg0,s32 *,8))==0){
  ((void (*)(s32,void *,void *,void *))M2C_FIELD(arg0,void **,0x78))(M2C_FIELD(arg0,s32 *,0x7C),&((s32 *)arg0)[26],&((s32 *)arg0)[27],&((s32 *)arg0)[28]);
  offset=M2C_FIELD(arg0,s32 *,0x68);
@@ -8015,12 +8013,12 @@ void fn_802364F4(void *arg0) {
  if(n>M2C_FIELD(arg0,s32 *,0x6C)) n=M2C_FIELD(arg0,s32 *,0x6C);
  if(n>M2C_FIELD(arg0,s32 *,0x4C)) n=M2C_FIELD(arg0,s32 *,0x4C);
  base=M2C_FIELD(arg0,u16 **,0x5C);
- left.value=base+offset;
+ left=base+offset;
  if(M2C_FIELD(arg0,s8 *,0xE)==2){
  right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset);
- for(i=0;i<n;i++){left.value[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
+ for(i=0;i<n;i++){left[i]=((src.value[i*2]&0xFF)<<8)|((src.value[i*2]>>8)&0xFF);right[i]=((src.value[i*2+1]&0xFF)<<8)|((src.value[i*2+1]>>8)&0xFF);}
  }else{
- for(i=0;i<n;i++) left.value[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
+ for(i=0;i<n;i++) left[i]=((src.value[i]&0xFF)<<8)|((src.value[i]>>8)&0xFF);
  }
  { s32 bytes=n*2; s32 channels=M2C_FIELD(arg0,s8 *,0xE); M2C_FIELD(arg0,s32 *,0x90)=n; bytes = (u32)channels * (u32)bytes; M2C_FIELD(arg0,s32 *,4)=2; M2C_FIELD(arg0,s32 *,0x94)=bytes; }
  }
@@ -22213,14 +22211,14 @@ void fn_802864A0(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
 u8 *perm;
-u8 *work;
+struct { u8 *p; } scratch;
 s8 *ip;
 s8 *t1;
 s8 *t2;
 s32 off;
 struct { s32 n; } index;
 s32 j;
-work=lbl_80471DA8;
+scratch.p=lbl_80471DA8;
 perm=lbl_803D1258;
 for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
 ip=tbl;
@@ -22229,21 +22227,21 @@ t2=(s8*)(perm+0x60);
 off=0;
 for(index.n=0;index.n<8;index.n++) {
 u8 *dst=(u8*)(arg0+off);
-dst[0x1120]=tbl[t1[0]]; work[ip[0]]=t2[0];
-dst[0x1121]=tbl[t1[1]]; work[ip[1]]=t2[1];
-dst[0x1122]=tbl[t1[2]]; work[ip[2]]=t2[2];
-dst[0x1123]=tbl[t1[3]]; work[ip[3]]=t2[3];
-dst[0x1124]=tbl[t1[4]]; work[ip[4]]=t2[4];
-dst[0x1125]=tbl[t1[5]]; work[ip[5]]=t2[5];
-dst[0x1126]=tbl[t1[6]]; work[ip[6]]=t2[6];
-dst[0x1127]=tbl[t1[7]]; work[ip[7]]=t2[7];
+dst[0x1120]=tbl[t1[0]]; scratch.p[ip[0]]=t2[0];
+dst[0x1121]=tbl[t1[1]]; scratch.p[ip[1]]=t2[1];
+dst[0x1122]=tbl[t1[2]]; scratch.p[ip[2]]=t2[2];
+dst[0x1123]=tbl[t1[3]]; scratch.p[ip[3]]=t2[3];
+dst[0x1124]=tbl[t1[4]]; scratch.p[ip[4]]=t2[4];
+dst[0x1125]=tbl[t1[5]]; scratch.p[ip[5]]=t2[5];
+dst[0x1126]=tbl[t1[6]]; scratch.p[ip[6]]=t2[6];
+dst[0x1127]=tbl[t1[7]]; scratch.p[ip[7]]=t2[7];
 off+=8;
 ip+=8;
 t1+=8;
 t2+=8;
 }
-M2C_FIELD(work+0x40,u8**,8)=(u8*)arg0+0x1120;
-M2C_FIELD(work+0x4C,u8**,8)=work;
+M2C_FIELD(scratch.p+0x40,u8**,8)=(u8*)arg0+0x1120;
+M2C_FIELD(scratch.p+0x4C,u8**,8)=scratch.p;
 fn_802864A0((s32*)((u8*)arg0+0x1100),(s32*)perm,8);
 memcpy((u8*)arg0+0x11E0,perm+0xA0,0x20);
 M2C_FIELD(arg0,s32*,0x1200)=lbl_804739F8-0x10;
@@ -28933,7 +28931,7 @@ void fn_8026BCBC(void *arg0, s32 arg1) {
 
 #pragma use_lmw_stmw on
 void fn_8026BE60(s16 *blk) {
-    struct {s16 *p;} cursor;
+    s16 *p;
     s32 i;
     s32 x7, x6, x5, x4, x3, x2, x1, x0;
     s32 z13, z12, z11, z10, z5;
@@ -28941,26 +28939,26 @@ void fn_8026BE60(s16 *blk) {
     s32 tmp7, tmp6, tmp5, tmp4;
     u32 dc;
 
-    cursor.p = blk;
-    for (i = 0; i < 8; i++, cursor.p += 8) {
-        x1 = cursor.p[1];
-        x0 = cursor.p[0];
-        if (x1 == 0 && (((u32 *)cursor.p)[1] | ((u32 *)cursor.p)[2] | ((u32 *)cursor.p)[3]) == 0) {
+    p = blk;
+    for (i = 0; i < 8; i++, p += 8) {
+        x1 = p[1];
+        x0 = p[0];
+        if (x1 == 0 && (((u32 *)p)[1] | ((u32 *)p)[2] | ((u32 *)p)[3]) == 0) {
             if (x0 != 0) {
                 dc = (x0 << 16) | (u16)x0;
-                ((u32 *)cursor.p)[3] = dc;
-                ((u32 *)cursor.p)[2] = dc;
-                ((u32 *)cursor.p)[1] = dc;
-                ((u32 *)cursor.p)[0] = dc;
+                ((u32 *)p)[3] = dc;
+                ((u32 *)p)[2] = dc;
+                ((u32 *)p)[1] = dc;
+                ((u32 *)p)[0] = dc;
             }
             continue;
         }
-        x7 = cursor.p[7];
-        x3 = cursor.p[3];
-        x5 = cursor.p[5];
-        x2 = cursor.p[2];
-        x6 = cursor.p[6];
-        x4 = cursor.p[4];
+        x7 = p[7];
+        x3 = p[3];
+        x5 = p[5];
+        x2 = p[2];
+        x6 = p[6];
+        x4 = p[4];
         z12 = x1 - x7;
         z10 = x5 - x3;
         z13 = x3 + x5;
@@ -28982,27 +28980,27 @@ void fn_8026BE60(s16 *blk) {
         t1 = t11 + t12;
         t2 = t11 - t12;
 
-        cursor.p[0] = (t0 + tmp7 + 0x8000) >> 16;
-        cursor.p[1] = (t1 + tmp6 + 0x8000) >> 16;
-        cursor.p[2] = (t2 + tmp5 + 0x8000) >> 16;
-        cursor.p[3] = (t3 + tmp4 + 0x8000) >> 16;
-        cursor.p[4] = (t3 - tmp4 + 0x8000) >> 16;
-        cursor.p[5] = (t2 - tmp5 + 0x8000) >> 16;
-        cursor.p[6] = (t1 - tmp6 + 0x8000) >> 16;
-        cursor.p[7] = (t0 - tmp7 + 0x8000) >> 16;
+        p[0] = (t0 + tmp7 + 0x8000) >> 16;
+        p[1] = (t1 + tmp6 + 0x8000) >> 16;
+        p[2] = (t2 + tmp5 + 0x8000) >> 16;
+        p[3] = (t3 + tmp4 + 0x8000) >> 16;
+        p[4] = (t3 - tmp4 + 0x8000) >> 16;
+        p[5] = (t2 - tmp5 + 0x8000) >> 16;
+        p[6] = (t1 - tmp6 + 0x8000) >> 16;
+        p[7] = (t0 - tmp7 + 0x8000) >> 16;
     }
 
-    cursor.p = blk;
+    p = blk;
     i = 8;
     while (i--) {
-        x1 = cursor.p[8];
-        x7 = cursor.p[56];
-        x3 = cursor.p[24];
-        x5 = cursor.p[40];
-        x2 = cursor.p[16];
-        x6 = cursor.p[48];
-        x0 = cursor.p[0] << 16;
-        x4 = cursor.p[32] << 16;
+        x1 = p[8];
+        x7 = p[56];
+        x3 = p[24];
+        x5 = p[40];
+        x2 = p[16];
+        x6 = p[48];
+        x0 = p[0] << 16;
+        x4 = p[32] << 16;
         z12 = x1 - x7;
         z10 = x5 - x3;
         z13 = x3 + x5;
@@ -29022,15 +29020,15 @@ void fn_8026BE60(s16 *blk) {
         t1 = t11 + t12;
         t2 = t11 - t12;
 
-        cursor.p[0] = (t0 + tmp7 + 0x200000) >> 22;
-        cursor.p[8] = (t1 + tmp6 + 0x200000) >> 22;
-        cursor.p[16] = (t2 + tmp5 + 0x200000) >> 22;
-        cursor.p[24] = (t3 + tmp4 + 0x200000) >> 22;
-        cursor.p[32] = (t3 - tmp4 + 0x200000) >> 22;
-        cursor.p[40] = (t2 - tmp5 + 0x200000) >> 22;
-        cursor.p[48] = (t1 - tmp6 + 0x200000) >> 22;
-        cursor.p[56] = (t0 - tmp7 + 0x200000) >> 22;
-        cursor.p++;
+        p[0] = (t0 + tmp7 + 0x200000) >> 22;
+        p[8] = (t1 + tmp6 + 0x200000) >> 22;
+        p[16] = (t2 + tmp5 + 0x200000) >> 22;
+        p[24] = (t3 + tmp4 + 0x200000) >> 22;
+        p[32] = (t3 - tmp4 + 0x200000) >> 22;
+        p[40] = (t2 - tmp5 + 0x200000) >> 22;
+        p[48] = (t1 - tmp6 + 0x200000) >> 22;
+        p[56] = (t0 - tmp7 + 0x200000) >> 22;
+        p++;
     }
 }
 
