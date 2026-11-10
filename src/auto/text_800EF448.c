@@ -1590,9 +1590,8 @@ void fn_800F07E4(void *arg0) {
                  (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 1) ||
                 (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 0x6D &&
                  (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 3)) {
-                arr = lbl_803BC278;
                 fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
-                    arr[M2C_FIELD(arg0, s32 *, 0x60)] + lbl_805723AC * height, distance, lbl_805723B0);
+                    lbl_803BC278[M2C_FIELD(arg0, s32 *, 0x60)] + lbl_805723AC * height, distance, lbl_805723B0);
             } else {
                 height = lbl_805723AC * height;
                 arr = lbl_803BC288;
@@ -7703,13 +7702,15 @@ void *fn_800FAF68(void *arg0) {
     s32 v21[4];
     f32 z, y, x;
     s32 flags;
+    u8 *vt;
 
     fn_801A3E10(arg0);
+    vt = lbl_803F95E8;
     x = lbl_80572480;
     y = lbl_80572484;
     z = lbl_80572488;
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803F95E8;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_803F95E8 + 0x38;
+    M2C_FIELD(arg0, void **, 0x10) = vt;
+    M2C_FIELD(arg0, void **, 0x34) = vt + 0x38;
     M2C_FIELD(arg0, s32 *, 0x4CC) = -1;
     M2C_FIELD(arg0, f32 *, 0x4D0) = x;
     M2C_FIELD(arg0, s32 *, 0x4DC) = 1;
@@ -9835,9 +9836,10 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    ResetSelectFD64(arg0, lbl_80572528, 0);
+    *(u32 *)(arg0 + 0x4D8) = *(u32 *)(arg0 + 0x4CC) = 0;
+    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
     if (lbl_8056FF6C == 0) {
-        *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
+        *(u32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
 }
 #pragma pop
@@ -17225,9 +17227,9 @@ void fn_8010C708(void *arg0) {
         s32 spec[8];
     } buf;
     f32 f31, f30, x, z, y, f3, xs;
-    u32 cursor;
     u8 *obj2;
     u8 *obj1;
+    u8 *tbl;
     u32 count;
     unsigned i;
     void *p;
@@ -17244,12 +17246,13 @@ void fn_8010C708(void *arg0) {
     count = fn_801CC49C(buf.items, buf.spec);
     f30 = lbl_80572780;
     f31 = lbl_80572784;
-    for (i = 0, cursor = (u32)buf.items; i < count; cursor += 4, i++) {
-        p = *(void **)cursor;
+    for (i = 0; i < count; i++) {
+        p = buf.items[i];
         state = M2C_FIELD(p, s32 *, 0x454);
         switch (state) { case 0: t=1; break; case 1: t=2; break; default: continue; }
-        obj1 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + state * 0x17C;
-        obj2 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + t * 0x17C;
+        tbl = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20);
+        obj1 = tbl + state * 0x17C;
+        obj2 = tbl + t * 0x17C;
         fn_801C16CC(p, t);
         f3 = M2C_FIELD(obj2, f32 *, 0x94);
         y = M2C_FIELD(obj1, f32 *, 0x94);
@@ -18194,7 +18197,7 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
-    fn_801B3A84((s32) M2C_FIELD(arg0, State8010E278 **, 0x2C), 0x1ADB2);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), 0x1ADB2);
     obj = M2C_FIELD(arg0, void **, 0x2C);
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
@@ -18592,10 +18595,8 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
         return 0;
     case 11:
         return 0;
-    default:
-        return fn_801C8284(arg0, arg1);
     }
-    return 0;
+    return fn_801C8284(arg0, arg1);
 }
 #pragma optimization_level reset
 #pragma global_optimizer reset
@@ -45183,6 +45184,19 @@ return 0;
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
+static inline s16 WrapX43794(s32 map, s16 c) {
+    if (M2C_FIELD(map, s32 *, 0x7C) == 0) {
+        if (c < 0) return 0;
+        if (c >= M2C_FIELD(map, s16 *, 0x78)) return M2C_FIELD(map, s16 *, 0x78) - 1;
+        return c;
+    }
+    return c % M2C_FIELD(map, s16 *, 0x78);
+}
+static inline s16 ClampY43794(s32 map, s16 c) {
+    if (c < 0) return 0;
+    if (c >= M2C_FIELD(map, s16 *, 0x7A)) return M2C_FIELD(map, s16 *, 0x7A) - 1;
+    return c;
+}
 extern "C" s32 fn_80143794(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma cplusplus reset
     void fn_80143EE0(void *, s32, s32, s32, s32, s16, s32, s16, s16);
