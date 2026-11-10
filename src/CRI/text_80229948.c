@@ -3694,30 +3694,18 @@ void fn_8022D6A8(void *arg0) {
 
 s32 fn_802355C0(s32);
 
-static inline void fn_8022D9F4_Limits(Arg8022D9F4 self, s32 *outMax, s32 *outRest) {
- s32 half;
- s32 count;
- half=M2C_FIELD(self,s32 *,0x20)/2;
- count=M2C_FIELD(self,s32 *,0x38);
- if(half<count) count=half;
- *outMax=count;
- count=M2C_FIELD(self,s32 *,0x3C);
- if(count>=0) *outRest=count-M2C_FIELD(self,s32 *,0x40);
- else *outRest=0x1FFFFFFF;
-}
-
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 void fn_8022D9F4(Arg8022D9F4 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  s32 fn_802355A8(void *);
  s32 fn_802436D4(void *);
+ s32 count;
+ s32 half;
  s32 info;
  u8 *objects;
  void *first;
  s32 i;
- s32 count;
- s32 half;
  objects=(u8 *)arg0;
  info=(s32)arg0+0x1C;
  i=0;
