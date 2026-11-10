@@ -38752,7 +38752,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    ((S8027E92C *)arg1)->f2D8 = ((S8027E92C *)arg1)->f2AC;
+    M2C_FIELD(arg1, void **, 0x2D8) = M2C_FIELD(arg1, void **, 0x2AC);
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;
