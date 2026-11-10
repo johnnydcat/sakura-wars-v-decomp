@@ -4189,13 +4189,13 @@ void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma scheduling 602
+#pragma scheduling 603
 void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u16 *dst = (u16 *)arg0;
     u16 *a = (u16 *)arg1;
     u16 *b = (u16 *)arg2;
-    register u16 x;
-    register u16 y;
+    u16 x;
+    u16 y;
 
     while (arg3-- > 0) {
         x = *a++;
