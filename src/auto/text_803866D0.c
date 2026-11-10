@@ -4189,10 +4189,6 @@ void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
 }
 #pragma use_lmw_stmw reset
 
-static inline void OrU16_8038E594(u16 *dst, u16 *a, u16 *b, s32 n) {
-    u16 x, y;
-    while (n-- > 0) { x = *a++; y = *b++; *dst++ = x | y; }
-}
 #pragma scheduling 603
 void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u16 *dst = (u16 *)arg0;
