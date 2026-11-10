@@ -25,6 +25,7 @@ typedef struct StreamChannel92E0 { u8 *data; s32 w4,w8,wC,w10,w14,w18,w1C,w20; u
 #pragma global_optimizer off
 static inline s32 StreamIsAdpcm99C0(void *p) { return M2C_FIELD(p,s32 *,0xC0)==3; }
 #pragma pop
+typedef struct SoundVoiceRefAA710 { void *value; } SoundVoiceRefAA710;
 typedef struct BankReaderHeader { void *stream; u8 *data; } BankReaderHeader;
 typedef struct BankRegionInfo { u8 volume, pan; u8 pad[2]; s32 count; u8 entries[32]; } BankRegionInfo;
 #pragma cplusplus on
@@ -560,14 +561,13 @@ extern "C" void fn_802AF410();
 #pragma opt_common_subs off
 extern "C" void fn_802A8020(void *arg0)
 {
-  struct TickBox { u32 value; };
-  TickBox start;
+  u32 start;
   u8 *new_var;
   s32 lock;
   lock = ((s32) arg0) + 0x354;
   fn_803519D0(lock);
   VList_Call1((VNode **) (((u8 *) arg0) + 0x37C));
-  start.value = OSGetTick();
+  start = OSGetTick();
   fn_802976A0();
   fn_80297CC0();
   fn_802939F0();
@@ -579,7 +579,7 @@ extern "C" void fn_802A8020(void *arg0)
   fn_802AFB40();
   fn_802AF000();
   fn_802AF410();
-  *((u32 *) (((u8 *) arg0) + 0x390)) = OSGetTick() - start.value;
+  *((u32 *) (((u8 *) arg0) + 0x390)) = OSGetTick() - start;
   VList_Call2((VNode **) (((u8 *) arg0) + 0x37C));
   fn_80351AB0(lock);
 }
@@ -1159,8 +1159,9 @@ return 1;
 #pragma push
 extern "C" void fn_802A9640(void *arg0) {
     u8 *p;
+    struct { u8 *ptr; } iter;
     s32 i;
-    s32 enabled;
+    struct { s32 value; } state;
     s32 mgr;
     void *obj;
 
@@ -1183,7 +1184,7 @@ extern "C" void fn_802A9640(void *arg0) {
     }
     fn_80351AB0(fn_802A7B20() + 0x354);
     fn_802AC3E0(fn_802ABEE0(), (s32) ((u8 *) arg0 + 0x154));
-    enabled = OSDisableInterrupts();
+    state.value = OSDisableInterrupts();
     if (M2C_FIELD(arg0, s32 *, 0x174) != 0) {
         while (M2C_FIELD(arg0, s32 *, 0x174) != 0) {
             p = M2C_FIELD(arg0, u8 **, 0x17C);
@@ -1191,25 +1192,25 @@ extern "C" void fn_802A9640(void *arg0) {
             fn_802AC3E0(mgr, (s32) (p - 0x2C));
         }
     }
-    OSRestoreInterrupts(enabled);
-    p = (u8 *) arg0;
+    OSRestoreInterrupts(state.value);
+    iter.ptr = (u8 *) arg0;
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x810); i++) {
-        if (M2C_FIELD(p, s32 *, 0x818) != 0) {
-            fn_802A8290(M2C_FIELD(arg0, void **, 0x804), M2C_FIELD(p, s32 *, 0x818));
-            M2C_FIELD(p, s32 *, 0x818) = 0;
+        if (M2C_FIELD(iter.ptr, s32 *, 0x818) != 0) {
+            fn_802A8290(M2C_FIELD(arg0, void **, 0x804), M2C_FIELD(iter.ptr, s32 *, 0x818));
+            M2C_FIELD(iter.ptr, s32 *, 0x818) = 0;
         }
-        p += 0x34;
+        iter.ptr += 0x34;
     }
-    enabled = OSDisableInterrupts();
-    p = (u8 *) arg0 + 0xB58;
+    state.value = OSDisableInterrupts();
+    iter.ptr = (u8 *) arg0 + 0xB58;
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x80C); i++) {
-        if (M2C_FIELD(p, u8 *, 0) != 0 && M2C_FIELD(p, s32 *, 4) != 0) {
-            fn_802AD1B0(M2C_FIELD(p, s32 *, 4));
-            M2C_FIELD(p, s32 *, 4) = 0;
+        if (M2C_FIELD(iter.ptr, u8 *, 0) != 0 && M2C_FIELD(iter.ptr, s32 *, 4) != 0) {
+            fn_802AD1B0(M2C_FIELD(iter.ptr, s32 *, 4));
+            M2C_FIELD(iter.ptr, s32 *, 4) = 0;
         }
-        p += 0x38;
+        iter.ptr += 0x38;
     }
-    OSRestoreInterrupts(enabled);
+    OSRestoreInterrupts(state.value);
     fn_803519D0(fn_802A7B20() + 0x354);
     obj = M2C_FIELD(arg0, void **, 0x808);
     if (obj != NULL) {
@@ -2204,9 +2205,11 @@ void fn_802AB870(void *arg0) {
  M2C_UNK fn_80298A90(void *);
  extern const f32 lbl_80575170, lbl_80575174;
  s32 i,j;
+ SoundRamps *sound;
  fn_80298A90(arg0);
- for(i=0;i<4;i++) {
- for(j=0;j<2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
+ sound=(SoundRamps *)arg0;
+ for(i=0;i<4;++i) {
+ for(j=0;j!=2;++j) SoundRampInit(&sound->ramps[i][j],lbl_80575170,lbl_80575174);
  }
 }
 #pragma pop
@@ -2405,7 +2408,7 @@ if(guard) fn_80351AB0(*guard); return 0; }
  for(j=0;j<n;j++) {
  if(arg6) samples[i]=lbl_804A2520[arg4*j];
  destOffset=M2C_FIELD(arg0,s32*,0x11C);
-source=(u8*)(arg4*j)+(u32)lbl_804A2520;
+source=(u8*)(arg4*j)+(s32)lbl_804A2520;
 destBase=M2C_FIELD((u8*)arg0+i*0x34,void**,0x818);
 dst=(u8*)(destOffset*arg5)+(s32)destBase;
  memcpy(dst,source,arg4); DCFlushRange(dst,arg4); i++;
