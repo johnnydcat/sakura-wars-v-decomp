@@ -416,15 +416,6 @@ static inline void SetupChild776B4(void *owner, u32 v, void **pt3, void **pt4) {
     }
     M2C_FIELD(owner, void **, 0x44) = child;
 }
-static inline void SetupChild776B4(void *owner, void *obj, void **pt3, void **pt4) {
-    u32 v;
-    u32 raw = M2C_FIELD(obj, u32 *, 4);
-    v = raw << 24;
-    v = (v & 0xFF00FFFF) | ((raw << 8) & 0xFF0000);
-    v = (v & 0xFFFF00FF) | ((raw >> 8) & 0xFF00);
-    v = (v & 0xFFFFFF00) | (raw >> 24);
-    SetupChild776B4(owner, v, pt3, pt4);
-}
 #pragma pop
 #pragma dont_inline on
 #pragma optimize_for_size off
@@ -470,6 +461,7 @@ extern "C" void fn_800776B4(void *arg0) {
     void *s2;
     u32 f;
     u32 flags;
+    u32 v;
     s32 mode;
 
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
@@ -551,7 +543,12 @@ extern "C" void fn_800776B4(void *arg0) {
         {
         void *t3;
         void *t4;
-        SetupChild776B4(arg0, obj, &t3, &t4);
+        u32 raw = M2C_FIELD(obj, u32 *, 4);
+        v = raw << 24;
+        v = (v & 0xFF00FFFF) | ((raw << 8) & 0xFF0000);
+        v = (v & 0xFFFF00FF) | ((raw >> 8) & 0xFF00);
+        v = (v & 0xFFFFFF00) | (raw >> 24);
+        SetupChild776B4(arg0, v, &t3, &t4);
         }
         M2C_FIELD(arg0, s32 *, 0x34)++;
         break;
@@ -571,7 +568,7 @@ extern "C" void fn_800776B4(void *arg0) {
         }
     case 31:
     state31:
-        M2C_FIELD(arg0, s32 *, 0x34) = 31;
+        M2C_FIELD(arg0, volatile s32 *, 0x34) = 31;
         mode = M2C_FIELD(arg0, s32 *, 0x40);
         if ((u32)(mode - 1) > 1) {
             if (mode != 0) {
