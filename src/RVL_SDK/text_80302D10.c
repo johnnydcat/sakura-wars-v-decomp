@@ -9078,38 +9078,42 @@ fn_802D5380();
 
 #pragma global_optimizer off
 void fn_80313320(void) {
- M2C_UNK OSDisableInterrupts(void);
- M2C_UNK OSRestoreInterrupts(M2C_UNK);
- M2C_UNK OSSleepThread(void *);
- void fn_80313770(void);
- void fn_802D5380(void);
- extern void *__GXData;
- extern u8 lbl_80570610;
- extern M2C_UNK lbl_80570608;
- u32 level;
- void *gx;
- level = OSDisableInterrupts();
- *(volatile u8 *)0xCC008000 = 0x61;
- gx = __GXData;
- *(volatile u32 *)0xCC008000 = 0x45000002;
- if (*(const u32 *)((const u8 *)gx + 0x5FC) != 0) fn_80313770();
- *(volatile s32 *)0xCC008000 = 0;
-*(volatile s32 *)0xCC008000 = 0;
-*(volatile s32 *)0xCC008000 = 0;
-*(volatile s32 *)0xCC008000 = 0;
-*(volatile s32 *)0xCC008000 = 0;
-*(volatile s32 *)0xCC008000 = 0;
-*(volatile s32 *)0xCC008000 = 0;
-*(volatile s32 *)0xCC008000 = 0;
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK OSSleepThread(void *);
+    void fn_80313770(void);
+    void fn_802D5380(void);
+    extern void *__GXData;
+    extern u8 lbl_80570610;
+    extern M2C_UNK lbl_80570608;
+    M2C_UNK level = OSDisableInterrupts();
+    void *gx;
+    *(volatile u8 *)0xCC008000 = 0x61;
+    gx = __GXData;
+    *(volatile u32 *)0xCC008000 = 0x45000002;
+    if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
+        fn_80313770();
+    }
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
 
- fn_802D5380();
- lbl_80570610 = 0;
- OSRestoreInterrupts(level);
- M2C_FIELD(gx,u16 *,2) = 0;
- level = OSDisableInterrupts();
- while (lbl_80570610 == 0) OSSleepThread(&lbl_80570608);
- OSRestoreInterrupts(level);
+    fn_802D5380();
+    lbl_80570610 = 0;
+    OSRestoreInterrupts(level);
+    M2C_FIELD(gx, u16 *, 2) = 0;
+    level = OSDisableInterrupts();
+    while (lbl_80570610 == 0) {
+        OSSleepThread(&lbl_80570608);
+    }
+    OSRestoreInterrupts(level);
 }
+#pragma scheduling reset
 #pragma global_optimizer reset
 
 void fn_803133F0(void) {
@@ -11050,27 +11054,28 @@ void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
     void *gx;
     u32 reg;
     u32 reg1;
-    s32 fmt;
+    u32 type;
 
+    type = arg2;
     reg = 0;
-    reg = __rlwimi(reg, arg2, 0, 8, 31);
+    reg = __rlwimi(reg, type, 0, 8, 31);
     reg = __rlwimi(reg, 0xF4, 24, 0, 7);
     switch (arg1) {
     case 17:
-        fmt = 0;
+        type = 0;
         break;
     case 19:
-        fmt = 1;
+        type = 1;
         break;
     case 22:
-        fmt = 2;
+        type = 2;
         break;
     default:
-        fmt = 2;
+        type = 2;
         break;
     }
     reg1 = 0;
-    reg1 = __rlwimi(reg1, fmt, 0, 30, 31);
+    reg1 = __rlwimi(reg1, type, 0, 30, 31);
     reg1 = __rlwimi(reg1, arg0, 2, 28, 29);
     reg1 = __rlwimi(reg1, 0xF5, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
