@@ -2436,32 +2436,21 @@ void fn_802DD014(u8 *arg0, u8 *arg1) {
 
 #pragma opt_lifetimes on
 void fn_802DD07C(u8 *arg0,u8 *arg1) {
-    M2C_UNK memset(void *,s32,s32);
-    HidSendResult fn_802EEC9C(u8,s32,u8,s32,s32,s32);
-    extern u8 lbl_804D8CA8[];
-    u8 event[8];
-    u8 handle;
-    if(arg1) handle=*(u16 *)(arg1+6); else handle=arg0[0x16];
-    memset(event,0,8);
-    event[7]=handle;
-    fn_802D8E14(event,arg0+8);
-    lbl_804D8CA8[0x22D]++;
-    fn_802D33B0(arg0[0x16],arg0[0x13],*(u16 *)(arg0+0xE),arg0[0x15]);
-    fn_802D8F18(0x17,arg0[0x15],(s32)(arg0+8));
-    if(arg0[0x1B]) {
-        event[6]=fn_802EEC9C(handle,7,arg0[0x1B],0,0,0);
-        if(event[6]) {
-            event[6]=8;
-            (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
-        } else *(u16 *)(arg0+0x10)=2;
-    } else {
-        void *ev;
-        u8 one = 1;
-        ev = event;
-        arg0[0x1A]=one;
-        (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,ev);
-    }
-    arg0[0x19]=0;
+M2C_UNK memset(void *,s32,s32);
+HidSendResult fn_802EEC9C(u8,s32,u8,s32,s32,s32);
+extern u8 lbl_804D8CA8[];
+u8 event[8]; u8 handle;
+if(arg1) handle=*(u16 *)(arg1+6); else handle=arg0[0x16];
+memset(event,0,8); event[7]=handle; fn_802D8E14(event,arg0+8);
+lbl_804D8CA8[0x22D]++;
+fn_802D33B0(arg0[0x16],arg0[0x13],*(u16 *)(arg0+0xE),arg0[0x15]);
+fn_802D8F18(0x17,arg0[0x15],(s32)(arg0+8));
+if(arg0[0x1B]) {
+event[6]=fn_802EEC9C(handle,7,arg0[0x1B],0,0,0);
+if(event[6]) { event[6]=8; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
+else *(u16 *)(arg0+0x10)=2;
+} else { arg0[0x1A]=1; (*(void (**)(s32,u8 (*)[8]))(lbl_804D8CA8+0x224))(2,&event); }
+arg0[0x19]=0;
 }
 #pragma pop
 #pragma push
@@ -11665,6 +11654,7 @@ void fn_802F42D4(void *arg0) {
 #pragma global_optimizer on
 #pragma push
 #pragma opt_strength_reduction off
+#pragma scheduling 7450
 void fn_802F4318(void) {
 M2C_UNK memset(void*,s32,s32);
 s32 i;
@@ -13933,12 +13923,15 @@ u32 a;
 if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void *)0x90003,lbl_8041F388,arg1);
 switch(arg1){
 case 5:case 8:
+#pragma global_optimizer on
 fn_802FD120((u8 *)obj,3);
-fn_802FBA98((void *)obj,(M2C_FIELD(obj,volatile u8 *,0x6c)=6,0));
+M2C_FIELD(obj,u8 *,0x6c)=6;
+fn_802FBA98((void *)obj,0);
+#pragma global_optimizer off
 break;
 case 14:
 a=(u32)obj;
-M2C_FIELD(obj,volatile u8 *,0x6c)=0;
+M2C_FIELD(obj,u8 *,0x6c)=0;
 fn_802F7F64(a);
 break;
 case 3:
