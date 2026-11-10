@@ -631,7 +631,6 @@ extern "C" void fn_8032FA10(void *arg0) {
     s32 sp8;
     void *o;
     u8 *s;
-    Pair8032FA10 t;
 #define INIT(sp) \
     if ((s8) s[0] == 0) { \
         M2C_FIELD(s, s32 *, 4) = 0; \
@@ -662,9 +661,8 @@ extern "C" void fn_8032FA10(void *arg0) {
     fn_80312380(0xD, 1);
 
     s = lbl_804E73E0;
-    t.a = 0xFF;
-    t.b = 0;
-    *(Pair8032FA10 *)(s + 8) = t;
+    M2C_FIELD(s + 8, s32 *, 0) = 0xFF;
+    M2C_FIELD(s + 8, s32 *, 4) = 0;
     if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
         sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
         sp1C = M2C_FIELD(arg0, s32 *, 4);
@@ -1017,13 +1015,14 @@ void fn_80331020(void *arg0, s32 arg1) {
     Triple *s;
     Triple *d = (Triple *) ((u8 *) arg0 + 4);
     s32 a;
+    s32 b;
 
     tbl = lbl_80425338;
     switch (arg1) {
-    case 0: s = &tbl[0]; a = s->a; d->b = s->b; d->a = a; d->c = s->c; return;
-    case 1: s = &tbl[1]; a = s->a; d->b = s->b; d->a = a; d->c = s->c; return;
-    case 2: s = &tbl[2]; a = s->a; d->b = s->b; d->a = a; d->c = s->c; return;
-    default: s = &tbl[3]; a = s->a; d->b = s->b; d->a = a; d->c = s->c; return;
+    case 0: s = tbl + 0; a = s->a; b = s->b; d->b = b; d->a = a; d->c = s->c; return;
+    case 1: s = tbl + 1; a = s->a; b = s->b; d->b = b; d->a = a; d->c = s->c; return;
+    case 2: s = tbl + 2; a = s->a; b = s->b; d->b = b; d->a = a; d->c = s->c; return;
+    default: s = tbl + 3; a = s->a; b = s->b; d->b = b; d->a = a; d->c = s->c; return;
     }
 }
 void *fn_803310D0(void *arg0, s32 arg1) {
@@ -1323,14 +1322,15 @@ s32 fn_803317B0(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s8 *, 1);
 }
 
-#pragma opt_lifetimes off
+#pragma scheduling off
 s32 fn_803317C0(void *arg0) {
-    void *temp_r4;
-
-    temp_r4 = M2C_FIELD(arg0, void **, 0x14);
-    return (M2C_FIELD(temp_r4, u8 *, 6) << 8) | (M2C_FIELD(temp_r4, u16 *, 4) << 0x10);
+    union { s32 w; struct { u32 h : 16; u32 b : 8; u32 pad : 8; } f; } r;
+    u8 *p = M2C_FIELD(arg0, u8 **, 0x14);
+    r.w = *(u16 *)(p + 4) << 16;
+    r.f.b = p[6];
+    return r.w;
 }
-#pragma opt_lifetimes reset
+#pragma scheduling reset
 
 void fn_803317E0(void *arg0, void *arg1) {
     void *temp_r3;
@@ -1371,11 +1371,12 @@ void fn_803318A0(void *arg0, s8 arg1) {
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
     u8 s[3];
     u32 v;
-    u32 b;
+    u8 b;
 
     v = arg0->slot17();
     *(u16 *) s = v >> 16;
-    s[2] = b = (v >> 8) & 0xFF;
+    b = v >> 8;
+    s[2] = b;
     return (s8) b;
 }
 #pragma pop
@@ -1592,7 +1593,7 @@ f32 fn_80330770(void *);
 f32 fn_803307E0(void *);
 f32 fn_803328C0(void *);
 s32 fn_803329A0(void *);
-f32 f0, f2, f4, f5, f6, f7, f30;
+f32 f0, f2, f3, f4, f5, f6, f7, f30;
 f32 temp_f0, temp_f1, temp_f3, temp_f4, var_f31;
 s32 temp_r31, temp_r4;
 void *temp_r30;
@@ -1612,10 +1613,12 @@ f0 = fn_80330A80(r30) + fn_803307E0(arg3[0]);
 f6 = rect[1];
 f7 = rect[0];
 f5 = rect[2];
-rect[1] = __fsel(f0 - f6, f6, f0);
-rect[0] = __fsel(f5 - f7, f7, f5);
-rect[2] = __fsel(f5 - f7, f5, f7);
-rect[3] = __fsel(f0 - f6, f0, f6);
+f2 = f0 - f6;
+f3 = f5 - f7;
+rect[1] = (f32)__fsel(f2, f6, f0);
+rect[0] = (f32)__fsel(f3, f7, f5);
+rect[2] = (f32)__fsel(f3, f5, f7);
+rect[3] = (f32)__fsel(f2, f0, f6);
 return 3;
 case 9:
 r29 = arg3[0];
@@ -1643,10 +1646,10 @@ f2 = rect[1];
 f6 = rect[0];
 f0 = f2 + f0;
 f4 = rect[2];
-rect[0] = __fsel(f4 - f6, f6, f4);
-rect[2] = __fsel(f4 - f6, f4, f6);
-rect[1] = __fsel(f0 - f2, f2, f0);
-rect[3] = __fsel(f0 - f2, f0, f2);
+rect[0] = (f32)__fsel(f4 - f6, f6, f4);
+rect[2] = (f32)__fsel(f4 - f6, f4, f6);
+rect[1] = (f32)__fsel(f0 - f2, f2, f0);
+rect[3] = (f32)__fsel(f0 - f2, f0, f2);
 return 1;
 default:
 return 0;
@@ -1765,17 +1768,16 @@ s32 temp_r31, temp_r4;
 void *temp_r30;
 void *r29;
 void *r31;
-void *r30;
 switch (type) {
 case 10:
-r30 = arg3[0];
-rect[2] = fn_80330A70(r30);
-rect[1] = fn_80330A80(r30);
+temp_r30 = arg3[0];
+rect[2] = fn_80330A70(temp_r30);
+rect[1] = fn_80330A80(temp_r30);
 r31 = arg3[0];
 f30 = ((f32 *)arg3)[2];
 fn_80330A20(r31, f30, fn_80330A80(r31) + fn_80335280(r31));
-rect[0] = fn_80330A70(r30);
-f0 = fn_80330A80(r30) + fn_803307E0(arg3[0]);
+rect[0] = fn_80330A70(temp_r30);
+f0 = fn_80330A80(temp_r30) + fn_803307E0(arg3[0]);
 f6 = rect[1];
 f7 = rect[0];
 f5 = rect[2];
