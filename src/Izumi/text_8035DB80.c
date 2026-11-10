@@ -19,6 +19,8 @@ u8 *pixels; void *unkE3C; void *texture; void *unkE44; s32 material; u8 *widths;
 extern u8 lbl_80438A60[];
 #include "stdarg.h"
 typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry803634;
+typedef struct SortPayload803634 { u32 value; u32 extra; } SortPayload803634;
+typedef struct SortEntryB803634 { u64 key; SortPayload803634 data; } SortEntryB803634;
 
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
@@ -4523,10 +4525,10 @@ void fn_803634E4(s32 arg0) {
 
 #pragma use_lmw_stmw on
 void fn_803634F0(s32 arg0,s32 low,s32 high) {
+SortEntry803634 tmp;
 SortEntry803634 *a=(SortEntry803634*)arg0;
 u64 pivot=a[low+(high-low)/2].key;
 s32 i=low,j=high;
-SortEntry803634 tmp;
 while(i<j) {
 if(a[i].key<pivot) {i++; continue;}
 if(a[j].key>pivot) {j--; continue;}
