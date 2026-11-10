@@ -142,15 +142,12 @@ static inline void HBMStartAnimation(void *animation) {
  M2C_FIELD(animation,s32 *,0x14)=1;
 }
 static inline void *HBMPaneNameAt(void **names, s32 index) { return names[index]; }
-#pragma push
-#pragma always_inline on
 static inline f32 HBMIntToFloat(s32 value, const f64 *bias) {
  union { f64 d; struct { u32 hi,lo; } w; } convert;
  convert.w.hi=0x43300000;
  convert.w.lo=(u32)value ^ 0x80000000;
  return (f32)(convert.d-*bias);
 }
-#pragma pop
 static inline f32 HBMScale201F0(f32 value,f32 scale) { return value*scale; }
 static inline void HBMSetVolumeAllPool(void *arg0, const f32 *pool) {
  s32 i;
