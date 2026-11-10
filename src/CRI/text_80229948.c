@@ -17089,7 +17089,7 @@ void fn_8024B348(s32 *arg0, s32 *arg1) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
-void fn_8024B4D8(s32 *arg0, s32 *arg1, u8 *lut) {
+void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
 #pragma scheduling off
     u8 *src;
     s32 extra;
