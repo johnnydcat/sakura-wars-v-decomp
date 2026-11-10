@@ -25,6 +25,7 @@ extern u8 lbl_80426AA8[];
 static inline u32 AdpcmAddressA620(u32 sample,u32 base) { u32 block=sample/14; u32 offset=sample%14; return offset+base+block*16+2; }
 static inline u32 AdpcmNibbleA620(u32 sample) { u32 block=sample/14; u32 offset=sample%14; return block*16+offset+2; }
 typedef struct ControllerInitState { s8 channels[16]; s8 voices[96]; s32 mode; u8 *entries; u8 storage[0x640]; s32 initialized; } ControllerInitState;
+static inline s32 VoiceIndex37EA0(const s8 *voices, s32 ch) { return voices[ch]; }
 static inline void FillBytes37C70(s8 *q, s32 n) { s32 j; for(j=0;j<n;j++) *q++=-1; }
 
 static inline void SendControllerB3E0(void *arg0, s32 channel) {
@@ -640,13 +641,14 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 flags;
     ControllerInitState *state;
     u16 *p;
-    s32 t;
+    s8 *voices;
 
 #define DB2VOL(x) HbmDbToVolume(x)
 #define F(o) M2C_FIELD(e, s32 *, o)
 
     state = (ControllerInitState *)lbl_804E7428;
-    e = state->entries + state->voices[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
+    voices = &lbl_804E7428[0x10];
+    e = state->entries + voices[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
     *(void **)e = arg0;
     M2C_FIELD(e, s32 *, 0x4) = 0;
     M2C_FIELD(e, s32 *, 0x8) = arg1;
@@ -661,10 +663,8 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         M2C_FIELD(e, u16 *, 0x34) = DB2VOL(F(0x14) + F(0x20));
         M2C_FIELD(e, u16 *, 0x38) = DB2VOL(F(0x14) + F(0x20));
         M2C_FIELD(e, u16 *, 0x3C) = DB2VOL(F(0x14) + F(0x24) - 30);
-        t = F(0x20) + F(0x14);
-        M2C_FIELD(e, u16 *, 0x40) = DB2VOL(F(0xC) + t);
-        t = F(0x20) + F(0x14);
-        M2C_FIELD(e, u16 *, 0x44) = DB2VOL(F(0xC) + t);
+        M2C_FIELD(e, u16 *, 0x40) = DB2VOL(F(0x20) + (F(0x14) + F(0xC)));
+        M2C_FIELD(e, u16 *, 0x44) = DB2VOL(F(0x20) + (F(0x14) + F(0xC)));
         M2C_FIELD(e, u16 *, 0x48) = DB2VOL(F(0x14) + F(0xC) + F(0x24) - 30);
         M2C_FIELD(e, u16 *, 0x4C) = 0;
         M2C_FIELD(e, u16 *, 0x50) = 0;
@@ -674,13 +674,11 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         M2C_FIELD(e, u16 *, 0x60) = 0;
         break;
     case 1:
-        t = F(0x20) + F(0x14);
-        M2C_FIELD(e, u16 *, 0x34) = DB2VOL(F(0x18) + t);
-        t = F(0x20) + F(0x14);
-        M2C_FIELD(e, u16 *, 0x38) = DB2VOL(F(0x1C) + t);
+        M2C_FIELD(e, u16 *, 0x34) = DB2VOL(F(0x20) + (F(0x14) + F(0x18)));
+        M2C_FIELD(e, u16 *, 0x38) = DB2VOL(F(0x20) + (F(0x14) + F(0x1C)));
         M2C_FIELD(e, u16 *, 0x3C) = DB2VOL(F(0x14) + F(0x24) - 30);
-        M2C_FIELD(e, u16 *, 0x40) = DB2VOL((F(0x20) + F(0x18)) + (F(0x14) + F(0xC)));
-        M2C_FIELD(e, u16 *, 0x44) = DB2VOL((F(0x20) + F(0x1C)) + (F(0x14) + F(0xC)));
+        M2C_FIELD(e, u16 *, 0x40) = DB2VOL(F(0x20) + F(0x18) + (F(0x14) + F(0xC)));
+        M2C_FIELD(e, u16 *, 0x44) = DB2VOL(F(0x20) + F(0x1C) + (F(0x14) + F(0xC)));
         M2C_FIELD(e, u16 *, 0x48) = DB2VOL(F(0x14) + F(0xC) + F(0x24) - 30);
         M2C_FIELD(e, u16 *, 0x4C) = 0;
         M2C_FIELD(e, u16 *, 0x50) = 0;
@@ -690,18 +688,14 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         M2C_FIELD(e, u16 *, 0x60) = 0;
         break;
     case 2:
-        t = F(0x20) + F(0x14);
-        M2C_FIELD(e, u16 *, 0x34) = DB2VOL(F(0x18) + t);
-        t = F(0x20) + F(0x14);
-        M2C_FIELD(e, u16 *, 0x38) = DB2VOL(F(0x1C) + t);
-        t = F(0x24) + F(0x14);
-        M2C_FIELD(e, u16 *, 0x3C) = DB2VOL(F(0x28) + t);
-        t = F(0x24) + F(0x14);
-        M2C_FIELD(e, u16 *, 0x58) = DB2VOL(F(0x2C) + t);
-        M2C_FIELD(e, u16 *, 0x40) = DB2VOL((F(0x20) + F(0x18)) + (F(0x14) + F(0xC)));
-        M2C_FIELD(e, u16 *, 0x44) = DB2VOL((F(0x20) + F(0x1C)) + (F(0x14) + F(0xC)));
-        M2C_FIELD(e, u16 *, 0x48) = DB2VOL((F(0x24) + F(0x28)) + (F(0x14) + F(0xC)));
-        M2C_FIELD(e, u16 *, 0x5C) = DB2VOL((F(0x24) + F(0x2C)) + (F(0x14) + F(0xC)));
+        M2C_FIELD(e, u16 *, 0x34) = DB2VOL(F(0x20) + (F(0x14) + F(0x18)));
+        M2C_FIELD(e, u16 *, 0x38) = DB2VOL(F(0x20) + (F(0x14) + F(0x1C)));
+        M2C_FIELD(e, u16 *, 0x3C) = DB2VOL(F(0x24) + (F(0x14) + F(0x28)));
+        M2C_FIELD(e, u16 *, 0x58) = DB2VOL(F(0x24) + (F(0x14) + F(0x2C)));
+        M2C_FIELD(e, u16 *, 0x40) = DB2VOL(F(0x20) + F(0x18) + (F(0x14) + F(0xC)));
+        M2C_FIELD(e, u16 *, 0x44) = DB2VOL(F(0x20) + F(0x1C) + (F(0x14) + F(0xC)));
+        M2C_FIELD(e, u16 *, 0x48) = DB2VOL(F(0x24) + F(0x28) + (F(0x14) + F(0xC)));
+        M2C_FIELD(e, u16 *, 0x5C) = DB2VOL(F(0x24) + F(0x2C) + (F(0x14) + F(0xC)));
         flags |= 0x80000000;
         M2C_FIELD(e, u16 *, 0x4C) = 0;
         M2C_FIELD(e, u16 *, 0x50) = 0;
