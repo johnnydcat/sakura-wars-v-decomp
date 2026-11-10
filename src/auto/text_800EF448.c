@@ -45457,8 +45457,13 @@ void fn_801443AC(void *arg0) {
 #pragma dont_inline off
 struct TileVec {
     f32 x, y, z, w;
-    TileVec &operator=(const TileVec &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
+inline void TileVecSet(TileVec &d, const TileVec &s) {
+    d.x = s.x;
+    d.y = s.y;
+    d.z = s.z;
+    d.w = s.w;
+}
 struct TileCapsule {
     TileVec a;
     TileVec b;
