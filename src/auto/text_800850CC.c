@@ -372,41 +372,40 @@ void fn_80085CAC(void *arg0) {
 void fn_80085F38(void *arg0) {
  s32 fn_80095D1C(s32); void *fn_8007F9D4(s32,s32); void *fn_8007FA0C(s32,void*,s32);
  M2C_UNK fn_8009AE54(s32,Variant*); M2C_UNK fn_8037D0E8(void*,M2C_UNK);
- Variant v; s32 manager; s32 self; s32 id; void *obj; void *node; void *child; s32 count; s32 side; f32 amount;
- self=(s32)arg0;
- if(M2C_FIELD(self,s32*,0x10)<4) {
- obj=M2C_FIELD(self,void**,0x54);
- M2C_FIELD(self,s32*,0x50)=0; M2C_FIELD(self,s32*,0x60)=0;
+ Variant v; s32 manager; struct { s32 value; } key; void *obj; void *node; void *child; s32 count; s32 side; f32 amount;
+ if(M2C_FIELD(arg0,s32*,0x10)<4) {
+ obj=M2C_FIELD(arg0,void**,0x54);
+ M2C_FIELD(arg0,s32*,0x50)=0; M2C_FIELD(arg0,s32*,0x60)=0;
  if(obj) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}
- M2C_FIELD(self,void**,0x54)=0;
+ M2C_FIELD(arg0,void**,0x54)=0;
  }
- if(M2C_FIELD(self,s32*,0x24)==0) id=M2C_FIELD(self,s32*,0x14);
- else if(M2C_FIELD(self,s32*,0x24)==1) id=(s32)M2C_FIELD(self,f32*,0x14);else id=0;
+ if(M2C_FIELD(arg0,s32*,0x24)==0) key.value=M2C_FIELD(arg0,s32*,0x14);
+ else if(M2C_FIELD(arg0,s32*,0x24)==1) key.value=(s32)M2C_FIELD(arg0,f32*,0x14);else key.value=0;
  manager=fn_80095D1C(0x105);
- if(M2C_FIELD(M2C_FIELD(M2C_FIELD(self,void**,0x294),void**,0x650),s32*,0x1C)>0) {
- node=fn_8007F9D4(manager,id);
- while(node) { if(!(M2C_FIELD(node,u32*,4)&0x40)) return; node=fn_8007FA0C(manager,node,id); }
+ if(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x294),void**,0x650),s32*,0x1C)>0) {
+ node=fn_8007F9D4(manager,key.value);
+ while(node) { if(!(M2C_FIELD(node,u32*,4)&0x40)) return; node=fn_8007FA0C(manager,node,key.value); }
  }
- node=fn_8007F9D4(manager,id);
+ node=fn_8007F9D4(manager,key.value);
  while(node) {
- if(M2C_FIELD(self,s32*,0x60)==0) side=M2C_FIELD(self,s32*,0x50);
- else if(M2C_FIELD(self,s32*,0x60)==1) side=(s32)M2C_FIELD(self,f32*,0x50);else side=0;
+ if(M2C_FIELD(arg0,s32*,0x60)==0) side=M2C_FIELD(arg0,s32*,0x50);
+ else if(M2C_FIELD(arg0,s32*,0x60)==1) side=(s32)M2C_FIELD(arg0,f32*,0x50);else side=0;
  if(side==0) child=M2C_FIELD(node,void**,0xB8);else child=M2C_FIELD(node,void**,0xBC);
- if(M2C_FIELD(self,s32*,0x38)==0) amount=(f32)M2C_FIELD(self,s32*,0x28);
- else if(M2C_FIELD(self,s32*,0x38)==1) amount=M2C_FIELD(self,f32*,0x28);
+ if(M2C_FIELD(arg0,s32*,0x38)==0) amount=(f32)M2C_FIELD(arg0,s32*,0x28);
+ else if(M2C_FIELD(arg0,s32*,0x38)==1) amount=M2C_FIELD(arg0,f32*,0x28);
  else amount=lbl_805719D0;
  M2C_FIELD(child,f32*,0xBC)=amount;
  M2C_FIELD(child,u32*,0xF0)|=0x80000000;
- if(M2C_FIELD(self,s32*,0x4C)==0) amount=(f32)M2C_FIELD(self,s32*,0x3C);
- else if(M2C_FIELD(self,s32*,0x4C)==1) amount=M2C_FIELD(self,f32*,0x3C);
+ if(M2C_FIELD(arg0,s32*,0x4C)==0) amount=(f32)M2C_FIELD(arg0,s32*,0x3C);
+ else if(M2C_FIELD(arg0,s32*,0x4C)==1) amount=M2C_FIELD(arg0,f32*,0x3C);
  else amount=lbl_805719D0;
  M2C_FIELD(child,f32*,0xC0)=amount;
  M2C_FIELD(child,u32*,0xF0)|=0x80000000;
- node=fn_8007FA0C(manager,node,id);
+ node=fn_8007FA0C(manager,node,key.value);
  }
  v.obj=0; v.value.i=1; v.type=0;
- M2C_FIELD(self,u16*,0x2BC)|=0x80;
- fn_8009AE54((s32)self+0x29C,&v);
+ M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
+ fn_8009AE54((s32)arg0+0x29C,&v);
  if(&v.obj!=0) {obj=v.obj;if(obj) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
 }
 #pragma opt_propagation reset
