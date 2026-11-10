@@ -3,6 +3,10 @@
 static char s_message_804EDC40[0x100];
 static char s_rBuf_804EDD40[0x100];
 static char s_wBuf_804EDE40[0x100];
+u8 lbl_804E8200[0x15E0];
+u8 lbl_804E97E0[0x30];
+f64 lbl_804E9810[4];
+f64 lbl_804E9830[4];
 typedef struct WpadWork803407D0 { u8 ch[4][0x578]; f32 mtx[12]; f64 a[4]; f64 b[4]; } WpadWork803407D0;
 #pragma push
 #pragma always_inline on
@@ -3764,11 +3768,11 @@ void fn_8033F7A0(void *arg0, void *status) {
     type = arg1[0x28];
     if (type == 1 && (u8)(arg1[0x36] + 253) <= 2) {
         if (M2C_FIELD(arg0, u8 *, 0x555) != 0) {
-            f32 zero;
+            f32 one;
+            f32 half;
             u32 x;
             u32 y;
-            f32 half;
-            f32 one;
+            f32 zero;
  M2C_FIELD(arg0,u8*,0x555)=0;
  zero=lbl_805754A8;x=M2C_FIELD(&lbl_80570668,u32*,0);y=lbl_8057066C;half=lbl_805754B0;one=lbl_805754B4;
             M2C_FIELD(p, u32 *, 0) = x;
@@ -9570,7 +9574,7 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf(msg + 0);
+            DBPrintf((char *)((u32)msg | 0));
             while (PPCMfl2cr() & 1) {
             }
         }
@@ -11110,7 +11114,7 @@ row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
 col=rem-row*M2C_FIELD(font,u16*,0x1A);
 *arg2=col*M2C_FIELD(font,u16*,0x10);
 *arg3 = row*M2C_FIELD(font,u16*,0x12);
-if(arg4 != NULL) *arg4 = *(font+M2C_FIELD(font,u16*,0x22)+glyph);
+if(arg4) *arg4 = (font+M2C_FIELD(font,u16*,0x22))[glyph];
 return result;
 }
 #pragma opt_propagation reset
@@ -13446,8 +13450,8 @@ u8 *fn_80354DE0(u8 *arg0, u32 *arg1) {
 #pragma global_optimizer reset
 #pragma global_optimizer off
 u16 *fn_80354F00(u16 *arg0, u32 *arg1) {
-    u16 c2;
     u32 out;
+    u16 c2;
     u16 c;
 
     c = *arg0;
@@ -13459,7 +13463,8 @@ u16 *fn_80354F00(u16 *arg0, u32 *arg1) {
     } else if (c <= 0xDBFF) {
         c2 = *arg0++;
         if (c2 >= 0xDC00 && c2 <= 0xDFFF) {
-            out = (((c & 0x3FF) << 10) | (c2 & 0x3FF)) + 0x10000;
+            out = ((c & 0x3FF) << 10) | (c2 & 0x3FF);
+            out += 0x10000;
         } else {
             return NULL;
         }
@@ -14367,7 +14372,7 @@ unsigned char title[32] __attribute__((aligned(32)));
 unsigned char file[0x8C];
 s32 ret;
 s32 opened=0;
-ret=fn_80346BC0(lbl_80435558,63,0);
+ret=fn_80346BC0(lbl_80435558,(1|2|4|8|16|32),0);
 if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
 if(ret==0) {
@@ -14881,7 +14886,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         ok = 1;
         count = (arg0[4] << 8) | arg0[5];
     }
-    if (!ok) goto fail;
+    if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
     offset = (u8 *)(ids + count + 1) - arg0;
     i = 0;
@@ -14990,8 +14995,8 @@ void fn_80357DC0(u32 arg0) {
  first=(u16*)(base+6);
  last=first+ItemNumTotal_80570810;
  p=item;
- size=item[1]-item[0]+2;
  end=*last;
+ size=item[1]-item[0]+2;
  memmove(item,p+1,item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
  if(p<item) *p-=2; else *p-=size;
@@ -17071,21 +17076,23 @@ void fn_8035C270(void) {
     s32 fn_80302F30(void);
     void fn_80302E70(void);
     void *fn_80302F40(void *);
+    u8 *task = lbl_804FB5E0;
+    u8 *code = lbl_80436980;
 
-    M2C_FIELD(lbl_804FB5E0, s32 *, 4) = 0;
+    M2C_FIELD(task, s32 *, 4) = 0;
     lbl_805708E0 = 0;
-    M2C_FIELD(lbl_804FB5E0, void **, 0xC) = lbl_80436980;
-    M2C_FIELD(lbl_804FB5E0, u32 *, 0x10) = lbl_8056FAAC;
-    M2C_FIELD(lbl_804FB5E0, s32 *, 0x14) = 0;
-    M2C_FIELD(lbl_804FB5E0, void **, 0x18) = lbl_804FB640;
-    M2C_FIELD(lbl_804FB5E0, s32 *, 0x1C) = 0x40;
-    M2C_FIELD(lbl_804FB5E0, s32 *, 0x20) = 0xCD2;
-    M2C_FIELD(lbl_804FB5E0, u16 *, 0x24) = lbl_8056FAA8;
-    M2C_FIELD(lbl_804FB5E0, u16 *, 0x26) = lbl_8056FAAA;
-    M2C_FIELD(lbl_804FB5E0, void **, 0x28) = fn_8035C1E0;
-    M2C_FIELD(lbl_804FB5E0, void **, 0x2C) = fn_8035C1F0;
-    M2C_FIELD(lbl_804FB5E0, void **, 0x30) = fn_8035C250;
-    M2C_FIELD(lbl_804FB5E0, void **, 0x34) = fn_8035C260;
+    M2C_FIELD(task, void **, 0xC) = code;
+    M2C_FIELD(task, u32 *, 0x10) = lbl_8056FAAC;
+    M2C_FIELD(task, s32 *, 0x14) = 0;
+    M2C_FIELD(task, void **, 0x18) = lbl_804FB640;
+    M2C_FIELD(task, s32 *, 0x1C) = 0x40;
+    M2C_FIELD(task, s32 *, 0x20) = 0xCD2;
+    M2C_FIELD(task, u16 *, 0x24) = lbl_8056FAA8;
+    M2C_FIELD(task, u16 *, 0x26) = lbl_8056FAAA;
+    M2C_FIELD(task, void **, 0x28) = fn_8035C1E0;
+    M2C_FIELD(task, void **, 0x2C) = fn_8035C1F0;
+    M2C_FIELD(task, void **, 0x30) = fn_8035C250;
+    M2C_FIELD(task, void **, 0x34) = fn_8035C260;
     lbl_805708DC = 0;
     OSInitThreadQueue((void *)&lbl_805708D0);
     if (!fn_80302F30()) {
