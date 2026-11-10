@@ -33964,7 +33964,7 @@ fn_8039E5C8((u8*)arg0+0x4AC,mat,(u8*)M2C_FIELD(arg0,void**,0x238)+0x79C);
 #pragma global_optimizer off
 void fn_801C92AC(void *actor,void *movement) {
 void fn_801CAC58(void*);
-M2C_UNK fn_801CAD48(s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
+M2C_UNK fn_801CAD48();
 void fn_801B7C8C(s32);
 void fn_80174E00(void*,s32);M2C_UNK fn_80174E6C(void*,s32);void fn_80175364(void*,s32);void fn_8006063C(void*,void*);
 s32 fn_801BB434(void*,void*,void*,void*,void*,s32,s32);
