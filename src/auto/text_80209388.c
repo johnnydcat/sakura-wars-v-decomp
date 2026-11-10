@@ -62,30 +62,6 @@ static inline const char *VariantStr80209388(void *self) {
  return (const char *)lbl_8056FC10;
 }
 
-static inline const char *VariantStr38_80209388(void *self) {
- extern u32 lbl_8056ED60[2];
- extern void *lbl_8056FC10;
- if (M2C_FIELD(self, s32 *, 0x38) != 2) return (const char *)lbl_8056ED60;
- if (M2C_FIELD(self, void **, 0x2C) != NULL) return M2C_FIELD(self, const char **, 0x2C) + 0xC;
- return (const char *)lbl_8056FC10;
-}
-
-static inline const char *VariantStr4C_80209388(void *self) {
- extern u32 lbl_8056ED60[2];
- extern void *lbl_8056FC10;
- if (M2C_FIELD(self, s32 *, 0x4C) != 2) return (const char *)lbl_8056ED60;
- if (M2C_FIELD(self, void **, 0x40) != NULL) return M2C_FIELD(self, const char **, 0x40) + 0xC;
- return (const char *)lbl_8056FC10;
-}
-
-static inline const char *VariantStr60_80209388(void *self) {
- extern u32 lbl_8056ED60[2];
- extern void *lbl_8056FC10;
- if (M2C_FIELD(self, s32 *, 0x60) != 2) return (const char *)lbl_8056ED60;
- if (M2C_FIELD(self, void **, 0x54) != NULL) return M2C_FIELD(self, const char **, 0x54) + 0xC;
- return (const char *)lbl_8056FC10;
-}
-
 #pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
