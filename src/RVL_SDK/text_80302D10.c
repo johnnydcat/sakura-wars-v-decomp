@@ -1090,6 +1090,7 @@ void __DVDFSInit(void) {
     }
 }
 
+#pragma opt_lifetimes off
 s32 fn_803039D0(const char *pathPtr) {
     extern FSTEntry *FstStart_80570490;
     extern char *FstStringStart_8057048C;
