@@ -1366,21 +1366,19 @@ void fn_803318A0(void *arg0, s8 arg1) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s8 *, 1) = arg1;
 }
 
-static inline s8 SignByte803318B0(u8 value) {
-    return (s8) value;
-}
-
 #pragma cplusplus on
 #pragma push
 #pragma global_optimizer off
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
     u8 s[3];
     u32 v;
+    u32 b;
 
     v = arg0->slot17();
     *(u16 *) s = v >> 16;
-    s[2] = v >> 8;
-    return SignByte803318B0(v >> 8);
+    b = (v >> 8) & 0xFF;
+    s[2] = b;
+    return (s8) b;
 }
 #pragma pop
 #pragma cplusplus reset
