@@ -3887,6 +3887,7 @@ void *fn_802E0C58(void *arg0) {
 #pragma global_optimizer off
 #pragma push
 #pragma scheduling 750
+#pragma peephole off
 void *fn_802E0CF8(void *arg0) {
 M2C_UNK memset(void*,s32,s32); void *memcpy(void*,const void*,u32);
 u16 fn_802DFC58(void*); void *fn_802E0F58(void); s16 *fn_802E35DC(void*);
