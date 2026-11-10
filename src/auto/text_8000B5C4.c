@@ -7840,19 +7840,19 @@ M2C_UNK fn_80360E18();
 M2C_UNK fn_80360EA0();
 void fn_8039F0F0(f32,f32,const char*,...);
 void *pad = lbl_8043B948[0];
-struct {const char *text;} strings; s32 n; struct {s32 *ptr;} resource;
+const char *base; s32 n; union {s32 *ptr; s32 value;} resource;
 fn_80360E3C();
 fn_80360E18(12);
 resource.ptr=(s32*)fn_80017BB0();
-strings.text=lbl_803B7400;
-fn_8039F0F0(lbl_80570EB8,lbl_80570EB8,strings.text+0x4D,resource.ptr[0]);
-fn_8039F0F0(lbl_80570EB8,lbl_80570EBC,strings.text+0x4D,resource.ptr[1]);
-fn_8039F0F0(lbl_80570EC0,lbl_80570EA8,strings.text+0x4D,lbl_8056EC74);
-fn_8039F0F0(lbl_80570EC0,lbl_80570EC4,strings.text+0x50);
-fn_8039F0F0(lbl_80570EC8,lbl_80570EC4,strings.text+0x52);
-fn_8039F0F0(lbl_80570EC0,lbl_80570ECC,strings.text+0x4D,lbl_8056EC74);
-resource.ptr=(s32*)fn_8000F2E4();
-fn_8039F0F0(lbl_80570ED0,lbl_80570ED4,strings.text+0x54,fn_8000F2D8(),resource.ptr);
+base=lbl_803B7400;
+fn_8039F0F0(lbl_80570EB8,lbl_80570EB8,base+0x4D,resource.ptr[0]);
+fn_8039F0F0(lbl_80570EB8,lbl_80570EBC,base+0x4D,resource.ptr[1]);
+fn_8039F0F0(lbl_80570EC0,lbl_80570EA8,base+0x4D,lbl_8056EC74);
+fn_8039F0F0(lbl_80570EC0,lbl_80570EC4,base+0x50);
+fn_8039F0F0(lbl_80570EC8,lbl_80570EC4,base+0x52);
+fn_8039F0F0(lbl_80570EC0,lbl_80570ECC,base+0x4D,lbl_8056EC74);
+resource.value=(s32)fn_8000F2E4();
+fn_8039F0F0(lbl_80570ED0,lbl_80570ED4,base+0x54,fn_8000F2D8(),resource.value);
 if(M2C_FIELD(pad,u32*,0x64)&1){
  if(--M2C_FIELD(arg0,s32*,0x74)<0){fn_80016564(arg0);M2C_FIELD(arg0,s32*,0x74)=22;}
 }
