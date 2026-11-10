@@ -1182,6 +1182,7 @@ s32 fn_803039D0(const char *pathPtr) {
         pathPtr += length + 1;
     }
 }
+#pragma opt_lifetimes reset
 
 s32 fn_80303CE0(s32 arg0, void *arg1) {
     extern FSTEntry *FstStart_80570490;
