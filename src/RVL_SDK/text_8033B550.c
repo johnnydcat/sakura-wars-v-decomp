@@ -3777,8 +3777,8 @@ void fn_8033F7A0(void *arg0, void *status) {
         if (M2C_FIELD(arg0, u8 *, 0x555) != 0) {
             f32 one;
             f32 half;
-            u32 x;
             u32 y;
+            u32 x;
             f32 zero;
  M2C_FIELD(arg0,u8*,0x555)=0;
  zero=lbl_805754A8;x=M2C_FIELD(&lbl_80570668,u32*,0);y=lbl_8057066C;half=lbl_805754B0;one=lbl_805754B4;
@@ -8552,7 +8552,7 @@ void OSInit(void) {
  void __OSGetExecParams(s32 *);
  void OSReport(const char *, ...);
  void InquiryCallback(s32,void *);
- u8 *bi; void *p;
+ void *bi; void *p;
  u32 required, revision, version, date;
  GXColor bg, fg;
  OSIOSVersion ios;
@@ -8568,8 +8568,8 @@ void OSInit(void) {
  PPCMthid4(0x83900000); PPCDisableSpeculation(); PPCSetFpNonIEEEMode();
  BootInfo_805706F0=(void *)0x80000000;
  BI2DebugFlag_805706EC=0; __DVDLongFileNameFlag=0;
- bi=*(u8 **)0x800000F4;
- if(bi) { BI2DebugFlag_805706EC=(u32 *)(bi+12); __PADSpec=*(s32 *)(bi+0x24); *(u8 *)0x800030E8=*(u32 *)(bi+12); *(u8 *)0x800030E9=__PADSpec; }
+ bi=*(void **)0x800000F4;
+ if(bi) { BI2DebugFlag_805706EC=(u32 *)((u8 *)bi+12); __PADSpec=M2C_FIELD(bi,s32 *,0x24); *(u8 *)0x800030E8=M2C_FIELD(bi,u32 *,12); *(u8 *)0x800030E9=__PADSpec; }
  else if(*(u32 *)0x80000034) { BI2DebugFlagHolder_805706E8=*(u8 *)0x800030E8; BI2DebugFlag_805706EC=&BI2DebugFlagHolder_805706E8; __PADSpec=*(u8 *)0x800030E9; }
  __DVDLongFileNameFlag=1;
  p=*(void **)0x8000310C;
@@ -14449,17 +14449,19 @@ s32 fn_80356B90(void) {
 #pragma push
 #pragma dont_inline on
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 602
 void __OSPlayTimeAlarmExpired(void) {
 extern void (*__OSExpireCallback)(void);
 s32 fn_80354340(s32); void fn_803525C0(void);
 s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
 s32 fn_803540A0(void *);
-s32 thread; u8 *stack;
+u8 *stack; s32 thread; s32 rc; s32 zero;
 if (__OSExpireCallback != NULL) { __OSExpireCallback(); return; }
 for(thread=*(s32*)0x800000DC;thread!=0;thread=*(s32*)(thread+0x2FC)) fn_80354340(thread);
 stack=(u8*)(*(s32*)0x80003128-0x1320);
-if (fn_80353A10(stack,fn_80356B90,NULL,stack+0x1320,0x1000,0,0)==0) fn_803525C0();
+zero=0;
+rc=fn_80353A10(stack,fn_80356B90,NULL,stack+0x1320,0x1000,zero,0);
+if (rc==0) fn_803525C0();
 fn_803540A0(stack);
 }
 #pragma pop
@@ -15921,10 +15923,9 @@ void SIInterruptHandler(s32 arg0, s32 arg1) {
  u32 fn_80359390(void);
  s32 SITransfer(s32,void *,s32,void *,s32,void *,s64);
  void GetTypeCallback(s32,s32);
+ u8 *base=(u8 *)Packet_804F72E0;
  u32 reg;
- u8 *base;
  reg=*(volatile u32 *)0xCD006434;
- base=(u8 *)Packet_804F72E0;
  if((reg&0xC0000000U)==0xC0000000U) {
   s32 chan;
   u32 sr;
