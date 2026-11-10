@@ -2722,7 +2722,7 @@ void fn_80306BF0(u32 arg0) {
  extern u32 lbl_80570534;
  s32 level0=OSDisableInterrupts();
  if(lbl_805704A0==0) M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
- else {u32 index=lbl_805704A0; u8 *info=__ErrorInfo; index--; info=index*0x14+info; M2C_FIELD(info,u32*,0x28)=arg0;}
+ else {u32 index=lbl_805704A0; u8 *info=__ErrorInfo; u8 *slot; index--; slot=info; slot+=index*0x14; M2C_FIELD(slot,u32*,0x28)=arg0;}
  OSRestoreInterrupts(level0);
  if(arg0==0x10) {fn_80309DF0(0x1234568,(void (*)(s32,s32))fn_80304B20);return;}
  if(arg0==0x20) {fn_80309DF0(0x1234569,(void (*)(s32,s32))fn_80304B20);return;}
@@ -9625,6 +9625,7 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
 #pragma opt_lifetimes reset
 void fn_80314240(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
 u32 reg0,reg1,reg2,reg3,filter0,filter1;
+struct GXRef { void *p; } gx;
 volatile GXWritePipe *pipe=(volatile GXWritePipe*)0xCC008000;
 if(arg0) {
 reg0=0;
@@ -9685,10 +9686,10 @@ filter1=__rlwimi(filter1,0,6,20,25);
 filter1=__rlwimi(filter1,0,12,14,19);
 }
 pipe->byte=0x61;
-arg3=__GXData;
+gx=*(struct GXRef *)&__GXData;
 pipe->word=filter0;
 pipe->byte=0x61;pipe->word=filter1;
-M2C_FIELD(arg3,u16*,2)=0;
+M2C_FIELD(gx.p,u16*,2)=0;
 }
 
 void fn_80314430(s32 arg0) {
