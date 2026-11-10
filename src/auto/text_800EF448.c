@@ -2,6 +2,10 @@
 #pragma function_align 4
 #include "common.h"
 typedef f32 F32_8057267C;
+typedef struct PtrList8011052C {
+    s32 count;
+    void *items[1];
+} PtrList8011052C;
 typedef const f32 F32_80572680;
 typedef const f32 F32_80572BC8;
 typedef const f32 F32_80572BCC;
