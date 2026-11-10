@@ -1688,12 +1688,9 @@ void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8022B988(void);
     extern S8044E4F0 lbl_8044E4F0;
-    S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
-    s32 n;
+    S8044E4F0 *const p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
 
-    n = p->count - 1;
-    p->count = n;
-    if (n == 0) {
+    if (--p->count == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -20292,6 +20289,11 @@ static inline s32 Unk80251D28_Stop(Unk80251D28Sub *s) {
     return count;
 }
 
+extern u8 lbl_8046E730[];
+static inline u8 *Unk80251D28_Sub(void) {
+    return lbl_8046E730 + 0x10;
+}
+
 #pragma opt_common_subs off
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
@@ -20314,11 +20316,13 @@ void fn_80251D28(void) {
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
         M2C_FIELD(g, s32 *, 4) = 0;
         count = 0;
-        for (i = 0, entry = (s32 *)(p + 0x70); i < 8; i++, entry = (s32 *)((u8 *)entry + 0x690)) {
-            if (*entry == 1) {
+        entry = (s32 *)(p + 0x70);
+        for (i = 0; i < 8; i++) {
+            if (entry[0] == 1) {
                 fn_80251514(entry);
                 count++;
             }
+            entry += 0x1A4;
         }
         if (count == 0) {
             fn_80254510(0, 1);
