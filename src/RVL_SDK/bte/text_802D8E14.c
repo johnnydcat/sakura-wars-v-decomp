@@ -38,6 +38,11 @@ static inline void *BteMessagePayload(s16 *message, u16 event) {
     return message + 4;
 }
 
+static inline void BteHidSetState(u8 *p) {
+    p[0] = 6;
+    M2C_FIELD(p, u16 *, 0xa) = 0x100;
+}
+
 typedef s32 SdpInitResult;
 
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
@@ -11758,8 +11763,9 @@ void fn_802F442C(void *arg0) {
   if(M2C_FIELD(arg0,u16*,6)==0 && len==1 && (psm==0xA || psm==2) && (u8)((s32(*)(s32))fn_802E7D6C)(handle)==0) {
    if(lbl_804DBFA0[0]>=2U) ((void(*)(void*,const void*,u32,u32,u32,u32,u32))fn_802D8820)((void*)0x80001,str+0x24,handle,M2C_FIELD(arg0,u16*,6),len,psm,M2C_FIELD(lbl_804DBFA0,u16*,0x7C8));
    M2C_FIELD(arg0,u16*,6)=2;
-   fn_802D60E0(lbl_804DBFA0+0x7C0,arg0);
-   if(M2C_FIELD(lbl_804DBFA0,u16*,0x7C8)==1) fn_802D8D90(lbl_804DBFA0+0x7CC,4,1);
+   link=lbl_804DBFA0;
+   fn_802D60E0((u8 *)link+0x7C0,arg0);
+   if(M2C_FIELD(link,u16*,0x7C8)==1) fn_802D8D90((u8 *)link+0x7CC,4,1);
    return;
   }
   fn_802D5CB0((s32)arg0);
@@ -14487,7 +14493,6 @@ u8 *p;
 u32 b,a;
 u32 d,c;
 u32 f,e;
-u8 fl;
 p=fn_802F88B0((s32)arg0,arg3[0]);
 if(!p) {
 if(arg1) {
@@ -14524,9 +14529,8 @@ p=fn_802F88B0((s32)arg0,arg3[0]);
 if(!p || !(p[0x69]&6)) return;
 {
 fn_802FD26C(p);
-fl=p[0x69];
-if(fl&2) {
-p[0x69]=fl&~2;
+if(p[0x69]&2) {
+p[0x69]&=~2;
 {
 e=((volatile BtePortParameters*)&params)->baud;f=((volatile BtePortParameters*)&params)->dataBits;((volatile BtePortParameters*)(p+0x51))->baud=e;((volatile BtePortParameters*)(p+0x51))->dataBits=f;
 e=((volatile BtePortParameters*)&params)->stopBits;f=((volatile BtePortParameters*)&params)->parity;((volatile BtePortParameters*)(p+0x51))->stopBits=e;((volatile BtePortParameters*)(p+0x51))->parity=f;
@@ -14542,7 +14546,7 @@ fn_802FC0A0(arg0,arg3[0],1,(s32)(p+0x51),0xc00);
 fn_802FD1EC(p,60);
 return;
 }
-} else p[0x69]=fl&~4;
+} else p[0x69]&=~4;
 if((M2C_FIELD(arg3,u16*,0x12)&0xc00)==0xc00 || (M2C_FIELD(arg3,u16*,0x12)&0x3000)==0x3000) {
 fn_802F7AE0(arg0,p[0xd],(s32)&params,0);
 return;
@@ -17816,7 +17820,7 @@ void fn_802E77F0(u16 handle, u32 status)
     u8 *dev;
     u8 *dev2;
     u8 saved;
-    u8 old;
+    u32 old;
     u8 res;
     u8 queued;
     u32 mode;
