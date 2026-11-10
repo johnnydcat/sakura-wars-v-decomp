@@ -19549,17 +19549,16 @@ static inline s32 fn_803ACF94_copy2(void *arg0, s32 size, void *data) {
 #pragma opt_lifetimes on
 s32 fn_803ACF94(void *arg0, void *arg1, s32 arg2) {
     s32 fn_803ACE58();
-    s32 count;
+    s32 *p = arg1;
 
-    if (arg1 == NULL) {
+    if (p == NULL) {
         return fn_803ACF94_alloc(arg0, arg2);
     }
-    count = M2C_FIELD(arg1, s32 *, 8);
-    if (count > 1) {
-        M2C_FIELD(arg1, s32 *, 8) = count - 1;
-        return fn_803ACF94_copy4(arg0, (u8 *) arg1 + 0xC, M2C_FIELD(arg1, s32 *, 4), arg2);
+    if (p[2] > 1) {
+        p[2]--;
+        return fn_803ACF94_copy4(arg0, p + 3, p[1], arg2);
     }
-    return fn_803ACE58(arg0, arg1, arg2);
+    return fn_803ACE58(arg0, p, arg2);
 }
 
 void fn_803AD000(void *arg0) {
