@@ -45184,19 +45184,6 @@ return 0;
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
-static inline s16 WrapX43794(s32 map, s16 c) {
-    if (M2C_FIELD(map, s32 *, 0x7C) == 0) {
-        if (c < 0) return 0;
-        if (c >= M2C_FIELD(map, s16 *, 0x78)) return M2C_FIELD(map, s16 *, 0x78) - 1;
-        return c;
-    }
-    return c % M2C_FIELD(map, s16 *, 0x78);
-}
-static inline s16 ClampY43794(s32 map, s16 c) {
-    if (c < 0) return 0;
-    if (c >= M2C_FIELD(map, s16 *, 0x7A)) return M2C_FIELD(map, s16 *, 0x7A) - 1;
-    return c;
-}
 extern "C" s32 fn_80143794(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma cplusplus reset
     void fn_80143EE0(void *, s32, s32, s32, s32, s16, s32, s16, s16);
