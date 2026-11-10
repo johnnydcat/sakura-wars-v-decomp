@@ -15914,7 +15914,6 @@ static inline s32 SIGetResponseRaw(s32 chan) {
  }
  return 0;
 }
-#pragma opt_propagation off
 void SIInterruptHandler(s32 arg0, s32 arg1) {
  extern u32 Type_80435838[4];
  extern u32 lbl_80570820;
