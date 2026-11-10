@@ -365,7 +365,7 @@ static inline BOOL isSame(s8 *path, s8 *name) {
     extern Locale lbl_8040B970;
     s8 *cursor;
     struct {s32 value;} first;
-    s32 b;
+    struct {s32 value;} second;
     BOOL big;
     cursor = name;
     while (*cursor != '\0') {
@@ -373,11 +373,11 @@ static inline BOOL isSame(s8 *path, s8 *name) {
         big = TRUE;
         if ((u32)first.value <= 0xFF) big = FALSE;
         first.value = big ? first.value : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[first.value];
-        b = *path++;
+        second.value = *path++;
         big = TRUE;
-        if ((u32)b <= 0xFF) big = FALSE;
-        b = big ? b : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
-        if (b != first.value) {
+        if ((u32)second.value <= 0xFF) big = FALSE;
+        second.value = big ? second.value : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[second.value];
+        if (second.value != first.value) {
             return FALSE;
         }
     }
