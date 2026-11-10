@@ -1315,6 +1315,9 @@ y+=M2C_FIELD(arg0,s32*,0x204);
 fn_8039F0F0(lbl_803D89E0+196,(f32)xpos,(f32)y);
 }
 
+static inline void SetRect_80368424(s32 *rect, s32 x, s32 y, s32 w, s32 h) {
+rect[0]=x;rect[1]=y;rect[2]=w;rect[3]=h;
+}
 #pragma push
 #pragma opt_propagation off
 void fn_80368424(void *arg0, s32 x, s32 arg2, s32 *rect) {
@@ -13251,9 +13254,9 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
-    u32 i;
     Key58 *src;
     Key58 *dst;
+    u32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x14));
@@ -13264,7 +13267,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     src = (Key58 *)arg1;
-    for (i = 0; i != (u32)arg2; i++, src++) {
+    for (i = 0; i != (u32)arg2; i++) {
         dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
         dst->f0 = src->f0;
         dst->i[0] = src->i[0];
@@ -13288,6 +13291,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         dst->f[2] = src->f[2];
         dst->f[3] = src->f[3];
         dst->f[4] = src->f[4];
+        src++;
     }
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2 - 1;
@@ -13333,14 +13337,14 @@ temp_f0=var_f4-temp_f1;
 one=lbl_805757D0;
 temp_f2=var_f5-temp_f1;
 temp_f1b=var_f5-var_f4;
-l=one-M2C_FIELD(arg2,f32*,0x44);
-var_f4=temp_f0/temp_f2;
 temp_f3=M2C_FIELD(arg2,f32*,0x48);
+var_f4=temp_f0/temp_f2;
 m=M2C_FIELD(arg2,f32*,0x4C);
 g=M2C_FIELD(arg2,f32*,0x8);
 i=M2C_FIELD(arg2,f32*,0xC);
 var_f5=temp_f1b/temp_f2;
 h=M2C_FIELD(arg2,f32*,0x10);
+l=one-M2C_FIELD(arg2,f32*,0x44);
 j=one-m;
 k=l*(one-temp_f3);
 temp_f2_2=l*(one+temp_f3);
