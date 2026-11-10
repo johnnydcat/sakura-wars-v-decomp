@@ -17089,7 +17089,7 @@ void fn_8024B348(s32 *arg0, s32 *arg1) {
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 void fn_8024B4D8(s32 *arg0, s32 *arg1, u8 *lut) {
-#pragma scheduling 7450
+#pragma scheduling off
     u8 *src;
     s32 extra;
     s32 inner;
@@ -47714,7 +47714,7 @@ void fn_802923D8(void *arg0, u8 *dst) {
 
 #pragma use_lmw_stmw on
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 s32 fn_80292438(s8 *arg0, u8 *arg1) {
  u32 strlen(s8 *);
  s32 fn_80291C34(u8 *,s32,u16 *,u16 *,u16 *);
