@@ -7370,7 +7370,7 @@ void fn_802E9874(u8 *arg0) {
 #pragma scheduling reset
 #pragma scheduling reset
 void fn_802E9950(void *arg0) {
-    void fn_802E56E0(u8 *, void *, u8);
+    void fn_802E56E0(u8 *, Arg802E56E0, u8);
     void fn_802E72CC(u8 *, u8 *);
     u8 a[6];
     u8 b[3];
