@@ -672,9 +672,6 @@ static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
     v->x = x; v->y = y; v->z = z;
 }
-static inline void SetVec4WBE_80042D48(Vec4W_80050C8C *v, f32 *p) {
-    SetVec4W_80050C8C(v, SwapF32p_8004747C(p), SwapF32p_8004747C(p + 1), SwapF32p_8004747C(p + 2));
-}
 
 s32 fn_80381544(f32);
 extern const f32 lbl_805714DC;
