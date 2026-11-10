@@ -3155,7 +3155,7 @@ s32 fn_8036BAF8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 s32 fn_8036BBC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_803634E4(s32);
-    s32 fn_8036B3F4(void *, s32, s32, s32, s32, s32 *);
+    s32 fn_8036B3F4();
     extern M2C_UNK fn_803610E8();
     extern s32 lbl_805709A0;
     void *obj;
