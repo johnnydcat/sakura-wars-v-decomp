@@ -10014,7 +10014,8 @@ data_size = bytes_copied = 1;
 }
 if (seg_req) {
 memcpy(p_out, (u8 *)arg5 + ((u16 *)arg5)[2] + 8, bytes_copied);
-{u16 offset = ((u16 *)arg5)[2] + bytes_copied; u16 len = ((u16 *)arg5)[1] - bytes_copied;
+{u16 len; u16 offset; offset = ((u16 *)arg5)[2]; len = ((u16 *)arg5)[1];
+offset += bytes_copied; len -= bytes_copied;
 ((u16 *)arg5)[1] = len;
 ((u16 *)arg5)[2] = offset;}
 } else if (use_data == 1) {
@@ -10037,6 +10038,7 @@ return 0;
 }
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
+#pragma scheduling reset
 
 #pragma push
 #pragma dont_inline on
