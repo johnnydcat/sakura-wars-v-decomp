@@ -10653,8 +10653,8 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
                 arg3[j] = ((u32 *)(p + 0x84))[j];
             }
         }
-        p = p + 8;
-        arg3 = arg3 + 2;
+        p += 8;
+        arg3 += 2;
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
@@ -18551,7 +18551,6 @@ s32 fn_800C79B4(void *arg0) {
  M2C_UNK fn_8000D82C(s32);
  s32 fn_8001B544(s32);
  M2C_UNK fn_8037EEDC(s32,u8,s32);
- void **array;
  void *self;
  void *group;
  u32 count;
@@ -18561,6 +18560,9 @@ s32 fn_800C79B4(void *arg0) {
  s32 bytes;
  void *owner;
  u32 index;
+ s32 offset;
+ void **out;
+ void **array;
  self=arg0;
  array=0;
  owner=M2C_FIELD(self,void**,0x14);
@@ -18574,9 +18576,8 @@ s32 fn_800C79B4(void *arg0) {
  array=(void**)fn_8000D7B8(bytes);
  if(!array) goto fail;
  fn_8037EEDC((s32)array,0,bytes);
- {void **out=array;
- s32 offset;
- u32 i;
+ out=array;
+ {u32 i;
  for(i=0,offset=0;i<count;offset+=4,out++,i++) {
  if(i>=M2C_FIELD(M2C_FIELD(group,void**,0x14),u32*,0x14))item=0;
  else item=M2C_FIELD(M2C_FIELD(group,void**,0x18),void**,offset);
