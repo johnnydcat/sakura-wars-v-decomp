@@ -449,6 +449,7 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
     } Self;
     Self *self = (Self *) arg0;
     void *sp8;
+    u8 zero = 0;
     s32 level;
     VJob *job;
     s32 i;
@@ -470,7 +471,6 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
                 it = it->next;
                 job = (VJob *) ((u8 *) cur - 4);
                 if (job == arg1) {
-                    u8 zero = 0;
                     sp8 = cur;
                     fn_802B1890(list, &sp8);
                     job->unkC = zero;
@@ -2154,7 +2154,7 @@ void fn_802AF530(u8 *arg0, u8 *arg1) {
     u8 *node;
     void *it1;
     void *it2;
-    Link *p;
+    struct Iterator { Link *value; } iter;
 
     outer = OSDisableInterrupts();
     level1 = OSDisableInterrupts();
@@ -2165,15 +2165,15 @@ void fn_802AF530(u8 *arg0, u8 *arg1) {
     OSRestoreInterrupts(level1);
     level2 = OSDisableInterrupts();
     fn_802B1960((s32) arg0 + 0x10, (s32) node);
-    p = (Link *) (arg0 + 8);
-    while (p != ((Link *) (arg0 + 8))->next) {
-        Link *prev = p->prev;
+    iter.value = (Link *) (arg0 + 8);
+    while (iter.value != ((Link *) (arg0 + 8))->next) {
+        Link *prev = iter.value->prev;
         if (M2C_FIELD(prev, s32 *, -0x54) <= M2C_FIELD(arg1, s32 *, 0xA8)) {
             break;
         }
-        p = prev;
+        iter = *(struct Iterator *)&prev;
     }
-    it2 = p;
+    it2 = iter.value;
     fn_802B1930(arg0 + 4, &it2, node);
     OSRestoreInterrupts(level2);
     {
