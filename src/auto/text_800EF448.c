@@ -49,19 +49,6 @@ static inline void SelectionVec36434(void *p,f32 x,f32 y,f32 z,f32 w) {
  M2C_FIELD(p,f32*,0)=x;M2C_FIELD(p,f32*,4)=y;M2C_FIELD(p,f32*,8)=z;M2C_FIELD(p,f32*,12)=w;
 }
 M2C_UNK fn_80148AF0();
-static inline s16 WrapX80143794(void *self, s16 c) {
-    if (M2C_FIELD(self, s32 *, 0x7C) == 0) {
-        if (c < 0) return 0;
-        if (c >= M2C_FIELD(self, s16 *, 0x78)) return M2C_FIELD(self, s16 *, 0x78) - 1;
-        return c;
-    }
-    return c % M2C_FIELD(self, s16 *, 0x78);
-}
-static inline s16 ClampY80143794(void *self, s16 c) {
-    if (c < 0) return 0;
-    if (c >= M2C_FIELD(self, s16 *, 0x7A)) return M2C_FIELD(self, s16 *, 0x7A) - 1;
-    return c;
-}
 static inline const u8 *ActorTableAtEEE8(const u8 *base, s32 offset) {
     return base + offset;
 }
@@ -27475,10 +27462,10 @@ void fn_801200A4(s32 arg0, s32 arg1) {
     u32 idx;
     s32 key;
     f32 *p;
+    s32 i;
     s32 r;
     f32 f31;
     f32 t;
-    s32 i;
 
     if (arg1 < 0x2C) return;
     if (arg1 > 0x30) return;
@@ -27646,9 +27633,11 @@ void fn_801200A4(s32 arg0, s32 arg1) {
             }
             M2C_FIELD(owner, f32 *, 0xFC) = *p;
             fn_8039EBA4(mtx);
-            t = fn_8039E128(lbl_805729A4) - lbl_805729A4;
+            {
+            f32 t2 = fn_8039E128(lbl_805729A4) - lbl_805729A4;
             vec1[0] = fn_8039E128(lbl_805729A4) - lbl_80572990;
-            vec1[1] = t;
+            vec1[1] = t2;
+            }
             vec1[2] = f31;
             vec1[3] = lbl_8057299C;
             fn_803A11D0(vec1, vec1, (s32) vec2);
