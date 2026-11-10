@@ -764,9 +764,9 @@ static inline u64 SwapU64Tmp(u64 v) {
 
     a = ((u32 *)&v)[0];
     lo = __lwbrx(&a, 0);
+    r.w[1] = lo;
     b = ((u32 *)&v)[1];
     hi = __lwbrx(&b, 0);
-    r.w[1] = lo;
     r.w[0] = hi;
     return r.q;
 }
