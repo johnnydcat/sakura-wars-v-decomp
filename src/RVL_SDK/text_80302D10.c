@@ -28,7 +28,6 @@ available=maxlen-len;out=path+len;left=available;
 while(left && *name){*out++=*name++;--left;}
  return len+(available-left);
  }
- #pragma pop
  static inline volatile u32 *EXIRegistersForChannel(s32 chan) { return (volatile u32 *)(0xCD006800 + chan * 20); }
 volatile u32 __EXIRegsTC[0x1A10] : 0xCD000000;
 extern s32 lbl_80570580, lbl_80570584, lbl_8057058C;
