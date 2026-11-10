@@ -10516,9 +10516,9 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 typedef struct OSFatalParam { GXColor fg; GXColor bg; const char *msg; } OSFatalParam;
-static inline void SetFatalParam8034(OSFatalParam *fp, GXColor fg, GXColor bg, const char *msg) {
-    fp->fg = fg;
-    fp->bg = bg;
+static inline void SetFatalParam8034(OSFatalParam *fp, const GXColor *fg, const GXColor *bg, const char *msg) {
+    fp->fg = *fg;
+    fp->bg = *bg;
     fp->msg = msg;
 }
 #pragma push
