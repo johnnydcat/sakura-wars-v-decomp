@@ -451,7 +451,7 @@ void fn_800861C4(void *arg0) {
 void fn_80086428(void *arg0) {
 s32 fn_80095D1C(s32); void *fn_8007F9D4(s32,s32); void *fn_8007FA0C(s32,void*,s32);
 M2C_UNK fn_8009AE54(s32,Variant*); M2C_UNK fn_8037D0E8(void*,M2C_UNK);
-Variant v; struct {s32 value;} id; s32 color; s32 manager; void *obj,*node; u32 *child; s32 count,b,side,index,type; struct {s32 value;} c,e; struct {s32 value;} d;
+Variant v; struct {s32 value;} id; s32 color; s32 manager; void *obj,*node; u32 *child; s32 count,side; struct IndexWord {s32 value;} index; struct TypeWord {s32 value;} type; struct {s32 value;} b,c,e; struct {s32 value;} d;
 if(M2C_FIELD(arg0,s32*,0x10)<6) {obj=M2C_FIELD(arg0,void**,124); M2C_FIELD(arg0,s32*,120)=-1; M2C_FIELD(arg0,s32*,136)=0; if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);} M2C_FIELD(arg0,void**,124)=NULL;}
 if(M2C_FIELD(arg0,s32*,0x10)<7) {obj=M2C_FIELD(arg0,void**,144); M2C_FIELD(arg0,s32*,140)=0; M2C_FIELD(arg0,s32*,156)=0; if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);} M2C_FIELD(arg0,void**,144)=NULL;}
 if(M2C_FIELD(arg0,s32*,0x24)==0) id.value=M2C_FIELD(arg0,s32*,0x14);
@@ -460,11 +460,11 @@ if(M2C_FIELD(arg0,s32*,0x4c)==0) c.value=M2C_FIELD(arg0,s32*,0x3c);
 else if(M2C_FIELD(arg0,s32*,0x4c)==1) c.value=(s32)M2C_FIELD(arg0,f32*,0x3c);else c.value=0;
 if(M2C_FIELD(arg0,s32*,0x60)==0) d.value=M2C_FIELD(arg0,s32*,0x50);
 else if(M2C_FIELD(arg0,s32*,0x60)==1) d.value=(s32)M2C_FIELD(arg0,f32*,0x50);else d.value=0;
-if(M2C_FIELD(arg0,s32*,0x38)==0) b=M2C_FIELD(arg0,s32*,0x28);
-else if(M2C_FIELD(arg0,s32*,0x38)==1) b=(s32)M2C_FIELD(arg0,f32*,0x28);else b=0;
+if(M2C_FIELD(arg0,s32*,0x38)==0) b.value=M2C_FIELD(arg0,s32*,0x28);
+else if(M2C_FIELD(arg0,s32*,0x38)==1) b.value=(s32)M2C_FIELD(arg0,f32*,0x28);else b.value=0;
 if(M2C_FIELD(arg0,s32*,0x74)==0) e.value=M2C_FIELD(arg0,s32*,0x64);
 else if(M2C_FIELD(arg0,s32*,0x74)==1) e.value=(s32)M2C_FIELD(arg0,f32*,0x64);else e.value=0;
-color=((c.value&255)|((d.value&255)<<8))|((b<<24)|((e.value&255)<<16));
+color=((c.value&255)|((d.value&255)<<8))|((b.value<<24)|((e.value&255)<<16));
 manager=fn_80095D1C(0x105);
 if(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x294),void**,0x650),s32*,0x1c)>0){
 node=fn_8007F9D4(manager,id.value);while(node){if(!(M2C_FIELD(node,u32*,4)&0x40))return;node=fn_8007FA0C(manager,node,id.value);}}
@@ -472,9 +472,9 @@ node=fn_8007F9D4(manager,id.value);
 while(node){
 if(M2C_FIELD(arg0,s32*,0x9c)==0)side=M2C_FIELD(arg0,s32*,0x8c);else if(M2C_FIELD(arg0,s32*,0x9c)==1)side=(s32)M2C_FIELD(arg0,f32*,0x8c);else side=0;
 child=side==0?M2C_FIELD(node,u32**,0xb8):M2C_FIELD(node,u32**,0xbc);
-type=M2C_FIELD(arg0,s32*,0x88);if(type==0)index=M2C_FIELD(arg0,s32*,0x78);else if(type==1)index=(s32)M2C_FIELD(arg0,f32*,0x78);else index=0;
-if(index>=0){if(type==0)index=M2C_FIELD(arg0,s32*,0x78);else if(type==1)index=(s32)M2C_FIELD(arg0,f32*,0x78);else index=0;
-child[0x1d+index]=color;
+type=*(struct TypeWord*)((u8*)arg0+0x88);if(type.value==0)index=*(struct IndexWord*)((u8*)arg0+0x78);else if(type.value==1)index.value=(s32)M2C_FIELD(arg0,f32*,0x78);else index.value=0;
+if(index.value>=0){if(type.value==0)index=*(struct IndexWord*)((u8*)arg0+0x78);else if(type.value==1)index.value=(s32)M2C_FIELD(arg0,f32*,0x78);else index.value=0;
+child[0x1d+index.value]=color;
 }else{child[0x1d]=color;child[0x1e]=color;child[0x1f]=color;child[0x20]=color;}
 node=fn_8007FA0C(manager,node,id.value);}
 v.obj=NULL;v.value.i=1;v.type=0;
