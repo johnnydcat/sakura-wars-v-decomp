@@ -7716,7 +7716,7 @@ s32 fn_802EA404(void) {
 
     handle = 0;
     mode = 0x1002;
-    if (fn_802FE030((SdpDeviceIdResult *)&req, &handle) != 0) {
+    if (fn_802FE030(&req, &handle) != 0) {
         p = req.data;
         memset(p, 0, 0xFA);
         req.data[0] = 0xF;
