@@ -9796,7 +9796,7 @@ void fn_802EFCD0(u32 handle, void *arg1)
 }
 
 #pragma global_optimizer off
-#pragma scheduling 750
+#pragma scheduling 604
 void fn_802EFF78(u32 arg0,u16 *arg1) {
 extern u8 lbl_804DBB98[],lbl_8041D208[];
 s32 fn_802F185C(u16);
@@ -17223,11 +17223,11 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 u8 *fn_80302260(u8 *arg0, u32 limit, u16 *out) {
-u32 len; u32 type; u32 size; u32 entry_size; u8 header; u8 *end; int i; u8 *p;
+u32 len; u32 type; u32 size; u8 entry_size; u8 header; u8 *end; int i; u8 *p;
 p=arg0+1; *out=0; type=*arg0 >> 3; size=*arg0&7; if (type!=6) return 0;
 switch (size) { case 1: len=2; break; case 2: len=4; break; case 4: len=16; break; case 5: len=*p++; break; case 6: len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; }
 if(len>=limit)return 0; end=p+len;
-while(p<end) { header=*p++; entry_size=header&7; type=header >> 3; if(type!=3)return 0; switch (entry_size) { case 1: type=2; break; case 2: type=4; break; case 4: type=16; break; case 5: type=*p++; break; case 6: type=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: type=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; }
+while(p<end) { header=*p++; type=header >> 3; entry_size=header&7; if(type!=3)return 0; switch (entry_size) { case 1: type=2; break; case 2: type=4; break; case 4: type=16; break; case 5: type=*p++; break; case 6: type=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: type=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; }
 if(type==2 || type==4 || type==16) { *(u16 *)((u8 *)out+*out*18+2)=type; for(i=0;i<(int)type;++i) { ((u8 *)out+*out*18)[i+4] = *p++; } ++*out; } else return 0;
 if((u16)*out>=16)return 0;
 }
