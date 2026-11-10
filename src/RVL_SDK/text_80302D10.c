@@ -8184,7 +8184,8 @@ void GXSetCPUFifo(void *arg0) {
 #pragma push
 #pragma opt_pointer_analysis off
 void GXSetGPFifo(void *arg0) {
- s32 OSDisableInterrupts(void);
+   extern void *__GXData;
+   s32 OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(s32);
  s32 fn_803119E0(void);
  GXFifoInfo *fifo;
