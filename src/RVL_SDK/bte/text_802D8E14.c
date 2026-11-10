@@ -13340,10 +13340,10 @@ if(p->blocked && p->queued<5000 && p->count<8) {
 p->blocked=0; if(!p->paused) fn_802FB6D4((s32)link,p->channel,1);
 }
 } else {
-if(p->pending) {fn_802FB6D4((s32)link,p->channel,(p->blocked=1,0));return;}
+if(p->pending) {p->blocked=1;fn_802FB6D4((s32)link,p->channel,0);return;}
 if((p->queued>8000 || p->count>16) && !p->blocked) {
 if(lbl_804DC788[0x414]>=4) fn_802D8780((void *)0x90003,lbl_8041F058);
-fn_802FB6D4((s32)p->link,p->channel,(p->blocked=1,0));
+p->blocked=1; fn_802FB6D4((s32)p->link,p->channel,0);
 }
 }
 }
