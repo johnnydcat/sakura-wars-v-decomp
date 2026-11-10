@@ -388,6 +388,9 @@ void fn_801541F8(void *arg0, s32 arg1) {
     extern const f32 lbl_80572F98, lbl_80572FA8, lbl_80572FAC, lbl_80572FB0, lbl_80572FB4, lbl_80572FBC;
     extern const f32 lbl_80572FD8, lbl_80572FDC, lbl_80572FE0, lbl_80572FE4;
     extern s32 lbl_8056F4E8, lbl_8056F4EC, lbl_8056F4F0, lbl_8056F4F4, lbl_8056F4F8, lbl_8056F4FC;
+    Party801541F8 *o = (Party801541F8 *)arg0;
+    s32 level;
+    void *player;
     f32 fB, fA, fC, fD;
     f32 y, x;
     u32 key;
@@ -397,11 +400,8 @@ void fn_801541F8(void *arg0, s32 arg1) {
     s32 cnt, sel, d;
     s32 n;
     u32 i, j, grp, k, group;
-    void *player;
-    s32 level;
     u32 tag1, tag2, tag3, tag4, tag5, tag6, tag7, tag8, tag9, tag10, tag11, tag12, tag13;
     Motion801541F8 m;
-    Party801541F8 *o = (Party801541F8 *)arg0;
 
     player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     level = fn_801BEBE8(player);
@@ -1194,6 +1194,8 @@ void fn_80155EC8(void *arg0, s32 arg1) {
 }
 
 #pragma opt_strength_reduction on
+#pragma push
+#pragma opt_unroll_loops off
 void fn_80155F00(void *arg0){
 M2C_UNK fn_8014BEA0(void*);
 M2C_UNK fn_8014B938(void*,void*);
