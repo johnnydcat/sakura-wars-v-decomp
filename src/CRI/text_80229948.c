@@ -17138,7 +17138,7 @@ void fn_8024B4D8(s32 *arg0, s32 *arg1, u8 *lut) {
 #pragma push
 #pragma opt_propagation off
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
- void fn_8024B4D8(s32 *, s32 *, u8 *);
+ void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
  s32 a[8], b[6];
  s32 b3,b2,b1,b0,a5,a4,a3,a2,a1,a0;
  s32 mode;
