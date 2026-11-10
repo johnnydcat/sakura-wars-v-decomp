@@ -15769,6 +15769,7 @@ return status;
 #pragma global_optimizer on
 #pragma push
 #pragma dont_inline off
+#pragma opt_common_subs reset
 static inline void BteCopyIdField(u8 *dst, const u8 *src, u32 len) {
     u32 n = 80; s32 i;
     if (len < 80U) n = len;
