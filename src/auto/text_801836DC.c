@@ -31698,23 +31698,17 @@ void fn_801C3994(void *arg0, f32 farg0, f32 farg1) {
     extern F32C801C lbl_80573874;
 
     if (farg1 <= lbl_80573874) {
-        f32 zero = lbl_8057386C;
         M2C_FIELD(arg0, f32 *, 0xA4) = lbl_80573868;
-        M2C_FIELD(arg0, f32 *, 0xA8) = zero;
+        M2C_FIELD(arg0, f32 *, 0xA8) = lbl_8057386C;
         M2C_FIELD(arg0, f32 *, 0xAC) = farg0;
         M2C_FIELD(arg0, f32 *, 0xB0) = farg0;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 0xC) = farg0;
         return;
     }
-    {
-        f32 q = lbl_80573868 / farg1;
-        f32 z = lbl_8057386C;
-        f32 cur = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 0xC);
-        M2C_FIELD(arg0, f32 *, 0xAC) = cur;
-        M2C_FIELD(arg0, f32 *, 0xB0) = farg0;
-        M2C_FIELD(arg0, f32 *, 0xA4) = z;
-        M2C_FIELD(arg0, f32 *, 0xA8) = q;
-    }
+    M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 0xC);
+    M2C_FIELD(arg0, f32 *, 0xB0) = farg0;
+    M2C_FIELD(arg0, f32 *, 0xA4) = lbl_8057386C;
+    M2C_FIELD(arg0, f32 *, 0xA8) = lbl_80573868 / farg1;
 }
 
 #pragma global_optimizer off
