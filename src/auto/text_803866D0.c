@@ -3543,7 +3543,7 @@ void fn_8038D0F4(void) {
 #pragma use_lmw_stmw on
 #pragma scheduling 750
 #pragma scheduling 7400
-typedef M2C_UNK Ret8038D124;
+typedef void Ret8038D124;
 Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038C8B4();
