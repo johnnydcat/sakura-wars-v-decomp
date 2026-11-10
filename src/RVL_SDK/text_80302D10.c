@@ -3215,6 +3215,7 @@ static inline BOOL IsImmCommand_80307B20(u32 cmd) {
     return FALSE;
 }
 #pragma global_optimizer off
+#pragma opt_common_subs off
 
 #pragma global_optimizer off
 #pragma global_optimizer off
