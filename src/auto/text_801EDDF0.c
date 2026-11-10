@@ -9,7 +9,6 @@ static Entry801EDDF0 tblC_801EDDF0[36];
 static Entry801EDDF0 tblD_801EDDF0[9];
 
 #pragma use_lmw_stmw on
-#pragma opt_lifetimes off
 void fn_801EDDF0(void) {
     extern u8 lbl_803C66C8[];
     u8 *s = lbl_803C66C8;
