@@ -10356,11 +10356,11 @@ static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
         a = *string++;
         big = TRUE;
         if ((u32)a <= 0xFF) big = FALSE;
-        if (!big) a = M2C_FIELD(loc, u8 **, 0x10)[a];
+        a = big ? a : M2C_FIELD(loc, u8 **, 0x10)[a];
         b = *path++;
         big = TRUE;
         if ((u32)b <= 0xFF) big = FALSE;
-        if (!big) b = M2C_FIELD(loc, u8 **, 0x10)[b];
+        b = big ? b : M2C_FIELD(loc, u8 **, 0x10)[b];
         if (b != a) return FALSE;
     }
     if (*path == '/' || *path == 0) return TRUE;
