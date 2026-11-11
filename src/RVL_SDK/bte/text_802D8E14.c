@@ -5382,8 +5382,8 @@ u8 period,rep,count;
 u8 *base=lbl_804D8ED8;
 u8 i;
 u8 *entry;
+u8 c2,c1,c0;
 struct { u32 n; } search;
-s32 mode=arg1;
 u32 fresh=1;
 void (*callback)(void*);
 u8 scanMode=0;
@@ -5395,10 +5395,10 @@ count=*arg0++;
 for(i=0;i<count;i++) {
 address[5]=arg0[0];address[4]=arg0[1];address[3]=arg0[2];address[2]=arg0[3];address[1]=arg0[4];address[0]=arg0[5];
 rep=arg0[6];period=arg0[7];arg0+=8;
-if(!mode)scanMode=*arg0++;
+if(!arg1)scanMode=*arg0++;
 cod[2]=arg0[0];cod[1]=arg0[1];cod[0]=arg0[2];
 clock=arg0[3]+(arg0[4]<<8);arg0+=5;
-if(mode)rssi=*arg0++;
+if(arg1)rssi=*arg0++;
 if(!(u8)fn_802E3AFC(address)) {
 u8 (*filter)(void*,void*)=M2C_FIELD(base,u8 (**)(void*,void*),0x184c);
 if(!filter || filter(address,cod)) {
@@ -5407,9 +5407,9 @@ if(!entry) {entry=fn_802E3BD8(address);fresh=1;}
 else if(M2C_FIELD(entry,u32*,4)==M2C_FIELD(base,u32*,0x16c0))fresh=0;
 if(fresh==1) {
 entry[0x13]=rep;entry[0x14]=period;entry[0x15]=scanMode;
-entry[0x10]=cod[0];entry[0x11]=cod[1];entry[0x12]=cod[2];
+c0=cod[0];c1=cod[1];c2=cod[2];entry[0x10]=c0;entry[0x11]=c1;entry[0x12]=c2;
 M2C_FIELD(entry,u16*,8)=clock|0x8000;
-if(mode)entry[0x16]=rssi;else entry[0x16]=0x7f;
+if(arg1)entry[0x16]=rssi;else entry[0x16]=0x7f;
 M2C_FIELD(entry,s32*,0)=fn_802D6A90();
 M2C_FIELD(entry,u32*,4)=M2C_FIELD(base,u32*,0x16c0);
 base[0x183f]++;
@@ -16859,10 +16859,11 @@ void fn_803005E8(void *arg0,u16 arg1,s32 arg2,s32 arg3) {
 ConnEntry *fn_80301D54(void);
 extern u8 lbl_804DCBA0[];
 extern char lbl_8041FBD0[];
+void *memcpy(void*,const void*,u32);
 u8 *p = (u8*)fn_80301D54();
 if(p != NULL) {
 p[0]=2;
-BteCopyAddr(p+2,arg0);
+memcpy(p+2,arg0,6);
 *(u16*)&p[0x22]=arg1;
 fn_802F1544(arg0,arg3,arg1,0,0);
 fn_802F16D4(arg1,lbl_804DCBA0);
