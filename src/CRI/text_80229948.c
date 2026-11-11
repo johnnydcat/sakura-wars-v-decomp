@@ -6851,10 +6851,6 @@ M2C_UNK fn_80233268(s32 arg0) {
     fn_802371E8();
 }
 
-static inline void SetError802332A0(void *self, s32 err, s32 state) {
-    M2C_FIELD(self, s16 *, 0x60) = err;
-    M2C_FIELD(self, u8 *, 1) = state;
-}
 #pragma push
 void fn_802332A0(s32 arg) {
  M2C_UNK fn_80237FF8(s32);
@@ -8352,10 +8348,10 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     s32 hist3;
     s16 x1, x2;
     s32 n;
-    struct { s32 v; } b2;
+    s32 b2;
     s16 sample1, sample2, state;
     s32 nextState;
-    s32 hi1, hi2;
+    s32 hi1, hi2, lo1, lo2;
     s32 b1;
     u8 *p;
     s16 *outA, *outB;
@@ -8394,7 +8390,7 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
         statep[0] = nextState & 0x7FFF;
         p += 2;
         for (j = 0; j < 16; j++) {
-            b2.v = (s8)p[0x12];
+            b2 = (s8)p[0x12];
             b1 = (s8)p[0];
             p++;
             hi1 = (s8) b1 >> 4;
@@ -8403,7 +8399,7 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
                 if (hist2 < -0x8000) hist2 = -0x8000;
                 else if (hist2 > 0x7FFF) hist2 = 0x7FFF;
             }
-            hi2 = (s8) b2.v >> 4;
+            hi2 = (s8) b2 >> 4;
             hist4 = ((arg6 * hist3 + arg7 * hist4) >> 12) + hi2 * x2;
             if ((u32)(hist4 + 0x8000) > 0xFFFF) {
                 if (hist4 < -0x8000) hist4 = -0x8000;
@@ -8412,13 +8408,13 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
             outA[0] = hist2;
             outB[0] = hist4;
             b1 = lbl_803CC5B8[b1 & 0xF];
-            b2.v = lbl_803CC5B8[b2.v & 0xF];
+            b2 = lbl_803CC5B8[b2 & 0xF];
             hist1 = ((arg6 * hist2 + arg7 * hist1) >> 12) + b1 * x1;
             if ((u32)(hist1 + 0x8000) > 0xFFFF) {
                 if (hist1 < -0x8000) hist1 = -0x8000;
                 else if (hist1 > 0x7FFF) hist1 = 0x7FFF;
             }
-            hist3 = ((arg6 * hist4 + arg7 * hist3) >> 12) + b2.v * x2;
+            hist3 = ((arg6 * hist4 + arg7 * hist3) >> 12) + b2 * x2;
             if ((u32)(hist3 + 0x8000) > 0xFFFF) {
                 if (hist3 < -0x8000) hist3 = -0x8000;
                 else if (hist3 > 0x7FFF) hist3 = 0x7FFF;
@@ -16138,7 +16134,7 @@ extern "C" void fn_802494A4(s32 arg0) {
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
         if (arg0 == 0) {
-            struct Settings { s32 enabled, a, reserved, b, c, count, size; }; struct Settings *settings=(struct Settings *)&base[4];
+            struct Settings { s32 enabled, a, reserved, b, c, count, size; }; struct Settings *settings=(struct Settings *)((u32)base + 0x10);
             settings->count = 0x10;
             base[4] = 1;
             settings->a = 8;
@@ -16146,7 +16142,7 @@ extern "C" void fn_802494A4(s32 arg0) {
             settings->c = 0xE;
             settings->size = 0x18;
         } else {
-            struct Settings { s32 enabled, a, reserved, b, c, count, size; }; struct Settings *settings=(struct Settings *)&base[4];
+            struct Settings { s32 enabled, a, reserved, b, c, count, size; }; struct Settings *settings=(struct Settings *)((u32)base + 0x10);
             s32 *src = (s32 *)arg0;
             settings->count = src[4];
             base[4] = src[0];
@@ -16429,13 +16425,13 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 
 #pragma global_optimizer off
 void fn_80249CF4(void) {
-    
     extern f32 lbl_8046C500[];
-    f32 *p = lbl_8046C500;
-    f32 *a = p, *b = p + 256, *c = p + 512, *d = p + 768, *e = p + 1024;
+    struct { f32 *p; } a;
+    f32 *b=lbl_8046C500+256, *c=lbl_8046C500+512, *d=lbl_8046C500+768, *e=lbl_8046C500+1024;
     s32 i;
     f32 y, v;
 
+    a.p = lbl_8046C500;
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
         y = 0.5f + v;
@@ -16447,7 +16443,7 @@ void fn_80249CF4(void) {
         d[i] = v;
         v = -0.812968f * (f32)(i - 0x80);
         e[i] = v;
-        a[i] = y;
+        a.p[i] = y;
     }
 }
 #pragma global_optimizer reset
@@ -17356,25 +17352,25 @@ extern u8 lbl_80412488[];
 extern const f32 lbl_803CE9A8[];
 void fn_8024BAC8(void *,void *);
 CriColor908 *s=(CriColor908 *)lbl_8046D908;
-f32 *a,*b,*c,*m;
+f32 *a,*b,*c; struct {f32 *p;} matrix;
 s32 i;
 const f32 *k=lbl_803CE9A8;
 fn_8024BAC8(lbl_80412488,s->m);
 a=s->a;
 b=s->b;
 c=s->c;
-m=s->m;
+matrix.p=s->m;
 for(i=0;i<256;i++) {
-s->out0[i*4+1]=m[0]**a+k[5];
-s->out0[i*4+2]=m[3]**a+k[5];
-s->out0[i*4+3]=m[6]**a+k[5];
+s->out0[i*4+1]=matrix.p[0]**a+k[5];
+s->out0[i*4+2]=matrix.p[3]**a+k[5];
+s->out0[i*4+3]=matrix.p[6]**a+k[5];
 s->out0[i*4]=k[2];
-s->out1[i*4+1]=m[1]*(*b-k[4]);
-s->out1[i*4+2]=m[4]*(*b-k[4]);
-s->out1[i*4+3]=m[7]*(*b-k[4]);
-s->out2[i*4+1]=m[2]*(*c-k[4]);
-s->out2[i*4+2]=m[5]*(*c-k[4]);
-s->out2[i*4+3]=m[8]*(*c-k[4]);
+s->out1[i*4+1]=matrix.p[1]*(*b-k[4]);
+s->out1[i*4+2]=matrix.p[4]*(*b-k[4]);
+s->out1[i*4+3]=matrix.p[7]*(*b-k[4]);
+s->out2[i*4+1]=matrix.p[2]*(*c-k[4]);
+s->out2[i*4+2]=matrix.p[5]*(*c-k[4]);
+s->out2[i*4+3]=matrix.p[8]*(*c-k[4]);
 a++; b++; c++;
 }
 }
@@ -20470,8 +20466,8 @@ void fn_80251D28(void) {
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    s = &g->sub;
     if (--g->count == 0) {
+        s = &g->sub;
         g->flag = 0;
         entry = &s->ent[0].state;
         count = 0;
@@ -28873,8 +28869,8 @@ void fn_8026B7B4(void) {
  for(j=0;j<8;j++) {
  product=row*c[j];
  products[i*8+j]=product;
- scaled1[i*8+j]=CriFloorCoefficient(scale1*product+bias);
- scaled2[i*8+j]=CriFloorCoefficient(scale2*product+bias);
+ scaled1[i*8+j]=CriFloorPlain8026B944(scale1*product+bias);
+ scaled2[i*8+j]=CriFloorPlain8026B944(scale2*product+bias);
  }
  }
  fn_8026B944();
