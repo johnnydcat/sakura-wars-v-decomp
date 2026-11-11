@@ -2,7 +2,7 @@
 #include "common.h"
 struct BtePairStateView6800 { u8 reserved[0x80]; u8 mode; u8 state; };
 typedef M2C_UNK BteResult0A24;
-typedef u8 BteArg944;
+typedef s32 BteArg944;
 typedef u8 *Arg802E9ADC;
 typedef u16 BteHandleC0E4;
 typedef void *BteArg784C;
@@ -6816,7 +6816,7 @@ void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
 #pragma global_optimizer reset
 
 #pragma push
-#pragma scheduling 7450
+#pragma opt_lifetimes off
 s32 fn_802E822C(s32 arg0,BteArg822C arg1) {
  void *fn_802E0E18();
  u8 fn_802EB944(s32,BteArg944);
@@ -6833,7 +6833,6 @@ s32 fn_802E822C(s32 arg0,BteArg822C arg1) {
  p[0x7F]=old;
  return 3;
 }
-#pragma scheduling reset
 #pragma pop
 
 #pragma push
@@ -10337,25 +10336,23 @@ else { data[5]=arg3; data[6]=arg4; if((u32)arg3==1) fn_802F1CB0(p,0x15,data); el
 return 1;
 }
 
-#pragma push
-#pragma global_optimizer on
-#pragma optimization_level 4
+#pragma scheduling 509
 s32 fn_802F16D4(u16 arg0,void *arg1) {
 void fn_802F1CB0(void*,u32,void*);
 void *fn_802F69F8(s32,s32);
 extern u8 lbl_8041D948[],lbl_8041D968[];
-void *p; u8 zero;
+void *p; struct {u8 prefix[0x24]; u8 flag;} *event;
 if(lbl_804DBFA0[0]>=3U) fn_802D87A0((void*)0x80002,lbl_8041D948,arg0);
 p=fn_802F69F8(0,arg0);
 if(!p) {
 if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,lbl_8041D968,arg0);
 return 0;
 }
-zero=0; ((u8*)arg1)[0x24]=zero;
-fn_802F1CB0(p,0x17,arg1);
-return zero+1;
+event=arg1; event->flag=0;
+fn_802F1CB0(p,0x17,event);
+return 1;
 }
-#pragma pop
+#pragma scheduling reset
 s32 fn_802F178C(u32 arg0, u8 *arg1) {
  void fn_802F1CB0(void*,u32,void*);
  void *fn_802F69F8(s32,s32);
@@ -15107,6 +15104,7 @@ struct {u32 value;} second;
 
 #pragma push
 #pragma scheduling 7400
+#pragma opt_lifetimes off
 M2C_UNK fn_802FBFF0(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 void *fn_802D5BC0(s32);
 void fn_802FBB48(void*,s32,void*);
@@ -15121,6 +15119,7 @@ M2C_FIELD(p,u16 *,2)=4;
 fn_802FBB48((void*)arg0,0,p);
 }
 }
+#pragma opt_lifetimes reset
 #pragma pop
 #pragma push
 #pragma optimization_level 4
