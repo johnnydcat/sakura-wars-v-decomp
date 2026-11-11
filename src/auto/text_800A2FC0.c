@@ -19295,8 +19295,8 @@ if(M2C_FIELD(arg0,s32*,0x50)==0 && M2C_FIELD(arg0,s32*,0x54)==-1){SetStateDA7B8(
 M2C_FIELD(arg0,s32*,0x4c)++;break;
 case 2:
 if(M2C_FIELD(arg0,s32*,0x58)){
-fn_800C9264(arg0,&a,0);if(a!=M2C_FIELD(arg0,s32*,0x5c)){fn_800C9520(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}
-else{fn_800C9264(arg0,0,&b);if(b!=M2C_FIELD(arg0,s32*,0x60)){fn_800C95B0(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}}}
+fn_800C9264(arg0,&a,0);{s32 av=*(volatile s32*)&a;if(M2C_FIELD(arg0,s32*,0x5c)!=av){fn_800C9520(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}
+else{fn_800C9264(arg0,0,&b);{s32 bv=*(volatile s32*)&b;if(M2C_FIELD(arg0,s32*,0x60)!=bv){fn_800C95B0(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}}}}}
 M2C_FIELD(arg0,s32*,0x4c)++;break;
 case 3:if(!M2C_FIELD(arg0,s32*,0x58)){fn_800C93A0(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}M2C_FIELD(arg0,s32*,0x4c)++;break;
 case 4:fn_800C9640(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;M2C_FIELD(arg0,s32*,0x4c)++;break;
