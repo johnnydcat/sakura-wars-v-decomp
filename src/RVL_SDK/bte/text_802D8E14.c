@@ -3644,7 +3644,6 @@ s32 fn_802E0180(s32 arg0) {
     return 0;
 }
 
-#pragma scheduling 7448
 void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  M2C_UNK fn_802D8E00(void*);
  extern u8 lbl_8041B8F4[];
@@ -11725,8 +11724,7 @@ void fn_802F418C(void) {
 }
 
 #pragma push
-#pragma scheduling 7450
-#pragma global_optimizer on
+#pragma opt_lifetimes off
 void fn_802F41F8(void *arg0) {
  M2C_UNK fn_802D5CB0(s32);
  void fn_802D6220(void *,void *);
@@ -11742,12 +11740,8 @@ void fn_802F41F8(void *arg0) {
  return;
  }
  if(M2C_FIELD(link,s32*,4)==4) {
- {
- struct {void *p;} packet;
- packet.p=arg0;
- M2C_FIELD(packet.p,u16*,6)=0;
- fn_802D6220(link+0x44,packet.p);
- }
+ M2C_FIELD(arg0,u16*,6)=0;
+ fn_802D6220(link+0x44,arg0);
  link[0x40]=0;
  fn_802F3974(link,0,0);
  return;
