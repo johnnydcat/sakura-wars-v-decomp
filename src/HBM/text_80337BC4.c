@@ -980,15 +980,21 @@ M2C_UNK fn_80339540(void *arg0) {
 
 #pragma opt_strength_reduction off
 void fn_803395D0(void) {
-s32 fn_8035A570(void);
-extern void *lbl_804E7AE8[];
-AlarmTable *table=(AlarmTable*)lbl_804E7AE8;
-s32 i;
-if(fn_8035A570()!=0 && table->unk4C8==0){
-table->unk4=table->unk8;
-for(i=0;i<16;i++){AlarmEntry *entry=table->unk4; entry[i].unk8=0;}
-table->unk0=0; table->unk4C8=1;
-}}
+    s32 fn_8035A570(void);
+    extern void *lbl_804E7AE8[];
+    AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
+    s32 i;
+
+    if (fn_8035A570() != 0 && table->unk4C8 == 0) {
+        table->unk4 = (AlarmEntry *) (void *) table->unk8;
+        for (i = 0; i < 16; i++) {
+            AlarmEntry *entry = table->unk4;
+            entry[i].unk8 = 0;
+        }
+        table->unk0 = 0;
+        table->unk4C8 = 1;
+    }
+}
 #pragma opt_strength_reduction reset
 
 #pragma pop
@@ -1384,6 +1390,8 @@ void fn_8033A300(SeqTrack *arg0) {
     ((void (*)(void *, s32)) fn_80338920)(arg0->unk4, fn_8033A2D0(arg0));
     fn_803388A0(arg0->unk4, arg0->unk8->unkEC[arg0->unkC]);
 }
+
+static inline s32 GetValue8033A3A0(void *p) { return M2C_FIELD(p, s32 *, 0x28) / 65536; }
 
 #pragma optimization_level 3
 #pragma dont_inline on
