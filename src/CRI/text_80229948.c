@@ -15902,8 +15902,6 @@ void fn_80249034(void) {
     }
 }
 
-static inline s32 fn_8024909C_old(volatile s32 *p) { return p[6]; }
-
 #pragma opt_common_subs off
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
