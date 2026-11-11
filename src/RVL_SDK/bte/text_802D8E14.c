@@ -8194,19 +8194,19 @@ s32 fn_802EB744(void) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma push
+#pragma optimization_level 1
 #pragma scheduling 604
 s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 c0,c1,c2,bhi; s32 hi; struct {u16 len,offset;} header; u8 *p=fn_802D5BC0(2); if(!p)return 0;
- header.len=12; header.offset=0;
-M2C_FIELD(p,s16*,2)=header.len; M2C_FIELD(p,s16*,4)=header.offset;
+ u8 c0,c1,c2,bhi; s32 hi; u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ M2C_FIELD(p,s16*,2)=12; M2C_FIELD(p,s16*,4)=0;
  hi=a>>8;bhi=b>>8;c2=c[2]; p[8]=3; c1=c[1]; p[9]=4; c0=c[0]; p[10]=9;
  p[11]=a;p[12]=hi;p[13]=b;p[14]=bhi;
  p[15]=c2;p[16]=c1;p[17]=c0;p[18]=d;p[19]=e;
  fn_802E96E8(p);return 1;
 }
-#pragma pop
+#pragma scheduling reset
+#pragma optimization_level reset
 #pragma push
 #pragma scheduling 604
 #pragma opt_lifetimes on
@@ -11389,7 +11389,7 @@ s32 fn_802F3688(u32 arg0) {
 void fn_802F36F8(void *arg0) {
     void fn_802F1CB0(void *, u32, void *);
     void fn_802F541C(void *);
-    s32 fn_802E822C(s32, s8);
+    s32 fn_802E822C(s32, BteArg822C);
     void fn_802D8D90(void *, s16, s32);
     void fn_802F3974(void *, s32, void *);
     extern u8 lbl_8041E684[];
