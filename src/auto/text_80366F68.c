@@ -248,11 +248,9 @@ static inline void HeapNode8037_unlink(HeapNode8037 **head, HeapNode8037 *blk) {
     }
 }
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
-#pragma force_active on
 u8 lbl_80510450[0x100];
 u8 lbl_80510650[32];
 u8 lbl_80510550[0x100];
-#pragma force_active reset
 #define init75B94 (*(Init75B94 *)lbl_80510650)
 extern char lbl_803D9ED8[];
 extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
@@ -3859,7 +3857,7 @@ M2C_UNK fn_8036CD14(ListObj *arg0, s32 arg1) {
 s32 fn_8036CDEC(void *arg0,void *arg1){
 M2C_UNK fn_8037EDD0(void*,void*,s32);M2C_UNK fn_8039EBFC(void*,s32,s32);void DCFlushRange(void*,u32);s32 fn_803725FC(void*);
 extern const f32 lbl_805756F8,lbl_805756FC;
-u8 first[512],second[512];u8 *p,*q,*pixel;u32 index;u32 i;u8 *base; s32 a;u16 color,result,count; s32 b,g,r;u32 j;u16 *dest;f32 alpha;
+u8 first[512],second[512];u8 *p,*q,*pixel;u32 index;u32 i;u8 *base; u16 color,result,count; s32 a,b,g,r;u32 j;u16 *dest;f32 alpha;
 u32 flags=M2C_FIELD(arg0,u32*,4);
 if(flags&0x40000000)return 0;
 if(flags&0x80000000){fn_8036A57C(3,0x3A);return 0;}
