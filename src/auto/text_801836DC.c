@@ -21003,7 +21003,7 @@ void fn_801ACBDC(void *arg0) {
    M2C_FIELD(arg0,u32 *,0xB0) |= 0x40;
   }
   M2C_FIELD(arg0,s32 *,0x4DC) = flag;
-  if (!flag) {
+  if (M2C_FIELD(arg0,s32 *,0x4DC) == 0) {
    f32 dz, dx;
    dz = pos.z - M2C_FIELD(arg0,f32 *,0xC4);
    dx = pos.x - M2C_FIELD(arg0,f32 *,0xBC);
@@ -24351,12 +24351,11 @@ extern "C" void fn_801B3C70(void *arg0,s32 arg1) {
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_805736A0;
-void *next; void *e; void *prev; s32 mgr; f32 zero;
+struct { u32 value; } level; void *next; void *e; void *prev; s32 mgr; f32 zero;
 e=M2C_FIELD(arg0,void**,0x3E0); prev=NULL;
+level.value=fn_8000FCE0();
 {
 u32 state;
-struct { u32 value; } level;
-level.value=fn_8000FCE0();
 zero=lbl_805736A0;
 state=M2C_FIELD(M2C_FIELD(lbl_805709A0,void**,0x120),u16*,0x42);
 while(e) {
@@ -25723,8 +25722,6 @@ u32 i;
 void *manager,*actor,*other,*owner;
 f32 distance;
 
-f32 y0,z,y,x,y1;
-f32 sum,scale,zero;
 camera=fn_8000FBB0(1);
 M2C_FIELD(arg0,f32*,0xA0)=lbl_80573710;
 actor=M2C_FIELD(arg0,void**,0x48);
@@ -25748,26 +25745,26 @@ lbl_80573704*(M2C_FIELD(actor,f32*,0x280)+M2C_FIELD(actor,f32*,0x290)));
 context=M2C_FIELD(camera,void**,0x28);
 fn_8036EEEC((s32)context,fn_8035EB38(M2C_FIELD(camera,void**,0x24)),&pos,(u8*)arg0+0x84);
 {
-F32Value horizontal, vertical, depth;
-f32 minimum;
+struct { f32 v; } horizontal, vertical;
+f32 minimum, depth;
 f32 depthOffset, baseDepth, yOffset, yValue, xOffset, xValue;
 xValue=M2C_FIELD(arg0,f32*,0x84);
 xOffset=lbl_80573714;
 yValue=M2C_FIELD(arg0,f32*,0x88);
 xValue-=xOffset;
-horizontal.value=xValue;
+horizontal.v=xValue;
 yOffset=lbl_80573718;
 minimum=lbl_805736C0;
 yValue-=yOffset;
-vertical.value=yValue;
+vertical.v=yValue;
 baseDepth=lbl_805736E4;
 depthOffset=M2C_FIELD(arg0,f32*,0xA0);
-M2C_FIELD(arg0,f32*,0x84)=horizontal.value;
-baseDepth+=depthOffset;
-depth.value=baseDepth;
-M2C_FIELD(arg0,f32*,0x88)=vertical.value;
-M2C_FIELD(arg0,f32*,0x8C)=depth.value;
-if(horizontal.value<minimum) M2C_FIELD(arg0,f32*,0x84)=minimum;
+M2C_FIELD(arg0,f32*,0x84)=horizontal.v;
+depthOffset+=baseDepth;
+depth=depthOffset;
+M2C_FIELD(arg0,f32*,0x88)=vertical.v;
+M2C_FIELD(arg0,f32*,0x8C)=depth;
+if(horizontal.v<minimum) M2C_FIELD(arg0,f32*,0x84)=minimum;
 }
 if(M2C_FIELD(arg0,f32*,0x84)>lbl_8057371C) M2C_FIELD(arg0,f32*,0x84)=lbl_8057371C;
 if(M2C_FIELD(arg0,f32*,0x88)<lbl_80573720) M2C_FIELD(arg0,f32*,0x88)=lbl_80573720;
@@ -31222,7 +31219,7 @@ s32 params[5];
 struct V4 direction,position,temp;
 void *gfx;
 u32 j,count;
-s32 offset;
+u32 offset;
 s32 offset1;
 void *camera,*p,*entry,*owner;
 s32 id;
@@ -31268,8 +31265,8 @@ p=M2C_FIELD(owner,void**,0x4C);
 entry=M2C_FIELD(p,void**,0x48);
 if(!entry || !M2C_FIELD(p,s32*,0x44)) id=0; else id=*(s32*)entry;
 fn_8036E4D0(id,0);
-for(offset=0,j=0;j<count;++j,offset+=4) {
-p=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+offset,void**,0x34);
+for(offset=0,j=0;offset<count;j+=4,++offset) {
+p=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j,void**,0x34);
 if(M2C_FIELD(p,u32*,0xB0)&0x1000) {
 entry=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(entry) { id=M2C_FIELD(lbl_8056FF68,s32*,8)+0xB0; entry=(u8*)M2C_FIELD(entry,void**,0x40)+(((u32*)lbl_8056FF68)[(u32)id]&15)*0x28; }
@@ -33189,12 +33186,9 @@ if(M2C_FIELD(config,s32*,0x50)>=0 && !fn_8019AD50(M2C_FIELD(config,s32*,0x50)))r
 {
  s32 kind=M2C_FIELD(config,s32*,0x58);
  if(kind>0){
- s32 found;
- u32 i;
- u32 mask;
- found=0;
- i=0;
- mask=0x01000000<<(kind-1);
+ s32 found=0;
+ u32 i=0;
+ u32 mask=0x01000000<<(kind-1);
  for(;i<count2;list2++,i++){
  s32 id;
  void *param;
