@@ -13050,9 +13050,10 @@ void fn_800BC238(void *arg0, void *arg1) {
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma global_optimizer on
-#pragma scheduling 750
+#pragma scheduling 604
 #pragma cplusplus on
 extern "C" s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
+extern const f32 lbl_80571E40,lbl_80571E80;
 void *arg0=(void*)a0;void *arg1=(void*)a1;u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 color,packed,flags;u8 ch; f32 a,b,c,d;
 fn_800B071C(table,arg1);
 if(index<0 || index>=(s32)fn_800B0960(table))return 0;
@@ -13071,29 +13072,29 @@ fn_800B9C4C(arg0);
 lines=lines>fn_800B0A58(table,index,1,0)?lines:fn_800B0A58(table,index,1,0);
 maxwidth=maxwidth>fn_800B0A58(table,index,0,0)?maxwidth:fn_800B0A58(table,index,0,0);
 fn_800B9AD4(arg0,maxwidth,lines);
-a=fn_800B0ADC(table,index,5,0.0f);
-b=fn_800B0ADC(table,index,4,0.0f);
-c=fn_800B0ADC(table,index,3,0.0f);
-M2C_FIELD(arg0,f32*,0x24)=fn_800B0ADC(table,index,2,0.0f);
+a=fn_800B0ADC(table,index,5,lbl_80571E40);
+b=fn_800B0ADC(table,index,4,lbl_80571E40);
+c=fn_800B0ADC(table,index,3,lbl_80571E40);
+M2C_FIELD(arg0,f32*,0x24)=fn_800B0ADC(table,index,2,lbl_80571E40);
 M2C_FIELD(arg0,f32*,0x28)=c;M2C_FIELD(arg0,f32*,0x2C)=b;M2C_FIELD(arg0,f32*,0x30)=a;
 color=fn_800B0A58(table,index,6,0);
 packed=(color&0xFF000000)|(color&0xFF00);
 packed=(packed&~0xFF0000)|((color<<16)&0xFF0000);packed=(packed&~0xFF)|((color>>16)&0xFF);
-M2C_FIELD(arg0,f32*,0x34)=18.0f;
+M2C_FIELD(arg0,f32*,0x34)=lbl_80571E80;
 M2C_FIELD(arg0,u32*,0x40)=packed;
-fn_800BBADC(arg0,18.0f);
-d=fn_800B0ADC(table,index,9,0.0f);
+fn_800BBADC(arg0,lbl_80571E80);
+d=fn_800B0ADC(table,index,9,lbl_80571E40);
 flags=M2C_FIELD(arg0,u32*,4)|0x4000;
 M2C_FIELD(arg0,f32*,0x54)=d;M2C_FIELD(arg0,u32*,4)=flags;
-M2C_FIELD(arg0,f32*,0x38)=fn_800B0ADC(table,index,10,0.0f);
-fn_800BBAA4(arg0,fn_800B0ADC(table,index,11,0.0f));
+M2C_FIELD(arg0,f32*,0x38)=fn_800B0ADC(table,index,10,lbl_80571E40);
+fn_800BBAA4(arg0,fn_800B0ADC(table,index,11,lbl_80571E40));
 M2C_FIELD(arg0,u8*,0x49)=fn_800B0A58(table,index,12,0);
 fn_800BBAC0(arg0,fn_800B0A58(table,index,13,0));
 color=fn_800B0A58(table,index,14,0);
 M2C_FIELD(arg0,u32*,0x44)=(color&0xFF000000)|(color&0xFF00)|((color<<16)&0xFF0000)|((color>>16)&0xFF);
-M2C_FIELD(arg0,f32*,0x3C)=fn_800B0ADC(table,index,15,0.0f);
+M2C_FIELD(arg0,f32*,0x3C)=fn_800B0ADC(table,index,15,lbl_80571E40);
 M2C_FIELD(arg0,u8*,0x48)=fn_800B0A58(table,index,16,0);
-fn_800BB284(arg0,1,fn_800B0ADC(table,index,17,0.0f),fn_800B0ADC(table,index,18,0.0f));
+fn_800BB284(arg0,1,fn_800B0ADC(table,index,17,lbl_80571E40),fn_800B0ADC(table,index,18,lbl_80571E40));
 return 1;
 }
 #pragma cplusplus reset
