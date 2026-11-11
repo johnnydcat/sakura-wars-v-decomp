@@ -3075,17 +3075,15 @@ typedef struct GammaMsg {
     GammaTable table;
 } GammaMsg;
 
-static inline void SendGammaTable(const u8 *table) {
+static inline void SendGammaTable(const void *src) {
     void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(u8, u8 *, s32);
-    u8 buf[0x1B];
-    s32 i;
+    const GammaTable *table = (const GammaTable *)src;
+    GammaMsg msg;
 
-    buf[0] = 0x40;
-    for (i = 1; i < 0x1B; i++) {
-        buf[i] = table[i - 1];
-    }
-    fn_802BCF60(0xE0, buf, 0x1B);
+    msg.id = 0x40;
+    msg.table = *table;
+    fn_802BCF60(0xE0, (u8 *)&msg, 0x1B);
     fn_802BCB80(2);
 }
 
@@ -5682,13 +5680,13 @@ extern const f64 lbl_805752F0,lbl_80575300;
 WpadIRCalibrationPoint points[4];
 f32 x[4],y[4],angles[4],nominal[4];
 s16 dx[4],dy[4];
-u8 *msg=(u8*)lbl_804178C0;
-f32 *cal=lbl_804AA400;
-s32 channelOffset=arg0*4;
 u8 *state,*data;u8 i,k;
 s32 sum,j,start;u8 *block;
 f32 offY,offX,base,angleY,angleX;
-state=*(void**)((u8*)lbl_804A6CD0+channelOffset);
+f32 *cal;u8 *msg;
+state=lbl_804A6CD0[arg0];
+msg=(u8*)lbl_804178C0;
+cal=lbl_804AA400;
 *(u32*)dx=lbl_805752D0;*(u32*)dy=lbl_805752D8;
 data=M2C_FIELD(state,u8**,0x974);
 M2C_FIELD(state,s16*,0x854)=dx[0];M2C_FIELD(state,s16*,0x856)=dy[0];M2C_FIELD(state,u16*,0x858)=state[0x8CA];state[0x85a]=0;
