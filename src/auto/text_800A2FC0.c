@@ -567,18 +567,6 @@ typedef struct DrawParams1034 { f32 x,y,z,w; u32 color; s32 a,b; } DrawParams103
 typedef struct RenderMaskCCE88 { u8 pad[0x42]; u16 flags:16; } RenderMaskCCE88;
 typedef union QuadColorCCE88 { u32 value; struct { u32 alpha:8, red:8, green:8, blue:8; } c; } QuadColorCCE88;
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
-static inline void InitQuadTrialC0658(QuadVertex *v,void *obj,f32 x,f32 y) {
-extern const f32 lbl_80571F4C;
-f32 umin,umax,vmin,vmax,h,w;
-w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
-h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
-umin=M2C_FIELD(obj,f32*,0x50);umax=M2C_FIELD(obj,f32*,0x58);
-vmin=M2C_FIELD(obj,f32*,0x54);vmax=M2C_FIELD(obj,f32*,0x5c);
-v->x=x;v->y=y;v->z=lbl_80571F4C;
-v->u=(umax-umin)*((x-M2C_FIELD(obj,f32*,0x3C))/w)+umin;
-v->v=(vmax-vmin)*((y-M2C_FIELD(obj,f32*,0x40))/h)+vmin;
-v->color=-1;
-}
 static inline void InitQuadC0658(QuadVertex *v,void *obj,f32 x,f32 y) {
 extern const f32 lbl_80571F4C;
   f32 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
@@ -6140,7 +6128,7 @@ check5:
 
 #pragma push
 #pragma opt_lifetimes off
-void fn_800ADB50(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height) {
+M2C_UNK fn_800ADB50(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height) {
 M2C_UNK fn_80362950(void*); M2C_UNK fn_80363004(void*); M2C_UNK fn_80362BB0(void*); M2C_UNK fn_80362980(void*); M2C_UNK fn_80363074(void*); M2C_UNK fn_80362968(void*);
 M2C_UNK fn_8035E06C(void*,s32,s32); M2C_UNK fn_8039E28C();
 void fn_80360E3C(void); void fn_80360E18(s32); void fn_80360EA0(void);
@@ -6152,7 +6140,7 @@ ColorVertex v[4];
 s32 info[8];
 f32 width=lbl_80571D50;
 void *mgr=lbl_805709A0;
-f32 denom,used,ratio,x=ax,left;
+f32 denom,used,ratio,x=ax,y=ay,left;
 u32 color,i;
 if(arg0) {
 fn_8000FC28(); fn_8000FCF8(); fn_8037D40C(arg0,info,0);
@@ -6161,27 +6149,27 @@ M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u32*,0x10)&=~0x40;
 fn_80362BB0(mgr); fn_8035E06C(M2C_FIELD(mgr,void**,0x120),0,0x800);
 fn_80362BB0(mgr); M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=0xffff;
 fn_80362980(mgr); fn_8039E28C(); fn_80360E3C(); fn_80360E18(10);
-fn_8039F0F0(lbl_803B9118,(s8)arg1,x-lbl_80571D50,lbl_80571D58+ay);
+fn_8039F0F0(lbl_803B9118,(s8)arg1,x-lbl_80571D50,lbl_80571D58+y);
 fn_80360EA0(); fn_8036E2B0(); fn_8036E4CC(4,0);
 denom=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5])/denom;
-used=fn_80381588(info[0]); used=fn_80381588(info[2])/used;
-v[0].x=x-width*lbl_80571D5C; v[0].y=ay; v[0].z=lbl_80571D54;
-v[1].x=x+width*lbl_80571D5C; v[1].y=ay; v[1].z=lbl_80571D54;
-v[2].x=x-width*lbl_80571D5C; v[2].y=ay-height*ratio; v[2].z=lbl_80571D54;
-v[3].x=x+width*lbl_80571D5C; v[3].y=ay-height*ratio; v[3].z=lbl_80571D54;
+denom=fn_80381588(info[0]); used=fn_80381588(info[2])/denom;
+v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D54;
+v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D54;
+v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*ratio; v[2].z=lbl_80571D54;
+v[3].x=x+width*lbl_80571D5C; v[3].y=y-height*ratio; v[3].z=lbl_80571D54;
 v[0].color=0xff00ff00;v[1].color=0xff00ff00;v[2].color=0xff00ff00;v[3].color=0xff00ff00;
 fn_8036E734(v,4,4);
-v[0].x=x-width*lbl_80571D5C; v[0].y=ay; v[0].z=lbl_80571D60;
-v[1].x=x+width*lbl_80571D5C; v[1].y=ay; v[1].z=lbl_80571D60;
-v[2].x=x-width*lbl_80571D5C; v[2].y=ay-height*used; v[2].z=lbl_80571D60;
-v[3].x=x+width*lbl_80571D5C; v[3].y=ay-height*used; v[3].z=lbl_80571D60;
+v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D60;
+v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D60;
+v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*used; v[2].z=lbl_80571D60;
+v[3].x=x+width*lbl_80571D5C; v[3].y=y-height*used; v[3].z=lbl_80571D60;
 color=0xffff0000; if(ratio>lbl_80571D64) color=0xff0000ff;
 v[0].color=color;v[1].color=color;v[2].color=color;v[3].color=color; fn_8036E734(v,4,4);
-left=x-width; x=x+width; ratio=ay-lbl_80571D58; width=height*lbl_80571D68; used=lbl_80571D6C;
+left=x-width; x=x+width; ratio=y-lbl_80571D58; width=height*lbl_80571D68; used=lbl_80571D6C;
 for(i=0;i<5;i++) {
-v[0].x=left;v[0].y=ay-width*(f32)i;v[0].z=used;
+v[0].x=left;v[0].y=y-width*(f32)i;v[0].z=used;
 v[1].x=left;v[1].y=ratio-width*(f32)i;v[1].z=used;
-v[2].x=x;v[2].y=ay-width*(f32)i;v[2].z=used;
+v[2].x=x;v[2].y=y-width*(f32)i;v[2].z=used;
 v[3].x=x;v[3].y=ratio-width*(f32)i;v[3].z=used;
 v[0].color=-1;v[1].color=-1;v[2].color=-1;v[3].color=-1;fn_8036E734(v,4,4);
 }
@@ -9857,19 +9845,19 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
  break;
         } case 8: {
             s32 v = (s32) farg0;
-            u32 c0,c1,c2,c3, bits;
+            u32 c0,c1,c2,c3;
             switch (arg3) {
             case 0:
- bits = v << 24; c2 = bits; c2 |= (obj->colors[2] & 0xFFFFFF);
+                                                c2 = (v << 24); c2 |= (obj->colors[2] & 0xFFFFFF);
 c0 = (obj->colors[0] & 0xFFFFFF) | (v << 24);
-                c1 = bits; c1 |= (obj->colors[1] & 0xFFFFFF);
+                c1 = (v << 24); c1 |= (obj->colors[1] & 0xFFFFFF);
                 c3 = (v << 24); c3 |= (obj->colors[3] & 0xFFFFFF);
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 1:
- bits = v & 0xFF; c2 = bits; c2 |= (obj->colors[2] & 0xFFFFFF00);
+                                                c2 = (v & 0xFF); c2 |= (obj->colors[2] & 0xFFFFFF00);
 c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
-                c1 = bits; c1 |= (obj->colors[1] & 0xFFFFFF00);
+                c1 = (v & 0xFF); c1 |= (obj->colors[1] & 0xFFFFFF00);
                 c3 = (v & 0xFF); c3 |= (obj->colors[3] & 0xFFFFFF00);
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
@@ -15253,7 +15241,7 @@ M2C_FIELD(arg0,s32*,0x7C)=i-1;
 M2C_FIELD(arg0,s32*,0x80)=fn_8000D7B8((i-1)*0x70);
 q=start;j=0;offset=0;
 while(fn_800C0DF0(arg0,(f32*)&q,(f32*)&dir,hits)){
-{ f32 y=hits[1],x=hits[0]; InitQuadTrialC0658(&v[0],arg0,x,y); }
+{ f32 y=hits[1],x=hits[0]; InitQuadC0658(&v[0],arg0,x,y); }
 InitQuad3C0658(&v[1],arg0,&hits[2]);
 if(j>=0 && j<M2C_FIELD(arg0,s32*,0x7C)){
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+offset);
