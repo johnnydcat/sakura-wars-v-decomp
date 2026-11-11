@@ -1,6 +1,7 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef struct BtePtrWrap { u8 *p; } BtePtrWrap;
+typedef struct BtePktWrap { s16 *p; } BtePktWrap;
 struct BtePairStateView6800 { u8 reserved[0x80]; u8 mode; u8 state; };
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
@@ -1080,10 +1081,10 @@ void fn_802D9C48(u8 *arg0)
   u8 *node;
   s32 notFound = 1;
   u8 *v;
-  struct {u8 *p;} state;
+  BtePtrWrap state;
   s16 *p;
   v = fn_802E369C();
-  state.p = lbl_804D8AF8;
+  { u8 *ha = lbl_804D8AF8; state = *(BtePtrWrap *)&ha; }
   M2C_FIELD(state.p, u8 **, 4) = v;
   if (v)
   {
@@ -1109,6 +1110,7 @@ void fn_802D9C48(u8 *arg0)
     }
     else
     {
+      BtePtrWrap base;
       notFound = 1;
       while ((node = M2C_FIELD(lbl_804D8AF8, u8 **, 4)) != 0)
       {
@@ -1121,16 +1123,16 @@ void fn_802D9C48(u8 *arg0)
         }
         else
         {
-          u8 *base;
+          u8 *addr;
           if ((M2C_FIELD(lbl_804D8ED8, u16 *, 0x64C)) < 30000)
           {
             fn_802D92DC((s32) (lbl_804D8AF8 + 0x58), 0x205, (M2C_FIELD(lbl_804D8ED8, u16 *, 0x64C)) + 100);
           }
-          if (((u8 (*)(void *, s32)) fn_802E347C)((base = lbl_804D8AF8, (M2C_FIELD(base, u8 **, 4)) + 2), (s32) fn_802DA994) != 1)
+          { u8 *ha = lbl_804D8AF8; base = *(BtePtrWrap *)&ha; }
+          if (((u8 (*)(void *, s32)) fn_802E347C)(M2C_FIELD(base.p, u8 **, 4) + 2, (s32) fn_802DA994) != 1)
           {
-            u8 *addr;
-            fn_802D92FC((s32) (base + 0x58));
-            addr = (M2C_FIELD(base, u8 **, 4)) + 2;
+            fn_802D92FC((s32) (base.p + 0x58));
+            addr = (M2C_FIELD(base.p, u8 **, 4)) + 2;
             p = fn_802D5A20(0x110);
             if (p != NULL)
             {
@@ -11321,7 +11323,7 @@ void fn_802F6398(u8*,u8*,s32);
 s32 fn_802F7124(void);
 void fn_802F541C(void*);
 u8 event[16];
-u8 *p,*q,*next,*device;
+u8 *p,*q,*device;
 event[6]=arg0;
 memcpy(event,arg2,6);
 p=fn_802F551C(event);
@@ -11347,7 +11349,7 @@ else if(!M2C_FIELD(p,void**,8))fn_802D8D90(p+0x10,2,60);
 }else if(event[6]==9 && (u8)fn_802F7124()){
 M2C_FIELD(p,s32*,4)=1;M2C_FIELD(p,s16*,0x28)=0xffff;
 }else{
-for(q=M2C_FIELD(p,u8**,8);q;q=next){next=M2C_FIELD(q,u8**,8);fn_802F1CB0(q,1,event);}
+{u8 *cur=M2C_FIELD(p,u8**,8);while(cur){u8 *nx=M2C_FIELD(cur,u8**,8);fn_802F1CB0(cur,1,event);cur=nx;}}
 fn_802F541C(p);
 }
 return 1;
