@@ -191,7 +191,7 @@ struct VObj80326 {
     virtual void s9();
     virtual void s10();
     virtual s32 s11(u32);
-    virtual void s12(u32, s32);
+    virtual void s12(u32, s32) __attribute__((noreturn));
     virtual void *s13(s32, s32);
     virtual void *s14(s32, s32);
     virtual void s15(s32, s32);
@@ -647,8 +647,7 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-end=(u8*)arg0+0xC;
-end=(u8*)end+4;
+end=(u8*)arg0+0x10;
 fn_803311B0((u8*)arg0+0xC,&end,insert);
 }
 }
@@ -2259,18 +2258,19 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     extern u8 lbl_80423F68[];
-    void **it;
+    void *it;
     void *end;
     void *sp8;
     void *current;
     DtorObj8032 *child;
+
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0) = lbl_80423F68;
-        it = M2C_FIELD(arg0, void ***, 0x14);
+        it = M2C_FIELD(arg0, void **, 0x14);
         end = (char *) arg0 + 0x14;
         while (it != end) {
             current = it;
-            it = (void **)*it;
+            it = M2C_FIELD(it, void **, 0);
             sp8 = current;
             fn_80331160((char *) arg0 + 0x10, &sp8);
             if (M2C_FIELD(current, u8 *, 0xCC) == 0) {
@@ -2343,7 +2343,7 @@ extern "C" s32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
     if (arg1 == 0x10) {
         return M2C_FIELD(arg0, u8 *, 0xCD);
     }
-    arg0->s11(arg1);
+    return arg0->s11(arg1);
 }
 #pragma pop
 
