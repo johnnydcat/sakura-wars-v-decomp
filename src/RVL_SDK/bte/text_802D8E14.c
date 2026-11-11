@@ -1997,6 +1997,7 @@ u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  if(arg3!=0) { for(; bits!=0 && i<0x17U; i++) { mask=1<<i; if(bits&mask) { bits&=~mask; bit=lbl_803D7C60[i]; data[(bit>>5)&0xFF]|=1<<(bit-(bit&0x1FE0)); } } }
  fn_802D70B0(); first=fn_802E0A24(first,0,0,0,data,second); fn_802D70C0(); return (u8)first==0;
 }
+#pragma opt_lifetimes reset
 #pragma pop
 u8 fn_802DBCCC(s32 arg0) {
  u8 fn_802E0BAC(s32);
@@ -13283,20 +13284,20 @@ s32 fn_802F83CC(void *arg0) {
  extern u8 lbl_804DC788[];
  s32 flags=0;
  void *p;
- s32 remaining;
+ struct {s32 v;} count;
  struct {s32 v;} connection;
  struct {u8 v;} channel;
- struct {u16 v;} length;
+ u16 len;
  if(M2C_FIELD(arg0,s32 *,0x28)) {
  while(!M2C_FIELD(arg0,u8 *,0x24) && M2C_FIELD(arg0,u8 **,0x6C) && M2C_FIELD(arg0,u8 **,0x6C)[0x71]) {
  p=fn_802D6360((u8 *)arg0+0x18);
  if(p) {
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void *)0x90003,lbl_8041EECC);
- length.v=*(u16 *)((u8 *)p+2);
- remaining=M2C_FIELD(arg0,s32 *,0x28)-length.v;
+ len=*(u16 *)((u8 *)p+2);
+ count.v=M2C_FIELD(arg0,s32 *,0x28)-len;
  connection.v=M2C_FIELD(arg0,s32 *,0x6C);
  channel.v=*((u8 *)arg0+0xD);
- M2C_FIELD(arg0,s32 *,0x28)=remaining;
+ M2C_FIELD(arg0,s32 *,0x28)=count.v;
  fn_802FB83C(connection.v,channel.v,(s32)p);
  flags|=0x4000;
  if(M2C_FIELD(arg0,s32 *,0x28)==0) {flags|=4;break;}
