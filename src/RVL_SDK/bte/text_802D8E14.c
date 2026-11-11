@@ -3661,12 +3661,11 @@ void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  M2C_FIELD(data,u32*,20)=M2C_FIELD(arg2,u32*,20);
  }
  if(lbl_804D8ED8[0x27C0]>=5U) fn_802D87A0((void*)0xD0004,lbl_8041B8F4,M2C_FIELD(arg2,u32*,20));
- callback(data);
+   callback(data);
+  }
  }
-}
-#pragma scheduling reset
- #pragma push
- #pragma opt_common_subs off
+  #pragma push
+  #pragma opt_common_subs off
 s32 fn_802E029C(void *arg0, void (*arg1)(u8 *)) {
 extern u8 lbl_8041B91C[];
 void fn_802D8D90(void *,s16,s32);
@@ -11740,7 +11739,7 @@ void fn_802F41F8(void *arg0) {
  return;
  }
  if(M2C_FIELD(link,s32*,4)==4) {
- M2C_FIELD(arg0,u16*,6)=0;
+ ((u16*)arg0)[3] &= 0;
  fn_802D6220(link+0x44,arg0);
  link[0x40]=0;
  fn_802F3974(link,0,0);
