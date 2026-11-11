@@ -5,14 +5,6 @@ typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 Mad80371FB8(f32 mul, f32 scale, f32 add) {
-    return mul * scale + add;
-}
-#pragma pop
-
 
 #pragma push
 #pragma dont_inline off
