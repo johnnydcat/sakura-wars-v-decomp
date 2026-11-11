@@ -1226,9 +1226,11 @@ void fn_802D9E6C(u8 *arg0) {
 void fn_802D9FD8(void *arg0){
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
+ struct {s32 *p;} state;
  s16 *p=fn_802D5A20(0x110);
+ state.p=(s32*)((u8*)arg0+0x108);
  if(p){*p=0x207;fn_802D92C0((s32)p);}
-  M2C_FIELD(arg0,s32*,0x108)=0;
+  *state.p=0;
  M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
 }
   #pragma push
@@ -7821,7 +7823,6 @@ void fn_802EA4E4(void) {
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_dead_code off
-#pragma scheduling 602
 void fn_802EA544(void) {
 void fn_802EA5B4(const void *,u16,u32,s32);
 void fn_802EA740(u16,s32); void fn_802EA91C(u32,u8 *);
@@ -9032,10 +9033,10 @@ void fn_802ED698(void *arg0) {
 s32 fn_802ED6C0(void) {
 void *fn_802D5BC0(s32);void fn_802E96E8(void*);
 u8 *p=fn_802D5BC0(2);
-u16 length=3,offset=0;
+s16 length=3,offset=0;
 if(!p)return 0;
-*(u16*)(p+2)=length;
-*(u16*)(p+4)=offset;
+*(s16*)(p+2)=length;
+*(s16*)(p+4)=offset;
 p[8]=9;p[9]=16;p[10]=(u8)offset;
 fn_802E96E8(p);return 1;
 }
