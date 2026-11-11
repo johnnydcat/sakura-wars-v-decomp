@@ -8564,8 +8564,9 @@ M2C_UNK fn_8039E750(void*,void*,void*); M2C_UNK fn_8039EBFC(void*,void*,s32);
 M2C_UNK fn_803A11D0(f32*,f32*,s32); M2C_UNK fn_801C19C8(void*,s32);
 Vec4f_ED64 dir,out,oldpos;
 f32 x,y,z,w;
-u32 i,index; void **list; void *obj,*table,*entry;
-u8 *d,*c,*b,*a,*base;
+u32 i,index; struct {void **p;} list; void *obj,*table,*entry;
+u8 *d,*c,*b,*base;
+struct {u8 *p;} a;
 f32 rate; u32 v3,v2,v1,v0;
 base=lbl_803BC680;
 fn_803ABC68(arg0);
@@ -8602,20 +8603,20 @@ M2C_FIELD(arg0,f32*,0x88)+=rate;
 if(M2C_FIELD(arg0,f32*,0x88)>=fn_8035FA74(M2C_FIELD(c,s32*,4)))M2C_FIELD(arg0,f32*,0x88)=lbl_805724D0;
 v0=M2C_FIELD(base,u32*,0x180);v1=M2C_FIELD(base,u32*,0x184);v2=M2C_FIELD(base,u32*,0x188);v3=M2C_FIELD(base,u32*,0x18c);
 ((u32*)&dir)[0]=v0;((u32*)&dir)[1]=v1;((u32*)&dir)[2]=v2;((u32*)&dir)[3]=v3;
-list=(void**)((u8*)lbl_8056FFBC+0xbb4);
+list.p=(void**)((u8*)lbl_8056FFBC+0xbb4);
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184))fn_8039E750(&dir,M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184),&dir);
-a=base;b=base+0x60;c=base+0xc0;d=base+0x120;
+a.p=base;b=base+0x60;c=base+0xc0;d=base+0x120;
 for(i=0;i<M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);i++){
-oldpos=ActorPositionFC6F0(*list);
-if(dir.v[2]>lbl_805724D4)fn_8039EBFC(&out,a,16);
+oldpos=ActorPositionFC6F0(*list.p);
+if(dir.v[2]>lbl_805724D4)fn_8039EBFC(&out,a.p,16);
 else if(dir.v[0]>lbl_805724D8)fn_8039EBFC(&out,b,16);
 else if(dir.v[0]<lbl_805724E0)fn_8039EBFC(&out,c,16);
 else fn_8039EBFC(&out,d,16);
 fn_803A11D0(out.v,out.v,(s32)M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x46c)+0xbc);
-obj=*list++;
+obj=*list.p++;
 M2C_FIELD(obj,f32*,0xbc)=out.v[0];M2C_FIELD(obj,f32*,0xc0)=out.v[1];M2C_FIELD(obj,f32*,0xc4)=out.v[2];M2C_FIELD(obj,f32*,0xc8)=out.v[3];
 M2C_FIELD(obj,u32*,0xa4)|=0x2000000;M2C_FIELD(obj,u32*,0xb0)|=0x40;
-a+=16;b+=16;c+=16;d+=16;
+a.p+=16;b+=16;c+=16;d+=16;
 }
 obj=M2C_FIELD(arg0,void**,0x4c);
 if(obj && M2C_FIELD(arg0,s32*,0x8c)>=0){
@@ -30322,7 +30323,6 @@ void fn_80125AD4(void) {
 
 #pragma push
 #pragma global_optimizer on
-#pragma opt_propagation off
 #pragma opt_common_subs off
 void fn_80125AD8(void *arg0,s32 arg1) {
  M2C_UNK fn_801B3040(void*,s32,s32); M2C_UNK fn_801C8D28(void*);
