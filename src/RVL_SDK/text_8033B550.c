@@ -137,7 +137,7 @@ u8 lbl_804EE770[712];
 extern __declspec(section ".sdata") char lbl_8056F940[];
 
 #pragma section data_type ".data2" ".bss2"
-__declspec(section ".data2") u8 lbl_804FA880[64];
+__declspec(section ".data2") u8 lbl_804FA880[64] __attribute__((aligned(32)));
 extern u8 lbl_804E8040[];
 extern u32 lbl_80429150[];
 extern s16 __OSLastInterrupt;
@@ -11112,7 +11112,7 @@ return (s32)p;
 }
 
 #pragma opt_loop_invariants on
-#pragma opt_loop_invariants off
+#pragma opt_loop_invariants on
 s32 fn_8034FEF0(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 extern u16 lbl_8056F948;
 extern void *lbl_80570730;
@@ -11172,7 +11172,6 @@ dst[offset]=old|(u8)(color&mask);
 if(arg4) *arg4=((u8*)font+font->widthOffset)[glyph];
 return next;
 }
-#pragma opt_loop_invariants on
 void fn_8034BE40(void *, s32);
 void fn_80350180(void *obj, void *srcp, void *dstp) {
     u8 *arg0 = obj;
