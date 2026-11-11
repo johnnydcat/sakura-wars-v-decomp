@@ -11124,7 +11124,7 @@ s32 sheet, rem, stride;
 s32 index, row, col;
 s32 ybase, xbase, x, y;
 s32 sx, sy, dx;
-s32 sourceRow, sourceY, destRow, rowBase;
+s32 sourceRow, sourceY, destRow;
 u32 destY;
 u8 *data, *palette;
 u16 enc = fn_8034F730();
@@ -11155,8 +11155,7 @@ s32 pixel;
 s32 sourceOffset;
 s32 mask;
 sx=xbase+x; dx=arg2+x;
-rowBase=destRow+(dx/8)*32;
-dst=(u8*)(rowBase+destY);
+dst=(u8*)(destRow+(dx/8)*32+destY);
 offset=(dx%8)/2;
 sourceOffset=(s32)((font->sheetWidth*4)&~31)/2*sourceRow;
 sourceOffset+=(sx/8)*16;
@@ -17220,6 +17219,7 @@ s32 fn_8035BED0(void) {
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
+#pragma opt_dead_assignments reset
 void fn_8035C130(void) {
 #pragma global_optimizer reset
     extern s32 lbl_805708DC;
