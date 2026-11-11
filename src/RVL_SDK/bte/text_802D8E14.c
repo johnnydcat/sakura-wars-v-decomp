@@ -61,6 +61,10 @@ extern u8 lbl_8041C240[];
 extern u8 lbl_804D8ED8[];
 static inline void BtuHcifFlowSpecCompEvt(u8 *p) { (void)p; }
 
+static inline void BteCountActive6084(u16 v, s32 *n) {
+    if (v < 7) { if (v >= 2) (*n)++; }
+}
+
 static inline u8 *BtmFindService6BCC(u32 id) {
 u8 *rec=lbl_804D8ED8+0x1990; s32 i;
 for(i=0;i<24;i++,rec+=0x3c) if((rec[0xe]&0x80) && M2C_FIELD(rec,u16*,0xc)==id) return rec;
@@ -1710,10 +1714,12 @@ void fn_802DB2D4(void) {
 void fn_802DB2F0(u8 *arg0) {
     void fn_802D8E14(void *, void *);
     u8 evt[8];
+    u8 one;
 
     if (arg0[0] == 0) {
         fn_802D8E14(evt, arg0 + 3);
-        evt[6] = 1;
+        one = 1;
+        evt[6] = one;
         evt[7] = arg0[2];
         (*(void (**)(s32, void *))(lbl_804D8B74 + 0x50))(7, evt);
     }
@@ -5901,12 +5907,10 @@ void fn_802E5334(void) {
     typedef struct { s32 a, b, c, d; } Blk16;
     extern u8 lbl_803D7E98[];
     extern u8 lbl_804D8ED8[];
-    u8 *p = lbl_804D8ED8;
-    u16 v = 0xFFFF;
 
-    *(u16 *)(p + 0x18F6) = v;
-    *(Blk16 *)(p + 0x18F8) = *(Blk16 *)lbl_803D7E98;
-    p[0x1909] = 2;
+    M2C_FIELD(lbl_804D8ED8, u16 *, 0x18F6) = 0xFFFF;
+    M2C_FIELD(lbl_804D8ED8, Blk16 *, 0x18F8) = *(Blk16 *)lbl_803D7E98;
+    M2C_FIELD(lbl_804D8ED8, u8 *, 0x1909) = 2;
 }
 #pragma scheduling reset
 
@@ -8188,9 +8192,9 @@ s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
 #pragma opt_dead_code off
 s32 fn_802EB744(void) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- BteCommandHeader *p=fn_802D5BC0(2);
- if(!p)return 0;
- p->len=3;p->offset=0;p->data[0]=2;p->data[1]=4;p->data[2]=0;
+ u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ M2C_FIELD(p,u16*,2)=3; M2C_FIELD(p,u16*,4)=0;
+ p[8]=2;p[9]=4;p[10]=0;
  fn_802E96E8(p);return 1;
 }
 #pragma pop
