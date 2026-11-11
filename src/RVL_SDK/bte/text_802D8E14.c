@@ -6448,6 +6448,7 @@ void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
     }
 }
 #pragma pop
+#pragma opt_store_scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
