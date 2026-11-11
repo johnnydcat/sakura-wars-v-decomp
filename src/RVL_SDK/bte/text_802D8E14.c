@@ -6420,7 +6420,7 @@ return found;
 #pragma push
 #pragma peephole on
 #pragma global_optimizer on
-#pragma scheduling 509
+#pragma scheduling 604
 void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
     M2C_UNK fn_802D8E00(void *);
     s32 fn_802EBD54(void *, u8, void *);
@@ -15101,7 +15101,7 @@ struct {u32 value;} second;
 
 #pragma push
 #pragma scheduling 7400
-#pragma opt_propagation off
+#pragma optimization_level 3
 M2C_UNK fn_802FBFF0(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 void *fn_802D5BC0(s32);
 void fn_802FBB48(void*,s32,void*);
@@ -15116,7 +15116,7 @@ M2C_FIELD(p,u16 *,2)=4;
 fn_802FBB48((void*)arg0,0,p);
 }
 }
-#pragma opt_propagation reset
+#pragma optimization_level reset
 #pragma pop
 #pragma push
 #pragma optimization_level 4
@@ -15181,7 +15181,7 @@ fn_802FBB48(arg0,0,arg2);
 
 #pragma opt_propagation reset
 #pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_802FC264(void *arg0,s32 arg1,u8 arg2) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
@@ -15189,15 +15189,15 @@ M2C_UNK fn_802FD638(void*,s32);
 u8 *p,*out;
 u32 flag;
 u32 command;
-u32 len;
+register u32 len;
 flag=1;
 if(M2C_FIELD(arg0,u8 *,0x6D)==0) flag=0;
 command=(flag*2)&0xFE;
 p=fn_802D5BC0(2);
 len=9;
 if(p) {
+out=p+0x11;
 M2C_FIELD(p,u16 *,4)=len;
-out=p+8+len;
 *out++=command|1|((arg1*4)&0x3FC);
 *out++=255;
 *out++=1;
