@@ -9681,16 +9681,17 @@ void __OSCacheInit(void) {
     void ICEnable(void);
     void DCEnable(void);
     void (*OSSetErrorHandler(u16, void (*)(u16, void *, ...)))(u16, void *, ...);
-    char *msg = lbl_80427ED8;
-    u32 msr;
+    struct {char *p;} msg;
+u32 msr;
+msg.p=lbl_80427ED8;
 
     if (!(PPCMfhid0() & 0x8000)) {
         ICEnable();
-        DBPrintf(msg + 0x1B4);
+        DBPrintf(msg.p + 0x1B4);
     }
     if (!(PPCMfhid0() & 0x4000)) {
         DCEnable();
-        DBPrintf(msg + 0x1D0);
+        DBPrintf(msg.p + 0x1D0);
     }
     if (!(PPCMfl2cr() & 0x80000000)) {
         msr = PPCMfmsr();
@@ -9707,16 +9708,16 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf(msg);
+            DBPrintf((&msg.p[0x1B4]) - 0x1B4);
             while (PPCMfl2cr() & 1) {
             }
         }
         PPCMtmsr(msr);
         PPCMtl2cr((PPCMfl2cr() | 0x80000000) & 0xFFDFFFFF);
-        DBPrintf(msg + 0x1EC);
+        DBPrintf(msg.p + 0x1EC);
     }
     OSSetErrorHandler(1, DMAErrorHandler);
-    DBPrintf(msg + 0x204);
+    DBPrintf(msg.p + 0x204);
 }
 #pragma pop
 asm f64 __OSLoadFPUContext(void *unused, void *context, f64 value) {
@@ -11247,13 +11248,13 @@ s32 fn_803503F0(void *arg0) {
 typedef struct Sheet803505D0 { s32 value; } Sheet803505D0;
 typedef struct Val803505D0 { s32 value; } Val803505D0;
 typedef struct FontPtr803505D0 { u8 *p; } FontPtr803505D0;
-#pragma opt_propagation off
+#pragma scheduling 750
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-const u8 *font; s32 glyph; Sheet803505D0 sheet; s32 rem, row, col; M2C_UNK result;
-result = ((M2C_UNK (*)(s32,const u8*,u8**,s32*))lbl_80570730)(fn_8034F730(),arg0,(u8**)&font,&glyph);
+u8 *font; s32 glyph; Sheet803505D0 sheet; s32 rem, row, col; M2C_UNK result;
+result = ((M2C_UNK (*)(s32,const u8*,u8**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet.value = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
-*(u8**)arg1 = (u8*)(font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet.value);
+*(u8**)arg1 = font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet.value;
 rem = sheet.value*M2C_FIELD(font,u16*,0x1A);
 rem = glyph-rem*M2C_FIELD(font,u16*,0x1C);
 row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
@@ -11263,7 +11264,7 @@ col=rem-row*M2C_FIELD(font,u16*,0x1A);
 if(arg4) *arg4 = (font+M2C_FIELD(font,u16*,0x22))[glyph];
 return result;
 }
-#pragma opt_propagation reset
+#pragma scheduling reset
 
 asm s32 OSEnableInterrupts(void) {
     nofralloc
