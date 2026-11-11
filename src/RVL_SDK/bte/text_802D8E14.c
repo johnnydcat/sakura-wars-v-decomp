@@ -12412,7 +12412,7 @@ p[9]=M2C_FIELD(arg1,u16*,46);p[10]=M2C_FIELD(arg1,u16*,46)>>8;
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma push
-#pragma scheduling smart
+#pragma scheduling 604
 void fn_802F6050(void *arg0,u8 *arg1,s32 arg2,s32 arg3) {
 void *memcpy(void*,const void*,u32); void *fn_802D5BC0(s32); void fn_802F3974(void*,s32,void*);
 u8 *packet,*out,*start,*end; s32 size; u16 len; s32 first,second; s32 count; u8 type;
@@ -12580,7 +12580,6 @@ void fn_802F6854(void *arg0) {
     u8 *p = M2C_FIELD(arg0, u8 **, 0x10);
     u8 *q;
     u16 v;
-    s32 state;
     u8 r;
     void *zero;
 
@@ -12595,7 +12594,8 @@ void fn_802F6854(void *arg0) {
     if (M2C_FIELD(p, u8 **, 8) == (u8 *)arg0) {
         q = M2C_FIELD(arg0, u8 **, 8);
         M2C_FIELD(p, u8 **, 8) = q;
-        if (q != 0) M2C_FIELD(q, void **, 0xc) = zero;
+        if (q == 0) goto unlinked;
+        M2C_FIELD(q, void **, 0xc) = zero;
     } else if (M2C_FIELD(p, u8 **, 0xc) == (u8 *)arg0) {
         q = M2C_FIELD(arg0, u8 **, 0xc);
         M2C_FIELD(p, u8 **, 0xc) = q;
@@ -12604,6 +12604,7 @@ void fn_802F6854(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xc), u8 **, 8) = M2C_FIELD(arg0, u8 **, 8);
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), u8 **, 0xc) = M2C_FIELD(arg0, u8 **, 0xc);
     }
+unlinked:
     if (M2C_FIELD(lbl_804DBFA0, u8 **, 0x7b0) == 0) {
         M2C_FIELD(lbl_804DBFA0, u8 **, 0x7b0) = (u8 *)arg0;
         M2C_FIELD(lbl_804DBFA0, u8 **, 0x7b4) = (u8 *)arg0;
@@ -12620,10 +12621,10 @@ void fn_802F6854(void *arg0) {
         if (v == 0) {
             r = (u8)fn_802E822C(M2C_FIELD(p, u16 *, 0x28), 0x13);
             if (r == 1) {
-                state=5; M2C_FIELD(p, s32 *, 4) = state;
+                M2C_FIELD(p, s32 *, 4) = 5;
                 v = 0x1e;
             } else if (r == 0) {
-                state=5; M2C_FIELD(p, s32 *, 4) = state;
+                M2C_FIELD(p, s32 *, 4) = 5;
                 v = 0xffff;
             } else {
                 v = 1;
