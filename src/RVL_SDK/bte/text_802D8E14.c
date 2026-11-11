@@ -6421,7 +6421,7 @@ return found;
 #pragma peephole on
 #pragma global_optimizer on
 #pragma scheduling 604
-#pragma opt_store_scheduling off
+#pragma opt_store_scheduling on
 void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
     M2C_UNK fn_802D8E00(void *);
     s32 fn_802EBD54(void *, u8, void *);
@@ -13152,23 +13152,23 @@ void fn_802F7D70(void *arg0,u8 arg1,void *arg2) {
     extern u8 lbl_8041EE00[];
     struct Ent *p;
     u32 evt;
-    u8 flags;
-
+    struct {u8 v;} flags; struct {u32 v;} active;
     p = fn_802F88B0();
     evt = 0;
     if (lbl_804DC788[0x414] >= 4) {
         fn_802D8780((void *) 0x90003, lbl_8041EE00);
     }
     if (p != NULL) {
-        flags = p->flags;
-        if (!(flags & 2)) {
-            flags |= 2;
-            p->flags = flags;
-            if (flags & 4) {
+        flags.v = p->flags;
+        if (!(flags.v & 2)) {
+            flags.v |= 2;
+            active.v=flags.v & 4;
+            p->flags = flags.v;
+            if (active.v) {
                 evt = p->mask & 0x200;
             }
         }
-        if (flags & 4) {
+        if (flags.v & 4) {
             evt |= fn_802F83CC(p);
         }
         if (evt != 0 && p->cb != NULL) {
@@ -15189,16 +15189,16 @@ M2C_UNK fn_802FD638(void*,s32);
 u8 *p,*out;
 u32 flag;
 u32 command;
-u32 len;
+u16 len;
 flag=1;
 if(M2C_FIELD(arg0,u8 *,0x6D)==0) flag=0;
 command=(flag*2)&0xFE;
 p=fn_802D5BC0(2);
 len=9;
 if(p) {
-out=p+8+len;
+out=p+0x11;
 M2C_FIELD(p,u16 *,4)=len;
-*out++=1 | command | ((u8)arg1 << 2);
+*out++=command|1|((arg1*4)&0x3FC);
 *out++=255;
 *out++=1;
 *out++=arg2;
