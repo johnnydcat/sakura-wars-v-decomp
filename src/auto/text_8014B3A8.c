@@ -3631,6 +3631,10 @@ for(i=0,offset=0;i<count;p++,offset+=4,i++) {
 #pragma opt_loop_invariants reset
 #pragma global_optimizer reset
 #pragma scheduling 750
+#pragma scheduling reset
+#pragma push
+#pragma opt_propagation off
+#pragma scheduling 750
 void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
     f32 fn_803819B8(s32, s32);
     extern char lbl_803BFFA0[];
@@ -3658,7 +3662,7 @@ void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
         div = d / 10;
     }
 }
-#pragma scheduling reset
+#pragma pop
 void fn_80151C38(void *arg0) {
     s32 off;
     s32 i;
@@ -4263,6 +4267,8 @@ extern "C" Ret80153488 fn_80153488(void *arg0, s32 arg1) {
         return;
     case 4:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
+        return;
+    default:
         return;
     }
 }
