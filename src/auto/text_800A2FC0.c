@@ -6,7 +6,7 @@ void fn_800C6094(void *);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline s32 NeqSwap800C8A48(s32 x, s32 y) { return y != x; }
+static inline s32 NeqSwap800C8A48(s32 x, s32 y) { return x != y; }
 #pragma pop
 #pragma push
 #pragma dont_inline off
