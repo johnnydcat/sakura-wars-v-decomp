@@ -6,7 +6,7 @@ typedef struct { V3_80070C78 v; s32 pad[2]; } Entry80070C78;
 typedef struct { s32 hdr[2]; Entry80070C78 e[7]; u8 pad[0x100 - 8 - 7 * 0x14]; } DestA80070C78;
 typedef struct { s32 hdr[2]; Entry80070C78 e[3]; u8 pad[0x118 - 8 - 3 * 0x14]; } DestB80070C78;
 
-static DestA80070C78 lbl_803E7C98 = { { 1, 2 }, { { { 1, 2, 3 } } } };
+DestA80070C78 lbl_803E7C98 = { { 1, 2 }, { { { 1, 2, 3 } } } };
 static DestB80070C78 lbl_803E7D98 = { { 3, 4 }, { { { 4, 5, 6 } } } };
 static V3_80070C78 lbl_803E7EB0 = { 1, 2, 3 };
 static V3_80070C78 lbl_803E7EBC = { 1, 2, 3 };
