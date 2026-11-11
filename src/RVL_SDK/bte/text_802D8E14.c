@@ -4073,6 +4073,7 @@ s32 fn_802E13A0(u8 arg0,u8 arg1) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma scheduling 601
 void fn_802E1490(void *arg0) {
 void *fn_802D5BC0(s32);
 void fn_802D8D90(void *,s16,s32);
@@ -5370,7 +5371,8 @@ void fn_802E3DC0(u8 *arg0) {
  if(!(u8)fn_802EB69C(lap,base[0x1835],0))fn_802E4258(3);
  }
 }
-#pragma opt_lifetimes off
+#pragma push
+#pragma scheduling 7400
 void fn_802E3FE0(u8 *arg0,s32 arg1) {
 s32 fn_802E3AFC(void*);
 void *fn_802E3BD8(void*);
@@ -5423,7 +5425,7 @@ if(M2C_FIELD(base,void (**)(void*,s32),0x16bc))M2C_FIELD(base,void (**)(void*,s3
 }
 }
 }
-#pragma opt_lifetimes on
+#pragma pop
 
 #pragma global_optimizer off
 
