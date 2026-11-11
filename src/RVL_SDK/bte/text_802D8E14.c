@@ -7821,6 +7821,7 @@ void fn_802EA4E4(void) {
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_dead_code off
+#pragma scheduling 602
 void fn_802EA544(void) {
 void fn_802EA5B4(const void *,u16,u32,s32);
 void fn_802EA740(u16,s32); void fn_802EA91C(u32,u8 *);
@@ -8661,8 +8662,8 @@ s32 fn_802ECB20(void) {
  BteCommandHeader *p;
  u8 *pp;
  if ((p = fn_802D5BC0(2)) == NULL) return 0;
- pp = p->data;
- BteSetHdr802E(p, 3, 0);
+ p->len = 3;
+ pp = (p->offset = 0, p->data);
  *pp++ = (u8)0x0C03;
  *pp++ = (u8)(0x0C03 >> 8);
  *pp++ = 0;
@@ -8985,16 +8986,16 @@ fn_802E96E8(arg0);
 s32 fn_802ED5DC(void) {
 void *fn_802D5BC0(s32); void fn_802E96E8(void *);
 u8 *p=fn_802D5BC0(2);
+u8 *q=p+8;
 if (!p) return 0;
 *(u16 *)(p+2)=3;
 *(u16 *)(p+4)=0;
-p[8]=(u8)0x1001; p[9]=0x1001 >> 8; p[10]=0;
+*q++=1;*q++=0x10;*q=0;
 fn_802E96E8(p); return 1;
 }
 #pragma opt_common_subs reset
 #pragma scheduling reset
 
-#pragma scheduling 750
 s32 fn_802ED63C(void) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -9009,7 +9010,8 @@ s32 fn_802ED63C(void) {
     fn_802E96E8(p);
     return 1;
 }
-#pragma scheduling reset
+#pragma scheduling 601
+#pragma scheduling 750
 void fn_802ED698(void *arg0) {
     void fn_802E96E8(void *);
 
@@ -9027,19 +9029,14 @@ void fn_802ED698(void *arg0) {
 #pragma scheduling 604
 #pragma opt_store_scheduling off
 s32 fn_802ED6C0(void) {
-    void *fn_802D5BC0(s32);
-    void fn_802E96E8(void *);
-    u8 *p;
-
-    if (!(p = fn_802D5BC0(2))) {
-        return 0;
-    }
-    ((u16 *)p)[1] = 3, ((u16 *)p)[2] = 0;
-    p[8] = 9;
-    p[9] = 0x10;
-    p[10] = 0;
-    fn_802E96E8(p);
-    return 1;
+void *fn_802D5BC0(s32);void fn_802E96E8(void*);
+u8 *p=fn_802D5BC0(2);
+u16 length=3,offset=0;
+if(!p)return 0;
+*(u16*)(p+2)=length;
+*(u16*)(p+4)=offset;
+p[8]=9;p[9]=16;p[10]=(u8)offset;
+fn_802E96E8(p);return 1;
 }
 #pragma opt_store_scheduling reset
 #pragma scheduling 7450
