@@ -668,6 +668,13 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  return *(f32 *)&u;
 }
 
+static inline f32 SwapF32_8004B150(f32 *p) {
+ struct { f32 value; } v;
+ u32 u;
+ v.value=*p;
+ u=SwapU32p_8004747C(&v.value);
+ return *(f32 *)&u;
+}
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
@@ -18250,13 +18257,15 @@ void fn_8002DB00(void *arg0) {
 #pragma cplusplus off
 #pragma cplusplus off
 #pragma cplusplus off
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_8002DC58(void *arg0) {
 M2C_UNK fn_8035E898(s32, void *);M2C_UNK fn_803A11D0(void*,void*,void*);M2C_UNK fn_803A1018(f32 *, f32 *, f32 *);
 M2C_UNK fn_8039EBFC(M2C_UNK, M2C_UNK, s32);f32 fn_8039E128(f32);s32 fn_8039E1C8(s32);
 s32 fn_8037D2CC(s32, s32, s32);M2C_UNK fn_8037D388(s32, s32, s32);
 extern const f32 lbl_805710DC,lbl_805710E0,lbl_805710F8,lbl_805710D8,lbl_805710F0;
 f32 acc[4],vel[4],res[4],pos[4],dir[4],eye[4],cam[4],fwd[4],side[4],up[4];
-u8 *data,*sw,*tail,*od;s32 ctx,n,buf,obj;f32 a,b,c,t;s32 mode;u32 pick;
+u8 *data,*sw,*tail,*od;s32 ctx,n,buf,obj;f32 t,c,b,a;s32 mode;u32 pick;
 data=M2C_FIELD(arg0,u8**,0x2C);
 if(abda_swap32s(M2C_FIELD(data,u32*,0x18))){
 ctx=M2C_FIELD(lbl_805709A0,s32*,0x24);
@@ -18380,6 +18389,7 @@ if(buf)fn_8037D388(lbl_8056FDA0,buf,0);
 fn_8002E9B0((s32*)arg0);
 return 0;
 }
+#pragma pop
 
 #pragma global_optimizer reset
 void fn_8002E9B0(s32 *arg0) {
@@ -23083,7 +23093,8 @@ s32 fn_800398CC(void *arg0, void *arg1, s32 arg2) {
     extern f32 lbl_803B7B48[];
     f32 position[4], offset[4], direction[4], rotation[4], forward[4], side[4], origin[4];
     f32 x,y,z,radius,width,height,sine,cosine;
-    void *camera;
+    void *camera, *cfg;
+    u32 mode;
     if (!arg1) return 0;
     if ((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0))==2) {
         SetVec4_80031B38(direction,((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,ReadSwapF32(M2C_FIELD(arg0,f32 **,0x2C)+1),SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+2)),((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,ReadSwapF32(M2C_FIELD(arg0,f32 **,0x2C)+3),SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+4)),((f32 (*)(void *,f32,f32))fn_8003AA50)(arg0,ReadSwapF32(M2C_FIELD(arg0,f32 **,0x2C)+5),SwapF32p_8004747C(M2C_FIELD(arg0,f32 **,0x2C)+6)),lbl_805711C8);
@@ -23092,7 +23103,8 @@ s32 fn_800398CC(void *arg0, void *arg1, s32 arg2) {
         fn_8039F828(M2C_FIELD(arg0,u8 **,0xD8)+M2C_FIELD(arg1,s32 *,0x60)*0x30,rotation);
     }
 
-    if ((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x30)) != 0) {
+    cfg=M2C_FIELD(arg0,void **,0x2C);
+    if ((s32)ABDA_SWAP32(M2C_FIELD(cfg,u32 *,0x30)) != 0) {
         camera=M2C_FIELD(lbl_805709A0,void **,0x24);
         fn_803A1240(forward,(u8 *)camera+0xD0,(u8 *)camera+0xC0);
         fn_803A1100((s32)forward,(s32)forward);
@@ -23101,13 +23113,15 @@ s32 fn_800398CC(void *arg0, void *arg1, s32 arg2) {
         fn_803A12B0(side,side,ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x24)));
         fn_803A12B0(forward,forward,-ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x2c)));
         fn_8039EBFC(position,(u8 *)camera+0xC0,16);
-        x=position[0]+side[0];y=position[1]+side[1];z=position[2]+side[2];position[0]=x;position[1]=y;position[2]=z;
+        x=position[0]+side[0];y=position[1]+side[1];position[0]=x;z=position[2]+side[2];position[1]=y;position[2]=z;
         y=ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x28));
         position[0]=position[0]+lbl_805711C0+forward[0];position[2]=position[2]+lbl_805711C0+forward[2];position[1]=position[1]+y+forward[1];
     } else {
         SetVec4_80031B38(position,ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x24)),ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x28)),ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x2c)),lbl_805711C8);
     }
-    switch ((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x1c))) {
+    cfg=M2C_FIELD(arg0,void **,0x2C);
+    mode=SwapU32_80048E44(M2C_FIELD(cfg,u32 *,0x1c));
+    switch ((s32)mode) {
     default:
         radius=fn_8039E128(ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x34)));
         SetVec4_80031B38(offset,fn_8039E128(lbl_805711D8)-lbl_805711C8,fn_8039E128(lbl_805711D8)-lbl_805711C8,fn_8039E128(lbl_805711D8)-lbl_805711C8,lbl_805711C8);
