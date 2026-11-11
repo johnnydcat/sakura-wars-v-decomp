@@ -6,6 +6,8 @@ struct InitOwner8007 { void action(); };
 typedef void (InitOwner8007::*InitMethod8007)();
 #pragma cplusplus reset
 typedef struct InitRecord8007 { s32 a, b, c; } InitRecord8007;
+typedef struct { const InitRecord8007 *p; } RecPtr8007;
+typedef struct { u8 *p; } DstPtr8007;
 extern u8 lbl_803E8840[];
 extern const InitRecord8007 lbl_803C9750;
 
