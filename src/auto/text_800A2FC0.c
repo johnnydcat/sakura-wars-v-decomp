@@ -19805,6 +19805,7 @@ M2C_UNK fn_800C9F70(s32 arg0) {
     return fn_8001788C(arg0, (void *)(lbl_803B9B58 + 0x12B), M2C_FIELD(arg0, s32 *, 0xB0), flags | (s32) 0x80000000);
 }
 #pragma scheduling reset
+#pragma scheduling reset
 
 s32 fn_800C9FA4(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0xB0) != 0) {
