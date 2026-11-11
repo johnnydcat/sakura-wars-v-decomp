@@ -10692,7 +10692,6 @@ void fn_802F2268(void *arg0, u32 arg1, const void *arg2) {
         closed(id, 0);
         break;
     case 11:
-        ((BteLinkControl *)arg0)->pad8[0xe] = 0;
         M2C_FIELD(arg0, u16 *, 0x16) = M2C_FIELD(arg2, const u16 *, 0xe);
         ((BteLinkControl *)arg0)->state = 5;
         fn_802D8D90((u8 *)arg0 + 0x18, 3, 30);
