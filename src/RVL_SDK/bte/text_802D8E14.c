@@ -2646,12 +2646,20 @@ default:name=msg+0x200;break;
 fn_802D87A0((void*)0x504,msg+0x2a8,(u32)name);
 }
 ev[0]=0;ev[1]=M2C_FIELD(arg0,u8*,0x16);
-switch(M2C_FIELD(arg0,u16*,0x10)) {
-case 8:ev[2]=payload[8];break;
-case 4:memcpy(ev+2,packet,8);break;
-case 6:ev[2]=payload[8];break;
-case 5:case 7:case 9:
-default:
+{s32 event=M2C_FIELD(arg0,u16*,0x10);
+if(event==7) goto unknown;
+if(event<7) {
+ if(event==5) goto unknown;
+ if(event>=5) goto event6;
+ if(event>=4) goto event4;
+ goto unknown;
+}
+if(event==9) goto unknown;
+if(event>=9) goto unknown;
+ev[2]=payload[8];goto handled;
+event4:memcpy(ev+2,packet,8);goto handled;
+event6:ev[2]=payload[8];goto handled;
+unknown:
 if((u8)lbl_80570448>=5U) {
 switch(M2C_FIELD(arg0,u16*,0x10)) {
 case 4:name=msg+0x16c;break;
@@ -2666,7 +2674,7 @@ default:name=msg+0x200;break;
 }
 fn_802D87A0((void*)0x504,msg+0x2cc,(u32)name);
 }
-break;
+handled:;
 }
 fn_802D9108(23,M2C_FIELD(arg0,u8*,0x15),(u32)((u8*)arg0+8));
 fn_802D90D4(23,M2C_FIELD(arg0,u8*,0x15),(u32)((u8*)arg0+8));
@@ -6431,7 +6439,7 @@ return found;
 #pragma scheduling 604
 void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
     M2C_UNK fn_802D8E00(void *);
-    s32 fn_802EBD54(void *, u8, void *);
+    s32 fn_802EBD54(void *, Arg802EBD54, void *);
     s32 fn_802EBF38(void *);
     M2C_UNK memset(void *, s32, s32);
     void *temp_r3;
@@ -7637,9 +7645,9 @@ c80b:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 c405:
 if(p){
 p++;
+invalid=(u16)0xFFFF;
 pbda=address.bytes+5;
 for(ijk=0;ijk<6;ijk++)*pbda--=*p++;
-invalid=(u16)0xFFFF;
 ((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address.bytes,invalid,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address.bytes);
 }return;
 c428:
@@ -7871,10 +7879,9 @@ void fn_802EA740(u16 arg0, s32 arg1) {
 M2C_UNK fn_802D5CB0(s32); void *fn_802D6360(void *); void fn_802F1280(u32); s32 fn_802F16D4(u16,void *);
 extern u8 lbl_804DB6A0[];
 u8 *p=BteFindChannel802EAE3C(arg0); u16 id; u8 i; u8 *q; void (*cb)(u16,s32);
-#pragma opt_lifetimes on
 if(!p) return;
 if(arg1==0 && p[0]==2) {
-fn_802F16D4(arg0,(p[0]=3,p+0x24));
+p+=0x24; p[-0x24]=3; fn_802F16D4(arg0,p);
 return;
 }
 cb=(void (*)(u16,s32))M2C_FIELD(p,void**,0x20);
