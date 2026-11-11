@@ -791,6 +791,15 @@ static inline void SwapU64InPlace(u64 *p) {
     *p = SwapU64(*p);
 }
 
+static inline u64 SwapU64At(u64 *p) {
+    union { u64 q; u32 w[2]; } r;
+    u32 a = ((u32 *)p)[0];
+    u32 b = ((u32 *)p)[1];
+    r.w[1] = __lwbrx(&a, 0);
+    r.w[0] = __lwbrx(&b, 0);
+    return r.q;
+}
+
 typedef struct { s32 x; s32 y; } SwPair;
 
 static inline SwPair SwPair_Swap(SwPair v) {
@@ -7045,6 +7054,7 @@ extern u8 lbl_8056EAF0[];
 extern u8 lbl_8056FBAC;
 extern f32 lbl_805759B0;
     const Data803DB500 *data=(const Data803DB500 *)lbl_803DB500;
+    const TexSetupTable *tbl;
     TexSetupTable table, defaults;
     TexSetupTriple t80, t40, t20;
     TexSetupContext context;
@@ -7068,7 +7078,8 @@ extern f32 lbl_805759B0;
     u8 *temp_r28;
     u8 *temp_r5;
 
-    table=*&data->table;
+    tbl = &data->table;
+    table = *tbl;
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -7807,7 +7818,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     u32 c2, c3, c0, c1;
     u32 c;
     f32 tmp;
-    f32 t;
+    struct { f32 value; } blend;
     f32 *uv;
     u8 *seq;
     u8 *frame;
@@ -7924,11 +7935,11 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             a5 = uv[2]; b5 = __lwbrx(&a5, 0); s[2] = *(f32 *)&b5;
             a6 = uv[1]; b6 = __lwbrx(&a6, 0); s[1] = *(f32 *)&b6;
             a7 = uv[3]; b7 = __lwbrx(&a7, 0); s[3] = *(f32 *)&b7;
-            t = M2C_FIELD(seq, f32 *, 0x3C);
-            vt[0].u = vt[1].u = r[0] + t * (s[0] - r[0]);
-            vt[2].u = vt[3].u = r[2] + t * (s[2] - r[2]);
-            vt[0].v = vt[2].v = r[1] + t * (s[1] - r[1]);
-            vt[1].v = vt[3].v = r[3] + t * (s[3] - r[3]);
+            blend.value = M2C_FIELD(seq, f32 *, 0x3C);
+            vt[0].u = vt[1].u = r[0] + blend.value * (s[0] - r[0]);
+            vt[2].u = vt[3].u = r[2] + blend.value * (s[2] - r[2]);
+            vt[0].v = vt[2].v = r[1] + blend.value * (s[1] - r[1]);
+            vt[1].v = vt[3].v = r[3] + blend.value * (s[3] - r[3]);
         }
         if (flags & 0x01000000) {
             tmp = vt[0].u; vt[0].u = vt[2].u; vt[2].u = tmp;
@@ -10263,21 +10274,19 @@ M2C_UNK fn_8039B318(void) {
 #pragma global_optimizer on
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern s32 lbl_8056E020[];
-    s32 *p;
-    u8 *f;
-    u8 *s;
+    struct Ptr { u8 *p; } p, f, s;
     u32 mode;
     s32 v;
 
     *arg0 = 0;
     *arg1 = 1;
     *arg2 = 2;
-    p = lbl_8056E020;
-    if (M2C_FIELD(p, s32 *, 0x5C) != 0) {
-        f = (u8 *) lbl_8056E020 + 0x480;
-        if (M2C_FIELD(f, u32 *, 0xC) & 1) {
-            s = (u8 *) lbl_8056E020 + 0x538;
-            mode = M2C_FIELD(s, u32 *, 0x38);
+    p.p = (u8 *) lbl_8056E020;
+    if (M2C_FIELD(p.p, s32 *, 0x5C) != 0) {
+        f.p = (u8 *) lbl_8056E020 + 0x480;
+        if (M2C_FIELD(f.p, u32 *, 0xC) & 1) {
+            s.p = (u8 *) lbl_8056E020 + 0x538;
+            mode = M2C_FIELD(s.p, u32 *, 0x38);
             if (mode == 2) {
                 *arg1 = 2;
                 *arg0 = 2;
@@ -10299,10 +10308,10 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
         *arg1 = v;
         return;
     }
-    f = (u8 *) lbl_8056E020 + 0x480;
-    if (M2C_FIELD(f, u32 *, 0xC) & 1) {
-        s = (u8 *) lbl_8056E020 + 0x538;
-        mode = M2C_FIELD(s, u32 *, 0x38);
+    f.p = (u8 *) lbl_8056E020 + 0x480;
+    if (M2C_FIELD(f.p, u32 *, 0xC) & 1) {
+        s.p = (u8 *) lbl_8056E020 + 0x538;
+        mode = M2C_FIELD(s.p, u32 *, 0x38);
         if (mode == 2) {
             *arg1 = 2;
             *arg0 = 2;
@@ -16198,7 +16207,7 @@ M2C_FIELD(arg0,f32*,4)=*(f32*)&t[1];
 M2C_FIELD(arg0,f32*,8)=*(f32*)&t[2];
 fn_803A5810(arg0+0x10);
 fn_803A5824((void*)arg0,fn_803A326C((void*)arg2));
-a=*(f32*)&t[7]; g=*(f32*)&t[5]; r=*(f32*)&t[4]; b=*(f32*)&t[6];
+a=*(f32*)&t[7]; r=*(f32*)&t[4]; g=*(f32*)&t[5]; b=*(f32*)&t[6];
 color.a=a; color.r=r; color.g=g; color.b=b;
 M2C_FIELD(arg0,u32*,0x38)=((((s32)(lbl_80575C38*color.g)<<8)&0xFF00) | (u8)(s32)(lbl_80575C38*color.r)) | (((s32)(lbl_80575C38*color.a)<<24) | (((s32)(lbl_80575C38*color.b)&255)<<16));
 fn_803A580C(arg0);
