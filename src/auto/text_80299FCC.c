@@ -115,6 +115,7 @@ lbl_80570188=1;
 }
 return (NotifyList*)lbl_8048BF24;
 }
+typedef void Ret8029B560;
 struct RangeLock354 {
 RangeLock354() { fn_803519D0(fn_802A7B20()+0x354); }
 ~RangeLock354() { fn_80351AB0(fn_802A7B20()+0x354); }
