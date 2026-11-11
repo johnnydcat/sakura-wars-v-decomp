@@ -979,7 +979,7 @@ u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
     s32 _fseek(MslFile *, u32, s32);
     s32 always_buffer;
     u32 total;
-    u32 written;
+    
     const u8 *arg0 = data;
     u32 nmemb = arg2;
     MslFile *f = file;
@@ -1025,7 +1025,7 @@ u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
         f->buffer_len = 0;
         return 0;
     }
-    written = 0;
+    arg2 = 0;
     if (total != 0) {
         if (f->buffer_ptr != f->buffer || always_buffer) {
             f->buffer_len = f->buffer_size - (f->buffer_ptr - f->buffer);
@@ -1056,7 +1056,7 @@ u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
                         break;
                     }
                 }
-                written += bytes;
+                arg2 += bytes;
             } while (total != 0 && always_buffer);
         }
     }
@@ -1070,7 +1070,7 @@ u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
             f->error = 1;
             f->buffer_len = 0;
         } else {
-            written += bytes;
+            arg2 += bytes;
         }
         f->buffer = saved_buffer;
         f->buffer_size = always_buffer;
@@ -1080,7 +1080,7 @@ u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
     if (f->buffer_mode != 2) {
         f->buffer_len = 0;
     }
-    return written / size;
+    return arg2 / size;
 }
 #pragma pop
 #pragma dont_inline reset
@@ -2838,7 +2838,7 @@ void *original;
 void *originalString;
 s32 scanned,negative,overflow;
 char c;
-scan_format spec;
+scan_format spec[1];
 s32 (*read)(void*,s32,s32)=(s32(*)(void*,s32,s32))reader;
 char formatChar;
 s32 chars,assigned,converted;
@@ -2863,25 +2863,25 @@ if(formatChar!='%' && !failed){
 if((u8)formatChar!=(c=read(context,0,0))){read(context,c,1);if(!secure)goto done;failed=1;format++;continue;}
 chars++;format++;continue;
 }
-format=fn_8021AED0((char*)format,&spec);
-if(!spec.suppress && spec.conversion_char!='%')destination=*(void**)__va_arg(args,1);else destination=0;
-if(spec.conversion_char!='n' && !failed && read(context,0,2)){if(!secure)goto done;failed=1;}
-switch(spec.conversion_char){
+format=fn_8021AED0((char*)format,spec);
+if(!spec[0].suppress && spec[0].conversion_char!='%')destination=*(void**)__va_arg(args,1);else destination=0;
+if(spec[0].conversion_char!='n' && !failed && read(context,0,2)){if(!secure)goto done;failed=1;}
+switch(spec[0].conversion_char){
 case 'd':base=10;goto signed_conversion;
 case 'i':base=0;
 signed_conversion:
 if(failed){signed64=0;signedValue=0;}
 else{
-if(spec.argument_options==7 || spec.argument_options==4)unsigned64=fn_8021DEBC(base,spec.field_width,reader,context,&scanned,&negative,&overflow);
-else value=fn_8021DAA8(base,spec.field_width,reader,context,&scanned,&negative,&overflow);
+if(spec[0].argument_options==7 || spec[0].argument_options==4)unsigned64=fn_8021DEBC(base,spec[0].field_width,reader,context,&scanned,&negative,&overflow);
+else value=fn_8021DAA8(base,spec[0].field_width,reader,context,&scanned,&negative,&overflow);
 if(!scanned){if(!secure)goto done;signed64=0;failed=1;signedValue=0;}
 else{
 chars+=scanned;
-if(spec.argument_options==7 || spec.argument_options==4)signed64=negative?-unsigned64:unsigned64;
+if(spec[0].argument_options==7 || spec[0].argument_options==4)signed64=negative?-unsigned64:unsigned64;
 else signedValue=negative?-value:value;
 }}
 if(destination){
-switch(spec.argument_options){
+switch(spec[0].argument_options){
 case 0:*(s32*)destination=signedValue;break;
 case 1:*(s8*)destination=signedValue;break;
 case 2:*(s16*)destination=signedValue;break;
@@ -2900,15 +2900,15 @@ case 'x':case 'X':base=16;
 unsigned_conversion:
 if(failed){unsigned64=0;value=0;}
 else{
-if(spec.argument_options==7 || spec.argument_options==4)unsigned64=fn_8021DEBC(base,spec.field_width,reader,context,&scanned,&negative,&overflow);
-else value=fn_8021DAA8(base,spec.field_width,reader,context,&scanned,&negative,&overflow);
+if(spec[0].argument_options==7 || spec[0].argument_options==4)unsigned64=fn_8021DEBC(base,spec[0].field_width,reader,context,&scanned,&negative,&overflow);
+else value=fn_8021DAA8(base,spec[0].field_width,reader,context,&scanned,&negative,&overflow);
 if(!scanned){if(!secure)goto done;unsigned64=0;failed=1;value=0;}
 else{
 chars+=scanned;
-if(negative){if(spec.argument_options==7)unsigned64=-unsigned64;if(*(volatile u8*)&spec.argument_options!=7)value=-value;}
+if(negative){if(spec[0].argument_options==7)unsigned64=-unsigned64;if(*(volatile u8*)&spec[0].argument_options!=7)value=-value;}
 }}
 if(destination){
-switch(spec.argument_options){
+switch(spec[0].argument_options){
 case 0:*(u32*)destination=value;break;
 case 1:*(u8*)destination=value;break;
 case 2:*(u16*)destination=value;break;
@@ -2925,24 +2925,24 @@ case 'a':case 'A':case 'e':case 'E':case 'f':case 'F':case 'g':case 'G':{
 f64 number;
 if(failed)number=lbl_8056F5A0[0];
 else{
-number=fn_8021C728(spec.field_width,reader,context,&scanned,&overflow);
+number=fn_8021C728(spec[0].field_width,reader,context,&scanned,&overflow);
 if(!scanned){if(!secure)goto done;failed=1;number=lbl_8056F5A0[0];}else chars+=scanned;
 }
 if(destination){
-switch(spec.argument_options){case 0:*(f32*)destination=number;break;case 8:*(f64*)destination=number;break;case 9:*(long double*)destination=number;break;}
+switch(spec[0].argument_options){case 0:*(f32*)destination=number;break;case 8:*(f64*)destination=number;break;case 9:*(long double*)destination=number;break;}
 if(!failed)assigned++;
 }converted++;break;
 }
 case 'c':
-if(!spec.field_width_specified)spec.field_width=1;
+if(!spec[0].field_width_specified)spec[0].field_width=1;
 if(destination){
 if(secure){enough=1;capacity=*(u32*)__va_arg(args,1);}
 scanned=0;
 if(failed){if(capacity)*(char*)destination=0;break;}
 original=destination;
-while(spec.field_width-- && (!secure || (enough=capacity>scanned)) && (ch=read(context,0,0))!=-1){
+while(spec[0].field_width-- && (!secure || (enough=capacity>scanned)) && (ch=read(context,0,0))!=-1){
 c=ch;
-if(spec.argument_options==10){fn_80218330(destination,(u8*)&c,1);destination=(u16*)destination+1;}
+if(spec[0].argument_options==10){fn_80218330(destination,(u8*)&c,1);destination=(u16*)destination+1;}
 else{*(char*)destination=c;destination=(char*)destination+1;}
 scanned++;
 }
@@ -2950,7 +2950,7 @@ c=ch;
 if(!scanned || (secure&&!enough)){if(!secure)goto done;failed=1;if(capacity)*(char*)original=0;break;}
 chars+=scanned;assigned++;
 }else{
-scanned=0;while(spec.field_width-- && (ch=read(context,0,0))!=-1){c=ch;scanned++;}
+scanned=0;while(spec[0].field_width-- && (ch=read(context,0,0))!=-1){c=ch;scanned++;}
 c=ch;if(!scanned)goto done;
 }
 converted++;break;
@@ -2967,10 +2967,10 @@ if(secure){enough=1;capacity=*(u32*)__va_arg(args,1)-1;}
 scanned=0;
 if(failed){if(capacity)*(char*)destination=0;break;}
 originalString=destination;
-while(spec.field_width-- && (!secure || (enough=capacity>=(u32)scanned)) && (ch=read(context,0,0))!=-1){
+while(spec[0].field_width-- && (!secure || (enough=capacity>=(u32)scanned)) && (ch=read(context,0,0))!=-1){
 c=ch;
-if(!(spec.set[(u8)c>>3] & (1<<(c&7))))break;
-if(spec.argument_options==10){fn_80218330(destination,(u8*)&c,1);destination=(u16*)destination+1;}
+if(!(spec[0].set[(u8)c>>3] & (1<<(c&7))))break;
+if(spec[0].argument_options==10){fn_80218330(destination,(u8*)&c,1);destination=(u16*)destination+1;}
 else{*(char*)destination=c;destination=(char*)destination+1;}
 scanned++;
 }
@@ -2980,22 +2980,22 @@ read(context,c,1);
 if(!secure)goto done;failed=1;if(capacity)*(char*)originalString=0;break;
 }
 chars+=scanned;
-if(spec.argument_options==10)*(u16*)destination=0;else *(char*)destination=0;
+if(spec[0].argument_options==10)*(u16*)destination=0;else *(char*)destination=0;
 assigned++;
 }else{
 scanned=0;
-while(spec.field_width-- && (ch=read(context,0,0))!=-1){
+while(spec[0].field_width-- && (ch=read(context,0,0))!=-1){
 c=ch;
-if(!(spec.set[(u8)c>>3] & (1<<(c&7))))break;
+if(!(spec[0].set[(u8)c>>3] & (1<<(c&7))))break;
 scanned++;
 }
 c=ch;if(!scanned){read(context,c,1);break;}
 chars+=scanned;
 }
-if(spec.field_width>=0)read(context,c,1);
+if(spec[0].field_width>=0)read(context,c,1);
 converted++;break;
 case 'n':
-if(destination){switch(spec.argument_options){case 0:*(s32*)destination=chars;break;case 2:*(s16*)destination=chars;break;case 3:*(s32*)destination=chars;break;case 1:*(s8*)destination=chars;break;case 7:*(s64*)destination=chars;break;}}
+if(destination){switch(spec[0].argument_options){case 0:*(s32*)destination=chars;break;case 2:*(s16*)destination=chars;break;case 3:*(s32*)destination=chars;break;case 1:*(s8*)destination=chars;break;case 7:*(s64*)destination=chars;break;}}
 break;
 default:goto done;
 }
@@ -4877,12 +4877,13 @@ f64 fn_80220EC8(f64 x,f64 y) {
  } else iy=(hy>>20)-1023;
  if(ix>=-1022) hx=(hx&0xfffff)|0x100000;
  else {n=-1022-ix;if(n<=31) {hx=(hx<<n)|(lx>>(32-n));lx<<=n;} else {hx=lx<<(n-32);lx=0;}}
- if(iy>=-1022) hy=(hy&0xfffff)|0x100000;
- else {n=-1022-iy;if(n<=31) {hy=(hy<<n)|(ly>>(32-n));ly<<=n;} else {hy=ly<<(n-32);ly=0;}}
- n=ix-iy;shift=n+2;tail=ly>>shift;
+ tail=hy;
+ if(iy>=-1022) tail=(tail&0xfffff)|0x100000;
+ else {n=-1022-iy;if(n<=31) {tail=(tail<<n)|(ly>>(32-n));ly<<=n;} else {tail=ly<<(n-32);ly=0;}}
+ n=ix-iy;shift=n+2;hy=ly>>shift;
  while(n--) {
- hz=hx-hy;lz=lx-ly;
- if(hz==0 && (lowBits=lx>>shift, lowBits==(u32)tail)) return lbl_803CA3C8[sx>>31];
+ hz=hx-tail;lz=lx-ly;
+ if(hz==0 && (lowBits=lx>>shift, lowBits==(u32)hy)) return lbl_803CA3C8[sx>>31];
  if(lx<ly) hz--;
  if(hz<0) {hx=hx+hx+(lx>>31);lx=lx+lx;}
  else {
@@ -4890,8 +4891,8 @@ f64 fn_80220EC8(f64 x,f64 y) {
  hx=hz+hz+(lz>>31);lx=lz+lz;
  }
  }
- hz=hx-hy;lz=lx-ly;
- if(hz==0 && (lowBits=lx>>shift, lowBits==(u32)tail)) return lbl_803CA3C8[sx>>31];
+ hz=hx-tail;lz=lx-ly;
+ if(hz==0 && (lowBits=lx>>shift, lowBits==(u32)hy)) return lbl_803CA3C8[sx>>31];
  if(lx<ly) hz--;
  if(hz>=0) {hx=hz;lx=lz;}
  if((hx|lx)==0) return lbl_803CA3C8[sx>>31];
