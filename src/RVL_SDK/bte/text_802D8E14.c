@@ -2,7 +2,7 @@
 #include "common.h"
 struct BtePairStateView6800 { u8 reserved[0x80]; u8 mode; u8 state; };
 typedef M2C_UNK BteResult0A24;
-typedef s32 BteArg944;
+typedef u8 BteArg944;
 typedef u8 *Arg802E9ADC;
 typedef u16 BteHandleC0E4;
 typedef void *BteArg784C;
