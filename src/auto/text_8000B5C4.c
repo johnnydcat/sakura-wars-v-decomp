@@ -737,6 +737,12 @@ static inline f32 ReadSwapF32(f32 *p) {
     u32 u = __lwbrx(&v, 0);
     return *(f32 *)&u;
 }
+static inline f32 ReadSwapF32Agg(f32 *p) {
+    f32 v = *p;
+    struct { u32 u; } w;
+    w.u = __lwbrx(&v, 0);
+    return *(f32 *)&w.u;
+}
 f32 fn_8039E128(f32);
 extern const f32 lbl_805710D8;
 static inline f32 RandAroundP_8002DC58(const f32 *base, f32 range, f32 half) {
@@ -19574,13 +19580,13 @@ extern "C" void fn_80031924(void *arg0) {
 s32 fn_80381544(f32);
 f32 fn_80022DB8(void *,u32);
 extern const f32 lbl_80571144,lbl_80571138;
+void *p;
 f32 t;
 f32 bias;
-void *p;
 t=fn_80022DB8(arg0,ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x28)));
 t=fn_8039DFA8(fn_80381544(lbl_80571144*(M2C_FIELD(arg0,f32*,0x40)*t+ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x24)))));
-bias=lbl_80571138;
 p=M2C_FIELD(arg0,void**,0x2C);
+bias=lbl_80571138;
 t=bias+t;
 SetRandomVector((f32*)((u8*)arg0+0x30),
 t*M2C_FIELD(arg0,f32*,0x44)+ReadSwapF32((f32*)((u8*)p+8)),
