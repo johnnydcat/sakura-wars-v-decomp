@@ -1,9 +1,6 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 typedef const void *Arg8029D000;
-static inline void Mark802A0A50(void *p) {
- M2C_FIELD(p,u8 *,0x289)=1;
-}
 static inline void ClearWords8029F3C0(s32 *p) {
  s32 i;
  for (i = 0; i < 16; i++) {
@@ -3913,9 +3910,12 @@ extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
     fn_8029FA60((u8 *) arg0 + 0x110, arg1, arg2);
-    if (arg4 <= 0) goto mark;
-    fn_8029FD30((void *) ((s32) arg0 + 0x110), arg3, arg4);
-mark:
+    for (;;) {
+        if (arg4 > 0) {
+            fn_8029FD30((void *) ((s32) arg0 + 0x110), arg3, arg4);
+        }
+        break;
+    }
     M2C_FIELD(arg0, u8 *, 0x289) = 1;
 }
 #pragma opt_common_subs reset
