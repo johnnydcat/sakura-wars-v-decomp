@@ -1,5 +1,9 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void *BteSetState9FC4(void *p, u8 state) {
+    M2C_FIELD(p,u8*,0x6C) = state;
+    return p;
+}
 struct BtePairStateView6800 { u8 reserved[0x80]; u8 mode; u8 state; };
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
@@ -13279,8 +13283,8 @@ s32 fn_802F83CC(void *arg0) {
  s32 flags=0;
  void *p;
  s32 remaining;
- s32 conn;
- u8 ch;
+ struct {s32 v;} connection;
+ struct {u8 v;} channel;
  u16 len;
  if(M2C_FIELD(arg0,s32 *,0x28)) {
  while(!M2C_FIELD(arg0,u8 *,0x24) && M2C_FIELD(arg0,u8 **,0x6C) && M2C_FIELD(arg0,u8 **,0x6C)[0x71]) {
@@ -13289,10 +13293,10 @@ s32 fn_802F83CC(void *arg0) {
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void *)0x90003,lbl_8041EECC);
  len=*(u16 *)((u8 *)p+2);
  remaining=M2C_FIELD(arg0,s32 *,0x28)-len;
- conn=M2C_FIELD(arg0,s32 *,0x6C);
- ch=*((u8 *)arg0+0xD);
+ connection.v=M2C_FIELD(arg0,s32 *,0x6C);
+ channel.v=*((u8 *)arg0+0xD);
  M2C_FIELD(arg0,s32 *,0x28)=remaining;
- fn_802FB83C(conn,ch,(s32)p);
+ fn_802FB83C(connection.v,channel.v,(s32)p);
  flags|=0x4000;
  if(M2C_FIELD(arg0,s32 *,0x28)==0) {flags|=4;break;}
  } else {flags|=4;break;}
@@ -14104,10 +14108,10 @@ s32 fn_802F185C(u16);
 void fn_802FD098(u8 *);
 void fn_802FB874(void *,s32);
 extern u8 lbl_804DC788[],lbl_8041F440[];
-u16 n;
+struct {u16 value;} n;
 if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,lbl_8041F440,(u32)arg1,arg1 ? *arg1 : 0);
-if((n=*arg1)!=0) {
-if(M2C_FIELD(arg0,u8*,0x6D)) {fn_802F725C(arg0,n);fn_802F185C(M2C_FIELD(arg0,u16*,0x68));}
+if((n.value=*arg1)!=0) {
+if(M2C_FIELD(arg0,u8*,0x6D)) {fn_802F725C(arg0,n.value);fn_802F185C(M2C_FIELD(arg0,u16*,0x68));}
 fn_802FD098(arg0);
 return;
 }
@@ -14115,7 +14119,7 @@ M2C_FIELD(arg0,u8*,0x6E)=1;
 if(M2C_FIELD(arg0,u8*,0x6C)==2 && M2C_FIELD(arg0,u8*,0x6F)) {
 if(M2C_FIELD(arg0,u8*,0x6D)) {
 M2C_FIELD(arg0,u8*,0x6C)=3;
-fn_802FB874(arg0,n);
+fn_802FB874(arg0,n.value);
 return;
 }
 M2C_FIELD(arg0,u8*,0x6C)=4;
@@ -16176,8 +16180,8 @@ return 0;
 #pragma opt_common_subs off
 #pragma opt_pointer_aliasing off
 u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
- u16 i;u8 *length;u8 *p;s32 j;
- p=out; out=p+1; length=out++; *p=0x35;
+ u16 i;u8 *length;s32 j;
+ *out=0x35; length=++out; out++;
  for(i=0;i<count;i++,entry+=0x14){
  if(M2C_FIELD(entry,u16*,0)==2){out[0]=0x19;out[1]=M2C_FIELD(entry,u16*,4)>>8;out[2]=M2C_FIELD(entry,u16*,4);out+=3;}
  else if(M2C_FIELD(entry,u16*,0)==4){out[0]=0x1A;out[1]=M2C_FIELD(entry,u32*,4)>>24;out[2]=M2C_FIELD(entry,u32*,4)>>16;out[3]=M2C_FIELD(entry,u32*,4)>>8;out[4]=M2C_FIELD(entry,u32*,4);out+=5;}
