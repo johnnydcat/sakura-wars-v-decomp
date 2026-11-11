@@ -6420,7 +6420,7 @@ return found;
 #pragma push
 #pragma peephole on
 #pragma global_optimizer on
-#pragma scheduling 604
+#pragma scheduling 509
 void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
     M2C_UNK fn_802D8E00(void *);
     s32 fn_802EBD54(void *, u8, void *);
