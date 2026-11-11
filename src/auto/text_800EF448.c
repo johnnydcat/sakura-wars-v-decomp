@@ -30321,7 +30321,8 @@ void fn_80125AD4(void) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma opt_propagation off
 #pragma opt_common_subs off
 void fn_80125AD8(void *arg0,s32 arg1) {
  M2C_UNK fn_801B3040(void*,s32,s32); M2C_UNK fn_801C8D28(void*);
