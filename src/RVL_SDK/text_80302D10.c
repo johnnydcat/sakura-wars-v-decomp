@@ -4908,22 +4908,22 @@ struct VectorRef {u32 *p;} vector;
 u32 *vec;
 u8 *base;
 s32 offset,index,result,next;
-struct {s32 v;} active;
+s32 active;
 if(arg5 && (arg5&31)) return 0;
 if(!arg3) {OSReport(messages+0x458,messages+0x4C8);return 0;}
 if(arg3&31) {OSReport(messages+0x47C,messages+0x4C8);return 0;}
 if(!arg1) {OSReport(messages+0x4F0,messages+0x4C8);return 0;}
 if(arg1&31) {OSReport(messages+0x51C,messages+0x4C8);return 0;}
 index=lbl_80570560;
-active.v=1;
-lbl_80570558=active.v;
+active=1;
+lbl_80570558=active;
 base=(u8 *)&lbl_804E6160[0];
 offset=index<<5;
 entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1) {OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED) {OSReport(messages+0x2A8);while(1){}}
 *(s32*)(base+offset)=arg6;
-entry->active=active.v;entry->busy=active.v;
+entry->active=active;entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=&lbl_804E6160[index];
@@ -12147,4 +12147,3 @@ void fn_80317380(u32 perf0, u32 perf1) {
 void fn_80317BA0(void) {
     M2C_FIELD(__cpReg, s16 *, 4) = 4;
 }
-DVDAsyncRequest lbl_804E6160[4];
