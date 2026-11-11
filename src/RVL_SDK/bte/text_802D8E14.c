@@ -7775,14 +7775,14 @@ s32 fn_802EA404(void) {
 u16 fn_802FDCD0(void *, s32 *); u16 fn_802FE030(void *, s32 *);
 void fn_802FED40(s32,s32,u32,u16 *); M2C_UNK memset(void *,s32,s32);
 struct {u16 hdr; u16 data[0x7D];} req;
-s32 handle; u8 cfg[2]; u16 mode; u16 *p;
+s32 handle; u8 cfg[2]; u16 mode; u16 *p; struct {u16 v;} id;
 handle=0; mode=0x1002;
 if(fn_802FE030(&req,&handle)!=0) {
 p=req.data; memset(p,0,0xFA); req.data[0]=15; req.data[1]=1; ((u8*)req.data)[8]=1;
 if(fn_802FDCD0(p,&handle)!=0){handle=0;return 0;}
 }
-fn_802FED40(handle,5,1,&mode); cfg[0]=0;cfg[1]=1;
-((void (*)(s32,s32,s32,s32,void *))fn_802FE9A8)(handle,0x8001,1,2,cfg);
+fn_802FED40(handle,5,1,&mode); cfg[0]=0; id.v=0x8001; cfg[1]=1;
+((void (*)(s32,s32,s32,s32,void *))fn_802FE9A8)(handle,id.v,1,2,cfg);
 return 1;
 }
 #pragma pop
@@ -8193,36 +8193,20 @@ s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
 #pragma scheduling reset
 #pragma opt_lifetimes reset
 #pragma push
+#pragma global_optimizer off
 #pragma scheduling 604
-#pragma opt_lifetimes on
 u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
-    void *fn_802D5BC0(s32);
-    void fn_802E96E8(void *);
-    u8 *a = arg0;
-    BteCommandPacket *p = fn_802D5BC0(2);
-    if (p == NULL) return 0;
-    p->length = 16;
-    p->offset = 0;
-    p->opcodeLow = 5;
-    p->opcodeHigh = 4;
-    p->parameterLength = 13;
-    p->parameters[0] = a[5];
-    p->parameters[1] = a[4];
-    p->parameters[2] = a[3];
-    p->parameters[3] = a[2];
-    p->parameters[4] = a[1];
-    p->parameters[5] = a[0];
-    p->parameters[6] = arg1;
-    p->parameters[7] = arg1 >> 8;
-    p->parameters[8] = arg2;
-    p->parameters[9] = arg3;
-    p->parameters[10] = arg4;
-    p->parameters[11] = (u32)arg4 >> 8;
-    p->parameters[12] = arg5;
-    fn_802E96E8(p);
-    return 1;
+void *fn_802D5BC0(s32); void fn_802E96E8(void *);
+u8 *a=arg0; BteCommandPacket *p=fn_802D5BC0(2);
+u16 off; u16 len;
+if (!p) return 0;
+off=0; len=16;
+p->length=len; p->offset=off;
+p->opcodeLow=5;p->opcodeHigh=4;p->parameterLength=13;
+p->parameters[0]=a[5];p->parameters[1]=a[4];p->parameters[2]=a[3];p->parameters[3]=a[2];p->parameters[4]=a[1];p->parameters[5]=a[0];
+p->parameters[6]=arg1;p->parameters[7]=arg1>>8;p->parameters[8]=arg2;p->parameters[9]=arg3;p->parameters[10]=arg4;p->parameters[11]=(u32)arg4>>8;p->parameters[12]=arg5;
+fn_802E96E8(p);return 1;
 }
-#pragma opt_lifetimes reset
 #pragma scheduling reset
 #pragma pop
 #pragma push
@@ -8366,9 +8350,8 @@ s32 fn_802EC0E4(BteHandleC0E4 a,s8 b){
 #pragma scheduling reset
 #pragma pop
 #pragma scheduling reset
-#pragma scheduling 7450
+#pragma scheduling 7400
 #pragma optimization_level 1
-#pragma opt_lifetimes off
 s32 fn_802EC170(u8 *arg0,s32 arg1,s32 arg2,u32 arg3) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
  BteCommandHeader *p;
@@ -11723,7 +11706,7 @@ void fn_802F418C(void) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_802F41F8(void *arg0) {
  M2C_UNK fn_802D5CB0(s32);
  void fn_802D6220(void *,void *);
@@ -11739,7 +11722,7 @@ void fn_802F41F8(void *arg0) {
  return;
  }
  if(M2C_FIELD(link,s32*,4)==4) {
- ((u16*)arg0)[3] &= 0;
+ M2C_FIELD(arg0,u16*,6)=0;
  fn_802D6220(link+0x44,arg0);
  link[0x40]=0;
  fn_802F3974(link,0,0);
