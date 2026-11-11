@@ -11394,18 +11394,20 @@ M2C_FIELD(arg0,u8*,2)=2;sub=base+12;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 static inline void SetWord8023F7E4(u8 *sub, s32 value) { M2C_FIELD(sub, s32 *, 8) = value; }
+#pragma push
+#pragma opt_lifetimes off
 void fn_8023F7E4(void *object) {
 extern u8 lbl_804552B8[], lbl_803CD380[];
 u32 OSGetTick(void);
 void fn_803087A0(void);
 s32 fn_80308C10(void *);
 void *arg0=object;
+struct {u32 value;} begin;
+u8 *p=lbl_804552B8;
 u8 *msg, *sub;
 u32 now, elapsed, wrap;
 s32 result;
 void (*cb)(s32,u8*,void*);
-u32 start;
-u8 *p=lbl_804552B8;
 if (!arg0) {
 msg=lbl_803CD380+0x118;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -11420,13 +11422,13 @@ msg=lbl_803CD380+0x16f;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 } else {
-start=OSGetTick()/(*(u32*)0x800000F8/4/1000);
-wrap=-1-start;
+begin.value=OSGetTick()/(*(u32*)0x800000F8/4/1000);
+wrap=-1-begin.value;
 while((M2C_FIELD(arg0,s32*,12)==0 || M2C_FIELD(arg0,s32*,12)==10)==0) {
 result=fn_803086D0((u8*)arg0+0x28);
 M2C_FIELD(arg0,s32*,12)=result; M2C_FIELD(p,s32*,12)=result;
 now=OSGetTick()/(*(u32*)0x800000F8/4/1000);
-elapsed=now>=start ? now-start : wrap+now;
+elapsed=now>=begin.value ? now-begin.value : wrap+now;
 if((elapsed << __cntlzw(elapsed ^ 2000)) >> 31) {
 msg=lbl_803CD380+0x18a;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -11439,6 +11441,7 @@ fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
 }
+#pragma pop
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
@@ -14471,6 +14474,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma use_lmw_stmw on
 #pragma push
 #pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     extern const u8 lbl_803CE0E0[440];
@@ -34508,7 +34512,7 @@ static inline s32 IsChannelFree_80278088(void *arg0, s32 kind) {
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 1
 s32 fn_80276340(void *arg0) {
 void fn_802778A8(void *,void *);
 void fn_8027F824(s32 *,s32 *,s32 *);
@@ -34896,6 +34900,7 @@ s32 ticks;
 s32 remain,hours,minutes,seconds,frame,blocks;
 s32 frames;
 const s32 *table;
+s32 divisor;
 doubled=rate*2;
 ticks=(s32)fn_80286634(time,doubled,90000000);
 frames=ticks>>1;
@@ -34911,8 +34916,9 @@ goto normal;
 rate30: table=(s32*)(lbl_803D1C28+0x60); goto convert;
 rate60: table=(s32*)(lbl_803D1C28+0x80);
 convert:
-hours=frames/table[0];
-remain=frames%table[0];
+divisor=table[0];
+hours=frames/divisor;
+remain=frames%divisor;
 blocks=remain/table[1];
 remain%=table[1];
 if(remain<table[2]) {
