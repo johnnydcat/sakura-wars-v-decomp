@@ -749,13 +749,12 @@ M2C_FIELD(lastObj,u32*,0xF0)=flags|0x80000000;
 #pragma global_optimizer on
 void fn_80158A6C(void *arg0, s32 arg1) {
     s32 fn_8019F284(s32, s32);
-    f32 fn_80381560(s32);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
     M2C_UNK fn_8015927C(void *, f32);
     M2C_UNK fn_801590DC(void *, f32);
     extern struct Entry804027B8 lbl_804027B8[];
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_8057305C, lbl_80573048;
+    extern const f32 lbl_80573048;
     struct Entry804027B8 *e;
     s32 level;
     f32 t;
@@ -764,19 +763,15 @@ void fn_80158A6C(void *arg0, s32 arg1) {
     e = &lbl_804027B8[arg1];
     if (lbl_804027B8[arg1].enabled == 0) return;
     level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), arg1);
-    if (level < 1) {
-        return;
-    } else if (level <= 10) {
-        t = fn_80381560(level) - lbl_8057305C;
-        fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
-        obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
-        M2C_FIELD(obj, f32 *, 0xA0) = lbl_80573048;
-        M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
-        if (arg1 == 1) fn_8015927C(arg0, t);
-        else if (arg1 == 0) fn_801590DC(arg0, t);
-    } else {
-        return;
-    }
+    if (level < 1) return;
+    if (level > 10) return;
+    t = GaugeLevelValue(level);
+    fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
+    obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
+    M2C_FIELD(obj, f32 *, 0xA0) = lbl_80573048;
+    M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
+    if (arg1 == 1) fn_8015927C(arg0, t);
+    else if (arg1 == 0) fn_801590DC(arg0, t);
 }
 #pragma pop
 
@@ -1327,26 +1322,28 @@ f32 fn_8015A540(void *arg0, f32 t) {
  M2C_UNK fn_80165394(void *,s32,s32,s32,f32,f32);
  M2C_UNK fn_801654C8(void *,s32,s32,f32,f32,f32);
  extern const f32 lbl_80573068,lbl_80573070;
+ struct Tbl8015 { const s32 (*p)[4]; };
+ struct Act8015 { void *p; };
+ struct Off8015 { s32 v; };
  s32 mod,id,i,selected;
- s32 offset;
- const s32 (*base)[4];
  void *self;
- void *actor;
- const s32 (*row)[4];
+ struct Act8015 actor;
+ struct Tbl8015 row;
+ struct Off8015 offset;
  void *obj;
  self=arg0;
- actor=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(self,s32*,0x198));
- row=lbl_803C0250; base=lbl_803C0250;
- for(i=0,offset=0;i<8;i++,row++,offset+=4) {
+ actor.p=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(self,s32*,0x198));
+ row.p=lbl_803C0250;
+ for(i=0,offset.v=0;i<8;i++,row.p++,offset.v+=4) {
  selected=0; mod=i%4;
- if(M2C_FIELD(self,s32*,0x220)==i) {selected=1; id=base[M2C_FIELD(self,s32*,0x220)][1];}
+ if(M2C_FIELD(self,s32*,0x220)==i) {selected=1; id=lbl_803C0250[M2C_FIELD(self,s32*,0x220)][1];}
  else {
- id=(*row)[3];
+ id=(*row.p)[3];
 #pragma cplusplus on
- if(actor && ((mod==0 && ((Action8015*)actor)->slot30(0,0)) || (mod==3 && ((Action8015*)actor)->slot35(0,0)) || (mod==2 && ((Action8015*)actor)->slot32(0,0)) || (mod==1 && ((Action8015*)actor)->slot33(0,0,1)))) id=(*row)[2];
+ if(actor.p && ((mod==0 && ((Action8015*)actor.p)->slot30(0,0)) || (mod==3 && ((Action8015*)actor.p)->slot35(0,0)) || (mod==2 && ((Action8015*)actor.p)->slot32(0,0)) || (mod==1 && ((Action8015*)actor.p)->slot33(0,0,1)))) id=(*row.p)[2];
 #pragma cplusplus reset
  }
- obj=M2C_FIELD(M2C_FIELD(self,u8**,0x60)+offset,void**,0x34);
+ obj=M2C_FIELD((u8*)M2C_FIELD(self,void**,0x60)+offset.v,void**,0x34);
  M2C_FIELD(obj,f32*,0x150)=lbl_80573068;
  if(t>lbl_80573070 && selected) fn_801654C8(obj,id,0,t,lbl_80573054,lbl_80573054);
  else fn_80165394(obj,id,0,-1,lbl_80573054,lbl_80573054);
