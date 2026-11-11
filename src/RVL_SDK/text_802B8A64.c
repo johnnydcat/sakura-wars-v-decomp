@@ -3,6 +3,8 @@
 typedef struct WudBodyFC60 { u8 *value; } WudBodyFC60;
 
 typedef struct { u8 b[13]; } BteRec13_802D0650;
+typedef struct { u8 len; u8 s[12]; } BteStr13_802D0650;
+typedef struct { u8 pad[0x1A4]; BteStr13_802D0650 rec[32]; } BteCfgS_802D0650;
 typedef struct { u8 pad[0x1A4]; BteRec13_802D0650 rec[32]; } BteCfg_802D0650;
 static u8 lbl_80419240[8] = { 0 };
 static inline u32 ReadU32BE802D0BC0(const u8 *p) {
@@ -8932,6 +8934,7 @@ void fn_802D0650(s32 arg0) {
  extern u8 lbl_80419158[];
  extern u8 lbl_805703C5,lbl_805703C6;
  u8 *base=lbl_80419158;
+ BteCfg_802D0650 *cfg;
  u8 msg[0x100];
  s32 n;
  u8 count;
@@ -8946,7 +8949,7 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- memcpy(msg+1,base+0x1A4+(u8)lbl_805703C5*0xD+1,bytes);
+ memcpy(msg+1,((cfg=(BteCfg_802D0650*)base),cfg->rec[(u8)lbl_805703C5].b+1),bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
