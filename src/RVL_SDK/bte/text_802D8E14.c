@@ -9923,6 +9923,9 @@ if(lbl_804DBB98[0x401]>=4U)fn_802D87A0((void*)0x1e0003,messages+0x1e8,arg0);
 #pragma pop
 
 #pragma global_optimizer off
+typedef struct { u8 active; u8 flags; u8 pad[2]; u16 id14; u16 id16; u16 w18; } BteSlot8032;
+typedef struct { u8 f0; u8 f1; u8 pad[8]; u8 fA; u8 pad2[5]; BteSlot8032 s; u8 rest[0x34 - 0x1A]; } BteEntry8032;
+typedef struct { u16 h0; u8 b2; u8 pad3; u16 m4; u8 pad6[0x1A]; u8 b20; } BteArg8032;
 void fn_802EFCD0(u32 handle, void *arg1)
 {
   extern u8 lbl_804DBB98[];
