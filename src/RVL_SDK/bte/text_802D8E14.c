@@ -12,7 +12,7 @@ typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
 typedef struct { BteDevBody802EA2AC body; BteDevTail802EA2AC tail; } BteDevInfo802EA2AC;
-typedef s8 BteArg822C;
+typedef s32 BteArg822C;
 typedef const void *BteName07C;
 typedef u16 BtePacketTypes;
 typedef struct BteHalf5 { u16 v[5]; } BteHalf5;
@@ -8194,7 +8194,7 @@ s32 fn_802EB744(void) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma optimization_level 1
+#pragma opt_lifetimes off
 #pragma scheduling 604
 s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
@@ -8206,7 +8206,7 @@ s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  fn_802E96E8(p);return 1;
 }
 #pragma scheduling reset
-#pragma optimization_level reset
+#pragma opt_lifetimes reset
 #pragma push
 #pragma scheduling 604
 #pragma opt_lifetimes on
@@ -12155,34 +12155,31 @@ return 0;
 u8 fn_802F5634(void) { return lbl_804DBFA0[1]; }
 
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 7450
 void *fn_802F5644(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
  void *fn_802D5BC0(s32);
  void *p;
-s32 payload, length, handle; u16 len;
+struct {s32 v;} payload, length, handle;
  p=fn_802D5BC0(2);
  if(!p)return 0;
- handle=arg0|0x2000;
- length=arg1+8;
- payload=arg1+4;
- len=arg1;
+ handle.v=arg0|0x2000;
+ length.v=arg1+8;
+ payload.v=arg1+4;
  M2C_FIELD(p,u16*,4)=0;
  M2C_FIELD(p,u16*,2)=arg1+12;
- M2C_FIELD(p,u8*,8)=handle;
- M2C_FIELD(p,u8*,9)=handle>>8;
- M2C_FIELD(p,u8*,10)=length;
- M2C_FIELD(p,u8*,11)=length>>8;
- M2C_FIELD(p,u8*,12)=payload;
- M2C_FIELD(p,u8*,13)=payload>>8;
+ M2C_FIELD(p,u8*,8)=handle.v;
+ M2C_FIELD(p,u8*,9)=handle.v>>8;
+ M2C_FIELD(p,u8*,10)=length.v;
+ M2C_FIELD(p,u8*,11)=length.v>>8;
+ M2C_FIELD(p,u8*,12)=payload.v;
+ M2C_FIELD(p,u8*,13)=payload.v>>8;
  M2C_FIELD(p,u8*,14)=1;
  M2C_FIELD(p,u8*,15)=0;
  M2C_FIELD(p,u8*,16)=arg2;
  M2C_FIELD(p,u8*,17)=arg3;
- M2C_FIELD(p,u8*,18)=len;
- M2C_FIELD(p,u8*,19)=len>>8;
+ M2C_FIELD(p,u8*,18)=arg1;
+ M2C_FIELD(p,u8*,19)=(u16)arg1>>8;
  return p;
-#pragma pop
-#pragma scheduling 7450
 }
 #pragma scheduling reset
 #pragma push
@@ -15104,7 +15101,7 @@ struct {u32 value;} second;
 
 #pragma push
 #pragma scheduling 7400
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 M2C_UNK fn_802FBFF0(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 void *fn_802D5BC0(s32);
 void fn_802FBB48(void*,s32,void*);
@@ -15119,7 +15116,7 @@ M2C_FIELD(p,u16 *,2)=4;
 fn_802FBB48((void*)arg0,0,p);
 }
 }
-#pragma opt_lifetimes reset
+#pragma opt_propagation reset
 #pragma pop
 #pragma push
 #pragma optimization_level 4
