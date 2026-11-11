@@ -1984,7 +1984,7 @@ void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
+#pragma scheduling 7450
 u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  BteResult0A24 fn_802E0A24(s32,M2C_UNK,M2C_UNK,M2C_UNK,u32*,s32);
  M2C_UNK memset(void*,s32,s32);
@@ -13282,14 +13282,15 @@ s32 fn_802F83CC(void *arg0) {
  void *p;
  s32 remaining;
  struct {s32 v;} connection;
- struct {u8 v;} channel;
- 
+ struct {s32 v;} channel;
+ s32 len;
  if(M2C_FIELD(arg0,s32 *,0x28)) {
  while(!M2C_FIELD(arg0,u8 *,0x24) && M2C_FIELD(arg0,u8 **,0x6C) && M2C_FIELD(arg0,u8 **,0x6C)[0x71]) {
  p=fn_802D6360((u8 *)arg0+0x18);
  if(p) {
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void *)0x90003,lbl_8041EECC);
- remaining=M2C_FIELD(arg0,s32 *,0x28)-M2C_FIELD(p,u16 *,2);
+ len=*(u16 *)((u8 *)p+2);
+ remaining=M2C_FIELD(arg0,s32 *,0x28)-len;
  connection.v=M2C_FIELD(arg0,s32 *,0x6C);
  channel.v=*((u8 *)arg0+0xD);
  M2C_FIELD(arg0,s32 *,0x28)=remaining;
@@ -14105,10 +14106,10 @@ s32 fn_802F185C(u16);
 void fn_802FD098(u8 *);
 void fn_802FB874(void *,s32);
 extern u8 lbl_804DC788[],lbl_8041F440[];
-struct {u16 value;} n;
+u16 n;
 if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,lbl_8041F440,(u32)arg1,arg1 ? *arg1 : 0);
-if((n.value=*arg1)!=0) {
-if(M2C_FIELD(arg0,u8*,0x6D)) {fn_802F725C(arg0,n.value);fn_802F185C(M2C_FIELD(arg0,u16*,0x68));}
+if((n=*arg1)!=0) {
+if(M2C_FIELD(arg0,u8*,0x6D)) {fn_802F725C(arg0,n);fn_802F185C(M2C_FIELD(arg0,u16*,0x68));}
 fn_802FD098(arg0);
 return;
 }
@@ -14116,7 +14117,7 @@ M2C_FIELD(arg0,u8*,0x6E)=1;
 if(M2C_FIELD(arg0,u8*,0x6C)==2 && M2C_FIELD(arg0,u8*,0x6F)) {
 if(M2C_FIELD(arg0,u8*,0x6D)) {
 M2C_FIELD(arg0,u8*,0x6C)=3;
-fn_802FB874(arg0,n.value);
+fn_802FB874(arg0,n);
 return;
 }
 M2C_FIELD(arg0,u8*,0x6C)=4;
@@ -16172,13 +16173,10 @@ return 0;
 #pragma scheduling reset
 
 #pragma push
-#pragma scheduling 7400
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_pointer_aliasing off
+#pragma scheduling reset
 u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
  u16 i;u8 *length;s32 j;
- *out=0x35; length=++out; out++;
+ *out++=0x35; length=out++;
  for(i=0;i<count;i++,entry+=0x14){
  if(M2C_FIELD(entry,u16*,0)==2){out[0]=0x19;out[1]=M2C_FIELD(entry,u16*,4)>>8;out[2]=M2C_FIELD(entry,u16*,4);out+=3;}
  else if(M2C_FIELD(entry,u16*,0)==4){out[0]=0x1A;out[1]=M2C_FIELD(entry,u32*,4)>>24;out[2]=M2C_FIELD(entry,u32*,4)>>16;out[3]=M2C_FIELD(entry,u32*,4)>>8;out[4]=M2C_FIELD(entry,u32*,4);out+=5;}
@@ -16186,8 +16184,6 @@ u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
  }
  *length=out-length-1;return out;
 }
-#pragma pop
-#pragma scheduling reset
 #pragma scheduling 7450
 void fn_802FF2BC(ConnEntry *arg0,u8 arg1,void *arg2) {
 void *fn_802D5BC0(s32);
