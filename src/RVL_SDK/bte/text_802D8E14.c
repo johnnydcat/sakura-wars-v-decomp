@@ -8184,7 +8184,7 @@ s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
 
 #pragma global_optimizer on
 #pragma push
-#pragma scheduling 602
+#pragma scheduling 604
 #pragma opt_dead_code off
 s32 fn_802EB744(void) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
