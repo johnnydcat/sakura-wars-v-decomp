@@ -5,17 +5,13 @@ typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
-#pragma push
-#pragma sdata_threshold 0
-#pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
-#pragma pop
+#define s_savedInfo (lbl_80489F58.info.words)
+#define s_saved28 (lbl_80489F58.unk28)
+#define s_saved30 (lbl_80489F58.unk30)
+#define s_saved70 (&lbl_80489F58.unk70)
+#define s_saved74 (lbl_80489F58.unk74)
+#define s_saved78 (lbl_80489F58.unk78)
+#define s_saved7C (lbl_80489F58.pad7C)
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
@@ -15902,6 +15898,7 @@ void fn_80249034(void) {
     }
 }
 
+#pragma global_optimizer off
 #pragma opt_common_subs off
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
@@ -15910,14 +15907,14 @@ void fn_8024909C(void) {
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
-    register volatile s32 *sub;
+    s32 *sub;
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = base + 4;
-        base[0x11] = 1;
+        sub = (s32 *) (base + 4);
         old = sub[6];
+        base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
         do {
@@ -15934,6 +15931,7 @@ void fn_8024909C(void) {
     }
 }
 #pragma opt_common_subs reset
+#pragma global_optimizer reset
 void fn_80249158(void) {
     extern volatile s32 lbl_80462198[];
     volatile s32 *p = lbl_80462198;
@@ -25325,9 +25323,8 @@ void fn_8025AF9C(void *arg0) {
         cur=a[4]+b[4]; p3=cur+prev; prev=cur;
         cur=a[5]+b[5]; p4=cur+prev; prev=cur;
         cur=a[6]+b[6]; p5=cur+prev; prev=cur;
-        cur=a[7]+b[7];
+        cur=a[7]+b[7]; p6=cur+prev;
         p7=a[8]+cur+b[8];
-        p6=cur+prev;
         out[0]=__rlwimi(((p2+2)<<6)&0xFF00,p3+2,30,24,31)
              | __rlwimi(((p1+2)<<14)&0xFF0000,p0+2,22,0,7);
         out[1]=__rlwimi(((p6+2)<<6)&0xFF00,p7+2,30,24,31)
@@ -31725,12 +31722,10 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma opt_lifetimes off
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    struct { s64 value; } high;
     s32 carry = arg1 > arg2;
+
     arg1 = arg2;
-    high.value = carry;
-    high.value = arg0 + high.value;
-    return (high.value << 32) | arg1;
+    return (((s64) carry + arg0) << 32) | arg1;
 }
 #pragma opt_lifetimes reset
 
