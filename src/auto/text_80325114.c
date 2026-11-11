@@ -2427,7 +2427,7 @@ extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma cplusplus off
 void fn_8032A860(void *arg0, void *arg1) {
 void fn_80346350(void*,f32,f32,f32);
