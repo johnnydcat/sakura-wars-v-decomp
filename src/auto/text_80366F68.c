@@ -5,6 +5,10 @@ typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
 
+static inline f32 Mad80371FB8(f32 mul, f32 scale, f32 add) {
+    return mul * scale + add;
+}
+
 
 #pragma push
 #pragma dont_inline off
@@ -6673,7 +6677,8 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    out[0] = (t * farg0) + x;
+    t = (t * farg0) + x;
+    out[0] = t;
     out[1] = (sp8[1] * farg0) + y;
     out[2] = (sp8[2] * farg0) + z;
 }
@@ -15937,7 +15942,7 @@ s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
 }
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 750
 void *fn_803837CC(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern S32_80439B48 lbl_80439B48[];
@@ -15981,6 +15986,7 @@ if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
 }
+#pragma scheduling reset
 #pragma pop
 
 #pragma push
@@ -16123,12 +16129,18 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
 }
 
 #pragma opt_lifetimes on
+#pragma push
+#pragma global_optimizer on
+#pragma opt_propagation on
+#pragma opt_common_subs on
+#pragma opt_strength_reduction on
 M2C_UNK fn_80383BFC(s32 arg0_,s32 arg1,s32 arg2_) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B58[],lbl_8056B760[];
 void *arg0=(void*)arg0_;
 void *arg2=(void*)arg2_;
 Param80382E3C s;
+void *nul;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
 if(!arg1 || !arg0)return 0;
 if(!arg2)arg2=lbl_8056B760;
@@ -16158,15 +16170,17 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.fields[10]=v10;
 *(volatile s32*)&s.fields[11]=v11;
 *(void*volatile*)&s.param=arg2;
-*(volatile s32*)&s.zero2=0;
-*(volatile s32*)&s.zero1=0;
+*(void*volatile*)&s.zero2=NULL;
+*(void*volatile*)&s.zero1=NULL;
 *(void*volatile*)&s.a=lbl_80439B58;
 *(void*volatile*)&s.b=lbl_8056B740;
-*(void*volatile*)&s.result=NULL;
+nul=NULL;
+*(void*volatile*)&s.result=nul;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return (s32)s.result;
 }
+#pragma pop
 
 void fn_80383D14(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_803855D0();
