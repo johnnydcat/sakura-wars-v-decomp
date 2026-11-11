@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct NandUsageCounts { u32 blocks; u32 files; } NandUsageCounts;
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
 char s_message_804EDC40[0x100];
 char s_rBuf_804EDD40[0x100];
