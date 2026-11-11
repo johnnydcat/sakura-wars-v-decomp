@@ -9909,7 +9909,7 @@ void fn_801978C4(s32 arg0) {
 }
 
 #pragma cplusplus on
-typedef s32 Arg80198684;
+typedef void *Arg80198684;
 extern "C" void fn_80198684(void *, Arg80198684, void *, s32);
 extern "C" void *fn_801978CC(void *arg0) {
 M2C_UNK fn_801B1148(s32,s32,s32,s32);
@@ -10178,6 +10178,8 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 }
 
 #pragma opt_propagation reset
+#pragma push
+#pragma opt_propagation off
 void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
     s32 fn_8019F284(void *, s32);
     s32 fn_801B2D10(void *, s32);
@@ -10186,7 +10188,6 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
     M2C_UNK fn_8036AFF0(void *, void *, s32);
     M2C_UNK fn_8039E414(void *, void *);
     extern s32 lbl_8056FF50;
-    s32 a3 = arg3;
     f32 sp8[12];
     void *entry;
     void *table;
@@ -10202,7 +10203,7 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
     }
     id = M2C_FIELD(lbl_8056FF50, s32 *, 0x60) != 0 ? 0xD : 0xB;
     if (M2C_FIELD(temp, void **, 0x21C) == NULL) {
-        arg1 = 0;
+        arg1 = (Arg80198684) 0;
     } else {
         index = fn_801B2D10(temp, id);
         table = M2C_FIELD(temp, void **, 0x21C);
@@ -10213,17 +10214,17 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         }
         if (entry != NULL) {
             if (M2C_FIELD(entry, u8 *, 9) == 0) {
-                arg1 = 0;
+                arg1 = (Arg80198684) 0;
             } else {
-                arg1 = M2C_FIELD(entry, s32 *, 4);
+                arg1 = (Arg80198684) M2C_FIELD(entry, s32 *, 4);
             }
         } else {
-            arg1 = 0;
+            arg1 = (Arg80198684) 0;
         }
     }
     child = M2C_FIELD(temp, void **, 0x1A8);
     if (child != NULL) {
-        fn_8036AFF0(child, sp8, a3);
+        fn_8036AFF0(child, sp8, arg3);
         fn_8039E414(sp8, sp8);
         fn_8039E2A8((s32) sp8, (s32) sp8, arg2);
     } else {
@@ -10234,14 +10235,15 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    arg1 = (s32) fn_801B3700(temp, (void *) arg1, -1, 0);
+    arg1 = (Arg80198684) fn_801B3700(temp, (void *) arg1, -1, 0);
     if (arg1 == 0) {
         return;
     }
-    fn_801B3040((void *) arg1, M2C_FIELD(temp, s32 *, 0x90), a3);
+    fn_801B3040((void *) arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
     fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
     M2C_FIELD((void *) arg1, u32 *, 0xE8) |= 3;
 }
+#pragma pop
 
 void fn_80198838(s32 arg0) {
     M2C_UNK fn_800F252C(s32);
