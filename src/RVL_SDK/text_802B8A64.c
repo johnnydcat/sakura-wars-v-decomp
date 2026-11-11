@@ -3075,6 +3075,11 @@ typedef struct GammaMsg {
     GammaTable table;
 } GammaMsg;
 
+typedef struct GammaBlob {
+    u8 pad[0x420];
+    u8 msg[12][0x1C];
+} GammaBlob;
+
 static inline void SendGammaTable(const u8 *table) {
     void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(u8, u8 *, s32);
