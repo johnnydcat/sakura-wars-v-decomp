@@ -14830,6 +14830,7 @@ void fn_800BF750(void *arg0) {
  f32 radius,w,h,dx,dy,inner,outer,left,x,u,umax,y,s,c,top,v,vmax;
  s32 offset;
  s32 j;
+s32 next;
  f32 *pair;
  QuadVertex *vertex;
  s32 i;
@@ -14854,7 +14855,7 @@ void fn_800BF750(void *arg0) {
  inner=M2C_FIELD(self,f32*,0x7c)*(f32)i;
  outer=M2C_FIELD(self,f32*,0x7c)*(f32)(i+1);
  pair=&trig[0][0];
- for(j=0;j<60;j+=2,pair+=2){
+ for(j=0,next=1;j<60;j+=2,next+=2,pair+=2){
  c=pair[0];s=pair[1];
  vertex=(QuadVertex*)((M2C_FIELD(self,u8**,0x8c)+offset)+j*24);
  x=inner*c+(M2C_FIELD(self,f32*,0x3c)+M2C_FIELD(self,f32*,0x74));
@@ -14866,7 +14867,7 @@ void fn_800BF750(void *arg0) {
  top=M2C_FIELD(self,f32*,0x40);vmax=M2C_FIELD(self,f32*,0x5c);v=M2C_FIELD(self,f32*,0x54);
  vertex->v=(vmax-v)*((y-top)/(M2C_FIELD(self,f32*,0x48)-top))+v;
  vertex->color=0xffffffff;
- vertex=(QuadVertex*)((M2C_FIELD(self,u8**,0x8c)+offset)+(j+1)*24);
+ vertex=(QuadVertex*)((M2C_FIELD(self,u8**,0x8c)+offset)+next*24);
  x=outer*c+(M2C_FIELD(self,f32*,0x3c)+M2C_FIELD(self,f32*,0x74));
  vertex->x=x;
  y=outer*s+(M2C_FIELD(self,f32*,0x40)+M2C_FIELD(self,f32*,0x78));
@@ -31948,11 +31949,12 @@ file=M2C_FIELD(arg0,void**,0xc0);
 flags=M2C_FIELD(file,u32*,4);
 if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
+raw=0x41420000;
 {
 void *data,*rs,*map;
-data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
+data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),raw+0x4441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
-rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
+rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),raw+0x5253,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 map=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x4c54484d,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
