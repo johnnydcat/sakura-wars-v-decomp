@@ -14407,7 +14407,7 @@ void fn_801066FC(void *arg0, s32 arg1) {
 M2C_UNK fn_801BC2B8();
 s32 fn_801C113C(void *);
 extern s32 lbl_8056FFBC;
-extern f32 lbl_80572670, lbl_80572674, lbl_80572678;
+extern const f32 lbl_80572670, lbl_80572674, lbl_80572678;
     extern F32_8057267C lbl_8057267C;
 void *p; void *q; u32 idle;
 fn_801BC2B8(arg0,arg1);
@@ -48518,7 +48518,7 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     u32 j;
     void *target;
     void *obj;
-    struct { s32 value; } k;
+    s32 k;
     s32 result;
     s32 sp8;
 
@@ -48527,13 +48527,13 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     void **list = M2C_FIELD(arg0, void ***, 0x60);
     obj = list[0];
     entry = (u8 *)&lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
-    k.value = M2C_FIELD(entry, s32 *, 0xC);
-    target = *(void **)((u8 *)list + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C) + (k.value + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1) * 4);
+    k = M2C_FIELD(entry, s32 *, 0xC);
+    target = *(void **)((u8 *)list + ((k + M2C_FIELD(entry, s32 *, 0x14) * 2) + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C)) + 1) * 4);
     }
     i = 1;
     j = 0;
     n = 4;
-    while (i < k.value + 1) {
+    while (i < k + 1) {
         if (j <= 1) fn_80165394(*(void **)((u8 *)M2C_FIELD(arg0, void ***, 0x60) + n), 0x14, 0, -1, lbl_80572EF0, lbl_80572EF0);
         else fn_80165394(*(void **)((u8 *)M2C_FIELD(arg0, void ***, 0x60) + n), 0, 0, -1, lbl_80572EF0, lbl_80572EF0);
         n += 4;
@@ -48549,8 +48549,6 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     result = __lwbrx(&sp8,0);
     fn_80164F2C(obj, target, ResolveNode48220(obj, M2C_FIELD(entry, s32 *, 8) + result));
 }
-#pragma pop
-#pragma cplusplus reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
