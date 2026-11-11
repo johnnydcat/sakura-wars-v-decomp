@@ -569,12 +569,14 @@ typedef union QuadColorCCE88 { u32 value; struct { u32 alpha:8, red:8, green:8, 
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 static inline void InitQuadTrialC0658(QuadVertex *v,void *obj,f32 x,f32 y) {
 extern const f32 lbl_80571F4C;
-f32 h,w;
+f32 umin,umax,vmin,vmax,h,w;
 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
 h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
+umin=M2C_FIELD(obj,f32*,0x50);umax=M2C_FIELD(obj,f32*,0x58);
+vmin=M2C_FIELD(obj,f32*,0x54);vmax=M2C_FIELD(obj,f32*,0x5c);
 v->x=x;v->y=y;v->z=lbl_80571F4C;
-v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((x-M2C_FIELD(obj,f32*,0x3C))/w)+M2C_FIELD(obj,f32*,0x50);
-v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((y-M2C_FIELD(obj,f32*,0x40))/h)+M2C_FIELD(obj,f32*,0x54);
+v->u=(umax-umin)*((x-M2C_FIELD(obj,f32*,0x3C))/w)+umin;
+v->v=(vmax-vmin)*((y-M2C_FIELD(obj,f32*,0x40))/h)+vmin;
 v->color=-1;
 }
 static inline void InitQuadC0658(QuadVertex *v,void *obj,f32 x,f32 y) {
@@ -6162,7 +6164,7 @@ fn_80362980(mgr); fn_8039E28C(); fn_80360E3C(); fn_80360E18(10);
 fn_8039F0F0(lbl_803B9118,(s8)arg1,x-lbl_80571D50,lbl_80571D58+ay);
 fn_80360EA0(); fn_8036E2B0(); fn_8036E4CC(4,0);
 denom=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5])/denom;
-denom=fn_80381588(info[0]); used=fn_80381588(info[2])/denom;
+used=fn_80381588(info[0]); used=fn_80381588(info[2])/used;
 v[0].x=x-width*lbl_80571D5C; v[0].y=ay; v[0].z=lbl_80571D54;
 v[1].x=x+width*lbl_80571D5C; v[1].y=ay; v[1].z=lbl_80571D54;
 v[2].x=x-width*lbl_80571D5C; v[2].y=ay-height*ratio; v[2].z=lbl_80571D54;
@@ -6175,12 +6177,12 @@ v[2].x=x-width*lbl_80571D5C; v[2].y=ay-height*used; v[2].z=lbl_80571D60;
 v[3].x=x+width*lbl_80571D5C; v[3].y=ay-height*used; v[3].z=lbl_80571D60;
 color=0xffff0000; if(ratio>lbl_80571D64) color=0xff0000ff;
 v[0].color=color;v[1].color=color;v[2].color=color;v[3].color=color; fn_8036E734(v,4,4);
-left=x-width; x=x+width; denom=ay-lbl_80571D58; width=height*lbl_80571D68; used=lbl_80571D6C;
+left=x-width; x=x+width; ratio=ay-lbl_80571D58; width=height*lbl_80571D68; used=lbl_80571D6C;
 for(i=0;i<5;i++) {
 v[0].x=left;v[0].y=ay-width*(f32)i;v[0].z=used;
-v[1].x=left;v[1].y=denom-width*(f32)i;v[1].z=used;
+v[1].x=left;v[1].y=ratio-width*(f32)i;v[1].z=used;
 v[2].x=x;v[2].y=ay-width*(f32)i;v[2].z=used;
-v[3].x=x;v[3].y=denom-width*(f32)i;v[3].z=used;
+v[3].x=x;v[3].y=ratio-width*(f32)i;v[3].z=used;
 v[0].color=-1;v[1].color=-1;v[2].color=-1;v[3].color=-1;fn_8036E734(v,4,4);
 }
 fn_8036E3A4();fn_80363074(mgr);fn_80362968(mgr);fn_8000FC40();
@@ -9855,35 +9857,35 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
  break;
         } case 8: {
             s32 v = (s32) farg0;
-            u32 c[4];
+            u32 c0,c1,c2,c3, bits;
             switch (arg3) {
             case 0:
-                                                c[2] = (v << 24); c[2] |= (obj->colors[2] & 0xFFFFFF);
-c[0] = (obj->colors[0] & 0xFFFFFF) | (v << 24);
-                c[1] = (v << 24); c[1] |= (obj->colors[1] & 0xFFFFFF);
-                c[3] = (v << 24); c[3] |= (obj->colors[3] & 0xFFFFFF);
-                obj->colors[0]=c[0]; obj->colors[1]=c[1]; obj->colors[2]=c[2]; obj->colors[3]=c[3];
+ bits = v << 24; c2 = bits; c2 |= (obj->colors[2] & 0xFFFFFF);
+c0 = (obj->colors[0] & 0xFFFFFF) | (v << 24);
+                c1 = bits; c1 |= (obj->colors[1] & 0xFFFFFF);
+                c3 = (v << 24); c3 |= (obj->colors[3] & 0xFFFFFF);
+                obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 1:
-                                                c[2] = (v & 0xFF); c[2] |= (obj->colors[2] & 0xFFFFFF00);
-c[0] = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
-                c[1] = (v & 0xFF); c[1] |= (obj->colors[1] & 0xFFFFFF00);
-                c[3] = (v & 0xFF); c[3] |= (obj->colors[3] & 0xFFFFFF00);
-                obj->colors[0]=c[0]; obj->colors[1]=c[1]; obj->colors[2]=c[2]; obj->colors[3]=c[3];
+ bits = v & 0xFF; c2 = bits; c2 |= (obj->colors[2] & 0xFFFFFF00);
+c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
+                c1 = bits; c1 |= (obj->colors[1] & 0xFFFFFF00);
+                c3 = (v & 0xFF); c3 |= (obj->colors[3] & 0xFFFFFF00);
+                obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 2:
-                                c[1] = (obj->colors[1] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                c[2] = (obj->colors[2] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                c[3] = (obj->colors[3] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                c[0] = (obj->colors[0] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                obj->colors[0]=c[0]; obj->colors[1]=c[1]; obj->colors[2]=c[2]; obj->colors[3]=c[3];
+                                c1 = (obj->colors[1] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+                c2 = (obj->colors[2] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+                c3 = (obj->colors[3] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+                c0 = (obj->colors[0] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+                obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 3:
-                                c[1] = (obj->colors[1] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-                c[2] = (obj->colors[2] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-                c[3] = (obj->colors[3] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-                c[0] = (obj->colors[0] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-                obj->colors[0]=c[0]; obj->colors[1]=c[1]; obj->colors[2]=c[2]; obj->colors[3]=c[3];
+                                c1 = (obj->colors[1] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+                c2 = (obj->colors[2] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+                c3 = (obj->colors[3] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+                c0 = (obj->colors[0] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+                obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             }
             break;
@@ -13062,7 +13064,6 @@ void fn_800BC238(void *arg0, void *arg1) {
 #pragma global_optimizer on
 #pragma cplusplus on
 extern "C" s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
-extern const f32 lbl_80571E40,lbl_80571E80;
 void *arg0=(void*)a0;void *arg1=(void*)a1;u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 color,packed,flags;u8 ch; f32 a,b,c,d;
 fn_800B071C(table,arg1);
 if(index<0 || index>=(s32)fn_800B0960(table))return 0;
@@ -13081,30 +13082,29 @@ fn_800B9C4C(arg0);
 lines=lines>fn_800B0A58(table,index,1,0)?lines:fn_800B0A58(table,index,1,0);
 maxwidth=maxwidth>fn_800B0A58(table,index,0,0)?maxwidth:fn_800B0A58(table,index,0,0);
 fn_800B9AD4(arg0,maxwidth,lines);
-a=fn_800B0ADC(table,index,5,lbl_80571E40);
-b=fn_800B0ADC(table,index,4,lbl_80571E40);
-c=fn_800B0ADC(table,index,3,lbl_80571E40);
-M2C_FIELD(arg0,f32*,0x24)=fn_800B0ADC(table,index,2,lbl_80571E40);
+a=fn_800B0ADC(table,index,5,0.0f);
+b=fn_800B0ADC(table,index,4,0.0f);
+c=fn_800B0ADC(table,index,3,0.0f);
+M2C_FIELD(arg0,f32*,0x24)=fn_800B0ADC(table,index,2,0.0f);
 M2C_FIELD(arg0,f32*,0x28)=c;M2C_FIELD(arg0,f32*,0x2C)=b;M2C_FIELD(arg0,f32*,0x30)=a;
 color=fn_800B0A58(table,index,6,0);
 packed=(color&0xFF000000)|(color&0xFF00);
-M2C_FIELD(arg0,f32*,0x34)=lbl_80571E80;
 packed=(packed&~0xFF0000)|((color<<16)&0xFF0000);packed=(packed&~0xFF)|((color>>16)&0xFF);
+M2C_FIELD(arg0,f32*,0x34)=18.0f;
 M2C_FIELD(arg0,u32*,0x40)=packed;
-fn_800BBADC(arg0,lbl_80571E80);
-d=fn_800B0ADC(table,index,9,lbl_80571E40);
-flags=M2C_FIELD(arg0,u32*,4);
-M2C_FIELD(arg0,f32*,0x54)=d;
-M2C_FIELD(arg0,u32*,4)=flags|0x4000;
-M2C_FIELD(arg0,f32*,0x38)=fn_800B0ADC(table,index,10,lbl_80571E40);
-fn_800BBAA4(arg0,fn_800B0ADC(table,index,11,lbl_80571E40));
+fn_800BBADC(arg0,18.0f);
+d=fn_800B0ADC(table,index,9,0.0f);
+flags=M2C_FIELD(arg0,u32*,4)|0x4000;
+M2C_FIELD(arg0,f32*,0x54)=d;M2C_FIELD(arg0,u32*,4)=flags;
+M2C_FIELD(arg0,f32*,0x38)=fn_800B0ADC(table,index,10,0.0f);
+fn_800BBAA4(arg0,fn_800B0ADC(table,index,11,0.0f));
 M2C_FIELD(arg0,u8*,0x49)=fn_800B0A58(table,index,12,0);
 fn_800BBAC0(arg0,fn_800B0A58(table,index,13,0));
 color=fn_800B0A58(table,index,14,0);
 M2C_FIELD(arg0,u32*,0x44)=(color&0xFF000000)|(color&0xFF00)|((color<<16)&0xFF0000)|((color>>16)&0xFF);
-M2C_FIELD(arg0,f32*,0x3C)=fn_800B0ADC(table,index,15,lbl_80571E40);
+M2C_FIELD(arg0,f32*,0x3C)=fn_800B0ADC(table,index,15,0.0f);
 M2C_FIELD(arg0,u8*,0x48)=fn_800B0A58(table,index,16,0);
-fn_800BB284(arg0,1,fn_800B0ADC(table,index,17,lbl_80571E40),fn_800B0ADC(table,index,18,lbl_80571E40));
+fn_800BB284(arg0,1,fn_800B0ADC(table,index,17,0.0f),fn_800B0ADC(table,index,18,0.0f));
 return 1;
 }
 #pragma cplusplus reset
@@ -15229,7 +15229,6 @@ PointC0658 corners[4];
 f32 scratch[8],hits[8];
 PointC0658 start,step,dir,p,q;
 f32 top,left,right,bottom,t;
-f32 y,x;
 PointC0658 *corner;
 s32 angle;
 s32 i,offset,j;
@@ -15254,7 +15253,7 @@ M2C_FIELD(arg0,s32*,0x7C)=i-1;
 M2C_FIELD(arg0,s32*,0x80)=fn_8000D7B8((i-1)*0x70);
 q=start;j=0;offset=0;
 while(fn_800C0DF0(arg0,(f32*)&q,(f32*)&dir,hits)){
-InitQuadC0658(&v[0],arg0,(x=hits[0]),(y=hits[1]));
+{ f32 y=hits[1],x=hits[0]; InitQuadTrialC0658(&v[0],arg0,x,y); }
 InitQuad3C0658(&v[1],arg0,&hits[2]);
 if(j>=0 && j<M2C_FIELD(arg0,s32*,0x7C)){
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+offset);
