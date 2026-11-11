@@ -6543,16 +6543,16 @@ M2C_FIELD(*arg1,u8*,0x48)=data[19];
 M2C_FIELD(*arg1,u8*,0x49)=data[20];
 }
 }
-#pragma opt_common_subs off
+#pragma scheduling 602
 void fn_802CA230(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
-    M2C_FIELD(out, u16 *, 0) = ((data[1] & 0x1F) | (data[2] << 8)) & 0x9F1F;
+    M2C_FIELD(out, u16 *, 0) = (data[1] | (data[2] << 8)) & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
     if (M2C_FIELD(p, s32 *, 0x8B8) == 0) M2C_FIELD(out, s8 *, 0x29) = 0;
     else M2C_FIELD(out, s8 *, 0x29) = -4;
     M2C_FIELD(p, s32 *, 0x848) = (data[1] >> 7) & 1;
 }
-#pragma opt_common_subs reset
+#pragma scheduling reset
 #pragma global_optimizer off
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
