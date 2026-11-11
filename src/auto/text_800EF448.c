@@ -8620,6 +8620,21 @@ case 80:fn_801C19C8(obj,6);M2C_FIELD(arg0,s32*,0x8c)=-1;break;
 }
 #pragma pop
 
+static inline void Vec3Apply37EB4(void *arg0, void *obj, s32 v, f32 *pw) {
+void *fn_801B3700(void *, s32, s32, s32);
+M2C_UNK fn_801B3040(void *, s32, s32);
+s32 j;
+void *eff;
+f32 f;
+for (j = 0; j < 3; j++) {
+f = *pw;
+eff = (void *)fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), v, 0x2774, 0);
+fn_801B3040(eff, M2C_FIELD(obj, s32 *, 0x90), -1);
+M2C_FIELD(eff, f32 *, 0xFC) = f;
+pw++;
+}
+}
+
 void fn_800FCB24(void *arg0, s32 arg1) {
     typedef struct { f32 x, y, z; } V3_800FCB24;
     typedef struct { f32 x, y, z, w; } V4_800FCB24;
