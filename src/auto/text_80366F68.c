@@ -11362,6 +11362,7 @@ extern "C" s32 fn_8037ABB4(void *arg0)
   {
     M2C_FIELD(arg0, s32 *, 0x38) = 2;
     command = (s32 *) (base + 36);
+    b = command[1];
     a = command[0];
     c = command[2];
     cmd2.a = a;
@@ -11370,7 +11371,6 @@ extern "C" s32 fn_8037ABB4(void *arg0)
     if (!fn_8037A984(arg0, &cmd2, M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x54)))
     {
       return fn_8037AA3C(arg0, 3);
-      b = command[1];
     }
     return 0;
   }
@@ -11505,7 +11505,7 @@ s32 fn_8037B180(void *arg0) {
  M2C_UNK fn_80379EB8(void *, ...);
  void *fn_8037CF7C(s32,s32);
  Cmd12 cmd1,cmd2,cmd3,cmd4;
- s32 *src;
+ const Cmd12 *src;
  s32 t0,t1,t2;
  u8 *base=(u8 *)&lbl_80439428;
  void *obj;
@@ -11519,9 +11519,8 @@ s32 fn_8037B180(void *arg0) {
 zero:
  if(M2C_FIELD(arg0,s16 *,0x16)==0) {
  M2C_FIELD(arg0,s32 *,0x38)=state+1;
- src=(s32 *)(base+0x78);
- t2=src[2]; t1=src[1]; t0=src[0];
- M2C_FIELD(&cmd1,s32 *,0)=t0; M2C_FIELD(&cmd1,s32 *,4)=t1; M2C_FIELD(&cmd1,s32 *,8)=t2;
+ src=(const Cmd12 *)(base+0x78);
+ cmd1=*src;
  if(!fn_8037A984(arg0,&cmd1,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
  }
@@ -11529,9 +11528,8 @@ one:
  M2C_FIELD(arg0,s32 *,0x38)=1;
  if(M2C_FIELD(arg0,s32 *,0x28)<0) {
  M2C_FIELD(arg0,s32 *,0x38)=2;
- src=(s32 *)(base+0x84);
- t2=src[2]; t1=src[1]; t0=src[0];
- M2C_FIELD(&cmd2,s32 *,0)=t0; M2C_FIELD(&cmd2,s32 *,4)=t1; M2C_FIELD(&cmd2,s32 *,8)=t2;
+ src=(const Cmd12 *)(base+0x84);
+ cmd2=*src;
  if(!fn_8037A984(arg0,&cmd2,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
  }
@@ -11546,16 +11544,14 @@ two:
  M2C_FIELD(obj,s32 *,8)=M2C_FIELD(arg0,s32 *,0x54);
  M2C_FIELD(obj,s32 *,12)=M2C_FIELD(arg0,s32 *,0x48);
  M2C_FIELD(arg0,s32 *,0x38)++;
- src=(s32 *)(base+0x90);
- t2=src[2]; t1=src[1]; t0=src[0];
- M2C_FIELD(&cmd3,s32 *,0)=t0; M2C_FIELD(&cmd3,s32 *,4)=t1; M2C_FIELD(&cmd3,s32 *,8)=t2;
+ src=(const Cmd12 *)(base+0x90);
+ cmd3=*src;
  if(!fn_8037A984(arg0,&cmd3,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 three:
  M2C_FIELD(arg0,s32 *,0x38)=state+1;
- src=(s32 *)(base+0x9C);
- t2=src[2]; t1=src[1]; t0=src[0];
- M2C_FIELD(&cmd4,s32 *,0)=t0; M2C_FIELD(&cmd4,s32 *,4)=t1; M2C_FIELD(&cmd4,s32 *,8)=t2;
+ src=(const Cmd12 *)(base+0x9C);
+ cmd4=*src;
  if(!fn_8037A984(arg0,&cmd4,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 }
