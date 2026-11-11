@@ -6421,7 +6421,6 @@ return found;
 #pragma peephole on
 #pragma global_optimizer on
 #pragma scheduling 604
-#pragma opt_store_scheduling on
 void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
     M2C_UNK fn_802D8E00(void *);
     s32 fn_802EBD54(void *, u8, void *);
@@ -13152,7 +13151,7 @@ void fn_802F7D70(void *arg0,u8 arg1,void *arg2) {
     extern u8 lbl_8041EE00[];
     struct Ent *p;
     u32 evt;
-    struct {u8 v;} flags; struct {u32 v;} active;
+    struct {u8 v;} flags;
     p = fn_802F88B0();
     evt = 0;
     if (lbl_804DC788[0x414] >= 4) {
@@ -13161,10 +13160,8 @@ void fn_802F7D70(void *arg0,u8 arg1,void *arg2) {
     if (p != NULL) {
         flags.v = p->flags;
         if (!(flags.v & 2)) {
-            flags.v |= 2;
-            active.v=flags.v & 4;
-            p->flags = flags.v;
-            if (active.v) {
+            p->flags = flags.v | 2;
+            if ((flags.v |= 2) & 4) {
                 evt = p->mask & 0x200;
             }
         }
