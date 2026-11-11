@@ -6447,7 +6447,6 @@ void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
     }
 }
 #pragma pop
-#pragma opt_store_scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
@@ -9365,7 +9364,6 @@ void fn_802EE2D8(void) {
  lbl_804DBA50[0x6F]=1;
 }
 
-#pragma push
 #pragma scheduling 7450
 #pragma opt_propagation off
 #pragma opt_lifetimes off
@@ -9376,18 +9374,21 @@ s32 fn_802EE324(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_804DBB98[];
     BteSearchUuid uuid;
     if (lbl_804DBB98[0x380] != 0) return 0x10;
-    uuid.size = 2;
-    uuid.uuid = 0x1124;
-    *(s32 *)(lbl_804DBB98 + 0x388) = arg1;
-    fn_802FD69C((void *)arg1, arg2, 1, &uuid, 0, 0);
-    if ((u8)fn_802FDA14(arg0, arg1, (s32)fn_802EE3EC)) {
-        *(s32 *)(lbl_804DBB98 + 0x384) = arg3;
-        lbl_804DBB98[0x380] = 1;
-        return 0;
+    {
+        u16 len = 2;
+        uuid.size = len;
+        uuid.uuid = 0x1124;
+        *(s32 *)(lbl_804DBB98 + 0x388) = arg1;
+        fn_802FD69C((void *)arg1, arg2, 1, &uuid, 0, 0);
+        if ((u8)fn_802FDA14(arg0, arg1, (s32)fn_802EE3EC)) {
+            *(s32 *)(lbl_804DBB98 + 0x384) = arg3;
+            lbl_804DBB98[0x380] = 1;
+            return 0;
+        }
+        return 3;
     }
-    return 3;
 }
-#pragma pop
+#pragma scheduling reset
 #pragma scheduling reset
 
 #pragma opt_propagation off
@@ -13151,7 +13152,7 @@ void fn_802F7D70(void *arg0,u8 arg1,void *arg2) {
     extern u8 lbl_8041EE00[];
     struct Ent *p;
     u32 evt;
-    struct {u8 v;} flags;
+    union {u32 word; u8 v;} flags;
     p = fn_802F88B0();
     evt = 0;
     if (lbl_804DC788[0x414] >= 4) {
@@ -13160,8 +13161,9 @@ void fn_802F7D70(void *arg0,u8 arg1,void *arg2) {
     if (p != NULL) {
         flags.v = p->flags;
         if (!(flags.v & 2)) {
-            p->flags = flags.v | 2;
-            if ((flags.v |= 2) & 4) {
+            flags.v |= 2;
+            p->flags = flags.v;
+            if (flags.v & 4) {
                 evt = p->mask & 0x200;
             }
         }
