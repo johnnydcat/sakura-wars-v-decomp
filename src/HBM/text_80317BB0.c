@@ -149,6 +149,13 @@ static inline f32 HBMIntToFloat(s32 value, const f64 *bias) {
  return (f32)(convert.d-*bias);
 }
 static inline f32 HBMScale201F0(f32 value,f32 scale) { return value*scale; }
+static inline void HBMVolume22680(void *self,const f32 *pool) {
+ s32 i; u8 *p=(u8*)self;
+ for(i=0;i<4;i++,p+=4) {
+  fn_80319D70(M2C_FIELD(p,void**,0x2AC),HBMIntToFloat(M2C_FIELD(self,s32*,0x84),(const f64*)((const u8*)pool+0x310))/pool[0x30C/4]);
+  fn_80319D80(M2C_FIELD(p,void**,0x2AC),1);
+ }
+}
 static inline void HBMSetVolumeAllPool(void *arg0, const f32 *pool) {
  s32 i;
  u8 *p = (u8*)arg0;
@@ -4841,10 +4848,10 @@ foundType:
             obj=P(4);
             if(M2C_FIELD(obj,s32*,0x24)&(id+1)){
                 str=M2C_FIELD(arg0,u16**,0xBC+M2C_FIELD(obj,s32*,0x1C)*0x18+(id+2)*4);
-                for(len=0;str[len]!=0xFF1F && str[len]!=0x3F;len++){}
+                for(len=0;;len++){if(str[len]==0xFF1F || str[len]==0x3F)break;}
             }else{
                 str=M2C_FIELD(arg0,u16**,0xBC+M2C_FIELD(obj,s32*,0x1C)*0x18+(id+2)*4);
-                for(len=0;str[len+1]!=0x22;len++){}
+                for(len=0;;len++){if(str[len+1]==0x22)break;}
             }
 #pragma cplusplus on
             ((VHBM1C150J*)pane)->s28((s32)M2C_FIELD(arg0,u16**,0xBC+M2C_FIELD(obj,s32*,0x1C)*0x18+(id+2)*4),0,(u16)(len+1));
