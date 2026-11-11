@@ -119,6 +119,16 @@ struct RangeLock354 {
 RangeLock354() { fn_803519D0(fn_802A7B20()+0x354); }
 ~RangeLock354() { fn_80351AB0(fn_802A7B20()+0x354); }
 };
+static inline NotifyList *GetRangeListInit(void) {
+RangeInterruptGuard guard;
+if(lbl_80570188==0){
+NotifyList *list=(NotifyList*)lbl_8048BF24;
+InitRangeList(list);
+__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
+lbl_80570188=1;
+}
+return (NotifyList*)lbl_8048BF24;
+}
 static inline RangeNode *RangeBegin() { return (RangeNode*)GetRangeList()->next; }
 static inline RangeNode *RangeEnd() { return (RangeNode*)&GetRangeList()->next; }
 #pragma cplusplus reset
@@ -1328,15 +1338,15 @@ cur->notify(begin,end);
 }
 #pragma cplusplus on
 #pragma opt_propagation off
+#pragma global_optimizer on
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
-NotifyNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-node=(NotifyNode*)GetRangeList()->next;
+NotifyNode *node=(NotifyNode*)GetRangeList()->next;
 NotifyRangeNodesFrom(node,begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
@@ -3158,7 +3168,6 @@ void fn_8029F370(void) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma opt_strength_reduction off
 M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_UNK fn_80298840(void *);
     extern u8 lbl_80415C70[];
@@ -3168,7 +3177,7 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     f32 value1;
     s16 *p;
     s32 *q;
-    s32 i;
+    struct {s32 n;} index;
     fn_80298840(arg0);
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
@@ -3202,8 +3211,9 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     p[4] = -1; p[5] = -1; p[6] = -1; p[7] = -1;
     p[8] = -1; p[9] = -1; p[10] = -1; p[11] = -1;
     p[12] = -1; p[13] = -1; p[14] = -1; p[15] = -1;
-    i=0x100;
- do { M2C_FIELD(arg0,s32*,i)=0; i+=4; } while(i<0x140);
+    for (index.n = 0x100; index.n < 0x140; index.n += 4) {
+        M2C_FIELD(arg0, s32 *, index.n) = 0;
+    }
     return (M2C_UNK) arg0;
 }
 #pragma pop
@@ -3642,7 +3652,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  else {
  fn_802A1450(p);
  M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(slot,void**,0x100));
- M2C_FIELD(slot,void**,0x100)=NULL;
+ M2C_FIELD(slot,void**,0x100)=(void *)busy;
  fn_80351AB0(fn_802A7B20()+0x354);
  }
  }
