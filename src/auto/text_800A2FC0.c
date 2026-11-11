@@ -9577,7 +9577,8 @@ off+=20; ++i;
 return M2C_FIELD(M2C_FIELD(arg0,u8**,8)+(count-1)*20,f32*,8);
 }
 #pragma global_optimizer reset
-#pragma optimization_level 4
+#pragma push
+#pragma opt_lifetimes off
 f32 fn_800B4E48(void *arg0, Arg800B4E48T arg1, f32 farg0) {
     extern const f32 lbl_80571DD4;
     extern const f32 lbl_80571DE0;
@@ -9586,7 +9587,7 @@ f32 fn_800B4E48(void *arg0, Arg800B4E48T arg1, f32 farg0) {
     temp_f4 = lbl_80571DD4 - farg0;
     return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * (farg0 * (lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4)))));
 }
-#pragma optimization_level reset
+#pragma pop
 
 void *fn_800B4E80(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
@@ -12812,12 +12813,11 @@ void fn_800BBD30(s32 arg0) {
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     BBD30StateView *state=(BBD30StateView*)arg0;
     u8 *first;
-    u8 *p;
     s32 i;
     s32 n;
 
-    p = ((ElemBBD30*)state->entries)[state->row].unk0;
-    p[state->column * 2] = 0xA;
+    i = state->row;
+    M2C_FIELD(((ElemBBD30*)state->entries)[i].unk0, u8 *, state->column * 2) = 0xA;
     i = state->row + 1;
     n = state->count;
     state->row = i;
@@ -21265,6 +21265,7 @@ M2C_FIELD(arg0,s32 *,0x4C)=0;break;
 }
 }
 
+static Triple stateCD770_0={0,-1,0}, stateCD770_1={0,-1,0}, stateCD770_2={0,-1,0}, stateCD770_3={0,-1,0}, stateCD770_4={0,-1,0}, stateCD770_5={0,-1,0};
 #pragma push
 #pragma cplusplus on
 #pragma opt_strength_reduction off
@@ -32548,7 +32549,6 @@ void fn_800E5C68(s32 arg0) {
     struct Str *p;
     s32 ko;
     s32 offset;
-    s32 row;
     const ItemTable803BB5B8 *e;
     s32 n, i, j, k;
 
@@ -32558,10 +32558,9 @@ void fn_800E5C68(s32 arg0) {
     t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
-        row = i * 0x7E;
         for (j = 0; j < 3; j++) {
             str = NULL;
-            offset = row + j * 0x2A;
+            offset = i * 0x7E + j * 0x2A;
             for (k = 0, ko = 0; k < 3; k++, ko += 0xE) {
                 if (fn_800785A0(*(s16 *)&t.value[ko + offset]) != 0) {
                     fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&t.value[ko + offset]);
@@ -35676,6 +35675,7 @@ u32 arg1=(u32)size;
 const u32 *arg2=(const u32 *)info;
 struct {u32 word;} data;
 u32 shift,mask;
+u32 writePos;
 u32 pos=arg2[0];
 u32 i;
 struct {u8 *p;} cursor;
@@ -35692,17 +35692,17 @@ shift=(arg2[1]+24)-(arg2[2]-1);
 mask=fn_800ED0C0(arg2[2]);
 data.word &= ~(mask<<shift);
 data.word |= (arg3&mask)<<shift;
-pos=arg2[0];
-if(pos+3<arg1) *(arg0+pos+3)=data.word;
+writePos=arg2[0];
+if(writePos+3<arg1) *(arg0+writePos+3)=data.word;
 data.word>>=8;
-pos=arg2[0];
-if(pos+2<arg1) *(arg0+pos+2)=data.word;
+writePos=arg2[0];
+if(writePos+2<arg1) *(arg0+writePos+2)=data.word;
 data.word>>=8;
-pos=arg2[0];
-if(pos+1<arg1) *(arg0+pos+1)=data.word;
+writePos=arg2[0];
+if(writePos+1<arg1) *(arg0+writePos+1)=data.word;
 data.word>>=8;
-pos=arg2[0];
-if(pos<arg1) arg0[pos]=data.word;
+writePos=arg2[0];
+if(writePos<arg1) arg0[writePos]=data.word;
 return 1;
 }
 #pragma global_optimizer reset
