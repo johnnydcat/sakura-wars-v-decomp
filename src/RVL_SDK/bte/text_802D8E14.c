@@ -7478,16 +7478,16 @@ void fn_802E9950(void *arg0) {
 #pragma optimization_level 1
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
- struct {u32 v;} h;
- u8 status=arg0[0];
- h.v=arg0[1]+(arg0[2]<<8);
- M2C_FIELD(&spec,u8*,0)=arg0[3];
+ u32 handle;
+ u8 status=arg0[0]; u8 b0; struct { u32 value; } hi;
+ hi.value=arg0[2]<<8;handle=arg0[1]+hi.value;
+ b0=arg0[3]; M2C_FIELD(&spec,u8*,0)=b0;
  M2C_FIELD(&spec,u8*,1)=arg0[4];
  spec.words[1]=arg0[5]+(arg0[6]<<8)+(arg0[7]<<16)+(arg0[8]<<24);
  spec.words[3]=arg0[9]+(arg0[10]<<8)+(arg0[11]<<16)+(arg0[12]<<24);
  spec.words[4]=arg0[13]+(arg0[14]<<8)+(arg0[15]<<16)+(arg0[16]<<24);
  spec.words[5]=arg0[17]+(arg0[18]<<8)+(arg0[19]<<16)+(arg0[20]<<24);
- fn_802E01C4(status,(u16)h.v,&spec);
+ fn_802E01C4(status,(u16)handle,&spec);
 }
 #pragma optimization_level reset
 
@@ -8441,14 +8441,16 @@ s32 fn_802EC3E0(u32 a) {
 #pragma pop
 
 #pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
+ s32 high;
  u8 *p=fn_802D5BC0(2);
  if(!p) return 0;
+ high=arg0>>8;
  M2C_FIELD(p,u16 *,2)=20;M2C_FIELD(p,u16 *,4)=0;
  p[8]=0x28;p[9]=4;p[10]=17;
- p[11]=arg0;p[12]=arg0>>8;
+ p[11]=arg0;p[12]=high;
  p[13]=arg1;p[14]=arg1>>8;p[15]=arg1>>16;p[16]=arg1>>24;
  p[17]=arg2;p[18]=arg2>>8;p[19]=arg2>>16;p[20]=arg2>>24;
  p[21]=arg3;p[22]=arg3>>8;p[23]=arg4;p[24]=arg4>>8;
@@ -10187,13 +10189,14 @@ u32 fn_802F0FBC(u32 arg0) {
     u8 *base = lbl_804DBB98;
     u8 *p = base + arg0 * 0x34;
     u16 handle;
+    u16 limit = 0x100;
     u8 one = 1;
     u32 idx;
     if (p[0x10] != 0) return 9;
     M2C_FIELD(p, u16 *, 0x14) = 0;
     p[0x11] = one;
     M2C_FIELD(p, u16 *, 0x16) = 0;
-    M2C_FIELD(p, u16 *, 0x1A) = 0x100;
+    M2C_FIELD(p, u16 *, 0x1A) = limit;
     handle = ((u16 (*)(s32, void *, u16)) fn_802F1310)(0x11, p + 1, M2C_FIELD(p, u16 *, 0x16));
     M2C_FIELD(p, u16 *, 0x14) = handle;
     if (handle == 0) {
@@ -12094,8 +12097,7 @@ void fn_802F541C(void *arg) {
     fn_802F3C40(count, lbl_804DBFA0);
     cb = M2C_FIELD(arg0, void (**)(s32), 0x54);
     if (cb != 0) {
-        M2C_FIELD(arg0, u16 *, 0x54) = 0;
-        M2C_FIELD(arg0, u16 *, 0x56) = 0;
+        M2C_FIELD(arg0, s32 *, 0x54) = 0;
         cb(1);
     }
 }
@@ -12158,20 +12160,20 @@ void fn_802F5708(void *arg0,u16 arg1,s32 arg2,u16 arg3,u16 arg4) {
  void *fn_802F5644(u16,s32,s32,s32);
  void fn_802F3974(void*,s32,void*);
  u16 len;
- struct {u8 *ptr;} p;
+ u8 *p;
  u8 *q;
  if(arg1==1) len=2;
  else len=arg1==2?4:0;
- p.ptr=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),(u16)(len+2),1,arg2);
- if(!p.ptr) {
+ p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),(u16)(len+2),1,arg2);
+ if(!p) {
   if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB28);
  } else {
-  q=p.ptr+0x16;
+  q=p+0x16;
   q[-2]=arg1;
   q[-1]=arg1>>8;
   if((u16)len>=2U) { *q++=arg3; *q++=arg3>>8; }
   if((u16)len>=4U) { *q++=arg4; *q++=arg4>>8; }
-  fn_802F3974(arg0,0,p.ptr);
+  fn_802F3974(arg0,0,p);
  }
 }
 #pragma pop
@@ -14132,7 +14134,7 @@ void fn_802FA0B8(void *arg0, void *arg1) {
     if (lbl_804DC788[0x414] >= 4) {
         fn_802D87A0((void *) 0x90003, lbl_8041F464, (u32) arg1);
     }
-    M2C_FIELD(arg0, u16 *, 0x6A) = M2C_FIELD(arg1, u8 *, 2) ? (s16)(M2C_FIELD(arg1, u16 *, 4) - 6) : 0x29A;
+    M2C_FIELD(arg0, u16 *, 0x6A) = M2C_FIELD(arg1, u8 *, 2) ? (u16)(M2C_FIELD(arg1, u16 *, 4) - 6) : 0x29A;
     M2C_FIELD(arg1, u8 *, 2) = 0;
     M2C_FIELD(arg1, u8 *, 0x20) = 0;
     M2C_FIELD(arg1, u8 *, 6) = 0;
