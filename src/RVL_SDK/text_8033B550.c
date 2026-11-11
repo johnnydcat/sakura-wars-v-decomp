@@ -3425,6 +3425,7 @@ extern f32 lbl_805754AC;
 void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     Vec2D690 pos, vec;
     f32 f, vlen;
+    s8 dv;
 
     if (valid == 0) {
         kp->dpd_valid = 0;
@@ -3521,6 +3522,7 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
         }
     }
 
+    dv = kp->dpd_valid;
     {
         f32 sy = -kp->accXY.y;
         f32 hx, hy, cx, cy, tx, ty;
@@ -3535,7 +3537,7 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
         pos.x = sy * vec.x + kp->accXY.x * vec.y;
         pos.y = -kp->accXY.x * vec.x - kp->accXY.y * vec.y;
     }
-    if (kp->dpd_valid == 0) {
+    if (dv == 0) {
         kp->pos = pos;
         kp->vec = lbl_80570668;
         kp->speed = 0.0f;
@@ -5424,8 +5426,9 @@ void fn_80342930(void *arg0) {
     s32 right;
     s32 invLeft;
     s32 invRight;
-    AiTables *const tables = &lbl_80426B88;
+    AiTables *tables;
 
+    tables = &lbl_80426B88;
     left = M2C_FIELD(arg0, s32 *, 0x18);
     right = M2C_FIELD(arg0, s32 *, 0x1C);
     invLeft = 0x7F - left;
@@ -10565,7 +10568,7 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
 
 void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
  s32 fn_8034FEF0(const u8*,s32,s32,s32,s32*);
- u32 glyph[72]; u32 tile; s32 advance; struct RO8034E810 { s32 value; } rowOffset; u8 *dst; s32 x; u32 row;
+ u32 glyph[72]; u32 tile; s32 advance; register s32 rowOffset; u8 *dst; s32 x; u32 row;
  nextLine:
  if(height-24<top) return;
  x=left;dst=buffer+2*(left+top*width);
@@ -10574,13 +10577,13 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  if(width-48<x){top+=lineHeight;goto nextLine;}
  for(row=0;row<24;row++){tile=(row&7)+(row>>3)*24;glyph[tile]=0;glyph[tile+8]=0;glyph[tile+16]=0;}
  text=((s8*(*)(const u8*,s32,s32,s32,s32*))fn_8034FEF0)((const u8*)text,(s32)glyph,0,6,&advance);
- for(row=0,rowOffset.value=0;row<24;row++,rowOffset.value+=width){
+ for(row=0,rowOffset=0;row<24;row++,rowOffset+=width){
  u32 *rowData=&glyph[(row&7)+(row>>3)*24];
  s32 currentX; u32 col;
  for(currentX=x,col=0;col<24;currentX++,col++){
  s32 shade; s32 off;
  shade=*(rowData+(col&~7)); shade=((u32)shade>>((7-(col&7))*4))&15;
- if(shade){off=2*((s32)col+rowOffset.value);shade=(s32)color[0]*shade;
+ if(shade){off=2*((s32)col+rowOffset);shade=(s32)color[0]*shade;
  shade = (shade*239)/255; dst[off]=shade/15+16;
  if(currentX&1){dst[off-1]=color[1];dst[off+1]=color[2];}
  else {dst[off-1]=color[2];dst[off+1]=color[1];}
@@ -13966,7 +13969,7 @@ case 5:
 (&work->record)->time=OSGetTime();
 sum=0;
 p=(&work->record)->data;
-for(i=0;i<31;i++)sum+=*p++;
+for(i=31;i!=0;i--)sum+=*p++;
 work->record.checksum=sum;
 error=fn_80347320((s32*)work->file,(s32)&work->record,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 6:error=fn_80348000(work->file,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
@@ -14510,6 +14513,9 @@ void fn_80356890(void) {
 #pragma dont_inline on
 #pragma opt_propagation off
 #pragma optimization_level reset
+#pragma dont_inline on
+#pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 fn_80356A50(void) {
 extern char lbl_80435558[17];
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -14517,9 +14523,10 @@ s32 ESP_InitLib(void);
 s32 ESP_GetTitleId(void *);
 unsigned char title[32] __attribute__((aligned(32)));
 unsigned char file[0x8C];
+s32 mode=0, perm=63;
 s32 ret;
 s32 opened=0;
-ret=fn_80346BC0(lbl_80435558,63,0);
+ret=fn_80346BC0(lbl_80435558,perm,mode);
 if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
 if(ret==0) {
@@ -14539,6 +14546,9 @@ if(opened) fn_80347F90(file);
 if(ret==0) return 1;
 return 0;
 }
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
 #pragma optimization_level reset
 #pragma opt_propagation reset
 #pragma dont_inline reset
@@ -14605,12 +14615,12 @@ extern void (*__OSExpireCallback)(void);
 s32 fn_80354340(s32); void fn_803525C0(void);
 s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
 s32 fn_803540A0(void *);
-s32 thread; u8 *stack; u8 *arg;
+s32 thread; u8 *stack; u32 zero;
 if (__OSExpireCallback != NULL) { __OSExpireCallback(); return; }
 for(thread=*(s32*)0x800000DC;thread!=0;thread=*(s32*)(thread+0x2FC)) fn_80354340(thread);
 stack=(u8*)(*(s32*)0x80003128-0x1320);
-arg=stack;
-if (fn_80353A10(arg,fn_80356B90,NULL,stack+0x1320,0x1000,0,0)==0) fn_803525C0();
+zero=0;
+if (fn_80353A10(stack,fn_80356B90,NULL,stack+0x1320,0x1000,zero,zero)==0) fn_803525C0();
 fn_803540A0(stack);
 }
 #pragma pop
@@ -16638,15 +16648,14 @@ void fn_8035AA80(AxVoice *vpb, s32 priority) {
 
 #pragma global_optimizer off
 void fn_8035AB20(void) {
- extern u8 lbl_804F7600[4608],lbl_804F8800[4608],lbl_804F9A00[3456];
  extern s32 lbl_80570880,lbl_8057087C,lbl_80570878,lbl_80570874,lbl_80570870,lbl_8057086C,lbl_80570850,lbl_8057084C,lbl_80570848;
  extern u8 lbl_8057088C,lbl_80570888,lbl_80570884;
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  s32 i;
  u8 *base=lbl_804F7600;
+ s32 *c=(s32 *)(base+0x2400);
  s32 *a=(s32 *)(base+0);
- s32 *b=(s32 *)lbl_804F8800;
- s32 *c=(s32 *)lbl_804F9A00;
+ s32 *b=(s32 *)(base+0x1200);
  lbl_80570880=0; lbl_8057087C=0; lbl_80570878=0;
  lbl_80570874=0; lbl_80570870=0; lbl_8057086C=0;
  lbl_80570850=0; lbl_8057084C=1; lbl_80570848=2;
