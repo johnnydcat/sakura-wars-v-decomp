@@ -542,12 +542,13 @@ typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
- s32 j;
  slot=slots;
- for(i=0;i<8;i++) {
-  for(j=0;j<5;j++,slot+=0x64) {
-   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
-  }
+ for(i=0;i<32;i+=4,slot+=0x1f4) {
+  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
+  if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
+  if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
+  if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
+  if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
  }
  return 0;
 }
@@ -16253,8 +16254,7 @@ void fn_80249794(s32 *arg0) {
  void fn_8023D67C(void *);
  extern u8 lbl_803CE8D8[];
  extern CriInitOptions49794 lbl_803CE8D4;
- CriInitOptions49794 options;
- options=lbl_803CE8D4;
+ CriInitOptions49794 options=lbl_803CE8D4;
  fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8,fn_80240C18,0);
  fn_8023E840((s32)fn_8024978C,0);
@@ -17345,25 +17345,25 @@ typedef struct CriColor908 {
     u8 pad54[4];
 } CriColor908;
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_8024B7D4(void) {
 extern u8 lbl_8046D908[3][0x400];
 extern u8 lbl_80412488[];
 extern const f32 lbl_803CE9A8[];
 void fn_8024BAC8(void *,void *);
 CriColor908 *s=(CriColor908 *)lbl_8046D908;
-f32 *a,*b,*c; struct {f32 *p;} matrix;
+struct {f32 *p;} first; f32 *b,*c; struct {f32 *p;} matrix;
 s32 i;
 const f32 *k=lbl_803CE9A8;
 fn_8024BAC8(lbl_80412488,s->m);
-a=s->a;
+first.p=s->a;
 b=s->b;
 c=s->c;
-matrix.p=s->m;
+matrix.p=(f32 *)(c+256);
 for(i=0;i<256;i++) {
-s->out0[i*4+1]=matrix.p[0]**a+k[5];
-s->out0[i*4+2]=matrix.p[3]**a+k[5];
-s->out0[i*4+3]=matrix.p[6]**a+k[5];
+s->out0[i*4+1]=s->m[0]**first.p+k[5];
+s->out0[i*4+2]=matrix.p[3]**first.p+k[5];
+s->out0[i*4+3]=matrix.p[6]**first.p+k[5];
 s->out0[i*4]=k[2];
 s->out1[i*4+1]=matrix.p[1]*(*b-k[4]);
 s->out1[i*4+2]=matrix.p[4]*(*b-k[4]);
@@ -17371,7 +17371,7 @@ s->out1[i*4+3]=matrix.p[7]*(*b-k[4]);
 s->out2[i*4+1]=matrix.p[2]*(*c-k[4]);
 s->out2[i*4+2]=matrix.p[5]*(*c-k[4]);
 s->out2[i*4+3]=matrix.p[8]*(*c-k[4]);
-a++; b++; c++;
+first.p++; b++; c++;
 }
 }
 #pragma pop
@@ -17380,7 +17380,7 @@ void fn_8024B954(void *a, void *b, void *c) {
  f32 *arg0=a,*arg1=b,*arg2=c;
  s32 i;
  for(i=0;i<256;i++) {
- if(i<16) { f32 value=3.0f*(f32)i; arg0[i]=value/2.0f; }
+ if(i<16) { arg0[i]=(3.0f*(f32)i)/2.0f; }
  else if(i<176) arg0[i]=(f32)i/2.0f+16.0f;
  else if(i<192) arg0[i]=(f32)i-72.0f;
  else arg0[i]=2.0f*(f32)i-264.0f;
@@ -20390,7 +20390,7 @@ void fn_80251C54(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
-    s32 zero = 0;
+    struct { s32 v; } zero;
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
     M2C_FIELD(p, s32 *, 0x5C) = 0;
@@ -20405,9 +20405,10 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
+    zero.v = 0;
     M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = zero;
-    M2C_FIELD(p, s32 *, 0x34F0) = zero;
+    M2C_FIELD(p, s32 *, 0x3C) = zero.v;
+    M2C_FIELD(p, s32 *, 0x34F0) = zero.v;
 }
 #pragma optimization_level reset
 #pragma opt_store_scheduling reset
