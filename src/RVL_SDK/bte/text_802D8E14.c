@@ -1,9 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static inline void *BteSetState9FC4(void *p, u8 state) {
-    M2C_FIELD(p,u8*,0x6C) = state;
-    return p;
-}
 struct BtePairStateView6800 { u8 reserved[0x80]; u8 mode; u8 state; };
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
@@ -1486,7 +1482,7 @@ void fn_802DA750(void) {
   fn_802DA5B0(M2C_FIELD(lbl_804D8AF8,s32*,4)+2);
   return;
  }
- M2C_FIELD(lbl_804D8AF8,s32*,8)=0;
+ M2C_FIELD((unsigned short)lbl_804D8AF8,s32*,8)=0;
  p=fn_802D5A20(0x110);
  if(p) {
   *p=0x207;
@@ -13284,20 +13280,19 @@ s32 fn_802F83CC(void *arg0) {
  extern u8 lbl_804DC788[];
  s32 flags=0;
  void *p;
- struct {s32 v;} count;
+ s32 remaining;
  struct {s32 v;} connection;
  struct {u8 v;} channel;
- u16 len;
+ 
  if(M2C_FIELD(arg0,s32 *,0x28)) {
  while(!M2C_FIELD(arg0,u8 *,0x24) && M2C_FIELD(arg0,u8 **,0x6C) && M2C_FIELD(arg0,u8 **,0x6C)[0x71]) {
  p=fn_802D6360((u8 *)arg0+0x18);
  if(p) {
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void *)0x90003,lbl_8041EECC);
- len=*(u16 *)((u8 *)p+2);
- count.v=M2C_FIELD(arg0,s32 *,0x28)-len;
+ remaining=M2C_FIELD(arg0,s32 *,0x28)-M2C_FIELD(p,u16 *,2);
  connection.v=M2C_FIELD(arg0,s32 *,0x6C);
  channel.v=*((u8 *)arg0+0xD);
- M2C_FIELD(arg0,s32 *,0x28)=count.v;
+ M2C_FIELD(arg0,s32 *,0x28)=remaining;
  fn_802FB83C(connection.v,channel.v,(s32)p);
  flags|=0x4000;
  if(M2C_FIELD(arg0,s32 *,0x28)==0) {flags|=4;break;}
