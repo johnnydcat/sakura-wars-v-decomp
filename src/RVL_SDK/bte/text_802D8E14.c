@@ -1993,7 +1993,7 @@ u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  if(arg3!=0) { for(; bits!=0 && i<0x17U; i++) { mask=1<<i; if(bits&mask) { bits&=~mask; bit=lbl_803D7C60[i]; data[(bit>>5)&0xFF]|=1<<(bit-(bit&0x1FE0)); } } }
  fn_802D70B0(); first=fn_802E0A24(first,0,0,0,data,second); fn_802D70C0(); return (u8)first==0;
 }
-#pragma opt_lifetimes reset
+#pragma scheduling reset
 #pragma pop
 u8 fn_802DBCCC(s32 arg0) {
  u8 fn_802E0BAC(s32);
