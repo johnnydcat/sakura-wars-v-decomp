@@ -6657,6 +6657,8 @@ void fn_80371F68(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma dont_inline on
+#pragma push
+#pragma opt_lifetimes off
 void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_803A1100(f32 *, f32 *);
     const f32 *pos = (const f32 *)arg1;
@@ -6673,11 +6675,11 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    t = (t * farg0) + x;
-    out[0] = t;
+    out[0] = (t * farg0) + x;
     out[1] = (sp8[1] * farg0) + y;
     out[2] = (sp8[2] * farg0) + z;
 }
+#pragma pop
 
 #pragma use_lmw_stmw on
 s32 fn_8037204C(s32 *arg0, u32 *arg1, u32 arg2) {
@@ -9233,7 +9235,7 @@ s32 fn_803767F0(void *arg0, void *arg1) {
 #pragma opt_common_subs off
 s32 fn_8037686C(const CollSphere *arg0, const CollCapsule *arg1) {
  f32 fn_80377728(const void *,const void *);
- f32 fn_80377790(void *,void *,f32 *);
+   f32 fn_80377790();
  f32 fn_8037872C(const void *,const void *);
  M2C_UNK fn_80378884(void *,void *);
  extern const f32 lbl_805757B0, lbl_805757B4;
@@ -15795,11 +15797,17 @@ s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
 Param80382E3C s;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
+void *pb;
+s32 z;
+void *pa;
 if(!arg1 || !arg0)return NULL;
 if(!arg2)arg2=lbl_8056B760;
 v0=M2C_FIELD(arg0,s32*,0);
+pa=lbl_80439B38;
+z=0;
 v1=M2C_FIELD(arg0,s32*,4);
 v2=M2C_FIELD(arg0,s32*,8);
+pb=lbl_8056B740;
 v3=M2C_FIELD(arg0,s32*,12);
 v4=M2C_FIELD(arg0,s32*,16);
 v5=M2C_FIELD(arg0,s32*,20);
@@ -15823,11 +15831,11 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.fields[10]=v10;
 *(volatile s32*)&s.fields[11]=v11;
 *(void*volatile*)&s.param=arg2;
-*(volatile s32*)&s.zero2=0;
-*(volatile s32*)&s.zero1=0;
-*(void*volatile*)&s.a=lbl_80439B38;
-*(void*volatile*)&s.b=lbl_8056B740;
-*(volatile s32*)&s.result=0;
+*(volatile s32*)&s.zero2=z;
+*(volatile s32*)&s.zero1=z;
+*(void*volatile*)&s.a=pa;
+*(void*volatile*)&s.b=pb;
+*(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
