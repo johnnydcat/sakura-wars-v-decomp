@@ -144,8 +144,8 @@ extern s16 __OSLastInterrupt;
 extern u64 __OSLastInterruptTime;
 extern u32 __OSLastInterruptSrr0;
 __declspec(section ".data2") s16 lbl_804FA8C0[4][180];
-__declspec(section ".data2") u8 lbl_804FAE60[0x300];
 __declspec(section ".data2") u8 lbl_804FB160[0x480];
+__declspec(section ".data2") u8 lbl_804FAE60[0x300];
 #pragma section data_type ".data" ".bss"
 extern u8 __OSEVStart[], __OSEVEnd[], __OSDBINTSTART[], __OSDBINTEND[], __OSDBJUMPSTART[], __OSDBJUMPEND[];
 extern u32 __OSEVSetNumber[];
@@ -17168,6 +17168,9 @@ void fn_8035BEC0(u16 arg0) {
 }
 
 #pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma opt_common_subs off
 s32 fn_8035BED0(void) {
  extern u32 lbl_805708C8, lbl_805708F0;
  extern s32 lbl_805708BC,lbl_805708C0,lbl_805708C4,lbl_805708E4;
@@ -17179,7 +17182,7 @@ s32 fn_8035BED0(void) {
  s32 fn_8035CBC0(void); void *fn_8035DB40(void);
  void *buffers[4];
  s32 result, command, next;
- u8 *output,*dest,*src;
+ u8 *output,*work,*dest,*src;
  { u64 time=OSGetTime(); M2C_FIELD(lbl_804FA880,u32 *,0)=time>>32; M2C_FIELD(lbl_804FA880,u32 *,4)=time; }
  result=(96-(fn_802D3540()>>2))*0xED5;
  if(lbl_805708C8==1) fn_8035D120(0); else fn_8035D120(0x5F50);
@@ -17204,8 +17207,9 @@ s32 fn_8035BED0(void) {
  if(next>=lbl_805708C4) next=0;
  if(lbl_805708BC>=lbl_805708C0 && lbl_805708BC<lbl_805708C0+18) lbl_805708BC=next;
  lbl_805708C0=next;
+ work=lbl_804FAE60;
  output=lbl_804FB160;
- fn_8035B420(lbl_804FAE60,output+lbl_805708F0*0x180,buffers);
+ fn_8035B420(work,output+lbl_805708F0*0x180,buffers);
  lbl_805708F0++;
  if(lbl_805708C8==1) lbl_805708F0%=3;
  else {lbl_805708F0&=1; fn_802D3480(output+lbl_805708F0*0x180,0x180);}
