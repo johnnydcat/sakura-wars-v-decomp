@@ -17214,6 +17214,7 @@ s32 fn_8035BED0(void) {
  return result;
 }
 #pragma opt_propagation reset
+#pragma opt_common_subs reset
 void fn_8035C130(void) {
 #pragma global_optimizer reset
     extern s32 lbl_805708DC;
