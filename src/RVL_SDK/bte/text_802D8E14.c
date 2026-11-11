@@ -61,10 +61,6 @@ extern u8 lbl_8041C240[];
 extern u8 lbl_804D8ED8[];
 static inline void BtuHcifFlowSpecCompEvt(u8 *p) { (void)p; }
 
-static inline void BteCountActive6084(u16 v, s32 *n) {
-    if (v < 7) { if (v >= 2) (*n)++; }
-}
-
 static inline u8 *BtmFindService6BCC(u32 id) {
 u8 *rec=lbl_804D8ED8+0x1990; s32 i;
 for(i=0;i<24;i++,rec+=0x3c) if((rec[0xe]&0x80) && M2C_FIELD(rec,u16*,0xc)==id) return rec;
@@ -8657,8 +8653,8 @@ s32 fn_802ECA8C(s32 arg0, u16 arg1) {
 #pragma opt_lifetimes off
 #pragma scheduling 604
 #pragma scheduling 604
-#pragma scheduling 604
-#pragma opt_lifetimes off
+#pragma push
+#pragma dont_inline off
 s32 fn_802ECB20(void) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void *);
@@ -8666,16 +8662,15 @@ s32 fn_802ECB20(void) {
  u8 *pp;
  if ((p = fn_802D5BC0(2)) == NULL) return 0;
  pp = p->data;
- p->len = 3;
- p->offset = 0;
+ BteSetHdr802E(p, 3, 0);
  *pp++ = (u8)0x0C03;
  *pp++ = (u8)(0x0C03 >> 8);
  *pp++ = 0;
  fn_802E96E8(p);
  return 1;
 }
-#pragma opt_lifetimes reset
-#pragma scheduling reset
+#pragma pop
+#pragma scheduling 601
 
 #pragma scheduling 7400
 M2C_UNK fn_802ECB7C(void *arg0,s32 enabled,u32 type,u8 *data,s32 len) {
