@@ -4641,45 +4641,42 @@ u32 a,b,c; f32 d; u32 e,f,g; f32 h; u32 k,l,m;
 u8 *p; u8 *q; u8 *r;
 s32 foundM;
 u32 id,i,j;
-s32 foundL;
-struct SelfP { u8 *p; } base;
-base.p=self;
-foundL=0;
+struct {s32 v;} flag={0};
 foundM=0;
 if ((u32)fn_8039B1D0((s32*)arg1)!=0x484D5250) { fn_80382D68(3,0x3B); return 0; }
-fn_8039EBF0((s32)base.p,0x110);
+fn_8039EBF0((s32)self,0x110);
 p=fn_8039B1D8(arg1);
-while (!foundL || !foundM) {
+while (!flag.v || !foundM) {
 id=fn_8039B1D0((s32*)p);
 if(id==0x454F4643) break;
 if(id==0x4B464D4C) {
-q=fn_8038F81C(p); M2C_FIELD(base.p,u8**,0x30)=q;
+q=fn_8038F81C(p); M2C_FIELD(self,u8**,0x30)=q;
 a=M2C_FIELD(q,u32*,0); M2C_FIELD(q,u32*,0)=__lwbrx(&a,0);
-q=M2C_FIELD(base.p,u8**,0x30);
+q=M2C_FIELD(self,u8**,0x30);
 b=M2C_FIELD(q,u32*,4); M2C_FIELD(q,u32*,4)=__lwbrx(&b,0);
-foundL=1;
+flag.v=1;
 } else if(id==0x4B464D4D) {
-q=fn_8038F8D4(p); M2C_FIELD(base.p,u8**,0x34)=q;
+q=fn_8038F8D4(p); M2C_FIELD(self,u8**,0x34)=q;
 c=M2C_FIELD(q,u32*,0); M2C_FIELD(q,u32*,0)=__lwbrx(&c,0);
-q=M2C_FIELD(base.p,u8**,0x34);
+q=M2C_FIELD(self,u8**,0x34);
 d=M2C_FIELD(q,f32*,4); M2C_FIELD(q,u32*,4)=__lwbrx(&d,0);
-q=M2C_FIELD(base.p,u8**,0x34);
+q=M2C_FIELD(self,u8**,0x34);
 e=M2C_FIELD(q,u32*,8); M2C_FIELD(q,u32*,8)=__lwbrx(&e,0);
-for(i=0;i<M2C_FIELD(M2C_FIELD(base.p,u8**,0x34),u32*,8);i++){
-r=M2C_FIELD(M2C_FIELD(base.p,u8**,0x34),u8**,12)+i*16;
+for(i=0;i<M2C_FIELD(M2C_FIELD(self,u8**,0x34),u32*,8);i++){
+r=M2C_FIELD(M2C_FIELD(self,u8**,0x34),u8**,12)+i*16;
 f=M2C_FIELD(r,u32*,0); M2C_FIELD(r,u32*,0)=__lwbrx(&f,0);
-for(j=0;j<M2C_FIELD(M2C_FIELD(base.p,u8**,0x34),struct Ent**,12)[i].n;j++){
-r=(u8*)(M2C_FIELD(M2C_FIELD(base.p,u8**,0x34),struct Ent**,12)[i].a+j);
+for(j=0;j<M2C_FIELD(M2C_FIELD(self,u8**,0x34),struct Ent**,12)[i].n;j++){
+r=(u8*)(M2C_FIELD(M2C_FIELD(self,u8**,0x34),struct Ent**,12)[i].a+j);
 g=*(u32*)r; *(u32*)r=__lwbrx(&g,0);
-r=(u8*)(M2C_FIELD(M2C_FIELD(base.p,u8**,0x34),struct Ent**,12)[i].b+j);
+r=(u8*)(M2C_FIELD(M2C_FIELD(self,u8**,0x34),struct Ent**,12)[i].b+j);
 h=*(f32*)r; *(u32*)r=__lwbrx(&h,0);
 }
-r=M2C_FIELD(M2C_FIELD(base.p,u8**,0x34),u8**,16)+i*4;
+r=M2C_FIELD(M2C_FIELD(self,u8**,0x34),u8**,16)+i*4;
 k=*(u32*)r; *(u32*)r=__lwbrx(&k,0);
 }
-q=M2C_FIELD(base.p,u8**,0x34);
+q=M2C_FIELD(self,u8**,0x34);
 l=M2C_FIELD(q,u32*,20); M2C_FIELD(q,u32*,20)=__lwbrx(&l,0);
-q=M2C_FIELD(base.p,u8**,0x34);
+q=M2C_FIELD(self,u8**,0x34);
 m=M2C_FIELD(q,u32*,24); M2C_FIELD(q,u32*,24)=__lwbrx(&m,0);
 foundM=1;
 }
@@ -4687,7 +4684,7 @@ foundM=1;
 p = (u8 *)(((((x & 0xFF) << 24) | ((x & 0xFF00) << 8) | ((x & 0xFF0000) >> 8) | ((x & 0xFF000000) >> 24)) + (u32)p) + (((y & 0xFF) << 24) | ((y & 0xFF00) << 8) | ((y & 0xFF0000) >> 8) | ((y & 0xFF000000) >> 24)));
 }
 }
-return foundL && foundM;
+return flag.v && foundM;
 }
 #pragma opt_lifetimes reset
 
