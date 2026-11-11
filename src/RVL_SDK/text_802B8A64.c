@@ -541,7 +541,7 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-static u8 lbl_804AA480[1872]={0};
+u8 lbl_804AA480[1872]={0};
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -3487,17 +3487,17 @@ s32 fn_802BECB0(void) {
     s32 n;
     u32 crc;
     u32 x0=v[0];
-    u16 x1=v[3];
-    u16 x2=v[6];
-    u16 x3=v[9];
-    u16 x4=v[1];
-    u16 x5=v[4];
-    u16 x6=v[7];
-    u16 x7=v[10];
-    u16 x8=v[2];
-    u16 x9=v[5];
-    u16 x10=v[8];
-    u16 x11=v[11];
+    u32 x1=v[3];
+    u32 x2=v[6];
+    u32 x3=v[9];
+    u32 x4=v[1];
+    u32 x5=v[4];
+    u32 x6=v[7];
+    u32 x7=v[10];
+    u32 x8=v[2];
+    u32 x9=v[5];
+    u32 x10=v[8];
+    u32 x11=v[11];
     buf[0] = (x0 >> 8) & 0xFF; buf[1] = x0 & 0xFF;
     buf[2] = (x1 >> 8) & 0xFF; buf[3] = x1 & 0xFF;
     buf[4] = (x2 >> 8) & 0xFF; buf[5] = x2 & 0xFF;
@@ -7370,9 +7370,8 @@ s32 fn_802CD150(void) {
  M2C_UNK memset(void*,s32,s32);
  M2C_UNK memcpy(void*,void*,s32);
  extern u8 lbl_8041943C[],lbl_804193D4[];
- u8 *p;
- void *node;
- u8 *base=lbl_804AA480;
+ struct { u8 *p; void *node; } buffer;
+ 
  s32 offset;
  s32 temp;
  s32 result;
@@ -7381,26 +7380,26 @@ s32 fn_802CD150(void) {
  s32 notReady;
  notReady=(SCCheckStatus()-1)==0;
  if(notReady) return 0x16;
- p=base+0x8B8;
- memset(p+1,0,0x2BC);
+ buffer.p=lbl_804AAD38;
+ memset(buffer.p+1,0,0x2BC);
  r=OSDisableInterrupts();
- node=&lbl_804AA480;
- temp=((u8 *)node)[0x12];
+ buffer.node=lbl_804AA480;
+ temp=((u8 *)buffer.node)[0x12];
  OSRestoreInterrupts(r);
- base[0x8B8]=temp;
+ lbl_804AAD38[0]=temp;
  i=0;
- node=M2C_FIELD(node,void**,0x64);
- while(node) {
+ buffer.node=M2C_FIELD(buffer.node,void**,0x64);
+ while(buffer.node) {
   offset=i*0x46;
-  memcpy(p+offset+1,(u8*)M2C_FIELD(node,void**,0)+0x40,6);
-  memcpy((p+7)+offset,M2C_FIELD(node,void**,0),0x40);
-  node=M2C_FIELD(node,void**,8);
+  memcpy(buffer.p+offset+1,(u8*)M2C_FIELD(buffer.node,void**,0)+0x40,6);
+  memcpy((buffer.p+7)+offset,M2C_FIELD(buffer.node,void**,0),0x40);
+  buffer.node=M2C_FIELD(buffer.node,void**,8);
   i++;
  }
  fn_802D33E0((s32)lbl_8041943C,(u8)i);
- if(fn_80358F20(base+0x8B8)==0) return 0x16;
+ if(fn_80358F20(lbl_804AAD38)==0) return 0x16;
  result=0x19;
- if(lbl_8056F638!=0 && fn_8021864C(base+0x858,lbl_804193D4,0x10)==0 && fn_80359300()==0) result=0x64;
+ if(lbl_8056F638!=0 && fn_8021864C(lbl_804AACD8,lbl_804193D4,0x10)==0 && fn_80359300()==0) result=0x64;
  return result;
 }
 void fn_802CD290(s32 arg0) {
@@ -8081,16 +8080,16 @@ s32 fn_802CE780(void) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
  M2C_UNK memset(void *,s32,s32);
- u8 *p; void *q; s32 offset; struct Base {u8 bytes[1872];}; struct Base *base=(struct Base *)lbl_804AA480; s32 i; s32 level;
- if(base->bytes[0xE]==0) {
+ u8 *p; void *q; s32 offset; u8 *base=lbl_804AA480; s32 i; s32 level;
+ if(base[0xE]==0) {
  for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
- if((u32)i<=9) p=base->bytes+0xE4+offset;
- else p=base->bytes+0x4A4+((u32)i-10)*0x60;
+ if((u32)i<=9) p=base+0xE4+offset;
+ else p=base+0x4A4+((u32)i-10)*0x60;
  OSRestoreInterrupts(level);
  if(p[0x59]) {
  if(p[0x5C]==1) {
- base->bytes[0xE]=3;
+ base[0xE]=3;
  fn_802E26BC(p+0x40,fn_802D2640);
  p[0x5C]=0;return 2;
  }
@@ -11835,7 +11834,8 @@ void fn_802D71D0(void); void fn_802D71A0(void);
 s32 repeat=arg2;
 s32 index=fn_802D7190();
 s32 bad;
-s32 limit,delta;
+struct { s32 v; } limit;
+s32 delta;
 s32 current;
 bad=0;
 if(arg1<=0)arg1=1;
@@ -11843,18 +11843,18 @@ repeat=repeat?arg1:0;
 fn_802D71D0();
 #define G(o) M2C_FIELD(lbl_804AC628+0x30000,s32 *,o)
 delta=G(-0x77c4)-G(-0x77c8);
-limit=0x7fffffff;
-if(0x7fffffff-delta>arg1)limit=arg1+delta;
+limit.v=0x7fffffff;
+if(0x7fffffff-delta>arg1)limit.v=arg1+delta;
 if(arg0==0)goto timer0;
 if(arg0==1)goto timer1;
 goto invalid;
 timer0:
 G(-0x7780+(u8)index*4)=repeat;
-G(-0x77a0+(u8)index*4)=limit;
+G(-0x77a0+(u8)index*4)=limit.v;
 goto done;
 timer1:
 G(-0x7740+(u8)index*4)=repeat;
-G(-0x7760+(u8)index*4)=limit;
+G(-0x7760+(u8)index*4)=limit.v;
 goto done;
 invalid:bad=1;
 done:
