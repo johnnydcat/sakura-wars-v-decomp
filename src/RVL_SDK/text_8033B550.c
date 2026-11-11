@@ -137,7 +137,7 @@ u8 lbl_804EE770[712];
 extern __declspec(section ".sdata") char lbl_8056F940[];
 
 #pragma section data_type ".data2" ".bss2"
-__declspec(section ".data2") static u8 lbl_804FA880[64];
+__declspec(section ".data2") u8 lbl_804FA880[64];
 extern u8 lbl_804E8040[];
 extern u32 lbl_80429150[];
 extern s16 __OSLastInterrupt;
