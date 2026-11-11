@@ -4835,8 +4835,7 @@ return 1;
 }
 
 #pragma global_optimizer off
-#pragma push
-#pragma opt_lifetimes off
+#pragma scheduling 7400
 s32 fn_8030A920(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5){
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -4845,16 +4844,15 @@ extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void*,...);
 s32 fn_8033CA70(s32,s32,s32,s32,void*,M2C_UNK*,void*);
-struct {u8 *p;} pool;
-
+u8 *pool=(u8*)lbl_804E6160;
 char *messages=lbl_804210D0;
 DVDAsyncRequest *block,*entry;
 struct {u32 *p;} vec;
+u32 *input, *output;
 u8 *base;
 s32 offset,index,result,next;
 s32 active;
 u32 command;
-pool.p=(u8*)lbl_804E6160;
 if(arg1 && (arg1&31)){OSReport(messages+0x360);return 0;}
 if(arg3 && (arg3&31)){OSReport(messages+0x398);return 0;}
 if(arg4 && (arg4&31)){OSReport(messages+0x398);return 0;}
@@ -4870,34 +4868,33 @@ if(entry->magic!=0xFEEBDAED){OSReport(messages+0x2A8);while(1){}}
 entry->active=active;entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4)lbl_80570560=0;
-block=(DVDAsyncRequest*)(pool.p+(index<<5));
+block=(DVDAsyncRequest*)(pool+(index<<5));
 next=lbl_8057055C+1;
 lbl_8057055C=next;
 if(next>=4){next=0;lbl_8057055C=0;}
 lbl_80570574[next<<5]=0x8B;
-vec.p=(u32*)(pool.p+0xC0);
+vec.p=(u32*)(pool+0xC0);
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),s32*,4)=arg0;
 command=(u32)(lbl_80570574+(lbl_8057055C<<5));
 vec.p[1]=0x20;
-*(u32*)(pool.p+0xC0)=command;
+*(u32*)(pool+0xC0)=command;
 vec.p[2]=arg1;
 if(arg1==0)vec.p[3]=0;else vec.p[3]=0x2A4;
-vec.p=(u32*)(pool.p+0xC0);
-vec.p[4]=arg3;
-if(arg3==0)vec.p[5]=0;else vec.p[5]=arg2;
-vec.p=(u32*)(pool.p+0xC0);
-vec.p[6]=arg4;
-vec.p[7]=0x49E4;
-vec.p=(u32*)(pool.p+0xC0);
-vec.p[8]=(u32)(pool.p+0x120);
-vec.p[9]=0x20;
+input=(u32*)(pool+0xC0);
+input[4]=arg3;
+if(arg3==0)input[5]=0;else input[5]=arg2;
+output=(u32*)(pool+0xC0);
+output[6]=arg4;
+output[7]=0x49E4;
+output[8]=(u32)(pool+0x120);
+output[9]=0x20;
 result=fn_8033CA70(lbl_8056F780,0x8B,3,2,vec.p,(M2C_UNK*)fn_8030A350,block);
 if(result){OSReport(messages+0x3D0,result);block->busy=0;return 0;}
 return 1;
 }
-#pragma pop
+#pragma scheduling reset
 #pragma push
-#pragma opt_strength_reduction on
+#pragma opt_propagation off
 s32 fn_8030AB90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -4932,7 +4929,7 @@ if(entry->magic!=0xFEEBDAED) {OSReport(messages+0x2A8);while(1){}}
 entry->active=active;entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
-block=&lbl_804E6160[index];
+block=(DVDAsyncRequest*)(base+(index<<5));
 lbl_8057055C++;
 if(lbl_8057055C>=4) lbl_8057055C=0;
 lbl_80570574[lbl_8057055C<<5]=0x94;
@@ -8216,8 +8213,7 @@ void GXSetCPUFifo(void *arg0) {
 #pragma push
 #pragma opt_pointer_analysis off
 void GXSetGPFifo(void *arg0) {
-   extern void *__GXData;
-   s32 OSDisableInterrupts(void);
+ s32 OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(s32);
  s32 fn_803119E0(void);
  GXFifoInfo *fifo;
@@ -8617,7 +8613,7 @@ void fn_80312380(u32 arg0, u32 arg1) {
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 602
 void fn_803125F0(void) {
     extern void *__GXData;
     u32 nrm;
@@ -11521,6 +11517,7 @@ s32 fn_80316D60(void) {
 #pragma dont_inline on
 #pragma dont_inline on
 void fn_80316E10(s32 arg0, s32 arg1) {
+#pragma opt_lifetimes off
     extern void *__GXData;
     void fn_80313770(void);
     void fn_80313B40(void);
@@ -11535,6 +11532,7 @@ void fn_80316E10(s32 arg0, s32 arg1) {
     *(volatile u8 *)0xCC008000 = 0x40;
     *(volatile s32 *)0xCC008000 = arg0;
     *(volatile s32 *)0xCC008000 = arg1;
+#pragma opt_lifetimes reset
 }
 #pragma opt_common_subs reset
 #pragma scheduling reset
