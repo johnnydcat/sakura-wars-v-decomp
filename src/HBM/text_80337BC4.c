@@ -1391,8 +1391,6 @@ void fn_8033A300(SeqTrack *arg0) {
     fn_803388A0(arg0->unk4, arg0->unk8->unkEC[arg0->unkC]);
 }
 
-static inline s32 GetValue8033A3A0(void *p) { return M2C_FIELD(p, s32 *, 0x28) / 65536; }
-
 #pragma optimization_level 3
 #pragma dont_inline on
 #pragma opt_propagation off
@@ -1406,7 +1404,7 @@ static f32 negative[128] = {1.0f};
 s32 value;
 s32 whole;
 s32 fraction;
-value=M2C_FIELD(arg0,s32 *,0x28)/65536;
+value=((s32 *)arg0)[10]/65536;
 if(value>0) {
 s32 oct=value/1200;
 s32 semi=(value%1200)/100;
