@@ -111,7 +111,7 @@ static inline s32 __count_trailing_zero(f64 x) {
     low = bits.w[1];
     {
         s32 t = countTrailingBits(low);
-        if (low == 0) t = countTrailingBits(high) + 32;
+        if (low == 0) return countTrailingBits(high) + 32;
         return t;
     }
 }
