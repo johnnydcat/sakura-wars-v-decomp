@@ -249,8 +249,9 @@ static inline void HeapNode8037_unlink(HeapNode8037 **head, HeapNode8037 *blk) {
 }
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
 u8 lbl_80510450[0x100];
-u8 lbl_80510650[32];
 u8 lbl_80510550[0x100];
+u8 test_bss_order[16];
+u8 lbl_80510650[32];
 #define init75B94 (*(Init75B94 *)lbl_80510650)
 extern char lbl_803D9ED8[];
 extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
