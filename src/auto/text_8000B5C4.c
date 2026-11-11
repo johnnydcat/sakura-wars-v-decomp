@@ -737,12 +737,6 @@ static inline f32 ReadSwapF32(f32 *p) {
     u32 u = __lwbrx(&v, 0);
     return *(f32 *)&u;
 }
-static inline f32 ReadSwapF32Agg(f32 *p) {
-    f32 v = *p;
-    struct { u32 u; } w;
-    w.u = __lwbrx(&v, 0);
-    return *(f32 *)&w.u;
-}
 f32 fn_8039E128(f32);
 extern const f32 lbl_805710D8;
 static inline f32 RandAroundP_8002DC58(const f32 *base, f32 range, f32 half) {
@@ -6309,7 +6303,7 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     s32 sprintf(char *,const char *,...);
     extern char lbl_803B6F6C[];
     extern const f32 lbl_80570E4C,lbl_80570E5C;
-    f32 v;
+    s32 zero;
     if(fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==5 || fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==0)
         fn_80013BF8((void*)arg0,0);
     sprintf((char*)arg0+0x698,(char*)lbl_803B6F6C+0x61,arg1,arg2);
@@ -6323,10 +6317,10 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),0,-128);
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),1,-128);
     }
-    v = lbl_80570E4C;
-    M2C_FIELD(arg0,f32*,0x68C) = v;
-    M2C_FIELD(arg0,f32*,0x694) = lbl_80570E5C;
-    fn_80013D00(arg0,0,v);
+    M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
+    M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
+    zero = 0;
+    fn_80013D00(arg0,zero,lbl_80570E4C);
     return 0;
 }
 #pragma scheduling reset
@@ -6642,8 +6636,8 @@ for(i=0;i<8;i++) if(!self->slots[i]) { self->index=i; return; }
 
 #pragma cplusplus on
 #pragma push
+#pragma scheduling 750
 #pragma opt_common_subs off
-#pragma opt_propagation off
 #pragma opt_lifetimes off
 #pragma dont_inline on
 extern "C" M2C_UNK fn_80014458(const void *arg0) {
@@ -6689,6 +6683,7 @@ extern "C" M2C_UNK fn_80014458(const void *arg0) {
         }
     }
 }
+#pragma scheduling reset
 #pragma pop
 #pragma cplusplus reset
 
@@ -19699,7 +19694,7 @@ extern "C" void fn_80031CF8(void *arg0) {
  extern const f32 lbl_8057114C;
  u32 b;
  f32 vb;
- u32 a;
+ struct { u32 v; } a;
  f32 va;
  const f32 *data;
  f32 c;
@@ -19735,9 +19730,9 @@ extern "C" void fn_80031CF8(void *arg0) {
   data = M2C_FIELD(arg0, const f32 **, 0x2C);
   z = M2C_FIELD(arg0, f32*, 0x38);
   va = data[1];
-  a = __lwbrx(&va, 0);
+  a.v = __lwbrx(&va, 0);
+  ya = *(f32*)&a.v;
   vb = data[0];
-  ya = *(f32*)&a;
   b = __lwbrx(&vb, 0);
   M2C_FIELD(obj, f32*, 0xAC) = M2C_FIELD(arg0, f32*, 0x30);
   M2C_FIELD(obj, f32*, 0xB0) = *(f32*)&b;
