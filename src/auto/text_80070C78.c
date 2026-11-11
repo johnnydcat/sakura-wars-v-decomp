@@ -18,9 +18,8 @@ static V3_80070C78 lbl_803E7EF8 = { 1, 2, 3 };
 static V3_80070C78 lbl_803E7F04 = { 1, 2, 3 };
 extern const V3_80070C78 lbl_803C9750;
 #pragma global_optimizer on
-#pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void fn_80070C78(void) {
+void fn_80070C78(void) {
  lbl_803E7C98.e[0].v = lbl_803E7EB0;
  lbl_803E7C98.e[1].v = lbl_803E7EBC;
  lbl_803E7C98.e[2].v = lbl_803E7EC8;
@@ -33,5 +32,4 @@ extern "C" void fn_80070C78(void) {
  lbl_803E7D98.e[2].v = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
 #pragma global_optimizer reset
