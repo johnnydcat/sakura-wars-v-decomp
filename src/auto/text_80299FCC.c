@@ -119,16 +119,6 @@ struct RangeLock354 {
 RangeLock354() { fn_803519D0(fn_802A7B20()+0x354); }
 ~RangeLock354() { fn_80351AB0(fn_802A7B20()+0x354); }
 };
-static inline NotifyList *GetRangeListInit(void) {
-RangeInterruptGuard guard;
-if(lbl_80570188==0){
-NotifyList *list=(NotifyList*)lbl_8048BF24;
-InitRangeList(list);
-__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
-lbl_80570188=1;
-}
-return (NotifyList*)lbl_8048BF24;
-}
 static inline RangeNode *RangeBegin() { return (RangeNode*)GetRangeList()->next; }
 static inline RangeNode *RangeEnd() { return (RangeNode*)&GetRangeList()->next; }
 #pragma cplusplus reset
