@@ -25646,7 +25646,6 @@ void fn_8025C00C(void) {
     s16 *q;
     u16 v0, v1;
     s32 i, j, m;
-    s32 t0, t1;
 
     for (i = 0; i < 24; i++) *p++ = 0x7F;
     for (i = 16; i >= 11; i--) {
@@ -25673,10 +25672,10 @@ void fn_8025C00C(void) {
     q = lbl_804729B0;
     for (i = 0; i < 2; i++) *q++ = 0x7F;
     m = 4;
-    t0 = m | 0x700; t1 = (u8)-m | 0x700;
-    for (j = 0; j < 16; j++) p[j] = t0;
+    v0 = m | 0x700; v1 = (u8)-m | 0x700;
+    for (j = 0; j < 16; j++) p[j] = v0;
     p += 16;
-    for (j = 0; j < 16; j++) p[j] = t1;
+    for (j = 0; j < 16; j++) p[j] = v1;
     p += 16;
     for (i = 3; i >= 3; i--) {
         v0 = i | 0x500; v1 = (u8)-i | 0x500;
@@ -38613,8 +38612,8 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
+    struct CriSlot8027E92C { void *p; };
 
-    struct Link { void *p; } link;
     M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
     M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
     M2C_FIELD(arg0, s32 *, 0xDA0) = 0;
@@ -38781,7 +38780,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x274) = 0;
     M2C_FIELD(arg1, s32 *, 0x278) = 0;
     M2C_FIELD(arg1, s32 *, 0x27C) = 0;
-    M2C_FIELD(arg1, void **, 0x2AC) = 0;
+    ((struct CriSlot8027E92C *) ((u8 *) arg1 + 0x2AC))->p = NULL;
     M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
     M2C_FIELD(arg1, s32 *, 0x2EC) = 0;
@@ -38806,8 +38805,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    link = *(struct Link*)((u8*)arg1+0x2AC);
-    M2C_FIELD(arg1, void **, 0x2D8) = link.p;
+    *(struct CriSlot8027E92C *) ((u8 *) arg1 + 0x2D8) = *(struct CriSlot8027E92C *) ((u8 *) arg1 + 0x2AC);
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;
@@ -38827,6 +38825,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma optimization_level reset
 #pragma opt_propagation reset
 #pragma global_optimizer reset
+#pragma opt_common_subs reset
 void fn_8027ECB0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
