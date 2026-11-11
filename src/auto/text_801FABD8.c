@@ -3,6 +3,7 @@
 #include "common.h"
 typedef struct InitWords801FABD8 { u32 words[3]; } InitWords801FABD8;
 typedef struct SrcTriple801FABD8 { u32 fn, arg, unk; } SrcTriple801FABD8;
+typedef struct InitRef801FABD8 { SrcTriple801FABD8 *p; } InitRef801FABD8;
 typedef struct DstTriple801FABD8 { u32 fn, arg, unk, pad[4]; } DstTriple801FABD8;
 extern u8 lbl_80409770[];
 #pragma push
@@ -11,7 +12,9 @@ class InitOwner801FABD8;
 typedef void (InitOwner801FABD8::*InitMember801FABD8)();
 #pragma pop
 
+#pragma push
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 void fn_801FABD8(void) {
  extern u8 lbl_80409770[];
  M2C_FIELD(lbl_80409770+8,u32*,0)=M2C_FIELD(lbl_80409770+1000,u32*,0);
@@ -114,4 +117,4 @@ void fn_801FABD8(void) {
  M2C_FIELD(lbl_80409770+904,u32*,4)=M2C_FIELD(lbl_80409770+1384,u32*,4);
  M2C_FIELD(lbl_80409770+904,u32*,8)=M2C_FIELD(lbl_80409770+1384,u32*,8);
 }
-#pragma use_lmw_stmw reset
+#pragma pop
