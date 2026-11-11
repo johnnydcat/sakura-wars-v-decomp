@@ -345,6 +345,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     Quad32 *def;
     f32 v0, v1, v2, v3, v4, v5, v6, v7;
     s32 i;
+    struct { u32 value; } offset;
 
     if (arg0->unk4 != NULL && arg1 <= arg0->unk0) {
         if (lbl_804E7390[0] == 0) {
@@ -367,11 +368,11 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
         v2 = lbl_804E7398->v[2].y;
         v1 = lbl_804E7398->v[3].x;
         v0 = lbl_804E7398->v[3].y;
-        for (i = arg0->unk1; i < arg1; i++) {
-            SetPair8032(&arg0->unk4[i].v[0].x, v7, v6);
-            SetPair8032(&arg0->unk4[i].v[1].x, v5, v4);
-            SetPair8032(&arg0->unk4[i].v[2].x, v3, v2);
-            SetPair8032(&arg0->unk4[i].v[3].x, v1, v0);
+        for (i = arg0->unk1, offset.value = i * 32; i < arg1; i++, offset.value += 32) {
+            SetPair8032(&((Quad32 *)((u8 *)arg0->unk4 + offset.value))->v[0].x, v7, v6);
+            SetPair8032(&((Quad32 *)((u8 *)arg0->unk4 + offset.value))->v[1].x, v5, v4);
+            SetPair8032(&((Quad32 *)((u8 *)arg0->unk4 + offset.value))->v[2].x, v3, v2);
+            SetPair8032(&((Quad32 *)((u8 *)arg0->unk4 + offset.value))->v[3].x, v1, v0);
         }
         arg0->unk1 = arg1;
     }
@@ -1519,26 +1520,26 @@ extern "C" void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, 
     u32 temp_r0_7;
     u32 temp_r11;
     u32 temp_r3_2;
-    u32 temp_r3_3;
+    struct { u32 value; } temp_r3_3;
     u32 temp_r4;
     u32 temp_r5_2;
     u32 temp_r5_3;
     u32 temp_r5_5;
-    u32 temp_r6_2;
+    struct { u32 value; } temp_r6_2;
     u32 temp_r7;
     u32 temp_r7_3;
     u32 temp_r9;
     u32 temp_r9_2;
     u32 var_ctr;
     u32 var_ctr_3;
-    u32 var_r4;
-    u32 var_r7;
+    struct { u32 value; } var_r4;
+    struct { u32 value; } var_r7;
     u8 *temp_r4_3;
     u8 *temp_r4_5;
     u8 *temp_r6_4;
     u8 *temp_r6_6;
-    u8 *temp_r8;
-    u8 *temp_r8_2;
+    struct { u8 * value; } temp_r8;
+    struct { u8 * value; } temp_r8_2;
     u8 *var_r3;
     u8 *var_r5;
     u8 *var_r9;
@@ -1557,7 +1558,7 @@ extern "C" void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, 
         temp_r3 = fn_803427D0(lbl_804E73B8[0], (temp_r6 + temp_r5) + (((u8)arg4 << 4) + (((arg_sp14 + arg_spC) + (arg6 + arg3)) + (arg_sp10 + (arg5 + arg_sp8))) * 4));
         M2C_FIELD(arg0, u32 *, 0x58) = temp_r3;
         if (temp_r3 != 0) {
-            var_r7 = 0;
+            var_r7.value = 0;
             ((BitObj *)arg0)->unk4C_0 = arg1;
 ((BitObj *)arg0)->unk4C_4 = arg2;
 ((BitObj *)arg0)->unk4C_8 = arg3;
@@ -1572,21 +1573,21 @@ extern "C" void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, 
 temp_r0_2 = M2C_FIELD(arg0, volatile u32 *, 0x4C);
             ((BitObj *)((u8 *)arg0+4))->unk4C_4 = ((BitObj *)arg0)->unk4C_4;
 temp_r4=M2C_FIELD(arg0,volatile u32 *,0x50);
-            temp_r6_2 = (temp_r4 >> 0x18U) & 0xF;
-            temp_r8 = (u8 *)(temp_r3 + ((temp_r0_2 >> 0x17U) & 0x1E0));
-            for (var_r7=0; var_r7<temp_r6_2; ++var_r7) {
-                Transform32 *p=(Transform32 *)temp_r8+var_r7;
+            temp_r6_2.value = (temp_r4 >> 0x18U) & 0xF;
+            temp_r8.value = (u8 *)(temp_r3 + ((temp_r0_2 >> 0x17U) & 0x1E0));
+            for (var_r7.value=0; var_r7.value<temp_r6_2.value; ++var_r7.value) {
+                Transform32 *p=(Transform32 *)(temp_r8.value+var_r7.value*sizeof(Transform32));
                 f32 value[4]={lbl_803D8460[0],lbl_803D8460[0],lbl_803D8464[0],lbl_803D8464[0]};
 p->x=value[0]; p->y=value[1]; p->angle=lbl_803D8460[0]; p->sx=value[2]; p->sy=value[3];
             }
             temp_r11 = M2C_FIELD(arg0, volatile u32 *, 0x4C);
-            var_r4 = 0;
+            var_r4.value = 0;
             ((BitObj *)((u8 *)arg0+4))->unk4C_12 = ((BitObj *)arg0)->unk4C_12;
 temp_r3_2=M2C_FIELD(arg0,volatile u32 *,0x50);
-            temp_r3_3 = (temp_r3_2 >> 0x12U) & 3;
-            temp_r8_2 = (u8 *)(((temp_r11 >> 0xCU) & 4) + ((temp_r11 >> 5U) & 4) + (((temp_r11 >> 4U) & 4) + ((temp_r11 >> 6U) & 4)) + ((((temp_r11 >> 0x18U) & 0xF) * 0x14) + (((temp_r11 >> 0x12U) & 0x3C) + ((temp_r11 >> 0x17U) & 0x1E0))) + (M2C_FIELD(arg0, u32 *, 0x58) + (((temp_r11 >> 0xDU) & 0x1C) + ((temp_r11 >> 3U) & 4))));
-            for (var_r4=0; var_r4<temp_r3_3; ++var_r4) {
-                Transform32 *p=(Transform32 *)temp_r8_2+var_r4;
+            temp_r3_3.value = (temp_r3_2 >> 0x12U) & 3;
+            temp_r8_2.value = (u8 *)(((temp_r11 >> 0xCU) & 4) + ((temp_r11 >> 5U) & 4) + (((temp_r11 >> 4U) & 4) + ((temp_r11 >> 6U) & 4)) + ((((temp_r11 >> 0x18U) & 0xF) * 0x14) + (((temp_r11 >> 0x12U) & 0x3C) + ((temp_r11 >> 0x17U) & 0x1E0))) + (M2C_FIELD(arg0, u32 *, 0x58) + (((temp_r11 >> 0xDU) & 0x1C) + ((temp_r11 >> 3U) & 4))));
+            for (var_r4.value=0; var_r4.value<temp_r3_3.value; ++var_r4.value) {
+                Transform32 *p=(Transform32 *)(temp_r8_2.value+var_r4.value*sizeof(Transform32));
                 f32 value[4]={lbl_803D8460[0],lbl_803D8460[0],lbl_803D8464[0],lbl_803D8464[0]};
 p->x=value[0]; p->y=value[1]; p->angle=lbl_803D8460[0]; p->sx=value[2]; p->sy=value[3];
             }
