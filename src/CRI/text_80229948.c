@@ -1,5 +1,14 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline void CriResetBlockE92C(void *p) {
+    s32 *words = (s32*)p;
+    words[0]=0; words[1]=0; words[2]=0; words[3]=0;
+    words[4]=0; words[5]=0; words[6]=0; words[7]=0;
+    ((s16*)p)[16]=0; ((s16*)p)[17]=0;
+}
+#pragma pop
 typedef struct HookOwner57B40 { s32 address; } HookOwner57B40;
 typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
@@ -10879,8 +10888,8 @@ extern s32 lbl_80454E30[];extern const u8 lbl_803CC7D0[];
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);M2C_UNK memcpy(void*,const void*,u32);
 void fn_80249918(void*,s32,void*);void fn_80249940(s32,s32,s32,...);
 s8 path[0x12C],file[0x12C];u8 *base=(u8*)lbl_80454E30;
-s8 *name; s8 *arg0=(s8*)a0;u8 *found,*entry,*entry2;u32 i,j;s32 len,len2,ret;s8 *lookup;
-void (*cb)(s32,const u8*,s32);s32 (*query)(s32,s32,s32,s32);s32 (*open)(s8*);
+s8 *name; s8 *arg0=(s8*)a0;u8 *found,*entry,*entry2;u32 i,j;s32 len,len2,ret;
+void (*cb)(s32,const u8*,s32);s32 (*query)(s32,s32,s32,s32);s32 (*open)(s8*);s8 *lookup;
 if(!arg0){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x2ED,0);return 0;}
 fn_8023DCEC(path,file,arg0);
 if(!file[0]){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x2ED,0);return 0;}
@@ -25523,12 +25532,31 @@ s32 v,i;
 s32 j,k;
 s16 *q;
 s16 *p=(s16*)lbl_80472E80;
-for(i=0;i<8;i++) *p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
 *p++=0x23B;
-for(i=0;i<6;i++) *p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
 *p++=0x22B;
-for(i=0;i<8;i++) *p++=0x240;
-for(k=0x210;k>0x150;k-=16) { s32 o=k|11; *p++=o; }
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+*p++=0x240;
+for(k=0x210;k>=0x160;k-=16) *p++=k|11;
 *p++=0x15a; *p++=0x15a;
 *p++=0x14a; *p++=0x14a;
 *p++=0x13a; *p++=0x13a;
@@ -38586,6 +38614,7 @@ s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
 
+    struct Link { void *p; } link;
     M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
     M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
     M2C_FIELD(arg0, s32 *, 0xDA0) = 0;
@@ -38777,7 +38806,8 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    M2C_FIELD(arg1, void **, 0x2D8) = M2C_FIELD(arg1, void **, 0x2AC);
+    link = *(struct Link*)((u8*)arg1+0x2AC);
+    M2C_FIELD(arg1, void **, 0x2D8) = link.p;
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;
