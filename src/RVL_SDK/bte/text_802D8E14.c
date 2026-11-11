@@ -31,7 +31,7 @@ typedef s32 Arg6508L;
 typedef struct Bte8ED8Sec { u8 pad[0x191C]; void (*cb)(void *, void *, void *, s32); u8 pad1920[0x1C]; u8 timer[0x10]; s32 active; u8 pad1950[4]; u8 addr[6]; } Bte8ED8Sec;
 typedef u8 *Arg6508P;
 typedef u8 *Arg802EA2AC;
-typedef u8 Arg802EBD54;
+typedef s32 Arg802EBD54;
 
 
 
@@ -2615,6 +2615,8 @@ static inline u8 *BteEvtName802DD51C(u16 evt) {
     }
 }
 #pragma optimization_level 4
+#pragma push
+#pragma opt_propagation off
 void fn_802DD51C(void *arg0,void *arg1) {
 extern u8 lbl_8041ABA8[],lbl_804D8CA8[];
 extern s8 lbl_80570448;
@@ -2682,6 +2684,7 @@ M2C_FIELD(lbl_804D8CA8,void (**)(u32,void*),0x224)(M2C_FIELD(arg0,u16*,0x10),ev)
 M2C_FIELD(arg0,u16*,0x10)=0;
 fn_802D9560(&packet);
 }
+#pragma pop
 #pragma pop
 
 #pragma push
@@ -6482,7 +6485,6 @@ void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
     u8 *p = fn_802E0ED0(arg0);
     u8 r;
     u32 *q;
-    u8 zero = 0;
 
     if (!p) {
         if (lbl_804D8ED8[0x27c0] >= 2U) {
@@ -6501,12 +6503,12 @@ void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
             M2C_FIELD(p, u32 *, 0x14) = M2C_FIELD(arg2, u32 *, 4);
         }
         if (p[0x7f] == 4) {
-            p[0x7f] = zero;
-            if (arg1 != zero) {
+            p[0x7f] = 0;
+            if (arg1 != 0) {
                 if (M2C_FIELD(p, u32 *, 4) != 0) {
                     if (p[0x80]) {
                         q = M2C_FIELD(p, u32 **, 0);
-                        if (q != 0 && q[0] == 3) q[1] = zero;
+                        if (q != 0 && q[0] == 3) q[1] = 0;
                     }
                     ((void (*)(void *, u32, s32))M2C_FIELD(p, u32 *, 4))(arg0, M2C_FIELD(p, u32 *, 8), arg1);
                     M2C_FIELD(p, u32 *, 4) = 0;
@@ -6516,7 +6518,7 @@ void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
                 if (r != 1 && M2C_FIELD(p, u32 *, 4) != 0) {
                     if (p[0x80]) {
                         q = M2C_FIELD(p, u32 **, 0);
-                        if (q != 0 && q[0] == 3) q[1] = zero;
+                        if (q != 0 && q[0] == 3) q[1] = 0;
                     }
                     ((void (*)(void *, u32, u8))M2C_FIELD(p, u32 *, 4))(arg0, M2C_FIELD(p, u32 *, 8), r);
                     M2C_FIELD(p, u32 *, 4) = 0;
@@ -7606,10 +7608,7 @@ fn_802E96E8(0);
 }
 
 #pragma global_optimizer off
-#pragma push
-#pragma global_optimizer off
-#pragma opt_common_subs on
-#pragma opt_propagation on
+#pragma opt_lifetimes off
 void fn_802E9E2C(u16 arg0,u8 arg1,void *arg2) {
 void fn_802DFD90(u8,void *,u8);
 void fn_802E7508(s32,s32,s32);
@@ -7645,9 +7644,9 @@ c80b:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 c405:
 if(p){
 p++;
-invalid=(u16)0xFFFF;
 pbda=address.bytes+5;
 for(ijk=0;ijk<6;ijk++)*pbda--=*p++;
+invalid=(u16)0xFFFF;
 ((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address.bytes,invalid,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address.bytes);
 }return;
 c428:
@@ -7659,7 +7658,6 @@ fn_802E58C0(arg1,0,handle,params);
 other:if((arg0&0xFC00)==0xFC00)((void (*)(void *,u16,s32))fn_802E2338)(p,arg0,1);
 }
 }
-#pragma pop
 #pragma push
 #pragma global_optimizer on
 #pragma scheduling 604
@@ -7880,8 +7878,8 @@ M2C_UNK fn_802D5CB0(s32); void *fn_802D6360(void *); void fn_802F1280(u32); s32 
 extern u8 lbl_804DB6A0[];
 u8 *p=BteFindChannel802EAE3C(arg0); u16 id; u8 i; u8 *q; void (*cb)(u16,s32);
 if(!p) return;
-if(arg1==0 && p[0]==2) {
-p+=0x24; p[-0x24]=3; fn_802F16D4(arg0,p);
+if(!arg1) if(p[0]==2) {
+p[0]=3; fn_802F16D4(arg0,p+0x24);
 return;
 }
 cb=(void (*)(u16,s32))M2C_FIELD(p,void**,0x20);
@@ -8023,9 +8021,9 @@ if(ev<3) { if((s32)(u16)ev>=2) goto c2; goto end; }
 if((s32)(u16)ev>=5) goto end;
 goto c4;
 c2:
-data=&event;
 event.value=M2C_FIELD(arg1,u8 *,1);
 event.status=M2C_FIELD(arg1,u8 *,0)==0?0:0x114;
+data=&event;
 if(lbl_804DB6A0[0x28]>=4U) fn_802D87C0((void*)0xE0003,"   GAP Inquiry Complete Event (Status 0x%04x, Result(s) %d)",event.status,event.value);
 goto end;
 c3:
@@ -8281,7 +8279,7 @@ s32 fn_802EBCB4(u8 *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommand
 #pragma scheduling 7400
 #pragma scheduling 7450
 #pragma scheduling 7450
-s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
+s32 fn_802EBD54(void *arg0, Arg802EBD54 len, void *arg2) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     BteCommandHeader *p;
