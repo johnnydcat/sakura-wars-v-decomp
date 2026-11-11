@@ -3262,6 +3262,7 @@ node=M2C_FIELD(arg0,void***,0x60)[5];
 M2C_FIELD(node,u32*,0xF0)&=~0x8000;
 }
 }
+#pragma scheduling reset
 #pragma cplusplus reset
 
 #pragma cplusplus off
