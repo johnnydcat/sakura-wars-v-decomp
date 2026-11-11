@@ -7836,7 +7836,6 @@ t[36]=(void *)fn_802EA91C;t[37]=(void *)fn_802EAA58;t[38]=(void *)fn_802EAC44;
 t[39]=0;t[40]=0;t[41]=(void *)fn_802EAE3C;t[42]=(void *)fn_802EAF4C;
 }
 #pragma pop
-#pragma scheduling reset
 
 #pragma global_optimizer off
 #pragma optimization_level 3
