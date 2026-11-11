@@ -21185,7 +21185,7 @@ M2C_UNK fn_8024E658(s32,...);
 s32 fn_8027F204(void *,s32 *,s32 *);
 extern const char lbl_803D0998[1720];
 *arg1=0; *arg2=1;
-if((arg0 == NULL ? (s32)arg0 : M2C_FIELD(arg0,s32 *,0))!=1) { fn_8024E658((s32)(lbl_803D0998+0x40D)); return; }
+if((arg0 == NULL ? *arg1 : M2C_FIELD(arg0,s32 *,0))!=1) { fn_8024E658((s32)(lbl_803D0998+0x40D)); return; }
 if(M2C_FIELD(arg0,void **,0x58)) {
 if(fn_8027F204(M2C_FIELD(arg0,void **,0x58),arg1,arg2)) {
 fn_80251E60(-0x135);
@@ -31728,8 +31728,7 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
 
-    arg1 = arg2;
-    return (((s64) carry + arg0) << 32) | arg1;
+    return (((s64) carry + arg0) << 32) | arg2;
 }
 #pragma opt_lifetimes reset
 
@@ -39009,11 +39008,12 @@ s32 fn_8027F204(void *arg0, s32 *arg1, s32 *arg2)
   s32 fn_80272D98();
   s32 fn_802865DC(s32, s32, s32);
   s32 value;
-  s32 *sub;
+  struct { s32 *p; } sub;
   if (fn_80272D98() != 0)
   {
     return fn_80272BE8(0, 0xFF000121);
   }
+  sub.p = (s32 *) (((char *) arg0) + 0xEB0);
   *arg1 = M2C_FIELD(arg0, s32 *, 0x1028);
   value = M2C_FIELD(arg0, s32 *, 0x102C);
   *arg2 = value;
@@ -39024,12 +39024,11 @@ s32 fn_8027F204(void *arg0, s32 *arg1, s32 *arg2)
   if (value == (M2C_FIELD(arg0, s32 *, 0xEE0)))
   {
     *arg1 += M2C_FIELD(arg0, s32 *, 0xEDC);
-    sub = (s32 *) (((char *) arg0) + 0xEB0);
   }
   else
-    if (sub[0] != 0)
+    if (sub.p[0] != 0)
   {
-    *arg1 += fn_802865DC(sub[9], value, sub[10]);
+    *arg1 += fn_802865DC(sub.p[9], value, sub.p[10]);
   }
   return 0;
 }
