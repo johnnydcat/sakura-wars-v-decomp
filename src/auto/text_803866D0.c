@@ -16199,7 +16199,7 @@ fn_803A5854(arg0);
 #pragma pop
 
 s32 fn_803A667C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_803A6394(s32, s32, s32);
+
     
 
     if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
