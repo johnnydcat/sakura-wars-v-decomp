@@ -18105,7 +18105,3 @@ extern u8 lbl_804E8080[128];
 u8 lbl_804F7600[4608];
 u8 lbl_804F8800[4608];
 u8 lbl_804F9A00[3456];
-typedef struct NandUsageCounts {
-    unsigned int blocks;
-    unsigned int files;
-} NandUsageCounts;
