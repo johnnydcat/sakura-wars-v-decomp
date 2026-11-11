@@ -4244,20 +4244,28 @@ case 3: ((SoundIface*)((u8*)arg0+0x34))->play(107); break;
 case 4: ((SoundIface*)((u8*)arg0+0x34))->play(109); break;
 }
 }
+#pragma optimization_level 4
+#pragma global_optimizer on
 #pragma cplusplus on
-#pragma optimization_level 3
-#pragma opt_lifetimes off
 extern "C" Ret80153488 fn_80153488(void *arg0, s32 arg1) {
-switch(arg1) {
-case 0: return ((SoundIface*)((u8*)arg0+0x34))->play(102);
-case 1: return ((SoundIface*)((u8*)arg0+0x34))->play(104);
-case 2: return ((SoundIface*)((u8*)arg0+0x34))->play(106);
-case 3: return ((SoundIface*)((u8*)arg0+0x34))->play(108);
-case 4: return ((SoundIface*)((u8*)arg0+0x34))->play(110);
+    switch (arg1) {
+    case 0:
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
+        return;
+    case 1:
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
+        return;
+    case 2:
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
+        return;
+    case 3:
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
+        return;
+    case 4:
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
+        return;
+    }
 }
-}
-#pragma opt_lifetimes reset
-#pragma optimization_level reset
 #pragma cplusplus off
 #pragma cplusplus off
 
