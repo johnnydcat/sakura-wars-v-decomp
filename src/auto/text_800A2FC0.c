@@ -376,6 +376,7 @@ static inline void releaseRef(void **slot) {
 #pragma pop
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
 typedef struct Rotation4AA110 { s32 x,y,z,w; } Rotation4AA110;
+typedef struct Rot30AA110 { f32 x,y,z,w; u32 a,b,c,d; f32 e,f,g,h; } Rot30AA110;
 
 typedef struct ItemTable803BB5B8 { s32 unk0; u8 *tbl; s32 count; } ItemTable803BB5B8;
 static inline s32 ValidateLanguage(void *obj,s32 n,const char *text) {
