@@ -1482,7 +1482,7 @@ void fn_802DA750(void) {
   fn_802DA5B0(M2C_FIELD(lbl_804D8AF8,s32*,4)+2);
   return;
  }
- M2C_FIELD((unsigned short)lbl_804D8AF8,s32*,8)=0;
+ M2C_FIELD(lbl_804D8AF8,s32*,8)=0;
  p=fn_802D5A20(0x110);
  if(p) {
   *p=0x207;
@@ -7782,7 +7782,7 @@ p=req.data; memset(p,0,0xFA); req.data[0]=15; req.data[1]=1; ((u8*)req.data)[8]=
 if(fn_802FDCD0(p,&handle)!=0){handle=0;return 0;}
 }
 fn_802FED40(handle,5,1,&mode); cfg[0]=0;cfg[1]=1;
-((void (*)(s32,s32,s32,s32,void *))fn_802FE9A8)(handle,(u16)(0x8000 + cfg[1]),1,2,cfg);
+((void (*)(s32,s32,s32,s32,void *))fn_802FE9A8)(handle,(u16)(0x8001 + cfg[0]),1,2,cfg);
 return 1;
 }
 #pragma pop
@@ -8193,6 +8193,7 @@ s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
 #pragma scheduling reset
 #pragma opt_lifetimes reset
 #pragma push
+#pragma global_optimizer off
 #pragma opt_lifetimes off
 #pragma scheduling 604
 u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
@@ -8354,13 +8355,14 @@ s32 fn_802EC0E4(BteHandleC0E4 a,s8 b){
 #pragma optimization_level 1
 s32 fn_802EC170(u8 *arg0,s32 arg1,s32 arg2,u32 arg3) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- BteCommandHeader *p;
+ u8 *p; u16 *h;
  p=fn_802D5BC0(2);
  if((s32)p==0)return 0;
- p->len=13;p->offset=0;
- p->data[0]=0x19;p->data[1]=4;p->data[2]=10;
- p->data[3]=arg0[5];p->data[4]=arg0[4];p->data[5]=arg0[3];p->data[6]=arg0[2];p->data[7]=arg0[1];p->data[8]=arg0[0];
- p->data[9]=arg1;p->data[10]=arg2;p->data[11]=arg3;p->data[12]=arg3>>8;
+ h=(u16*)(p+2);
+ h[0]=13;h[1]=0;
+ p[8]=0x19;p[9]=4;p[10]=10;
+ p[11]=arg0[5];p[12]=arg0[4];p[13]=arg0[3];p[14]=arg0[2];p[15]=arg0[1];p[16]=arg0[0];
+ p[17]=arg1;p[18]=arg2;p[19]=arg3;p[20]=arg3>>8;
  fn_802E96E8(p);return 1;
 }
 #pragma optimization_level reset
@@ -16174,8 +16176,8 @@ return 0;
 #pragma opt_common_subs off
 #pragma opt_pointer_aliasing off
 u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
- u16 i;u8 *length;s32 j;
- *out++=0x35; length=out++;
+ u16 i;u8 *length;u8 *p;s32 j;
+ p=out; out=p+1; length=out++; *p=0x35;
  for(i=0;i<count;i++,entry+=0x14){
  if(M2C_FIELD(entry,u16*,0)==2){out[0]=0x19;out[1]=M2C_FIELD(entry,u16*,4)>>8;out[2]=M2C_FIELD(entry,u16*,4);out+=3;}
  else if(M2C_FIELD(entry,u16*,0)==4){out[0]=0x1A;out[1]=M2C_FIELD(entry,u32*,4)>>24;out[2]=M2C_FIELD(entry,u32*,4)>>16;out[3]=M2C_FIELD(entry,u32*,4)>>8;out[4]=M2C_FIELD(entry,u32*,4);out+=5;}
