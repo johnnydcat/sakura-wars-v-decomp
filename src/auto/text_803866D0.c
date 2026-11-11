@@ -1,5 +1,10 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 SwapRenderScale80388A78(f32 *p, f32 value) { f32 old = p[16]; p[16] = value; return old; }
+#pragma pop
 typedef const void *Arg8038CDD8;
 extern s32 lbl_8056E020[];
 extern u8 lbl_8056E4A0[];
@@ -10244,9 +10249,8 @@ M2C_UNK fn_8039B318(void) {
     static u8 s4[0xC0];
     static u8 s5[0x40];
 
-    s32 *state = s0;
-    if (state[0x2C] != 0) {
-        fn_8039BBA8(state);
+    if (s0[0x2C] != 0) {
+        fn_8039BBA8(s0);
     }
     if (fn_8039B2F8(0x10) == 0) {
         fn_8039B2E4(0x10);
@@ -13761,7 +13765,7 @@ void fn_803A15F8(void *arg0) {
 #pragma opt_propagation off
 s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  s32 fn_8039B1D0(s32 *); u8 *fn_8039B1D8(u8 *); void fn_8039AFEC(u8 *, s32); void fn_80382D68(s32,s32);
- u8 *header; u8 *data; u32 x; f32 y; u64 *p;
+ u8 *header; u8 *data; u32 x; f32 y; struct { u64 *v; } ptr;
  arg0[1]=0;
  if(fn_8039B1D0((s32 *)arg1)==0x48434D54) {
  header=fn_8039B1D8(arg1);
@@ -13770,7 +13774,7 @@ s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  if(!(M2C_FIELD(header,u16 *,12)&0x100)) fn_8039AFEC(header,1);
  x=M2C_FIELD(data,u32 *,0); M2C_FIELD(data,u32 *,0)=__lwbrx(&x,0);
  y=M2C_FIELD(data,f32 *,4); M2C_FIELD(data,u32 *,4)=__lwbrx(&y,0);
- p=M2C_FIELD(data,u64 **,8); if(p) *p=SwapU64Local(*(const u64 *)p);
+ ptr.v=M2C_FIELD(data,u64 **,8); if(ptr.v) *ptr.v=SwapU64Local(*ptr.v);
  arg0[0]=(u32)data; arg0[1]=(u32)arg1; return 1;
  }}
  fn_80382D68(3,11); return 0;
