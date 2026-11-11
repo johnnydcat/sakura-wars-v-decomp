@@ -24346,7 +24346,6 @@ extern "C" void fn_801B3BDC(void *arg0) {
 extern "C" void fn_801B3080(void *,f32);
 extern "C" s32 fn_8001B544(void *);
 #pragma cplusplus on
-#pragma opt_lifetimes off
 extern "C" void fn_801B3C70(void *arg0,s32 arg1) {
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
