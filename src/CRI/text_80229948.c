@@ -10298,7 +10298,8 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- return (self[0x349]=1, M2C_FIELD(self,s32 *,0x34C)=0, 0);
+ M2C_FIELD(self,s32 *,0x34C)=(self[0x349]=1,0);
+ return 0;
 }
 #pragma pop
 
@@ -14676,7 +14677,6 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
-    s32 *counts;
 
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
@@ -14684,13 +14684,7 @@ void fn_80245CF0(void) {
         memset(&state->callbacks[1], 0, 8);
         memset(&state->extra[0], 0, 8);
         memset(&state->extra[1], 0, 8);
-        counts = state->counts;
-        counts[0] = 0;
-        counts[1] = 0;
-        counts[2] = 0;
-        counts[3] = 0;
-        counts[4] = 0;
-        counts[5] = 0;
+        ClearHookCounts80245CF0(state->counts);
         state->unk3F8 = 0;
     }
     state->unk0++;
@@ -39283,18 +39277,15 @@ void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
 #pragma push
 #pragma optimization_level 2
 void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
- s32 sub; s32 b; s32 a; s32 secs; s32 hours; s32 mins; s32 ticks; s32 ms;
- ms=1000; ms/=arg4;
- mins=M2C_FIELD(arg1,s32*,0xC);
- hours=M2C_FIELD(arg1,s32*,8);
- secs=M2C_FIELD(arg1,s32*,0x10);
- a=M2C_FIELD(arg1,s32*,0x14);
- b=M2C_FIELD(arg1,s32*,0x18);
- ticks=arg0/arg4;
- sub=M2C_FIELD(arg1,s16*,0x1E);
- a=a+b; mins=mins*60; hours=hours*3600;
- *arg2=sub*(ms/2)+(ticks*(hours+(u32)(secs+mins))+a*ms);
- *arg3=ticks;
+ s32 a, t, u, ticks, sum;
+ a = 1000;
+ a /= arg4;
+ ticks = arg0 / arg4;
+ t = ticks * ((M2C_FIELD(arg1,s32 *,0xC)*60 + M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600);
+ sum = M2C_FIELD(arg1,s32 *,0x14) + M2C_FIELD(arg1,s32 *,0x18);
+ u = sum * a;
+ *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(a/2) + (t + u);
+ *arg3 = ticks;
 }
 #pragma pop
 #pragma opt_lifetimes reset
