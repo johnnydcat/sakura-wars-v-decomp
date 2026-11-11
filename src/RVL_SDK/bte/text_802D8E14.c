@@ -94,6 +94,7 @@ extern u8 lbl_8041D5C0[];
 
 static inline void BteWriteDeviceIdU16(u8 **p, const u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
 static inline void BteWriteDeviceIdU16v(u8 **p, const volatile u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
+static inline void BteWriteDeviceIdU16m(u8 **p, const u16 *v) { *(*p)++=*v>>8; *(*p)++=*(const volatile u16*)v; }
 static inline void BteStartCallbackTimer(void *timer, s16 event, void (*callback)(void), s32 timeout) {
 void fn_802D8D90(void*,s16,s32);
 M2C_FIELD(timer,void(**)(void),0x10)=callback;
@@ -11863,6 +11864,8 @@ lbl_804DBFA0[0]=0;
 #pragma global_optimizer off
 #pragma global_optimizer off
 #pragma opt_lifetimes off
+#pragma global_optimizer off
+#pragma global_optimizer off
 void fn_802F442C(void *arg0) {
  M2C_UNK fn_802D5CB0(s32);
  M2C_UNK fn_802D60E0(void *,void *);
@@ -11936,9 +11939,8 @@ void fn_802F442C(void *arg0) {
   return;
  }
  if(type==2U) {
-  offset=M2C_FIELD(arg0,u16*,4);
   channel=p[0x10]+(p[0x11]<<8);
-  M2C_FIELD(arg0,u16*,4)=offset+2;
+  M2C_FIELD(arg0,u16*,4)+=2;
   M2C_FIELD(arg0,u16*,2)=(u16)(len-4)-2;
   if(lbl_804DBFA0[0]>=5U) fn_802D87A0((void*)0x80004,str+0xe0,channel);
   fn_802D5CB0((s32)arg0);
