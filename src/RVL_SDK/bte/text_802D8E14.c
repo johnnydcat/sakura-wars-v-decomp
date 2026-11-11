@@ -6420,7 +6420,7 @@ return found;
 #pragma push
 #pragma peephole on
 #pragma global_optimizer on
-#pragma scheduling 604
+#pragma scheduling smart
 void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
     M2C_UNK fn_802D8E00(void *);
     s32 fn_802EBD54(void *, u8, void *);
@@ -12159,26 +12159,26 @@ u8 fn_802F5634(void) { return lbl_804DBFA0[1]; }
 void *fn_802F5644(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
  void *fn_802D5BC0(s32);
  void *p;
-struct {s32 v;} payload, length, handle;
+s32 payload, length, handle;
  p=fn_802D5BC0(2);
  if(!p)return 0;
- handle.v=arg0|0x2000;
- length.v=arg1+8;
- payload.v=arg1+4;
+ handle=arg0|0x2000;
+ length=arg1+8;
+ payload=arg1+4;
  M2C_FIELD(p,u16*,4)=0;
  M2C_FIELD(p,u16*,2)=arg1+12;
- M2C_FIELD(p,u8*,8)=handle.v;
- M2C_FIELD(p,u8*,9)=handle.v>>8;
- M2C_FIELD(p,u8*,10)=length.v;
- M2C_FIELD(p,u8*,11)=length.v>>8;
- M2C_FIELD(p,u8*,12)=payload.v;
- M2C_FIELD(p,u8*,13)=payload.v>>8;
+ M2C_FIELD(p,u8*,8)=handle;
+ M2C_FIELD(p,u8*,9)=handle>>8;
+ M2C_FIELD(p,u8*,10)=length;
+ M2C_FIELD(p,u8*,11)=length>>8;
+ M2C_FIELD(p,u8*,12)=payload;
+ M2C_FIELD(p,u8*,13)=payload>>8;
  M2C_FIELD(p,u8*,14)=1;
  M2C_FIELD(p,u8*,15)=0;
  M2C_FIELD(p,u8*,16)=arg2;
  M2C_FIELD(p,u8*,17)=arg3;
  M2C_FIELD(p,u8*,18)=arg1;
- M2C_FIELD(p,u8*,19)=(u16)arg1>>8;
+ M2C_FIELD(p,u8*,19)=((u32)arg1>>8)&0xff;
  return p;
 }
 #pragma scheduling reset
@@ -15189,16 +15189,16 @@ M2C_UNK fn_802FD638(void*,s32);
 u8 *p,*out;
 u32 flag;
 u32 command;
-register u32 len;
+u32 len;
 flag=1;
 if(M2C_FIELD(arg0,u8 *,0x6D)==0) flag=0;
 command=(flag*2)&0xFE;
 p=fn_802D5BC0(2);
 len=9;
 if(p) {
-out=p+0x11;
+out=p+8+len;
 M2C_FIELD(p,u16 *,4)=len;
-*out++=command|1|((arg1*4)&0x3FC);
+*out++=1 | command | ((u8)arg1 << 2);
 *out++=255;
 *out++=1;
 *out++=arg2;
