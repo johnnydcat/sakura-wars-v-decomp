@@ -431,6 +431,7 @@ extern "C" void fn_802A1290(void *arg0) {
 M2C_UNK fn_8029CF10(void *);
 extern const f32 lbl_80575100, lbl_80575104;
 s32 i;
+const s16 missing=-1;
     M2C_FIELD(arg0,f32 *,0x8) = (f32) lbl_80575100;
     M2C_FIELD(arg0,f32 *,0xC) = (f32) lbl_80575100;
     M2C_FIELD(arg0,f32 *,0x10) = (f32) lbl_80575104;
@@ -490,8 +491,8 @@ s32 i;
     M2C_FIELD(arg0,f32 *,0x9C) = (f32) lbl_80575104;
     M2C_FIELD(arg0,u8 *,0x9A) = 0;
     M2C_FIELD(arg0,f32 *,0xA0) = (f32) lbl_80575104;
-    for(i=0;i<15;i++) M2C_FIELD(arg0,s16 *,0xA4+i*2)=-1;
-    M2C_FIELD(arg0,s16 *,0xC2)=-1;
+    for(i=0;i<15;i++) M2C_FIELD(arg0,s16 *,0xA4+i*2)=missing;
+    M2C_FIELD(arg0,s16 *,0xC2)=missing;
 }
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
@@ -656,14 +657,14 @@ void fn_802A1810(void *arg0, u8 arg1) {
 static inline f32 Norm255_802A18B0(u8 v) { extern const f32 lbl_80575108; return (f32)v / lbl_80575108; }
 
 void fn_802A18B0(void *arg0) {
-f32 fn_80298920(void*,s32);f32 fn_80298960(void*,s32);void fn_8029B0D0(void*,s32,f32);
-void fn_802AD8E0(void*,s32,void*);
+f32 fn_80298920(void*,s32);f32 fn_80298960(void*,s32);M2C_UNK fn_8029B0D0(void*,s32,f32);
+M2C_UNK fn_802AD8E0(void*,s32,void*);
 extern const f32 lbl_80575100,lbl_80575104,lbl_80575108,lbl_8057510C,lbl_80575110,lbl_80575114,lbl_80575118;
 f32 values[3];
 s32 mode;void *self;u8 *cursor;u8 type;void *voice; s32 offset,j,i;void *params;
 u8 level; s8 levelS;
 f32 volume,pitch,rate,pan,span,aux,amount,send;
-f32 gain2,gain1,c,a,b,value,clamped; f32 *out;
+f32 gain2,gain1,c,b,a,value,clamped; f32 *out;
 self=arg0;
 fn_803519D0(fn_802A7B20()+0x354);
 if(!M2C_FIELD(self,u8*,5)){fn_80351AB0(fn_802A7B20()+0x354);return;}
@@ -2049,8 +2050,8 @@ static inline s32 InitHeap_802A4860(void *obj, s32 *cursor, s32 end, s32 count) 
 M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
 void fn_8029CC20(void*,s32,s32,s32);
 static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
-      s32 start, next, size;
-    s32 lock;
+             s32 start, size, next;
+     s32 lock;
    start=*cursor;
   size=count*elem;
   next=(size+start+3)&~3;
@@ -2367,10 +2368,10 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     s32 transp;
     s32 bank;
     s32 s1, s2, s3;
-    s32 key;
-    s32 sum;
-    s32 voice;
-    s32 ch;
+    struct { s32 value; } key;
+    struct { s32 value; } sum;
+    struct { s32 value; } voice;
+    struct { s32 value; } ch;
     s32 prio;
     s32 c;
     s32 r;
@@ -2385,7 +2386,7 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     s32 sel;
 #define CLAMP(d, v) if ((v) > 0x7F) d = 0x7F; else d = (v) & ~((v) >> 0x1F);
 #define FIND(S, LOCK, FREE, CNT, HEAD, ALLOC, INS, SP) \
-        CLAMP(c, sum) \
+        CLAMP(c, sum.value) \
         lock = arg0 + LOCK; \
         fn_803519D0(lock); \
         S = 0; \
@@ -2435,9 +2436,9 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     sp64 = 0;
     note = M2C_FIELD(sp40, s32 *, 0xC);
     p0 = 0;
-    voice = M2C_FIELD(sp40, s32 *, 4);
+    voice.value = M2C_FIELD(sp40, s32 *, 4);
     p1 = 0;
-    key = M2C_FIELD(sp40, s32 *, 8);
+    key.value = M2C_FIELD(sp40, s32 *, 8);
     sp60 = 0;
     if (arg6 != 0) {
         flags = M2C_FIELD(arg6, s32 *, 0);
@@ -2446,8 +2447,8 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
             p1 = M2C_FIELD(arg6, s32 *, 8);
         }
         if (flags & 4) note = M2C_FIELD(arg6, s32 *, 0x10);
-        if (flags & 2) voice = M2C_FIELD(arg6, s32 *, 0xC);
-        if (flags & 8) key = M2C_FIELD(arg6, s32 *, 0x14);
+        if (flags & 2) voice.value = M2C_FIELD(arg6, s32 *, 0xC);
+        if (flags & 8) key.value = M2C_FIELD(arg6, s32 *, 0x14);
         if (flags & 0x10) {
             sp64 = M2C_FIELD(arg6, s32 *, 0x18);
             sp60 = M2C_FIELD(arg6, s32 *, 0x1C);
@@ -2457,17 +2458,17 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     if ((u8) arg5 != 0) base = note - 1;
     transp = 0;
     if (arg3 != 0) transp = fn_80299EC0(arg3, arg2);
-    sum = base + transp;
-    CLAMP(prio, sum)
+    sum.value = base + transp;
+    CLAMP(prio, sum.value)
     bank = 0;
     if (arg4 != 0) {
-        if (key < 0 || key >= 4) bank = 0;
-        else bank = arg4 + key * 0x10 + 8;
+        if (key.value < 0 || key.value >= 4) bank = 0;
+        else bank = arg4 + key.value * 0x10 + 8;
         if (bank == 0) return 0xA;
     }
     fn_803519D0(fn_802A7B20() + 0x354);
-    ch = M2C_FIELD(arg0, s32 *, 0x40) + voice * 0x64;
-    if (fn_802A7540((void *) ch, prio) == 0) {
+    ch.value = M2C_FIELD(arg0, s32 *, 0x40) + voice.value * 0x64;
+    if (fn_802A7540((void *) ch.value, prio) == 0) {
         fn_80351AB0(fn_802A7B20() + 0x354);
         return 1;
     }
@@ -2493,14 +2494,14 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         return 3;
     }
     #pragma cplusplus on
-    if (fn_802A7230(ch, (void *) sel) == 0) {
+    if (fn_802A7230(ch.value, (void *) sel) == 0) {
         REL(sel)
         fn_80351AB0(fn_802A7B20() + 0x354);
         return 0xFF;
     }
     switch (((s32 (*)(void *, s32)) fn_802A2630)(M2C_FIELD(arg0, void **, 0x10), arg2)) {
     case 1:
-        fn_802A7690(ch, s1);
+        fn_802A7690(ch.value, s1);
         if (((s32 (*)(void *, s32, void *)) fn_802A2650)(M2C_FIELD(arg0, void **, 0x10), arg2, sp2C) == 0) {
             REL(s1)
             fn_80351AB0(fn_802A7B20() + 0x354);
