@@ -4532,17 +4532,15 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371E0(void);
     void fn_802371E4(void);
     void fn_802371E8(void);
-    u8 prev;
-    u8 one;
+    s32 prev;
 
     fn_802371E4();
     fn_802371E4();
     fn_802371DC();
     if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
-        one = 1;
-        prev = (u8) M2C_FIELD(arg0, u8 *, 0x4B);
-        M2C_FIELD(arg0, u8 *, 0x4C) = one;
-        if ((s32) prev == 1) {
+        prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
+        M2C_FIELD(arg0, u8 *, 0x4C) = 1;
+        if (prev == 1) {
             M2C_FIELD(arg0, u8 *, 0x4B) = 0;
         }
     } else {
@@ -15904,6 +15902,8 @@ void fn_80249034(void) {
     }
 }
 
+static inline s32 fn_8024909C_old(volatile s32 *p) { return p[6]; }
+
 #pragma opt_common_subs off
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
@@ -23473,7 +23473,11 @@ s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
         var_r4 = (s32 *) lbl_80471E10;
     } else {
         if (fn_8025A390() != 0) {
-            return fn_80257BE8_inline(NULL, 0xFF030203);
+            ((s32 *) lbl_80471E10)[2] = 0xFF030203;
+            if (lbl_80471E10[0] != NULL) {
+                ((void (*)(void *)) lbl_80471E10[0])(lbl_80471E10[1]);
+            }
+            return 0xFF030203;
         }
         var_r4 = (s32 *) (owner.address + 0xBDC);
     }
@@ -42720,8 +42724,9 @@ void fn_8028690C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
 }
 
-#pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma opt_lifetimes on
+#pragma scheduling 750
 void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
@@ -42737,15 +42742,13 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     sp10[1] = arg2;
     if (fn_80244A28(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
         fn_80287F10(temp_r31, 0, 0);
-goto done;
     } else {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
-done:
-    *(s32 *)((u8 *)arg0 + 0x14) = 1;
+    M2C_FIELD(arg0, s32 *, 0x14) = 1;
     return;
 }
-#pragma pop
+#pragma scheduling reset
 
 void fn_802869A4(void *arg0, s32 *arg1, s32 *arg2) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 1) {
