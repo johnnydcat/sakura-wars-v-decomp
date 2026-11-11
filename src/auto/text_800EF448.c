@@ -14557,17 +14557,29 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 x;
 
     if (arg1 == 0x2C) {
-        f32 alpha;
-        f32 zero = lbl_80572680;
-        alpha = lbl_8057267C;
-        Actor_SetColor69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), zero, zero, zero, alpha);
-        Actor_SetRot69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), 0, -0x4000, 0);
+        void *a;
+        void *b;
+        void *p;
+
+        a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C);
+        M2C_FIELD(a, f32 *, 0xBC) = lbl_80572680;
+        M2C_FIELD(a, f32 *, 0xC0) = lbl_80572680;
+        M2C_FIELD(a, f32 *, 0xC4) = lbl_80572680;
+        M2C_FIELD(a, f32 *, 0xC8) = lbl_8057267C;
+        M2C_FIELD(a, u32 *, 0xA4) |= 0x02000000;
+        M2C_FIELD(a, u32 *, 0xB0) |= 0x40;
+        b = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C);
+        M2C_FIELD(b, s32 *, 0xEC) = 0;
+        M2C_FIELD(b, s32 *, 0xF0) = -0x4000;
+        M2C_FIELD(b, s32 *, 0xF4) = 0;
+        M2C_FIELD(b, u32 *, 0xA4) |= 0x02000000;
+        M2C_FIELD(b, u32 *, 0xB0) |= 0x40;
         {
-            void *p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
+            p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
             q.x = lbl_80572684;
             q.y = lbl_80572688;
-            q.z = zero;
-            q.w = alpha;
+            q.z = lbl_80572680;
+            q.w = lbl_8057267C;
             fn_803A11D0(&q.x, &q.x, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C) + 0xBC);
             M2C_FIELD(p, f32 *, 0xBC) = q.x;
             M2C_FIELD(p, f32 *, 0xC0) = q.y;
