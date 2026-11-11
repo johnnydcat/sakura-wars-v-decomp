@@ -109,8 +109,11 @@ static inline s32 __count_trailing_zero(f64 x) {
     bits.d = x;
     high = bits.w[0] | 0x100000;
     low = bits.w[1];
-    if (low == 0) return countTrailingBits(high) + 32;
-    return countTrailingBits(low);
+    {
+        s32 t = countTrailingBits(low);
+        if (low == 0) t = countTrailingBits(high) + 32;
+        return t;
+    }
 }
 typedef struct decimal {
     char sign;
@@ -977,79 +980,78 @@ u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
     s32 always_buffer;
     u32 total;
     u32 written;
+    const u8 *arg0 = data;
+    u32 nmemb = arg2;
+    MslFile *f = file;
+    u32 size = arg1;
     u32 bytes;
-    u32 n;
+
     const u8 *line;
     u8 *saved_buffer;
-    u32 saved_size;
-    s32 ioresult;
-    const u8 *arg0;
 
-    if (fwide(file, 0) == 0) {
-        fwide(file, -1);
+    s32 ioresult;
+
+    if (fwide(f, 0) == 0) {
+        fwide(f, -1);
     }
-    arg0 = data;
-    total = arg1 * arg2;
-    if (total == 0 || file->error != 0 || file->file_kind == 0) {
+    total = size * nmemb;
+    if (total == 0 || f->error != 0 || f->file_kind == 0) {
         return 0;
     }
-    if (file->file_kind == 2) {
+    if (f->file_kind == 2) {
         __stdio_atexit();
     }
     always_buffer = 1;
     ioresult = 0;
-    if (!file->binary_io || file->buffer_mode == 2) {
+    if (!f->binary_io || f->buffer_mode == 2) {
         ioresult = 1;
     }
     if (ioresult == 0) {
-        if (file->buffer_mode != 1) {
+        if (f->buffer_mode != 1) {
             always_buffer = 0;
         }
     }
-    if (file->io_state == 0 && (file->io_mode & 2)) {
-        if (file->io_mode & 4) {
-            if (_fseek(file, 0, 2) != 0) {
+    if (f->io_state == 0 && (f->io_mode & 2)) {
+        if (f->io_mode & 4) {
+            if (_fseek(f, 0, 2) != 0) {
                 return 0;
             }
         }
-        file->io_state = 1;
-        __prep_buffer(file);
+        f->io_state = 1;
+        __prep_buffer(f);
     }
-    if (file->io_state != 1) {
-        file->error = 1;
-        file->buffer_len = 0;
+    if (f->io_state != 1) {
+        f->error = 1;
+        f->buffer_len = 0;
         return 0;
     }
     written = 0;
     if (total != 0) {
-        if (file->buffer_ptr != file->buffer || always_buffer) {
-            file->buffer_len = file->buffer_size - (file->buffer_ptr - file->buffer);
+        if (f->buffer_ptr != f->buffer || always_buffer) {
+            f->buffer_len = f->buffer_size - (f->buffer_ptr - f->buffer);
             do {
-                n = file->buffer_len;
+                bytes = f->buffer_len;
                 line = 0;
-                bytes = n;
-                if (n > total) {
-                    n = total;
+                if (bytes > total) {
                     bytes = total;
                 }
-                if (file->buffer_mode == 1 && n != 0) {
-                    line = __memrchr(arg0, '\n', n);
+                if (f->buffer_mode == 1 && bytes != 0) {
+                    line = __memrchr(arg0, '\n', bytes);
                     if (line != 0) {
-                        n = line + 1 - arg0;
-                        bytes = n;
+                        bytes = line + 1 - arg0;
                     }
                 }
                 if (bytes != 0) {
-                    memcpy(file->buffer_ptr, arg0, bytes);
+                    memcpy(f->buffer_ptr, arg0, bytes);
                     arg0 += bytes;
                     total -= bytes;
-                    file->buffer_ptr += bytes;
-                    file->buffer_len -= bytes;
+                    f->buffer_ptr += bytes;
+                    f->buffer_len -= bytes;
                 }
-                if (file->buffer_len == 0 || line != 0 || file->buffer_mode == 0) {
-                    if (__flush_buffer(file, 0) != 0) {
-                        file->error = 1;
-                        file->buffer_len = 0;
+                if (f->buffer_len == 0 || line != 0 || f->buffer_mode == 0) {
+                    if (__flush_buffer(f, 0) != 0) {
+                        f->error = 1;
+                        f->buffer_len = 0;
                         total = 0;
                         break;
                     }
@@ -1059,26 +1061,26 @@ u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
         }
     }
     if (total != 0 && !always_buffer) {
-        saved_buffer = file->buffer;
-        saved_size = file->buffer_size;
-        file->buffer = (u8 *)arg0;
-        file->buffer_size = total;
-        file->buffer_ptr = (u8 *)(arg0 + total);
-        if (__flush_buffer(file, &bytes) != 0) {
-            file->error = 1;
-            file->buffer_len = 0;
+        saved_buffer = f->buffer;
+        always_buffer = f->buffer_size;
+        f->buffer = (u8 *)arg0;
+        f->buffer_size = total;
+        f->buffer_ptr = (u8 *)(arg0 + total);
+        if (__flush_buffer(f, &bytes) != 0) {
+            f->error = 1;
+            f->buffer_len = 0;
         } else {
             written += bytes;
         }
-        file->buffer = saved_buffer;
-        file->buffer_size = saved_size;
-        __prep_buffer(file);
-        file->buffer_len = 0;
+        f->buffer = saved_buffer;
+        f->buffer_size = always_buffer;
+        __prep_buffer(f);
+        f->buffer_len = 0;
     }
-    if (file->buffer_mode != 2) {
-        file->buffer_len = 0;
+    if (f->buffer_mode != 2) {
+        f->buffer_len = 0;
     }
-    return written / arg1;
+    return written / size;
 }
 #pragma pop
 #pragma dont_inline reset
