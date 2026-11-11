@@ -2,7 +2,7 @@
 #pragma function_align 4
 #include "common.h"
 
-typedef f32 F32_8057267C;
+typedef const f32 F32_8057267C;
 typedef const f32 F32_80572680;
 typedef const f32 F32_80572BC8;
 typedef const f32 F32_80572BCC;
