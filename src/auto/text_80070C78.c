@@ -1,43 +1,36 @@
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
-typedef struct { s32 a, b, c; } Triple80070C78;
-typedef struct { Triple80070C78 t; s32 pad[2]; } Entry80070C78;
-typedef struct { s32 hdr0, hdr1; Entry80070C78 e[7]; } AEntries80070C78;
-typedef struct { s32 hdr0, hdr1; Entry80070C78 e[3]; } BEntries80070C78;
-static inline void Copy80070C78(Triple80070C78 *dst, const Triple80070C78 *src) { *dst = *src; }
-extern u8 lbl_803E7C98[];
-extern const Triple80070C78 lbl_803C9750;
-#pragma cplusplus on
-class Init80070C78;
-typedef void (Init80070C78::*Method80070C78)();
-#pragma cplusplus reset
+typedef struct { s32 x, y, z; } V3_80070C78;
+typedef struct { V3_80070C78 v; s32 pad[2]; } Entry80070C78;
+typedef struct { s32 hdr[2]; Entry80070C78 e[7]; u8 pad[0x100 - 8 - 7 * 0x14]; } DestA80070C78;
+typedef struct { s32 hdr[2]; Entry80070C78 e[3]; u8 pad[0x118 - 8 - 3 * 0x14]; } DestB80070C78;
 
+static DestA80070C78 lbl_803E7C98 = { { 1, 2 }, { { { 1, 2, 3 } } } };
+static DestB80070C78 lbl_803E7D98 = { { 3, 4 }, { { { 4, 5, 6 } } } };
+static V3_80070C78 lbl_803E7EB0 = { 1, 2, 3 };
+static V3_80070C78 lbl_803E7EBC = { 1, 2, 3 };
+static V3_80070C78 lbl_803E7EC8 = { 1, 2, 3 };
+static V3_80070C78 lbl_803E7ED4 = { 1, 2, 3 };
+static V3_80070C78 lbl_803E7EE0 = { 1, 2, 3 };
+static V3_80070C78 lbl_803E7EEC = { 1, 2, 3 };
+static V3_80070C78 lbl_803E7EF8 = { 1, 2, 3 };
+static V3_80070C78 lbl_803E7F04 = { 1, 2, 3 };
+extern const V3_80070C78 lbl_803C9750;
 #pragma global_optimizer on
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_80070C78(void) {
- u8 *p=lbl_803E7C98;
- u8 *dst=p;
- const Triple80070C78 *def=(const Triple80070C78 *)&lbl_803C9750;
- const Triple80070C78 *s0=(const Triple80070C78 *)(p+0x218);
- const Triple80070C78 *s1=(const Triple80070C78 *)(p+0x224);
- const Triple80070C78 *s2=(const Triple80070C78 *)(p+0x230);
- const Triple80070C78 *s3=(const Triple80070C78 *)(p+0x23C);
- const Triple80070C78 *s4=(const Triple80070C78 *)(p+0x248);
- const Triple80070C78 *s5=(const Triple80070C78 *)(p+0x254);
- const Triple80070C78 *s6=(const Triple80070C78 *)(p+0x260);
- const Triple80070C78 *s7=(const Triple80070C78 *)(p+0x26C);
- *(Triple80070C78 *)(dst+8)=*s0;
- *(Triple80070C78 *)(dst+0x1C)=*s1;
- *(Triple80070C78 *)(dst+0x30)=*s2;
- *(Triple80070C78 *)(dst+0x44)=*s3;
- *(Triple80070C78 *)(dst+0x58)=*s4;
- *(Triple80070C78 *)(dst+0x6C)=*s5;
- *(Triple80070C78 *)(dst+0x80)=*def;
- *(Triple80070C78 *)(dst+0x108)=*s6;
- *(Triple80070C78 *)(dst+0x11C)=*s7;
- *(Triple80070C78 *)(dst+0x130)=*def;
+ lbl_803E7C98.e[0].v = lbl_803E7EB0;
+ lbl_803E7C98.e[1].v = lbl_803E7EBC;
+ lbl_803E7C98.e[2].v = lbl_803E7EC8;
+ lbl_803E7C98.e[3].v = lbl_803E7ED4;
+ lbl_803E7C98.e[4].v = lbl_803E7EE0;
+ lbl_803E7C98.e[5].v = lbl_803E7EEC;
+ lbl_803E7C98.e[6].v = lbl_803C9750;
+ lbl_803E7D98.e[0].v = lbl_803E7EF8;
+ lbl_803E7D98.e[1].v = lbl_803E7F04;
+ lbl_803E7D98.e[2].v = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
