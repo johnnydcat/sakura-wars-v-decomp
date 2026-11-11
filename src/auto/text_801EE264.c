@@ -44,7 +44,6 @@ static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[in
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
 typedef struct AnimEntry7708 { f32 scale; f32 a[4]; f32 b[4]; f32 pos[3]; } AnimEntry7708;
-typedef struct AnimScale7708 { f32 scale; } AnimScale7708;
 typedef struct AnimVec4_7708 { f32 x, y, z, w; } AnimVec4_7708;
 typedef struct AnimVec3_7708 { f32 x, y, z; } AnimVec3_7708;
 typedef struct AnimRow7708 { f32 scale; AnimVec4_7708 a; AnimVec4_7708 b; AnimVec3_7708 pos; } AnimRow7708;
@@ -4495,8 +4494,7 @@ void fn_801F7020(void *arg0, void *arg1) {
     *(AnimVec4_7708 *)d.b=*(const AnimVec4_7708 *)lbl_803C7708[i].b;
     *(AnimVec3_7708 *)d.pos=*(const AnimVec3_7708 *)lbl_803C7708[i].pos;
     r31 = 1;
-    bx=d.b[0]; by=d.b[1]; bz=d.b[2]; bw=d.b[3];
-    ax=d.a[0]; ay=d.a[1]; az=d.a[2]; aw=d.a[3];
+    bz=d.b[2]; bw=d.b[3]; ax=d.a[0]; ay=d.a[1]; az=d.a[2]; aw=d.a[3]; bx=d.b[0]; by=d.b[1];
     params[7] = aw;
     f31 = d.scale;
     params[4] = ax;
