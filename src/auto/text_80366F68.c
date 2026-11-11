@@ -609,6 +609,7 @@ static inline void Key58_copy(Key58 *dst, const Key58 *src) {
     dst->f[3] = src->f[3];
     dst->f[4] = src->f[4];
 }
+#pragma pop
 #pragma cplusplus on
 struct StreamOwner : StreamBase {
     virtual void destroy(s32);
