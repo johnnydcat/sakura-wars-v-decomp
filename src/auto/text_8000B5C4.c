@@ -668,12 +668,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  return *(f32 *)&u;
 }
 
-static inline f32 SwapF32_8005F35C(f32 *p) {
- f32 v, result;
- v=*p;
- *(u32 *)&result=SwapU32p_8004747C(&v);
- return result;
-}
 
 static inline f32 SwapF32_8004B150(f32 *p) {
  struct { f32 value; } v;
@@ -19455,6 +19449,7 @@ extern const f32 lbl_80571130;
 f32 fn_80377728(void*,void*);
 M2C_UNK fn_8039E528(f32*,void*);
 f32 pos[4];
+struct { f32 value; } elapsed;
 void *owner=M2C_FIELD(lbl_805709A0,void**,0x24);
 if(owner) {
 void *track; f32 t,previous; s32 found; s32 i;
@@ -19469,7 +19464,7 @@ if(i==0) {
 SetColorRaw_800312B0(arg0,ReadSwapF32(p+1),ReadSwapF32(p+2),ReadSwapF32(p+3),ReadSwapF32(p+4));
 } else {
 f32 *q=M2C_FIELD(M2C_FIELD(track,void***,4)[(u32)(i-1)],f32**,4);
-f32 ratio=(t-previous)/(ReadSwapF32(p)-previous);
+f32 ratio=(elapsed.value=t-previous)/(ReadSwapF32(p)-previous);
 SetColorRaw_800312B0(arg0,
 ratio*(ReadSwapF32(p+1)-ReadSwapF32(q+1))+ReadSwapF32(q+1),
 ratio*(ReadSwapF32(p+2)-ReadSwapF32(q+2))+ReadSwapF32(q+2),
@@ -34414,9 +34409,8 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern void *lbl_803E6AB8[];
     extern const f32 lbl_805715A0;
     s32 count;
-    u8 *header;
-    u32 end;
-    u32 start;
+    s32 total;
+    u32 range[2];
 #define HDR(off) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u32 *, off)
 
     fn_80022978(arg0);
@@ -34430,7 +34424,7 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     }
     M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x3C) * M2C_FIELD(arg0, s32 *, 0x40);
     if (count != 0
-        && (header = M2C_FIELD(arg0,u8**,0x2C), (s32)SwapU32_80048E44(M2C_FIELD(header,u32*,0xC))) < count
+        && (s32)SwapU32_80048E44(HDR(0xC)) < count
         && (s32)SwapU32_80048E44(HDR(0x14)) >= 0
         && (s32)SwapU32_80048E44(HDR(0x14)) < M2C_FIELD(arg0, s32 *, 0x38)
         && (s32)SwapU32_80048E44(HDR(0x18)) >= 0
@@ -34439,21 +34433,21 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
         M2C_FIELD(arg0, f32 *, 0x4C) = lbl_805715A0;
         M2C_FIELD(arg0, f32 *, 0x58) = lbl_805715A4;
         M2C_FIELD(arg0, f32 *, 0x54) = lbl_805715A4;
-        end = HDR(0x18);
-        start = HDR(0x14);
-        if ((s32)SwapU32_80048E44(start) == (s32)SwapU32_80048E44(end)) {
+        range[1] = HDR(0x18);
+        range[0] = HDR(0x14);
+        if ((s32)SwapU32_80048E44(range[0]) == (s32)SwapU32_80048E44(range[1])) {
             M2C_FIELD(arg0, s32 *, 0x44) = 4;
         } else {
             switch ((s32)SwapU32_80048E44(HDR(0x20))) {
             case 0:
-                if ((s32)SwapU32_80048E44(start) < (s32)SwapU32_80048E44(end)) {
+                if ((s32)SwapU32_80048E44(range[0]) < (s32)SwapU32_80048E44(range[1])) {
                     M2C_FIELD(arg0, s32 *, 0x44) = 0;
                 } else {
                     M2C_FIELD(arg0, s32 *, 0x44) = 1;
                 }
                 break;
             case 1:
-                if ((s32)SwapU32_80048E44(start) < (s32)SwapU32_80048E44(end)) {
+                if ((s32)SwapU32_80048E44(range[0]) < (s32)SwapU32_80048E44(range[1])) {
                     M2C_FIELD(arg0, s32 *, 0x44) = 2;
                 } else {
                     M2C_FIELD(arg0, s32 *, 0x44) = 3;
@@ -38466,7 +38460,6 @@ void fn_8005F35C(void *arg0) {
     u8 *node;
     s32 found;
     f32 range, zero, total;
- struct {f32 value;} raw;
     u8 mtx[0x30];
     f32 v[4];
     s32 ang[4];
@@ -38503,9 +38496,8 @@ void fn_8005F35C(void *arg0) {
         key = fn_8039DF18(*pa);
         for (j = 0; j < SwapU32_80048E44(M2C_FIELD(node, u32 *, 0)); j++) {
             f32 *k = M2C_FIELD(M2C_FIELD(node, u8 ***, 4)[j], f32 **, 4);
-            raw.value=k[0];
-            if (SwapF32p_8004747C(&raw.value) <= key && key <= SwapF32p_8004747C(&k[1])) {
-                M2C_FIELD(out, f32 *, 0x30) = (key - SwapF32p_8004747C(&raw.value)) * SwapF32p_8004747C(&k[2]) + total;
+            if (SwapF32p_8004747C(&k[0]) <= key && key <= SwapF32p_8004747C(&k[1])) {
+                M2C_FIELD(out, f32 *, 0x30) = (key - SwapF32p_8004747C(&k[0])) * SwapF32p_8004747C(&k[2]) + total;
                 if (*pa < zero) {
                     M2C_FIELD(out, f32 *, 0x30) = -M2C_FIELD(out, f32 *, 0x30);
                 }
