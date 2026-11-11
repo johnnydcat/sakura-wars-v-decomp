@@ -1321,9 +1321,9 @@ typedef struct SiPacket {
     u8 pad18[8];
 } SiPacket;
 SiPacket Packet_804F72E0[4];
-static s64 lbl_804F7360[4];
-static s64 TypeTime_804F7380[4];
-static u8 Alarm_804F73A0[4][0x30];
+s64 lbl_804F7360[4];
+s64 TypeTime_804F7380[4];
+u8 Alarm_804F73A0[4][0x30];
 u32 lbl_804F7460[4][2];
 s32 lbl_804F7480[4];
 u8 lbl_804F7490[0x20];
@@ -9707,7 +9707,7 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf((&msg[0x1B4]) - 0x1B4);
+            DBPrintf(msg);
             while (PPCMfl2cr() & 1) {
             }
         }
@@ -10049,20 +10049,16 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  void PPCHalt(void);
  va_list ap;
  char *messages = lbl_804282F0;
- const char *location;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- location = messages;
- OSReport(location,file,line);
+ OSReport(messages,file,line);
  OSReport(messages+0x18);
  i=0;
- frame=OSGetStackPointer();
- while(frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16) {
+ for (frame=OSGetStackPointer(); frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16; frame=M2C_FIELD(frame,void**,0)) {
  OSReport(messages+0x40,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
- frame=M2C_FIELD(frame,void**,0);
  }
  PPCHalt();
 }
@@ -11254,10 +11250,10 @@ typedef struct FontPtr803505D0 { u8 *p; } FontPtr803505D0;
 #pragma opt_propagation off
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-u8 *font; s32 glyph; Sheet803505D0 sheet; s32 rem, row, col; M2C_UNK result;
-result = ((M2C_UNK (*)(s32,const u8*,u8**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
+const u8 *font; s32 glyph; Sheet803505D0 sheet; s32 rem, row, col; M2C_UNK result;
+result = ((M2C_UNK (*)(s32,const u8*,u8**,s32*))lbl_80570730)(fn_8034F730(),arg0,(u8**)&font,&glyph);
 sheet.value = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
-*(u8**)arg1 = font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet.value;
+*(u8**)arg1 = (u8*)(font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet.value);
 rem = sheet.value*M2C_FIELD(font,u16*,0x1A);
 rem = glyph-rem*M2C_FIELD(font,u16*,0x1C);
 row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
