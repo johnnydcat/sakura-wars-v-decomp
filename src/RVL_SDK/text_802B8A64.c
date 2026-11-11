@@ -541,7 +541,7 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-u8 lbl_804AA480[1872]={0};
+static u8 lbl_804AA480[1872]={0};
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -7384,7 +7384,7 @@ s32 fn_802CD150(void) {
  p=base+0x8B8;
  memset(p+1,0,0x2BC);
  r=OSDisableInterrupts();
- node=base;
+ node=&lbl_804AA480;
  temp=((u8 *)node)[0x12];
  OSRestoreInterrupts(r);
  base[0x8B8]=temp;
@@ -8081,16 +8081,16 @@ s32 fn_802CE780(void) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
  M2C_UNK memset(void *,s32,s32);
- u8 *p; void *q; s32 offset; u8 *base=lbl_804AA480; s32 i; s32 level;
- if(base[0xE]==0) {
+ u8 *p; void *q; s32 offset; struct Base {u8 bytes[1872];}; struct Base *base=(struct Base *)lbl_804AA480; s32 i; s32 level;
+ if(base->bytes[0xE]==0) {
  for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
- if((u32)i<=9) p=base+0xE4+offset;
- else p=base+0x4A4+((u32)i-10)*0x60;
+ if((u32)i<=9) p=base->bytes+0xE4+offset;
+ else p=base->bytes+0x4A4+((u32)i-10)*0x60;
  OSRestoreInterrupts(level);
  if(p[0x59]) {
  if(p[0x5C]==1) {
- base[0xE]=3;
+ base->bytes[0xE]=3;
  fn_802E26BC(p+0x40,fn_802D2640);
  p[0x5C]=0;return 2;
  }
@@ -8580,23 +8580,13 @@ fn_802D33E0((s32)lbl_80419878,arg0,lbl_804AA480[17]);lbl_804AA480[17]=3;
 
 #pragma opt_lifetimes off
 void fn_802CF800(void) {
-s32 SCCheckStatus(void);void fn_803587B0(s32);s32 fn_80358F20(void *);s32 fn_80358F40(void *);
-void fn_8034B0C0(void *);void fn_802DB968(void);
-extern s32 lbl_805703AC;
-struct {u8 *p;} st;
-s32 result;
-st.p=lbl_804AA480;
-switch((s32)st.p[17]) {
-case 1:
-result=lbl_805703AC;
-if((u32)SCCheckStatus()!=1) {
-result &= fn_80358F20(lbl_804AAD38);
-result &= fn_80358F40(lbl_804AC3E0);
-if(result) {st.p[17]=2;fn_803587B0((s32)fn_802CF7B0);}
-else st.p[17]=3;
-}
-break;
-case 3:fn_8034B0C0(st.p+0x710);fn_802DB968();break;
+s32 SCCheckStatus(void);void fn_803587B0(s32);s32 fn_80358F20(void*);s32 fn_80358F40(void*);void fn_8034B0C0(void*);void fn_802DB968(void);extern s32 lbl_805703AC;
+union {u8*p;s32 address;} state;s32 result;state.address=(s32)lbl_804AA480;
+switch((s32)state.p[17]){
+case 1:result=lbl_805703AC;if((u32)SCCheckStatus()!=1){
+result &= fn_80358F20(lbl_804AAD38);result &= fn_80358F40(lbl_804AC3E0);
+if(result){state.p[17]=2;fn_803587B0((s32)fn_802CF7B0);}else state.p[17]=3;}break;
+case 3:fn_8034B0C0(state.p+0x710);fn_802DB968();break;
 }
 }
 #pragma opt_lifetimes reset
@@ -8934,7 +8924,7 @@ void fn_802D0650(s32 arg0) {
  extern u8 lbl_80419158[];
  extern u8 lbl_805703C5,lbl_805703C6;
  u8 *base=lbl_80419158;
- BteCfg_802D0650 *cfg;
+ BteCfgS_802D0650 *cfg;
  u8 msg[0x100];
  s32 n;
  u8 count;
@@ -8949,7 +8939,8 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- memcpy(msg+1,((cfg=(BteCfg_802D0650*)base),cfg->rec[(u8)lbl_805703C5].b+1),bytes);
+ cfg=(BteCfgS_802D0650 *)base;
+ memcpy(msg+1,cfg->rec[(u8)lbl_805703C5].s,bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
@@ -9035,7 +9026,7 @@ void fn_802D0BC0(void) {
     void fn_802D0B60(void);
     void fn_802E223C(u16, u8, void *, void (*)(void));
     extern u8 lbl_80419158[];
-    extern u8 lbl_80419240[];
+    extern u8 lbl_80419240[8];
     extern s32 __OSInIPL;
     extern u8 lbl_805703B4;
     extern s32 lbl_805703C8;
