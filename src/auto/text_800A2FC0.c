@@ -13050,6 +13050,7 @@ void fn_800BC238(void *arg0, void *arg1) {
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma global_optimizer on
+#pragma scheduling 750
 #pragma cplusplus on
 extern "C" s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
 void *arg0=(void*)a0;void *arg1=(void*)a1;u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 color,packed,flags;u8 ch; f32 a,b,c,d;
