@@ -3553,9 +3553,9 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
+u32 type=M2C_FIELD(arg0,u32*,0)>>28;
 s32 mode=0;
-u32 type;
-lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
+lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -10223,36 +10223,30 @@ static inline void fn_8039B318_flush(u8 *b, s32 i) {
 #pragma push
 #pragma global_optimizer on
 M2C_UNK fn_8039B318(void) {
-    static s32 s0[0x480 / 4] = {0};
-    static u8 s1[0x60] = {0};
-    static u8 s2[0x58] = {0};
-    static u8 s3[0x60] = {0};
-    static u8 s4[0xC0] = {0};
-    static u8 s5[0x40] = {0};
 
-    s32 *state = s0;
+    s32 *state = (s32 *)b0;
     if (state[0x2C] != 0) {
         fn_8039BBA8(state);
     }
     if (fn_8039B2F8(0x10) == 0) {
         fn_8039B2E4(0x10);
-        fn_8039B314(s5, 0x38, 0x40);
+        fn_8039B314(b6, 0x38, 0x40);
     }
     if (fn_8039B2F8(1) == 0) {
         fn_8039B2E4(1);
-        fn_8039B314(s1, 6, 0x20);
+        fn_8039B314(b2, 6, 0x20);
     }
     if (fn_8039B2F8(2) == 0) {
         fn_8039B2E4(2);
-        fn_8039B314(s2, 6, 0x26);
+        fn_8039B314(b3, 6, 0x26);
     }
     if (fn_8039B2F8(4) == 0) {
         fn_8039B2E4(4);
-        fn_8039B314(s3, 6, 0x2D);
+        fn_8039B314(b4, 6, 0x2D);
     }
     if (fn_8039B2F8(8) == 0) {
         fn_8039B2E4(8);
-        fn_8039B314(s4, 0xC, 0x34);
+        fn_8039B314(b5, 0xC, 0x34);
     }
 }
 #pragma pop
