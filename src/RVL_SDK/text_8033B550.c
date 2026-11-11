@@ -1,7 +1,5 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-typedef struct NandUsageCounts { u32 blocks; u32 files; } NandUsageCounts;
-typedef struct NandUsageContext { u8 unk_0x0[0xAC]; NandUsageCounts counts; } NandUsageContext;
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
 char s_message_804EDC40[0x100];
 char s_rBuf_804EDD40[0x100];
@@ -8341,12 +8339,14 @@ s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
 void OSReport(const char *, ...);
 u32 path;
+union {void *context; u8 *bytes;} saved;
 if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
+saved.context=arg1;
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=((s32 (*)(void *, u32 *, u32 *, void *, void *))fn_8030FE40)((void*)path,(u32*)((u8*)arg1+0xAC),(u32*)((u8*)arg1+0xB0),(void*)fn_80348F90,arg1);
+arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,saved.bytes+0xB0,(void*)fn_80348F90,saved.context);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -9996,25 +9996,26 @@ asm void fn_8034C6E0(void *arg0, void *arg1, void *arg2) {
 void OSDumpContext(void *input) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
- u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; void *old; char *messages=lbl_80428110;
- OSReport(messages,arg0);
- for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
- OSReport(messages+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
- OSReport(messages+0xA8,M2C_FIELD(arg0,u32 *,0x198),M2C_FIELD(arg0,u32 *,0x19C));
- OSReport(messages+0xD8);
- for(p=(u32 *)arg0,i=0;i<4;i++,p++) OSReport(messages+0xEC,i,*(u32 *)((u8 *)p+0x1A4),i+4,*(u32 *)((u8 *)p+0x1B4));
+ u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; struct { void *v; } old; struct { char *s; } messages;
+ messages.s=lbl_80428110;
+ OSReport(lbl_80428110,arg0);
+ for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(messages.s+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
+ OSReport(messages.s+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
+ OSReport(messages.s+0xA8,M2C_FIELD(arg0,u32 *,0x198),M2C_FIELD(arg0,u32 *,0x19C));
+ OSReport(messages.s+0xD8);
+ for(p=(u32 *)arg0,i=0;i<4;i++,p++) OSReport(messages.s+0xEC,i,*(u32 *)((u8 *)p+0x1A4),i+4,*(u32 *)((u8 *)p+0x1B4));
  if(M2C_FIELD(arg0,u16 *,0x1A2)&1) {
- enabled=OSDisableInterrupts(); old=*(void **)0x800000D4;
+ enabled=OSDisableInterrupts(); old.v=*(void **)0x800000D4;
  OSClearContext(context);
- OSSetCurrentContext(context); OSReport(messages+0x110);
- for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x124,i,fn_802158B4(*(f64 *)((u8 *)p+0x90)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x98))); }
- OSReport(messages+0x140);
- for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x154,i,fn_802158B4(*(f64 *)((u8 *)p+0x1C8)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x1D0))); }
+ OSSetCurrentContext(context); OSReport(messages.s+0x110);
+ for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages.s+0x124,i,fn_802158B4(*(f64 *)((u8 *)p+0x90)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x98))); }
+ OSReport(messages.s+0x140);
+ for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages.s+0x154,i,fn_802158B4(*(f64 *)((u8 *)p+0x1C8)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x1D0))); }
  OSClearContext(context);
- OSSetCurrentContext(old); OSRestoreInterrupts(enabled);
+ OSSetCurrentContext(old.v); OSRestoreInterrupts(enabled);
  }
- OSReport(messages+0x174);
- for(frame=M2C_FIELD(arg0,void **,4),i=0;frame && frame!=(void *)-1 && i++<16;frame=*(void **)frame) OSReport(messages+0x19C,frame,*(u32 *)frame,M2C_FIELD(frame,u32 *,4));
+ OSReport(messages.s+0x174);
+ for(frame=M2C_FIELD(arg0,void **,4),i=0;frame && frame!=(void *)-1 && i++<16;frame=*(void **)frame) OSReport(messages.s+0x19C,frame,*(u32 *)frame,M2C_FIELD(frame,u32 *,4));
 }
 
 #pragma peephole reset
@@ -15025,6 +15026,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     u8 *tbl;
     u8 *endEntry;
     s32 ok;
+struct Byte {u8 value;} hi;
 
     entry = lbl_80435628;
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
@@ -15042,8 +15044,8 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         ok = 0;
     } else {
         ok = 1;
-        v = arg0[4];
-        count = (v << 8) | arg0[5];
+        hi = *(struct Byte *)(arg0+4);
+        count = (hi.value << 8) | arg0[5];
     }
     if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
@@ -15196,6 +15198,7 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     u16 *tbl;
     u16 *ids;
     u32 newTotal;
+    u16 offset;
 
     if (arg0 >= lbl_80570814) {
         goto fail;
@@ -15266,7 +15269,8 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
         *ids += 2;
         ids++;
     } while (ids <= last);
-    p = base + *last;
+    offset=*last;
+    p = base + offset;
     p[0] = (u8) (arg1 | (len - 1));
     memcpy(p + 1, name, len);
     p += len + 1;
