@@ -11,10 +11,11 @@ static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
 }
 
 static inline void SetEffectPositionW(void *p, f32 x, f32 z, f32 w, f32 y) {
-    M2C_FIELD(p, f32 *, 4) = y;
-    M2C_FIELD(p, f32 *, 0) = x;
-    M2C_FIELD(p, f32 *, 8) = z;
-    M2C_FIELD(p, f32 *, 12) = w;
+    f32 *v = (f32 *)p;
+    v[1] = y;
+    v[0] = x;
+    v[2] = z;
+    v[3] = w;
 }
 
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
@@ -1647,15 +1648,16 @@ void fn_801F151C(void *arg0) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
         return;
     case 0: {
-        u8 *q;
+        struct {u8 *p;} q;
         s32 i;
         s32 r;
-        for (q = arg0, i = 0; i < M2C_FIELD(arg0, s32 *, 0x1B8); q += 4, i++) {
+        q.p = arg0;
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x1B8); q.p += 4, i++) {
             r = fn_8001BB14(0xD0);
             if (r != 0) {
                 r = fn_8001A024(r, lbl_805743D8);
             }
-            M2C_FIELD(q, s32 *, 0x5C) = r;
+            M2C_FIELD(q.p, s32 *, 0x5C) = r;
             if (r == 0) goto error;
         }
         M2C_FIELD(arg0, s32 *, 0x1CC) = 0;
@@ -3338,10 +3340,7 @@ struct { f32 *p; } d2;
     fn_8000FC28();
     fn_8000FB90(1);
     fn_80362950(lbl_805709A0);
-    ((u32 *)&col)[0]=((const u32 *)(tbl+0x370))[0];
-((u32 *)&col)[1]=((const u32 *)(tbl+0x370))[1];
-((u32 *)&col)[2]=((const u32 *)(tbl+0x370))[2];
-((u32 *)&col)[3]=((const u32 *)(tbl+0x370))[3];
+    col = *(const V4 *) (tbl + 0x370);
     m = fn_80362980(lbl_805709A0);
     fn_8039E338(m, m, (u8 *) arg0 + 0xE0);
     v = M2C_FIELD(arg0, s32 *, 0x110);
@@ -3380,10 +3379,7 @@ struct { f32 *p; } d2;
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 2);
         fn_80362BB0(obj);
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 8);
-        ((u32 *)&col2)[0]=((const u32 *)(tbl+0x380))[0];
-((u32 *)&col2)[1]=((const u32 *)(tbl+0x380))[1];
-((u32 *)&col2)[2]=((const u32 *)(tbl+0x380))[2];
-((u32 *)&col2)[3]=((const u32 *)(tbl+0x380))[3];
+        col2 = *(const V4 *) (tbl + 0x380);
         col2.v[3] = M2C_FIELD(arg0, f32 *, 0xDC);
         fn_80362BB0(obj);
         d2.p = M2C_FIELD(obj, f32 **, 0x120);
@@ -3441,10 +3437,7 @@ struct { f32 *p; } d2;
     t2.v[1] = lbl_805744A0;
     fn_8039E338(m, m, &t2);
     m = fn_80362980(lbl_805709A0);
-    ((u32 *)&t3)[0]=((const u32 *)(tbl+0x0))[0];
-((u32 *)&t3)[1]=((const u32 *)(tbl+0x0))[1];
-((u32 *)&t3)[2]=((const u32 *)(tbl+0x0))[2];
-((u32 *)&t3)[3]=((const u32 *)(tbl+0x0))[3];
+    t3 = *(const V4 *) tbl;
     t3.v[1] = lbl_80574494;
     fn_8039E3D0(m, m, &t3);
     fn_8036B730(M2C_FIELD(arg0, s32 *, 0x58));
@@ -4810,7 +4803,7 @@ case 5: table=(const RouteNode7ADC*)(base+3336); break;
 default: M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
 node=table[M2C_FIELD(arg0,s32*,0x68)];
-*(s32*)&point[0]=0; *(s32*)&point[2]=0; *(s32*)&point[1]=0; *(s32*)&point[3]=0;
+*(u32*)&point[0]=0; *(u32*)&point[2]=0; *(u32*)&point[1]=0; *(u32*)&point[3]=0;
 point[0]=node.x; point[2]=node.z;
 ((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,point);
 if(fn_80377728((u8*)arg0+0x3C,(u8*)arg0+0x4C)>lbl_8057459C) { M2C_FIELD(arg0,s32*,0x7C)=0; return; }
