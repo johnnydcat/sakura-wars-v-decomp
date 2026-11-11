@@ -4560,7 +4560,7 @@ s32 __DVDCheckDevice(void) {
  extern u8 CheckBuffer_804E6140[];
  extern volatile s32 lowDone_8056F778,lowIntType_80570550;
  extern const char *__DVDDeviceErrorMessage[];
- u8 rev[8];u32 version;const char *msg;const char **msgs;Color fg;Color bg;Color fgCopy;Color bgCopy;u32 offset=0x460A0000;
+ u8 rev[8];u32 version;const char *msg;const char **msgs;Color fg;Color bg;Color bgCopy;Color fgCopy;Color *bgArg;Color *fgArg;u32 offset=0x460A0000;
  if(OSGetPhysicalMem2Size()==0x8000000)return 1;
  __OSGetIOSRev(rev);
  version=rev[1];
@@ -4602,8 +4602,9 @@ s32 __DVDCheckDevice(void) {
  if(SCGetLanguage()==0)OSSetFontEncode(1);else OSSetFontEncode(0);
  msgs=__DVDDeviceErrorMessage;
  msg=SCGetLanguage()>6?msgs[1]:msgs[SCGetLanguage()];
- fgCopy=fg;bgCopy=bg;
-((void (*)(Color *,Color *,const char *))OSFatal)(&fgCopy,&bgCopy,msg);return 0;
+ bgCopy=bg;bgArg=&bgCopy;
+fgCopy=fg;fgArg=&fgCopy;
+((void (*)(Color *,Color *,const char *))OSFatal)(fgArg,bgArg,msg);return 0;
  unavailable:return 0;
  fatal:__DVDShowFatalMessage();return 0;
 }
@@ -4916,7 +4917,7 @@ if(arg1&31) {OSReport(messages+0x51C,messages+0x4C8);return 0;}
 index=lbl_80570560;
 active.v=1;
 lbl_80570558=active.v;
-base=pool;
+base=(u8 *)&lbl_804E6160[0];
 offset=index<<5;
 entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1) {OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
@@ -4925,7 +4926,7 @@ if(entry->magic!=0xFEEBDAED) {OSReport(messages+0x2A8);while(1){}}
 entry->active=active.v;entry->busy=active.v;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
-block=(DVDAsyncRequest*)(pool+(index<<5));
+block=&lbl_804E6160[index];
 next=lbl_8057055C+1;
 lbl_8057055C=next;
 if(next>=4) { next=0; lbl_8057055C=0; }
