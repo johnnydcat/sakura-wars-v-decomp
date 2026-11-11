@@ -6853,6 +6853,7 @@ M2C_UNK fn_80233268(s32 arg0) {
 }
 
 #pragma push
+#pragma opt_propagation off
 void fn_802332A0(s32 arg) {
  M2C_UNK fn_80237FF8(s32);
  void fn_80232AA0(void *);
@@ -16196,7 +16197,7 @@ void fn_80249608(void) {
  extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
  M2C_UNK fn_803546C0(s32,s32); M2C_UNK fn_803540A0(volatile void *); void OSCancelThread(void *); s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
  s32 *p=(s32 *)lbl_80462198;
- s32 *cfg;
+ volatile s32 *cfg;
  s32 enabled;
  if(--p[1]==0) {
  p[0x9E8/4]=0; fn_803546C0((s32)p+0x398,1);
@@ -16205,7 +16206,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  fn_803540A0((u8 *)p+0x78);
  while(p[0x9D4/4]==0) fn_803540A0((u8 *)p+0x78);
- cfg=p+4;
+ cfg=(volatile s32 *)((u8 *)p+0x10);
  if(cfg[5]!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
@@ -25893,15 +25894,13 @@ s32 *fn_8025DD2C(s32 *arg0) {
     s32 **slots = (s32 **)(lbl_80472390 + 0x1654);
     s32 (*tbl)[8] = (s32 (*)[8])lbl_803D1550;
     s32 *p;
-    s32 i;
     p = arg0 - 0x80; slots[6] = p; fn_802864A0(p, (s32 *)(lbl_80472390 + 0x1430), 0x80);
     p = arg0 - 0x84; slots[5] = p; fn_802864A0(p, tbl[5], 4);
     p = arg0 - 0x8C; slots[4] = p; fn_802864A0(p, tbl[4], 8);
     p = arg0 - 0x94; slots[3] = p; fn_802864A0(p, tbl[3], 8);
     p = arg0 - 0x9C; slots[2] = p; fn_802864A0(p, tbl[2], 8);
     p = arg0 - 0xA4; slots[1] = p; fn_802864A0(p, tbl[1], 8);
-    i = 0;
-    p = arg0 - 0xAC; slots[i] = p; fn_802864A0(p, (s32 *)((u8 *)lbl_803D1550 + 0), 8);
+    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, tbl[0], 8);
     return arg0 - 0xAC;
 }
 #pragma pop
