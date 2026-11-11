@@ -1,15 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void HidReady_802EFF78(u8 *q,u8 i) {
- extern u8 lbl_804DBB98[];
- q[0]=4;
- (lbl_804DBB98+i*0x34)[0xa]=1;
- (*(void (**)(u32,u32,u32,u32))(lbl_804DBB98+0x340))(i,0,0,0);
-}
-#pragma pop
 
 typedef struct BtePtrWrap { u8 *p; } BtePtrWrap;
 typedef struct BtePktWrap { s16 *p; } BtePktWrap;
@@ -3390,7 +3380,7 @@ return;
 p=lbl_804D8ED8+0x34;
 for(index=0;index<4;index++,p+=0x11C){
 if(!p[0x119]){
-p[0x119]=(p[0x119]==0);*(u16*)p=arg3;p[0x11A]=arg4;*(u16*)(p+4)=0;
+p[0x119]=!p[0x119];*(u16*)p=arg3;p[0x11A]=arg4;*(u16*)(p+4)=0;
 fn_802E4A5C(index);memcpy(p+8,arg0,6);
 if(arg1)memcpy(p+0xE,arg1,3);
 if(arg2)memcpy(p+0x11,arg2,0xF8);
@@ -9923,7 +9913,7 @@ r=lbl_804DBB98+index*52;
 if(r[0] && r[0x10] && (arg0==*(u16*)(r+0x14)||arg0==*(u16*)(r+0x16))) break;
 }
 if(index!=16) {q=lbl_804DBB98+index*52;p=q+16;}
-if(!p || !(p[1]&1) || ((handle=*(u16*)(p+4),arg0==handle)&&p[0]!=1) || (arg0==*(u16*)(p+6)&&p[0]!=2)) {
+if(!p || !(p[1]&1) || (arg0==(handle=*(u16*)(p+4))&&p[0]!=1) || (arg0==*(u16*)(p+6)&&p[0]!=2)) {
 if(lbl_804DBB98[0x401]>=2U)fn_802D87A0((void*)0x1e0001,messages+0x1bc,arg0);
 } else {
 if(arg1) {
@@ -11867,7 +11857,9 @@ lbl_804DBFA0[0]=0;
 
 #pragma global_optimizer off
 #pragma global_optimizer off
-void fn_802F442C(void * const arg0) {
+#pragma global_optimizer off
+#pragma global_optimizer off
+void fn_802F442C(void *arg0) {
  M2C_UNK fn_802D5CB0(s32);
  M2C_UNK fn_802D60E0(void *,void *);
  void fn_802D8D90(void *,s16,s32);
@@ -11881,10 +11873,13 @@ void fn_802F442C(void * const arg0) {
  u8 *str=lbl_8041E828;
  void *found;
  void *link=0;
- u32 word=p[8]+(p[9]<<8);
+ u32 word;
+ u32 handle;
  u16 psm, channel;
- u16 type,len,param,offset;
- u32 handle=word&0xFFF;
+ u16 type, param, offset;
+ u16 len, dlen;
+ word=p[8]+(p[9]<<8);
+ handle=word&0xFFF;
  if(((word>>12)&3)!=2U) {
   if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,str+0,(word>>12)&3);
   fn_802D5CB0((s32)arg0);
@@ -11892,10 +11887,10 @@ void fn_802F442C(void * const arg0) {
  }
  found=fn_802F55A4(handle);
  if(!found) {
-  len=p[0xe]+(p[0xf]<<8);
+  dlen=p[0xe]+(p[0xf]<<8);
   psm=p[0x10];
-  if(M2C_FIELD(arg0,u16*,6)==0 && len==1 && (psm==0xA || psm==2) && (u8)((s32(*)(s32))fn_802E7D6C)(handle)==0) {
-   if(lbl_804DBFA0[0]>=2U) ((void(*)(void*,const void*,u32,u32,u32,u32,u32))fn_802D8820)((void*)0x80001,str+0x24,handle,M2C_FIELD(arg0,u16*,6),len,psm,M2C_FIELD(lbl_804DBFA0,u16*,0x7C8));
+  if(M2C_FIELD(arg0,u16*,6)==0 && dlen==1 && (psm==0xA || psm==2) && (u8)((s32(*)(s32))fn_802E7D6C)(handle)==0) {
+   if(lbl_804DBFA0[0]>=2U) ((void(*)(void*,const void*,u32,u32,u32,u32,u32))fn_802D8820)((void*)0x80001,str+0x24,handle,M2C_FIELD(arg0,u16*,6),dlen,psm,M2C_FIELD(lbl_804DBFA0,u16*,0x7C8));
    M2C_FIELD(arg0,u16*,6)=2;
    link=lbl_804DBFA0;
    fn_802D60E0((u8 *)link+0x7C0,arg0);
@@ -15839,7 +15834,7 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
  extern u8 lbl_804DCBA0[];
  extern u8 lbl_8041F910[];
  SdpInitDatabase *db = arg0;
- BteSearchUuid *src;
+ struct {BteSearchUuid *p;} src;
  u16 *src16;
  struct {u16 value;} index;
  if(arg0 == 0 || (u32)arg1 < 0x6c || (u32)arg4 > 0xc || (u32)arg2 > 3) {
@@ -15851,9 +15846,9 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
  db->remaining = arg1 - 0x6c;
  db->record = 0;
  M2C_FIELD(arg0,void**,0x68) = (u8*)arg0 + 0x6c;
- src = (BteSearchUuid*)arg3;
+ src.p = (BteSearchUuid*)arg3;
  for(index.value = 0; index.value < (u16)arg2; index.value++) {
-  db->uuids[index.value] = *src++;
+  db->uuids[index.value] = *src.p++;
  }
  db->uuidCount = arg2;
  src16 = (u16*)arg5;
@@ -17957,6 +17952,7 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
 
 #pragma push
 #pragma global_optimizer off
+#pragma opt_lifetimes off
 void fn_802E77F0(u16 handle, u32 status)
 {
     void *fn_802E0E18(void *); u8 fn_802EB944(s32, BteArg944); u8 fn_802E8B20(void *); s32 fn_802ED2AC(u8); s32 fn_802ECD38(u8);
@@ -17997,7 +17993,8 @@ void fn_802E77F0(u16 handle, u32 status)
                     if (old != 5) {
                         dev2[0x7F] = 5;
                         mode = saved;
-                        if (fn_802EB944(handle, mode) == FALSE)
+                        res = fn_802EB944(handle, mode);
+                        if (res == FALSE)
                             dev2[0x7F] = old;
                     }
                 }
@@ -18040,6 +18037,7 @@ void fn_802E77F0(u16 handle, u32 status)
         }
     }
 }
+#pragma opt_lifetimes on
 #pragma pop
 
 #pragma opt_common_subs reset
