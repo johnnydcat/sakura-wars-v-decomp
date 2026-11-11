@@ -4836,7 +4836,7 @@ return 1;
 
 #pragma global_optimizer off
 #pragma push
-#pragma function_align 4
+#pragma opt_propagation off
 s32 fn_8030A920(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5){
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -4848,7 +4848,7 @@ s32 fn_8033CA70(s32,s32,s32,s32,void*,M2C_UNK*,void*);
 u8 *pool=(u8*)lbl_804E6160;
 char *messages=lbl_804210D0;
 DVDAsyncRequest *block,*entry;
-u32 *vec;
+struct {u32 *p;} vec;
 u8 *base;
 s32 offset,index,result,next;
 s32 active;
@@ -4872,20 +4872,20 @@ next=lbl_8057055C+1;
 lbl_8057055C=next;
 if(next>=4){next=0;lbl_8057055C=0;}
 lbl_80570574[next<<5]=0x8B;
-vec=(u32*)(pool+0xC0);
+vec.p=(u32*)(pool+0xC0);
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),s32*,4)=arg0;
-vec[1]=0x20;
+vec.p[1]=0x20;
 *(u32*)(pool+0xC0)=(u32)(lbl_80570574+(lbl_8057055C<<5));
-vec[2]=arg1;
-if(arg1==0)vec[3]=0;else vec[3]=0x2A4;
-vec[4]=arg3;
-if(arg3==0)vec[5]=0;else vec[5]=arg2;
-vec[6]=arg4;
-vec[7]=0x49E4;
-vec=(u32*)(pool+0xC0);
-vec[8]=(u32)(pool+0x120);
-vec[9]=0x20;
-result=fn_8033CA70(lbl_8056F780,0x8B,3,2,vec,(M2C_UNK*)fn_8030A350,block);
+vec.p[2]=arg1;
+if(arg1==0)vec.p[3]=0;else vec.p[3]=0x2A4;
+vec.p[4]=arg3;
+if(arg3==0)vec.p[5]=0;else vec.p[5]=arg2;
+vec.p[6]=arg4;
+vec.p[7]=0x49E4;
+vec.p=(u32*)(pool+0xC0);
+vec.p[8]=(u32)(pool+0x120);
+vec.p[9]=0x20;
+result=fn_8033CA70(lbl_8056F780,0x8B,3,2,vec.p,(M2C_UNK*)fn_8030A350,block);
 if(result){OSReport(messages+0x3D0,result);block->busy=0;return 0;}
 return 1;
 }
@@ -9364,6 +9364,7 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
  M2C_FIELD(gx,u32*,0x5FC)=0;
 }
 #pragma pop
+#pragma scheduling on
 #pragma push
 #pragma dont_inline off
 #pragma opt_prologue on
