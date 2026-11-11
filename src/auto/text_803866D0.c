@@ -1,10 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 SwapRenderScale80388A78(f32 *p, f32 value) { f32 old = p[16]; p[16] = value; return old; }
-#pragma pop
+
 typedef const void *Arg8038CDD8;
 extern s32 lbl_8056E020[];
 extern u8 lbl_8056E4A0[];
