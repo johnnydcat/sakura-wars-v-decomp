@@ -191,7 +191,7 @@ struct VObj80326 {
     virtual void s9();
     virtual void s10();
     virtual s32 s11(u32);
-    virtual void s12(u32, s32) __attribute__((noreturn));
+    virtual void s12(u32, s32);
     virtual void *s13(s32, s32);
     virtual void *s14(s32, s32);
     virtual void s15(s32, s32);
@@ -2358,7 +2358,6 @@ extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
         return;
     }
     arg0->s12(arg1, arg2);
-    return;
 }
 #pragma cplusplus reset
 
