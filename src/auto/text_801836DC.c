@@ -10178,7 +10178,7 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 }
 
 #pragma opt_propagation reset
-void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
+void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
     s32 fn_8019F284(void *, s32);
     s32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, void *, s32, s32);
