@@ -93,6 +93,7 @@ typedef struct BteHidCbTable { u8 pad[0x340]; void (*callback)(u8, s32, s32, s32
 extern u8 lbl_8041D5C0[];
 
 static inline void BteWriteDeviceIdU16(u8 **p, const u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
+static inline void BteWriteDeviceIdU16v(u8 **p, const volatile u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
 static inline void BteStartCallbackTimer(void *timer, s16 event, void (*callback)(void), s32 timeout) {
 void fn_802D8D90(void*,s16,s32);
 M2C_FIELD(timer,void(**)(void),0x10)=callback;
@@ -2100,7 +2101,7 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
  BteLinkOptions options; u8 mode1,mode2;
  s32 off,off2,timerOffset; u8 i,j;
  u8 selected=0; u16 delay=0; u8 excluded=0; u8 *entry=0; u32 allowed=0; s32 candidates=0;
-  u8 a,b; u8 *q; u8 count; u8 *map,*p; u8 k; u8 *table,*timer,*mode; u8 timerIndex; struct { u8 *p; } base;
+  u8 a,b; u8 *q; u8 count; u8 *map,*p; u8 k; u8 *table,*timer,*mode; u8 timerIndex;
  if(lbl_804D8B74[0x4D]) {
  for(i=0;i<lbl_804D8B74[0x4D];i++) {
  off=i*11;
@@ -2116,8 +2117,7 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
  if(q[0]==p[7] && (q[1]==0xFF || q[1]==p[8])) break;
  }
  q=map+k*3;
- base.p=lbl_8056F6BC;
- table=base.p+q[2]*0x4A;
+ table=lbl_8056F6BC+q[2]*0x4A;
  allowed|=table[0]; mode=table+p[9]*8; a=mode[2];
  if(!(excluded&a)) {
  table+=M2C_FIELD(lbl_804D8C78+off2,u8*,9)*8;b=table[2];candidates|=b;
@@ -11859,6 +11859,10 @@ lbl_804DBFA0[0]=0;
 #pragma global_optimizer off
 #pragma global_optimizer off
 #pragma global_optimizer off
+#pragma global_optimizer off
+#pragma global_optimizer off
+#pragma global_optimizer off
+#pragma opt_lifetimes off
 void fn_802F442C(void *arg0) {
  M2C_UNK fn_802D5CB0(s32);
  M2C_UNK fn_802D60E0(void *,void *);
@@ -11876,8 +11880,8 @@ void fn_802F442C(void *arg0) {
  u32 word;
  u32 handle;
  u16 psm, channel;
- u16 type, param, offset;
- u16 len, dlen;
+ u16 type, len, param, offset;
+ u16 dlen;
  word=p[8]+(p[9]<<8);
  handle=word&0xFFF;
  if(((word>>12)&3)!=2U) {
@@ -15834,7 +15838,7 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
  extern u8 lbl_804DCBA0[];
  extern u8 lbl_8041F910[];
  SdpInitDatabase *db = arg0;
- struct {BteSearchUuid *p;} src;
+
  u16 *src16;
  struct {u16 value;} index;
  if(arg0 == 0 || (u32)arg1 < 0x6c || (u32)arg4 > 0xc || (u32)arg2 > 3) {
@@ -15846,9 +15850,10 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
  db->remaining = arg1 - 0x6c;
  db->record = 0;
  M2C_FIELD(arg0,void**,0x68) = (u8*)arg0 + 0x6c;
- src.p = (BteSearchUuid*)arg3;
+
  for(index.value = 0; index.value < (u16)arg2; index.value++) {
-  db->uuids[index.value] = *src.p++;
+  db->uuids[index.value] = *(BteSearchUuid*)arg3;
+ arg3=(u8*)arg3+20;
  }
  db->uuidCount = arg2;
  src16 = (u16*)arg5;
@@ -17960,7 +17965,7 @@ void fn_802E77F0(u16 handle, u32 status)
     typedef struct { u8 pad0[0x20]; u8 id; u8 pad1[0x197C - 0x21]; u8 pending; } Ctl;
     u8 *dev;
     u8 *dev2;
-    u8 saved;
+    u32 saved;
     u8 old;
     u8 res;
     u8 queued;
@@ -17992,9 +17997,8 @@ void fn_802E77F0(u16 handle, u32 status)
                     old = dev2[0x7F];
                     if (old != 5) {
                         dev2[0x7F] = 5;
-                        mode = saved;
-                        res = fn_802EB944(handle, mode);
-                        if (res == FALSE)
+                        mode = (u8)saved;
+                        if (fn_802EB944(handle, mode) == FALSE)
                             dev2[0x7F] = old;
                     }
                 }
