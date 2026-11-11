@@ -6334,13 +6334,13 @@ static inline void SwizzleTexel80392E38(u8 *tex, u8 *dst, u8 *src, u32 sx, u32 s
 #pragma opt_loop_invariants on
 s32 fn_80392E38(u8 *arg0) {
  M2C_UNK memcpy(); void DCFlushRange(void *,u32);
- u32 so; u32 sy,y,x; s32 step,bpp; u32 w,h,i; s32 size,rowSize; u32 sx,syb; u8 *src,*dst; u8 fmt;
+ u32 so; u32 sy,y,x; s32 step,bpp; u32 w,h,i; s32 size,rowSize; u32 sx,syb; u8 *src,*dst; u16 fullHeight,fullWidth; u8 fmt;
  if (*(s32 *)(arg0+0x58)!=0) return 0;
- fmt=arg0[0x20]; step=8/fmt; *(s32 *)(arg0+0x58)=1;
- w=(u32)*(u16 *)(arg0+4)>>2; h=(u32)*(u16 *)(arg0+6)>>2;
+ fmt=arg0[0x20]; fullWidth=*(u16*)(arg0+4); fullHeight=*(u16*)(arg0+6); *(s32 *)(arg0+0x58)=1; step=8/fmt;
+ w=(u32)fullWidth>>2; h=(u32)fullHeight>>2;
  if(step<=0)step=1; bpp=fmt>>3; if(bpp<=0)bpp=1;
- size=fmt * *(u16 *)(arg0+4) * *(u16 *)(arg0+6)/8;
- rowSize=(u32)(fmt*w*h)>>3;
+ size=fullWidth * fullHeight * fmt/8;
+ rowSize=(u32)(w*h*fmt)>>3;
  fn_80388C98(); dst=(u8*)fn_80388CAC(size); lbl_80570B70=(s32)dst; src=*(u8**)(arg0+0x2C);
  for(i=0;i<16;i++){sx=w*(i&3);syb=h*(i>>2);
  for(y=0;y<h;y++){sy=syb+y;for(x=0;x<w;x+=step){
