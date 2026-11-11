@@ -13050,7 +13050,6 @@ void fn_800BC238(void *arg0, void *arg1) {
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma global_optimizer on
-#pragma scheduling 604
 #pragma cplusplus on
 extern "C" s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
 extern const f32 lbl_80571E40,lbl_80571E80;
