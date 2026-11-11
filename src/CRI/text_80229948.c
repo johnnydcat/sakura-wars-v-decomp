@@ -3777,22 +3777,16 @@ s32 fn_802355C0(s32);
 #pragma opt_propagation off
 void fn_8022D9F4(Arg8022D9F4 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  s32 fn_802355A8(void *);
+ s32 fn_802355C0(s32);
  s32 fn_802436D4(void *);
- Arg8022D9F4 self;
- s32 *out3;
- s32 *out2;
  s32 info;
  u8 *objects;
  void *first;
  s32 i;
- s32 *out1;
  s32 count;
  s32 half;
-
+ Arg8022D9F4 self;
  self=arg0;
- out3=arg3;
- out2=arg2;
- out1=arg1;
  objects=(u8 *)self;
  info=(s32)self+0x1C;
  i=0;
@@ -3801,14 +3795,14 @@ void fn_8022D9F4(Arg8022D9F4 arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  void **obj=M2C_FIELD(objects,void ***,0xC);
  M2C_FIELD(*obj,void (**)(void *,s32,s32,void *),0x18)(obj,0,0x4000,(void *)info);
  }
- *out1=(M2C_FIELD(self,s32 *,0x1C)-fn_802436D4(first))/2;
+ *arg1=(M2C_FIELD(self,s32 *,0x1C)-fn_802436D4(first))/2;
  half=M2C_FIELD(self,s32 *,0x20)/2;
  count=M2C_FIELD(self,s32 *,0x38);
  if(half<count) count=half;
- *out2=count;
+ *arg2=count;
  count=M2C_FIELD(self,s32 *,0x3C);
- if(count>=0) *out3=count-M2C_FIELD(self,s32 *,0x40);
- else *out3=0x1FFFFFFF;
+ if(count>=0) *arg3=count-M2C_FIELD(self,s32 *,0x40);
+ else *arg3=0x1FFFFFFF;
  fn_802355A8(M2C_FIELD(self,void **,4));
 }
 #pragma pop
