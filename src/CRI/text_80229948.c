@@ -12829,9 +12829,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  u8 sp48[64],sp8[64];
  void *message;
  CriInfo8023 *info;
- s32 n;
- struct {s32 value;} remaining;
- struct {s32 value;} offset;
+ s32 n, remaining;
  void (*cb)(s32,s32);
  info=(CriInfo8023 *)arg0;
  if(!arg0) {
@@ -12858,10 +12856,10 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=info->unk14+info->unk10;
- offset.value=info->unk10;
- remaining.value=info->unkC;
- info->unk10=offset.value+arg2;
- info->unkC=remaining.value-M2C_FIELD(arg3,s32*,4);
+ remaining=info->unkC;
+ arg1=info->unk10+arg2;
+ info->unk10=arg1;
+ info->unkC=remaining-(arg1=M2C_FIELD(arg3,s32*,4));
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -14729,7 +14727,7 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-state->callbacks[1].fn(((HookCallback *)lbl_80460E58)->arg);
+state->callbacks[1].fn(HookCallback_GetArg(&state->callbacks[1]));
 }
 }
 return result;
@@ -15804,7 +15802,8 @@ void fn_80248E40(void *arg0, s32 arg1) {
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ p=arg0, i=0;
+ m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
