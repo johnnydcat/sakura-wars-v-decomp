@@ -6,10 +6,6 @@ static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
 
-static inline u32 StoreThenSwapU32(u32 *dst, u32 previous, u32 value) {
-    *dst = previous;
-    return __lwbrx(&value, 0);
-}
 
 #pragma push
 #pragma opt_instruction_scheduling on
