@@ -1988,6 +1988,7 @@ void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  BteResult0A24 fn_802E0A24(s32,M2C_UNK,M2C_UNK,M2C_UNK,u32*,s32);
  M2C_UNK memset(void*,s32,s32);
@@ -13285,14 +13286,14 @@ s32 fn_802F83CC(void *arg0) {
  s32 remaining;
  struct {s32 v;} connection;
  struct {u8 v;} channel;
- u16 len;
+ struct {u16 v;} length;
  if(M2C_FIELD(arg0,s32 *,0x28)) {
  while(!M2C_FIELD(arg0,u8 *,0x24) && M2C_FIELD(arg0,u8 **,0x6C) && M2C_FIELD(arg0,u8 **,0x6C)[0x71]) {
  p=fn_802D6360((u8 *)arg0+0x18);
  if(p) {
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void *)0x90003,lbl_8041EECC);
- len=*(u16 *)((u8 *)p+2);
- remaining=M2C_FIELD(arg0,s32 *,0x28)-len;
+ length.v=*(u16 *)((u8 *)p+2);
+ remaining=M2C_FIELD(arg0,s32 *,0x28)-length.v;
  connection.v=M2C_FIELD(arg0,s32 *,0x6C);
  channel.v=*((u8 *)arg0+0xD);
  M2C_FIELD(arg0,s32 *,0x28)=remaining;
