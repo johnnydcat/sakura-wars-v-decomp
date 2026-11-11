@@ -8339,14 +8339,12 @@ s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
 void OSReport(const char *, ...);
 u32 path;
-union {void *context; u8 *bytes;} saved;
 if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
-saved.context=arg1;
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,saved.bytes+0xB0,(void*)fn_80348F90,saved.context);
+arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -15025,8 +15023,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     SCParsedItem item;
     u8 *tbl;
     u8 *endEntry;
-    s32 ok;
-struct Byte {u8 value;} hi;
+    enum ParseResult { Failed, Parsed } ok;
 
     entry = lbl_80435628;
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
@@ -15041,11 +15038,11 @@ struct Byte {u8 value;} hi;
         memcpy(end, "SCed", 4);
     }
     if ((u32)(arg0 + 6) > (u32)end) {
-        ok = 0;
+        ok = Failed;
     } else {
-        ok = 1;
-        hi = *(struct Byte *)(arg0+4);
-        count = (hi.value << 8) | arg0[5];
+        ok = Parsed;
+        v = arg0[4];
+        count = (v << 8) | arg0[5];
     }
     if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
@@ -15198,7 +15195,8 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     u16 *tbl;
     u16 *ids;
     u32 newTotal;
-    u16 offset;
+    u32 remaining;
+    u32 endOffset;
 
     if (arg0 >= lbl_80570814) {
         goto fail;
@@ -15264,13 +15262,12 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     ids = (u16 *) (base + 6);
     count = ItemNumTotal_80570810;
     last = &ids[count];
-    memmove(ids[0] + base + 2, ids[0] + base, ids[count] - ids[0]);
+    memmove(base + (ids[0]+2), base + ids[0], (u32)ids[count] - ids[0]);
     do {
         *ids += 2;
         ids++;
     } while (ids <= last);
-    offset=*last;
-    p = base + offset;
+    p = base + *last;
     p[0] = (u8) (arg1 | (len - 1));
     memcpy(p + 1, name, len);
     p += len + 1;
@@ -15284,8 +15281,10 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     tbl = (u16 *) (base + ItemIDOffsetTblOffset_80570818);
     tbl[-(s32) arg0] = (u16) ((u8 *) last - base);
     newTotal = ItemNumTotal_80570810 + 1;
-    ItemRestSize_8057080C -= total + 2;
-    last[1] = last[0] + total;
+    remaining=ItemRestSize_8057080C;
+    endOffset=last[0];
+    ItemRestSize_8057080C=remaining-(total+2);
+    last[1]=endOffset+total;
     ItemNumTotal_80570810 = newTotal;
     M2C_FIELD(base, u16 *, 4) = (u16) newTotal;
     lbl_8057081D = 1;
@@ -17214,6 +17213,7 @@ s32 fn_8035BED0(void) {
  if(dest) { s32 i; src=lbl_804FA880; for(i=0;i<56;i++) *dest++=*src++; }
  return result;
 }
+#pragma opt_propagation reset
 void fn_8035C130(void) {
 #pragma global_optimizer reset
     extern s32 lbl_805708DC;
