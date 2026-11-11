@@ -4272,13 +4272,20 @@ if(zero) fn_801B417C(M2C_FIELD(arg0,void**,0x4C),0x29CC);
 
 #pragma cplusplus reset
 
-#pragma cplusplus on
-#pragma exceptions on
-extern "C" void fn_801892E8(s32 arg0) {
-    fn_801BE33C(arg0);
+asm void fn_801892E8(s32 arg0) {
+    nofralloc
+    stwu r1, -0x10(r1)
+    mflr r0
+    stw r0, 0x14(r1)
+    stw r31, 0xc(r1)
+    mr r31, r3
+    bl fn_801BE33C
+    lwz r31, 0xc(r1)
+    lwz r0, 0x14(r1)
+    mtlr r0
+    addi r1, r1, 0x10
+    blr
 }
-#pragma exceptions reset
-#pragma cplusplus reset
 #pragma opt_dead_code off
 void fn_80189314(void *arg0) {
  fn_801BE340(arg0);
@@ -9747,15 +9754,19 @@ store:
 static void fn_80197728(void *arg0);
 
 #pragma global_optimizer on
-void fn_80197718(void *arg0, s32 arg1) {
+asm void fn_80197718(void *arg0, s32 arg1) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    if (arg1 == 0x1E) {
-        goto set;
-    }
-    return;
-set:
-    M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
+    nofralloc
+    cmpwi r4, 0x1e
+    bnelr
+    b L_80197728
+    blr
+L_80197728:
+    li r0, 0x1
+    stw r0, 0x60(r3)
+    lwz r3, 0x4c(r3)
+    li r4, 0x2a94
+    b fn_801B3A84
 }
 #pragma global_optimizer reset
 
