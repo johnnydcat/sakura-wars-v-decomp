@@ -44,7 +44,7 @@ static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[in
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
 typedef struct AnimEntry7708 { f32 scale; f32 a[4]; f32 b[4]; f32 pos[3]; } AnimEntry7708;
-typedef struct AnimHead7708 { f32 scale; f32 a[4]; } AnimHead7708;
+typedef struct AnimScale7708 { f32 scale; } AnimScale7708;
 typedef struct AnimVec4_7708 { f32 x, y, z, w; } AnimVec4_7708;
 typedef struct AnimVec3_7708 { f32 x, y, z; } AnimVec3_7708;
 typedef struct AnimRow7708 { f32 scale; AnimVec4_7708 a; AnimVec4_7708 b; AnimVec3_7708 pos; } AnimRow7708;
@@ -4490,12 +4490,11 @@ void fn_801F7020(void *arg0, void *arg1) {
  f32 az,ay,ax,aw,bz,by,bx,bw;
 
     i = fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34));
-    M2C_FIELD(&d,u32*,0)=M2C_FIELD(&lbl_803C7708[i],u32*,0);
     *(AnimVec4_7708 *)d.a=*(const AnimVec4_7708 *)lbl_803C7708[i].a;
+    *(u32 *)&d.scale=*(const u32 *)&lbl_803C7708[i].scale;
     *(AnimVec4_7708 *)d.b=*(const AnimVec4_7708 *)lbl_803C7708[i].b;
     *(AnimVec3_7708 *)d.pos=*(const AnimVec3_7708 *)lbl_803C7708[i].pos;
     r31 = 1;
-#pragma scheduling 750
     bx=d.b[0]; by=d.b[1]; bz=d.b[2]; bw=d.b[3];
     ax=d.a[0]; ay=d.a[1]; az=d.a[2]; aw=d.a[3];
     params[7] = aw;
