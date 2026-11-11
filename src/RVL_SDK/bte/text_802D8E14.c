@@ -1298,12 +1298,6 @@ void fn_802DA2BC(void *arg0){
  if(p){*p=0x207;fn_802D92C0((s32)p);}
 }
 
-static inline void BteStartTimerDA30C(u8 *timer, void (*cb)(void)) {
- void fn_802D92DC(s32,s32,s32);
- M2C_FIELD(timer,void (**)(void),8)=cb;
- fn_802D92DC((s32)timer,0,3000);
-}
-
 #pragma push
 #pragma dont_inline on
 #pragma peephole off
