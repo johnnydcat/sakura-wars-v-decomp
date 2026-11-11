@@ -7478,17 +7478,16 @@ void fn_802E9950(void *arg0) {
 #pragma optimization_level 1
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
- u16 handle;
- struct {u8 v;} st;
- st.v=arg0[0];
- handle=arg0[1]+(arg0[2]<<8);
+ struct {u32 v;} h;
+ u8 status=arg0[0];
+ h.v=arg0[1]+(arg0[2]<<8);
  M2C_FIELD(&spec,u8*,0)=arg0[3];
  M2C_FIELD(&spec,u8*,1)=arg0[4];
  spec.words[1]=arg0[5]+(arg0[6]<<8)+(arg0[7]<<16)+(arg0[8]<<24);
  spec.words[3]=arg0[9]+(arg0[10]<<8)+(arg0[11]<<16)+(arg0[12]<<24);
  spec.words[4]=arg0[13]+(arg0[14]<<8)+(arg0[15]<<16)+(arg0[16]<<24);
  spec.words[5]=arg0[17]+(arg0[18]<<8)+(arg0[19]<<16)+(arg0[20]<<24);
- fn_802E01C4(st.v,handle,&spec);
+ fn_802E01C4(status,(u16)h.v,&spec);
 }
 #pragma optimization_level reset
 
@@ -8443,23 +8442,19 @@ s32 fn_802EC3E0(u32 a) {
 
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling 750
 s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- s32 high;
  u8 *p=fn_802D5BC0(2);
  if(!p) return 0;
- high=arg0>>8;
  M2C_FIELD(p,u16 *,2)=20;M2C_FIELD(p,u16 *,4)=0;
  p[8]=0x28;p[9]=4;p[10]=17;
- p[11]=arg0;p[12]=high;
+ p[11]=arg0;p[12]=arg0>>8;
  p[13]=arg1;p[14]=arg1>>8;p[15]=arg1>>16;p[16]=arg1>>24;
  p[17]=arg2;p[18]=arg2>>8;p[19]=arg2>>16;p[20]=arg2>>24;
  p[21]=arg3;p[22]=arg3>>8;p[23]=arg4;p[24]=arg4>>8;
  p[25]=arg5;p[26]=arg6;p[27]=arg6>>8;
  fn_802E96E8(p);return 1;
 }
-#pragma scheduling reset
 #pragma pop
 
 void fn_802EC558(void *arg0, u8 *arg1, u32 arg2, u32 arg3, s16 arg4, u16 arg5, u8 arg6, u16 arg7) {
@@ -14127,6 +14122,8 @@ M2C_FIELD(arg0,u8*,0x6C)=4;
 #pragma pop
 
 void fn_802FB874(void *, s32);
+static inline u8 *BteSetState802FA0B8(u8 *p, u8 v) { u8 *r = p; p[0x6C] = v; return r; }
+static inline u8 *BteClearMsg802FA0B8(u8 *p) { p[2] = 0; p[0x20] = 0; p[6] = 0; *(u16 *)p = 0; return p; }
 #pragma push
 #pragma opt_lifetimes off
 void fn_802FA0B8(void *arg0, void *arg1) {
