@@ -567,6 +567,16 @@ typedef struct DrawParams1034 { f32 x,y,z,w; u32 color; s32 a,b; } DrawParams103
 typedef struct RenderMaskCCE88 { u8 pad[0x42]; u16 flags:16; } RenderMaskCCE88;
 typedef union QuadColorCCE88 { u32 value; struct { u32 alpha:8, red:8, green:8, blue:8; } c; } QuadColorCCE88;
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
+static inline void InitQuadTrialC0658(QuadVertex *v,void *obj,f32 x,f32 y) {
+extern const f32 lbl_80571F4C;
+struct {f32 w,h;} extent;
+extent.w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
+extent.h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
+v->x=x;v->y=y;v->z=lbl_80571F4C;
+v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((x-M2C_FIELD(obj,f32*,0x3C))/extent.w)+M2C_FIELD(obj,f32*,0x50);
+v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((y-M2C_FIELD(obj,f32*,0x40))/extent.h)+M2C_FIELD(obj,f32*,0x54);
+v->color=-1;
+}
 static inline void InitQuadC0658(QuadVertex *v,void *obj,f32 x,f32 y) {
 extern const f32 lbl_80571F4C;
   f32 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
@@ -6165,12 +6175,12 @@ v[2].x=x-width*lbl_80571D5C; v[2].y=ay-height*used; v[2].z=lbl_80571D60;
 v[3].x=x+width*lbl_80571D5C; v[3].y=ay-height*used; v[3].z=lbl_80571D60;
 color=0xffff0000; if(ratio>lbl_80571D64) color=0xff0000ff;
 v[0].color=color;v[1].color=color;v[2].color=color;v[3].color=color; fn_8036E734(v,4,4);
-left=x-width; x=x+width; ratio=ay-lbl_80571D58; width=height*lbl_80571D68; used=lbl_80571D6C;
+left=x-width; x=x+width; denom=ay-lbl_80571D58; width=height*lbl_80571D68; used=lbl_80571D6C;
 for(i=0;i<5;i++) {
 v[0].x=left;v[0].y=ay-width*(f32)i;v[0].z=used;
-v[1].x=left;v[1].y=ratio-width*(f32)i;v[1].z=used;
+v[1].x=left;v[1].y=denom-width*(f32)i;v[1].z=used;
 v[2].x=x;v[2].y=ay-width*(f32)i;v[2].z=used;
-v[3].x=x;v[3].y=ratio-width*(f32)i;v[3].z=used;
+v[3].x=x;v[3].y=denom-width*(f32)i;v[3].z=used;
 v[0].color=-1;v[1].color=-1;v[2].color=-1;v[3].color=-1;fn_8036E734(v,4,4);
 }
 fn_8036E3A4();fn_80363074(mgr);fn_80362968(mgr);fn_8000FC40();
@@ -9845,7 +9855,7 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
  break;
         } case 8: {
             s32 v = (s32) farg0;
-            s32 c0,c1,c2,c3;
+            u32 c3,c2,c1,c0;
             switch (arg3) {
             case 0:
                                                 c2 = (v << 24); c2 |= (obj->colors[2] & 0xFFFFFF);
@@ -15219,6 +15229,7 @@ PointC0658 corners[4];
 f32 scratch[8],hits[8];
 PointC0658 start,step,dir,p,q;
 f32 top,left,right,bottom,t;
+f32 y,x;
 PointC0658 *corner;
 s32 angle;
 s32 i,offset,j;
@@ -15243,7 +15254,7 @@ M2C_FIELD(arg0,s32*,0x7C)=i-1;
 M2C_FIELD(arg0,s32*,0x80)=fn_8000D7B8((i-1)*0x70);
 q=start;j=0;offset=0;
 while(fn_800C0DF0(arg0,(f32*)&q,(f32*)&dir,hits)){
-{ f32 y=hits[1],x=hits[0]; InitQuadC0658(&v[0],arg0,x,y); }
+InitQuadC0658(&v[0],arg0,(x=hits[0]),(y=hits[1]));
 InitQuad3C0658(&v[1],arg0,&hits[2]);
 if(j>=0 && j<M2C_FIELD(arg0,s32*,0x7C)){
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+offset);
