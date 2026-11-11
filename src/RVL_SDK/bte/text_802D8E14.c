@@ -9578,7 +9578,7 @@ u8 fn_802EE8FC(void) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
-#pragma scheduling 509
+#pragma scheduling 750
 u8 fn_802EE9E0(void *arg0, u16 arg1, u8 *arg2) {
 void *memcpy(void *, const void *, unsigned long);
 extern u8 lbl_804DBB98[];
@@ -16837,9 +16837,8 @@ void fn_803006AC(u16 handle, u32 reason) {
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xa0001, msg + 0xB0, handle);
     } else if (reason == 0 && conn->state == 1) {
-        u8 st = 2;
-        u8 *bte = lbl_804DCBA0;
-        conn->state = st;
+        register u8 *bte = lbl_804DCBA0;
+        conn->state = 2;
         fn_802F16D4(handle, bte);
         if (bte[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
     } else {
