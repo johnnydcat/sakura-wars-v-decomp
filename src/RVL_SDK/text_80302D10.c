@@ -8613,20 +8613,22 @@ void fn_80312380(u32 arg0, u32 arg1) {
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 7450
 void fn_803125F0(void) {
     extern void *__GXData;
     u32 nrm;
     u32 cols;
     u32 tex;
     u8 *gx;
+    u8 cmd;
 
     *(volatile u8 *) 0xCC008000 = 8;
     gx = (u8 *) __GXData;
     *(volatile u8 *) 0xCC008000 = 0x50;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x14);
     *(volatile u8 *) 0xCC008000 = 8;
-    *(volatile u8 *) 0xCC008000 = 0x60;
+    cmd = 0x60;
+    *(volatile u8 *) 0xCC008000 = cmd;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x18);
     if (M2C_FIELD(gx, u8 *, 0x525) != 0) {
         nrm = 2;
