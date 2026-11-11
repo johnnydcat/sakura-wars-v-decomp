@@ -2971,11 +2971,9 @@ void fn_8033D690(void *arg0) {
     extern u32 lbl_8057066C;
     s32 clear=0;
     s8 *p;
-    u16 flags;
     minus=lbl_805754B0; one=lbl_805754B4; lo=lbl_805754B8;
     p = (s8 *)arg0 + 0x114;
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
-    flags=M2C_FIELD(arg0,u16*,0x504);
     hi=lbl_805754BC;
     zero=lbl_805754A8;
     M2C_FIELD(arg0, f32 *, 0x528)=minus+lbl_8056F844;
@@ -2994,7 +2992,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0,s32 *,4)=clear;
     M2C_FIELD(arg0,s32 *,0)=clear;
     M2C_FIELD(arg0, u16 *, 0x500)=clear;
-    M2C_FIELD(arg0, u16 *, 0x502)=flags;
+    M2C_FIELD(arg0, u16 *, 0x502)=M2C_FIELD(arg0, u16 *, 0x504);
     M2C_FIELD(arg0, u8 *, 0x5e)=clear;
     M2C_FIELD(arg0, u8 *, 0x4fe)=clear;
     g0=*(u32 *)&lbl_80570668; g1=lbl_8057066C;
@@ -8346,7 +8344,7 @@ path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+arg0=((s32 (*)(void *, u32 *, u32 *, void *, void *))fn_8030FE40)((void*)path,(u32*)((u8*)arg1+0xAC),(u32*)((u8*)arg1+0xB0),(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -9669,7 +9667,8 @@ void DMAErrorHandler(u16 error, void *context, ...) {
 typedef struct { char text[0x230]; } CacheMsgPool;
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_propagation off
+#pragma opt_lifetimes off
 void __OSCacheInit(void) {
     extern char lbl_80427ED8[];
     void DBPrintf(const char *, ...);
@@ -9681,17 +9680,16 @@ void __OSCacheInit(void) {
     void ICEnable(void);
     void DCEnable(void);
     void (*OSSetErrorHandler(u16, void (*)(u16, void *, ...)))(u16, void *, ...);
-    struct {char *p;} msg;
-u32 msr;
-msg.p=lbl_80427ED8;
+    char *msg = lbl_80427ED8;
+    u32 msr;
 
     if (!(PPCMfhid0() & 0x8000)) {
         ICEnable();
-        DBPrintf(msg.p + 0x1B4);
+        DBPrintf(msg + 0x1B4);
     }
     if (!(PPCMfhid0() & 0x4000)) {
         DCEnable();
-        DBPrintf(msg.p + 0x1D0);
+        DBPrintf(msg + 0x1D0);
     }
     if (!(PPCMfl2cr() & 0x80000000)) {
         msr = PPCMfmsr();
@@ -9708,16 +9706,16 @@ msg.p=lbl_80427ED8;
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf((&msg.p[0x1B4]) - 0x1B4);
+            DBPrintf(msg);
             while (PPCMfl2cr() & 1) {
             }
         }
         PPCMtmsr(msr);
         PPCMtl2cr((PPCMfl2cr() | 0x80000000) & 0xFFDFFFFF);
-        DBPrintf(msg.p + 0x1EC);
+        DBPrintf(msg + 0x1EC);
     }
     OSSetErrorHandler(1, DMAErrorHandler);
-    DBPrintf(msg.p + 0x204);
+    DBPrintf(msg + 0x204);
 }
 #pragma pop
 asm f64 __OSLoadFPUContext(void *unused, void *context, f64 value) {
@@ -13244,8 +13242,8 @@ s32 fn_80354340(s32 arg0) {
             tail=M2C_FIELD(queue,void**,4);
             if(!tail) M2C_FIELD(queue,void**,0)=thread;
             else M2C_FIELD(tail,void**,0x2E0)=thread;
-            M2C_FIELD(thread,void**,0x2E4)=tail;
             queue=M2C_FIELD(thread,void**,0x2DC);
+            M2C_FIELD(thread,void**,0x2E4)=tail;
             M2C_FIELD(thread,void**,0x2E0)=0;
             M2C_FIELD(queue,void**,4)=thread;
             owner=M2C_FIELD(thread,void**,0x2F0);
@@ -13966,7 +13964,7 @@ case 5:
 (&work->record)->time=OSGetTime();
 sum=0;
 p=(&work->record)->data;
-for(i=31;i!=0;i--)sum+=*p++;
+for(i=0;i<31;i++)sum+=*p++;
 work->record.checksum=sum;
 error=fn_80347320((s32*)work->file,(s32)&work->record,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 6:error=fn_80348000(work->file,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
@@ -14041,9 +14039,9 @@ void __OSStopPlayRecord(void) {
     if(PlayRecordState_8056F960==4) {
         fn_8034B0C0(work->alarm);
         OSRestoreInterrupts(enabled);
-        rec=(PlayRecordData*)((u8*)&lbl_804EEE20);
+        rec=&work->record;
         rec->time=OSGetTime();
-        p=rec->data;
+        p=(u32*)(rec+1)-31;
         sum=0;
         for(i=31;i;i--) sum+=*p++;
         work->record.checksum=sum;
@@ -18107,4 +18105,7 @@ extern u8 lbl_804E8080[128];
 u8 lbl_804F7600[4608];
 u8 lbl_804F8800[4608];
 u8 lbl_804F9A00[3456];
-
+typedef struct NandUsageCounts {
+    unsigned int blocks;
+    unsigned int files;
+} NandUsageCounts;
