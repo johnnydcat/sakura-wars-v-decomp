@@ -48616,7 +48616,7 @@ extern "C" s32 fn_8014924C(void *arg0,s32 arg1,s32 arg2) {
 #pragma opt_lifetimes off
 #pragma cplusplus on
 #pragma cplusplus on
-extern "C" void fn_80149350(void *self) {
+extern "C" void fn_80149350(void *arg0) {
     s32 fn_8019F284(s32, s32);
     void *fn_801A60F4(void *);
     s32 fn_80148A1C(void *, s32);
@@ -48629,25 +48629,30 @@ extern "C" void fn_80149350(void *self) {
     extern Entry lbl_80401440[16];
     extern u8 lbl_803BFB68[];
     extern const f32 lbl_80572EF0;
-    void *obj;
-    void *cur;
+    s32 i;
     void *sel;
-    void *target;
-    s32 resultA, resultB, resultC;
+    s32 j;
+    s32 resultA, resultB;
+    void *obj;
+    s32 resultC;
     struct {s32 n;} limit;
-    s32 count2;
-    s32 j, i;
+    s32 selOfs;
+    s32 k;
+    s32 offset;
     Entry *entry;
-    s32 k, mode, state, same, selOfs;
+    void *self;
+    void *target;
+    s32 mode, state, same, count2;
 
+    self = arg0;
     if (M2C_FIELD(self, s32 *, 4) & 4) return;
     if (!(M2C_FIELD(self, s32 *, 4) & 1)) return;
     if (!(M2C_FIELD(self, s32 *, 0x188) & 1)) return;
     obj = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(self, s32 *, 0x194));
-    cur = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-    if (obj == NULL || cur == NULL) return;
+    arg0 = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    if (obj == NULL || arg0 == NULL) return;
     same = 1;
-    if (obj != cur) same = 0;
+    if (obj != arg0) same = 0;
 #pragma cplusplus on
     if (((ActorVt *)obj)->v40(same)) {
 #pragma cplusplus reset
@@ -48660,15 +48665,15 @@ extern "C" void fn_80149350(void *self) {
         resultB = fn_80148A1C(self, M2C_FIELD(sel, s32 *, 0x80));
         resultC = fn_80148A1C(self, M2C_FIELD(sel, s32 *, 0x84));
         limit.n = M2C_FIELD(entry, s32 *, 0xC) + 1;
-        for (i = 1, j = 0; i < limit.n; i++, j++) {
+        for (i = 1, j = 0, offset = 4; i < limit.n; offset += 4, i++, j++) {
             if (j == resultB) continue;
-            state = M2C_FIELD(M2C_FIELD(self, void ***, 0x60)[i], s32 *, 0x114);
+            state = M2C_FIELD(*(void **)((u8 *)M2C_FIELD(self, void ***, 0x60) + offset), s32 *, 0x114);
             if ((u32)(state - 0x14) <= 1) {
-                fn_80165394(M2C_FIELD(self, void ***, 0x60)[i], 0x14, 0, -1, lbl_80572EF0, lbl_80572EF0);
+                fn_80165394(*(void **)((u8 *)M2C_FIELD(self, void ***, 0x60) + offset), 0x14, 0, -1, lbl_80572EF0, lbl_80572EF0);
             } else {
-                fn_80165394(M2C_FIELD(self, void ***, 0x60)[i], 0, 0, -1, lbl_80572EF0, lbl_80572EF0);
+                fn_80165394(*(void **)((u8 *)M2C_FIELD(self, void ***, 0x60) + offset), 0, 0, -1, lbl_80572EF0, lbl_80572EF0);
             }
-            M2C_FIELD(M2C_FIELD(self, void ***, 0x60)[i], u16 *, 0x128) |= 0x4000;
+            M2C_FIELD(*(void **)((u8 *)M2C_FIELD(self, void ***, 0x60) + offset), u16 *, 0x128) |= 0x4000;
         }
         count2 = M2C_FIELD(entry, s32 *, 0x14);
         selOfs = (resultC + 1) * 4;
@@ -48677,7 +48682,7 @@ extern "C" void fn_80149350(void *self) {
                 fn_80165394(*(void **)((u8 *)M2C_FIELD(self, void ***, 0x60) + (k + M2C_FIELD(entry, s32 *, 0xC)) * 4 + 4), 3, 0, -1, lbl_80572EF0, lbl_80572EF0);
             } else {
                 if (resultC >= 0) {
-                    target = *(void **)((u8 *)M2C_FIELD(self, void ***, 0x60) + selOfs);
+                    target = *(void **)(selOfs + (u32)M2C_FIELD(self, void ***, 0x60));
                     mode = 2;
                     if (resultA != 0) {
                         mode = 0x10;
