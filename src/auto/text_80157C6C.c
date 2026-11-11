@@ -117,6 +117,12 @@ static inline s32 GetGaugeLevel(void *data, s32 kind) {
     return 0;
 }
 
+static inline BOOL IsGaugeLevelValid(s32 level) {
+    if (level < 1) return FALSE;
+    if (level > 10) return FALSE;
+    return TRUE;
+}
+
 static inline void SetGaugeAngle(void *node, s32 angle) {
 M2C_FIELD(node,s32 *,0xD4)=angle;
 M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
