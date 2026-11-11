@@ -1014,7 +1014,6 @@ void fn_802D9AB0(void) {
 #pragma scheduling reset
 #pragma dont_inline on
 #pragma global_optimizer off
-#pragma opt_propagation off
 void fn_802D9B34(void *arg0) {
  s32 fn_802E61E4(s32); void fn_802DA954(s32,s32,s32); void fn_802DAA20(u8*);
  void fn_802DA5B0(s32); s16 *fn_802D5A20(s32);
@@ -1039,7 +1038,7 @@ void fn_802D9B34(void *arg0) {
  }
  }
 }
- #pragma pop
+#pragma pop
 void fn_802DA5B0(s32);
 void fn_802DA954(s32, s32, s32);
 s32 fn_802E61E4(s32);
@@ -12055,8 +12054,6 @@ u8 *fn_802F5348(BteAddr5348 arg0) {
     return 0;
 }
 
-static inline void ClearCallback54(void *p) { M2C_FIELD(p, void **, 0x54) = 0; }
-
 #pragma push
 #pragma opt_propagation off
 void fn_802F541C(void *arg) {
@@ -12094,7 +12091,8 @@ void fn_802F541C(void *arg) {
     fn_802F3C40(count, lbl_804DBFA0);
     cb = M2C_FIELD(arg0, void (**)(s32), 0x54);
     if (cb != 0) {
-        M2C_FIELD(arg0, void **, 0x54) = 0;
+        M2C_FIELD(arg0, u16 *, 0x54) = 0;
+        M2C_FIELD(arg0, u16 *, 0x56) = 0;
         cb(1);
     }
 }
