@@ -669,10 +669,11 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 }
 
 static inline f32 SwapF32_8005F35C(f32 *p) {
- struct { f32 v; u32 u; } swap;
- swap.v=*p;
- swap.u=SwapU32p_8004747C(&swap.v);
- return *(f32 *)&swap.u;
+ u32 u;
+ struct { f32 value; } v;
+ v.value=*p;
+ u=SwapU32p_8004747C(&v.value);
+ return *(f32 *)&u;
 }
 
 static inline f32 SwapF32_8004B150(f32 *p) {
@@ -38463,6 +38464,7 @@ void fn_8005F35C(void *arg0) {
     u8 *node;
     s32 found;
     f32 range, zero, total;
+ f32 lower, upper;
     u8 mtx[0x30];
     f32 v[4];
     s32 ang[4];
@@ -38499,15 +38501,15 @@ void fn_8005F35C(void *arg0) {
         key = fn_8039DF18(*pa);
         for (j = 0; j < SwapU32_80048E44(M2C_FIELD(node, u32 *, 0)); j++) {
             f32 *k = M2C_FIELD(M2C_FIELD(node, u8 ***, 4)[j], f32 **, 4);
-            if (SwapF32_8004B150(&k[0]) <= key && key <= SwapF32_8004B150(&k[1])) {
-                M2C_FIELD(out, f32 *, 0x30) = (key - SwapF32_8004B150(&k[0])) * SwapF32_8004B150(&k[2]) + total;
+            if ((lower=SwapF32p_8004747C(&k[0])) <= key && key <= (upper=SwapF32p_8004747C(&k[1]))) {
+                M2C_FIELD(out, f32 *, 0x30) = (key - SwapF32p_8004747C(&k[0])) * SwapF32p_8004747C(&k[2]) + total;
                 if (*pa < zero) {
                     M2C_FIELD(out, f32 *, 0x30) = -M2C_FIELD(out, f32 *, 0x30);
                 }
                 found = 1;
                 break;
             }
-            total += SwapF32_8004B150(&k[2]) * (SwapF32_8004B150(&k[1]) - SwapF32_8004B150(&k[0]));
+            total += SwapF32p_8004747C(&k[2]) * (SwapF32p_8004747C(&k[1]) - SwapF32p_8004747C(&k[0]));
         }
         if (!found) {
             M2C_FIELD(out, f32 *, 0x30) = zero;
