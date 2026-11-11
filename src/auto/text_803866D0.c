@@ -3550,9 +3550,9 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-u32 type=M2C_FIELD(arg0,u32*,0)>>28;
 s32 mode=0;
-lbl_80570AF0=type;
+u32 type;
+lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -6334,7 +6334,7 @@ static inline void SwizzleTexel80392E38(u8 *tex, u8 *dst, u8 *src, u32 sx, u32 s
 #pragma opt_loop_invariants on
 s32 fn_80392E38(u8 *arg0) {
  M2C_UNK memcpy(); void DCFlushRange(void *,u32);
- u32 so; u32 x,y,sy; s32 step,bpp; u32 w,h,i; s32 size,rowSize; u32 sx,syb; u8 *src,*dst; u8 fmt;
+ u32 so; u32 sy,y,x; s32 step,bpp; u32 w,h,i; s32 size,rowSize; u32 sx,syb; u8 *src,*dst; u8 fmt;
  if (*(s32 *)(arg0+0x58)!=0) return 0;
  fmt=arg0[0x20]; step=8/fmt; *(s32 *)(arg0+0x58)=1;
  w=(u32)*(u16 *)(arg0+4)>>2; h=(u32)*(u16 *)(arg0+6)>>2;
@@ -6344,10 +6344,10 @@ s32 fn_80392E38(u8 *arg0) {
  fn_80388C98(); dst=(u8*)fn_80388CAC(size); lbl_80570B70=(s32)dst; src=*(u8**)(arg0+0x2C);
  for(i=0;i<16;i++){sx=w*(i&3);syb=h*(i>>2);
  for(y=0;y<h;y++){sy=syb+y;for(x=0;x<w;x+=step){
- s32 d;
+ u32 d;
  so=fn_80392D90(arg0[0x20],*(u16*)(arg0+4),*(u16*)(arg0+6),sx+x,sy);
  d=fn_80392D90(arg0[0x20],w,h,x,y);
- CopyBytes80392E38(dst+d,src+so,bpp);
+ {s32 k; for(k=0;k<bpp;k++) dst[d+k]=src[so+k];}
  }}dst+=rowSize;}
  memcpy(src,lbl_80570B70,size);DCFlushRange(src,size);return 0;
 }
@@ -7036,8 +7036,8 @@ extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056EAF0[];
 extern u8 lbl_8056FBAC;
 extern f32 lbl_805759B0;
-    const Data803DB500 *data=(const Data803DB500 *)lbl_803DB500;
-    const TexSetupTable *tbl;
+    const u8 *data=lbl_803DB500;
+    struct { const TexSetupTable *p; } src;
     TexSetupTable table, defaults;
     TexSetupTriple t80, t40, t20;
     TexSetupContext context;
@@ -7061,8 +7061,8 @@ extern f32 lbl_805759B0;
     u8 *temp_r28;
     u8 *temp_r5;
 
-    tbl = &data->table;
-    table = *tbl;
+    src.p=(const TexSetupTable*)data;
+    table=*src.p;
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -7070,11 +7070,11 @@ extern f32 lbl_805759B0;
         ctx->coord = fn_80393C0C(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x88));
         ctx->mapping = (u8*)&table + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) * 0xC);
         if ((u32)arg2==0x80) {
-t80=data->t80;ctx->settings=t80;} else if ((u32)arg2==0x40) {
-t40=data->t40;ctx->settings=t40;} else if ((u32)arg2==0x20) {
-t20=data->t20;ctx->settings=t20;} else {
+t80=*(const TexSetupTriple*)(lbl_803DB500+0x30);ctx->settings=t80;} else if ((u32)arg2==0x40) {
+t40=*(const TexSetupTriple*)(lbl_803DB500+0x3C);ctx->settings=t40;} else if ((u32)arg2==0x20) {
+t20=*(const TexSetupTriple*)(lbl_803DB500+0x48);ctx->settings=t20;} else {
             temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
-            defaults=data->defaults;
+            defaults=*(const TexSetupTable*)(data+0x58);
             ctx->settings=*(TexSetupTriple*)temp_r28;
             if ((s32) arg2 == 0) {
                 ctx->settings.v[2] = 0x3C;
@@ -7196,7 +7196,7 @@ if(arg0) {
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
-sy=lbl_8056FBC4*p[19]; sx=lbl_8056FBC8*p[20];
+sy=lbl_8056FBC4*p[19]; sx=p[20]*lbl_8056FBC8;
 ox=lbl_805759B4-(lbl_805759C4-lbl_8056FBC4/x);
 oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
 {f32 tx=p[10]; f32 ty=p[11];
@@ -16124,12 +16124,13 @@ void fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
     void fn_803A580C();
     void fn_803A57F4();
     void fn_803A5854();
-    typedef struct { struct {f32 v;} r, g, b, a; } Col;
+    typedef struct { f32 r, g, b, a; } Col;
     u32 x;
     Col c;
     u32 t[16];
     u32 *p;
     s32 i;
+    f32 a,r,g,b;
 
     if (arg0 != 0 && arg1 != 0 && arg2 != 0) {
         fn_8039EBFC(t, arg1, 0x40);
@@ -16144,11 +16145,9 @@ void fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, f32 *, 8) = *(f32 *) &t[2];
         fn_803A5810(arg0 + 0x10);
         fn_803A5454(arg0, &t[4], fn_803A5324(t[4]), fn_803A5770);
-        c.a.v = *(f32 *) &t[11];
-        c.r.v = *(f32 *) &t[8];
-        c.g.v = *(f32 *) &t[9];
-        c.b.v = *(f32 *) &t[10];
-        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g.v) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c.r.v) & 0xFF)) | (((s32)(lbl_80575C38 * c.a.v) << 24) | (((s32)(lbl_80575C38 * c.b.v) & 0xFF) << 16));
+        a=*(f32*)&t[11]; r=*(f32*)&t[8]; g=*(f32*)&t[9]; b=*(f32*)&t[10];
+        c.a=a; c.r=r; c.g=g; c.b=b;
+        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) << 8) & 0xFF00) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[12];
@@ -16850,9 +16849,9 @@ s32 fn_803A780C(void *, void *, u32);
 #pragma push
 #pragma scheduling 604
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
- u32 v3; struct {u32 value;} v2; u32 v1;
+ u32 v3, v2, v1;
  u32 *swap1=&v1;
- u32 *swap2=&v2.value;
+ register u32 *swap2=&v2;
  s32 again;
  u32 index=0;
  s32 done=0;
@@ -16868,9 +16867,9 @@ void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; u32 n; index+=4; n=0; q=arg1+index; if(q) {v2.value=*q; n=__lwbrx(swap2,0);} index+=n*4; goto valid_command;}
+   case 1: {u32 *q; u32 n; index+=4; q=arg1+index; n=0; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n<<2; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 *q; u32 n; index+=8; n=0; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
+   case 3: {u32 *q; u32 n; index+=8; q=arg1+index; n=0; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
@@ -20369,8 +20368,7 @@ size=(s32)((out+size)-out)+5;
 padding++;
 *(s32 *)section=(size+15)&~15;
 while(size<*(s32 *)section) { *padding++=0; size++; }
-out=section+*(s32 *)section;
-size=fn_803AE348(self,(u8 *)out);
+size=fn_803AE348(self,(u8 *)(out=section+*(s32 *)section));
 out+=size;
 for(i=0;i<64;i++) {
 node=self->buckets[i]; self->buckets[i]=0;
