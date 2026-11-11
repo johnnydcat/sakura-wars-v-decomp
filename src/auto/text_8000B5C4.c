@@ -6049,11 +6049,11 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma scheduling 601
+#pragma scheduling 604
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma scheduling 601
+#pragma scheduling 604
 extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *fn_803B0BC0(void *, s32, s32, s32);
     void *fn_8001787C(s32);
