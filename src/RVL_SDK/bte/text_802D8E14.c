@@ -7479,9 +7479,9 @@ void fn_802E9950(void *arg0) {
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
  u32 handle;
- u8 status=arg0[0]; u8 b0; struct { u32 value; } hi;
- hi.value=arg0[2]<<8;handle=arg0[1]+hi.value;
- b0=arg0[3]; M2C_FIELD(&spec,u8*,0)=b0;
+ u8 status=arg0[0]; struct { u8 value; } b0; u32 hi;
+ hi=arg0[2]<<8; b0.value=arg0[3];handle=arg0[1]+hi;
+ M2C_FIELD(&spec,u8*,0)=b0.value;
  M2C_FIELD(&spec,u8*,1)=arg0[4];
  spec.words[1]=arg0[5]+(arg0[6]<<8)+(arg0[7]<<16)+(arg0[8]<<24);
  spec.words[3]=arg0[9]+(arg0[10]<<8)+(arg0[11]<<16)+(arg0[12]<<24);
@@ -10189,14 +10189,13 @@ u32 fn_802F0FBC(u32 arg0) {
     u8 *base = lbl_804DBB98;
     u8 *p = base + arg0 * 0x34;
     u16 handle;
-    u16 limit = 0x100;
     u8 one = 1;
     u32 idx;
     if (p[0x10] != 0) return 9;
     M2C_FIELD(p, u16 *, 0x14) = 0;
     p[0x11] = one;
     M2C_FIELD(p, u16 *, 0x16) = 0;
-    M2C_FIELD(p, u16 *, 0x1A) = limit;
+    M2C_FIELD(p, u16 *, 0x1A) = 0x100;
     handle = ((u16 (*)(s32, void *, u16)) fn_802F1310)(0x11, p + 1, M2C_FIELD(p, u16 *, 0x16));
     M2C_FIELD(p, u16 *, 0x14) = handle;
     if (handle == 0) {
@@ -12097,7 +12096,7 @@ void fn_802F541C(void *arg) {
     fn_802F3C40(count, lbl_804DBFA0);
     cb = M2C_FIELD(arg0, void (**)(s32), 0x54);
     if (cb != 0) {
-        M2C_FIELD(arg0, s32 *, 0x54) = 0;
+        M2C_FIELD(arg0, void **, 0x54) = 0;
         cb(1);
     }
 }
@@ -14131,10 +14130,11 @@ static inline u8 *BteClearMsg802FA0B8(u8 *p) { p[2] = 0; p[0x20] = 0; p[6] = 0; 
 void fn_802FA0B8(void *arg0, void *arg1) {
     extern u8 lbl_804DC788[];
     extern u8 lbl_8041F464[];
+
     if (lbl_804DC788[0x414] >= 4) {
         fn_802D87A0((void *) 0x90003, lbl_8041F464, (u32) arg1);
     }
-    M2C_FIELD(arg0, u16 *, 0x6A) = M2C_FIELD(arg1, u8 *, 2) ? (u16)(M2C_FIELD(arg1, u16 *, 4) - 6) : 0x29A;
+    M2C_FIELD(arg0, u16 *, 0x6A) = M2C_FIELD(arg1, u8 *, 2) ? (u16)(M2C_FIELD(arg1, u16 *, 4) - 6) : (u16)0x29A;
     M2C_FIELD(arg1, u8 *, 2) = 0;
     M2C_FIELD(arg1, u8 *, 0x20) = 0;
     M2C_FIELD(arg1, u8 *, 6) = 0;
