@@ -530,7 +530,8 @@ config.libs = [
     {
         "lib": "HBM",
         "mw_version": "Wii/1.0a",
-        "cflags": cflags_base,
+        # no small data: the original HBM code has no sda21 reference at all
+        "cflags": [*cflags_base, "-sdata 0", "-sdata2 0"],
         "progress_category": "sdk",
         "objects": [
             Object(NonMatching, "HBM/text_80317BB0.c", mw_version="Wii/1.0a"),
@@ -557,7 +558,7 @@ config.libs = [
             Object(NonMatching, "RVL_SDK/os/__start.c"),
             Object(Matching, "RVL_SDK/os/__ppc_eabi_init.c"),
             Object(NonMatching, "RVL_SDK/text_802B8A64.c"),
-            Object(NonMatching, "RVL_SDK/bte/text_802D8E14.c", cflags=cflags_base, extra_cflags=cflags_align4, mw_version="Wii/1.0a"),
+            Object(NonMatching, "RVL_SDK/bte/text_802D8E14.c", cflags=cflags_base, extra_cflags=cflags_align4),
             Object(NonMatching, "RVL_SDK/text_80302D10.c"),
             Object(NonMatching, "RVL_SDK/text_8033B550.c"),
         ],
