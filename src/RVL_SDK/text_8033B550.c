@@ -136,15 +136,17 @@ u8 lbl_804EE670[256];
 u8 lbl_804EE770[712];
 extern __declspec(section ".sdata") char lbl_8056F940[];
 
-u8 lbl_804FA880[64];
+#pragma section data_type ".data2" ".bss2"
+__declspec(section ".data2") u8 lbl_804FA880[64];
 extern u8 lbl_804E8040[];
 extern u32 lbl_80429150[];
 extern s16 __OSLastInterrupt;
 extern u64 __OSLastInterruptTime;
 extern u32 __OSLastInterruptSrr0;
-s16 lbl_804FA8C0[4][180];
-u8 lbl_804FAE60[0x300];
-u8 lbl_804FB160[0x480];
+__declspec(section ".data2") s16 lbl_804FA8C0[4][180];
+__declspec(section ".data2") u8 lbl_804FAE60[0x300];
+__declspec(section ".data2") u8 lbl_804FB160[0x480];
+#pragma section data_type ".data" ".bss"
 extern u8 __OSEVStart[], __OSEVEnd[], __OSDBINTSTART[], __OSDBINTEND[], __OSDBJUMPSTART[], __OSDBJUMPEND[];
 extern u32 __OSEVSetNumber[];
 extern u32 __DBVECTOR[];
