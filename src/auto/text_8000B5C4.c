@@ -3236,7 +3236,7 @@ s32 fn_8000F2F4(s32 arg0) {
         u8 pad10[0xC];
     } Entry;
     M2C_UNK fn_8000ED4C(void *, ...);
-    s32 fn_8000F39C(Arg8000F39C);
+    void fn_8000F39C(Arg8000F39C);
     void fn_800160A8(s32);
     s32 fn_800160B0(void);
     s32 fn_80017BB0(void);
@@ -3268,7 +3268,7 @@ s32 fn_8000F2F4(s32 arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_propagation off
-extern "C" s32 fn_8000F39C(const void *arg0) {
+extern "C" void fn_8000F39C(const void *arg0) {
 extern s32 lbl_8043B210[24];
 extern const f32 lbl_80570CA0, lbl_80570CA4, lbl_80570CA8;
 u32 unk5C;
@@ -29955,28 +29955,20 @@ void fn_8004B8A0(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_8004B8E0(void *arg0) {
-    u32 raw;
-    u32 count;
-    u32 i;
-    f32 scale;
-    void *obj;
-    u32 flags;
-
-    flags = M2C_FIELD(arg0, u32 *, 0);
-    if ((flags & 0x40000000) || !(flags & 0x10000000)) {
-        return;
-    }
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
-    scale = fn_80023768(ABDA_SWAP32(raw),
-                        M2C_FIELD(arg0, f32 *, 0x34),
-                        ReadParticleFloat398CC(arg0, 0x10),
-                        ReadParticleFloat398CC(arg0, 0x14));
+ u32 ub; f32 vb; u32 ua; f32 va; f32 value; f32 scale; u32 raw; struct {void *p;} data; u32 off; u32 count; u32 i; u32 val; void *obj;
+ if((M2C_FIELD(arg0,u32*,0)&0x40000000)||!(M2C_FIELD(arg0,u32*,0)&0x10000000)) return;
+ data.p=M2C_FIELD(arg0,void**,0x2C);
+ va=M2C_FIELD(data.p,f32*,0x14); raw=M2C_FIELD(data.p,u32*,0xC);
+ ua=__lwbrx(&va,0); va=*(f32*)&ua;
+ vb=M2C_FIELD(data.p,f32*,0x10); ub=__lwbrx(&vb,0); vb=*(f32*)&ub;
+ 
+ value=fn_80023768(ABDA_SWAP32(raw),M2C_FIELD(arg0,f32*,0x34),vb,va);
     raw = *M2C_FIELD(M2C_FIELD(arg0, u32 **, 0x2C), u32 **, 0);
     count = ABDA_SWAP32(raw);
     for (i = 0; i < count; i++) {
         obj = M2C_FIELD(arg0, void **, 0x30);
         raw = *M2C_FIELD(((void **) M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x2C), void **, 4))[i], u32 **, 4);
-        ((VBase4Update *) obj)->v12(ABDA_SWAP32(raw), scale);
+        ((VBase4Update *) obj)->v12(ABDA_SWAP32(raw), value);
     }
 }
 #pragma cplusplus reset
