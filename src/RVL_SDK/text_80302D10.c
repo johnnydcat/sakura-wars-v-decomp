@@ -5394,7 +5394,7 @@ s32 fn_8030BA40(s32 arg0) {
     return 1;
 }
 
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 s32 fn_8030BA50(Arg8030BA50 arg0) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -5403,21 +5403,20 @@ extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
+DVDAsyncRequest *entry;
 u8 *requests=(u8 *)lbl_804E6160;
 s32 index;
 u32 offset;
-DVDAsyncRequest *entry;
 u8 *block;
 s32 result;
-struct A8030BA50 { s32 value; } active;
+u32 active=1;
 char *messages=lbl_804210D0;
-active.value=1;
-index=lbl_80570560;lbl_80570558=active.value;offset=index<<5;
+index=lbl_80570560;lbl_80570558=active;offset=index<<5;
 entry=(DVDAsyncRequest *)(requests+offset);
 if((u32)(entry->busy!=0)==1){OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED){OSReport(messages+0x2A8);while(1){}}
 *(s32*)((u32)requests+offset)=(s32)arg0;
-entry->active=active.value;entry->busy=active.value;
+entry->active=active;entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4)lbl_80570560=0;
 block=(u8*)&lbl_804E6160[index];
@@ -5428,7 +5427,7 @@ result=IOS_IoctlAsync(lbl_8056F780,0x8A,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x
 if(result!=0){OSReport(messages+0x860,result);block[8]=0;return 0;}
 return 1;
 }
-#pragma opt_lifetimes reset
+#pragma opt_propagation reset
 #pragma push
 #pragma global_optimizer off
 s32 fn_8030BBD0(u32 arg0, u32 arg1, void (*arg2)(u32)) {
@@ -5740,7 +5739,7 @@ s32 fn_8030C570(void *arg0)
   s32 offset;
   u32 entry;
   s32 result, command, index;
-  struct {s32 value;} busy;
+  s32 busy;
   u8 *block;
   char *messages=lbl_804210D0;
   command=lbl_8057055C+1;
@@ -5748,13 +5747,13 @@ s32 fn_8030C570(void *arg0)
   if(command>=4) { command=0; lbl_8057055C=0; }
   lbl_80570574[command<<5]=0x95;
   index=lbl_80570560;
-  active=1;
-  lbl_80570558=active;
+  lbl_80570558=1;
+  active=lbl_80570558;
   base=(u32)lbl_804E6160;
   offset=index<<5;
   entry=(u32)&lbl_804E6160[index];
-  busy.value=M2C_FIELD(entry,u8*,8);
-  if((u32)(busy.value!=0)==1) {
+  busy=M2C_FIELD(entry,u8*,8);
+  if((u32)(busy!=0)==1) {
   OSReport(messages+0x240);
   OSReport(messages+0x278);
   while(1) {}
@@ -7520,7 +7519,6 @@ static inline u32 GXReadMemCounter(void) {
 }
 
 s32 fn_80310780(s32 arg0) {
-extern void *__GXData;
 u32 old,hi,lo,count;
 s64 now;
 if(arg0==0){
