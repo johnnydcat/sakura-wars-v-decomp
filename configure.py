@@ -344,7 +344,7 @@ config.libs = [
             Object(NonMatching, "auto/text_800988B0.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_80098F00.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_800A2FC0.c", extra_cflags=cflags_game_extra),
-            Object(NonMatching, "auto/text_800EF448.c", extra_cflags=cflags_game_extra, mw_version="Wii/1.6"),
+            Object(NonMatching, "auto/text_800EF448.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_801499A8.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_8014B3A8.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_80153758.c", extra_cflags=cflags_game_extra),
@@ -367,7 +367,7 @@ config.libs = [
             Object(NonMatching, "auto/text_801DF408.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_801E0474.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_801ED068.c", extra_cflags=cflags_game_extra),
-            Object(NonMatching, "auto/text_801EE264.c", extra_cflags=cflags_game_extra, mw_version="Wii/1.6"),
+            Object(NonMatching, "auto/text_801EE264.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_801FB044.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_801FE5A8.c", extra_cflags=cflags_game_extra),
             Object(Matching, "auto/text_801FF218.c", extra_cflags=cflags_game_extra),
@@ -394,7 +394,7 @@ config.libs = [
             Object(NonMatching, "auto/text_802B2E5C.c"),
             Object(NonMatching, "Izumi/text_8035DB80.c", extra_cflags=cflags_align4),
             Object(NonMatching, "auto/text_80366F68.c", extra_cflags=cflags_align4),
-            Object(NonMatching, "auto/text_803866D0.c", extra_cflags=cflags_align4, mw_version="Wii/1.6"),
+            Object(NonMatching, "auto/text_803866D0.c", extra_cflags=cflags_align4),
             Object(NonMatching, "auto/text_803AF7D8.c", extra_cflags=cflags_align4),
             Object(NonMatching, "auto/text_8000B590.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_8006EDB4.c", extra_cflags=cflags_game_extra),
@@ -506,7 +506,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "MSL_C/text_80216158.c", extra_cflags=cflags_align4, mw_version="Wii/1.6"),
+            Object(NonMatching, "MSL_C/text_80216158.c", extra_cflags=cflags_align4, mw_version="Wii/1.1"),
         ],
     },
     {
@@ -524,7 +524,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "CRI/text_80229948.c", extra_cflags=cflags_align4, mw_version="Wii/1.1"),
+            Object(NonMatching, "CRI/text_80229948.c", extra_cflags=cflags_align4),
         ],
     },
     {
@@ -556,8 +556,8 @@ config.libs = [
         "objects": [
             Object(NonMatching, "RVL_SDK/os/__start.c"),
             Object(Matching, "RVL_SDK/os/__ppc_eabi_init.c"),
-            Object(NonMatching, "RVL_SDK/text_802B8A64.c", mw_version="Wii/1.0RC1"),
-            Object(NonMatching, "RVL_SDK/bte/text_802D8E14.c", cflags=cflags_base, extra_cflags=cflags_align4, mw_version="Wii/1.1"),
+            Object(NonMatching, "RVL_SDK/text_802B8A64.c"),
+            Object(NonMatching, "RVL_SDK/bte/text_802D8E14.c", cflags=cflags_base, extra_cflags=cflags_align4, mw_version="Wii/1.0a"),
             Object(NonMatching, "RVL_SDK/text_80302D10.c"),
             Object(NonMatching, "RVL_SDK/text_8033B550.c"),
         ],

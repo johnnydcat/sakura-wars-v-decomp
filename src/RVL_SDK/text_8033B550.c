@@ -7052,64 +7052,194 @@ void fn_80346700(const f32 (*)[4], f32 (*)[4]);
 #pragma peephole on
 #pragma dont_inline on
 #pragma fp_contract off
-s32 fn_80346750(const f32 src[4][4], f32 dst[4][4]) {
-    f32 a[4][4];
-    s32 i, j, k, pivot;
-    f32 max, t, scale;
-    union { f32 f; __vec2x32float__ v; } z;
-    void fn_80346700(const f32 (*)[4], f32 (*)[4]);
-
-    z.f = lbl_80575540;
-    fn_80346700(src, a);
-    dst[0][0] = lbl_80575538;
-    *(__vec2x32float__ *)&dst[0][1] = z.v;
-    *(__vec2x32float__ *)&dst[0][3] = z.v;
-    dst[1][1] = lbl_80575538;
-    *(__vec2x32float__ *)&dst[1][2] = z.v;
-    *(__vec2x32float__ *)&dst[2][0] = z.v;
-    dst[2][2] = lbl_80575538;
-    *(__vec2x32float__ *)&dst[2][3] = z.v;
-    *(__vec2x32float__ *)&dst[3][1] = z.v;
-    dst[3][3] = lbl_80575538;
-    for (i = 0; i < 4; i++) {
-        pivot = i;
-        max = lbl_80575540;
-        for (j = i; j < 4; j++) {
-            t = __fabs(a[j][i]);
-            if (t > max) {
-                max = t;
-                pivot = j;
-            }
-        }
-        if (lbl_80575540 == max) {
-            return 0;
-        }
-        if (pivot != i) {
-            for (k = 0; k < 4; k++) {
-                t = a[i][k];
-                a[i][k] = a[pivot][k];
-                a[pivot][k] = t;
-                t = dst[i][k];
-                dst[i][k] = dst[pivot][k];
-                dst[pivot][k] = t;
-            }
-        }
-        scale = lbl_80575538 / a[i][i];
-        for (k = 0; k < 4; k++) {
-            a[i][k] *= scale;
-            dst[i][k] *= scale;
-        }
-        for (j = 0; j < 4; j++) {
-            if (j != i) {
-                t = a[j][i];
-                for (k = 0; k < 4; k++) {
-                    a[j][k] -= t * a[i][k];
-                    dst[j][k] -= t * dst[i][k];
-                }
-            }
-        }
-    }
-    return 1;
+asm s32 fn_80346750(const f32 src[4][4], f32 dst[4][4]) {
+    nofralloc
+    stwu r1, -0x50(r1)
+    mflr r0
+    stw r0, 0x54(r1)
+    stw r31, 0x4c(r1)
+    mr r31, r4
+    addi r4, r1, 0x8
+    bl fn_80346700
+    lfs f0, lbl_80575540(r0)
+    mr r7, r31
+    lfs f1, lbl_80575538(r0)
+    addi r6, r1, 0x8
+    stfs f1, 0x0(r31)
+    li r11, 0x0
+    li r4, 0x0
+    li r5, 0x0
+    psq_st f0, 0x4(r31), 0, 0
+    li r0, 0x4
+    psq_st f0, 0xc(r31), 0, 0
+    stfs f1, 0x14(r31)
+    psq_st f0, 0x18(r31), 0, 0
+    psq_st f0, 0x20(r31), 0, 0
+    stfs f1, 0x28(r31)
+    psq_st f0, 0x2c(r31), 0, 0
+    psq_st f0, 0x34(r31), 0, 0
+    stfs f1, 0x3c(r31)
+L_803467B4:
+    addi r9, r1, 0x8
+    subfic r3, r11, 0x4
+    add r9, r9, r5
+    mr r12, r11
+    mr r10, r11
+    lfs f3, lbl_80575540(r0)
+    add r8, r9, r4
+    mtctr r3
+    cmpwi r11, 0x4
+    bge L_80346808
+    nop
+L_803467E0:
+    lfs f2, 0x0(r8)
+    fabs f2, f2
+    frsp f2, f2
+    fcmpo cr0, f2, f3
+    ble L_803467FC
+    fmr f3, f2
+    mr r12, r10
+L_803467FC:
+    addi r8, r8, 0x10
+    addi r10, r10, 0x1
+    bdnz L_803467E0
+L_80346808:
+    fcmpu cr0, f0, f3
+    bne L_80346818
+    li r3, 0x0
+    b L_80346A00
+L_80346818:
+    cmpw r12, r11
+    beq L_803468A8
+    slwi r8, r12, 4
+    lfs f3, 0x0(r6)
+    addi r3, r1, 0x8
+    lfsux f2, r3, r8
+    stfs f2, 0x0(r6)
+    stfs f3, 0x0(r3)
+    lfs f3, 0x0(r7)
+    lfsux f2, r8, r31
+    stfs f2, 0x0(r7)
+    stfs f3, 0x0(r8)
+    lfs f3, 0x4(r6)
+    lfs f2, 0x4(r3)
+    stfs f2, 0x4(r6)
+    stfs f3, 0x4(r3)
+    lfs f3, 0x4(r7)
+    lfs f2, 0x4(r8)
+    stfs f2, 0x4(r7)
+    stfs f3, 0x4(r8)
+    lfs f3, 0x8(r6)
+    lfs f2, 0x8(r3)
+    stfs f2, 0x8(r6)
+    stfs f3, 0x8(r3)
+    lfs f3, 0x8(r7)
+    lfs f2, 0x8(r8)
+    stfs f2, 0x8(r7)
+    stfs f3, 0x8(r8)
+    lfs f3, 0xc(r6)
+    lfs f2, 0xc(r3)
+    stfs f2, 0xc(r6)
+    stfs f3, 0xc(r3)
+    lfs f3, 0xc(r7)
+    lfs f2, 0xc(r8)
+    stfs f2, 0xc(r7)
+    stfs f3, 0xc(r8)
+L_803468A8:
+    lfsx f3, r6, r5
+    mr r8, r31
+    lfs f2, 0x0(r6)
+    addi r3, r1, 0x8
+    fdivs f3, f1, f3
+    li r10, 0x0
+    fmuls f2, f2, f3
+    stfs f2, 0x0(r6)
+    lfs f2, 0x0(r7)
+    fmuls f2, f2, f3
+    stfs f2, 0x0(r7)
+    lfs f2, 0x4(r6)
+    fmuls f2, f2, f3
+    stfs f2, 0x4(r6)
+    lfs f2, 0x4(r7)
+    fmuls f2, f2, f3
+    stfs f2, 0x4(r7)
+    lfs f2, 0x8(r6)
+    fmuls f2, f2, f3
+    stfs f2, 0x8(r6)
+    lfs f2, 0x8(r7)
+    fmuls f2, f2, f3
+    stfs f2, 0x8(r7)
+    lfs f2, 0xc(r6)
+    fmuls f2, f2, f3
+    stfs f2, 0xc(r6)
+    lfs f2, 0xc(r7)
+    fmuls f2, f2, f3
+    stfs f2, 0xc(r7)
+    mtctr r0
+L_80346920:
+    cmpw r10, r11
+    beq L_803469CC
+    lfs f2, 0x0(r9)
+    lfs f4, 0x0(r6)
+    lfs f3, 0x0(r3)
+    fmuls f4, f2, f4
+    fsubs f3, f3, f4
+    stfs f3, 0x0(r3)
+    lfs f4, 0x0(r7)
+    lfs f3, 0x0(r8)
+    fmuls f4, f2, f4
+    fsubs f3, f3, f4
+    stfs f3, 0x0(r8)
+    lfs f4, 0x4(r6)
+    lfs f3, 0x4(r3)
+    fmuls f4, f2, f4
+    fsubs f3, f3, f4
+    stfs f3, 0x4(r3)
+    lfs f4, 0x4(r7)
+    lfs f3, 0x4(r8)
+    fmuls f4, f2, f4
+    fsubs f3, f3, f4
+    stfs f3, 0x4(r8)
+    lfs f4, 0x8(r6)
+    lfs f3, 0x8(r3)
+    fmuls f4, f2, f4
+    fsubs f3, f3, f4
+    stfs f3, 0x8(r3)
+    lfs f4, 0x8(r7)
+    lfs f3, 0x8(r8)
+    fmuls f4, f2, f4
+    fsubs f3, f3, f4
+    stfs f3, 0x8(r8)
+    lfs f4, 0xc(r6)
+    lfs f3, 0xc(r3)
+    fmuls f4, f2, f4
+    fsubs f3, f3, f4
+    stfs f3, 0xc(r3)
+    lfs f4, 0xc(r7)
+    lfs f3, 0xc(r8)
+    fmuls f2, f2, f4
+    fsubs f2, f3, f2
+    stfs f2, 0xc(r8)
+L_803469CC:
+    addi r9, r9, 0x10
+    addi r3, r3, 0x10
+    addi r8, r8, 0x10
+    addi r10, r10, 0x1
+    bdnz L_80346920
+    addi r11, r11, 0x1
+    addi r6, r6, 0x10
+    cmpwi r11, 0x4
+    addi r7, r7, 0x10
+    addi r4, r4, 0x10
+    addi r5, r5, 0x4
+    blt L_803467B4
+    li r3, 0x1
+L_80346A00:
+    lwz r0, 0x54(r1)
+    lwz r31, 0x4c(r1)
+    mtlr r0
+    addi r1, r1, 0x50
+    blr
 }
 #pragma dont_inline reset
 #pragma dont_inline reset

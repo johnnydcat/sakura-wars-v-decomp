@@ -11520,23 +11520,25 @@ void fn_80316E10(s32 arg0, s32 arg1) {
 }
 #pragma opt_common_subs reset
 #pragma scheduling reset
-void fn_80316E90(void) {
- extern void *__GXData;
- void *gx;
- *(volatile u8 *)0xCC008000 = 0x10;
- gx = __GXData;
- *(volatile u32 *)0xCC008000 = 0x61020;
- {
-  __vec2x32float__ *src = (__vec2x32float__ *)((u8 *)gx + 0x52C);
-  volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)0xCC008000;
-  __vec2x32float__ c = src[0];
-  __vec2x32float__ b = src[1];
-  __vec2x32float__ a = src[2];
-  *dst=c;
-  *dst=b;
-  *dst=a;
- }
- *(volatile u32 *)0xCC008000=M2C_FIELD(gx,u32 *,0x528);
+asm void fn_80316E90(void) {
+    nofralloc
+    lis r4, 0xcc01
+    li r0, 0x10
+    stb r0, -0x8000(r4)
+    lis r3, 0x6
+    addi r0, r3, 0x1020
+    lwz r3, __GXData(r0)
+    stw r0, -0x8000(r4)
+    addi r5, r4, -0x8000
+    psq_l f2, 0x52c(r3), 0, 0
+    psq_l f1, 0x534(r3), 0, 0
+    psq_l f0, 0x53c(r3), 0, 0
+    psq_st f2, 0x0(r5), 0, 0
+    psq_st f1, 0x0(r5), 0, 0
+    psq_st f0, 0x0(r5), 0, 0
+    lwz r0, 0x528(r3)
+    stw r0, -0x8000(r4)
+    blr
 }
 #pragma opt_common_subs reset
 void fn_80316EE0(const f32 *mtx, s32 arg1) {
@@ -11607,26 +11609,30 @@ asm M2C_UNK fn_80316FA0(M2C_UNK *arg0, M2C_UNK arg1) {
 #pragma global_optimizer reset
 
 #pragma scheduling off
-void fn_80316FF0(const f32 *arg0, u32 arg1) {
-    const __vec2x32float__ *src = (const __vec2x32float__ *)arg0;
-    volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)0xCC008000;
-    *(volatile u8 *)0xCC008000 = 0x10;
-    *(volatile u32 *)0xCC008000 = (arg1 * 3 + 0x400) | 0x80000;
-    {
-    f32 f;
-    __vec2x32float__ e;
-    f32 d;
-    __vec2x32float__ c;
-    f32 b;
-    __vec2x32float__ a;
-    a = src[0]; b = arg0[2]; c = src[2]; d = arg0[6]; e = src[4]; f = arg0[10];
-    dst[0] = a;
-    *(volatile f32 *)0xCC008000 = b;
-    dst[0] = c;
-    *(volatile f32 *)0xCC008000 = d;
-    dst[0] = e;
-    *(volatile f32 *)0xCC008000 = f;
-    }
+asm void fn_80316FF0(const f32 *arg0, u32 arg1) {
+    nofralloc
+    slwi r0, r4, 2
+    lis r5, 0xcc01
+    subf r4, r4, r0
+    li r0, 0x10
+    stb r0, -0x8000(r5)
+    addi r4, r4, 0x400
+    oris r0, r4, 0x8
+    stw r0, -0x8000(r5)
+    addi r4, r5, -0x8000
+    psq_l f5, 0x0(r3), 0, 0
+    lfs f4, 0x8(r3)
+    psq_l f3, 0x10(r3), 0, 0
+    lfs f2, 0x18(r3)
+    psq_l f1, 0x20(r3), 0, 0
+    lfs f0, 0x28(r3)
+    psq_st f5, 0x0(r4), 0, 0
+    stfs f4, -0x8000(r5)
+    psq_st f3, 0x0(r4), 0, 0
+    stfs f2, -0x8000(r5)
+    psq_st f1, 0x0(r4), 0, 0
+    stfs f0, -0x8000(r5)
+    blr
 }
 #pragma scheduling reset
 M2C_UNK fn_80317050(M2C_UNK arg0) {
