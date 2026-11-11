@@ -6304,7 +6304,7 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     extern char lbl_803B6F6C[];
     extern const f32 lbl_80570E4C,lbl_80570E5C;
     f32 v;
-    f32 *p;
+    f32 w;
     if(fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==5 || fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==0)
         fn_80013BF8((void*)arg0,0);
     sprintf((char*)arg0+0x698,(char*)lbl_803B6F6C+0x61,arg1,arg2);
@@ -6318,10 +6318,8 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),0,-128);
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),1,-128);
     }
-    v = lbl_80570E4C;
-    p = (f32 *) arg0;
-    M2C_FIELD(p,f32*,0x68C) = v;
-    M2C_FIELD(p,f32*,0x694) = lbl_80570E5C;
+    M2C_FIELD(arg0,f32*,0x68C) = (v = lbl_80570E4C);
+    M2C_FIELD(arg0,f32*,0x694) = (w = lbl_80570E5C);
     fn_80013D00(arg0,0,v);
     return 0;
 }
@@ -16550,21 +16548,22 @@ s32 fn_8037D2CC(s32,s32,s32);
 extern s32 lbl_8056FDA0;
 extern M2C_UNK lbl_803E5420[16];
 extern const f32 lbl_80571078;
+u32 initial;
 u32 count;
 s32 offset;
 s32 i;
 u32 raw;
-u32 *src;
 s32 mem;
 void *p;
 void *q;
 fn_80022978(arg0,arg1,arg2,arg3);
 M2C_FIELD(arg0,void **,4)=lbl_803E5420;
 M2C_FIELD(arg0,s32 *,0x40)=0;
-src=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8);
-count=__rlwimi(*src<<24,*src,8,8,15);
-count=__rlwimi(count,*src,24,16,23);
-count=__rlwimi(count,*src,8,24,31);
+initial=*M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8);
+count=initial<<24;
+count=__rlwimi(count,initial,8,8,15);
+count=__rlwimi(count,initial,24,16,23);
+count=__rlwimi(count,initial,8,24,31);
 if(count>=1) {
 M2C_FIELD(arg0,u32 *,0x34)=count;
 mem=fn_8037D2CC(lbl_8056FDA0,count*16,0);
@@ -19702,7 +19701,7 @@ extern "C" void fn_80031CF8(void *arg0) {
  extern const f32 lbl_8057114C;
  u32 b;
  f32 vb;
- u32 a;
+ s32 a;
  f32 va;
  const f32 *data;
  f32 c;
@@ -19735,8 +19734,8 @@ extern "C" void fn_80031CF8(void *arg0) {
   c = fn_8039DFF4(ang);
   M2C_FIELD(obj, f32*, 0x9C) = fn_8039DFA8(ang);
   M2C_FIELD(obj, f32*, 0xA0) = c;
-  z = M2C_FIELD(arg0, f32*, 0x38);
   data = M2C_FIELD(arg0, const f32 **, 0x2C);
+  z = M2C_FIELD(arg0, f32*, 0x38);
   va = data[1];
   a = __lwbrx(&va, 0);
   ya = *(f32*)&a;
@@ -30903,7 +30902,6 @@ void fn_8004D714(void *arg0) {
     }
 }
 
-static inline f32 Scale8004D754(void *self) { return M2C_FIELD(self, f32 *, 0x34); }
 #pragma cplusplus on
 extern "C" void fn_8004D754(void *arg0) {
  u32 ub;
