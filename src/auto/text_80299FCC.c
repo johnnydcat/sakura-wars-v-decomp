@@ -1,6 +1,9 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 typedef const void *Arg8029D000;
+static inline void Mark802A0A50(void *p) {
+ M2C_FIELD(p,u8 *,0x289)=1;
+}
 static inline void ClearWords8029F3C0(s32 *p) {
  s32 i;
  for (i = 0; i < 16; i++) {
