@@ -10693,7 +10693,6 @@ void fn_802F2268(void *arg0, u32 arg1, const void *arg2) {
         closed(id, 0);
         break;
     case 11:
-        ((BteLinkControl *)arg0)->pad8[0xe] = 0;
         M2C_FIELD(arg0, u16 *, 0x16) = M2C_FIELD(arg2, const u16 *, 0xe);
         ((BteLinkControl *)arg0)->state = 5;
         fn_802D8D90((u8 *)arg0 + 0x18, 3, 30);
@@ -16859,11 +16858,10 @@ void fn_803005E8(void *arg0,u16 arg1,s32 arg2,s32 arg3) {
 ConnEntry *fn_80301D54(void);
 extern u8 lbl_804DCBA0[];
 extern char lbl_8041FBD0[];
-void *memcpy(void*,const void*,u32);
 u8 *p = (u8*)fn_80301D54();
 if(p != NULL) {
 p[0]=2;
-memcpy(p+2,arg0,6);
+BteCopyAddr(p+2,arg0);
 *(u16*)&p[0x22]=arg1;
 fn_802F1544(arg0,arg3,arg1,0,0);
 fn_802F16D4(arg1,lbl_804DCBA0);
