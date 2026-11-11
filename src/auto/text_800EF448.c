@@ -1,11 +1,7 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void **MapFor4525C(void *self) { return M2C_FIELD(self, void ***, 0x34); }
-#pragma pop
+
 typedef f32 F32_8057267C;
 typedef const f32 F32_80572680;
 typedef const f32 F32_80572BC8;
@@ -4620,7 +4616,7 @@ void fn_800F5CFC(void *arg0) {
         void **list = (void **)(lbl_8056FFBC + 0xBB4);
         u32 n = ((u32 *)list)[-1];
         for (index.value = 0; index.value < n; index.value++) {
-            u32 *flags=(u32 *)((u8 *)list[index.value]+0xB0); *flags |= 1;
+            ((u32 *)list[index.value])[0xB0 / 4] |= 1;
         }
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
@@ -46371,10 +46367,10 @@ extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
  s32 fn_80145B7C(void *const *,s32,s32,u32);
  extern s32 lbl_8056FF20;
  s16 ymax,y,x,xmin,xmax;
- void **map; void *cell; s32 n; s32 flag; struct {s32 v;} left,right;
+ void **map; void *cell; s32 n; s32 flag;
  if(++lbl_8056FF20==0) lbl_8056FF20++;
  map=M2C_FIELD(arg0,void ***,0x34);
- left.v=arg1-arg3; right.v=arg1+arg3; xmin=left.v; xmax=right.v;
+ xmin=(s16)((u32)arg1-(u32)arg3); xmax=(s16)((u32)arg1+(u32)arg3);
  flag=M2C_FIELD(map,s32 *,0x7C);
  if(flag==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
