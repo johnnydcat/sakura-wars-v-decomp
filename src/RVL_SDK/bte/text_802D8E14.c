@@ -17204,6 +17204,8 @@ else fn_80300FB4(conn,arg1);
 fn_802D5CB0(arg1);
 }
 
+#pragma always_inline on
+#pragma dont_inline off
 static inline u16 ConnStart80300CC0(ConnEntry *conn, void *addr) {
     u16 fn_802F1310(s32, void *);
 
