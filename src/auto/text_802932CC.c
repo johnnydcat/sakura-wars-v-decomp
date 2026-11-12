@@ -412,15 +412,6 @@ asm f32 fn_80293720(void) {
     blr
 }
 
-#pragma cplusplus on
-extern "C" const f32 lbl_80574FB0;
-inline void *operator new(unsigned long, void *p) { return p; }
-struct FadeInit80293760 {
-  f32 start, end; s32 max, cur;
-  FadeInit80293760() : start(lbl_80574FB0), end(lbl_80574FB0), max(0), cur(0) {}
-};
-struct FadePair80293760 { FadeInit80293760 v[2]; };
-#pragma cplusplus reset
 #pragma global_optimizer on
 #pragma cplusplus on
 extern "C" void fn_80293970(void *);
