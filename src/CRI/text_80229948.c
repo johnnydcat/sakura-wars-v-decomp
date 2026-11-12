@@ -20521,6 +20521,7 @@ static inline u8 *Unk80251D28_SubOf(u8 *g) {
 
 #pragma opt_propagation off
 #pragma optimization_level 2
+#pragma opt_strength_reduction off
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
