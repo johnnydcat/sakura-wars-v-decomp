@@ -746,8 +746,8 @@ static inline f32 ReadSwapF32(f32 *p) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline f32 ParticleStep27540(s32 index, f32 *value) {
-return (f32)index * ReadSwapF32(value);
+static inline f32 ParticleIndex27540(s32 index) {
+return (f32)index;
 }
 #pragma pop
 f32 fn_8039E128(f32);
