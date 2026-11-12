@@ -295,7 +295,8 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *next;
     u32 index;
     void *list = M2C_FIELD(p, void **, 0x21C);
-    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
+    void *prev = M2C_FIELD(p, void **, 0x1BC);
+    M2C_FIELD(p, void **, 0x1C0) = prev;
     if (list == NULL) {
         next = NULL;
     } else {
@@ -12176,7 +12177,6 @@ void fn_8019B858(void *arg0) {
             fn_801C4808((void *)(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, s32 *, 0x88) : 0));
             ((void (*)(void *, s32))M2C_FIELD(M2C_FIELD((u8 *)arg0 + 0x34, void **, 0), void **, 0xC))((u8 *)arg0 + 0x34, 0x1B);
             M2C_FIELD(arg0, s32 *, 0x4C) = 0x13;
-            break;
     case 23:
     case 24:
     case 25:
@@ -23273,7 +23273,7 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, u32 *, 0x1B4) = id;
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
     fn_801B39C0(arg0, old);
-    if (Actor_SwapMotion((void *)arg0, id) == NULL) {
+    if (Actor_SwapMotion((void *)arg0, id) == 0) {
         return 0;
     }
     zero = lbl_80573674;
@@ -34335,7 +34335,10 @@ M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
 id=M2C_FIELD(actor,s32*,0x90);M2C_FIELD(query,s16*,0x80)=id;id=(s16)id;if(M2C_FIELD(query,s16*,0x82)<0)M2C_FIELD(query,s16*,0x82)=id;
-radius=M2C_FIELD(actor,f32*,0x264);V4_CopyFloats(&sphere.center,(struct V4*)pointArg);sphere.radius=radius;
+sphere.center.x=((struct V4*)pointArg)->x;sphere.center.y=((struct V4*)pointArg)->y;
+radius=M2C_FIELD(actor,f32*,0x264);
+sphere.center.z=((struct V4*)pointArg)->z;sphere.center.w=((struct V4*)pointArg)->w;
+sphere.radius=radius;
 *(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=sphere.radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
