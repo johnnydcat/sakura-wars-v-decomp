@@ -4127,6 +4127,7 @@ s32 fn_802E13A0(u8 arg0,u8 arg1) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma scheduling 604
 void fn_802E1490(void *arg0) {
 void *fn_802D5BC0(s32);
 void fn_802D8D90(void *,s16,s32);
@@ -4146,6 +4147,7 @@ void *p;
 u32 count;
 u32 event;
 void (*cb)(s32);
+u32 done;
 event=M2C_FIELD(arg0,u32*,0x10);
 if(event==1) {
 switch((s32)lbl_804D8ED8[0x64E]) {
@@ -4183,8 +4185,9 @@ break;
 case 2:
 count=lbl_804D8ED8[0x64F];
 count=count-1;
+done=(u8)count;
 lbl_804D8ED8[0x64F]=count;
-if((u8)count==0) {
+if(done==0) {
 lbl_804D8ED8[0x64E]=0; lbl_804D8ED8[0x64F]=5;
 fn_802D8D90(lbl_804D8ED8+0x574,1,4); fn_802ECB20();
 } else {
@@ -4195,8 +4198,9 @@ break;
 case 3:
 count=lbl_804D8ED8[0x64F];
 count=count-1;
+done=(u8)count;
 lbl_804D8ED8[0x64F]=count;
-if((u8)count==0) {
+if(done==0) {
 lbl_804D8ED8[0x64E]=0; lbl_804D8ED8[0x64F]=5;
 fn_802D8D90(lbl_804D8ED8+0x574,1,4); fn_802ECB20();
 } else {
