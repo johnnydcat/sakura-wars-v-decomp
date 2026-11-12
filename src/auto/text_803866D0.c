@@ -1919,12 +1919,13 @@ void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
     arg0[3] = arg1[3];
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_80388E20(void) {
 f32 pos[4],dir[4],c[4];
 Color4b color;
 u32 count=0,mask=0,used=0,n;
 u32 offset=0;
-register u32 one=1;
 u8 *light;
 u8 *record;
 
@@ -1933,7 +1934,7 @@ lbl_80570AF8=0;
 for(n=4;n<15;n++) {
 light=lbl_8056D638+n*0x40;
 record=(u8 *)lbl_8056E020+n*0x50;
-if(!(M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(one<<n))) continue;
+if(!(M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1u<<n))) continue;
 if(n<7) {
 u8 *entry=lbl_8056E678+0x98+offset;
 fn_803A1100(dir,(f32 *)entry);
@@ -1975,10 +1976,11 @@ break;
 default:continue;
 }
 }
-fn_80314860(light,one<<count);mask|=one<<count;count++;
+fn_80314860(light,1u<<count);mask|=1u<<count;count++;
 }
 lbl_80570AF8=mask;
 }
+#pragma pop
 
 #pragma dont_inline off
 void fn_803893C8(void *arg0,void *arg1,void *arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
@@ -5565,7 +5567,6 @@ M2C_FIELD(particle,f32*,0x54)=r;
 r=fn_8039E128(amplitude);
 M2C_FIELD(particle,f32*,0x58)=(r-M2C_FIELD(arg1,f32*,0xA0))*scale;
 }
-#pragma scheduling reset
 }
 #pragma global_optimizer reset
 
@@ -7648,7 +7649,6 @@ void fn_80395B20(f32 *arg0, f32 *arg1) {
 #pragma push
 #pragma dont_inline on
 void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, f32 z) {
-    typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
@@ -7670,10 +7670,10 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     u32 flags;
     u8 *anim;
     u32 cfg;
-    s32 noSrc;
     s32 noDst;
+    const s32 (*tbl)[4];
+    s32 noSrc;
     s32 noOp;
-    const BlendTbl *tbl;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -7681,7 +7681,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 dst;
     s32 op;
 
-    tbl = (const BlendTbl *)lbl_803DB588;
+    tbl = (const s32 (*)[4])lbl_803DB588;
     cfg = M2C_FIELD(arg1, u32 *, 8);
     vt[3].z = z;
     vt[2].z = z;
@@ -7725,21 +7725,21 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl->dst[(flags >> 11) & 3];
+            v = tbl[0][(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 14) & 0xF];
+            v = tbl[1][(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 19) & 3];
+            v = tbl[3][(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
