@@ -646,18 +646,6 @@ static inline void ClearField248Bits(s32 mask) {
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
-static inline void ResetField7ARange(void *obj) {
-    s16 v;
-
-    v = M2C_FIELD(obj, s16 *, 0x78);
-    M2C_FIELD(obj, s16 *, 0x7A) = v;
-    M2C_FIELD(obj, s16 *, 0x7C) = v;
-}
-#pragma pop
-
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
 static inline void AddField24CBits(s32 owner) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
