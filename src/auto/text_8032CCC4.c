@@ -373,6 +373,13 @@ static inline void SetPieceUVTrial8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *
     qd[i2] = qb[i2] = T[a + i2] + size[0] / (s[i2] * (f32)(T[bx + i2] - T[a + i2]));
     qd[i1] = qc[i1] = T[a + i1] + size[1] / (s[i1] * (f32)(T[by + i1] - T[a + i1]));
 }
+static inline void PrepareEightPieceUV8032(f32 *qa,f32 *qb,f32 *qc,f32 *qd,Vec2f8032 *size,Vec2f8032 requested,u8 *piece,s32 a,s32 bx,s32 by) {
+    *size=requested;
+    u8 kind=piece[0];
+    Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(piece,void**,4),0);
+    SetPieceUVTrial8032(qa,qb,qc,qd,&size->x,kind,tex,a,bx,by);
+}
+
 
 #pragma push
 #pragma sdata2_threshold 0
@@ -526,10 +533,11 @@ size.x=lbl_803D84B8[0];size.y=lbl_803D84B8[0];
 base.value=fn_80325490(0,arg4);
 
 ret=M2C_FIELD(arg2, Sub8032D570 **, 4)->v0C(base.value,arg4);
-size=Vec2f8032(arg3->x0,arg3->y0);
+{ Vec2f8032 requested(arg3->x0,arg3->y0);
+size=requested;
 kind=arg2[0];
-{ Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,4),0);
-SetPieceUV8032(uv[0],uv[1],uv[2],uv[3],&size.x,kind,tex,0,2,4); }
+Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,4),0);
+SetPieceUVTrial8032(uv[0],uv[1],uv[2],uv[3],&size.x,kind,tex,0,2,4); }
 fn_80325540(ret,1);
 
 fn_80325B90(arg1,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
@@ -537,10 +545,11 @@ fn_80325B90(arg1,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
 
 
 ret=M2C_FIELD(arg2, Sub8032D570 **, 52)->v0C(base.value,arg4);
-size=Vec2f8032(M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x0 - arg3->x1,arg3->y0);
+{ Vec2f8032 requested(M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x0 - arg3->x1,arg3->y0);
+size=requested;
 kind=arg2[48];
-{ Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,52),0);
-SetPieceUV8032(uv[0],uv[1],uv[2],uv[3],&size.x,kind,tex,0,2,4); }
+Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,52),0);
+SetPieceUVTrial8032(uv[0],uv[1],uv[2],uv[3],&size.x,kind,tex,0,2,4); }
 fn_80325540(ret,1);
 { Vec2f8032 pos(arg1->x + arg3->x0,arg1->y);
 fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
@@ -548,10 +557,11 @@ fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
 
 
 ret=M2C_FIELD(arg2, Sub8032D570 **, 12)->v0C(base.value,arg4);
-size=Vec2f8032(arg3->x1,arg3->y0);
+{ Vec2f8032 requested(arg3->x1,arg3->y0);
+size=requested;
 kind=arg2[8];
-{ Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,12),0);
-SetPieceUV8032(uv[1],uv[0],uv[3],uv[2],&size.x,kind,tex,2,0,6); }
+Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,12),0);
+SetPieceUVTrial8032(uv[1],uv[0],uv[3],uv[2],&size.x,kind,tex,2,0,6); }
 fn_80325540(ret,1);
 { Vec2f8032 pos(arg1->x + M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x1,arg1->y);
 fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
@@ -559,10 +569,11 @@ fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
 
 
 ret=M2C_FIELD(arg2, Sub8032D570 **, 44)->v0C(base.value,arg4);
-size=Vec2f8032(arg3->x1,M2C_FIELD(arg0, f32 *, 0x50) - arg3->y0 - arg3->y1);
+{ Vec2f8032 requested(arg3->x1,M2C_FIELD(arg0, f32 *, 0x50) - arg3->y0 - arg3->y1);
+size=requested;
 kind=arg2[40];
-{ Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,44),0);
-SetPieceUV8032(uv[1],uv[0],uv[3],uv[2],&size.x,kind,tex,2,0,6); }
+Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,44),0);
+SetPieceUVTrial8032(uv[1],uv[0],uv[3],uv[2],&size.x,kind,tex,2,0,6); }
 fn_80325540(ret,1);
 { Vec2f8032 pos(arg1->x + M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x1,arg1->y + arg3->y0);
 fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
@@ -570,10 +581,11 @@ fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
 
 
 ret=M2C_FIELD(arg2, Sub8032D570 **, 28)->v0C(base.value,arg4);
-size=Vec2f8032(arg3->x1,arg3->y1);
+{ Vec2f8032 requested(arg3->x1,arg3->y1);
+size=requested;
 kind=arg2[24];
-{ Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,28),0);
-SetPieceUV8032(uv[3],uv[2],uv[1],uv[0],&size.x,kind,tex,6,4,2); }
+Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,28),0);
+SetPieceUVTrial8032(uv[3],uv[2],uv[1],uv[0],&size.x,kind,tex,6,4,2); }
 fn_80325540(ret,1);
 { Vec2f8032 pos(arg1->x + M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x1,arg1->y + M2C_FIELD(arg0, f32 *, 0x50) - arg3->y1);
 fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
@@ -581,10 +593,11 @@ fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
 
 
 ret=M2C_FIELD(arg2, Sub8032D570 **, 60)->v0C(base.value,arg4);
-size=Vec2f8032(M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x0 - arg3->x1,arg3->y1);
+{ Vec2f8032 requested(M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x0 - arg3->x1,arg3->y1);
+size=requested;
 kind=arg2[56];
-{ Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,60),0);
-SetPieceUV8032(uv[3],uv[2],uv[1],uv[0],&size.x,kind,tex,6,4,2); }
+Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,60),0);
+SetPieceUVTrial8032(uv[3],uv[2],uv[1],uv[0],&size.x,kind,tex,6,4,2); }
 fn_80325540(ret,1);
 { Vec2f8032 pos(arg1->x + arg3->x0,arg1->y + M2C_FIELD(arg0, f32 *, 0x50) - arg3->y1);
 fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
@@ -592,10 +605,11 @@ fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
 
 
 ret=M2C_FIELD(arg2, Sub8032D570 **, 20)->v0C(base.value,arg4);
-size=Vec2f8032(arg3->x0,arg3->y1);
+{ Vec2f8032 requested(arg3->x0,arg3->y1);
+size=requested;
 kind=arg2[16];
-{ Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,20),0);
-SetPieceUV8032(uv[2],uv[3],uv[0],uv[1],&size.x,kind,tex,4,6,0); }
+Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,20),0);
+SetPieceUVTrial8032(uv[2],uv[3],uv[0],uv[1],&size.x,kind,tex,4,6,0); }
 fn_80325540(ret,1);
 { Vec2f8032 pos(arg1->x,arg1->y + M2C_FIELD(arg0, f32 *, 0x50) - arg3->y1);
 fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
@@ -603,16 +617,19 @@ fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
 
 
 ret=M2C_FIELD(arg2, Sub8032D570 **, 36)->v0C(base.value,arg4);
-size=Vec2f8032(arg3->x0,M2C_FIELD(arg0, f32 *, 0x50) - arg3->y0 - arg3->y1);
+{ Vec2f8032 requested(arg3->x0,M2C_FIELD(arg0, f32 *, 0x50) - arg3->y0 - arg3->y1);
+size=requested;
 kind=arg2[32];
-{ Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,36),0);
-SetPieceUV8032(uv[2],uv[3],uv[0],uv[1],&size.x,kind,tex,4,6,0); }
+Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void **,36),0);
+SetPieceUVTrial8032(uv[2],uv[3],uv[0],uv[1],&size.x,kind,tex,4,6,0); }
 fn_80325540(ret,1);
 { Vec2f8032 pos(arg1->x,arg1->y + arg3->y0);
 fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
 }
 
 }
+#pragma cplusplus reset
+#pragma cplusplus reset
 #pragma cplusplus reset
 
 #pragma pop
