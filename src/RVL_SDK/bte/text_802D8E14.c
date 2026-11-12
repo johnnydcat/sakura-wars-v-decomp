@@ -16,7 +16,7 @@ typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
 typedef struct { BteDevBody802EA2AC body; BteDevTail802EA2AC tail; } BteDevInfo802EA2AC;
-typedef u8 BteArg822C;
+typedef s8 BteArg822C;
 typedef const void *BteName07C;
 typedef u16 BtePacketTypes;
 typedef struct BteHalf5 { u16 v[5]; } BteHalf5;
