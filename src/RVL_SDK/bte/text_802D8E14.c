@@ -10825,15 +10825,13 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
  void fn_802F58C8(void*,s32,u32);
  void fn_802F62D8(void*,s32,s32,u32);
  M2C_UNK fn_802D5CB0(s32);
- u8 *callback,*timer;
+ u8 *callback;
  if(lbl_804DBFA0[0]>=4U)fn_802D87A0((void*)0x80003,lbl_8041DF50,event);
  switch(event) {
  case 3:
  fn_802E7454((s32)(M2C_FIELD(arg0,u8**,0x10)+0x2a));fn_802F6854(arg0);break;
  case 7:
- M2C_FIELD(arg0,u32*,4)=4;
- timer=(u8*)arg0+0x18;
- fn_802D8D90(timer,3,60);
+ M2C_FIELD(arg0,u32*,4)=4;fn_802D8D90((u8*)arg0+0x18,3,60);
  if(lbl_804DBFA0[0]>=3U)fn_802D87A0((void*)0x80002,lbl_8041DF78,M2C_FIELD(arg0,u16*,0x14));
  callback=M2C_FIELD(arg0,u8**,0x30);
  M2C_FIELD(callback,void (**)(void*,u16,u16,u8),4)(M2C_FIELD(arg0,u8**,0x10)+0x2a,M2C_FIELD(arg0,u16*,0x14),M2C_FIELD(callback,u16*,2),M2C_FIELD(arg0,u8*,0x36));break;
@@ -14885,7 +14883,7 @@ fn_802F7AE0(arg0,p[0xd],(s32)&params,0);
 #pragma push
 #pragma global_optimizer on
 #pragma optimization_level 4
-#pragma scheduling 750
+#pragma scheduling 601
 #pragma opt_propagation on
 void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
     void *fn_802F88B0(s32,u32);
@@ -17605,7 +17603,6 @@ u8 *record,*attr;
 s32 full=0;
 u8 *start,*p;
 u16 size,remaining,recordSize,offset;
-u8 pdu;
 s32 available,length;
 p=fn_80302260(input,limit,&uuids.count);
 if(!p || !uuids.count){fn_80302124(arg0,id,3,0);return;}
@@ -17649,16 +17646,15 @@ attr=fn_802D5BC0(2);
 if(!attr){if(lbl_804DCBA0[0x4630]>=1)fn_802D8780((void*)0xA0000,lbl_8041FEDC);return;}
 out=attr+0x11;
 M2C_FIELD(attr,u16*,4)=9;
-pdu=7;
 range=out+3;
-out[0]=pdu;out[1]=id>>8;out[2]=id;
+out[0]=7;out[1]=id>>8;out[2]=id;
 lengthField=range;
 if(M2C_FIELD(arg0,u16*,0x24)<=maximum)maximum=M2C_FIELD(arg0,u16*,0x24);
 range[2]=maximum>>8;range[3]=maximum;range+=4;
 memcpy(range,(u8*)arg0+M2C_FIELD(arg0,u16*,0x476)+0x26,maximum);
 range+=maximum;
-offset=M2C_FIELD(arg0,u16*,0x476);
 remaining=M2C_FIELD(arg0,u16*,0x24)-maximum;
+offset=M2C_FIELD(arg0,u16*,0x476);
 M2C_FIELD(arg0,u16*,0x24)=remaining;
 M2C_FIELD(arg0,u16*,0x476)=offset+maximum;
 if(remaining){range[0]=2;range[1]=M2C_FIELD(arg0,u16*,0x476)>>8;range[2]=M2C_FIELD(arg0,u16*,0x476);range+=3;}
