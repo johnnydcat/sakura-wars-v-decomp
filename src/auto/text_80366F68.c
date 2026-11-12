@@ -23,11 +23,6 @@ static inline f32 DeltaLenSq(const void *a, const void *b, f32 *delta) {
  return delta[2]*delta[2]+(delta[0]*delta[0]+delta[1]*delta[1]);
 }typedef struct { u32 x,y; } PadCopyPair;
 static inline void CopyPadSample(void *dst, const void *src) {
- u32 zero=0;
- u32 flags=zero|4;
- M2C_FIELD(dst,s32*,0xB8)=zero;
- M2C_FIELD(dst,u16*,-0x4C)=zero;
- M2C_FIELD(dst,u8*,-0x4E)=flags;
  M2C_FIELD(dst,s32*,0)=M2C_FIELD(src,s32*,0);
  M2C_FIELD(dst,s32*,4)=M2C_FIELD(src,s32*,4);
  M2C_FIELD(dst,s32*,8)=M2C_FIELD(src,s32*,8);
