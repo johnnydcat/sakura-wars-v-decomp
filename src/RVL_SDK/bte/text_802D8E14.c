@@ -1177,6 +1177,7 @@ void fn_802D9C48(u8 *arg0)
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
+#pragma scheduling 7400
 void fn_802D9E6C(u8 *arg0) {
     s16 *fn_802D5A20(s32);
     M2C_UNK fn_802D92C0(s32);
@@ -1187,9 +1188,8 @@ void fn_802D9E6C(u8 *arg0) {
     u8 event[0x108];
     u8 *node;
     struct {s16 *v;} packet;
-    struct CbP cb;
     s32 notFound = 1;
-    s16 type;
+    struct CbP cb;
     { u8 *ha = lbl_804D8AF8; cb = *(struct CbP *)&ha; }
 
     while ((M2C_FIELD(cb.p, s32 *, 4) = fn_802E3754(M2C_FIELD(cb.p, s32 *, 4))) != 0) {
@@ -1212,9 +1212,8 @@ void fn_802D9E6C(u8 *arg0) {
                 packet.v = fn_802D5A20(0x110);
                 if (packet.v != NULL) {
                     fn_802D8E14((u8 *)packet.v + 8, addr.p);
-                    type = 0x204;
                     ((u8 *)packet.v)[0xE] = 0;
-                    packet.v[0] = type;
+                    packet.v[0] = 0x204;
                     fn_802D92C0((s32)packet.v);
                 }
             }
@@ -2425,8 +2424,8 @@ void fn_802DCD18(u8 *p, const u8 *q) {
     if (status != 0) fn_802DE3E0(p, 0x1707, &status);
 }
 #pragma global_optimizer reset
-#pragma push
-#pragma scheduling 750
+#pragma opt_lifetimes on
+#pragma opt_propagation on
 void fn_802DCEAC(u8 *arg0,u8 *arg1) {
 M2C_UNK memset(void*,s32,s32); void fn_802DE3E0(void*,s32,void*); void fn_802DEA70(u8*); void fn_802DEC00(void);
 s32 fn_802EEB70(u32); u32 fn_802EEC38(u32); s32 fn_802EEE7C(void*,u8);
@@ -2451,7 +2450,6 @@ if(!arg0[0x15]&&!arg0[0x19])fn_802DEA70(arg0);
 fn_802DEC00();
 }
 }
-#pragma pop
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
