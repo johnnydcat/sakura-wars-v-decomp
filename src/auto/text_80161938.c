@@ -3093,13 +3093,13 @@ extern void *lbl_8056FFBC;
 extern const f32 lbl_80573194;
 extern const f32 lbl_805731B0;
 extern const f32 lbl_805731B4;
-s32 tag; u32 index; s32 quotient; void *obj;
+s32 tag; u32 index; s16 quotient; void *obj;
 obj=M2C_FIELD(arg0,void ***,0x60)[arg3];
 s16 divisor=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void **,0x68),s16 *,0x7E);
 index=0;
 if(divisor != 0) {
 quotient=arg2/divisor;
-if((u16)((s16)quotient-1)>9U) { M2C_FIELD(obj,u32 *,0xF0)&=~0x8000; return; }
+if((u16)((s32)quotient-1)>9U) { M2C_FIELD(obj,u32 *,0xF0)&=~0x8000; return; }
 fn_80165394(obj,arg4,0,-1,lbl_80573194,lbl_80573194);
 switch(arg1) {case 0:index=0;break;case 1:index=1;break;case 2:index=2;break;}
 tag=index*2+0x534C5341;
