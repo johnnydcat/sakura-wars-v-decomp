@@ -10768,13 +10768,15 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
  void fn_802F58C8(void*,s32,u32);
  void fn_802F62D8(void*,s32,s32,u32);
  M2C_UNK fn_802D5CB0(s32);
- u8 *callback;
+ u8 *callback,*timer;
  if(lbl_804DBFA0[0]>=4U)fn_802D87A0((void*)0x80003,lbl_8041DF50,event);
  switch(event) {
  case 3:
  fn_802E7454((s32)(M2C_FIELD(arg0,u8**,0x10)+0x2a));fn_802F6854(arg0);break;
  case 7:
- M2C_FIELD(arg0,u32*,4)=4;fn_802D8D90((u8*)arg0+0x18,3,60);
+ timer=(u8*)arg0+0x18;
+ M2C_FIELD(arg0,u32*,4)=4;
+ fn_802D8D90(timer,3,60);
  if(lbl_804DBFA0[0]>=3U)fn_802D87A0((void*)0x80002,lbl_8041DF78,M2C_FIELD(arg0,u16*,0x14));
  callback=M2C_FIELD(arg0,u8**,0x30);
  M2C_FIELD(callback,void (**)(void*,u16,u16,u8),4)(M2C_FIELD(arg0,u8**,0x10)+0x2a,M2C_FIELD(arg0,u16*,0x14),M2C_FIELD(callback,u16*,2),M2C_FIELD(arg0,u8*,0x36));break;
@@ -13254,9 +13256,7 @@ d->mask=s->mask;
 fn_802FB610(arg0,arg1,(s32)arg2,0);
 return;
 }
-#pragma scheduling 7450
 M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=p->pad0[0];
-#pragma scheduling reset
 }
 {
 volatile BtePortParameters *d=&p->params;
@@ -14222,6 +14222,20 @@ void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 #pragma global_optimizer off
 #pragma scheduling on
 #pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void BteAvSstCleanup(void *p, u8 sst) {
+    void fn_802FBA98(void *, s32);
+    M2C_FIELD(p, u8 *, 0x6c) = sst;
+    fn_802FBA98(p, 0);
+}
+static inline void BteAvSstFree(void *p, u8 sst) {
+    void fn_802F7F64(u32);
+    M2C_FIELD(p, u8 *, 0x6c) = sst;
+    fn_802F7F64((u32)p);
+}
+#pragma pop
 void fn_802F9D34(M2C_UNK obj,M2C_UNK arg1,s16 *arg2){
 
 extern u8 lbl_804DC788[],lbl_8041F388[],lbl_8041F238[];
