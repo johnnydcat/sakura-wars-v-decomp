@@ -3726,7 +3726,7 @@ void fn_8022D670(void *arg0) {
     M2C_FIELD(arg0, s8 *, 1) = 0;
 }
 
-static s32 criStreamGetRange(void *stream, s32 unit, s32 want, BufRange *range) {
+static inline s32 criStreamGetRange(void *stream, s32 unit, s32 want, BufRange *range) {
  s32 size;
  M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,unit,want,range);
  size=range->size;
