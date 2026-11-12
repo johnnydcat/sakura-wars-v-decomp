@@ -8980,6 +8980,26 @@ M2C_FIELD(arg0,u32*,0x11c)=M2C_FIELD(obj,u32*,0xf0)+0x8000;
 return;
 set: M2C_FIELD(arg0,u32*,4)|=0x40;
 }
+#pragma optimization_level 3
+static void unk80173F5C_clear(void *arg0) {
+    extern void *lbl_8056FF68;
+    void *mgr, *data, *entry, *obj;
+    M2C_FIELD(arg0,u32*,4)&=~0x40;
+    mgr=lbl_8056FFBC;
+    data=M2C_FIELD(mgr,void**,0x50);
+    entry=data ? M2C_FIELD(data,u8**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17c : NULL;
+    if(entry ? M2C_FIELD(entry,s32*,0) : 0) return;
+    obj=M2C_FIELD(mgr,s32*,0x224) == 0 ? NULL : M2C_FIELD(mgr,void**,0x98);
+    if(obj) {
+        obj=M2C_FIELD(mgr,s32*,0x224) == 0 ? NULL : M2C_FIELD(mgr,void**,0x98);
+        M2C_FIELD(arg0,u32*,0x11c)=M2C_FIELD(obj,u32*,0xf0)+0x8000;
+    }
+}
+
+#pragma optimization_level 3
+static void unk80173F5C_set(void *arg0) {
+    M2C_FIELD(arg0,u32*,4)|=0x40;
+}
 #pragma optimization_level reset
 void fn_80174140(void *arg0) {
     M2C_UNK fn_8035E8EC(void *, const void *);
