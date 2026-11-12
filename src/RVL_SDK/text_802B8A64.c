@@ -1560,7 +1560,7 @@ static inline s32 VISetRegsBA380(u8 *base) {
     if (!(lbl_80570280 == 1 && VIGetCurrentFieldEvenOdd() == 0)) {
         while (*(volatile u64 *)&lbl_80570288) {
             regIndex = VICntlzd(*(volatile u64 *)&lbl_80570288);
-            __VIRegsBA380[regIndex] = lbl_804A65E8[regIndex];
+            __VIRegsBA380[regIndex] = ((u16 *)base)[regIndex];
             *(volatile u64 *)&lbl_80570288 &= ~fn_80215E54(1, 63 - regIndex);
         }
         lbl_80570280 = 0;
@@ -2406,10 +2406,10 @@ void fn_802BBA30(const u8 *rm) {
  extern volatile u32 lbl_80570270,lbl_80570278,lbl_8057027C;
  extern s32 lbl_80570290;
  u32 nonInter;
+ u32 xfbMode;
  void *timing;
  s32 limit,bottom,bottom2,divisor,parity,y,maxX,x;
  s32 stride,words,adjustedY,fieldMode;
- u32 xfbMode;
  u16 displayY;
  u16 active,py,ph; s16 yo;
  u32 dirty,ratio,hct; u16 hbe,halfLine;
@@ -2530,7 +2530,7 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  struct {u16 v;} acv;
  u16 py,ph; s16 yo;
  u32 dirty,ratio;
- s32 limit,origin,top,bottom,bottom2,top2;
+ s32 origin,limit,top,bottom,bottom2,top2;
  s32 stride,words;
  s32 width;
  u16 srcWidth,dispWidth,panX,scaledWidth;
@@ -9165,8 +9165,7 @@ fn_802DBA3C(0,1);
 
 #pragma global_optimizer on
 #pragma global_optimizer on
-#pragma push
-#pragma opt_propagation off
+#pragma pool_data on
 void fn_802D0E30(void *arg0) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); s32 fn_8021864C(void *,void *,s32);
@@ -9189,7 +9188,7 @@ void fn_802D0E30(void *arg0) {
  else base[0x13]++;
  OSRestoreInterrupts(level);
 }
-#pragma pop
+#pragma pool_data off
 void fn_802D0F90(void *arg0) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 void fn_802D33E0(s32,...); void *fn_802D1110(void *);
