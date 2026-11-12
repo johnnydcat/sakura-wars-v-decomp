@@ -3422,7 +3422,7 @@ static inline void SndPlay(void *obj, s32 id, s32 ch) {
     fn_800B9CC8(obj, 0, 0, M2C_FIELD(obj, s32 *, 0x1C), M2C_FIELD(obj, s32 *, 0x20), id, ch);
 }
 #pragma push
-#pragma optimization_level 1
+#pragma optimization_level 2
 #pragma global_optimizer off
 #pragma opt_lifetimes off
 extern "C" void fn_801684B0(void *arg0) {
@@ -7565,10 +7565,9 @@ void fn_80170570(void *arg0, void *arg1) {
     } else {
         fn_80171598(arg0, arg1, &pos, &rot);
     }
-    p = lbl_8056FFBC;
-    w = M2C_FIELD(arg0, void **, 0x50);
-    radius = M2C_FIELD(w, f32 *, 0x20);
-    if (lbl_80573200 == M2C_FIELD(p, f32 *, 0x3094) && M2C_FIELD(p, f32 *, 0x30A4) > lbl_80573200 &&
+    w = lbl_8056FFBC;
+    radius = M2C_FIELD(((Camera70570 *)arg0)->body, f32 *, 0x20);
+    if (lbl_80573200 == M2C_FIELD(w, f32 *, 0x3094) && M2C_FIELD(w, f32 *, 0x30A4) > lbl_80573200 &&
         (M2C_FIELD(arg1, u32 *, 0xA8) & 1)) {
         M2C_FIELD(arg0, u32 *, 4) &= ~2;
     }
