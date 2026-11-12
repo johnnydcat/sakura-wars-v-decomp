@@ -14349,7 +14349,7 @@ M2C_UNK fn_80244D70(void) {
     HookState *state = &lbl_80460E38;
     HookCallback *cb = &state->callbacks[1];
 
-    if (state->callbacks[1].fn != NULL) {
+    if (cb->fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
             if (state->state != 1) {
@@ -14357,9 +14357,8 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(cb->arg);
+        HookCallback_Call(cb->fn, cb);
     }
-#pragma pop
 }
 #pragma opt_propagation reset
 #pragma opt_propagation reset
@@ -30273,8 +30272,8 @@ if((u32)mask==0x80000) goto endcode;
 if((u32)mask==0x10000) goto pack;
 if((u32)mask==0x20000) goto system;
 if((u32)mask==0xffff0000) goto all;
-if((u32)mask==0x40000) goto packet;
-goto general;
+if((u32)mask!=0x40000) goto general;
+goto packet;
 any:result=CriFindPrefix(data,size);return (s32)result;
 endcode:result=CriFindCode(data,size,0xb9);return (s32)result;
 pack:result=CriFindCode(data,size,0xba);return (s32)result;
