@@ -9407,7 +9407,7 @@ GXFlushPrimitive(gx);
 #pragma pop
 void fn_80313B40(void)
 {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx = __GXData;
     u32 i;
     u32 n;
