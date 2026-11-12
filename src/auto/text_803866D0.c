@@ -3806,7 +3806,7 @@ void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f3
     result2 = fn_8038E7DC(p,r);
     fn_8038E6EC(idx1,M2C_FIELD(p,s32*,8),M2C_FIELD(p,s16*,4),M2C_FIELD(q,s32*,0x10),result1);
     fn_8038E6EC(idx2,M2C_FIELD(p,s32*,8),M2C_FIELD(p,s16*,4),M2C_FIELD(r,s32*,0x10),result2);
-    fn_8038E594(idx1,idx1,idx2,M2C_FIELD(p,s16*,4));
+    fn_8038E594((E594Arg)idx1,(E594Arg)idx1,(E594Arg)idx2,M2C_FIELD(p,s16*,4));
     fn_8038DE88((s32)buf,arg0,arg1,result1,farg0);
     fn_8038DE88((s32)end,arg0,arg2,result2,farg1);
     fn_8038E078((s32)end,(s32)buf,(s32)end,M2C_FIELD(p,s16*,4),farg2);
