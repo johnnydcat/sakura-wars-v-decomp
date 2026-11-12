@@ -13219,7 +13219,6 @@ s32 fn_80354340(s32 arg0) {
     s32 state;
     void *thread=(void*)arg0;
     void *next, *prev, *queue, *owner, *mutex, *head, *tail;
-    void *zero;
     enabled=OSDisableInterrupts();
     previous=M2C_FIELD(thread,s32*,0x2CC);
     M2C_FIELD(thread,s32*,0x2CC)=previous+1;
@@ -13244,10 +13243,9 @@ s32 fn_80354340(s32 arg0) {
             tail=M2C_FIELD(queue,void**,4);
             if(!tail) M2C_FIELD(queue,void**,0)=thread;
             else M2C_FIELD(tail,void**,0x2E0)=thread;
-            zero=0;
             M2C_FIELD(thread,void**,0x2E4)=tail;
             queue=M2C_FIELD(thread,void**,0x2DC);
-            M2C_FIELD(thread,void**,0x2E0)=zero;
+            M2C_FIELD(thread,void**,0x2E0)=0;
             M2C_FIELD(queue,void**,4)=thread;
             owner=M2C_FIELD(thread,void**,0x2F0);
             if(owner) {
@@ -13598,9 +13596,9 @@ u8 *fn_80354DE0(u8 *arg0, u32 *arg1) {
 #pragma global_optimizer reset
 #pragma global_optimizer off
 u16 *fn_80354F00(u16 *arg0, u32 *arg1) {
-    u32 out;
     u16 c2;
     u16 c;
+    u32 out;
 
     c = *arg0;
     if (c != 0) {
@@ -14023,7 +14021,7 @@ void __OSStopPlayRecord(void) {
     u64 OSGetTime(void);
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
-    PlayRecordWork2 *work=(PlayRecordWork2*)&lbl_804EEE20;
+    PlayRecordWork *work=&lbl_804EEE20;
     PlayRecordData *rec;
     s32 enabled;
     s64 start;
@@ -14042,12 +14040,12 @@ void __OSStopPlayRecord(void) {
     if(PlayRecordState_8056F960==4) {
         fn_8034B0C0(work->alarm);
         OSRestoreInterrupts(enabled);
-        rec=&work->record;
+        rec=(PlayRecordData*)&lbl_804EEE20;
         rec->time=OSGetTime();
-        p=(u32*)(rec+1)-31;
+        p=(u32*)rec+1;
         sum=0;
         for(i=31;i;i--) sum+=*p++;
-        work->record.checksum=sum;
+        work->record[0]=sum;
         fn_803472B0((s32*)work->file,(s32)rec,0x80);
         fn_80347F90(work->file);
         goto done;
