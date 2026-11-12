@@ -22440,6 +22440,9 @@ s32 fn_802559F8(void *arg0) {
     s32 h0, h1, h2, h3, h4, h5;
     s64 *a;
     s64 *b;
+    s64 *tailAddr;
+    u32 tailInt;
+    CriPtr559F8 tail;
     u8 *desc;
     s32 i;
 
@@ -22451,17 +22454,20 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 17; i++) {
         b[i] = 0;
     }
+    tailInt = (u32) arg0 + 0x88;
+    tailAddr = (s64 *) tailInt;
+    tail = *(CriPtr559F8 *) &tailAddr;
     for (i = 17; i < 34; i++) {
-        b[i] = 0;
+        tail.p[i] = 0;
     }
     for (i = 34; i < 51; i++) {
-        b[i] = 0;
+        tail.p[i] = 0;
     }
     for (i = 51; i < 68; i++) {
-        b[i] = 0;
+        tail.p[i] = 0;
     }
     for (i = 68; i < 79; i++) {
-        b[i] = 0;
+        tail.p[i] = 0;
     }
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
@@ -39071,6 +39077,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma opt_propagation reset
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
+#pragma opt_lifetimes reset
 void fn_8027ECB0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
