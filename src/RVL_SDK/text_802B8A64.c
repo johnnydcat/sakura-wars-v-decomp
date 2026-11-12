@@ -3485,7 +3485,7 @@ void fn_802BEBD0(void) {
 #pragma opt_propagation off
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
-#pragma global_optimizer off
+#pragma peephole off
     extern u32 lbl_804A6778[];
     extern s32 lbl_80570314;
     u8 buf[28];
@@ -3532,7 +3532,7 @@ s32 fn_802BECB0(void) {
         crc = (crc >> 8) ^ base[(u8)crc ^ *p++];
     }
     return crc ^ -1;
-#pragma global_optimizer reset
+#pragma peephole reset
 }
 #pragma pop
 #pragma fp_contract off
@@ -7384,7 +7384,8 @@ s32 fn_802CD150(void) {
  M2C_UNK memset(void*,s32,s32);
  M2C_UNK memcpy(void*,void*,s32);
  extern u8 lbl_8041943C[],lbl_804193D4[];
- struct { u8 *p; void *node; } buffer;
+ struct { u8 *p; } buffer;
+ void *node;
  
  s32 offset;
  s32 temp;
@@ -7397,17 +7398,17 @@ s32 fn_802CD150(void) {
  buffer.p=lbl_804AAD38;
  memset(buffer.p+1,0,0x2BC);
  r=OSDisableInterrupts();
- buffer.node=lbl_804AA480;
- temp=((u8 *)buffer.node)[0x12];
+ node=lbl_804AA480;
+ temp=((u8 *)node)[0x12];
  OSRestoreInterrupts(r);
  lbl_804AAD38[0]=temp;
  i=0;
- buffer.node=M2C_FIELD(buffer.node,void**,0x64);
- while(buffer.node) {
+ node=M2C_FIELD(node,void**,0x64);
+ while(node) {
   offset=i*0x46;
-  memcpy(buffer.p+offset+1,(u8*)M2C_FIELD(buffer.node,void**,0)+0x40,6);
-  memcpy((buffer.p+7)+offset,M2C_FIELD(buffer.node,void**,0),0x40);
-  buffer.node=M2C_FIELD(buffer.node,void**,8);
+  memcpy(buffer.p+offset+1,(u8*)M2C_FIELD(node,void**,0)+0x40,6);
+  memcpy((buffer.p+7)+offset,M2C_FIELD(node,void**,0),0x40);
+  node=M2C_FIELD(node,void**,8);
   i++;
  }
  fn_802D33E0((s32)lbl_8041943C,(u8)i);
@@ -11842,16 +11843,19 @@ s32 fn_802D6A90(void) {
 }
 
 #pragma global_optimizer off
-#pragma scheduling 7400
+#pragma scheduling reset
 extern u8 lbl_804AC628[];
 static inline s32 *TimerHdr802D6AB0(void) { return (s32 *)(lbl_804AC628 + 0x30000); }
+#pragma scheduling 604
 void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
+s32 off;
+s32 v;
 s32 repeat=arg2;
 s32 index=fn_802D7190();
 s32 bad;
-struct { s32 v; } limit;
+struct { s32 v2; } limit;
 s32 delta;
 s32 current;
 bad=0;
@@ -11860,23 +11864,26 @@ repeat=repeat?arg1:0;
 fn_802D71D0();
 #define G(o) M2C_FIELD(lbl_804AC628+0x30000,s32 *,o)
 delta=G(-0x77c4)-G(-0x77c8);
-limit.v=0x7fffffff;
-if(0x7fffffff-delta>arg1)limit.v=arg1+delta;
+limit.v2=0x7fffffff;
+if(0x7fffffff-delta>arg1)limit.v2=arg1+delta;
 if(arg0==0)goto timer0;
 if(arg0==1)goto timer1;
 goto invalid;
 timer0:
-G(-0x7780+(u8)index*4)=repeat;
-G(-0x77a0+(u8)index*4)=limit.v;
+off=(u8)index*4;
+G(-0x7780+off)=repeat;
+G(-0x77a0+off)=limit.v2;
 goto done;
 timer1:
-G(-0x7740+(u8)index*4)=repeat;
-G(-0x7760+(u8)index*4)=limit.v;
+off=(u8)index*4;
+G(-0x7740+off)=repeat;
+G(-0x7760+off)=limit.v2;
 goto done;
 invalid:bad=1;
 done:
 if(!bad && arg1>0 && ((current=G(-0x77c4))==0 || (arg1<G(-0x77c8) && G(-0x77c8)>0))){
-G(-0x77c4)=arg1+(current-G(-0x77c8));
+v=arg1+(current-G(-0x77c8));
+G(-0x77c4)=v;
 G(-0x77c8)=arg1;
 }
 #undef G
