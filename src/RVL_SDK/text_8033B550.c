@@ -15550,7 +15550,7 @@ void fn_803587A0(void) {
 #pragma always_inline on
 static inline u32 SCBusyResult587B0(u32 status) { if (status == 1) return status; return 2; }
 static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
-static void FinishConfSave587B0(void) {
+static inline void FinishConfSave587B0(void) {
     extern u8 BgJobStatus_80570808,lbl_8057081D;
     M2C_UNK fn_803545C0(M2C_UNK *);
     u8 *end=ControlPtr_587B0;
