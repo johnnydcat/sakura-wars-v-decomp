@@ -716,6 +716,18 @@ static inline u64 SwapU64Words(u64 v) {
     return r.q;
 }
 
+static inline u64 SwapU64Local2(u64 v) {
+    union { u64 q; u32 w[2]; } r;
+    u32 a, b;
+    u32 *pa = &a;
+    u32 *pb = &b;
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(pa, 0);
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(pb, 0);
+    return r.q;
+}
+
 static inline u64 SwapU64Local(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -5447,19 +5459,20 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
     f32 *in;
     f32 *p0;
     u32 zero[4];
-    V4 t;
-    V4 v;
-    f32 c[6];
     V4 res;
+    V4 v;
+    f32 c[8];
+    V4 t;
     Mtx34 mtx;
     Cam cam;
-    f32 *out;
     u32 i;
+    f32 *out;
     u32 n21, n22;
     u32 all, flags;
-    u32 c0, c1, c2, c3;
-    f32 a, b;
+    u32 c1, c0, flags2, c2, c3;
+    f64 a, b;
     s32 ret;
+    u32 total;
     p0 = (f32 *)arg0_;
     in = (f32 *)arg2;
     n = arg3_;
@@ -5478,15 +5491,71 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
     }
     {
         Cam *p = (Cam *)arg4;
-        f32 a0 = p->a0, a1 = p->a1; s32 a2 = p->a2; f32 a3 = p->a3, a4 = p->a4, a5 = p->a5, a6 = p->a6, a7 = p->a7, a8 = p->a8;
-        s32 a9 = p->a9, a10 = p->a10; f32 a11 = p->a11, a12 = p->a12, a13 = p->a13, a14 = p->a14, a15 = p->a15;
-        s32 r0 = p->r[0], r1 = p->r[1], r2 = p->r[2], r3 = p->r[3], r4 = p->r[4], r5 = p->r[5], r6 = p->r[6], r7 = p->r[7];
-        s32 r8 = p->r[8], r9 = p->r[9], r10 = p->r[10], r11 = p->r[11], r12 = p->r[12], r13 = p->r[13], r14 = p->r[14], r15 = p->r[15];
-#pragma opt_propagation off
-#pragma opt_lifetimes off
+        s32 r15;
+        s32 r14;
+        s32 r13;
+        s32 r12;
+        s32 r11;
+        s32 r10;
+        s32 r9;
+        s32 r8;
+        s32 r7;
+        s32 r6;
+        s32 r5;
+        s32 r4;
+        s32 r3;
+        s32 r2;
+        s32 r1;
+        s32 r0;
+        f32 a15;
+        f32 a14;
+        f32 a13;
+        f32 a12;
+        f32 a11;
+        s32 a10;
+        s32 a9;
+        f32 a8;
+        f32 a7;
+        f32 a6;
+        f32 a5;
+        f32 a4;
+        f32 a3;
+        s32 a2;
+        f32 a1;
+        f32 a0;
+        a0 = p->a0;
+        a1 = p->a1;
+        a2 = p->a2;
+        a3 = p->a3;
+        a4 = p->a4;
+        a5 = p->a5;
+        a6 = p->a6;
+        a7 = p->a7;
+        a8 = p->a8;
+        a9 = p->a9;
+        a10 = p->a10;
+        a11 = p->a11;
+        a12 = p->a12;
+        a13 = p->a13;
+        a14 = p->a14;
+        a15 = p->a15;
+        r0 = p->r[0];
+        r1 = p->r[1];
+        r2 = p->r[2];
+        r3 = p->r[3];
+        r4 = p->r[4];
+        r5 = p->r[5];
+        r6 = p->r[6];
+        r7 = p->r[7];
+        r8 = p->r[8];
+        r9 = p->r[9];
+        r10 = p->r[10];
+        r11 = p->r[11];
+        r12 = p->r[12];
+        r13 = p->r[13];
+        r14 = p->r[14];
+        r15 = p->r[15];
         zero[0] = 0; zero[1] = 0; zero[2] = 0; zero[3] = 0;
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
         cam.a0 = a0; cam.a1 = a1; cam.a2 = a2; cam.a3 = a3; cam.a4 = a4; cam.a5 = a5; cam.a6 = a6; cam.a7 = a7; cam.a8 = a8;
         cam.a9 = a9; cam.a10 = a10; cam.a11 = a11; cam.a12 = a12; cam.a13 = a13; cam.a14 = a14; cam.a15 = a15;
         cam.r[0] = r0; cam.r[1] = r1; cam.r[2] = r2; cam.r[3] = r3; cam.r[4] = r4; cam.r[5] = r5; cam.r[6] = r6; cam.r[7] = r7;
@@ -5501,77 +5570,84 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
         fn_8039E5C8(&res.x, (s32)&mtx, &v.x);
         flags = 0;
         i--;
-        v.x = in[4]; v.y = in[5]; v.z = in[6]; v.w = in[7];
-        c[0] = cam.a13 * res.x - res.z;
+        out += 4;
+        { f32 w,z,y,x; x=in[4]; y=in[5]; z=in[6]; w=in[7]; v.x=x; v.y=y; v.z=z; v.w=w; }
+        res.w = cam.a8 / res.z;
         c[1] = res.x;
         c[2] = res.y;
         c[3] = res.y;
-        c[4] = cam.a0 - res.z;
         c[5] = cam.a1 - res.z;
-        res.w = cam.a8 / res.z;
+        c[4] = cam.a0 - res.z;
+        c[0] = cam.a12 * res.x - res.z;
         if (c[0] < lbl_80575978) flags |= 0x80;
-        c[1] = cam.a14 * c[1] - res.z;
+        c[1] = cam.a13 * c[1] - res.z;
         if (c[1] < lbl_80575978) flags |= 0x40;
-        c[2] = cam.a15 * c[2] - res.z;
+        c[2] = cam.a14 * c[2] - res.z;
         if (c[2] < lbl_80575978) flags |= 0x20;
-        c[3] = cam.a12 * c[3] - res.z;
+        c[3] = cam.a15 * c[3] - res.z;
         if (c[3] < lbl_80575978) flags |= 0x10;
         if (c[4] >= lbl_80575978) n21++;
         if (c[5] < lbl_80575978) n22++;
-        out[0] = res.x; out[1] = res.y; out[2] = res.z; out[3] = res.w;
+        out[-4] = res.x; out[-3] = res.y; out[-2] = res.z; out[-1] = res.w;
         all &= flags;
-        out += 4;
         in += 4;
     } while (i != 0);
     c3 = 0;
     if ((all & 0xF0) || n == n21) {
-        ret = 1;
+        goto rejected;
     } else {
         v.x = p0[0]; v.y = p0[1]; v.z = p0[2]; v.w = p0[3];
         if (n == n22) {
-            ret = 1;
+            goto rejected;
         } else if (n22 != 0 || n21 != 0) {
-            ret = 3;
+            goto clipped;
         } else {
             a = __fabs(cam.a3);
             b = __fabs(cam.a7);
             c0 = 0; c1 = 0; c2 = 0;
             i = n;
             do {
-                u32 f = 0;
+                flags2 = 0;
                 i--;
-                t.x = v.x * v.w * cam.a4;
+                t.x = (v.w * v.x) * cam.a4;
                 t.y = v.y * v.w * cam.a5;
                 v.x = p0[4]; v.y = p0[5]; v.z = p0[6]; v.w = p0[7];
                 p0 += 4;
-                if (t.x > a) f |= 1;
-                if (t.x < -a) f |= 2;
-                if (t.y > a) f |= 4;
-                if (t.y < -a) f |= 8;
-                if (t.z > a) f |= 0x10;
-                if (t.z < -a) f |= 0x20;
-                f <<= 6;
-                if (t.x > b) f |= 1;
-                if (t.x < -b) f |= 2;
-                if (t.y > b) f |= 4;
-                if (t.y < -b) f |= 8;
-                if (t.z > b) f |= 0x10;
-                if (t.z < -b) f |= 0x20;
-                if (f & 4) c2++;
-                if (f & 8) c3++;
-                if (f & 0x40) c0++;
-                if (f & 0x80) c1++;
+                if (t.x > a) flags2 |= 1;
+                if (t.x < -a) flags2 |= 2;
+                if (t.y > a) flags2 |= 4;
+                if (t.y < -a) flags2 |= 8;
+                if (t.z > a) flags2 |= 0x10;
+                if (t.z < -a) flags2 |= 0x20;
+                flags2 <<= 6;
+                if (t.x > b) flags2 |= 1;
+                if (t.x < -b) flags2 |= 2;
+                if (t.y > b) flags2 |= 4;
+                if (t.y < -b) flags2 |= 8;
+                if (t.z > b) flags2 |= 0x10;
+                if (t.z < -b) flags2 |= 0x20;
+                if (flags2 & 4) c2++;
+                if (flags2 & 8) c3++;
+                if (flags2 & 0x40) c0++;
+                if (flags2 & 0x80) c1++;
             } while (i != 0);
-            if (n == c0 || n == c1 || n == c2 || n == c3) {
-                ret = 1;
-            } else if (c0 + c1 + c2 + c3 == 0) {
-                ret = 0;
-            } else {
-                ret = 3;
-            }
+            if (n == c0) goto rejected;
+            total = c0 + c1;
+            if (n == c1) goto rejected;
+            total += c2;
+            if (n == c2) goto rejected;
+            total += c3;
+            if (n == c3) goto rejected;
+            if (total != 0) goto clipped;
+            goto accepted;
         }
     }
-    return ret;
+accepted:
+    return 0;
+rejected:
+    return 1;
+clipped:
+    return 3;
 }
 
 #pragma use_lmw_stmw reset
@@ -19869,6 +19945,7 @@ extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
         data = lbl_8056FC10;
     }
     return reader->read(data + reader->unk8);
+    return 0;
 }
 #pragma optimization_level reset
 #pragma peephole reset
@@ -20732,8 +20809,9 @@ M2C_UNK fn_8037EDD0(s32,s32,s32);
 extern u8 *lbl_8056FC10;
 u8 *out;
 s32 attrlen;
-u8 *sizepos,*endpos;
+u8 *sizepos;
 s32 id;
+u8 *endpos;
 s32 tag,attrsize,len;
 u8 *attrs;
 s32 childsize,childlen;
