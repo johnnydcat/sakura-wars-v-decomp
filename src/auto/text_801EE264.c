@@ -41,12 +41,6 @@ static inline f32 UnsignedFloat3848(u32 value) {
     return (f32)(bits.d - lbl_80574458);
 }
 #pragma pop
-static inline f32 SignedFloat3848(s32 value) {
-    FloatBits3848 bits;
-    bits.words[0] = 0x43300000;
-    bits.words[1] = (u32)value ^ 0x80000000;
-    return (f32)bits.d - (f32)lbl_80574410;
-}
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
