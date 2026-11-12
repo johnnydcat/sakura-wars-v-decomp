@@ -15631,7 +15631,6 @@ void fn_802FC898(void *arg0, void *arg1)
     }
   }
 }
-#pragma opt_propagation off
 #pragma scheduling reset
 u8 fn_802FCEBC(u16 len, u8 *data, u8 unused) {
     extern const u8 lbl_803D7EE0[256];
