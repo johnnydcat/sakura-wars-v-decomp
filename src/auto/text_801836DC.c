@@ -21376,8 +21376,8 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
     case 0xA: {
         s32 idx1, idx2;
         if (M2C_FIELD(arg0, void **, 0x140) == NULL) break;
-        idx1 = StageEntryIndex_801AD3F0(M2C_FIELD(lbl_8056FFBC, u32 *, 0x14));
-        idx2 = StageEntryIndex_801AD3F0(M2C_FIELD(lbl_8056FF68, u32 *, 8));
+        idx1 = StageEntryIndexK_801AD3F0(M2C_FIELD(lbl_8056FFBC, u32 *, 0x14), M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
+        idx2 = StageEntryIndexK_801AD3F0(M2C_FIELD(lbl_8056FF68, u32 *, 8), M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
         if (idx1 >= 0 && (u32)idx1 < M2C_FIELD(arg0, u32 *, 0x14C)) {
             s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx1];
             void *cam;
