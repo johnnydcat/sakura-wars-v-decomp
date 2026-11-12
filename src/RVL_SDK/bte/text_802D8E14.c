@@ -5657,10 +5657,11 @@ s32 fn_802E46A0(u8 flags, u8 *idx, void *cb) {
 
 #pragma push
 #pragma global_optimizer on
+#pragma scheduling 745
 s32 fn_802E475C(u32 arg0,void *arg1,BteLinkOptions *arg2) {
  extern const u8 lbl_805753C0[4],lbl_805753C4[4];
  s32 fn_8021864C(void*,void*,s32);s32 fn_802E4E28(u32,u8,void*);
- u32 i;u32 mode;u8 *p;u8 *state;s32 index;
+ u32 i;u8 *p;u32 mode;u8 *state;s32 index;
  if(arg0>=2U)arg0=0x80;
  if(!arg2)return 5;
  mode=arg2->flags&~0x10;
@@ -6417,10 +6418,9 @@ s32 fn_802E60E4(void *arg0) {
 #pragma scheduling 750
 s32 fn_802E616C(BteFlowSpec *arg0) {
  extern u8 lbl_8041C240[];
- BteFlowSpec tmp;
- tmp = *arg0;
- *(BteFlowSpec *)(lbl_804D8ED8+0x190C) = tmp;
- if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
+ BteFlowSpec *d = (BteFlowSpec *)(lbl_804D8ED8 + 0x190C);
+ *d = *arg0;
+ if(((u8 *)d)[0xEB4] >= 4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
  return 1;
 }
 
@@ -8293,8 +8293,9 @@ void fn_802EB488(u8 *arg0) {
 #pragma opt_propagation off
 s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 a0,a1,a2; u8 *p=fn_802D5BC0(2); if(!p)return 0;
- M2C_FIELD(p,s16*,2)=8; M2C_FIELD(p,s16*,4)=0;
+ u8 a0,a1,a2; u16 len; u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ len=7; len|=1;
+ M2C_FIELD(p,s16*,2)=len; M2C_FIELD(p,s16*,4)=0;
  a2=a[2]; p[8]=1; a1=a[1]; p[9]=4; a0=a[0]; p[10]=5;
  p[11]=a2;p[12]=a1;p[13]=a0;p[14]=b;p[15]=c;
  fn_802E96E8(p);return 1;
@@ -12589,9 +12590,11 @@ u8 *packet,*out,*start,*end; s32 size; u16 len; s32 first,second; s32 count; u8 
 packet=fn_802D5BC0(2);
 if(!packet){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB64);return;}
 out=packet+10;
-M2C_FIELD(packet,u16*,4)=0;start=out;end=arg1+arg2;first=arg3+10;second=arg3+6;
+M2C_FIELD(packet,u16*,4)=0;
+first=arg3+10;second=arg3+6;
 packet[8]=M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u16*,0x28)|0x2000;
 packet[9]=(M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u16*,0x28)|0x2000)>>8;
+start=out;end=arg1+arg2;
 out[2]=first;out[3]=(first)>>8;out[4]=1;out[5]=0;out[6]=5;
 out[7]=M2C_FIELD(arg0,u8*,0x36);out[8]=second;out[9]=(second)>>8;
 out[10]=M2C_FIELD(arg0,u16*,0x16);out[11]=M2C_FIELD(arg0,u16*,0x16)>>8;
@@ -14058,8 +14061,7 @@ void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
 
 #pragma switch_tables on
 #pragma global_optimizer off
-#pragma push
-#pragma opt_propagation off
+#pragma opt_propagation reset
 void fn_802F97BC(s32 arg0, s32 arg1, s16 *arg2) {
 extern u8 jumptable_8041F1C8[];
 M2C_UNK memset(void*,s32,s32);
@@ -14082,7 +14084,6 @@ case 5:M2C_FIELD(arg0,u8*,0x6c)=0;fn_802F185C(M2C_FIELD(arg0,u16*,0x68));fn_802F
 default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2C_FIELD(arg0,u8*,0x6c));break;
 }
 }
-#pragma pop
 
 #pragma push
 #pragma switch_tables on
