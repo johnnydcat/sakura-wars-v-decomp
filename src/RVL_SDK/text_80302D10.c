@@ -11793,7 +11793,7 @@ asm void fn_803171F0(__vec2x32float__ *dst) {
 #pragma scheduling reset
 #pragma opt_strength_reduction reset
 void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx;
     u32 top;
     u32 left;
@@ -11820,7 +11820,7 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 #pragma push
 #pragma opt_lifetimes off
 void fn_80317280(s32 arg0, s32 arg1) {
- extern void *__GXData;
+ extern GXDataPointer __GXData;
  u32 id = 0x59;
  u32 reg=0;
  struct GXRef { void *p; } gx;
@@ -11836,7 +11836,7 @@ void fn_80317280(s32 arg0, s32 arg1) {
 
 #pragma opt_propagation off
 void fn_803172C0(u32 arg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     u16 *flag;
     *(volatile u8 *)0xCC008000 = 0x10;
     flag = (u16 *)__GXData + 1;
@@ -11847,7 +11847,7 @@ void fn_803172C0(u32 arg0) {
 #pragma opt_propagation reset
 #pragma global_optimizer off
 void fn_803172F0(s32 arg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     volatile u32 *pipe = (volatile u32 *) 0xCC008000;
     void *gx;
 
