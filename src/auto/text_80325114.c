@@ -2265,9 +2265,6 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
-static inline void FreeNode8032A3(void *p) { fn_803427E0(lbl_804E73B8[0], (s32) p); }
-#pragma cplusplus reset
 #pragma push
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
