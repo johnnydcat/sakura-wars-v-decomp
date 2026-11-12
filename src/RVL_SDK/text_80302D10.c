@@ -8975,7 +8975,7 @@ M2C_UNK fn_80312EA0(M2C_UNK arg0) {
 }
 
 void GXSetMisc(s32 arg0, u32 arg1) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx;
 
     switch (arg0) {
