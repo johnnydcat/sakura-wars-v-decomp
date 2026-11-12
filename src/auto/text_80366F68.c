@@ -11656,6 +11656,7 @@ state3:M2C_FIELD(arg0,s32*,0x38)++;{ const Cmd12 *p=(const Cmd12*)(base+0xFC); s
 #pragma cplusplus on
 #pragma push
 #pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 extern "C" s32 fn_8037B8E0(void *arg0) {
  extern Cmd12 lbl_80439428[];
  extern u8 lbl_803DA160[];
@@ -12769,7 +12770,6 @@ if(!block){fail:return NULL;}
 
 #pragma scheduling 7450
 void fn_8037D88C(s32 arg0, s32 arg1) {
-#pragma scheduling 604
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_80379DBC(void *, ...);
     extern u8 lbl_803DA3E8[];
@@ -12795,8 +12795,8 @@ void fn_8037D88C(s32 arg0, s32 arg1) {
         M2C_FIELD(node, u32 *, 0x28)--;
         return;
     }
-    block = M2C_FIELD(node, u8 **, 0xC);
     M2C_FIELD(node, u32 *, 0) = magic & 0x7FFFFFFF;
+    block = M2C_FIELD(node, u8 **, 0xC);
     if (block != NULL) {
         M2C_FIELD(block, u8 **, 0x8) = M2C_FIELD(node, u8 **, 0x8);
     }
@@ -12865,7 +12865,6 @@ void fn_8037D88C(s32 arg0, s32 arg1) {
         M2C_FIELD(block, u8 **, 0x8) = node;
     }
     *link = node;
-#pragma scheduling reset
 }
 #pragma scheduling reset
 
