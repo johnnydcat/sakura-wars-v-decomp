@@ -109,7 +109,7 @@ static inline u32 RestoreChecksumCF140(void *data,u32 bytes,u32 initial) {
     u32 sum=initial>>16;
     u16 inv=initial;
     u32 i;
-    for(i=0;i<bytes/2;i++){sum+=*p;inv+=~*p;p++;}
+    for(i=0;i<bytes/2;i++){sum+=*p;inv=inv+~*p;p++;}
     return (sum<<16)|inv;
 }
 #pragma pop
