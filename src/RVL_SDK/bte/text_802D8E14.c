@@ -15224,7 +15224,8 @@ if(M2C_FIELD(arg0,u8*,0x6D)) enabled=0;
 flag=(enabled<<1)&0xFE;
 buffer=fn_802D5BC0(2);
 if(buffer) {
-M2C_FIELD(buffer,u16*,4)=9,control=(arg2 ? 0x10 : 0)|0xF;
+M2C_FIELD(buffer,u16*,4)=9;
+control=(arg2 ? 0x10 : 0)|0xF;
 p=(u8*)buffer+0x11;
 p[0]=(flag|1)|((arg1<<2)&0x3FC);
 p[1]=control;
