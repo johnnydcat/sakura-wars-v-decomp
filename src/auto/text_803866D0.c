@@ -11578,7 +11578,7 @@ void fn_8039D3AC(s32 arg0) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma opt_lifetimes off
 void fn_8039D3CC(s32 sel, f32 a, f32 b, f32 c, f32 d){
 s32 i;
