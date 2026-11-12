@@ -441,6 +441,7 @@ void fn_80325540(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma scheduling 7400
 void fn_80325630(s32 a, s32 b, s32 arg2, s32 c, Color32 *colors) {
 Color32 *arg4=colors;
 Pair32 *arg0=(Pair32 *)a;
