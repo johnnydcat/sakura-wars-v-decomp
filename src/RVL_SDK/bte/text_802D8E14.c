@@ -1029,15 +1029,6 @@ void fn_802D9AB0(void) {
 #pragma global_optimizer off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u8 *BteSetHdr802D9B34(u8 *p, u16 ev) {
-    M2C_FIELD(p, u8 *, 0xe) = 0;
-    M2C_FIELD(p, u16 *, 0) = ev;
-    return p;
-}
-#pragma pop
 void fn_802D9B34(void *arg0) {
  s32 fn_802E61E4(s32); void fn_802DA954(s32,s32,s32); void fn_802DAA20(u8*);
  void fn_802DA5B0(s32); s16 *fn_802D5A20(s32);
@@ -16482,7 +16473,7 @@ M2C_FIELD((u8*)arg0+i*4,u32*,0x418)=((p[0]<<24)+(p[1]<<16))+(p[3]+(p[2]<<8));p+=
 }
 len=p[0];
 if(len) {if(len>16U){fn_80300DD4(arg0,5);return;}fn_802FF2BC(arg0,len,p+1);return;}
-*((volatile u8*)arg0+0x474)=2;fn_802FF6A8(arg0,(void*)len,0);
+M2C_FIELD(arg0,u8*,0x474)=2;fn_802FF6A8(arg0,(void *)len,0);
 }
 #pragma opt_common_subs off
 typedef u16 Arg80301E00;
