@@ -31338,8 +31338,8 @@ void fn_801C20F4(void *arg0) {
     M2C_UNK fn_801AFA4C(void *);
     void fn_801B9B68(s32);
     s32 fn_801C5910(void *);
-    void fn_801C5D58();
-    Ret801C548C fn_801C548C(void *);
+          void fn_801C5D58();
+      Ret801C548C fn_801C548C(Arg801C548C);
     void *temp_r4;
     s32 var_r0;
 
