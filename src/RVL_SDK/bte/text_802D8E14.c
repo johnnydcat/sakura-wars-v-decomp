@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void *PassDE010(void *p) { return p; }
 
 typedef struct BtePtrWrap { u8 *p; } BtePtrWrap;
 typedef struct BtePktWrap { s16 *p; } BtePktWrap;
@@ -1936,7 +1937,7 @@ s16 *fn_802D5A20(s32);
 M2C_UNK fn_802D92C0(s32);
 M2C_UNK fn_8021C474(void*,s32,s32);
 s16 *p=fn_802D5A20(0x28);
-if(p){p[0]=0x102;fn_8021C474((u8*)p+8,arg0,32);fn_802D92C0((s32)p);}
+if(p){u8 *d=(u8*)p+8;s32 src=arg0;p[0]=0x102;fn_8021C474(d,src,32);fn_802D92C0((s32)p);}
 }
 #pragma scheduling reset
 #pragma optimization_level 4
@@ -2952,11 +2953,23 @@ void fn_802DDD78(u32 arg0,u32 arg1,u32 arg2,void *arg3) {
 #pragma dont_inline on
 #pragma scheduling 7400
 void fn_802DE010(s8 arg0,s32 arg1) {
-void fn_802D70B0(void);void fn_802D70C0(void);M2C_UNK fn_802D92C0(s32);s16 *fn_802D5A20(s32);M2C_UNK memset(void*,s32,s32);extern const u8 lbl_805753B0[8];
-union {void*p;s32 address;} msg;
-fn_802D70B0();fn_802D92AC(0x17,(s32)lbl_805753B0);fn_802D70C0();
-msg.address=(s32)fn_802D5A20(0x34);
-if(msg.p){memset(msg.p,0,0x34);fn_802D92C0((M2C_FIELD(msg.p,u16*,0)=0x170C,M2C_FIELD(msg.p,s32*,0x30)=arg1,M2C_FIELD(msg.p,s8*,8)=arg0,msg.address));}
+ void fn_802D70B0(void); void fn_802D70C0(void);
+ M2C_UNK fn_802D92C0(s32);
+ s16 *fn_802D5A20(s32);
+ M2C_UNK memset(void *,s32,s32);
+ extern const u8 lbl_805753B0[8];
+ void *p;
+ s32 q;
+ fn_802D70B0(); fn_802D92AC(0x17,(s32)lbl_805753B0); fn_802D70C0();
+ p=fn_802D5A20(0x34);
+ if(p) {
+  memset(p,0,0x34);
+  M2C_FIELD(p,u16 *,0)=0x170C;
+  q=(s32)p;
+  M2C_FIELD(p,s32 *,0x30)=arg1;
+  M2C_FIELD(p,s8 *,8)=arg0;
+  fn_802D92C0(q);
+ }
 }
 #pragma scheduling reset
 void fn_802DE098(void) {
@@ -4303,9 +4316,11 @@ void fn_802E7414(void); u8 fn_802ED814(u8,u8);
 u8 *state;
 u8 features;
 u8 afhFeatures;
+struct {u16 v;} flags;
     temp_r28 = M2C_FIELD(base,void(**)(s32),0x58C);
     M2C_FIELD(base,void(**)(s32),0x58C) = NULL;
     if ((s32) arg0[0x0] == 0) {
+        flags.v = 0x18;
         base[0x64E] = 5;
         temp_r0 = arg0[0x1];
         base[0x640] = temp_r0;
@@ -4316,9 +4331,9 @@ u8 afhFeatures;
         base[0x645] = (u8) arg0[0x6];
         base[0x646] = (u8) arg0[0x7];
         base[0x647] = (u8) arg0[0x8];
-        M2C_FIELD(base,u16*,0x654) = 0x18;
+        M2C_FIELD(base,u16*,0x654) = flags.v;
         if (temp_r0 & 1) {
-            M2C_FIELD(base,u16*,0x654) |= 0xC00;
+            M2C_FIELD(base,u16*,0x654) = (u16)(flags.v | 0xC00);
         }
         if (base[0x640] & 2) {
             M2C_FIELD(lbl_804D8ED8,u16*,0x654) = (u16) (M2C_FIELD(lbl_804D8ED8,u16*,0x654) | 0xC000);
@@ -9133,18 +9148,21 @@ s32 fn_802ED6C0(void) {
 #pragma scheduling 7450
 #pragma scheduling 604
 #pragma scheduling 604
-#pragma scheduling 7450
+#pragma scheduling 604
+#pragma opt_lifetimes off
 s32 fn_802ED720(u16 arg0) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     void *p;
+    u16 *hp;
 
     p = fn_802D5BC0(2);
     if (p == NULL) {
         return 0;
     }
-    M2C_FIELD(p, u16 *, 2) = 5;
-    M2C_FIELD(p, u16 *, 4) = 0;
+    hp = (u16 *)((u8 *)p + 2);
+    hp[0] = 5;
+    hp[1] = 0;
     M2C_FIELD(p, u8 *, 8) = 3;
     M2C_FIELD(p, u8 *, 9) = 0x14;
     M2C_FIELD(p, u8 *, 0xA) = 2;
@@ -9153,7 +9171,8 @@ s32 fn_802ED720(u16 arg0) {
     fn_802E96E8(p);
     return 1;
 }
-#pragma scheduling reset
+#pragma scheduling 7400
+#pragma opt_lifetimes on
 #pragma scheduling 7400
 #pragma scheduling 604
 #pragma scheduling 604
@@ -11968,7 +11987,7 @@ void fn_802F59A0(void*,s16,s32,u16);void fn_802F5708(void*,u16,s32,u16,u16);void
 void fn_802F62D8(void*,s32,s32,u32);void fn_802F6508(void*,s32,Arg6508P,Arg6508L);void fn_802F66A4(void*,s32,u32);
 extern u8 lbl_8041E828[];extern u8 lbl_804DBFA0[];extern u8 lbl_804D89B0[];
 u8 id;u8 *limit;u8 *messages=lbl_8041E828;u8 *end=(u8*)data+len;u8 *next=data;u8 *cfgStart;
-u32 code;u16 reason;u16 rcid;u16 lcid;u8 *ccb;void *rcb;void (*cb)(s32);
+u8 code;u16 reason;u16 rcid;u16 lcid;u8 *ccb;void *rcb;void (*cb)(s32);
 BOOL rej;u16 rejLen;u8 optLen;u8 type;s32 total;u16 cmdLen;u8 *q;
 struct { u8 pad[8]; u16 psm; u16 result; u16 status; u16 rcid; } ci;
 struct { u16 result; u8 mtuPresent; u8 p0; u16 mtu; u8 qosPresent; u8 p1; u8 qos0; u8 qos1; u8 p2[2]; u32 q[5]; u8 flushPresent; u8 p3; u16 flush; u8 fcrPresent; u8 p4; u8 fcr0; u8 fcr1; u8 fcr2; u8 p5; u16 fcr3; u16 fcr4; u16 fcr5; u8 p6[8]; u16 flags; } cfg;
