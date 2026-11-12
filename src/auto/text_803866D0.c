@@ -761,8 +761,8 @@ static inline u64 SwapU64DC78(u64 v) {
         u64 q;
         u32 w[2];
     } r;
-    u32 b;
     u32 a;
+    u32 b;
 
     a = ((u32 *)&v)[0];
     r.w[1] = __lwbrx(&a, 0);
