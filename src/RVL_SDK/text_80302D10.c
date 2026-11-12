@@ -3217,7 +3217,7 @@ static inline BOOL IsImmCommand_80307B20(u32 cmd) {
     if (cmd == lbl_804205B0[2]) return TRUE;
     return FALSE;
 }
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma opt_lifetimes off
 #pragma dont_inline on
 void fn_80307B20(u32 arg0) {
@@ -3252,8 +3252,8 @@ void fn_80307B20(u32 arg0) {
     u8 *base = __DVDTicketViewBuffer_804E1200;
     u8 *block;
     u32 command;
-    BOOL cancelled;
-    BOOL match;
+    s32 cancelled;
+    u32 match;
     s32 result;
 
     {
