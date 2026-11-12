@@ -618,6 +618,7 @@ static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B
 #pragma scheduling on
 #pragma push
 #pragma opt_loop_invariants off
+#pragma opt_lifetimes off
 void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 fn_803427D0(s32,s32);
 int fn_803311B0();
@@ -652,6 +653,7 @@ fn_803311B0((u8*)arg0+0xC,&end,insert);
 }
 return arg0;
 }
+#pragma opt_lifetimes reset
 #pragma cplusplus off
 #pragma cplusplus off
 #pragma cplusplus reset
@@ -847,7 +849,6 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  u8 *block;
  s32 i;
  void *node, *p;
- void *sentinel;
  s32 tag;
  if(!fn_803251B0(arg1,0x524C5954))return 0;
  res.a=0;res.b=0;res.c=0;res.d=arg2;
@@ -874,8 +875,7 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  group=1;p=(void*)fn_803427D0(lbl_804E73B8[0],12);
  if(p){if(p){
  M2C_FIELD(p,void**,4)=0;M2C_FIELD(p,void**,8)=0;M2C_FIELD(p,u32*,0)=0;
- sentinel=(void*)((u8*)p+4);
- M2C_FIELD(p,volatile void**,4)=sentinel;M2C_FIELD(p,void**,8)=sentinel;
+ M2C_FIELD(p,void**,4)=(u8*)p+4;M2C_FIELD(p,void**,8)=(u8*)p+4;
  }}else p=0;
  M2C_FIELD(arg0,void**,0x14)=p;
  }else if(M2C_FIELD(arg0,void**,0x14)&&depth==1){
@@ -2265,6 +2265,9 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+static inline void FreeNode8032A3(void *p) { fn_803427E0(lbl_804E73B8[0], (s32) p); }
+#pragma cplusplus reset
 #pragma push
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
@@ -2440,18 +2443,22 @@ extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma global_optimizer off
 #pragma cplusplus off
+#pragma global_optimizer off
+#pragma cplusplus off
+#pragma global_optimizer off
+#pragma cplusplus off
+#pragma global_optimizer off
+#pragma cplusplus off
 void fn_8032A860(void *arg0, void *arg1) {
 void fn_80346350(void*,f32,f32,f32);
 void fn_80346190(void*,s32,f32);
 void fn_80345F70(void*,void*,void*);
 void fn_80346300(void*,void*,f32,f32,f32);
-extern const f32 lbl_803D8478[];
 f32 m2[12], m1[12], rot[12];
 Pair32 scale;
-f32 alpha, a;
+f32 alpha, a = 0.0f;
 s32 changed, saved;
 void *node;
-const f32 *constants = lbl_803D8478;
 u8 flags = M2C_FIELD(arg0,u8*,0xCF);
 if ((flags & 1) || ((M2C_FIELD(arg1,u8*,0x50)>>4)&1)) {
 scale = M2C_FIELD(arg0,Pair32*,0x44);
@@ -2459,12 +2466,12 @@ if (((M2C_FIELD(arg1,u8*,0x50)>>5)&1) && (flags&4)) {
 scale.x *= M2C_FIELD(arg1,f32*,0x44);
 scale.y *= M2C_FIELD(arg1,f32*,0x48);
 }
-fn_80346350(m1,scale.x,scale.y,constants[1]);
-fn_80346190(rot,0x78,constants[2]*M2C_FIELD(arg0,f32*,0x38));
+fn_80346350(m1,scale.x,scale.y,1.0f);
+fn_80346190(rot,0x78,0.017453292384743691f*M2C_FIELD(arg0,f32*,0x38));
 fn_80345F70(rot,m1,m2);
-fn_80346190(rot,0x79,constants[2]*M2C_FIELD(arg0,f32*,0x3C));
+fn_80346190(rot,0x79,0.017453292384743691f*M2C_FIELD(arg0,f32*,0x3C));
 fn_80345F70(rot,m2,m1);
-fn_80346190(rot,0x7A,constants[2]*M2C_FIELD(arg0,f32*,0x40));
+fn_80346190(rot,0x7A,0.017453292384743691f*M2C_FIELD(arg0,f32*,0x40));
 fn_80345F70(rot,m1,m2);
 fn_80346300(m2,(u8*)arg0+0x54,M2C_FIELD(arg0,f32*,0x2C),M2C_FIELD(arg0,f32*,0x30),M2C_FIELD(arg0,f32*,0x34));
 if (M2C_FIELD(arg0,s32*,0xC)) fn_80345F70((u8*)M2C_FIELD(arg0,void**,0xC)+0x84,(u8*)arg0+0x54,(u8*)arg0+0x84);
@@ -2481,7 +2488,7 @@ if ((M2C_FIELD(arg0,u8*,0xCF)&2) && M2C_FIELD(arg0,u8*,0xCD)!=255) changed=1;
 if(changed) {
 a = (f32)M2C_FIELD(arg0,u8*,0xCD);
 ((Flags8032*)arg1)->b6=1;
-M2C_FIELD(arg1,f32*,0x4C)=constants[3]*(alpha*a);
+M2C_FIELD(arg1,f32*,0x4C)=0.0039215688593685627f*(alpha*a);
 }
 node=M2C_FIELD(arg0,void**,0x14);
 while(node!=(u8*)arg0+0x14) {
@@ -2497,6 +2504,9 @@ M2C_FIELD(arg1,f32*,0x4C)=alpha;
 }
 #pragma cplusplus on
 }
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 extern "C" void fn_8032AB60(VNode8032A *arg0, s32 arg1) {
     void *node;
