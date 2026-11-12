@@ -12767,7 +12767,7 @@ if(!block){fail:return NULL;}
  return alloc+0x30;
 }
 
-#pragma scheduling 7450
+#pragma scheduling off
 void fn_8037D88C(s32 arg0, s32 arg1) {
 #pragma scheduling 604
     M2C_UNK fn_80379D08(void *, ...);
