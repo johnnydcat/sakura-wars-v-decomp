@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef s32 E594Arg;
 
 typedef const void *Arg8038CDD8;
 extern s32 lbl_8056E020[];
@@ -1568,7 +1569,7 @@ s32 fn_803882DC(void *arg0, void *arg1) {
             M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
             block = (u64 *) M2C_FIELD(data, void **, 8);
             if (block != NULL) {
-                *block = SwapU64Local4(*block);
+                *block = SwapU64Local(*block);
             }
             M2C_FIELD(arg0, void **, 0) = var_r29;
             M2C_FIELD(arg0, void **, 4) = arg1;
@@ -4250,7 +4251,7 @@ void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma scheduling 603
+#pragma scheduling reset
 void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u16 *dst = (u16 *)arg0;
     u16 *a = (u16 *)arg1;
@@ -4264,7 +4265,6 @@ void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         *dst++ = x | y;
     }
 }
-#pragma scheduling reset
 
 #pragma push
 #pragma auto_inline off
