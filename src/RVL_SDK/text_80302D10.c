@@ -11737,7 +11737,7 @@ L_803170FC:
 }
 #pragma pop
 void fn_80317130(void) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     extern const f32 lbl_8057549C;
     extern const f32 lbl_805754A0;
     void *gx = __GXData;
@@ -11765,7 +11765,7 @@ void fn_80317130(void) {
 }
 
 void fn_803171C0(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx = __GXData;
 
     M2C_FIELD(gx, f32 *, 0x544) = farg0;
