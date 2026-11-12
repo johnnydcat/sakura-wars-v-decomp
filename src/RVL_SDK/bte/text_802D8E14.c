@@ -12582,7 +12582,8 @@ p[9]=M2C_FIELD(arg1,u16*,46);p[10]=M2C_FIELD(arg1,u16*,46)>>8;
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma push
-#pragma scheduling 7410
+#pragma opt_store_scheduling reset
+#pragma scheduling 604
 void fn_802F6050(void *arg0,u8 *arg1,s32 arg2,s32 arg3) {
 void *memcpy(void*,const void*,u32); void *fn_802D5BC0(s32); void fn_802F3974(void*,s32,void*);
 u8 *packet,*out,*start,*end; s32 size; u16 len; s32 first,second; s32 count; u8 type;
