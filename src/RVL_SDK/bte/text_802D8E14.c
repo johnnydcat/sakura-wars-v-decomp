@@ -16602,13 +16602,6 @@ void fn_802FF420(ConnEntry *arg0, s32 arg1) {
  }
 }
 
-#pragma dont_inline off
-static inline u16 BteQueueCountAdd(u16 *field,u16 old,u16 add) {
-u16 v=(u16)(old+add);
-*field=v;
-return v;
-}
-
 #pragma opt_common_subs off
 void fn_802FF560(ConnEntry *arg0,void *data,u16 length) {
 u8 *arg1=data;
