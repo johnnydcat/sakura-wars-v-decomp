@@ -1471,11 +1471,6 @@ fn_8021C474(p+14,(s32)name,32);fn_802D92C0((s32)p);
 }
 #pragma pop
 
-extern s16 *fn_802D5A20(s32);
-static inline s16 *BteAllocDa750(void) {
-    M2C_FIELD(lbl_804D8AF8,s32*,8)=0;
-    return fn_802D5A20(0x110);
-}
 #pragma global_optimizer off
 void fn_802DA750(void) {
  s32 fn_802E3754(s32);
@@ -12726,7 +12721,8 @@ void fn_802F66A4(void *arg0,s32 arg1,u32 arg2) {
  }
 }
 
-#pragma scheduling 7400
+#pragma push
+#pragma global_optimizer off
 void *fn_802F6748(void *arg0) {
 u8 *next;
 u8 *base=lbl_804DBFA0;
@@ -12756,8 +12752,8 @@ M2C_FIELD(p,s32 *,0x6C)=-1; M2C_FIELD(p,s32 *,0x54)=-1;
 p[0x34]=0; M2C_FIELD(p,u32 *,4)=0; p[0x37]=1;
 M2C_FIELD(p,void **,0x28)=p;
 return p;
+#pragma pop
 }
-#pragma scheduling reset
 
 #pragma scheduling reset
 #pragma push
