@@ -1197,7 +1197,6 @@ void fn_80155EC8(void *arg0, s32 arg1) {
 }
 
 #pragma opt_strength_reduction on
-#pragma opt_unroll_loops off
 void fn_80155F00(void *arg0){
 M2C_UNK fn_8014BEA0(void*);
 M2C_UNK fn_8014B938(void*,void*);
