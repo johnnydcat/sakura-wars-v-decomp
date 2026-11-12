@@ -18167,6 +18167,18 @@ s32 fn_8002D3BC(void) {
 #pragma cplusplus on
 extern "C" void fn_8002E9B0(s32 *);
 #pragma cplusplus on
+struct Node_8002D3C4 {
+    u32 f0;
+    u32 f4;
+    u8 pad8[0x30 - 0x8];
+    u32 f30;
+    u32 f34;
+    u8 pad38[0x3C - 0x38];
+    f32 f3C;
+    f32 f40;
+    f32 f44;
+    u32 f48;
+};
 struct Obj_8002D3C4_Base {
     u32 flags;
 };
@@ -18177,16 +18189,18 @@ struct Obj_8002D3C4 : Obj_8002D3C4_Base {
 };
 extern "C" void fn_8002D3C4(void *arg0) {
     typedef struct { u8 pad[0xC]; f32 c; f32 d; u8 pad2[4]; } Ent;
+    void **new_var;
     void *node;
     s32 r, n, i, j, k, outer, base;
     u32 raw, flag;
     f32 step, inc, v;
     s32 total;
+    new_var = &arg0;
     if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) return;
-    r = fn_800241D8(M2C_FIELD(arg0, void **, 0x28));
+    r = fn_800241D8(M2C_FIELD((*new_var), void **, 0x28));
     M2C_FIELD(arg0, s32 *, 0x30) = r;
     if (r == 0) goto fail;
-    node = M2C_FIELD(arg0, void **, 0x2C);
+    node = M2C_FIELD((*new_var), void **, 0x2C);
     M2C_FIELD(arg0, u32 *, 0x88) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x30));
     M2C_FIELD(arg0, u32 *, 0x8C) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x34));
     n = (s32)(SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x40)) / SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x3C))) + 1;
@@ -18237,7 +18251,7 @@ extern "C" void fn_8002D3C4(void *arg0) {
         inc = lbl_805710E0;
         for (;;) {
             if (!(v < SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x44)))) break;
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), void (**)(void *, s32, f32), 0x10)(arg0, 0, lbl_805710E0);
+            ((Obj_8002D3C4 *)arg0)->vf2(0, lbl_805710E0);
             v += inc;
         }
     }
