@@ -1,5 +1,11 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct { u32 w[8]; } GXFifoWords8;
+#pragma push
+#pragma always_inline on
+static inline GXFifoWords8 GXLoadFifoWords8(GXFifoWords8 *p) { return *p; }
+static inline void GXStoreFifoWords8(GXFifoWords8 *p, GXFifoWords8 v) { *p = v; }
+#pragma pop
 typedef void *GXDataPointer;
 #pragma push
 #pragma dont_inline off
@@ -10806,7 +10812,7 @@ void __GXFlushTextureState(void) {
 #pragma global_optimizer off
 void fn_80315F90(s32 arg0, s32 arg1) {
     extern u32 lbl_80422730[20];
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     const u32 *base = lbl_80422730;
     const u32 *pa;
  const u32 *pb;
