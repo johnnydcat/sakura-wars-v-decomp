@@ -291,7 +291,6 @@ extern const u32 lbl_803D7C60[24];
 typedef struct BteCommandPacket { u16 event; u16 length; u16 offset; u16 layer; u8 opcodeLow; u8 opcodeHigh; u8 parameterLength; u8 parameters[1]; } BteCommandPacket;
 typedef struct BteCommandHeader { u16 event, len, offset, layer; u8 data[256]; } BteCommandHeader;
 typedef struct BteSlot802E { u32 tag; u8 data[8]; } BteSlot802E;
-#pragma dont_inline off
 static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
     p->len = len;
     p->offset = offset;
@@ -17533,13 +17532,13 @@ if(!tbl) {
 if(lbl_804DCBA0[0x4630]>=1) fn_802D8780((void*)0xA0000,lbl_8041FEDC);
 return;
 }
-out=tbl+0x11;
 M2C_FIELD(tbl,u16*,4)=9;
-cur=out+3;
-out[0]=5;
+out=tbl+0x11;
+cur=out;
+*cur++=5;
+*cur++=(u8)(arg1>>8);
+*cur++=(u8)arg1;
 p=cur;
-out[1]=(u8)(arg1>>8);
-out[2]=(u8)arg1;
 if(M2C_FIELD(arg0,u16*,0x24)<=n) n=M2C_FIELD(arg0,u16*,0x24);
 cur[2]=(u8)(n>>8);
 cur[3]=(u8)n;
