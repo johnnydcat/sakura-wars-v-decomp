@@ -11052,6 +11052,7 @@ f32 *f;
 u32 *t;
 u8 *tailBase;
 u8 *gainTable;
+u8 *delayTable;
 u32 filterIndex;
 u32 sample;
 f32 damping, mix;
