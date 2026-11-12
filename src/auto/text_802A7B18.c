@@ -562,7 +562,7 @@ extern "C" void fn_802AF410();
 extern "C" void fn_802A8020(void *arg0)
 {
   u32 start;
-  u8 *new_var;
+  VNode **head2;
   s32 lock;
   lock = ((s32) arg0) + 0x354;
   fn_803519D0(lock);
@@ -572,8 +572,8 @@ extern "C" void fn_802A8020(void *arg0)
   fn_80297CC0();
   fn_802939F0();
   fn_80293C80();
-  new_var = ((u8 *) arg0) + 0x388;
-  VList_Call1((VNode **) new_var);
+  head2 = (VNode **) (((u8 *) arg0) + 0x388);
+  VList_Call1(head2);
   fn_8029A410();
   fn_8029A5A0();
   fn_802AFB40();
@@ -857,16 +857,16 @@ extern "C" void *fn_802A8CA0(void *arg0) {
     extern u8 lbl_805701C0;
     Self *self;
     s32 zero;
-    u8 *vtbl;
     u8 *pool;
+    u8 *vtbl;
     void *list;
 
     self = (Self *)arg0;
     fn_80298840(self);
     zero = 0;
-    list = &self->head;
-    vtbl = lbl_80415E00;
     pool = self->pool;
+    vtbl = lbl_80415E00;
+    list = &self->head;
     M2C_FIELD(self, void **, 0) = vtbl;
     M2C_FIELD(self, s32 *, 0xB4) = zero;
     M2C_FIELD(self, s32 *, 0xB8) = zero;
@@ -1089,15 +1089,15 @@ if(!M2C_FIELD(arg0,u8*,0x103)) {
  fn_80351AB0(fn_802A7B20()+0x354); return 0;
 }
 if(!M2C_FIELD(arg0,u8*,0x102)) {
- if(!fn_802AA130((u8*)arg0,M2C_FIELD(arg0,s32*,0x814))) {
-  for(p=(u8*)arg0,i=0;i<M2C_FIELD(arg0,s32*,0x810);p+=0x34,i++) {
-   if(M2C_FIELD(p,s32*,0x818)) {
-    fn_802A8290(M2C_FIELD(arg0,void**,0x804),M2C_FIELD(p,s32*,0x818));
-    M2C_FIELD(p,void**,0x818)=0;
+   if(!fn_802AA130((u8*)arg0,M2C_FIELD(arg0,s32*,0x814))) {
+   for(p=(u8*)arg0,i=0;i<M2C_FIELD(arg0,s32*,0x810);p+=0x34,i++) {
+    if(M2C_FIELD(p,s32*,0x818)) {
+     fn_802A8290(M2C_FIELD(arg0,void**,0x804),M2C_FIELD(p,s32*,0x818));
+     M2C_FIELD(p,void**,0x818)=0;
+    }
    }
+   fn_80351AB0(fn_802A7B20()+0x354); return 0;
   }
-  fn_80351AB0(fn_802A7B20()+0x354); return 0;
- }
  index=0; start=0; advance=0;
  if(!fn_802AB140(arg0,&index,&start,&advance)) {
   fn_80351AB0(fn_802A7B20()+0x354); return 0;
@@ -1602,7 +1602,7 @@ f32 *q;
 u8 *entry;
 u8 panByte;
 if (M2C_FIELD(arg1,u8*,0)==0) return;
-ratio=(f32)M2C_FIELD(arg1,u8*,8)/127.0f;
+ratio=(f32)M2C_FIELD(arg1,u8*,8)/lbl_80575164;
 volume=lbl_80575160;
 volume*=M2C_FIELD(arg0,f32*,4);
 volume*=ratio;
@@ -2236,7 +2236,7 @@ void fn_802AB870(void *arg0) {
  s32 i,j;
  fn_80298A90(arg0);
  for(i=0;i<4;i++) {
- for(j=0;j<2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
+ for(j=i-i;j<2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
  }
 }
 #pragma pop
