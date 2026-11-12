@@ -30494,7 +30494,7 @@ void fn_801C04AC(void *arg0, s32 arg1, s32 arg2) {
 void *p;
 void *created;
  s32 zero;
-  Ret801C548C fn_801C548C(Arg801C548C);
+  Ret801C548C fn_801C548C(void *);
 void *fn_801B3780(void *,s32,s32,s32,s32);
 void fn_801B3040(void *,s32,s32);
 void fn_801B8538(s32);
