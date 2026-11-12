@@ -3,7 +3,6 @@
 
 
 typedef struct BtePtrWrap { u8 *p; } BtePtrWrap;
-typedef struct HciDisconnect9130 { u8 reason; u16 handle; } HciDisconnect9130;
 typedef struct BtePktWrap { s16 *p; } BtePktWrap;
 struct BtePairStateView6800 { u8 reserved[0x80]; u8 mode; u8 state; };
 typedef M2C_UNK BteResult0A24;
@@ -7294,14 +7293,10 @@ void fn_802E9130(u8 *msg) {
         break;
     case 0x7: {
         u8 bd[6];
+        u32 i;
         u8 status = p[0xA];
         u8 *name = p + 0x11;
-        bd[5] = p[0xB];
-        bd[4] = p[0xC];
-        bd[3] = p[0xD];
-        bd[2] = p[0xE];
-        bd[1] = p[0xF];
-        bd[0] = p[0x10];
+        for(i=0;i<6;i++) bd[5-i]=p[0xB+i];
         fn_802E44AC((s32)bd, name, (u16)(len - 7), status);
         fn_802E7508((s32)bd, (s32)name, status);
         break;
@@ -7363,9 +7358,9 @@ void fn_802E9130(u8 *msg) {
         break;
     case 0x14: {
         u16 interval;
-        u32 mode;
+        u8 mode;
         u16 handle;
-        u32 status;
+        u8 status;
         handle = p[0xB] + (p[0xC] << 8);
         mode = p[0xD];
         status = p[0xA];
