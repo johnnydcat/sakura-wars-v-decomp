@@ -2185,6 +2185,9 @@ typedef struct BteList4D90 {
     void *lock;
 } BteList4D90;
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void BteListFlush4D90(BteList4D90 *list, void *enter, void *leave) {
     s32 buckets[128][3];
     s32 end, removed, position, first;
