@@ -45091,6 +45091,7 @@ static inline f32 AddScaledD4F8(f32 base, f32 delta, f32 scale) { return delta *
 #pragma pop
 #pragma global_optimizer on
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 extern "C" void fn_8006D4F8(void *arg0) {
 u64 value158;
 u64 value150;
