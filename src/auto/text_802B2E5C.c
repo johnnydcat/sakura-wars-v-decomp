@@ -693,7 +693,7 @@ fn_802B31E0(&obj, 0);
 }
 #pragma opt_propagation reset
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     extern void *lbl_80570218;
     extern s32 lbl_8056F5D8;
@@ -701,6 +701,7 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     M2C_UNK vsnprintf();
     Obj802B42E0 obj;
     s32 n;
+    s32 limit;
     s32 v60;
     s32 v5C;
     s32 v58;
@@ -796,7 +797,6 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     ((M2C_UNK (*)(void *, s32, char *, s32))fn_802B5230)(&obj, arg1, buf, n);
     fn_802B31E0(&obj, 0);
 }
-#pragma opt_lifetimes reset
 
 #pragma global_optimizer reset
 f32 fn_802B4040(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
@@ -2086,6 +2086,8 @@ s32 v1;
 s32 v0;
 s32 n;
 char *buf;
+f32 *rect;
+rect = arg1;
 if (lbl_80570220 != NULL) buf = (char *)lbl_80570220;
 else buf = (char *)__alloca(lbl_8056F5DC);
 n = fn_80220694(buf, lbl_8056F5DC, fmt, ap);
@@ -2144,7 +2146,7 @@ obj.tail.unk54 = v54t;
 obj.tail.unk58 = v58t;
 obj.tail.unk5C = v5Ct;
 obj.tail.unk60 = v60t;
-((M2C_UNK (*)(void *, void *, char *, s32))fn_802B7B90)(&obj, arg1, buf, n);
+((M2C_UNK (*)(void *, void *, char *, s32))fn_802B7B90)(&obj, rect, buf, n);
 fn_802B31E0(&obj, 0);
 }
 #pragma pop
