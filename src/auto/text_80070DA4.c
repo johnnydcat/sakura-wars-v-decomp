@@ -27,6 +27,14 @@ static inline void Finish74134(void *p) {
     zero=0;
     fn_8009429C(p,&zero);
 }
+static inline void *CellAt74134(void *p, s32 col, s32 row) {
+    u8 *data=M2C_FIELD(p,u8**,0x368);
+    s32 width;
+    void *result;
+    if(!data || col>(width=M2C_FIELD(p,s32*,0x36C)+2) || row>M2C_FIELD(p,s32*,0x370))result=0;
+    else result=data+(col+row*width)*12;
+    return result;
+}
 static inline void *GetCell74134(void *p) {
     u8 *data=M2C_FIELD(p,u8**,0x368);
     s32 row=M2C_FIELD(p,s32*,0x360);
@@ -704,11 +712,9 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
     ReleaseString738BC(M2C_FIELD(arg0, void **, 0x94));
     if (arg1 != NULL && *arg1 != 0) {
         len = strlen(arg1);
-        if (arg1 == NULL || len <= 0) {
-            M2C_FIELD(arg0, void **, 0x94) = NULL;
-        } else {
-            M2C_FIELD(arg0, void **, 0x94) = (void *)fn_803ACD98((u8 *)arg0 + 0x94, arg1, len, 0);
-        }
+        if (arg1 == NULL || len <= 0) str = NULL;
+        else str = (void *)fn_803ACD98(&M2C_FIELD(arg0, void **, 0x94), arg1, len, 0);
+        M2C_FIELD(arg0, void **, 0x94) = str;
     } else {
         M2C_FIELD(arg0, void **, 0x94) = NULL;
     }
@@ -747,11 +753,9 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
                 ReleaseString738BC(*arg2);
                 if (msg != NULL && *msg != 0) {
                     len = strlen(msg);
-                    if (msg == NULL || len <= 0) {
-                        *arg2 = NULL;
-                    } else {
-                        *arg2 = (void *)fn_803ACD98(arg2, msg, len, 0);
-                    }
+                    if (msg == NULL || len <= 0) str = NULL;
+                    else str = (void *)fn_803ACD98(arg2, msg, len, 0);
+                    *arg2 = str;
                 } else {
                     *arg2 = NULL;
                 }
@@ -946,7 +950,7 @@ u32 equal;
 str=0;
 fn_803AD000(&it);
 input=*(void**)arg1;
-it.vtable=lbl_80439F78;
+M2C_FIELD(&it,void**,0)=(void*)lbl_80439F78;
 empty=(void*)&lbl_8056EFC0;
 if(input)text=(char*)input+0xC;else text=lbl_8056FC10;
 chosen=0;
@@ -1187,7 +1191,6 @@ void fn_80074134(void *arg0) {
     s32 zero;
     s32 done;
     u32 flags;
-    u32 masked;
     void *entry;
     void *obj;
     s32 v;
@@ -1269,12 +1272,10 @@ void fn_80074134(void *arg0) {
         M2C_FIELD(arg0,s32*,0x58)=2;
         if(fn_80073678(arg0)>0)return;
         flags=M2C_FIELD(arg0,u32*,4);
-        v=0;
-        M2C_FIELD(arg0,s32*,0x38C)=v;
-        masked=flags&~0x6000;
-        M2C_FIELD(arg0,u32*,4)=masked;
-        M2C_FIELD(arg0,s32*,0x388)=v;
-        zero=v;
+        M2C_FIELD(arg0,s32*,0x38C)=0;
+        M2C_FIELD(arg0,u32*,4)=flags&~0x6000;
+        M2C_FIELD(arg0,s32*,0x388)=0;
+        zero=0;
         fn_8009429C(arg0,&zero);
 }
 void fn_80074690(void *arg0) {
