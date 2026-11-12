@@ -10467,25 +10467,26 @@ void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32
 extern s32 lbl_80411EC0[];
 s32 count=M2C_FIELD(arg1,s32*,4),bands=M2C_FIELD(arg1,s32*,16),bound=M2C_FIELD(arg1,s32*,20);
 u8 *table=M2C_FIELD(arg1,u8**,24);
-s32 band,channel; struct {s32 v;} offset = {0};u8 *scaleBase=(u8*)arg3+(arg4<<7);
+s32 channel,band; struct {s32 v;} offset = {0};u8 *scaleBase=(u8*)arg3+(arg4<<7);
 CriIntFloat80231BE4 ub,ua;
 ua.words[0]=0x43300000;ub.words[0]=0x43300000;
-for(band=0;band<bands;band++,offset.v+=4,table+=384){
-f32 *base=(f32*)(arg5+offset.v),*out=base;
+for(band=0;band<bands;offset.v+=4,table+=384,band++){
+f32 *out=(f32*)(arg5+offset.v),*base=out;
 s32 *alloc=(s32*)((u8*)arg2+offset.v),*scale=(s32*)(scaleBase+offset.v);
 for(channel=0;channel<(band<bound?count:1);alloc+=32,scale+=96,out+=96,channel++){
 s32 index=*alloc;
 if(index){
 u8 *entry=table+index*24;
 f32 factor=((f32*)arg6)[*scale];
-f32 mult=M2C_FIELD(entry,f32*,16)*factor;
-f32 bias=M2C_FIELD(entry,f32*,20)*factor;
+f32 mult,bias;
 s32 n,value;
+bias=M2C_FIELD(entry,f32*,20)*factor;
+mult=M2C_FIELD(entry,f32*,16)*factor;
 if(M2C_FIELD(entry,s32*,8)==3){
 n=M2C_FIELD(entry,s32*,4);
 if(n<=8){
 s32 shifted,mask;
-value=fn_8023B534((void*)arg0,n*4-n);
+value=fn_8023B534((void*)arg0,n*3);
 shifted=value>>n;mask=lbl_80411EC0[n];
 out[64]=mult*CriConvSample3CD28(&ua,value&mask)+bias;
 out[32]=mult*CriConvSample3CD28(&ub,shifted&mask)+bias;
@@ -11685,7 +11686,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -34808,6 +34809,7 @@ static inline s32 IsChannelFree_80278088(void *arg0, s32 kind) {
 
 #pragma push
 #pragma optimization_level 1
+#pragma global_optimizer on
 s32 fn_80276340(void *arg0) {
 void fn_802778A8(void *,void *);
 void fn_8027F824(s32 *,s32 *,s32 *);
@@ -34827,7 +34829,7 @@ delta=t-base[9];
 }
 count=delta;
 } else {
-if(M2C_FIELD(M2C_FIELD(arg0,void**,0),const u8**,12)!=lbl_803D1778) {amount=delta=0;rate=44100;goto convert;}
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0),const u8**,12)!=lbl_803D1778) {amount=delta=0,rate=44100;goto convert;}
 if(fn_80270DE8((s32)arg0,&amount,&rate)==0) delta=-1;
 else {
 convert:
