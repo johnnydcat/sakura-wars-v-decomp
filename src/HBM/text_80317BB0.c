@@ -84,6 +84,10 @@ static inline f32 U16ToFloat8031(u16 value, const f64 *bias) {
 }
 typedef struct HBMPointerPosition { f32 x, y; } HBMPointerPosition;
 static inline void SetHBMPointerPosition(HBMPointerPosition *p, f32 y, f32 x) { p->y=y; p->x=x; }
+#pragma push
+#pragma dont_inline off
+static inline f32 HBMScaleComponent(HBMPointerPosition scale) { return scale.x; }
+#pragma pop
 extern f32 lbl_803D83A0[6];
 extern f32 lbl_803D83D8[12];
 typedef union HBMColor { u32 word; struct { u8 r,g,b,a; } c; } HBMColor;
@@ -1678,8 +1682,9 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2)
   M2C_FIELD(arg0, u8 *, 0x44) = 1;
   if (arg1 < 4)
   {
-    offset = arg1 * 0x30;
     a = (u32) base;
+    a = ((u32) base) + 8;
+    offset = arg1 * 0x30;
     *((u8 *) (a + arg1)) = 0;
     a = ((u32) base) + 8;
     OSCreateAlarm((u8 *) (a + offset));
@@ -3518,8 +3523,8 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
   fn_8031A6B0(M2C_FIELD(arg0,u8**,0x2BC));
   fn_8031D5F0((M2C_UNK)arg0,0);
   q=M2C_FIELD(t,f32*,0x300)/M2C_FIELD(M2C_FIELD(*(void**)lbl_804E7368,void**,4),f32*,0x30);
-  zero=0;
   one=1;
+  zero=0;
   M2C_FIELD(arg0,u8*,0x460)=one;
   M2C_FIELD(arg0,s32*,0x454)=zero;
   M2C_FIELD(arg0,s32*,0x45C)=zero;
