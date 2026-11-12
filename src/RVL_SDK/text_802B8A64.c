@@ -3088,14 +3088,10 @@ typedef struct GammaMsg {
 static inline void SendGammaTable(const u8 *table) {
     void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(u8, u8 *, s32);
-    u8 buf[0x1B];
-    s32 i;
-
-    buf[0] = 0x40;
-    for (i = 1; i < 0x1B; i++) {
-        buf[i] = table[i - 1];
-    }
-    fn_802BCF60(0xE0, buf, 0x1B);
+    GammaMsg msg;
+    msg.id = 0x40;
+    msg.table = *(const GammaTable *)table;
+    fn_802BCF60(0xE0, (u8 *)&msg, sizeof(msg));
     fn_802BCB80(2);
 }
 
@@ -6358,6 +6354,8 @@ M2C_FIELD((u8*)*arg1+b,u8*,0x34)=0;
 M2C_FIELD((u8*)*arg1+a,u8*,14)=arg2;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
 {
   typedef struct 
@@ -6376,6 +6374,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
   u8 *d = data;
   s16 v;
   s16 t;
+  s16 a, b;
   switch (format)
   {
     case 2:
@@ -6401,11 +6400,13 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
     default:
       ((ClStatus *) (*status))->lx = (s16) ((d[0] & 0x3F) << 4);
       ((ClStatus *) (*status))->rx = (s16) ((d[1] & 0x3F) << 4);
-      { s16 a=d[0]>>3,b=d[1]>>5; a&=0x18; b&=6; ((ClStatus *)(*status))->ly=(s16)((s16)(d[2]>>7)|(a|b))<<5; }
+      a=d[0]>>3; b=d[1]>>5; a&=0x18; b&=6;
+      ((ClStatus *)(*status))->ly=(s16)((s16)(d[2]>>7)|(a|b))<<5;
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      ((ClStatus *) (*status))->button = ((d[4] << 8) | d[5]) ^ 0xFFFF;
+      b = d[4];
+      ((ClStatus *) (*status))->button = (u16) (((b << 8) | d[5]) ^ 0xFFFF);
       break;
 
   }
@@ -6519,6 +6520,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
     ((ClStatus *) (*status))->tr = 0;
   }
 }
+#pragma pop
 
 #pragma pop
 
