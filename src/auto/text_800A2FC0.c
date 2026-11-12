@@ -36794,7 +36794,7 @@ done:
 #pragma push
 #pragma opt_propagation off
 void fn_800CFB4C(void *arg0) {
-    typedef struct { s32 a, b, c; } Tri800CFB4C;
+#pragma cplusplus on
     s32 fn_800160C8(void);
     s32 fn_8000C10C(void);
     s32 fn_8000C1C8(void);
@@ -36819,7 +36819,7 @@ void fn_800CFB4C(void *arg0) {
     extern const f32 lbl_80572044;
     extern const f32 lbl_80572048;
     extern const f32 lbl_8057204C;
-    s32 *tbl = lbl_803ECFA0;
+    MenuActionCFB4C *tbl = (MenuActionCFB4C*)lbl_803ECFA0;
     s32 dir;
     s32 v;
     s32 saved;
@@ -36852,7 +36852,7 @@ void fn_800CFB4C(void *arg0) {
             if (dir != 0) {
                 fn_800D17D4(arg0);
                 fn_800D0CD0(arg0, 4);
-                { const s32 *src=(const s32*)((u8*)tbl+0x30); s32 a=*src++; s32 b=*src++; M2C_FIELD(arg0,s32*,0x38)=b; M2C_FIELD(arg0,s32*,0x34)=a; M2C_FIELD(arg0,s32*,0x3c)=*src; }
+                *(MenuActionCFB4C *)((u8 *)arg0 + 0x34) = tbl[4];
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 return;
             }
@@ -37036,7 +37036,7 @@ void fn_800CFB4C(void *arg0) {
                 fn_800D17D4(arg0);
                 fn_8000CD34(1, 0, 0);
                 fn_800D0CD0(arg0, 3);
-                { const s32 *src=(const s32*)((u8*)tbl+0x3C); s32 a=*src++; s32 b=*src++; M2C_FIELD(arg0,s32*,0x38)=b; M2C_FIELD(arg0,s32*,0x34)=a; M2C_FIELD(arg0,s32*,0x3c)=*src; }
+                *(MenuActionCFB4C *)((u8 *)arg0 + 0x34) = tbl[5];
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572044;
                 return;
@@ -37045,11 +37045,12 @@ void fn_800CFB4C(void *arg0) {
             fn_800D17D4(arg0);
             fn_8000CD34(2, 0, 0);
             fn_800D0CD0(arg0, 4);
-            { const s32 *src=(const s32*)((u8*)tbl+0x48); s32 a=*src++; s32 b=*src++; M2C_FIELD(arg0,s32*,0x38)=b; M2C_FIELD(arg0,s32*,0x34)=a; M2C_FIELD(arg0,s32*,0x3c)=*src; }
+            *(MenuActionCFB4C *)((u8 *)arg0 + 0x34) = tbl[6];
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         }
         break;
     }
+#pragma cplusplus reset
 }
 #pragma pop
 const s32 lbl_803BA698[5] = {2, 3, 4, 5, 6};
