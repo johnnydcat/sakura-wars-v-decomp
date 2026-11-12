@@ -8635,7 +8635,7 @@ void fn_80312380(u32 arg0, u32 arg1) {
 #pragma push
 #pragma scheduling 750
 void fn_803125F0(void) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     u32 nrm;
     u32 cols;
     u32 tex;
