@@ -15754,8 +15754,7 @@ extern "C" void fn_80027540(void *arg0, f32 arg1) {
         M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+off1, f32 *, 0x0) = lbl_80571030;
         M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+off1, f32 *, 0x4) = lbl_80571030;
         M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+off1, f32 *, 0x8) = lbl_80571030;
-        node=M2C_FIELD(arg0,void**,0x2C);
-        v40 = ReadSwapF32((f32*)((u8*)node+0x40));
+        v40 = ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x40));
         M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x38)+off2, s32 *, 0x0) = fn_80381544(lbl_80571034 * (v40 - f27));
         if (M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x38)+off2, s32 *, 0x0) < 0) M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x38)+off2, s32 *, 0x0) = 0;
         f7 = fn_80381560(M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x38)+off2, s32 *, 0x0)) / lbl_80571034;
@@ -35538,12 +35537,12 @@ if(M2C_FIELD(arg0,s32*,0x14C))fn_80362968((void*)lbl_805709A0);
 #pragma opt_common_subs off
 #pragma push
 #pragma dont_inline off
-static inline f32 ParticleRandomDelta58EAC(f32 one) {
+static inline f32 ParticleRandomDelta58EAC(f32 amplitude, f32 one) {
  extern const f32 lbl_805715C8;
  f32 fn_8039E128(f32);
  f32 value=fn_8039E128(lbl_805715C8);
  value-=one;
- return value;
+ return amplitude*value;
 }
 #pragma pop
 void fn_80058EAC(void *arg0,s32 arg1,s32 arg2) {
