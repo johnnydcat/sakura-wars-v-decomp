@@ -35,7 +35,7 @@ typedef s32 Arg6508L;
 typedef struct Bte8ED8Sec { u8 pad[0x191C]; void (*cb)(void *, void *, void *, s32); u8 pad1920[0x1C]; u8 timer[0x10]; s32 active; u8 pad1950[4]; u8 addr[6]; } Bte8ED8Sec;
 typedef u8 *Arg6508P;
 typedef u8 *Arg802EA2AC;
-typedef u8 Arg802EBD54;
+typedef s32 Arg802EBD54;
 
 
 
@@ -2161,13 +2161,20 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
 #pragma scheduling 7400
 #pragma push
 #pragma optimization_level 2
-void fn_802DC62C(void *arg0,u8 arg1,u16 arg2,u8 arg3) {
- s16 *fn_802D5A20(s32); void fn_802D8E14(void*,void*); M2C_UNK fn_802D92C0(s32);
- u8 *p=(u8*)fn_802D5A20(20);
- if(p) {
- *(u16*)p=0x109;p[14]=arg1;*(u16*)(p+16)=arg2;p[18]=arg3;
- fn_802D8E14(p+8,arg0);fn_802D92C0((s32)p);
- }
+void fn_802DC62C(void *arg0, u8 arg1, u16 arg2, u8 arg3) {
+    s16 *fn_802D5A20(s32);
+    void fn_802D8E14(void *, void *);
+    M2C_UNK fn_802D92C0(s32);
+    u8 *p = (u8 *)fn_802D5A20(0x14);
+
+    if (p != NULL) {
+        *(u16 *)p = 0x109;
+        p[0xE] = arg1;
+        *(u16 *)(p + 0x10) = arg2;
+        p[0x12] = arg3;
+        fn_802D8E14(p + 8, arg0);
+        fn_802D92C0((s32)p);
+    }
 }
 #pragma pop
 
@@ -3067,7 +3074,7 @@ void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,con
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
-void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);if(!p)return; {memset(p,0,8);*p=0x170E;fn_802D92C0((s32)p);}}
+void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);s32 q;if(!p)return; q=(s32)p; memset(p,0,8);*p=0x170E;fn_802D92C0(q);}
 #pragma pop
 #pragma scheduling reset
 
