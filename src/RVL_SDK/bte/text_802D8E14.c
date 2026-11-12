@@ -3946,7 +3946,7 @@ void *fn_802E0C58(void *arg0) {
 }
 
 #pragma dont_inline on
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma push
 #pragma scheduling 750
 void *fn_802E0CF8(void *arg0) {
