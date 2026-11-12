@@ -6,7 +6,7 @@ typedef struct BtePtrWrap { u8 *p; } BtePtrWrap;
 typedef struct BtePktWrap { s16 *p; } BtePktWrap;
 struct BtePairStateView6800 { u8 reserved[0x80]; u8 mode; u8 state; };
 typedef M2C_UNK BteResult0A24;
-typedef s8 BteArg944;
+typedef u8 BteArg944;
 typedef u8 *Arg802E9ADC;
 typedef u16 BteHandleC0E4;
 typedef void *BteArg784C;
@@ -6909,8 +6909,7 @@ s32 fn_802E822C(s32 arg0,BteArg822C arg1) {
  old=p[0x7F];
  if(old==5)return 1;
  p[0x7F]=5;
- { BteArg944 b=arg1;
- if(((u8(*)(s32,s32))fn_802EB944)(arg0,arg1))return 1; }
+ if(fn_802EB944(arg0,arg1))return 1;
  p[0x7F]=old;
  return 3;
 }
