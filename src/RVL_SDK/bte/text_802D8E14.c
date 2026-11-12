@@ -12475,9 +12475,10 @@ fn_802F3974(arg0,0,p);
 #pragma scheduling reset
 #pragma opt_store_scheduling off
 #pragma dont_inline off
-static inline void BtePutTypeLen(u8 *p, u8 type, u8 length) {
+static inline u8 *BtePutTypeLen(u8 *p, u8 type, u8 length) {
 p[0] = type;
 p[1] = length;
+return p + 2;
 }
 #pragma opt_lifetimes off
 #pragma scheduling 604
