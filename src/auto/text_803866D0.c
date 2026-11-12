@@ -11579,6 +11579,7 @@ void fn_8039D3AC(s32 arg0) {
 #pragma dont_inline off
 #pragma always_inline on
 #pragma global_optimizer on
+#pragma scheduling 604
 void fn_8039D3CC(s32 sel, f32 a, f32 b, f32 c, f32 d){
 s32 i;
 s32 *dest;
@@ -11589,8 +11590,8 @@ if(lbl_80575AC8==b && lbl_80575ACC==a) i=0;
 else if(lbl_80575AD0==b && lbl_80575AA8==a) i=1;
 else if(lbl_80575AD0==b && lbl_80575AD4==a) i=2;
 else { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439C08 + i;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439C08 + (i * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7D2:
@@ -11601,8 +11602,8 @@ else if(lbl_80575AE4==b && lbl_80575AE8==a) i=2;
 else if(lbl_80575AE4==b && lbl_80575AEC==a) i=3;
 else if(lbl_80575AF0==b && lbl_80575AF4==a) i=4;
 else { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439C38 + i;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439C38 + (i * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7D3:
@@ -11611,8 +11612,8 @@ if(lbl_80575AF8==b && lbl_80575AFC==a) i=0;
 else if(lbl_80575B00==b && lbl_80575AF4==a) i=1;
 else if(lbl_80575B00==b && lbl_80575B04==a) i=2;
 else { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439C88 + i;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439C88 + (i * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7D4:
@@ -11622,8 +11623,8 @@ else if(lbl_80575B08==b && lbl_80575AA8==a) i=1;
 else if(lbl_80575B00==b && lbl_80575AA8==a) i=2;
 else if(lbl_80575B00==b && lbl_80575B04==a) i=3;
 else { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439CB8 + i;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439CB8 + (i * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7D5:
@@ -11633,8 +11634,8 @@ else if(lbl_80575B0C==b && lbl_80575AB8==a) i=1;
 else if(lbl_80575B00==b && lbl_80575AB8==a) i=2;
 else if(lbl_80575AF0==b && lbl_80575B10==a) i=3;
 else { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439CF8 + i;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439CF8 + (i * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7D6:
@@ -11644,8 +11645,8 @@ else if(lbl_80575B18==b && lbl_80575AA8==a) i=1;
 else if(lbl_80575B1C==b && lbl_80575AA8==a) i=2;
 else if(lbl_80575B20==b && lbl_80575AA8==a) i=3;
 else { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439D38 + i;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439D38 + (i * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7D7:
@@ -11653,8 +11654,8 @@ case 0x7D7:
 if(lbl_80575B08==b && lbl_80575AE8==a) i=0;
 else if(lbl_80575AF8==b && lbl_80575AA8==a) i=1;
 else { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439D78 + i;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439D78 + (i * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7D8:
@@ -11663,8 +11664,8 @@ if(lbl_80575B00==b && lbl_80575B04==a) i=0;
 else if(lbl_80575B24==b && lbl_80575AA8==a) i=1;
 else if(lbl_80575B08==b && lbl_80575AE4==a) i=2;
 else { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439D98 + i;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439D98 + (i * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7D9:
@@ -11672,22 +11673,22 @@ case 0x7D9:
 if(lbl_80575B28==b && lbl_80575B2C==a) i=0;
 else if(lbl_80575AF0==b && lbl_80575B2C==a) i=1;
 else { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439DC8 + i;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439DC8 + (i * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7DA:
  dest = lbl_8056E020;
 if(lbl_80575B30!=b || lbl_80575B28!=a) { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439DE8 + 0;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439DE8 + (0 * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7DB:
  dest = lbl_8056E020;
 if(lbl_80575B34!=b || lbl_80575AA8!=a) { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439DF8 + 0;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439DF8 + (0 * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7DC:
@@ -11695,22 +11696,22 @@ case 0x7DC:
 if(lbl_80575B08==b && lbl_80575B38==a) i=0;
 else if(lbl_80575AE0==b && lbl_80575AA8==a) i=1;
 else { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439E08 + i;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439E08 + (i * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7DD:
  dest = lbl_8056E020;
 if(lbl_80575B3C!=b || lbl_80575AA8!=a) { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439E28 + 0;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439E28 + (0 * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 case 0x7DE:
  dest = lbl_8056E020;
 if(lbl_80575B40!=b || lbl_80575B08!=a) { dest[8]=2; ((f32 *)dest)[9]=a; ((f32 *)dest)[10]=b; return; }
-{ const CursorRec39D *rec = &lbl_80439E38 + 0;
- u32 y = rec->y; u32 x = rec->x; s32 id = rec->id;
+{ const CursorRec39D *rec = (const CursorRec39D *)((const u8 *)&lbl_80439E38 + (0 * 16));
+ s32 id = rec->id; u32 x = rec->x; u32 y = rec->y;
  ((f32 *)dest)[9]=x; dest[8]=id; ((f32 *)dest)[10]=y; }
 return;
 default:
