@@ -1,6 +1,8 @@
 /* Functions from 0x802B02DC to 0x802B2310, found by decomp-toolkit. */
 #include "common.h"
 typedef void Ret802B1200;
+const f64 lbl_80575208 = 4503601774854144.0;
+const f64 lbl_80575210 = 4503599627370496.0;
 #pragma cplusplus on
 struct WsdSource {
     virtual void v0();
@@ -538,19 +540,22 @@ extern "C" Ret802B1200 fn_802B1200(void *arg0) {
  f32 values[3];
  u8 channels[3];
  f32 volume,pitch,pan,surround,fx,priority,aux;
- f32 auxOffset;
- f32 fxOffset;
  f32 surroundBase;
+ f32 fxOffset;
+ f32 auxOffset;
  u8 flag;
  u8 mode;
+ u8 *entry;
+ s32 offset;
  f32 *out;
  u8 *in;
  s32 i;
  s32 j;
  s32 k;
  void *child;
- u8 *entry;
- s32 offset;
+ 
+ 
+ f32 c0,c2,c1;
  fn_803519D0(fn_802A7B20()+0x354);
  if(!M2C_FIELD(arg0,void**,0x114)) {
   fn_80351AB0(fn_802A7B20()+0x354); return;
@@ -588,9 +593,9 @@ extern "C" Ret802B1200 fn_802B1200(void *arg0) {
  channels[0]=M2C_FIELD(arg0,u8*,0x10E);
  channels[1]=M2C_FIELD(arg0,u8*,0x10F);
  channels[2]=M2C_FIELD(arg0,u8*,0x110);
- mode=M2C_FIELD(arg0,u8*,0x1C); flag=M2C_FIELD(arg0,u8*,0x1D);
+ flag=M2C_FIELD(arg0,u8*,0x1D); mode=M2C_FIELD(arg0,u8*,0x1C);
  out=values;in=channels;
- for(i=0;i<3;i++,in++,out++) {
+ for(i=0;i!=3;++i,++in,++out) {
   *out=lbl_805751F4;
   *out+=(f32)*in/lbl_80575200;
   *out+=fn_80298920(arg0,i);
@@ -603,13 +608,14 @@ extern "C" Ret802B1200 fn_802B1200(void *arg0) {
  M2C_FIELD(M2C_FIELD(arg0,void**,0x114),f32*,0x4C)=surround;
  M2C_FIELD(M2C_FIELD(arg0,void**,0x114),f32*,0x50)=fx;
  fn_8029B0D0(M2C_FIELD(arg0,void**,0x114),mode,priority);
+ c0=values[0]; c1=values[1]; c2=values[2];
  M2C_FIELD(M2C_FIELD(arg0,void**,0x114),u8*,0x3C)=flag;
  M2C_FIELD(M2C_FIELD(arg0,void**,0x114),s32*,0x58)=M2C_FIELD(arg0,s32*,0x20);
  M2C_FIELD(M2C_FIELD(arg0,void**,0x114),f32*,0x5C)=M2C_FIELD(arg0,f32*,0x24);
  M2C_FIELD(M2C_FIELD(arg0,void**,0x114),f32*,0x60)=aux;
- M2C_FIELD(M2C_FIELD(arg0,void**,0x114),f32*,0x64)=values[0];
- M2C_FIELD(M2C_FIELD(arg0,void**,0x114),f32*,0x68)=values[1];
- M2C_FIELD(M2C_FIELD(arg0,void**,0x114),f32*,0x6C)=values[2];
+ M2C_FIELD(M2C_FIELD(arg0,void**,0x114),f32*,0x64)=c0;
+ M2C_FIELD(M2C_FIELD(arg0,void**,0x114),f32*,0x68)=c1;
+ M2C_FIELD(M2C_FIELD(arg0,void**,0x114),f32*,0x6C)=c2;
  for(j=0,offset=0;j<4;j++,offset+=4) {
  M2C_FIELD((u8 *)M2C_FIELD(arg0,void**,0x114)+offset,f32*,0x70)=fn_80298960(arg0,j);
  }
@@ -706,6 +712,8 @@ void fn_802B1760(s32 arg0) {
 
 static inline s32 AdpcmMul(s32 a, s32 b) { return a * b; }
 
+#pragma push
+#pragma peephole on
 s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
     s32 result;
     s16 c1;
@@ -734,6 +742,7 @@ s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
     arg0->yn1 = result;
     return result;
 }
+#pragma pop
 
 void *fn_802B1800(void *arg0, s32 arg1) {
     void fn_8000D810();
@@ -904,7 +913,8 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
     f32 temp_f7;
     f32 temp_f31;
     f32 temp_f30;
-    f32 cnv;
+    f32 finalY;
+    struct {f32 value;} conversion;
     f32 var_f1;
     s32 temp_r30_2;
     void *temp_r30;
@@ -923,8 +933,8 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         M2C_FIELD(temp_r31, f32 *, 0x2C) = temp_f31;
         M2C_FIELD(temp_r31, f32 *, 0x30) = (f32) (temp_f30 + temp_f1);
         M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(temp_r30, f32 *, 0x2C);
-        temp_f30 = M2C_FIELD(temp_r30, f32 *, 0x30);
-        temp_f0 = temp_f30 + fn_802B3280(M2C_FIELD(arg3, void **, 0));
+        finalY = M2C_FIELD(temp_r30, f32 *, 0x30);
+        temp_f0 = finalY + fn_802B3280(M2C_FIELD(arg3, void **, 0));
         temp_f6 = M2C_FIELD(arg1, f32 *, 4);
         temp_f7 = M2C_FIELD(arg1, f32 *, 0);
         temp_f5 = M2C_FIELD(arg1, f32 *, 8);
@@ -946,10 +956,10 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
             } else {
                 var_f1 = fn_802B3220(temp_r31);
             }
-            cnv = (f32) temp_r30_2;
+            conversion.value = (f32) temp_r30_2;
             temp_f4 = M2C_FIELD(temp_r31, f32 *, 0x2C);
             temp_f3 = M2C_FIELD(arg3, f32 *, 8);
-            temp_f1 = cnv * var_f1;
+            temp_f1 = conversion.value * var_f1;
             temp_f4 = temp_f4 - temp_f3;
             temp_f2 = temp_f1 * (f32) ((s32) (temp_f4 / temp_f1) + 1);
             M2C_FIELD(temp_r31, f32 *, 0x2C) = (f32) (temp_f3 + temp_f2);
@@ -1075,6 +1085,8 @@ s32 fn_802B1E90(M2C_UNK arg0, s32 arg1, void *arg2) {
     }
 }
 
+#pragma push
+#pragma fp_contract off
 s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
     f32 fn_802B3220(void *);
     f32 fn_802B3280(void *);
@@ -1159,6 +1171,7 @@ s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         return 0;
     }
 }
+#pragma pop
 
 void fn_802B21B0(M2C_UNK arg0, void *arg1) {
     f32 fn_802B61A0(void *);
