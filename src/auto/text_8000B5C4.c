@@ -32830,7 +32830,6 @@ M2C_FIELD(arg0,u32*,0)|=0x40000000;
 #pragma opt_lifetimes reset
 
 #pragma opt_lifetimes on
-#pragma opt_lifetimes off
 void fn_80051A70(void *arg0, void *arg1, f32 farg0) {
     M2C_UNK fn_803A1010();
     M2C_UNK fn_803A1018();
