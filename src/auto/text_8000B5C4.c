@@ -6644,7 +6644,7 @@ for(i=0;i<8;i++) if(!self->slots[i]) { self->index=i; return; }
 
 #pragma cplusplus on
 #pragma push
-#pragma scheduling 601
+#pragma scheduling 750
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 #pragma dont_inline on
