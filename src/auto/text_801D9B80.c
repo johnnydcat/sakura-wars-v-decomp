@@ -21,12 +21,10 @@ static InitTriple lbl_80407DD0 = { 1, 1, 1 };
 static inline u32 SwapInitTag(u32 tag) { return __lwbrx(&tag,0); }
 static inline void CopyInitTriple(InitTriple *dst, const InitTriple *src) { *dst = *src; }
 
+#pragma cplusplus on
+#pragma cplusplus on
 #pragma use_lmw_stmw on
-#pragma peephole off
-void fn_801D9B80(void) {
-u8 *base;
-u8 *table;
-struct {InitTriple *p;} s1,s2,s3;
+extern "C" void fn_801D9B80(void) {
 lbl_8044B848[0]=SwapInitTag(0x4E464142);
 lbl_8044B848[1]=SwapInitTag(0x58585858);
 lbl_8044B848[2]=SwapInitTag(0x58585858);
@@ -36,15 +34,8 @@ lbl_8044B848[5]=SwapInitTag(0x58585858);
 lbl_8044B848[6]=SwapInitTag(0x4E464141);
 lbl_8044B848[7]=SwapInitTag(0x4E464142);
 lbl_8044B848[8]=SwapInitTag(0x4E464143);
-base=(u8 *)&lbl_80407A80;
-table=base+0x218;
-s1.p=(InitTriple *)(base+0x338);
-s2.p=(InitTriple *)(base+0x344);
-s3.p=(InitTriple *)(base+0x350);
-*(InitTriple *)(table+0x8)=*s1.p;
-*(InitTriple *)(table+0x1c)=*s2.p;
-*(InitTriple *)(table+0x30)=*s3.p;
-*(InitTriple *)(base+0x25C)=lbl_803C9750;
+lbl_80407C98[0].action=lbl_80407DB8;
+lbl_80407C98[1].action=lbl_80407DC4;
+lbl_80407C98[2].action=lbl_80407DD0;
+lbl_80407C98[3].action=lbl_803C9750;
 }
-#pragma peephole reset
-#pragma use_lmw_stmw reset
