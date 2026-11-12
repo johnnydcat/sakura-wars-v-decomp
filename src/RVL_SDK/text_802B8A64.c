@@ -2518,7 +2518,6 @@ void fn_802BBA30(const u8 *rm) {
 #pragma global_optimizer reset
 #pragma global_optimizer off
 #pragma push
-#pragma opt_lifetimes off
 void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  extern s16 lbl_8057026C,lbl_8057026E;
