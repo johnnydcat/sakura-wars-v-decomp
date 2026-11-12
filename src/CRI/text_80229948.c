@@ -11380,6 +11380,7 @@ s32 fn_8023F454(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 #pragma opt_common_subs off
 s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2){
 extern u8 lbl_804552B8[],lbl_803CD380[];extern s32 lbl_80456270[];
