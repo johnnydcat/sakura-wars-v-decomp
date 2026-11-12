@@ -50,6 +50,10 @@ typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; }
 
 typedef struct BteHidConnView { u8 pad0[0xD]; u8 handle; u8 padE[0x5A]; u8 state; u8 pad69[3]; u8 *link; } BteHidConnView;
 typedef struct BteTransmitQueueView { u8 pad0[13]; u8 channel; u8 padE[26]; s32 queued; u8 pad2C[64]; s32 connection; } BteTransmitQueueView;
+static inline void BteSetHeaderLenOff(u8 *p, u16 len, u16 off) {
+    M2C_FIELD(p,u16*,2)=len;
+    M2C_FIELD(p,u16*,4)=off;
+}
 static inline void BteBuildCommandC364(u8 *p, u16 value) {
     M2C_FIELD(p,u16*,2)=5;
     M2C_FIELD(p,u16*,4)=0;
@@ -4337,8 +4341,8 @@ struct {u16 v;} flags;
     temp_r28 = M2C_FIELD(base,void(**)(s32),0x58C);
     M2C_FIELD(base,void(**)(s32),0x58C) = NULL;
     if ((s32) arg0[0x0] == 0) {
-        flags.v = 0x18;
         base[0x64E] = 5;
+        flags.v = 0x18;
         temp_r0 = arg0[0x1];
         base[0x640] = temp_r0;
         base[0x641] = (u8) arg0[0x2];
@@ -8385,7 +8389,7 @@ u8 fn_802EB944(s32 a,BteArg944 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*)
 #pragma push
 #pragma global_optimizer on
 #pragma scheduling 604
-s32 fn_802EB9CC(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->offset=(p->len=7,0);p->data[0]=7;p->data[1]=4;p->data[2]=4;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=(u32)b>>8;fn_802E96E8(p);return 1;}
+s32 fn_802EB9CC(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=7;p->offset=0;p->data[0]=7;p->data[1]=4;p->data[2]=4;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=(u32)b>>8;fn_802E96E8(p);return 1;}
 #pragma scheduling reset
 #pragma pop
 void fn_802EBA58(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u16*)(p+4)=0;p[8]=9;p[9]=4;p[10]=7;p[11]=a[5];p[12]=a[4];p[13]=a[3];p[14]=a[2];p[15]=a[1];p[16]=a[0];p[17]=b;fn_802E96E8(p);}
@@ -8474,7 +8478,7 @@ s32 fn_802EBF38(void *a) {
 #pragma opt_lifetimes off
 #pragma push
 #pragma opt_lifetimes off
-s32 fn_802EBFD8(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);u32 size,opcode,offset,len;BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;len=7;offset=0;opcode=15;size=4;p->len=len;p->offset=offset;p->data[0]=opcode;p->data[1]=size;p->data[2]=size;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=b>>8;fn_802E96E8(p);return 1;}
+s32 fn_802EBFD8(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=7;p->offset=0;p->data[0]=0xF;p->data[1]=4;p->data[2]=4;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=b>>8;fn_802E96E8(p);return 1;}
 #pragma pop
 #pragma scheduling reset
 #pragma pop
@@ -8593,7 +8597,7 @@ s32 fn_802EC3E0(u32 a) {
  void fn_802E96E8(void*);
  u8 *p=fn_802D5BC0(2);
  if(!p)return 0;
- *(u16*)(p+2)=5;*(volatile u16*)(p+4)=0;
+ *(u16*)(p+2)=5;*(u16*)(p+4)=(u16)(a-a);
  p[8]=0x1F;p[9]=4;p[10]=2;p[11]=a;p[12]=a>>8;
  fn_802E96E8(p);return 1;
 }
@@ -8815,8 +8819,7 @@ s32 fn_802ECB20(void) {
  void fn_802E96E8(void *);
  BteCommandHeader *p = fn_802D5BC0(2);
  if ((s32)p == 0) return 0;
- p->len=3;
- p->offset=0;
+ p->len = 3, p->offset = 0;
  p->data[0]=3;
  p->data[1]=12;
  p->data[2]=0;
@@ -9269,11 +9272,11 @@ s32 fn_802ED79C(u16 arg0) {
 void *fn_802D5BC0(s32); void fn_802E96E8(void *);
 u16 off, len;
 u8 *p=fn_802D5BC0(2);
-if(!p)return 0; else {
-len=5; off=0;
+if(!p)return 0;
+off=0; len=5;
 *(u16 *)(p+2)=len;*(u16 *)(p+4)=off;
 p[8]=(u8)len;p[9]=0x14;p[10]=2;p[11]=arg0;p[12]=arg0>>8;
-fn_802E96E8(p); }return 1;
+fn_802E96E8(p);return 1;
 }
 #pragma opt_propagation reset
 #pragma scheduling reset
@@ -12079,7 +12082,7 @@ void fn_802F59A0(void*,s16,s32,u16);void fn_802F5708(void*,u16,s32,u16,u16);void
 void fn_802F62D8(void*,s32,s32,u32);void fn_802F6508(void*,s32,Arg6508P,Arg6508L);void fn_802F66A4(void*,s32,u32);
 extern u8 lbl_8041E828[];extern u8 lbl_804DBFA0[];extern u8 lbl_804D89B0[];
 u8 id;u8 *limit;u8 *messages=lbl_8041E828;u8 *end=(u8*)data+len;u8 *next=data;u8 *cfgStart;
-u8 code;u16 reason;u16 rcid;u16 lcid;u8 *ccb;void *rcb;void (*cb)(s32);
+u8 code;u16 reason;u16 rcid;u16 lcid;u8 *ccb=0;void *rcb=0;void (*cb)(s32)=0;
 BOOL rej;u16 rejLen;u8 optLen;u8 type;s32 total;u16 cmdLen;u8 *q;
 struct { u8 pad[8]; u16 psm; u16 result; u16 status; u16 rcid; } ci;
 struct { u16 result; u8 mtuPresent; u8 p0; u16 mtu; u8 qosPresent; u8 p1; u8 qos0; u8 qos1; u8 p2[2]; u32 q[5]; u8 flushPresent; u8 p3; u16 flush; u8 fcrPresent; u8 p4; u8 fcr0; u8 fcr1; u8 fcr2; u8 p5; u16 fcr3; u16 fcr4; u16 fcr5; u8 p6[8]; u16 flags; } cfg;
