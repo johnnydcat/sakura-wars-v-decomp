@@ -1311,6 +1311,14 @@ void fn_802DA2BC(void *arg0){
  if(p){*p=0x207;fn_802D92C0((s32)p);}
 }
 
+static inline void BteStartTimerDA30C(u8 *flag, void **slot, void (*cb)(void)) {
+ extern u8 lbl_804D8AF8[124];
+ void fn_802D92DC(s32,s32,s32);
+ *flag = 1;
+ *slot = cb;
+ fn_802D92DC((s32)(lbl_804D8AF8 + 0x40), 0, 3000);
+}
+
 #pragma push
 #pragma dont_inline on
 #pragma peephole off
@@ -2004,11 +2012,10 @@ void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
 u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  BteResult0A24 fn_802E0A24(s32,M2C_UNK,M2C_UNK,M2C_UNK,u32*,s32);
  M2C_UNK memset(void*,s32,s32);
- s32 result;
  u32 data[2]; u8 i; u32 bits=arg2; s32 second=arg1; s32 first=arg0; u32 mask; u32 bit;
  i=0; memset(data,0,8);
  if(arg3!=0) { for(; bits!=0 && i<0x17U; i++) { mask=1<<i; if(bits&mask) { bits&=~mask; bit=lbl_803D7C60[i]; data[(bit>>5)&0xFF]|=1<<(bit-(bit&0x1FE0)); } } }
- fn_802D70B0(); result=fn_802E0A24(first,0,0,0,data,second); fn_802D70C0(); return (u8)result==0;
+ fn_802D70B0(); first=fn_802E0A24(first,0,0,0,data,second); fn_802D70C0(); return (u8)first==0;
 }
 #pragma pop
 u8 fn_802DBCCC(s32 arg0) {
@@ -7784,7 +7791,7 @@ void fn_802EA154(void) {
  switch((s32)opcode) {
  case 0xd:case 0x401:case 0x405:case 0x419:case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
  fn_802E9E2C(opcode,31,base+10);break;
- default:fn_802E9BBC(opcode,(void*)&(u8){31},1);break;
+ default:fn_802E9BBC(opcode,(void*)&(u8){(u8)((opcode&0)+31)},1);break;
  }
  fn_802D5CB0((s32)packet);
  fn_802E2A58((void*)2);
@@ -15291,13 +15298,16 @@ fn_802FBB48(arg0,0,q);
 void fn_802FBE4C(void *arg0, s32 arg1) {
  void *fn_802D5BC0(s32);
  void fn_802FBB48(void *,s32,void *);
- u8 *p = fn_802D5BC0(2);
+ u8 *p;
+ void *q;
+ p = fn_802D5BC0(2);
  if (p) {
+  q = p;
   *(u16 *)(p+4)=12;
-  *(s8 *)(p+0x14)=(arg1?2:0)|0x61;
-  *(s8 *)(p+0x15)=1;
+  p[0x14]=(arg1?2:0)|0x61;
+  p[0x15]=1;
   *(u16 *)(p+2)=2;
-  fn_802FBB48(arg0,0,p);
+  fn_802FBB48(arg0,0,q);
  }
 }
 #pragma pop
