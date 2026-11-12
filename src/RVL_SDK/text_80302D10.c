@@ -10398,14 +10398,15 @@ M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 2
 void fn_803153E0(void *arg0, s32 arg1) {
     extern GXDataPointer __GXData;
     void __GXFlushTextureState(void);
+    void *gx = __GXData;
     u32 *p;
     u32 reg;
 
-    p = ((u32 *(*)(s32)) M2C_FIELD(__GXData, void **, 0x51C))(arg1);
+    p = ((u32 *(*)(s32)) M2C_FIELD(gx, void **, 0x51C))(arg1);
     __GXFlushTextureState();
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(arg0, u32 *, 4);
