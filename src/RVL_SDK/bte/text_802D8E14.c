@@ -3,7 +3,7 @@
 
 
 typedef struct BtePtrWrap { u8 *p; } BtePtrWrap;
-typedef struct HciDisconnect9130 { u16 handle; u8 reason; } HciDisconnect9130;
+typedef struct HciDisconnect9130 { u8 reason; u16 handle; } HciDisconnect9130;
 typedef struct BtePktWrap { s16 *p; } BtePktWrap;
 struct BtePairStateView6800 { u8 reserved[0x80]; u8 mode; u8 state; };
 typedef M2C_UNK BteResult0A24;
@@ -3001,19 +3001,16 @@ void fn_802DE134(void *arg0, s8 arg1, s8 arg2) {
     M2C_UNK memset(void *, s32, s32);
     extern s8 lbl_80570448;
     extern u8 lbl_8041B0A0[];
-    s16 *p;
-    u16 ev;
+    BteCommandHeader *p;
 
-    p = fn_802D5A20(0x10);
+    p = (BteCommandHeader *) fn_802D5A20(0x10);
     if (p) {
         memset(p, 0, 0x10);
-        ev = 0x1700;
-        M2C_FIELD(p, u16 *, 0) = ev;
-        ev = 0xFF;
-        M2C_FIELD(p, u16 *, 6) = ev;
-        M2C_FIELD(p, s8 *, 0xE) = arg2;
-        M2C_FIELD(p, s8 *, 0xF) = arg1;
-        fn_802D8E14(p + 4, arg0);
+        p->event = 0x1700;
+        p->layer = 0xFF;
+        p->data[6] = (u8) arg2;
+        p->data[7] = (u8) arg1;
+        fn_802D8E14(p->data, arg0);
         fn_802D92C0((s32) p);
         return;
     }
@@ -16722,7 +16719,7 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
     u8 type;
     u8 *cur, *dst;
     u32 len;
-    s32 field, i, d, sz;
+    s32 sz, d, i, field;
 
     type = *arg0;
     strings = lbl_8041F9F8;
