@@ -18233,6 +18233,14 @@ void fn_802DF158(void) {
 
 #pragma push
 #pragma dont_inline off
+static inline s32 BteSetLinkPolicy(u8 *bd, u8 flags) {
+    s32 fn_802E475C(u32, void *, BteLinkOptions *);
+    BteLinkOptions opt;
+
+    opt.flags = flags;
+    return fn_802E475C(0x80, bd, &opt);
+}
+
 static inline s32 BteWriteLinkPolicy(u8 *bd) {
     s32 fn_802E475C(u32, void *, BteLinkOptions *);
     BteLinkOptions opt;
@@ -18252,7 +18260,6 @@ s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     s32 fn_8021864C(void *, void *, s32);
     void fn_802D8780(void *, const void *);
     void *fn_802E0ED0(void *);
-    s32 fn_802E475C(u32, void *, BteLinkOptions *);
     s32 fn_802E492C(void *, u8 *);
     s32 fn_802E60E4(void *);
     s32 fn_802EC0E4(BteHandleC0E4, s8);
@@ -18262,7 +18269,6 @@ s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     u8 *p;
     u32 i;
     u8 sp8;
-    BteLinkOptions opt;
     s32 r;
     void *q;
 
@@ -18279,7 +18285,7 @@ s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     r = fn_802E492C(p + 8, &sp8);
     if ((u8)r != 0) return r;
     if ((u8)(sp8 + 0xFE) <= 1U) {
-        if ((u8)fn_802E475C(0x80, p + 8, (opt.flags = 0, &opt)) != 1) return 6;
+        if ((u8)BteWriteLinkPolicy(p + 8) != 1) return 6;
         p[0x11B] = 1;
     } else {
         q = fn_802E0ED0(arg0);
