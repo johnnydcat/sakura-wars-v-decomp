@@ -7520,9 +7520,9 @@ void fn_802E9950(void *arg0) {
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
  u32 handle;
- u8 status=arg0[0]; struct { u8 value; } b0; struct { u8 value; } lo; u32 hi;
- hi=arg0[2]<<8; b0.value=arg0[3]; lo.value=arg0[1]; handle=lo.value+hi;
- M2C_FIELD(&spec,u8*,0)=b0.value;
+ u8 status=arg0[0]; u8 b0; u32 hi;
+ hi=arg0[2]<<8;handle=arg0[1]+hi;
+ b0=arg0[3]; M2C_FIELD(&spec,u8*,0)=b0;
  M2C_FIELD(&spec,u8*,1)=arg0[4];
  spec.words[1]=arg0[5]+(arg0[6]<<8)+(arg0[7]<<16)+(arg0[8]<<24);
  spec.words[3]=arg0[9]+(arg0[10]<<8)+(arg0[11]<<16)+(arg0[12]<<24);
@@ -8238,7 +8238,7 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     void fn_802E96E8(void *);
     u8 *a = arg0;
     BteCommandPacket *p = fn_802D5BC0(2);
-    s32 len = 16, zero = 0, b0 = 5, b1 = 4, b2 = 13;
+    s32 zero = 0, len = 16, b0 = 5, b1 = 4, b2 = 13;
     if (p == NULL) return 0;
     p->length = len;
     p->offset = zero;
@@ -8999,22 +8999,22 @@ void fn_802ED3D8(void *arg0, u16 arg1, u16 arg2) {
 s32 fn_802ED41C(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
-    u8 *p = fn_802D5BC0(2);
+    BteCommandPacket *p = fn_802D5BC0(2);
     if (p == NULL) {
         return 0;
     }
-    M2C_FIELD(p, s16 *, 2) = 10;
-    M2C_FIELD(p, s16 *, 4) = 0;
-    p[8] = 0x33;
-    p[9] = 0xC;
-    p[10] = 7;
-    p[11] = arg0;
-    p[12] = arg0 >> 8;
-    p[13] = arg1;
-    p[14] = arg2;
-    p[15] = arg2 >> 8;
-    p[16] = arg3;
-    p[17] = arg3 >> 8;
+    p->length = 10;
+    p->offset = 0;
+    p->opcodeLow = 0x33;
+    p->opcodeHigh = 12;
+    p->parameterLength = 7;
+    p->parameters[0] = arg0;
+    p->parameters[1] = arg0 >> 8;
+    p->parameters[2] = arg1;
+    p->parameters[3] = arg2;
+    p->parameters[4] = arg2 >> 8;
+    p->parameters[5] = arg3;
+    p->parameters[6] = arg3 >> 8;
     fn_802E96E8(p);
     return 1;
 #pragma pop
@@ -10029,6 +10029,15 @@ void fn_802EFCD0(u32 handle, void *arg1)
   }
 }
 
+#pragma push
+#pragma dont_inline off
+static inline void BteSetEntryState802EFF78(u8 *q, u8 index) {
+    extern u8 lbl_804DBB98[];
+    q[0] = 4;
+    M2C_FIELD(lbl_804DBB98 + index * 0x34, u8 *, 0xa) = 1;
+    (M2C_FIELD(lbl_804DBB98, void (**)(u8, s32, u16, s32), 0x340))(index, 0, 0, 0);
+}
+#pragma pop
 #pragma global_optimizer off
 void fn_802EFF78(u32 arg0,u16 *arg1) {
 extern u8 lbl_804DBB98[],lbl_8041D208[];
@@ -13415,7 +13424,7 @@ s32 fn_802F83CC(void *arg0) {
  s32 remaining;
  struct {s32 v;} connection;
  struct {s32 v;} channel;
- s32 len;
+ u16 len;
  if(M2C_FIELD(arg0,s32 *,0x28)) {
  while(!M2C_FIELD(arg0,u8 *,0x24) && M2C_FIELD(arg0,u8 **,0x6C) && M2C_FIELD(arg0,u8 **,0x6C)[0x71]) {
  p=fn_802D6360((u8 *)arg0+0x18);
