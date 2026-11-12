@@ -11592,7 +11592,7 @@ void fn_802F36F8(void *arg0) {
         }
     }
 }
-#pragma opt_store_scheduling reset
+#pragma opt_lifetimes reset
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
