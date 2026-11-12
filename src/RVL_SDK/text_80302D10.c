@@ -7578,7 +7578,7 @@ return 1;
 }
 #pragma opt_propagation reset
 void __GXInitRevisionBits(void) {
-extern void *__GXData;
+extern GXDataPointer __GXData;
 u32 i;
 u32 reg;
 void *gx=__GXData;
