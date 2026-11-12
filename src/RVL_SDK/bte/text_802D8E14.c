@@ -1175,9 +1175,10 @@ void fn_802D9C48(u8 *arg0)
 
 #pragma push
 #pragma opt_propagation off
-#pragma opt_lifetimes off
-#pragma opt_propagation off
-#pragma scheduling 7400
+static inline void BteFillPacket802D9E6C(s16 *pkt, u8 status, s16 type) {
+    ((u8 *)pkt)[0xE] = status;
+    pkt[0] = type;
+}
 void fn_802D9E6C(u8 *arg0) {
     s16 *fn_802D5A20(s32);
     M2C_UNK fn_802D92C0(s32);
@@ -1188,8 +1189,8 @@ void fn_802D9E6C(u8 *arg0) {
     u8 event[0x108];
     u8 *node;
     struct {s16 *v;} packet;
-    s32 notFound = 1;
     struct CbP cb;
+    s32 notFound = 1;
     { u8 *ha = lbl_804D8AF8; cb = *(struct CbP *)&ha; }
 
     while ((M2C_FIELD(cb.p, s32 *, 4) = fn_802E3754(M2C_FIELD(cb.p, s32 *, 4))) != 0) {
@@ -7760,7 +7761,7 @@ void fn_802EA154(void) {
  switch((s32)opcode) {
  case 0xd:case 0x401:case 0x405:case 0x419:case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
  fn_802E9E2C(opcode,31,base+10);break;
- default:fn_802E9BBC(opcode,(void*)&(BteDevTail802EA2AC){31},1);break;
+ default:fn_802E9BBC(opcode,(void*)&(u8){31},1);break;
  }
  fn_802D5CB0((s32)packet);
  fn_802E2A58((void*)2);
