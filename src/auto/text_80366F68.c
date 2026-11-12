@@ -8811,7 +8811,6 @@ extern "C" void fn_8037D0E8(s32, s32);
 extern "C" s32 lbl_80570A58;
 extern "C" s32 lbl_8056FAC0;
 extern "C" s32 lbl_80570A5C;
-extern "C" u8 lbl_80510650[32];
 extern "C" void *lbl_80570A60;
 extern "C" void fn_80375DD0(void) {
     if (lbl_80570A58 != 0) {
