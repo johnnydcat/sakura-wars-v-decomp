@@ -2799,7 +2799,7 @@ void fn_802DD930(u8 *arg0, u16 *arg1) {
     struct { u8 addr[6]; u8 status; u8 idx; } ev;
     u8 sp8;
     u8 h;
- u8 status;
+    u8 status;
     ev.status = 6;
     ev.idx = 0xFF;
     switch (arg1[8]) {
@@ -2820,11 +2820,9 @@ void fn_802DD930(u8 *arg0, u16 *arg1) {
         fn_802DEC00();
         break;
     case 12:
-        ev.idx = arg1[3];
-        fn_802D8E14(ev.addr, arg0 + 8);
+        fn_802D8E14(ev.addr, (ev.idx = arg1[3], arg0 + 8));
         if (arg0[0x1C] != 3 && !(status=(u8)fn_802EEB70(ev.idx))) {
-            ev.status = status;
-            fn_802DEA70(arg0);
+            fn_802DEA70((ev.status = status, arg0));
         }
         break;
     default:
@@ -3952,13 +3950,12 @@ void *fn_802E0C58(void *arg0) {
 void *fn_802E0CF8(void *arg0) {
 M2C_UNK memset(void*,s32,s32); void *memcpy(void*,const void*,u32);
 u16 fn_802DFC58(void*); void *fn_802E0F58(void); s16 *fn_802E35DC(void*);
-typedef struct { u8 pad0[0xC]; u32 seq; u8 pad10[8]; s16 f18; u8 pad1A[2]; u8 addr[6]; u8 name[3]; u8 pad25[0x51]; u8 flags; u8 pad77[0xE]; u8 f85; u8 pad86[2]; } Dev;
-u8 *p=0; u8 *scan=lbl_804D8ED8; s32 i; u8 *info; u8 *base; Dev *d; u8 a; u8 b;
+u8 *p=0; u8 *scan=lbl_804D8ED8; s32 i; u8 *info; u8 *base;
 for(i=0;i<16;scan+=0x88,i++) {
 if(!(scan[0x1FA6]&0x80)){base=lbl_804D8ED8+i*0x88; p=base+0x1F30;break;}
 }
 if(!p)p=fn_802E0F58();
-memset(p,0,0x88);d=(Dev*)p;a=0x80;b=0;d->flags=a;d->f85=b;
+memset(p,0,0x88);p[0x76]=0x80;p[0x85]=0;
 info=(u8*)fn_802E35DC(arg0);
 if(info)memcpy(p+0x22,info+8,3);else memcpy(p+0x22,lbl_804D8ED8+0x27BA,3);
 memcpy(p+0x1C,arg0,6); M2C_FIELD(p,s16*,0x18)=fn_802DFC58(arg0);
@@ -13257,7 +13254,9 @@ d->mask=s->mask;
 fn_802FB610(arg0,arg1,(s32)arg2,0);
 return;
 }
+#pragma scheduling 7450
 M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=p->pad0[0];
+#pragma scheduling reset
 }
 {
 volatile BtePortParameters *d=&p->params;
@@ -14222,7 +14221,7 @@ void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 #pragma switch_tables on
 #pragma global_optimizer off
 #pragma scheduling on
-#pragma schedule_z on
+#pragma opt_propagation off
 void fn_802F9D34(M2C_UNK obj,M2C_UNK arg1,s16 *arg2){
 
 extern u8 lbl_804DC788[],lbl_8041F388[],lbl_8041F238[];
@@ -14237,8 +14236,7 @@ if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void *)0x90003,lbl_8041F388,arg1);
 switch(arg1){
 case 5:case 8:
 fn_802FD120((u8 *)obj,3);
-M2C_FIELD(obj,u8 *,0x6c)=6;
-fn_802FBA98((void *)obj,0);
+fn_802FBA98((void *)obj,(M2C_FIELD(obj,u8 *,0x6c)=6,0));
 break;
 case 14:
 M2C_FIELD(obj,u8 *,0x6c)=0;
@@ -14255,7 +14253,7 @@ if(lbl_804DC788[0x414]>=4U)fn_802D87C0((void *)0x90003,lbl_8041F238,arg1,M2C_FIE
 break;
 }
 }
-#pragma schedule_z off
+#pragma opt_propagation reset
 
 #pragma push
 #pragma global_optimizer on
@@ -17204,17 +17202,6 @@ else fn_80300FB4(conn,arg1);
 fn_802D5CB0(arg1);
 }
 
-#pragma always_inline on
-#pragma dont_inline off
-static inline u16 ConnStart80300CC0(ConnEntry *conn, void *addr) {
-    u16 fn_802F1310(s32, void *);
-
-    conn->state = 1;
-    return fn_802F1310(1, addr);
-}
-
-#pragma push
-#pragma scheduling 7450
 ConnEntry *fn_80300CC0(Arg80300CC0 addr) {
     ConnEntry *fn_80301D54(void);
     void fn_80301DC8(ConnEntry *);
@@ -17252,7 +17239,8 @@ ConnEntry *fn_80300CC0(Arg80300CC0 addr) {
     fn_80301DC8(conn);
     return NULL;
 }
-#pragma pop
+#pragma always_inline reset
+#pragma dont_inline reset
 
 void fn_80300DD4(ConnEntry *conn, u16 status) {
     M2C_UNK fn_802F185C(u16);
