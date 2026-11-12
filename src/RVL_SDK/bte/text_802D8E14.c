@@ -1311,14 +1311,6 @@ void fn_802DA2BC(void *arg0){
  if(p){*p=0x207;fn_802D92C0((s32)p);}
 }
 
-static inline void BteStartTimerDA30C(u8 *flag, void **slot, void (*cb)(void)) {
- extern u8 lbl_804D8AF8[124];
- void fn_802D92DC(s32,s32,s32);
- *(volatile u8 *)flag = 1;
- *(volatile void **)slot = cb;
- fn_802D92DC((s32)(lbl_804D8AF8 + 0x40), 0, 3000);
-}
-
 #pragma push
 #pragma dont_inline on
 #pragma peephole off
@@ -13532,7 +13524,7 @@ s32 fn_802F83CC(void *arg0) {
  void *p;
  s32 remaining;
  struct {s32 v;} connection;
- struct {s32 v;} channel;
+ struct {u8 v;} channel;
  u16 len;
  if(M2C_FIELD(arg0,s32 *,0x28)) {
  while(!M2C_FIELD(arg0,u8 *,0x24) && M2C_FIELD(arg0,u8 **,0x6C) && M2C_FIELD(arg0,u8 **,0x6C)[0x71]) {
