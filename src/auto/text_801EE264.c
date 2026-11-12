@@ -3285,7 +3285,7 @@ done:;
 
 #pragma cplusplus off
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 void fn_801F4A54(void *arg0) {
     typedef struct { f32 v[4]; } V4;
     s32 fn_801F4FE8(void *, s32);
@@ -3323,7 +3323,6 @@ void fn_801F4A54(void *arg0) {
     f32 *m;
     f32 *d;
 struct { f32 *p; } d2;
-    const V4 *src;
     V4 col;
     V4 col2;
     V4 t1;
@@ -3340,8 +3339,7 @@ struct { f32 *p; } d2;
     fn_8000FC28();
     fn_8000FB90(1);
     fn_80362950(lbl_805709A0);
-    src = (const V4 *) (tbl + 0x370);
-    col = *src;
+    col = ((const V4 *) tbl)[0x37];
     m = fn_80362980(lbl_805709A0);
     fn_8039E338(m, m, (u8 *) arg0 + 0xE0);
     v = M2C_FIELD(arg0, s32 *, 0x110);
@@ -3380,8 +3378,7 @@ struct { f32 *p; } d2;
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 2);
         fn_80362BB0(obj);
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 8);
-        src = (const V4 *) (tbl + 0x380);
-        col2 = *src;
+        col2 = ((const V4 *) tbl)[0x38];
         col2.v[3] = M2C_FIELD(arg0, f32 *, 0xDC);
         fn_80362BB0(obj);
         d2.p = M2C_FIELD(obj, f32 **, 0x120);
@@ -3439,8 +3436,7 @@ struct { f32 *p; } d2;
     t2.v[1] = lbl_805744A0;
     fn_8039E338(m, m, &t2);
     m = fn_80362980(lbl_805709A0);
-    src = (const V4 *) tbl;
-    t3 = *src;
+    t3 = ((const V4 *) tbl)[0];
     t3.v[1] = lbl_80574494;
     fn_8039E3D0(m, m, &t3);
     fn_8036B730(M2C_FIELD(arg0, s32 *, 0x58));
@@ -4497,7 +4493,8 @@ void fn_801F7020(void *arg0, void *arg1) {
     *(AnimVec4_7708 *)d.b=*(const AnimVec4_7708 *)lbl_803C7708[i].b;
     *(AnimVec3_7708 *)d.pos=*(const AnimVec3_7708 *)lbl_803C7708[i].pos;
     r31 = 1;
-    bz=d.b[2]; bw=d.b[3]; ax=d.a[0]; ay=d.a[1]; az=d.a[2]; aw=d.a[3]; bx=d.b[0]; by=d.b[1];
+    bx=d.b[0]; by=d.b[1]; bz=d.b[2]; bw=d.b[3];
+    ax=d.a[0]; ay=d.a[1]; az=d.a[2]; aw=d.a[3];
     params[7] = aw;
     f31 = d.scale;
     params[4] = ax;
