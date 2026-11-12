@@ -8465,8 +8465,6 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
 #pragma global_optimizer reset
 #pragma scheduling reset
 #pragma push
-#pragma opt_lifetimes off
-#pragma scheduling 604
 s32 fn_802EBF38(void *a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 *q=(u8*)a;
@@ -8476,9 +8474,8 @@ s32 fn_802EBF38(void *a) {
  p->data[0]=14; p->data[1]=4; p->data[2]=6;
  p->data[3]=q[5];p->data[4]=q[4];p->data[5]=q[3];p->data[6]=q[2];p->data[7]=q[1];p->data[8]=q[0];
  fn_802E96E8(p);return 1;
-#pragma scheduling reset
-#pragma pop
 }
+#pragma pop
 #pragma push
 #pragma scheduling 750
 #pragma opt_lifetimes off
