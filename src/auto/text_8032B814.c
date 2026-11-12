@@ -2,7 +2,6 @@
 #include "common.h"
 extern const f32 lbl_803D84A0[];
 extern u16 lbl_80424088[];
-static inline f32 Zero8032B814(void) { return lbl_803D84A0[0]; }
 #pragma cplusplus on
 struct Rect32 { f32 l,t,r,b; Rect32() {} Rect32(f32 a,f32 c,f32 d,f32 e):l(a),t(c),r(d),b(e) {} void Set(f32 a,f32 c,f32 d,f32 e) { l=a; t=c; r=d; b=e; } };
 struct Reader32 { u16 *p; u16 (Reader32::*next)(); };
