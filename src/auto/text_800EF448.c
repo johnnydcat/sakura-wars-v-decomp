@@ -50,21 +50,6 @@ static inline void *SelectionEntry36434(u32 index,u32 variant) {
  if(!objects || id>=M2C_FIELD(data,u32*,0x3c))return 0;
  return ((void**)objects)[id];
 }
-static inline void *SelectionEntryF36434(u32 index,u32 variant) {
- void *list;
- void *data=M2C_FIELD(lbl_8056FFBC,void**,0x64);
- void *entry;
- void *objects;
- u32 id;
- list=M2C_FIELD(data,void**,0x54);
- if(!list || index>=M2C_FIELD(data,u32*,0x58)) entry=0;
- else entry=(u8*)list+index*16;
- if(!entry)return 0;
- objects=M2C_FIELD(data,void**,0x38);
- id=((u32*)entry)[variant+1];
- if(!objects || id>=M2C_FIELD(data,u32*,0x3c))return 0;
- return ((void**)objects)[id];
-}
 static inline void SelectionVec36434(void *p,f32 x,f32 y,f32 z,f32 w) {
  M2C_FIELD(p,f32*,0)=x;M2C_FIELD(p,f32*,4)=y;M2C_FIELD(p,f32*,8)=z;M2C_FIELD(p,f32*,12)=w;
 }
@@ -8610,7 +8595,7 @@ fn_8036AEF4(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x46c),s32*,0
 rate=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0xed00000)==0xed00000)?lbl_805724D0:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x88)+=rate;
 if(M2C_FIELD(arg0,f32*,0x88)>=fn_8035FA74(M2C_FIELD(c,s32*,4)))M2C_FIELD(arg0,f32*,0x88)=lbl_805724D0;
-v0=M2C_FIELD(base,u32*,0x180);v1=M2C_FIELD(base,u32*,0x184);v2=M2C_FIELD(base,u32*,0x188);v3=M2C_FIELD(base,u32*,0x18c);
+{u32 *src=(u32*)(base+0x180);v0=src[0];v1=src[1];v2=src[2];v3=src[3];}
 ((u32*)&dir)[0]=v0;((u32*)&dir)[1]=v1;((u32*)&dir)[2]=v2;((u32*)&dir)[3]=v3;
 list.p=(void**)((u8*)lbl_8056FFBC+0xbb4);
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184))fn_8039E750(&dir,M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184),&dir);
