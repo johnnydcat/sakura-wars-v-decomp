@@ -5971,13 +5971,12 @@ void fn_802E510C(u8 status,u8 handle,u8 mode,u16 interval) {
 #pragma scheduling 745
 void fn_802E5334(void) {
     typedef struct { s32 a, b, c, d; } Blk16;
+    typedef struct { u8 pad[0x18F6]; u16 f; Blk16 blk; u8 gap; u8 g; } Dst;
     extern u8 lbl_803D7E98[];
     extern u8 lbl_804D8ED8[];
-    u8 *p = lbl_804D8ED8;
-    u16 v = 0xFFFF;
-    *(u16 *)(p + 0x18F6) = v;
-    *(Blk16 *)(p + 0x18F8) = *(Blk16 *)lbl_803D7E98;
-    p[0x1909] = 2;
+    ((Dst *)lbl_804D8ED8)->f = 0xFFFF;
+    ((Dst *)lbl_804D8ED8)->blk = *(Blk16 *)lbl_803D7E98;
+    ((Dst *)lbl_804D8ED8)->g = 2;
 }
 #pragma scheduling 745
 
@@ -12678,7 +12677,7 @@ fn_802F3974(arg0,0,packet);
 #pragma opt_loop_invariants on
 #pragma opt_lifetimes on
 #pragma opt_dead_code on
-#pragma scheduling 860
+#pragma scheduling 7450
 void fn_802F6508(void *arg0, s32 arg1, Arg6508P arg2, Arg6508L arg3) {
 void fn_802F3974(void*,s32,void*); void *fn_802F5644(u16,s32,s32,s32);
 u8 *p,*out; s32 i; u16 available;
