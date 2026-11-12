@@ -184,7 +184,7 @@ extern u8 lbl_8041E590[];
 s32 fn_802F1544(void *,s32,u16,s32,s32);
 extern const u16 lbl_80575398, lbl_8057539A;
 extern const u16 lbl_803D7C30[];
-typedef struct BteSearchUuid {u16 size; u16 pad2; union { u16 uuid; u32 uuid32; }; u8 uuid128[12]; } BteSearchUuid;
+typedef struct BteSearchUuid {u16 size; union { u16 uuid; u32 uuid32; u8 uuid128[16]; }; } BteSearchUuid;
 typedef u16 SdpInitCount;
 typedef struct SdpInitDatabase { u32 size, remaining; void *record; u16 uuidCount, reserved; BteSearchUuid uuids[3]; u16 attrCount, attrs[12]; u8 pad66[2]; void *free; } SdpInitDatabase;
 typedef struct BteCallbacks10 { u32 word[10]; } BteCallbacks10;
@@ -15956,30 +15956,28 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
  void fn_80302CB4(u32,void*);
  extern u8 lbl_804DCBA0[];
  extern u8 lbl_8041F910[];
- struct {SdpInitDatabase *p;} db;
-
+ u8 *d;
  BteSearchUuid *src;
  u16 *src16;
- struct {u16 value;} index;
- db.p=arg0;
+ u16 i;
  if(arg0 == 0 || (u32)arg1 < 0x6c || (u32)arg4 > 0xc || (u32)arg2 > 3) {
   if(lbl_804DCBA0[0x4630] >= 1) fn_802D8800((void*)0xA0000,lbl_8041F910,arg0,arg1,arg2,arg4);
   return 0;
  }
  memset(arg0,0,arg1);
- db.p->size = arg1 - 0x6c;
- db.p->remaining = arg1 - 0x6c;
- db.p->record = 0;
+ M2C_FIELD(arg0,s32*,0) = arg1 - 0x6c;
+ M2C_FIELD(arg0,s32*,4) = arg1 - 0x6c;
+ M2C_FIELD(arg0,s32*,8) = 0;
  M2C_FIELD(arg0,void**,0x68) = (u8*)arg0 + 0x6c;
  src = (BteSearchUuid*)arg3;
- for(index.value = 0; index.value < (u16)arg2; index.value++) {
-  db.p->uuids[index.value] = *src++;
+ for(i = 0; i < (u16)arg2; i++) {
+  ((SdpInitDatabase*)arg0)->uuids[i] = *src++;
  }
- db.p->uuidCount = arg2;
+ M2C_FIELD(arg0,u16*,0xc) = arg2;
  src16 = (u16*)arg5;
- for(index.value = 0; index.value < (u16)arg4; index.value++) db.p->attrs[index.value] = *src16++;
+ for(i = 0; i < (u16)arg4; i++) ((SdpInitDatabase*)arg0)->attrs[i] = *src16++;
  fn_80302CB4(arg4,arg0);
- db.p->attrCount = arg4;
+ M2C_FIELD(arg0,u16*,0x4c) = arg4;
  return 1;
 }
 #pragma pop
