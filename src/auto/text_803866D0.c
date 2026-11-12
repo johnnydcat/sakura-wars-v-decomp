@@ -2677,6 +2677,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     M2C_FIELD(arg0, u8 **, 0x14) = buf2;
 #undef CP
 }
+#pragma pop
 
 void fn_8038B270(Mesh803898D0 *arg0, const f32 *arg1) {
     s32 OSDisableInterrupts(void);
