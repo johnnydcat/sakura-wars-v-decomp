@@ -11843,7 +11843,7 @@ s32 fn_802D6A90(void) {
 }
 
 #pragma global_optimizer off
-#pragma scheduling reset
+#pragma scheduling 7400
 extern u8 lbl_804AC628[];
 static inline s32 *TimerHdr802D6AB0(void) { return (s32 *)(lbl_804AC628 + 0x30000); }
 #pragma scheduling 604
@@ -11851,11 +11851,10 @@ void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
 s32 off;
-s32 v;
 s32 repeat=arg2;
 s32 index=fn_802D7190();
 s32 bad;
-struct { s32 v2; } limit;
+struct { s32 v; } limit;
 s32 delta;
 s32 current;
 bad=0;
@@ -11864,26 +11863,25 @@ repeat=repeat?arg1:0;
 fn_802D71D0();
 #define G(o) M2C_FIELD(lbl_804AC628+0x30000,s32 *,o)
 delta=G(-0x77c4)-G(-0x77c8);
-limit.v2=0x7fffffff;
-if(0x7fffffff-delta>arg1)limit.v2=arg1+delta;
+limit.v=0x7fffffff;
+if(0x7fffffff-delta>arg1)limit.v=arg1+delta;
 if(arg0==0)goto timer0;
 if(arg0==1)goto timer1;
 goto invalid;
 timer0:
 off=(u8)index*4;
 G(-0x7780+off)=repeat;
-G(-0x77a0+off)=limit.v2;
+G(-0x77a0+off)=limit.v;
 goto done;
 timer1:
 off=(u8)index*4;
 G(-0x7740+off)=repeat;
-G(-0x7760+off)=limit.v2;
+G(-0x7760+off)=limit.v;
 goto done;
 invalid:bad=1;
 done:
 if(!bad && arg1>0 && ((current=G(-0x77c4))==0 || (arg1<G(-0x77c8) && G(-0x77c8)>0))){
-v=arg1+(current-G(-0x77c8));
-G(-0x77c4)=v;
+G(-0x77c4)=arg1+(current-G(-0x77c8));
 G(-0x77c8)=arg1;
 }
 #undef G
