@@ -8676,7 +8676,7 @@ void ReportOSInfo(void) {
     OSReport(messages + 0x1D4, OSGetMEM2ArenaLo(), OSGetMEM2ArenaHi());
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void OSInit(void) {
  void SIInit(void);
  void __OSInitAlarm(void); void __OSInitAudioSystem(void); void __OSInitMemoryProtection(void); void __OSInitSram(void); void __OSInitSystemCall(void); void __OSThreadInit(void); void __OSInitIPCBuffer(void);
@@ -13243,10 +13243,7 @@ s32 fn_80354340(s32 arg0) {
             tail=M2C_FIELD(queue,void**,4);
             if(!tail) M2C_FIELD(queue,void**,0)=thread;
             else M2C_FIELD(tail,void**,0x2E0)=thread;
-            M2C_FIELD(thread,void**,0x2E4)=tail;
-            queue=M2C_FIELD(thread,void**,0x2DC);
-            M2C_FIELD(thread,void**,0x2E0)=0;
-            M2C_FIELD(queue,void**,4)=thread;
+            (M2C_FIELD(thread,void**,0x2E4)=tail), (queue=M2C_FIELD(thread,void**,0x2DC)), (M2C_FIELD(thread,void**,0x2E0)=0), (M2C_FIELD(queue,void**,4)=thread);
             owner=M2C_FIELD(thread,void**,0x2F0);
             if(owner) {
                 owner=M2C_FIELD(owner,void**,8);
