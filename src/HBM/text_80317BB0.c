@@ -1678,9 +1678,8 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2)
   M2C_FIELD(arg0, u8 *, 0x44) = 1;
   if (arg1 < 4)
   {
-    a = (u32) base;
-    a = ((u32) base) + 8;
     offset = arg1 * 0x30;
+    a = (u32) base;
     *((u8 *) (a + arg1)) = 0;
     a = ((u32) base) + 8;
     OSCreateAlarm((u8 *) (a + offset));
@@ -4402,8 +4401,8 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
  f32 x, y;
  if (M2C_FIELD(arg0,s32*,0x14) == 2) {
   obj = ((u8*(*)(void*))fn_8031A0E0)(M2C_FIELD((u8*)arg0+arg1*4,void**,0x2AC));
-  x = pool[0x31C/4] * (pool[0x340/4] * M2C_FIELD(obj,f32*,8));
-  y = pool[0x31C/4] * (pool[0x344/4] * M2C_FIELD(obj,f32*,0xC));
+  x = pool[0x340/4] * M2C_FIELD(obj,f32*,8) * pool[0x31C/4];
+  y = pool[0x344/4] * M2C_FIELD(obj,f32*,0xC) * pool[0x31C/4];
   if (M2C_FIELD(arg0,u8*,0x8F)) {
    o = M2C_FIELD(arg0,void**,4);
    x *= M2C_FIELD(o,f32*,0x34);
@@ -4560,8 +4559,8 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
     void fn_80317BF0(void *);
     void fn_8031A0F0(void *);
     s32 idx;
-    const f32 *pool;
     void *obj;
+    const f32 *pool;
     BOOL played;
     s32 k, k1, k2, k3, k4, st, st1, mode, state;
     BOOL en;
