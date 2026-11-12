@@ -43565,14 +43565,13 @@ void fn_8013E6C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma cplusplus on
 #pragma fp_contract off
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 extern "C" void *fn_8013E738(void *arg0) {
     M2C_UNK fn_801A3E10(void *);
     extern u8 lbl_80400D68[];
     extern f32 lbl_80572E38;
     f64 temp_f1;
     f32 temp_f2;
-#pragma optimization_level 3
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
