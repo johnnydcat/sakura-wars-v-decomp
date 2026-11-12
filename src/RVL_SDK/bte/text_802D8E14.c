@@ -14253,8 +14253,6 @@ if(lbl_804DC788[0x414]>=4U)fn_802D87C0((void *)0x90003,lbl_8041F238,arg1,M2C_FIE
 break;
 }
 }
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
 
 #pragma push
 #pragma global_optimizer on
