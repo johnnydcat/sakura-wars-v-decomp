@@ -1165,9 +1165,6 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
-static inline void HookCallback_Call(void (*fn)(s32), HookCallback *cb) {
-    fn(cb->arg);
-}
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
