@@ -6121,11 +6121,13 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
 }
 #pragma opt_propagation reset
 
+#pragma always_inline on
 static inline void ResetSyncSlot802E5A60(u8 *base, u16 handle) {
     *(u16 *)(base + 0x185E) = handle;
     *(u16 *)(base + 0x185C) = 0;
     *(u32 *)(base + 0x1864) = 0;
 }
+#pragma always_inline reset
 #pragma push
 #pragma opt_propagation off
 s32 fn_802E5A60(u32 arg0) {
@@ -7827,7 +7829,7 @@ p=req.data; memset(p,0,0xFA); req.data[0]=15; req.data[1]=1; ((u8*)req.data)[8]=
 if(fn_802FDCD0(p,&handle)!=0){handle=0;return 0;}
 }
 fn_802FED40(handle,5,1,&mode); cfg[0]=0;cfg[1]=1;
-((void (*)(s32,s32,s32,s32,void *))fn_802FE9A8)(handle,(u16)(0x8001 + cfg[0]),1,2,cfg);
+((void (*)(s32,s32,s32,s32,void *))fn_802FE9A8)(handle,(u16)(cfg[0] + 0x8001),1,2,cfg);
 return 1;
 }
 #pragma pop
