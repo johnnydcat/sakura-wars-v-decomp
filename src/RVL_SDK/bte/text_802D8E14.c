@@ -3441,12 +3441,12 @@ void fn_802DF738(u16 arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
-#pragma push
-#pragma optimization_level 3
+#pragma scheduling 750
+#pragma scheduling 7400
 void fn_802DF748(u8 *arg0) {
+ struct BteEvent { u8 status; u8 type; u8 body[6]; u16 value; } event;
  M2C_UNK fn_802D8E00(void *);
  void *memcpy(void*,const void*,u32);
- u8 event[10];
  u8 *base=lbl_804D8ED8;
  void (*callback)(void*);
  u8 *p=base+0x34;
@@ -3456,19 +3456,18 @@ void fn_802DF748(u8 *arg0) {
  fn_802D8E00(base+0x5AC);
  *(void (**)(void*))(base+0x5C4)=0;
  if(callback) {
- event[1]=arg0[0];
+ event.type=arg0[0];
  if(arg0[0]==0) {
- event[0]=0;
+ event.status=0;
  handle=arg0[1]+(arg0[2]<<8);
- *(u16*)(event+8)=arg0[3]+(arg0[4]<<8);
+ event.value=arg0[3]+(arg0[4]<<8);
  for(i=0;i<4;i++,p+=0x11C) {
- if(p[0x119] && handle==*(u16*)p) {memcpy(event+2,p+8,6);break;}
+ if(p[0x119] && handle==*(u16*)p) {memcpy(event.body,p+8,6);break;}
  }
- } else event[0]=10;
- callback(event);
+ } else event.status=10;
+ callback(&event);
  }
 }
-#pragma pop
 #pragma function_align 4
 void fn_802DF84C(u8 *arg0) {
     extern u8 lbl_804D8ED8[];
@@ -6410,16 +6409,15 @@ s32 fn_802E60E4(void *arg0) {
     return 0;
 }
 
-#pragma push
-#pragma scheduling 7400
+#pragma scheduling 750
 s32 fn_802E616C(BteFlowSpec *arg0) {
  extern u8 lbl_8041C240[];
- *(BteFlowSpec *)(lbl_804D8ED8+0x190C)=*arg0;
+ BteFlowSpec tmp;
+ tmp = *arg0;
+ *(BteFlowSpec *)(lbl_804D8ED8+0x190C) = tmp;
  if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
  return 1;
 }
-#pragma scheduling reset
-#pragma pop
 
 #pragma function_align 4
 s32 fn_802E61E4(s32 arg0) {
@@ -11594,7 +11592,7 @@ void fn_802F36F8(void *arg0) {
         }
     }
 }
-#pragma opt_lifetimes reset
+#pragma opt_store_scheduling reset
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
@@ -12309,7 +12307,8 @@ void fn_802F541C(void *arg) {
     fn_802F3C40(count, lbl_804DBFA0);
     cb = M2C_FIELD(arg0, void (**)(s32), 0x54);
     if (cb != 0) {
-        M2C_FIELD(arg0, void **, 0x54) = 0;
+        M2C_FIELD(arg0, u16 *, 0x54) = 0;
+        M2C_FIELD(arg0, u16 *, 0x56) = 0;
         cb(1);
     }
 }
