@@ -145,7 +145,7 @@ void fn_802057B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, s32 *, 0xE0) = 0;
     M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xE8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
     M2C_FIELD(arg0, s32 *, 0xEC) = 0;
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
@@ -795,7 +795,7 @@ extern "C" void fn_80207050(void *arg0) {
     typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
     Variant v1, v2, v;
     void *p29, *p30;
-    s32 n, i28, i24, i27, i23, i26, i25, i31, value, count;
+    s32 n, i28, i25, i27, i24, i26, i23, i31, value, count;
 void *a24p,*a28p,*a2cp,*a30p;
     s32 blocked,disallow;
     f32 fn_8009195C(void);s32 fn_80011CDC(s32);s32 fn_800160C8(void);
@@ -828,7 +828,7 @@ extern const f32 lbl_80574920;
     p30 = (n >= 3) ? fn_800A3CB4(fn_800A6B60(), M2C_FIELD(arg0, s32 *, 0x40)) : NULL;
     n = M2C_FIELD(arg0, s32 *, 0x34);
     i28 = (n >= 6) ? M2C_FIELD(arg0, s32 *, 0x4C) : -1;
-    i24 = (p30 != NULL) ? M2C_FIELD(p30, s32 *, 0x14) : 0;
+    if(p30 != NULL)i24=M2C_FIELD(p30,s32*,0x14);else i24=0;
     i27 = (n >= 4) ? M2C_FIELD(arg0, s32 *, 0x44) : 0;
     i23 = (n >= 5) ? M2C_FIELD(arg0, s32 *, 0x48) : 0;
 
@@ -875,8 +875,8 @@ extern const f32 lbl_80574920;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case 0:
-        M2C_FIELD(arg0, s32 *, 0xC8) = -1;
         M2C_FIELD(arg0, u32 *, 4) &= ~8;
+        M2C_FIELD(arg0, s32 *, 0xC8) = -1;
         M2C_FIELD(arg0, s32 *, 0x110) = 0;
         param = 1;
         fn_80094E5C(arg0, 0x10001001, &param);
