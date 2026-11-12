@@ -1340,7 +1340,6 @@ NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
-#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma opt_propagation off
 #pragma opt_lifetimes off
