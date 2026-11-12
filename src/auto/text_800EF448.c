@@ -39750,7 +39750,6 @@ M2C_UNK fn_80137E30(void *arg0, s32 arg1) {
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline off
-#pragma global_optimizer off
 extern "C" void fn_80137EB4(void *arg0) {
 f32 fn_800B4758(s32);
 M2C_UNK fn_801A5B18(void *,s32,s32,s32,s32,f32);
