@@ -1242,8 +1242,8 @@ M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
 #pragma push
 #pragma opt_propagation on
 static inline s32 AngleFixed8015(s32 degrees) {
-    degrees = degrees << 16;
-    return degrees / 360;
+    s32 fixed = degrees << 16;
+    return fixed / 360;
 }
 static inline void SetOffsetAngle8015(void *node, s32 base, s32 degrees) {
     s32 angle = AngleFixed8015(degrees);
