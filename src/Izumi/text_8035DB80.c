@@ -4159,7 +4159,7 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  struct Word { u32 value; } flags;
  u32 mask;
  void *child;
- u32 bits;
+ u32 count, bits;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
  p=(void*)(arg0->unk1A4+arg0->unk1B0*16);
  M2C_FIELD(p,s32*,4)=0;
@@ -4168,8 +4168,9 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_FIELD(p,s32*,12)=m;
  M2C_FIELD(p,s32*,8)=arg0->unk1A8+arg0->unk1B0*16;
  fn_8039E270(m,M2C_FIELD(arg0->unk190,s32*,0x1C));
- arg0->unk1B0++;
  mask=0xFFFF;
+ count=arg0->unk1B0;
+ arg0->unk1B0=count+1;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  child=M2C_FIELD(p,void**,8);
  bits=M2C_FIELD(arg0->unk120,u32*,0x10);
@@ -4545,7 +4546,6 @@ if(!less) j--;
 if(low<j) fn_803634F0(arg0,low,j);
 if(i<high) fn_803634F0(arg0,i,high);
 }
-#pragma use_lmw_stmw reset
 
 void fn_8036365C(s32 arg0, s32 arg1) {
     
@@ -5610,13 +5610,13 @@ u16 var_r7;
 u16 var_r8;
 if(M2C_FIELD(arg0,s32*,0xE44)==0)return 0;
 var_r8=0;var_r7=0;
-if(arg3&1)var_r8=(u16)(var_r8+1);
+if(arg3&1)var_r8=1;
 if(arg3&2)var_r7=1;
-if(arg3&4)var_r8=(u16)(var_r8+2);
+if(arg3&4)var_r8+=2;
 if(arg3&8)var_r7+=2;
-if(arg3&16)var_r8=(u16)(var_r8+4);
+if(arg3&16)var_r8+=4;
 if(arg3&32)var_r7+=4;
-if(arg3&64)var_r8=(u16)(var_r8+8);
+if(arg3&64)var_r8+=8;
 if(arg3&128)var_r7+=8;
 temp_f2=lbl_80575690/(f32)M2C_FIELD(arg0,u16*,0xDE6);
 M2C_FIELD(arg1,f32*,0)=temp_f2*(f32)(var_r7*M2C_FIELD(arg0,u16*,0xDE8));
