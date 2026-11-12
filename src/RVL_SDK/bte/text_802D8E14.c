@@ -8471,10 +8471,9 @@ s32 fn_802EBF38(void *a) {
  if(!p)return 0;
  p->len=9; p->offset=0;
  p->data[0]=14; p->data[1]=4; p->data[2]=6;
- p->data[3]=q[5];p->data[4]=q[4];p->data[5]=q[3];p->data[6]=q[2];p->data[7]=q[1];p->data[8]=q[0];
- fn_802E96E8(p);return 1;
+   p->data[3]=q[5];p->data[4]=q[4];p->data[5]=q[3];p->data[6]=q[2];p->data[7]=q[1];p->data[8]=q[0];
+  fn_802E96E8(p);return 1;
 }
-#pragma pop
 #pragma push
 #pragma scheduling 750
 #pragma opt_lifetimes off
@@ -8616,7 +8615,7 @@ s32 fn_802EC3E0(u32 a) {
 #pragma opt_propagation off
 s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- u8 k1,k0; u16 off; s16 hi0; u8 b2,b1,b0,c2,c1,c0,d1,e1; u8 k2; u16 len; u8 g1;
+ u8 k1,k0; u16 off; u8 b2,b1,b0,c2,c1,c0,d1,e1; u8 k2; u16 len; u8 g1; s16 hi0;
  u8 *p=fn_802D5BC0(2);
  if(!p) return 0;
  len=20;
