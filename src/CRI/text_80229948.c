@@ -38857,6 +38857,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma global_optimizer off
 #pragma optimization_level 3
 #pragma scheduling 604
+#pragma opt_lifetimes off
 void fn_8027E92C(s32 arg0, void *arg1) {
 s32 fn_8027F380(void *, s32 *, s32 *);
 s32 fn_8027F3E8(void *, s32 *, s32 *);
