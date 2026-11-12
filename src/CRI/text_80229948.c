@@ -2053,13 +2053,14 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
         }
         M2C_FIELD(arg7, s32 *, 0x114) = arg5;
     }
+    ret = 0;
     M2C_FIELD(arg7, s32 *, 0x110) = sp8;
-    M2C_FIELD(arg7, u8 *, 0xE) = 0;
+    M2C_FIELD(arg7, u8 *, 0xE) = ret;
     M2C_FIELD(arg7, u8 *, 0xF) = (s8) a10;
     lbl_8044ED70 = a8;
     lbl_8044ED74 = a9 / 2048;
-    M2C_FIELD(arg7, s32 *, 8) = 0;
-    return 0;
+    M2C_FIELD(arg7, s32 *, 8) = ret;
+    return ret;
 }
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
@@ -27056,7 +27057,6 @@ void fn_8025F81C(void *arg0) {
     }
     }
 }
-#pragma scheduling reset
 #pragma use_lmw_stmw on
 void fn_8025FE6C(void *arg0) {
 u32 x0,y0,x1,y1,x2,y2,x3,y3;
