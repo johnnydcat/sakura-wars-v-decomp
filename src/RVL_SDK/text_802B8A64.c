@@ -12977,19 +12977,20 @@ void fn_802D8E00(void *arg0) {
 extern u16 lbl_80570332;
 #pragma dont_inline off
 #pragma global_optimizer off
-s32 fn_802C7040(void *arg0,s32 arg1,s32 arg2,s32 arg3,void (*arg4)(s32,s32)) {
- M2C_UNK memcpy(void*,void*,s32);
- WudCommand7200 cmd;
- WudWriteHeader header;
- header.address=arg3;
- header.size=arg2&31;
- cmd.command=0x16;
- cmd.length=0x15;
- cmd.callback=arg4;
- memcpy(cmd.data,&header.address,4);
- memcpy(cmd.data+4,&header.size,1);
- memcpy(cmd.data+5,(void*)arg1,arg2);
- return WudPush6E80(arg0,cmd);
+s32 fn_802C7040(void *arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32))
+{
+  M2C_UNK memcpy(void *, void *, s32);
+  WudCommand7200 cmd;
+  WudWriteHeader header;
+  header.address = arg3;
+  header.size = arg2 & 31;
+  cmd.command = 0x16;
+  cmd.length = 0x15;
+  cmd.callback = arg4;
+  memcpy(cmd.data, &header.address, 4);
+  memcpy(cmd.data + 4, &header.size, 1);
+  memcpy(5 + cmd.data, (void *) arg1, arg2);
+  return WudPush6E80(arg0, cmd);
 }
 #pragma global_optimizer reset
 #pragma dont_inline off
