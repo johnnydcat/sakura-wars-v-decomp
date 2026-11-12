@@ -33382,6 +33382,20 @@ void fn_800E773C(void *arg0) {
     }
 }
 
+static inline void CountActiveSlots(void *self) {
+    s32 fn_801D2958(s32, M2C_UNK, s32);
+    BOOL ok;
+    s32 i;
+
+    M2C_FIELD(self, s32 *, 0x268) = 0;
+    for (i = 0; i < 0x28; i++) {
+        ok = (fn_801D2958(M2C_FIELD(self, s32 *, 0x25C), 1, i) != 0);
+        if (ok) {
+            M2C_FIELD(self, s32 *, 0x268) = i + 1;
+        }
+    }
+}
+
 static inline void PlayUiSound105(void *self) {
     M2C_UNK fn_8009497C(void *, s32, s32, f32 *);
     M2C_UNK fn_80094904(void *, s32, s32);
