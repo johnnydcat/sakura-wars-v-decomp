@@ -48707,11 +48707,3 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  *(s16*)arg3=(s16)(lbl_803CC5F8.scale*(-c*c));
 }
 #pragma global_optimizer reset
-#pragma push
-#pragma inline_bottom_up on
-#pragma always_inline on
-#pragma dont_inline off
-static inline s32 HookCallback_ArgLate(HookCallback *cb) {
-    return cb->arg;
-}
-#pragma pop
