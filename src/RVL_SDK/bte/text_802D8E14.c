@@ -16614,7 +16614,6 @@ M2C_FIELD(arg0,u8*,0x474)=2;fn_802FF6A8(arg0,(void *)len,0);
 #pragma opt_common_subs off
 typedef u16 Arg80301E00;
 #pragma global_optimizer on
-#pragma opt_common_subs on
 void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
  void fn_80300DD4(ConnEntry*,u16);
  void *fn_802D5BC0(s32);
@@ -16629,7 +16628,6 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
  s32 flag;
  u8 *buffer;
  u8 *out;
- u8 *next;
  void *rec;
  u16 n;
  u8 code;
@@ -16674,12 +16672,12 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
   rec=M2C_FIELD(arg0,void**,0x410);
   if(M2C_FIELD(rec,u16*,0x4C)) out=fn_80301E00(out,(Arg80301E00*)((u8*)rec+0x4E),M2C_FIELD(rec,u16*,0x4C));
   else out=fn_80301E00(out,0,0);
-  if(flag) { memcpy(out,data,(u32)(*(u8*)data+1)); next=out+(*(u8*)data+1); }
-  else { next=out+1; *out=0; }
-  size=(u32)(next-lenp-2);
+  if(flag) { memcpy(out,data,(u32)(*(u8*)data+1)); out=out+(*(u8*)data+1); }
+  else { *out++=0; }
+  size=(u32)(out-lenp-2);
   lenp[0]=size>>8;
   lenp[1]=size;
-  M2C_FIELD(buffer,u16*,2)=(u16)(next-start);
+  M2C_FIELD(buffer,u16*,2)=(u16)(out-start);
   fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
   fn_802D8D90((u8*)arg0+8,5,0x1E);
  } else {
