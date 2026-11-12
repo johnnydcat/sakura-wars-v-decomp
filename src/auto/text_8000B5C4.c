@@ -35540,8 +35540,9 @@ if(M2C_FIELD(arg0,s32*,0x14C))fn_80362968((void*)lbl_805709A0);
 static inline f32 ParticleRandomDelta58EAC(f32 amplitude, f32 one, const f32 *base) {
  extern const f32 lbl_805715C8;
  f32 fn_8039E128(f32);
+ f32 value;
  f32 baseValue;
- f32 value=fn_8039E128(lbl_805715C8);
+ value=fn_8039E128(lbl_805715C8);
  value-=one;
  baseValue=*base;
  return amplitude*value+baseValue;
