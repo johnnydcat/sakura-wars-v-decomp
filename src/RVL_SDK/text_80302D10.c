@@ -9554,7 +9554,7 @@ void fn_80313F20(u32 arg0, u32 arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_80313F60(u32 arg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     u32 reg;
     void *gx = __GXData;
 
