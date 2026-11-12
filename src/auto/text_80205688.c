@@ -830,6 +830,7 @@ extern const f32 lbl_80574920;
     i28 = (n >= 6) ? M2C_FIELD(arg0, s32 *, 0x4C) : -1;
     if(p30 != NULL)i24=M2C_FIELD(p30,s32*,0x14);else i24=0;
     i27 = (n >= 4) ? M2C_FIELD(arg0, s32 *, 0x44) : 0;
+    i23 = (n >= 5) ? M2C_FIELD(arg0, s32 *, 0x48) : 0;
 
     fn_800A6B68(&v1, 2, 4);
     if (v1.type == 0) value = v1.value.i;
