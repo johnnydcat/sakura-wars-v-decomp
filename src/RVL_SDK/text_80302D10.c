@@ -38,7 +38,7 @@ extern u8 lbl_805705E9, lbl_80570600;
 extern s32 lbl_805705F0;
 extern volatile u16 *__memReg;
 extern void *__cpReg;
-extern void *__GXData;
+extern GXDataPointer __GXData;
 typedef void Ret80315350;
 typedef const u8 Arg80315350;
 typedef struct GXColorS10 { s16 r, g, b, a; } GXColorS10;
@@ -133,7 +133,7 @@ static inline s32 GXHasDirtyState(void *gx) { return M2C_FIELD(gx,s32*,0x5FC); }
 #pragma dont_inline off
 #pragma always_inline on
 static inline void GXFlushPrimitive(void *gx) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     u32 i;
     u32 n;
     void *data=__GXData;
@@ -9390,11 +9390,8 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
 void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
 extern void *__GXData;
 void fn_80313770(void);
-void *gx;
-s32 dirty;
-gx=__GXData;
-dirty=M2C_FIELD(gx,s32*,0x5FC);
-if(dirty)fn_80313770();
+void *gx=__GXData;
+if(GXHasDirtyState(gx))fn_80313770();
 if(M2C_FIELD(gx,s32*,0)==0){
 GXFlushPrimitive(gx);
 }
