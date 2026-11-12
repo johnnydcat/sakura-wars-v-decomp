@@ -3727,7 +3727,7 @@ void fn_8022D670(void *arg0) {
 
 #pragma push
 #pragma use_lmw_stmw on
-#pragma scheduling 750
+#pragma scheduling 604
 void fn_8022D6A8(void *arg0) {
  s32 fn_802356A0(void *); s32 fn_802355B8(void *); s32 fn_80235478();
  s32 fn_802355B0(s32); s32 fn_802355C0(s32);
