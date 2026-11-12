@@ -84,10 +84,7 @@ static inline f32 U16ToFloat8031(u16 value, const f64 *bias) {
 }
 typedef struct HBMPointerPosition { f32 x, y; } HBMPointerPosition;
 static inline void SetHBMPointerPosition(HBMPointerPosition *p, f32 y, f32 x) { p->y=y; p->x=x; }
-#pragma push
-#pragma dont_inline off
-static inline f32 HBMScaleComponent(HBMPointerPosition scale) { return scale.x; }
-#pragma pop
+
 extern f32 lbl_803D83A0[6];
 extern f32 lbl_803D83D8[12];
 typedef union HBMColor { u32 word; struct { u8 r,g,b,a; } c; } HBMColor;
