@@ -1647,7 +1647,7 @@ void fn_802DAEB4(void *arg0) {
  } else fn_802D92FC((s32)(lbl_804D8B74+0x54));
 }
 
-#pragma scheduling 604
+#pragma scheduling on
 void fn_802DAEF0(s32 arg0) {
  void fn_802DB2F0(u8 *); void fn_802DB35C(u8 *);
  s32 fn_802E029C(void *, void (*)(u8 *)); s32 fn_802E03D8(void *, void (*)(u8 *));
@@ -15165,7 +15165,7 @@ Ret802FBCE0 fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5)
  *out++=(arg2?2:0)|0x81;
  *out++=0x11;*out++=arg1;*out++=arg4;
  if(arg2) *out++=0;else *out++=lbl_804DC788[11];
- *out++=0;*out++=arg3;*out++=(arg3>>8)&0xFF;*out++=0;*out=arg5;
+ *out++=0;*out++=arg3;*out++=(u16)arg3>>8;*out++=0;*out=arg5;
  M2C_FIELD(p,u16 *,2)=10;
  fn_802FBB48(arg0,0,p);
  }
