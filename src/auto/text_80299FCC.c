@@ -1326,21 +1326,28 @@ node=(T*)node->next;
 cur->notify(begin,end);
 }
 }
+static inline void NotifyRangeNodesFromRef(NotifyNode *&node, s32 begin, s32 end) {
+while(node!=(NotifyNode*)&GetRangeList()->next) {
+NotifyNode *cur=node;
+node=(NotifyNode*)node->next;
+cur->notify(begin,end);
+}
+}
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma global_optimizer on
+#pragma opt_lifetimes off
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
-NotifyNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-node=(NotifyNode*)GetRangeList()->next;
-NotifyRangeNodesFrom(node,begin,end);
+NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
+#pragma opt_lifetimes reset
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma opt_propagation off
@@ -2052,14 +2059,12 @@ s32 fn_8029C920(void *arg0) {
 #pragma opt_propagation off
 #pragma global_optimizer on
 void fn_8029C9F0(GroupList *arg0,s32 arg1){
-#pragma opt_propagation on
 M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_803426F0(s32,s32);s32 fn_80342610(s32,s32);
 void *fn_80342450(s32,s32,s32);M2C_UNK fn_802B1930(s32,s32*,void*);
 s32 pos1,pos2;void *block,*nn;GroupLink *link;
-if(arg1==0){if(arg0->count)link=&arg0->head;while(arg0->count){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos1=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos1,nn);}}
-else {if(arg1<arg0->count)link=&arg0->head;while(arg1<arg0->count){CallbackGroup *group=link->next;if(group){CallbackNode *node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_803426F0(arg0->handle,arg1);fn_80342610(arg0->handle,arg0->count);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos2=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos2,nn);}}
-#pragma opt_propagation off
+if(arg1==0){if(arg0->count)link=&arg0->head;for(;arg0->count!=0;){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos1=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos1,nn);}}
+else {if(arg1<arg0->count)link=&arg0->head;for(;arg1<arg0->count;){CallbackGroup *group=link->next;if(group){CallbackNode *node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_803426F0(arg0->handle,arg1);fn_80342610(arg0->handle,arg0->count);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos2=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos2,nn);}}
 }
 #pragma pop
 #pragma opt_loop_invariants reset
@@ -3265,7 +3270,7 @@ return (s32)arg0;
 #pragma scheduling reset
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
-#pragma opt_common_subs reset
+#pragma opt_common_subs off
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
     void fn_80298900();
@@ -3273,18 +3278,20 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
+    s32 zero;
     s32 i;
 
     fn_80298900();
+    zero = 0;
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
-    M2C_FIELD(arg0, u8 *, 0xCD) = FALSE;
-    M2C_FIELD(arg0, u8 *, 0xCE) = FALSE;
+    M2C_FIELD(arg0, u8 *, 0xCD) = zero;
+    M2C_FIELD(arg0, u8 *, 0xCE) = zero;
     M2C_FIELD(arg0, f32 *, 0xD4) = value1;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xDC) = zero;
     M2C_FIELD(arg0, f32 *, 0xE0) = value2;
     M2C_FIELD(arg0, f32 *, 0xD0) = value1;
-    M2C_FIELD(arg0, void **, 0x160) = NULL;
+    M2C_FIELD(arg0, void **, 0x160) = (void *) zero;
     M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
     M2C_FIELD(arg0, s16 *, 0xEC) = 0x78;
     M2C_FIELD(arg0, s8 *, 0xEA) = 0x30;
@@ -3295,8 +3302,8 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    for (i = 0x100; i < 0x140; i += 4) {
-        M2C_FIELD(arg0, void **, i) = NULL;
+    for (i = 0; i < 16; i++) {
+        M2C_FIELD(arg0, void **, 0x100 + i * 4) = 0;
     }
 }
 #pragma opt_common_subs reset
@@ -3620,40 +3627,46 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_lifetimes off
+#pragma opt_propagation off
+#pragma opt_common_subs off
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
- s32 fn_802A7B20(void);
- M2C_UNK fn_803519D0(s32);
- M2C_UNK fn_80351AB0(s32);
- M2C_UNK fn_802A1520(void *);
- s32 fn_802A15F0(void *, s32);
- M2C_UNK fn_802A1450(void *);
- s32 offset;
- void *slot, *channel;
- s32 busy, i;
- void *p;
- fn_803519D0(fn_802A7B20()+0x354);
- busy=0;
- for(i=0, offset=0; i<16; i++, offset+=4) {
- slot=(void *)((u32)arg0+offset);
- channel=M2C_FIELD(slot,void**,0x100);
- if(!channel) continue;
- fn_802A1520(channel);
- if(fn_802A15F0(channel,arg1)<0) {
- fn_803519D0(fn_802A7B20()+0x354);
- if(i>15) p=NULL; else p=M2C_FIELD(slot,void**,0x100);
- if(p==NULL) fn_80351AB0(fn_802A7B20()+0x354);
- else {
- fn_802A1450(p);
- M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(slot,void**,0x100));
- M2C_FIELD(slot,void**,0x100)=(void *)busy;
- fn_80351AB0(fn_802A7B20()+0x354);
- }
- }
- if(M2C_FIELD(channel,u8*,5)!=0) busy=1;
- }
- if(busy==0) {fn_80351AB0(fn_802A7B20()+0x354);return 1;}
- fn_80351AB0(fn_802A7B20()+0x354);
- return 0;
+  s32 fn_802A7B20(void);
+  M2C_UNK fn_803519D0(s32);
+  M2C_UNK fn_80351AB0(s32);
+  M2C_UNK fn_802A1520(void *);
+  s32 fn_802A15F0(void *, s32);
+  M2C_UNK fn_802A1450(void *);
+  s32 offset;
+  void *empty;
+  void *slot, *channel;
+  s32 busy, i;
+  void *p;
+  fn_803519D0(fn_802A7B20()+0x354);
+  busy=0;
+  i=0;
+  empty=(void*)busy;
+  offset=0;
+  for(; i<16; i++, offset+=4) {
+   slot=(void *)((u32)arg0+offset);
+   channel=M2C_FIELD(slot,void**,0x100);
+   if(!channel) continue;
+   fn_802A1520(channel);
+   if(fn_802A15F0(channel,arg1)<0) {
+    fn_803519D0(fn_802A7B20()+0x354);
+    if(i>15) p=NULL; else p=M2C_FIELD(slot,void**,0x100);
+    if(p==NULL) fn_80351AB0(fn_802A7B20()+0x354);
+    else {
+     fn_802A1450(p);
+     M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(slot,void**,0x100));
+     M2C_FIELD(slot,void**,0x100)=empty;
+     fn_80351AB0(fn_802A7B20()+0x354);
+    }
+   }
+   if(M2C_FIELD(channel,u8*,5)!=0) busy=1;
+  }
+  if(busy==0) {fn_80351AB0(fn_802A7B20()+0x354);return 1;}
+  fn_80351AB0(fn_802A7B20()+0x354);
+  return 0;
 }
 #pragma pop
 u16 *fn_802A01D0(void *arg0, s32 arg1) {
