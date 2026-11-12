@@ -2009,10 +2009,13 @@ void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_common_subs off
-u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
+u8 fn_802DBBDC(s32 first,s32 second,u32 bits,s32 arg3) {
  BteResult0A24 fn_802E0A24(s32,M2C_UNK,M2C_UNK,M2C_UNK,u32*,s32);
  M2C_UNK memset(void*,s32,s32);
- u32 data[2]; u8 i; u32 bits=arg2; s32 second=arg1; s32 first=arg0; u32 mask; u32 bit;
+ u32 data[2];
+ u32 mask;
+ u32 bit;
+ u8 i;
  i=0; memset(data,0,8);
  if(arg3!=0) { for(; bits!=0 && i<0x17U; i++) { mask=1<<i; if(bits&mask) { bits&=~mask; bit=lbl_803D7C60[i]; data[(bit>>5)&0xFF]|=1<<(bit-(bit&0x1FE0)); } } }
  fn_802D70B0(); first=fn_802E0A24(first,0,0,0,data,second); fn_802D70C0(); return (u8)first==0;
@@ -15266,10 +15269,11 @@ Ret802FBCE0 fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5)
  if(p) {
  M2C_FIELD(p,u16 *,4)=12;
  out=p+8+M2C_FIELD(p,u16 *,4);
- *out++=(arg2?2:0)|0x81;
- *out++=0x11;*out++=arg1;*out++=arg4;
- if(arg2) *out++=0;else *out++=lbl_804DC788[11];
- *out++=0;*out++=arg3;*out++=(u16)arg3>>8;*out++=0;*out=arg5;
+ out[0]=(arg2?2:0)|0x81;
+ out[1]=0x11; out[2]=arg1; out[3]=arg4;
+ out+=4;
+ if(arg2) *out++=0; else *out++=lbl_804DC788[11];
+ out[0]=0; out[1]=arg3; out[2]=(u16)arg3>>8; out[3]=0; out[4]=arg5;
  M2C_FIELD(p,u16 *,2)=10;
  fn_802FBB48(arg0,0,p);
  }
