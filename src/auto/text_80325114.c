@@ -441,7 +441,6 @@ void fn_80325540(s32 arg0, s32 arg1) {
     }
 }
 
-#pragma scheduling 7400
 void fn_80325630(s32 a, s32 b, s32 arg2, s32 c, Color32 *colors) {
 Color32 *arg4=colors;
 Pair32 *arg0=(Pair32 *)a;
@@ -1993,7 +1992,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
         ret = 1;
     } else {
         u32 st = 0;
-        s32 stage;
+        u32 stage;
         if ((M2C_FIELD(arg0, u32 *, 0x50) >> 28) == 0) {
             fn_803164D0(0, 0xFF, 0xFF, 4);
             fn_80316030(0, 0xF, 4, 0xA, 0xF);
@@ -2019,7 +2018,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
             st = 2;
             goto check;
         } else {
-            s32 t;
+            u32 t;
             s32 *ka = lbl_80423EE0;
             s32 *kb = lbl_80423F00;
             for (t = 0; t < (M2C_FIELD(arg0, u32 *, 0x50) >> 28); t++) {
@@ -2350,7 +2349,7 @@ void fn_8032A660(void) {
 #pragma push
 #pragma cplusplus on
 #pragma optimize_for_size on
-extern "C" s32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
+extern "C" u32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
     if (arg1 == 0x10) {
         return M2C_FIELD(arg0, u8 *, 0xCD);
     }
