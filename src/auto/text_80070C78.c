@@ -13,7 +13,7 @@ typedef struct {
  Entry80070C78 e[3];
  u8 pad[0x218 - 0x100 - 8 - 3 * 0x14];
 } TableB80070C78;
-static TableA80070C78 lbl_803E7C98 = { { { 1 } } };
+TableA80070C78 lbl_803E7C98 = { { { 1 } } };
 static TableB80070C78 lbl_803E7D98 = { { { 1 } } };
 static V3_80070C78 lbl_803E7EB0 = { 1, 1, 1 };
 static V3_80070C78 lbl_803E7EBC = { 1, 1, 1 };
