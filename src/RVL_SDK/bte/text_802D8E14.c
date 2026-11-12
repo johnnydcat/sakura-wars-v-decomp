@@ -1659,7 +1659,7 @@ void fn_802DAEF0(s32 arg0) {
  for(i=0;i<lbl_804D8B74[0x4D];i++) fn_802E03D8(lbl_804D8B74+i*11,fn_802DB35C);
  }
  if(M2C_FIELD(lbl_804D8B74,u16 *,0x70)) {
- ((void (*)(s32,s32,s32,void (*)(s32),void *))fn_802D92DC)((s32)(lbl_804D8B74+0x54),0,M2C_FIELD(lbl_804D8B74,u16 *,0x70)*1000,(M2C_FIELD(lbl_804D8B74,void(**)(s32),0x5C)=fn_802DAEF0),lbl_804D8B74);
+ ((void (*)(s32,s32,s32,void (*)(s32),void *))fn_802D92DC)((s32)(lbl_804D8B74+0x54),0,M2C_FIELD(lbl_804D8B74,u16 *,0x70)*1000,fn_802DAEF0,lbl_804D8B74);
  }
 }
 #pragma scheduling reset
@@ -7520,8 +7520,8 @@ void fn_802E9950(void *arg0) {
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
  u32 handle;
- u8 status=arg0[0]; struct { u8 value; } b0; u32 hi;
- hi=arg0[2]<<8; b0.value=arg0[3];handle=arg0[1]+hi;
+ u8 status=arg0[0]; struct { u8 value; } lo; struct { u8 value; } b0; u32 hi;
+ hi=arg0[2]<<8; b0.value=arg0[3]; lo.value=arg0[1]; handle=lo.value+hi;
  M2C_FIELD(&spec,u8*,0)=b0.value;
  M2C_FIELD(&spec,u8*,1)=arg0[4];
  spec.words[1]=arg0[5]+(arg0[6]<<8)+(arg0[7]<<16)+(arg0[8]<<24);
@@ -9276,6 +9276,7 @@ fn_802E96E8(arg0);
 #pragma push
 #pragma global_optimizer on
 #pragma scheduling reset
+#pragma opt_loop_invariants off
 void fn_802EDCC4(BteCommandPacket *arg0,s32 arg1,s32 arg2,u8 *arg3) {
  void fn_802E96E8(void *);
  s32 opcode=arg1|0xFC00;
