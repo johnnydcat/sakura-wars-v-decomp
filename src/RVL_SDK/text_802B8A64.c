@@ -2516,7 +2516,6 @@ void fn_802BBA30(const u8 *rm) {
  OSRestoreInterrupts(enabled);
 }
 #pragma global_optimizer reset
-#pragma global_optimizer off
 #pragma push
 void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
@@ -6210,8 +6209,8 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
  void fn_802CC4E0(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
- u8 *strings=(u8*)lbl_804178C0;
  s32 index=(u8)arg0*4;
+ u8 *strings=(u8*)lbl_804178C0;
  u8 *p=*(u8**)((u8*)lbl_804A6CD0+index);
  s32 level;
  u32 high,word;
