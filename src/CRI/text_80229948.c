@@ -35193,20 +35193,19 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *fpsTab=(const s32*)(lbl_803D1C28+0x3c);
-s32 fps=fpsTab[index];
 s32 rate=lbl_803D1EE0[index];
-s32 doubled;
+s32 fps=fpsTab[index];
 s32 ticks;
 s32 remain,hours,minutes,seconds,frame,blocks;
 s32 frames;
 const s32 *table;
-doubled=rate*2;
-ticks=(s32)fn_80286634(time,doubled,90000000);
+ticks=(s32)fn_80286634(time,rate*2,90000000);
 frames=ticks>>1;
 frames-=offset;
 M2C_FIELD(out,s16*,0x1e)=ticks&1;
