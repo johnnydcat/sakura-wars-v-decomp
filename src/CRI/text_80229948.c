@@ -34860,6 +34860,7 @@ M2C_FIELD(state,s32*,8)=0xC0;return 0;
 #pragma pop
 #pragma push
 #pragma dont_inline off
+#pragma opt_lifetimes off
 s32 fn_80276504(void *self, s32 *input, s32 stream, s32 flags, s32 *status) {
 void fn_8027E608(s32,s32,s32);s32 fn_8027E748(s32,s32);
 s32 fn_80272BE8(s32,s32);s32 fn_8027AB18(void*,s32,s32);
