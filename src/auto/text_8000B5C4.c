@@ -24010,15 +24010,15 @@ void fn_8003CF78(void *arg0,s32 arg1,f32 dt) {
  extern const f32 lbl_80571234;
  f32 limit0,limit1;
  f32 vec[4]; u32 u0; f32 v0; u32 u1; f32 v1; u32 u2; f32 v2;
- f32 t; f32 one,zero;
+ f32 t,total;
  void *p; s32 i; u32 raw; u32 raw2; void *p2;
  if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
  t=M2C_FIELD(arg0,f32*,0x54)+dt;
  M2C_FIELD(arg0,f32*,0x50)=dt;
- v1=M2C_FIELD(arg0,f32*,0x58)+dt;
+ total=M2C_FIELD(arg0,f32*,0x58)+dt;
  p=M2C_FIELD(arg0,void**,0x2C);
  M2C_FIELD(arg0,f32*,0x54)=t;
- M2C_FIELD(arg0,f32*,0x58)=v1;
+ M2C_FIELD(arg0,f32*,0x58)=total;
  v0=M2C_FIELD(p,f32*,0x54); u0=__lwbrx(&v0,0);
  limit0=*(f32*)&u0;
  if(t>=limit0) {
