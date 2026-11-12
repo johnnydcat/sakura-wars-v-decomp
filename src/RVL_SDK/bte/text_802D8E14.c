@@ -5900,7 +5900,7 @@ void fn_802E505C(s32 arg0) {
     p = lbl_804D8ED8 + state * 0x22;
     if (arg0 == 0) {
         status = 4;
-        p[0x4EC] = 4;
+        p[0x4EC] = (u8)status;
     } else {
         status = 5;
     }
@@ -8707,21 +8707,19 @@ s32 fn_802EC820(BteCommandHeader *p,u32 a) {
 #pragma scheduling 750
 #pragma opt_lifetimes off
 #pragma scheduling 7400
-#pragma push
-#pragma global_optimizer on
+#pragma scheduling 745
 #pragma opt_lifetimes off
-#pragma scheduling 750
 u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
 void *fn_802D5BC0(s32);void fn_802E96E8(void*);
 u8 *pp;u16 len,off;u8 b0,b1,b2;s16 hi1;
 if(!p && !(p=fn_802D5BC0(2)))return 0;
 len=9;off=0;b0=5;b1=8;b2=6;hi1=arg1>>8;
-p->length=(u8*)p+17-((u8*)p+8);p->offset=off;pp=(u8*)p+8;
+p->length=len;p->offset=off;pp=(u8*)p+8;
 *pp++=b0;*pp++=b1;*pp++=b2;
 *pp++=arg1;*pp++=hi1;*pp++=arg2;*pp++=arg2>>8;*pp++=arg3;*pp++=arg3>>8;
 fn_802E96E8(p);return 1;}
 #pragma scheduling reset
-#pragma pop
+#pragma opt_lifetimes reset
 #pragma opt_lifetimes reset
 #pragma scheduling reset
 #pragma opt_lifetimes reset
@@ -11964,6 +11962,14 @@ lbl_804DBFA0[0]=0;
 #pragma opt_lifetimes off
 #pragma global_optimizer off
 #pragma global_optimizer off
+typedef struct BteLog802F442C {
+ u8 expected[0x24];
+ u8 badPsm[0x54];
+ u8 unknownType[0x18];
+ u8 shortLen[0x24];
+ u8 paramMismatch[0x2C];
+ u8 type2[0x1C4];
+} BteLog802F442C;
 void fn_802F442C(void *arg0) {
  M2C_UNK fn_802D5CB0(s32);
  M2C_UNK fn_802D60E0(void *,void *);
