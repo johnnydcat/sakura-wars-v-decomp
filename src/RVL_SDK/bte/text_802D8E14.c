@@ -6911,8 +6911,7 @@ void fn_802E82E8(void *arg0,u32 arg1) {
         }
         if(*(s32 *)(lbl_804D8ED8+0x194C) && !fn_8021864C(lbl_804D8ED8+0x1954,p+0x1C,6)) {
             fn_802D8E00(lbl_804D8ED8+0x193C);
-            *(s32 *)(lbl_804D8ED8+0x194C)=0;
-            memset(lbl_804D8ED8+0x1954,255,6);
+            memset(lbl_804D8ED8+0x1954, (*(s32 *)(lbl_804D8ED8+0x194C)=0, 255), 6);
             if(*(void **)(lbl_804D8ED8+0x191C))
                 (*(void (**)(void *,void *,void *,s32))(lbl_804D8ED8+0x191C))(p+0x1C,p+0x22,p+0x35,14);
         }
@@ -11319,6 +11318,7 @@ void fn_802F2FE8(u8 *arg0,BtePacket *packet) {
 #pragma scheduling 750
 
 #pragma push
+#pragma scheduling 601
 #pragma peephole off
 
 #pragma push
