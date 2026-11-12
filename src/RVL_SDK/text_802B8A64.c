@@ -12928,7 +12928,7 @@ if(!handled)fn_802D5CB0(message);
 }
 if(flags&0x10){
 base=lbl_804D89B0;
-fn_802D6CB0(base+0x40,1);flags&=~0x10;
+fn_802D6CB0(base+0x40,1);flags=flags&~0x10;
 while((timer=M2C_FIELD(base,void**,0x40))!=NULL && M2C_FIELD(timer,s32*,0xC)==0){
 idle=0;fn_802D6E30(base+0x40,timer);
 switch(M2C_FIELD(timer,u16*,0x14)){
@@ -12953,7 +12953,7 @@ timerIndex++;
 }
 }
 if(flags&4){while((message=fn_802D6030(2))!=NULL){idle=0;fn_802D91A0(message);}}
-if(flags&0x20){flags&=~0x20;fn_802D928C();}
+if(flags&0x20){flags=flags&~0x20;fn_802D928C();}
 if(flags&0x8000)break;
 }
 lbl_8056F6F4=1;
