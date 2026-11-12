@@ -15661,9 +15661,9 @@ OSRestoreInterrupts(level);
 }
 #pragma pop
 #pragma dont_inline off
-#pragma opt_propagation on
+#pragma opt_propagation off
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_803589D0(s32 result, void *arg1) {
     extern M2C_UNK Control_804EF140[100];
     extern const char ConfFileName_803D86F0[];
@@ -15671,7 +15671,7 @@ void fn_803589D0(s32 result, void *arg1) {
     extern u8 lbl_804F32E0[];
     extern u8 BgJobStatus_80570808, lbl_8057081D;
     SCControl *ctrl = (SCControl *)Control_804EF140;
-    u8 *job;
+    u8 *end;
 
     switch (M2C_FIELD(ctrl, u8 *, 0x158)) {
     case 0:
@@ -15753,16 +15753,16 @@ void fn_803589D0(s32 result, void *arg1) {
         FinishConfSave587B0();
         return;
     error:
-        job = (u8 *)Control_804EF140;
-        M2C_FIELD(job, s32 *, 0x188) = 2;
-        if (M2C_FIELD(job, u8 *, 0x159)) {
-            M2C_FIELD(job, u8 *, 0x158) = 9;
-            if (fn_80348000(job + 8, (s32)fn_803589D0, job + 0x94) == 0) {
+        end = (u8 *)Control_804EF140;
+        M2C_FIELD(end, s32 *, 0x188) = 2;
+        if (M2C_FIELD(end, u8 *, 0x159)) {
+            M2C_FIELD(end, u8 *, 0x158) = 9;
+            if (fn_80348000(end + 8, (s32)fn_803589D0, end + 0x94) == 0) {
                 return;
             }
         }
     case 9:
-        FinishConfSave587B0();
+        FinishConfSave587B0b();
         return;
     }
 }
