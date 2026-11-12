@@ -164,7 +164,7 @@ static inline void StopVoiceRamp(void *arg0) {
  obj=M2C_FIELD(arg0,void **,0);
  if(obj==NULL) OSRestoreInterrupts(inner);
  else {
- nv=M2C_FIELD(arg0,volatile u16 *,8) + M2C_FIELD(obj,s16 *,0x94)*0x60;
+ nv=M2C_FIELD(arg0,volatile u16 *,8) + (s32)M2C_FIELD(obj,s16 *,0x94)*0x60;
  dst=(u16 *)((u8 *)M2C_FIELD(arg0,void * volatile *,0) + 0x92);
  M2C_FIELD(arg0,volatile u16 *,8)=nv;
  *dst=M2C_FIELD(arg0,volatile u16 *,8);
