@@ -3112,6 +3112,7 @@ static u16 EventID_802DE3E0(s32 id, void *data, u8 *buf) {
     }
     return evt;
 }
+#pragma always_inline reset
 #pragma global_optimizer off
 void fn_802DE3E0(void *arg0, s32 arg1, void *arg2) {
     extern char lbl_8041B0D0[];
