@@ -9586,8 +9586,6 @@ off+=20; ++i;
 return M2C_FIELD(M2C_FIELD(arg0,u8**,8)+(count-1)*20,f32*,8);
 }
 #pragma global_optimizer reset
-#pragma push
-#pragma peephole off
 f32 fn_800B4E48(void *arg0, const void *arg1, f32 farg0) {
     extern const f32 lbl_80571DD4;
     extern const f32 lbl_80571DE0;
@@ -9596,7 +9594,6 @@ f32 fn_800B4E48(void *arg0, const void *arg1, f32 farg0) {
 
     temp_f4 = lbl_80571DD4 - farg0;
     return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * ((lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4)) * (temp_f1 = farg0))));
-#pragma pop
 }
 
 void *fn_800B4E80(void *arg0, s32 arg1) {
