@@ -2831,6 +2831,7 @@ extern "C" s32 fn_80150234(void *arg0) {
     Rec8014 *r2;
     register void *obj;
     Rec8014 *rec;
+    void *top;
 
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         var_r0 = 0;
@@ -2855,9 +2856,9 @@ extern "C" s32 fn_80150234(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F6C;
             fn_8016FB80(1);
             fn_8015351C(arg0, M2C_FIELD(lbl_8056FFBC, void **, 0x68));
-            obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(obj, u32 *, 0x454)) {
-                fn_8019C7D0(lbl_8056FF88, M2C_FIELD(obj, u32 *, 0x454), 0);
+            top = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(top, u32 *, 0x454)) {
+                fn_8019C7D0(lbl_8056FF88, M2C_FIELD(top, u32 *, 0x454), 0);
             }
             ((SoundIface *)((u8 *)arg0 + 0x34))->play(0x78);
         }
@@ -4087,10 +4088,11 @@ fn_801C8D28(unit);return (u8*)unit+0x150;
 #pragma cplusplus on
 #pragma push
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 extern "C" s32 fn_80152C04(s32 arg0) {
 extern void *lbl_8056FFBC; extern const f32 lbl_80572F7C;
-void *mgr,*list; s32 done; void *item,*obj,*child;
-u32 i,word,kindValue; struct {u32 v;} kind; struct {u32 v;} high; s32 ok;
+void *mgr,*list; s32 done; void *item,*obj;
+u32 i,word,kindValue; struct {u32 v;} kind; void *child; struct {u32 v;} high; s32 ok;
 mgr=fn_80166244(0);
 if(!M2C_FIELD(mgr,void**,0x4C)||!M2C_FIELD(mgr,s32*,0x50))list=0;
 else list=**(void***)((u8*)mgr+0x4C);
