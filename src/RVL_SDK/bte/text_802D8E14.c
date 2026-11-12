@@ -12869,7 +12869,6 @@ if(p[0] && M2C_FIELD(p,u16 *,0x28)!=0xFFFF) fn_802F35CC(M2C_FIELD(p,u16 *,0x28),
 }
 
 #pragma opt_propagation off
-#pragma scheduling 602
 s32 fn_802F6EAC(u8 *arg0) {
     s32 fn_802E60E4(void *);
     s32 fn_802DF1BC(void *,u8,s32);
@@ -12896,7 +12895,6 @@ s32 fn_802F6EAC(u8 *arg0) {
     }
     return fn_802F6FC4(arg0);
 }
-#pragma scheduling reset
 #pragma opt_propagation reset
 s32 fn_802F6FC4(u8 *arg0) {
  void fn_802D8D90(void *,s16,s32);
@@ -15274,19 +15272,24 @@ s32 fn_802FC0A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  void fn_802FBB48(void*,s32,void*);
  u8 *p,*addr;
  u8 *buffer;
+ u8 v;
  buffer=fn_802D5BC0(2);
  if(buffer) {
   M2C_FIELD(buffer,u16 *,4)=12;
   p=buffer+0x14;
   *p++=(arg2?2:0)|0x91;
   if(arg3==0) {
-   *p++=3;
-   *p++=((arg1<<2)&0x3FC)|3;
+   v=((arg1<<2)&0x3FC)|3;
+   p[0]=3;
+   p[1]=v;
+   p+=2;
    M2C_FIELD(buffer,u16 *,2)=3;
   } else {
    addr=(u8*)arg3;
-   *p++=0x11;
-   *p++=((arg1<<2)&0x3FC)|3;
+   v=((arg1<<2)&0x3FC)|3;
+   p[0]=0x11;
+   p[1]=v;
+   p+=2;
    *p++=addr[0];
    *p++=addr[1]|(addr[2]<<2)|(addr[3]<<3)|(addr[4]<<4);
    *p++=addr[5];
