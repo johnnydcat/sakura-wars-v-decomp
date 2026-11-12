@@ -43366,8 +43366,6 @@ s32 fn_80287828(void) {
     return 0x11;
 }
 
-extern u8 lbl_8048A038[];
-static inline Unk8048A038 *Addr8048A038(void) { return (Unk8048A038 *)lbl_8048A038; }
 #pragma push
 #pragma peephole off
 #pragma opt_common_subs off
