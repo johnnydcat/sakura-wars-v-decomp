@@ -9412,7 +9412,7 @@ if(tex->format==9){
 if(!(tex->flags&0x80)||height<64||width<128)fn_80398738((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
 else fn_803987C8((s32)src,data,width,height,fn_80398650);
 {u32 tiles=(width+7)>>3; s32 n=0;u32 y,x;
-for(y=0;y<height;y++){x=0;if(width){u32 row=y&3,group=y>>2;for(;x<width;x++,n++){u32 col=x&7,tile=x>>3;u32 pos=tile+group*tiles;pos<<=5;pos+=col+row*8;data[pos]=src[n];}}}}
+for(y=0;y<height;y++){x=0;if(width){u32 row=y&3,group=y>>2;for(;x<width;x++,n++){u32 col=x&7,tile=x>>3;s32 pos=tile+group*tiles;pos<<=5;pos+=col+row*8;data[pos]=src[n];}}}}
 }else if(tex->format==8){
 if(!(tex->flags&0x80)||height<128||width<128)fn_803988D0((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
 else fn_80398960((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
@@ -9422,7 +9422,7 @@ for(y=0;y<height;y++){x=0;if(width)for(;x<width;x++){u8 value=src[n++];u32 pos=(
 if(!(tex->flags&0x80)||height<64||width<64)fn_80398B74((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))fn_80398658);
 else fn_80398C00((s32)src,(s32)data,width,height,(M2C_UNK(*)(s32,s32,s32,s32))fn_80398658);
 {u32 tiles=(width+3)>>2; s32 n=0;u32 y,x;
-for(y=0;y<height;y++){x=0;if(width){u32 row=y&3,group=y>>2;for(;x<width;x++,n++){u32 col=x&3,tile=x>>2;u32 pos=tile+group*tiles;pos<<=5;pos+=col+row*4;((u16*)data)[pos]=((u16*)src)[n];}}}}
+for(y=0;y<height;y++){x=0;if(width){u32 row=y&3,group=y>>2;for(;x<width;x++,n++){u32 col=x&3,tile=x>>2;s32 pos=tile+group*tiles;pos<<=5;pos+=col+row*4;((u16*)data)[pos]=((u16*)src)[n];}}}}
 }else if(tex->format==6 && (tex->flags&0x80)){
 u8 *block;
 fn_80398B74((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))fn_803986D4);
@@ -11578,7 +11578,7 @@ void fn_8039D3AC(s32 arg0) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma opt_lifetimes off
 void fn_8039D3CC(s32 sel, f32 a, f32 b, f32 c, f32 d){
 s32 i;
