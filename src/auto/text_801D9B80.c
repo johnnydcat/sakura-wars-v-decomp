@@ -10,6 +10,14 @@ typedef struct { u8 prefix[0x218]; struct { u32 a,b; InitTriple action; } entrie
 extern InitData9B80 lbl_80407A80;
 extern u32 lbl_8044B848[];
 extern InitTriple lbl_803C9750;
+typedef struct { u32 id, ptr; InitTriple action; } InitRecord;
+typedef struct { u32 w[0x86]; } InitHead;
+InitHead lbl_80407A80_t = { { 1 } };
+static InitRecord lbl_80407C98[4] = { { { 1 } } };
+static u8 lbl_80407CE8_pad[0xD0] = { 1 };
+static InitTriple lbl_80407DB8 = { 1, 1, 1 };
+static InitTriple lbl_80407DC4 = { 1, 1, 1 };
+static InitTriple lbl_80407DD0 = { 1, 1, 1 };
 static inline u32 SwapInitTag(u32 tag) { return __lwbrx(&tag,0); }
 static inline void CopyInitTriple(InitTriple *dst, const InitTriple *src) { *dst = *src; }
 
