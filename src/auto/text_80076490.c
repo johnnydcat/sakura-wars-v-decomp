@@ -159,8 +159,7 @@ void fn_800766A0(void *arg0) {
         y0 = sp8;
         x1 = x0 + (sp1C / sp14);
         src = M2C_FIELD(arg0, s32 *, 0xB0);
-        tmp = src & 0xFF0000;
-        color.w = tmp;
+        color.w = src & 0xFF0000;
         y1 = y0 + (sp18 / sp10);
         z = lbl_80571878;
         alpha = (s32) M2C_FIELD(arg0, f32 *, 0x9C);
