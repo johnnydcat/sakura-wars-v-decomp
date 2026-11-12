@@ -7786,7 +7786,7 @@ extern RenderMode80313 lbl_80422418, lbl_80422490, lbl_804224CC, lbl_80422454;
 extern const u32 lbl_805753FC, lbl_80575400;
 #pragma global_optimizer off
 void __GXInitGX(void) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void fn_803127D0(void);
     void fn_803129B0(u32, u8 *);
     void fn_80312C00(s32, u32, u32);
