@@ -4148,6 +4148,15 @@ s32 fn_803629D8(void *arg0) {
     return 1;
 }
 
+static inline u32 ComposeTaskWord(Obj80362 *arg0, void *p, s32 arg1, s32 arg2) {
+    u32 mask = 0xFFFF;
+    u32 pair = mask & M2C_FIELD(arg0->unk120, u16 *, 0x42);
+    u32 word = M2C_FIELD(p, u32 *, 0);
+    word = word | (pair << 12);
+    word = word | (arg1 << 28);
+    word = word | ((arg2 & 15) << 8);
+    return word;
+}
 #pragma global_optimizer off
 #pragma cplusplus off
 #pragma use_lmw_stmw on
@@ -4159,7 +4168,7 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  struct Word { u32 value; } flags;
  u32 mask;
  void *child;
- u32 count, bits;
+ u32 bits;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
  p=(void*)(arg0->unk1A4+arg0->unk1B0*16);
  M2C_FIELD(p,s32*,4)=0;
@@ -4168,15 +4177,14 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_FIELD(p,s32*,12)=m;
  M2C_FIELD(p,s32*,8)=arg0->unk1A8+arg0->unk1B0*16;
  fn_8039E270(m,M2C_FIELD(arg0->unk190,s32*,0x1C));
- mask=0xFFFF;
- count=arg0->unk1B0;
- arg0->unk1B0=count+1;
+ arg0->unk1B0++;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  child=M2C_FIELD(p,void**,8);
  bits=M2C_FIELD(arg0->unk120,u32*,0x10);
  bits=M2C_FIELD(child,u32*,8)|bits;
  M2C_FIELD(child,u32*,8)=bits;
- flags.value=M2C_FIELD(arg0->unk120,u16*,0x42)&mask;
+ mask=0xFFFF;
+ flags.value=mask&M2C_FIELD(arg0->unk120,u16*,0x42);
  flags.value=M2C_FIELD(p,u32*,0)|(flags.value<<12);
  flags.value|=arg1<<28;
  M2C_FIELD(p,u32*,0)=flags.value|((arg2&15)<<8);
