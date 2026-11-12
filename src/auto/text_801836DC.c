@@ -10000,14 +10000,14 @@ extern "C" void fn_80197B48(void *arg0) {
     f32 matrix[12],matrix2[12];
     struct V4 direction,pos,next,cross,axis,local,axis2,local2;
     struct V4 tScale,tSub,tAdd,tDelta,tNeg,tNeg2;
-    s32 mode,roll,positive,pitch,yaw;
+    s32 mode,yaw,pitch,roll,positive;
     void *item;
     void *a;
     fn_803ABC60();
     if (M2C_FIELD(arg0, u32 *, 0x48) & 3) return;
     a = M2C_FIELD(arg0, void **, 0x4C);
     if (!(M2C_FIELD(a, u32 *, 0xA8) & 1)) return;
-    if (!((((s32 (*)(void *))(*(void ***)((u8 *)a + 0x10))[0x74 / 4])(a) && fn_801C128C(M2C_FIELD(arg0, void **, 0x4C)))
+    if (!(((*(s32 (**)(void *))((u8 *)*(void **)((u8 *)a + 0x10) + 0x74))(a) && fn_801C128C(M2C_FIELD(arg0, void **, 0x4C)))
           || fn_801887C4() || (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u32 *, 0xAC) & 0x400))) {
         fn_801BFC14((s32)M2C_FIELD(arg0, void **, 0x4C));
         return;
@@ -21077,6 +21077,7 @@ void fn_801ACEB4(void *arg0, void *arg1) {
 
 #pragma push
 #pragma opt_common_subs off
+#pragma scheduling 601
 s32 fn_801ACF80(void *arg0) {
  s32 fn_801C113C(void *);
  f32 fn_800B4758(s32);
@@ -22673,17 +22674,16 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
     void *temp_r29;
     u32 temp_r25_8;
     s32 var_r29;
-    s32 var_r22;
     s32 temp_r5;
     s32 temp_r3;
     s32 temp_r29_3;
+    s32 temp_r25;
     s32 temp_r25_2;
     s32 temp_r24_2;
     s32 temp_r24_8;
     s32 temp_r24_6;
     s32 temp_r24_5;
     s32 temp_r24_4;
-    s32 temp_r25;
     s32 temp_r24_13;
     s32 temp_r24_12;
     s32 temp_r24_10;
@@ -22695,7 +22695,6 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
     s32 temp_r23_4;
     s32 temp_r23_3;
     s32 temp_r23_2;
-    s32 temp_r22;
     s32 temp_r4;
     s32 temp_r29_2;
     s32 temp_r25_7;
@@ -22709,6 +22708,8 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
     s32 temp_r24_11;
     s32 temp_r23;
     s32 temp_r22_2;
+    s32 var_r22;
+    s32 temp_r22;
     f32 var_f31;
     f32 var_f30_4;
     f32 var_f30_3;
@@ -22741,6 +22742,7 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
     f32 temp_f0_3;
     f32 temp_f0_2;
     f32 temp_f0;
+    f32 temp_f2;
 
     temp_r3 = fn_8019F8C0((u8 *) arg0 + 0x34);
     temp_r5 = M2C_FIELD(arg2, s32 *, 0x94);
@@ -22788,7 +22790,8 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
             var_f1 = lbl_80573638;
         }
         temp_f0 = (var_f31 * (var_f30 * var_f29_2)) + var_f1;
-        var_f29 = temp_f0 * M2C_FIELD(M2C_FIELD(arg2, void **, 0x238), f32 *, 0x380);
+        temp_f2 = M2C_FIELD(M2C_FIELD(arg2, void **, 0x238), f32 *, 0x380);
+        var_f29 = temp_f2 * temp_f0;
         var_f29 = -var_f29;
         break;
     case 1:
@@ -22810,7 +22813,8 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
             var_f1_2 = lbl_80573638;
         }
         temp_f0 = (var_f31 * (var_f30_2 * var_f29)) + var_f1_2;
-        var_f29 = temp_f0 * M2C_FIELD(M2C_FIELD(arg2, void **, 0x238), f32 *, 0x384);
+        temp_f2 = M2C_FIELD(M2C_FIELD(arg2, void **, 0x238), f32 *, 0x384);
+        var_f29 = temp_f2 * temp_f0;
         var_f29 = -var_f29;
         break;
     case 2:
@@ -22913,7 +22917,8 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
             var_f1_5 = lbl_80573638;
         }
         temp_f0 = (var_f31 * (var_f29 * (var_f30_4 * var_f28))) + var_f1_5;
-        var_f29 = temp_f0 * M2C_FIELD(M2C_FIELD(arg2, void **, 0x238), f32 *, 0x388);
+        temp_f2 = M2C_FIELD(M2C_FIELD(arg2, void **, 0x238), f32 *, 0x388);
+        var_f29 = temp_f2 * temp_f0;
         var_f29 = -var_f29;
         break;
     }
@@ -23481,7 +23486,7 @@ struct V4 center,color,point,end,side,cross,diagonal1,diagonal2,vertex;
 struct V4 t1C0,t1B0,t1A0,t190,t180,t170,t160,t150,t140,t130,t120,t110;
 u32 tag;
 f32 opacity,distance,scale,offset,width,hitDistance;
-struct { u8 *p; } defaultHitS,defaultPlaneS;
+u8 *defaultHit,*defaultPlane;
 u32 count;
 void *matrix;
 void *object,*hit,*resource;
@@ -23537,7 +23542,7 @@ if((M2C_FIELD(arg0,volatile u32*,0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)
  if(!M2C_FIELD(arg0,s32*,0x218)){fn_80174E6C(query,-1);return;}
 }
 scale=M2C_FIELD(arg0,f32*,0x1A4)*(M2C_FIELD(M2C_FIELD(arg0,void**,0x238),f32*,0x398)*M2C_FIELD(arg0,f32*,0x194));
-i=0;if(count){matrix=(u8*)arg0+0x150;defaultHitS.p=lbl_8044AE5C;defaultPlaneS.p=lbl_803C3430;for(;i<count;i++){
+i=0;if(count){matrix=(u8*)arg0+0x150;defaultHit=lbl_8044AE5C;defaultPlane=lbl_803C3430;for(;i<count;i++){
  fn_801C8D28(arg0);
  if(!fn_800A8AD0(resource,&shape,i,matrix))continue;
  t1C0=V4_Add((struct V4*)&shape,(struct V4*)&shape.e);
@@ -23550,7 +23555,7 @@ i=0;if(count){matrix=(u8*)arg0+0x150;defaultHitS.p=lbl_8044AE5C;defaultPlaneS.p=
  if(M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  if(!(s8)lbl_8056FFF0){fn_80061720(lbl_8044AE5C);__register_global_object(lbl_8044AE5C,fn_80060C20,lbl_8044AE50);lbl_8056FFF0=1;}
  if(fn_80377A4C(ray,lbl_803C3430,lbl_8044AE5C)<lbl_80573684){
- hitDistance=fn_80377728(lbl_8044AE5C,&center);V4_CopyFloats((struct V4*)(defaultHitS.p+0x10),(struct V4*)(defaultPlaneS.p+0x10));M2C_FIELD(defaultHitS.p,f32*,0x24)=hitDistance;hit=defaultHitS.p;
+ hitDistance=fn_80377728(lbl_8044AE5C,&center);V4_CopyFloats((struct V4*)(defaultHit+0x10),(struct V4*)(defaultPlane+0x10));M2C_FIELD(defaultHit,f32*,0x24)=hitDistance;hit=defaultHit;
  }else hit=0;
  }else{
  V4_CopyFloats(&test[0],&ray[0]);t180=V4_Add(&ray[0],&ray[1]);V4_CopyFloats(&test[1],&t180);
@@ -26357,10 +26362,10 @@ void fn_801B8538(s32 arg0) {
     s32 cond;
     f32 f0, f1, f30, f31;
 
-    self = (void *) arg0;
-    if (M2C_FIELD(lbl_8056FFBC, void **, 0x68) != self) {
+    if (M2C_FIELD(lbl_8056FFBC, void **, 0x68) != (void *) arg0) {
         return;
     }
+    self = (void *) arg0;
     state = M2C_FIELD(self, s32 *, 0x3B4);
     if ((u32) (state - 2) <= 1) {
         goto blockA;
