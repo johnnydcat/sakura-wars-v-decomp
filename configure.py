@@ -534,7 +534,7 @@ config.libs = [
         "cflags": [*cflags_base, "-sdata 0", "-sdata2 0"],
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "HBM/text_80317BB0.c"),
+            Object(NonMatching, "HBM/text_80317BB0.c", mw_version="Wii/1.0RC1"),
             Object(NonMatching, "auto/text_80325100.c"),
             Object(NonMatching, "auto/text_80325114.c"),
             Object(NonMatching, "auto/text_8032B2B0.c"),
