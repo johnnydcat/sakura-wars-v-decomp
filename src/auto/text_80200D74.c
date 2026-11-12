@@ -1653,11 +1653,7 @@ s32 fn_80092B6C(u64);
 s32 fn_80092B34(u64);
 static inline f32 Menu_FrameDelta(void) {
     extern u32 lbl_8043B210[];
-    f32 frames;
-    f32 rate;
-    frames=(f32)lbl_8043B210[0];
-    rate=M2C_FIELD(lbl_8043B210,f32*,0x44);
-    return frames*rate;
+    return (f32)lbl_8043B210[0] * M2C_FIELD(lbl_8043B210,f32*,0x44);
 }
 static inline void Menu_Tick(f32 *timer) {
     f32 step=Menu_FrameDelta();
