@@ -9012,10 +9012,12 @@ void GXSetMisc(s32 arg0, u32 arg1) {
 
 void fn_80312F50(void) {
     extern GXDataPointer __GXData;
+    s32 flag;
     void fn_80313770(void);
     void fn_802D5380(void);
 
-    if (M2C_FIELD(__GXData, s32 *, 0x5FC) != 0) {
+    flag = M2C_FIELD(__GXData, s32 *, 0x5FC);
+    if (flag != 0) {
         fn_80313770();
     }
     *(volatile s32 *)0xCC008000 = 0;
@@ -11824,8 +11826,6 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-#pragma push
-#pragma opt_lifetimes off
 void fn_80317280(s32 arg0, s32 arg1) {
  extern GXDataPointer __GXData;
  u32 reg=0;
