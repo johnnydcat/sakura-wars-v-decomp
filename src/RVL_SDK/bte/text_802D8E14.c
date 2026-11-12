@@ -133,7 +133,7 @@ return 0;
 static inline u8 *BtmFindInquiryEntry3FE0c(u8 *base,void *address,u32 *index) {
 s32 fn_8021864C(void*,void*,s32);
 u8 *p=base+0x16e4;
-for(*index=0;*index<12;p+=28){if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;*index=*index+1;}
+for(*index=0;*index<12;(*index)++,p+=28)if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;
 return 0;
 }
 static inline u8 *BtmFindInquiryEntry3FE0d(u8 *base,void *address,u32 *index) {
@@ -1498,7 +1498,7 @@ void fn_802DA750(void) {
   fn_802DA5B0(M2C_FIELD(lbl_804D8AF8,s32*,4)+2);
   return;
  }
- M2C_FIELD(lbl_804D8AF8,s32*,8)=0;
+ M2C_FIELD((unsigned short)lbl_804D8AF8,s32*,8)=0;
  p=fn_802D5A20(0x110);
  if(p) {
   *p=0x207;
@@ -8499,11 +8499,11 @@ s32 fn_802EC0E4(BteHandleC0E4 a,s8 b){
 #pragma optimization_level 1
 s32 fn_802EC170(u8 *arg0,s32 arg1,s32 arg2,u32 arg3) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- u8 *p; u16 *h;u16 len,offset;
+ u8 *p; u16 *h;
  p=fn_802D5BC0(2);
  if((s32)p==0)return 0;
  h=(u16*)(p+2);
- len=13;offset=0;h[0]=len;h[1]=offset;
+ h[0]=13;h[1]=0;
  p[8]=0x19;p[9]=4;p[10]=10;
  p[11]=arg0[5];p[12]=arg0[4];p[13]=arg0[3];p[14]=arg0[2];p[15]=arg0[1];p[16]=arg0[0];
  p[17]=arg1;p[18]=arg2;p[19]=arg3;p[20]=arg3>>8;
