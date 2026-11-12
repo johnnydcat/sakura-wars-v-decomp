@@ -4648,7 +4648,7 @@ M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);s32 OSDisableInter
 WudCommand7200 peek,copy,cmd;u32 address;u16 size;
 u8 *base=lbl_80417498;s32 chan;u8 id;
 s32 level,inner;
-struct CB { s8 v; } count;
+struct CB { s8 v; } count, count2;
 s32 pos,end;
 id=M2C_FIELD(arg0,u8*,0x56);
 fn_802CC980((s32)(base+0x1d0),arg1?lbl_8056F65C:lbl_8056F664);
@@ -4683,14 +4683,14 @@ if(callback)callback(chan,-1);else{callback=M2C_FIELD(p,void(**)(s32,s32),0x9a8)
 queue_body:
 if(peek.callback)peek.callback(chan,-1);
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count.v=p[0x161]-p[0x160];if(count.v<0)count.v+=M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(inner);
-if(count.v==0)OSRestoreInterrupts(level);
+count2.v=p[0x161]-p[0x160];if(count2.v<0)count2.v+=M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(inner);
+if(count2.v==0)OSRestoreInterrupts(level);
 else{memset(M2C_FIELD(p,u8**,0x164)+(s8)p[0x160]*0x30,0,0x30);
 pos=(s8)p[0x160];end=M2C_FIELD(p,s32*,0x168)-1;p[0x160]=pos==end?0:pos+1;OSRestoreInterrupts(level);}
 queue_test:
 level=OSDisableInterrupts();
 count.v=p[0x161]-p[0x160];if(count.v<0)count.v+=M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(level);
-if(count.v==0)available=0;else{level=OSDisableInterrupts();memcpy(&peek,M2C_FIELD(p,u8**,0x164)+(s8)p[0x160]*0x30,0x30);OSRestoreInterrupts(level);available=1;}
+if(count.v==0)available=0;else{pos=OSDisableInterrupts();memcpy(&peek,M2C_FIELD(p,u8**,0x164)+(s8)p[0x160]*0x30,0x30);OSRestoreInterrupts(pos);available=1;}
 if(available)goto queue_body;
 }
 fn_802CC980((s32)(base+0x1f8));
