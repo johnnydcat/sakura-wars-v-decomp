@@ -9319,9 +9319,6 @@ base+=width*64;
 }
 
 #pragma opt_strength_reduction off
-#pragma push
-#pragma opt_common_subs on
-#pragma global_optimizer on
 s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 {
   void fn_8039EBFC();
