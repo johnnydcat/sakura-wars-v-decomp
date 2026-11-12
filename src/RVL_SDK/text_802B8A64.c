@@ -608,7 +608,7 @@ static inline u8 *WudGetDev802C(u32 i) {
     OSRestoreInterrupts(level);
     return dev;
 }
-static inline u8 *WudBase802C(void) {
+static inline void *WudBase802C(void) {
     return lbl_804AA480;
 }
 static inline u8 *WudGetDev802COfs(u32 i, s32 ofs) {
@@ -2986,11 +2986,11 @@ s32 fn_802BCF60(u8 arg0,u8 *arg1,s32 arg2) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 extern u32 lbl_8056F618;
 extern s32 lbl_805702F0;
-struct { u8 value; } data;
-struct { s32 value; } i;
 s32 level;
 s32 count;
 u8 *p;
+struct { u8 value; } data;
+struct { s32 value; } i;
 p=arg1;count=arg2;
 if(lbl_805702F0==0){lbl_8056F618=1;lbl_805702F0=1;}
 level=OSDisableInterrupts();
@@ -3486,7 +3486,6 @@ void fn_802BEBD0(void) {
 #pragma opt_propagation off
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
-#pragma peephole off
     extern u32 lbl_804A6778[];
     extern s32 lbl_80570314;
     u8 buf[28];
@@ -3496,18 +3495,18 @@ s32 fn_802BECB0(void) {
     u8 *p = buf;
     s32 n;
     u32 crc;
-    u32 x0=v[0];
-    u32 x1=v[3];
-    u32 x2=v[6];
-    u32 x3=v[9];
-    u32 x4=v[1];
-    u32 x5=v[4];
-    u32 x6=v[7];
-    u32 x7=v[10];
-    u32 x8=v[2];
-    u32 x9=v[5];
-    u32 x10=v[8];
-    u32 x11=v[11];
+    u16 x0=v[0];
+    u16 x1=v[3];
+    u16 x2=v[6];
+    u16 x3=v[9];
+    u16 x4=v[1];
+    u16 x5=v[4];
+    u16 x6=v[7];
+    u16 x7=v[10];
+    u16 x8=v[2];
+    u16 x9=v[5];
+    u16 x10=v[8];
+    u16 x11=v[11];
     buf[0] = (x0 >> 8) & 0xFF; buf[1] = x0 & 0xFF;
     buf[2] = (x1 >> 8) & 0xFF; buf[3] = x1 & 0xFF;
     buf[4] = (x2 >> 8) & 0xFF; buf[5] = x2 & 0xFF;
@@ -3533,7 +3532,6 @@ s32 fn_802BECB0(void) {
         crc = (crc >> 8) ^ base[(u8)crc ^ *p++];
     }
     return crc ^ -1;
-#pragma peephole reset
 }
 #pragma pop
 #pragma fp_contract off
@@ -4533,9 +4531,8 @@ s32 level,inner;
 u8 *p=lbl_804A6CD0[arg0];
 s32 address;
 u8 mask;
-s8 count0,count1,count2,count3;
 s32 levelLast;
-s8 countLast;
+s8 count0,countLast,count1,count2,count3;
 s32 pos,end,diff,equal;
 if(arg1==-1)return;
 level=OSDisableInterrupts();
@@ -4550,7 +4547,7 @@ fn_802C6C10(p+0x160,0,p[0x98E],(s32)fn_802C1BC0);
 cmd0.length=1;cmd0.data[0]=0;cmd0.command=0x1A;cmd0.callback=fn_802C1BC0;
 copy0=cmd0;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count0=p[0x161]-p[0x160];if(count0<0)count0+=M2C_FIELD(p,s32*,0x168);
+count0=p[0x161]-p[0x160];if(count0<0)count0=count0+M2C_FIELD(p,s32*,0x168);
 OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count0){OSRestoreInterrupts(level);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
@@ -4561,7 +4558,7 @@ OSRestoreInterrupts(level);}
 cmd1.data[0]=(mask<<4)&0xF0;cmd1.length=1;cmd1.command=0x11;cmd1.callback=fn_802C1BC0;
 copy1=cmd1;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count1=p[0x161]-p[0x160];if(count1<0)count1+=M2C_FIELD(p,s32*,0x168);
+count1=p[0x161]-p[0x160];if(count1<0)count1=count1+M2C_FIELD(p,s32*,0x168);
 OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count1){OSRestoreInterrupts(level);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
@@ -4574,7 +4571,7 @@ memcpy(cmd2.data,&address2,4);memcpy(cmd2.data+4,&size2,2);
 cmd2.size=size2;cmd2.buffer=(s32)(p+0x934);cmd2.address=address2;
 copy2=cmd2;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count2=p[0x161]-p[0x160];if(count2<0)count2+=M2C_FIELD(p,s32*,0x168);
+count2=p[0x161]-p[0x160];if(count2<0)count2=count2+M2C_FIELD(p,s32*,0x168);
 OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count2){OSRestoreInterrupts(level);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
@@ -4587,7 +4584,7 @@ memcpy(cmd3.data,&address3,4);memcpy(cmd3.data+4,&size3,2);
 cmd3.size=size3;cmd3.buffer=(s32)(p+0x934);cmd3.address=address3;
 copy3=cmd3;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count3=p[0x161]-p[0x160];if(count3<0)count3+=M2C_FIELD(p,s32*,0x168);
+count3=p[0x161]-p[0x160];if(count3<0)count3=count3+M2C_FIELD(p,s32*,0x168);
 OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count3){OSRestoreInterrupts(level);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
@@ -4600,7 +4597,7 @@ memcpy(cmd4.data,&address4,4);memcpy(cmd4.data+4,&size4,2);
 cmd4.size=size4;cmd4.buffer=(s32)(p+0x934);cmd4.address=address4;
 copy4=cmd4;
 levelLast=OSDisableInterrupts();inner=OSDisableInterrupts();
-countLast=p[0x161]-p[0x160];if(countLast<0)countLast+=M2C_FIELD(p,s32*,0x168);
+countLast=p[0x161]-p[0x160];if(countLast<0)countLast=countLast+M2C_FIELD(p,s32*,0x168);
 OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)countLast){OSRestoreInterrupts(levelLast);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
@@ -4611,7 +4608,7 @@ OSRestoreInterrupts(levelLast);}
 cmd5.command=0x15;cmd5.length=1;cmd5.data[0]=0;cmd5.callback=0;cmd5.unk28=0;
 copy5=cmd5;
 levelLast=OSDisableInterrupts();inner=OSDisableInterrupts();
-countLast=p[0x161]-p[0x160];if(countLast<0)countLast+=M2C_FIELD(p,s32*,0x168);
+countLast=p[0x161]-p[0x160];if(countLast<0)countLast=countLast+M2C_FIELD(p,s32*,0x168);
 OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)countLast){OSRestoreInterrupts(levelLast);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
@@ -7019,19 +7016,19 @@ void fn_802CB6F0(s32 arg0) {
     off.value = idx * 6;
 
     key = seed;
-    s = tbl.value + 0x30;
+    s = (u8 *)(u32)(tbl.value + 0x30);
     for (i = 0; i < 10; i++) {
         key = (u32)(lbl_805703A1 + key * lbl_805703A2) % 255;
         buf[i] = s[key];
     }
     lbl_805703A3 = key;
-    k = tbl.value;
-    t = k + off.value;
+    k = (u8 *)(u32)tbl.value;
+    t = (u8 *)(u32)(k + off.value);
 
     fn_802CC980((s32)(tbl.value + 0x1260), k[off.value], t[1], t[2], t[3], t[4], t[5]);
     fn_802CC980((s32)(tbl.value + 0x127c), buf[0], buf[1], buf[2], buf[3], buf[4],
                 buf[5], buf[6], buf[7], buf[8], buf[9]);
-    sb.value = tbl.value + 0x30;
+    sb.value = (u8 *)(u32)(tbl.value + 0x30);
     fn_802CC980((s32)(tbl.value + 0x12a4), sb.value[buf[0]], sb.value[buf[1]], sb.value[buf[2]], sb.value[buf[3]],
                 sb.value[buf[4]], sb.value[buf[5]], sb.value[buf[6]], sb.value[buf[7]], sb.value[buf[8]], sb.value[buf[9]]);
 
@@ -8992,13 +8989,13 @@ void fn_802D0650(s32 arg0) {
  void fn_802D0620(void);
  extern u8 lbl_80419158[];
  extern u8 lbl_805703C5,lbl_805703C6;
- u8 *base=lbl_80419158;
+ BteCfgS_802D0650 *cfg=(BteCfgS_802D0650*)lbl_80419158;
  u8 msg[0x100];
  s32 n;
  u8 count;
  s32 bytes;
  if((((u8)lbl_805703C6==(u8)lbl_805703C5)&&(arg0!=0))||(arg0==0)) {
-  fn_802D33E0((s32)(base+0x8B0));
+  fn_802D33E0((s32)((u8*)cfg+0x8B0));
   fn_802E1240(fn_802D0620);
   return;
  }
@@ -9007,9 +9004,9 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- memcpy(msg+1,base+0x1A4+(u8)lbl_805703C5*0xD+1,bytes);
+ memcpy(msg+1,cfg->rec[(u8)lbl_805703C5].s,bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
- fn_802D33E0((s32)(base+0x8C0));
+ fn_802D33E0((s32)((u8*)cfg+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
 }
 #pragma pop
@@ -10844,6 +10841,9 @@ s32 fn_802D4630(void *arg0) {
 #pragma fp_contract off
 void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
     extern const f32 lbl_80575350;
+    s32 samp;
+    u32 ch;
+    s32 zero;
     s32 *input[3];
     f32 outBuf[3];
     f32 outTmp[3];
@@ -10851,15 +10851,12 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
     ReverbHiExpBus busOut;
     f32 inSample, early, preOut, fused, tmp, out, lpfIn;
     f32 lpf, lpfInv, allpassCoef, fusedGain, crosstalk;
-    s32 samp;
-    u32 ch;
-    struct { s32 v; } zero;
 
     if (rv->active != 0) {
         rv->active &= ~2;
         return;
     }
-    zero.v = 0;
+    zero = 0;
     input[0] = bufferUpdate->left;
     input[1] = bufferUpdate->right;
     input[2] = bufferUpdate->surround;
@@ -10927,7 +10924,7 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
             rv->lastAllpassLine[ch][rv->lastAllpassPos[ch]] = out;
             outTmp[ch] = tmp - out * allpassCoef;
             if (++rv->lastAllpassPos[ch] >= rv->lastAllpassLength[ch]) {
-                rv->lastAllpassPos[ch] = zero.v;
+                rv->lastAllpassPos[ch] = zero;
             }
             outTmp[ch] = outTmp[ch] * fusedGain + early;
         }
@@ -10946,17 +10943,17 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
             *busOut.surround++ = (s32)(outBuf[2] * rv->sendGain);
         }
 
-        if (++rv->earlyPos[0] >= rv->earlyLength) rv->earlyPos[0] = zero.v;
-        if (++rv->earlyPos[1] >= rv->earlyLength) rv->earlyPos[1] = zero.v;
-        if (++rv->earlyPos[2] >= rv->earlyLength) rv->earlyPos[2] = zero.v;
+        if (++rv->earlyPos[0] >= rv->earlyLength) rv->earlyPos[0] = zero;
+        if (++rv->earlyPos[1] >= rv->earlyLength) rv->earlyPos[1] = zero;
+        if (++rv->earlyPos[2] >= rv->earlyLength) rv->earlyPos[2] = zero;
         if (rv->preDelayLength != 0) {
-            if (++rv->preDelayPos >= rv->preDelayLength) rv->preDelayPos = zero.v;
+            if (++rv->preDelayPos >= rv->preDelayLength) rv->preDelayPos = zero;
         }
-        if (++rv->combPos[0] >= rv->combLength[0]) rv->combPos[0] = zero.v;
-        if (++rv->combPos[1] >= rv->combLength[1]) rv->combPos[1] = zero.v;
-        if (++rv->combPos[2] >= rv->combLength[2]) rv->combPos[2] = zero.v;
-        if (++rv->allpassPos[0] >= rv->allpassLength[0]) rv->allpassPos[0] = zero.v;
-        if (++rv->allpassPos[1] >= rv->allpassLength[1]) rv->allpassPos[1] = zero.v;
+        if (++rv->combPos[0] >= rv->combLength[0]) rv->combPos[0] = zero;
+        if (++rv->combPos[1] >= rv->combLength[1]) rv->combPos[1] = zero;
+        if (++rv->combPos[2] >= rv->combLength[2]) rv->combPos[2] = zero;
+        if (++rv->allpassPos[0] >= rv->allpassLength[0]) rv->allpassPos[0] = zero;
+        if (++rv->allpassPos[1] >= rv->allpassLength[1]) rv->allpassPos[1] = zero;
     }
 }
 s32 fn_802D4BC0(void *arg0) {
@@ -11040,8 +11037,7 @@ void fn_802D4E70(void *arg0) {
 s32 fn_802D4F90(void *arg0) {
 u32 mode = M2C_FIELD(arg0,u32*,0x110);
 f32 delay;
-u8 *base=lbl_8041A650;
-u8 *delayTable;
+u8 *const base=lbl_8041A650;
 f32 gain;
 struct {u8 *p;} filterTable;
 u8 *p;
@@ -11052,6 +11048,7 @@ f32 *f;
 u32 *t;
 u8 *tailBase;
 u8 *gainTable;
+u8 *delayTable;
 u32 filterIndex;
 u32 sample;
 f32 damping, mix;
@@ -11068,7 +11065,7 @@ if(M2C_FIELD(arg0,f32*,308)<lbl_80575344 || M2C_FIELD(arg0,f32*,308)>lbl_8057534
 if(M2C_FIELD(arg0,f32*,320)<lbl_80575344 || M2C_FIELD(arg0,f32*,320)>lbl_80575348) return 0;
 if(M2C_FIELD(arg0,f32*,324)<lbl_80575344 || M2C_FIELD(arg0,f32*,324)>lbl_80575348) return 0;
 gain=M2C_FIELD(arg0,f32*,0x130);
-delayTable=base;
+delayTable=(u8*)base;
 t=(u32*)(delayTable+mode*12);
 gainTable=base+0x60;
 f=(f32*)(gainTable+mode*12);
