@@ -15420,6 +15420,8 @@ void fn_802FC898(void *arg0, void *arg1)
   u8 cr;
   u8 ea;
   u8 dlci;
+  u16 off2;
+  u16 sz2;
   len = M2C_FIELD(arg1, u16 *, 2);
   p = ((u8 *) arg1) + (M2C_FIELD(arg1, u16 *, 4));
   g[3] = (M2C_FIELD(p, volatile u8 *, 8)) & 1;
