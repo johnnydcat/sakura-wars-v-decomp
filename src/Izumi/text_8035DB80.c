@@ -4546,6 +4546,7 @@ if(!less) j--;
 if(low<j) fn_803634F0(arg0,low,j);
 if(i<high) fn_803634F0(arg0,i,high);
 }
+#pragma use_lmw_stmw reset
 
 void fn_8036365C(s32 arg0, s32 arg1) {
     
