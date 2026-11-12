@@ -9266,6 +9266,7 @@ fn_802E96E8(p); }return 1;
 #pragma scheduling reset
 
 #pragma push
+typedef struct BtMask802ED814 { u8 b[10]; } BtMask802ED814;
 u8 fn_802ED814(u8 lo, u8 hi) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -12306,7 +12307,8 @@ void fn_802F541C(void *arg) {
     fn_802F3C40(count, lbl_804DBFA0);
     cb = M2C_FIELD(arg0, void (**)(s32), 0x54);
     if (cb != 0) {
-        M2C_FIELD(arg0, void **, 0x54) = 0;
+        M2C_FIELD(arg0, u16 *, 0x54) = 0;
+        M2C_FIELD(arg0, u16 *, 0x56) = 0;
         cb(1);
     }
 }
@@ -15948,8 +15950,7 @@ fn_802F19A4(M2C_FIELD(arg0,u16 *,0x68),p);
 }
 }
 #pragma global_optimizer reset
-#pragma push
-#pragma opt_common_subs off
+#pragma scheduling 7400
 SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, SdpInitCount arg4, s32 arg5) {
  s32 memset(void*,s32,s32);
  void fn_802D8800();
@@ -15980,7 +15981,7 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
  M2C_FIELD(arg0,u16*,0x4c) = arg4;
  return 1;
 }
-#pragma pop
+#pragma scheduling reset
 
 #pragma opt_common_subs reset
 
@@ -18115,8 +18116,8 @@ void fn_802E77F0(u16 handle, u32 status)
                 } else {
                     old = dev2[0x7F];
                     if (old != 5) {
-                        dev2[0x7F] = 5;
                         mode = (u8)saved;
+                        dev2[0x7F] = 5;
                         if (fn_802EB944(handle, mode) == FALSE)
                             dev2[0x7F] = old;
                     }
