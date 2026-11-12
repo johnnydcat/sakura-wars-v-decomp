@@ -9035,15 +9035,17 @@ s32 fn_802ED320(s32 arg0) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     void *p;
+    u16 zero;
     u16 *h;
 
     p = fn_802D5BC0(2);
     if (p == NULL) {
         return 0;
     }
+    zero = 0;
     h = (u16 *)((u8 *)p + 2);
     h[0] = 4;
-    h[1] = 0;
+    h[1] = zero;
     M2C_FIELD(p, u8 *, 8) = 0x22;
     M2C_FIELD(p, u8 *, 9) = 0xC;
     M2C_FIELD(p, u8 *, 0xA) = 1;
@@ -13991,11 +13993,14 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 }
 #pragma global_optimizer reset
 
+#pragma push
+#pragma dont_inline off
 static inline u16 BteL2capConnect802F95A8(u8 *obj, u8 *addr) {
     u16 fn_802F1310(s32, void *);
     M2C_FIELD(obj,u16*,0x6a)=0x29a;
     return fn_802F1310(3,addr);
 }
+#pragma pop
 #pragma scheduling 7400
 #pragma scheduling reset
 #pragma schedule_z off
