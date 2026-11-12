@@ -9468,7 +9468,7 @@ void fn_80313CA0(u32 arg0, u32 arg1, u32 arg2) {
 }
 
 void fn_80313CE0(u32 arg0) {
- extern void *__GXData;
+ extern GXDataPointer __GXData;
  void *gx;
  u32 v;
  v = (arg0 >> 1) & 1;
