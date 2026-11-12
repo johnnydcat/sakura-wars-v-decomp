@@ -274,6 +274,12 @@ static inline ListNode *FindByPriority(ListNode *end, s32 prio) {
     return it;
 }
 
+static inline void *ArchiveSectionStart(void **out, void *header) {
+    u32 offset = ((ArchiveHeader *) header)->unk10;
+    *out = NULL;
+    return (void *) (offset + (u32) header);
+}
+
 static inline s32 IsValidArchiveHeader(ArchiveHeader *header) {
     if (header->signature != 0x52574152) {
         return 0;
@@ -777,10 +783,10 @@ void fn_802ACA20(void *arg0) {
     void *colp;
     s32 off;
     void *slot;
+    u16 pitch;
     s32 j;
     struct { s32 n; } inner;
     f32 f31;
-    u16 pitch;
 
     if (M2C_FIELD(self, u8 *, 0x9D) == 0) {
         return;
@@ -2369,8 +2375,9 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
 void fn_802AFCB0(void **arg0, void *arg1) {
     s32 off = ((s32 *) arg1)[4];
     *arg0 = NULL;
-    if (off + (u32) arg1 != 0) {
-        *arg0 = (char *) (off + (u32) arg1) + 8;
+    arg1 = (void *) (off + (u32) arg1);
+    if (arg1 != NULL) {
+        *arg0 = (char *) arg1 + 8;
     }
 }
 #pragma scheduling reset
