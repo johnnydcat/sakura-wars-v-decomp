@@ -9418,7 +9418,6 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   DCFlushRange(M2C_FIELD(arg0, void **, 0xC), flushSize);
   return flushSize;
 }
-#pragma pop
 
 #pragma opt_strength_reduction on
 #pragma use_lmw_stmw on
