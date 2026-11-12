@@ -34860,7 +34860,6 @@ M2C_FIELD(state,s32*,8)=0xC0;return 0;
 #pragma pop
 #pragma push
 #pragma dont_inline off
-#pragma opt_lifetimes off
 s32 fn_80276504(void *self, s32 *input, s32 stream, s32 flags, s32 *status) {
 void fn_8027E608(s32,s32,s32);s32 fn_8027E748(s32,s32);
 s32 fn_80272BE8(s32,s32);s32 fn_8027AB18(void*,s32,s32);
@@ -34885,8 +34884,6 @@ void (*callback)(s32,s32,s32);
 s32 cbarg;
 s32 *base,*last,*latest;
 CriTimeRecord76504 *rec;
-u32 flagBits;
-flagBits=flags;
 state=M2C_FIELD(self,u8**,0x2068);decoder=M2C_FIELD(state,void**,0);packet=state+0x14;
 M2C_FIELD(self,s32*,0x3908)=0;
 fn_802581E4(decoder,M2C_FIELD(self,s32*,0x3904),M2C_FIELD(self,s32*,0x3900));
@@ -34908,7 +34905,7 @@ if(result)return result;
 if(*status==-2)return 0;
 *status=fn_80257EB0(decoder,packet);
 if(*status)return fn_80272BE8((s32)self,0xff000f05);
-feature=flagBits&0x40;
+feature=flags&0x40;
 if(feature&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4))){*status=-2;return 0;}
 mode=M2C_FIELD(packet,s32*,0x18);
 if(mode==1)M2C_FIELD(state,s32*,0xfc)=0;
@@ -34934,7 +34931,7 @@ if(M2C_FIELD(self,s32*,0x88)&&M2C_FIELD(self,s32*,0xf4)!=-1)codec=M2C_FIELD(self
 time=fn_80276C7C((u8*)self+0xd98,(u8*)other+0xa0,packet,&queue,changed,&outTime,codec);
 }
 M2C_FIELD(state,s64*,0x100)=outTime;
-if(!(flagBits&M2C_FIELD(state,s32*,8)))return 0;
+if(!(flags&M2C_FIELD(state,s32*,8)))return 0;
 fn_80276F54(self,packet,M2C_FIELD(state,s32*,0x98));
 changed=M2C_FIELD(state,s32*,0x98);
 enabled=fn_8027E748((s32)self,0x34);
