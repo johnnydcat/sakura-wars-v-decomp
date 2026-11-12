@@ -763,6 +763,58 @@ void fn_802AC980(void *arg0) {
     }
 }
 
+static inline void Apply80296460(u8 *self, s32 off, f32 vol) {
+    M2C_UNK fn_80296460(void *, f32, s32);
+    void *slot = self + off;
+    s32 n;
+
+    for (n = 0; n < M2C_FIELD(self, s32 *, 0x8C); n++) {
+        if (M2C_FIELD(slot, void **, 0xC) != 0) {
+            fn_80296460(M2C_FIELD(slot, void **, 0xC), vol, 0);
+        }
+        slot = (u8 *) slot + 0x10;
+    }
+}
+
+static inline void Apply80296750(u8 *self, s32 off, u16 pitch) {
+    M2C_UNK fn_80296750(void *, u16);
+    void *slot = self + off;
+    s32 n;
+
+    for (n = 0; n < M2C_FIELD(self, s32 *, 0x8C); n++) {
+        if (M2C_FIELD(slot, void **, 0xC) != 0) {
+            fn_80296750(M2C_FIELD(slot, void **, 0xC), pitch);
+        }
+        slot = (u8 *) slot + 0x10;
+    }
+}
+
+static inline void Apply802968E0(u8 *self, s32 off) {
+    M2C_UNK fn_802968E0(void *, u8, f32);
+    void *slot = self + off;
+    s32 n;
+
+    for (n = 0; n < M2C_FIELD(self, s32 *, 0x8C); n++) {
+        if (M2C_FIELD(slot, void **, 0xC) != 0) {
+            fn_802968E0(M2C_FIELD(slot, void **, 0xC), M2C_FIELD(self, u8 *, 0xA5), M2C_FIELD(self, f32 *, 0xB8));
+        }
+        slot = (u8 *) slot + 0x10;
+    }
+}
+
+static inline void Apply80296B10(u8 *self, s32 off) {
+    M2C_UNK fn_80296B10(void *, u8);
+    void *slot = self + off;
+    s32 n;
+
+    for (n = 0; n < M2C_FIELD(self, s32 *, 0x8C); n++) {
+        if (M2C_FIELD(slot, void **, 0xC) != 0) {
+            fn_80296B10(M2C_FIELD(slot, void **, 0xC), M2C_FIELD(self, u8 *, 0xA4));
+        }
+        slot = (u8 *) slot + 0x10;
+    }
+}
+
 #pragma push
 #pragma opt_propagation off
 void fn_802ACA20(void *arg0) {
@@ -780,7 +832,7 @@ void fn_802ACA20(void *arg0) {
     s32 j;
     struct { s32 n; } inner;
     f32 f31;
-    struct { u16 n; } tone;
+    u16 pitch;
 
     if (M2C_FIELD(self, u8 *, 0x9D) == 0) {
         return;
@@ -814,11 +866,11 @@ void fn_802ACA20(void *arg0) {
     if (M2C_FIELD(self, u16 *, 0xA2) & 0x20) {
         colp = self;
         for (j = 0, off = 0; j < M2C_FIELD(self, s32 *, 0x90); j++) {
-            tone.n = fn_802AFA50(M2C_FIELD(self, f32 *, 0xB4) + M2C_FIELD(colp, f32 *, 0x40));
+            pitch = fn_802AFA50(M2C_FIELD(self, f32 *, 0xB4) + M2C_FIELD(colp, f32 *, 0x40));
             slot = self + off;
             for (inner.n = 0; inner.n < M2C_FIELD(self, s32 *, 0x8C); inner.n++) {
                 if (M2C_FIELD(slot, void **, 0xC) != 0) {
-                    fn_80296750(M2C_FIELD(slot, void **, 0xC), tone.n);
+                    fn_80296750(M2C_FIELD(slot, void **, 0xC), pitch);
                 }
                 slot = (u8 *) slot + 0x10;
             }
@@ -1714,12 +1766,13 @@ void fn_802AE150(void *arg0, f32 *arg1, f32 *arg2, f32 farg0, f32 farg1) {
 void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     M2C_UNK fn_802939F0();
     s32 fn_80294240();
-    f32 send[4];
     f32 sendOut[4];
+    f32 send[4];
     struct { s32 type; u8 a; u8 b; } mode;
-    f32 x;
     f32 y;
+    f32 x;
     f32 v[6];
+    f32 subValue[1];
     f32 a0, a1, a2, a3;
     f32 L, R, center, front;
     f32 l0, r0, l1, r1, l2, r2;
@@ -1801,11 +1854,8 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
         front = fn_802AF9B0((s32 *) &mode, y);
         t = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - y);
     }
-    {
-        f32 s = fn_802AF870(lbl_805751AC);
-        center = lbl_80575190 * (L + R);
-        sub = s;
-    }
+    subValue[0] = fn_802AF870(lbl_805751AC);
+    center = lbl_80575190 * (L + R);
     switch (fn_80294240(fn_802939F0())) {
     case 0:
         l0 = a0 * L; r0 = a0 * R; v[5] = lbl_80575184;
@@ -1814,16 +1864,16 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
         v[2] = a3 * L; v[1] = a3 * R; v[0] = lbl_80575184;
         break;
     case 3:
-        l0 = r0 = a0 * center; v[5] = lbl_80575184;
-        l1 = r1 = a1 * center; v[4] = lbl_80575184;
-        l2 = r2 = a2 * center; v[3] = lbl_80575184;
-        v[2] = v[1] = a3 * center; v[0] = lbl_80575184;
+        r0 = l0 = a0 * center; v[5] = lbl_80575184;
+        r1 = l1 = a1 * center; v[4] = lbl_80575184;
+        r2 = l2 = a2 * center; v[3] = lbl_80575184;
+        v[1] = v[2] = a3 * center; v[0] = lbl_80575184;
         break;
     case 1:
-        l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (sub * t);
-        l1 = a1 * (L * front); r1 = a1 * (R * front); v[4] = a1 * (sub * t);
-        l2 = a2 * (L * front); r2 = a2 * (R * front); v[3] = a2 * (sub * t);
-        v[2] = a3 * (L * front); v[1] = a3 * (R * front); v[0] = a3 * (sub * t);
+        l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (subValue[0] * t);
+        l1 = a1 * (L * front); r1 = a1 * (R * front); v[4] = a1 * (subValue[0] * t);
+        l2 = a2 * (L * front); r2 = a2 * (R * front); v[3] = a2 * (subValue[0] * t);
+        v[2] = a3 * (L * front); v[1] = a3 * (R * front); v[0] = a3 * (subValue[0] * t);
         break;
     case 2:
         l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (L * t); v[2] = a0 * (R * t);
