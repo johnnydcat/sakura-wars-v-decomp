@@ -8332,19 +8332,19 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode(fn_8030FE40(fn_80348DF0(), (u8 *) arg4 + 0x9C, (u8 *) arg4 + 0xA0, (void *) fn_80348F90, arg4));
 }
 
-#pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
 void OSReport(const char *, ...);
 u32 path;
+u8 *p2, *p3;
 if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+arg0=(p2=(u8*)arg1+0xAC,p3=(u8*)arg1+0xB0,fn_8030FE40((void*)path,p2,p3,(void*)fn_80348F90,arg1));
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -8372,7 +8372,7 @@ M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(0),arg1);
 } else { OSReport(lbl_80427934,lbl_8042791C); M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(-117),arg1); }
 } else M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 }
-#pragma pop
+#pragma opt_propagation off
 s32 reserveFileDescriptor(void) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -15193,8 +15193,8 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     u32 count;
     u16 *tbl;
     u16 *ids;
-    u32 newTotal;
     u32 remaining;
+    u32 newTotal;
     u32 endOffset;
 
     if (arg0 >= lbl_80570814) {
@@ -15280,10 +15280,10 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     tbl = (u16 *) (base + ItemIDOffsetTblOffset_80570818);
     tbl[-(s32) arg0] = (u16) ((u8 *) last - base);
     newTotal = ItemNumTotal_80570810 + 1;
-    remaining=ItemRestSize_8057080C;
-    endOffset=last[0];
-    ItemRestSize_8057080C=remaining-(total+2);
-    last[1]=endOffset+total;
+    remaining = ItemRestSize_8057080C;
+    endOffset = last[0];
+    ItemRestSize_8057080C = remaining - (total + 2);
+    last[1] = endOffset + total;
     ItemNumTotal_80570810 = newTotal;
     M2C_FIELD(base, u16 *, 4) = (u16) newTotal;
     lbl_8057081D = 1;
@@ -15645,7 +15645,7 @@ OSRestoreInterrupts(level);
 #pragma dont_inline off
 #pragma opt_propagation off
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_803589D0(s32 result, void *arg1) {
     extern M2C_UNK Control_804EF140[100];
     extern const char ConfFileName_803D86F0[];
@@ -16336,38 +16336,19 @@ static SiXY_80435848 XYPAL_80435878[12] = {
 };
 static char SiSamplingRateMsg_804358A8[56] = "SISetSamplingRate: unknown TV format. Use default.";
 M2C_UNK SISetSamplingRate(s32 msec) {
-    extern s32 SamplingRate_80570830;
-    s32 OSDisableInterrupts();
-    M2C_UNK OSRestoreInterrupts(s32);
-    u32 VIGetTvFormat();
-    void OSReport(const char *, ...);
-    s32 SISetXY(s32, s32);
-    s32 level;
-    SiXY_80435848 *xy;
-    u32 rate = msec;
-
-    if (rate > 11) {
-        rate = 11;
-    }
-    level = OSDisableInterrupts();
-    SamplingRate_80570830 = rate;
-    switch (VIGetTvFormat()) {
-    case 0:
-    case 2:
-    case 5:
-        xy = XYNTSC_80435848;
-        break;
-    case 1:
-        xy = XYPAL_80435878;
-        break;
-    default:
-        OSReport(SiSamplingRateMsg_804358A8);
-        rate = 0;
-        xy = XYNTSC_80435848;
-        break;
-    }
-    SISetXY(((*(volatile u16 *)0xCC00206C & 1) + 1) * xy[rate].line, xy[rate].count);
-    OSRestoreInterrupts(level);
+extern s32 SamplingRate_80570830;
+s32 OSDisableInterrupts();M2C_UNK OSRestoreInterrupts(s32);
+u32 VIGetTvFormat();void OSReport(const char *,...);s32 SISetXY(s32,s32);
+s32 level;const SiXY_80435848 *xy;u32 rate=msec;
+if(rate>11)rate=11;
+level=OSDisableInterrupts();SamplingRate_80570830=rate;
+switch(VIGetTvFormat()) {
+case 0:case 2:case 5:xy=&XYNTSC_80435848[0];break;
+case 1:xy=&XYPAL_80435878[0];break;
+default:OSReport(SiSamplingRateMsg_804358A8);rate=0;xy=&XYNTSC_80435848[0];break;
+}
+SISetXY(((*(volatile u16*)0xCC00206C&1)+1)*xy[rate].line,xy[rate].count);
+OSRestoreInterrupts(level);
 }
 
 #pragma opt_strength_reduction on
@@ -16660,7 +16641,7 @@ void fn_8035AB20(void) {
  lbl_80570880=0; lbl_8057087C=0; lbl_80570878=0;
  lbl_80570874=0; lbl_80570870=0; lbl_8057086C=0;
  lbl_80570850=0; lbl_8057084C=1; lbl_80570848=2;
- for(i=0;i<288;i++) {*a++=0; *b++=0; *c++=0;}
+ for(i=0;i<288;i++,a++,b++,c++) {*a=0; *b=0; *c=0;}
  memset(&lbl_8057088C,0,3);
  memset(&lbl_80570888,0,3);
  memset(&lbl_80570884,0,3);
