@@ -106,6 +106,11 @@ void fn_802D8D90(void*,s16,s32);
 void (**slot)(void) = (void (**)(void))(timer + 0x10);
 fn_802D8D90(timer, event, (*slot = callback, timeout));
 }
+static inline void BteStateTimerStart(void *timer, void *ccb, u32 state, s32 timeout) {
+void fn_802D8D90(void*,s16,s32);
+M2C_FIELD(ccb,u32*,4)=state;
+fn_802D8D90(timer,3,timeout);
+}
 typedef s32 BteAttrId;
 u8 fn_802FE9A8(s32,BteAttrId,s32,s32,void*);
 extern u8 lbl_8041C814[];
@@ -10897,6 +10902,10 @@ void fn_802F2268(void *arg0, u32 arg1, const void *arg2) {
 #pragma scheduling 750
 #pragma scheduling 7400
 #pragma opt_store_scheduling on
+#pragma opt_lifetimes off
+#pragma scheduling 750
+#pragma opt_lifetimes reset
+#pragma opt_store_scheduling reset
 void fn_802F24AC(void *arg0,u32 arg1,void *arg2) {
 void fn_802F6854(void*);
 void fn_802F58C8(void*,s32,u32);
@@ -10907,7 +10916,6 @@ extern u8 lbl_8041DDC0[];
 void (*cb)(u32,s32);
 u32 evt;
 void *hdr;
-u8 *t;
 hdr=M2C_FIELD(arg0,void**,0x30);
 cb=(void (*)(u32,s32))M2C_FIELD(hdr,void**,0x18);
 evt=M2C_FIELD(arg0,u16*,0x14);
@@ -10919,10 +10927,9 @@ fn_802F6854(arg0);cb(evt,0);break;
 case 21:
 if(!arg2 || !M2C_FIELD(arg2,u16*,10)) {
 fn_802F58C8(arg0,0,0);
-t=(u8*)arg0+24;
 M2C_FIELD(arg0,u32*,4)=5;
-fn_802D8D90(t,3,30);
-} else {fn_802F58C8(arg0,M2C_FIELD(arg2,u16*,10),M2C_FIELD(arg2,u16*,12));t=(u8*)arg0+24;fn_802D8D90(t,3,120);}
+fn_802D8D90((u8*)arg0+24,3,30);
+} else {fn_802F58C8(arg0,M2C_FIELD(arg2,u16*,10),M2C_FIELD(arg2,u16*,12));fn_802D8D90((u8*)arg0+24,3,120);}
 break;
 case 22:
 fn_802F58C8(arg0,M2C_FIELD(arg2,u16*,10),M2C_FIELD(arg2,u16*,12));fn_802F6854(arg0);break;
@@ -10931,7 +10938,7 @@ fn_802F58C8(arg0,2,0);
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,lbl_8041DDC0,M2C_FIELD(arg0,u16*,0x14));
 fn_802F6854(arg0);cb(evt,0);break;
 case 19:fn_802D5CB0((s32)arg2);break;
-case 26:fn_802F6204(arg0);t=(u8*)arg0+24;M2C_FIELD(arg0,u32*,4)=7;fn_802D8D90(t,3,30);break;
+case 26:fn_802F6204(arg0);M2C_FIELD(arg0,u32*,4)=7;fn_802D8D90((u8*)arg0+24,3,30);break;
 case 4: return;
 case 5: return;
 case 6: return;
