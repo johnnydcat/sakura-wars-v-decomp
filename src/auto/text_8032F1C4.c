@@ -934,11 +934,6 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
 }
 #pragma pop
 
-struct Col { u8 r, g, b, a; };
-u8 lbl_804E73E0[1];
-struct Col lbl_804E73E4[1];
-TexKeyFields lbl_804E73E8;
-
 void fn_80330D20(s32 *arg0, s32 *arg1) {
     M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
     M2C_UNK fn_803127D0();
@@ -962,10 +957,10 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
     M2C_UNK fn_80316660(M2C_UNK, void *, f32, f32, f32, f32);
     M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     extern u8 lbl_804E73E0[];
-    extern struct Col lbl_804E73E4[];
+    extern TextColorBytes32F lbl_804E73E4[];
     s32 sp10;
     s32 spC;
-    struct Col sp8;
+    TextColorBytes32F sp8;
 
     if ((s8) lbl_804E73E0[0] == 0) {
         *(s32 *) lbl_804E73E4 = 0;
