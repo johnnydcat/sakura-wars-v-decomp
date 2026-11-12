@@ -16686,6 +16686,7 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
   fn_80300DD4(arg0,0);
  }
 }
+#pragma opt_common_subs off
 #pragma scheduling reset
 void fn_802FF950(ConnEntry *arg0, void *arg1, void *arg2) {
 void fn_80300DD4(ConnEntry*,u16);
