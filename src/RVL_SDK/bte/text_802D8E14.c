@@ -5736,7 +5736,7 @@ a=((volatile u16 *)arg0)[0];b=((volatile u16 *)arg0)[1];
 a=((volatile u16 *)arg0)[2];b=((volatile u16 *)arg0)[3];
 ((volatile u16 *)arg2)[2]=a;((volatile u16 *)arg2)[3]=b;
 ((volatile u16 *)arg2)[4]=((volatile u16 *)arg0)[4];
-((u8 *)arg2)[8]&=~0x10;
+((BteRangeFlags *)((u8 *)arg2 + 8))->special = 0;
 return (s32)arg2;
 }
 if (r9 & 0x10) {
@@ -5745,7 +5745,7 @@ a=((volatile u16 *)arg1)[0];b=((volatile u16 *)arg1)[1];
 a=((volatile u16 *)arg1)[2];b=((volatile u16 *)arg1)[3];
 ((volatile u16 *)arg2)[2]=a;((volatile u16 *)arg2)[3]=b;
 ((volatile u16 *)arg2)[4]=((volatile u16 *)arg1)[4];
-((u8 *)arg2)[8]&=~0x10;
+((BteRangeFlags *)((u8 *)arg2 + 8))->special = 0;
 return (s32)arg2;
 }
 switch ((s32)lbl_803D7E88[(u8)(r9 + (r8 - 1) * 3 - 1)]) {
