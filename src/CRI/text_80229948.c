@@ -15159,7 +15159,7 @@ void fn_80247580(void) {
     fn_80247514();
 }
 
-#pragma optimization_level 0
+#pragma optimization_level 4
 #pragma peephole on
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -15168,7 +15168,7 @@ extern const char *const lbl_803CE2DC;
 extern u8 lbl_80461350[];
 const char *version = lbl_803CE2DC;
 if (lbl_80461348[0] == 0) memset(lbl_80461350,0,0xE40);
-++lbl_80461348[0];
+++*lbl_80461348;
 }
 #pragma peephole reset
 #pragma optimization_level reset
@@ -26234,8 +26234,8 @@ s32 *fn_8025DD2C(s32 *arg0) {
 }
 #pragma pop
 void fn_8025DE08(void) {
-    extern void fn_8025A3F0();
     extern void fn_8025A8D0();
+    extern void fn_8025A3F0();
     extern void fn_8025AD5C();
     extern void fn_8025AF9C();
     extern void fn_8025F81C();
