@@ -5,17 +5,6 @@ typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ResetSelection8036888C(void *obj, s32 selection, f32 scale) {
-    M2C_FIELD(obj, s32 *, 0x214) = selection;
-    lbl_805709D8 = 0;
-    lbl_805709D4 = 0;
-    M2C_FIELD(obj, f32 *, 0x218) = scale;
-}
-#pragma pop
-
 
 #pragma push
 #pragma dont_inline off
