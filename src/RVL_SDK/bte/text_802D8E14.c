@@ -11516,6 +11516,8 @@ void fn_802F36F8(void *arg0) {
 }
 #pragma opt_lifetimes reset
 
+#pragma global_optimizer on
+#pragma opt_common_subs off
 s32 fn_802F386C(void *arg0,void *arg1){
 void fn_802D85C0(void *,s32);
 BteLink386C *link=(BteLink386C *)arg0;
