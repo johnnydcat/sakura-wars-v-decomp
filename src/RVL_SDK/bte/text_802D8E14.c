@@ -6121,17 +6121,14 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
 }
 #pragma opt_propagation reset
 
-#pragma dont_inline off
-#pragma auto_inline on
 static inline void ResetSyncSlot802E5A60(u8 *base, u16 handle) {
     *(u16 *)(base + 0x185E) = handle;
     *(u16 *)(base + 0x185C) = 0;
     *(u32 *)(base + 0x1864) = 0;
 }
-#pragma auto_inline reset
-#pragma dont_inline reset
 #pragma push
 #pragma opt_propagation off
+#pragma always_inline on
 s32 fn_802E5A60(u32 arg0) {
 u8 fn_802EB944(s32, BteArg944);
 u8 *base=lbl_804D8ED8+arg0*0x34;
