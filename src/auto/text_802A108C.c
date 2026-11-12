@@ -2213,6 +2213,7 @@ static inline void BteListFlush4D90(BteList4D90 *list, void *enter, void *leave)
     }}n++;bucket+=3;}while(n<128);
     fn_80215728(buckets,leave,12,128);fn_80351AB0((s32)list->lock);
 }
+#pragma pop
 
 #pragma push
 #pragma opt_loop_invariants off
