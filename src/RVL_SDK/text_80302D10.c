@@ -3218,10 +3218,11 @@ static inline BOOL IsImmCommand_80307B20(u32 cmd) {
     return FALSE;
 }
 #pragma global_optimizer off
+#pragma opt_lifetimes off
 #pragma dont_inline on
 void fn_80307B20(u32 arg0) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
     s32 OSGetTick(void);
     s64 __OSGetSystemTime(void);
     void *memcpy(void *, const void *, unsigned long);
@@ -3249,17 +3250,18 @@ void fn_80307B20(u32 arg0) {
     extern u32 lbl_804205B0[];
     extern void (*lbl_80570520)(s32, void *);
     u8 *base = __DVDTicketViewBuffer_804E1200;
-    M2C_UNK level;
     u8 *block;
     u32 command;
-    s32 cancelled;
-    u32 match;
+    BOOL cancelled;
+    BOOL match;
     s32 result;
 
-    level = OSDisableInterrupts();
+    {
+    s32 level = OSDisableInterrupts();
     if (lbl_805704A0 == 0) M2C_FIELD(__ErrorInfo, u32 *, 0x78) = arg0;
-    else M2C_FIELD(__ErrorInfo + (lbl_805704A0 - 1) * 0x14, u32 *, 0x28) = arg0;
+    else *(u32 *)((lbl_805704A0 - 1) * 0x14 + (__ErrorInfo + 0x28)) = arg0;
     OSRestoreInterrupts(level);
+    }
     if (arg0 == 0x10) { fn_80309DF0(0x1234568, (void (*)(s32, s32))fn_80304B20); return; }
     if (arg0 == 0x20) { fn_80309DF0(0x1234569, (void (*)(s32, s32))fn_80304B20); return; }
     if (*(volatile u32 *)&lbl_80570524 == 3 || *(volatile u32 *)&lbl_80570524 == 0xF) {
@@ -3380,7 +3382,7 @@ void fn_80307B20(u32 arg0) {
             } else {
                 u8 *info;
                 s32 tick, offset;
-                level = OSDisableInterrupts();
+                s32 level = OSDisableInterrupts();
                 if (lbl_805704A0 >= 5) lbl_805704A0 = 0;
                 info = __ErrorInfo;
                 M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = 0x10;
