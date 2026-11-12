@@ -2498,6 +2498,8 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
 }
 
 #pragma dont_inline off
+#pragma push
+#pragma opt_lifetimes off
 void fn_8038A7F0(void *arg0, void *arg1) {
     typedef struct { V4M pos; V4M nrm; f32 pad[3]; } TriVtx;
     s32 fn_80388CAC(s32);
@@ -2530,7 +2532,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     f32 s, c;
     s32 size;
     s32 j;
-    s32 n;
+    struct { s32 value; } n;
     s32 i;
     s32 outIdx;
     s32 k;
@@ -2540,15 +2542,15 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     s32 off;
     u8 *buf1;
     u8 *buf2;
-    s32 boff;
+    struct { s32 value; } boff;
     s32 cnt;
     u16 *ix;
     f32 *cfg;
     V4M *src;
 
-    n = M2C_FIELD(arg0, s32 *, 0x1C);
+    n.value = M2C_FIELD(arg0, s32 *, 0x1C);
     cnt = 0;
-    for (i = 0, off = 0; i < n - 2; i++, off += 2) {
+    for (i = 0, off = 0; i < n.value - 2; i++, off += 2) {
         ix = (u16 *)(M2C_FIELD(arg0, u8 **, 0x20) + off);
         tri[0] = ix[0];
         tri[1] = ix[1];
@@ -2575,10 +2577,19 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         col.w = lbl_80439BC8[3];
     }
     f29 = lbl_80575908;
-    boff = 0;
-    for (k = 0; k < 12; k++) {
-        ((s32 *)mtx)[k] = 0;
-    }
+    boff.value = 0;
+    ((s32 *)mtx)[0] = 0;
+    ((s32 *)mtx)[1] = 0;
+    ((s32 *)mtx)[5] = 0;
+    ((s32 *)mtx)[2] = 0;
+    ((s32 *)mtx)[9] = 0;
+    ((s32 *)mtx)[6] = 0;
+    ((s32 *)mtx)[8] = 0;
+    ((s32 *)mtx)[10] = 0;
+    ((s32 *)mtx)[3] = 0;
+    ((s32 *)mtx)[4] = 0;
+    ((s32 *)mtx)[7] = 0;
+    ((s32 *)mtx)[11] = 0;
     mtx[0] = c;
     mtx[1] = s * s;
     mtx[2] = c * s;
@@ -2587,13 +2598,19 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     mtx[8] = -s;
     mtx[9] = c * s;
     mtx[10] = c * c;
-    col2.x = f25 * (f29 * col.x * f25);
-    col2.y = f25 * (f29 * col.y * f25);
-    col2.z = f25 * (f29 * col.z * f25);
+    col2.x = f29 * col.x;
+    col2.x *= f25;
+    col2.x = f25 * col2.x;
+    col2.y = f29 * col.y;
+    col2.y *= f25;
+    col2.y = f25 * col2.y;
+    col2.z = f29 * col.z;
+    col2.z *= f25;
+    col2.z = f25 * col2.z;
     f30 = lbl_8057590C;
     outIdx = 0;
     f31 = lbl_805758E8;
-    for (i = 0, off = 0; i < n - 2; i++, off += 2) {
+    for (i = 0, off = 0; i < n.value - 2; i++, off += 2) {
         ix = (u16 *)(M2C_FIELD(arg0, u8 **, 0x20) + off);
         tri[0] = ix[0];
         tri[1] = ix[1];
@@ -2642,7 +2659,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         CP(tv[2].nrm, nrm);
         pv = tv;
         pt = tri;
-        pb = buf1 + boff;
+        pb = buf1 + boff.value;
         for (j = 0; j < 3; j++) {
             k = (outIdx + j) * 16;
             fn_8039E5C8((f32 *)(buf1 + k), (s32)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + *pt * 16, s32 *, 0xC) * 0x30, &pv->pos.x);
@@ -2653,7 +2670,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
             pb += 16;
         }
         outIdx += 3;
-        boff += 0x30;
+        boff.value += 0x30;
     }
     M2C_FIELD(arg0, s32 *, 0) = outIdx;
     M2C_FIELD(arg0, u8 **, 8) = buf1;
