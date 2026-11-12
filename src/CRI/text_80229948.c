@@ -7815,7 +7815,7 @@ s32 fn_80235B18(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x90);
 }
 
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 void fn_80235B20(void *arg0) {
     s32 count;
     s32 b;
@@ -24422,8 +24422,8 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     struct { s32 value; } n;
-    struct { s32 value; } ret;
     struct { s32 value; } found;
+    struct { s32 value; } ret;
     s32 size;
 
     self = (u8 *) arg0;
@@ -40005,8 +40005,8 @@ s32 fn_80280398(void *arg0) {
 void fn_80280434(s32 arg0, s32 *arg1, s32 *arg2) {
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_80477270[804];
-const f32 *constants=(const f32*)lbl_803D1EE0;
 union { f64 d; u32 w[2]; } b,a;
+const f32 *constants=(const f32*)lbl_803D1EE0;
 const f64 *bias=(const f64*)(lbl_803D1EE0+0x26);
 f32 temp_f2;
 a.w[0]=0x43300000;a.w[1]=(u32)M2C_FIELD(lbl_80477270,s32*,0x1A4)^0x80000000;
@@ -46055,6 +46055,7 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-103,a,b,997);
 return fn_8028CABC(arg0,arg1,(s32*)arg2);
 }
 
+#pragma opt_propagation off
 s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     extern s32 lbl_8057010C;
     extern u8 lbl_8048A910[], lbl_803D2B50[];
@@ -46076,7 +46077,6 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     s32 tmp;
     s32 dev;
     s32 flag;
-    s32 base;
     s32 v8, v10;
 
     if (fn_8028BF1C(arg0, 0) != 0) {
@@ -46184,8 +46184,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     }
     M2C_FIELD(obj, s32 *, 4) = M2C_FIELD(sp8, s32 *, 0x89C);
     memcpy(obj + 0x2C, sp8 + 0x838, 8);
-    base = M2C_FIELD(obj, s32 *, 4);
-    n = (M2C_FIELD(sp8, s32 *, 0x24) + 0x10) - base;
+    n = (M2C_FIELD(sp8, s32 *, 0x24) + 0x10) - M2C_FIELD(obj, s32 *, 4);
     node = (u8 *) M2C_FIELD(lbl_80570108, s32 *, 0x48);
     tmp = fn_8028F9B0(obj, n, 1, (s32 *) node);
     if (tmp != 1) {
