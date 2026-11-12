@@ -14663,7 +14663,12 @@ M2C_UNK fn_80245AB0(s32 arg0) {
 
 #pragma use_lmw_stmw on
 s32 fn_80245B40(void) {
-    return RunSlots(lbl_80460E38.slots[0], lbl_80460E38.running, lbl_80460E38.counts, 5);
+ s32 result; s32 i; struct HookSlot *slot; s32 (*fn)(s32); s32 arg;
+ result=0; slot=s_slots[5];
+ for(i=0;i<6;i++,slot++) { fn=slot->fn; arg=slot->arg;
+ if(fn!=NULL) {s_running[5]=1;result|=fn(arg);s_running[5]=0;}
+ }
+ s_counts[5]++;return result;
 }
 
 #pragma use_lmw_stmw on
