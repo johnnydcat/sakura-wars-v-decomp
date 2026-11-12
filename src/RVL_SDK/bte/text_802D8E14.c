@@ -8768,15 +8768,6 @@ fn_802E96E8(p);return 1;}
 #pragma opt_lifetimes reset
 #pragma scheduling reset
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void BteSetHdr958(BteCommandHeader *p, u16 len, u16 off) {
-    p->len = len;
-    p->offset = off;
-}
-#pragma pop
-
 #pragma scheduling 604
 #pragma opt_lifetimes off
 s32 fn_802EC958(void *arg0, u16 arg1) {
@@ -17493,7 +17484,7 @@ u8 *p;
 u8 *tbl;
 u32 rec;
 u8 *ret;
-u16 i,rem;
+u16 rem,i;
 s32 d;
 rec=(((u32)arg3[0]<<24)+((u32)arg3[1]<<16))+(arg3[3]+((u32)arg3[2]<<8));
 if((u32)(arg3+4)>(u32)arg4) { fn_80302124(arg0,arg1,2,0); return; }
@@ -17509,8 +17500,8 @@ d=(u16)((p[1]<<8)+p[2]);
 if((u32)d!=M2C_FIELD(arg0,u16*,0x476)) { fn_80302124(arg0,arg1,5,0); return; }
 goto block25;
 }
-M2C_FIELD(arg0,u16*,0x476)=0;
 out=(u8*)arg0+0x29;
+M2C_FIELD(arg0,u16*,0x476)=0;
 for(i=0;i<sp8[0];i++) {
 cur=(u8*)sp8+(u16)i*4;
 ret=fn_802FE774(tbl,M2C_FIELD(cur,u16*,2),M2C_FIELD(cur,u16*,4));
@@ -17524,8 +17515,8 @@ M2C_FIELD(cur,u16*,2)=M2C_FIELD(ret,u16*,8)+1;
 }
 d=out-((u8*)arg0+0x26);
 rem=(u16)d;
-M2C_FIELD(arg0,u16*,0x24)=d;
-if((u16)d>0xFF) {
+M2C_FIELD(arg0,u16*,0x24)=rem;
+if(rem>0xFF) {
 M2C_FIELD(arg0,u8*,0x26)=0x36;
 M2C_FIELD(arg0,u8*,0x27)=(u8)((rem-3)>>8);
 M2C_FIELD(arg0,u8*,0x28)=(u8)(rem-3);
@@ -17553,8 +17544,8 @@ cur[2]=(u8)(n>>8);
 cur[3]=(u8)n;
 cur+=4;
 memcpy(cur,(u8*)arg0+M2C_FIELD(arg0,u16*,0x476)+0x26,n);
-cur+=n;
 rem=M2C_FIELD(arg0,u16*,0x24)-n;
+cur+=n;
 M2C_FIELD(arg0,u16*,0x24)=rem;
 M2C_FIELD(arg0,u16*,0x476)=M2C_FIELD(arg0,u16*,0x476)+n;
 if(rem!=0) {
@@ -18280,7 +18271,9 @@ M2C_FIELD(p,u32*,4)=0;
 } else {
 p[0x76]|=6;
 if(p[0x7F]==2) {
-result=fn_802E8B20((p[0x7F]=0, p));
+u8 *q=&p[0];
+p[0x7F]=0;
+result=fn_802E8B20(q);
 if(result!=1 && M2C_FIELD(p,void(**)(void*,u32,u8),4)) {
 M2C_FIELD(p,void(**)(void*,u32,u8),4)(p+0x1C,M2C_FIELD(p,u32*,8),result);
 M2C_FIELD(p,u32*,4)=0;
