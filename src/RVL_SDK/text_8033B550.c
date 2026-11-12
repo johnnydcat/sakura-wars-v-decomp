@@ -17197,7 +17197,7 @@ s32 fn_8035BED0(void) {
  M2C_FIELD(lbl_804FA880,s64 *,16)=OSGetTime();
  M2C_FIELD(lbl_804FA880,s64 *,24)=OSGetTime();
  if(lbl_805708E4) ((void (*)(void))lbl_805708E4)();
- { u64 time=OSGetTime(); next=lbl_805708C0; M2C_FIELD(lbl_804FA880,s64 *,32)=time; }
+ { u64 time=OSGetTime(); u8 *base=(u8*)lbl_804FA880; next=lbl_805708C0; M2C_FIELD(base,s64 *,32)=time; }
  buffers[0]=(u8*)lbl_804FA8C0+next*2;
  buffers[1]=(u8*)buffers[0]+0x168;
  buffers[2]=(u8*)buffers[0]+0x2D0;
@@ -17208,10 +17208,10 @@ s32 fn_8035BED0(void) {
  lbl_805708C0=next;
  work=lbl_804FAE60;
  output=lbl_804FB160;
- fn_8035B420(work,output+lbl_805708F0*0x180,buffers);
- lbl_805708F0++;
- if(lbl_805708C8==1) lbl_805708F0%=3;
- else {lbl_805708F0&=1; fn_802D3480(output+lbl_805708F0*0x180,0x180);}
+ fn_8035B420(work,output+(*(volatile u32*)&lbl_805708F0)*0x180,buffers);
+ (*(volatile u32*)&lbl_805708F0)++;
+ if(lbl_805708C8==1) (*(volatile u32*)&lbl_805708F0)%=3;
+ else {(*(volatile u32*)&lbl_805708F0)&=1; fn_802D3480(output+(*(volatile u32*)&lbl_805708F0)*0x180,0x180);}
  M2C_FIELD(lbl_804FA880,s64 *,40)=OSGetTime();
  M2C_FIELD(lbl_804FA880,s32 *,48)=fn_8035CBC0();
  dest=fn_8035DB40();
