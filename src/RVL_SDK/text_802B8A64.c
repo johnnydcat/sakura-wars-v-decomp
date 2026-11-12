@@ -1538,9 +1538,9 @@ static inline u32 VIGetCurrentFieldEvenOdd(void) {
     extern void *lbl_805702B4;
     u32 vct, hct, nhalf, equ;
     void *timing;
-    VIGetCurrentDisplayPos(&hct, &vct);
+    VIGetCurrentDisplayPos(&vct, &hct);
     timing=lbl_805702B4;
-    nhalf = (hct - 1) / *(u16 *)((u8 *)timing + 0x1a) + ((vct - 1) << 1);
+    nhalf = (vct - 1) / *(u16 *)((u8 *)timing + 0x1a) + ((hct - 1) << 1);
     equ = *(u16 *)((u8 *)timing + 0x18);
     return ((u32)equ << __cntlzw(equ ^ nhalf)) >> 31;
 }
