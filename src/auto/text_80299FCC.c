@@ -3623,7 +3623,8 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#pragma opt_common_subs on
+#pragma opt_common_subs off
+static inline void *ZeroPtr802A00A0(s32 v) { return (void *)v; }
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 fn_802A7B20(void);
   M2C_UNK fn_803519D0(s32);
@@ -3634,13 +3635,12 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 offset;
   void *empty;
   void *slot, *channel;
-  void *busy;
-  s32 i;
+  s32 busy, i;
   void *p;
   fn_803519D0(fn_802A7B20()+0x354);
-  busy=NULL;
+  busy=0;
   i=0;
-  empty=busy;
+  empty=(void*)busy;
   offset=0;
   for(; i<16; i++, offset+=4) {
    slot=(void *)((u32)arg0+offset);
@@ -3658,9 +3658,9 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
      fn_80351AB0(fn_802A7B20()+0x354);
     }
    }
-   if(M2C_FIELD(channel,u8*,5)!=0) busy=(void*)1;
+   if(M2C_FIELD(channel,u8*,5)!=0) busy=1;
   }
-  if(busy==NULL) {fn_80351AB0(fn_802A7B20()+0x354);return 1;}
+  if(busy==0) {fn_80351AB0(fn_802A7B20()+0x354);return 1;}
   fn_80351AB0(fn_802A7B20()+0x354);
   return 0;
 }
