@@ -2799,7 +2799,7 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
-    f32 temp_f5;
+    register f32 temp_f5;
     register f32 temp_f3;
     unsigned long temp_r5;
     f32 temp_f4;
@@ -16538,6 +16538,7 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma peephole off
+#pragma scheduling 601
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
@@ -16549,6 +16550,7 @@ void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         fn_80384504(arg0, arg1, arg2, arg3, arg4);
     }
 }
+#pragma scheduling reset
 #pragma peephole reset
 
 #pragma use_lmw_stmw on
