@@ -8830,7 +8830,8 @@ void fn_802ECE0C(void *arg0,u32 count,s32 arg2,s32 arg3) {
 #pragma global_optimizer on
 #pragma optimization_level 4
 #pragma push
-#pragma scheduling 7450
+#pragma scheduling 604
+#pragma opt_store_scheduling on
 s32 fn_802ECFCC(u8 *a, u8 b) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -12337,12 +12338,14 @@ void fn_802F59A0(void *arg0,s16 arg1,s32 arg2,u16 arg3) {
 void *fn_802F5644(u16,s32,s32,s32);
 void fn_802F3974(void *,s32,void *);
 u8 *p;
+s16 a1=arg1;
+u16 a3=arg3;
 p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),8,3,arg2);
 if(p==0) {
 if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB44);
 } else {
-p[0x16]=arg1;p[0x17]=arg1>>8;p[0x14]=0;p[0x15]=0;
-p[0x18]=arg3;p[0x19]=arg3>>8;
+p[0x16]=a1;p[0x17]=a1>>8;p[0x14]=0;p[0x15]=0;
+p[0x18]=a3;p[0x19]=a3>>8;
 p[0x1a]=0;p[0x1b]=0;
 fn_802F3974(arg0,0,p);
 }
@@ -15094,21 +15097,26 @@ fn_802FD638(arg0,(s32)buffer);
 
 #pragma push
 #pragma global_optimizer on
+#pragma scheduling 604
 void fn_802FBA98(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
 M2C_UNK fn_802FD638(void*,s32);
 u8 *p,*buffer;
-u8 flag=1;
-u32 bits;
-if(M2C_FIELD(arg0,u8 *,0x6D)==0) flag=0;
-bits=(flag*2)&0xFE;
+u32 flag; s32 enabled; u32 address;
+enabled=1;
+if(M2C_FIELD(arg0,u8 *,0x6D)==0) enabled=0;
+flag=(enabled<<1)&0xFE;
 buffer=fn_802D5BC0(2);
 if(buffer) {
-p=buffer+0x11;
+p=(u8*)buffer+0x11;
 M2C_FIELD(buffer,u16 *,4)=9;
-p[0]=bits|1|((u8)arg1<<2);
-p[3]=fn_802FCEBC(3,p,p[1]=0x53);
+address=flag|1;
+address|=(arg1&255)<<2;
+p[0]=address;
+p[1]=0x53;
+p[2]=1;
+p[3]=((u8(*)(u16,u8*))fn_802FCEBC)(3,p);
 M2C_FIELD(buffer,u16 *,2)=4;
 fn_802FD638(arg0,(s32)buffer);
 }
@@ -15352,7 +15360,7 @@ u8 fn_802FC324(void *a,void *b,void *arg2) {
  u16 len=M2C_FIELD(arg2,u16 *,2);
  u8 uihDirection;
  u8 fcs; u8 direction;
- if(len<3U) { if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void *)0x90000,str+0,len); return 0x32; }
+ if(len<3U) { if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void *)0x90000,lbl_8041F7A8,len); return 0x32; }
  ea=*p&1; arg1[2]=(*p&2)>>1; arg1[0]=*p++>>2;
  if(!ea) arg1[0]=(u8)(arg1[0]+(*p++<<6));
  arg1[1]=*p&~0x10; arg1[4]=(*p++&0x10)>>4;
