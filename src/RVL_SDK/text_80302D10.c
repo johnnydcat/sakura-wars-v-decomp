@@ -3217,7 +3217,7 @@ static inline BOOL IsImmCommand_80307B20(u32 cmd) {
     if (cmd == lbl_804205B0[2]) return TRUE;
     return FALSE;
 }
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma opt_branch off
 #pragma dont_inline on
 void fn_80307B20(u32 arg0) {
