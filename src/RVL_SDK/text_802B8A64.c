@@ -206,7 +206,7 @@ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 s32 level,inner; s8 count; s32 end,pos;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
 count=M2C_FIELD(queue,u8*,1)-M2C_FIELD(queue,u8*,0);
-if(count<0) count+=M2C_FIELD(queue,s32*,8);
+if(count<0) count=count+M2C_FIELD(queue,s32*,8);
 OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(queue,s32*,8)-1)==(u32)count){OSRestoreInterrupts(level);return 0;}
 memset((u8*)M2C_FIELD(queue,void**,4)+(s8)M2C_FIELD(queue,u8*,1)*0x30,0,0x30);
