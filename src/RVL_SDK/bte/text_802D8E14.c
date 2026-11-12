@@ -7556,7 +7556,7 @@ void fn_802E9950(void *arg0) {
     }
 }
 
-#pragma optimization_level 1
+#pragma optimization_level 4
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
  u32 handle;
@@ -10409,7 +10409,7 @@ u32 fn_802F0FBC(u32 arg0) {
     u8 *base = lbl_804DBB98;
     u8 *p = base + arg0 * 0x34;
     u16 handle;
-    u32 one = 1;
+    u8 one = 1;
     u32 idx;
     if (p[0x10] != 0) return 9;
     M2C_FIELD(p, u16 *, 0x14) = 0;
@@ -12413,26 +12413,26 @@ s32 length, payload, handle;
 #pragma push
 #pragma opt_propagation off
 void fn_802F5708(void *arg0,u16 arg1,s32 arg2,u16 arg3,u16 arg4) {
-  extern u8 lbl_8041EB28[];
-  void *fn_802F5644(u16,s32,s32,s32);
-  void fn_802F3974(void*,s32,void*);
-  u16 len;
-  u8 *p;
-  u8 *q;
-  if(arg1==1) len=2;
-  else len=arg1==2?4:0;
-  p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),(u16)(len+2),1,arg2);
-  if(!p) {
-   if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB28);
-  } else {
-   q=p+0x16;
-   q[-2]=arg1;
-   q[-1]=arg1>>8;
-   if((u16)len>=2U) { *q++=arg3; *q++=arg3>>8; }
-   if((u16)len>=4U) { *q++=arg4; *q++=arg4>>8; }
-     fn_802F3974(arg0,0,p);
-  }
+ extern u8 lbl_8041EB28[];
+ void *fn_802F5644(u16,s32,s32,s32);
+ void fn_802F3974(void*,s32,void*);
+ u16 len;
+ u8 *p;
+ u8 *q;
+ if(arg1==1) len=2;
+ else len=arg1==2?4:0;
+ p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),(u16)(len+2),1,arg2);
+ if(!p) {
+  if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB28);
+ } else {
+  q=p+0x16;
+  q[-2]=arg1;
+  q[-1]=arg1>>8;
+  if((u16)len>=2U) { *q++=arg3; *q++=arg3>>8; }
+  if((u16)len>=4U) { *q++=arg4; *q++=arg4>>8; }
+  fn_802F3974(arg0,0,p);
  }
+}
 #pragma pop
 #pragma global_optimizer reset
 void fn_802F5804(void *arg0){
@@ -13333,11 +13333,12 @@ void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_802FB630();
     u8 *str = lbl_8041EC10;
     u8 *p = fn_802F88B0(arg0, arg1);
+    void *a = arg0;
     if (lbl_804DC788[0x414] >= 4U) fn_802D8780((void *)0x90003, str + 0x150);
     if (p == NULL) {
         if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x160);
     } else if (arg3 != 0) {
-        fn_802FB810(arg0, (p[0xE] = 0xE, p[0xD]));
+        fn_802FB810(a, (p[0xE] = 0xE, p[0xD]));
         fn_802F84C4(p, 0xE);
     } else if (!(p[0x64] & 1)) {
         fn_802FB630(M2C_FIELD(p, s32 *, 0x6C), p[0xD], p + 0x5A);
