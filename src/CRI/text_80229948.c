@@ -43090,9 +43090,6 @@ s32 fn_802869F0(void *arg0) {
 }
 
 #pragma opt_propagation off
-static inline s32 PlaneValue(s32 stride, s32 coord, s32 v1, s32 v2) {
-    return stride * v1 + (coord + v2);
-}
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
     s32 temp_r10;
