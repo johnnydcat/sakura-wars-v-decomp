@@ -3085,44 +3085,19 @@ typedef struct GammaMsg {
     GammaTable table;
 } GammaMsg;
 
-#pragma push
-#pragma always_inline on
 static inline void SendGammaTable(const u8 *table) {
     void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(u8, u8 *, s32);
     u8 buf[0x1B];
+    s32 i;
 
     buf[0] = 0x40;
-    buf[1] = table[0];
-    buf[2] = table[1];
-    buf[3] = table[2];
-    buf[4] = table[3];
-    buf[5] = table[4];
-    buf[6] = table[5];
-    buf[7] = table[6];
-    buf[8] = table[7];
-    buf[9] = table[8];
-    buf[10] = table[9];
-    buf[11] = table[10];
-    buf[12] = table[11];
-    buf[13] = table[12];
-    buf[14] = table[13];
-    buf[15] = table[14];
-    buf[16] = table[15];
-    buf[17] = table[16];
-    buf[18] = table[17];
-    buf[19] = table[18];
-    buf[20] = table[19];
-    buf[21] = table[20];
-    buf[22] = table[21];
-    buf[23] = table[22];
-    buf[24] = table[23];
-    buf[25] = table[24];
-    buf[26] = table[25];
+    for (i = 1; i < 0x1B; i++) {
+        buf[i] = table[i - 1];
+    }
     fn_802BCF60(0xE0, buf, 0x1B);
     fn_802BCB80(2);
 }
-#pragma pop
 
 void fn_802BD540(u8 arg0) {
     void fn_802BCB80(s32);
