@@ -14641,14 +14641,25 @@ M2C_UNK fn_80245990(s32 arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
+#pragma push
+#pragma opt_propagation off
 s32 fn_80245A20(void) {
     return RunSlots(lbl_80460E38.slots[0], lbl_80460E38.running, lbl_80460E38.counts, 3);
 }
+#pragma pop
 
 #pragma use_lmw_stmw on
+#pragma push
+#pragma opt_propagation off
 M2C_UNK fn_80245AB0(s32 arg0) {
-    return RunCallbacks(4);
+ s32 result; s32 i; struct HookSlot *slot; s32 (*fn)(s32); s32 arg;
+ result=0; slot=s_slots[4];
+ for(i=0;i<6;i++,slot++) { fn=slot->fn; arg=slot->arg;
+ if(fn!=NULL) {s_running[4]=1;result|=fn(arg);s_running[4]=0;}
+ }
+ s_counts[4]++;return result;
 }
+#pragma pop
 
 #pragma use_lmw_stmw on
 s32 fn_80245B40(void) {
@@ -17370,11 +17381,15 @@ void fn_8024B788(s32 arg0) {
     void fn_8024B954(void *, void *, void *);
     extern u8 lbl_8046D908[3][0x400];
     s32 *base = (s32 *)lbl_8046D908;
+    PtrRef8024B788 r;
+    void *tmp;
 
     base[0x312] = arg0;
     base[0x313] = arg0 + 0x1000;
     base[0x314] = arg0 + 0x2000;
-    fn_8024B954(&lbl_8046D908[0][0], &lbl_8046D908[1][0], &lbl_8046D908[2][0]);
+    tmp = (void *)((u8 *)lbl_8046D908 + 0);
+    r = *(PtrRef8024B788 *)&tmp;
+    fn_8024B954(r.p, &lbl_8046D908[1][0], &lbl_8046D908[2][0]);
     fn_8024B7D4();
 }
 #pragma pop
@@ -38859,13 +38874,18 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
+    s32 (*cb0)(void *, s32 *, s32 *) = fn_8027F380;
+    s32 (*cb1)(void *, s32 *, s32 *) = fn_8027F3E8;
+    s32 (*cb2)(void *, s32 *, s32 *) = fn_8027F458;
+    s32 (*cb3)(void *, s32 *, s32 *) = fn_8027F494;
+    s32 (*cb4)(void *, s32 *, s32 *) = fn_8027F518;
 
-    M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
-    M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
+    M2C_FIELD(arg0, void * *, 0xD98) = (void *) cb0;
+    M2C_FIELD(arg0, void * *, 0xD9C) = (void *) cb1;
     M2C_FIELD(arg0, s32 *, 0xDA0) = 0;
-    M2C_FIELD(arg0, void * *, 0xDA4) = (void *) &fn_8027F458;
-    M2C_FIELD(arg0, void * *, 0xDA8) = (void *) &fn_8027F494;
-    M2C_FIELD(arg0, void * *, 0xDAC) = (void *) &fn_8027F518;
+    M2C_FIELD(arg0, void * *, 0xDA4) = (void *) cb2;
+    M2C_FIELD(arg0, void * *, 0xDA8) = (void *) cb3;
+    M2C_FIELD(arg0, void * *, 0xDAC) = (void *) cb4;
     M2C_FIELD(arg1, s32 *, 0x18) = 0;
     M2C_FIELD(arg1, s32 *, 0x1C) = 0;
     M2C_FIELD(arg1, s32 *, 0x20) = 0;
