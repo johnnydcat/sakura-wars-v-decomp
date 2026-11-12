@@ -11579,7 +11579,7 @@ asm void fn_80316E90(void) {
 }
 #pragma opt_common_subs reset
 void fn_80316EE0(const f32 *mtx, s32 arg1) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx = __GXData;
 
     M2C_FIELD(gx, s32 *, 0x528) = arg1;
@@ -11600,7 +11600,7 @@ void fn_80316EE0(const f32 *mtx, s32 arg1) {
 #pragma scheduling off
 #pragma global_optimizer off
 void fn_80316F50(f32 *arg0) {
- extern void *__GXData;
+ extern GXDataPointer __GXData;
  extern const f32 lbl_80575498;
  void *gx;
  s32 type;
