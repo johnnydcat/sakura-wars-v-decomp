@@ -17464,6 +17464,17 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
 #pragma scheduling 7400
 #pragma push
 #pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
+static inline u8 *SdpInitAttributeResponse(u8 *packet, u16 transaction) {
+ u8 *data = packet + 0x11;
+ M2C_FIELD(packet,u16*,4)=9;
+ data[0]=5;
+ data[1]=(u8)(transaction>>8);
+ data[2]=(u8)transaction;
+ return data;
+}
+#pragma pop
 void fn_80301518(void *arg0, u16 arg1, u16 arg2, u8 *arg3, u8 *arg4) {
 void fn_80302124(void *, s32, u32, char *);
 u8 *fn_803025B0(u8 *, u32, u16 *);
@@ -18269,14 +18280,14 @@ M2C_FIELD(p,void(**)(void*,u32,u8),4)(p+0x1C,M2C_FIELD(p,u32*,8),10);
 M2C_FIELD(p,u32*,4)=0;
 }
 } else {
+u8 zero=0;
 p[0x76]|=6;
 if(p[0x7F]==2) {
-u8 *q=&p[0];
-p[0x7F]=0;
-result=fn_802E8B20(q);
+p[0x7F]=zero;
+result=fn_802E8B20(&p[0]);
 if(result!=1 && M2C_FIELD(p,void(**)(void*,u32,u8),4)) {
 M2C_FIELD(p,void(**)(void*,u32,u8),4)(p+0x1C,M2C_FIELD(p,u32*,8),result);
-M2C_FIELD(p,u32*,4)=0;
+M2C_FIELD(p,u32*,4)=zero;
 }
 }
 }
