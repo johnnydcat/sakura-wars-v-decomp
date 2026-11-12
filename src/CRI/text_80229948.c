@@ -17418,14 +17418,15 @@ extern const f32 lbl_803CE9A8[];
 void fn_8024BAC8(void *,void *);
 CriColor908 *s=(CriColor908 *)lbl_8046D908;
 struct {f32 *p;} first; f32 *b,*c; struct {f32 *p;} matrix;
-s32 i;
+s32 i,n;
 const f32 *k=lbl_803CE9A8;
 fn_8024BAC8(lbl_80412488,s->m);
+n=256;
 b=s->b;
 c=s->c;
 matrix.p=(f32 *)(c+256);
 first.p=s->a;
-for(i=0;i<256;i++) {
+for(i=0;i<n;i++) {
 s->out0[i*4+1]=s->m[0]**first.p+k[5];
 s->out0[i*4+2]=matrix.p[3]**first.p+k[5];
 s->out0[i*4+3]=matrix.p[6]**first.p+k[5];
@@ -25608,7 +25609,6 @@ L_8025AF30:
 #pragma push
 #pragma global_optimizer on
 #pragma use_lmw_stmw on
-#pragma scheduling 604
 void fn_8025AF9C(void *arg0) {
     u32 *out;
     u8 *a;
@@ -40680,7 +40680,7 @@ s64 predicted,limit,amount,steps,shift,average, input;
 u64 delta;
 struct { u32 *p; } log;
 s32 i,sum,mean,difference,length,value,previous,count,index;
-s64 t,rate,out,in;
+s64 out,in,rate,t;
 s32 ms,last;
 U64Pair *clock=(U64Pair*)arg2;
 log.p=lbl_8048A008;
@@ -40705,7 +40705,7 @@ if(M2C_FIELD(arg0,s32*,4)==1){
 M2C_FIELD(arg0,s64*,0x190)=(s64)arg1->a<M2C_FIELD(arg0,s64*,0x190)?M2C_FIELD(arg0,s64*,0x190):arg1->a;
 predicted=M2C_FIELD(arg0,s64*,0x180)==-1?0:((s64)elapsed.a-M2C_FIELD(arg0,s64*,0x180))*(s64)arg1->b/(s64)elapsed.b+M2C_FIELD(arg0,s64*,0x188);
 if(M2C_FIELD(arg0,s32*,8)==0){
- if(M2C_FIELD(arg0,s64*,0x190)>predicted){
+ if(predicted<M2C_FIELD(arg0,s64*,0x190)){
  if(M2C_FIELD(arg0,s32*,0xC)){M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=M2C_FIELD(arg0,s64*,0x190);}
  else {M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=M2C_FIELD(arg0,s64*,0x128);}
  M2C_FIELD(arg0,s32*,0x1A0)++;
