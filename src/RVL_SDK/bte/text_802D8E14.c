@@ -2813,7 +2813,7 @@ void fn_802DD930(u8 *arg0, u16 *arg1) {
     struct { u8 addr[6]; u8 status; u8 idx; } ev;
     u8 sp8;
     u8 h;
-    u8 status;
+ u8 status;
     ev.status = 6;
     ev.idx = 0xFF;
     switch (arg1[8]) {
@@ -2834,9 +2834,11 @@ void fn_802DD930(u8 *arg0, u16 *arg1) {
         fn_802DEC00();
         break;
     case 12:
-        fn_802D8E14(ev.addr, (ev.idx = arg1[3], arg0 + 8));
+        ev.idx = arg1[3];
+        fn_802D8E14(ev.addr, arg0 + 8);
         if (arg0[0x1C] != 3 && !(status=(u8)fn_802EEB70(ev.idx))) {
-            fn_802DEA70((ev.status = status, arg0));
+            ev.status = status;
+            fn_802DEA70(arg0);
         }
         break;
     default:
@@ -4124,7 +4126,7 @@ s32 fn_802E13A0(u8 arg0,u8 arg1) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802E1490(void *arg0) {
 void *fn_802D5BC0(s32);
 void fn_802D8D90(void *,s16,s32);
@@ -7733,14 +7735,14 @@ void fn_802E96E8(void *);
 void fn_802E9E2C(u16,u8,void *);
 extern u8 lbl_8041CC68[];
 u8 status;
+u16 credits;
 u16 opcode;
 u8 *p;
 u8 *data;
 u8 *packet;
-u8 *base;
 status=arg0[0];
-base=lbl_804D89B0;
-*(u16*)(base+0x80)=arg0[1];
+credits=arg0[1];
+M2C_FIELD(lbl_804D89B0,u16*,0x80)=credits;
 packet=0;
 data=0;
 opcode=arg0[2]+(arg0[3]<<8);
@@ -8426,7 +8428,7 @@ s32 fn_802EBCB4(u8 *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommand
 #pragma push
 #pragma always_inline on
 #pragma dont_inline off
-s32 fn_802EBD54(void *arg0, Arg802EBD54 len, void *arg2) {
+s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     BteCommandHeader *p;
@@ -10894,6 +10896,7 @@ void fn_802F2268(void *arg0, u32 arg1, const void *arg2) {
 #pragma global_optimizer off
 #pragma scheduling 750
 #pragma scheduling 7400
+#pragma opt_store_scheduling on
 void fn_802F24AC(void *arg0,u32 arg1,void *arg2) {
 void fn_802F6854(void*);
 void fn_802F58C8(void*,s32,u32);
@@ -11831,7 +11834,6 @@ void *fn_802F3ED0(u8 *arg0) {
     u32 flag;
     u8 *p = arg0;
     u8 *link;
-    struct {void *p;} current;
     u8 *ohdr;
     u8 *hdr;
     u32 handle;
@@ -11853,8 +11855,10 @@ void *fn_802F3ED0(u8 *arg0) {
         }
         M2C_FIELD(link, u8 **, 0x50) = p;
         ret = p;
-        current.p = link;
-        *(void **)&lbl_804DBFA0[0x7BC] = current.p;
+        {
+            u8 *base = lbl_804DBFA0;
+            *(void **)(base + 0x7BC) = link;
+        }
     } else {
         ret = M2C_FIELD(link, u8 **, 0x50);
         if (ret) {
@@ -11865,7 +11869,7 @@ void *fn_802F3ED0(u8 *arg0) {
                 if (M2C_FIELD(p, u16 *, 2) > 4U) {
                     memcpy(ret + 8 + M2C_FIELD(ret, u16 *, 4) + M2C_FIELD(ret, u16 *, 2),
                            p + 0xC + M2C_FIELD(p, u16 *, 4), M2C_FIELD(p, u16 *, 2) - 4);
-                    M2C_FIELD(ret, u16 *, 2) = M2C_FIELD(ret, u16 *, 2) + (M2C_FIELD(p, u16 *, 2) - 4);
+                    M2C_FIELD(ret, u16 *, 2) = M2C_FIELD(ret, u16 *, 2) + M2C_FIELD(p, u16 *, 2) - 4;
                 }
                 fn_802D5CB0((s32)p);
                 olen += len;
@@ -13263,8 +13267,9 @@ void fn_802F784C(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
     if (lbl_804DC788[0x414] >= 4U) fn_802D87E0((void *)0x90003, lbl_8041ED20, arg1, arg2, arg3);
     if (p == NULL) return;
     if (arg3 != 0) {
-        M2C_FIELD(p, u8 *, 0xE) = 0xC;
-        fn_802F84C4(&p[0], 0xC);
+        u8 *q = p;
+        q[0xE] = 0xC;
+        fn_802F84C4(q, 0xC);
         return;
     }
     if (arg2 != 0 && arg2 < M2C_FIELD(p, u16 *, 0x14)) M2C_FIELD(p, u16 *, 0x14) = arg2;
@@ -13303,7 +13308,10 @@ d->mask=s->mask;
 fn_802FB610(arg0,arg1,(s32)arg2,0);
 return;
 }
-M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=p->pad0[0];
+{
+u8 v=((u8*)p)[0];
+((u8*)arg0+arg1)[0x24]=v;
+}
 }
 {
 volatile BtePortParameters *d=&p->params;
