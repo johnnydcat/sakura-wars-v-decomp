@@ -24026,7 +24026,7 @@ void fn_8003CF78(void *arg0,s32 arg1,f32 dt) {
  if((s32)ABDA_SWAP32(raw)==2) {
  v1=M2C_FIELD(p,f32*,0x60); u1=__lwbrx(&v1,0);
  limit1=*(f32*)&u1;
- if(v1>=limit1) goto done;
+ if(total>=limit1) goto done;
  }
  p2=M2C_FIELD(arg0,void**,0x2C);
  raw2=M2C_FIELD(p2,u32*,0x5C);
