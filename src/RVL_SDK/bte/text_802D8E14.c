@@ -184,7 +184,7 @@ extern u8 lbl_8041E590[];
 s32 fn_802F1544(void *,s32,u16,s32,s32);
 extern const u16 lbl_80575398, lbl_8057539A;
 extern const u16 lbl_803D7C30[];
-typedef struct BteSearchUuid {u16 size; union { u16 uuid; u32 uuid32; u8 uuid128[16]; }; } BteSearchUuid;
+typedef struct BteSearchUuid {u16 size; u16 pad2; union { u16 uuid; u32 uuid32; }; u8 uuid128[12]; } BteSearchUuid;
 typedef u16 SdpInitCount;
 typedef struct SdpInitDatabase { u32 size, remaining; void *record; u16 uuidCount, reserved; BteSearchUuid uuids[3]; u16 attrCount, attrs[12]; u8 pad66[2]; void *free; } SdpInitDatabase;
 typedef struct BteCallbacks10 { u32 word[10]; } BteCallbacks10;
@@ -8309,19 +8309,23 @@ s32 fn_802EB744(void) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
-#pragma scheduling 604
+#pragma push
+#pragma scheduling off
+#pragma opt_propagation off
 s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 c0,c1,c2,bhi; s32 hi; u8 *p=fn_802D5BC0(2); if(!p)return 0;
- M2C_FIELD(p,s16*,2)=12; M2C_FIELD(p,s16*,4)=0;
- hi=a>>8;bhi=b>>8;c2=c[2]; p[8]=3; c1=c[1]; p[9]=4; c0=c[0]; p[10]=9;
+ u8 c0,c1,c2,bhi; s32 hi; u16 len,off; u8 k0,k1,k2;
+ u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ len=12; off=0;
+ M2C_FIELD(p,s16*,2)=len;
+ k0=3; k1=4; k2=9;
+ M2C_FIELD(p,s16*,4)=off;
+ hi=a>>8;bhi=b>>8;c2=c[2]; p[8]=k0; c1=c[1]; p[9]=k1; c0=c[0]; p[10]=k2;
  p[11]=a;p[12]=hi;p[13]=b;p[14]=bhi;
  p[15]=c2;p[16]=c1;p[17]=c0;p[18]=d;p[19]=e;
  fn_802E96E8(p);return 1;
 }
-#pragma scheduling reset
-#pragma opt_lifetimes reset
+#pragma pop
 #pragma push
 #pragma scheduling 604
 #pragma opt_lifetimes off
