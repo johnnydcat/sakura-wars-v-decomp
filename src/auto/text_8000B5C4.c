@@ -6054,7 +6054,7 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma scheduling 860
+#pragma scheduling 604
 extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *fn_803B0BC0(void *, s32, s32, s32);
     void *fn_8001787C(s32);
@@ -15684,9 +15684,7 @@ void *ctx;
 s32 old;
 void *restore,*state;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
-if(M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)==0) {
-return;
-} else {
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)==0) return;
 ctx=(void*)lbl_805709A0;
 fn_80363004(ctx);
 fn_803629A8(ctx,M2C_FIELD(arg0,s32*,0x34),M2C_FIELD(arg0,s32*,0x70));
@@ -15713,7 +15711,6 @@ fn_80362968((void*)lbl_805709A0);
 restore=(void*)lbl_805709A0;
 SetSlot_800373F4(restore,old);
 fn_80363074(ctx);
-}
 }
 #pragma pop
 #pragma opt_propagation reset
