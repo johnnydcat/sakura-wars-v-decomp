@@ -541,7 +541,7 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-static u8 lbl_804AA480[1872]={0};
+u8 lbl_804AA480[1872]={0};
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -3485,6 +3485,7 @@ void fn_802BEBD0(void) {
 #pragma opt_propagation off
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
+#pragma global_optimizer off
     extern u32 lbl_804A6778[];
     extern s32 lbl_80570314;
     u8 buf[28];
@@ -3531,6 +3532,7 @@ s32 fn_802BECB0(void) {
         crc = (crc >> 8) ^ base[(u8)crc ^ *p++];
     }
     return crc ^ -1;
+#pragma global_optimizer reset
 }
 #pragma pop
 #pragma fp_contract off
@@ -8092,9 +8094,7 @@ s32 fn_802CE780(void) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
  M2C_UNK memset(void *,s32,s32);
- u8 *p; void *q; s32 offset; u8 *tmp; u8 *base; s32 i; s32 level;
- tmp=lbl_804AA480;
- base=tmp;
+ u8 *p; void *q; s32 offset; u8 *base=WudBase802C(); s32 i; s32 level;
  if(base[0xE]==0) {
  for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
