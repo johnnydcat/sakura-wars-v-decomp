@@ -295,8 +295,7 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *next;
     u32 index;
     void *list = M2C_FIELD(p, void **, 0x21C);
-    void *prev = M2C_FIELD(p, void **, 0x1BC);
-    M2C_FIELD(p, void **, 0x1C0) = prev;
+    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
     if (list == NULL) {
         next = NULL;
     } else {
