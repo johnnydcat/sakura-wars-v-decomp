@@ -18231,13 +18231,16 @@ void fn_802DF158(void) {
  for(i=0;i<4;i++,p+=0x11C) if(p[0x119]) fn_802F35CC(M2C_FIELD(p,u16 *,0),3);
 }
 
-static s32 BteWriteLinkPolicy(u8 *bd) {
+#pragma push
+#pragma dont_inline off
+static inline s32 BteWriteLinkPolicy(u8 *bd) {
     s32 fn_802E475C(u32, void *, BteLinkOptions *);
     BteLinkOptions opt;
 
     opt.flags = 0;
     return fn_802E475C(0x80, bd, &opt);
 }
+#pragma pop
 
 #pragma push
 #pragma optimization_level 4
