@@ -4120,6 +4120,13 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
 }
 
 #pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void Lerp3_8038E078(f32 *o, const f32 *a, const f32 *b, f32 s, f32 t) {
+ o[0]=a[0]*s+b[0]*t; o[1]=a[1]*s+b[1]*t; o[2]=a[2]*s+b[2]*t;
+}
+#pragma pop
+#pragma push
 #pragma scheduling 750
 void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
  f32 *out=(f32 *)arg0; const f32 *a=(const f32 *)arg1, *b=(const f32 *)arg2;
@@ -9343,16 +9350,18 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   u32 flushSize;
   unsigned int count;
   u8 bits;
+  u32 half;
   const u32 *desc = (const u32 *) (&lbl_803DB600[arg1]);
   u8 *plane1;
   u8 *plane2;
   count = desc[2];
   bits = desc[1];
+  half = desc[3] >> 1;
   M2C_FIELD(arg0, void **, 0xC) = arg2;
   M2C_FIELD(arg0, u32 *, 8) |= 0x8000;
   M2C_FIELD(arg0, u8 *, 0x14) = bits;
   M2C_FIELD(arg0, u16 *, 0x16) = count;
-  M2C_FIELD(arg0, void **, 0x10) = arg2 + (desc[3] >> 1);
+  M2C_FIELD(arg0, void **, 0x10) = arg2 + half;
   if (bits == 32)
   {
     plane1 = first;
