@@ -15322,7 +15322,6 @@ fn_802FBB48(arg0,0,arg2);
 
 #pragma opt_propagation reset
 #pragma push
-#pragma scheduling 604
 #pragma opt_lifetimes off
 void fn_802FC264(void *arg0,s32 arg1,u8 arg2) {
 void *fn_802D5BC0(s32);
@@ -16781,10 +16780,10 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
         }
         break;
     case 3:
-        if ((s32)len == 2) {
+        switch ((s32)len) { case 2: {
             M2C_FIELD(out, u16 *, 8) = (u16)((arg0[0] << 8) + arg0[1]);
             arg0 += 2;
-        } else if ((s32)len == 4) {
+        break; } case 4: {
             u32 value = ((arg0[0] << 24) + (arg0[1] << 16)) + (arg0[3] + (arg0[2] << 8));
             M2C_FIELD(out, u32 *, 8) = value;
             arg0 += 4;
@@ -16793,7 +16792,7 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
                 M2C_FIELD(out, u16 *, 6) = (M2C_FIELD(out, u16 *, 6) & ~0xFFF) | 2;
                 M2C_FIELD(out, u16 *, 8) = (u16)M2C_FIELD(out, u32 *, 8);
             }
-        } else if ((s32)len == 16) {
+        break; } case 16: {
             if ((u8)fn_803028D0(arg0)) {
                 if (arg0[0] == 0 && arg0[1] == 0) {
                     M2C_FIELD(out, u16 *, 6) = (M2C_FIELD(out, u16 *, 6) & ~0xFFF) | 2;
@@ -16814,9 +16813,10 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
                     i++;
                 }
             }
-        } else {
+        break; } default: {
             if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xA0001, strings + 0xF4, len);
             return arg0 + len;
+        }
         }
         break;
     case 6:
@@ -16848,14 +16848,15 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
         }
         break;
     case 5:
-        if ((s32)len == 1) {
+        switch ((s32)len) { case 1: {
             M2C_FIELD(out, u8 *, 8) = arg0[0];
             arg0 += 1;
-        } else {
+        break; } default: {
             if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xA0001, strings + 0x114, len);
             return arg0 + len;
         }
         break;
+        }
     }
 
     M2C_FIELD(arg1, u8 **, 0x68) += size;
