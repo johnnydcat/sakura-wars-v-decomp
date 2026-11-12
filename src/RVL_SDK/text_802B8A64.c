@@ -1,6 +1,5 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
-u8 lbl_804A6CA0[48];
 typedef struct WudBodyFC60 { u8 *value; } WudBodyFC60;
 
 typedef struct { u8 b[13]; } BteRec13_802D0650;
