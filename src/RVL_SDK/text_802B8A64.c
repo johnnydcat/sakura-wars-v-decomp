@@ -11775,8 +11775,8 @@ u8 fn_802D6510(u16 arg0,u16 arg1,u8 arg2,u8 *arg3){
  b[0x28A7E + i]=index;
  b=lbl_804AC628+0x54;
  if(index<9){
- if(arg2==1)M2C_FIELD(b,u16*,0x28A7C)|=1<<index;
- else M2C_FIELD(b,u16*,0x28A7C)&=~(1<<index);
+ if(arg2==1)M2C_FIELD(b,u16*,0x28A7C)=M2C_FIELD(b,u16*,0x28A7C)|(1<<index);
+ else M2C_FIELD(b,u16*,0x28A7C)=M2C_FIELD(b,u16*,0x28A7C)&~(1<<index);
  }
  base[0x28A87]++;
  return index;
