@@ -16,6 +16,7 @@ typedef void Ret801C8D28;
 typedef void Ret801C3E70;
 typedef void Ret801BC2B8;
 typedef void Ret801C548C;
+typedef void *Arg801C548C;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -32720,10 +32721,10 @@ extern "C" void fn_801C548C(void *arg0) {
  void **out;
  u32 n,i;
  void **p;
- void *self;
+ u8 *self;
  void *other;
  void *mgr;
- self=arg0; mgr=lbl_8056FFBC;
+ self=(u8 *)arg0; mgr=lbl_8056FFBC;
  actorRef=*(struct Actor *)((u8 *)mgr+0x68);
  if(actorRef.p && M2C_FIELD(actorRef.p,s32 *,0x3B4)==1) {
  s32 enabled=0;
