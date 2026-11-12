@@ -3247,6 +3247,7 @@ void fn_802BD6C0(void) {
         break;
     }
 }
+#pragma pop
 #pragma optimization_level reset
 
 M2C_UNK fn_802BE440(void *arg0) {
