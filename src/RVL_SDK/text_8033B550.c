@@ -10048,17 +10048,19 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- char *messages = lbl_804282F0;
+ OSPanicMessages *messages = (OSPanicMessages *)lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(messages,file,line);
- OSReport(messages+0x18);
+ OSReport(messages->location,file,line);
+ OSReport(messages->heading);
  i=0;
- for (frame=OSGetStackPointer(); frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16; frame=M2C_FIELD(frame,void**,0)) {
- OSReport(messages+0x40,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
+ frame=OSGetStackPointer();
+ while(frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16) {
+ OSReport(messages->frame,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
+ frame=M2C_FIELD(frame,void**,0);
  }
  PPCHalt();
 }
