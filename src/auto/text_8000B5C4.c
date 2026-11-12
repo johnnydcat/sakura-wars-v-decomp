@@ -45264,6 +45264,7 @@ if(M2C_FIELD(pad,u32*,0x4C)&0x80) {{f32 base=M2C_FIELD(obj,f32*,0xBC);M2C_FIELD(
 }
 
 }
+#pragma opt_lifetimes on
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
