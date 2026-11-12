@@ -9773,7 +9773,7 @@ void fn_80314430(s32 arg0) {
 }
 
 void fn_80314450(u32 dest,s32 clear){
-extern void *__GXData;
+extern GXDataPointer __GXData;
 s32 restore;
 void *gx;
 void *data;
