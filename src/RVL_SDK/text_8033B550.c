@@ -4,10 +4,10 @@ typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
 char s_message_804EDC40[0x100];
 char s_rBuf_804EDD40[0x100];
 char s_wBuf_804EDE40[0x100];
-f64 lbl_804E9810[4];
-f64 lbl_804E9830[4];
-u8 lbl_804E97E0[0x30];
-u8 lbl_804E8200[0x15E0];
+static f64 lbl_804E9810[4];
+static f64 lbl_804E9830[4];
+static u8 lbl_804E97E0[0x30];
+static u8 lbl_804E8200[0x15E0];
 #pragma push
 #pragma pool_data on
 static M2C_UNK Control_804EF140[100] = {0};
@@ -10726,9 +10726,11 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     } else {
         OSSetArenaHi(*(s32 *)0x80000038);
     }
-    lbl_804EE2E8.fg = fg;
-    lbl_804EE2E8.bg = bg;
-    lbl_804EE2E8.msg = msg;
+    { OSFatalParam *params = &lbl_804EE2E8;
+      params->fg = fg;
+      params->bg = bg;
+      params->msg = msg;
+    }
     fn_8034C650(fn_8034EE50, OSGetArenaHi());
 #pragma pop
 }
