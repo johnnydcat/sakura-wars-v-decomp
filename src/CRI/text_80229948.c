@@ -2053,14 +2053,12 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
         }
         M2C_FIELD(arg7, s32 *, 0x114) = arg5;
     }
-    ret = 0;
     M2C_FIELD(arg7, s32 *, 0x110) = sp8;
-    M2C_FIELD(arg7, u8 *, 0xE) = ret;
+    M2C_FIELD(arg7, u8 *, 0xE) = M2C_FIELD(arg7, s32 *, 8) = 0;
     M2C_FIELD(arg7, u8 *, 0xF) = (s8) a10;
-    lbl_8044ED70 = a8;
     lbl_8044ED74 = a9 / 2048;
-    M2C_FIELD(arg7, s32 *, 8) = ret;
-    return ret;
+    lbl_8044ED70 = a8;
+    return 0;
 }
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
@@ -8372,10 +8370,10 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     extern const s32 lbl_803CC5B8[];
     s32 hist1, hist2, hist4;
     s32 i, j;
-    s32 b2;
     s32 hist3;
     s16 x1, x2;
     s32 n;
+    s32 b2;
     s16 sample1, sample2, state;
     s32 nextState;
     s32 hi1, hi2, lo1, lo2;
@@ -13370,7 +13368,7 @@ u8 sp88[64],sp48[64],sp8[64];
 u8 *message;
 CriRingBuffer42DE4 *state=(CriRingBuffer42DE4*)arg0;
 s32 size,available,limit;
-s32 oldAvailable,remainder,capacity,newPosition,quotient;
+s32 oldAvailable,remainder,capacity,newPosition;
 void (*cb)(s32,s32);
 struct { s32 v; } oldTotal;
 if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);fn_80244D04(sp88);return;}
@@ -13387,8 +13385,7 @@ M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
 oldAvailable=state->available10;oldTotal.v=state->total28;
 newPosition=state->position14+arg2;capacity=state->size;
-quotient=newPosition/capacity;
-state->position14= (remainder=newPosition-quotient*capacity);
+state->position14= (remainder=newPosition%capacity);
 state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total28=oldTotal.v+M2C_FIELD(arg3,s32*,4);
 }
@@ -13402,8 +13399,7 @@ M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
 oldAvailable=state->availableC;oldTotal.v=state->total30;
 newPosition=state->position18+arg2;capacity=state->size;
-quotient=newPosition/capacity;
-state->position18= (remainder=newPosition-quotient*capacity);
+state->position18= (remainder=newPosition%capacity);
 state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total30=oldTotal.v+M2C_FIELD(arg3,s32*,4);
 }
@@ -26978,7 +26974,7 @@ void fn_8025F81C(void *arg0) {
         u8 *p = a;
         u32 x0,x1,x2,x3,a1,a2,a3;
         dst = M2C_FIELD(arg0, u32 **, 0x18);
-        stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
+        stride = M2C_FIELD(arg0, s32 *, 0x20);
         for (i = 0; i < 16; i++) {
             a1 = M2C_FIELD(p, u32 *, 2);
             a2 = M2C_FIELD(p, u32 *, 6);
@@ -26991,7 +26987,7 @@ void fn_8025F81C(void *arg0) {
             dst[1] = x1;
             dst[16] = x2;
             dst[17] = x3;
-            p += stride;
+            p += stride & ~1;
             dst += 2;
             if (i == 7) dst += 16;
         }
@@ -27057,6 +27053,8 @@ void fn_8025F81C(void *arg0) {
     }
     }
 }
+#pragma dont_inline reset
+#pragma always_inline reset
 #pragma use_lmw_stmw on
 void fn_8025FE6C(void *arg0) {
 u32 x0,y0,x1,y1,x2,y2,x3,y3;
