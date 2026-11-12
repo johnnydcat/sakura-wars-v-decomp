@@ -9567,7 +9567,7 @@ void fn_80313F60(u32 arg0) {
 #pragma push
 #pragma scheduling 750
 void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void fn_80314CB0(s32, s32, s32, s32 *, s32 *, s32 *);
     u32 *reg;
     s32 sp10;
