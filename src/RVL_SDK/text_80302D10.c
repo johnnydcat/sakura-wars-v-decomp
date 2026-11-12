@@ -9845,7 +9845,7 @@ M2C_FIELD(gx,u16*,2)=0;
 }
 
 void fn_803146F0(void) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     u32 reg0 = 0x550003FF;
     u32 reg1 = 0x560003FF;
     struct GXRef { void *p; } gx;
