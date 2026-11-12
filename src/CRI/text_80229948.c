@@ -24428,7 +24428,7 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     self = (u8 *) arg0;
     buf = (u8 *) arg1;
     ret.value = 0;
-    found.value = 0;
+    found.value = ret.value;
     i = 4;
     n.value = M2C_FIELD(self, s32 *, 0xD58);
     while (i < arg2 - 3) {
@@ -26976,8 +26976,8 @@ void fn_8025F81C(void *arg0) {
         u32 *dst;
         u8 *p = a;
         u32 x0,x1,x2,x3,a1,a2,a3;
-        stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
         dst = M2C_FIELD(arg0, u32 **, 0x18);
+        stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
         for (i = 0; i < 16; i++) {
             a1 = M2C_FIELD(p, u32 *, 2);
             a2 = M2C_FIELD(p, u32 *, 6);
@@ -27003,8 +27003,8 @@ void fn_8025F81C(void *arg0) {
         u32 *dst;
         u8 *p = a;
         u32 x0,x1,x2,x3,a0,a1,a2,a3;
-        stride = M2C_FIELD(arg0, s32 *, 0x20);
         dst = M2C_FIELD(arg0, u32 **, 0x18);
+        stride = M2C_FIELD(arg0, s32 *, 0x20);
         for (i = 0; i < 16; i++) {
             __dcbt(p, stride);
             a0 = M2C_FIELD(p, u32 *, -1);
@@ -27032,8 +27032,8 @@ void fn_8025F81C(void *arg0) {
         u32 *dst;
         u8 *p = a;
         u32 x0,x1,x2,x3,a0,a1,a2,a3;
-        stride = M2C_FIELD(arg0, s32 *, 0x20);
         dst = M2C_FIELD(arg0, u32 **, 0x18);
+        stride = M2C_FIELD(arg0, s32 *, 0x20);
         for (i = 0; i < 16; i++) {
             __dcbt(p, stride);
             a0 = M2C_FIELD(p, u32 *, -3);
@@ -27056,6 +27056,7 @@ void fn_8025F81C(void *arg0) {
     }
     }
 }
+#pragma opt_lifetimes reset
 #pragma use_lmw_stmw on
 void fn_8025FE6C(void *arg0) {
 u32 x0,y0,x1,y1,x2,y2,x3,y3;
