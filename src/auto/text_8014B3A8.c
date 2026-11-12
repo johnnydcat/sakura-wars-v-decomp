@@ -1,11 +1,6 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 typedef void Ret80153488;
-static inline s32 MenuKindF5EC(s32 state) {
-    s32 kind = 3;
-    if (state == 3) kind = 4;
-    return kind;
-}
 #pragma cplusplus on
 extern "C" s32 fn_80188764(void);
 static inline bool MenuTrigger8014(u64 mask) {
@@ -2409,7 +2404,7 @@ s32 fn_8014F5EC(void *arg0) {
     s32 var_r0;
     s32 kind;
     void *obj;
-    u32 id;
+    s32 id;
 
     ret = 0;
     confirm = 0;
@@ -2639,8 +2634,7 @@ s32 fn_8014F5EC(void *arg0) {
         fn_801528EC((s32)arg0);
         fn_80152B84((s32)arg0);
         fn_80152EF0((s32)arg0);
-        obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-        id = M2C_FIELD(obj, u32 *, 0x454);
+        id = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x454);
         if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != id) {
             fn_8019C7D0(lbl_8056FF88, id, 0);
         }
