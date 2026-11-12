@@ -18190,7 +18190,7 @@ struct Obj_8002D3C4 : Obj_8002D3C4_Base {
 extern "C" void fn_8002D3C4(void *arg0) {
     typedef struct { u8 pad[0xC]; f32 c; f32 d; u8 pad2[4]; } Ent;
     void **new_var;
-    void *node;
+    Node_8002D3C4 *node;
     s32 r, n, i, j, k, outer, base;
     u32 raw, flag;
     f32 step, inc, v;
@@ -18200,13 +18200,13 @@ extern "C" void fn_8002D3C4(void *arg0) {
     r = fn_800241D8(M2C_FIELD((*new_var), void **, 0x28));
     M2C_FIELD(arg0, s32 *, 0x30) = r;
     if (r == 0) goto fail;
-    node = M2C_FIELD((*new_var), void **, 0x2C);
-    M2C_FIELD(arg0, u32 *, 0x88) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x30));
-    M2C_FIELD(arg0, u32 *, 0x8C) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x34));
-    n = (s32)(SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x40)) / SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x3C))) + 1;
-    raw = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x4));
-    flag = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x0));
-    total = n * raw * (s32)SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x48));
+    node = (Node_8002D3C4 *)M2C_FIELD(arg0, void **, 0x2C);
+    M2C_FIELD(arg0, u32 *, 0x88) = SwapU32_80048E44(node->f30);
+    M2C_FIELD(arg0, u32 *, 0x8C) = SwapU32_80048E44(node->f34);
+    n = (s32)(SwapF32p_8004747C(&node->f40) / SwapF32p_8004747C(&node->f3C)) + 1;
+    raw = SwapU32_80048E44(node->f4);
+    flag = SwapU32_80048E44(node->f0);
+    total = n * raw * (s32)SwapU32_80048E44(node->f48);
     if (flag == 0) {
         r = fn_8037D2CC(lbl_8056FDA0, total * 0x18, 0);
         M2C_FIELD(arg0, s32 *, 0x34) = r;
@@ -18243,10 +18243,10 @@ extern "C" void fn_8002D3C4(void *arg0) {
         if (SwapF32p_8004747C(e) < lbl_805710DC) goto fail;
         M2C_FIELD(arg0, f32 *, 0x90) += SwapF32p_8004747C(e);
     }
-    node = M2C_FIELD(arg0, void **, 0x2C);
-    M2C_FIELD(arg0, f32 *, 0x40) = SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x3C));
+    node = (Node_8002D3C4 *)M2C_FIELD(arg0, void **, 0x2C);
+    M2C_FIELD(arg0, f32 *, 0x40) = SwapF32p_8004747C(&node->f3C);
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    if (SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x44)) > lbl_805710F0) {
+    if (SwapF32p_8004747C(&node->f44) > lbl_805710F0) {
         v = lbl_805710DC;
         inc = lbl_805710E0;
         for (;;) {
@@ -19069,7 +19069,7 @@ void fn_80030118(void *arg0) {
 #pragma dont_inline reset
 #pragma global_optimizer reset
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma global_optimizer on
 extern "C" s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     extern const f32 lbl_8057110C;
     f32 fn_800303C4(void *, s32, f32, f32);
