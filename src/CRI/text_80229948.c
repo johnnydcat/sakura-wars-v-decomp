@@ -20541,7 +20541,7 @@ void fn_80251D28(void) {
     p = (s32 *) (g + 0x10);
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
         M2C_FIELD(g, s32 *, 4) = 0;
-        entry = (s32 *) ((u8 *) p + 0x70);
+        entry = p + 0x1C;
         count = 0;
         i = 0;
         do {
@@ -36484,7 +36484,6 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 *t = (s32 *)(arg0 + 0x38F8);
     s32 addr;
     s32 i;
-    s32 zero;
 
     if (base == 0 || count == 0 || stride == 0) {
         t[0] = 0; t[1] = 0; t[2] = 0; t[3] = 0; t[4] = 0; t[5] = 0; t[6] = 0; t[7] = 0;
@@ -36497,8 +36496,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     if (count < M2C_FIELD(arg0, s32 *, 0x30) + 3) {
         return fn_80272BE8(arg0, 0xFF000F1D);
     }
-    zero = 0;
-    t[4] = zero;
+    t[4] = 0;
     t[0] = base;
     t[1] = count;
     t[2] = stride;
@@ -36508,7 +36506,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     for (i = 0; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
-        t[6] = zero;
+        t[6] = 0;
         t += 2;
     }
     return 0;
@@ -40682,13 +40680,11 @@ extern const char lbl_803D2114[];extern s32 lbl_804761A0;
 char text[256];
 U64Pair elapsed;
 s64 latest;
-s64 predicted,amount,steps,shift,average, input;
-struct { s64 value; } limit;
+s64 predicted,limit,amount,steps,shift,average, input;
 struct { u64 value; } delta;
 struct { u32 *p; } log;
 s32 i,sum,mean,difference,length,value,previous,count,index;
-s64 out,in,rate,t;
-s32 ms,last;
+
 U64Pair *clock=(U64Pair*)arg2;
 log.p=lbl_8048A008;
 if(clock->b==1 || M2C_FIELD(arg0,s32*,0)==0){*arg3=*arg1;return;}
@@ -40719,8 +40715,8 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  }
 }else if(M2C_FIELD(arg0,s32*,0xC)==1){
  delta.value=arg1->a-predicted;
- limit.value=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x148)/M2C_FIELD(arg0,s64*,0x150);
- if(((s64)delta.value<0?-(s64)delta.value:(s64)delta.value)>limit.value){
+ limit=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x148)/M2C_FIELD(arg0,s64*,0x150);
+ if(((s64)delta.value<0?-(s64)delta.value:(s64)delta.value)>limit){
  M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=arg1->a;
  memset((u8*)arg0+0x18,0,0xF0);M2C_FIELD(arg0,s32*,0x14)=0;M2C_FIELD(arg0,s32*,0x1AC)++;M2C_FIELD(arg0,s32*,0x1B0)++;
  }else{
@@ -40756,6 +40752,8 @@ if(M2C_FIELD(arg0,s32*,8)==0){
 }
 log.p[4]=(u32)arg0;
 if(log.p[1]){
+s64 out,in,rate,t;
+s32 ms,last;
 t=M2C_FIELD(arg0,s64*,0x118);rate=M2C_FIELD(arg0,s64*,0x120);
 out=M2C_FIELD(arg0,s64*,0x128);in=M2C_FIELD(arg0,s64*,0x108);
 last=M2C_FIELD(arg0,s32*,0x194);
@@ -46298,6 +46296,7 @@ checked_magic:;
     }
     return flag;
 }
+#pragma scheduling reset
 
 s32 fn_8028D5F8(s32);
 s32 fn_8028D4A0(s32 arg0) { s32 fn_8021C530(const s8*,s32); extern s32 lbl_8057010C; extern u8 lbl_8048A910[],lbl_803D2B50[]; extern void *lbl_80570108; if(!arg0) { const u8 *a=lbl_803D2B50+0xAB; const u8 *b=lbl_803D2B50+0x1A; if(!lbl_80570108) { lbl_8057010C=-203; return -203; } if(M2C_FIELD(lbl_80570108,s32 *,0x40)) { fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-100,a,b,1179); ((void (*)(s32,void *,s32))M2C_FIELD(lbl_80570108,void **,0x40))(M2C_FIELD(lbl_80570108,s32 *,0x44),lbl_8048A910,-100); } lbl_8057010C=-100; return -100; } if(fn_8021C530((const s8*)arg0,(s32)lbl_803D2B50)==0) { const u8 *a=lbl_803D2B50+0xAB; const u8 *b=lbl_803D2B50+0x1A; if(!lbl_80570108) { lbl_8057010C=-203; return -203; } if(M2C_FIELD(lbl_80570108,s32 *,0x40)) { fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-103,a,b,1184); ((void (*)(s32,void *,s32))M2C_FIELD(lbl_80570108,void **,0x40))(M2C_FIELD(lbl_80570108,s32 *,0x44),lbl_8048A910,-103); } lbl_8057010C=-103; return -103; } return fn_8028D5F8(arg0); }
