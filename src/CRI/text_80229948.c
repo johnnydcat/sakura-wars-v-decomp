@@ -16101,8 +16101,8 @@ void fn_80249358(void) {
 }
 
 s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
-static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, const s32 *cfg, s32 idx) {
-    fn_80353A10(th, fn, 0, stack + size, size, cfg[idx], 1);
+static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
+    fn_80353A10(th, fn, 0, stack + size, size, prio, 1);
 }
 #pragma push
 #pragma global_optimizer on
@@ -26567,12 +26567,9 @@ void *sub;
 void (*f)(void *); void (*g)(void *);
 s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
-ycoord=*(struct Coord*)((u8*)arg4+0x1C);
-hy=ycoord.value; hy += ycoord.value>>31;
-x=M2C_FIELD(arg4,u32 *,0x18);
+ycoord=*(struct Coord*)((u8*)arg4+0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
-hx=x; hx += x>>31;
-tableoff=mode*16;
+hx=x; hx += x>>31; hy=ycoord.value; hy += ycoord.value>>31; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
 address.value=arg2[0]+(hx>>2);
 table=(u8 *)lbl_80473A20+tableoff+((ycoord.value*8)&8);
