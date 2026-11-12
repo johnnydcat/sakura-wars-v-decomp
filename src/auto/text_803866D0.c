@@ -83,31 +83,6 @@ typedef struct VifCommandA9C20 { s32 flags,format,vn,vl,mask,unsignedData,addres
 typedef struct VifStateA9C20 { s32 cl,wl,cycleSet,mode,modeSet; u32 mask; u8 selectors[16]; s32 maskSet; u32 row[4]; s32 rowSet; u32 col[4]; s32 colSet; const u8 *data; u32 size; const u8 *current,*next; s32 kind,num; u32 immediate; } VifStateA9C20;
 #pragma push
 #pragma dont_inline off
-static inline void VifMaskA9C20(s32 state,u32 mask) {
-M2C_FIELD(state,u8*,24)=(mask>>0)&3;
-M2C_FIELD(state,u8*,25)=(mask>>2)&3;
-M2C_FIELD(state,u8*,26)=(mask>>4)&3;
-M2C_FIELD(state,u8*,27)=(mask>>6)&3;
-M2C_FIELD(state,u8*,28)=(mask>>8)&3;
-M2C_FIELD(state,u8*,29)=(mask>>10)&3;
-M2C_FIELD(state,u8*,30)=(mask>>12)&3;
-M2C_FIELD(state,u8*,31)=(mask>>14)&3;
-M2C_FIELD(state,u8*,32)=(mask>>16)&3;
-M2C_FIELD(state,u8*,33)=(mask>>18)&3;
-M2C_FIELD(state,u8*,34)=(mask>>20)&3;
-M2C_FIELD(state,u8*,35)=(mask>>22)&3;
-M2C_FIELD(state,u8*,36)=(mask>>24)&3;
-M2C_FIELD(state,u8*,37)=(mask>>26)&3;
-M2C_FIELD(state,u8*,38)=(mask>>28)&3;
-M2C_FIELD(state,u8*,39)=(mask>>30)&3;
-}
-static inline void VifHeaderA9C20(VifStateA9C20 *state,u32 hdr) {
- u32 num=(hdr>>16)&255;
- state->kind=hdr&0x7F000000;
- state->immediate=hdr&65535;
- if(!num) num=256;
- state->num=num;
-}
 static inline s32 VifBufA9C20(s32 state) { return state+0x70; }
 static inline s32 UnpackBytesA9C20(s32 cl,s32 wl,s32 vn,s32 vl,s32 n) {
 s32 q,r,bits,rem;
@@ -17722,7 +17697,7 @@ return valid;
 #pragma pop
 
 #pragma push
-#pragma opt_common_subs off
+#pragma scheduling 750
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
@@ -17733,12 +17708,12 @@ if(count>0) {
 if(!data) return 0;
 rowv=(s32*)((u8*)state+0x2C);
 colv=(s32*)((u8*)state+0x40);
-M2C_FIELD(state,const u8 **,0x54)=data; M2C_FIELD(state,u32*,0x58)=count*4;
+M2C_FIELD(state,u32*,0x58)=count*4; M2C_FIELD(state,const u8 **,0x54)=data;
 M2C_FIELD(state,const u8 **,0x5C)=data; M2C_FIELD(state,const u8 **,0x60)=data;
 do {
 p=M2C_FIELD(state,const u8 **,0x5C); word=*(u32*)p; hdr=__lwbrx(&word,0);
-kind=hdr&0x7F000000; low=hdr&65535; num=(hdr>>16)&255;
-M2C_FIELD(state,s32*,0x64)=kind; M2C_FIELD(state,u32*,0x6C)=low;
+kind=((hdr<<1)>>25)<<24; low=hdr&65535; num=(hdr>>16)&255;
+M2C_FIELD(state,u32*,0x6C)=low; M2C_FIELD(state,s32*,0x64)=kind;
 if(!num)num=256;
 M2C_FIELD(state,s32*,0x68)=num;
 kind=M2C_FIELD(state,s32*,0x64);
