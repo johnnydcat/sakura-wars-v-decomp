@@ -11727,6 +11727,7 @@ five:
  if(fn_8037A984(arg0,&d,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x24),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54))==0) return fn_8037AA3C(arg0,3);
  return 0;
 }
+#pragma opt_strength_reduction on
 #pragma pop
 #pragma cplusplus off
 s32 fn_8037BC18(void *arg0) {
