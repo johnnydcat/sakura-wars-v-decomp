@@ -4521,8 +4521,9 @@ s32 level,inner;
 u8 *p=lbl_804A6CD0[arg0];
 s32 address;
 u8 mask;
-s8 count0,countLast,count1,count2,count3;
+s8 count0,count1,count2,count3;
 s32 levelLast;
+s8 countLast;
 s32 pos,end,diff,equal;
 if(arg1==-1)return;
 level=OSDisableInterrupts();
@@ -8199,6 +8200,7 @@ static inline u8 *AllocDevSlot_802CEA50(void) {
 #pragma opt_propagation off
 extern u8 lbl_804AA480[];
 static inline u8 *MgrCEA50(void) { return lbl_804AA480; }
+typedef struct { u8 hdr[0x8B8]; } MgrCEA50State;
 s32 fn_802CEA50(void) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -8580,7 +8582,7 @@ fn_802D33E0((s32)lbl_80419878,arg0,lbl_804AA480[17]);lbl_804AA480[17]=3;
 #pragma opt_lifetimes off
 void fn_802CF800(void) {
 s32 SCCheckStatus(void);void fn_803587B0(s32);s32 fn_80358F20(void*);s32 fn_80358F40(void*);void fn_8034B0C0(void*);void fn_802DB968(void);extern s32 lbl_805703AC;
-union {u8*p;s32 address;} state;s32 result;state.address=(s32)lbl_804AA480;
+union {u8*p;u32 address;} state;s32 result;state.address=(u32)lbl_804AA480;
 switch((s32)state.p[17]){
 case 1:result=lbl_805703AC;if((u32)SCCheckStatus()!=1){
 result &= fn_80358F20(lbl_804AAD38);result &= fn_80358F40(lbl_804AC3E0);
@@ -12017,7 +12019,7 @@ void fn_802D6F60(void) {
     memset(lbl_804AC628, 0, 0x28AE0);
     fn_802D5750();
     fn_802D69D0();
-    M2C_FIELD(lbl_804AC628, u8 *, 0x28802) = 1;
+    M2C_FIELD(lbl_804AC628, u8 *, (short)0x28802) = 1;
     M2C_FIELD(lbl_804AC628, s32 *, 0x287E8) = 0;
     M2C_FIELD(lbl_804AC628, s32 *, 0x28848) = 0;
     M2C_FIELD(lbl_804AC628, u16 *, 0x2880C) = 0;
