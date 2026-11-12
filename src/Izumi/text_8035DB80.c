@@ -21,6 +21,15 @@ u8 *pixels; void *unkE3C; void *texture; void *unkE44; s32 material; u8 *widths;
 extern u8 lbl_80438A60[];
 #include "stdarg.h"
 typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry803634;
+#pragma push
+#pragma always_inline on
+static inline void SwapEntry803634(SortEntry803634 *x,SortEntry803634 *y) {
+SortEntry803634 t;
+t.key=x->key; t.value=x->value; t.extra=x->extra;
+x->key=y->key; x->value=y->value; x->extra=y->extra;
+y->key=t.key; y->value=t.value; y->extra=t.extra;
+}
+#pragma pop
 
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
@@ -3127,8 +3136,8 @@ void fn_8036108C(s32 arg0, void *arg1) {
 
 #pragma global_optimizer off
 #pragma opt_lifetimes on
-#pragma global_optimizer off
-s32 fn_803610E8(void *arg0, s32 arg1) {
+#pragma opt_lifetimes off
+s32 fn_803610E8(void *self, s32 arg1) {
     M2C_UNK fn_80388968(s32);
     M2C_UNK fn_80388A78(s32, s32, s32);
     M2C_UNK fn_8038D268(s32);
@@ -3163,7 +3172,6 @@ s32 fn_803610E8(void *arg0, s32 arg1) {
     s32 none;
     void *p;
     s32 context = arg1;
-    void *self = arg0;
     s32 e,b;
  struct {s32 v;} a;
     s32 idx;
@@ -3342,7 +3350,7 @@ s32 fn_803610E8(void *arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma global_optimizer reset
+#pragma opt_lifetimes reset
 
 #pragma cplusplus off
 s32 fn_80361698(void *arg0) {
@@ -4531,13 +4539,13 @@ void fn_803634F0(s32 arg0,s32 low,s32 high) {
 SortEntry803634 *a=(SortEntry803634*)arg0;
 u64 pivot=a[low+(high-low)/2].key;
 s32 i=low,j=high;
-SortEntry803634 tmp;
+SortEntry803634 tmp[1];
 while(i<j) {
 if(a[i].key<pivot) {i++; continue;}
 if(a[j].key>pivot) {j--; continue;}
-{ tmp.key=a[i].key; tmp.value=a[i].value; tmp.extra=a[i].extra;
+{ tmp[0].key=a[i].key; tmp[0].value=a[i].value; tmp[0].extra=a[i].extra;
 a[i].key=a[j].key; a[i].value=a[j].value; a[i].extra=a[j].extra;
-a[j].key=tmp.key; a[j].value=tmp.value; a[j].extra=tmp.extra; }
+a[j].key=tmp[0].key; a[j].value=tmp[0].value; a[j].extra=tmp[0].extra; }
 i++; j--;
 }
 if(i==j) {
@@ -5174,6 +5182,8 @@ s32 fn_803649E0(void *arg0, s32 arg1, u16 arg2, u32 arg3)
   s32 fn_80364CF4(void *, u16);
   u8 fn_80363F84(s32);
   M2C_UNK DCFlushRange(void *, u32);
+  void *self;
+  s32 flags;
   u8 *ret;
   s32 col;
   s32 row;
@@ -5189,39 +5199,41 @@ s32 fn_803649E0(void *arg0, s32 arg1, u16 arg2, u32 arg3)
   u32 off;
   u32 a;
   u32 b;
-  if (!(M2C_FIELD(arg0, void **, 0xE3C)))
+  self = arg0;
+  flags = arg1;
+  if (!(M2C_FIELD(self, void **, 0xE3C)))
     return 0;
   pixel = 0;
   if (arg3 == 1)
-    ret = fn_80365348(arg0, arg2);
+    ret = fn_80365348(self, arg2);
   else
-    ret = (u8 *) fn_80364CF4(arg0, arg2);
+    ret = (u8 *) fn_80364CF4(self, arg2);
   if (!ret)
     return 0;
   x = 0;
   y = 0;
-  if (arg1 & 1) x = 1;
-  if (arg1 & 2) y = 1;
-  if (arg1 & 4) x += 2;
-  if (arg1 & 8) y += 2;
-  if (arg1 & 0x10) x += 4;
-  if (arg1 & 0x20) y += 4;
-  if (arg1 & 0x40) x += 8;
-  if (arg1 & 0x80) y += 8;
+  if (flags & 1) x = 1;
+  if (flags & 2) y = 1;
+  if (flags & 4) x += 2;
+  if (flags & 8) y += 2;
+  if (flags & 0x10) x += 4;
+  if (flags & 0x20) y += 4;
+  if (flags & 0x40) x += 8;
+  if (flags & 0x80) y += 8;
   i = 0;
-  switch (M2C_FIELD(arg0, s32 *, 0xDD8))
+  switch (M2C_FIELD(self, s32 *, 0xDD8))
   {
     case 2: shift = 3; break;
     case 4: shift = 1; break;
   }
-  for (row = 0; row < (M2C_FIELD(arg0, u16 *, 0xDE2)); row++)
+  for (row = 0; row < (M2C_FIELD(self, u16 *, 0xDE2)); row++)
   {
     src = ret + i;
-    for (col = 0; col < (M2C_FIELD(arg0, u16 *, 0xDE0)); col += 2)
+    for (col = 0; col < (M2C_FIELD(self, u16 *, 0xDE0)); col += 2)
     {
       lo = (hi = 0);
       byte = *src;
-      switch (M2C_FIELD(arg0, s32 *, 0xDD8))
+      switch (M2C_FIELD(self, s32 *, 0xDD8))
       {
         case 2:
           pixel = fn_80363F64((u8) (byte >> (shift * 2)));
@@ -5246,17 +5258,17 @@ s32 fn_803649E0(void *arg0, s32 arg1, u16 arg2, u32 arg3)
           i++; src++;
           break;
       }
-      a = row + (x * (M2C_FIELD(arg0, u16 *, 0xDE8)));
-      b = col + (y * (M2C_FIELD(arg0, u16 *, 0xDE8)));
-      off = (((b >> 3) + ((a >> 3) * ((((u32) (M2C_FIELD(arg0, u16 *, 0xDE6))) + 7) >> 3))) << 5) + (((b >> 1) & 3) + ((a & 7) << 2));
+      a = row + (x * (M2C_FIELD(self, u16 *, 0xDE8)));
+      b = col + (y * (M2C_FIELD(self, u16 *, 0xDE8)));
+      off = (((b >> 3) + ((a >> 3) * ((((u32) (M2C_FIELD(self, u16 *, 0xDE6))) + 7) >> 3))) << 5) + (((b >> 1) & 3) + ((a & 7) << 2));
       if (pixel)
-        (M2C_FIELD(arg0, u8 **, 0xE3C))[off] = (u8) ((hi << 4) | lo);
+        (M2C_FIELD(self, u8 **, 0xE3C))[off] = (u8) ((hi << 4) | lo);
       else
-        (M2C_FIELD(arg0, u8 **, 0xE3C))[off] = pixel;
+        (M2C_FIELD(self, u8 **, 0xE3C))[off] = pixel;
       pixel = 0;
     }
   }
-  DCFlushRange(M2C_FIELD(arg0, void **, 0xE3C), off + 1);
+  DCFlushRange(M2C_FIELD(self, void **, 0xE3C), off + 1);
   return 1;
 }
 #pragma pop
@@ -5607,11 +5619,10 @@ s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
     return fn_80365934(arg0, arg1, arg2, temp_r3);
 }
 
-#pragma cplusplus on
-extern "C" s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3) {
+#pragma optimization_level 3
+s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3) {
 extern const f32 lbl_80575690;
 f32 temp_f2;
-u16 base;
 u16 var_r8;
 u16 var_r7;
 if(M2C_FIELD(arg0,s32*,0xE44)==0)return 0;
@@ -5627,13 +5638,11 @@ if(arg3&128)var_r7+=8;
 temp_f2=lbl_80575690/(f32)M2C_FIELD(arg0,u16*,0xDE6);
 M2C_FIELD(arg1,f32*,0)=temp_f2*(f32)(var_r7*M2C_FIELD(arg0,u16*,0xDE8));
 M2C_FIELD(arg1,f32*,4)=temp_f2*(f32)(var_r8*M2C_FIELD(arg0,u16*,0xDE8));
-base=M2C_FIELD(arg0,u16*,0xDE0);
-M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(base+var_r7*M2C_FIELD(arg0,u16*,0xDE8));
-base=M2C_FIELD(arg0,u16*,0xDE2);
-M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(base+var_r8*M2C_FIELD(arg0,u16*,0xDE8));
+M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE0)+var_r7*M2C_FIELD(arg0,u16*,0xDE8));
+M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE2)+var_r8*M2C_FIELD(arg0,u16*,0xDE8));
 return M2C_FIELD(arg0,s32*,0xE44);
 }
-#pragma cplusplus reset
+#pragma optimization_level reset
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
 
