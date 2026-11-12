@@ -2217,6 +2217,7 @@ static inline void BteListFlush4D90(BteList4D90 *list, void *enter, void *leave)
 
 #pragma push
 #pragma opt_loop_invariants off
+#pragma dont_inline off
 void fn_802A4D90(void *arg0) {
 void fn_802A6EF0(void*); M2C_UNK fn_802B1890(s32,s32*);M2C_UNK fn_802B1930(s32,s32*,s32);
 M2C_UNK fn_80215630(void*,void*,void*,s32,s32); M2C_UNK fn_80215728(void*,void*,s32,s32);
