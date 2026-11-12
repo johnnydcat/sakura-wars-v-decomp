@@ -7253,6 +7253,7 @@ void fn_802E9130(u8 *msg) {
     void fn_802DF3D8(u32, s32, s32);
     u8 *p;
     u8 evt, len;
+    u8 reason;
 
     p = msg + *(u16 *)(msg + 4);
     evt = p[8];
@@ -7277,7 +7278,6 @@ void fn_802E9130(u8 *msg) {
         fn_802E9950(p + 0xA);
         break;
     case 0x5: {
-        u8 reason;
         u8 found;
         u16 handle;
         handle = (p[0xB] + (p[0xC] << 8)) & 0xFFF;
@@ -7344,21 +7344,18 @@ void fn_802E9130(u8 *msg) {
     case 0x12: {
         u8 status;
         u8 bd[6];
-        u8 role;
-        s32 success;
         status = p[0xA];
-        success=status==0;
         bd[5] = p[0xB];
         bd[4] = p[0xC];
         bd[3] = p[0xD];
         bd[2] = p[0xE];
         bd[1] = p[0xF];
         bd[0] = p[0x10];
-        role = p[0x11];
-        if (success) {
-            fn_802F410C(bd, role);
+        reason = p[0x11];
+        if (status == 0) {
+            fn_802F410C(bd, reason);
         }
-        fn_802DFD90(status, bd, role);
+        fn_802DFD90(status, bd, reason);
         break;
     }
     case 0x13:
@@ -7366,9 +7363,9 @@ void fn_802E9130(u8 *msg) {
         break;
     case 0x14: {
         u16 interval;
-        u8 mode;
+        u32 mode;
         u16 handle;
-        u8 status;
+        u32 status;
         handle = p[0xB] + (p[0xC] << 8);
         mode = p[0xD];
         status = p[0xA];
@@ -12267,12 +12264,12 @@ u8 fn_802F5634(void) { return lbl_804DBFA0[1]; }
 void *fn_802F5644(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
  void *fn_802D5BC0(s32);
  void *p;
-s32 payload, length, handle;
+s32 length, payload, handle;
  p=fn_802D5BC0(2);
  if(!p)return 0;
- handle=arg0|0x2000;
  length=arg1+8;
  payload=arg1+4;
+ handle=arg0|0x2000;
  M2C_FIELD(p,u16*,4)=0;
  M2C_FIELD(p,u16*,2)=arg1+12;
  M2C_FIELD(p,u8*,8)=handle;
@@ -13254,7 +13251,7 @@ if(lbl_804DC788[0x414]>=4) { u8 v=p[0x5f]; ((void (*)(u32,void*,s32,s32,s32,s32)
 #pragma pop
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 601
 void fn_802F7D70(void *arg0,u8 arg1,void *arg2) {
     struct Ent { u8 pad[0x64]; u8 flags; u8 pad2[0x23]; u32 mask; void (*cb)(u32, u8); };
     void *fn_802F88B0();
@@ -16714,12 +16711,12 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
     s32 size;
     u8 *out;
     s32 flag;
-    u8 depth;
+    u32 depth;
     u8 *end;
     u8 type;
     u8 *cur, *dst;
     u32 len;
-    s32 sz, d, i, field;
+    s32 field, i, d, sz;
 
     type = *arg0;
     strings = lbl_8041F9F8;
@@ -16727,9 +16724,8 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
     depth = arg5 & 0x7F;
     arg0 = fn_80302800(arg0 + 1, type, &len);
     field = (type >> 3) & 0xF;
-    sz = 0xC;
     len &= 0xFFF;
-    if (len > 4) sz = (s32)len + 8;
+    sz = len > 4 ? len + 8 : 0xC;
     size = (sz + 3) & ~3;
     if (M2C_FIELD(arg1, u32 *, 4) < (u32)size) return 0;
     out = M2C_FIELD(arg1, void **, 0x68);
@@ -16787,7 +16783,7 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
             u32 value = ((arg0[0] << 24) + (arg0[1] << 16)) + (arg0[3] + (arg0[2] << 8));
             M2C_FIELD(out, u32 *, 8) = value;
             arg0 += 4;
-            if (value < 0x10000) {
+            if (M2C_FIELD(out, u32 *, 8) < 0x10000) {
                 len = 2;
                 M2C_FIELD(out, u16 *, 6) = ((u16)field << 12) | 2;
                 M2C_FIELD(out, u16 *, 8) = (u16)M2C_FIELD(out, u32 *, 8);
@@ -16827,7 +16823,7 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
             if (lbl_804DCBA0[0x4630] >= 1) fn_802D8780((void *)0xA0000, strings + 0xD8);
             return end;
         }
-        if (flag != 0 || arg3 == 0xD) depth |= 0x80;
+        if (flag != 0 || arg3 == 0xD) depth = (u8)(depth | 0x80);
         d = (depth & 0xFF) + 1;
         while (arg0 < end) {
             arg0 = fn_802FFEB0(arg0, arg1, arg2, 0, (s32)out, (u8)d);
