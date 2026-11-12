@@ -24428,7 +24428,7 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     self = (u8 *) arg0;
     buf = (u8 *) arg1;
     ret.value = 0;
-    found.value = ret.value;
+    found.value = 0;
     i = 4;
     n.value = M2C_FIELD(self, s32 *, 0xD58);
     while (i < arg2 - 3) {
@@ -27057,7 +27057,7 @@ void fn_8025F81C(void *arg0) {
     }
     }
 }
-#pragma opt_lifetimes reset
+#pragma scheduling reset
 #pragma use_lmw_stmw on
 void fn_8025FE6C(void *arg0) {
 u32 x0,y0,x1,y1,x2,y2,x3,y3;
