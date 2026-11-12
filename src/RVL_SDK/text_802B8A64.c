@@ -2516,6 +2516,7 @@ void fn_802BBA30(const u8 *rm) {
  OSRestoreInterrupts(enabled);
 }
 #pragma global_optimizer reset
+#pragma global_optimizer off
 #pragma push
 void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
