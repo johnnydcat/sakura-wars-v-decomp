@@ -11838,7 +11838,6 @@ void fn_80317280(s32 arg0, s32 arg1) {
  *(volatile u32 *)0xCC008000=reg;
  M2C_FIELD(gx.p,u16 *,2)=0;
 }
-#pragma always_inline reset
 
 #pragma opt_propagation off
 void fn_803172C0(u32 arg0) {
