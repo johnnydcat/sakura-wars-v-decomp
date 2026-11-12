@@ -366,12 +366,13 @@ static inline void SetPieceUVTrial8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *
     extern u8 lbl_80424138[];
     u8 *T = lbl_80424138 + kind * 10;
     f32 *s = &tex.x;
+    f32 dx,dy;
     u8 i2 = T[8];
     u8 i1 = T[9];
     qa[i2] = qc[i2] = T[a + i2];
     qa[i1] = qb[i1] = T[a + i1];
-    qd[i2] = qb[i2] = T[a + i2] + size[0] / (s[i2] * (f32)(T[bx + i2] - T[a + i2]));
-    qd[i1] = qc[i1] = T[a + i1] + size[1] / (s[i1] * (f32)(T[by + i1] - T[a + i1]));
+    qd[i2] = qb[i2] = T[a + i2] + size[0] / ((dx=(f32)(T[bx + i2] - T[a + i2]),dx*=s[i2]));
+    qd[i1] = qc[i1] = T[a + i1] + size[1] / ((dy=(f32)(T[by + i1] - T[a + i1]),dy*=s[i1]));
 }
 static inline void PrepareEightPieceUV8032(f32 *qa,f32 *qb,f32 *qc,f32 *qd,Vec2f8032 *size,Vec2f8032 requested,u8 *piece,s32 a,s32 bx,s32 by) {
     *size=requested;
