@@ -9810,7 +9810,7 @@ M2C_FIELD(gx,u16*,2)=0;
 }
 
 void fn_80314590(u32 arg0, s32 arg1) {
-extern void *__GXData;
+extern GXDataPointer __GXData;
 void *gx;
 void *copy;
 s32 changed;
