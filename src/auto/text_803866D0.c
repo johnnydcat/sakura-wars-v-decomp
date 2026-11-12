@@ -1919,8 +1919,6 @@ void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
     arg0[3] = arg1[3];
 }
 
-#pragma push
-#pragma opt_propagation off
 void fn_80388E20(void) {
 f32 pos[4],dir[4],c[4];
 Color4b color;
@@ -1934,7 +1932,7 @@ lbl_80570AF8=0;
 for(n=4;n<15;n++) {
 light=lbl_8056D638+n*0x40;
 record=(u8 *)lbl_8056E020+n*0x50;
-if(!(M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1u<<n))) continue;
+if(!(M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1<<n))) continue;
 if(n<7) {
 u8 *entry=lbl_8056E678+0x98+offset;
 fn_803A1100(dir,(f32 *)entry);
@@ -1976,11 +1974,10 @@ break;
 default:continue;
 }
 }
-fn_80314860(light,1u<<count);mask|=1u<<count;count++;
+fn_80314860(light,1<<count);mask|=1<<count;count++;
 }
 lbl_80570AF8=mask;
 }
-#pragma pop
 
 #pragma dont_inline off
 void fn_803893C8(void *arg0,void *arg1,void *arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
