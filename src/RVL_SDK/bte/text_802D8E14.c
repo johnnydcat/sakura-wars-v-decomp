@@ -8462,6 +8462,8 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
 #pragma scheduling reset
 #pragma global_optimizer reset
 #pragma scheduling reset
+#pragma global_optimizer reset
+#pragma scheduling reset
 #pragma push
 #pragma opt_lifetimes off
 #pragma scheduling 604
@@ -8474,9 +8476,9 @@ s32 fn_802EBF38(void *a) {
  p->data[0]=14; p->data[1]=4; p->data[2]=6;
  p->data[3]=q[5];p->data[4]=q[4];p->data[5]=q[3];p->data[6]=q[2];p->data[7]=q[1];p->data[8]=q[0];
  fn_802E96E8(p);return 1;
-}
 #pragma scheduling reset
 #pragma pop
+}
 #pragma push
 #pragma scheduling 750
 #pragma opt_lifetimes off
@@ -8627,9 +8629,9 @@ s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  off=0; k0=0x28; k1=4;
  M2C_FIELD(p,s16*,4)=off;
  k2=0x11;
- b2=arg1>>16; b1=arg1>>8;
+ b1=arg1>>8; b2=arg1>>16;
  p[8]=k0;
- b0=arg1>>24; c2=arg2>>16; c1=arg2>>8;
+ b0=arg1>>24; c1=arg2>>8; c2=arg2>>16;
  p[9]=k1;
  d1=arg3>>8; c0=arg2>>24; e1=arg4>>8;
  p[10]=k2;
@@ -9392,20 +9394,21 @@ fn_802E96E8(arg0);
 #pragma push
 #pragma global_optimizer on
 #pragma scheduling reset
+#pragma opt_strength_reduction off
 void fn_802EDCC4(BteCommandPacket *arg0,s32 arg1,s32 arg2,u8 *arg3) {
- void fn_802E96E8(void *);
- s32 opcode=arg1|0xFC00;
- u16 length=arg2+3;
- u8 *dst=arg0->parameters;
- s32 i;
- arg0->length=length;
- arg0->offset=0;
- arg0->opcodeLow=opcode;
- arg0->opcodeHigh=opcode>>8;
- arg0->parameterLength=arg2;
- for(i=0;i<arg2;i++) *dst++=arg3[i];
- fn_802E96E8(arg0);
+  void fn_802E96E8(void *);
+  u8 *dst; s32 i;
+  s32 opcode=arg1|0xFC00;
+  dst=arg0->parameters;
+  arg0->length=arg2+3;
+  arg0->offset=0;
+  arg0->opcodeLow=opcode;
+  arg0->opcodeHigh=opcode>>8;
+  arg0->parameterLength=arg2;
+  for(i=0;i<arg2;i++) *dst++=arg3[i];
+  fn_802E96E8(arg0);
 }
+#pragma opt_strength_reduction on
 #pragma pop
 #pragma scheduling 7400
 void fn_802EDDB8(void) {
