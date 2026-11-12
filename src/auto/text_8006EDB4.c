@@ -16,8 +16,6 @@ typedef struct Table8006EDB4 {
 
 #pragma push
 #pragma opt_strength_reduction off
-#pragma opt_common_subs off
-#pragma opt_propagation off
 #pragma use_lmw_stmw on
 void fn_8006EDB4(void) {
     extern u8 lbl_803E7708[];
