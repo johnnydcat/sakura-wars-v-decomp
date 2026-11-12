@@ -30,8 +30,6 @@ typedef struct QuadVertex {
     s32 color;
 } QuadVertex;
 
-typedef union Color800766A0 { s32 w; struct { u32 a : 8; u32 b : 8; u32 lo : 16; } f; } Color800766A0;
-
 void *fn_80076490(void *arg0, M2C_UNK arg1) {
     void fn_80093C3C(void *, M2C_UNK, s32);
     s32 fn_8000FD20(void);
