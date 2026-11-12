@@ -1,6 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
-typedef struct StateRefCFB4C { const void *p; } StateRefCFB4C;
+typedef struct StateRefCFB4C { s32 *p; } StateRefCFB4C;
 typedef const void *Arg800B4E48T;
 typedef const f32 F32_71F78;
 void fn_800C6094(void *);
