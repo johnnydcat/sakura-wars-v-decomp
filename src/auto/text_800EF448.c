@@ -45720,7 +45720,6 @@ return 0;
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
-#pragma cplusplus on
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -45733,6 +45732,7 @@ static inline s16 WrapAxis43794(s16 v, s16 limit) {
     return (s16)(v % limit);
 }
 #pragma pop
+#pragma cplusplus on
 extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma cplusplus reset
     void fn_80143EE0(void *, s32, s32, s32, s32, s16, s32, s16, s16);
