@@ -43565,7 +43565,7 @@ void fn_8013E6C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma cplusplus on
 #pragma fp_contract off
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 extern "C" void *fn_8013E738(void *arg0) {
     M2C_UNK fn_801A3E10(void *);
     extern u8 lbl_80400D68[];
