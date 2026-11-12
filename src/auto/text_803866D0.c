@@ -5766,6 +5766,7 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
         }
         temp_f0=lbl_80575988;
         temp_f31=sp8;
+        a=spC;
         temp_f0 = temp_f0 - temp_f31;
         temp_f30 = M2C_FIELD(arg3, f32 *, 0x30);
         y = M2C_FIELD(arg3, f32 *, 0x34);
