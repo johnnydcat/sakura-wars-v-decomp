@@ -45,6 +45,7 @@ M2C_FIELD(p,s32*,0x14)=id; M2C_FIELD(p,f32*,0x18)=a; M2C_FIELD(p,f32*,0x1C)=b; M
 extern Params673B4 lbl_803C0B18;
 extern const f32 lbl_80573194, lbl_805731A8, lbl_805731AC;
 typedef struct QuatA040 { f32 x,y,z,w; } QuatA040;
+typedef struct Camera70570 { u8 unk_0[0x50]; void *body; } Camera70570;
 static inline QuatA040 conjugateA040(const QuatA040 *q) {
  QuatA040 r; r.x=-q->x; r.y=-q->y; r.z=-q->z; r.w=q->w; return r;
 }
@@ -7527,7 +7528,6 @@ fn_800B15F8(M2C_FIELD(arg0,s32*,0x50),pos);
 void fn_80170570(void *arg0, void *arg1) {
     typedef struct { QuatA040 p, n; } Hit8;
     typedef struct { QuatA040 origin, dir; } Ray8;
-    typedef struct { void *p; } GRef;
     extern const f32 lbl_80573200, lbl_80573208;
     void fn_80171F90(void *, void *, void *, void *);
     void fn_801720E0(void *, void *, void *, void *);
@@ -7549,8 +7549,6 @@ void fn_80170570(void *arg0, void *arg1) {
     u32 flags;
     QuatA040 *res;
     void *w, *p;
-    GRef g;
-    void *body;
     s32 saved;
     f32 radius, len, s, best, dx, dz, vx, vz;
     u8 shape[0x88];
@@ -7558,7 +7556,6 @@ void fn_80170570(void *arg0, void *arg1) {
     Ray8 ray;
     Hit8 hitA, hitB;
     QuatA040 pos, rot, c78, v68, t58, c48, c38, t28, t18, t8;
-    f32 zero;
 
     flags = M2C_FIELD(arg0, u32 *, 4);
     if (flags & 0x80) {
@@ -7568,11 +7565,10 @@ void fn_80170570(void *arg0, void *arg1) {
     } else {
         fn_80171598(arg0, arg1, &pos, &rot);
     }
-    g.p = lbl_8056FFBC;
-    body = M2C_FIELD(arg0, void **, 0x50);
-    radius = M2C_FIELD(body, f32 *, 0x20);
-    zero = lbl_80573200;
-    if (zero == M2C_FIELD(g.p, f32 *, 0x3094) && M2C_FIELD(g.p, f32 *, 0x30A4) > zero &&
+    p = lbl_8056FFBC;
+    w = M2C_FIELD(arg0, void **, 0x50);
+    radius = M2C_FIELD(w, f32 *, 0x20);
+    if (lbl_80573200 == M2C_FIELD(p, f32 *, 0x3094) && M2C_FIELD(p, f32 *, 0x30A4) > lbl_80573200 &&
         (M2C_FIELD(arg1, u32 *, 0xA8) & 1)) {
         M2C_FIELD(arg0, u32 *, 4) &= ~2;
     }
@@ -9909,7 +9905,7 @@ void fn_801757AC(void *arg0) {
                             fn_80174E6C(item + 4, -1);
                             fn_8000D810(item);
                         }
-                        list->items[j] = NULL;
+                        M2C_FIELD(list->items, s32 *, j) = 0;
                     }
                 }
                 if (list->items != NULL) {
