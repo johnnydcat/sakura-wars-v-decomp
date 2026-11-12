@@ -20521,7 +20521,6 @@ static inline u8 *Unk80251D28_SubOf(u8 *g) {
 
 #pragma opt_propagation off
 #pragma optimization_level 2
-#pragma opt_strength_reduction off
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
@@ -20542,7 +20541,7 @@ void fn_80251D28(void) {
     p = (s32 *) (g + 0x10);
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
         M2C_FIELD(g, s32 *, 4) = 0;
-        entry = p + 0x1C;
+        entry = (s32 *) ((u8 *) p + 0x70);
         count = 0;
         i = 0;
         do {
@@ -40685,7 +40684,8 @@ s64 predicted,limit,amount,steps,shift,average, input;
 struct { u64 value; } delta;
 struct { u32 *p; } log;
 s32 i,sum,mean,difference,length,value,previous,count,index;
-
+s64 out,in,rate,t;
+s32 ms,last;
 U64Pair *clock=(U64Pair*)arg2;
 log.p=lbl_8048A008;
 if(clock->b==1 || M2C_FIELD(arg0,s32*,0)==0){*arg3=*arg1;return;}
@@ -40753,8 +40753,6 @@ if(M2C_FIELD(arg0,s32*,8)==0){
 }
 log.p[4]=(u32)arg0;
 if(log.p[1]){
-s64 out,in,rate,t;
-s32 ms,last;
 t=M2C_FIELD(arg0,s64*,0x118);rate=M2C_FIELD(arg0,s64*,0x120);
 out=M2C_FIELD(arg0,s64*,0x128);in=M2C_FIELD(arg0,s64*,0x108);
 last=M2C_FIELD(arg0,s32*,0x194);
