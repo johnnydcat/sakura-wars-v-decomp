@@ -11318,7 +11318,6 @@ void fn_802F2FE8(u8 *arg0,BtePacket *packet) {
 #pragma scheduling 750
 
 #pragma push
-#pragma scheduling 601
 #pragma peephole off
 
 #pragma push
@@ -15802,6 +15801,7 @@ send:
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma scheduling 750
+#pragma opt_lifetimes off
 void fn_802FD418(void *arg0) {
  M2C_UNK fn_802D8E00(void *);
  void fn_802D8D90(void *,s16,s32);
