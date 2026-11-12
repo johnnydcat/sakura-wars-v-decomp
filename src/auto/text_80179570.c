@@ -24,9 +24,8 @@ typedef struct {
 } Variant;
 
 void fn_800B15F8(void*,void*);
-extern const f32 lbl_80573290;
 static inline void SetColor3_80179C40(void *temp, f32 *a, void *self){
-    if(M2C_FIELD(self,f32*,0x2D8)==lbl_80573290){
+    if(M2C_FIELD(self,f32*,0x2D8)==0.0f){
         M2C_FIELD(temp,f32*,0x30)=a[0];
         M2C_FIELD(temp,f32*,0x34)=a[1];
         M2C_FIELD(temp,f32*,0x38)=a[2];
