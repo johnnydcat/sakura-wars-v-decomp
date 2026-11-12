@@ -26751,6 +26751,8 @@ M2C_FIELD(arg0,s32*,0xCDC)++;
 }
 }
 #pragma pop
+#pragma push
+#pragma scheduling 7400
 void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     s32 off;
     s32 n;
@@ -26817,6 +26819,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
 #undef C_ROW
 #undef C_NEXT
 }
+#pragma pop
 
 #pragma global_optimizer reset
 #pragma push
@@ -46057,7 +46060,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     M2C_UNK fn_80292B24(s32, s32, M2C_UNK, s32, s32, M2C_UNK);
     u8 sp8[0xFA0];
     u8 *obj;
-    union {u8 *p; s32 *out;} result;
+    u8 *res;
     u8 *node;
     u8 *info;
     void *req;
@@ -46067,7 +46070,6 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     s32 flag;
     s32 v8, v10;
 
-    result.out = arg2;
     if (fn_8028BF1C(arg0, 0) != 0) {
         const u8 *a = lbl_803D2B50 + 0x3F;
         const u8 *b = lbl_803D2B50 + 0x1A;
@@ -46146,11 +46148,11 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
         flag = ((s32 (*)(s32, s32, s32)) M2C_FIELD(M2C_FIELD(lbl_80570108, void **, 0x38), void **, 8))(arg1, 0, 2) == 0x7FFFFFFF;
     }
     if (flag == 1) {
-        result.p = (u8 *) fn_8028C310(sp8 + 0x830, sp8 + 4);
+        res = (u8 *) fn_8028C310(sp8 + 0x830, sp8 + 4);
     } else {
-        result.p = (u8 *) fn_8028C220(obj, sp8 + 0x830, sp8 + 4, result.out);
+        res = (u8 *) fn_8028C220(obj, sp8 + 0x830, sp8 + 4, arg2);
     }
-    if (result.p != 0) {
+    if (res != 0) {
         if (obj != NULL) {
             if (obj != NULL) memset(obj, 0, 0x34);
             if (obj == M2C_FIELD(lbl_80570108, void **, 0x2C)) M2C_FIELD(lbl_80570108, void **, 0x2C) = NULL;
@@ -46160,16 +46162,16 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
         {
             const u8 *a = lbl_803D2B50 + 0x77;
             const u8 *b = lbl_803D2B50 + 0x1A;
-            if (!lbl_80570108) { lbl_8057010C = -203; result.p = (u8 *) -203; }
+            if (!lbl_80570108) { lbl_8057010C = -203; res = (u8 *) -203; }
             else {
                 if (M2C_FIELD(lbl_80570108, s32 *, 0x40)) {
-                    fn_80249940((s32) lbl_8048A910, 256, (s32) (lbl_803D2B50 + 0x25), (s32) result.p, a, b, 0x432);
-                    ((void (*)(s32, void *, s32)) M2C_FIELD(lbl_80570108, void **, 0x40))(M2C_FIELD(lbl_80570108, s32 *, 0x44), lbl_8048A910, (s32) result.p);
+                    fn_80249940((s32) lbl_8048A910, 256, (s32) (lbl_803D2B50 + 0x25), (s32) res, a, b, 0x432);
+                    ((void (*)(s32, void *, s32)) M2C_FIELD(lbl_80570108, void **, 0x40))(M2C_FIELD(lbl_80570108, s32 *, 0x44), lbl_8048A910, (s32) res);
                 }
-                lbl_8057010C = (s32) result.p;
+                lbl_8057010C = (s32) res;
             }
         }
-        return (s32) result.p;
+        return (s32) res;
     }
     M2C_FIELD(obj, s32 *, 4) = M2C_FIELD(sp8, s32 *, 0x89C);
     memcpy(obj + 0x2C, sp8 + 0x838, 8);
@@ -46177,12 +46179,12 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     node = (u8 *) M2C_FIELD(lbl_80570108, s32 *, 0x48);
     tmp = fn_8028F9B0(obj, n, 1, (s32 *) node);
     if (tmp != 1) {
-        result.p = NULL;
+        res = NULL;
     } else {
         fn_80292B24((s32) node, tmp << 11, 0x800, n, (s32) (obj + 0x24), 8);
-        result.p = (u8 *) M2C_FIELD(lbl_80570108, s32 *, 0x48);
+        res = (u8 *) M2C_FIELD(lbl_80570108, s32 *, 0x48);
     }
-    if (result.p == NULL) {
+    if (res == NULL) {
         if (obj != NULL) {
             if (obj != NULL) memset(obj, 0, 0x34);
             if (obj == M2C_FIELD(lbl_80570108, void **, 0x2C)) M2C_FIELD(lbl_80570108, void **, 0x2C) = NULL;
@@ -46205,7 +46207,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     fn_80291C14();
     {
         const s8 *p=(const s8*)(lbl_803D2B50+0x8B);
-        const s8 *q=(const s8*)(result.p+1);
+        const s8 *q=(const s8*)(res+1);
         s32 k;
         for(k=0;k<5;k++) {
             if(*p++ != *q++) {flag=0;goto checked_magic;}
@@ -46228,7 +46230,7 @@ checked_magic:;
         lbl_8057010C = -0x69;
         return -0x69;
     }
-    fn_802907E8(sp8 + 0x30, result.p);
+    fn_802907E8(sp8 + 0x30, res);
     M2C_FIELD(obj, s32 *, 8) = M2C_FIELD(sp8, s32 *, 0xC4);
     M2C_FIELD(obj, s32 *, 0xC) = M2C_FIELD(sp8, s32 *, 0xB8);
     fn_80290738(0, 0, (s32 *) sp8);
