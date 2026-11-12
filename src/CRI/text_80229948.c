@@ -30613,7 +30613,7 @@ if(arg2==0) {arg1=1;arg2=1;}
 if(arg1==arg2) {whole=0;frac=0;}
 else {
 value=1731.2340087890625f*(f32)fn_80224584((f32)arg1/(f32)arg2);
-whole=(s32)(value*0.01f);
+whole=(s32)(0.01f*value);
 n=whole*100;
 if((f32)(s32)(0.5f+(value-(f32)n)) > 0.5f+(value-(f32)n))
 frac=(s32)(0.5f+(value-(f32)n))-1;
@@ -34837,7 +34837,7 @@ delta=t-base[9];
 }
 count=delta;
 } else {
-if(M2C_FIELD(M2C_FIELD(arg0,void**,0),const u8**,12)!=lbl_803D1778) {amount=delta=0;{u32 hz=44100;rate=(s32)hz;}goto convert;}
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0),const u8**,12)!=lbl_803D1778) {amount=delta=0;rate=44100U;goto convert;}
 if(fn_80270DE8((s32)arg0,&amount,&rate)==0) delta=-1;
 else {
 convert:
@@ -35192,7 +35192,7 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
 }
 
 #pragma use_lmw_stmw on
-#pragma opt_propagation off
+#pragma opt_propagation on
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
