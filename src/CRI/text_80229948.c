@@ -1886,7 +1886,6 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     u16 serial;
     s32 ret;
     s32 size;
-    s32 quo;
     s32 sp24, sp20, sp1C, sp18, sp14, sp10, spC, sp8;
 
     sp8 = arg4;
