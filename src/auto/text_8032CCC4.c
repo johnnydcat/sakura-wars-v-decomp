@@ -362,6 +362,17 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     qd[i2] = qb[i2] = T[a + i2] + size[0] / ((f32)(T[bx + i2] - T[a + i2]) * s[i2]);
     qd[i1] = qc[i1] = T[a + i1] + size[1] / ((f32)(T[by + i1] - T[a + i1]) * s[i1]);
 }
+static inline void SetPieceUVTrial8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
+    extern u8 lbl_80424138[];
+    u8 *T = lbl_80424138 + kind * 10;
+    f32 *s = &tex.x;
+    u8 i2 = T[8];
+    u8 i1 = T[9];
+    qa[i2] = qc[i2] = T[a + i2];
+    qa[i1] = qb[i1] = T[a + i1];
+    qd[i2] = qb[i2] = T[a + i2] + size[0] / (s[i2] * (f32)(T[bx + i2] - T[a + i2]));
+    qd[i1] = qc[i1] = T[a + i1] + size[1] / (s[i1] * (f32)(T[by + i1] - T[a + i1]));
+}
 
 #pragma push
 #pragma sdata2_threshold 0
@@ -500,9 +511,6 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
 }
 #pragma pop
 
-#pragma push
-#pragma opt_strength_reduction off
-#pragma cplusplus on
 extern "C" void fn_8032E330(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg3, u8 arg4) {
 s32 fn_80325490(void *, u8);
 void fn_80325540(s32, u8);
@@ -606,7 +614,6 @@ fn_80325B90(&pos,&size,1,(s32)uv[0],(void *)((u32)colors & -(ret != 0)),arg4);
 
 }
 #pragma cplusplus reset
-#pragma pop
 
 #pragma pop
 extern "C" Rect8032 fn_8032F060(void *arg0, s32 arg1, void *arg2) {
