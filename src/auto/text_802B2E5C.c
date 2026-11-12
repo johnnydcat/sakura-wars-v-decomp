@@ -701,7 +701,6 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     M2C_UNK vsnprintf();
     Obj802B42E0 obj;
     s32 n;
-    s32 limit;
     s32 v60;
     s32 v5C;
     s32 v58;
