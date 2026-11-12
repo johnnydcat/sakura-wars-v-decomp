@@ -30,6 +30,8 @@ typedef struct QuadVertex {
     s32 color;
 } QuadVertex;
 
+typedef union Color800766A0 { s32 w; struct { u32 a : 8; u32 b : 8; u32 lo : 16; } f; } Color800766A0;
+
 void *fn_80076490(void *arg0, M2C_UNK arg1) {
     void fn_80093C3C(void *, M2C_UNK, s32);
     s32 fn_8000FD20(void);
@@ -119,6 +121,7 @@ void fn_8007660C(void *arg0) {
     }
 }
 
+#pragma opt_lifetimes on
 void fn_800766A0(void *arg0) {
     M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
     M2C_UNK fn_800AEDE4(void *, s32);
@@ -141,7 +144,11 @@ void fn_800766A0(void *arg0) {
     f32 x1;
     f32 y1;
     f32 z;
-    s32 color;
+    s32 src;
+    s32 alpha;
+    s32 packed;
+    s32 tmp;
+    union { s32 w; struct { u32 a : 8; u32 b : 8; u32 lo : 16; } f; } color;
     s32 var_r31;
 
     if (!(M2C_FIELD(arg0, f32 *, 0x9C) <= lbl_80571878)) {
@@ -153,26 +160,31 @@ void fn_800766A0(void *arg0) {
         x0 = spC;
         y0 = sp8;
         x1 = x0 + (sp1C / sp14);
-        color = M2C_FIELD(arg0, s32 *, 0xB0) & 0xFF0000;
+        src = M2C_FIELD(arg0, s32 *, 0xB0);
+        tmp = src & 0xFF0000;
+        color.w = tmp;
         y1 = y0 + (sp18 / sp10);
         z = lbl_80571878;
-        color = color | ((s32) M2C_FIELD(arg0, f32 *, 0x9C) << 24) | (M2C_FIELD(arg0, s32 *, 0xB0) & 0xFFFF);
+        alpha = (s32) M2C_FIELD(arg0, f32 *, 0x9C);
+        color.f.a = alpha;
+        color.f.lo = src;
+        packed = color.w;
         v[0].x = x0;
         v[0].y = y0;
         v[0].z = z;
-        v[0].color = color;
+        v[0].color = packed;
         v[1].x = x0;
         v[1].y = y1;
         v[1].z = z;
-        v[1].color = color;
+        v[1].color = packed;
         v[2].x = x1;
         v[2].y = y0;
         v[2].z = z;
-        v[2].color = color;
+        v[2].color = packed;
         v[3].x = x1;
         v[3].y = y1;
         v[3].z = z;
-        v[3].color = color;
+        v[3].color = packed;
         fn_80362410(v, 4, 1);
         fn_800AEDE4(state, -1);
     }
