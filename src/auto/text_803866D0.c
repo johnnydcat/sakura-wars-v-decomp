@@ -2499,7 +2499,7 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
 
 #pragma dont_inline off
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_8038A7F0(void *arg0, void *arg1) {
     typedef struct { V4M pos; V4M nrm; f32 pad[3]; } TriVtx;
     s32 fn_80388CAC(s32);
