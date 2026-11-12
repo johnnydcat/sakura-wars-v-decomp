@@ -10630,7 +10630,7 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 #pragma pop
 #pragma opt_lifetimes off
 void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     extern const f32 lbl_80575458;
     s32 mtx[6];
     u32 reg;
