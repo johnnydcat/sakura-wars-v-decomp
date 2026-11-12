@@ -10687,7 +10687,6 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     void fn_8034EE50(void);
     extern u8 lbl_804EE020[712];
     extern OSFatalParam lbl_804EE2E8;
-    OSFatalParam *p;
     u32 retrace;
     s64 start;
 
@@ -10729,10 +10728,9 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     } else {
         OSSetArenaHi(*(s32 *)0x80000038);
     }
-    p = &lbl_804EE2E8;
-    p->fg = fg;
-    p->bg = bg;
-    p->msg = msg;
+    lbl_804EE2E8.fg = fg;
+    lbl_804EE2E8.bg = bg;
+    lbl_804EE2E8.msg = msg;
     fn_8034C650(fn_8034EE50, OSGetArenaHi());
 #pragma pop
 }
