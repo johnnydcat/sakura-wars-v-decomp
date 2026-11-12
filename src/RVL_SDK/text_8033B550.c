@@ -8333,13 +8333,6 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 }
 
 #pragma opt_propagation on
-#pragma dont_inline off
-void fn_80348F90(s32, void *);
-static inline s32 HBMCall80348F90(void *path, void *ctx) {
-    s32 fn_8030FE40(void *, void *, void *, void *, void *);
-    return fn_8030FE40(path, (u8 *) ctx + 0xAC, (u8 *) ctx + 0xB0, (void *) fn_80348F90, ctx);
-}
-#pragma dont_inline on
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
