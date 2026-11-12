@@ -16554,6 +16554,7 @@ void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 #pragma scheduling reset
+#pragma opt_prologue reset
 #pragma peephole reset
 
 #pragma use_lmw_stmw on
