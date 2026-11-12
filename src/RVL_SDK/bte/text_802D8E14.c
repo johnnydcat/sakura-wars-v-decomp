@@ -8814,7 +8814,6 @@ p->len=10;p->offset=0;
 for(i=0;i<6;i++)*pp++=((u8*)arg0)[5-i];
 *pp++=arg1;
 fn_802E96E8(p);return 1;
-#pragma peephole on
 }
 #pragma scheduling reset
 #pragma pop
