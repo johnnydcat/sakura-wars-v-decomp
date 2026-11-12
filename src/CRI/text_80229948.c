@@ -8318,7 +8318,6 @@ extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
 s32 b2;
 s16 x1,x2;
-s32 blocks;
 s16 sample1,sample2;
 s32 hi1,lo1,lo2;
 s32 b1;
@@ -8326,7 +8325,7 @@ s32 mix2,j;
 s8 *p=(s8*)arg0;
 s16 *outA=(s16*)arg2,*outB=(s16*)arg4;
 s16 *histA=(s16*)arg3,*histB=(s16*)arg5,*statep=(s16*)arg8;
-blocks=arg1/2;
+s32 blocks=arg1/2;
 hist1=histA[0];hist2=histA[1];hist3=histB[0];hist4=histB[1];
 for(i=0;i<blocks;i++) {
 sample1=*(s16*)p;if(sample1&0x8000)return i*2;
@@ -22329,7 +22328,7 @@ extern s32 lbl_804739E4,lbl_804739E8,lbl_804739EC,lbl_804739F0,lbl_804739F4,lbl_
 M2C_UNK memcpy(void*,const void*,u32);
 void fn_802864A0(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
-struct { s8 tbl[64]; } table;
+s8 tbl[64];
 u8 *perm;
 u8 *work;
 s8 *ip;
@@ -22340,21 +22339,21 @@ struct { s32 n; } index;
 s32 j;
 work=lbl_80471DA8;
 perm=lbl_803D1258;
-for(index.n=0;index.n<64;index.n++) table.tbl[index.n]=index.n;
-ip=table.tbl;
+for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
+ip=tbl;
 t1=(s8*)(perm+0x20);
 t2=(s8*)(perm+0x60);
 off=0;
 for(index.n=0;index.n<8;index.n++) {
 u8 *dst=(u8*)(arg0+off);
-dst[0x1120]=table.tbl[t1[0]]; work[ip[0]]=t2[0];
-dst[0x1121]=table.tbl[t1[1]]; work[ip[1]]=t2[1];
-dst[0x1122]=table.tbl[t1[2]]; work[ip[2]]=t2[2];
-dst[0x1123]=table.tbl[t1[3]]; work[ip[3]]=t2[3];
-dst[0x1124]=table.tbl[t1[4]]; work[ip[4]]=t2[4];
-dst[0x1125]=table.tbl[t1[5]]; work[ip[5]]=t2[5];
-dst[0x1126]=table.tbl[t1[6]]; work[ip[6]]=t2[6];
-dst[0x1127]=table.tbl[t1[7]]; work[ip[7]]=t2[7];
+dst[0x1120]=tbl[t1[0]]; work[ip[0]]=t2[0];
+dst[0x1121]=tbl[t1[1]]; work[ip[1]]=t2[1];
+dst[0x1122]=tbl[t1[2]]; work[ip[2]]=t2[2];
+dst[0x1123]=tbl[t1[3]]; work[ip[3]]=t2[3];
+dst[0x1124]=tbl[t1[4]]; work[ip[4]]=t2[4];
+dst[0x1125]=tbl[t1[5]]; work[ip[5]]=t2[5];
+dst[0x1126]=tbl[t1[6]]; work[ip[6]]=t2[6];
+dst[0x1127]=tbl[t1[7]]; work[ip[7]]=t2[7];
 off+=8;
 ip+=8;
 t1+=8;
@@ -25730,7 +25729,7 @@ for(i=0x10;i>=0x10;i-=16) { v0=i|0x4403; v1=i|0x402; for(j=0;j<16;j++) q[j]=v0; 
 void fn_8025B6D8(void) {
 extern s16 lbl_80472D40[128],lbl_80472E40[32];
 s32 v,i;
-struct { s16 k; s16 j; } c;
+struct { s16 v; } j, k;
 s16 *q;
 s16 *p=lbl_80472D40;
 *p++=0x240;
@@ -25770,11 +25769,12 @@ p[2]=v|0x880A; p[3]=v|0x880A;
 p[4]=v|0xA809; p[5]=v|0xA809; p[6]=v|0xA809; p[7]=v|0xA809;
 p+=8;
 }
-for(i=0,c.j=0x90;i<2;i++,c.j-=16) {
-p[0]=c.j|7; p[1]=c.j|7;
-p[2]=c.j|0xA00A; p[3]=c.j|0xA00A;
-p[4]=c.j|0x8809; p[5]=c.j|0x8809; p[6]=c.j|0x8809; p[7]=c.j|0x8809;
-p[8]=c.j|0xA808; p[9]=c.j|0xA808; p[10]=c.j|0xA808; p[11]=c.j|0xA808; p[12]=c.j|0xA808; p[13]=c.j|0xA808; p[14]=c.j|0xA808; p[15]=c.j|0xA808;
+k.v=0x10;
+for(i=0,j.v=0x90;i<2;i++,j.v-=16) {
+p[0]=j.v|7; p[1]=j.v|7;
+p[2]=j.v|0xA00A; p[3]=j.v|0xA00A;
+p[4]=j.v|0x8809; p[5]=j.v|0x8809; p[6]=j.v|0x8809; p[7]=j.v|0x8809;
+p[8]=j.v|0xA808; p[9]=j.v|0xA808; p[10]=j.v|0xA808; p[11]=j.v|0xA808; p[12]=j.v|0xA808; p[13]=j.v|0xA808; p[14]=j.v|0xA808; p[15]=j.v|0xA808;
 p+=16;
 }
 q=lbl_80472E40;
@@ -25784,11 +25784,11 @@ q=lbl_80472E40;
 *q++=0x44;*q++=-22459;
 *q++=0x33;*q++=0x8835;*q++=-22476; *q++=-22476;
 *q++=0x23;*q++=0x8825;*q++=-22492; *q++=-22492;
-for(i=0,c.k=0x10;i<1;i++,c.k-=16) {
-*q++=c.k|1; *q++=c.k|1;
-*q++=c.k|0xA004; *q++=c.k|0xA004;
-*q++=c.k|0x8803; *q++=c.k|0x8803; *q++=c.k|0x8803; *q++=c.k|0x8803;
-*q++=c.k|0xA802; *q++=c.k|0xA802; *q++=c.k|0xA802; *q++=c.k|0xA802; *q++=c.k|0xA802; *q++=c.k|0xA802; *q++=c.k|0xA802; *q++=c.k|0xA802;
+for(i=0;i<1;i++,k.v-=16) {
+*q++=k.v|1; *q++=k.v|1;
+*q++=k.v|0xA004; *q++=k.v|0xA004;
+*q++=k.v|0x8803; *q++=k.v|0x8803; *q++=k.v|0x8803; *q++=k.v|0x8803;
+*q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802; *q++=k.v|0xA802;
 }
 }
 #pragma use_lmw_stmw reset
