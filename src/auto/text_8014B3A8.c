@@ -1387,6 +1387,7 @@ static inline Rec8014 *findRecOwner8014(void *owner, s32 key) {
     return 0;
 }
 static inline u32 countRec50234(RecTable8014 *table,s32 key) { Rec8014 *r=findRec8014(table,key); return r ? r->count : 0; }
+static inline u32 countRecAlt50234(s32 key,RecTable8014 *table) { Rec8014 *r=findRec8014(table,key); return r ? r->count : 0; }
 static inline u32 *listRec50234(RecTable8014 *table,s32 key) { Rec8014 *r=findRec8014(table,key); return r ? (u32*)r->pad[0] : 0; }
 #pragma cplusplus on
 #pragma opt_common_subs off
@@ -1457,8 +1458,7 @@ extern "C" void fn_8014D63C(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, s32 *, 0x19C) = 1;
     }
     tbl.p = (RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-    key = *(Key*)((u8*)lbl_8056FF68 + 0xC);
-    n = countRec50234(tbl.p, key.value);
+    n = countRec50234(tbl.p, *(s32*)((u8*)lbl_8056FF68 + 0xC));
     if (n <= 1) {
         M2C_FIELD(arg0, s32 *, 0x194) = 2;
     } else if (r == 0) {
@@ -4091,7 +4091,7 @@ fn_801C8D28(unit);return (u8*)unit+0x150;
 extern "C" s32 fn_80152C04(s32 arg0) {
 extern void *lbl_8056FFBC; extern const f32 lbl_80572F7C;
 void *mgr,*list; s32 done; void *item,*obj;
-u32 i,word,kindValue; struct {u32 v;} kind; void *child; struct {u32 v;} high; s32 ok;
+u32 i,word,kindValue; struct {u32 v;} kind; struct {u32 v;} high; s32 ok;
 mgr=fn_80166244(0);
 if(!M2C_FIELD(mgr,void**,0x4C)||!M2C_FIELD(mgr,s32*,0x50))list=0;
 else list=**(void***)((u8*)mgr+0x4C);
@@ -4105,9 +4105,7 @@ i=*fn_801C116C(item)==1?29:30;
 obj=fn_8001BB14(0xD0);if(obj)obj=fn_8001A024(obj,lbl_80572F7C);
 M2C_FIELD(arg0,void**,0x36C)=obj;if(!obj)return 0;
 fn_8001AC78(obj,M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x64),void**,0x70),i,0,0,0);
-child=M2C_FIELD(item,void**,0x46C);
-if(child){fn_801C8D28(child);child=(u8*)child+0x150;}else{fn_801C8D28(item);child=(u8*)item+0x150;}
-fn_8039E270((u8*)M2C_FIELD(arg0,void**,0x36C)+0x10,child);done=1;
+fn_8039E270((u8*)M2C_FIELD(arg0,void**,0x36C)+0x10,UnitPosition(item));done=1;
 }else{
 if(!list)return 0;
 for(i=0;i<fn_8001ED38(list);i++){
