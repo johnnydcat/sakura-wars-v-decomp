@@ -738,6 +738,10 @@ static inline f32 ReadParticleFloat398CC(void *obj, s32 offset) {
     return *(f32 *)&bits;
 }
 
+static inline f32 SwapParticleValueC930(f32 value) {
+    u32 bits = __lwbrx(&value, 0);
+    return *(f32 *)&bits;
+}
 static inline f32 ReadSwapF32(f32 *p) {
     f32 v = *p;
     u32 u = __lwbrx(&v, 0);
@@ -19083,7 +19087,7 @@ extern "C" s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     arg1 = (s32)((u8 *) arg0 + arg1 * 0x24);
     M2C_FIELD(arg1, f32 *, 0x48) = M2C_FIELD(arg1, f32 *, 0x4C);
     M2C_FIELD(arg1, void **, 0x40) = M2C_FIELD(M2C_FIELD(obj, void ***, 4)[M2C_FIELD(arg1, s32 *, 0x50)], void **, 4);
-    if (arg2 != 0) {
+    if (arg2) {
         t = M2C_FIELD(arg1, f32 *, 0x54) = fn_800303C4(arg0, off, SwapF32p_8004747C(M2C_FIELD(arg1, f32 **, 0x40) + 3), SwapF32p_8004747C(M2C_FIELD(arg1, f32 **, 0x40) + 4));
         M2C_FIELD(arg1, f32 *, 0x58) = (f32) t;
     }
@@ -23999,7 +24003,7 @@ void fn_8003C930(void *arg0) {
                 for (i = 0; i < (s32)SwapU32_80048E44(M2C_FIELD((p2c = M2C_FIELD(arg0, void **, 0x2C)), u32 *, 0x58)); i++) {
                     if ((s32)SwapU32_80048E44(M2C_FIELD(p2c, u32 *, 0x5C)) == 1 &&
                         (f32)M2C_FIELD(arg0, s32 *, 0x7C) >= ReadSwapF32(&M2C_FIELD(p2c, f32 *, 0x60))) {
-                        continue;
+                        break;
                     }
                     fn_8003D2D0(arg0, fn_8003F614(arg0), 0);
                 }
@@ -32870,7 +32874,7 @@ f32 step;
     } else if (M2C_FIELD(arg0, s32 *, 0xBC) != 0) {
         return;
     }
-    M2C_FIELD(arg0, f32 *, 0x9C) += farg0;
+    M2C_FIELD(arg0, f32 *, 0x9C) = M2C_FIELD(arg0, f32 *, 0x9C) + farg0;
     p = M2C_FIELD(arg0, void **, 0x2C);
     if (M2C_FIELD(arg0, f32 *, 0x9C) < SwapF32p_8004747C((f32 *) ((u8 *) p + 4))) return;
     if (farg0 >= lbl_805714F8) {
