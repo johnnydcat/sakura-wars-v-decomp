@@ -16101,8 +16101,8 @@ void fn_80249358(void) {
 }
 
 s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
-static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
-    fn_80353A10(th, fn, 0, stack + size, size, prio, 1);
+static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, const s32 *cfg, s32 idx) {
+    fn_80353A10(th, fn, 0, stack + size, size, cfg[idx], 1);
 }
 #pragma push
 #pragma global_optimizer on
