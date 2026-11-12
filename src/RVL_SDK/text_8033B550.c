@@ -3031,9 +3031,9 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0, Vec2D690 *, 0x4ec);
     M2C_FIELD(arg0, u16 *, 0x4fc)=lbl_8056F840;
     M2C_FIELD(arg0, u16 *, 0x138)=clear;
-    do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0xf0);
+    do { p[8]=-1; p-=12; } while((u8 *)p >= (u8 *)arg0+0xf0);
     p=(s8 *)arg0+0x12c;
-    do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0x120);
+    do { p[8]=-1; p-=12; } while((u8 *)p >= (u8 *)arg0+0x120);
     M2C_FIELD(arg0, u8 *, 0x13b)=clear;
     M2C_FIELD(arg0, u8 *, 0x555)=1;
 }
@@ -8333,18 +8333,24 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 }
 
 #pragma opt_propagation on
+#pragma dont_inline off
+void fn_80348F90(s32, void *);
+static inline s32 HBMCall80348F90(void *path, void *ctx) {
+    s32 fn_8030FE40(void *, void *, void *, void *, void *);
+    return fn_8030FE40(path, (u8 *) ctx + 0xAC, (u8 *) ctx + 0xB0, (void *) fn_80348F90, ctx);
+}
+#pragma dont_inline on
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
 void OSReport(const char *, ...);
 u32 path;
-u8 *p2, *p3;
 if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=(p2=(u8*)arg1+0xAC,p3=(u8*)arg1+0xB0,fn_8030FE40((void*)path,p2,p3,(void*)fn_80348F90,arg1));
+arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -8372,7 +8378,7 @@ M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(0),arg1);
 } else { OSReport(lbl_80427934,lbl_8042791C); M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(-117),arg1); }
 } else M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 }
-#pragma opt_propagation off
+#pragma opt_propagation on
 s32 reserveFileDescriptor(void) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -16646,7 +16652,7 @@ void fn_8035AB20(void) {
  lbl_80570880=0; lbl_8057087C=0; lbl_80570878=0;
  lbl_80570874=0; lbl_80570870=0; lbl_8057086C=0;
  lbl_80570850=0; lbl_8057084C=1; lbl_80570848=2;
- for(i=0;i<288;i++,a++,b++,c++) {*a=0; *b=0; *c=0;}
+ for(i=0;i<288;i++) {*a++=0; *b++=0; *c++=0;}
  memset(&lbl_8057088C,0,3);
  memset(&lbl_80570888,0,3);
  memset(&lbl_80570884,0,3);
