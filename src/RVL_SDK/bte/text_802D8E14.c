@@ -6896,6 +6896,8 @@ void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
 #pragma global_optimizer reset
 
 #pragma push
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
 s32 fn_802E822C(s32 arg0,BteArg822C arg1) {
  void *fn_802E0E18();
  u8 fn_802EB944(s32,BteArg944);
