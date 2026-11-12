@@ -9613,7 +9613,7 @@ void fn_803140A0(u32 arg0) {
 }
 
 void fn_803140C0(u32 arg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx = __GXData;
     u32 reg;
 
