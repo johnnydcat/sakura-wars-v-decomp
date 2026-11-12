@@ -16538,15 +16538,12 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma peephole off
-#pragma opt_prologue on
 #pragma scheduling 603
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
-    u32 kind;
 
-    kind = M2C_FIELD(arg1, const u32 *, 0) >> 28;
-    if (kind == 3) {
+    if (M2C_FIELD(arg1, const u32 *, 0) >> 28 == 3) {
         if (M2C_FIELD(arg1, const s16 *, 0x14) != 0) {
             fn_8038E4B0(arg3);
         }
