@@ -18173,9 +18173,7 @@ struct Obj_8002D3C4_Base {
 struct Obj_8002D3C4 : Obj_8002D3C4_Base {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(s32, f32);
+    virtual void vf2(s32, f32);
 };
 extern "C" void fn_8002D3C4(void *arg0) {
     typedef struct { u8 pad[0xC]; f32 c; f32 d; u8 pad2[4]; } Ent;
