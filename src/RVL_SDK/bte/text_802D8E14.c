@@ -2527,7 +2527,8 @@ void fn_802DD1A4(void *arg0,void *arg1) {
  if((u8)lbl_80570448>=4U) fn_802D87A0((void *)0x503,lbl_8041ACEC,v);
  if(M2C_FIELD(arg0,u8 *,0x15)) {fn_802DE3E0(arg0,0x170B,arg1); return;}
  M2C_FIELD(arg0,u8 *,0x19)=1;
- ((void (*)(void*,s32,s32))memset)(buffer,0,16); fn_802D8E14(&buffer[8],&M2C_FIELD(arg0,u8 *,8)); fn_802DCD18(arg0,buffer);
+ memset(buffer,0,16);
+ fn_802D8E14(buffer+8,(u8 *)arg0+8); fn_802DCD18(arg0,buffer);
 }
 #pragma pop
 void fn_802DD25C(void *arg0, void *arg1) {
@@ -12914,15 +12915,15 @@ mtu=M2C_FIELD(arg1,u16 *,4);
 if(mtu>=0x30) {
 M2C_FIELD(arg0,u16 *,0x3A)=mtu;
 if(mtu>0x69B) {M2C_FIELD(arg1,u16 *,4)=0x69B;M2C_FIELD(arg0,u16 *,0x3A)=0x69B;}
-} else {mtuOk=0;M2C_FIELD(arg1,u16 *,4)=0x30;}
+} else mtuOk=(M2C_FIELD(arg1,u16 *,4)=0x30, 0);
 }
 if(M2C_FIELD(arg1,u8 *,0x20) && !M2C_FIELD(arg1,u16 *,0x22)) {
-flushOk=0;M2C_FIELD(arg1,u16 *,0x22)=0xFFFF;
+flushOk=(M2C_FIELD(arg1,u16 *,0x22)=0xFFFF, 0);
 }
 if(M2C_FIELD(arg1,u8 *,6)) {
 if(M2C_FIELD(arg1,u8 *,9)<=2) {
 M2C_FIELD(arg0,volatile BteFlowSpec *,0x40)=M2C_FIELD(arg1,BteFlowSpec *,8);
-} else {qosOk=0;M2C_FIELD(arg1,u8 *,9)=1;}
+} else qosOk=(M2C_FIELD(arg1,u8 *,9)=1, 0);
 }
 result=0;
 valid=0;
@@ -17653,8 +17654,9 @@ lengthField=range;
 if(M2C_FIELD(arg0,u16*,0x24)<=maximum)maximum=M2C_FIELD(arg0,u16*,0x24);
 range[2]=maximum>>8;range[3]=maximum;range+=4;
 memcpy(range,(u8*)arg0+M2C_FIELD(arg0,u16*,0x476)+0x26,maximum);
+size=M2C_FIELD(arg0,u16*,0x24);
 range+=maximum;
-remaining=M2C_FIELD(arg0,u16*,0x24)-maximum;
+remaining=size-maximum;
 M2C_FIELD(arg0,u16*,0x24)=remaining;
 M2C_FIELD(arg0,u16*,0x476)+=maximum;
 if(remaining){range[0]=2;range[1]=M2C_FIELD(arg0,u16*,0x476)>>8;range[2]=M2C_FIELD(arg0,u16*,0x476);range+=3;}
