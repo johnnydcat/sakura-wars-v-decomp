@@ -8042,7 +8042,7 @@ M2C_UNK OSClearContext(void *);
 M2C_UNK OSSetCurrentContext(void *);
 M2C_UNK fn_803540A0(u32);
 M2C_UNK fn_80354340(u32);
-extern void *__GXData;
+extern GXDataPointer __GXData;
 extern void *__cpReg;
 extern u32 lbl_805705FC;
 extern u32 lbl_805705F8;
