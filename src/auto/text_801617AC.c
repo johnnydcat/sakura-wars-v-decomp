@@ -5,10 +5,12 @@
 typedef struct { u32 unk0[4]; u32 tag; u32 unk14[2]; } TagEntry;
 typedef struct { TagEntry first[10]; TagEntry second[6]; TagEntry third[4]; TagEntry fourth[2]; } TagGroups;
 
-TagEntry lbl_80402F08_t[10] = {{{1}}};
-static TagEntry lbl_80403020[6] = {{{1}}};
-static TagEntry lbl_804030C8[4] = {{{1}}};
-static TagEntry lbl_80403138[2] = {{{1}}};
+TagGroups lbl_80402F08 = {{{{1}}}};
+
+#define lbl_80402F08_t (lbl_80402F08.first)
+#define lbl_80403020 (lbl_80402F08.second)
+#define lbl_804030C8 (lbl_80402F08.third)
+#define lbl_80403138 (lbl_80402F08.fourth)
 
 static inline s32 SwapTag(s32 tag) {
     s32 v = tag;
@@ -50,11 +52,26 @@ group[0].tag=SwapTag(0x534C4847);
 }
 
 #pragma scheduling reset
-#pragma opt_propagation off
+#pragma push
+#pragma opt_lifetimes off
 void fn_801617AC(void) {
-InitFirstTags(lbl_80402F08_t);
-InitSecondTags(lbl_80403020);
-InitThirdTags(lbl_804030C8);
-InitFourthTags(lbl_80403138);
+lbl_80402F08_t[0].tag=SwapTag(0x534C4842);
+lbl_80402F08_t[1].tag=SwapTag(0x534C4843);
+lbl_80402F08_t[2].tag=SwapTag(0x534C4844);
+lbl_80402F08_t[3].tag=SwapTag(0x534C4845);
+lbl_80402F08_t[4].tag=SwapTag(0x534C4846);
+lbl_80402F08_t[5].tag=SwapTag(0x534C4852);
+lbl_80402F08_t[6].tag=SwapTag(0x534C4855);
+lbl_80402F08_t[7].tag=SwapTag(0x534C484f);
+lbl_80402F08_t[8].tag=SwapTag(0x534C4850);
+lbl_80403020[0].tag=SwapTag(0x534C4848);
+lbl_80403020[1].tag=SwapTag(0x534C4849);
+lbl_80403020[2].tag=SwapTag(0x534C484a);
+lbl_80403020[3].tag=SwapTag(0x534C484b);
+lbl_80403020[4].tag=SwapTag(0x534C484c);
+lbl_804030C8[0].tag=SwapTag(0x534C484d);
+lbl_804030C8[1].tag=SwapTag(0x534C484e);
+lbl_804030C8[2].tag=SwapTag(0x534C4855);
+lbl_80403138[0].tag=SwapTag(0x534C4847);
 }
-#pragma opt_propagation reset
+#pragma pop
