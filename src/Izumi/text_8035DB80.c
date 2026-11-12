@@ -4158,6 +4158,7 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  s32 m;
  struct Word { u32 value; } flags;
  u32 mask;
+ u32 pair;
  void *child;
  u32 bits;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
@@ -4175,8 +4176,8 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  bits=M2C_FIELD(child,u32*,8)|bits;
  M2C_FIELD(child,u32*,8)=bits;
  mask=0xFFFF;
- flags.value=mask&M2C_FIELD(arg0->unk120,u16*,0x42);
- flags.value=M2C_FIELD(p,u32*,0)|(flags.value<<12);
+ pair=mask&M2C_FIELD(arg0->unk120,u16*,0x42);
+ flags.value=M2C_FIELD(p,u32*,0)|(pair<<12);
  flags.value|=arg1<<28;
  M2C_FIELD(p,u32*,0)=flags.value|((arg2&15)<<8);
  return (s32)p;
@@ -5165,8 +5166,8 @@ s32 fn_803649E0(void *arg0, s32 arg1, u16 arg2, u32 arg3)
   s32 fn_80364CF4(void *, u16);
   u8 fn_80363F84(s32);
   M2C_UNK DCFlushRange(void *, u32);
-  void *self;
   s32 flags;
+  void *self;
   u8 *ret;
   s32 col;
   s32 row;
