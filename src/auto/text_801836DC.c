@@ -30548,7 +30548,7 @@ fn_801B7C8C((s32)arg0);
 
 #pragma pop
 #pragma cplusplus on
-extern "C" Ret801C548C fn_801C548C(void *);
+extern "C" Ret801C548C fn_801C548C(Arg801C548C);
 extern "C" void fn_801C06D0(ActorVt *arg0, s32 arg1) {
     extern void *lbl_8056FF88;
 
