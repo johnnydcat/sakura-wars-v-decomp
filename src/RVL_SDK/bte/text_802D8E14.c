@@ -12491,7 +12491,6 @@ u16 h;
 u8 *p;
 u8 *pkt;
 u8 id;
-u8 t0,t1;
 id=++M2C_FIELD(M2C_FIELD(arg0,u8**,0x10),u8*,0x31);
 arg0[0x35]=id;
 if(arg1[2]) len=(u16)(len+4);
@@ -12511,23 +12510,20 @@ h=M2C_FIELD(arg0,u16*,0x16);
 *p++=0;
 *p++=0;
 if(arg1[2]) {
-t0=1;t1=2;
-*p++=t0;
-*p++=t1;
+BtePutTypeLen(p,1,2);
+p+=2;
 *p++=M2C_FIELD(arg1,u16*,4);
 *p++=M2C_FIELD(arg1,u16*,4)>>8;
 }
 if(arg1[0x20]) {
-t0=2;t1=2;
-*p++=t0;
-*p++=t1;
+BtePutTypeLen(p,2,2);
+p+=2;
 *p++=M2C_FIELD(arg1,u16*,0x22);
 *p++=M2C_FIELD(arg1,u16*,0x22)>>8;
 }
 if(arg1[6]) {
-t0=3;t1=0x16;
-*p++=t0;
-*p++=t1;
+BtePutTypeLen(p,3,0x16);
+p+=2;
 *p++=arg1[8];
 *p++=arg1[9];
 *p++=M2C_FIELD(arg1,u32*,0xC);
@@ -12552,9 +12548,8 @@ t0=3;t1=0x16;
 *p++=M2C_FIELD(arg1,u32*,0x1C)>>24;
 }
 if(arg1[0x24]) {
-t0=4;t1=9;
-*p++=t0;
-*p++=t1;
+BtePutTypeLen(p,4,9);
+p+=2;
 *p++=arg1[0x26];
 *p++=arg1[0x27];
 *p++=arg1[0x28];
@@ -16684,7 +16679,6 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
   fn_80300DD4(arg0,0);
  }
 }
-#pragma opt_common_subs off
 #pragma scheduling reset
 void fn_802FF950(ConnEntry *arg0, void *arg1, void *arg2) {
 void fn_80300DD4(ConnEntry*,u16);
