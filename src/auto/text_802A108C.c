@@ -2088,8 +2088,8 @@ s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  if(!InitTableB_802A4860(arg0,arg1,&cursor,end))return 0;
 if(fn_802A2690(arg1,info)){
  if(!InitPool_802A4860(arg0,0x44,&cursor,end,info[0],0x4B4))return 0;
- if(!InitPool_802A4860(arg0,0x6C,&cursor,end,info[2],0x10B4))return 0;
- if(!InitPool_802A4860(arg0,0x94,&cursor,end,info[5],0x234))return 0;
+ if(!InitPoolB_802A4860(arg0,0x6C,&cursor,end,info[2],0x10B4))return 0;
+ if(!InitPoolB_802A4860(arg0,0x94,&cursor,end,info[5],0x234))return 0;
 size=((s32*)info)[1]*0xD0;next=(size+cursor+3)&~3;
  if(next-end>0)ok=0;
  else{fn_8029E540((u8*)arg0+0xBC,cursor,size);ok=1;}
