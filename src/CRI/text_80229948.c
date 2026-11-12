@@ -7815,7 +7815,7 @@ s32 fn_80235B18(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x90);
 }
 
-#pragma opt_common_subs on
+#pragma opt_common_subs off
 void fn_80235B20(void *arg0) {
     s32 count;
     s32 b;
