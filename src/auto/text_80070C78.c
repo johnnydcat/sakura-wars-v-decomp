@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct { s32 x, y, z; } V3_80070C78;
-typedef struct { s32 unk0, unk1; V3_80070C78 v; } Entry80070C78;
+typedef struct { V3_80070C78 v; s32 pad[2]; } Entry80070C78;
 typedef struct {
  s32 hdr[2];
  Entry80070C78 e[7];
@@ -23,7 +23,7 @@ static V3_80070C78 lbl_803E7EE0 = { 1, 1, 1 };
 static V3_80070C78 lbl_803E7EEC = { 1, 1, 1 };
 static V3_80070C78 lbl_803E7EF8 = { 1, 1, 1 };
 static V3_80070C78 lbl_803E7F04 = { 1, 1, 1 };
-extern const V3_80070C78 lbl_803C9750;
+extern V3_80070C78 lbl_803C9750;
 #pragma global_optimizer on
 #pragma use_lmw_stmw on
 void fn_80070C78(void) {
