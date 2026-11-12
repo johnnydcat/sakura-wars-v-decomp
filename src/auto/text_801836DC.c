@@ -16441,7 +16441,6 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
 
     BOOL ordinary;
     void *command,*handle;
-    u32 flags;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r31;
@@ -16475,6 +16474,7 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     u32 temp_r3_2;
     s32 temp_r4_3;
     u32 var_r25;
+    u32 flags;
     void **temp_r4;
     void **temp_r4_4;
     void **var_r0;
@@ -21265,6 +21265,16 @@ static inline u32 *StageEntryList_801AD3F0(void) {
 static inline s32 StageEntryIndex_801AD3F0(u32 key) {
     u32 n = StageEntryCount_801AD3F0();
     struct { u32 *p; } list; list.p = StageEntryList_801AD3F0();
+    s32 i;
+    for (i = 0; i < n; list.p++, i++) if (key == *list.p) return i;
+
+    return -1;
+}
+static inline s32 StageEntryIndexK_801AD3F0(u32 key, s32 innerKey) {
+    u8 *ce = FindStageEntryIn_801AD3F0(M2C_FIELD(lbl_8056FFBC, void **, 0x50), innerKey);
+    u32 n = ce ? M2C_FIELD(ce, u32 *, 4) : 0;
+    u8 *le = FindStageEntryIn_801AD3F0(M2C_FIELD(lbl_8056FFBC, void **, 0x50), innerKey);
+    struct { u32 *p; } list; list.p = le ? M2C_FIELD(le, u32 **, 8) : 0;
     s32 i;
     for (i = 0; i < n; list.p++, i++) if (key == *list.p) return i;
 
@@ -33845,7 +33855,8 @@ f32 rect[4],left[4],right[4],pos[4];
 s16 cx,cy,lx,ly,rx,ry,bx,by;
 u32 mask;
 s32 mode;
-void *chosen,*map,*cell,*obj;
+void *chosen,*cell,*obj;
+u8 *map;
 s32 old;
 void *c;
 void *mgr;
@@ -33913,15 +33924,15 @@ obj=fn_8000D760(0x24);
 if(obj)obj=fn_80145C34(obj,arg0->map);
 arg0->path=obj;
 if(!obj)return 0;
-map=arg0->map;wrap=M2C_FIELD(map,s32 *,0x7C);
+map=(u8*)arg0->map;wrap=M2C_FIELD(map,s32 *,0x7C);
 cell=CellAt801C8958(map,(s16)bestx,(s16)besty);
-mode=M2C_FIELD(cell,s16 *,0xE);
+best=M2C_FIELD(cell,s16 *,0xE);
 do{
 fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
 for(i=0;i<4;i++){
 nx=bestx+lbl_80573898[i];ny=besty+lbl_805738A0[i];
 if(ny<0)continue;
-map=arg0->map;
+map=(u8*)arg0->map;
 if(ny>=M2C_FIELD(map,s16 *,0x7A))continue;
 if(!wrap){if(nx<0 || nx>=M2C_FIELD(map,s16 *,0x78))continue;}
 cell=CellAt801C8958(map,nx,ny);
@@ -33931,10 +33942,10 @@ if(!(flags&0x02000000))continue;
 if(nx!=cx || ny!=cy){if(flags&0x0C000000)continue;if(flags&4)continue;}
 e=M2C_FIELD(cell,s16 *,0xE);
 if(e==0)goto success;
-if((s16)mode>e){mode=e;bestx=nx;besty=ny;M2C_FIELD(cell,u32 *,4)|=0x80000000;break;}
+if((s16)best>e){best=e;bestx=nx;besty=ny;M2C_FIELD(cell,u32 *,4)|=0x80000000;break;}
 }
 }while(i<4);
-if((s16)mode!=0)goto fail;
+if((s16)best!=0)goto fail;
 success:
 M2C_FIELD(chosen,u32 *,4)|=0x40000000;
 fn_8000ECA8(lbl_803C48B8,M2C_FIELD(arg1,s32 *,0x90),(s16)bestx,(s16)besty);
