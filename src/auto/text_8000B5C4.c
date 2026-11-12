@@ -35537,13 +35537,14 @@ if(M2C_FIELD(arg0,s32*,0x14C))fn_80362968((void*)lbl_805709A0);
 #pragma opt_common_subs off
 #pragma push
 #pragma dont_inline off
-static inline f32 ParticleRandomDelta58EAC(f32 amplitude, f32 one, const f32 *base) {
+static inline f32 ParticleRandomDelta58EAC(f32 *source, f32 one, const f32 *base) {
  extern const f32 lbl_805715C8;
  f32 fn_8039E128(f32);
- f32 value;
  f32 baseValue;
- value=fn_8039E128(lbl_805715C8);
- value-=one;
+ f32 value;
+ f32 amplitude;
+ amplitude=SwapF32p_8004747C(source);
+ value=fn_8039E128(lbl_805715C8)-one;
  baseValue=*base;
  return amplitude*value+baseValue;
 }
