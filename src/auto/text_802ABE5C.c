@@ -763,58 +763,6 @@ void fn_802AC980(void *arg0) {
     }
 }
 
-static inline void Apply80296460(u8 *self, s32 off, f32 vol) {
-    M2C_UNK fn_80296460(void *, f32, s32);
-    void *slot = self + off;
-    s32 n;
-
-    for (n = 0; n < M2C_FIELD(self, s32 *, 0x8C); n++) {
-        if (M2C_FIELD(slot, void **, 0xC) != 0) {
-            fn_80296460(M2C_FIELD(slot, void **, 0xC), vol, 0);
-        }
-        slot = (u8 *) slot + 0x10;
-    }
-}
-
-static inline void Apply80296750(u8 *self, s32 off, u16 pitch) {
-    M2C_UNK fn_80296750(void *, u16);
-    void *slot = self + off;
-    s32 n;
-
-    for (n = 0; n < M2C_FIELD(self, s32 *, 0x8C); n++) {
-        if (M2C_FIELD(slot, void **, 0xC) != 0) {
-            fn_80296750(M2C_FIELD(slot, void **, 0xC), pitch);
-        }
-        slot = (u8 *) slot + 0x10;
-    }
-}
-
-static inline void Apply802968E0(u8 *self, s32 off) {
-    M2C_UNK fn_802968E0(void *, u8, f32);
-    void *slot = self + off;
-    s32 n;
-
-    for (n = 0; n < M2C_FIELD(self, s32 *, 0x8C); n++) {
-        if (M2C_FIELD(slot, void **, 0xC) != 0) {
-            fn_802968E0(M2C_FIELD(slot, void **, 0xC), M2C_FIELD(self, u8 *, 0xA5), M2C_FIELD(self, f32 *, 0xB8));
-        }
-        slot = (u8 *) slot + 0x10;
-    }
-}
-
-static inline void Apply80296B10(u8 *self, s32 off) {
-    M2C_UNK fn_80296B10(void *, u8);
-    void *slot = self + off;
-    s32 n;
-
-    for (n = 0; n < M2C_FIELD(self, s32 *, 0x8C); n++) {
-        if (M2C_FIELD(slot, void **, 0xC) != 0) {
-            fn_80296B10(M2C_FIELD(slot, void **, 0xC), M2C_FIELD(self, u8 *, 0xA4));
-        }
-        slot = (u8 *) slot + 0x10;
-    }
-}
-
 #pragma push
 #pragma opt_propagation off
 void fn_802ACA20(void *arg0) {
