@@ -7526,7 +7526,7 @@ u8 *fn_80310660(s32 arg0, s32 arg1) {
 }
 
 void *fn_80310750(u32 arg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
 
     if (arg0 >= 0x14U) {
         return 0;
