@@ -3969,13 +3969,7 @@ void fn_802BFC60(s32 arg0, void *arg1) {
     s32 saved;
     s64 now;
     s64 delay;
-    struct WudHdr {
-        u16 event;
-        u16 len;
-        u16 offset;
-        u16 layer;
-        u8 data[1];
-    } *buf;
+    WudHdr *buf;
     u8 *body;
 
     p = lbl_804A6CD0[arg0];
