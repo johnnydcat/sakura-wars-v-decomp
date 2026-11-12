@@ -9605,7 +9605,7 @@ void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma pop
 
 void fn_803140A0(u32 arg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx = __GXData;
 
     M2C_FIELD(gx, u32 *, 0x23C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x23C), arg0, 12, 18, 19);
