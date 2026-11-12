@@ -14,6 +14,9 @@ static inline f32 UnsignedFloat8032F1C4(u32 value) {
 }
 typedef struct TextRec333 { s32 w[16]; u16 h40; u8 b42,b43; f32 f44; s32 i48; f32 f4C,f50; u32 i54; s32 i58,i5C; } TextRec333;
 typedef struct TextColorBytes32F { u8 r,g,b,a; } TextColorBytes32F;
+static u8 lbl_804E73E0[1];
+static TextColorBytes32F lbl_804E73E4[1];
+static TexKeyFields lbl_804E73E8;
 typedef union TextColor32F { u32 value; TextColorBytes32F c; } TextColor32F;
 typedef struct TextState32F {
  TextColor32F colors[8];
