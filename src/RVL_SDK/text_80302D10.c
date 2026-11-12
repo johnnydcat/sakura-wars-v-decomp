@@ -8645,13 +8645,15 @@ void fn_803125F0(void) {
     u32 cols;
     u32 tex;
     u8 *gx;
+    u8 op;
 
     *(volatile u8 *) 0xCC008000 = 8;
     gx = (u8 *) __GXData;
     *(volatile u8 *) 0xCC008000 = 0x50;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x14);
     *(volatile u8 *) 0xCC008000 = 8;
-    *(volatile u8 *) 0xCC008000 = 0x60;
+    op = 0x60;
+    *(volatile u8 *) 0xCC008000 = op;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x18);
     if (M2C_FIELD(gx, u8 *, 0x525) != 0) {
         nrm = 2;
@@ -9134,11 +9136,12 @@ void fn_80313320(void) {
     M2C_UNK OSSleepThread(void *);
     void fn_80313770(void);
     void fn_802D5380(void);
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     extern u8 lbl_80570610;
     extern M2C_UNK lbl_80570608;
-    u32 level = OSDisableInterrupts();
+    M2C_UNK level;
     void *gx;
+    level = OSDisableInterrupts();
     *(volatile u8 *)0xCC008000 = 0x61;
     gx = __GXData;
     *(volatile u32 *)0xCC008000 = 0x45000002;
@@ -9394,7 +9397,8 @@ void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
 extern GXDataPointer __GXData;
 void fn_80313770(void);
 void *gx=__GXData;
-if(M2C_FIELD(gx,s32*,0x5FC))fn_80313770();
+u32 dirty=M2C_FIELD(gx,u32*,0x5FC);
+if(dirty)fn_80313770();
 if(M2C_FIELD(gx,s32*,0)==0){
 GXFlushPrimitive(gx);
 }
@@ -9627,7 +9631,7 @@ void fn_803140C0(u32 arg0) {
 #pragma push
 #pragma opt_propagation off
 u32 fn_803140F0(f32 farg0) {
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     extern const f32 lbl_80575418;
     u32 fn_802158B4(f32);
     u32 reg;
@@ -9769,7 +9773,7 @@ void fn_80314430(s32 arg0) {
 }
 
 void fn_80314450(u32 dest,s32 clear){
-extern GXDataPointer __GXData;
+extern void *__GXData;
 s32 restore;
 void *gx;
 void *data;
@@ -11293,7 +11297,7 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
 
 #pragma opt_lifetimes off
 void fn_80316890(s32 arg0,s32 arg1,const u16 * __restrict arg2){
-extern GXDataPointer __GXData;
+extern void *__GXData;
 u32 reg;
 if(arg0){
 u32 i;
@@ -11836,9 +11840,10 @@ void fn_803172C0(u32 arg0) {
     *flag = 1;
 }
 #pragma opt_propagation reset
-#pragma global_optimizer off
+#pragma opt_propagation off
+#pragma global_optimizer reset
 void fn_803172F0(s32 arg0) {
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     volatile u32 *pipe = (volatile u32 *) 0xCC008000;
     void *gx;
 
@@ -11860,7 +11865,6 @@ void fn_803172F0(s32 arg0) {
     }
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
-#pragma global_optimizer reset
 
 void fn_80317380(u32 perf0, u32 perf1) {
     void *gx = __GXData;
