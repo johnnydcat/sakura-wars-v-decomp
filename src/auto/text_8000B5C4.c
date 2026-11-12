@@ -12191,6 +12191,7 @@ s32 fn_8001F110(void *arg0, u32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma scheduling 601
 extern "C" s32 fn_8001F974(void *, s32, s32, u32, s32);
 extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     u32 a, b, c;
