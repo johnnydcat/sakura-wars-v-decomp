@@ -14644,7 +14644,7 @@ M2C_UNK fn_80245990(s32 arg0, s32 arg1) {
 #pragma push
 #pragma opt_propagation off
 s32 fn_80245A20(void) {
-    return RunSlots(lbl_80460E38.slots[0], lbl_80460E38.running, lbl_80460E38.counts, 3);
+return RunSlots(&s_slots[0][0], s_running, s_counts, 3);
 }
 #pragma pop
 
@@ -38879,18 +38879,14 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
-    s32 (*cb0)(void *, s32 *, s32 *) = fn_8027F380;
-    s32 (*cb1)(void *, s32 *, s32 *) = fn_8027F3E8;
-    s32 (*cb2)(void *, s32 *, s32 *) = fn_8027F458;
-    s32 (*cb3)(void *, s32 *, s32 *) = fn_8027F494;
-    s32 (*cb4)(void *, s32 *, s32 *) = fn_8027F518;
+    struct CriFlags8027E92C { u32 bits : 32; };
 
-    M2C_FIELD(arg0, void * *, 0xD98) = (void *) cb0;
-    M2C_FIELD(arg0, void * *, 0xD9C) = (void *) cb1;
+    M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
+    M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
     M2C_FIELD(arg0, s32 *, 0xDA0) = 0;
-    M2C_FIELD(arg0, void * *, 0xDA4) = (void *) cb2;
-    M2C_FIELD(arg0, void * *, 0xDA8) = (void *) cb3;
-    M2C_FIELD(arg0, void * *, 0xDAC) = (void *) cb4;
+    M2C_FIELD(arg0, void * *, 0xDA4) = (void *) &fn_8027F458;
+    M2C_FIELD(arg0, void * *, 0xDA8) = (void *) &fn_8027F494;
+    M2C_FIELD(arg0, void * *, 0xDAC) = (void *) &fn_8027F518;
     M2C_FIELD(arg1, s32 *, 0x18) = 0;
     M2C_FIELD(arg1, s32 *, 0x1C) = 0;
     M2C_FIELD(arg1, s32 *, 0x20) = 0;
@@ -39051,7 +39047,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x274) = 0;
     M2C_FIELD(arg1, s32 *, 0x278) = 0;
     M2C_FIELD(arg1, s32 *, 0x27C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x2AC) = 0;
+    ((struct CriFlags8027E92C *) ((u8 *) arg1 + 0x2AC))->bits = 0;
     M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
     M2C_FIELD(arg1, s32 *, 0x2EC) = 0;
