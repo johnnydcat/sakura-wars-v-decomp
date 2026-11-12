@@ -11958,16 +11958,9 @@ lbl_804DBFA0[0]=0;
 }
 #pragma pop
 
-#pragma global_optimizer off
-#pragma global_optimizer off
-#pragma global_optimizer off
-#pragma global_optimizer off
-#pragma global_optimizer off
-#pragma global_optimizer off
-#pragma global_optimizer off
-#pragma opt_lifetimes off
-#pragma global_optimizer off
-#pragma global_optimizer off
+#pragma push
+#pragma global_optimizer on
+#pragma optimization_level 4
 void fn_802F442C(void *arg0) {
  M2C_UNK fn_802D5CB0(s32);
  M2C_UNK fn_802D60E0(void *,void *);
