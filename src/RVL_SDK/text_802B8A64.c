@@ -11074,7 +11074,7 @@ t=(u32*)(delayTable+mode*12);
 gainTable=base+0x60;
 f=(f32*)(gainTable+mode*12);
 n=t[2]; M2C_FIELD(arg0,u32*,0x18)=n;
-M2C_FIELD(arg0,u32*,12)=n-(*(u32*)(lbl_8041A650+mode*12));
+M2C_FIELD(arg0,u32*,12)=n-(*(u32*)(delayTable+mode*12));
 M2C_FIELD(arg0,f32*,32)=lbl_8057534C*(gain*(*(f32*)(gainTable+mode*12)));
 M2C_FIELD(arg0,u32*,16)=n-t[1];
 M2C_FIELD(arg0,f32*,36)=lbl_8057534C*(gain*(*(f32*)(gainTable+mode*12+4)));
