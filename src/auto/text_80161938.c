@@ -3422,7 +3422,7 @@ static inline void SndPlay(void *obj, s32 id, s32 ch) {
     fn_800B9CC8(obj, 0, 0, M2C_FIELD(obj, s32 *, 0x1C), M2C_FIELD(obj, s32 *, 0x20), id, ch);
 }
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 1
 #pragma global_optimizer off
 #pragma opt_lifetimes off
 extern "C" void fn_801684B0(void *arg0) {
