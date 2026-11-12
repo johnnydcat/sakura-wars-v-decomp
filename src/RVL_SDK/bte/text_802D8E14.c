@@ -2706,7 +2706,6 @@ fn_802D9560(&packet);
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma global_optimizer on
-#pragma scheduling 7450
 void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     void fn_802D8E14(void *, void *);
     void fn_802D8FDC(s32, s32, s32);
@@ -4998,7 +4997,7 @@ return result;
 }
 
 #pragma opt_propagation on
-#pragma opt_propagation off
+#pragma opt_lifetimes on
 s32 fn_802E32C8(void *arg0, void *arg1, void *arg2) {
 extern u8 lbl_8041BDBC[];
 s32 fn_802E3CDC(s32,u8*);
@@ -5030,7 +5029,7 @@ result=fn_802E3CDC(((u8*)arg0)[3],(u8*)arg0+4);
 if((u8)result!=1)base[0x1847]=0;
 return result;
 }
-#pragma opt_propagation on
+#pragma opt_lifetimes off
 
 #pragma push
 #pragma dont_inline off
@@ -6997,19 +6996,13 @@ void fn_802E85D0(u8 *arg0) {
 #pragma scheduling 750
 #pragma scheduling 740
 void fn_802E8700(void) {
-    extern u8 lbl_804D8ED8[];
-    extern u8 lbl_8041C9D8[];
-    void fn_802D8780(void *, const void *);
-    s32 fn_802EBF38(void *);
-    s32 memset(void *, s32, s32);
-    u8 *p = lbl_804D8ED8;
-
-    if (M2C_FIELD(p, u8 *, 0x27C0) >= 4) {
-        fn_802D8780((void *) 0xD0003, lbl_8041C9D8);
-    }
-    M2C_FIELD(p, u32 *, 0x194C) = 0;
-    memset(lbl_804D8ED8 + 0x1954, 0xFF, 6);
-    fn_802EBF38(p + 0x27B4);
+extern u8 lbl_804D8ED8[],lbl_8041C9D8[];
+void fn_802D8780(void *,const void *); s32 fn_802EBF38(void *); s32 memset(void *,s32,s32);
+u8 *p=lbl_804D8ED8;
+if(p[0x27C0]>=4) fn_802D8780((void*)0xD0003,lbl_8041C9D8);
+*(void **)(p+0x194C)=0;
+memset(lbl_804D8ED8+0x1954,255,6);
+fn_802EBF38(p+0x27B4);
 }
 #pragma global_optimizer off
 
@@ -7860,9 +7853,9 @@ void fn_802EA740(u16,s32); void fn_802EA91C(u32,u8 *);
 void fn_802EAA58(u32,u16 *); void fn_802EAC44(u32,s32);
 void fn_802EAE3C(u32,s32); void fn_802EAF4C(u32,s32);
 void **t;
-void *first=(void *)fn_802EA5B4;
+void *first;
 t=(void **)lbl_804DB6A0;
-t[33]=first; t[34]=(void *)fn_802EA740; t[35]=0;
+first=(void*)fn_802EA5B4; t[33]=first; t[34]=(void *)fn_802EA740; t[35]=0;
 t[36]=(void *)fn_802EA91C;t[37]=(void *)fn_802EAA58;t[38]=(void *)fn_802EAC44;
 t[39]=0;t[40]=0;t[41]=(void *)fn_802EAE3C;t[42]=(void *)fn_802EAF4C;
 }
@@ -8896,7 +8889,8 @@ void fn_802ECE0C(void *arg0,u32 count,s32 arg2,s32 arg3) {
  p[11]=count;
  out=p+12;
  for(i=0;i<(s32)count;i++){
- for(j=0;j<6;j++) *out++=address[5-j];
+ *out++=address[5];*out++=address[4];*out++=address[3];
+ *out++=address[2];*out++=address[1];*out++=address[0];
  for(j=0;j<16;j++) *out++=key[15-j];
  address+=6;
  key+=16;
