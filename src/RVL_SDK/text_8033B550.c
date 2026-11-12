@@ -8676,7 +8676,7 @@ void ReportOSInfo(void) {
     OSReport(messages + 0x1D4, OSGetMEM2ArenaLo(), OSGetMEM2ArenaHi());
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 void OSInit(void) {
  void SIInit(void);
  void __OSInitAlarm(void); void __OSInitAudioSystem(void); void __OSInitMemoryProtection(void); void __OSInitSram(void); void __OSInitSystemCall(void); void __OSThreadInit(void); void __OSInitIPCBuffer(void);
