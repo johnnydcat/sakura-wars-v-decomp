@@ -1471,6 +1471,11 @@ fn_8021C474(p+14,(s32)name,32);fn_802D92C0((s32)p);
 }
 #pragma pop
 
+extern s16 *fn_802D5A20(s32);
+static inline s16 *BteAllocDa750(void) {
+    M2C_FIELD(lbl_804D8AF8,s32*,8)=0;
+    return fn_802D5A20(0x110);
+}
 #pragma global_optimizer off
 void fn_802DA750(void) {
  s32 fn_802E3754(s32);
