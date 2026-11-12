@@ -35193,7 +35193,6 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
