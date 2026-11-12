@@ -2706,7 +2706,6 @@ fn_802D9560(&packet);
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma global_optimizer on
-#pragma scheduling 603
 void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     void fn_802D8E14(void *, void *);
     void fn_802D8FDC(s32, s32, s32);
@@ -9003,20 +9002,13 @@ void fn_802ED268(void *arg0, u16 arg1, u16 arg2) {
 #pragma scheduling 604
 #pragma opt_propagation off
 s32 fn_802ED2AC(u8 b) {
-    void *fn_802D5BC0(s32);
-    void fn_802E96E8(void *);
-    u8 *p = fn_802D5BC0(2);
-    if (p == NULL) {
-        return 0;
-    }
-    M2C_FIELD(p, u16 *, 2) = 4;
-    M2C_FIELD(p, u16 *, 4) = 0;
-    M2C_FIELD(p, u8 *, 8) = 0x20;
-    M2C_FIELD(p, u8 *, 9) = 0xC;
-    M2C_FIELD(p, u8 *, 0xA) = 1;
-    M2C_FIELD(p, u8 *, 0xB) = b;
-    fn_802E96E8(p);
-    return 1;
+void *fn_802D5BC0(s32); void fn_802E96E8(void *);
+u8 *p=fn_802D5BC0(2);
+if(!p)return 0;
+*(s16 *)(p+2)=4;
+*(s16 *)(p+4)=0;
+p[8]=0x20;p[9]=0xC;p[10]=1;p[11]=b;
+fn_802E96E8(p);return 1;
 }
 #pragma opt_propagation reset
 #pragma scheduling reset
