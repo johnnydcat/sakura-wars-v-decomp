@@ -6411,8 +6411,10 @@ s32 fn_802E60E4(void *arg0) {
 #pragma scheduling 7400
 s32 fn_802E616C(BteFlowSpec *arg0) {
  extern u8 lbl_8041C240[];
- *(BteFlowSpec *)(lbl_804D8ED8+0x190C)=*arg0;
- if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
+ u32 level=lbl_804D8ED8[0x27C0];
+ BteFlowSpec *dst=(BteFlowSpec*)(lbl_804D8ED8+0x190C);
+ *dst=*arg0;
+ if(level>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
  return 1;
 }
 #pragma scheduling reset
@@ -9266,7 +9268,7 @@ fn_802E96E8(p); }return 1;
 #pragma scheduling reset
 
 #pragma push
-typedef struct BtMask802ED814 { u8 b[10]; } BtMask802ED814;
+typedef struct BtMask802ED814 { u8 b0, b1, b2, b3, b4, b5, b6, b7, b8, b9; } BtMask802ED814;
 u8 fn_802ED814(u8 lo, u8 hi) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
