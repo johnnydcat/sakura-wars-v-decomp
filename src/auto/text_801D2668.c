@@ -4,8 +4,8 @@ typedef struct { f32 x, y, z, u, v; s32 color; } Vert;
 #pragma push
 #pragma global_optimizer off
 static inline void SetQuadVertices(Vert *v, f32 *r, f32 u, f32 t, f32 width, f32 height, u32 color) {
-f32 x1,y1,y0,x0=r[0],t1;
-v[0].x=x0;y0=r[1];v[0].y=y0;v[0].z=0.0f;y1=r[3];x1=r[2];t1=t+height;
+f32 x0=r[0],y0=r[1],y1=r[3],x1=r[2],t1=t+height;
+v[0].x=x0;v[0].y=y0;v[0].z=0.0f;
 v[0].u=u;v[0].v=t;v[0].color=color;
 v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=u;v[1].v=t1;v[1].color=color;
 v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=u+width;v[2].v=t;v[2].color=color;
@@ -465,9 +465,9 @@ s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  u32 a,b;
  fn_801D30B4(arg0,arg2,-1);
  if(M2C_FIELD(arg1,u32 *,0)!=0x41504943) return 0;
+ i=0;
  table=(u8 *)arg1+BSWAP32(M2C_FIELD(arg1,u32 *,8));
  p=table+M2C_FIELD(table,u32 *,0);
- i=0;
  while(i<M2C_FIELD(table,s32 *,4)) {
  entry=table+i;
  fn_801D2874(arg0,arg2,entry[8],(s32 *)p);
