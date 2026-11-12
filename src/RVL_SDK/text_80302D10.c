@@ -10806,7 +10806,7 @@ void __GXFlushTextureState(void) {
 #pragma global_optimizer off
 void fn_80315F90(s32 arg0, s32 arg1) {
     extern u32 lbl_80422730[20];
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     const u32 *base = lbl_80422730;
     const u32 *pa;
  const u32 *pb;
