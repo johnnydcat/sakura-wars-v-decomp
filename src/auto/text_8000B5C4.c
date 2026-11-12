@@ -35535,13 +35535,6 @@ if(M2C_FIELD(arg0,s32*,0x14C))fn_80362968((void*)lbl_805709A0);
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-#pragma push
-#pragma dont_inline off
-static inline f32 ParticleSwap58EAC(f32 value) {
- u32 word=SwapU32p_8004747C(&value);
- return *(f32*)&word;
-}
-#pragma pop
 void fn_80058EAC(void *arg0,s32 arg1,s32 arg2) {
 M2C_UNK fn_8036B194();void fn_8037E458(void*,void*,u32);M2C_UNK fn_8037EAF8(void*,void*,f32);
 void fn_8037ED84(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
