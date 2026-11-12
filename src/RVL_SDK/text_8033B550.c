@@ -15659,7 +15659,7 @@ OSRestoreInterrupts(level);
 }
 #pragma pop
 #pragma dont_inline off
-#pragma opt_propagation off
+#pragma opt_propagation on
 #pragma push
 #pragma opt_lifetimes off
 void fn_803589D0(s32 result, void *arg1) {
