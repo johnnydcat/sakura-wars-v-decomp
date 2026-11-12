@@ -3069,7 +3069,8 @@ void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 
 #pragma pop
 #pragma scheduling reset
 
-static u16 EventID_802DE3E0(s32 id, void *data, u8 *buf) {
+#pragma always_inline on
+static inline u16 EventID_802DE3E0(s32 id, void *data, u8 *buf) {
     extern char lbl_8041B0D0[];
     char *msg = lbl_8041B0D0;
     u16 evt = 0;
