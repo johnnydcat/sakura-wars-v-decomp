@@ -15933,10 +15933,6 @@ s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
  return 0;
 }
 
-#pragma push
-#pragma opt_lifetimes off
-#pragma push
-#pragma peephole off
 void *fn_803837CC(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern S32_80439B48 lbl_80439B48[];
@@ -15978,11 +15974,7 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
- return s.result;
-#pragma peephole on
-#pragma opt_lifetimes on
-#pragma pop
-#pragma pop
+return s.result;
 }
 
 #pragma push
