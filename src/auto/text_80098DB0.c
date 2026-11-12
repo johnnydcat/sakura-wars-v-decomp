@@ -18,17 +18,17 @@ static Triple98 lbl_803EB298 = { 1, 1, 1 };
 
 #pragma push
 #pragma use_lmw_stmw on
+#pragma scheduling 750
 void fn_80098DB0(void) {
-    Table98 *t = &lbl_803EB120_t;
-    t->e[0].v = lbl_803EB238;
-    t->e[1].v = lbl_803EB244;
-    t->e[2].v = lbl_803EB250;
-    t->e[3].v = lbl_803EB25C;
-    t->e[4].v = lbl_803EB268;
-    t->e[5].v = lbl_803EB274;
-    t->e[6].v = lbl_803EB280;
-    t->e[7].v = lbl_803EB28C;
-    t->e[8].v = lbl_803EB298;
-    t->e[9].v = lbl_803C9750;
+    lbl_803EB120_t.e[0].v = lbl_803EB238;
+    lbl_803EB120_t.e[1].v = lbl_803EB244;
+    lbl_803EB120_t.e[2].v = lbl_803EB250;
+    lbl_803EB120_t.e[3].v = lbl_803EB25C;
+    lbl_803EB120_t.e[4].v = lbl_803EB268;
+    lbl_803EB120_t.e[5].v = lbl_803EB274;
+    lbl_803EB120_t.e[6].v = lbl_803EB280;
+    lbl_803EB120_t.e[7].v = lbl_803EB28C;
+    lbl_803EB120_t.e[8].v = lbl_803EB298;
+    lbl_803EB120_t.e[9].v = lbl_803C9750;
 }
 #pragma pop
