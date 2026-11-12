@@ -44764,8 +44764,7 @@ if(result!=-1) break;
 offset=((cur-arg0)&~0x7FF)+0x800;
 cur=arg0+offset;
 if(cur>=arg0+size) break;
-if(size-offset!=0) continue;
-break;
+if(size-offset==0) break;
 } else {
 if(count==0 && M2C_FIELD(entry,u32*,0)!=size) size=M2C_FIELD(entry,u32*,0);
 cur+=result;
