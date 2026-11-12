@@ -4088,7 +4088,6 @@ fn_801C8D28(unit);return (u8*)unit+0x150;
 #pragma cplusplus on
 #pragma push
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 extern "C" s32 fn_80152C04(s32 arg0) {
 extern void *lbl_8056FFBC; extern const f32 lbl_80572F7C;
 void *mgr,*list; s32 done; void *item,*obj;
