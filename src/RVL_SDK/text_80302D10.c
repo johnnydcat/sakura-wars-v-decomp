@@ -7616,7 +7616,7 @@ reg=__rlwimi(reg,0x58,24,0,7);
 
 void *GXInit(void *base, u32 size) {
     extern s32 __GXVersion;
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     extern void *__piReg;
     extern volatile u16 *__peReg;
     extern u8 FifoObj_804E63E0[];
