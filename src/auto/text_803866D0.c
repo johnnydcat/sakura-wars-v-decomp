@@ -9395,8 +9395,8 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma auto_inline off
-M2C_UNK fn_80398F60(void *obj,u32 format,s32 dataArg,s32 widthArg,s32 heightArg,s32 mip){
-u8 *src;TextureInfo8F60 *tex=(TextureInfo8F60*)obj;u32 height=heightArg;u8 *data=(u8*)dataArg;u32 width=widthArg;
+M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip){
+u8 *src;u8 *data=(u8*)dataArg;u32 width=widthArg;
 void DCFlushRange(void*,u32);void fn_8039EBFC();
 extern const u16 lbl_803DB640[];extern const u32 lbl_803DB680[];
 u16 plane1[16],plane2[16];
@@ -11579,7 +11579,7 @@ void fn_8039D3AC(s32 arg0) {
 #pragma dont_inline off
 #pragma always_inline on
 #pragma global_optimizer on
-#pragma scheduling 7400
+#pragma scheduling off
 void fn_8039D3CC(s32 sel, f32 a, f32 b, f32 c, f32 d){
 s32 i;
 s32 *dest;
