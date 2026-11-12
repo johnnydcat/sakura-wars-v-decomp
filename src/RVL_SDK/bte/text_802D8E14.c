@@ -16615,7 +16615,6 @@ M2C_FIELD(arg0,u8*,0x474)=2;fn_802FF6A8(arg0,(void *)len,0);
 #pragma opt_common_subs off
 typedef u16 Arg80301E00;
 #pragma global_optimizer on
-#pragma scheduling 7400
 void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
  void fn_80300DD4(ConnEntry*,u16);
  void *fn_802D5BC0(s32);
