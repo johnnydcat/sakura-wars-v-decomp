@@ -756,6 +756,21 @@ static inline u64 SwapU64(u64 v) {
     return r.q;
 }
 
+static inline u64 SwapU64DC78(u64 v) {
+    union {
+        u64 q;
+        u32 w[2];
+    } r;
+    u32 b;
+    u32 a;
+
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(&a, 0);
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(&b, 0);
+    return r.q;
+}
+
 static inline u64 SwapU64Ld(u64 v) {
     union {
         u64 q;
