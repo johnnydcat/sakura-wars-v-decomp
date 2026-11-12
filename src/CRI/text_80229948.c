@@ -40729,7 +40729,7 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=arg1->a;
  memset((u8*)arg0+0x18,0,0xF0);M2C_FIELD(arg0,s32*,0x14)=0;M2C_FIELD(arg0,s32*,0x1AC)++;M2C_FIELD(arg0,s32*,0x1B0)++;
  }else{
- index=M2C_FIELD(arg0,s32*,0x14);((s32*)arg0)[6+index%M2C_FIELD(arg0,s32*,0x10)]=(s32)delta.value;
+ index=M2C_FIELD(arg0,s32*,0x14);count=M2C_FIELD(arg0,s32*,0x10);((s32*)arg0)[6+index%count]=(s32)delta.value;
  M2C_FIELD(arg0,s32*,0x14)=index+1;
  sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
  mean=sum/M2C_FIELD(arg0,s32*,0x10);M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
@@ -43090,6 +43090,9 @@ s32 fn_802869F0(void *arg0) {
 }
 
 #pragma opt_propagation off
+static inline s32 PlaneValue(s32 stride, s32 coord, s32 v1, s32 v2) {
+    return stride * v1 + (coord + v2);
+}
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
     s32 temp_r10;
