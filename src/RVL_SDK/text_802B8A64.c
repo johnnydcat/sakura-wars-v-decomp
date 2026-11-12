@@ -1560,19 +1560,10 @@ static inline s32 VISetRegsBA380(u8 *base) {
             __VIRegsBA380[regIndex] = lbl_804A65E8[regIndex];
             *(volatile u64 *)&lbl_80570288 &= ~fn_80215E54(1, 63 - regIndex);
         }
-        { struct HorVerRef {u8 *p;} ref;
-          u8 *ptr=base+0xf0;
-          void *timing;
-          u32 tv, pending;
-          ref=*(struct HorVerRef *)&ptr;
-          timing=M2C_FIELD(ref.p,void**,0x54);
-          tv=M2C_FIELD(ref.p,u32*,0x28);
-          pending=lbl_805702AC;
-          lbl_80570280=0;
-          lbl_805702B4=timing;
-          CurrTvMode_805702B0=tv;
-          lbl_805702A8=pending;
-        }
+        lbl_80570280 = 0;
+        lbl_805702B4 = M2C_FIELD(base + 0xf0, void **, 0x54);
+        CurrTvMode_805702B0 = M2C_FIELD(base + 0xf0, u32 *, 0x28);
+        lbl_805702A8 = lbl_805702AC;
         return 1;
     }
     return 0;
