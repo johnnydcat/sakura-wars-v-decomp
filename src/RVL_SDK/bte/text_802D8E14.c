@@ -15400,7 +15400,6 @@ case 0xEF:
 }
 
 #pragma scheduling 750
-#pragma opt_lifetimes off
 void fn_802FC898(void *arg0, void *arg1)
 {
   void *fn_802D5BC0(s32);
