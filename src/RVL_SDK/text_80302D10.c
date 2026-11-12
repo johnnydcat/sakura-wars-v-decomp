@@ -11847,7 +11847,7 @@ void fn_80317280(s32 arg0, s32 arg1) {
 
 #pragma opt_propagation off
 void fn_803172C0(u32 arg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     u16 *flag;
     *(volatile u8 *)0xCC008000 = 0x10;
     flag = (u16 *)__GXData + 1;
