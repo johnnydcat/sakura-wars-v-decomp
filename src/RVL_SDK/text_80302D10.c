@@ -9490,7 +9490,7 @@ void fn_80313D10(u32 arg0) {
 }
 
 void fn_80313D50(void) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
