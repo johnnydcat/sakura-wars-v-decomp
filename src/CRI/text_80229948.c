@@ -20521,26 +20521,28 @@ static inline u8 *Unk80251D28_SubOf(u8 *g) {
 
 #pragma opt_propagation off
 #pragma optimization_level 2
+#pragma scheduling 7400
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
     typedef void (*Fn)(void *, void *);
+    extern u8 lbl_8046E730[];
     extern u8 lbl_8041258C[];
-    Unk80251D28G *g;
-    Unk80251D28Sub *s;
+    u8 *g;
     s32 *entry;
     s32 i, count;
     void *obj;
+    s32 *p;
 
-    g = (Unk80251D28G *) lbl_8046E730;
-    obj = g->obj;
+    g = lbl_8046E730;
+    obj = M2C_FIELD(g, void **, 8);
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    if (--g->count == 0) {
-        s = &g->sub;
-        g->flag = 0;
-        entry = &s->ent[0].state;
+    p = (s32 *) Unk80251D28_Sub();
+    if (--M2C_FIELD(g, s32 *, 0) == 0) {
+        M2C_FIELD(g, s32 *, 4) = 0;
+        entry = (s32 *) ((u8 *) p + 0x70);
         count = 0;
         i = 0;
         do {
@@ -20569,7 +20571,7 @@ void fn_80251D28(void) {
         fn_80242720();
         fn_8024E550();
     }
-    obj = g->obj;
+    obj = M2C_FIELD(g, void **, 8);
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 0x6C);
     }
@@ -25621,6 +25623,7 @@ void fn_8025AF9C(void *arg0) {
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
         s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
+        s32 q0,q1,q2,q3,q4,q5,q6,q7;
         s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
@@ -25632,10 +25635,12 @@ void fn_8025AF9C(void *arg0) {
         cur=a[6]+b[6]; p5=cur+prev; prev=cur;
         cur=a[7]+b[7]; p6=cur+prev;
         p7=a[8]+cur+b[8];
-        out[0]=__rlwimi(((p2+2)<<6)&0xFF00,p3+2,30,24,31)
-             | __rlwimi(((p1+2)<<14)&0xFF0000,p0+2,22,0,7);
-        out[1]=__rlwimi(((p6+2)<<6)&0xFF00,p7+2,30,24,31)
-             | __rlwimi(((p5+2)<<14)&0xFF0000,p4+2,22,0,7);
+        q0=p0+2; q1=p1+2; q2=p2+2; q3=p3+2;
+        q4=p4+2; q5=p5+2; q6=p6+2; q7=p7+2;
+        out[0]=__rlwimi((q2<<6)&0xFF00,q3,30,24,31)
+             | __rlwimi((q1<<14)&0xFF0000,q0,22,0,7);
+        out[1]=__rlwimi((q6<<6)&0xFF00,q7,30,24,31)
+             | __rlwimi((q5<<14)&0xFF0000,q4,22,0,7);
         a+=stride; b+=stride; out+=2;
     }
 }
@@ -36480,6 +36485,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 *t = (s32 *)(arg0 + 0x38F8);
     s32 addr;
     s32 i;
+    s32 zero;
 
     if (base == 0 || count == 0 || stride == 0) {
         t[0] = 0; t[1] = 0; t[2] = 0; t[3] = 0; t[4] = 0; t[5] = 0; t[6] = 0; t[7] = 0;
@@ -36492,7 +36498,8 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     if (count < M2C_FIELD(arg0, s32 *, 0x30) + 3) {
         return fn_80272BE8(arg0, 0xFF000F1D);
     }
-    t[4] = 0;
+    zero = 0;
+    t[4] = zero;
     t[0] = base;
     t[1] = count;
     t[2] = stride;
@@ -36502,7 +36509,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     for (i = 0; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
-        t[6] = 0;
+        t[6] = zero;
         t += 2;
     }
     return 0;
@@ -40676,8 +40683,9 @@ extern const char lbl_803D2114[];extern s32 lbl_804761A0;
 char text[256];
 U64Pair elapsed;
 s64 latest;
-s64 predicted,limit,amount,steps,shift,average, input;
-u64 delta;
+s64 predicted,limit,amount,steps,average, input;
+struct { s64 value; } shift;
+struct { u64 value; } delta;
 struct { u32 *p; } log;
 s32 i,sum,mean,difference,length,value,previous,count,index;
 s64 out,in,rate,t;
@@ -40711,13 +40719,13 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  M2C_FIELD(arg0,s32*,0x1A0)++;
  }
 }else if(M2C_FIELD(arg0,s32*,0xC)==1){
- delta=arg1->a-predicted;
+ delta.value=arg1->a-predicted;
  limit=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x148)/M2C_FIELD(arg0,s64*,0x150);
- if(((s64)delta<0?-(s64)delta:(s64)delta)>limit){
+ if(((s64)delta.value<0?-(s64)delta.value:(s64)delta.value)>limit){
  M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=arg1->a;
  memset((u8*)arg0+0x18,0,0xF0);M2C_FIELD(arg0,s32*,0x14)=0;M2C_FIELD(arg0,s32*,0x1AC)++;M2C_FIELD(arg0,s32*,0x1B0)++;
  }else{
- index=M2C_FIELD(arg0,s32*,0x14);((s32*)arg0)[6+index%M2C_FIELD(arg0,s32*,0x10)]=(s32)delta;
+ index=M2C_FIELD(arg0,s32*,0x14);((s32*)arg0)[6+index%M2C_FIELD(arg0,s32*,0x10)]=(s32)delta.value;
  M2C_FIELD(arg0,s32*,0x14)=index+1;
  sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
  mean=sum/M2C_FIELD(arg0,s32*,0x10);M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
@@ -40726,8 +40734,8 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  if((average<0?-average:average)>amount){
  if(average>amount){steps=average*2/amount-1;M2C_FIELD(arg0,s32*,0x1A4)+=(s32)steps;}
  else {steps=average*2/amount+1;M2C_FIELD(arg0,s32*,0x1A8)+=(s32)-steps;}
- M2C_FIELD(arg0,s64*,0x180)=elapsed.a;shift=steps*amount/2;M2C_FIELD(arg0,s64*,0x188)=predicted+shift;
- for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)((s32*)arg0)[6+i]-=(s32)shift;
+ M2C_FIELD(arg0,s64*,0x180)=elapsed.a;shift.value=steps*amount/2;M2C_FIELD(arg0,s64*,0x188)=predicted+shift.value;
+ for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)((s32*)arg0)[6+i]-=(s32)shift.value;
  sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
  M2C_FIELD(arg0,s32*,0x1B8)=sum/M2C_FIELD(arg0,s32*,0x10);
  }
@@ -40741,11 +40749,11 @@ M2C_FIELD(arg0,U64Pair*,0x118)=elapsed;
 M2C_FIELD(arg0,U64Pair*,0x128)=*arg3;
 difference=(s32)(arg1->a-arg3->a);
 if(M2C_FIELD(arg0,s32*,8)==0){
- previous=M2C_FIELD(arg0,s32*,0x1BC);value=difference;if(previous>difference)value=previous;M2C_FIELD(arg0,s32*,0x1BC)=value;
- previous=M2C_FIELD(arg0,s32*,0x1C0);value=difference;if(previous<difference)value=previous;M2C_FIELD(arg0,s32*,0x1C0)=value;
+ previous=M2C_FIELD(arg0,s32*,0x1BC);M2C_FIELD(arg0,s32*,0x1BC)=previous>difference?previous:difference;
+ previous=M2C_FIELD(arg0,s32*,0x1C0);M2C_FIELD(arg0,s32*,0x1C0)=previous<difference?previous:difference;
 }else{
- previous=M2C_FIELD(arg0,s32*,0x1C4);value=difference;if(previous>difference)value=previous;M2C_FIELD(arg0,s32*,0x1C4)=value;
- previous=M2C_FIELD(arg0,s32*,0x1C8);value=difference;if(previous<difference)value=previous;M2C_FIELD(arg0,s32*,0x1C8)=value;
+ previous=M2C_FIELD(arg0,s32*,0x1C4);M2C_FIELD(arg0,s32*,0x1C4)=previous>difference?previous:difference;
+ previous=M2C_FIELD(arg0,s32*,0x1C8);M2C_FIELD(arg0,s32*,0x1C8)=previous<difference?previous:difference;
 }
 log.p[4]=(u32)arg0;
 if(log.p[1]){
