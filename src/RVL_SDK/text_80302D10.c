@@ -7500,7 +7500,7 @@ s32 fn_803105D0(s32 arg0, s32 arg1) {
 }
 
 u8 *fn_80310660(s32 arg0, s32 arg1) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     s32 fn_803151A0(void *);
     s32 fn_803151D0(void *);
     s32 stage;
@@ -9391,7 +9391,7 @@ void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
 extern void *__GXData;
 void fn_80313770(void);
 void *gx=__GXData;
-if(GXHasDirtyState(gx))fn_80313770();
+if(M2C_FIELD(gx,s32*,0x5FC))fn_80313770();
 if(M2C_FIELD(gx,s32*,0)==0){
 GXFlushPrimitive(gx);
 }
