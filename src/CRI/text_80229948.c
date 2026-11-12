@@ -96,9 +96,7 @@ static inline s32 CriInitSlotsStart8026DA70(void *entries, s32 count) {
  s32 i;
  s32 *base=(s32*)entries;
  for(i=0;i<count;i++) base[i*0x4C]=1;
- fn_8026C194();
- fn_8026D804();
- return 0;
+ return 1;
 }
 #pragma pop
 #pragma push
@@ -3743,13 +3741,9 @@ void fn_8022D6A8(void *arg0) {
  M2C_UNK memcpy();
  extern u8 lbl_803CB248[]; extern void (*lbl_80451A9C[])(void *, s32);
  BufRange range, rest;
- s32 size;
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
- size=0xC800;
- M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,size,&range);
- size=range.size;
- if(size<=0){
+ if(criStreamGetRange(stream,1,0xC800,&range)<=0){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
@@ -3758,8 +3752,7 @@ void fn_8022D6A8(void *arg0) {
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
-  size=range.size;
-  if(size<0x10){
+  if(range.size<0x10){
    M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
@@ -25924,24 +25917,18 @@ void fn_8025C00C(void) {
     for (i = 0; i < 24; i++) *p++ = 0x7F;
     for (i = 16; i >= 11; i--) {
         v0 = i | 0xB00; v1 = (u8)-i | 0xB00;
-        for (j = 0; j < 1; j++) p[j] = v0;
-        p++;
-        for (j = 0; j < 1; j++) p[j] = v1;
-        p++;
+        for (j = 0; j < 1; j++) *p++ = v0;
+        for (j = 0; j < 1; j++) *p++ = v1;
     }
     for (i = 10; i >= 8; i--) {
         v0 = i | 0xA00; v1 = (u8)-i | 0xA00;
-        for (j = 0; j < 2; j++) p[j] = v0;
-        p += 2;
-        for (j = 0; j < 2; j++) p[j] = v1;
-        p += 2;
+        for (j = 0; j < 2; j++) *p++ = v0;
+        for (j = 0; j < 2; j++) *p++ = v1;
     }
     for (i = 7; i >= 5; i--) {
         v0 = i | 0x800; v1 = (u8)-i | 0x800;
-        for (j = 0; j < 8; j++) p[j] = v0;
-        p += 8;
-        for (j = 0; j < 8; j++) p[j] = v1;
-        p += 8;
+        for (j = 0; j < 8; j++) *p++ = v0;
+        for (j = 0; j < 8; j++) *p++ = v1;
     }
     q = lbl_804729B0;
     for (i = 0; i < 2; i++) *q++ = 0x7F;
