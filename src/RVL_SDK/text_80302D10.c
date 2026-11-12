@@ -9478,7 +9478,7 @@ void fn_80313CE0(u32 arg0) {
 }
 
 void fn_80313D10(u32 arg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx = __GXData;
 
     M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0, 19, 12, 12);
