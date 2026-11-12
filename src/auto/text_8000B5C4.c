@@ -19037,7 +19037,6 @@ void fn_80030118(void *arg0) {
 
 #pragma dont_inline reset
 #pragma global_optimizer reset
-#pragma opt_lifetimes off
 #pragma cplusplus on
 #pragma global_optimizer off
 extern "C" s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
