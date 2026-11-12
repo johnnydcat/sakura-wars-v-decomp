@@ -797,6 +797,8 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     fn_802B31E0(&obj, 0);
 }
 
+#pragma opt_lifetimes reset
+
 #pragma global_optimizer reset
 f32 fn_802B4040(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B5230();
