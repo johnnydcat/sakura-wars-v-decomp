@@ -3377,8 +3377,8 @@ void fn_8031CB20(void *arg0) {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma dont_inline on
+#pragma opt_common_subs off
 Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
  s32 fn_802D4450(void*);
  s32 fn_802C1A10(void);
@@ -3466,9 +3466,9 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
 #pragma cplusplus reset
   d=M2C_FIELD(t,f32*,0x2F8);
   loc.sc[0]=d;
-  f30=(f32)d;
+  f30=loc.sc[0];
   f31=M2C_FIELD(t,f32*,0x2E0);
-  loc.sc[1]=d;
+  loc.sc[1]=f30;
   for(i=0;i<4;i++){
    o=M2C_FIELD((u8*)arg0+i*4,void**,0x23C);
 #pragma cplusplus on
@@ -3520,8 +3520,8 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
   fn_8031A6B0(M2C_FIELD(arg0,u8**,0x2BC));
   fn_8031D5F0((M2C_UNK)arg0,0);
   q=M2C_FIELD(t,f32*,0x300)/M2C_FIELD(M2C_FIELD(*(void**)lbl_804E7368,void**,4),f32*,0x30);
-  one=1;
   zero=0;
+  one=1;
   M2C_FIELD(arg0,u8*,0x460)=one;
   M2C_FIELD(arg0,s32*,0x454)=zero;
   M2C_FIELD(arg0,s32*,0x45C)=zero;
