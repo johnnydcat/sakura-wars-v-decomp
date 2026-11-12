@@ -170,6 +170,7 @@ extern void *BootInfo_805706F0;
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
 typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
+typedef struct PlayRecordWork3 { PlayRecordData record[1]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork3;
 PlayRecordWork lbl_804EEE20;
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
@@ -13923,7 +13924,8 @@ void PlayRecordCallback_80355790(s32 result,s32 unused){
 extern u8 lbl_80435360[];
 extern s32 PlayRecordTerminate_805707C0,PlayRecordLastError_805707CC,PlayRecordTerminated_805707C4,PlayRecordRetry_805707C8,PlayRecordState_8056F960,PlayRecordGet_805707B8,PlayRecordError_805707BC;
 extern s64 lbl_805707D0;
-PlayRecordWork2 *work=(PlayRecordWork2*)&lbl_804EEE20;
+PlayRecordWork *work=&lbl_804EEE20;
+#define REC ((PlayRecordData*)&work->record[0])
 s32 error=0;
 u32 sum;
 s32 i;
@@ -13938,7 +13940,7 @@ if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm(work->alarm);OSSetAlarm
 if(result==0){if(!PlayRecordGet_805707B8)PlayRecordState_8056F960=2;else PlayRecordState_8056F960=4;}
 else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=7;return;}break;
 case 2:
-if((u32)result==128){PlayRecordGet_805707B8=1;lbl_805707D0=(&work->record)->time;PlayRecordState_8056F960=3;}
+if((u32)result==128){PlayRecordGet_805707B8=1;lbl_805707D0=REC->time;PlayRecordState_8056F960=3;}
 else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
 case 3:
 if(!result)PlayRecordState_8056F960=4;else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
@@ -13950,7 +13952,7 @@ else PlayRecordState_8056F960=3;
 }else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
 case 6:
 if(PlayRecordError_805707BC){PlayRecordState_8056F960=7;return;}
-if(!result){lbl_805707D0=(&work->record)->time;PlayRecordState_8056F960=1;}
+if(!result){lbl_805707D0=REC->time;PlayRecordState_8056F960=1;}
 else{PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;}break;
 default:PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;
 }
@@ -13958,16 +13960,16 @@ default:PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;
 PlayRecordRetry_805707C8=0;
 switch(PlayRecordState_8056F960){
 case 1:error=fn_80347E10((s32)lbl_80435360,(s32)work->file,3,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
-case 2:error=fn_80347230((s32*)work->file,(s32)&work->record,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
+case 2:error=fn_80347230((s32*)work->file,(s32)REC,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 3:error=fn_803473A0((s32*)work->file,0,0,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 4:OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(s64)(*(u32*)0x800000F8>>2)*60,fn_80355780);break;
 case 5:
-(&work->record)->time=OSGetTime();
+REC->time=OSGetTime();
 sum=0;
-p=(&work->record)->data;
+p=REC->data;
 for(i=0;i<31;i++)sum+=*p++;
-work->record.checksum=sum;
-error=fn_80347320((s32*)work->file,(s32)&work->record,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
+work->record[0]=sum;
+error=fn_80347320((s32*)work->file,(s32)REC,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 6:error=fn_80348000(work->file,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 }
 if(error){
