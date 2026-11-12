@@ -13247,6 +13247,7 @@ if(lbl_804DC788[0x414]>=4) { u8 v=p[0x5f]; ((void (*)(u32,void*,s32,s32,s32,s32)
 
 #pragma push
 #pragma scheduling 750
+#pragma opt_store_scheduling off
 void fn_802F7D70(void *arg0,u8 arg1,void *arg2) {
     struct Ent { u8 pad[0x64]; u8 flags; u8 pad2[0x23]; u32 mask; void (*cb)(u32, u8); };
     void *fn_802F88B0();
