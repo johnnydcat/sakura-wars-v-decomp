@@ -11297,7 +11297,7 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
 
 #pragma opt_lifetimes off
 void fn_80316890(s32 arg0,s32 arg1,const u16 * __restrict arg2){
-extern void *__GXData;
+extern GXDataPointer __GXData;
 u32 reg;
 if(arg0){
 u32 i;
