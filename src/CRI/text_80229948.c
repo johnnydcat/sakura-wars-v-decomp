@@ -8367,10 +8367,10 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     extern const s32 lbl_803CC5B8[];
     s32 hist1, hist2, hist4;
     s32 i, j;
+    s32 b2;
     s32 hist3;
     s16 x1, x2;
     s32 n;
-    s32 b2;
     s16 sample1, sample2, state;
     s32 nextState;
     s32 hi1, hi2, lo1, lo2;
@@ -11380,7 +11380,6 @@ s32 fn_8023F454(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
 #pragma opt_common_subs off
 s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2){
 extern u8 lbl_804552B8[],lbl_803CD380[];extern s32 lbl_80456270[];
@@ -27221,8 +27220,8 @@ void fn_8026077C(void *arg0) {
     u8 *a;
     u8 *b;
     s32 stride;
-    s32 s0, s1;
-    s32 p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15;
+    u32 s0, s1;
+    u32 p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15;
 
     a=M2C_FIELD(arg0,u8**,0x24);
     b=M2C_FIELD(arg0,u8**,0x28);
@@ -32586,8 +32585,8 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
         }
         obj = M2C_FIELD(arg0, s32 *, 0x2670);
         c = M2C_FIELD(arg0, s32 *, 0xB4);
-        b = M2C_FIELD(arg0, s32 *, 0xB0);
         a = M2C_FIELD(arg0, s32 *, 0xAC);
+        b = M2C_FIELD(arg0, s32 *, 0xB0);
         M2C_FIELD(arg0, s32 *, 0x940) = a;
         M2C_FIELD(arg0, s32 *, 0x944) = b;
         M2C_FIELD(arg0, s32 *, 0x948) = c;
@@ -35200,11 +35199,13 @@ extern u8 lbl_803D1C28[];
 const s32 *fpsTab=(const s32*)(lbl_803D1C28+0x3c);
 s32 rate=lbl_803D1EE0[index];
 s32 fps=fpsTab[index];
+s32 doubled;
 s32 ticks;
 s32 remain,hours,minutes,seconds,frame,blocks;
 s32 frames;
 const s32 *table;
-ticks=(s32)fn_80286634(time,rate*2,90000000);
+doubled=rate*2;
+ticks=(s32)fn_80286634(time,doubled,90000000);
 frames=ticks>>1;
 frames-=offset;
 M2C_FIELD(out,s16*,0x1e)=ticks&1;
