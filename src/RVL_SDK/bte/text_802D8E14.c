@@ -8294,6 +8294,7 @@ void fn_802EB488(u8 *arg0) {
 }
 
 #pragma scheduling 7450
+#pragma opt_propagation off
 s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 a0,a1,a2; u16 len; u8 *p=fn_802D5BC0(2); if(!p)return 0;
@@ -8853,8 +8854,8 @@ fn_802E96E8(p);
 #pragma scheduling 7450
 #pragma scheduling 604
 #pragma push
+#pragma opt_lifetimes on
 #pragma scheduling 604
-#pragma opt_lifetimes off
 s32 fn_802ECD38(u8 b) {
     void *fn_802D5BC0(s32); void fn_802E96E8(void *);
     BteCommandHeader *p = fn_802D5BC0(2);
@@ -8867,6 +8868,7 @@ s32 fn_802ECD38(u8 b) {
     p->data[3] = b;
     fn_802E96E8(p); return 1;
 }
+#pragma scheduling reset
 #pragma pop
 #pragma scheduling 7400
 #pragma pop
