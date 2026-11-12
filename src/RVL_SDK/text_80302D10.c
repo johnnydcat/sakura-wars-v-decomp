@@ -9767,7 +9767,7 @@ M2C_FIELD(gx.p,u16*,2)=0;
 }
 
 void fn_80314430(s32 arg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     ((struct { u8 pad[0x23C]; u32 a : 23; u32 b : 2; u32 c : 7; } *)__GXData)->b = arg0;
 }
 
