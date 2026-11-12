@@ -756,21 +756,6 @@ static inline u64 SwapU64(u64 v) {
     return r.q;
 }
 
-static inline u64 SwapU64DC78(u64 v) {
-    union {
-        u64 q;
-        u32 w[2];
-    } r;
-    u32 a;
-    u32 b;
-
-    a = ((u32 *)&v)[0];
-    r.w[1] = __lwbrx(&a, 0);
-    b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(&b, 0);
-    return r.q;
-}
-
 static inline u64 SwapU64Ld(u64 v) {
     union {
         u64 q;
@@ -4036,13 +4021,15 @@ f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
 u8 *p;
 union { u64 q; u32 w[2]; } value, r;
+u32 a;
 s32 off,half;
 s32 i=0;
 if(M2C_FIELD(data,s16*,4)>0) {
 for(off=0,half=0;i<M2C_FIELD(data,s16*,4);off+=16,half+=2,i++) {
 p=M2C_FIELD(data,u8**,12)+off;
 value.q=M2C_FIELD(p,u64*,0);
-r.w[1]=SwapU32(value.w[0]);
+a=value.w[0];
+r.w[1]=__lwbrx(&a,0);
 r.w[0]=SwapU32(value.w[1]);
 M2C_FIELD(p,u64*,0)=r.q;
 h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0)=__lhbrx(&h2,0);
