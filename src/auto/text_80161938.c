@@ -8804,13 +8804,11 @@ else if(M2C_FIELD(arg0,s32*,0x70)<-limit)M2C_FIELD(arg0,s32*,0x70)=-limit;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void MoveBounded73AAC(void *self, const QuatA040 *src, Params673B4 *bounds) {
-void fn_803787CC(void*,void*,void*);
-QuatA040 delta=*src;
-M2C_FIELD(self,f32*,0x88)+=delta.x;
-M2C_FIELD(self,f32*,0x8c)+=delta.y;
-M2C_FIELD(self,f32*,0x90)+=delta.z;
-fn_803787CC((u8*)self+0x88,(u8*)self+0x88,bounds);
+static inline QuatA040 ScaleVector73AAC(void *src,f32 scale) {
+void fn_803A12B0(void*,void*,f32);
+QuatA040 result;
+fn_803A12B0(&result,src,scale);
+return result;
 }
 #pragma pop
 
