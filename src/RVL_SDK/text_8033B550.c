@@ -3425,7 +3425,6 @@ extern f32 lbl_805754AC;
 void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     Vec2D690 pos, vec;
     f32 f, vlen;
-    s8 dv;
 
     if (valid == 0) {
         kp->dpd_valid = 0;
@@ -3522,7 +3521,6 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
         }
     }
 
-    dv = kp->dpd_valid;
     {
         f32 sy = -kp->accXY.y;
         f32 hx, hy, cx, cy, tx, ty;
@@ -3537,7 +3535,7 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
         pos.x = sy * vec.x + kp->accXY.x * vec.y;
         pos.y = -kp->accXY.x * vec.x - kp->accXY.y * vec.y;
     }
-    if (dv == 0) {
+    if (kp->dpd_valid == 0) {
         kp->pos = pos;
         kp->vec = lbl_80570668;
         kp->speed = 0.0f;
