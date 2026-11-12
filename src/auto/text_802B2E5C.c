@@ -1201,7 +1201,8 @@ Reader4C60 reader;
 u16 code;
 f32 top;
 f64 lh;
-Rect4C60 r = {lbl_80575244,lbl_80575244,lbl_80575244,lbl_80575244};
+Rect4C60 r;
+r.l = lbl_80575244; r.t = lbl_80575244; r.r = lbl_80575244; r.b = lbl_80575244;
 ((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, w->base.font);
 rect->l = lbl_80575244;
 rect->r = lbl_80575244;
@@ -1945,6 +1946,7 @@ return rect[3] - rect[1];
 #pragma push
 #pragma opt_propagation off
 #pragma scheduling 750
+#pragma opt_lifetimes off
 void fn_802B6640(const Obj802B42E0 *arg0, f32 *arg1, char *fmt, ...) {
 extern void *lbl_80570220;
 extern s32 lbl_8056F5DC;
@@ -2534,8 +2536,8 @@ s32 fn_802B75C0(Obj802B42E0 *arg0, f32 *rect, const char **ppStr, s32 length) {
     Ctx ctx2;
     Ctx ctx;
     Obj802B42E0 copy;
-    const u16 *str = (const u16*)*ppStr;
-    const char *end = (const char *)(str + length);
+    const char *str = *ppStr;
+    const char *end = (const char *)((const u16 *)str + length);
     bool useLimit = M2C_FIELD(arg0, f32 *, 0x4C) < lbl_80575240;
     f32 x = lbl_80575244;
     struct {s32 value;} zero = {0};
@@ -2547,7 +2549,7 @@ s32 fn_802B75C0(Obj802B42E0 *arg0, f32 *rect, const char **ppStr, s32 length) {
     s32 h;
 
     ctx.writer = arg0;
-    ctx.str = (const char*)str;
+    ctx.str = str;
     ctx.x = zero.value;
     ctx.y = zero.value;
     ctx.flags = zero.value;
@@ -2577,7 +2579,7 @@ s32 fn_802B75C0(Obj802B42E0 *arg0, f32 *rect, const char **ppStr, s32 length) {
         rect[3] = lbl_80575244 < lh ? lh : lbl_80575244;
     }
     prev = 0;
-    reader.pos = (const char*)str;
+    reader.pos = str;
     code = (reader.*reader.next)();
     while (reader.pos <= end) {
         if (code < ' ') {
