@@ -2706,6 +2706,7 @@ fn_802D9560(&packet);
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma global_optimizer on
+#pragma scheduling 603
 void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     void fn_802D8E14(void *, void *);
     void fn_802D8FDC(s32, s32, s32);
@@ -7000,7 +7001,7 @@ extern u8 lbl_804D8ED8[],lbl_8041C9D8[];
 void fn_802D8780(void *,const void *); s32 fn_802EBF38(void *); s32 memset(void *,s32,s32);
 u8 *p=lbl_804D8ED8;
 if(p[0x27C0]>=4) fn_802D8780((void*)0xD0003,lbl_8041C9D8);
-*(void **)(p+0x194C)=0;
+M2C_FIELD(p,s32*,0x194C)=0;
 memset(lbl_804D8ED8+0x1954,255,6);
 fn_802EBF38(p+0x27B4);
 }
@@ -7845,17 +7846,16 @@ void fn_802EA4E4(void) {
 #pragma scheduling reset
 #pragma global_optimizer off
 #pragma push
-#pragma opt_lifetimes off
-#pragma scheduling 7400
+#pragma opt_common_subs off
 void fn_802EA544(void) {
 void fn_802EA5B4(const void *,u16,u32,s32);
 void fn_802EA740(u16,s32); void fn_802EA91C(u32,u8 *);
 void fn_802EAA58(u32,u16 *); void fn_802EAC44(u32,s32);
 void fn_802EAE3C(u32,s32); void fn_802EAF4C(u32,s32);
 void **t;
-void *first;
+void *first=(void *)fn_802EA5B4;
 t=(void **)lbl_804DB6A0;
-first=(void*)fn_802EA5B4; t[33]=first; t[34]=(void *)fn_802EA740; t[35]=0;
+t[33]=first; t[34]=(void *)fn_802EA740; t[35]=0;
 t[36]=(void *)fn_802EA91C;t[37]=(void *)fn_802EAA58;t[38]=(void *)fn_802EAC44;
 t[39]=0;t[40]=0;t[41]=(void *)fn_802EAE3C;t[42]=(void *)fn_802EAF4C;
 }
@@ -8844,18 +8844,16 @@ fn_802E96E8(p);
 #pragma scheduling 604
 #pragma push
 #pragma scheduling 604
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 fn_802ECD38(u8 b) {
-    void *fn_802D5BC0(s32); void fn_802E96E8(void *);
-    BteCommandHeader *p = fn_802D5BC0(2);
-    if (!p) return 0;
-    p->len = 4;
-    p->offset = 0;
-    p->data[0] = 0xA;
-    p->data[1] = 0xC;
-    p->data[2] = 1;
-    p->data[3] = b;
-    fn_802E96E8(p); return 1;
+ void *fn_802D5BC0(s32); void fn_802E96E8(void *);
+ BteCommandHeader *p=fn_802D5BC0(2);
+ u16 length=4, offset=0;
+ u8 opcode=10, group=12, size=1;
+ if(!p)return 0;
+ p->len=length;p->offset=offset;
+ p->data[0]=opcode;p->data[1]=group;p->data[2]=size;p->data[3]=b;
+ fn_802E96E8(p);return 1;
 }
 #pragma pop
 #pragma scheduling 7400
