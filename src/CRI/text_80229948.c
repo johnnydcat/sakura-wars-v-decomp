@@ -1886,6 +1886,7 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     u16 serial;
     s32 ret;
     s32 size;
+    s32 quo;
     s32 sp24, sp20, sp1C, sp18, sp14, sp10, spC, sp8;
 
     sp8 = arg4;
@@ -10457,6 +10458,7 @@ void fn_8023C960(void *arg0,void *arg1,void *arg2,void *arg3,void *arg4) {
 #pragma push
 #pragma dont_inline off
 #pragma use_lmw_stmw off
+#pragma scheduling reset
 void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32 arg6) {
 s32 a0=arg0,a6=arg6;
 extern s32 lbl_80411EC0[];
@@ -10473,8 +10475,8 @@ s32 index=*alloc;
 if(index){
 u8 *entry=table+index*24;
 f32 factor=((f32*)a6)[*scale];
-f32 bias=M2C_FIELD(entry,f32*,20)*factor;
 f32 mult=M2C_FIELD(entry,f32*,16)*factor;
+f32 bias=M2C_FIELD(entry,f32*,20)*factor;
 s32 n,value;
 if(M2C_FIELD(entry,s32*,8)==3){
 n=M2C_FIELD(entry,s32*,4);
@@ -10509,10 +10511,9 @@ if(count==2&&band>=bound){base[96]=base[0];base[128]=base[32];base[160]=base[64]
 for(;bands<32;bands++){
 f32 *out=(f32*)arg5+bands;
 s32 ch;
-for(ch=0;ch<count;ch++,out+=96){out[0]=lbl_803CC7B8;out[32]=lbl_803CC7B8;out[64]=lbl_803CC7B8;}
+for(ch=count;ch>0;ch--,out+=96){out[0]=lbl_803CC7B8;out[32]=lbl_803CC7B8;out[64]=lbl_803CC7B8;}
 }
 }
-#pragma pop
 
 #pragma use_lmw_stmw reset
 
@@ -19716,9 +19717,9 @@ s32 fn_80250168(void *arg0, void *arg1) {
     struct {s32 value;} p23,p22,p21,p20;
     s32 r19,r18,abuf,vbuf;
     s32 *g;
-    CriConfig80 s;
-    s32 bufB[16];
     s32 bufA[2];
+    s32 bufB[16];
+    CriConfig80 s;
     s32 h16, w16, hh, hw, frame;
     s32 width,height;
     s32 mode;
@@ -26989,7 +26990,7 @@ void fn_8025F81C(void *arg0) {
             dst[17] = x3;
             p += stride;
             dst += 2;
-            if (7 == i) dst += 16;
+            if (i == 7) dst += 16;
         }
         return;
     }
@@ -27018,7 +27019,7 @@ void fn_8025F81C(void *arg0) {
             dst[17] = x3;
             p += stride;
             dst += 2;
-            if (7 == i) dst += 16;
+            if (i == 7) dst += 16;
         }
         return;
     }
@@ -27047,7 +27048,7 @@ void fn_8025F81C(void *arg0) {
             dst[17] = x3;
             p += stride;
             dst += 2;
-            if (7 == i) dst += 16;
+            if (i == 7) dst += 16;
         }
         return;
     }
@@ -27083,7 +27084,7 @@ a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break;
 case 2: a-=2; b-=2; for(i=0;i<16;i++) {
 __dcbt(b,stride);
-a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
+a0=*(u16*)(a+2); b0=*(u16*)(b+2); a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
 a0=(a0<<16)|(a1>>16); b0=(b0<<16)|(b1>>16);
 a1=(a1<<16)|(a2>>16); b1=(b1<<16)|(b2>>16);
@@ -35049,6 +35050,7 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     void fn_8027F824(s32 *, s32 *, s32 *);
     s32 end;
     s32 start;
+    s32 count;
     RingEnt *ring;
     u8 *mgr;
     u8 *p;
@@ -35085,6 +35087,7 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
             if (end < start) {
                 end += 0x400;
             }
+            count = end - (start + 1);
             for (i = start + 1; i < end; i++) {
                 ring[i % 64].a = -1;
             }
