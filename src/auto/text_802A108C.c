@@ -2178,46 +2178,8 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
     return 1;
 }
 
-typedef struct BteList4D90 {
-    s32 state;
-    void *head;
-    void *pad;
-    void *lock;
-} BteList4D90;
-
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void BteListFlush4D90(BteList4D90 *list, void *enter, void *leave) {
-    s32 buckets[128][3];
-    s32 end, removed, position, first;
-    void *node;
-    s32 *bucket;
-    s32 n;
-    s32 priority;
-    M2C_UNK fn_802B1890(s32,s32*); M2C_UNK fn_802B1930(s32,s32*,s32);
-    M2C_UNK fn_80215630(void*,void*,void*,s32,s32); M2C_UNK fn_80215728(void*,void*,s32,s32);
-    M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
-    fn_803519D0((s32)list->lock);
-    fn_80215630(buckets,enter,leave,12,128);
-    while(list->state){
-        node=list->head;first=(s32)node;fn_802B1890((s32)list,&first);
-        priority=M2C_FIELD(node,u8*,-0x58)+M2C_FIELD(node,s32*,-0xA0);
-        priority=priority>127?127:(priority<0?0:priority);
-        bucket=buckets[priority];position=(s32)(bucket+1);fn_802B1930((s32)bucket,&position,(s32)node);
-    }
-    bucket=buckets[0];n=0;
-    do{if(bucket[0]){while(bucket[0]){
-        node=(void*)bucket[1];removed=(s32)node;fn_802B1890((s32)bucket,&removed);
-        end=(s32)list+4;fn_802B1930((s32)list,&end,(s32)node);
-    }}n++;bucket+=3;}while(n<128);
-    fn_80215728(buckets,leave,12,128);fn_80351AB0((s32)list->lock);
-}
-#pragma pop
-
 #pragma push
 #pragma opt_loop_invariants off
-#pragma dont_inline off
 void fn_802A4D90(void *arg0) {
 void fn_802A6EF0(void*); M2C_UNK fn_802B1890(s32,s32*);M2C_UNK fn_802B1930(s32,s32*,s32);
 M2C_UNK fn_80215630(void*,void*,void*,s32,s32); M2C_UNK fn_80215728(void*,void*,s32,s32);
