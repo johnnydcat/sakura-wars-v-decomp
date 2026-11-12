@@ -11092,7 +11092,7 @@ Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, 
 
 #pragma opt_lifetimes off
 void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx;
     u32 reg;
     u32 reg1;
