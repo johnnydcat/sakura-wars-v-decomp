@@ -7,6 +7,8 @@ static inline u32 ChunkSwap32(u32 value) { return (__rlwinm(value,24,16,23) | (v
 static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return (u8*)(size+(offset+(u32)p)); }
 static inline u32 ChunkSize(u8 *p) { u32 size=M2C_FIELD(p,u32*,4),offset=M2C_FIELD(p,u32*,8);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+offset; }
 static inline u8 *ChunkPayload(u8 *p) { return p+ChunkSwap32(M2C_FIELD(p,u32*,8)); }
+extern void *fn_800A8D38(void *, s32, s32, s32);
+static inline void *ChunkAdvanceNca(void *p) { return fn_800A8D38(p, 0x4D4E4341, 1, 0); }
 
 #pragma cplusplus on
 struct Base8007E { u8 pad[0x10]; };
@@ -443,7 +445,6 @@ void fn_8007DF10(void *arg0) {
     void fn_8009429C(void *, s32 *);
     void fn_800179FC(void *, void *, ...);
     extern u8 lbl_803E8B5C[];
-    void *mdcg;
     s32 sp64, sp60, sp5C, sp58, sp54, sp50, sp4C;
     u32 v0, v1;
     f32 f0, f1, f2, f3, f4, f5;
@@ -563,10 +564,10 @@ void fn_8007DF10(void *arg0) {
                         if (id2 == M2C_FIELD(q, s16 *, 2)) break;
                     }
                     if (j == M2C_FIELD(p, s32 *, 8)) break;
-                    mdcg = fn_800A8D38((u8 *) p + M2C_FIELD(p, u32 *, 0), 0x4D444347, j, 0);
+                    chunk = fn_800A8D38((u8 *) p + M2C_FIELD(p, u32 *, 0), 0x4D444347, j, 0);
                     p = fn_8001787C(0x50);
                     if (p != NULL) {
-                        p = fn_800AC25C(p, arg0, mdcg);
+                        p = fn_800AC25C(p, arg0, chunk);
                     }
                     found = p;
                     break;
