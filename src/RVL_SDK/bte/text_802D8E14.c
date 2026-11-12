@@ -13996,6 +13996,7 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
+#pragma always_inline on
 #pragma inline_depth(16)
 static inline u16 BteL2capConnect802F95A8(u8 *obj, u8 *addr) {
     u16 fn_802F1310(s32, void *);
