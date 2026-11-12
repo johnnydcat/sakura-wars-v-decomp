@@ -3968,7 +3968,13 @@ void fn_802BFC60(s32 arg0, void *arg1) {
     s32 saved;
     s64 now;
     s64 delay;
-    u8 *q;
+    struct WudHdr {
+        u16 event;
+        u16 len;
+        u16 offset;
+        u16 layer;
+        u8 data[1];
+    } *buf;
     u8 *body;
 
     p = lbl_804A6CD0[arg0];
@@ -4017,19 +4023,18 @@ void fn_802BFC60(s32 arg0, void *arg1) {
     }
     OSRestoreInterrupts(level);
     fn_802CC980((s32) lbl_80417558, (s8) handle, type);
-    q = fn_802D5A20((u8) (len + 0x12));
-    M2C_FIELD(q, u16 *, 2) = (u8) (len + 1);
-    body = q + 0x13;
-    --body;
-    M2C_FIELD(q, u16 *, 4) = 0xA;
-    *body = type;
+    buf = fn_802D5A20((u8) (len + 0x12));
+    buf->len = (u8) (len + 1);
+    buf->offset = 0xA;
+    body = &buf->data[buf->offset];
+    body[0] = type;
     memcpy(body + 1, data, len);
     if (masked != 0) {
         body[1] = body[1] | 1;
     } else {
         body[1] = body[1] & ~1;
     }
-    fn_802DE1E8(handle, q);
+    fn_802DE1E8(handle, buf);
 }
 #pragma pop
 #pragma push
