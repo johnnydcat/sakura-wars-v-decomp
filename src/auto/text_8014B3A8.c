@@ -2801,7 +2801,6 @@ extern "C" M2C_UNK fn_80150158(void *arg0) {
     return 1;
 }
 
-#pragma opt_lifetimes off
 extern "C" s32 fn_80150234(void *arg0) {
     s32 fn_80188764(void);
     void fn_80151718(void *);
@@ -2827,11 +2826,11 @@ extern "C" s32 fn_80150234(void *arg0) {
     s32 mode;
     long next;
     s32 idx;
+    void *target;
     s32 count;
     Rec8014 *r2;
     register void *obj;
     Rec8014 *rec;
-    void *target;
 
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         var_r0 = 0;
