@@ -5670,8 +5670,9 @@ void fn_800AC6A4(void *arg0) {
             fn_80354900((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
         }
         if (M2C_FIELD(arg0, s32 *, 0x118) != 0) {
-            s32 t = M2C_FIELD(arg0, s32 *, 0x118);
+            s32 t;
             obj = M2C_FIELD(arg0, void **, 0x114);
+            t = M2C_FIELD(arg0, s32 *, 0x118);
             for (i = 0; i < M2C_FIELD(obj, s32 *, 0x3C); i++) {
                 fn_803744FC(M2C_FIELD(obj, s32 **, 0x44)[i], t);
             }
@@ -7339,7 +7340,7 @@ u8 *table;
 u32 end;
 u32 offset,b,a,size;
 void *p;
-u32 index;
+s32 index;
 s32 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x44)=count;
 if(!count) return 1;
@@ -7360,8 +7361,7 @@ offset=(b>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
 size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 end=size+(u32)cur;
-index=0;
-while(cur && (u32)cur<end) {
+for(index=0;cur && (u32)cur<end;) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
 else {
 p=fn_8000D760(0x48);
@@ -10712,30 +10712,29 @@ void fn_800B7358(void) {
 #pragma scheduling 750
 s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     void fn_8039E2A8(s32, void *, void *);
-    struct {u8 *v;} p;
-    struct {u8 v;} i;
+    u8 *p = arg0;
     s32 j;
     u32 c;
     u32 a;
+    u8 i;
 
-    p.v=arg0;
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         return 0;
     }
-    for (i.v = 0; i.v < 2; i.v++) {
+    for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
             c = M2C_FIELD(arg1, u32 *, 0x30);
             if (c != 0xFFFFFFFF) {
-                a = ((u32 *)(p.v + 0x84))[j];
+                a = ((u32 *)(p + 0x84))[j];
                 arg3[j] = ((((a >> 24) * (c >> 24) + 0xFF) >> 8) << 24) |
                           (((((a >> 16) & 0xFF) * ((c >> 16) & 0xFF) + 0xFF) >> 8) << 16) |
                           (((((a >> 8) & 0xFF) * ((c >> 8) & 0xFF) + 0xFF) >> 8) << 8) |
                           (((a & 0xFF) * (c & 0xFF) + 0xFF) >> 8);
             } else {
-                arg3[j] = ((u32 *)(p.v + 0x84))[j];
+                arg3[j] = ((u32 *)(p + 0x84))[j];
             }
         }
-        p.v += 8;
+        p += 8;
         arg3 += 2;
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
@@ -24993,7 +24992,6 @@ void *fn_800D67E0(void *arg0, s32 arg1) {
 
 void *fn_800D6868(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_800D7FE8(void *, s32);
-    extern Triple lbl_803ED2E8;
     extern u8 lbl_803ED348[];
 
     fn_800D7FE8(arg0, arg1);
@@ -25004,7 +25002,7 @@ void *fn_800D6868(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x78) = arg4;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, Triple *, 0x34) = lbl_803ED2E8;
+    M2C_FIELD(arg0, Triple *, 0x34) = *(Triple *)&lbl_803ED2E8;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
     return arg0;
@@ -28708,7 +28706,7 @@ extern "C" void fn_800DD498(void *arg0) {
     extern u8 lbl_803ED8F8[];
     extern s32 lbl_8056F4C0;
     extern f32 lbl_8057212C;
-    u8 *tbl = lbl_803ED8F8;
+    const StateVecDD498 *tbl = (const StateVecDD498 *)lbl_803ED8F8;
     s32 state;
     u32 x;
     u32 y;
@@ -28765,11 +28763,11 @@ extern "C" void fn_800DD498(void *arg0) {
     case 6:
         if (fn_800D657C() != 0) {
             if (fn_8000C308() != 0) {
-                CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x30));
+                CopyStateVecDD498(arg0, &tbl[4]);
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
-            CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x3C));
+            CopyStateVecDD498(arg0, &tbl[5]);
             break;
         }
         delta = 0;
@@ -28843,23 +28841,23 @@ extern "C" void fn_800DD498(void *arg0) {
                 switch (id) {
                 case 0:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x48));
+                    CopyStateVecDD498(arg0, &tbl[6]);
                     break;
                 case 1:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x54));
+                    CopyStateVecDD498(arg0, &tbl[7]);
                     break;
                 case 2:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x60));
+                    CopyStateVecDD498(arg0, &tbl[8]);
                     break;
                 case 3:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x6C));
+                    CopyStateVecDD498(arg0, &tbl[9]);
                     break;
                 case 4:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x78));
+                    CopyStateVecDD498(arg0, &tbl[10]);
                     break;
                 }
             } else {
@@ -35698,8 +35696,7 @@ i++; data.word<<=8;
 if(i<arg1) data.word|=cursor.p[3];
 shift=(arg2[1]+24)-(arg2[2]-1);
 mask=fn_800ED0C0(arg2[2]);
-data.word &= ~(mask<<shift);
-data.word |= (arg3&mask)<<shift;
+data.word=(data.word&~(mask<<shift))|((arg3&mask)<<shift);
 writePos=arg2[0];
 if(writePos+3<arg1) *(arg0+writePos+3)=data.word;
 data.word>>=8;
