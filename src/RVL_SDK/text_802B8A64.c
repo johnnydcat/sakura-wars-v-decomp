@@ -1352,7 +1352,7 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32
  s32 error;
  u32 wordSize, byteSize;
  u8 padding;
- void *flushPtr;
+ u8 *flushPtr;
  u32 flushSize;
  if((arg6==0 && arg5!=0) || (arg6&0x1F)) {
  arg0=-4;fn_802B8D40(base+0x48C);
@@ -1375,7 +1375,8 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32
  fn_802B8D40(base+0x4A8);arg0=-22;goto cleanup;
  }
  padding=0; byteSize=1; wordSize=2;
- *reqType=arg1;
+ flushPtr=reqType;
+ *flushPtr=arg1;
  *request=arg2;
  flushSize=0x20;
  __sthbrx(arg3,value,0);
@@ -1389,7 +1390,7 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32
  M2C_FIELD(vectors,void**,32)=length;M2C_FIELD(vectors,u32*,36)=wordSize;
  M2C_FIELD(vectors,void**,40)=pad;M2C_FIELD(vectors,u32*,44)=byteSize;
  M2C_FIELD(vectors,s32*,48)=arg6;M2C_FIELD(vectors,u32*,52)=arg5;
- DCFlushRange((s32)reqType,flushSize);DCFlushRange((s32)request,0x20);DCFlushRange((s32)pad,0x20);
+ DCFlushRange((s32)flushPtr,flushSize);DCFlushRange((s32)request,0x20);DCFlushRange((s32)pad,0x20);
  DCFlushRange((s32)value,0x20);DCFlushRange((s32)index,0x20);DCFlushRange((s32)length,0x20);
  DCFlushRange((s32)vectors,0xE0);
  if(!arg9) {
@@ -1965,7 +1966,6 @@ void fn_802BAF50(void) {
     u8 fn_80358E10(void);
     void fn_802BE720();
     void fn_802BA380(s16 intr, void *context);
-    struct {u8 *p;} hv;
     void *timing;
     s32 mode, level, reset;
     u16 reg; u32 format,tvMode2,tv;struct {u32 v;} tvMode;
@@ -1973,6 +1973,7 @@ void fn_802BAF50(void) {
     struct {u16 v;} acv;
     struct {s32 v;} frac,coeff;
     s32 oldDc;
+ struct {u8 *p;} hv;
 
     if (lbl_80570240 != 0) {
         return;
@@ -3545,8 +3546,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  extern u8 lbl_8057032C;extern s32 lbl_80570310;
  u16 table0[3],table1[3],x[3],y[3];
  u8 *base=(u8*)lbl_804A6778;
- register s32 i;
- s32 j;
+ s32 i,j;
  u16 *v;u8 *info;u8 *out;
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
@@ -8295,8 +8295,8 @@ s32 fn_802CEA50(void) {
     s32 level;
     s32 i;
     s32 j;
+    u8 added;
     s32 count;
-    s32 added;
 
     base = lbl_804AA480;
     str = lbl_80419158;
@@ -9061,11 +9061,13 @@ extern s32 lbl_805703C8,lbl_805703D0,lbl_805703CC;
 u8 *base=lbl_80419158;
 u8 msg[256];
 u8 n;
+s32 address;
 struct {s32 value;} index;
 fn_802D33E0((s32)(base+0x8F8));
 if(arg0) {
 n=(u32)lbl_805703D0<251?(u32)lbl_805703D0:251;
-msg[0]=lbl_805703C8; msg[1]=(u32)lbl_805703C8>>8; msg[2]=(u32)lbl_805703C8>>16; msg[3]=(u32)lbl_805703C8>>24;
+address=lbl_805703C8;
+msg[0]=address; msg[1]=(u32)address>>8; msg[2]=(u32)address>>16; msg[3]=(u32)address>>24;
 for(index.value=0;index.value<n;index.value++) msg[index.value+4]=((u8 *)(index.value+((u32)base+0xE8)))[8];
 lbl_805703CC=n;
 fn_802D33E0((s32)(base+0x8D8),n);
@@ -11891,7 +11893,7 @@ s32 fn_802D6A90(void) {
 #pragma scheduling 7400
 extern u8 lbl_804AC628[];
 static inline s32 *TimerHdr802D6AB0(void) { return (s32 *)(lbl_804AC628 + 0x30000); }
-#pragma scheduling 604
+#pragma scheduling 601
 void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
@@ -11915,13 +11917,13 @@ if(arg0==1)goto timer1;
 goto invalid;
 timer0:
 off=(u8)index*4;
-G(-0x7780+off)=repeat;
-G(-0x77a0+off)=limit.v;
+M2C_FIELD((u8 *)TimerHdr802D6AB0()+off,s32 *,-0x7780)=repeat;
+M2C_FIELD((u8 *)TimerHdr802D6AB0()+off,s32 *,-0x77a0)=limit.v;
 goto done;
 timer1:
 off=(u8)index*4;
-G(-0x7740+off)=repeat;
-G(-0x7760+off)=limit.v;
+M2C_FIELD((u8 *)TimerHdr802D6AB0()+off,s32 *,-0x7740)=repeat;
+M2C_FIELD((u8 *)TimerHdr802D6AB0()+off,s32 *,-0x7760)=limit.v;
 goto done;
 invalid:bad=1;
 done:
