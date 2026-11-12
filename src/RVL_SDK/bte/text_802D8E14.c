@@ -11887,12 +11887,13 @@ void *fn_802F3ED0(u8 *arg0) {
 }
 #pragma pop
 #pragma push
-#pragma scheduling 7450
+#pragma scheduling 603
 s32 fn_802F40A0(void) {
     extern u8 lbl_804DBFA0[];
     u8 *obj = *(u8 **)(lbl_804DBFA0 + 0x7BC);
     u8 *buf;
     u8 *q;
+    s32 ret;
 
     if (obj == NULL || (buf = *(u8 **)(obj + 0x50)) == NULL) {
         return 1;
@@ -11901,11 +11902,9 @@ s32 fn_802F40A0(void) {
     if ((u16)(q[0xC] + (q[0xD] << 8)) > *(u16 *)(buf + 2) - 8) {
         return 0;
     }
-    {
-        s32 ret = 1;
-        *(u8 **)(obj + 0x50) = NULL;
-        return ret;
-    }
+    ret = 1;
+    *(u8 **)(obj + 0x50) = NULL;
+    return ret;
 }
 #pragma pop
 
@@ -16620,6 +16619,7 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
  s32 flag;
  u8 *buffer;
  u8 *out;
+ u8 *next;
  void *rec;
  u16 n;
  u8 code;
@@ -16648,7 +16648,7 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
   buffer=fn_802D5BC0(2);
   if(!buffer) { fn_80300DD4(arg0,6); return; }
   M2C_FIELD(buffer,u16*,4)=9;
-  start=buffer+0x11;
+  start=buffer+8+M2C_FIELD(buffer,u16*,4);
   start[0]=4;
   lenp=start+3;
   out=lenp+8;
@@ -16664,12 +16664,12 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
   rec=M2C_FIELD(arg0,void**,0x410);
   if(M2C_FIELD(rec,u16*,0x4C)) out=fn_80301E00(out,(Arg80301E00*)((u8*)rec+0x4E),M2C_FIELD(rec,u16*,0x4C));
   else out=fn_80301E00(out,0,0);
-  if(flag) { memcpy(out,data,(u32)(*(u8*)data+1)); out=out+(*(u8*)data+1); }
-  else { *out++=0; }
-  size=(u32)(out-lenp-2);
+  if(flag) { memcpy(out,data,(u32)(*(u8*)data+1)); next=out+(*(u8*)data+1); }
+  else { next=out+1; *out=0; }
+  size=(u32)(next-lenp-2);
   lenp[0]=size>>8;
   lenp[1]=size;
-  M2C_FIELD(buffer,u16*,2)=(u16)(out-start);
+  M2C_FIELD(buffer,u16*,2)=(u16)(next-start);
   fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
   fn_802D8D90((u8*)arg0+8,5,0x1E);
  } else {
