@@ -3069,6 +3069,49 @@ void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 
 #pragma pop
 #pragma scheduling reset
 
+static u16 EventID_802DE3E0(s32 id, void *data, u8 *buf) {
+    extern char lbl_8041B0D0[];
+    char *msg = lbl_8041B0D0;
+    u16 evt = 0;
+    switch (id) {
+    case 0x1700:
+        evt = 2;
+        fn_802D8E14(buf, (u8 *)data + 8);
+        buf[6] = 9;
+        buf[7] = 0xFF;
+        break;
+    case 0x170A:
+        evt = M2C_FIELD(data, u16 *, 0x10);
+        if (evt == 0xB) {
+            fn_802D8E14(buf, (u8 *)data + 8);
+            buf[6] = 9;
+            buf[7] = 0xFF;
+        } else {
+            buf[6] = 0xD;
+            buf[7] = M2C_FIELD(data, u16 *, 6);
+        }
+        break;
+    case 0x1708:
+        evt = M2C_FIELD(data, u8 *, 8);
+        if (evt == 7 || evt == 5 || evt == 9) {
+            buf[0] = 0xD;
+            buf[1] = M2C_FIELD(data, u16 *, 6);
+        } else if (evt != 10 && evt != 1) {
+            buf[1] = M2C_FIELD(data, u16 *, 6);
+            buf[0] = 0xD;
+        }
+        break;
+    case 0x1701:
+        buf[0] = 0xD;
+        evt = 3;
+        buf[1] = M2C_FIELD(data, u16 *, 6);
+        break;
+    default:
+        if ((u8)lbl_80570448 >= 1U) fn_802D87A0((void *)0x500, msg, M2C_FIELD(data, u16 *, 6));
+        break;
+    }
+    return evt;
+}
 #pragma global_optimizer off
 void fn_802DE3E0(void *arg0, s32 arg1, void *arg2) {
     extern char lbl_8041B0D0[];
@@ -8655,6 +8698,9 @@ s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
 #pragma scheduling 7450
 #pragma opt_lifetimes on
 #pragma scheduling 7450
+#pragma opt_lifetimes on
+#pragma opt_store_scheduling off
+#pragma scheduling 7450
 s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=arg0;
@@ -8669,6 +8715,8 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
  fn_802E96E8(p);return 1;
 }
 #pragma scheduling reset
+#pragma scheduling reset
+#pragma optimization_level reset
 #pragma scheduling reset
 #pragma optimization_level reset
 #pragma scheduling 604
