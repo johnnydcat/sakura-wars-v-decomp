@@ -1323,9 +1323,9 @@ typedef struct SiPacket {
     u8 pad18[8];
 } SiPacket;
 SiPacket Packet_804F72E0[4];
-s64 lbl_804F7360[4];
-s64 TypeTime_804F7380[4];
-u8 Alarm_804F73A0[4][0x30];
+static s64 lbl_804F7360[4];
+static s64 TypeTime_804F7380[4];
+static u8 Alarm_804F73A0[4][0x30];
 u32 lbl_804F7460[4][2];
 s32 lbl_804F7480[4];
 u8 lbl_804F7490[0x20];
