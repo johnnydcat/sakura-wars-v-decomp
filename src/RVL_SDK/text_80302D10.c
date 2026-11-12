@@ -2674,12 +2674,11 @@ void fn_80306A30(u32 arg0) {
     } else if (arg0 & 1) {
         u8 *alarm;
         u64 time = __OSGetSystemTime();
-        u32 zero = 0;
         lbl_8057050C = (u32)time;
         ((u32 *)&lbl_80570508)[0] = (u32)(time >> 32);
-        lbl_80570514 = zero;
-        lbl_805704B4 = zero;
         alarm = lbl_804E5E20;
+        lbl_80570514 = 0;
+        lbl_805704B4 = 0;
         OSCreateAlarm(alarm);
         OSSetAlarm(alarm, (u64)((*(u32 *)0x800000F8 / 4) / 1000 * 100), fn_803067E0);
     } else {
@@ -4714,7 +4713,7 @@ s32 DVDLowInit(void) {
     extern s32 lbl_8056F780;
     extern char lbl_8056F788[8];
     DVDAsyncRequest *request;
-    s32 i;
+    u32 i;
     u32 lo;
     char *messages = lbl_804210D0;
     u32 hi;
@@ -9346,12 +9345,12 @@ void __GXPEInit(void) {
 #pragma opt_lifetimes off
 void fn_80313770(void) {
  void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
- void *gx=__GXData;
+ u8 *gx=__GXData;
  u32 dirty=M2C_FIELD(gx,u32*,0x5FC);
  if(dirty&1) fn_80315670();
  if(dirty&2) fn_80315F20();
  if(dirty&4) {
- void *data;
+ u8 *data;
  *(volatile u8*)0xCC008000=0x61;
  data=__GXData;
  *(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x254);
@@ -9870,7 +9869,10 @@ void fn_803146F0(void) {
     *(volatile u32 *) 0xCC008000 = reg0;
     gx = *(struct GXRef *)&__GXData;
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
+    {
+        u32 reg1 = 0x560003FF;
+        *(volatile u32 *) 0xCC008000 = reg1;
+    }
     M2C_FIELD(gx.p, u16 *, 2) = 0;
 }
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
