@@ -2675,9 +2675,9 @@ void fn_80306A30(u32 arg0) {
         u8 *alarm;
         u64 time = __OSGetSystemTime();
         lbl_8057050C = (u32)time;
+        lbl_80570514 = 0;
         ((u32 *)&lbl_80570508)[0] = (u32)(time >> 32);
         alarm = lbl_804E5E20;
-        lbl_80570514 = 0;
         lbl_805704B4 = 0;
         OSCreateAlarm(alarm);
         OSSetAlarm(alarm, (u64)((*(u32 *)0x800000F8 / 4) / 1000 * 100), fn_803067E0);
@@ -10819,7 +10819,7 @@ void __GXFlushTextureState(void) {
 #pragma global_optimizer off
 void fn_80315F90(s32 arg0, s32 arg1) {
     extern u32 lbl_80422730[20];
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     const u32 *base = lbl_80422730;
     const u32 *pa;
  const u32 *pb;
@@ -11847,7 +11847,7 @@ void fn_80317280(s32 arg0, s32 arg1) {
 
 #pragma opt_propagation off
 void fn_803172C0(u32 arg0) {
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     u16 *flag;
     *(volatile u8 *)0xCC008000 = 0x10;
     flag = (u16 *)__GXData + 1;
