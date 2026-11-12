@@ -8814,6 +8814,7 @@ p->len=10;p->offset=0;
 for(i=0;i<6;i++)*pp++=((u8*)arg0)[5-i];
 *pp++=arg1;
 fn_802E96E8(p);return 1;
+#pragma peephole on
 }
 #pragma scheduling reset
 #pragma pop
@@ -8981,6 +8982,8 @@ s32 fn_802ECFCC(u8 *a, u8 b) {
 
 #pragma push
 #pragma scheduling 7400
+#pragma push
+#pragma optimization_level 3
 void fn_802ED07C(void *arg0, BteName07C arg1) {
 s32 strlen(const char *);
 void fn_802E96E8(void *);
@@ -8996,6 +8999,7 @@ out=p+11;
 for(i=0;i<length;i++) { u8 c = name[i]; *out++ = c; }
 fn_802E96E8(p);
 }
+#pragma pop
 #pragma scheduling 750
 #pragma pop
 
