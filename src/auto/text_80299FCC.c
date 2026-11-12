@@ -1333,10 +1333,12 @@ extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
+NotifyNode *node;
 s32 begin=start;
 s32 end=begin+size;
 fn_803519D0(fn_802A7B20()+0x354);
-NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
+node=(NotifyNode*)GetRangeList()->next;
+NotifyRangeNodesFrom(node,begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
@@ -2269,6 +2271,7 @@ static inline u8 SeqReadByte8029D1D0(void *track) {
 #pragma global_optimizer off
 #pragma global_optimizer on
 #pragma opt_common_subs off
+#pragma opt_lifetimes on
 extern "C" s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
  void *bank = M2C_FIELD(arg1,void**,0xC4);
  s32 mode=0, type, override=0, active=1;
@@ -2337,10 +2340,12 @@ goto end_0;
 end_0:;
 }goto end_3;
  case_3_0xB0:case_3_0xC0:case_3_0xD0:
- a=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:1);
+ {
+ s32 av=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:1);
  if(mode)b=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,mode);
- if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,(u32)(cmd-0xC3)<=1?(s8)(u8)a:(u8)a,b);
+ if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,(u32)(cmd-0xC3)<=1?(s8)(u8)av:(u8)av,b);
  goto end_3;
+ }
  case_3_0x90:if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,0,0);goto end_3;
  case_3_0xE0:
  vE=(s16)fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
@@ -2373,10 +2378,10 @@ goto end_1;
 end_1:;
 }
  default_2:if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,velocity,b);goto end_2;
- 
+
 end_2:;
 }goto end_3;
- 
+
 end_3:;
 }
  }
