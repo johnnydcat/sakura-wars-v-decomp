@@ -1665,9 +1665,9 @@ void fn_802DAEF0(s32 arg0) {
  if (lbl_804D8B74[0x6C]&2) {
  for(i=0;i<lbl_804D8B74[0x4D];i++) fn_802E03D8(lbl_804D8B74+i*11,fn_802DB35C);
  }
- if(M2C_FIELD(lbl_804D8B74,u16 *,0x70)) {
- ((void (*)(s32,s32,s32,void (*)(s32),void *))fn_802D92DC)((s32)(lbl_804D8B74+0x54),0,M2C_FIELD(lbl_804D8B74,u16 *,0x70)*1000,fn_802DAEF0,lbl_804D8B74);
- }
+   if(M2C_FIELD(lbl_804D8B74,u16 *,0x70)) {
+  ((void (*)(s32,s32,s32,void (*)(s32),void *))fn_802D92DC)((s32)(lbl_804D8B74+0x54),0,M2C_FIELD(lbl_804D8B74,u16 *,0x70)*1000,(M2C_FIELD(lbl_804D8B74,void(**)(s32),0x5C)=fn_802DAEF0),lbl_804D8B74);
+  }
 }
 #pragma scheduling reset
 
@@ -2989,7 +2989,7 @@ void fn_802DE010(s8 arg0,s32 arg1) {
  void *p;
  fn_802D70B0(); fn_802D92AC(0x17,(s32)lbl_805753B0); fn_802D70C0();
  p=fn_802D5A20(0x34);
- if(p) {memset(p,0,0x34); M2C_FIELD(p,u16 *,0)=0x170C; M2C_FIELD(p,s32 *,0x30)=arg1; M2C_FIELD(p,s8 *,8)=arg0; fn_802D92C0((s32)p);}
+ if(p) {memset(p,0,0x34); M2C_FIELD(p,u16 *,0)=0x170C; M2C_FIELD(p,s32 *,0x30)=arg1; M2C_FIELD(p,s8 *,8)=arg0; fn_802D92C0((s32)(void *)p);}
 }
 #pragma scheduling reset
 void fn_802DE098(void) {
@@ -7786,7 +7786,7 @@ void fn_802EA154(void) {
  switch((s32)opcode) {
  case 0xd:case 0x401:case 0x405:case 0x419:case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
  fn_802E9E2C(opcode,31,base+10);break;
- default:fn_802E9BBC(opcode,(void*)&(u8){(u8)((opcode&0)+31)},1);break;
+ default:fn_802E9BBC(opcode,(void*)&(u8){31},1);break;
  }
  fn_802D5CB0((s32)packet);
  fn_802E2A58((void*)2);
@@ -13525,14 +13525,14 @@ s32 fn_802F83CC(void *arg0) {
  s32 remaining;
  struct {s32 v;} connection;
  struct {u8 v;} channel;
- u16 len;
+ struct {u16 v;} len;
  if(M2C_FIELD(arg0,s32 *,0x28)) {
  while(!M2C_FIELD(arg0,u8 *,0x24) && M2C_FIELD(arg0,u8 **,0x6C) && M2C_FIELD(arg0,u8 **,0x6C)[0x71]) {
  p=fn_802D6360((u8 *)arg0+0x18);
  if(p) {
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void *)0x90003,lbl_8041EECC);
- len=*(u16 *)((u8 *)p+2);
- remaining=M2C_FIELD(arg0,s32 *,0x28)-len;
+ len.v=*(u16 *)((u8 *)p+2);
+ remaining=M2C_FIELD(arg0,s32 *,0x28)-len.v;
  connection.v=M2C_FIELD(arg0,s32 *,0x6C);
  channel.v=*((u8 *)arg0+0xD);
  M2C_FIELD(arg0,s32 *,0x28)=remaining;
