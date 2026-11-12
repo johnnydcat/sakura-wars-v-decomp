@@ -16141,7 +16141,9 @@ void SIInterruptHandler(s32 arg0, s32 arg1) {
   Si_80435820[4]=0;
   SITransferNext(chan);
   if(callback) callback(chan,sr,arg1);
-  *(volatile u32 *)0xCD006438&=0x0F000000>>(chan*8);
+  { u32 status=*(volatile u32 *)0xCD006438;
+ status &= 0x0F000000>>(chan*8);
+ *(volatile u32 *)0xCD006438=status; }
   if(Type_80435838[chan]==0x80U && !SIIsChanBusy(chan))
    SITransfer(chan,&lbl_80570820,1,&Type_80435838[chan],3,(void *)GetTypeCallback,(s64)(u32)((((*(u32 *)0x800000F8>>2)/125000)*65)/8));
  }
@@ -17169,6 +17171,7 @@ void fn_8035BEC0(u16 arg0) {
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma opt_common_subs off
+#pragma opt_dead_assignments off
 s32 fn_8035BED0(void) {
  extern u32 lbl_805708C8, lbl_805708F0;
  extern s32 lbl_805708BC,lbl_805708C0,lbl_805708C4,lbl_805708E4;
@@ -17195,8 +17198,7 @@ s32 fn_8035BED0(void) {
  M2C_FIELD(lbl_804FA880,s64 *,16)=OSGetTime();
  M2C_FIELD(lbl_804FA880,s64 *,24)=OSGetTime();
  if(lbl_805708E4) ((void (*)(void))lbl_805708E4)();
- M2C_FIELD(lbl_804FA880,s64 *,32)=OSGetTime();
- next=lbl_805708C0;
+ { u64 time=OSGetTime(); next=lbl_805708C0; M2C_FIELD(lbl_804FA880,s64 *,32)=time; }
  buffers[0]=(u8*)lbl_804FA8C0+next*2;
  buffers[1]=(u8*)buffers[0]+0x168;
  buffers[2]=(u8*)buffers[0]+0x2D0;
