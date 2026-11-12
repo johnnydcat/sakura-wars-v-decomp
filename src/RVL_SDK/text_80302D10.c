@@ -3219,6 +3219,7 @@ static inline BOOL IsImmCommand_80307B20(u32 cmd) {
 }
 #pragma global_optimizer on
 #pragma opt_branch off
+#pragma dont_inline on
 void fn_80307B20(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
