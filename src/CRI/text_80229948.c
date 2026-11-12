@@ -557,13 +557,14 @@ typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
- s32 i;
- for(i=0;i<32;i+=4) {
-  if((s32)slots[i*0x7d]==1 && (s32)slots[i*0x7d+2]==2) return 1;
-  if((s32)slots[i*0x7d+0x64]==1 && (s32)slots[i*0x7d+0x66]==2) return 1;
-  if((s32)slots[i*0x7d+0xc8]==1 && (s32)slots[i*0x7d+0xca]==2) return 1;
-  if((s32)slots[i*0x7d+0x12c]==1 && (s32)slots[i*0x7d+0x12e]==2) return 1;
-  if((s32)slots[i*0x7d+0x190]==1 && (s32)slots[i*0x7d+0x192]==2) return 1;
+ s32 i; u8 *slot;
+ slot=slots;
+ for(i=0;i<32;i+=4,slot+=0x1f4) {
+  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
+  if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
+  if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
+  if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
+  if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
  }
  return 0;
 }
@@ -33458,7 +33459,6 @@ BufRange first,second;
 
 void *cbarg=arg0;
 s32 status;
- void *object;
 s32 ret=0;
 s32 id,size,type,extra,hi,lo;
 s32 obj,remaining;
@@ -33481,8 +33481,7 @@ if(M2C_FIELD(cbarg,s32*,0x2038)!=8) fn_802709C0((s32)cbarg,M2C_FIELD(cbarg,s32*,
 }
 return 0;
 }
-object=M2C_FIELD((u8*)state+(id-0xBC)*4,void**,0x40);
-obj=(s32)object;
+obj=M2C_FIELD((u8*)state+(id-0xBC)*4,s32*,0x40);
 if(obj) {
 cbarg=M2C_FIELD(state,void**,0x154);
 cb=M2C_FIELD(state,void(**)(void*,s32),0x150);
