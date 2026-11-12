@@ -4481,6 +4481,7 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma pop
 void fn_80320AA0(void *arg0) {
 extern s32 lbl_804238F8[];
 s32 i;
