@@ -3159,7 +3159,7 @@ void fn_802BD650(void) {
     fn_802BCB80(2);
 }
 
-#pragma optimization_level 3
+#pragma optimization_level 4
 void fn_802BD6C0(void) {
     extern u8 lbl_80416E40[];
     extern u8 lbl_804A6758[];
