@@ -116,8 +116,8 @@ cl=M2C_FIELD(state,s32*,0);
 if(cl<0 || (wl=M2C_FIELD(state,s32*,4))<0 || vn<0 || vl<0 || n<0)return 0;
 if(cl<wl) {
 q=n/wl;r=n%wl;n=cl*q;if(r>cl)r=cl;n+=r;
-} else goto size;
-size: bits=n*(32>>vl);bits*=vn+1;rem=bits%32;if(rem)bits+=32-rem;return bits/8;
+}
+n*=32>>vl;bits=n*(vn+1);rem=bits%32;if(rem)bits+=32-rem;return bits/8;
 }
 void fn_803A2EE8(s32,s32,s32,s32); void fn_803A2EFC(s32,s32,s32,s32); void fn_803A2F10(s32,s32,s32,s32);
 void fn_803A2F24(s32,s32,s32,s32); void fn_803A2F38(s32,s32,s32,s32); void fn_803A2F4C(s32,s32,s32,s32);
@@ -17717,11 +17717,12 @@ return valid;
 #pragma push
 #pragma opt_common_subs off
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
-VifCommandA9C20 command; u32 colWord,rowWord,maskWord,word;
+s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
 s32 num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
 u32 kind;
 u32 hdr,low,mask;
+u8 *selectors;
 if(count>0) {
 if(!data) return 0;
 rowv=(s32*)((u8*)state+0x2C);
@@ -17752,22 +17753,23 @@ case 352321536:p+=4;goto success;
 case 385875968:p+=4;goto success;
 case 0x20000000:
 maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); M2C_FIELD(state,u32*,0x14)=mask;
-M2C_FIELD(state,u8*,24)=(mask>>0)&3;
-M2C_FIELD(state,u8*,25)=(mask>>2)&3;
-M2C_FIELD(state,u8*,26)=(mask>>4)&3;
-M2C_FIELD(state,u8*,27)=(mask>>6)&3;
-M2C_FIELD(state,u8*,28)=(mask>>8)&3;
-M2C_FIELD(state,u8*,29)=(mask>>10)&3;
-M2C_FIELD(state,u8*,30)=(mask>>12)&3;
-M2C_FIELD(state,u8*,31)=(mask>>14)&3;
-M2C_FIELD(state,u8*,32)=(mask>>16)&3;
-M2C_FIELD(state,u8*,33)=(mask>>18)&3;
-M2C_FIELD(state,u8*,34)=(mask>>20)&3;
-M2C_FIELD(state,u8*,35)=(mask>>22)&3;
-M2C_FIELD(state,u8*,36)=(mask>>24)&3;
-M2C_FIELD(state,u8*,37)=(mask>>26)&3;
-M2C_FIELD(state,u8*,38)=(mask>>28)&3;
-M2C_FIELD(state,u8*,39)=(mask>>30)&3;
+selectors=(u8*)state+24;
+selectors[0]=(mask>>0)&3;
+selectors[1]=(mask>>2)&3;
+selectors[2]=(mask>>4)&3;
+selectors[3]=(mask>>6)&3;
+selectors[4]=(mask>>8)&3;
+selectors[5]=(mask>>10)&3;
+selectors[6]=(mask>>12)&3;
+selectors[7]=(mask>>14)&3;
+selectors[8]=(mask>>16)&3;
+selectors[9]=(mask>>18)&3;
+selectors[10]=(mask>>20)&3;
+selectors[11]=(mask>>22)&3;
+selectors[12]=(mask>>24)&3;
+selectors[13]=(mask>>26)&3;
+selectors[14]=(mask>>28)&3;
+selectors[15]=(mask>>30)&3;
 M2C_FIELD(state,s32*,0x28)=1; p+=8;goto success;
 case 0x30000000:
 src=p;dst=(u8*)state;values=rowv;
@@ -17785,12 +17787,12 @@ n=M2C_FIELD(state,s32*,0x6C);if(!n)n=65536; bytes=n*16;p+=4;if(bytes>0)p+=bytes;
 default:
 if((hdr&0x60000000)==0x60000000) {
 low=M2C_FIELD(state,u32*,0x6C);n=M2C_FIELD(state,s32*,0x68);
-command.flags=kind&0x10000000;command.format=kind&0x0F000000;
-vn=(u32)kind>>26&3;vl=(u32)kind>>24&3;command.vn=vn;command.vl=vl;
-command.mask=low&0x8000;command.unsignedData=low&0x4000;command.address=low&1023;command.offset=(low<<2)&0xFFC;command.count=n;
-bytes=UnpackStateBytesA9C20(state,vn,vl,n);
-outp=(s32*)&command;
-switch(command.format){
+out[0]=kind&0x10000000;out[1]=kind&0x0F000000;
+vn=(u32)kind>>26&3;vl=(u32)kind>>24&3;out[2]=vn;out[3]=vl;
+out[4]=low&0x8000;out[5]=low&0x4000;out[6]=low&1023;out[7]=(low<<2)&0xFFC;out[8]=n;
+bytes=UnpackStateBytesA9C20(state,out[2],out[3],out[8]);
+outp=out;
+switch(out[1]){
 case 0:fn_803A2EE8(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
 case 16777216:fn_803A2EFC(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
 case 33554432:fn_803A2F10(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
