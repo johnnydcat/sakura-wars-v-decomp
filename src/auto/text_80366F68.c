@@ -26,7 +26,7 @@ static inline void CopyPadSample(void *dst, const void *src) {
  u32 zero=0;
  M2C_FIELD(dst,s32*,0xB8)=zero;
  M2C_FIELD(dst,u16*,-0x4C)=zero;
- M2C_FIELD(dst,u8*,-0x4E)=(u8)zero|4;
+ M2C_FIELD(dst,u8*,-0x4E)=zero|4;
  M2C_FIELD(dst,s32*,0)=M2C_FIELD(src,s32*,0);
  M2C_FIELD(dst,s32*,4)=M2C_FIELD(src,s32*,4);
  M2C_FIELD(dst,s32*,8)=M2C_FIELD(src,s32*,8);
