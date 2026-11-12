@@ -5603,10 +5603,6 @@ s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma optimization_level 3
-static u16 fn_80365934_bits(s32 f, u16 v, s32 mask, u16 add) {
-    if (f & mask) v = (u16)(v + add);
-    return v;
-}
 s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3) {
 extern const f32 lbl_80575690;
 f32 temp_f2;
