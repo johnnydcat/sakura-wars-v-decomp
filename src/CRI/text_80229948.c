@@ -14501,15 +14501,15 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     HookState *state = &lbl_80460E38;
 
     if ((u32)arg1 > 5) {
-        const u8 *message=lbl_803CE0E0 + 0xE9;
-        if(message==NULL) state->report.fn(HookCallback_GetArg((HookCallback*)&state->report),NULL);
+        HookCallback *report=(HookCallback*)(state->message + 0x100); const u8 *message=lbl_803CE0E0 + 0xE9;
+        if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
         else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-        if(state->report.fn) state->report.fn(HookCallback_GetArg((HookCallback*)&state->report),state->message);}
+        if(M2C_FIELD(report,s32*,0)) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}
     } else if ((u32)arg0 > 7) {
-        const u8 *message=lbl_803CE0E0 + 0x10B;
-        if(message==NULL) state->report.fn(HookCallback_GetArg((HookCallback*)&state->report),NULL);
+        HookCallback *report=(HookCallback*)(state->message + 0x100); const u8 *message=lbl_803CE0E0 + 0x10B;
+        if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
         else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-        if(state->report.fn) state->report.fn(HookCallback_GetArg((HookCallback*)&state->report),state->message);}
+        if(M2C_FIELD(report,s32*,0)) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -14518,10 +14518,10 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131;
-        if(message==NULL) state->report.fn(HookCallback_GetArg((HookCallback*)&state->report),NULL);
+        if (slot->fn != 0) { HookCallback *report=(HookCallback*)(state->message + 0x100); const u8 *message=lbl_803CE0E0 + 0x131;
+        if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
         else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-        if(state->report.fn) state->report.fn(HookCallback_GetArg((HookCallback*)&state->report),state->message);}}
+        if(M2C_FIELD(report,s32*,0)) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -24422,8 +24422,8 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     struct { s32 value; } n;
-    struct { s32 value; } found;
     struct { s32 value; } ret;
+    struct { s32 value; } found;
     s32 size;
 
     self = (u8 *) arg0;
@@ -35198,8 +35198,8 @@ s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *fpsTab=(const s32*)(lbl_803D1C28+0x3c);
-s32 rate=lbl_803D1EE0[index];
 s32 fps=fpsTab[index];
+s32 rate=lbl_803D1EE0[index];
 s32 doubled;
 s32 ticks;
 s32 remain,hours,minutes,seconds,frame,blocks;
@@ -35680,7 +35680,8 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     void fn_8027C910(void *, s32, s32);
     struct Copy44 { s32 w[11]; };
     struct Copy44 *dst;
-    struct Copy44 *src = (struct Copy44 *)((u8 *)arg0 + 0xE2C);
+    struct Copy44 *src;
+    struct Copy44 *rec = (struct Copy44 *)((u8 *)arg0 + 0xDD4);
     s32 *state = M2C_FIELD(arg0, s32 **, 0x2068);
     s32 prev = *state;
     s32 t0;
@@ -35688,8 +35689,8 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     s32 err;
     s32 delta;
 
-    src++;
-    dst = src + 1;
+    src = rec + 3;
+    dst = rec + 4;
     if (src->w[9] < M2C_FIELD(arg0, s32 *, 0xED4)) {
         dst->w[0] = src->w[0];
         dst->w[1] = src->w[1];
@@ -35700,7 +35701,7 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
         dst->w[6] = src->w[6];
         dst->w[7] = src->w[7];
         dst->w[8] = src->w[8];
-        dst->w[9] = M2C_FIELD(arg0, s32 *, 0xE7C);
+        dst->w[9] = src->w[9];
         dst->w[10] = src->w[10];
     }
     t0 = fn_80243920((void *)arg1, 0, 1);
