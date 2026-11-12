@@ -3425,7 +3425,7 @@ static inline void SndPlay(void *obj, s32 id, s32 ch) {
 #pragma optimization_level 1
 #pragma global_optimizer off
 #pragma opt_lifetimes off
-#pragma opt_propagation off
+#pragma peephole off
 extern "C" void fn_801684B0(void *arg0) {
     extern void *lbl_805709A0;
     M2C_UNK fn_80362BB0(void *);
