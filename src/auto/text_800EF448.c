@@ -12705,18 +12705,24 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     u32 a4;
     u32 ac;
     u32 b0;
+    f32 z;
+    f32 y;
+    f32 x;
 #pragma scheduling 7450
 
     if (arg1 != 0) {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
         a4 = M2C_FIELD(arg1, u32 *, 0xA4);
         ac = M2C_FIELD(arg1, u32 *, 0xAC);
+        x = lbl_80572608;
+        y = lbl_8057260C;
+        z = lbl_805725F8;
         M2C_FIELD(arg1, u32 *, 0xAC) = ac | 0xA20;
         M2C_FIELD(arg1, s32 *, 0x48) = 2;
-        M2C_FIELD(arg1, f32 *, 0xBC) = lbl_80572608;
-        M2C_FIELD(arg1, f32 *, 0xC0) = lbl_8057260C;
-        M2C_FIELD(arg1, f32 *, 0xC4) = lbl_80572608;
-        M2C_FIELD(arg1, f32 *, 0xC8) = lbl_805725F8;
+        M2C_FIELD(arg1, f32 *, 0xBC) = x;
+        M2C_FIELD(arg1, f32 *, 0xC0) = y;
+        M2C_FIELD(arg1, f32 *, 0xC4) = x;
+        M2C_FIELD(arg1, f32 *, 0xC8) = z;
         M2C_FIELD(arg1, u32 *, 0xA4) = a4 | 0x2000000;
         M2C_FIELD(arg1, u32 *, 0xB0) = b0 | 0x44;
         M2C_FIELD(arg1, s32 *, 0x3D4) = arg0 + 0x50C;
@@ -43559,6 +43565,7 @@ void fn_8013E6C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma cplusplus on
 #pragma fp_contract off
+#pragma opt_common_subs off
 extern "C" void *fn_8013E738(void *arg0) {
     M2C_UNK fn_801A3E10(void *);
     extern u8 lbl_80400D68[];
