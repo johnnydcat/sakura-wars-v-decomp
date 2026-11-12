@@ -9170,7 +9170,7 @@ void fn_80313320(void) {
 #pragma global_optimizer reset
 
 void fn_803133F0(void) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
