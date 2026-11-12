@@ -14,14 +14,9 @@ typedef struct Table8006EDB4 {
     Entry8006EDB4 a3[8];
 } Table8006EDB4;
 
-static inline void setEntry8006EDB4(u8 *e, void *name, s32 a, s32 b) {
-    M2C_FIELD(e, void **, 0) = name;
-    M2C_FIELD(e, s32 *, 4) = a;
-    M2C_FIELD(e, s32 *, 8) = b;
-}
-
 #pragma push
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 #pragma use_lmw_stmw on
 void fn_8006EDB4(void) {
     extern u8 lbl_803E7708[];
