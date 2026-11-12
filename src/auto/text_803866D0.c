@@ -101,6 +101,13 @@ M2C_FIELD(state,u8*,37)=(mask>>26)&3;
 M2C_FIELD(state,u8*,38)=(mask>>28)&3;
 M2C_FIELD(state,u8*,39)=(mask>>30)&3;
 }
+static inline void VifHeaderA9C20(VifStateA9C20 *state,u32 hdr) {
+ u32 num=(hdr>>16)&255;
+ state->kind=hdr&0x7F000000;
+ state->immediate=hdr&65535;
+ if(!num) num=256;
+ state->num=num;
+}
 static inline s32 VifBufA9C20(s32 state) { return state+0x70; }
 static inline s32 UnpackBytesA9C20(s32 cl,s32 wl,s32 vn,s32 vl,s32 n) {
 s32 q,r,bits,rem;
@@ -17722,7 +17729,6 @@ const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
 s32 num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
 u32 kind;
 u32 hdr,low,mask;
-u8 *selectors;
 if(count>0) {
 if(!data) return 0;
 rowv=(s32*)((u8*)state+0x2C);
@@ -17753,23 +17759,22 @@ case 352321536:p+=4;goto success;
 case 385875968:p+=4;goto success;
 case 0x20000000:
 maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); M2C_FIELD(state,u32*,0x14)=mask;
-selectors=(u8*)state+24;
-selectors[0]=(mask>>0)&3;
-selectors[1]=(mask>>2)&3;
-selectors[2]=(mask>>4)&3;
-selectors[3]=(mask>>6)&3;
-selectors[4]=(mask>>8)&3;
-selectors[5]=(mask>>10)&3;
-selectors[6]=(mask>>12)&3;
-selectors[7]=(mask>>14)&3;
-selectors[8]=(mask>>16)&3;
-selectors[9]=(mask>>18)&3;
-selectors[10]=(mask>>20)&3;
-selectors[11]=(mask>>22)&3;
-selectors[12]=(mask>>24)&3;
-selectors[13]=(mask>>26)&3;
-selectors[14]=(mask>>28)&3;
-selectors[15]=(mask>>30)&3;
+M2C_FIELD(state,u8*,24)=(mask>>0)&3;
+M2C_FIELD(state,u8*,25)=(mask>>2)&3;
+M2C_FIELD(state,u8*,26)=(mask>>4)&3;
+M2C_FIELD(state,u8*,27)=(mask>>6)&3;
+M2C_FIELD(state,u8*,28)=(mask>>8)&3;
+M2C_FIELD(state,u8*,29)=(mask>>10)&3;
+M2C_FIELD(state,u8*,30)=(mask>>12)&3;
+M2C_FIELD(state,u8*,31)=(mask>>14)&3;
+M2C_FIELD(state,u8*,32)=(mask>>16)&3;
+M2C_FIELD(state,u8*,33)=(mask>>18)&3;
+M2C_FIELD(state,u8*,34)=(mask>>20)&3;
+M2C_FIELD(state,u8*,35)=(mask>>22)&3;
+M2C_FIELD(state,u8*,36)=(mask>>24)&3;
+M2C_FIELD(state,u8*,37)=(mask>>26)&3;
+M2C_FIELD(state,u8*,38)=(mask>>28)&3;
+M2C_FIELD(state,u8*,39)=(mask>>30)&3;
 M2C_FIELD(state,s32*,0x28)=1; p+=8;goto success;
 case 0x30000000:
 src=p;dst=(u8*)state;values=rowv;
