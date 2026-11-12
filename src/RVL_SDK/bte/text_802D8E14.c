@@ -5942,10 +5942,11 @@ void fn_802E5334(void) {
     typedef struct { s32 a, b, c, d; } Blk16;
     extern u8 lbl_803D7E98[];
     extern u8 lbl_804D8ED8[];
-
-    M2C_FIELD(lbl_804D8ED8, u16 *, 0x18F6) = 0xFFFF;
-    M2C_FIELD(lbl_804D8ED8, Blk16 *, 0x18F8) = *(Blk16 *)lbl_803D7E98;
-    M2C_FIELD(lbl_804D8ED8, u8 *, 0x1909) = 2;
+    u8 *p = lbl_804D8ED8;
+    u16 v = 0xFFFF;
+    *(u16 *)(p + 0x18F6) = v;
+    *(Blk16 *)(p + 0x18F8) = *(Blk16 *)lbl_803D7E98;
+    p[0x1909] = 2;
 }
 #pragma scheduling 745
 
@@ -11787,6 +11788,8 @@ s32 fn_802F40A0(void) {
 }
 #pragma pop
 
+#pragma global_optimizer on
+#pragma opt_common_subs off
 void fn_802F410C(void *arg0, u8 arg1) {
     u8 *fn_802F551C(void *);
     s32 fn_802F6FC4(u8 *);
