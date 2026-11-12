@@ -1242,8 +1242,8 @@ M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
 #pragma push
 #pragma opt_propagation on
 static inline s32 AngleFixed8015(s32 degrees) {
-    s32 fixed = degrees << 16;
-    return fixed / 360;
+    degrees = degrees << 16;
+    return degrees / 360;
 }
 static inline void SetOffsetAngle8015(void *node, s32 base, s32 degrees) {
     s32 angle = AngleFixed8015(degrees);
@@ -3111,12 +3111,13 @@ f32 y,x;
 M2C_FIELD(arg0,s32*,0x1C8)=0;
 for(i=0;i<M2C_FIELD(arg0,s32*,0x64);i++){
 Table8015 *t;
+s32 animation;
 idx=i<7?i:(i-7)%3+7;
 t=&lbl_80402D70[idx];
 M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[i],s32*,0xE8)=t->a;
-key=t->b;
+animation=t->b;
 M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[i],u32*,0xF0)|=0x1000;
-fn_80165394(M2C_FIELD(arg0,void***,0x60)[i],key,0,-1,lbl_805730D8,lbl_805730D8);
+fn_80165394(M2C_FIELD(arg0,void***,0x60)[i],animation,0,-1,lbl_805730D8,lbl_805730D8);
 }
 j=0;
 for(i=0;i<(count=M2C_FIELD(arg0,s32*,0x64));i++){
