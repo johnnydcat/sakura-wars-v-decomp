@@ -96,8 +96,9 @@ static inline s32 UnpackStateBytesA9C20(s32 state,s32 vn,s32 vl,s32 n) {
 s32 q,r,bits,rem,cl,wl;
 cl=M2C_FIELD(state,s32*,0);
 if(cl<0 || (wl=M2C_FIELD(state,s32*,4))<0 || vn<0 || vl<0 || n<0)return 0;
-if(cl>=wl)goto size;
+if(cl<wl) {
 q=n/wl;r=n%wl;n=cl*q;if(r>cl)r=cl;n+=r;
+} else goto size;
 size: bits=n*(32>>vl);bits*=vn+1;rem=bits%32;if(rem)bits+=32-rem;return bits/8;
 }
 void fn_803A2EE8(s32,s32,s32,s32); void fn_803A2EFC(s32,s32,s32,s32); void fn_803A2F10(s32,s32,s32,s32);
@@ -5412,7 +5413,11 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
         s32 a9 = p->a9, a10 = p->a10; f32 a11 = p->a11, a12 = p->a12, a13 = p->a13, a14 = p->a14, a15 = p->a15;
         s32 r0 = p->r[0], r1 = p->r[1], r2 = p->r[2], r3 = p->r[3], r4 = p->r[4], r5 = p->r[5], r6 = p->r[6], r7 = p->r[7];
         s32 r8 = p->r[8], r9 = p->r[9], r10 = p->r[10], r11 = p->r[11], r12 = p->r[12], r13 = p->r[13], r14 = p->r[14], r15 = p->r[15];
+#pragma opt_propagation off
+#pragma opt_lifetimes off
         zero[0] = 0; zero[1] = 0; zero[2] = 0; zero[3] = 0;
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
         cam.a0 = a0; cam.a1 = a1; cam.a2 = a2; cam.a3 = a3; cam.a4 = a4; cam.a5 = a5; cam.a6 = a6; cam.a7 = a7; cam.a8 = a8;
         cam.a9 = a9; cam.a10 = a10; cam.a11 = a11; cam.a12 = a12; cam.a13 = a13; cam.a14 = a14; cam.a15 = a15;
         cam.r[0] = r0; cam.r[1] = r1; cam.r[2] = r2; cam.r[3] = r3; cam.r[4] = r4; cam.r[5] = r5; cam.r[6] = r6; cam.r[7] = r7;
@@ -7646,6 +7651,7 @@ void fn_80395B20(f32 *arg0, f32 *arg1) {
 #pragma push
 #pragma dont_inline on
 void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, f32 z) {
+    typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
@@ -7668,7 +7674,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     u8 *anim;
     u32 cfg;
     s32 noDst;
-    const s32 (*tbl)[4];
+    const BlendTbl *tbl;
     s32 noSrc;
     s32 noOp;
     s32 noCull;
@@ -7678,7 +7684,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 dst;
     s32 op;
 
-    tbl = (const s32 (*)[4])lbl_803DB588;
+    tbl = (const BlendTbl *)lbl_803DB588;
     cfg = M2C_FIELD(arg1, u32 *, 8);
     vt[3].z = z;
     vt[2].z = z;
@@ -7722,21 +7728,21 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl[0][(flags >> 13) & 3];
+            v = tbl->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl[1][(flags >> 16) & 0xF];
+            v = tbl->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl[3][(flags >> 21) & 3];
+            v = tbl->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -17695,8 +17701,9 @@ return valid;
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
-s32 kind,num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
-u32 hdr,low,mask;
+s32 num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
+u32 kind;
+u32 hdr,low; s32 mask;
 if(count>0) {
 if(!data) return 0;
 rowv=(s32*)((u8*)state+0x2C);
@@ -17709,6 +17716,7 @@ kind=hdr&0x7F000000; low=hdr&65535; num=(hdr>>16)&255;
 M2C_FIELD(state,s32*,0x64)=kind; M2C_FIELD(state,u32*,0x6C)=low;
 if(!num)num=256;
 M2C_FIELD(state,s32*,0x68)=num;
+kind=M2C_FIELD(state,s32*,0x64);
 switch(kind) {
 case 0: p+=4;goto success;
 case 0x01000000: low=M2C_FIELD(state,u32*,0x6C); M2C_FIELD(state,s32*,8)=1; M2C_FIELD(state,s32*,0)=low&255; M2C_FIELD(state,s32*,4)=(low>>8)&255; p+=4; goto success;
