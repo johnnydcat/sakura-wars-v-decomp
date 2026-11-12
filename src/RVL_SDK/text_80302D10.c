@@ -9000,7 +9000,7 @@ void GXSetMisc(s32 arg0, u32 arg1) {
 #pragma global_optimizer off
 #pragma peephole off
 void fn_80312F50(void) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void fn_80313770(void);
     void fn_802D5380(void);
 
