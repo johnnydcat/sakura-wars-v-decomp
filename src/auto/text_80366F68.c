@@ -1764,11 +1764,10 @@ typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
 void fn_803698A0(void *arg0, u8 *arg1) {
 M2C_UNK fn_80387F80(void *); void fn_80369D3C(void *,s32); void fn_80369BD8(void *,const void *); void fn_80369B04(s32,s32); void fn_80369B1C(s32,s32); M2C_UNK fn_80369C7C(void *,f32,f32);
 extern const u8 lbl_803D8D38[48]; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
-struct C803D8D38 { u8 v0[0x10]; u8 v1[0x10]; u8 v2[0x10]; };
-struct C803D8D38 *colors=(struct C803D8D38 *)lbl_803D8D38;
+const u8 *colors=lbl_803D8D38;
 M2C_FIELD(arg0,s32 *,0)=0x54494C48;M2C_FIELD(arg0,u32 *,4)&=~0x20000000;
 fn_80387F80((u8 *)arg0+0x3C);fn_80369D3C(arg0,2);
-fn_80369BD8(arg0,colors->v0);fn_80369B04((s32)arg0,(s32)colors->v1);fn_80369B1C((s32)arg0,(s32)colors->v2);fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
+fn_80369BD8(arg0,colors);fn_80369B04((s32)arg0,(s32)(colors+0x10));fn_80369B1C((s32)arg0,(s32)(colors+0x20));fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -9569,25 +9568,24 @@ extern "C" f32 fn_80377790(void *a,void *b,f32 *arg2) {
 #pragma pop
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 f32 fn_803778A8(const f32 *arg0, const f32 *arg1, s32 output) {
     f32 fn_8039DF18(f32);
     extern const f32 lbl_805757B4, lbl_805757BC;
     f32 dir[4], delta[4], point[4];
     f32 length, distance;
-    f32 x, y, z;
+    f32 nx, ny, nz, dx, dy, dz;
     f32 *arg2=(f32 *)output;
     length=fn_8039DF20(arg1[4]*arg1[4]+arg1[5]*arg1[5]+arg1[6]*arg1[6]);
-    dir[0]=arg1[4]/length;
-    dir[1]=arg1[5]/length;
-    dir[2]=arg1[6]/length;
+    nx=arg1[4]/length;
+    ny=arg1[5]/length;
+    nz=arg1[6]/length;
+    dir[0]=nx; dir[1]=ny; dir[2]=nz;
     dir[3]=lbl_805757B4;
-    x=arg0[0]-arg1[0];
-    y=arg0[1]-arg1[1];
-    z=arg0[2]-arg1[2];
-    delta[0]=x;
-    delta[1]=y;
-    delta[2]=z;
+    dx=arg0[0]-arg1[0];
+    dy=arg0[1]-arg1[1];
+    dz=arg0[2]-arg1[2];
+    delta[0]=dx; delta[1]=dy; delta[2]=dz;
     delta[3]=lbl_805757B4;
     distance=__fabsf(dir[0]*delta[0]+dir[1]*delta[1]+dir[2]*delta[2]);
     if(arg2) {
