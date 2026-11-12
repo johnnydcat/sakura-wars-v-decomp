@@ -15566,21 +15566,6 @@ static inline void FinishConfSave587B0(void) {
     }
     BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
 }
-static inline void FinishConfSave587B2(u8 *end) {
-    extern u8 BgJobStatus_80570808,lbl_8057081D;
-    M2C_UNK fn_803545C0(M2C_UNK *);
-    void (*callback)(s32);
-    u32 zero;
-    if(M2C_FIELD(end,s32*,0x188))lbl_8057081D=1;
-    callback=M2C_FIELD(end,void (**)(s32),0x184);
-    if(callback){
-        zero=0;
-        M2C_FIELD(end,void (**)(s32),0x184)=(void (*)(s32))zero;
-        callback(M2C_FIELD(end,s32*,0x188));
-        if(M2C_FIELD(end,u32*,0)!=zero)fn_803545C0((M2C_UNK*)end);
-    }
-    BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
-}
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
