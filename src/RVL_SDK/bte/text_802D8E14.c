@@ -8616,11 +8616,10 @@ s32 fn_802EC3E0(u32 a) {
 #pragma push
 #pragma opt_common_subs off
 #pragma push
-#pragma scheduling off
 #pragma opt_propagation off
 s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- u8 k1,k0; u16 off; u8 b2,b1,b0,c2,c1,c0,d1,e1; u8 k2; u16 len; u8 g1; s16 hi0;
+ s16 hi0; u8 b1,b2,b0,c1,c2,c0,d1,e1; u8 k0,k1,k2; u16 len,off; u8 g1;
  u8 *p=fn_802D5BC0(2);
  if(!p) return 0;
  len=20;
