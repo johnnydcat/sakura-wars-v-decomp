@@ -15546,7 +15546,7 @@ void fn_803587A0(void) {
     fn_803545C0(Control_804EF140);
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma always_inline on
 static inline u32 SCBusyResult587B0(u32 status) { if (status == 1) return status; return 2; }
 static inline void FinishConfSave587B0(void) {
