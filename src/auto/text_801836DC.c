@@ -16,7 +16,7 @@ typedef void Ret801C8D28;
 typedef void Ret801C3E70;
 typedef void Ret801BC2B8;
 typedef void Ret801C548C;
-typedef void *Arg801C548C;
+typedef const void *Arg801C548C;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -32710,7 +32710,7 @@ extern "C" s32 fn_803767F0(void *,void *);
 extern "C" s32 fn_80377264(void *,void *);
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
-extern "C" void fn_801C548C(void *arg0) {
+extern "C" void fn_801C548C(Arg801C548C arg0) {
  extern void *lbl_8056FFBC;
  extern void *lbl_80570010;
  Ret801C8D28 fn_801C8D28(void *);
