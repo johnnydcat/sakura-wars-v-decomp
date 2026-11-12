@@ -9870,14 +9870,16 @@ HidSendResult fn_802EEC9C(u8 arg0,s32 arg1,u8 arg2,s32 arg3,s32 arg4,s32 arg5) {
 #pragma push
 #pragma scheduling on
 u8 fn_802EEDDC(u32 arg0) {
+#pragma opt_store_scheduling off
  M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
  extern u8 lbl_804DBB98[];
  u8 *base=lbl_804DBB98; u8 *p; s32 offset;
  if(!base[0x400])return 1;
  if(arg0>16 || !(p=base+(offset=arg0*0x34))[0])return 5;
- (p[12]=1,fn_802D8E00(p+0x1C));
+ p[12]=1;fn_802D8E00(p+0x1C);
  if(p[10]!=1)return 4;
  base[offset+12]=1;return fn_802EF1FC(arg0);
+#pragma opt_store_scheduling on
 }
 
 s32 fn_802EEE7C(void *arg0,u8 arg1) {
@@ -10299,9 +10301,9 @@ if(!p) {
 if(lbl_804DBB98[0x401]>=2)fn_802D87A0((void*)0x1e0001,lbl_8041D5C0,handle);
 fn_802D5CB0((s32)buffer);return;
 }
-header=payload[8];type=(header>>4)&15;param=header&15;report=header&3;
+header=payload[8];param=header&15;report=header&3;
 M2C_FIELD(buffer,u16*,2)--;M2C_FIELD(buffer,u16*,4)++;
-switch(type) {
+switch((header>>4)&15) {
 case 0:
 M2C_FIELD(lbl_804DBB98,void (**)(u8,s32,s32,void*),0x340)(i,7,param,0);
 fn_802D5CB0((s32)buffer);break;
@@ -17496,6 +17498,7 @@ u8 *tbl;
 u32 rec;
 u8 *ret;
 u16 rem,i;
+u32 copySize;
 s32 d;
 rec=(((u32)arg3[0]<<24)+((u32)arg3[1]<<16))+(arg3[3]+((u32)arg3[2]<<8));
 if((u32)(arg3+4)>(u32)arg4) { fn_80302124(arg0,arg1,2,0); return; }
@@ -17551,10 +17554,11 @@ p=cur;
 out[1]=(u8)(arg1>>8);
 out[2]=(u8)arg1;
 if(M2C_FIELD(arg0,u16*,0x24)<=n) n=M2C_FIELD(arg0,u16*,0x24);
+copySize=n;
 cur[2]=(u8)(n>>8);
 cur[3]=(u8)n;
 cur+=4;
-memcpy(cur,(u8*)arg0+M2C_FIELD(arg0,u16*,0x476)+0x26,n);
+memcpy(cur,(u8*)arg0+M2C_FIELD(arg0,u16*,0x476)+0x26,copySize);
 rem=M2C_FIELD(arg0,u16*,0x24)-n;
 cur+=n;
 M2C_FIELD(arg0,u16*,0x24)=rem;
@@ -17662,6 +17666,7 @@ M2C_FIELD(attr,u16*,2)=range-out;
 fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),attr);
 }
 #pragma opt_propagation reset
+#pragma scheduling reset
 
 #pragma global_optimizer reset
 ConnEntry *fn_80301CC4(u32 arg0) {
@@ -18283,7 +18288,8 @@ M2C_FIELD(p,u32*,4)=0;
 } else {
 p[0x76]|=6;
 if(p[0x7F]==2) {
-result = (p[0x7F]=0, fn_802E8B20(&p[0]));
+p[0x7F]=0;
+result=fn_802E8B20(&p[0]);
 if(result!=1 && M2C_FIELD(p,void(**)(void*,u32,u8),4)) {
 M2C_FIELD(p,void(**)(void*,u32,u8),4)(p+0x1C,M2C_FIELD(p,u32*,8),result);
 M2C_FIELD(p,u32*,4)=0;
