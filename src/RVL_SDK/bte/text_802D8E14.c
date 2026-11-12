@@ -3942,9 +3942,11 @@ return 1;
 u8 fn_802E0BAC(s32 arg0) {
     s32 fn_802E26BC(s32, s32);
     u8 *p = BtmFindStoredDeviceE0BAC((void *)arg0);
+    s32 a;
     if (p == NULL) return 0;
+    a = arg0;
     p[0x76] = 0;
-    fn_802E26BC(arg0, 0);
+    fn_802E26BC(a, 0);
     return 1;
 }
 #pragma pop
