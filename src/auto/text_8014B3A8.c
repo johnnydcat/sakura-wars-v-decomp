@@ -1,6 +1,11 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 typedef void Ret80153488;
+static inline s32 MenuKindF5EC(s32 state) {
+    s32 kind = 3;
+    if (state == 3) kind = 4;
+    return kind;
+}
 #pragma cplusplus on
 extern "C" s32 fn_80188764(void);
 static inline bool MenuTrigger8014(u64 mask) {
@@ -1457,7 +1462,8 @@ extern "C" void fn_8014D63C(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, s32 *, 0x19C) = 1;
     }
     tbl.p = (RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-    n = countRec50234(tbl.p, *(s32*)((u8*)lbl_8056FF68 + 0xC));
+    key = *(Key*)((u8*)lbl_8056FF68 + 0xC);
+    n = countRec50234(tbl.p, key.value);
     if (n <= 1) {
         M2C_FIELD(arg0, s32 *, 0x194) = 2;
     } else if (r == 0) {
@@ -2633,7 +2639,8 @@ s32 fn_8014F5EC(void *arg0) {
         fn_801528EC((s32)arg0);
         fn_80152B84((s32)arg0);
         fn_80152EF0((s32)arg0);
-        id = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u32 *, 0x454);
+        obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+        id = M2C_FIELD(obj, u32 *, 0x454);
         if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != id) {
             fn_8019C7D0(lbl_8056FF88, id, 0);
         }
@@ -2830,7 +2837,6 @@ extern "C" s32 fn_80150234(void *arg0) {
     Rec8014 *r2;
     register void *obj;
     Rec8014 *rec;
-    void *top;
 
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         var_r0 = 0;
@@ -2855,9 +2861,9 @@ extern "C" s32 fn_80150234(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F6C;
             fn_8016FB80(1);
             fn_8015351C(arg0, M2C_FIELD(lbl_8056FFBC, void **, 0x68));
-            top = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(top, u32 *, 0x454)) {
-                fn_8019C7D0(lbl_8056FF88, M2C_FIELD(top, u32 *, 0x454), 0);
+            obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(obj, u32 *, 0x454)) {
+                fn_8019C7D0(lbl_8056FF88, M2C_FIELD(obj, u32 *, 0x454), 0);
             }
             ((SoundIface *)((u8 *)arg0 + 0x34))->play(0x78);
         }
@@ -2942,11 +2948,11 @@ extern "C" s32 fn_80150234(void *arg0) {
     }
     locked = 0;
     cur = M2C_FIELD(lbl_8056FF68, u32 *, 0x8);
-    rec = findRec8014((RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50), M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
+    rec = findRecOwner8014(lbl_8056FFBC, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
     count = rec->count;
-    r2 = findRec8014((RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50), M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
+    r2 = findRecOwner8014(lbl_8056FFBC, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
     n = r2 != NULL ? r2->count : 0;
-    r2 = findRec8014((RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50), M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
+    r2 = findRecOwner8014(lbl_8056FFBC, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
     list = r2 != NULL ? (u32 *)r2->pad[0] : (u32 *)NULL;
     idx = findIndexU32(list, n, cur);
     if ((u32)count <= 1 || idx < 0) {
@@ -3848,27 +3854,20 @@ fn_80151CFC(arg0,11,fn_801523E0(arg0,(s32)arg1,3));
 }
 #pragma use_lmw_stmw reset
 
-#pragma push
-#pragma optimize_for_size on
+#pragma opt_propagation off
 void fn_80152358(void *arg0, s32 arg1) {
     void fn_80151CFC(void *, s32, s32);
     s32 fn_801523E0(void *, s32, s32);
     s32 id;
-    s32 len;
 
-    if (isNotReady(arg1)) {
-        len = 4;
-    } else {
-        len = 5;
-    }
-    id = fn_801523E0(arg0, arg1, len);
+    id = fn_801523E0(arg0, arg1, isNotReady(arg1) == 0 ? 5 : 4);
     if (id >= 0) {
         fn_80151CFC(arg0, 0xC, id);
     } else {
         fn_80151CFC(arg0, 0xC, 9);
     }
 }
-#pragma pop
+#pragma opt_propagation reset
 
 #pragma use_lmw_stmw on
 #pragma peephole on
@@ -4248,7 +4247,7 @@ case 4: ((SoundIface*)((u8*)arg0+0x34))->play(109); break;
 #pragma optimization_level 4
 #pragma global_optimizer on
 #pragma cplusplus on
-extern "C" Ret80153488 fn_80153488(void *arg0, s32 arg1) {
+extern "C" void fn_80153488(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
@@ -4264,8 +4263,6 @@ extern "C" Ret80153488 fn_80153488(void *arg0, s32 arg1) {
         return;
     case 4:
         ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
-        return;
-    default:
         return;
     }
 }
