@@ -10956,10 +10956,10 @@ void fn_80316170(s32 arg0, u32 *arg1) {
 #pragma opt_lifetimes off
 void fn_803161D0(s32 arg0, u32 *arg1) {
     extern GXDataPointer __GXData;
-    u32 w0 = arg1[0];
-    u32 w1 = arg1[1];
     u32 reg0;
     u32 reg1;
+    u32 w0 = arg1[0];
+    u32 w1 = arg1[1];
 
     reg0 = (arg0 * 2 + 0xE0) << 24;
     reg0 = __rlwimi(reg0, w0, 16, 21, 31);
@@ -11547,7 +11547,7 @@ s32 fn_80316D60(void) {
 #pragma dont_inline on
 #pragma dont_inline on
 void fn_80316E10(s32 arg0, s32 arg1) {
-#pragma opt_lifetimes off
+#pragma scheduling 603
     extern GXDataPointer __GXData;
     void fn_80313770(void);
     void fn_80313B40(void);
@@ -11562,7 +11562,7 @@ void fn_80316E10(s32 arg0, s32 arg1) {
     *(volatile u8 *)0xCC008000 = 0x40;
     *(volatile s32 *)0xCC008000 = arg0;
     *(volatile s32 *)0xCC008000 = arg1;
-#pragma opt_lifetimes reset
+#pragma scheduling reset
 }
 #pragma opt_common_subs reset
 #pragma scheduling reset
@@ -11827,7 +11827,7 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 void fn_80317280(s32 arg0, s32 arg1) {
- extern GXDataPointer __GXData;
+ extern void *__GXData;
  u32 reg=0;
  struct GXRef { void *p; } gx;
  reg=__rlwimi(reg,arg0+0x156,31,22,31);
