@@ -96,7 +96,9 @@ static inline s32 CriInitSlotsStart8026DA70(void *entries, s32 count) {
  s32 i;
  s32 *base=(s32*)entries;
  for(i=0;i<count;i++) base[i*0x4C]=1;
- return 1;
+ fn_8026C194();
+ fn_8026D804();
+ return 0;
 }
 #pragma pop
 #pragma push
@@ -25906,23 +25908,29 @@ void fn_8025C00C(void) {
     s16 *p = lbl_804728A8;
     s16 *q;
     u16 v0, v1;
-    s32 i, j, m;
+    u32 i, j, m;
 
     for (i = 0; i < 24; i++) *p++ = 0x7F;
     for (i = 16; i >= 11; i--) {
         v0 = i | 0xB00; v1 = (u8)-i | 0xB00;
-        for (j = 0; j < 1; j++) *p++ = v0;
-        for (j = 0; j < 1; j++) *p++ = v1;
+        for (j = 0; j < 1; j++) p[j] = v0;
+        p++;
+        for (j = 0; j < 1; j++) p[j] = v1;
+        p++;
     }
     for (i = 10; i >= 8; i--) {
         v0 = i | 0xA00; v1 = (u8)-i | 0xA00;
-        for (j = 0; j < 2; j++) *p++ = v0;
-        for (j = 0; j < 2; j++) *p++ = v1;
+        for (j = 0; j < 2; j++) p[j] = v0;
+        p += 2;
+        for (j = 0; j < 2; j++) p[j] = v1;
+        p += 2;
     }
     for (i = 7; i >= 5; i--) {
         v0 = i | 0x800; v1 = (u8)-i | 0x800;
-        for (j = 0; j < 8; j++) *p++ = v0;
-        for (j = 0; j < 8; j++) *p++ = v1;
+        for (j = 0; j < 8; j++) p[j] = v0;
+        p += 8;
+        for (j = 0; j < 8; j++) p[j] = v1;
+        p += 8;
     }
     q = lbl_804729B0;
     for (i = 0; i < 2; i++) *q++ = 0x7F;
@@ -25953,7 +25961,7 @@ void fn_8025C00C(void) {
         for (j = 0; j < 4; j++) q[j] = v1;
         q += 4;
     }
-    for (i = 0; i >= 0; i--) {
+    for (i = 0; i < 1; i++) {
         v0 = i | 0x100;
         for (j = 0; j < 16; j++) q[j] = v0;
         q += 16;
