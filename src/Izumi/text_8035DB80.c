@@ -4148,15 +4148,6 @@ s32 fn_803629D8(void *arg0) {
     return 1;
 }
 
-static inline u32 ComposeTaskWord(Obj80362 *arg0, void *p, s32 arg1, s32 arg2) {
-    u32 mask = 0xFFFF;
-    u32 pair = mask & M2C_FIELD(arg0->unk120, u16 *, 0x42);
-    u32 word = M2C_FIELD(p, u32 *, 0);
-    word = word | (pair << 12);
-    word = word | (arg1 << 28);
-    word = word | ((arg2 & 15) << 8);
-    return word;
-}
 #pragma global_optimizer off
 #pragma cplusplus off
 #pragma use_lmw_stmw on
