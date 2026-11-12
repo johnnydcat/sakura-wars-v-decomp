@@ -7933,6 +7933,8 @@ fn_802F1280(id);
 #pragma optimize_for_size off
 #pragma push
 #pragma global_optimizer on
+#pragma push
+#pragma scheduling 7400
 void fn_802EA91C(u32 arg0,u8 *arg1) {
 s32 fn_802F178C(u32,u8 *);
 u8 *p=BteFindChannel802EAE3C(arg0);
@@ -7948,6 +7950,7 @@ p[1]=flags;
 if(flags&4){p[0]=4;cb(M2C_FIELD(p,u16*,4),0x100);}
 }
 }
+#pragma pop
 #pragma pop
 
 #pragma push
