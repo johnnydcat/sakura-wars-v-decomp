@@ -1655,9 +1655,8 @@ static inline f32 Menu_FrameDelta(void) {
     extern u32 lbl_8043B210[];
     return (f32)lbl_8043B210[0] * M2C_FIELD(lbl_8043B210,f32*,0x44);
 }
-static inline void Menu_Tick(f32 *timer) {
-    f32 step=Menu_FrameDelta();
-    *timer = *timer - step;
+static inline u32 Menu_Flags(void *self) {
+    return M2C_FIELD(self,u32*,4);
 }
 static inline s32 Menu_Trigger(void *self, u64 mask) {
     if (M2C_FIELD(self, u32 *, 4) & 0x400) return 0;
@@ -1690,7 +1689,7 @@ void fn_80204020(void *arg0) {
     s32 i;
     s32 *p;
     u32 alpha;
-    s32 v;
+    s32 v, lower, upper;
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case -1:
 reset:
@@ -1779,10 +1778,12 @@ ready:
         if (Menu_Repeat(arg0, 0x10400) != 0) {
             if (M2C_FIELD(arg0, s32 *, 0x1138) != M2C_FIELD(arg0, s32 *, 0x1150) || lbl_8057485C != M2C_FIELD(arg0, f32 *, 0x113c)) {
                 v = M2C_FIELD(arg0, s32 *, 0x1138) - 5;
-                M2C_FIELD(arg0, u32 *, 4) &= ~0x6000;
+                upper=M2C_FIELD(arg0,s32*,0x1154);
                 M2C_FIELD(arg0, f32 *, 0x1134) = lbl_8057485C;
-                if (v > M2C_FIELD(arg0, s32 *, 0x1154)) v = M2C_FIELD(arg0, s32 *, 0x1154);
-                if (v < M2C_FIELD(arg0, s32 *, 0x1150)) v = M2C_FIELD(arg0, s32 *, 0x1150);
+                lower=M2C_FIELD(arg0,s32*,0x1150);
+                M2C_FIELD(arg0, u32 *, 4) &= ~0x6000;
+                if(v>upper)v=upper;
+                if(v<lower)v=lower;
                 M2C_FIELD(arg0, s32 *, 0x1174) = v;
                 while (!fn_802027D4(arg0, M2C_FIELD(arg0, s32 *, 0x1174))) M2C_FIELD(arg0, s32 *, 0x1174)++;
                 { s32 textId6,enabled6; enabled6=0; textId6=0x15;
@@ -1799,10 +1800,12 @@ ready:
         if (Menu_Repeat(arg0, 0x20800) != 0) {
             if (M2C_FIELD(arg0, s32 *, 0x1138) != M2C_FIELD(arg0, s32 *, 0x1154) || lbl_8057485C != M2C_FIELD(arg0, f32 *, 0x113c)) {
                 v = M2C_FIELD(arg0, s32 *, 0x1138) + 5;
-                M2C_FIELD(arg0, u32 *, 4) &= ~0x6000;
+                upper=M2C_FIELD(arg0,s32*,0x1154);
                 M2C_FIELD(arg0, f32 *, 0x1134) = lbl_8057485C;
-                if (v > M2C_FIELD(arg0, s32 *, 0x1154)) v = M2C_FIELD(arg0, s32 *, 0x1154);
-                if (v < M2C_FIELD(arg0, s32 *, 0x1150)) v = M2C_FIELD(arg0, s32 *, 0x1150);
+                lower=M2C_FIELD(arg0,s32*,0x1150);
+                M2C_FIELD(arg0, u32 *, 4) &= ~0x6000;
+                if(v>upper)v=upper;
+                if(v<lower)v=lower;
                 M2C_FIELD(arg0, s32 *, 0x1174) = v;
                 while (!fn_802027D4(arg0, M2C_FIELD(arg0, s32 *, 0x1174))) M2C_FIELD(arg0, s32 *, 0x1174)--;
                 { s32 textId10,enabled10; enabled10=1; textId10=0x14;
@@ -1932,7 +1935,7 @@ scroll:
         if(M2C_FIELD(arg0,f32*,0x1130)>lbl_8057485C)break;
         M2C_FIELD(arg0,s32*,0x58)++;
     case 17:
-        if(M2C_FIELD(arg0,s32*,0x1138)!=M2C_FIELD(arg0,s32*,0x1174))fn_80203600(arg0,M2C_FIELD(arg0,s32*,0x1174)-M2C_FIELD(arg0,s32*,0x1138));
+        if(M2C_FIELD(arg0,s32*,0x1174)!=M2C_FIELD(arg0,s32*,0x1138))fn_80203600(arg0,M2C_FIELD(arg0,s32*,0x1174)-M2C_FIELD(arg0,s32*,0x1138));
         if(M2C_FIELD(arg0,s32*,0x1138)!=M2C_FIELD(arg0,s32*,0x1150)){
             { s32 textId,enabled; enabled=0; textId=0xe; fn_80096DC8(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x98),void**,0x38),s32*,0x1c),2,&textId,&enabled); }
 { s32 textId,enabled; enabled=0; textId=0x14; fn_80096DC8(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x98),void**,0x38),s32*,0x24),2,&textId,&enabled); }
