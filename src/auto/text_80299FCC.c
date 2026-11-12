@@ -1910,31 +1910,31 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
- CallbackNode *node;
  struct { GroupLink *p; } link;
+   CallbackNode *node;
  CallbackGroup *group;
  if(arg0!=0) {
- if(arg0->handle!=0) {
   if(arg0->handle!=0) {
-   link.p=&arg0->head;
-   while(arg0->count!=0) {
-    group=link.p->next;
-    if(group!=0) {
-     for(node=&group->head;node!=group->head.prev;) {
-      node=node->next;
-      if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
+   if(arg0->handle!=0) {
+    link.p=&arg0->head;
+    while(arg0->count!=0) {
+     group=link.p->next;
+     if(group!=0) {
+      for(node=&group->head;node!=group->head.prev;) {
+       node=node->next;
+       if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
+      }
+      if(&group->count!=0)fn_802B1800(&group->count,0);
      }
-     if(&group->count!=0)fn_802B1800(&group->count,0);
+     fn_802B1960((s32)&arg0->count,(s32)group);
     }
-    fn_802B1960((s32)&arg0->count,(s32)group);
+    fn_80342570(arg0->handle,3);
+    fn_80342420(arg0->handle);
+    arg0->handle=0;
    }
-   fn_80342570(arg0->handle,3);
-   fn_80342420(arg0->handle);
-   arg0->handle=0;
   }
- }
- if(&arg0->count!=0)fn_802B1800(&arg0->count,0);
- if(arg1>0)fn_8000D810(arg0);
+  if(&arg0->count!=0)fn_802B1800(&arg0->count,0);
+  if(arg1>0)fn_8000D810(arg0);
  }
  return arg0;
 }
@@ -3273,9 +3273,11 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     f32 value1;
     s32 zero;
     s32 i;
+    void *nil;
 
     fn_80298900();
     zero = 0;
+    nil = 0;
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
     M2C_FIELD(arg0, u8 *, 0xCD) = zero;
@@ -3296,7 +3298,7 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, void **, 0x100 + i * 4) = 0;
+        M2C_FIELD(arg0, void **, 0x100 + i * 4) = nil;
     }
 }
 #pragma opt_common_subs reset
