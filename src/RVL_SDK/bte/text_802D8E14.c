@@ -1315,6 +1315,7 @@ static inline void BteStartTimerDA30C(u8 *flag, void **slot, void (*cb)(void)) {
  extern u8 lbl_804D8AF8[124];
  void fn_802D92DC(s32,s32,s32);
  *flag = 1;
+ *(volatile u8 *)flag = 1;
  *slot = cb;
  fn_802D92DC((s32)(lbl_804D8AF8 + 0x40), 0, 3000);
 }
