@@ -1881,7 +1881,7 @@ void fn_802DB88C(void) {
 
 }
 
-#pragma opt_lifetimes off
+#pragma scheduling 745
 void fn_802DB890(void) {
  extern s32 lbl_804D8A38[104];
  void *fn_802D5BC0(s32);
@@ -1894,7 +1894,7 @@ void fn_802DB890(void) {
  if(p)fn_802ED1F4(p,0);
  fn_802E12DC((u32)fn_802DB88C);
 }
-#pragma opt_lifetimes on
+#pragma scheduling reset
 
 s32 fn_802DB8E0(s32 arg0) {
 #pragma dont_inline on
@@ -8413,7 +8413,7 @@ s32 fn_802EBCB4(u8 *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommand
 #pragma push
 #pragma always_inline on
 #pragma dont_inline off
-s32 fn_802EBD54(void *arg0, Arg802EBD54 len, void *arg2) {
+s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     BteCommandHeader *p;
@@ -8425,7 +8425,8 @@ s32 fn_802EBD54(void *arg0, Arg802EBD54 len, void *arg2) {
     if (p == NULL) {
         return 0;
     }
-    BteSetHdr802E(p, 0x1A, 0);
+    p->len = 0x1A;
+    p->offset = 0;
     pp = p->data;
     *pp++ = 0xD;
     *pp++ = 4;
@@ -17042,8 +17043,6 @@ fn_802D87A0((void*)0xa0003,lbl_8041FBD0,*(u16*)&p[0x22]);
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
-#pragma push
-#pragma scheduling 750
 void fn_803006AC(u16 handle, u32 reason) {
     ConnEntry *fn_80301CC4(u32);
     void fn_80301DC8(ConnEntry *);
@@ -17055,9 +17054,8 @@ void fn_803006AC(u16 handle, u32 reason) {
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xa0001, msg + 0xB0, handle);
     } else if (reason == 0 && conn->state == 1) {
-        reason = (u32) lbl_804DCBA0;
         conn->state = 2;
-        fn_802F16D4(handle, (void *) reason);
+        fn_802F16D4(handle, lbl_804DCBA0);
         if (lbl_804DCBA0[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
     } else {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87C0((void *)0xa0001, msg + 0x108, reason, conn->handle);
@@ -17073,7 +17071,6 @@ void fn_803006AC(u16 handle, u32 reason) {
         fn_80301DC8(conn);
     }
 }
-#pragma pop
 #pragma push
 #pragma scheduling 821
 void fn_8030083C(u32 handle, u8 *arg1) {
