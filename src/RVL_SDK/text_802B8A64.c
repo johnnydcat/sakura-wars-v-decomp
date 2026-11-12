@@ -2247,7 +2247,7 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     regs[0xF] = v1;
     lbl_8057027C = lo;
     lbl_80570278 = flags | 0x10000;
-    regs[0xE] = (big << 12) | (v1 >> 16) | (M2C_FIELD(arg0, u8 *, 0x3C) << 8);
+    regs[0xE] = ((big << 12) | (v1 >> 16)) | (M2C_FIELD(arg0, u8 *, 0x3C) << 8);
     flags = lbl_80570278;
     lo = lbl_8057027C;
     lbl_8057027C = lo;
@@ -11038,8 +11038,6 @@ void fn_802D4E70(void *arg0) {
  }
 }
 
-#pragma push
-#pragma global_optimizer off
 s32 fn_802D4F90(void *arg0) {
 u32 mode = M2C_FIELD(arg0,u32*,0x110);
 f32 delay;
@@ -11054,7 +11052,6 @@ f32 *f;
 u32 *t;
 u8 *tailBase;
 u8 *gainTable;
-u8 *delayTable;
 u32 filterIndex;
 u32 sample;
 f32 damping, mix;
@@ -11071,12 +11068,11 @@ if(M2C_FIELD(arg0,f32*,308)<lbl_80575344 || M2C_FIELD(arg0,f32*,308)>lbl_8057534
 if(M2C_FIELD(arg0,f32*,320)<lbl_80575344 || M2C_FIELD(arg0,f32*,320)>lbl_80575348) return 0;
 if(M2C_FIELD(arg0,f32*,324)<lbl_80575344 || M2C_FIELD(arg0,f32*,324)>lbl_80575348) return 0;
 gain=M2C_FIELD(arg0,f32*,0x130);
-delayTable=base;
-t=(u32*)(delayTable+mode*12);
+t=(u32*)(lbl_8041A650+mode*12);
 gainTable=base+0x60;
 f=(f32*)(gainTable+mode*12);
 n=t[2]; M2C_FIELD(arg0,u32*,0x18)=n;
-M2C_FIELD(arg0,u32*,12)=n-(*(u32*)(delayTable+mode*12));
+M2C_FIELD(arg0,u32*,12)=n-(*(u32*)(lbl_8041A650+mode*12));
 M2C_FIELD(arg0,f32*,32)=lbl_8057534C*(gain*(*(f32*)(gainTable+mode*12)));
 M2C_FIELD(arg0,u32*,16)=n-t[1];
 M2C_FIELD(arg0,f32*,36)=lbl_8057534C*(gain*(*(f32*)(gainTable+mode*12+4)));
@@ -11116,7 +11112,7 @@ M2C_FIELD(arg0,f32*,0x100)=lbl_80575344;
 M2C_FIELD(arg0,f32*,0x104)=lbl_80575344;
 return 1;
 }
-#pragma pop
+#pragma opt_common_subs on
 void fn_802D52C0(s32 arg0) {
     M2C_UNK fn_8034B680(s32, s32);
     extern s32 lbl_8056F918;
