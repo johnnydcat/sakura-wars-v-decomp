@@ -2499,7 +2499,6 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
 
 #pragma dont_inline off
 #pragma push
-#pragma opt_lifetimes on
 void fn_8038A7F0(void *arg0, void *arg1) {
     typedef struct { V4M pos; V4M nrm; f32 pad[3]; } TriVtx;
     s32 fn_80388CAC(s32);
@@ -2660,7 +2659,8 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         pv = tv;
         pt = tri;
         pb = buf1 + boff.value;
-        for (j = 0; j < 3; j++) {
+        j = 0;
+        do {
             k = (outIdx + j) * 16;
             fn_8039E5C8((f32 *)(buf1 + k), (s32)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + *pt * 16, s32 *, 0xC) * 0x30, &pv->pos.x);
             fn_8039E750((f32 *)(buf2 + k), (f32 *)((u8 *)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + *pt * 16, s32 *, 0xC) * 0x30), &pv->nrm.x);
@@ -2668,7 +2668,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
             pv++;
             pt++;
             pb += 16;
-        }
+        } while (++j < 3);
         outIdx += 3;
         boff.value += 0x30;
     }
