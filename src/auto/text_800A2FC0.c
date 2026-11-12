@@ -8556,6 +8556,8 @@ M2C_FIELD(arg0,s32*,0x3C)=302;fn_800B379C(arg0,lbl_8056FE68);fn_8001788C((s32)ar
 if(M2C_FIELD(arg0,u32*,0x1F0)!=1){M2C_FIELD(arg0,s32*,0x1EC)=0;M2C_FIELD(arg0,s32*,0x1E8)=0;M2C_FIELD(arg0,s32*,0x1E4)=1;}
 fn_800B3584(arg0,0);break;
 }}
+#pragma scheduling reset
+
 #pragma opt_common_subs reset
 void fn_800B2EC4(void *arg0){
 void fn_800B1898(void*);s32 fn_803489A0(void*);s32 fn_800B379C(void*,s32);void fn_800B3568(void*);void fn_800B3584(void*,s32);M2C_UNK fn_8001788C(s32,void*,...);
