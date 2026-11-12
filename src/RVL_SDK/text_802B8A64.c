@@ -5608,7 +5608,7 @@ memcpy(cmd.data,&address,4);memcpy(cmd.data+4,&one,1);memcpy(cmd.data+5,&value,1
 copy=cmd;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
 count=M2C_FIELD(arg0,u8*,1)-M2C_FIELD(arg0,u8*,0);
-if(count<0) count+=M2C_FIELD(arg0,s32*,8);
+if(count<0) count=count+M2C_FIELD(arg0,s32*,8);
 OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(arg0,s32*,8)-1)==(u32)count){OSRestoreInterrupts(level);return 0;}
 memset((u8*)M2C_FIELD(arg0,void**,4)+M2C_FIELD(arg0,s8*,1)*0x30,0,0x30);
