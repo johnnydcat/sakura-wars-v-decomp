@@ -3701,6 +3701,11 @@ void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  }
   #pragma push
   #pragma opt_common_subs off
+M2C_UNK fn_802D8E00(void *);
+static inline void BteStopTimer029C(u8 *timer) {
+M2C_FIELD(lbl_804D8ED8,void (**)(u8 *),0x5E0)=NULL;
+fn_802D8E00(timer);
+}
 s32 fn_802E029C(void *arg0, void (*arg1)(u8 *)) {
 extern u8 lbl_8041B91C[];
 void fn_802D8D90(void *,s16,s32);
