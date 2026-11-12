@@ -1329,7 +1329,6 @@ cur->notify(begin,end);
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma global_optimizer on
-#pragma opt_lifetimes off
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
