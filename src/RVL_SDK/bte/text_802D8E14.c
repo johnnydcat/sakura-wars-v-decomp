@@ -1,5 +1,14 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CopyDeviceIdText(u8 *dst, u8 *src, s32 count) {
+    s32 i;
+    for (i = 0; i < count; ++i) dst[i] = *src++;
+}
+#pragma pop
+
 
 typedef struct BtePtrWrap { u8 *p; } BtePtrWrap;
 typedef struct BtePktWrap { s16 *p; } BtePktWrap;
@@ -1982,7 +1991,7 @@ void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
  void *memcpy(void*,const void*,u32);
  u8 *p=(u8*)fn_802D5A20(0x20);
  if(p) {
- M2C_FIELD(p,u16*,0)=0x107;
+ M2C_FIELD(p,u16*,0)=0x107; M2C_FIELD(p,u16*,0)&=0x107;
  fn_802D8E14(p+8,arg0);
  p[0xE]=arg1;
  if(arg1) {p[0xF]=arg2;memcpy(p+0x10,arg3,arg2);}
@@ -2958,17 +2967,9 @@ void fn_802DE010(s8 arg0,s32 arg1) {
  M2C_UNK memset(void *,s32,s32);
  extern const u8 lbl_805753B0[8];
  void *p;
- s32 q;
  fn_802D70B0(); fn_802D92AC(0x17,(s32)lbl_805753B0); fn_802D70C0();
  p=fn_802D5A20(0x34);
- if(p) {
-  memset(p,0,0x34);
-  M2C_FIELD(p,u16 *,0)=0x170C;
-  q=(s32)p;
-  M2C_FIELD(p,s32 *,0x30)=arg1;
-  M2C_FIELD(p,s8 *,8)=arg0;
-  fn_802D92C0(q);
- }
+ if(p) {memset(p,0,0x34); M2C_FIELD(p,u16 *,0)=0x170C; M2C_FIELD(p,s32 *,0x30)=arg1; M2C_FIELD(p,s8 *,8)=arg0; fn_802D92C0((s32)p);}
 }
 #pragma scheduling reset
 void fn_802DE098(void) {
