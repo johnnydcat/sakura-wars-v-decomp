@@ -8005,12 +8005,12 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             vt[0].v = vt[2].v = r[1];
             vt[1].v = vt[3].v = r[3];
         } else {
+            blend.value = M2C_FIELD(seq, f32 *, 0x3C);
             uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1E) * 8 + 4);
             a4 = uv[0]; b4 = __lwbrx(&a4, 0); s[0] = *(f32 *)&b4;
             a5 = uv[2]; b5 = __lwbrx(&a5, 0); s[2] = *(f32 *)&b5;
             a6 = uv[1]; b6 = __lwbrx(&a6, 0); s[1] = *(f32 *)&b6;
             a7 = uv[3]; b7 = __lwbrx(&a7, 0); s[3] = *(f32 *)&b7;
-            blend.value = M2C_FIELD(seq, f32 *, 0x3C);
             vt[0].u = vt[1].u = r[0] + blend.value * (s[0] - r[0]);
             vt[2].u = vt[3].u = r[2] + blend.value * (s[2] - r[2]);
             vt[0].v = vt[2].v = r[1] + blend.value * (s[1] - r[1]);
@@ -9219,6 +9219,9 @@ void fn_80398960(s32 arg0, u8 *src, u32 width, u32 height, void (*plot)(s32, s32
     s32 base28;
     u32 j, i, m;
     u32 n;
+    s32 nib;
+    s32 tbl;
+    s32 addr;
 
     rowBase = 0;
     for (y = 0; y < height; y += 0x80) {
@@ -9234,13 +9237,25 @@ void fn_80398960(s32 arg0, u8 *src, u32 width, u32 height, void (*plot)(s32, s32
                         for (m = 0; m < 0x80; m += 0x10, base28 += width * 16) {
                             if (!flip) {
                                 for (n = 0; n < 0x40; n += 2, src++) {
-                                    plot(arg0, lbl_803DB6F0[n] + base28, src[0] % 16);
-                                    plot(arg0, lbl_803DB6F0[n + 1] + (base28 + width * 2), (src[0] >> 4) & 0xF);
+                                    nib = src[0] & 0xF;
+                                    tbl = lbl_803DB6F0[n];
+                                    addr = base28 + tbl;
+                                    plot(arg0, addr, nib);
+                                    nib = (src[0] >> 4) & 0xF;
+                                    tbl = lbl_803DB6F0[n + 1];
+                                    addr = tbl + (base28 + width * 2);
+                                    plot(arg0, addr, nib);
                                 }
                             } else {
                                 for (n = 0; n < 0x40; n += 2, src++) {
-                                    plot(arg0, lbl_803DB6F0[n + 1] + base28, src[0] % 16);
-                                    plot(arg0, lbl_803DB6F0[n] + (base28 + width * 2), (src[0] >> 4) & 0xF);
+                                    nib = src[0] & 0xF;
+                                    tbl = lbl_803DB6F0[n + 1];
+                                    addr = base28 + tbl;
+                                    plot(arg0, addr, nib);
+                                    nib = (src[0] >> 4) & 0xF;
+                                    tbl = lbl_803DB6F0[n];
+                                    addr = tbl + (base28 + width * 2);
+                                    plot(arg0, addr, nib);
                                 }
                             }
                         }
