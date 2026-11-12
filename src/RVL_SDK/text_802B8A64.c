@@ -2527,7 +2527,8 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  s32 enabled;
  void *timing;
  s32 x,maxX,y,parity,divisor,adjustedY,fieldMode;
- u16 active,py,ph; s16 yo;
+ struct {u16 v;} acv;
+ u16 py,ph; s16 yo;
  u32 dirty,ratio;
  s32 limit,origin,top,bottom,bottom2,top2;
  s32 stride,words;
@@ -2543,7 +2544,7 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  M2C_FIELD(lbl_804A66D8,u16*,6)=arg3;
  maxX=720-M2C_FIELD(lbl_804A66D8,u16*,4);
  x=lbl_8057026C+M2C_FIELD(lbl_804A66D8,s16*,0);
- timing=M2C_FIELD(lbl_804A66D8,void**,0x54);active=M2C_FIELD(timing,u16*,2);
+ timing=M2C_FIELD(lbl_804A66D8,void**,0x54);acv.v=M2C_FIELD(timing,u16*,2);
  maxX=x>maxX?maxX:(x<0?0:x);
  M2C_FIELD(lbl_804A66D8,u16*,8)=maxX;
  py=M2C_FIELD(lbl_804A66D8,u16*,2);yo=lbl_8057026E;
@@ -2553,7 +2554,7 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  divisor=((u32)__cntlzw(fieldMode)>>5)+1;
  adjustedY=y>parity?y:parity;
  py=M2C_FIELD(lbl_804A66D8,u16*,2);ph=M2C_FIELD(lbl_804A66D8,u16*,6);
- limit=(s16)active*2-parity;
+ limit=(s16)acv.v*2-parity;
  origin=yo+(s16)py;
  top=origin-parity;
  bottom=(s16)ph+origin-limit;
@@ -11041,6 +11042,7 @@ s32 fn_802D4F90(void *arg0) {
 u32 mode = M2C_FIELD(arg0,u32*,0x110);
 f32 delay;
 u8 *base=lbl_8041A650;
+u8 *delayTable;
 f32 gain;
 struct {u8 *p;} filterTable;
 u8 *p;
@@ -11051,7 +11053,6 @@ f32 *f;
 u32 *t;
 u8 *tailBase;
 u8 *gainTable;
-u8 *delayTable;
 u32 filterIndex;
 u32 sample;
 f32 damping, mix;
@@ -11068,7 +11069,6 @@ if(M2C_FIELD(arg0,f32*,308)<lbl_80575344 || M2C_FIELD(arg0,f32*,308)>lbl_8057534
 if(M2C_FIELD(arg0,f32*,320)<lbl_80575344 || M2C_FIELD(arg0,f32*,320)>lbl_80575348) return 0;
 if(M2C_FIELD(arg0,f32*,324)<lbl_80575344 || M2C_FIELD(arg0,f32*,324)>lbl_80575348) return 0;
 gain=M2C_FIELD(arg0,f32*,0x130);
-delayTable=base;
 t=(u32*)(delayTable+mode*12);
 gainTable=base+0x60;
 f=(f32*)(gainTable+mode*12);
