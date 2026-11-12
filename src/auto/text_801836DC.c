@@ -259,6 +259,11 @@ static inline void *Actor_FindById(void *manager, u32 id) {
 static inline BOOL IsKind2To6(s32 kind) { BOOL r = 0; if (kind >= 2) { if (kind < 7) { r = 1; } } return r; }
 static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==1; }
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
+static inline s32 Actor_CallB4(void *a, void *b) {
+    void *vt = M2C_FIELD(a, void **, 0x10);
+    vt = M2C_FIELD(vt, void **, 0xB4);
+    return ((s32 (*)(void *, void *))vt)(a, b);
+}
 s32 fn_801B2D10(void *, s32);
 static inline u8 *Motion_Seg(const void *set, u8 index) {
     if (index >= M2C_FIELD(set, u8 *, 8)) return NULL;
@@ -24897,9 +24902,11 @@ void *fn_801B49EC(void *arg0) {
     M2C_FIELD(o, void **, 0x10) = lbl_80406AE0;
     M2C_FIELD(o, s32 *, 0x7AC) = 0;
     M2C_FIELD(o, s32 *, 0x7B0) = 0;
-    for (p = o->pairs; p < o->pairs + 9; p++) {
+    p = o->pairs;
+    while (p < o->pairs + 9) {
         p->unk0 = 0;
         p->unk4 = 0;
+        ++p;
     }
     fn_8037EEDC((u8 *) o + 0x98, 0, 0xF0);
     fn_8037EEDC((u8 *) o + 0x188, 0, 0xF0);
@@ -32698,7 +32705,7 @@ extern "C" s32 fn_803767F0(void *,void *);
 extern "C" s32 fn_80377264(void *,void *);
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
-void fn_801C548C(void *arg0) {
+extern "C" void fn_801C548C(void *arg0) {
  extern void *lbl_8056FFBC;
  extern void *lbl_80570010;
  Ret801C8D28 fn_801C8D28(void *);
@@ -32732,7 +32739,7 @@ void fn_801C548C(void *arg0) {
  goto add;
  } else {
  fn_801C8D28(other);
- if(fn_80377264((u8 *)M2C_FIELD(arg0,void **,0x48)+0x2F64,(u8 *)other+0x278)) goto add;
+ if(fn_80377264((u8 *)M2C_FIELD(self,void **,0x48)+0x2F64,(u8 *)other+0x278)) goto add;
  }
  continue;
  add:
