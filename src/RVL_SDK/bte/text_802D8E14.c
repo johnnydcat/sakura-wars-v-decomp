@@ -15393,6 +15393,7 @@ case 0xEF:
 }
 
 #pragma scheduling 750
+#pragma opt_propagation on
 void fn_802FC898(void *arg0, void *arg1)
 {
   void *fn_802D5BC0(s32);
@@ -15480,8 +15481,8 @@ void fn_802FC898(void *arg0, void *arg1)
     }
       M2C_FIELD(g, u8 **, 8) = p;
       M2C_FIELD(g, u16 *, 0xC) = len;
-      M2C_FIELD(arg1, u16 *, 4) += 2;
-      M2C_FIELD(arg1, u16 *, 2) -= 2;
+      M2C_FIELD(arg1, u16 *, 4) = (u16)((s32)M2C_FIELD(arg1, u16 *, 4) + 2);
+      M2C_FIELD(arg1, u16 *, 2) = (u16)((s32)M2C_FIELD(arg1, u16 *, 2) - 2);
       if (pf)
     {
       fn_802FC1BC(arg0, 0, arg1);
