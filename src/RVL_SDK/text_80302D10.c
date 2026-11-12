@@ -9869,10 +9869,7 @@ void fn_803146F0(void) {
     *(volatile u32 *) 0xCC008000 = reg0;
     gx = *(struct GXRef *)&__GXData;
     *(volatile u8 *) 0xCC008000 = 0x61;
-    {
-        u32 reg1 = 0x560003FF;
-        *(volatile u32 *) 0xCC008000 = reg1;
-    }
+    *(volatile u32 *) 0xCC008000 = reg1;
     M2C_FIELD(gx.p, u16 *, 2) = 0;
 }
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
