@@ -11673,7 +11673,7 @@ asm void fn_80316FF0(const f32 *arg0, u32 arg1) {
 }
 #pragma scheduling reset
 M2C_UNK fn_80317050(M2C_UNK arg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx = __GXData;
 
     M2C_FIELD(gx, u32 *, 0x80) = __rlwimi(M2C_FIELD(gx, u32 *, 0x80), arg0, 0, 26, 31);
