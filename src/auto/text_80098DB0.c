@@ -31,7 +31,3 @@ void fn_80098DB0(void) {
     lbl_803EB120_t.e[9].v = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
