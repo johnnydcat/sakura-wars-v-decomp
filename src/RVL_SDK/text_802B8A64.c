@@ -1958,6 +1958,7 @@ void fn_802BAF50(void) {
     u8 fn_80358E10(void);
     void fn_802BE720();
     void fn_802BA380(s16 intr, void *context);
+    struct {u8 *p;} hv;
     void *timing;
     s32 mode, level, reset;
     u16 reg; u32 format,tvMode2,tv;struct {u32 v;} tvMode;
@@ -1965,7 +1966,6 @@ void fn_802BAF50(void) {
     struct {u16 v;} acv;
     struct {s32 v;} frac,coeff;
     s32 oldDc;
- struct {u8 *p;} hv;
 
     if (lbl_80570240 != 0) {
         return;
@@ -2977,11 +2977,11 @@ s32 fn_802BCF60(u8 arg0,u8 *arg1,s32 arg2) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 extern u32 lbl_8056F618;
 extern s32 lbl_805702F0;
+struct { u8 value; } data;
+struct { s32 value; } i;
 s32 level;
 s32 count;
 u8 *p;
-struct { u8 value; } data;
-struct { s32 value; } i;
 p=arg1;count=arg2;
 if(lbl_805702F0==0){lbl_8056F618=1;lbl_805702F0=1;}
 level=OSDisableInterrupts();
@@ -6393,7 +6393,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
     default:
       ((ClStatus *) (*status))->lx = (s16) ((d[0] & 0x3F) << 4);
       ((ClStatus *) (*status))->rx = (s16) ((d[1] & 0x3F) << 4);
-      ((ClStatus *) (*status))->ly = (s16) (((s16) (((s16) (d[2] >> 7)) | (((s16) (((d[0] >> 3) & 0x18) | ((d[1] >> 5) & 6))) & 0xFFFFFFFFFFFFFFFFu))) << 5);
+      { s16 a=d[0]>>3,b=d[1]>>5; a&=0x18; b&=6; ((ClStatus *)(*status))->ly=(s16)((s16)(d[2]>>7)|(a|b))<<5; }
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
@@ -9514,7 +9514,6 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     u8 *q;
     u8 *dev;
     u8 *buf;
-    u8 (*records)[0x46];
     u8 *reason, *format;
     s32 i;
     s32 level;
@@ -9620,8 +9619,7 @@ reject5:
             if(fn_8021864C(dev+0x40,data,6)==0) p[0xc]=0xff;
             if(data[6]==0x15) {
                 for(i=0;(u32)i<4;i++) {
-                    records=(u8 (*)[0x46])lbl_804AAD38;
-                    buf=&records[(u8)i+0xa][1];
+                    buf=lbl_804AAD38+((u8)i+0xa)*0x46+1;
                     if(fn_8021864C(buf,data,6)==0) {
                         memset(buf,0,0x46);
                         lbl_805703D4=1;
@@ -10788,12 +10786,13 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
     f32 lpf, lpfInv, allpassCoef, fusedGain, crosstalk;
     s32 samp;
     u32 ch;
-    s32 zero = 0;
+    struct { s32 v; } zero;
 
     if (rv->active != 0) {
         rv->active &= ~2;
         return;
     }
+    zero.v = 0;
     input[0] = bufferUpdate->left;
     input[1] = bufferUpdate->right;
     input[2] = bufferUpdate->surround;
@@ -10861,7 +10860,7 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
             rv->lastAllpassLine[ch][rv->lastAllpassPos[ch]] = out;
             outTmp[ch] = tmp - out * allpassCoef;
             if (++rv->lastAllpassPos[ch] >= rv->lastAllpassLength[ch]) {
-                rv->lastAllpassPos[ch] = zero;
+                rv->lastAllpassPos[ch] = zero.v;
             }
             outTmp[ch] = outTmp[ch] * fusedGain + early;
         }
@@ -10880,17 +10879,17 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
             *busOut.surround++ = (s32)(outBuf[2] * rv->sendGain);
         }
 
-        if (++rv->earlyPos[0] >= rv->earlyLength) rv->earlyPos[0] = zero;
-        if (++rv->earlyPos[1] >= rv->earlyLength) rv->earlyPos[1] = zero;
-        if (++rv->earlyPos[2] >= rv->earlyLength) rv->earlyPos[2] = zero;
+        if (++rv->earlyPos[0] >= rv->earlyLength) rv->earlyPos[0] = zero.v;
+        if (++rv->earlyPos[1] >= rv->earlyLength) rv->earlyPos[1] = zero.v;
+        if (++rv->earlyPos[2] >= rv->earlyLength) rv->earlyPos[2] = zero.v;
         if (rv->preDelayLength != 0) {
-            if (++rv->preDelayPos >= rv->preDelayLength) rv->preDelayPos = zero;
+            if (++rv->preDelayPos >= rv->preDelayLength) rv->preDelayPos = zero.v;
         }
-        if (++rv->combPos[0] >= rv->combLength[0]) rv->combPos[0] = zero;
-        if (++rv->combPos[1] >= rv->combLength[1]) rv->combPos[1] = zero;
-        if (++rv->combPos[2] >= rv->combLength[2]) rv->combPos[2] = zero;
-        if (++rv->allpassPos[0] >= rv->allpassLength[0]) rv->allpassPos[0] = zero;
-        if (++rv->allpassPos[1] >= rv->allpassLength[1]) rv->allpassPos[1] = zero;
+        if (++rv->combPos[0] >= rv->combLength[0]) rv->combPos[0] = zero.v;
+        if (++rv->combPos[1] >= rv->combLength[1]) rv->combPos[1] = zero.v;
+        if (++rv->combPos[2] >= rv->combLength[2]) rv->combPos[2] = zero.v;
+        if (++rv->allpassPos[0] >= rv->allpassLength[0]) rv->allpassPos[0] = zero.v;
+        if (++rv->allpassPos[1] >= rv->allpassLength[1]) rv->allpassPos[1] = zero.v;
     }
 }
 s32 fn_802D4BC0(void *arg0) {
@@ -12018,7 +12017,7 @@ void fn_802D6F60(void) {
     memset(lbl_804AC628, 0, 0x28AE0);
     fn_802D5750();
     fn_802D69D0();
-    M2C_FIELD(lbl_804AC628, u8 *, (short)0x28802) = 1;
+    M2C_FIELD(lbl_804AC628, u8 *, 0x28802) = 1;
     M2C_FIELD(lbl_804AC628, s32 *, 0x287E8) = 0;
     M2C_FIELD(lbl_804AC628, s32 *, 0x28848) = 0;
     M2C_FIELD(lbl_804AC628, u16 *, 0x2880C) = 0;
