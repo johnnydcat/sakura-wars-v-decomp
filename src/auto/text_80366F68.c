@@ -2796,6 +2796,7 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 
 #pragma push
 #pragma dont_inline off
+#pragma always_inline on
 static inline void StoreFloat68(void *p, f64 v) {
     M2C_FIELD(p, f32 *, 0x68) = (f32) v;
 }
