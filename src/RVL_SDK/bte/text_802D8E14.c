@@ -1029,6 +1029,15 @@ void fn_802D9AB0(void) {
 #pragma global_optimizer off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u8 *BteSetHdr802D9B34(u8 *p, u16 ev) {
+    M2C_FIELD(p, u8 *, 0xe) = 0;
+    M2C_FIELD(p, u16 *, 0) = ev;
+    return p;
+}
+#pragma pop
 void fn_802D9B34(void *arg0) {
  s32 fn_802E61E4(s32); void fn_802DA954(s32,s32,s32); void fn_802DAA20(u8*);
  void fn_802DA5B0(s32); s16 *fn_802D5A20(s32);
