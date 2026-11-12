@@ -11827,7 +11827,7 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 void fn_80317280(s32 arg0, s32 arg1) {
- extern void *__GXData;
+  extern GXDataPointer __GXData;
  u32 reg=0;
  struct GXRef { void *p; } gx;
  reg=__rlwimi(reg,arg0+0x156,31,22,31);
