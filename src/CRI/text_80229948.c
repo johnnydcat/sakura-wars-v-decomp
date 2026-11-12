@@ -3723,13 +3723,6 @@ void fn_8022D670(void *arg0) {
     M2C_FIELD(arg0, s8 *, 1) = 0;
 }
 
-static inline s32 criStreamGetRange(void *stream, s32 unit, s32 want, BufRange *range) {
- s32 size;
- M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,unit,want,range);
- size=range->size;
- return size;
-}
-
 #pragma push
 #pragma use_lmw_stmw on
 #pragma scheduling 750
@@ -3743,7 +3736,8 @@ void fn_8022D6A8(void *arg0) {
  BufRange range, rest;
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
- if(criStreamGetRange(stream,1,0xC800,&range)<=0){
+ M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
+ if(range.size<=0){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
