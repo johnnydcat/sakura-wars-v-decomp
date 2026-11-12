@@ -4127,7 +4127,6 @@ s32 fn_802E13A0(u8 arg0,u8 arg1) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 603
 void fn_802E1490(void *arg0) {
 void *fn_802D5BC0(s32);
 void fn_802D8D90(void *,s16,s32);
@@ -10028,8 +10027,8 @@ u8 index=(arg1-lbl_804DBB98)/52;
 u8 *q; u8 *p; u16 handle;
 if(arg2==0 && arg1[0x10]==6) {
 if(lbl_804DBB98[0x401]>=4U) fn_802D8780((void*)0x1e0003,messages+0x180);
-*(s16*)(arg1+0x1a)=0;
-p=&lbl_804DBB98[index*52];
+*(u16*)(arg1+0x1a)=0;
+p=lbl_804DBB98+index*52;
 handle=fn_802F1310(0x13,p+1);
 *(u16*)(arg1+0x16)=handle;
 if(handle == 0) {
@@ -10043,7 +10042,7 @@ arg1[0x10]=2;
 }
 if(arg2 && arg1[0x10]==6) {
 *(u16*)(arg1+0x1a)=15;
-q=&lbl_804DBB98[index*52];
+q=lbl_804DBB98+index*52;
 if(lbl_804DBB98[0x401]>=4U) fn_802D8780((void*)0x1e0003,messages+0x44);
 if (*(u16*)(q+0x14) || *(u16*)(q+0x16)) { q[0x10]=5; if(*(u16*)(q+0x16)) fn_802F185C(*(u16*)(q+0x16)); if(*(u16*)(q+0x14)) fn_802F185C(*(u16*)(q+0x14)); } else q[0x10]=0;
 }
