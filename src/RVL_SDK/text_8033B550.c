@@ -10895,13 +10895,13 @@ s32 flags;
 s32 pair;
 s32 data;
 s32 mask;
-mask=4;
+mask=16;
 data=M2C_FIELD(src,u32*,12);
 size=M2C_FIELD(src,s32*,4);
 link=M2C_FIELD(src,s32*,8);
 out=0; bits=0;
 do {
-if(bits==0) { flags=((u32*)src)[mask++]; bits=32; }
+if(bits==0) { flags=*(u32 *)(src+mask); mask+=4; bits=32; }
 if(flags & 0x80000000) dst[out++]=src[data++];
 else {
 pair=(src[link]<<8)|src[link+1];
@@ -13219,6 +13219,7 @@ s32 fn_80354340(s32 arg0) {
     s32 state;
     void *thread=(void*)arg0;
     void *next, *prev, *queue, *owner, *mutex, *head, *tail;
+    void *zero;
     enabled=OSDisableInterrupts();
     previous=M2C_FIELD(thread,s32*,0x2CC);
     M2C_FIELD(thread,s32*,0x2CC)=previous+1;
@@ -13243,9 +13244,10 @@ s32 fn_80354340(s32 arg0) {
             tail=M2C_FIELD(queue,void**,4);
             if(!tail) M2C_FIELD(queue,void**,0)=thread;
             else M2C_FIELD(tail,void**,0x2E0)=thread;
-            queue=M2C_FIELD(thread,void**,0x2DC);
+            zero=0;
             M2C_FIELD(thread,void**,0x2E4)=tail;
-            M2C_FIELD(thread,void**,0x2E0)=0;
+            queue=M2C_FIELD(thread,void**,0x2DC);
+            M2C_FIELD(thread,void**,0x2E0)=zero;
             M2C_FIELD(queue,void**,4)=thread;
             owner=M2C_FIELD(thread,void**,0x2F0);
             if(owner) {
@@ -15023,7 +15025,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     SCParsedItem item;
     u8 *tbl;
     u8 *endEntry;
-    enum ParseResult { Failed, Parsed } ok;
+    s32 ok;
 
     entry = lbl_80435628;
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
@@ -15038,11 +15040,10 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         memcpy(end, "SCed", 4);
     }
     if ((u32)(arg0 + 6) > (u32)end) {
-        ok = Failed;
+        ok = 0;
     } else {
-        ok = Parsed;
-        v = arg0[4];
-        count = (v << 8) | arg0[5];
+        count = (arg0[4] << 8) | arg0[5];
+        ok = 1;
     }
     if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
