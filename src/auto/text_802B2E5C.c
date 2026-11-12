@@ -95,8 +95,6 @@ virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
 virtual s32 width(u16);
 };
 struct Rect4C60 { f32 l,t,r,b; };
-static inline const f32 &MinRect75C0(const f32 &a,const f32 &b) { return a > b ? b : a; }
-static inline const f32 &MaxRect75C0(const f32 &a,const f32 &b) { return a < b ? b : a; }
 struct Writer4C60;
 struct Context4C60 { Writer4C60 *writer; const char *str; f32 x; f32 y; u32 flags; };
 struct Tag4C60 { virtual void v0(); virtual s32 proc(u16,Context4C60 *); virtual s32 calc(Rect4C60 *,u16,Context4C60 *); };
@@ -2536,8 +2534,8 @@ s32 fn_802B75C0(Obj802B42E0 *arg0, f32 *rect, const char **ppStr, s32 length) {
     Ctx ctx2;
     Ctx ctx;
     Obj802B42E0 copy;
-    const char *str = *ppStr;
-    const char *end = (const char *)((const u16 *)str + length);
+    const u16 *str = (const u16*)*ppStr;
+    const char *end = (const char *)(str + length);
     bool useLimit = M2C_FIELD(arg0, f32 *, 0x4C) < lbl_80575240;
     f32 x = lbl_80575244;
     struct {s32 value;} zero = {0};
@@ -2549,7 +2547,7 @@ s32 fn_802B75C0(Obj802B42E0 *arg0, f32 *rect, const char **ppStr, s32 length) {
     s32 h;
 
     ctx.writer = arg0;
-    ctx.str = str;
+    ctx.str = (const char*)str;
     ctx.x = zero.value;
     ctx.y = zero.value;
     ctx.flags = zero.value;
@@ -2579,7 +2577,7 @@ s32 fn_802B75C0(Obj802B42E0 *arg0, f32 *rect, const char **ppStr, s32 length) {
         rect[3] = lbl_80575244 < lh ? lh : lbl_80575244;
     }
     prev = 0;
-    reader.pos = str;
+    reader.pos = (const char*)str;
     code = (reader.*reader.next)();
     while (reader.pos <= end) {
         if (code < ' ') {
