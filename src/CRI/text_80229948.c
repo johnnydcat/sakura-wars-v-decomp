@@ -3727,7 +3727,7 @@ void fn_8022D670(void *arg0) {
 
 #pragma push
 #pragma use_lmw_stmw on
-#pragma scheduling 604
+#pragma scheduling 750
 void fn_8022D6A8(void *arg0) {
  s32 fn_802356A0(void *); s32 fn_802355B8(void *); s32 fn_80235478();
  s32 fn_802355B0(s32); s32 fn_802355C0(s32);
@@ -25908,7 +25908,8 @@ void fn_8025C00C(void) {
     s16 *p = lbl_804728A8;
     s16 *q;
     u16 v0, v1;
-    u32 i, j, m;
+    s32 i, j, m;
+ u16 neg4;
 
     for (i = 0; i < 24; i++) *p++ = 0x7F;
     for (i = 16; i >= 11; i--) {
@@ -25934,8 +25935,8 @@ void fn_8025C00C(void) {
     }
     q = lbl_804729B0;
     for (i = 0; i < 2; i++) *q++ = 0x7F;
-    m = 4;
-    v0 = m | 0x700; v1 = (u8)-m | 0x700;
+    m = 4; neg4 = (u8)-m | 0x700;
+    v0 = m | 0x700; v1 = neg4;
     for (j = 0; j < 16; j++) p[j] = v0;
     p += 16;
     for (j = 0; j < 16; j++) p[j] = v1;
@@ -25961,7 +25962,7 @@ void fn_8025C00C(void) {
         for (j = 0; j < 4; j++) q[j] = v1;
         q += 4;
     }
-    for (i = 0; i < 1; i++) {
+    for (i = 0; i >= 0; i--) {
         v0 = i | 0x100;
         for (j = 0; j < 16; j++) q[j] = v0;
         q += 16;
