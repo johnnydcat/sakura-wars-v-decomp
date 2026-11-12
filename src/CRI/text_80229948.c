@@ -14727,7 +14727,7 @@ void fn_80245CF0(void) {
         memset(&state->callbacks[1], 0, 8);
         memset(&state->extra[0], 0, 8);
         memset(&state->extra[1], 0, 8);
-        ClearHookCounts80245CF0(state->counts);
+        state->counts[0] = state->counts[1] = state->counts[2] = state->counts[3] = state->counts[4] = state->counts[5] = 0;
         state->unk3F8 = 0;
     }
     state->unk0++;
@@ -44696,8 +44696,7 @@ s32 fn_80289F34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  cur=(u8*)arg1+offset;
  if(cur>=end) break;
  avail=remaining-(s64)offset;
- if(avail>0) continue;
- break;
+ if(avail<=0) break;
  }
  } else {
  if(count==0 && (u32)M2C_FIELD(entry,s32*,0)!=remaining) remaining=M2C_FIELD(entry,s32*,0);
