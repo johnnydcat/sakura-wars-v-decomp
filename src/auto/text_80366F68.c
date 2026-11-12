@@ -9568,7 +9568,7 @@ extern "C" f32 fn_80377790(void *a,void *b,f32 *arg2) {
 #pragma pop
 
 #pragma push
-#pragma opt_propagation on
+#pragma opt_propagation off
 f32 fn_803778A8(const f32 *arg0, const f32 *arg1, s32 output) {
     f32 fn_8039DF18(f32);
     extern const f32 lbl_805757B4, lbl_805757BC;
