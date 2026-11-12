@@ -8314,7 +8314,7 @@ s32 fn_802EB744(void) {
 #pragma opt_propagation off
 s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 c0,c1,c2,bhi; s32 hi; u16 len,off; u8 k0,k1,k2;
+ u8 k1,k0; u16 off; u8 c2,bhi; s32 hi; u8 k2,c1,c0; u16 len;
  u8 *p=fn_802D5BC0(2); if(!p)return 0;
  len=12; off=0;
  M2C_FIELD(p,s16*,2)=len;
