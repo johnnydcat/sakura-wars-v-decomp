@@ -16611,7 +16611,6 @@ u16 v=(u16)(old+add);
 *field=v;
 return v;
 }
-#pragma dont_inline on
 
 #pragma opt_common_subs off
 void fn_802FF560(ConnEntry *arg0,void *data,u16 length) {
