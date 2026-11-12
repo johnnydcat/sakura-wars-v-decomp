@@ -822,12 +822,6 @@ static inline void SetColorBE_800511A0(s32 h, f32 *p) {
 static inline void SetTrackVec4_800582EC(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[3] = w; dst[0] = x; dst[1] = y; dst[2] = z;
 }
-static inline f32 Jitter_8003D2D0(f32 position, f32 *range) {
-    f32 fn_8039E128(f32);
-    extern const f32 lbl_8057124C;
-    f32 extent=SwapF32p_8004747C(range);
-    return position - extent * lbl_8057124C + fn_8039E128(SwapF32p_8004747C(range));
-}
 static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[0] = x;
     dst[1] = y;
@@ -18335,7 +18329,7 @@ fn_803A12B0(side,side,t);
 t=-ReadSwapF32((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x14));
 fn_803A12B0(fwd,fwd,t);
 fn_8039EBFC((s32)pos,(s32)eye,0x10);
-pos[0]+=side[0];pos[1]+=side[1];pos[2]+=side[2];
+pos[0]=pos[0]+side[0];pos[1]=pos[1]+side[1];pos[2]=pos[2]+side[2];
 t=ReadSwapF32((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x10));
 pos[0]=pos[0]+lbl_805710DC+fwd[0];
 pos[2]=pos[2]+lbl_805710DC+fwd[2];
@@ -45132,6 +45126,7 @@ s32 set26[2];
  extern const f32 lbl_80571810,lbl_80571808,lbl_80571814,lbl_80571818,lbl_8057180C,lbl_8057181C;
  extern s32 lbl_8056FDF8;
  s32 first;
+ s32 index;
  u8 *control;
  f32 *out;
  void *group;
@@ -45217,7 +45212,7 @@ case 21:
  }
 
 if(obj) {
- value130=M2C_FIELD(arg0,VValue**,0x10C)->v13();s32 index=fn_800B4718(&value130);if(index<0) index=0;
+ value130=M2C_FIELD(arg0,VValue**,0x10C)->v13();index=fn_800B4718(&value130);if(index<0) index=0;
  struct { u8 *p; } color;
  color.p=(u8*)obj+index*4;
  {VValue *ctl=M2C_FIELD(arg0,VValue**,0x110);set23[0]=(M2C_FIELD(color.p,u32*,0x74)>>24);set23[1]=1;ctl->v14(set23);}
