@@ -1313,8 +1313,8 @@ void fn_802DA2BC(void *arg0){
 }
 
 static inline void BteStartTimerDA30C(u8 *timer, void (*cb)(void), u8 *base) {
-    timer[0x39] = 1;
-    M2C_FIELD(base, void (**)(void), 0x48) = cb;
+    base[0x79] = 1;
+    M2C_FIELD(timer, void (**)(void), 8) = cb;
     fn_802D92DC((s32)timer, 0, 3000);
 }
 
@@ -15276,11 +15276,10 @@ void fn_802FBE4C(void *arg0, s32 arg1) {
  void *fn_802D5BC0(s32);
  void fn_802FBB48(void *,s32,void *);
  u8 *p = fn_802D5BC0(2);
- if (!p) return;
- {
+ if (p) {
   *(u16 *)(p+4)=12;
-  p[0x14]=(arg1?2:0)|0x61;
-  p[0x15]=1;
+  *(s8 *)(p+0x14)=(arg1?2:0)|0x61;
+  *(s8 *)(p+0x15)=1;
   *(u16 *)(p+2)=2;
   fn_802FBB48(arg0,0,p);
  }
