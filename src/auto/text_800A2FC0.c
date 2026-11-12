@@ -6250,6 +6250,13 @@ extern "C" void fn_800AE0E4(void *arg0) {
 
 #pragma cplusplus off
 #pragma global_optimizer off
+extern const f64 lbl_80571D88;
+static inline f32 Cvt8_800AE144(u32 v) {
+union { u32 w[2]; f64 d; } u;
+u.w[0]=0x43300000;
+u.w[1]=v^0x80000000;
+return (f32)(u.d-lbl_80571D88);
+}
 void fn_800AE144(void *arg0) {
 M2C_UNK fn_8039E28C();
 void fn_800B3CA0(void*,s32,s32,void*,void*);
@@ -28714,7 +28721,7 @@ extern "C" void fn_800DD498(void *arg0) {
     extern u8 lbl_803ED8F8[];
     extern s32 lbl_8056F4C0;
     extern f32 lbl_8057212C;
-    const StateVecDD498 *tbl = (const StateVecDD498 *)lbl_803ED8F8;
+    u8 *tbl = lbl_803ED8F8;
     s32 state;
     u32 x;
     u32 y;
@@ -28771,11 +28778,11 @@ extern "C" void fn_800DD498(void *arg0) {
     case 6:
         if (fn_800D657C() != 0) {
             if (fn_8000C308() != 0) {
-                CopyStateVecDD498(arg0, &tbl[4]);
+                CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x30));
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
-            CopyStateVecDD498(arg0, &tbl[5]);
+            CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x3C));
             break;
         }
         delta = 0;
@@ -28849,23 +28856,23 @@ extern "C" void fn_800DD498(void *arg0) {
                 switch (id) {
                 case 0:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, &tbl[6]);
+                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x48));
                     break;
                 case 1:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, &tbl[7]);
+                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x54));
                     break;
                 case 2:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, &tbl[8]);
+                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x60));
                     break;
                 case 3:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, &tbl[9]);
+                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x6C));
                     break;
                 case 4:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, &tbl[10]);
+                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x78));
                     break;
                 }
             } else {
@@ -36800,6 +36807,10 @@ done:
 #pragma opt_propagation off
 void fn_800CFB4C(void *arg0) {
 #pragma cplusplus on
+    void fn_800D0180(void);
+    static Triple stateCFB4C_4 = {0, -1, (s32)fn_800D0180};
+    static Triple stateCFB4C_5 = {0, -1, (s32)fn_800D0180};
+    static Triple stateCFB4C_6 = {0, -1, (s32)fn_800D0180};
     s32 fn_800160C8(void);
     s32 fn_8000C10C(void);
     s32 fn_8000C1C8(void);
@@ -36820,11 +36831,9 @@ void fn_800CFB4C(void *arg0) {
     void *fn_800D85C8(void *, s32);
     void *fn_800D861C(void *, s32);
     extern s32 lbl_8056FEA8;
-    extern s32 lbl_803ECFA0[3];
     extern const f32 lbl_80572044;
     extern const f32 lbl_80572048;
     extern const f32 lbl_8057204C;
-    MenuActionCFB4C *tbl = (MenuActionCFB4C*)lbl_803ECFA0;
     s32 dir;
     s32 v;
     s32 saved;
@@ -36857,7 +36866,7 @@ void fn_800CFB4C(void *arg0) {
             if (dir != 0) {
                 fn_800D17D4(arg0);
                 fn_800D0CD0(arg0, 4);
-                *(MenuActionCFB4C *)((u8 *)arg0 + 0x34) = tbl[4];
+                M2C_FIELD(arg0, Triple *, 0x34) = stateCFB4C_4;
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 return;
             }
@@ -37041,7 +37050,7 @@ void fn_800CFB4C(void *arg0) {
                 fn_800D17D4(arg0);
                 fn_8000CD34(1, 0, 0);
                 fn_800D0CD0(arg0, 3);
-                *(MenuActionCFB4C *)((u8 *)arg0 + 0x34) = tbl[5];
+                M2C_FIELD(arg0, Triple *, 0x34) = stateCFB4C_5;
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572044;
                 return;
@@ -37050,7 +37059,7 @@ void fn_800CFB4C(void *arg0) {
             fn_800D17D4(arg0);
             fn_8000CD34(2, 0, 0);
             fn_800D0CD0(arg0, 4);
-            *(MenuActionCFB4C *)((u8 *)arg0 + 0x34) = tbl[6];
+            M2C_FIELD(arg0, Triple *, 0x34) = stateCFB4C_6;
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         }
         break;
