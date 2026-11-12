@@ -158,8 +158,8 @@ static inline void StopVoiceRamp(void *arg0) {
  M2C_UNK OSRestoreInterrupts(s32);
  s32 inner;
  void *obj;
- u16 nv;
  u16 *dst;
+ u16 nv;
  inner=OSDisableInterrupts();
  obj=M2C_FIELD(arg0,void **,0);
  if(obj==NULL) OSRestoreInterrupts(inner);
