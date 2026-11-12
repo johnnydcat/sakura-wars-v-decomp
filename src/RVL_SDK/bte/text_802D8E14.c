@@ -15276,9 +15276,8 @@ Ret802FBCE0 fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5)
  out[0]=0; out[1]=arg3; out[2]=(u16)arg3>>8; out[3]=0; out[4]=arg5;
  M2C_FIELD(p,u16 *,2)=10;
  fn_802FBB48(arg0,0,p);
+   }
  }
-#pragma opt_lifetimes on
-}
 #pragma scheduling reset
 
 #pragma push
