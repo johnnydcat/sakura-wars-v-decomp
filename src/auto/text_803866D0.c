@@ -5761,7 +5761,7 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
         if (M2C_FIELD(arg4, s32 *, 0x88) != 0) {
             temp_f3 = M2C_FIELD(arg3, f32 *, 0x50);
             temp_f2_2 = (temp_f3 - farg0) / temp_f3;
-            a *= temp_f2_2;
+            spC *= temp_f2_2;
             sp8 *= temp_f2_2;
         }
         temp_f0=lbl_80575988;
