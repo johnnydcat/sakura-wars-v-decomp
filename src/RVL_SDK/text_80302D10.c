@@ -8705,7 +8705,7 @@ M2C_FIELD(__GXData,u16*,6)=size;
 #pragma opt_lifetimes reset
 
 void fn_803127D0(void) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx = __GXData;
     u32 reg = 0;
 
