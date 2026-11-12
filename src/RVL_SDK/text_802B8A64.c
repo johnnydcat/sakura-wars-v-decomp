@@ -2332,7 +2332,7 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
     extern volatile u32 lbl_8057027C;
     extern u8 lbl_804A6660[];
     extern u8 lbl_804A66D8[];
-    s32 mul2, t, u, d;
+    s32 mul2, u, t;
     u16 vC, vE, v10, v12, s16;
     s32 mul;
     s32 flag;
@@ -2363,11 +2363,11 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
     }
     s16 = (u16)(arg1 / mul);
     if (flag != 0) {
-        d = (s16 << 1) - 2;
+        t = (s16 << 1) - 2;
         vC += 2;
         v10 += 2;
-        vE += d;
-        v12 += d;
+        vE += t;
+        v12 += t;
         s16 = 0;
     }
     flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
@@ -2391,7 +2391,7 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
     lbl_8057027C = (u32)flags;
     lbl_80570278 = (u32)((flags | ((u64)0x00800000 << 32)) >> 32);
 }
-#pragma opt_lifetimes reset
+#pragma opt_lifetimes on
 
 #pragma global_optimizer off
 void fn_802BBA30(const u8 *rm) {
@@ -7985,10 +7985,10 @@ static inline void SetLinkConfig802CE200(u8 *addr, u8 *key, u8 *name) {
  u16 lo;u32 hi;u16 v;s32 i;u32 checksum;u16 *words;
  if(addr)memcpy(lbl_804AB1A0,addr,6);
  memcpy(lbl_804AB1A0+6,key,16);
- if(name)memcpy(lbl_804AB1A0+0x16,name,0x40);
- words=(u16*)lbl_804AB1A0;
- hi=lbl_805703BC>>16;lo=lbl_805703BC;
- for(i=0;i<64;i++){v=*words++;hi+=v;lo+=~v;}
+   if(name)memcpy(lbl_804AB1A0+0x16,name,0x40);
+  words=(u16*)lbl_804AB1A0;
+  hi=lbl_805703BC>>16;lo=lbl_805703BC;
+  for(i=0;i<64;i++){v=*words++;hi+=v;lo=(lo+~v)&0xFFFF;}
  checksum=(hi<<16)|lo;
  memcpy(lbl_804AB1A0+0x80,&checksum,4);
 }
@@ -9023,7 +9023,8 @@ fn_802D33E0((s32)(base+0x8F8));
 if(arg0) {
 n=(u32)lbl_805703D0<251?(u32)lbl_805703D0:251;
 msg[0]=lbl_805703C8; msg[1]=(u32)lbl_805703C8>>8; msg[2]=(u32)lbl_805703C8>>16; msg[3]=(u32)lbl_805703C8>>24;
-for(index.value=0;index.value<n;index.value++) msg[4+index.value]=((u8 *)(index.value+((u32)base+0xE8)))[8];
+index.value=0;
+while(index.value<n) { msg[4+index.value]=((u8 *)(index.value+((u32)base+0xE8)))[8]; index.value++; }
 lbl_805703CC=n;
 fn_802D33E0((s32)(base+0x8D8),n);
 fn_802E223C(0xFC4C,(u8)(n+4),msg,(void (*)(void))fn_802D0740);
