@@ -106,6 +106,11 @@ void fn_802D8D90(void*,s16,s32);
 void (**slot)(void) = (void (**)(void))(timer + 0x10);
 fn_802D8D90(timer, event, (*slot = callback, timeout));
 }
+static inline void BteSetStateStartTimer(void *ccb, u32 state, s32 timeout) {
+void fn_802D8D90(void*,s16,s32);
+M2C_FIELD(ccb,u32*,4)=state;
+fn_802D8D90((u8*)ccb+0x18,3,timeout);
+}
 typedef s32 BteAttrId;
 u8 fn_802FE9A8(s32,BteAttrId,s32,s32,void*);
 extern u8 lbl_8041C814[];
