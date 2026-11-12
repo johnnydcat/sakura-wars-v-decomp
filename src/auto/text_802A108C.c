@@ -431,7 +431,6 @@ extern "C" void fn_802A1290(void *arg0) {
 M2C_UNK fn_8029CF10(void *);
 extern const f32 lbl_80575100, lbl_80575104;
 s32 i;
-const s16 missing=-1;
     M2C_FIELD(arg0,f32 *,0x8) = (f32) lbl_80575100;
     M2C_FIELD(arg0,f32 *,0xC) = (f32) lbl_80575100;
     M2C_FIELD(arg0,f32 *,0x10) = (f32) lbl_80575104;
@@ -491,8 +490,7 @@ const s16 missing=-1;
     M2C_FIELD(arg0,f32 *,0x9C) = (f32) lbl_80575104;
     M2C_FIELD(arg0,u8 *,0x9A) = 0;
     M2C_FIELD(arg0,f32 *,0xA0) = (f32) lbl_80575104;
-    for(i=0;i<15;i++) M2C_FIELD(arg0,s16 *,0xA4+i*2)=missing;
-    M2C_FIELD(arg0,s16 *,0xC2)=missing;
+    for(i=0;i<16;i++) M2C_FIELD(arg0,s16 *,0xA4+i*2)=-1;
 }
 #pragma opt_lifetimes reset
 #pragma cplusplus reset
@@ -664,7 +662,7 @@ f32 values[3];
 s32 mode;void *self;u8 *cursor;u8 type;void *voice; s32 offset,j,i;void *params;
 u8 level; s8 levelS;
 f32 volume,pitch,rate,pan,span,aux,amount,send;
-f32 gain2,gain1,c,b,a,value,clamped; f32 *out;
+f32 gain2,gain1,a,b,c,value,clamped; f32 *out;
 self=arg0;
 fn_803519D0(fn_802A7B20()+0x354);
 if(!M2C_FIELD(self,u8*,5)){fn_80351AB0(fn_802A7B20()+0x354);return;}
@@ -2049,7 +2047,7 @@ static inline s32 InitHeap_802A4860(void *obj, s32 *cursor, s32 end, s32 count) 
 }
 M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
 void fn_8029CC20(void*,s32,s32,s32);
-static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
+static s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
              s32 start, next, size;
      s32 lock;
    start=*cursor;
@@ -2070,14 +2068,17 @@ s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  void fn_8029E540(void*,s32,s32);
  s32 info[7]; s32 cursor=arg2;
  s32 end=arg2+arg3;
- s32 next, size, ok;
+ s32 n, next, size, ok;
  if(!fn_802A4C60(arg0,arg1,&cursor,end))return 0;
  if(!InitTableA_802A4860(arg0,arg1,&cursor,end))return 0;
  if(!InitTableB_802A4860(arg0,arg1,&cursor,end))return 0;
 if(fn_802A2690(arg1,info)){
- if(!InitPool_802A4860(arg0,0x44,&cursor,end,info[0],0x4B4))return 0;
- if(!InitPool_802A4860(arg0,0x6C,&cursor,end,info[2],0x10B4))return 0;
- if(!InitPool_802A4860(arg0,0x94,&cursor,end,info[5],0x234))return 0;
+ n=info[0];
+ if(!InitPool_802A4860(arg0,0x44,&cursor,end,n,0x4B4))return 0;
+ n=info[2];
+ if(!InitPool_802A4860(arg0,0x6C,&cursor,end,n,0x10B4))return 0;
+ n=info[5];
+ if(!InitPool_802A4860(arg0,0x94,&cursor,end,n,0x234))return 0;
 size=((s32*)info)[1]*0xD0;next=(size+cursor+3)&~3;
  if(next-end>0)ok=0;
  else{fn_8029E540((u8*)arg0+0xBC,cursor,size);ok=1;}
@@ -2561,7 +2562,7 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
 #undef REL
 }
 #pragma global_optimizer reset
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 s32 fn_802A5ED0(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
 M2C_UNK fn_80298C10(s32,s32);
 M2C_UNK fn_80299C80(s32,s32,f32);
