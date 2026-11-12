@@ -8866,7 +8866,7 @@ M2C_FIELD(gx,u8*,0x5fb)|=(u8)(1 << (u8)format);
 }
 
 void fn_80312B80(void) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx;
     u32 i;
     u32 dirty;
