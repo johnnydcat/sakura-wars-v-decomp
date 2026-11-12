@@ -719,8 +719,8 @@ static inline u64 SwapU64Words(u64 v) {
 static inline u64 SwapU64Local(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
-    u32 *pb = &b;
     u32 *pa = &a;
+    u32 *pb = &b;
     a = ((u32 *)&v)[0];
     r.w[1] = __lwbrx(pa, 0);
     b = ((u32 *)&v)[1];
@@ -2038,14 +2038,14 @@ u32 i;
 s32 off16,off4,off8;
 f32 *weights;
 u32 m200; s32 src16,dst16; u32 m100,m800; s32 dst4,src4; u32 m1000; s32 src8,dst8; u32 m2000;
-if(!M2C_FIELD(arg0,void **,8) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,36)) flags&=~512U;
-if(!M2C_FIELD(arg0,void **,20) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,0)) flags&=~256U;
-if(!M2C_FIELD(arg0,void **,12) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,108)) flags&=~2048U;
-if(!M2C_FIELD(arg0,void **,16) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,144)) flags&=~4096U;
-if(!M2C_FIELD(arg0,void **,24) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,180)) flags&=~8192U;
-if(!M2C_FIELD(arg0,void **,40) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,72)) flags&=~1024U;
+if(!M2C_FIELD(arg0,void **,8) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,36)) flags&=~(1<<9);
+if(!M2C_FIELD(arg0,void **,20) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,0)) flags&=~(1<<8);
+if(!M2C_FIELD(arg0,void **,12) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,108)) flags&=~(1<<11);
+if(!M2C_FIELD(arg0,void **,16) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,144)) flags&=~(1<<12);
+if(!M2C_FIELD(arg0,void **,24) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,180)) flags&=~(1<<13);
+if(!M2C_FIELD(arg0,void **,40) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,72)) flags&=~(1<<10);
 weights=(f32*)((u8*)arg2+slot*4);
-m200=flags&512; src16=src*16; dst16=dst*16; m100=flags&256; m800=flags&0x800; dst4=dst*4; src4=src*4; m1000=flags&4096; src8=src*8; dst8=dst*8; m2000=flags&8192;
+m200=flags&(1<<9); src16=src*16; dst16=dst*16; m100=flags&(1<<8); m800=flags&(1<<11); dst4=dst*4; src4=src*4; m1000=flags&(1<<12); src8=src*8; dst8=dst*8; m2000=flags&(1<<13);
 off16=0;off4=0;off8=0;
 for(i=0;i<count;i++) {
 if(m200) {
@@ -2595,7 +2595,6 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     s32 cnt;
     u16 *ix;
     f32 *cfg;
-    V4M *src;
 
     n.value = M2C_FIELD(arg0, s32 *, 0x1C);
     cnt = 0;
@@ -2667,12 +2666,12 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         if ((tri[0] - tri[2]) * ((tri[0] - tri[1]) * (tri[1] - tri[2])) == 0) {
             continue;
         }
-        src = (V4M *)(M2C_FIELD(arg0, u8 **, 8) + tri[0] * 16); CP(tv[0].pos, *src);
-        src = (V4M *)(M2C_FIELD(arg0, u8 **, 0x14) + tri[0] * 16); CP(tv[0].nrm, *src);
-        src = (V4M *)(M2C_FIELD(arg0, u8 **, 8) + tri[1] * 16); CP(tv[1].pos, *src);
-        src = (V4M *)(M2C_FIELD(arg0, u8 **, 0x14) + tri[1] * 16); CP(tv[1].nrm, *src);
-        src = (V4M *)(M2C_FIELD(arg0, u8 **, 8) + tri[2] * 16); CP(tv[2].pos, *src);
-        src = (V4M *)(M2C_FIELD(arg0, u8 **, 0x14) + tri[2] * 16); CP(tv[2].nrm, *src);
+        CP(tv[0].pos, ((V4M *)M2C_FIELD(arg0, u8 **, 8))[tri[0]]);
+        CP(tv[0].nrm, ((V4M *)M2C_FIELD(arg0, u8 **, 0x14))[tri[0]]);
+        CP(tv[1].pos, ((V4M *)M2C_FIELD(arg0, u8 **, 8))[tri[1]]);
+        CP(tv[1].nrm, ((V4M *)M2C_FIELD(arg0, u8 **, 0x14))[tri[1]]);
+        CP(tv[2].pos, ((V4M *)M2C_FIELD(arg0, u8 **, 8))[tri[2]]);
+        CP(tv[2].nrm, ((V4M *)M2C_FIELD(arg0, u8 **, 0x14))[tri[2]]);
         center.x = f30 * (tv[2].pos.x + (tv[0].pos.x + tv[1].pos.x));
         center.y = f30 * (tv[2].pos.y + (tv[0].pos.y + tv[1].pos.y));
         center.z = f30 * (tv[2].pos.z + (tv[0].pos.z + tv[1].pos.z));
@@ -12444,16 +12443,11 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
- f32 t;
  f32 *arg0=(f32*)dst;
- u64 bits;
- s32 *curves;
- f32 *values;
- t=time;
- bits=M2C_FIELD(arg1,u64*,0);
- curves=M2C_FIELD(arg1,s32**,8);
- values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&t);
+ u64 bits=M2C_FIELD(arg1,u64*,0);
+ s32 *curves=M2C_FIELD(arg1,s32**,8);
+ f32 *values=M2C_FIELD(arg1,f32**,12);
+ fn_8039ADDC(&index,&time);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12471,7 +12465,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  if(*curves) {
-  *arg0+=fn_8039EDB4((CurveArg8039EDB4)*curves,index,t,scale);
+  *arg0+=fn_8039EDB4((CurveArg8039EDB4)*curves,index,time,scale);
  }
  curves++; values++;
  }
