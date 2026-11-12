@@ -21,15 +21,6 @@ u8 *pixels; void *unkE3C; void *texture; void *unkE44; s32 material; u8 *widths;
 extern u8 lbl_80438A60[];
 #include "stdarg.h"
 typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry803634;
-#pragma push
-#pragma always_inline on
-static inline void SwapEntry803634(SortEntry803634 *x,SortEntry803634 *y) {
-SortEntry803634 t;
-t.key=x->key; t.value=x->value; t.extra=x->extra;
-x->key=y->key; x->value=y->value; x->extra=y->extra;
-y->key=t.key; y->value=t.value; y->extra=t.extra;
-}
-#pragma pop
 
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
