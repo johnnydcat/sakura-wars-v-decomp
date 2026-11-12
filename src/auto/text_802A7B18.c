@@ -1378,7 +1378,6 @@ return 1;
 #pragma opt_common_subs off
 s32 fn_802A9F30(void *arg0) {
     s32 fn_802AB140(void *arg0, s32 *arg1, u32 *arg2, s32 *arg3);
-    u32 zero;
     s32 sp10;
     u32 level;
     s32 j;
@@ -1447,11 +1446,10 @@ s32 fn_802A9F30(void *arg0) {
         while (i < M2C_FIELD(arg0, s32 *, 0x810)) {
             voice = fn_802A81A0(M2C_FIELD(arg0, BitPool **, 0x804));
             if (voice == 0) {
-                zero=0;
                 p = arg0;
                 for (j = 0; j < i; j++) {
                     fn_802A8290(M2C_FIELD(arg0, BitPool **, 0x804), M2C_FIELD(p, s32 *, 0x818));
-                    M2C_FIELD(p, s32 *, 0x818) = zero;
+                    M2C_FIELD(p, s32 *, 0x818) = 0;
                     p += 0x34;
                 }
                 success = 0;
@@ -1647,41 +1645,6 @@ extern "C" void fn_802AAE50(void*);
 extern "C" u32 fn_802ADAE0(void*);
 #pragma global_optimizer off
 #pragma global_optimizer on
-#pragma global_optimizer off
-#pragma global_optimizer on
-#pragma push
-#pragma dont_inline off
-static inline void SoundVoiceStep_802AA710(void *self, void *voice) {
-bool valid=false;
-void **ref=M2C_FIELD(voice,void***,0xC);
-if(ref) {
-bool inner=false;
-void *data=*ref;
-if(data && M2C_FIELD(data,u16*,0x38)==1) inner=true;
-if(inner) valid=true;
-}
-if(valid) {
-const SoundTypeNode *wanted;
-SoundTyped *obj;
-obj=M2C_FIELD(self,SoundTyped**,0x808);
-wanted=&lbl_805701F8;
-obj=SoundTypeCast(obj,wanted);
-bool active;
-if(obj==0) active=false;
-else active=fn_803087A0()>1U;
-if(active) { M2C_FIELD(self,u8*,0x109)=1; fn_802AB080(self); }
-if(!M2C_FIELD(self,u8*,0x10D) && !M2C_FIELD(self,u8*,0x10A) && !M2C_FIELD(self,u8*,0x109)) {
-s32 end=fn_802ADAE0(voice)/M2C_FIELD(self,u32*,0xE8);
-while(M2C_FIELD(self,s32*,0x138)!=end) {
-if(!M2C_FIELD(self,u8*,0x109) && M2C_FIELD(self,s32*,0x174) && M2C_FIELD(self,s32*,0x148)>=M2C_FIELD(self,s32*,0x124)-2) {
-M2C_FIELD(self,u8*,0x106)=1; M2C_FIELD(self,u8*,0x109)=1; fn_802AB080(self); return;
-}
-fn_802AAA00(self); fn_802AAE50(self);
-}
-}
-}
-}
-#pragma pop
 extern "C" void fn_802AA710(void *arg0) {
 void *voice;
 
