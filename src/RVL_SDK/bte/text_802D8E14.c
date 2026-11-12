@@ -1,6 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static inline void *PassDE010(void *p) { return p; }
 
 typedef struct BtePtrWrap { u8 *p; } BtePtrWrap;
 typedef struct BtePktWrap { s16 *p; } BtePktWrap;
