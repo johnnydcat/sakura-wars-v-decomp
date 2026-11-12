@@ -540,8 +540,8 @@ static inline u16 HbmMixVolume(s32 a, s32 b) {
     return HbmDbToVolume(a + b);
 }
 
+#pragma push
 #pragma opt_propagation off
-#pragma opt_strength_reduction off
 void fn_80337BD0(void *arg0) {
     extern s32 lbl_804E7498[];
     s32 i;
@@ -578,8 +578,7 @@ void fn_80337BD0(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
 }
-#pragma opt_strength_reduction reset
-#pragma opt_propagation reset
+#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
@@ -979,24 +978,23 @@ M2C_UNK fn_80339540(void *arg0) {
     OSRestoreInterrupts(level);
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void fn_803395D0(void) {
+#pragma opt_common_subs on
     s32 fn_8035A570(void);
     extern void *lbl_804E7AE8[];
     AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
     s32 i;
 
     if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        table->unk4 = (AlarmEntry *) (void *) table->unk8;
+        table->unk4 = table->unk8;
         for (i = 0; i < 16; i++) {
-            AlarmEntry *entry = table->unk4;
-            entry[i].unk8 = 0;
+            table->unk4[i].unk8 = 0;
         }
         table->unk0 = 0;
         table->unk4C8 = 1;
     }
 }
-#pragma opt_strength_reduction reset
 
 #pragma pop
 
@@ -1392,7 +1390,6 @@ void fn_8033A300(SeqTrack *arg0) {
     fn_803388A0(arg0->unk4, arg0->unk8->unkEC[arg0->unkC]);
 }
 
-#pragma optimization_level 3
 #pragma dont_inline on
 #pragma opt_propagation off
 #pragma opt_common_subs off
@@ -1405,25 +1402,29 @@ static f32 negative[128] = {1.0f};
 s32 value;
 s32 whole;
 s32 fraction;
-value=M2C_FIELD(arg0,s32 *,0x28)/65536;
+value=M2C_FIELD(arg0,s32 *,0x28);
+value/=65536;
 if(value>0) {
 s32 oct=value/1200;
 s32 semi=(value%1200)/100;
-f32 scale=octave[oct]*semitone[semi];
-return fine[value%100]*scale;
+f32 a,scale;
+value%=100;
+a=fine[value];
+scale=octave[oct]*semitone[semi];
+return a*scale;
 }
 if(value<0) {
 whole=value/100;
-fraction=value%100;
-if(fraction!=0) { fraction+=100; whole--; }
-return negative[-whole]*fine[fraction];
+value%=100;
+if(value!=0) { value+=100; whole--; }
+fraction = -(whole * 4);
+return *(f32 *)((u8 *)negative + fraction)*fine[value];
 }
 return lbl_803D8558[0];
 }
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma dont_inline reset
-#pragma optimization_level reset
 
 #pragma push
 #pragma sdata2_threshold 0
@@ -1846,7 +1847,7 @@ M2C_FIELD(track,void **,0)=arg0;
 M2C_FIELD(track,u8 **,4)=cursor;
 M2C_FIELD(track,u8 **,8)=cursor+size;
 M2C_FIELD(track,u8 **,12)=cursor;
-M2C_FIELD(track,s32 *,0x18)=fn_802158B4((f32)65536.0*((f32)96.0/((f32)16000.0/(f32)M2C_FIELD(arg0,s16 *,10))));
+M2C_FIELD(track,s32 *,0x18)=fn_802158B4(65536.0f*(96.0f/(16000.0f/(f32)M2C_FIELD(arg0,s16 *,10))));
 cursor+=size;
 M2C_FIELD(track,s32 *,0x24)=0;
 } else {cursor+=size;goto next_chunk;}
