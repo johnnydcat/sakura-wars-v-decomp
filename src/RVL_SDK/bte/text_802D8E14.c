@@ -1497,7 +1497,7 @@ void fn_802DA750(void) {
   fn_802DA5B0(M2C_FIELD(lbl_804D8AF8,s32*,4)+2);
   return;
  }
-   M2C_FIELD(lbl_804D8AF8,s32*,8)=0;
+ M2C_FIELD((unsigned short)lbl_804D8AF8,s32*,8)=0;
  p=fn_802D5A20(0x110);
  if(p) {
   *p=0x207;
@@ -12360,6 +12360,7 @@ return 0;
 u8 fn_802F5634(void) { return lbl_804DBFA0[1]; }
 
 #pragma push
+#pragma push
 #pragma scheduling 7450
 void *fn_802F5644(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
  void *fn_802D5BC0(s32);
@@ -12369,10 +12370,9 @@ s32 length, payload, handle;
  if(!p)return 0;
  length=arg1+8;
  payload=arg1+4;
- handle=arg0|0x2000;
  M2C_FIELD(p,u16*,4)=0;
  M2C_FIELD(p,u16*,2)=arg1+12;
- M2C_FIELD(p,u8*,8)=handle;
+ M2C_FIELD(p,u8*,8)=handle=arg0|0x2000;
  M2C_FIELD(p,u8*,9)=handle>>8;
  M2C_FIELD(p,u8*,10)=length;
  M2C_FIELD(p,u8*,11)=length>>8;
@@ -12386,7 +12386,7 @@ s32 length, payload, handle;
  M2C_FIELD(p,u8*,19)=(u16)arg1>>8;
  return p;
 }
-#pragma scheduling reset
+#pragma pop
 #pragma push
 #pragma opt_propagation off
 void fn_802F5708(void *arg0,u16 arg1,s32 arg2,u16 arg3,u16 arg4) {
@@ -16335,7 +16335,7 @@ s32 fn_802FE894(u32 arg0) {
 
 #pragma global_optimizer on
 #pragma scheduling 750
-u8 fn_802FE9A8(s32 handle, s32 id, s32 type, s32 len, void *val) {
+u8 fn_802FE9A8(s32 handle, BteAttrId id, s32 type, s32 len, void *val) {
     typedef struct { u32 handle; u32 used; u16 num; u16 pad; SdpStoredAttribute attrs[25]; u8 pool[0x160]; } SdpRec;
     extern u8 lbl_804DCBA0[], lbl_8041F960[];
     void *memcpy(void *, const void *, unsigned long);
