@@ -12430,11 +12430,10 @@ void fn_802F5708(void *arg0,u16 arg1,s32 arg2,u16 arg3,u16 arg4) {
    q[-1]=arg1>>8;
    if((u16)len>=2U) { *q++=arg3; *q++=arg3>>8; }
    if((u16)len>=4U) { *q++=arg4; *q++=arg4>>8; }
-   fn_802F3974(arg0,0,p);
+     fn_802F3974(arg0,0,p);
   }
-}
+ }
 #pragma pop
-#pragma scheduling reset
 #pragma global_optimizer reset
 void fn_802F5804(void *arg0){
  void *fn_802F5644(u16,s32,s32,s32);void fn_802F3974(void*,s32,void*);
