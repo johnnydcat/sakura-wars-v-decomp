@@ -26885,7 +26885,6 @@ static inline void CopyBlockRow8025F81C(u32 *dst, const u8 *src) {
     dst[17] = a3;
 }
 
-#pragma scheduling 601
 void fn_8025F81C(void *arg0) {
     u8 *a;
 
