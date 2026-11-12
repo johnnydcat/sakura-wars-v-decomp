@@ -15159,7 +15159,7 @@ void fn_80247580(void) {
     fn_80247514();
 }
 
-#pragma optimization_level 4
+#pragma optimization_level 0
 #pragma peephole on
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
