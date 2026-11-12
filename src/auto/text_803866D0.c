@@ -728,6 +728,17 @@ static inline u64 SwapU64Local(u64 v) {
     return r.q;
 }
 
+static inline u64 SwapU64Direct(u64 v) {
+    union { u64 q; u32 w[2]; } r;
+    u32 a;
+    u32 b;
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(&a, 0);
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(&b, 0);
+    return r.q;
+}
+
 static inline u64 SwapU64Ptrs(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -2659,8 +2670,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         pv = tv;
         pt = tri;
         pb = buf1 + boff.value;
-        j = 0;
-        do {
+        for (j = 0; j < 3; j++) {
             k = (outIdx + j) * 16;
             fn_8039E5C8((f32 *)(buf1 + k), (s32)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + *pt * 16, s32 *, 0xC) * 0x30, &pv->pos.x);
             fn_8039E750((f32 *)(buf2 + k), (f32 *)((u8 *)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + *pt * 16, s32 *, 0xC) * 0x30), &pv->nrm.x);
@@ -2668,7 +2678,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
             pv++;
             pt++;
             pb += 16;
-        } while (++j < 3);
+        }
         outIdx += 3;
         boff.value += 0x30;
     }
@@ -16235,7 +16245,7 @@ M2C_FIELD(arg0,f32*,4)=*(f32*)&t[1];
 M2C_FIELD(arg0,f32*,8)=*(f32*)&t[2];
 fn_803A5810(arg0+0x10);
 fn_803A5824((void*)arg0,fn_803A326C((void*)arg2));
-a=*(f32*)&t[7]; r=*(f32*)&t[4]; g=*(f32*)&t[5]; b=*(f32*)&t[6];
+a=*(f32*)&t[7]; g=*(f32*)&t[5]; r=*(f32*)&t[4]; b=*(f32*)&t[6];
 color.a=a; color.r=r; color.g=g; color.b=b;
 M2C_FIELD(arg0,u32*,0x38)=((((s32)(lbl_80575C38*color.g)<<8)&0xFF00) | (u8)(s32)(lbl_80575C38*color.r)) | (((s32)(lbl_80575C38*color.a)<<24) | (((s32)(lbl_80575C38*color.b)&255)<<16));
 fn_803A580C(arg0);
