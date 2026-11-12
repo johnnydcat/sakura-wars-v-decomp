@@ -1336,6 +1336,7 @@ if(!mainReady)M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x194),s32*,0x74)=lbl_805
 }
 ((void(*)(void*,void*,void**,s32,s32*))fn_801566A4)(arg0,owner,members,mainReady,ready);
 }
+#pragma opt_unroll_loops reset
 #pragma opt_strength_reduction reset
 void fn_801566A4(void *arg0, void *arg1, void **arg2) {
     typedef struct { s32 v[8]; } Rect801566A4;
