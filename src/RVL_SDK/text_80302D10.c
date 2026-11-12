@@ -11843,7 +11843,7 @@ void fn_803172C0(u32 arg0) {
 #pragma opt_propagation off
 #pragma global_optimizer reset
 void fn_803172F0(s32 arg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     volatile u32 *pipe = (volatile u32 *) 0xCC008000;
     void *gx;
 
