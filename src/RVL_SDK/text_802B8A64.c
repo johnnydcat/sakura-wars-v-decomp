@@ -199,6 +199,7 @@ typedef struct WudWriteHeader { s32 address; u8 size; } WudWriteHeader;
 typedef struct WudPatchData { u8 header[8]; u8 data[1]; } WudPatchData;
 typedef struct WudPatchBlock { u8 pad[0xE8]; u8 data[256]; } WudPatchBlock;
 typedef struct WudCommand7200 { u32 command; u8 data[22]; u16 length; s32 buffer; u16 size; u16 pad22; u32 address; u32 unk28; void (*callback)(s32,s32); } WudCommand7200;
+typedef struct WudHdr { u16 event; u16 len; u16 offset; u16 layer; u8 data[1]; } WudHdr;
 extern u8 lbl_80570388[4], lbl_8057038C[4];
 static inline s32 WudPush6E80(void *queue, WudCommand7200 copy) {
 M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
