@@ -8238,13 +8238,13 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     void fn_802E96E8(void *);
     u8 *a = arg0;
     BteCommandPacket *p = fn_802D5BC0(2);
-    s32 zero = 0, len = 16, b0 = 5, b1 = 4, b2 = 13;
+    s32 len = 16, zero = 0, b0 = 5, b1 = 4;
     if (p == NULL) return 0;
     p->length = len;
     p->offset = zero;
     p->opcodeLow = b0;
     p->opcodeHigh = b1;
-    p->parameterLength = b2;
+    p->parameterLength = len - 3;
     p->parameters[0] = a[5];
     p->parameters[1] = a[4];
     p->parameters[2] = a[3];
@@ -10029,15 +10029,6 @@ void fn_802EFCD0(u32 handle, void *arg1)
   }
 }
 
-#pragma push
-#pragma dont_inline off
-static inline void BteSetEntryState802EFF78(u8 *q, u8 index) {
-    extern u8 lbl_804DBB98[];
-    q[0] = 4;
-    M2C_FIELD(lbl_804DBB98 + index * 0x34, u8 *, 0xa) = 1;
-    (M2C_FIELD(lbl_804DBB98, void (**)(u8, s32, u16, s32), 0x340))(index, 0, 0, 0);
-}
-#pragma pop
 #pragma global_optimizer off
 void fn_802EFF78(u32 arg0,u16 *arg1) {
 extern u8 lbl_804DBB98[],lbl_8041D208[];
