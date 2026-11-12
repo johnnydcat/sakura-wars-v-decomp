@@ -32959,7 +32959,6 @@ f32 step;
     }
     fn_800538BC(arg0);
 }
-#pragma opt_lifetimes reset
 
 #pragma global_optimizer reset
 #pragma dont_inline reset
