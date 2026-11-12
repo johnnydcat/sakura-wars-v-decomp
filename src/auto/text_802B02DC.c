@@ -1,8 +1,6 @@
 /* Functions from 0x802B02DC to 0x802B2310, found by decomp-toolkit. */
 #include "common.h"
 typedef void Ret802B1200;
-const f64 lbl_80575208 = 4503601774854144.0;
-const f64 lbl_80575210 = 4503599627370496.0;
 #pragma cplusplus on
 struct WsdSource {
     virtual void v0();
