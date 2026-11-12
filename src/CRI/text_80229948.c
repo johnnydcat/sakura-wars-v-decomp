@@ -35246,6 +35246,7 @@ M2C_FIELD(out,s32*,12)=minutes;
 M2C_FIELD(out,s32*,16)=seconds;
 M2C_FIELD(out,s32*,20)=frame;
 }
+#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
