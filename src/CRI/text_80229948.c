@@ -10470,10 +10470,10 @@ u8 *table=M2C_FIELD(arg1,u8**,24);
 s32 channel,band; struct {s32 v;} offset = {0};u8 *scaleBase=(u8*)arg3+(arg4<<7);
 CriIntFloat80231BE4 ub,ua;
 ua.words[0]=0x43300000;ub.words[0]=0x43300000;
-for(band=0;band<bands;offset.v+=4,table+=384,band++){
+for(band=0;band<bands;band++,offset.v+=4,table+=384){
 f32 *out=(f32*)(arg5+offset.v),*base=out;
 s32 *alloc=(s32*)((u8*)arg2+offset.v),*scale=(s32*)(scaleBase+offset.v);
-for(channel=0;channel<(band<bound?count:1);alloc+=32,scale+=96,out+=96,channel++){
+for(channel=0;channel<(band>=bound?1:count);alloc+=32,scale+=96,out+=96,channel++){
 s32 index=*alloc;
 if(index){
 u8 *entry=table+index*24;
@@ -34809,7 +34809,6 @@ static inline s32 IsChannelFree_80278088(void *arg0, s32 kind) {
 
 #pragma push
 #pragma optimization_level 1
-#pragma global_optimizer on
 s32 fn_80276340(void *arg0) {
 void fn_802778A8(void *,void *);
 void fn_8027F824(s32 *,s32 *,s32 *);
@@ -34829,7 +34828,7 @@ delta=t-base[9];
 }
 count=delta;
 } else {
-if(M2C_FIELD(M2C_FIELD(arg0,void**,0),const u8**,12)!=lbl_803D1778) {amount=delta=0,rate=44100;goto convert;}
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0),const u8**,12)!=lbl_803D1778) {amount=delta=0;rate=44100;goto convert;}
 if(fn_80270DE8((s32)arg0,&amount,&rate)==0) delta=-1;
 else {
 convert:
