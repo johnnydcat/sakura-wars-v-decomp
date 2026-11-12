@@ -1387,7 +1387,6 @@ static inline Rec8014 *findRecOwner8014(void *owner, s32 key) {
     return 0;
 }
 static inline u32 countRec50234(RecTable8014 *table,s32 key) { Rec8014 *r=findRec8014(table,key); return r ? r->count : 0; }
-static inline u32 countRecAlt50234(s32 key,RecTable8014 *table) { Rec8014 *r=findRec8014(table,key); return r ? r->count : 0; }
 static inline u32 *listRec50234(RecTable8014 *table,s32 key) { Rec8014 *r=findRec8014(table,key); return r ? (u32*)r->pad[0] : 0; }
 #pragma cplusplus on
 #pragma opt_common_subs off
