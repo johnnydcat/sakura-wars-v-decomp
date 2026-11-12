@@ -822,10 +822,11 @@ static inline void SetColorBE_800511A0(s32 h, f32 *p) {
 static inline void SetTrackVec4_800582EC(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[3] = w; dst[0] = x; dst[1] = y; dst[2] = z;
 }
-static inline f32 Jitter_8003D2D0(const f32 *position, f32 *range) {
+static inline f32 Jitter_8003D2D0(f32 position, f32 *range) {
     f32 fn_8039E128(f32);
     extern const f32 lbl_8057124C;
-    return *position - SwapF32p_8004747C(range) * lbl_8057124C + fn_8039E128(SwapF32p_8004747C(range));
+    f32 extent=SwapF32p_8004747C(range);
+    return position - extent * lbl_8057124C + fn_8039E128(SwapF32p_8004747C(range));
 }
 static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[0] = x;
