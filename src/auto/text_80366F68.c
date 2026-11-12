@@ -8166,11 +8166,17 @@ return arg0;
 #pragma global_optimizer reset
 }
 
+#pragma push
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma peephole on
 #pragma opt_propagation on
 #pragma opt_strength_reduction on
+#pragma opt_lifetimes off
+#pragma push
+#pragma dont_inline off
+static inline u32 TextureDataSize(s32 width, s32 height, s32 bits) { return (u32)(height*width*bits)>>3; }
+#pragma pop
 extern "C" void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
  void fn_803981D4(void*);void fn_80398268(void*);void fn_8037195C(void*);void fn_8037404C(void*);
  s32 fn_80373BCC(s32,s32*,s32*,s32*,s32*);
@@ -8275,11 +8281,7 @@ extern "C" void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s3
  M2C_FIELD(arg0,u32*,4)|=0x1000;
  return arg0;
 }
-#pragma opt_strength_reduction reset
-#pragma opt_propagation reset
-#pragma peephole reset
-#pragma global_optimizer reset
-#pragma use_lmw_stmw reset
+#pragma pop
 #pragma use_lmw_stmw reset
 
 #pragma opt_propagation reset
@@ -13541,7 +13543,7 @@ void fn_8037EB04(void *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  *arg3=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14)+M2C_FIELD(arg0,s32*,0x1C)*0x58,f32*,0x10);return;
  }
  { u8 *bp=base;
- for(i=0;i<M2C_FIELD(arg0,s32*,0x1C)&&M2C_FIELD(bp,f32*,i*0x58+0x58)<t;i++) {} }
+ for(i=0;i<M2C_FIELD(arg0,s32*,0x1C)&&*(f32 *)&bp[i*0x58+0x58]<t;i++) {} }
 
  off.v=i*0x58; next.v=(i+1)*0x58;
  startTime=M2C_FIELD(base,f32*,off.v);
