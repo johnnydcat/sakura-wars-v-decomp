@@ -363,6 +363,12 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     qd[i1] = qc[i1] = T[a + i1] + size[1] / ((f32)(T[by + i1] - T[a + i1]) * s[i1]);
 }
 
+static inline void SetupPiece8032E330(f32 *uv0, f32 *uv1, f32 *uv2, f32 *uv3, Vec2f8032 *size, Vec2f8032 requested, void *material, u8 kind, s32 a, s32 bx, s32 by) {
+    *size = requested;
+    Vec2f8032 tex = fn_8032A1C0(material, 0);
+    SetPieceUV8032(uv0, uv1, uv2, uv3, &size->x, kind, tex, a, bx, by);
+}
+
 #pragma push
 #pragma sdata2_threshold 0
 #pragma push
