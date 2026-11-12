@@ -11069,6 +11069,7 @@ if(M2C_FIELD(arg0,f32*,308)<lbl_80575344 || M2C_FIELD(arg0,f32*,308)>lbl_8057534
 if(M2C_FIELD(arg0,f32*,320)<lbl_80575344 || M2C_FIELD(arg0,f32*,320)>lbl_80575348) return 0;
 if(M2C_FIELD(arg0,f32*,324)<lbl_80575344 || M2C_FIELD(arg0,f32*,324)>lbl_80575348) return 0;
 gain=M2C_FIELD(arg0,f32*,0x130);
+delayTable=base;
 t=(u32*)(delayTable+mode*12);
 gainTable=base+0x60;
 f=(f32*)(gainTable+mode*12);
