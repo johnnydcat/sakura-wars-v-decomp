@@ -716,19 +716,6 @@ static inline u64 SwapU64Words(u64 v) {
     return r.q;
 }
 
-static inline u64 SwapU64Local5(u64 v) {
-    union { u64 q; u32 w[2]; } r;
-    u32 a, b;
-    u32 *pa, *pb;
-    a = ((u32 *)&v)[0];
-    pa = &a;
-    r.w[1] = __lwbrx(pa, 0);
-    b = ((u32 *)&v)[1];
-    pb = &b;
-    r.w[0] = __lwbrx(pb, 0);
-    return r.q;
-}
-
 static inline u64 SwapU64Local4(u64 v) {
     u32 a, b;
     u32 *pb = &b;
@@ -12904,15 +12891,15 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 b;
 
     x = q[0];
+    two = lbl_80575BD0;
     y = q[1];
     z = q[2];
-    w = q[3];
-    two = lbl_80575BD0;
     x2 = two * x;
     y2 = two * y;
+    w = q[3];
     z2 = two * z;
-    w2 = two * w;
     zero = lbl_80575BCC;
+    w2 = two * w;
     yy = y2 * y;
     one = lbl_80575BC8;
     xx = x2 * x;
