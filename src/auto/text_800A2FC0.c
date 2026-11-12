@@ -7331,7 +7331,7 @@ u8 *table;
 u32 end;
 u32 offset,b,a,size;
 void *p;
-s32 index;
+u32 index;
 s32 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x44)=count;
 if(!count) return 1;
@@ -18354,7 +18354,7 @@ extern "C" M2C_UNK fn_80373900();
 extern "C" s32 fn_800C6EC8(void *arg0);
 #pragma push
 #pragma cplusplus on
-static inline s32 ScnRunItem(void *arg0, void *group, void *item) {
+static inline s32 ScnRunItemUnused(void *arg0, void *group, void *item) {
     extern s32 lbl_8056FE9C, lbl_8056FEA0;
     void *tmp, *data;
     s32 flag, index, key, idx;
