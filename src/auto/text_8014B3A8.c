@@ -2982,7 +2982,6 @@ extern "C" s32 fn_80150234(void *arg0) {
     return 1;
 }
 
-#pragma opt_lifetimes reset
 #pragma cplusplus off
 
 void fn_80150858(s32 arg0, s32 arg1) {
