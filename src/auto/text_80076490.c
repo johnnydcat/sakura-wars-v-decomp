@@ -145,7 +145,6 @@ void fn_800766A0(void *arg0) {
     s32 src;
     s32 alpha;
     s32 packed;
-    s32 tmp;
     union { s32 w; struct { u32 a : 8; u32 b : 8; u32 lo : 16; } f; } color;
     s32 var_r31;
 
