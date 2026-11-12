@@ -2817,7 +2817,6 @@ extern "C" s32 fn_80150234(void *arg0) {
     s32 fn_8019F8C0(s32);
     extern const f32 lbl_80572F68, lbl_80572F6C, lbl_80572F78, lbl_80572F7C;
     extern void *lbl_8056FF40, *lbl_8056FF68, *lbl_8056FF88, *lbl_8056FFBC;
-    struct TargetRef { void *p; };
     u32 cur;
     int dir;
     s32 locked;
@@ -2827,11 +2826,11 @@ extern "C" s32 fn_80150234(void *arg0) {
     s32 mode;
     long next;
     s32 idx;
-    struct TargetRef target;
     s32 count;
     Rec8014 *r2;
     register void *obj;
     Rec8014 *rec;
+    void *target;
 
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         var_r0 = 0;
@@ -2876,23 +2875,23 @@ extern "C" s32 fn_80150234(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x48) = 0;
         }
         if (lbl_8056FFE8 == 0) {
-            target.p = NULL;
+            target = NULL;
         } else {
-            target.p = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(lbl_8056FFE8, s32 *, 0xD8));
+            target = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(lbl_8056FFE8, s32 *, 0xD8));
         }
-        fn_8015351C(arg0, target.p);
+        fn_8015351C(arg0, target);
         switch (M2C_FIELD(arg0, s32 *, 0x48)) {
         case 0:
         case 3:
         case 4:
-            if (fn_80153260(arg0, target.p) == 0) {
+            if (fn_80153260(arg0, target) == 0) {
                 fn_8015351C(arg0, M2C_FIELD(arg0, void **, 0x1B8));
             }
             break;
         case 1:
             if (fn_801532E4((const Items532E4 *)arg0) == 0) {
                 M2C_FIELD(arg0, s32 *, 0x48) = 0;
-                if (fn_80153260(arg0, target.p) == 0) {
+                if (fn_80153260(arg0, target) == 0) {
                     fn_8015351C(arg0, M2C_FIELD(arg0, void **, 0x1B8));
                 }
             }
@@ -2900,7 +2899,7 @@ extern "C" s32 fn_80150234(void *arg0) {
         case 2:
             if (fn_801532AC(arg0) == 0) {
                 M2C_FIELD(arg0, s32 *, 0x48) = 0;
-                if (fn_80153260(arg0, target.p) == 0) {
+                if (fn_80153260(arg0, target) == 0) {
                     fn_8015351C(arg0, M2C_FIELD(arg0, void **, 0x1B8));
                 }
             }
@@ -2983,6 +2982,7 @@ extern "C" s32 fn_80150234(void *arg0) {
     return 1;
 }
 
+#pragma opt_lifetimes reset
 #pragma cplusplus off
 
 void fn_80150858(s32 arg0, s32 arg1) {
