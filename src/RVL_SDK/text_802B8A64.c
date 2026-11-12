@@ -344,9 +344,9 @@ static inline s8 WudQueueCount802C(u8 *p) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level = OSDisableInterrupts();
-    s8 n = p[0x161] - p[0x160];
+    s32 n = (s8)(p[0x161] - p[0x160]);
     if (n < 0) {
-        n += *(s32 *)(p + 0x168);
+        n = (s8)(n + *(s32 *)(p + 0x168));
     }
     OSRestoreInterrupts(level);
     return n;
