@@ -1910,31 +1910,31 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
+ CallbackNode *node;
  struct { GroupLink *p; } link;
-   CallbackNode *node;
  CallbackGroup *group;
  if(arg0!=0) {
+ if(arg0->handle!=0) {
   if(arg0->handle!=0) {
-   if(arg0->handle!=0) {
-    link.p=&arg0->head;
-    while(arg0->count!=0) {
-     group=link.p->next;
-     if(group!=0) {
-      for(node=&group->head;node!=group->head.prev;) {
-       node=node->next;
-       if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
-      }
-      if(&group->count!=0)fn_802B1800(&group->count,0);
+   link.p=&arg0->head;
+   while(arg0->count!=0) {
+    group=link.p->next;
+    if(group!=0) {
+     for(node=&group->head;node!=group->head.prev;) {
+      node=node->next;
+      if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
      }
-     fn_802B1960((s32)&arg0->count,(s32)group);
+     if(&group->count!=0)fn_802B1800(&group->count,0);
     }
-    fn_80342570(arg0->handle,3);
-    fn_80342420(arg0->handle);
-    arg0->handle=0;
+    fn_802B1960((s32)&arg0->count,(s32)group);
    }
+   fn_80342570(arg0->handle,3);
+   fn_80342420(arg0->handle);
+   arg0->handle=0;
   }
-  if(&arg0->count!=0)fn_802B1800(&arg0->count,0);
-  if(arg1>0)fn_8000D810(arg0);
+ }
+ if(&arg0->count!=0)fn_802B1800(&arg0->count,0);
+ if(arg1>0)fn_8000D810(arg0);
  }
  return arg0;
 }
@@ -3168,7 +3168,7 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     f32 value1;
     s16 *p;
     s32 *q;
-    struct {s32 n;} index;
+    s32 i;
     fn_80298840(arg0);
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
@@ -3202,8 +3202,8 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     p[4] = -1; p[5] = -1; p[6] = -1; p[7] = -1;
     p[8] = -1; p[9] = -1; p[10] = -1; p[11] = -1;
     p[12] = -1; p[13] = -1; p[14] = -1; p[15] = -1;
-    for (index.n = 0x100; index.n < 0x140; index.n += 4) {
-        M2C_FIELD(arg0, s32 *, index.n) = 0;
+    for (i = 0x100; i < 0x140; i += 4) {
+        M2C_FIELD(arg0, s32 *, i) = 0;
     }
     return (M2C_UNK) arg0;
 }
@@ -3623,7 +3623,7 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 fn_802A7B20(void);
   M2C_UNK fn_803519D0(s32);
@@ -3634,12 +3634,13 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 offset;
   void *empty;
   void *slot, *channel;
-  s32 busy, i;
+  void *busy;
+  s32 i;
   void *p;
   fn_803519D0(fn_802A7B20()+0x354);
-  busy=0;
+  busy=NULL;
   i=0;
-  empty=(void*)busy;
+  empty=busy;
   offset=0;
   for(; i<16; i++, offset+=4) {
    slot=(void *)((u32)arg0+offset);
@@ -3657,9 +3658,9 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
      fn_80351AB0(fn_802A7B20()+0x354);
     }
    }
-   if(M2C_FIELD(channel,u8*,5)!=0) busy=1;
+   if(M2C_FIELD(channel,u8*,5)!=0) busy=(void*)1;
   }
-  if(busy==0) {fn_80351AB0(fn_802A7B20()+0x354);return 1;}
+  if(busy==NULL) {fn_80351AB0(fn_802A7B20()+0x354);return 1;}
   fn_80351AB0(fn_802A7B20()+0x354);
   return 0;
 }
