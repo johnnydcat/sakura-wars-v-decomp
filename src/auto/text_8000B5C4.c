@@ -45597,9 +45597,3 @@ M2C_FIELD(arg0,u32 *,0)|=0x40000000;
 extern u8 lbl_8043BA68[192];
 extern const u8 lbl_803B8170[];
 extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
-static inline f32 SwapFloatUnion_80058EAC(f32 *p) {
- union { f32 f; u32 u; } input, output;
- input.f = *p;
- output.u = __lwbrx(&input.u, 0);
- return output.f;
-}
