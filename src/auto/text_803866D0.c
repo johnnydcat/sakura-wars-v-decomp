@@ -4276,7 +4276,7 @@ void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2) {
 
 #pragma dont_inline on
 void fn_8038E6EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void fn_8038E594(s32, s32, s32, s32);
+    void fn_8038E594(E594Arg, E594Arg, E594Arg, s32);
 
     fn_8038E594(arg0, arg1, arg3, arg4);
     if (arg2 > arg4) {
