@@ -35537,12 +35537,12 @@ if(M2C_FIELD(arg0,s32*,0x14C))fn_80362968((void*)lbl_805709A0);
 #pragma opt_common_subs off
 #pragma push
 #pragma dont_inline off
-static inline f32 ParticleRandomDelta58EAC(f32 amplitude, f32 one) {
+static inline f32 ParticleRandomDelta58EAC(f32 amplitude, f32 one, const f32 *base) {
  extern const f32 lbl_805715C8;
  f32 fn_8039E128(f32);
  f32 value=fn_8039E128(lbl_805715C8);
  value-=one;
- return amplitude*value;
+ return amplitude*value+*base;
 }
 #pragma pop
 void fn_80058EAC(void *arg0,s32 arg1,s32 arg2) {
