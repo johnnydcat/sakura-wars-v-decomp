@@ -5657,11 +5657,10 @@ s32 fn_802E46A0(u8 flags, u8 *idx, void *cb) {
 
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling 745
 s32 fn_802E475C(u32 arg0,void *arg1,BteLinkOptions *arg2) {
  extern const u8 lbl_805753C0[4],lbl_805753C4[4];
  s32 fn_8021864C(void*,void*,s32);s32 fn_802E4E28(u32,u8,void*);
- u32 i;u8 *p;u32 mode;u8 *state;s32 index;
+ u32 i;u32 mode;u8 *p;u8 *state;s32 index;
  if(arg0>=2U)arg0=0x80;
  if(!arg2)return 5;
  mode=arg2->flags&~0x10;
