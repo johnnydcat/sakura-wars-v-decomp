@@ -5,6 +5,17 @@ typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void ResetSelection8036888C(void *obj, s32 selection, f32 scale) {
+    M2C_FIELD(obj, s32 *, 0x214) = selection;
+    lbl_805709D8 = 0;
+    lbl_805709D4 = 0;
+    M2C_FIELD(obj, f32 *, 0x218) = scale;
+}
+#pragma pop
+
 
 #pragma push
 #pragma dont_inline off
@@ -1434,7 +1445,7 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     arg3[2] = count * 0x1D;
     arg3[3] = count * 0x18;
     fn_80370F34();
-    if (fn_80367D90(arg0, (s32 *) info, M2C_FIELD(arg0, s32 *, 0x214)) != 0) {
+    if (fn_80367D90(arg0, (s32 *) info, ((s32 *)arg0)[0x85]) != 0) {
         if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1F4), u64 *, 0x48) & 0x440)) {
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1F4), u64 *, 0x50) & 0x200020) {
                 M2C_FIELD(arg0, s32 *, 0x21C) = (M2C_FIELD(arg0, s32 *, 0x21C) == 0);
@@ -1451,9 +1462,9 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
                 }
             }
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1F4), u64 *, 0x60) & 0xA00) {
-                if (M2C_FIELD(arg0, s32 *, 0x214) != 0) {
+                if (((s32 *)arg0)[0x85] != 0) {
                     f = lbl_805756A8;
-                    M2C_FIELD(arg0, s32 *, 0x214)--;
+                    ((s32 *)arg0)[0x85]--;
                     lbl_805709D8 = 0;
                     lbl_805709D4 = 0;
                     M2C_FIELD(arg0, f32 *, 0x218) = f;
