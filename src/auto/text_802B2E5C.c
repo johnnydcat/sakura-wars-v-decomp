@@ -693,7 +693,7 @@ fn_802B31E0(&obj, 0);
 }
 #pragma opt_propagation reset
 
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     extern void *lbl_80570218;
     extern s32 lbl_8056F5D8;
