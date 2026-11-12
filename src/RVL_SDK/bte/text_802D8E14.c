@@ -1723,13 +1723,15 @@ void fn_802DB2D4(void) {
 #pragma opt_lifetimes on
 #pragma opt_propagation on
 void fn_802DB2F0(u8 *arg0) {
- void fn_802D8E14(void *, void *);
- u8 evt[8];
- if(arg0[0]==0) {
- fn_802D8E14(evt,arg0+3);
- evt[6]=1; evt[7]=arg0[2];
- (*(void (**)(s32,void*))(lbl_804D8B74+0x50))(7,evt);
- }
+    void fn_802D8E14(void *, void *);
+    u8 evt[8];
+
+    if (arg0[0] == 0) {
+        fn_802D8E14(evt, arg0 + 3);
+        evt[6] = 1;
+        evt[7] = arg0[2];
+        (*(void (**)(s32, void *))(lbl_804D8B74 + 0x50))(7, evt);
+    }
 }
 #pragma pop
 #pragma scheduling 7400
@@ -2704,7 +2706,7 @@ fn_802D9560(&packet);
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma global_optimizer on
-#pragma scheduling 7450
+#pragma scheduling 7400
 void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     void fn_802D8E14(void *, void *);
     void fn_802D8FDC(s32, s32, s32);
@@ -4996,15 +4998,14 @@ return result;
 }
 
 #pragma opt_propagation on
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 s32 fn_802E32C8(void *arg0, void *arg1, void *arg2) {
 extern u8 lbl_8041BDBC[];
 s32 fn_802E3CDC(s32,u8*);
 u8 *base=lbl_804D8ED8;
 s32 result;
-u8 a,b;
 u8 active;
+u8 a,b;
 if(base[0x27c0]>=3U)fn_802D8800(0xd0002,lbl_8041BDBC,((u8*)arg0)[0],((u8*)arg0)[1],((u8*)arg0)[2],((u8*)arg0)[3]);
 if(base[0x1848] || base[0x1844]) return 2;
 if(((u8*)arg0)[0]!=0 && ((u8*)arg0)[0]!=1) return 5;
@@ -5029,7 +5030,7 @@ result=fn_802E3CDC(((u8*)arg0)[3],(u8*)arg0+4);
 if((u8)result!=1)base[0x1847]=0;
 return result;
 }
-#pragma pop
+#pragma opt_propagation on
 
 #pragma push
 #pragma dont_inline off
