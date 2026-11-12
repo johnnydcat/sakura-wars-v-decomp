@@ -8426,7 +8426,7 @@ s32 fn_802EBCB4(u8 *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommand
 #pragma push
 #pragma always_inline on
 #pragma dont_inline off
-s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
+s32 fn_802EBD54(void *arg0, Arg802EBD54 len, void *arg2) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     BteCommandHeader *p;
