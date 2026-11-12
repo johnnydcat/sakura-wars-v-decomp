@@ -8464,7 +8464,6 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
 #pragma scheduling reset
 #pragma global_optimizer reset
 #pragma scheduling reset
-#pragma push
 s32 fn_802EBF38(void *a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 *q=(u8*)a;
