@@ -32391,18 +32391,6 @@ extern "C" void *fn_801CE0D8(void);
 #pragma global_optimizer on
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-static inline void Compact1C4BD0_1C4(void *arg0, u32 k, u32 m) {
-    u32 j;
-    for (j = k; j < m; j++)
-        M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x48) + j * 4, u32 *, 0x1C4) =
-            M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x48) + j * 4, u32 *, 0x1C8);
-}
-static inline void Compact1C4BD0_34(void *arg0, u32 k, u32 m) {
-    u32 j;
-    for (j = k; j < m; j++)
-        M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x48) + j * 4, u32 *, 0x34) =
-            M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x48) + j * 4, u32 *, 0x38);
-}
 extern "C" void fn_801C4BD0(void *arg0, u32 arg1) {
 extern const char lbl_803C4670[];
 extern F32C801C lbl_8057386C;
