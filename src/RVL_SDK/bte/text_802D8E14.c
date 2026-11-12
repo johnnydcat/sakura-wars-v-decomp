@@ -2320,8 +2320,7 @@ void fn_802DCA3C(void) {
             (*(void (**)(s32, void *))(lbl_804D8CA8+0x224))(1,evt);
             memset(lbl_804D8CA8,0,0x230);
         } else {
-            lbl_804D8CA8[0x22E] = 1;
-            i = 0;
+            lbl_804D8CA8[0x22E] = (i = 0, 1);
             for(;i<16;i++) {
                 u8 *p=lbl_804D8CA8+i*32;
                 if(p[0x2C]==3) fn_802DE3E0(p+0x10,0x1701,0);
@@ -2329,6 +2328,11 @@ void fn_802DCA3C(void) {
         }
     }
 }
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling reset
 #pragma scheduling reset
 
 void fn_802DCB40(void) {
@@ -3767,7 +3771,7 @@ return 1;
 return 7;
 }
 #pragma pop
-#pragma opt_propagation off
+#pragma opt_store_scheduling on
 void fn_802E0514(u8 *arg0) {
 M2C_UNK fn_802D8E00(void *);
 extern u8 lbl_8041B98C[];
@@ -3798,7 +3802,7 @@ if(p[0x119] && handle==M2C_FIELD(p,u16 *,0)){memcpy(result+3,p+8,6);break;}
 callback(result);
 }
 }
-#pragma opt_propagation reset
+#pragma opt_store_scheduling reset
 
 #pragma global_optimizer on
 #pragma push
@@ -13287,8 +13291,7 @@ void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (p == NULL) {
         if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x160);
     } else if (arg3 != 0) {
-        p[0xE] = 0xE;
-        fn_802FB810((void *)(u32)arg0, p[0xD]);
+        fn_802FB810(arg0, (p[0xE] = 0xE, p[0xD]));
         fn_802F84C4(p, 0xE);
     } else if (!(p[0x64] & 1)) {
         fn_802FB630(M2C_FIELD(p, s32 *, 0x6C), p[0xD], p + 0x5A);
@@ -17201,9 +17204,15 @@ else fn_80300FB4(conn,arg1);
 fn_802D5CB0(arg1);
 }
 
+static inline u16 ConnStart80300CC0(ConnEntry *conn, void *addr) {
+    u16 fn_802F1310(s32, void *);
+
+    conn->state = 1;
+    return fn_802F1310(1, addr);
+}
+
 #pragma push
-#pragma opt_common_subs off
-#pragma scheduling on
+#pragma scheduling 7450
 ConnEntry *fn_80300CC0(Arg80300CC0 addr) {
     ConnEntry *fn_80301D54(void);
     void fn_80301DC8(ConnEntry *);
@@ -17229,7 +17238,7 @@ ConnEntry *fn_80300CC0(Arg80300CC0 addr) {
     conn->pad_01[0] |= 1;
     arg = (void *) addr;
     memcpy(conn->pad_01 + 1, arg, 6);
-    *(u8 *) conn = 1;
+    conn->state = 1;
     handle = fn_802F1310(1, arg);
     if (handle != 0) {
         conn->handle = handle;
