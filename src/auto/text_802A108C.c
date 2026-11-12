@@ -2048,8 +2048,8 @@ static inline s32 InitHeap_802A4860(void *obj, s32 *cursor, s32 end, s32 count) 
 M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
 void fn_8029CC20(void*,s32,s32,s32);
 static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
-             s32 start, next, size;
-     s32 lock;
+                           s32 start, size, lock, next;
+
    start=*cursor;
   size=count*elem;
   next=(size+start+3)&~3;
@@ -2068,17 +2068,14 @@ s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  void fn_8029E540(void*,s32,s32);
  s32 info[7]; s32 cursor=arg2;
  s32 end=arg2+arg3;
- s32 n, next, size, ok;
+ s32 next, size, ok;
  if(!fn_802A4C60(arg0,arg1,&cursor,end))return 0;
  if(!InitTableA_802A4860(arg0,arg1,&cursor,end))return 0;
  if(!InitTableB_802A4860(arg0,arg1,&cursor,end))return 0;
 if(fn_802A2690(arg1,info)){
- n=info[0];
- if(!InitPool_802A4860(arg0,0x44,&cursor,end,n,0x4B4))return 0;
- n=info[2];
- if(!InitPool_802A4860(arg0,0x6C,&cursor,end,n,0x10B4))return 0;
- n=info[5];
- if(!InitPool_802A4860(arg0,0x94,&cursor,end,n,0x234))return 0;
+ if(!InitPool_802A4860(arg0,0x44,&cursor,end,info[0],0x4B4))return 0;
+ if(!InitPool_802A4860(arg0,0x6C,&cursor,end,info[2],0x10B4))return 0;
+ if(!InitPool_802A4860(arg0,0x94,&cursor,end,info[5],0x234))return 0;
 size=((s32*)info)[1]*0xD0;next=(size+cursor+3)&~3;
  if(next-end>0)ok=0;
  else{fn_8029E540((u8*)arg0+0xBC,cursor,size);ok=1;}
