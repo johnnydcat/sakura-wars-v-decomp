@@ -607,6 +607,9 @@ static inline u8 *WudGetDev802C(u32 i) {
     OSRestoreInterrupts(level);
     return dev;
 }
+static inline u8 *WudBase802C(void) {
+    return lbl_804AA480;
+}
 static inline u8 *WudGetDev802COfs(u32 i, s32 ofs) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -1569,6 +1572,8 @@ static inline s32 VISetRegsBA380(u8 *base) {
     return 0;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_802BA380(s16 intr, void *context) {
     extern void (*lbl_80570268)(s32, s32);
     extern volatile u32 lbl_805702EC;
@@ -1617,7 +1622,6 @@ void fn_802BA380(s16 intr, void *context) {
     s32 tv;
     u32 cur;
     u8 *base = (u8 *)lbl_804A65E8;
-    u8 *horver;
     s32 i;
     u32 bit;
     s32 *p;
@@ -1671,7 +1675,7 @@ void fn_802BA380(s16 intr, void *context) {
     }
 
     if (lbl_805702E8 != 0) {
-        if ((horver=base+0xf0, VISetRegsBA380(horver-0xf0))) {
+        if (VISetRegsBA380(base)) {
             lbl_805702E8 = 0;
             fn_8035A4B0();
         }
@@ -1825,6 +1829,7 @@ void fn_802BA380(s16 intr, void *context) {
         lbl_80570250 = *(volatile u32 *)&lbl_80570254;
     }
 }
+#pragma pop
 
 #pragma global_optimizer reset
 s32 fn_802BAB90(s32 arg0) {
@@ -6749,8 +6754,9 @@ M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-u32 lo=arg1[1];
-M2C_FIELD(arg2,s16*,0)=((arg1[2]<<8)|lo)&0x9F1F;
+u32 h=arg1[1];
+h=__rlwimi(h,arg1[2],8,16,23);
+M2C_FIELD(arg2,u16*,0)=h&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
@@ -8086,7 +8092,9 @@ s32 fn_802CE780(void) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
  M2C_UNK memset(void *,s32,s32);
- u8 *p; void *q; s32 offset; u8 *base=lbl_804AA480; s32 i; s32 level;
+ u8 *p; void *q; s32 offset; u8 *tmp; u8 *base; s32 i; s32 level;
+ tmp=lbl_804AA480;
+ base=tmp;
  if(base[0xE]==0) {
  for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
