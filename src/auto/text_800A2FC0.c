@@ -1000,7 +1000,7 @@ extern "C" static inline void SetStateDA7B8(void *obj, const Triple *state) {
  ((StateObj34*)obj)->state=*(const State*)state;
  ((StateObj34*)obj)->unk4C=0;
 }
-extern "C" static inline void SetStateValDA7B8(void *obj, Triple state) {
+extern "C" static inline void SetStateRefDA7B8(void *obj, const Triple &state) {
  typedef void (StateObj34::*State)();
  ((StateObj34*)obj)->state=*(const State*)(&state);
  ((StateObj34*)obj)->unk4C=0;
