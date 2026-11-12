@@ -9870,16 +9870,14 @@ HidSendResult fn_802EEC9C(u8 arg0,s32 arg1,u8 arg2,s32 arg3,s32 arg4,s32 arg5) {
 #pragma push
 #pragma scheduling on
 u8 fn_802EEDDC(u32 arg0) {
-#pragma opt_store_scheduling off
  M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
  extern u8 lbl_804DBB98[];
  u8 *base=lbl_804DBB98; u8 *p; s32 offset;
  if(!base[0x400])return 1;
  if(arg0>16 || !(p=base+(offset=arg0*0x34))[0])return 5;
- p[12]=1;fn_802D8E00(p+0x1C);
+ (p[12]=1,fn_802D8E00(p+0x1C));
  if(p[10]!=1)return 4;
  base[offset+12]=1;return fn_802EF1FC(arg0);
-#pragma opt_store_scheduling on
 }
 
 s32 fn_802EEE7C(void *arg0,u8 arg1) {
@@ -17581,7 +17579,7 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),tbl);
 #pragma pop
 #pragma pop
 
-#pragma scheduling 750
+#pragma scheduling 601
 #pragma opt_propagation off
 void fn_803018A8(void *arg0,u16 id,u16 limit,u8 *input,u8 *end) {
 u8 *fn_80302260(u8*,u32,u16*);
