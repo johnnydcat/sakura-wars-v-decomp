@@ -24090,6 +24090,7 @@ void fn_8003D17C(void *arg0, void *arg1) {
  if((s32)ABDA_SWAP32(raw)==1 && arg1) fn_8039E270(arg1,saved);
 }
 
+#pragma push
 #pragma opt_common_subs off
 s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     f32 fn_8003E13C(void *, f32, f32);
@@ -24115,7 +24116,6 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     f32 y;
     f32 len;
     void *cam;
-    void *data;
 
     if (arg1 == NULL) {
         return 0;
@@ -24152,8 +24152,7 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
 #define JP(i, o) (pos[i] + lbl_8057124C * SWF(o))
 #define JR(i, o) (pos[i] - lbl_8057124C * SWF(o) + fn_8039E128(SWF(o)))
 #define OUT(xx, yy, zz) SetVec4_80046DF0((f32 *)((u8 *)arg1 + 0x20), xx, yy, zz, lbl_80571234)
-    data=M2C_FIELD(arg0,void**,0x2C);
-    switch ((s32)SwapU32_80048E44(M2C_FIELD(data, u32 *, 0x0))) {
+    switch ((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x0))) {
     default:
         len = fn_8039E128(SWF(0x18));
         RNDV(dir);
@@ -24251,7 +24250,7 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
 #undef JR
 #undef OUT
 }
-#pragma opt_common_subs reset
+#pragma pop
 f32 fn_8003E13C(void *self, f32 farg0, f32 farg1) {
     f32 fn_80023428();
     return ((farg1 - farg0) * fn_80023428()) + farg0;
@@ -45265,7 +45264,6 @@ if(M2C_FIELD(pad,u32*,0x4C)&0x80) {{f32 base=M2C_FIELD(obj,f32*,0xBC);M2C_FIELD(
 }
 
 }
-#pragma opt_lifetimes on
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
