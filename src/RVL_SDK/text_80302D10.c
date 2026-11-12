@@ -5681,55 +5681,61 @@ M2C_UNK *fn_8030C3F0(void) {
     return *(M2C_UNK **) lbl_804E6300;
 }
 
+#pragma opt_propagation off
 s32 fn_8030C400(void (*arg0)(void)) {
 extern char lbl_804210D0[];
-extern M2C_UNK lbl_804E6200[];
 extern DVDAsyncRequest lbl_804E6160[4];
+extern M2C_UNK lbl_804E6200[];
 extern s32 lbl_8056F780, lbl_8057055C, lbl_80570560;
 extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-s32 active;
-u32 base;
+char *messages;
+DVDAsyncRequest *block;
+s32 result, index;
+u32 state;
+DVDAsyncRequest *entry;
+u32 requests;
 s32 offset;
-u32 entry;
-s32 result, command, index;
-u8 *block;
-char *messages=lbl_804210D0;
-command=lbl_8057055C+1;
-lbl_8057055C=command;
-if(command>=4) { command=0; lbl_8057055C=0; }
-lbl_80570574[command<<5]=0x7A;
+u32 active;
+messages=lbl_804210D0;
+index=lbl_8057055C+1;
+lbl_8057055C=index;
+if(index>=4) { index=0; lbl_8057055C=0; }
+lbl_80570574[index<<5]=0x7A;
 index=lbl_80570560;
 active=1;
 lbl_80570558=active;
-base=(u32)lbl_804E6160;
 offset=index<<5;
-entry=(u32)&lbl_804E6160[index];
-if((u32)(M2C_FIELD(entry,u8*,8)!=0)==1) {
+requests=(u32)lbl_804E6160;
+entry=(DVDAsyncRequest *)(requests+offset);
+state=entry->busy;
+if((u32)(state!=0)==1) {
 OSReport(messages+0x240);
 OSReport(messages+0x278);
 while(1) {}
 }
-if(M2C_FIELD(entry,u32*,12)!=0xFEEBDAED) {
+state=entry->magic;
+if(state!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
-*(s32*)(base+offset)=(s32)arg0;
-M2C_FIELD(entry,s32*,4)=active;
-M2C_FIELD(entry,u8*,8)=active;
+*(s32 *)((u32)requests+offset)=(s32)arg0;
+entry->active=active;
+entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
-block=(u8*)&lbl_804E6160[index];
+block=&lbl_804E6160[index];
 result=IOS_IoctlAsync(lbl_8056F780,0x7A,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x20,(M2C_UNK)lbl_804E6200,0x20,(M2C_UNK*)fn_8030A410,block);
 if(result!=0) {
 OSReport(messages+0xDB0,result);
-block[8]=0;
+block->busy=0;
 return 0;
 }
 return 1;
 }
+#pragma opt_propagation reset
 
 s32 fn_8030C570(void *arg0)
 {
