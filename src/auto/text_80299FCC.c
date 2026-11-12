@@ -1938,7 +1938,7 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  }
  return arg0;
 }
-#pragma opt_lifetimes reset
+#pragma pop
 
 #pragma opt_strength_reduction on
 #pragma push
