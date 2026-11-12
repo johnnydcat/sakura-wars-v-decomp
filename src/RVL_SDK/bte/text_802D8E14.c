@@ -7556,7 +7556,7 @@ void fn_802E9950(void *arg0) {
     }
 }
 
-#pragma optimization_level 4
+#pragma optimization_level 1
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
  u32 handle;
