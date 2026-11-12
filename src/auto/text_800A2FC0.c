@@ -33382,6 +33382,14 @@ void fn_800E773C(void *arg0) {
     }
 }
 
+static inline void NotifyPageDone(void *self) {
+    void fn_8009429C(void *, s32 *);
+    s32 page;
+
+    page = M2C_FIELD(self, s32 *, 0x260);
+    fn_8009429C(self, &page);
+}
+
 static inline void CountActiveSlots(void *self) {
     s32 fn_801D2958(s32, M2C_UNK, s32);
     BOOL ok;
@@ -33412,35 +33420,16 @@ static inline void PlayUiSound105(void *self) {
 
 #pragma cplusplus on
 extern "C" void fn_800E79F4(void *arg0) {
-    M2C_UNK fn_8009497C(void *, s32, s32, f32 *);
-    M2C_UNK fn_80094904(void *, s32, s32);
-    s32 fn_80095D1C(s32);
     s32 fn_80092B6C(s32, s32);
     void fn_8009429C(void *, s32 *);
-    s32 fn_801D2958(s32, M2C_UNK, s32);
     M2C_UNK fn_801D30B4(s32, M2C_UNK, s32);
     extern const f32 lbl_805722A0, lbl_805722A4, lbl_805722A8;
-    s32 handle;
     s32 count;
-    BOOL ok;
-    f32 sp10;
-    f32 spC;
-    s32 sp8;
     f32 dt;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case 0:
-        M2C_FIELD(arg0, s32 *, 0x268) = 0;
-        {
-            s32 i;
-
-            for (i = 0; i < 0x28; i++) {
-                ok = (fn_801D2958(M2C_FIELD(arg0, s32 *, 0x25C), 1, i) != 0);
-                if (ok) {
-                    M2C_FIELD(arg0, s32 *, 0x268) = i + 1;
-                }
-            }
-        }
+        CountActiveSlots(arg0);
         M2C_FIELD(arg0, s32 *, 0x260) = 0;
         count = (M2C_FIELD(arg0, s32 *, 0x268) + 3) / 4;
         M2C_FIELD(arg0, s32 *, 0x264) = count;
@@ -33508,10 +33497,7 @@ extern "C" void fn_800E79F4(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x58)++;
         break;
     case 16:
-        handle = fn_80095D1C(0x105);
-        sp10 = lbl_805722A0;
-        fn_8009497C(arg0, handle, 0x1051002, &sp10);
-        fn_80094904(arg0, handle, 0x1051005);
+        PlayUiSound105(arg0);
         M2C_FIELD(arg0, s32 *, 0x58)++;
         break;
     case 17:
@@ -33576,10 +33562,7 @@ extern "C" void fn_800E79F4(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x58)++;
         break;
     case 21:
-        handle = fn_80095D1C(0x105);
-        spC = lbl_805722A0;
-        fn_8009497C(arg0, handle, 0x1051002, &spC);
-        fn_80094904(arg0, handle, 0x1051005);
+        PlayUiSound105(arg0);
         M2C_FIELD(arg0, s32 *, 0x58)++;
         break;
     case 22:
@@ -33653,8 +33636,11 @@ extern "C" void fn_800E79F4(void *arg0) {
             M2C_FIELD(arg0, void **, 0x9C) = 0;
         }
         fn_801D30B4(M2C_FIELD(arg0, s32 *, 0x25C), 0, -1);
-        sp8 = M2C_FIELD(arg0, s32 *, 0x260);
-        fn_8009429C(arg0, &sp8);
+        {
+            s32 page = M2C_FIELD(arg0, s32 *, 0x260);
+
+            fn_8009429C(arg0, &page);
+        }
         break;
     case 4: case 5: case 6: case 7: case 8: case 9:
     case 11: case 12: case 13: case 14:
