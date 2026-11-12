@@ -1,13 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CopyDeviceIdText(u8 *dst, u8 *src, s32 count) {
-    s32 i;
-    for (i = 0; i < count; ++i) dst[i] = *src++;
-}
-#pragma pop
 
 
 typedef struct BtePtrWrap { u8 *p; } BtePtrWrap;
@@ -1441,8 +1433,9 @@ BteSearchUuid uuid;
 u16 attrs[2];
 s32 count=1;
 s32 arg=arg0;
-u8 *base=lbl_804D8AF8;
 attrs[0]=lbl_80575398;attrs[1]=lbl_8057539A;
+{
+u8 *base=lbl_804D8AF8;
 for(;base[0x70]<23U;base[0x70]++) {
 if(M2C_FIELD(base,u32*,12)&(1<<base[0x70])) {
 u8 *p=(u8*)fn_802D5A20(250);
@@ -1468,6 +1461,7 @@ fn_802D8E14(p+8,base+0x1a);
 name=base+0x20;
 if(*(s8*)(base+0x20)==0) {void *found=fn_802E0C58(base+0x1a);if(found)name=found;}
 fn_8021C474(p+14,(s32)name,32);fn_802D92C0((s32)p);
+}
 }
 }
 }
@@ -8206,10 +8200,10 @@ void fn_802EB488(u8 *arg0) {
 #pragma opt_propagation off
 s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- struct {u8 v;} a0,a1,a2; u8 *p=fn_802D5BC0(2); if(!p)return 0;
- { u16 len=8, offset=0; M2C_FIELD(p,s16*,2)=len; M2C_FIELD(p,s16*,4)=offset; }
- a2.v=a[2]; p[8]=1; a1.v=a[1]; p[9]=4; a0.v=a[0]; p[10]=5;
- p[11]=a2.v;p[12]=a1.v;p[13]=a0.v;p[14]=b;p[15]=c;
+ u8 a0,a1,a2; u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ M2C_FIELD(p,s16*,2)=8; M2C_FIELD(p,s16*,4)=0;
+ a2=a[2]; p[8]=1; a1=a[1]; p[9]=4; a0=a[0]; p[10]=5;
+ p[11]=a2;p[12]=a1;p[13]=a0;p[14]=b;p[15]=c;
  fn_802E96E8(p);return 1;
 }
 #pragma opt_propagation reset
@@ -8446,7 +8440,8 @@ u8 fn_802EC248(void *arg0) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=fn_802D5BC0(2); u16 *h; u8 *a=arg0;
  if(!p)return 0;
- h=&p->len; h[0]=9; h[1]=0;
+ h=&p->len;
+ h[0]=9, h[1]=0;
  p->data[0]=26;p->data[1]=4;p->data[2]=6;
  p->data[3]=a[5];p->data[4]=a[4];p->data[5]=a[3];p->data[6]=a[2];p->data[7]=a[1];p->data[8]=a[0];
  fn_802E96E8(p);
@@ -8706,8 +8701,8 @@ s32 fn_802ECA8C(s32 arg0, u16 arg1) {
         return 0;
     }
     pp = (u8 *)(p + 0) + 8;
-    *(s16 *)((u8 *)p + 2) = 7;
-    *(s16 *)((u8 *)p + 4) = 0;
+    p->len = 7;
+    p->offset = 0;
     *pp++ = 0xD;
     *pp++ = 8;
     *pp++ = 4;
@@ -16041,6 +16036,8 @@ return status;
 }
 
 #pragma global_optimizer on
+#pragma push
+#pragma opt_lifetimes off
 u16 fn_802FE030(void *arg0, s32 *arg1) {
 u8 *fn_802FE718(u32);
 u8 *fn_802FE774(u8*,u16,u16);
@@ -16056,11 +16053,12 @@ attr=fn_802FE774(rec,514,514); if(attr){p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,
 attr=fn_802FE774(rec,515,515); if(attr){p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,8)=(p[0]<<8)+p[1];}
 attr=fn_802FE774(rec,517,517); if(attr){p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,4)=(p[0]<<8)+p[1];}
 attr=fn_802FE774(rec,516,516);if(attr)M2C_FIELD(arg0,u8*,10)=*M2C_FIELD(attr,u8**,4);
-attr=fn_802FE774(rec,11,11);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((SdpDeviceIdResult*)arg0)->url[i]=*p++;}
-attr=fn_802FE774(rec,257,257);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((SdpDeviceIdResult*)arg0)->description[i]=*p++;}
-attr=fn_802FE774(rec,10,10);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((SdpDeviceIdResult*)arg0)->documentation[i]=*p++;}
+attr=fn_802FE774(rec,11,11);if(attr){struct {u32 v;} n; u8 *p; s32 i; n.v=80;if(M2C_FIELD(attr,u32*,0)<80U)n.v=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n.v;i++) ((SdpDeviceIdResult*)arg0)->url[i]=*p++;}
+attr=fn_802FE774(rec,257,257);if(attr){struct {u32 v;} n; u8 *p; s32 i; n.v=80;if(M2C_FIELD(attr,u32*,0)<80U)n.v=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n.v;i++) ((SdpDeviceIdResult*)arg0)->description[i]=*p++;}
+attr=fn_802FE774(rec,10,10);if(attr){struct {u32 v;} n; u8 *p; s32 i; n.v=80;if(M2C_FIELD(attr,u32*,0)<80U)n.v=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n.v;i++) ((SdpDeviceIdResult*)arg0)->documentation[i]=*p++;}
 }else *arg1=0;return status;
 }
+#pragma pop
 u8 fn_802FE4E0(u8 arg0) {
     if (arg0 != 0xFF) {
         lbl_804DCBA0[0x4630] = arg0;
