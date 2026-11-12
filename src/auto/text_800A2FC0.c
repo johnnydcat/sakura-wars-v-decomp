@@ -1,6 +1,9 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
-typedef struct StateRefCFB4C { s32 *p; } StateRefCFB4C;
+#pragma cplusplus on
+class MenuCFB4C;
+typedef void (MenuCFB4C::*MenuActionCFB4C)();
+#pragma cplusplus reset
 typedef const void *Arg800B4E48T;
 typedef const f32 F32_71F78;
 void fn_800C6094(void *);
@@ -36849,7 +36852,7 @@ void fn_800CFB4C(void *arg0) {
             if (dir != 0) {
                 fn_800D17D4(arg0);
                 fn_800D0CD0(arg0, 4);
-                *(Tri800CFB4C *)((u8 *)arg0 + 0x34) = *(const Tri800CFB4C *)((u8 *)tbl + 0x30);
+                { const s32 *src=(const s32*)((u8*)tbl+0x30); s32 a=*src++; s32 b=*src++; M2C_FIELD(arg0,s32*,0x38)=b; M2C_FIELD(arg0,s32*,0x34)=a; M2C_FIELD(arg0,s32*,0x3c)=*src; }
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 return;
             }
@@ -37033,7 +37036,7 @@ void fn_800CFB4C(void *arg0) {
                 fn_800D17D4(arg0);
                 fn_8000CD34(1, 0, 0);
                 fn_800D0CD0(arg0, 3);
-                *(Tri800CFB4C *)((u8 *)arg0 + 0x34) = *(const Tri800CFB4C *)((u8 *)tbl + 0x3C);
+                { const s32 *src=(const s32*)((u8*)tbl+0x3C); s32 a=*src++; s32 b=*src++; M2C_FIELD(arg0,s32*,0x38)=b; M2C_FIELD(arg0,s32*,0x34)=a; M2C_FIELD(arg0,s32*,0x3c)=*src; }
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572044;
                 return;
@@ -37042,7 +37045,7 @@ void fn_800CFB4C(void *arg0) {
             fn_800D17D4(arg0);
             fn_8000CD34(2, 0, 0);
             fn_800D0CD0(arg0, 4);
-            *(Tri800CFB4C *)((u8 *)arg0 + 0x34) = *(const Tri800CFB4C *)((u8 *)tbl + 0x48);
+            { const s32 *src=(const s32*)((u8*)tbl+0x48); s32 a=*src++; s32 b=*src++; M2C_FIELD(arg0,s32*,0x38)=b; M2C_FIELD(arg0,s32*,0x34)=a; M2C_FIELD(arg0,s32*,0x3c)=*src; }
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         }
         break;
