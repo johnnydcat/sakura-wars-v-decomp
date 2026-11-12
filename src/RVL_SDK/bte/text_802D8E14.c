@@ -3780,7 +3780,8 @@ fn_802D8D90(lbl_804D8ED8+0x5e4,9,3);
 M2C_FIELD(lbl_804D8ED8,s32*,0x5fc)=(s32)arg1;
 if((u8)fn_802ED720(M2C_FIELD(p,u16*,0))==0) {
 fn_802D8E00(lbl_804D8ED8+0x5e4);
-M2C_FIELD(lbl_804D8ED8,s32*,0x5fc)=0;
+M2C_FIELD(lbl_804D8ED8,u16*,0x5fc)=0;
+M2C_FIELD(lbl_804D8ED8,u16*,0x5fe)=0;
 return 3;
 }
 return 1;
@@ -6942,8 +6943,10 @@ void fn_802E82E8(void *arg0,u32 arg1) {
                 (*(void (**)(void *,void *,void *,s32))(lbl_804D8ED8+0x191C))(p+0x1C,p+0x22,p+0x35,5);
         }
         if(*(s32 *)(lbl_804D8ED8+0x194C) && !fn_8021864C(lbl_804D8ED8+0x1954,p+0x1C,6)) {
-            fn_802D8E00(lbl_804D8ED8+0x193C);
-            memset(lbl_804D8ED8+0x1954, (*(s32 *)(lbl_804D8ED8+0x194C)=0, 255), 6);
+                         fn_802D8E00(lbl_804D8ED8+0x193C);
+#pragma scheduling 601
+             memset(lbl_804D8ED8+0x1954, (*(s32 *)(lbl_804D8ED8+0x194C)=0, 255), 6);
+#pragma scheduling reset
             if(*(void **)(lbl_804D8ED8+0x191C))
                 (*(void (**)(void *,void *,void *,s32))(lbl_804D8ED8+0x191C))(p+0x1C,p+0x22,p+0x35,14);
         }
