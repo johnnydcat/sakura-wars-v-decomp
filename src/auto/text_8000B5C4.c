@@ -19038,8 +19038,9 @@ void fn_80030118(void *arg0) {
 #pragma dont_inline reset
 #pragma global_optimizer reset
 #pragma cplusplus on
-#pragma global_optimizer reset
+#pragma global_optimizer off
 extern "C" s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
+#pragma cplusplus off
     extern const f32 lbl_8057110C;
     f32 fn_800303C4(void *, s32, f32, f32);
     s32 off=0; u32 v; void *obj; void *other; f64 t;
@@ -19064,7 +19065,7 @@ extern "C" s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     }
     return 1;
 #pragma global_optimizer reset
-#pragma cplusplus reset
+#pragma cplusplus off
 }
 #pragma dont_inline on
 f32 fn_800303C4(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
