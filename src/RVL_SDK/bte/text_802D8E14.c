@@ -1647,7 +1647,7 @@ void fn_802DAEB4(void *arg0) {
  } else fn_802D92FC((s32)(lbl_804D8B74+0x54));
 }
 
-#pragma scheduling 750
+#pragma scheduling 604
 void fn_802DAEF0(s32 arg0) {
  void fn_802DB2F0(u8 *); void fn_802DB35C(u8 *);
  s32 fn_802E029C(void *, void (*)(u8 *)); s32 fn_802E03D8(void *, void (*)(u8 *));
