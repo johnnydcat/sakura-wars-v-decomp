@@ -593,7 +593,7 @@ extern "C" Ret802B1200 fn_802B1200(void *arg0) {
  channels[2]=M2C_FIELD(arg0,u8*,0x110);
  flag=M2C_FIELD(arg0,u8*,0x1D); mode=M2C_FIELD(arg0,u8*,0x1C);
  out=values;in=channels;
- for(i=0;i!=3;++i,++in,++out) {
+ for(i=0;i<3;i++,in++,out++) {
   *out=lbl_805751F4;
   *out+=(f32)*in/lbl_80575200;
   *out+=fn_80298920(arg0,i);
@@ -709,6 +709,7 @@ void fn_802B1760(s32 arg0) {
 }
 
 static inline s32 AdpcmMul(s32 a, s32 b) { return a * b; }
+static inline s32 AdpcmMulBA(s32 a, s32 b) { return b * a; }
 
 #pragma push
 #pragma peephole on
