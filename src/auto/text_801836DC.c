@@ -16,7 +16,6 @@ typedef void Ret801C8D28;
 typedef void Ret801C3E70;
 typedef void Ret801BC2B8;
 typedef void Ret801C548C;
-typedef const void *Arg801C548C;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
