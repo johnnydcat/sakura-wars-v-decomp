@@ -9448,7 +9448,7 @@ void fn_80313C60(u32 arg0, u32 arg1) {
 }
 
 void fn_80313CA0(u32 arg0, u32 arg1, u32 arg2) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     struct {
         u8 pad0[2];
         u16 bpSentNot;
