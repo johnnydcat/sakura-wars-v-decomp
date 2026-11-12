@@ -16096,6 +16096,9 @@ return NULL;
 }
 
 #pragma push
+#pragma dont_inline on
+#pragma global_optimizer off
+#pragma opt_common_subs off
 u16 fn_802FDCD0(void *arg0,s32 *arg1){
 u32 fn_802FE7B4(void);
 s32 fn_802FE894(u32);
