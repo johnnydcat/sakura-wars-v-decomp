@@ -3782,7 +3782,7 @@ node=M2C_FIELD(node,void**,4);
 #pragma opt_lifetimes off
 void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f32 farg2) {
     void fn_8038E078(s32, s32, s32, s32, f32);
-    void fn_8038E594(s32, s32, s32, s32);
+    void fn_8038E594(E594Arg, E594Arg, E594Arg, s32);
     M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
     s32 fn_8038E7DC(void *, void *);
     void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
