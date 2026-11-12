@@ -1245,9 +1245,6 @@ static inline s32 AngleFixed8015(s32 degrees) {
     s32 fixed = degrees << 16;
     return fixed / 360;
 }
-static inline s32 AngleFixedSum8015(s32 rot, s32 delta) {
-    return ((rot + delta) << 16) / 360;
-}
 static inline void SetOffsetAngle8015(void *node, s32 base, s32 degrees) {
     s32 angle = AngleFixed8015(degrees);
     M2C_FIELD(node, s32 *, 0xD4) = base + angle;
