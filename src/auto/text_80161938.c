@@ -8801,6 +8801,19 @@ else if(M2C_FIELD(arg0,s32*,0x70)<-limit)M2C_FIELD(arg0,s32*,0x70)=-limit;
 
 #pragma push
 #pragma opt_lifetimes off
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void MoveBounded73AAC(void *self, const QuatA040 *src, Params673B4 *bounds) {
+void fn_803787CC(void*,void*,void*);
+QuatA040 delta=*src;
+M2C_FIELD(self,f32*,0x88)+=delta.x;
+M2C_FIELD(self,f32*,0x8c)+=delta.y;
+M2C_FIELD(self,f32*,0x90)+=delta.z;
+fn_803787CC((u8*)self+0x88,(u8*)self+0x88,bounds);
+}
+#pragma pop
+
 void fn_80173AAC(void *arg0) {
 void fn_80170D1C(void*);
 void fn_80170FD4(void*,s32);
@@ -8843,7 +8856,7 @@ mode=lbl_8056FF40?fn_8037F970(M2C_FIELD(lbl_8056FF40,s32*,0x4c)):0;
 switch(mode){default:axis=lbl_80573258;break;case 1:axis=M2C_FIELD(lbl_8056FFBC,f32*,12420);break;case 2:axis=M2C_FIELD(lbl_8056FFBC,f32*,12436);break;}
 if(M2C_FIELD(entry,s32*,0)==2){
 fn_803A1100(&neg1,entry+0x80);
-fn_803A12B0(&t2,&neg1,lbl_8057326C*axis);delta1=t2;
+fn_803A12B0(&t2,&neg1,lbl_8057326C*axis);delta1=*(QuatA040*)&t2;
 M2C_FIELD(arg0,f32*,0x88)+=delta1.x;
 M2C_FIELD(arg0,f32*,0x8c)+=delta1.y;
 M2C_FIELD(arg0,f32*,0x90)+=delta1.z;
@@ -8861,7 +8874,7 @@ mode=lbl_8056FF40?fn_8037F970(M2C_FIELD(lbl_8056FF40,s32*,0x4c)):0;
 switch(mode){default:axis2=lbl_80573258;break;case 1:axis2=M2C_FIELD(lbl_8056FFBC,f32*,12424);break;case 2:axis2=M2C_FIELD(lbl_8056FFBC,f32*,12440);break;}
 if(M2C_FIELD(entry,s32*,0)==1){
 fn_803A1100(&neg2,entry+0x80);
-fn_803A12B0(&t3,&neg2,lbl_8057326C*axis2);delta2=t3;
+fn_803A12B0(&t3,&neg2,lbl_8057326C*axis2);delta2=*(QuatA040*)&t3;
 M2C_FIELD(arg0,f32*,0x88)+=delta2.x;
 M2C_FIELD(arg0,f32*,0x8c)+=delta2.y;
 M2C_FIELD(arg0,f32*,0x90)+=delta2.z;
