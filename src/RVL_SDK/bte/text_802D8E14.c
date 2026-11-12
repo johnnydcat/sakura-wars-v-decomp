@@ -11887,7 +11887,7 @@ void *fn_802F3ED0(u8 *arg0) {
 }
 #pragma pop
 #pragma push
-#pragma scheduling 603
+#pragma scheduling 7450
 s32 fn_802F40A0(void) {
     extern u8 lbl_804DBFA0[];
     u8 *obj = *(u8 **)(lbl_804DBFA0 + 0x7BC);
@@ -12509,20 +12509,20 @@ h=M2C_FIELD(arg0,u16*,0x16);
 *p++=0;
 *p++=0;
 if(arg1[2]) {
-*p++=1;
-*p++=2;
+BtePutTypeLen(p,1,2);
+p+=2;
 *p++=M2C_FIELD(arg1,u16*,4);
 *p++=M2C_FIELD(arg1,u16*,4)>>8;
 }
 if(arg1[0x20]) {
-*p++=2;
-*p++=2;
+BtePutTypeLen(p,2,2);
+p+=2;
 *p++=M2C_FIELD(arg1,u16*,0x22);
 *p++=M2C_FIELD(arg1,u16*,0x22)>>8;
 }
 if(arg1[6]) {
-*p++=3;
-*p++=0x16;
+BtePutTypeLen(p,3,0x16);
+p+=2;
 *p++=arg1[8];
 *p++=arg1[9];
 *p++=M2C_FIELD(arg1,u32*,0xC);
@@ -12547,8 +12547,8 @@ if(arg1[6]) {
 *p++=M2C_FIELD(arg1,u32*,0x1C)>>24;
 }
 if(arg1[0x24]) {
-*p++=4;
-*p++=9;
+BtePutTypeLen(p,4,9);
+p+=2;
 *p++=arg1[0x26];
 *p++=arg1[0x27];
 *p++=arg1[0x28];
