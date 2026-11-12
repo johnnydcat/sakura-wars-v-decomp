@@ -41,6 +41,7 @@ typedef struct CriFsSlotD7BC { void *obj; void *handle; } CriFsSlotD7BC;
 typedef struct CriFsTableD7BC { u8 pad0[0x10]; CriFsSlotD7BC slots[40]; } CriFsTableD7BC;
 typedef struct CriZeroSub559F8 { s64 pre[17]; s64 arr[62]; } CriZeroSub559F8;
 typedef struct CriZeroObj559F8 { s64 first[17]; CriZeroSub559F8 sub; } CriZeroObj559F8;
+typedef struct CriPtr559F8 { s64 *p; } CriPtr559F8;
 void __dcbi(void *, unsigned int);
 void __dcbz_l(void *, unsigned int);
 typedef struct Fn8023FF6CQuad { s32 x, y, z, w; } Fn8023FF6CQuad;
@@ -5393,9 +5394,9 @@ s32 fn_80230164(s32 arg0, s32 arg1, s32 arg2) {
     fn_80240420(M2C_FIELD(p, void **, 0x94), M2C_FIELD(p, s32 *, 8));
     fn_802371DC();
     M2C_FIELD(p, s32 *, 0x38) = lbl_80453660[0];
+    u.words[0] = 0x43300000;
     M2C_FIELD(p, s16 *, 0x3C) = M2C_FIELD(p, s32 *, 0x24) / 2048;
     u.words[1] = M2C_FIELD(p, s16 *, 0x3C) ^ 0x80000000;
-    u.words[0] = 0x43300000;
     M2C_FIELD(p, s16 *, 0x3E) = *(const f32 *) lbl_803CB460 * (u.d - lbl_803CB468[0]);
     M2C_FIELD(p, s16 *, 0x40) = 0;
     for (i = 0; i < arg0; i++) {
@@ -25047,16 +25048,16 @@ void fn_8025A3C4(s32 *arg0) {
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 void fn_8025A3F0(void *arg0) {
+    typedef struct { u32 a, b; } Pair;
     u32 *dst;
     u8 *p;
     u8 *q;
     u32 stride;
-    u32 align;
+    s32 i;
 
     p = M2C_FIELD(arg0, u8 **, 0x24);
     __dcbt(p, 0);
-    align = (u32)p & 7;
-    switch (align) {
+    switch ((u32)p & 7) {
     case 0: {
         f64 v1, v2, v3, v4, v5, v6, v7;
         stride = M2C_FIELD(arg0, u32 *, 0x20);
@@ -25107,41 +25108,281 @@ void fn_8025A3F0(void *arg0) {
         u16 *qh = (u16 *)p;
         stride = M2C_FIELD(arg0, u32 *, 0x20);
         dst = M2C_FIELD(arg0, u32 **, 0x18);
-        { u32 m = *(u32 *)(qh + 1); u32 hi = qh[0], lo = qh[3]; dst[0] = (hi << 16) | (m >> 16); dst[1] = (m << 16) | lo; qh += stride / 2; }
-        { u32 m = *(u32 *)(qh + 1); u32 hi = qh[0], lo = qh[3]; dst[2] = (hi << 16) | (m >> 16); dst[3] = (m << 16) | lo; qh += stride / 2; }
-        { u32 m = *(u32 *)(qh + 1); u32 hi = qh[0], lo = qh[3]; dst[4] = (hi << 16) | (m >> 16); dst[5] = (m << 16) | lo; qh += stride / 2; }
-        { u32 m = *(u32 *)(qh + 1); u32 hi = qh[0], lo = qh[3]; dst[6] = (hi << 16) | (m >> 16); dst[7] = (m << 16) | lo; qh += stride / 2; }
-        { u32 m = *(u32 *)(qh + 1); u32 hi = qh[0], lo = qh[3]; dst[8] = (hi << 16) | (m >> 16); dst[9] = (m << 16) | lo; qh += stride / 2; }
-        { u32 m = *(u32 *)(qh + 1); u32 hi = qh[0], lo = qh[3]; dst[10] = (hi << 16) | (m >> 16); dst[11] = (m << 16) | lo; qh += stride / 2; }
-        { u32 m = *(u32 *)(qh + 1); u32 hi = qh[0], lo = qh[3]; dst[12] = (hi << 16) | (m >> 16); dst[13] = (m << 16) | lo; qh += stride / 2; }
-        { u32 m = *(u32 *)(qh + 1); u32 hi = qh[0], lo = qh[3]; dst[14] = (hi << 16) | (m >> 16); dst[15] = (m << 16) | lo; }
+        {
+
+            u32 m = *(u32 *)(qh + 1);
+            u32 hi = qh[0], lo = qh[3];
+            dst[0] = (hi << 16) | (m >> 16);
+            dst[1] = (m << 16) | lo;
+            qh += stride / 2;
+
+        }
+        {
+
+            u32 m = *(u32 *)(qh + 1);
+            u32 hi = qh[0], lo = qh[3];
+            dst[2] = (hi << 16) | (m >> 16);
+            dst[3] = (m << 16) | lo;
+            qh += stride / 2;
+
+        }
+        {
+
+            u32 m = *(u32 *)(qh + 1);
+            u32 hi = qh[0], lo = qh[3];
+            dst[4] = (hi << 16) | (m >> 16);
+            dst[5] = (m << 16) | lo;
+            qh += stride / 2;
+
+        }
+        {
+
+            u32 m = *(u32 *)(qh + 1);
+            u32 hi = qh[0], lo = qh[3];
+            dst[6] = (hi << 16) | (m >> 16);
+            dst[7] = (m << 16) | lo;
+            qh += stride / 2;
+
+        }
+        {
+
+            u32 m = *(u32 *)(qh + 1);
+            u32 hi = qh[0], lo = qh[3];
+            dst[8] = (hi << 16) | (m >> 16);
+            dst[9] = (m << 16) | lo;
+            qh += stride / 2;
+
+        }
+        {
+
+            u32 m = *(u32 *)(qh + 1);
+            u32 hi = qh[0], lo = qh[3];
+            dst[10] = (hi << 16) | (m >> 16);
+            dst[11] = (m << 16) | lo;
+            qh += stride / 2;
+
+        }
+        {
+
+            u32 m = *(u32 *)(qh + 1);
+            u32 hi = qh[0], lo = qh[3];
+            dst[12] = (hi << 16) | (m >> 16);
+            dst[13] = (m << 16) | lo;
+            qh += stride / 2;
+
+        }
+        {
+
+            u32 m = *(u32 *)(qh + 1);
+            u32 hi = qh[0], lo = qh[3];
+            dst[14] = (hi << 16) | (m >> 16);
+            dst[15] = (m << 16) | lo;
+            qh += stride / 2;
+
+        }
         break;
     }
     case 1:
     case 5:
         stride = M2C_FIELD(arg0, u32 *, 0x20);
         dst = M2C_FIELD(arg0, u32 **, 0x18);
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 3); lo = p[7]; hi = *(u32 *)(p - 1); dst[0] = (hi << 8) | (m >> 24); dst[1] = (m << 8) | lo; p += stride; }
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 3); lo = p[7]; hi = *(u32 *)(p - 1); dst[2] = (hi << 8) | (m >> 24); dst[3] = (m << 8) | lo; p += stride; }
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 3); lo = p[7]; hi = *(u32 *)(p - 1); dst[4] = (hi << 8) | (m >> 24); dst[5] = (m << 8) | lo; p += stride; }
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 3); lo = p[7]; hi = *(u32 *)(p - 1); dst[6] = (hi << 8) | (m >> 24); dst[7] = (m << 8) | lo; p += stride; }
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 3); lo = p[7]; hi = *(u32 *)(p - 1); dst[8] = (hi << 8) | (m >> 24); dst[9] = (m << 8) | lo; p += stride; }
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 3); lo = p[7]; hi = *(u32 *)(p - 1); dst[10] = (hi << 8) | (m >> 24); dst[11] = (m << 8) | lo; p += stride; }
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 3); lo = p[7]; hi = *(u32 *)(p - 1); dst[12] = (hi << 8) | (m >> 24); dst[13] = (m << 8) | lo; p += stride; }
-        { u32 m, hi, lo; m = *(u32 *)(p + 3); lo = p[7]; hi = *(u32 *)(p - 1); dst[14] = (hi << 8) | (m >> 24); dst[15] = (m << 8) | lo; }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 3);
+            lo = p[7];
+            hi = *(u32 *)(p - 1);
+            dst[0] = (hi << 8) | (m >> 24);
+            dst[1] = (m << 8) | lo;
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 3);
+            lo = p[7];
+            hi = *(u32 *)(p - 1);
+            dst[2] = (hi << 8) | (m >> 24);
+            dst[3] = (m << 8) | lo;
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 3);
+            lo = p[7];
+            hi = *(u32 *)(p - 1);
+            dst[4] = (hi << 8) | (m >> 24);
+            dst[5] = (m << 8) | lo;
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 3);
+            lo = p[7];
+            hi = *(u32 *)(p - 1);
+            dst[6] = (hi << 8) | (m >> 24);
+            dst[7] = (m << 8) | lo;
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 3);
+            lo = p[7];
+            hi = *(u32 *)(p - 1);
+            dst[8] = (hi << 8) | (m >> 24);
+            dst[9] = (m << 8) | lo;
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 3);
+            lo = p[7];
+            hi = *(u32 *)(p - 1);
+            dst[10] = (hi << 8) | (m >> 24);
+            dst[11] = (m << 8) | lo;
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 3);
+            lo = p[7];
+            hi = *(u32 *)(p - 1);
+            dst[12] = (hi << 8) | (m >> 24);
+            dst[13] = (m << 8) | lo;
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            if (0) __dcbt(p, stride);
+            m = *(u32 *)(p + 3);
+            lo = p[7];
+            hi = *(u32 *)(p - 1);
+            dst[14] = (hi << 8) | (m >> 24);
+            dst[15] = (m << 8) | lo;
+            p += stride;
+
+        }
         break;
     case 3:
     case 7:
         stride = M2C_FIELD(arg0, u32 *, 0x20);
         dst = M2C_FIELD(arg0, u32 **, 0x18);
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 1); lo = *(u32 *)(p + 5); hi = *(u32 *)(p - 3); dst[0] = (hi << 24) | (m >> 8); dst[1] = (m << 24) | (lo >> 8); p += stride; }
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 1); lo = *(u32 *)(p + 5); hi = *(u32 *)(p - 3); dst[2] = (hi << 24) | (m >> 8); dst[3] = (m << 24) | (lo >> 8); p += stride; }
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 1); lo = *(u32 *)(p + 5); hi = *(u32 *)(p - 3); dst[4] = (hi << 24) | (m >> 8); dst[5] = (m << 24) | (lo >> 8); p += stride; }
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 1); lo = *(u32 *)(p + 5); hi = *(u32 *)(p - 3); dst[6] = (hi << 24) | (m >> 8); dst[7] = (m << 24) | (lo >> 8); p += stride; }
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 1); lo = *(u32 *)(p + 5); hi = *(u32 *)(p - 3); dst[8] = (hi << 24) | (m >> 8); dst[9] = (m << 24) | (lo >> 8); p += stride; }
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 1); lo = *(u32 *)(p + 5); hi = *(u32 *)(p - 3); dst[10] = (hi << 24) | (m >> 8); dst[11] = (m << 24) | (lo >> 8); p += stride; }
-        { u32 m, hi, lo; __dcbt(p, stride); m = *(u32 *)(p + 1); lo = *(u32 *)(p + 5); hi = *(u32 *)(p - 3); dst[12] = (hi << 24) | (m >> 8); dst[13] = (m << 24) | (lo >> 8); p += stride; }
-        { u32 m, hi, lo; m = *(u32 *)(p + 1); lo = *(u32 *)(p + 5); hi = *(u32 *)(p - 3); dst[14] = (hi << 24) | (m >> 8); dst[15] = (m << 24) | (lo >> 8); }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 1);
+            lo = *(u32 *)(p + 5);
+            hi = *(u32 *)(p - 3);
+            dst[0] = (hi << 24) | (m >> 8);
+            dst[1] = (m << 24) | (lo >> 8);
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 1);
+            lo = *(u32 *)(p + 5);
+            hi = *(u32 *)(p - 3);
+            dst[2] = (hi << 24) | (m >> 8);
+            dst[3] = (m << 24) | (lo >> 8);
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 1);
+            lo = *(u32 *)(p + 5);
+            hi = *(u32 *)(p - 3);
+            dst[4] = (hi << 24) | (m >> 8);
+            dst[5] = (m << 24) | (lo >> 8);
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 1);
+            lo = *(u32 *)(p + 5);
+            hi = *(u32 *)(p - 3);
+            dst[6] = (hi << 24) | (m >> 8);
+            dst[7] = (m << 24) | (lo >> 8);
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 1);
+            lo = *(u32 *)(p + 5);
+            hi = *(u32 *)(p - 3);
+            dst[8] = (hi << 24) | (m >> 8);
+            dst[9] = (m << 24) | (lo >> 8);
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 1);
+            lo = *(u32 *)(p + 5);
+            hi = *(u32 *)(p - 3);
+            dst[10] = (hi << 24) | (m >> 8);
+            dst[11] = (m << 24) | (lo >> 8);
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            __dcbt(p, stride);
+            m = *(u32 *)(p + 1);
+            lo = *(u32 *)(p + 5);
+            hi = *(u32 *)(p - 3);
+            dst[12] = (hi << 24) | (m >> 8);
+            dst[13] = (m << 24) | (lo >> 8);
+            p += stride;
+
+        }
+        {
+
+            u32 m, hi, lo;
+            if (0) __dcbt(p, stride);
+            m = *(u32 *)(p + 1);
+            lo = *(u32 *)(p + 5);
+            hi = *(u32 *)(p - 3);
+            dst[14] = (hi << 24) | (m >> 8);
+            dst[15] = (m << 24) | (lo >> 8);
+            p += stride;
+
+        }
         break;
     }
 }
@@ -26864,7 +27105,7 @@ void fn_80260324(void *arg0) {
 case 0:
 for(i=0;i<16;i++){
 __dcbt(p,stride);
-a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);e=M2C_FIELD(p,u8*,16);
+e=M2C_FIELD(p,u8*,16);a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);
 x0=a;
 y0=(a<<8)|(b>>24);
 x1=b;
@@ -26884,7 +27125,7 @@ case 1:
 p-=1;
 for(i=0;i<16;i++){
 __dcbt(p,stride);
-a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);e=M2C_FIELD(p,u32*,16);
+e=M2C_FIELD(p,u32*,16);a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);
 x0=(a<<8)|(b>>24);
 y0=(a<<16)|(b>>16);
 x1=(b<<8)|(c>>24);
@@ -26904,7 +27145,7 @@ case 2:
 p-=2;
 for(i=0;i<16;i++){
 __dcbt(p,stride);
-a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);e=M2C_FIELD(p,u32*,16);
+e=M2C_FIELD(p,u32*,16);a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);
 x0=(a<<16)|(b>>16);
 y0=(a<<24)|(b>>8);
 x1=(b<<16)|(c>>16);
@@ -26924,7 +27165,7 @@ case 3:
 p-=3;
 for(i=0;i<16;i++){
 __dcbt(p,stride);
-a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);e=M2C_FIELD(p,u32*,16);
+e=M2C_FIELD(p,u32*,16);a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);
 x0=(a<<24)|(b>>8);
 y0=b;
 x1=(b<<24)|(c>>8);
@@ -35092,8 +35333,8 @@ static inline s32 FrameSize_80277C5C(s32 w, s32 h) {
 }
 
 
-#pragma use_lmw_stmw on
 #pragma push
+#pragma use_lmw_stmw on
 #pragma dont_inline off
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     typedef struct {
@@ -35103,19 +35344,24 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     } Dec;
     s32 fn_80272BE8(s32, s32);
     void fn_80279650(u8 *, s32 *, s32);
-    Dec *self = arg0;
-    u8 *ctx = self->ctx;
+    Dec *self;
+    u8 *ctx;
     s32 *dim = arg1;
     s32 sizeA, sizeB;
     s32 W, H;
+    struct DimValue {s32 v;} width,height;
     s32 count, buf, total, n, i, m;
     void *out;
 
+    self = arg0;
+    ctx = (u8 *)arg0 + 0x27f8;
     sizeA = FrameSizeRaw_80277C5C(self->w, self->h);
     sizeB = FrameSizeRaw_80277C5C(dim[0], dim[1]);
     W = (dim[0] + 15) / 16 * 16;
     H = (dim[1] + 15) / 16 * 16;
     count = self->count;
+    out = self->out;
+    width=*(struct DimValue*)&W; height=*(struct DimValue*)&H;
     if (sizeB * 2 > sizeA * 2) {
         return fn_80272BE8((s32)self, 0xFF000F17);
     }
@@ -35139,17 +35385,17 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
             self->bufs[i] = buf + i * sizeB;
         }
     }
-    out = self->out;
-    M2C_FIELD(out, s16 *, 0xD6) = (W + 31) / 32 * 32;
-    M2C_FIELD(out, s16 *, 0xD4) = (W / 2 + 31) / 32 * 32;
+
+    M2C_FIELD(out, s16 *, 0xD6) = (width.v + 31) / 32 * 32;
+    M2C_FIELD(out, s16 *, 0xD4) = (width.v / 2 + 31) / 32 * 32;
     M2C_FIELD(out, s32 *, 0xD0) = self->cur[0];
-    M2C_FIELD(out, s32 *, 0xC8) = M2C_FIELD(out, s32 *, 0xD0) + H * ((W + 31) / 32 * 32);
-    M2C_FIELD(out, s32 *, 0xCC) = M2C_FIELD(out, s32 *, 0xC8) + (H / 2) * ((W / 2 + 31) / 32 * 32);
-    M2C_FIELD(out, s16 *, 0xE6) = (W + 31) / 32 * 32;
-    M2C_FIELD(out, s16 *, 0xE4) = (W / 2 + 31) / 32 * 32;
+    M2C_FIELD(out, s32 *, 0xC8) = M2C_FIELD(out, s32 *, 0xD0) + height.v * ((width.v + 31) / 32 * 32);
+    M2C_FIELD(out, s32 *, 0xCC) = M2C_FIELD(out, s32 *, 0xC8) + (height.v / 2) * ((width.v / 2 + 31) / 32 * 32);
+    M2C_FIELD(out, s16 *, 0xE6) = (width.v + 31) / 32 * 32;
+    M2C_FIELD(out, s16 *, 0xE4) = (width.v / 2 + 31) / 32 * 32;
     M2C_FIELD(out, s32 *, 0xE0) = self->cur[1];
-    M2C_FIELD(out, s32 *, 0xD8) = M2C_FIELD(out, s32 *, 0xE0) + H * ((W + 31) / 32 * 32);
-    M2C_FIELD(out, s32 *, 0xDC) = M2C_FIELD(out, s32 *, 0xD8) + (H / 2) * ((W / 2 + 31) / 32 * 32);
+    M2C_FIELD(out, s32 *, 0xD8) = M2C_FIELD(out, s32 *, 0xE0) + height.v * ((width.v + 31) / 32 * 32);
+    M2C_FIELD(out, s32 *, 0xDC) = M2C_FIELD(out, s32 *, 0xD8) + (height.v / 2) * ((width.v / 2 + 31) / 32 * 32);
     if (self->mode == 3) {
         m = 14;
         if (n < 14) {
@@ -35169,7 +35415,6 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 #pragma pop
-#pragma use_lmw_stmw reset
 
 typedef struct Fn80278088View { u8 pad0[0xE58]; s32 tm[11]; u8 pad1[0x2C]; s32 busy[1]; } Fn80278088View;
 #pragma push
@@ -38612,7 +38857,7 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
-    struct CriSlot8027E92C { void *p; };
+    s32 *grp = (s32 *) ((u8 *) arg1 + 0x280);
 
     M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
     M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
@@ -38780,7 +39025,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x274) = 0;
     M2C_FIELD(arg1, s32 *, 0x278) = 0;
     M2C_FIELD(arg1, s32 *, 0x27C) = 0;
-    ((struct CriSlot8027E92C *) ((u8 *) arg1 + 0x2AC))->p = NULL;
+    grp[11] = 0;
     M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
     M2C_FIELD(arg1, s32 *, 0x2EC) = 0;
@@ -38805,7 +39050,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    *(struct CriSlot8027E92C *) ((u8 *) arg1 + 0x2D8) = *(struct CriSlot8027E92C *) ((u8 *) arg1 + 0x2AC);
+    M2C_FIELD(arg1, s32 *, 0x2D8) = M2C_FIELD(arg1, s32 *, 0x2AC);
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;
