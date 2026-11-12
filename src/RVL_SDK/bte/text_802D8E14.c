@@ -14883,7 +14883,7 @@ fn_802F7AE0(arg0,p[0xd],(s32)&params,0);
 #pragma push
 #pragma global_optimizer on
 #pragma optimization_level 4
-#pragma scheduling 750
+#pragma scheduling 603
 #pragma opt_propagation on
 void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
     void *fn_802F88B0(s32,u32);
@@ -15224,8 +15224,7 @@ if(M2C_FIELD(arg0,u8*,0x6D)) enabled=0;
 flag=(enabled<<1)&0xFE;
 buffer=fn_802D5BC0(2);
 if(buffer) {
-M2C_FIELD(buffer,u16*,4)=9;
-control=(arg2 ? 0x10 : 0)|0xF;
+M2C_FIELD(buffer,u16*,4)=9,control=(arg2 ? 0x10 : 0)|0xF;
 p=(u8*)buffer+0x11;
 p[0]=(flag|1)|((arg1<<2)&0x3FC);
 p[1]=control;
