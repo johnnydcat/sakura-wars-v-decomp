@@ -36790,7 +36790,6 @@ done:
 
 #pragma push
 #pragma opt_propagation off
-#pragma global_optimizer off
 void fn_800CFB4C(void *arg0) {
     typedef struct { s32 a, b, c; } Tri800CFB4C;
     s32 fn_800160C8(void);
