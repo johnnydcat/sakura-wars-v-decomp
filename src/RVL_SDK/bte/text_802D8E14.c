@@ -1647,7 +1647,7 @@ void fn_802DAEB4(void *arg0) {
  } else fn_802D92FC((s32)(lbl_804D8B74+0x54));
 }
 
-#pragma scheduling on
+#pragma scheduling 750
 void fn_802DAEF0(s32 arg0) {
  void fn_802DB2F0(u8 *); void fn_802DB35C(u8 *);
  s32 fn_802E029C(void *, void (*)(u8 *)); s32 fn_802E03D8(void *, void (*)(u8 *));
@@ -7822,7 +7822,7 @@ p=req.data; memset(p,0,0xFA); req.data[0]=15; req.data[1]=1; ((u8*)req.data)[8]=
 if(fn_802FDCD0(p,&handle)!=0){handle=0;return 0;}
 }
 fn_802FED40(handle,5,1,&mode); cfg[0]=0;cfg[1]=1;
-((void (*)(s32,s32,s32,s32,void *))fn_802FE9A8)(handle,(u16)(cfg[0] + 0x8001),1,2,cfg);
+((void (*)(s32,s32,s32,s32,void *))fn_802FE9A8)(handle,(u16)(0x8001 + cfg[0]),1,2,cfg);
 return 1;
 }
 #pragma pop
@@ -10278,7 +10278,7 @@ return 0;
 #pragma scheduling reset
 
 #pragma push
-#pragma dont_inline on
+#pragma scheduling 750
 u32 fn_802F0FBC(u32 arg0) {
     u16 fn_802F1310(s32, void *);
     extern u8 lbl_8041D36C[];
@@ -10286,7 +10286,7 @@ u32 fn_802F0FBC(u32 arg0) {
     u8 *base = lbl_804DBB98;
     u8 *p = base + arg0 * 0x34;
     u16 handle;
-    u8 one = 1;
+    u32 one = 1;
     u32 idx;
     if (p[0x10] != 0) return 9;
     M2C_FIELD(p, u16 *, 0x14) = 0;
