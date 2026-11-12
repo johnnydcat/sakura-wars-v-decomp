@@ -3088,10 +3088,14 @@ typedef struct GammaMsg {
 static inline void SendGammaTable(const u8 *table) {
     void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(u8, u8 *, s32);
-    GammaMsg msg;
-    msg.id = 0x40;
-    msg.table = *(const GammaTable *)table;
-    fn_802BCF60(0xE0, (u8 *)&msg, sizeof(msg));
+    u8 buf[0x1B];
+    s32 i;
+
+    for (i = 1; i < 0x1B; i++) {
+        buf[i] = table[i - 1];
+    }
+    buf[0] = 0x40;
+    fn_802BCF60(0xE0, buf, 0x1B);
     fn_802BCB80(2);
 }
 
