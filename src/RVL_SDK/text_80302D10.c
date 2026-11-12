@@ -2244,7 +2244,7 @@ extern void (*lbl_80570520)(s32,void*);
 u8 *base=__DVDTicketViewBuffer_804E1200;M2C_UNK initial; s32 *entry; s16 i;
 initial=OSDisableInterrupts();
 if(lbl_805704A0==0)M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
-else {u8 *error=__ErrorInfo;u32 index=lbl_805704A0-1;error+=index*20;M2C_FIELD(error,u32*,0x28)=arg0;}
+else {struct {u8 *p;} error; struct {u32 value;} index; error.p=__ErrorInfo; index.value=lbl_805704A0-1; error.p+=index.value*20; M2C_FIELD(error.p,u32*,0x28)=arg0;}
 OSRestoreInterrupts(initial);
 if(arg0==16){fn_80309DF0(0x1234568,(void(*)(s32,s32))fn_80304B20);return;}
 if(arg0==32){fn_80309DF0(0x1234569,(void(*)(s32,s32))fn_80304B20);return;}
@@ -3000,7 +3000,6 @@ void fn_80307570(void *arg0) {
     u32 state, size;
     struct { s32 value; } a2;
 s32 a1;
-u32 logState;
     u8 *info;
     s32 level;
     u8 *base;
@@ -3037,7 +3036,6 @@ u32 logState;
     case 40:
     case 41:
     case 42:
-        logState=state;
         a2.value = M2C_FIELD(arg0, s32 *, 0x14);
         a1 = M2C_FIELD(arg0, s32 *, 0x10);
         level = OSDisableInterrupts();
@@ -3045,7 +3043,7 @@ u32 logState;
             lbl_805704A0 = 0;
         }
         info = __ErrorInfo;
-        M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = logState;
+        M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = state;
         M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = a1;
         M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = a2.value;
         tick = OSGetTick();
@@ -3219,10 +3217,8 @@ static inline BOOL IsImmCommand_80307B20(u32 cmd) {
     if (cmd == lbl_804205B0[2]) return TRUE;
     return FALSE;
 }
-#pragma global_optimizer off
-
-#pragma global_optimizer off
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma opt_branch off
 void fn_80307B20(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -8620,15 +8616,13 @@ void fn_803125F0(void) {
     u32 cols;
     u32 tex;
     u8 *gx;
-    u8 cmd;
 
     *(volatile u8 *) 0xCC008000 = 8;
     gx = (u8 *) __GXData;
     *(volatile u8 *) 0xCC008000 = 0x50;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x14);
     *(volatile u8 *) 0xCC008000 = 8;
-    cmd = 0x60;
-    *(volatile u8 *) 0xCC008000 = cmd;
+    *(volatile u8 *) 0xCC008000 = 0x60;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x18);
     if (M2C_FIELD(gx, u8 *, 0x525) != 0) {
         nrm = 2;
@@ -10589,7 +10583,6 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     extern void *__GXData;
     void *gx;
     u32 reg;
-    struct { u32 v; } id;
 
     reg = 0;
     reg = __rlwimi(reg, arg1, 0, 30, 31);
@@ -10601,8 +10594,7 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     reg = __rlwimi(reg, arg6, 16, 13, 15);
     reg = __rlwimi(reg, arg8, 19, 12, 12);
     reg = __rlwimi(reg, arg7, 20, 11, 11);
-    id.v = arg0 + 0x10;
-    reg = __rlwimi(reg, id.v, 24, 0, 7);
+    reg = __rlwimi(reg, arg0 + 0x10, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
@@ -10614,9 +10606,7 @@ void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2) {
     extern void *__GXData;
     extern const f32 lbl_80575458;
     s32 mtx[6];
-    u32 reg3;
-    u32 reg2;
-    u32 reg1;
+    u32 reg;
     u32 id;
 
     switch (arg0) {
@@ -10643,33 +10633,33 @@ void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2) {
     mtx[0] = (s32) (lbl_80575458 * arg1[0]) & 0x7FF;
     mtx[1] = (s32) (lbl_80575458 * arg1[3]) & 0x7FF;
     arg2 += 0x11;
-    reg1 = 0;
-    reg1 = __rlwimi(reg1, mtx[0], 0, 21, 31);
-    reg1 = __rlwimi(reg1, mtx[1], 11, 10, 20);
-    reg1 = __rlwimi(reg1, arg2 & 3, 22, 8, 9);
-    reg1 = __rlwimi(reg1, id * 3 + 6, 24, 0, 7);
+    reg = 0;
+    reg = __rlwimi(reg, mtx[0], 0, 21, 31);
+    reg = __rlwimi(reg, mtx[1], 11, 10, 20);
+    reg = __rlwimi(reg, arg2 & 3, 22, 8, 9);
+    reg = __rlwimi(reg, id * 3 + 6, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
+    *(volatile u32 *) 0xCC008000 = reg;
 
     mtx[2] = (s32) (lbl_80575458 * arg1[1]) & 0x7FF;
     mtx[3] = (s32) (lbl_80575458 * arg1[4]) & 0x7FF;
-    reg2 = 0;
-    reg2 = __rlwimi(reg2, mtx[2], 0, 21, 31);
-    reg2 = __rlwimi(reg2, mtx[3], 11, 10, 20);
-    reg2 = __rlwimi(reg2, (arg2 >> 2) & 3, 22, 8, 9);
-    reg2 = __rlwimi(reg2, id * 3 + 7, 24, 0, 7);
+    reg = 0;
+    reg = __rlwimi(reg, mtx[2], 0, 21, 31);
+    reg = __rlwimi(reg, mtx[3], 11, 10, 20);
+    reg = __rlwimi(reg, (arg2 >> 2) & 3, 22, 8, 9);
+    reg = __rlwimi(reg, id * 3 + 7, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg2;
+    *(volatile u32 *) 0xCC008000 = reg;
 
     mtx[4] = (s32) (lbl_80575458 * arg1[2]) & 0x7FF;
     mtx[5] = (s32) (lbl_80575458 * arg1[5]) & 0x7FF;
-    reg3 = 0;
-    reg3 = __rlwimi(reg3, mtx[4], 0, 21, 31);
-    reg3 = __rlwimi(reg3, mtx[5], 11, 10, 20);
-    reg3 = __rlwimi(reg3, (arg2 >> 4) & 3, 22, 8, 9);
-    reg3 = __rlwimi(reg3, id * 3 + 8, 24, 0, 7);
+    reg = 0;
+    reg = __rlwimi(reg, mtx[4], 0, 21, 31);
+    reg = __rlwimi(reg, mtx[5], 11, 10, 20);
+    reg = __rlwimi(reg, (arg2 >> 4) & 3, 22, 8, 9);
+    reg = __rlwimi(reg, id * 3 + 8, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg3;
+    *(volatile u32 *) 0xCC008000 = reg;
 
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
