@@ -7022,7 +7022,7 @@ fn_802EBF38(p+0x27B4);
 
 #pragma always_inline on
 #pragma dont_inline off
-#pragma auto_inline on
+#pragma auto_inline off
 #pragma scheduling off
 void fn_802E8774(u8 *arg0) {
 s32 fn_802ED2AC(u8);
@@ -8582,15 +8582,16 @@ s32 fn_802EC3E0(u32 a) {
 #pragma opt_lifetimes off
 s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- u8 b0=0x28,b1=4,b2=17;
+ s32 hi0,hi3,hi4;
  u8 *p=fn_802D5BC0(2);
  if(!p) return 0;
+ hi0=arg0>>8;hi3=arg3>>8;hi4=arg4>>8;
  M2C_FIELD(p,u16 *,2)=20;M2C_FIELD(p,u16 *,4)=0;
- p[8]=b0;p[9]=b1;p[10]=b2;
- p[11]=arg0;p[12]=arg0>>8;
+ p[8]=0x28;p[9]=4;p[10]=17;
+ p[11]=arg0;p[12]=hi0;
  p[13]=arg1;p[14]=arg1>>8;p[15]=arg1>>16;p[16]=arg1>>24;
  p[17]=arg2;p[18]=arg2>>8;p[19]=arg2>>16;p[20]=arg2>>24;
- p[21]=arg3;p[22]=arg3>>8;p[23]=arg4;p[24]=arg4>>8;
+ p[21]=arg3;p[22]=hi3;p[23]=arg4;p[24]=hi4;
  p[25]=arg5;p[26]=arg6;p[27]=arg6>>8;
  fn_802E96E8(p);return 1;
 }
