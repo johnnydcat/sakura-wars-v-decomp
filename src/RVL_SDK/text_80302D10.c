@@ -8967,7 +8967,7 @@ default: M2C_FIELD(gx,u32*,0x84)=__rlwimi(M2C_FIELD(gx,u32*,0x84),matrix,18,8,13
 }
 
 M2C_UNK fn_80312EA0(M2C_UNK arg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx = __GXData;
 
     M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0, 0, 28, 31);
