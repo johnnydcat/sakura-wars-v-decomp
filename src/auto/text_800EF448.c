@@ -39832,7 +39832,6 @@ if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0x0ed00000)==0x0ed0
 else delta=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x38)+=delta;
 }
-#pragma opt_lifetimes reset
 #pragma pop
 
 #pragma dont_inline off
