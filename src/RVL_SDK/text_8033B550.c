@@ -1,9 +1,9 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
-char s_message_804EDC40[0x100];
-char s_rBuf_804EDD40[0x100];
-char s_wBuf_804EDE40[0x100];
+static char s_message_804EDC40[0x100];
+static char s_rBuf_804EDD40[0x100];
+static char s_wBuf_804EDE40[0x100];
 u8 lbl_804E8200[0x15E0];
 u8 lbl_804E97E0[0x30];
 f64 lbl_804E9810[4];
@@ -10566,7 +10566,7 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
 
 void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
  s32 fn_8034FEF0(const u8*,s32,s32,s32,s32*);
- u32 glyph[72]; u32 tile; s32 advance; register s32 rowOffset; u8 *dst; s32 x; u32 row;
+ u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row;
  nextLine:
  if(height-24<top) return;
  x=left;dst=buffer+2*(left+top*width);
@@ -11155,7 +11155,7 @@ s32 pixel;
 s32 sourceOffset;
 s32 mask;
 sx=xbase+x; dx=arg2+x;
-dst=(u8*)(destRow+(dx/8)*32+destY);
+dst=(u8*)(((dx/8)*32)+destRow+destY);
 offset=(dx%8)/2;
 sourceOffset=(s32)((font->sheetWidth*4)&~31)/2*sourceRow;
 sourceOffset+=(sx/8)*16;
