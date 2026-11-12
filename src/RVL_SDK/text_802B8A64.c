@@ -543,8 +543,8 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma force_active on
 #pragma pool_data on
 u8 lbl_804AA480[1872]={0};
-static u8 lbl_804AABD0[264]={0};
-static u8 lbl_804AACD8[96]={0};
+u8 lbl_804AABD0[264]={0};
+u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
 static u8 lbl_804AB1A0[160]={0};
 static s32 lbl_804AB240[16]={0};
@@ -6807,9 +6807,7 @@ M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-u32 h=arg1[1];
-h=__rlwimi(h,arg1[2],8,16,23);
-M2C_FIELD(arg2,u16*,0)=h&0x9F1F;
+M2C_FIELD(arg2,u16*,0)=__rlwimi(arg1[1],arg1[2],8,16,23)&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
@@ -8141,13 +8139,14 @@ void fn_802CE760(s32 arg0, s32 arg1) {
     fn_8034C680(arg0, arg1, 0, 0, fn_802CE410, lbl_804AB3E0 + 0x1000);
 }
 
+#pragma push
 #pragma opt_propagation off
+#pragma opt_common_subs off
 s32 fn_802CE780(void) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
  M2C_UNK memset(void *,s32,s32);
- extern u8 lbl_804AA480[1872];
- u8 *p; void *q; s32 offset; u8 *base=(u8 *)&lbl_804AA480; s32 i; s32 level;
+ u8 *p; void *q; s32 offset; u8 *base=lbl_804AA480; s32 i; s32 level;
  if(base[0xE]==0) {
  for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
@@ -8170,7 +8169,7 @@ s32 fn_802CE780(void) {
  }
  return 2;
 }
-#pragma opt_propagation reset
+#pragma pop
 void fn_802CE890(void) {
     void fn_802D33E0(s32, ...);
     void fn_8034B0C0(void *);
