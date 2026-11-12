@@ -9070,7 +9070,7 @@ while((s64)OSGetTime()-start<=5){}
 }
 
 void fn_80313160(void){
-extern void *__GXData;
+extern GXDataPointer __GXData;
 extern volatile u16 *__memReg;
 u64 OSGetTime(void);
 u8 fn_80312050(void);
