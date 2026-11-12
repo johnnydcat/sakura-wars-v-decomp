@@ -3623,8 +3623,7 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#pragma opt_common_subs off
-static inline void *ZeroPtr802A00A0(s32 v) { return (void *)v; }
+#pragma opt_common_subs on
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 fn_802A7B20(void);
   M2C_UNK fn_803519D0(s32);
