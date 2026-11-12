@@ -5104,7 +5104,7 @@ s32 fn_803903D4(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_r3;
 
     temp_r3 = M2C_FIELD(arg0, s32 *, 8);
-    fn_8038E594(temp_r3, temp_r3, arg1, arg2);
+    fn_8038E594((E594Arg)temp_r3, (E594Arg)temp_r3, (E594Arg)arg1, arg2);
     return 1;
 }
 
