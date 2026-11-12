@@ -291,6 +291,7 @@ extern const u32 lbl_803D7C60[24];
 typedef struct BteCommandPacket { u16 event; u16 length; u16 offset; u16 layer; u8 opcodeLow; u8 opcodeHigh; u8 parameterLength; u8 parameters[1]; } BteCommandPacket;
 typedef struct BteCommandHeader { u16 event, len, offset, layer; u8 data[256]; } BteCommandHeader;
 typedef struct BteSlot802E { u32 tag; u8 data[8]; } BteSlot802E;
+#pragma dont_inline off
 static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
     p->len = len;
     p->offset = offset;
@@ -2376,7 +2377,8 @@ void fn_802DE3E0(void*,s32,void*);
 void fn_802DEAF0(void*,s32,u16,void*,s32,s32);
 s32 fn_802DEBAC(void*,u32);
 u8 fn_802EE9E0(void*,u16,u8*);
-u8 *p; u8 status; u8 sp9; u8 sp8 = 16;
+u8 *p; u8 status; u8 sp9; u8 sp8;
+sp8=16;
 p=*(u8**)(lbl_804D8CA8+0x210);
 if(arg0==0) {
 if(p[0x14]) arg1=arg1|0x8000;
@@ -17461,6 +17463,8 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
 
 #pragma scheduling 750
 #pragma scheduling 7400
+#pragma push
+#pragma opt_propagation off
 void fn_80301518(void *arg0, u16 arg1, u16 arg2, u8 *arg3, u8 *arg4) {
 void fn_80302124(void *, s32, u32, char *);
 u8 *fn_803025B0(u8 *, u32, u16 *);
@@ -17493,7 +17497,8 @@ tbl=fn_802FE718(rec);
 if(!tbl) { fn_80302124(arg0,arg1,2,0); return; }
 if(p[0]!=0) {
 if(p[0]!=2) { fn_80302124(arg0,arg1,5,0); return; }
-if(M2C_FIELD(arg0,u16*,0x476)!=(u16)((p[1]<<8)+p[2])) { fn_80302124(arg0,arg1,5,0); return; }
+d=(u16)((p[1]<<8)+p[2]);
+if((u32)d!=M2C_FIELD(arg0,u16*,0x476)) { fn_80302124(arg0,arg1,5,0); return; }
 goto block25;
 }
 out=(u8*)arg0+0x29;
@@ -17559,6 +17564,7 @@ p[1]=(u8)rem;
 M2C_FIELD(tbl,u16*,2)=(u16)(cur-out);
 fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),tbl);
 }
+#pragma pop
 
 #pragma scheduling 750
 #pragma opt_propagation off
