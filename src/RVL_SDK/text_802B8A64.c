@@ -11893,7 +11893,7 @@ s32 fn_802D6A90(void) {
 #pragma scheduling 7400
 extern u8 lbl_804AC628[];
 static inline s32 *TimerHdr802D6AB0(void) { return (s32 *)(lbl_804AC628 + 0x30000); }
-#pragma scheduling 750
+#pragma scheduling 604
 void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
@@ -11928,8 +11928,8 @@ goto done;
 invalid:bad=1;
 done:
 if(!bad && arg1>0 && ((current=G(-0x77c4))==0 || (arg1<G(-0x77c8) && G(-0x77c8)>0))){
-G(-0x77c4)=arg1+(current-G(-0x77c8));
-G(-0x77c8)=arg1;
+M2C_FIELD(TimerHdr802D6AB0(),s32 *,-0x77c4)=arg1+(current-M2C_FIELD(TimerHdr802D6AB0(),s32 *,-0x77c8));
+M2C_FIELD(TimerHdr802D6AB0(),s32 *,-0x77c8)=arg1;
 }
 #undef G
 fn_802D71A0();
