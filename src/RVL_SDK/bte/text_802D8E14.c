@@ -2706,7 +2706,7 @@ fn_802D9560(&packet);
 #pragma dont_inline on
 #pragma opt_common_subs off
 #pragma global_optimizer on
-#pragma scheduling 602
+#pragma scheduling 7450
 void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     void fn_802D8E14(void *, void *);
     void fn_802D8FDC(s32, s32, s32);
@@ -7853,7 +7853,7 @@ void fn_802EA4E4(void) {
 #pragma global_optimizer off
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_dead_code off
+#pragma scheduling 7400
 void fn_802EA544(void) {
 void fn_802EA5B4(const void *,u16,u32,s32);
 void fn_802EA740(u16,s32); void fn_802EA91C(u32,u8 *);
