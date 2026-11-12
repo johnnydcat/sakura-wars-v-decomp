@@ -14341,7 +14341,8 @@ M2C_UNK fn_80244D08(void) {
 #pragma pop
 #pragma opt_propagation reset
 #pragma push
-#pragma opt_propagation off
+#pragma push
+#pragma peephole off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern const u8 lbl_803CE0E0[440];
@@ -14357,10 +14358,10 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        HookCallback_Call(cb->fn, cb);
+        cb->fn(cb->arg);
     }
+#pragma pop
 }
-#pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
@@ -44691,13 +44692,16 @@ s32 fn_80289F34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  fn_802900A0((s32)arg0,(s32)arg1,result,arg2);
  bytes=blocks<<11;cur=(u8*)arg1;end=(u8*)arg1+bytes;
  while(count<capacity) {
+ s64 avail;
  len=fn_80289DCC(cur,entry);
  if(len<=0) {
  if(len!=-1) break;
  {u32 offset=((cur-(u8*)arg1)&~2047)+2048;
  cur=(u8*)arg1+offset;
  if(cur>=end) break;
- if(remaining-(s64)offset<=0) break;
+ avail=remaining-(s64)offset;
+ if(avail>0) continue;
+ break;
  }
  } else {
  if(count==0 && (u32)M2C_FIELD(entry,s32*,0)!=remaining) remaining=M2C_FIELD(entry,s32*,0);
