@@ -6054,7 +6054,7 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma scheduling 604
+#pragma scheduling 860
 extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *fn_803B0BC0(void *, s32, s32, s32);
     void *fn_8001787C(s32);
@@ -14032,15 +14032,23 @@ f32 fn_800233F0(s32 arg0) {
 #pragma cplusplus on
 #pragma scheduling 750
 #pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+#pragma scheduling 750
+#pragma push
+#pragma auto_inline off
+#pragma cplusplus on
+#pragma scheduling 750
+#pragma push
 #pragma opt_propagation off
 extern "C" f32 fn_80023428(void) {
-    f32 fn_80381588(u8);
-    extern const u8 lbl_803B7918[256];
     extern u8 lbl_8056FDC0;
-    extern const f32 lbl_80570FDC;
-    return fn_80381588(lbl_803B7918[++lbl_8056FDC0]) * lbl_80570FDC;
+
+    return fn_80023428_sin(++lbl_8056FDC0);
 }
 #pragma pop
+#pragma cplusplus reset
+#pragma cplusplus reset
 #pragma cplusplus reset
 
 void fn_8002346C(void *arg0, void *arg1, u32 arg2, s32 arg3, f32 farg0) {
