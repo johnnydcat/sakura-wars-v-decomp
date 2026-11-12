@@ -609,9 +609,7 @@ static inline u8 *WudGetDev802C(u32 i) {
     return dev;
 }
 static inline void *WudBase802C(void) {
-    void *b;
-    b = lbl_804AA480;
-    return b;
+    return lbl_804AA480;
 }
 static inline u8 *WudGetDev802COfs(u32 i, s32 ofs) {
     s32 OSDisableInterrupts(void);
