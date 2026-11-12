@@ -3089,7 +3089,7 @@ static inline void SendGammaTable(const u8 *table) {
     void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(u8, u8 *, s32);
     u8 buf[0x1B];
-    u32 i;
+    s32 i;
 
     buf[0] = 0x40;
     for (i = 1; i < 0x1B; i++) {
