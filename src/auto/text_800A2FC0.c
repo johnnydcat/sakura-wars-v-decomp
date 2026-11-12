@@ -36790,6 +36790,7 @@ done:
 
 #pragma push
 #pragma opt_propagation off
+#pragma opt_strength_reduction off
 void fn_800CFB4C(void *arg0) {
     typedef struct { s32 a, b, c; } Tri800CFB4C;
     s32 fn_800160C8(void);
@@ -36824,6 +36825,7 @@ void fn_800CFB4C(void *arg0) {
     void *node;
     void *e;
     s32 flags;
+    u32 highBit;
 
     switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
     case 0:
@@ -36848,7 +36850,7 @@ void fn_800CFB4C(void *arg0) {
             if (dir != 0) {
                 fn_800D17D4(arg0);
                 fn_800D0CD0(arg0, 4);
-                { const void *p=(u8*)tbl+0x30; StateRefCFB4C ref; ref=*(StateRefCFB4C*)&p; *(Tri800CFB4C*)((u8*)arg0+0x34)=*(const Tri800CFB4C*)ref.p; }
+                *(Tri800CFB4C *)((u8 *)arg0 + 0x34) = *(const Tri800CFB4C *)((u8 *)tbl + 0x30);
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 return;
             }
@@ -36878,8 +36880,9 @@ void fn_800CFB4C(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572048;
             return;
         }
+        highBit=0x80000000U;
         dir = 0;
-        if (flags & 0x80000000U) {
+        if (flags & highBit) {
             dir = 1;
         }
         if (flags & 0x40000000) {
@@ -37031,7 +37034,7 @@ void fn_800CFB4C(void *arg0) {
                 fn_800D17D4(arg0);
                 fn_8000CD34(1, 0, 0);
                 fn_800D0CD0(arg0, 3);
-                { const void *p=(u8*)tbl+0x3C; StateRefCFB4C ref; ref=*(StateRefCFB4C*)&p; *(Tri800CFB4C*)((u8*)arg0+0x34)=*(const Tri800CFB4C*)ref.p; }
+                *(Tri800CFB4C *)((u8 *)arg0 + 0x34) = *(const Tri800CFB4C *)((u8 *)tbl + 0x3C);
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572044;
                 return;
@@ -37040,7 +37043,7 @@ void fn_800CFB4C(void *arg0) {
             fn_800D17D4(arg0);
             fn_8000CD34(2, 0, 0);
             fn_800D0CD0(arg0, 4);
-            { const void *p=(u8*)tbl+0x48; StateRefCFB4C ref; ref=*(StateRefCFB4C*)&p; *(Tri800CFB4C*)((u8*)arg0+0x34)=*(const Tri800CFB4C*)ref.p; }
+            *(Tri800CFB4C *)((u8 *)arg0 + 0x34) = *(const Tri800CFB4C *)((u8 *)tbl + 0x48);
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         }
         break;
