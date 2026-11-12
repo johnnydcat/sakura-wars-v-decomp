@@ -45171,16 +45171,6 @@ s32 fn_80141FBC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
-static inline void Read64At(u32 *pos) {
-    typedef union { u64 v; u32 w[2]; } Word64;
-    u64 fn_803AD5E0(void *, s32);
-    Word64 w;
-
-    w.v = fn_803AD5E0(pos, 0);
-    pos[0] = w.w[0];
-    pos[1] = w.w[1];
-}
-
 static inline void Read64Pos(s32 arg0) {
     typedef union { u64 v; u32 w[2]; } Word64;
     u64 fn_803AD5E0(void *, s32);
