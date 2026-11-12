@@ -16463,12 +16463,7 @@ void fn_802FF420(ConnEntry *arg0, s32 arg1) {
  }
 }
 
-static inline u16 BteConnAddLength(ConnEntry *e, u16 n) {
-u16 v=M2C_FIELD(e,u16*,0x46C)+n;
-M2C_FIELD(e,u16*,0x46C)=v;
-return v;
-}
-#pragma opt_common_subs on
+#pragma opt_common_subs off
 void fn_802FF560(ConnEntry *arg0,void *data,u16 length) {
 u8 *arg1=data;
 void fn_80300DD4(ConnEntry*,u16); void fn_802FF6A8(ConnEntry*,void*,u16);
