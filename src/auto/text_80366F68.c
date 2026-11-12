@@ -249,8 +249,8 @@ static inline void HeapNode8037_unlink(HeapNode8037 **head, HeapNode8037 *blk) {
 }
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
 #pragma force_active on
-u8 lbl_80510450[0x100];
-u8 lbl_80510550[0x100];
+u8 lbl_80510450[0x200];
+#define lbl_80510550 (lbl_80510450+0x100)
 u8 lbl_80510650[32];
 #pragma force_active reset
 #define init75B94 (*(Init75B94 *)lbl_80510650)
@@ -7493,7 +7493,8 @@ void fn_80373558(void) {
 }
 
 #pragma global_optimizer on
-#pragma opt_common_subs off
+#pragma push
+#pragma opt_lifetimes off
 void fn_803735D4(void) {
 void fn_80354900(u64);
 s32 fn_80353460(s32);
@@ -7517,7 +7518,7 @@ while(!fn_80353460((s32)lbl_80510138))
 fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 fn_8037D0E8((s32)lbl_80570A4C,0);
 }
-#pragma opt_common_subs reset
+#pragma pop
 
 static inline s32 fn_80373770_init(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8000D760(s32);
@@ -16138,7 +16139,6 @@ extern s32 lbl_8056B740[],lbl_80439B58[],lbl_8056B760[];
 void *arg0=(void*)arg0_;
 void *arg2=(void*)arg2_;
 Param80382E3C s;
-void *nul;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
 if(!arg1 || !arg0)return 0;
 if(!arg2)arg2=lbl_8056B760;
@@ -16168,12 +16168,11 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.fields[10]=v10;
 *(volatile s32*)&s.fields[11]=v11;
 *(void*volatile*)&s.param=arg2;
-*(void*volatile*)&s.zero2=NULL;
-*(void*volatile*)&s.zero1=NULL;
+*(volatile s32*)&s.zero2=0;
+*(volatile s32*)&s.zero1=0;
 *(void*volatile*)&s.a=lbl_80439B58;
 *(void*volatile*)&s.b=lbl_8056B740;
-nul=NULL;
-*(void*volatile*)&s.result=nul;
+*(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return (s32)s.result;
