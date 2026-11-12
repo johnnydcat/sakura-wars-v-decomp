@@ -12412,7 +12412,6 @@ s32 length, payload, handle;
 #pragma pop
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 7450
 void fn_802F5708(void *arg0,u16 arg1,s32 arg2,u16 arg3,u16 arg4) {
   extern u8 lbl_8041EB28[];
   void *fn_802F5644(u16,s32,s32,s32);
