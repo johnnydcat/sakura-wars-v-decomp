@@ -5757,7 +5757,7 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
     }
     temp_r3 = M2C_FIELD(arg3, s32 *, 0x5C);
     if ((temp_r3 != 0) || (M2C_FIELD(arg4, s32 *, 0x88) != 0)) {
-        fn_8039E040(&a, &sp8, (s32) (farg0 * (f32) temp_r3));
+        fn_8039E040(&spC, &sp8, (s32) (farg0 * (f32) temp_r3));
         if (M2C_FIELD(arg4, s32 *, 0x88) != 0) {
             temp_f3 = M2C_FIELD(arg3, f32 *, 0x50);
             temp_f2_2 = (temp_f3 - farg0) / temp_f3;
