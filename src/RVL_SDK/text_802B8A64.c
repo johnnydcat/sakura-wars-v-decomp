@@ -4671,7 +4671,7 @@ address=0x1770;size=1;cmd.command=0x17;cmd.length=6;cmd.callback=fn_802C1CB0;
 memcpy(cmd.data,&address,4);memcpy(cmd.data+4,&size,2);
 cmd.size=size;cmd.buffer=(s32)(p+0x934);cmd.address=address;copy=cmd;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count.v=p[0x161]-p[0x160];if(count.v<0)count.v+=M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(inner);
+count.v=p[0x161]-p[0x160];if(count.v<0)count.v=count.v+M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count.v)OSRestoreInterrupts(level);
 else{
 memset(M2C_FIELD(p,u8**,0x164)+(s8)p[0x161]*0x30,0,0x30);
@@ -4691,13 +4691,13 @@ if(callback)callback(chan,-1);else{callback=M2C_FIELD(p,void(**)(s32,s32),0x9a8)
 queue_body:
 if(peek.callback)peek.callback(chan,-1);
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count2.v=p[0x161]-p[0x160];if(count2.v<0)count2.v+=M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(inner);
+count2.v=p[0x161]-p[0x160];if(count2.v<0)count2.v=count2.v+M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(inner);
 if(count2.v==0)OSRestoreInterrupts(level);
 else{memset(M2C_FIELD(p,u8**,0x164)+(s8)p[0x160]*0x30,0,0x30);
 pos=(s8)p[0x160];end=M2C_FIELD(p,s32*,0x168)-1;p[0x160]=pos==end?0:pos+1;OSRestoreInterrupts(level);}
 queue_test:
 level=OSDisableInterrupts();
-count.v=p[0x161]-p[0x160];if(count.v<0)count.v+=M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(level);
+count.v=p[0x161]-p[0x160];if(count.v<0)count.v=count.v+M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(level);
 if(count.v==0)available=0;else{pos=OSDisableInterrupts();memcpy(&peek,M2C_FIELD(p,u8**,0x164)+(s8)p[0x160]*0x30,0x30);OSRestoreInterrupts(pos);available=1;}
 if(available)goto queue_body;
 }
@@ -9016,15 +9016,14 @@ void fn_802D0740(s32);
 extern u8 lbl_80419158[];
 extern s32 lbl_805703C8,lbl_805703D0,lbl_805703CC;
 u8 *base=lbl_80419158;
-struct {s32 value;} index;
 u8 msg[256];
 u8 n;
+struct {s32 value;} index;
 fn_802D33E0((s32)(base+0x8F8));
 if(arg0) {
 n=(u32)lbl_805703D0<251?(u32)lbl_805703D0:251;
 msg[0]=lbl_805703C8; msg[1]=(u32)lbl_805703C8>>8; msg[2]=(u32)lbl_805703C8>>16; msg[3]=(u32)lbl_805703C8>>24;
-index.value=0;
-while(index.value<n) { msg[4+index.value]=((u8 *)(index.value+((u32)base+0xE8)))[8]; index.value++; }
+for(index.value=0;index.value<n;index.value++) msg[index.value+4]=((u8 *)(index.value+((u32)base+0xE8)))[8];
 lbl_805703CC=n;
 fn_802D33E0((s32)(base+0x8D8),n);
 fn_802E223C(0xFC4C,(u8)(n+4),msg,(void (*)(void))fn_802D0740);
