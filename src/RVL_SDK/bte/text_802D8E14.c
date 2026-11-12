@@ -15358,8 +15358,7 @@ void fn_802FBE4C(void *arg0, s32 arg1) {
  }
 }
 #pragma pop
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
 Ret802FBED0 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  void *fn_802D5BC0(s32);
  void fn_802FBB48(void*,s32,void*);
@@ -15386,7 +15385,6 @@ Ret802FBED0 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
   fn_802FBB48((void*)arg0,0,p);
  }
 }
-#pragma pop
 #pragma pop
 
 M2C_UNK fn_802FBFF0(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
@@ -17582,7 +17580,7 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),tbl);
 #pragma pop
 #pragma pop
 
-#pragma scheduling 601
+#pragma scheduling 750
 #pragma opt_propagation off
 void fn_803018A8(void *arg0,u16 id,u16 limit,u8 *input,u8 *end) {
 u8 *fn_80302260(u8*,u32,u16*);
