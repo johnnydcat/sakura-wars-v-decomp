@@ -33421,7 +33421,6 @@ static inline void PlayUiSound105(void *self) {
 #pragma cplusplus on
 extern "C" void fn_800E79F4(void *arg0) {
     s32 fn_80092B6C(s32, s32);
-    void fn_8009429C(void *, s32 *);
     M2C_UNK fn_801D30B4(s32, M2C_UNK, s32);
     extern const f32 lbl_805722A0, lbl_805722A4, lbl_805722A8;
     s32 count;
@@ -33636,11 +33635,7 @@ extern "C" void fn_800E79F4(void *arg0) {
             M2C_FIELD(arg0, void **, 0x9C) = 0;
         }
         fn_801D30B4(M2C_FIELD(arg0, s32 *, 0x25C), 0, -1);
-        {
-            s32 page = M2C_FIELD(arg0, s32 *, 0x260);
-
-            fn_8009429C(arg0, &page);
-        }
+        NotifyPageDone(arg0);
         break;
     case 4: case 5: case 6: case 7: case 8: case 9:
     case 11: case 12: case 13: case 14:
