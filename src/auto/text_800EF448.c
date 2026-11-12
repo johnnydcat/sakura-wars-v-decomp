@@ -19015,6 +19015,8 @@ void fn_8010EA5C(void *arg0) {
 #pragma push
 #pragma optimization_level 4
 #pragma optimize_for_size on
+#pragma opt_dead_code on
+#pragma peephole on
 s32 fn_8010EA7C(void *arg0, s32 arg1) {
     s32 fn_801C8284(void *, s32);
 
@@ -19026,6 +19028,8 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
     default:
         return fn_801C8284(arg0, arg1);
     }
+#pragma opt_dead_code reset
+#pragma peephole reset
 #pragma pop
 }
 #pragma global_optimizer reset
@@ -27878,10 +27882,10 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
         break;
     }
-}
 #pragma peephole reset
 #pragma auto_inline reset
 #pragma cplusplus reset
+}
 
 void fn_8011FD78(void) {
 
@@ -28578,11 +28582,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
         for (loop = 0, base = 0; (u32) loop < n; loop++, base += 3) {
             chara = list[loop % count];
             desc.res = GetActorEffectId17888(OWN, resId, 5);
-            if (loop == pick) {
-                f = lbl_80572994;
-            } else {
-                f = fn_8039E128(lbl_80572998);
-            }
+            f = (loop == pick) ? lbl_80572994 : fn_8039E128(lbl_80572998);
             desc.scale = f;
             desc.a = lbl_80572994;
             desc.one = 1;
@@ -35052,7 +35052,7 @@ void fn_8012ED10(void *arg0) {
     s32 i;
     void *entity; void *table; void *entry; void *actor; void *obj; void *cam;
     void *ctx;
-    void *o6, *o7b, *o8, *o7;
+    void *o6, *o7, *o7b, *o8;
     s32 obj2; s32 obj1;
     s32 value; s32 sub; s32 count; s32 idx; s32 sel;
     f32 fv, x, y, z;
@@ -45168,6 +45168,20 @@ s32 fn_80141FBC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma cplusplus on
 #pragma global_optimizer off
 #pragma opt_lifetimes off
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline void Read64Pos(s32 arg0) {
+    typedef union { u64 v; u32 w[2]; } Word64;
+    u64 fn_803AD5E0(void *, s32);
+    Word64 w;
+
+    w.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
+    M2C_FIELD(arg0, u32 *, 0x14) = w.w[0];
+    M2C_FIELD(arg0, u32 *, 0x18) = w.w[1];
+}
+#pragma pop
+
 extern "C" s32 fn_80142058(s32 arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
     typedef union { u64 v; u32 w[2]; } Word;
     u64 fn_803AD5E0(void *, s32);
@@ -45207,15 +45221,15 @@ extern "C" s32 fn_80142058(s32 arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
         M2C_FIELD(arg0, void **, 0x1C) = NULL;
     }
     w3.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
-    hi = w3.w[1]; lo = w3.w[0];
-    M2C_FIELD(arg0, u32 *, 0x14) = lo;
-    M2C_FIELD(arg0, u32 *, 0x18) = hi;
-    for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x20); off += 2, i++) {
+    i = 0;
+    off = 0;
+    M2C_FIELD(arg0, u32 *, 0x14) = w3.w[0];
+    M2C_FIELD(arg0, u32 *, 0x18) = w3.w[1];
+    for (; i < M2C_FIELD(arg0, u32 *, 0x20); off += 2, i++) {
         p = M2C_FIELD(arg0, u8 **, 0x1C) + off;
         w4.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
-        hi = w4.w[1]; lo = w4.w[0];
-        M2C_FIELD(arg0, u32 *, 0x14) = lo;
-        M2C_FIELD(arg0, u32 *, 0x18) = hi;
+        M2C_FIELD(arg0, u32 *, 0x14) = w4.w[0];
+        M2C_FIELD(arg0, u32 *, 0x18) = w4.w[1];
         p[0] = ((ReadInt)fn_801CD99C)((void *) arg0);
         p[1] = ((ReadInt)fn_801CD99C)((void *) arg0);
     }
@@ -45229,15 +45243,15 @@ extern "C" s32 fn_80142058(s32 arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
         M2C_FIELD(arg0, void **, 0x24) = NULL;
     }
     w5.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
-    hi = w5.w[1]; lo = w5.w[0];
-    M2C_FIELD(arg0, u32 *, 0x14) = lo;
-    M2C_FIELD(arg0, u32 *, 0x18) = hi;
-    for (j = 0, off = 0; j < M2C_FIELD(arg0, u32 *, 0x28); off += 0x20, j++) {
+    j = 0;
+    off = 0;
+    M2C_FIELD(arg0, u32 *, 0x14) = w5.w[0];
+    M2C_FIELD(arg0, u32 *, 0x18) = w5.w[1];
+    for (; j < M2C_FIELD(arg0, u32 *, 0x28); off += 0x20, j++) {
         q = M2C_FIELD(arg0, u8 **, 0x24) + off;
         w6.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
-        hi = w6.w[1]; lo = w6.w[0];
-        M2C_FIELD(arg0, u32 *, 0x14) = lo;
-        M2C_FIELD(arg0, u32 *, 0x18) = hi;
+        M2C_FIELD(arg0, u32 *, 0x14) = w6.w[0];
+        M2C_FIELD(arg0, u32 *, 0x18) = w6.w[1];
         M2C_FIELD(q, f32 *, 0x0) = fn_801CD9C0((void *) arg0);
         M2C_FIELD(q, f32 *, 0x4) = fn_801CD9C0((void *) arg0);
         M2C_FIELD(q, f32 *, 0x8) = fn_801CD9C0((void *) arg0);
@@ -45257,15 +45271,15 @@ extern "C" s32 fn_80142058(s32 arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
         M2C_FIELD(arg0, void **, 0x2C) = NULL;
     }
     w7.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
-    hi = w7.w[1]; lo = w7.w[0];
-    M2C_FIELD(arg0, u32 *, 0x14) = lo;
-    M2C_FIELD(arg0, u32 *, 0x18) = hi;
-    for (j = 0, offset.n = 0; j < M2C_FIELD(arg0, u32 *, 0x30); offset.n += 8, j++) {
+    j = 0;
+    offset.n = 0;
+    M2C_FIELD(arg0, u32 *, 0x14) = w7.w[0];
+    M2C_FIELD(arg0, u32 *, 0x18) = w7.w[1];
+    for (; j < M2C_FIELD(arg0, u32 *, 0x30); offset.n += 8, j++) {
         q = M2C_FIELD(arg0, u8 **, 0x2C) + offset.n;
         w8.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
-        hi = w8.w[1]; lo = w8.w[0];
-        M2C_FIELD(arg0, u32 *, 0x14) = lo;
-        M2C_FIELD(arg0, u32 *, 0x18) = hi;
+        M2C_FIELD(arg0, u32 *, 0x14) = w8.w[0];
+        M2C_FIELD(arg0, u32 *, 0x18) = w8.w[1];
         M2C_FIELD(q, s32 *, 0x0) = ((ReadInt)fn_801CD99C)((void *) arg0);
         M2C_FIELD(q, s32 *, 0x4) = ((ReadInt)fn_801CD99C)((void *) arg0);
     }
@@ -46412,7 +46426,7 @@ if(!link)M2C_FIELD(tile,u32*,4)&=~0x0C000000;
 extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145AF0(void *const *,s32);
- s16 ymax,y,x,xmin,xmax;
+ s16 xmin,xmax,ymax,y,x;
  void *map; void *cell; s32 n; s32 flag;
  map=M2C_FIELD(arg0,void **,0x34);
  flag=M2C_FIELD(map,s32 *,0x7C);
@@ -46436,7 +46450,6 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  }
  } return 0;
 }
-#pragma scheduling reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -48602,7 +48615,7 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     obj = list[0];
     entry = (u8 *)&lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
     k = M2C_FIELD(entry, s32 *, 0xC);
-    target = *(void **)((u8 *)list + (((M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C)) + (k + M2C_FIELD(entry, s32 *, 0x14) * 2)) + 1) * 4);
+    target = *(void **)((u8 *)list + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C) + (k + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1) * 4);
     }
     i = 1;
     j = 0;
