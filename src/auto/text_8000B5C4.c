@@ -7934,10 +7934,9 @@ s32 fn_800169EC(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x48) - 0xD) == 0;
 }
 
-#pragma opt_store_scheduling on
+#pragma opt_store_scheduling off
 #pragma cplusplus on
 extern "C" void fn_80016A00(void *arg0) {
-#pragma opt_store_scheduling on
     extern void *lbl_8043B948[4];
     extern s32 lbl_8056EC70, lbl_8056EC68, lbl_8056FD30, lbl_8056FD38;
     extern const char lbl_803B7400[];
@@ -32695,18 +32694,19 @@ void *initial, *data;
 f32 *p,*values;
 u32 offset, startFrame, endFrame;
 s32 kind,i,count;
+s32 textureCount;
 f32 duration;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000)return;
 initial=M2C_FIELD(arg0,void**,0x2C);
-count=(s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x28),void**,0x30),u32*,0));
+textureCount=(s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x28),void**,0x30),u32*,0));
 if((s32)SwapU32_80048E44(M2C_FIELD(initial,u32*,0xAC))==1){
 M2C_FIELD(arg0,s32*,0x90)=SwapU32_80048E44(M2C_FIELD(initial,u32*,0xC0));
 if((s32)SwapU32_80048E44(M2C_FIELD(initial,u32*,0xC4))>0)M2C_FIELD(arg0,s32*,0x94)=SwapU32_80048E44(M2C_FIELD(initial,u32*,0xC4));
 else M2C_FIELD(arg0,s32*,0x94)=M2C_FIELD(arg0,s32*,0x90);
 M2C_FIELD(arg0,s32*,0x80)=M2C_FIELD(arg0,s32*,0x90)*M2C_FIELD(arg0,s32*,0x94);
-if(!count)goto fail;
+if(!textureCount)goto fail;
 data=M2C_FIELD(arg0,void**,0x2C);
-if((s32)SwapU32_80048E44(M2C_FIELD(data,u32*,0xB0))>=count)goto fail;
+if((s32)SwapU32_80048E44(M2C_FIELD(data,u32*,0xB0))>=textureCount)goto fail;
 startFrame=M2C_FIELD(data,u32*,0xC8);
 if((s32)SwapU32_80048E44(startFrame)<0 || (s32)SwapU32_80048E44(startFrame)>=M2C_FIELD(arg0,s32*,0x80))goto fail;
 endFrame=M2C_FIELD(data,u32*,0xCC);
