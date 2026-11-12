@@ -9030,7 +9030,7 @@ void fn_80312FB0(void) {
 
 #pragma dont_inline on
 void fn_80312FF0(void){
-extern void *__GXData;
+extern GXDataPointer __GXData;
 extern volatile u16 *__memReg;
 u64 OSGetTime(void);
 u8 fn_80312050(void);
