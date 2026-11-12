@@ -9276,7 +9276,7 @@ fn_802E96E8(arg0);
 #pragma push
 #pragma global_optimizer on
 #pragma scheduling reset
-#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 void fn_802EDCC4(BteCommandPacket *arg0,s32 arg1,s32 arg2,u8 *arg3) {
  void fn_802E96E8(void *);
  s32 opcode=arg1|0xFC00;
