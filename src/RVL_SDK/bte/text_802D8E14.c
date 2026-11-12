@@ -10896,11 +10896,6 @@ void fn_802F2268(void *arg0, u32 arg1, const void *arg2) {
 #pragma global_optimizer off
 #pragma scheduling 750
 #pragma scheduling 7400
-#pragma opt_store_scheduling on
-#pragma opt_lifetimes off
-#pragma scheduling 750
-#pragma opt_lifetimes reset
-#pragma opt_store_scheduling reset
 void fn_802F24AC(void *arg0,u32 arg1,void *arg2) {
 void fn_802F6854(void*);
 void fn_802F58C8(void*,s32,u32);
