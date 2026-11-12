@@ -14338,28 +14338,26 @@ M2C_UNK fn_80244D08(void) {
 #pragma pop
 #pragma opt_propagation reset
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
-    struct { HookState *p; } owner;
-    HookCallback *cb;
-    owner.p = &lbl_80460E38;
-    cb = &owner.p->callbacks[1];
+    HookState *state = &lbl_80460E38;
+    HookCallback *cb = &state->callbacks[1];
 
-    if (cb->fn != NULL) {
-        owner.p->depth = owner.p->depth - 1;
-        if (owner.p->depth == 0) {
-            if (owner.p->state != 1) {
-                fn_80244E00(lbl_803CE0E0, owner.p->state, 1);
+    if (state->callbacks[1].fn != NULL) {
+        state->depth = state->depth - 1;
+        if (state->depth == 0) {
+            if (state->state != 1) {
+                fn_80244E00(lbl_803CE0E0, state->state, 1);
             }
-            owner.p->state = 0;
+            state->state = 0;
         }
-        cb->fn(cb->arg);
+        state->callbacks[1].fn(cb->arg);
     }
-}
 #pragma pop
+}
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
@@ -44764,7 +44762,8 @@ if(result!=-1) break;
 offset=((cur-arg0)&~0x7FF)+0x800;
 cur=arg0+offset;
 if(cur>=arg0+size) break;
-if(size-offset==0) break;
+if(size-offset!=0) continue;
+break;
 } else {
 if(count==0 && M2C_FIELD(entry,u32*,0)!=size) size=M2C_FIELD(entry,u32*,0);
 cur+=result;
@@ -45310,7 +45309,25 @@ s32 fn_8028B004(void *arg0) {
 M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
-    void *arg0 = (void *)h;
+    typedef struct CriStm8028B {
+        u8 unk00[8];
+        void *owner;
+        u8 unk0C[4];
+        s32 unk10;
+        s32 unk14;
+        s32 unk18;
+        void *file;
+        s32 unk20;
+        s32 unk24;
+        s32 unk28;
+        s32 unk2C;
+        s32 unk30;
+        s16 unk34;
+        s16 unk36;
+        s16 unk38;
+        u8 unk3A[2];
+    } CriStm8028B;
+    CriStm8028B *arg0 = (CriStm8028B *) h;
     void *f;
     s32 cur, end, ret;
     s32 busy;
@@ -45318,10 +45335,10 @@ M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2) {
     if (arg0 == NULL) {
         return fn_8028FD98(lbl_803D28B0, 0x16F, lbl_803D28B0 + 0x2C, 0, -0x65);
     }
-    if (M2C_FIELD(arg0, s16 *, 0x34) != 1) {
+    if (arg0->unk34 != 1) {
         return fn_8028FD98(lbl_803D28B0, 0x172, lbl_803D28B0 + 0x2C, 0, -0x65);
     }
-    if (M2C_FIELD(arg0, s16 *, 0x36) == 1) {
+    if (arg0->unk36 == 1) {
         return -0xC8;
     }
     if (arg0 == NULL) {
@@ -45329,17 +45346,17 @@ M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2) {
     } else {
         u32 key;
         u8 *owner;
-        u8 *entry;
+        CriStm8028B *entry;
         u32 *p;
         s32 count;
         s32 i;
-        key = *M2C_FIELD(arg0, u32 **, 0x1C);
-        owner = M2C_FIELD(arg0, u8 **, 8);
+        key = *(u32 *) arg0->file;
+        owner = (u8 *) arg0->owner;
         count = M2C_FIELD(owner, s32 *, 4);
-        entry = owner + 0x108C;
+        entry = (CriStm8028B *) (owner + 0x108C);
         for (i = 0; i < count; i++) {
-            if (M2C_FIELD(entry, s16 *, 0x36) == 1) {
-                p = M2C_FIELD(entry, u32 **, 0x1C);
+            if (entry->unk36 == 1) {
+                p = (u32 *) entry->file;
                 if (p == NULL) {
                     continue;
                 }
@@ -45348,7 +45365,7 @@ M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2) {
                     goto done;
                 }
             }
-            entry += 0x3C;
+            entry++;
         }
         busy = 0;
     }
@@ -45356,41 +45373,41 @@ done:
     if (busy == 1) {
         return -0xC8;
     }
-    f = M2C_FIELD(arg0, void **, 0x1C);
+    f = arg0->file;
     if (f == NULL) {
         return fn_8028FD98(lbl_803D28B0, 0x17F, lbl_803D28B0 + 0x2C, 0, -0x65);
     }
     if (M2C_FIELD(f, s16 *, 0x14) > 0) {
         return -0xC8;
     }
-    cur = M2C_FIELD(arg0, s32 *, 0x10) + M2C_FIELD(arg0, s32 *, 0x14);
-    end = M2C_FIELD(arg0, s32 *, 0x10) + M2C_FIELD(arg0, s32 *, 0x18);
+    cur = arg0->unk10 + arg0->unk14;
+    end = arg0->unk10 + arg0->unk18;
     if (cur >= end) {
-        M2C_FIELD(arg0, s16 *, 0x38) = 1;
+        arg0->unk38 = 1;
         return 0;
     }
     if (cur + arg1 > end) {
         arg1 = end - cur;
     }
     if (arg1 <= 0) {
-        M2C_FIELD(arg0, s16 *, 0x38) = 1;
+        arg0->unk38 = 1;
         return 0;
     }
-    ret = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x38), s32 (**)(s32, s32, s32, s32, s32), 0x30)(
+    ret = M2C_FIELD(M2C_FIELD(arg0->owner, void **, 0x38), s32 (**)(s32, s32, s32, s32, s32), 0x30)(
         M2C_FIELD(f, s32 *, 4), M2C_FIELD(f, s32 *, 0), cur, arg1, arg2);
     if (ret < 0) {
         return -0xC8;
     }
     if (ret != 0) {
-        M2C_FIELD(arg0, s32 *, 0x20) = arg1;
-        M2C_FIELD(arg0, s16 *, 0x38) = 2;
-        M2C_FIELD(arg0, s16 *, 0x36) = 1;
-        M2C_FIELD(arg0, s32 *, 0x24) = 0;
-        M2C_FIELD(arg0, s32 *, 0x28) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2C) = ret;
-        M2C_FIELD(arg0, s32 *, 0x30) = arg2;
+        arg0->unk20 = arg1;
+        arg0->unk38 = 2;
+        arg0->unk36 = 1;
+        arg0->unk24 = 0;
+        arg0->unk28 = 0;
+        arg0->unk2C = ret;
+        arg0->unk30 = arg2;
     } else {
-        M2C_FIELD(arg0, s16 *, 0x38) = 1;
+        arg0->unk38 = 1;
     }
     if (ret != 0) {
         return ret;
