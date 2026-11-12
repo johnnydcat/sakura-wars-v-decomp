@@ -8618,8 +8618,9 @@ s32 fn_802EC3E0(u32 a) {
 #pragma push
 #pragma opt_common_subs off
 #pragma push
-#pragma scheduling 604
+#pragma scheduling off
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
  s16 hi0; u8 b1,b2,b0,c1,c2,c0,d1,e1; u8 k0,k1,k2; u16 len,off; u8 g1;
@@ -8949,8 +8950,7 @@ s32 fn_802ECFCC(u8 *a, u8 b) {
     void fn_802E96E8(void *);
     u8 *p = fn_802D5BC0(2);
     if (!p) return 0;
-    *(u16 *)(p + 2) = 10;
-    *(u16 *)(p + 4) = 0;
+    *(u16 *)(p + 2) = 10, *(u16 *)(p + 4) = 0;
     p[8] = 0x12;
     p[9] = 0xC;
     p[10] = 7;
