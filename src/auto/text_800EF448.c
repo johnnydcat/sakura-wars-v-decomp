@@ -28872,7 +28872,6 @@ void *fn_8012233C(void *arg0) {
     M2C_FIELD(arg0, void **, 0x7C) = tbl.p + 0x578;
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     return arg0;
-#pragma scheduling reset
 }
 #pragma global_optimizer reset
 #pragma cplusplus on
