@@ -17043,6 +17043,7 @@ fn_802D87A0((void*)0xa0003,lbl_8041FBD0,*(u16*)&p[0x22]);
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
+#pragma scheduling 7400
 void fn_803006AC(u16 handle, u32 reason) {
     ConnEntry *fn_80301CC4(u32);
     void fn_80301DC8(ConnEntry *);
@@ -17054,9 +17055,13 @@ void fn_803006AC(u16 handle, u32 reason) {
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xa0001, msg + 0xB0, handle);
     } else if (reason == 0 && conn->state == 1) {
-        conn->state = 2;
-        fn_802F16D4(handle, lbl_804DCBA0);
-        if (lbl_804DCBA0[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
+        u8 *base;
+        u8 next;
+        next = 2;
+        base = lbl_804DCBA0;
+        conn->state = next;
+        fn_802F16D4(handle, base);
+        if (base[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
     } else {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87C0((void *)0xa0001, msg + 0x108, reason, conn->handle);
         if (conn->callback) {
