@@ -1560,10 +1560,19 @@ static inline s32 VISetRegsBA380(u8 *base) {
             __VIRegsBA380[regIndex] = lbl_804A65E8[regIndex];
             *(volatile u64 *)&lbl_80570288 &= ~fn_80215E54(1, 63 - regIndex);
         }
-        lbl_80570280 = 0;
-        lbl_805702B4 = M2C_FIELD(base + 0xf0, void **, 0x54);
-        CurrTvMode_805702B0 = M2C_FIELD(base + 0xf0, u32 *, 0x28);
-        lbl_805702A8 = lbl_805702AC;
+        { struct HorVerRef {u8 *p;} ref;
+          u8 *ptr=base+0xf0;
+          void *timing;
+          u32 tv, pending;
+          ref=*(struct HorVerRef *)&ptr;
+          timing=M2C_FIELD(ref.p,void**,0x54);
+          tv=M2C_FIELD(ref.p,u32*,0x28);
+          pending=lbl_805702AC;
+          lbl_80570280=0;
+          lbl_805702B4=timing;
+          CurrTvMode_805702B0=tv;
+          lbl_805702A8=pending;
+        }
         return 1;
     }
     return 0;
@@ -1617,6 +1626,7 @@ void fn_802BA380(s16 intr, void *context) {
     s32 tv;
     u32 cur;
     u8 *base = (u8 *)lbl_804A65E8;
+    u8 *horver;
     s32 i;
     u32 bit;
     s32 *p;
@@ -1670,7 +1680,7 @@ void fn_802BA380(s16 intr, void *context) {
     }
 
     if (lbl_805702E8 != 0) {
-        if (VISetRegsBA380(base)) {
+        if ((horver=base+0xf0, VISetRegsBA380(horver-0xf0))) {
             lbl_805702E8 = 0;
             fn_8035A4B0();
         }
@@ -2403,6 +2413,7 @@ void fn_802BBA30(const u8 *rm) {
  void *timing;
  s32 limit,bottom,bottom2,divisor,parity,y,maxX,x;
  s32 stride,words,adjustedY,fieldMode;
+ u32 xfbMode;
  u16 displayY;
  u16 active,py,ph; s16 yo;
  u32 dirty,ratio,hct; u16 hbe,halfLine;
@@ -2444,12 +2455,13 @@ void fn_802BBA30(const u8 *rm) {
  M2C_FIELD(lbl_804A66D8,u16*,4)=M2C_FIELD(rm,u16*,0xE);
  M2C_FIELD(lbl_804A66D8,u16*,0x12)=M2C_FIELD(rm,u16*,4);
  M2C_FIELD(lbl_804A66D8,u16*,0x14)=M2C_FIELD(rm,u16*,8);
- M2C_FIELD(lbl_804A66D8,u32*,0x20)=M2C_FIELD(rm,u32*,0x14);
+ xfbMode=M2C_FIELD(rm,u32*,0x14);
+ M2C_FIELD(lbl_804A66D8,u32*,0x20)=xfbMode;
  M2C_FIELD(lbl_804A66D8,u16*,0x1A)=M2C_FIELD(rm,u16*,4);
  M2C_FIELD(lbl_804A66D8,u16*,0x1C)=M2C_FIELD(rm,u16*,8);
  M2C_FIELD(lbl_804A66D8,u16*,0x16)=0;
  M2C_FIELD(lbl_804A66D8,u16*,0x18)=0;
- M2C_FIELD(lbl_804A66D8,u16*,6)=M2C_FIELD(lbl_804A66D8,u32*,0x24)==2 ? M2C_FIELD(lbl_804A66D8,u16*,0x1C) : M2C_FIELD(lbl_804A66D8,u32*,0x24)==3 ? M2C_FIELD(lbl_804A66D8,u16*,0x1C) : M2C_FIELD(lbl_804A66D8,s32*,0x20)==0 ? (u16)(M2C_FIELD(lbl_804A66D8,u16*,0x1C)*2) : M2C_FIELD(lbl_804A66D8,u16*,0x1C);
+ M2C_FIELD(lbl_804A66D8,u16*,6)=M2C_FIELD(lbl_804A66D8,u32*,0x24)==2 ? M2C_FIELD(lbl_804A66D8,u16*,0x1C) : M2C_FIELD(lbl_804A66D8,u32*,0x24)==3 ? M2C_FIELD(lbl_804A66D8,u16*,0x1C) : xfbMode==0 ? (u16)(M2C_FIELD(lbl_804A66D8,u16*,0x1C)*2) : M2C_FIELD(lbl_804A66D8,u16*,0x1C);
  M2C_FIELD(lbl_804A66D8,s32*,0x44)=M2C_FIELD(lbl_804A66D8,u32*,0x24)==3;
  timing=fn_802BAC30(M2C_FIELD(lbl_804A66D8,u32*,0x28)*4+M2C_FIELD(lbl_804A66D8,u32*,0x24));
  M2C_FIELD(lbl_804A66D8,void**,0x54)=timing;
@@ -4058,9 +4070,7 @@ if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
 }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma global_optimizer on
+#pragma opt_lifetimes off
 s32 fn_802BFF50(void *state,void *current,void *previous){
 s32 x,y,z,ax,f;
 s32 leftScale,rightScale,triggerScale,i;
@@ -4115,8 +4125,7 @@ break;
 }
 return (u8)changed;
 }
-#pragma global_optimizer reset
-#pragma pop
+#pragma opt_lifetimes reset
 
 #pragma opt_propagation off
 void fn_802C0850(u32 arg0, void *arg1) {
@@ -6931,8 +6940,11 @@ void fn_802CB6F0(s32 arg0) {
     u8 b[8];
     u8 buf[10];
     u8 k0, k1, k2, k3, k4, k5;
-    u8 x, r;
+    u8 x0, x1, x2, x3, x4, x5;
+    u8 r0, r1, r2, r3, r4, r5;
     s32 level;
+    u8 *s;
+    u8 *k;
     u8 *t;
     u8 key;
     u8 seed;
@@ -6942,8 +6954,8 @@ void fn_802CB6F0(s32 arg0) {
     struct { u8 value; } off;
     u8 idx;
 
-    tbl.value = lbl_80417E30;
     p = lbl_804A6CD0[arg0];
+    tbl.value = lbl_80417E30;
     lbl_805703A3 = (u8)(OSGetTick() >> 8);
     lbl_805703A2 = (u8)((OSGetTick() >> 16) & 0x3f);
     lbl_805703A1 = (u8)((OSGetTick() >> 24) & 0x4c);
@@ -6954,14 +6966,16 @@ void fn_802CB6F0(s32 arg0) {
     off.value = idx * 6;
 
     key = seed;
+    s = tbl.value + 0x30;
     for (i = 0; i < 10; i++) {
         key = (u32)(lbl_805703A1 + key * lbl_805703A2) % 255;
-        buf[i] = (tbl.value + 0x30)[key];
+        buf[i] = s[key];
     }
     lbl_805703A3 = key;
-    t = tbl.value + off.value;
+    k = tbl.value;
+    t = k + off.value;
 
-    fn_802CC980((s32)(tbl.value + 0x1260), tbl.value[off.value], t[1], t[2], t[3], t[4], t[5]);
+    fn_802CC980((s32)(tbl.value + 0x1260), k[off.value], t[1], t[2], t[3], t[4], t[5]);
     fn_802CC980((s32)(tbl.value + 0x127c), buf[0], buf[1], buf[2], buf[3], buf[4],
                 buf[5], buf[6], buf[7], buf[8], buf[9]);
     sb.value = tbl.value + 0x30;
@@ -6970,14 +6984,14 @@ void fn_802CB6F0(s32 arg0) {
 
     level = OSDisableInterrupts();
 #define S(n) sb.value[buf[n]]
-#define K(dst, a, b_, rr, d, e) \
-    x = (a) ^ S(b_); r = S(rr) % 8; x = (x >> r) | (x << (8 - r)); dst = S(e) ^ (x - S(d));
-    K(k0, tbl.value[off.value], 5, 2, 9, 4)
-    K(k1, t[1], 1, 0, 5, 7)
-    K(k2, t[2], 6, 8, 2, 0)
-    K(k3, t[3], 4, 7, 3, 2)
-    K(k4, t[4], 1, 6, 3, 4)
-    K(k5, t[5], 7, 8, 5, 9)
+#define K(dst, xv, rv, a, b_, rr, d, e) \
+    xv = (a) ^ S(b_); rv = S(rr) % 8; xv = (xv >> rv) | (xv << (8 - rv)); dst = S(e) ^ (xv - S(d));
+    K(k0, x0, r0, tbl.value[off.value], 5, 2, 9, 4)
+    K(k1, x1, r1, t[1], 1, 0, 5, 7)
+    K(k2, x2, r2, t[2], 6, 8, 2, 0)
+    K(k3, x3, r3, t[3], 4, 7, 3, 2)
+    K(k4, x4, r4, t[4], 1, 6, 3, 4)
+    K(k5, x5, r5, t[5], 7, 8, 5, 9)
 #undef K
 #undef S
     fn_802CC980((s32)(tbl.value + 0x12cc), k0, k1, k2, k3, k4, k5);
@@ -8241,7 +8255,7 @@ s32 fn_802CEA50(void) {
     fn_80358F10(base + 0x8B8);
     fn_80358F30(base + 0x1F60);
     db = base + 0x8B8;
-    state = MgrCEA50();
+    state = ((MgrCEA50State *)lbl_804AA480)->hdr;
     entries = db + 1;
     state[0x6E9] = 0;
     addr = entries;
@@ -8288,7 +8302,7 @@ s32 fn_802CEA50(void) {
         }
     }
     if (lbl_8056F638 != 0 && fn_8021864C(base + 0x8B8 + 0x3DB, str + 0x27C, 0x10) == 0) {
-        state = MgrCEA50();
+        state = ((MgrCEA50State *)lbl_804AA480)->hdr;
         level = OSDisableInterrupts();
         if (state[0x6E9] == 0) {
             s32 n;
@@ -8323,7 +8337,7 @@ s32 fn_802CEA50(void) {
         u8 *link;
         s32 k;
         added = added;
-        state = MgrCEA50();
+        state = ((MgrCEA50State *)lbl_804AA480)->hdr;
         db2 = base + 0x1F60;
         base[0x8B8] = added;
         count = base[0x1F60];
@@ -8372,7 +8386,7 @@ s32 fn_802CEA50(void) {
             }
         }
     }
-    state = MgrCEA50();
+    state = ((MgrCEA50State *)lbl_804AA480)->hdr;
     state[0x6E9] = 0;
     state[0x10] = 4;
     memset(base + 0x1F60, 0, 0x205);
