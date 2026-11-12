@@ -83,6 +83,24 @@ typedef struct VifCommandA9C20 { s32 flags,format,vn,vl,mask,unsignedData,addres
 typedef struct VifStateA9C20 { s32 cl,wl,cycleSet,mode,modeSet; u32 mask; u8 selectors[16]; s32 maskSet; u32 row[4]; s32 rowSet; u32 col[4]; s32 colSet; const u8 *data; u32 size; const u8 *current,*next; s32 kind,num; u32 immediate; } VifStateA9C20;
 #pragma push
 #pragma dont_inline off
+static inline void VifMaskA9C20(s32 state,u32 mask) {
+M2C_FIELD(state,u8*,24)=(mask>>0)&3;
+M2C_FIELD(state,u8*,25)=(mask>>2)&3;
+M2C_FIELD(state,u8*,26)=(mask>>4)&3;
+M2C_FIELD(state,u8*,27)=(mask>>6)&3;
+M2C_FIELD(state,u8*,28)=(mask>>8)&3;
+M2C_FIELD(state,u8*,29)=(mask>>10)&3;
+M2C_FIELD(state,u8*,30)=(mask>>12)&3;
+M2C_FIELD(state,u8*,31)=(mask>>14)&3;
+M2C_FIELD(state,u8*,32)=(mask>>16)&3;
+M2C_FIELD(state,u8*,33)=(mask>>18)&3;
+M2C_FIELD(state,u8*,34)=(mask>>20)&3;
+M2C_FIELD(state,u8*,35)=(mask>>22)&3;
+M2C_FIELD(state,u8*,36)=(mask>>24)&3;
+M2C_FIELD(state,u8*,37)=(mask>>26)&3;
+M2C_FIELD(state,u8*,38)=(mask>>28)&3;
+M2C_FIELD(state,u8*,39)=(mask>>30)&3;
+}
 static inline s32 VifBufA9C20(s32 state) { return state+0x70; }
 static inline s32 UnpackBytesA9C20(s32 cl,s32 wl,s32 vn,s32 vl,s32 n) {
 s32 q,r,bits,rem;
@@ -17699,11 +17717,11 @@ return valid;
 #pragma push
 #pragma opt_common_subs off
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
-s32 out[9]; u32 colWord,rowWord,maskWord,word;
+VifCommandA9C20 command; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
 s32 num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
 u32 kind;
-u32 hdr,low; s32 mask;
+u32 hdr,low,mask;
 if(count>0) {
 if(!data) return 0;
 rowv=(s32*)((u8*)state+0x2C);
@@ -17723,7 +17741,7 @@ case 0x01000000: low=M2C_FIELD(state,u32*,0x6C); M2C_FIELD(state,s32*,8)=1; M2C_
 case 33554432:p+=4;goto success;
 case 50331648:p+=4;goto success;
 case 67108864:p+=4;goto success;
-case 0x05000000: M2C_FIELD(state,s32*,0x10)=1; M2C_FIELD(state,s32*,0xC)=M2C_FIELD(state,u32*,0x6C)&3; p+=4;goto success;
+case 0x05000000: low=M2C_FIELD(state,u32*,0x6C); M2C_FIELD(state,s32*,0x10)=1; M2C_FIELD(state,s32*,0xC)=low&3; p+=4;goto success;
 case 100663296:p+=4;goto success;
 case 117440512:p+=4;goto success;
 case 268435456:p+=4;goto success;
@@ -17767,12 +17785,12 @@ n=M2C_FIELD(state,s32*,0x6C);if(!n)n=65536; bytes=n*16;p+=4;if(bytes>0)p+=bytes;
 default:
 if((hdr&0x60000000)==0x60000000) {
 low=M2C_FIELD(state,u32*,0x6C);n=M2C_FIELD(state,s32*,0x68);
-out[0]=kind&0x10000000;out[1]=kind&0x0F000000;
-vn=(u32)kind>>26&3;vl=(u32)kind>>24&3;out[2]=vn;out[3]=vl;
-out[4]=low&0x8000;out[5]=low&0x4000;out[6]=low&1023;out[7]=(low<<2)&0xFFC;out[8]=n;
+command.flags=kind&0x10000000;command.format=kind&0x0F000000;
+vn=(u32)kind>>26&3;vl=(u32)kind>>24&3;command.vn=vn;command.vl=vl;
+command.mask=low&0x8000;command.unsignedData=low&0x4000;command.address=low&1023;command.offset=(low<<2)&0xFFC;command.count=n;
 bytes=UnpackStateBytesA9C20(state,vn,vl,n);
-outp=out;
-switch(out[1]){
+outp=(s32*)&command;
+switch(command.format){
 case 0:fn_803A2EE8(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
 case 16777216:fn_803A2EFC(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
 case 33554432:fn_803A2F10(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
