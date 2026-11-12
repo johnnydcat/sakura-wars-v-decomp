@@ -20521,7 +20521,6 @@ static inline u8 *Unk80251D28_SubOf(u8 *g) {
 
 #pragma opt_propagation off
 #pragma optimization_level 2
-#pragma scheduling 7400
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
@@ -20539,7 +20538,7 @@ void fn_80251D28(void) {
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    p = (s32 *) Unk80251D28_Sub();
+    p = (s32 *) (g + 0x10);
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
         M2C_FIELD(g, s32 *, 4) = 0;
         entry = (s32 *) ((u8 *) p + 0x70);
@@ -40683,8 +40682,8 @@ extern const char lbl_803D2114[];extern s32 lbl_804761A0;
 char text[256];
 U64Pair elapsed;
 s64 latest;
-s64 predicted,limit,amount,steps,average, input;
-struct { s64 value; } shift;
+s64 predicted,amount,steps,shift,average, input;
+struct { s64 value; } limit;
 struct { u64 value; } delta;
 struct { u32 *p; } log;
 s32 i,sum,mean,difference,length,value,previous,count,index;
@@ -40720,8 +40719,8 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  }
 }else if(M2C_FIELD(arg0,s32*,0xC)==1){
  delta.value=arg1->a-predicted;
- limit=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x148)/M2C_FIELD(arg0,s64*,0x150);
- if(((s64)delta.value<0?-(s64)delta.value:(s64)delta.value)>limit){
+ limit.value=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x148)/M2C_FIELD(arg0,s64*,0x150);
+ if(((s64)delta.value<0?-(s64)delta.value:(s64)delta.value)>limit.value){
  M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=arg1->a;
  memset((u8*)arg0+0x18,0,0xF0);M2C_FIELD(arg0,s32*,0x14)=0;M2C_FIELD(arg0,s32*,0x1AC)++;M2C_FIELD(arg0,s32*,0x1B0)++;
  }else{
@@ -40734,8 +40733,8 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  if((average<0?-average:average)>amount){
  if(average>amount){steps=average*2/amount-1;M2C_FIELD(arg0,s32*,0x1A4)+=(s32)steps;}
  else {steps=average*2/amount+1;M2C_FIELD(arg0,s32*,0x1A8)+=(s32)-steps;}
- M2C_FIELD(arg0,s64*,0x180)=elapsed.a;shift.value=steps*amount/2;M2C_FIELD(arg0,s64*,0x188)=predicted+shift.value;
- for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)((s32*)arg0)[6+i]-=(s32)shift.value;
+ M2C_FIELD(arg0,s64*,0x180)=elapsed.a;shift=steps*amount/2;M2C_FIELD(arg0,s64*,0x188)=predicted+shift;
+ for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)((s32*)arg0)[6+i]-=(s32)shift;
  sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
  M2C_FIELD(arg0,s32*,0x1B8)=sum/M2C_FIELD(arg0,s32*,0x10);
  }
