@@ -14642,7 +14642,7 @@ M2C_UNK fn_80245990(s32 arg0, s32 arg1) {
 
 #pragma use_lmw_stmw on
 s32 fn_80245A20(void) {
-    return RunCallbacks(3);
+    return RunSlots(lbl_80460E38.slots[0], lbl_80460E38.running, lbl_80460E38.counts, 3);
 }
 
 #pragma use_lmw_stmw on
@@ -17362,6 +17362,7 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
 }
 #pragma pop
 
+typedef struct PtrRef8024B788 { void *p; } PtrRef8024B788;
 #pragma push
 #pragma global_optimizer off
 void fn_8024B788(s32 arg0) {
@@ -22440,9 +22441,6 @@ s32 fn_802559F8(void *arg0) {
     s32 h0, h1, h2, h3, h4, h5;
     s64 *a;
     s64 *b;
-    s64 *tailAddr;
-    u32 tailInt;
-    CriPtr559F8 tail;
     u8 *desc;
     s32 i;
 
@@ -22454,20 +22452,17 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 17; i++) {
         b[i] = 0;
     }
-    tailInt = (u32) arg0 + 0x88;
-    tailAddr = (s64 *) tailInt;
-    tail = *(CriPtr559F8 *) &tailAddr;
     for (i = 17; i < 34; i++) {
-        tail.p[i] = 0;
+        b[i] = 0;
     }
     for (i = 34; i < 51; i++) {
-        tail.p[i] = 0;
+        b[i] = 0;
     }
     for (i = 51; i < 68; i++) {
-        tail.p[i] = 0;
+        b[i] = 0;
     }
     for (i = 68; i < 79; i++) {
-        tail.p[i] = 0;
+        b[i] = 0;
     }
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
@@ -38864,7 +38859,6 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
-    s32 *grp = (s32 *) ((u8 *) arg1 + 0x280);
 
     M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
     M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
@@ -39032,7 +39026,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x274) = 0;
     M2C_FIELD(arg1, s32 *, 0x278) = 0;
     M2C_FIELD(arg1, s32 *, 0x27C) = 0;
-    grp[11] = 0;
+    M2C_FIELD(arg1, s32 *, 0x2AC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
     M2C_FIELD(arg1, s32 *, 0x2EC) = 0;
