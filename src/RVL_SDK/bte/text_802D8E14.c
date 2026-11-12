@@ -17583,6 +17583,7 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),tbl);
 
 #pragma scheduling 750
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_803018A8(void *arg0,u16 id,u16 limit,u8 *input,u8 *end) {
 u8 *fn_80302260(u8*,u32,u16*);
 u8 *fn_803025B0(u8*,u32,u16*);
@@ -17605,6 +17606,7 @@ u8 *record,*attr;
 s32 full=0;
 u8 *start,*p;
 u16 size,remaining,recordSize,offset;
+u8 pdu;
 s32 available,length;
 p=fn_80302260(input,limit,&uuids.count);
 if(!p || !uuids.count){fn_80302124(arg0,id,3,0);return;}
@@ -17648,8 +17650,9 @@ attr=fn_802D5BC0(2);
 if(!attr){if(lbl_804DCBA0[0x4630]>=1)fn_802D8780((void*)0xA0000,lbl_8041FEDC);return;}
 out=attr+0x11;
 M2C_FIELD(attr,u16*,4)=9;
+pdu=7;
 range=out+3;
-out[0]=7;out[1]=id>>8;out[2]=id;
+out[0]=pdu;out[1]=id>>8;out[2]=id;
 lengthField=range;
 if(M2C_FIELD(arg0,u16*,0x24)<=maximum)maximum=M2C_FIELD(arg0,u16*,0x24);
 range[2]=maximum>>8;range[3]=maximum;range+=4;
