@@ -673,14 +673,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  return *(f32 *)&u;
 }
 
-static inline f32 SwapF32pB_8004747C(f32 *p) {
- u32 u;
- f32 v;
- v = *p;
- u = SwapU32p_8004747C(&v);
- return *(f32 *)&u;
-}
-
 
 static inline f32 SwapF32_8004B150(f32 *p) {
  struct { f32 value; } v;
