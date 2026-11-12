@@ -1314,7 +1314,7 @@ void fn_802DA2BC(void *arg0){
 
 #pragma push
 #pragma global_optimizer off
-static inline void BteStartTimerDA30C(u8 *timer, void (*cb)(void), u8 *base) {
+static inline void BteStartTimerDA30C(u8 *base, void (*cb)(void), u8 *timer) {
     u8 *flag = base + 0x79;
     *flag = 1;
     M2C_FIELD(timer, void (**)(void), 8) = cb;
@@ -4477,7 +4477,7 @@ s32 fn_802E1F6C(s32 arg0) {
 #pragma scheduling reset
 void fn_802E2024(u8 *arg0, s32 arg1) {
     M2C_UNK fn_802D8E00(void *);
-    s32 callback = M2C_FIELD(lbl_804D8ED8, s32 *, 0x5A8);
+    u32 callback = M2C_FIELD(lbl_804D8ED8, s32 *, 0x5A8);
 
     fn_802D8E00(lbl_804D8ED8 + 0x590);
     M2C_FIELD(lbl_804D8ED8, s32 *, 0x5A8) = 0;
