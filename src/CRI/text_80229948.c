@@ -23524,7 +23524,6 @@ s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
     s32 fn_8025A390();
     extern void *lbl_80471E10[];
     s32 *var_r4;
-    u32 code;
     HookOwner57B40 owner;
     owner = *(HookOwner57B40 *)&arg0;
 
