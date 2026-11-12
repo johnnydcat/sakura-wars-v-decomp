@@ -7934,7 +7934,7 @@ s32 fn_800169EC(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x48) - 0xD) == 0;
 }
 
-#pragma opt_store_scheduling off
+#pragma opt_store_scheduling on
 #pragma cplusplus on
 extern "C" void fn_80016A00(void *arg0) {
 #pragma opt_store_scheduling on
@@ -32694,8 +32694,7 @@ s32 fn_8037D2CC(s32,s32,s32); f32 fn_80381560(s32);
 void *initial, *data;
 f32 *p,*values;
 u32 offset, startFrame, endFrame;
-s32 kind,i;
-register s32 count;
+s32 kind,i,count;
 f32 duration;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000)return;
 initial=M2C_FIELD(arg0,void**,0x2C);
