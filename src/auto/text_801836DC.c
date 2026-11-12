@@ -21077,7 +21077,6 @@ void fn_801ACEB4(void *arg0, void *arg1) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma scheduling 750
 s32 fn_801ACF80(void *arg0) {
  s32 fn_801C113C(void *);
  f32 fn_800B4758(s32);
