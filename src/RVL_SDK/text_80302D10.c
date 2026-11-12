@@ -9394,7 +9394,7 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
 #pragma dont_inline off
 #pragma opt_prologue on
 void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
-extern void *__GXData;
+extern GXDataPointer __GXData;
 void fn_80313770(void);
 void *gx=__GXData;
 if(M2C_FIELD(gx,s32*,0x5FC))fn_80313770();
