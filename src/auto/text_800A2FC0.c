@@ -25011,7 +25011,6 @@ void *fn_800D6868(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma opt_common_subs off
 void fn_800D6918(void *self) {
 
-extern Triple lbl_803ED2E8;
 extern const char lbl_803BA128[];
 void *arg0=self;
 u8 *data=(u8*)&lbl_803ED2E8;
