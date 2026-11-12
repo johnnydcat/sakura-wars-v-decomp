@@ -9435,7 +9435,7 @@ void fn_80313C20(u32 arg0, u32 arg1) {
 }
 
 void fn_80313C60(u32 arg0, u32 arg1) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx = __GXData;
     u32 reg = M2C_FIELD(gx, u32 *, 0x7C);
 
