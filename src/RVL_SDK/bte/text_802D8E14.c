@@ -6121,13 +6121,15 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
 }
 #pragma opt_propagation reset
 
-#pragma always_inline on
+#pragma dont_inline off
+#pragma auto_inline on
 static inline void ResetSyncSlot802E5A60(u8 *base, u16 handle) {
     *(u16 *)(base + 0x185E) = handle;
     *(u16 *)(base + 0x185C) = 0;
     *(u32 *)(base + 0x1864) = 0;
 }
-#pragma always_inline reset
+#pragma auto_inline reset
+#pragma dont_inline reset
 #pragma push
 #pragma opt_propagation off
 s32 fn_802E5A60(u32 arg0) {
@@ -15489,8 +15491,10 @@ void fn_802FC898(void *arg0, void *arg1)
     }
       M2C_FIELD(g, u8 **, 8) = p;
       M2C_FIELD(g, u16 *, 0xC) = len;
-      M2C_FIELD(arg1, u16 *, 4) += 2;
-      M2C_FIELD(arg1, u16 *, 2) -= 2;
+      off2 = M2C_FIELD(arg1, u16 *, 4) + 2;
+      sz2 = M2C_FIELD(arg1, u16 *, 2) - 2;
+      M2C_FIELD(arg1, u16 *, 4) = off2;
+      M2C_FIELD(arg1, u16 *, 2) = sz2;
       if (pf)
     {
       fn_802FC1BC(arg0, 0, arg1);
