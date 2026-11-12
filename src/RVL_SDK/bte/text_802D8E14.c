@@ -133,7 +133,7 @@ return 0;
 static inline u8 *BtmFindInquiryEntry3FE0c(u8 *base,void *address,u32 *index) {
 s32 fn_8021864C(void*,void*,s32);
 u8 *p=base+0x16e4;
-for(*index=0;*index<12;(*index)++,p+=28)if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;
+for(*index=0;*index<12;p+=28){if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;*index=*index+1;}
 return 0;
 }
 static inline u8 *BtmFindInquiryEntry3FE0d(u8 *base,void *address,u32 *index) {
