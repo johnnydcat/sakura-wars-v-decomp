@@ -5089,7 +5089,7 @@ other=buf+count*48;
 first=fn_8038E7DC(a,b);second=fn_8038E7DC(a,c);
 fn_8038E6EC(idx1,M2C_FIELD(a,s32*,8),count,M2C_FIELD(b,s32*,16),first);
 fn_8038E6EC(idx2,M2C_FIELD(a,s32*,8),count,M2C_FIELD(c,s32*,16),second);
-fn_8038E594(M2C_FIELD(arg0,s32*,8),idx1,idx2,count);
+fn_8038E594((E594Arg)M2C_FIELD(arg0,s32*,8),(E594Arg)idx1,(E594Arg)idx2,count);
 fn_8038DE88(buf,arg1,arg2,first,farg0);
 fn_8038DE88(other,arg1,arg3,second,farg1);
 fn_8038E078(other,buf,other,count,farg2);
