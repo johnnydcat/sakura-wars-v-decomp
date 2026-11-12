@@ -1175,10 +1175,7 @@ void fn_802D9C48(u8 *arg0)
 
 #pragma push
 #pragma opt_propagation off
-static inline void BteFillPacket802D9E6C(s16 *pkt, u8 status, s16 type) {
-    ((u8 *)pkt)[0xE] = status;
-    pkt[0] = type;
-}
+#pragma scheduling 7450
 void fn_802D9E6C(u8 *arg0) {
     s16 *fn_802D5A20(s32);
     M2C_UNK fn_802D92C0(s32);
