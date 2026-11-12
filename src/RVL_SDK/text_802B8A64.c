@@ -3546,14 +3546,15 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  extern u8 lbl_8057032C;extern s32 lbl_80570310;
  u16 table0[3],table1[3],x[3],y[3];
  u8 *base=(u8*)lbl_804A6778;
- s32 i,j;
+ register s32 i;
+ s32 j;
  u16 *v;u8 *info;u8 *out;
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
- info=base+0x418;
- info[0]=lbl_8057032C;
- if(M2C_FIELD(info,u32*,4)==fn_802BECB0()) {
+ base[0x418]=lbl_8057032C;
+ {u32 crc=fn_802BECB0();info=base+0x418;
+ if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
  u16 first=v[0];
@@ -3571,6 +3572,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  }
  }
  lbl_80570310=1;
+ }
  }
  }
 }
@@ -4044,7 +4046,7 @@ sample=(u32)(M2C_FIELD(p,u16 *,0x984)*100)>>1;
 avg=old;
 avg+=sample;
 avg/=10;
-value = avg > 100U ? 100 : avg;
+value = 100U < avg ? 100 : avg;
 p[0x983]=value;
 M2C_FIELD(p,u16 *,0x984)=0;
 {
@@ -5625,7 +5627,7 @@ WudCommand7200 copy;
 u16 size=arg2;
 s32 address=arg3;
 s32 level;
-s8 count;
+s32 count;
 s32 inner;
 command.command=0x17;
 command.length=6;
@@ -5638,8 +5640,8 @@ command.address=address;
 copy=command;
 level=OSDisableInterrupts();
 inner=OSDisableInterrupts();
-count=M2C_FIELD(arg0,u8*,1)-M2C_FIELD(arg0,u8*,0);
-if(count<0)count+=M2C_FIELD(arg0,s32*,8);
+count=(s8)(M2C_FIELD(arg0,u8*,1)-M2C_FIELD(arg0,u8*,0));
+if(count<0)count=(s8)(count+M2C_FIELD(arg0,s32*,8));
 OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(arg0,s32*,8)-1)==count) {OSRestoreInterrupts(level);return 0;}
 memset((u8*)M2C_FIELD(arg0,void **,4)+M2C_FIELD(arg0,s8*,1)*0x30,0,0x30);
