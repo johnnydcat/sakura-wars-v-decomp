@@ -6250,17 +6250,6 @@ extern "C" void fn_800AE0E4(void *arg0) {
 
 #pragma cplusplus off
 #pragma global_optimizer off
-extern const f64 lbl_80571D88;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 Cvt8_800AE144(u32 v) {
-union { u32 w[2]; f64 d; } u;
-u.w[0]=0x43300000;
-u.w[1]=v^0x80000000;
-return (f32)(u.d-lbl_80571D88);
-}
-#pragma pop
 void fn_800AE144(void *arg0) {
 M2C_UNK fn_8039E28C();
 void fn_800B3CA0(void*,s32,s32,void*,void*);
