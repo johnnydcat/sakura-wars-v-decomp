@@ -132,8 +132,10 @@ return 0;
 #pragma dont_inline off
 static inline u8 *BtmFindInquiryEntry3FE0c(u8 *base,void *address,u32 *index) {
 s32 fn_8021864C(void*,void*,s32);
+u32 n;
 u8 *p=base+0x16e4;
-for(*index=0;*index<12;(*index)++,p+=28)if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;
+for(n=0;n<12;n++,p+=28)if(p[0x1a] && fn_8021864C(p+10,address,6)==0){*index=n;return p;}
+*index=n;
 return 0;
 }
 static inline u8 *BtmFindInquiryEntry3FE0d(u8 *base,void *address,u32 *index) {
@@ -16425,8 +16427,8 @@ return 0;
 #pragma push
 #pragma scheduling reset
 u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
- u16 i;u8 *length;s32 j;
- *out++=0x35; length=out++;
+ u16 i;s32 j;u8 *length;
+ *out++=0x35; length=out; out=length+1;
  for(i=0;i<count;i++,entry+=0x14){
  if(M2C_FIELD(entry,u16*,0)==2){out[0]=0x19;out[1]=M2C_FIELD(entry,u16*,4)>>8;out[2]=M2C_FIELD(entry,u16*,4);out+=3;}
  else if(M2C_FIELD(entry,u16*,0)==4){out[0]=0x1A;out[1]=M2C_FIELD(entry,u32*,4)>>24;out[2]=M2C_FIELD(entry,u32*,4)>>16;out[3]=M2C_FIELD(entry,u32*,4)>>8;out[4]=M2C_FIELD(entry,u32*,4);out+=5;}
