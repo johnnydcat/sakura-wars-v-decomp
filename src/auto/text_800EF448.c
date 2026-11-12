@@ -12304,7 +12304,8 @@ void fn_80102EAC(u8 *arg0) {
     f32 tmp[3];
     f32 vec[4];
     f32 scale;
-    f32 z, y, x;
+    f32 y, z, x;
+    f32 sumX;
     void *obj;
     s32 effect;
     u8 **list;
@@ -12363,10 +12364,10 @@ void fn_80102EAC(u8 *arg0) {
             if (fn_80103810((s32)arg0, (s32)*(u8 **)((u8 *)M2C_FIELD(arg0, u8 ***, 0x4EC) + off), (s32)dir) == 0) {
                 p = *(u8 **)((u8 *)M2C_FIELD(arg0, u8 ***, 0x4EC) + off);
                 x = dir[0]; z = dir[2]; y = dir[1];
-                x = M2C_FIELD(p, f32 *, 0xBC) + x;
+                sumX = M2C_FIELD(p, f32 *, 0xBC) + x;
                 z = M2C_FIELD(p, f32 *, 0xC4) + z;
                 y = M2C_FIELD(p, f32 *, 0xC0) + y;
-                M2C_FIELD(p, f32 *, 0xBC) = x;
+                M2C_FIELD(p, f32 *, 0xBC) = sumX;
                 M2C_FIELD(p, f32 *, 0xC0) = y;
                 M2C_FIELD(p, f32 *, 0xC4) = z;
                 M2C_FIELD(p, f32 *, 0xC8) = lbl_805725F8;
@@ -12444,10 +12445,10 @@ void fn_80102EAC(u8 *arg0) {
                 fn_803A1100(dir, dir);
                 p = *(u8 **)((u8 *)M2C_FIELD(arg0, u8 ***, 0x4EC) + i);
                 x = dir[0]; z = dir[1];
-                x = M2C_FIELD(p, f32 *, 0xBC) + x;
+                sumX = M2C_FIELD(p, f32 *, 0xBC) + x;
                 y = M2C_FIELD(p, f32 *, 0xC0) + lbl_80572604;
                 z = M2C_FIELD(p, f32 *, 0xC4) + z;
-                M2C_FIELD(p, f32 *, 0xBC) = x;
+                M2C_FIELD(p, f32 *, 0xBC) = sumX;
                 M2C_FIELD(p, f32 *, 0xC0) = y;
                 M2C_FIELD(p, f32 *, 0xC4) = z;
                 M2C_FIELD(p, f32 *, 0xC8) = lbl_805725F8;
@@ -28856,11 +28857,11 @@ void *fn_8012233C(void *arg0) {
     extern u8 lbl_803FDAB0[];
     extern u8 lbl_803BD4E0[];
     struct { u8 *p; } tbl;
- u8 *vtable;
+    u8 *vtable;
     tbl.p = lbl_803BD4E0;
 
     fn_8018D934(arg0);
- vtable=lbl_803FDAB0;
+    vtable = lbl_803FDAB0;
     M2C_FIELD(arg0, void **, 0x10) = vtable;
     M2C_FIELD(arg0, void **, 0x34) = vtable + 0x38;
     M2C_FIELD(arg0, void **, 0x68) = tbl.p;
@@ -28871,6 +28872,7 @@ void *fn_8012233C(void *arg0) {
     M2C_FIELD(arg0, void **, 0x7C) = tbl.p + 0x578;
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     return arg0;
+#pragma scheduling reset
 }
 #pragma global_optimizer reset
 #pragma cplusplus on
