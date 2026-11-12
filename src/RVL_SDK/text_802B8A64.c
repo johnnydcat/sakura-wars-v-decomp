@@ -4032,21 +4032,23 @@ void fn_802BFC60(s32 arg0, void *arg1) {
     fn_802DE1E8(handle, q);
 }
 #pragma pop
+#pragma push
+#pragma opt_lifetimes off
 void fn_802BFE40(s32 arg0) {
 extern void *lbl_804A6CD0[];
 extern u16 lbl_80570332;
 u8 *p=lbl_804A6CD0[arg0];
 if(lbl_80570332==10) {
-u16 avg;
-u16 value;
 u16 old;
 u16 sample;
+u16 avg;
+u16 value;
 old=p[0x983]*9;
 sample=(u32)(M2C_FIELD(p,u16 *,0x984)*100)>>1;
 avg=old;
 avg+=sample;
 avg/=10;
-value = 100U < avg ? 100 : avg;
+value = avg > 100U ? 100 : avg;
 p[0x983]=value;
 M2C_FIELD(p,u16 *,0x984)=0;
 {
@@ -4069,6 +4071,7 @@ if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
 }
 }
 }
+#pragma pop
 
 #pragma opt_lifetimes off
 s32 fn_802BFF50(void *state,void *current,void *previous){
@@ -8990,7 +8993,6 @@ void fn_802D0650(s32 arg0) {
  extern u8 lbl_80419158[];
  extern u8 lbl_805703C5,lbl_805703C6;
  u8 *base=lbl_80419158;
- BteCfgS_802D0650 *cfg;
  u8 msg[0x100];
  s32 n;
  u8 count;
@@ -9005,8 +9007,7 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- cfg=(BteCfgS_802D0650 *)base;
- memcpy(msg+1,cfg->rec[(u8)lbl_805703C5].s,bytes);
+ memcpy(msg+1,base+0x1A4+(u8)lbl_805703C5*0xD+1,bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
@@ -9025,7 +9026,7 @@ extern u8 lbl_805703C5,lbl_805703C6;
 extern s32 lbl_805703C8,lbl_805703CC,lbl_805703D0;
 u8 msg1[256]; u8 msg[256];
 u8 *base=lbl_80419158;
-s32 n; u8 count; u8 chunk; s32 bytes; struct { s32 v; } i; u32 address,remaining; struct { u32 v; } src;
+s32 n; u8 count; u8 chunk; s32 bytes; struct { s32 v; } i; u32 address,remaining; struct { u8 *v; } src;
 if(arg0) {
 if((u32)lbl_805703D0==(u32)lbl_805703CC) {
 n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
@@ -9040,7 +9041,7 @@ remaining=(u32)lbl_805703D0-(u32)lbl_805703CC;
 chunk=remaining<251?remaining:251;
 address=lbl_805703C8+lbl_805703CC;
 msg[0]=address;msg[1]=address>>8;msg[2]=address>>16;msg[3]=address>>24;
-src.v=(u32)base+0xE8;
+src.v=base+0xE8;
 for(i.v=0;i.v<chunk;i.v++) msg[i.v+4]=*((u8 *)(((u32)src.v+lbl_805703CC)+i.v)+8);
 lbl_805703CC+=chunk;
 fn_802D33E0((s32)(base+0x8D8),lbl_805703CC);
