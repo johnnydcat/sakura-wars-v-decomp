@@ -17738,11 +17738,6 @@ u8 *fn_80301E00(u8 *arg0,u16 *arg1,u16 arg2) {
 #pragma scheduling 7450
 #pragma global_optimizer off
 #pragma scheduling 604
-static inline u8 *BteCopyAttrs(u8 *p, u32 *a) {
-    s32 i;
-    for(i=0;i<(s32)a[0];i++) *p++=M2C_FIELD(a,u8**,4)[i];
-    return p;
-}
 u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     s32 i;
     u8 *p;
