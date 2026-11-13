@@ -1247,7 +1247,7 @@ void fn_802D9E6C(u8 *arg0) {
 
 #pragma pop
 
-#pragma scheduling 603
+#pragma scheduling 7450
 void fn_802D9FD8(void *arg0){
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
