@@ -562,7 +562,7 @@ extern "C" void fn_802AF410();
 extern "C" void fn_802A8020(void *arg0)
 {
   u32 start;
-  VNode **head2;
+  u8 *new_var;
   s32 lock;
   lock = ((s32) arg0) + 0x354;
   fn_803519D0(lock);
@@ -572,8 +572,8 @@ extern "C" void fn_802A8020(void *arg0)
   fn_80297CC0();
   fn_802939F0();
   fn_80293C80();
-  head2 = (VNode **) (((u8 *) arg0) + 0x388);
-  VList_Call1(head2);
+  new_var = ((u8 *) arg0) + 0x388;
+  VList_Call1((VNode **) new_var);
   fn_8029A410();
   fn_8029A5A0();
   fn_802AFB40();
@@ -608,7 +608,7 @@ void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
 s32 OSRestoreInterrupts(s32);
 #pragma opt_lifetimes on
 s32 fn_802A81A0(BitPool *arg0) {
-s32 offset; u8 bits; s32 level; s32 count; s32 i; u32 mask; s32 j; u8 *p;
+s32 offset; u8 bits; u8 *p; s32 level; s32 count; s32 i; u32 mask; s32 j;
 level=OSDisableInterrupts();
 if(arg0->used>=arg0->capacity){OSRestoreInterrupts(level);return 0;}
 count=((arg0->capacity+7)&~7)/8;
@@ -616,7 +616,7 @@ for(i=0;i<count;i++){
 p=&arg0->bits[i]; bits=*p;
 if(bits!=0xFF){mask=1;for(j=0;j<8;j++){
 if((bits&mask)==0){
-arg0->bits[i]|=mask; arg0->used++;
+*p|=mask; arg0->used++;
 offset=arg0->elemSize*(j+i*8);
 arg0=(BitPool *)(offset+arg0->base);
 OSRestoreInterrupts(level);return (s32)arg0;
@@ -835,6 +835,8 @@ extern "C" s32 fn_802A8AE0(void *arg0, u16 *arg1, u16 *arg2, s32 arg3, s32 arg4)
 
 #pragma cplusplus reset
 #pragma cplusplus on
+#pragma push
+#pragma opt_propagation off
 extern "C" void *fn_802A8CA0(void *arg0) {
     typedef struct {
         u8 pad[0x178];
@@ -856,19 +858,19 @@ extern "C" void *fn_802A8CA0(void *arg0) {
     Self *self;
     s32 zero;
     u8 *pool;
-    u8 *vtbl;
+    u32 vtbl;
     void *list;
 
     self = (Self *)arg0;
     fn_80298840(self);
     zero = 0;
     pool = self->pool;
-    vtbl = lbl_80415E00;
+    vtbl = (u32)lbl_80415E00;
     list = &self->head;
-    M2C_FIELD(self, void **, 0) = vtbl;
+    M2C_FIELD(self, void **, 0) = (void *)vtbl;
     M2C_FIELD(self, s32 *, 0xB4) = zero;
     M2C_FIELD(self, s32 *, 0xB8) = zero;
-    M2C_FIELD(self, void **, 0xBC) = vtbl + 0x24;
+    M2C_FIELD(self, void **, 0xBC) = (void *)(vtbl + 0x24);
     M2C_FIELD(self, u8 *, 0x100) = zero;
     M2C_FIELD(self, u8 *, 0x101) = zero;
     M2C_FIELD(self, s32 *, 0x158) = zero;
@@ -891,6 +893,7 @@ extern "C" void *fn_802A8CA0(void *arg0) {
     fn_8029CC20(&self->count, self->pool, 0x680, 0x34);
     return arg0;
 }
+#pragma pop
 #pragma cplusplus reset
 
 void *fn_802A8D90(void *arg0, s32 arg1) {
@@ -1078,20 +1081,22 @@ s32 index;
 u32 start;
 s32 advance;
 u8 *q,*src;
-s32 j,level=0;
+s32 j,level;
 u32 samples,length;
 u8 *p;
 s32 i;
+void *none;
 fn_803519D0(fn_802A7B20()+0x354);
 if(!M2C_FIELD(arg0,u8*,0x103)) {
  fn_80351AB0(fn_802A7B20()+0x354); return 0;
 }
 if(!M2C_FIELD(arg0,u8*,0x102)) {
  if(!fn_802AA130((u8*)arg0,M2C_FIELD(arg0,s32*,0x814))) {
+  none = 0;
   for(p=(u8*)arg0,i=0;i<M2C_FIELD(arg0,s32*,0x810);p+=0x34,i++) {
    if(M2C_FIELD(p,s32*,0x818)) {
     fn_802A8290(M2C_FIELD(arg0,void**,0x804),M2C_FIELD(p,s32*,0x818));
-    M2C_FIELD(p,s32*,0x818)=level;
+    M2C_FIELD(p,void**,0x818)=none;
    }
   }
   fn_80351AB0(fn_802A7B20()+0x354); return 0;
@@ -1588,7 +1593,7 @@ extern void fn_802AD8A0(s32, s32, f32);
 extern void fn_802AD8E0(s32, s32, void *);
 f32 sends[3], levels[4];
 f32 volume, pitch, pan, surround, scale, value, extra;
-f32 ratio;
+f32 attenuation, ratio, denominator, pitchGain, gain, panOffset;
 s32 irq;
 f32 *p;
 u8 mode, flag;
@@ -1598,22 +1603,24 @@ f32 *q;
 u8 *entry;
 u8 panByte;
 if (M2C_FIELD(arg1,u8*,0)==0) return;
-ratio=(f32)M2C_FIELD(arg1,u8*,8)/lbl_80575164;
+denominator=lbl_80575164;
+ratio=(f32)M2C_FIELD(arg1,u8*,8);
+ratio/=denominator;
 volume=lbl_80575160;
-volume*=M2C_FIELD(arg0,f32*,4);
+gain=M2C_FIELD(arg0,f32*,4); volume*=gain;
 volume*=ratio;
-volume*=M2C_FIELD(arg1,f32*,0x30);
+attenuation=M2C_FIELD(arg1,f32*,0x30); volume*=attenuation;
 pitch=lbl_80575160;
-pitch*=M2C_FIELD(arg0,f32*,8);
+pitchGain=M2C_FIELD(arg0,f32*,8); pitch*=pitchGain;
 pan=lbl_80575148;
-pan+=M2C_FIELD(arg0,f32*,12);
+panOffset=M2C_FIELD(arg0,f32*,12); pan+=panOffset;
 panByte=M2C_FIELD(arg1,u8*,9);
 if (panByte<=1U) pan+=(f32)(panByte-63)/lbl_80575168;
 else pan+=(f32)(panByte-64)/lbl_80575168;
 pan+=M2C_FIELD(arg1,f32*,0x34);
 surround=lbl_80575148;
 scale=lbl_80575160;
-surround+=M2C_FIELD(arg0,f32*,0x10);
+pitchGain=M2C_FIELD(arg0,f32*,0x10); surround+=pitchGain;
 scale+=M2C_FIELD(arg0,f32*,0x14);
 value=M2C_FIELD(arg0,f32*,0x18);
 extra=lbl_80575148;
@@ -1645,9 +1652,10 @@ extern "C" u32 fn_802ADAE0(void*);
 #pragma global_optimizer on
 extern "C" void fn_802AA710(void *arg0) {
 void *voice;
+void *self;
 
 if(M2C_FIELD(arg0,u8*,0x102) && M2C_FIELD(arg0,u8*,0xB58) && (voice=M2C_FIELD(arg0,void**,0xB5C))!=0) {
-void *self=arg0;
+self=arg0;
 bool valid=false;
 void **ref=M2C_FIELD(voice,void***,0xC);
 if(ref) {
@@ -2180,7 +2188,7 @@ void fn_802AB7A0(s32 arg0) {
 
 #pragma opt_unroll_loops off
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 4
 void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct {
         f32 a;
