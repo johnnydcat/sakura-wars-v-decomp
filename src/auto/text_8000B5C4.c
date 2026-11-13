@@ -14952,7 +14952,7 @@ u32 bits6; f32 raw6;
 u32 bits7; f32 raw7;
 u32 bits8; f32 raw8;
 u32 bits9; f32 raw9;
-register f32 *data; s32 remainder,obj; f32 high,low0,low5,low7,low9, numerator, sample, upper5, upper7;
+f32 *data; s32 remainder,obj; f32 high,low0,low5,low7,low9, numerator, sample, upper5, upper7;
 
 if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32*,0x68))<1) goto fail;
 raw1=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc); bits1=__lwbrx(&raw1,0); low0=(*(f32*)&bits1);
