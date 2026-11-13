@@ -728,7 +728,6 @@ s32 fn_8016281C(void *arg0) {
     s32 flag;
     s32 state;
     u8 *found;
-    u32 n;
 
     res = GetResource2816(arg0, 0);
     {
@@ -856,25 +855,28 @@ s32 fn_8016281C(void *arg0) {
         }
     }
     }
-    found = FindStageEntry2816();
-    n = found ? M2C_FIELD(found, u32 *, 4) : 0;
-    if (n >= 2) {
-        state = fn_8019F8C0((u8 *)arg0 + 0x34);
-        flag = 1;
-        if (state == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
-            flag = 0;
+    {
+        u32 n;
+        found = FindStageEntry2816();
+        n = found ? M2C_FIELD(found, u32 *, 4) : 0;
+        if (n >= 2) {
+            state = fn_8019F8C0((u8 *)arg0 + 0x34);
+            flag = 1;
+            if (state == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
+                flag = 0;
+            }
+            if (flag) {
+                M2C_FIELD(arg0, s32 *, 0x1F0) = 1;
+                M2C_FIELD(arg0, s32 *, 0x1F4) = 1;
+                M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
+            }
         }
-        if (flag) {
-            M2C_FIELD(arg0, s32 *, 0x1F0) = 1;
-            M2C_FIELD(arg0, s32 *, 0x1F4) = 1;
-            M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
+        found = FindStageEntry2816();
+        list = found ? M2C_FIELD(found, u32 **, 8) : NULL;
+        key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
+        for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < n; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
+            if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
         }
-    }
-    found = FindStageEntry2816();
-    list = found ? M2C_FIELD(found, u32 **, 8) : NULL;
-    key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
-    for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < n; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
-        if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
     }
     M2C_FIELD(arg0, u32 *, 0x1C8) = list[M2C_FIELD(arg0, u32 *, 0x1C4)];
     return 1;
@@ -984,11 +986,7 @@ if (M2C_FIELD(arg0, void ***, 0x1A8) != NULL) {
 }
 cam = M2C_FIELD(fn_8000FBB0(1), void **, 0x24);
 count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x224);
-i = 0;
-z48 = i;
-z18 = z48;
-z8 = z18;
-for (off = 0; i < count; i++, off += 4) {
+for (i = 0, z48 = i, z18 = i, z8 = i; i < count; i++, off += 4) {
     if (*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + off) == NULL) continue;
     {
         u8 *list = (u8 *)lbl_8056FFBC + 0x64;
@@ -7340,8 +7338,9 @@ Variant v;
 V4 pos, rot;
 V4 p2, r2;
 V4 dir, neg, res, tmp;
-s32 value, type, ok;
+s32 value, type;
 void *data, *p, *scene, *obj;
+s32 ok;
 V4 *src;
 s32 *entry;
 self = arg0;
