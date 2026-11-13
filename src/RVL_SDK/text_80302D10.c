@@ -11457,7 +11457,7 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     u32 reg = 0;
 
     reg = __rlwimi(reg, 0x44, 24, 0, 7);
