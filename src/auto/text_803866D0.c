@@ -4318,6 +4318,7 @@ void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
 #pragma use_lmw_stmw reset
 
 #pragma scheduling reset
+#pragma scheduling 7400
 void fn_8038E594(u16 *arg0, u16 *arg1, u16 *arg2, s32 arg3) {
     u16 *dst = arg0;
     u16 *a = arg1;
@@ -4331,6 +4332,7 @@ void fn_8038E594(u16 *arg0, u16 *arg1, u16 *arg2, s32 arg3) {
         *dst++ = (u32)x | (u32)y;
     }
 }
+#pragma scheduling reset
 
 #pragma push
 #pragma auto_inline off
@@ -13042,7 +13044,6 @@ void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
 }
 
 void fn_8039F828(f32 *m, const f32 *q) {
-#pragma opt_propagation on
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
     extern f32 lbl_80575BD0;
@@ -13066,7 +13067,7 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 a;
     f32 b;
 
-    x = q[0];
+    x = *(volatile f32 *)&q[0];
     two = lbl_80575BD0;
     y = q[1];
     z = q[2];
@@ -15434,19 +15435,6 @@ s32 fn_803A3628(void *arg0, void *arg1) {
     return 1;
 }
 
-typedef union { f64 d; u32 words[2]; } IntFloat36C0;
-extern const f64 lbl_80575C18;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 SignedIntToFloat36C0(s32 value) {
-    IntFloat36C0 bits;
-    bits.words[0] = 0x43300000;
-    bits.words[1] = (u32) value ^ 0x80000000;
-    return (f32) (bits.d - lbl_80575C18);
-}
-#pragma pop
-
 #pragma push
 #pragma auto_inline off
 #pragma push
@@ -15469,8 +15457,8 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     f = (x >> 0xB) & 4;
     g = (x >> 0xF) & 1;
     h = (x >> 0xD) & 2;
-    b = -(-b - c);
-    a = -(-a - d);
+    b += c;
+    a += d;
     *arg0 = (f32) ((b + a) + ((f + e) + (g + h)));
     return 1;
 }
@@ -18121,18 +18109,18 @@ return valid;
 #pragma scheduling 750
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
-const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
+u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
 s32 num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
 u32 kind;
 u32 hdr,low,mask;
-if(0<count) {
+if(count>0) {
 if(!data) return 0;
 rowv=(s32*)((u8*)state+0x2C);
 colv=(s32*)((u8*)state+0x40);
 M2C_FIELD(state,u32*,0x58)=count*4; M2C_FIELD(state,const u8 **,0x54)=data;
 M2C_FIELD(state,const u8 **,0x5C)=data; M2C_FIELD(state,const u8 **,0x60)=data;
 do {
-p=M2C_FIELD(state,const u8 **,0x5C); word=*(u32*)p; hdr=__lwbrx(&word,0);
+p=(u8*)M2C_FIELD(state,const u8 **,0x5C); word=*(u32*)p; hdr=__lwbrx(&word,0);
 num=(hdr>>16)&255; kind=hdr&0x7F000000; low=hdr&65535;
 if(!num)num=256;
 M2C_FIELD(state,s32*,0x64)=kind; M2C_FIELD(state,u32*,0x6C)=low;
@@ -18216,7 +18204,7 @@ success:M2C_FIELD(state,const u8 **,0x60)=p;valid=1;goto parsed;
 failure:valid=0;
 parsed:;
 if(!valid)return 0;
-p=M2C_FIELD(state,const u8 **,0x60);
+p=(u8*)M2C_FIELD(state,const u8 **,0x60);
 if((u32)(p-M2C_FIELD(state,const u8 **,0x54))<M2C_FIELD(state,u32*,0x58)) {M2C_FIELD(state,const u8 **,0x5C)=p;more=1;}else more=0;
 }while(more);
 }
