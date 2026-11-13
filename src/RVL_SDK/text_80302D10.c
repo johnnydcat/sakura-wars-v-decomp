@@ -9679,7 +9679,7 @@ u32 fn_803140F0(f32 farg0) {
 
 #pragma opt_lifetimes off
 void fn_803141C0(u8 *arg0, u32 arg1) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXDataC;
     void *gx;
     u32 reg0;
     u32 reg1;
@@ -9699,7 +9699,7 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
     reg2 = __rlwimi(reg2, arg1, 0, 8, 31);
     reg2 = __rlwimi(reg2, 0x51, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
+    gx = __GXDataC;
     *(volatile u32 *) 0xCC008000 = reg1;
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg2;
@@ -10962,19 +10962,18 @@ void fn_80316170(s32 arg0, u32 *arg1) {
 #pragma push
 #pragma opt_lifetimes off
 void fn_803161D0(s32 arg0, u32 *arg1) {
-    extern GXDataPointer __GXData;
-    u32 id = arg0 * 2;
+    extern GXDataPointer const __GXDataC;
     u32 reg0;
     u32 reg1;
     u32 w0 = arg1[0];
     u32 w1 = arg1[1];
 
-    reg0 = (id + 0xE0) << 24;
+    reg0 = (arg0 * 2 + 0xE0) << 24;
     reg0 = __rlwimi(reg0, w0, 16, 21, 31);
     reg0 = __rlwimi(reg0, w1, 12, 9, 19);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg0;
-    reg1 = (id + 0xE1) << 24;
+    reg1 = (arg0 * 2 + 0xE1) << 24;
     reg1 = __rlwimi(reg1, w1, 16, 21, 31);
     reg1 = __rlwimi(reg1, w0, 12, 9, 19);
     *(volatile u8 *) 0xCC008000 = 0x61;
@@ -10983,7 +10982,7 @@ void fn_803161D0(s32 arg0, u32 *arg1) {
     *(volatile u32 *) 0xCC008000 = reg1;
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg1;
-    M2C_FIELD(__GXData, u16 *, 2) = 0;
+    M2C_FIELD(__GXDataC, u16 *, 2) = 0;
 }
 #pragma pop
 
