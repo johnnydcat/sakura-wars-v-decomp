@@ -10464,7 +10464,6 @@ void fn_8023C960(void *arg0,void *arg1,void *arg2,void *arg3,void *arg4) {
 #pragma dont_inline off
 #pragma use_lmw_stmw off
 #pragma scheduling reset
-#pragma sdata2_threshold 0
 void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32 arg6) {
 
 extern s32 lbl_80411EC0[];
