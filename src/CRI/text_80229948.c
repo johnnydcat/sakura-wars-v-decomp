@@ -1174,6 +1174,9 @@ static inline void HookCallback_Invoke(HookCallback *cb) {
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
+static inline HookCallback *HookCallback_Ptr(HookCallback *cb) {
+    return cb;
+}
 #pragma cplusplus on
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
@@ -14368,11 +14371,11 @@ M2C_UNK fn_80244D08(void) {
 #pragma opt_propagation off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
+    extern s32 lbl_80460E50[];
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
     HookCallback *cb = &state->callbacks[1];
-    HookCallback *argcb;
 
     if (cb->fn != NULL) {
         state->depth = state->depth - 1;
@@ -14382,8 +14385,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        argcb = &state->callbacks[1];
-        cb->fn(argcb->arg);
+        cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
 #pragma pop
 }
@@ -25491,7 +25493,7 @@ align=(u32)a&3; out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20)
 switch(align) {
 case 0: for(i=0;i<8;i++) {
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1.value=*(u32*)(b+4);
-out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1.value);
+{u32 first=AvgPel8025A8D0(a0,b0); u32 second=AvgPel8025A8D0(a1,b1.value); out[0]=first;out[1]=second;}
 a+=stride; b+=stride; out+=2;
 } break;
 case 1: a-=1; b-=1; for(i=0;i<8;i++) {
@@ -25499,7 +25501,7 @@ am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u32*)a<<8)|(am>>24);
 b0=(*(u32*)b<<8)|(bm>>24);
 a1=(am<<8)|*(u8*)(a+8); b1.value=(bm<<8)|*(u8*)(b+8);
-out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1.value);
+{u32 first=AvgPel8025A8D0(a0,b0); u32 second=AvgPel8025A8D0(a1,b1.value); out[0]=first;out[1]=second;}
 a+=stride; b+=stride; out+=2;
 } break;
 case 2: a-=2; b-=2; for(i=0;i<8;i++) {
@@ -25507,7 +25509,7 @@ am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u16*)(a+2)<<16)|(am>>16);
 b0=(*(u16*)(b+2)<<16)|(bm>>16);
 a1=(am<<16)|*(u16*)(a+8); b1.value=(bm<<16)|*(u16*)(b+8);
-out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1.value);
+{u32 first=AvgPel8025A8D0(a0,b0); u32 second=AvgPel8025A8D0(a1,b1.value); out[0]=first;out[1]=second;}
 a+=stride; b+=stride; out+=2;
 } break;
 case 3: a-=3; b-=3; for(i=0;i<8;i++) {
@@ -25515,7 +25517,7 @@ am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u32*)a<<24)|(am>>8);
 b0=(*(u32*)b<<24)|(bm>>8);
 a1=(am<<24)|(*(u32*)(a+8)>>8); b1.value=(bm<<24)|(*(u32*)(b+8)>>8);
-out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1.value);
+{u32 first=AvgPel8025A8D0(a0,b0); u32 second=AvgPel8025A8D0(a1,b1.value); out[0]=first;out[1]=second;}
 a+=stride; b+=stride; out+=2;
 } break;
 }
@@ -32240,14 +32242,15 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
-#pragma opt_lifetimes off
+#pragma push
+#pragma scheduling 7400
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
 
     arg1 = arg2;
     return (((s64) carry + arg0) << 32) | arg1;
 }
-#pragma opt_lifetimes reset
+#pragma pop
 
 void fn_80270B50(void) {
     extern volatile s32 lbl_804761B0[];
@@ -37365,7 +37368,7 @@ u64 fn_8028111C(void*);u64 fn_802811F4(void*);void fn_80281310(void*,s64);s32 fn
     s32 temp_r28;
     s32 temp_r27;
     s32 temp_r4;
-    s64 temp_ret;
+    u64 temp_ret;
     s32 var_r0;
     s32 var_r0_2;
     s32 var_r0_3;
