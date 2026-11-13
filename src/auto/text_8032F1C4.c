@@ -1401,7 +1401,9 @@ void fn_803318A0(void *arg0, s8 arg1) {
 #pragma push
 #pragma global_optimizer off
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
-    return 0;
+    CharWidths w = arg0->slot17();
+
+    return w.advance;
 }
 #pragma pop
 #pragma cplusplus reset
