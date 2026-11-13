@@ -1,5 +1,6 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
+#pragma pool_data on
 void fn_80325CD0(const u64 *, const void *, s32 *);
 #pragma push
 #pragma dont_inline off
