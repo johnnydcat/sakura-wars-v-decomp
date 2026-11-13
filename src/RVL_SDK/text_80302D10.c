@@ -9870,19 +9870,14 @@ M2C_FIELD(gx,u16*,2)=0;
 }
 
 void fn_803146F0(void) {
-    extern GXDataPointer __GXData;
     u32 reg0 = 0x550003FF;
     u32 reg1 = 0x560003FF;
-    struct GXRef { void *p; } gx;
-    volatile u8 *pipe;
 
-    pipe = (volatile u8 *) 0xCC008000;
-    pipe[0] = 0x61;
-    *(volatile u32 *) pipe = reg0;
-    gx = *(const struct GXRef *)&__GXData;
-    pipe[0] = 0x61;
-    *(volatile u32 *) pipe = reg1;
-    M2C_FIELD(gx.p, u16 *, 2) = 0;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg0;
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    *(volatile u32 *) 0xCC008000 = reg1;
+    M2C_FIELD(__GXDataC, u16 *, 2) = 0;
 }
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     M2C_FIELD(arg0, f32 *, 0x10) = farg0;
