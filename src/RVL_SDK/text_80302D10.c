@@ -2505,7 +2505,7 @@ fn_8030C0A0(M2C_FIELD(bootInfo_80570528,void**,0x38),((lbl_804E5D00[2] << (~*(vo
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_80306710(void) {
     extern u32 lbl_80570524;
     extern s32 MotorState_80570510;
@@ -2523,13 +2523,6 @@ void fn_80306710(void) {
 
     MotorState_80570510 = 1;
     switch (lbl_80570524) {
-    case 0: case 3: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
-    case 14: case 16: case 17: case 18: case 19: case 20: case 21: case 22:
-    case 23: case 24: case 25: case 26: case 27: case 28: case 29: case 30:
-    case 31: case 32: case 33: case 34: case 35: case 36: case 37: case 38:
-    case 39: case 40: case 41:
-    default:
-        break;
     case 4:
     case 5:
     case 13:
@@ -2559,6 +2552,7 @@ void fn_80306710(void) {
     fn_8030BA40(1);
     fn_8030BA50(fn_80306A30);
 }
+#pragma opt_propagation reset
 #pragma pop
 
 #pragma push
@@ -3833,7 +3827,7 @@ void fn_80308E30(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_propagation off
 s32 __DVDGetCoverStatus(void) {
     M2C_UNK fn_8030C400(void (*)(void));
     s32 fn_8030C3D0(void);
@@ -3843,6 +3837,12 @@ s32 __DVDGetCoverStatus(void) {
     extern s64 lbl_80570508;
     extern u32 lbl_8057050C;
     s32 status;
+ s64 now;
+ u32 busClock;
+ u32 high;
+ u32 low;
+ u32 ticksPerMs;
+ u32 timeout;
 
     lbl_805704E4 = 0;
     fn_8030C400((void (*)(void))fn_80308E30);
@@ -3852,11 +3852,18 @@ s32 __DVDGetCoverStatus(void) {
         return 0;
     }
     status = fn_8030C3D0();
-    if (__OSGetSystemTime() - (((s64)(*(volatile u32 *)&lbl_80570508) << 32) | (*(volatile u32 *)&lbl_8057050C)) < (s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100)) {
+    now = __OSGetSystemTime();
+ busClock=*(u32 *)0x800000F8;
+ high = *(volatile u32 *)&lbl_80570508;
+ low = *(volatile u32 *)&lbl_8057050C;
+ ticksPerMs=(busClock / 4) / 1000;
+ timeout=ticksPerMs * 100;
+    if (now - (((s64)high << 32) | low) < (s64)timeout) {
         return 0;
     }
     return (status & 1) ? 1 : 2;
 }
+#pragma opt_propagation reset
 #pragma pop
 void fn_80308F10(void (*arg0)(s32, void *)) {
 s32 OSDisableInterrupts(void);
@@ -8140,18 +8147,18 @@ s32 fn_803119E0(void) {
     u32 bEnd;
     u32 aStart;
     u32 same;
-    s32 d2;
+    
 
     same = 0;
     if (lbl_805705E8 == 0 || (u32)lbl_805705E9 == 0) {
         return 0;
     }
-    aStart = M2C_FIELD(lbl_804E6A60, u32 *, 0);
+    aStart = *(u32 *)(bStart = (u32)lbl_804E6A60);
     bStart = M2C_FIELD(lbl_804E6A84, u32 *, 0);
     if (bStart == aStart) {
         same = 1;
     }
-    aEnd = M2C_FIELD(lbl_804E6A60, u32 *, 4);
+    aEnd = *(u32 *)((bEnd = (u32)lbl_804E6A60) + 4);
     bEnd = M2C_FIELD(lbl_804E6A84, u32 *, 4);
     if (bEnd == aEnd) {
         same += 1;
@@ -8160,9 +8167,9 @@ s32 fn_803119E0(void) {
         return 1;
     }
     d1 = bEnd - aStart;
-    d2 = aEnd - bStart;
+    aStart = aEnd - bStart;
     overlap = 0;
-    if ((d1 > 0 && d2 > 0) || (d1 < 0 && d2 < 0)) {
+    if ((d1 > 0 && (s32)aStart > 0) || (d1 < 0 && (s32)aStart < 0)) {
         overlap = 1;
     }
     if (overlap) {
@@ -8647,21 +8654,14 @@ void fn_803125F0(void) {
     u32 cols;
     u32 tex;
     u8 *gx;
-    u8 op;
-
     *(volatile u8 *) 0xCC008000 = 8;
-    gx = (u8 *) __GXData;
+    gx = (u8 *)__GXData;
     *(volatile u8 *) 0xCC008000 = 0x50;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x14);
     *(volatile u8 *) 0xCC008000 = 8;
-    op = 0x60;
-    *(volatile u8 *) 0xCC008000 = op;
+    *(volatile u8 *) 0xCC008000 = 0x60;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x18);
-    if (M2C_FIELD(gx, u8 *, 0x525) != 0) {
-        nrm = 2;
-    } else {
-        nrm = M2C_FIELD(gx, u8 *, 0x524) != 0;
-    }
+    nrm = gx[0x525] ? 2 : (gx[0x524] != 0);
     cols = (u32) (33 - __cntlzw((M2C_FIELD(gx, u32 *, 0x14) >> 13) & 0xF)) >> 1;
     tex = (u32) (33 - __cntlzw(M2C_FIELD(gx, u32 *, 0x18) & 0xFFFF)) >> 1;
     *(volatile u8 *) 0xCC008000 = 0x10;
@@ -9138,7 +9138,7 @@ void fn_80313320(void) {
     M2C_UNK OSSleepThread(void *);
     void fn_80313770(void);
     void fn_802D5380(void);
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     extern u8 lbl_80570610;
     extern M2C_UNK lbl_80570608;
     M2C_UNK level;
@@ -9633,7 +9633,7 @@ void fn_803140C0(u32 arg0) {
 #pragma push
 #pragma opt_propagation off
 u32 fn_803140F0(f32 farg0) {
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     extern const f32 lbl_80575418;
     u32 fn_802158B4(f32);
     u32 reg;
@@ -10387,6 +10387,8 @@ M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
 
 #pragma push
 #pragma optimization_level 2
+#pragma opt_lifetimes off
+#pragma scheduling 7455
 void fn_803153E0(void *arg0, s32 arg1) {
     extern GXDataPointer __GXData;
     void __GXFlushTextureState(void);
@@ -10407,6 +10409,7 @@ void fn_803153E0(void *arg0, s32 arg1) {
     p[3] = M2C_FIELD(arg0, u32 *, 8);
     M2C_FIELD(arg0, u32 *, 0) = reg;
 }
+#pragma scheduling reset
 #pragma pop
 
 void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32 arg5) {
