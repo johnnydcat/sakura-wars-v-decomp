@@ -17455,6 +17455,17 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
 }
 #pragma pop
 
+typedef struct CriColor908X {
+    f32 a[256];
+    f32 b[256];
+    f32 c[256];
+    f32 m[9];
+    u8 pad24[0x24];
+    f32 *out0;
+    f32 *out1;
+    f32 *out2;
+    u8 pad54[4];
+} CriColor908X;
 typedef struct PtrRef8024B788 { void *p; } PtrRef8024B788;
 #pragma push
 #pragma global_optimizer off
