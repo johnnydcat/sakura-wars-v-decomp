@@ -17277,6 +17277,7 @@ extern "C" s32 fn_800C4E24(void *);
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp48;
     u32 sp44;
