@@ -6,6 +6,7 @@
 
 
 typedef struct BtePtrWrap { u8 *p; } BtePtrWrap;
+void fn_802E5B9C(u32, s16);
 typedef struct BtePktWrap { s16 *p; } BtePktWrap;
 struct BtePairStateView6800 { u8 reserved[0x80]; u8 mode; u8 state; };
 typedef M2C_UNK BteResult0A24;
@@ -1004,14 +1005,12 @@ void fn_802D9A50(u8 *arg0) {
   s32 fn_802E32C8(void*,void*,void*);
   void fn_802DA878(void *);
   void fn_802DA908(u8*);
-  s32 v0;
-  s32 v1;
+  s32 *p;
   fn_802E3890(0);
-  v0 = M2C_FIELD(arg0, s32*, 0x18);
-  M2C_FIELD(lbl_804D8AF8, s32*, 0) = v0;
-  v1 = M2C_FIELD(arg0, s32*, 0x14);
-  M2C_FIELD(lbl_804D8AF8, s32*, 8) = v1;
-  fn_802E32C8(arg0+8,(void*)fn_802DA878,(void*)fn_802DA908);
+  M2C_FIELD(lbl_804D8AF8, s32*, 0) = M2C_FIELD(arg0, s32*, 0x18);
+  p = (s32*)lbl_804D8AF8;
+  p[2] = M2C_FIELD(arg0, s32*, 0x14);
+  fn_802E32C8(arg0+8,fn_802DA878,fn_802DA908);
 }
 #pragma scheduling reset
 void fn_802D9AB0(void) {
@@ -1926,19 +1925,20 @@ void fn_802DB88C(void) {
 
 #pragma scheduling 745
 #pragma scheduling 745
+#pragma scheduling 745
 void fn_802DB890(void) {
- extern s32 lbl_804D8A38[104];
- void *fn_802D5BC0(s32);
- void fn_802ED1F4(void*,u8);
- void fn_802DB88C(void);
- void fn_802E12DC(u32);
- struct BteInit804D8A38 { u8 pad[0x7E]; u8 enable; };
- void *p;
+    extern s32 lbl_804D8A38[104];
+    void *fn_802D5BC0(s32);
+    void fn_802ED1F4(void *, u8);
+    void fn_802DB88C(void);
+    void fn_802E12DC(u32);
+    struct BteInit804D8A38 { u8 pad[0x7E]; u8 enable; };
+    void *p;
 
- ((struct BteInit804D8A38 *)lbl_804D8A38)->enable = 1;
- p=fn_802D5BC0(2);
- if(p)fn_802ED1F4(p,0);
- fn_802E12DC((u32)fn_802DB88C);
+    ((struct BteInit804D8A38 *)lbl_804D8A38)->enable = 1;
+    p = fn_802D5BC0(2);
+    if (p) fn_802ED1F4(p, 0);
+    fn_802E12DC((u32)fn_802DB88C);
 }
 #pragma scheduling reset
 
@@ -3151,18 +3151,20 @@ void fn_802DE320(s16 arg0) {
 #pragma push
 #pragma opt_lifetimes off
 void fn_802DE38C(void) {
+#pragma push
+#pragma global_optimizer on
+#pragma scheduling 604
     M2C_UNK memset(void *, s32, s32);
     M2C_UNK fn_802D92C0(s32);
     s16 *fn_802D5A20(s32);
     s16 *p = fn_802D5A20(8);
-    s16 *e;
 
     if (p) {
         memset(p, 0, 8);
-        e = p;
-        e[0] = 0x170E;
+        p[0] = 0x170E;
         fn_802D92C0((s32)p);
     }
+#pragma pop
 }
 #pragma pop
 #pragma scheduling reset
@@ -6502,17 +6504,27 @@ return n;
 #pragma push
 #pragma opt_common_subs off
 s32 fn_802E6084(void) {
-extern u8 lbl_804D8ED8[];
-u8 *p=lbl_804D8ED8;
-s32 n=0;
-s32 v;
-v=M2C_FIELD(p,u16*,0x185C);
-if(v<7) { if(v<2) {} else { n++; } }
-v=M2C_FIELD(p,u16*,0x1890);
-if(v<7) { if(v<2) {} else { n++; } }
-v=M2C_FIELD(p,u16*,0x18C4);
-if(v<7) { if(v<2) {} else { n++; } }
-return n;
+#pragma push
+#pragma optimization_level 1
+    extern u8 lbl_804D8ED8[];
+    u8 *p = lbl_804D8ED8;
+    s32 n = 0;
+    s32 v;
+
+    v = M2C_FIELD(p, u16 *, 0x185C);
+    if (v < 7) {
+        if (2 <= v) n++;
+    }
+    v = M2C_FIELD(p, u16 *, 0x1890);
+    if (v < 7) {
+        if (2 <= v) n++;
+    }
+    v = M2C_FIELD(p, u16 *, 0x18C4);
+    if (v < 7) {
+        if (2 <= v) n++;
+    }
+    return n;
+#pragma pop
 }
 #pragma opt_common_subs reset
 #pragma pop
@@ -8011,10 +8023,14 @@ void fn_802EA4E4(void) {
  void fn_802EB258(s32);
  void fn_802EB264(s32);
  void fn_802EA544(void);
+ u8 *base;
+ s32 f1;
  memset(lbl_804DB6A0,0,0x3AC);
- M2C_FIELD(lbl_804DB6A0,void(**)(s32),0x20)=fn_802EB258;
- M2C_FIELD(lbl_804DB6A0,void(**)(s32),0x24)=fn_802EB264;
- lbl_804DB6A0[0x28]=5;
+ f1 = (s32)fn_802EB258;
+ base = lbl_804DB6A0;
+ M2C_FIELD(base,void(**)(s32),0x20)=(void(*)(s32))f1;
+ M2C_FIELD(base,void(**)(s32),0x24)=fn_802EB264;
+ base[0x28]=5;
  fn_802EA544();
 }
 #pragma pop
@@ -8470,23 +8486,16 @@ s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
 
 #pragma global_optimizer on
 #pragma push
-#pragma scheduling 7450
+#pragma scheduling 604
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 s32 fn_802EB744(void) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 *p;
- u16 v3, z;
- p=fn_802D5BC0(2); if(!p)return 0;
- v3 = 3;
- z = 0;
- M2C_FIELD(p,u16*,2) = v3;
- M2C_FIELD(p,u16*,4) = z;
- p[8]=2; p[9]=4; p[10]=(u8)z;
+ u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ M2C_FIELD(p,u16*,2)=3; M2C_FIELD(p,u16*,4)=0;
+ p[8]=2;p[9]=4;p[10]=0;
  fn_802E96E8(p);return 1;
 }
-#pragma opt_propagation reset
-#pragma opt_lifetimes reset
 #pragma pop
 
 #pragma push
@@ -8786,29 +8795,17 @@ u8 fn_802EC364(u16 arg0) {
 #pragma scheduling reset
 #pragma dont_inline reset
 #pragma dont_inline reset
-#pragma push
-#pragma scheduling 7450
+#pragma scheduling 604
 s32 fn_802EC3E0(u32 a) {
-    void *fn_802D5BC0(s32);
-    void fn_802E96E8(void *);
-    u8 *p;
-    u16 off;
-
-    p = fn_802D5BC0(2);
-    if (!p) return 0;
-    *(u16 *)(p + 2) = 5;
-    off = 0;
-    *(u16 *)(p + 4) = off;
-    p[8] = 0x1F;
-    p[9] = 4;
-    p[10] = 2;
-    p[11] = a;
-    p[12] = a >> 8;
-    fn_802E96E8(p);
-    return 1;
+ void *fn_802D5BC0(s32);
+ void fn_802E96E8(void*);
+ u8 *p=fn_802D5BC0(2);
+ if(!p)return 0;
+ *(u16*)(p+2)=5;*(u16*)(p+4)=0;
+ p[8]=0x1F;p[9]=4;p[10]=2;p[11]=a;p[12]=a>>8;
+ fn_802E96E8(p);return 1;
 }
 #pragma scheduling reset
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
@@ -9065,19 +9062,26 @@ s32 fn_802ECA8C(s32 arg0, u16 arg1) {
 #pragma push
 #pragma scheduling off
 #pragma opt_lifetimes reset
-#pragma opt_propagation off
-s32 fn_802ECB20(void) {
- void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- u8 twelve; u16 off, len;
- u8 *p=fn_802D5BC0(2); if(!p)return 0;
- len=3; off=0;
- M2C_FIELD(p,s16*,2)=len;
- twelve=0xc;
- M2C_FIELD(p,s16*,4)=off;
- p[8]=len;p[9]=twelve;p[10]=off;
- fn_802E96E8(p);return 1;
-}
+#pragma push
+#pragma opt_lifetimes reset
 #pragma opt_propagation reset
+#pragma opt_common_subs reset
+#pragma scheduling reset
+#pragma dont_inline off
+s32 fn_802ECB20(void) {
+    void *fn_802D5BC0(s32);
+    void fn_802E96E8(void *);
+    BteCommandHeader *p;
+
+    if ((p = fn_802D5BC0(2)) == 0) return 0;
+    BteSetHdr802E(p, 3, 0);
+    p->data[0] = 3;
+    p->data[1] = 0xC;
+    p->data[2] = 0;
+    fn_802E96E8(p);
+    return 1;
+}
+#pragma pop
 #pragma opt_lifetimes reset
 #pragma scheduling reset
 #pragma pop
