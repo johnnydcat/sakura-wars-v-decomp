@@ -11247,7 +11247,7 @@ u16 id=M2C_FIELD(arg0,u16*,0x14);
 u32 state;
 u8 flags;
 void (*cb)(void*);
-register u8 *timer;
+u8 *timer;
 u32 ns;
 if(lbl_804DBFA0[0]>=4)fn_802D87A0((void*)0x80003,str+0x628,event);
 switch(event) {
@@ -11271,7 +11271,7 @@ fn_802F5D58(arg0,data);
 }break;
 case 17:
 timer=(u8*)arg0+24;
-M2C_FIELD(timer-0x14,u32*,0)=8;
+ns=8;M2C_FIELD(arg0,u32*,4)=ns;
 fn_802D8D90(timer,3,30);
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x54c,M2C_FIELD(arg0,u16*,0x14));
 M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,s32),0x18)(M2C_FIELD(arg0,u16*,0x14),1);break;
@@ -11280,7 +11280,7 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,void*),0x24)(M2C_FIELD(arg0,
 case 26:
 fn_802F6204(arg0);
 timer=(u8*)arg0+24;
-M2C_FIELD(timer-0x14,u32*,0)=7;
+ns=7;M2C_FIELD(arg0,u32*,4)=ns;
 fn_802D8D90(timer,3,30);break;
 case 29:M2C_FIELD(data,u16*,0)=M2C_FIELD(arg0,u16*,0x14);fn_802F2FE8((u8*)arg0,(BtePacket*)data);break;
 case 23:fn_802F6CF0(arg0,data);fn_802F5A60(arg0,data);
@@ -16536,7 +16536,7 @@ if(attr->id==arg1){
 length=attr->length;value=attr->value;
 if(length){for(j=0;j<M2C_FIELD(record,u16*,8);j++){SdpStoredAttribute *other=(SdpStoredAttribute*)(record+12)+j;if(other->value>value)other->value-=length;}}
 M2C_FIELD(record,u16*,8)--;
-for(;i<M2C_FIELD(record,u16*,8);i++,attr++){SdpStoredAttribute copy=attr[1];*attr=copy;}
+for(;i<M2C_FIELD(record,u16*,8);i++,attr++)*attr=attr[1];
 if(length){
 n=M2C_FIELD(record,u32*,4)-(value+length-(record+0x138));
 for(j=0;j<n;j++,value++)*value=value[length];
@@ -17876,7 +17876,7 @@ if(p!=end)return 0; return p;
 #pragma global_optimizer reset
 #pragma push
 #pragma global_optimizer off
-#pragma peephole on
+#pragma peephole off
 u8 *fn_803025B0(u8 *arg0,u32 arg1,u16 *arg2) {
  u32 length,size;
  s32 type,innerType;
