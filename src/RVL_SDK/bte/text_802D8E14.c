@@ -15979,7 +15979,6 @@ M2C_UNK fn_802FD26C(void *arg0) {
 
 #pragma push
 #pragma scheduling 7410
-#pragma opt_lifetimes off
 void fn_802FD2C4(void *arg0) {
  extern u8 lbl_804DC788[],lbl_8041F890[];
  void fn_802D8D90(void*,s16,s32);
@@ -15989,7 +15988,8 @@ void fn_802FD2C4(void *arg0) {
  if(((u8*)arg0+i)[0x24]) { M2C_FIELD(arg0,u8*,0x74)=0; return; }
  }
  if(M2C_FIELD(arg0,u8*,0x74)) {
- fn_802F9564((s32)(M2C_FIELD(arg0,u8*,0x74)=0,(s32)arg0),8,0); return;
+ M2C_FIELD(arg0,u8*,0x74)=0;
+ fn_802F9564((s32)arg0,8,0); return;
  }
  if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,lbl_8041F890,2);
  M2C_FIELD(arg0,void**,0x10)=arg0;
