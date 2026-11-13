@@ -942,7 +942,7 @@ void fn_803394E0(s32 arg0) {
 #pragma push
 #pragma auto_inline off
 #pragma push
-#pragma opt_store_scheduling off
+#pragma opt_store_scheduling on
 void fn_80339510(void *arg0) {
  extern s8 lbl_804E7428[16];
  extern s8 lbl_804E7438[96];
