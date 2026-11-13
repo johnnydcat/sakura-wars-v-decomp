@@ -7582,10 +7582,11 @@ if(arg0==0){
  *(volatile u32*)0xCC008000=0;*(volatile u32*)0xCC008000=0;
  *(volatile u32*)0xCC008000=0;*(volatile u32*)0xCC008000=0;
  fn_802D5380();
- {void *gx;
-  u16 *cp;
-  u16 three;
-  gx=__GXData;
+   {extern GXDataPointer __GXData;
+   void *gx;
+   u16 *cp;
+   u16 three;
+   gx=__GXData;
   cp=__cpReg;
   M2C_FIELD(cp,u16*,2)=0;
   three=3;
@@ -10972,44 +10973,47 @@ void fn_80316170(s32 arg0, u32 *arg1) {
 #pragma opt_lifetimes off
 void fn_803161D0(s32 arg0, u32 *arg1) {
     extern GXDataPointer const __GXDataC;
-    u32 reg0;
-    u32 reg1;
     u32 w0 = arg1[0];
     u32 w1 = arg1[1];
+    u32 id = arg0 * 2;
+    u32 reg;
 
-    reg0 = (arg0 * 2 + 0xE0) << 24;
-    reg0 = __rlwimi(reg0, w0, 16, 21, 31);
-    reg0 = __rlwimi(reg0, w1, 12, 9, 19);
+    reg = (id + 0xE0) << 24;
+    reg = __rlwimi(reg, w0, 16, 21, 31);
+    reg = __rlwimi(reg, w1, 12, 9, 19);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg0;
-    reg1 = (arg0 * 2 + 0xE1) << 24;
-    reg1 = __rlwimi(reg1, w1, 16, 21, 31);
-    reg1 = __rlwimi(reg1, w0, 12, 9, 19);
+    *(volatile u32 *) 0xCC008000 = reg;
+    id += 0xE1;
+    reg = id << 24;
+    reg = __rlwimi(reg, w1, 16, 21, 31);
+    reg = __rlwimi(reg, w0, 12, 9, 19);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
+    *(volatile u32 *) 0xCC008000 = reg;
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
+    *(volatile u32 *) 0xCC008000 = reg;
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
+    *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(__GXDataC, u16 *, 2) = 0;
 }
 #pragma pop
 
 #pragma push
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_80316240(s32 arg0, const u32 *arg1) {
+    extern GXDataPointer __GXData;
     u32 color = *arg1;
-    u32 reg0, reg1;
+    u32 id = arg0 * 2;
+    u32 reg0 = (id + 0xE0) << 24;
+    u32 reg1 = (id + 0xE1) << 24;
     struct { void *p; } gx;
 
     gx.p = __GXData;
-    reg0 = (arg0 * 2 + 0xE0) << 24;
     reg0 = __rlwimi(reg0, color, 8, 24, 31);
     reg0 = __rlwimi(reg0, color, 12, 12, 19);
     reg0 = __rlwimi(reg0, 8, 20, 8, 11);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg0;
-    reg1 = (arg0 * 2 + 0xE1) << 24;
     reg1 = __rlwimi(reg1, color, 24, 24, 31);
     reg1 = __rlwimi(reg1, color, 28, 12, 19);
     reg1 = __rlwimi(reg1, 8, 20, 8, 11);
@@ -11017,6 +11021,7 @@ void fn_80316240(s32 arg0, const u32 *arg1) {
     *(volatile u32 *) 0xCC008000 = reg1;
     M2C_FIELD(gx.p, u16 *, 2) = 0;
 }
+#pragma opt_propagation reset
 #pragma pop
 
 void fn_803162A0(u32 arg0, u32 arg1) {
@@ -11104,22 +11109,21 @@ M2C_FIELD(gx,u16 *,2)=0;
 #pragma dont_inline off
 #pragma always_inline on
 Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
-    extern void *__GXData;
-    void *gx;
+    extern GXDataPointer __GXData;
     u32 reg;
-    u16 zero;
+    struct GXRef { void *p; } gx;
+    volatile GXWritePipe *pipe = (volatile GXWritePipe *) 0xCC008000;
 
     reg = 0xF3000000;
     reg = __rlwimi(reg, arg1, 0, 24, 31);
     reg = __rlwimi(reg, arg4, 8, 16, 23);
-    zero = 0;
     reg = __rlwimi(reg, arg0, 16, 13, 15);
     reg = __rlwimi(reg, arg3, 19, 10, 12);
     reg = __rlwimi(reg, arg2, 22, 8, 9);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
-    *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(gx, u16 *, 2) = zero;
+    pipe->byte = 0x61;
+    gx = *(struct GXRef *)&__GXData;
+    pipe->word = reg;
+    M2C_FIELD(gx.p, u16 *, 2) = 0;
 }
 #pragma always_inline reset
 #pragma dont_inline reset
