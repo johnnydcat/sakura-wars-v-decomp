@@ -709,12 +709,12 @@ void fn_802B1760(s32 arg0) {
 }
 
 static inline s32 AdpcmMul(s32 a, s32 b) { return a * b; }
+static inline s32 AdpcmMulRev(s32 a, s32 b) { s32 r = a; r *= b; return r; }
 
 #pragma push
 #pragma peephole on
 s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
     s32 result;
-    s32 ys;
     s16 c1;
     s16 c0;
     s32 idx;
@@ -723,11 +723,10 @@ s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
 
     ps = arg0->ps;
     yn1 = arg0->yn1;
-    ys = (s16) yn1;
     idx = ps >> 4;
     c0 = arg0->coef[idx][0];
     c1 = arg0->coef[idx][1];
-    result = c0 * ys;
+    result = (s16) yn1 * c0;
     result += c1 * arg0->yn2;
     result += (s16) (1 << (ps & 0xF)) * ((s16) (arg1 << 12) >> 1);
     result >>= 10;
