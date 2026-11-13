@@ -14350,6 +14350,9 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
+#pragma cplusplus on
+    HookCallback &cb = state->callbacks[1];
+#pragma cplusplus reset
 
     if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
@@ -14359,7 +14362,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(HookCallback_GetArg(&state->callbacks[1]));
+        state->callbacks[1].fn(cb.arg);
     }
 #pragma pop
 }
@@ -15200,7 +15203,7 @@ void fn_80247580(void) {
 #pragma opt_common_subs on
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-extern volatile s32 lbl_80461348;
+extern s32 lbl_80461348;
 extern const char *const lbl_803CE2DC;
 extern u8 lbl_80461350[];
 const char *version = lbl_803CE2DC;
@@ -15211,7 +15214,7 @@ lbl_80461348++;
 void fn_802475DC(void) {
     M2C_UNK fn_80247B38(s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern volatile s32 lbl_80461348;
+    extern s32 lbl_80461348;
     extern u8 lbl_80461350[];
     u8 *p;
     s32 i;
@@ -22597,20 +22600,34 @@ void fn_80255FE8(s32 arg0) {
 #pragma global_optimizer off
 #pragma opt_propagation off
 void fn_80256028(s32 arg0) {
+    s32 mode;
     struct { s32 *p; } entries;
     s32 buffer;
 
     entries.p = (s32 *)(arg0 + 0xAD8);
     buffer = arg0 + 0x380;
-    CriFillEntries56028((s32 *)arg0, M2C_FIELD(arg0, s32 *, 0xB24) == 0 ? -1 : 4, entries.p, buffer);
+    mode = M2C_FIELD(arg0, s32 *, 0xB24) == 0 ? -1 : 4;
+    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
+    entries.p[0] = buffer;
+    entries.p[2] = buffer;
+    entries.p[4] = buffer;
+    entries.p[6] = buffer;
+    entries.p[8] = buffer;
+    entries.p[10] = buffer;
+    entries.p[1] = 8;
+    entries.p[3] = 8;
+    entries.p[5] = 8;
+    entries.p[7] = 8;
+    entries.p[9] = 8;
+    entries.p[11] = 8;
 }
 #pragma pop
 #pragma global_optimizer off
 #pragma push
 #pragma opt_propagation off
 void fn_80256080(void *arg0) {
- CriEntries56080 entries;
  s32 mode=4;
+ CriEntries56080 entries;
  s32 height;
  s32 width;
  entries.p=(s32*)((u8*)arg0+0xAA4);
@@ -25668,17 +25685,17 @@ void fn_8025B0C0(s32 arg0) {
     void fn_8025DC58(void);
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
+    extern u8 lbl_80472390[];
+    s32 *base = (s32 *)lbl_80472390;
     s32 *p;
-    u8 *base;
 
-    base = lbl_80472390;
     fn_8025B1C4();
     fn_8025B6D8();
     fn_8025BA74();
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC((void *)(&lbl_80472390[0x400] - 0x400));
+    fn_8025C3FC((u8 *)base + 0);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -25688,18 +25705,18 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025DC58();
     if (arg0 != 0) {
         p = fn_8025DD2C(arg0 + 0x5B0);
-        *(s32 **)(base + 0x400) = p - 0x20;
-        fn_802864A0(p - 0x20, (s32 *)(base + 0x408), 0x20);
+        M2C_FIELD(base, s32 **, 0x400) = p - 0x20;
+        fn_802864A0(p - 0x20, (s32 *)((u8 *)base + 0x408), 0x20);
         M2C_FIELD(base, s32 **, 0x488) = p - 0x40;
-        fn_802864A0(p - 0x40, (s32 *)(base + 0x490), 0x20);
+        fn_802864A0(p - 0x40, (s32 *)((u8 *)base + 0x490), 0x20);
         M2C_FIELD(base, s32 **, 0x510) = p - 0x80;
-        fn_802864A0(p - 0x80, (s32 *)(base + 0x518), 0x40);
+        fn_802864A0(p - 0x80, (s32 *)((u8 *)base + 0x518), 0x40);
         M2C_FIELD(base, s32 **, 0x618) = p - 0x90;
-        fn_802864A0(p - 0x90, (s32 *)(base + 0x620), 0x10);
+        fn_802864A0(p - 0x90, (s32 *)((u8 *)base + 0x620), 0x10);
         M2C_FIELD(base, s32 **, 0x660) = p - 0xA0;
-        fn_802864A0(p - 0xA0, (s32 *)(base + 0x668), 0x10);
+        fn_802864A0(p - 0xA0, (s32 *)((u8 *)base + 0x668), 0x10);
         M2C_FIELD(base, s32 **, 0x6A8) = p - 0xC0;
-        fn_802864A0(p - 0xC0, (s32 *)(base + 0x6B0), 0x20);
+        fn_802864A0(p - 0xC0, (s32 *)((u8 *)base + 0x6B0), 0x20);
     }
 }
 
@@ -40333,7 +40350,7 @@ s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     if (table == NULL) {
         return 0;
     }
-    return (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
+    (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
 }
 #pragma pop
 
