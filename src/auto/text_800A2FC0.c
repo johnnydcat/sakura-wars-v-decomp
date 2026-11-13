@@ -17356,7 +17356,6 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     }
     return 1;
 }
-#pragma opt_lifetimes reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
