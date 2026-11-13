@@ -2230,6 +2230,7 @@ extern "C" const f32 lbl_803D8478[];
 extern "C" const f32 lbl_803D8490[];
 extern "C" u8 lbl_80423F68[];
 extern "C" void fn_8021C474(void *, void *, s32);
+#pragma cplusplus on
 extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     u8 v;
 
@@ -2456,9 +2457,9 @@ void fn_80346300(void*,void*,f32,f32,f32);
 f32 m2[12], m1[12], rot[12];
 Pair32 scale;
 f32 alpha, a, opacity, inherited;
-u8 changed;
-s32 saved;
+s32 changed, saved;
 void *node;
+u32 word11,word10,word9,word8,word7,word6,word5,word4,word3,word2,word1;
 u8 flags = M2C_FIELD(arg0,u8*,0xCF);
 if ((flags & 1) || ((M2C_FIELD(arg1,u8*,0x50)>>4)&1)) {
 scale = M2C_FIELD(arg0,Pair32*,0x44);
@@ -2476,7 +2477,31 @@ fn_80345F70(rot,m1,m2);
 fn_80346300(m2,(u8*)arg0+0x54,M2C_FIELD(arg0,f32*,0x2C),M2C_FIELD(arg0,f32*,0x30),M2C_FIELD(arg0,f32*,0x34));
 if (M2C_FIELD(arg0,s32*,0xC)) fn_80345F70((u8*)M2C_FIELD(arg0,void**,0xC)+0x84,(u8*)arg0+0x54,(u8*)arg0+0x84);
 else if ((M2C_FIELD(arg1,u8*,0x50)>>7)&1) {
-M2C_FIELD(arg0,MatrixWords8032*,0x84)=M2C_FIELD(arg0,MatrixWords8032*,0x54);
+saved=M2C_FIELD(arg0,u32*,0x54);
+word1=M2C_FIELD(arg0,u32*,88);
+word2=M2C_FIELD(arg0,u32*,92);
+word3=M2C_FIELD(arg0,u32*,96);
+word4=M2C_FIELD(arg0,u32*,100);
+word5=M2C_FIELD(arg0,u32*,104);
+word6=M2C_FIELD(arg0,u32*,108);
+word7=M2C_FIELD(arg0,u32*,112);
+word8=M2C_FIELD(arg0,u32*,116);
+word9=M2C_FIELD(arg0,u32*,120);
+word10=M2C_FIELD(arg0,u32*,124);
+word11=M2C_FIELD(arg0,u32*,128);
+M2C_FIELD(arg0,u32*,0x84)=saved;
+M2C_FIELD(arg0,u32*,136)=word1;
+M2C_FIELD(arg0,u32*,140)=word2;
+M2C_FIELD(arg0,u32*,144)=word3;
+M2C_FIELD(arg0,u32*,148)=word4;
+M2C_FIELD(arg0,u32*,152)=word5;
+M2C_FIELD(arg0,u32*,156)=word6;
+M2C_FIELD(arg0,u32*,160)=word7;
+M2C_FIELD(arg0,u32*,164)=word8;
+M2C_FIELD(arg0,u32*,168)=word9;
+M2C_FIELD(arg0,u32*,172)=word10;
+M2C_FIELD(arg0,u32*,176)=word11;
+
 } else fn_80345F70((u8*)arg1+4,(u8*)arg0+0x54,(u8*)arg0+0x84);
 if (((M2C_FIELD(arg1,u8*,0x50)>>6)&1) && M2C_FIELD(arg0,s32*,0xC))
 { opacity=(f32)M2C_FIELD(arg0,u8*,0xCD); inherited=M2C_FIELD(arg1,f32*,0x4C); M2C_FIELD(arg0,u8*,0xCE)=(s32)(opacity*inherited); }
@@ -2504,6 +2529,7 @@ M2C_FIELD(arg1,f32*,0x4C)=alpha;
 }
 #pragma cplusplus on
 }
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
