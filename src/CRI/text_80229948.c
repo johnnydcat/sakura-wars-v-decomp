@@ -6881,6 +6881,7 @@ void fn_802332A0(s32 arg) {
  void fn_80232AA0(void *);
  void fn_80232ED0(void *);
  s32 fn_80240A34(void *);
+ enum { SW_ERR = -1, SW_STATE = 6 };
  void *arg0=(void*)arg;
  s32 state;
  if(arg0==0) {fn_80237FF8((s32)(lbl_803CBC18+0x69));return;}
@@ -6904,10 +6905,10 @@ void fn_802332A0(s32 arg) {
  }
  }
  if(M2C_FIELD(arg0,void**,8)!=0 && fn_8022F074(M2C_FIELD(arg0,void**,8))==4) {
- M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
+ M2C_FIELD(arg0,u16*,0x60)=(u16)SW_ERR;M2C_FIELD(arg0,u8*,1)=(u8)SW_STATE;
  }
  if(M2C_FIELD(arg0,void**,0x94)!=0 && fn_80240A34(M2C_FIELD(arg0,void**,0x94))==3) {
- M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
+ M2C_FIELD(arg0,u16*,0x60)=(u16)SW_ERR;M2C_FIELD(arg0,u8*,1)=(u8)SW_STATE;
  }
 }
 #pragma pop
@@ -16184,7 +16185,7 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
     M2C_FIELD(s, s32 *, 0x10) = M2C_FIELD(src, s32 *, 0xC);
     M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
 }
-#pragma optimization_level 3
+#pragma optimization_level 2
 #pragma cplusplus on
 extern "C" void fn_802494A4(s32 arg0) {
     void fn_80245CF0(void);
@@ -17433,7 +17434,7 @@ fn_8024BAC8(lbl_80412488,s->m);
 b=s->b;
 c=s->c;
 matrix.p=(f32 *)(b+512);
-first.p=s->a;
+first.p=(f32 *)((u8 *)s+0);
 for(i=0;i<256;i++) {
 s->out0[i*4+1]=s->m[0]**first.p+k[5];
 s->out0[i*4+2]=matrix.p[3]**first.p+k[5];
