@@ -11287,32 +11287,27 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
-typedef struct UpdateHeader8019 { void *vt; s32 parent; s32 child; } UpdateHeader8019;
 #pragma scheduling 604
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *fn_8019F090(void *);
     extern M2C_UNK lbl_80405DD8[6];
     extern struct UpdateObj *lbl_8056FF60;
-    void *vt;
     void *var_r3;
     void *temp_r0;
-    s32 zero;
 
     fn_8019F090((void *) arg0);
-    zero = 0;
-    vt = lbl_80405DD8;
-    M2C_FIELD(arg0, void **, 0) = vt;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = zero;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
     if (arg1 == 0) {
-        M2C_FIELD(arg0, void **, 0xC) = (void *) zero;
-        M2C_FIELD(arg0, s32 *, 0x10) = zero;
+        M2C_FIELD(arg0, void **, 0xC) = NULL;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
         var_r3 = M2C_FIELD(arg1, void **, 8);
         if (var_r3 == NULL) {
             M2C_FIELD(arg1, s32 *, 8) = arg0;
-            M2C_FIELD(arg0, void **, 0xC) = (void *) zero;
+            M2C_FIELD(arg0, void **, 0xC) = NULL;
         } else {
             while ((temp_r0 = M2C_FIELD(var_r3, void **, 0x10)) != NULL) {
                 var_r3 = temp_r0;
@@ -11320,7 +11315,7 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
             M2C_FIELD(arg0, void **, 0xC) = var_r3;
             M2C_FIELD(var_r3, s32 *, 0x10) = arg0;
         }
-        M2C_FIELD(arg0, s32 *, 0x10) = zero;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     return arg0;
 }
