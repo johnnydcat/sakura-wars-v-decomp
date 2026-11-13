@@ -1,5 +1,13 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
+static inline void bte_set_state_802F9D34(u8 *obj, u8 state) {
+    obj[0x6c] = state;
+}
+#pragma pop
+
 
 
 
@@ -13542,7 +13550,7 @@ void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (p == NULL) {
         if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x160);
     } else if (arg3 != 0) {
-        { u8 channel; p[0xE]=0xE; channel=p[0xD]; fn_802FB810(arg0,channel); }
+        { struct { u8 channel; u8 status; } *state=(void*)(p+0xD); state->status=0xE; fn_802FB810(arg0,state->channel); }
         fn_802F84C4(p, 0xE);
     } else if (!(p[0x64] & 1)) {
         fn_802FB630(M2C_FIELD(p, s32 *, 0x6C), p[0xD], p + 0x5A);
@@ -14509,6 +14517,7 @@ break;
 #pragma switch_tables on
 #pragma optimization_level 2
 void fn_802F9E4C(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
+#pragma opt_store_scheduling off
     extern u8 lbl_804DC788[], lbl_8041F3DC[], lbl_8041F238[];
     void fn_802D87A0(void *, const void *, u32);
     void fn_802D87C0(void *, const void *, u32, u32);
