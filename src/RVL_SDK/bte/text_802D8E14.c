@@ -9162,12 +9162,18 @@ fn_802E96E8(p);
 s32 fn_802ECD38(u8 b) {
     void *fn_802D5BC0(s32); void fn_802E96E8(void *);
     BteCommandHeader *p = fn_802D5BC0(2);
+    u16 len, off; u8 a, c, one;
     if (!p) return 0;
-    p->len = 4;
-    p->offset = 0;
-    p->data[0] = 0xA;
-    p->data[1] = 0xC;
-    p->data[2] = 1;
+    len = 4;
+    off = 0;
+    p->len = len;
+    a = 0xA;
+    c = 0xC;
+    one = 1;
+    p->offset = off;
+    p->data[0] = a;
+    p->data[1] = c;
+    p->data[2] = one;
     p->data[3] = b;
     fn_802E96E8(p); return 1;
 }
@@ -9321,8 +9327,7 @@ void fn_802ED268(void *arg0, u16 arg1, u16 arg2) {
 }
 
 #pragma push
-#pragma global_optimizer off
-#pragma scheduling 7450
+#pragma scheduling 7455
 s32 fn_802ED2AC(u8 b) {
     void *fn_802D5BC0(s32); void fn_802E96E8(void *);
     u8 *p = fn_802D5BC0(2);
@@ -9339,7 +9344,7 @@ s32 fn_802ED2AC(u8 b) {
 #pragma pop
 #pragma push
 #pragma optimization_level 4
-#pragma scheduling 604
+#pragma scheduling 7455
 #pragma opt_store_scheduling off
 s32 fn_802ED320(s32 arg0) {
     void *fn_802D5BC0(s32);
