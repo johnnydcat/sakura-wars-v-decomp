@@ -1194,10 +1194,9 @@ void fn_802D9E6C(u8 *arg0) {
     u8 event[0x108];
     u8 *node;
     struct {s16 *v;} packet;
-    s32 notFound = 1;
-    u8 *ha = lbl_804D8AF8;
     struct CbP cb;
-    cb = *(struct CbP *)&ha;
+    s32 notFound = 1;
+    { u8 *ha = lbl_804D8AF8; cb = *(struct CbP *)&ha; }
 
     while ((M2C_FIELD(cb.p, s32 *, 4) = fn_802E3754(M2C_FIELD(cb.p, s32 *, 4))) != 0) {
         node = M2C_FIELD(cb.p, u8 **, 4);
@@ -3092,6 +3091,55 @@ void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 
 #pragma scheduling reset
 
 #pragma global_optimizer off
+#pragma dont_inline off
+static u16 BteBuildEventDE3E0(s32 id, void *data, u8 *buf) {
+    extern s8 lbl_80570448;
+    extern char lbl_8041B0D0[];
+    void fn_802D8E14(void *, void *);
+    void fn_802D87A0(void *, const void *, u32);
+    u16 evt;
+
+    switch (id) {
+    case 0x1700:
+        evt = 2;
+        fn_802D8E14(buf, (u8 *)data + 8);
+        buf[6] = 9;
+        buf[7] = 0xFF;
+        break;
+    case 0x170A:
+        evt = M2C_FIELD(data, u16 *, 0x10);
+        if (evt == 0xB) {
+            fn_802D8E14(buf, (u8 *)data + 8);
+            buf[6] = 9;
+            buf[7] = 0xFF;
+        } else {
+            buf[6] = 0xD;
+            buf[7] = M2C_FIELD(data, u16 *, 6);
+        }
+        break;
+    case 0x1708:
+        evt = M2C_FIELD(data, u8 *, 8);
+        if (evt == 7 || evt == 5 || evt == 9) {
+            buf[0] = 0xD;
+            buf[1] = M2C_FIELD(data, u16 *, 6);
+        } else if (evt != 10 && evt != 1) {
+            buf[1] = M2C_FIELD(data, u16 *, 6);
+            buf[0] = 0xD;
+        }
+        break;
+    case 0x1701:
+        buf[0] = 0xD;
+        evt = 3;
+        buf[1] = M2C_FIELD(data, u16 *, 6);
+        break;
+    default:
+        if ((u8)lbl_80570448 >= 1U) fn_802D87A0((void *)0x500, lbl_8041B0D0, M2C_FIELD(data, u16 *, 6));
+        evt = 0;
+        break;
+    }
+    return evt;
+}
+
 void fn_802DE3E0(void *arg0, s32 arg1, void *arg2) {
     extern char lbl_8041B0D0[];
     extern u8 lbl_804D8CA8[];
@@ -13614,6 +13662,8 @@ s32 fn_802F83CC(void *arg0) {
 #pragma global_optimizer on
 #pragma push
 #pragma scheduling on
+#pragma push
+#pragma scheduling 7400
 void fn_802F84C4(void *arg0,s32 arg1) {
  extern u8 lbl_804DC788[];extern char lbl_8041EEE4[],lbl_8041EF10[];
  M2C_UNK fn_802FD26C(void*);void fn_802FD2C4(void*);void fn_802F87D4(void*);
@@ -13640,6 +13690,7 @@ void fn_802F84C4(void *arg0,s32 arg1) {
  if(M2C_FIELD(p,void(**)(s32,u8),0x90))M2C_FIELD(p,void(**)(s32,u8),0x90)(arg1,p[0]);
  p[0x68]=0;fn_802F87D4(p);
 }
+#pragma pop
 #pragma optimize_for_size off
 #pragma pop
 #pragma pop
