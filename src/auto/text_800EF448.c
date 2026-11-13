@@ -9026,20 +9026,20 @@ void fn_800FD644(void *arg0, s32 arg1) {
     extern const Vec4 lbl_803BC830;
     Vec4 q;
     void *p;
+    s32 zero;
     s32 a;
     s32 b;
-    s32 zero;
 
     if (arg1 == 0x2C) {
         q = lbl_803BC830;
         fn_803A11D0(&q.x, &q.x, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C) + 0xBC);
-        zero = 0;
         p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
         M2C_FIELD(p, f32 *, 0xBC) = q.x;
         M2C_FIELD(p, f32 *, 0xC0) = q.y;
         M2C_FIELD(p, f32 *, 0xC4) = q.z;
         M2C_FIELD(p, f32 *, 0xC8) = q.w;
         a = M2C_FIELD(p, s32 *, 0xA4) | 0x02000000;
+        zero = 0;
         b = M2C_FIELD(p, s32 *, 0xB0) | 0x40;
         M2C_FIELD(p, s32 *, 0xEC) = zero;
         M2C_FIELD(p, s32 *, 0xA4) = a;
@@ -27844,8 +27844,8 @@ void fn_8011FA84(void *arg0) {
  type=M2C_FIELD(arg0,s32*,0x3F8);
  if((u32)(type-9)<=2) goto drawSix;
  if((u32)(type-6)<=1) goto drawSix;
- if(type==5) goto drawFew;
- goto finish;
+ if(type!=5) goto finish;
+ goto drawFew;
  drawSix:
  fn_80362950(lbl_805709A0);
  for(count=0;count<6;count++) {
@@ -31040,13 +31040,11 @@ void *fn_80128778(void *arg0) {
     extern const s32 lbl_803BE200[];
     extern u8 lbl_803FE050[];
     s32 tbl = (s32) lbl_803BE200;
-    s32 t0;
 
     fn_8018D934(arg0);
-    t0 = tbl;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FE050;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FE050 + 0x38;
-    M2C_FIELD(arg0, s32 *, 0x68) = t0;
+    M2C_FIELD(arg0, s32 *, 0x68) = tbl + 0;
     M2C_FIELD(arg0, s32 *, 0x6C) = 5;
     M2C_FIELD(arg0, s32 *, 0x70) = tbl + 0x8C;
     M2C_FIELD(arg0, s32 *, 0x74) = 0x39;
@@ -46463,12 +46461,12 @@ extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145B7C(void *const *,s32,s32,u32);
  extern s32 lbl_8056FF20;
- s16 ymax,y,x,xmin,xmax;
  register void **map; void *cell; s32 n;
+ s16 ymax,y,x,xmin,xmax;
  if(++lbl_8056FF20==0) lbl_8056FF20++;
+ map=M2C_FIELD(arg0,void ***,0x34);
  xmin=arg1-arg3;
  xmax=arg1+arg3;
- map=M2C_FIELD(arg0,void ***,0x34);
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
@@ -48289,7 +48287,7 @@ u32 ids[4];s32 j;
 s32 *e; void *obj,*root,*manager;
 M2C_FIELD(self,s32*,0x19c)=fn_8019F8C0((s32)self+0x34);
 fn_8014BEA0(self);
-for(i=1;i<10;i++){if(M2C_FIELD(&lbl_80401440[i],s32*,0)==M2C_FIELD(self,s32*,0x19c)){M2C_FIELD(self,s32*,0x198)=i;break;}}
+for(i=1;i<=9;++i){if(M2C_FIELD(&lbl_80401440[i],s32*,0)==M2C_FIELD(self,s32*,0x19c)){M2C_FIELD(self,s32*,0x198)=i;break;}}
 if(M2C_FIELD(self,s32*,0x198)<0)M2C_FIELD(self,s32*,0x198)=0;
 e=(s32*)&lbl_80401440[M2C_FIELD(self,s32*,0x198)];
 manager=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x90):0;
@@ -48311,7 +48309,6 @@ count=e[5];start=e[3]+1;
 for(i=0;i<M2C_FIELD(self,s32*,0x64);i++)if(!IsMiddle48220(i,start,count)){M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1f8)=lbl_80572F04;M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1fc)=lbl_80572F04;}
 break;
 case 2:
-obj=M2C_FIELD(self,void***,0x60)[0];
 start=e[3]+1;
 obj=M2C_FIELD(self,void***,0x60)[0];
 SetFloat48220(obj,0x9c,lbl_80572EF4);count=e[5];
