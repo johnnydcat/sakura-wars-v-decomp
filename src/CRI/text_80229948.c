@@ -1776,7 +1776,6 @@ typedef struct {
 #pragma optimization_level 2
 #pragma optimization_level 4
 #pragma opt_common_subs off
-#pragma peephole off
 void fn_80229948(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  extern u8 lbl_803CA768[]; extern S8044E4F0 lbl_8044E4F0;
