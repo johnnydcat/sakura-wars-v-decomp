@@ -1047,13 +1047,13 @@ typedef struct {s32 a,b,c;} Triple;
 extern Triple lbl_80425338[4];
 Triple *tbl=lbl_80425338;
 Triple *d=(Triple *)((u8 *)arg0+4);
-u8 *s;
+struct { s32 *p; } src;
 s32 a;
 switch(arg1) {
-case 0: s=(u8*)tbl+0; a=tbl[0].a; d->b=*(s32*)(s+4); d->a=a; d->c=*(s32*)(s+8); return;
-case 1: s=(u8*)tbl+12; a=tbl[1].a; d->b=*(s32*)(s+4); d->a=a; d->c=*(s32*)(s+8); return;
-case 2: s=(u8*)tbl+24; a=tbl[2].a; d->b=*(s32*)(s+4); d->a=a; d->c=*(s32*)(s+8); return;
-default: s=(u8*)tbl+36; a=tbl[3].a; d->b=*(s32*)(s+4); d->a=a; d->c=*(s32*)(s+8); return;
+case 0: src.p=(s32 *)(tbl+0); a=tbl[0].a; ++src.p; d->b=*src.p++; d->a=a; d->c=*src.p; return;
+case 1: src.p=(s32 *)(tbl+1); a=tbl[1].a; ++src.p; d->b=*src.p++; d->a=a; d->c=*src.p; return;
+case 2: src.p=(s32 *)(tbl+2); a=tbl[2].a; ++src.p; d->b=*src.p++; d->a=a; d->c=*src.p; return;
+default: src.p=(s32 *)(tbl+3); a=tbl[3].a; ++src.p; d->b=*src.p++; d->a=a; d->c=*src.p; return;
 }
 }
 #pragma pop
@@ -1400,7 +1400,7 @@ void fn_803318A0(void *arg0, s8 arg1) {
 #pragma cplusplus on
 #pragma push
 #pragma global_optimizer off
-extern "C" s8 fn_803318B0(VObj80331 *arg0) {
+extern "C" s32 fn_803318B0(VObj80331 *arg0) {
     CharWidths w = arg0->slot17();
 
     return w.advance;
