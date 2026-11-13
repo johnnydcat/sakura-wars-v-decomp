@@ -7704,7 +7704,7 @@ void fn_800FAEF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-#pragma scheduling 7400
+#pragma opt_lifetimes off
 void *fn_800FAF68(void *arg0) {
     M2C_UNK fn_801A3E10();
     s32 fn_801B2D98(s32, s32, s32);
@@ -7727,9 +7727,9 @@ void *fn_800FAF68(void *arg0) {
     fn_801A3E10(arg0);
     zero = 0;
     one = 1;
-    x = lbl_80572480;
-    y = lbl_80572484;
-    z = lbl_80572488;
+    x = 0.0f;
+    y = -24.0f;
+    z = 24.0f;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803F95E8;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803F95E8 + 0x38;
     M2C_FIELD(arg0, s32 *, 0x4CC) = -1;
@@ -7791,7 +7791,7 @@ void *fn_800FAF68(void *arg0) {
     }
     return arg0;
 }
-#pragma scheduling reset
+#pragma opt_lifetimes reset
 void fn_800FB234(s32 arg0) {
     M2C_UNK fn_801B3A84(s32, s32);
     M2C_UNK fn_801A0DC8(s32, s32);
