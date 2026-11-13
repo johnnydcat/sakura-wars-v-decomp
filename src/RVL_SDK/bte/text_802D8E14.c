@@ -16536,10 +16536,10 @@ if(attr->id==arg1){
 length=attr->length;value=attr->value;
 if(length){for(j=0;j<M2C_FIELD(record,u16*,8);j++){SdpStoredAttribute *other=(SdpStoredAttribute*)(record+12)+j;if(other->value>value)other->value-=length;}}
 M2C_FIELD(record,u16*,8)--;
-for(;i<M2C_FIELD(record,u16*,8);i++,attr++)*attr=attr[1];
+for(;i<M2C_FIELD(record,u16*,8);i++,attr++){SdpStoredAttribute copy=attr[1];*attr=copy;}
 if(length){
 n=M2C_FIELD(record,u32*,4)-(value+length-(record+0x138));
-for(j=0;j<n;j++,value++){u8 byte=value[length];*value=byte;}
+for(j=0;j<n;j++,value++)*value=value[length];
 M2C_FIELD(record,u32*,4)-=length;
 }
 return 1;
@@ -17876,7 +17876,7 @@ if(p!=end)return 0; return p;
 #pragma global_optimizer reset
 #pragma push
 #pragma global_optimizer off
-#pragma peephole off
+#pragma peephole on
 u8 *fn_803025B0(u8 *arg0,u32 arg1,u16 *arg2) {
  u32 length,size;
  s32 type,innerType;
@@ -17919,7 +17919,7 @@ u32 count;
  value=(p[2]<<8)+p[3];
  M2C_FIELD((u8*)arg2+*arg2*4,u16*,4)=value;p+=4;
  } else return 0;
- count=1+*arg2;*arg2=count;if((u16)count>=16) return 0;
+ count=1+*arg2;if((u16)(*arg2=count)>=16) return 0;
  }
  return p;
 }
