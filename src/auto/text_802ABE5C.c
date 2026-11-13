@@ -440,45 +440,33 @@ static inline void Sched_unlink(void *list, ListNode *node, VJob *job) {
 #pragma push
 #pragma opt_lifetimes on
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
-    typedef struct {
-        u32 count;
-        ListNode head;
-    } JobList;
-    typedef struct {
-        JobList lists[3];
-        VJob *current;
-        u8 unk28;
-        u8 pad29[3];
-        u8 unk2C[8];
-        u8 unk34[8];
-    } Self;
-    Self *self = (Self *) arg0;
+    typedef struct { u32 count; ListNode head; } JobList;
+    typedef struct { JobList lists[3]; VJob *current; u8 unk28; u8 pad29[3]; u8 unk2C[8]; u8 unk34[8]; } Self;
+    Self *self = (Self *)arg0;
     void *sp8;
-    s32 level;
+    s32 offset;
+ s32 level;
+ u8 zero;
     VJob *job;
     s32 i;
     ListNode *it;
     ListNode *cur;
     JobList *list;
-
     level = OSDisableInterrupts();
     if (arg1 == self->current) {
         arg1->slot3();
-        while (arg1 == self->current) {
-            OSSleepThread(self->unk34);
-        }
+        while (arg1 == self->current) OSSleepThread(self->unk34);
     } else {
-        for (i = 0; i < 3; i++) {
-            list = &self->lists[i];
-            for (it = list->head.next; it != &list->head;) {
-                cur = it;
-                it = it->next;
-                job = (VJob *) ((u8 *) cur - 4);
-                if (job == arg1) {
-                    sp8 = cur;
-                    fn_802B1890(list, &sp8);
-                    job->unkC = 0;
+        for(i=0,offset=0,zero=0;i<3;i++,offset+=sizeof(JobList)) {
+            list=(JobList *)((u8 *)self+offset);
+            for(it=list->head.next;it!=&list->head;) {
+                cur=it; it=it->next;
+                job=(VJob *)((u8 *)cur-4);
+                if(job==arg1) {
+                    sp8=cur; fn_802B1890(list,&sp8);
+                    job->unkC=zero;
                     job->slot2();
                     break;
                 }
@@ -769,8 +757,7 @@ void fn_802AC980(void *arg0) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_802ACA20(void *arg0) {
     M2C_UNK fn_80296460(void *, f32, s32);
     M2C_UNK fn_80296750(void *, u16);
@@ -783,10 +770,10 @@ void fn_802ACA20(void *arg0) {
     void *colp;
     s32 off;
     void *slot;
-    u16 pitch;
     s32 j;
     struct { s32 n; } inner;
     f32 f31;
+    u16 pitch;
 
     if (M2C_FIELD(self, u8 *, 0x9D) == 0) {
         return;
@@ -859,8 +846,8 @@ void fn_802ACA20(void *arg0) {
         }
         M2C_FIELD(self, u16 *, 0xA2) &= ~0x80;
     }
+#pragma opt_lifetimes reset
 }
-#pragma pop
 
 Ret802ACCB0 fn_802ACCB0(void *arg0) {
     M2C_UNK fn_80296460(void *, f32, s32);
@@ -1735,8 +1722,7 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     u32 flags;
     s32 i;
 
-    gain = lbl_80575184;
-    g0 = gain; g1 = gain; g2 = gain; g3 = gain;
+    gain = g0 = g1 = g2 = g3 = lbl_80575184;
     flags = M2C_FIELD(arg0, u32 *, 0xBC);
     if (flags & 1) {
         gain = M2C_FIELD(arg0, f32 *, 0xC0);
@@ -2375,9 +2361,8 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
 void fn_802AFCB0(void **arg0, void *arg1) {
     s32 off = ((s32 *) arg1)[4];
     *arg0 = NULL;
-    arg1 = (void *) (off + (u32) arg1);
-    if (arg1 != NULL) {
-        *arg0 = (char *) arg1 + 8;
+    if (off + (u32) arg1 != 0) {
+        *arg0 = (char *) (off + (u32) arg1) + 8;
     }
 }
 #pragma scheduling reset
