@@ -1952,7 +1952,7 @@ s16 *fn_802D5A20(s32);
 M2C_UNK fn_802D92C0(s32);
 M2C_UNK fn_8021C474(void*,s32,s32);
 s16 *p=fn_802D5A20(0x28);
-if(p){p[0]=0x102;fn_8021C474((u8*)p+8,arg0,32);fn_802D92C0((s32)p);}
+if(p){s16 *q=p;q[0]=0x102;fn_8021C474((u8*)q+8,arg0,32);fn_802D92C0((s32)q);}
 }
 #pragma scheduling reset
 #pragma optimization_level 4
@@ -6430,17 +6430,18 @@ return n;
 #pragma push
 #pragma opt_common_subs off
 #pragma global_optimizer off
+#pragma peephole off
 s32 fn_802E6084(void) {
 extern u8 lbl_804D8ED8[];
 u8 *p = lbl_804D8ED8;
 s32 n = 0;
 s32 v;
 v = M2C_FIELD(p, u16*, 0x185C);
-if (v < 7) { if (2 <= v) n++; }
+if (v < 7) { if (v < 2) { } else n++; }
 v = M2C_FIELD(p, u16*, 0x1890);
-if (v < 7) { if (2 <= v) n++; }
+if (v < 7) { if (v < 2) { } else n++; }
 v = M2C_FIELD(p, u16*, 0x18C4);
-if (v < 7) { if (2 <= v) n++; }
+if (v < 7) { if (v < 2) { } else n++; }
 return n;
 }
 #pragma global_optimizer reset
@@ -17300,6 +17301,9 @@ fn_802D87A0((void*)0xa0003,lbl_8041FBD0,*(u16*)&p[0x22]);
 #pragma push
 #pragma opt_lifetimes off
 #pragma scheduling 7400
+#pragma opt_store_scheduling on
+#pragma opt_lifetimes off
+#pragma scheduling 7400
 void fn_803006AC(u16 handle, u32 reason) {
     ConnEntry *fn_80301CC4(u32);
     void fn_80301DC8(ConnEntry *);
@@ -17311,13 +17315,9 @@ void fn_803006AC(u16 handle, u32 reason) {
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xa0001, msg + 0xB0, handle);
     } else if (reason == 0 && conn->state == 1) {
-        u8 *base;
-        u8 next;
-        next = 2;
-        base = lbl_804DCBA0;
-        conn->state = next;
-        fn_802F16D4(handle, base);
-        if (base[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
+        conn->state = 2;
+        fn_802F16D4(handle, lbl_804DCBA0);
+        if (lbl_804DCBA0[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
     } else {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87C0((void *)0xa0001, msg + 0x108, reason, conn->handle);
         if (conn->callback) {
