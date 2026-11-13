@@ -8927,6 +8927,7 @@ void fn_80312C40(void) {
 }
 
 void fn_80312C50(s32 coord,s32 type,s32 source,u32 matrix,u32 normalize,s32 post) {
+ extern GXDataPointer __GXData;
  u32 reg,row,form,dual;
  u8 *gx,*slot;
  reg=0;form=0;row=5;
