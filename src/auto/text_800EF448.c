@@ -27844,8 +27844,7 @@ void fn_8011FA84(void *arg0) {
  type=M2C_FIELD(arg0,s32*,0x3F8);
  if((u32)(type-9)<=2) goto drawSix;
  if((u32)(type-6)<=1) goto drawSix;
- if(type!=5) goto finish;
- goto drawFew;
+ switch(type) {case 5: goto drawFew; default: goto finish;}
  drawSix:
  fn_80362950(lbl_805709A0);
  for(count=0;count<6;count++) {
