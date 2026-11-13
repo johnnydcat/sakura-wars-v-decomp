@@ -11841,13 +11841,32 @@ else if(lbl_80575B00==b && lbl_80575AA8==a) i=2;
 else if(lbl_80575B00==b && lbl_80575B04==a) i=3;
 else { dest[8]=2; ((f32*)dest)[9]=a; ((f32*)dest)[10]=b; return; }
 { CursorRec39D *rec=(CursorRec39D*)((const u8*)&lbl_80439CB8+i*16);
-s32 id=*(s32*)((u8*)&lbl_80439CB8+i*16); f32 x=rec->x; f32 y=rec->y;
+s32 id=*(s32*)((u8*)&lbl_80439CB8+i*16); a=rec->x; b=rec->y;
 dest[8]=id;
-((f32*)dest)[9]=x;
-((f32*)dest)[10]=y;
+((f32*)dest)[9]=a;
+((f32*)dest)[10]=b;
 }
 }
 #pragma pop
+
+void fn_8039D9DC(f32 x, f32 y) {
+    s32 *dest = lbl_8056E020;
+    const CursorRec39D *rec;
+    s32 i;
+
+    if (lbl_80575B08 == y && lbl_80575AE8 == x) i = 0;
+    else if (lbl_80575AF8 == y && lbl_80575AA8 == x) i = 1;
+    else {
+        dest[8] = 2;
+        ((f32 *)dest)[9] = x;
+        ((f32 *)dest)[10] = y;
+        return;
+    }
+    rec = &lbl_80439D78 + i;
+    dest[8] = rec->id;
+    ((f32 *)dest)[9] = rec->x;
+    ((f32 *)dest)[10] = rec->y;
+}
 
 void fn_8039DC24(f32 x, f32 y) {
     s32 *dest = lbl_8056E020;
@@ -11859,6 +11878,22 @@ void fn_8039DC24(f32 x, f32 y) {
         ((f32 *)dest)[10] = y;
     } else {
         rec = &lbl_80439DE8;
+        dest[8] = rec->id;
+        ((f32 *)dest)[9] = rec->x;
+        ((f32 *)dest)[10] = rec->y;
+    }
+}
+
+void fn_8039DCAC(f32 x, f32 y) {
+    s32 *dest = lbl_8056E020;
+    const CursorRec39D *rec;
+
+    if (lbl_80575B34 != y || lbl_80575AA8 != x) {
+        dest[8] = 2;
+        ((f32 *)dest)[9] = x;
+        ((f32 *)dest)[10] = y;
+    } else {
+        rec = &lbl_80439DF8;
         dest[8] = rec->id;
         ((f32 *)dest)[9] = rec->x;
         ((f32 *)dest)[10] = rec->y;
