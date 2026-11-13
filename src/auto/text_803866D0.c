@@ -11911,6 +11911,26 @@ void fn_8039D9DC(f32 x, f32 y) {
     }
 }
 
+void fn_8039DB6C(f32 x, f32 y) {
+    s32 *dest = lbl_8056E020;
+    s32 i;
+
+    if (lbl_80575B28 == y && lbl_80575B2C == x) i = 0;
+    else if (lbl_80575AF0 == y && lbl_80575B2C == x) i = 1;
+    else {
+        dest[8] = 2;
+        ((f32 *)dest)[9] = x;
+        ((f32 *)dest)[10] = y;
+        return;
+    }
+    {
+        const CursorRec39D *tbl = &lbl_80439DC8;
+        dest[8] = tbl[i].id;
+        ((f32 *)dest)[9] = tbl[i].x;
+        ((f32 *)dest)[10] = tbl[i].y;
+    }
+}
+
 void fn_8039DC24(f32 x, f32 y) {
     s32 *dest = lbl_8056E020;
     const CursorRec39D *rec;
