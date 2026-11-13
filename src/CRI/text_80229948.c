@@ -1554,17 +1554,6 @@ static inline s32 inline_decrement(volatile s32 *count) {
 static inline void inline_set_period(volatile s32 *timer, s32 period) {
     timer[1] = period;
 }
-typedef struct {
-    s32 count;
-    s32 period;
-    u64 time;
-} CriTimer;
-static inline void inline_set_time(CriTimer *timer, u64 value) {
-    timer->time = value;
-}
-static inline u64 *inline_timer_time(volatile s32 *timer) {
-    return (u64 *)(timer + 2);
-}
 s32 __register_fragment(s32 exception_info, s32 toc);
 void __unregister_fragment(s32 id);
 void __close_all(void);
