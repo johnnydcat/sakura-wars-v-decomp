@@ -21473,13 +21473,6 @@ extern "C" void fn_801AD310(void *arg0) {
     fn_801AB3E8((s32) arg0);
 }
 
-static inline u8 *FindStageEntryIn_801AD3F0(void *t, u32 count, s32 key) {
-    u32 i;
-    for (i = 0; i < count; i++) {
-        if (*(s32 *)(M2C_FIELD(t, u8 **, 0xB80) + i * 16) == key) return M2C_FIELD(t, u8 **, 0xB80) + i * 16;
-    }
-    return 0;
-}
 static inline u8 *FindStageEntryB_801AD3F0(void *t, u32 count, s32 key) {
     u32 i;
     for (i = 0; i < count; i++) {
