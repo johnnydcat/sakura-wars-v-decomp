@@ -33,6 +33,7 @@ typedef struct BteSlot802F3C40 {
 typedef struct BteLinkView { s32 unk0; s32 state; u8 pad8[8]; u8 timer[0x18]; u16 handle; u8 pad2A[6]; u8 mode; } BteLinkView;
 typedef s32 Arg6508L;
 typedef struct Bte8ED8Sec { u8 pad[0x191C]; void (*cb)(void *, void *, void *, s32); u8 pad1920[0x1C]; u8 timer[0x10]; s32 active; u8 pad1950[4]; u8 addr[6]; } Bte8ED8Sec;
+typedef struct BteCtlBlock802F6EAC { u8 pad[8]; u8 entries[4][0x5C]; } BteCtlBlock802F6EAC;
 typedef u8 *Arg6508P;
 typedef u8 *Arg802EA2AC;
 typedef u8 Arg802EBD54;
@@ -1035,6 +1036,7 @@ void fn_802D9B34(void *arg0) {
  s32 fn_802E61E4(s32); void fn_802DA954(s32,s32,s32); void fn_802DAA20(u8*);
  void fn_802DA5B0(s32); s16 *fn_802D5A20(s32);
  void fn_802E347C(void*,s32);
+ typedef struct { u16 event; u8 unk[0xc]; u8 flag; } BtePktHdr;
  s16 *p;
  s32 value;
  value=M2C_FIELD(arg0,s32*,0x14); M2C_FIELD(lbl_804D8AF8,s32*,0)=value;
@@ -1047,7 +1049,12 @@ void fn_802D9B34(void *arg0) {
  if(((u8 (*)(void*,s32))fn_802E347C)(lbl_804D8AF8+0x1a,(s32)fn_802DAA20)!=1) {
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
  p=fn_802D5A20(0x110);
- if(p){fn_802D8E14((u8*)p+8,lbl_804D8AF8+0x1a);((u8*)p)[0xe]=0;*p=0x204;fn_802D92C0((s32)p);}
+ if(p){
+  fn_802D8E14((u8*)p+8,lbl_804D8AF8+0x1a);
+  ((BtePktHdr*)p)->flag=0;
+  ((BtePktHdr*)p)->event=0x204;
+  fn_802D92C0((s32)p);
+ }
  }
 }
 #pragma pop
