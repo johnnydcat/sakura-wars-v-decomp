@@ -14,8 +14,18 @@ typedef struct Entry {
     Vec3 pos;
 } Entry;
 
-extern Entry lbl_803EAB48[];
-extern Vec3 lbl_803C9750;
+static Entry lbl_803EAB48[4] = {
+    { 0, 0, { 0.0f, 0.0f, 0.0f } },
+    { 0, 0, { 0.0f, 0.0f, 0.0f } },
+    { 0, 0, { 0.0f, 0.0f, 0.0f } },
+    { 0, 0, { 0.0f, 0.0f, 0.0f } },
+};
+static u8 lbl_803EAB98_pad[0xC0] = { 0 };
+static Vec3 lbl_803EAC58 = { 0.0f, 0.0f, 0.0f };
+static Vec3 lbl_803EAC64 = { 0.0f, 0.0f, 0.0f };
+static Vec3 lbl_803EAC70 = { 0.0f, 0.0f, 0.0f };
+
+extern const Vec3 lbl_803C9750;
 
 static inline void Vec3_Copy(Vec3 *dst, const Vec3 *src) {
     dst->x = src->x;
