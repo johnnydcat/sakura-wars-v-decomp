@@ -1681,7 +1681,6 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2)
   if (arg1 < 4)
   {
     a = (u32) base;
-    a = ((u32) base) + 8;
     offset = arg1 * 0x30;
     *((u8 *) (a + arg1)) = 0;
     a = ((u32) base) + 8;
@@ -4562,8 +4561,8 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
     void fn_80317BF0(void *);
     void fn_8031A0F0(void *);
     s32 idx;
-    void *obj;
     const f32 *pool;
+    void *obj;
     BOOL played;
     s32 k, k1, k2, k3, k4, st, st1, mode, state;
     BOOL en;
@@ -4705,7 +4704,7 @@ s32 fn_80323B50();
 void fn_80317BF0(void*);
 extern const s32 lbl_803D80B0[];
 extern const s32 lbl_803D8110[];
-s32 idx,st,k,en,mode,flag;
+s32 idx,st,k,k1,k2,k3,k4,en,mode,flag;
 void *obj;
 idx=fn_80323B50(arg0);
 if(M2C_FIELD((u8*)arg0+idx*4,s32*,0x20)>0){
@@ -4748,7 +4747,6 @@ break;
 case 1:
 case 9:
 if(mode==0){
-s32 k1,k2,k3,k4;
 k=FindHBMEntry(lbl_803D8110,5,3);
 en=1;
 k1=FindHBMEntry(lbl_803D8110,4,2);
@@ -4770,7 +4768,6 @@ M2C_FIELD(arg0,s32*,0x70)=0;
 M2C_FIELD(arg0,s32*,0x70)=k;
 }
 }else if(mode==1){
-s32 k1,k2,k3,k4;
 k=FindHBMEntry(lbl_803D8110,5,0x14);
 en=1;
 k1=FindHBMEntry(lbl_803D8110,4,2);
@@ -4852,6 +4849,8 @@ break;
 #pragma push
 #pragma opt_lifetimes off
 #pragma dont_inline off
+#pragma inline_depth(1)
+#pragma opt_propagation off
 void fn_80322680(s32 arg0,s32 arg1) {
     s32 fn_80323B50(void*,void*);
     extern s32 lbl_804238F8[],lbl_80423944[];
@@ -4859,8 +4858,8 @@ void fn_80322680(s32 arg0,s32 arg1) {
     extern M2C_UNK lbl_804E7368[24];
     u8 *walk;
     const f32 *pool=lbl_803D80A8;
-    s32 id,index,i; u8 found;
-    void *obj,*pane,*type;
+    s32 id,index,i,found,count;
+    void *obj,*pane,*type; void *typeId;
     u16 len;
     u16 *str;
 #define I(o) M2C_FIELD(arg0,s32*,o)
@@ -4871,20 +4870,22 @@ void fn_80322680(s32 arg0,s32 arg1) {
     id=fn_80323B50((void*)arg0,(void*)arg1);
     if(I(0x14)==2 && id!=-1){
     if(I(0)==0 && id<I(0xC)){
-        I(0xB8)=id+1;
-        index=FindHBMEntryCount((const s32*)((const u8*)pool+8),I(0x10),id+4,1);
+        count=I(0x10);
+        index=id+1; I(0xB8)=index;
+        index=FindHBMEntryCount((const s32*)((const u8*)pool+8),count,id+4,1);
         I(0x18)=index;START(0x2C0+index*4);
         HBMNotify((void*)arg0,5);
         if(I(0xA0+id*4)){
             I(0x14)=11;I(0)=2;
 #pragma cplusplus on
             pane=LOOK(lbl_80423944[2]);
+            typeId=lbl_804E73D0;
             type=((VHBM1C150H*)pane)->s3();
 #pragma cplusplus reset
-            for(;type;type=M2C_FIELD(type,void**,0)){if(type==lbl_804E73D0){found=1;goto foundType;}}
+            for(;type;type=M2C_FIELD(type,void**,0)){if(type==typeId){found=1;goto foundType;}}
             found=0;
 foundType:
-            if(!found)pane=0;
+            pane=found?pane:NULL;
             obj=P(4);
             if(M2C_FIELD(obj,s32*,0x24)&(id+1)){
                 str=M2C_FIELD(arg0,u16**,0xBC+M2C_FIELD(obj,s32*,0x1C)*0x18+(id+2)*4);
@@ -4992,7 +4993,6 @@ foundType:
 #undef START
 #undef LOOK
 }
-#pragma dont_inline on
 #pragma pop
 
 #pragma global_optimizer on
