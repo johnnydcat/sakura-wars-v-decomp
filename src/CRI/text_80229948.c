@@ -17466,18 +17466,18 @@ typedef struct CriColor908X {
     f32 *out2;
     u8 pad54[4];
 } CriColor908X;
-extern CriColor908X lbl_8046D908;
 typedef struct PtrRef8024B788 { void *p; } PtrRef8024B788;
 #pragma push
 #pragma global_optimizer off
 void fn_8024B788(s32 arg0) {
     void fn_8024B7D4(void);
     void fn_8024B954(void *, void *, void *);
+    extern u8 lbl_8046D908[3][0x400];
 
-    lbl_8046D908.out0 = (f32 *) arg0;
-    lbl_8046D908.out1 = (f32 *) (arg0 + 0x1000);
-    lbl_8046D908.out2 = (f32 *) (arg0 + 0x2000);
-    fn_8024B954(lbl_8046D908.a, lbl_8046D908.b, lbl_8046D908.c);
+    M2C_FIELD(lbl_8046D908, s32 *, 0xC48) = arg0;
+    M2C_FIELD(lbl_8046D908, s32 *, 0xC4C) = arg0 + 0x1000;
+    M2C_FIELD(lbl_8046D908, s32 *, 0xC50) = arg0 + 0x2000;
+    fn_8024B954(lbl_8046D908[0], lbl_8046D908[1], lbl_8046D908[2]);
     fn_8024B7D4();
 }
 #pragma pop
@@ -17495,11 +17495,11 @@ typedef struct CriColor908 {
 #pragma push
 #pragma opt_propagation off
 void fn_8024B7D4(void) {
-extern CriColor908X lbl_8046D908;
+extern u8 lbl_8046D908[3][0x400];
 extern u8 lbl_80412488[];
 extern const f32 lbl_803CE9A8[];
 void fn_8024BAC8(void *,void *);
-CriColor908 *s=(CriColor908 *)&lbl_8046D908;
+CriColor908 *s=(CriColor908 *)lbl_8046D908;
 struct {f32 *p;} first; f32 *b,*c; struct {f32 *p;} matrix;
 s32 i;
 const f32 *k=lbl_803CE9A8;
