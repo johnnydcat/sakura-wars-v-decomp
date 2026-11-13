@@ -9994,8 +9994,6 @@ asm void fn_8034C6E0(void *arg0, void *arg1, void *arg2) {
 }
 
 #pragma dont_inline off
-extern char lbl_80428110[440];
-static inline const char *OSMsg8033B550(char *base, s32 off) { return base + off; }
 void OSDumpContext(void *input) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
