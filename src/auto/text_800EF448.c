@@ -2073,9 +2073,9 @@ static inline void *GetCamera_800F14E4(void) {
 
 static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
     u32 fn_801B2D10(void *, s32);
-    u32 index;
-    void *entry;
     void *table;
+    void *entry;
+    u32 index;
     if (M2C_FIELD(owner, void **, 0x21C) == NULL) {
         return 0;
     }
@@ -2117,7 +2117,7 @@ void fn_800F14E4(void *arg0) {
     u8 *owner;
     u8 *matrix;
     s32 value;
-    register void *obj;
+    void *obj;
     u32 count;
     void **list;
     u32 i;
