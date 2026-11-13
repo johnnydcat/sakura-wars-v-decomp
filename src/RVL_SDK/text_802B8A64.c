@@ -558,12 +558,6 @@ static u8 lbl_804AC3E0[520]={0};
 static u16 lbl_804AC5E8[16]={0};
 static u16 lbl_804AC608[16]={0};
 #pragma pop
-#pragma push
-#pragma dont_inline off
-static inline u8 *WudStateD1BD0(void) { return lbl_804AA480; }
-static inline u8 *WudDevD1BD0(void) { return lbl_804AACD8; }
-static inline u8 *WudLruD1BD0(void) { return lbl_804AAD38; }
-#pragma pop
 static inline s32 WudBusy802CFE00(void) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 s32 level=OSDisableInterrupts();
