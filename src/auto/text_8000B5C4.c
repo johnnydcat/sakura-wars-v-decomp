@@ -13665,8 +13665,9 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     extern f32 lbl_80570FC8;
+    struct P8002 { void *q; };
+    struct P8002 pp;
     s32 zero;
-    void *p;
     f32 f;
 
 #pragma opt_lifetimes off
@@ -13678,13 +13679,13 @@ s32 arg3;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
-    p = M2C_FIELD(arg1, void **, 0x60);
-    M2C_FIELD(arg0, void **, 8) = p;
-    M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
-    M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
+    pp.q = M2C_FIELD(arg1, void **, 0x60);
+    M2C_FIELD(arg0, void **, 8) = pp.q;
+    M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(pp.q, void **, 0x18);
+    M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(pp.q, void **, 0x14);
     M2C_FIELD(arg0, f32 *, 0x18) = f;
     M2C_FIELD(arg0, s32 *, 0x1C) = zero;
-    M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
+    M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(pp.q, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
 #pragma opt_lifetimes reset
     return arg0;
@@ -14079,8 +14080,7 @@ f32 fn_800233F0(s32 arg0) {
 #pragma auto_inline off
 #pragma cplusplus on
 #pragma scheduling 750
-#pragma scheduling 604
-#pragma opt_lifetimes off
+#pragma scheduling smart
 extern "C" f32 fn_80023428(void) {
     f32 fn_80381588(u8);
     extern const u8 lbl_803B7918[256];
@@ -14092,7 +14092,6 @@ extern "C" f32 fn_80023428(void) {
     lbl_8056FDC0 = i;
     return lbl_80570FDC * fn_80381588(lbl_803B7918[i]);
 }
-#pragma opt_lifetimes reset
 #pragma scheduling reset
 #pragma cplusplus reset
 #pragma cplusplus reset
