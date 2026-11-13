@@ -1042,8 +1042,7 @@ extern "C" M2C_UNK fn_802AD4A0(s32);
 extern "C" M2C_UNK fn_802AD1B0(s32);
 #pragma opt_lifetimes reset
 #pragma push
-#pragma scheduling 604
-#pragma opt_store_scheduling off
+#pragma scheduling smart
 #pragma opt_propagation off
 extern "C" s32 fn_802A9200(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
 u8 *q; s32 c,b,a,p; s32 va,vc,vb;
