@@ -29,6 +29,12 @@ static s32 s_saved78;
 static s32 s_saved7C;
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma global_optimizer off
+static inline s32 WorkerCallbackArg49188(volatile Cb80249188 *callback) { return callback->arg; }
+#pragma pop
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
@@ -4545,34 +4551,20 @@ static inline void fn_8022EDE4_sub(u8 *p) {
     fn_802371E8();
 }
 
-M2C_UNK fn_8022EDE4(s32 arg0) {
-    void fn_802371DC(void);
-    void fn_802371E0(void);
-    void fn_802371E4(void);
-    void fn_802371E8(void);
-    s32 prev;
-
-    fn_802371E4();
-    fn_802371E4();
-    fn_802371DC();
-    if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
-        prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
-        M2C_FIELD(arg0, u8 *, 0x4C) = 1;
-        if (prev == 1) {
-            M2C_FIELD(arg0, u8 *, 0x4B) = 0;
-        }
-    } else {
-        M2C_FIELD(arg0, u8 *, 1) = 1;
-    }
-    fn_802371E0();
-    fn_802371E8();
-    fn_802371DC();
-    if ((s32) M2C_FIELD(arg0, u8 *, 0x4D) == 1) {
-        M2C_FIELD(arg0, u8 *, 0x4A) = 1;
-    }
-    M2C_FIELD(arg0, u8 *, 0x49) = 0;
-    fn_802371E0();
-    fn_802371E8();
+void fn_8022EDE4(s32 arg0) {
+void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void);
+s32 prev;
+u8 *flags=(u8*)arg0+0x49;
+fn_802371E4(); fn_802371E4(); fn_802371DC();
+if ((s32)M2C_FIELD(arg0,u8*,1)==2 && (s32)M2C_FIELD(arg0,u8*,2)==1) {
+prev=flags[2];
+flags[3]=1;
+if(prev==1) flags[2]=0;
+} else M2C_FIELD(arg0,u8*,1)=1;
+fn_802371E0();fn_802371E8();fn_802371DC();
+if((s32)flags[4]==1) flags[1]=1;
+flags[0]=0;
+fn_802371E0();fn_802371E8();
 }
 #pragma pop
 
@@ -10475,7 +10467,7 @@ ua.words[0]=0x43300000;ub.words[0]=0x43300000;
 for(band=0;band<bands;band++,offset.v+=4,table+=384){
 f32 *out=(f32*)(arg5+offset.v),*base=out;
 s32 *alloc=(s32*)((u8*)arg2+offset.v),*scale=(s32*)(scaleBase+offset.v);
-for(channel=0;channel<(band>=bound?1:count);alloc+=32,scale+=96,out+=96,channel++){
+for(channel=0;channel<(band<bound?count:1);alloc+=32,scale+=96,out+=96,channel++){
 s32 index=*alloc;
 if(index){
 u8 *entry=table+index*24;
@@ -16010,14 +16002,16 @@ void fn_80249188(void) {
     extern s32 lbl_80450E24[];
     void (*func)(s32);
     volatile u8 *entry;
+    s32 *counter;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
     entry = (volatile u8 *) &p[0x68 / 4];
     while (p[0x9D8 / 4] == 1) {
+        counter = lbl_80450E24;
         fn_802BB4A0();
         tmp = p[0x4C / 4]++;
-        fn_80245990(lbl_80450E24[0]++, tmp);
+        fn_80245990(counter[0]++, tmp);
         if (p[0x390 / 4] == 0) {
             fn_803540A0(&p[0x398 / 4]);
             func = (void (*)(s32)) M2C_FIELD(entry, volatile s32 *, 0);
@@ -43034,7 +43028,8 @@ void fn_8028690C(void *arg0, s32 arg1) {
 
 #pragma global_optimizer on
 #pragma opt_lifetimes on
-#pragma scheduling 750
+#pragma push
+#pragma opt_propagation off
 void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
@@ -43054,9 +43049,8 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
-    return;
 }
-#pragma scheduling reset
+#pragma pop
 
 void fn_802869A4(void *arg0, s32 *arg1, s32 *arg2) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 1) {
