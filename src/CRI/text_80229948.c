@@ -27053,8 +27053,6 @@ void fn_8025F81C(void *arg0) {
     }
     }
 }
-#pragma dont_inline reset
-#pragma always_inline reset
 #pragma use_lmw_stmw on
 void fn_8025FE6C(void *arg0) {
 u32 x0,y0,x1,y1,x2,y2,x3,y3;
