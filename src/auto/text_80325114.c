@@ -615,7 +615,6 @@ extern "C" void *memcpy(void *, const void *, unsigned long);
 #pragma cplusplus off
 #pragma cplusplus off
 static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B0(); sp8 = list + 4; fn_803311B0(list, &sp8, node); }
-static inline void PushBackEnd80326(s32 list, s32 end, void *node) { int fn_803311B0(); fn_803311B0(list, &end, node); }
 #pragma push
 #pragma global_optimizer off
 #pragma scheduling on
@@ -626,15 +625,12 @@ void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 fn_803427D0(s32,s32);
 int fn_803311B0();
 extern u8 lbl_80423E68[];
-void *end;
 s32 offset;
 u8 *entries;
 s32 i;
 void *value;
 void *node;
 void *insert;
-s32 list;
-void **pos;
 M2C_FIELD(arg0,s32*,4)=0;
 M2C_FIELD(arg0,void**,0)=lbl_80423E68;
 M2C_FIELD(arg0,s32*,8)=0;
@@ -651,10 +647,7 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-list=(s32)((u8*)arg0+0xC);
-pos=&end;
-end=(u8*)arg0+0x10;
-fn_803311B0(list,pos,insert);
+PushBackEnd80326((s32)((u8*)arg0+0xC),(s32)((u8*)arg0+0x10),insert);
 }
 }
 }
