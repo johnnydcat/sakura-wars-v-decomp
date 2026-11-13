@@ -493,7 +493,6 @@ extern "C" void fn_80157C7C(void *arg0)
   group = fn_80148070(M2C_FIELD(arg0, void **, 0x224));
   fn_80164F2C(M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), Model **, 0x58), group, index);
 }
-#pragma scheduling reset
 #pragma cplusplus reset
 
 void fn_80157FBC(void *arg0) {
