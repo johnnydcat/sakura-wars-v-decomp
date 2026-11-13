@@ -4696,8 +4696,10 @@ case 8: if(mode==2){ k=FindHBMEntry((const s32 *)(pool+0x68/4),18,11); obj=M2C_F
 
 #pragma push
 #pragma dont_inline off
+#pragma always_inline on
 #pragma opt_common_subs off
 #pragma inline_depth(8)
+#pragma opt_lifetimes off
 void fn_80321BB0(s32 arg0, s32 arg1){
 s32 fn_80323B50();
 void fn_80317BF0(void*);
