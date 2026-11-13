@@ -1786,7 +1786,6 @@ void fn_80229948(void) {
  if(!count){memset(p->a,0,0x340);memset(p->b,0,0x400);memset(p->c,0xFF,0x100);memset(p->d,0,0x20);p->e=0;p->f=0;p->g=0;p->h=0;p->i=-1;p->j=1;}
  p->count++;
 }
-#pragma peephole reset
 #pragma opt_common_subs reset
 #pragma optimization_level 4
 
