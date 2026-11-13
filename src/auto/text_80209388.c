@@ -54,6 +54,15 @@ static inline void *NewString8020E2E4(void *dst, const char *name) {
  return ret;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void SendVariantArgsBDC8(s32 receiver, void *a, void *b, s32 n, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5) {
+M2C_UNK fn_800947C8(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
+fn_800947C8(receiver,0x100c1000,(s32*)&a,(s32*)&b,&n,(s32*)&f1,(s32*)&f2,(s32*)&f3,(s32*)&f4,(s32*)&f5);
+}
+#pragma pop
+
 static inline const char *VariantStr80209388(void *self) {
  extern u32 lbl_8056ED60[2];
  extern void *lbl_8056FC10;
@@ -272,6 +281,7 @@ void fn_80209AF4(void *arg0)
   s32 count;
   s32 value;
   s32 q;
+  u8 *new_var;
   s32 p = fn_80095D1C(0x1002);
   void *manager;
   q = fn_80095D1C(0x1000);
@@ -327,6 +337,7 @@ void fn_80209AF4(void *arg0)
       goto send;
     }
       value = VariantInt((Variant *) (((u8 *) arg0) + 80));
+      new_var = ((u8 *) arg0) + 40;
       if (value != ((M2C_FIELD(manager, void **, 0xb0)) ? (M2C_FIELD((M2C_FIELD(manager, void **, 0xb0)), u16 *, 14)) : (0)))
     {
       goto send;
@@ -359,7 +370,7 @@ void fn_80209AF4(void *arg0)
     }
       send:
     ta = VariantInt((Variant *) (((u8 *) arg0) + 20));
-      tb = VariantInt((Variant *) (((u8 *) arg0) + 40));
+      tb = VariantInt((Variant *) new_var);
       tc = VariantInt((Variant *) (((u8 *) arg0) + 60));
       td = VariantInt((Variant *) (((u8 *) arg0) + 80));
       te = VariantInt((Variant *) (((u8 *) arg0) + 100));
