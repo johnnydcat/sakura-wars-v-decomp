@@ -593,10 +593,8 @@ number.words[1]=(u32)value ^ 0x80000000;
 return (f32)(number.d-lbl_803CC7C0);
 }
 static inline f32 CriConvSample3CD28(CriIntFloat80231BE4 *u,s32 value) {
-f32 sample;
 u->words[1]=(u32)value ^ 0x80000000;
-sample=u->d-lbl_803CC7C0;
-return sample;
+return (f32)(u->d-lbl_803CC7C0);
 }
 #pragma pop
 extern const f64 lbl_803CB468[];
