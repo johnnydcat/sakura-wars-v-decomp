@@ -39484,19 +39484,19 @@ s32 fn_8027F204(void *arg0, s32 *arg1, s32 *arg2)
 s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
     struct { s32 *p; } sub;
-    s32 value;
+    struct { s32 v; } value;
 
     sub.p = (s32 *) (((char *) arg0) + 0xEB0);
     *arg1 = M2C_FIELD(arg0, s32 *, 0x1028);
-    value = M2C_FIELD(arg0, s32 *, 0x102C);
-    *arg2 = value;
-    if (value == 1) {
+    value.v = M2C_FIELD(arg0, s32 *, 0x102C);
+    *arg2 = value.v;
+    if (value.v == 1) {
         return 0;
     }
-    if (value == M2C_FIELD(arg0, s32 *, 0xEE0)) {
+    if (value.v == M2C_FIELD(arg0, s32 *, 0xEE0)) {
         *arg1 += M2C_FIELD(arg0, s32 *, 0xEDC);
     } else if (sub.p[0] != 0) {
-        *arg1 += fn_802865DC(sub.p[9], value, sub.p[10]);
+        *arg1 += fn_802865DC(sub.p[9], value.v, sub.p[10]);
     }
     return 0;
 }
