@@ -39665,7 +39665,6 @@ s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
     }
     return func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
 }
-#pragma pop
 
 void fn_8027F514(void) {
 
