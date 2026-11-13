@@ -1,5 +1,15 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void BteReset5A60(u8 *base, u16 handle) {
+*(u16*)(base+0x185E)=handle;
+*(u16*)(base+0x185C)=0;
+*(u32*)(base+0x1864)=0;
+}
+#pragma pop
+
 
 
 typedef struct BtePtrWrap { u8 *p; } BtePtrWrap;
@@ -15127,18 +15137,19 @@ fn_802FD1EC(p,0x3C);
 }
 #pragma push
 #pragma opt_strength_reduction off
-#pragma scheduling 740
+#pragma push
+#pragma opt_lifetimes off
 void fn_802FB6D4(s32 a,s32 b,s32 c) {
 Ret802FBED0 fn_802FBED0(s32,s32,s32,s32);
 M2C_UNK fn_802FD1EC(void*,s32);
 void *p=fn_802F88B0(a,b);
 if(M2C_FIELD(p,u8*,2)!=2 || (u32)M2C_FIELD(p,u8*,0x68)!=4) return;
-M2C_FIELD(p,u8*,0x5E)=(u8)(c==0);
-M2C_FIELD(p,u8*,0x69)|=8;
-fn_802FBED0(a,b,1,(s32)p+0x5A);
+M2C_FIELD(p,u8*,0x5E)=!c;
+M2C_FIELD(p,u8*,0x69)=M2C_FIELD(p,u8*,0x69)|8;
+fn_802FBED0(a,b,1,(s32)((u8*)p+0x5A));
 fn_802FD1EC(p,0x3C);
 }
-#pragma scheduling reset
+#pragma pop
 #pragma push
 #pragma global_optimizer off
 void fn_802FB778(s32 arg0,s32 arg1,s32 arg2) {
