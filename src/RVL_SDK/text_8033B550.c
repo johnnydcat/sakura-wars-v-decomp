@@ -2637,11 +2637,6 @@ s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
-static inline u32 IosCounterDistance(u32 head, u32 tail) {
-  unsigned long long distance = 0ULL - head;
-  return (u32)distance + tail;
-}
-
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
