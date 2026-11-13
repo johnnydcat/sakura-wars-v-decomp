@@ -2351,9 +2351,10 @@ static inline s32 FindVoice5490(s32 owner, s32 base, s32 transp, s32 priority, s
     void *fn_8029CE60(void *);
     M2C_UNK fn_80298C10(s32,s32); M2C_UNK fn_802B1930(s32,s32*,s32);
     M2C_UNK fn_80299F30(void*,s32); M2C_UNK fn_80299DF0(void*,s32);
+    s32 node;
     s32 c = ClampPriority5490(priority);
     s32 lock = owner + lockoff;
-    s32 result, got, node, limit, r;
+    s32 result, got, limit, r;
     u8 *it;
     fn_803519D0(lock);
     result=0;
@@ -2485,7 +2486,7 @@ s32 arg0; s32 arg1; s32 arg2; s32 arg3; s32 arg4; u8 arg5; s32 arg6;
     transp = 0;
     if (arg3 != 0) transp = fn_80299EC0(arg3, arg2);
     sum.value = base + transp;
-    prio=ClampPriority5490(sum.value);
+    CLAMP(prio, sum.value)
     bank = 0;
     if (arg4 != 0) {
         if (key.value < 0 || key.value >= 4) bank = 0;
