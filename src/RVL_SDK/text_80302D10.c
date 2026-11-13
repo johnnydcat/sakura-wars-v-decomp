@@ -9859,12 +9859,14 @@ void fn_803146F0(void) {
     u32 reg0 = 0x550003FF;
     u32 reg1 = 0x560003FF;
     struct GXRef { void *p; } gx;
+    volatile u8 *pipe;
 
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg0;
+    pipe = (volatile u8 *) 0xCC008000;
+    pipe[0] = 0x61;
+    *(volatile u32 *) pipe = reg0;
     gx = *(const struct GXRef *)&__GXData;
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
+    pipe[0] = 0x61;
+    *(volatile u32 *) pipe = reg1;
     M2C_FIELD(gx.p, u16 *, 2) = 0;
 }
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
@@ -10921,7 +10923,10 @@ void fn_80316110(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-#pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma peephole off
 void fn_80316170(s32 arg0, u32 *arg1) {
     extern GXDataPointer __GXData;
     u32 color = *arg1;
@@ -10947,7 +10952,10 @@ void fn_80316170(s32 arg0, u32 *arg1) {
     *(volatile u32 *) 0xCC008000 = reg2;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
-#pragma opt_propagation reset
+#pragma peephole reset
+#pragma always_inline reset
+#pragma dont_inline reset
+#pragma pop
 #pragma opt_lifetimes reset
 
 #pragma push
@@ -11088,6 +11096,7 @@ M2C_FIELD(gx,u16 *,2)=0;
 Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
     extern GXDataPointer __GXData;
     u32 reg;
+    u16 zero = 0;
     struct GXRef { void *p; } gx;
     volatile GXWritePipe *pipe = (volatile GXWritePipe *) 0xCC008000;
 
@@ -11095,7 +11104,7 @@ Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, 
     pipe->byte = 0x61;
     gx = *(struct GXRef *)&__GXData;
     pipe->word = reg;
-    M2C_FIELD(gx.p, u16 *, 2) = 0;
+    M2C_FIELD(gx.p, u16 *, 2) = zero;
 }
 #pragma always_inline reset
 #pragma dont_inline reset
@@ -11825,13 +11834,25 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+#pragma push
+#pragma always_inline on
+static inline void FogReg17280(u32 value, u32 id) {
+    value = __rlwimi(value, id, 24, 0, 7);
+    ((volatile GXWritePipe *) 0xCC008000)->byte = 0x61;
+    ((volatile GXWritePipe *) 0xCC008000)->word = value;
+}
+#pragma pop
+
 void fn_80317280(s32 arg0, s32 arg1) {
  extern GXDataPointer __GXData;
- u32 reg=0;
+ u32 reg;
+ u32 id;
  struct GXRef { void *p; } gx;
+ id=0x59;
+ reg=0;
  reg=__rlwimi(reg,arg0+0x156,31,22,31);
  reg=__rlwimi(reg,arg1+0x156,9,12,21);
- reg=__rlwimi(reg,0x59,24,0,7);
+ reg=__rlwimi(reg,id,24,0,7);
  *(volatile u8 *)0xCC008000=0x61;
  gx=*(struct GXRef *)&__GXData;
  *(volatile u32 *)0xCC008000=reg;
