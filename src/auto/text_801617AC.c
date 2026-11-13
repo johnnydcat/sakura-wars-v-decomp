@@ -10,6 +10,11 @@ static TagEntry lbl_80403020[6] = {{{1}}};
 static TagEntry lbl_804030C8[4] = {{{1}}};
 static TagEntry lbl_80403138[2] = {{{1}}};
 
+static inline s32 SwapTagEnd(s32 tag) {
+    s32 v = tag;
+    return __lwbrx(&v, 0);
+}
+
 static inline s32 SwapTag(s32 tag) {
     s32 v = tag;
     return __lwbrx(&v, 0);
