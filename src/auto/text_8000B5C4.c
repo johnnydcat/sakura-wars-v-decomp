@@ -32864,8 +32864,9 @@ void fn_80051A70(void *arg0, void *arg1, f32 farg0) {
     f32 v50[4];
     f32 m40[4];
     f32 limit;
-    f32 step;
+f32 step;
     f32 t;
+    void *p;
     u8 *rec;
     u32 raw8, rawC;
     s32 k, j, cnt, i;
@@ -32877,7 +32878,9 @@ void fn_80051A70(void *arg0, void *arg1, f32 farg0) {
     } else if (M2C_FIELD(arg0, s32 *, 0xBC) != 0) {
         return;
     }
-    if (AddAccel80051A70(arg0, farg0) < SwapF32p_8004747C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 4))) return;
+    M2C_FIELD(arg0, f32 *, 0x9C) += farg0;
+    p = M2C_FIELD(arg0, void **, 0x2C);
+    if (M2C_FIELD(arg0, f32 *, 0x9C) < SwapF32p_8004747C((f32 *) ((u8 *) p + 4))) return;
     if (farg0 >= lbl_805714F8) {
         k = M2C_FIELD(arg0, s32 *, 0x88) - 1;
         j = k * 0x10;
@@ -33719,6 +33722,10 @@ void fn_80054440(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 s32 fn_800544A0(void) {
     return 0x263;
+}
+
+static inline u32 ZeroOf800544A8(void) {
+    return 0;
 }
 
 #pragma cplusplus on
@@ -45433,7 +45440,7 @@ if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-a=(s32 *)base;
+a=(s32 *)(base+0);
 b=(s32 *)(base+0x10);
 while(p) {
 fn_8039F0F0((f32)x,(f32)y,base+0x208,
