@@ -40898,7 +40898,7 @@ void fn_80139A00(void *arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 0x70) != 0 && lbl_8056FF88 != 0
         && M2C_FIELD(lbl_8056FF68, u32 *, 8) != M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u32 *, 0x454)) {
-        fn_8019C7D0(lbl_8056FF88, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u32 *, 0x454), 0);
+        fn_8019C7D0((void *)lbl_8056FF88, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u32 *, 0x454), 0);
     }
     fn_80194C38((s32) arg0);
 }
