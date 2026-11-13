@@ -15222,7 +15222,7 @@ void fn_80247580(void) {
 #pragma sdata2_threshold 0
 #pragma push
 #pragma optimization_level 1
-#pragma peephole off
+#pragma peephole on
 #pragma opt_common_subs on
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
