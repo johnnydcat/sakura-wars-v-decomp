@@ -2230,18 +2230,15 @@ void fn_802DC62C(void *arg0, u8 arg1, u16 arg2, u8 arg3) {
     void fn_802D8E14(void *, void *);
     M2C_UNK fn_802D92C0(s32);
     u8 *p = (u8 *)fn_802D5A20(0x14);
-    void *src;
-    u8 *dst;
 
-    if (!p) return;
-    src = arg0;
-    dst = p + 8;
-    *(u16 *)p = 0x109;
-    p[0xE] = arg1;
-    *(u16 *)(p + 0x10) = arg2;
-    p[0x12] = arg3;
-    fn_802D8E14(dst, src);
-    fn_802D92C0((s32)p);
+    if (p != NULL) {
+        *(u16 *)p = 0x109;
+        p[0xE] = arg1;
+        *(u16 *)(p + 0x10) = arg2;
+        p[0x12] = arg3;
+        fn_802D8E14(p + 8, arg0);
+        fn_802D92C0((s32)p);
+    }
 }
 #pragma scheduling 7400
 #pragma scheduling 7400
@@ -6555,7 +6552,8 @@ s32 fn_802E60E4(void *arg0) {
 #pragma scheduling 750
 s32 fn_802E616C(BteFlowSpec *arg0) {
  extern u8 lbl_8041C240[];
- *(BteFlowSpec *)(lbl_804D8ED8+0x190C)=*arg0;
+ volatile BteFlowSpec *d = (volatile BteFlowSpec *)(lbl_804D8ED8+0x190C);
+ *d = *arg0;
  if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
  return 1;
 }
