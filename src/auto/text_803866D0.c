@@ -16156,7 +16156,6 @@ void fn_803A5854(void *arg0) {
 }
 
 #pragma peephole off
-#pragma scheduling on
 f32 fn_803A58AC(s32 arg0, s32 arg1) {
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
