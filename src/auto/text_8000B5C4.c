@@ -365,9 +365,6 @@ typedef struct Unk80065930 {
     Unk80065930Pair unk4;
 } Unk80065930;
 
-#pragma global_optimizer off
-static inline u8 *SelectionTableAt(u8 *base, s32 offset) { return base + offset; }
-#pragma global_optimizer reset
 static inline void InitSelectionEntry(Unk80065930 *entry, const void *name, s32 value) {
  entry->unk0=(s32)name;
  entry->unk4.unk0=value;
