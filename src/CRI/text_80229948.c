@@ -5781,7 +5781,7 @@ void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  b=(f32)(v.d-M2C_FIELD(constants,const f64*,8));
  u.words[1]=(u32)sp8^0x80000000;
  c=(f32)(u.d-M2C_FIELD(constants,const f64*,8));
- M2C_FIELD(arg0,s32*,0x9C)=fn_802158B4((b/c)*a);
+ M2C_FIELD(arg0,s32*,0x9C)=fn_802158B4(a*(b/c));
  M2C_FIELD(arg0,s32*,0xA0)=lbl_80450E24[0];
  }
  }else if((s8)mode==5){
@@ -5795,7 +5795,7 @@ void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  v.words[1]=(u32)sp8^0x80000000;
  c=(f32)(v.d-M2C_FIELD(constants,const f64*,8));
  spC=scaled;
- *arg1=(s32)((b/c)*a);
+ *arg1=(s32)(a*(b/c));
  *arg1=M2C_FIELD(arg0,s32*,0x9C)+*arg1+1;
  }else *arg1=0;
  *arg1+=M2C_FIELD(arg0,s32*,0x88);
@@ -10525,6 +10525,7 @@ if(ch>0) do {out[0]=lbl_803CC7B8;out[32]=lbl_803CC7B8;out[64]=lbl_803CC7B8;out+=
 }
 }
 
+#pragma sdata2_threshold 8
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
@@ -26278,8 +26279,8 @@ s32 *fn_8025DD2C(s32 *arg0) {
 }
 #pragma pop
 void fn_8025DE08(void) {
-    extern void fn_8025A8D0();
     extern void fn_8025A3F0();
+    extern void fn_8025A8D0();
     extern void fn_8025AD5C();
     extern void fn_8025AF9C();
     extern void fn_8025F81C();
@@ -45450,7 +45451,8 @@ s32 fn_8028B004(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
 
-#pragma dont_inline off
+#pragma push
+#pragma opt_common_subs off
 M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
@@ -45541,7 +45543,8 @@ done:
     }
     return -0xCC;
 }
-#pragma dont_inline reset
+#pragma opt_common_subs reset
+#pragma pop
 #pragma scheduling reset
 
 s32 fn_8028B2B4(void *arg0) {
