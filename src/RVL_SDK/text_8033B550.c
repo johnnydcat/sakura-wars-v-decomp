@@ -10053,14 +10053,13 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- extern char lbl_804282F0[];
  char *messages = lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(lbl_804282F0+0,file,line);
+ OSReport(messages,file,line);
  OSReport(messages+0x18);
  i=0;
  frame=OSGetStackPointer();
@@ -10584,11 +10583,11 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  for(row=0,rowOffset=0;row<24;row++,rowOffset+=width){
  u32 *rowData=&glyph[(row&7)+(row>>3)*24];
  s32 currentX; u32 col;
- for(col=0,currentX=x;col<24;col++,currentX++){
- s32 shade; s32 off;
- shade=*(rowData+(col&~7)); shade=((u32)shade>>((7-(col&7))*4))&15;
- if(shade){off=2*((s32)col+rowOffset);shade=(s32)color[0]*shade;
- shade = (shade*239)/255; dst[off]=shade/15+16;
+ for(currentX=x,col=0;col<24;currentX++,col++){
+ struct {s32 value;} pixel; s32 off;
+ pixel.value=*(rowData+(col&~7)); pixel.value=((u32)pixel.value>>((7-(col&7))*4))&15;
+ if(pixel.value){off=2*((s32)col+rowOffset);pixel.value=(s32)color[0]*pixel.value;
+ pixel.value = (pixel.value*239)/255; dst[off]=pixel.value/15+16;
  if(currentX&1){dst[off-1]=color[1];dst[off+1]=color[2];}
  else {dst[off-1]=color[2];dst[off+1]=color[1];}
  }}}
@@ -11122,6 +11121,7 @@ return (s32)p;
 #pragma opt_loop_invariants on
 #pragma push
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 s32 fn_8034FEF0(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 extern u16 lbl_8056F948;
 extern void *lbl_80570730;
@@ -11133,8 +11133,7 @@ s32 sheet, rem, stride;
 s32 index, row, col;
 s32 ybase, xbase, x, y;
 s32 sx, sy, dx;
-s32 sourceRow, sourceY, destRow;
-u32 destY;
+s32 sourceRow, sourceY;
 u8 *data, *palette;
 u16 enc = fn_8034F730();
 
@@ -11154,8 +11153,6 @@ for(y=0;y<font->height;y++) {
 sy=ybase+y;
 sourceRow=sy/8;
 sourceY=(sy%8)*2;
-destRow=arg1+(y/8)*stride;
-destY=(y%8)*4;
 for(x=0;x<font->width;x++) {
 u8 *dst;
 s32 offset;
@@ -11164,7 +11161,7 @@ s32 pixel;
 s32 sourceOffset;
 s32 mask;
 sx=xbase+x; dx=arg2+x;
-dst=(u8*)(destRow+(dx/8)*32+destY);
+dst=(u8*)(arg1+(y/8)*stride+(dx/8)*32+(y%8)*4);
 offset=(dx%8)/2;
 sourceOffset=(s32)((font->sheetWidth*4)&~31)/2*sourceRow;
 sourceOffset+=(sx/8)*16;
@@ -13935,6 +13932,7 @@ extern u8 lbl_80435360[];
 extern s32 PlayRecordTerminate_805707C0,PlayRecordLastError_805707CC,PlayRecordTerminated_805707C4,PlayRecordRetry_805707C8,PlayRecordState_8056F960,PlayRecordGet_805707B8,PlayRecordError_805707BC;
 extern s64 lbl_805707D0;
 PlayRecordWork2 *work=(PlayRecordWork2*)&lbl_804EEE20;
+PlayRecordData *rec=&work->record;
 s32 error=0;
 u32 sum;
 s32 i;
@@ -13949,7 +13947,7 @@ if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm(work->alarm);OSSetAlarm
 if(result==0){if(!PlayRecordGet_805707B8)PlayRecordState_8056F960=2;else PlayRecordState_8056F960=4;}
 else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=7;return;}break;
 case 2:
-if((u32)result==128){PlayRecordGet_805707B8=1;lbl_805707D0=(&work->record)->time;PlayRecordState_8056F960=3;}
+if((u32)result==128){PlayRecordGet_805707B8=1;lbl_805707D0=rec->time;PlayRecordState_8056F960=3;}
 else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
 case 3:
 if(!result)PlayRecordState_8056F960=4;else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
@@ -13961,7 +13959,7 @@ else PlayRecordState_8056F960=3;
 }else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
 case 6:
 if(PlayRecordError_805707BC){PlayRecordState_8056F960=7;return;}
-if(!result){lbl_805707D0=(&work->record)->time;PlayRecordState_8056F960=1;}
+if(!result){lbl_805707D0=rec->time;PlayRecordState_8056F960=1;}
 else{PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;}break;
 default:PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;
 }
@@ -13969,16 +13967,16 @@ default:PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;
 PlayRecordRetry_805707C8=0;
 switch(PlayRecordState_8056F960){
 case 1:error=fn_80347E10((s32)lbl_80435360,(s32)work->file,3,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
-case 2:error=fn_80347230((s32*)work->file,(s32)&work->record,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
+case 2:error=fn_80347230((s32*)work->file,(s32)rec,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 3:error=fn_803473A0((s32*)work->file,0,0,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 4:OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(s64)(*(u32*)0x800000F8>>2)*60,fn_80355780);break;
 case 5:
-(&work->record)->time=OSGetTime();
+rec->time=OSGetTime();
 sum=0;
-p=(&work->record)->data;
+p=rec->data;
 for(i=0;i<31;i++)sum+=*p++;
-work->record.checksum=sum;
-error=fn_80347320((s32*)work->file,(s32)&work->record,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
+rec->checksum=sum;
+error=fn_80347320((s32*)work->file,(s32)rec,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 6:error=fn_80348000(work->file,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 }
 if(error){
@@ -15664,7 +15662,7 @@ void fn_803589D0(s32 result, void *arg1) {
     extern u8 lbl_804F32E0[];
     extern u8 BgJobStatus_80570808, lbl_8057081D;
     SCControl *ctrl = (SCControl *)Control_804EF140;
-    u8 *end;
+    u8 *end; u8 *finish; void (*callback)(s32); u32 zero;
 
     switch (M2C_FIELD(ctrl, u8 *, 0x158)) {
     case 0:
@@ -15755,7 +15753,16 @@ void fn_803589D0(s32 result, void *arg1) {
             }
         }
     case 9:
-        FinishConfSave587B0();
+        finish=(u8*)Control_804EF140;
+        if(M2C_FIELD(finish,s32*,0x188))lbl_8057081D=1;
+        callback=M2C_FIELD(finish,void (**)(s32),0x184);
+        if(callback){
+            zero=0;
+            M2C_FIELD(finish,void (**)(s32),0x184)=(void (*)(s32))zero;
+            callback(M2C_FIELD(finish,s32*,0x188));
+            if(M2C_FIELD(finish,u32*,0)!=zero)fn_803545C0((M2C_UNK*)finish);
+        }
+        BgJobStatus_80570808=M2C_FIELD(finish,s32*,0x188);
         return;
     }
 }
