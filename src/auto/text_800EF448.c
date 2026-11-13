@@ -9827,9 +9827,9 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     Vec4i_ED64 b;
     Vec4f_ED64 out;
     void *p;
-    f32 *fp;
     u32 temp;
     u32 temp_a4;
+    f32 fval;
 
     obj = fn_800FED50((void *)arg0);
     if (obj != 0) {
@@ -9863,9 +9863,10 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    fp = (f32 *)(arg0 + 0x4DC);
-    *(s32 *)(arg0 + 0x4D8) = *(s32 *)(arg0 + 0x4CC) = 0;
-    *fp = lbl_80572528;
+    fval = lbl_80572528;
+    *(s32 *)(arg0 + 0x4CC) = 0;
+    *(s32 *)(arg0 + 0x4D8) = 0;
+    *(f32 *)(arg0 + 0x4DC) = fval;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -17743,7 +17744,7 @@ next:
 void fn_8010C890(void *arg0) {
     s32 fn_801866F0(void *, s32);
     s32 fn_80142D94(void *, Vec4 *, void *, s32, s32, s32, s32, s32, s32, s32, f32);
-    M2C_UNK fn_8019C7D0();
+    M2C_UNK fn_8019C7D0(void*,u32,s32);
     M2C_UNK fn_801CAC58(void *);
     extern M2C_UNK lbl_8056FF88;
     extern void *lbl_8056FF68;
