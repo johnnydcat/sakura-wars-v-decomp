@@ -14347,7 +14347,6 @@ M2C_UNK fn_80244D08(void) {
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#pragma peephole off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern const u8 lbl_803CE0E0[440];
@@ -14367,7 +14366,6 @@ M2C_UNK fn_80244D70(void) {
     }
 #pragma pop
 }
-#pragma peephole on
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
