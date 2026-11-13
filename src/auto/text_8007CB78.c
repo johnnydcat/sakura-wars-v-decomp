@@ -5,7 +5,7 @@ extern u8 lbl_803E8C10[];
 
 static inline u32 ChunkSwap32(u32 value) { return (__rlwinm(value,24,16,23) | (value>>24)) | (__rlwinm(value,8,8,15) | (value<<24)); }
 static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4),base;offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));base=offset+(u32)p;return (u8*)(size+base); }
-static inline u32 ChunkSize(u8 *p) { u32 size=M2C_FIELD(p,u32*,4),offset=M2C_FIELD(p,u32*,8);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+offset; }
+static inline u32 ChunkSize(u8 *p) { u32 size=M2C_FIELD(p,u32*,4),offset=M2C_FIELD(p,u32*,8);size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));return size+offset; }
 static inline u8 *ChunkPayload(u8 *p) { return p+ChunkSwap32(M2C_FIELD(p,u32*,8)); }
 
 #pragma cplusplus on
