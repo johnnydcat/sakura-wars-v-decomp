@@ -2645,7 +2645,6 @@ static inline void ClearTwo32(u32 *a, u32 *b) { *a = 0; *b = 0; }
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_store_scheduling off
 void fn_80306A30(u32 arg0) {
     void fn_80309DF0(s32, void (*)(s32, s32));
     void fn_80304D30(void);
