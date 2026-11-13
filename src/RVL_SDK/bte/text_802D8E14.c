@@ -1328,8 +1328,8 @@ void fn_802DA2BC(void *arg0){
 
 static inline void BteStartDA30C(u8 *timer, void (*cb)(void)) {
  void fn_802D92DC(s32,s32,s32);
+ M2C_FIELD(timer,void (**)(void),8)=cb;
  timer[0x39]=1;
- M2C_FIELD(lbl_804D8AF8,void (**)(void),0x48)=cb;
  fn_802D92DC((s32)timer,0,3000);
 }
 
@@ -1343,21 +1343,18 @@ static inline void BteStartDA30C(u8 *timer, void (*cb)(void)) {
 #pragma push
 #pragma peephole on
 void fn_802DA30C(void *arg0){
- void fn_802DA750(void);
- void fn_802D92DC(s32,s32,s32);
- void (*cb)(void);
- u8 *timer;
- if(M2C_FIELD(arg0,s32*,0x108)!=0)
- M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
- if(lbl_804D8AF8[0x78]==0){
- lbl_804D8AF8[0x78]=0;fn_802DA750();
- }else{
- cb=fn_802DA394;
- timer=lbl_804D8AF8+0x40;
- timer[0x39]=1;
- M2C_FIELD(lbl_804D8AF8,void (**)(void),0x48)=cb;
- fn_802D92DC((s32)(timer),0,3000);
- }
+  void fn_802DA750(void);
+  void (*cb)(void);
+  u8 *timer;
+  if(M2C_FIELD(arg0,s32*,0x108)!=0)
+  M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
+  if(lbl_804D8AF8[0x78]==0){
+  lbl_804D8AF8[0x78]=0;fn_802DA750();
+  }else{
+  cb=fn_802DA394;
+  timer=lbl_804D8AF8+0x40;
+  BteStartDA30C(timer,cb);
+  }
 }
 #pragma pop
 #pragma pop
