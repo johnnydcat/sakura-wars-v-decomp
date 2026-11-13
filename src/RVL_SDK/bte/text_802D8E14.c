@@ -5338,25 +5338,17 @@ void *fn_802E3BD8(void *arg0) {
     u32 age=0xFFFFFFFF;
     for(i=0;i<12;i++,p+=0x1C) {
         if(!p[0x1A]) {
-            u8 *ret;
             memset(p,0,0x1C);
             memcpy(p+0xA,arg0,6);
-            ret=p;
-            p[0x1A]=1;
-            return ret;
+            return p[0x1A]=1, p;
         }
         if(*(u32 *)p<age) {old=p;age=*(u32 *)p;}
     }
     if(*(void **)(lbl_804D8ED8+0x16BC))
         (*(void (**)(void *,s32))(lbl_804D8ED8+0x16BC))(old+8,0);
-    {
-        u8 *ret;
-        memset(old,0,0x1C);
-        memcpy(old+0xA,arg0,6);
-        ret=old;
-        old[0x1A]=1;
-        return ret;
-    }
+    memset(old,0,0x1C);
+    memcpy(old+0xA,arg0,6);
+    return old[0x1A]=1, old;
 }
 #pragma pop
 
@@ -11604,7 +11596,7 @@ s32 fn_802F3688(u32 arg0) {
 void fn_802F36F8(void *arg0) {
     void fn_802F1CB0(void *, u32, void *);
     void fn_802F541C(void *);
-    s32 fn_802E822C(s32, s8);
+    s32 fn_802E822C(s32, BteArg822C);
     void fn_802D8D90(void *, s16, s32);
     void fn_802F3974(void *, s32, void *);
     extern u8 lbl_8041E684[];
