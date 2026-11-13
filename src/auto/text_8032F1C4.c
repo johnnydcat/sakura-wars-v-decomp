@@ -387,6 +387,7 @@ L_8032F26C:
     blr
 }
 #pragma scheduling reset
+#pragma paired_single on
 f32 fn_8032F2C0(f32 farg0, f32 farg1) {
     typedef struct {
         f32 a;
@@ -947,7 +948,7 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
         fn_80314D70(texobj, image, M2C_FIELD(arg1,u16*,0xC), M2C_FIELD(arg1,u16*,0xE), M2C_FIELD(arg1, s32 *, 8), 0, 0, 0);
         fn_80314FD0(texobj, M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x3C), 0, 0, 0, lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0]);
         fn_80315350(texobj, 0);
-        CopyTexKeyFields(&lbl_804E73E8, &key);
+        lbl_804E73E8 = key;
     }
     fn_803139F0(0x80, 0, 4);
     fifo->f = x; fifo->f = y; fifo->f = z;
