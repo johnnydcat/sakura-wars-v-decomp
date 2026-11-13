@@ -1230,7 +1230,7 @@ static u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
  char *name1;
  char *name0;
  char *name2;
- u32 len0,prefix0;s32 left,available;char *out;s32 parent0;
+ char *out;u32 len0;s32 left,available;u32 prefix0;s32 parent0;
  u32 *positions;
  if(entry==0) return 0;
  positions=&FstStart_80570490[0].position;
@@ -1247,21 +1247,21 @@ static u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
  len2=fn_80304040(parent2,path,maxlen);
  if(len2==maxlen){len1=len2;}else {
  path[len2++]='/';
- available=maxlen-len2;out=path+len2;left=available;
+ out=path+len2;left=available=maxlen-len2;
  while(left && *name2){*out++=*name2++;left--;}
  len1=len2+(available-left);
  }
  }}
  if(len1==maxlen){len0=len1;}else {
  prefix1=len1+1;path[len1]='/';
- available=maxlen-prefix1;out=path+prefix1;left=available;
+ out=path+prefix1;left=available=maxlen-prefix1;
  while(left && *name1){*out++=*name1++;left--;}
  len0=prefix1+(available-left);
  }
  }}
  if(len0==maxlen) return len0;
  prefix0=len0+1;path[len0]='/';
- available=maxlen-prefix0;out=path+prefix0;left=available;
+ out=path+prefix0;left=available=maxlen-prefix0;
  while(left && *name0){*out++=*name0++;left--;}
  return prefix0+(available-left);
 }
@@ -4712,7 +4712,7 @@ s32 DVDLowInit(void) {
     extern s32 lbl_8056F780;
     extern char lbl_8056F788[8];
     DVDAsyncRequest *request;
-    u32 i;
+    s32 i;
     u32 lo;
     char *messages = lbl_804210D0;
     u32 hi;
@@ -4846,7 +4846,8 @@ return 1;
 }
 
 #pragma global_optimizer off
-#pragma scheduling 7400
+#pragma push
+#pragma opt_propagation off
 s32 fn_8030A920(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5){
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -4903,7 +4904,7 @@ result=fn_8033CA70(lbl_8056F780,0x8B,3,2,vec.p,(M2C_UNK*)fn_8030A350,block);
 if(result){OSReport(messages+0x3D0,result);block->busy=0;return 0;}
 return 1;
 }
-#pragma scheduling reset
+#pragma pop
 #pragma push
 #pragma opt_propagation off
 s32 fn_8030AB90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
@@ -10362,11 +10363,8 @@ M2C_FIELD(gx,u16*,2)=0;
 #pragma opt_lifetimes off
 Ret80315350 fn_80315350(Arg80315350 *arg0, s32 arg1) {
  void fn_803151E0(u8 *, s32, s32);
- struct GXRef { void *p; } gx;
- s32 (*callback)(Arg80315350 *, s32);
- gx = *(struct GXRef *)&__GXData;
- callback = M2C_FIELD(gx.p,s32 (**)(Arg80315350 *,s32),0x518);
- fn_803151E0((u8 *)arg0,callback(arg0,arg1),arg1);
+ extern GXDataPointer __GXData;
+ fn_803151E0((u8 *)arg0, M2C_FIELD(__GXData, s32 (**)(Arg80315350 *, s32), 0x518)(arg0, arg1), arg1);
 }
 #pragma pop
 
@@ -10613,7 +10611,9 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     extern GXDataPointer __GXData;
     void *gx;
     u32 reg;
+    u32 id;
 
+    id = arg0 + 0x10;
     reg = 0;
     reg = __rlwimi(reg, arg1, 0, 30, 31);
     reg = __rlwimi(reg, arg2, 2, 28, 29);
@@ -10624,7 +10624,7 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     reg = __rlwimi(reg, arg6, 16, 13, 15);
     reg = __rlwimi(reg, arg8, 19, 12, 12);
     reg = __rlwimi(reg, arg7, 20, 11, 11);
-    reg = __rlwimi(reg, arg0 + 0x10, 24, 0, 7);
+    reg = __rlwimi(reg, id, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
@@ -10805,7 +10805,7 @@ void __GXFlushTextureState(void) {
 #pragma global_optimizer off
 void fn_80315F90(s32 arg0, s32 arg1) {
     extern u32 lbl_80422730[20];
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     const u32 *base = lbl_80422730;
     const u32 *pa;
  const u32 *pb;
@@ -11816,7 +11816,7 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 void fn_80317280(s32 arg0, s32 arg1) {
-  extern GXDataPointer __GXData;
+ extern void *__GXData;
  u32 reg=0;
  struct GXRef { void *p; } gx;
  reg=__rlwimi(reg,arg0+0x156,31,22,31);
