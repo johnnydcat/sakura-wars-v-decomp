@@ -2346,7 +2346,7 @@ static inline s32 ClampPriority5490(s32 value) { if (value > 0x7F) return 0x7F; 
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline s32 FindVoice5490(s32 owner, s32 base, s32 transp, s32 priority, s32 resource, s32 group, s32 lockoff, s32 freeoff, s32 countoff, s32 headoff, void *(*allocate)(void *,s32,s32), void **out) {
+static inline s32 FindVoice5490(s32 owner, s32 base, s32 transp, s32 priority, s32 resource, s32 group, s32 lockoff, s32 freeoff, s32 countoff, s32 headoff, void *(*allocate)(), void **out) {
     M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
     void *fn_8029CE60(void *);
     M2C_UNK fn_80298C10(s32,s32); M2C_UNK fn_802B1930(s32,s32*,s32);
@@ -2359,7 +2359,7 @@ static inline s32 FindVoice5490(s32 owner, s32 base, s32 transp, s32 priority, s
     result=0;
     while(result==0) {
         got=(s32)fn_8029CE60((u8*)owner+freeoff);
-        if(got) {result=got;if(got)result=(s32)allocate((u8*)owner+freeoff,base,transp);continue;}
+        if(got) {result=got;if(got)result=(s32)allocate((void*)got,(u8*)owner+freeoff,base,transp);continue;}
         if(M2C_FIELD(owner,s32*,countoff)==0)node=0;
         else node=M2C_FIELD(owner,s32*,headoff)-0xF0;
         if(!node){fn_80351AB0(lock);result=0;goto done;}
@@ -2382,7 +2382,12 @@ done:
     return result;
 }
 #pragma pop
-M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+M2C_UNK fn_802A5490(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
+s32 arg0; s32 arg1; s32 arg2; s32 arg3; s32 arg4; u8 arg5; s32 arg6;
+{
     s32 fn_802A25B0(void *);
     void fn_802A6B00(void **);
     s32 fn_80299EC0(s32, s32);
@@ -2440,52 +2445,16 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     u8 *it;
     s32 lock;
     s32 sel;
+    s32 type;
 #define CLAMP(d, v) if ((v) > 0x7F) d = 0x7F; else d = (v) & ~((v) >> 0x1F);
 #define FIND(S, LOCK, FREE, CNT, HEAD, ALLOC, INS, SP) \
-        CLAMP(c, sum.value) \
-        lock = arg0 + LOCK; \
-        fn_803519D0(lock); \
-        S = 0; \
-        while (S == 0) { \
-            got = (s32) fn_8029CE60((u8 *) arg0 + FREE); \
-            if (got != 0) { \
-                S = got; \
-                if (got != 0) S = (s32) ALLOC((u8 *) arg0 + FREE, base, transp); \
-                continue; \
-            } \
-            if (M2C_FIELD(arg0, s32 *, CNT) == 0) node = 0; \
-            else node = M2C_FIELD(arg0, s32 *, HEAD) - 0xF0; \
-            if (node == 0) { fn_80351AB0(lock); S = 0; goto INS; } \
-            r = M2C_FIELD(node, u8 *, 0x98) + M2C_FIELD(node, s32 *, 0x50); \
-            CLAMP(lim, r) \
-            if (c < lim) { fn_80351AB0(lock); S = 0; goto INS; } \
-            fn_80351AB0(arg0 + LOCK); \
-            fn_80298C10(node, 0); \
-            fn_803519D0(arg0 + LOCK); \
-        } \
-        for (it = M2C_FIELD(arg0, u8 **, HEAD); it != (u8 *) arg0 + HEAD; it = M2C_FIELD(it, u8 **, 0)) { \
-            r = M2C_FIELD(it, u8 *, -0x58) + M2C_FIELD(it, s32 *, -0xA0); \
-            CLAMP(lim, r) \
-            if (c < lim) break; \
-        } \
-        SP = it; \
-        fn_802B1930(arg0 + CNT, (s32 *) &SP, S + 0xF0); \
-        fn_80351AB0(lock); \
-    INS: \
-        if (S == 0) S = 0; \
-        else { \
-            fn_80299F30((void *) S, arg2); \
-            if (arg3 != 0) fn_80299DF0((void *) S, arg3); \
-        } \
-        if (S == 0) { \
-            fn_80351AB0(fn_802A7B20() + 0x354); \
-            return 9; \
-        } \
-        sel = S;
+ S=FindVoice5490(arg0,base,transp,sum.value,arg2,arg3,LOCK,FREE,CNT,HEAD,ALLOC,&SP); \
+ if(S==0){fn_80351AB0(fn_802A7B20()+0x354);return 9;} \
+ sel=S;
 #define REL(S) ((Stream5ED0 *) (S))->s2();
 
     if (M2C_FIELD(arg0, s32 *, 0x10) == 0) ok = 0;
-    else ok = fn_802A25B0(M2C_FIELD(arg0, void **, 0x10));
+    else ok = ((s32 (*)())fn_802A25B0)(M2C_FIELD(arg0, void **, 0x10));
     if (ok == 0) return 7;
     if (M2C_FIELD(arg1, s32 *, 0) != 0) fn_802A6B00((void **) arg1);
     if (((s32 (*)(void *, s32, void *)) fn_802A2640)(M2C_FIELD(arg0, void **, 0x10), arg2, sp40) == 0) return 3;
@@ -2535,28 +2504,39 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     s1 = 0;
     s2 = 0;
     s3 = 0;
-    switch (((s32 (*)(void *, s32)) fn_802A2630)(M2C_FIELD(arg0, void **, 0x10), arg2)) {
-    case 1:
+    type=((s32 (*)(void *,s32))fn_802A2630)(M2C_FIELD(arg0,void**,0x10),arg2);
+    if(type==1)goto find1;
+    if(type==2)goto find2;
+    if(type==3)goto find3;
+    goto finddefault;
+    {
+    find1:
         FIND(s1, 0x54, 0x44, 0x48, 0x4C, fn_802A0890, ins1, sp14)
-        break;
-    case 2:
+        goto found;
+    find2:
         FIND(s2, 0x7C, 0x6C, 0x70, 0x74, fn_802AB7B0, ins2, sp10)
-        break;
-    case 3:
+        goto found;
+    find3:
         FIND(s3, 0xA4, 0x94, 0x98, 0x9C, fn_802AFF20, ins3, spC)
-        break;
-    default:
+        goto found;
+    finddefault:
         fn_80351AB0(fn_802A7B20() + 0x354);
         return 3;
     }
+found:
     #pragma cplusplus on
     if (fn_802A7230(ch.value, (void *) sel) == 0) {
         REL(sel)
         fn_80351AB0(fn_802A7B20() + 0x354);
         return 0xFF;
     }
-    switch (((s32 (*)(void *, s32)) fn_802A2630)(M2C_FIELD(arg0, void **, 0x10), arg2)) {
-    case 1:
+    type=((s32 (*)(void *,s32))fn_802A2630)(M2C_FIELD(arg0,void**,0x10),arg2);
+    if(type==1)goto setup1;
+    if(type==2)goto setup2;
+    if(type==3)goto setup3;
+    goto setupdefault;
+    {
+    setup1:
         fn_802A7690(ch.value, s1);
         if (((s32 (*)(void *, s32, void *)) fn_802A2650)(M2C_FIELD(arg0, void **, 0x10), arg2, sp2C) == 0) {
             REL(s1)
@@ -2569,8 +2549,8 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
             fn_80351AB0(fn_802A7B20() + 0x354);
             return ret;
         }
-        break;
-    case 2:
+        goto configured;
+    setup2:
         if (((s32 (*)(void *, s32, void *)) fn_802A2660)(M2C_FIELD(arg0, void **, 0x10), arg2, sp18) == 0) {
             REL(s2)
             fn_80351AB0(fn_802A7B20() + 0x354);
@@ -2582,8 +2562,8 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
             fn_80351AB0(fn_802A7B20() + 0x354);
             return ret;
         }
-        break;
-    case 3:
+        goto configured;
+    setup3:
         if (((s32 (*)(void *, s32, void *)) fn_802A2670)(M2C_FIELD(arg0, void **, 0x10), arg2, sp20) == 0) {
             REL(s3)
             fn_80351AB0(fn_802A7B20() + 0x354);
@@ -2595,12 +2575,13 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
             fn_80351AB0(fn_802A7B20() + 0x354);
             return ret;
         }
-        break;
-    default:
+        goto configured;
+    setupdefault:
         REL(sel)
         fn_80351AB0(fn_802A7B20() + 0x354);
         return 3;
     }
+configured:
     if (bank != 0 && fn_8029C1E0((void *) bank, (void *) sel) == 0) {
         REL(sel)
         fn_80351AB0(fn_802A7B20() + 0x354);
@@ -2616,6 +2597,7 @@ M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
 #undef CLAMP
 #undef REL
 }
+#pragma pop
 #pragma global_optimizer reset
 #pragma opt_lifetimes off
 s32 fn_802A5ED0(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
