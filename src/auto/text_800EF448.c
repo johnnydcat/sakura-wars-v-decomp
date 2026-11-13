@@ -28,6 +28,12 @@ typedef struct Data80128778 {
     u8 r3[1][0x1C];
 } Data80128778;
 typedef struct Vec4_800F732C { f32 x, y, z, w; } Vec4_800F732C;
+static inline void CopyActor732CSrcFirst(void *src, void *dst) {
+ M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(src,f32*,0x98);
+ M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(src,f32*,0x9C);
+ M2C_FIELD(dst,f32*,0x4F4)=M2C_FIELD(src,f32*,0xA0);
+ M2C_FIELD(dst,f32*,0x4F8)=M2C_FIELD(src,f32*,0xA4);
+}
 static inline void CopyActor732C(void *dst, void *src) {
  M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(src,f32*,0x98);
  M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(src,f32*,0x9C);
@@ -5483,12 +5489,12 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
-        M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
-        M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
-        M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
-        M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
+        mat = M2C_FIELD(arg0, void **, 0x238);
+        M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD((u8 *) mat + index * 0x10, f32 *, 0x98);
+        M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD((u8 *) mat + index * 0x10, f32 *, 0x9C);
+        M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD((u8 *) mat + index * 0x10, f32 *, 0xA0);
+        M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD((u8 *) mat + index * 0x10, f32 *, 0xA4);
         obj = M2C_FIELD(arg0, void **, 0x46C);
         dst = M2C_FIELD(arg0, void **, 0x8C);
         temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
