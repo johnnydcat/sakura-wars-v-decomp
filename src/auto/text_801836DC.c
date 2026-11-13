@@ -1,7 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-typedef struct ActorAAC28 { void *p; } ActorAAC28;
+typedef struct ActorAAC28 { void *p; void *q; } ActorAAC28;
 typedef const f32 F32C801C;
 typedef struct VTable801C8D28 { u8 pad[0x60]; void (*call)(void *); } VTable801C8D28;
 static inline u32 SdbEntry801C0458(s32 idx) {
@@ -19982,7 +19982,6 @@ void fn_801AAC28(void *arg0) {
 s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
 void fn_801A9A14(void*,s32,s32);
-void *actor;
 u32 j;
 void *p;
 void *entry;
@@ -19990,13 +19989,13 @@ void *world=(u8*)lbl_8056FFBC+0x64;
 void **ref;
 u32 i;
 s32 found,check;
-actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
-if(actor) {
-switch(M2C_FIELD(actor,s32*,0x3b4)) {
+p=M2C_FIELD(lbl_8056FFBC,void**,0x68);
+if(p) {
+switch(M2C_FIELD(p,s32*,0x3b4)) {
 case 0: case 3:
 fn_801AA14C(arg0);
-fn_801A9764(arg0,actor);
-check=fn_801C113C(actor)==0;
+fn_801A9764(arg0,p);
+check=fn_801C113C(p)==0;
 if(!check) {
 for(i=0;i<99;i++) {
 p=M2C_FIELD((u8*)arg0+i*4,void**,0x378);
