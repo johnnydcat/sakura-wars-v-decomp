@@ -2720,47 +2720,9 @@ void fn_801F37E4(void *arg0) {
 #pragma global_optimizer off
 #pragma push
 #pragma opt_lifetimes off
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void RetargetMovement3848(u8 *var_r24,u8 *var_r23) {
- M2C_UNK fn_803A1100(f32*,f32*); M2C_UNK fn_803A12B0(s32,f32);
- s32 fn_80381544(f32); s32 fn_8039E1C8(s32);
- s32 temp_r0_2,var_r4; f32 temp_f0;
-            temp_r0_2 = fn_80381544((f32)(u32)fn_8039E1C8(0x5A)) - 45;
-            M2C_FIELD(var_r24,s32*,0x234) += (s32)(temp_r0_2 << 16) / 360;
-            temp_r0_2 = M2C_FIELD(var_r24,s32*,0x234);
-            var_r4 = (u16) temp_r0_2 | 0xFFFF0000;
-            if (temp_r0_2 >= 0) {
-                var_r4 = (u16) temp_r0_2;
-            }
-            if ((s32) var_r4 >= 0x8000) {
-                var_r4 += 0xFFFF0001;
-            } else if ((s32) var_r4 < -0x8000) {
-                var_r4 += 0xFFFF;
-            }
-            M2C_FIELD(var_r24, s32 *, 0x234) = (s32) var_r4;
-            fn_801F1088(var_r23, var_r4 - 0x4000);
-            M2C_FIELD(var_r24, f32 *, 0x1F8) = 0.0f;
-            fn_803A1100((f32*)var_r23, (f32*)var_r23);
-            ((M2C_UNK (*)(void *,void *,f32))fn_803A12B0)(var_r23, var_r23, 0.1f);
-            M2C_FIELD(var_r24, s32 *, 0x244) = (s32) M2C_FIELD(var_r24, s32 *, 0x240);
-            temp_f0 = (f32) (u32)fn_8039E1C8(0x64);
-            if (temp_f0 < 70.0f) {
-                M2C_FIELD(var_r24, s32 *, 0x240) = 0;
-            } else if (temp_f0 < 90.0f) {
-                M2C_FIELD(var_r24, s32 *, 0x240) = 1;
-            } else {
-                M2C_FIELD(var_r24, s32 *, 0x240) = 2;
-            }
-            M2C_FIELD(var_r24, f32 *, 0x238) = 0.0f;
-            if (((s32) M2C_FIELD(var_r24, s32 *, 0x244) == 2) && ((s32) M2C_FIELD(var_r24, s32 *, 0x240) == 2)) {
-                M2C_FIELD(var_r24, s32 *, 0x240) = 0;
-            }
-            M2C_FIELD(var_r24, s32 *, 0x248) = (s32) (fn_80381544((f32) (u32)fn_8039E1C8(0x28)) + 0x1E);
-}
-#pragma pop
 
+#pragma push
+#pragma scheduling 750
 void fn_801F3848(void *arg0) {
 M2C_UNK fn_8039E28C(f32*); M2C_UNK fn_8039E9C0(f32*,f32*,s32); M2C_UNK fn_803A12B0(s32,f32); M2C_UNK fn_803A1010(); M2C_UNK fn_803A1100(f32*,f32*); void fn_8039E338(void*,void*,void*);
 f32 fn_80377728(void*,void*); s32 fn_80381544(f32); f32 fn_8039E128(f32); s32 fn_8039E1C8(s32); M2C_UNK fn_803A11D0(void*,void*,void*);
@@ -2908,6 +2870,7 @@ done:
         var_r24 += 0x6C;
     }
 }
+#pragma pop
 #pragma pop
 
 #pragma global_optimizer off
