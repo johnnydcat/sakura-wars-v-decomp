@@ -8799,6 +8799,7 @@ M2C_FIELD(gx,u8*,0x5fb)|=(u8)(1 << (u8)format);
 }
 
 void fn_803129B0(u32 format, u8 *list) {
+extern GXDataPointer __GXData;
 u32 frac;
 u8 *gx;
 s32 count;
