@@ -2752,7 +2752,8 @@ void fn_802DD714(volatile u8 *arg0, u8 *arg1) {
     res[1] = arg0[0x16];
     res[0] = M2C_FIELD(arg1, u32 *, 8);
     if ((reason & 0x700) || reason == 0xF || reason == 0xE || arg0[0x1A] == 0) {
-        buf[7] = arg0[0x16];
+        st = arg0[0x16];
+        buf[7] = st;
         buf[6] = (reason == 0xF) ? 0xC : 6;
         fn_802D8E14(buf, (void *)((u8 *)arg0 + 8));
         fn_802EEDDC(arg0[0x16]);
@@ -5327,6 +5328,7 @@ static inline void *fn_802E3BD8_init(u8 *p, void *addr) {
 
 #pragma push
 #pragma global_optimizer on
+#pragma scheduling 601
 void *fn_802E3BD8(void *arg0) {
     void *memcpy(void *, const void *, unsigned long);
     M2C_UNK memset(void *, s32, s32);
