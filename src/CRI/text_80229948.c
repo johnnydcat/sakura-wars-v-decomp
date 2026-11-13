@@ -15221,7 +15221,7 @@ void fn_80247580(void) {
 #pragma sbss_threshold 0
 #pragma sdata2_threshold 0
 #pragma push
-#pragma optimization_level 1
+#pragma optimization_level 4
 #pragma peephole on
 #pragma opt_common_subs on
 void fn_80247584(void) {
@@ -44309,16 +44309,22 @@ void fn_80289254(void) {
 #pragma opt_propagation off
 s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_8028AEDC(s32, s32, s32);
+    s32 var_r5;
 
     switch (arg2) {
     case 0:
-        return fn_8028AEDC(arg0, arg1, 0);
+        var_r5 = 0;
+        break;
     case 1:
-        return fn_8028AEDC(arg0, arg1, 1);
+        var_r5 = 1;
+        break;
     case 2:
-        return fn_8028AEDC(arg0, arg1, 2);
+        var_r5 = 2;
+        break;
+    default:
+        return -0xCD;
     }
-    return -0xCD;
+    return fn_8028AEDC(arg0, arg1, var_r5);
 }
 #pragma opt_propagation reset
 #pragma optimization_level 4
