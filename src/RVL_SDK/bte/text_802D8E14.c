@@ -6429,6 +6429,7 @@ return n;
 }
 #pragma push
 #pragma opt_common_subs off
+#pragma global_optimizer off
 s32 fn_802E6084(void) {
 extern u8 lbl_804D8ED8[];
 u8 *p = lbl_804D8ED8;
@@ -7925,6 +7926,7 @@ fn_802FED40(handle,5,1,&mode); cfg[0]=0;cfg[1]=1;
 return 1;
 }
 #pragma pop
+#pragma global_optimizer on
 #pragma scheduling 7450
 void fn_802EA4E4(void) {
  M2C_UNK memset(void*,s32,s32);
@@ -7938,6 +7940,7 @@ void fn_802EA4E4(void) {
  fn_802EA544();
 }
 #pragma scheduling reset
+#pragma global_optimizer off
 #pragma global_optimizer off
 #pragma push
 #pragma scheduling off
@@ -8395,9 +8398,13 @@ s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
 #pragma opt_lifetimes off
 s32 fn_802EB744(void) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 *p=fn_802D5BC0(2); if(!p)return 0;
- M2C_FIELD(p,u16*,2)=3; M2C_FIELD(p,u16*,4)=0;
- p[8]=2;p[9]=4;p[10]=0;
+ u8 *p; u16 z;
+ p=fn_802D5BC0(2);
+ if(!p)return 0;
+ z=0;
+ M2C_FIELD(p,u16*,2)=3;
+ M2C_FIELD(p,u16*,4)=z;
+ p[8]=2;p[9]=4;p[10]=z;
  fn_802E96E8(p);return 1;
 }
 #pragma opt_lifetimes reset
@@ -13485,10 +13492,7 @@ d->mask=s->mask;
 fn_802FB610(arg0,arg1,(s32)arg2,0);
 return;
 }
-{
-u8 v=((u8*)p)[0];
-((u8*)arg0+arg1)[0x24]=v;
-}
+M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=p->pad0[0];
 }
 {
 volatile BtePortParameters *d=&p->params;
