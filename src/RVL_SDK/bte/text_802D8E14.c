@@ -7097,7 +7097,6 @@ fn_802EBF38(arg0);
 #pragma auto_inline reset
 #pragma dont_inline reset
 }
-#pragma pop
 
 #pragma global_optimizer reset
 
