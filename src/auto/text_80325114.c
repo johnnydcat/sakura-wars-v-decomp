@@ -8,6 +8,7 @@ static inline void Position2f32_80325630(f32 x, f32 y) { *(volatile f32 *)0xCC00
 typedef struct LayoutGroupList8032 { u32 count; void *next; void *prev; } LayoutGroupList8032;
 typedef struct { u32 a, b, c, d; } Resource80326;
 typedef struct { u32 words[12]; } MatrixWords8032;
+typedef struct AlphaState8032 { s32 changed, saved; } AlphaState8032;
 static inline f32 ByteFloat8032(u8 value, const f64 *bias) {
     union { f64 d; struct { u32 hi, lo; } w; } convert;
     convert.w.lo = value;
@@ -2455,7 +2456,8 @@ void fn_80346300(void*,void*,f32,f32,f32);
 f32 m2[12], m1[12], rot[12];
 Pair32 scale;
 f32 alpha, a, opacity, inherited;
-s32 changed, saved;
+u8 changed;
+s32 saved;
 void *node;
 u8 flags = M2C_FIELD(arg0,u8*,0xCF);
 if ((flags & 1) || ((M2C_FIELD(arg1,u8*,0x50)>>4)&1)) {
@@ -2502,6 +2504,8 @@ M2C_FIELD(arg1,f32*,0x4C)=alpha;
 }
 #pragma cplusplus on
 }
+#pragma global_optimizer reset
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
