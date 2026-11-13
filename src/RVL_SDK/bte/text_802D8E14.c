@@ -17748,10 +17748,11 @@ else {*range++=0;}
 length=range-lengthField-2;
 lengthField[0]=(u16)length>>8;lengthField[1]=length;
 M2C_FIELD(attr,u16*,2)=range-out;
-fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),attr);
-}
-#pragma opt_propagation reset
-#pragma scheduling reset
+ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),attr);
+ }
+ #pragma opt_propagation reset
+ #pragma scheduling reset
+ #pragma opt_common_subs reset
 
 #pragma global_optimizer reset
 ConnEntry *fn_80301CC4(u32 arg0) {
