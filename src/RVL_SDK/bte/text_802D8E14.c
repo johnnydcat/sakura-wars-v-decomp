@@ -9345,22 +9345,24 @@ s32 fn_802ED2AC(u8 b) {
 #pragma push
 #pragma optimization_level 4
 #pragma scheduling 604
-#pragma opt_store_scheduling off
+#pragma opt_store_scheduling on
 s32 fn_802ED320(s32 arg0) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
-    void *p;
+    u8 *p;
+    u16 *h;
 
     p = fn_802D5BC0(2);
     if (p == NULL) {
         return 0;
     }
-    M2C_FIELD(p, u16 *, 2) = 4;
-    M2C_FIELD(p, u16 *, 4) = 0;
-    M2C_FIELD(p, u8 *, 8) = 0x22;
-    M2C_FIELD(p, u8 *, 9) = 0xC;
-    M2C_FIELD(p, u8 *, 0xA) = 1;
-    M2C_FIELD(p, u8 *, 0xB) = arg0;
+    h = (u16 *)p;
+    h[1] = 4;
+    h[2] = 0;
+    p[8] = 0x22;
+    p[9] = 0xC;
+    p[10] = 1;
+    p[11] = arg0;
     fn_802E96E8(p);
     return 1;
 }
