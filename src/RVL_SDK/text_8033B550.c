@@ -14994,14 +14994,6 @@ void fn_803579E0(void) {
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
-#pragma global_optimizer off
-static inline BOOL SCGetItemNum(const u8 *p, const u8 *end, u32 *num) {
-    if ((u32)(p + 6) > (u32)end) {
-        return FALSE;
-    }
-    *num = (p[4] << 8) | p[5];
-    return TRUE;
-}
 s32 fn_803579F0(u8 *arg0, u32 arg1) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK memcpy(void *, void *, s32);
