@@ -4533,7 +4533,11 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     fn_802371E8();
 }
 
-void fn_8022EDE4(s32 arg0) {
+#pragma push
+#pragma scheduling off
+#pragma push
+#pragma peephole off
+M2C_UNK fn_8022EDE4(s32 arg0) {
 void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void);
 s32 prev;
 fn_802371E4(); fn_802371E4(); fn_802371DC();
@@ -4547,6 +4551,8 @@ if((s32)M2C_FIELD(arg0,u8*,0x4D)==1) M2C_FIELD(arg0,u8*,0x4A)=1;
 M2C_FIELD(arg0,u8*,0x49)=0;
 fn_802371E0();fn_802371E8();
 }
+#pragma pop
+#pragma pop
 
 void fn_8022EE88(void *arg0) {
     void fn_802371DC(void);
@@ -15985,7 +15991,7 @@ void fn_80249188(void) {
     extern s32 lbl_80450E24[];
     void (*func)(s32);
     volatile u8 *entry;
-    s32 *counter = lbl_80450E24;
+    volatile s32 *counter = lbl_80450E24;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
