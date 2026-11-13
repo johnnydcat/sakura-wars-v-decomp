@@ -7039,6 +7039,7 @@ void fn_802E8700(void) {
 }
 #pragma global_optimizer off
 
+#pragma push
 #pragma always_inline on
 #pragma dont_inline off
 #pragma auto_inline on
