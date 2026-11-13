@@ -7121,7 +7121,7 @@ void fn_802E8AD0(void *arg0, s32 arg1) {
 #pragma push
 #pragma global_optimizer off
 #pragma dont_inline on
-#pragma opt_store_scheduling off
+#pragma opt_store_scheduling on
 u8 fn_802E8B20(void *arg0) {
  extern u8 lbl_8041C240[],lbl_804D8ED8[],lbl_804DBFA0[];
  u8 *fn_802F5348(BteAddr5348);
