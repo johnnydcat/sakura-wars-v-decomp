@@ -18892,6 +18892,7 @@ extern "C" void fn_8010E498(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+struct Header8010E650 { u8 *primary; u8 *secondary; u8 pad18[0x14]; s32 actor; s32 pad30; s32 state; f32 elapsed; };
 static inline void SetVtbl8010E650(void *s, u8 *vt) {
     M2C_FIELD(s, u8 **, 0x10) = vt;
     M2C_FIELD(s, u8 **, 0x14) = vt + 0xC;
@@ -18915,11 +18916,14 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     void *p;
     void *res;
     s32 obj;
+    struct {u8 *first; u8 *second;} tables;
 
     fn_801474CC((void *) self, (s32) arg1, 0xB, arg2);
+    tables.first=lbl_803FBAC4;
+    tables.second=lbl_803FBAC4+12;
     obj = M2C_FIELD(self, s32 *, 0x2C);
-    M2C_FIELD(self, u8 **, 0x10) = lbl_803FBAC4;
-    M2C_FIELD(self, u8 **, 0x14) = lbl_803FBAC4 + 0xC;
+    M2C_FIELD(self, u8 **, 0x10) = tables.first;
+    M2C_FIELD(self, u8 **, 0x14) = tables.second;
     M2C_FIELD(self, s32 *, 0x34) = 0;
     M2C_FIELD(self, f32 *, 0x38) = lbl_80572780;
     fn_801B1148(obj, 0x45, 0, -1);
