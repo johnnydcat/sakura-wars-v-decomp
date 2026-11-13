@@ -11440,7 +11440,7 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=p+12; M2C_FIELD(sub,s32*,8)=1;
+sub=lbl_804552B8+12; M2C_FIELD(sub,s32*,8)=1;
 result=fn_80308C10((u8*)arg0+0x28);
 M2C_FIELD(sub,s32*,8)=0;
 if(result<0) {
@@ -11462,7 +11462,7 @@ if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; sub=p+12; M2C_FIELD(sub,u8*,4)=0;
+M2C_FIELD(arg0,u8*,2)=0; sub=lbl_804552B8+12; M2C_FIELD(sub,u8*,4)=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
@@ -14345,8 +14345,10 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
+    HookCallback *cb = &state->callbacks[1];
+    s32 argument;
 
-    if (state->callbacks[1].fn != NULL) {
+    if (cb->fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
             if (state->state != 1) {
@@ -14354,7 +14356,8 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        HookCallback_Invoke(state->callbacks + 1);
+        argument=cb->arg;
+        cb->fn(argument);
     }
 #pragma pop
 }
@@ -31187,6 +31190,7 @@ static inline s32 CheckCfg_80270088(s32 *cfg) {
 
 typedef struct { s32 v[6]; } Cfg24_80270088;
 typedef struct { Cfg24_80270088 cfg; s32 w[4]; } CfgSlot_80270088;
+typedef struct CfgEntryWrap_80270088 { u8 *p; } CfgEntryWrap_80270088;
 
 static inline CfgSlot_80270088 *GetSlot_80270088(u8 *entry) {
     return (CfgSlot_80270088 *)(entry + 0x13C8);
@@ -48697,9 +48701,9 @@ u8 *entry;
 s32 prev;
 s32 id;
 s32 count;
+s32 next;
 signed char state;
 u32 len,i;
-s32 next;
 if(!arg0) { fn_8023FBE8(lbl_803CD608+0xB1); return -1; }
 if(M2C_FIELD(arg0,s32*,0x24)>=16) return -1;
 if(!arg1) { fn_8023FBE8(lbl_803CD608+0xDA); return -1; }
