@@ -8068,7 +8068,8 @@ extern u32 lbl_805705EC;
 extern s32 lbl_805705F4;
 void *gx=__GXData;
 u32 value;
-M2C_FIELD(gx,u32 *,0xC)=M2C_FIELD(__cpReg,u16 *,0);
+void *cp=__cpReg;
+M2C_FIELD(gx,u32 *,0xC)=M2C_FIELD(cp,u16 *,0);
 if(((M2C_FIELD(gx,u32 *,8)>>3)&1) && ((M2C_FIELD(gx,u32 *,0xC)>>1)&1)) {
 fn_803540A0(lbl_805705FC);
 lbl_805705F8=0;
@@ -8676,24 +8677,21 @@ void fn_803125F0(void) {
 void fn_803126A0(void) {
 extern GXDataPointer __GXData;
 extern u8 lbl_8056F7C8[8],lbl_8056F7C0[4],lbl_8056F7C4[4];
-u32 lo,hi; s32 nbt; u32 normal; u32 size; u16 mode;
-void *gx;
-gx = __GXData;
-mode = M2C_FIELD(gx,u16*,4);
-if(mode!=0){
-lo=M2C_FIELD(gx,u32*,0x14);
+u32 lo,hi; s32 nbt; u32 normal; s32 n; u32 size;
+void *gx=__GXData;
+if(M2C_FIELD(gx,u16*,4)!=0){
+lo=M2C_FIELD(gx,u32*,0x14); hi=M2C_FIELD(gx,u32*,0x18);
 nbt=(M2C_FIELD(gx,u32*,0x1C)>>9)&1;
+normal=lbl_8056F7C8[(lo>>11)&3];
 size=lo&1;
 size+=((lo>>1)&1);
 size+=((lo>>2)&1);
 size+=((lo>>3)&1);
-normal=lbl_8056F7C8[(lo>>11)&3];
 size+=((lo>>4)&1);
 size+=((lo>>5)&1);
 size+=((lo>>6)&1);
 size+=((lo>>7)&1);
 size+=((lo>>8)&1);
-hi=M2C_FIELD(gx,u32*,0x18);
 size+=lbl_8056F7C8[(lo>>9)&3];
 size+=normal*(nbt==1?3:1);
 size+=lbl_8056F7C0[(lo>>13)&3];
@@ -9575,7 +9573,7 @@ void fn_80313F60(u32 arg0) {
 
 #pragma push
 #pragma scheduling 750
-void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_80313F90(s32 arg0, s32 arg1, u32 arg2, s32 arg3) {
     extern GXDataPointer __GXData;
     void fn_80314CB0(s32, s32, s32, s32 *, s32 *, s32 *);
     u32 *reg;
@@ -9584,7 +9582,7 @@ void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp8;
     u32 v;
     void *gx;
-    s32 shift;
+    u32 shift;
 
     gx = __GXData;
     shift = arg2 & 0xF;
@@ -10329,19 +10327,14 @@ s32 fn_803151D0(void *arg0) {
 void fn_803151E0(u8 *arg0,s32 arg1,s32 arg2) {
 extern GXDataPointer __GXData;
 extern u8 lbl_8056F7D0[8],lbl_8056F7D8[8],lbl_8056F7E0[8],lbl_8056F7E8[8],lbl_8056F7F0[8],lbl_8056F7F8[8],lbl_8056F800[8];
-u32 a,b,c,d,e,f; void *tlut; void *gx;
+u32 a,b,c,d,e,f; u32 flags; void *tlut; void *gx;
 a=__rlwimi(M2C_FIELD(arg0,u32*,0),lbl_8056F7D0[arg2],24,0,7);
 b=__rlwimi(M2C_FIELD(arg0,u32*,4),lbl_8056F7D8[arg2],24,0,7);
 c=__rlwimi(M2C_FIELD(arg0,u32*,8),lbl_8056F7E0[arg2],24,0,7);
 d=__rlwimi(M2C_FIELD(arg1,u32*,0),lbl_8056F7E8[arg2],24,0,7);
 e=__rlwimi(M2C_FIELD(arg1,u32*,4),lbl_8056F7F0[arg2],24,0,7);
+flags=M2C_FIELD(arg0,u8*,0x1F);
 f=__rlwimi(M2C_FIELD(arg0,u32*,12),lbl_8056F7F8[arg2],24,0,7);
-M2C_FIELD(arg0,u32*,0)=a;
-M2C_FIELD(arg0,u32*,4)=b;
-M2C_FIELD(arg0,u32*,8)=c;
-M2C_FIELD(arg1,u32*,0)=d;
-M2C_FIELD(arg1,u32*,4)=e;
-M2C_FIELD(arg0,u32*,12)=f;
 *(volatile u8*)0xCC008000=0x61;
 *(volatile u32*)0xCC008000=a;
 *(volatile u8*)0xCC008000=0x61;
@@ -10353,8 +10346,14 @@ M2C_FIELD(arg0,u32*,12)=f;
 *(volatile u8*)0xCC008000=0x61;
 *(volatile u32*)0xCC008000=e;
 *(volatile u8*)0xCC008000=0x61;
+M2C_FIELD(arg0,u32*,0)=a;
+M2C_FIELD(arg0,u32*,4)=b;
+M2C_FIELD(arg0,u32*,8)=c;
+M2C_FIELD(arg1,u32*,0)=d;
+M2C_FIELD(arg1,u32*,4)=e;
+M2C_FIELD(arg0,u32*,12)=f;
 *(volatile u32*)0xCC008000=f;
-if(!(M2C_FIELD(arg0,u8*,0x1F)&2)){
+if(!(flags&2)){
 tlut=M2C_FIELD(__GXData,void *(**)(u32),0x51C)(M2C_FIELD(arg0,u32*,0x18));
 M2C_FIELD(tlut,u32*,4)=__rlwimi(M2C_FIELD(tlut,u32*,4),lbl_8056F800[arg2],24,0,7);
 *(volatile u8*)0xCC008000=0x61;
@@ -10643,7 +10642,7 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 #pragma pop
 #pragma opt_lifetimes off
 void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2) {
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     extern const f32 lbl_80575458;
     s32 mtx[6];
     u32 reg;
