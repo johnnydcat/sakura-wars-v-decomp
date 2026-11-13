@@ -1563,6 +1563,9 @@ typedef struct {
     s32 period;
     u64 time;
 } CriTimer;
+static inline u64 *inline_timer_time(volatile s32 *timer) {
+    return (u64 *)(timer + 2);
+}
 s32 __register_fragment(s32 exception_info, s32 toc);
 void __unregister_fragment(s32 id);
 void __close_all(void);
@@ -43093,8 +43096,8 @@ if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
 s[0]++;
 if(s[0]<=1 || s[1]!=arg0){
 s[1]=arg0;
-if(arg0==-1){ *(u64 *)(s+2)=1; }
-else { *(u64 *)(s+2)=(u64)(*(u32 *)0x800000F8>>2); }
+if(arg0==-1){ ((CriTimer *)s)->time=1; }
+else { ((CriTimer *)s)->time=(u64)(*(u32 *)0x800000F8>>2); }
 }
 }
 #pragma pop
