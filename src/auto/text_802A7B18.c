@@ -607,19 +607,6 @@ void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
 
 s32 OSRestoreInterrupts(s32);
 #pragma opt_lifetimes on
-static inline s32 TakeBit802A81A0(u8 *p, u8 bits) {
-    u32 mask = 1;
-    s32 j;
-    for (j = 0; j < 8; j++) {
-        if ((bits & mask) == 0) {
-            *p |= mask;
-            return j;
-        }
-        mask = (u8)(mask << 1);
-    }
-    return -1;
-}
-
 s32 fn_802A81A0(BitPool *arg0) {
 s32 offset; u8 bits; s32 level; s32 count; s32 i; u32 mask; s32 j; u8 *p;
 level=OSDisableInterrupts();
