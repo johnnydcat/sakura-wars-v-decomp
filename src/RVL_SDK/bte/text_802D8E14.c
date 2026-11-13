@@ -6076,15 +6076,21 @@ void fn_802E510C(u8 status,u8 handle,u8 mode,u16 interval) {
 #pragma scheduling 7410
 #pragma scheduling 745
 #pragma scheduling 7400
+#pragma scheduling 7400
 void fn_802E5334(void) {
     typedef struct { s32 a, b, c, d; } Blk16;
     extern u8 lbl_803D7E98[];
     extern u8 lbl_804D8ED8[];
+    u8 *p;
+    u16 v;
 
-    M2C_FIELD(lbl_804D8ED8, u16 *, 0x18F6) = 0xFFFF;
-    M2C_FIELD(lbl_804D8ED8, Blk16 *, 0x18F8) = *(Blk16 *)lbl_803D7E98;
-    M2C_FIELD(lbl_804D8ED8, u8 *, 0x1909) = 2;
+    v = 0xFFFF;
+    p = lbl_804D8ED8;
+    M2C_FIELD(p, u16 *, 0x18F6) = v;
+    M2C_FIELD(p, Blk16 *, 0x18F8) = *(Blk16 *) lbl_803D7E98;
+    M2C_FIELD(p, u8 *, 0x1909) = 2;
 }
+#pragma scheduling 745
 #pragma scheduling 745
 #pragma scheduling 745
 
@@ -16895,17 +16901,24 @@ fn_802D8D90((u8*)arg0+8,5,30);
 
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling off
 void fn_802FF3EC(ConnEntry *arg0) {
     void fn_802FF950(ConnEntry *, void *, void *);
     void fn_802FF2BC(ConnEntry *, u8, void *);
-    s32 a = 0;
+    s32 value;
+    s32 a;
+    s32 b;
     if (((u8 *)arg0)[0x475] != 0) {
-        ((u8 *)arg0)[0x474 + a] = 3;
-        fn_802FF950(arg0, (void *)(s32)a, (void *)0);
+        value = 3;
+        a = 0;
+        ((u8 *)arg0)[0x474] = value;
+        b = 0;
+        fn_802FF950(arg0, (void *)(s32)a, (void *)(s32)b);
     } else {
-        *(u16 *)((u8 *)arg0 + 0x46C + a) = 0;
-        fn_802FF2BC(arg0, (u8)(s32)a, (void *)0);
+        value = 0;
+        a = 0;
+        *(u16 *)((u8 *)arg0 + 0x46C) = value;
+        b = 0;
+        fn_802FF2BC(arg0, (u8)(s32)a, (void *)(s32)b);
     }
 }
 #pragma scheduling reset
