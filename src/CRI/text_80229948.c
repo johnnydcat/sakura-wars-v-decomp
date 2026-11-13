@@ -29128,8 +29128,8 @@ extern const f64 lbl_803D1640[];
 f64 tmp[64];
 s32 i,j,k;
 f64 sum;
-for(i=0;i<8;i++) { for(j=0;j<8;j++) { sum=lbl_803D1640[0]; k=0; while(k<8) { sum+=mtx[k][j]*arg0[i*8+k]; ++k; } tmp[i*8+j]=sum; } }
-for(i=0;i<8;i++) { for(j=0;j<8;j++) { sum=lbl_803D1640[0]; k=0; while(k<8) { sum+=mtx[k][j]*tmp[k*8+i]; ++k; } arg1[j*8+i]=sum; } }
+for(i=0;i<8;i++) { for(j=0;j<8;j++) { sum=lbl_803D1640[0]; for(k=0;k<8;k++) sum+=mtx[k][j]*arg0[i*8+k]; tmp[i*8+j]=sum; } }
+for(i=0;i<8;i++) { for(j=0;j<8;j++) { sum=lbl_803D1640[0]; for(k=0;k<8;k++) sum+=mtx[k][j]*tmp[k*8+i]; arg1[j*8+i]=sum; } }
 }
 
 #pragma dont_inline off
@@ -45289,18 +45289,6 @@ s32 fn_8028B004(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
 
-#pragma global_optimizer off
-static inline void CriBeginReadState(void *stream, s32 size, s16 state, s16 active, s32 offset, s32 result, s32 buffer) {
-M2C_FIELD(stream,s32*,0x20)=size;
-M2C_FIELD(stream,s16*,0x38)=state;
-M2C_FIELD(stream,s16*,0x36)=active;
-M2C_FIELD(stream,s32*,0x24)=offset;
-M2C_FIELD(stream,s32*,0x28)=offset;
-M2C_FIELD(stream,s32*,0x2C)=result;
-M2C_FIELD(stream,s32*,0x30)=buffer;
-}
-#pragma global_optimizer reset
-#pragma global_optimizer on
 #pragma dont_inline off
 M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
@@ -45405,7 +45393,6 @@ done:
     return -0xCC;
 }
 #pragma dont_inline reset
-#pragma global_optimizer reset
 #pragma scheduling reset
 
 s32 fn_8028B2B4(void *arg0) {
