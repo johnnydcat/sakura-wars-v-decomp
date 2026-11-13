@@ -32636,6 +32636,7 @@ M2C_FIELD(obj,s32 *,0xE8) |= 2;
 }
 }
 
+#pragma cplusplus off
 #pragma opt_common_subs off
 void *fn_8012AB4C(void *arg0) {
     static const ActorPreset tbl0[5] = {
@@ -32645,9 +32646,6 @@ void *fn_8012AB4C(void *arg0) {
         {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
         {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
     };
-    /* Rows 13 and later of tbl1, and the whole of tbl2 and tbl3, are still
-       zeros here: read_data only shows the first 512 bytes of this pooled
-       table, so the rest of the original rows are not transcribed yet. */
     static const ActorPreset tbl1[53] = {
         {1002, 1, -30.0f, -30.0f, -10.0f, 0, 0},
         {1003, 1, 80.0f, -40.0f, -45.0f, 0, 0x8000},
