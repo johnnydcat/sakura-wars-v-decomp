@@ -14796,9 +14796,13 @@ void fn_80245CF0(void) {
 #pragma opt_strength_reduction off
 #pragma push
 #pragma opt_lifetimes off
+#pragma global_optimizer on
+#pragma peephole on
+#pragma opt_propagation on
+#pragma opt_strength_reduction on
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state = &lbl_80460E38;
+ HookState *state = (HookState *)(u32)&lbl_80460E38;
  struct { s32 *p; } counts;
  state->unk0--;
  if(state->unk0!=0) return;
@@ -43266,27 +43270,23 @@ s32 fn_802869F0(void *arg0) {
 
 #pragma opt_propagation off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
-    s32 vh, v, uh, u, yh, y;
+    s32 vh, v, uh, u, yh;
     s32 temp_r10;
     s32 temp_r11;
     s32 temp_r31;
     s32 temp_r9;
-    u32 temp_r5;
-    u32 temp_r8;
 
-    temp_r5 = (u32) arg2 + ((u32) arg2 >> 31);
-    temp_r8 = (u32) arg1 + ((u32) arg1 >> 31);
-    temp_r10 = temp_r5 & ~1;
-    temp_r11 = temp_r8 & ~1;
+    temp_r10 = arg2 / 2 * 2;
+    temp_r11 = arg1 / 2 * 2;
     temp_r31 = temp_r10 / 2;
     temp_r9 = temp_r11 / 2;
-    y = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
+    temp_r11 = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
     yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - temp_r10);
     u = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)));
     uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31);
     v = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
     vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
-    M2C_FIELD(arg0, s32 *, 4) = y;
+    M2C_FIELD(arg0, s32 *, 4) = temp_r11;
     M2C_FIELD(arg0, s32 *, 0xC) = yh;
     M2C_FIELD(arg0, s32 *, 0x14) = u;
     M2C_FIELD(arg0, s32 *, 0x1C) = uh;
