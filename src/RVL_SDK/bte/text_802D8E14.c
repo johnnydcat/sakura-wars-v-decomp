@@ -298,10 +298,14 @@ extern const u32 lbl_803D7C60[24];
 typedef struct BteCommandPacket { u16 event; u16 length; u16 offset; u16 layer; u8 opcodeLow; u8 opcodeHigh; u8 parameterLength; u8 parameters[1]; } BteCommandPacket;
 typedef struct BteCommandHeader { u16 event, len, offset, layer; u8 data[256]; } BteCommandHeader;
 typedef struct BteSlot802E { u32 tag; u8 data[8]; } BteSlot802E;
+#pragma push
+#pragma always_inline on
+#pragma inline_depth(8)
 static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
     p->len = len;
     p->offset = offset;
 }
+#pragma pop
 extern u8 lbl_804D89B0[136], lbl_804DB6A0[944];
 typedef struct BteFlowSpec { u32 words[6]; } BteFlowSpec;
 typedef BteFlowSpec Arg802E616C;
@@ -1336,18 +1340,21 @@ void fn_802DA2BC(void *arg0){
 #pragma push
 #pragma peephole on
 void fn_802DA30C(void *arg0){
-  void fn_802DA750(void);
-  void (*cb)(void);
-  u8 *timer;
-  if(M2C_FIELD(arg0,s32*,0x108)!=0)
-  M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
-  if(lbl_804D8AF8[0x78]==0){
-  lbl_804D8AF8[0x78]=0;fn_802DA750();
-  }else{
-  cb=fn_802DA394;
-  timer=lbl_804D8AF8+0x40;
-  BteStartDA30C(timer,cb);
-  }
+ void fn_802DA750(void);
+ void fn_802D92DC(s32,s32,s32);
+ void (*cb)(void);
+ u8 *timer;
+ if(M2C_FIELD(arg0,s32*,0x108)!=0)
+ M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
+ if(lbl_804D8AF8[0x78]==0){
+ lbl_804D8AF8[0x78]=0;fn_802DA750();
+ }else{
+ cb=fn_802DA394;
+ timer=lbl_804D8AF8+0x40;
+ timer[0x39]=1;
+ M2C_FIELD(lbl_804D8AF8,void (**)(void),0x48)=cb;
+ fn_802D92DC((s32)(timer),0,3000);
+ }
 }
 #pragma pop
 #pragma pop
@@ -8958,13 +8965,24 @@ s32 fn_802ECA8C(s32 arg0, u16 arg1) {
 s32 fn_802ECB20(void) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void *);
- BteCommandHeader *p = fn_802D5BC0(2);
+ BteCommandHeader *p;
+ u16 len;
+ u16 off;
+ u8 lo;
+ u8 hi;
+ u8 plen;
+ p = fn_802D5BC0(2);
  if ((s32)p == 0) return 0;
- p->len=3;
- p->offset=0;
- p->data[0]=3;
- p->data[1]=12;
- p->data[2]=0;
+ len = 3;
+ off = 0;
+ lo = 3;
+ hi = 12;
+ plen = 0;
+ p->len = len;
+ p->offset = off;
+ p->data[0] = lo;
+ p->data[1] = hi;
+ p->data[2] = plen;
  fn_802E96E8(p);
  return 1;
 }
@@ -13042,6 +13060,8 @@ return 0;
 
 #pragma scheduling on
 #pragma opt_propagation off
+#pragma scheduling on
+#pragma opt_propagation off
 s32 fn_802F6B68(void *arg0,void *arg1) {
 s32 mtuOk,qosOk,flushOk;
 s32 result,valid;
@@ -13052,15 +13072,15 @@ mtu=M2C_FIELD(arg1,u16 *,4);
 if(mtu>=0x30) {
 M2C_FIELD(arg0,u16 *,0x3A)=mtu;
 if(mtu>0x69B) {M2C_FIELD(arg1,u16 *,4)=0x69B;M2C_FIELD(arg0,u16 *,0x3A)=0x69B;}
-} else mtuOk=(M2C_FIELD(arg1,u16 *,4)=0x30, 0);
+} else {mtuOk=0;M2C_FIELD(arg1,u16 *,4)=0x30;}
 }
 if(M2C_FIELD(arg1,u8 *,0x20) && !M2C_FIELD(arg1,u16 *,0x22)) {
-flushOk=(M2C_FIELD(arg1,u16 *,0x22)=0xFFFF, 0);
+flushOk=0;M2C_FIELD(arg1,u16 *,0x22)=0xFFFF;
 }
 if(M2C_FIELD(arg1,u8 *,6)) {
 if(M2C_FIELD(arg1,u8 *,9)<=2) {
 M2C_FIELD(arg0,volatile BteFlowSpec *,0x40)=M2C_FIELD(arg1,BteFlowSpec *,8);
-} else qosOk=(M2C_FIELD(arg1,u8 *,9)=1, 0);
+} else {qosOk=0;M2C_FIELD(arg1,u8 *,9)=1;}
 }
 result=0;
 valid=0;
@@ -13075,6 +13095,9 @@ M2C_FIELD(arg1,u8 *,0x24)=0;
 }
 return result;
 }
+#pragma global_optimizer reset
+#pragma scheduling on
+#pragma scheduling on
 #pragma global_optimizer reset
 #pragma scheduling on
 #pragma scheduling on
