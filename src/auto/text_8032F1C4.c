@@ -116,11 +116,6 @@ struct VObj {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-struct GlyphMetrics {
-    u8 code[2];
-    u8 kern;
-};
-
 struct VObj80331 {
     virtual void slot0();
     virtual void slot1();
