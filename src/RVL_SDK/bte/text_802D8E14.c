@@ -10241,6 +10241,7 @@ M2C_FIELD(lbl_804DBB98,void (**)(u8,s32,u16,s32),0x340)(i,1,result,0);
 }
 }
 }
+#pragma pop
 
 #pragma global_optimizer reset
 void fn_802F0548(u32 handle) {
