@@ -103,6 +103,13 @@ extern "C" Reader4C60 fn_80293280(void *);
 #pragma cplusplus reset
 
 extern const f32 lbl_80575240, lbl_80575244;
+extern const f64 lbl_80575248;
+static inline f32 IntToFloat2B4C60(s32 v) {
+    union { f64 d; u32 w[2]; } bits;
+    bits.w[0] = 0x43300000;
+    bits.w[1] = (u32)v ^ 0x80000000;
+    return (f32)(bits.d - lbl_80575248);
+}
 
 
 typedef struct {
@@ -1945,7 +1952,7 @@ return rect[3] - rect[1];
 #pragma push
 #pragma opt_propagation off
 #pragma scheduling 750
-void fn_802B6640(const Obj802B42E0 *arg0, f32 *arg1, char *fmt, ...) {
+void fn_802B6640(const Obj802B42E0 *arg0, f32 rect[4], char *fmt, ...) {
 extern void *lbl_80570220;
 extern s32 lbl_8056F5DC;
 void fn_802B7B90();
@@ -2042,7 +2049,7 @@ obj.tail.unk54 = v54t;
 obj.tail.unk58 = v58t;
 obj.tail.unk5C = v5Ct;
 obj.tail.unk60 = v60t;
-((M2C_UNK (*)(void *, void *, char *, s32))fn_802B7B90)(&obj, arg1, buf, n);
+((M2C_UNK (*)(void *, void *, char *, s32))fn_802B7B90)(&obj, rect, buf, n);
 fn_802B31E0(&obj, 0);
 }
 #pragma pop
