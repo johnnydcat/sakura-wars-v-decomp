@@ -18905,7 +18905,7 @@ static inline s32 InitHdr8010E650(void *s, u8 *vt) {
     return obj;
 }
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     extern const f32 lbl_80572780;
     extern u8 lbl_803FBAC4[];
@@ -18916,14 +18916,11 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     void *p;
     void *res;
     s32 obj;
-    struct {u8 *first; u8 *second;} tables;
 
     fn_801474CC((void *) self, (s32) arg1, 0xB, arg2);
-    tables.first=lbl_803FBAC4;
-    tables.second=lbl_803FBAC4+12;
     obj = M2C_FIELD(self, s32 *, 0x2C);
-    M2C_FIELD(self, u8 **, 0x10) = tables.first;
-    M2C_FIELD(self, u8 **, 0x14) = tables.second;
+    M2C_FIELD(self, u8 **, 0x10) = lbl_803FBAC4;
+    M2C_FIELD(self, u8 **, 0x14) = lbl_803FBAC4 + 0xC;
     M2C_FIELD(self, s32 *, 0x34) = 0;
     M2C_FIELD(self, f32 *, 0x38) = lbl_80572780;
     fn_801B1148(obj, 0x45, 0, -1);
@@ -28856,23 +28853,24 @@ void fn_80121F40(void *arg0,s32 arg1) {
 #pragma cplusplus off
 #pragma global_optimizer off
 void *fn_8012233C(void *arg0) {
+    static const s32 tbl0[28] = {1};
+    static const s32 tbl1[315] = {1};
+    static const s32 tbl2[7] = {1};
+    static const s32 tbl3[7] = {1};
     M2C_UNK fn_8018D934();
     extern u8 lbl_803FDAB0[];
-    extern u8 lbl_803BD4E0[];
-    struct { u8 *p; } tbl;
     u8 *vtable;
-    tbl.p = lbl_803BD4E0;
 
     fn_8018D934(arg0);
     vtable = lbl_803FDAB0;
     M2C_FIELD(arg0, void **, 0x10) = vtable;
     M2C_FIELD(arg0, void **, 0x34) = vtable + 0x38;
-    M2C_FIELD(arg0, void **, 0x68) = tbl.p;
+    M2C_FIELD(arg0, const void **, 0x68) = tbl0;
     M2C_FIELD(arg0, s32 *, 0x6C) = 4;
-    M2C_FIELD(arg0, void **, 0x70) = tbl.p + 0x70;
+    M2C_FIELD(arg0, const void **, 0x70) = tbl1;
     M2C_FIELD(arg0, s32 *, 0x74) = 0x2D;
-    M2C_FIELD(arg0, void **, 0x78) = tbl.p + 0x55C;
-    M2C_FIELD(arg0, void **, 0x7C) = tbl.p + 0x578;
+    M2C_FIELD(arg0, const void **, 0x78) = tbl2;
+    M2C_FIELD(arg0, const void **, 0x7C) = tbl3;
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     return arg0;
 }
