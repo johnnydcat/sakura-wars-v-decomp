@@ -3527,8 +3527,8 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
         f32 hx, hy, cx, cy, tx, ty;
         hx = kp->dpd_hori.x * kp->accHori.x + kp->dpd_hori.y * kp->accHori.y;
         hy = -kp->dpd_hori.y * kp->accHori.x + kp->dpd_hori.x * kp->accHori.y;
-        cx = lbl_805754AC * (kp->obj[0].x + kp->obj[1].x);
-        cy = lbl_805754AC * (kp->obj[0].y + kp->obj[1].y);
+        cx = 0.5f * (kp->obj[0].x + kp->obj[1].x);
+        cy = 0.5f * (kp->obj[0].y + kp->obj[1].y);
         ty = hy * cx + hx * cy;
         tx = hx * cx - hy * cy;
         vec.x = kp->scale * (kp->center.x - tx);
@@ -8694,8 +8694,11 @@ void OSInit(void) {
  void OSReport(const char *, ...);
  void InquiryCallback(s32,void *);
  void *bi; void *p;
- u32 required, revision, version, date;
- GXColor bg, fg;
+ u32 revision, version, date;
+ struct { u32 value; } required;
+ GXColor fg, bg;
+ static const GXColor fgInit = {0,0,255,0};
+ static const GXColor bgInit = {255,255,255,0};
  OSIOSVersion ios;
  char *messages=OSMessages_804279A0;
  u8 *reboot=(u8 *)__OSRebootParams;
@@ -8714,7 +8717,7 @@ void OSInit(void) {
  else if(*(u32 *)0x80000034) { BI2DebugFlagHolder_805706E8=*(u8 *)0x800030E8; BI2DebugFlag_805706EC=&BI2DebugFlagHolder_805706E8; __PADSpec=*(u8 *)0x800030E9; }
  __DVDLongFileNameFlag=1;
  p=*(void **)0x8000310C;
- if(!p) { p=__ArenaLo; if(!((u32)__ArenaLo&0x30000000)) { if(!M2C_FIELD(BootInfo_805706F0,void **,0x30)) {} else p=M2C_FIELD(BootInfo_805706F0,void **,0x30);
+ if(!p) { p=__ArenaLo; if(!((u32)__ArenaLo&0x30000000)) { p = !M2C_FIELD(BootInfo_805706F0,void **,0x30) ? p : M2C_FIELD(BootInfo_805706F0,void **,0x30);
  if(!M2C_FIELD(BootInfo_805706F0,void **,0x30)&&BI2DebugFlag_805706EC&&*BI2DebugFlag_805706EC<2) p=(void *)(((u32)_stack_addr+31)&~31);
  } else p=(void *)memcpy; }
  OSSetMEM1ArenaLo((s32)p);
@@ -8735,14 +8738,14 @@ void OSInit(void) {
  switch(*(u8 *)0x8000315C) { case 0x80: break; case 0x81: OSReport(messages+0x1F0); OSPanic("OS.c",0x481,messages+0x240); break; }
  switch(*(u8 *)0x8000315D) { case 0x80: break; case 0x81: OSReport(messages+0x258); OSPanic("OS.c",0x493,messages+0x240); break; }
  date=*(u32 *)0xC0003144; version=*(u32 *)0xC0003140;
- bgWord=lbl_8057556C; fgWord=lbl_80575568;
+ fgWord=*(const u32 *)&fgInit; bgWord=*(const u32 *)&bgInit;
  ios.major=version>>24; ios.minor=version>>16; ios.micro=version>>8; ios.build=version;
  ios.month=((date>>20)&15)*10+((date>>16)&15);
  ios.day=((date>>12)&15)*10+((date>>8)&15);
- ios.year=2000+((date>>4)&15)*10+(date&15);
+ ios.year=(date&15)+((date>>4)&15)*10+2000;
  revision=version&0xFFFFFF;
- required=*(u32 *)0x80003188;
- if(ios.minor!=(required>>16)||(ios.minor==(required>>16)&&revision<required)) {
+ required.value=*(u32 *)0x80003188;
+ if(ios.minor!=(required.value>>16)||(ios.minor==(required.value>>16)&&revision<required.value)) {
  OSReport(messages+0x2B0); *(u32 *)&fg=fgWord; *(u32 *)&bg=bgWord; OSFatal(bg,fg,messages+0x310); OSPanic("OS.c",0x4D4,messages+0x240); }
  DVDInit();
  if(__OSIsGcam) *(u16 *)0x800030E6=0x9000;
@@ -9671,7 +9674,6 @@ typedef struct { char text[0x230]; } CacheMsgPool;
 #pragma opt_lifetimes off
 void __OSCacheInit(void) {
     extern char lbl_80427ED8[];
-    struct OSCacheMsg { char first; };
     void DBPrintf(const char *, ...);
     u32 PPCMfhid0(void);
     u32 PPCMfl2cr(void);
@@ -9707,7 +9709,7 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf(&((struct OSCacheMsg *) msg)->first);
+            DBPrintf((char *)((u32)msg + 0x0));
             while (PPCMfl2cr() & 1) {
             }
         }
@@ -10049,18 +10051,19 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- char *messages = (char *)&lbl_804282F0;
+ extern char lbl_804282F0[];
+ char *messages = lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(messages + 0, file, line);
- OSReport(messages + 0x18);
+ OSReport(lbl_804282F0+0,file,line);
+ OSReport(messages+0x18);
  i=0;
  frame=OSGetStackPointer();
  while(frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16) {
- OSReport(messages + 0x40, frame, M2C_FIELD(frame,void**,0), M2C_FIELD(frame,u32*,4));
+ OSReport(messages+0x40,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
  frame=M2C_FIELD(frame,void**,0);
  }
  PPCHalt();
@@ -15151,10 +15154,9 @@ void fn_80357DC0(u32 arg0) {
  item=(u16*)(base+offset);
  first=(u16*)(base+6);
  last=first+ItemNumTotal_80570810;
- p=item;
  size=item[1]-item[0]+2;
  end=*last;
- memmove(item,(const u16 *)((u32)p+2),item[0]-(offset+2));
+ memmove(item,(u16 *)((u8 *)base+offset+2),item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
  if(p<item) *p-=2; else *p-=size;
  }
@@ -16343,19 +16345,38 @@ static SiXY_80435848 XYPAL_80435878[12] = {
 };
 static char SiSamplingRateMsg_804358A8[56] = "SISetSamplingRate: unknown TV format. Use default.";
 M2C_UNK SISetSamplingRate(s32 msec) {
-extern s32 SamplingRate_80570830;
-s32 OSDisableInterrupts();M2C_UNK OSRestoreInterrupts(s32);
-u32 VIGetTvFormat();void OSReport(const char *,...);s32 SISetXY(s32,s32);
-s32 level;SiXY_80435848 *xy;u32 rate=msec;
-if(rate>11)rate=11;
-level=OSDisableInterrupts();SamplingRate_80570830=rate;
-switch(VIGetTvFormat()) {
-case 0:case 2:case 5:xy=XYNTSC_80435848;break;
-case 1:xy=XYPAL_80435878;break;
-default:OSReport(SiSamplingRateMsg_804358A8);rate=0;xy=XYNTSC_80435848;break;
-}
-SISetXY(((*(volatile u16*)0xCC00206C&1)+1)*xy[rate].line,xy[rate].count);
-OSRestoreInterrupts(level);
+    extern s32 SamplingRate_80570830;
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    u32 VIGetTvFormat();
+    void OSReport(const char *, ...);
+    s32 SISetXY(s32, s32);
+    s32 level;
+    SiXY_80435848 *xy;
+    u32 rate = msec;
+
+    if (rate > 11) {
+        rate = 11;
+    }
+    level = OSDisableInterrupts();
+    SamplingRate_80570830 = rate;
+    switch (VIGetTvFormat()) {
+    case 0:
+    case 2:
+    case 5:
+        xy = XYNTSC_80435848;
+        break;
+    case 1:
+        xy = XYPAL_80435878;
+        break;
+    default:
+        OSReport(SiSamplingRateMsg_804358A8);
+        rate = 0;
+        xy = XYNTSC_80435848;
+        break;
+    }
+    SISetXY(((*(volatile u16 *)0xCC00206C & 1) + 1) * xy[rate].line, xy[rate].count);
+    OSRestoreInterrupts(level);
 }
 
 #pragma opt_strength_reduction on
