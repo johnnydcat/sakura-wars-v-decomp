@@ -3970,9 +3970,6 @@ void *fn_802E0C58(void *arg0) {
     return result;
 }
 
-#pragma dont_inline off
-#pragma always_inline on
-static inline void BteInitDeviceFlags(u8 *p, u8 flags, u8 st) { p[0x76] = flags; p[0x85] = st; }
 #pragma dont_inline on
 #pragma global_optimizer off
 #pragma push
