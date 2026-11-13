@@ -1944,8 +1944,8 @@ fn_802D70B0();result=fn_802E1384();fn_802D70C0();
 return result;
 }
 
-#pragma optimization_level 4
-#pragma scheduling 750
+#pragma optimization_level 2
+#pragma scheduling 7400
 void fn_802DB9D8(s32 arg0) {
 s16 *fn_802D5A20(s32);
 M2C_UNK fn_802D92C0(s32);
