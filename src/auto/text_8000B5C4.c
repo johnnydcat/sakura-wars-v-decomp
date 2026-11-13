@@ -8227,7 +8227,7 @@ extern "C" s32 fn_80016F70(void *arg0) {
     s32 fn_8001067C(void);
     extern s32 lbl_8043B210[24];
     extern void *lbl_8043B948[4];
-    void **arr;
+    u32 count;
 
     fn_80017C04();
     fn_80017370();
@@ -8235,11 +8235,14 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
-    arr = lbl_8043B948;
-    M2C_FIELD(arr[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(arr[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(arr[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(arr[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    count = lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) count;
+    count = lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[1], f32 *, 0x2C) = (f32) count;
+    count = lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[2], f32 *, 0x2C) = (f32) count;
+    count = lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) count;
     return 1;
 }
 #pragma opt_lifetimes on
@@ -39989,12 +39992,6 @@ static inline Quat_61D18 QuatConj_61D18(const Quat_61D18 *q) {
     r.z = z;
     r.w = q->w;
     return r;
-}
-static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
-    dst->x = q.x;
-    dst->y = q.y;
-    dst->z = q.z;
-    dst->w = q.w;
 }
 #pragma scheduling off
 void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
