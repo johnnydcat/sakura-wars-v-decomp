@@ -6119,6 +6119,7 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
  u16 a,b;
     s32 flag = 0;
     u32 i;
+    u32 j;
 
     M2C_FIELD(lbl_804D8ED8, u16 *, 0x18F6) = arg0;
     for (i = 0; i < 3; i++, entry += 0x34) {
@@ -6148,10 +6149,12 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
                         fn_802E5D68((u16) i, buf, buf[0], buf[1]);
                     }
                 } else if ((s32)arg3 != 0) {
-                    a=M2C_FIELD(info,u16*,0); b=M2C_FIELD(info,u16*,2);
- M2C_FIELD(entry,u16*,36)=a; M2C_FIELD(entry,u16*,38)=b;
-                    a=M2C_FIELD(info,u16*,4); b=M2C_FIELD(info,u16*,6);
- M2C_FIELD(entry,u16*,40)=a; M2C_FIELD(entry,u16*,42)=b;
+                    for (j = 0; j < 2; j++) {
+                        a = M2C_FIELD(info, u16 *, j * 4);
+                        b = M2C_FIELD(info, u16 *, j * 4 + 2);
+                        M2C_FIELD(entry, u16 *, 36 + j * 4) = a;
+                        M2C_FIELD(entry, u16 *, 38 + j * 4) = b;
+                    }
                     M2C_FIELD(entry, u16 *, 0x2C) = M2C_FIELD(info, u16 *, 8);
                     M2C_FIELD(entry, u16 *, 0x2E) = M2C_FIELD(info, u16 *, 0xA);
                     M2C_FIELD(entry, u16 *, 0x30) = M2C_FIELD(info, u16 *, 0xC);
@@ -8723,7 +8726,7 @@ s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
 #pragma scheduling 7450
 #pragma opt_lifetimes on
 #pragma opt_store_scheduling off
-#pragma scheduling off
+#pragma scheduling 7450
 s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=arg0;
