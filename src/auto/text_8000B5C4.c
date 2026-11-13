@@ -855,6 +855,10 @@ static inline void LoadVec3W_800376C4(f32 *dst, f32 *s, f32 w) {
 }
 
 extern const f32 lbl_80571654;
+static inline void SetVecXYWZ_8005E058(f32 *dst, f32 x, f32 y, f32 w, f32 z) {
+ dst[0]=x; dst[1]=y; dst[2]=z; dst[3]=w;
+}
+
 static inline void SetVec3One_8005E058(f32 *dst, f32 x, f32 y, f32 z) {
     dst[0] = x;
     dst[1] = y;
@@ -45416,6 +45420,7 @@ void fn_8006EB50(void) {
 void fn_8006EB54(void *arg0) {
 void *fn_8007F9D4(s32, M2C_UNK);
 void *fn_8007FA0C(s32, void *, M2C_UNK);
+void fn_8039F0F0(f32,f32,const char *,...);
 extern char lbl_803E7708[];
 s32 y;
 void *p;
@@ -45430,7 +45435,10 @@ x=300;
 a=(s32 *)base;
 b=(s32 *)(base+0x10);
 while(p) {
-Emit8006EB54(p,a,b,base+0x208,x,y);
+fn_8039F0F0((f32)x,(f32)y,base+0x208,
+M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
+M2C_FIELD(p,s32 *,0x94),M2C_FIELD(p,s32 *,0x98),
+b[M2C_FIELD(p,s32 *,0xA4)],M2C_FIELD(p,s32 *,0xAC));
 y+=12;
 p=fn_8007FA0C(M2C_FIELD(arg0,s32 *,0x34),p,-1);
 }
