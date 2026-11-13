@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
+
 #pragma push
 #pragma dont_inline off
 static inline void CriResetBlockE92C(void *p) {
