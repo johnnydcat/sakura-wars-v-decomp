@@ -14351,10 +14351,8 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
-    HookCallback *cb = &state->callbacks[1];
-    s32 argument;
 
-    if (cb->fn != NULL) {
+    if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
             if (state->state != 1) {
@@ -14362,8 +14360,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        argument=cb->arg;
-        cb->fn(argument);
+        state->callbacks[1].fn(state->callbacks[1].arg);
     }
 #pragma pop
 }
@@ -22584,7 +22581,7 @@ s32 fn_80255EA0(void *arg0) {
 #pragma use_lmw_stmw reset
 
 void fn_80255FE8(s32 arg0) {
-    M2C_UNK fn_80256028(s32);
+    void fn_80256028(s32);
     void fn_8025A3C4();
     M2C_UNK fn_8025F7F0();
     fn_8025A3C4(arg0 + 0xA4C);
@@ -22596,7 +22593,7 @@ void fn_80255FE8(s32 arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
-M2C_UNK fn_80256028(s32 arg0) {
+void fn_80256028(s32 arg0) {
     s32 buffer;
     struct { s32 *p; } entries;
 
