@@ -997,9 +997,9 @@ extern s32 lbl_80415778[6];
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void CopyHeaderField90E2C(void *dst, const u8 *src, s32 begin, s32 end) {
+static inline void CopyHeaderField90E2C(void *dst, s32 base, s32 begin, u32 size) {
     M2C_UNK memcpy(void *, const void *, u32);
-    memcpy(dst, src + begin, end - begin);
+    memcpy(dst, (void *)(begin + base), size);
 }
 #pragma pop
 extern u8 lbl_8048AA20[4160];
@@ -43511,7 +43511,7 @@ s32 fn_80287920(u8 *arg0, s32 arg1) {
     return (s32)p;
 }
 #pragma push
-#pragma scheduling 750
+#pragma scheduling on
 void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     u8 *base;
@@ -43532,8 +43532,10 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     arg0[21] = arg2;
     arg0[22] = -1;
     arg0[25] = 0;
-    if ((arg0[0] = 1)) {
-    }
+    arg0[0] = 1;
+    goto done;
+done:
+    ;
 }
 #pragma pop
 void fn_80287BC4(s32 *arg0) {
@@ -47538,15 +47540,15 @@ void *fn_80290E2C(s32 arg0) {
     s32 *offset = lbl_80415778;
     u8 *dst = lbl_8048AA20;
     s32 begin;
-    u32 first;
-    u32 size;
-    u32 end;
+    s32 first;
+    s32 size;
+    s32 end;
 
     lbl_80570114 = (u8 *) arg0;
     end = offset[1];
     first = lbl_80415778[0];
     size = end - first;
-    memcpy(dst, (u8 *) arg0 + first, size);
+    memcpy(dst, (void *)(first + arg0), size);
     begin = offset[1];
     memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
     begin = offset[2];
