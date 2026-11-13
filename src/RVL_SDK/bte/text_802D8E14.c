@@ -12598,13 +12598,6 @@ u8 *fn_802F5348(BteAddr5348 arg0) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma inline_depth(1)
-static inline void ClearCallbackF541C(void *arg0, void (*cb)(s32), s32 reason) {
-    M2C_FIELD(arg0, void **, 0x54) = 0;
-    cb(reason);
-}
-#pragma push
 #pragma opt_propagation off
 void fn_802F541C(void *arg) {
     M2C_UNK fn_802D8E00(void *);
