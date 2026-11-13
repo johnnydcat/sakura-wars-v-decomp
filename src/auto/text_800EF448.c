@@ -27,13 +27,6 @@ typedef struct Data80128778 {
     u8 r2[1][0x1C];
     u8 r3[1][0x1C];
 } Data80128778;
-typedef struct Vec4_800F732C { f32 x, y, z, w; } Vec4_800F732C;
-static inline void CopyActor732CSrcFirst(void *src, void *dst) {
- M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(src,f32*,0x98);
- M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(src,f32*,0x9C);
- M2C_FIELD(dst,f32*,0x4F4)=M2C_FIELD(src,f32*,0xA0);
- M2C_FIELD(dst,f32*,0x4F8)=M2C_FIELD(src,f32*,0xA4);
-}
 static inline void CopyActor732C(void *dst, void *src) {
  M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(src,f32*,0x98);
  M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(src,f32*,0x9C);
