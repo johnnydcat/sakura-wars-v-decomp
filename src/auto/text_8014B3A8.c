@@ -1458,9 +1458,8 @@ extern "C" void fn_8014D63C(void *arg0, s32 arg1) {
     if (M2C_FIELD(scene.p, u32 *, 0xAC) & 0x400) {
         M2C_FIELD(arg0, s32 *, 0x19C) = 1;
     }
-    tbl.p = (RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     key = *(Key*)((u8*)lbl_8056FF68 + 0xC);
-    n = countRec50234(tbl.p, key.value);
+    n = countRecOwner8014(lbl_8056FFBC, key.value);
     if (n <= 1) {
         M2C_FIELD(arg0, s32 *, 0x194) = 2;
     } else if (r == 0) {
@@ -2946,16 +2945,10 @@ extern "C" s32 fn_80150234(void *arg0) {
     cur = M2C_FIELD(lbl_8056FF68, u32 *, 0x8);
     rec = findRecOwner8014(lbl_8056FFBC, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
     count = rec->count;
-    {
-        RecTable8014 *tbl = (RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-        r2 = findRec8014(tbl, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
-        n = r2 != NULL ? r2->count : 0;
-    }
-    {
-        RecTable8014 *tbl = (RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-        r2 = findRec8014(tbl, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
-        list = r2 != NULL ? (u32 *)r2->pad[0] : (u32 *)NULL;
-    }
+    r2 = findRecOwner8014(lbl_8056FFBC, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
+    n = r2 != NULL ? r2->count : 0;
+    r2 = findRecOwner8014(lbl_8056FFBC, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
+    list = r2 != NULL ? (u32 *)r2->pad[0] : (u32 *)NULL;
     idx = findIndexU32(list, n, cur);
     if ((u32)count <= 1 || idx < 0) {
         fn_801A1818(4, 0, 1, -1, lbl_80572F68);
