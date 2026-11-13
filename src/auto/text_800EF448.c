@@ -5460,6 +5460,12 @@ void fn_800F72F4(s32 arg0) {
 
 #pragma push
 #pragma opt_propagation off
+static inline void CopyActor732CFloats(void *d, void *s) {
+    M2C_FIELD(d, f32 *, 0x4EC) = M2C_FIELD(s, f32 *, 0x98);
+    M2C_FIELD(d, f32 *, 0x4F0) = M2C_FIELD(s, f32 *, 0x9C);
+    M2C_FIELD(d, f32 *, 0x4F4) = M2C_FIELD(s, f32 *, 0xA0);
+    M2C_FIELD(d, f32 *, 0x4F8) = M2C_FIELD(s, f32 *, 0xA4);
+}
 void fn_800F732C(void *arg0, s32 arg1) {
     s32 fn_800F6F0C(void *);
     M2C_UNK fn_801C8D28(void *);
@@ -5467,8 +5473,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *mat;
     void *dst;
+    void *mat;
     f32 temp_f1;
     s32 index;
 
