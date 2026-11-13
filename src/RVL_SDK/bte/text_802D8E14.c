@@ -295,6 +295,7 @@ extern const u32 lbl_803D7C60[24];
 typedef struct BteCommandPacket { u16 event; u16 length; u16 offset; u16 layer; u8 opcodeLow; u8 opcodeHigh; u8 parameterLength; u8 parameters[1]; } BteCommandPacket;
 typedef struct BteCommandHeader { u16 event, len, offset, layer; u8 data[256]; } BteCommandHeader;
 static inline void BteSetEvent(BteCommandHeader *h, u16 event) { h->event = event; }
+static inline u16 BteMakeEvent(u8 type, u8 sub) { return (u16)((type << 8) | sub); }
 typedef struct BteSlot802E { u32 tag; u8 data[8]; } BteSlot802E;
 static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
     p->len = len;
@@ -3030,6 +3031,7 @@ void fn_802DE0D0(s16 arg0) {
 }
 #pragma pop
 #pragma push
+#pragma opt_propagation off
 #pragma scheduling 7450
 void fn_802DE134(void *arg0, s8 arg1, s8 arg2) {
     void fn_802D8780(void *, const void *);
@@ -3044,7 +3046,7 @@ void fn_802DE134(void *arg0, s8 arg1, s8 arg2) {
     p = fn_802D5A20(0x10);
     if (p) {
         memset(p, 0, 0x10);
-        M2C_FIELD(p, s16 *, 0) = 0x1700;
+        M2C_FIELD(p, volatile u16 *, 0) = 0x1700;
         M2C_FIELD(p, s16 *, 6) = 0xFF;
         M2C_FIELD(p, s8 *, 0xE) = arg2;
         M2C_FIELD(p, s8 *, 0xF) = arg1;
@@ -9208,6 +9210,8 @@ void fn_802ED3D8(void *arg0, u16 arg1, u16 arg2) {
 
 #pragma scheduling 7400
 #pragma push
+#pragma push
+#pragma scheduling 7450
 s32 fn_802ED41C(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -9229,9 +9233,8 @@ s32 fn_802ED41C(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
     p[17] = arg3 >> 8;
     fn_802E96E8(p);
     return 1;
-#pragma pop
-#pragma scheduling 7450
 }
+#pragma pop
 #pragma opt_propagation reset
 
 #pragma scheduling 7400
