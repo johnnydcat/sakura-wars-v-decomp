@@ -1814,7 +1814,9 @@ void fn_802299FC(void) {
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *const p = (S8044E4F0 *) (u8 *) &lbl_8044E4F0;
 
-    if (--p->count == 0) {
+#pragma peephole off
+    if (!--p->count) {
+#pragma peephole on
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -17457,7 +17459,7 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  b0=M2C_FIELD(arg1,s32 *,4); b1=M2C_FIELD(arg1,s32 *,8); b2=M2C_FIELD(arg1,s32 *,12); b3=M2C_FIELD(arg1,s32 *,16);
  *(volatile s32 *)&a[0]=a0; *(volatile s32 *)&a[1]=a1; *(volatile s32 *)&a[2]=a2; *(volatile s32 *)&a[3]=a3; *(volatile s32 *)&a[4]=a4; *(volatile s32 *)&a[5]=a5;
  *(volatile s32 *)&b[0]=b0; *(volatile s32 *)&b[1]=b1; *(volatile s32 *)&b[2]=b2; *(volatile s32 *)&b[3]=b3;
- if(mode==0) fn_8024B348(a,b); else fn_8024B4D8(a,b,(u8 *)mode);
+ switch(mode) { case 0: fn_8024B348(a,b); break; default: fn_8024B4D8(a,b,(u8 *)mode); break; }
 }
 #pragma pop
 
@@ -21316,6 +21318,7 @@ void fn_802534A4(void *arg0) {
 }
 
 #pragma push
+#pragma opt_common_subs off
 void fn_80253520(void *arg0, s32 *arg1, s32 *arg2) {
 M2C_UNK fn_8024E658(s32,...);
 s32 fn_8027F204(void *,s32 *,s32 *);
@@ -26856,6 +26859,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     u8 *d;
     u8 *s;
     u64 a, b;
+    s32 row;
 
 #define Y_ROW_Z() \
     __dcbz(d, 0); a = *(u64 *)s; \
@@ -26884,13 +26888,13 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     } else {
         s = ((u8 **)arg1)[0] + off;
         d = ((u8 **)arg2)[0] + off;
-        Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
+        for(row=0;row<4;row++){Y_ROW() Y_NEXT()}
         off = arg0[0];
         s = ((u8 **)arg1)[1];
         d = ((u8 **)arg2)[1];
         s += off;
         d += off;
-        Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
+        for(row=0;row<4;row++){Y_ROW() Y_NEXT()}
     }
     off = arg0[1];
     n = M2C_FIELD(arg2, s16 *, 0xE) / 8;
@@ -35054,12 +35058,11 @@ CriQueueEntry queue;
 s64 outTime;
 s32 result,bytes,initial,t0,t1,rate,n2,n1,n3,n0;
 s64 time;
-s32 feature;
 u8 *state;
 void *decoder;
 u8 *packet;
 void *logger,*other,*display;
-s32 mode,height,changed,found,codec,enabled,test,delta,limit,channel,first,lastTime;
+s32 feature,mode,height,changed,found,codec,enabled,test,delta,limit,channel,first,lastTime;
 
 void (*callback)(s32,s32,s32);
 s32 cbarg;
@@ -39846,10 +39849,10 @@ void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     b /= arg4;
     sec.v = (M2C_FIELD(arg1, s32 *, 0xC) * 60 + M2C_FIELD(arg1, s32 *, 0x10)) + M2C_FIELD(arg1, s32 *, 8) * 3600;
     ms = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18);
+    remainder = arg0 / arg4;
     t = a * sec.v;
     t += ms * b;
     t += (b / 2) * M2C_FIELD(arg1, s16 *, 0x1E);
-    remainder = arg0 / arg4;
     *arg2 = t;
     *arg3 = remainder;
 }
@@ -39864,7 +39867,7 @@ void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  b = 1000;
  b /= arg4;
  t = a * ((M2C_FIELD(arg1,s32 *,0xC)*60+M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600);
- u = (u32)(M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18)) * (u32)b;
+ u = (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18))*b;
  remainder = arg0 / arg4;
  *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(b/2) + (t + u);
  *arg3 = remainder;
