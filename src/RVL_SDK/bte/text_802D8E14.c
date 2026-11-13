@@ -10055,7 +10055,9 @@ s32 fn_802EEB70(u32 idx) {
         }
     }
     lbl_804DBB98[offset] = 0;
-    BteClearHidEntry802EEB70(offset);
+    lbl_804DBB98[offset + 0x10] = 0;
+    *(u16 *)(lbl_804DBB98 + offset + 0x16) = 0;
+    *(u16 *)(lbl_804DBB98 + offset + 0x14) = 0;
     return 0;
 }
 #pragma pop
@@ -12575,8 +12577,6 @@ u8 *fn_802F5348(BteAddr5348 arg0) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma dont_inline off
-#pragma inline_depth(4)
 static inline void BteReleaseCallback54(void *p, void (*cb)(s32), s32 reason) {
     M2C_FIELD(p, void **, 0x54) = NULL;
     cb(reason);
