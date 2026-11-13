@@ -5739,8 +5739,6 @@ void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma global_optimizer off
-#pragma fp_contract on
-#pragma fp_relaxed on
 void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  s32 fn_802158B4(f64);
  M2C_UNK fn_80237FF8(s32);
@@ -5780,7 +5778,7 @@ void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  b=(f32)(v.d-M2C_FIELD(constants,const f64*,8));
  u.words[1]=(u32)sp8^0x80000000;
  c=(f32)(u.d-M2C_FIELD(constants,const f64*,8));
- M2C_FIELD(arg0,s32*,0x9C)=fn_802158B4(a*(b/c));
+ M2C_FIELD(arg0,s32*,0x9C)=fn_802158B4((b/c)*a);
  M2C_FIELD(arg0,s32*,0xA0)=lbl_80450E24[0];
  }
  }else if((s8)mode==5){
@@ -5794,14 +5792,12 @@ void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  v.words[1]=(u32)sp8^0x80000000;
  c=(f32)(v.d-M2C_FIELD(constants,const f64*,8));
  spC=scaled;
- *arg1=(s32)(a*(b/c));
+ *arg1=(s32)((b/c)*a);
  *arg1=M2C_FIELD(arg0,s32*,0x9C)+*arg1+1;
  }else *arg1=0;
  *arg1+=M2C_FIELD(arg0,s32*,0x88);
  *arg2=M2C_FIELD(state,s32*,0x38);
 }
-#pragma fp_relaxed reset
-#pragma fp_contract reset
 #pragma global_optimizer reset
 s32 fn_80231214(void *arg0) {
     void fn_802371E4(void);
@@ -7876,11 +7872,18 @@ void fn_80235B20(void *arg0) {
 }
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw on
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void criCopySamples80235CA8(s16 *dst, s16 *src, s32 count) {
+    for (; count > 0; count--) *dst++ = *src++;
+}
+#pragma pop
 void fn_80235CA8(void *arg0) {
  s32 fn_802336F0(void *);
  s32 g; s32 e; s16 *base; s32 f;
  s32 total,c,a,rem,t23,ret,delta,h,q,i; s16 *src,*dst;
- s32 b;
+ u32 b;
 
  a=M2C_FIELD(arg0,s32 *,0x58);
  c=M2C_FIELD(arg0,s32 *,0x70);
