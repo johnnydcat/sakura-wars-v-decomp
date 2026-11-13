@@ -1364,7 +1364,7 @@ void fn_802DA2BC(void *arg0){
 #pragma push
 #pragma peephole on
 static inline void BteStartTimer802DA30C(u8 *timer, void (*cb)(void)) {
-    timer[0x39] = 1;
+    *(volatile u8 *)(timer + 0x39) = 1;
     M2C_FIELD(timer, void (**)(void), 0x8) = cb;
 }
 void fn_802DA30C(void *arg0){
@@ -8913,14 +8913,12 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
 #pragma opt_lifetimes on
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 hi, k10, k9, k8; u16 off, len;
+ u8 k10, k9, k8;
  if(p==NULL && (p=fn_802D5BC0(2))==NULL) return 0;
- len=5; off=0;
- p->len=len;
+ p->len=5;
  k8=4; k9=8; k10=2;
- p->offset=off;
- hi=a>>8;
- p->data[0]=k8; p->data[1]=k9; p->data[2]=k10; p->data[3]=a; p->data[4]=hi;
+ p->offset=0;
+ p->data[0]=k8; p->data[1]=k9; p->data[2]=k10; p->data[3]=a; p->data[4]=a>>8;
  fn_802E96E8(p);return 1;
 }
 
@@ -17749,7 +17747,8 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  void fn_802D8780(void *,const void *);
  s32 fn_802F19A4(s32,void *);
  extern u8 lbl_8041FEDC[];
- struct { u8 *p; u8 *length; } out;
+ struct { u8 *p; } out;
+ u8 *length;
  u8 more=0;
  u16 query[146];
  u32 handles[20];
@@ -17767,7 +17766,7 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  for(count=0;count<max;) {
   record=fn_802FE504((s32)record,query);
   if(!record)break;
-  handles[count++]=*record;
+  {u32 value=*record; u16 slot=count++; handles[slot]=value;}
  }
  if(*p) {
   if(*p++!=2){fn_80302124(arg0,arg1,5,0);return;}
@@ -17787,15 +17786,15 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  M2C_FIELD(buffer,u16*,4)=9;
  out.p=start;
  *out.p++=3;*out.p++=arg1>>8;*out.p++=arg1;
- out.length=out.p;out.p+=2;
+ length=out.p;out.p+=2;
  *out.p++=count>>8;*out.p++=count;
  *out.p++=n>>8;*out.p++=n;
- for(i=index;i<index+n;i++) {
+ for(i=index;index+n>i;++i) {
   *out.p++=handles[i]>>24;*out.p++=handles[i]>>16;*out.p++=handles[i]>>8;*out.p++=handles[i];
  }
  if(more) {*out.p++=2;*out.p++=M2C_FIELD(arg0,u16*,0x476)>>8;*out.p++=M2C_FIELD(arg0,u16*,0x476);}
  else {*out.p++=0;}
- {u16 size=out.p-out.length-2;out.length[0]=size>>8;out.length[1]=size;}
+ {u16 size=out.p-length-2;length[0]=size>>8;length[1]=size;}
  M2C_FIELD(buffer,u16*,2)=out.p-start;
  fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 }
@@ -17935,7 +17934,7 @@ u8 *record,*attr;
 s32 full=0;
 u8 *start,*p;
 u16 size,remaining,recordSize,offset;
-s32 available,length;
+s32 available,length; u32 pdu, high;
 p=fn_80302260(input,limit,&uuids.count);
 if(!p || !uuids.count){fn_80302124(arg0,id,3,0);return;}
 maximum=(p[0]<<8)+p[1];
@@ -17978,15 +17977,16 @@ attr=fn_802D5BC0(2);
 if(!attr){if(lbl_804DCBA0[0x4630]>=1)fn_802D8780((void*)0xA0000,lbl_8041FEDC);return;}
 out=attr+0x11;
 M2C_FIELD(attr,u16*,4)=9;
+pdu=7; high=id>>8;
 range=out+3;
-out[0]=7;out[1]=id>>8;out[2]=id;
+out[0]=pdu;out[1]=high;out[2]=id;
 lengthField=range;
 if(M2C_FIELD(arg0,u16*,0x24)<=maximum)maximum=M2C_FIELD(arg0,u16*,0x24);
 range[2]=maximum>>8;range[3]=maximum;range+=4;
 memcpy(range,(u8*)arg0+M2C_FIELD(arg0,u16*,0x476)+0x26,maximum);
 range+=maximum;
-remaining=M2C_FIELD(arg0,u16*,0x24)-maximum;
 offset=M2C_FIELD(arg0,u16*,0x476);
+remaining=M2C_FIELD(arg0,u16*,0x24)-maximum;
 M2C_FIELD(arg0,u16*,0x24)=remaining;
 M2C_FIELD(arg0,u16*,0x476)=offset+maximum;
 if(remaining){range[0]=2;range[1]=M2C_FIELD(arg0,u16*,0x476)>>8;range[2]=M2C_FIELD(arg0,u16*,0x476);range+=3;}
