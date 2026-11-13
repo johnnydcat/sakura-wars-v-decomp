@@ -1,12 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma auto_inline on
-static inline void bte_set_state_802F9D34(u8 *obj, u8 state) {
-    obj[0x6c] = state;
-}
-#pragma pop
 
 
 
@@ -8685,9 +8678,11 @@ u8 fn_802EC2E8(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  BteCommandHeader *p=fn_802D5BC0(2);
+ u16 len=5;
+ u16 offset=0;
  if(!p)return 0;
- p->len=5;
- p->offset=0;
+ p->len=len;
+ p->offset=offset;
  p->data[0]=27;
  p->data[1]=4;
  p->data[2]=2;
@@ -14491,26 +14486,29 @@ void fn_802FBA98(void *,s32);
 void fn_802FB924(void *,s32);
 void fn_802F7F64(u32);
 s32 fn_802F185C(u16);
+u8 state;
 if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void *)0x90003,lbl_8041F388,arg1);
 switch(arg1){
-case 8:case 5:
+case 5:case 8:
 fn_802FD120(obj,3);
-M2C_FIELD(obj,u8 *,0x6c)=6;
+state=6;
+obj[0x6c]=state;
 fn_802FBA98((void *)obj,0);
-return;
+break;
 case 14:
-M2C_FIELD(obj,u8 *,0x6c)=0;
+state=0;
+obj[0x6c]=state;
 fn_802F7F64((u32)obj);
-return;
+break;
 case 3:
 fn_802FB924((void *)obj,0);
 if(M2C_FIELD(obj,u8 *,0x6d))fn_802F185C(M2C_FIELD(obj,u16 *,0x68));
 fn_802F7F64((u32)obj);
-return;
+break;
 case 4:case 6:case 7:case 9:case 10:case 11:case 12:case 13:
 default:
 if(lbl_804DC788[0x414]>=4U)fn_802D87C0((void *)0x90003,lbl_8041F238,arg1,M2C_FIELD(obj,u8 *,0x6c));
-return;
+break;
 }
 }
 
