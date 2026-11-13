@@ -8513,6 +8513,7 @@ void fn_803121E0(void) {
 }
 
 void fn_80312380(u32 arg0, u32 arg1) {
+    extern GXDataPointer __GXData;
     switch (arg0) {
     case 0: {
         void *gx = __GXData;
