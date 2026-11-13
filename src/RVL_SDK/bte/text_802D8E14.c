@@ -8628,16 +8628,19 @@ s32 fn_802EBFD8(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteC
 #pragma push
 #pragma opt_lifetimes off
 #pragma scheduling 604
-#pragma dont_inline off
 s32 fn_802EC068(u16 a) {
     void *fn_802D5BC0(s32); void fn_802E96E8(void*);
-    BteCommandHeader *p = fn_802D5BC0(2);
+    u8 *p = fn_802D5BC0(2);
     if(!p) return 0;
-    BteSetHdr802E(p, 5, 0);
-    p->data[0]=0x11; p->data[1]=4; p->data[2]=2; p->data[3]=a; p->data[4]=a>>8;
+    *(u16 *)(p + 2) = 5;
+    *(u16 *)(p + 4) = 0;
+    p[8] = 0x11;
+    p[9] = 4;
+    p[10] = 2;
+    p[11] = a;
+    p[12] = a >> 8;
     fn_802E96E8(p); return 1;
 }
-#pragma dont_inline reset
 #pragma scheduling reset
 #pragma pop
 
@@ -8710,16 +8713,14 @@ u8 fn_802EC2E8(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  BteCommandHeader *p=fn_802D5BC0(2);
- u16 len=5;
- u16 offset=0;
  if(!p)return 0;
- p->len=len;
- p->offset=offset;
- p->data[0]=27;
- p->data[1]=4;
- p->data[2]=2;
- p->data[3]=arg0;
- p->data[4]=arg0>>8;
+ ((u16*)p)[1]=5;
+ ((u16*)p)[2]=0;
+ ((u8*)p)[8]=27;
+ ((u8*)p)[9]=4;
+ ((u8*)p)[10]=2;
+ ((u8*)p)[11]=arg0;
+ ((u8*)p)[12]=arg0>>8;
  fn_802E96E8(p);
  return 1;
 }
@@ -9297,7 +9298,8 @@ s32 fn_802ED2AC(u8 b) {
 #pragma pop
 #pragma push
 #pragma optimization_level 4
-#pragma scheduling 7450
+#pragma scheduling 604
+#pragma opt_store_scheduling off
 s32 fn_802ED320(s32 arg0) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
