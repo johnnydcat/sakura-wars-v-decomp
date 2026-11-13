@@ -689,7 +689,6 @@ static inline f32 SwapF32_8004B150(f32 *p) {
  u=SwapU32p_8004747C(&v.value);
  return *(f32 *)&u;
 }
-typedef struct { f32 x, y, z; u32 raw0; u32 len; u32 mode; } TrackPt_80041ED8;
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
@@ -13666,12 +13665,14 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     extern f32 lbl_80570FC8;
+    s32 zero;
     void *p;
     f32 f;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    zero = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = zero;
     f = lbl_80570FC8;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
@@ -13681,7 +13682,7 @@ s32 arg3;
     M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
     M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
     M2C_FIELD(arg0, f32 *, 0x18) = f;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = zero;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
     return arg0;
@@ -14076,9 +14077,7 @@ f32 fn_800233F0(s32 arg0) {
 #pragma auto_inline off
 #pragma cplusplus on
 #pragma scheduling 750
-#pragma push
-#pragma opt_propagation off
-#pragma scheduling 602
+#pragma scheduling smart
 extern "C" f32 fn_80023428(void) {
     f32 fn_80381588(u8);
     extern const u8 lbl_803B7918[256];
@@ -14086,10 +14085,11 @@ extern "C" f32 fn_80023428(void) {
     extern const f32 lbl_80570FDC;
     u8 i;
 
-    i = ++lbl_8056FDC0;
+    i = lbl_8056FDC0 + 1;
+    lbl_8056FDC0 = i;
     return lbl_80570FDC * fn_80381588(lbl_803B7918[i]);
 }
-#pragma pop
+#pragma scheduling reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
