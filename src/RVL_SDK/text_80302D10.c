@@ -9635,7 +9635,7 @@ void fn_803140C0(u32 arg0) {
 #pragma push
 #pragma opt_propagation off
 u32 fn_803140F0(f32 farg0) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     extern const f32 lbl_80575418;
     u32 fn_802158B4(f32);
     u32 reg;
