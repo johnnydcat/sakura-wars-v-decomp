@@ -941,12 +941,15 @@ void fn_803394E0(s32 arg0) {
 
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma opt_store_scheduling off
 void fn_80339510(void *arg0) {
  extern s8 lbl_804E7428[16];
  extern s8 lbl_804E7438[96];
  s32 v = lbl_804E7438[(s32)arg0];
  if (v >= 0) { lbl_804E7438[(s32)arg0] = lbl_804E7428[v] = -1; }
 }
+#pragma pop
 
 M2C_UNK fn_80339540(void *arg0) {
     extern void *lbl_804E7AE8[];
@@ -979,9 +982,9 @@ M2C_UNK fn_80339540(void *arg0) {
 }
 
 #pragma opt_common_subs off
-void fn_803395D0(void) {
 #pragma push
-#pragma opt_common_subs off
+#pragma optimization_level 3
+void fn_803395D0(void) {
     s32 fn_8035A570(void);
     extern void *lbl_804E7AE8[];
     AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
@@ -995,8 +998,9 @@ void fn_803395D0(void) {
         table->unk0 = 0;
         table->unk4C8 = 1;
     }
-#pragma pop
 }
+#pragma optimization_level reset
+#pragma pop
 
 #pragma pop
 
