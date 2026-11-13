@@ -1,6 +1,6 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
-typedef struct AudioMixWorkE2F0 { f32 v[6]; f32 y,x; struct { s32 type; u8 a,b; } mode; f32 sendOut[4],send[4]; } AudioMixWorkE2F0;
+
 
 
 typedef struct InterruptState802ACF70 { s32 level; } InterruptState802ACF70;
@@ -1709,8 +1709,7 @@ void fn_802AE150(void *arg0, f32 *arg1, f32 *arg2, f32 farg0, f32 farg1) {
 void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     M2C_UNK fn_802939F0();
     s32 fn_80294240();
-    f32 sendOut[4];
-    f32 send[4];
+    struct { f32 out[4]; f32 in[4]; } sends;
     struct { s32 type; u8 a; u8 b; } mode;
     f32 y;
     f32 x;
@@ -1743,9 +1742,9 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     a3 = gain * (g3 > lbl_80575180 ? lbl_80575180 : (g3 < lbl_80575184 ? lbl_80575184 : g3));
     for (i = 0; i < 4; i++) {
         if (flags & (2 << i)) {
-            send[i] = M2C_FIELD(arg0, f32 *, 0xD4 + i * 4);
+            sends.in[i] = M2C_FIELD(arg0, f32 *, 0xD4 + i * 4);
         } else {
-            send[i] = lbl_80575184;
+            sends.in[i] = lbl_80575184;
         }
     }
     mode.type = 0;
@@ -1823,7 +1822,7 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     }
     case 2: {
         f32 leftFront, rightFront, leftRear, rightRear;
-        leftFront=L*front;rightFront=R*front;leftRear=L*rear;rightRear=R*rear;
+        leftRear=L*rear;rightRear=R*rear;leftFront=L*front;rightFront=R*front;
         l0 = a0 * leftFront; r0 = a0 * rightFront; v[5] = a0 * leftRear; v[2] = a0 * rightRear;
         l1 = a1 * leftFront; r1 = a1 * rightFront; v[4] = a1 * leftRear; v[1] = a1 * rightRear;
         l2 = a2 * leftFront; r2 = a2 * rightFront; v[3] = a2 * leftRear; v[0] = a2 * rightRear;
@@ -1831,7 +1830,7 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     }
     }
     for (i = 0; i < 4; i++) {
-        sendOut[i] = center * send[i];
+        sends.out[i] = center * sends.in[i];
     }
     ((u16 *) arg3)[0] = VolToU16(l0);
     ((u16 *) arg3)[1] = VolToU16(r0);
@@ -1845,13 +1844,13 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     ((u16 *) arg3)[9] = VolToU16(v[2]);
     ((u16 *) arg3)[10] = VolToU16(v[1]);
     ((u16 *) arg3)[11] = VolToU16(v[0]);
-    ((u16 *) arg4)[0] = VolToU16(sendOut[0]);
+    ((u16 *) arg4)[0] = VolToU16(sends.out[0]);
     ((u16 *) arg4)[1] = 0;
-    ((u16 *) arg4)[2] = VolToU16(sendOut[1]);
+    ((u16 *) arg4)[2] = VolToU16(sends.out[1]);
     ((u16 *) arg4)[3] = 0;
-    ((u16 *) arg4)[4] = VolToU16(sendOut[2]);
+    ((u16 *) arg4)[4] = VolToU16(sends.out[2]);
     ((u16 *) arg4)[5] = 0;
-    ((u16 *) arg4)[6] = VolToU16(sendOut[3]);
+    ((u16 *) arg4)[6] = VolToU16(sends.out[3]);
     ((u16 *) arg4)[7] = 0;
 }
 #pragma opt_lifetimes reset
