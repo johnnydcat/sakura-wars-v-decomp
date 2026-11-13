@@ -377,73 +377,156 @@ static inline void SetEightPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *
 
 
 #pragma push
-#pragma sdata2_threshold 0
 #pragma push
 #pragma opt_propagation on
-extern "C" void fn_8032D680(void *arg0, const Vec2f8032 *arg1, void *arg2, const Rect8032 *arg3, u8 arg4) {
-    s32 fn_80325490(void *, u8);
-    void fn_80325540(s32, u8);
-    void fn_80325B90(void *, void *, u8, s32, void *, u8);
-    extern const f32 lbl_803D84B8[];
-    f32 uv[4][2];
-    s32 colors[4];
-    s32 ret;
-    void *colorData;
-    void *self = arg0;
-
-    ret = M2C_FIELD(arg2, Sub8032D570 **, 4)->v0C(fn_80325490(0, arg4), arg4);
-    fn_80325540(ret, 1);
-    const Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 4), 0);
-    Vec2f8032 pos;
-    f32 size[2];
-    Vec2f8032 scale0, nextPos1, scale1, nextPos2, scale2, nextPos3, scale3;
-    colors[0] = -1; colors[1] = -1; colors[2] = -1; colors[3] = -1;
-    size[0] = lbl_803D84B8[0];
-    size[1] = lbl_803D84B8[0];
-
-    pos = *arg1;
-    size[0] = M2C_FIELD(self, f32 *, 0x4C) - arg3->x1;
-    size[1] = arg3->y0;
-    { extern u8 lbl_80424138[]; u8 *T=lbl_80424138+0*10; scale0.x=tex.x; scale0.y=tex.y; f32 *v=&scale0.x; struct {s32 value;} axis1,axis2; axis1.value=T[9]; axis2.value=T[8];
-uv[0][axis2.value]=uv[2][axis2.value]=T[0+axis2.value];
-uv[0][axis1.value]=uv[1][axis1.value]=T[0+axis1.value];
-uv[3][axis2.value]=uv[1][axis2.value]=T[0+axis2.value]+size[0]/((f32)(T[2+axis2.value]-T[0+axis2.value])*v[axis2.value]);
-uv[3][axis1.value]=uv[2][axis1.value]=T[0+axis1.value]+size[1]/((f32)(T[4+axis1.value]-T[0+axis1.value])*v[axis1.value]); }
-    colorData = ret ? colors : 0;
-    fn_80325B90(&pos, size, 1, (s32)uv[0], colorData, arg4);
-
-    { nextPos1.x = arg1->x + M2C_FIELD(self, f32 *, 0x4C) - arg3->x1; nextPos1.y =  arg1->y; pos = nextPos1;
+extern "C" void fn_8032D680(void *arg0, const Vec2f8032 *arg1, void *arg2, const Rect8032 *arg3, u8 arg4)
+{
+  s32 fn_80325490(void *, u8);
+  void fn_80325540(s32, u8);
+  void fn_80325B90(void *, void *, u8, s32, void *, u8);
+  extern const f32 lbl_803D84B8[];
+  f32 uv[4][2];
+  u8 new_var;
+  s32 colors[4];
+  s32 ret;
+  void *colorData;
+  void *self = arg0;
+  f32 ty;
+  f32 tx;
+  ret = (M2C_FIELD(arg2, Sub8032D570 **, 4))->v0C(fn_80325490(0, arg4), arg4);
+  fn_80325540(ret, 1);
+  const Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 4), 0);
+  Vec2f8032 pos;
+  f32 size[2];
+  Vec2f8032 scale0;
+  Vec2f8032 nextPos1;
+  Vec2f8032 scale1;
+  Vec2f8032 nextPos2;
+  Vec2f8032 scale2;
+  Vec2f8032 nextPos3;
+  Vec2f8032 scale3;
+  colors[0] = -1;
+  colors[1] = -1;
+  colors[2] = -1;
+  if (!arg1)
+  {
+  }
+  colors[3] = -1;
+  size[0] = lbl_803D84B8[0];
+  size[1] = lbl_803D84B8[0];
+  pos = *arg1;
+  ty = tex.y;
+  tx = tex.x;
+  size[0] = (M2C_FIELD(self, f32 *, 0x4C)) - arg3->x1;
+  size[1] = arg3->y0;
+  scale0.x = tx;
+  scale0.y = ty;
+  {
+    extern u8 lbl_80424138[];
+    u8 *T = lbl_80424138 + (0 * 10);
+    f32 *v = &scale0.x;
+    struct _PermuterAnon1
+    {
+      s32 value;
+    } axis1;
+    struct _PermuterAnon1 axis2;
+    axis1.value = T[9];
+    axis2.value = T[8];
+    uv[0][axis2.value] = (uv[2][axis2.value] = T[0 + axis2.value]);
+    uv[0][axis1.value] = (uv[1][axis1.value] = T[0 + axis1.value]);
+    uv[3][axis2.value] = (uv[1][axis2.value] = T[0 + axis2.value] + (size[0] / (v[axis2.value] * ((f32) (T[2 + axis2.value] - T[0 + axis2.value])))));
+    uv[3][axis1.value] = (uv[2][axis1.value] = T[0 + axis1.value] + (size[1] / (v[axis1.value] * ((f32) (T[4 + axis1.value] - T[0 + axis1.value])))));
+  }
+  colorData = (ret) ? (colors) : (0);
+  fn_80325B90(&pos, size, 1, (s32) uv[0], colorData, arg4);
+  {
+    ty = tex.y;
+    tx = tex.x;
+    nextPos1.x = (arg1->x + (M2C_FIELD(self, f32 *, 0x4C))) - arg3->x1;
+    nextPos1.y = arg1->y;
+    pos = nextPos1;
     size[0] = arg3->x1;
-    size[1] = M2C_FIELD(self, f32 *, 0x50) - arg3->y1;
-    { extern u8 lbl_80424138[]; u8 *T=lbl_80424138+1*10; scale1.x=tex.x; scale1.y=tex.y; f32 *v=&scale1.x; struct {s32 value;} axis1,axis2; axis1.value=T[9]; axis2.value=T[8];
-uv[1][axis2.value]=uv[3][axis2.value]=T[2+axis2.value];
-uv[1][axis1.value]=uv[0][axis1.value]=T[2+axis1.value];
-uv[2][axis2.value]=uv[0][axis2.value]=T[2+axis2.value]+size[0]/(v[axis2.value]*(f32)(T[0+axis2.value]-T[2+axis2.value]));
-uv[2][axis1.value]=uv[3][axis1.value]=T[2+axis1.value]+size[1]/(v[axis1.value]*(f32)(T[6+axis1.value]-T[2+axis1.value])); }
-    colorData = ret ? colors : 0;
-    fn_80325B90(&pos, size, 1, (s32)uv[0], colorData, arg4); }
-
-    { nextPos2.x = arg1->x + arg3->x0; nextPos2.y =  arg1->y + M2C_FIELD(self, f32 *, 0x50) - arg3->y1; pos = nextPos2;
-    size[0] = M2C_FIELD(self, f32 *, 0x4C) - arg3->x0;
+    size[1] = (M2C_FIELD(self, f32 *, 0x50)) - arg3->y1;
+    scale1.x = tx;
+    scale1.y = ty;
+    {
+      extern u8 lbl_80424138[];
+      u8 *T = lbl_80424138 + (1 * 10);
+      f32 *v = &scale1.x;
+      struct _PermuterAnon2
+      {
+        s32 value;
+      } axis1;
+      struct _PermuterAnon2 axis2;
+      axis1.value = T[9];
+      axis2.value = T[8];
+      uv[1][axis2.value] = (uv[3][axis2.value] = T[2 + axis2.value]);
+      uv[1][axis1.value] = (uv[0][axis1.value] = T[2 + axis1.value]);
+      new_var = T[6 + axis1.value];
+      uv[2][axis2.value] = (uv[0][axis2.value] = T[2 + axis2.value] + (size[0] / (((f32) (T[0 + axis2.value] - T[2 + axis2.value])) * v[axis2.value])));
+      uv[2][axis1.value] = (uv[3][axis1.value] = T[2 + axis1.value] + (size[1] / (((f32) (new_var - T[2 + axis1.value])) * v[axis1.value])));
+    }
+    colorData = (ret) ? (colors) : (0);
+    fn_80325B90(&pos, size, 1, (s32) uv[0], colorData, arg4);
+  }
+  {
+    ty = tex.y;
+    tx = tex.x;
+    nextPos2.x = arg1->x + arg3->x0;
+    nextPos2.y = (arg1->y + (M2C_FIELD(self, f32 *, 0x50))) - arg3->y1;
+    pos = nextPos2;
+    size[0] = (M2C_FIELD(self, f32 *, 0x4C)) - arg3->x0;
     size[1] = arg3->y1;
-    { extern u8 lbl_80424138[]; u8 *T=lbl_80424138+4*10; scale2.x=tex.x; scale2.y=tex.y; f32 *v=&scale2.x; struct {s32 value;} axis1,axis2; axis1.value=T[9]; axis2.value=T[8];
-uv[3][axis2.value]=uv[1][axis2.value]=T[6+axis2.value];
-uv[3][axis1.value]=uv[2][axis1.value]=T[6+axis1.value];
-uv[0][axis2.value]=uv[2][axis2.value]=T[6+axis2.value]+size[0]/(v[axis2.value]*(f32)(T[4+axis2.value]-T[6+axis2.value]));
-uv[0][axis1.value]=uv[1][axis1.value]=T[6+axis1.value]+size[1]/(v[axis1.value]*(f32)(T[2+axis1.value]-T[6+axis1.value])); }
-    colorData = ret ? colors : 0;
-    fn_80325B90(&pos, size, 1, (s32)uv[0], colorData, arg4); }
-
-    { nextPos3.x = arg1->x; nextPos3.y =  arg1->y + arg3->y0; pos = nextPos3;
+    scale2.x = tx;
+    scale2.y = ty;
+    {
+      extern u8 lbl_80424138[];
+      u8 *T = lbl_80424138 + (4 * 10);
+      f32 *v = &scale2.x;
+      struct _PermuterAnon3
+      {
+        s32 value;
+      } axis1;
+      struct _PermuterAnon3 axis2;
+      axis1.value = T[9];
+      axis2.value = T[8];
+      uv[3][axis2.value] = (uv[1][axis2.value] = T[6 + axis2.value]);
+      uv[3][axis1.value] = (uv[2][axis1.value] = T[6 + axis1.value]);
+      uv[0][axis2.value] = (uv[2][axis2.value] = T[6 + axis2.value] + (size[0] / (((f32) (T[4 + axis2.value] - T[6 + axis2.value])) * v[axis2.value])));
+      uv[0][axis1.value] = (uv[1][axis1.value] = T[6 + axis1.value] + (size[1] / (((f32) (T[2 + axis1.value] - T[6 + axis1.value])) * v[axis1.value])));
+    }
+    colorData = (ret) ? (colors) : (0);
+    fn_80325B90(&pos, size, 1, (s32) uv[0], colorData, arg4);
+  }
+  {
+    ty = tex.y;
+    tx = tex.x;
+    nextPos3.x = arg1->x;
+    nextPos3.y = arg1->y + arg3->y0;
+    pos = nextPos3;
     size[0] = arg3->x0;
-    size[1] = M2C_FIELD(self, f32 *, 0x50) - arg3->y0;
-    { extern u8 lbl_80424138[]; u8 *T=lbl_80424138+2*10; scale3.x=tex.x; scale3.y=tex.y; f32 *v=&scale3.x; struct {s32 value;} axis1,axis2; axis1.value=T[9]; axis2.value=T[8];
-uv[2][axis2.value]=uv[0][axis2.value]=T[4+axis2.value];
-uv[2][axis1.value]=uv[3][axis1.value]=T[4+axis1.value];
-uv[1][axis2.value]=uv[3][axis2.value]=T[4+axis2.value]+size[0]/(v[axis2.value]*(f32)(T[6+axis2.value]-T[4+axis2.value]));
-uv[1][axis1.value]=uv[0][axis1.value]=T[4+axis1.value]+size[1]/(v[axis1.value]*(f32)(T[0+axis1.value]-T[4+axis1.value])); }
-    colorData = ret ? colors : 0;
-    fn_80325B90(&pos, size, 1, (s32)uv[0], colorData, arg4); }
+    size[1] = (M2C_FIELD(self, f32 *, 0x50)) - arg3->y0;
+    scale3.x = tx;
+    scale3.y = ty;
+    {
+      extern u8 lbl_80424138[];
+      u8 *T = lbl_80424138 + (2 * 10);
+      f32 *v = &scale3.x;
+      struct _PermuterAnon4
+      {
+        s32 value;
+      } axis1;
+      struct _PermuterAnon4 axis2;
+      axis1.value = T[9];
+      axis2.value = T[8];
+      uv[2][axis2.value] = (uv[0][axis2.value] = T[4 + axis2.value]);
+      uv[2][axis1.value] = (uv[3][axis1.value] = T[4 + axis1.value]);
+      uv[1][axis2.value] = (uv[3][axis2.value] = T[4 + axis2.value] + (size[0] / (((f32) (T[6 + axis2.value] - T[4 + axis2.value])) * v[axis2.value])));
+      uv[1][axis1.value] = (uv[0][axis1.value] = T[4 + axis1.value] + (size[1] / (((f32) (T[0 + axis1.value] - T[4 + axis1.value])) * v[axis1.value])));
+    }
+    colorData = (ret) ? (colors) : (0);
+    fn_80325B90(&pos, size, 1, (s32) uv[0], colorData, arg4);
+  }
 }
 #pragma pop
 
