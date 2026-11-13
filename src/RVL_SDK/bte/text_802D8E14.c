@@ -7131,9 +7131,6 @@ void fn_802E8700(void) {
     memset(lbl_804D8ED8 + 0x1954, 0xFF, 6);
     fn_802EBF38(p + 0x27B4);
 }
-#pragma opt_lifetimes reset
-#pragma scheduling reset
-#pragma pop
 #pragma global_optimizer off
 
 #pragma always_inline on
