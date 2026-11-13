@@ -10949,7 +10949,7 @@ void fn_80316170(s32 arg0, u32 *arg1) {
 #pragma push
 #pragma opt_lifetimes off
 void fn_803161D0(s32 arg0, u32 *arg1) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     u32 reg0;
     u32 reg1;
     u32 w0 = arg1[0];
