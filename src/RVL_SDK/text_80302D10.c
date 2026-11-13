@@ -11494,6 +11494,7 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
