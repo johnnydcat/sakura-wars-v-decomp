@@ -1551,6 +1551,10 @@ static inline s32 inline_decrement(volatile s32 *count) {
     --*count;
     return *count;
 }
+static inline void *CriSubBase80251D28(void) {
+    extern u8 lbl_8046E730[];
+    return lbl_8046E730 + 0x10;
+}
 static inline void inline_set_period(volatile s32 *timer, s32 period) {
     timer[1] = period;
 }
@@ -12865,7 +12869,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining[1], n;
+ s32 remaining, n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -12891,9 +12895,9 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- remaining[0]=M2C_FIELD(arg0,s32*,0xC);
+ remaining=M2C_FIELD(arg0,s32*,0xC);
  M2C_FIELD(arg0,s32*,0x10)+=arg2;
- M2C_FIELD(arg0,s32*,0xC)=remaining[0]-M2C_FIELD(arg3,s32*,4);
+ M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -16266,8 +16270,7 @@ void fn_80249608(void) {
  extern volatile s32 lbl_80462198[];
  extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
  M2C_UNK fn_803546C0(s32,s32); M2C_UNK fn_803540A0(volatile void *); void OSCancelThread(void *); s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
- volatile s32 *p=lbl_80462198;
- s32 *cfg;
+ s32 *p=(s32 *)lbl_80462198;
  s32 enabled;
  if(--p[1]==0) {
  p[0x9E8/4]=0; fn_803546C0((s32)p+0x398,1);
@@ -16276,8 +16279,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  fn_803540A0((u8 *)p+0x78);
  while(p[0x9D4/4]==0) fn_803540A0((u8 *)p+0x78);
- cfg=(s32 *)((u8 *)p+0x10);
- if(cfg[5]!=0x10) {
+ if(p[0x24/4]!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
@@ -23730,7 +23732,8 @@ void fn_802580C8(void) {
     memset(((Unk802580C8Entry*)table802580C8D), 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8E), 0, 0x28);
     
-((Unk802580C8Entry*)lbl_80471E28)[0].unk8 = ((Unk802580C8Entry*)lbl_80471E28)[0].unk4 = fn_8025ED50;
+((Unk802580C8Entry*)lbl_80471E28)[0].unk4 = fn_8025ED50;
+    ((Unk802580C8Entry*)lbl_80471E28)[0].unk8 = fn_8025ED50;
     ((Unk802580C8Entry*)lbl_80471E28)[0].unkC = fn_8025F704;
     ((Unk802580C8Entry*)table802580C8B)[0].unk4 = fn_8025DFF0;
     ((Unk802580C8Entry*)table802580C8B)[0].unk8 = fn_8025DFF0;
@@ -38490,19 +38493,19 @@ return 0;
 s32 fn_8027DA1C(void *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3) {
 s32 fn_80272BE8(M2C_UNK,M2C_UNK);
 u8 *p;
-s32 handle;
+CriQueueEntry *entries;
 s32 index,next,count,result,wrapped;
 *arg3=0;
 if(arg2->time<0) return 0;
 p=(u8 *)arg0+arg1*0x74;
-handle=M2C_FIELD(p,s32 *,0x13F0);
-if(handle==0) return 0;
+entries=M2C_FIELD(p,CriQueueEntry **,0x13F0);
+if(!entries) return 0;
 if(M2C_FIELD(p,s32 *,0x13F8)==M2C_FIELD(p,s32 *,0x13F4)) {
 *arg3=1; result=-1;
 } else {
 index=M2C_FIELD(p,s32 *,0x13FC);
-((CriQueueEntry *)handle)[index]=*arg2;
 next=index+1;
+entries[index]=*arg2;
 wrapped=next-M2C_FIELD(p,s32 *,0x13F4);
 if(next<M2C_FIELD(p,s32 *,0x13F4)) wrapped=next;
 count=M2C_FIELD(p,s32 *,0x13F8)+1;
