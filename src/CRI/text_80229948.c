@@ -14736,26 +14736,25 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma opt_strength_reduction off
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    struct { HookState *p; } st;
+    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
-    st.p = &lbl_80460E38;
-    if (st.p->unk0 == 0) {
-        memset(st.p->running, 0, 0x20);
-        memset(&st.p->callbacks[0], 0, 8);
-        memset(&st.p->callbacks[1], 0, 8);
-        memset(&st.p->extra[0], 0, 8);
-        memset(&st.p->extra[1], 0, 8);
-        counts.p = st.p->counts;
+    if (state->unk0 == 0) {
+        memset(state->running, 0, 0x20);
+        memset(&state->callbacks[0], 0, 8);
+        memset(&state->callbacks[1], 0, 8);
+        memset(&state->extra[0], 0, 8);
+        memset(&state->extra[1], 0, 8);
+        counts.p = state->counts;
         counts.p[0] = 0;
         counts.p[1] = 0;
         counts.p[2] = 0;
         counts.p[3] = 0;
         counts.p[4] = 0;
         counts.p[5] = 0;
-        st.p->unk3F8 = 0;
+        state->unk3F8 = 0;
     }
-    st.p->unk0++;
+    state->unk0++;
 }
 #pragma pop
 
@@ -22593,54 +22592,17 @@ void fn_80255FE8(s32 arg0) {
     fn_80256028(arg0);
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CriFillEntries56028(s32 *self, s32 mode, s32 *entries, s32 buffer) {
-    M2C_FIELD(self, s32 *, 0xAD4) = mode;
-    entries[0] = buffer;
-    entries[2] = buffer;
-    entries[4] = buffer;
-    entries[6] = buffer;
-    entries[8] = buffer;
-    entries[10] = buffer;
-    entries[1] = 8;
-    entries[3] = 8;
-    entries[5] = 8;
-    entries[7] = 8;
-    entries[9] = 8;
-    entries[11] = 8;
-}
-#pragma pop
-
 #pragma global_optimizer on
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
 void fn_80256028(s32 arg0) {
-    s32 mode;
     struct { s32 *p; } entries;
     s32 buffer;
 
-    mode = 4;
     entries.p = (s32 *)(arg0 + 0xAD8);
     buffer = arg0 + 0x380;
-    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
-        mode = -1;
-    }
-    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    entries.p[0] = buffer;
-    entries.p[2] = buffer;
-    entries.p[4] = buffer;
-    entries.p[6] = buffer;
-    entries.p[8] = buffer;
-    entries.p[10] = buffer;
-    entries.p[1] = 8;
-    entries.p[3] = 8;
-    entries.p[5] = 8;
-    entries.p[7] = 8;
-    entries.p[9] = 8;
-    entries.p[11] = 8;
+    CriFillEntries56028((s32 *)arg0, M2C_FIELD(arg0, s32 *, 0xB24) == 0 ? -1 : 4, entries.p, buffer);
 }
 #pragma pop
 #pragma global_optimizer off
@@ -26285,7 +26247,7 @@ void fn_8025DC58(void) {
 }
 #pragma optimization_level reset
 
-#pragma pool_data on
+#pragma opt_strength_reduction off
 s32 *fn_8025DD2C(s32 *arg0) {
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
     s32 **slots = (s32 **)(lbl_80472390 + 0x1654);
@@ -26297,10 +26259,10 @@ s32 *fn_8025DD2C(s32 *arg0) {
     p = arg0 - 0x94; slots[3] = p; fn_802864A0(p, tbl[3], 8);
     p = arg0 - 0x9C; slots[2] = p; fn_802864A0(p, tbl[2], 8);
     p = arg0 - 0xA4; slots[1] = p; fn_802864A0(p, tbl[1], 8);
-    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, tbl[0], 8);
+    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, (s32 *)((u8 *)tbl + 0), 8);
     return arg0 - 0xAC;
 }
-#pragma pool_data reset
+#pragma opt_strength_reduction reset
 void fn_8025DE08(void) {
     extern void fn_8025A3F0();
     extern void fn_8025A8D0();
@@ -30671,8 +30633,7 @@ void fn_802816B4(void *,s32,s32);
 s32 handle=M2C_FIELD(M2C_FIELD(arg0,void**,0x20AC),s32*,0);
 s32 whole,frac,n;
 f32 value;
-if(!handle) return;
-{
+if(handle) {
 if(arg2==0) {arg1=1;arg2=1;}
 if(arg1==arg2) {whole=0;frac=0;}
 else {
