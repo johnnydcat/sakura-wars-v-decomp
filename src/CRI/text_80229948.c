@@ -32187,14 +32187,6 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s64 CriAddCarry70B2C(s32 v, s64 c) {
-    return v + c;
-}
-#pragma pop
-
 #pragma opt_lifetimes off
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
