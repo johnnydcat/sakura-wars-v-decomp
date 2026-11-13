@@ -1225,8 +1225,11 @@ void fn_801FCEF0(void *arg0, f32 arg1, f32 arg2) {
 #pragma push
 void fn_801FD6E0(void *arg0, void *arg1, s8 *arg2) {
     extern const char lbl_803C8D50[];
+    const s8 *name;
+    u8 *ptr;
     u8 *root;
     s32 i;
+    u8 *entry;
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x20000000)) return;
     root = PushStringArg801FD(arg1, arg2);
@@ -1243,12 +1246,12 @@ void fn_801FD6E0(void *arg0, void *arg1, s8 *arg2) {
     PushIntArg801FD(root, M2C_FIELD(arg0, u32 *, 4) & 0xFF00);
     i = 0;
     if (M2C_FIELD(arg0, s32 *, 0xE8) > 0) {
-        const s8 *name = (const s8 *)(lbl_803C8D50 + 0x6D);
-        for (; i < M2C_FIELD(arg0, s32 *, 0xE8); i++) {
-            void *entry = PushStringArg801FD(root, name);
-            PushIntArg801FD(entry, M2C_FIELD((u8 *)arg0 + i * 8, s16 *, 0xEC));
-            PushIntArg801FD(entry, M2C_FIELD((u8 *)arg0 + i * 8, s16 *, 0xEE));
-            PushIntArg801FD(entry, M2C_FIELD((u8 *)arg0 + i * 8, s32 *, 0xF0));
+        name = (const s8 *)(lbl_803C8D50 + 0x6D);
+        for (ptr = (u8 *)arg0; i < M2C_FIELD(arg0, s32 *, 0xE8); ptr += 8, i++) {
+            entry = PushStringArg801FD(root, name);
+            PushIntArg801FD(entry, M2C_FIELD(ptr, s16 *, 0xEC));
+            PushIntArg801FD(entry, M2C_FIELD(ptr, s16 *, 0xEE));
+            PushIntArg801FD(entry, M2C_FIELD(ptr, s32 *, 0xF0));
         }
     }
 }
