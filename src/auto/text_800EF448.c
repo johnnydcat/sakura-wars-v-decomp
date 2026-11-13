@@ -5468,6 +5468,7 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_801BC388(s32);
     void *obj;
     void *mat;
+    void *dst;
     f32 temp_f1;
     s32 index;
 
@@ -5479,10 +5480,15 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
+        dst = M2C_FIELD(arg0, void **, 0x8C);
         mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
-        CopyActor732CFloats(M2C_FIELD(arg0, void **, 0x8C), mat);
+        M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
+        M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
+        M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
+        M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
         obj = M2C_FIELD(arg0, void **, 0x46C);
-        temp_f1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), f32 *, 0x4F0);
+        dst = M2C_FIELD(arg0, void **, 0x8C);
+        temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
         M2C_FIELD(arg0, f32 *, 0xC0) = temp_f1 + M2C_FIELD(obj, f32 *, 0xC0);
         fn_801C8D28(obj);
         fn_801C8D28(arg0);
@@ -8575,7 +8581,6 @@ Vec4f_ED64 dir,out,oldpos;
 f32 x,y,z,w;
 u32 i,index; struct {void **p;} list; void *obj,*table,*entry;
 u8 *d,*c,*b,*a,*base;
-u32 *src;
 f32 rate; u32 v3,v2,v1,v0;
 base=lbl_803BC680;
 fn_803ABC68(arg0);
@@ -8610,15 +8615,13 @@ fn_8036AEF4(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x46c),s32*,0
 rate=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0xed00000)==0xed00000)?lbl_805724D0:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x88)+=rate;
 if(M2C_FIELD(arg0,f32*,0x88)>=fn_8035FA74(M2C_FIELD(c,s32*,4)))M2C_FIELD(arg0,f32*,0x88)=lbl_805724D0;
-v0=M2C_FIELD(base,u32*,0x180);
-src=(u32*)(base+0x180);
-v1=src[1];v2=src[2];v3=src[3];
+v0=M2C_FIELD(base,u32*,0x180);v1=M2C_FIELD(base,u32*,0x184);v2=M2C_FIELD(base,u32*,0x188);v3=M2C_FIELD(base,u32*,0x18c);
 ((u32*)&dir)[0]=v0;((u32*)&dir)[1]=v1;((u32*)&dir)[2]=v2;((u32*)&dir)[3]=v3;
 list.p=(void**)((u8*)lbl_8056FFBC+0xbb4);
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184))fn_8039E750(&dir,M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184),&dir);
 a=base;b=base+0x60;c=base+0xc0;d=base+0x120;
 for(i=0;i<M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);i++){
-oldpos=ActorPositionFC6F0(*list.p);
+ActorPositionFC6F0(*list.p);
 if(dir.v[2]>lbl_805724D4)fn_8039EBFC(&out,a,16);
 else if(dir.v[0]>lbl_805724D8)fn_8039EBFC(&out,b,16);
 else if(dir.v[0]<lbl_805724E0)fn_8039EBFC(&out,c,16);
@@ -9823,6 +9826,7 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     void *p;
     u32 temp;
     u32 temp_a4;
+    f32 z;
 
     obj = fn_800FED50((void *)arg0);
     if (obj != 0) {
@@ -9856,8 +9860,10 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    *(s32 *)(arg0 + 0x4D8) = *(s32 *)(arg0 + 0x4CC) = 0;
-    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
+    z = lbl_80572528;
+    M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4D8) = 0;
+    M2C_FIELD(arg0, f32 *, 0x4DC) = z;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -12722,7 +12728,8 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     u32 a4;
     u32 ac;
     u32 b0;
-#pragma scheduling 7455
+#pragma scheduling 7450
+#pragma peephole off
 
     if (arg1 != 0) {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
@@ -12739,6 +12746,7 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
         M2C_FIELD(arg1, s32 *, 0x3D4) = arg0 + 0x50C;
         fn_801CBE8C(arg1);
     }
+#pragma peephole reset
 }
 #pragma scheduling reset
 #pragma pop
@@ -19049,6 +19057,9 @@ void fn_8010EA5C(void *arg0) {
 #pragma opt_dead_code on
 #pragma peephole on
 s32 fn_8010EA7C(void *arg0, s32 arg1) {
+#pragma opt_dead_code reset
+#pragma peephole reset
+#pragma pop
     s32 fn_801C8284(void *, s32);
 
     switch (arg1) {
@@ -19059,9 +19070,6 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
     default:
         return fn_801C8284(arg0, arg1);
     }
-#pragma opt_dead_code reset
-#pragma peephole reset
-#pragma pop
 }
 #pragma global_optimizer reset
 void fn_8010ED2C(s32 arg0, s32 arg1) {
@@ -27405,7 +27413,7 @@ void *fn_8011EEE8(void *arg0) {
     extern const u8 lbl_803BD190[];
     extern u8 lbl_803FD698[];
     extern const f32 lbl_80572940;
-    const u8 *tbl = (const u8 *)(s32)lbl_803BD190;
+    const u8 *tbl = lbl_803BD190;
 
     fn_8018D934();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FD698;
@@ -27415,7 +27423,7 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = tbl + 0;
+        M2C_FIELD(arg0, const void **, 0x68) = tbl;
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
         M2C_FIELD(arg0, const void **, 0x70) = tbl + 0x38;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
@@ -27909,14 +27917,15 @@ void *fn_8011FCE4(void *arg0) {
 #pragma auto_inline off
 #pragma peephole off
 extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
+#pragma peephole reset
     switch (arg1) {
     case 0x2A:
         M2C_FIELD(arg0, s32 *, 0x48) &= ~0x10;
-        break;
+        return;
     case 0x2B:
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
-        break;
+        return;
     }
 #pragma peephole reset
 #pragma auto_inline reset
@@ -31110,6 +31119,29 @@ extern "C" void fn_801285CC(void *arg0) {
 
 #pragma push
 #pragma pool_data on
+/* Actor placement blob for fn_80128778: tbl0[5] + tbl1[57] + tbl2[1] + tbl3[1]
+   laid out contiguously (0x0, 0x8C, 0x6C8, 0x6E4). */
+const ActorPreset lbl_803BE200[64] = {
+    {1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
+    {2000, 0, 0.0f, 0.0f, 200.0f, 0, 0},
+    {4000, 0, 0.0f, 500.0f, 650.0f, 0, 0},
+    {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
+    {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
+    {1000, 0, 0.0f, 790.0f, 130.0f, 0, 0},
+    {1002, 0, -450.0f, 480.0f, 400.0f, 0, 0},
+    {1003, 0, 400.0f, 420.0f, 360.0f, 0, 0},
+    {1001, 0, 0.0f, 650.0f, 200.0f, 0, 0},
+    {1004, 0, 0.0f, 600.0f, -180.0f, 0, 0x8000},
+    {1008, 0, 0.0f, 790.0f, 130.0f, 0, 0},
+    {1005, 0, 0.0f, 255.0f, 0.0f, 0, 0},
+    {1006, 0, -50.0f, 100.0f, 50.0f, 0, -0xE38},
+    {1007, 0, 0.0f, 365.0f, 250.0f, 0, 0},
+    {1010, 0, -190.0f, 390.0f, 11.0f, 0, -0xAAA},
+    {1009, 0, 190.0f, 390.0f, 11.0f, 0, 0xAAA},
+    {1013, 0, 0.0f, 489.5f, -120.0f, 0, 0x8000},
+    {2000, 0, 0.0f, 170.0f, 8.0f, 0, 0},
+};
+
 void *fn_80128778(void *arg0) {
     static const ActorPreset tbl0[5] = {
         {1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
@@ -31118,6 +31150,9 @@ void *fn_80128778(void *arg0) {
         {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
         {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
     };
+    /* Rows 13 and later, and the whole of tbl2 and tbl3, are still zeros here:
+       read_data only shows the first 512 bytes of this pooled table, so the
+       rest of the original rows are not transcribed yet. */
     static const ActorPreset tbl1[57] = {
         {1000, 0, 0.0f, 790.0f, 130.0f, 0, 0},
         {1002, 0, -450.0f, 480.0f, 400.0f, 0, 0},
@@ -32632,6 +32667,9 @@ void *fn_8012AB4C(void *arg0) {
         {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
         {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
     };
+    /* Rows 13 and later of tbl1, and the whole of tbl2 and tbl3, are still
+       zeros here: read_data only shows the first 512 bytes of this pooled
+       table, so the rest of the original rows are not transcribed yet. */
     static const ActorPreset tbl1[53] = {
         {1002, 1, -30.0f, -30.0f, -10.0f, 0, 0},
         {1003, 1, 80.0f, -40.0f, -45.0f, 0, 0x8000},
@@ -36411,8 +36449,8 @@ void fn_80131268(void *arg0) {
     void *o2, *o1;
     void **slot;
     u32 n;
-    u32 i;
     void *obj;
+    u32 i;
     void *e;
     void *p;
     f32 angle;
