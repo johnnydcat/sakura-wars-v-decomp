@@ -12197,7 +12197,6 @@ s32 fn_8001F110(void *arg0, u32 arg1) {
 #pragma cplusplus on
 extern "C" s32 fn_8001F974(void *, s32, s32, u32, s32);
 extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
-    u32 swapped;
     u32 a, b, c;
     f32 d, e, f, g, h, i, j, k, l, m, n, o, qq, rr;
     u32 s, t;
@@ -12206,6 +12205,7 @@ extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     f32 dd, ee, ff, gg;
     u32 hh, ii, jj, kk, ll, mm, nn;
     u32 index;
+    u32 swapped;
     void *obj;
     u8 *p;
 
@@ -33722,10 +33722,6 @@ void fn_80054440(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 s32 fn_800544A0(void) {
     return 0x263;
-}
-
-static inline u32 ZeroOf800544A8(void) {
-    return 0;
 }
 
 #pragma cplusplus on
