@@ -552,12 +552,6 @@ static inline s32 ActorSubResFDC48(void *owner, s32 id) {
     return 0;
 }
 
-static inline s32 ActorOwnerSubResFDC48(void *self) {
-    void *owner = M2C_FIELD(self, void **, 0x4C);
-    s32 id = M2C_FIELD(self, s32 *, 0x60) + 0x1B;
-    return ActorSubResFDC48(owner, id);
-}
-
 static inline void Actor_SetF0(void *arg0, s32 x) {
     M2C_FIELD(arg0, s32 *, 0xF0) = x;
     M2C_FIELD(arg0, u32 *, 0xA4) |= 0x02000000;
@@ -9318,8 +9312,7 @@ void fn_800FDC48(void *arg0, s32 arg1)
     case 0x2C:
       actors = M2C_FIELD(arg0, void **, 0x4C);
       res = ActorSubResFDC48(actors, (M2C_FIELD(arg0, s32 *, 0x60)) + 0x1B);
-      actors = (void **) (lbl_8056FFBC + 0xBB4);
-      for (i = 0; i < count; actors++, i++)
+      for (actors = (void **) (lbl_8056FFBC + 0xBB4), i = 0; i < count; actors++, i++)
     {
       actor = *actors;
       saved.v[0] = M2C_FIELD(actor, f32 *, 0xBC);
@@ -37316,7 +37309,7 @@ s32 i;
 void *obj, *entry, *data, *effect;
 s32 resource;
 u32 index,mask;
-u32 b0, ac, one;
+u32 b0, ac;
 struct { s32 value; } bit;
 fn_803ABC68(arg0);
 if(M2C_FIELD(arg0,u32*,4)&0x40000000) return;
@@ -37396,12 +37389,11 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),u32*,0xAC)&=~0x200;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x48)=0;
 M2C_FIELD(arg0,s32*,0x4E8)=0; M2C_FIELD(arg0,s32*,0x4CC)=7;
 case 7:
-one=1;
 b0=M2C_FIELD(arg0,u32*,0xB0);
 ac=M2C_FIELD(arg0,u32*,0xAC);
 M2C_FIELD(arg0,u32*,0xB0)=b0|4;
 M2C_FIELD(arg0,u32*,0xAC)=ac|0x200;
-mask=one<<M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94);
+mask=1<<M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94);
 if(!lbl_8056FF6C){index=mask+M2C_FIELD(lbl_8056FF68,u32*,0x24C);if(!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,u32*,0x24C)=index;}
 fn_801C319C(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,s32*,0x88):0);
 M2C_FIELD(lbl_8056FFBC,s32*,8)=0; M2C_FIELD(arg0,s32*,0x4CC)=11;break;
