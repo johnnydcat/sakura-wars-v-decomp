@@ -16705,7 +16705,6 @@ void fn_80029C64(void *arg0) {
     } while (i < 3);
 }
 
-typedef struct { u32 bit31:1; u32 busy:1; u32 rest:30; } Flags80029CDC;
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
