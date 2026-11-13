@@ -16691,8 +16691,7 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
  void *rec;
  u16 n;
  u8 code;
- u32 size;
- u32 packetSize;
+ u16 size;
  u16 total;
  flag=0;
  if(data) {
@@ -16735,11 +16734,10 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
   else out=fn_80301E00(out,0,0);
   if(flag) { memcpy(out,data,(u32)(*(u8*)data+1)); out=out+(*(u8*)data+1); }
   else { *out++=0; }
-  packetSize=(u32)(out-start);
   size=(u32)(out-lenp-2);
   lenp[0]=size>>8;
   lenp[1]=size;
-  M2C_FIELD(buffer,u16*,2)=(u16)packetSize;
+  M2C_FIELD(buffer,u16*,2)=(u16)(out-start);
   fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
   fn_802D8D90((u8*)arg0+8,5,0x1E);
  } else {
