@@ -2395,9 +2395,8 @@ M2C_UNK *fn_802ABE40(void) {
 #pragma cplusplus on
 #pragma dont_inline off
 extern "C" void *memcpy(void *, const void *, u32);
-#pragma global_optimizer off
 extern "C" s32 fn_802A9CC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6) {
- u16 samples[16];
+  u16 samples[16];
 s32 *guard;
  
  const SoundTypeNode *type;
@@ -2430,7 +2429,7 @@ if(guard) fn_80351AB0(*guard); return 0; }
  for(j=0;j<n;j++) {
  if(arg6) samples[i]=lbl_804A2520[arg4*j];
  destOffset=M2C_FIELD(arg0,s32*,0x11C);
-source=(u8*)(arg4*j)+(s32)lbl_804A2520;
+source=&lbl_804A2520[arg4*j];
 destBase=M2C_FIELD((u8*)arg0+i*0x34,void**,0x818);
 dst=(u8*)(destOffset*arg5)+(s32)destBase;
  memcpy(dst,source,arg4); DCFlushRange(dst,arg4); i++;
