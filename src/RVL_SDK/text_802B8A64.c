@@ -1632,17 +1632,18 @@ void fn_802BA380(s16 intr, void *context) {
     void fn_803091B0(void);
     void fn_803091A0(void *, s32);
 
-    union { u8 bytes[0x2C8]; u64 alignment; } exceptionStorage;
+    u8 exceptionContext[0x2C8];
     s16 a, b;
     u16 v;
     u32 reg, mode, level, hct, vct;
     s32 tv;
     u32 cur;
-    u8 *base = (u8 *)lbl_804A65E8;
+    u8 *base;
     s32 i;
     u32 bit;
     s32 *p;
 
+    base = (u8 *)lbl_804A65E8;
     reg = 0;
     v = *(volatile u16 *)0xCC002030;
     if (v & 0x8000) {
@@ -1666,21 +1667,21 @@ void fn_802BA380(s16 intr, void *context) {
     }
     v = *(volatile u16 *)0xCC00203C;
     if ((reg & 4) || (reg & 8)) {
-        OSClearContext(exceptionStorage.bytes);
-        OSSetCurrentContext(exceptionStorage.bytes);
+        OSClearContext(exceptionContext);
+        OSSetCurrentContext(exceptionContext);
         if (lbl_80570268 != 0) {
             VIGetCurrentDisplayPos(&hct, &vct);
             fn_802BC810(hct, vct, &a, &b);
             lbl_80570268(a, b);
         }
-        OSClearContext(exceptionStorage.bytes);
+        OSClearContext(exceptionContext);
         OSSetCurrentContext(context);
         return;
     }
 
     lbl_805702EC = lbl_805702EC + 1;
-    OSClearContext(exceptionStorage.bytes);
-    OSSetCurrentContext(exceptionStorage.bytes);
+    OSClearContext(exceptionContext);
+    OSSetCurrentContext(exceptionContext);
     if (lbl_805702C0 != 0) {
         ((void (*)(u32))lbl_805702C0)(lbl_805702EC);
     }
@@ -1758,11 +1759,11 @@ void fn_802BA380(s16 intr, void *context) {
     }
 
     if (lbl_805702BC != 0) {
-        OSClearContext(exceptionStorage.bytes);
+        OSClearContext(exceptionContext);
         ((void (*)(u32))lbl_805702BC)(lbl_805702EC);
     }
     fn_803545C0(lbl_805702C8);
-    OSClearContext(exceptionStorage.bytes);
+    OSClearContext(exceptionContext);
     OSSetCurrentContext(context);
 
     if (lbl_8057024C == 1) {
@@ -9043,7 +9044,7 @@ fn_802D0CC0();
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_802D0650(s32 arg0) {
  void fn_802D33E0(s32,...);
  void fn_802E1240(void (*)(void));
@@ -9052,26 +9053,29 @@ void fn_802D0650(s32 arg0) {
  void fn_802D0620(void);
  extern u8 lbl_80419158[];
  extern u8 lbl_805703C5,lbl_805703C6;
- BteCfgS_802D0650 *cfg=(BteCfgS_802D0650*)lbl_80419158;
- BteStr13_802D0650 *rec;
+ u8 *base=lbl_80419158;
  u8 msg[0x100];
  s32 n;
  u8 count;
  s32 bytes;
- if((((u8)lbl_805703C6==(u8)lbl_805703C5)&&(arg0!=0))||(arg0==0)) {
-  fn_802D33E0((s32)((u8*)cfg+0x8B0));
+ s32 start=lbl_805703C5;
+ s32 end=lbl_805703C6;
+ if((((u32)end==(u32)start)&&(arg0!=0))||(arg0==0)) {
+  fn_802D33E0((s32)(base+0x8B0));
   fn_802E1240(fn_802D0620);
   return;
  }
  n=0x13;
- if((u8)lbl_805703C6-(u8)lbl_805703C5<0x13) n=(u8)lbl_805703C6-(u8)lbl_805703C5;
+ if(end-start<0x13) n=end-start;
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- rec=&cfg->rec[(u8)lbl_805703C5];
- memcpy(msg+1,rec->s,bytes);
- lbl_805703C5=(u8)((u8)lbl_805703C5+count);
- fn_802D33E0((s32)((u8*)cfg+0x8C0));
+ { struct { u8 *p; } records;
+ records.p=base+0x1A4;
+ memcpy(msg+1,records.p+start*0xD+1,bytes);
+ }
+ lbl_805703C5=(u8)(lbl_805703C5+count);
+ fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
 }
 #pragma pop
