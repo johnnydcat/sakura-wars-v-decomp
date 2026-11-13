@@ -7120,8 +7120,6 @@ void fn_802E85D0(u8 *arg0) {
 #pragma scheduling 604
 #pragma opt_lifetimes off
 void fn_802E8700(void) {
-#pragma scheduling 604
-#pragma opt_lifetimes off
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041C9D8[];
     void fn_802D8780(void *, const void *);
