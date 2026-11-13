@@ -10,12 +10,17 @@ typedef const f32 F32_8057267C;
 typedef const f32 F32_80572680;
 typedef const f32 F32_80572BC8;
 typedef const f32 F32_80572BCC;
-typedef struct Data8012233C {
-    u8 group0[0x70];
-    u8 group1[0x4EC];
-    u8 group2[0x1C];
-    u8 group3[0x1C];
-} Data8012233C;
+/* One row of the actor placement tables pooled in .rodata (0x1C bytes); the
+   tables of fn_8012233C and fn_80128778 are built of these. */
+typedef struct ActorPreset {
+    s32 id;
+    s32 unk04;
+    f32 x;
+    f32 y;
+    f32 z;
+    s32 unk14;
+    s32 unk18;
+} ActorPreset;
 typedef struct Data80128778 {
     u8 r0[5][0x1C];
     u8 r1[0x39][0x1C];
