@@ -11104,17 +11104,22 @@ M2C_FIELD(gx,u16 *,2)=0;
 #pragma dont_inline off
 #pragma always_inline on
 Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
+    void *gx;
     u32 reg;
-    u16 zero = 0;
-    struct GXRef { void *p; } gx;
-    volatile GXWritePipe *pipe = (volatile GXWritePipe *) 0xCC008000;
+    u16 zero;
 
-    reg = __rlwimi(__rlwimi(__rlwimi(__rlwimi(__rlwimi(0xF3000000, arg1, 0, 24, 31), arg4, 8, 16, 23), arg0, 16, 13, 15), arg3, 19, 10, 12), arg2, 22, 8, 9);
-    pipe->byte = 0x61;
-    gx = *(struct GXRef *)&__GXData;
-    pipe->word = reg;
-    M2C_FIELD(gx.p, u16 *, 2) = zero;
+    reg = 0xF3000000;
+    reg = __rlwimi(reg, arg1, 0, 24, 31);
+    reg = __rlwimi(reg, arg4, 8, 16, 23);
+    zero = 0;
+    reg = __rlwimi(reg, arg0, 16, 13, 15);
+    reg = __rlwimi(reg, arg3, 19, 10, 12);
+    reg = __rlwimi(reg, arg2, 22, 8, 9);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    gx = __GXData;
+    *(volatile u32 *) 0xCC008000 = reg;
+    M2C_FIELD(gx, u16 *, 2) = zero;
 }
 #pragma always_inline reset
 #pragma dont_inline reset
@@ -11844,6 +11849,8 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+#pragma push
+#pragma scheduling 750
 void fn_80317280(s32 arg0, s32 arg1) {
  extern GXDataPointer __GXData;
  u32 reg=0;
