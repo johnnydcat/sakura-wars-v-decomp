@@ -14766,7 +14766,7 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma opt_strength_reduction off
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = &lbl_80460E38;
+    HookState *state = (HookState *)(u32)&lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
@@ -14798,8 +14798,8 @@ void fn_80245CF0(void) {
 #pragma opt_lifetimes off
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state;
- s32 *counts;
+ HookState *__restrict state;
+ struct { s32 *p; } counts;
  state=&lbl_80460E38;
  state->unk0--;
  if(state->unk0!=0) return;
@@ -14808,9 +14808,9 @@ void fn_80245DA8(void) {
  memset(&state->callbacks[1],0,8);
  memset(&state->extra[0],0,8);
  memset(&state->extra[1],0,8);
- counts=state->counts;
- counts[0]=0; counts[1]=0; counts[2]=0;
- counts[3]=0; counts[4]=0; counts[5]=0;
+ counts.p=(s32 *)((u8 *)state+0x3C8);
+ counts.p[0]=0; counts.p[1]=0; counts.p[2]=0;
+ counts.p[3]=0; counts.p[4]=0; counts.p[5]=0;
  state->unk3F8=0;
  memset(&state->report,0,8);
 }
@@ -23599,6 +23599,7 @@ static inline s32 fn_80257BE8_inline(void *arg0, s32 arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma inline on
+#pragma peephole off
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
  s32 fn_8025A390(); extern void *lbl_80471E10[];
  s32 *var_r4; HookOwner57B40 owner;
@@ -23606,7 +23607,7 @@ s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
  if(owner.address==0) var_r4=(s32 *)lbl_80471E10;
  else {
  if(fn_8025A390()!=0) {
- ((u32 *)lbl_80471E10)[2]=(0xFF03U<<16)|0x203U;
+ ((u32 *)lbl_80471E10)[2]=(0xFF03U<<16)+0x203U;
  if(lbl_80471E10[0]!=NULL) ((void (*)(void *))lbl_80471E10[0])(lbl_80471E10[1]);
  return 0xFF030203;
  }
@@ -32233,15 +32234,14 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
-#pragma push
-#pragma scheduling 7400
+#pragma scheduling 7450
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
 
     arg1 = arg2;
     return (((s64) carry + arg0) << 32) | arg1;
 }
-#pragma pop
+#pragma scheduling reset
 
 void fn_80270B50(void) {
     extern volatile s32 lbl_804761B0[];
@@ -38544,6 +38544,7 @@ s32 fn_80272BE8(M2C_UNK,M2C_UNK);
 u8 *p;
 CriQueueEntry *entries;
 s32 index,next,count,result,wrapped;
+CriQueueEntry item;
 *arg3=0;
 if(arg2->time<0) return 0;
 p=(u8 *)arg0+arg1*0x74;
@@ -38553,8 +38554,9 @@ if(M2C_FIELD(p,s32 *,0x13F8)==M2C_FIELD(p,s32 *,0x13F4)) {
 *arg3=1; result=-1;
 } else {
 index=M2C_FIELD(p,s32 *,0x13FC);
+item=*arg2;
+entries[index]=item;
 next=index+1;
-entries[index]=*arg2;
 wrapped=next-M2C_FIELD(p,s32 *,0x13F4);
 if(next<M2C_FIELD(p,s32 *,0x13F4)) wrapped=next;
 count=M2C_FIELD(p,s32 *,0x13F8)+1;
