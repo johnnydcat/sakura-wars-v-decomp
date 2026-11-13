@@ -13656,7 +13656,6 @@ s32 fn_80022970(void) {
 
 #pragma push
 #pragma cplusplus off
-#pragma scheduling 604
 Ret80022978 fn_80022978(arg0, arg1, arg2, arg3)
 void *arg0;
 void *arg1;
