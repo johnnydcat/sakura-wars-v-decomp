@@ -6367,9 +6367,12 @@ void fn_800F8CA8(void *arg0) {
 }
 
 #pragma opt_lifetimes on
+#pragma scheduling 750
 void fn_800F8CE0(void *arg0) {
     extern s32 lbl_8056FFBC;
     struct { u32 value; } index;
+    void **list;
+    s32 n;
 
     fn_8018CEA4(arg0);
     if (M2C_FIELD(arg0, u32 *, 0x4) & 0x40000000) {
@@ -6381,17 +6384,14 @@ void fn_800F8CE0(void *arg0) {
     if (M2C_FIELD(arg0, f32 *, 0x64) <= M2C_FIELD(arg0, f32 *, 0x90)) {
         return;
     }
-    {
-        void **list = (void **)(lbl_8056FFBC + 0xBB4);
-        u32 n = ((u32 *)list)[-1];
-        for (index.value = 0; index.value < n; index.value++) {
-            void *elem = list[index.value];
-            u32 *flags = (u32 *)((u8 *)elem + 0xB0);
-            *flags = *flags | 1;
-        }
+    list = (void **)((u8 *)lbl_8056FFBC + 0xBB4);
+    n = ((s32 *)list)[-1];
+    for (index.value = 0; index.value < (u32)n; index.value++) {
+        M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
 }
+#pragma scheduling reset
 #pragma opt_common_subs reset
 #pragma push
 #pragma dont_inline on
@@ -20049,9 +20049,9 @@ extern "C" void fn_8011052C(void *arg0) {
     s32 idx;
     u32 k;
     void *o;
+    void *owner;
     void *e1;
     void *e2;
-    void *owner;
     s32 res;
     u32 index;
     void *table;
@@ -46174,7 +46174,6 @@ extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     extern const u8 lbl_803BF800[];
     s32 base;
     s32 *tail;
-    u8 *vt;
 
     base = (s32) arg1;
     if (arg1 != NULL) {
@@ -46182,18 +46181,13 @@ extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     }
     fn_8019A248(arg0, base);
     fn_8000D868(arg0 + 0x14, 0);
-    tail=(s32 *)(arg0+0x186A54);
-    vt=lbl_80401200;
-    M2C_FIELD(arg0, void **, 0) = vt;
-    M2C_FIELD(arg0, void **, 0x24) = vt + 0x14;
+    tail = (s32 *) (arg0 + 0x186A54);
+    M2C_FIELD(arg0, void **, 0) = lbl_80401200;
+    M2C_FIELD(arg0, void **, 0x24) = lbl_80401200 + 0x14;
     M2C_FIELD(arg0, void **, 0x34) = arg1;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    tail[1] = 0;
-    tail[2] = 0;
-    tail[3] = 0;
-    tail[4] = 0;
-    tail[0] = 0;
+    InitTail80144264(tail);
     fn_8000ECA8((void *) lbl_803BF800);
     return arg0;
 }
