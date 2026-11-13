@@ -588,7 +588,7 @@ void fn_80337BD0(void *);
 extern s8 lbl_804E7428[16];
 ControllerInitState *state=(ControllerInitState*)lbl_804E7428; s32 off; s32 i; u8 *p; s32 j;
 if(fn_8035A570() && state->initialized==0) {
-{ s8 *q=(s8 *)(ControllerInitState *)lbl_804E7428; for(j=0;j<16;j++) *q++=-1; }
+{ s8 (*q)[16]=(s8 (*)[16])state->channels; for(j=0;j<16;j++) (*q)[j]=-1; }
 { s8 *q=state->voices; for(j=0;j<96;j++) *q++=-1; }
 state->entries=state->storage;
 for(i=0,off=0;i<16;i++,off+=0x64) {
@@ -941,12 +941,15 @@ void fn_803394E0(s32 arg0) {
 
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma scheduling off
 void fn_80339510(void *arg0) {
  extern s8 lbl_804E7428[16];
  extern s8 lbl_804E7438[96];
  s32 v = lbl_804E7438[(s32)arg0];
  if (v >= 0) { lbl_804E7438[(s32)arg0] = lbl_804E7428[v] = -1; }
 }
+#pragma pop
 
 M2C_UNK fn_80339540(void *arg0) {
     extern void *lbl_804E7AE8[];
@@ -980,7 +983,8 @@ M2C_UNK fn_80339540(void *arg0) {
 
 #pragma opt_common_subs off
 void fn_803395D0(void) {
-#pragma opt_common_subs on
+#pragma push
+#pragma opt_common_subs off
     s32 fn_8035A570(void);
     extern void *lbl_804E7AE8[];
     AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
@@ -994,6 +998,7 @@ void fn_803395D0(void) {
         table->unk0 = 0;
         table->unk4C8 = 1;
     }
+#pragma pop
 }
 
 #pragma pop
