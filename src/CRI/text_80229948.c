@@ -14795,12 +14795,11 @@ void fn_80245CF0(void) {
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *__restrict state;
+ HookState *state = &lbl_80460E38;
  struct { s32 *p; } counts;
- state=&lbl_80460E38;
  state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
@@ -23600,19 +23599,27 @@ static inline s32 fn_80257BE8_inline(void *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma inline on
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
- s32 fn_8025A390(); extern void *lbl_80471E10[];
- s32 *var_r4; HookOwner57B40 owner;
- owner=*(HookOwner57B40 *)&arg0;
- if(owner.address==0) var_r4=(s32 *)lbl_80471E10;
- else {
- if(fn_8025A390()!=0) {
- ((u32 *)lbl_80471E10)[2]=(0xFF03U<<16)+0x203U;
- if(lbl_80471E10[0]!=NULL) ((void (*)(void *))lbl_80471E10[0])(lbl_80471E10[1]);
- return 0xFF030203;
- }
- var_r4=(s32 *)(owner.address+0xBDC);
- }
- var_r4[0]=(s32)arg1; var_r4[1]=arg2; return 0;
+    s32 fn_8025A390();
+    extern void *lbl_80471E10[];
+    s32 *var_r4;
+    HookOwner57B40 owner;
+    owner = *(HookOwner57B40 *)&arg0;
+
+    if (owner.address == 0) {
+        var_r4 = (s32 *) lbl_80471E10;
+    } else {
+        if (fn_8025A390() != 0) {
+            ((s32 *) lbl_80471E10)[2] = 0xFF030203;
+            if (lbl_80471E10[0] != NULL) {
+                ((void (*)(void *)) lbl_80471E10[0])(lbl_80471E10[1]);
+            }
+            return 0xFF030203;
+        }
+        var_r4 = (s32 *) (owner.address + 0xBDC);
+    }
+    var_r4[0] = (s32) arg1;
+    var_r4[1] = arg2;
+    return 0;
 }
 #pragma pop
 
