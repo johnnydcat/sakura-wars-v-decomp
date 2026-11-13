@@ -856,7 +856,7 @@ static inline void LoadVec3W_800376C4(f32 *dst, f32 *s, f32 w) {
 
 extern const f32 lbl_80571654;
 static inline void SetVecXYWZ_8005E058(f32 *dst, f32 x, f32 y, f32 w, f32 z) {
- dst[0]=x; dst[1]=y; dst[2]=z; dst[3]=w;
+ dst[1]=y; dst[0]=x; dst[2]=z; dst[3]=w;
 }
 
 static inline void SetVec3One_8005E058(f32 *dst, f32 x, f32 y, f32 z) {
