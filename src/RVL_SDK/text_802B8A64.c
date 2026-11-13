@@ -2180,7 +2180,6 @@ static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLin
 }
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_lifetimes on
 void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     extern volatile u32 lbl_80570278;
     extern volatile u32 lbl_8057027C;
@@ -2194,7 +2193,6 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     u64 flags;
     u32 v1, v2, v3, v4;
     u16 *regs;
-    u32 xof;
 
     {
         s32 mode;
@@ -2249,8 +2247,7 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
     lbl_8057027C = (u32)flags;
     lbl_80570278 = (u32)((flags | ((u64)0x10000 << 32)) >> 32);
-    xof = M2C_FIELD(arg0, u8 *, 0x3C) << 8;
-    regs[0xE] = ((big << 12) | (v1 >> 16)) | xof;
+    regs[0xE] = ((big << 12) | (v1 >> 16)) | (M2C_FIELD(arg0, u8 *, 0x3C) << 8);
     flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
     lbl_8057027C = (u32)flags;
     lbl_80570278 = (u32)((flags | ((u64)0x20000 << 32)) >> 32);
