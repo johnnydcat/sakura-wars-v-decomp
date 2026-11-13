@@ -25409,11 +25409,11 @@ void fn_8025A3F0(void *arg0) {
 
 #pragma dont_inline off
 void fn_8025A8D0(void *arg0) {
-u32 *out; u8 *a,*b; s32 stride,i;
-u32 am,bm,a0,b0; struct {u32 value;} b1; u32 a1;
+u32 *out; u8 *a,*b; s32 stride,i; u32 align;
+u32 am,bm,a0,b0,a1; struct {u32 value;} b1;
 a=M2C_FIELD(arg0,u8**,0x24); b=M2C_FIELD(arg0,u8**,0x28);
-out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
-switch((u32)a&3) {
+align=(u32)a&3; out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
+switch(align) {
 case 0: for(i=0;i<8;i++) {
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1.value=*(u32*)(b+4);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1.value);
@@ -39455,6 +39455,7 @@ s32 fn_8027F458(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma push
 #pragma peephole off
+#pragma optimize_for_size on
 s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
     s32 (*func)(s32, s32 *, s32 *);
     s32 temp_r0;
