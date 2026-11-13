@@ -564,13 +564,15 @@ static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
  slot=slots;
- for(i=0;i<32;i+=4,slot+=0x1f4) {
+ i=0;
+ do {
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
   if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
   if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
   if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
   if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
- }
+  i+=4; slot+=0x1f4;
+ } while(i<32);
  return 0;
 }
 extern void (*lbl_80415790[10])(void *,void *,void *);
@@ -5322,8 +5324,6 @@ s32 fn_80230164(s32 arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 rest;
     s32 work;
-f32 factor;
-f64 bias;
 
     base = (arg1 + 0x3F) & ~0x3F;
     rest = arg2 - (base - arg1);
@@ -5392,11 +5392,10 @@ f64 bias;
     fn_80240420(M2C_FIELD(p, void **, 0x94), M2C_FIELD(p, s32 *, 8));
     fn_802371DC();
     M2C_FIELD(p, s32 *, 0x38) = lbl_80453660[0];
-    bias=lbl_803CB468[0]; factor=*(const f32 *)lbl_803CB460;
-u.words[0] = 0x43300000;
+    u.words[0] = 0x43300000;
     M2C_FIELD(p, s16 *, 0x3C) = M2C_FIELD(p, s32 *, 0x24) / 2048;
     u.words[1] = M2C_FIELD(p, s16 *, 0x3C) ^ 0x80000000;
-    M2C_FIELD(p, s16 *, 0x3E) = factor * (u.d - bias);
+    M2C_FIELD(p, s16 *, 0x3E) = *(const f32 *) lbl_803CB460 * (u.d - lbl_803CB468[0]);
     M2C_FIELD(p, s16 *, 0x40) = 0;
     for (i = 0; i < arg0; i++) {
         ((VolTbl *) p)->vol[i] = -0x80;
@@ -6324,7 +6323,8 @@ s32 fn_80231F74(void *arg0, s32 arg1) {
     s32 temp_r29;
     s32 var_r28;
     CriIntFloat80231BE4 ub, ua, uc;
-    f32 ratio;
+    f64 ratio;
+    f64 bias;
     fn_802371E4();
     if (M2C_FIELD(arg0, s8 *, 0x72) == 0) {
         var_r28 = 0;
@@ -6336,15 +6336,16 @@ s32 fn_80231F74(void *arg0, s32 arg1) {
         temp_r29 = lbl_80453658[0];
         lbl_80453658[0] = 0;
         fn_80230F34(arg0, &sp8, &spC);
+        bias = lbl_803CB468[0];
         ua.words[1] = sp8 ^ 0x80000000;
         ua.words[0] = 0x43300000;
         ub.words[1] = spC ^ 0x80000000;
         ub.words[0] = 0x43300000;
-        ratio = (ua.d-lbl_803CB468[0]) / (ub.d-lbl_803CB468[0]);
+        ratio = (ua.d-bias) / (ub.d-bias);
         uc.words[1] = lbl_80453670[0] ^ 0x80000000;
         uc.words[0] = 0x43300000;
         lbl_80453658[0] = temp_r29;
-        M2C_FIELD(arg0, s32 *, 0x9C) = fn_802158B4((f32)(uc.d - lbl_803CB468[0]) * ratio);
+        M2C_FIELD(arg0, s32 *, 0x9C) = fn_802158B4(ratio * (uc.d - bias));
         M2C_FIELD(arg0, s32 *, 0xA0) = lbl_80450E24[0];
     }
     fn_802371E8();
@@ -8941,9 +8942,9 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *lo2 = out + 33;
     f32 *hi2 = out + 63;
     s32 i;
-    f32 total;
- struct {f32 v;} accum;
+    struct {f32 v;} accum;
     struct {f32 v;} result;
+    f32 total;
 
 #define DOT32(a, b) \
     accum.v = a[0]*b[0]; accum.v += a[1]*b[1]; accum.v += a[2]*b[2]; accum.v += a[3]*b[3]; accum.v += a[4]*b[4]; accum.v += a[5]*b[5]; accum.v += a[6]*b[6]; accum.v += a[7]*b[7]; \
@@ -22459,11 +22460,15 @@ s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
     s32 h0, h1, h2, h3, h4, h5;
-    s64 *a = (s64 *) arg0;
-    register s64 *b = (s64 *) ((u8 *) arg0 + 0x88);
+    s64 *a;
+    s64 *b;
     u8 *desc;
     s32 i;
+    CreateFn create;
+    s32 size, flags, handle;
 
+    a = (s64 *) arg0;
+    b = (s64 *) ((u8 *) arg0 + 0x88);
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
@@ -22476,6 +22481,10 @@ s32 fn_802559F8(void *arg0) {
     for (i = 34; i < 51; i++) {
         b[i] = 0;
     }
+    create = M2C_FIELD(arg0, CreateFn *, 0xD3C);
+    size = M2C_FIELD(arg0, s32 *, 0xC8C);
+    flags = M2C_FIELD(arg0, s32 *, 0xD4C);
+    handle = M2C_FIELD(arg0, s32 *, 0xD0C);
     for (i = 51; i < 68; i++) {
         b[i] = 0;
     }
@@ -22489,7 +22498,7 @@ s32 fn_802559F8(void *arg0) {
     M2C_FIELD(desc, s32 *, 0x2C) = M2C_FIELD(arg0, s32 *, 0xD4C);
     M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF0;
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD0C);
-    h0 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
+    h0 = create(arg0, desc);
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD10);
     h1 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD14);
@@ -24100,8 +24109,7 @@ s32 fn_80258B68(void *arg0, void **arg1) {
  return 0;
 }
 
-#pragma global_optimizer off
-#pragma opt_common_subs off
+#pragma opt_propagation off
 s32 fn_80258D30(void *arg0, void **arg1)
 {
   void fn_802449D0(BufRange *, s32, BufRange *, BufRange *);
@@ -24359,8 +24367,7 @@ s32 fn_80258D30(void *arg0, void **arg1)
   (M2C_FIELD((*arg1), void (**)(void *, s32, void *), 0x1C))(arg1, 1, &sp8);
   return 0;
 }
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
+#pragma opt_propagation reset
 
 #pragma global_optimizer reset
 s32 fn_80259190(CriBufferOwner *arg0, void **arg1) {
@@ -25055,7 +25062,6 @@ void fn_8025A3C4(s32 *arg0) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma opt_strength_reduction off
 void fn_8025A3F0(void *arg0) {
     typedef struct { u32 a, b; } Pair;
     u32 *dst;
@@ -48095,6 +48101,8 @@ void fn_802923D8(void *arg0, u8 *dst) {
 
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes reset
+#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 s32 fn_80292438(s8 *arg0, u8 *arg1) {
  u32 strlen(s8 *);
  s32 fn_80291C34(u8 *,s32,u16 *,u16 *,u16 *);
@@ -48103,7 +48111,6 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  s32 hash=0;
  s32 n=strlen(arg0);
  s32 j,i,k;
-
  u32 v;
  u8 hi,lo,mid; u8 *output=arg1;
  for(i=0;i<n;i++) {
@@ -48128,6 +48135,8 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  }
  return 0;
 }
+#pragma opt_lifetimes reset
+#pragma use_lmw_stmw on
 
 #pragma use_lmw_stmw on
 #pragma dont_inline off
