@@ -11,9 +11,10 @@ typedef struct S3 {
 s32 lbl_8040B3C0[25] = {1};
 static u8 lbl_8040B424[0x80] = {1};
 static u8 lbl_8040B4A4[12] = {1};
-static u32 lbl_8040B4B0[3] = {1};
-static u32 lbl_8040B4BC[3] = {1};
-static u32 lbl_8040B4C8[3] = {1};
+static u8 lbl_8040B4B0[12] = {1};
+static u8 lbl_8040B4BC[12] = {1};
+static u8 lbl_8040B4C8[12] = {1};
+
 #pragma optimization_level 2
 #pragma optimization_level 2
 #pragma use_lmw_stmw on
