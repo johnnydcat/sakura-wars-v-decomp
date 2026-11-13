@@ -19,6 +19,10 @@ static Vec3 sSrcA8007F3BC = { 0 };
 static Vec3 sSrcB8007F3BC = { 0 };
 static Vec3 sSrcC8007F3BC = { 0 };
 
+static inline void Vec3Copy8007F3BC(Vec3 *dst, const Vec3 *src) {
+    *dst = *src;
+}
+
 #pragma opt_common_subs on
 void fn_8007F3BC(void) {
     extern const Vec3 lbl_803C9750;
