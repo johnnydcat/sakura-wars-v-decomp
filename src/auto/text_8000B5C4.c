@@ -631,12 +631,6 @@ static inline void SetColor_8002F978(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, s32 *, 0) |= 0x10000000;
 }
 
-static inline void SetPathVec_80041ED8(void *p, f32 y, f32 z, f32 x, f32 w) {
- M2C_FIELD(p,f32*,0)=x;
- M2C_FIELD(p,f32*,4)=y;
- M2C_FIELD(p,f32*,8)=z;
- M2C_FIELD(p,f32*,12)=w;
-}
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 0) = x;
     M2C_FIELD(p, f32 *, 4) = y;
