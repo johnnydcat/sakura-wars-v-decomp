@@ -196,7 +196,7 @@ f32 fn_802AF9B0(s32 *, f32);
 static inline u16 VolToU16(f32 x) {
     u16 r;
 
-    if (x <= lbl_80575184) {
+    if (x <= 0.0f) {
         r = 0;
     } else {
         r = fn_802158B4(lbl_805751B0 * x) < 0xFFFF ? fn_802158B4(lbl_805751B0 * x) : 0xFFFF;
