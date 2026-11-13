@@ -1354,6 +1354,12 @@ void fn_802DA2BC(void *arg0){
 #pragma inline_depth(1)
 #pragma push
 #pragma peephole on
+static inline void BteStartTimerDA30C(u8 *timer, void (*cb)(void)) {
+ void fn_802D92DC(s32,s32,s32);
+ M2C_FIELD(timer,void (**)(void),8)=cb;
+ timer[0x39]=1;
+ fn_802D92DC((s32)timer,0,3000);
+}
 void fn_802DA30C(void *arg0){
  void fn_802DA750(void);
  void fn_802D92DC(s32,s32,s32);
@@ -2540,7 +2546,7 @@ if(arg0[0x1B]) {
 event[6]=fn_802EEC9C(handle,7,arg0[0x1B],0,0,0);
 if(event[6]) { event[6]=8; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
 else *(u16 *)(arg0+0x10)=2;
-} else { arg0[0x1A] = arg0[0x1B] <= 0; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
+} else { arg0[0x1A] = arg0[0x1B] < 1U; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
 arg0[0x19]=0;
 }
 #pragma pop
@@ -8694,16 +8700,14 @@ u8 fn_802EC2E8(u16 arg0) {
 #pragma pop
 #pragma scheduling 7400
 #pragma scheduling 7400
-#pragma scheduling 604
+#pragma scheduling 7450
 u8 fn_802EC364(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  void *p=fn_802D5BC0(2);
- u16 *h;
  if(!p)return 0;
- h=(u16*)((u8*)p+2);
- h[0]=5;
- h[1]=0;
+ M2C_FIELD(p,u16*,2)=5;
+ M2C_FIELD(p,u16*,4)=0;
  M2C_FIELD(p,u8*,8)=29;
  M2C_FIELD(p,u8*,9)=4;
  M2C_FIELD(p,u8*,10)=2;
@@ -8713,6 +8717,7 @@ u8 fn_802EC364(u16 arg0) {
  return 1;
 }
 #pragma scheduling reset
+#pragma dont_inline reset
 #pragma dont_inline reset
 #pragma push
 #pragma scheduling 7450
