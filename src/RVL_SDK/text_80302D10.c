@@ -11834,15 +11834,6 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-#pragma push
-#pragma always_inline on
-static inline void FogReg17280(u32 value, u32 id) {
-    value = __rlwimi(value, id, 24, 0, 7);
-    ((volatile GXWritePipe *) 0xCC008000)->byte = 0x61;
-    ((volatile GXWritePipe *) 0xCC008000)->word = value;
-}
-#pragma pop
-
 void fn_80317280(s32 arg0, s32 arg1) {
  extern GXDataPointer __GXData;
  u32 reg;
