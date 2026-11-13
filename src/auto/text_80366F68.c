@@ -328,8 +328,7 @@ static inline s32 Sound_mode(s32 loop) {
     return mode;
 }
 
-static u8 lbl_8050D480[0xB0];
-static u8 lbl_8050D530[0x2B0];
+static u8 lbl_8050D480[0x360];
 static u8 lbl_8050D7E0[208];
 static u8 lbl_8050D8B0[40];
 static u8 lbl_8050D8D8[32];
