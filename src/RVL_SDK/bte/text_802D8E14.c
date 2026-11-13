@@ -1356,10 +1356,11 @@ void fn_802DA2BC(void *arg0){
 #pragma peephole on
 static inline void BteStartTimerDA30C(u8 *timer, void (*cb)(void)) {
  void fn_802D92DC(s32,s32,s32);
- M2C_FIELD(timer,void (**)(void),8)=cb;
  timer[0x39]=1;
+ M2C_FIELD(timer,void (**)(void),8)=cb;
  fn_802D92DC((s32)timer,0,3000);
 }
+#pragma opt_store_scheduling off
 void fn_802DA30C(void *arg0){
  void fn_802DA750(void);
  void fn_802D92DC(s32,s32,s32);
@@ -1377,6 +1378,7 @@ void fn_802DA30C(void *arg0){
  fn_802D92DC((s32)(timer),0,3000);
  }
 }
+#pragma opt_store_scheduling on
 #pragma pop
 #pragma pop
 void fn_802DA394(void){
@@ -2546,7 +2548,7 @@ if(arg0[0x1B]) {
 event[6]=fn_802EEC9C(handle,7,arg0[0x1B],0,0,0);
 if(event[6]) { event[6]=8; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
 else *(u16 *)(arg0+0x10)=2;
-} else { arg0[0x1A] = arg0[0x1B] < 1U; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
+} else { arg0[0x1A] = !arg0[0x1B]; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
 arg0[0x19]=0;
 }
 #pragma pop
@@ -4024,6 +4026,7 @@ void *fn_802E0C58(void *arg0) {
 #pragma global_optimizer off
 #pragma push
 #pragma scheduling 750
+#pragma opt_common_subs off
 void *fn_802E0CF8(void *arg0) {
 M2C_UNK memset(void*,s32,s32); void *memcpy(void*,const void*,u32);
 u16 fn_802DFC58(void*); void *fn_802E0F58(void); s16 *fn_802E35DC(void*);
