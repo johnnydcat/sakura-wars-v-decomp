@@ -7116,8 +7116,6 @@ void fn_802E85D0(u8 *arg0) {
 #pragma global_optimizer on
 #pragma scheduling 750
 #pragma scheduling 740
-#pragma push
-#pragma opt_lifetimes off
 void fn_802E8700(void) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041C9D8[];
