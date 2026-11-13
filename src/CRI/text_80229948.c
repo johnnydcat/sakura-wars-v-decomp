@@ -1795,8 +1795,8 @@ void fn_80229948(void) {
 #pragma optimization_level 4
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    void fn_8022B988(void);
-    extern S8044E4F0 lbl_8044E4F0;
+         void fn_8022B988();
+     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *const p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
 
     if (--p->count != 0) return;
@@ -16006,7 +16006,7 @@ void fn_80249188(void) {
     extern s32 lbl_80450E24[];
     void (*func)(s32);
     volatile u8 *entry;
-    volatile s32 *counter = lbl_80450E24;
+    s32 *counter = lbl_80450E24;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
