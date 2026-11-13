@@ -2353,7 +2353,7 @@ static inline s32 FindVoice5490(s32 owner, s32 base, s32 transp, s32 priority, s
     M2C_UNK fn_80299F30(void*,s32); M2C_UNK fn_80299DF0(void*,s32);
     s32 c;
     s32 lock = owner + lockoff;
-    s32 result, got, node, limit;
+    s32 result, got, node, limit, r;
     u8 *it;
     if(priority>0x7F)c=0x7F;else c=priority & ~(priority>>31);
     fn_803519D0(lock);
@@ -2364,16 +2364,16 @@ static inline s32 FindVoice5490(s32 owner, s32 base, s32 transp, s32 priority, s
         if(M2C_FIELD(owner,s32*,countoff)==0)node=0;
         else node=M2C_FIELD(owner,s32*,headoff)-0xF0;
         if(!node){fn_80351AB0(lock);result=0;goto done;}
-        limit=M2C_FIELD(node,u8*,0x98)+M2C_FIELD(node,s32*,0x50);
-        if(limit>0x7F)limit=0x7F;else limit=limit & ~(limit>>31);
+        r=M2C_FIELD(node,u8*,0x98)+M2C_FIELD(node,s32*,0x50);
+        if(r>0x7F)limit=0x7F;else limit=r & ~(r>>31);
         if(c<limit){fn_80351AB0(lock);result=0;goto done;}
         fn_80351AB0(owner+lockoff);
         fn_80298C10(node,0);
         fn_803519D0(owner+lockoff);
     }
     for(it=M2C_FIELD(owner,u8**,headoff);it!=(u8*)owner+headoff;it=M2C_FIELD(it,u8**,0)) {
-        limit=M2C_FIELD(it,u8*,-0x58)+M2C_FIELD(it,s32*,-0xA0);
-        if(limit>0x7F)limit=0x7F;else limit=limit & ~(limit>>31);
+        r=M2C_FIELD(it,u8*,-0x58)+M2C_FIELD(it,s32*,-0xA0);
+        if(r>0x7F)limit=0x7F;else limit=r & ~(r>>31);
         if(c<limit)break;
     }
     *out=it;
