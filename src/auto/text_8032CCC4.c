@@ -327,7 +327,9 @@ extern "C" void fn_8032D570(void *arg0, Vec2f8032 *arg1, Rect8032 *arg2, u8 arg3
     fn_80325B90(&sp[2], &sp[0], e5, val, p, arg3);
 }
 
-extern const f64 lbl_803D84C0[], lbl_803D84C8[];
+const f32 lbl_803D84B8[1] = { 0.0f };
+const f64 lbl_803D84C0[1] = { 4503599627370496.0 };
+const f64 lbl_803D84C8[1] = { 4503601774854144.0 };
 static inline f64 UnsignedToDouble8032(u32 x) {
     union { f64 d; u32 w[2]; } u;
     u.w[0] = 0x43300000;
@@ -409,9 +411,6 @@ extern "C" void fn_8032D680(void *arg0, const Vec2f8032 *arg1, void *arg2, const
   colors[0] = -1;
   colors[1] = -1;
   colors[2] = -1;
-  if (!arg1)
-  {
-  }
   colors[3] = -1;
   size[0] = lbl_803D84B8[0];
   size[1] = lbl_803D84B8[0];
