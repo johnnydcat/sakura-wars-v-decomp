@@ -6,6 +6,7 @@
 
 
 typedef struct BtePtrWrap { u8 *p; } BtePtrWrap;
+typedef struct BteSdpStrings { u8 service[0x14]; u8 serverFail[0x24]; u8 clientFail[0x28]; u8 sdpFail[0x18]; } BteSdpStrings;
 typedef struct BtePktWrap { s16 *p; } BtePktWrap;
 struct BtePairStateView6800 { u8 reserved[0x80]; u8 mode; u8 state; };
 typedef M2C_UNK BteResult0A24;
