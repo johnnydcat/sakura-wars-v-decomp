@@ -665,10 +665,6 @@ static inline u32 SwapU32p_8004747C(void *p) {
     return __lwbrx(p, 0);
 }
 
-static inline s32 NeF32_800582EC(f32 a, f32 b) {
-    return a != b;
-}
-
 static inline f32 SwapF32p_8004747C(f32 *p) {
  f32 v;
  u32 u;
