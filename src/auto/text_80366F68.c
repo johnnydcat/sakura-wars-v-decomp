@@ -754,6 +754,16 @@ extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b
 
 typedef struct { s32 a, b, c; } Cmd12;
 
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline void Cmd12_copy(Cmd12 *dst, const Cmd12 *src) {
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->c = src->c;
+}
+#pragma pop
+
 typedef struct {
     u8 pad[0x54];
     s32 unk54;
@@ -1830,7 +1840,7 @@ extern const Colors698A0 lbl_803D8D38; extern const f32 lbl_805756DC; extern con
 const u8 *colors=(const u8 *)&lbl_803D8D38;
 M2C_FIELD(arg0,s32 *,0)=0x54494C48;M2C_FIELD(arg0,u32 *,4)&=~0x20000000;
 fn_80387F80((u8 *)arg0+0x3C);fn_80369D3C(arg0,2);
-fn_80369BD8(arg0,lbl_803D8D38.a);fn_80369B04((s32)arg0,(s32)(colors+0x10));fn_80369B1C((s32)arg0,(s32)(colors+0x20));fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
+fn_80369BD8(arg0,(const void *)((u32)colors+0));fn_80369B04((s32)arg0,(s32)(colors+0x10));fn_80369B1C((s32)arg0,(s32)(colors+0x20));fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -2873,7 +2883,7 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x68) = farg1;
+    M2C_FIELD(arg0, volatile f32 *, 0x68) = farg1;
     if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
@@ -6737,7 +6747,6 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     const f32 *pos = (const f32 *)arg1;
     f32 *out = (f32 *)arg0;
     f32 sp8[3];
-    f32 x;
     f32 y;
     f32 z;
     f32 t;
@@ -6745,10 +6754,9 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     fn_80371EA0(sp8, arg2, arg1);
     fn_803A1100(sp8, sp8);
     t = sp8[0];
-    x = pos[0];
     y = pos[1];
     z = pos[2];
-    out[0] = (t * farg0) + x;
+    out[0] = (t * farg0) + pos[0];
     out[1] = (sp8[1] * farg0) + y;
     out[2] = (sp8[2] * farg0) + z;
 }
@@ -11568,34 +11576,41 @@ if(!fn_8037A984(arg0,&cmd4,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x24),M
 #pragma pop
 
 #pragma global_optimizer off
+#pragma peephole off
 s32 fn_8037B180(void *arg0) {
  extern Cmd12 lbl_80439428[];
  extern u8 lbl_803DA160[];
  M2C_UNK fn_80379EB8(void *, ...);
  void *fn_8037CF7C(s32,s32);
- Cmd12 *const base=lbl_80439428;
- Cmd12 *src;
+ Cmd12 cmd1,cmd2,cmd3,cmd4;
+ struct { Cmd12 *p; } src;
+ s32 t2,t1,t0;
+ struct { u8 *p; } base;
  void *obj;
- s32 state=M2C_FIELD(arg0,s32 *,0x38);
- if(state==0) goto zero;
- if(state==1) goto one;
- if(state==2) goto two;
- if(state==3) goto three;
- if(state==4) return 1;
+ struct { s32 value; } state;
+ base.p=(u8*)&lbl_80439428;
+ state.value=M2C_FIELD(arg0,s32 *,0x38);
+ if(state.value==0) goto zero;
+ if(state.value==1) goto one;
+ if(state.value==2) goto two;
+ if(state.value==3) goto three;
+ if(state.value==4) return 1;
  return fn_8037AA3C(arg0,1);
 zero:
  if(M2C_FIELD(arg0,s16 *,0x16)==0) {
- M2C_FIELD(arg0,s32 *,0x38)=state+1;
- src=base+10;
- if(!((s32(*)(void*,Cmd12,s32,s32,s32,s32))fn_8037A984)(arg0,*src,0,0,0,0)) return fn_8037AA3C(arg0,3);
+ M2C_FIELD(arg0,s32 *,0x38)=state.value+1;
+ src.p=(Cmd12 *)(base.p+0x78);
+ t0=M2C_FIELD(base.p,s32*,0x78); t1=M2C_FIELD(src.p,s32*,4); t2=M2C_FIELD(src.p,s32*,8); M2C_FIELD(&cmd1,s32*,8)=t2; M2C_FIELD(&cmd1,s32*,4)=t1; M2C_FIELD(&cmd1,s32*,0)=t0;
+ if(!fn_8037A984(arg0,&cmd1,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
  }
 one:
  M2C_FIELD(arg0,s32 *,0x38)=1;
  if(M2C_FIELD(arg0,s32 *,0x28)<0) {
  M2C_FIELD(arg0,s32 *,0x38)=2;
- src=base+11;
- if(!((s32(*)(void*,Cmd12,s32,s32,s32,s32))fn_8037A984)(arg0,*src,0,0,0,0)) return fn_8037AA3C(arg0,3);
+ src.p=(Cmd12 *)(base.p+0x84);
+ t0=M2C_FIELD(base.p,s32*,0x84); t1=M2C_FIELD(src.p,s32*,4); t2=M2C_FIELD(src.p,s32*,8); M2C_FIELD(&cmd2,s32*,8)=t2; M2C_FIELD(&cmd2,s32*,4)=t1; M2C_FIELD(&cmd2,s32*,0)=t0;
+ if(!fn_8037A984(arg0,&cmd2,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
  }
 two:
@@ -11609,15 +11624,18 @@ two:
  M2C_FIELD(obj,s32 *,8)=M2C_FIELD(arg0,s32 *,0x54);
  M2C_FIELD(obj,s32 *,12)=M2C_FIELD(arg0,s32 *,0x48);
  M2C_FIELD(arg0,s32 *,0x38)++;
- src=base+12;
- if(!((s32(*)(void*,Cmd12,s32,s32,s32,s32))fn_8037A984)(arg0,*src,0,0,0,0)) return fn_8037AA3C(arg0,3);
+ src.p=(Cmd12 *)(base.p+0x90);
+ t0=M2C_FIELD(base.p,s32*,0x90); t1=M2C_FIELD(src.p,s32*,4); t2=M2C_FIELD(src.p,s32*,8); M2C_FIELD(&cmd3,s32*,8)=t2; M2C_FIELD(&cmd3,s32*,4)=t1; M2C_FIELD(&cmd3,s32*,0)=t0;
+ if(!fn_8037A984(arg0,&cmd3,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 three:
- M2C_FIELD(arg0,s32 *,0x38)=state+1;
- src=base+13;
- if(!((s32(*)(void*,Cmd12,s32,s32,s32,s32))fn_8037A984)(arg0,*src,0,0,0,0)) return fn_8037AA3C(arg0,3);
+ M2C_FIELD(arg0,s32 *,0x38)=state.value+1;
+ src.p=(Cmd12 *)(base.p+0x9C);
+ t0=M2C_FIELD(base.p,s32*,0x9C); t1=M2C_FIELD(src.p,s32*,4); t2=M2C_FIELD(src.p,s32*,8); M2C_FIELD(&cmd4,s32*,8)=t2; M2C_FIELD(&cmd4,s32*,4)=t1; M2C_FIELD(&cmd4,s32*,0)=t0;
+ if(!fn_8037A984(arg0,&cmd4,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 }
+#pragma peephole reset
 #pragma global_optimizer reset
 s32 fn_8037B410(void *arg0) {
     typedef struct { s32 a, b, c; } Cmd12;
