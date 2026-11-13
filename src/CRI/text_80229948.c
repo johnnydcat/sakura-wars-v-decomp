@@ -17431,7 +17431,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
 #pragma use_lmw_stmw reset
 #pragma push
 #pragma opt_propagation off
-#pragma opt_lifetimes off
+#pragma scheduling 7455
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
  s32 mode;
