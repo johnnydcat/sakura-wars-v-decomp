@@ -109,6 +109,7 @@ void fn_802D8D90(void*,s16,s32);
 void (**slot)(void) = (void (**)(void))(timer + 0x10);
 fn_802D8D90(timer, event, (*slot = callback, timeout));
 }
+typedef struct BteDeviceIdWork { u8 buf[4]; u16 uuid; } BteDeviceIdWork;
 typedef s32 BteAttrId;
 u8 fn_802FE9A8(s32,BteAttrId,s32,s32,void*);
 extern u8 lbl_8041C814[];
@@ -12083,13 +12084,14 @@ void fn_802F442C(void *arg0) {
  extern u8 lbl_804DBFA0[];
  u8 *p=(u8*)arg0+M2C_FIELD(arg0,u16*,4);
  u8 *str=lbl_8041E828;
- void *found;
+ BtePtrWrap found;
  void *link=0;
  u32 word;
  u32 handle;
  u16 psm, channel;
  u16 type, len, param, offset;
  u16 dlen;
+u32 high, low;
  word=p[8]+(p[9]<<8);
  handle=word&0xFFF;
  if(((word>>12)&3)!=2U) {
@@ -12097,8 +12099,8 @@ void fn_802F442C(void *arg0) {
   fn_802D5CB0((s32)arg0);
   return;
  }
- found=fn_802F55A4(handle);
- if(!found) {
+ found.p=fn_802F55A4(handle);
+ if(!found.p) {
   dlen=p[0xe]+(p[0xf]<<8);
   psm=p[0x10];
   if(M2C_FIELD(arg0,u16*,6)==0 && dlen==1 && (psm==0xA || psm==2) && (u8)((s32(*)(s32))fn_802E7D6C)(handle)==0) {
@@ -12113,12 +12115,12 @@ void fn_802F442C(void *arg0) {
   return;
  }
  offset=M2C_FIELD(arg0,u16*,4);
- len=p[0xa]+(p[0xb]<<8);
+ high=p[0xb]; low=p[0xa]; len=low+(high<<8);
  M2C_FIELD(arg0,u16*,4)=offset+4;
- type=p[0xe]+(p[0xf]<<8);
- param=p[0xc]+(p[0xd]<<8);
+ high=p[0xf]; low=p[0xe]; type=low+(high<<8);
+ high=p[0xd]; low=p[0xc]; param=low+(high<<8);
  if(type>2U) {
-  link=fn_802F69F8((s32)found,type);
+  link=fn_802F69F8((s32)found.p,type);
   if(!link) {
    if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,str+0x78,type);
    fn_802D5CB0((s32)arg0);
@@ -12139,7 +12141,7 @@ void fn_802F442C(void *arg0) {
   return;
  }
  if(type==1U) {
-  fn_802F475C((s32)found,p+0x10,param);
+  fn_802F475C((s32)found.p,p+0x10,param);
   fn_802D5CB0((s32)arg0);
   return;
  }
@@ -14898,7 +14900,7 @@ if(!p || !(p[0x69]&6)) return;
 {
 fn_802FD26C(p);
 if(p[0x69]&2) {
-p[0x69]=p[0x69]&~2;
+p[0x69]&=~2;
 {
 e=((volatile BtePortParameters*)&params)->baud;f=((volatile BtePortParameters*)&params)->dataBits;((volatile BtePortParameters*)(p+0x51))->baud=e;((volatile BtePortParameters*)(p+0x51))->dataBits=f;
 e=((volatile BtePortParameters*)&params)->stopBits;f=((volatile BtePortParameters*)&params)->parity;((volatile BtePortParameters*)(p+0x51))->stopBits=e;((volatile BtePortParameters*)(p+0x51))->parity=f;
@@ -14914,7 +14916,7 @@ fn_802FC0A0(arg0,arg3[0],1,(s32)(p+0x51),0xc00);
 fn_802FD1EC(p,60);
 return;
 }
-} else p[0x69]=p[0x69]&~4;
+} else p[0x69]&=~4;
 if((M2C_FIELD(arg3,u16*,0x12)&0xc00)==0xc00 || (M2C_FIELD(arg3,u16*,0x12)&0x3000)==0x3000) {
 fn_802F7AE0(arg0,p[0xd],(s32)&params,0);
 return;
