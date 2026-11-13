@@ -200,8 +200,7 @@ static inline u16 VolToU16(f32 x) {
     if (x <= 0.0f) {
         r = 0;
     } else {
-        if (fn_802158B4(lbl_805751B0 * x) < 0xFFFF) r = fn_802158B4(lbl_805751B0 * x);
-        else r = 0xFFFF;
+        r = fn_802158B4(lbl_805751B0 * x) >= 0xFFFF ? 0xFFFF : fn_802158B4(lbl_805751B0 * x);
     }
     return r;
 }
