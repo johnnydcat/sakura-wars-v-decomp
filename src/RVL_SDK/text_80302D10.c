@@ -10620,7 +10620,7 @@ void __GXSetTmemConfig(u32 config) {
 #pragma push
 #pragma opt_propagation off
 void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx;
     u32 reg;
 
