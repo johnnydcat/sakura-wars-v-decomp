@@ -30,11 +30,9 @@ static inline void Finish74134(void *p) {
 static inline void *AppendCell74134(void *cell, void *v, const char *s, s32 len) {
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     s32 fn_803ACF1C(void *, void *, const char *);
-    if (s != NULL) {
-        if (len > 0) {
-            if (v == NULL) v = (void *)fn_803ACD98(cell, s, len, 0);
-            else v = (void *)fn_803ACF1C(cell, v, s);
-        }
+    if (s != NULL && len > 0) {
+        if (v == NULL) v = (void *)fn_803ACD98(cell, s, len, 0);
+        else v = (void *)fn_803ACF1C(cell, v, s);
     }
     return v;
 }
@@ -1310,7 +1308,7 @@ u32 equal;
 str=0;
 fn_803AD000(&it);
 input=*(void**)arg1;
-M2C_FIELD(&it,void**,0)=(void*)lbl_80439F78;
+it.vtable=lbl_80439F78;
 empty=(void*)&lbl_8056EFC0;
 if(input)text=(char*)input+0xC;else text=lbl_8056FC10;
 chosen=0;
