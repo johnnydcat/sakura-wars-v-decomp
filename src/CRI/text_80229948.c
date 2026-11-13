@@ -393,7 +393,7 @@ M2C_FIELD(p,u32*,0x276C)=now;
 M2C_FIELD(p,u64*,0x2770)=duration;
 M2C_FIELD(p,s32*,0x2778)=rate;
  if(elapsed!=0){
-  seconds=(f32)elapsed;
+  seconds=fn_80215E78(elapsed);
   rate=M2C_FIELD(p,s32*,0x2778);
   duration=M2C_FIELD(p,u64*,0x2770);
   M2C_FIELD(p,f32*,0x277C)=(f32)(s64)(duration*(s64)rate)/seconds;
@@ -14368,6 +14368,7 @@ M2C_UNK fn_80244D70(void) {
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
     HookCallback *cb = &state->callbacks[1];
+    HookCallback *argcb;
 
     if (cb->fn != NULL) {
         state->depth = state->depth - 1;
@@ -14377,7 +14378,8 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb->fn(cb->arg);
+        argcb = &state->callbacks[1];
+        cb->fn(argcb->arg);
     }
 #pragma pop
 }
@@ -37357,7 +37359,7 @@ u64 fn_8028111C(void*);u64 fn_802811F4(void*);void fn_80281310(void*,s64);s32 fn
     s32 sp8;
     s32 temp_r0;
     s32 temp_r28;
-    s32 temp_r27;
+    register s32 temp_r27;
     s32 temp_r4;
     u64 temp_ret;
     s32 var_r0;
@@ -39833,15 +39835,12 @@ void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 a, b, t, ms, remainder;
     struct { s32 v; } sec;
-    s32 t14, t18;
     a = 30000;
     a /= arg4;
     b = 1000;
     b /= arg4;
-    t14 = M2C_FIELD(arg1, s32 *, 0x14);
-    t18 = M2C_FIELD(arg1, s32 *, 0x18);
     sec.v = (M2C_FIELD(arg1, s32 *, 0xC) * 60 + M2C_FIELD(arg1, s32 *, 0x10)) + M2C_FIELD(arg1, s32 *, 8) * 3600;
-    ms = t14 + t18;
+    ms = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18);
     t = a * sec.v;
     t += ms * b;
     t += (b / 2) * M2C_FIELD(arg1, s16 *, 0x1E);
