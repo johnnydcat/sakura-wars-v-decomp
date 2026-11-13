@@ -10467,6 +10467,7 @@ void fn_8023C960(void *arg0,void *arg1,void *arg2,void *arg3,void *arg4) {
 #pragma dont_inline off
 #pragma use_lmw_stmw off
 #pragma scheduling reset
+#pragma sdata2_threshold 0
 void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32 arg6) {
 
 extern s32 lbl_80411EC0[];
@@ -24159,12 +24160,11 @@ s32 fn_80258D30(void *arg0, void **arg1)
   s32 idx;
   s32 tableIndex;
   u32 tableValue;
-  u8 *tableA;
+  struct { u8 *p; } tableA;
   u8 *tableB;
   u8 *tableC;
   u8 *tableD;
   u8 *tableE;
-  s32 tableMode;
   tbl = lbl_80471E28;
   M2C_FIELD(arg0, s32 *, 0xD58) = 3;
   (M2C_FIELD((*arg1), void (**)(void *, s32, s32, void *), 0x18))(arg1, 1, 0x7FFFFFFF, ((u8 *) arg0) + 0xD2C);
@@ -24342,7 +24342,7 @@ s32 fn_80258D30(void *arg0, void **arg1)
     M2C_FIELD(arg0, u32 *, 0xCBC) = 0x1B - v;
     M2C_FIELD(arg0, u32 *, 0xCC0) = 1 << v;
   }
-  tableA = tbl;
+  tableA.p = tbl;
   tableB = tbl + 0x28;
   tableC = tbl + 0x78;
   tableD = tbl + 0xA0;
@@ -24353,7 +24353,7 @@ s32 fn_80258D30(void *arg0, void **arg1)
   tableValue = *((u32 *) (lbl_803D1470 + idx));
   M2C_FIELD(arg0, u32 *, 0xC60) = tableValue;
   tableIndex = idx + (sel * 0x14);
-  M2C_FIELD(arg0, u32 *, 0xC64) = *((u32 *)(tableA + tableIndex));
+  M2C_FIELD(arg0, u32 *, 0xC64) = *((u32 *)(tableA.p + tableIndex));
   M2C_FIELD(arg0, u32 *, 0xC70) = *((u32 *) ((idx + tableB) + ((M2C_FIELD(arg0, s32 *, 0xB20) * 0x28) + (sel * 0x14))));
   M2C_FIELD(arg0, u32 *, 0xC78) = *((u32 *) (tableD + tableIndex));
   tableValue = *((u32 *) (tableC + tableIndex));
