@@ -336,8 +336,6 @@ static inline void VRemoveNotify(void *obj, void *arg) {
 }
 #pragma cplusplus reset
 
-void pad_03_802A108C_text(void) {
-}
 
 void fn_802A1090(void **arg0) {
     void *temp_r4;

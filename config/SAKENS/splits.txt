@@ -558,14 +558,14 @@ auto/text_80293270.c:
 	.ctors      start:0x803B319C end:0x803B31A0
 
 auto/text_8029327C.c:
-	.text       start:0x8029327C end:0x802932C0
+	.text       start:0x80293280 end:0x802932C0 align:16
 
 auto/text_802932C0.c:
 	.text       start:0x802932C0 end:0x802932CC
 	.ctors      start:0x803B31A0 end:0x803B31A4
 
 auto/text_802932CC.c:
-	.text       start:0x802932CC end:0x802948E0
+	.text       start:0x802932D0 end:0x802948E0 align:16
 
 auto/text_802948E0.c:
 	.text       start:0x802948E0 end:0x80294920
@@ -579,70 +579,70 @@ auto/text_80299FC0.c:
 	.ctors      start:0x803B31A8 end:0x803B31AC
 
 auto/text_80299FCC.c:
-	.text       start:0x80299FCC end:0x802A1080
+	.text       start:0x80299FD0 end:0x802A1080 align:16
 
 auto/text_802A1080.c:
 	.text       start:0x802A1080 end:0x802A108C
 	.ctors      start:0x803B31AC end:0x803B31B0
 
 auto/text_802A108C.c:
-	.text       start:0x802A108C end:0x802A7AD0
+	.text       start:0x802A1090 end:0x802A7AD0 align:16
 
 auto/text_802A7AD0.c:
 	.text       start:0x802A7AD0 end:0x802A7B18
 	.ctors      start:0x803B31B0 end:0x803B31B4
 
 auto/text_802A7B18.c:
-	.text       start:0x802A7B18 end:0x802ABE50
+	.text       start:0x802A7B20 end:0x802ABE50 align:16
 
 auto/text_802ABE50.c:
 	.text       start:0x802ABE50 end:0x802ABE5C
 	.ctors      start:0x803B31B4 end:0x803B31B8
 
 auto/text_802ABE5C.c:
-	.text       start:0x802ABE5C end:0x802B02D0
+	.text       start:0x802ABE60 end:0x802B02D0 align:16
 
 auto/text_802B02D0.c:
 	.text       start:0x802B02D0 end:0x802B02DC
 	.ctors      start:0x803B31B8 end:0x803B31BC
 
 auto/text_802B02DC.c:
-	.text       start:0x802B02DC end:0x802B2310
+	.text       start:0x802B02E0 end:0x802B2310 align:16
 
 auto/text_802B2310.c:
 	.text       start:0x802B2310 end:0x802B231C
 	.ctors      start:0x803B31BC end:0x803B31C0
 
 auto/text_802B231C.c:
-	.text       start:0x802B231C end:0x802B2420
+	.text       start:0x802B2320 end:0x802B2420 align:16
 
 auto/text_802B2420.c:
 	.text       start:0x802B2420 end:0x802B242C
 	.ctors      start:0x803B31C0 end:0x803B31C4
 
 auto/text_802B242C.c:
-	.text       start:0x802B242C end:0x802B2A60
+	.text       start:0x802B2430 end:0x802B2A60 align:16
 
 auto/text_802B2A60.c:
 	.text       start:0x802B2A60 end:0x802B2A6C
 	.ctors      start:0x803B31C4 end:0x803B31C8
 
 auto/text_802B2A6C.c:
-	.text       start:0x802B2A6C end:0x802B2E50
+	.text       start:0x802B2A70 end:0x802B2E50 align:16
 
 auto/text_802B2E50.c:
 	.text       start:0x802B2E50 end:0x802B2E5C
 	.ctors      start:0x803B31C8 end:0x803B31CC
 
 auto/text_802B2E5C.c:
-	.text       start:0x802B2E5C end:0x802B89E0
+	.text       start:0x802B2E60 end:0x802B89E0 align:16
 
 auto/text_802B89E0.c:
 	.text       start:0x802B89E0 end:0x802B8A64
 	.ctors      start:0x803B31CC end:0x803B31D0
 
 RVL_SDK/text_802B8A64.c:
-	.text       start:0x802B8A64 end:0x802D8E14
+	.text       start:0x802B8A70 end:0x802D8E14 align:16
 
 RVL_SDK/bte/text_802D8E14.c:
 	.text       start:0x802D8E14 end:0x80302D10
@@ -659,7 +659,7 @@ auto/text_80325100.c:
 	.ctors      start:0x803B31D0 end:0x803B31D4
 
 auto/text_80325114.c:
-	.text       start:0x80325114 end:0x8032B2B0
+	.text       start:0x80325120 end:0x8032B2B0 align:16
 	.rodata     start:0x803D8428 end:0x803D8498
 
 auto/text_8032B2B0.c:
@@ -675,7 +675,7 @@ auto/text_8032B800.c:
 	.ctors      start:0x803B31D8 end:0x803B31DC
 
 auto/text_8032B814.c:
-	.text       start:0x8032B814 end:0x8032CCB0
+	.text       start:0x8032B820 end:0x8032CCB0 align:16
 	.rodata     start:0x803D84A0 end:0x803D84B8
 
 auto/text_8032CCB0.c:
@@ -683,7 +683,7 @@ auto/text_8032CCB0.c:
 	.ctors      start:0x803B31DC end:0x803B31E0
 
 auto/text_8032CCC4.c:
-	.text       start:0x8032CCC4 end:0x8032F1B0
+	.text       start:0x8032CCD0 end:0x8032F1B0 align:16
 	.rodata     start:0x803D84B8 end:0x803D84D0
 
 auto/text_8032F1B0.c:
@@ -691,7 +691,7 @@ auto/text_8032F1B0.c:
 	.ctors      start:0x803B31E0 end:0x803B31E4
 
 auto/text_8032F1C4.c:
-	.text       start:0x8032F1C4 end:0x80337B20
+	.text       start:0x8032F1D0 end:0x80337B20 align:16
 	.rodata     start:0x803D84D0 end:0x803D8538
 
 auto/text_80337B20.c:
@@ -699,7 +699,7 @@ auto/text_80337B20.c:
 	.ctors      start:0x803B31E4 end:0x803B31E8
 
 HBM/text_80337BC4.c:
-	.text       start:0x80337BC4 end:0x8033AC50
+	.text       start:0x80337BD0 end:0x8033AC50 align:16
 	.rodata     start:0x803D8538 end:0x803D8598
 
 HBM/midi_parser.c:

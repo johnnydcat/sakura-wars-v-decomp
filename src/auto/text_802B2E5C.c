@@ -140,8 +140,6 @@ typedef struct {
 #pragma global_optimizer off
 #pragma dont_inline off
 #pragma cplusplus off
-void pad_03_802B2E5C_text(void) {
-}
 
 M2C_UNK fn_802B2E60(TextState2B *s) {
  extern TextureState3470 lbl_804A65C0;

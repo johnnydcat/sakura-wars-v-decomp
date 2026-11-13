@@ -58,8 +58,6 @@ struct VObj802B {
 extern "C" void *fn_802B2680(void *arg0, s32 arg1);
 extern "C" M2C_UNK fn_8000D810(void *);
 #pragma cplusplus reset
-void pad_03_802B242C_text(void) {
-}
 
 void fn_802B2430(s32 arg0, void *arg1) {
     void *p = M2C_FIELD(arg1, void **, 0x3C);

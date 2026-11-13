@@ -517,7 +517,6 @@ extern const u16 lbl_803D4BC8[][5];
 extern u16 lbl_8048C208[];
 extern f32 lbl_80575038;
 
-void pad_03_80299FCC_text(void) {}
 
 void fn_80299FD0(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
     extern const u16 lbl_803D3ED8[][5];

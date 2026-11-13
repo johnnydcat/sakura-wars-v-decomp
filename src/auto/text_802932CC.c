@@ -58,8 +58,6 @@ static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
     return *(const f32 *)(arg0 + 0x3C) + ((f32)cur * (*(const f32 *)(arg0 + 0x40) - *(const f32 *)(arg0 + 0x3C))) / (f32)max;
 }
 
-void pad_03_802932CC_text(void) {
-}
 
 extern f32 lbl_80574F78;
 extern f32 lbl_80574F7C;

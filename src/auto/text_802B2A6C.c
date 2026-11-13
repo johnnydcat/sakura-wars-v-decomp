@@ -1,8 +1,6 @@
 /* Functions from 0x802B2A6C to 0x802B2E50, found by decomp-toolkit. */
 #include "common.h"
 
-void pad_03_802B2A6C_text(void) {
-}
 
 void *fn_802B2A70(void *arg0) {
     s32 OSDisableInterrupts();
