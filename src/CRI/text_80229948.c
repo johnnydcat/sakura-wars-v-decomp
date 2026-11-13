@@ -388,7 +388,7 @@ now=fn_8028111C(p);
 M2C_FIELD(p,u32*,0x2768)=now>>32;
 M2C_FIELD(p,u32*,0x276C)=now;
  duration=fn_802811F4(p);
- elapsed=M2C_FIELD(p,s64*,0x2768)-M2C_FIELD(p,s64*,0x2760);
+ elapsed=(s64)(((u64)M2C_FIELD(p,u32*,0x2768)<<32)|M2C_FIELD(p,u32*,0x276C))-(s64)(((u64)M2C_FIELD(p,u32*,0x2760)<<32)|M2C_FIELD(p,u32*,0x2764));
  rate=M2C_FIELD(p,s32*,0x978);
 M2C_FIELD(p,u64*,0x2770)=duration;
 M2C_FIELD(p,s32*,0x2778)=rate;
@@ -1784,7 +1784,9 @@ void fn_80229948(void) {
     S8044E4F0 *p = &lbl_8044E4F0;
 
     p->name = lbl_803CA768;
+#pragma peephole off
     if (p->count == 0) {
+#pragma peephole on
         memset(p->a, 0, 0x340);
         memset(p->b, 0, 0x400);
         memset(p->c, 0xFF, 0x100);
@@ -1796,7 +1798,9 @@ void fn_80229948(void) {
         p->i = -1;
         p->j = 1;
     }
+#pragma peephole off
     p->count++;
+#pragma peephole on
 }
 #pragma pop
 #pragma optimization_level 4
