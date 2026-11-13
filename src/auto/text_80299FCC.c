@@ -1,15 +1,5 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
-#pragma cplusplus on
-struct WordArray8029F3C0 {
-    s32 values[16];
-    WordArray8029F3C0() {
-        for (s32 i=0; i<16; ++i) values[i]=0;
-    }
-    static void *operator new(unsigned long, void *p) { return p; }
-};
-#pragma cplusplus reset
-
 typedef const void *Arg8029D000;
 static inline void ClearWords8029F3C0(s32 *p) {
  s32 i;
@@ -3181,6 +3171,8 @@ void fn_8029F370(void) {
 
 #pragma push
 #pragma opt_propagation off
+#pragma opt_loop_invariants on
+#pragma opt_strength_reduction off
 M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_UNK fn_80298840(void *);
     extern u8 lbl_80415C70[];
