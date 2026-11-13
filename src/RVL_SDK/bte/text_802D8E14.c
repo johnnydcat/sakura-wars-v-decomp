@@ -17666,7 +17666,6 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),tbl);
 
 #pragma scheduling 750
 #pragma opt_propagation off
-#pragma opt_common_subs off
 void fn_803018A8(void *arg0,u16 id,u16 limit,u8 *input,u8 *end) {
 u8 *fn_80302260(u8*,u32,u16*);
 u8 *fn_803025B0(u8*,u32,u16*);
@@ -17748,8 +17747,8 @@ else {*range++=0;}
 length=range-lengthField-2;
 lengthField[0]=(u16)length>>8;lengthField[1]=length;
 M2C_FIELD(attr,u16*,2)=range-out;
- fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),attr);
- }
+fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),attr);
+}
  #pragma opt_propagation reset
  #pragma scheduling reset
  #pragma opt_common_subs reset
