@@ -39,6 +39,13 @@ static inline f32 UnsignedFloat3848(u32 value) {
     bits.words[1] = value;
     return (f32)(bits.d - lbl_80574458);
 }
+extern const f64 lbl_80574410;
+static inline f32 SignedFloat260C(s32 value) {
+    FloatBits3848 bits;
+    bits.words[0] = 0x43300000;
+    bits.words[1] = (u32)value ^ 0x80000000;
+    return (f32)(bits.d - lbl_80574410);
+}
 #pragma pop
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
@@ -1640,6 +1647,7 @@ void fn_801F151C(void *arg0) {
     void fn_801F3280(u32, s32);
     extern char lbl_803C7628[];
     extern void *lbl_8043B948[4];
+    struct {u8 *p;} q;
     u8 *cursor;
 
 
@@ -1648,7 +1656,6 @@ void fn_801F151C(void *arg0) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
         return;
     case 0: {
-        struct {u8 *p;} q;
         s32 i;
         s32 r;
         for (q.p = arg0, i = 0; i < M2C_FIELD(arg0, s32 *, 0x1B8); q.p += 4, i++) {
@@ -3324,6 +3331,7 @@ void fn_801F4A54(void *arg0) {
     extern const f32 lbl_8057448C, lbl_80574494, lbl_80574498, lbl_8057449C, lbl_805744A0;
     extern const f32 lbl_803C76F8[];
     const u8 *tbl;
+    V4 *color;
     s32 v;
     void *obj;
     f32 *m;
@@ -3345,7 +3353,8 @@ struct { f32 *p; } d2;
     fn_8000FC28();
     fn_8000FB90(1);
     fn_80362950(lbl_805709A0);
-    col = *(const V4 *) (tbl + 0x370);
+    color = &col;
+    *color = *(const V4 *)(tbl + 0x370);
     m = fn_80362980(lbl_805709A0);
     fn_8039E338(m, m, (u8 *) arg0 + 0xE0);
     v = M2C_FIELD(arg0, s32 *, 0x110);
@@ -3384,7 +3393,8 @@ struct { f32 *p; } d2;
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 2);
         fn_80362BB0(obj);
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 8);
-        col2 = *(const V4 *) (tbl + 0x380);
+        color = &col2;
+        *color = *(const V4 *)(tbl + 0x380);
         col2.v[3] = M2C_FIELD(arg0, f32 *, 0xDC);
         fn_80362BB0(obj);
         d2.p = M2C_FIELD(obj, f32 **, 0x120);
@@ -3442,7 +3452,8 @@ struct { f32 *p; } d2;
     t2.v[1] = lbl_805744A0;
     fn_8039E338(m, m, &t2);
     m = fn_80362980(lbl_805709A0);
-    t3 = *(const V4 *) tbl;
+    color = &t3;
+    *color = *(const V4 *)tbl;
     t3.v[1] = lbl_80574494;
     fn_8039E3D0(m, m, &t3);
     fn_8036B730(M2C_FIELD(arg0, s32 *, 0x58));
@@ -4827,7 +4838,7 @@ newGoal=M2C_FIELD(arg0,s32*,0x64); M2C_FIELD(arg0,s32*,0x84)=1; if(newGoal!=M2C_
 }
 if(M2C_FIELD(arg0,s32*,0x80)==0) {
 *(u32*)&goal[0]=0; *(u32*)&goal[1]=0; *(u32*)&goal[2]=0; *(u32*)&goal[3]=0;
-{ const RouteNode7ADC *dest=table+M2C_FIELD(arg0,s32*,0x60); goal[0]=dest->x; goal[2]=dest->z; }
+{ const f32 *gp=(const f32*)(table+M2C_FIELD(arg0,s32*,0x60)); goal[0]=gp[0]; goal[2]=gp[1]; }
 best=lbl_805745A0;
 M2C_FIELD(arg0,s32*,0x70)=M2C_FIELD(arg0,s32*,0x6C); M2C_FIELD(arg0,s32*,0x6C)=M2C_FIELD(arg0,s32*,0x68); M2C_FIELD(arg0,s32*,0x68)=-1;
 np=&node;
