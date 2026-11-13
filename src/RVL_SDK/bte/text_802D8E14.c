@@ -10042,9 +10042,10 @@ return 0;
 #pragma scheduling 7400
 static inline void BteClearHidEntry802EEB70(s32 off) {
     extern u8 lbl_804DBB98[];
-    lbl_804DBB98[off + 0x10] = 0;
-    *(u16 *)(lbl_804DBB98 + off + 0x16) = 0;
-    *(u16 *)(lbl_804DBB98 + off + 0x14) = 0;
+    u8 *q = lbl_804DBB98 + off;
+    q[0x10] = 0;
+    *(u16 *)(q + 0x16) = 0;
+    *(u16 *)(q + 0x14) = 0;
 }
 s32 fn_802EEB70(u32 idx) {
     M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
