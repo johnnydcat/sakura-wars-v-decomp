@@ -851,6 +851,12 @@ SetVec4_80046DF0(&M2C_FIELD(self,f32 *,0x30),t*SwapF32p_8004747C(src)+c,t*SwapF3
 }
 
 extern const f32 lbl_805711B4;
+static inline void SetHomogeneousVec800376C4(f32 *dst, f32 w, f32 x, f32 y, f32 z) {
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    dst[3] = w;
+}
 static inline void SetVec3One_800376C4(f32 *dst, f32 x, f32 y, f32 z) {
     dst[0] = x;
     dst[1] = y;
@@ -18680,7 +18686,7 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  s32 changed;
  u32 flag;
  void *data;
- f32 t,raw,scale,curve,duration;
+ f32 raw,t,scale,curve,duration;
  u32 shape;
  extern const f32 lbl_80571104;
  if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
