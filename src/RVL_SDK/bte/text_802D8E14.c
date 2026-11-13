@@ -9158,7 +9158,7 @@ fn_802E96E8(p);
 #pragma scheduling 604
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling 602
+#pragma scheduling 604
 s32 fn_802ECD38(u8 b) {
     void *fn_802D5BC0(s32); void fn_802E96E8(void *);
     BteCommandHeader *p = fn_802D5BC0(2);
