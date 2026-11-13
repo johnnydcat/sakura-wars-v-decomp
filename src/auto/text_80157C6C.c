@@ -123,24 +123,6 @@ static inline f32 GaugeLevelValue(s32 level) {
     return fn_80381560(level) - lbl_8057305C;
 }
 
-static inline void UpdateGaugeLevel8015(void *arg0, s32 arg1, struct Entry804027B8 *e, s32 level) {
-M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
-M2C_UNK fn_8015927C(void *, f32);
-M2C_UNK fn_801590DC(void *, f32);
-extern const f32 lbl_80573048;
-f32 t;
-void *obj;
-if(level>10) return;
-    t = GaugeLevelValue(level);
-    fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
-    obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
-    M2C_FIELD(obj, f32 *, 0xA0) = lbl_80573048;
-    M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
-    if (arg1 == 1) fn_8015927C(arg0, t);
-    else if (arg1 == 0) fn_801590DC(arg0, t);
-}
-
-
 static inline void SetGaugeAngle(void *node, s32 angle) {
 M2C_FIELD(node,s32 *,0xD4)=angle;
 M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
@@ -764,7 +746,7 @@ M2C_FIELD(lastObj,u32*,0xF0)=flags|0x80000000;
 }
 #pragma global_optimizer reset
 #pragma push
-#pragma global_optimizer on
+#pragma optimization_level 2
 void fn_80158A6C(void *arg0, s32 arg1) {
     s32 fn_8019F284(s32, s32);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
@@ -783,7 +765,7 @@ void fn_80158A6C(void *arg0, s32 arg1) {
     level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), arg1);
     if (level < 1) return;
     if (level <= 10) goto update;
-    goto end;
+    if (level > 10) return;
 update:
     t = GaugeLevelValue(level);
     fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
@@ -792,8 +774,6 @@ update:
     M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
     if (arg1 == 1) fn_8015927C(arg0, t);
     else if (arg1 == 0) fn_801590DC(arg0, t);
-end:
-    return;
 }
 #pragma pop
 
