@@ -66,7 +66,7 @@ u32 OSGetTick(void);
 #pragma dont_inline off
 static inline u8 WpadRotateByte(s32 value,u8 shift) { shift=shift%8; return (value<<shift)|(value>>(8-shift)); }
 #pragma pop
-static u16 lbl_804A65E8[60]={0};
+u16 lbl_804A65E8[60]={0};
 static u8 lbl_804A6660[120]={0};
 static u8 lbl_804A66D8[0x58]={0};
 #pragma global_optimizer off
@@ -2526,7 +2526,7 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  struct {u16 v;} acv;
  u16 py,ph; s16 yo;
  u32 dirty,ratio;
- s32 origin,limit,top,bottom,top2,bottom2;
+ s32 origin,limit,top,bottom,bottom2,top2;
  s32 stride,words;
  s32 width;
  u16 srcWidth,dispWidth,panX,scaledWidth;
@@ -8521,17 +8521,13 @@ u8 fn_802CF140(void) {
     void fn_803587B0(s32);
     u32 empty[4]={0,0,0,0};
     u32 stored;
-    u8 *base;
     u8 *str=lbl_80419158;
     u8 *path=str+0x428;
     char *game=lbl_8056F678;
     s32 status=2;
     s32 result,state;
-    u32 sum,checksum,i;
-    u16 inv;
-    u16 *p;
+    u32 checksum;
     u8 *config,*header;
-    base=lbl_804AA480;
     if(*(u8*)&lbl_805703C4)return 2;
     if(!lbl_805703B8 || (lbl_805703B8&31))OSPanic(lbl_8056F680,0xA90,(char*)str+0x610);
     switch(lbl_805703C0) {
@@ -8995,6 +8991,7 @@ void fn_802D0650(s32 arg0) {
  extern u8 lbl_80419158[];
  extern u8 lbl_805703C5,lbl_805703C6;
  BteCfgS_802D0650 *cfg=(BteCfgS_802D0650*)lbl_80419158;
+ BteStr13_802D0650 *rec;
  u8 msg[0x100];
  s32 n;
  u8 count;
@@ -9009,7 +9006,8 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- memcpy(msg+1,cfg->rec[(u8)lbl_805703C5].s,bytes);
+ rec=&cfg->rec[(u8)lbl_805703C5];
+ memcpy(msg+1,rec->s,bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)((u8*)cfg+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
@@ -11334,9 +11332,9 @@ L_802D551C:
 #pragma opt_propagation off
 #pragma opt_lifetimes on
 void fn_802D5530(u8 index,u32 size,u16 count,u8 *buffer){
+u8 *last=0;
 u8 *next;
 u8 *footer;
-u8 *last=0;
 u16 i;
 u16 stride;
 u32 aligned;
