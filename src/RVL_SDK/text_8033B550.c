@@ -14744,7 +14744,7 @@ void fn_80357050(s32 arg0) {
 
 #pragma pop
 
-#pragma optimization_level 1
+#pragma optimization_level 0
 #pragma opt_tail_call off
 void __init_user(void) {
     void __init_cpp(void);
