@@ -32536,19 +32536,6 @@ M2C_FIELD(obj,s32 *,0xE8) |= 2;
 }
 }
 
-static inline const u8 *Actor_TableAddr(const u8 *base, s32 off) {
-    return base + off;
-}
-
-static inline void Actor_SetTables(void *a, const void *p0, s32 n0, const void *p1, s32 n1, const void *p2, const void *p3) {
-    M2C_FIELD(a, const void **, 0x68) = p0;
-    M2C_FIELD(a, s32 *, 0x6C) = n0;
-    M2C_FIELD(a, const void **, 0x70) = p1;
-    M2C_FIELD(a, s32 *, 0x74) = n1;
-    M2C_FIELD(a, const void **, 0x78) = p2;
-    M2C_FIELD(a, const void **, 0x7C) = p3;
-}
-
 #pragma opt_common_subs off
 void *fn_8012AB4C(void *arg0) {
     M2C_UNK fn_8018D934();
@@ -32561,7 +32548,7 @@ void *fn_8012AB4C(void *arg0) {
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FE3B8 + 0x38;
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     if (Actor_IsKind(arg0, 1)) {
-        Actor_SetTables(arg0, tbl, 5, tbl + 0x8C, 0x35, tbl + 0x658, tbl + 0x674);
+        Actor_SetTables(arg0, Actor_TableAddr(tbl, 0), 5, Actor_TableAddr(tbl, 0x8C), 0x35, Actor_TableAddr(tbl, 0x658), Actor_TableAddr(tbl, 0x674));
     }
     return arg0;
 }
