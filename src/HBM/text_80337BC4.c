@@ -543,7 +543,6 @@ static inline u16 HbmMixVolume(s32 a, s32 b) {
 #pragma push
 #pragma opt_propagation off
 void fn_80337BD0(void *arg0) {
-#pragma peephole off
     extern s32 lbl_804E7498[];
     s32 i;
     s32 j;
@@ -554,31 +553,34 @@ void fn_80337BD0(void *arg0) {
     if ((u32)lbl_804E7498[0] == 2) {
         u8 *q;
         u8 *p;
+        s16 *bp;
         s32 j2;
         s32 i2;
         i2 = i * 2;
         p = (u8 *)t->b;
+        bp = t->b;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s16 *)(p + i2);
         j2 = j * 2;
         q = (u8 *)t->c;
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
         M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(p + 254);
+        M2C_FIELD(arg0, s32 *, 0x24) = bp[127];
         M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
         u8 *p;
+        s32 *ap;
         s32 i4;
         i4 = i * 4;
         p = (u8 *)t->a;
+        ap = t->a;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
         M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 508);
+        M2C_FIELD(arg0, s32 *, 0x24) = ap[127];
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
-#pragma peephole reset
 }
 #pragma pop
 
@@ -945,7 +947,7 @@ void fn_803394E0(s32 arg0) {
 #pragma auto_inline off
 #pragma push
 #pragma opt_store_scheduling on
-#pragma scheduling 750
+#pragma scheduling 601
 void fn_80339510(void *arg0) {
  extern s8 lbl_804E7428[16];
  extern s8 lbl_804E7438[96];
@@ -985,8 +987,7 @@ M2C_UNK fn_80339540(void *arg0) {
 }
 
 #pragma opt_common_subs off
-#pragma push
-#pragma optimization_level 3
+#pragma opt_common_subs on
 void fn_803395D0(void) {
     s32 fn_8035A570(void);
     extern void *lbl_804E7AE8[];
@@ -1002,8 +1003,6 @@ void fn_803395D0(void) {
         table->unk4C8 = 1;
     }
 }
-#pragma optimization_level reset
-#pragma pop
 
 #pragma pop
 
