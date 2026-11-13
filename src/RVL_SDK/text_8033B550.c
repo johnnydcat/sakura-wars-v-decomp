@@ -8713,7 +8713,7 @@ void OSInit(void) {
  if(bi) { BI2DebugFlag_805706EC=(u32 *)((u8 *)bi+12); __PADSpec=M2C_FIELD(bi,s32 *,0x24); *(u8 *)0x800030E8=M2C_FIELD(bi,u32 *,12); *(u8 *)0x800030E9=__PADSpec; }
  else if(*(u32 *)0x80000034) { BI2DebugFlagHolder_805706E8=*(u8 *)0x800030E8; BI2DebugFlag_805706EC=&BI2DebugFlagHolder_805706E8; __PADSpec=*(u8 *)0x800030E9; }
  __DVDLongFileNameFlag=1;
- p=*(void **)((u8 *)memcpy+0x310C);
+ p=*(void **)0x8000310C;
  if(!p) { p=__ArenaLo; if(!((u32)__ArenaLo&0x30000000)) { if(!M2C_FIELD(BootInfo_805706F0,void **,0x30)) {} else p=M2C_FIELD(BootInfo_805706F0,void **,0x30);
  if(!M2C_FIELD(BootInfo_805706F0,void **,0x30)&&BI2DebugFlag_805706EC&&*BI2DebugFlag_805706EC<2) p=(void *)(((u32)_stack_addr+31)&~31);
  } else p=(void *)memcpy; }
