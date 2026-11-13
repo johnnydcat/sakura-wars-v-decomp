@@ -615,6 +615,7 @@ extern "C" void *memcpy(void *, const void *, unsigned long);
 #pragma cplusplus off
 #pragma cplusplus off
 static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B0(); sp8 = list + 4; fn_803311B0(list, &sp8, node); }
+static inline void PushBackEnd80326(s32 list, s32 end, void *node) { int fn_803311B0(); fn_803311B0(list, &end, node); }
 #pragma push
 #pragma global_optimizer off
 #pragma scheduling on
@@ -1615,13 +1616,13 @@ temp_r0_3=M2C_FIELD(arg0,u32 *,0x50);
                 M2C_FIELD(temp_r4_3, u8 *, 0x3) = 0;
             }
             ((BitObj *)((u8 *)arg0+4))->unk4C_24 = ((BitObj *)arg0)->unk4C_24;
-temp_r0_4=M2C_FIELD(arg0,u32 *,0x50);
+temp_r0_4=M2C_FIELD(arg0, u32 *, 0x50);
             if ((temp_r0_4 >> 7U) & 1) {
                 temp_r5_5 = M2C_FIELD(arg0, volatile u32 *, 0x4C);
                 *(s32 *)(((temp_r5_5 >> 6U) & 4) + (((temp_r5_5 >> 0x18U) & 0xF) * 0x14) + (M2C_FIELD(arg0, u32 *, 0x58) + (((temp_r5_5 >> 0x12U) & 0x3C) + ((temp_r5_5 >> 0x17U) & 0x1E0)))) = -1;
             }
             ((BitObj *)((u8 *)arg0+4))->unk4C_17 = ((BitObj *)arg0)->unk4C_17;
-temp_r0_5=M2C_FIELD(arg0,u32 *,0x50);
+temp_r0_5=M2C_FIELD(arg0, u32 *, 0x50);
             if ((temp_r0_5 >> 0xEU) & 1) {
                 temp_r9 = M2C_FIELD(arg0, volatile u32 *, 0x4C);
                 temp_r7_2 = (((temp_r9 >> 0x18U) & 0xF) * 0x14) + (((temp_r9 >> 0x12U) & 0x3C) + ((temp_r9 >> 0x17U) & 0x1E0));
@@ -1634,7 +1635,7 @@ temp_r0_5=M2C_FIELD(arg0,u32 *,0x50);
                 M2C_FIELD(temp_r6_4, u8 *, 0x3) = 0xEA;
             }
             ((BitObj *)((u8 *)arg0+4))->unk4C_25 = ((BitObj *)arg0)->unk4C_25;
-temp_r0_6=M2C_FIELD(arg0,u32 *,0x50);
+temp_r0_6=M2C_FIELD(arg0, u32 *, 0x50);
             if ((temp_r0_6 >> 6U) & 1) {
                 temp_r9_2 = M2C_FIELD(arg0, volatile u32 *, 0x4C);
                 temp_r4_4 = M2C_FIELD(arg0, u8 **, 0x58);
@@ -1647,7 +1648,7 @@ temp_r0_6=M2C_FIELD(arg0,u32 *,0x50);
                 M2C_FIELD(temp_r4_5, u8 *, 0x3) = 0;
             }
             ((BitObj *)((u8 *)arg0+4))->unk4C_26 = ((BitObj *)arg0)->unk4C_26;
-temp_r0_7=M2C_FIELD(arg0,u32 *,0x50);
+temp_r0_7=M2C_FIELD(arg0, u32 *, 0x50);
             if ((temp_r0_7 >> 5U) & 1) {
                 temp_r7_3 = M2C_FIELD(arg0, volatile u32 *, 0x4C);
                 temp_r7_4 = (((temp_r7_3 >> 0x18U) & 0xF) * 0x14) + (((temp_r7_3 >> 0x12U) & 0x3C) + ((temp_r7_3 >> 0x17U) & 0x1E0));
