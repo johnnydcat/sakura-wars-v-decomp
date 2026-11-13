@@ -709,7 +709,6 @@ void fn_802B1760(s32 arg0) {
 }
 
 static inline s32 AdpcmMul(s32 a, s32 b) { return a * b; }
-static inline s32 AdpcmMulBA(s32 a, s32 b) { return b * a; }
 
 #pragma push
 #pragma peephole on
