@@ -7566,7 +7566,7 @@ void fn_802E9874(u8 *arg0) {
  u8 status;
  s32 handle;
  u8 kind, encryption;
- u16 new_var;
+ int new_var;
  new_var=arg0[1]+(arg0[2]<<8);
  status=arg0[0];
  addr[5]=arg0[3];
@@ -8423,13 +8423,12 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     void fn_802E96E8(void *);
     u8 *a = arg0;
     BteCommandPacket *p = fn_802D5BC0(2);
-    s32 len = 16, zero = 0, b0 = 5, b1 = 4;
     if (p == NULL) return 0;
-    p->length = len;
-    p->offset = zero;
-    p->opcodeLow = b0;
-    p->opcodeHigh = b1;
-    p->parameterLength = len - 3;
+    p->length = 16;
+    p->offset = 0;
+    p->opcodeLow = 5;
+    p->opcodeHigh = 4;
+    p->parameterLength = 13;
     p->parameters[0] = a[5];
     p->parameters[1] = a[4];
     p->parameters[2] = a[3];
@@ -12857,7 +12856,7 @@ void fn_802F66A4(void *arg0,s32 arg1,u32 arg2) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 7450
+#pragma opt_lifetimes off
 void *fn_802F6748(void *arg0) {
 s32 idx;
 u8 *next;
