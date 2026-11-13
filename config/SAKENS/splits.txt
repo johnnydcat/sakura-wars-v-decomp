@@ -652,6 +652,7 @@ RVL_SDK/text_80302D10.c:
 
 HBM/text_80317BB0.c:
 	.text       start:0x80317BB0 end:0x80325100
+	.rodata     start:0x803D8048 end:0x803D8428
 
 auto/text_80325100.c:
 	.text       start:0x80325100 end:0x80325114
@@ -659,6 +660,7 @@ auto/text_80325100.c:
 
 auto/text_80325114.c:
 	.text       start:0x80325114 end:0x8032B2B0
+	.rodata     start:0x803D8428 end:0x803D8498
 
 auto/text_8032B2B0.c:
 	.text       start:0x8032B2B0 end:0x8032B2C0
@@ -666,6 +668,7 @@ auto/text_8032B2B0.c:
 
 auto/text_8032B2C0.c:
 	.text       start:0x8032B2C0 end:0x8032B800
+	.rodata     start:0x803D8498 end:0x803D84A0
 
 auto/text_8032B800.c:
 	.text       start:0x8032B800 end:0x8032B814
@@ -673,6 +676,7 @@ auto/text_8032B800.c:
 
 auto/text_8032B814.c:
 	.text       start:0x8032B814 end:0x8032CCB0
+	.rodata     start:0x803D84A0 end:0x803D84B8
 
 auto/text_8032CCB0.c:
 	.text       start:0x8032CCB0 end:0x8032CCC4
@@ -680,6 +684,7 @@ auto/text_8032CCB0.c:
 
 auto/text_8032CCC4.c:
 	.text       start:0x8032CCC4 end:0x8032F1B0
+	.rodata     start:0x803D84B8 end:0x803D84D0
 
 auto/text_8032F1B0.c:
 	.text       start:0x8032F1B0 end:0x8032F1C4
@@ -687,6 +692,7 @@ auto/text_8032F1B0.c:
 
 auto/text_8032F1C4.c:
 	.text       start:0x8032F1C4 end:0x80337B20
+	.rodata     start:0x803D84D0 end:0x803D8538
 
 auto/text_80337B20.c:
 	.text       start:0x80337B20 end:0x80337BC4
@@ -694,6 +700,7 @@ auto/text_80337B20.c:
 
 HBM/text_80337BC4.c:
 	.text       start:0x80337BC4 end:0x8033B550
+	.rodata     start:0x803D8538 end:0x803D8598
 
 RVL_SDK/text_8033B550.c:
 	.text       start:0x8033B550 end:0x8035DB80
