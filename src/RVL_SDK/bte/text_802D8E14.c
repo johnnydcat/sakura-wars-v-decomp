@@ -15543,6 +15543,7 @@ Ret802FBED0 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  }
 }
 #pragma pop
+#pragma pop
 
 M2C_UNK fn_802FBFF0(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 void *fn_802D5BC0(s32);
