@@ -962,22 +962,14 @@ extern Triple lbl_803ED1CC;
 #pragma push
 #pragma pool_data on
 void fn_800D6918(void*); void fn_800D74F0(void*); void fn_800D7588(void*); void fn_800D7A74(void*); void fn_800D7A78(void*); void fn_800D7B60(void*);
-static Triple lbl_803ED2E8[8]={
- {0,-1,(s32)fn_800D6918},
- {0,-1,(s32)fn_800D74F0},
- {0,-1,(s32)fn_800D7588},
- {0,-1,(s32)fn_800D7A74},
- {0,-1,(s32)fn_800D7A78},
- {0,-1,(s32)fn_800D7B60},
- {0,-1,(s32)fn_800D6918},
- {0,-1,(s32)fn_800D6918}};
-#define menuStateD6918_1 lbl_803ED2E8[1]
-#define menuStateD6918_2 lbl_803ED2E8[2]
-#define menuStateD6918_3 lbl_803ED2E8[3]
-#define menuStateD6918_4 lbl_803ED2E8[4]
-#define menuStateD6918_5 lbl_803ED2E8[5]
-#define menuStateD6918_6 lbl_803ED2E8[6]
-#define menuStateD6918_7 lbl_803ED2E8[7]
+Triple lbl_803ED2E8={0,-1,(s32)fn_800D6918};
+static Triple menuStateD6918_1={0,-1,(s32)fn_800D74F0};
+static Triple menuStateD6918_2={0,-1,(s32)fn_800D7588};
+static Triple menuStateD6918_3={0,-1,(s32)fn_800D7A74};
+static Triple menuStateD6918_4={0,-1,(s32)fn_800D7A78};
+static Triple menuStateD6918_5={0,-1,(s32)fn_800D7B60};
+static Triple menuStateD6918_6={0,-1,(s32)fn_800D6918};
+static Triple menuStateD6918_7={0,-1,(s32)fn_800D6918};
 #pragma pop
 
 #pragma cplusplus on
