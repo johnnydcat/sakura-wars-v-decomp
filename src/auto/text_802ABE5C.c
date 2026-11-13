@@ -196,11 +196,12 @@ f32 fn_802AF9B0(s32 *, f32);
 #define VOL_U16(x) ((u16) ((x) <= lbl_80575184 ? 0 : (fn_802158B4(lbl_805751B0 * (x)) < 0xFFFF ? fn_802158B4(lbl_805751B0 * (x)) : 0xFFFF)))
 static inline u16 VolToU16(f32 x) {
     u16 r;
+    const u16 limit = 0xFFFF;
 
     if (x <= 0.0f) {
         r = 0;
     } else {
-        r = fn_802158B4(lbl_805751B0 * x) < 0xFFFF ? fn_802158B4(lbl_805751B0 * x) : 0xFFFF;
+        r = fn_802158B4(lbl_805751B0 * x) < limit ? fn_802158B4(lbl_805751B0 * x) : limit;
     }
     return r;
 }
@@ -1829,8 +1830,8 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
         break;
     }
     }
-    for (i = 0; i < 4; i++) {
-        sends.out[i] = center * sends.in[i];
+    for (i = 0; i != 4; ++i) {
+        sends.out[i] = sends.in[i] * center;
     }
     ((u16 *) arg3)[0] = VolToU16(l0);
     ((u16 *) arg3)[1] = VolToU16(r0);
