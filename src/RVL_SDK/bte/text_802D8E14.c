@@ -1326,6 +1326,13 @@ void fn_802DA2BC(void *arg0){
  if(p){*p=0x207;fn_802D92C0((s32)p);}
 }
 
+static inline void BteStartDA30C(u8 *timer, void (*cb)(void)) {
+ void fn_802D92DC(s32,s32,s32);
+ M2C_FIELD(lbl_804D8AF8,u8*,0x79)=1;
+ M2C_FIELD(lbl_804D8AF8,void (**)(void),0x48)=cb;
+ fn_802D92DC((s32)timer,0,3000);
+}
+
 #pragma push
 #pragma dont_inline on
 #pragma peephole off
@@ -1595,15 +1602,16 @@ void fn_802E347C(void *,s32);
 M2C_UNK fn_8021C474(void *,s32,s32);
 u8 event[0x110];
 u8 *base=lbl_804D8B74;
+s32 i;
 if(M2C_FIELD(base,void (**)(s32,void *),0x50)==0) return 11;
 if(arg2[0]==0) {
 fn_802D8E14(base+0xF8,arg0);
-base[0xFE]=arg1[0];base[0xFF]=arg1[1];base[0x100]=arg1[2];
+for(i=0;i<3;i++) base[0xFE + i]=arg1[i];
 if(((u8 (*)(void *,s32))fn_802E347C)(arg0,(s32)fn_802DAB74)==1) return 1;
 if((u8)lbl_80570448>=2) fn_802D8780((void *)0x501,lbl_8041AA58);
 }
 fn_802D8E14(event,arg0);
-event[0xFE]=arg1[0];event[0xFF]=arg1[1];event[0x100]=arg1[2];
+for(i=0;i<3;i++) event[0xFE + i]=arg1[i];
 fn_8021C474(event+6,(s32)arg2,32);
 event[0x26]=0;
 (*(void (**)(s32,void *))(lbl_804D8B74+0x50))(2,event);
@@ -16718,15 +16726,18 @@ fn_802D8D90((u8*)arg0+8,5,30);
 #pragma pop
 #pragma pop
 
-#pragma scheduling 7450
+#pragma scheduling 601
 void fn_802FF3EC(ConnEntry *arg0) {
     void fn_802FF950(ConnEntry *, void *, void *);
     void fn_802FF2BC(ConnEntry *, u8, void *);
+    ConnEntry *p = arg0;
 
-    if (((u8 *)arg0)[0x475] != 0) {
-        ((u8 *)arg0)[0x474] = 3, fn_802FF950(arg0, 0, 0);
+    if (((u8 *)p)[0x475] != 0) {
+        ((u8 *)p)[0x474] = 3;
+        fn_802FF950(p, 0, 0);
     } else {
-        *(u16 *)((u8 *)arg0 + 0x46C) = 0, fn_802FF2BC(arg0, 0, 0);
+        *(u16 *)((u8 *)p + 0x46C) = 0;
+        fn_802FF2BC(p, 0, 0);
     }
 }
 #pragma scheduling reset
