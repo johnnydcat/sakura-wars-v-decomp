@@ -6190,26 +6190,23 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
 #pragma dont_inline off
 #pragma always_inline on
 s32 fn_802E5A60(u32 arg0) {
-u8 fn_802EB944(s32,BteArg944);
-u8 *base=lbl_804D8ED8+arg0*0x34;
-u16 state;
-u16 next=5;
-BteArg944 reason=0x13;
-s32 result;
-if(arg0>=3U || (state=*(u16*)(base+0x185C))==0) return 7;
-if(*(u16*)(base+0x185E)==0xFFFF || state==6) {
-result=0;
-*(u16*)(base+0x185E)=0xFFFF;
-*(u16*)(base+0x185C)=result;
-*(u32*)(base+0x1864)=result;
-return result;
-}
-*(u16*)(base+0x185C)=next;
-if(!fn_802EB944(*(u16*)(base+0x185E),reason)) {
-*(u16*)(base+0x185C)=state;
-return 3;
-}
-return 1;
+    u8 fn_802EB944(s32, BteArg944);
+    u8 *base = lbl_804D8ED8 + arg0 * 0x34;
+    u16 state;
+
+    if (arg0 >= 3U || (state = *(u16*)(base + 0x185C)) == 0) return 7;
+    if (*(u16*)(base + 0x185E) == 0xFFFF || state == 6) {
+        *(u16*)(base + 0x185E) = 0xFFFF;
+        *(u16*)(base + 0x185C) = 0;
+        *(u32*)(base + 0x1864) = 0;
+        return 0;
+    }
+    *(u16*)(base + 0x185C) = 5;
+    if (!fn_802EB944(*(u16*)(base + 0x185E), 0x13)) {
+        *(u16*)(base + 0x185C) = state;
+        return 3;
+    }
+    return 1;
 }
 #pragma pop
 void fn_802E5B18(s32 arg0) {
@@ -9892,7 +9889,7 @@ return 0;
 #pragma push
 #pragma dont_inline off
 #pragma inline on
-#pragma scheduling 750
+#pragma scheduling 7400
 s32 fn_802EEB70(u32 idx) {
     M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
     extern u8 lbl_804DBB98[];
