@@ -13666,7 +13666,7 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     extern f32 lbl_80570FC8;
-    void *p;
+    register void *p;
     f32 f;
     s32 zero = 0;
 
@@ -14082,12 +14082,9 @@ f32 fn_800233F0(s32 arg0) {
 extern "C" f32 fn_80023428(void) {
     f32 fn_80381588(u8);
     extern const u8 lbl_803B7918[256];
-    extern u8 lbl_8056FDC0[1];
+    extern u8 lbl_8056FDC0;
     extern const f32 lbl_80570FDC;
-    const u8 *cp = lbl_8056FDC0;
-    u8 v = *cp + 1;
-    lbl_8056FDC0[0] = v;
-    return lbl_80570FDC * fn_80381588(lbl_803B7918[v]);
+    return lbl_80570FDC * fn_80381588(lbl_803B7918[++lbl_8056FDC0]);
 }
 #pragma pop
 #pragma cplusplus reset
@@ -14965,11 +14962,11 @@ s32 fn_80024FD8(void) {
     return 0x7A;
 }
 
-#pragma opt_lifetimes off
 #pragma push
 #pragma dont_inline off
 #pragma global_optimizer off
 #pragma cplusplus on
+#pragma opt_lifetimes on
 extern "C" void fn_80024FE0(void *arg0) {
 s32 fn_8037D2CC(s32,s32,s32); s32 fn_8037E314(s32,s32,s32);
 void fn_8036EB8C(s32,void*,void*); void fn_8002576C(void*,f32);
@@ -15024,7 +15021,7 @@ data=M2C_FIELD(arg0,void **,0x2c);
 raw3=M2C_FIELD(data,f32*,0x28); bits3=__lwbrx(&raw3,0);
 M2C_FIELD(arg0,f32*,0x54)=(*(f32*)&bits3)*lbl_80571014;
 raw5=M2C_FIELD(data,f32*,0x2c); bits5=__lwbrx(&raw5,0); low5=(*(f32*)&bits5);
-raw4=M2C_FIELD(data,f32*,0x28); bits4=__lwbrx(&raw4,0); upper5=(*(f32*)&bits4);
+raw4=M2C_FIELD(data,f32*,0x28); bits4=SwapU32p_8004747C(&raw4); upper5=(*(f32*)&bits4);
 M2C_FIELD(arg0,f32*,0x58)=(upper5-low5)/(lbl_80571018*(f32)((s32)SwapU32_80048E44(M2C_FIELD(data,u32*,0x14))));
 raw7=M2C_FIELD(data,f32*,0x58); bits7=__lwbrx(&raw7,0); low7=(*(f32*)&bits7);
 raw6=M2C_FIELD(data,f32*,0x5c); bits6=__lwbrx(&raw6,0); upper7=(*(f32*)&bits6);
@@ -15037,9 +15034,7 @@ return;
 fail:
 M2C_FIELD(arg0,s32*,0x0)|=0x40000000;
 }
-#pragma cplusplus reset
 #pragma pop
-#pragma opt_lifetimes reset
 
 void fn_80025458(void *arg0,s32 arg1,f32 dt) {
 void fn_8002576C(void *,f32);
@@ -26603,21 +26598,20 @@ void fn_80044218(Unk80044218 *arg0, f32 farg0) {
 void fn_80044504(void *);
 s32 fn_80381544(f32);
 M2C_UNK fn_803A1308(void *,void *,void *);
+f32 fn_800232F0(void *,s32,s32,f32,f32,f32);
 extern const f32 lbl_80571350,lbl_80571354,lbl_80571358;
 s32 y,z,x;
 u32 n,start;
-u32 u24; f32 v20;
-u32 u1C; f32 v18;
-u32 u14; f32 v10;
-u32 uC; f32 v8;
-void *p;
+u32 u0; f32 v0;
+u32 u1; f32 v1;
+u32 u2; f32 v2;
+u32 u3; f32 v3;
+s32 index;
+u32 kind,mode;
+f32 dt=farg0;
+f32 rawf,c,a,b;
 f32 wv,zv,yv,xv;
 f32 wv2,zv2,yv2,xv2;
-f32 dt=farg0;
-f32 c;
-f32 a;
-f32 b;
-u32 kind,mode;
 if(!(arg0->flags&0x40000000)) {
 start=arg0->index; 
 while(arg0->elapsed>=arg0->duration) {
@@ -26634,19 +26628,19 @@ fn_80044504(arg0);
 }
 farg0=arg0->duration-arg0->elapsed;
 arg0->elapsed=lbl_80571354;
-p=arg0->key;
 arg0->duration=farg0;
-v20=M2C_FIELD(p,f32 *,0x10); u24=__lwbrx(&v20,0);
-c=*(f32*)&u24;
+rawf=M2C_FIELD(M2C_FIELD(arg0,void **,0x74),f32 *,0x10);
+v0=rawf; u0=__lwbrx(&v0,0);
+c=*(f32*)&u0;
 if(lbl_80571350==c) {
 { xv2=arg0->end[0];yv2=arg0->end[1];zv2=arg0->end[2];wv2=arg0->end[3]; arg0->current[0]=xv2;arg0->current[1]=yv2;arg0->current[2]=zv2;arg0->current[3]=wv2; } goto integrate;
 }
-v8=M2C_FIELD(p,f32 *,0x14); uC=__lwbrx(&v8,0); c=*(f32*)&uC;
-mode=M2C_FIELD(p,u32 *,0x18);
-v10=M2C_FIELD(p,f32 *,0x10);u14=__lwbrx(&v10,0);b=*(f32*)&u14;
-v18=M2C_FIELD(p,f32 *,0x10);u1C=__lwbrx(&v18,0);a=*(f32*)&u1C-farg0;
-kind=M2C_FIELD(p,u32 *,0xC);
-fn_800232F0(arg0,(__rlwimi((kind>>8)&0xFF00,kind,8,24,31)|__rlwimi((kind<<8)&0xFF0000,kind,24,0,7)),(__rlwimi((mode>>8)&0xFF00,mode,8,24,31)|__rlwimi((mode<<8)&0xFF0000,mode,24,0,7)),a,b,c);
+v3=M2C_FIELD(M2C_FIELD(arg0,void **,0x74),f32 *,0x14); index=__lwbrx(&v3,0); u3=index; c=*(f32*)&u3;
+mode=M2C_FIELD(M2C_FIELD(arg0,void **,0x74),u32 *,0x18);
+v2=rawf; index=__lwbrx(&v2,0); u2=index; b=*(f32*)&u2;
+v1=rawf; u1=__lwbrx(&v1,0);
+kind=M2C_FIELD(M2C_FIELD(arg0,void **,0x74),u32 *,0xC);
+fn_800232F0(arg0,(__rlwimi((kind>>8)&0xFF00,kind,8,24,31)|__rlwimi((kind<<8)&0xFF0000,kind,24,0,7)),(__rlwimi((mode>>8)&0xFF00,mode,8,24,31)|__rlwimi((mode<<8)&0xFF0000,mode,24,0,7)),*(f32*)&u1-farg0,b,c);
 fn_803A1308((u8*)arg0+0x40,(u8*)arg0+0x50,(u8*)arg0+0x60);
 integrate:
 z=arg0->angles[2]+fn_80381544(lbl_80571358*(arg0->current[2]*dt));
