@@ -15308,7 +15308,7 @@ return (s32)p;
 
 M2C_UNK fn_80247B38(s32 arg0) {
 Ret80247EFC fn_80247EFC(s32,s32);
-M2C_UNK fn_80247BFC(s32,s32);
+void fn_80247BFC(s32,s32);
 M2C_UNK fn_80344220(u32);
 void fn_8035A870(u32);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -15336,7 +15336,7 @@ memset((void *)arg0,0,0xE4);
 #pragma use_lmw_stmw on
 #pragma push
 #pragma scheduling reset
-M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
+void fn_80247BFC(s32 arg0,s32 arg1) {
  extern const u8 lbl_803CE2E0[];
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
  u8 *base=(u8*)arg0;
@@ -16341,7 +16341,7 @@ void fn_80249868(void) {
 
 void fn_8024986C(s32 arg0) {
     Ret80247EFC fn_80247EFC(s32, s32);
-    M2C_UNK fn_80247BFC(s32, s32);
+    void fn_80247BFC(s32, s32);
     M2C_UNK fn_80247B38(s32);
 
     fn_80247EFC(arg0, 0);
@@ -16350,7 +16350,7 @@ void fn_8024986C(s32 arg0) {
 }
 
 void fn_802498B0(void) {
-    M2C_UNK fn_80247BFC();
+    void fn_80247BFC();
     fn_80247BFC();
 }
 
