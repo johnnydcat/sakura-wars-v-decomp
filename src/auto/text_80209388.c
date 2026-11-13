@@ -54,15 +54,6 @@ static inline void *NewString8020E2E4(void *dst, const char *name) {
  return ret;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void SendVariantArgsBDC8(s32 receiver, void *a, void *b, s32 n, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5) {
-M2C_UNK fn_800947C8(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
-fn_800947C8(receiver,0x100c1000,(s32*)&a,(s32*)&b,&n,(s32*)&f1,(s32*)&f2,(s32*)&f3,(s32*)&f4,(s32*)&f5);
-}
-#pragma pop
-
 static inline const char *VariantStr80209388(void *self) {
  extern u32 lbl_8056ED60[2];
  extern void *lbl_8056FC10;
@@ -1070,9 +1061,11 @@ s32 n; f32 f;
 void *a1,*b1; s32 i1; f32 f1,f2,f3,f4,f5;
 s32 n2; f32 f6;
 f32 f7;void *a2,*b2,*c2;
-void *x,*y,*z,*obj;
+struct {void *value;} first,second,third;
+void *obj;
+struct {s32 value;} result;
 f32 v1,v2,v3,v4,v5,converted;
-s32 count,ok,num,r,q,p,value;
+s32 count,ok,num,r,q,p;
 if(M2C_FIELD(arg0,s32*,0x10)>0){
 p=fn_80095D1C(0x1002);q=fn_80095D1C(0x1000);r=fn_80095D1C(0x100c);
 switch(M2C_FIELD(arg0,s32*,0x2c0)){
@@ -1088,7 +1081,7 @@ case 4:if(M2C_FIELD(q,u32*,4)&0x80000000)break;
 ok=0;if(M2C_FIELD(q,u32*,4)&0x40){if(M2C_FIELD(q,f32*,0x94)*M2C_FIELD(q,f32*,0x98)>=lbl_80574958)ok=1;}if(!ok)break;
 M2C_FIELD(arg0,s32*,0x2c0)++;
 case 5:
-if(M2C_FIELD(arg0,s32*,36)!=2)x=lbl_8056ED60;else {x=M2C_FIELD(arg0,void**,24);if(x)x=(u8*)x+12;else x=lbl_8056FC10;}
+if(M2C_FIELD(arg0,s32*,36)!=2)first.value=lbl_8056ED60;else {first.value=M2C_FIELD(arg0,void**,24);if(first.value)first.value=(u8*)first.value+12;else first.value=lbl_8056FC10;}
 if(M2C_FIELD(arg0,s32*,56)!=2)obj=lbl_8056ED60;else {obj=M2C_FIELD(arg0,void**,44);if(obj)obj=(u8*)obj+12;else obj=lbl_8056FC10;}
 count=VariantInt((Variant*)((u8*)arg0+0x3c));
 if(M2C_FIELD(arg0,s32*,96)==0) v1=(f32)M2C_FIELD(arg0,s32*,80);else if(M2C_FIELD(arg0,s32*,96)==1)v1=M2C_FIELD(arg0,f32*,80);else v1=lbl_80574948;
@@ -1096,12 +1089,12 @@ if(M2C_FIELD(arg0,s32*,116)==0) v2=(f32)M2C_FIELD(arg0,s32*,100);else if(M2C_FIE
 if(M2C_FIELD(arg0,s32*,136)==0) v3=(f32)M2C_FIELD(arg0,s32*,120);else if(M2C_FIELD(arg0,s32*,136)==1)v3=M2C_FIELD(arg0,f32*,120);else v3=lbl_80574948;
 if(M2C_FIELD(arg0,s32*,156)==0) v4=(f32)M2C_FIELD(arg0,s32*,140);else if(M2C_FIELD(arg0,s32*,156)==1)v4=M2C_FIELD(arg0,f32*,140);else v4=lbl_80574948;
 if(M2C_FIELD(arg0,s32*,176)==0) v5=(f32)M2C_FIELD(arg0,s32*,160);else if(M2C_FIELD(arg0,s32*,176)==1)v5=M2C_FIELD(arg0,f32*,160);else v5=lbl_80574948;
-f5=v5;f4=v4;f3=v3;f2=v2;f1=v1;i1=count;b1=obj;a1=x;fn_800947C8(r,0x100c1000,(s32*)&a1,(s32*)&b1,&i1,(s32*)&f1,(s32*)&f2,(s32*)&f3,(s32*)&f4,(s32*)&f5);
+f5=v5;f4=v4;f3=v3;f2=v2;f1=v1;i1=count;b1=obj;a1=first.value;fn_800947C8(r,0x100c1000,(s32*)&a1,(s32*)&b1,&i1,(s32*)&f1,(s32*)&f2,(s32*)&f3,(s32*)&f4,(s32*)&f5);
 M2C_FIELD(arg0,s32*,0x2c0)++;
 case 6:if(M2C_FIELD(r,u32*,4)&0x80000000)break;
 fn_80094348(p,0x10021003);M2C_FIELD(q,u32*,4)&=~0x8000;
-value=M2C_FIELD(r,s32*,0x80);fn_80094348(r,2);
-b.obj=0;b.value.i=value;b.type=0;M2C_FIELD(arg0,u16*,0x2bc)|=0x80;fn_8009AE54((s32)arg0+0x29c,&b);if(&b.obj!=NULL){obj=b.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
+result.value=M2C_FIELD(r,s32*,0x80);fn_80094348(r,2);
+b.obj=0;b.value.i=result.value;b.type=0;M2C_FIELD(arg0,u16*,0x2bc)|=0x80;fn_8009AE54((s32)arg0+0x29c,&b);if(&b.obj!=NULL){obj=b.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
 }
 }else{
 p=fn_80095D1C(0x1002);q=fn_80095D1C(0x1000);r=fn_80095D1C(0x1008);
@@ -1119,15 +1112,15 @@ ok=0;if(M2C_FIELD(q,u32*,4)&0x40){if(M2C_FIELD(q,f32*,0x94)*M2C_FIELD(q,f32*,0x9
 M2C_FIELD(arg0,s32*,0x2c0)++;
 case 5:
 if(M2C_FIELD(arg0,s32*,36)==0) converted=(f32)M2C_FIELD(arg0,s32*,20);else if(M2C_FIELD(arg0,s32*,36)==1)converted=M2C_FIELD(arg0,f32*,20);else converted=lbl_80574948;
-if(M2C_FIELD(arg0,s32*,56)!=2)x=lbl_8056ED60;else {x=M2C_FIELD(arg0,void**,44);if(x)x=(u8*)x+12;else x=lbl_8056FC10;}
-if(M2C_FIELD(arg0,s32*,76)!=2)y=lbl_8056ED60;else {y=M2C_FIELD(arg0,void**,64);if(y)y=(u8*)y+12;else y=lbl_8056FC10;}
-if(M2C_FIELD(arg0,s32*,96)!=2)z=lbl_8056ED60;else {z=M2C_FIELD(arg0,void**,84);if(z)z=(u8*)z+12;else z=lbl_8056FC10;}
-b2=y;a2=x;c2=z;f7=converted;fn_80094540(r,0x10081000,(s32*)&f7,(s32*)&a2,(s32*)&b2,(s32*)&c2);
+if(M2C_FIELD(arg0,s32*,56)!=2)first.value=lbl_8056ED60;else {first.value=M2C_FIELD(arg0,void**,44);if(first.value)first.value=(u8*)first.value+12;else first.value=lbl_8056FC10;}
+if(M2C_FIELD(arg0,s32*,76)!=2)second.value=lbl_8056ED60;else {second.value=M2C_FIELD(arg0,void**,64);if(second.value)second.value=(u8*)second.value+12;else second.value=lbl_8056FC10;}
+if(M2C_FIELD(arg0,s32*,96)!=2)third.value=lbl_8056ED60;else {third.value=M2C_FIELD(arg0,void**,84);if(third.value)third.value=(u8*)third.value+12;else third.value=lbl_8056FC10;}
+b2=second.value;a2=first.value;c2=third.value;f7=converted;fn_80094540(r,0x10081000,(s32*)&f7,(s32*)&a2,(s32*)&b2,(s32*)&c2);
 M2C_FIELD(arg0,s32*,0x2c0)++;
 case 6:if(M2C_FIELD(r,u32*,4)&0x80000000)break;
 fn_80094348(p,0x10021003);M2C_FIELD(q,u32*,4)&=~0x8000;
-value=M2C_FIELD(r,s32*,0x80);fn_80094348(r,2);
-c.obj=0;c.value.i=value;c.type=0;M2C_FIELD(arg0,u16*,0x2bc)|=0x80;fn_8009AE54((s32)arg0+0x29c,&c);if(&c.obj!=NULL){obj=c.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
+result.value=M2C_FIELD(r,s32*,0x80);fn_80094348(r,2);
+c.obj=0;c.value.i=result.value;c.type=0;M2C_FIELD(arg0,u16*,0x2bc)|=0x80;fn_8009AE54((s32)arg0+0x29c,&c);if(&c.obj!=NULL){obj=c.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
 }
 }}
 #pragma pop
