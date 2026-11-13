@@ -11117,8 +11117,6 @@ static inline void TouchW8023ED88(volatile W8023ED88 *p) {
 #pragma push
 #pragma global_optimizer on
 #pragma optimization_level 2
-#pragma peephole off
-#pragma scheduling 604
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
