@@ -2864,7 +2864,7 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
             fn_8034B0C0(arg0->alarm0);
             M2C_FIELD(arg0, u8 *, 6) = 0;
             fn_8034B0C0(arg0->alarm1);
-            M2C_FIELD(arg0, volatile u8 *, 7) = 0;
+            M2C_FIELD(arg0, u8 *, 7) = 0;
             arg0->flags[6] = 0;
             arg0->flags[1] = 0;
             arg0->flags[2] = 1;
