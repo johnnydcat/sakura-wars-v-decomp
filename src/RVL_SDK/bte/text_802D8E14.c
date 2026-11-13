@@ -1,14 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-static inline void BteArmTimerDA30C(u8 *timer, void (*callback)(void), u8 *active) {
-    void fn_802D92DC(s32,s32,s32);
-    *active = 1;
-    M2C_FIELD(timer,void (**)(void),8) = callback;
-    fn_802D92DC((s32)timer,0,3000);
-}
-#pragma pop
 
 
 
@@ -15470,14 +15461,15 @@ Ret802FBCE0 fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5)
 void fn_802FBDC8(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 void fn_802FBB48(void*,s32,void*);
-BteCommandHeader *p=fn_802D5BC0(2);
-void *q=p;
+struct { void *p; } pkt;
+u8 *p=fn_802D5BC0(2);
 if(p) {
-p->offset=12;
-p->data[12]=(arg1?2:0)|0xA1;
-p->data[13]=1;
-p->len=2;
-fn_802FBB48(arg0,0,q);
+M2C_FIELD(p,u16 *,4)=12;
+pkt.p=p;
+p[20]=(arg1?2:0)|0xA1;
+p[21]=1;
+M2C_FIELD(p,u16 *,2)=2;
+fn_802FBB48(arg0,0,pkt.p);
 }
 }
 #pragma pop
