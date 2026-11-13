@@ -11120,6 +11120,7 @@ Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, 
     u32 reg;
     struct GXRef { void *p; } gx;
     volatile GXWritePipe *pipe = (volatile GXWritePipe *) 0xCC008000;
+    u16 *sent;
 
     reg = 0xF3000000;
     reg = __rlwimi(reg, arg1, 0, 24, 31);
@@ -11130,7 +11131,8 @@ Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, 
     pipe->byte = 0x61;
     gx = *(struct GXRef *)&__GXData;
     pipe->word = reg;
-    M2C_FIELD(gx.p, u16 *, 2) = 0;
+    sent = (u16 *)((u8 *)gx.p + 2);
+    *sent = 0;
 }
 #pragma always_inline reset
 #pragma dont_inline reset
@@ -11481,9 +11483,6 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-#pragma push
-#pragma opt_lifetimes off
-#pragma scheduling 604
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern GXDataPointer __GXData;
     u32 reg = 0;
