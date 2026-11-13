@@ -588,7 +588,7 @@ void fn_80337BD0(void *);
 extern s8 lbl_804E7428[16];
 ControllerInitState *state=(ControllerInitState*)lbl_804E7428; s32 off; s32 i; u8 *p; s32 j;
 if(fn_8035A570() && state->initialized==0) {
-for(j=0;j<16;j++) lbl_804E7428[j]=-1;
+{ s8 *q=state->channels; for(j=0;j<16;j++) *q++=-1; }
 { s8 *q=state->voices; for(j=0;j<96;j++) *q++=-1; }
 state->entries=state->storage;
 for(i=0,off=0;i<16;i++,off+=0x64) {
@@ -937,6 +937,12 @@ void fn_803394E0(s32 arg0) {
     lbl_804E7428[arg0] = -1;
     lbl_804E7438[v] = -1;
 }
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void ClearPair80339(s8 *a, s8 *b) { *b = *a = -1; }
 #pragma pop
 
 #pragma push
