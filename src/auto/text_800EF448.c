@@ -9037,7 +9037,7 @@ void *fn_800FD600(void *arg0) {
 
 #pragma push
 #pragma auto_inline off
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_800FD644(void *arg0, s32 arg1) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     extern s32 lbl_8056FFBC;
