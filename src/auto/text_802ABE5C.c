@@ -194,7 +194,7 @@ f32 fn_802AF870(f32);
 f32 fn_802AF8D0(void *, f32);
 f32 fn_802AF9B0(s32 *, f32);
 #define VOL_U16(x) ((u16) ((x) <= lbl_80575184 ? 0 : (fn_802158B4(lbl_805751B0 * (x)) < 0xFFFF ? fn_802158B4(lbl_805751B0 * (x)) : 0xFFFF)))
-static inline u32 VolToU16(f32 x) {
+static inline u16 VolToU16(f32 x) {
     u16 r;
 
     if (x <= lbl_80575184) {
@@ -1737,15 +1737,15 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
         g2 = M2C_FIELD(arg0, f32 *, 0xCC);
         g3 = M2C_FIELD(arg0, f32 *, 0xD0);
     }
-    a0 = gain * (g0 > lbl_80575180 ? lbl_80575180 : (g0 < 0.0f ? 0.0f : g0));
-    a1 = gain * (g1 > lbl_80575180 ? lbl_80575180 : (g1 < 0.0f ? 0.0f : g1));
-    a2 = gain * (g2 > lbl_80575180 ? lbl_80575180 : (g2 < 0.0f ? 0.0f : g2));
-    a3 = gain * (g3 > lbl_80575180 ? lbl_80575180 : (g3 < 0.0f ? 0.0f : g3));
+    a0 = gain * (g0 > lbl_80575180 ? lbl_80575180 : (g0 < lbl_80575184 ? lbl_80575184 : g0));
+    a1 = gain * (g1 > lbl_80575180 ? lbl_80575180 : (g1 < lbl_80575184 ? lbl_80575184 : g1));
+    a2 = gain * (g2 > lbl_80575180 ? lbl_80575180 : (g2 < lbl_80575184 ? lbl_80575184 : g2));
+    a3 = gain * (g3 > lbl_80575180 ? lbl_80575180 : (g3 < lbl_80575184 ? lbl_80575184 : g3));
     for (i = 0; i < 4; i++) {
         if (flags & (2 << i)) {
             send[i] = M2C_FIELD(arg0, f32 *, 0xD4 + i * 4);
         } else {
-            send[i] = 0.0f;
+            send[i] = lbl_80575184;
         }
     }
     mode.type = 0;
@@ -1768,15 +1768,15 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
         t = M2C_FIELD(arg0, f32 *, 0xB0) + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x38);
         if (arg1 == 0) {
             L = fn_802AF8D0(&mode, pan);
-            R = 0.0f;
+            R = lbl_80575184;
         } else if (arg1 == 1) {
-            L = 0.0f;
+            L = lbl_80575184;
             R = fn_802AF8D0(&mode, -pan);
         }
         front = fn_802AF9B0((s32 *) &mode, t);
         t = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - t);
     } else {
-        t = 0.0f;
+        t = lbl_80575184;
         if (M2C_FIELD(arg0, s32 *, 0x8C) == 2) {
             if (arg1 == 0) {
                 t = lbl_805751A8;
@@ -1801,16 +1801,16 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     center = lbl_80575190 * (L + R);
     switch (fn_80294240(fn_802939F0())) {
     case 0:
-        l0 = a0 * L; r0 = a0 * R; v[5] = 0.0f;
-        l1 = a1 * L; r1 = a1 * R; v[4] = 0.0f;
-        l2 = a2 * L; r2 = a2 * R; v[3] = 0.0f;
-        v[2] = a3 * L; v[1] = a3 * R; v[0] = 0.0f;
+        l0 = a0 * L; r0 = a0 * R; v[5] = lbl_80575184;
+        l1 = a1 * L; r1 = a1 * R; v[4] = lbl_80575184;
+        l2 = a2 * L; r2 = a2 * R; v[3] = lbl_80575184;
+        v[2] = a3 * L; v[1] = a3 * R; v[0] = lbl_80575184;
         break;
     case 3:
-        r0 = l0 = a0 * center; v[5] = 0.0f;
-        r1 = l1 = a1 * center; v[4] = 0.0f;
-        r2 = l2 = a2 * center; v[3] = 0.0f;
-        v[1] = v[2] = a3 * center; v[0] = 0.0f;
+        r0 = l0 = a0 * center; v[5] = lbl_80575184;
+        r1 = l1 = a1 * center; v[4] = lbl_80575184;
+        r2 = l2 = a2 * center; v[3] = lbl_80575184;
+        v[1] = v[2] = a3 * center; v[0] = lbl_80575184;
         break;
     case 1:
         l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (subValue[0] * t);
