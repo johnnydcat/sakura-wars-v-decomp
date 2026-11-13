@@ -65,6 +65,7 @@ u32 OSGetTick(void);
 #pragma push
 #pragma dont_inline off
 static inline u8 WpadRotateByte(s32 value,u8 shift) { shift=shift%8; return (value<<shift)|(value>>(8-shift)); }
+static inline u8 WpadRotateByteRight(s32 value,u8 shift) { shift=shift%8; return (value>>shift)|(value<<(8-shift)); }
 #pragma pop
 static u16 lbl_804A65E8[60]={0};
 static u8 lbl_804A6660[120]={0};
@@ -3491,8 +3492,8 @@ s32 fn_802BECB0(void) {
     extern s32 lbl_80570314;
     u8 buf[28];
     u32 *base=lbl_804A6778;
-    u16 *v = (u16 *)(base + 0x100);
-    u8 *e = (u8 *)(base + 0x106);
+    u16 *v = (u16 *)(lbl_804A6778 + 0x100);
+    u8 *e = (u8 *)(lbl_804A6778 + 0x106);
     u8 *p = buf;
     s32 n;
     u32 crc;
@@ -10873,7 +10874,6 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
     ReverbHiExpBus *bus;
     f32 inSample, early, preOut, fused, tmp, out, lpfIn;
     f32 lpf, allpassCoef, lpfInv, fusedGain, crosstalk;
-    f32 sum, mix;
     u32 samp;
     u32 ch;
     u32 i;
@@ -10953,15 +10953,15 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
             outTmp[ch] = out + early;
         }
 
-        sum = outTmp[1] + outTmp[2];
-        mix = sum * crosstalk;
-        outBuf[0] = outTmp[0] + mix;
-        sum = outTmp[0] + outTmp[2];
-        mix = sum * crosstalk;
-        outBuf[1] = outTmp[1] + mix;
-        sum = outTmp[0] + outTmp[1];
-        mix = sum * crosstalk;
-        outBuf[2] = outTmp[2] + mix;
+        tmp = outTmp[1] + outTmp[2];
+        out = tmp * crosstalk;
+        outBuf[0] = outTmp[0] + out;
+        tmp = outTmp[0] + outTmp[2];
+        out = tmp * crosstalk;
+        outBuf[1] = outTmp[1] + out;
+        tmp = outTmp[0] + outTmp[1];
+        out = tmp * crosstalk;
+        outBuf[2] = outTmp[2] + out;
 
         *input[0]++ = (s32)(outBuf[0] * rv->outGain);
         *input[1]++ = (s32)(outBuf[1] * rv->outGain);
