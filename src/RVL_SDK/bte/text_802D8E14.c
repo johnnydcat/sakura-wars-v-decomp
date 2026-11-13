@@ -6429,6 +6429,7 @@ return n;
 }
 #pragma push
 #pragma opt_common_subs off
+#pragma global_optimizer off
 s32 fn_802E6084(void) {
 extern u8 lbl_804D8ED8[];
 u8 *p = lbl_804D8ED8;
