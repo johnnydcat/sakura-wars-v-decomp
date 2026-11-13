@@ -12888,7 +12888,6 @@ p[0x34]=0; M2C_FIELD(p,u32 *,4)=0; p[0x37]=1;
 M2C_FIELD(p,void **,0x28)=p;
 return p;
 }
-#pragma opt_lifetimes reset
 
 #pragma scheduling reset
 #pragma push
