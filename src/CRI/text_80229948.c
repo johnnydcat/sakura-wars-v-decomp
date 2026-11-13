@@ -14511,17 +14511,24 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     extern const u8 lbl_803CE0E0[440];
     HookState *state = &lbl_80460E38;
+    HookCallback *cb;
 
     if ((u32)arg1 > 5) {
-        struct { HookCallback *p; } cb; const u8 *message=lbl_803CE0E0 + 0xE9; cb.p=(HookCallback*)&state->report;
-        if(message==NULL) ((void (*)(s32,void*))state->report.fn)(cb.p->arg,NULL);
-        else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-        if(state->report.fn) ((void (*)(s32,void*))state->report.fn)(cb.p->arg,state->message);}
+        const u8 *message = lbl_803CE0E0 + 0xE9;
+        cb = (HookCallback *)&state->report;
+        if (message == NULL) state->report.fn(cb->arg, NULL);
+        else {
+            fn_80249920((s32)state->message, 0x100, (s32)message, 0xFF);
+            if (state->report.fn) state->report.fn(cb->arg, state->message);
+        }
     } else if ((u32)arg0 > 7) {
-        struct { HookCallback *p; } cb; const u8 *message=lbl_803CE0E0 + 0x10B; cb.p=(HookCallback*)&state->report;
-        if(message==NULL) ((void (*)(s32,void*))state->report.fn)(cb.p->arg,NULL);
-        else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-        if(state->report.fn) ((void (*)(s32,void*))state->report.fn)(cb.p->arg,state->message);}
+        const u8 *message = lbl_803CE0E0 + 0x10B;
+        cb = (HookCallback *)&state->report;
+        if (message == NULL) state->report.fn(cb->arg, NULL);
+        else {
+            fn_80249920((s32)state->message, 0x100, (s32)message, 0xFF);
+            if (state->report.fn) state->report.fn(cb->arg, state->message);
+        }
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -14530,10 +14537,15 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) { struct { HookCallback *p; } cb; const u8 *message=lbl_803CE0E0 + 0x131; cb.p=(HookCallback*)&state->report;
-        if(message==NULL) ((void (*)(s32,void*))state->report.fn)(cb.p->arg,NULL);
-        else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-        if(state->report.fn) ((void (*)(s32,void*))state->report.fn)(cb.p->arg,state->message);}}
+        if (slot->fn != 0) {
+            const u8 *message = lbl_803CE0E0 + 0x131;
+            cb = (HookCallback *)&state->report;
+            if (message == NULL) state->report.fn(cb->arg, NULL);
+            else {
+                fn_80249920((s32)state->message, 0x100, (s32)message, 0xFF);
+                if (state->report.fn) state->report.fn(cb->arg, state->message);
+            }
+        }
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -15190,7 +15202,7 @@ extern const char *const lbl_803CE2DC;
 extern u8 lbl_80461350[];
 const char *version = lbl_803CE2DC;
 if (lbl_80461348 == 0) memset(lbl_80461350,0,0xE40);
-lbl_80461348 = lbl_80461348 + 1;
+lbl_80461348++;
 }
 #pragma pop
 void fn_802475DC(void) {
@@ -15433,12 +15445,14 @@ p = (u8 *)arg0;
 for (i = 0; i < (s8)((u8 *)arg0)[3]; i++) {
 h = M2C_FIELD(p, s32 *, 8);
 if (h != 0) {
+u16 one = 1;
+u16 ten = 10;
 end = M2C_FIELD(arg0, s32 *, 0x18) * 2;
 addr = M2C_FIELD(p, u32 *, 0x10) + 0x80000000;
-current = addr + arg1;
 end = addr + end - 2;
-cmd[0] = 1;
-cmd[1] = 10;
+current = addr + arg1;
+cmd[0] = one;
+cmd[1] = ten;
 cmd[2] = addr >> 17;
 cmd[3] = addr >> 1;
 cmd[4] = end >> 17;
@@ -23527,6 +23541,7 @@ static inline s32 fn_80257BE8_inline(void *arg0, s32 arg1) {
 
 #pragma opt_lifetimes on
 #pragma push
+#pragma opt_lifetimes off
 #pragma dont_inline off
 #pragma inline on
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
@@ -23540,11 +23555,8 @@ s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
         var_r4 = (s32 *) lbl_80471E10;
     } else {
         if (fn_8025A390() != 0) {
-            ((s32 *) lbl_80471E10)[2] = 0xFF030203;
-            if (lbl_80471E10[0] != NULL) {
-                ((void (*)(void *)) lbl_80471E10[0])(lbl_80471E10[1]);
-            }
-            return 0xFF030203;
+            s32 code = 0xFF030203;
+            return fn_80257BE8_inline(NULL, code);
         }
         var_r4 = (s32 *) (owner.address + 0xBDC);
     }
@@ -27239,6 +27251,7 @@ break;
 }
 }
 
+#pragma push
 #pragma scheduling 750
 void fn_8026077C(void *arg0) {
     s32 count;
@@ -27281,6 +27294,7 @@ void fn_8026077C(void *arg0) {
     }
 }
 #pragma scheduling reset
+#pragma pop
 
 void fn_8026097C(void) {
 
