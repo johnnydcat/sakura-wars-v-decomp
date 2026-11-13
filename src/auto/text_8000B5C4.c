@@ -911,6 +911,11 @@ static inline void CenterBounds_8005E058(void *arg0, f32 x, f32 y, f32 z) {
  M2C_FIELD(arg0,f32 *,0x48)=y+M2C_FIELD(arg0,f32 *,0x58);
  M2C_FIELD(arg0,f32 *,0x4C)=z+M2C_FIELD(arg0,f32 *,0x5C);
 }
+static inline void SetBounds_8005E058(void *arg0, f32 x, f32 y, f32 z) {
+ SetVec3One_8005E058(&M2C_FIELD(arg0,f32 *,0x54),x,y,z);
+ CenterBounds_8005E058(arg0,SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[2]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[4]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[6]));
+}
+
 typedef const f32 Const13B0;
 static inline void SetExtent_80046DF0(void *arg0, Vec4_80048EF0 *lo, Vec4_80048EF0 *hi) {
     f32 fn_8039DF18(f32);
