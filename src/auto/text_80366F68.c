@@ -1824,6 +1824,7 @@ void fn_8036989C(void) {
 typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
 #pragma push
 #pragma opt_propagation off
+#pragma peephole off
 void fn_803698A0(void *arg0, u8 *arg1) {
 M2C_UNK fn_80387F80(void *); void fn_80369D3C(void *,s32); void fn_80369BD8(void *,const void *); void fn_80369B04(s32,s32); void fn_80369B1C(s32,s32); M2C_UNK fn_80369C7C(void *,f32,f32);
 extern const Colors698A0 lbl_803D8D38; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
@@ -6730,8 +6731,8 @@ void fn_80371F68(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma dont_inline on
+#pragma dont_inline on
 #pragma push
-#pragma opt_lifetimes off
 void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_803A1100(f32 *, f32 *);
     const f32 *pos = (const f32 *)arg1;
