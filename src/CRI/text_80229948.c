@@ -3,7 +3,7 @@
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline u16 CriSwapSample64F4(u16 sample) { return ((sample & 0xFF) << 8) | ((sample >> 8) & 0xFF); }
+static inline u32 CriSwapSample64F4(u32 sample) { return ((sample & 0xFF) << 8) | ((sample >> 8) & 0xFF); }
 #pragma pop
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
@@ -8085,6 +8085,7 @@ void fn_802364F4(void *arg0) {
  s32 offset;
  u16 *base;
  s32 i,n;
+u16 (*stereo)[2];
  if(M2C_FIELD(arg0,s32 *,4)==1 && fn_802335FC(M2C_FIELD(arg0,s32 *,8))==0){
  ((void (*)(s32,void *,void *,void *))M2C_FIELD(arg0,void **,0x78))(M2C_FIELD(arg0,s32 *,0x7C),&((s32 *)arg0)[26],&((s32 *)arg0)[27],&((s32 *)arg0)[28]);
  offset=M2C_FIELD(arg0,s32 *,0x68);
@@ -8094,8 +8095,9 @@ void fn_802364F4(void *arg0) {
  base=M2C_FIELD(arg0,u16 **,0x5C);
  left=base+offset;
  if(M2C_FIELD(arg0,s8 *,0xE)==2){
+ stereo=(u16 (*)[2])src;
  right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset);
- for(i=0;i<n;i++){left[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
+ for(i=0;i<n;i++){left[i]=((stereo[i][0]&0xFF)<<8)|((stereo[i][0]>>8)&0xFF);right[i]=((stereo[i][1]&0xFF)<<8)|((stereo[i][1]>>8)&0xFF);}
  }else{
  for(i=0;i<n;i++) left[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
  }
