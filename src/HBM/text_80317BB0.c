@@ -21,6 +21,7 @@ struct HBMLayoutD5F0 {
     virtual void s10(); virtual void s11(); virtual void s12();
     virtual void *FindPane(void *,s32);
 };
+extern "C" { static inline void HBMUpdatePos(void *pane, void *owner) { ((HBMLayoutD5F0*)pane)->Update((u8*)owner + 0x258); } }
 struct HBMNodeRegistrar { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void AddNode(void*); };
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -3519,9 +3520,9 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
   }
   fn_8031A6B0(M2C_FIELD(arg0,u8**,0x2BC));
   fn_8031D5F0((M2C_UNK)arg0,0);
+  one=1;
   q=M2C_FIELD(t,f32*,0x300)/M2C_FIELD(M2C_FIELD(*(void**)lbl_804E7368,void**,4),f32*,0x30);
   zero=0;
-  one=1;
   M2C_FIELD(arg0,u8*,0x460)=one;
   M2C_FIELD(arg0,s32*,0x454)=zero;
   M2C_FIELD(arg0,s32*,0x45C)=zero;
@@ -5410,8 +5411,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
         p += table[i];
         if (p[0x15] == 0) {
-            register void **vt = (void **)*arg1;
-            r = ((void *(*)(void *, void *, s32))vt[15])(arg1, p, arg2);
+            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C))(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -5420,8 +5420,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
                 fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
             }
         } else {
-            register void **vt = (void **)*arg1;
-            r = ((void *(*)(void *, void *, s32))vt[16])(arg1, p, arg2);
+            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40))(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
