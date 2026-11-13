@@ -3274,10 +3274,9 @@ s32 fn_8000F2F4(s32 arg0) {
 }
 
 #pragma push
-#pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-extern "C" void fn_8000F39C(const void *arg0) {
+void fn_8000F39C(const void *arg0) {
 extern s32 lbl_8043B210[24];
 extern const f32 lbl_80570CA0, lbl_80570CA4, lbl_80570CA8;
 u32 unk5C;
