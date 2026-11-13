@@ -11120,7 +11120,7 @@ return (s32)p;
 #pragma opt_loop_invariants on
 #pragma opt_loop_invariants on
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 s32 fn_8034FEF0(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 extern u16 lbl_8056F948;
 extern void *lbl_80570730;
@@ -11133,7 +11133,7 @@ s32 index, row, col;
 s32 ybase, xbase, x, y;
 s32 sx, sy, dx;
 s32 sourceRow, sourceY, destRow;
-u32 destY;
+s32 destY;
 u8 *data, *palette;
 u16 enc = fn_8034F730();
 
@@ -11163,7 +11163,7 @@ s32 pixel;
 s32 sourceOffset;
 s32 mask;
 sx=xbase+x; dx=arg2+x;
-dst=(u8*)(destRow+(dx/8)*32+destY);
+dst=(u8*)(destRow+(dx/8)*32)+destY;
 offset=(dx%8)/2;
 sourceOffset=(s32)((font->sheetWidth*4)&~31)/2*sourceRow;
 sourceOffset+=(sx/8)*16;
