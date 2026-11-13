@@ -864,6 +864,21 @@ struct PartnerVt {
     virtual void v24(); virtual void v25(); virtual s32 CanPair(void *other, s32 a, s32 b);
 };
 extern "C" { static inline s32 Actor_CanPair(void *p, void *other) { return ((PartnerVt *) p)->CanPair(other, 0, 0); } }
+struct PairVt548C {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual s32 v45(void *other);
+};
 
 extern "C" { static inline void Actor_v44(void *p, s32 a, s32 b, s32 c) { ((ActorVt *) p)->v44(a, b, c); }
 static inline void Actor_v50(void *p) { ((ActorVt *) p)->v50(); }
@@ -7370,8 +7385,9 @@ void fn_80190DF4(void *arg0) {
     mgr = lbl_8056FF88;
     fn_801AFCEC(mgr ? M2C_FIELD(mgr, void **, 0x88) : NULL);
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11)) {
-        fn_801A0C20(M2C_FIELD(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48),
-                    Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C)) ? 0x1B : 0x1A, 0, 1, -1, lbl_805733D8);
+        s32 kind[1]; kind[0] = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C)) ? 0x1B : 0x1A;
+        mgr = lbl_8056FF88;
+        fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), kind[0], 0, 1, -1, lbl_805733D8);
     }
 }
 
@@ -9545,10 +9561,10 @@ fn_8037ED84(points[0],lbl_80573470,M2C_FIELD(actor,f32*,0xBC),M2C_FIELD(actor,f3
 scale=lbl_80573474;
 if(arg4==0){
 y=delta.y;
-extra=y>=lbl_80573470?lbl_80573470:lbl_80573478*fn_8039DF18(y);
+extra=y>=lbl_80573470?lbl_80573470:fn_8039DF18(y)*lbl_80573478;
 fn_8037ED84(points[1],M2C_FIELD(arg0,f32*,0x8C)*scale,delta.x*scale+M2C_FIELD(actor,f32*,0xBC),(delta.y*scale+M2C_FIELD(actor,f32*,0xC0))+extra,delta.z*scale+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 y=delta.y;extra=lbl_80573470;scale=lbl_8057347C;
-if(y>=extra)extra=lbl_80573478*fn_8039DF18(y);
+if(y>=extra)extra=fn_8039DF18(y)*lbl_80573478;
 fn_8037ED84(points[2],M2C_FIELD(arg0,f32*,0x8C)*scale,delta.x*scale+M2C_FIELD(actor,f32*,0xBC),(delta.y*scale+M2C_FIELD(actor,f32*,0xC0))+extra,delta.z*scale+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 }else{
 fn_8037ED84(points[1],M2C_FIELD(arg0,f32*,0x8C)*scale,delta.x*scale+M2C_FIELD(actor,f32*,0xBC),lbl_80573480+M2C_FIELD(actor,f32*,0xC0),delta.z*scale+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
@@ -23492,9 +23508,10 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         void *table;
         void *next;
         u32 index;
-        void *hasList;
-        void *previous = M2C_FIELD(arg0,void**,0x1BC);
-        hasList=M2C_FIELD(arg0,void**,0x21C);
+        u32 hasList;
+        void *previous;
+        hasList = M2C_FIELD(arg0, u32 *, 0x21C);
+        previous = M2C_FIELD(arg0, void **, 0x1BC);
         M2C_FIELD(arg0,void**,0x1C0)=previous;
         if(!hasList) next=NULL;
         else {
@@ -25003,118 +25020,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     void fn_801CDB94(void *, f32 *);
     u64 fn_803AD5E0(s32, s32);
     extern char lbl_803C34B8[];
-
-    s32 temp_r0;
-    s32 temp_r30;
-    s32 temp_r30_2;
-    s32 temp_r30_3;
-    s32 temp_r3_13;
-    s32 temp_r3_14;
-    s32 temp_r3_15;
-    s32 temp_r3_16;
-    s32 temp_r3_17;
-    s32 temp_r3_18;
-    s32 temp_r3_19;
-    s32 temp_r3_20;
-    s32 temp_r3_21;
-    s32 temp_r3_22;
-    s32 temp_r3_23;
-    s32 temp_r3_24;
-    s32 temp_r3_25;
-    s32 temp_r3_26;
-    s32 temp_r3_27;
-    s32 temp_r3_28;
-    s32 temp_r3_29;
-    s32 temp_r3_30;
-    s32 temp_r3_31;
-    s32 temp_r3_32;
-    s32 temp_r3_33;
-    s32 temp_r3_35;
-    s32 temp_r3_36;
-    s32 temp_r3_37;
-    s32 temp_r3_38;
-    s32 temp_r3_40;
-    s32 temp_r3_41;
-    s32 temp_r3_42;
-    s32 temp_r3_43;
-    s32 temp_r3_44;
-    s32 temp_r3_45;
-    s32 temp_r3_46;
-    s32 temp_r3_47;
-    s32 temp_r3_48;
-    s32 temp_r3_49;
-    s32 temp_r3_50;
-    s32 temp_r3_51;
-    s32 temp_r3_52;
-    s32 temp_r3_53;
-    s32 temp_r3_54;
-    s32 temp_r3_55;
-    s32 temp_r3_56;
-    s32 temp_r3_58;
-    s32 temp_r3_59;
-    s32 temp_r3_60;
-    s32 temp_r3_61;
-    s32 temp_r3_62;
-    s32 temp_r3_63;
-    s32 temp_r3_64;
-    s32 temp_r3_66;
-    s32 temp_r3_67;
-    s32 temp_r3_68;
-    s32 temp_r3_69;
-    s32 temp_r4_13;
-    s32 temp_r4_14;
-    s32 temp_r4_15;
-    s32 temp_r4_16;
-    s32 temp_r4_17;
-    s32 temp_r4_18;
-    s32 temp_r4_19;
-    s32 temp_r4_20;
-    s32 temp_r4_21;
-    s32 temp_r4_22;
-    s32 temp_r4_23;
-    s32 temp_r4_24;
-    s32 temp_r4_25;
-    s32 temp_r4_26;
-    s32 temp_r4_27;
-    s32 temp_r4_28;
-    s32 temp_r4_29;
-    s32 temp_r4_30;
-    s32 temp_r4_31;
-    s32 temp_r4_32;
-    s32 temp_r4_33;
-    s32 temp_r4_35;
-    s32 temp_r4_36;
-    s32 temp_r4_37;
-    s32 temp_r4_38;
-    s32 temp_r4_40;
-    s32 temp_r4_41;
-    s32 temp_r4_42;
-    s32 temp_r4_43;
-    s32 temp_r4_44;
-    s32 temp_r4_45;
-    s32 temp_r4_46;
-    s32 temp_r4_47;
-    s32 temp_r4_48;
-    s32 temp_r4_49;
-    s32 temp_r4_50;
-    s32 temp_r4_51;
-    s32 temp_r4_52;
-    s32 temp_r4_53;
-    s32 temp_r4_54;
-    s32 temp_r4_55;
-    s32 temp_r4_56;
-    s32 temp_r4_58;
-    s32 temp_r4_59;
-    s32 temp_r4_60;
-    s32 temp_r4_61;
-    s32 temp_r4_62;
-    s32 temp_r4_63;
-    s32 temp_r4_64;
-    s32 temp_r4_66;
-    s32 temp_r5;
-    s32 temp_r5_2;
-    s32 temp_r5_3;
-    s32 temp_r5_4;
+    s32 temp_r0, temp_r30, temp_r30_2, temp_r30_3, temp_r3_13, temp_r3_14, temp_r3_15, temp_r3_16, temp_r3_17, temp_r3_18, temp_r3_19, temp_r3_20, temp_r3_21, temp_r3_22, temp_r3_23, temp_r3_24, temp_r3_25, temp_r3_26, temp_r3_27, temp_r3_28, temp_r3_29, temp_r3_30, temp_r3_31, temp_r3_32, temp_r3_33, temp_r3_35, temp_r3_36, temp_r3_37, temp_r3_38, temp_r3_40, temp_r3_41, temp_r3_42, temp_r3_43, temp_r3_44, temp_r3_45, temp_r3_46, temp_r3_47, temp_r3_48, temp_r3_49, temp_r3_50, temp_r3_51, temp_r3_52, temp_r3_53, temp_r3_54, temp_r3_55, temp_r3_56, temp_r3_58, temp_r3_59, temp_r3_60, temp_r3_61, temp_r3_62, temp_r3_63, temp_r3_64, temp_r3_66, temp_r3_67, temp_r3_68, temp_r3_69, temp_r4_13, temp_r4_14, temp_r4_15, temp_r4_16, temp_r4_17, temp_r4_18, temp_r4_19, temp_r4_20, temp_r4_21, temp_r4_22, temp_r4_23, temp_r4_24, temp_r4_25, temp_r4_26, temp_r4_27, temp_r4_28, temp_r4_29, temp_r4_30, temp_r4_31, temp_r4_32, temp_r4_33, temp_r4_35, temp_r4_36, temp_r4_37, temp_r4_38, temp_r4_40, temp_r4_41, temp_r4_42, temp_r4_43, temp_r4_44, temp_r4_45, temp_r4_46, temp_r4_47, temp_r4_48, temp_r4_49, temp_r4_50, temp_r4_51, temp_r4_52, temp_r4_53, temp_r4_54, temp_r4_55, temp_r4_56, temp_r4_58, temp_r4_59, temp_r4_60, temp_r4_61, temp_r4_62, temp_r4_63, temp_r4_64, temp_r4_66, temp_r5, temp_r5_2, temp_r5_3, temp_r5_4;
 
     temp_ret.v = fn_803AD5E0((s32)(arg1), 0);
     M2C_FIELD(arg0, Word801CE *, 0x14).v = temp_ret.v;
