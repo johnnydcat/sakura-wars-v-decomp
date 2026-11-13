@@ -9675,7 +9675,7 @@ u32 fn_803140F0(f32 farg0) {
 
 #pragma opt_lifetimes off
 void fn_803141C0(u8 *arg0, u32 arg1) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     void *gx;
     u32 reg0;
     u32 reg1;
