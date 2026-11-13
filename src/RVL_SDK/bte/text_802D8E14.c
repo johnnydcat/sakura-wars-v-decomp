@@ -6517,8 +6517,7 @@ s32 *active=(s32 *)(lbl_804D8ED8+0x194C);
     if (*active != 0) {
         fn_802D8E00(lbl_804D8ED8 + 0x193C);
         dst = lbl_804D8ED8 + 0x1954;
-        *active = 0;
-        ((void *(*)(void *, s32, u32))memset)(dst, 0xFF, 6);
+        ((void *(*)(void *, s32, u32))memset)(dst, (*active = 0, 0xFF), 6);
         if (arg1 != 0) {
             lbl_804D8ED8[0x27BF] = 0xE;
             fn_802EBF38(arg0);
@@ -7042,7 +7041,7 @@ void fn_802E8700(void) {
 
 #pragma always_inline on
 #pragma dont_inline off
-#pragma auto_inline off
+#pragma auto_inline on
 #pragma scheduling off
 void fn_802E8774(u8 *arg0) {
 s32 fn_802ED2AC(u8);
