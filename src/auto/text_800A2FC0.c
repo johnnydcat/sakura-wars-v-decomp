@@ -24996,7 +24996,7 @@ void *fn_800D6868(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x78) = arg4;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, Triple *, 0x34) = *(const Triple *)&lbl_803ED2E8;
+    M2C_FIELD(arg0, Triple *, 0x34) = lbl_803ED2E8;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
     return arg0;
