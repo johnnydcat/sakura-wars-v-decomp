@@ -29735,6 +29735,7 @@ void fn_801247D0(void) {
 
 }
 
+#pragma peephole off
 void *fn_801247D4(void *arg0) {
     static const ActorPreset tbl0[5] = {
         {1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
