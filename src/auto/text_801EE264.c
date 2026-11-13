@@ -39,7 +39,7 @@ static inline f32 UnsignedFloat3848(u32 value) {
     bits.words[1] = value;
     return (f32)(bits.d - lbl_80574458);
 }
-extern const f64 lbl_80574410;
+const f64 lbl_80574410 = 4503601774854144.0;
 static inline f32 SignedFloat260C(s32 value) {
     FloatBits3848 bits;
     bits.words[0] = 0x43300000;
