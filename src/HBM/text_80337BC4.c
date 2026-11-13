@@ -588,7 +588,7 @@ void fn_80337BD0(void *);
 extern s8 lbl_804E7428[16];
 ControllerInitState *state=(ControllerInitState*)lbl_804E7428; s32 off; s32 i; u8 *p; s32 j;
 if(fn_8035A570() && state->initialized==0) {
-{ s8 (*q)[16]=(s8 (*)[16])state->channels; for(j=0;j<16;j++) (*q)[j]=-1; }
+for(j=0;j<16;j++) lbl_804E7428[j]=-1;
 { s8 *q=state->voices; for(j=0;j<96;j++) *q++=-1; }
 state->entries=state->storage;
 for(i=0,off=0;i<16;i++,off+=0x64) {
@@ -1788,235 +1788,28 @@ void fn_8033AB60(s32 arg0) {
 #pragma sdata2_threshold 0
 #pragma global_optimizer on
 #pragma opt_strength_reduction off
-void fn_8033AC50(void *arg0,void *arg1) {
-MidiTrack *track=arg1;
-void fn_80339980(void *,u8 *);
-u32 fn_802158B4(f32);
-u8 message[3]; 
-u8 b=*track->cursor;
-if(b>=0x80) {track->status=b;track->cursor++;}
-switch(track->status) {
-case 0xf0:case 0xf7: {
-s32 length;u8 b=*track->cursor;length=b&0x7f;
-while(b&0x80) {++track->cursor;b=*track->cursor;length=(length<<7)+(b&0x7f);}
-track->cursor+=1;track->cursor+=length;break;
-}
-case 0xff:
-b=*track->cursor;track->cursor++;
-switch(b) {
-case 0x2f: {MidiSequence *seq=track->sequence;seq->tracks--;track->active=0;if(seq->tracks==0)seq->done=1;break;}
-case 0x51: {
-u32 value; s32 high,middle; MidiSequence *seq; u8 *next;
-b=*track->cursor;while(b&0x80) {track->cursor++;b=*track->cursor;}
-track->cursor++;
-high=*track->cursor<<8;track->cursor++;
-seq=track->sequence;
-middle=high;middle+=*track->cursor;middle<<=8;track->cursor++;
-value=middle+*track->cursor;track->cursor++;
-track->tempo=1000000.0f/(f32)value;
-track->tick=fn_802158B4(65536.0f*(96.0f/((32000.0f/track->tempo)/(f32)seq->division)));
-break;
-}
-default: {s32 length;u8 b=*track->cursor;length=b&0x7f;while(b&0x80) {++track->cursor;b=*track->cursor;length=(length<<7)+(b&0x7f);}track->cursor+=1;track->cursor+=length;break;}
-}
-break;
-default:
-message[0]=track->status;
-switch((u32)lbl_80426AA8[track->status-0x80]) {
-case 1:message[1]=*track->cursor;track->cursor++;break;
-case 2:message[1]=*track->cursor;track->cursor++;message[2]=*track->cursor;track->cursor++;break;
-}
-fn_80339980(arg0,message);break;
-}
-if(track->cursor>=track->end) {MidiSequence *seq=track->sequence;seq->tracks--;track->active=0;if(seq->tracks==0)seq->done=1;}
-}
+
 #pragma fp_contract off
-void fn_8033AF20(ModNode *arg0, u8 *arg1, u32 arg2) {
-u32 fn_802158B4(f32);
-u8 *track=(u8*)arg0+0x241C;
-u8 *cursor=arg1;
-s32 size;
-u32 tag;
-s32 count=arg2;
-while(count!=0) {
-next_chunk:
-;
-tag=M2C_FIELD(cursor,u32 *,0);
-size=M2C_FIELD(cursor,s32 *,4);
-cursor+=8;
-if(tag==0x4D54726B) {
-M2C_FIELD(track,void **,0)=arg0;
-M2C_FIELD(track,u8 **,4)=cursor;
-M2C_FIELD(track,u8 **,8)=cursor+size;
-M2C_FIELD(track,u8 **,12)=cursor;
-M2C_FIELD(track,s32 *,0x18)=fn_802158B4(65536.0f*(96.0f/(16000.0f/(f32)M2C_FIELD(arg0,s16 *,10))));
-cursor+=size;
-M2C_FIELD(track,s32 *,0x24)=0;
-} else {cursor+=size;goto next_chunk;}
-count--;
-track+=0x28;
-}
-}
+
 #pragma fp_contract reset
 #pragma dont_inline reset
 
 #pragma push
 #pragma auto_inline off
-void fn_8033B040(ModNode *node, ModHeader *hdr) {
-    void fn_8033AF20(ModNode *, u8 *, u32);
-    u8 *base;
-    u8 *end;
-    u8 *data;
-    u32 type;
 
-    base = hdr->data;
-    type = hdr->unk8;
-    base = (u8 *)(hdr->unk4 + (u32)base);
-    end = base;
-    node->unk8 = hdr->unkA;
-    data = end - 6;
-    node->unkA = hdr->unkC;
-    switch (type) {
-    case 0:
-        node->unk8 = 1;
-        fn_8033AF20(node, data, 1);
-        break;
-    case 1:
-        fn_8033AF20(node, data, node->unk8);
-        break;
-    }
-    node->unkC = node->unk8;
-}
 #pragma pop
-void fn_8033B0D0(void) {
-    if (lbl_804E7FBC[0] == 0) {
-        lbl_804E7FB8[0] = NULL;
-        lbl_804E7FBC[0] = 1;
-    }
-}
-
-void fn_8033B100(void) {
-    lbl_804E7FB8[0] = NULL;
-    lbl_804E7FBC[0] = 0;
-}
 
 #pragma global_optimizer on
 #pragma opt_strength_reduction off
-void fn_8033B120(void) {
-void fn_8033AC50(void *,void *); void fn_8033B3E0(void *,s32);
-u32 remaining; u8 *track; ModNode *node; u32 i; u8 byte; s32 value; u32 delay;
-node=lbl_804E7FB8[0];
-if(lbl_804E7FBC[0]==0) return;
-while(node) {
-if((u32)(node->unk4-1)<=1) {
-track=(u8*)node+0x241C; i=0;
-while(i<node->unk8) {
-if((u32)(M2C_FIELD(track,u32*,0x24)-1)<=1) {
-remaining=M2C_FIELD(track,u32*,0x1C);
-delay=M2C_FIELD(track,u32*,0x20);
-if(delay>remaining) M2C_FIELD(track,u32*,0x20)=delay-remaining;
-else {
-while(remaining>=(delay=M2C_FIELD(track,u32*,0x20))) {
-remaining-=delay;
-fn_8033AC50((u8*)node+0x14,track);
-if(!M2C_FIELD(track,s32*,0x24)) break;
-byte=*M2C_FIELD(track,u8**,0xC); value=byte&0x7F;
-while(byte&0x80) { byte=*++M2C_FIELD(track,u8**,0xC); value=(value<<7)+(byte&0x7F); }
-++M2C_FIELD(track,u8**,0xC);
-M2C_FIELD(track,u32*,0x20)=value<<16;
-}
-M2C_FIELD(track,u32*,0x20)-=remaining;
-}}
-track+=0x28; ++i;
-}}
-if(M2C_FIELD(node,s32*,0x10)) {
-if((u32)node->unk4==2) {fn_8033B3E0(node,0);fn_8033B3E0(node,2);} else fn_8033B3E0(node,0);
-}
-node=node->next;
-}
-}
-#pragma opt_strength_reduction reset
-void fn_8033B2B0(ModNode *node, ModHeader *hdr, s32 arg2, s32 arg3, s32 arg4) {
-    void fn_80339740(void *, s32, s32, s32);
 
-    fn_80339740(node->unk14, arg2, arg3, arg4);
-    node->unk4 = 0;
-    fn_8033B040(node, hdr);
-    ModPush(node);
-}
+#pragma opt_strength_reduction reset
 
 #pragma push
 #pragma auto_inline off
-void fn_8033B340(ModNode *arg0) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    ModNode *next;
-    ModNode *node;
-    M2C_UNK level;
-
-    level = OSDisableInterrupts();
-    node = lbl_804E7FB8[0];
-    lbl_804E7FB8[0] = NULL;
-    while (node != NULL) {
-        next = node->next;
-        if (node != arg0) {
-            ModPush(node);
-        }
-        node = next;
-    }
-    OSRestoreInterrupts(level);
-    fn_803398D0(arg0->unk14);
-}
 
 #pragma opt_loop_invariants off
 #pragma dont_inline on
-void fn_8033B3E0(void *arg0,s32 arg1) {
-s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK); void fn_80339980(void *,u8 *);
-u8 message[3]; s32 channel; s32 irq; s32 level; s32 value; void *track; u16 count; u8 byte; u8 *p; s32 i;
-if((u32)(arg1-1)>1) { if(arg1!=0 && (u32)arg1!=3) goto done; else goto stop; } else {
-if(M2C_FIELD(arg0,s32 *,4)==0) {
-irq=OSDisableInterrupts();
-track=(char *)arg0+0x241C; i=0;
-while(i<(count=M2C_FIELD(arg0,u16 *,8))) {
-p=M2C_FIELD(track,u8 **,4); M2C_FIELD(track,u8 **,12)=p;
-M2C_FIELD(track,s32 *,0x1C)=M2C_FIELD(track,s32 *,0x18);
-byte=*p; value=byte&0x7F;
-while(byte&0x80) {
-p=M2C_FIELD(track,u8 **,12)+1;
-M2C_FIELD(track,u8 **,12)=p;
-byte=*p;
-value=(value<<7)+(byte&0x7F);
-}
-M2C_FIELD(track,u8 **,12)++;
-M2C_FIELD(track,s32 *,0x20)=value<<16;
-M2C_FIELD(track,s32 *,0x24)=1;
-track=(char *)track+0x28; i++;
-}
-M2C_FIELD(arg0,s32 *,12)=count;
-OSRestoreInterrupts(irq);
-}
-M2C_FIELD(arg0,s32 *,0x10)=0;
-goto done;
-}
-stop:
-channel=0;
-do {
-level=OSDisableInterrupts();
-message[0]=channel|0xB0; message[1]=0x7B; message[2]=0;
-fn_80339980((char *)arg0+0x14,message);
-OSRestoreInterrupts(level);
-channel++;
-} while(channel<16);
-done:
-M2C_FIELD(arg0,s32 *,4)=arg1;
-}
+
 #pragma dont_inline reset
 #pragma opt_loop_invariants reset
-s32 fn_8033B530(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
-}
 
-void fn_8033B540(void *arg0, s32 arg1) {
-    void fn_803399D0(void *, s32);
-    fn_803399D0((u8 *) arg0 + 0x14, arg1);
-}

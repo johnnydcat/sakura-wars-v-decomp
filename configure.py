@@ -547,6 +547,7 @@ config.libs = [
             Object(NonMatching, "auto/text_8032F1C4.c"),
             Object(NonMatching, "auto/text_80337B20.c"),
             Object(NonMatching, "HBM/text_80337BC4.c", mw_version="Wii/1.0a"),
+            Object(NonMatching, "HBM/midi_parser.c", mw_version="Wii/1.0a"),
         ],
     },
     {
