@@ -2357,19 +2357,9 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
     return fn_802AFB70(e.a, e.b, s);
 }
 #pragma dont_inline reset
-static inline void ArcStoreSection802AFCB0(void **out, s32 off, void *base) {
-    *out = NULL;
-    if (off + (u32) base != 0) {
-        *out = (char *) (off + (u32) base) + 8;
-    }
-}
 #pragma scheduling off
 void fn_802AFCB0(void **arg0, void *arg1) {
-    s32 off = ((s32 *) arg1)[4];
-    *arg0 = NULL;
-    if (off + (u32) arg1 != 0) {
-        *arg0 = (char *) (off + (u32) arg1) + 8;
-    }
+    ArcStoreSection802AFCB0(arg0, ((s32 *) arg1)[4], arg1);
 }
 #pragma scheduling reset
 #pragma scheduling reset
