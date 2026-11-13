@@ -379,7 +379,7 @@ static inline s32 CriFinishPlaybackB220(void *p) {
 u64 fn_8028111C(void*);u64 fn_802811F4(void*);f32 fn_80215E78(s64);
 s32 result= CriResetStateB220(p);
 s32 rate;
-s64 elapsed;
+ s64 elapsed, start;
 u64 duration, now;
 f32 seconds;
 if(result!=0)return result;
