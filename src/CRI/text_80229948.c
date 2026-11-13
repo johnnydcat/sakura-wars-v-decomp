@@ -14359,7 +14359,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(state->callbacks[1].arg);
+        state->callbacks[1].fn(HookCallback_GetArg(&state->callbacks[1]));
     }
 #pragma pop
 }
@@ -14736,18 +14736,26 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma opt_strength_reduction off
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = &lbl_80460E38;
+    struct { HookState *p; } st;
+    struct { s32 *p; } counts;
 
-    if (state->unk0 == 0) {
-        memset(state->running, 0, 0x20);
-        memset(&state->callbacks[0], 0, 8);
-        memset(&state->callbacks[1], 0, 8);
-        memset(&state->extra[0], 0, 8);
-        memset(&state->extra[1], 0, 8);
-        state->counts[0] = state->counts[1] = state->counts[2] = state->counts[3] = state->counts[4] = state->counts[5] = 0;
-        state->unk3F8 = 0;
+    st.p = &lbl_80460E38;
+    if (st.p->unk0 == 0) {
+        memset(st.p->running, 0, 0x20);
+        memset(&st.p->callbacks[0], 0, 8);
+        memset(&st.p->callbacks[1], 0, 8);
+        memset(&st.p->extra[0], 0, 8);
+        memset(&st.p->extra[1], 0, 8);
+        counts.p = st.p->counts;
+        counts.p[0] = 0;
+        counts.p[1] = 0;
+        counts.p[2] = 0;
+        counts.p[3] = 0;
+        counts.p[4] = 0;
+        counts.p[5] = 0;
+        st.p->unk3F8 = 0;
     }
-    state->unk0++;
+    st.p->unk0++;
 }
 #pragma pop
 
@@ -16086,9 +16094,7 @@ static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, v
  }
 }
 
-#pragma push
-#pragma use_lmw_stmw on
-#pragma global_optimizer off
+#pragma optimize_for_size on
 void fn_80249288(void) {
  s32 fn_80245BD0(void);
  M2C_UNK fn_803540A0(volatile void *);
@@ -16104,7 +16110,8 @@ void fn_80249288(void) {
  while(p[0x9E8/4]==1) {
  p[0x54/4]++;
  result=fn_80245BD0();
- if(result==0 || p[0x44/4]==1) {
+ if(result!=0 && p[0x44/4]!=1) continue;
+{
  if(p[0x44/4]==1) {
  p[0x44/4]=zero;
  fn_803546C0((s32)(p+0x398/4),M2C_FIELD(settings,volatile s32 *,0x18));
@@ -16117,7 +16124,7 @@ void fn_80249288(void) {
  }
  p[0x390/4]=1;
 }
-#pragma pop
+#pragma optimize_for_size reset
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -16332,15 +16339,13 @@ void fn_8024978C(s32 arg0, s32 arg1) {
     fn_80237FF8(arg1);
 }
 
-#pragma push
-#pragma opt_dead_assignments off
+#pragma global_optimizer off
 void fn_80249794(s32 *arg0) {
  void fn_8023D360(void *,void *,M2C_UNK);
  void fn_8023D67C(void *);
  extern u8 lbl_803CE8D8[];
  extern CriInitOptions49794 lbl_803CE8D4;
  CriInitOptions49794 options=lbl_803CE8D4;
- (void)options;
  fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8,fn_80240C18,0);
  fn_8023E840((s32)fn_8024978C,0);
@@ -16349,7 +16354,7 @@ void fn_80249794(s32 *arg0) {
  if(arg0) fn_8023FBA8(0,0,0,*arg0);
  else fn_8023FBA8(0,0,0,0);
 }
-#pragma pop
+#pragma global_optimizer reset
 void fn_8024985C(void) {
     void fn_80247584(void);
     fn_80247584();
@@ -22588,17 +22593,42 @@ void fn_80255FE8(s32 arg0) {
     fn_80256028(arg0);
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CriFillEntries56028(s32 *self, s32 mode, s32 *entries, s32 buffer) {
+    M2C_FIELD(self, s32 *, 0xAD4) = mode;
+    entries[0] = buffer;
+    entries[2] = buffer;
+    entries[4] = buffer;
+    entries[6] = buffer;
+    entries[8] = buffer;
+    entries[10] = buffer;
+    entries[1] = 8;
+    entries[3] = 8;
+    entries[5] = 8;
+    entries[7] = 8;
+    entries[9] = 8;
+    entries[11] = 8;
+}
+#pragma pop
+
 #pragma global_optimizer on
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
 void fn_80256028(s32 arg0) {
-    s32 buffer;
+    s32 mode;
     struct { s32 *p; } entries;
+    s32 buffer;
 
+    mode = 4;
     entries.p = (s32 *)(arg0 + 0xAD8);
     buffer = arg0 + 0x380;
-    M2C_FIELD(arg0, s32 *, 0xAD4) = M2C_FIELD(arg0, s32 *, 0xB24) == 0 ? -1 : 4;
+    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
+        mode = -1;
+    }
+    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
     entries.p[0] = buffer;
     entries.p[2] = buffer;
     entries.p[4] = buffer;
@@ -26225,38 +26255,37 @@ void fn_8025D9C8(void) {
 void fn_8025DC58(void) {
     extern u8 lbl_803D1550[];
     extern u8 lbl_80472390[];
-    u8 *base;
+    u8 (*base)[1];
     u8 *tbl;
 
-    base = lbl_80472390;
+    base = (u8 (*)[1])lbl_80472390;
     tbl = lbl_803D1550;
-    *(u8 **) (base + 0x1630) = base + 0x730;
-    *(u8 **) (base + 0x1634) = base + 0x930;
-    *(u8 **) (base + 0x1638) = base + 0x9B0;
-    *(u8 **) (base + 0x163C) = base + 0xAB0;
-    *(u8 **) (base + 0x1640) = base + 0xAF0;
-    *(u8 **) (base + 0x1644) = base + 0xBF0;
-    *(u8 **) (base + 0x660) = base + 0x668;
-    *(u8 **) (base + 0x6A8) = base + 0x6B0;
-    *(u8 **) (base + 0x510) = base + 0x518;
-    *(u8 **) (base + 0x618) = base + 0x620;
-    *(u8 **) (base + 0x1648) = base;
-    *(u8 **) (base + 0x400) = base + 0x408;
-    *(u8 **) (base + 0x488) = base + 0x490;
-    *(u8 **) (base + 0x164C) = base + 0xC30;
-    *(u8 **) (base + 0x1650) = base + 0x1030;
+    *(u8 **) (base + 0x1630) = (u8 *)(base + 0x730);
+    *(u8 **) (base + 0x1634) = (u8 *)(base + 0x930);
+    *(u8 **) (base + 0x1638) = (u8 *)(base + 0x9B0);
+    *(u8 **) (base + 0x163C) = (u8 *)(base + 0xAB0);
+    *(u8 **) (base + 0x1640) = (u8 *)(base + 0xAF0);
+    *(u8 **) (base + 0x1644) = (u8 *)(base + 0xBF0);
+    *(u8 **) (base + 0x660) = (u8 *)(base + 0x668);
+    *(u8 **) (base + 0x6A8) = (u8 *)(base + 0x6B0);
+    *(u8 **) (base + 0x510) = (u8 *)(base + 0x518);
+    *(u8 **) (base + 0x618) = (u8 *)(base + 0x620);
+    *(u8 **) (base + 0x1648) = (u8 *)(base);
+    *(u8 **) (base + 0x400) = (u8 *)(base + 0x408);
+    *(u8 **) (base + 0x488) = (u8 *)(base + 0x490);
+    *(u8 **) (base + 0x164C) = (u8 *)(base + 0xC30);
+    *(u8 **) (base + 0x1650) = (u8 *)(base + 0x1030);
     *(u8 **) (base + 0x1654) = tbl;
     *(u8 **) (base + 0x1658) = tbl + 0x20;
     *(u8 **) (base + 0x165C) = tbl + 0x40;
     *(u8 **) (base + 0x1660) = tbl + 0x60;
     *(u8 **) (base + 0x1664) = tbl + 0x80;
     *(u8 **) (base + 0x1668) = tbl + 0xA0;
-    *(u8 **) (base + 0x166C) = base + 0x1430;
+    *(u8 **) (base + 0x166C) = (u8 *)(base + 0x1430);
 }
 #pragma optimization_level reset
 
-#pragma push
-#pragma opt_strength_reduction off
+#pragma pool_data on
 s32 *fn_8025DD2C(s32 *arg0) {
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
     s32 **slots = (s32 **)(lbl_80472390 + 0x1654);
@@ -26271,7 +26300,7 @@ s32 *fn_8025DD2C(s32 *arg0) {
     p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, tbl[0], 8);
     return arg0 - 0xAC;
 }
-#pragma pop
+#pragma pool_data reset
 void fn_8025DE08(void) {
     extern void fn_8025A3F0();
     extern void fn_8025A8D0();
@@ -39604,7 +39633,7 @@ s32 fn_8027F458(void *arg0, s32 *arg1, s32 *arg2) {
 }
 
 #pragma push
-#pragma peephole off
+#pragma peephole on
 s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
     s32 (*func)(s32, s32 *, s32 *);
     s32 temp_r0;
