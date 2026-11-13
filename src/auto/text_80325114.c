@@ -4,7 +4,6 @@ void fn_80325CD0(const u64 *, const void *, s32 *);
 #pragma push
 #pragma dont_inline off
 static inline void Position2f32_80325630(f32 x, f32 y) { *(volatile f32 *)0xCC008000=x; *(volatile f32 *)0xCC008000=y; }
-static inline void Position2f32Dy_80325630(f32 x, f32 y, f32 dy) { *(volatile f32 *)0xCC008000=x; *(volatile f32 *)0xCC008000=y+dy; }
 #pragma pop
 typedef struct LayoutGroupList8032 { u32 count; void *next; void *prev; } LayoutGroupList8032;
 typedef struct { u32 a, b, c, d; } Resource80326;
