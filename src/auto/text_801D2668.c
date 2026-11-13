@@ -8,7 +8,7 @@ typedef struct { f32 x, y, z, u, v; s32 color; } Vert;
 #pragma global_optimizer off
 static inline void SetQuadVertices(Vert *v, f32 *r, f32 u, f32 t, f32 width, f32 height, u32 color) {
 f32 x1,y1,y0,x0=r[0],t1;
-v[0].x=x0;y0=r[1];v[0].y=y0;v[0].z=0.0f;y1=r[3];x1=r[2];t1=t+height;
+v[0].x=x0;y0=r[1];v[0].y=y0;y1=r[3];t1=t+height;v[0].z=0.0f;x1=r[2];
 v[0].u=u;v[0].v=t;v[0].color=color;
 v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=u;v[1].v=t1;v[1].color=color;
 v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=u+width;v[2].v=t;v[2].color=color;
@@ -245,15 +245,16 @@ void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
     void fn_801D2CA8(void *, s32, f32, f32, f32);
     void fn_80362998(s32, s32);
     extern s32 lbl_805709A0;
-    ContextHandle801D p;
+    void *p;
     s32 mgr;
+
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
-        p.value = fn_80095D1C(0x11C);
+        p = fn_80095D1C(0x11C);
         mgr = lbl_805709A0;
         fn_80362998(mgr, fn_8007ECAC());
         fn_801D2CA8(arg0, arg1,
-                    (M2C_FIELD(p.value, f32 *, 0x94) * M2C_FIELD(p.value, f32 *, 0xA4)) / (f32) M2C_FIELD(p.value, s32 *, 0x9C),
-                    (M2C_FIELD(p.value, f32 *, 0x98) * M2C_FIELD(p.value, f32 *, 0xA4)) / (f32) M2C_FIELD(p.value, s32 *, 0xA0),
+                    (M2C_FIELD(p, f32 *, 0x94) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0x9C),
+                    (M2C_FIELD(p, f32 *, 0x98) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0xA0),
                     farg0);
     }
 }
@@ -300,7 +301,7 @@ v+=4;
 }
 fn_80362420(vertices,64,4,1);
 }else{
-f32 x0,y0,y1,x1;
+f64 x0,y0,y1,x1;
 y0=M2C_FIELD(arg1,f32*,4);x0=M2C_FIELD(arg1,f32*,0);y1=M2C_FIELD(arg1,f32*,12);x1=M2C_FIELD(arg1,f32*,8);
 v[0].x=x0;v[0].y=y0;v[0].z=0.0f;v[0].u=0.0f;v[0].v=0.0f;v[0].color=-1;
 v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=0.0f;v[1].v=height;v[1].color=-1;
