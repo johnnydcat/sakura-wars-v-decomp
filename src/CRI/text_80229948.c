@@ -11119,15 +11119,15 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     volatile W8023ED88 t;
-    u8 *p;
+    W8023ED88 *p;
 
-    p = lbl_804552B8;
-    t = *(volatile W8023ED88 *) p;
-    *(volatile W8023ED88 *) p = t;
+    p = (W8023ED88 *)lbl_804552B8;
+    t = *p;
+    *p = t;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
-    memset(p + 0xC, 0, 0xC);
+    memset((u8 *)p + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
 #pragma pop
@@ -39641,8 +39641,6 @@ s32 fn_8027F458(void *arg0, s32 *arg1, s32 *arg2) {
     return 0;
 }
 
-#pragma push
-#pragma peephole off
 s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
     s32 (*func)(s32, s32 *, s32 *);
     s32 temp_r0;
