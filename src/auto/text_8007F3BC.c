@@ -19,15 +19,13 @@ static Vec3 sSrcA8007F3BC = { 0 };
 static Vec3 sSrcB8007F3BC = { 0 };
 static Vec3 sSrcC8007F3BC = { 0 };
 
-static inline void Vec3Copy8007F3BC(Vec3 *dst, const Vec3 *src) {
-    *dst = *src;
-}
-
 #pragma opt_common_subs on
 void fn_8007F3BC(void) {
     extern const Vec3 lbl_803C9750;
-    sTable8007F3BC[0].v = sSrcA8007F3BC;
-    sTable8007F3BC[1].v = sSrcB8007F3BC;
-    sTable8007F3BC[2].v = sSrcC8007F3BC;
-    sTable8007F3BC[3].v = lbl_803C9750;
+    Ent8007F3BC *p = sTable8007F3BC;
+
+    p[0].v = sSrcA8007F3BC;
+    p[1].v = sSrcB8007F3BC;
+    p[2].v = sSrcC8007F3BC;
+    p[3].v = lbl_803C9750;
 }
