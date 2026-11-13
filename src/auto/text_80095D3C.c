@@ -33,14 +33,8 @@ static inline void Vec3_Copy(Vec3 *dst, const Vec3 *src) {
     dst->z = src->z;
 }
 
-static inline void Vec3_CopyYXZ(Vec3 *d, const Vec3 *s) {
-    ((s32 *)d)[1] = ((s32 *)s)[1];
-    ((s32 *)d)[0] = ((s32 *)s)[0];
-    ((s32 *)d)[2] = ((s32 *)s)[2];
-}
-
 void fn_80095D3C(void) {
-    Vec3_CopyYXZ(&lbl_803EAB48[0].pos, &lbl_803EAC58);
+    lbl_803EAB48[0].pos = lbl_803EAC58;
     lbl_803EAB48[1].pos = lbl_803EAC64;
     lbl_803EAB48[2].pos = lbl_803EAC70;
     lbl_803EAB48[3].pos = lbl_803C9750;
