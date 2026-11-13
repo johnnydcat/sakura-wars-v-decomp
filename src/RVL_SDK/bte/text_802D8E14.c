@@ -13979,7 +13979,7 @@ static inline void *FindLCID_802F9174(u32 arg0) {
  s32 index=arg0-0x40;
  void *p;
  if(index>=10) {
-  if(lbl_804DC788[0x414]>=1) fn_802D87A0((void*)0x90000,(char*)lbl_8041F088,arg0);
+  if(lbl_804DC788[0x414]>=1) fn_802D87A0((void*)0x90000,((struct BteMsgRow*)lbl_8041F088)->text,arg0);
   p=0;
  } else {
   p=M2C_FIELD(lbl_804DC788+index*4,void**,0x3C);
