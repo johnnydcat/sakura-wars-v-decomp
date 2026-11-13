@@ -342,6 +342,22 @@ static inline f64 SignedToDouble8032(s32 x) {
     u.w[1] = (u32)x ^ 0x80000000;
     return u.d - lbl_803D84C8[0];
 }
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 UnsignedToFloat8032(u32 x) {
+    union { f64 d; u32 w[2]; } u;
+    u.w[0] = 0x43300000;
+    u.w[1] = x;
+    return (f32)(u.d - lbl_803D84C0[0]);
+}
+static inline f32 SignedToFloat8032(s32 x) {
+    union { f64 d; u32 w[2]; } u;
+    u.w[0] = 0x43300000;
+    u.w[1] = (u32)x ^ 0x80000000;
+    return (f32)(u.d - lbl_803D84C8[0]);
+}
+#pragma pop
 static inline void SetPieceUVNamed8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
     extern u8 lbl_80424138[];
     u8 *T = lbl_80424138 + kind * 10;
