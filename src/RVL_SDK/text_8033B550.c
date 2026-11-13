@@ -5,10 +5,13 @@ typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
 static char s_message_804EDC40[0x100];
 static char s_rBuf_804EDD40[0x100];
 static char s_wBuf_804EDE40[0x100];
+#pragma push
+#pragma pool_data on
 u8 lbl_804E8200[0x15E0];
 u8 lbl_804E97E0[0x30];
 f64 lbl_804E9810[4];
 f64 lbl_804E9830[4];
+#pragma pop
 #pragma push
 #pragma pool_data on
 static M2C_UNK Control_804EF140[100] = {0};
@@ -8339,12 +8342,14 @@ s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
 void OSReport(const char *, ...);
 u32 path;
+void *a2, *a3, *a4;
 if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+a2=(u8*)arg1+0xAC; a3=(u8*)arg1+0xB0; a4=(void*)fn_80348F90;
+arg0=fn_8030FE40((void*)path,a2,a3,a4,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
