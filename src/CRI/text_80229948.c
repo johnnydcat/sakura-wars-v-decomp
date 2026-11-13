@@ -14367,8 +14367,9 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
+    HookCallback *cb = &state->callbacks[1];
 
-    if (state->callbacks[1].fn != NULL) {
+    if (cb->fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
             if (state->state != 1) {
@@ -14376,7 +14377,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        HookCallback_InvokeRef(state->callbacks[1]);
+        cb->fn(cb->arg);
     }
 #pragma pop
 }
@@ -22637,6 +22638,7 @@ void fn_80255FE8(s32 arg0) {
 
 #pragma global_optimizer on
 #pragma push
+#pragma global_optimizer off
 #pragma opt_propagation off
 void fn_80256028(s32 arg0) {
     s32 mode = 4;
