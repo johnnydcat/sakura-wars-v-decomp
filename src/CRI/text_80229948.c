@@ -1792,10 +1792,10 @@ void fn_80229948(void) {
 #pragma optimization_level 3
 #pragma optimization_level 2
 #pragma optimization_level 4
+void fn_8022B988(void);
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-         void fn_8022B988(void);
-     extern S8044E4F0 lbl_8044E4F0;
+      extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *const p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
 
     if (--p->count != 0) return;
