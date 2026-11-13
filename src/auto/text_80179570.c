@@ -42,6 +42,24 @@ static inline void SetColor3_80179C40(void *temp, f32 *a, void *self){
     }else fn_800B15F8(temp,a);
 }
 
+void fn_800B167C(void*,void*);
+static inline void SetColor4_80179C40(void *temp, f32 *a, void *self){
+    if(M2C_FIELD(self,f32*,0x2D8)==0.0f){
+        M2C_FIELD(temp,f32*,0x70)=a[0];
+        M2C_FIELD(temp,f32*,0x74)=a[1];
+        M2C_FIELD(temp,f32*,0x78)=a[2];
+        M2C_FIELD(temp,f32*,0x7C)=a[3];
+        M2C_FIELD(temp,f32*,0x90)=a[0];
+        M2C_FIELD(temp,f32*,0x94)=a[1];
+        M2C_FIELD(temp,f32*,0x98)=a[2];
+        M2C_FIELD(temp,f32*,0x9C)=a[3];
+        M2C_FIELD(temp,f32*,0x80)=a[0];
+        M2C_FIELD(temp,f32*,0x84)=a[1];
+        M2C_FIELD(temp,f32*,0x88)=a[2];
+        M2C_FIELD(temp,f32*,0x8C)=a[3];
+        M2C_FIELD(temp,s32*,0xAC)=1;
+    }else fn_800B167C(temp,a);
+}
 void fn_80179570(s32 arg0) {
     M2C_UNK fn_801790A8(s32);
     fn_801790A8(arg0 - 4);
@@ -304,8 +322,8 @@ extern "C" void fn_80179C40(void *arg0){
  Variant v;
  void *var_r31,*temp,*obj;
  s32 r4,count;
- if(lbl_8056FF88) var_r31=M2C_FIELD(lbl_8056FF88,void**,0x8C); else var_r31=0;
- if((M2C_FIELD(arg0,u32*,0x2D4)&1)==0){
+ var_r31=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x8C):0;
+ if(!(M2C_FIELD(arg0,u32*,0x2D4)&1)){
   M2C_FIELD(arg0,s32*,0x2DC)=M2C_FIELD(var_r31,s32*,0x60);
   M2C_FIELD(arg0,s32*,0x2E0)=M2C_FIELD(var_r31,s32*,0x80);
   M2C_FIELD(arg0,s32*,0x2E4)=M2C_FIELD(var_r31,s32*,0x84);
