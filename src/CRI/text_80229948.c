@@ -39455,7 +39455,6 @@ s32 fn_8027F458(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma push
 #pragma peephole off
-#pragma optimize_for_size on
 s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
     s32 (*func)(s32, s32 *, s32 *);
     s32 temp_r0;
