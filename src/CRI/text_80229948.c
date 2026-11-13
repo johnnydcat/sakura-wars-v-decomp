@@ -10315,6 +10315,7 @@ void fn_8023C20C(s32 arg0) {
 }
 #pragma push
 #pragma scheduling 604
+#pragma optimization_level 2
 s32 fn_8023C3CC(s32 arg0) {
  s32 fn_8023B5D8(void *);
  s32 fn_8023C5BC(void *,void *);
@@ -43096,8 +43097,8 @@ if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
 s[0]++;
 if(s[0]<=1 || s[1]!=arg0){
 s[1]=arg0;
-if(arg0==-1){ ((CriTimer *)s)->time=1; }
-else { ((CriTimer *)s)->time=(u64)(*(u32 *)0x800000F8>>2); }
+if(arg0==-1){ *inline_timer_time(s)=1; }
+else { *inline_timer_time(s)=(u64)(*(u32 *)0x800000F8>>2); }
 }
 }
 #pragma pop
