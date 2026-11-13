@@ -1338,7 +1338,6 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32
  void *iosAllocAligned(s32,u32,u32);
  s32 iosFree(s32,void*);
  M2C_UNK memset(void*,s32,s32);
- M2C_UNK DCFlushRange(s32,s32);
  s32 IOS_Ioctlv(s32,s32,s32,s32,void*);
  s32 fn_8033CA70(s32,s32,s32,s32,void*,void*,void*);
  extern char lbl_804160B8[];
@@ -1393,9 +1392,9 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32
  M2C_FIELD(vectors,void**,32)=length;M2C_FIELD(vectors,u32*,36)=wordSize;
  M2C_FIELD(vectors,void**,40)=pad;M2C_FIELD(vectors,u32*,44)=byteSize;
  M2C_FIELD(vectors,s32*,48)=arg6;M2C_FIELD(vectors,u32*,52)=arg5;
- DCFlushRange((s32)flushPtr,flushSize);DCFlushRange((s32)request,0x20);DCFlushRange((s32)pad,0x20);
- DCFlushRange((s32)value,0x20);DCFlushRange((s32)index,0x20);DCFlushRange((s32)length,0x20);
- DCFlushRange((s32)vectors,0xE0);
+ Flush802B9BA0(flushPtr,flushSize);Flush802B9BA0(request,0x20);Flush802B9BA0(pad,0x20);
+ Flush802B9BA0(value,0x20);Flush802B9BA0(index,0x20);Flush802B9BA0(length,0x20);
+ Flush802B9BA0(vectors,0xE0);
  if(!arg9) {
  arg0=IOS_Ioctlv(arg0,0,6,1,vectors);
  goto cleanup;
@@ -2194,7 +2193,7 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     u32 *arg4 = p4;
     s32 big;
     u64 flags;
-    u32 v1, v2, v3, v4;
+    u32 v1, v2, v3, v4, mid;
     u16 *regs;
 
     {
@@ -2247,10 +2246,14 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     regs = (u16 *)lbl_804A6660;
     v1 = *arg1;
     regs[0xF] = v1;
-    flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
-    lbl_8057027C = (u32)flags;
-    lbl_80570278 = (u32)((flags | ((u64)0x10000 << 32)) >> 32);
-    regs[0xE] = (M2C_FIELD(arg0, u8 *, 0x3C) << 8) | ((big << 12) | (v1 >> 16));
+    {
+        u32 hi = lbl_80570278;
+        u32 lo = lbl_8057027C;
+        lbl_8057027C = lo;
+        lbl_80570278 = hi | 0x10000;
+    }
+    mid = (big << 12) | (v1 >> 16);
+    regs[0xE] = mid | (M2C_FIELD(arg0, u8 *, 0x3C) << 8);
     flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
     lbl_8057027C = (u32)flags;
     lbl_80570278 = (u32)((flags | ((u64)0x20000 << 32)) >> 32);
@@ -2270,7 +2273,8 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
         lbl_8057027C = (u32)flags;
         lbl_80570278 = (u32)((flags | ((u64)0x4000 << 32)) >> 32);
         regs[0x10] = v3 >> 16;
-        flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
+        flags = (u64)lbl_80570278 << 32;
+        flags |= lbl_8057027C;
         lbl_8057027C = (u32)flags;
         lbl_80570278 = (u32)((flags | ((u64)0x8000 << 32)) >> 32);
         v4 = *arg4;
@@ -2981,6 +2985,8 @@ s32 fn_802BCF60(u8 arg0,u8 *arg1,s32 arg2) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 extern u32 lbl_8056F618;
 extern s32 lbl_805702F0;
+u64 __OSGetSystemTime(void); u64 __div2i(u64,u64);
+s64 start, elapsed;
 s32 level;
 s32 count;
 u8 *p;
@@ -2992,7 +2998,7 @@ level=OSDisableInterrupts();
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
 if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 &= ~0x8000; } else { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; }
-I2CWait64(2);I2CWait64(2);
+start=__OSGetSystemTime(); do { elapsed=(s64)__div2i((__OSGetSystemTime()-start)*8,486); } while(elapsed<2);start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
 if(!fn_802BCC10(arg0)){OSRestoreInterrupts(level);return 0;}
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 while(count!=0) {
@@ -3011,16 +3017,16 @@ data.value=*p++;
                 *(volatile u32 *)0xCD8000C0 &= ~0x8000;
             }
         }
-        I2CWait64(2);
+        start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
         *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-        I2CWait64(2);
+        start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
         data.value <<= 1;
         *(volatile u32 *)0xCD8000C0 &= ~0x4000;
     }
     *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0x4000;
-    I2CWait64(2);
+    start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
     *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-    I2CWait64(2);
+    start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
     if (lbl_8056F618 == 1 && ((*(volatile u32 *)0xCD8000C8 >> 15) & 1)) {
         OSRestoreInterrupts(level); return 0;
     }
@@ -3035,9 +3041,9 @@ data.value=*p++;
 }
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; } else { *(volatile u32 *)0xCD8000C0 &= ~0x8000; }
-I2CWait64(2);
+start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
 *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-I2CWait64(2);
+start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
 if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 &= ~0x8000; } else { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; }
 OSRestoreInterrupts(level);
 return 1;
@@ -6812,7 +6818,8 @@ M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-M2C_FIELD(arg2,u16*,0)=__rlwimi(arg1[1],arg1[2],8,16,23)&0x9F1F;
+u32 v=(arg1[1]|(arg1[2]<<8))&0x9F1F;
+M2C_FIELD(arg2,u16*,0)=v;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
@@ -8148,31 +8155,42 @@ void fn_802CE760(s32 arg0, s32 arg1) {
 #pragma opt_propagation off
 #pragma opt_common_subs off
 s32 fn_802CE780(void) {
- s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
- void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
- M2C_UNK memset(void *,s32,s32);
- u8 *p; void *q; s32 offset; u8 *base=lbl_804AA480; s32 i; s32 level;
- if(base[0xE]==0) {
- for(i=0,offset=0;i<16;i++,offset+=0x60) {
- level=OSDisableInterrupts();
- if((u32)i<=9) p=base+0xE4+offset;
- else p=base+0x4A4+((u32)i-10)*0x60;
- OSRestoreInterrupts(level);
- if(p[0x59]) {
- if(p[0x5C]==1) {
- base[0xE]=3;
- fn_802E26BC(p+0x40,fn_802D2640);
- p[0x5C]=0;return 2;
- }
- if(p[0x5C]!=3) {
- q=fn_802D1110(p+0x40);
- if(q) {level=OSDisableInterrupts();memset(q,0,0x60);OSRestoreInterrupts(level);}
- }
- }
- }
- return 3;
- }
- return 2;
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    void *fn_802D1110(void *);
+    void fn_802D2640(void);
+    void fn_802E26BC(void *, void (*)(void));
+    M2C_UNK memset(void *, s32, s32);
+    s32 level;
+    u8 *p;
+    void *q;
+    u8 (*offset)[0x60];
+    u8 *base = lbl_804AA480;
+    s32 i;
+
+    if (base[0xE] == 0) {
+        for (i = 0, offset = 0; i < 16; i++, offset++) {
+            p = WudGetDev802COfs(i, (s32)offset);
+            if (p[0x59]) {
+                if (p[0x5C] == 1) {
+                    base[0xE] = 3;
+                    fn_802E26BC(p + 0x40, fn_802D2640);
+                    p[0x5C] = 0;
+                    return 2;
+                }
+                if (p[0x5C] != 3) {
+                    q = fn_802D1110(p + 0x40);
+                    if (q) {
+                        level = OSDisableInterrupts();
+                        memset(q, 0, 0x60);
+                        OSRestoreInterrupts(level);
+                    }
+                }
+            }
+        }
+        return 3;
+    }
+    return 2;
 }
 #pragma pop
 void fn_802CE890(void) {
@@ -8311,7 +8329,7 @@ s32 fn_802CEA50(void) {
     fn_80358F10(base + 0x8B8);
     fn_80358F30(base + 0x1F60);
     db = base + 0x8B8;
-    state = ((MgrCEA50State *)lbl_804AA480)->hdr;
+    state = MgrCEA50();
     entries = db + 1;
     state[0x6E9] = 0;
     addr = entries;
@@ -8358,7 +8376,7 @@ s32 fn_802CEA50(void) {
         }
     }
     if (lbl_8056F638 != 0 && fn_8021864C(base + 0x8B8 + 0x3DB, str + 0x27C, 0x10) == 0) {
-        state = ((MgrCEA50State *)lbl_804AA480)->hdr;
+        state = MgrCEA50();
         level = OSDisableInterrupts();
         if (state[0x6E9] == 0) {
             s32 n;
@@ -8393,7 +8411,7 @@ s32 fn_802CEA50(void) {
         u8 *link;
         s32 k;
         added = added;
-        state = ((MgrCEA50State *)lbl_804AA480)->hdr;
+        state = MgrCEA50();
         db2 = base + 0x1F60;
         base[0x8B8] = added;
         count = base[0x1F60];
@@ -8442,7 +8460,7 @@ s32 fn_802CEA50(void) {
             }
         }
     }
-    state = ((MgrCEA50State *)lbl_804AA480)->hdr;
+    state = MgrCEA50();
     state[0x6E9] = 0;
     state[0x10] = 4;
     memset(base + 0x1F60, 0, 0x205);
@@ -10847,42 +10865,45 @@ s32 fn_802D4630(void *arg0) {
 #pragma fp_contract off
 void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
     extern const f32 lbl_80575350;
-    s32 samp;
-    u32 ch;
-    s32 zero;
     s32 *input[3];
     f32 outBuf[3];
     f32 outTmp[3];
     s32 *busIn[3];
     ReverbHiExpBus busOut;
+    ReverbHiExpBus *bus;
     f32 inSample, early, preOut, fused, tmp, out, lpfIn;
-    f32 lpf, lpfInv, allpassCoef, fusedGain, crosstalk;
+    f32 lpf, allpassCoef, lpfInv, fusedGain, crosstalk;
+    f32 sum, mix;
+    u32 samp;
+    u32 ch;
+    u32 i;
 
     if (rv->active != 0) {
         rv->active &= ~2;
         return;
     }
-    zero = 0;
     input[0] = bufferUpdate->left;
     input[1] = bufferUpdate->right;
     input[2] = bufferUpdate->surround;
-    if (rv->busIn != NULL) {
-        busIn[0] = rv->busIn->left;
-        busIn[1] = rv->busIn->right;
-        busIn[2] = rv->busIn->surround;
+    bus = rv->busIn;
+    if (bus != NULL) {
+        busIn[0] = bus->left;
+        busIn[1] = bus->right;
+        busIn[2] = bus->surround;
     }
-    if (rv->busOut != NULL) {
-        busOut.left = rv->busOut->left;
-        busOut.right = rv->busOut->right;
-        busOut.surround = rv->busOut->surround;
+    bus = rv->busOut;
+    if (bus != NULL) {
+        busOut.left = bus->left;
+        busOut.right = bus->right;
+        busOut.surround = bus->surround;
     }
+    lpfInv = lbl_80575348 - rv->lpfCoef;
     lpf = rv->lpfCoef;
-    lpfInv = lbl_80575348 - lpf;
     fusedGain = lbl_8057534C * rv->fusedGain;
     allpassCoef = rv->allpassCoef;
     crosstalk = lbl_80575350 * rv->crosstalk;
 
-    for (samp = 96; samp != 0; --samp) {
+    for (samp = 0; samp < 96; samp++) {
         for (ch = 0; ch < 3; ch++) {
             if (rv->busIn != NULL) {
                 inSample = *input[ch] + *busIn[ch]++;
@@ -10902,25 +10923,20 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
             }
 
             fused = lbl_80575344;
-            tmp = rv->combLine[ch][0][rv->combPos[0]];
-            rv->combLine[ch][0][rv->combPos[0]] = preOut + tmp * rv->combCoef[0];
-            fused += tmp;
-            tmp = rv->combLine[ch][1][rv->combPos[1]];
-            rv->combLine[ch][1][rv->combPos[1]] = preOut + tmp * rv->combCoef[1];
-            fused += tmp;
-            tmp = rv->combLine[ch][2][rv->combPos[2]];
-            rv->combLine[ch][2][rv->combPos[2]] = preOut + tmp * rv->combCoef[2];
-            fused += tmp;
+            for (i = 0; i < 3; i++) {
+                f32 *line = rv->combLine[ch][i];
+                tmp = line[rv->combPos[i]];
+                line[rv->combPos[i]] = preOut + tmp * rv->combCoef[i];
+                fused += tmp;
+            }
 
-            tmp = rv->allpassLine[ch][0][rv->allpassPos[0]];
-            out = fused + tmp * allpassCoef;
-            rv->allpassLine[ch][0][rv->allpassPos[0]] = out;
-            fused = tmp - out * allpassCoef;
-
-            tmp = rv->allpassLine[ch][1][rv->allpassPos[1]];
-            out = fused + tmp * allpassCoef;
-            rv->allpassLine[ch][1][rv->allpassPos[1]] = out;
-            fused = tmp - out * allpassCoef;
+            for (i = 0; i < 2; i++) {
+                f32 *line = rv->allpassLine[ch][i];
+                tmp = line[rv->allpassPos[i]];
+                out = fused + tmp * allpassCoef;
+                line[rv->allpassPos[i]] = out;
+                fused = tmp - out * allpassCoef;
+            }
 
             lpfIn = lpfInv * fused + lpf * rv->lastLpfOut[ch];
             rv->lastLpfOut[ch] = lpfIn;
@@ -10930,14 +10946,22 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
             rv->lastAllpassLine[ch][rv->lastAllpassPos[ch]] = out;
             outTmp[ch] = tmp - out * allpassCoef;
             if (++rv->lastAllpassPos[ch] >= rv->lastAllpassLength[ch]) {
-                rv->lastAllpassPos[ch] = zero;
+                rv->lastAllpassPos[ch] = 0;
             }
-            outTmp[ch] = outTmp[ch] * fusedGain + early;
+            tmp = outTmp[ch];
+            out = tmp * fusedGain;
+            outTmp[ch] = out + early;
         }
 
-        outBuf[0] = outTmp[0] + (outTmp[1] + outTmp[2]) * crosstalk;
-        outBuf[1] = outTmp[1] + (outTmp[0] + outTmp[2]) * crosstalk;
-        outBuf[2] = outTmp[2] + (outTmp[0] + outTmp[1]) * crosstalk;
+        sum = outTmp[1] + outTmp[2];
+        mix = sum * crosstalk;
+        outBuf[0] = outTmp[0] + mix;
+        sum = outTmp[0] + outTmp[2];
+        mix = sum * crosstalk;
+        outBuf[1] = outTmp[1] + mix;
+        sum = outTmp[0] + outTmp[1];
+        mix = sum * crosstalk;
+        outBuf[2] = outTmp[2] + mix;
 
         *input[0]++ = (s32)(outBuf[0] * rv->outGain);
         *input[1]++ = (s32)(outBuf[1] * rv->outGain);
@@ -10949,17 +10973,26 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
             *busOut.surround++ = (s32)(outBuf[2] * rv->sendGain);
         }
 
-        if (++rv->earlyPos[0] >= rv->earlyLength) rv->earlyPos[0] = zero;
-        if (++rv->earlyPos[1] >= rv->earlyLength) rv->earlyPos[1] = zero;
-        if (++rv->earlyPos[2] >= rv->earlyLength) rv->earlyPos[2] = zero;
-        if (rv->preDelayLength != 0) {
-            if (++rv->preDelayPos >= rv->preDelayLength) rv->preDelayPos = zero;
+        for (i = 0; i < 3; i++) {
+            if (++rv->earlyPos[i] >= rv->earlyLength) {
+                rv->earlyPos[i] = 0;
+            }
         }
-        if (++rv->combPos[0] >= rv->combLength[0]) rv->combPos[0] = zero;
-        if (++rv->combPos[1] >= rv->combLength[1]) rv->combPos[1] = zero;
-        if (++rv->combPos[2] >= rv->combLength[2]) rv->combPos[2] = zero;
-        if (++rv->allpassPos[0] >= rv->allpassLength[0]) rv->allpassPos[0] = zero;
-        if (++rv->allpassPos[1] >= rv->allpassLength[1]) rv->allpassPos[1] = zero;
+        if (rv->preDelayLength != 0) {
+            if (++rv->preDelayPos >= rv->preDelayLength) {
+                rv->preDelayPos = 0;
+            }
+        }
+        for (i = 0; i < 3; i++) {
+            if (++rv->combPos[i] >= rv->combLength[i]) {
+                rv->combPos[i] = 0;
+            }
+        }
+        for (i = 0; i < 2; i++) {
+            if (++rv->allpassPos[i] >= rv->allpassLength[i]) {
+                rv->allpassPos[i] = 0;
+            }
+        }
     }
 }
 s32 fn_802D4BC0(void *arg0) {
