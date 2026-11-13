@@ -28864,8 +28864,9 @@ void *fn_8012233C(void *arg0) {
         {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
         {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
     };
-    /* Rows 14 and later are still zeros here: read_data only shows the first
-       512 bytes of this pooled table, so they are not transcribed yet. */
+    /* Rows 14 and later, and the whole of tbl2 and tbl3, are still zeros here:
+       read_data only shows the first 512 bytes of this pooled table, so the
+       rest of the original rows are not transcribed yet. */
     static const ActorPreset tbl1[45] = {
         {1000, 0, 0.0f, 950.0f, 200.0f, 0, 0},
         {1002, 0, -358.0f, 635.0f, 380.0f, 0, 0x2000},
