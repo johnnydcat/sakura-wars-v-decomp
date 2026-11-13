@@ -3135,9 +3135,11 @@ void fn_8038BE18(s32 arg0,s32 arg1,s32 arg2,s32 arg3){
  if(!original)return;
  fn_80388D3C((s32)original);
  mesh=*original;
- if(lbl_80570AF4){if(lbl_80570B14)return;}
- else if(mesh.count24){if(lbl_80570B1C)return;}
- else if(lbl_80570B18)return;
+ if(lbl_80570AF4){if(!lbl_80570B14)goto body;return;}
+ else if(mesh.count24){if(!lbl_80570B1C)goto body;return;}
+ else if(!lbl_80570B18)goto body;
+ return;
+body:
  fn_80388CC8();
  if(lbl_80570AF4)fn_80389A68(&mesh,lbl_80570AF4);
  if(mesh.count24)selected=fn_8038A62C(&mesh,(f32(*)[12])matrices);
