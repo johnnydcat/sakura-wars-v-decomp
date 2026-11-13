@@ -16123,9 +16123,9 @@ void fn_8024935C(void) {
     M2C_UNK OSDisableScheduler(void);
     M2C_UNK OSEnableScheduler(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    s32 *thread;
-    s32 *p;
-    u8 *stack;
+    register s32 *thread;
+    register s32 *p;
+    register u8 *stack;
     s32 enabled;
     s32 priority;
 
@@ -19490,10 +19490,8 @@ s32 fn_8024F868(void *arg0) {
  frame=h*((w+31)/32*32)+(h/2)*((w/2+31)/32*32)*2+32;
  size=count*frame;extra=frame*2;
  }
- sum=a; sum+=extra; size=sum+size;
- sum2=b; sum2+=c;
- size+=e;
- sum2+=d;
+ sum=a; sum+=extra; sum+=size; sum+=e; size=sum;
+ sum2=b; sum2+=c; sum2+=d;
  size=(u32)sum2+(u32)size;
  size=(u32)f+(u32)size;
  total=size+0x5060;
@@ -26974,7 +26972,7 @@ void fn_8025F81C(void *arg0) {
         u8 *p = a;
         u32 x0,x1,x2,x3,a1,a2,a3;
         dst = M2C_FIELD(arg0, u32 **, 0x18);
-        stride = M2C_FIELD(arg0, s32 *, 0x20);
+        stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
         for (i = 0; i < 16; i++) {
             a1 = M2C_FIELD(p, u32 *, 2);
             a2 = M2C_FIELD(p, u32 *, 6);
@@ -26987,7 +26985,7 @@ void fn_8025F81C(void *arg0) {
             dst[1] = x1;
             dst[16] = x2;
             dst[17] = x3;
-            p += stride & ~1;
+            p += stride;
             dst += 2;
             if (i == 7) dst += 16;
         }
@@ -48733,3 +48731,8 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  *(s16*)arg3=(s16)(lbl_803CC5F8.scale*(-c*c));
 }
 #pragma global_optimizer reset
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 CriReadOffsetCABC(s32 origin, s32 position) { return (position + 0x10) - origin; }
+#pragma pop
