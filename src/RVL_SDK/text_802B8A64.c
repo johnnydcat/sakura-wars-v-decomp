@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct WudBodyFC60 { u8 *value; } WudBodyFC60;
 
+typedef struct { u32 v; } WduWord9010;
 typedef struct { u8 b[13]; } BteRec13_802D0650;
 typedef struct { u8 len; u8 s[12]; } BteStr13_802D0650;
 typedef struct { u8 pad[0x1A4]; BteStr13_802D0650 rec[32]; } BteCfgS_802D0650;
@@ -4219,7 +4220,7 @@ if(lbl_80570336==60000){DCInvalidateRange((s32)0x800031A2,1);fn_802CC980((s32)(s
 if(SCCheckStatus()==0){fn_802D2D20();if(lbl_80570376){u32 setting=fn_80358F50();u8 v,volume;if(setting<1)setting=1;if(setting>5)setting=5;lbl_8057037D=setting;lbl_8057037C=fn_80359030()==1;lbl_80570378=fn_80358FC0()==1;v=fn_80359090();volume=v;if(v==0)volume=0;if(v>=127)volume=127;lbl_80570377=volume;lbl_80570376=0;}}
 {
 s32 dispatchStatus; struct { u8 *p; } dev; struct { s32 value; } sent; u8 *p; s32 dispatchStatus2; u8 *q; void **slot;u8 *tick;u8 *idle;s32 chan;
-chan=0;tick=&lbl_80570338;idle=&lbl_8057033C;slot=lbl_804A6CD0;
+chan=0;slot=lbl_804A6CD0;tick=&lbl_80570338;idle=&lbl_8057033C;
 do{
 p=*slot;
 if(M2C_FIELD(p,s32*,0x8D8)){
@@ -6218,8 +6219,8 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
  void fn_802CC4E0(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
- s32 index=(u8)arg0*4;
  u8 *strings=(u8*)lbl_804178C0;
+ s32 index=(u8)arg0*4;
  u8 *p=*(u8**)((u8*)lbl_804A6CD0+index);
  s32 level;
  u32 high,word;
@@ -6460,13 +6461,11 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
     default:
       ((ClStatus *) (*status))->lx = (s16) ((d[0] & 0x3F) << 4);
       ((ClStatus *) (*status))->rx = (s16) ((d[1] & 0x3F) << 4);
-      a=d[0]>>3; b=d[1]>>5; a&=0x18; b&=6;
-      ((ClStatus *)(*status))->ly=(s16)((s16)(d[2]>>7)|(a|b))<<5;
+      { s16 a=d[0]>>3,b=d[1]>>5; a&=0x18; b&=6; ((ClStatus *)(*status))->ly=(s16)((s16)(d[2]>>7)|(a|b))<<5; }
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      b = d[4];
-      ((ClStatus *) (*status))->button = (u16) (((b << 8) | d[5]) ^ 0xFFFF);
+      ((ClStatus *) (*status))->button = ((d[4] << 8) | d[5]) ^ 0xFFFF;
       break;
 
   }
