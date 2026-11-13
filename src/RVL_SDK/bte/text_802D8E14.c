@@ -1273,14 +1273,13 @@ void fn_802D9E6C(u8 *arg0) {
 #pragma scheduling 7450
 #pragma scheduling 7450
 void fn_802D9FD8(void *arg0){
- s16 *fn_802D5A20(s32);
- M2C_UNK fn_802D92C0(s32);
- s32 z;
- s16 *p=fn_802D5A20(0x110);
- if(p){*p=0x207;fn_802D92C0((s32)p);}
- z=0;
- M2C_FIELD(arg0,s32*,0x108)=z;
- ((void (**)(s32,void*))lbl_804D8AF8)[0](2,(u8*)arg0+8);
+  struct FnArg { u8 pad[0x108]; s32 unk108; } *s = arg0;
+  s16 *fn_802D5A20(s32);
+  M2C_UNK fn_802D92C0(s32);
+  s16 *p=fn_802D5A20(0x110);
+  if(p){*p=0x207;fn_802D92C0((s32)p);}
+  s->unk108=0;
+  (*(void (**)(s32,void*))lbl_804D8AF8)(2,(u8*)arg0+8);
 }
 #pragma push
 #pragma scheduling reset
@@ -1986,13 +1985,21 @@ return result;
 #pragma optimization_level 2
 #pragma optimization_level 2
 #pragma push
-#pragma scheduling gekko
+#pragma optimization_level 4
+#pragma scheduling reset
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
 void fn_802DB9D8(s32 arg0) {
-s16 *fn_802D5A20(s32);
-M2C_UNK fn_802D92C0(s32);
-M2C_UNK fn_8021C474(void*,s32,s32);
-s16 *p=fn_802D5A20(0x28);
-if(p){p[0]=0x102;fn_8021C474((u8*)p+8,arg0,32);fn_802D92C0((s32)p);}
+    s16 *fn_802D5A20(s32);
+    M2C_UNK fn_802D92C0(s32);
+    M2C_UNK fn_8021C474(void *, s32, s32);
+    s16 *p = fn_802D5A20(0x28);
+
+    if (p) {
+        p[0] = 0x102;
+        fn_8021C474((u8 *)p + 8, arg0, 32);
+        fn_802D92C0((s32)p);
+    }
 }
 #pragma pop
 #pragma optimization_level 4
@@ -3056,17 +3063,20 @@ void fn_802DE098(void) {
 }
 
 #pragma push
-#pragma scheduling 860
+#pragma scheduling 601
 void fn_802DE0D0(s16 arg0) {
     s16 *fn_802D5A20(s32);
     M2C_UNK fn_802D92C0(s32);
     M2C_UNK memset(void *, s32, s32);
     s16 *p = fn_802D5A20(8);
+    s32 a;
+
     if (p) {
         memset(p, 0, 8);
-        M2C_FIELD(p, s16 *, 0) = 0x1701;
-        M2C_FIELD(p, s16 *, 6) = arg0;
-        fn_802D92C0((s32) p);
+        a = (s32)p;
+        *(s16 *)a = 0x1701;
+        *(s16 *)(a + 6) = arg0;
+        fn_802D92C0(a);
     }
 }
 #pragma pop
@@ -9530,24 +9540,23 @@ void fn_802ED698(void *arg0) {
 #pragma push
 #pragma scheduling 7455
 s32 fn_802ED6C0(void) {
+#pragma push
+#pragma scheduling off
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     u8 *p;
-    s32 a = 3;
-    s32 b = 0;
-    s32 c = 9;
-    s32 d = 0x10;
 
     if (!(p = fn_802D5BC0(2))) {
         return 0;
     }
-    *(u16 *)(p + 2) = a;
-    *(u16 *)(p + 4) = b;
-    p[8] = c;
-    p[9] = d;
-    p[10] = b;
+    *(u16 *)(p + 2) = 3;
+    *(u16 *)(p + 4) = 0;
+    p[8] = 9;
+    p[9] = 0x10;
+    p[10] = 0;
     fn_802E96E8(p);
     return 1;
+#pragma pop
 }
 #pragma pop
 #pragma scheduling 7450
