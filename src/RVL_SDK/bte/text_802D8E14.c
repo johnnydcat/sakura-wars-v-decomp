@@ -2540,7 +2540,7 @@ if(arg0[0x1B]) {
 event[6]=fn_802EEC9C(handle,7,arg0[0x1B],0,0,0);
 if(event[6]) { event[6]=8; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
 else *(u16 *)(arg0+0x10)=2;
-} else { arg0[0x1A] = !arg0[0x1B]; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
+} else { arg0[0x1A] = arg0[0x1B] <= 0; (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event); }
 arg0[0x19]=0;
 }
 #pragma pop
@@ -8699,9 +8699,11 @@ u8 fn_802EC364(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  void *p=fn_802D5BC0(2);
+ u16 *h;
  if(!p)return 0;
- M2C_FIELD(p,u16*,2)=5;
- M2C_FIELD(p,u16*,4)=0;
+ h=(u16*)((u8*)p+2);
+ h[0]=5;
+ h[1]=0;
  M2C_FIELD(p,u8*,8)=29;
  M2C_FIELD(p,u8*,9)=4;
  M2C_FIELD(p,u8*,10)=2;
@@ -12175,11 +12177,6 @@ void fn_802F42D4(void *arg0) {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void *BtePoolElem802F4318(s32 idx) { return (u8 *)lbl_804DBFA0 + idx * 0x7C + 0x178; }
-#pragma pop
 #pragma global_optimizer on
 #pragma push
 #pragma opt_strength_reduction off
