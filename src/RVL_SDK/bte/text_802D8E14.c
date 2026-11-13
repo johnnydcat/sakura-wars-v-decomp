@@ -1366,15 +1366,15 @@ void fn_802DA2BC(void *arg0){
 void fn_802DA30C(void *arg0){
  void fn_802DA750(void);
  void fn_802D92DC(s32,s32,s32);
- u8 *timer;
  void (*cb)(void);
+ u8 *timer;
  if(M2C_FIELD(arg0,s32*,0x108)!=0)
  M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
  if(lbl_804D8AF8[0x78]==0){
  lbl_804D8AF8[0x78]=0;fn_802DA750();
  }else{
- timer=lbl_804D8AF8+0x40;
  cb=fn_802DA394;
+ timer=lbl_804D8AF8+0x40;
  timer[0x39]=1;
  M2C_FIELD(lbl_804D8AF8,void (**)(void),0x48)=cb;
  fn_802D92DC((s32)(timer),0,3000);
@@ -12592,6 +12592,11 @@ u8 *fn_802F5348(BteAddr5348 arg0) {
     return 0;
 }
 
+static inline void ClearCallbackF541C(void *arg0, void (*cb)(s32), s32 reason) {
+    M2C_FIELD(arg0, void **, 0x54) = 0;
+    cb(reason);
+}
+
 #pragma push
 #pragma opt_propagation off
 void fn_802F541C(void *arg) {
@@ -17749,7 +17754,7 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  u16 query[146];
  u32 handles[20];
  u8 *p;
- u8 *start; struct {u8 *p;} packet;
+ u8 *start,*buffer;
  u16 max,n,remaining;
  u16 index;
  u16 count;
@@ -17773,13 +17778,13 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  n=(M2C_FIELD(arg0,u16*,0x20)-12)/4;
  if(remaining<=n)n=remaining;
  else {more=1;M2C_FIELD(arg0,u16*,0x476)+=n;}
- packet.p=fn_802D5BC0(2);
- if(!packet.p) {
+ buffer=fn_802D5BC0(2);
+ if(!buffer) {
   if(lbl_804DCBA0[0x4630]>=1)fn_802D8780((void*)0xA0000,lbl_8041FEDC);
   return;
  }
- start=packet.p+0x11;
- M2C_FIELD(packet.p,u16*,4)=9;
+ start=buffer+0x11;
+ M2C_FIELD(buffer,u16*,4)=9;
  out.p=start;
  *out.p++=3;*out.p++=arg1>>8;*out.p++=arg1;
  length=out.p;out.p+=2;
@@ -17791,8 +17796,8 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  if(more) {*out.p++=2;*out.p++=M2C_FIELD(arg0,u16*,0x476)>>8;*out.p++=M2C_FIELD(arg0,u16*,0x476);}
  else {*out.p++=0;}
  {u16 size=out.p-length-2;length[0]=size>>8;length[1]=size;}
- M2C_FIELD(packet.p,u16*,2)=out.p-start;
- fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),packet.p);
+ M2C_FIELD(buffer,u16*,2)=out.p-start;
+ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 }
 #pragma pop
 #pragma opt_strength_reduction off
