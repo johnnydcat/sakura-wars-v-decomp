@@ -16185,7 +16185,7 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
     M2C_FIELD(s, s32 *, 0x10) = M2C_FIELD(src, s32 *, 0xC);
     M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
 }
-#pragma optimization_level 2
+#pragma optimization_level 1
 #pragma cplusplus on
 extern "C" void fn_802494A4(s32 arg0) {
     void fn_80245CF0(void);
@@ -16204,24 +16204,11 @@ extern "C" void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings=(s32 *)(base+4);
+        settings = (s32 *) CriSettings802494A4();
         if (arg0 == 0) {
-            
-            settings[5] = 0x10;
-            settings[0] = 1;
-            settings[1] = 8;
-            settings[3] = 0xC;
-            settings[4] = 0xE;
-            settings[6] = 0x18;
+            CriSettingsDefaults802494A4(settings);
         } else {
-            
-            s32 *src = (s32 *)arg0;
-            settings[5] = src[4];
-            settings[0] = src[0];
-            settings[1] = src[1];
-            settings[3] = src[2];
-            settings[4] = src[3];
-            settings[6] = src[5];
+            CriSettingsCopy802494A4(settings, (s32 *) arg0);
         }
         fn_8024935C();
         base[0x9E0 / 4] = 1;
@@ -17432,9 +17419,9 @@ s32 i;
 const f32 *k=lbl_803CE9A8;
 fn_8024BAC8(lbl_80412488,s->m);
 b=s->b;
-c=s->c;
 matrix.p=(f32 *)(b+512);
-first.p=(f32 *)((u8 *)s+0);
+c=s->c;
+first.p=s->a;
 for(i=0;i<256;i++) {
 s->out0[i*4+1]=s->m[0]**first.p+k[5];
 s->out0[i*4+2]=matrix.p[3]**first.p+k[5];
@@ -29194,8 +29181,8 @@ void fn_8026B7B4(void) {
  s32 fn_8026C168(void); void fn_8026B944(void);
  f64 scale2,bias,scale1,row,product;
  s32 i,j;
- const f64 *c=lbl_803D1648;
  CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
+ const f64 *c=lbl_803D1648;
  f64 *products; s16 *scaled1,*scaled2;
  t->handle=fn_8026C168();
  products=&t->products[0][0];scaled1=&t->scaled1[0][0];scaled2=&t->scaled2[0][0];
