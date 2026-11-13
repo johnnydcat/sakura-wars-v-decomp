@@ -259,14 +259,6 @@ extern s32 lbl_803ECCD8[14];
 extern char lbl_803B9E10[], lbl_803B9E24[];
 extern const f32 lbl_80571FD8, lbl_80571FE0;
 extern const f32 lbl_80571CF8, lbl_80571CFC;
-typedef struct GcdRecordAA110 {
-    f32 x, y, z, w;
-    u32 flags0, flags1, flags2, flags3;
-    f32 sx, sy, sz, sw;
-} GcdRecordAA110;
-typedef struct GcdIdPairAA110 {
-    u32 id, parent;
-} GcdIdPairAA110;
 static inline void CleanupCollectionA5C9C(void *p) { void fn_800A9750(void *); M2C_UNK fn_8009BBE4(void *); fn_800A9750(p); fn_8009BBE4(p); if(p) fn_800A9750(p); }
 static inline u32 SwapWordAD508(u32 value) { return __lwbrx(&value,0); }
 static inline u16 SwapHalfAD508(u16 value) { return __lhbrx(&value,0); }
@@ -4469,8 +4461,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  u8 *source;
  u32 i,v;
  u8 *record;
- f32 fa,fb;
- u32 ua,ub;
+ s32 j;
  fn_800AA45C(arg0);
  if(M2C_FIELD(arg1,u32*,0)==0x47434F44){
  v=M2C_FIELD(arg1,u32*,4);
@@ -4484,20 +4475,11 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  source=(u8*)arg1+v;
  for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
- fa=M2C_FIELD(source,f32*,0);M2C_FIELD(record,f32*,0)=fa;
- fb=M2C_FIELD(source,f32*,4);M2C_FIELD(record,f32*,4)=fb;
- fa=M2C_FIELD(source,f32*,8);M2C_FIELD(record,f32*,8)=fa;
- fb=M2C_FIELD(source,f32*,0xC);M2C_FIELD(record,f32*,0xC)=fb;
- ua=M2C_FIELD(source,u32*,0x10);M2C_FIELD(record,u32*,0x10)=ua;
- ub=M2C_FIELD(source,u32*,0x14);M2C_FIELD(record,u32*,0x14)=ub;
- ua=M2C_FIELD(source,u32*,0x18);M2C_FIELD(record,u32*,0x18)=ua;
- ub=M2C_FIELD(source,u32*,0x1C);M2C_FIELD(record,u32*,0x1C)=ub;
- fa=M2C_FIELD(source,f32*,0x20);M2C_FIELD(record,f32*,0x20)=fa;
- fb=M2C_FIELD(source,f32*,0x24);M2C_FIELD(record,f32*,0x24)=fb;
- fa=M2C_FIELD(source,f32*,0x28);M2C_FIELD(record,f32*,0x28)=fa;
- fb=M2C_FIELD(source,f32*,0x2C);M2C_FIELD(record,f32*,0x2C)=fb;
- ub=M2C_FIELD(source,u32*,0x30);M2C_FIELD(record,u32*,0x60)=ub;
- ua=M2C_FIELD(source,u32*,0x34);M2C_FIELD(record,u32*,0x64)=ua;
+ for(j=0;j<4;j++)((f32*)record)[j]=((f32*)source)[j];
+ for(j=0;j<4;j++)((u32*)(record+16))[j]=((u32*)(source+16))[j];
+ for(j=0;j<4;j++)((f32*)(record+32))[j]=((f32*)(source+32))[j];
+ M2C_FIELD(record,u32*,0x60)=M2C_FIELD(source,u32*,0x30);
+ M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
  M2C_FIELD(record,u32*,0x68)=0;M2C_FIELD(record,u32*,0x6C)=0;M2C_FIELD(record,u32*,0x70)=0;M2C_FIELD(record,u32*,0x74)=0;
  M2C_FIELD(record,f32*,0x78)=lbl_80571CF8;
  SwapFloatAD508((f32*)(record+0));
@@ -31965,10 +31947,12 @@ flags=M2C_FIELD(file,u32*,4);
 if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
 {
+u32 tag;
 void *data,*rs;
-data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
+tag=0x41420000;
+data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),tag+0x4441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
-rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
+rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),tag+0x5253,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 chunks=((u8*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x4c54484d,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
