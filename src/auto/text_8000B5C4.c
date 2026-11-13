@@ -13665,10 +13665,11 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     extern f32 lbl_80570FC8;
-    s32 zero;
     void *p;
+    s32 zero;
     f32 f;
 
+#pragma opt_lifetimes off
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
     zero = 0;
@@ -13685,6 +13686,7 @@ s32 arg3;
     M2C_FIELD(arg0, s32 *, 0x1C) = zero;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
+#pragma opt_lifetimes reset
     return arg0;
 }
 #pragma pop
@@ -14078,6 +14080,7 @@ f32 fn_800233F0(s32 arg0) {
 #pragma cplusplus on
 #pragma scheduling 750
 #pragma scheduling smart
+#pragma opt_lifetimes off
 extern "C" f32 fn_80023428(void) {
     f32 fn_80381588(u8);
     extern const u8 lbl_803B7918[256];
@@ -14089,6 +14092,7 @@ extern "C" f32 fn_80023428(void) {
     lbl_8056FDC0 = i;
     return lbl_80570FDC * fn_80381588(lbl_803B7918[i]);
 }
+#pragma opt_lifetimes reset
 #pragma scheduling reset
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -26597,6 +26601,7 @@ static inline f32 Interpolate80044218(void *self, void *key, f32 remain) {
 
 #pragma push
 #pragma opt_propagation off
+#pragma global_optimizer on
 void fn_80044218(Unk80044218 *arg0, f32 farg0) {
 void fn_80044504(void *);
 s32 fn_80381544(f32);
@@ -26655,6 +26660,8 @@ arg0->angles[0]+=x;
 arg0->angles[2]=z;
 }
 }
+#pragma global_optimizer reset
+#pragma opt_propagation reset
 #pragma pop
 void fn_80044490(void *arg0) {
     M2C_UNK fn_80022D84(void *);
