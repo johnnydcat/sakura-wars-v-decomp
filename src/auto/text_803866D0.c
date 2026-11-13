@@ -11810,18 +11810,14 @@ void fn_8039D9DC(f32 x, f32 y) {
 
 void fn_8039DA94(f32 x, f32 y) {
 s32 i;
-const CursorRec39D *rec;
-s32 id;
 s32 *state=lbl_8056E020;
 if(lbl_80575B00==y && lbl_80575B04==x) i=0;
 else if(lbl_80575B24==y && lbl_80575AA8==x) i=1;
 else if(lbl_80575B08==y && lbl_80575AE4==x) i=2;
 else { state[8]=2; M2C_FIELD(state,f32*,0x24)=x; M2C_FIELD(state,f32*,0x28)=y; return; }
-rec=&lbl_80439D98+i;
-id=(&lbl_80439D98)[i].id;
-state[8]=id;
-M2C_FIELD(state,f32*,0x24)=(f32)rec->x;
-M2C_FIELD(state,f32*,0x28)=(f32)rec->y;
+state[8]=(&lbl_80439D98)[i].id;
+M2C_FIELD(state,f32*,0x24)=(f32)(&lbl_80439D98)[i].x;
+M2C_FIELD(state,f32*,0x28)=(f32)(&lbl_80439D98)[i].y;
 }
 
 void fn_8039DB6C(f32 x, f32 y) {
