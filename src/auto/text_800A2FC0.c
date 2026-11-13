@@ -20362,15 +20362,6 @@ extern "C" void fn_8037A3D8(void *);
 extern "C" void fn_8037A3FC(void *, s32, s32, s32);
 extern "C" s32 fn_8037A468(void *);
 extern "C" s32 fn_800081D0(void);
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 SelectMotionCB060(s32 present,s32 index) {
- s32 motion=index*2+5;
- if(present){if(fn_800081D0()==0)return index*2+4;return motion;}
- return 0;
-}
-#pragma pop
 
 extern "C" s32 fn_80007FC0(void);
 extern "C" s32 *fn_800BE548(s32 *, s32);
