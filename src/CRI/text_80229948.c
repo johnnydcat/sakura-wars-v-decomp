@@ -11130,7 +11130,6 @@ u8 *fn_8023ED88(void) {
     memset(p + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
-#pragma peephole reset
 #pragma pop
 #pragma push
 #pragma global_optimizer off
