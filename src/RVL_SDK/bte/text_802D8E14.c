@@ -5967,6 +5967,7 @@ return 1;
 #pragma opt_lifetimes off
 void fn_802E505C(s32 arg0) {
 #pragma global_optimizer off
+#pragma opt_lifetimes on
     u8 state = lbl_804D8ED8[0x564];
     u8 *p;
     u8 *q;
@@ -5989,6 +5990,7 @@ void fn_802E505C(s32 arg0) {
         }
     }
     lbl_804D8ED8[0x564] = 4;
+#pragma opt_lifetimes off
 #pragma global_optimizer reset
 }
 #pragma opt_lifetimes reset
@@ -10038,6 +10040,12 @@ return 0;
 #pragma inline on
 #pragma opt_store_scheduling off
 #pragma scheduling 7400
+static inline void BteClearHidEntry802EEB70(s32 off) {
+    extern u8 lbl_804DBB98[];
+    lbl_804DBB98[off + 0x10] = 0;
+    *(u16 *)(lbl_804DBB98 + off + 0x16) = 0;
+    *(u16 *)(lbl_804DBB98 + off + 0x14) = 0;
+}
 s32 fn_802EEB70(u32 idx) {
     M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
     extern u8 lbl_804DBB98[];
@@ -16182,12 +16190,14 @@ void fn_802FD2C4(void *arg0) {
  extern u8 lbl_804DC788[],lbl_8041F890[];
  void fn_802D8D90(void*,s16,s32);
  M2C_UNK fn_802F9564(M2C_UNK,M2C_UNK,s16*);
+ u8 *p;
  u16 i;
+ p=(u8*)arg0+0x74;
  for(i=0;i<0x3D;i++) {
- if(((u8*)arg0+i)[0x24]) { M2C_FIELD(arg0,u8*,0x74)=0; return; }
+ if(((u8*)arg0+i)[0x24]) { *p=0; return; }
  }
- if(M2C_FIELD(arg0,u8*,0x74)) {
- M2C_FIELD(arg0,u8*,0x74)=0;
+ if(*p) {
+ *p=0;
  fn_802F9564((s32)arg0,8,0); return;
  }
  if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,lbl_8041F890,2);
