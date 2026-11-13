@@ -43081,23 +43081,23 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
 }
 
 #pragma opt_strength_reduction reset
-#pragma global_optimizer reset
-#pragma opt_propagation reset
+#pragma push
+#pragma global_optimizer off
+#pragma opt_propagation off
 void fn_8028678C(s32 arg0) {
 extern volatile s32 lbl_8048A028[];
 extern const s8 lbl_803D2208[];
 volatile s32 *s=lbl_8048A028;
-volatile u64 *t;
 s32 sp8;
 if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
-t=(volatile u64 *)(s+2);
 s[0]++;
 if(s[0]<=1 || s[1]!=arg0){
 s[1]=arg0;
-if(arg0==-1){ *t=1; }
-else { *t=(u64)(*(u32 *)0x800000F8>>2); }
+if(arg0==-1){ *(u64 *)(s+2)=1; }
+else { *(u64 *)(s+2)=(u64)(*(u32 *)0x800000F8>>2); }
 }
 }
+#pragma pop
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
 
