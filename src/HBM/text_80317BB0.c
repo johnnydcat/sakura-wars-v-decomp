@@ -177,6 +177,15 @@ static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
 }
 
 #pragma pop
+static inline s32 HBMCanPlayAlarm(void *arg0, s32 state, s32 i0, s32 i1, s32 i2, s32 i3) {
+    s32 en = 1;
+    if (state != 2
+        || M2C_FIELD(M2C_FIELD((u8 *)arg0 + i0 * 4, void **, 0x2F0), s32 *, 0x14) == 1
+        || M2C_FIELD(M2C_FIELD((u8 *)arg0 + i1 * 4, void **, 0x2F0), s32 *, 0x14) == 1
+        || M2C_FIELD(M2C_FIELD((u8 *)arg0 + i2 * 4, void **, 0x2F0), s32 *, 0x14) == 1
+        || M2C_FIELD(M2C_FIELD((u8 *)arg0 + i3 * 4, void **, 0x2F0), s32 *, 0x14) == 1) en = 0;
+    return en;
+}
 extern s32 lbl_80422EA0[28];
 typedef struct HBMSource8031 {
     u8 pad0[0x10];
@@ -4130,7 +4139,7 @@ void fn_8031F890(void *arg0, void *arg1) {
     u8 *alarmA;
     u32 hi;
     u8 *alarmB;
-    u8 *names;
+    u8 *names,*name;
     u8 *o, *o2, *o3;
     s32 (*cb)(s32, s32);
     HBMVoiceWork w;
@@ -4345,9 +4354,9 @@ void fn_8031F890(void *arg0, void *arg1) {
                     fn_80317BF0(o3);
                     M2C_FIELD(o3, s32 *, 0x14) = 1;
                 }
-                for (k = 0; k < 4; k++) {
+                for (k = 0, name=names; k < 4; k++, name+=4) {
 #pragma cplusplus on
-                    o2 = (u8 *) ((VBinder *) M2C_FIELD(M2C_FIELD(obj, void **, 0x238), void **, 0x10))->s13(M2C_FIELD(names + k * 4, void **, 0), 1);
+                    o2 = (u8 *) ((VBinder *) M2C_FIELD(M2C_FIELD(obj, void **, 0x238), void **, 0x10))->s13(M2C_FIELD(name, void **, 0), 1);
 #pragma cplusplus reset
                     M2C_FIELD(o2, u8 *, 0xCF) &= 0xFE;
                 }
@@ -4705,7 +4714,7 @@ s32 fn_80323B50();
 void fn_80317BF0(void*);
 extern const s32 lbl_803D80B0[];
 extern const s32 lbl_803D8110[];
-s32 idx,st,k,k1,k2,k3,k4,en,mode,flag;
+s32 idx,st,k,k4,k3,k2,k1,en,mode,flag;
 void *obj;
 idx=fn_80323B50(arg0);
 if(M2C_FIELD((u8*)arg0+idx*4,s32*,0x20)>0){
