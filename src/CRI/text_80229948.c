@@ -11126,8 +11126,8 @@ u8 *fn_8023ED88(void) {
     W8023ED88 *p;
 
     p = (W8023ED88 *)lbl_804552B8;
-    t = *(W8023ED88 *)lbl_804552B8;
-    *(W8023ED88 *)lbl_804552B8 = t;
+    t = *p;
+    *p = t;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
@@ -29302,6 +29302,16 @@ void fn_8026B930(void *arg0, s32 arg1) {
     fn_8026BCBC(arg0, arg1);
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f64 CriToDouble8026B944(s32 value,f64 magic) {
+CriIntFloat80231BE4 number;
+number.words[0]=0x43300000;
+number.words[1]=(u32)value ^ 0x80000000;
+return number.d-magic;
+}
+#pragma pop
 #pragma push
 #pragma opt_common_subs off
 void fn_8026B944(void) {
