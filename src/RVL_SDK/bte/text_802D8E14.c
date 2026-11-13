@@ -100,7 +100,7 @@ static inline void BteWriteDeviceIdU16m(u8 **p, const u16 *v) { *(*p)++=*v>>8; *
 static inline void BteStartCallbackTimer(void *timer, s16 event, void (*callback)(void), s32 timeout) {
 void fn_802D8D90(void*,s16,s32);
 M2C_FIELD(timer,void(**)(void),0x10)=callback;
-fn_802D8D90(timer,event,0x3c);
+fn_802D8D90(timer,event,timeout);
 }
 static inline void BteStartTimerCb2(u8 *timer, void (*callback)(void), s16 event, s32 timeout) {
 void fn_802D8D90(void*,s16,s32);
