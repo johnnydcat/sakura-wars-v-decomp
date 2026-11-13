@@ -8659,14 +8659,13 @@ u8 fn_802EC2E8(u16 arg0) {
 #pragma scheduling 7400
 #pragma scheduling 7400
 #pragma scheduling 604
-#pragma push
-#pragma dont_inline off
 u8 fn_802EC364(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  void *p=fn_802D5BC0(2);
  if(!p)return 0;
- BteSetHdr802E((BteCommandHeader*)p,5,0);
+ M2C_FIELD(p,u16*,2)=5;
+ M2C_FIELD(p,u16*,4)=0;
  M2C_FIELD(p,u8*,8)=29;
  M2C_FIELD(p,u8*,9)=4;
  M2C_FIELD(p,u8*,10)=2;
@@ -8675,7 +8674,6 @@ u8 fn_802EC364(u16 arg0) {
  fn_802E96E8(p);
  return 1;
 }
-#pragma pop
 #pragma scheduling reset
 #pragma dont_inline reset
 #pragma push
