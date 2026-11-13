@@ -1323,6 +1323,12 @@ typedef struct SiPacket {
     void *callback;
     u8 pad18[8];
 } SiPacket;
+typedef struct SiUnit {
+    SiPacket packet[4];
+    s64 xfer[4];
+    s64 typetime[4];
+    u8 alarm[4][0x30];
+} SiUnit;
 SiPacket Packet_804F72E0[4];
 static s64 lbl_804F7360[4];
 static s64 TypeTime_804F7380[4];
@@ -3524,7 +3530,7 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
 
     {
         f32 sy = -kp->accXY.y;
-        f32 hx, hy, cx, cy, tx, ty;
+        f32 hy, hx, cx, cy, tx, ty;
         hx = kp->dpd_hori.x * kp->accHori.x + kp->dpd_hori.y * kp->accHori.y;
         hy = -kp->dpd_hori.y * kp->accHori.x + kp->dpd_hori.x * kp->accHori.y;
         cx = 0.5f * (kp->obj[0].x + kp->obj[1].x);
@@ -3533,7 +3539,7 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
         tx = hx * cx - hy * cy;
         vec.x = kp->scale * (kp->center.x - tx);
         vec.y = kp->scale * (kp->center.y - ty);
-        pos.x = sy * vec.x + kp->accXY.x * vec.y;
+        pos.x = kp->accXY.x * vec.y + sy * vec.x;
         pos.y = -kp->accXY.x * vec.x - kp->accXY.y * vec.y;
     }
     if (kp->dpd_valid == 0) {
@@ -10053,18 +10059,18 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- char *messages = lbl_804282F0;
+ OSPanicMessages *messages = (OSPanicMessages *)lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(messages,file,line);
- OSReport(messages+0x18);
+ OSReport(messages->location,file,line);
+ OSReport(messages->heading);
  i=0;
  frame=OSGetStackPointer();
  while(frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16) {
- OSReport(messages+0x40,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
+ OSReport(messages->frame,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
  frame=M2C_FIELD(frame,void**,0);
  }
  PPCHalt();
@@ -11133,7 +11139,7 @@ s32 index, row, col;
 s32 ybase, xbase, x, y;
 s32 sx, sy, dx;
 s32 sourceRow, sourceY, destRow;
-s32 destY;
+u32 destY;
 u8 *data, *palette;
 u16 enc = fn_8034F730();
 
@@ -14762,7 +14768,8 @@ void fn_80357050(s32 arg0) {
 #pragma opt_tail_call off
 void __init_user(void) {
     void __init_cpp(void);
-    if (__init_cpp) __init_cpp();
+    if (!__init_cpp) return;
+    __init_cpp();
 }
 #pragma opt_tail_call reset
 void __init_cpp(void) {
