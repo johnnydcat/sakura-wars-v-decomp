@@ -5460,12 +5460,6 @@ void fn_800F72F4(s32 arg0) {
 
 #pragma push
 #pragma opt_propagation off
-static inline void CopyActor732CFloats(void *d, void *s) {
-    M2C_FIELD(d, f32 *, 0x4EC) = M2C_FIELD(s, f32 *, 0x98);
-    M2C_FIELD(d, f32 *, 0x4F0) = M2C_FIELD(s, f32 *, 0x9C);
-    M2C_FIELD(d, f32 *, 0x4F4) = M2C_FIELD(s, f32 *, 0xA0);
-    M2C_FIELD(d, f32 *, 0x4F8) = M2C_FIELD(s, f32 *, 0xA4);
-}
 void fn_800F732C(void *arg0, s32 arg1) {
     s32 fn_800F6F0C(void *);
     M2C_UNK fn_801C8D28(void *);
@@ -5473,7 +5467,6 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *dst;
     void *mat;
     f32 temp_f1;
     s32 index;
@@ -5487,14 +5480,9 @@ void fn_800F732C(void *arg0, s32 arg1) {
             index = 0;
         }
         mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
-        dst = M2C_FIELD(arg0, void **, 0x8C);
-        M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
-        M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
-        M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
-        M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
+        CopyActor732CFloats(M2C_FIELD(arg0, void **, 0x8C), mat);
         obj = M2C_FIELD(arg0, void **, 0x46C);
-        dst = M2C_FIELD(arg0, void **, 0x8C);
-        temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
+        temp_f1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), f32 *, 0x4F0);
         M2C_FIELD(arg0, f32 *, 0xC0) = temp_f1 + M2C_FIELD(obj, f32 *, 0xC0);
         fn_801C8D28(obj);
         fn_801C8D28(arg0);
