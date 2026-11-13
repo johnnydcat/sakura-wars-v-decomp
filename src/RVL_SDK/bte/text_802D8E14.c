@@ -2196,20 +2196,19 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
 #pragma scheduling 860
 #pragma scheduling 750
 void fn_802DC62C(void *arg0, u8 arg1, u16 arg2, u8 arg3) {
-    typedef struct Ev { u16 hdr; u8 pad2[0xC]; u8 e; u16 f10; u8 f12; } Ev;
     s16 *fn_802D5A20(s32);
     void fn_802D8E14(void *, void *);
     M2C_UNK fn_802D92C0(s32);
-    Ev *p = (Ev *)fn_802D5A20(0x14);
-    u8 *dst;
+    u8 *p = (u8 *)fn_802D5A20(0x14);
+    void *src;
 
     if (p != NULL) {
-        dst = (u8 *)p + 8;
-        p->hdr = 0x109;
-        p->e = arg1;
-        p->f10 = arg2;
-        p->f12 = arg3;
-        fn_802D8E14(dst, arg0);
+        src = arg0;
+        *(u16 *)p = 0x109;
+        p[0xE] = arg1;
+        *(u16 *)(p + 0x10) = arg2;
+        p[0x12] = arg3;
+        fn_802D8E14(p + 8, src);
         fn_802D92C0((s32)p);
     }
 }
@@ -9102,17 +9101,20 @@ fn_802E96E8(p);
 #pragma push
 #pragma global_optimizer on
 #pragma scheduling 604
+#pragma peephole off
 s32 fn_802ECD38(u8 b) {
     void *fn_802D5BC0(s32); void fn_802E96E8(void *);
     BteCommandHeader *p = fn_802D5BC0(2);
     if (!p) return 0;
-    p->len = 4, p->offset = 0;
+    p->len = 4;
+    p->offset = 0;
     p->data[0] = 0xA;
     p->data[1] = 0xC;
     p->data[2] = 1;
     p->data[3] = b;
     fn_802E96E8(p); return 1;
 }
+#pragma peephole reset
 #pragma scheduling reset
 #pragma pop
 #pragma scheduling 7400
@@ -9266,22 +9268,26 @@ void fn_802ED268(void *arg0, u16 arg1, u16 arg2) {
 #pragma global_optimizer on
 #pragma scheduling 7450
 #pragma opt_propagation off
+#pragma opt_store_scheduling off
 s32 fn_802ED2AC(u8 b) {
-void *fn_802D5BC0(s32); void fn_802E96E8(void *);
-u8 *p=fn_802D5BC0(2);
-if(!p)return 0;
-*(u16 *)(p+2)=4;
-*(u16 *)(p+4)=0;
-p[8]=0x20;
-p[9]=0xC;p[10]=1;p[11]=b;
-fn_802E96E8(p);return 1;
+    void *fn_802D5BC0(s32); void fn_802E96E8(void *);
+    u8 *p = fn_802D5BC0(2);
+    if (!p) return 0;
+    *(u16 *)(p + 2) = 4;
+    *(u16 *)(p + 4) = 0;
+    p[8] = 0x20;
+    p[9] = 0xC;
+    p[10] = 1;
+    p[11] = b;
+    fn_802E96E8(p); return 1;
 }
+#pragma opt_store_scheduling reset
 #pragma opt_propagation reset
 #pragma scheduling reset
 #pragma pop
 #pragma push
 #pragma optimization_level 4
-#pragma scheduling 604
+#pragma scheduling 7450
 #pragma opt_store_scheduling off
 s32 fn_802ED320(s32 arg0) {
     void *fn_802D5BC0(s32);
