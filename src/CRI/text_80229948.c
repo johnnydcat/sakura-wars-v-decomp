@@ -8081,7 +8081,6 @@ void fn_802364F4(void *arg0) {
  s32 offset;
  u16 *base;
  s32 i,n;
-u16 (*stereo)[2];
  if(M2C_FIELD(arg0,s32 *,4)==1 && fn_802335FC(M2C_FIELD(arg0,s32 *,8))==0){
  ((void (*)(s32,void *,void *,void *))M2C_FIELD(arg0,void **,0x78))(M2C_FIELD(arg0,s32 *,0x7C),&((s32 *)arg0)[26],&((s32 *)arg0)[27],&((s32 *)arg0)[28]);
  offset=M2C_FIELD(arg0,s32 *,0x68);
@@ -8091,9 +8090,8 @@ u16 (*stereo)[2];
  base=M2C_FIELD(arg0,u16 **,0x5C);
  left=base+offset;
  if(M2C_FIELD(arg0,s8 *,0xE)==2){
- stereo=(u16 (*)[2])src;
  right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset);
- for(i=0;i<n;i++){left[i]=((stereo[i][0]&0xFF)<<8)|((stereo[i][0]>>8)&0xFF);right[i]=((stereo[i][1]&0xFF)<<8)|((stereo[i][1]>>8)&0xFF);}
+ for(i=0;i<n;i++){left[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
  }else{
  for(i=0;i<n;i++) left[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
  }
@@ -29186,7 +29184,7 @@ void fn_8026B930(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_common_subs off
 void fn_8026B944(void) {
 M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
 extern s16 lbl_80474160[];
@@ -29205,13 +29203,13 @@ else *in.p=c[15];
 }
 ((void (*)(f64*,f64*))fn_8026B588)(work.input,work.output);
 for(j=0,out.p=work.output;j<64;out.p++,j++) {
+f64 x;
+s32 v;
 if(*out.p>=c[15]) {
-f64 x; s32 v;
 x=c[10]+*out.p;
 if ((work.number.words[0]=0x43300000,work.number.words[1]=(u32)(s32)x^0x80000000,work.number.d-c[13]) > x) v=(s32)x-1; else v=(s32)x;
 row[j]=v;
 } else {
-f64 x; s32 v;
 x=c[10]+-*out.p;
 if ((work.number.words[0]=0x43300000,work.number.words[1]=(u32)(s32)x^0x80000000,work.number.d-c[13]) > x) v=(s32)x-1; else v=(s32)x;
 row[j]=-v;
@@ -39709,39 +39707,18 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma pop
 #pragma opt_lifetimes reset
 #pragma push
-#pragma scheduling off
 #pragma opt_propagation off
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 m, h, s, lo, hi, frac;
-    s32 ms, t, u, r, half, result, quotient;
-    s32 b, a;
-
-    a = 24000;
-    b = 1000;
-    a /= arg4;
-    m = M2C_FIELD(arg1, s32 *, 0xC);
-    h = M2C_FIELD(arg1, s32 *, 0x8);
-    s = M2C_FIELD(arg1, s32 *, 0x10);
-    b /= arg4;
-    lo = M2C_FIELD(arg1, s32 *, 0x14);
-    hi = M2C_FIELD(arg1, s32 *, 0x18);
-    frac = M2C_FIELD(arg1, s16 *, 0x1E);
-    ms = lo + hi;
-    t = m * 60;
-    r = (u32) b >> 31;
-    r = r + b;
-    u = h * 3600;
-    s = s + t;
-    half = r >> 1;
-    u = u + s;
-    quotient = arg0 / arg4;
-    t = a * u;
-    ms = ms * b;
-    frac = frac * half;
-    t = t + ms;
-    result = frac + t;
-    *arg2 = result;
-    *arg3 = quotient;
+ s32 a, b, u, t, remainder;
+ a = 24000;
+ a /= arg4;
+ b = 1000;
+ b /= arg4;
+ t = a * ((M2C_FIELD(arg1,s32 *,0xC)*60+M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600);
+ u = (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18))*b;
+ remainder = arg0 / arg4;
+ *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(b/2) + (t + u);
+ *arg3 = remainder;
 }
 #pragma pop
 #pragma push
@@ -39773,7 +39750,7 @@ void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  b = 1000;
  b /= arg4;
  t = a * ((M2C_FIELD(arg1,s32 *,0xC)*60+M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600);
- u = (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18))*(u32)b;
+ u = (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18))*b;
  remainder = arg0 / arg4;
  *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(b/2) + (t + u);
  *arg3 = remainder;
@@ -44057,6 +44034,8 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
     f64 nearValue = M2C_FIELD(arg0, f32 *, 0x3C);
     f64 farValue = M2C_FIELD(arg0, f32 *, 0x40);
     f64 scale, a, b;
+    struct { f64 value; } t;
+    struct { f64 value; } x;
     const f32 *constants = lbl_803D2500;
     s32 i;
     union { f64 d; u32 w[2]; } u;
@@ -44086,8 +44065,11 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
         src = (u32 *) arg1;
         dst = (s32 *) arg2;
         scale = M2C_FIELD(constants, const f64 *, 0x10) / (farValue - nearValue);
-        a = (M2C_FIELD(constants, const f64 *, 0x30) * farValue) * scale;
-        b = farValue * (M2C_FIELD(constants, const f64 *, 0x30) * scale * nearValue);
+        t.value = M2C_FIELD(constants, const f64 *, 0x30) * scale;
+        x.value = M2C_FIELD(constants, const f64 *, 0x30) * farValue;
+        t.value *= nearValue;
+        a = x.value * scale;
+        b = farValue * t.value;
         for (i = 0; i < 0x100; i++) {
             if (*src == 0) {
                 *src = 1;
