@@ -689,6 +689,7 @@ static inline f32 SwapF32_8004B150(f32 *p) {
  u=SwapU32p_8004747C(&v.value);
  return *(f32 *)&u;
 }
+typedef struct { f32 x, y, z; u32 raw0; u32 len; u32 mode; } TrackPt_80041ED8;
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
@@ -40150,8 +40151,8 @@ s32 fn_8035F214(s32,void *,void *,s32);
 s32 fn_8035F198(void);
 f32 fn_803A10FC(void *,void *);
 extern const f32 lbl_805716F0;
+s32 filter;
 void *owner=arg1;
-void *resultOwner;
 s32 handle;
 void *next;
 void *shape=arg0;
@@ -40160,7 +40161,6 @@ void *after;
 void *head=arg3;
 f32 sphere[8];
 Vec4_80048EF0 copy,tmp;
-s32 filter;
 handle=M2C_FIELD(owner,s32*,0x30);
 if(!handle) return 0;
 sphere[0]=M2C_FIELD(shape,f32*,0);
@@ -40176,7 +40176,6 @@ return 0;
 if(head) {
 p=head;
 filter=fn_8035F198();
-resultOwner=owner;
 while(p) {
 next=M2C_FIELD(p,void**,0x80);
 fn_803A1240(&tmp,shape,p);
@@ -40204,7 +40203,7 @@ M2C_FIELD(p,f32*,0x64)=M2C_FIELD(p,f32*,0x14);
 M2C_FIELD(p,f32*,0x68)=M2C_FIELD(p,f32*,0x18);
 M2C_FIELD(p,f32*,0x6C)=M2C_FIELD(p,f32*,0x1C);
 M2C_FIELD(p,f32*,0x70)=M2C_FIELD(shape,f32*,0x10)-M2C_FIELD(p,f32*,0x24);
-M2C_FIELD(p,void**,0x78)=resultOwner;
+M2C_FIELD(p,void**,0x78)=owner;
 }
 p=next;
 }
