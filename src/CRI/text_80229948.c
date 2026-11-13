@@ -15894,6 +15894,13 @@ void fn_803459B0(s32,s32,s32,s32,s32,s32,s32,s32,s32,s32);
 void fn_8035DAE0(s32,s32);
 #pragma use_lmw_stmw on
 #pragma scheduling reset
+#pragma use_lmw_stmw on
+#pragma scheduling reset
+#pragma use_lmw_stmw on
+#pragma scheduling reset
+#pragma push
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
 void fn_80248E40(void *arg0, s32 arg1) {
  u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
@@ -15918,6 +15925,11 @@ void fn_80248E40(void *arg0, s32 arg1) {
  }
  }
 }
+#pragma pop
+#pragma scheduling reset
+#pragma use_lmw_stmw reset
+#pragma scheduling reset
+#pragma use_lmw_stmw reset
 #pragma scheduling reset
 #pragma use_lmw_stmw reset
 
@@ -16144,7 +16156,7 @@ static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size,
     fn_80353A10(th, fn, 0, stack + size, size, prio, 1);
 }
 #pragma push
-#pragma global_optimizer on
+#pragma optimization_level 3
 #pragma opt_propagation off
 #pragma opt_common_subs off
 void fn_8024935C(void) {
@@ -16162,24 +16174,24 @@ void fn_8024935C(void) {
     M2C_UNK OSDisableScheduler(void);
     M2C_UNK OSEnableScheduler(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    register s32 *thread;
+    struct { s32 *p; } thread;
     register s32 *p;
-    register u8 *stack;
+    struct { u8 *p; } stack;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
-    thread = p + 4;
-    stack = (u8 *)(p + 0x27E);
-    fn_80353A10(p + 0x1E, fn_80249158, 0, stack + 0x1000, 0x1000, thread[1], 1);
-    stack = (u8 *)(p + 0x744);
-    fn_80353A10(p + 0x67E, fn_80249188, 0, stack + 0x2000, 0x2000, thread[3], 1);
-    stack = (u8 *)(p + 0x100A);
-    fn_80353A10(p + 0xF44, fn_80249230, 0, stack + 0x2000, 0x2000, thread[4], 1);
-    stack = (u8 *)(p + 0x180A);
-    fn_80353A10(p + 0xE6, fn_80249288, 0, stack + 0x2000, 0x2000, thread[6], 1);
+    thread.p = p + 4;
+    stack.p = (u8 *)(p + 0x27E);
+    fn_80353A10(p + 0x1E, fn_80249158, 0, stack.p + 0x1000, 0x1000, thread.p[1], 1);
+    stack.p = (u8 *)(p + 0x744);
+    fn_80353A10(p + 0x67E, fn_80249188, 0, stack.p + 0x2000, 0x2000, thread.p[3], 1);
+    stack.p = (u8 *)(p + 0x100A);
+    fn_80353A10(p + 0xF44, fn_80249230, 0, stack.p + 0x2000, 0x2000, thread.p[4], 1);
+    stack.p = (u8 *)(p + 0x180A);
+    fn_80353A10(p + 0xE6, fn_80249288, 0, stack.p + 0x2000, 0x2000, thread.p[6], 1);
     lbl_8046A1C0[0] = fn_80353450();
-    if (thread[5] != 0x10) {
+    if (thread.p[5] != 0x10) {
         enabled = OSDisableInterrupts();
         OSDisableScheduler();
         p[0x70 / 4] = 1;
@@ -21274,6 +21286,7 @@ void fn_802534A4(void *arg0) {
 }
 
 #pragma push
+#pragma opt_propagation off
 void fn_80253520(void *arg0, s32 *arg1, s32 *arg2) {
 M2C_UNK fn_8024E658(s32,...);
 s32 fn_8027F204(void *,s32 *,s32 *);
@@ -21288,6 +21301,7 @@ fn_8024E658((s32)(lbl_803D0998+0x437));
 if(*arg1<0) { *arg1=0; *arg2=1; }
 }
 }
+#pragma opt_propagation reset
 #pragma pop
 
 #pragma push
