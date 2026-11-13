@@ -195,11 +195,9 @@ f32 fn_802AF8D0(void *, f32);
 f32 fn_802AF9B0(s32 *, f32);
 #define VOL_U16(x) ((u16) ((x) <= lbl_80575184 ? 0 : (fn_802158B4(lbl_805751B0 * (x)) < 0xFFFF ? fn_802158B4(lbl_805751B0 * (x)) : 0xFFFF)))
 static inline u16 VolToU16(f32 x) {
-    u16 r;
+    u16 r = 0;
 
-    if (x <= 0.0f) {
-        r = 0;
-    } else {
+    if (x > 0.0f) {
         r = fn_802158B4(lbl_805751B0 * x) < 0xFFFF ? fn_802158B4(lbl_805751B0 * x) : 0xFFFF;
     }
     return r;
@@ -1715,15 +1713,14 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     f32 y;
     f32 x;
     f32 v[6];
-    f32 subValue[1];
+    f32 subValue;
     f32 a0, a1, a2, a3;
     f32 L, R, center, front;
     f32 l0, r0, l1, r1, l2, r2;
-    f32 sub, t, rear;
+    f32 rear, t, sub;
     f32 gain, g0, g1, g2, g3;
     u32 flags;
     s32 i;
-    u16 silence=0;
 
     gain = 0.0f;
     g0=gain;g1=gain;g2=gain;g3=gain;
@@ -1798,7 +1795,7 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
         front = fn_802AF9B0((s32 *) &mode, y);
         rear = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - y);
     }
-    subValue[0] = fn_802AF870(lbl_805751AC);
+    subValue = fn_802AF870(lbl_805751AC);
     center = lbl_80575190 * (L + R);
     switch (fn_80294240(fn_802939F0())) {
     case 0:
@@ -1815,7 +1812,7 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
         break;
     case 1: {
         f32 leftFront, rightFront, subRear;
-        leftFront=L*front;rightFront=R*front;subRear=rear*subValue[0];
+        leftFront=L*front;rightFront=R*front;subRear=rear*subValue;
         l0 = a0 * leftFront; r0 = a0 * rightFront; v[5] = a0 * subRear;
         l1 = a1 * leftFront; r1 = a1 * rightFront; v[4] = a1 * subRear;
         l2 = a2 * leftFront; r2 = a2 * rightFront; v[3] = a2 * subRear;
@@ -1847,13 +1844,13 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     ((u16 *) arg3)[10] = VolToU16(v[1]);
     ((u16 *) arg3)[11] = VolToU16(v[0]);
     ((u16 *) arg4)[0] = VolToU16(sendOut[0]);
-    ((u16 *) arg4)[1] = silence;
+    ((u16 *) arg4)[1] = 0;
     ((u16 *) arg4)[2] = VolToU16(sendOut[1]);
-    ((u16 *) arg4)[3] = silence;
+    ((u16 *) arg4)[3] = 0;
     ((u16 *) arg4)[4] = VolToU16(sendOut[2]);
-    ((u16 *) arg4)[5] = silence;
+    ((u16 *) arg4)[5] = 0;
     ((u16 *) arg4)[6] = VolToU16(sendOut[3]);
-    ((u16 *) arg4)[7] = silence;
+    ((u16 *) arg4)[7] = 0;
 }
 #pragma opt_lifetimes reset
 #pragma dont_inline reset
