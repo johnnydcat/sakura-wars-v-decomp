@@ -8611,9 +8611,11 @@ extern "C" void *fn_80193AF0(void *arg0) {
  extern u8 lbl_804058A8[];
  extern f32 lbl_80573438;
  Obj80193AF0 *obj = (Obj80193AF0 *)arg0;
+ u8 *p;
+ f32 v;
  fn_801BE204(arg0);
- u8 *p = lbl_804058A8;
- f32 v = lbl_80573438;
+ p=lbl_804058A8;
+ v=lbl_80573438;
  obj->vptr=p;
  obj->stateVptr=p+0x38;
  obj->id=0x4E544445;
@@ -11285,6 +11287,7 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
+typedef struct UpdateHeader8019 { void *vt; s32 parent; s32 child; } UpdateHeader8019;
 #pragma scheduling 604
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *fn_8019F090(void *);
@@ -24980,7 +24983,9 @@ return 1;
 
 #pragma global_optimizer reset
 #pragma dont_inline on
+#pragma push
 #pragma opt_loop_invariants off
+#pragma opt_common_subs off
 #pragma opt_propagation off
 void *fn_801B49EC(void *arg0) {
     void *fn_801CD6E4(void *);
@@ -24993,7 +24998,7 @@ void *fn_801B49EC(void *arg0) {
     M2C_FIELD(o, void **, 0x10) = lbl_80406AE0;
     M2C_FIELD(o, s32 *, 0x7AC) = 0;
     M2C_FIELD(o, s32 *, 0x7B0) = 0;
-    for (p = o->pairs; p < o->pairs + 9; p++) {
+    for (p = o->pairs; p < o->pairs + (sizeof(o->pairs) / sizeof(o->pairs[0])); p++) {
         p->unk0 = 0;
         p->unk4 = 0;
     }
@@ -25001,8 +25006,7 @@ void *fn_801B49EC(void *arg0) {
     fn_8037EEDC((u8 *) o + 0x188, 0, 0xF0);
     return o;
 }
-#pragma opt_propagation reset
-#pragma opt_loop_invariants reset
+#pragma pop
 
 void *fn_801B4B28(void *arg0, s32 arg1) {
     M2C_UNK fn_801CD74C(void *, s32);
