@@ -1,15 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 BteReset5A60(u8 *base, u16 handle) {
-*(u16*)(base+0x185E)=handle;
-*(u16*)(base+0x185C)=0;
-*(u32*)(base+0x1864)=0;
-return 0;
-}
-#pragma pop
 
 
 
@@ -3033,18 +3023,17 @@ void fn_802DE0D0(s16 arg0) {
 #pragma pop
 #pragma push
 #pragma scheduling 7450
-#pragma global_optimizer off
 void fn_802DE134(void *arg0, s8 arg1, s8 arg2) {
 void fn_802D8780(void *, const void *); void fn_802D8E14(void *, void *);
 M2C_UNK fn_802D92C0(s32); s16 *fn_802D5A20(s32); M2C_UNK memset(void *, s32, s32);
 extern s8 lbl_80570448; extern u8 lbl_8041B0A0[];
-BteCommandHeader *p;
+BteCommandHeader *p; u8 *data;
 p = (BteCommandHeader *)fn_802D5A20(0x10);
 if(p) {
 memset(p,0,0x10);
-p->event=0x1700; p->layer=0xFF;
+data=p->data; p->event=0x1700; p->layer=0xFF;
 p->data[6]=(u8)arg2; p->data[7]=(u8)arg1;
-fn_802D8E14(p->data,arg0); fn_802D92C0((s32)p);
+fn_802D8E14(data,arg0); fn_802D92C0((s32)p);
 return;
 }
 if((u8)lbl_80570448>=1) fn_802D8780((void *)0x500,lbl_8041B0A0);
@@ -6177,13 +6166,19 @@ s32 fn_802E5A60(u32 arg0) {
 u8 fn_802EB944(s32,BteArg944);
 u8 *base=lbl_804D8ED8+arg0*0x34;
 u16 state;
+u16 next=5;
+BteArg944 reason=0x13;
+s32 result;
 if(arg0>=3U || (state=*(u16*)(base+0x185C))==0) return 7;
 if(*(u16*)(base+0x185E)==0xFFFF || state==6) {
-BteReset5A60(base,0xFFFF);
-return 0;
+result=0;
+*(u16*)(base+0x185E)=0xFFFF;
+*(u16*)(base+0x185C)=result;
+*(u32*)(base+0x1864)=result;
+return result;
 }
-*(u16*)(base+0x185C)=5;
-if(!fn_802EB944(*(u16*)(base+0x185E),0x13)) {
+*(u16*)(base+0x185C)=next;
+if(!fn_802EB944(*(u16*)(base+0x185E),reason)) {
 *(u16*)(base+0x185C)=state;
 return 3;
 }
