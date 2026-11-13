@@ -1000,11 +1000,6 @@ extern "C" static inline void SetStateDA7B8(void *obj, const Triple *state) {
  ((StateObj34*)obj)->state=*(const State*)state;
  ((StateObj34*)obj)->unk4C=0;
 }
-extern "C" static inline void SetStateOffDA7B8(void *obj, const u8 *base, s32 off) {
- typedef void (StateObj34::*State)();
- ((StateObj34*)obj)->state=*(const State*)(base+off);
- ((StateObj34*)obj)->unk4C=0;
-}
 #pragma cplusplus reset
 
 typedef struct Sub20 {
@@ -5386,12 +5381,10 @@ extern "C" void fn_800AC0A4(void *arg0) {
         delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
-            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-            M2C_FIELD(arg0, void **, 0x3C) = NULL;
-            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
-        }
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x8000) && M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+        fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
+        M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
     }
 }
 #pragma pop
