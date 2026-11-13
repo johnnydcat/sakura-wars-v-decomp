@@ -5373,7 +5373,7 @@ s32 fn_800AC080(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma push
-#pragma peephole on
+#pragma scheduling 750
 extern "C" void fn_800AC0A4(void *arg0) {
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
 
@@ -9881,40 +9881,23 @@ c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
 #pragma push
 #pragma optimization_level 1
 void fn_800B5660(void *arg0) {
-    void fn_800B5078(void *);
-    extern const f32 lbl_80571DD0;
-    u32 cnt;
-    f32 max;
-    f32 prior;
-    f32 speed;
-    f32 coef;
-    f32 converted;
-    f32 cur;
-
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        cnt = lbl_8043B210[0];
-        coef = M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
-        speed = M2C_FIELD(arg0, f32 *, 0x48);
-        prior = M2C_FIELD(arg0, f32 *, 0x3C);
-        converted = (f32)cnt;
-        coef = converted * coef;
-        cur = speed * coef + prior;
-        M2C_FIELD(arg0, f32 *, 0x3C) = cur;
-        max = M2C_FIELD(arg0, f32 *, 0x44);
-        if (max >= lbl_80571DD0 && cur >= max) {
-            if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
-                while (M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x44)) {
-                    M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x3C) - (M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x40));
-                }
-            } else {
-                M2C_FIELD(arg0, f32 *, 0x3C) = max;
-                M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
-            }
-        }
-        fn_800B5078(arg0);
-    }
+ void fn_800B5078(void *);
+ extern const f32 lbl_80571DD0;
+ u32 cnt; f32 max; f32 prior; f32 speed; f32 coef; f32 converted; f32 cur;
+ if (M2C_FIELD(arg0,u32*,4)&0x8000) {
+ cnt=lbl_8043B210[0]; coef=((f32 *)lbl_8043B210)[17];
+ speed=M2C_FIELD(arg0,f32*,0x48); prior=M2C_FIELD(arg0,f32*,0x3C);
+ converted=(f32)cnt; coef=converted*coef; cur=speed*coef+prior;
+ M2C_FIELD(arg0,f32*,0x3C)=cur; max=M2C_FIELD(arg0,f32*,0x44);
+ if(max>=lbl_80571DD0 && cur>=max) {
+ if(M2C_FIELD(arg0,s32*,0x4C)!=0) {
+ while(M2C_FIELD(arg0,f32*,0x3C)>=M2C_FIELD(arg0,f32*,0x44)) {
+ M2C_FIELD(arg0,f32*,0x3C)=M2C_FIELD(arg0,f32*,0x3C)-(M2C_FIELD(arg0,f32*,0x44)-M2C_FIELD(arg0,f32*,0x40));
+ }
+ } else { M2C_FIELD(arg0,f32*,0x3C)=max; M2C_FIELD(arg0,u32*,4)&=~0x8000; }
+ } fn_800B5078(arg0);
+ }
 }
-#pragma optimization_level reset
 #pragma pop
 
 #pragma opt_common_subs off
@@ -11624,9 +11607,11 @@ void fn_8036491C(void *,s32);
 extern M2C_UNK lbl_803EC750[14];
 extern const char lbl_803B9640[];
 extern s32 lbl_8056FE78;
-u8 *a,*b,*c,*d,*e,*base;
+u8 *a,*b,*c;
+u32 magic;
+u8 *d,*e,*base;
 void *font;
-u32 magic, offset, size;
+u32 offset, size;
 s32 i;
 FontOwnerB8F94 *owner=arg0;
 fn_800177E8(arg0,arg1);
@@ -35131,11 +35116,12 @@ void fn_800EC114(void *arg0) {
     M2C_UNK fn_80362968(void *);
     M2C_UNK fn_8039E28C();
     M2C_UNK fn_8039E338(void *, void *, void *);
-    u32 sp8[4];
-    void *temp_r29;
-    u64 temp_r30;
-    void *temp_r31;
+    s32 sp8[4];
     void *m;
+    void *temp_r31;
+    struct {u64 value;} saved;
+    void *temp_r29;
+    void *temp_r4;
 
     if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
         fn_8000FC28();
@@ -35143,8 +35129,9 @@ void fn_800EC114(void *arg0) {
         fn_8001A974(M2C_FIELD(arg0, s32 *, 0x44));
         fn_8001AAF0(M2C_FIELD(arg0, s32 *, 0x44));
         temp_r31 = lbl_805709A0;
-        temp_r30 = M2C_FIELD(M2C_FIELD(temp_r31, void **, 0x120), u16 *, 0x42);
-        fn_80362BB0(temp_r31, M2C_FIELD(temp_r31, void **, 0x120));
+        temp_r4 = M2C_FIELD(temp_r31, void **, 0x120);
+        saved.value = M2C_FIELD(temp_r4, u16 *, 0x42);
+        fn_80362BB0(temp_r31, temp_r4);
         M2C_FIELD(M2C_FIELD(temp_r31, void **, 0x120), u16 *, 0x42) = 0xFFFF;
         fn_80362950(lbl_805709A0);
         fn_80362980(lbl_805709A0);
@@ -35159,7 +35146,7 @@ void fn_800EC114(void *arg0) {
         fn_80362968(lbl_805709A0);
         temp_r29 = lbl_805709A0;
         fn_80362BB0(temp_r29);
-        M2C_FIELD(M2C_FIELD(temp_r29, void **, 0x120), u16 *, 0x42) = temp_r30 & 0xFFFF;
+        M2C_FIELD(M2C_FIELD(temp_r29, void **, 0x120), u16 *, 0x42) = saved.value & 0xFFFF;
         fn_8000FC40();
     }
 }
