@@ -754,16 +754,6 @@ extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b
 
 typedef struct { s32 a, b, c; } Cmd12;
 
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void Cmd12_copy(Cmd12 *dst, const Cmd12 *src) {
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
-}
-#pragma pop
-
 typedef struct {
     u8 pad[0x54];
     s32 unk54;
