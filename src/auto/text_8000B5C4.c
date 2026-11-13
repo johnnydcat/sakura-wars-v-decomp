@@ -15659,34 +15659,33 @@ M2C_FIELD(arg0,u32*,0)|=0x40000000;
 
 #pragma cplusplus on
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 extern "C" void fn_800271A4(void *arg0,s32 arg1,f32 dt) {
  void fn_80027540(void *, f32); void fn_80027A10(void *,s32,f32);
  void fn_800282CC(void *); f64 fn_802240F0(f64);
  extern const f32 lbl_80571040,lbl_80571030;
- void *owner; void *data;
+ void *owner; void *data; void *dataB; void *data2; f32 time;
  if((M2C_FIELD(arg0,u32*,0)&0x40000000) || !(owner=M2C_FIELD(M2C_FIELD(arg0,void**,0x24),void**,0x40))) return;
  data=M2C_FIELD(arg0,void**,0x2C);
  if(SwapU32_80048E44(M2C_FIELD(data,u32*,0))) {
- f32 current=M2C_FIELD(owner,f32*,0x4C);
- if(current<SwapF32p_8004747C(&M2C_FIELD(data,f32*,4)))return;
- if(current<=lbl_80571040+SwapF32p_8004747C(&M2C_FIELD(data,f32*,4)))fn_80027540(arg0,current);
- }else {
- f32 time=fn_80022D94(arg0);data=M2C_FIELD(arg0,void**,0x2C);
+ time=M2C_FIELD(owner,f32*,0x4C);
  if(time<SwapF32p_8004747C(&M2C_FIELD(data,f32*,4)))return;
  if(time<=lbl_80571040+SwapF32p_8004747C(&M2C_FIELD(data,f32*,4)))fn_80027540(arg0,time);
+ }else {
+ time=fn_80022D94(arg0);dataB=M2C_FIELD(arg0,void**,0x2C);
+ if(time<SwapF32p_8004747C(&M2C_FIELD(dataB,f32*,4)))return;
+ if(time<=lbl_80571040+SwapF32p_8004747C(&M2C_FIELD(dataB,f32*,4)))fn_80027540(arg0,time);
  }
- {f32 raw;
- raw=(f32)fn_802240F0(M2C_FIELD(arg0,f32*,0x78));
- M2C_FIELD(arg0,f32*,0x7C)=raw;
- data=M2C_FIELD(arg0,void**,0x2C);
- M2C_FIELD(arg0,f32*,0x78)+=dt;
- raw=M2C_FIELD(data,f32*,8);
- if(M2C_FIELD(arg0,f32*,0x78)<=SwapF32p_8004747C(&raw)||SwapF32_8004B150(&raw)<lbl_80571030)fn_80027A10(arg0,arg1,dt);
- else if(M2C_FIELD(arg0,f32*,0x78)<=SwapF32p_8004747C(&raw)+SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))) {
+ M2C_FIELD(arg0,f32*,0x7C)=(f32)fn_802240F0(M2C_FIELD(arg0,f32*,0x78));
+ data2=M2C_FIELD(arg0,void**,0x2C);
+ time=M2C_FIELD(arg0,f32*,0x78)+dt;
+ M2C_FIELD(arg0,f32*,0x78)=time;
+ if(time<=SwapF32p_8004747C(&M2C_FIELD(data2,f32*,8))||SwapF32p_8004747C(&M2C_FIELD(data2,f32*,8))<lbl_80571030)fn_80027A10(arg0,arg1,dt);
+ else if(time<=SwapF32p_8004747C(&M2C_FIELD(data2,f32*,8))+SwapF32p_8004747C(&M2C_FIELD(data2,f32*,0xC))) {
  fn_80027A10(arg0,arg1,dt);fn_800282CC(arg0);
  }
- }
 }
+#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma cplusplus reset
 void fn_800273A4(void) {
