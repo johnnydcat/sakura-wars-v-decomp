@@ -1945,7 +1945,7 @@ return result;
 }
 
 #pragma optimization_level 2
-#pragma scheduling 601
+#pragma scheduling 750
 void fn_802DB9D8(s32 arg0) {
 s16 *fn_802D5A20(s32);
 M2C_UNK fn_802D92C0(s32);
