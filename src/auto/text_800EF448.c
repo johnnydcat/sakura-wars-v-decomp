@@ -2087,7 +2087,6 @@ static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
 }
 
 #pragma fp_contract off
-#pragma opt_lifetimes on
 void fn_800F14E4(void *arg0) {
     typedef struct { s32 v[4]; } Vec4;
     typedef struct { u8 pad[0x4C]; u8 *owner; u8 pad2[0x10]; u32 mode; } Self;
