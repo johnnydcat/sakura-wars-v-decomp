@@ -66,9 +66,9 @@ u32 OSGetTick(void);
 #pragma dont_inline off
 static inline u8 WpadRotateByte(s32 value,u8 shift) { shift=shift%8; return (value<<shift)|(value>>(8-shift)); }
 #pragma pop
-static u16 lbl_804A65E8[60]={0};
-static u8 lbl_804A6660[120]={0};
-static u8 lbl_804A66D8[0x58]={0};
+u16 lbl_804A65E8[60]={0};
+u8 lbl_804A6660[120]={0};
+u8 lbl_804A66D8[0x58]={0};
 #pragma global_optimizer off
 static inline s16 WpadDecodeIR7580(s16 low,s32 high) { return low|high; }
 #pragma global_optimizer reset
