@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct { s32 value; } ManagerHandle801D;
 typedef struct { void *value; } ContextHandle801D;
+typedef struct { u8 pad[0x94]; f32 width, height; s32 cols, rows; f32 scale; } Context801D;
 typedef struct { f32 x, y, z, u, v; s32 color; } Vert;
 #pragma push
 #pragma global_optimizer off
@@ -244,16 +245,15 @@ void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
     void fn_801D2CA8(void *, s32, f32, f32, f32);
     void fn_80362998(s32, s32);
     extern s32 lbl_805709A0;
+    ContextHandle801D p;
     s32 mgr;
-    u32 p;
-
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
-        p = (u32) fn_80095D1C(0x11C);
+        p.value = fn_80095D1C(0x11C);
         mgr = lbl_805709A0;
         fn_80362998(mgr, fn_8007ECAC());
         fn_801D2CA8(arg0, arg1,
-                    (M2C_FIELD(p, f32 *, 0x94) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0x9C),
-                    (M2C_FIELD(p, f32 *, 0x98) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0xA0),
+                    (M2C_FIELD(p.value, f32 *, 0x94) * M2C_FIELD(p.value, f32 *, 0xA4)) / (f32) M2C_FIELD(p.value, s32 *, 0x9C),
+                    (M2C_FIELD(p.value, f32 *, 0x98) * M2C_FIELD(p.value, f32 *, 0xA4)) / (f32) M2C_FIELD(p.value, s32 *, 0xA0),
                     farg0);
     }
 }
