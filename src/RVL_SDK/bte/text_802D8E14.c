@@ -16349,6 +16349,7 @@ u8 fn_803029B0(u8 *,u32,u8 *,u32);
 u8 fn_802FE640(u8 *,u32,u8 *,u32,s32);
 
 #pragma global_optimizer on
+#pragma global_optimizer off
 #pragma opt_propagation off
 void *fn_802FE504(s32 arg0,void *input){
 u8 fn_803029B0(u8 *,u32,u8 *,u32);
@@ -16387,6 +16388,7 @@ if(i==*arg1)return record;
 return 0;
 }
 #pragma opt_propagation reset
+#pragma global_optimizer on
 #pragma global_optimizer on
 
 u8 *fn_80302800(u8 *, u8, u32 *);
