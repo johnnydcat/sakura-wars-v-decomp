@@ -39990,6 +39990,9 @@ static inline Quat_61D18 QuatConj_61D18(const Quat_61D18 *q) {
     r.w = q->w;
     return r;
 }
+static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
+    *dst = q;
+}
 #pragma scheduling off
 void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
