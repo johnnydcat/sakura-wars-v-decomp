@@ -67,6 +67,7 @@ typedef struct BteSecurityState { void *service; u8 pad4[12]; u32 mask[2]; u16 h
 extern u8 lbl_8041C240[];
 extern u8 lbl_804D8ED8[];
 static inline void BtuHcifFlowSpecCompEvt(u8 *p) { (void)p; }
+static inline u8 *BtmInqVars3FE0(void) { return lbl_804D8ED8; }
 
 static inline u8 *BtmFindService6BCC(u32 id) {
 u8 *rec=lbl_804D8ED8+0x1990; s32 i;
@@ -5441,11 +5442,12 @@ s32 fn_802EB744(void);
 u8 address[6];
 u8 cod[3];
 u8 period,rep,count;
-u8 *base=lbl_804D8ED8;
+u8 *base=(u8 *)&lbl_804D8ED8;
 u8 i;
 u8 *entry;
+u8 *result=0;
 u8 c2,c1,c0;
-struct { u32 n; } search;
+u32 search;
 u32 fresh=1;
 void (*callback)(void*);
 u8 scanMode=0;
@@ -5464,20 +5466,21 @@ if(arg1)rssi=*arg0++;
 if(!(u8)fn_802E3AFC(address)) {
 u8 (*filter)(void*,void*)=M2C_FIELD(base,u8 (**)(void*,void*),0x184c);
 if(!filter || filter(address,cod)) {
-entry=BtmFindInquiryEntry3FE0c(base,address,&search.n);
+entry=BtmFindInquiryEntry3FE0c(base,address,&search);
 if(!entry) {entry=fn_802E3BD8(address);fresh=1;}
 else if(M2C_FIELD(entry,u32*,4)==M2C_FIELD(base,u32*,0x16c0))fresh=0;
 if(fresh==1) {
-entry[0x13]=rep;entry[0x14]=period;entry[0x15]=scanMode;
-c0=cod[0];c1=cod[1];c2=cod[2];entry[0x10]=c0;entry[0x11]=c1;entry[0x12]=c2;
-M2C_FIELD(entry,u16*,8)=clock|0x8000;
-if(arg1)entry[0x16]=rssi;else entry[0x16]=0x7f;
+result=entry+8;
+result[0xb]=rep;result[0xc]=period;result[0xd]=scanMode;
+c0=cod[0];c1=cod[1];c2=cod[2];result[8]=c0;result[9]=c1;result[0xa]=c2;
+M2C_FIELD(result,u16*,0)=clock|0x8000;
+if(arg1)result[0xe]=rssi;else result[0xe]=0x7f;
 M2C_FIELD(entry,s32*,0)=fn_802D6A90();
 M2C_FIELD(entry,u32*,4)=M2C_FIELD(base,u32*,0x16c0);
 base[0x183f]++;
 if(!(base[0x1848]&4) && base[0x1836] && base[0x183f]==base[0x1836])fn_802EB744();
 entry[0x18]=0;
-if(callback)callback(entry+8);
+if(callback)callback(result);
 if(M2C_FIELD(base,void (**)(void*,s32),0x16bc))M2C_FIELD(base,void (**)(void*,s32),0x16bc)(entry+8,1);
 }
 }
@@ -11230,7 +11233,10 @@ static inline void BteForwardPacket(void *ccb, void *data) {
 }
 
 #pragma scheduling 750
-#pragma opt_store_scheduling off
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 void fn_802F2A4C(void *arg0,u32 event,void *data) {
 void fn_802F6854(void*);
 void fn_802F2FE8(u8*,BtePacket*);
@@ -11247,8 +11253,6 @@ u16 id=M2C_FIELD(arg0,u16*,0x14);
 u32 state;
 u8 flags;
 void (*cb)(void*);
-u8 *timer;
-u32 ns;
 if(lbl_804DBFA0[0]>=4)fn_802D87A0((void*)0x80003,str+0x628,event);
 switch(event) {
 case 3:
@@ -11270,18 +11274,12 @@ M2C_FIELD(arg0,u8*,0x34)=flags;
 fn_802F5D58(arg0,data);
 }break;
 case 17:
-timer=(u8*)arg0+24;
-ns=8;M2C_FIELD(arg0,u32*,4)=ns;
-fn_802D8D90(timer,3,30);
+M2C_FIELD(arg0,u32*,4)=8;fn_802D8D90((u8*)arg0+24,3,30);
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x54c,M2C_FIELD(arg0,u16*,0x14));
 M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,s32),0x18)(M2C_FIELD(arg0,u16*,0x14),1);break;
 case 19:
 M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,void*),0x24)(M2C_FIELD(arg0,u16*,0x14),data);break;
-case 26:
-fn_802F6204(arg0);
-timer=(u8*)arg0+24;
-ns=7;M2C_FIELD(arg0,u32*,4)=ns;
-fn_802D8D90(timer,3,30);break;
+case 26:fn_802F6204(arg0);M2C_FIELD(arg0,u32*,4)=7;fn_802D8D90((u8*)arg0+24,3,30);break;
 case 29:M2C_FIELD(data,u16*,0)=M2C_FIELD(arg0,u16*,0x14);fn_802F2FE8((u8*)arg0,(BtePacket*)data);break;
 case 23:fn_802F6CF0(arg0,data);fn_802F5A60(arg0,data);
 M2C_FIELD(arg0,u32*,4)=5;M2C_FIELD(arg0,u8*,0x34)=0;fn_802D8D90((u8*)arg0+24,3,30);break;
@@ -11306,7 +11304,7 @@ case 27: return;
 case 28: return;
 }
 }
-#pragma opt_store_scheduling reset
+#pragma pop
 #pragma pop
 
 #pragma pop
@@ -17919,7 +17917,7 @@ u32 count;
  value=(p[2]<<8)+p[3];
  M2C_FIELD((u8*)arg2+*arg2*4,u16*,4)=value;p+=4;
  } else return 0;
- count=1+*arg2;if((u16)(*arg2=count)>=16) return 0;
+ count=1+*arg2;*arg2=count;if((u16)count>=16) return 0;
  }
  return p;
 }
