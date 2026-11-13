@@ -7133,9 +7133,10 @@ void fn_802E8700(void) {
     M2C_FIELD(p, u32 *, 0x194C) = 0;
     memset(lbl_804D8ED8 + 0x1954, 0xFF, 6);
     fn_802EBF38(p + 0x27B4);
+}
 #pragma opt_lifetimes reset
 #pragma scheduling reset
-}
+#pragma pop
 #pragma global_optimizer off
 
 #pragma always_inline on
@@ -8002,7 +8003,8 @@ void fn_802EA544(void) {
  void fn_802EAA58(u32,u16 *); void fn_802EAC44(u32,s32);
  void fn_802EAE3C(u32,s32); void fn_802EAF4C(u32,s32);
  void **t;
- ((struct BteCbTable802EA544 *)lbl_804DB6A0)->f84=fn_802EA5B4;
+ void *f0=(void *)fn_802EA5B4;
+ ((struct BteCbTable802EA544 *)lbl_804DB6A0)->f84=f0;
  t=(void **)lbl_804DB6A0;
  t[34]=(void *)fn_802EA740; t[35]=0;
  t[36]=(void *)fn_802EA91C;t[37]=(void *)fn_802EAA58;t[38]=(void *)fn_802EAC44;
