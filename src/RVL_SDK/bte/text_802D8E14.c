@@ -3092,7 +3092,7 @@ void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 
 
 #pragma global_optimizer off
 #pragma dont_inline off
-static u16 BteBuildEventDE3E0(s32 id, void *data, u8 *buf) {
+static inline u16 BteBuildEventDE3E0(s32 id, void *data, u8 *buf) {
     extern s8 lbl_80570448;
     extern char lbl_8041B0D0[];
     void fn_802D8E14(void *, void *);
