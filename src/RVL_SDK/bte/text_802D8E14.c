@@ -8723,7 +8723,7 @@ s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
 #pragma scheduling 7450
 #pragma opt_lifetimes on
 #pragma opt_store_scheduling off
-#pragma scheduling 7450
+#pragma scheduling off
 s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=arg0;
