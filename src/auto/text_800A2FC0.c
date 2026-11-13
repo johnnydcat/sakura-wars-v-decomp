@@ -11652,11 +11652,9 @@ void fn_8036491C(void *,s32);
 extern M2C_UNK lbl_803EC750[14];
 extern const char lbl_803B9640[];
 extern s32 lbl_8056FE78;
-u8 *a,*b,*c;
-u32 magic;
-u8 *d,*e,*base;
+u8 *a,*b,*c,*d,*e,*base;
 void *font;
-u32 offset, size;
+u32 magic, offset, size;
 s32 i;
 FontOwnerB8F94 *owner=arg0;
 fn_800177E8(arg0,arg1);
@@ -17296,7 +17294,7 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 spC;
     u32 sp8;
     u32 i;
-    struct {u32 value;} off;
+struct {u32 value;} off;
     u32 n;
     u32 n2;
 
@@ -17746,7 +17744,7 @@ M2C_FIELD(arg0,f32*,0x5C)+=M2C_FIELD(arg0,f32*,0x68);
 }
 
 #pragma opt_lifetimes off
-void fn_800C59B0(void *arg0) {
+void fn_800C59B0(register void *arg0) {
     void fn_800C1CA4(void *, s32, s32);
     void fn_800C1D2C(void *, s32, s32);
     void fn_800C1DB4(void *, s32, s32);
@@ -17767,15 +17765,15 @@ void fn_800C59B0(void *arg0) {
     s32 v;
     struct ValueRef {s32 v;} valueRef;
     s32 w;
+
     u32 pairOffset;
-    void *self=arg0;
 
     row = 4;
-    if (M2C_FIELD(self, void **, 0x14) == 0) {
+    if (M2C_FIELD(arg0, void **, 0x14) == 0) {
         return;
     }
-    for (i = 0; i < M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x14), void **, 0x14), u32 *, 0x10); i++) {
-        obj = ScnElemC59B0(M2C_FIELD(self, void **, 0x14), i);
+    for (i = 0; i < M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x14), u32 *, 0x10); i++) {
+        obj = ScnElemC59B0(M2C_FIELD(arg0, void **, 0x14), i);
         for (j = 0, pairOffset = 0; j < M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30); j++, pairOffset+=8) {
             if (M2C_FIELD(M2C_FIELD(obj, void **, 0x14), s32 *, 0x40) != 0) {
                 fn_800C1D2C(obj, (s32)buf, j);
@@ -17800,26 +17798,26 @@ void fn_800C59B0(void *arg0) {
             }
         }
     }
-    idx = M2C_FIELD(self, s32 *, 0x48);
+    idx = M2C_FIELD(arg0, s32 *, 0x48);
     if (idx < 0) {
         w = -1;
     } else {
-        w = M2C_FIELD(M2C_FIELD(ScnElem1C(M2C_FIELD(self, void **, 0x14), idx), void **, 0x14), s32 *, 0x10);
+        w = M2C_FIELD(M2C_FIELD(ScnElem1C(M2C_FIELD(arg0, void **, 0x14), idx), void **, 0x14), s32 *, 0x10);
     }
     fn_8039F0F0(lbl_803B9A80 + 0x11, lbl_80571F7C, (f32)((row + 1) * 12), w);
-    idx = M2C_FIELD(self, s32 *, 0x4C);
+    idx = M2C_FIELD(arg0, s32 *, 0x4C);
     if (idx < 0) {
         w = -1;
     } else {
-        w = M2C_FIELD(M2C_FIELD(ScnElem1C(M2C_FIELD(self, void **, 0x14), idx), void **, 0x14), s32 *, 0x10);
+        w = M2C_FIELD(M2C_FIELD(ScnElem1C(M2C_FIELD(arg0, void **, 0x14), idx), void **, 0x14), s32 *, 0x10);
     }
     fn_8039F0F0(lbl_803B9A80 + 0x23, lbl_80571F7C, (f32)((row + 2) * 12), w);
     row += 4;
-    n = M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x14), void **, 0x14), u32 *, 0x18);
+    n = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x14), u32 *, 0x18);
     for (k = 0; k < n; k++, row++) {
-        e = ScnElem1C(M2C_FIELD(self, void **, 0x14), k);
+        e = ScnElem1C(M2C_FIELD(arg0, void **, 0x14), k);
         if (M2C_FIELD(e, u32 *, 4) & 1) {
-            void *t = fn_800C19F8(M2C_FIELD(self, void **, 0x14), M2C_FIELD(e, s32 *, 0x20));
+            void *t = fn_800C19F8(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(e, s32 *, 0x20));
             fn_8039F0F0(lbl_803B9A80 + 0x35, lbl_80571F7C, (f32)(row * 12), M2C_FIELD(M2C_FIELD(e, void **, 0x14), s32 *, 0x10),
                         M2C_FIELD(M2C_FIELD(t, void **, 0x14), s32 *, 0x10));
         }
@@ -18175,6 +18173,15 @@ extern "C" void fn_800C7504(void *, s32, u32);
 #pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void ScnNotifySlot685C(s32 manager, void *object, u32 index) {
+ s32 kind = 2;
+ if (index == 0) kind = 1;
+ fn_800C4170(manager, object, kind, index);
+}
+#pragma pop
 extern "C" void fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8037EEDC(s32, u8, s32);
     u32 off;
@@ -18183,8 +18190,8 @@ extern "C" void fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 outerOff;
     void *elem;
     s32 flag27, flag26;
-    u32 j;
-    u32 pairOff;
+    s32 j;
+    s32 pairOff;
     u32 v;
     s32 k, n;
     void *item;
