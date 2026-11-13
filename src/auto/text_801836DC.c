@@ -37490,7 +37490,7 @@ void fn_801D0F50(void *arg0) {
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
-#pragma scheduling 603
+#pragma scheduling 604
 extern "C" void fn_801D0FF0(void *arg0) {
 #pragma cplusplus off
     extern const f32 lbl_805739F8, lbl_805739FC, lbl_80573A28;
