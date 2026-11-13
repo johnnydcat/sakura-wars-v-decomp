@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+void fn_802B99E0(s32,s32,s32,s32,s32,s32,M2C_UNK);
 typedef struct WudBodyFC60 { u8 *value; } WudBodyFC60;
 
 typedef struct { u8 b[13]; } BteRec13_802D0650;
@@ -2247,7 +2248,7 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
     lbl_8057027C = (u32)flags;
     lbl_80570278 = (u32)((flags | ((u64)0x10000 << 32)) >> 32);
-    regs[0xE] = ((big << 12) | (v1 >> 16)) | (M2C_FIELD(arg0, u8 *, 0x3C) << 8);
+    regs[0xE] = (M2C_FIELD(arg0, u8 *, 0x3C) << 8) | ((big << 12) | (v1 >> 16));
     flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
     lbl_8057027C = (u32)flags;
     lbl_80570278 = (u32)((flags | ((u64)0x20000 << 32)) >> 32);
@@ -2523,7 +2524,7 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  struct {u16 v;} acv;
  u16 py,ph; s16 yo;
  u32 dirty,ratio;
- s32 origin,limit,top,bottom,bottom2,top2;
+ s32 origin,limit,top,bottom,top2,bottom2;
  s32 stride,words;
  s32 width;
  u16 srcWidth,dispWidth,panX,scaledWidth;
