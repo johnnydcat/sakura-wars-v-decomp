@@ -40906,7 +40906,7 @@ void fn_80139A00(void *arg0) {
 void fn_80139A8C(void *arg0) {
 M2C_UNK fn_80194C3C(void*); s32 fn_8019F284(s32,s32);
 M2C_UNK fn_801B3A84(s32,s32); M2C_UNK fn_8016FB80(s32); M2C_UNK fn_8016F954(s32);
-M2C_UNK fn_8019C7D0();
+M2C_UNK fn_8019C7D0(void*,u32,s32);
 extern void *lbl_8056FF68; extern s32 lbl_8056FF88;
 extern const f32 lbl_80572D78,lbl_80572D7C,lbl_80572D80,lbl_80572D84;
 void *target,*actor,*entry,*table,*effect; u32 n; s32 data,pressed; f32 delta;
