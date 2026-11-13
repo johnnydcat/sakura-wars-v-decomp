@@ -2666,11 +2666,10 @@ extern "C" void fn_80299DB0(VObj *arg0, s32 arg1) {
 extern "C" void *memcpy(void *, const void *, u32);
 #pragma push
 #pragma opt_common_subs off
-extern "C" void fn_80299DF0(void *arg0, void *arg1) {
-    register VAlloc *a;
-    s32 c;
-    register u32 z;
+extern "C" void fn_80299DF0(void *__restrict arg0, void *__restrict arg1) {
+    VAlloc *a;
     unsigned long d;
+    s32 c;
     unsigned int b;
     void *buf;
     s32 result;
@@ -2678,17 +2677,16 @@ extern "C" void fn_80299DF0(void *arg0, void *arg1) {
     buf = M2C_FIELD(arg1, VAlloc **, 8)->alloc(M2C_FIELD(arg1, s32 *, 0x10));
     if (buf != NULL) {
         memcpy(buf, M2C_FIELD(arg1, void **, 0xC), M2C_FIELD(arg1, u32 *, 0x10));
-        z = M2C_FIELD(arg1, s32 *, 0);
         a = M2C_FIELD(arg1, VAlloc **, 0);
         b = M2C_FIELD(arg1, s32 *, 4);
         c = M2C_FIELD(arg1, s32 *, 8);
         d = M2C_FIELD(arg1, s32 *, 0x10);
         M2C_FIELD(arg0, VAlloc **, 0x1C) = a;
         M2C_FIELD(arg0, s32 *, 0x20) = b;
-        M2C_FIELD(arg0, s32 *, 0x24) = (short)c;
-        M2C_FIELD(arg0, void **, 0x28) = buf;
+        M2C_FIELD(arg0, s32 *, 0x24) = c;
         M2C_FIELD(arg0, s32 *, 0x2C) = d;
-        if (z) {
+        M2C_FIELD(arg0, void **, 0x28) = buf;
+        if (M2C_FIELD(arg1, volatile s32 *, 0)) {
             result = a->align(buf, M2C_FIELD(arg0, s32 *, 0x9C));
             if (result > 4) {
                 result = 4;
