@@ -9,7 +9,8 @@ typedef struct S3 {
 } S3;
 
 s32 lbl_8040B3C0[25] = {1};
-static u8 lbl_8040B424[0x80] = {1};
+static u8 lbl_8040B424[0x7C] = {1};
+static u32 lbl_8040B4A0 = 1;
 static u8 lbl_8040B4A4[12] = {1};
 static u8 lbl_8040B4B0[12] = {1};
 static u8 lbl_8040B4BC[12] = {1};
