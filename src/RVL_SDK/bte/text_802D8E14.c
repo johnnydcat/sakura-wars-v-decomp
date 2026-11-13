@@ -12175,7 +12175,11 @@ void fn_802F42D4(void *arg0) {
     }
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void *BtePoolElem802F4318(s32 idx) { return (u8 *)lbl_804DBFA0 + idx * 0x7C + 0x178; }
+#pragma pop
 #pragma global_optimizer on
 #pragma push
 #pragma opt_strength_reduction off
