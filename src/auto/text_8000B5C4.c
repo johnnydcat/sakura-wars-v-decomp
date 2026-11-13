@@ -13656,6 +13656,7 @@ s32 fn_80022970(void) {
 
 #pragma push
 #pragma cplusplus off
+#pragma scheduling 604
 Ret80022978 fn_80022978(arg0, arg1, arg2, arg3)
 void *arg0;
 void *arg1;
@@ -13665,29 +13666,28 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     extern f32 lbl_80570FC8;
-    struct P8002 { void *q; };
-    struct P8002 pp;
+    void *p;
     s32 zero;
+    u32 flags;
     f32 f;
 
-#pragma opt_lifetimes off
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
+    flags = M2C_FIELD(arg0, u32 *, 0);
     zero = 0;
     M2C_FIELD(arg0, s32 *, 0x14) = zero;
     f = lbl_80570FC8;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
-    pp.q = M2C_FIELD(arg1, void **, 0x60);
-    M2C_FIELD(arg0, void **, 8) = pp.q;
-    M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(pp.q, void **, 0x18);
-    M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(pp.q, void **, 0x14);
+    p = M2C_FIELD(arg1, void **, 0x60);
+    M2C_FIELD(arg0, void **, 8) = p;
+    M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
+    M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
     M2C_FIELD(arg0, f32 *, 0x18) = f;
     M2C_FIELD(arg0, s32 *, 0x1C) = zero;
-    M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(pp.q, u8 **, 0x18), u8 **, 0x18);
-    M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
-#pragma opt_lifetimes reset
+    M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
+    M2C_FIELD(arg0, u32 *, 0) = flags & 0x3FFFFFFF;
     return arg0;
 }
 #pragma pop
@@ -14086,11 +14086,7 @@ extern "C" f32 fn_80023428(void) {
     extern const u8 lbl_803B7918[256];
     extern u8 lbl_8056FDC0;
     extern const f32 lbl_80570FDC;
-    u8 i;
-
-    i = lbl_8056FDC0 + 1;
-    lbl_8056FDC0 = i;
-    return lbl_80570FDC * fn_80381588(lbl_803B7918[i]);
+    return lbl_80570FDC * fn_80381588(lbl_803B7918[(u8) (lbl_8056FDC0 += 1)]);
 }
 #pragma scheduling reset
 #pragma cplusplus reset
@@ -19584,7 +19580,8 @@ if(i==0) {
 SetColorRaw_800312B0(arg0,ReadSwapF32(p+1),ReadSwapF32(p+2),ReadSwapF32(p+3),ReadSwapF32(p+4));
 } else {
 f32 *q=M2C_FIELD(M2C_FIELD(track,void***,4)[(u32)(i-1)],f32**,4);
-f32 ratio=(t-previous)/(ReadSwapF32(p)-previous);
+f32 duration,elapsed,ratio;
+ratio=(elapsed=t-previous)/(duration=ReadSwapF32(p)-previous);
 SetColorRaw_800312B0(arg0,
 ratio*(ReadSwapF32(p+1)-ReadSwapF32(q+1))+ReadSwapF32(q+1),
 ratio*(ReadSwapF32(p+2)-ReadSwapF32(q+2))+ReadSwapF32(q+2),
