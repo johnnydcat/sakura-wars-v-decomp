@@ -3084,8 +3084,7 @@ void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,con
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_store_scheduling off
-void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);s32 q;if(!p)return;memset(p,0,8);q=(s32)p;*p=0x170E;fn_802D92C0(q);}
+void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);if(!p)return;memset(p,0,8);*p=0x170E;fn_802D92C0((s32)p);}
 #pragma pop
 #pragma scheduling reset
 #pragma scheduling reset
