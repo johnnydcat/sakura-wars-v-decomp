@@ -11316,7 +11316,7 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
 
 #pragma opt_lifetimes off
 void fn_80316890(s32 arg0,s32 arg1,const u16 * __restrict arg2){
-extern GXDataPointer __GXData;
+extern GXDataPointer const __GXDataC;
 u32 reg;
 if(arg0){
 u32 i;
@@ -11335,7 +11335,7 @@ reg=__rlwimi(reg,arg0,10,21,21);
 reg=__rlwimi(reg,0xE8,24,0,7);
 *(volatile u8*)0xCC008000=0x61;
 *(volatile u32*)0xCC008000=reg;
-M2C_FIELD((short)__GXData,u16*,2)=0;
+M2C_FIELD(__GXDataC,u16*,2)=0;
 }
 #pragma opt_lifetimes reset
 
