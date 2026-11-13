@@ -118,7 +118,7 @@ struct VObj {
 #pragma cplusplus on
 struct GlyphMetrics {
     u8 code[2];
-    s8 kern;
+    u8 kern;
 };
 
 struct VObj80331 {
