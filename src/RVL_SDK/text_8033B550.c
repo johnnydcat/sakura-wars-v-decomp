@@ -16034,7 +16034,7 @@ static inline void SITransferNext(s32 chan) {
   packet=&packets[chan];
   if(packet->chan!=-1 && *(s64 *)packet->pad18<=(s64)((u64 (*)(void))__OSGetSystemTime)()) {
    if(fn_80359B40(packet->chan,packet->output,packet->outputBytes,packet->input,packet->inputBytes,packet->callback)) {
-                     fn_8034B0C0((u8 *)Packet_804F72E0+0xC0+chan*0x30);
+                     fn_8034B0C0(&Alarm_804F73A0[chan]);
      packet->chan=-1;
    }
    break;
