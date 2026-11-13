@@ -9717,6 +9717,7 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
 }
 #pragma opt_lifetimes reset
 void fn_80314240(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
+extern GXDataPointer __GXData;
 u32 reg0,reg1,reg2,reg3,filter0,filter1;
 struct GXRef { void *p; } gx;
 volatile GXWritePipe *pipe=(volatile GXWritePipe*)0xCC008000;
