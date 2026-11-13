@@ -1351,9 +1351,11 @@ void fn_802DA2BC(void *arg0){
 
 static inline void BteStartTimerDA30C(u8 *base, void (*cb)(void)) {
     void fn_802D92DC(s32, s32, s32);
-    M2C_FIELD(base, void (**)(void), 0x48) = cb;
+    u8 *timer;
     base[0x79] = 1;
-    fn_802D92DC((s32)(base + 0x40), 0, 3000);
+    timer = base + 0x40;
+    M2C_FIELD(timer, void (**)(void), 8) = cb;
+    fn_802D92DC((s32)timer, 0, 3000);
 }
 
 #pragma push
