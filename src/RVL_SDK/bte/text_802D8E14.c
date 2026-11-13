@@ -1328,7 +1328,7 @@ void fn_802DA2BC(void *arg0){
 
 static inline void BteStartDA30C(u8 *timer, void (*cb)(void)) {
  void fn_802D92DC(s32,s32,s32);
- M2C_FIELD(lbl_804D8AF8,u8*,0x79)=1;
+ timer[0x39]=1;
  M2C_FIELD(lbl_804D8AF8,void (**)(void),0x48)=cb;
  fn_802D92DC((s32)timer,0,3000);
 }
