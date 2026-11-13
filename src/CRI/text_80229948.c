@@ -1171,6 +1171,7 @@ static inline void HookCallback_Invoke(HookCallback *cb) {
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
+typedef struct HookCallbackBits { void (*fn)(s32); u32 arg : 32; } HookCallbackBits;
 #pragma cplusplus on
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
