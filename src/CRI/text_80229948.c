@@ -14355,10 +14355,8 @@ M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
-    struct { HookCallback *p; } elem;
     HookState *state = &lbl_80460E38;
 
-    elem.p = &state->callbacks[1];
     if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
@@ -14367,7 +14365,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(elem.p->arg);
+        state->callbacks[1].fn(((HookCallback *)((u8 *)state + 0x18))->arg);
     }
 #pragma pop
 }
@@ -17430,7 +17428,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
  s32 mode;
