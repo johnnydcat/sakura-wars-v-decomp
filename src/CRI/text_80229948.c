@@ -10332,8 +10332,8 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- CriSetReady349(self,1);
- M2C_FIELD(self,s32*,0x34C)=0;
+   self[0x349]=1, M2C_FIELD(self,s32*,0x34C)=0;
+
  return 0;
 }
 #pragma pop
@@ -37365,7 +37365,7 @@ u64 fn_8028111C(void*);u64 fn_802811F4(void*);void fn_80281310(void*,s64);s32 fn
     s32 temp_r28;
     s32 temp_r27;
     s32 temp_r4;
-    u64 temp_ret;
+    s64 temp_ret;
     s32 var_r0;
     s32 var_r0_2;
     s32 var_r0_3;
