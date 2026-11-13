@@ -1363,18 +1363,22 @@ void fn_802DA2BC(void *arg0){
 #pragma inline_depth(1)
 #pragma push
 #pragma peephole on
+static inline void BteStartTimer802DA30C(u8 *timer, void (*cb)(void)) {
+    timer[0x39] = 1;
+    M2C_FIELD(timer, void (**)(void), 0x8) = cb;
+}
 void fn_802DA30C(void *arg0){
  void fn_802DA750(void);
  void fn_802D92DC(s32,s32,s32);
- void (*cb)(void);
  u8 *timer;
+ void (*cb)(void);
  if(M2C_FIELD(arg0,s32*,0x108)!=0)
  M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
  if(lbl_804D8AF8[0x78]==0){
  lbl_804D8AF8[0x78]=0;fn_802DA750();
  }else{
- cb=fn_802DA394;
  timer=lbl_804D8AF8+0x40;
+ cb=fn_802DA394;
  timer[0x39]=1;
  M2C_FIELD(lbl_804D8AF8,void (**)(void),0x48)=cb;
  fn_802D92DC((s32)(timer),0,3000);
@@ -2013,10 +2017,12 @@ void fn_802DBA94(void *arg0,s32 arg1,s32 arg2) {
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
  void *memcpy(void*,const void*,u32);
+ u16 command = 0x200;
+ void *src = arg0;
  u8 *p=(u8*)fn_802D5A20(0x1C);
  if(p) {
- M2C_FIELD(p,u16*,0)=0x200;
- memcpy(p+8,arg0,10);
+ M2C_FIELD(p,u16*,0)=command;
+ memcpy(p+8,src,10);
  M2C_FIELD(p,s32*,0x14)=arg1;
  M2C_FIELD(p,s32*,0x18)=arg2;
  fn_802D92C0((s32)p);
@@ -8907,9 +8913,14 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
 #pragma opt_lifetimes on
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
+ u8 hi, k10, k9, k8; u16 off, len;
  if(p==NULL && (p=fn_802D5BC0(2))==NULL) return 0;
- p->len=5, p->offset=0;
- p->data[0]=4; p->data[1]=8; p->data[2]=2; p->data[3]=a; p->data[4]=a>>8;
+ len=5; off=0;
+ p->len=len;
+ k8=4; k9=8; k10=2;
+ p->offset=off;
+ hi=a>>8;
+ p->data[0]=k8; p->data[1]=k9; p->data[2]=k10; p->data[3]=a; p->data[4]=hi;
  fn_802E96E8(p);return 1;
 }
 
@@ -17024,7 +17035,7 @@ void fn_802D8D90(void*,s16,s32);
 extern u8 lbl_804DCBA0[],lbl_8041FA48[];
 u16 n;
 u16 total;
-struct {u8 *p;} start;
+u8 *start;
 u8 *buffer;
 u8 *lenp;
 u8 *in;
@@ -17055,12 +17066,12 @@ if(flag || in==NULL) {
 buffer=fn_802D5BC0(2);
 if(!buffer) {fn_80300DD4(arg0,6);return;}
 M2C_FIELD(buffer,u16*,4)=9;
-start.p=buffer+M2C_FIELD(buffer,u16*,4)+8;
-start.p[0]=6;
-lenp=start.p+3;
+start=buffer+M2C_FIELD(buffer,u16*,4)+8;
+start[0]=6;
+lenp=start+3;
 out=lenp+2;
-start.p[1]=M2C_FIELD(arg0,u16*,0x470)>>8;
-start.p[2]=M2C_FIELD(arg0,u16*,0x470);
+start[1]=M2C_FIELD(arg0,u16*,0x470)>>8;
+start[2]=M2C_FIELD(arg0,u16*,0x470);
 M2C_FIELD(arg0,u16*,0x470)++;
 rec=M2C_FIELD(arg0,void**,0x410);
 out=fn_802FF1D0(out,M2C_FIELD(rec,u16*,0xC),(u8*)rec+0x10);
@@ -17076,7 +17087,7 @@ else {*out=0;next=out+1;}
 size=next-lenp-2;
 lenp[0]=size>>8;
 lenp[1]=size;
-M2C_FIELD(buffer,u16*,2)=next-start.p;
+M2C_FIELD(buffer,u16*,2)=next-start;
 fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 fn_802D8D90((u8*)arg0+8,5,30);
 return;
@@ -17088,8 +17099,7 @@ if(M2C_FIELD(lbl_804DCBA0,u8*,0x4630)>=2) ((void (*)(u32,const void*))fn_802D87A
 return;
 }
 out=fn_80302800(out,code,&len);
-total=M2C_FIELD(arg0,u16*,0x24);
-end=(u8*)arg0+(total+0x26);
+end=(u8*)arg0+(M2C_FIELD(arg0,u16*,0x24)+0x26);
 if(out+len!=end) {fn_80300DD4(arg0,5);return;}
 while(out<end) {
 out=fn_802FFC24(arg0,out,(u32)((u8*)arg0+M2C_FIELD(arg0,u16*,0x24)+0x26));
@@ -17739,8 +17749,7 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  void fn_802D8780(void *,const void *);
  s32 fn_802F19A4(s32,void *);
  extern u8 lbl_8041FEDC[];
- struct { u8 *p; } out;
- u8 *length;
+ struct { u8 *p; u8 *length; } out;
  u8 more=0;
  u16 query[146];
  u32 handles[20];
@@ -17778,7 +17787,7 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  M2C_FIELD(buffer,u16*,4)=9;
  out.p=start;
  *out.p++=3;*out.p++=arg1>>8;*out.p++=arg1;
- length=out.p;out.p+=2;
+ out.length=out.p;out.p+=2;
  *out.p++=count>>8;*out.p++=count;
  *out.p++=n>>8;*out.p++=n;
  for(i=index;i<index+n;i++) {
@@ -17786,7 +17795,7 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  }
  if(more) {*out.p++=2;*out.p++=M2C_FIELD(arg0,u16*,0x476)>>8;*out.p++=M2C_FIELD(arg0,u16*,0x476);}
  else {*out.p++=0;}
- {u16 size=out.p-length-2;length[0]=size>>8;length[1]=size;}
+ {u16 size=out.p-out.length-2;out.length[0]=size>>8;out.length[1]=size;}
  M2C_FIELD(buffer,u16*,2)=out.p-start;
  fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 }
