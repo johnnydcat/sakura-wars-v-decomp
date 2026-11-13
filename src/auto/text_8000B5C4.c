@@ -25607,7 +25607,7 @@ s32 offset;
 s32 segment;
 void *self=arg0;
 s32 j;
-s32 i,total,count;
+s32 i,total; struct { s32 value; } count;
 u32 closed;
 u32 elapsed;
 void *data,*node,*initial,*header;
@@ -25620,9 +25620,9 @@ if ((!SwapU32_80048E44(closed) && M2C_FIELD(self,s32*,0x70)<=1) || (SwapU32_8004
 if(SwapU32_80048E44(closed))M2C_FIELD(self,s32*,0x70)++;
 M2C_FIELD(self,s32*,0x78)=fn_8037D2CC(lbl_8056FDA0,M2C_FIELD(self,s32*,0x70)*24,0);
 if(M2C_FIELD(self,void**,0x78)) {
-for(i=0;i<(count=M2C_FIELD(self,s32*,0x70));i++) {
+for(i=0;i<(count.value=M2C_FIELD(self,s32*,0x70));i++) {
 data=M2C_FIELD(self,void**,0x2c);
-if(SwapU32_80048E44(M2C_FIELD(data,u32*,0)) && i==count-1) {
+if(SwapU32_80048E44(M2C_FIELD(data,u32*,0)) && i==count.value-1) {
 node=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(data,void**,0xc),void**,4),void**,0xc),void**,4);
 M2C_FIELD(self,void**,0x74)=node;
 SetVec4_80031B38(M2C_FIELD(self,u8**,0x78)+i*24,SwapF32p_8004747C((f32*)node),SwapF32p_8004747C((f32*)node+1),SwapF32p_8004747C((f32*)node+2),lbl_805712E4);
@@ -25655,9 +25655,9 @@ remaining-=length;
 if(remaining<=lbl_805712E8){segment=j;break;}
 }
 } else {
-total=0;count=M2C_FIELD(self,s32*,0x70)-1;for(i=count;i-- > 0;)total+=M2C_FIELD(M2C_FIELD(self,u8**,0x78)+i*24,s32*,0x10);
-elapsed=0;count=M2C_FIELD(self,s32*,0x70)-1;
-for(i=0;i<count;i++){
+total=0;count.value=M2C_FIELD(self,s32*,0x70)-1;for(i=count.value;i-- > 0;)total+=M2C_FIELD(M2C_FIELD(self,u8**,0x78)+i*24,s32*,0x10);
+elapsed=0;count.value=M2C_FIELD(self,s32*,0x70)-1;
+for(i=0;i<count.value;i++){
 points=M2C_FIELD(self,u8**,0x78);
 elapsed+=M2C_FIELD(points+i*24,s32*,0x10);
 if(M2C_FIELD(M2C_FIELD(self,void**,0x28),u16*,0x56)<elapsed){
