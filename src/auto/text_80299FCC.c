@@ -1,5 +1,15 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct WordArray8029F3C0 {
+    s32 values[16];
+    WordArray8029F3C0() {
+        for (s32 i=0; i<16; ++i) values[i]=0;
+    }
+    static void *operator new(unsigned long, void *p) { return p; }
+};
+#pragma cplusplus reset
+
 typedef const void *Arg8029D000;
 static inline void ClearWords8029F3C0(s32 *p) {
  s32 i;
@@ -3031,15 +3041,15 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK fn_8034B500(s32);
     void fn_8034B0C0(void *);
     s32 level;
-    u8 *obj;
+    void *obj;
 
     level = OSDisableInterrupts();
-    obj = (u8 *)fn_8034B500(arg0);
-    if (obj[7] != 0) {
-        fn_8034B0C0(obj + 0x40);
-        obj[6] = 0;
+    obj = (void *)fn_8034B500(arg0);
+    if (M2C_FIELD(obj, u8 *, 7) != 0) {
+        fn_8034B0C0((u8 *)obj + 0x40);
+        M2C_FIELD(obj, u8 *, 6) = 0;
     }
-    obj[7] = 0;
+    M2C_FIELD(obj, u8 *, 7) = 0;
     OSRestoreInterrupts(level);
 }
 
@@ -3644,7 +3654,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 fn_802A15F0(void *, s32);
   M2C_UNK fn_802A1450(void *);
   s32 offset;
-  void *empty;
+  u32 empty;
   void *slot, *channel;
   u32 busy;
   s32 i;
@@ -3652,7 +3662,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   fn_803519D0(fn_802A7B20()+0x354);
   busy=0;
   i=0;
-  empty=(void*)busy;
+  empty=busy;
   offset=0;
   for(; i<16; i++, offset+=4) {
    slot=(void *)((u32)arg0+offset);
@@ -3666,7 +3676,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
     else {
      fn_802A1450(p);
      M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(slot,void**,0x100));
-     M2C_FIELD(slot,void**,0x100)=empty;
+     M2C_FIELD(slot,u32*,0x100)=empty;
      fn_80351AB0(fn_802A7B20()+0x354);
     }
    }
@@ -3929,6 +3939,8 @@ extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma dont_inline on
 #pragma opt_common_subs off
+#pragma push
+#pragma optimization_level 3
 extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
@@ -3938,6 +3950,7 @@ extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     }
     M2C_FIELD(arg0, u8 *, 0x289) = 1;
 }
+#pragma pop
 #pragma opt_common_subs reset
 #pragma dont_inline off
 extern "C" void fn_802A0AC0(FxObj *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
