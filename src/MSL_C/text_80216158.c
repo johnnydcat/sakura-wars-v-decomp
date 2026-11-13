@@ -46,6 +46,18 @@ static inline s32 MslIsUpper(s32 c) {
     if (outside) return 0;
     return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x200;
 }
+static inline s32 MslIsXDigit(s32 c) {
+    s32 outside = 1;
+    if ((u32)c <= 255) outside = 0;
+    if (outside) return 0;
+    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x400;
+}
+static inline s32 MslIsAlpha(s32 c) {
+    s32 outside = 1;
+    if ((u32)c <= 255) outside = 0;
+    if (outside) return 0;
+    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 1;
+}
 static inline s32 MslWIsUpper(u16 c) {
     s32 flag;
     if ((u32)c >= 0x100)
