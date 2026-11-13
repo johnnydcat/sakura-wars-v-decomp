@@ -9865,18 +9865,18 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
         }
  break;
         } case 8: {
-            s32 v = (s32) farg0;
+            u32 v = (s32) farg0;
             u32 c0,c1,c2,c3;
             switch (arg3) {
             case 0:
-                                                c2 = (v << 24); c2 |= (obj->colors[2] & 0xFFFFFF);
+                                                c2 = (v << 24); c2 = (obj->colors[2] & 0xFFFFFF) | c2;
 c0 = (obj->colors[0] & 0xFFFFFF) | (v << 24);
                 c1 = (v << 24); c1 |= (obj->colors[1] & 0xFFFFFF);
                 c3 = (v << 24); c3 |= (obj->colors[3] & 0xFFFFFF);
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 1:
-                                                c2 = (v & 0xFF); c2 |= (obj->colors[2] & 0xFFFFFF00);
+                                                c2 = (v & 0xFF); c2 = (obj->colors[2] & 0xFFFFFF00) | c2;
 c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
                 c1 = (v & 0xFF); c1 |= (obj->colors[1] & 0xFFFFFF00);
                 c3 = (v & 0xFF); c3 |= (obj->colors[3] & 0xFFFFFF00);
@@ -17295,10 +17295,10 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp10;
     u32 spC;
     u32 sp8;
-    register u32 i;
-struct {u32 value;} off;
     u32 n;
     u32 n2;
+    u32 i;
+    struct {u32 value;} off;
 
     sp48 = M2C_FIELD(arg0, u32 *, 0x14);
     n = __lwbrx(&sp48, 0);
@@ -17356,6 +17356,7 @@ struct {u32 value;} off;
     }
     return 1;
 }
+#pragma opt_lifetimes reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
