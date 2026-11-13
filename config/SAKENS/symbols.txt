@@ -1,6 +1,7 @@
 memcpy = .init:0x80004000; // type:function size:0x29C scope:global
 __fill_mem = .init:0x8000429C; // type:function size:0xB4 scope:global
 memset = .init:0x80004350; // type:function size:0x30 scope:global
+gTRKInterruptVectorTable = .init:0x80004380; // type:function size:0x1F40 scope:global
 gTRKInterruptVectorTable = .init:0x80004380; // type:label scope:global
 gTRKInterruptVectorTableEnd = .init:0x800062B4; // type:label scope:global
 __check_pad3 = .init:0x800062C0; // type:function size:0x28 scope:local

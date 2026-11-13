@@ -735,6 +735,9 @@ auto/text_803AF7D8.c:
 Runtime.PPCEABI.H/__mem.c:
 	.init       start:0x80004000 end:0x80004380
 
+MetroTRK/__exception.c:
+	.init       start:0x80004380 end:0x800062C0
+
 RVL_SDK/os/__start.c:
 	.init       start:0x800062C0 end:0x800065C0
 

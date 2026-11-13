@@ -515,6 +515,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
+            Object(Matching, "MetroTRK/__exception.c", extra_cflags=["-func_align 4"]),
             Object(NonMatching, "MetroTRK/text_80224880.c", extra_cflags=cflags_align4),
         ],
     },
