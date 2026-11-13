@@ -3476,28 +3476,28 @@ void fn_802DF738(u16 arg0) {
 #pragma scheduling 601
 #pragma scheduling 601
 void fn_802DF748(u8 *arg0) {
- struct BteEvent { u8 status; u8 type; u8 body[6]; u16 value; } event;
  M2C_UNK fn_802D8E00(void *);
  void *memcpy(void*,const void*,u32);
+ u8 event[10];
  u8 *base=lbl_804D8ED8;
- void (*callback)(void*);
+ u32 callback;
  u8 *p=base+0x34;
  u16 handle;
  u8 i;
- callback=*(void (**)(void*))(base+0x5C4);
+ callback=*(u32*)(base+0x5C4);
  fn_802D8E00(base+0x5AC);
- *(void (**)(void*))(base+0x5C4)=0;
+ *(u32*)(base+0x5C4)=0;
  if(callback) {
- event.type=arg0[0];
+ event[1]=arg0[0];
  if(arg0[0]==0) {
- event.status=0;
+ event[0]=0;
  handle=arg0[1]+(arg0[2]<<8);
- event.value=arg0[3]+(arg0[4]<<8);
+ *(u16*)(event+8)=arg0[3]+(arg0[4]<<8);
  for(i=0;i<4;i++,p+=0x11C) {
- if(p[0x119] && handle==*(u16*)p) {memcpy(event.body,p+8,6);break;}
+ if(p[0x119] && handle==*(u16*)p) {memcpy(event+2,p+8,6);break;}
  }
- } else event.status=10;
- callback(&event);
+ } else event[0]=10;
+ ((void (*)(void *))callback)(event);
  }
 #pragma scheduling reset
 #pragma scheduling reset
@@ -3763,7 +3763,6 @@ if(p){
 fn_802D8D90(lbl_804D8ED8+0x5C8,9,3);
 M2C_FIELD(lbl_804D8ED8,void (**)(u8 *),0x5E0)=arg1;
 if(!(u8)fn_802ED79C(M2C_FIELD(p,u16 *,0))){
-M2C_FIELD(lbl_804D8ED8,u8 *,0x5E3)=0;
 M2C_FIELD(lbl_804D8ED8,void (**)(u8 *),0x5E0)=NULL;
 fn_802D8E00(lbl_804D8ED8+0x5C8);
 return 3;
@@ -7789,7 +7788,7 @@ void fn_802E96E8(void *);
 void fn_802E9E2C(u16,u8,void *);
 extern u8 lbl_8041CC68[];
 u8 status;
-u16 credits;
+u8 credits;
 u16 opcode;
 u8 *p;
 u8 *data;
@@ -8666,18 +8665,13 @@ u8 fn_802EC364(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  void *p=fn_802D5BC0(2);
- u16 h2, h4;
- u8 b8, b9, b10, b11, b12;
  if(!p)return 0;
- h2=5; h4=0;
- b8=29; b9=4; b10=2; b11=arg0; b12=arg0>>8;
- M2C_FIELD(p,u16*,2)=h2;
- M2C_FIELD(p,u16*,4)=h4;
- M2C_FIELD(p,u8*,8)=b8;
- M2C_FIELD(p,u8*,9)=b9;
- M2C_FIELD(p,u8*,10)=b10;
- M2C_FIELD(p,u8*,11)=b11;
- M2C_FIELD(p,u8*,12)=b12;
+ BteSetHdr802E((BteCommandHeader*)p,5,0);
+ M2C_FIELD(p,u8*,8)=29;
+ M2C_FIELD(p,u8*,9)=4;
+ M2C_FIELD(p,u8*,10)=2;
+ M2C_FIELD(p,u8*,11)=arg0;
+ M2C_FIELD(p,u8*,12)=arg0>>8;
  fn_802E96E8(p);
  return 1;
 }
