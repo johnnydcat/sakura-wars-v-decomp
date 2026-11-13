@@ -2717,7 +2717,6 @@ extern "C" void fn_8000DFC0(void *arg0) {
 
 #pragma use_lmw_stmw on
 extern "C" void fn_8000E018(u8 arg0, s32 arg1, s32 arg2) {
-#pragma opt_propagation off
     extern u8 lbl_803DF4F0[];
     u8 *buf;
     u32 i;
@@ -2726,12 +2725,11 @@ extern "C" void fn_8000E018(u8 arg0, s32 arg1, s32 arg2) {
     buf = (u8 *) arg1;
     n = (u32) arg2;
     for (i = 1; i < n; i++) {
-        buf[i] = buf[i] + ((buf[i-1] + (arg0 + (i & 255))) & 255);
+        buf[i] = buf[i] + (u8) (buf[i - 1] + (arg0 + (u8) i));
     }
     for (i = 0; i < n; i++) {
         buf[i] = lbl_803DF4F0[(i % 3) * 0x100 + buf[i]];
     }
-#pragma opt_propagation reset
 }
 #pragma use_lmw_stmw reset
 
@@ -2798,6 +2796,7 @@ void *fn_8000E790(void *arg0, s32 arg1) {
 }
 
 void fn_8000E7E8(void *arg0) {
+    void fn_8000E018(u8, s32, s32);
     fn_8000E018(M2C_FIELD(arg0, u8 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x24), M2C_FIELD(arg0, s32 *, 0x28));
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0x7FFFFFFF);
 }
