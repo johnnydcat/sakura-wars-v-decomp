@@ -2196,19 +2196,20 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
 #pragma scheduling 860
 #pragma scheduling 750
 void fn_802DC62C(void *arg0, u8 arg1, u16 arg2, u8 arg3) {
+    typedef struct Ev { u16 hdr; u8 pad2[0xC]; u8 e; u16 f10; u8 f12; } Ev;
     s16 *fn_802D5A20(s32);
     void fn_802D8E14(void *, void *);
     M2C_UNK fn_802D92C0(s32);
-    u8 *p = (u8 *)fn_802D5A20(0x14);
-    void *src;
+    Ev *p = (Ev *)fn_802D5A20(0x14);
+    u8 *dst;
 
     if (p != NULL) {
-        src = arg0;
-        *(u16 *)p = 0x109;
-        p[0xE] = arg1;
-        *(u16 *)(p + 0x10) = arg2;
-        p[0x12] = arg3;
-        fn_802D8E14(p + 8, src);
+        dst = (u8 *)p + 8;
+        p->hdr = 0x109;
+        p->e = arg1;
+        p->f10 = arg2;
+        p->f12 = arg3;
+        fn_802D8E14(dst, arg0);
         fn_802D92C0((s32)p);
     }
 }
@@ -8627,7 +8628,16 @@ s32 fn_802EBFD8(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteC
 #pragma push
 #pragma opt_lifetimes off
 #pragma scheduling 604
-s32 fn_802EC068(u16 a) { void *fn_802D5BC0(s32); void fn_802E96E8(void*); BteCommandHeader *p; p=fn_802D5BC0(2); if(!p)return 0; p->len=5; p->offset=0; p->data[0]=0x11; p->data[1]=4; p->data[2]=2; p->data[3]=a; p->data[4]=a>>8; fn_802E96E8(p); return 1; }
+#pragma dont_inline off
+s32 fn_802EC068(u16 a) {
+    void *fn_802D5BC0(s32); void fn_802E96E8(void*);
+    BteCommandHeader *p = fn_802D5BC0(2);
+    if(!p) return 0;
+    BteSetHdr802E(p, 5, 0);
+    p->data[0]=0x11; p->data[1]=4; p->data[2]=2; p->data[3]=a; p->data[4]=a>>8;
+    fn_802E96E8(p); return 1;
+}
+#pragma dont_inline reset
 #pragma scheduling reset
 #pragma pop
 
@@ -9288,7 +9298,6 @@ s32 fn_802ED2AC(u8 b) {
 #pragma push
 #pragma optimization_level 4
 #pragma scheduling 7450
-#pragma opt_store_scheduling off
 s32 fn_802ED320(s32 arg0) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
