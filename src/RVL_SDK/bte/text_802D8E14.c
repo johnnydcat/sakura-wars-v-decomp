@@ -8861,6 +8861,13 @@ fn_802E96E8(p);return 1;}
 #pragma scheduling 604
 #pragma opt_lifetimes off
 #pragma opt_store_scheduling on
+#pragma push
+#pragma dont_inline off
+static inline void BteSetHeader(BteCommandHeader *p, u16 len) {
+    p->len = len;
+    p->offset = 0;
+}
+#pragma pop
 #pragma scheduling 604
 #pragma opt_lifetimes off
 s32 fn_802EC958(void *arg0, u16 arg1) {
