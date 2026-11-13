@@ -994,14 +994,7 @@ void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern u8 lbl_803D1550[];
 extern u8 lbl_80472390[];
 extern s32 lbl_80415778[6];
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CopyHeaderField90E2C(void *dst, s32 base, s32 begin, u32 size) {
-    M2C_UNK memcpy(void *, const void *, u32);
-    memcpy(dst, (void *)(begin + base), size);
-}
-#pragma pop
+
 extern u8 lbl_8048AA20[4160];
 extern u8 *lbl_80570114;
 extern s32 lbl_80415698[40];
@@ -47540,13 +47533,11 @@ void *fn_80290E2C(s32 arg0) {
     s32 *offset = lbl_80415778;
     u8 *dst = lbl_8048AA20;
     s32 begin;
-    s32 first;
+    s32 first = lbl_80415778[0];
     s32 size;
-    s32 end;
+    s32 end = offset[1];
 
     lbl_80570114 = (u8 *) arg0;
-    end = offset[1];
-    first = lbl_80415778[0];
     size = end - first;
     memcpy(dst, (void *)(first + arg0), size);
     begin = offset[1];
