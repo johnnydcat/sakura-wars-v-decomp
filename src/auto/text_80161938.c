@@ -9792,6 +9792,16 @@ static inline void BindAllocatedItems(void *arg0, void *arg1, u32 count) {
  }
 }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+static inline void InitAllocatedItem(void *obj, void *data) {
+ M2C_FIELD(obj,void**,0)=NULL;
+ M2C_FIELD(obj,s32*,0x8C)=M2C_FIELD(data,s32*,0);
+ M2C_FIELD(obj,s32*,0x90)=M2C_FIELD(data,s32*,4);
+ M2C_FIELD(obj,s32*,0x94)=M2C_FIELD(data,s32*,8);
+ M2C_FIELD(obj,s32*,0x98)=M2C_FIELD(data,s32*,12);
+}
+#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
