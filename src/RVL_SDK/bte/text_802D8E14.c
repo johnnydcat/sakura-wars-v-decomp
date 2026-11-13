@@ -12647,6 +12647,7 @@ void fn_802F541C(void *arg) {
     }
 }
 #pragma pop
+#pragma pop
 
 #pragma scheduling reset
 u8 *fn_802F551C(void *arg0) {
