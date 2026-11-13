@@ -5455,7 +5455,7 @@ u8 rssi=0;
 u16 clock;
 base=lbl_804D8ED8;
 callback=M2C_FIELD(base,void (**)(void*),0x16b4);
-if(base[0x1848]) {
+if(lbl_804D8ED8[0x1848]) {
 count=*arg0++;
 for(i=0;i<count;i++) {
 address[5]=arg0[0];address[4]=arg0[1];address[3]=arg0[2];address[2]=arg0[3];address[1]=arg0[4];address[0]=arg0[5];
@@ -5478,8 +5478,8 @@ M2C_FIELD(result,u16*,0)=clock|0x8000;
 if(arg1)result[0xe]=rssi;else result[0xe]=0x7f;
 M2C_FIELD(entry,s32*,0)=fn_802D6A90();
 M2C_FIELD(entry,u32*,4)=M2C_FIELD(base,u32*,0x16c0);
-base[0x183f]++;
-if(!(base[0x1848]&4) && base[0x1836] && base[0x183f]==base[0x1836])fn_802EB744();
+lbl_804D8ED8[0x183f]++;
+if(!(lbl_804D8ED8[0x1848]&4) && lbl_804D8ED8[0x1836] && lbl_804D8ED8[0x183f]==lbl_804D8ED8[0x1836])fn_802EB744();
 entry[0x18]=0;
 if(callback)callback(result);
 if(M2C_FIELD(base,void (**)(void*,s32),0x16bc))M2C_FIELD(base,void (**)(void*,s32),0x16bc)(entry+8,1);
