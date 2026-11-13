@@ -5392,6 +5392,7 @@ void fn_802E3DC0(u8 *arg0) {
  void fn_802E4258(s32);s32 fn_802EB69C(u8*,u8,u8);s32 fn_802EB7A4(s32,u32,u8*,u8,u8);
  s16 *fn_802D5A20(s32);M2C_UNK fn_802D5CB0(s32);M2C_UNK memset(void*,s32,s32);
  u8 *state;
+ s32 error;
  u8 status;u8 *base=lbl_804D8ED8;
  u8 *lap;
  void (*callback)(u8*)=M2C_FIELD(base,void(**)(u8*),0x16b8);
@@ -5406,7 +5407,7 @@ void fn_802E3DC0(u8 *arg0) {
  if(base[0x1847]==1){
  status=fn_802E3CDC(base[0x1837],base+0x1838);
  if(status==1){base[0x1847]=2;}
- else{base[0x1844]=0;fn_802E4258(10);}
+ else{error=10;base[0x1844]=0;fn_802E4258(error);}
  return;
  }
  base[0x1847]=3;base[0x1844]=0;
@@ -14100,11 +14101,6 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 #pragma schedule_z off
 #pragma push
 #pragma opt_lifetimes off
-#pragma dont_inline off
-static inline u8 *BtePrepareConnectRequest(u8 *obj) {
-M2C_FIELD(obj,u16*,0x6A)=0x29A;
-return obj+0x62;
-}
 void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     M2C_UNK memset(void*,s32,s32);
@@ -14124,18 +14120,15 @@ void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
 
     if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,msg+0x1c,arg1);
     switch(arg1) {
-    case 6: {
-        u16 mtu=0x29a;
-        u8 *address=obj+0x62;
-        M2C_FIELD(obj,u16*,0x6a)=mtu;
-        M2C_FIELD(obj,u16*,0x68)=fn_802F1310(3,address);
+    case 6:
+        M2C_FIELD(obj,u16*,0x6a)=0x29a;
+        M2C_FIELD(obj,u16*,0x68)=fn_802F1310(3,obj+0x62);
         if(!M2C_FIELD(obj,u16*,0x68)) fn_802F725C(obj,1);
         else {
             fn_802F9548(obj,M2C_FIELD(obj,u16*,0x68));
             M2C_FIELD(obj,u8*,0x6c)=1;
         }
         break;
-    }
     case 7:
     case 9:
     case 11:
@@ -18361,7 +18354,7 @@ void fn_802DF158(void) {
 #pragma push
 #pragma optimization_level 4
 #pragma dont_inline off
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 #pragma scheduling 7450
 s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     extern u8 lbl_804D8ED8[], lbl_8041B6D0[];
@@ -18394,9 +18387,10 @@ s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     memset(lbl_804D8ED8 + 0x624, 0, 8);
     r = fn_802E492C(p + 8, &sp8);
     if ((u8)r != 0) return r;
-    if (sp8 == 2 || sp8 == 3) {
-        opt.flags = sp8 - sp8;
-        if ((u8)fn_802E475C(0x80, p + 8, &opt) != 1) return 6;
+    if ((u8)(sp8 + 0xFE) <= 1U) {
+        opt.flags = 0;
+        q = p + 8;
+        if ((u8)fn_802E475C(0x80, q, &opt) != 1) return 6;
         p[0x11B] = 1;
     } else {
         q = fn_802E0ED0(arg0);
