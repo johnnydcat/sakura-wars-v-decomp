@@ -4,6 +4,13 @@ typedef void *GXDataPointer;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+static inline void GXClearBPSent16400(void *gx) {
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline u32 GXNumLines140F0(u32 height, u32 scale) {
     u32 lines = (((height - 1) << 8) / scale) + 1;
     if ((u32)(scale - 0x81) <= 0x7E) {
@@ -9852,13 +9859,13 @@ M2C_FIELD(gx,u16*,2)=0;
 
 void fn_803146F0(void) {
     extern GXDataPointer __GXData;
-    u32 reg0 = 0x550003FF;
-    u32 reg1 = 0x560003FF;
+    s32 reg0 = 0x550003FF;
+    s32 reg1 = 0x560003FF;
     struct GXRef { void *p; } gx;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg0;
-    gx = *(struct GXRef *)&__GXData;
+    gx = *(const struct GXRef *)&__GXData;
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg1;
     M2C_FIELD(gx.p, u16 *, 2) = 0;
