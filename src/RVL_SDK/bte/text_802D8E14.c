@@ -16908,6 +16908,7 @@ void fn_802FF3EC(ConnEntry *arg0) {
         fn_802FF2BC(arg0, (u8)(s32)a, (void *)0);
     }
 }
+#pragma scheduling reset
 #pragma pop
 #pragma push
 #pragma dont_inline on
