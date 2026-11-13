@@ -8582,8 +8582,8 @@ extern "C" void *fn_80193AF0(void *arg0) {
  extern u8 lbl_804058A8[];
  extern f32 lbl_80573438;
  Obj80193AF0 *obj = (Obj80193AF0 *)arg0;
- u8 *p;
  f32 v;
+ u8 *p;
  fn_801BE204(arg0);
  p=lbl_804058A8;
  v=lbl_80573438;
@@ -13228,10 +13228,9 @@ s32 fn_8019DFF8(void) {
     extern s32 *lbl_8056FF90;
     u32 sum;
     s32 i;
- s32 *src = lbl_8056FF90;
 
-    lbl_804060D0.a = src[0];
-    lbl_804060D0.b = src[1];
+    lbl_804060D0.a = lbl_8056FF90[0];
+    lbl_804060D0.b = lbl_8056FF90[1];
     sum = 0;
     for (i = 0; i < 5; i++) {
         sum += lbl_804060D0.c[i];
@@ -13458,6 +13457,8 @@ void fn_8019E6A8(void *arg0) {
     }
 }
 
+#pragma push
+#pragma scheduling 750
 void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern const char lbl_803C2878[];
@@ -13470,6 +13471,7 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 4) |= 2;
     fn_8000ECA8(lbl_803C2878 + 0x92, arg2);
 }
+#pragma pop
 
 void fn_8019E74C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(const char *, ...);
@@ -21466,42 +21468,19 @@ extern "C" void fn_801AD310(void *arg0) {
     fn_801AB3E8((s32) arg0);
 }
 
-static inline u8 *FindStageEntryIn_801AD3F0(void *t, s32 key) {
+static inline u8 *FindStageEntryIn_801AD3F0(void *t, u32 count, s32 key) {
     u32 i;
-    for (i = 0; i < M2C_FIELD(t, u32 *, 0xB7C); i++) {
+    for (i = 0; i < count; i++) {
         if (*(s32 *)(M2C_FIELD(t, u8 **, 0xB80) + i * 16) == key) return M2C_FIELD(t, u8 **, 0xB80) + i * 16;
     }
     return 0;
-}
-static inline u8 *FindStageEntry_801AD3F0(void) {
-    s32 key = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
-    void *t = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-    u32 i;
-    for (i = 0; i < M2C_FIELD(t, u32 *, 0xB7C); i++) {
-        if (*(s32 *)(M2C_FIELD(t, u8 **, 0xB80) + i * 16) == key) return M2C_FIELD(t, u8 **, 0xB80) + i * 16;
-    }
-    return 0;
-}
-static inline u32 StageEntryCount_801AD3F0(void) {
-    u8 *e = FindStageEntryIn_801AD3F0(M2C_FIELD(lbl_8056FFBC, void **, 0x50), M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
-    return e ? M2C_FIELD(e, u32 *, 4) : 0;
-}
-static inline u32 *StageEntryList_801AD3F0(void) {
-    u8 *e = FindStageEntryIn_801AD3F0(M2C_FIELD(lbl_8056FFBC, void **, 0x50), M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
-    return e ? M2C_FIELD(e, u32 **, 8) : 0;
-}
-static inline s32 StageEntryIndex_801AD3F0(u32 key) {
-    u32 n = StageEntryCount_801AD3F0();
-    struct { u32 *p; } list; list.p = StageEntryList_801AD3F0();
-    s32 i;
-    for (i = 0; i < n; list.p++, i++) if (key == *list.p) return i;
-
-    return -1;
 }
 static inline s32 StageEntryIndexK_801AD3F0(u32 key, s32 innerKey) {
-    u8 *ce = FindStageEntryIn_801AD3F0(M2C_FIELD(lbl_8056FFBC, void **, 0x50), innerKey);
+    void *t = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    u32 count = M2C_FIELD(t, u32 *, 0xB7C);
+    u8 *ce = FindStageEntryIn_801AD3F0(t, count, innerKey);
     u32 n = ce ? M2C_FIELD(ce, u32 *, 4) : 0;
-    u8 *le = FindStageEntryIn_801AD3F0(M2C_FIELD(lbl_8056FFBC, void **, 0x50), innerKey);
+    u8 *le = FindStageEntryIn_801AD3F0(t, count, innerKey);
     struct { u32 *p; } list; list.p = le ? M2C_FIELD(le, u32 **, 8) : 0;
     s32 i;
     for (i = 0; i < n; list.p++, i++) if (key == *list.p) return i;
@@ -26086,7 +26065,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
                 }
             }
             if (M2C_FIELD(elem.value, s32 *, 0x50) == 0) {
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0xCE8 + M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) * 4) = elem.value;
+                ((void **)((u8 *)M2C_FIELD(arg0,void **,0x8C) + M2C_FIELD(M2C_FIELD(arg0,void **,0x8C),u32 *,0xCE4)*4))[0xCE8/4] = elem.value;
                 M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) + 1;
             }
         }
