@@ -9671,6 +9671,7 @@ typedef struct { char text[0x230]; } CacheMsgPool;
 #pragma opt_lifetimes off
 void __OSCacheInit(void) {
     extern char lbl_80427ED8[];
+    struct OSCacheMsg { char first; };
     void DBPrintf(const char *, ...);
     u32 PPCMfhid0(void);
     u32 PPCMfl2cr(void);
@@ -9706,7 +9707,7 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf(msg);
+            DBPrintf(&((struct OSCacheMsg *) msg)->first);
             while (PPCMfl2cr() & 1) {
             }
         }
@@ -9996,7 +9997,7 @@ void OSDumpContext(void *input) {
  u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
  u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; struct { void *v; } old; struct { char *s; } messages;
  messages.s=lbl_80428110;
- OSReport(lbl_80428110,arg0);
+ OSReport((const char *)&lbl_80428110,input);
  for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(messages.s+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
  OSReport(messages.s+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
  OSReport(messages.s+0xA8,M2C_FIELD(arg0,u32 *,0x198),M2C_FIELD(arg0,u32 *,0x19C));
@@ -14143,17 +14144,26 @@ void __OSInitNet(void) {
     extern s32 __OSInIPL;
     u8 rev[0x10];
     s32 result;
+
     __OSGetIOSRev(rev);
-    if (rev[1] <= 4 || rev[1] == 9) return;
+    if (rev[1] <= 4 || rev[1] == 9) {
+        return;
+    }
     result = NWC24iPrepareShutdown();
     if (result != 0) {
-        if (result < 0) OSReport("Failed to register network shutdown function. %d\n", result);
+        if (result < 0) {
+            OSReport("Failed to register network shutdown function. %d\n", result);
+        }
         result = NWC24SuspendScheduler();
-        if (result < 0) OSReport("Failed to suspend the WiiConnect24 scheduler. %d\n", result);
+        if (result < 0) {
+            OSReport("Failed to suspend the WiiConnect24 scheduler. %d\n", result);
+        }
     }
     if (__OSInIPL == 0) {
         result = NWC24iSynchronizeRtcCounter(0);
-        if (result != 0) OSReport("Failed to synchronize time with network resource managers. %d\n", result);
+        if (result != 0) {
+            OSReport("Failed to synchronize time with network resource managers. %d\n", result);
+        }
     }
 }
 #pragma pop
@@ -14984,6 +14994,13 @@ void fn_803579E0(void) {
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
+static inline BOOL SCGetItemNum(const u8 *p, const u8 *end, u32 *num) {
+    if ((u32)(p + 6) > (u32)end) {
+        return FALSE;
+    }
+    *num = (p[4] << 8) | p[5];
+    return TRUE;
+}
 s32 fn_803579F0(u8 *arg0, u32 arg1) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK memcpy(void *, void *, s32);
@@ -15009,7 +15026,6 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     SCParsedItem item;
     u8 *tbl;
     u8 *endEntry;
-    s32 ok;
 
     entry = lbl_80435628;
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
@@ -15023,13 +15039,16 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         end += pad;
         memcpy(end, "SCed", 4);
     }
-    if ((u32)(arg0 + 6) > (u32)end) {
-        ok = 0;
-    } else {
-        count = (arg0[4] << 8) | arg0[5];
-        ok = 1;
+    {
+        s32 ok;
+        if ((u32)(arg0 + 6) > (u32)end) {
+            ok = 0;
+        } else {
+            count = (arg0[4] << 8) | arg0[5];
+            ok = 1;
+        }
+        if (ok == 0) goto fail;
     }
-    if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
     offset = (u8 *)(ids + count + 1) - arg0;
     i = 0;
@@ -15176,11 +15195,11 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     u8 *name;
     u16 *last;
     u8 *p;
-    u32 count;
+    s32 count;
     u16 *tbl;
     u16 *ids;
     u32 remaining;
-    u32 newTotal;
+    s32 newTotal;
     u32 endOffset;
 
     if (arg0 >= lbl_80570814) {
@@ -16332,13 +16351,13 @@ M2C_UNK SISetSamplingRate(s32 msec) {
 extern s32 SamplingRate_80570830;
 s32 OSDisableInterrupts();M2C_UNK OSRestoreInterrupts(s32);
 u32 VIGetTvFormat();void OSReport(const char *,...);s32 SISetXY(s32,s32);
-s32 level;const SiXY_80435848 *xy;u32 rate=msec;
+s32 level;SiXY_80435848 *xy;u32 rate=msec;
 if(rate>11)rate=11;
 level=OSDisableInterrupts();SamplingRate_80570830=rate;
 switch(VIGetTvFormat()) {
-case 0:case 2:case 5:xy=&XYNTSC_80435848[0];break;
-case 1:xy=&XYPAL_80435878[0];break;
-default:OSReport(SiSamplingRateMsg_804358A8);rate=0;xy=&XYNTSC_80435848[0];break;
+case 0:case 2:case 5:xy=XYNTSC_80435848;break;
+case 1:xy=XYPAL_80435878;break;
+default:OSReport(SiSamplingRateMsg_804358A8);rate=0;xy=XYNTSC_80435848;break;
 }
 SISetXY(((*(volatile u16*)0xCC00206C&1)+1)*xy[rate].line,xy[rate].count);
 OSRestoreInterrupts(level);
