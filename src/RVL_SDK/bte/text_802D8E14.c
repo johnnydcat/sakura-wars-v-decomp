@@ -1354,13 +1354,6 @@ void fn_802DA2BC(void *arg0){
 #pragma inline_depth(1)
 #pragma push
 #pragma peephole on
-static inline void BteStartTimerDA30C(u8 *timer, void (*cb)(void)) {
- void fn_802D92DC(s32,s32,s32);
- timer[0x39]=1;
- M2C_FIELD(timer,void (**)(void),8)=cb;
- fn_802D92DC((s32)timer,0,3000);
-}
-#pragma scheduling 604
 void fn_802DA30C(void *arg0){
  void fn_802DA750(void);
  void fn_802D92DC(s32,s32,s32);
@@ -1378,7 +1371,6 @@ void fn_802DA30C(void *arg0){
  fn_802D92DC((s32)(timer),0,3000);
  }
 }
-#pragma scheduling reset
 #pragma pop
 #pragma pop
 void fn_802DA394(void){
@@ -4035,7 +4027,7 @@ for(i=0;i<16;scan+=0x88,i++) {
 if(!(scan[0x1FA6]&0x80)){base=lbl_804D8ED8+i*0x88; p=base+0x1F30;break;}
 }
 if(!p)p=fn_802E0F58();
-memset(p,0,0x88);p[0x76]=(s8)0x80;p[0x85]=0;
+memset(p,0,0x88);p[0x76]=0x80;p[0x85]=0;
 info=(u8*)fn_802E35DC(arg0);
 if(info)memcpy(p+0x22,info+8,3);else memcpy(p+0x22,lbl_804D8ED8+0x27BA,3);
 memcpy(p+0x1C,arg0,6); M2C_FIELD(p,s16*,0x18)=fn_802DFC58(arg0);
@@ -12467,14 +12459,14 @@ void fn_802F521C(s32 arg0) {
  u8 *p;
  u8 *next;
  u8 *queue=lbl_804DBFA0+0x7c0;
- u32 timeout;
+ s32 timeout;
  if(M2C_FIELD(queue,u16*,8)) {
  if(!arg0) {fn_802D8E00(lbl_804DBFA0+0x7cc);if(lbl_804DBFA0[0]>=2U)fn_802D8780((void*)0x80001,lbl_8041EAFC);}
  else if(lbl_804DBFA0[0]>=2U)fn_802D8780((void*)0x80001,lbl_8041EB10);
  p=(u8*)fn_802D64D0((s32*)queue);
  while(p) {
  next=fn_802D64E0(p);
- if(!arg0 || !(timeout=M2C_FIELD(p,u16*,6)) || (timeout=timeout-1,M2C_FIELD(p,u16*,6)=timeout,(timeout & 0xFFFFU)==0)) {
+ if(!arg0 || !(timeout=M2C_FIELD(p,u16*,6)) || (timeout=timeout-1,M2C_FIELD(p,u16*,6)=timeout,(timeout & 65535)==0)) {
  fn_802D6400(queue,p);M2C_FIELD(p,u16*,6)=0xffff;fn_802F442C(p);
  }
  p=next;
@@ -16739,7 +16731,7 @@ u8 *start;
 u8 *buffer;
 u8 *p;
 u8 *req;
-u16 n;
+u32 n;
 buffer=fn_802D5BC0(2);
 if(!buffer) { fn_80300DD4(arg0,6); return; }
 start=buffer+0x11;
@@ -16756,8 +16748,9 @@ p=fn_802FF1D0(p,M2C_FIELD(req,u16*,12),req+16);
 *p++=M2C_FIELD(lbl_804DCBA0,u16*,0x462E);
 *p++=arg1;
 if(arg1 && arg2) { memcpy(p,arg2,arg1); p+=arg1; }
-n=p-len-2;
-len[0]=n>>8;
+n=p-len;
+n-=2;
+len[0]=(u16)n>>8;
 len[1]=n;
 M2C_FIELD(arg0,u8*,0x474)=1;
 M2C_FIELD(buffer,u16*,2)=p-start;
