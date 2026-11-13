@@ -1734,7 +1734,6 @@ void fn_802DB2D4(void) {
 #pragma opt_lifetimes on
 #pragma opt_propagation on
 void fn_802DB2F0(u8 *arg0) {
-#pragma scheduling 604
     void fn_802D8E14(void *, void *);
     u8 evt[8];
 
@@ -1744,7 +1743,6 @@ void fn_802DB2F0(u8 *arg0) {
         evt[7] = arg0[2];
         (*(void (**)(s32, void *))(lbl_804D8B74 + 0x50))(7, evt);
     }
-#pragma scheduling reset
 }
 #pragma pop
 #pragma scheduling 7400
@@ -7936,7 +7934,7 @@ void fn_802EA4E4(void) {
  fn_802EA544();
 }
 #pragma scheduling reset
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma push
 #pragma scheduling off
 void fn_802EA544(void) {
@@ -8392,10 +8390,10 @@ s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
 #pragma opt_lifetimes off
 s32 fn_802EB744(void) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- BteCommandPacket *q=(BteCommandPacket*)fn_802D5BC0(2); if(!q)return 0;
- q->length=3; q->offset=0;
- q->opcodeLow=2; q->opcodeHigh=4; q->parameterLength=0;
- fn_802E96E8(q);return 1;
+ u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ M2C_FIELD(p,u16*,2)=3; M2C_FIELD(p,u16*,4)=0;
+ p[8]=2;p[9]=4;p[10]=0;
+ fn_802E96E8(p);return 1;
 }
 #pragma opt_lifetimes reset
 #pragma pop
