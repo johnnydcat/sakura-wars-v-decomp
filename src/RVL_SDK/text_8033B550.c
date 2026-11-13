@@ -9994,12 +9994,14 @@ asm void fn_8034C6E0(void *arg0, void *arg1, void *arg2) {
 }
 
 #pragma dont_inline off
+extern char lbl_80428110[440];
+static inline const char *OSMsg8033B550(char *base, s32 off) { return base + off; }
 void OSDumpContext(void *input) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
  u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; struct { void *v; } old; struct { char *s; } messages;
  messages.s=lbl_80428110;
- OSReport((const char *)&lbl_80428110,input);
+ OSReport((const char *)((u32)messages.s + 0),input);
  for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(messages.s+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
  OSReport(messages.s+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
  OSReport(messages.s+0xA8,M2C_FIELD(arg0,u32 *,0x198),M2C_FIELD(arg0,u32 *,0x19C));
@@ -15026,7 +15028,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     SCParsedItem item;
     u8 *tbl;
     u8 *endEntry;
-    s32 ok;
+    u8 ok;
 
     entry = lbl_80435628;
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
@@ -15198,6 +15200,7 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     u32 newTotal;
     u32 remaining;
     u32 endOffset;
+    u8 hdr;
 
     if (arg0 >= lbl_80570814) {
         goto fail;
@@ -15269,7 +15272,8 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
         ids++;
     } while (ids <= last);
     p = base + *last;
-    p[0] = (u8) (arg1 | (len - 1));
+    hdr = (u8) (arg1 | (len - 1));
+    p[0] = hdr;
     memcpy(p + 1, name, len);
     p += len + 1;
     if ((u32) arg1 == 0x40) {
