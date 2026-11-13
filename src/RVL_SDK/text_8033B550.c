@@ -14994,6 +14994,7 @@ void fn_803579E0(void) {
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
+#pragma global_optimizer off
 static inline BOOL SCGetItemNum(const u8 *p, const u8 *end, u32 *num) {
     if ((u32)(p + 6) > (u32)end) {
         return FALSE;
@@ -15009,6 +15010,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     s32 fn_80357C40(void *, u8 *);
     extern u32 lbl_80570814, ItemIDOffsetTblOffset_80570818, ItemNumTotal_80570810, ItemRestSize_8057080C;
     extern u8 lbl_80435628[];
+    struct ItemNumHi803579F0 { u32 hi; };
     u8 *end;
     u32 count;
     u16 *ids;
@@ -15026,6 +15028,8 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     SCParsedItem item;
     u8 *tbl;
     u8 *endEntry;
+    struct ItemNumHi803579F0 hb;
+    s32 ok;
 
     entry = lbl_80435628;
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
@@ -15039,16 +15043,14 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         end += pad;
         memcpy(end, "SCed", 4);
     }
-    {
-        s32 ok;
-        if ((u32)(arg0 + 6) > (u32)end) {
-            ok = 0;
-        } else {
-            count = (arg0[4] << 8) | arg0[5];
-            ok = 1;
-        }
-        if (ok == 0) goto fail;
+    if ((u32)(arg0 + 6) > (u32)end) {
+        ok = 0;
+    } else {
+        hb.hi = arg0[4];
+        count = (hb.hi << 8) | arg0[5];
+        ok = 1;
     }
+    if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
     offset = (u8 *)(ids + count + 1) - arg0;
     i = 0;
@@ -15195,11 +15197,11 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     u8 *name;
     u16 *last;
     u8 *p;
-    s32 count;
+    u32 count;
     u16 *tbl;
     u16 *ids;
+    u32 newTotal;
     u32 remaining;
-    s32 newTotal;
     u32 endOffset;
 
     if (arg0 >= lbl_80570814) {
@@ -15285,10 +15287,10 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     tbl = (u16 *) (base + ItemIDOffsetTblOffset_80570818);
     tbl[-(s32) arg0] = (u16) ((u8 *) last - base);
     newTotal = ItemNumTotal_80570810 + 1;
-    remaining = ItemRestSize_8057080C;
-    endOffset = last[0];
-    ItemRestSize_8057080C = remaining - (total + 2);
-    last[1] = endOffset + total;
+    remaining=ItemRestSize_8057080C;
+    endOffset=last[0];
+    ItemRestSize_8057080C=remaining-(total+2);
+    last[1]=endOffset+total;
     ItemNumTotal_80570810 = newTotal;
     M2C_FIELD(base, u16 *, 4) = (u16) newTotal;
     lbl_8057081D = 1;
