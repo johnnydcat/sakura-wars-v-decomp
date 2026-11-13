@@ -10314,11 +10314,6 @@ void fn_8023C20C(s32 arg0) {
     }
 }
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CriSetReady349(void *h, u8 v) { M2C_FIELD(h, u8 *, 0x349) = v; }
-#pragma pop
-#pragma push
 #pragma scheduling 604
 s32 fn_8023C3CC(s32 arg0) {
  s32 fn_8023B5D8(void *);
@@ -10337,13 +10332,9 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- {
-  u8 ready = 1;
-  s32 state = 0;
-  self[0x349] = ready;
-  M2C_FIELD(self,s32*,0x34C) = state;
-  return 0;
- }
+ CriSetReady349(self,1);
+ M2C_FIELD(self,s32*,0x34C)=0;
+ return 0;
 }
 #pragma pop
 
@@ -37372,7 +37363,7 @@ u64 fn_8028111C(void*);u64 fn_802811F4(void*);void fn_80281310(void*,s64);s32 fn
     s32 sp8;
     s32 temp_r0;
     s32 temp_r28;
-    register s32 temp_r27;
+    s32 temp_r27;
     s32 temp_r4;
     u64 temp_ret;
     s32 var_r0;
@@ -37434,17 +37425,17 @@ u64 fn_8028111C(void*);u64 fn_802811F4(void*);void fn_80281310(void*,s64);s32 fn
                     }
                     var_r3 = temp_r28;
                     break;
-                case 4: { s32 denominator,numerator;
-                    numerator = M2C_FIELD(arg0,s32*,0xA6C);
+                case 4: { s32 denominator;
+                    temp_r27 = M2C_FIELD(arg0,s32*,0xA6C);
                     denominator = M2C_FIELD(arg0,s32*,0xA70);
-                    if (numerator == -4) {
+                    if (temp_r27 == -4) {
                         var_r0_2 = 0;
                     } else {
                         fn_8027F368(arg0, &sp8, &spC);
                         if (sp8 < 0) {
                             var_r0_2 = 0;
                         } else {
-                            var_r0_2 = fn_80286470(sp8, spC, numerator, denominator) == 0;
+                            var_r0_2 = fn_80286470(sp8, spC, temp_r27, denominator) == 0;
                         }
                     }
                     if(var_r0_2 != 0 || fn_8027BFA4((s32)arg0)!=0) goto block_50;
