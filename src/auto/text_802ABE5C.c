@@ -195,14 +195,9 @@ f32 fn_802AF8D0(void *, f32);
 f32 fn_802AF9B0(s32 *, f32);
 #define VOL_U16(x) ((u16) ((x) <= lbl_80575184 ? 0 : (fn_802158B4(lbl_805751B0 * (x)) < 0xFFFF ? fn_802158B4(lbl_805751B0 * (x)) : 0xFFFF)))
 static inline u16 VolToU16(f32 x) {
-    u16 r;
-
-    if (x <= 0.0f) {
-        r = 0;
-    } else {
-        r = fn_802158B4(lbl_805751B0 * x) < 0xFFFF ? fn_802158B4(lbl_805751B0 * x) : 0xFFFF;
-    }
-    return r;
+    if (x <= 0.0f) return 0;
+    if (fn_802158B4(lbl_805751B0 * x) < 0xFFFF) return fn_802158B4(lbl_805751B0 * x);
+    return 0xFFFF;
 }
 
 static inline f32 ClampF32(f32 x, f32 lo, f32 hi) {
@@ -1723,6 +1718,7 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     f32 gain, g0, g1, g2, g3;
     u32 flags;
     s32 i;
+    u16 silence=0;
 
     gain = 0.0f;
     g0=gain;g1=gain;g2=gain;g3=gain;
@@ -1812,17 +1808,23 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
         r2 = l2 = a2 * center; v[3] = lbl_80575184;
         v[1] = v[2] = a3 * center; v[0] = lbl_80575184;
         break;
-    case 1:
-        l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (rear * subValue[0]);
-        l1 = a1 * (L * front); r1 = a1 * (R * front); v[4] = a1 * (rear * subValue[0]);
-        l2 = a2 * (L * front); r2 = a2 * (R * front); v[3] = a2 * (rear * subValue[0]);
-        v[2] = a3 * (L * front); v[1] = a3 * (R * front); v[0] = a3 * (rear * subValue[0]);
+    case 1: {
+        f32 leftFront, rightFront, subRear;
+        leftFront=L*front;rightFront=R*front;subRear=rear*subValue[0];
+        l0 = a0 * leftFront; r0 = a0 * rightFront; v[5] = a0 * subRear;
+        l1 = a1 * leftFront; r1 = a1 * rightFront; v[4] = a1 * subRear;
+        l2 = a2 * leftFront; r2 = a2 * rightFront; v[3] = a2 * subRear;
+        v[2] = a3 * leftFront; v[1] = a3 * rightFront; v[0] = a3 * subRear;
         break;
-    case 2:
-        l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (L * rear); v[2] = a0 * (R * rear);
-        l1 = a1 * (L * front); r1 = a1 * (R * front); v[4] = a1 * (L * rear); v[1] = a1 * (R * rear);
-        l2 = a2 * (L * front); r2 = a2 * (R * front); v[3] = a2 * (L * rear); v[0] = a2 * (R * rear);
+    }
+    case 2: {
+        f32 leftFront, rightFront, leftRear, rightRear;
+        leftRear=L*rear;rightRear=R*rear;leftFront=L*front;rightFront=R*front;
+        l0 = a0 * leftFront; r0 = a0 * rightFront; v[5] = a0 * leftRear; v[2] = a0 * rightRear;
+        l1 = a1 * leftFront; r1 = a1 * rightFront; v[4] = a1 * leftRear; v[1] = a1 * rightRear;
+        l2 = a2 * leftFront; r2 = a2 * rightFront; v[3] = a2 * leftRear; v[0] = a2 * rightRear;
         break;
+    }
     }
     for (i = 0; i < 4; i++) {
         sendOut[i] = center * send[i];
@@ -1840,13 +1842,13 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     ((u16 *) arg3)[10] = VolToU16(v[1]);
     ((u16 *) arg3)[11] = VolToU16(v[0]);
     ((u16 *) arg4)[0] = VolToU16(sendOut[0]);
-    ((u16 *) arg4)[1] = 0;
+    ((u16 *) arg4)[1] = silence;
     ((u16 *) arg4)[2] = VolToU16(sendOut[1]);
-    ((u16 *) arg4)[3] = 0;
+    ((u16 *) arg4)[3] = silence;
     ((u16 *) arg4)[4] = VolToU16(sendOut[2]);
-    ((u16 *) arg4)[5] = 0;
+    ((u16 *) arg4)[5] = silence;
     ((u16 *) arg4)[6] = VolToU16(sendOut[3]);
-    ((u16 *) arg4)[7] = 0;
+    ((u16 *) arg4)[7] = silence;
 }
 #pragma opt_lifetimes reset
 #pragma dont_inline reset
