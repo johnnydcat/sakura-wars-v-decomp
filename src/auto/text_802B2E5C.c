@@ -103,13 +103,6 @@ extern "C" Reader4C60 fn_80293280(void *);
 #pragma cplusplus reset
 
 extern const f32 lbl_80575240, lbl_80575244;
-extern const f64 lbl_80575248;
-static inline f32 IntToFloat2B4C60(s32 v) {
-    union { f64 d; u32 w[2]; } bits;
-    bits.w[0] = 0x43300000;
-    bits.w[1] = (u32)v ^ 0x80000000;
-    return (f32)(bits.d - lbl_80575248);
-}
 
 
 typedef struct {
