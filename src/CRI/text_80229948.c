@@ -393,10 +393,10 @@ rate=M2C_FIELD(p,s32*,0x978);
 M2C_FIELD(p,u64*,0x2770)=duration;
 M2C_FIELD(p,s32*,0x2778)=rate;
  if(elapsed!=0){
-  seconds=fn_80215E78(elapsed);
+  seconds=(f32)elapsed;
   rate=M2C_FIELD(p,s32*,0x2778);
   duration=M2C_FIELD(p,u64*,0x2770);
-  M2C_FIELD(p,f32*,0x277C)=fn_80215E78((s64)(duration*(s64)rate))/seconds;
+  M2C_FIELD(p,f32*,0x277C)=(f32)(s64)(duration*(s64)rate)/seconds;
 }
 return 0;
 }
@@ -24304,7 +24304,7 @@ s32 fn_80258D30(void *arg0, void **arg1)
     M2C_FIELD(arg0, u32 *, 0xCBC) = 0x1B - v;
     M2C_FIELD(arg0, u32 *, 0xCC0) = 1 << v;
   }
-  tableA = (u32 *) tbl;
+  tableA = (u32 *)tbl;
   tableB = tbl + 0x28;
   tableC = tbl + 0x78;
   tableD = tbl + 0xA0;
@@ -24316,7 +24316,7 @@ s32 fn_80258D30(void *arg0, void **arg1)
   tableValue = *((u32 *) (lbl_803D1470 + idx));
   M2C_FIELD(arg0, u32 *, 0xC60) = tableValue;
   tableIndex = idx + (sel * 0x14);
-  M2C_FIELD(arg0, u32 *, 0xC64) = tableA[tableIndex];
+  M2C_FIELD(arg0, u32 *, 0xC64) = tableA[tableIndex >> 2];
   M2C_FIELD(arg0, u32 *, 0xC70) = *((u32 *) ((idx + tableB) + ((tableMode * 0x28) + (sel * 0x14))));
   M2C_FIELD(arg0, u32 *, 0xC78) = *((u32 *) (tableD + tableIndex));
   tableValue = *((u32 *) (tableC + tableIndex));
@@ -35470,8 +35470,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     } Dec;
     s32 fn_80272BE8(s32, s32);
     void fn_80279650(u8 *, s32 *, s32);
-    Dec *self;
     u8 *ctx;
+    Dec *self;
     s32 *dim = arg1;
     struct {s32 value;} frame;
 s32 sizeA, sizeB;
