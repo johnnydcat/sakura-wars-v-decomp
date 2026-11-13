@@ -13973,6 +13973,7 @@ void fn_802F9050(u32 arg0,s32 arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+struct BteMsgRow { char text[0x1c]; };
 static inline void *FindLCID_802F9174(u32 arg0) {
  extern u8 lbl_804DC788[];
  s32 index=arg0-0x40;
@@ -16691,6 +16692,7 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
  u16 n;
  u8 code;
  u32 size;
+ u32 packetSize;
  u16 total;
  flag=0;
  if(data) {
@@ -16733,10 +16735,11 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
   else out=fn_80301E00(out,0,0);
   if(flag) { memcpy(out,data,(u32)(*(u8*)data+1)); out=out+(*(u8*)data+1); }
   else { *out++=0; }
+  packetSize=(u32)(out-start);
   size=(u32)(out-lenp-2);
   lenp[0]=size>>8;
   lenp[1]=size;
-  M2C_FIELD(buffer,u16*,2)=(u16)(out-start);
+  M2C_FIELD(buffer,u16*,2)=(u16)packetSize;
   fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
   fn_802D8D90((u8*)arg0+8,5,0x1E);
  } else {
