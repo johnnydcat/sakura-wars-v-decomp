@@ -14253,7 +14253,7 @@ default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2C
 #pragma switch_tables on
 #pragma scheduling reset
 #pragma switch_tables on
-#pragma scheduling 601
+#pragma scheduling 750
 #pragma switch_tables on
 #pragma switch_tables on
 #pragma opt_lifetimes off
