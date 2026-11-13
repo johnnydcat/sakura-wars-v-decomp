@@ -1,6 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+typedef struct Obj80193AF0 { s32 id; u8 pad04[12]; u8 *vptr; u8 pad14[32]; u8 *stateVptr; u8 pad38[40]; s32 timer; f32 elapsed; } Obj80193AF0;
 typedef struct Timer8019E710 { u32 pad; u32 flags; u8 pad08[0x58]; s32 timer; s32 first; s32 second; f32 elapsed; } Timer8019E710;
 typedef struct ActorAAC28 { void *p; } ActorAAC28;
 typedef const f32 F32C801C;
@@ -8561,21 +8562,20 @@ void fn_80193AE8(s32 arg0) {
 
 #pragma cplusplus on
 extern "C" void *fn_80193AF0(void *arg0) {
-    extern u8 lbl_804058A8[];
-    extern f32 lbl_80573438;
-    u8 *p;
-    f32 v;
-
-    fn_801BE204(arg0);
-    p = lbl_804058A8;
-    v = lbl_80573438;
-    M2C_FIELD(arg0, u8 **, 0x10) = p;
-    M2C_FIELD(arg0, s32 *, 0) = 0x4E544445;
-    M2C_FIELD(arg0, u8 **, 0x34) = p + 0x38;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    M2C_FIELD(arg0, f32 *, 0x64) = v;
-    ((StateObj *) ((u8 *) arg0 + 0x34))->SetState(0x56);
-    return arg0;
+ extern u8 lbl_804058A8[];
+ extern f32 lbl_80573438;
+ f32 v;
+ u8 *p;
+ fn_801BE204(arg0);
+ p=lbl_804058A8;
+ v=lbl_80573438;
+ M2C_FIELD(arg0,u8**,0x10)=p;
+ M2C_FIELD(arg0,s32*,0)=0x4E544445;
+ M2C_FIELD(arg0,u8**,0x34)=p+0x38;
+ M2C_FIELD(arg0,s32*,0x60)=0;
+ M2C_FIELD(arg0,f32*,0x64)=v;
+ ((StateObj *)((u8*)arg0+0x34))->SetState(0x56);
+ return arg0;
 }
 #pragma cplusplus reset
 
@@ -30453,24 +30453,21 @@ extern "C" s32 fn_801C03C4(void *arg0) {
 
 
 s32 fn_801C0458(void *arg0, void *arg1) {
-    typedef struct {
-        u32 pad : 24;
-        u32 hi : 4;
-        u32 lo : 4;
-    } Bits;
     extern s32 lbl_8056FF68;
     s32 ret;
+    u32 *tbl;
     s32 ib;
     s32 ia;
-    Bits b;
-    Bits a;
+    u32 b;
+    u32 a;
 
     ret = 0;
     ib = M2C_FIELD(arg1, s32 *, 0x454) + 0xB0;
     ia = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
-    b = ((Bits *) lbl_8056FF68)[ib];
-    a = ((Bits *) lbl_8056FF68)[ia];
-    if (a.lo == b.lo && a.hi == b.hi) {
+    tbl = (u32 *) lbl_8056FF68;
+    b = tbl[ib];
+    a = tbl[ia];
+    if ((a & 0xF) == (b & 0xF) && ((a >> 4) & 0xF) == ((b >> 4) & 0xF)) {
         ret = 1;
     }
     return ret;
