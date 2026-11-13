@@ -2449,3 +2449,4 @@ if(adpcm) {
  guard=&lock;
 if(guard) fn_80351AB0(*guard); return 1;
 }
+#pragma global_optimizer reset
