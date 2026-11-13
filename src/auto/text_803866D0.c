@@ -29,6 +29,7 @@ static inline u8 SwapByteDC78(u8 value) {
 }
 #pragma pop
 const f64 lbl_80575C08 = 6755399441055744.0;
+const f64 lbl_80575A40 = 4503601774854144.0;
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
@@ -4091,15 +4092,13 @@ f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
 u8 *p;
 union { u64 q; u32 w[2]; } value, r;
-u32 a;
 s32 off,half;
 s32 i=0;
 if(M2C_FIELD(data,s16*,4)>0) {
 for(off=0,half=0;i<M2C_FIELD(data,s16*,4);off+=16,half+=2,i++) {
 p=M2C_FIELD(data,u8**,12)+off;
 value.q=M2C_FIELD(p,u64*,0);
-a=value.w[0];
-r.w[1]=__lwbrx(&a,0);
+r.w[1]=SwapU32(value.w[0]);
 r.w[0]=SwapU32(value.w[1]);
 M2C_FIELD(p,u64*,0)=r.q;
 h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0)=__lhbrx(&h2,0);
@@ -8013,6 +8012,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma pop
 
 #pragma dont_inline on
+#pragma dont_inline on
 #pragma opt_loop_invariants off
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
@@ -8092,21 +8092,27 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl->dst[(flags >> 13) & 3];
+            struct { const s32 *p; } b;
+            b.p = (const s32 *)((const u8 *)tbl + 0);
+            v = b.p[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 16) & 0xF];
+            struct { const s32 *p; } b;
+            b.p = (const s32 *)((const u8 *)tbl + 0x10);
+            v = b.p[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 21) & 3];
+            struct { const s32 *p; } b;
+            b.p = (const s32 *)((const u8 *)tbl + 0x30);
+            v = b.p[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -14980,6 +14986,7 @@ void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, voi
 #pragma global_optimizer off
 void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)()) {
 #pragma dont_inline on
+#pragma scheduling 604
     extern u8 lbl_803DB958[];
     void (*callback5)() = arg5;
     s32 obj2 = arg2;
@@ -15016,6 +15023,7 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
                 fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)fn_803A2C60);
         } while (remaining>0);
     }
+#pragma scheduling reset
 #pragma dont_inline reset
 }
 #pragma global_optimizer reset
@@ -16249,10 +16257,11 @@ void fn_803A5854(void *arg0) {
 f32 fn_803A58AC(s32 arg0) {
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
-    extern s32 lbl_80570C2C;
+    extern const s32 lbl_80570C2C;
     f32 var_f1;
 
     if (lbl_80570C2C) {
+        var_f1 = var_f1;
     }
     var_f1 = (f32) arg0 / lbl_80575C30;
     if (var_f1 > lbl_80575C34) {
@@ -20095,7 +20104,11 @@ extern "C" s32 fn_803AD0C0(void *arg0) {
     }
     reader->unk8 = 0;
     node = M2C_FIELD(node, void **, 0);
-    data = node != NULL ? (u8 *) node + 0xC : lbl_8056FC10;
+    if (node != NULL) {
+        data = (u8 *) node + 0xC;
+    } else {
+        data = lbl_8056FC10;
+    }
     return reader->read(data + reader->unk8);
 }
 #pragma peephole reset
