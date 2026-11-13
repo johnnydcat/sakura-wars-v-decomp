@@ -14270,7 +14270,7 @@ void fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     void fn_802D87C0(void *, const void *, u32, u32);
     void fn_802FA0B8(void *, void *);
     void fn_802F9FC4();
-    void fn_802F7F64();
+    void fn_802F7F64(u32);
     u8 *msg = jumptable_8041F1C8;
 
     if (lbl_804DC788[0x414] >= 4U) fn_802D87A0((void *)0x90003, msg + 0xF4, arg1);
@@ -17286,9 +17286,9 @@ void fn_8030083C(u32 handle, u8 *arg1) {
         } else {
             M2C_FIELD(conn, u16 *, 0x20) = M2C_FIELD(arg1, u16 *, 4);
         }
-        M2C_FIELD(arg1, u8 *, 2) = 0;
-        M2C_FIELD(arg1, u8 *, 0x20) = 0;
         M2C_FIELD(arg1, u16 *, 0) = 0;
+        M2C_FIELD(arg1, u8 *, 0x20) = 0;
+        M2C_FIELD(arg1, u8 *, 2) = 0;
         fn_802F178C(handle, arg1);
         if (lbl_804DCBA0[0x4630] >= 4) {
             fn_802D87A0((void *) 0xA0003, lbl_8041FCBC, handle);
