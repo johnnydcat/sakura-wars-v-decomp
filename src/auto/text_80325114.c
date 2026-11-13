@@ -5,8 +5,6 @@ void fn_80325CD0(const u64 *, const void *, s32 *);
 #pragma dont_inline off
 static inline void Position2f32_80325630(f32 x, f32 y) { *(volatile f32 *)0xCC008000=x; *(volatile f32 *)0xCC008000=y; }
 #pragma pop
-typedef union PPCWGPipe { u8 u8; u16 u16; u32 u32; s8 s8; s16 s16; s32 s32; f32 f32; f64 f64; } PPCWGPipe;
-volatile PPCWGPipe GXWGFifo : 0xCC008000;
 typedef struct LayoutGroupList8032 { u32 count; void *next; void *prev; } LayoutGroupList8032;
 typedef struct { u32 a, b, c, d; } Resource80326;
 typedef struct { u32 words[12]; } MatrixWords8032;
