@@ -1,6 +1,9 @@
 /* Functions from 0x80070DA4 to 0x800746D4, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct MlogIndex { s32 value; } MlogIndex;
+typedef struct MlogSlot { u8 *value; } MlogSlot;
+
 extern char *lbl_8056EFB0;
 extern char *lbl_8056EFBC;
 extern const char lbl_8056EFC0;
