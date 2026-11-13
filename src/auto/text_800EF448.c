@@ -2,6 +2,10 @@
 #pragma function_align 4
 #include "common.h"
 
+typedef struct Data803BCB88 {
+    s32 v[6];
+} Data803BCB88;
+
 typedef const f32 F32_8057267C;
 typedef const f32 F32_80572680;
 typedef const f32 F32_80572BC8;
@@ -2108,7 +2112,6 @@ void fn_800F14E4(void *arg0) {
     f32 mtx[12];
     u8 *owner;
     u8 *matrix;
-    s32 value;
     void *obj;
     u32 count;
     void **list;
@@ -2132,6 +2135,7 @@ void fn_800F14E4(void *arg0) {
     fn_801AF97C(obj, 0);
     owner=self->owner;
     if ((M2C_FIELD(owner, s32 *, 0x94) == 0x68 && self->mode <= 1) || (M2C_FIELD(owner, s32 *, 0x94) == 0x70 && self->mode <= 3)) {
+        s32 value;
         if (self->mode == 0 || self->mode == 2) {
 u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;} else {fn_801C8D28(owner);matrix=owner+0x150;}
             fn_8039E9C0(mtx, matrix, -0x4000);
@@ -18175,10 +18179,10 @@ void fn_8010D63C(void) {
 extern "C" void fn_8010D6E4(s32 arg0) {
     s32 fn_8010D838(s32, s32);
     s32 fn_801B4334(s32, s32);
-    s32 tbl[6] = { 0x44C, 0x4B0, 0x514, 0x578, 0x5DC, 0x640 };
     s32 count;
-    UnkSelectionOwner *obj;
     s32 idx;
+    UnkSelectionOwner *obj;
+    s32 tbl[6] = { 0x44C, 0x4B0, 0x514, 0x578, 0x5DC, 0x640 };
 
     count = 0;
     if (fn_8010D838(arg0, 0x1B5F) != 0) {
