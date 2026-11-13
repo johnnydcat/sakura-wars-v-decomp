@@ -8607,7 +8607,7 @@ void fn_80193AE8(s32 arg0) {
 }
 
 #pragma cplusplus on
-#pragma scheduling 750
+#pragma scheduling 601
 #pragma push
 #pragma opt_lifetimes off
 extern "C" void *fn_80193AF0(void *arg0) {
