@@ -4843,6 +4843,7 @@ break;
 }
 }
 #pragma opt_lifetimes reset
+#pragma pop
 
 #pragma push
 #pragma opt_lifetimes off
