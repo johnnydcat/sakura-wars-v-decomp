@@ -11900,6 +11900,22 @@ void fn_8039DCAC(f32 x, f32 y) {
     }
 }
 
+void fn_8039DDEC(f32 x, f32 y) {
+    s32 *dest = lbl_8056E020;
+    const CursorRec39D *rec;
+
+    if (lbl_80575B3C != y || lbl_80575AA8 != x) {
+        dest[8] = 2;
+        ((f32 *)dest)[9] = x;
+        ((f32 *)dest)[10] = y;
+    } else {
+        rec = &lbl_80439E28;
+        dest[8] = rec->id;
+        ((f32 *)dest)[9] = rec->x;
+        ((f32 *)dest)[10] = rec->y;
+    }
+}
+
 void fn_8039DEFC(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     extern s32 lbl_8056E020[];
     s32 *p = lbl_8056E020;
