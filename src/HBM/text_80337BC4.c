@@ -944,7 +944,7 @@ void fn_803394E0(s32 arg0) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void ClearPair80339(s8 *a, s8 *b) { *b = *a = -1; }
+static inline void ClearPair80339(s8 *a, s8 *b) { *a = *b = -1; }
 #pragma pop
 
 #pragma push
