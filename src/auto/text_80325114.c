@@ -1208,6 +1208,8 @@ void fn_80327390(s32 *arg0) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma opt_lifetimes on
 extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     u8 nu, nt, nj, nrec;
     u8 nlayer, ntrans;
@@ -1307,7 +1309,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     if (M2C_FIELD(arg0, u8 **, 0x58) != 0) {
         if (nlayer != 0) {
             p = M2C_FIELD(arg0, u8 **, 0x58) + arg0->unk50_0 * 0x20;
-            for (i = arg0->unk50_0; i < nlayer; i++) {
+            for (u32 i = arg0->unk50_0; i < nlayer; i++) {
                 memset(p, 0, 0x20);
                 p += 0x20;
             }
@@ -1328,7 +1330,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
         if (ntrans != 0) {
             Transform32 *sd = (Transform32 *) tsrc;
             Transform32 *dd = (Transform32 *) (M2C_FIELD(arg0, u8 **, 0x58) + arg0->unk4C_0 * 0x20);
-            for (i = 0; i < ntrans; i++) {
+            for (u32 i = 0; i < ntrans; i++) {
                 dd[i].x = sd[i].x;
                 dd[i].y = sd[i].y;
                 dd[i].angle = sd[i].angle;
@@ -1339,7 +1341,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
         p = M2C_FIELD(arg0, u8 **, 0x58) + (((u32) (M2C_FIELD(arg0, u32 *, 0x4C) >> 24) & 0xF) * 0x14) + ((M2C_FIELD(arg0, u32 *, 0x4C) >> 23) & 0x1E0);
         if (nrec != 0) {
             q = p + arg0->unk50_8 * 4;
-            for (i = arg0->unk50_8; i < nrec; i++) {
+            for (u32 i = arg0->unk50_8; i < nrec; i++) {
                 q[0] = 1; q[1] = 4; q[2] = 60; q[3] = 0;
                 q += 4;
             }
@@ -1348,7 +1350,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
         {
             s2 = rsrc;
             d2 = p;
-            for (i = 0; i < arg0->unk50_8; i++) {
+            for (u32 i = 0; i < arg0->unk50_8; i++) {
                 d2[0] = s2[0]; d2[1] = s2[1]; d2[2] = s2[2]; d2[3] = s2[3];
                 s2 += 4; d2 += 4;
             }
@@ -1380,7 +1382,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
             d2 = M2C_FIELD(arg0, u8 **, 0x58) + ((v >> 13) & 0x1C) + ((v >> 3) & 4)
                 + (((v >> 12) & 4) + ((v >> 5) & 4) + (((v >> 4) & 4) + ((v >> 6) & 4)))
                 + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)));
-            for (i = 0; i < nj; i++) {
+            for (u32 i = 0; i < nj; i++) {
                 M2C_FIELD(d2, u32 *, 0) = M2C_FIELD(s2, u32 *, 0);
                 M2C_FIELD(d2, u32 *, 4) = M2C_FIELD(s2, u32 *, 4);
                 M2C_FIELD(d2, f32 *, 8) = M2C_FIELD(s2, f32 *, 8);
@@ -1397,14 +1399,14 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
                 + (((v >> 12) & 4) + ((v >> 5) & 4) + (((v >> 4) & 4) + ((v >> 6) & 4))) + ((v >> 3) & 4);
             cur = (M2C_FIELD(arg0, u32 *, 0x50) >> 15) & 7;
             q = base + cur * 4;
-            for (i = cur; i < nt; i++) {
+            for (u32 i = cur; i < nt; i++) {
                 q[0] = 0; q[1] = 0; q[2] = 0; q[3] = 0;
                 q += 4;
             }
             M2C_FIELD(arg0, u32 *, 0x50) = (M2C_FIELD(arg0, u32 *, 0x50) & ~0x38000U) | ((nt << 15) & 0x38000U);
             s2 = arg1 + off;
             d2 = base;
-            for (i = 0; i < nt; i++) {
+            for (u32 i = 0; i < nt; i++) {
                 d2[0] = s2[0]; d2[1] = s2[1]; d2[2] = s2[2]; d2[3] = s2[3];
                 s2 += 4; d2 += 4;
             }
@@ -1420,7 +1422,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
             tmpl[12] = 0; tmpl[13] = 0; tmpl[14] = 0; tmpl[15] = 0;
             cur = (M2C_FIELD(arg0, u32 *, 0x50) >> 9) & 0x1F;
             q = base + cur * 0x10;
-            for (i = cur; i < nu; i++) {
+            for (u32 i = cur; i < nu; i++) {
                 q[0] = tmpl[0]; q[1] = tmpl[1]; q[2] = tmpl[2]; q[3] = tmpl[3];
                 M2C_FIELD(q, u32 *, 4) = M2C_FIELD(tmpl, u32 *, 4);
                 M2C_FIELD(q, u32 *, 8) = M2C_FIELD(tmpl, u32 *, 8);
@@ -1430,7 +1432,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
             M2C_FIELD(arg0, u32 *, 0x50) = (M2C_FIELD(arg0, u32 *, 0x50) & ~0x3E00U) | ((nu << 9) & 0x3E00U);
             s2 = arg1 + off;
             d2 = base;
-            for (i = 0; i < nu; i++) {
+            for (u32 i = 0; i < nu; i++) {
                 M2C_FIELD(d2, u8 *, 0) = M2C_FIELD(s2, u8 *, 0);
                 M2C_FIELD(d2, u8 *, 1) = M2C_FIELD(s2, u8 *, 1);
                 M2C_FIELD(d2, u8 *, 2) = M2C_FIELD(s2, u8 *, 2);
@@ -1465,6 +1467,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     }
     return arg0;
 }
+#pragma pop
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -1671,12 +1674,15 @@ u8 *fn_80328CA0(BitObj *arg0) {
     return arg0->unk58 + arg0->unk4C_4 * 0x14 + arg0->unk4C_0 * 0x20;
 }
 
+#pragma push
+#pragma scheduling 750
 s32 fn_80328CC0(void *arg0) {
     u32 v;
 
     v = M2C_FIELD(arg0, u32 *, 0x4C);
     return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
 }
+#pragma pop
 
 void fn_80328D20(BitObj *arg0, u32 arg1) {
     M2C_UNK memset(void *, s32, s32);
@@ -1852,8 +1858,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     fn_80314AA0(1);
     f = M2C_FIELD(arg0, u32 *, 0x4C);
     if ((f >> 8) & 1) {
-        base = M2C_FIELD(arg0, u8 **, 0x58) + ((f >> 24) & 0xF) * 0x14;
-        p = base + ((f >> 18) & 0x3C) + ((f >> 23) & 0x1E0);
+        p = (u8 *)((((f >> 18) & 0x3C) + ((f >> 23) & 0x1E0)) + (M2C_FIELD(arg0, s32 *, 0x58) + ((f >> 24) & 0xF) * 0x14));
         fn_80314AD0(0, 0, 0, p[0], 0, 0, 2);
         fn_80314AD0(2, 0, 0, p[1], 0, 0, 2);
         ok = 1;
@@ -2277,8 +2282,8 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     extern u8 lbl_80423F68[];
-    void *it;
     void *end;
+    void *it;
     void *sp8;
     void *current;
     DtorObj8032 *child;
@@ -2755,8 +2760,6 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 #pragma push
-#pragma peephole off
-#pragma opt_lifetimes off
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
