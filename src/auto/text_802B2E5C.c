@@ -2052,7 +2052,6 @@ fn_802B31E0(&obj, 0);
 #pragma push
 #pragma opt_propagation off
 #pragma scheduling 750
-#pragma opt_lifetimes reset
 void fn_802B6820(const Obj802B42E0 *arg0, f32 *arg1, char *fmt, va_list ap) {
 extern void *lbl_80570220;
 extern s32 lbl_8056F5DC;
