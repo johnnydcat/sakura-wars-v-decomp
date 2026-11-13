@@ -12856,7 +12856,6 @@ void fn_802F66A4(void *arg0,s32 arg1,u32 arg2) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_lifetimes off
 void *fn_802F6748(void *arg0) {
 s32 idx;
 u8 *next;
