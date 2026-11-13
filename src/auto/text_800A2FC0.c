@@ -4311,7 +4311,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) {
-        {s32 value=entry->items[i].value; sum += value;}
+        sum += M2C_FIELD(entry->items + i, s32 *, 0);
     }
     return sum;
 }
@@ -9881,6 +9881,7 @@ c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
 #pragma push
 #pragma optimization_level 1
 void fn_800B5660(void *arg0) {
+#pragma opt_common_subs on
     void fn_800B5078(void *);
     extern const f32 lbl_80571DD0;
     u32 cnt;
@@ -9913,6 +9914,7 @@ void fn_800B5660(void *arg0) {
         }
         fn_800B5078(arg0);
     }
+#pragma opt_common_subs reset
 }
 #pragma pop
 
@@ -10998,6 +11000,11 @@ s32 fn_800B7C78(void *arg0, f32 farg0) {
     return i;
 }
 
+static inline s32 LerpIntB7CC8(f32 one, f32 t, s32 a, s32 b) {
+    f32 u = one - t;
+    return (s32)(u * (f32)a + t * (f32)b);
+}
+
 #pragma opt_lifetimes off
 void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK fn_80362950(void *);
@@ -11097,7 +11104,7 @@ textured[2].color=textured[3].color=c1;
                 a=one-t0;
                 fn_800B75A8(record+0x28,
                     (s32)(a*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48)),
-                    (s32)((one-t1)*(f32)M2C_FIELD(record,s32*,0x44)+t1*(f32)M2C_FIELD(record,s32*,0x48)),
+                    (s32)((f32)M2C_FIELD(record,s32*,0x44)*(one-t1)+t1*(f32)M2C_FIELD(record,s32*,0x48)),
                     c0,c1,arg3,farg2);
             }
             distance+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14)+off,f32*,4);
@@ -31070,7 +31077,7 @@ void fn_800E26B0(void *arg0) {
     s32 count;
     s32 a, done;
     s32 entryId, entryType;
-    u8 rawId;
+    u32 rawId;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case -1:
@@ -31140,9 +31147,9 @@ void fn_800E26B0(void *arg0) {
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, p);
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
-                entryType=q[1];
+                entryType=((u8*)q)[1];
                 rawId=((u8*)q)[0];
-                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = entryType;
+                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = (s8)entryType;
                 entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
