@@ -8608,6 +8608,8 @@ void fn_80193AE8(s32 arg0) {
 
 #pragma cplusplus on
 #pragma scheduling 750
+#pragma push
+#pragma peephole off
 extern "C" void *fn_80193AF0(void *arg0) {
  extern u8 lbl_804058A8[];
  extern f32 lbl_80573438;
@@ -8625,6 +8627,7 @@ extern "C" void *fn_80193AF0(void *arg0) {
  ((StateObj *)((u8*)arg0+0x34))->SetState(0x56);
  return arg0;
 }
+#pragma pop
 #pragma scheduling reset
 #pragma cplusplus reset
 
@@ -30409,6 +30412,7 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
     u32 *tbl;
+    u32 *pa;
     s32 ib;
     s32 ia;
     u32 b;
@@ -30418,8 +30422,9 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     ib = M2C_FIELD(arg1, s32 *, 0x454) + 0xB0;
     ia = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
     tbl = (u32 *) lbl_8056FF68;
+    pa = tbl + ia;
     b = tbl[ib];
-    a = tbl[ia];
+    a = *pa;
     if ((a & 0xF) == (b & 0xF) && ((a >> 4) & 0xF) == ((b >> 4) & 0xF)) {
         ret = 1;
     }
