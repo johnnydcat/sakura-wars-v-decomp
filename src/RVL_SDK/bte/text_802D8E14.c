@@ -8719,8 +8719,7 @@ s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
   fn_802E96E8(p);return 1;
 }
 #pragma pop
-#pragma scheduling 7450
-#pragma opt_lifetimes on
+#pragma push
 #pragma scheduling 7450
 #pragma opt_lifetimes on
 #pragma opt_store_scheduling off
@@ -8738,6 +8737,8 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
  p->data[11]=e;p->data[12]=e>>8;
  fn_802E96E8(p);return 1;
 }
+#pragma pop
+#pragma opt_store_scheduling off
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma optimization_level reset
