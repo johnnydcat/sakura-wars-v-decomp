@@ -14023,21 +14023,6 @@ void __OSStartPlayRecord(void) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u32 PlayRecordStamp(PlayRecordData *rec) {
-    u64 OSGetTime(void);
-    u32 sum, *p;
-    s32 i;
-    rec->time = OSGetTime();
-    p = rec->data;
-    sum = 0;
-    for (i = 31; i; i--) sum += *p++;
-    return sum;
-}
-#pragma pop
-
-#pragma push
 #pragma dont_inline on
 #pragma opt_unroll_loops off
 #pragma global_optimizer off
@@ -14047,8 +14032,8 @@ void __OSStopPlayRecord(void) {
     u64 OSGetTime(void);
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
-    PlayRecordWork *work=&lbl_804EEE20;
-    PlayRecordData *rec;
+    PlayRecordWork2 *work=(PlayRecordWork2*)&lbl_804EEE20;
+    PlayRecordData *rec=(PlayRecordData*)&lbl_804EEE20;
     s32 enabled;
     s64 start;
     u32 sum, *p;
@@ -14066,13 +14051,12 @@ void __OSStopPlayRecord(void) {
     if(PlayRecordState_8056F960==4) {
         fn_8034B0C0(work->alarm);
         OSRestoreInterrupts(enabled);
-        rec=(PlayRecordData*)work->record;
         rec->time=OSGetTime();
         p=rec->data;
         sum=0;
         for(i=31;i;i--) sum+=*p++;
-        work->record[0]=sum;
-        fn_803472B0((s32*)work->file,(s32)work->record,0x80);
+        work->record.checksum=sum;
+        fn_803472B0((s32*)work->file,(s32)rec,0x80);
         fn_80347F90(work->file);
         goto done;
     }
