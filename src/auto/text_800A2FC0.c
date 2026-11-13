@@ -20467,14 +20467,10 @@ extern "C" void fn_800CB060(const void *input) {
         for (i = 0; i < 5; i++) {
             k = i * 2 + 5;
             if (M2C_FIELD((u8 *)arg0 + i * 4, s32 *, 0x6C)) {
-                if (fn_800081D0() == 0) {
-                    k = i * 2 + 4;
-                    goto next;
-                }
+                if (fn_800081D0() == 0) {k = i * 2 + 4;} else {k = i*2+5;}
             } else {
                 k = 0;
             }
-        next:
             fn_8001FEC0(M2C_FIELD(arg0, s32 *, 0x50), (s32)fn_800BE548(M2C_FIELD(arg0, s32 **, 0x60), k), i + 1, 0);
         }
         if (M2C_FIELD(arg0, void **, 0x60)) {
@@ -20485,7 +20481,7 @@ extern "C" void fn_800CB060(const void *input) {
         M2C_FIELD(arg0, s32 *, 0x54) = fn_8000B214(M2C_FIELD(arg0, s32 *, 0x4C), 0);
         M2C_FIELD(arg0, VMotion **, 0x54)->v06(2);
         M2C_FIELD(arg0, VMotion **, 0x54)->v06(0xC8);
-        for (i = 0; i < 5; i++) M2C_FIELD(arg0, VMotion **, 0x54)->v06(i + 0x15);
+        {s32 motion; for (motion = 0; motion < 5; motion++) M2C_FIELD(arg0, VMotion **, 0x54)->v06(motion + 0x15);}
         M2C_FIELD(arg0, VMotion **, 0x54)->v06(0x63);
         fn_800CB8BC(arg0);
         fn_800CC724(arg0);
