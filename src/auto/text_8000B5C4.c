@@ -13665,8 +13665,8 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     extern f32 lbl_80570FC8;
-    void *p;
     s32 zero;
+    void *p;
     f32 f;
 
 #pragma opt_lifetimes off
@@ -14079,7 +14079,7 @@ f32 fn_800233F0(s32 arg0) {
 #pragma auto_inline off
 #pragma cplusplus on
 #pragma scheduling 750
-#pragma scheduling smart
+#pragma scheduling 604
 #pragma opt_lifetimes off
 extern "C" f32 fn_80023428(void) {
     f32 fn_80381588(u8);
