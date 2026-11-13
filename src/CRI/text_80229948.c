@@ -1,6 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
+typedef struct CriMode56080 { s32 value; } CriMode56080;
 
 #pragma push
 #pragma dont_inline off
@@ -22594,23 +22595,17 @@ M2C_UNK fn_80256028(s32 arg0) {
 #pragma push
 #pragma opt_propagation off
 void fn_80256080(void *arg0) {
-    void *entries = (u8 *)arg0 + 0xAA4;
-    s32 mode = 4;
-    s32 height;
-    s32 width;
-
-    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
-        mode = -1;
-    }
-    height = M2C_FIELD(arg0, s16 *, 0xC0E);
-    width = M2C_FIELD(arg0, s16 *, 0xC0C);
-    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    M2C_FIELD(entries, s32 *, 4) = width;
-    M2C_FIELD(entries, s32 *, 0xC) = width;
-    M2C_FIELD(entries, s32 *, 0x14) = height;
-    M2C_FIELD(entries, s32 *, 0x1C) = height;
-    M2C_FIELD(entries, s32 *, 0x24) = height;
-    M2C_FIELD(entries, s32 *, 0x2C) = height;
+ CriEntries56080 entries;
+ s32 mode=4;
+ s32 height;
+ s32 width;
+ entries.p=(s32*)((u8*)arg0+0xAA4);
+ if(M2C_FIELD(arg0,s32*,0xB24)==0) mode=-1;
+ height=M2C_FIELD(arg0,s16*,0xC0E);
+ width=M2C_FIELD(arg0,s16*,0xC0C);
+ entries.p[-1]=mode;
+ entries.p[1]=width; entries.p[3]=width;
+ entries.p[5]=height; entries.p[7]=height; entries.p[9]=height; entries.p[11]=height;
 }
 #pragma pop
 #pragma peephole on
@@ -35189,7 +35184,8 @@ void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
-const s32 *fpsTab=(const s32*)(lbl_803D1C28+0x3c);
+const s32 *tabBase=(const s32*)(lbl_803D1C28);
+const s32 *fpsTab=tabBase+0xf;
 s32 rate=lbl_803D1EE0[index];
 s32 fps=fpsTab[index];
 s32 doubled;
@@ -35209,8 +35205,8 @@ if(drop) {
 if(rate==29970) goto rate30;
 if(rate==59940) goto rate60;
 goto normal;
-rate30: table=(s32*)(lbl_803D1C28+0x60); goto convert;
-rate60: table=(s32*)(lbl_803D1C28+0x80);
+rate30: table=tabBase+0x18; goto convert;
+rate60: table=tabBase+0x20;
 convert:
 hours=frames/table[0];
 remain=frames%table[0];
