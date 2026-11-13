@@ -387,7 +387,6 @@ L_8032F26C:
     blr
 }
 #pragma scheduling reset
-#pragma paired_single on
 f32 fn_8032F2C0(f32 farg0, f32 farg1) {
     typedef struct {
         f32 a;
