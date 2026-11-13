@@ -11541,12 +11541,15 @@ s32 fn_80316D60(void) {
 #pragma dont_inline on
 #pragma dont_inline on
 void fn_80316E10(s32 arg0, s32 arg1) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXDataC;
     void fn_80313770(void);
     void fn_80313B40(void);
-    void *gx;
+    void *gx = __GXDataC;
+    struct { s32 address, size; } displayList;
+    displayList.address = arg0;
+    displayList.size = arg1;
 
-    if (M2C_FIELD(gx = __GXData, s32 *, 0x5FC) != 0) {
+    if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
     if (M2C_FIELD(gx, s32 *, 0) == 0) {
