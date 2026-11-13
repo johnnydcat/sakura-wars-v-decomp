@@ -5397,6 +5397,8 @@ extern "C" void fn_803243F0(void *arg0, const ResNameList *arg1, ResAccessor *ar
 #pragma cplusplus off
 
 #pragma cplusplus on
+#pragma push
+#pragma global_optimizer off
 extern "C" M2C_UNK fn_8032AF30(void *, void *);
 extern "C" M2C_UNK fn_8032A120(void *, void *);
 extern "C" void fn_80324540(void *arg0, void **arg1, s32 arg2) {
@@ -5432,6 +5434,7 @@ extern "C" void fn_80324540(void *arg0, void **arg1, s32 arg2) {
         }
     }
 }
+#pragma pop
 #pragma cplusplus off
 
 void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
