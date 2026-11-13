@@ -1323,12 +1323,6 @@ typedef struct SiPacket {
     void *callback;
     u8 pad18[8];
 } SiPacket;
-typedef struct SiUnit {
-    SiPacket packet[4];
-    s64 xfer[4];
-    s64 typetime[4];
-    u8 alarm[4][0x30];
-} SiUnit;
 SiPacket Packet_804F72E0[4];
 static s64 lbl_804F7360[4];
 static s64 TypeTime_804F7380[4];
