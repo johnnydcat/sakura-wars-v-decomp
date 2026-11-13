@@ -10969,7 +10969,6 @@ void fn_80316170(s32 arg0, u32 *arg1) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 #pragma opt_propagation reset
-#pragma opt_lifetimes reset
 #pragma peephole reset
 #pragma always_inline reset
 #pragma dont_inline reset
