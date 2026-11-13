@@ -1,5 +1,6 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct AudioMixWorkE2F0 { f32 v[6]; f32 y,x; struct { s32 type; u8 a,b; } mode; f32 sendOut[4],send[4]; } AudioMixWorkE2F0;
 
 
 typedef struct InterruptState802ACF70 { s32 level; } InterruptState802ACF70;
