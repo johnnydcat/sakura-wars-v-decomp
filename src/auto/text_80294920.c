@@ -2666,6 +2666,8 @@ extern "C" void fn_80299DB0(VObj *arg0, s32 arg1) {
 extern "C" void *memcpy(void *, const void *, u32);
 #pragma push
 #pragma opt_common_subs off
+static inline VAlloc *AllocOf99DF0(void *p) { return M2C_FIELD(p, VAlloc **, 0); }
+
 extern "C" void fn_80299DF0(void *arg0, void *arg1) {
     register VAlloc *a;
     s32 c;
