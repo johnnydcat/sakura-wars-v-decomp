@@ -116,6 +116,11 @@ struct VObj {
 #pragma cplusplus reset
 
 #pragma cplusplus on
+struct GlyphMetrics {
+    u8 code[2];
+    s8 kern;
+};
+
 struct VObj80331 {
     virtual void slot0();
     virtual void slot1();
@@ -666,6 +671,7 @@ extern "C" void fn_8032FA10(void *arg0) {
     s32 sp8;
     void *o;
     u8 *s;
+    s32 *kp;
 #define INIT(sp) \
     if ((s8) s[0] == 0) { \
         M2C_FIELD(s, s32 *, 4) = 0; \
@@ -696,8 +702,9 @@ extern "C" void fn_8032FA10(void *arg0) {
     fn_80312380(0xD, 1);
 
     s = lbl_804E73E0;
+    kp = (s32 *)(s + 8);
     M2C_FIELD(s + 8, s32 *, 0) = 0xFF;
-    M2C_FIELD(s + 8, s32 *, 4) = 0;
+    kp[1] = 0;
     if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
         sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
         sp1C = M2C_FIELD(arg0, s32 *, 4);
