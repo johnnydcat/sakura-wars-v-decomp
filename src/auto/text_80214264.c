@@ -8,13 +8,12 @@ typedef struct S3 {
     u32 c;
 } S3;
 
-__declspec(section ".data") u32 lbl_pre_8040B3C0 = 1;
-__declspec(section ".data") s32 lbl_8040B3C0[1] = {1};
-__declspec(section ".data") static u8 lbl_8040B424[0xE0] = {1};
-__declspec(section ".data") static u8 lbl_8040B4A4[12] = {1};
-__declspec(section ".data") static u8 lbl_8040B4B0[12] = {1};
-__declspec(section ".data") static u8 lbl_8040B4BC[12] = {1};
-__declspec(section ".data") static u8 lbl_8040B4C8[12] = {1};
+s32 lbl_8040B3C0[25] = {1};
+static u8 lbl_8040B424[0x80] = {1};
+static u8 lbl_8040B4A4[12] = {1};
+static u8 lbl_8040B4B0[12] = {1};
+static u8 lbl_8040B4BC[12] = {1};
+static u8 lbl_8040B4C8[12] = {1};
 
 #pragma optimization_level 2
 #pragma optimization_level 2
