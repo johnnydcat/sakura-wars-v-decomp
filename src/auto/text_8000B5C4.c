@@ -39763,7 +39763,6 @@ void fn_80061648(void) {
 
 #pragma push
 #pragma optimization_level 4
-#pragma global_optimizer off
 void fn_8006164C(void *arg0, void *arg1) {
     M2C_UNK fn_803A1240();
     typedef struct {
