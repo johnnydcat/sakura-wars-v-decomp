@@ -865,6 +865,28 @@ static inline u64 SwapU64D3(u64 v) {
     return r.q;
 }
 
+static inline u64 SwapU64D4(u64 v) {
+    union { u64 q; u32 w[2]; } r;
+    u32 a;
+    u32 b;
+    a = ((u32 *)&v)[0];
+    r.w[1] = SwapU32(a);
+    b = ((u32 *)&v)[1];
+    r.w[0] = SwapU32(b);
+    return r.q;
+}
+
+static inline u64 SwapU64D5(u64 v) {
+    union { u64 q; u32 w[2]; } r;
+    u32 a;
+    u32 b;
+    a = ((u32 *)&v)[0];
+    b = ((u32 *)&v)[1];
+    r.w[1] = SwapU32(a);
+    r.w[0] = SwapU32(b);
+    return r.q;
+}
+
 typedef struct { s32 x; s32 y; } SwPair;
 
 static inline SwPair SwPair_Swap(SwPair v) {
