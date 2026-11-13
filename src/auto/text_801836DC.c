@@ -19985,17 +19985,18 @@ void fn_801A9A14(void*,s32,s32);
 u32 j;
 void *p;
 void *entry;
+s32 actor;
 void *world=(u8*)lbl_8056FFBC+0x64;
 void **ref;
 u32 i;
 s32 found,check;
-p=M2C_FIELD(lbl_8056FFBC,void**,0x68);
-if(p) {
-switch(M2C_FIELD(p,s32*,0x3b4)) {
+actor=M2C_FIELD(lbl_8056FFBC,s32*,0x68);
+if(actor) {
+switch(M2C_FIELD((void*)actor,s32*,0x3b4)) {
 case 0: case 3:
 fn_801AA14C(arg0);
-fn_801A9764(arg0,p);
-check=fn_801C113C(p)==0;
+fn_801A9764(arg0,(void*)actor);
+check=fn_801C113C((void*)actor)==0;
 if(!check) {
 for(i=0;i<99;i++) {
 p=M2C_FIELD((u8*)arg0+i*4,void**,0x378);
@@ -38507,3 +38508,4 @@ extern "C" void fn_8018F1C8(void *arg0) {
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+typedef struct Timer8019E710 { u32 pad; u32 flags; u8 pad08[0x58]; s32 timer; s32 first; s32 second; f32 elapsed; } Timer8019E710;
