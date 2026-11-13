@@ -10312,7 +10312,7 @@ void fn_8023C20C(s32 arg0) {
 }
 #pragma push
 #pragma scheduling 604
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 s32 fn_8023C3CC(s32 arg0) {
  s32 fn_8023B5D8(void *);
  s32 fn_8023C5BC(void *,void *);
