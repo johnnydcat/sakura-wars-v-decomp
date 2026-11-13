@@ -667,7 +667,8 @@ static inline u32 SwapU32p_8004747C(void *p) {
 
 static inline f32 SwapF32Pair_8005F35C(f32 *p) {
     f32 pair[2];
-    pair[0] = *p;
+    f32 raw = *p;
+    pair[0] = raw;
     *(u32 *)&pair[1] = SwapU32p_8004747C(&pair[0]);
     return pair[1];
 }
