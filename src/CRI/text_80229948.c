@@ -32222,7 +32222,7 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
 
@@ -45966,15 +45966,15 @@ void *fn_8028C014(s8 *name, s32 value) {
 extern void *lbl_80570108;
 u32 strlen(s8 *);
 u8 *entry;
-s32 count;
 s32 index;
+s32 count;
 s32 channels;
 u8 *base;
 void *work;
 void *handle;
 if (strlen(name)-1>7U) return NULL;
-channels=M2C_FIELD(lbl_80570108,s32*,12);
 count=M2C_FIELD(lbl_80570108,s32*,8);
+channels=M2C_FIELD(lbl_80570108,s32*,12);
 base=M2C_FIELD(lbl_80570108,u8**,0x28);
 if(name) {
 s32 n=strlen(name)+1;
