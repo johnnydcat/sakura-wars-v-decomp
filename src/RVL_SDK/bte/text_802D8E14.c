@@ -7143,12 +7143,13 @@ void fn_802E8700(void) {
     void fn_802D8780(void *, const void *);
     s32 fn_802EBF38(void *);
     s32 memset(void *, s32, s32);
+    u32 zero = 0;
     u8 *p = lbl_804D8ED8;
 
     if (M2C_FIELD(p, u8 *, 0x27C0) >= 4) {
         fn_802D8780((void *) 0xD0003, lbl_8041C9D8);
     }
-    M2C_FIELD(p, u32 *, 0x194C) = 0;
+    M2C_FIELD(p, u32 *, 0x194C) = zero;
     memset(lbl_804D8ED8 + 0x1954, 0xFF, 6);
     fn_802EBF38(p + 0x27B4);
 }
@@ -8010,8 +8011,7 @@ void fn_802EA4E4(void) {
 #pragma pop
 #pragma global_optimizer off
 #pragma push
-#pragma scheduling 7450
-#pragma opt_propagation off
+#pragma scheduling off
 void fn_802EA544(void) {
   struct BteCbTable802EA544 { u8 pad[0x84]; void (*f84)(const void *,u16,u32,s32); };
   void fn_802EA5B4(const void *,u16,u32,s32);
