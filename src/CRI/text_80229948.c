@@ -22636,6 +22636,8 @@ void fn_80255FE8(s32 arg0) {
 }
 
 #pragma global_optimizer on
+#pragma push
+#pragma opt_propagation off
 void fn_80256028(s32 arg0) {
     s32 mode = 4;
     struct { s32 *p; } entries;
@@ -22660,6 +22662,7 @@ void fn_80256028(s32 arg0) {
     entries.p[9] = 8;
     entries.p[11] = 8;
 }
+#pragma pop
 #pragma global_optimizer off
 #pragma push
 #pragma opt_propagation off
