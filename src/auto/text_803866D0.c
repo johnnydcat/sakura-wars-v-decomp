@@ -11823,10 +11823,9 @@ else if(lbl_80575AD0==y && lbl_80575AD4==x) i=2;
 else { state[8]=2; M2C_FIELD(state,f32*,0x24)=x; M2C_FIELD(state,f32*,0x28)=y; return; }
 rec=&lbl_80439C08+i;
 id=(&lbl_80439C08)[i].id;
-x=(f32)rec->x; y=(f32)rec->y;
 state[8]=id;
-M2C_FIELD(state,f32*,0x24)=x;
-M2C_FIELD(state,f32*,0x28)=y;
+M2C_FIELD(state,f32*,0x24)=(f32)rec->x;
+M2C_FIELD(state,f32*,0x28)=(f32)rec->y;
 }
 #pragma pop
 
