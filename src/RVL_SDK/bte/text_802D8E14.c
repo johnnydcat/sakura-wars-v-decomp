@@ -7358,8 +7358,8 @@ void fn_802E9130(u8 *msg) {
         fn_802E9950(p + 0xA);
         break;
     case 0x5: {
-        u16 handle;
         u8 found;
+        u16 handle;
         handle = (p[0xB] + (p[0xC] << 8)) & 0xFFF;
         reason = p[0xD];
         found = ((u8 (*)(u16, u8))fn_802F35CC)(handle, reason);
@@ -7453,8 +7453,9 @@ void fn_802E9130(u8 *msg) {
     }
     case 0x15:
         if (p[0xA] != 0) {
-            p[9] = 1;
-            fn_802E28CC(p + 9);
+            u8 *q = p + 9;
+            *q = 1;
+            fn_802E28CC(q);
         }
         break;
     case 0x16: {
@@ -8387,14 +8388,14 @@ s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
 
 #pragma global_optimizer on
 #pragma push
-#pragma scheduling 7450
+#pragma scheduling 860
 #pragma opt_lifetimes off
 s32 fn_802EB744(void) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 *p=fn_802D5BC0(2); if(!p)return 0;
- M2C_FIELD(p,u16*,2)=3; M2C_FIELD(p,u16*,4)=0;
- p[8]=2;p[9]=4;p[10]=0;
- fn_802E96E8(p);return 1;
+ BteCommandPacket *q=(BteCommandPacket*)fn_802D5BC0(2); if(!q)return 0;
+ q->length=3; q->offset=0;
+ q->opcodeLow=2; q->opcodeHigh=4; q->parameterLength=0;
+ fn_802E96E8(q);return 1;
 }
 #pragma opt_lifetimes reset
 #pragma pop
@@ -16112,7 +16113,6 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
  void fn_80302CB4(u32,void*);
  extern u8 lbl_804DCBA0[];
  extern u8 lbl_8041F910[];
- u8 *d;
  BteSearchUuid *src;
  u16 *src16;
  u16 i;
@@ -16938,8 +16938,15 @@ void *fn_802FFE10(void *arg0, const void *addr) {
 #pragma optimization_level 3
 #pragma global_optimizer on
 #pragma opt_lifetimes on
+#pragma optimization_level 3
+#pragma global_optimizer on
+#pragma opt_lifetimes on
+#pragma optimization_level 3
+#pragma global_optimizer on
+#pragma opt_lifetimes on
 #pragma push
 #pragma opt_lifetimes off
+#pragma cats on
 u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) {
     u8 *fn_80302800(u8 *, u8, u32 *);
     s32 fn_803028D0(const u8 *);
