@@ -1351,8 +1351,8 @@ void fn_802DA2BC(void *arg0){
 
 static inline void BteStartTimerDA30C(u8 *base, void (*cb)(void)) {
     void fn_802D92DC(s32, s32, s32);
-    base[0x79] = 1;
     M2C_FIELD(base, void (**)(void), 0x48) = cb;
+    base[0x79] = 1;
     fn_802D92DC((s32)(base + 0x40), 0, 3000);
 }
 
@@ -8903,8 +8903,7 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  if(p==NULL && (p=fn_802D5BC0(2))==NULL) return 0;
- p->len=5;
- p->offset=0;
+ p->len=5, p->offset=0;
  p->data[0]=4; p->data[1]=8; p->data[2]=2; p->data[3]=a; p->data[4]=a>>8;
  fn_802E96E8(p);return 1;
 }
