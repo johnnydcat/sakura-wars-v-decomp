@@ -681,18 +681,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  return *(f32 *)&u;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 AddAccel80051A70(void *o, f32 dt) {
- f32 s;
- s = M2C_FIELD(o, f32 *, 0x9C);
- s += dt;
- M2C_FIELD(o, f32 *, 0x9C) = s;
- return s;
-}
-#pragma pop
-
 
 static inline f32 SwapF32_8004B150(f32 *p) {
  struct { f32 value; } v;
