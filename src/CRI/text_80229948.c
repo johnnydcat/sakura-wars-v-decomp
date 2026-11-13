@@ -14766,7 +14766,7 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma opt_strength_reduction off
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = (HookState *)(u32)&lbl_80460E38;
+    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
@@ -14796,10 +14796,6 @@ void fn_80245CF0(void) {
 #pragma opt_strength_reduction off
 #pragma push
 #pragma opt_lifetimes off
-#pragma global_optimizer on
-#pragma peephole on
-#pragma opt_propagation on
-#pragma opt_strength_reduction on
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state = (HookState *)(u32)&lbl_80460E38;
