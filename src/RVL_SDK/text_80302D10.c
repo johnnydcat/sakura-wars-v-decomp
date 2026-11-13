@@ -11849,8 +11849,6 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-#pragma push
-#pragma scheduling 750
 void fn_80317280(s32 arg0, s32 arg1) {
  extern GXDataPointer __GXData;
  u32 reg=0;
