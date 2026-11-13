@@ -6429,7 +6429,6 @@ return n;
 }
 #pragma push
 #pragma opt_common_subs off
-#pragma global_optimizer off
 s32 fn_802E6084(void) {
 extern u8 lbl_804D8ED8[];
 u8 *p = lbl_804D8ED8;
@@ -9410,19 +9409,15 @@ s32 fn_802ED6C0(void) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     u8 *p;
-    u16 len;
-    u16 off;
 
     if (!(p = fn_802D5BC0(2))) {
         return 0;
     }
-    len = 3;
-    off = 0;
-    *(u16 *)(p + 2) = len;
-    *(u16 *)(p + 4) = off;
+    *(u16 *)(p + 2) = 3;
+    *(u16 *)(p + 4) = 0;
     p[8] = 9;
     p[9] = 0x10;
-    p[10] = off;
+    p[10] = 0;
     fn_802E96E8(p);
     return 1;
 }
