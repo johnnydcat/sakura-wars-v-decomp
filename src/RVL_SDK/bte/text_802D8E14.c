@@ -9328,6 +9328,7 @@ void fn_802ED268(void *arg0, u16 arg1, u16 arg2) {
 
 #pragma push
 #pragma scheduling 7455
+#pragma opt_store_scheduling off
 s32 fn_802ED2AC(u8 b) {
     void *fn_802D5BC0(s32); void fn_802E96E8(void *);
     u8 *p = fn_802D5BC0(2);
@@ -9345,24 +9346,22 @@ s32 fn_802ED2AC(u8 b) {
 #pragma push
 #pragma optimization_level 4
 #pragma scheduling 604
-#pragma opt_store_scheduling on
+#pragma opt_store_scheduling off
 s32 fn_802ED320(s32 arg0) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
-    u8 *p;
-    u16 *h;
+    void *p;
 
     p = fn_802D5BC0(2);
     if (p == NULL) {
         return 0;
     }
-    h = (u16 *)p;
-    h[1] = 4;
-    h[2] = 0;
-    p[8] = 0x22;
-    p[9] = 0xC;
-    p[10] = 1;
-    p[11] = arg0;
+    M2C_FIELD(p, u16 *, 2) = 4;
+    M2C_FIELD(p, u16 *, 4) = 0;
+    M2C_FIELD(p, u8 *, 8) = 0x22;
+    M2C_FIELD(p, u8 *, 9) = 0xC;
+    M2C_FIELD(p, u8 *, 0xA) = 1;
+    M2C_FIELD(p, u8 *, 0xB) = arg0;
     fn_802E96E8(p);
     return 1;
 }
