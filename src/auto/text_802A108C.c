@@ -2343,6 +2343,45 @@ s32 arg4;
 #pragma always_inline on
 static inline s32 ClampPriority5490(s32 value) { if (value > 0x7F) return 0x7F; return value & ~(value >> 31); }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 FindVoice5490(s32 owner, s32 base, s32 transp, s32 priority, s32 resource, s32 group, s32 lockoff, s32 freeoff, s32 countoff, s32 headoff, void *(*allocate)(void *,s32,s32), void **out) {
+    M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
+    void *fn_8029CE60(void *);
+    M2C_UNK fn_80298C10(s32,s32); M2C_UNK fn_802B1930(s32,s32*,s32);
+    M2C_UNK fn_80299F30(void*,s32); M2C_UNK fn_80299DF0(void*,s32);
+    s32 c = ClampPriority5490(priority);
+    s32 lock = owner + lockoff;
+    s32 result, got, node, limit;
+    u8 *it;
+    fn_803519D0(lock);
+    result=0;
+    while(result==0) {
+        got=(s32)fn_8029CE60((u8*)owner+freeoff);
+        if(got) {result=got;if(got)result=(s32)allocate((u8*)owner+freeoff,base,transp);continue;}
+        if(M2C_FIELD(owner,s32*,countoff)==0)node=0;
+        else node=M2C_FIELD(owner,s32*,headoff)-0xF0;
+        if(!node){fn_80351AB0(lock);result=0;goto done;}
+        limit=ClampPriority5490(M2C_FIELD(node,u8*,0x98)+M2C_FIELD(node,s32*,0x50));
+        if(c<limit){fn_80351AB0(lock);result=0;goto done;}
+        fn_80351AB0(owner+lockoff);
+        fn_80298C10(node,0);
+        fn_803519D0(owner+lockoff);
+    }
+    for(it=M2C_FIELD(owner,u8**,headoff);it!=(u8*)owner+headoff;it=M2C_FIELD(it,u8**,0)) {
+        limit=ClampPriority5490(M2C_FIELD(it,u8*,-0x58)+M2C_FIELD(it,s32*,-0xA0));
+        if(c<limit)break;
+    }
+    *out=it;
+    fn_802B1930(owner+countoff,(s32*)out,result+0xF0);
+    fn_80351AB0(lock);
+done:
+    if(result==0)result=0;
+    else {fn_80299F30((void*)result,resource);if(group)fn_80299DF0((void*)result,group);}
+    return result;
+}
+#pragma pop
 M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 fn_802A25B0(void *);
     void fn_802A6B00(void **);
