@@ -8610,9 +8610,9 @@ s32 fn_802EBFD8(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteC
 #pragma global_optimizer reset
 #pragma scheduling reset
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 #pragma scheduling 604
-s32 fn_802EC068(u16 a) { void *fn_802D5BC0(s32); void fn_802E96E8(void*); BteCommandHeader *p; u16 z; p=fn_802D5BC0(2); z=0; if (!p) return 0; p->len=5; p->offset=z; p->data[0]=0x11; p->data[1]=4; p->data[2]=2; p->data[3]=a; p->data[4]=(a & 0xFF00) >> 8; fn_802E96E8(p); return 1; }
+s32 fn_802EC068(u16 a) { void *fn_802D5BC0(s32); void fn_802E96E8(void*); BteCommandHeader *p; p=fn_802D5BC0(2); if(!p)return 0; p->len=5; p->offset=0; p->data[0]=0x11; p->data[1]=4; p->data[2]=2; p->data[3]=a; p->data[4]=a>>8; fn_802E96E8(p); return 1; }
 #pragma scheduling reset
 #pragma pop
 
@@ -14517,7 +14517,7 @@ break;
 #pragma switch_tables on
 #pragma optimization_level 2
 void fn_802F9E4C(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
-#pragma opt_store_scheduling off
+#pragma optimization_level 3
     extern u8 lbl_804DC788[], lbl_8041F3DC[], lbl_8041F238[];
     void fn_802D87A0(void *, const void *, u32);
     void fn_802D87C0(void *, const void *, u32, u32);
