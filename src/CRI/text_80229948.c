@@ -8308,7 +8308,7 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
-#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
@@ -8317,9 +8317,9 @@ s16 x1,x2;
 s32 blocks;
 s16 sample1,sample2;
 s32 hi1,lo1,lo2;
-s32 sum;
 s32 b1;
 s32 mix2,j;
+const s32 divisor=10;
 s8 *p=(s8*)arg0;
 s16 *outA=(s16*)arg2,*outB=(s16*)arg4;
 s16 *histA=(s16*)arg3,*histB=(s16*)arg5,*statep=(s16*)arg8;
@@ -8338,7 +8338,7 @@ hist2=((arg6*hist1+arg7*hist2)>>12)+hi1*x1;
 if((u32)(hist2+0x8000)>0xFFFF) {if(hist2 < -0x8000) hist2=-0x8000;else if(hist2>0x7FFF) hist2=0x7FFF;}
 hist4=((arg6*hist3+arg7*hist4)>>12)+(b2>>4)*x2;
 if((u32)(hist4+0x8000)>0xFFFF) {if(hist4 < -0x8000) hist4=-0x8000;else if(hist4>0x7FFF) hist4=0x7FFF;}
-sum=hist2+hist4; mix1=sum*7/10;
+mix1=(hist2+hist4)*7/divisor;
 if((u32)(mix1+0x8000)>0xFFFF) {if(mix1 < -0x8000) mix1=-0x8000;else if(mix1>0x7FFF) mix1=0x7FFF;}
 outB[0]=mix1;outA[0]=mix1;
 lo2=lbl_803CC5B8[b2&15];lo1=lbl_803CC5B8[b1&15];
@@ -8346,7 +8346,7 @@ hist1=((arg6*hist2+arg7*hist1)>>12)+lo1*x1;
 if((u32)(hist1+0x8000)>0xFFFF) {if(hist1 < -0x8000) hist1=-0x8000;else if(hist1>0x7FFF) hist1=0x7FFF;}
 hist3=((arg6*hist4+arg7*hist3)>>12)+lo2*x2;
 if((u32)(hist3+0x8000)>0xFFFF) {if(hist3 < -0x8000) hist3=-0x8000;else if(hist3>0x7FFF) hist3=0x7FFF;}
-sum=hist1+hist3; mix2=sum*7/10;
+mix2=(hist1+hist3)*7/divisor;
 if((u32)(mix2+0x8000)>0xFFFF) {if(mix2 < -0x8000) mix2=-0x8000;else if(mix2>0x7FFF) mix2=0x7FFF;}
 outB[1]=mix2;outB+=2;outA[1]=mix2;outA+=2;
 }
@@ -8355,7 +8355,7 @@ p+=0x12;
 histA[0]=hist1;histA[1]=hist2;histB[0]=hist3;histB[1]=hist4;
 return arg1;
 }
-#pragma opt_lifetimes reset
+#pragma opt_strength_reduction reset
 #pragma dummy_end_marker_never_used
 
 #pragma push
@@ -30649,10 +30649,10 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     extern void *lbl_8047726C[];
     extern u8 lbl_80415030[];
     s32 pos[7];
-    s32 len;
-    s32 hi;
-    s32 lo;
     s32 info;
+    s32 lo;
+    s32 hi;
+    s32 len;
     s32 r;
     s32 a;
     s32 b;
@@ -30710,7 +30710,7 @@ extern "C" s32 fn_8026E334(const void *arg0) {
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
     extern u8 lbl_80415030[];
-    struct Res8026E334 { s32 value; } result;
+    s32 result;
     s32 pos[7];
     s32 len;
     s32 hi;
@@ -30733,14 +30733,14 @@ extern "C" s32 fn_8026E334(const void *arg0) {
         M2C_FIELD(*(void **)obj, void (**)(void *, void *), 0x24)(obj, lbl_80415030 + 4);
     }
     if (fn_8027E748((s32)arg0, 6) == 0) {
-        result.value = 0;
+        result = 0;
         goto end;
     }
     if (fn_802709D8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B8)) == 1) {
-        result.value = 0;
+        result = 0;
         goto end;
     }
-    result.value = criProcess8026E334(arg0, ofs);
+    result = criProcess8026E334(arg0, ofs);
 mid:
     next = M2C_FIELD(arg0, s32 *, 0x20B8);
     cur = M2C_FIELD(arg0, s32 *, 0x20B4);
@@ -30767,7 +30767,7 @@ end:
         M2C_FIELD(lbl_80415030, void **, 0x8C) = (u8 *)arg0 + 0x9D8;
         M2C_FIELD(*(void **)obj, void (**)(void *, void *), 0x24)(obj, lbl_80415030 + 0x6C);
     }
-    return result.value;
+    return result;
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
