@@ -30719,6 +30719,7 @@ static inline s32 criUpdate8026E334(const void *input) {
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
     extern u8 lbl_80415030[];
+    s32 ofs;
     struct Res8026E334 { s32 value; } result;
     s32 pos[7];
     s32 len;
@@ -30734,7 +30735,7 @@ static inline s32 criUpdate8026E334(const void *input) {
     s32 a;
     s32 b;
     void *vt;
-    s32 ofs;
+
     const void *arg0 = input;
 
     if (fn_8027E748((s32)arg0, 6) == 0) {
