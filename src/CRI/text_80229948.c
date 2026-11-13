@@ -14795,7 +14795,7 @@ void fn_80245CF0(void) {
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state = &lbl_80460E38;
@@ -43274,8 +43274,10 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     u32 temp_r5;
     u32 temp_r8;
 
-    temp_r10 = arg2 / 2 * 2;
-    temp_r11 = arg1 / 2 * 2;
+    temp_r5 = (u32) arg2 + ((u32) arg2 >> 31);
+    temp_r8 = (u32) arg1 + ((u32) arg1 >> 31);
+    temp_r10 = temp_r5 & ~1;
+    temp_r11 = temp_r8 & ~1;
     temp_r31 = temp_r10 / 2;
     temp_r9 = temp_r11 / 2;
     y = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
