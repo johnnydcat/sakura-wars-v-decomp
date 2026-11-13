@@ -2399,7 +2399,7 @@ end_3:;
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 
-#pragma peephole reset
+#pragma opt_propagation reset
 #pragma dont_inline off
 #pragma global_optimizer on
 #pragma cplusplus on
