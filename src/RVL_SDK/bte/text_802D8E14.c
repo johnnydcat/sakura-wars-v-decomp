@@ -156,6 +156,7 @@ typedef struct BteHidRecord { u8 active,address[6],pad7; u16 flags; u8 padA[6]; 
 extern u8 lbl_8041E600[],lbl_8041E628[];
 typedef struct BteLinkControl { u32 flags; s32 state; u8 pad8[0x20]; u16 handle; } BteLinkControl;
 typedef struct SdpStoredAttribute { u32 length; u8 *value; u16 id; u16 type; } SdpStoredAttribute;
+typedef struct SdpAttrPair { u32 length; u8 *value; } SdpAttrPair;
 extern u8 lbl_8041B6B0[];
 typedef struct BteU16Five { u16 a, b, c, d, e; } BteU16Five;
 extern u8 lbl_8041BF00[];
@@ -2864,7 +2865,7 @@ void fn_802DD930(u8 *arg0, u16 *arg1) {
     struct { u8 addr[6]; u8 status; u8 idx; } ev;
     u8 sp8;
     u8 h;
- u8 status;
+    u8 status;
     ev.status = 6;
     ev.idx = 0xFF;
     switch (arg1[8]) {
@@ -2885,8 +2886,7 @@ void fn_802DD930(u8 *arg0, u16 *arg1) {
         fn_802DEC00();
         break;
     case 12:
-        ev.idx = arg1[3];
-        fn_802D8E14(ev.addr, arg0 + 8);
+        fn_802D8E14((ev.idx = arg1[3], ev.addr), arg0 + 8);
         if (arg0[0x1C] != 3 && !(status=(u8)fn_802EEB70(ev.idx))) {
             ev.status = status;
             fn_802DEA70(arg0);
@@ -6649,10 +6649,10 @@ void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
     u8 fn_802E8B20(void *);
     void fn_802D8840(void *, const void *, u32, u32, u32, u32, u32, u32);
     void fn_802D87C0(void *, const void *, u32, u32);
+    u32 zero = 0;
     u8 *p = fn_802E0ED0(arg0);
     u8 r;
     u32 *q;
-    u32 zero = 0;
 
     if (!p) {
         if (lbl_804D8ED8[0x27c0] >= 2U) {
@@ -7865,13 +7865,15 @@ void fn_802E9E2C(u16,u8,void *);
 extern u8 lbl_8041CC68[];
 u8 status;
 u16 opcode;
+u16 credits;
 u8 *p;
 u8 *data;
 u8 *packet;
 status=arg0[0];
-M2C_FIELD(lbl_804D89B0,u16*,0x80)=arg0[1];
+credits=arg0[1];
 packet=0;
 data=0;
+M2C_FIELD(lbl_804D89B0,u16*,0x80)=credits;
 opcode=arg0[2]+(arg0[3]<<8);
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
 packet=fn_802D6360(lbl_804D89B0+0x70);
@@ -9488,6 +9490,7 @@ s32 fn_802ED63C(void) {
     three = 3;
     zero = 0;
     M2C_FIELD(p, u16 *, 2) = three;
+    zero = three - 3;
     M2C_FIELD(p, u16 *, 4) = zero;
     M2C_FIELD(p, u8 *, 8) = three;
     M2C_FIELD(p, u8 *, 9) = 0x10;
@@ -18636,9 +18639,10 @@ M2C_FIELD(p,void(**)(void*,u32,u8),4)(p+0x1C,M2C_FIELD(p,u32*,8),10);
 M2C_FIELD(p,u32*,4)=0;
 }
 } else {
+u8 *flag=p+0x7F;
 p[0x76]|=6;
-if(p[0x7F]==2) {
-p[0x7F]=0;
+if(*flag==2) {
+*flag=0;
 result=fn_802E8B20(p);
 if(result!=1 && M2C_FIELD(p,void(**)(void*,u32,u8),4)) {
 M2C_FIELD(p,void(**)(void*,u32,u8),4)(p+0x1C,M2C_FIELD(p,u32*,8),result);
