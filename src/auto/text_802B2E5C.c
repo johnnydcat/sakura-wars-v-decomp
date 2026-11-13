@@ -699,7 +699,6 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     M2C_UNK vsnprintf();
     Obj802B42E0 obj;
     s32 n;
-    char *buf;
     s32 v60;
     s32 v5C;
     s32 v58;
@@ -727,6 +726,7 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     s32 v2;
     s32 v1;
     s32 v0;
+    char *buf;
 
     if (lbl_80570218 != NULL) {
         buf = (char *) lbl_80570218;
@@ -734,9 +734,7 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
         buf = (char *) __alloca(lbl_8056F5D8);
     }
     n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
-    if (n > lbl_8056F5D8 - 1) {
-        n = lbl_8056F5D8 - 1;
-    }
+    n = n > lbl_8056F5D8 - 1 ? lbl_8056F5D8 - 1 : n;
     v0 = M2C_FIELD(arg0, volatile s32 *, 0);
     v1 = M2C_FIELD(arg0, volatile s32 *, 4);
     v2 = M2C_FIELD(arg0, volatile s32 *, 8);
@@ -1200,14 +1198,13 @@ Reader4C60 reader;
 u16 code;
 f32 top;
 f64 lh;
-Rect4C60 r;
-r.l = lbl_80575244; r.t = lbl_80575244; r.r = lbl_80575244; r.b = lbl_80575244;
+Rect4C60 r = {lbl_80575244,lbl_80575244,lbl_80575244,lbl_80575244};
 ((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, w->base.font);
 rect->l = lbl_80575244;
 rect->r = lbl_80575244;
-top = w->lineSpace + (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0) * w->base.scaleY;
+top = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0);
 rect->t = lbl_80575244 > top ? top : lbl_80575244;
-lh = w->lineSpace + (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0) * w->base.scaleY;
+lh = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0);
 rect->b = lbl_80575244 < lh ? lh : lbl_80575244;
 prev = 0;
 reader.p = start;
@@ -2085,8 +2082,6 @@ s32 v1;
 s32 v0;
 s32 n;
 char *buf;
-f32 *rect;
-rect = arg1;
 if (lbl_80570220 != NULL) buf = (char *)lbl_80570220;
 else buf = (char *)__alloca(lbl_8056F5DC);
 n = fn_80220694(buf, lbl_8056F5DC, fmt, ap);
@@ -2145,7 +2140,7 @@ obj.tail.unk54 = v54t;
 obj.tail.unk58 = v58t;
 obj.tail.unk5C = v5Ct;
 obj.tail.unk60 = v60t;
-((M2C_UNK (*)(void *, void *, char *, s32))fn_802B7B90)(&obj, rect, buf, n);
+((M2C_UNK (*)(void *, void *, char *, s32))fn_802B7B90)(&obj, arg1, buf, n);
 fn_802B31E0(&obj, 0);
 }
 #pragma pop
