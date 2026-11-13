@@ -489,7 +489,6 @@ f32 fn_8032F2C0(f32 farg0, f32 farg1) {
     }
 }
 
-#pragma paired_single reset
 s32 fn_8032F480(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
     if (M2C_FIELD(arg0, u32 *, 0) != arg1) {
         return 0;
