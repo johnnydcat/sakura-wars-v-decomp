@@ -17012,7 +17012,6 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma opt_common_subs off
-#pragma peephole off
 void fn_802FF950(ConnEntry *arg0, void *arg1, void *arg2) {
 void fn_80300DD4(ConnEntry*,u16);
 void *fn_802D5BC0(s32);
