@@ -9,12 +9,23 @@ typedef struct S3 {
 } S3;
 
 s32 lbl_8040B3C0[25] = {1};
-static u8 lbl_8040B424[0x34] = {1};
-static S3 lbl_src[4];
-#define lbl_8040B4A4 ((u8 *)&lbl_src[0])
-#define lbl_8040B4B0 ((u8 *)&lbl_src[1])
-#define lbl_8040B4BC ((u8 *)&lbl_src[2])
-#define lbl_8040B4C8 ((u8 *)&lbl_src[3])
+static u8 lbl_8040B424[0x80] = {1};
+__declspec(section ".data") static u32 src_a0 = 1;
+__declspec(section ".data") static u32 src_a1 = 1;
+__declspec(section ".data") static u32 src_a2 = 1;
+__declspec(section ".data") static u32 src_b0 = 1;
+__declspec(section ".data") static u32 src_b1 = 1;
+__declspec(section ".data") static u32 src_b2 = 1;
+__declspec(section ".data") static u32 src_c0 = 1;
+__declspec(section ".data") static u32 src_c1 = 1;
+__declspec(section ".data") static u32 src_c2 = 1;
+__declspec(section ".data") static u32 src_d0 = 1;
+__declspec(section ".data") static u32 src_d1 = 1;
+__declspec(section ".data") static u32 src_d2 = 1;
+#define lbl_8040B4A4 ((u8 *)&src_a0)
+#define lbl_8040B4B0 ((u8 *)&src_b0)
+#define lbl_8040B4BC ((u8 *)&src_c0)
+#define lbl_8040B4C8 ((u8 *)&src_d0)
 
 #pragma push
 #pragma optimization_level 2
