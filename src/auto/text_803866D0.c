@@ -5774,7 +5774,7 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
     f32 out[3];
     f32 spC;
     f32 sp8;
-    f32 m2, m0, m1, na, r00, a, y, tz;
+    f32 m2, m0, m1, na, r00, a, y, tz, r02;
     f32 temp_f0;
     f32 temp_f2;
     f32 temp_f2_2;
@@ -5828,7 +5828,8 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
         m2 = *arg2;
         tz = temp_f5 * farg0;
         r00 = temp_f5 * temp_f30 + temp_f31;
-        out[0] = (m2 * ((a * y) + tz)) + ((m0 * r00) + (m1 * ((na * farg0) + (temp_f5 * y))));
+        r02 = a*y + tz;
+        out[0] = (m2 * r02) + ((m0 * r00) + (m1 * ((na * farg0) + (temp_f5 * y))));
         out[1] = (m2 * ((na * temp_f30) + (temp_f28 * farg0))) + ((m1 * ((temp_f28 * y) + temp_f31)) + (m0 * ((a * farg0) + (temp_f28 * temp_f30))));
         out[2] = (m2 * ((temp_f27 * farg0) + temp_f31)) + ((m0 * ((na * y) + (temp_f27 * temp_f30))) + (m1 * ((a * temp_f30) + (temp_f27 * y))));
         *arg0 = out[0];
@@ -11219,7 +11220,9 @@ void fn_8039C9B0(void)
   f32 *g = (f32 *) lbl_8056E020;
   f32 *v = (f32 *) lbl_8056E500;
   f32 *o = (f32 *) lbl_8056E420;
-  f32 y;
+  f32 initialY;
+ f32 y;
+ f32 scale;
   f32 k;
   f32 a;
   f32 c;
@@ -11239,13 +11242,14 @@ void fn_8039C9B0(void)
     k = lbl_80575A80;
   }
   x = g[0x80 / 4] + (v[0x28 / 4] - (lbl_80575A84 * g[0x78 / 4]));
-  y = (g[0x84 / 4] + (v[0x2C / 4] - (lbl_80575A84 * g[0x7C / 4]))) * k;
+  initialY = (g[0x84 / 4] + (v[0x2C / 4] - (lbl_80575A84 * g[0x7C / 4]))) * k;
   w = v[0x34 / 4] * k;
   if (((s32 *) g)[0x98 / 4] == 0)
   {
-    o[0x18 / 4] = lbl_80575A7C;
-    o[0x10 / 4] = v[0x38 / 4] * v[0x30 / 4];
-    o[0x14 / 4] = (-v[0x38 / 4]) * w;
+    scale = v[0x38 / 4];
+ o[0x10 / 4] = scale * v[0x30 / 4];
+ o[0x14 / 4] = -scale * w;
+ o[0x18 / 4] = lbl_80575A7C;
   }
   else
   {
@@ -11256,7 +11260,7 @@ void fn_8039C9B0(void)
   o[0x4 / 4] = v[0x3C / 4];
   o[0x0 / 4] = v[0x40 / 4];
   a = fn_8039DF18(x);
-  y = fn_8039DF18(y);
+  y = fn_8039DF18(initialY);
   o[0x2C / 4] = lbl_80575A90 - ((a >= y) ? (a) : (y));
   c = fn_8039DF18(v[0x28 / 4] - v[0x18 / 4]);
   y = fn_8039DF18(v[0x2C / 4] - v[0x1C / 4]);
@@ -16152,7 +16156,8 @@ void fn_803A5854(void *arg0) {
 }
 
 #pragma peephole off
-f32 fn_803A58AC(s32 arg0) {
+#pragma scheduling on
+f32 fn_803A58AC(s32 arg0, s32 arg1) {
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
     extern const s32 lbl_80570C2C;
@@ -16167,6 +16172,7 @@ f32 fn_803A58AC(s32 arg0) {
     }
     return var_f1;
 }
+#pragma scheduling reset
 #pragma peephole reset
 M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039EBFC();
@@ -19974,11 +19980,7 @@ extern "C" s32 fn_803AD0C0(void *arg0) {
     }
     reader->unk8 = 0;
     node = M2C_FIELD(node, void **, 0);
-    if (node != NULL) {
-        data = (u8 *) node + 0xC;
-    } else {
-        data = lbl_8056FC10;
-    }
+    data = node != NULL ? (u8 *) node + 0xC : lbl_8056FC10;
     return reader->read(data + reader->unk8);
 }
 #pragma peephole reset
