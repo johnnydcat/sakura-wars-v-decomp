@@ -294,9 +294,6 @@ typedef struct BlockHead8037 {
     u32 size;
     u32 unk20, unk24, unk28, unk2C;
 } BlockHead8037;
-static inline s32 BlockNull8037(BlockHead8037 *blk) {
-    return blk == NULL;
-}
 typedef struct HeapNode8037 {
     u32 magic;
     u32 unk4;
