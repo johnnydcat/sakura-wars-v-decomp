@@ -11117,6 +11117,8 @@ static inline void TouchW8023ED88(volatile W8023ED88 *p) {
 #pragma push
 #pragma global_optimizer on
 #pragma optimization_level 2
+#pragma peephole off
+#pragma scheduling 604
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
@@ -11126,8 +11128,8 @@ u8 *fn_8023ED88(void) {
     W8023ED88 *p;
 
     p = (W8023ED88 *)lbl_804552B8;
-    t = *p;
-    *p = t;
+    t = *(W8023ED88 *)lbl_804552B8;
+    *(W8023ED88 *)lbl_804552B8 = t;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
@@ -17468,11 +17470,12 @@ void fn_8024B788(s32 arg0) {
     void fn_8024B7D4(void);
     void fn_8024B954(void *, void *, void *);
     extern u8 lbl_8046D908[3][0x400];
+    s32 off = 0;
 
     M2C_FIELD(lbl_8046D908, s32 *, 0xC48) = arg0;
     M2C_FIELD(lbl_8046D908, s32 *, 0xC4C) = arg0 + 0x1000;
     M2C_FIELD(lbl_8046D908, s32 *, 0xC50) = arg0 + 0x2000;
-    fn_8024B954(lbl_8046D908[0], lbl_8046D908[1], lbl_8046D908[2]);
+    fn_8024B954(lbl_8046D908[0] + off, lbl_8046D908[1], lbl_8046D908[2]);
     fn_8024B7D4();
 }
 #pragma pop
@@ -32245,7 +32248,7 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
 
     arg1 = arg2;
-    return (((s64) carry + arg0) << 32) | arg1;
+    return (((s64) carry + (s64) (s32) arg0) << 32) | arg1;
 }
 #pragma pop
 
