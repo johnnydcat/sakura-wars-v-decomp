@@ -364,10 +364,10 @@ typedef struct Locale {
 
 static inline BOOL isSame(s8 *path, s8 *name) {
     extern Locale lbl_8040B970;
+    s8 *cursor;
     struct {s32 value;} first;
     struct {s32 value;} second;
     BOOL big;
-    s8 *cursor;
     cursor = name;
     while (*cursor != '\0') {
         first.value = *cursor++;
