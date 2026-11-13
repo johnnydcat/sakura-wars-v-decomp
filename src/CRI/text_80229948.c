@@ -7912,10 +7912,8 @@ void fn_80235CA8(void *arg0) {
  if(M2C_FIELD(arg0,s32 *,0x50)==2 || M2C_FIELD(arg0,s32 *,0xe0)!=0){
  i=e; src=base+f; dst=base;
  for(;i>0;i--) *dst++=*src++;
- { s32 offset=g+f;
- src=base+offset; dst=base+g;
+ src=base+(g+f); dst=base+g;
  for(i=e;i>0;i--) *dst++=*src++;
- }
  }else{
  src=base+f;
  for(i=e;i>0;i--) *base++=*src++;
@@ -15184,6 +15182,7 @@ void fn_80247580(void) {
 #pragma push
 #pragma optimization_level 0
 #pragma peephole on
+#pragma opt_common_subs on
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern s32 lbl_80461348;
@@ -15191,7 +15190,7 @@ extern const char *const lbl_803CE2DC;
 extern u8 lbl_80461350[];
 const char *version = lbl_803CE2DC;
 if (lbl_80461348 == 0) memset(lbl_80461350,0,0xE40);
-lbl_80461348++;
+lbl_80461348 = lbl_80461348 + 1;
 }
 #pragma pop
 void fn_802475DC(void) {
@@ -16190,7 +16189,9 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
     M2C_FIELD(s, s32 *, 0x10) = M2C_FIELD(src, s32 *, 0xC);
     M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
 }
-#pragma optimization_level 1
+#pragma push
+#pragma optimization_level 3
+#pragma opt_strength_reduction off
 #pragma cplusplus on
 extern "C" void fn_802494A4(s32 arg0) {
     void fn_80245CF0(void);
@@ -16209,11 +16210,22 @@ extern "C" void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *) CriSettings802494A4();
+        settings = (s32 *)(base + 4);
         if (arg0 == 0) {
-            CriSettingsDefaults802494A4(settings);
+            settings[5] = 0x10;
+            base[4] = 1;
+            settings[1] = 8;
+            settings[3] = 0xC;
+            settings[4] = 0xE;
+            settings[6] = 0x18;
         } else {
-            CriSettingsCopy802494A4(settings, (s32 *) arg0);
+            s32 *src = (s32 *)arg0;
+            settings[5] = src[4];
+            base[4] = src[0];
+            settings[1] = src[1];
+            settings[3] = src[2];
+            settings[4] = src[3];
+            settings[6] = src[5];
         }
         fn_8024935C();
         base[0x9E0 / 4] = 1;
@@ -16233,7 +16245,7 @@ extern "C" void fn_802494A4(s32 arg0) {
     base[1]++;
 }
 #pragma cplusplus off
-#pragma optimization_level reset
+#pragma pop
 s32 fn_802495F0(void) {
     extern s32 lbl_8046219C[];
     return lbl_8046219C[0] != 0;
