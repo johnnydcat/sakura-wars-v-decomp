@@ -2061,10 +2061,13 @@ static inline u8 *GetBaseMtx_800F14E4(u8 *owner) {
 
 static inline void *GetCamera_800F14E4(void) {
     extern M2C_UNK lbl_8056FF88;
+    void *cam;
     if ((void *) lbl_8056FF88 != NULL) {
-        return M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
+        cam = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
+    } else {
+        cam = NULL;
     }
-    return NULL;
+    return cam;
 }
 
 static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
@@ -2112,7 +2115,8 @@ void fn_800F14E4(void *arg0) {
     f32 mtx[12];
     u8 *owner;
     u8 *matrix;
-    void *obj;
+    s32 obj;
+    s32 value;
     u32 count;
     void **list;
     u32 i;
@@ -2128,14 +2132,13 @@ void fn_800F14E4(void *arg0) {
     self = arg0;
     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
     list = (void **) (lbl_8056FFBC + 0xBB4);
-    obj = GetCamera_800F14E4();
-    if (obj == NULL) {
+    obj = (s32) GetCamera_800F14E4();
+    if (obj == 0) {
         return;
     }
-    fn_801AF97C(obj, 0);
+    fn_801AF97C((void *) obj, 0);
     owner=self->owner;
     if ((M2C_FIELD(owner, s32 *, 0x94) == 0x68 && self->mode <= 1) || (M2C_FIELD(owner, s32 *, 0x94) == 0x70 && self->mode <= 3)) {
-        s32 value;
         if (self->mode == 0 || self->mode == 2) {
 u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;} else {fn_801C8D28(owner);matrix=owner+0x150;}
             fn_8039E9C0(mtx, matrix, -0x4000);
@@ -2148,7 +2151,7 @@ u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;
         value = GetParam_800F14E4(self->owner, self->mode + 0x1B);
         for (i = 0; i < count; list++, i++) {
             actor = *list;
-            distance = fn_801AFD10(obj, self->owner, actor, 0, self->mode, 1);
+            distance = fn_801AFD10((void *) obj, self->owner, actor, 0, self->mode, 1);
             fn_803A1240(&tmp, actor + 0xBC, self->owner + 0xBC);
             dir = tmp;
             fn_8039E750(&dir, mtx, &dir);
@@ -2183,7 +2186,7 @@ u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;
                 break;
             }
             angle = base + offset;
-            fn_801AF724(obj, M2C_FIELD(self->owner, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+            fn_801AF724((void *) obj, M2C_FIELD(self->owner, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
                 angle, distance, lbl_805723E0);
             eff = fn_801B3700(self->owner, value, self->mode + 0x2774, 0);
             if (eff != NULL) {
@@ -2195,9 +2198,9 @@ u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;
         height = lbl_803BC2B8[4];
         for (i = 0; i < count; list++, i++) {
             actor = *list;
-            offset = fn_801AFD10(obj, self->owner, actor, 0, self->mode, 1);
+            offset = fn_801AFD10((void *) obj, self->owner, actor, 0, self->mode, 1);
             angle = M2C_FIELD(actor, f32 *, 0x264);
-            fn_801AF724(obj, M2C_FIELD(self->owner, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+            fn_801AF724((void *) obj, M2C_FIELD(self->owner, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
                 height + lbl_805723E4 * (fn_80377728(self->owner + 0xBC, actor + 0xBC) - angle),
                 offset, lbl_805723E0);
         }
