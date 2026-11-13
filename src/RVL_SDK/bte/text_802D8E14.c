@@ -5434,7 +5434,6 @@ void fn_802E3DC0(u8 *arg0) {
 #pragma pop
 #pragma push
 #pragma scheduling 7400
-#pragma peephole off
 void fn_802E3FE0(u8 *arg0,s32 arg1) {
 s32 fn_802E3AFC(void*);
 void *fn_802E3BD8(void*);
