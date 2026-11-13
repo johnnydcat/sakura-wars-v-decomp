@@ -30699,6 +30699,10 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
 #pragma dont_inline off
 #pragma always_inline on
 extern "C" {
+static inline s32 criIsReady8026E334(void *arg0) {
+    s32 fn_80230D1C(void *);
+    return fn_80230D1C(arg0) == 3;
+}
 static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
     s32 fn_80270350(s32, s32, s32);
@@ -30746,8 +30750,8 @@ mid:
     next = M2C_FIELD(arg0, s32 *, 0x20B8);
     cur = M2C_FIELD(arg0, s32 *, 0x20B4);
     if (fn_802709A0((s32)arg0, next) != 1 && fn_802709A0((s32)arg0, cur) == 1) {
-        diff = fn_80230D1C(*M2C_FIELD(arg0, void ***, 0x20AC)) - 3;
-        if (!diff) {
+        diff = criIsReady8026E334(*M2C_FIELD(arg0, void ***, 0x20AC));
+        if (diff) {
             fn_80270988((s32)arg0, next, 1);
         }
     }
@@ -30765,6 +30769,8 @@ mid:
 }
 #pragma pop
 
+#pragma cplusplus on
+#pragma dont_inline off
 extern "C" s32 fn_8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
     s32 fn_80270350(s32, s32, s32);
@@ -30781,7 +30787,6 @@ extern "C" s32 fn_8026E334(const void *input) {
     void fn_8026ED68(void *);
     extern void *lbl_8047726C[];
     extern u8 lbl_80415030[];
-    const void *arg0 = input;
     struct Res8026E334 { s32 value; } result;
     s32 pos[7];
     s32 len;
@@ -30798,40 +30803,14 @@ extern "C" s32 fn_8026E334(const void *input) {
     s32 b;
     void *vt;
     s32 ofs;
-
+    const void *arg0 = input;
 
     obj = lbl_8047726C[0];
     if (obj) {
         M2C_FIELD(lbl_80415030, void **, 0xC) = (void *)arg0;
         M2C_FIELD(*(void **)obj, void (**)(void *, void *), 0x24)(obj, lbl_80415030 + 4);
     }
-    if (fn_8027E748((s32)arg0, 6) == 0) {
-        result.value = 0;
-        goto end;
-    }
-    if (fn_802709D8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B8)) == 1) {
-        result.value = 0;
-        goto end;
-    }
-    result.value = criProcess8026E334(arg0, ofs);
-mid:
-    next = M2C_FIELD(arg0, s32 *, 0x20B8);
-    cur = M2C_FIELD(arg0, s32 *, 0x20B4);
-    if (fn_802709A0((s32)arg0, next) != 1 && fn_802709A0((s32)arg0, cur) == 1) {
-        diff = fn_80230D1C(*M2C_FIELD(arg0, void ***, 0x20AC)) - 3;
-        if (!diff) {
-            fn_80270988((s32)arg0, next, 1);
-        }
-    }
-    fn_8026EC24((s32)arg0, ofs);
-    fn_8026ED68((void *)arg0);
-    vt = M2C_FIELD(arg0, void **, 0x20AC);
-    h = M2C_FIELD(vt, void **, 0);
-    r = fn_8027E748((s32)arg0, 0x1B);
-    if (M2C_FIELD(vt, s32 *, 0x44) != r) {
-        M2C_FIELD(vt, s32 *, 0x44) = r;
-        fn_802316D0(h, r);
-    }
+    result.value = criUpdate8026E334(arg0);
 end:
     obj = lbl_8047726C[0];
     if (obj) {
@@ -30842,6 +30821,8 @@ end:
     }
     return result.value;
 }
+#pragma dont_inline reset
+#pragma cplusplus reset
 #pragma dont_inline reset
 #pragma cplusplus reset
 #pragma cplusplus reset
