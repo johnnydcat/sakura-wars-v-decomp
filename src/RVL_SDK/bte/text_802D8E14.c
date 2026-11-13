@@ -1780,7 +1780,8 @@ void fn_802DB2F0(u8 *arg0) {
 #pragma scheduling reset
 #pragma pop
 #pragma push
-#pragma opt_propagation on
+#pragma opt_propagation off
+#pragma scheduling 750
 void fn_802DB35C(u8 *arg0) {
     extern u8 lbl_804D8B74[];
     void fn_802D8E14(void*,void*);
