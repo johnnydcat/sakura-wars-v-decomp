@@ -40,11 +40,6 @@ typedef u8 Arg802EBD54;
 
 
 
-static inline void BtePktHdrFill(s16 *p, u16 event) {
-    ((u8 *)p)[0xE] = 0;
-    p[0] = event;
-}
-
 static inline void *BteMessagePayload(s16 *message, u16 event) {
     message[0] = event;
     return message + 4;
@@ -15521,7 +15516,6 @@ u8 fn_802FC324(void *a,void *b,void *arg2) {
  u8 *start=p;
  s32 ea,lea,extra;
  u16 len=M2C_FIELD(arg2,u16 *,2);
- u16 n2,n4;
  u8 uihDirection;
  u8 fcs; u8 direction;
  if(len<3U) { if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void *)0x90000,lbl_8041F7A8,len); return 0x32; }
@@ -15530,10 +15524,8 @@ u8 fn_802FC324(void *a,void *b,void *arg2) {
  arg1[1]=*p&~0x10; arg1[4]=(*p++&0x10)>>4;
  lea=*p&1; len=(u16)(*p++>>1); if(!lea) len=(u16)(len+(*p++<<7));
  extra=(lea==0); extra=(ea==0)+extra;
- n2=(u16)((s32)M2C_FIELD(arg2,u16 *,2)-(extra+3+1));
- n4=(u16)((s32)M2C_FIELD(arg2,u16 *,4)+(3+extra));
- M2C_FIELD(arg2,u16 *,2)=n2;
- M2C_FIELD(arg2,u16 *,4)=n4;
+ M2C_FIELD(arg2,u16 *,2) = (u16)((s32)M2C_FIELD(arg2,u16 *,2)-(extra+4));
+ M2C_FIELD(arg2,u16 *,4) = (u16)((s32)M2C_FIELD(arg2,u16 *,4)+(extra+3));
  if(arg0[0x72]==2&&arg1[1]==0xEF&&arg1[0]!=0&&arg1[4]==1) {
  arg1[5]=*p++; M2C_FIELD(arg2,u16 *,2)=(u16)((s32)M2C_FIELD(arg2,u16 *,2)-1); M2C_FIELD(arg2,u16 *,4)=(u16)((s32)M2C_FIELD(arg2,u16 *,4)+1);
  } else arg1[5]=0;
