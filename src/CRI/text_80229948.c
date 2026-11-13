@@ -11117,7 +11117,7 @@ static inline void TouchW8023ED88(volatile W8023ED88 *p) {
     *p = t;
 }
 #pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma optimization_level 2
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -39648,6 +39648,7 @@ s32 fn_8027F458(void *arg0, s32 *arg1, s32 *arg2) {
     return 0;
 }
 
+#pragma opt_epilogue off
 s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
     s32 (*func)(s32, s32 *, s32 *);
     s32 temp_r0;
@@ -39672,6 +39673,7 @@ s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
     }
     return func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
 }
+#pragma opt_epilogue reset
 
 void fn_8027F514(void) {
 
