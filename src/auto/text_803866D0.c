@@ -11796,6 +11796,19 @@ M2C_FIELD(state,f32*,0x24)=(f32)(&lbl_80439CF8)[i].x;
 M2C_FIELD(state,f32*,0x28)=(f32)(&lbl_80439CF8)[i].y;
 }
 
+void fn_8039D8E4(f32 x, f32 y) {
+s32 i;
+s32 *state=lbl_8056E020;
+if(lbl_80575B14==y && lbl_80575AA8==x) i=0;
+else if(lbl_80575B18==y && lbl_80575AA8==x) i=1;
+else if(lbl_80575B1C==y && lbl_80575AA8==x) i=2;
+else if(lbl_80575B20==y && lbl_80575AA8==x) i=3;
+else { state[8]=2; M2C_FIELD(state,f32*,0x24)=x; M2C_FIELD(state,f32*,0x28)=y; return; }
+state[8]=(&lbl_80439D38)[i].id;
+M2C_FIELD(state,f32*,0x24)=(f32)(&lbl_80439D38)[i].x;
+M2C_FIELD(state,f32*,0x28)=(f32)(&lbl_80439D38)[i].y;
+}
+
 void fn_8039D9DC(f32 x, f32 y) {
     s32 *dest = lbl_8056E020;
     s32 i;
