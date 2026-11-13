@@ -1947,7 +1947,6 @@ return rect[3] - rect[1];
 #pragma push
 #pragma opt_propagation off
 #pragma scheduling 750
-#pragma opt_lifetimes off
 void fn_802B6640(const Obj802B42E0 *arg0, f32 *arg1, char *fmt, ...) {
 extern void *lbl_80570220;
 extern s32 lbl_8056F5DC;
