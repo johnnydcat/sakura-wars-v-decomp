@@ -11852,6 +11852,26 @@ M2C_FIELD(state,f32*,0x28)=(f32)rec->y;
 #pragma pop
 
 #pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+void fn_8039D61C(f32 x, f32 y) {
+s32 i;
+const CursorRec39D *rec;
+s32 id;
+s32 *state=lbl_8056E020;
+if(lbl_80575AF8==y && lbl_80575AFC==x) i=0;
+else if(lbl_80575B00==y && lbl_80575AF4==x) i=1;
+else if(lbl_80575B00==y && lbl_80575B04==x) i=2;
+else { state[8]=2; M2C_FIELD(state,f32*,0x24)=x; M2C_FIELD(state,f32*,0x28)=y; return; }
+rec=&lbl_80439C88+i;
+id=(&lbl_80439C88)[i].id;
+state[8]=id;
+M2C_FIELD(state,f32*,0x24)=(f32)rec->x;
+M2C_FIELD(state,f32*,0x28)=(f32)rec->y;
+}
+#pragma pop
+
+#pragma push
 #pragma opt_lifetimes on
 #pragma scheduling on
 void fn_8039D6F4(f32 a, f32 b) {
