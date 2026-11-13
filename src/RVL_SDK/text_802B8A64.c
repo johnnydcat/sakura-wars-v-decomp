@@ -65,7 +65,6 @@ u32 OSGetTick(void);
 #pragma push
 #pragma dont_inline off
 static inline u8 WpadRotateByte(s32 value,u8 shift) { shift=shift%8; return (value<<shift)|(value>>(8-shift)); }
-static inline u8 WpadRotateByteRight(s32 value,u8 shift) { shift=shift%8; return (value>>shift)|(value<<(8-shift)); }
 #pragma pop
 static u16 lbl_804A65E8[60]={0};
 static u8 lbl_804A6660[120]={0};
@@ -6987,6 +6986,7 @@ void fn_802CB6E0(void) {
 
 }
 
+#pragma opt_strength_reduction off
 void fn_802CB6F0(s32 arg0) {
     void fn_802CC980(s32, ...);
     s32 OSDisableInterrupts(void);
@@ -6996,103 +6996,131 @@ void fn_802CB6F0(s32 arg0) {
     extern void *lbl_804A6CD0[];
     extern u8 lbl_805703A0, lbl_805703A1, lbl_805703A2, lbl_805703A3;
 
-    u8 *p;
+    struct {u8 *value;} state;
     u8 c[8];
     u8 b[8];
     u8 buf[10];
     u8 k0, k1, k2, k3, k4, k5;
-    u8 x0, x1, x2, x3, x4, x5;
-    u8 r0, r1, r2, r3, r4, r5;
+    struct {u8 value;} rotate0,rotate1,rotate2,rotate3,rotate4,rotate5;
+    struct {u8 value;} shift0,shift1,shift2,shift3,shift4,shift5;
     s32 level;
-    u8 *s;
+    struct {u8 *value;} randomTable;
     u8 *k;
     u8 *t;
     u8 key;
-    u8 seed;
+    u32 seed;
     u8 i;
     struct { u8 *value; } sb;
-    struct { u8 *value; } tbl;
+    u8 *table;
     struct { u8 value; } off;
     u8 idx;
+    s32 keyIndex[6], inputIndex1[10], inputIndex2[10];
 
-    p = lbl_804A6CD0[arg0];
-    tbl.value = lbl_80417E30;
+    state.value = lbl_804A6CD0[arg0];
+    table = lbl_80417E30;
     lbl_805703A3 = (u8)(OSGetTick() >> 8);
     lbl_805703A2 = (u8)((OSGetTick() >> 16) & 0x3f);
     lbl_805703A1 = (u8)((OSGetTick() >> 24) & 0x4c);
     lbl_805703A0 = 0xff;
 
-    seed = (u32)(lbl_805703A1 + lbl_805703A3 * lbl_805703A2) % 255;
-    idx = (s32)seed % 7;
+    seed = (u8)((u32)(lbl_805703A1 + lbl_805703A3 * lbl_805703A2) % 255);
+    idx = (s32)(u8)seed % 7;
     off.value = idx * 6;
 
     key = seed;
-    s = (u8 *)(u32)(tbl.value + 0x30);
+    randomTable.value = table + 0x30;
     for (i = 0; i < 10; i++) {
         key = (u32)(lbl_805703A1 + key * lbl_805703A2) % 255;
-        buf[i] = s[key];
+        buf[i] = randomTable.value[key];
     }
     lbl_805703A3 = key;
-    k = (u8 *)(u32)tbl.value;
-    t = (u8 *)(u32)(k + off.value);
+    k = (u8 *)(u32)table;
+    t = k + off.value;
 
-    fn_802CC980((s32)(tbl.value + 0x1260), k[off.value], t[1], t[2], t[3], t[4], t[5]);
-    fn_802CC980((s32)(tbl.value + 0x127c), buf[0], buf[1], buf[2], buf[3], buf[4],
+    fn_802CC980((s32)(table + 0x1260), k[off.value], t[1], t[2], t[3], t[4], t[5]);
+    fn_802CC980((s32)(table + 0x127c), buf[0], buf[1], buf[2], buf[3], buf[4],
                 buf[5], buf[6], buf[7], buf[8], buf[9]);
-    sb.value = (u8 *)(u32)(tbl.value + 0x30);
-    fn_802CC980((s32)(tbl.value + 0x12a4), sb.value[buf[0]], sb.value[buf[1]], sb.value[buf[2]], sb.value[buf[3]],
+    sb.value = table + 0x30;
+    fn_802CC980((s32)(table + 0x12a4), sb.value[buf[0]], sb.value[buf[1]], sb.value[buf[2]], sb.value[buf[3]],
                 sb.value[buf[4]], sb.value[buf[5]], sb.value[buf[6]], sb.value[buf[7]], sb.value[buf[8]], sb.value[buf[9]]);
 
     level = OSDisableInterrupts();
 #define S(n) sb.value[buf[n]]
 #define K(dst, xv, rv, a, b_, rr, d, e) \
     xv = (a) ^ S(b_); rv = S(rr) % 8; xv = (xv >> rv) | (xv << (8 - rv)); dst = S(e) ^ (xv - S(d));
-    K(k0, x0, r0, tbl.value[off.value], 5, 2, 9, 4)
-    K(k1, x1, r1, t[1], 1, 0, 5, 7)
-    K(k2, x2, r2, t[2], 6, 8, 2, 0)
-    K(k3, x3, r3, t[3], 4, 7, 3, 2)
-    K(k4, x4, r4, t[4], 1, 6, 3, 4)
-    K(k5, x5, r5, t[5], 7, 8, 5, 9)
+    K(k0, rotate0.value, shift0.value, table[off.value], 5, 2, 9, 4)
+    K(k1, rotate1.value, shift1.value, t[1], 1, 0, 5, 7)
+    K(k2, rotate2.value, shift2.value, t[2], 6, 8, 2, 0)
+    K(k3, rotate3.value, shift3.value, t[3], 4, 7, 3, 2)
+    K(k4, rotate4.value, shift4.value, t[4], 1, 6, 3, 4)
+    K(k5, rotate5.value, shift5.value, t[5], 7, 8, 5, 9)
 #undef K
 #undef S
-    fn_802CC980((s32)(tbl.value + 0x12cc), k0, k1, k2, k3, k4, k5);
+    fn_802CC980((s32)(table + 0x12cc), k0, k1, k2, k3, k4, k5);
 
+    keyIndex[0]=(idx+1)*256+k0;
+    keyIndex[1]=(idx+1)*256+k1;
+    keyIndex[2]=(idx+1)*256+k2;
+    keyIndex[3]=(idx+1)*256+k3;
+    keyIndex[4]=(idx+1)*256+k4;
+    keyIndex[5]=(idx+1)*256+k5;
+    inputIndex1[0]=(idx+1)*256+buf[0];
+    inputIndex2[0]=(idx+2)*256+buf[0];
+    inputIndex1[1]=(idx+1)*256+buf[1];
+    inputIndex2[1]=(idx+2)*256+buf[1];
+    inputIndex1[2]=(idx+1)*256+buf[2];
+    inputIndex2[2]=(idx+2)*256+buf[2];
+    inputIndex1[3]=(idx+1)*256+buf[3];
+    inputIndex2[3]=(idx+2)*256+buf[3];
+    inputIndex1[4]=(idx+1)*256+buf[4];
+    inputIndex2[4]=(idx+2)*256+buf[4];
+    inputIndex1[5]=(idx+1)*256+buf[5];
+    inputIndex2[5]=(idx+2)*256+buf[5];
+    inputIndex1[6]=(idx+1)*256+buf[6];
+    inputIndex2[6]=(idx+2)*256+buf[6];
+    inputIndex1[7]=(idx+1)*256+buf[7];
+    inputIndex2[7]=(idx+2)*256+buf[7];
+    inputIndex1[8]=(idx+1)*256+buf[8];
+    inputIndex2[8]=(idx+2)*256+buf[8];
+    inputIndex1[9]=(idx+1)*256+buf[9];
+    inputIndex2[9]=(idx+2)*256+buf[9];
 #define B1(v) sb.value[(idx + 1) * 256 + (v)]
 #define B2(v) sb.value[(idx + 2) * 256 + (v)]
-    c[0] = B1(k4) ^ B2(buf[3]);
-    c[1] = B1(k2) ^ B2(buf[5]);
-    c[2] = B1(k5) ^ B2(buf[7]);
-    c[3] = B1(k0) ^ B2(buf[2]);
-    c[4] = B1(k1) ^ B2(buf[4]);
-    c[5] = B1(k3) ^ B2(buf[9]);
-    c[6] = B1(buf[0]) ^ B2(buf[6]);
-    c[7] = B1(buf[1]) ^ B2(buf[8]);
-    b[0] = B1(k0) ^ B2(buf[1]);
-    b[1] = B1(k5) ^ B2(buf[4]);
-    b[2] = B1(k3) ^ B2(buf[0]);
-    b[3] = B1(k2) ^ B2(buf[9]);
-    b[4] = B1(k4) ^ B2(buf[7]);
-    b[5] = B1(k1) ^ B2(buf[8]);
-    b[6] = B1(buf[3]) ^ B2(buf[5]);
-    b[7] = B1(buf[2]) ^ B2(buf[6]);
+    c[0] = sb.value[keyIndex[4]] ^ sb.value[inputIndex2[3]];
+    c[1] = sb.value[keyIndex[2]] ^ sb.value[inputIndex2[5]];
+    c[2] = sb.value[keyIndex[5]] ^ sb.value[inputIndex2[7]];
+    c[3] = sb.value[keyIndex[0]] ^ sb.value[inputIndex2[2]];
+    c[4] = sb.value[keyIndex[1]] ^ sb.value[inputIndex2[4]];
+    c[5] = sb.value[keyIndex[3]] ^ sb.value[inputIndex2[9]];
+    c[6] = sb.value[inputIndex1[0]] ^ sb.value[inputIndex2[6]];
+    c[7] = sb.value[inputIndex1[1]] ^ sb.value[inputIndex2[8]];
+    b[0] = sb.value[keyIndex[0]] ^ sb.value[inputIndex2[1]];
+    b[1] = sb.value[keyIndex[5]] ^ sb.value[inputIndex2[4]];
+    b[2] = sb.value[keyIndex[3]] ^ sb.value[inputIndex2[0]];
+    b[3] = sb.value[keyIndex[2]] ^ sb.value[inputIndex2[9]];
+    b[4] = sb.value[keyIndex[4]] ^ sb.value[inputIndex2[7]];
+    b[5] = sb.value[keyIndex[1]] ^ sb.value[inputIndex2[8]];
+    b[6] = sb.value[inputIndex1[3]] ^ sb.value[inputIndex2[5]];
+    b[7] = sb.value[inputIndex1[2]] ^ sb.value[inputIndex2[6]];
 #undef B1
 #undef B2
-    fn_802CC980((s32)(tbl.value + 0x12e8), c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
-    fn_802CC980((s32)(tbl.value + 0x1308), b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7]);
+    fn_802CC980((s32)(table + 0x12e8), c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
+    fn_802CC980((s32)(table + 0x1308), b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7]);
 
     for (i = 0; i < 10; i++) {
-        p[0x914 + i] = buf[9 - i];
+        state.value[0x914 + i] = buf[9 - i];
     }
-    p[0x91e] = k5;
-    p[0x91f] = k4;
-    p[0x920] = k3;
-    p[0x921] = k2;
-    p[0x922] = k1;
-    p[0x923] = k0;
-    memcpy(p + 0x924, c, 8);
-    memcpy(p + 0x92c, b, 8);
+    state.value[0x91e] = k5;
+    state.value[0x91f] = k4;
+    state.value[0x920] = k3;
+    state.value[0x921] = k2;
+    state.value[0x922] = k1;
+    state.value[0x923] = k0;
+    memcpy(state.value + 0x924, c, 8);
+    memcpy(state.value + 0x92c, b, 8);
     OSRestoreInterrupts(level);
 }
+#pragma opt_strength_reduction reset
 
 #pragma push
 #pragma dont_inline off
