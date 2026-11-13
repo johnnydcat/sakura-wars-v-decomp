@@ -25931,10 +25931,8 @@ UnkVec4_1045 pos, copy;
 Vec4i_ED64 angles;
 UnkVec4_1045 delta, result;
 void *owner;
-if(M2C_FIELD(arg0,s32*,0x98)==0) goto mode0;
-if(M2C_FIELD(arg0,s32*,0x98)==1) goto mode1;
-goto done;
-mode0:
+switch(M2C_FIELD(arg0,s32*,0x98)) {
+case 0:
 if(M2C_FIELD(arg0,void**,0x120)) {
 fn_8039E28C((u8*)arg0+0x54);
 fn_8039E338((u8*)arg0+0x54,(u8*)arg0+0x54,(u8*)arg0+0xC0);
@@ -25957,8 +25955,8 @@ fn_8039EA48((u8*)arg0+0x54,(u8*)arg0+0x54,M2C_FIELD(arg0,s32*,0xB0),M2C_FIELD(ar
 { f32 w,z,y,x; x=M2C_FIELD(arg0,f32*,0xD0); y=M2C_FIELD(arg0,f32*,0xD4); z=M2C_FIELD(arg0,f32*,0xD8); w=M2C_FIELD(arg0,f32*,0xDC); M2C_FIELD(arg0,f32*,0xE0)=x; M2C_FIELD(arg0,f32*,0xE4)=y; M2C_FIELD(arg0,f32*,0xE8)=z; M2C_FIELD(arg0,f32*,0xEC)=w; }
 fn_8039E528((u8*)arg0+0xD0,(u8*)arg0+0x54);
 }
-goto done;
-mode1:
+break;
+case 1:
 if(M2C_FIELD(arg0,void**,0x10C)) {
 if(M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x10C)+M2C_FIELD(arg0,s32*,0x118)*28,s32*,16)) {
 fn_8039E28C((u8*)arg0+0x54);
@@ -25973,7 +25971,8 @@ fn_8039E270((u8*)arg0+0x54,(u8*)owner+0x150);
 fn_8036B194(M2C_FIELD(arg0,s32*,0x110),matrix,(u8*)arg0+0x54,M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x10C)+M2C_FIELD(arg0,s32*,0x118)*28,s32*,24));
 fn_8039E528((u8*)arg0+0xD0,matrix);
 }
-done:;
+break;
+}
 }
 #pragma global_optimizer reset
 
