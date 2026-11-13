@@ -2338,6 +2338,11 @@ s32 arg4;
 
 #pragma global_optimizer off
 #pragma global_optimizer off
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 ClampPriority5490(s32 value) { if (value > 0x7F) return 0x7F; return value & ~(value >> 31); }
+#pragma pop
 M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 fn_802A25B0(void *);
     void fn_802A6B00(void **);
