@@ -21481,9 +21481,10 @@ static inline u8 *FindStageEntryIn_801AD3F0(void *t, u32 count, s32 key) {
     return 0;
 }
 static inline u8 *FindStageEntryB_801AD3F0(void *t, u32 count, s32 key) {
+    u8 *base;
     u32 i;
     for (i = 0; i < count; i++) {
-        u8 *base = M2C_FIELD(t, u8 **, 0xB80);
+        base = M2C_FIELD(t, u8 **, 0xB80);
         if (*(s32 *)(base + i * 16) == key) return base + i * 16;
     }
     return 0;
@@ -21628,15 +21629,18 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
     }
     case 0xA: {
         void *sys, *tbl;
-        s32 ctx;
         s32 stage, idx1, idx2;
+        u32 n1, n2;
+        s32 ctx;
         if (M2C_FIELD(arg0, void **, 0x140) == NULL) break;
         sys = lbl_8056FFBC;
         ctx = lbl_8056FF68;
         tbl = M2C_FIELD(sys, void **, 0x50);
         stage = M2C_FIELD(ctx, s32 *, 0xC);
-        idx1 = StageEntryIndexT_801AD3F0(tbl, M2C_FIELD(sys, u32 *, 0x14), stage);
-        idx2 = StageEntryIndexT_801AD3F0(tbl, M2C_FIELD(ctx, u32 *, 8), stage);
+        n1 = M2C_FIELD(tbl, u32 *, 0xB7C);
+        idx1 = StageEntryIndexN_801AD3F0(tbl, n1, M2C_FIELD(sys, u32 *, 0x14), stage);
+        n2 = M2C_FIELD(tbl, u32 *, 0xB7C);
+        idx2 = StageEntryIndexN_801AD3F0(tbl, n2, M2C_FIELD(ctx, u32 *, 8), stage);
         if (idx1 >= 0 && (u32)idx1 < M2C_FIELD(arg0, u32 *, 0x14C)) {
             s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx1];
             void *cam;
@@ -30413,9 +30417,9 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     u32 a;
 
     ret = 0;
-    tbl = (u32 *) lbl_8056FF68;
     ib = M2C_FIELD(arg1, s32 *, 0x454) + 0xB0;
     ia = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
+    tbl = (u32 *) lbl_8056FF68;
     b = tbl[ib];
     a = tbl[ia];
     if ((a & 0xF) == (b & 0xF) && ((a >> 4) & 0xF) == ((b >> 4) & 0xF)) {
