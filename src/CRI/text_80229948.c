@@ -46086,6 +46086,9 @@ return fn_8028CABC(arg0,arg1,(s32*)arg2);
 #pragma always_inline on
 static inline s32 CriReadOffsetCABC(s32 origin, s32 position) { return (position + 0x10) - origin; }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     extern s32 lbl_8057010C;
     extern u8 lbl_8048A910[], lbl_803D2B50[];
@@ -46214,7 +46217,7 @@ s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     }
     M2C_FIELD(obj, s32 *, 4) = M2C_FIELD(sp8, s32 *, 0x89C);
     memcpy(obj + 0x2C, sp8 + 0x838, 8);
-    n = (M2C_FIELD(sp8, s32 *, 0x24) + 0x10) - M2C_FIELD(obj, s32 *, 4);
+    n = CriReadOffsetCABC(M2C_FIELD(obj, s32 *, 4), M2C_FIELD(sp8, s32 *, 0x24));
     node = (u8 *) M2C_FIELD(lbl_80570108, s32 *, 0x48);
     tmp = fn_8028F9B0(obj, n, 1, (s32 *) node);
     if (tmp != 1) {
@@ -46324,6 +46327,7 @@ checked_magic:;
     }
     return flag;
 }
+#pragma pop
 #pragma opt_propagation reset
 
 s32 fn_8028D5F8(s32);
@@ -48693,9 +48697,9 @@ u8 *entry;
 s32 prev;
 s32 id;
 s32 count;
-s32 next;
 signed char state;
 u32 len,i;
+s32 next;
 if(!arg0) { fn_8023FBE8(lbl_803CD608+0xB1); return -1; }
 if(M2C_FIELD(arg0,s32*,0x24)>=16) return -1;
 if(!arg1) { fn_8023FBE8(lbl_803CD608+0xDA); return -1; }
@@ -48713,8 +48717,8 @@ M2C_FIELD(entry,s32*,0x4C)=arg4;
 M2C_FIELD(entry,s32*,0x44)=arg2;
 M2C_FIELD(entry,s32*,0x50)=0;
 M2C_FIELD(entry,s32*,0x54)=0;
-state=M2C_FIELD(arg0,signed char*,1);
 next=(M2C_FIELD(arg0,s32*,0x1C)+1)%16;
+state=M2C_FIELD(arg0,signed char*,1);
 count=M2C_FIELD(arg0,s32*,0x24)+1;
 M2C_FIELD(arg0,s32*,0x1C)=next;
 M2C_FIELD(arg0,s32*,0x24)=count;
