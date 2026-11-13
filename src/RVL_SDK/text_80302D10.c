@@ -9140,7 +9140,7 @@ void fn_80313320(void) {
     M2C_UNK OSSleepThread(void *);
     void fn_80313770(void);
     void fn_802D5380(void);
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     extern u8 lbl_80570610;
     extern M2C_UNK lbl_80570608;
     M2C_UNK level;
