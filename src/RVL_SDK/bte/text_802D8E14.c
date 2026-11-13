@@ -1354,7 +1354,7 @@ static inline void BteStartTimerDA30C(u8 *base, void (*cb)(void)) {
     u8 *timer;
     base[0x79] = 1;
     timer = base + 0x40;
-    M2C_FIELD(timer, void (**)(void), 8) = cb;
+    M2C_FIELD(base, void (**)(void), 0x48) = cb;
     fn_802D92DC((s32)timer, 0, 3000);
 }
 
