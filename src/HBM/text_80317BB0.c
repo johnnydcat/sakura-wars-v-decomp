@@ -5396,6 +5396,8 @@ extern "C" void fn_803243F0(void *arg0, const ResNameList *arg1, ResAccessor *ar
 }
 #pragma cplusplus off
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     M2C_UNK fn_8032AF30(void *, void *);
     M2C_UNK fn_8032A120(void *, void *);
