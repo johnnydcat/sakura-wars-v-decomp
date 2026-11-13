@@ -8199,6 +8199,7 @@ void fn_802EAF4C(u32 arg0, s32 arg1) {
 }
 
 #pragma push
+#pragma opt_control_flow off
 void fn_802EB080(u32 arg0, void *arg1)
 {
   u8 *p;
