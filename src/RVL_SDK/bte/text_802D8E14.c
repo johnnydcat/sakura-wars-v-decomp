@@ -3970,6 +3970,9 @@ void *fn_802E0C58(void *arg0) {
     return result;
 }
 
+#pragma dont_inline off
+#pragma always_inline on
+static inline void BteInitDeviceFlags(u8 *p, u8 flags, u8 st) { p[0x76] = flags; p[0x85] = st; }
 #pragma dont_inline on
 #pragma global_optimizer off
 #pragma push
@@ -3977,12 +3980,14 @@ void *fn_802E0C58(void *arg0) {
 void *fn_802E0CF8(void *arg0) {
 M2C_UNK memset(void*,s32,s32); void *memcpy(void*,const void*,u32);
 u16 fn_802DFC58(void*); void *fn_802E0F58(void); s16 *fn_802E35DC(void*);
-u8 *p=0; u8 *scan=lbl_804D8ED8; s32 i; u8 *info; u8 *base;
+struct D { u8 pad[0x76]; u8 flags; u8 pad2[0xE]; u8 f85; u8 pad3[2]; };
+u8 *p=0; u8 *scan=lbl_804D8ED8; s32 i; u8 *info; u8 *base; struct D *d;
 for(i=0;i<16;scan+=0x88,i++) {
 if(!(scan[0x1FA6]&0x80)){base=lbl_804D8ED8+i*0x88; p=base+0x1F30;break;}
 }
 if(!p)p=fn_802E0F58();
-memset(p,0,0x88);p[0x76]=0x80;p[0x85]=0;
+memset(p,0,0x88);
+d=(struct D*)p; d->flags=0x80; d->f85=0;
 info=(u8*)fn_802E35DC(arg0);
 if(info)memcpy(p+0x22,info+8,3);else memcpy(p+0x22,lbl_804D8ED8+0x27BA,3);
 memcpy(p+0x1C,arg0,6); M2C_FIELD(p,s16*,0x18)=fn_802DFC58(arg0);
