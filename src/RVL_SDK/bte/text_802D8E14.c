@@ -1781,7 +1781,6 @@ void fn_802DB2F0(u8 *arg0) {
 #pragma pop
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 750
 void fn_802DB35C(u8 *arg0) {
     extern u8 lbl_804D8B74[];
     void fn_802D8E14(void*,void*);
@@ -3134,7 +3133,7 @@ void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset
 #pragma scheduling reset
 #pragma pop
 #pragma global_optimizer off
-#pragma scheduling 860
+#pragma peephole off
 void fn_802DE320(s16 arg0) {
 #pragma opt_propagation off
 #pragma opt_store_scheduling off
@@ -3154,7 +3153,7 @@ void fn_802DE320(s16 arg0) {
 #pragma opt_propagation reset
 #pragma pop
 }
-#pragma scheduling reset
+#pragma peephole reset
 #pragma push
 #pragma opt_lifetimes off
 void fn_802DE38C(void) {
