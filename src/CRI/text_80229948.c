@@ -26870,30 +26870,6 @@ M2C_UNK fn_8025F7F0(s32 *arg0) {
 }
 
 #pragma opt_unroll_loops on
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CopyRows16Half8025F81C(u32 *dst, const u8 *p, s32 stride) {
-    s32 i;
-    u32 x0, x1, x2, x3, a1, a2, a3;
-
-    for (i = 0; i < 16; i++) {
-        a1 = M2C_FIELD(p, u32 *, 2);
-        a2 = M2C_FIELD(p, u32 *, 6);
-        a3 = M2C_FIELD(p, u32 *, 10);
-        x0 = (M2C_FIELD(p, u16 *, 0) << 16) | (a1 >> 16);
-        x1 = (a1 << 16) | (a2 >> 16);
-        x2 = (a2 << 16) | (a3 >> 16);
-        x3 = M2C_FIELD(p, u16 *, 14) | (a3 << 16);
-        dst[0] = x0;
-        dst[1] = x1;
-        dst[16] = x2;
-        dst[17] = x3;
-        p += stride;
-        dst += 2;
-        if (i == 7) dst += 16;
-    }
-}
-
 static inline void CopyBlockRow8025F81C(u32 *dst, const u8 *src) {
     u32 a0, a3, a2, a1;
     a0 = M2C_FIELD(src, u32 *, 0);
