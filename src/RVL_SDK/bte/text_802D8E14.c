@@ -13972,7 +13972,6 @@ void fn_802F9050(u32 arg0,s32 arg1) {
 #pragma cplusplus reset
 #pragma push
 #pragma dont_inline off
-#pragma always_inline on
 struct BteMsgRow { char text[0x1c]; };
 static inline void *FindLCID_802F9174(u32 arg0) {
  extern u8 lbl_804DC788[];
@@ -16691,7 +16690,7 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
  void *rec;
  u16 n;
  u8 code;
- u16 size;
+ u32 size;
  u16 total;
  flag=0;
  if(data) {
@@ -16716,7 +16715,7 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
   buffer=fn_802D5BC0(2);
   if(!buffer) { fn_80300DD4(arg0,6); return; }
   M2C_FIELD(buffer,u16*,4)=9;
-  start=buffer+8+M2C_FIELD(buffer,u16*,4);
+  start=buffer+0x11;
   start[0]=4;
   lenp=start+3;
   out=lenp+8;
@@ -16745,6 +16744,7 @@ void fn_802FF6A8(ConnEntry *arg0,void *data,u16 length) {
  }
 }
 #pragma scheduling reset
+#pragma opt_common_subs off
 void fn_802FF950(ConnEntry *arg0, void *arg1, void *arg2) {
 void fn_80300DD4(ConnEntry*,u16);
 void *fn_802D5BC0(s32);
@@ -16756,6 +16756,7 @@ s32 fn_802F19A4(s32,void*);
 void fn_802D8D90(void*,s16,s32);
 extern u8 lbl_804DCBA0[],lbl_8041FA48[];
 u16 n;
+u16 total;
 u8 *start;
 u8 *buffer;
 u8 *lenp;
@@ -16766,15 +16767,16 @@ u8 *next;
 void *rec;
 u32 size;
 u32 len;
-u8 code;
+s32 code;
 s32 flag;
 in=arg1;
 flag=0;
 if(in) {
 n=(u16)((in[4]<<8)+in[5]);
 in+=6;
-if(M2C_FIELD(arg0,u16*,0x24)+n>1000) {fn_80300DD4(arg0,4);return;}
-memcpy((u8*)arg0+M2C_FIELD(arg0,u16*,0x24)+0x26,in,n);
+total=M2C_FIELD(arg0,u16*,0x24);
+if(total+n>1000) {fn_80300DD4(arg0,4);return;}
+memcpy((u8*)arg0+total+0x26,in,n);
 M2C_FIELD(arg0,u16*,0x24)+=n;
 code=*(in+=n);
 if(code) {
@@ -16787,13 +16789,14 @@ buffer=fn_802D5BC0(2);
 if(!buffer) {fn_80300DD4(arg0,6);return;}
 M2C_FIELD(buffer,u16*,4)=9;
 start=buffer+M2C_FIELD(buffer,u16*,4)+8;
-lenp=start+3;
 start[0]=6;
+lenp=start+3;
+out=lenp+2;
 start[1]=M2C_FIELD(arg0,u16*,0x470)>>8;
 start[2]=M2C_FIELD(arg0,u16*,0x470);
 M2C_FIELD(arg0,u16*,0x470)++;
 rec=M2C_FIELD(arg0,void**,0x410);
-out=fn_802FF1D0(lenp+2,M2C_FIELD(rec,u16*,0xC),(u8*)rec+0x10);
+out=fn_802FF1D0(out,M2C_FIELD(rec,u16*,0xC),(u8*)rec+0x10);
 next=out+2;
 out[0]=M2C_FIELD(lbl_804DCBA0,u16*,0x462C)>>8;
 out[1]=M2C_FIELD(lbl_804DCBA0,u16*,0x462C);
@@ -16826,6 +16829,7 @@ if(!out) {fn_80300DD4(arg0,0xFFF4);return;}
 }
 fn_80300DD4(arg0,0);
 }
+#pragma opt_common_subs reset
 
 u8 *fn_802FFC24(void *state,u8 *data,u32 limit) {
 extern char lbl_8041F9F8[];
