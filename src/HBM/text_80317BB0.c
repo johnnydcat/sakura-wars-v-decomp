@@ -177,15 +177,6 @@ static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
 }
 
 #pragma pop
-static inline s32 HBMCanPlayAlarm(void *arg0, s32 state, s32 i0, s32 i1, s32 i2, s32 i3) {
-    s32 en = 1;
-    if (state != 2
-        || M2C_FIELD(M2C_FIELD((u8 *)arg0 + i0 * 4, void **, 0x2F0), s32 *, 0x14) == 1
-        || M2C_FIELD(M2C_FIELD((u8 *)arg0 + i1 * 4, void **, 0x2F0), s32 *, 0x14) == 1
-        || M2C_FIELD(M2C_FIELD((u8 *)arg0 + i2 * 4, void **, 0x2F0), s32 *, 0x14) == 1
-        || M2C_FIELD(M2C_FIELD((u8 *)arg0 + i3 * 4, void **, 0x2F0), s32 *, 0x14) == 1) en = 0;
-    return en;
-}
 extern s32 lbl_80422EA0[28];
 typedef struct HBMSource8031 {
     u8 pad0[0x10];
@@ -4714,7 +4705,7 @@ s32 fn_80323B50();
 void fn_80317BF0(void*);
 extern const s32 lbl_803D80B0[];
 extern const s32 lbl_803D8110[];
-s32 idx,st,k,k4,k3,k2,k1,en,mode,flag;
+s32 idx,st,k,en,mode,flag;
 void *obj;
 idx=fn_80323B50(arg0);
 if(M2C_FIELD((u8*)arg0+idx*4,s32*,0x20)>0){
@@ -4757,6 +4748,7 @@ break;
 case 1:
 case 9:
 if(mode==0){
+s32 k1,k2,k3,k4;
 k=FindHBMEntry(lbl_803D8110,5,3);
 en=1;
 k1=FindHBMEntry(lbl_803D8110,4,2);
@@ -4778,6 +4770,7 @@ M2C_FIELD(arg0,s32*,0x70)=0;
 M2C_FIELD(arg0,s32*,0x70)=k;
 }
 }else if(mode==1){
+s32 k1,k2,k3,k4;
 k=FindHBMEntry(lbl_803D8110,5,0x14);
 en=1;
 k1=FindHBMEntry(lbl_803D8110,4,2);
