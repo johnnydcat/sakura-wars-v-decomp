@@ -1733,8 +1733,7 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
     extern M2C_UNK lbl_8056FFBC;
     extern const f32 lbl_805723B8;
     extern const f32 lbl_805723BC;
-    struct Other0CA8 { void *p; };
-    struct Other0CA8 other;
+    void *other;
     void *p;
     void *obj;
 
@@ -1749,10 +1748,15 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
             return;
         }
     }
-    other.p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-    p = lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
+    p = (void *) lbl_8056FF88;
+    other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
     if (p != NULL) {
-        fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other.p, s32 *, 0x90), 0, 1,
+        p = M2C_FIELD(p, void **, 0x88);
+    } else {
+        p = NULL;
+    }
+    if (p != NULL) {
+        fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
                     lbl_805723B8, lbl_805723BC, lbl_805723BC);
     }
 }
@@ -2069,9 +2073,9 @@ static inline void *GetCamera_800F14E4(void) {
 
 static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
     u32 fn_801B2D10(void *, s32);
-    void *table;
-    void *entry;
     u32 index;
+    void *entry;
+    void *table;
     if (M2C_FIELD(owner, void **, 0x21C) == NULL) {
         return 0;
     }
@@ -2113,7 +2117,7 @@ void fn_800F14E4(void *arg0) {
     u8 *owner;
     u8 *matrix;
     s32 value;
-    void *obj;
+    register void *obj;
     u32 count;
     void **list;
     u32 i;
@@ -6359,6 +6363,7 @@ void fn_800F8CA8(void *arg0) {
 #pragma opt_lifetimes on
 void fn_800F8CE0(void *arg0) {
     extern s32 lbl_8056FFBC;
+    struct { u32 value; } index;
 
     fn_8018CEA4(arg0);
     if (M2C_FIELD(arg0, u32 *, 0x4) & 0x40000000) {
@@ -6371,11 +6376,12 @@ void fn_800F8CE0(void *arg0) {
         return;
     }
     {
-        struct { u32 value; } index;
         void **list = (void **)(lbl_8056FFBC + 0xBB4);
         u32 n = ((u32 *)list)[-1];
         for (index.value = 0; index.value < n; index.value++) {
-            M2C_FIELD(list[index.value], s32 *, 0xB0) |= 1;
+            void *elem = list[index.value];
+            u32 *flags = (u32 *)((u8 *)elem + 0xB0);
+            *flags = *flags | 1;
         }
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
