@@ -139,7 +139,7 @@ struct VObj80331 {
     virtual void slot14();
     virtual void slot15();
     virtual void slot16();
-    virtual u32 slot17();
+    virtual GlyphMetrics slot17();
     virtual void slot18(void *, s32);
     virtual s32 slot19();
     virtual void glyph(void *, s32);
