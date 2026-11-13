@@ -10501,7 +10501,10 @@ fn_80362968(lbl_805709A0);
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-#pragma global_optimizer off
+#pragma push
+#pragma global_optimizer on
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_8039E270();
     void fn_8039E2A8(s32, void *, void *);
@@ -10563,13 +10566,14 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
         }
         out = arg0;
         {
+s32 dst;
 u32 *colors=(u32*)arg3;
-s32 dst=out;
     s32 i;
     u32 a;
     u32 c;
-    for (i = 0; i != 2; i++) {
-        c = colors[0];
+    for (i = 0; i < 4; i++) {
+c = colors[i];
+        dst=out+i*4;
         if (c != 0xFFFFFFFF) {
             a = M2C_FIELD(dst, u32 *, 0x74);
             M2C_FIELD(dst, u32 *, 0x84) = ((((c >> 24) * (a >> 24) + 0xFF) >> 8) << 24) |
@@ -10579,18 +10583,7 @@ s32 dst=out;
         } else {
             M2C_FIELD(dst, u32 *, 0x84) = M2C_FIELD(dst, u32 *, 0x74);
         }
-        c = colors[1];
-        if (c != 0xFFFFFFFF) {
-            a = M2C_FIELD(dst, u32 *, 0x78);
-            M2C_FIELD(dst, u32 *, 0x88) = ((((c >> 24) * (a >> 24) + 0xFF) >> 8) << 24) |
-                (((((c >> 16) & 0xFF) * ((a >> 16) & 0xFF) + 0xFF) >> 8) << 16) |
-                (((((c >> 8) & 0xFF) * ((a >> 8) & 0xFF) + 0xFF) >> 8) << 8) |
-                (((c & 0xFF) * (a & 0xFF) + 0xFF) >> 8);
-        } else {
-            M2C_FIELD(dst, u32 *, 0x88) = M2C_FIELD(dst, u32 *, 0x78);
-        }
-        colors += 2;
-        dst += 8;
+
     }
 }
     } else {
@@ -10673,7 +10666,7 @@ s32 dst=out;
         fn_8000FC40();
     }
 }
-#pragma global_optimizer reset
+#pragma pop
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma opt_dead_assignments reset
