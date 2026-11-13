@@ -709,11 +709,13 @@ void fn_802B1760(s32 arg0) {
 }
 
 static inline s32 AdpcmMul(s32 a, s32 b) { return a * b; }
+static inline s32 AdpcmMulBA(s32 a, s32 b) { return b * a; }
 
 #pragma push
 #pragma peephole on
 s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
     s32 result;
+    s32 ys;
     s16 c1;
     s16 c0;
     s32 idx;
@@ -722,10 +724,11 @@ s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
 
     ps = arg0->ps;
     yn1 = arg0->yn1;
+    ys = (s16) yn1;
     idx = ps >> 4;
     c0 = arg0->coef[idx][0];
     c1 = arg0->coef[idx][1];
-    result = c0 * (s16) yn1;
+    result = c0 * ys;
     result += c1 * arg0->yn2;
     result += (s16) (1 << (ps & 0xF)) * ((s16) (arg1 << 12) >> 1);
     result >>= 10;
@@ -1125,9 +1128,9 @@ s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         temp_f5 = M2C_FIELD(arg1, f32 *, 8);
         temp_f2 = temp_f0 - temp_f6;
         temp_f3 = temp_f5 - temp_f7;
-        M2C_FIELD(arg1, f32 *, 4) = __fsel(temp_f2, temp_f6, temp_f0);
         M2C_FIELD(arg1, f32 *, 0) = __fsel(temp_f3, temp_f7, temp_f5);
         M2C_FIELD(arg1, f32 *, 8) = __fsel(temp_f3, temp_f5, temp_f7);
+        M2C_FIELD(arg1, f32 *, 4) = __fsel(temp_f2, temp_f6, temp_f0);
         M2C_FIELD(arg1, f32 *, 0xC) = __fsel(temp_f2, temp_f0, temp_f6);
         return 3;
     case 9:
