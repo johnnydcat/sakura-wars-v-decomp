@@ -2657,18 +2657,14 @@ void fn_80306A30(u32 arg0) {
     extern s32 lbl_805704B4;
     extern s64 lbl_80570508;
     extern s32 lbl_80570514;
-    extern u32 lbl_8057050C;
     if (arg0 == 0x10) {
         fn_80309DF0(0x01234568, (void (*)(s32, s32))fn_80304B20);
     } else if (arg0 == 0x20) {
         fn_80309DF0(0x01234569, (void (*)(s32, s32))fn_80304B20);
     } else if (arg0 & 1) {
         u8 *alarm;
-        u64 time;
         alarm = lbl_804E5E20;
-        time = __OSGetSystemTime();
-        lbl_8057050C = (u32)time;
-        ((u32 *)&lbl_80570508)[0] = (u32)(time >> 32);
+        lbl_80570508 = __OSGetSystemTime();
         lbl_80570514 = 0;
         lbl_805704B4 = 0;
         OSCreateAlarm(alarm);
@@ -8253,11 +8249,12 @@ void GXSetCPUFifo(void *arg0) {
 
 #pragma push
 #pragma opt_pointer_analysis off
+#pragma opt_common_subs off
 void GXSetGPFifo(void *arg0) {
  s32 OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(s32);
  s32 fn_803119E0(void);
-   GXFifoInfo *fifo;
+   struct {GXFifoInfo *p;} fifo;
   extern GXDataPointer __GXData;
   void *gx;
  s32 enabled=OSDisableInterrupts();
@@ -8265,6 +8262,7 @@ void GXSetGPFifo(void *arg0) {
  void *data;
  u16 *cp;
  u32 count,end,write,read,low,high,size,base;
+ struct {u32 value;} flags;
  gx=__GXData;
 
 
@@ -8282,9 +8280,9 @@ void GXSetGPFifo(void *arg0) {
  lbl_804E6A60[0x21]=0; lbl_804E6A60[0x22]=0;
  OSRestoreInterrupts(enabled); return;
  }
- fifo=(GXFifoInfo*)lbl_804E6A60;
- fifo->flags=((GXFifoInfo*)arg0)->flags;
- base=((GXFifoInfo*)arg0)->base;
+ fifo.p=(GXFifoInfo*)lbl_804E6A60;
+ flags.value=((GXFifoInfo*)arg0)->flags;
+ fifo.p->flags=flags.value;
  end=((GXFifoInfo*)arg0)->end;
  size=((GXFifoInfo*)arg0)->size;
  high=((GXFifoInfo*)arg0)->high;
@@ -8292,17 +8290,18 @@ void GXSetGPFifo(void *arg0) {
  read=((GXFifoInfo*)arg0)->read;
  write=((GXFifoInfo*)arg0)->write;
  count=((GXFifoInfo*)arg0)->count;
- fifo->end=end;
- fifo->size=size;
- fifo->high=high;
- fifo->low=low;
- fifo->read=read;
- fifo->write=write;
- fifo->count=count;
- lbl_805705E9=1; lbl_804E6A60[0x22]=1;
- fifo->base=base;
+ base=((GXFifoInfo*)arg0)->base;
+ fifo.p->end=end;
  cp=__cpReg;
- M2C_FIELD(cp,volatile u16*,0x20)=((GXFifoInfo*)lbl_804E6A60)->base;
+ fifo.p->size=size;
+ fifo.p->high=high;
+ fifo.p->low=low;
+ fifo.p->read=read;
+ fifo.p->write=write;
+ fifo.p->count=count;
+ lbl_805705E9=1; lbl_804E6A60[0x22]=1;
+ fifo.p->base=base;
+ M2C_FIELD(cp,volatile u16*,0x20)=base;
  cp=__cpReg;
  M2C_FIELD(cp,volatile u16*,0x24)=((GXFifoInfo*)lbl_804E6A60)->end;
  cp=__cpReg;
@@ -10640,7 +10639,7 @@ void __GXSetTmemConfig(u32 config) {
     }
 }
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
 void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
     extern GXDataPointer __GXData;
     void *gx;
@@ -10662,7 +10661,7 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
-#pragma opt_lifetimes reset
+#pragma opt_lifetimes off
 #pragma opt_lifetimes off
 void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2) {
     extern GXDataPointer __GXData;
@@ -10983,6 +10982,7 @@ void fn_80316170(s32 arg0, u32 *arg1) {
 
 #pragma push
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_803161D0(s32 arg0, u32 *arg1) {
     extern GXDataPointer const __GXDataC;
     u32 w0 = arg1[0];
@@ -11486,6 +11486,8 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+#pragma push
+#pragma scheduling 750
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern GXDataPointer __GXData;
     u32 reg = 0;
@@ -11866,7 +11868,7 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 void fn_80317280(s32 arg0, s32 arg1) {
- extern GXDataPointer __GXData;
+ extern void *__GXData;
  u32 reg=0;
  struct GXRef { void *p; } gx;
  reg=__rlwimi(reg,arg0+0x156,31,22,31);
