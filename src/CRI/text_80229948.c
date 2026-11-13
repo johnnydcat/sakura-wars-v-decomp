@@ -11109,14 +11109,16 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
-    W8023ED88 *p;
+    volatile W8023ED88 t;
+    u8 *p;
 
-    p = (W8023ED88 *)lbl_804552B8;
-    TouchW8023ED88((volatile W8023ED88 *)p);
+    t = *(volatile W8023ED88 *) lbl_804552B8;
+    *(volatile W8023ED88 *) lbl_804552B8 = t;
     memset(lbl_80456278, 0, 0x100);
+    p = lbl_804552B8;
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
-    memset((u8 *)p + 0xC, 0, 0xC);
+    memset(p + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
 #pragma pop
@@ -15208,7 +15210,7 @@ extern const char *const lbl_803CE2DC;
 extern u8 lbl_80461350[];
 const char *version = lbl_803CE2DC;
 if (lbl_80461348 == 0) memset(lbl_80461350,0,0xE40);
-lbl_80461348++;
+lbl_80461348 = lbl_80461348 + 1;
 }
 #pragma pop
 void fn_802475DC(void) {
@@ -39629,11 +39631,13 @@ s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
         return 0;
     }
     func = M2C_FIELD(arg0, s32 (**)(s32, s32 *, s32 *), 0x1074);
-    if (func == NULL) {
-        *arg1 = -2;
-        *arg2 = 1;
-        return 0;
+    if (func != NULL) {
+        goto docall;
     }
+    *arg1 = -2;
+    *arg2 = 1;
+    return 0;
+docall:
     return func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
 }
 #pragma pop
