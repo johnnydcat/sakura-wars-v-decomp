@@ -1695,11 +1695,9 @@ reset:
         {s32 result=-1;fn_8009429C(arg0,&result);}
         break;
     case 0:
-        if ((M2C_FIELD(arg0,u32*,4)&0x40000000)==0)goto opening;
-        goto reset;
-opening:
+        if (M2C_FIELD(arg0,u32*,4)&0x40000000)goto reset;
         {
-            M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
+            M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, volatile u32 *, 4) | 0x8000;
             { s32 textId0,enabled0; enabled0=0; textId0=0;
             fn_80096DC8(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), void **, 0x38), s32 *, 4), 2, &textId0, &enabled0); }
             fn_8000CD34(4, 0, 0);
@@ -1822,7 +1820,7 @@ while (!fn_802027D4(arg0, M2C_FIELD(arg0, s32 *, 0x1174))) M2C_FIELD(arg0, s32 *
 
         if(Menu_Repeat(arg0,0x10000000) && (M2C_FIELD(arg0,s32*,0x1138)!=M2C_FIELD(arg0,s32*,0x1150)||0.0f!=M2C_FIELD(arg0,f32*,0x113c))){
             if(!(M2C_FIELD(arg0,u32*,4)&0x4000)){
-                M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,u32*,4)&~0x2000)|0x4000;
+                M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,volatile u32*,4)&~0x2000)|0x4000;
                 fn_80203208(arg0,(u8*)arg0+0x16c);
                 { s32 textId,enabled; enabled=1; textId=0x14; fn_80096DC8(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x98),void**,0x38),s32*,0x24),2,&textId,&enabled); }
 { s32 textId,enabled; enabled=1; textId=0x19; fn_80096DC8(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x98),void**,0x38),s32*,0x28),2,&textId,&enabled); }
@@ -1832,7 +1830,7 @@ while (!fn_802027D4(arg0, M2C_FIELD(arg0, s32 *, 0x1174))) M2C_FIELD(arg0, s32 *
             }
         }else if(Menu_Repeat(arg0,0x20000000) && (M2C_FIELD(arg0,s32*,0x1138)!=M2C_FIELD(arg0,s32*,0x1154)||0.0f!=M2C_FIELD(arg0,f32*,0x113c))){
             if(!(M2C_FIELD(arg0,u32*,4)&0x2000)){
-                M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,u32*,4)&~0x4000)|0x2000;
+                M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,volatile u32*,4)&~0x4000)|0x2000;
                 fn_80203208(arg0,(u8*)arg0+0x16c);
                 { s32 textId,enabled; enabled=1; textId=0x14; fn_80096DC8(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x98),void**,0x38),s32*,0x24),2,&textId,&enabled); }
 { s32 textId,enabled; enabled=1; textId=0x19; fn_80096DC8(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x98),void**,0x38),s32*,0x28),2,&textId,&enabled); }
