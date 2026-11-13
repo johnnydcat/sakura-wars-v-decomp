@@ -14,7 +14,6 @@ static u8 lbl_8040B4A4[12] = {1};
 static u32 lbl_8040B4B0[3] = {1};
 static u32 lbl_8040B4BC[3] = {1};
 static u32 lbl_8040B4C8[3] = {1};
-
 #pragma optimization_level 2
 #pragma optimization_level 2
 #pragma use_lmw_stmw on
