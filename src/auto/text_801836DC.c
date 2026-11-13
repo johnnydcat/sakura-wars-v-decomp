@@ -8264,8 +8264,8 @@ c4:
     }
     M2C_FIELD(arg0, s32 *, 0x60)++;
 c5:
-    r = lbl_80573420;
     flg = M2C_FIELD(arg0, u32 *, 4);
+    r = lbl_80573420;
     M2C_FIELD(arg0, s32 *, 0x60) = 5;
     M2C_FIELD(arg0, u32 *, 4) = (flg & 0x7FFFFFFF) | 0x20000000;
     M2C_FIELD(arg0, f32 *, 0x70) = r;
@@ -8425,11 +8425,11 @@ c6:
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 3;
     if (cond) goto count;
     a = M2C_FIELD(arg0, void **, 0x4C);
-    k = 0;
+    flag = 0;
     if (fn_801CC084(M2C_FIELD(a, s32 *, 0x94)) == 1 || fn_801CC084(M2C_FIELD(a, s32 *, 0x94)) == 2) {
-        k = 1;
+        flag = 1;
     }
-    if (k != 0) goto count;
+    if (flag != 0) goto count;
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 4;
     if (!cond) goto done6;
 count:
@@ -16634,6 +16634,7 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
 
     BOOL ordinary;
     void *command,*handle;
+    s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r31;
     s16 temp_r3_10;
@@ -16693,7 +16694,6 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     void *var_r3_8;
     void *var_r3_9;
     void *var_r5;
-    s32 temp_r0;
 
     fn_800177E8(arg0,arg1);
     fn_8019A248((s32)(u8*)arg0 + 0x34, arg2);
@@ -16795,8 +16795,8 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
         var_r0 = (void **)(M2C_FIELD(temp_r4_2,s32*,temp_r3*4));
     }
     M2C_FIELD(arg0,void**,0x238) = var_r0;
-    temp_r3_2 = (u32)(M2C_FIELD(arg4,s32*,0x10));
-    temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44));
+    temp_r3_2 = M2C_FIELD(arg4,u32*,0x10);
+    temp_r4_3 = M2C_FIELD(temp_r30,s32*,0x44);
     if ((temp_r4_3 == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
         var_r0_2 = (s32)(0);
     } else {
@@ -21032,6 +21032,8 @@ static inline void SyncFromSrcAC8C0(void *arg0) {
 }
 
 #pragma push
+#pragma scheduling 604
+#pragma opt_lifetimes off
 void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     extern u8 lbl_80406808[];
     extern f32 lbl_80573600;
