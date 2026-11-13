@@ -14384,7 +14384,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb->fn(((HookCallback *)lbl_80460E50)->arg);
+        cb->fn(lbl_80460E50[1]);
     }
 #pragma pop
 }
@@ -15229,17 +15229,18 @@ void fn_80247580(void) {
 #pragma sbss_threshold 0
 #pragma sdata2_threshold 0
 #pragma push
-#pragma optimization_level 1
+#pragma optimization_level 2
 #pragma peephole on
 #pragma opt_common_subs on
 void fn_80247584(void) {
-M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-extern s32 lbl_80461348;
-extern const char *const volatile lbl_803CE2DC;
-extern u8 lbl_80461350[];
-const char *version = lbl_803CE2DC;
-if (lbl_80461348 == 0) memset(lbl_80461350,0,0xE40);
-lbl_80461348 = lbl_80461348 + 1;
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_80461348;
+    extern const char *const volatile lbl_803CE2DC;
+    extern u8 lbl_80461350[];
+    const char *version = lbl_803CE2DC;
+
+    if (lbl_80461348 == 0) memset(lbl_80461350, 0, 0xE40);
+    lbl_80461348++;
 }
 #pragma pop
 #pragma pop
@@ -17470,12 +17471,11 @@ void fn_8024B788(s32 arg0) {
     void fn_8024B7D4(void);
     void fn_8024B954(void *, void *, void *);
     extern u8 lbl_8046D908[3][0x400];
-    s32 off = 0;
 
     M2C_FIELD(lbl_8046D908, s32 *, 0xC48) = arg0;
     M2C_FIELD(lbl_8046D908, s32 *, 0xC4C) = arg0 + 0x1000;
     M2C_FIELD(lbl_8046D908, s32 *, 0xC50) = arg0 + 0x2000;
-    fn_8024B954(lbl_8046D908[0] + off, lbl_8046D908[1], lbl_8046D908[2]);
+    fn_8024B954(lbl_8046D908[0], lbl_8046D908[1], lbl_8046D908[2]);
     fn_8024B7D4();
 }
 #pragma pop
@@ -26850,8 +26850,7 @@ M2C_FIELD(arg0,s32*,0xCDC)++;
 }
 }
 #pragma pop
-#pragma push
-#pragma scheduling 7400
+#pragma opt_strength_reduction off
 void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     s32 off;
     s32 n;
@@ -26894,7 +26893,6 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
         d += off;
         Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
     }
-    { u64 a,b;
     off = arg0[1];
     n = M2C_FIELD(arg2, s16 *, 0xE) / 8;
     if (!(off & 0x1F)) {
@@ -26912,7 +26910,6 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
         C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT()
         C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW()
     }
-    }
 #undef Y_ROW_Z
 #undef Y_ROW
 #undef Y_NEXT
@@ -26920,7 +26917,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
 #undef C_ROW
 #undef C_NEXT
 }
-#pragma pop
+#pragma opt_strength_reduction reset
 
 #pragma global_optimizer reset
 #pragma push
@@ -40901,7 +40898,7 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=arg1->a;
  memset((u8*)arg0+0x18,0,0xF0);M2C_FIELD(arg0,s32*,0x14)=0;M2C_FIELD(arg0,s32*,0x1AC)++;M2C_FIELD(arg0,s32*,0x1B0)++;
  }else{
- index=M2C_FIELD(arg0,s32*,0x14);count=M2C_FIELD(arg0,s32*,0x10);((s32*)arg0)[6+index%count]=(s32)delta.value;
+ index=M2C_FIELD(arg0,s32*,0x14);((s32*)arg0)[6+index%M2C_FIELD(arg0,s32*,0x10)]=(s32)delta.value;
  M2C_FIELD(arg0,s32*,0x14)=index+1;
  sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
  mean=sum/M2C_FIELD(arg0,s32*,0x10);M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
