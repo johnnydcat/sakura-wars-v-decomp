@@ -1785,12 +1785,14 @@ void fn_802DB35C(u8 *arg0) {
     extern u8 lbl_804D8B74[];
     void fn_802D8E14(void*,void*);
     u8 event[12];
+    void (*cb)(s32, void *);
 
     if (arg0[0] == 0) {
         fn_802D8E14(event, arg0 + 3);
         event[6] = 2;
         event[8] = arg0[2];
-        M2C_FIELD(lbl_804D8B74, void (**)(s32, void *), 0x50)(7, event);
+        cb = M2C_FIELD(lbl_804D8B74, void (**)(s32, void *), 0x50);
+        cb(7, event);
     }
 }
 #pragma pop
@@ -3133,7 +3135,7 @@ void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset
 #pragma scheduling reset
 #pragma pop
 #pragma global_optimizer off
-#pragma peephole off
+#pragma opt_common_subs on
 void fn_802DE320(s16 arg0) {
 #pragma opt_propagation off
 #pragma opt_store_scheduling off
@@ -3153,7 +3155,7 @@ void fn_802DE320(s16 arg0) {
 #pragma opt_propagation reset
 #pragma pop
 }
-#pragma peephole reset
+#pragma opt_common_subs reset
 #pragma push
 #pragma opt_lifetimes off
 void fn_802DE38C(void) {
@@ -9156,7 +9158,7 @@ fn_802E96E8(p);
 #pragma scheduling 604
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling 604
+#pragma scheduling 860
 s32 fn_802ECD38(u8 b) {
     void *fn_802D5BC0(s32); void fn_802E96E8(void *);
     BteCommandHeader *p = fn_802D5BC0(2);
