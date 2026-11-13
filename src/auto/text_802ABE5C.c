@@ -1,6 +1,5 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
-typedef struct AudioMixWorkE2F0 { f32 v[6]; f32 y,x; struct { s32 type; u8 a,b; } mode; f32 sendOut[4],send[4]; } AudioMixWorkE2F0;
 
 
 typedef struct InterruptState802ACF70 { s32 level; } InterruptState802ACF70;
@@ -1719,7 +1718,7 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     f32 a0, a1, a2, a3;
     f32 L, R, center, front;
     f32 l0, r0, l1, r1, l2, r2;
-    f32 sub, t;
+    f32 sub, t, rear;
     f32 gain, g0, g1, g2, g3;
     u32 flags;
     s32 i;
@@ -1774,7 +1773,7 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
             R = fn_802AF8D0(&mode, -pan);
         }
         front = fn_802AF9B0((s32 *) &mode, t);
-        t = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - t);
+        rear = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - t);
     } else {
         t = lbl_80575184;
         if (M2C_FIELD(arg0, s32 *, 0x8C) == 2) {
@@ -1795,7 +1794,7 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
         L = fn_802AF8D0(&mode, x);
         R = fn_802AF8D0(&mode, -x);
         front = fn_802AF9B0((s32 *) &mode, y);
-        t = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - y);
+        rear = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - y);
     }
     subValue[0] = fn_802AF870(lbl_805751AC);
     center = lbl_80575190 * (L + R);
@@ -1813,15 +1812,15 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
         v[1] = v[2] = a3 * center; v[0] = lbl_80575184;
         break;
     case 1:
-        l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (subValue[0] * t);
-        l1 = a1 * (L * front); r1 = a1 * (R * front); v[4] = a1 * (subValue[0] * t);
-        l2 = a2 * (L * front); r2 = a2 * (R * front); v[3] = a2 * (subValue[0] * t);
-        v[2] = a3 * (L * front); v[1] = a3 * (R * front); v[0] = a3 * (subValue[0] * t);
+        l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (rear * subValue[0]);
+        l1 = a1 * (L * front); r1 = a1 * (R * front); v[4] = a1 * (rear * subValue[0]);
+        l2 = a2 * (L * front); r2 = a2 * (R * front); v[3] = a2 * (rear * subValue[0]);
+        v[2] = a3 * (L * front); v[1] = a3 * (R * front); v[0] = a3 * (rear * subValue[0]);
         break;
     case 2:
-        l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (L * t); v[2] = a0 * (R * t);
-        l1 = a1 * (L * front); r1 = a1 * (R * front); v[4] = a1 * (L * t); v[1] = a1 * (R * t);
-        l2 = a2 * (L * front); r2 = a2 * (R * front); v[3] = a2 * (L * t); v[0] = a2 * (R * t);
+        l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (L * rear); v[2] = a0 * (R * rear);
+        l1 = a1 * (L * front); r1 = a1 * (R * front); v[4] = a1 * (L * rear); v[1] = a1 * (R * rear);
+        l2 = a2 * (L * front); r2 = a2 * (R * front); v[3] = a2 * (L * rear); v[0] = a2 * (R * rear);
         break;
     }
     for (i = 0; i < 4; i++) {
