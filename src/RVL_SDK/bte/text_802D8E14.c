@@ -3091,55 +3091,6 @@ void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 
 #pragma scheduling reset
 
 #pragma global_optimizer off
-#pragma dont_inline off
-static inline u16 BteBuildEventDE3E0(s32 id, void *data, u8 *buf) {
-    extern s8 lbl_80570448;
-    extern char lbl_8041B0D0[];
-    void fn_802D8E14(void *, void *);
-    void fn_802D87A0(void *, const void *, u32);
-    u16 evt;
-
-    switch (id) {
-    case 0x1700:
-        evt = 2;
-        fn_802D8E14(buf, (u8 *)data + 8);
-        buf[6] = 9;
-        buf[7] = 0xFF;
-        break;
-    case 0x170A:
-        evt = M2C_FIELD(data, u16 *, 0x10);
-        if (evt == 0xB) {
-            fn_802D8E14(buf, (u8 *)data + 8);
-            buf[6] = 9;
-            buf[7] = 0xFF;
-        } else {
-            buf[6] = 0xD;
-            buf[7] = M2C_FIELD(data, u16 *, 6);
-        }
-        break;
-    case 0x1708:
-        evt = M2C_FIELD(data, u8 *, 8);
-        if (evt == 7 || evt == 5 || evt == 9) {
-            buf[0] = 0xD;
-            buf[1] = M2C_FIELD(data, u16 *, 6);
-        } else if (evt != 10 && evt != 1) {
-            buf[1] = M2C_FIELD(data, u16 *, 6);
-            buf[0] = 0xD;
-        }
-        break;
-    case 0x1701:
-        buf[0] = 0xD;
-        evt = 3;
-        buf[1] = M2C_FIELD(data, u16 *, 6);
-        break;
-    default:
-        if ((u8)lbl_80570448 >= 1U) fn_802D87A0((void *)0x500, lbl_8041B0D0, M2C_FIELD(data, u16 *, 6));
-        evt = 0;
-        break;
-    }
-    return evt;
-}
-
 void fn_802DE3E0(void *arg0, s32 arg1, void *arg2) {
     extern char lbl_8041B0D0[];
     extern u8 lbl_804D8CA8[];
