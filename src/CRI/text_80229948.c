@@ -9568,7 +9568,7 @@ M2C_UNK fn_8023A534(s32 arg0) {
     return memset((void *) arg0, 0, 0x1014);
 }
 
-#pragma optimization_level 3
+#pragma optimization_level 4
 void fn_8023A540(void) {
     void fn_8023AD04(s32 *, s32 *);
     void fn_8023B088(s32 *, s32 *);
@@ -9596,7 +9596,6 @@ void fn_8023A540(void) {
     }
     lbl_80454C08[0] += 1;
 }
-#pragma optimization_level reset
 void fn_8023A5EC(void) {
     void fn_8023BFC4();
     extern s32 lbl_80454C08[];
@@ -10315,6 +10314,11 @@ void fn_8023C20C(s32 arg0) {
     }
 }
 #pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CriSetReady349(void *h, u8 v) { M2C_FIELD(h, u8 *, 0x349) = v; }
+#pragma pop
+#pragma push
 #pragma scheduling 604
 s32 fn_8023C3CC(s32 arg0) {
  s32 fn_8023B5D8(void *);
@@ -10333,8 +10337,13 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- self[0x349]=1, M2C_FIELD(self,s32 *,0x34C)=0;
- return 0;
+ {
+  u8 ready = 1;
+  s32 state = 0;
+  self[0x349] = ready;
+  M2C_FIELD(self,s32*,0x34C) = state;
+  return 0;
+ }
 }
 #pragma pop
 
