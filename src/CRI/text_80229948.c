@@ -16174,24 +16174,24 @@ void fn_8024935C(void) {
     M2C_UNK OSDisableScheduler(void);
     M2C_UNK OSEnableScheduler(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    struct { s32 *p; } thread;
-    register s32 *p;
-    struct { u8 *p; } stack;
+    s32 *thread;
+    s32 *p;
+    u8 *stack;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
-    thread.p = p + 4;
-    stack.p = (u8 *)(p + 0x27E);
-    fn_80353A10(p + 0x1E, fn_80249158, 0, stack.p + 0x1000, 0x1000, thread.p[1], 1);
-    stack.p = (u8 *)(p + 0x744);
-    fn_80353A10(p + 0x67E, fn_80249188, 0, stack.p + 0x2000, 0x2000, thread.p[3], 1);
-    stack.p = (u8 *)(p + 0x100A);
-    fn_80353A10(p + 0xF44, fn_80249230, 0, stack.p + 0x2000, 0x2000, thread.p[4], 1);
-    stack.p = (u8 *)(p + 0x180A);
-    fn_80353A10(p + 0xE6, fn_80249288, 0, stack.p + 0x2000, 0x2000, thread.p[6], 1);
+    thread = p + 4;
+    stack = (u8 *)(p + 0x27E);
+    fn_80353A10(p + 0x1E, fn_80249158, 0, stack + 0x1000, 0x1000, thread[1], 1);
+    stack = (u8 *)(p + 0x744);
+    fn_80353A10(p + 0x67E, fn_80249188, 0, stack + 0x2000, 0x2000, thread[3], 1);
+    stack = (u8 *)(p + 0x100A);
+    fn_80353A10(p + 0xF44, fn_80249230, 0, stack + 0x2000, 0x2000, thread[4], 1);
+    stack = (u8 *)(p + 0x180A);
+    fn_80353A10(p + 0xE6, fn_80249288, 0, stack + 0x2000, 0x2000, thread[6], 1);
     lbl_8046A1C0[0] = fn_80353450();
-    if (thread.p[5] != 0x10) {
+    if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
         OSDisableScheduler();
         p[0x70 / 4] = 1;
@@ -21300,7 +21300,6 @@ fn_8024E658((s32)(lbl_803D0998+0x437));
 if(*arg1<0) { *arg1=0; *arg2=1; }
 }
 }
-#pragma opt_propagation reset
 #pragma pop
 
 #pragma push
