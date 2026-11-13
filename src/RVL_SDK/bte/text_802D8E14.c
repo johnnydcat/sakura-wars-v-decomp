@@ -17751,7 +17751,6 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),attr);
 }
  #pragma opt_propagation reset
  #pragma scheduling reset
- #pragma opt_common_subs reset
 
 #pragma global_optimizer reset
 ConnEntry *fn_80301CC4(u32 arg0) {
