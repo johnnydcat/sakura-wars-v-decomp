@@ -1,5 +1,6 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
+void fn_80325CD0(const u64 *, const void *, s32 *);
 #pragma push
 #pragma dont_inline off
 static inline void Position2f32_80325630(f32 x, f32 y) { *(volatile f32 *)0xCC008000=x; *(volatile f32 *)0xCC008000=y; }
@@ -2453,7 +2454,7 @@ void fn_80345F70(void*,void*,void*);
 void fn_80346300(void*,void*,f32,f32,f32);
 f32 m2[12], m1[12], rot[12];
 Pair32 scale;
-f32 alpha, a = 0.0f;
+f32 alpha, a, opacity, inherited;
 s32 changed, saved;
 void *node;
 u8 flags = M2C_FIELD(arg0,u8*,0xCF);
@@ -2476,7 +2477,7 @@ else if ((M2C_FIELD(arg1,u8*,0x50)>>7)&1) {
 M2C_FIELD(arg0,MatrixWords8032*,0x84)=M2C_FIELD(arg0,MatrixWords8032*,0x54);
 } else fn_80345F70((u8*)arg1+4,(u8*)arg0+0x54,(u8*)arg0+0x84);
 if (((M2C_FIELD(arg1,u8*,0x50)>>6)&1) && M2C_FIELD(arg0,s32*,0xC))
-M2C_FIELD(arg0,u8*,0xCE)=(s32)(M2C_FIELD(arg1,f32*,0x4C)*(f32)M2C_FIELD(arg0,u8*,0xCD));
+{ opacity=(f32)M2C_FIELD(arg0,u8*,0xCD); inherited=M2C_FIELD(arg1,f32*,0x4C); M2C_FIELD(arg0,u8*,0xCE)=(s32)(opacity*inherited); }
 else M2C_FIELD(arg0,u8*,0xCE)=M2C_FIELD(arg0,u8*,0xCD);
 changed=0;
 alpha=M2C_FIELD(arg1,f32*,0x4C);
@@ -2501,6 +2502,7 @@ M2C_FIELD(arg1,f32*,0x4C)=alpha;
 }
 #pragma cplusplus on
 }
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
