@@ -1378,7 +1378,7 @@ void fn_802DA30C(void *arg0){
  fn_802D92DC((s32)(timer),0,3000);
  }
 }
-#pragma opt_store_scheduling on
+#pragma scheduling reset
 #pragma pop
 #pragma pop
 void fn_802DA394(void){
