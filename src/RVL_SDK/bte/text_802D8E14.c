@@ -8861,27 +8861,16 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
 #pragma optimization_level reset
 #pragma scheduling reset
 #pragma optimization_level reset
-#pragma push
-#pragma opt_common_subs off
-#pragma push
-#pragma dont_inline off
 #pragma scheduling 604
 #pragma opt_lifetimes on
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 k1,k0; u16 off; u8 k2; u16 len;
  if(p==NULL && (p=fn_802D5BC0(2))==NULL) return 0;
- len=5; off=0;
- M2C_FIELD(p,s16*,2)=len;
- k0=4; k1=8; k2=2;
- M2C_FIELD(p,s16*,4)=off;
- p->data[0]=k0; p->data[1]=k1; p->data[2]=k2; p->data[3]=a; p->data[4]=a>>8;
+ p->len=5;
+ p->offset=0;
+ p->data[0]=4; p->data[1]=8; p->data[2]=2; p->data[3]=a; p->data[4]=a>>8;
  fn_802E96E8(p);return 1;
 }
-#pragma pop
-#pragma pop
-#pragma scheduling 604
-#pragma opt_lifetimes on
 
 #pragma scheduling on
 #pragma global_optimizer on
