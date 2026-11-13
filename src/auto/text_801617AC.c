@@ -10,11 +10,6 @@ static TagEntry lbl_80403020[6] = {{{1}}};
 static TagEntry lbl_804030C8[4] = {{{1}}};
 static TagEntry lbl_80403138[2] = {{{1}}};
 
-static inline s32 SwapTagEnd(s32 tag) {
-    s32 v = tag;
-    return __lwbrx(&v, 0);
-}
-
 static inline s32 SwapTag(s32 tag) {
     s32 v = tag;
     return __lwbrx(&v, 0);
@@ -66,7 +61,7 @@ lbl_80402F08_t[4].tag=SwapTag(0x534C4846);
 lbl_80402F08_t[5].tag=SwapTag(0x534C4852);
 lbl_80402F08_t[6].tag=SwapTag(0x534C4855);
 lbl_80402F08_t[7].tag=SwapTag(0x534C484f);
-lbl_80402F08_t[8].tag=SwapTag(0x534C4850);
+lbl_80402F08_t[8].tag=SwapTagEnd(0x534C4850);
 lbl_80403020[0].tag=SwapTag(0x534C4848);
 lbl_80403020[1].tag=SwapTag(0x534C4849);
 lbl_80403020[2].tag=SwapTag(0x534C484a);
