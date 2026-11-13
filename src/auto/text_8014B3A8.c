@@ -1377,7 +1377,7 @@ static inline Rec8014 *findRec8014(RecTable8014 *tbl, s32 key) {
     return 0;
 }
 static inline Rec8014 *findRecOwner8014(void *owner, s32 key) {
-    RecTable8014 *tbl = (RecTable8014 *)M2C_FIELD(owner, void **, 0x50);
+    RecTable8014 *tbl = *(RecTable8014 *volatile *)((u8 *)owner + 0x50);
     u32 i;
     for (i = 0; i < tbl->num; i++) {
         if (tbl->recs[i].key == key) {
@@ -2828,11 +2828,11 @@ extern "C" s32 fn_80150234(void *arg0) {
     s32 mode;
     long next;
     s32 idx;
+    void *target;
     s32 count;
     Rec8014 *r2;
     register void *obj;
     Rec8014 *rec;
-    register void *target;
 
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         var_r0 = 0;
@@ -2946,10 +2946,16 @@ extern "C" s32 fn_80150234(void *arg0) {
     cur = M2C_FIELD(lbl_8056FF68, u32 *, 0x8);
     rec = findRecOwner8014(lbl_8056FFBC, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
     count = rec->count;
-    r2 = findRecOwner8014(lbl_8056FFBC, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
-    n = r2 != NULL ? r2->count : 0;
-    r2 = findRecOwner8014(lbl_8056FFBC, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
-    list = r2 != NULL ? (u32 *)r2->pad[0] : (u32 *)NULL;
+    {
+        RecTable8014 *tbl = (RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+        r2 = findRec8014(tbl, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
+        n = r2 != NULL ? r2->count : 0;
+    }
+    {
+        RecTable8014 *tbl = (RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+        r2 = findRec8014(tbl, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
+        list = r2 != NULL ? (u32 *)r2->pad[0] : (u32 *)NULL;
+    }
     idx = findIndexU32(list, n, cur);
     if ((u32)count <= 1 || idx < 0) {
         fn_801A1818(4, 0, 1, -1, lbl_80572F68);
