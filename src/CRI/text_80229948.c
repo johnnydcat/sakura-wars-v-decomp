@@ -10324,7 +10324,6 @@ s32 fn_8023C3CC(s32 arg0) {
  void fn_8023C960(void *,void *,void *,void *,void *);
  u8 *self=(u8 *)arg0;
  s32 status;
- s32 ready;
  if(!M2C_FIELD(self,void **,0x350)) return -1;
  status=fn_8023B5D8(M2C_FIELD(self,void **,0x350));
  if(status==-1) return -1;
@@ -10334,10 +10333,9 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- ready = 1;
- self[0x349]=ready;
- M2C_FIELD(self,s32 *,0x34C)=ready-1;
- return ready - 1;
+ self[0x349]=1;
+ M2C_FIELD(self,s32 *,0x34C)=0;
+ return 0;
 }
 #pragma pop
 
@@ -43085,9 +43083,8 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
 }
 
 #pragma opt_strength_reduction reset
-#pragma push
-#pragma global_optimizer off
-#pragma opt_propagation off
+#pragma global_optimizer reset
+#pragma opt_propagation reset
 void fn_8028678C(s32 arg0) {
 extern volatile s32 lbl_8048A028[];
 extern const s8 lbl_803D2208[];
@@ -43097,11 +43094,10 @@ if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
 s[0]++;
 if(s[0]<=1 || s[1]!=arg0){
 s[1]=arg0;
-if(arg0==-1){ *inline_timer_time(s)=1; }
-else { *inline_timer_time(s)=(u64)(*(u32 *)0x800000F8>>2); }
+if(arg0==-1){ *(u64 *)(s+2)=1; }
+else { *(u64 *)(s+2)=(u64)(*(u32 *)0x800000F8>>2); }
 }
 }
-#pragma pop
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
 
@@ -47667,28 +47663,37 @@ return dst;
 #pragma pop
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_propagation off
 #pragma scheduling 602
 void *fn_80290E2C(s32 arg0) {
     M2C_UNK memcpy(void *, const void *, u32);
     s32 *offset = lbl_80415778;
     u8 *dst = lbl_8048AA20;
     s32 begin;
-    s32 first = lbl_80415778[0];
+    u8 *src;
     s32 size;
-    s32 end = offset[1];
-
-    lbl_80570114 = (u8 *) arg0;
-    size = end - first;
-    memcpy(dst, (void *)(first + arg0), size);
+    s32 end;
+    s32 first;
+    struct Source {u8 *p;} input;
+    input = *(struct Source *)&arg0;
+    lbl_80570114 = input.p;
+    first = lbl_80415778[0];
+    end = offset[1];
+    size = end;
+    size -= first;
+    memcpy(dst, input.p + first, size);
     begin = offset[1];
-    memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
+    src = lbl_80570114 + begin;
+    memcpy(dst + 1, src, offset[2] - begin);
     begin = offset[2];
-    memcpy(dst + 4, lbl_80570114 + begin, offset[3] - begin);
+    src = lbl_80570114 + begin;
+    memcpy(dst + 4, src, offset[3] - begin);
     begin = offset[3];
-    memcpy(dst + 8, lbl_80570114 + begin, offset[4] - begin);
+    src = lbl_80570114 + begin;
+    memcpy(dst + 8, src, offset[4] - begin);
     begin = offset[4];
-    memcpy(dst + 0xA, lbl_80570114 + begin, offset[5] - begin);
+    src = lbl_80570114 + begin;
+    memcpy(dst + 0xA, src, offset[5] - begin);
     return dst;
 }
 #pragma pop
