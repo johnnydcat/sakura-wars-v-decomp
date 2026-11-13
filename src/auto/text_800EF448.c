@@ -45928,8 +45928,8 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     swap = 0;
     adx = (s16)__abs((s32)x2 - (s32)x1);
     ady = (s16)__abs((s32)y2 - (s32)y1);
+    count = adx;
     if (adx >= ady) {
-        count = adx;
         if (x1 > x2) swap = 1;
     } else {
         count = ady;
@@ -46159,6 +46159,10 @@ static inline void InitTail80144264(s32 *t) {
     t[3] = 0;
     t[4] = 0;
     t[0] = 0;
+}
+
+static inline s32 *TailAddr80144264(s32 *p) {
+    return (s32 *) ((u8 *) p + 0x186A54);
 }
 
 #pragma cplusplus on
@@ -48418,7 +48422,7 @@ u32 ids[4];s32 j;
 s32 *e; void *obj,*root,*manager;
 M2C_FIELD(self,s32*,0x19c)=fn_8019F8C0((s32)self+0x34);
 fn_8014BEA0(self);
-for(i=1;i<=9;++i){if(M2C_FIELD(&lbl_80401440[i],s32*,0)==M2C_FIELD(self,s32*,0x19c)){M2C_FIELD(self,s32*,0x198)=i;break;}}
+for(i=1;i<10;i++){if(M2C_FIELD(&lbl_80401440[i],s32*,0)==M2C_FIELD(self,s32*,0x19c)){M2C_FIELD(self,s32*,0x198)=i;break;}}
 if(M2C_FIELD(self,s32*,0x198)<0)M2C_FIELD(self,s32*,0x198)=0;
 e=(s32*)&lbl_80401440[M2C_FIELD(self,s32*,0x198)];
 manager=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x90):0;
