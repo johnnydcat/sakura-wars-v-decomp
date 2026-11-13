@@ -14053,6 +14053,7 @@ f32 fn_800233F0(s32 arg0) {
 #pragma scheduling 750
 #pragma push
 #pragma opt_propagation off
+#pragma scheduling reset
 extern "C" f32 fn_80023428(void) {
     extern u8 lbl_8056FDC0;
 
