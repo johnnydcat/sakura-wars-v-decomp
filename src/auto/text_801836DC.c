@@ -1,6 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+typedef struct ActorAAC28 { void *p; } ActorAAC28;
 typedef const f32 F32C801C;
 typedef struct VTable801C8D28 { u8 pad[0x60]; void (*call)(void *); } VTable801C8D28;
 static inline u32 SdbEntry801C0458(s32 idx) {
@@ -19981,10 +19982,10 @@ void fn_801AAC28(void *arg0) {
 s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
 void fn_801A9A14(void*,s32,s32);
+void *actor;
 u32 j;
 void *p;
 void *entry;
-void *actor;
 void *world=(u8*)lbl_8056FFBC+0x64;
 void **ref;
 u32 i;
@@ -21039,23 +21040,21 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     extern f32 lbl_80573600;
     void fn_801CAC58(void *);
     void fn_801CBE8C(void *);
-    s32 zero;
     s32 flagsB, flagsA;
     void *src;
 
     fn_801A3E10(arg0, (s32)arg1, (s32)arg2, arg3, arg4);
-    zero = 0;
     M2C_FIELD(arg0,void**,0x10)=lbl_80406808;
     src=M2C_FIELD(arg0,void**,0x240);
     M2C_FIELD(arg0,void**,0x34)=lbl_80406808+0x38;
-    M2C_FIELD(arg0,s32*,0x4CC)=zero;
+    M2C_FIELD(arg0,s32*,0x4CC)=0;
     flagsA=M2C_FIELD(arg0,s32*,0xA4)|0x02000000;
     M2C_FIELD(arg0,f32*,0x4D0)=lbl_80573600;
     flagsB=M2C_FIELD(arg0,s32*,0xB0)|0x40;
-    M2C_FIELD(arg0,s32*,0x4D4)=zero;
-    M2C_FIELD(arg0,s32*,0x4D8)=zero;
-    M2C_FIELD(arg0,s32*,0x4DC)=zero;
-    M2C_FIELD(arg0,s32*,0x4E0)=zero;
+    M2C_FIELD(arg0,s32*,0x4D4)=0;
+    M2C_FIELD(arg0,s32*,0x4D8)=0;
+    M2C_FIELD(arg0,s32*,0x4DC)=0;
+    M2C_FIELD(arg0,s32*,0x4E0)=0;
     M2C_FIELD(arg0,f32*,0x4E4)=M2C_FIELD(arg4,f32*,0x54);
     M2C_FIELD(arg0,f32*,0xBC)=M2C_FIELD(src,f32*,0x18);
     M2C_FIELD(arg0,f32*,0xC0)=M2C_FIELD(src,f32*,0x1C);
@@ -34552,7 +34551,13 @@ fn_801B7C8C((s32)actor);
 
 #pragma pop
 #pragma cplusplus on
-extern "C" s32 fn_801C9A28(void *actor, void *pointArg, void *dirArg) {
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+extern "C" s32 fn_801C9A28(void *actor, const void *pointArg, void *dirArg) {
 #pragma cplusplus off
 #pragma cplusplus off
 void fn_80174E00(void*,s32);M2C_UNK fn_80174E6C(void*,s32);void fn_80175364(void*,s32);void fn_8006063C(void*,void*);
@@ -34570,10 +34575,7 @@ M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
 id=M2C_FIELD(actor,s32*,0x90);M2C_FIELD(query,s16*,0x80)=id;id=(s16)id;if(M2C_FIELD(query,s16*,0x82)<0)M2C_FIELD(query,s16*,0x82)=id;
-sphere.center.x=((struct V4*)pointArg)->x;sphere.center.y=((struct V4*)pointArg)->y;
-radius=M2C_FIELD(actor,f32*,0x264);
-sphere.center.z=((struct V4*)pointArg)->z;sphere.center.w=((struct V4*)pointArg)->w;
-sphere.radius=radius;
+radius=M2C_FIELD(actor,f32*,0x264);V4_CopyFloats(&sphere.center,(struct V4*)pointArg);sphere.radius=radius;
 *(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=sphere.radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
