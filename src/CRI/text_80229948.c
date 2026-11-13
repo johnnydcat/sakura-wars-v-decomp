@@ -1175,11 +1175,6 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 #pragma cplusplus on
-static inline void HookCallback_InvokeRef(HookCallback &cb) {
-    cb.fn(cb.arg);
-}
-#pragma cplusplus reset
-#pragma cplusplus on
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
 }
@@ -14381,7 +14376,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(((HookCallback *)((u8 *)state + 0x18))->arg);
+        HookCallback_InvokeRef(state->callbacks[1]);
     }
 #pragma pop
 }
@@ -22404,9 +22399,9 @@ void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
 u8 *perm;
 u8 *work;
-s8 *ip;
-s8 *t1;
-s8 *t2;
+const s8 *ip;
+const s8 *t1;
+const s8 *t2;
 s32 off;
 struct { s32 n; } index;
 s32 j;
