@@ -8888,8 +8888,8 @@ void fn_801742D4(void);
 void fn_801742D8(void);
 void fn_801742DC(void *);
 void fn_801742EC(void *);
-static void unk80173F5C_clear(void *arg0);
-static void unk80173F5C_set(void *arg0);
+static void fn_80174094(void *arg0);
+static void fn_80174130(void *arg0);
 #pragma optimization_level 3
 void fn_80173F5C(void *arg0, u32 arg1) {
 #pragma dont_inline on
@@ -8923,8 +8923,8 @@ void fn_80174D80(void);
 void fn_80174CE8(void *);
 void *mgr, *data, *entry, *obj;
 switch(arg1) {
-case 0: goto clear;
-case 1: goto set;
+case 0: fn_80174094(arg0); return;
+case 1: fn_80174130(arg0); return;
 case 2: fn_80174140(arg0); return;
 case 3: fn_80174190(arg0); return;
 case 10: fn_801741D8(arg0); return;
@@ -8964,22 +8964,9 @@ case 48: M2C_FIELD(arg0,s32*,0xf4)=M2C_FIELD(arg0,s32*,0x60); M2C_FIELD(arg0,s32
 case 121: M2C_FIELD(arg0,s32*,0x60)=M2C_FIELD(arg0,s32*,0xf4); fn_80174CE8(arg0); return;
 default: return;
 }
-clear:
-M2C_FIELD(arg0,u32*,4)&=~0x40;
-mgr=lbl_8056FFBC;
-data=M2C_FIELD(mgr,void**,0x50);
-entry=data ? M2C_FIELD(data,u8**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17c : NULL;
-if(entry ? M2C_FIELD(entry,s32*,0) : 0) return;
-obj=M2C_FIELD(mgr,s32*,0x224) == 0 ? NULL : M2C_FIELD(mgr,void**,0x98);
-if(obj) {
-obj=M2C_FIELD(mgr,s32*,0x224) == 0 ? NULL : M2C_FIELD(mgr,void**,0x98);
-M2C_FIELD(arg0,u32*,0x11c)=M2C_FIELD(obj,u32*,0xf0)+0x8000;
-}
-return;
-set: M2C_FIELD(arg0,u32*,4)|=0x40;
 }
 #pragma optimization_level 3
-static void unk80173F5C_clear(void *arg0) {
+static void fn_80174094(void *arg0) {
     extern void *lbl_8056FF68;
     void *mgr, *data, *entry, *obj;
     M2C_FIELD(arg0,u32*,4)&=~0x40;
@@ -8995,7 +8982,7 @@ static void unk80173F5C_clear(void *arg0) {
 }
 
 #pragma optimization_level 3
-static void unk80173F5C_set(void *arg0) {
+static void fn_80174130(void *arg0) {
     M2C_FIELD(arg0,u32*,4)|=0x40;
 }
 #pragma optimization_level reset
