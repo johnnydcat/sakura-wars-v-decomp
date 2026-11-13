@@ -10983,7 +10983,7 @@ void fn_803161D0(s32 arg0, u32 *arg1) {
     *(volatile u32 *) 0xCC008000 = reg1;
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg1;
-    M2C_FIELD(__GXDataC, u16 *, 2) = 0;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 #pragma pop
 
