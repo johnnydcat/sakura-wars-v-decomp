@@ -4078,12 +4078,16 @@ if(child){fn_801C8D28(child);return (u8*)child+0x150;}
 fn_801C8D28(unit);return (u8*)unit+0x150;
 }
 #pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
 #pragma push
 #pragma opt_propagation off
 extern "C" s32 fn_80152C04(s32 arg0) {
 extern void *lbl_8056FFBC; extern const f32 lbl_80572F7C;
 void *mgr,*list; s32 done; void *item,*obj;
-u32 i,word,kindValue; struct {u32 v;} kind; struct {u32 v;} high; s32 ok;
+u32 i,word,kindValue;
+void *position; struct {u32 v;} kind; struct {u32 v;} high; s32 ok;
 mgr=fn_80166244(0);
 if(!M2C_FIELD(mgr,void**,0x4C)||!M2C_FIELD(mgr,s32*,0x50))list=0;
 else list=**(void***)((u8*)mgr+0x4C);
@@ -4097,7 +4101,9 @@ i=*fn_801C116C(item)==1?29:30;
 obj=fn_8001BB14(0xD0);if(obj)obj=fn_8001A024(obj,lbl_80572F7C);
 M2C_FIELD(arg0,void**,0x36C)=obj;if(!obj)return 0;
 fn_8001AC78(obj,M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x64),void**,0x70),i,0,0,0);
-fn_8039E270((u8*)M2C_FIELD(arg0,void**,0x36C)+0x10,UnitPosition(item));done=1;
+mgr=M2C_FIELD(item,void**,0x46C);
+if(mgr){fn_801C8D28(mgr);position=(u8*)mgr+0x150;}else{fn_801C8D28(item);position=(u8*)item+0x150;}
+fn_8039E270((u8*)M2C_FIELD(arg0,void**,0x36C)+0x10,position);done=1;
 }else{
 if(!list)return 0;
 for(i=0;i<fn_8001ED38(list);i++){
