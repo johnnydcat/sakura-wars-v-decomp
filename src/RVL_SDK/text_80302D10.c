@@ -2664,11 +2664,12 @@ void fn_80306A30(u32 arg0) {
         fn_80309DF0(0x01234569, (void (*)(s32, s32))fn_80304B20);
     } else if (arg0 & 1) {
         u8 *alarm;
-        u64 time = __OSGetSystemTime();
-        lbl_8057050C = (u32)time;
-        lbl_80570514 = 0;
-        ((u32 *)&lbl_80570508)[0] = (u32)(time >> 32);
+        u64 time;
         alarm = lbl_804E5E20;
+        time = __OSGetSystemTime();
+        lbl_8057050C = (u32)time;
+        ((u32 *)&lbl_80570508)[0] = (u32)(time >> 32);
+        lbl_80570514 = 0;
         lbl_805704B4 = 0;
         OSCreateAlarm(alarm);
         OSSetAlarm(alarm, (u64)((*(u32 *)0x800000F8 / 4) / 1000 * 100), fn_803067E0);
@@ -8195,6 +8196,7 @@ void GXSetCPUFifo(void *arg0) {
     s32 enabled=OSDisableInterrupts();
     void *gx;
     u32 reg;
+    u32 write;
     if(!fifo) {
         lbl_805705E8=0;
         lbl_80570600=0;
@@ -8214,7 +8216,8 @@ void GXSetCPUFifo(void *arg0) {
         gx=__GXData;
         M2C_FIELD(__piReg,volatile u32*,0xC)=((FifoCopy*)lbl_804E6A84)->w[0]&0x3FFFFFFF;
         M2C_FIELD(__piReg,volatile u32*,0x10)=((FifoCopy*)lbl_804E6A84)->w[1]&0x3FFFFFFF;
-        M2C_FIELD(__piReg,volatile u32*,0x14)=__rlwimi(0,((FifoCopy*)lbl_804E6A84)->w[6],0,3,26);
+        write = ((FifoCopy*)lbl_804E6A84)->w[6];
+        M2C_FIELD(__piReg,volatile u32*,0x14)=__rlwimi(0,write,0,3,26);
         reg=M2C_FIELD(gx,u32*,0x10)|3;
         M2C_FIELD(gx,u32*,0x10)=reg;
         M2C_FIELD(__cpReg,volatile u16*,4)=reg;
@@ -8239,7 +8242,8 @@ void GXSetCPUFifo(void *arg0) {
         M2C_FIELD(__cpReg,volatile u16*,2)=reg;
         M2C_FIELD(__piReg,volatile u32*,0xC)=((FifoCopy*)lbl_804E6A84)->w[0]&0x3FFFFFFF;
         M2C_FIELD(__piReg,volatile u32*,0x10)=((FifoCopy*)lbl_804E6A84)->w[1]&0x3FFFFFFF;
-        M2C_FIELD(__piReg,volatile u32*,0x14)=__rlwimi(0,((FifoCopy*)lbl_804E6A84)->w[6],0,3,26);
+        write = ((FifoCopy*)lbl_804E6A84)->w[6];
+        M2C_FIELD(__piReg,volatile u32*,0x14)=__rlwimi(0,write,0,3,26);
     }
     fn_802D5380();
     OSRestoreInterrupts(enabled);
@@ -9005,10 +9009,10 @@ void GXSetMisc(s32 arg0, u32 arg1) {
 #pragma dont_inline off
 #pragma always_inline on
 void fn_80312F50(void) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXDataC;
     void fn_80313770(void);
     void fn_802D5380(void);
-    void *gx = __GXData;
+    void *gx = __GXDataC;
 
     if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
@@ -10327,14 +10331,20 @@ s32 fn_803151D0(void *arg0) {
 void fn_803151E0(u8 *arg0,s32 arg1,s32 arg2) {
 extern GXDataPointer __GXData;
 extern u8 lbl_8056F7D0[8],lbl_8056F7D8[8],lbl_8056F7E0[8],lbl_8056F7E8[8],lbl_8056F7F0[8],lbl_8056F7F8[8],lbl_8056F800[8];
-u32 f,e,d,c,b,a; u32 flags; void *tlut; void *gx;
-a=__rlwimi(M2C_FIELD(arg0,u32*,0),lbl_8056F7D0[arg2],24,0,7);
-b=__rlwimi(M2C_FIELD(arg0,u32*,4),lbl_8056F7D8[arg2],24,0,7);
-c=__rlwimi(M2C_FIELD(arg0,u32*,8),lbl_8056F7E0[arg2],24,0,7);
-d=__rlwimi(M2C_FIELD(arg1,u32*,0),lbl_8056F7E8[arg2],24,0,7);
-e=__rlwimi(M2C_FIELD(arg1,u32*,4),lbl_8056F7F0[arg2],24,0,7);
+u32 a,b,c,d,e,f; u32 flags; void *tlut; void *gx;
+a=M2C_FIELD(arg0,u32*,0);
+a=__rlwimi(a,lbl_8056F7D0[arg2],24,0,7);
+b=M2C_FIELD(arg0,u32*,4);
+b=__rlwimi(b,lbl_8056F7D8[arg2],24,0,7);
+c=M2C_FIELD(arg0,u32*,8);
+c=__rlwimi(c,lbl_8056F7E0[arg2],24,0,7);
+d=M2C_FIELD(arg1,u32*,0);
+d=__rlwimi(d,lbl_8056F7E8[arg2],24,0,7);
+e=M2C_FIELD(arg1,u32*,4);
+e=__rlwimi(e,lbl_8056F7F0[arg2],24,0,7);
 flags=M2C_FIELD(arg0,u8*,0x1F);
-f=__rlwimi(M2C_FIELD(arg0,u32*,12),lbl_8056F7F8[arg2],24,0,7);
+f=M2C_FIELD(arg0,u32*,12);
+f=__rlwimi(f,lbl_8056F7F8[arg2],24,0,7);
 *(volatile u8*)0xCC008000=0x61;
 *(volatile u32*)0xCC008000=a;
 *(volatile u8*)0xCC008000=0x61;
