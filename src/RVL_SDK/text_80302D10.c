@@ -9348,6 +9348,7 @@ void __GXPEInit(void) {
 #pragma opt_lifetimes off
 void fn_80313770(void) {
  void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
+ extern GXDataPointer __GXData;
  u8 *gx=__GXData;
  u32 dirty=M2C_FIELD(gx,u32*,0x5FC);
  if(dirty&1) fn_80315670();
