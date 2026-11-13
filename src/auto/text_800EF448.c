@@ -32536,6 +32536,10 @@ M2C_FIELD(obj,s32 *,0xE8) |= 2;
 }
 }
 
+static inline const u8 *Actor_TableAddr(const u8 *base, s32 off) {
+    return base + off;
+}
+
 static inline void Actor_SetTables(void *a, const void *p0, s32 n0, const void *p1, s32 n1, const void *p2, const void *p3) {
     M2C_FIELD(a, const void **, 0x68) = p0;
     M2C_FIELD(a, s32 *, 0x6C) = n0;
@@ -32557,12 +32561,7 @@ void *fn_8012AB4C(void *arg0) {
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FE3B8 + 0x38;
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = &tbl[0];
-        M2C_FIELD(arg0, s32 *, 0x6C) = 5;
-        M2C_FIELD(arg0, const void **, 0x70) = &tbl[0x8C];
-        M2C_FIELD(arg0, s32 *, 0x74) = 0x35;
-        M2C_FIELD(arg0, const void **, 0x78) = &tbl[0x658];
-        M2C_FIELD(arg0, const void **, 0x7C) = &tbl[0x674];
+        Actor_SetTables(arg0, tbl, 5, tbl + 0x8C, 0x35, tbl + 0x658, tbl + 0x674);
     }
     return arg0;
 }
