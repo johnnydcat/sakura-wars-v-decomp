@@ -10327,7 +10327,7 @@ s32 fn_803151D0(void *arg0) {
 void fn_803151E0(u8 *arg0,s32 arg1,s32 arg2) {
 extern GXDataPointer __GXData;
 extern u8 lbl_8056F7D0[8],lbl_8056F7D8[8],lbl_8056F7E0[8],lbl_8056F7E8[8],lbl_8056F7F0[8],lbl_8056F7F8[8],lbl_8056F800[8];
-u32 a,b,c,d,e,f; u32 flags; void *tlut; void *gx;
+u32 f,e,d,c,b,a; u32 flags; void *tlut; void *gx;
 a=__rlwimi(M2C_FIELD(arg0,u32*,0),lbl_8056F7D0[arg2],24,0,7);
 b=__rlwimi(M2C_FIELD(arg0,u32*,4),lbl_8056F7D8[arg2],24,0,7);
 c=__rlwimi(M2C_FIELD(arg0,u32*,8),lbl_8056F7E0[arg2],24,0,7);
@@ -10642,7 +10642,7 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 #pragma pop
 #pragma opt_lifetimes off
 void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2) {
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     extern const f32 lbl_80575458;
     s32 mtx[6];
     u32 reg;
