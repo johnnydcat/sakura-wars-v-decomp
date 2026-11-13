@@ -45,9 +45,9 @@ static inline int Lookup379A4(s32 queue,s32 id,s32 index) { int fn_8019F208(s32,
 
 extern s32 lbl_8056FFBC;
 static inline void *SelectionEntry36434(u32 index,u32 variant) {
- void *objects;
  void *list;
  void *data=M2C_FIELD(lbl_8056FFBC,void**,0x64);
+ void *objects;
  void *entry;
  u32 id;
  list=M2C_FIELD(data,void**,0x54);
@@ -36455,7 +36455,7 @@ void fn_80131268(void *arg0) {
             f32 r = lbl_80572C48 + fn_8039E128(lbl_80572C4C);
             f32 s, c;
             angle = fn_8039E128(lbl_80572C50);
-            s = fn_8039DFA8((s32)angle) * r;
+            s = r * fn_8039DFA8((s32)angle);
             c = r * fn_8039DFF4((s32)angle);
             M2C_FIELD(obj, f32 *, 0x4D0) = c;
             M2C_FIELD(obj, f32 *, 0x4D4) = lbl_80572C38;
