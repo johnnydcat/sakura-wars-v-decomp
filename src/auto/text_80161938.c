@@ -3431,8 +3431,8 @@ extern "C" void fn_801684B0(void *arg0) {
     M2C_UNK fn_800B9CC8(void *, s32, s32, s32, s32, s32, s32);
     M2C_UNK fn_800BA014(void *);
     void *mgr;
-    u64 val;
-    u64 prev;
+    s64 val;
+    s64 prev;
     void *self;
     void *mgr2;
     s32 flags;
@@ -3721,7 +3721,8 @@ void fn_80168DA4(s32 arg0, s32 arg1) {
 extern "C" void *fn_80168DAC(void *);
 #pragma cplusplus off
 #pragma push
-#pragma opt_propagation off
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void *fn_80168DAC(void *arg0) {
 void fn_801CD6E4(void *);
 extern s32 lbl_80403580[];
@@ -3731,7 +3732,7 @@ fn_801CD6E4(arg0);
 M2C_FIELD(arg0,void**,0x10)=lbl_80403580;
 M2C_FIELD(arg0,s32*,0x7B8)=0;
 M2C_FIELD(arg0,s32*,0x7BC)=0;
-for(p=self->pairs;p<self->pairs+53;p++){p->a=0;p->b=0;}
+for(p=self->pairs;p <= self->pairs+52;p++){p->a=0;p->b=0;}
 M2C_FIELD(arg0,s32*,0x1C)=0;
 M2C_FIELD(arg0,s32*,0x20)=0;
 M2C_FIELD(arg0,s32*,0x3C)=0;
@@ -9763,6 +9764,34 @@ void fn_801754C8(void *arg0) {
     fn_8000ECA8((const char *)lbl_803C1220 + 0x1E);
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
+
+#pragma push
+#pragma dont_inline off
+static inline void BindAllocatedItems(void *arg0, void *arg1, u32 count) {
+ void fn_8006063C(void*,void*);
+ void fn_8039E270(void*,s32);
+ void *entry2,*obj2,*data,*module,*res;
+ u32 i2,j2;
+ s32 off2,slot2,itemoff2,size,value;
+ for(i2=0,off2=0,slot2=0;i2<count;off2+=0x17C,slot2+=8,i2++) {
+ entry2=(u8*)M2C_FIELD(arg0,void**,0x114)+slot2;
+ for(j2=0,itemoff2=0;j2<M2C_FIELD(entry2,u32*,4);itemoff2+=4,j2++) {
+ obj2=M2C_FIELD(M2C_FIELD(entry2,void**,0),void**,itemoff2);
+ data=M2C_FIELD(arg1,void**,0x18);
+ size=M2C_FIELD(obj2,u32*,0x8C);
+ if(!data || (u32)size>=M2C_FIELD(arg1,u32*,0x14)) value=0;
+ else value=((s32*)data)[size];
+ M2C_FIELD(obj2,s32*,0)=value;
+ M2C_FIELD(obj2,s32*,0x34)=value;
+ M2C_FIELD(obj2,s32*,0x44)=2;
+ fn_8006063C((u8*)obj2+0x50,(u8*)obj2+4);
+ module=M2C_FIELD(lbl_8056FFBC,void**,0x50);
+ res=module ? (u8*)M2C_FIELD(module,void**,0x20)+off2 : NULL;
+ fn_8039E270((u8*)obj2+4,(s32)res+0xD0);
+ }
+ }
+}
+#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
