@@ -14384,7 +14384,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb->fn(lbl_80460E50[1]);
+        cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
 #pragma pop
 }
@@ -22646,8 +22646,6 @@ void fn_80255FE8(s32 arg0) {
 
 #pragma global_optimizer on
 #pragma push
-#pragma global_optimizer off
-#pragma opt_propagation off
 void fn_80256028(s32 arg0) {
     s32 mode = 4;
     struct { s32 *p; } entries;
