@@ -2637,6 +2637,11 @@ s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
+static inline u32 IosCounterDistance(u32 head, u32 tail) {
+  unsigned long long distance = 0ULL - head;
+  return (u32)distance + tail;
+}
+
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -11114,6 +11119,9 @@ return (s32)p;
 
 #pragma opt_loop_invariants on
 #pragma opt_loop_invariants on
+#pragma opt_loop_invariants on
+#pragma push
+#pragma opt_strength_reduction off
 s32 fn_8034FEF0(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 extern u16 lbl_8056F948;
 extern void *lbl_80570730;
@@ -11156,7 +11164,7 @@ s32 pixel;
 s32 sourceOffset;
 s32 mask;
 sx=xbase+x; dx=arg2+x;
-dst=(u8*)(((dx/8)*32)+destRow+destY);
+dst=(u8*)(destRow+(dx/8)*32+destY);
 offset=(dx%8)/2;
 sourceOffset=(s32)((font->sheetWidth*4)&~31)/2*sourceRow;
 sourceOffset+=(sx/8)*16;
@@ -11172,6 +11180,7 @@ dst[offset]=old|(u8)(color&mask);
 if(arg4) *arg4=((u8*)font+font->widthOffset)[glyph];
 return next;
 }
+#pragma pop
 void fn_8034BE40(void *, s32);
 void fn_80350180(void *obj, void *srcp, void *dstp) {
     u8 *arg0 = obj;
@@ -15002,7 +15011,6 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     s32 fn_80357C40(void *, u8 *);
     extern u32 lbl_80570814, ItemIDOffsetTblOffset_80570818, ItemNumTotal_80570810, ItemRestSize_8057080C;
     extern u8 lbl_80435628[];
-    struct ItemNumHi803579F0 { u32 hi; };
     u8 *end;
     u32 count;
     u16 *ids;
@@ -15020,7 +15028,6 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     SCParsedItem item;
     u8 *tbl;
     u8 *endEntry;
-    struct ItemNumHi803579F0 hb;
     s32 ok;
 
     entry = lbl_80435628;
@@ -15038,9 +15045,8 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     if ((u32)(arg0 + 6) > (u32)end) {
         ok = 0;
     } else {
-        hb.hi = arg0[4];
-        count = (hb.hi << 8) | arg0[5];
         ok = 1;
+        count = (arg0[4] << 8) | arg0[5];
     }
     if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
