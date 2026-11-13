@@ -815,14 +815,6 @@ void *fn_80366F68(void *arg0) {
     void fn_80366FC0(void *);
     extern u8 lbl_80438B08[16];
 
-    if (0) {
-        lbl_8050D480[0] = 0;
-        lbl_8050D530[0] = 0;
-        lbl_8050D7E0[0] = 0;
-        lbl_8050D8B0[0] = 0;
-        lbl_8050D8D8[0] = 0;
-    }
-
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
