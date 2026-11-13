@@ -1,6 +1,7 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 typedef struct { f32 value; } CurveScalar8037;
+typedef struct { s32 value; } Handle8036;
 typedef void *Arg8037E640;
 typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
@@ -13411,44 +13412,35 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
-#pragma opt_lifetimes off
-void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
-{
+#pragma push
+#pragma opt_lifetimes on
+void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
   extern f32 lbl_805757D0;
   extern f32 lbl_805757D8;
   extern f32 lbl_805757DC;
   extern f32 lbl_805757EC;
   extern f32 lbl_805757F0;
-  f32 c;
-  f32 k;
-  f32 base0;
-  f32 base1;
-  f32 one;
-  f32 base2;
-  f32 w;
-  f32 scale;
-  f32 d;
-  f32 e;
-  f32 new_var;
+  f32 c, k, base0, base1, one, base2, w, scale, d, e, new_var;
+ f32 d1,e1,d2,e2;
   base0 = M2C_FIELD(arg3, f32 *, 8);
   k = lbl_805757DC;
   c = lbl_805757F0;
   one = lbl_805757D0;
-  d = base0 - (M2C_FIELD(arg1, f32 *, 8));
-  w = lbl_805757EC - (((M2C_FIELD(arg3, f32 *, 0)) - (new_var = M2C_FIELD(arg2, f32 *, 0))) / (lbl_805757D8 * ((M2C_FIELD(arg3, f32 *, 0)) - (M2C_FIELD(arg1, f32 *, 0)))));
-  scale = one - (M2C_FIELD(arg3, f32 *, 0x44));
+  d = base0 - M2C_FIELD(arg1, f32 *, 8);
+  w = lbl_805757EC - ((M2C_FIELD(arg3, f32 *, 0) - (new_var = M2C_FIELD(arg2, f32 *, 0))) / (lbl_805757D8 * (M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0))));
+  scale = one - M2C_FIELD(arg3, f32 *, 0x44);
   base1 = M2C_FIELD(arg3, f32 *, 0xC);
   base2 = M2C_FIELD(arg3, f32 *, 0x10);
-  e = base0 - (M2C_FIELD(arg2, f32 *, 8));
+  e = base0 - M2C_FIELD(arg2, f32 *, 8);
   M2C_FIELD(arg3, f32 *, 0x18) = scale * ((d * k) + ((d * w) + (c * (e - (d * k)))));
-  d = base1 - (M2C_FIELD(arg1, f32 *, 0xC));
-  e = base1 - (M2C_FIELD(arg2, f32 *, 0xC));
-  M2C_FIELD(arg3, f32 *, 0x1C) = scale * ((d * k) + ((d * w) + (c * (e - (d * k)))));
-  d = base2 - (M2C_FIELD(arg1, f32 *, 0x10));
-  e = base2 - (M2C_FIELD(arg2, f32 *, 0x10));
-  M2C_FIELD(arg3, f32 *, 0x20) = scale * ((d * k) + ((d * w) + (c * (e - (d * k)))));
+  d1 = base1 - M2C_FIELD(arg1, f32 *, 0xC);
+  e1 = base1 - M2C_FIELD(arg2, f32 *, 0xC);
+  M2C_FIELD(arg3, f32 *, 0x1C) = scale * ((d1 * k) + ((d1 * w) + (c * (e1 - (d1 * k)))));
+  d2 = base2 - M2C_FIELD(arg1, f32 *, 0x10);
+  e2 = base2 - M2C_FIELD(arg2, f32 *, 0x10);
+  M2C_FIELD(arg3, f32 *, 0x20) = scale * ((d2 * k) + ((d2 * w) + (c * (e2 - (d2 * k)))));
 }
-#pragma opt_lifetimes reset
+#pragma pop
 
 void fn_8037E91C(void *arg0, void *arg1, void *arg2) {
     f32 scale, dx, dy, dz;
@@ -16198,54 +16190,43 @@ void fn_80383D20(void *arg0, s32 arg1) {
 
 #pragma opt_lifetimes off
 s32 fn_80383D94(s32 arg0) {
-    typedef struct {
-        s32 unk0;
-        u32 unk4;
-        s32 unk8;
-        u8 padC[0x14];
-        s32 unk20;
-        s32 unk24;
-        s32 unk28;
-        s32 unk2C;
-        s32 unk30;
-        s32 unk34;
-        s32 unk38;
-        s32 unk3C;
-        u8 data[1][0x30];
-    } Hdr;
-    extern Entry60 lbl_8056B770[64];
-    extern s32 lbl_80570AC0;
-    M2C_UNK fn_8039EBFC(void *, s32, s32);
-    Hdr *hdr = (Hdr *) arg0;
-    s32 result = 0;
-    u32 cap;
-    s32 count;
-    u32 size;
-    u8 *dst;
-    s32 i;
-
-    cap = hdr->unk4;
-    count = lbl_80570AC0;
-    hdr->unk8 = count;
-    size = ((u32) (count * 0x30) >> 4) + 2;
-    if (size < cap) {
-        hdr->unk30 = count;
-        hdr->unk38 = 2;
-        hdr->unk3C = 0;
-        if (count == 0) goto done;
-        dst = (u8 *) hdr->data;
-        hdr->unk24 = lbl_8056B770[0].unk2C;
-        hdr->unk20 = 0;
-        hdr->unk2C = lbl_8056B770[0].unk28;
-        hdr->unk28 = 0;
-        for (i = 0; i < count; i++) {
-            fn_8039EBFC(dst, (s32) lbl_8056B770[i].data, 0x30);
-            dst += 0x30;
-        }
-        result = 1;
-    }
-done:
-    return result;
+typedef struct {
+s32 unk0; u32 unk4; s32 unk8; u8 padC[0x14];
+s32 unk20; s32 unk24; s32 unk28; s32 unk2C;
+s32 unk30; s32 unk34; s32 unk38; s32 unk3C;
+u8 data[1][0x30];
+} Hdr;
+extern Entry60 lbl_8056B770[64];
+extern s32 lbl_80570AC0;
+M2C_UNK fn_8039EBFC(void *,s32,s32);
+Hdr *hdr=(Hdr *)arg0;
+s32 result=0;
+s32 count=lbl_80570AC0;
+u8 *dst;
+u32 size=(u32)(count*0x30);
+u32 cap=hdr->unk4;
+s32 i;
+hdr->unk8=count;
+size >>= 4;
+size += 2;
+if(size<cap) {
+hdr->unk30=count;
+hdr->unk38=2;
+hdr->unk3C=0;
+if(count!=0) {
+dst=(u8 *)hdr->data;
+hdr->unk24=lbl_8056B770[0].unk2C;
+hdr->unk20=0;
+hdr->unk2C=lbl_8056B770[0].unk28;
+hdr->unk28=0;
+for(i=0;i<count;i++) {
+fn_8039EBFC(dst,(s32)lbl_8056B770[i].data,0x30);
+dst+=0x30;
+}
+result=1;
+}
+}
+return result;
 }
 #pragma opt_lifetimes reset
 
