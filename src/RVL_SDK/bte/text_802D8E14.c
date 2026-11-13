@@ -10212,7 +10212,6 @@ q[0]=4;
 #pragma global_optimizer reset
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 602
 void fn_802F0284(u32 handle,s32 arg1) {
 extern u8 lbl_804DBB98[];
 extern u8 lbl_8041D4A8[],lbl_8041D4D4[];
@@ -14299,7 +14298,7 @@ void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 #pragma switch_tables on
 #pragma global_optimizer off
 #pragma scheduling on
-void fn_802F9D34(M2C_UNK obj,M2C_UNK arg1,s16 *arg2){
+void fn_802F9D34(u8 *obj, M2C_UNK arg1, s16 *arg2) {
 
 extern u8 lbl_804DC788[],lbl_8041F388[],lbl_8041F238[];
 void fn_802D87A0(void *,const void *,u32);
@@ -14312,7 +14311,7 @@ s32 fn_802F185C(u16);
 if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void *)0x90003,lbl_8041F388,arg1);
 switch(arg1){
 case 5:case 8:
-fn_802FD120((u8 *)obj,3);
+fn_802FD120(obj,3);
 M2C_FIELD(obj,u8 *,0x6c)=6;
 fn_802FBA98((void *)obj,0);
 break;
