@@ -1074,7 +1074,7 @@ typedef struct {
 } BufRange;
 #pragma push
 #pragma dont_inline off
-static inline s32 CriRangeSizeD6A8(BufRange range) { s32 size=range.size; return size; }
+static inline s32 CriRangeSizeD6A8(BufRange *range) { s32 size=range->size; return size; }
 #pragma pop
 typedef struct CriStreamStateDAEC { u8 pad[0x14]; BufRange range; } CriStreamStateDAEC;
 #pragma push
