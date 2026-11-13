@@ -40023,16 +40023,6 @@ static inline Quat_61D18 QuatConj_61D18(const Quat_61D18 *q) {
     r.w = q->w;
     return r;
 }
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void QuatSet_61D18(s32 dst, Quat_61D18 q) {
-    M2C_FIELD(dst, f32 *, 0x60) = q.x;
-    M2C_FIELD(dst, f32 *, 0x64) = q.y;
-    M2C_FIELD(dst, f32 *, 0x68) = q.z;
-    M2C_FIELD(dst, f32 *, 0x6C) = q.w;
-}
-#pragma pop
 #pragma scheduling off
 void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
