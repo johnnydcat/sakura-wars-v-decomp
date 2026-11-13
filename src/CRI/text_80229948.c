@@ -10522,7 +10522,6 @@ if(ch>0) do {out[0]=lbl_803CC7B8;out[32]=lbl_803CC7B8;out[64]=lbl_803CC7B8;out+=
 }
 }
 
-#pragma sdata2_threshold 8
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
