@@ -9819,26 +9819,26 @@ M2C_FIELD(gx,u16*,2)=0;
 }
 
 void fn_80314590(u32 arg0, s32 arg1) {
-extern GXDataPointer __GXData;
+extern GXDataPointer const __GXDataC;
 void *gx;
 void *copy;
 s32 changed;
 u32 reg, dest;
 u32 command=0x4B;
 if(arg1) {
-gx=__GXData;
+gx=__GXDataC;
 reg=M2C_FIELD(gx,u32*,0x228); reg=__rlwimi(reg,1,0,31,31); reg=__rlwimi(reg,1,1,30,30); reg=__rlwimi(reg,1,2,29,29); reg=__rlwimi(reg,1,3,28,28);
 *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg;
 reg=M2C_FIELD(gx,u32*,0x220); reg=__rlwimi(reg,0,0,31,31); reg=__rlwimi(reg,0,1,30,30);
 *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg;
 }
-gx=__GXData;
+gx=__GXDataC;
 changed=0;
 reg=M2C_FIELD(gx,u32*,0x22C);
 if(M2C_FIELD(gx,u8*,0x250) && (reg&7)!=3) { changed=1; reg=__rlwimi(reg,3,0,29,31); }
 if((arg1 || (reg&7)==3) && ((reg>>6)&1)==1) { changed=1; reg &= ~0x40; }
 if(changed) { *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg; }
-copy=__GXData;
+copy=__GXDataC;
 *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIELD(copy,u32*,0x240);
 *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIELD(copy,u32*,0x244);
 *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIELD(copy,u32*,0x248);
