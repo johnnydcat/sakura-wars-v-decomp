@@ -1794,7 +1794,7 @@ void fn_80229948(void) {
 #pragma optimization_level 4
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-         void fn_8022B988();
+         void fn_8022B988(void);
      extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *const p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
 
@@ -40363,7 +40363,7 @@ s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     if (table == NULL) {
         return 0;
     }
-    (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
+    return (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
 }
 #pragma pop
 
