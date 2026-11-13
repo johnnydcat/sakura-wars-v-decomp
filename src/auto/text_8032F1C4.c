@@ -1,6 +1,7 @@
 /* Functions from 0x8032F1C4 to 0x80337B20, found by decomp-toolkit. */
 #include "common.h"
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
+typedef struct TexKeyRef { TexKeyFields *p; } TexKeyRef;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -946,7 +947,7 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
         fn_80314D70(texobj, image, M2C_FIELD(arg1,u16*,0xC), M2C_FIELD(arg1,u16*,0xE), M2C_FIELD(arg1, s32 *, 8), 0, 0, 0);
         fn_80314FD0(texobj, M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x3C), 0, 0, 0, lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0]);
         fn_80315350(texobj, 0);
-        { TexKeyFields copy = key; lbl_804E73E8 = copy; }
+        CopyTexKeyFields(&lbl_804E73E8, &key);
     }
     fn_803139F0(0x80, 0, 4);
     fifo->f = x; fifo->f = y; fifo->f = z;
