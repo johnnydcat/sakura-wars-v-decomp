@@ -1,5 +1,7 @@
 /* Functions from 0x802ABE5C to 0x802B02D0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct AudioMixWorkE2F0 { f32 v[6]; f32 y,x; struct { s32 type; u8 a,b; } mode; f32 sendOut[4],send[4]; } AudioMixWorkE2F0;
+
 
 typedef struct InterruptState802ACF70 { s32 level; } InterruptState802ACF70;
 
@@ -1707,12 +1709,12 @@ void fn_802AE150(void *arg0, f32 *arg1, f32 *arg2, f32 farg0, f32 farg1) {
 void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     M2C_UNK fn_802939F0();
     s32 fn_80294240();
-    f32 sendOut[4];
-    f32 send[4];
-    struct { s32 type; u8 a; u8 b; } mode;
+    f32 v[6];
     f32 y;
     f32 x;
-    f32 v[6];
+    struct { s32 type; u8 a; u8 b; } mode;
+    f32 sendOut[4];
+    f32 send[4];
     f32 subValue[1];
     f32 a0, a1, a2, a3;
     f32 L, R, center, front;
@@ -2359,8 +2361,19 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
 #pragma dont_inline reset
 #pragma scheduling off
 void fn_802AFCB0(void **arg0, void *arg1) {
-    ArcStoreSection802AFCB0(arg0, ((s32 *) arg1)[4], arg1);
+    s32 off = ((s32 *) arg1)[4];
+    void *zero = 0;
+
+    *arg0 = zero;
+    if (off + (u32) arg1 != 0) {
+        *arg0 = (char *) (off + (u32) arg1) + 8;
+    }
 }
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
 
