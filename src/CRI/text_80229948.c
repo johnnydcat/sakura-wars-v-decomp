@@ -1554,6 +1554,10 @@ static inline s32 inline_decrement(volatile s32 *count) {
 static inline void inline_set_period(volatile s32 *timer, s32 period) {
     timer[1] = period;
 }
+static inline void inline_set_time(volatile s32 *timer, s32 value) {
+    timer[1] = value;
+    timer[0] = 0;
+}
 s32 __register_fragment(s32 exception_info, s32 toc);
 void __unregister_fragment(s32 id);
 void __close_all(void);
@@ -15965,26 +15969,34 @@ void fn_80249034(void) {
 #pragma push
 #pragma opt_strength_reduction off
 void fn_8024909C(void) {
-M2C_UNK fn_803546C0(s32,s32);
-M2C_UNK fn_803540A0(volatile void *);
-void fn_80244ED8();
-extern volatile s32 lbl_80462198[];
-extern const char lbl_803CE864[];
-volatile s32 *base=lbl_80462198+4;
-s32 *sub;
-s32 old,i;
-if(base[0xE0]!=1) {
-sub=(s32*)(base);
-old=sub[6];
-base[0xD]=1;
-fn_803546C0((s32)(base+0xE2),*sub);
-for(i=0;i<200000000;i++) {
-fn_803540A0(base+0xE2);
-if(base[0xD]==0) break;
-}
-if(i==200000000) fn_80244ED8((s32)lbl_803CE864);
-fn_803546C0((s32)(base+0xE2),old);
-}
+    M2C_UNK fn_803546C0(s32, s32);
+    M2C_UNK fn_803540A0(volatile void *);
+    void fn_80244ED8();
+    extern volatile s32 lbl_80462198[];
+    extern const char lbl_803CE864[];
+    volatile s32 *base = lbl_80462198;
+    s32 *sub;
+    s32 old;
+    s32 i;
+
+    if (base[0xE4] != 1) {
+        sub = (s32 *) base;
+        old = M2C_FIELD((s32 *) ((u8 *) sub + 0x18), s32 *, 0);
+        base[0x11] = 1;
+        fn_803546C0((s32) (base + 0xE6), M2C_FIELD(sub, s32 *, 0));
+        i = 0;
+        do {
+            fn_803540A0(base + 0xE6);
+            if (base[0x11] == 0) {
+                break;
+            }
+            i++;
+        } while (i < 200000000);
+        if (i == 200000000) {
+            fn_80244ED8((s32) lbl_803CE864);
+        }
+        fn_803546C0((s32) (base + 0xE6), old);
+    }
 }
 #pragma pop
 void fn_80249158(void) {
