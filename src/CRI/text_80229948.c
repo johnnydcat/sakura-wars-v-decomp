@@ -1201,10 +1201,6 @@ typedef struct HookState {
     /* 0x3E8 */ HookCallback extra[2];
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
-static inline void HookCallback_Invoke1(HookState *st) {
-    HookCallback *cb = st->callbacks + 1;
-    cb->fn(cb->arg);
-}
 extern HookState lbl_80460E38;
 static s32 lbl_80460E48[0x46];
 static struct HookSlot s_slots[8][6];
