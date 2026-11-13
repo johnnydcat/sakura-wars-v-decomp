@@ -9344,7 +9344,7 @@ s32 fn_802ED2AC(u8 b) {
 #pragma pop
 #pragma push
 #pragma optimization_level 4
-#pragma scheduling 7455
+#pragma scheduling 601
 #pragma opt_store_scheduling off
 s32 fn_802ED320(s32 arg0) {
     void *fn_802D5BC0(s32);
