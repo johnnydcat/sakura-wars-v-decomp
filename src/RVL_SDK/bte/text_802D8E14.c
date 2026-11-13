@@ -10211,8 +10211,7 @@ q[0]=4;
 
 #pragma global_optimizer reset
 #pragma push
-#pragma global_optimizer off
-#pragma peephole on
+#pragma opt_propagation off
 void fn_802F0284(u32 handle,s32 arg1) {
 extern u8 lbl_804DBB98[];
 extern u8 lbl_8041D4A8[],lbl_8041D4D4[];
