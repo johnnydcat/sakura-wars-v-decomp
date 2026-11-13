@@ -1363,10 +1363,6 @@ void fn_802DA2BC(void *arg0){
 #pragma inline_depth(1)
 #pragma push
 #pragma peephole on
-static inline void BteStartTimer802DA30C(u8 *timer, void (*cb)(void)) {
-    M2C_FIELD(timer, void (**)(void), 0x8) = cb;
-    timer[0x39] = 1;
-}
 void fn_802DA30C(void *arg0){
  void fn_802DA750(void);
  void fn_802D92DC(s32,s32,s32);
@@ -16208,15 +16204,15 @@ void fn_802FD2C4(void *arg0) {
  extern u8 lbl_804DC788[],lbl_8041F890[];
  void fn_802D8D90(void*,s16,s32);
  M2C_UNK fn_802F9564(M2C_UNK,M2C_UNK,s16*);
- u8 *p;
  u16 i;
- p=(u8*)arg0+0x74;
+ s32 ev;
  for(i=0;i<0x3D;i++) {
- if(((u8*)arg0+i)[0x24]) { *p=0; return; }
+ if(((u8*)arg0+i)[0x24]) { M2C_FIELD(arg0,u8*,0x74)=0; return; }
  }
- if(*p) {
- *p=0;
- fn_802F9564((s32)arg0,8,0); return;
+ if(M2C_FIELD(arg0,u8*,0x74)) {
+ ev=8;
+ M2C_FIELD(arg0,u8*,0x74)=0;
+ fn_802F9564((s32)arg0,ev,0); return;
  }
  if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,lbl_8041F890,2);
  M2C_FIELD(arg0,void**,0x10)=arg0;
@@ -17747,13 +17743,13 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  void fn_802D8780(void *,const void *);
  s32 fn_802F19A4(s32,void *);
  extern u8 lbl_8041FEDC[];
- u8 *out[1];
+ struct { u8 *p; } out;
  u8 *length;
  u8 more=0;
  u16 query[146];
  u32 handles[20];
  u8 *p;
- u8 *start,*buffer;
+ u8 *start; struct {u8 *p;} packet;
  u16 max,n,remaining;
  u16 index;
  u16 count;
@@ -17777,26 +17773,26 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  n=(M2C_FIELD(arg0,u16*,0x20)-12)/4;
  if(remaining<=n)n=remaining;
  else {more=1;M2C_FIELD(arg0,u16*,0x476)+=n;}
- buffer=fn_802D5BC0(2);
- if(!buffer) {
+ packet.p=fn_802D5BC0(2);
+ if(!packet.p) {
   if(lbl_804DCBA0[0x4630]>=1)fn_802D8780((void*)0xA0000,lbl_8041FEDC);
   return;
  }
- start=buffer+0x11;
- M2C_FIELD(buffer,u16*,4)=9;
- out[0]=start;
- *out[0]++=3;*out[0]++=arg1>>8;*out[0]++=arg1;
- length=out[0];out[0]+=2;
- *out[0]++=count>>8;*out[0]++=count;
- *out[0]++=n>>8;*out[0]++=n;
+ start=packet.p+0x11;
+ M2C_FIELD(packet.p,u16*,4)=9;
+ out.p=start;
+ *out.p++=3;*out.p++=arg1>>8;*out.p++=arg1;
+ length=out.p;out.p+=2;
+ *out.p++=count>>8;*out.p++=count;
+ *out.p++=n>>8;*out.p++=n;
  for(i=index;i<index+n;i++) {
-  *out[0]++=handles[i]>>24;*out[0]++=handles[i]>>16;*out[0]++=handles[i]>>8;*out[0]++=handles[i];
+  *out.p++=handles[i]>>24;*out.p++=handles[i]>>16;*out.p++=handles[i]>>8;*out.p++=handles[i];
  }
- if(more) {*out[0]++=2;*out[0]++=M2C_FIELD(arg0,u16*,0x476)>>8;*out[0]++=M2C_FIELD(arg0,u16*,0x476);}
- else {*out[0]++=0;}
- {u16 size=out[0]-length-2;length[0]=size>>8;length[1]=size;}
- M2C_FIELD(buffer,u16*,2)=out[0]-start;
- fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
+ if(more) {*out.p++=2;*out.p++=M2C_FIELD(arg0,u16*,0x476)>>8;*out.p++=M2C_FIELD(arg0,u16*,0x476);}
+ else {*out.p++=0;}
+ {u16 size=out.p-length-2;length[0]=size>>8;length[1]=size;}
+ M2C_FIELD(packet.p,u16*,2)=out.p-start;
+ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),packet.p);
 }
 #pragma pop
 #pragma opt_strength_reduction off
@@ -17934,7 +17930,7 @@ u8 *record,*attr;
 s32 full=0;
 u8 *start,*p;
 u16 size,remaining,recordSize,offset;
-s32 available,length; u32 pdu, high;
+s32 available,length; u16 sizeCopy;
 p=fn_80302260(input,limit,&uuids.count);
 if(!p || !uuids.count){fn_80302124(arg0,id,3,0);return;}
 maximum=(p[0]<<8)+p[1];
@@ -17969,7 +17965,7 @@ if(recordSize){start[0]=0x36;start[1]=recordSize>>8;start[2]=recordSize;}else ou
 record=fn_802FE504((s32)record,&uuids);
 }
 size=out-((u8*)arg0+0x26);
-M2C_FIELD(arg0,u16*,0x24)=size;
+sizeCopy=size; M2C_FIELD(arg0,u16*,0x24)=sizeCopy;
 if(size>255){M2C_FIELD(arg0,u8*,0x26)=0x36;M2C_FIELD(arg0,u8*,0x27)=(size-3)>>8;M2C_FIELD(arg0,u8*,0x28)=size-3;}
 else {M2C_FIELD(arg0,u16*,0x476)=1;M2C_FIELD(arg0,u8*,0x27)=0x35;M2C_FIELD(arg0,u8*,0x28)=size-3;M2C_FIELD(arg0,u16*,0x24)=size-1;}
 }
@@ -17977,9 +17973,8 @@ attr=fn_802D5BC0(2);
 if(!attr){if(lbl_804DCBA0[0x4630]>=1)fn_802D8780((void*)0xA0000,lbl_8041FEDC);return;}
 out=attr+0x11;
 M2C_FIELD(attr,u16*,4)=9;
-pdu=7; high=id>>8;
 range=out+3;
-out[0]=pdu;out[1]=high;out[2]=id;
+out[0]=7;out[1]=id>>8;out[2]=id;
 lengthField=range;
 if(M2C_FIELD(arg0,u16*,0x24)<=maximum)maximum=M2C_FIELD(arg0,u16*,0x24);
 range[2]=maximum>>8;range[3]=maximum;range+=4;
