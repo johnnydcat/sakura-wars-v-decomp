@@ -14584,7 +14584,6 @@ M2C_UNK fn_80245738(M2C_UNK arg0) {
     }
 }
 
-#pragma opt_propagation off
 void fn_80245764(void (*arg0)(s32, void *), s32 arg1) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8 *, ...);
