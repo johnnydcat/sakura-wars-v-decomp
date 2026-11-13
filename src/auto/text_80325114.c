@@ -163,7 +163,11 @@ typedef struct {
     u32 unk50_0 : 4;
     u32 unk50_4 : 4;
     u32 unk50_8 : 4;
-    u32 unk50_12 : 20;
+    u32 unk50_12 : 2;
+    u32 unk50_14 : 3;
+    u32 unk50_17 : 1;
+    u32 unk50_18 : 5;
+    u32 unk50_23 : 9;
     u8 pad54[4];
     u8 *unk58;
 } BitObj;
