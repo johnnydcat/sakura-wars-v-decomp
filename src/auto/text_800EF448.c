@@ -9024,22 +9024,22 @@ void fn_800FD644(void *arg0, s32 arg1) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     extern s32 lbl_8056FFBC;
     extern const Vec4 lbl_803BC830;
+    s32 zero;
     Vec4 q;
     void *p;
-    s32 zero;
     s32 a;
     s32 b;
 
     if (arg1 == 0x2C) {
         q = lbl_803BC830;
         fn_803A11D0(&q.x, &q.x, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C) + 0xBC);
+        zero = 0;
         p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
         M2C_FIELD(p, f32 *, 0xBC) = q.x;
         M2C_FIELD(p, f32 *, 0xC0) = q.y;
         M2C_FIELD(p, f32 *, 0xC4) = q.z;
         M2C_FIELD(p, f32 *, 0xC8) = q.w;
         a = M2C_FIELD(p, s32 *, 0xA4) | 0x02000000;
-        zero = 0;
         b = M2C_FIELD(p, s32 *, 0xB0) | 0x40;
         M2C_FIELD(p, s32 *, 0xEC) = zero;
         M2C_FIELD(p, s32 *, 0xA4) = a;
@@ -38540,8 +38540,10 @@ void *fn_801353AC(void *arg0) {
     return arg0;
 }
 
-#pragma opt_strength_reduction off
-s32 fn_80135400(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma cplusplus on
+extern "C" s32 fn_80135400(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma cplusplus off
+#pragma cplusplus off
     void *fn_8001787C(s32);
     void *fn_80135870(void *, void *, s32, s32, s32);
     void *fn_80135D70();
@@ -38555,10 +38557,10 @@ s32 fn_80135400(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         if ((0x2720 <= id && id <= 0x2721) || id == 0x2714) {
             goto make_a;
         }
-        if (id == 0x2728) {
-            goto make_b;
+        if (id != 0x2728) {
+            goto done;
         }
-        goto done;
+        goto make_b;
     make_a:
         obj = fn_8001787C(0x74);
         if (obj != NULL) {
@@ -38575,7 +38577,6 @@ s32 fn_80135400(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 done:
     return 0;
 }
-#pragma opt_strength_reduction reset
 void *fn_801354E4(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801C61A4(void *, s32);
