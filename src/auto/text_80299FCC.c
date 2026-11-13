@@ -3016,7 +3016,7 @@ void fn_8029EE30(s32 arg0, s32 arg1) {
 void fn_8029EF20(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    void *fn_8034B500(s32);
+    M2C_UNK fn_8034B500(s32);
     s32 temp_r31;
 
     temp_r31 = OSDisableInterrupts();
@@ -3028,10 +3028,10 @@ typedef struct Lvl8029EF70 { s32 value; } Lvl8029EF70;
 void fn_8029EF70(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    void *fn_8034B500(s32);
+    M2C_UNK fn_8034B500(s32);
     void fn_8034B0C0(void *);
-    u8 *obj = NULL;
     s32 level;
+    u8 *obj;
 
     level = OSDisableInterrupts();
     obj = (u8 *)fn_8034B500(arg0);
