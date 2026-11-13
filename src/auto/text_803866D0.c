@@ -8091,27 +8091,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            struct { const s32 *p; } b;
-            b.p = (const s32 *)((const u8 *)tbl + 0);
-            v = b.p[(flags >> 13) & 3];
+            v = tbl->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            struct { const s32 *p; } b;
-            b.p = (const s32 *)((const u8 *)tbl + 0x10);
-            v = b.p[(flags >> 16) & 0xF];
+            v = tbl->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            struct { const s32 *p; } b;
-            b.p = (const s32 *)((const u8 *)tbl + 0x30);
-            v = b.p[(flags >> 21) & 3];
+            v = tbl->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -9472,6 +9466,7 @@ base+=width*64;
 }
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs on
 s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 {
   void fn_8039EBFC();
@@ -9485,18 +9480,16 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   u32 flushSize;
   unsigned int count;
   u8 bits;
-  u32 half;
   const u32 *desc = (const u32 *) (&lbl_803DB600[arg1]);
   u8 *plane1;
   u8 *plane2;
   count = desc[2];
   bits = desc[1];
-  half = desc[3] >> 1;
   M2C_FIELD(arg0, void **, 0xC) = arg2;
   M2C_FIELD(arg0, u32 *, 8) |= 0x8000;
   M2C_FIELD(arg0, u8 *, 0x14) = bits;
   M2C_FIELD(arg0, u16 *, 0x16) = count;
-  M2C_FIELD(arg0, void **, 0x10) = arg2 + half;
+  M2C_FIELD(arg0, void **, 0x10) = arg2 + (desc[3] >> 1);
   if (bits == 32)
   {
     plane1 = first;
@@ -9573,8 +9566,10 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   DCFlushRange(M2C_FIELD(arg0, void **, 0xC), flushSize);
   return flushSize;
 }
-
 #pragma opt_strength_reduction on
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma auto_inline off
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma auto_inline off
@@ -20834,7 +20829,7 @@ return self;
 #pragma global_optimizer off
 s32 fn_803AE2F0(s32 arg0,s32 arg1,u8 *arg2) {
  s32 fn_803AE6B4(s32,s32,u8*);
- s32 fn_803AE7C4(s32,s32,u8*);
+ s32 fn_803AE7C4();
  s32 t;
  s32 ret;
  t=*(s32*)(arg2+4);
@@ -21016,14 +21011,12 @@ M2C_UNK fn_8037EDD0(s32,s32,s32);
 extern u8 *lbl_8056FC10;
 u8 *out;
 s32 attrlen;
-u8 *sizepos;
-s32 id;
-u8 *endpos;
+u8 *sizepos,*endpos;
 s32 tag,attrsize,len;
 u8 *attrs;
 s32 childsize,childlen;
 u8 *tail;
-s32 totalsize,totallen,shift,shift2;
+s32 totalsize,totallen,shift,id,shift2;
 u8 *node,*p;
 p=M2C_FIELD(arg2,u8**,8);
 if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
