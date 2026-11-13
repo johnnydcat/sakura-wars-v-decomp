@@ -7039,10 +7039,9 @@ void fn_802E8700(void) {
 }
 #pragma global_optimizer off
 
-#pragma push
 #pragma always_inline on
 #pragma dont_inline off
-#pragma auto_inline on
+#pragma auto_inline off
 #pragma scheduling off
 void fn_802E8774(u8 *arg0) {
 s32 fn_802ED2AC(u8);
