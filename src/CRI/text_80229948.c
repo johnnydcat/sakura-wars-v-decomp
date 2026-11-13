@@ -1558,6 +1558,11 @@ static inline void inline_set_time(volatile s32 *timer, s32 value) {
     timer[1] = value;
     timer[0] = 0;
 }
+typedef struct {
+    s32 count;
+    s32 period;
+    u64 time;
+} CriTimer;
 s32 __register_fragment(s32 exception_info, s32 toc);
 void __unregister_fragment(s32 id);
 void __close_all(void);
@@ -10315,7 +10320,7 @@ s32 fn_8023C3CC(s32 arg0) {
  void fn_8023C960(void *,void *,void *,void *,void *);
  u8 *self=(u8 *)arg0;
  s32 status;
- int result;
+ s32 ready;
  if(!M2C_FIELD(self,void **,0x350)) return -1;
  status=fn_8023B5D8(M2C_FIELD(self,void **,0x350));
  if(status==-1) return -1;
@@ -10325,9 +10330,10 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- result = (self[0x349]=1)-1;
- M2C_FIELD(self,s32 *,0x34C)=result;
- return result;
+ ready = 1;
+ self[0x349]=ready;
+ M2C_FIELD(self,s32 *,0x34C)=ready-1;
+ return ready - 1;
 }
 #pragma pop
 
