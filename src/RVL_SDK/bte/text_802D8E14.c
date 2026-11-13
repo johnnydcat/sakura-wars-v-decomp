@@ -10210,6 +10210,8 @@ q[0]=4;
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
+#pragma push
+#pragma global_optimizer off
 void fn_802F0284(u32 handle,s32 arg1) {
 extern u8 lbl_804DBB98[];
 extern u8 lbl_8041D4A8[],lbl_8041D4D4[];
@@ -13014,11 +13016,12 @@ s32 fn_802F6EAC(u8 *arg0) {
     s32 fn_802F6FC4(u8 *);
     extern u8 lbl_804DBFA0[],lbl_804D8ED8[],lbl_8041EBA4[];
     extern u8 lbl_8056F728[6],lbl_8056F720[5];
+    BteCtlBlock802F6EAC *ctl=(BteCtlBlock802F6EAC *)lbl_804DBFA0;
     s32 result;
     s32 i;
     u8 *p;
     M2C_FIELD(arg0, s32 *, 4)=3;
-    for(i=0,p=&lbl_804DBFA0[8];i<4;i++,p+=0x5C) {
+    for(i=0,p=&ctl->entries[0][0];i<4;i++,p+=0x5C) {
         if(p==arg0 || !p[0] || p[0x30]!=1) continue;
         result=fn_802E60E4(p+0x2A);
         if(lbl_804DBFA0[0]>=3)
