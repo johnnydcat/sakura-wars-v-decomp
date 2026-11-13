@@ -1,5 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { f32 value; } CurveScalar8037;
 typedef void *Arg8037E640;
 typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
@@ -1448,7 +1449,7 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1F4), u64 *, 0x60) & 0xA00) {
                 if (M2C_FIELD(arg0, s32 *, 0x214) != 0) {
                     f = lbl_805756A8;
-                    M2C_FIELD(arg0, u32 *, 0x214) -= 1U;
+                    M2C_FIELD(arg0, s32 *, 0x214)--;
                     lbl_805709D8 = 0;
                     lbl_805709D4 = 0;
                     M2C_FIELD(arg0, f32 *, 0x218) = f;
@@ -10102,6 +10103,7 @@ M2C_UNK fn_803A1010(void *,void *);
     f32 edges[3][8], ray[8], plane[8], points[8], distances[8], testRay[8], edgeRay[8], fallback[8], normal[4], hit[4], hit2[4];
     s32 var_r30;
     s32 var_r31;
+    f32 *arg2=p2;
     u8 *arg1=p1;
     u8 *arg0=p0;
     f32 *var_r21;
@@ -10198,8 +10200,8 @@ M2C_UNK fn_803A1010(void *,void *);
         if (lbl_805757B0 < var_f31) {
                 if (var_f31 <= lbl_805757B4) {
                 if (fn_803788CC(&points[0], arg1) != 0) {
-                    if ((s32)p2 != 0) {
-                        *p2 = lbl_805757B0;
+                    if ((s32)arg2 != 0) {
+                        *arg2 = lbl_805757B0;
                     }
                     return 1;
                 }
@@ -10215,7 +10217,7 @@ M2C_UNK fn_803A1010(void *,void *);
         points[6]=f; points[5]=e; points[4]=d; points[2]=c; points[1]=b; points[0]=a;
         }
 block_25:
-        if ((s32)p2 != 0) {
+        if ((s32)arg2 != 0) {
             var_f31 = lbl_805757B0;
             var_r25 = &points[0];
             temp_f30 = lbl_805757C0;
@@ -10290,17 +10292,17 @@ block_25:
                     var_r24_2 += 1;
                 } while (var_r21_3 < 8);
                 if (var_r30 == 0) {
-                    *p2 = distances[7];
+                    *arg2 = distances[7];
                 }
                 for (var_r21_3=7;var_r21_3>=0;--var_r21_3) {
                     f32 d=distances[var_r21_3];
-                    if(d>=var_f31 && d<*p2) *p2=d;
+                    if(d>=var_f31 && d<*arg2) *arg2=d;
                 }
             }
         }
         goto block_73;
     }
-    if ((s32)p2 != 0) {
+    if ((s32)arg2 != 0) {
         temp_f5_2 = M2C_FIELD(arg0,f32 *,0x0);
         temp_f4_2 = M2C_FIELD(arg0,f32 *,0x4);
         temp_f3_3 = M2C_FIELD(arg0,f32 *,0x8);
@@ -10312,7 +10314,7 @@ block_25:
         fallback[6] = normal[2];
         fn_80377A4C(&fallback[0], &plane[0], &hit2[0]);
         if (fn_803788CC(&hit2[0], arg1) != 0) {
-            *p2 = fn_803778A8((f32 *)arg0, &plane[0], 0);
+            *arg2 = fn_803778A8((f32 *)arg0, &plane[0], 0);
             return 0;
         }
         {
@@ -10326,7 +10328,7 @@ block_25:
         }
         fn_80377A4C(&fallback[0], &plane[0], &hit2[0]);
         if (fn_803788CC(&hit2[0], arg1) != 0) {
-            *p2 = fn_803778A8((f32 *)(arg0 + 0x10), &plane[0], 0);
+            *arg2 = fn_803778A8((f32 *)(arg0 + 0x10), &plane[0], 0);
             return 0;
         }
         fn_803A1010(&edgeRay[0], arg1);
@@ -10337,7 +10339,7 @@ block_25:
         edgeRay[4] = temp_f1_8;
         edgeRay[6] = temp_f4_3;
         edgeRay[7] = lbl_805757B4;
-        *p2 = fn_80377D60(0, 0, ray, edgeRay);
+        *arg2 = fn_80377D60(0, 0, ray, edgeRay);
         fn_803A1010(&edgeRay[0], arg1 + 0x10);
         temp_f4_4 = M2C_FIELD(arg1,f32 *,0x28) - M2C_FIELD(arg1,f32 *,0x18);
         temp_f3_5 = M2C_FIELD(arg1,f32 *,0x24) - M2C_FIELD(arg1,f32 *,0x14);
@@ -10347,8 +10349,8 @@ block_25:
         edgeRay[6] = temp_f4_4;
         edgeRay[7] = lbl_805757B4;
         temp_f1_10 = fn_80377D60(0, 0, ray, edgeRay);
-        if (temp_f1_10 < *p2) {
-            *p2 = temp_f1_10;
+        if (temp_f1_10 < *arg2) {
+            *arg2 = temp_f1_10;
         }
         fn_803A1010(&edgeRay[0], arg1 + 0x20);
         temp_f4_5 = M2C_FIELD(arg1,f32 *,0x8) - M2C_FIELD(arg1,f32 *,0x28);
@@ -10359,8 +10361,8 @@ block_25:
         edgeRay[6] = temp_f4_5;
         edgeRay[7] = lbl_805757B4;
         temp_f1_12 = fn_80377D60(0, 0, ray, edgeRay);
-        if (temp_f1_12 < *p2) {
-            *p2 = temp_f1_12;
+        if (temp_f1_12 < *arg2) {
+            *arg2 = temp_f1_12;
         }
         goto block_73;
     }
@@ -11503,7 +11505,8 @@ s32 fn_8037B180(void *arg0) {
  extern u8 lbl_803DA160[];
  M2C_UNK fn_80379EB8(void *, ...);
  void *fn_8037CF7C(s32,s32);
- Cmd12 *base=lbl_80439428;
+ Cmd12 *const base=lbl_80439428;
+ Cmd12 *src;
  void *obj;
  s32 state=M2C_FIELD(arg0,s32 *,0x38);
  if(state==0) goto zero;
@@ -11515,14 +11518,16 @@ s32 fn_8037B180(void *arg0) {
 zero:
  if(M2C_FIELD(arg0,s16 *,0x16)==0) {
  M2C_FIELD(arg0,s32 *,0x38)=state+1;
- if(!((s32(*)(void*,Cmd12,s32,s32,s32,s32))fn_8037A984)(arg0,base[10],0,0,0,0)) return fn_8037AA3C(arg0,3);
+ src=base+10;
+ if(!((s32(*)(void*,Cmd12,s32,s32,s32,s32))fn_8037A984)(arg0,*src,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
  }
 one:
  M2C_FIELD(arg0,s32 *,0x38)=1;
  if(M2C_FIELD(arg0,s32 *,0x28)<0) {
  M2C_FIELD(arg0,s32 *,0x38)=2;
- if(!((s32(*)(void*,Cmd12,s32,s32,s32,s32))fn_8037A984)(arg0,base[11],0,0,0,0)) return fn_8037AA3C(arg0,3);
+ src=base+11;
+ if(!((s32(*)(void*,Cmd12,s32,s32,s32,s32))fn_8037A984)(arg0,*src,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
  }
 two:
@@ -11536,11 +11541,13 @@ two:
  M2C_FIELD(obj,s32 *,8)=M2C_FIELD(arg0,s32 *,0x54);
  M2C_FIELD(obj,s32 *,12)=M2C_FIELD(arg0,s32 *,0x48);
  M2C_FIELD(arg0,s32 *,0x38)++;
- if(!((s32(*)(void*,Cmd12,s32,s32,s32,s32))fn_8037A984)(arg0,base[12],0,0,0,0)) return fn_8037AA3C(arg0,3);
+ src=base+12;
+ if(!((s32(*)(void*,Cmd12,s32,s32,s32,s32))fn_8037A984)(arg0,*src,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 three:
  M2C_FIELD(arg0,s32 *,0x38)=state+1;
- if(!((s32(*)(void*,Cmd12,s32,s32,s32,s32))fn_8037A984)(arg0,base[13],0,0,0,0)) return fn_8037AA3C(arg0,3);
+ src=base+13;
+ if(!((s32(*)(void*,Cmd12,s32,s32,s32,s32))fn_8037A984)(arg0,*src,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 }
 #pragma global_optimizer reset
