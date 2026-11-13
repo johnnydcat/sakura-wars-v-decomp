@@ -3084,6 +3084,7 @@ void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,con
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
+#pragma opt_store_scheduling off
 void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);s32 q;if(!p)return;memset(p,0,8);q=(s32)p;*p=0x170E;fn_802D92C0(q);}
 #pragma pop
 #pragma scheduling reset
@@ -9285,15 +9286,13 @@ s32 fn_802ED720(u16 arg0) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     void *p;
-    u16 *hp;
 
     p = fn_802D5BC0(2);
     if (p == NULL) {
         return 0;
     }
-    hp = (u16 *)((u8 *)p + 2);
-    hp[0] = 5;
-    hp[1] = 0;
+    M2C_FIELD(p, u16 *, 2) = 5;
+    M2C_FIELD(p, u16 *, 4) = 0;
     M2C_FIELD(p, u8 *, 8) = 3;
     M2C_FIELD(p, u8 *, 9) = 0x14;
     M2C_FIELD(p, u8 *, 0xA) = 2;
@@ -17748,19 +17747,19 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     type=M2C_FIELD(arg1,u8*,10);
     switch(type) {
     case 4: case 6: case 7: case 8:
-        p=arg0+5;
         arg0[3]=(type<<3)|5;
         arg0[4]=arg1[0];
+        p=arg0+5;
         for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
         return p;
     }
     switch(arg1[0]) {
-    case 1: p=arg0+4; arg0[3]=type<<3; break;
-    case 2: p=arg0+4; arg0[3]=(type<<3)|1; break;
-    case 4: p=arg0+4; arg0[3]=(type<<3)|2; break;
-    case 8: p=arg0+4; arg0[3]=(type<<3)|3; break;
-    case 16: p=arg0+4; arg0[3]=(type<<3)|4; break;
-    default: p=arg0+5; arg0[3]=(type<<3)|5; arg0[4]=arg1[0]; break;
+    case 1: arg0[3]=type<<3; p=arg0+4; break;
+    case 2: arg0[3]=(type<<3)|1; p=arg0+4; break;
+    case 4: arg0[3]=(type<<3)|2; p=arg0+4; break;
+    case 8: arg0[3]=(type<<3)|3; p=arg0+4; break;
+    case 16: arg0[3]=(type<<3)|4; p=arg0+4; break;
+    default: arg0[3]=(type<<3)|5; arg0[4]=arg1[0]; p=arg0+5; break;
     }
     for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
     return p;
