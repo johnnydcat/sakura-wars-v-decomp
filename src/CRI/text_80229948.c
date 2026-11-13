@@ -21286,7 +21286,6 @@ void fn_802534A4(void *arg0) {
 }
 
 #pragma push
-#pragma opt_propagation off
 void fn_80253520(void *arg0, s32 *arg1, s32 *arg2) {
 M2C_UNK fn_8024E658(s32,...);
 s32 fn_8027F204(void *,s32 *,s32 *);
