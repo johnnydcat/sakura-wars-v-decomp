@@ -560,7 +560,7 @@ extern "C" { static inline void CallVTask12(void *p) { ((VTask *) p)->v12(); } }
 extern "C" void fn_800643CC(void *);
 extern "C" void fn_80063A94(void *, s32);
 #pragma cplusplus reset
-typedef void Ret80022978;
+typedef void *Ret80022978;
 Ret80022978 fn_80022978();
 
 typedef struct Unk659C0 { s32 a, b; u8 pad[0x10]; s32 c, d; } Unk659C0;
@@ -13659,6 +13659,7 @@ s32 arg3;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
+    return arg0;
 }
 #pragma pop
 
@@ -14821,7 +14822,7 @@ M2C_FIELD(state,f32 *,0x54)=M2C_FIELD(state,f32 *,0x58);
 }
 #pragma global_optimizer reset
 void *fn_80024C48(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E5220[16];
 
     fn_80022978(arg0);
@@ -16101,7 +16102,7 @@ void fn_80028ACC(void *arg0, s32 arg1, s32 arg2) {
 }
 
 M2C_UNK fn_80028B0C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E52E0[16];
 
     fn_80022978(arg0);
@@ -16241,7 +16242,7 @@ void fn_80028E80(void *arg0) {
 }
 
 M2C_UNK fn_80028E8C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E5360[16];
 
     fn_80022978(arg0);
@@ -16298,7 +16299,7 @@ void fn_80028F88(Unk80028F88 *arg0, void *arg1) {
 
 #pragma dont_inline on
 void *fn_80029020(void *arg0) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E53A0[16];
 
     fn_80022978(arg0);
@@ -16349,7 +16350,7 @@ void fn_80029128(s32 *arg0) {
 }
 
 M2C_UNK fn_80029178(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     M2C_UNK fn_8039E28C();
     extern M2C_UNK lbl_803E53E0[16];
     extern const f32 lbl_80571060;
@@ -16892,7 +16893,7 @@ M2C_FIELD(state,f32 *,0x50)=M2C_FIELD(state,f32 *,0x54);
 }
 #pragma global_optimizer on
 M2C_UNK fn_8002A31C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E5460[16];
 
     fn_80022978(arg0);
@@ -17187,7 +17188,7 @@ void fn_8002AC60(void *arg0) {
 
 #pragma dont_inline on
 void *fn_8002AC78(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E5560[16];
 
     fn_80022978(arg0);
@@ -17616,7 +17617,7 @@ void fn_8002C360(void) {
 
 #pragma dont_inline on
 void *fn_8002C364(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E55E0[16];
 
     fn_80022978(arg0);
@@ -17763,7 +17764,7 @@ void fn_8002C758(void *arg0) {
 #pragma push
 #pragma auto_inline off
 void *fn_8002C768(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E5660[];
     u32 raw;
 
@@ -17902,7 +17903,7 @@ void fn_8002CA8C(void *arg0) {
 
 #pragma dont_inline on
 void *fn_8002CB7C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E56A0[16];
 
     fn_80022978(arg0);
@@ -18102,7 +18103,7 @@ void fn_8002D068(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
 M2C_UNK fn_8002D208(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E56E0[16];
     extern const f32 lbl_805710DC;
 
@@ -18575,7 +18576,7 @@ return PackColor8002EB20(ReadSwapF32((f32*)((u8*)next+4)),ReadSwapF32((f32*)((u8
 s32 fn_8002F684(void *, s32);
 #pragma opt_strength_reduction off
 M2C_UNK fn_8002EFBC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
- void fn_80022978();
+ void *fn_80022978();
  f32 one, zero;
  s32 off, i;
  u32 **p;
@@ -18807,7 +18808,7 @@ void fn_8002F724(void *arg0, s32 arg1, u32 arg2) {
 
 #pragma dont_inline on
 M2C_UNK fn_8002F87C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E5760[16];
 
     fn_80022978(arg0);
@@ -18879,7 +18880,7 @@ void fn_8002FA44(void *arg0) {
 
 #pragma opt_strength_reduction off
 void *fn_8002FB00(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     s32 fn_800301E0(void *, s32, s32, void *);
     f32 zero, one;
     s32 off, i;
@@ -19127,7 +19128,7 @@ f32 fn_800303C4(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
 #pragma dont_inline on
 M2C_UNK fn_80030460(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E57E0[16];
     extern const f32 lbl_80571110;
 
@@ -19283,7 +19284,7 @@ f32 fn_800308DC(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
 #pragma dont_inline on
 M2C_UNK fn_80030978(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E5820[16];
     extern const f32 lbl_80571118;
 
@@ -19473,7 +19474,7 @@ M2C_UNK fn_800310B8(s32 *arg0) {
 
 #pragma dont_inline on
 M2C_UNK fn_80031164(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E5860[16];
 
     fn_80022978(arg0);
@@ -19586,7 +19587,7 @@ void fn_80031624(void *arg0) {
 
 #pragma dont_inline on
 M2C_UNK fn_800316E0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E58A0[16];
     extern const f32 lbl_80571138;
 
@@ -20811,7 +20812,7 @@ void fn_80033D30(Unk80033D30 *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline on
 /* vtable setup for lbl_803E5A20 */
 void *fn_80033E20(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E5A20[16];
 
     fn_80022978(arg0);
@@ -21265,7 +21266,7 @@ void fn_80034AF8(void *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_80034B20(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
- void fn_80022978();
+ void *fn_80022978();
  extern M2C_UNK lbl_803E5B20[16];
  extern const f32 lbl_80571188, lbl_8057118C;
  u32 u;
@@ -22848,7 +22849,7 @@ f32 fn_80038AB8(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 }
 
 void *fn_80038B54(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E5BE0[16];
     extern const f32 lbl_805711C0;
     u32 raw;
@@ -24741,7 +24742,7 @@ SetVec4_80046DF0(arg1, M2C_FIELD(arg0,f32 *,0x70)*farg0+SwapF32p_8004747C(&p[1])
 }
 
 void *fn_8003FA48(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
- void fn_80022978();
+ void *fn_80022978();
  f32 fn_8039E128(f32);
  extern M2C_UNK lbl_803E5C98[16];
  extern const f32 lbl_805712A8;
@@ -25343,7 +25344,7 @@ s32 fn_80041670(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma dont_inline on
 M2C_UNK fn_800416C4(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E5CD8[16];
 
     fn_80022978(arg0);
@@ -25441,7 +25442,7 @@ fn_8039E338((s32)arg1,(s32)arg1,(s32)&v);
 }
 /* vtable setup for lbl_803E5D18 */
 M2C_UNK fn_80041AA0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E5D18[16];
 
     fn_80022978(arg0);
@@ -25522,7 +25523,7 @@ void fn_80041D54(s32 arg0, s32 arg1) {
 }
 
 void *fn_80041D64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E5D78[];
     extern const f32 lbl_805712E0;
     extern const f32 lbl_805712E4;
@@ -26055,7 +26056,7 @@ M2C_FIELD(M2C_FIELD(arg0,void **,0x28),u16 *,0x58)|=1;
 
 #pragma global_optimizer off
 M2C_UNK fn_80043300(void *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
- void fn_80022978(void *);
+ void *fn_80022978(void *);
  void *fn_8001FE80(void *,s32);
  void *data; u32 count; void *found;
  u32 index; void *table; u32 raw;
@@ -26247,7 +26248,7 @@ void fn_80043800(void *arg0) {
 }
 
 M2C_UNK fn_8004380C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E5EB8[];
 
     fn_80022978(arg0);
@@ -26361,7 +26362,7 @@ void fn_80043BDC(void *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_80043C04(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E5EF8[];
 
     fn_80022978(arg0);
@@ -26462,7 +26463,7 @@ void fn_80043F5C(void *arg0, s32 arg1) {
 }
 
 void *fn_80043F84(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     void fn_80044504(void *);
     extern u8 lbl_803E5F38[];
     extern const f32 lbl_80571350;
@@ -26698,7 +26699,7 @@ fn_80044504(arg0); return;
 #pragma dont_inline on
 /* vtable setup for lbl_803E5F78 */
 void *fn_800446EC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E5F78[16];
 
     fn_80022978(arg0);
@@ -26741,7 +26742,7 @@ void fn_800447E8(s32 arg0, s32 arg1) {
 }
 
 M2C_UNK fn_800447F0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     s32 fn_80044D10(void *);
     extern u8 lbl_803E5FB8[];
     extern const f32 lbl_80571360;
@@ -26957,7 +26958,7 @@ void fn_80044E5C(void *arg0,s32 arg1,s32 arg2) {
 
 #pragma dont_inline on
 M2C_UNK fn_80044F64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E5FF8[];
 
     fn_80022978(arg0);
@@ -27043,7 +27044,7 @@ void fn_800451A4(void *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_800451CC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E6038[];
     extern const f32 lbl_80571370;
 
@@ -27213,7 +27214,7 @@ f32 fn_80045774(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
 #pragma dont_inline on
 M2C_UNK fn_80045810(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E6078[];
 
     fn_80022978(arg0);
@@ -27360,7 +27361,7 @@ f32 fn_80045CC8(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 }
 
 M2C_UNK fn_80045D64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     s32 fn_80046294(void *, s32);
     extern u8 lbl_803E60B8[];
     extern const f32 lbl_80571390;
@@ -27644,7 +27645,7 @@ void fn_800465F4(void *arg0,s32 arg1,s32 arg2) {
 
 #pragma dont_inline on
 M2C_UNK fn_80046704(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E60F8[];
 
     fn_80022978(arg0);
@@ -27777,7 +27778,7 @@ f32 fn_80046B24(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
 #pragma dont_inline on
 M2C_UNK fn_80046BC0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E6138[];
 
     fn_80022978(arg0);
@@ -27990,7 +27991,7 @@ M2C_UNK fn_8004726C(s32 *arg0) {
 }
 
 M2C_UNK fn_80047370(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E6178[];
 
     fn_80022978(arg0);
@@ -28108,7 +28109,7 @@ void fn_800477FC(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 void *fn_80047824(void *arg0) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E61B8[16];
     extern const f32 lbl_805713D0;
 
@@ -28189,7 +28190,7 @@ void fn_80047A44(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 M2C_UNK fn_80047A64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E61F8[16];
     extern const f32 lbl_805713D8;
 
@@ -28269,7 +28270,7 @@ void fn_80047C90(void *arg0, s32 arg1) {
 }
 
 void *fn_80047CB0(void *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
-void fn_80022978(); M2C_UNK fn_8004822C();
+void *fn_80022978(); M2C_UNK fn_8004822C();
 extern u8 lbl_803E6238[]; extern const f32 lbl_805713E0; extern const f32 lbl_805713E4;
 u32 raw;
 fn_80022978(arg0,arg1,arg2,arg3);
@@ -28724,7 +28725,7 @@ return;
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 M2C_UNK fn_80048B28(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E62B8[16];
     extern const f32 lbl_805713F0;
 
@@ -28957,7 +28958,7 @@ f32 fn_80049288(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
 #pragma dont_inline on
 M2C_UNK fn_80049324(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E6338[16];
     extern const f32 lbl_80571408;
 
@@ -29374,7 +29375,7 @@ return;
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 M2C_UNK fn_8004A2A4(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E63B8[16];
     extern const f32 lbl_80571418;
 
@@ -29506,7 +29507,7 @@ f32 fn_8004A720(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
 #pragma dont_inline on
 void *fn_8004A7BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E63F8[16];
     extern const f32 lbl_80571420;
 
@@ -29708,7 +29709,7 @@ void fn_8004AF60(s32 *arg0) {
 
 #pragma dont_inline on
 void *fn_8004B040(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E6438[16];
     extern const f32 lbl_80571438;
 
@@ -29899,7 +29900,7 @@ void fn_8004B640(void *arg0) {
 #pragma dont_inline on
 #pragma dont_inline on
 void *fn_8004B64C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
- void fn_80022978();
+ void *fn_80022978();
  extern u8 lbl_803E64B8[];
  extern const f32 lbl_80571450;
  u32 x;
@@ -30086,7 +30087,7 @@ extern "C" void fn_8004B8E0(void *arg0) {
 #pragma cplusplus reset
 
 void *fn_8004BA20(void *arg0) {
- void fn_80022978();
+ void *fn_80022978();
  void fn_80022E60(void *);
  extern u8 lbl_803E64F8[];
  extern const f32 lbl_80571458;
@@ -30214,7 +30215,7 @@ void fn_8004BCA8(void *arg0) {
 #pragma opt_common_subs reset
 
 M2C_UNK fn_8004BDE8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
- void fn_80022978();
+ void *fn_80022978();
  void fn_80022E60(void *);
  void fn_8004C408(void *);
  extern u8 lbl_803E6538[];
@@ -30449,7 +30450,7 @@ return;
 #pragma global_optimizer reset
 
 void *fn_8004C55C(void *arg0) {
- void fn_80022978();
+ void *fn_80022978();
  void fn_80022E60(void *);
  extern u8 lbl_803E6578[];
  extern const f32 lbl_80571468;
@@ -30561,7 +30562,7 @@ extern "C" void fn_8004C830(void *arg0, f32 farg0) {
 #pragma cplusplus reset
 
 M2C_UNK fn_8004C920(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
- void fn_80022978();
+ void *fn_80022978();
  void fn_80022E60(void *);
  M2C_UNK fn_8004CF88(void *);
  extern u8 lbl_803E65B8[];
@@ -30801,7 +30802,7 @@ return;
 #pragma global_optimizer reset
 
 void *fn_8004D0E8(void *arg0) {
- void fn_80022978();
+ void *fn_80022978();
  void fn_80022E60(void *);
  extern u8 lbl_803E65F8[];
  extern const f32 lbl_80571478;
@@ -31080,7 +31081,7 @@ void fn_8004D894(void *arg0) {
 
 #pragma auto_inline off
 M2C_UNK fn_8004DA24(void *arg0) {
- void fn_80022978();
+ void *fn_80022978();
  void fn_80022E60(void *);
  extern u8 lbl_803E6678[];
  extern const f32 lbl_80571488;
@@ -31262,7 +31263,7 @@ void fn_8004DE4C(void *arg0) {
 #pragma push
 #pragma dont_inline on
 void *fn_8004DFDC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
- void fn_80022978();
+ void *fn_80022978();
  void fn_80022E60(void *);
  s32 fn_8004E604(void *,s32);
  extern u8 lbl_803E66B8[];
@@ -31525,7 +31526,7 @@ from_argument:
 #pragma global_optimizer reset
 
 void *fn_8004E940(void *arg0) {
- void fn_80022978();
+ void *fn_80022978();
  void fn_80022E60(void *);
  extern u8 lbl_803E66F8[];
  extern const f32 lbl_80571498;
@@ -31673,7 +31674,7 @@ value=fn_8039E128(diff);value+=base;M2C_FIELD(arg0,f32*,0x34)=value;break;
 }
 
 s32 fn_8004EE54(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
- void fn_80022978();
+ void *fn_80022978();
  void fn_80022E60(void *);
  extern u8 lbl_803E6738[];
  extern const f32 lbl_805714A0;
@@ -31971,7 +31972,7 @@ extern "C" void fn_8004F828(void *arg0) {
 #pragma push
 #pragma dont_inline on
 void *fn_8004F900(void *arg0, void *arg1, s32 arg2, s32 arg3) {
- void fn_80022978();
+ void *fn_80022978();
  void fn_8037E2BC(void *);
  extern u8 lbl_803E67B8[];
  extern const f32 lbl_805714C0;
@@ -32114,7 +32115,7 @@ extern "C" void fn_8004FD2C(void *arg0) {
 
 #pragma dont_inline on
 void *fn_8004FE04(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E67F8[16];
 
     fn_80022978(arg0);
@@ -32190,7 +32191,7 @@ fn_803A1010((u8 *)mgr+0x2C,vec);
 }
 
 M2C_UNK fn_800500B0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E6838[];
     u32 raw;
     u32 count;
@@ -32424,7 +32425,7 @@ void fn_80050628(void *arg0) {
 }
 
 M2C_UNK fn_80050900(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     s32 fn_8037D2CC(s32, s32, s32);
     extern u8 lbl_803E68B8[];
     extern s32 lbl_8056FDA0;
@@ -32609,7 +32610,7 @@ void fn_80051080(void *arg0) {
 
 #pragma dont_inline on
 void *fn_80051098(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E6938[16];
 
     fn_80022978(arg0);
@@ -32656,7 +32657,7 @@ void fn_800511A0(void *arg0) {
 }
 
 void *fn_80051248(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-void fn_80022978();
+void *fn_80022978();
 extern M2C_UNK lbl_803E6978[16];
 extern const f32 lbl_805714E8;
 u32 raw, raw2;
@@ -35846,7 +35847,7 @@ void fn_80059E88(void *arg0) {
 #pragma push
 #pragma dont_inline on
 M2C_UNK fn_80059E94(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E6C38[];
     extern const f32 lbl_805715E0;
     extern const f32 lbl_805715E4;
@@ -35987,7 +35988,7 @@ void fn_8005A184(void *arg0, void *arg1) {
 }
 
 M2C_UNK fn_8005A1D0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E6C78[];
     extern const f32 lbl_805715F0;
     extern const f32 lbl_805715F4;
@@ -36119,7 +36120,7 @@ void fn_8005A4B4(void *arg0, void *arg1) {
 }
 
 void *fn_8005A500(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     void fn_8005AA7C(void *, f32);
     extern u8 lbl_803E6CB8[];
     extern const f32 lbl_805715F8;
@@ -36350,7 +36351,7 @@ M2C_FIELD(arg0,f32*,108)=M2C_FIELD(arg0,f32*,76);
 #pragma pop
 
 M2C_UNK fn_8005AC64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     s32 fn_8005B1CC(void *, f32);
     extern u8 lbl_803E6CF8[];
     u32 raw;
@@ -36686,7 +36687,7 @@ void fn_8005B4CC(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Arg8005B4CC *arg3) {
 }
 #pragma pop
 void *fn_8005B5FC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E6D38[];
     u32 raw;
     u32 type;
@@ -36775,7 +36776,7 @@ void fn_8005B84C(void *arg0, void *arg1, f32 scale) {
 #pragma inline_depth reset
 #pragma dont_inline reset
 M2C_UNK fn_8005B918(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E6D78[];
     u32 raw;
     u32 type;
@@ -36978,7 +36979,7 @@ f32 fn_8005BEE0(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 }
 
 M2C_UNK fn_8005BF7C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E6DB8[];
     extern const f32 lbl_80571620;
     extern const f32 lbl_80571624;
@@ -37181,7 +37182,7 @@ f32 fn_8005C4BC(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 }
 
 void *fn_8005C558(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     s32 fn_8005CAC4(void *, s32);
     extern u8 lbl_803E6DF8[];
     extern const f32 lbl_80571628;
@@ -37922,7 +37923,7 @@ void fn_8005DE24(s32 *arg0) {
 }
 
 void *fn_8005DF04(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern u8 lbl_803E6EB8[];
     extern const f32 lbl_80571650;
     extern const f32 lbl_80571654;
@@ -38079,7 +38080,7 @@ void fn_8005E368(void *arg0, void *arg1) {
 #pragma opt_common_subs off
 #pragma opt_propagation off
 s32 fn_8005E3B4(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-void fn_80022978(void *);
+void *fn_80022978(void *);
 void fn_8037E2BC(void *);
 s32 fn_80022E30(void *);
 extern u8 lbl_803E6EF8[];
@@ -38260,7 +38261,7 @@ void fn_8005E8CC(void *arg0, void *arg1) {
 #pragma dont_inline on
 /* vtable setup for lbl_803E6F38 */
 void *fn_8005E9F0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E6F38[16];
 
     fn_80022978(arg0);
@@ -38654,7 +38655,7 @@ void fn_8005F6A4(void *arg0)
 
 #pragma dont_inline on
 M2C_UNK fn_8005F7B0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E6FB8[16];
     extern const f32 lbl_805716A0;
 
@@ -38787,7 +38788,7 @@ void fn_8005FA7C(void *arg0)
 }
 
 M2C_UNK fn_8005FB88(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E6FF8[16];
     extern const f32 lbl_805716B8;
 
@@ -38998,7 +38999,7 @@ void fn_80060240(void *arg0) {
 
 #pragma dont_inline on
 void *fn_80060258(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80022978();
+    void *fn_80022978();
     extern M2C_UNK lbl_803E7078[16];
 
     fn_80022978(arg0);
