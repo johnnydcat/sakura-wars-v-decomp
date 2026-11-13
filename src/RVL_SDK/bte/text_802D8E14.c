@@ -5328,7 +5328,6 @@ static inline void *fn_802E3BD8_init(u8 *p, void *addr) {
 
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling 601
 void *fn_802E3BD8(void *arg0) {
     void *memcpy(void *, const void *, unsigned long);
     M2C_UNK memset(void *, s32, s32);
@@ -6917,7 +6916,7 @@ s32 fn_802E822C(s32 arg0,BteArg822C arg1) {
  old=p[0x7F];
  if(old==5)return 1;
  p[0x7F]=5;
- if(fn_802EB944(arg0,arg1))return 1;
+ if(((u8 (*)(s32,BteArg822C))fn_802EB944)(arg0,arg1))return 1;
  p[0x7F]=old;
  return 3;
 }
