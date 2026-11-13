@@ -21318,7 +21318,6 @@ void fn_802534A4(void *arg0) {
 }
 
 #pragma push
-#pragma opt_propagation off
 void fn_80253520(void *arg0, s32 *arg1, s32 *arg2) {
 M2C_UNK fn_8024E658(s32,...);
 s32 fn_8027F204(void *,s32 *,s32 *);
@@ -26888,15 +26887,14 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
         s = ((u8 **)arg1)[0] + off;
         d = ((u8 **)arg2)[0] + off;
         Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
-        { s32 off;
         off = arg0[0];
         s = ((u8 **)arg1)[1];
         d = ((u8 **)arg2)[1];
         s += off;
         d += off;
         Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
-        }
     }
+    { u64 a,b;
     off = arg0[1];
     n = M2C_FIELD(arg2, s16 *, 0xE) / 8;
     if (!(off & 0x1F)) {
@@ -26913,6 +26911,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
         C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT()
         C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT()
         C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW()
+    }
     }
 #undef Y_ROW_Z
 #undef Y_ROW
