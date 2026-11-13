@@ -2180,6 +2180,7 @@ static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLin
 }
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_lifetimes on
 void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     extern volatile u32 lbl_80570278;
     extern volatile u32 lbl_8057027C;
@@ -2190,10 +2191,10 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     u32 *arg3 = p3;
     u32 *arg4 = p4;
     s32 big;
-    u32 flags;
-    u32 lo;
+    u64 flags;
     u32 v1, v2, v3, v4;
     u16 *regs;
+    u32 xof;
 
     {
         s32 mode;
@@ -2243,51 +2244,44 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
         *arg4 >>= 5;
     }
     regs = (u16 *)lbl_804A6660;
-    flags = lbl_80570278;
     v1 = *arg1;
-    lo = lbl_8057027C;
     regs[0xF] = v1;
-    lbl_8057027C = lo;
-    lbl_80570278 = flags | 0x10000;
-    regs[0xE] = ((big << 12) | (v1 >> 16)) | (M2C_FIELD(arg0, u8 *, 0x3C) << 8);
-    flags = lbl_80570278;
-    lo = lbl_8057027C;
-    lbl_8057027C = lo;
-    lbl_80570278 = flags | 0x20000;
-    flags = lbl_80570278;
+    flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
+    lbl_8057027C = (u32)flags;
+    lbl_80570278 = (u32)((flags | ((u64)0x10000 << 32)) >> 32);
+    xof = M2C_FIELD(arg0, u8 *, 0x3C) << 8;
+    regs[0xE] = ((big << 12) | (v1 >> 16)) | xof;
+    flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
+    lbl_8057027C = (u32)flags;
+    lbl_80570278 = (u32)((flags | ((u64)0x20000 << 32)) >> 32);
     v2 = *arg2;
-    lo = lbl_8057027C;
-    lbl_8057027C = lo;
-    lbl_80570278 = flags | 0x1000;
-    flags = lbl_80570278;
-    lo = lbl_8057027C;
     regs[0x13] = v2;
-    lbl_8057027C = lo;
+    flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
+    lbl_8057027C = (u32)flags;
+    lbl_80570278 = (u32)((flags | ((u64)0x1000 << 32)) >> 32);
     regs[0x12] = v2 >> 16;
-    lbl_80570278 = flags | 0x2000;
+    flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
+    lbl_8057027C = (u32)flags;
+    lbl_80570278 = (u32)((flags | ((u64)0x2000 << 32)) >> 32);
     if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
         v3 = *arg3;
-        flags = lbl_80570278;
-        lo = lbl_8057027C;
-        lbl_8057027C = lo;
-        lbl_80570278 = flags | 0x4000;
-        flags = lbl_80570278;
-        lo = lbl_8057027C;
         regs[0x11] = v3;
-        lbl_8057027C = lo;
-        lbl_80570278 = (((unsigned long long)flags << 32) | (1ULL << 47)) >> 32;
-        flags = lbl_80570278;
+        flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
+        lbl_8057027C = (u32)flags;
+        lbl_80570278 = (u32)((flags | ((u64)0x4000 << 32)) >> 32);
         regs[0x10] = v3 >> 16;
-        lo = lbl_8057027C;
+        flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
+        lbl_8057027C = (u32)flags;
+        lbl_80570278 = (u32)((flags | ((u64)0x8000 << 32)) >> 32);
         v4 = *arg4;
         regs[0x15] = v4;
-        lbl_8057027C = lo;
-        lbl_80570278 = flags | 0x400;
-        flags = lbl_80570278;
-        lo = lbl_8057027C;
+        flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
+        lbl_8057027C = (u32)flags;
+        lbl_80570278 = (u32)((flags | ((u64)0x400 << 32)) >> 32);
         regs[0x14] = v4 >> 16;
-        lbl_8057027C = lo;
-        lbl_80570278 = flags | 0x800;
+        flags = ((u64)lbl_80570278 << 32) | lbl_8057027C;
+        lbl_8057027C = (u32)flags;
+        lbl_80570278 = (u32)((flags | ((u64)0x800 << 32)) >> 32);
     }
 }
 #pragma pop
@@ -3828,6 +3822,7 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
 #pragma opt_common_subs off
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
+s32 hi, mid;
 s32 i,sign,b2,b1,b0,base,qpart,spart,hpart;
 s32 predictor,step,delta,remainder,half,quarter;
 f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
@@ -3843,11 +3838,12 @@ if(remainder>=step){b2=1;remainder-=step;}
 half=step/2;if(remainder>=half){b1=1;remainder-=half;}
 quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
 qpart=quarter*b0;base=quarter/2;spart=step*b2;hpart=half*b1;
-delta=(1-sign*2)*((qpart+spart)+(base+hpart));
+delta=((qpart+spart)+(base+hpart))*(1-sign*2);
 if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
 predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
-output[i/2]|=(u8)(sign*8+(b0+(b2*4+b1*2)))<<(((i&1)-1)&4);
-step=(s32)(step*table[b1*2+(b0+b2*4)]);
+hi=b2*4; mid=b1*2;
+output[i/2]|=(u8)(sign*8+(b0+(hi+mid)))<<(((i&1)-1)&4);
+step=(s32)(step*table[mid+(b0+hi)]);
 if(step<=127)step=127;if(step>=0x6000)step=0x6000;
 }
 state[0]=predictor;state[1]=step;state[2]=delta;state[3]=remainder;state[4]=half;state[5]=quarter;
@@ -9047,8 +9043,9 @@ remaining=(u32)lbl_805703D0-(u32)lbl_805703CC;
 chunk=remaining<251?remaining:251;
 address=lbl_805703C8+lbl_805703CC;
 msg[0]=address;msg[1]=address>>8;msg[2]=address>>16;msg[3]=address>>24;
+i.v=0;
 src.v=base+0xE8;
-for(i.v=0;i.v<chunk;i.v++) msg[i.v+4]=*((u8 *)(((u32)src.v+lbl_805703CC)+i.v)+8);
+for(;chunk>i.v;++i.v) msg[i.v+4]=*((u8 *)((lbl_805703CC+(u32)src.v)+i.v)+8);
 lbl_805703CC+=chunk;
 fn_802D33E0((s32)(base+0x8D8),lbl_805703CC);
 fn_802E223C(0xFC4C,(u8)(chunk+4),msg,(void (*)(void))fn_802D0740);
@@ -11337,12 +11334,16 @@ L_802D551C:
 #pragma opt_propagation off
 #pragma opt_lifetimes on
 void fn_802D5530(u8 index,u32 size,u16 count,u8 *buffer){
-u16 i;u8 *last=0;
+u8 *next;
 u8 *footer;
-u32 aligned=(size+3)&~3;
-u16 stride=aligned+12;
+u8 *last=0;
+u16 i;
+u16 stride;
+u32 aligned;
 u8 *base=lbl_804AC628+0x54;
 u8 *table=base+0x30000;
+aligned=(size+3)&~3;
+stride=aligned+12;
 M2C_FIELD(table+index*4,u8**,-0x75e4)=buffer;
 M2C_FIELD(table+index*4,u8**,-0x75c0)=buffer+stride*count;
 M2C_FIELD(table+index*2,u16*,-0x759c)=stride;
@@ -11355,7 +11356,8 @@ for(i=0;i<count;i++){
 buffer[5]=0xf0;buffer[4]=index;buffer[6]=0;
 footer=buffer+aligned;
 *(u32*)(footer+8)=0xddbaddba;
-*(u8**)buffer=buffer+stride;last=buffer;buffer=*(u8**)buffer;
+next=buffer+stride;
+*(u8**)buffer=next;last=buffer;buffer=next;
 }
 *(u8**)last=0;
 M2C_FIELD(base+0x30000+index*16,u8**,-0x7670)=last;
