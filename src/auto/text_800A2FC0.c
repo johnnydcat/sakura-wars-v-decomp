@@ -259,6 +259,14 @@ extern s32 lbl_803ECCD8[14];
 extern char lbl_803B9E10[], lbl_803B9E24[];
 extern const f32 lbl_80571FD8, lbl_80571FE0;
 extern const f32 lbl_80571CF8, lbl_80571CFC;
+typedef struct GcdRecordAA110 {
+    f32 x, y, z, w;
+    u32 flags0, flags1, flags2, flags3;
+    f32 sx, sy, sz, sw;
+} GcdRecordAA110;
+typedef struct GcdIdPairAA110 {
+    u32 id, parent;
+} GcdIdPairAA110;
 static inline void CleanupCollectionA5C9C(void *p) { void fn_800A9750(void *); M2C_UNK fn_8009BBE4(void *); fn_800A9750(p); fn_8009BBE4(p); if(p) fn_800A9750(p); }
 static inline u32 SwapWordAD508(u32 value) { return __lwbrx(&value,0); }
 static inline u16 SwapHalfAD508(u16 value) { return __lhbrx(&value,0); }
@@ -31948,7 +31956,6 @@ u8 *chunks;
 s32 i;
 void *atlas;
 s32 col;
-void *rs,*data,*map;
 void *file,*p;
 u32 flags,raw;
 s32 id,type,slot,size;
@@ -31957,18 +31964,21 @@ file=M2C_FIELD(arg0,void**,0xc0);
 flags=M2C_FIELD(file,u32*,4);
 if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
+{
+void *data,*rs;
 data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
-map=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x4c54484d,M2C_FIELD(file,s32*,0x4c));
+chunks=((u8*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x4c54484d,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 atlas=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x47545041,M2C_FIELD(file,s32*,0x4c));
-if(!data || !rs || !map) {fn_800179FC((s32)arg0,(void*)(lbl_803BAA1C+9));goto error;}
+if(!data || !rs || !chunks) {fn_800179FC((s32)arg0,(void*)(lbl_803BAA1C+9));goto error;}
 p=fn_8001787C(0x164);
 if(p) p=fn_800AE3C4(p,(s32)arg0,(u32*)data,(u32*)rs);
 M2C_FIELD(arg0,void**,0x94)=p;
-chunks=(u8*)map+Swap32_B071C(M2C_FIELD(map,u32*,8));
+chunks=chunks+Swap32_B071C(M2C_FIELD(chunks,u32*,8));
+}
 for(col=0,i=0,off=0,row=0;i<M2C_FIELD(arg0,s32*,0xa8);off+=16,i++) {
 void *entry=(u8*)M2C_FIELD(arg0,void**,0xac)+off;
 id=-1;
