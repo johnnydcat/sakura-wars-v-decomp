@@ -294,6 +294,9 @@ typedef struct BlockHead8037 {
     u32 size;
     u32 unk20, unk24, unk28, unk2C;
 } BlockHead8037;
+static inline s32 BlockNull8037(BlockHead8037 *blk) {
+    return blk == NULL;
+}
 typedef struct HeapNode8037 {
     u32 magic;
     u32 unk4;
@@ -2926,7 +2929,7 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  void *ctx=(void*)lbl_805709A0;
  s32 *p5=arg5;
  u8 *out;
- s32 p4=arg4;
+ u8 *p4=(u8*)arg4;
  s32 p3=arg3,p2=arg2,p1=arg1;
  void *p0=arg0;
  s32 zero;
@@ -2962,7 +2965,7 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  fn_8037EDD0(buf,M2C_FIELD(p0,void**,0xCC),size);
  M2C_FIELD(out,void**,0xA4)=buf;M2C_FIELD(out,s32*,0xA8)=size;
  } else { M2C_FIELD(out,void**,0xA4)=(void*)zero;M2C_FIELD(out,s32*,0xA8)=zero; }
- M2C_FIELD(p0,s32*,0xFC)=zero;M2C_FIELD(out,s32*,0x84)=p4;M2C_FIELD(out,void**,0x80)=(void*)zero;
+ M2C_FIELD(p0,s32*,0xFC)=zero;M2C_FIELD(out,u8**,0x84)=p4;M2C_FIELD(out,void**,0x80)=(void*)zero;
  *p5=(s32)out;p5=(s32*)(out+0x80);
  if(M2C_FIELD(p0,void**,0xC0)) {
  p5=(s32*)fn_8036B3F4(M2C_FIELD(p0,void**,0xC0),p1,p2,p3,(s32)out,p5);if(!p5)return 0;
@@ -3990,13 +3993,12 @@ extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     fn_8039289C(temp_r30.value, 0x13, (mode=0, arg1 && (mode=2),mode));
     fn_803914A0(temp_r30.value, arg0);
     fn_80392908(temp_r30.value);
+    mode = 7;
     M2C_FIELD(temp_r31.value, s32 *, 0x124) = 1;
     M2C_FIELD(temp_r30.value, s32 *, 0x48) = M2C_FIELD(temp_r31.value, s32 *, 0x120);
     M2C_FIELD(temp_r30.value, s32 *, 0x50) = 0;
     M2C_FIELD(temp_r30.value, s32 *, 0x4C) = M2C_FIELD(temp_r31.value, s32 *, 0x20);
-    mode = 7;
-    arg2 = 2;
-    temp_r3 = fn_80362AA4(temp_r31.value, mode, arg2);
+    temp_r3 = fn_80362AA4(temp_r31.value, mode, 2);
     if ((s32)temp_r3 == 0) return 0;
     M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), void **, 4) = fn_8036D154;
     M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), s32 *, 0) = temp_r30.value;
@@ -12832,105 +12834,107 @@ if(!block){fail:return NULL;}
  return alloc+0x30;
 }
 
-#pragma scheduling 7450
+#pragma push
+#pragma opt_propagation on
 void fn_8037D88C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_80379DBC(void *, ...);
     extern u8 lbl_803DA3E8[];
-    u8 *heap;
-    u8 *block;
-    u8 *node;
+    HeapHead8037 *heap;
+    BlockHead8037 *block;
+    BlockHead8037 *node;
+    BlockHead8037 *next;
+    BlockHead8037 **link;
     u32 magic;
-    u8 *next;
-    u8 **link;
 
     if (arg0 == 0) {
         fn_80379D08(lbl_803DA3E8 + 0x49, arg1);
         return;
     }
-    node = (u8 *)arg0 - 0x30;
-    magic = M2C_FIELD(node, u32 *, 0);
-    heap = M2C_FIELD(node, u8 **, 0x18);
+    node = (BlockHead8037 *)((u8 *)arg0 - 0x30);
+    magic = node->magic;
+    heap = (HeapHead8037 *)node->heap;
     if (magic != 0x80485A49) {
         fn_80379DBC(lbl_803DA3E8 + 0x66, arg1);
         return;
     }
-    if (M2C_FIELD(node, u32 *, 0x28) != 0) {
-        M2C_FIELD(node, u32 *, 0x28)--;
+    if (node->unk28 != 0) {
+        node->unk28--;
         return;
     }
-    block = M2C_FIELD(node, u8 **, 0xC);
-    M2C_FIELD(node, u32 *, 0) = magic & 0x7FFFFFFF;
-    if (block == NULL) goto unlinked;
-    M2C_FIELD(block, u8 **, 0x8) = M2C_FIELD(node, u8 **, 0x8);
+    block = node->next;
+    node->magic = magic & 0x7FFFFFFF;
+    if (node->next == NULL) goto unlinked;
+    block->prev = node->prev;
 unlinked:
-    block = M2C_FIELD(node, u8 **, 0x8);
+    block = node->prev;
     if (block != NULL) {
-        M2C_FIELD(block, u8 **, 0xC) = M2C_FIELD(node, u8 **, 0xC);
+        block->next = node->next;
     } else {
-        M2C_FIELD(heap, u8 **, 0x1C) = M2C_FIELD(node, u8 **, 0xC);
+        heap->unk1C = node->next;
     }
-    next = M2C_FIELD(node, u8 **, 0x14);
-    if (next != NULL && !(M2C_FIELD(next, u32 *, 0) & 0x80000000)) {
-        block = M2C_FIELD(next, u8 **, 0xC);
+    next = node->nextFree;
+    if (next != NULL && !(next->magic & 0x80000000)) {
+        block = next->next;
         if (block != NULL) {
-            M2C_FIELD(block, u8 **, 0x8) = M2C_FIELD(next, u8 **, 0x8);
+            block->prev = next->prev;
         }
-        block = M2C_FIELD(next, u8 **, 0x8);
+        block = next->prev;
         if (block != NULL) {
-            M2C_FIELD(block, u8 **, 0xC) = M2C_FIELD(next, u8 **, 0xC);
+            block->next = next->next;
         } else {
-            M2C_FIELD(heap, u8 **, 0x18) = M2C_FIELD(next, u8 **, 0xC);
+            heap->usedHead = next->next;
         }
-        block = M2C_FIELD(next, u8 **, 0x14);
-        M2C_FIELD(node, u8 **, 0x14) = block;
+        block = next->nextFree;
+        node->nextFree = block;
         if (block != NULL) {
-            M2C_FIELD(block, u8 **, 0x10) = node;
+            block->prevFree = node;
         }
-        M2C_FIELD(node, u32 *, 0x1C) = (u32)(next + M2C_FIELD(next, u32 *, 0x1C) + 0x30) - (u32)(node + 0x30);
-        M2C_FIELD(next, u32 *, 0) = 0;
-        M2C_FIELD(heap, u32 *, 0x28)--;
-        M2C_FIELD(heap, u32 *, 0x20)--;
+        node->size = (u32)((u8 *)next + next->size + 0x30) - (u32)((u8 *)node + 0x30);
+        next->magic = 0;
+        heap->n28--;
+        heap->n20--;
     }
-    next = M2C_FIELD(node, u8 **, 0x10);
-    if (next != NULL && !(M2C_FIELD(next, u32 *, 0) & 0x80000000)) {
-        block = M2C_FIELD(next, u8 **, 0xC);
+    next = node->prevFree;
+    if (next != NULL && !(next->magic & 0x80000000)) {
+        block = next->next;
         if (block != NULL) {
-            M2C_FIELD(block, u8 **, 0x8) = M2C_FIELD(next, u8 **, 0x8);
+            block->prev = next->prev;
         }
-        block = M2C_FIELD(next, u8 **, 0x8);
+        block = next->prev;
         if (block != NULL) {
-            M2C_FIELD(block, u8 **, 0xC) = M2C_FIELD(next, u8 **, 0xC);
+            block->next = next->next;
         } else {
-            M2C_FIELD(heap, u8 **, 0x18) = M2C_FIELD(next, u8 **, 0xC);
+            heap->usedHead = next->next;
         }
-        block = M2C_FIELD(node, u8 **, 0x14);
-        M2C_FIELD(next, u8 **, 0x14) = block;
+        block = node->nextFree;
+        next->nextFree = block;
         if (block != NULL) {
-            M2C_FIELD(block, u8 **, 0x10) = next;
+            block->prevFree = next;
         }
-        M2C_FIELD(next, u32 *, 0x1C) = (u32)(node + M2C_FIELD(node, u32 *, 0x1C) + 0x30) - (u32)(next + 0x30);
-        M2C_FIELD(node, u32 *, 0) = 0;
+        next->size = (u32)((u8 *)node + node->size + 0x30) - (u32)((u8 *)next + 0x30);
+        node->magic = 0;
         node = next;
-        M2C_FIELD(heap, u32 *, 0x28)--;
-        M2C_FIELD(heap, u32 *, 0x20)--;
+        heap->n28--;
+        heap->n20--;
     }
-    M2C_FIELD(heap, u32 *, 0x24)--;
-    M2C_FIELD(heap, u32 *, 0x28)++;
-    M2C_FIELD(node, u8 **, 0x8) = NULL;
-    link = (u8 **)(heap + 0x18);
+    heap->unk24--;
+    heap->n28++;
+    node->prev = NULL;
+    link = (BlockHead8037 **)&heap->usedHead;
     while ((block = *link) != NULL) {
-        if (M2C_FIELD(block, u32 *, 0x1C) >= M2C_FIELD(node, u32 *, 0x1C)) break;
-        M2C_FIELD(node, u8 **, 0x8) = block;
-        link = (u8 **)(*link + 0xC);
+        if (block->size >= node->size) break;
+        node->prev = block;
+        link = (BlockHead8037 **)((u8 *)*link + 0xC);
     }
-    M2C_FIELD(node, u8 **, 0xC) = block;
+    node->next = block;
     if (block != NULL) {
-        M2C_FIELD(block, u8 **, 0x8) = node;
+        block->prev = node;
     }
     *link = node;
 }
-#pragma scheduling reset
+#pragma opt_propagation reset
+#pragma pop
 
 M2C_UNK fn_8037DAC4(void *arg0, s32 arg1) {
     M2C_UNK fn_80379EB8(void *, ...);
@@ -16688,6 +16692,7 @@ s32 fn_80385214(void *arg0, s32 a1, s32 a2, s32 a3) {
  }return 0;
 }
 
+#pragma scheduling 750
 s32 fn_803855D0(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
  M2C_UNK fn_803A1240(void*,s32,s32);
  M2C_UNK fn_803A1018(s32,void*,void*);
@@ -16869,6 +16874,7 @@ s32 fn_803855D0(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
  }
  return 0;
 }
+#pragma scheduling reset
 
 #pragma pop
 #pragma use_lmw_stmw reset
