@@ -21496,57 +21496,9 @@ static inline u32 *StageEntryListB_801AD3F0(void *t, u32 count, s32 innerKey) {
     u8 *e = FindStageEntryB_801AD3F0(t, count, innerKey);
     return e ? M2C_FIELD(e, u32 **, 8) : 0;
 }
-static inline s32 StageListIndexOfK_801AD3F0(u32 key, u32 *list, u32 n) {
-    s32 i;
-    for (i = 0; i < n; list++, i++) if (key == *list) return i;
-
-    return -1;
-}
 static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
     s32 i;
     for (i = 0; i < n; list++, i++) if (key == *list) return i;
-
-    return -1;
-}
-static inline s32 StageEntryIndexN_801AD3F0(void *t, u32 count, u32 key, s32 innerKey) {
-    u8 *ce;
-    u32 n;
-    u8 *le;
-    s32 i;
-    struct { u32 *p; } list;
-    ce = FindStageEntryB_801AD3F0(t, count, innerKey);
-    n = ce ? M2C_FIELD(ce, u32 *, 4) : 0;
-    le = FindStageEntryB_801AD3F0(t, count, innerKey);
-    list.p = le ? M2C_FIELD(le, u32 **, 8) : 0;
-    for (i = 0; i < n; list.p++, i++) if (key == *list.p) return i;
-
-    return -1;
-}
-static inline s32 StageEntryIndexT_801AD3F0(void *t, u32 key, s32 innerKey) {
-    u8 *ce;
-    u32 n;
-    u8 *le;
-    s32 i;
-    u32 count;
-    struct { u32 *p; } list;
-    count = M2C_FIELD(t, u32 *, 0xB7C);
-    ce = FindStageEntryB_801AD3F0(t, count, innerKey);
-    n = ce ? M2C_FIELD(ce, u32 *, 4) : 0;
-    le = FindStageEntryB_801AD3F0(t, count, innerKey);
-    list.p = le ? M2C_FIELD(le, u32 **, 8) : 0;
-    for (i = 0; i < n; list.p++, i++) if (key == *list.p) return i;
-
-    return -1;
-}
-static inline s32 StageEntryIndexK_801AD3F0(u32 key, s32 innerKey) {
-    void *t = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-    u32 count = M2C_FIELD(t, u32 *, 0xB7C);
-    u8 *ce = FindStageEntryIn_801AD3F0(t, count, innerKey);
-    u32 n = ce ? M2C_FIELD(ce, u32 *, 4) : 0;
-    u8 *le = FindStageEntryIn_801AD3F0(t, count, innerKey);
-    struct { u32 *p; } list; list.p = le ? M2C_FIELD(le, u32 **, 8) : 0;
-    s32 i;
-    for (i = 0; i < n; list.p++, i++) if (key == *list.p) return i;
 
     return -1;
 }
