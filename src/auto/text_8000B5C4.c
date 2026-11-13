@@ -6656,10 +6656,23 @@ for(i=0;i<8;i++) if(!self->slots[i]) { self->index=i; return; }
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma push
+#pragma scheduling 750
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma dont_inline on
+#pragma cplusplus on
+#pragma push
+#pragma scheduling 750
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma dont_inline on
+#pragma cplusplus on
+#pragma push
 #pragma opt_common_subs off
 #pragma opt_lifetimes on
 #pragma dont_inline on
-extern "C" M2C_UNK fn_80014458(const void *arg0) {
+#pragma opt_propagation off
+extern "C" void fn_80014458(const void *arg0) {
     void OSPanic(void *, s32, void *, ...);
     s32 fn_8000D7B8(s32);
     s32 fn_8029B8A0(void *, const char *);
@@ -6673,12 +6686,13 @@ extern "C" M2C_UNK fn_80014458(const void *arg0) {
     s32 fn_8000F660(u32);
     extern s32 lbl_8056FD04;
     extern char lbl_803B6F6C[];
+    const s32 initialized = lbl_8056FD04;
     s32 t1;
     s32 t2;
     s32 s;
     s32 y;
 
-    if (lbl_8056FD04 == 0) {
+    if (!initialized) {
         lbl_8056FD04 = 1;
         if (fn_8029B8A0((u8 *) arg0 + 0x154, lbl_803B6F6C + 0x74) == 0) {
             OSPanic(lbl_803B6F6C + 0x91, 0xE9B, lbl_803B6F6C + 0xA4);
@@ -6702,6 +6716,13 @@ extern "C" M2C_UNK fn_80014458(const void *arg0) {
         }
     }
 }
+#pragma opt_propagation reset
+#pragma pop
+#pragma cplusplus reset
+#pragma scheduling reset
+#pragma pop
+#pragma cplusplus reset
+#pragma scheduling reset
 #pragma pop
 #pragma cplusplus reset
 #pragma scheduling reset
@@ -19798,7 +19819,7 @@ extern "C" void fn_80031CF8(void *arg0) {
  f32 vb;
  u32 a;
  f32 va;
- void *d;
+ const f32 *data;
  f32 c;
  f32 z, ya;
  u32 x, y;
@@ -19829,17 +19850,19 @@ extern "C" void fn_80031CF8(void *arg0) {
   c = fn_8039DFF4(ang);
   M2C_FIELD(obj, f32*, 0x9C) = fn_8039DFA8(ang);
   M2C_FIELD(obj, f32*, 0xA0) = c;
+  data = M2C_FIELD(arg0, const f32 **, 0x2C);
   z = M2C_FIELD(arg0, f32*, 0x38);
-  va = M2C_FIELD(M2C_FIELD(arg0, void**, 0x2C), f32*, 0x4);
+  va = data[1];
   a = __lwbrx(&va, 0);
   ya = *(f32*)&a;
-  vb = M2C_FIELD(M2C_FIELD(arg0, void**, 0x2C), f32*, 0x0);
+  vb = data[0];
   b = __lwbrx(&vb, 0);
   M2C_FIELD(obj, f32*, 0xAC) = M2C_FIELD(arg0, f32*, 0x30);
   M2C_FIELD(obj, f32*, 0xB0) = *(f32*)&b;
   M2C_FIELD(obj, f32*, 0xB4) = ya;
   M2C_FIELD(obj, f32*, 0xB8) = z;
   fn_803A1010((u8*)obj + 0x7C, (u8*)arg0 + 0x3C);
+#pragma pop
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -26568,13 +26591,13 @@ void fn_80044504(void *);
 s32 fn_80381544(f32);
 M2C_UNK fn_803A1308(void *,void *,void *);
 extern const f32 lbl_80571350,lbl_80571354,lbl_80571358;
-void *p;
 s32 y,z,x;
 u32 n,start;
 u32 u24; f32 v20;
 u32 u1C; f32 v18;
 u32 u14; f32 v10;
 u32 uC; f32 v8;
+void *p;
 f32 wv,zv,yv,xv;
 f32 wv2,zv2,yv2,xv2;
 f32 dt=farg0;
@@ -39738,7 +39761,9 @@ void fn_80061648(void) {
     fn_8039E544();
 }
 
-#pragma opt_common_subs off
+#pragma push
+#pragma optimization_level 4
+#pragma opt_lifetimes off
 void fn_8006164C(void *arg0, void *arg1) {
     M2C_UNK fn_803A1240();
     typedef struct {
@@ -39770,6 +39795,8 @@ void fn_8006164C(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x14) = py.v;
     M2C_FIELD(arg0, f32 *, 0x18) = pz.v;
 }
+#pragma pop
+#pragma opt_common_subs reset
 #pragma opt_common_subs reset
 void fn_800616FC(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x0) = M2C_FIELD(arg1, f32 *, 0x0);
