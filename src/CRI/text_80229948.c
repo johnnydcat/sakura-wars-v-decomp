@@ -38955,6 +38955,8 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma optimization_level 3
 #pragma scheduling 604
 #pragma opt_lifetimes off
+typedef struct CriCallbacks_8027E92C { void *a, *b; s32 zero; void *c, *d, *e; } CriCallbacks_8027E92C;
+typedef struct CriTailBlock_8027E92C { s32 fields[11]; } CriTailBlock_8027E92C;
 typedef struct CriInitBlock_8027E92C { s32 words[8]; s16 short0, short1; s32 limit, enabled; } CriInitBlock_8027E92C;
 #pragma push
 #pragma dont_inline off
