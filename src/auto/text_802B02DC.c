@@ -709,9 +709,11 @@ void fn_802B1760(s32 arg0) {
 }
 
 static inline s32 AdpcmMul(s32 a, s32 b) { return a * b; }
+static inline s32 AdpcmMulBA(s32 a, s32 b) { return b * a; }
 
 #pragma push
 #pragma peephole on
+#pragma opt_lifetimes off
 s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
     s32 result;
     s16 c1;
@@ -725,7 +727,7 @@ s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
     idx = ps >> 4;
     c0 = arg0->coef[idx][0];
     c1 = arg0->coef[idx][1];
-    result = (s16) yn1 * c0;
+    result = c0 * (s16) yn1;
     result += c1 * arg0->yn2;
     result += (s16) (1 << (ps & 0xF)) * ((s16) (arg1 << 12) >> 1);
     result >>= 10;
@@ -740,6 +742,7 @@ s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
     arg0->yn1 = result;
     return result;
 }
+#pragma opt_lifetimes reset
 #pragma pop
 
 void *fn_802B1800(void *arg0, s32 arg1) {
@@ -896,11 +899,15 @@ s32 fn_802B19E0(M2C_UNK arg0, s32 arg1, void *arg2) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma peephole on
+#pragma opt_store_scheduling off
 extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
     f32 fn_802B3220(void *);
     f32 fn_802B3280(void *);
     f32 fn_802B3840(void *);
     f32 temp_f0;
+    f32 minY,maxY,minX,maxX;
     f32 __repair_temp_f0_1;
     f32 temp_f1;
     f32 temp_f2;
@@ -938,10 +945,14 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         temp_f5 = M2C_FIELD(arg1, f32 *, 8);
         temp_f2=temp_f0-temp_f6;
         temp_f3=temp_f5-temp_f7;
-        M2C_FIELD(arg1, f32 *, 4) = (f32)__fsel(temp_f2, temp_f6, temp_f0);
-        M2C_FIELD(arg1, f32 *, 0) = (f32)__fsel(temp_f3, temp_f7, temp_f5);
-        M2C_FIELD(arg1, f32 *, 8) = (f32)__fsel(temp_f3, temp_f5, temp_f7);
-        M2C_FIELD(arg1, f32 *, 0xC) = (f32)__fsel(temp_f2, temp_f0, temp_f6);
+        minY = __fsel(temp_f2, temp_f6, temp_f0);
+        minX = __fsel(temp_f3, temp_f7, temp_f5);
+        maxX = __fsel(temp_f3, temp_f5, temp_f7);
+        maxY = __fsel(temp_f2, temp_f0, temp_f6);
+        M2C_FIELD(arg1,f32*,4)=minY;
+        M2C_FIELD(arg1,f32*,0)=minX;
+        M2C_FIELD(arg1,f32*,8)=maxX;
+        M2C_FIELD(arg1,f32*,12)=maxY;
         return 3;
     case 9:
         temp_r29 = M2C_FIELD(arg3, void **, 0);
@@ -969,15 +980,20 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         temp_f6 = M2C_FIELD(arg1, f32 *, 0);
         __repair_temp_f0_1 = temp_f2 + __repair_temp_f0_1;
         temp_f4 = M2C_FIELD(arg1, f32 *, 8);
-        M2C_FIELD(arg1, f32 *, 0) = (f32)__fsel(temp_f4 - temp_f6, temp_f6, temp_f4);
-        M2C_FIELD(arg1, f32 *, 8) = (f32)__fsel(temp_f4 - temp_f6, temp_f4, temp_f6);
-        M2C_FIELD(arg1, f32 *, 4) = (f32)__fsel(__repair_temp_f0_1 - temp_f2, temp_f2, __repair_temp_f0_1);
-        M2C_FIELD(arg1, f32 *, 0xC) = (f32)__fsel(__repair_temp_f0_1 - temp_f2, __repair_temp_f0_1, temp_f2);
+        minX = __fsel(temp_f4 - temp_f6, temp_f6, temp_f4);
+        maxX = __fsel(temp_f4 - temp_f6, temp_f4, temp_f6);
+        minY = __fsel(__repair_temp_f0_1 - temp_f2, temp_f2, __repair_temp_f0_1);
+        maxY = __fsel(__repair_temp_f0_1 - temp_f2, __repair_temp_f0_1, temp_f2);
+        M2C_FIELD(arg1,f32*,0)=minX;
+        M2C_FIELD(arg1,f32*,8)=maxX;
+        M2C_FIELD(arg1,f32*,4)=minY;
+        M2C_FIELD(arg1,f32*,12)=maxY;
         return 1;
     default:
         return 0;
     }
 }
+#pragma pop
 #pragma cplusplus reset
 void fn_802B1D00(M2C_UNK arg0, void *arg1) {
     f32 fn_802B3840(void *);
