@@ -67,7 +67,6 @@ typedef struct BteSecurityState { void *service; u8 pad4[12]; u32 mask[2]; u16 h
 extern u8 lbl_8041C240[];
 extern u8 lbl_804D8ED8[];
 static inline void BtuHcifFlowSpecCompEvt(u8 *p) { (void)p; }
-static inline u8 *BtmInqVars3FE0(void) { return lbl_804D8ED8; }
 
 static inline u8 *BtmFindService6BCC(u32 id) {
 u8 *rec=lbl_804D8ED8+0x1990; s32 i;
