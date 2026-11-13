@@ -17480,8 +17480,7 @@ if(state.kind==0x40000000)goto command2;
 if(state.kind==0)goto command3;
 if(state.kind==0x20000000)goto command4;
 if(state.kind==0x50000000)goto command5;
-if(state.kind!=0x60000000)goto next;
-goto command6;
+switch(state.kind){case 0x60000000: goto command6; default: goto next;}
 command0: fn_803A8004(arg0,state.data,state.size); goto next;
 command1: fn_803A8004(arg0,state.data,state.size); goto next;
 command2: fn_803A8004(arg0,state.data,state.size); goto next;
