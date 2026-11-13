@@ -40,6 +40,11 @@ typedef u8 Arg802EBD54;
 
 
 
+static inline void BtePktHdrFill(s16 *p, u16 event) {
+    ((u8 *)p)[0xE] = 0;
+    p[0] = event;
+}
+
 static inline void *BteMessagePayload(s16 *message, u16 event) {
     message[0] = event;
     return message + 4;
@@ -1194,8 +1199,8 @@ void fn_802D9E6C(u8 *arg0) {
     u8 event[0x108];
     u8 *node;
     struct {s16 *v;} packet;
-    u8 *ha = lbl_804D8AF8;
     s32 notFound = 1;
+    u8 *ha = lbl_804D8AF8;
     struct CbP cb;
     cb = *(struct CbP *)&ha;
 
@@ -3084,7 +3089,7 @@ void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,con
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
-void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);if(!p)return;memset(p,0,8);*p=0x170E;fn_802D92C0((s32)p);}
+void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);if(!p)return;memset(p,0,8);*p=0x170E;fn_802D92C0((s32)&p[0]);}
 #pragma pop
 #pragma scheduling reset
 #pragma scheduling reset
@@ -17819,7 +17824,7 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 u8 *fn_80302260(u8 *arg0, u32 limit, u16 *out) {
-u32 len; u32 type; u32 size; u8 header; u32 entry_size; u8 *end; int i; u8 *p;
+u32 len; u32 type; u32 size; u32 entry_size; u8 header; u8 *end; int i; u8 *p;
 p=arg0+1; *out=0; type=*arg0 >> 3; size=*arg0&7; if (type!=6) return 0;
 switch (size) { case 1: len=2; break; case 2: len=4; break; case 4: len=16; break; case 5: len=*p++; break; case 6: len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; }
 if(len>=limit)return 0; end=p+len;
