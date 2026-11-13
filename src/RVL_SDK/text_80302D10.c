@@ -4,13 +4,6 @@ typedef void *GXDataPointer;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void GXClearBPSent16400(void *gx) {
-    M2C_FIELD(gx, u16 *, 2) = 0;
-}
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline u32 GXNumLines140F0(u32 height, u32 scale) {
     u32 lines = (((height - 1) << 8) / scale) + 1;
     if ((u32)(scale - 0x81) <= 0x7E) {
@@ -11082,7 +11075,9 @@ kcol[idx1]=__rlwimi(kcol[idx1],arg4,2,28,29);
 M2C_FIELD(gx,u16 *,2)=0;
 }
 
-#pragma opt_lifetimes off
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
     extern GXDataPointer __GXData;
     u32 reg;
@@ -11094,13 +11089,15 @@ Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, 
     reg = __rlwimi(reg, arg4, 8, 16, 23);
     reg = __rlwimi(reg, arg0, 16, 13, 15);
     reg = __rlwimi(reg, arg3, 19, 10, 12);
-    reg = __rlwimi(reg, arg2, 22, 8, 9);
+    reg = (reg & ~0x00C00000U) | (((u32)arg2 & 3U) << 22);
     pipe->byte = 0x61;
     gx = *(struct GXRef *)&__GXData;
     pipe->word = reg;
     M2C_FIELD(gx.p, u16 *, 2) = 0;
 }
-#pragma opt_lifetimes reset
+#pragma always_inline reset
+#pragma dont_inline reset
+#pragma pop
 
 #pragma opt_lifetimes off
 void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
