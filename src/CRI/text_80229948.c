@@ -32187,6 +32187,14 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s64 CriAddCarry70B2C(s32 v, s64 c) {
+    return v + c;
+}
+#pragma pop
+
 #pragma opt_lifetimes off
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
@@ -38804,8 +38812,8 @@ void fn_8027E224(void *arg0) {
     s32 var_r0;
     s32 temp_r0;
 
-    temp_r30 = M2C_FIELD(arg0, u8 **, 0x2670);
     temp_r29 = &M2C_FIELD(arg0, s32 *, 0x2674);
+    temp_r30 = M2C_FIELD(arg0, u8 **, 0x2670);
     temp_r3 = fn_80270BDC((s32) arg0);
     if (temp_r3 == 0) {
         var_r5 = 0;
