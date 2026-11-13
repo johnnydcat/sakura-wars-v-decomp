@@ -8177,8 +8177,8 @@ extern "C" void fn_80192DD4(void *arg0) {
     u8 mtx[0x30];
     struct Quat q;
     void *p;
-    void *a;
     void *e;
+    void *a;
     s32 v;
     s32 k;
     s32 kind;
@@ -21487,6 +21487,20 @@ static inline u8 *FindStageEntryB_801AD3F0(void *t, u32 count, s32 key) {
         if (*(s32 *)(base + i * 16) == key) return base + i * 16;
     }
     return 0;
+}
+static inline u32 StageEntryCountB_801AD3F0(void *t, u32 count, s32 innerKey) {
+    u8 *e = FindStageEntryB_801AD3F0(t, count, innerKey);
+    return e ? M2C_FIELD(e, u32 *, 4) : 0;
+}
+static inline u32 *StageEntryListB_801AD3F0(void *t, u32 count, s32 innerKey) {
+    u8 *e = FindStageEntryB_801AD3F0(t, count, innerKey);
+    return e ? M2C_FIELD(e, u32 **, 8) : 0;
+}
+static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
+    s32 i;
+    for (i = 0; i < n; list++, i++) if (key == *list) return i;
+
+    return -1;
 }
 static inline s32 StageEntryIndexN_801AD3F0(void *t, u32 count, u32 key, s32 innerKey) {
     u8 *ce;
