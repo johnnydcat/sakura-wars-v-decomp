@@ -12612,8 +12612,7 @@ void fn_802F541C(void *arg) {
     fn_802F3C40(count, lbl_804DBFA0);
     cb = M2C_FIELD(arg0, void (**)(s32), 0x54);
     if (cb != 0) {
-        M2C_FIELD(arg0, u16 *, 0x54) = 0;
-        M2C_FIELD(arg0, u16 *, 0x56) = 0;
+        M2C_FIELD(arg0, void **, 0x54) = NULL;
         cb(1);
     }
 }
