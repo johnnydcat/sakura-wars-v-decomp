@@ -29743,6 +29743,9 @@ void *fn_801247D4(void *arg0) {
         {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
         {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
     };
+    /* Rows 13 and later, and the whole of tbl2 and tbl3, are still zeros here:
+       read_data only shows the first 512 bytes of this pooled table, so the
+       rest of the original rows are not transcribed yet. */
     static const ActorPreset tbl1[52] = {
         {1002, 1, -30.0f, -50.0f, 15.0f, 0, 0x4000},
         {1003, 1, 40.0f, -30.0f, -15.0f, 0, 0x471C},
@@ -29768,7 +29771,7 @@ void *fn_801247D4(void *arg0) {
     fn_8018D934(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FDD68;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FDD68 + 0x38;
-    one = (BOOL) (fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 1);
+    one = fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 1;
     if (one) {
         M2C_FIELD(arg0, const void **, 0x68) = tbl0;
         M2C_FIELD(arg0, s32 *, 0x6C) = 5;
@@ -29780,6 +29783,7 @@ void *fn_801247D4(void *arg0) {
     return arg0;
 }
 
+#pragma peephole reset
 #pragma cplusplus on
 extern "C" void fn_80124870(void *arg0) {
     if (Actor_IsKind(arg0, 1)) {
@@ -32644,9 +32648,6 @@ void *fn_8012AB4C(void *arg0) {
         {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
         {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
     };
-    /* Rows 13 and later of tbl1, and the whole of tbl2 and tbl3, are still
-       zeros here: read_data only shows the first 512 bytes of this pooled
-       table, so the rest of the original rows are not transcribed yet. */
     static const ActorPreset tbl1[53] = {
         {1002, 1, -30.0f, -30.0f, -10.0f, 0, 0},
         {1003, 1, 80.0f, -40.0f, -45.0f, 0, 0x8000},
