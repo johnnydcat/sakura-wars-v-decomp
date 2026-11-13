@@ -103,7 +103,7 @@ static inline void Obj802B2490_Init(Obj802B2490 *arg0) {
 
 #pragma scheduling reset
 #pragma scheduling reset
-#pragma scheduling 601
+#pragma scheduling 740
 Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
     M2C_UNK fn_802B2390();
     s32 fn_80303CE0(s32, void *);
