@@ -17277,7 +17277,6 @@ extern "C" s32 fn_800C4E24(void *);
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
 extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp48;
     u32 sp44;
@@ -17296,10 +17295,10 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp10;
     u32 spC;
     u32 sp8;
-    u32 n;
-    u32 n2;
     u32 i;
     struct {u32 value;} off;
+    u32 n;
+    u32 n2;
 
     sp48 = M2C_FIELD(arg0, u32 *, 0x14);
     n = __lwbrx(&sp48, 0);
