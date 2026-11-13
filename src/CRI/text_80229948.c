@@ -26889,45 +26889,6 @@ M2C_UNK fn_8025F7F0(s32 *arg0) {
 }
 
 #pragma opt_unroll_loops on
-static inline void CopyRow16_8025F81C(u32 *dst, const u8 *p) {
-    u32 m1, m2, m3, hi, lo;
-    m1 = M2C_FIELD(p, u32 *, 2);
-    m2 = M2C_FIELD(p, u32 *, 6);
-    m3 = M2C_FIELD(p, u32 *, 10);
-    hi = M2C_FIELD(p, u16 *, 0);
-    lo = M2C_FIELD(p, u16 *, 14);
-    dst[0] = (hi << 16) | (m1 >> 16);
-    dst[1] = (m1 << 16) | (m2 >> 16);
-    dst[16] = (m2 << 16) | (m3 >> 16);
-    dst[17] = (m3 << 16) | lo;
-}
-
-static inline void CopyRow24_8025F81C(u32 *dst, const u8 *p) {
-    u32 m1, m2, m3, hi, lo;
-    m1 = M2C_FIELD(p, u32 *, 3);
-    m2 = M2C_FIELD(p, u32 *, 7);
-    m3 = M2C_FIELD(p, u32 *, 11);
-    hi = M2C_FIELD(p, u32 *, -1);
-    lo = M2C_FIELD(p, u8 *, 15);
-    dst[0] = (hi << 8) | (m1 >> 24);
-    dst[1] = (m1 << 8) | (m2 >> 24);
-    dst[16] = (m2 << 8) | (m3 >> 24);
-    dst[17] = (m3 << 8) | lo;
-}
-
-static inline void CopyRow32_8025F81C(u32 *dst, const u8 *p) {
-    u32 m1, m2, m3, hi, lo;
-    m1 = M2C_FIELD(p, u32 *, 1);
-    m2 = M2C_FIELD(p, u32 *, 5);
-    m3 = M2C_FIELD(p, u32 *, 9);
-    hi = M2C_FIELD(p, u32 *, -3);
-    lo = M2C_FIELD(p, u32 *, 13);
-    dst[0] = (hi << 24) | (m1 >> 8);
-    dst[1] = (m1 << 24) | (m2 >> 8);
-    dst[16] = (m2 << 24) | (m3 >> 8);
-    dst[17] = (m3 << 24) | (lo >> 8);
-}
-
 static inline void CopyBlockRow8025F81C(u32 *dst, const u8 *src) {
     u32 a0, a3, a2, a1;
     a0 = M2C_FIELD(src, u32 *, 0);
@@ -35200,7 +35161,6 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *mgr;
     u8 *p;
     s32 i;
-    s32 current;
     s32 j;
     s32 k;
     s16 v;
@@ -35238,28 +35198,28 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
             }
         }
     }
-    current = M2C_FIELD(arg1, s32 *, 0x14) % 64;
-    ring[current].a = M2C_FIELD(arg0, s16 *, 0xDD0);
-    e = &ring[current];
+    i = M2C_FIELD(arg1, s32 *, 0x14) % 64;
+    ring[i].a = M2C_FIELD(arg0, s16 *, 0xDD0);
+    e = &ring[i];
     if (arg2 != 0) {
         e->b = 0;
     } else if (M2C_FIELD(arg1, s32 *, 0x14) == 0 && ring[0].b == -1) {
         ring[0].b = 0;
     } else {
         for (j = 0; j < 64; j++) {
-            k = (current - j + 63) % 64;
+            k = (i - j + 63) % 64;
             previous=&ring[k];
             if (previous->a != -1) {
-                ring[current].b = previous->a + previous->b;
+                ring[i].b = previous->a + previous->b;
                 break;
             }
         }
     }
-    M2C_FIELD(arg0, s16 *, 0xDD2) = ring[current].b;
+    M2C_FIELD(arg0, s16 *, 0xDD2) = ring[i].b;
     if (M2C_FIELD(arg1, s32 *, 0x18) == 3 && e->a != 0) {
         p = M2C_FIELD(mgr, u8 **, 0xEC);
         if (p != NULL) {
-            v = e->a + ring[current].b;
+            v = e->a + ring[i].b;
             ring[M2C_FIELD(p, s32 *, 0x7C) % 64].b = v;
             M2C_FIELD(M2C_FIELD(mgr, u8 **, 0xEC), s16 *, 0x3A) = v;
             p = M2C_FIELD(mgr, u8 **, 0xEC);
