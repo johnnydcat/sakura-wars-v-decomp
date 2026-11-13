@@ -66,8 +66,6 @@ typedef struct BteSecurityState { void *service; u8 pad4[12]; u32 mask[2]; u16 h
 extern u8 lbl_8041C240[];
 extern u8 lbl_804D8ED8[];
 static inline void BtuHcifFlowSpecCompEvt(u8 *p) { (void)p; }
-static inline void BteDeactivate802E6560(void) { *(s32 *)(lbl_804D8ED8 + 0x194C) = 0; }
-static inline void BteSetEvent802E6560(u8 v) { lbl_804D8ED8[0x27BF] = v; }
 
 static inline u8 *BtmFindService6BCC(u32 id) {
 u8 *rec=lbl_804D8ED8+0x1990; s32 i;
@@ -6505,7 +6503,9 @@ return found;
 #pragma scheduling 750
 #pragma push
 #pragma push
-#pragma optimization_level 3
+#pragma inline on
+#pragma inline_depth(2)
+#pragma dont_inline off
 void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
     M2C_UNK fn_802D8E00(void *);
     s32 fn_802EBD54(void *, Arg802EBD54, void *);
@@ -6516,14 +6516,14 @@ s32 *active=(s32 *)(lbl_804D8ED8+0x194C);
 
     if (*active != 0) {
         fn_802D8E00(lbl_804D8ED8 + 0x193C);
-        *active = 0;
+        BteDeactivate802E6560();
         ((void *(*)(void *, s32, u32))memset)(lbl_804D8ED8 + 0x1954, 0xFF, 6);
         if (arg1 != 0) {
-            lbl_804D8ED8[0x27BF] = 0xE;
+            BteSetEvent802E6560(0xE);
             fn_802EBF38(arg0);
             return;
         }
-        lbl_804D8ED8[0x27BF] = 0;
+        BteSetEvent802E6560(0);
         fn_802EBD54(arg0, arg2, arg3);
         temp_r3 = fn_802E0ED0(arg0);
         if (temp_r3 != NULL) {
