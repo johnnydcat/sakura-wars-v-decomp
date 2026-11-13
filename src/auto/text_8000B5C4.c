@@ -39991,7 +39991,10 @@ static inline Quat_61D18 QuatConj_61D18(const Quat_61D18 *q) {
     return r;
 }
 static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
-    *dst = q;
+    dst->x = q.x;
+    dst->y = q.y;
+    dst->z = q.z;
+    dst->w = q.w;
 }
 #pragma scheduling off
 void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
