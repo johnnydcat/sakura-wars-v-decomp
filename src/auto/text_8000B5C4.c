@@ -870,6 +870,13 @@ static inline void SetVec3One_8005E058(f32 *dst, f32 x, f32 y, f32 z) {
     dst[3] = lbl_80571654;
 }
 
+static inline void SetVec4XWYZ_8005E058(f32 *dst, f32 x, f32 w, f32 y, f32 z) {
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    dst[3] = w;
+}
+
 static inline void SetVec3W_8005E058(f32 *dst, f32 x, f32 y, f32 z) {
     f32 w = lbl_80571654;
     SetVec4_80046DF0(dst, x, y, z, w);
@@ -18355,7 +18362,7 @@ void fn_8002DB00(void *arg0) {
 #pragma cplusplus off
 #pragma cplusplus off
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 s32 fn_8002DC58(void *arg0) {
 M2C_UNK fn_8035E898(s32, void *);M2C_UNK fn_803A11D0(void*,void*,void*);M2C_UNK fn_803A1018(f32 *, f32 *, f32 *);
 M2C_UNK fn_8039EBFC(M2C_UNK, M2C_UNK, s32);f32 fn_8039E128(f32);s32 fn_8039E1C8(s32);
