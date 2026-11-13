@@ -1042,7 +1042,7 @@ extern "C" M2C_UNK fn_802AD4A0(s32);
 extern "C" M2C_UNK fn_802AD1B0(s32);
 #pragma opt_lifetimes reset
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 7450
 #pragma opt_propagation off
 extern "C" s32 fn_802A9200(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
 u8 *q; s32 c,b,a,p; s32 va,vc,vb;
@@ -1055,7 +1055,10 @@ M2C_FIELD(arg0,u8 *,0x104)=0;
 M2C_FIELD(arg0,u8 *,0x105)=0;
 M2C_FIELD(arg0,u8 *,0x106)=0;
 M2C_FIELD(arg0,u8 *,0x101)=1;
-p=arg0;if(arg0!=0)p=arg0+0xB4;
+p=arg0;
+if(arg0==0) goto ready;
+p=arg0+0xB4;
+ready:
 fn_802A7F50(fn_802A7B20(),p);
 q=(u8 *)arg0+0x154;
 a=M2C_FIELD(arg0,s32 *,0x808);
@@ -2239,7 +2242,8 @@ void fn_802AB870(void *arg0) {
  s32 i,j;
  fn_80298A90(arg0);
  for(i=0;i<4;i++) {
- for(j=0;j<2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
+  for(j=0;j<2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
+  j -= 2;
  }
 }
 #pragma pop
