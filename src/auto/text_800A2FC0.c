@@ -8197,38 +8197,19 @@ static inline void State800B1AF8_1(void *arg0) { fn_800B3584(arg0, 1); }
 #pragma push
 #pragma optimization_level 1
 void fn_800B1AF8(void *arg0) {
-    switch (M2C_FIELD(arg0, u32 *, 0x38)) {
-    case 0:
-        goto done;
-    case 1:
-        goto one;
-    case 2:
-        fn_800B1B50(arg0);
-        return;
-    case 3:
-        fn_800B24E8(arg0);
-        return;
-    case 4:
-        fn_800B2EC4(arg0);
-        return;
-    case 5:
-        fn_800B329C(arg0);
-        return;
-    case 6:
-        fn_800B3514();
-        return;
-    case 7:
-        fn_800B3518();
-        return;
-    case 8:
-        fn_800B351C();
-        return;
-    }
-    return;
-done:
-    return;
-one:
-    fn_800B3584(arg0, 1);
+ switch (M2C_FIELD(arg0, u32 *, 0x38)) {
+ case 0: goto done;
+ case 1: goto one;
+ case 2: fn_800B1B50(arg0); break;
+ case 3: fn_800B24E8(arg0); break;
+ case 4: fn_800B2EC4(arg0); break;
+ case 5: fn_800B329C(arg0); break;
+ case 6: fn_800B3514(); break;
+ case 7: fn_800B3518(); break;
+ case 8: fn_800B351C(); break;
+ } return;
+ done: return;
+ one: fn_800B3584(arg0,1);
 }
 #pragma pop
 #pragma push
@@ -14149,11 +14130,10 @@ void *fn_800BE474(void *arg0, u32 arg1) {
     x = M2C_FIELD(arg0, u32 *, 0x14);
     p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
     x = p[arg1];
-    off = x;
-    off <<= 24;
+    off = x << 24;
     off = __rlwimi(off, x, 8, 8, 15);
     off = __rlwimi(off, x, 24, 16, 23);
-    off = __rlwimi(off, x, 8, 24, 31);
+    off |= x >> 24;
     if (off != 0) {
         return (u8 *) arg0 + off;
     }
