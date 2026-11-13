@@ -138,18 +138,18 @@ s32 fn_802057B0(void *arg0) {
         M2C_FIELD(arg0, void **, 0xBC) = NULL;
     }
     M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
-    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
     M2C_FIELD(arg0, s32 *, 0xC8) = -1;
+    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
     M2C_FIELD(arg0, s32 *, 0xD4) = 0;
     M2C_FIELD(arg0, s32 *, 0xD8) = 0;
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, s32 *, 0xE0) = 0;
     M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xE8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
     M2C_FIELD(arg0, s32 *, 0xEC) = 0;
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
+    return M2C_FIELD(arg0, s32 *, 0x104) = 0;
 }
 #pragma opt_common_subs reset
 
@@ -519,7 +519,6 @@ void fn_80094BAC(void*,void*,s32,s32*,s32*,s32*,s32*,s32*);
 void fn_803AD26C(Pair*);
 void fn_803AD27C(Pair*,s32);
 void fn_8020596C(void*);
-M2C_UNK fn_800179FC(void*,const u8*,...);
 M2C_UNK fn_800179FC(void*,const u8*,...);
 M2C_UNK fn_8009429C(void*,s32*);
 extern const u8 lbl_803C92E8[176];
