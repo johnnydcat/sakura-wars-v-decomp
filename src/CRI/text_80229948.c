@@ -15393,6 +15393,7 @@ memset((void *)arg0,0,0xE4);
 #pragma use_lmw_stmw on
 #pragma push
 #pragma opt_common_subs off
+#pragma peephole off
 void fn_80247BFC(s32 arg0,s32 arg1) {
  extern const u8 lbl_803CE2E0[];
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
