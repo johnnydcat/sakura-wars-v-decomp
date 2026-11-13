@@ -35734,15 +35734,17 @@ M2C_UNK fn_800ED39C(const void *arg0, s32 arg1) {
     struct Entry { u32 id; u32 size; };
     const struct Entry *p;
     s32 i;
-    unsigned long total;
+    u32 n;
+    u32 total;
 
     total = 0;
     p = arg0;
-    for (i = arg1; (u32)i >= 1; i--) {
+    n = (u32)arg1;
+    for (i = 0; i < n; i++) {
         total += p->size;
         p++;
     }
-    return (u32) (total + 7) >> 3;
+    return (total + 7) >> 3;
 }
 
 M2C_UNK fn_800ED424(const void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
