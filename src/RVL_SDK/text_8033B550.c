@@ -10577,7 +10577,7 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  for(row=0,rowOffset=0;row<24;row++,rowOffset+=width){
  u32 *rowData=&glyph[(row&7)+(row>>3)*24];
  s32 currentX; u32 col;
- for(currentX=x,col=0;col<24;currentX++,col++){
+ for(col=0,currentX=x;col<24;col++,currentX++){
  s32 shade; s32 off;
  shade=*(rowData+(col&~7)); shade=((u32)shade>>((7-(col&7))*4))&15;
  if(shade){off=2*((s32)col+rowOffset);shade=(s32)color[0]*shade;
@@ -14142,26 +14142,17 @@ void __OSInitNet(void) {
     extern s32 __OSInIPL;
     u8 rev[0x10];
     s32 result;
-
     __OSGetIOSRev(rev);
-    if (rev[1] <= 4 || rev[1] == 9) {
-        return;
-    }
+    if (rev[1] <= 4 || rev[1] == 9) return;
     result = NWC24iPrepareShutdown();
     if (result != 0) {
-        if (result < 0) {
-            OSReport("Failed to register network shutdown function. %d\n", result);
-        }
+        if (result < 0) OSReport("Failed to register network shutdown function. %d\n", result);
         result = NWC24SuspendScheduler();
-        if (result < 0) {
-            OSReport("Failed to suspend the WiiConnect24 scheduler. %d\n", result);
-        }
+        if (result < 0) OSReport("Failed to suspend the WiiConnect24 scheduler. %d\n", result);
     }
     if (__OSInIPL == 0) {
         result = NWC24iSynchronizeRtcCounter(0);
-        if (result != 0) {
-            OSReport("Failed to synchronize time with network resource managers. %d\n", result);
-        }
+        if (result != 0) OSReport("Failed to synchronize time with network resource managers. %d\n", result);
     }
 }
 #pragma pop
@@ -15547,7 +15538,7 @@ static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
 static inline void FinishConfSave587B0(void) {
     extern u8 BgJobStatus_80570808,lbl_8057081D;
     M2C_UNK fn_803545C0(M2C_UNK *);
-    u8 *end=ControlPtr_587B0;
+    u8 *end=(u8 *)Control_804EF140;
     void (*callback)(s32);
     u32 zero;
     if(M2C_FIELD(end,s32*,0x188))lbl_8057081D=1;
