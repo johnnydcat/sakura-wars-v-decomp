@@ -1125,9 +1125,9 @@ s32 fn_803039D0(const char *pathPtr) {
     const char *extentionStart;
     BOOL illegal;
     BOOL extention;
-    s32 isDir;
     u32 length;
     s8 *name;
+    s32 isDir = FALSE;
 
     dirLookAt = lbl_80570478;
 
@@ -1249,21 +1249,21 @@ static u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
  len2=fn_80304040(parent2,path,maxlen);
  if(len2==maxlen){len1=len2;}else {
  path[len2++]='/';
- out=path+len2;left=available=maxlen-len2;
+ available=maxlen-len2;out=path+len2;left=available;
  while(left && *name2){*out++=*name2++;left--;}
  len1=len2+(available-left);
  }
  }}
  if(len1==maxlen){len0=len1;}else {
  prefix1=len1+1;path[len1]='/';
- out=path+prefix1;left=available=maxlen-prefix1;
+ available=maxlen-prefix1;out=path+prefix1;left=available;
  while(left && *name1){*out++=*name1++;left--;}
  len0=prefix1+(available-left);
  }
  }}
  if(len0==maxlen) return len0;
  prefix0=len0+1;path[len0]='/';
- out=path+prefix0;left=available=maxlen-prefix0;
+ available=maxlen-prefix0;out=path+prefix0;left=available;
  while(left && *name0){*out++=*name0++;left--;}
  return prefix0+(available-left);
 }
@@ -3255,6 +3255,7 @@ void fn_80307B20(u32 arg0) {
     extern u32 lbl_80570524;
     extern s32 lbl_80570530, lbl_805704B0, lbl_805704B4, lbl_805704C4, lbl_805704C8, lbl_805704CC, lbl_80570514;
     extern s64 lbl_80570508;
+    extern u32 lbl_8057050C;
     extern u32 lbl_8056F76C;
     extern u32 lbl_804205B0[];
     extern void (*lbl_80570520)(s32, void *);
@@ -3266,8 +3267,12 @@ void fn_80307B20(u32 arg0) {
     u32 match;
     s32 result;
     s32 status;
-    u8 *info;
     s32 tick, offset;
+    s32 enabled;
+    u8 *first;
+    s32 length;
+    u8 *cur;
+    s64 now;
 
     level = OSDisableInterrupts();
     if (lbl_805704A0 == 0) M2C_FIELD(__ErrorInfo, u32 *, 0x78) = arg0;
@@ -3280,13 +3285,13 @@ void fn_80307B20(u32 arg0) {
         lbl_805704B8 = 0;
         if (*(volatile u32 *)&lbl_80570524 == 0xF) lbl_80570514 = 1;
         if (lbl_805704B0) {
-            block = (u8 *)lbl_80570530;
+            first = (u8 *)lbl_80570530;
             lbl_805704B4 = 7;
             lbl_805704B0 = 0;
             lbl_80570530 = (s32)(base + 0x4B20);
-            M2C_FIELD(block, s32 *, 0xC) = 10;
-            if (M2C_FIELD(block, void (**)(s32, void *), 0x28)) M2C_FIELD(block, void (**)(s32, void *), 0x28)(-3, block);
-            if (lbl_80570520) lbl_80570520(0, block);
+            M2C_FIELD(first, s32 *, 0xC) = 10;
+            if (M2C_FIELD(first, void (**)(s32, void *), 0x28)) M2C_FIELD(first, void (**)(s32, void *), 0x28)(-3, first);
+            if (lbl_80570520) lbl_80570520(0, first);
             fn_80307250();
             cancelled = 1;
         } else cancelled = 0;
@@ -3305,8 +3310,8 @@ void fn_80307B20(u32 arg0) {
     if(command==1 || command==4 || command==5 || command==0x21 || command==0xE) match=1;
     else if(command==lbl_8056F76C) match=1; else match=0;
     if (match) {
-        result = (arg0 & 9) ? M2C_FIELD(lbl_80570530, u32 *, 0x1C) : 0;
-        M2C_FIELD(lbl_80570530,u32*,0x20)=M2C_FIELD(lbl_80570530,u32*,0x20)+result;
+        length = (arg0 & 9) ? M2C_FIELD(lbl_80570530, u32 *, 0x1C) : 0;
+        M2C_FIELD(lbl_80570530,u32*,0x20)=M2C_FIELD(lbl_80570530,u32*,0x20)+length;
     }
     if (lbl_805704C4) {
         block = (u8 *)lbl_80570530;
@@ -3332,7 +3337,9 @@ void fn_80307B20(u32 arg0) {
             return;
         }
         if (*(volatile u32 *)&lbl_80570524 == 0x20) {
-            lbl_80570508 = __OSGetSystemTime();
+            now = __OSGetSystemTime();
+            lbl_8057050C = (u32)now;
+            ((u32 *)&lbl_80570508)[0] = (u32)(now >> 32);
             block = (u8 *)lbl_80570530;
             lbl_80570514 = 0;
             lbl_80570530 = (s32)(base + 0x4B20);
@@ -3356,7 +3363,7 @@ void fn_80307B20(u32 arg0) {
         if (cancelled) return;
         if (*(volatile u32 *)&lbl_80570524 == 0x26) {
             status = fn_8030C3D0();
-            if (__OSGetSystemTime() - lbl_80570508 < (u32)((*(u32 *)0x800000F8 / 4 / 1000) * 100)) result = 0;
+            if (__OSGetSystemTime() - (((s64)(*(volatile u32 *)&lbl_80570508) << 32) | (*(volatile u32 *)&lbl_8057050C)) < (s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100)) result = 0;
             else if (status & 1) result = 1;
             else result = 2;
             block = (u8 *)lbl_80570530;
@@ -3391,30 +3398,29 @@ void fn_80307B20(u32 arg0) {
                 lbl_805704B8 = 0;
                 fn_80307250();
             } else {
-                level = OSDisableInterrupts();
+                enabled = OSDisableInterrupts();
                 if (lbl_805704A0 >= 5) lbl_805704A0 = 0;
-                info = __ErrorInfo;
-                M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = 0x10;
-                M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = 0;
-                M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = 0;
+                M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x1C) = 0x10;
+                M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x20) = 0;
+                M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, s32 *, 0x24) = 0;
                 tick = OSGetTick();
                 offset = lbl_805704A0 * 0x14;
                 lbl_805704A0 = lbl_805704A0 + 1;
-                M2C_FIELD(info + offset, s32 *, 0x2C) = tick;
-                OSRestoreInterrupts(level);
+                M2C_FIELD(__ErrorInfo + offset, s32 *, 0x2C) = tick;
+                OSRestoreInterrupts(enabled);
                 fn_8030B5C0(0, 0, (void *)fn_803063A0);
             }
             return;
         }
         if (*(volatile u32 *)&lbl_80570524 == 0x29) {
-            block = (u8 *)lbl_80570530;
-            if (M2C_FIELD(M2C_FIELD(block, u8 **, 0x18), s32 *, 0x5DE0) == 0) {
-                fn_80307570(block);
+            cur = (u8 *)lbl_80570530;
+            if (M2C_FIELD(M2C_FIELD(cur, u8 **, 0x18), s32 *, 0x5DE0) == 0) {
+                fn_80307570(cur);
                 return;
             }
             lbl_80570530 = (s32)(base + 0x4B20);
-            M2C_FIELD(block, s32 *, 0xC) = 0;
-            if (M2C_FIELD(block, void (**)(s32, void *), 0x28)) M2C_FIELD(block, void (**)(s32, void *), 0x28)(0, block);
+            M2C_FIELD(cur, s32 *, 0xC) = 0;
+            if (M2C_FIELD(cur, void (**)(s32, void *), 0x28)) M2C_FIELD(cur, void (**)(s32, void *), 0x28)(0, cur);
             fn_80307250();
             return;
         }
@@ -3422,14 +3428,14 @@ void fn_80307B20(u32 arg0) {
     if(command==1 || command==4 || command==5 || command==0x21 || command==0xE) match=1;
     else if(command==lbl_8056F76C) match=1; else match=0;
         if (match) {
-            block = (u8 *)lbl_80570530;
-            if (M2C_FIELD(block, u32 *, 0x20) != M2C_FIELD(block, u32 *, 0x14)) {
-                fn_80307570(block);
+            cur = (u8 *)lbl_80570530;
+            if (M2C_FIELD(cur, u32 *, 0x20) != M2C_FIELD(cur, u32 *, 0x14)) {
+                fn_80307570(cur);
                 return;
             }
             lbl_80570530 = (s32)(base + 0x4B20);
-            M2C_FIELD(block, s32 *, 0xC) = 0;
-            if (M2C_FIELD(block, void (**)(s32, void *), 0x28)) M2C_FIELD(block, void (**)(s32, void *), 0x28)(M2C_FIELD(block, s32 *, 0x20), block);
+            M2C_FIELD(cur, s32 *, 0xC) = 0;
+            if (M2C_FIELD(cur, void (**)(s32, void *), 0x28)) M2C_FIELD(cur, void (**)(s32, void *), 0x28)(M2C_FIELD(cur, s32 *, 0x20), cur);
             fn_80307250();
             return;
         }
@@ -3462,13 +3468,13 @@ void fn_80307B20(u32 arg0) {
     }
     if ((*(volatile u32 *)&lbl_80570524 == 1 || *(volatile u32 *)&lbl_80570524 == 4 || *(volatile u32 *)&lbl_80570524 == 5 || *(volatile u32 *)&lbl_80570524 == 0x21 || *(volatile u32 *)&lbl_80570524 == 0xE) && M2C_FIELD(lbl_80570530, u32 *, 0x20) == M2C_FIELD(lbl_80570530, u32 *, 0x14)) {
         if (lbl_805704B0) {
-            block = (u8 *)lbl_80570530;
+            first = (u8 *)lbl_80570530;
             lbl_805704B4 = 0;
             lbl_805704B0 = 0;
             lbl_80570530 = (s32)(base + 0x4B20);
-            M2C_FIELD(block, s32 *, 0xC) = 10;
-            if (M2C_FIELD(block, void (**)(s32, void *), 0x28)) M2C_FIELD(block, void (**)(s32, void *), 0x28)(-3, block);
-            if (lbl_80570520) lbl_80570520(0, block);
+            M2C_FIELD(first, s32 *, 0xC) = 10;
+            if (M2C_FIELD(first, void (**)(s32, void *), 0x28)) M2C_FIELD(first, void (**)(s32, void *), 0x28)(-3, first);
+            if (lbl_80570520) lbl_80570520(0, first);
             fn_80307250();
             cancelled = 1;
         } else cancelled = 0;
@@ -4757,8 +4763,8 @@ s32 DVDLowInit(void) {
             return 0;
         }
         if (lbl_80570564 == 0) {
-            i=0;
             request=lbl_804E6160;
+            i=0;
             while(i<4){
                 request->callback=0;
                 request->active=0;
@@ -10803,7 +10809,7 @@ void __GXFlushTextureState(void) {
 #pragma global_optimizer off
 void fn_80315F90(s32 arg0, s32 arg1) {
     extern u32 lbl_80422730[20];
-    extern void *__GXData;
+    extern GXDataPointer __GXData;
     const u32 *base = lbl_80422730;
     const u32 *pa;
  const u32 *pb;
@@ -10970,10 +10976,8 @@ void fn_803161D0(s32 arg0, u32 *arg1) {
 #pragma opt_lifetimes off
 void fn_80316240(s32 arg0, const u32 *arg1) {
  u32 reg0, reg1;
- u32 color;
- void *gx;
- color=*arg1;
- gx=__GXData;
+ u32 color=*arg1;
+ void *gx=__GXData;
  reg0=(arg0*2+0xE0)<<24;
  reg1=(arg0*2+0xE1)<<24;
  reg0=__rlwimi(reg0,color,8,24,31);
@@ -11435,7 +11439,7 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     u32 reg = 0;
 
     reg = __rlwimi(reg, 0x44, 24, 0, 7);
