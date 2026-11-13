@@ -14744,14 +14744,12 @@ void fn_80357050(s32 arg0) {
 
 #pragma pop
 
-#pragma optimization_level 0
 #pragma opt_tail_call off
 void __init_user(void) {
     void __init_cpp(void);
     if (__init_cpp) __init_cpp();
 }
 #pragma opt_tail_call reset
-#pragma optimization_level reset
 void __init_cpp(void) {
     extern void (*_ctors[])(void);
     void (**ctor)(void);
