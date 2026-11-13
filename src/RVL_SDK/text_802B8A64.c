@@ -282,7 +282,7 @@ extern u8 lbl_8057037E;
 #pragma dont_inline off
 static inline s8 WpadCount0AB0(u8 *q) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
-s32 level=OSDisableInterrupts();s8 n=q[1]-q[0];if(n<0)n+=M2C_FIELD(q,s32*,8);OSRestoreInterrupts(level);return n;
+s32 level=OSDisableInterrupts();s8 n=q[1]-q[0];if(n<0)n=n+M2C_FIELD(q,s32*,8);OSRestoreInterrupts(level);return n;
 }
 static inline s32 WpadPeek0AB0(u8 *q,WudCommand7200 *out) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);M2C_UNK memcpy(void*,void*,s32);
@@ -4085,7 +4085,18 @@ z=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,2),M2C_FIELD(previous,s16*,2))>12;
 ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,6),M2C_FIELD(previous,s16*,6))>12;
 f=WpadFilterFF50(state,0,ax|(z|y));
 changed=(u8)(x|f);
-f=WpadFilterFF50(state,1,WpadIRFF50(current,previous));
+{
+s32 ir_ax, ay, by, bx, cx, cy, dx, dy;
+ay=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0xa),M2C_FIELD(previous,s16*,0xa))>2;
+ir_ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x8),M2C_FIELD(previous,s16*,0x8))>2;
+bx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x10),M2C_FIELD(previous,s16*,0x10))>2;
+by=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x12),M2C_FIELD(previous,s16*,0x12))>2;
+cx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x18),M2C_FIELD(previous,s16*,0x18))>2;
+cy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x1a),M2C_FIELD(previous,s16*,0x1a))>2;
+dx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x20),M2C_FIELD(previous,s16*,0x20))>2;
+dy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x22),M2C_FIELD(previous,s16*,0x22))>2;
+f=WpadFilterFF50(state,1,dy|((dx|(cx|(bx|ir_ax)))|(cy|(by|ay))));
+}
 changed=(u8)(changed|f);
 }
 if(M2C_FIELD(current,s8*,0x29)==0 && M2C_FIELD(previous,s8*,0x29)==0){
