@@ -11876,13 +11876,14 @@ M2C_FIELD(state,f32*,0x28)=(f32)rec->y;
 #pragma scheduling on
 void fn_8039D6F4(f32 a, f32 b) {
 s32 i;
+CursorRec39D *rec;
 s32 *dest=lbl_8056E020;
 if(lbl_80575AF8==b && lbl_80575AFC==a) i=0;
 else if(lbl_80575B08==b && lbl_80575AA8==a) i=1;
 else if(lbl_80575B00==b && lbl_80575AA8==a) i=2;
 else if(lbl_80575B00==b && lbl_80575B04==a) i=3;
 else { dest[8]=2; ((f32*)dest)[9]=a; ((f32*)dest)[10]=b; return; }
-{ CursorRec39D *rec=(CursorRec39D*)((const u8*)&lbl_80439CB8+i*16);
+{ rec=(CursorRec39D*)((const u8*)&lbl_80439CB8+i*16);
 dest[8]=*(s32*)((u8*)&lbl_80439CB8+i*16);
 ((f32*)dest)[9]=rec->x;
 ((f32*)dest)[10]=rec->y;
@@ -11939,6 +11940,26 @@ void fn_8039DCAC(f32 x, f32 y) {
         dest[8] = rec->id;
         ((f32 *)dest)[9] = rec->x;
         ((f32 *)dest)[10] = rec->y;
+    }
+}
+
+void fn_8039DD34(f32 x, f32 y) {
+    s32 *dest = lbl_8056E020;
+    s32 i;
+
+    if (lbl_80575B08 == y && lbl_80575B38 == x) i = 0;
+    else if (lbl_80575AE0 == y && lbl_80575AA8 == x) i = 1;
+    else {
+        dest[8] = 2;
+        ((f32 *)dest)[9] = x;
+        ((f32 *)dest)[10] = y;
+        return;
+    }
+    {
+        const CursorRec39D *tbl = &lbl_80439E08;
+        dest[8] = tbl[i].id;
+        ((f32 *)dest)[9] = tbl[i].x;
+        ((f32 *)dest)[10] = tbl[i].y;
     }
 }
 
