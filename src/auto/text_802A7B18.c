@@ -7,6 +7,7 @@ struct FadeItemAB7B0 { f32 a,b; s32 c,d; FadeItemAB7B0() : a(lbl_80575170), b(lb
 struct FadeArrayAB7B0 { FadeItemAB7B0 items[7]; };
 struct FadeArray8AB7B0 { FadeItemAB7B0 items[8]; };
 struct FadeHolderAB7B0 { u8 pad0[0xE30]; FadeItemAB7B0 items[8]; };
+inline void *operator new(unsigned long, FadeHolderAB7B0 &p) { return &p; }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct SoundCommandB730 { virtual s32 slot0(); virtual s32 slot1(); virtual s32 slot2(); };
