@@ -4538,18 +4538,33 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 #pragma push
 #pragma peephole off
 M2C_UNK fn_8022EDE4(s32 arg0) {
-void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void);
-s32 prev;
-fn_802371E4(); fn_802371E4(); fn_802371DC();
-if ((s32)M2C_FIELD(arg0,u8*,1)==2 && (s32)M2C_FIELD(arg0,u8*,2)==1) {
-prev=M2C_FIELD(arg0,u8*,0x4B);
-M2C_FIELD(arg0,u8*,0x4C)=1;
-if(prev==1) M2C_FIELD(arg0,u8*,0x4B)=0;
-} else M2C_FIELD(arg0,u8*,1)=1;
-fn_802371E0();fn_802371E8();fn_802371DC();
-if((s32)M2C_FIELD(arg0,u8*,0x4D)==1) M2C_FIELD(arg0,u8*,0x4A)=1;
-M2C_FIELD(arg0,u8*,0x49)=0;
-fn_802371E0();fn_802371E8();
+    void fn_802371DC(void);
+    void fn_802371E0(void);
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    s32 prev;
+
+    fn_802371E4();
+    fn_802371E4();
+    fn_802371DC();
+    if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
+        prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
+        M2C_FIELD(arg0, u8 *, 0x4C) = 1;
+        if (prev == 1) {
+            M2C_FIELD(arg0, u8 *, 0x4B) = 0;
+        }
+    } else {
+        M2C_FIELD(arg0, u8 *, 1) = 1;
+    }
+    fn_802371E0();
+    fn_802371E8();
+    fn_802371DC();
+    if ((s32) M2C_FIELD(arg0, u8 *, 0x4D) == 1) {
+        M2C_FIELD(arg0, u8 *, 0x4A) = 1;
+    }
+    M2C_FIELD(arg0, u8 *, 0x49) = 0;
+    fn_802371E0();
+    fn_802371E8();
 }
 #pragma pop
 #pragma pop
@@ -43183,11 +43198,6 @@ s32 fn_802869F0(void *arg0) {
 }
 
 #pragma opt_propagation off
-static inline void CropPlane869F8(void *plane, s32 x, s32 y) {
-    M2C_FIELD(plane, s32 *, 4) = (y * M2C_FIELD(plane, s32 *, 8)) + (x + M2C_FIELD(plane, s32 *, 4));
-    M2C_FIELD(plane, s32 *, 0xC) = M2C_FIELD(plane, s32 *, 0xC) - y;
-}
-
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
     s32 temp_r10;
