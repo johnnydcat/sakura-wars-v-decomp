@@ -38,6 +38,7 @@ typedef struct BteCtlBlock802F6EAC { u8 pad[8]; u8 entries[4][0x5C]; } BteCtlBlo
 typedef u8 *Arg6508P;
 typedef u8 *Arg802EA2AC;
 typedef struct BteCbPair802EA4E4 { void (*f1)(s32); void (*f2)(s32); } BteCbPair802EA4E4;
+typedef struct BteCbOne802EA4E4 { void (*f)(s32); } BteCbOne802EA4E4;
 typedef u8 Arg802EBD54;
 
 
@@ -7924,8 +7925,10 @@ void fn_802EA4E4(void) {
  void fn_802EB258(s32);
  void fn_802EB264(s32);
  void fn_802EA544(void);
+ void (*f1)(s32);
  memset(lbl_804DB6A0,0,0x3AC);
- M2C_FIELD(lbl_804DB6A0,void(**)(s32),0x20)=fn_802EB258;
+ f1=fn_802EB258;
+ M2C_FIELD(lbl_804DB6A0,void(**)(s32),0x20)=f1;
  M2C_FIELD(lbl_804DB6A0,void(**)(s32),0x24)=fn_802EB264;
  lbl_804DB6A0[0x28]=5;
  fn_802EA544();
@@ -8640,7 +8643,7 @@ u8 fn_802EC248(void *arg0) {
 #pragma scheduling 604
 #pragma push
 #pragma scheduling 604
-u8 fn_802EC2E8(u16 a) { void *fn_802D5BC0(s32); void fn_802E96E8(void*); BteCommandHeader *p=fn_802D5BC0(2); if (!p) return 0; p->len=5; p->offset=p->len-5; p->data[0]=0x1b; p->data[1]=4; p->data[2]=2; p->data[3]=a; p->data[4]=a / 256; fn_802E96E8(p); return 1; }
+u8 fn_802EC2E8(u16 a) { void *fn_802D5BC0(s32); void fn_802E96E8(void*); BteCommandHeader *p=fn_802D5BC0(2); if (!p) return 0; p->offset = (p->len=5) - 5; p->data[0]=0x1b; p->data[1]=4; p->data[2]=2; p->data[3]=a; p->data[4]=a / 256; fn_802E96E8(p); return 1; }
 #pragma pop
 #pragma scheduling 7400
 #pragma scheduling 7400
@@ -13915,8 +13918,8 @@ u8 fn_802F10E4(s32,void*);void fn_802F8CAC(void*,u16,s32,u8);void fn_802F8D38(u1
 extern u8 lbl_804DC788[];
 void **p;
 void *v;
-p=(void**)(lbl_804DC788+20);
 v=(void*)fn_802F8CAC;
+p=(void**)(lbl_804DC788+20);
 p[0]=v;
 p[1]=(void*)fn_802F8D38;p[2]=NULL;p[3]=(void*)fn_802F8E3C;p[4]=(void*)fn_802F8F44;p[5]=(void*)fn_802F9050;p[6]=NULL;p[7]=(void*)fn_802F904C;p[8]=(void*)fn_802F9174;p[9]=(void*)fn_802F9414;fn_802F10E4(3,p);
 }
