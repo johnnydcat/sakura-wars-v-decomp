@@ -4321,19 +4321,17 @@ void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
 
 #pragma scheduling reset
 #pragma scheduling 7400
-void fn_8038E594(u16 *arg0, u16 *arg1, u16 *arg2, s32 arg3) {
+void fn_8038E594(u16 *__restrict arg0, u16 *__restrict arg1, u16 *__restrict arg2, s32 arg3) {
     u16 *dst = arg0;
     u16 *a = arg1;
     u16 *b = arg2;
-    u16 x;
-    u16 y;
-    u16 z;
 
     while (arg3-- > 0) {
+        u16 y;
+        u16 x;
         x = *a++;
         y = *b++;
-        z = x | y;
-        *dst++ = z;
+        *dst++ = x | y;
     }
 }
 #pragma scheduling reset
@@ -9606,7 +9604,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 #pragma auto_inline off
 M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip){
 s32 n9;u32 tiles9,y9,x9;
-u8 *src;u8 *data=(u8*)dataArg;u32 width=widthArg;
+u8 *data=(u8*)dataArg;u8 *src;u32 width=widthArg;
 void DCFlushRange(void*,u32);void fn_8039EBFC();
 extern const u16 lbl_803DB640[];extern const u32 lbl_803DB680[];
 u16 plane1[16],plane2[16];
@@ -9647,10 +9645,10 @@ DCFlushRange(data,(tex->bits*pixels)>>3);
 for(i=0;i<tex->mips;i++){
 u32 w;u32 h;u8 bits;
 tex->levels[i]=data;tex->offsets[i]=offset;
-tex->sizes[i]=width>>6;if(!tex->sizes[i])tex->sizes[i]=1;
-bits=tex->bits;data+=(((bits*width*height)>>3)+15)&~15;
+{u8 size=width>>6;tex->sizes[i]=size;if(!size)tex->sizes[i]=1;}
+bits=tex->bits;data+=((((u32)(bits*width)*height)>>3)+15)&~15;
 if(width==height){w=width;h=height;}else if(width<height){w=width;if(width<minw)w=minw;h=height;}else{w=width;if(width<minw)w=minw;h=height;if(height<minh)h=minh;}
-offset+=(u16)((((bits*w*h)>>3)+255)>>8);
+offset+=(u16)(((((u32)(bits*w)*h)>>3)+255)>>8);
 if(width>1)width>>=1;if(height>1)height>>=1;
 }}
 for(;i<7;i++){tex->levels[i]=0;tex->offsets[i]=0;tex->sizes[i]=0;}
