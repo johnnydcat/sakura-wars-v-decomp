@@ -3915,7 +3915,6 @@ extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     Handle8036 temp_r30;
     void *temp_r3;
     s32 mode;
- s32 context;
     temp_r31.value = lbl_805709A0;
     if (arg0 == 0) return 0;
     temp_r30.value = fn_80372F34(0x54);
@@ -3924,11 +3923,12 @@ extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     fn_803914A0(temp_r30.value, arg0);
     fn_80392908(temp_r30.value);
     M2C_FIELD(temp_r31.value, s32 *, 0x124) = 1;
-    context = M2C_FIELD(temp_r31.value, s32 *, 0x120);
- M2C_FIELD(temp_r30.value, s32 *, 0x48) = context;
+    M2C_FIELD(temp_r30.value, s32 *, 0x48) = M2C_FIELD(temp_r31.value, s32 *, 0x120);
     M2C_FIELD(temp_r30.value, s32 *, 0x50) = 0;
     M2C_FIELD(temp_r30.value, s32 *, 0x4C) = M2C_FIELD(temp_r31.value, s32 *, 0x20);
-    temp_r3 = fn_80362AA4(temp_r31.value, 7, 2);
+    mode = 7;
+    arg2 = 2;
+    temp_r3 = fn_80362AA4(temp_r31.value, mode, arg2);
     if ((s32)temp_r3 == 0) return 0;
     M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), void **, 4) = fn_8036D154;
     M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), s32 *, 0) = temp_r30.value;
@@ -6983,7 +6983,6 @@ void fn_8037264C(void) {
 #pragma opt_common_subs off
 s32 fn_80372650(const s32 *arg0) {
     s32 fn_8039AA1C(s32 *);
-    extern u8 lbl_8050D7E0[208];
     s32 sp8[6];
     s32 size;
     s32 a;
@@ -7117,14 +7116,14 @@ s32 fn_80372DA8(void) {
 
     now = fn_80382C50();
     fn_8039AB64();
-    M2C_FIELD(lbl_8050D480, u64 *, 0xC8) = fn_80382C54(M2C_FIELD(lbl_8050D8D8, u64 *, 0x18) - M2C_FIELD(lbl_8050D8D8, u64 *, 0x10));
+    M2C_FIELD(lbl_8050D530, u64 *, 0x18) = fn_80382C54(M2C_FIELD(lbl_8050D8D8, u64 *, 0x18) - M2C_FIELD(lbl_8050D8D8, u64 *, 0x10));
     M2C_FIELD(lbl_8050D8D8, u64 *, 0x10) = fn_80382C50();
     fn_8036C318();
     result = fn_803738AC();
     fn_80360F2C();
-    M2C_FIELD(lbl_8050D480, u64 *, 0xB0) = fn_80382C54(M2C_FIELD(lbl_8050D8D8, u64 *, 8) - M2C_FIELD(lbl_8050D8D8, u64 *, 0));
+    M2C_FIELD(lbl_8050D530, u64 *, 0) = fn_80382C54(M2C_FIELD(lbl_8050D8D8, u64 *, 8) - M2C_FIELD(lbl_8050D8D8, u64 *, 0));
     M2C_FIELD(lbl_8050D8D8, u64 *, 0) = now;
-    fn_8037EDD0(lbl_8050D480, lbl_8050D480 + 0xB0, 0x68);
+    fn_8037EDD0(lbl_8050D480, lbl_8050D530, 0x68);
     return result;
 }
 #pragma use_lmw_stmw reset
