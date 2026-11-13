@@ -3719,13 +3719,6 @@ void fn_80168DA4(s32 arg0, s32 arg1) {
 extern "C" void *fn_80168DAC(void *);
 #pragma cplusplus off
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ZeroPairs80168DAC(InitPair *p, InitPair *end) {
-    while (p < end) { p->a = 0; p->b = 0; p++; }
-}
-#pragma pop
-#pragma push
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 void *fn_80168DAC(void *arg0) {
