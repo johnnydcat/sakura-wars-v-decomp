@@ -7579,14 +7579,11 @@ if(arg0==0){
  *(volatile u32*)0xCC008000=0;*(volatile u32*)0xCC008000=0;
  *(volatile u32*)0xCC008000=0;*(volatile u32*)0xCC008000=0;
  fn_802D5380();
-   {extern GXDataPointer __GXData;
-   u32 gx;
-   u16 three;
-   gx=(u32)__GXData;
-  M2C_FIELD(__cpReg,u16*,2)=0;
-  three=3;
-  M2C_FIELD(__cpReg,u16*,4)=three;
-  M2C_FIELD((void*)gx,u8*,0x5FA)=1;}
+ {void *gx=__GXData;
+ (void)gx;
+ M2C_FIELD(__cpReg,u16*,2)=0;
+ {u16 three=3; M2C_FIELD(__cpReg,u16*,4)=three;}
+ M2C_FIELD(gx,u8*,0x5FA)=1;}
  fn_80312FF0();
 }
 return 1;
@@ -10635,9 +10632,12 @@ void __GXSetTmemConfig(u32 config) {
 }
 
 #pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
 void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     void *gx;
+    u32 id = arg0 + 0x10;
     u32 reg;
 
     reg = 0;
@@ -10650,11 +10650,12 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     reg = __rlwimi(reg, arg6, 16, 13, 15);
     reg = __rlwimi(reg, arg8, 19, 12, 12);
     reg = __rlwimi(reg, arg7, 20, 11, 11);
-    reg = __rlwimi(reg, arg0 + 0x10, 24, 0, 7);
+    reg = __rlwimi(reg, id, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(gx, u16 *, 2) = 0;
+    M2C_FIELD(gx, u16 *, 2) = arg8;
+#pragma pop
 }
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
@@ -10830,35 +10831,35 @@ void __GXFlushTextureState(void) {
 #pragma push
 #pragma global_optimizer off
 void fn_80315F90(s32 arg0, s32 arg1) {
-    extern u32 lbl_80422730[4][5];
+    extern u32 lbl_80422730[20];
     extern void *__GXData;
-    const u32 (*rows)[5] = lbl_80422730;
+    const u32 *base = lbl_80422730;
     const u32 *pa;
-    const u32 *pb;
-    const u32 *a;
+ const u32 *pb;
+ const u32 *a;
     const u32 *b;
     void *gx;
     u8 *regs;
     u32 reg;
-    u32 value;
+ u32 value;
     if (arg0 == 0) {
-        pa = &rows[0][0]; pb = &rows[2][0];
-        a = pa + arg1; b = pb + arg1;
+        pa = base; pb = base + 10;
+ a = pa + arg1; b = pb + arg1;
     } else {
-        pa = &rows[1][0]; pb = &rows[3][0];
-        a = pa + arg1; b = pb + arg1;
+        pa = base + 5; pb = base + 15;
+ a = pa + arg1; b = pb + arg1;
     }
     gx = __GXData;
     regs = (u8 *)gx + arg0 * 4;
     reg = M2C_FIELD(regs, u32 *, 0x180) & 0xFF000000;
     value = *a;
-    reg = __rlwimi(reg, value, 0, 8, 31);
+ reg = __rlwimi(reg, value, 0, 8, 31);
     *(volatile u8 *)0xCC008000 = 0x61;
     *(volatile u32 *)0xCC008000 = reg;
     M2C_FIELD(regs, u32 *, 0x180) = reg;
     reg = M2C_FIELD(regs, u32 *, 0x1C0) & 0xFF00000F;
     value = *b;
-    reg = __rlwimi(reg, value, 0, 8, 27);
+ reg = __rlwimi(reg, value, 0, 8, 27);
     *(volatile u8 *)0xCC008000 = 0x61;
     *(volatile u32 *)0xCC008000 = reg;
     M2C_FIELD(regs, u32 *, 0x1C0) = reg;
@@ -10975,23 +10976,21 @@ void fn_80316170(s32 arg0, u32 *arg1) {
 #pragma pop
 #pragma opt_lifetimes reset
 
-#pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 void fn_803161D0(s32 arg0, u32 *arg1) {
     extern GXDataPointer const __GXDataC;
     u32 w0 = arg1[0];
     u32 w1 = arg1[1];
-    u32 id = arg0 * 2;
+    u32 t = arg0 * 2;
     u32 reg;
 
-    reg = (id + 0xE0) << 24;
+    reg = (t + 0xE0) << 24;
     reg = __rlwimi(reg, w0, 16, 21, 31);
     reg = __rlwimi(reg, w1, 12, 9, 19);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    id += 0xE1;
-    reg = id << 24;
+    reg = (t + 0xE1) << 24;
     reg = __rlwimi(reg, w1, 16, 21, 31);
     reg = __rlwimi(reg, w0, 12, 9, 19);
     *(volatile u8 *) 0xCC008000 = 0x61;
@@ -11002,24 +11001,28 @@ void fn_803161D0(s32 arg0, u32 *arg1) {
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(__GXDataC, u16 *, 2) = 0;
 }
-#pragma pop
+#pragma opt_propagation reset
+#pragma opt_lifetimes reset
 
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 void fn_80316240(s32 arg0, const u32 *arg1) {
     u32 color = *arg1;
+    u32 id = arg0 * 2;
+    u32 h0 = id + 0xE0;
+    u32 h1 = id + 0xE1;
     u32 reg0, reg1;
     struct { void *p; } gx;
 
-    gx.p = __GXData;
-    reg0 = (arg0 * 2 + 0xE0) << 24;
+    reg0 = h0 << 24;
     reg0 = __rlwimi(reg0, color, 8, 24, 31);
+    gx.p = __GXData;
     reg0 = __rlwimi(reg0, color, 12, 12, 19);
     reg0 = __rlwimi(reg0, 8, 20, 8, 11);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg0;
-    reg1 = (arg0 * 2 + 0xE1) << 24;
+    reg1 = h1 << 24;
     reg1 = __rlwimi(reg1, color, 24, 24, 31);
     reg1 = __rlwimi(reg1, color, 28, 12, 19);
     reg1 = __rlwimi(reg1, 8, 20, 8, 11);
@@ -11483,15 +11486,15 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
-    extern void *__GXData;
+    extern GXDataPointer const __GXDataC;
     u32 reg = 0;
 
-    reg = __rlwimi(reg, 0x44, 24, 0, 7);
     reg = __rlwimi(reg, arg1, 0, 31, 31);
     reg = __rlwimi(reg, arg0, 1, 30, 30);
+    reg = __rlwimi(reg, 0x44, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(__GXData, u16 *, 2) = 0;
+    M2C_FIELD(__GXDataC, u16 *, 2) = 0;
 }
 
 #pragma push
@@ -11876,7 +11879,7 @@ void fn_80317280(s32 arg0, s32 arg1) {
 
 #pragma opt_propagation off
 void fn_803172C0(u32 arg0) {
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     u16 *flag;
     *(volatile u8 *)0xCC008000 = 0x10;
     flag = (u16 *)__GXData + 1;
