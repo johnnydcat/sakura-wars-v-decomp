@@ -4475,18 +4475,9 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  source=(u8*)arg1+v;
  for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
- for(j=0;j<4;j+=2){
-  ((f32*)record)[j]=((f32*)source)[j];
-  ((f32*)record)[j+1]=((f32*)source)[j+1];
- }
- for(j=0;j<4;j+=2){
-  ((u32*)(record+16))[j]=((u32*)(source+16))[j];
-  ((u32*)(record+16))[j+1]=((u32*)(source+16))[j+1];
- }
- for(j=0;j<4;j+=2){
-  ((f32*)(record+32))[j]=((f32*)(source+32))[j];
-  ((f32*)(record+32))[j+1]=((f32*)(source+32))[j+1];
- }
+ for(j=0;j<4;j++)((f32*)record)[j]=((f32*)source)[j];
+ for(j=0;j<4;j++)((u32*)(record+16))[j]=((u32*)(source+16))[j];
+ for(j=0;j<4;j++)((f32*)(record+32))[j]=((f32*)(source+32))[j];
  M2C_FIELD(record,u32*,0x60)=M2C_FIELD(source,u32*,0x30);
  M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
  M2C_FIELD(record,u32*,0x68)=0;M2C_FIELD(record,u32*,0x6C)=0;M2C_FIELD(record,u32*,0x70)=0;M2C_FIELD(record,u32*,0x74)=0;
@@ -11033,7 +11024,7 @@ void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0
     QuadVertex textured[4];
     ColorVertex plain[4];
     s32 v[4], vt[4];
-    f32 one, distance, t0, t1, a;
+    f32 one, distance, t0, t1; register f32 a;
     s32 i, off, c1;
     u8 *record;
     void *matrix;
@@ -17117,7 +17108,7 @@ extern "C" s32 fn_800C43FC(void *arg0) {
     void *elem;
     void *obj;
     u32 j3,i3,j2,i2,j,i;
-    u32 ret;
+    s32 ret;
     s32 v;
 
     list = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC4), u32 **, 0x24)[M2C_FIELD(M2C_FIELD(arg0, void **, 0xC0), u32 *, 0x18)];
@@ -18389,7 +18380,7 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
     extern F32_71F78 lbl_80571F78;
     void *group, *entry, *tmp, *data;
     f32 save;
-    s32 flag, index, key, idx;
+    u32 flag; s32 index, key, idx;
 
     if (M2C_FIELD(arg0, s32 *, 0x48) < 0 || M2C_FIELD(arg0, s32 *, 0x54) < 0) return 1;
     group = ScnElem1C(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(arg0, s32 *, 0x48));
@@ -20371,6 +20362,16 @@ extern "C" void fn_8037A3D8(void *);
 extern "C" void fn_8037A3FC(void *, s32, s32, s32);
 extern "C" s32 fn_8037A468(void *);
 extern "C" s32 fn_800081D0(void);
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 SelectMotionCB060(s32 present,s32 index) {
+ s32 motion=index*2+5;
+ if(present){if(fn_800081D0()==0)return index*2+4;return motion;}
+ return 0;
+}
+#pragma pop
+
 extern "C" s32 fn_80007FC0(void);
 extern "C" s32 *fn_800BE548(s32 *, s32);
 extern "C" M2C_UNK fn_8001FEC0(s32, s32, s32, s32);
@@ -28734,7 +28735,7 @@ extern "C" void fn_800DD498(void *arg0) {
     extern u8 lbl_803ED8F8[];
     extern s32 lbl_8056F4C0;
     extern f32 lbl_8057212C;
-    u8 *tbl = lbl_803ED8F8;
+    StateVecDD498 *tbl = (StateVecDD498 *)lbl_803ED8F8;
     s32 state;
     u32 x;
     u32 y;
@@ -28791,11 +28792,11 @@ extern "C" void fn_800DD498(void *arg0) {
     case 6:
         if (fn_800D657C() != 0) {
             if (fn_8000C308() != 0) {
-                CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x30));
+                CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 4));
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
-            CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x3C));
+            CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 5));
             break;
         }
         delta = 0;
@@ -28869,23 +28870,23 @@ extern "C" void fn_800DD498(void *arg0) {
                 switch (id) {
                 case 0:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x48));
+                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 6));
                     break;
                 case 1:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x54));
+                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 7));
                     break;
                 case 2:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x60));
+                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 8));
                     break;
                 case 3:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x6C));
+                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 9));
                     break;
                 case 4:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 0x78));
+                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 10));
                     break;
                 }
             } else {
@@ -36913,7 +36914,7 @@ void fn_800CFB4C(void *arg0) {
             if (dir != 0) {
                 fn_800D17D4(arg0);
                 fn_800D0CD0(arg0, 4);
-                M2C_FIELD(arg0, Triple *, 0x34) = stateCFB4C_4;
+                { s32 a = stateCFB4C_4.unk0; M2C_FIELD(arg0, s32 *, 0x38) = stateCFB4C_4.unk4; M2C_FIELD(arg0, s32 *, 0x34) = a; M2C_FIELD(arg0, Triple *, 0x34).unk8 = stateCFB4C_4.unk8; }
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 return;
             }
@@ -37097,7 +37098,7 @@ void fn_800CFB4C(void *arg0) {
                 fn_800D17D4(arg0);
                 fn_8000CD34(1, 0, 0);
                 fn_800D0CD0(arg0, 3);
-                M2C_FIELD(arg0, Triple *, 0x34) = stateCFB4C_5;
+                { s32 a = stateCFB4C_5.unk0; M2C_FIELD(arg0, s32 *, 0x38) = stateCFB4C_5.unk4; M2C_FIELD(arg0, s32 *, 0x34) = a; M2C_FIELD(arg0, Triple *, 0x34).unk8 = stateCFB4C_5.unk8; }
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572044;
                 return;
@@ -37106,7 +37107,7 @@ void fn_800CFB4C(void *arg0) {
             fn_800D17D4(arg0);
             fn_8000CD34(2, 0, 0);
             fn_800D0CD0(arg0, 4);
-            M2C_FIELD(arg0, Triple *, 0x34) = stateCFB4C_6;
+            { s32 a = stateCFB4C_6.unk0; M2C_FIELD(arg0, s32 *, 0x38) = stateCFB4C_6.unk4; M2C_FIELD(arg0, s32 *, 0x34) = a; M2C_FIELD(arg0, Triple *, 0x34).unk8 = stateCFB4C_6.unk8; }
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         }
         break;
