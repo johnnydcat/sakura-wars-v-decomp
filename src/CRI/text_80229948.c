@@ -43178,8 +43178,8 @@ s32 fn_802869F0(void *arg0) {
 
 #pragma opt_propagation off
 static inline void CropPlane869F8(void *plane, s32 x, s32 y) {
-    M2C_FIELD(plane, s32 *, 4) += (y * M2C_FIELD(plane, s32 *, 8)) + x;
-    M2C_FIELD(plane, s32 *, 0xC) -= y;
+    M2C_FIELD(plane, s32 *, 4) = (y * M2C_FIELD(plane, s32 *, 8)) + (x + M2C_FIELD(plane, s32 *, 4));
+    M2C_FIELD(plane, s32 *, 0xC) = M2C_FIELD(plane, s32 *, 0xC) - y;
 }
 
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
