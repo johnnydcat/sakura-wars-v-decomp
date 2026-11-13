@@ -3063,20 +3063,17 @@ void fn_802DE098(void) {
 }
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 860
 void fn_802DE0D0(s16 arg0) {
     s16 *fn_802D5A20(s32);
     M2C_UNK fn_802D92C0(s32);
     M2C_UNK memset(void *, s32, s32);
     s16 *p = fn_802D5A20(8);
-    s32 a;
-
     if (p) {
         memset(p, 0, 8);
-        a = (s32)p;
-        *(s16 *)a = 0x1701;
-        *(s16 *)(a + 6) = arg0;
-        fn_802D92C0(a);
+        M2C_FIELD(p, s16 *, 0) = 0x1701;
+        M2C_FIELD(p, s16 *, 6) = arg0;
+        fn_802D92C0((s32) p);
     }
 }
 #pragma pop
