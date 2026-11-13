@@ -28858,10 +28858,32 @@ void fn_80121F40(void *arg0,s32 arg1) {
 #pragma cplusplus off
 #pragma global_optimizer off
 void *fn_8012233C(void *arg0) {
-    static const s32 tbl0[28] = {1};
-    static const s32 tbl1[315] = {1};
-    static const s32 tbl2[7] = {1};
-    static const s32 tbl3[7] = {1};
+    static const ActorPreset tbl0[4] = {
+        {1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
+        {4000, 0, 0.0f, 500.0f, 650.0f, 0, 0},
+        {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
+        {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
+    };
+    /* Rows 14 and later are still zeros here: read_data only shows the first
+       512 bytes of this pooled table, so they are not transcribed yet. */
+    static const ActorPreset tbl1[45] = {
+        {1000, 0, 0.0f, 950.0f, 200.0f, 0, 0},
+        {1002, 0, -358.0f, 635.0f, 380.0f, 0, 0x2000},
+        {1003, 0, 340.0f, 570.0f, 390.0f, 0, -0x2000},
+        {1011, 0, 340.0f, 570.0f, 390.0f, 0, -0x2000},
+        {1001, 0, 0.0f, 800.0f, 220.0f, 0, 0},
+        {1004, 0, 0.0f, 720.0f, -210.0f, 0, 0x8000},
+        {1008, 0, 0.0f, 950.0f, 200.0f, 0, 0},
+        {1005, 0, 80.0f, 250.0f, 110.0f, 0, 0x11C7},
+        {1007, 0, 60.0f, 365.0f, 215.0f, 0, 0x2E38},
+        {1010, 0, -190.0f, 370.0f, 40.0f, 0, 0},
+        {1009, 0, 190.0f, 370.0f, 40.0f, 0, 0x2AAA},
+        {1013, 0, 0.0f, 480.0f, -200.0f, 0, 0x8000},
+        {4001, 0, 0.0f, 865.0f, 200.0f, 0, 0},
+        {4003, 0, -414.5f, 765.0f, -180.0f, 0, 0},
+    };
+    static const ActorPreset tbl2[1];
+    static const ActorPreset tbl3[1];
     M2C_UNK fn_8018D934();
     extern u8 lbl_803FDAB0[];
     u8 *vtable;
