@@ -38508,4 +38508,4 @@ extern "C" void fn_8018F1C8(void *arg0) {
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-typedef struct Timer8019E710 { u32 pad; u32 flags; u8 pad08[0x58]; s32 timer; s32 first; s32 second; f32 elapsed; } Timer8019E710;
+
