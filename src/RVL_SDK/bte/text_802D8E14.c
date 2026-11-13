@@ -1780,19 +1780,18 @@ void fn_802DB2F0(u8 *arg0) {
 #pragma scheduling reset
 #pragma pop
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 void fn_802DB35C(u8 *arg0) {
- extern u8 lbl_804D8B74[];
- void fn_802D8E14(void*,void*);
- u8 event[12];
- void (*cb)(s32, void *);
- if(arg0[0]==0) {
- fn_802D8E14(event,arg0+3);
- event[6]=2;
- event[8]=arg0[2];
- cb = M2C_FIELD(lbl_804D8B74,void(**)(s32,void*),0x50);
- cb(7,event);
- }
+    extern u8 lbl_804D8B74[];
+    void fn_802D8E14(void*,void*);
+    u8 event[12];
+
+    if (arg0[0] == 0) {
+        fn_802D8E14(event, arg0 + 3);
+        event[6] = 2;
+        event[8] = arg0[2];
+        M2C_FIELD(lbl_804D8B74, void (**)(s32, void *), 0x50)(7, event);
+    }
 }
 #pragma pop
 
