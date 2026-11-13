@@ -3879,10 +3879,7 @@ KpadFilterF7A0(&lbl_804E9830[2],&d[2],w,lbl_805754B4);
 KpadFilterF7A0(&lbl_804E9830[3],&d[3],w,lbl_805754B4);
             if (lbl_8057067B != 0) {
                 lbl_80570678++;
-                KpadAverageF7A0(&lbl_804E9810[0],&d[0],lbl_80570678);
-KpadAverageF7A0(&lbl_804E9810[1],&d[1],lbl_80570678);
-KpadAverageF7A0(&lbl_804E9810[2],&d[2],lbl_80570678);
-KpadAverageF7A0(&lbl_804E9810[3],&d[3],lbl_80570678);
+                for (i=0;i<4;i++) { lbl_804E9810[i]=((f64)(lbl_80570678-1)*lbl_804E9810[i]+d[i])/(f64)lbl_80570678; }
                 if ((f32)(u32)lbl_80570678 == w) {
                     lbl_8057067B = 0;
                     M2C_FIELD(p, s32 *, 0x48) = fn_802BF670(&lbl_80570670, arg1, lbl_804E9810[0] + lbl_804E9810[1] + lbl_804E9810[2] + lbl_804E9810[3]);
@@ -5415,6 +5412,8 @@ s32 fn_80342910(void *arg0, s32 arg1) {
     return M2C_FIELD((arg1 + M2C_FIELD(arg0, u16 *, 0xA)), s32 *, 4);
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
     s16 *vol;
@@ -5424,7 +5423,7 @@ void fn_80342930(void *arg0) {
     s32 right;
     s32 invLeft;
     s32 invRight;
-    AiTables *tables;
+    register AiTables *tables;
 
     tables = &lbl_80426B88;
     left = M2C_FIELD(arg0, s32 *, 0x18);
@@ -5450,6 +5449,7 @@ void fn_80342930(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
 }
+#pragma pop
 
 u16 fn_803429F0(s32 arg0) {
     if (arg0 <= -0x388) {
@@ -14018,8 +14018,7 @@ void __OSStopPlayRecord(void) {
     u64 OSGetTime(void);
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
-    PlayRecordWork *work=&lbl_804EEE20;
-    PlayRecordData *rec;
+    PlayRecordWork2 *work=(PlayRecordWork2*)&lbl_804EEE20;
     s32 enabled;
     s64 start;
     u32 sum, *p;
@@ -14037,13 +14036,12 @@ void __OSStopPlayRecord(void) {
     if(PlayRecordState_8056F960==4) {
         fn_8034B0C0(work->alarm);
         OSRestoreInterrupts(enabled);
-        rec=(PlayRecordData*)&lbl_804EEE20;
-        rec->time=OSGetTime();
-        p=(u32*)rec+1;
+        (&work->record)->time=OSGetTime();
+        p=(&work->record)->data;
         sum=0;
         for(i=31;i;i--) sum+=*p++;
-        work->record[0]=sum;
-        fn_803472B0((s32*)work->file,(s32)rec,0x80);
+        work->record.checksum=sum;
+        fn_803472B0((s32*)work->file,(s32)&work->record,0x80);
         fn_80347F90(work->file);
         goto done;
     }
@@ -14608,12 +14606,11 @@ extern void (*__OSExpireCallback)(void);
 s32 fn_80354340(s32); void fn_803525C0(void);
 s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
 s32 fn_803540A0(void *);
-s32 thread; u8 *stack; u32 zero;
+s32 thread; u8 *stack;
 if (__OSExpireCallback != NULL) { __OSExpireCallback(); return; }
 for(thread=*(s32*)0x800000DC;thread!=0;thread=*(s32*)(thread+0x2FC)) fn_80354340(thread);
 stack=(u8*)(*(s32*)0x80003128-0x1320);
-zero=0;
-if (fn_80353A10(stack,fn_80356B90,NULL,stack+0x1320,0x1000,zero,zero)==0) fn_803525C0();
+if (fn_80353A10(stack,fn_80356B90,NULL,stack+0x1320,0x1000,0,0)==0) fn_803525C0();
 fn_803540A0(stack);
 }
 #pragma pop
@@ -14747,12 +14744,14 @@ void fn_80357050(s32 arg0) {
 
 #pragma pop
 
+#pragma optimization_level 1
 #pragma opt_tail_call off
 void __init_user(void) {
     void __init_cpp(void);
     if (__init_cpp) __init_cpp();
 }
 #pragma opt_tail_call reset
+#pragma optimization_level reset
 void __init_cpp(void) {
     extern void (*_ctors[])(void);
     void (**ctor)(void);
