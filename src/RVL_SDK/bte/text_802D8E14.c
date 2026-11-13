@@ -294,6 +294,7 @@ extern void (*lbl_803D7D38[18])(u16 *);
 extern const u32 lbl_803D7C60[24];
 typedef struct BteCommandPacket { u16 event; u16 length; u16 offset; u16 layer; u8 opcodeLow; u8 opcodeHigh; u8 parameterLength; u8 parameters[1]; } BteCommandPacket;
 typedef struct BteCommandHeader { u16 event, len, offset, layer; u8 data[256]; } BteCommandHeader;
+static inline void BteSetEvent(BteCommandHeader *h, u16 event) { h->event = event; }
 typedef struct BteSlot802E { u32 tag; u8 data[8]; } BteSlot802E;
 static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
     p->len = len;
@@ -7781,18 +7782,18 @@ M2C_UNK fn_802D5CB0(s32);
 void fn_802E96E8(void *);
 void fn_802E9E2C(u16,u8,void *);
 extern u8 lbl_8041CC68[];
-u8 status;
 u8 credits;
+u8 status;
 u16 opcode;
 u8 *p;
 u8 *data;
 u8 *packet;
-status=arg0[0];
-credits=arg0[1];
+status=M2C_FIELD(arg0,u8*,0);
+credits=M2C_FIELD(arg0,u8*,1);
 M2C_FIELD(lbl_804D89B0,u16*,0x80)=credits;
 packet=0;
 data=0;
-opcode=arg0[2]+(arg0[3]<<8);
+opcode=M2C_FIELD(arg0,u8*,2)+(M2C_FIELD(arg0,u8*,3)<<8);
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
 packet=fn_802D6360(lbl_804D89B0+0x70);
 if(packet!=0) {
@@ -12209,7 +12210,7 @@ void fn_802F59A0(void*,s16,s32,u16);void fn_802F5708(void*,u16,s32,u16,u16);void
 void fn_802F62D8(void*,s32,s32,u32);void fn_802F6508(void*,s32,Arg6508P,Arg6508L);void fn_802F66A4(void*,s32,u32);
 extern u8 lbl_8041E828[];extern u8 lbl_804DBFA0[];extern u8 lbl_804D89B0[];
 u8 id;u8 *limit;u8 *messages=lbl_8041E828;u8 *end=(u8*)data+len;u8 *next=data;u8 *cfgStart;
-u8 code;u16 reason;u16 rcid;u16 lcid;u8 *ccb=0;void *rcb=0;void (*cb)(s32)=0;
+u8 code;u16 reason;u16 rcid;u16 lcid;u8 *ccb;void *rcb;void (*cb)(s32);
 BOOL rej;u16 rejLen;u8 optLen;u8 type;s32 total;u16 cmdLen;u8 *q;
 struct { u8 pad[8]; u16 psm; u16 result; u16 status; u16 rcid; } ci;
 struct { u16 result; u8 mtuPresent; u8 p0; u16 mtu; u8 qosPresent; u8 p1; u8 qos0; u8 qos1; u8 p2[2]; u32 q[5]; u8 flushPresent; u8 p3; u16 flush; u8 fcrPresent; u8 p4; u8 fcr0; u8 fcr1; u8 fcr2; u8 p5; u16 fcr3; u16 fcr4; u16 fcr5; u8 p6[8]; u16 flags; } cfg;
@@ -12856,11 +12857,13 @@ void *fn_802F6748(void *arg0) {
 u8 *next;
 u8 *base=lbl_804DBFA0;
 u8 *p=M2C_FIELD(base, u8 **, 0x7B0);
+s32 idx;
 if(!p)return 0;
+idx=(p-(base+0x178))/124;
 next=M2C_FIELD(p, void **,8);
-p[0]=1;
 M2C_FIELD(base, void **, 0x7B0)=next;
-M2C_FIELD(p,u16 *,0x14)=(u16)((p-(base+0x178))/124)+0x40;
+p[0]=1;
+M2C_FIELD(p,u16 *,0x14)=(u16)idx+0x40;
 M2C_FIELD(p,void **,0x10)=arg0;
 if(!M2C_FIELD(arg0,void **,8)){
 M2C_FIELD(arg0,void **,12)=p; M2C_FIELD(arg0,void **,8)=p;
