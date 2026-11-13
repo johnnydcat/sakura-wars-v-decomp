@@ -8730,6 +8730,7 @@ void fn_803127D0(void) {
 }
 
 void fn_80312810(u32 format, s32 attr, s32 count, u32 type, u32 frac) {
+extern GXDataPointer __GXData;
 u8 *gx=(u8 *)__GXData+format*4;
 switch(attr) {
 case 9:
