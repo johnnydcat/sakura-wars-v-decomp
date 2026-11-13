@@ -11482,7 +11482,8 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma opt_lifetimes off
+#pragma scheduling 604
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern GXDataPointer __GXData;
     u32 reg = 0;
