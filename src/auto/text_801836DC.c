@@ -15374,7 +15374,6 @@ void fn_801A1880(s32 arg0) {
     }
 }
 #pragma push
-#pragma peephole off
 #pragma scheduling 601
 s32 fn_801A18C8(s32 arg0) {
 s32 fn_801A0F20(void *, s32);
