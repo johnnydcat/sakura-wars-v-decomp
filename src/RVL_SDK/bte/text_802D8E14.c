@@ -2191,7 +2191,7 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
 #pragma scheduling 7400
 #pragma scheduling 7450
 #pragma scheduling 860
-#pragma scheduling 745
+#pragma scheduling 750
 void fn_802DC62C(void *arg0, u8 arg1, u16 arg2, u8 arg3) {
     typedef struct Ev { u16 hdr; u8 pad2[0xC]; u8 e; u16 f10; u8 f12; } Ev;
     s16 *fn_802D5A20(s32);
@@ -13542,7 +13542,7 @@ void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (p == NULL) {
         if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x160);
     } else if (arg3 != 0) {
-        { s32 channel=p[0xD]; p[0xE]=0xE; fn_802FB810(arg0,channel); }
+        { u8 channel; p[0xE]=0xE; channel=p[0xD]; fn_802FB810(arg0,channel); }
         fn_802F84C4(p, 0xE);
     } else if (!(p[0x64] & 1)) {
         fn_802FB630(M2C_FIELD(p, s32 *, 0x6C), p[0xD], p + 0x5A);
@@ -14539,8 +14539,8 @@ void fn_802F9E4C(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
                 fn_802F725C((void *)arg0, 1);
             } else {
                 fn_802F9548((void *)arg0, h);
-                one = 1;
                 zero = 0;
+                one = 1;
                 M2C_FIELD(arg0, u8 *, 0x70) = zero;
                 M2C_FIELD(arg0, u8 *, 0x6e) = zero;
                 M2C_FIELD(arg0, u8 *, 0x6f) = zero;
