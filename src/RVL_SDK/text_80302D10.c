@@ -11458,17 +11458,15 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
 #pragma dont_inline on
 #pragma scheduling on
 void fn_80316C30(u32 arg0, u32 arg1) {
-    extern GXDataPointer __GXData;
+    extern GXDataPointer const __GXDataC;
     void __GXFlushTextureState(void);
-    void *const gx = __GXData;
-volatile u8 *fifo = (volatile u8 *)0xCC008000;
 
-    M2C_FIELD(gx, u32 *, 0x7C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x7C), arg1, 22, 9, 9);
-    *fifo = 0x61;
-    *(volatile u32 *)fifo = M2C_FIELD(gx, u32 *, 0x7C);
+    M2C_FIELD(__GXDataC, u32 *, 0x7C) = __rlwimi(M2C_FIELD(__GXDataC, u32 *, 0x7C), arg1, 22, 9, 9);
+    *(volatile u8 *)0xCC008000 = 0x61;
+    *(volatile u32 *)0xCC008000 = M2C_FIELD(__GXDataC, u32 *, 0x7C);
     __GXFlushTextureState();
-    *fifo = 0x61;
-    *(volatile u32 *)fifo = arg0 | 0x68000000;
+    *(volatile u8 *)0xCC008000 = 0x61;
+    *(volatile u32 *)0xCC008000 = arg0 | 0x68000000;
     __GXFlushTextureState();
 }
 #pragma scheduling reset
