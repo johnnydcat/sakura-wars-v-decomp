@@ -29686,23 +29686,26 @@ void fn_801247D0(void) {
 }
 
 void *fn_801247D4(void *arg0) {
- M2C_UNK fn_8018D934(); s32 fn_801C113C(void*);
- extern u8 lbl_803FDD68[];
- const u8 *tbl=(const u8*)lbl_803BDAA0;
- BOOL one;
- fn_8018D934(arg0);
- M2C_FIELD(arg0,void**,0x10)=lbl_803FDD68;
- M2C_FIELD(arg0,void**,0x34)=lbl_803FDD68+0x38;
- one=fn_801C113C(M2C_FIELD(arg0,void**,0x4C))==1;
- if(one) {
- M2C_FIELD(arg0,const void**,0x68)=&tbl[0];
- M2C_FIELD(arg0,s32*,0x6C)=5;
- M2C_FIELD(arg0,const void**,0x70)=&tbl[0x90];
- M2C_FIELD(arg0,s32*,0x74)=0x34;
- M2C_FIELD(arg0,const void**,0x78)=&tbl[0x640];
- M2C_FIELD(arg0,const void**,0x7C)=&tbl[0x65C];
- }
- return arg0;
+    M2C_UNK fn_8018D934();
+    s32 fn_801C113C(void *);
+    extern u8 lbl_803FDD68[];
+    const u8 *tbl = (const u8 *)lbl_803BDAA0;
+    const u8 *first = tbl;
+    BOOL one;
+
+    fn_8018D934(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803FDD68;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_803FDD68 + 0x38;
+    one = fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 1;
+    if (one) {
+        M2C_FIELD(arg0, const void **, 0x68) = first;
+        M2C_FIELD(arg0, s32 *, 0x6C) = 5;
+        M2C_FIELD(arg0, const void **, 0x70) = &tbl[0x90];
+        M2C_FIELD(arg0, s32 *, 0x74) = 0x34;
+        M2C_FIELD(arg0, const void **, 0x78) = &tbl[0x640];
+        M2C_FIELD(arg0, const void **, 0x7C) = &tbl[0x65C];
+    }
+    return arg0;
 }
 
 #pragma cplusplus on
@@ -32531,6 +32534,15 @@ break;
 fn_8039E270((u8 *)obj+0x114,mat);
 M2C_FIELD(obj,s32 *,0xE8) |= 2;
 }
+}
+
+static inline void Actor_SetTables(void *a, const void *p0, s32 n0, const void *p1, s32 n1, const void *p2, const void *p3) {
+    M2C_FIELD(a, const void **, 0x68) = p0;
+    M2C_FIELD(a, s32 *, 0x6C) = n0;
+    M2C_FIELD(a, const void **, 0x70) = p1;
+    M2C_FIELD(a, s32 *, 0x74) = n1;
+    M2C_FIELD(a, const void **, 0x78) = p2;
+    M2C_FIELD(a, const void **, 0x7C) = p3;
 }
 
 #pragma opt_common_subs off
