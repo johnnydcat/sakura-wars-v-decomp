@@ -631,11 +631,11 @@ static inline s32 GetFieldA8(void) {
 static inline void ClearField248Bits(s32 mask) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
+    s32 flag;
     void *p;
     s32 neg;
     s32 sum;
     s32 cur;
-    s32 flag;
 
     p = lbl_8056FF68;
     cur = M2C_FIELD(p, s32 *, 0x248);
@@ -12718,7 +12718,7 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     u32 a4;
     u32 ac;
     u32 b0;
-#pragma scheduling 7450
+#pragma scheduling 7455
 
     if (arg1 != 0) {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
@@ -19047,13 +19047,15 @@ void fn_8010EA5C(void *arg0) {
 s32 fn_8010EA7C(void *arg0, s32 arg1) {
     s32 fn_801C8284(void *, s32);
 
-    switch (arg1) {
-    case 10:
-        return 0;
-    case 11:
-        return 0;
-    default:
-        return fn_801C8284(arg0, arg1);
+    for (;;) {
+        switch (arg1) {
+        case 10:
+            return 0;
+        case 11:
+            return 0;
+        default:
+            return fn_801C8284(arg0, arg1);
+        }
     }
 #pragma opt_dead_code reset
 #pragma peephole reset
@@ -27908,11 +27910,13 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0x2A:
         M2C_FIELD(arg0, s32 *, 0x48) &= ~0x10;
-        break;
+        return;
     case 0x2B:
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
-        break;
+        return;
+    default:
+        return;
     }
 #pragma peephole reset
 #pragma auto_inline reset
@@ -30298,7 +30302,11 @@ extern "C" void fn_801255DC(void *arg0) {
  fn_801B41DC((s32)M2C_FIELD(arg0,void **,0x4C),10);
  fn_801B4214((s32)M2C_FIELD(arg0,void **,0x4C),0x283C);
  ActorVt_v45(M2C_FIELD(arg0,void **,0x4C),3);
- ActorApply255DC(M2C_FIELD(arg0,void **,0x4C),arg0);
+ actor=M2C_FIELD(arg0,void **,0x4C);
+ M2C_FIELD(arg0,s32 *,0x6C)=1;
+ M2C_FIELD(actor,s32 *,0xF0)=M2C_FIELD(arg0,s32 *,0x68);
+ M2C_FIELD(actor,u32 *,0xA4)|=0x2000000;
+ M2C_FIELD(actor,u32 *,0xB0)|=0x40;
  } else {
  actor=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(arg0,s32 *,0x68)=M2C_FIELD(actor,s32 *,0xF0);
@@ -35469,9 +35477,9 @@ void fn_8012FB20(void *arg0, void *arg1) {
     s32 fn_8012FD78(void *, void *);
     f32 fn_80377728(void *, void *);
     M2C_UNK fn_8039EBFC(void *, void *, s32);
-    register s32 idx;
-    void *p1;
-    void *p0;
+    s32 idx;
+    u8 *p1;
+    u8 *p0;
     const Vec4 *entry;
     u8 *sel;
     s32 i;
