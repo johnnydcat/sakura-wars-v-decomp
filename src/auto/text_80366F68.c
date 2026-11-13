@@ -11709,8 +11709,7 @@ extern "C" void fn_8037D0E8(s32,s32);
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma push
-#pragma inline all
-#pragma inline_max_size 1000
+#pragma dont_inline on
 s32 fn_8037B64C(void *arg0){
 extern Cmd12 lbl_80439428[]; extern u8 lbl_803DA160[];
 Cmd12 cmd1,cmd2,cmd3,cmd4;
