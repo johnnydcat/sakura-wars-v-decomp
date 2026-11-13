@@ -10234,7 +10234,7 @@ extern "C" void fn_80197B48(void *arg0) {
     tAdd=V4_Add((struct V4*)P(ACT,0xBC),&direction); V4_CopyFloats(&pos,&tAdd);
     fn_801CAD48((s32)ACT,&pos,(s32)ACT+0x444,(s32)ACT+0x434,(s32)ACT+0x404);
     if(!fn_801C128C(ACT) && *fn_801C116C(ACT)==0 && F(lbl_8056FFBC,0x30A4)>=F(M2C_FIELD(lbl_8056FFBC,void**,0x50),0xB88)){
-        if((M2C_FIELD(ACT,u32*,0x58)&1) && fn_801C9A28(ACT,&pos,&direction)){
+        if((M2C_FIELD(ACT,u32*,0x58)&1) && SWCALL_801C9A28(ACT,&pos,&direction)){
             ((void(*)(void*,s32,s32,s32,s32,f32))fn_801BE378)(arg0,8,0,0,0,lbl_805734A4);return;
         }
         if((M2C_FIELD(ACT,u32*,0x58)&2) && fn_801CA56C(ACT,&pos,(struct Quat*)&direction)){
