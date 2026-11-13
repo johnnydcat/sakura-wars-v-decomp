@@ -692,11 +692,6 @@ extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b
 #pragma cplusplus reset
 
 typedef struct { s32 a, b, c; } Cmd12;
-#pragma push
-#pragma cplusplus on
-struct CommandTargetB8E0;
-typedef void (CommandTargetB8E0::*CommandCallbackB8E0)();
-#pragma pop
 
 typedef struct {
     u8 pad[0x54];
