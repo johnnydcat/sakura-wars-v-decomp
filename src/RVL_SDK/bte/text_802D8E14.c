@@ -49,6 +49,15 @@ static inline void *BteMessagePayload(s16 *message, u16 event) {
 typedef s32 SdpInitResult;
 
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
+static inline void BteAdvanceFragment(BtHdrView *header, u16 bytes) {
+    u16 len, offset;
+    offset = header->offset;
+    len = header->len;
+    offset += bytes;
+    len -= bytes;
+    header->offset = offset;
+    header->len = len;
+}
 
 typedef struct BteHidConnView { u8 pad0[0xD]; u8 handle; u8 padE[0x5A]; u8 state; u8 pad69[3]; u8 *link; } BteHidConnView;
 typedef struct BteTransmitQueueView { u8 pad0[13]; u8 channel; u8 padE[26]; s32 queued; u8 pad2C[64]; s32 connection; } BteTransmitQueueView;
@@ -4131,6 +4140,7 @@ s32 fn_802E13A0(u8 arg0,u8 arg1) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma opt_lifetimes off
 void fn_802E1490(void *arg0) {
 void *fn_802D5BC0(s32);
 void fn_802D8D90(void *,s16,s32);
@@ -10751,6 +10761,7 @@ static inline void *BteChangeState1CFC(void *p, s32 state) {
  return p;
 }
 #pragma pop
+#pragma opt_dead_assignments off
 void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
     void fn_802F6854(void *);
     void fn_802F5804(void *);
@@ -10762,6 +10773,8 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
     void (*closed)(u16, u16);
     void (*failed)(u16, u16);
     u16 id;
+    u8 *channel;
+    u16 port, mtu;
     hdr = M2C_FIELD(arg0, void **, 0x30);
     closed = (void (*)(u16, u16)) M2C_FIELD(hdr, void **, 0x18);
     failed = (void (*)(u16, u16)) M2C_FIELD(hdr, void **, 0x8);
@@ -10774,11 +10787,11 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         closed(id, 0);
         break;
     case 3:
-        M2C_FIELD(arg0, u32 *, 4) = 1;
-        fn_802E6BCC((u8 *) M2C_FIELD(arg0, void **, 0x10) + 0x2a,
-                    M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), u16 *, 2),
-                    M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), u16 *, 0x28),
-                    1, (void *) fn_802F3518);
+        M2C_FIELD(arg0,u32 *,4)=1;
+        channel=M2C_FIELD(arg0,u8 **,0x10);
+        mtu=M2C_FIELD(channel,u16 *,0x28);
+        port=M2C_FIELD(M2C_FIELD(arg0,void **,0x30),u16 *,2);
+        fn_802E6BCC(channel+0x2a,port,mtu,1,(void *)fn_802F3518);
         break;
     case 1:
         if (lbl_804DBFA0[0] >= 3U) fn_802D87C0((void *) 0x80002, str + 0x84, M2C_FIELD(arg0, u16 *, 0x14), M2C_FIELD(arg2, u8 *, 6));
@@ -10795,7 +10808,8 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         break;
     case 7:
         fn_802F5804(arg0);
-        fn_802D8D90((u8 *) arg0 + 0x18, M2C_FIELD(arg0, u32 *, 4) = 3, 0x3c);
+        M2C_FIELD(arg0, u32 *, 4) = 3;
+        fn_802D8D90((u8 *) arg0 + 0x18, 3, 0x3c);
         break;
     case 8:
         if (lbl_804DBFA0[0] >= 3U) fn_802D87C0((void *) 0x80002, str + 0x84, M2C_FIELD(arg0, u16 *, 0x14), 0xEEEE);
@@ -10803,11 +10817,11 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         failed(id, 3);
         break;
     case 10:
-        M2C_FIELD(arg0, u32 *, 4) = 2;
-        fn_802E6BCC((u8 *) M2C_FIELD(arg0, void **, 0x10) + 0x2a,
-                    M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), u16 *, 2),
-                    M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), u16 *, 0x28),
-                    0, (void *) fn_802F3518);
+        M2C_FIELD(arg0,u32 *,4)=2;
+        channel=M2C_FIELD(arg0,u8 **,0x10);
+        mtu=M2C_FIELD(channel,u16 *,0x28);
+        port=M2C_FIELD(M2C_FIELD(arg0,void **,0x30),u16 *,2);
+        fn_802E6BCC(channel+0x2a,port,mtu,0,(void *)fn_802F3518);
         break;
     case 30:
         if (lbl_804DBFA0[0] >= 3U) fn_802D87C0((void *) 0x80002, str + 0x84, M2C_FIELD(arg0, u16 *, 0x14), 0xEEEE);
@@ -10822,6 +10836,7 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         break;
     }
 }
+#pragma opt_dead_assignments reset
 #pragma pop
 #pragma scheduling reset
 #pragma scheduling reset
