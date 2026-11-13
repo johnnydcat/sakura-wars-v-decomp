@@ -722,10 +722,9 @@ static inline u64 SwapU64Local(u64 v) {
     u32 a, b;
     u32 *pb = &b;
     u32 *pa = &a;
-    u64 t = v;
-    a = ((u32 *)&t)[0];
+    a = ((u32 *)&v)[0];
     r.w[1] = __lwbrx(pa, 0);
-    b = ((u32 *)&t)[1];
+    b = ((u32 *)&v)[1];
     r.w[0] = __lwbrx(pb, 0);
     return r.q;
 }
@@ -3030,13 +3029,33 @@ void fn_8038BBFC(void *arg0, void *original) {
 
 #pragma use_lmw_stmw on
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
-void fn_8039EBFC(); extern u8 lbl_8056D908[];
-u16 spA; u16 sp8; unsigned short a, b; s32 i; u16 *p;
-i=M2C_FIELD(arg0,s16 *,0);
-if(i!=0){p=M2C_FIELD(arg0,u16 **,4);for(;i>0;){
-spA=p[1]; a=(unsigned short)__lhbrx(&spA,0); sp8=p[0]; b=__lhbrx(&sp8,0);
-fn_8039EBFC(lbl_8056D908+a*0x30,arg1+b*0x30,0x30); i--;p+=2;}}
-return lbl_8056D908;}
+    void fn_8039EBFC();
+    extern u8 lbl_8056D908[];
+    u16 spA;
+    u16 sp8;
+    u16 a;
+    u16 b;
+    u32 t;
+    s32 i;
+    u16 *p;
+
+    i = M2C_FIELD(arg0, s16 *, 0);
+    if (i != 0) {
+        p = M2C_FIELD(arg0, u16 **, 4);
+        while (i > 0) {
+            spA = p[1];
+            t = __lhbrx(&spA, 0);
+            a = (u16)t;
+            sp8 = p[0];
+            t = __lhbrx(&sp8, 0);
+            b = (u16)t;
+            fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
+            i--;
+            p += 2;
+        }
+    }
+    return lbl_8056D908;
+}
 #pragma use_lmw_stmw reset
 #pragma push
 #pragma global_optimizer off
@@ -3601,16 +3620,16 @@ void fn_8038D0F4(void *arg0) {
 #pragma scheduling 7400
 typedef void Ret8038D124;
 #pragma scheduling 750
+#pragma use_lmw_stmw on
 #pragma scheduling 601
-#pragma opt_store_scheduling off
 Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-s32 mode=0;
 u32 type;
+s32 mode=0;
 lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
 switch(type) {
 case 0: case 1:
@@ -3632,8 +3651,8 @@ fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
 if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
-#pragma opt_store_scheduling reset
 #pragma scheduling reset
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -6435,8 +6454,8 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     if (arg0 == 4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
-    arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
     arg2 = arg3 >> 2;
+    arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
     arg3 = (arg3 & 3) + ((arg4 & 3) << 2);
     return (((arg2 + arg1) << 4) + arg3) * (arg0 >> 3);
 }
