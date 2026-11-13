@@ -18173,15 +18173,6 @@ extern "C" void fn_800C7504(void *, s32, u32);
 #pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ScnNotifySlot685C(s32 manager, void *object, u32 index) {
- s32 kind = 2;
- if (index == 0) kind = 1;
- fn_800C4170(manager, object, kind, index);
-}
-#pragma pop
 extern "C" void fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8037EEDC(s32, u8, s32);
     u32 off;
@@ -18190,8 +18181,8 @@ extern "C" void fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 outerOff;
     void *elem;
     s32 flag27, flag26;
-    s32 j;
-    s32 pairOff;
+    u32 j;
+    u32 pairOff;
     u32 v;
     s32 k, n;
     void *item;
