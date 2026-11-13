@@ -2725,7 +2725,7 @@ extern "C" void fn_8000E018(u8 arg0, s32 arg1, s32 arg2) {
     buf = (u8 *) arg1;
     n = (u32) arg2;
     for (i = 1; i < n; i++) {
-        buf[i] = buf[i] + (u8) (buf[i - 1] + (arg0 + (u8) i));
+        buf[i] += (u8)(arg0 - (-(s32)buf[i-1] - (u8)i));
     }
     for (i = 0; i < n; i++) {
         buf[i] = lbl_803DF4F0[(i % 3) * 0x100 + buf[i]];
@@ -13666,13 +13666,11 @@ s32 arg3;
     extern M2C_UNK lbl_803E5180[16];
     extern f32 lbl_80570FC8;
     void *p;
-    s32 zero;
-    u32 flags;
     f32 f;
+    s32 zero;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
-    flags = M2C_FIELD(arg0, u32 *, 0);
     zero = 0;
     M2C_FIELD(arg0, s32 *, 0x14) = zero;
     f = lbl_80570FC8;
@@ -13686,7 +13684,7 @@ s32 arg3;
     M2C_FIELD(arg0, f32 *, 0x18) = f;
     M2C_FIELD(arg0, s32 *, 0x1C) = zero;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
-    M2C_FIELD(arg0, u32 *, 0) = flags & 0x3FFFFFFF;
+    M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
     return arg0;
 }
 #pragma pop
@@ -14083,9 +14081,9 @@ f32 fn_800233F0(s32 arg0) {
 extern "C" f32 fn_80023428(void) {
     f32 fn_80381588(u8);
     extern const u8 lbl_803B7918[256];
-    extern u8 lbl_8056FDC0;
+    extern u8 lbl_8056FDC0[1];
     extern const f32 lbl_80570FDC;
-    return lbl_80570FDC * fn_80381588(lbl_803B7918[(u8) (lbl_8056FDC0 += 1)]);
+    return lbl_80570FDC * fn_80381588(lbl_803B7918[(u8) (lbl_8056FDC0[0] += 1)]);
 }
 #pragma scheduling reset
 #pragma cplusplus reset
@@ -35324,7 +35322,8 @@ s32 fn_8005828C(void *arg0) {
     return result;
 }
 
-#pragma dont_inline off
+#pragma push
+#pragma opt_propagation off
 void *fn_800582EC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
 void fn_8037E2BC(void*); f32 fn_80381588(u32); void fn_80059C58(void*,f32*,f32*);
 extern u8 lbl_803E6BB8[];extern const f32 lbl_805715C0;
@@ -35348,7 +35347,7 @@ divisor=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),u32*,8));M2C_FIEL
 count=M2C_FIELD(arg0,u32*,0x74);quotient=(M2C_FIELD(arg0,u32*,0x74)-1)/M2C_FIELD(arg0,u32*,0x144);
 M2C_FIELD(arg0,u32*,0x148)=quotient;
 value=SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2c)+1);
-M2C_FIELD(arg0,s32*,0x14c)=value!=lbl_805715C0;
+M2C_FIELD(arg0,s32*,0x14c)=(value != lbl_805715C0) & 1;
 if(quotient==0) {M2C_FIELD(arg0,u32*,0x144)=M2C_FIELD(arg0,u32*,0x74);M2C_FIELD(arg0,u32*,0x148)=1;}
 zero=lbl_805715C0;v=(u8*)arg0+0x84;i=0;
 goto dispatch;
@@ -35380,7 +35379,7 @@ return arg0;
 }
 M2C_FIELD(arg0,u32*,0)|=0x40000000;return arg0;
 }
-#pragma dont_inline reset
+#pragma pop
 
 void *fn_80058688(void *arg0, s32 arg1) {
 #pragma global_optimizer reset
