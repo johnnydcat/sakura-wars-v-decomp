@@ -8,6 +8,7 @@ struct FadeArrayAB7B0 { FadeItemAB7B0 items[7]; };
 struct FadeArray8AB7B0 { FadeItemAB7B0 items[8]; };
 struct FadeHolderAB7B0 { u8 pad0[0xE30]; FadeItemAB7B0 items[8]; };
 inline void *operator new(unsigned long, FadeHolderAB7B0 &p) { return &p; }
+inline void *operator new[](unsigned long, void *p) { return p; }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct SoundCommandB730 { virtual s32 slot0(); virtual s32 slot1(); virtual s32 slot2(); };
@@ -1084,22 +1085,20 @@ s32 index;
 u32 start;
 s32 advance;
 u8 *q,*src;
-s32 j,level;
+s32 j;
 u32 samples,length;
 u8 *p;
 s32 i;
-void *none;
 fn_803519D0(fn_802A7B20()+0x354);
 if(!M2C_FIELD(arg0,u8*,0x103)) {
  fn_80351AB0(fn_802A7B20()+0x354); return 0;
 }
 if(!M2C_FIELD(arg0,u8*,0x102)) {
  if(!fn_802AA130((u8*)arg0,M2C_FIELD(arg0,s32*,0x814))) {
-  none = 0;
   for(p=(u8*)arg0,i=0;i<M2C_FIELD(arg0,s32*,0x810);p+=0x34,i++) {
    if(M2C_FIELD(p,s32*,0x818)) {
     fn_802A8290(M2C_FIELD(arg0,void**,0x804),M2C_FIELD(p,s32*,0x818));
-    M2C_FIELD(p,void**,0x818)=none;
+    M2C_FIELD(p,void**,0x818)=0;
    }
   }
   fn_80351AB0(fn_802A7B20()+0x354); return 0;
@@ -1145,7 +1144,7 @@ M2C_FIELD(q,u16*,48)=M2C_FIELD(src,u16*,48);
  M2C_FIELD(q,u16*,0x26)=*M2C_FIELD(src,u8**,0);
  }
  }
- level=OSDisableInterrupts();
+ s32 level=OSDisableInterrupts();
  if(M2C_FIELD(p,s32*,4)) {
  fn_802AD280(M2C_FIELD(p,s32*,4),params,start);
  fn_802ADD10(M2C_FIELD(p,void**,4),1);
