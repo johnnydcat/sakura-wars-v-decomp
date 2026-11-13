@@ -8864,8 +8864,7 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
 #pragma push
 #pragma opt_common_subs off
 #pragma push
-#pragma scheduling off
-#pragma opt_propagation off
+#pragma dont_inline off
 #pragma scheduling 604
 #pragma opt_lifetimes on
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
