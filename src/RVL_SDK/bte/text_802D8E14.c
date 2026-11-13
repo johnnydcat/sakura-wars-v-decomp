@@ -12180,6 +12180,7 @@ void fn_802F42D4(void *arg0) {
     }
 }
 
+static inline void *BtePoolElem802F4318(s32 idx) { return (u8 *)lbl_804DBFA0 + idx * 0x7C + 0x178; }
 #pragma global_optimizer on
 #pragma push
 #pragma opt_strength_reduction off
@@ -14492,23 +14493,24 @@ void fn_802F7F64(u32);
 s32 fn_802F185C(u16);
 if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void *)0x90003,lbl_8041F388,arg1);
 switch(arg1){
-case 5:case 8:
+case 8:case 5:
 fn_802FD120(obj,3);
-fn_802FBA98((void *)obj,(M2C_FIELD(obj,u8 *,0x6c)=6,0));
-break;
+M2C_FIELD(obj,u8 *,0x6c)=6;
+fn_802FBA98((void *)obj,0);
+return;
 case 14:
 M2C_FIELD(obj,u8 *,0x6c)=0;
 fn_802F7F64((u32)obj);
-break;
+return;
 case 3:
 fn_802FB924((void *)obj,0);
 if(M2C_FIELD(obj,u8 *,0x6d))fn_802F185C(M2C_FIELD(obj,u16 *,0x68));
 fn_802F7F64((u32)obj);
-break;
+return;
 case 4:case 6:case 7:case 9:case 10:case 11:case 12:case 13:
 default:
 if(lbl_804DC788[0x414]>=4U)fn_802D87C0((void *)0x90003,lbl_8041F238,arg1,M2C_FIELD(obj,u8 *,0x6c));
-break;
+return;
 }
 }
 
