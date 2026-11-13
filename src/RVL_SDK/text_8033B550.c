@@ -10001,7 +10001,7 @@ void OSDumpContext(void *input) {
  u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
  u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; struct { void *v; } old; struct { char *s; } messages;
  messages.s=lbl_80428110;
- OSReport((const char *)((u32)messages.s + 0),input);
+ OSReport((const char *)&lbl_80428110,input);
  for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(messages.s+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
  OSReport(messages.s+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
  OSReport(messages.s+0xA8,M2C_FIELD(arg0,u32 *,0x198),M2C_FIELD(arg0,u32 *,0x19C));
