@@ -4533,30 +4533,6 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     fn_802371E8();
 }
 
-#pragma push
-#pragma scheduling off
-static inline void fn_8022EDE4_sub(u8 *p) {
-    void fn_802371DC(void);
-    void fn_802371E0(void);
-    void fn_802371E4(void);
-    void fn_802371E8(void);
-    fn_802371E4();
-    fn_802371DC();
-    if ((s32) p[1] == 2 && (s32) p[2] == 1) {
-        u8 prev = p[0x4B];
-        p[0x4C] = 1;
-        if ((s32) prev == 1) {
-            p[0x4B] = 0;
-        }
-    } else {
-        p[1] = 1;
-    }
-    fn_802371E0();
-    fn_802371E8();
-}
-
-#pragma push
-#pragma peephole off
 void fn_8022EDE4(s32 arg0) {
 void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void);
 s32 prev;
@@ -4571,8 +4547,6 @@ if((s32)M2C_FIELD(arg0,u8*,0x4D)==1) M2C_FIELD(arg0,u8*,0x4A)=1;
 M2C_FIELD(arg0,u8*,0x49)=0;
 fn_802371E0();fn_802371E8();
 }
-#pragma pop
-#pragma pop
 
 void fn_8022EE88(void *arg0) {
     void fn_802371DC(void);
@@ -39509,20 +39483,20 @@ s32 fn_8027F204(void *arg0, s32 *arg1, s32 *arg2)
 #pragma global_optimizer off
 s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
-    u8 *sub;
-    s32 temp_r6;
+    struct { s32 *p; } sub;
+    s32 value;
 
-    sub = (u8 *) arg0 + 0xEB0;
+    sub.p = (s32 *) (((char *) arg0) + 0xEB0);
     *arg1 = M2C_FIELD(arg0, s32 *, 0x1028);
-    temp_r6 = M2C_FIELD(arg0, s32 *, 0x102C);
-    *arg2 = temp_r6;
-    if (temp_r6 == 1) {
+    value = M2C_FIELD(arg0, s32 *, 0x102C);
+    *arg2 = value;
+    if (value == 1) {
         return 0;
     }
-    if (temp_r6 == M2C_FIELD(arg0, s32 *, 0xEE0)) {
+    if (value == M2C_FIELD(arg0, s32 *, 0xEE0)) {
         *arg1 += M2C_FIELD(arg0, s32 *, 0xEDC);
-    } else if (M2C_FIELD(sub, s32 *, 0) != 0) {
-        *arg1 += fn_802865DC(M2C_FIELD(sub, s32 *, 0x24), temp_r6, M2C_FIELD(sub, s32 *, 0x28));
+    } else if (sub.p[0] != 0) {
+        *arg1 += fn_802865DC(sub.p[9], value, sub.p[10]);
     }
     return 0;
 }
