@@ -2352,8 +2352,7 @@ end_0:;
  case_3_0xB0:case_3_0xC0:case_3_0xD0:
  a=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:1);
  if(mode)b=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,mode);
- if((u32)(cmd-0xC3)<=1) v81=(s8)(u8)a; else v81=(u8)a;
- if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,v81,b);
+ if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,(u32)(cmd-0xC3)<=1?(s8)(u8)a:(u8)a,b);
  goto end_3;
  case_3_0x90:if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,0,0);goto end_3;
  case_3_0xE0:
@@ -3944,8 +3943,7 @@ extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
     if (arg4 > 0) {
         fn_8029FD30((void *) ((s32) arg0 + 0x110), arg3, arg4);
     }
-    M2C_FIELD(arg0, u8 *, 0x289) = 1;
-    return;
+    M2C_FIELD(arg0, volatile u8 *, 0x289) = 1;
 }
 #pragma pop
 #pragma opt_common_subs reset
