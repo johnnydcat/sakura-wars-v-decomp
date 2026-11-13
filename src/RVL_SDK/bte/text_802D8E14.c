@@ -15979,6 +15979,7 @@ M2C_UNK fn_802FD26C(void *arg0) {
 
 #pragma push
 #pragma scheduling 7410
+#pragma opt_lifetimes off
 void fn_802FD2C4(void *arg0) {
  extern u8 lbl_804DC788[],lbl_8041F890[];
  void fn_802D8D90(void*,s16,s32);
