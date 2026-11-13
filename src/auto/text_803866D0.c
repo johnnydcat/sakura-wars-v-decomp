@@ -11857,16 +11857,18 @@ M2C_FIELD(state,f32*,0x28)=(f32)rec->y;
 void fn_8039D6F4(f32 a, f32 b) {
 s32 i;
 s32 *dest=lbl_8056E020;
+f32 x,y;
+s32 id;
 if(lbl_80575AF8==b && lbl_80575AFC==a) i=0;
 else if(lbl_80575B08==b && lbl_80575AA8==a) i=1;
 else if(lbl_80575B00==b && lbl_80575AA8==a) i=2;
 else if(lbl_80575B00==b && lbl_80575B04==a) i=3;
 else { dest[8]=2; ((f32*)dest)[9]=a; ((f32*)dest)[10]=b; return; }
 { CursorRec39D *rec=(CursorRec39D*)((const u8*)&lbl_80439CB8+i*16);
-s32 id=*(s32*)((u8*)&lbl_80439CB8+i*16); a=rec->x; b=rec->y;
+id=*(s32*)((u8*)&lbl_80439CB8+i*16); x=rec->x; y=rec->y;
 dest[8]=id;
-((f32*)dest)[9]=a;
-((f32*)dest)[10]=b;
+((f32*)dest)[9]=x;
+((f32*)dest)[10]=y;
 }
 }
 #pragma pop
@@ -11932,6 +11934,22 @@ void fn_8039DDEC(f32 x, f32 y) {
         ((f32 *)dest)[10] = y;
     } else {
         rec = &lbl_80439E28;
+        dest[8] = rec->id;
+        ((f32 *)dest)[9] = rec->x;
+        ((f32 *)dest)[10] = rec->y;
+    }
+}
+
+void fn_8039DE74(f32 x, f32 y) {
+    s32 *dest = lbl_8056E020;
+    const CursorRec39D *rec;
+
+    if (lbl_80575B40 != y || lbl_80575B08 != x) {
+        dest[8] = 2;
+        ((f32 *)dest)[9] = x;
+        ((f32 *)dest)[10] = y;
+    } else {
+        rec = &lbl_80439E38;
         dest[8] = rec->id;
         ((f32 *)dest)[9] = rec->x;
         ((f32 *)dest)[10] = rec->y;
