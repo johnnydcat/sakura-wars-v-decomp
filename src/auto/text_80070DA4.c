@@ -322,6 +322,7 @@ void fn_800712C0(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline on
+#pragma opt_lifetimes off
 s32 fn_80071328(void *arg0, u32 *arg1) {
     extern char *lbl_8056FC10;
     M2C_UNK fn_8037EDD0(void *, void *, s32);
@@ -362,7 +363,7 @@ s32 fn_80071328(void *arg0, u32 *arg1) {
     for (j = 0; (short)j < hdr[1]; j++) {
         *tbl = off;
         len = M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xA4)[j], s32 *, 4) : 0;
-        src = ((u8 * volatile *)M2C_FIELD(arg0, u8 ***, 0xA4))[j];
+        src = ((MlogSlot *)M2C_FIELD(arg0, void **, 0xA4))[j].value;
         src = src != NULL ? src + 0xC : (u8 *)lbl_8056FC10;
         fn_8037EDD0((u8 *)hdr + off, src, len + 1);
         off += (M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xA4)[j], s32 *, 4) : 0) + 1;
