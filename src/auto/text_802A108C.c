@@ -1,5 +1,7 @@
 /* Functions from 0x802A108C to 0x802A7AD0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct VoicePointer5ED0 { void *value; } VoicePointer5ED0;
+typedef struct VoiceValue5ED0 { s32 value; } VoiceValue5ED0;
 typedef struct VoiceParams2120 { s32 data[9]; } VoiceParams2120;
 typedef struct VoiceFade2120 { u8 pad[0xa0]; u8 start, end; u16 duration, elapsed; } VoiceFade2120;
 extern const VoiceParams2120 lbl_803D5638;
@@ -2428,7 +2430,7 @@ s32 arg0; s32 arg1; s32 arg2; s32 arg3; s32 arg4; u8 arg5; s32 arg6;
     s32 bank;
     s32 s1, s2, s3;
     struct { s32 value; } key;
-    struct { s32 value; } sum;
+    s32 sum;
     struct { s32 value; } voice;
     struct { s32 value; } ch;
     s32 prio;
@@ -2446,7 +2448,7 @@ s32 arg0; s32 arg1; s32 arg2; s32 arg3; s32 arg4; u8 arg5; s32 arg6;
     s32 type;
 #define CLAMP(d, v) if ((v) > 0x7F) d = 0x7F; else d = (v) & ~((v) >> 0x1F);
 #define FIND(S, LOCK, FREE, CNT, HEAD, ALLOC, INS, SP) \
- S=FindVoice5490(arg0,base,transp,sum.value,arg2,arg3,LOCK,FREE,CNT,HEAD,ALLOC,&SP); \
+ S=FindVoice5490(arg0,base,transp,sum,arg2,arg3,LOCK,FREE,CNT,HEAD,ALLOC,&SP); \
  if(S==0){fn_80351AB0(fn_802A7B20()+0x354);return 9;} \
  sel=S;
 #define REL(S) ((Stream5ED0 *) (S))->s2();
@@ -2481,8 +2483,8 @@ s32 arg0; s32 arg1; s32 arg2; s32 arg3; s32 arg4; u8 arg5; s32 arg6;
     if ((u8) arg5 != 0) base = note - 1;
     transp = 0;
     if (arg3 != 0) transp = fn_80299EC0(arg3, arg2);
-    sum.value = base + transp;
-    CLAMP(prio, sum.value)
+    sum = base + transp;
+    CLAMP(prio, sum)
     bank = 0;
     if (arg4 != 0) {
         if (key.value < 0 || key.value >= 4) bank = 0;
