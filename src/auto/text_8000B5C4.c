@@ -14049,16 +14049,10 @@ f32 fn_800233F0(s32 arg0) {
 #pragma scheduling 750
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 7400
 extern "C" f32 fn_80023428(void) {
     extern u8 lbl_8056FDC0;
-    extern const u8 lbl_803B7918[256];
-    extern const f32 lbl_80570FDC;
-    f32 fn_80381588(u32);
-    u8 idx;
 
-    idx = ++lbl_8056FDC0;
-    return lbl_80570FDC * fn_80381588(lbl_803B7918[idx]);
+    return fn_80023428_sin(++lbl_8056FDC0);
 }
 #pragma pop
 #pragma cplusplus reset
