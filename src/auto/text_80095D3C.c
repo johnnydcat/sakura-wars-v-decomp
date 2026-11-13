@@ -33,7 +33,6 @@ static inline void Vec3_Copy(Vec3 *dst, const Vec3 *src) {
     dst->z = src->z;
 }
 
-#pragma scheduling 604
 void fn_80095D3C(void) {
 s32 *dst=(s32*)lbl_803EAB48;
 s32 *s0=(s32*)((u8*)lbl_803EAB48+0x110);
