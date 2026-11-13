@@ -35619,13 +35619,6 @@ for(k=0;k<M2C_FIELD(arg0,u32*,0x74);k++,s+=0x4c){if(t>one2.v)t=one2.v;fn_8037EAF
 if(M2C_FIELD(arg0,s32*,0x14c))fn_8037EAF8((u8*)arg0+0x34,(u8*)arg0+0x150,lbl_805715CC);
 }
 #pragma pop
-static inline f32 RandMinusOne_80059364(f32 base) {
-    f32 fn_8039E128(f32);
-    extern const f32 lbl_805715C8;
-    f32 r = fn_8039E128(lbl_805715C8);
-    return r - base;
-}
-
 #pragma scheduling 750
 void fn_80059364(void *arg0) {
 f32 fn_8039E128(f32);
