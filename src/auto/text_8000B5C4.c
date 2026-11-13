@@ -15390,22 +15390,21 @@ extern "C" void fn_800264C8(void *arg0) {
     extern const f32 lbl_8057102C;
     s32 i;
     void *self = arg0;
-    s32 offset;
     u32 u;
     f32 v;
     s32 val;
     f32 f;
     void *entry;
     for (i = 0; i < M2C_FIELD(self, s32 *, 0x34) / 2; i++) {
-        offset = i * 0x30;
         v = M2C_FIELD(M2C_FIELD(self, void **, 0x2C), f32 *, 8);
         u = __lwbrx(&v, 0);
         f = *(f32 *)&u;
         val = fn_80381544(lbl_8057102C * (M2C_FIELD(M2C_FIELD(self, u8 **, 0x78) + i * 4, f32 *, 0) - M2C_FIELD(self, f32 *, 0x50) * (M2C_FIELD(self, f32 *, 0x4C) - f)));
         if (val < 0) val = 0;
-        entry = M2C_FIELD(self, u8 **, 0x74) + offset;
+        s32 offset = i * 0x18;
+        entry = M2C_FIELD(self, u8 **, 0x74) + offset * 2;
         M2C_FIELD(entry, u32 *, 0x14) = (val << 24) | (M2C_FIELD(entry, u32 *, 0x14) & 0xFFFFFF);
-        entry = M2C_FIELD(self, u8 **, 0x74) + offset;
+        entry = M2C_FIELD(self, u8 **, 0x74) + offset * 2;
         M2C_FIELD(entry, u32 *, 0x2C) = M2C_FIELD(entry, u32 *, 0x14);
     }
 }
@@ -18194,8 +18193,8 @@ struct Obj_8002D3C4 : Obj_8002D3C4_Base {
 };
 extern "C" void fn_8002D3C4(void *arg0) {
     typedef struct { u8 pad[0xC]; f32 c; f32 d; u8 pad2[4]; } Ent;
-    void **new_var;
     Node_8002D3C4 *node;
+    void **new_var;
     s32 r, n, i, j, k, outer, base;
     u32 raw, flag;
     f32 step, inc, v;
@@ -42295,7 +42294,7 @@ fn_800636FC(self,arg1,arg3,arg4);
 M2C_FIELD(self,void**,0x10)=lbl_803E74C0;
 fn_80069C8C((u8*)self+0x148);
 M2C_FIELD(self,u32*,0)=0x474C4447;
-if(!arg2)arg2=lbl_805709A0;
+if(arg2==0)arg2=lbl_805709A0;
 M2C_FIELD(self,s32*,0x140)=arg2;
 fn_8037EEDC((u8*)self+0xF4,0,0x4C);
 zero.value=0;
