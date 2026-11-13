@@ -31731,21 +31731,21 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     void fn_8027D944(void *);
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
-    u8 *rec;
+    CfgEntryWrap_80270088 rec;
     s32 self = arg0;
     CfgSlot_80270088 *dst;
 
     if (CheckCfg_80270088(arg1) != 0) {
         return fn_80272BE8(self, 0xFF000408);
     }
-    rec = (u8 *)self + SelectSlot_80270088(self) * 0x74 + 0x13B8;
-    dst = (CfgSlot_80270088 *)(rec + 0x10);
-    if (M2C_FIELD(rec, s32 *, 0) != 4) {
+    rec.p = (u8 *)self + SelectSlot_80270088(self) * 0x74 + 0x13B8;
+    dst = (CfgSlot_80270088 *)(rec.p + 0x10);
+    if (M2C_FIELD(rec.p, s32 *, 0) != 4) {
         return fn_80272BE8(self, 0xFF000409);
     }
     self = (u32)arg1[1] != 0;
     fn_80272DCC((M2C_UNK *)&sp8);
-    M2C_FIELD(rec, s32 *, 4) = self;
+    M2C_FIELD(rec.p, s32 *, 4) = self;
     dst->cfg = *(Cfg24_80270088 *)arg1;
     dst->w[0] = 0;
     dst->w[1] = 0;
