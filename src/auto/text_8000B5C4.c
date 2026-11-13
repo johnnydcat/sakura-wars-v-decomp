@@ -13091,14 +13091,15 @@ fn_80398168(M2C_FIELD(M2C_FIELD(arg0,void**,0x60),s32*,8)+0x3c,M2C_FIELD(M2C_FIE
 }
 if(flags!=oldFlags){fn_80362BB0(ctx);fn_8035E06C(M2C_FIELD(ctx,s32*,0x120),0,flags);}
 {
-u32 enabled,previous,current,raw;void *data;
-raw=M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u8*,0x46);
-current = -raw;
-current |= raw;
-current >>= 31;
-data=M2C_FIELD(arg0,void**,0x94);
+void *state;void *data;u32 enabled,previous,current;
 state=M2C_FIELD(ctx,void**,0x120);
-previous=M2C_FIELD(state,u8*,0x44)!=0;
+data=M2C_FIELD(arg0,void**,0x94);
+current=M2C_FIELD(state,u8*,0x46);
+current = -current;
+current |= M2C_FIELD(state,u8*,0x46);
+current >>= 31;
+previous=M2C_FIELD(state,u8*,0x44);
+previous=(-previous | previous) >> 31;
 enabled=M2C_FIELD(data,u32*,0)&0x80;
 if(current!=enabled){
 fn_80362BB0(ctx);state=M2C_FIELD(ctx,void**,0x120);
@@ -13667,11 +13668,10 @@ s32 arg3;
     extern f32 lbl_80570FC8;
     void *p;
     f32 f;
-    s32 zero;
+    s32 zero = 0;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
-    zero = 0;
     M2C_FIELD(arg0, s32 *, 0x14) = zero;
     f = lbl_80570FC8;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
@@ -14077,15 +14077,19 @@ f32 fn_800233F0(s32 arg0) {
 #pragma auto_inline off
 #pragma cplusplus on
 #pragma scheduling 750
-#pragma scheduling smart
+#pragma push
+#pragma scheduling gekko
 extern "C" f32 fn_80023428(void) {
     f32 fn_80381588(u8);
     extern const u8 lbl_803B7918[256];
     extern u8 lbl_8056FDC0[1];
     extern const f32 lbl_80570FDC;
-    return lbl_80570FDC * fn_80381588(lbl_803B7918[(u8) (lbl_8056FDC0[0] += 1)]);
+    const u8 *cp = lbl_8056FDC0;
+    u8 v = *cp + 1;
+    lbl_8056FDC0[0] = v;
+    return lbl_80570FDC * fn_80381588(lbl_803B7918[v]);
 }
-#pragma scheduling reset
+#pragma pop
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -15632,7 +15636,7 @@ void fn_8036EB8C(s32,void*,void*); void fn_80027540(void*,f32);
 extern s32 lbl_8056FDA0; extern s32 lbl_805709A0; extern const f32 lbl_80571034;
 void *data; s32 obj, count; f32 low,high;
 data=M2C_FIELD(arg0,void**,0x2C);
-if(SwapF32_8004B150(&M2C_FIELD(data,f32*,0x40)) > SwapF32_8004B150(&M2C_FIELD(data,f32*,0x6C)))
+if(SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x40)) > SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x6C)))
 { count=fn_80381544(lbl_80571034*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x40))/SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))); M2C_FIELD(arg0,s32*,0x6C)=count; }
 else { count=fn_80381544(lbl_80571034*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x6C))/SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))); M2C_FIELD(arg0,s32*,0x6C)=count; }
 while((f32)M2C_FIELD(arg0,s32*,0x6C)*SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,0xC))<lbl_80571034) M2C_FIELD(arg0,s32*,0x6C)++;
@@ -30043,8 +30047,8 @@ void fn_8004B81C(void *arg0) {
     if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8);
         t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
-        t = t * t;
         k = lbl_80571454;
+        t = t * t;
         v = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4);
         k = k * t;
         u = __lwbrx(&v, 0);
@@ -35347,7 +35351,7 @@ divisor=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),u32*,8));M2C_FIEL
 count=M2C_FIELD(arg0,u32*,0x74);quotient=(M2C_FIELD(arg0,u32*,0x74)-1)/M2C_FIELD(arg0,u32*,0x144);
 M2C_FIELD(arg0,u32*,0x148)=quotient;
 value=SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2c)+1);
-M2C_FIELD(arg0,s32*,0x14c)=(value != lbl_805715C0) & 1;
+M2C_FIELD(arg0,s32*,0x14c)=(value == lbl_805715C0) ^ 1;
 if(quotient==0) {M2C_FIELD(arg0,u32*,0x144)=M2C_FIELD(arg0,u32*,0x74);M2C_FIELD(arg0,u32*,0x148)=1;}
 zero=lbl_805715C0;v=(u8*)arg0+0x84;i=0;
 goto dispatch;
@@ -35648,8 +35652,8 @@ for(k=0;k<M2C_FIELD(arg0,u32*,0x74);k++,s+=0x4c){if(t>one2.v)t=one2.v;fn_8037EAF
 if(M2C_FIELD(arg0,s32*,0x14c))fn_8037EAF8((u8*)arg0+0x34,(u8*)arg0+0x150,lbl_805715CC);
 }
 #pragma pop
-#pragma scheduling 750
-void fn_80059364(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_80059364(void *arg0) {
 f32 fn_8039E128(f32);
 void fn_80059B48(void *, f32 *, const f32 *, const f32 *);
 extern const f32 lbl_805715C0;
@@ -35699,7 +35703,7 @@ pos.x+=d2.x; pos.y+=d2.y; pos.z+=d2.z; pos.w+=d2.w;
 }
 }
 }
-#pragma scheduling reset
+#pragma cplusplus reset
 
 #pragma dont_inline off
 #pragma opt_common_subs off
