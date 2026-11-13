@@ -9158,7 +9158,7 @@ fn_802E96E8(p);
 #pragma scheduling 604
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling 860
+#pragma scheduling 7455
 s32 fn_802ECD38(u8 b) {
     void *fn_802D5BC0(s32); void fn_802E96E8(void *);
     BteCommandHeader *p = fn_802D5BC0(2);
@@ -12204,25 +12204,26 @@ void *fn_802F3ED0(u8 *arg0) {
     return ret;
 }
 #pragma pop
-#pragma push
-#pragma scheduling 604
+#pragma opt_lifetimes on
+#pragma scheduling 750
 s32 fn_802F40A0(void) {
     extern u8 lbl_804DBFA0[];
     u8 *obj = *(u8 **)(lbl_804DBFA0 + 0x7BC);
     u8 *buf;
     u8 *q;
+    s32 one = 1;
 
     if (obj == NULL || (buf = *(u8 **)(obj + 0x50)) == NULL) {
-        return 1;
+        return one;
     }
     q = buf + *(u16 *)(buf + 4);
     if ((u16)(q[0xC] + (q[0xD] << 8)) > *(u16 *)(buf + 2) - 8) {
         return 0;
     }
     *(u8 **)(obj + 0x50) = NULL;
-    return 1;
+    return one;
 }
-#pragma pop
+#pragma scheduling reset
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
