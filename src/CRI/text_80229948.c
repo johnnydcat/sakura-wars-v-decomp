@@ -388,8 +388,7 @@ now=fn_8028111C(p);
 M2C_FIELD(p,u32*,0x2768)=now>>32;
 M2C_FIELD(p,u32*,0x276C)=now;
  duration=fn_802811F4(p);
- start=M2C_FIELD(p,s64*,0x2760);
- elapsed=M2C_FIELD(p,s64*,0x2768)-start;
+ elapsed=M2C_FIELD(p,s64*,0x2768)-M2C_FIELD(p,s64*,0x2760);
  rate=M2C_FIELD(p,s32*,0x978);
 M2C_FIELD(p,u64*,0x2770)=duration;
 M2C_FIELD(p,s32*,0x2778)=rate;
@@ -5323,6 +5322,8 @@ s32 fn_80230164(s32 arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 rest;
     s32 work;
+f32 factor;
+f64 bias;
 
     base = (arg1 + 0x3F) & ~0x3F;
     rest = arg2 - (base - arg1);
@@ -5391,10 +5392,11 @@ s32 fn_80230164(s32 arg0, s32 arg1, s32 arg2) {
     fn_80240420(M2C_FIELD(p, void **, 0x94), M2C_FIELD(p, s32 *, 8));
     fn_802371DC();
     M2C_FIELD(p, s32 *, 0x38) = lbl_80453660[0];
-    u.words[0] = 0x43300000;
+    bias=lbl_803CB468[0]; factor=*(const f32 *)lbl_803CB460;
+u.words[0] = 0x43300000;
     M2C_FIELD(p, s16 *, 0x3C) = M2C_FIELD(p, s32 *, 0x24) / 2048;
     u.words[1] = M2C_FIELD(p, s16 *, 0x3C) ^ 0x80000000;
-    M2C_FIELD(p, s16 *, 0x3E) = *(const f32 *) lbl_803CB460 * (u.d - lbl_803CB468[0]);
+    M2C_FIELD(p, s16 *, 0x3E) = factor * (u.d - bias);
     M2C_FIELD(p, s16 *, 0x40) = 0;
     for (i = 0; i < arg0; i++) {
         ((VolTbl *) p)->vol[i] = -0x80;
@@ -24122,7 +24124,7 @@ s32 fn_80258D30(void *arg0, void **arg1)
   s32 idx;
   s32 tableIndex;
   u32 tableValue;
-  u32 *tableA;
+  u8 *tableA;
   u8 *tableB;
   u8 *tableC;
   u8 *tableD;
@@ -24305,20 +24307,19 @@ s32 fn_80258D30(void *arg0, void **arg1)
     M2C_FIELD(arg0, u32 *, 0xCBC) = 0x1B - v;
     M2C_FIELD(arg0, u32 *, 0xCC0) = 1 << v;
   }
-  tableA = (u32 *)tbl;
+  tableA = tbl;
   tableB = tbl + 0x28;
   tableC = tbl + 0x78;
   tableD = tbl + 0xA0;
   tableE = tbl + 0xC8;
   t = M2C_FIELD(arg0, s32 *, 0xB28);
-  tableMode = M2C_FIELD(arg0, s32 *, 0xB20);
   sel = ((u32) ((3 - t) | (t - 3))) >> 31;
   idx = mode * 4;
   tableValue = *((u32 *) (lbl_803D1470 + idx));
   M2C_FIELD(arg0, u32 *, 0xC60) = tableValue;
   tableIndex = idx + (sel * 0x14);
-  M2C_FIELD(arg0, u32 *, 0xC64) = tableA[tableIndex >> 2];
-  M2C_FIELD(arg0, u32 *, 0xC70) = *((u32 *) ((idx + tableB) + ((tableMode * 0x28) + (sel * 0x14))));
+  M2C_FIELD(arg0, u32 *, 0xC64) = *((u32 *)(tableA + tableIndex));
+  M2C_FIELD(arg0, u32 *, 0xC70) = *((u32 *) ((idx + tableB) + ((M2C_FIELD(arg0, s32 *, 0xB20) * 0x28) + (sel * 0x14))));
   M2C_FIELD(arg0, u32 *, 0xC78) = *((u32 *) (tableD + tableIndex));
   tableValue = *((u32 *) (tableC + tableIndex));
   M2C_FIELD(arg0, u32 *, 0xC7C) = tableValue;
@@ -35471,8 +35472,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     } Dec;
     s32 fn_80272BE8(s32, s32);
     void fn_80279650(u8 *, s32 *, s32);
-    u8 *ctx;
     Dec *self;
+    u8 *ctx;
     s32 *dim = arg1;
     struct {s32 value;} frame;
 s32 sizeA, sizeB;
@@ -35492,8 +35493,8 @@ s32 sizeA, sizeB;
     H = (rawH + 15) / 16 * 16;
     sizeB=H*((W+31)/32*32)+(H/2)*((W/2+31)/32*32)*2+32;
     frame.value=sizeB;
-    count = self->count;
     out = self->out;
+    count = self->count;
     width=*(struct DimValue*)&W; height=*(struct DimValue*)&H;
     if (frame.value * 2 > sizeA * 2) {
         return fn_80272BE8((s32)self, 0xFF000F17);
