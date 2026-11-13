@@ -1,6 +1,10 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline u16 CriSwapSample64F4(u16 sample) { return ((sample & 0xFF) << 8) | ((sample >> 8) & 0xFF); }
+#pragma pop
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 
