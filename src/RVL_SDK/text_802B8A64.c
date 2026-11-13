@@ -2920,8 +2920,10 @@ void fn_802BCB80(s32 arg0) {
 static inline void I2CWait64(s64 delay) {
     u64 __OSGetSystemTime(void);
     u64 __div2i(u64, u64);
+    struct { s64 value; } limit;
     s64 start = __OSGetSystemTime();
-    while ((s64)__div2i((__OSGetSystemTime() - start) * 8, 0x1E6) < delay) {}
+    limit.value = delay;
+    while ((s64)__div2i((__OSGetSystemTime() - start) * 8, 0x1E6) < limit.value) {}
 }
 
 static inline void I2CWait(s32 arg0) {
@@ -2991,15 +2993,15 @@ extern s32 lbl_805702F0;
 s32 level;
 s32 count;
 u8 *p;
-struct { s32 value; } i;
 struct { u8 value; } data;
+struct { s32 value; } i;
 p=arg1;count=arg2;
 if(lbl_805702F0==0){lbl_8056F618=1;lbl_805702F0=1;}
 level=OSDisableInterrupts();
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
 if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 &= ~0x8000; } else { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; }
-I2CWait(2);I2CWait(2);
+I2CWait64(2);I2CWait64(2);
 if(!fn_802BCC10(arg0)){OSRestoreInterrupts(level);return 0;}
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 while(count!=0) {
@@ -3018,16 +3020,16 @@ data.value=*p++;
                 *(volatile u32 *)0xCD8000C0 &= ~0x8000;
             }
         }
-        I2CWait(2);
+        I2CWait64(2);
         *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-        I2CWait(2);
+        I2CWait64(2);
         data.value <<= 1;
         *(volatile u32 *)0xCD8000C0 &= ~0x4000;
     }
     *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0x4000;
-    I2CWait(2);
+    I2CWait64(2);
     *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-    I2CWait(2);
+    I2CWait64(2);
     if (lbl_8056F618 == 1 && ((*(volatile u32 *)0xCD8000C8 >> 15) & 1)) {
         OSRestoreInterrupts(level); return 0;
     }
@@ -3042,9 +3044,9 @@ data.value=*p++;
 }
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; } else { *(volatile u32 *)0xCD8000C0 &= ~0x8000; }
-I2CWait(2);
+I2CWait64(2);
 *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-I2CWait(2);
+I2CWait64(2);
 if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 &= ~0x8000; } else { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; }
 OSRestoreInterrupts(level);
 return 1;
@@ -8528,13 +8530,17 @@ u8 fn_802CF140(void) {
     void fn_803587B0(s32);
     u32 empty[4]={0,0,0,0};
     u32 stored;
+    u8 *base;
     u8 *str=lbl_80419158;
     u8 *path=str+0x428;
     char *game=lbl_8056F678;
     s32 status=2;
     s32 result,state;
-    u32 checksum;
+    u32 sum,checksum,i;
+    u16 inv;
+    u16 *p;
     u8 *config,*header;
+    base=lbl_804AA480;
     if(*(u8*)&lbl_805703C4)return 2;
     if(!lbl_805703B8 || (lbl_805703B8&31))OSPanic(lbl_8056F680,0xA90,(char*)str+0x610);
     switch(lbl_805703C0) {
