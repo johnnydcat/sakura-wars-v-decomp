@@ -8668,7 +8668,7 @@ void fn_803125F0(void) {
 #pragma pop
 #pragma opt_prologue off
 void fn_803126A0(void) {
-extern void *__GXData;
+extern GXDataPointer __GXData;
 extern u8 lbl_8056F7C8[8],lbl_8056F7C0[4],lbl_8056F7C4[4];
 u32 lo,hi; s32 nbt; u32 normal; u32 size; u16 mode;
 void *gx;
