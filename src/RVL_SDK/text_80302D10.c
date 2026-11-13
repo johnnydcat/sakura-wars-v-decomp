@@ -10390,8 +10390,8 @@ M2C_FIELD(gx,u16*,2)=0;
 #pragma opt_lifetimes off
 Ret80315350 fn_80315350(Arg80315350 *arg0, s32 arg1) {
  void fn_803151E0(u8 *, s32, s32);
- extern GXDataPointer __GXData;
- fn_803151E0((u8 *)arg0, M2C_FIELD(__GXData, s32 (**)(Arg80315350 *, s32), 0x518)(arg0, arg1), arg1);
+ extern GXDataPointer const __GXDataC;
+ fn_803151E0((u8 *)arg0, M2C_FIELD(__GXDataC, s32 (**)(Arg80315350 *, s32), 0x518)(arg0, arg1), arg1);
 }
 #pragma pop
 
