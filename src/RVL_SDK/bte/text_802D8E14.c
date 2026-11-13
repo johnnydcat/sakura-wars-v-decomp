@@ -1364,8 +1364,8 @@ void fn_802DA2BC(void *arg0){
 #pragma push
 #pragma peephole on
 static inline void BteStartTimer802DA30C(u8 *timer, void (*cb)(void)) {
-    *(volatile u8 *)(timer + 0x39) = 1;
     M2C_FIELD(timer, void (**)(void), 0x8) = cb;
+    timer[0x39] = 1;
 }
 void fn_802DA30C(void *arg0){
  void fn_802DA750(void);
@@ -17747,7 +17747,7 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  void fn_802D8780(void *,const void *);
  s32 fn_802F19A4(s32,void *);
  extern u8 lbl_8041FEDC[];
- struct { u8 *p; } out;
+ u8 *out[1];
  u8 *length;
  u8 more=0;
  u16 query[146];
@@ -17766,7 +17766,7 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  for(count=0;count<max;) {
   record=fn_802FE504((s32)record,query);
   if(!record)break;
-  {u32 value=*record; u16 slot=count++; handles[slot]=value;}
+  handles[count++]=*record;
  }
  if(*p) {
   if(*p++!=2){fn_80302124(arg0,arg1,5,0);return;}
@@ -17784,18 +17784,18 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  }
  start=buffer+0x11;
  M2C_FIELD(buffer,u16*,4)=9;
- out.p=start;
- *out.p++=3;*out.p++=arg1>>8;*out.p++=arg1;
- length=out.p;out.p+=2;
- *out.p++=count>>8;*out.p++=count;
- *out.p++=n>>8;*out.p++=n;
- for(i=index;index+n>i;++i) {
-  *out.p++=handles[i]>>24;*out.p++=handles[i]>>16;*out.p++=handles[i]>>8;*out.p++=handles[i];
+ out[0]=start;
+ *out[0]++=3;*out[0]++=arg1>>8;*out[0]++=arg1;
+ length=out[0];out[0]+=2;
+ *out[0]++=count>>8;*out[0]++=count;
+ *out[0]++=n>>8;*out[0]++=n;
+ for(i=index;i<index+n;i++) {
+  *out[0]++=handles[i]>>24;*out[0]++=handles[i]>>16;*out[0]++=handles[i]>>8;*out[0]++=handles[i];
  }
- if(more) {*out.p++=2;*out.p++=M2C_FIELD(arg0,u16*,0x476)>>8;*out.p++=M2C_FIELD(arg0,u16*,0x476);}
- else {*out.p++=0;}
- {u16 size=out.p-length-2;length[0]=size>>8;length[1]=size;}
- M2C_FIELD(buffer,u16*,2)=out.p-start;
+ if(more) {*out[0]++=2;*out[0]++=M2C_FIELD(arg0,u16*,0x476)>>8;*out[0]++=M2C_FIELD(arg0,u16*,0x476);}
+ else {*out[0]++=0;}
+ {u16 size=out[0]-length-2;length[0]=size>>8;length[1]=size;}
+ M2C_FIELD(buffer,u16*,2)=out[0]-start;
  fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 }
 #pragma pop
