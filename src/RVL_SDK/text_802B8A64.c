@@ -2917,6 +2917,13 @@ void fn_802BCB80(s32 arg0) {
 }
 #pragma pop
 
+static inline void I2CWait64(s64 delay) {
+    u64 __OSGetSystemTime(void);
+    u64 __div2i(u64, u64);
+    s64 start = __OSGetSystemTime();
+    while ((s64)__div2i((__OSGetSystemTime() - start) * 8, 0x1E6) < delay) {}
+}
+
 static inline void I2CWait(s32 arg0) {
     u64 __OSGetSystemTime(void);
     u64 __div2i(u64, u64);
@@ -2984,8 +2991,8 @@ extern s32 lbl_805702F0;
 s32 level;
 s32 count;
 u8 *p;
-struct { u8 value; } data;
 struct { s32 value; } i;
+struct { u8 value; } data;
 p=arg1;count=arg2;
 if(lbl_805702F0==0){lbl_8056F618=1;lbl_805702F0=1;}
 level=OSDisableInterrupts();
