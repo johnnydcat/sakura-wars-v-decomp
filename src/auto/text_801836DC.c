@@ -25117,8 +25117,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     s32 temp_r5_4;
 
     temp_ret.v = fn_803AD5E0((s32)(arg1), 0);
-    M2C_FIELD(arg0, s32 *, 0x18) = temp_ret.i.lo;
-    M2C_FIELD(arg0, s32 *, 0x14) = temp_ret.i.hi;
+    M2C_FIELD(arg0, Word801CE *, 0x14).v = temp_ret.v;
     temp_ret_2.v = fn_803AD5E0((s32)(arg0 + 0x14), 0);
     M2C_FIELD(arg0, Word801CE *, 0x14).v = temp_ret_2.v;
     M2C_FIELD(arg0, s32 *, 0x1C) = fn_801CD99C(arg0);
