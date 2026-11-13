@@ -154,7 +154,6 @@ return 0;
 typedef struct BteHidConnection { u8 state,flags,unk2,pad3; u16 control,interrupt,unk8,unkA; } BteHidConnection;
 typedef struct BteHidRecord { u8 active,address[6],pad7; u16 flags; u8 padA[6]; u8 state,unk11,unk12,pad13; u16 control,interrupt,unk18,unk1A; u8 rest[24]; } BteHidRecord;
 extern u8 lbl_8041E600[],lbl_8041E628[];
-typedef struct BteHidLink { u8 pad0[8]; u8 address[6]; u16 handle; u8 pad10[2]; u8 unk12, unk13, unk14, active, unk16; u8 pad17[4]; u8 unk1B; } BteHidLink;
 typedef struct BteLinkControl { u32 flags; s32 state; u8 pad8[0x20]; u16 handle; } BteLinkControl;
 typedef struct SdpStoredAttribute { u32 length; u8 *value; u16 id; u16 type; } SdpStoredAttribute;
 extern u8 lbl_8041B6B0[];
@@ -1005,11 +1004,9 @@ void fn_802D9A50(u8 *arg0) {
   s32 fn_802E32C8(void*,void*,void*);
   void fn_802DA878(void *);
   void fn_802DA908(u8*);
-  s32 *p;
   fn_802E3890(0);
   M2C_FIELD(lbl_804D8AF8, s32*, 0) = M2C_FIELD(arg0, s32*, 0x18);
-  p = (s32*)lbl_804D8AF8;
-  p[2] = M2C_FIELD(arg0, s32*, 0x14);
+  M2C_FIELD(lbl_804D8AF8, s32*, 8) = M2C_FIELD(arg0, s32*, 0x14);
   fn_802E32C8(arg0+8,(void*)fn_802DA878,(void*)fn_802DA908);
 }
 #pragma scheduling reset
@@ -3126,7 +3123,17 @@ void fn_802DE320(s16 arg0) {
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
-void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);if(!p)return;memset(p,0,8);*p=0x170E;fn_802D92C0((s32)&p[0]);}
+void fn_802DE38C(void) {
+    M2C_UNK memset(void *, s32, s32);
+    M2C_UNK fn_802D92C0(s32);
+    s16 *fn_802D5A20(s32);
+    s16 *p = fn_802D5A20(8);
+
+    if (p) {
+        memset(p, 0, 8);
+        fn_802D92C0((*p = 0x170E, (s32)p));
+    }
+}
 #pragma pop
 #pragma scheduling reset
 #pragma scheduling reset
@@ -8992,9 +8999,8 @@ s32 fn_802ECA8C(s32 arg0, u16 arg1) {
 #pragma scheduling 604
 #pragma scheduling 604
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 745
 #pragma opt_lifetimes off
-#pragma optimization_level 2
 s32 fn_802ECB20(void) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void *);
@@ -9036,19 +9042,36 @@ s32 fn_802ECB20(void) {
 #pragma scheduling 7400
 #pragma scheduling 750
 #pragma scheduling 601
+#pragma scheduling 7400
+#pragma scheduling 750
+#pragma opt_lifetimes on
+#pragma scheduling reset
+#pragma scheduling 601
+#pragma scheduling 7400
+#pragma scheduling 750
+#pragma opt_lifetimes on
+#pragma scheduling reset
+#pragma scheduling 601
+#pragma scheduling 7400
+#pragma scheduling 750
+#pragma opt_lifetimes on
+#pragma scheduling reset
+#pragma scheduling 601
+#pragma scheduling 7400
+#pragma scheduling 750
+#pragma scheduling 601
 
 #pragma scheduling 7400
 #pragma scheduling 750
 M2C_UNK fn_802ECB7C(void *arg0,s32 enabled,u32 type,u8 *data,s32 len) {
 void fn_802E96E8(void*);
 BteCommandHeader *p=arg0;u8 *pp;s32 i;
+pp=p->data;
 p->offset=0;
-p->data[0]=5;p->data[1]=0xC;
-pp=p->data+2;
+*pp++=5;*pp++=0xC;
 if(enabled) {
 p->len=len+5;
-p->data[2]=len+2;p->data[3]=enabled;p->data[4]=type;
-pp=p->data+5;
+*pp++=len+2;*pp++=enabled;*pp++=type;
 if(type==1) {
 *pp++=data[2];*pp++=data[1];*pp++=data[0];*pp++=data[5];*pp++=data[4];*pp++=data[3];
 data+=6;len=(u8)(len-6);
@@ -9101,20 +9124,18 @@ void fn_802ECDAC(u8 *p, u8 *a, u8 b) {
 
 #pragma scheduling 750
 void fn_802ECE0C(void *arg0,u32 count,s32 arg2,s32 arg3) {
- u8 *p=arg0;
-u8 * __restrict address=(u8*)arg2;
-u8 * __restrict key=(u8*)arg3;
- u8 *out;
+ u8 *p=arg0,*address=(u8*)arg2,*key=(u8*)arg3;
+ struct {u8 *ptr;} dest;
  s32 i,j;
  *(u16*)(p+4)=0;
  *(u16*)(p+2)=count*22+4;
  p[8]=0x11;p[9]=0xC;p[10]=(u16)(count*22+4)-3;
  if(count>11)count=11;
  p[11]=count;
- out=p+12;
+ dest.ptr=p+12;
  for(i=0;i<(s32)count;i++){
- for(j=0;j<6;j++) *out++=address[5-j];
- for(j=0;j<16;j++) *out++=key[15-j];
+ for(j=0;j<6;j++) *dest.ptr++=address[5-j];
+ for(j=0;j<16;j++) *dest.ptr++=key[15-j];
  address+=6;
  key+=16;
  }
