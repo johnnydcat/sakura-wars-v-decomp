@@ -29783,7 +29783,6 @@ void *fn_801247D4(void *arg0) {
     return arg0;
 }
 
-#pragma peephole reset
 #pragma cplusplus on
 extern "C" void fn_80124870(void *arg0) {
     if (Actor_IsKind(arg0, 1)) {
