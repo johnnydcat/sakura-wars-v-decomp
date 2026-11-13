@@ -1406,15 +1406,7 @@ void fn_803318A0(void *arg0, s8 arg1) {
 #pragma push
 #pragma global_optimizer off
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
-    u8 s[3];
-    u32 v;
-    s8 r;
-
-    v = arg0->slot17();
-    *(u16 *) s = v >> 16;
-    r = (s8) (v >> 8);
-    s[2] = (u8) (v >> 8);
-    return r;
+    return 0;
 }
 #pragma pop
 #pragma cplusplus reset
