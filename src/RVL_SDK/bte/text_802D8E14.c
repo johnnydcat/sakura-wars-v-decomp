@@ -17915,7 +17915,7 @@ if(p!=end)return 0; return p;
 #pragma global_optimizer reset
 #pragma push
 #pragma global_optimizer off
-#pragma peephole on
+#pragma peephole off
 u8 *fn_803025B0(u8 *arg0,u32 arg1,u16 *arg2) {
  u32 length,size;
  s32 type,innerType;
