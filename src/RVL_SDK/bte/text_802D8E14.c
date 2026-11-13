@@ -7934,21 +7934,21 @@ void fn_802EA4E4(void) {
  fn_802EA544();
 }
 #pragma scheduling reset
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma push
 #pragma scheduling off
 void fn_802EA544(void) {
-void fn_802EA5B4(const void *,u16,u32,s32);
-void fn_802EA740(u16,s32); void fn_802EA91C(u32,u8 *);
-void fn_802EAA58(u32,u16 *); void fn_802EAC44(u32,s32);
-void fn_802EAE3C(u32,s32); void fn_802EAF4C(u32,s32);
-void **t;
-void *first=(void *)fn_802EA5B4;
-M2C_FIELD(lbl_804DB6A0,void**,0x84)=first;
-t=(void **)lbl_804DB6A0;
-t[34]=(void *)fn_802EA740; t[35]=0;
-t[36]=(void *)fn_802EA91C;t[37]=(void *)fn_802EAA58;t[38]=(void *)fn_802EAC44;
-t[39]=0;t[40]=0;t[41]=(void *)fn_802EAE3C;t[42]=(void *)fn_802EAF4C;
+ void fn_802EA5B4(const void *,u16,u32,s32);
+ void fn_802EA740(u16,s32); void fn_802EA91C(u32,u8 *);
+ void fn_802EAA58(u32,u16 *); void fn_802EAC44(u32,s32);
+ void fn_802EAE3C(u32,s32); void fn_802EAF4C(u32,s32);
+ void **t;
+ void *first=(void *)fn_802EA5B4;
+ M2C_FIELD(lbl_804DB6A0,void**,0x84)=first;
+ t=(void **)lbl_804DB6A0;
+ t[34]=(void *)fn_802EA740; t[35]=0;
+ t[36]=(void *)fn_802EA91C;t[37]=(void *)fn_802EAA58;t[38]=(void *)fn_802EAC44;
+ t[39]=0;t[40]=0;t[41]=(void *)fn_802EAE3C;t[42]=(void *)fn_802EAF4C;
 #pragma pop
 }
 
