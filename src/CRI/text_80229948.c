@@ -593,8 +593,10 @@ number.words[1]=(u32)value ^ 0x80000000;
 return (f32)(number.d-lbl_803CC7C0);
 }
 static inline f32 CriConvSample3CD28(CriIntFloat80231BE4 *u,s32 value) {
+f32 sample;
 u->words[1]=(u32)value ^ 0x80000000;
-return (f32)(u->d-lbl_803CC7C0);
+sample=u->d-lbl_803CC7C0;
+return sample;
 }
 #pragma pop
 extern const f64 lbl_803CB468[];
@@ -17391,16 +17393,13 @@ void fn_8024B788(s32 arg0) {
     void fn_8024B7D4(void);
     void fn_8024B954(void *, void *, void *);
     extern u8 lbl_8046D908[3][0x400];
-    s32 *base = (s32 *)lbl_8046D908;
-    PtrRef8024B788 r;
-    void *tmp;
+    struct C908 { f32 a[256]; f32 b[256]; f32 c[256]; };
+    struct C908 *s = (struct C908 *)&lbl_8046D908[0][0];
 
-    base[0x312] = arg0;
-    base[0x313] = arg0 + 0x1000;
-    base[0x314] = arg0 + 0x2000;
-    tmp = (void *)((u8 *)lbl_8046D908 + 0);
-    r = *(PtrRef8024B788 *)&tmp;
-    fn_8024B954(r.p, &lbl_8046D908[1][0], &lbl_8046D908[2][0]);
+    M2C_FIELD(lbl_8046D908, s32 *, 0xC48) = arg0;
+    M2C_FIELD(lbl_8046D908, s32 *, 0xC4C) = arg0 + 0x1000;
+    M2C_FIELD(lbl_8046D908, s32 *, 0xC50) = arg0 + 0x2000;
+    fn_8024B954(&s->a[0], &s->b[0], &s->c[0]);
     fn_8024B7D4();
 }
 #pragma pop
