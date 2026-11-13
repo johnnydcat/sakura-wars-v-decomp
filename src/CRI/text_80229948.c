@@ -15202,17 +15202,16 @@ void fn_80247660(u32 arg0) {
     } Entry;
     M2C_UNK fn_80344220(u32);
     extern u8 lbl_80461350[];
+    Entry *tbl;
     s32 i;
     s32 j;
-    Entry *e;
 
     for (i = 0; i < 0x10; i++) {
         for (j = 0; j < 2; j++) {
             if (arg0 == ((Entry *)lbl_80461350)[i].handle[j]) {
-                e = (Entry *)lbl_80461350;
-                e += i;
-                fn_80344220(e->handle[j]);
-                e->handle[j] = 0;
+                tbl = (Entry *)lbl_80461350;
+                fn_80344220(tbl[i].handle[j]);
+                tbl[i].handle[j] = 0;
                 return;
             }
         }
@@ -15946,40 +15945,31 @@ void fn_80249034(void) {
     }
 }
 
-#pragma global_optimizer off
-#pragma opt_common_subs off
+#pragma push
+#pragma opt_strength_reduction off
 void fn_8024909C(void) {
-    M2C_UNK fn_803546C0(s32, s32);
-    M2C_UNK fn_803540A0(volatile void *);
-    void fn_80244ED8();
-    extern volatile s32 lbl_80462198[];
-    extern const char lbl_803CE864[];
-    volatile s32 *base = lbl_80462198;
-    s32 *sub;
-    s32 old;
-    s32 i;
-
-    if (base[0xE4] != 1) {
-        sub = (s32 *) (base + 4);
-        old = sub[6];
-        base[0x11] = 1;
-        fn_803546C0((s32) (base + 0xE6), base[4]);
-        i = 0;
-        do {
-            fn_803540A0(base + 0xE6);
-            if (base[0x11] == 0) {
-                break;
-            }
-            i++;
-        } while (i < 200000000);
-        if (i == 200000000) {
-            fn_80244ED8((s32) lbl_803CE864);
-        }
-        fn_803546C0((s32) (base + 0xE6), old);
-    }
+M2C_UNK fn_803546C0(s32,s32);
+M2C_UNK fn_803540A0(volatile void *);
+void fn_80244ED8();
+extern volatile s32 lbl_80462198[];
+extern const char lbl_803CE864[];
+volatile s32 *base=lbl_80462198+4;
+s32 *sub;
+s32 old,i;
+if(base[0xE0]!=1) {
+sub=(s32*)(base);
+old=sub[6];
+base[0xD]=1;
+fn_803546C0((s32)(base+0xE2),*sub);
+for(i=0;i<200000000;i++) {
+fn_803540A0(base+0xE2);
+if(base[0xD]==0) break;
 }
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
+if(i==200000000) fn_80244ED8((s32)lbl_803CE864);
+fn_803546C0((s32)(base+0xE2),old);
+}
+}
+#pragma pop
 void fn_80249158(void) {
     extern volatile s32 lbl_80462198[];
     volatile s32 *p = lbl_80462198;
@@ -15999,13 +15989,12 @@ void fn_80249188(void) {
     extern s32 lbl_80450E24[];
     void (*func)(s32);
     volatile u8 *entry;
-    s32 *counter;
+    s32 *counter = lbl_80450E24;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
     entry = (volatile u8 *) &p[0x68 / 4];
     while (p[0x9D8 / 4] == 1) {
-        counter = lbl_80450E24;
         fn_802BB4A0();
         tmp = p[0x4C / 4]++;
         fn_80245990(counter[0]++, tmp);
@@ -20447,7 +20436,8 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 }
 #pragma opt_lifetimes on
 #pragma pop
-#pragma optimization_level 2
+#pragma push
+#pragma global_optimizer off
 void fn_80251C54(void *arg0) {
 extern u8 lbl_8046E740[]; extern f32 lbl_803CFFAC[];
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
@@ -20469,7 +20459,7 @@ M2C_FIELD(p,s32*,0x3C)=0;
 M2C_FIELD(p,s32*,0x38)=1;
 M2C_FIELD(p,s32*,0x34F0)=M2C_FIELD(p,s32*,0x3C);
 }
-#pragma optimization_level reset
+#pragma pop
 #pragma opt_store_scheduling reset
 extern u8 lbl_8046E740[];
 
@@ -42941,6 +42931,9 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
 }
 
 #pragma opt_strength_reduction reset
+#pragma push
+#pragma global_optimizer off
+#pragma opt_propagation off
 void fn_8028678C(s32 arg0) {
 extern volatile s32 lbl_8048A028[];
 extern const s8 lbl_803D2208[];
@@ -42950,10 +42943,11 @@ if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
 s[0]++;
 if(s[0]<=1 || s[1]!=arg0){
 s[1]=arg0;
-if(arg0==-1){ *(volatile u64 *)(s+2)=1; }
-else { *(volatile u64 *)(s+2)=(u64)(*(u32 *)0x800000F8>>2); }
+if(arg0==-1){ *(u64 *)(s+2)=1; }
+else { *(u64 *)(s+2)=(u64)(*(u32 *)0x800000F8>>2); }
 }
 }
+#pragma pop
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
 
@@ -47533,15 +47527,17 @@ return dst;
 #pragma scheduling 602
 void *fn_80290E2C(s32 arg0) {
     M2C_UNK memcpy(void *, const void *, u32);
-    register s32 first = lbl_80415778[0];
-    register s32 end = lbl_80415778[1];
-    s32 size;
-    s32 begin;
     s32 *offset = lbl_80415778;
     u8 *dst = lbl_8048AA20;
+    s32 begin;
+    u32 first;
+    u32 size;
+    u32 end;
 
-    size = end - first;
     lbl_80570114 = (u8 *) arg0;
+    end = offset[1];
+    first = lbl_80415778[0];
+    size = end - first;
     memcpy(dst, (u8 *) arg0 + first, size);
     begin = offset[1];
     memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
