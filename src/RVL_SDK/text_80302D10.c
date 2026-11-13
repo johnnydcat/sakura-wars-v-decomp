@@ -9003,11 +9003,14 @@ void GXSetMisc(s32 arg0, u32 arg1) {
     }
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 void fn_80312F50(void) {
     extern GXDataPointer __GXData;
     void fn_80313770(void);
     void fn_802D5380(void);
-    GXDataPointer const gx = __GXData;
+    void *gx = __GXData;
 
     if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
@@ -9022,6 +9025,7 @@ void fn_80312F50(void) {
     *(volatile s32 *)0xCC008000 = 0;
     fn_802D5380();
 }
+#pragma pop
 void fn_80312FB0(void) {
     M2C_UNK PPCMtwpar(M2C_UNK);
     s32 fn_802D5480();
@@ -9853,7 +9857,7 @@ M2C_FIELD(gx,u16*,2)=0;
 void fn_803146F0(void) {
     extern GXDataPointer __GXData;
     u32 reg0 = 0x550003FF;
-    u32 reg1 = (u32) (s32) 0x560003FF;
+    u32 reg1 = 0x560003FF;
     struct GXRef { void *p; } gx;
 
     *(volatile u8 *) 0xCC008000 = 0x61;
@@ -11443,7 +11447,7 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
-    extern GXDataPointer __GXData;
+    extern void *__GXData;
     u32 reg = 0;
 
     reg = __rlwimi(reg, 0x44, 24, 0, 7);
