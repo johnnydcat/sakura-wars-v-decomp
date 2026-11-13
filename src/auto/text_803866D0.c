@@ -4325,11 +4325,13 @@ void fn_8038E594(u16 *arg0, u16 *arg1, u16 *arg2, s32 arg3) {
     u16 *b = arg2;
     u16 x;
     u16 y;
+    u16 z;
 
     while (arg3-- > 0) {
         x = *a++;
         y = *b++;
-        *dst++ = (u32)x | (u32)y;
+        z = x | y;
+        *dst++ = z;
     }
 }
 #pragma scheduling reset
@@ -17478,8 +17480,8 @@ if(state.kind==0x40000000)goto command2;
 if(state.kind==0)goto command3;
 if(state.kind==0x20000000)goto command4;
 if(state.kind==0x50000000)goto command5;
-if(state.kind==0x60000000)goto command6;
-goto next;
+if(state.kind!=0x60000000)goto next;
+goto command6;
 command0: fn_803A8004(arg0,state.data,state.size); goto next;
 command1: fn_803A8004(arg0,state.data,state.size); goto next;
 command2: fn_803A8004(arg0,state.data,state.size); goto next;
@@ -18109,7 +18111,7 @@ return valid;
 #pragma scheduling 750
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
-u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
+const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
 s32 num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
 u32 kind;
 u32 hdr,low,mask;
@@ -18120,13 +18122,13 @@ colv=(s32*)((u8*)state+0x40);
 M2C_FIELD(state,u32*,0x58)=count*4; M2C_FIELD(state,const u8 **,0x54)=data;
 M2C_FIELD(state,const u8 **,0x5C)=data; M2C_FIELD(state,const u8 **,0x60)=data;
 do {
-p=(u8*)M2C_FIELD(state,const u8 **,0x5C); word=*(u32*)p; hdr=__lwbrx(&word,0);
+p=M2C_FIELD(state,const u8 **,0x5C); word=*(u32*)p; hdr=__lwbrx(&word,0);
 num=(hdr>>16)&255; kind=hdr&0x7F000000; low=hdr&65535;
 if(!num)num=256;
 M2C_FIELD(state,s32*,0x64)=kind; M2C_FIELD(state,u32*,0x6C)=low;
 kind=M2C_FIELD(state,s32*,0x64);
 M2C_FIELD(state,s32*,0x68)=num;
-switch(kind) {
+switch((s32)kind) {
 case 0: p+=4;goto success;
 case 0x01000000: low=M2C_FIELD(state,u32*,0x6C); M2C_FIELD(state,s32*,8)=1; M2C_FIELD(state,s32*,0)=low&255; M2C_FIELD(state,s32*,4)=(low>>8)&255; p+=4; goto success;
 case 33554432:p+=4;goto success;
@@ -18204,7 +18206,7 @@ success:M2C_FIELD(state,const u8 **,0x60)=p;valid=1;goto parsed;
 failure:valid=0;
 parsed:;
 if(!valid)return 0;
-p=(u8*)M2C_FIELD(state,const u8 **,0x60);
+p=M2C_FIELD(state,const u8 **,0x60);
 if((u32)(p-M2C_FIELD(state,const u8 **,0x54))<M2C_FIELD(state,u32*,0x58)) {M2C_FIELD(state,const u8 **,0x5C)=p;more=1;}else more=0;
 }while(more);
 }
