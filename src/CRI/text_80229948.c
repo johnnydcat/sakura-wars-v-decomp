@@ -7875,15 +7875,17 @@ void fn_80235B20(void *arg0) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+static inline s32 criSampleBytes80235CA8(s32 stride, s32 count) { return stride * count; }
 static inline void criCopySamples80235CA8(s16 *dst, s16 *src, s32 count) {
     for (; count > 0; count--) *dst++ = *src++;
 }
 #pragma pop
-void fn_80235CA8(void *arg0) {
+void fn_80235CA8(void *input) {
  s32 fn_802336F0(void *);
  s32 g; s32 e; s16 *base; s32 f;
  s32 total,c,a,rem,t23,ret,delta,h,q,i; s16 *src,*dst;
- u32 b;
+ s32 b;
+ void *arg0=input;
 
  a=M2C_FIELD(arg0,s32 *,0x58);
  c=M2C_FIELD(arg0,s32 *,0x70);
