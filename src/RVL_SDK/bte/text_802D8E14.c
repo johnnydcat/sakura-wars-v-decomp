@@ -12577,11 +12577,6 @@ u8 *fn_802F5348(BteAddr5348 arg0) {
 
 #pragma push
 #pragma opt_propagation off
-static inline void BteReleaseCallback54(void *p, void (*cb)(s32), s32 reason) {
-    M2C_FIELD(p, void **, 0x54) = NULL;
-    cb(reason);
-}
-
 void fn_802F541C(void *arg) {
     M2C_UNK fn_802D8E00(void *);
     M2C_UNK fn_802D5CB0(s32);
