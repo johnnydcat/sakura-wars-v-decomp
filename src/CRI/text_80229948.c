@@ -38955,6 +38955,15 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma optimization_level 3
 #pragma scheduling 604
 #pragma opt_lifetimes off
+typedef struct CriInitBlock_8027E92C { s32 words[8]; s16 short0, short1; s32 limit, enabled; } CriInitBlock_8027E92C;
+#pragma push
+#pragma dont_inline off
+static inline void CriClearBlock_8027E92C(CriInitBlock_8027E92C *p) {
+ p->words[0]=0; p->words[1]=0; p->words[2]=0; p->words[3]=0;
+ p->words[4]=0; p->words[5]=0; p->words[6]=0; p->words[7]=0;
+ p->short0=0; p->short1=0;
+}
+#pragma pop
 void fn_8027E92C(s32 arg0, void *arg1) {
 s32 fn_8027F380(void *, s32 *, s32 *);
 s32 fn_8027F3E8(void *, s32 *, s32 *);
