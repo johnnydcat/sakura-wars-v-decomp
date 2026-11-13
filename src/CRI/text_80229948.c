@@ -1551,10 +1551,6 @@ static inline s32 inline_decrement(volatile s32 *count) {
     --*count;
     return *count;
 }
-static inline void *CriSubBase80251D28(void) {
-    extern u8 lbl_8046E730[];
-    return lbl_8046E730 + 0x10;
-}
 static inline void inline_set_period(volatile s32 *timer, s32 period) {
     timer[1] = period;
 }
