@@ -39083,7 +39083,7 @@ s32 fn_801361F0(void *arg0) {
  u32 fn_800B4718(void *); u32 fn_801CC50C(void*,s32,void*);
  s32 fn_80136434(void*,void*); s32 fn_80137004(void*);
  void *fn_8016CD18(void*,s32); s32 fn_801866F0(void*,s32);
- s32 fn_801CC868(s32,s32); M2C_UNK fn_8019C7D0();
+   s32 fn_801CC868(s32,s32); M2C_UNK fn_8019C7D0(void*,u32,s32);
  M2C_UNK fn_8037EEDC(s32,s32,s32);
  s32 fn_80142D94(void *, Vec4 *, void *, s32, s32, s32, s32, s32, s32, s32, f32);
  extern u8 lbl_803BF320[]; extern s32 lbl_8056FFBC,lbl_8056FF88;
