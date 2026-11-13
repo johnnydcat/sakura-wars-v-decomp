@@ -33,19 +33,12 @@ static inline void Vec3_Copy(Vec3 *dst, const Vec3 *src) {
     dst->z = src->z;
 }
 
+#pragma push
+#pragma scheduling 7455
 void fn_80095D3C(void) {
-s32 *dst=(s32*)lbl_803EAB48;
-s32 *s0=(s32*)((u8*)lbl_803EAB48+0x110);
-s32 *s1=(s32*)((u8*)lbl_803EAB48+0x11C);
-s32 *s2=(s32*)((u8*)lbl_803EAB48+0x128);
-s32 *s3=(s32*)&lbl_803C9750;
-s32 a0=s0[0],a1=s0[1],a2=s0[2];
-s32 b0=s1[0],b1=s1[1],b2=s1[2];
-s32 c0=s2[0],c1=s2[1],c2=s2[2];
-s32 d0=s3[0],d1=s3[1],d2=s3[2];
-dst[3]=a1;dst[2]=a0;dst[4]=a2;
-dst[7]=b0;dst[8]=b1;dst[9]=b2;
-dst[12]=c0;dst[13]=c1;dst[14]=c2;
-dst[17]=d0;dst[18]=d1;dst[19]=d2;
+    lbl_803EAB48[0].pos = lbl_803EAC58;
+    lbl_803EAB48[1].pos = lbl_803EAC64;
+    lbl_803EAB48[2].pos = lbl_803EAC70;
+    lbl_803EAB48[3].pos = lbl_803C9750;
 }
-#pragma scheduling reset
+#pragma pop
