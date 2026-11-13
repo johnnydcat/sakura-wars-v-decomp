@@ -49,16 +49,7 @@ static inline void *BteMessagePayload(s16 *message, u16 event) {
 typedef s32 SdpInitResult;
 
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
-#pragma dont_inline off
-static inline void BteAdvanceFragment(BtHdrView *header, u16 bytes) {
-    u16 len, offset;
-    offset = header->offset;
-    len = header->len;
-    offset += bytes;
-    len -= bytes;
-    header->offset = offset;
-    header->len = len;
-}
+
 
 typedef struct BteHidConnView { u8 pad0[0xD]; u8 handle; u8 padE[0x5A]; u8 state; u8 pad69[3]; u8 *link; } BteHidConnView;
 typedef struct BteTransmitQueueView { u8 pad0[13]; u8 channel; u8 padE[26]; s32 queued; u8 pad2C[64]; s32 connection; } BteTransmitQueueView;
