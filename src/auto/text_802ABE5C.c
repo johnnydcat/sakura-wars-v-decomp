@@ -200,7 +200,8 @@ static inline u16 VolToU16(f32 x) {
     if (x <= 0.0f) {
         r = 0;
     } else {
-        r = fn_802158B4(lbl_805751B0 * x) < 0xFFFF ? fn_802158B4(lbl_805751B0 * x) : 0xFFFF;
+        if (fn_802158B4(lbl_805751B0 * x) < 0xFFFF) r = fn_802158B4(lbl_805751B0 * x);
+        else r = 0xFFFF;
     }
     return r;
 }
@@ -1814,7 +1815,7 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
         break;
     case 1: {
         f32 leftFront, rightFront, subRear;
-        leftFront=L*front;rightFront=R*front;subRear=rear*subValue;
+        leftFront=L*front;rightFront=R*front;subRear=subValue*rear;
         l0 = a0 * leftFront; r0 = a0 * rightFront; v[5] = a0 * subRear;
         l1 = a1 * leftFront; r1 = a1 * rightFront; v[4] = a1 * subRear;
         l2 = a2 * leftFront; r2 = a2 * rightFront; v[3] = a2 * subRear;
@@ -1823,7 +1824,7 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     }
     case 2: {
         f32 leftFront, rightFront, leftRear, rightRear;
-        leftRear=L*rear;rightRear=R*rear;leftFront=L*front;rightFront=R*front;
+        leftFront=L*front;rightFront=R*front;leftRear=L*rear;rightRear=R*rear;
         l0 = a0 * leftFront; r0 = a0 * rightFront; v[5] = a0 * leftRear; v[2] = a0 * rightRear;
         l1 = a1 * leftFront; r1 = a1 * rightFront; v[4] = a1 * leftRear; v[1] = a1 * rightRear;
         l2 = a2 * leftFront; r2 = a2 * rightFront; v[3] = a2 * leftRear; v[0] = a2 * rightRear;
