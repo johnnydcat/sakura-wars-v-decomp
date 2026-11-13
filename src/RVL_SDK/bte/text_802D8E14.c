@@ -6444,6 +6444,7 @@ v = M2C_FIELD(p, u16*, 0x18C4);
 if (v < 7) { if (v < 2) { } else n++; }
 return n;
 }
+#pragma peephole on
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
 #pragma pop
