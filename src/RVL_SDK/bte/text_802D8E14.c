@@ -17098,7 +17098,6 @@ if(!out) {fn_80300DD4(arg0,0xFFF4);return;}
 fn_80300DD4(arg0,0);
 }
 #pragma opt_common_subs reset
-#pragma peephole reset
 
 u8 *fn_802FFC24(void *state,u8 *data,u32 limit) {
 extern char lbl_8041F9F8[];
