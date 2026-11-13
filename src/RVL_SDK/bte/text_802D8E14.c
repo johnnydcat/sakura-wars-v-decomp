@@ -13979,7 +13979,7 @@ void fn_802F9050(u32 arg0,s32 arg1) {
 #pragma cplusplus reset
 #pragma push
 #pragma dont_inline off
-struct BteMsgRow { char text[0x1c]; };
+#pragma always_inline on
 static inline void *FindLCID_802F9174(u32 arg0) {
  extern u8 lbl_804DC788[];
  s32 index=arg0-0x40;
