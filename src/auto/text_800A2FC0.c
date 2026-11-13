@@ -8197,19 +8197,38 @@ static inline void State800B1AF8_1(void *arg0) { fn_800B3584(arg0, 1); }
 #pragma push
 #pragma optimization_level 1
 void fn_800B1AF8(void *arg0) {
- switch (M2C_FIELD(arg0, u32 *, 0x38)) {
- case 0: goto done;
- case 1: goto one;
- case 2: fn_800B1B50(arg0); break;
- case 3: fn_800B24E8(arg0); break;
- case 4: fn_800B2EC4(arg0); break;
- case 5: fn_800B329C(arg0); break;
- case 6: fn_800B3514(); break;
- case 7: fn_800B3518(); break;
- case 8: fn_800B351C(); break;
- } return;
- done: return;
- one: fn_800B3584(arg0,1);
+    switch (M2C_FIELD(arg0, u32 *, 0x38)) {
+    case 0:
+        goto done;
+    case 1:
+        goto one;
+    case 2:
+        fn_800B1B50(arg0);
+        return;
+    case 3:
+        fn_800B24E8(arg0);
+        return;
+    case 4:
+        fn_800B2EC4(arg0);
+        return;
+    case 5:
+        fn_800B329C(arg0);
+        return;
+    case 6:
+        fn_800B3514();
+        return;
+    case 7:
+        fn_800B3518();
+        return;
+    case 8:
+        fn_800B351C();
+        return;
+    }
+    return;
+done:
+    return;
+one:
+    fn_800B3584(arg0, 1);
 }
 #pragma pop
 #pragma push
@@ -24978,7 +24997,7 @@ void *fn_800D6868(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x78) = arg4;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, Triple *, 0x34) = lbl_803ED2E8;
+    M2C_FIELD(arg0, Triple *, 0x34) = *(const Triple *)&lbl_803ED2E8;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
     return arg0;
