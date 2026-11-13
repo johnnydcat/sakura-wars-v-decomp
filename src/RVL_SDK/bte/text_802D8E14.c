@@ -14259,11 +14259,6 @@ default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2C
 #pragma opt_lifetimes off
 #pragma push
 #pragma opt_dead_code on
-static inline void CriClear9978(u8 *o) {
-    void fn_802F7F64(u32);
-    M2C_FIELD(o, u8 *, 0x6C) = 0;
-    fn_802F7F64((u32)o);
-}
 void fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     void fn_802D87A0(void *, const void *, u32);
