@@ -1360,7 +1360,7 @@ static inline void BteStartTimerDA30C(u8 *timer, void (*cb)(void)) {
  M2C_FIELD(timer,void (**)(void),8)=cb;
  fn_802D92DC((s32)timer,0,3000);
 }
-#pragma opt_store_scheduling off
+#pragma scheduling 604
 void fn_802DA30C(void *arg0){
  void fn_802DA750(void);
  void fn_802D92DC(s32,s32,s32);
@@ -4026,7 +4026,7 @@ void *fn_802E0C58(void *arg0) {
 #pragma global_optimizer off
 #pragma push
 #pragma scheduling 750
-#pragma opt_common_subs off
+#pragma opt_propagation off
 void *fn_802E0CF8(void *arg0) {
 M2C_UNK memset(void*,s32,s32); void *memcpy(void*,const void*,u32);
 u16 fn_802DFC58(void*); void *fn_802E0F58(void); s16 *fn_802E35DC(void*);
@@ -4035,7 +4035,7 @@ for(i=0;i<16;scan+=0x88,i++) {
 if(!(scan[0x1FA6]&0x80)){base=lbl_804D8ED8+i*0x88; p=base+0x1F30;break;}
 }
 if(!p)p=fn_802E0F58();
-memset(p,0,0x88);p[0x76]=0x80;p[0x85]=0;
+memset(p,0,0x88);p[0x76]=(s8)0x80;p[0x85]=0;
 info=(u8*)fn_802E35DC(arg0);
 if(info)memcpy(p+0x22,info+8,3);else memcpy(p+0x22,lbl_804D8ED8+0x27BA,3);
 memcpy(p+0x1C,arg0,6); M2C_FIELD(p,s16*,0x18)=fn_802DFC58(arg0);
@@ -12474,7 +12474,7 @@ void fn_802F521C(s32 arg0) {
  p=(u8*)fn_802D64D0((s32*)queue);
  while(p) {
  next=fn_802D64E0(p);
- if(!arg0 || !(timeout=M2C_FIELD(p,u16*,6)) || (timeout=timeout-1,M2C_FIELD(p,u16*,6)=timeout,(u16)timeout==0)) {
+ if(!arg0 || !(timeout=M2C_FIELD(p,u16*,6)) || (timeout=timeout-1,M2C_FIELD(p,u16*,6)=timeout,(timeout & 0xFFFFU)==0)) {
  fn_802D6400(queue,p);M2C_FIELD(p,u16*,6)=0xffff;fn_802F442C(p);
  }
  p=next;
