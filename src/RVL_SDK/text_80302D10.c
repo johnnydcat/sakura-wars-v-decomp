@@ -10943,7 +10943,6 @@ void fn_80316110(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 #pragma always_inline on
 #pragma peephole off
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 void fn_80316170(s32 arg0, u32 *arg1) {
     extern GXDataPointer __GXData;
     u32 color = *arg1;
@@ -11010,19 +11009,18 @@ void fn_803161D0(s32 arg0, u32 *arg1) {
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 void fn_80316240(s32 arg0, const u32 *arg1) {
-    extern GXDataPointer __GXData;
     u32 color = *arg1;
-    u32 id = arg0 * 2;
-    u32 reg0 = (id + 0xE0) << 24;
-    u32 reg1 = (id + 0xE1) << 24;
+    u32 reg0, reg1;
     struct { void *p; } gx;
 
     gx.p = __GXData;
+    reg0 = (arg0 * 2 + 0xE0) << 24;
     reg0 = __rlwimi(reg0, color, 8, 24, 31);
     reg0 = __rlwimi(reg0, color, 12, 12, 19);
     reg0 = __rlwimi(reg0, 8, 20, 8, 11);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg0;
+    reg1 = (arg0 * 2 + 0xE1) << 24;
     reg1 = __rlwimi(reg1, color, 24, 24, 31);
     reg1 = __rlwimi(reg1, color, 28, 12, 19);
     reg1 = __rlwimi(reg1, 8, 20, 8, 11);
