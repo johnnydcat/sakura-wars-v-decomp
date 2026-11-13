@@ -14937,30 +14937,6 @@ s32 fn_80024FD8(void) {
 #pragma dont_inline off
 #pragma global_optimizer off
 #pragma cplusplus on
-static inline f32 SetupPlaybackParams_80024FE0(void *arg0, f32 *data) {
-extern const f32 lbl_80571014,lbl_80571018;
-u32 bits3; f32 raw3;
-u32 bits4; f32 raw4;
-u32 bits5; f32 raw5;
-u32 bits6; f32 raw6;
-u32 bits7; f32 raw7;
-u32 bits8; f32 raw8;
-u32 bits9; f32 raw9;
-f32 high,low5,low7,low9,upper5,upper7;
-
-raw3=M2C_FIELD(data,f32*,0x28); bits3=__lwbrx(&raw3,0);
-M2C_FIELD(arg0,f32*,0x54)=(*(f32*)&bits3)*lbl_80571014;
-raw5=M2C_FIELD(data,f32*,0x2c); bits5=__lwbrx(&raw5,0); low5=(*(f32*)&bits5);
-raw4=M2C_FIELD(data,f32*,0x28); bits4=__lwbrx(&raw4,0); upper5=(*(f32*)&bits4);
-M2C_FIELD(arg0,f32*,0x58)=(upper5-low5)/(lbl_80571018*(f32)((s32)SwapU32_80048E44(M2C_FIELD(data,u32*,0x14))));
-raw7=M2C_FIELD(data,f32*,0x58); bits7=__lwbrx(&raw7,0); low7=(*(f32*)&bits7);
-raw6=M2C_FIELD(data,f32*,0x5c); bits6=__lwbrx(&raw6,0); upper7=(*(f32*)&bits6);
-M2C_FIELD(arg0,f32*,0x64)=upper7-low7;
-raw9=M2C_FIELD(data,f32*,0x60); bits9=__lwbrx(&raw9,0); low9=(*(f32*)&bits9);
-raw8=M2C_FIELD(data,f32*,0x64); bits8=__lwbrx(&raw8,0);
-M2C_FIELD(arg0,f32*,0x68)=(high=(*(f32*)&bits8))-low9;
-return high;
-}
 extern "C" void fn_80024FE0(void *arg0) {
 s32 fn_8037D2CC(s32,s32,s32); s32 fn_8037E314(s32,s32,s32);
 void fn_8036EB8C(s32,void*,void*); void fn_8002576C(void*,f32);
