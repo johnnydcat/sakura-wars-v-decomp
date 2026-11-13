@@ -29735,7 +29735,6 @@ void fn_801247D0(void) {
 
 }
 
-#pragma peephole off
 void *fn_801247D4(void *arg0) {
     static const ActorPreset tbl0[5] = {
         {1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
@@ -41532,7 +41531,7 @@ extern "C" void fn_8013AC4C(void *arg0) {
     extern void *lbl_8056FF68;
     extern u8 lbl_803BF548[];
     extern f32 lbl_80572D98, lbl_80572D9C;
-    s32 vol;
+    u32 vol;
     void *owner;
     void *table;
     void *entry;
