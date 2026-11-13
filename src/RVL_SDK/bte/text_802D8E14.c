@@ -3090,8 +3090,7 @@ void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset
 #pragma push
 #pragma scheduling 604
 void fn_802DE320(s16 arg0) {
-#pragma global_optimizer on
-#pragma opt_store_scheduling off
+#pragma opt_propagation off
     M2C_UNK memset(void*,s32,s32);
     void *memcpy(void*,const void*,u32);
     s16 *fn_802D5A20(s32);
@@ -3103,8 +3102,7 @@ void fn_802DE320(s16 arg0) {
         p[3]=arg0;
         fn_802D92C0((s32)p);
     }
-#pragma opt_store_scheduling reset
-#pragma global_optimizer off
+#pragma opt_propagation reset
 #pragma pop
 }
 #pragma pop
@@ -8638,8 +8636,8 @@ u8 fn_802EC248(void *arg0) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=fn_802D5BC0(2); u16 *h; u8 *a=arg0;
  if(!p)return 0;
- h=&p->len; *h++=9; *h=0;
- p->data[0]=26;p->data[1]=4;p->data[2]=6;
+ h=&p->len; h[0]=9; h[1]=0;
+ p->data[h[1]]=26;p->data[1]=4;p->data[2]=6;
  p->data[3]=a[5];p->data[4]=a[4];p->data[5]=a[3];p->data[6]=a[2];p->data[7]=a[1];p->data[8]=a[0];
  fn_802E96E8(p);
  return 1;
@@ -9997,14 +9995,16 @@ HidSendResult fn_802EEC9C(u8 arg0,s32 arg1,u8 arg2,s32 arg3,s32 arg4,s32 arg5) {
 #pragma push
 #pragma scheduling on
 u8 fn_802EEDDC(u32 arg0) {
+#pragma scheduling 604
  M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
  extern u8 lbl_804DBB98[];
  u8 *base=lbl_804DBB98; u8 *p; s32 offset;
  if(!base[0x400])return 1;
  if(arg0>16 || !(p=base+(offset=arg0*0x34))[0])return 5;
- (p[12]=1,fn_802D8E00(p+0x1C));
+ p[12]=1;fn_802D8E00(p+0x1C);
  if(p[10]!=1)return 4;
  base[offset+12]=1;return fn_802EF1FC(arg0);
+#pragma scheduling reset
 }
 
 s32 fn_802EEE7C(void *arg0,u8 arg1) {
@@ -12035,20 +12035,12 @@ void *fn_802F3ED0(u8 *arg0) {
 }
 #pragma pop
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 BteClearSlotF40A0(u8 *obj) {
-    M2C_FIELD(obj, u8 **, 0x50) = NULL;
-    return 1;
-}
-#pragma push
 #pragma scheduling 603
 s32 fn_802F40A0(void) {
     extern u8 lbl_804DBFA0[];
     u8 *obj = *(u8 **)(lbl_804DBFA0 + 0x7BC);
     u8 *buf;
     u8 *q;
-    u8 **slot;
 
     if (obj == NULL || (buf = *(u8 **)(obj + 0x50)) == NULL) {
         return 1;
@@ -12057,11 +12049,9 @@ s32 fn_802F40A0(void) {
     if ((u16)(q[0xC] + (q[0xD] << 8)) > *(u16 *)(buf + 2) - 8) {
         return 0;
     }
-    slot = (u8 **)(obj + 0x50);
-    *slot = NULL;
+    M2C_FIELD(obj, u8 **, 0x50) = NULL;
     return 1;
 }
-#pragma pop
 #pragma pop
 
 #pragma global_optimizer on
