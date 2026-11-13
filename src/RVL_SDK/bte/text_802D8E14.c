@@ -12560,6 +12560,7 @@ fn_802F3974(arg0,0,p);
 }
 #pragma scheduling reset
 #pragma scheduling reset
+#pragma opt_store_scheduling reset
 #pragma opt_store_scheduling off
 #pragma dont_inline off
 static inline u8 *BtePutTypeLen(u8 *p, u8 type, u8 length) {
