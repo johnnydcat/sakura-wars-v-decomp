@@ -8660,6 +8660,8 @@ u8 fn_802EC2E8(u16 arg0) {
 #pragma scheduling 7400
 #pragma scheduling 7400
 #pragma scheduling 604
+#pragma push
+#pragma dont_inline off
 u8 fn_802EC364(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
@@ -8679,6 +8681,7 @@ u8 fn_802EC364(u16 arg0) {
  fn_802E96E8(p);
  return 1;
 }
+#pragma pop
 #pragma scheduling reset
 #pragma dont_inline reset
 #pragma push
