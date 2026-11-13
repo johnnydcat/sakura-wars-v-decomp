@@ -2,7 +2,6 @@
 #include "common.h"
 typedef struct WudBodyFC60 { u8 *value; } WudBodyFC60;
 
-typedef struct { u32 v; } WduWord9010;
 typedef struct { u8 b[13]; } BteRec13_802D0650;
 typedef struct { u8 len; u8 s[12]; } BteStr13_802D0650;
 typedef struct { u8 pad[0x1A4]; BteStr13_802D0650 rec[32]; } BteCfgS_802D0650;
