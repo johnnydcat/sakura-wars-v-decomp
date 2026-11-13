@@ -23541,7 +23541,6 @@ static inline s32 fn_80257BE8_inline(void *arg0, s32 arg1) {
 
 #pragma opt_lifetimes on
 #pragma push
-#pragma opt_lifetimes off
 #pragma dont_inline off
 #pragma inline on
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
@@ -23555,8 +23554,11 @@ s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
         var_r4 = (s32 *) lbl_80471E10;
     } else {
         if (fn_8025A390() != 0) {
-            s32 code = 0xFF030203;
-            return fn_80257BE8_inline(NULL, code);
+            lbl_80471E10[2] = (void *) 0xFF030203;
+            if (lbl_80471E10[0] != NULL) {
+                ((void (*)(void *)) lbl_80471E10[0])(lbl_80471E10[1]);
+            }
+            return 0xFF030203;
         }
         var_r4 = (s32 *) (owner.address + 0xBDC);
     }
