@@ -46161,10 +46161,6 @@ static inline void InitTail80144264(s32 *t) {
     t[0] = 0;
 }
 
-static inline s32 *TailAddr80144264(s32 *p) {
-    return (s32 *) ((u8 *) p + 0x186A54);
-}
-
 #pragma cplusplus on
 #pragma cplusplus on
 extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
