@@ -8258,8 +8258,9 @@ void GXSetGPFifo(void *arg0) {
  s32 OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(s32);
  s32 fn_803119E0(void);
- GXFifoInfo *fifo;
- void *gx;
+   GXFifoInfo *fifo;
+  extern GXDataPointer __GXData;
+  void *gx;
  s32 enabled=OSDisableInterrupts();
  unsigned long reg;
  void *data;
