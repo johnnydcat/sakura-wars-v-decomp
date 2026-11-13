@@ -45,11 +45,6 @@ typedef u8 Arg802EBD54;
 
 
 
-static inline void BteClearHook(u8 *state, void (*cb)(s32), s32 reason) {
-    M2C_FIELD(state, void **, 0x54) = 0;
-    cb(reason);
-}
-
 static inline void *BteMessagePayload(s16 *message, u16 event) {
     message[0] = event;
     return message + 4;
@@ -10094,13 +10089,10 @@ s32 fn_802EEB70(u32 idx) {
             fn_802EF1FC(idx);
         }
     }
-    {
-        u8 zero = 0;
-        lbl_804DBB98[offset] = zero;
-        lbl_804DBB98[offset + 0x10] = zero;
-        *(u16 *)(lbl_804DBB98 + offset + 0x16) = zero;
-        *(u16 *)(lbl_804DBB98 + offset + 0x14) = zero;
-    }
+    lbl_804DBB98[offset] = 0;
+    lbl_804DBB98[offset + 0x10] = 0;
+    ((u16 *)(lbl_804DBB98 + offset))[0xB] = 0;
+    ((u16 *)(lbl_804DBB98 + offset))[0xA] = 0;
     return 0;
 }
 #pragma pop
