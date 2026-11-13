@@ -9467,6 +9467,8 @@ base+=width*64;
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs on
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 {
   void fn_8039EBFC();
@@ -9566,6 +9568,11 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   DCFlushRange(M2C_FIELD(arg0, void **, 0xC), flushSize);
   return flushSize;
 }
+#pragma opt_lifetimes reset
+#pragma opt_strength_reduction on
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma auto_inline off
 #pragma opt_strength_reduction on
 #pragma use_lmw_stmw on
 #pragma dont_inline off
