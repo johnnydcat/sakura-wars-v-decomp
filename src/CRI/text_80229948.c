@@ -29305,11 +29305,11 @@ void fn_8026B930(void *arg0, s32 arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline f64 CriToDouble8026B944(s32 value,f64 magic) {
+static inline CriIntFloat80231BE4 CriIntFloat8026B944(s32 value) {
 CriIntFloat80231BE4 number;
 number.words[0]=0x43300000;
 number.words[1]=(u32)value ^ 0x80000000;
-return number.d-magic;
+return number;
 }
 #pragma pop
 #pragma push
