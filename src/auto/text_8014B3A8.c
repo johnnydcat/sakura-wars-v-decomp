@@ -1377,7 +1377,7 @@ static inline Rec8014 *findRec8014(RecTable8014 *tbl, s32 key) {
     return 0;
 }
 static inline Rec8014 *findRecOwner8014(void *owner, s32 key) {
-    RecTable8014 *tbl = *(RecTable8014 *volatile *)((u8 *)owner + 0x50);
+    RecTable8014 *tbl = (RecTable8014 *)M2C_FIELD(owner, void **, 0x50);
     u32 i;
     for (i = 0; i < tbl->num; i++) {
         if (tbl->recs[i].key == key) {
