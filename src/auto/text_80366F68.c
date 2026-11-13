@@ -389,11 +389,11 @@ static inline s32 Sound_mode(s32 loop) {
     return mode;
 }
 
-static u8 lbl_8050D8D8[32];
-static u8 lbl_8050D8B0[40];
-static u8 lbl_8050D7E0[208];
-static u8 lbl_8050D530[0x2B0];
 static u8 lbl_8050D480[0xB0];
+static u8 lbl_8050D530[0x2B0];
+static u8 lbl_8050D7E0[208];
+static u8 lbl_8050D8B0[40];
+static u8 lbl_8050D8D8[32];
 
 typedef struct { u8 pad[0xC]; } TagSub;
 typedef struct { s32 f0; u32 key; u32 count; TagSub *subs; } TagItem;
