@@ -5996,13 +5996,15 @@ void fn_802E505C(s32 arg0) {
     u8 state = lbl_804D8ED8[0x564];
     u8 *p;
     u8 *q;
-    u8 status;
+    s32 status;
+    u8 value;
 
     if (state >= 4) return;
     p = lbl_804D8ED8 + state * 0x22;
     if (arg0 == 0) {
         status = 4;
-        p[0x4EC] = 4;
+        value = 4;
+        p[0x4EC] = value;
     } else {
         status = 5;
     }
@@ -10070,10 +10072,13 @@ s32 fn_802EEB70(u32 idx) {
             fn_802EF1FC(idx);
         }
     }
-    lbl_804DBB98[offset] = 0;
-    lbl_804DBB98[offset + 0x10] = 0;
-    *(u16 *)(lbl_804DBB98 + offset + 0x16) = 0;
-    *(u16 *)(lbl_804DBB98 + offset + 0x14) = 0;
+    {
+        u8 zero = 0;
+        lbl_804DBB98[offset] = zero;
+        lbl_804DBB98[offset + 0x10] = zero;
+        *(u16 *)(lbl_804DBB98 + offset + 0x16) = zero;
+        *(u16 *)(lbl_804DBB98 + offset + 0x14) = zero;
+    }
     return 0;
 }
 #pragma pop
@@ -12592,11 +12597,13 @@ u8 *fn_802F5348(BteAddr5348 arg0) {
     return 0;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma inline_depth(1)
 static inline void ClearCallbackF541C(void *arg0, void (*cb)(s32), s32 reason) {
     M2C_FIELD(arg0, void **, 0x54) = 0;
     cb(reason);
 }
-
 #pragma push
 #pragma opt_propagation off
 void fn_802F541C(void *arg) {
@@ -16203,27 +16210,23 @@ M2C_UNK fn_802FD26C(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling 7410
-#pragma opt_store_scheduling on
+#pragma scheduling 750
 void fn_802FD2C4(void *arg0) {
  extern u8 lbl_804DC788[],lbl_8041F890[];
  void fn_802D8D90(void*,s16,s32);
  M2C_UNK fn_802F9564(M2C_UNK,M2C_UNK,s16*);
  u16 i;
- s32 ev;
  for(i=0;i<0x3D;i++) {
  if(((u8*)arg0+i)[0x24]) { M2C_FIELD(arg0,u8*,0x74)=0; return; }
  }
  if(M2C_FIELD(arg0,u8*,0x74)) {
- ev=8;
  M2C_FIELD(arg0,u8*,0x74)=0;
- fn_802F9564((s32)arg0,ev,0); return;
+ fn_802F9564((s32)arg0,8,0); return;
  }
  if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,lbl_8041F890,2);
  M2C_FIELD(arg0,void**,0x10)=arg0;
  fn_802D8D90(arg0,0xB,2);
 }
-#pragma opt_store_scheduling off
 #pragma pop
 #pragma scheduling reset
 #pragma scheduling reset
