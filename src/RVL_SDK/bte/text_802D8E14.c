@@ -100,7 +100,7 @@ static inline void BteWriteDeviceIdU16m(u8 **p, const u16 *v) { *(*p)++=*v>>8; *
 static inline void BteStartCallbackTimer(void *timer, s16 event, void (*callback)(void), s32 timeout) {
 void fn_802D8D90(void*,s16,s32);
 M2C_FIELD(timer,void(**)(void),0x10)=callback;
-fn_802D8D90(timer,event,timeout);
+fn_802D8D90(timer,event,0x3c);
 }
 static inline void BteStartTimerCb2(u8 *timer, void (*callback)(void), s16 event, s32 timeout) {
 void fn_802D8D90(void*,s16,s32);
@@ -3147,7 +3147,7 @@ void fn_802DE3E0(void *arg0, s32 arg1, void *arg2) {
             buf[1] = M2C_FIELD(data, u16 *, 6);
             break;
         default:
-            if ((u8)lbl_80570448 >= 1U) fn_802D87A0((void *)0x500, msg, M2C_FIELD(data, u16 *, 6));
+            if ((u8)lbl_80570448 >= 1U) fn_802D87A0((void *)0x500, &msg[0], M2C_FIELD(data, u16 *, 6));
             break;
         }
         if (event.value) {
@@ -7050,7 +7050,7 @@ void *memcpy(void*,const void*,u32);
 s32 fn_8021864C(void*,void*,s32);
 void fn_802D8D90(void*,s16,s32);
 s32 fn_802EBF38(void*);
-s32 fn_802EBD54(void*,Arg802EBD54,void*);
+s32 fn_802EBD54(void*,u8,void*);
 extern u8 lbl_8041C240[];
 u8 *msg=lbl_8041C240;
 u8 *device;
