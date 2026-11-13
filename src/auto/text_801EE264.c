@@ -18,12 +18,6 @@ static inline void SetEffectPositionW(void *p, f32 x, f32 z, f32 w, f32 y) {
     v[3] = w;
 }
 
-static inline void ClearMotionBlend53B0(void *p, f32 t) {
-    M2C_FIELD(p, s32 *, 0x94) = -1;
-    M2C_FIELD(p, f32 *, 0xCC) = t;
-    M2C_FIELD(p, f32 *, 0xD0) = t;
-}
-
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
 
 
