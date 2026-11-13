@@ -2282,6 +2282,7 @@ static inline u8 SeqReadByte8029D1D0(void *track) {
 #pragma global_optimizer off
 #pragma global_optimizer on
 #pragma opt_common_subs off
+#pragma opt_propagation off
 extern "C" s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
  void *bank = M2C_FIELD(arg1,void**,0xC4);
  s32 mode=0, type, override=0, active=1;
