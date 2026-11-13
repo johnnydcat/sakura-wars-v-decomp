@@ -8193,6 +8193,7 @@ void GXSetCPUFifo(void *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_803119E0(void);
+    extern GXDataPointer __GXData;
     FifoCopy *fifo = arg0;
     s32 enabled=OSDisableInterrupts();
     void *gx;
