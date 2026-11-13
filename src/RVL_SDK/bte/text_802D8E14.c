@@ -7136,7 +7136,7 @@ void fn_802E85D0(u8 *arg0) {
 #pragma scheduling 7400
 #pragma global_optimizer on
 #pragma scheduling 750
-#pragma scheduling 860
+#pragma scheduling 740
 void fn_802E8700(void) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041C9D8[];
@@ -9136,14 +9136,18 @@ fn_802E96E8(p);
 s32 fn_802ECD38(u8 b) {
     void *fn_802D5BC0(s32); void fn_802E96E8(void *);
     BteCommandHeader *p = fn_802D5BC0(2);
-    u16 *h;
+    u16 len, off; u8 a, c, one;
     if (!p) return 0;
-    h = (u16 *)p;
-    h[1] = 4;
-    h[2] = 0;
-    p->data[0] = 0xA;
-    p->data[1] = 0xC;
-    p->data[2] = 1;
+    len = 4;
+    off = 0;
+    p->len = len;
+    a = 0xA;
+    c = 0xC;
+    one = 1;
+    p->offset = off;
+    p->data[0] = a;
+    p->data[1] = c;
+    p->data[2] = one;
     p->data[3] = b;
     fn_802E96E8(p); return 1;
 }
