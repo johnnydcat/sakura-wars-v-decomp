@@ -13,19 +13,17 @@ typedef struct {
     Vec3 v;
 } Ent8007F3BC;
 
-typedef struct {
-    Ent8007F3BC entries[4];
-    u8 unk50[0x40];
-    Vec3 src[3];
-} Data8007F3BC;
-
-static Data8007F3BC sData8007F3BC = { 0 };
+static Ent8007F3BC sTable8007F3BC[4] = { 0 };
+static u8 sPad8007F3BC[0x40] = { 0 };
+static Vec3 sSrcA8007F3BC = { 0 };
+static Vec3 sSrcB8007F3BC = { 0 };
+static Vec3 sSrcC8007F3BC = { 0 };
 
 #pragma opt_common_subs on
 void fn_8007F3BC(void) {
     extern const Vec3 lbl_803C9750;
-    sData8007F3BC.entries[0].v = sData8007F3BC.src[0];
-    sData8007F3BC.entries[1].v = sData8007F3BC.src[1];
-    sData8007F3BC.entries[2].v = sData8007F3BC.src[2];
-    sData8007F3BC.entries[3].v = lbl_803C9750;
+    sTable8007F3BC[0].v = sSrcA8007F3BC;
+    sTable8007F3BC[1].v = sSrcB8007F3BC;
+    sTable8007F3BC[2].v = sSrcC8007F3BC;
+    sTable8007F3BC[3].v = lbl_803C9750;
 }
