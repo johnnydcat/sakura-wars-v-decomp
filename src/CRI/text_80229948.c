@@ -11119,21 +11119,21 @@ static inline void TouchW8023ED88(volatile W8023ED88 *p) {
 #pragma push
 #pragma global_optimizer on
 #pragma optimization_level 2
+#pragma scheduling 7400
+#pragma peephole off
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     volatile W8023ED88 t;
-    W8023ED88 *p;
 
-    p = (W8023ED88 *)lbl_804552B8;
-    t = *p;
-    *p = t;
+    t = *(W8023ED88 *)lbl_804552B8;
+    *(W8023ED88 *)lbl_804552B8 = t;
     memset(lbl_80456278, 0, 0x100);
-    M2C_FIELD(p, s32 *, 4) = 0;
-    M2C_FIELD(p, s32 *, 8) = 0;
-    memset((u8 *)p + 0xC, 0, 0xC);
+    M2C_FIELD((W8023ED88 *)lbl_804552B8, s32 *, 4) = 0;
+    M2C_FIELD((W8023ED88 *)lbl_804552B8, s32 *, 8) = 0;
+    memset(lbl_804552B8 + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
 #pragma pop
