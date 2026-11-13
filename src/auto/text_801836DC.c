@@ -16667,8 +16667,6 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
 
     BOOL ordinary;
     void *command,*handle;
-    s32 temp_r0;
-    s32 temp_r0_2;
     s32 temp_r31;
     s16 temp_r3_10;
     s16 temp_r3_11;
@@ -16702,6 +16700,8 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     u32 var_r25;
     void **temp_r4;
     u32 flags;
+    s32 temp_r0;
+    s32 temp_r0_2;
     void **temp_r4_4;
     void **var_r0;
     void *temp_r30;
@@ -16811,9 +16811,9 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     fn_8039E28C((s32)((u8*)arg0 + 0x150));
     fn_8039E28C((s32)((u8*)arg0 + 0x368));
     fn_8037EEDC((u8*)arg0 + 0x1F0, 0, 0x28);
+    flags=M2C_FIELD(arg0,u32*,0xA4)|0x02000000;
     temp_r4 = (void **)(M2C_FIELD(arg0,void**,0x8C));
     temp_r0 = (s32)(M2C_FIELD(arg4,s32*,0x14));
-    flags=M2C_FIELD(arg0,u32*,0xA4)|0x02000000;
     M2C_FIELD(arg0,u32*,0xA4)=flags|0x40;
     temp_r30 = (void *)(*temp_r4);
     temp_r31 = (s32)(M2C_FIELD(lbl_8056FFBC,s32*,0x50));
@@ -17109,7 +17109,7 @@ block_77:
                             var_r4_4 = (s32)(0);
                         }
                     }
-                    handle=fn_801B3700(arg0, (void*)var_r4_4, 0x283C, 0);
+                    handle=fn_801B3700(arg0,(void*)var_r4_4,0x283C,0);
                     if (handle != 0) {
                         fn_801B3040(handle,M2C_FIELD(arg0,s32*,0x90), -1);
                         goto block_115;
@@ -21483,9 +21483,8 @@ static inline u8 *FindStageEntryIn_801AD3F0(void *t, u32 count, s32 key) {
 static inline u8 *FindStageEntryB_801AD3F0(void *t, u32 count, s32 key) {
     u32 i;
     for (i = 0; i < count; i++) {
-        struct { u8 *p; } base;
-        base.p = M2C_FIELD(t, u8 **, 0xB80);
-        if (*(s32 *)(base.p + i * 16) == key) return base.p + i * 16;
+        u8 *base = M2C_FIELD(t, u8 **, 0xB80);
+        if (*(s32 *)(base + i * 16) == key) return base + i * 16;
     }
     return 0;
 }
