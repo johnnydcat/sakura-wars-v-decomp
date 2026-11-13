@@ -244,9 +244,9 @@ u8 tex[32];
 TextureState3470 state;
 f32 right,bottom;
 u16 u0,v0,u1,v1;
+s32 changed=0;
 u8 width,height;
 u16 tx,ty,tw,th;
-s32 changed=0;
 width=M2C_FIELD(arg1,u8*,5); height=M2C_FIELD(arg1,u8*,7);
 tx=M2C_FIELD(arg1,u16*,0x10); ty=M2C_FIELD(arg1,u16*,0x12);
 tw=M2C_FIELD(arg1,u16*,0xC); th=M2C_FIELD(arg1,u16*,0xE);
@@ -701,6 +701,7 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     M2C_UNK vsnprintf();
     Obj802B42E0 obj;
     s32 n;
+    char *buf;
     s32 v60;
     s32 v5C;
     s32 v58;
@@ -728,7 +729,6 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     s32 v2;
     s32 v1;
     s32 v0;
-    char *buf;
 
     if (lbl_80570218 != NULL) {
         buf = (char *) lbl_80570218;
@@ -1207,9 +1207,9 @@ r.l = lbl_80575244; r.t = lbl_80575244; r.r = lbl_80575244; r.b = lbl_80575244;
 ((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, w->base.font);
 rect->l = lbl_80575244;
 rect->r = lbl_80575244;
-top = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0);
+top = w->lineSpace + (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0) * w->base.scaleY;
 rect->t = lbl_80575244 > top ? top : lbl_80575244;
-lh = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0);
+lh = w->lineSpace + (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0) * w->base.scaleY;
 rect->b = lbl_80575244 < lh ? lh : lbl_80575244;
 prev = 0;
 reader.p = start;
@@ -2052,6 +2052,7 @@ fn_802B31E0(&obj, 0);
 #pragma push
 #pragma opt_propagation off
 #pragma scheduling 750
+#pragma opt_lifetimes reset
 void fn_802B6820(const Obj802B42E0 *arg0, f32 *arg1, char *fmt, va_list ap) {
 extern void *lbl_80570220;
 extern s32 lbl_8056F5DC;
