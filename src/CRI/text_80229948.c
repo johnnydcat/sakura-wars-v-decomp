@@ -5738,10 +5738,9 @@ void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
     fn_802371E8();
 }
 
-#pragma push
 #pragma global_optimizer off
-#pragma fp_relaxed on
 #pragma fp_contract on
+#pragma fp_relaxed on
 void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  s32 fn_802158B4(f64);
  M2C_UNK fn_80237FF8(s32);
@@ -5801,7 +5800,9 @@ void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  *arg1+=M2C_FIELD(arg0,s32*,0x88);
  *arg2=M2C_FIELD(state,s32*,0x38);
 }
-#pragma pop
+#pragma fp_relaxed reset
+#pragma fp_contract reset
+#pragma global_optimizer reset
 s32 fn_80231214(void *arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -30694,7 +30695,11 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
 
 #pragma cplusplus on
 #pragma dont_inline off
-extern "C" s32 fn_8026E334(const void *input) {
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+extern "C" {
+static inline s32 criUpdate8026E334(const void *input) {
     s32 fn_8027E748(s32, s32);
     s32 fn_80270350(s32, s32, s32);
     s32 fn_802704A8(s32, s32, s32);
@@ -30727,6 +30732,73 @@ extern "C" s32 fn_8026E334(const void *input) {
     void *vt;
     s32 ofs;
     const void *arg0 = input;
+
+    if (fn_8027E748((s32)arg0, 6) == 0) {
+        result.value = 0;
+        return result.value;
+    }
+    if (fn_802709D8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B8)) == 1) {
+        result.value = 0;
+        return result.value;
+    }
+    result.value = criProcess8026E334(arg0, ofs);
+mid:
+    next = M2C_FIELD(arg0, s32 *, 0x20B8);
+    cur = M2C_FIELD(arg0, s32 *, 0x20B4);
+    if (fn_802709A0((s32)arg0, next) != 1 && fn_802709A0((s32)arg0, cur) == 1) {
+        diff = fn_80230D1C(*M2C_FIELD(arg0, void ***, 0x20AC)) - 3;
+        if (!diff) {
+            fn_80270988((s32)arg0, next, 1);
+        }
+    }
+    fn_8026EC24((s32)arg0, ofs);
+    fn_8026ED68((void *)arg0);
+    vt = M2C_FIELD(arg0, void **, 0x20AC);
+    h = M2C_FIELD(vt, void **, 0);
+    r = fn_8027E748((s32)arg0, 0x1B);
+    if (M2C_FIELD(vt, s32 *, 0x44) != r) {
+        M2C_FIELD(vt, s32 *, 0x44) = r;
+        fn_802316D0(h, r);
+    }
+    return result.value;
+}
+}
+#pragma pop
+
+extern "C" s32 fn_8026E334(const void *input) {
+    s32 fn_8027E748(s32, s32);
+    s32 fn_80270350(s32, s32, s32);
+    s32 fn_802704A8(s32, s32, s32);
+    s32 fn_8027089C(void *, s32, s32 *);
+    void fn_80270988(s32, s32, s32);
+    s32 fn_802709A0(s32, s32);
+    s32 fn_802709D8(s32, s32);
+    void fn_80270A2C(void *, s32 *, s32 *);
+    s64 fn_80270B2C(s32, u32, u32);
+    s32 fn_80230D1C(void *);
+    void fn_802316D0(void *, s32);
+    void fn_8026EC24(s32, s32);
+    void fn_8026ED68(void *);
+    extern void *lbl_8047726C[];
+    extern u8 lbl_80415030[];
+    const void *arg0 = input;
+    struct Res8026E334 { s32 value; } result;
+    s32 pos[7];
+    s32 len;
+    s32 hi;
+    s32 lo;
+    s32 info;
+    void *obj;
+    void *h;
+    s32 cur;
+    s32 next;
+    s32 r;
+    s32 diff;
+    s32 a;
+    s32 b;
+    void *vt;
+    s32 ofs;
+
 
     obj = lbl_8047726C[0];
     if (obj) {
