@@ -40886,7 +40886,7 @@ void fn_801399A4(void *arg0) {
 
 void fn_80139A00(void *arg0) {
     s32 fn_801B4334(s32, s32);
-    M2C_UNK fn_8019C7D0();
+    M2C_UNK fn_8019C7D0(void*,u32,s32);
     M2C_UNK fn_80194C38(s32);
     extern M2C_UNK lbl_8056FF88;
     extern void *lbl_8056FF68;
