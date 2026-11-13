@@ -9802,9 +9802,52 @@ static inline void InitAllocatedItem(void *obj, void *data) {
  M2C_FIELD(obj,s32*,0x98)=M2C_FIELD(data,s32*,12);
 }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+static inline s32 AllocateItems(void *arg0,u32 count) {
+ s32 fn_8000D7B8(s32);
+ M2C_UNK fn_8037EEDC(s32,s32,s32);
+ void *fn_80174E00(void*,s8);
+ s32 alloc,i,off,itemoff,dataoff;
+ u32 j,n;
+ void *module,*res,*entry,*obj,*data;
+ for(i=0,off=0;i<count;off+=0x17C,i++) {
+ u8 *tbl;
+ module=M2C_FIELD(lbl_8056FFBC,void**,0x50);
+ res=module ? (u8*)M2C_FIELD(module,void**,0x20)+off : NULL;
+ tbl=M2C_FIELD(arg0,u8**,0x114);
+ entry=tbl+i*8;
+ n=M2C_FIELD(res,u32*,0x108);
+ M2C_FIELD(entry,u32*,4)=n;
+ M2C_FIELD(tbl,void**,i*8)=NULL;
+ if(n) {
+ alloc=fn_8000D7B8(n*4);
+ M2C_FIELD(entry,s32*,0)=alloc;
+ if(!alloc) return 0;
+ fn_8037EEDC(alloc,0,M2C_FIELD(entry,u32*,4)*4);
+ for(j=0,itemoff=0,dataoff=0;j<M2C_FIELD(entry,u32*,4);itemoff+=4,dataoff+=16,j++) {
+ obj=fn_8000D760(0x9C);
+ if(obj) fn_80174E00((u8*)obj+4,1);
+ M2C_FIELD(M2C_FIELD(entry,void**,0),void**,itemoff)=obj;
+ obj=M2C_FIELD(M2C_FIELD(entry,void**,0),void**,itemoff);
+ data=(u8*)M2C_FIELD(res,void**,0x104)+dataoff;
+ M2C_FIELD(obj,void**,0)=NULL;
+ M2C_FIELD(obj,s32*,0x8C)=M2C_FIELD(data,s32*,0);
+ M2C_FIELD(obj,s32*,0x90)=M2C_FIELD(data,s32*,4);
+ M2C_FIELD(obj,s32*,0x94)=M2C_FIELD(data,s32*,8);
+ M2C_FIELD(obj,s32*,0x98)=M2C_FIELD(data,s32*,12);
+ }
+ }
+ }
+
+ return 1;
+}
+#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
+#pragma push
+#pragma dont_inline off
 s32 fn_80175520(void *arg0, void *arg1) {
  s32 fn_8000D7B8(s32);
  M2C_UNK fn_8037EEDC(s32,s32,s32);
@@ -9847,11 +9890,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  M2C_FIELD(M2C_FIELD(entry,void**,0),void**,itemoff)=obj;
  obj=M2C_FIELD(M2C_FIELD(entry,void**,0),void**,itemoff);
  data=(u8*)M2C_FIELD(res,void**,0x104)+dataoff;
- M2C_FIELD(obj,void**,0)=NULL;
- M2C_FIELD(obj,s32*,0x8C)=M2C_FIELD(data,s32*,0);
- M2C_FIELD(obj,s32*,0x90)=M2C_FIELD(data,s32*,4);
- M2C_FIELD(obj,s32*,0x94)=M2C_FIELD(data,s32*,8);
- M2C_FIELD(obj,s32*,0x98)=M2C_FIELD(data,s32*,12);
+ InitAllocatedItem(obj,data);
  }
  }
  }
@@ -9882,6 +9921,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  fn_801757AC(arg0);
  return 0;
 }
+#pragma pop
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
