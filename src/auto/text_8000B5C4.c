@@ -22959,7 +22959,7 @@ f32 *fn_80038DA4(f32 *arg0) {
     s32 obj;
     void *cfg;
     void *e;
-    u32 raw, raw2, cnt, w, h, sx, sy, cnum;
+    u32 raw, raw2, cnt, w, h, sx, sy;
     s32 n, total, mode;
     u32 color;
     f32 d, c, b, a, s;
@@ -22967,8 +22967,7 @@ f32 *fn_80038DA4(f32 *arg0) {
     f32 *q;
 
     if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) return;
-    cnum = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), void **, 0x30), u32 *, 0);
-    n = ABDA_SWAP32(cnum);
+    n = ABDA_SWAP32(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), void **, 0x30), u32 *, 0));
     cfg = M2C_FIELD(arg0, void **, 0x2C);
     raw2 = M2C_FIELD(cfg, u32 *, 0xDC);
     if ((s32) ABDA_SWAP32(raw2) == 1) {
@@ -45677,3 +45676,9 @@ M2C_FIELD(arg0,u32 *,0)|=0x40000000;
 extern u8 lbl_8043BA68[192];
 extern const u8 lbl_803B8170[];
 extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
+static inline void SetPathVec_80041ED8(void *p, f32 y, f32 z, f32 x, f32 w) {
+ M2C_FIELD(p,f32*,0)=x;
+ M2C_FIELD(p,f32*,4)=y;
+ M2C_FIELD(p,f32*,8)=z;
+ M2C_FIELD(p,f32*,12)=w;
+}
