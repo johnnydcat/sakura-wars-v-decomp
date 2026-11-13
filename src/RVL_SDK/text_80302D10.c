@@ -364,10 +364,10 @@ typedef struct Locale {
 
 static inline BOOL isSame(s8 *path, s8 *name) {
     extern Locale lbl_8040B970;
-    s8 *cursor;
     struct {s32 value;} first;
     struct {s32 value;} second;
     BOOL big;
+    s8 *cursor;
     cursor = name;
     while (*cursor != '\0') {
         first.value = *cursor++;
@@ -1125,12 +1125,13 @@ s32 fn_803039D0(const char *pathPtr) {
     const char *extentionStart;
     BOOL illegal;
     BOOL extention;
+    s32 isDir;
     u32 length;
+    s8 *name;
 
     dirLookAt = lbl_80570478;
 
     while (1) {
-        s32 isDir;
         if (*pathPtr == '\0') {
             return (s32)dirLookAt;
         } else if (*pathPtr == '/') {
@@ -1180,7 +1181,7 @@ s32 fn_803039D0(const char *pathPtr) {
             }
         }
 
-        isDir = (*ptr != '\0');
+        isDir = *ptr ? TRUE : FALSE;
         length = (u32)(ptr - pathPtr);
 
         for (i = dirLookAt + 1; i < FstStart_80570490[dirLookAt].length;
@@ -1188,7 +1189,8 @@ s32 fn_803039D0(const char *pathPtr) {
             if (((FstStart_80570490[i].flagsAndName & 0xFF000000) == 0) && (isDir == TRUE)) {
                 continue;
             }
-            if (isSame((s8 *)pathPtr, (s8 *)(FstStringStart_8057048C + (FstStart_80570490[i].flagsAndName & 0xFFFFFF))) == TRUE) {
+            name = (s8 *)(FstStringStart_8057048C + (FstStart_80570490[i].flagsAndName & 0xFFFFFF));
+            if (isSame((s8 *)pathPtr, name) == TRUE) {
                 goto next_hier;
             }
         }
@@ -2253,10 +2255,7 @@ if(arg0&1){
 lbl_805704B8=0;entry=(s32*)(base+0x4c00);lbl_805704F0=entry;lbl_805704EC=0;
 if(*(s32*)0x80003198){lbl_805704EC=entry;entry[1]=*(s32*)0x80003194;*lbl_805704EC=*(s32*)0x80003198;}
 else {for(i=0;(u32)i<*(u32*)lbl_805704F4;i++){if((u32)entry[1]==*(u32*)0x80003194)lbl_805704EC=entry;entry+=2;lbl_805704F0=entry;}}
-if(lbl_805704EC){
-if((s32)lbl_80570524==3)goto case3;
-goto defcase;
-case3:{u8 *info; M2C_UNK level; s32 partition,tick,offset;
+if(lbl_805704EC){switch((s32)lbl_80570524){case 3:{u8 *info; M2C_UNK level; s32 partition,tick,offset;
 lbl_805704B8=0;fn_8030C880(0);
 partition=*lbl_805704EC;level=OSDisableInterrupts();
 if(lbl_805704A0>=5)lbl_805704A0=0;
@@ -2268,8 +2267,7 @@ tick=OSGetTick();offset=lbl_805704A0*20;lbl_805704A0=lbl_805704A0+1;
 M2C_FIELD(info+offset,s32*,0x2c)=tick;OSRestoreInterrupts(level);
 if(*(u8*)0x80003187==0x80)fn_8030AB90(*lbl_805704EC,(s32)base,__DVDNumTmdBytes_80570500,(s32)(base+0x100),0,0,(s32)fn_803060A0);
 else fn_8030A920(*lbl_805704EC,0,0,0,(s32)(base+0x100),(s32)fn_803060A0);
-}goto endsw;
-defcase:{u8 *info; M2C_UNK level; s32 partition,tick,offset;
+}break;default:{u8 *info; M2C_UNK level; s32 partition,tick,offset;
 lbl_805704B8=0;fn_8030C880(0);
 partition=*lbl_805704EC;level=OSDisableInterrupts();
 if(lbl_805704A0>=5)lbl_805704A0=0;
@@ -2281,9 +2279,7 @@ tick=OSGetTick();offset=lbl_805704A0*20;lbl_805704A0=lbl_805704A0+1;
 M2C_FIELD(info+offset,s32*,0x2c)=tick;OSRestoreInterrupts(level);
 if(*(u8*)0x80003187==0x80)fn_8030AB90(*lbl_805704EC,(s32)base,__DVDNumTmdBytes_80570500,(s32)(base+0x100),0,0,(s32)fn_80306230);
 else fn_8030A920(*lbl_805704EC,0,0,0,(s32)(base+0x100),(s32)fn_80306230);
-}goto endsw;
-endsw:;
-}
+}break;}}
 else{
 s32 cancelled;
 if(*(volatile s32 *)&lbl_805704B0){u8 *block=(u8*)lbl_80570530;void(*cb)(s32,void*);
@@ -7571,12 +7567,14 @@ if(arg0==0){
  *(volatile u32*)0xCC008000=0;*(volatile u32*)0xCC008000=0;
  *(volatile u32*)0xCC008000=0;*(volatile u32*)0xCC008000=0;
  fn_802D5380();
- {u16 *cp;
-  void *gx;
+ {void *gx;
+  u16 *cp;
+  u16 three;
   gx=__GXData;
   cp=__cpReg;
   M2C_FIELD(cp,u16*,2)=0;
-  {u16 three=3; M2C_FIELD(__cpReg,u16*,4)=three;}
+  three=3;
+  M2C_FIELD(__cpReg,u16*,4)=three;
   M2C_FIELD(gx,u8*,0x5FA)=1;}
  fn_80312FF0();
 }
