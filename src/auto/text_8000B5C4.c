@@ -13666,10 +13666,12 @@ s32 arg3;
     extern M2C_UNK lbl_803E5180[16];
     extern f32 lbl_80570FC8;
     void *p;
+    f32 f;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    f = lbl_80570FC8;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
@@ -13677,7 +13679,7 @@ s32 arg3;
     M2C_FIELD(arg0, void **, 8) = p;
     M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
     M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
-    M2C_FIELD(arg0, f32 *, 0x18) = lbl_80570FC8;
+    M2C_FIELD(arg0, f32 *, 0x18) = f;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
@@ -14075,14 +14077,21 @@ f32 fn_800233F0(s32 arg0) {
 #pragma scheduling 750
 #pragma push
 #pragma opt_propagation off
+#pragma scheduling 602
 extern "C" f32 fn_80023428(void) {
     f32 fn_80381588(u8);
     extern const u8 lbl_803B7918[256];
     extern u8 lbl_8056FDC0;
     extern const f32 lbl_80570FDC;
-    return lbl_80570FDC * fn_80381588(lbl_803B7918[++lbl_8056FDC0]);
+    u8 i;
+
+    i = ++lbl_8056FDC0;
+    return lbl_80570FDC * fn_80381588(lbl_803B7918[i]);
 }
 #pragma pop
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -40022,6 +40031,12 @@ static inline Quat_61D18 QuatConj_61D18(const Quat_61D18 *q) {
     r.w = q->w;
     return r;
 }
+static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
+    dst->x = q.x;
+    dst->y = q.y;
+    dst->z = q.z;
+    dst->w = q.w;
+}
 #pragma scheduling off
 void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
@@ -40136,7 +40151,8 @@ s32 fn_8035F198(void);
 f32 fn_803A10FC(void *,void *);
 extern const f32 lbl_805716F0;
 void *owner=arg1;
-void *handle;
+void *resultOwner;
+s32 handle;
 void *next;
 void *shape=arg0;
 void *p;
@@ -40145,7 +40161,7 @@ void *head=arg3;
 f32 sphere[8];
 Vec4_80048EF0 copy,tmp;
 s32 filter;
-handle=M2C_FIELD(owner,void**,0x30);
+handle=M2C_FIELD(owner,s32*,0x30);
 if(!handle) return 0;
 sphere[0]=M2C_FIELD(shape,f32*,0);
 sphere[1]=M2C_FIELD(shape,f32*,4);
@@ -40153,13 +40169,14 @@ sphere[2]=M2C_FIELD(shape,f32*,8);
 sphere[3]=M2C_FIELD(shape,f32*,12);
 sphere[4]=M2C_FIELD(shape,f32*,16);
 if(head) fn_8006188C(head);
-if(!fn_8035F214((s32)handle,owner,sphere,arg2)) {
+if(!fn_8035F214(handle,owner,sphere,arg2)) {
 if(head) fn_800618D8();
 return 0;
 }
 if(head) {
 p=head;
 filter=fn_8035F198();
+resultOwner=owner;
 while(p) {
 next=M2C_FIELD(p,void**,0x80);
 fn_803A1240(&tmp,shape,p);
@@ -40187,7 +40204,7 @@ M2C_FIELD(p,f32*,0x64)=M2C_FIELD(p,f32*,0x14);
 M2C_FIELD(p,f32*,0x68)=M2C_FIELD(p,f32*,0x18);
 M2C_FIELD(p,f32*,0x6C)=M2C_FIELD(p,f32*,0x1C);
 M2C_FIELD(p,f32*,0x70)=M2C_FIELD(shape,f32*,0x10)-M2C_FIELD(p,f32*,0x24);
-M2C_FIELD(p,void**,0x78)=owner;
+M2C_FIELD(p,void**,0x78)=resultOwner;
 }
 p=next;
 }
