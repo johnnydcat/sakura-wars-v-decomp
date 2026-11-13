@@ -37490,7 +37490,7 @@ void fn_801D0F50(void *arg0) {
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
-#pragma scheduling 604
+#pragma scheduling 601
 extern "C" void fn_801D0FF0(void *arg0) {
 #pragma cplusplus off
     extern const f32 lbl_805739F8, lbl_805739FC, lbl_80573A28;
@@ -37673,11 +37673,12 @@ extern "C" void fn_801D0FF0(void *arg0) {
         fn_801CFE44(M2C_FIELD(arg0, void **, 0xCC), 1, 1, 0);
         node = fn_8001787C(0x8C);
         if (node) {
+            void *self = arg0;
             s32 kind = 4;
             if (M2C_FIELD(arg0, u32 *, 4) & 0x800) {
                 kind = 5;
             }
-            node = (void *)fn_800CC838(node, arg0, kind);
+            node = (void *)fn_800CC838(node, self, kind);
         }
         M2C_FIELD(arg0, void **, 0xD0) = node;
         M2C_FIELD(arg0, s32 *, 0x58)++;
