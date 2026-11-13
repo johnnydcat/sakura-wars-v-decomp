@@ -2203,7 +2203,6 @@ u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;
         }
     }
 }
-#pragma opt_lifetimes reset
 #pragma fp_contract reset
 
 #pragma dont_inline on
