@@ -16828,8 +16828,8 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
         var_r0 = (void **)(M2C_FIELD(temp_r4_2,s32*,temp_r3*4));
     }
     M2C_FIELD(arg0,void**,0x238) = var_r0;
+    temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32*,0x44));
     temp_r3_2 = M2C_FIELD(arg4,u32*,0x10);
-    temp_r4_3 = M2C_FIELD(temp_r30,s32*,0x44);
     if ((temp_r4_3 == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
         var_r0_2 = (s32)(0);
     } else {
@@ -16944,7 +16944,7 @@ block_27:
                         fn_800B43DC(M2C_FIELD(arg0,void**,0x21C), 1, (void*)((s32)var_r5));
                         temp_r4_7 = (s32)(M2C_FIELD(temp_r30,s32**,0x2C));
                         temp_r3_5 = (s32)(M2C_FIELD(arg4,s32*,0x4));
-                        if ((temp_r4_7 == 0) || ((u32) temp_r3_5 >= (u32) M2C_FIELD(temp_r30,s32*,0x34))) {
+                        if ((temp_r4_7 == 0) || ((u32) temp_r3_5 >= (u32) M2C_FIELD(temp_r30,s32**,0x34))) {
                             var_r5_2 = (s32)(0);
                         } else {
                             var_r5_2 = (s32)(M2C_FIELD(temp_r4_7,s32*,temp_r3_5*4));
@@ -21481,27 +21481,29 @@ static inline u8 *FindStageEntryIn_801AD3F0(void *t, u32 count, s32 key) {
     return 0;
 }
 static inline u8 *FindStageEntryB_801AD3F0(void *t, u32 count, s32 key) {
-    u8 *base;
     u32 i;
     for (i = 0; i < count; i++) {
-        base = M2C_FIELD(t, u8 **, 0xB80);
+        u8 *base = M2C_FIELD(t, u8 **, 0xB80);
         if (*(s32 *)(base + i * 16) == key) return base + i * 16;
     }
     return 0;
+}
+static inline s32 ListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
+    s32 i;
+    for (i = 0; i < n; list++, i++) if (key == *list) return i;
+
+    return -1;
 }
 static inline s32 StageEntryIndexN_801AD3F0(void *t, u32 count, u32 key, s32 innerKey) {
     u8 *ce;
     u32 n;
     u8 *le;
-    s32 i;
-    struct { u32 *p; } list;
+    u32 *list;
     ce = FindStageEntryB_801AD3F0(t, count, innerKey);
     n = ce ? M2C_FIELD(ce, u32 *, 4) : 0;
     le = FindStageEntryB_801AD3F0(t, count, innerKey);
-    list.p = le ? M2C_FIELD(le, u32 **, 8) : 0;
-    for (i = 0; i < n; list.p++, i++) if (key == *list.p) return i;
-
-    return -1;
+    list = le ? M2C_FIELD(le, u32 **, 8) : 0;
+    return ListIndexOf_801AD3F0(list, n, key);
 }
 static inline s32 StageEntryIndexT_801AD3F0(void *t, u32 key, s32 innerKey) {
     u8 *ce;
