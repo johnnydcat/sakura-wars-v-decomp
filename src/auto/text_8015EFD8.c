@@ -516,7 +516,6 @@ s32 fn_8015FE88(void *arg0) {
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 604
 s32 fn_8015FF18(void *arg0,s32 arg1) {
 void fn_8014B810(void *,s32,s32,s32);
 extern const f32 lbl_8057310C;
