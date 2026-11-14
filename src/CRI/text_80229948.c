@@ -4799,7 +4799,9 @@ typedef struct Zero8022F2E8 { s32 v; } Zero8022F2E8;
 #pragma opt_lifetimes off
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
- s32 zero = 0; s32 one = 1; u8 prev;
+ const s32 zero = 0;
+ const s32 one = 1;
+ u8 prev;
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
@@ -41148,16 +41150,15 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma pop
 #pragma opt_lifetimes reset
 #pragma push
-#pragma opt_propagation off
-#pragma opt_reorder off
+#pragma optimization_level 2
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
- s32 a, b, u, t, remainder;
+ s32 a, b, u, t, remainder, sum;
  a = 24000;
  a /= arg4;
  b = 1000;
  b /= arg4;
  t = a * ((M2C_FIELD(arg1,s32 *,0xC)*60+M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600);
- u = (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18))*b;
+ u = (sum = M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18)) * b;
  remainder = arg0 / arg4;
  *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(b/2) + (t + u);
  *arg3 = remainder;
@@ -44876,10 +44877,10 @@ void fn_80287830(void) {
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
-    Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
+    Unk8048A038 *p;
     UnkInner8048A048 *q;
 
-    if (p->unk0 < 1) {
+    if ((p = (Unk8048A038 *)lbl_8048A038)->unk0 < 1) {
         p->unk8 = lbl_803D2460;
         memset(&p->unk10, 0, 0x528);
         q = &p->unk10;
