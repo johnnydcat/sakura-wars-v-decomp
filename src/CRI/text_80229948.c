@@ -14879,11 +14879,13 @@ s32 fn_80245F84(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, voi
 #pragma pop
 
 #pragma push
+#pragma global_optimizer on
+#pragma peephole on
+#pragma opt_propagation on
 s32 fn_802460A4(Unk80236408 *arg0,s32 arg1,s32 arg2) {
 s16 value;
-s16 extra;
 arg0->unk2=1;
-if(fn_80245F84(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&extra)<0) return 0;
+if(fn_80245F84(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&arg0->unk9C)<0) return 0;
 arg0->unk1C=0;
 arg0->unk26=0;
 arg0->unk24=0;
@@ -14901,7 +14903,6 @@ arg0->unk64=arg0->unk44;
 arg0->unk8C=0;
 arg0->unk88=0;
 arg0->unk98=2;
-*(s16 *)&arg0->unk9C=extra;
 return value;
 }
 #pragma pop
