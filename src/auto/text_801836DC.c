@@ -21375,10 +21375,8 @@ s32 fn_801ACF80(void *arg0) {
  u32 i;
  void *item;
  void *list;
- void **slot;
  limit=fn_800B4758(M2C_FIELD(arg0,s32 *,0x238)+0x7B4);
- slot=(void **)((u8 *)arg0+0x4D4);
- *slot=0;
+ M2C_FIELD(arg0,void **,0x4D4)=0;
  i=0; best=lbl_8057360C; offset=0;
  for (; i<M2C_FIELD((list=M2C_FIELD(arg0,void **,0x8C)),u32 *,0xCE4); offset+=4,i++) {
  item=**(void ***)((u8 *)list+offset+0xCE8);
@@ -32603,7 +32601,7 @@ block_17:
 #pragma pop
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer on
+#pragma global_optimizer off
 extern "C" void fn_801C4808(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF68;
