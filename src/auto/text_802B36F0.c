@@ -2512,7 +2512,6 @@ code = (reader.*reader.next)();
 return over;
 #pragma cplusplus reset
 }
-#pragma opt_lifetimes reset
 
 f32 fn_802B7B80(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x50);
