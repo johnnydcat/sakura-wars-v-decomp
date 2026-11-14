@@ -12733,7 +12733,7 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     u32 a4;
     u32 ac;
     u32 b0;
-#pragma scheduling 7450
+#pragma scheduling 7455
 
     if (arg1 != 0) {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
@@ -17680,13 +17680,12 @@ void fn_8010C708(void *arg0) {
     void fn_8010C890(void *);
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572780, lbl_80572784;
-    struct Blk { void *v; };
     struct {
         void *items[8];
         s32 spec[8];
     } buf;
     f32 f31, f30, x, z, y, f3, xs;
-    struct Blk *cursor;
+    u32 cursor;
     u8 *obj2;
     u8 *obj1;
     u32 count;
@@ -17708,8 +17707,8 @@ void fn_8010C708(void *arg0) {
     count = fn_801CC49C(buf.items, buf.spec);
     f30 = lbl_80572780;
     f31 = lbl_80572784;
-    for (i = 0, cursor = (struct Blk *)buf.items; i < count; cursor++, i++) {
-        p = cursor->v;
+    for (i = 0, cursor = (u32)buf.items; i < count; cursor += 4, i++) {
+        p = *(void **)cursor;
         state = M2C_FIELD(p, s32 *, 0x454);
         switch (state) { case 0: t=1; break; case 1: t=2; break; default: continue; }
         obj1 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + state * 0x17C;
@@ -27929,13 +27928,11 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
         break;
-    default:
-        break;
     }
+}
 #pragma peephole reset
 #pragma auto_inline reset
 #pragma cplusplus reset
-}
 
 void fn_8011FD78(void) {
 
@@ -31136,6 +31133,7 @@ extern "C" void fn_801285CC(void *arg0) {
 
 #pragma push
 #pragma pool_data on
+extern const ActorPreset lbl_803BE200[64];
 void *fn_80128778(void *arg0) {
     static const ActorPreset tbl0[5] = {
         {1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
@@ -43728,7 +43726,7 @@ extern "C" void *fn_8013E738(void *arg0) {
     dbl = value;
     M2C_FIELD(arg0, f32 *, 0x4D0) = (f32) dbl / lbl_80572E38;
     M2C_FIELD(arg0, f32 *, 0x4CC) = value;
-    return (void *) ((M2C_FIELD(arg0, f32 *, 0x4CC) = value), arg0);
+    return arg0;
 }
 #pragma pop
 
@@ -46194,7 +46192,6 @@ extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     extern u8 lbl_80401200[];
     extern const u8 lbl_803BF800[];
     s32 base;
-    s32 *tail;
 
     base = (s32) arg1;
     if (arg1 != NULL) {
@@ -46202,17 +46199,16 @@ extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     }
     fn_8019A248(arg0, base);
     fn_8000D868(arg0 + 0x14, 0);
-    tail = (s32 *) (arg0 + 0x180000);
     M2C_FIELD(arg0, void **, 0) = lbl_80401200;
     M2C_FIELD(arg0, void **, 0x24) = lbl_80401200 + 0x14;
     M2C_FIELD(arg0, void **, 0x34) = arg1;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    tail[0x6A58 / 4] = 0;
-    tail[0x6A5C / 4] = 0;
-    tail[0x6A60 / 4] = 0;
-    tail[0x6A64 / 4] = 0;
-    tail[0x6A54 / 4] = 0;
+    M2C_FIELD(arg0, s32 *, 0x186A58) = 0;
+    M2C_FIELD(arg0, s32 *, 0x186A5C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x186A60) = 0;
+    M2C_FIELD(arg0, s32 *, 0x186A64) = 0;
+    M2C_FIELD(arg0, s32 *, 0x186A54) = 0;
     fn_8000ECA8((void *) lbl_803BF800);
     return arg0;
 }
