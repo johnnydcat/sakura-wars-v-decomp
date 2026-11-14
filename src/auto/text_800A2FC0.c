@@ -928,7 +928,6 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 typedef Triple BteLblType[];
-typedef struct MenuStatesD43A0 { Triple s0, s1, s2, s3; } MenuStatesD43A0;
 void fn_800D8064(s32,void*,s32);
 static inline void SetStateD8064(s32 obj, Triple state) { fn_800D8064(obj,&state,0); }
 #pragma push
