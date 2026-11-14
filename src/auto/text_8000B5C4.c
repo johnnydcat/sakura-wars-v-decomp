@@ -7968,7 +7968,7 @@ s32 fn_800169EC(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x48) - 0xD) == 0;
 }
 
-#pragma opt_store_scheduling on
+#pragma opt_store_scheduling off
 #pragma cplusplus on
 extern "C" void fn_80016A00(void *arg0) {
     extern void *lbl_8043B948[4];
@@ -8262,8 +8262,8 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
-    p = lbl_8043B948;
     M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    p = lbl_8043B948;
     M2C_FIELD(p[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(p[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(p[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
