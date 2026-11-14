@@ -1366,13 +1366,15 @@ void fn_8035E0C8(const void *arg0) {
     fn_8039D30C(M2C_FIELD(arg0, const f32 *, 0x38));
 }
 
-static inline void SetMode8035E150(u32 mode) {
-    extern const s32 lbl_803D8768[];
-    void fn_80392750(s32);
-    if (mode >= 4) {
-        mode = 3;
+static inline void SetMode8035E150(u32 bits, u32 mode) {
+    if ((bits >> 3) & 4) {
+        fn_803927B0(0);
+    } else {
+        if (mode >= 4) {
+            mode = 3;
+        }
+        fn_80392750(lbl_803D8768[mode]);
     }
-    fn_80392750(lbl_803D8768[mode]);
 }
 
 #pragma push
@@ -1384,13 +1386,15 @@ void fn_8035E150(void *arg0) {
     void fn_80392710(s32);
     void fn_80392750(s32);
     void fn_803927B0(s32);
-    u32 mode;
     u8 bits;
+    u32 mode;
+    u32 mask;
 
     fn_80392710(lbl_803D8758[M2C_FIELD(arg0, u8 *, 0x4D) & 7]);
     bits = M2C_FIELD(arg0, u8 *, 0x4D);
     mode = (bits >> 3) & 7;
-    if (!(mode & 4)) {
+    mask = (bits >> 3) & 4;
+    if (!mask) {
         if (mode >= 4) {
             mode = 3;
         }
@@ -4158,7 +4162,6 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  s32 m;
  struct Word { u32 value; } flags;
  u32 mask;
- u32 pair;
  void *child;
  u32 bits;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
@@ -4169,15 +4172,15 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_FIELD(p,s32*,12)=m;
  M2C_FIELD(p,s32*,8)=arg0->unk1A8+arg0->unk1B0*16;
  fn_8039E270(m,M2C_FIELD(arg0->unk190,s32*,0x1C));
- arg0->unk1B0+=1;
+ arg0->unk1B0++;
+ mask=0xFFFF;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  child=M2C_FIELD(p,void**,8);
  bits=M2C_FIELD(arg0->unk120,u32*,0x10);
  bits=M2C_FIELD(child,u32*,8)|bits;
  M2C_FIELD(child,u32*,8)=bits;
- mask=0xFFFF;
- pair=mask&M2C_FIELD(arg0->unk120,u16*,0x42);
- flags.value=M2C_FIELD(p,u32*,0)|(pair<<12);
+ flags.value=mask&M2C_FIELD(arg0->unk120,u16*,0x42);
+ flags.value=M2C_FIELD(p,u32*,0)|(flags.value<<12);
  flags.value|=arg1<<28;
  M2C_FIELD(p,u32*,0)=flags.value|((arg2&15)<<8);
  return (s32)p;
@@ -4649,12 +4652,12 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
         ent += 0x10;
     }
     fn_8036365C(M2C_FIELD(arg0, s32 *, 0x19C), M2C_FIELD(arg0, s32 *, 0x1B0));
-    ((Obj80362 *)arg0)->unk128 = 0;
-    ((Obj80362 *)arg0)->unk12C = 0;
-    ((Obj80362 *)arg0)->unk130 = 0;
-    ((Obj80362 *)arg0)->unk188 = 0;
-    ((Obj80362 *)arg0)->unk18C = 0x3FF;
+    M2C_FIELD(arg0, s32 *, 0x128) = 0;
     ok = 1;
+    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x130) = 0;
+    M2C_FIELD(arg0, s32 *, 0x188) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18C) = 0x3FF;
     fn_8039B2C0();
     if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
         fn_8036F1D4(M2C_FIELD(arg0, s32 *, 0x28));
