@@ -746,6 +746,10 @@ static inline f32 ReadParticleFloat398CC(void *obj, s32 offset) {
     return *(f32 *)&bits;
 }
 
+static inline f32 SwapFloatValue2F328(f32 value) {
+    u32 bits = __lwbrx(&value, 0);
+    return *(f32 *)&bits;
+}
 static inline f32 ReadSwapF32(f32 *p) {
     f32 v = *p;
     u32 u = __lwbrx(&v, 0);
