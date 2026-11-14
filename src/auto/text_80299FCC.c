@@ -1946,12 +1946,13 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
    arg0->handle=0;
   }
  }
- if(&arg0->count!=0)fn_802B1800(&arg0->count,0);
- if(arg1>0)fn_8000D810(arg0);
+   if(&arg0->count!=0)fn_802B1800(&arg0->count,0);
+  if(arg1>0)fn_8000D810(arg0);
+  }
+  return arg0;
  }
- return arg0;
-}
-#pragma pop
+ #pragma opt_propagation reset
+ #pragma pop
 
 #pragma opt_strength_reduction on
 #pragma opt_strength_reduction on
