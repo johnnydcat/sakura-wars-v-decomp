@@ -2679,9 +2679,16 @@ void fn_803579E0(void) {
 #pragma dont_inline off
 #pragma always_inline on
 static inline s32 SCReadCount(u8 *src, u8 *end, u32 *value) {
-    if (src + 2 > end) return 0;
-    *value = (src[0] << 8) | src[1];
-    return 1;
+    u32 high;
+    s32 valid;
+    if (src + 2 > end) {
+        valid = 0;
+    } else {
+        high = src[0];
+        valid = 1;
+        *value = (high << 8) | src[1];
+    }
+    return valid;
 }
 #pragma pop
 s32 fn_803579F0(u8 *arg0, u32 arg1) {
@@ -2709,7 +2716,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     SCParsedItem item;
     u8 *tbl;
     u8 *endEntry;
-    s32 ok;
+    u8 ok;
 
     entry = lbl_80435628;
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
@@ -2723,12 +2730,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         end += pad;
         memcpy(end, "SCed", 4);
     }
-    if ((u32)(arg0 + 6) > (u32)end) {
-        ok = 0;
-    } else {
-        count = (arg0[4] << 8) | arg0[5];
-        ok = 1;
-    }
+    ok = SCReadCount(arg0+4, end, &count);
     if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
     offset = (u8 *)(ids + count + 1) - arg0;
