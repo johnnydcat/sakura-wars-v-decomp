@@ -394,13 +394,6 @@ struct ActorVt {
     virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
     virtual void v50();
 };
-extern "C" static inline void *ActorInitVtables(void *obj, void *vt, void *vt2) {
-    M2C_FIELD(obj, void **, 0x10) = vt;
-    void *owner = M2C_FIELD(obj, void **, 0x2C);
-    M2C_FIELD(obj, void **, 0x14) = vt2;
-    return owner;
-}
-
 extern "C" static inline void ActorVt_v44_19(void *obj) { ((ActorVt *) obj)->v44(0x19, 1, -1); }
 extern "C" static inline void ActorVt_v44(void *obj, s32 a, s32 b) { ((ActorVt *) obj)->v44(a, b, -1); }
 extern "C" static inline void ActorVt_ApplyEffect(void *effect) {
