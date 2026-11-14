@@ -2877,7 +2877,7 @@ M2C_UNK fn_8039E28C(f32*);
 void fn_8039E338(void*,void*,void*);
 M2C_UNK fn_8039E9C0(f32*,f32*,s32);
 void fn_8039EA04(void*,void*,s32);
-extern f32 lbl_80574478,lbl_80574480,lbl_8057447C,lbl_80574484,lbl_805743DC,lbl_805743D8,lbl_80574450;
+extern f32 lbl_80574478,lbl_80574480,lbl_8057447C,lbl_80574484;
 f32 v[4];
 f32 x;
 u8 *p=arg0,*m=(u8*)arg0+0x204,*pos=(u8*)arg0+0x1E4;
