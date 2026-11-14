@@ -1760,10 +1760,9 @@ extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
             return;
         }
     }
-    p = (void *) lbl_8056FF88;
     other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-    if (p != NULL) {
-        p = M2C_FIELD(p, void **, 0x88);
+    if (lbl_8056FF88 != 0) {
+        p = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
     } else {
         p = NULL;
     }
@@ -5476,8 +5475,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    register void *mat;
-    register void *dst;
+    f32 *dst;
+    f32 *mat;
     f32 temp_f1;
     s32 index;
 
@@ -5489,14 +5488,14 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
-        dst = M2C_FIELD(arg0, void **, 0x8C);
+        dst = (f32 *) M2C_FIELD(arg0, void **, 0x8C);
+        mat = (f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10);
         M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
         M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
         M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
         M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
         obj = M2C_FIELD(arg0, void **, 0x46C);
-        dst = M2C_FIELD(arg0, void **, 0x8C);
+        dst = (f32 *) M2C_FIELD(arg0, void **, 0x8C);
         temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
         M2C_FIELD(arg0, f32 *, 0xC0) = temp_f1 + M2C_FIELD(obj, f32 *, 0xC0);
         fn_801C8D28(obj);
@@ -10206,7 +10205,7 @@ void fn_800FF550(void *arg0) {
 #pragma push
 #pragma peephole on
 s32 fn_800FF940(void *arg0, s32 arg1) {
-    M2C_UNK fn_801C8110();
+    s32 fn_801C8110(void *, s32);
     extern void *lbl_8056FF68;
     s32 x;
  s16 a,b,rem;
@@ -10238,7 +10237,7 @@ s32 fn_800FF940(void *arg0, s32 arg1) {
         return 0;
     }
     }
-    return fn_801C8110();
+    return fn_801C8110(arg0, arg1);
 }
 #pragma pop
 
@@ -19069,9 +19068,8 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
         return 0;
     case 11:
         return 0;
-    default:
-        return fn_801C8284(arg0, arg1);
     }
+    return fn_801C8284(arg0, arg1);
 }
 #pragma global_optimizer reset
 void fn_8010ED2C(s32 arg0, s32 arg1) {
@@ -27926,6 +27924,8 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
         break;
+    default:
+        break;
     }
 #pragma peephole reset
 #pragma auto_inline reset
@@ -33521,7 +33521,6 @@ void fn_8012C130(s32 arg0) {
 }
 
 #pragma push
-#pragma scheduling 750
 void fn_8012C16C(void *arg0)
 {
   M2C_UNK fn_8035E844(s32, f32 *);
