@@ -2531,7 +2531,9 @@ s32 fn_80356B90(void) {
 
 #pragma push
 #pragma dont_inline on
-#pragma scheduling 604
+#pragma push
+#pragma dont_inline on
+#pragma scheduling 740
 void __OSPlayTimeAlarmExpired(void) {
 extern void (*__OSExpireCallback)(void);
 s32 OSSuspendThread(s32); void fn_803525C0(void);
@@ -2540,11 +2542,10 @@ s32 OSResumeThread(void *);
 s32 thread; u8 *stack;
 if (__OSExpireCallback != NULL) { __OSExpireCallback(); return; }
 for(thread=*(s32*)0x800000DC;thread!=0;thread=*(s32*)(thread+0x2FC)) OSSuspendThread(thread);
-stack=(u8*)(*(s32*)0x80003128-0x1320);
-if (!OSCreateThread(stack,fn_80356B90,NULL,stack+0x1320,0x1000,0,0)) fn_803525C0();
+if (!OSCreateThread(stack=(u8*)(*(s32*)0x80003128-0x1320),fn_80356B90,NULL,stack+0x1320,0x1000,(s32)NULL,0)) fn_803525C0();
 OSResumeThread(stack);
 }
-#pragma scheduling reset
+#pragma pop
 
 M2C_UNK __OSGetPlayTime(void *arg0, s32 *arg1, s32 *arg2) {
     M2C_UNK memcpy(void*,void*,s32);
