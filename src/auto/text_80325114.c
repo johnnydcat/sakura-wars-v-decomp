@@ -848,7 +848,7 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
 #pragma cplusplus off
 #pragma global_optimizer on
 #pragma dont_inline on
-#pragma scheduling 750
+#pragma scheduling 604
 s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  void *fn_80326E60(u32,void*,Resource80326*);
  void fn_8032A530(u8*,u8*);
@@ -883,8 +883,10 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  if(!group){
  group=1;p=(void*)fn_803427D0(lbl_804E73B8[0],12);
  if(p){if(p){
- M2C_FIELD(p,void**,4)=0;M2C_FIELD(p,void**,8)=0;M2C_FIELD(p,u32*,0)=0;
- M2C_FIELD(p,void**,4)=(u8*)p+4;M2C_FIELD(p,void**,8)=(u8*)p+4;
+ LayoutGroupHead8032 *h=(LayoutGroupHead8032*)p;
+ LayoutGroupNode8032 *n=&h->node;
+ n->next=0;n->prev=0;h->count=0;
+ h->node.next=n;h->node.prev=n;
  }}else p=0;
  M2C_FIELD(arg0,void**,0x14)=p;
  }else if(M2C_FIELD(arg0,void**,0x14)&&depth==1){
