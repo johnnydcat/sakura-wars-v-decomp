@@ -4218,16 +4218,27 @@ p[0x8C0]=0;
 OSRestoreInterrupts(level);
 }
 #pragma push
-#pragma global_optimizer on
+#pragma global_optimizer reset
+#pragma optimization_level reset
+#pragma opt_lifetimes reset
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
+#pragma opt_dead_assignments reset
+#pragma opt_strength_reduction reset
+#pragma peephole reset
+#pragma scheduling reset
+#pragma auto_inline reset
+#pragma dont_inline reset
 void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
  void WPADiDecode(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
  u8 *strings=(u8*)lbl_804178C0;
- u8 *p=*(u8**)((u8*)lbl_804A6CD0+(u8)arg0*4);
+ s32 index=(u8)arg0*4;
+ u8 *p=*(u8**)((u8*)lbl_804A6CD0+index);
  s32 level;
- u32 high,word;
+ u32 word;
  u16 low,address;
  u8 count;
  s16 offset;
@@ -4243,7 +4254,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  }
  M2C_FIELD(p,s32*,0x8bc)=0;
  }
- word=M2C_FIELD(p,u32*,0x978);low=word;high=word>>16;
+ word=M2C_FIELD(p,u32*,0x978);low=word;word>>=16;
  count=(arg1[3]>>4)+1;address=(arg1[4]<<8)|arg1[5];
  offset=address-low;
  if(address>=low && address<=low+M2C_FIELD(p,u16*,0x980)){
@@ -4253,9 +4264,9 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  fn_802CC980((s32)(strings+0x47c),M2C_FIELD(p,u32*,0x978));
  fn_802CC980((s32)(strings+0x490),M2C_FIELD(p,u16*,0x980));
  error=M2C_FIELD(p,s32*,0x97c)<0?-3:0;
- fn_802CC980((s32)(strings+0x4a0),high);
+ fn_802CC980((s32)(strings+0x4a0),word);
  fn_802CC980((s32)(strings+0x4ac),p[0x98d]);
- if(high==0x4a4){
+ if(word==0x4a4){
  fn_802CC980((s32)(strings+0x4b8));
  if((u8)(p[0x98d]+0xfe)<=1){
  fn_802CC980((s32)(strings+0x4d8));
@@ -4274,7 +4285,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  M2C_FIELD(p,s32*,0x8bc)=0;
  }
  }else fn_802CC980((s32)(strings+0x500));
- q=*(u8**)((u8*)lbl_804A6CD0+(u8)arg0*4);
+ q=*(u8**)((u8*)lbl_804A6CD0+index);
  memcpy(arg2,q+((u32)__cntlzw(q[0x8c8])>>5)*0x60+0xa0,0x60);
  M2C_FIELD(arg2,u16*,0)=((arg1[1]|(arg1[2]<<8))&0x9f1f)|(M2C_FIELD(arg2,u16*,0)&0x6000);
  if(arg2[0x28]!=p[0x8c1]){arg2[0x28]=p[0x8c1];M2C_FIELD(arg2,s8*,0x29)=-4;}
