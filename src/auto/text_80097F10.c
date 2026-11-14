@@ -55,3 +55,4 @@ void fn_80097F10(void) {
     d[43] = lbl_803C9750.y;
     d[44] = lbl_803C9750.z;
 }
+#pragma use_lmw_stmw reset
