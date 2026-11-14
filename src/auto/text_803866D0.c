@@ -17648,7 +17648,7 @@ s32 fn_803A8EA8(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 #pragma push
-#pragma scheduling reset
+#pragma scheduling 750
 s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
     s32 fn_803A942C(s32 *, s32);
