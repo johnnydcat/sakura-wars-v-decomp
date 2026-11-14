@@ -80,7 +80,8 @@ typedef struct HBMVoice { u8 pad[0x2E1C]; u8 active; u8 pad2[3]; struct HBMVoice
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void HBMVoiceClear8031B150(HBMVoice *v, u8 *hi, HBMVoice *third, u32 zero) {
+static inline void HBMVoiceClear8031B150(HBMVoice *v, u8 *hi, HBMVoice *third) {
+    u32 zero = 0;
     v[0].active=(u8)zero; v[0].next=(HBMVoice*)zero; v[0].prev=(HBMVoice*)zero;
     v[1].active=(u8)zero; v[1].next=(HBMVoice*)zero; v[1].prev=(HBMVoice*)zero;
     third[0].active=(u8)zero; third[0].next=(HBMVoice*)zero; third[0].prev=(HBMVoice*)zero;
