@@ -5484,7 +5484,6 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     }
 }
 
-#pragma cplusplus off
 void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
     s32 fn_80325150(void *);
     M2C_UNK fn_8032A120(void *, void *);
