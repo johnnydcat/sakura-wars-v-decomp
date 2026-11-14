@@ -17744,7 +17744,6 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma peephole reset
 #pragma scheduling reset
 
 #pragma push
