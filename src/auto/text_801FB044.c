@@ -206,8 +206,6 @@ extern "C" void *fn_801FB1C8(void *arg0, s32 arg1) {
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus on
-#pragma push
-#pragma opt_lifetimes off
 extern "C" void fn_801FB304(void *arg0) {
 void *fn_8000D760(s32);void *fn_8001787C(s32);void *fn_80010E2C(s32,s32);
 void fn_800179FC(void*,const char*,...);
@@ -279,7 +277,6 @@ fn_801FBC30(arg0);return;
 error:
 fn_800179FC(arg0,lbl_803C8CD8+0x25);M2C_FIELD(arg0,s32*,0xA0)=-1;
 }
-#pragma pop
 #pragma cplusplus reset
 void fn_801FB768(void *arg0) {
     M2C_UNK fn_8000FB90(s32);
