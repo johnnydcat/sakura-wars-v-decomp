@@ -17354,7 +17354,6 @@ void fn_8035C270(void) {
     do {
     } while (lbl_805708E0 == 0);
 }
-#pragma scheduling reset
 
 #pragma global_optimizer off
 #pragma opt_common_subs off
