@@ -7556,28 +7556,36 @@ void fn_80373558(void) {
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
+#pragma use_lmw_stmw on
 void fn_803735D4(void) {
-void fn_80354900(u64);
-s32 fn_80353460(s32);
-M2C_UNK fn_803540A0(s32);
-void fn_8037D0E8(s32,s32);
-extern u8 lbl_80510138[792];
-extern PendingEntry lbl_8050D938[0x200];
-extern void *lbl_80570A4C;
-extern s32 lbl_80570A50;
-s32 busy;
-s32 i;
-fn_803540A0((s32)lbl_80510138);
-busy=1;
-while(busy) {
-busy=0;
-for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
-fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
-}
-lbl_80570A50=0;
-while(!fn_80353460((s32)lbl_80510138))
-fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
-fn_8037D0E8((s32)lbl_80570A4C,0);
+    s32 OSResumeThread(s32);
+    s32 OSIsThreadTerminated(s32);
+    void fn_80354900(u64);
+    void fn_8037D0E8(s32, s32);
+    extern u8 lbl_80510138[792];
+    extern PendingEntry lbl_8050D938[0x200];
+    extern void *lbl_80570A4C;
+    extern s32 lbl_80570A50;
+    s32 n = 0x200;
+    s32 busy;
+    s32 i;
+
+    OSResumeThread((s32)lbl_80510138);
+    busy = 1;
+    while (busy) {
+        busy = 0;
+        for (i = 0; i < n; i++) {
+            if (lbl_8050D938[i].active) {
+                busy = 1;
+                break;
+            }
+        }
+        fn_80354900((s64)100 * ((*(u32 *)0x800000F8 / 4) / 1000));
+    }
+    lbl_80570A50 = 0;
+    while (!OSIsThreadTerminated((s32)lbl_80510138))
+        fn_80354900((s64)100 * ((*(u32 *)0x800000F8 / 4) / 1000));
+    fn_8037D0E8((s32)lbl_80570A4C, 0);
 }
 
 static inline s32 fn_80373770_init(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
