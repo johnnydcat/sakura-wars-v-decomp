@@ -7556,8 +7556,6 @@ void fn_80373558(void) {
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
-#pragma use_lmw_stmw on
-#pragma opt_lifetimes off
 void fn_803735D4(void) {
     s32 OSResumeThread(s32);
     s32 OSIsThreadTerminated(s32);
@@ -7567,7 +7565,6 @@ void fn_803735D4(void) {
     extern PendingEntry lbl_8050D938[0x200];
     extern void *lbl_80570A4C;
     extern s32 lbl_80570A50;
-    s32 n = 0x200;
     s32 busy;
     s32 i;
 
@@ -7575,7 +7572,7 @@ void fn_803735D4(void) {
     busy = 1;
     while (busy) {
         busy = 0;
-        for (i = 0; i < n; i++) {
+        for (i = 0; i < (s32)(sizeof(lbl_8050D938) / sizeof(lbl_8050D938[0])); i++) {
             if (lbl_8050D938[i].active) {
                 busy = 1;
                 break;
