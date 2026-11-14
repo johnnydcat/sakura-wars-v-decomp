@@ -2058,7 +2058,7 @@ s32 fn_8029C920(void *arg0) {
 #pragma pop
 
 #pragma push
-#pragma opt_propagation on
+#pragma opt_propagation off
 #pragma global_optimizer on
 void fn_8029C9F0(GroupList *arg0,s32 arg1){
 M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
