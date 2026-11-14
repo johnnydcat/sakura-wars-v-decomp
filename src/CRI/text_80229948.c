@@ -111,12 +111,10 @@ static inline s32 CriInitSlotsStartChk8026DA70(void *entries, s32 count) {
  s32 i;
  s32 *base=(s32*)entries;
  for(i=0;i<count;i++) base[i*0x4C]=1;
- if(i>=count) {
-  fn_8026C194();
-  fn_8026D804();
-  return 0;
- }
- return 1;
+ if(i!=count) return 1;
+ fn_8026C194();
+ fn_8026D804();
+ return 0;
 }
 #pragma pop
 #pragma push
@@ -44959,11 +44957,12 @@ void fn_80287830(void) {
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
-    Unk8048A038 *p = (Unk8048A038 *)&lbl_8048A038;
     UnkInner8048A048 *q;
+    Unk8048A038 *p;
 
+    p = (Unk8048A038 *)lbl_8048A038;
     if (p->unk0 < 1) {
-        p->unk8 = (void *)&lbl_803D2460;
+        p->unk8 = lbl_803D2460;
         memset(&p->unk10, 0, 0x528);
         q = &p->unk10;
         q->unk4 = 8;
