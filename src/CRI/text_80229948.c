@@ -11143,15 +11143,15 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
-    volatile W8023ED88 t;
-    W8023ED88 *p;
+    volatile s32 t;
+    s32 *p;
 
-    p = (W8023ED88 *)lbl_804552B8;
+    p = (s32 *)lbl_804552B8;
     t = *p;
     *p = t;
     memset(lbl_80456278, 0, 0x100);
-    M2C_FIELD(p, s32 *, 4) = 0;
-    M2C_FIELD(p, s32 *, 8) = 0;
+    p[1] = 0;
+    p[2] = 0;
     memset((u8 *)p + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
@@ -20527,7 +20527,7 @@ void fn_802519EC(void *arg0) {
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
- void fn_80251C54(void *);
+void fn_80251C54(void *);
 s32 fn_80251E80(s32);
 void fn_802532D8(void *,M2C_UNK,s32);
 s32 fn_80253AC8(void);s32 fn_80253C20(s32);s32 fn_80253E64(s32);
@@ -22691,6 +22691,7 @@ void fn_80255FE8(s32 arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
+#pragma peephole off
 void fn_80256028(s32 arg0) {
     s32 mode = 4;
     struct { s32 *p; } entries;
