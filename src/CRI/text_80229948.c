@@ -995,8 +995,11 @@ extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern const u32 lbl_803D1550[8];
+#pragma push
+#pragma pool_data on
 u8 lbl_80472390[0x400];
 s32 lbl_80472790[0x49C];
+#pragma pop
 extern s32 lbl_80415778[6];
 
 extern u8 lbl_8048AA20[4160];
@@ -26282,32 +26285,33 @@ static const u32 lbl_803D15F0[4] = {
 #pragma use_lmw_stmw on
 #pragma optimization_level 2
 void fn_8025DC58(void) {
-    extern u8 lbl_80472390[];
-    u8 (*base)[1];
+    u8 *self;
+    u8 *blob;
 
-    base = (u8 (*)[1])lbl_80472390;
-    *(u8 **) (base + 0x1630) = (u8 *)(base + 0x730);
-    *(u8 **) (base + 0x1634) = (u8 *)(base + 0x930);
-    *(u8 **) (base + 0x1638) = (u8 *)(base + 0x9B0);
-    *(u8 **) (base + 0x163C) = (u8 *)(base + 0xAB0);
-    *(u8 **) (base + 0x1640) = (u8 *)(base + 0xAF0);
-    *(u8 **) (base + 0x1644) = (u8 *)(base + 0xBF0);
-    *(u8 **) (base + 0x660) = (u8 *)(base + 0x668);
-    *(u8 **) (base + 0x6A8) = (u8 *)(base + 0x6B0);
-    *(u8 **) (base + 0x510) = (u8 *)(base + 0x518);
-    *(u8 **) (base + 0x618) = (u8 *)(base + 0x620);
-    *(u8 **) (base + 0x1648) = (u8 *)(base);
-    *(u8 **) (base + 0x400) = (u8 *)(base + 0x408);
-    *(u8 **) (base + 0x488) = (u8 *)(base + 0x490);
-    *(u8 **) (base + 0x164C) = (u8 *)(base + 0xC30);
-    *(u8 **) (base + 0x1650) = (u8 *)(base + 0x1030);
-    *(u8 **) (base + 0x1654) = (u8 *)lbl_803D1550;
-    *(u8 **) (base + 0x1658) = (u8 *)lbl_803D1570;
-    *(u8 **) (base + 0x165C) = (u8 *)lbl_803D1590;
-    *(u8 **) (base + 0x1660) = (u8 *)lbl_803D15B0;
-    *(u8 **) (base + 0x1664) = (u8 *)lbl_803D15D0;
-    *(u8 **) (base + 0x1668) = (u8 *)lbl_803D15F0;
-    *(u8 **) (base + 0x166C) = (u8 *)(base + 0x1430);
+    self = lbl_80472390;
+    blob = (u8 *)lbl_80472790;
+    *(u8 **) (blob + 0x1230) = blob + 0x330;
+    *(u8 **) (blob + 0x1234) = blob + 0x530;
+    *(u8 **) (blob + 0x1238) = blob + 0x5B0;
+    *(u8 **) (blob + 0x123C) = blob + 0x6B0;
+    *(u8 **) (blob + 0x1240) = blob + 0x6F0;
+    *(u8 **) (blob + 0x1244) = blob + 0x7F0;
+    *(u8 **) (blob + 0x260) = blob + 0x268;
+    *(u8 **) (blob + 0x2A8) = blob + 0x2B0;
+    *(u8 **) (blob + 0x110) = blob + 0x118;
+    *(u8 **) (blob + 0x218) = blob + 0x220;
+    *(u8 **) (blob + 0x1248) = self;
+    *(u8 **) (blob + 0x0) = blob + 0x8;
+    *(u8 **) (blob + 0x88) = blob + 0x90;
+    *(u8 **) (blob + 0x124C) = blob + 0x830;
+    *(u8 **) (blob + 0x1250) = blob + 0xC30;
+    *(u8 **) (blob + 0x1254) = (u8 *)lbl_803D1550;
+    *(u8 **) (blob + 0x1258) = (u8 *)lbl_803D1570;
+    *(u8 **) (blob + 0x125C) = (u8 *)lbl_803D1590;
+    *(u8 **) (blob + 0x1260) = (u8 *)lbl_803D15B0;
+    *(u8 **) (blob + 0x1264) = (u8 *)lbl_803D15D0;
+    *(u8 **) (blob + 0x1268) = (u8 *)lbl_803D15F0;
+    *(u8 **) (blob + 0x126C) = blob + 0x1030;
 }
 #pragma optimization_level reset
 
