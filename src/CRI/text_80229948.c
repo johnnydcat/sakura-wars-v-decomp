@@ -25725,7 +25725,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC((void *)base);
+    fn_8025C3FC((void *)&base[0]);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
