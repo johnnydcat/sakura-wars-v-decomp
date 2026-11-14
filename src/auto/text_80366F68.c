@@ -9617,6 +9617,7 @@ f32 fn_8037775C(const void *arg0, const void *arg1) {
 #pragma cplusplus on
 #pragma inline all
 #pragma inline_max_size 1000
+#pragma dont_inline off
 #pragma always_inline on
 static inline f32 DeltaLenSq2(const void *a, const void *b, f32 *delta) {
  const f32 *p=(const f32*)a,*q=(const f32*)b;
