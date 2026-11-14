@@ -5,9 +5,6 @@
 static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
-static inline u32 SwapConstU32(const u32 v) {
-    return __lwbrx((void *)&v, 0);
-}
 
 
 #pragma push
