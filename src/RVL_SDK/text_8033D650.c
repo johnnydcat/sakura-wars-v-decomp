@@ -7,8 +7,8 @@ static char s_rBuf_804EDD40[0x100];
 static char s_wBuf_804EDE40[0x100];
 u8 lbl_804E8200[0x15E0];
 u8 lbl_804E97E0[0x30];
-f64 lbl_804E9810[4];
-f64 lbl_804E9830[4];
+static f64 lbl_804E9830[4];
+static f64 lbl_804E9810[4];
 #pragma push
 #pragma pool_data on
 static M2C_UNK Control_804EF140[100] = {0};
@@ -1115,6 +1115,7 @@ void fn_8033D690(void *arg0) {
     s32 clear=0;
     s8 *p;
     minus=lbl_805754B0; one=lbl_805754B4; lo=lbl_805754B8;
+    p = (s8 *)arg0 + 0x114;
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
     hi=lbl_805754BC;
     zero=lbl_805754A8;
@@ -1171,7 +1172,6 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0, Vec2D690 *, 0x4ec);
     M2C_FIELD(arg0, u16 *, 0x4fc)=lbl_8056F840;
     M2C_FIELD(arg0, u16 *, 0x138)=clear;
-    p = (s8 *)arg0 + 0x114;
     do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0xf0);
     p=(s8 *)arg0+0x12c;
     do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0x120);
