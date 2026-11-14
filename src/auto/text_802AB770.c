@@ -10,45 +10,6 @@ struct FadeHolderAB7B0 { u8 pad0[0xE30]; FadeItemAB7B0 items[8]; };
 inline void *operator new(unsigned long, FadeHolderAB7B0 &p) { return &p; }
 #pragma cplusplus reset
 #pragma cplusplus on
-struct BxProbe { int q; };
-template <class T> struct AtProbe { static int v; };
-template <class T> int AtProbe<T>::v = 0;
-int *probeAtV = &AtProbe<BxProbe>::v;
-void InitParam__Q44nw4r3snd6detail9StrmSoundFv(void *arg0) { }
-#pragma cplusplus reset
-#pragma cplusplus on
-namespace nw4r { namespace snd { namespace detail {
-template <class T> class SoundInstanceManager;
-class BasicSound {
-public:
-    BasicSound(int priority, int ambientPriority);
-    virtual void SoundInitParam();
-    u8 basePad[0x10C];
-};
-class StrmPlayer {
-public:
-    StrmPlayer();
-    u8 playerPad[0xD18];
-};
-struct TrackVolume {
-    f32 mOrigin;
-    f32 mTarget;
-    s32 mFrame;
-    s32 mCounter;
-    TrackVolume() : mOrigin(0.0f), mTarget(0.0f), mFrame(0), mCounter(0) {}
-};
-class StrmSound : public BasicSound {
-public:
-    StrmSound(SoundInstanceManager<StrmSound> *pManager, int priority, int ambientPriority);
-    StrmPlayer mStrmPlayer;
-    void *mTempSpecialHandle;
-    SoundInstanceManager<StrmSound> *mManager;
-    TrackVolume mTrackVolume[8];
-};
-}}}
-nw4r::snd::detail::StrmSound gProbeStrmSound(0, 0, 0);
-#pragma cplusplus reset
-#pragma cplusplus on
 struct SoundCommandB730 { virtual s32 slot0(); virtual s32 slot1(); virtual s32 slot2(); };
 extern "C" s32 OSDisableInterrupts(void);
 extern "C" M2C_UNK OSRestoreInterrupts(s32);
