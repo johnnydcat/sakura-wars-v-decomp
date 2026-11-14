@@ -1745,8 +1745,8 @@ extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
     extern M2C_UNK lbl_8056FFBC;
     extern const f32 lbl_805723B8;
     extern const f32 lbl_805723BC;
-    void *other;
     void *p;
+    void *other;
     void *obj;
 
     obj = M2C_FIELD(arg0, void **, 0x4C);
@@ -1760,13 +1760,8 @@ extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
             return;
         }
     }
-    p = (void *) lbl_8056FF88;
     other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-    if (p != NULL) {
-        p = M2C_FIELD(p, void **, 0x88);
-    } else {
-        p = NULL;
-    }
+    p = (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL;
     if (p != NULL) {
         fn_801AF724((s32) p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
                     lbl_805723B8, lbl_805723BC, lbl_805723BC);
@@ -10238,9 +10233,8 @@ s32 fn_800FF940(void *arg0, s32 arg1) {
         }
         return 0;
     }
-    default:
-        return fn_801C8110();
     }
+    return fn_801C8110();
 }
 #pragma pop
 
@@ -19074,8 +19068,9 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
         return 0;
     case 11:
         return 0;
+    default:
+        return fn_801C8284(arg0, arg1);
     }
-    return fn_801C8284(arg0, arg1);
 }
 #pragma global_optimizer reset
 void fn_8010ED2C(s32 arg0, s32 arg1) {
@@ -27920,7 +27915,6 @@ void *fn_8011FCE4(void *arg0) {
 
 #pragma cplusplus on
 #pragma auto_inline off
-#pragma peephole off
 extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0x2A:
@@ -48671,7 +48665,6 @@ void fn_80148CE8(void *arg0) {
 #pragma cplusplus on
 #pragma global_optimizer off
 extern "C" void fn_80148D34(void *arg0) {
-#pragma opt_propagation off
 s32 fn_8014924C(void*,s32,s32);
 void fn_80165394(void*,s32,s32,s32,f32,f32);
 extern Entry lbl_80401440[16]; extern const f32 lbl_80572EF0;
