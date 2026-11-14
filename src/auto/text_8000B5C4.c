@@ -19835,9 +19835,9 @@ static inline void SetEmitPos_80031CF8(void *obj, void *src) {
         M2C_FIELD(src, f32 *, 0x38));
 }
 
-static inline void SetEmitPosDat_80031CF8(void *obj, void *data, void *src) {
+static inline void SetEmitPosDat_80031CF8(void *obj, f32 *data, void *src) {
     SetVec4_80046DF0((f32 *)((u8 *)obj + 0xAC), M2C_FIELD(src, f32 *, 0x30),
-        ReadSwapF32((f32 *)data), ReadSwapF32((f32 *)data + 1),
+        ReadSwapF32(data), ReadSwapF32(data + 1),
         M2C_FIELD(src, f32 *, 0x38));
 }
 
