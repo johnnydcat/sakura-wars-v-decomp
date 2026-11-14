@@ -6684,16 +6684,15 @@ extern "C" void fn_80014458(const void *arg0) {
     s32 fn_802A6C10(void *, s32, s32);
     s32 fn_8000F60C(u32);
     s32 fn_8000F660(u32);
-    extern s32 lbl_8056FD04;
+    extern const s32 lbl_8056FD04;
     extern char lbl_803B6F6C[];
-    const s32 initialized = lbl_8056FD04;
     s32 t1;
     s32 t2;
     s32 s;
     s32 y;
 
-    if (!initialized) {
-        lbl_8056FD04 = 1;
+    if (lbl_8056FD04 == 0) {
+        *(s32 *)&lbl_8056FD04 = 1;
         if (fn_8029B8A0((u8 *) arg0 + 0x154, lbl_803B6F6C + 0x74) == 0) {
             OSPanic(lbl_803B6F6C + 0x91, 0xE9B, lbl_803B6F6C + 0xA4);
         }
