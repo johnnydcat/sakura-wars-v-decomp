@@ -11381,10 +11381,10 @@ extern "C" s32 fn_8037ABB4(void *arg0)
   Cmd12 cmd2;
   Cmd12 cmd3;
   Cmd12 cmd4;
-  const s32 *command;
-  s32 c;
-  s32 b;
-  s32 a;
+  struct { Cmd12 *p; } command;
+  s32 t2;
+  s32 t1;
+  s32 t0;
   u32 pos;
   u32 size;
   u8 *base = (u8 *) (&lbl_80439428);
@@ -11414,13 +11414,13 @@ extern "C" s32 fn_8037ABB4(void *arg0)
   if ((M2C_FIELD(arg0, s16 *, 0x16)) == 0)
   {
     M2C_FIELD(arg0, s32 *, 0x38) = state + 1;
-    command = (s32 *) (base + 24);
-    b = command[1];
-    a = command[0];
-    c = command[2];
-    cmd1.a = a;
-    cmd1.b = b;
-    cmd1.c = c;
+    command.p = (Cmd12 *) (base + 0x18);
+    t0 = M2C_FIELD(base, s32 *, 0x18);
+    t1 = command.p->b;
+    t2 = command.p->c;
+    cmd1.a = t0;
+    cmd1.b = t1;
+    cmd1.c = t2;
     if (!fn_8037A984(arg0, &cmd1, M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x54)))
     {
       return fn_8037AA3C(arg0, 3);
@@ -11434,13 +11434,13 @@ extern "C" s32 fn_8037ABB4(void *arg0)
   if ((M2C_FIELD(arg0, s32 *, 0x28)) < 0)
   {
     M2C_FIELD(arg0, s32 *, 0x38) = 2;
-    command = (s32 *) (base + 36);
-    b = command[1];
-    a = command[0];
-    c = command[2];
-    cmd2.a = a;
-    cmd2.b = b;
-    cmd2.c = c;
+    command.p = (Cmd12 *) (base + 0x24);
+    t0 = M2C_FIELD(base, s32 *, 0x24);
+    t1 = command.p->b;
+    t2 = command.p->c;
+    cmd2.a = t0;
+    cmd2.b = t1;
+    cmd2.c = t2;
     if (!fn_8037A984(arg0, &cmd2, M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x54)))
     {
       return fn_8037AA3C(arg0, 3);
@@ -11470,13 +11470,13 @@ extern "C" s32 fn_8037ABB4(void *arg0)
     M2C_FIELD(arg0, u32 *, 0x54) = size - pos;
   }
   (M2C_FIELD(arg0, s32 *, 0x38))++;
-  command = (s32 *) (base + 48);
-  b = command[1];
-  a = command[0];
-  c = command[2];
-  cmd3.a = a;
-  cmd3.b = b;
-  cmd3.c = c;
+  command.p = (Cmd12 *) (base + 0x30);
+  t0 = M2C_FIELD(base, s32 *, 0x30);
+  t1 = command.p->b;
+  t2 = command.p->c;
+  cmd3.a = t0;
+  cmd3.b = t1;
+  cmd3.c = t2;
   if (!fn_8037A984(arg0, &cmd3, M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x54)))
   {
     return fn_8037AA3C(arg0, 3);
@@ -11485,13 +11485,13 @@ extern "C" s32 fn_8037ABB4(void *arg0)
   three:
   M2C_FIELD(arg0, s32 *, 0x38) = state + 1;
 
-  command = (s32 *) (base + 60);
-  b = command[1];
-  a = command[0];
-  c = command[2];
-  cmd4.a = a;
-  cmd4.b = b;
-  cmd4.c = c;
+  command.p = (Cmd12 *) (base + 0x3c);
+  t0 = M2C_FIELD(base, s32 *, 0x3c);
+  t1 = command.p->b;
+  t2 = command.p->c;
+  cmd4.a = t0;
+  cmd4.b = t1;
+  cmd4.c = t2;
   if (!fn_8037A984(arg0, &cmd4, M2C_FIELD(arg0, s32 *, 0x48), M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x54)))
   {
     return fn_8037AA3C(arg0, 3);
