@@ -58,6 +58,16 @@ typedef struct VObject {
     VTable *vtable;
 } VObject;
 
+#pragma push
+#pragma dont_inline off
+static inline s16 SwapShort6FFBC(s16 value) {
+    return (s16)__lhbrx(&value, 0);
+}
+static inline u32 SwapWord6FFBC(u32 value) {
+    return __lwbrx(&value, 0);
+}
+#pragma pop
+
 #pragma dont_inline on
 void *fn_8006F940(void *arg0, void *arg1, s32 arg2) {
     void fn_80093C3C(void *, void *, s32);
@@ -277,9 +287,9 @@ void fn_8006FF74(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+#pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-#pragma dont_inline on
 extern "C" void fn_8006FFBC(void *arg0) {
     char *base = (char *)lbl_803E7C98;
     s32 sp18;
@@ -294,14 +304,18 @@ extern "C" void fn_8006FFBC(void *arg0) {
     s32 count;
     s32 hsize;
     s32 i;
-    s32 x;
-    s32 y;
+    s16 x;
+    s16 y;
     u32 flags;
     u32 off;
     Obj *o;
     void *p;
     u8 *e;
     u8 *ent;
+    u32 *pa;
+    u32 *pb;
+    s16 *py;
+    s16 *px;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case -1:
@@ -361,10 +375,12 @@ extern "C" void fn_8006FFBC(void *arg0) {
         off = hdr[2];
         off = (off >> 24) | ((off >> 8) & 0xFF00) | ((off << 24) | ((off << 8) & 0xFF0000));
         sec = (u8 *)hdr + off;
+        pa=&t32a; pb=&t32b;
         t32a = M2C_FIELD(sec, u32 *, 0);
-        count = __lwbrx(&t32a, 0);
+        count = __lwbrx(pa, 0);
         t32b = M2C_FIELD(sec, u32 *, 4);
-        hsize = __lwbrx(&t32b, 0);
+        hsize = __lwbrx(pb, 0);
+        px=&t16a; py=&t16b;
         ent = sec;
         chunk = sec + hsize;
         for (i = 0; i < count; i++) {
@@ -373,9 +389,9 @@ extern "C" void fn_8006FFBC(void *arg0) {
                 goto fail;
             }
             t16a = M2C_FIELD(ent, s16 *, 0x10);
-            x = (s16)__lhbrx(&t16a, 0);
+            x = (s16)__lhbrx(px, 0);
             t16b = M2C_FIELD(ent, s16 *, 0x12);
-            y = (s16)__lhbrx(&t16b, 0);
+            y = (s16)__lhbrx(py, 0);
             if (y == M2C_FIELD(arg0, s32 *, 0x44) && x == M2C_FIELD(arg0, s32 *, 0x40)) {
                 break;
             }
@@ -427,9 +443,7 @@ extern "C" void fn_8006FFBC(void *arg0) {
         break;
     }
 }
-#pragma dont_inline off
-#pragma use_lmw_stmw reset
-#pragma cplusplus reset
+#pragma pop
 
 void fn_800703E4(void *arg0) {
     M2C_UNK fn_800179FC(void *, char *, ...);
