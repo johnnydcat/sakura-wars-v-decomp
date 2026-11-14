@@ -6173,7 +6173,6 @@ M2C_UNK fn_80231B9C(s32 arg0, s32 arg1) {
 
 #pragma push
 #pragma fp_precision single
-#pragma force_fp_precision on
 void fn_80231BE4(s32 arg, s32 arg1) {
     M2C_UNK fn_80237FF8(s32);
     void fn_802371DC(void);
