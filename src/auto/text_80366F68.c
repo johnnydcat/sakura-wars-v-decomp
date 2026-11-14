@@ -13501,6 +13501,11 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
+static inline f32 BlendAxis8037E858(f32 base, f32 a, f32 b, f32 k, f32 w, f32 c) {
+  f32 d = base - a;
+  f32 e = base - b;
+  return (d * k) + ((d * w) + (c * (e - (d * k))));
+}
 #pragma push
 #pragma opt_lifetimes on
 void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
@@ -16292,12 +16297,10 @@ Hdr *hdr=(Hdr *)arg0;
 s32 result=0;
 s32 count=lbl_80570AC0;
 u8 *dst;
-u32 size=(u32)(count*0x30);
 u32 cap=hdr->unk4;
+u32 size=(((u32)(count*0x30))>>4)+2;
 s32 i;
 hdr->unk8=count;
-size >>= 4;
-size += 2;
 if(size<cap) {
 hdr->unk30=count;
 hdr->unk38=2;
