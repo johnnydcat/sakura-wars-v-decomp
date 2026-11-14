@@ -3998,11 +3998,10 @@ extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     fn_803914A0(temp_r30.value, arg0);
     fn_80392908(temp_r30.value);
     M2C_FIELD(temp_r31.value, s32 *, 0x124) = 1;
-    mode = 7;
     M2C_FIELD(temp_r30.value, s32 *, 0x48) = M2C_FIELD(temp_r31.value, s32 *, 0x120);
     M2C_FIELD(temp_r30.value, s32 *, 0x50) = 0;
     M2C_FIELD(temp_r30.value, s32 *, 0x4C) = M2C_FIELD(temp_r31.value, s32 *, 0x20);
-    temp_r3 = fn_80362AA4(temp_r31.value, mode, 2);
+    temp_r3 = fn_80362AA4(temp_r31.value, 7, 2);
     if ((s32)temp_r3 == 0) return 0;
     M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), void **, 4) = fn_8036D154;
     M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), s32 *, 0) = temp_r30.value;
