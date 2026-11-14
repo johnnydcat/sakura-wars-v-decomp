@@ -1551,19 +1551,19 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  extern const f64 lbl_80575270;
  extern u8 lbl_8057032C;extern s32 lbl_80570310;
  u16 table0[3],table1[3],x[3],y[3];
- u8 *base=(u8*)lbl_804A6778;
+ Work802BEE30 *w=(Work802BEE30*)lbl_804A6778;
  s32 i,j;
  u16 *v;u8 *out;
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
- base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();u8 *const info=base+0x418;
- if(M2C_FIELD(info,u32*,4)==crc) {
- v=(u16*)(base+0x400);out=base+0x430;
+ w->info[0]=lbl_8057032C;
+ {u32 crc=fn_802BECB0();
+ if(M2C_FIELD(w->info,u32*,4)==crc) {
+ v=w->v;out=(u8*)w->out;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
  u16 first=v[0];
- for(j=0;j<3;j++){if(M2C_FIELD(info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
+ for(j=0;j<3;j++){if(M2C_FIELD(w->info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
  {u16 *px=x,*py=y; f64 *m=(f64*)out,*b=(f64*)(out+0x18);
  for(j=0;j<2;j++,px++,py++,m++,b++) {
  f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
@@ -2398,6 +2398,7 @@ fn_802CC7B0(chan);
 }
 
 #pragma opt_propagation off
+#pragma scheduling 7400
 void fn_802C1730(void) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 void OSInitThreadQueue(void*);void OSCreateAlarm(void*);M2C_UNK OSRegisterVersion(s32);
@@ -2407,11 +2408,12 @@ s32 fn_8034AC50(void);u8 fn_8034ACE0(void);
 u8 fn_80358F50(void);u8 fn_80359030(void);u8 fn_80358FC0(void);u8 fn_80359090(void);
 extern u8 lbl_804A6CA0[48],lbl_80570370,lbl_8057037E,lbl_8057037D,lbl_8057037C,lbl_80570377,lbl_80570334,lbl_80570375;
 extern u16 lbl_80570332;extern s32 lbl_80570378;
-void **slot;s32 level;u8 *a,*b,*c;s32 i;u8 *p;u32 value;u8 volume,v;
+void **slot;s32 level;u8 *a,*b,*c;s32 i;u8 *p;u32 value;u8 volume,v;s32 msg;
 union { u8 *b; u32 *w; } up;
 level=OSDisableInterrupts();*(volatile u32*)0xCD0000C0 |=0x100;OSRestoreInterrupts(level);
 up.b=lbl_804A7CE0;p=up.b;
 ((s8*)p)[0]=-1;
+msg=(s32)lbl_80417600;
 ((s8*)p)[1]=-1;
 ((s8*)p)[2]=-1;
 ((s8*)p)[3]=-1;
@@ -2428,9 +2430,9 @@ up.b=lbl_804A7CE0;p=up.b;
 ((s8*)p)[14]=-1;
 ((s8*)p)[15]=-1;
 
-fn_802CC980((s32)lbl_80417600,p);
+fn_802CC980(msg,p);
 p=lbl_804A7D00;slot=lbl_804A6CD0;i=0;a=&lbl_80570370;b=&lbl_80570338;c=&lbl_8057033C;
-do {*slot=p;*a=0;M2C_FIELD(p,s32*,0x8A4)=0;fn_802C14B0(i);OSInitThreadQueue(p+0x8E4);i++;*b=0;slot++;*c=0;a++;b++;c++;p+=0x9C0;}while(i<4);
+do {*slot=p;*a=0;M2C_FIELD(p,s32*,0x8A4)=0;fn_802C14B0(i);OSInitThreadQueue(p+0x8E4);i++;*b=0;*c=0;p+=0x9C0;slot++;a++;b++;c++;}while(i<4);
 lbl_8057037E=5;lbl_80570380=fn_8034AC50();lbl_80570384=fn_8034ACE0();
 value=fn_80358F50();if(value<1)value=1;if(value>5)value=5;lbl_8057037D=value;
 lbl_8057037C=fn_80359030()==1;lbl_80570378=fn_80358FC0()==1;
