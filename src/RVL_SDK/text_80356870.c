@@ -2677,9 +2677,12 @@ void fn_80357050(s32 arg0) {
 #pragma pop
 
 #pragma opt_tail_call off
-void __init_user(void) {
-    void __init_cpp(void);
-    if (__init_cpp) __init_cpp();
+void __init_cpp(void);
+asm void __init_user(void) {
+    fralloc
+    bl __init_cpp
+    frfree
+    blr
 }
 #pragma opt_tail_call reset
 void __init_cpp(void) {
