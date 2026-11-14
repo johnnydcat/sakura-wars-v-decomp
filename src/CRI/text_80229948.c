@@ -995,7 +995,8 @@ extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern const u32 lbl_803D1550[8];
-extern u8 lbl_80472390[];
+u8 lbl_80472390[0x400];
+s32 lbl_80472790[0x49C];
 extern s32 lbl_80415778[6];
 
 extern u8 lbl_8048AA20[4160];
@@ -26310,22 +26311,22 @@ void fn_8025DC58(void) {
 }
 #pragma optimization_level reset
 
-#pragma opt_strength_reduction off
+#pragma push
+#pragma pool_data on
 s32 *fn_8025DD2C(s32 *arg0) {
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
     s32 **slots = (s32 **)(lbl_80472390 + 0x1654);
-    s32 (*tbl)[8] = (s32 (*)[8])lbl_803D1550;
     s32 *p;
     p = arg0 - 0x80; slots[6] = p; fn_802864A0(p, (s32 *)(lbl_80472390 + 0x1430), 0x80);
-    p = arg0 - 0x84; slots[5] = p; fn_802864A0(p, tbl[5], 4);
-    p = arg0 - 0x8C; slots[4] = p; fn_802864A0(p, tbl[4], 8);
-    p = arg0 - 0x94; slots[3] = p; fn_802864A0(p, tbl[3], 8);
-    p = arg0 - 0x9C; slots[2] = p; fn_802864A0(p, tbl[2], 8);
-    p = arg0 - 0xA4; slots[1] = p; fn_802864A0(p, tbl[1], 8);
-    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, (s32 *)((u8 *)tbl + 0), 8);
+    p = arg0 - 0x84; slots[5] = p; fn_802864A0(p, (s32 *)lbl_803D15F0, 4);
+    p = arg0 - 0x8C; slots[4] = p; fn_802864A0(p, (s32 *)lbl_803D15D0, 8);
+    p = arg0 - 0x94; slots[3] = p; fn_802864A0(p, (s32 *)lbl_803D15B0, 8);
+    p = arg0 - 0x9C; slots[2] = p; fn_802864A0(p, (s32 *)lbl_803D1590, 8);
+    p = arg0 - 0xA4; slots[1] = p; fn_802864A0(p, (s32 *)lbl_803D1570, 8);
+    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, (s32 *)lbl_803D1550, 8);
     return arg0 - 0xAC;
 }
-#pragma opt_strength_reduction reset
+#pragma pop
 void fn_8025DE08(void) {
     extern void fn_8025A3F0();
     extern void fn_8025A8D0();
