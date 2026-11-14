@@ -6516,13 +6516,6 @@ void fn_80392D70(void *arg0, void **arg1) {
     M2C_FIELD(temp_r4, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 6);
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u32 MulU32_80392D90(u32 a, u32 b) {
-    return a * b;
-}
-#pragma pop
 #pragma dont_inline on
 #pragma opt_propagation on
 #pragma global_optimizer off
