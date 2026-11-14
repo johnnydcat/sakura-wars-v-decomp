@@ -2402,7 +2402,6 @@ f32 fn_802B7460(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
     return w;
 }
 
-#pragma opt_lifetimes off
 s32 fn_802B75C0(Obj802B42E0 *arg0, f32 *rectArg, const char **ppStr, s32 len) {
 #pragma cplusplus on
 extern const f32 lbl_80575240;
