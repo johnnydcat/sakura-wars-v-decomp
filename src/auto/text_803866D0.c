@@ -1879,6 +1879,8 @@ else fn_803885D4(p,buf,end);
 #pragma pop
 
 #pragma global_optimizer off
+#pragma push
+#pragma opt_common_subs off
 void fn_80388A78(void **arg0, s32 arg1, s32 arg2) {
 void fn_80388C98(void);
 s32 fn_80388CAC(s32);
@@ -1915,6 +1917,7 @@ arg2--; arg1+=0x30;
 }
 M2C_FIELD(lbl_8056E500,f32*,0x40)=scale;
 }
+#pragma pop
 #pragma global_optimizer reset
 
 void fn_80388B9C(s32 arg0) {
@@ -9542,7 +9545,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   bits = desc[1];
   M2C_FIELD(arg0, void **, 0xC) = arg2;
   M2C_FIELD(arg0, u32 *, 8) |= 0x8000;
-  M2C_FIELD(arg0, u8 *, 0x14) = bits;
+  M2C_FIELD(arg0, u8 *, 0x14) = desc[1];
   M2C_FIELD(arg0, u16 *, 0x16) = count;
   M2C_FIELD(arg0, void **, 0x10) = arg2 + (desc[3] >> 1);
   if (bits == 32)
@@ -12785,8 +12788,10 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  s32 *curves;
  f32 *values;
  struct { f32 v; } t;
- t.v=time;
+ f32 scl;
+ scl=scale;
  arg0=(f32*)dst;
+ t.v=time;
  bits=M2C_FIELD(arg1,u64*,0);
  curves=M2C_FIELD(arg1,s32**,8);
  values=M2C_FIELD(arg1,f32**,12);
@@ -12808,7 +12813,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t.v,scale);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t.v,scl);
  }
  curves++; values++;
  }
@@ -21073,7 +21078,7 @@ return out-arg1;
 }
 
 #pragma use_lmw_stmw on
-s32 fn_803AE7C4(s32 input0,s32 input1,u8 *input2) {
+s32 fn_803AE7C4(s32 arg0,s32 arg1,u8 *arg2) {
 s32 fn_803AE4B4(void *,void *);
 s32 fn_803AEB8C(void *,s32);
 void fn_803AEBE8(void *,u8 *,u32,s32);
@@ -21087,14 +21092,13 @@ extern u8 *lbl_8056FC10;
 u8 *out;
 s32 attrlen;
 u8 *sizepos,*endpos;
-u8 *arg2; s32 arg1,arg0;
-s32 tag,attrsize,len;
+s32 tag;
 u8 *attrs;
 s32 childsize,childlen;
 u8 *tail;
 s32 totalsize,totallen,shift,id,shift2;
 u8 *node,*p;
-arg0=input0;arg1=input1;arg2=input2;
+s32 attrsize,len;
 p=M2C_FIELD(arg2,u8**,8);
 if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
 p=M2C_FIELD(arg2,u8**,8);
