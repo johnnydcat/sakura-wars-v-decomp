@@ -2629,7 +2629,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
         WUD_DEBUGPrint((s32) (str + 0xbd0), data[0], data[1], data[2], data[3], data[4], data[5]);
         q = (u8 *) fn_802D1110(data);
         if(q == NULL) {
-            dev = lbl_804AACD8;
+            dev = base + 0x858;
             if(fn_8021864C(data, dev + 0x40, 6) == 0) q = dev;
         }
         if(q == NULL) goto reject5;
