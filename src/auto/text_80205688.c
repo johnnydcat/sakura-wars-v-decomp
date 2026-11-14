@@ -32,7 +32,7 @@ static inline Word *SetWordValue(Word *dst, Word src) {
 
 void *fn_80205688(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-    s32 fn_802057B0();
+    void fn_802057B0();
     M2C_UNK fn_8009518C(void *, void *);
     extern M2C_UNK lbl_8040A730[38];
     extern M2C_UNK lbl_8040A5E8[40];
@@ -83,7 +83,7 @@ void *fn_802056EC(u8 *arg0, s32 arg1) {
 }
 
 #pragma opt_common_subs off
-s32 fn_802057B0(void *arg0) {
+void fn_802057B0(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
     void *fn_803ACD98(void *, char *, s32, s32);
     s32 strlen(const char *);
@@ -149,7 +149,8 @@ s32 fn_802057B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xEC) = 0;
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
-    return M2C_FIELD(arg0, s32 *, 0x104) = 0;
+    M2C_FIELD(arg0, s32 *, 0x104) = 0;
+    return;
 }
 #pragma opt_common_subs reset
 
@@ -793,7 +794,7 @@ extern "C" void fn_80207050(void *arg0) {
     typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
     Variant v1, v2, v;
     void *p29, *p30;
-    s32 n, i28, i25, i27, i24, i26, i23, i31, value, count;
+    s32 n, i28, i25, i27, i24, i26, i31, value, count;
 void *a24p,*a28p,*a2cp,*a30p;
     s32 blocked,disallow;
     f32 fn_8009195C(void);s32 fn_80011CDC(s32);s32 fn_800160C8(void);
@@ -828,7 +829,7 @@ extern const f32 lbl_80574920;
     i28 = (n >= 6) ? M2C_FIELD(arg0, s32 *, 0x4C) : -1;
     if(p30 != NULL)i24=M2C_FIELD(p30,s32*,0x14);else i24=0;
     i27 = (n >= 4) ? M2C_FIELD(arg0, s32 *, 0x44) : 0;
-    i23 = (n >= 5) ? M2C_FIELD(arg0, s32 *, 0x48) : 0;
+    s32 option = (n >= 5) ? M2C_FIELD(arg0, s32 *, 0x48) : 0;
 
     fn_800A6B68(&v1, 2, 4);
     if (v1.type == 0) value = v1.value.i;
@@ -871,6 +872,7 @@ extern const f32 lbl_80574920;
 
     i31 = fn_80091B58() != 0 && !(M2C_FIELD(arg0, u32 *, 4) & 4);
 
+    const s32 i23 = option;
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case 0:
         M2C_FIELD(arg0, u32 *, 4) &= ~8;
@@ -938,7 +940,7 @@ a24p=&a24;
         M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x58) + 1;
         break;
     case 4:
-        if (i23 != 0 && ((s32(*)(u64))fn_80092B6C)(0x2000000) != 0) {
+        if (option != 0 && ((s32(*)(u64))fn_80092B6C)(0x2000000) != 0) {
             M2C_FIELD(arg0, s32 *, 0x110) = 1;
             goto finish;
         }
@@ -1029,7 +1031,7 @@ if(!blocked)goto menu30;
 fn_8000CD34(3,0,0);
 }
 checkFinish:
-if(i23&&((s32(*)(u64))fn_80092B6C)(0x2000000)){M2C_FIELD(arg0,s32*,0x110)=1;goto finish;}
+if(option&&((s32(*)(u64))fn_80092B6C)(0x2000000)){M2C_FIELD(arg0,s32*,0x110)=1;goto finish;}
 break;
 
 case 10:
@@ -1142,7 +1144,7 @@ break;
     default:
         break;
     }
-    (void) p29; (void) i28; (void) i24; (void) i27; (void) i23; (void) i26; (void) i31;
+    (void) p29; (void) i28; (void) i24; (void) i27; (void) option; (void) i26; (void) i31;
 }
 #pragma cplusplus reset
 
