@@ -141,9 +141,6 @@ static inline s32 WrapAngle801746AC(s32 d) {
 }
 typedef struct InitPair { s32 a, b; } InitPair;
 typedef struct InitOwner { u8 pad[0x7C0]; InitPair pairs[53]; } InitOwner;
-static inline void ClearInitPairs80168DAC(InitPair *p, InitPair *end) {
-for(;p<end;p++){p->a=0;p->b=0;}
-}
 #pragma function_align 4
 
 typedef struct YsasObj {
@@ -3425,7 +3422,7 @@ static inline void SndPlay(void *obj, s32 id, s32 ch) {
 }
 #pragma push
 #pragma optimization_level 1
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma opt_lifetimes off
 extern "C" void fn_801684B0(void *arg0) {
     extern void *lbl_805709A0;
@@ -3448,7 +3445,7 @@ extern "C" void fn_801684B0(void *arg0) {
         val = M2C_FIELD(arg0, u32 *, 0xB0);
         prev = M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42);
         fn_80362BB0(mgr);
-        M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = 0xFFFFULL & val;
+        M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = val & 0xFFFF;
     }
     if (M2C_FIELD(self, s32 *, 0xA4) & 4) {
         M2C_FIELD(self, s32 *, 0xA4) &= ~4;
@@ -3462,7 +3459,7 @@ extern "C" void fn_801684B0(void *arg0) {
     if (M2C_FIELD(self, s32 *, 0xA4) & 2) {
         mgr2 = lbl_805709A0;
         fn_80362BB0(mgr2);
-        M2C_FIELD(M2C_FIELD(mgr2, void **, 0x120), u16 *, 0x42) = 0xFFFFULL & prev;
+        M2C_FIELD(M2C_FIELD(mgr2, void **, 0x120), u16 *, 0x42) = prev & 0xFFFF;
     }
 }
 #pragma pop
