@@ -19,13 +19,13 @@ typedef struct Heap801D406C {
 extern Heap801D406C lbl_8044B838;
 extern Vec3 lbl_803C9750;
 
-extern Entry801D406C lbl_80407678[6];
-extern u8 lbl_804076F0[0x4C];
-extern Vec3 lbl_8040773C;
-extern Vec3 lbl_80407748;
-extern Vec3 lbl_80407754;
-extern Vec3 lbl_80407760;
-extern Vec3 lbl_8040776C;
+Entry801D406C lbl_80407678[6] = { { { 1 } } };
+u8 lbl_804076F0[0x4C] = { 1 };
+Vec3 lbl_8040773C = { 1, 1, 1 };
+Vec3 lbl_80407748 = { 1, 1, 1 };
+Vec3 lbl_80407754 = { 1, 1, 1 };
+Vec3 lbl_80407760 = { 1, 1, 1 };
+Vec3 lbl_8040776C = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_801D406C(void) {
