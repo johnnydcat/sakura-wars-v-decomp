@@ -16308,7 +16308,6 @@ void fn_803A5854(void *arg0) {
 }
 
 #pragma peephole off
-#pragma scheduling 7400
 f32 fn_803A58AC(s32 arg0, s32 arg1) {
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
@@ -16323,7 +16322,6 @@ f32 fn_803A58AC(s32 arg0, s32 arg1) {
     }
     return var_f1;
 }
-#pragma scheduling reset
 #pragma peephole reset
 M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039EBFC();
