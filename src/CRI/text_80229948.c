@@ -34971,10 +34971,6 @@ static inline s32 IsChannelFree_80278088(void *arg0, s32 kind) {
     return v == 0;
 }
 
-static inline void SetDefaultRate_80276340(s32 *rate) {
-    *rate = 44100;
-}
-
 #pragma push
 #pragma optimization_level 1
 s32 fn_80276340(void *arg0) {
