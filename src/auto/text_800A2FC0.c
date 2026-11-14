@@ -4311,6 +4311,7 @@ s32 fn_800A9A44(void) {
 typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
 #pragma push
+#pragma optimization_level 3
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
@@ -10420,8 +10421,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -33068,6 +33069,7 @@ void fn_800E6F10(void *arg0) {
     typedef struct { s16 a; s16 b; s16 c; s8 snd; s8 d; } Ent;
     s32 obj121;
     s32 obj120;
+    s32 off;
     const u8 *rows;
     s32 sp24, sp20, sp1C, sp18;
     f32 sp14, sp10;
@@ -33075,7 +33077,6 @@ void fn_800E6F10(void *arg0) {
     s32 v;
     s32 w;
     s32 snd;
-    s32 off;
 
     obj121 = fn_80095D1C(0x121);
     obj120 = fn_80095D1C(0x120);
