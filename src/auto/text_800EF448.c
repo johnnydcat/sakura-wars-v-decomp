@@ -1739,6 +1739,7 @@ void *fn_800F0C64(void *arg0) {
 #pragma push
 #pragma cats on
 #pragma cplusplus on
+#pragma peephole off
 extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
@@ -31141,6 +31142,9 @@ void *fn_80128778(void *arg0) {
         {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
         {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
     };
+    /* Rows 13 and later, and the whole of tbl2 and tbl3, are still zeros here:
+       read_data only shows the first 512 bytes of this pooled table, so the
+       rest of the original rows are not transcribed yet. */
     static const ActorPreset tbl1[57] = {
         {1000, 0, 0.0f, 790.0f, 130.0f, 0, 0},
         {1002, 0, -450.0f, 480.0f, 400.0f, 0, 0},
