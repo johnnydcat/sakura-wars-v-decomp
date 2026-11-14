@@ -38531,6 +38531,7 @@ return 0;
 
 #pragma push
 #pragma optimization_level 3
+#pragma peephole off
 s32 fn_8027DA1C(void *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3) {
 s32 fn_80272BE8(M2C_UNK,M2C_UNK);
 u8 *p;
