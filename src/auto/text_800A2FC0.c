@@ -12833,6 +12833,7 @@ typedef struct BBD30StateView {
  u8 pad74[0x10]; s32 row; s32 column;
 } BBD30StateView;
 #pragma push
+#pragma opt_common_subs off
 void fn_800BBD30(s32 arg0) {
     typedef struct ElemBBD30 {
         u8 *unk0;
