@@ -2581,7 +2581,7 @@ void fn_8035FE0C(void) {
 }
 
 s32 fn_8035FE1C(void *arg0, s32 arg1) {
-    M2C_UNK fn_80362D40(s32, s32);
+    M2C_UNK fn_80362D40();
     M2C_UNK fn_8039290C(void *, s32);
     void *temp_r31;
 
