@@ -5472,7 +5472,7 @@ s32 fn_8039099C(void *arg0, void *const *arg1, void *arg2, f32 t) {
 }
 
 s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    M2C_UNK fn_8039E5C8();
     f32 out[4];
     f32 limitX;
     f32 limitY;
