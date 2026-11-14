@@ -2548,18 +2548,12 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     void fn_80340F00();
     s32 fn_802C2E40(s32, void (*)(void));
     void fn_802C7410(s32);
-    struct KpadAll { u8 work[0x15E0]; u8 pad30[0x30]; f64 d1[4]; f64 d2[4]; };
-    struct KpadAll *g;
     u8 *p;
-    f64 *d1;
-    f64 *d2;
-    f64 v;
     u32 off;
     u32 i;
     void (*cb)(s32, s32);
 
-    g = (struct KpadAll *)lbl_804E8200;
-    p = g->work + arg0 * 0x578;
+    p = lbl_804E8200 + arg0 * 0x578;
     if (arg1 == 0) {
         M2C_FIELD(p, u32 *, 0x570) = 0;
         M2C_FIELD(p, u8 *, 0x574) = 1;
@@ -2569,9 +2563,6 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         M2C_FIELD(p, u8 *, 0x557) = 0;
         M2C_FIELD(p, u8 *, 0x559) = 0;
         if (arg0 == 3) {
-            d1 = g->d1;
-            d2 = g->d2;
-            v = lbl_805754E0;
             lbl_8057067E = 0;
             lbl_8057067D = 0;
             lbl_8057067C = 0;
@@ -2579,8 +2570,8 @@ void fn_80340C20(s32 arg0, s32 arg1) {
             lbl_80570678 = 0;
             lbl_8057067B = 0;
             for (i = 0; i < 4; i++) {
-                d1[i] = v;
-                d2[i] = v;
+                lbl_804E9810[i] = lbl_805754E0;
+                lbl_804E9830[i] = lbl_805754E0;
             }
         }
     } else {
