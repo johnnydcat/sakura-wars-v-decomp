@@ -822,7 +822,13 @@ static inline f64 CriIntToDouble8026B944(s32 value, f64 two52) {
     number.words[1] = (u32)value ^ 0x80000000;
     return number.d - two52;
 }
-static inline s32 CriFloorCoefficient(f64 x, f64 two52) { if (CriIntToDouble8026B944((s32)x, two52) > x) return (s32)x-1; return (s32)x; }
+static inline s32 CriFloorCoefficient(f64 x, f64 two52) {
+    CriIntFloat80231BE4 number;
+    number.words[0] = 0x43300000;
+    number.words[1] = (u32)(s32)x ^ 0x80000000;
+    if (number.d - two52 > x) return (s32)x-1;
+    return (s32)x;
+}
 static inline s32 CriFloorPlain8026B944(f64 x) { if ((f64)(s32)x > x) return (s32)x-1; return (s32)x; }
 #pragma pop
 #pragma push
@@ -15954,10 +15960,7 @@ void fn_8035DAE0(s32,s32);
 #pragma use_lmw_stmw on
 #pragma scheduling reset
 #pragma use_lmw_stmw on
-#pragma push
-#pragma opt_propagation off
-#pragma opt_loop_invariants off
-#pragma scheduling 750
+#pragma opt_propagation on
 void fn_80248E40(void *arg0, s32 arg1) {
  u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
@@ -15982,7 +15985,6 @@ void fn_80248E40(void *arg0, s32 arg1) {
  }
  }
 }
-#pragma pop
 #pragma scheduling reset
 #pragma use_lmw_stmw reset
 #pragma scheduling reset
@@ -30654,22 +30656,24 @@ for(i=0;i<8;i++) { for(j=0;j<8;j++) { sum=lbl_803D1640[0]; for(k=0;k<8;k++) sum+
 
 #pragma dont_inline off
 void fn_8026B7B4(void) {
- s32 fn_8026C168(void); void fn_8026B944(void);
- f64 scale2,bias,scale1,row,product;
+ s32 fn_8026C168(void);
+ void fn_8026B944(void);
+ f64 scale2,two52,bias,scale1,row,product;
  s32 i,j;
  CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
  const f64 *c=lbl_803D1648;
- f64 *products; s16 *scaled1,*scaled2;
+ f64 *products;
+ s16 *scaled1,*scaled2;
  t->handle=fn_8026C168();
  products=&t->products[0][0];scaled1=&t->scaled1[0][0];scaled2=&t->scaled2[0][0];
- scale1=c[11];bias=c[10];scale2=c[12];
+ scale1=c[11];bias=c[10];two52=c[13];scale2=c[12];
  for(i=0;i<8;i++) {
  row=c[i];
  for(j=0;j<8;j++) {
  product=row*c[j];
  products[i*8+j]=product;
- scaled1[i*8+j]=((f64)(s32)(scale1*product+bias) > scale1*product+bias ? (s32)(scale1*product+bias)-1 : (s32)(scale1*product+bias));
- scaled2[i*8+j]=((f64)(s32)(scale2*product+bias) > scale2*product+bias ? (s32)(scale2*product+bias)-1 : (s32)(scale2*product+bias));
+ scaled1[i*8+j]=CriFloorCoefficient(scale1*product+bias,two52);
+ scaled2[i*8+j]=CriFloorCoefficient(scale2*product+bias,two52);
  }
  }
  fn_8026B944();
