@@ -694,11 +694,6 @@ static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }
 
-static inline u16 SwapU16Tmp(u16 v) {
-    u16 r = __lhbrx(&v, 0);
-    return r;
-}
-
 static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
@@ -3118,8 +3113,9 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
             a = p[1];
-            a = SwapU16(a);
-            b = SwapU16(p[0]);
+            a = SwapU16Tmp(a);
+            b = p[0];
+            b = SwapU16Tmp(b);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
