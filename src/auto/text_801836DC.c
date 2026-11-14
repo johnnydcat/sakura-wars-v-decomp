@@ -30515,8 +30515,6 @@ typedef struct {
     u32 lo : 4;
 } Bits;
 #pragma cplusplus on
-#pragma push
-#pragma scheduling 601
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
@@ -30541,8 +30539,6 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     }
     return var_r3;
 }
-#pragma scheduling reset
-#pragma pop
 #pragma cplusplus reset
 
 
