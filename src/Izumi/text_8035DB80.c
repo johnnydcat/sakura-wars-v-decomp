@@ -1380,7 +1380,6 @@ static inline void SetMode8035E150(u32 bits, u32 mode) {
 #pragma push
 #pragma dont_inline on
 #pragma opt_common_subs off
-#pragma dont_inline off
 void fn_8035E150(void *arg0) {
     extern const s32 lbl_803D8758[];
     extern const s32 lbl_803D8768[];
