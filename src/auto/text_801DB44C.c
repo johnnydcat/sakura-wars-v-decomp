@@ -4,12 +4,19 @@
 #pragma global_optimizer off
 #pragma opt_propagation off
 static inline void InitRangeDB44C(void *obj, s32 *entry) {
-    s32 start, count;
+    s32 zero, start, count;
+    s32 i;
+    zero=0;
     count = entry[4];
     start = entry[3];
     M2C_FIELD(obj,s32*,0x1C) = start + count;
     M2C_FIELD(obj,s32*,0x18) = start;
     M2C_FIELD(obj,s32*,0x54) = (count > 0 ? 0x80000000 : 0) | entry[7];
+    M2C_FIELD(obj,f32*,0x60)=0.0f;
+    M2C_FIELD(obj,s32*,0x58)=1;
+    M2C_FIELD(obj,s32*,0x28)=zero;
+    M2C_FIELD(obj,s32*,0x5C)=zero;
+    for(i=0;i<10;++i) M2C_FIELD(obj,s32*,0x2c+i*4)=zero;
 }
 #pragma pop
 
