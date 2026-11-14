@@ -33,12 +33,12 @@ static inline void FadeCtor80294480(Fade80294480 *p) {
 }
 #pragma cplusplus on
 struct Big80293760 {
-  u8 pad0[0x64];
-  FadeInit80294480 fades1[2];
-  FadeInit80294480 fade84;
-  FadeInit80294480 fades2[2];
+  u8 pad0[0x54];
+  FadeInit80294480 fades1[3];
+  FadeInit80294480 fades2[3];
+  void init();
 };
-inline void *operator new(unsigned long, Big80293760 &p) { return &p; }
+inline void Big80293760::init() { new (this) Big80293760; }
 #pragma cplusplus reset
 static inline f32 ClampFade80293C80(f32 v) {
 extern const f32 lbl_80574FB0,lbl_80574FB4;
