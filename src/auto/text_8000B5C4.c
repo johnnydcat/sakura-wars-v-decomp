@@ -7968,8 +7968,7 @@ s32 fn_800169EC(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x48) - 0xD) == 0;
 }
 
-#pragma opt_store_scheduling off
-#pragma ANSI_alias on
+#pragma opt_store_scheduling on
 #pragma cplusplus on
 extern "C" void fn_80016A00(void *arg0) {
     extern void *lbl_8043B948[4];
