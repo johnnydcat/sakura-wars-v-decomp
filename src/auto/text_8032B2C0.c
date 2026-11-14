@@ -137,7 +137,8 @@ extern "C" void fn_8032B4C0(Base8032B2C0 *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma push
+#pragma opt_propagation off
+#pragma opt_common_subs on
 extern "C" void fn_8032B510(void *arg0, s32 arg1) {
  f32 zero[2]; f32 size[2]; Color8032B2C0 copy, color;
  u32 n; void *p; u32 flags; u8 *dst; bool equal;
@@ -164,7 +165,8 @@ extern "C" void fn_8032B510(void *arg0, s32 arg1) {
  }
  }
 }
-#pragma pop
+#pragma opt_common_subs on
+#pragma opt_propagation on
 #pragma cplusplus off
 void fn_8032B680(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = M2C_FIELD((arg1 + (arg2 * 4)), s32 *, 0xD4);
