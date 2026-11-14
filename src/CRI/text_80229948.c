@@ -1314,7 +1314,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  extern SavedState lbl_80489F58;
+  SavedState lbl_80489F58;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
