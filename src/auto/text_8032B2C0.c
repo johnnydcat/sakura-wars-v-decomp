@@ -139,7 +139,6 @@ extern "C" void fn_8032B4C0(Base8032B2C0 *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
 extern "C" void fn_8032B510(void *arg0, s32 arg1) {
  f32 zero[2]; f32 size[2]; Color8032B2C0 copy, color;
  u32 n; void *p; u32 flags; u8 *dst; u8 equal; u8 yes;
