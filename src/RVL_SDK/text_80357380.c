@@ -2676,22 +2676,6 @@ void fn_803579E0(void) {
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 SCReadCount(u8 *src, u8 *end, u32 *value) {
-    u32 high;
-    s32 valid;
-    if (src + 2 > end) {
-        valid = 0;
-    } else {
-        high = src[0];
-        valid = 1;
-        *value = (high << 8) | src[1];
-    }
-    return valid;
-}
-#pragma pop
-#pragma push
 #pragma opt_propagation off
 s32 fn_803579F0(u8 *arg0, u32 arg1) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
