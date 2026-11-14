@@ -45,6 +45,7 @@ public:
     TrackVolume mTrackVolume[8];
 };
 }}}
+nw4r::snd::detail::StrmSound gProbeStrmSound(0, 0, 0);
 #pragma cplusplus reset
 #pragma cplusplus on
 struct SoundCommandB730 { virtual s32 slot0(); virtual s32 slot1(); virtual s32 slot2(); };
