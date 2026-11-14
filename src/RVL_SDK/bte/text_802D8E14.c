@@ -1544,6 +1544,7 @@ void fn_802DA750(void) {
   fn_802D92C0((s32)p);
  }
 }
+#pragma scheduling reset
 #pragma global_optimizer reset
 void fn_802DA830(s16 arg0){
  s16 *fn_802D5A20(s32);
