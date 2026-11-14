@@ -4615,13 +4615,6 @@ void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void fn_800F5CFC_setFlag(void *item) {
-    M2C_FIELD(item, u32 *, 0xB0) |= 1;
-}
-#pragma pop
-#pragma push
 #pragma opt_lifetimes off
 void fn_800F5CFC(void *arg0) {
     extern s32 lbl_8056FFBC;
