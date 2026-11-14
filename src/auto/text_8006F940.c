@@ -58,16 +58,6 @@ typedef struct VObject {
     VTable *vtable;
 } VObject;
 
-#pragma push
-#pragma dont_inline off
-static inline s16 SwapShort6FFBC(s16 value) {
-    return (s16)__lhbrx(&value, 0);
-}
-static inline u32 SwapWord6FFBC(u32 value) {
-    return __lwbrx(&value, 0);
-}
-#pragma pop
-
 #pragma dont_inline on
 void *fn_8006F940(void *arg0, void *arg1, s32 arg2) {
     void fn_80093C3C(void *, void *, s32);
@@ -299,11 +289,12 @@ extern "C" void fn_8006FFBC(void *arg0) {
     s16 t16a;
     s16 t16b;
     u32 *hdr;
-    u8 *sec;
     u8 *chunk;
     s32 count;
     s32 hsize;
+    u8 *ent;
     s32 i;
+    u8 *sec;
     s16 x;
     s16 y;
     u32 flags;
@@ -311,9 +302,6 @@ extern "C" void fn_8006FFBC(void *arg0) {
     Obj *o;
     void *p;
     u8 *e;
-    u8 *ent;
-    u32 *pa;
-    u32 *pb;
     s16 *py;
     s16 *px;
 
@@ -375,11 +363,10 @@ extern "C" void fn_8006FFBC(void *arg0) {
         off = hdr[2];
         off = (off >> 24) | ((off >> 8) & 0xFF00) | ((off << 24) | ((off << 8) & 0xFF0000));
         sec = (u8 *)hdr + off;
-        pa=&t32a; pb=&t32b;
         t32a = M2C_FIELD(sec, u32 *, 0);
-        count = __lwbrx(pa, 0);
+        count = __lwbrx(&t32a, 0);
         t32b = M2C_FIELD(sec, u32 *, 4);
-        hsize = __lwbrx(pb, 0);
+        hsize = __lwbrx(&t32b, 0);
         px=&t16a; py=&t16b;
         ent = sec;
         chunk = sec + hsize;
