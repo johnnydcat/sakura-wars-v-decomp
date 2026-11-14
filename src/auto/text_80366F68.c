@@ -11724,7 +11724,6 @@ state3:M2C_FIELD(arg0,s32*,0x38)++;{ int i; for(i=0;i<3;i++) ((s32*)&cmd4)[i]=((
 #pragma opt_lifetimes off
 #pragma global_optimizer off
 #pragma peephole off
-#pragma opt_store_scheduling off
 extern "C" s32 fn_8037B8E0(void *arg0) {
  extern Cmd12 lbl_80439428[];
  extern u8 lbl_803DA160[];
@@ -11733,10 +11732,10 @@ extern "C" s32 fn_8037B8E0(void *arg0) {
  s32 fn_8037D2CC(s32,s32,s32);
  void fn_8037D0E8(s32,s32);
  s32 fn_8037A984(void*,void*,s32,s32,s32,s32);
- struct { u8 *p; } base;
  Cmd12 a,b,c,d;
  struct { Cmd12 *p; } src;
  s32 t2,t1,t0;
+ struct { u8 *p; } base;
  struct { s32 value; } state;
  base.p=(u8 *)&lbl_80439428;
  state.value=M2C_FIELD(arg0,s32 *,0x38);
