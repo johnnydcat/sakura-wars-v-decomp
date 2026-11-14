@@ -4319,8 +4319,8 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 sum;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
-    for (i = 0; i < entry->count; i++) {
-        sum += M2C_FIELD(entry->items + i, s32 *, 0);
+    for (i = 0; entry->count > i; i++) {
+        sum += entry->items[i].value;
     }
     return sum;
 }
@@ -10418,8 +10418,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -12865,8 +12865,8 @@ void fn_800BBD30(s32 arg0) {
         { struct {s32 v;} width;
         s32 height;
         width.v=state->totalWidth;
-        width.v -= elem->unk12;
         height=state->totalHeight;
+        width.v -= elem->unk12;
         state->totalWidth = width.v;
         state->totalHeight = height-elem->unk14; }
         first = array[0].unk0;
@@ -31975,13 +31975,13 @@ s32 col;
 void *file,*p;
 u32 flags,raw;
 s32 id,type,slot,size;
+void *data=NULL,*rs=NULL,*map=NULL;
 if(M2C_FIELD(arg0,u32*,4)&0x8000) return;
 file=M2C_FIELD(arg0,void**,0xc0);
 flags=M2C_FIELD(file,u32*,4);
 if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
 {
-void *data,*rs,*map;
 data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
