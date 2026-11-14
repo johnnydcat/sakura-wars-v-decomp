@@ -729,6 +729,18 @@ static inline u64 SwapU64Local(u64 v) {
     return r.q;
 }
 
+static inline u64 SwapU64LocalA(u64 v) {
+    union { u64 q; u32 w[2]; } r;
+    u32 a, b;
+    u32 *pa = &a;
+    u32 *pb = &b;
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(pa, 0);
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(pb, 0);
+    return r.q;
+}
+
 static inline u64 SwapU64Ptrs(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -4201,14 +4213,19 @@ void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
  if(t>lbl_8057595C) t=lbl_8057595C; else if(t<lbl_80575958) t=lbl_80575958;
  s=lbl_8057595C-t;
  for(;count>0;count--,out+=12,a+=12,b+=12) {
- f32 bx=b[4], by=b[5], bz=b[6], bw=b[7];
- f32 ax=a[4], ay=a[5], az=a[6], aw=a[7];
- f32 x=a[0]*s+b[0]*t, y=a[1]*s+b[1]*t, z=b[2]*t;
- out[0]=x; out[1]=y; out[2]=a[2]*s+z;
+ f32 bx=b[4], by=b[5];
+ f32 ax=a[4], ay=a[5];
+ Vec8039318C pos;
+ f32 x,y,z;
+ pos.x=a[0]*s+b[0]*t; pos.y=a[1]*s+b[1]*t; pos.z=a[2]*s+b[2]*t;
+ out[0]=pos.x;
+ { f32 bz=b[6], bw=b[7], az=a[6], aw=a[7];
+ out[1]=pos.y; out[2]=pos.z;
  if(ax*bx+ay*by+az*bz+aw*bw>lbl_80575958) {
  out[4]=ax*s+bx*t; out[5]=ay*s+by*t; out[6]=az*s+bz*t; out[7]=aw*s+bw*t;
  } else {
  out[4]=ax*s-bx*t; out[5]=ay*s-by*t; out[6]=az*s-bz*t; out[7]=aw*s-bw*t;
+ }
  }
  x=a[8]*s+b[8]*t; y=a[9]*s+b[9]*t; z=a[10]*s+b[10]*t;
  out[8]=x;out[9]=y;out[10]=z;
@@ -7831,7 +7848,11 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             y = M2C_FIELD(data,f32 *,4);
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
             p = M2C_FIELD(data,u64 **,8);
-            if (p) *p = SwapU64Local(*p);
+            if (p) {
+                union { u32 w[2]; u64 q; } value;
+                value.q = *(volatile u64 *)p;
+                *p = SwapU64Local(value.q);
+            }
             arg0[0] = (u32)data;
             arg0[1] = (u32)arg1;
             return 1;
@@ -8038,7 +8059,6 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma dont_inline on
 #pragma opt_loop_invariants off
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
-#pragma global_optimizer off
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
@@ -8065,7 +8085,6 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noDst;
     s32 noOp;
     const BlendTbl *tbl;
-    const s32 *pt;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -8117,24 +8136,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            pt = tbl->dst;
-            v = pt[(flags >> 13) & 3];
+            v = tbl->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            pt = tbl->src;
-            v = pt[(flags >> 16) & 0xF];
+            v = tbl->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            pt = tbl->op;
-            v = pt[(flags >> 21) & 3];
+            v = tbl->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -8202,7 +8218,6 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #undef MULC
         fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
-#pragma global_optimizer reset
 }
 #pragma opt_loop_invariants reset
 
@@ -12757,11 +12772,17 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
- f32 *arg0=(f32*)dst;
- u64 bits=M2C_FIELD(arg1,u64*,0);
- s32 *curves=M2C_FIELD(arg1,s32**,8);
- f32 *values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&time);
+ f32 *arg0;
+ u64 bits;
+ s32 *curves;
+ f32 *values;
+ f32 t;
+ *(volatile f32 *)&t=time;
+ arg0=(f32*)dst;
+ bits=M2C_FIELD(arg1,u64*,0);
+ curves=M2C_FIELD(arg1,s32**,8);
+ values=M2C_FIELD(arg1,f32**,12);
+ fn_8039ADDC(&index,&t);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12779,7 +12800,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,scale);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,scale);
  }
  curves++; values++;
  }
@@ -15471,7 +15492,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma peephole off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
-    s32 b, a, c, d, e, f, g, h;
+    s32 b, a, c, d, f, e, g, h;
     s32 x;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
