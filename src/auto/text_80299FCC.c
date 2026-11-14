@@ -1922,8 +1922,8 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
- struct { CallbackNode *v; } node;
  struct { GroupLink *p; } link;
+ struct { CallbackNode *v; } node;
  CallbackGroup *group;
  if(arg0!=0) {
  if(arg0->handle!=0) {
@@ -3278,7 +3278,6 @@ return (s32)arg0;
 #pragma cplusplus reset
 }
 #pragma scheduling reset
-#pragma opt_propagation off
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma opt_common_subs off
