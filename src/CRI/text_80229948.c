@@ -20533,7 +20533,6 @@ static inline s32 SetRenderConfig(s32 value, u8 *p) {
 }
 
 #pragma push
-#pragma global_optimizer off
 s32 fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
     extern f32 lbl_803CFFAC[];
