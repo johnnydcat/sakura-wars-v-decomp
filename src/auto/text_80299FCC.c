@@ -1917,9 +1917,8 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
- struct IterNode { CallbackNode *value; } node;
+ struct { CallbackNode *v; } node;
  struct { GroupLink *p; } link;
- CallbackNode *prev;
  CallbackGroup *group;
  if(arg0!=0) {
  if(arg0->handle!=0) {
@@ -1928,11 +1927,9 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
    while(arg0->count!=0) {
     group=link.p->next;
     if(group!=0) {
-     node.value=&group->head;
-     while(node.value!=group->head.prev) {
-      prev=node.value->next;
-      node=*(struct IterNode*)&prev;
-      if(node.value!=0 && node.value->func!=0) node.value->func(node.value->arg0,node.value->arg1,node.value->arg2);
+     for(node.v=&group->head;node.v!=group->head.prev;) {
+      node.v=node.v->next;
+      if(node.v!=0 && node.v->func!=0) node.v->func(node.v->arg0,node.v->arg1,node.v->arg2);
      }
      if(&group->count!=0)fn_802B1800(&group->count,0);
     }
@@ -3277,15 +3274,6 @@ return (s32)arg0;
 #pragma cplusplus reset
 }
 #pragma scheduling reset
-#pragma push
-#pragma always_inline on
-static inline void ZeroWords8029F6A0(u32 *p, u32 v) {
-    s32 i;
-    for (i = 0; i < 16; i++) {
-        p[i] = v;
-    }
-}
-#pragma pop
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma opt_common_subs off
