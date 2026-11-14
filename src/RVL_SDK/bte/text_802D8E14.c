@@ -333,11 +333,6 @@ static inline u8 BtaCloseInl802EEDDC(u32 arg0) {
  if(p[10]!=1)return 4;
  p[12]=1;return fn_802EF1FC(arg0);
 }
-static inline u8 *BteArmTimer802EEDDC(u8 *p) {
- u8 *t = p + 0x1C;
- p[12] = 1;
- return t;
-}
 static inline u8 *BtmFindConnection802DFC58(void *address) {
  extern u8 lbl_804D8ED8[];
  s32 fn_8021864C(void*,void*,s32);
@@ -13921,9 +13916,9 @@ s32 fn_802F83CC(void *arg0) {
  s32 flags=0;
  void *p;
  s32 remaining;
- u16 len;
- struct {u8 v;} channel;
  struct {s32 v;} connection;
+ struct {u8 v;} channel;
+ u16 len;
  if(M2C_FIELD(arg0,s32 *,0x28)) {
  while(!M2C_FIELD(arg0,u8 *,0x24) && M2C_FIELD(arg0,u8 **,0x6C) && M2C_FIELD(arg0,u8 **,0x6C)[0x71]) {
  p=fn_802D6360((u8 *)arg0+0x18);
