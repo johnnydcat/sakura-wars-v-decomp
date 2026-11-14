@@ -11698,7 +11698,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -26665,7 +26665,7 @@ fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
 void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
-extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
+extern void *lbl_80473A20[8]; extern void *lbl_80473A00[8];
 s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr2,ptr3;
 struct {s32 value;} address;
 struct Coord {u32 value;} ycoord;
@@ -26685,7 +26685,6 @@ address.value=arg2[0]+(hx>>2);
 table=(u8 *)lbl_80473A20+tableoff+((ycoord.value*8)&8);
 stride0=M2C_FIELD(arg3,s16 *,12); stride1=M2C_FIELD(arg3,s16 *,14);
 f=*(void (**)(void *))(((hx*2)&4)+((u8 *)lbl_80473A00+tableoff+((hy*4)&8)));
-dy=x&1;
 offy=(hy>>2)*stride0;
 g=*(void (**)(void *))(((x*4)&4)+(u8 *)table);
 M2C_FIELD(sub,s32 *,0x20)=stride0;
@@ -26694,7 +26693,7 @@ chromaY=((s32)ycoord.value>>1)*stride1;
 M2C_FIELD(sub,s32 *,0x18)=arg1;
 off0=offy+address.value;
 off1=chromaY+offx;
-dy &= mode;
+dy=x&1; dy &= mode;
 address.value=M2C_FIELD(arg3,s32 *,0)+off0;
 M2C_FIELD(sub,s32 *,0x24)=address.value;
 M2C_FIELD(sub,s32 *,0x28)=address.value+(stride0+dx);
