@@ -1879,8 +1879,6 @@ else fn_803885D4(p,buf,end);
 #pragma pop
 
 #pragma global_optimizer off
-#pragma push
-#pragma opt_common_subs off
 void fn_80388A78(void **arg0, s32 arg1, s32 arg2) {
 void fn_80388C98(void);
 s32 fn_80388CAC(s32);
@@ -1917,7 +1915,6 @@ arg2--; arg1+=0x30;
 }
 M2C_FIELD(lbl_8056E500,f32*,0x40)=scale;
 }
-#pragma pop
 #pragma global_optimizer reset
 
 void fn_80388B9C(s32 arg0) {
