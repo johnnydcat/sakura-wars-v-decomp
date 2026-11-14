@@ -2365,15 +2365,13 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
     return fn_802AFB70(e.a, e.b, s);
 }
 #pragma dont_inline reset
-#pragma scheduling off
-void fn_802AFCB0(void **arg0, void *arg1) {
-    s32 off = ((s32 *) arg1)[4];
+#pragma scheduling on
+void fn_802AFCB0(void ** __restrict arg0, void * __restrict arg1) {
     *arg0 = NULL;
-    if (off + (u32) arg1 != 0) {
-        *arg0 = (char *) (off + (u32) arg1) + 8;
+    if (((u32 *) arg1)[4] + (u32) arg1 != 0) {
+        *arg0 = (char *) (((u32 *) arg1)[4] + (u32) arg1) + 8;
     }
 }
-#pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
