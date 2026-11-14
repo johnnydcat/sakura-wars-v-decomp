@@ -15219,6 +15219,8 @@ void fn_80247580(void) {
 #pragma push
 #pragma optimization_level 2
 #pragma peephole on
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 #pragma opt_common_subs on
 void fn_80247584(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
