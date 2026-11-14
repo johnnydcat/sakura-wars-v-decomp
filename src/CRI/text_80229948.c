@@ -8407,6 +8407,7 @@ return arg1;
 }
 #pragma opt_strength_reduction reset
 #pragma push
+#pragma opt_lifetimes off
 s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10) {
     extern const s32 lbl_803CC5B8[];
     s32 hist1, hist2, hist4;
@@ -34099,7 +34100,7 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     s32 mark2;
     s32 n;
     s32 obj;
-    s32 a, b, c;
+    s32 b, a, c;
 
     *arg4 = 0;
     if (arg1 != 2) {
