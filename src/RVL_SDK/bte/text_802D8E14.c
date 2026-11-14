@@ -11875,7 +11875,7 @@ fn_802F541C(p);
 return 1;
 }
 #pragma push
-#pragma scheduling 601
+#pragma scheduling 7450
 #pragma opt_strength_reduction off
 void fn_802F3518(void *arg0, s32 arg1, u8 arg2) {
 void *memcpy(void *,const void *,u32); u8 *fn_802F551C(void*); void fn_802F1CB0(void*,u32,void*); void fn_802D8780(void*,const void*);
