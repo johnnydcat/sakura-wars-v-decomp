@@ -93,7 +93,6 @@ typedef struct Table801FCCDC {
 extern "C" s32 fn_801FC2E4(void *, s32);
 #pragma global_optimizer reset
 #pragma scheduling reset
-#pragma peephole off
 extern "C" void *fn_801FB044(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 void fn_800177E8(void *);
 void fn_800179FC(void *, const char *, ...);
