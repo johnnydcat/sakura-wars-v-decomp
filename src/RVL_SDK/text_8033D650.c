@@ -1105,13 +1105,6 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(p, f32 *, 0xB4) = farg1;
 }
 
-#pragma push
-#pragma always_inline on
-static inline void ClearEntryTags690(s8 *p, s8 *end) {
-    do { p[8] = -1; p -= 12; } while (p >= end);
-}
-#pragma pop
-#pragma opt_propagation off
 void fn_8033D690(void *arg0) {
     f32 scale, inv;
     f32 zero,hi,lo,one,minus;
