@@ -37960,6 +37960,8 @@ void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2) {
 }
 #pragma pop
 void fn_802799C8_placeholder_unused(void);
+#pragma push
+#pragma opt_propagation off
 s32 fn_80279D34(void) {
     s32 count = s_savedInfo[7];
     s32 *p;
