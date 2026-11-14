@@ -27,12 +27,7 @@ static Vec3i lbl_803E9338 = { 1, 1, 1 };
 static Vec3i lbl_803E9344 = { 1, 1, 1 };
 static Vec3i lbl_803E9350 = { 1, 1, 1 };
 
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma scheduling on
-#pragma opt_lifetimes on
-#pragma use_lmw_stmw off
+#pragma opt_propagation off
 void fn_80083BC4(void) {
     extern const Vec3i lbl_803C9750;
     lbl_803E9250.entries[0].v = lbl_803E9338;
