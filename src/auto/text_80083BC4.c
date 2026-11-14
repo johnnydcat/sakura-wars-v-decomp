@@ -35,6 +35,4 @@ void fn_80083BC4(void) {
     lbl_803E9250.entries[2].v = lbl_803E9350;
     lbl_803E9250.entries[3].v = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
-#pragma opt_lifetimes reset
-#pragma scheduling reset
+#pragma opt_propagation reset
