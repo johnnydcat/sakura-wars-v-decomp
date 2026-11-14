@@ -15915,6 +15915,7 @@ void fn_8035DAE0(s32,s32);
 #pragma scheduling reset
 #pragma use_lmw_stmw on
 #pragma opt_propagation on
+#pragma scheduling 750
 void fn_80248E40(void *arg0, s32 arg1) {
  u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
