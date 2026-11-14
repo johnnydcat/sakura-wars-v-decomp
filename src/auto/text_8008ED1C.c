@@ -14,7 +14,6 @@ typedef struct {
 typedef struct {
     Entry8008ED1C entries[7];
     u8 pad[0x7C];
-    Vec3f src[6];
 } Table8008ED1C;
 
 static inline void Entry_setVec(Entry8008ED1C *e, const Vec3f *v) {
