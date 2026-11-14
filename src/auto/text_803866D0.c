@@ -6657,7 +6657,7 @@ s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     typedef struct { f32 x, y, z; u32 c; } V;
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    M2C_UNK fn_8039E5C8();
     s32 i;
     s32 total;
     V *src;
