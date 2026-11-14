@@ -259,14 +259,44 @@ auto/text_800A253C.c:
 	.ctors      start:0x803B310C end:0x803B3110
 
 auto/text_800A2FC0.c:
-	.text       start:0x800A2FC0 end:0x800EF3E4
+	.text       start:0x800A2FC0 end:0x800CA060
+
+auto/text_800CA060.c:
+	.text       start:0x800CA060 end:0x800CD074
+
+auto/text_800CD074.c:
+	.text       start:0x800CD074 end:0x800CF5F4
+
+auto/text_800CF5F4.c:
+	.text       start:0x800CF5F4 end:0x800D1A60
+
+auto/text_800D1A60.c:
+	.text       start:0x800D1A60 end:0x800D4234
+
+auto/text_800D4234.c:
+	.text       start:0x800D4234 end:0x800D6868
+
+auto/text_800D6868.c:
+	.text       start:0x800D6868 end:0x800DA24C
+
+auto/text_800DA24C.c:
+	.text       start:0x800DA24C end:0x800EF3E4
 
 auto/text_800EF3E4.c:
 	.text       start:0x800EF3E4 end:0x800EF448
 	.ctors      start:0x803B3110 end:0x803B3114
 
 auto/text_800EF448.c:
-	.text       start:0x800EF448 end:0x801497E4
+	.text       start:0x800EF448 end:0x80122C74
+
+auto/text_80122C74.c:
+	.text       start:0x80122C74 end:0x80128778
+
+auto/text_80128778.c:
+	.text       start:0x80128778 end:0x8012AB4C
+
+auto/text_8012AB4C.c:
+	.text       start:0x8012AB4C end:0x801497E4
 
 auto/text_801497E4.c:
 	.text       start:0x801497E4 end:0x801499A8
