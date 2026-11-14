@@ -1334,6 +1334,9 @@ cur->notify(begin,end);
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma global_optimizer on
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 M2C_UNK OSLockMutex(s32);
@@ -1344,6 +1347,8 @@ OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 }
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma opt_propagation off
@@ -1917,8 +1922,8 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
- struct { CallbackNode *v; } node;
  union { GroupLink *p; } link;
+ struct { CallbackNode *v; } node;
  CallbackGroup *group;
  if(arg0!=0) {
  if(arg0->handle!=0) {
@@ -2065,7 +2070,7 @@ M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_803426F0(s32,s32);s32 fn_80342610(s32,s32);
 void *fn_80342450(s32,s32,s32);M2C_UNK fn_802B1930(s32,s32*,void*);
 s32 pos1,pos2;void *block,*nn;GroupLink *link;
-if(arg1==0){if(arg0->count)link=&arg0->head;while(arg0->count!=0){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos1=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos1,nn);}}
+if(arg1==0){if(arg0->count!=0)link=&arg0->head;while(arg0->count!=0){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos1=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos1,nn);}}
 else {if(arg1<arg0->count)link=&arg0->head;while(arg1<arg0->count){CallbackGroup *group=link->next;if(group){CallbackNode *node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_803426F0(arg0->handle,arg1);fn_80342610(arg0->handle,arg0->count);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos2=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos2,nn);}}
 }
 #pragma pop
@@ -3332,6 +3337,7 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
+#pragma opt_propagation reset
 
 #pragma cplusplus on
 #pragma opt_lifetimes off
