@@ -2462,7 +2462,7 @@ M2C_FIELD(list,void**,4)=obj;
 }
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
 #pragma dont_inline on
 s32 fn_802D3580(void); void fn_802D3590(s32); void fn_8035A4C0(void);
