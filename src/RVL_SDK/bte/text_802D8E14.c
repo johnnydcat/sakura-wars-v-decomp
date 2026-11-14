@@ -8938,13 +8938,12 @@ void fn_802EC640(u8 *p,u8 *a,u8 b) {
 #pragma opt_store_scheduling off
 s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
   void *fn_802D5BC0(s32); void fn_802E96E8(void*);
-  u8 *q; s32 highA,highB; u32 highC;
+  u8 *q;
   if(!p){p=fn_802D5BC0(2);if(!p)return 0;}
   q=p->data;
-  highA=a>>8;highB=b>>8;highC=c>>8;p->len=9;
-  p->offset=0;
+  p->len=9, p->offset=0;
   *q++=1;*q++=8;*q++=6;
-  *q++=a;*q++=highA;*q++=b;*q++=highB;*q++=c;*q++=highC;
+  *q++=a;*q++=a>>8;*q++=b;*q++=b>>8;*q++=c;*q++=c>>8;
   fn_802E96E8(p);return 1;
 }
 #pragma opt_store_scheduling on
@@ -15830,7 +15829,7 @@ s32 fn_802FC0A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma global_optimizer off
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 604
 void fn_802FC1BC(void *arg0,s32 arg1,void *arg2) {
 void fn_802FBB48(void*,s32,void*);
 u32 offset=M2C_FIELD(arg2,u16 *,4);
