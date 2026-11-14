@@ -45252,6 +45252,7 @@ extern "C" s32 fn_80141BE0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s
     fn_8000ECA8(lbl_803BF6D0 + 0x27, lbl_803BF6D0);
     return 1;
 }
+#pragma scheduling reset
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
 #pragma cplusplus reset
