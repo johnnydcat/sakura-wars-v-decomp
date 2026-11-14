@@ -1463,6 +1463,8 @@ void fn_80313320(void) {
     OSRestoreInterrupts(level);
 }
 
+#pragma global_optimizer reset
+
 void fn_803133F0(void) {
     extern GXDataPointer __GXData;
     void *gx;
