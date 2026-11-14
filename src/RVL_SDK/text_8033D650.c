@@ -1105,6 +1105,7 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(p, f32 *, 0xB4) = farg1;
 }
 
+#pragma opt_propagation off
 void fn_8033D690(void *arg0) {
     f32 scale, inv;
     f32 zero,hi,lo,one,minus;
