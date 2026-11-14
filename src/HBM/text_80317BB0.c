@@ -1708,10 +1708,9 @@ void fn_803198B0(void) {
 #pragma opt_propagation off
 void *fn_80319920(void *arg0, s32 arg1, s32 arg2)
 {
-  s32 *new_var;
-  extern const f32 lbl_803D8060[];
-  extern u8 lbl_804E71B0[];
-  M2C_UNK OSCreateAlarm(void *);
+     s32 *new_var;
+   extern const f32 lbl_803D8060[];
+   M2C_UNK OSCreateAlarm(void *);
   u8 *base = lbl_804E71B0;
   s32 offset;
   s32 index;
