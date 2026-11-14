@@ -1501,8 +1501,9 @@ void MEMRemoveListObject(void *arg0, s32 arg1);
 
 s32 MEMGetNextListObject(void *arg0, s32 arg1);
 
+#pragma global_optimizer on
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
     s16 *vol;
@@ -1514,11 +1515,11 @@ void fn_80342930(void *arg0) {
     s32 invRight;
     AiTables *tables;
 
-    tables = &lbl_80426B88;
     left = M2C_FIELD(arg0, s32 *, 0x18);
     right = M2C_FIELD(arg0, s32 *, 0x1C);
     invLeft = 0x7F - left;
     invRight = 0x7F - right;
+    tables = &lbl_80426B88;
     if (lbl_8057069C == 3) {
         vol = tables->volume16;
         sur = tables->surround;
