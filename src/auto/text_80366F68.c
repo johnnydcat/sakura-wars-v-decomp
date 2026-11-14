@@ -7586,10 +7586,6 @@ void fn_803735D4(void) {
     fn_8037D0E8((s32)lbl_80570A4C, 0);
 }
 
-#pragma opt_lifetimes reset
-
-#pragma use_lmw_stmw reset
-
 static inline s32 fn_80373770_init(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8000D760(s32);
     M2C_UNK fn_8036A57C(s32, s32);
