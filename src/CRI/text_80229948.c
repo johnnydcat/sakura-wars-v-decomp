@@ -26251,6 +26251,8 @@ void fn_8025D9C8(void) {
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
 
+#pragma push
+#pragma pool_data on
 const u32 lbl_803D1550[8] = {
     0x12011101, 0x10010F01, 0x03060210, 0x020F020E,
     0x020D020C, 0x020B011F, 0x011E011D, 0x011C011B,
@@ -26280,10 +26282,8 @@ static const u32 lbl_803D15F0[4] = {
 void fn_8025DC58(void) {
     extern u8 lbl_80472390[];
     u8 (*base)[1];
-    u8 *tbl;
 
     base = (u8 (*)[1])lbl_80472390;
-    tbl = (u8 *) lbl_803D1550;
     *(u8 **) (base + 0x1630) = (u8 *)(base + 0x730);
     *(u8 **) (base + 0x1634) = (u8 *)(base + 0x930);
     *(u8 **) (base + 0x1638) = (u8 *)(base + 0x9B0);
@@ -26299,12 +26299,12 @@ void fn_8025DC58(void) {
     *(u8 **) (base + 0x488) = (u8 *)(base + 0x490);
     *(u8 **) (base + 0x164C) = (u8 *)(base + 0xC30);
     *(u8 **) (base + 0x1650) = (u8 *)(base + 0x1030);
-    *(u8 **) (base + 0x1654) = tbl;
-    *(u8 **) (base + 0x1658) = tbl + 0x20;
-    *(u8 **) (base + 0x165C) = tbl + 0x40;
-    *(u8 **) (base + 0x1660) = tbl + 0x60;
-    *(u8 **) (base + 0x1664) = tbl + 0x80;
-    *(u8 **) (base + 0x1668) = tbl + 0xA0;
+    *(u8 **) (base + 0x1654) = (u8 *)lbl_803D1550;
+    *(u8 **) (base + 0x1658) = (u8 *)lbl_803D1570;
+    *(u8 **) (base + 0x165C) = (u8 *)lbl_803D1590;
+    *(u8 **) (base + 0x1660) = (u8 *)lbl_803D15B0;
+    *(u8 **) (base + 0x1664) = (u8 *)lbl_803D15D0;
+    *(u8 **) (base + 0x1668) = (u8 *)lbl_803D15F0;
     *(u8 **) (base + 0x166C) = (u8 *)(base + 0x1430);
 }
 #pragma optimization_level reset
