@@ -456,7 +456,7 @@ static inline BOOL startStreamRead(void *self) {
 typedef struct AlarmOwner {
     u8 flags[6];
     u8 unk6;
-    u8 unk7;
+    volatile u8 unk7;
     s32 unk8;
     s32 unkC;
     s32 unk10;
