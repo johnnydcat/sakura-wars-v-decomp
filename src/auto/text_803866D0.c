@@ -4102,7 +4102,6 @@ h1=M2C_FIELD(data,s16*,6); M2C_FIELD(data,s16*,6)=__lhbrx(&h1,0);
 f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
 u8 *p;
-u32 a;
 union { u64 q; u32 w[2]; } value, r;
 s32 off,half;
 s32 i=0;
@@ -4110,8 +4109,7 @@ if(M2C_FIELD(data,s16*,4)>0) {
 for(off=0,half=0;i<M2C_FIELD(data,s16*,4);off+=16,half+=2,i++) {
 p=M2C_FIELD(data,u8**,12)+off;
 value.q=M2C_FIELD(p,u64*,0);
-a=value.w[0];
-r.w[1]=__lwbrx(&a,0);
+r.w[1]=SwapU32(value.w[0]);
 r.w[0]=SwapU32(value.w[1]);
 M2C_FIELD(p,u64*,0)=r.q;
 h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0)=__lhbrx(&h2,0);
@@ -9528,6 +9526,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   u32 size;
   u32 offset;
   u32 flushSize;
+  u32 half;
   unsigned int count;
   u8 bits;
   const u32 *desc = (const u32 *) (&lbl_803DB600[arg1]);
@@ -9539,7 +9538,8 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   M2C_FIELD(arg0, u32 *, 8) |= 0x8000;
   M2C_FIELD(arg0, u8 *, 0x14) = bits;
   M2C_FIELD(arg0, u16 *, 0x16) = count;
-  M2C_FIELD(arg0, void **, 0x10) = arg2 + (desc[3] >> 1);
+  half = desc[3] >> 1;
+  M2C_FIELD(arg0, void **, 0x10) = arg2 + half;
   if (bits == 32)
   {
     plane1 = first;
@@ -16308,7 +16308,8 @@ void fn_803A5854(void *arg0) {
 }
 
 #pragma peephole off
-f32 fn_803A58AC(s32 arg0) {
+#pragma scheduling 7400
+f32 fn_803A58AC(s32 arg0, s32 arg1) {
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
     f32 var_f1;
@@ -16322,6 +16323,7 @@ f32 fn_803A58AC(s32 arg0) {
     }
     return var_f1;
 }
+#pragma scheduling reset
 #pragma peephole reset
 M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039EBFC();
