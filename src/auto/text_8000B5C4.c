@@ -11048,8 +11048,8 @@ if(!(M2C_FIELD(arg0,u32*,0x9C)&8))goto fail;
 if(!(M2C_FIELD(arg1,f32*,0x20)<lbl_80570F98)){
 if(!(M2C_FIELD(arg0,f32*,0x68)-M2C_FIELD(arg1,f32*,0x14)<M2C_FIELD(arg1,f32*,0x20)))goto fail;
 }
-if(!(fn_8039E128(lbl_80570F9C)<M2C_FIELD(arg1,f32*,0x24)))goto fail;
-goto success;
+if(fn_8039E128(lbl_80570F9C)<M2C_FIELD(arg1,f32*,0x24))goto success;
+goto fail;
 }else{
 if(M2C_FIELD(arg3,f32*,0xAC)<M2C_FIELD(arg1,f32*,0x14))goto fail;
 if(!(M2C_FIELD(arg3,u16*,0xDA)&8) && M2C_FIELD(arg3,f32*,0xAC)>=M2C_FIELD(arg1,f32*,0x14)){
