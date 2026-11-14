@@ -2143,7 +2143,6 @@ BTA_DmSetVisibility(0,1);
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma pool_data on
-#pragma opt_propagation off
 void fn_802D0E30(void *arg0) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); s32 fn_8021864C(void *,void *,s32);
@@ -2157,7 +2156,7 @@ void fn_802D0E30(void *arg0) {
  status=fn_802DBBDC(p+0x40,p+0x46,0,0);
  WUD_DEBUGPrint((s32)(str+0x97C),status);
  if(fn_8021864C(p,str+0x268,16)==0 || (fn_8021864C(p,str+0x27C,16)==0 && lbl_8056F638)) {
- config.value=0xD9; config.data=lbl_80419158;
+ config.value=0xD9; config.data=&lbl_80419158[0];
  WUD_DEBUGPrint((s32)(str+0x998));
  copy=config;
  fn_802DE278(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
