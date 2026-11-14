@@ -17704,6 +17704,7 @@ s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
 #pragma scheduling reset
 #pragma scheduling 7400
+#pragma peephole off
 s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
         u8 pad[0xC];
