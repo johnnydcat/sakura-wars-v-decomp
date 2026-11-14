@@ -32,7 +32,7 @@ Vec3 lbl_8040776C = { 1, 1, 1 };
 #pragma scheduling 7400
 #pragma use_lmw_stmw on
 void fn_801D406C(void) {
-u32 *heap=(u32*)(u32)&lbl_8044B838;
+u32 *heap=(u32*)&lbl_8044B838;
 u32 p=heap[0]+8;
 heap[2]=p+0x28;
 heap[1]=p;
@@ -43,4 +43,4 @@ lbl_80407678[3].pos = lbl_80407760;
 lbl_80407678[4].pos = lbl_8040776C;
 lbl_80407678[5].pos=lbl_803C9750;
 }
-#pragma pop
+#pragma ANSI_alias reset
