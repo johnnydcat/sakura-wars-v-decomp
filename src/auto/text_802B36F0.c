@@ -563,7 +563,7 @@ obj.tail.unk58 = v58t;
 obj.tail.unk5C = v5Ct;
 obj.tail.unk60 = v60t;
 ((M2C_UNK (*)(void *, void *, char *, s32))fn_802B5230)(&obj, arg1, buf, n);
-fn_802B31E0(&obj, 0);
+__dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
 }
 #pragma opt_propagation reset
 
