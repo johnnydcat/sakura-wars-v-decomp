@@ -16611,7 +16611,6 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 }
 
 #pragma push
-#pragma global_optimizer off
 #pragma opt_lifetimes off
 void fn_80249CF4(void) {
     extern f32 lbl_8046C500[];
