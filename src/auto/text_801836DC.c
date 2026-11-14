@@ -34176,9 +34176,7 @@ f32 radius,f;
 s16 dx,dy;
 s32 wrap;
 u8 i;
-s16 e;
-s16 ny;
-s16 nx;
+s16 nx,ny,e;
 s32 x,y;
 s32 best;
 mgr=M2C_FIELD(lbl_8056FFBC,void **,0x68);
@@ -37646,7 +37644,7 @@ void fn_801D0F50(void *arg0) {
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
-#pragma scheduling 604
+#pragma scheduling 750
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
