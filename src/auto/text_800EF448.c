@@ -46571,7 +46571,7 @@ if(!link)M2C_FIELD(tile,u32*,4)&=~0x0C000000;
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma scheduling 750
-#pragma scheduling 740
+#pragma scheduling 7400
 extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145AF0(void *const *,s32);
