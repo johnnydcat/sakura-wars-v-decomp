@@ -41213,7 +41213,7 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma pop
 #pragma opt_lifetimes reset
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
 #pragma opt_reorder off
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 a, b, u, t, remainder;
@@ -41231,17 +41231,18 @@ void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma push
 #pragma opt_strength_reduction off
 void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 a, b, t, remainder;
+    s32 f18, f14, a, b, t, ms, remainder;
     struct { s32 v; } sec;
-    struct { s32 v; } ms;
     a = 30000;
     a /= arg4;
     b = 1000;
     b /= arg4;
     sec.v = (M2C_FIELD(arg1, s32 *, 0xC) * 60 + M2C_FIELD(arg1, s32 *, 0x10)) + M2C_FIELD(arg1, s32 *, 8) * 3600;
-    ms.v = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18);
+    f18 = M2C_FIELD(arg1, s32 *, 0x18);
+    f14 = M2C_FIELD(arg1, s32 *, 0x14);
+    ms = f14 + f18;
     t = a * sec.v;
-    t += ms.v * b;
+    t += ms * b;
     t += (b / 2) * M2C_FIELD(arg1, s16 *, 0x1E);
     remainder = arg0 / arg4;
     *arg2 = t;
