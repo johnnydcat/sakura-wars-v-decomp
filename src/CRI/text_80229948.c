@@ -8945,9 +8945,9 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *lo2 = out + 33;
     f32 *hi2 = out + 63;
     s32 i;
-    struct {f32 v;} accum;
-    struct {f32 v;} result;
     f32 total;
+ struct {f32 v;} accum;
+    struct {f32 v;} result;
 
 #define DOT32(a, b) \
     accum.v = a[0]*b[0]; accum.v += a[1]*b[1]; accum.v += a[2]*b[2]; accum.v += a[3]*b[3]; accum.v += a[4]*b[4]; accum.v += a[5]*b[5]; accum.v += a[6]*b[6]; accum.v += a[7]*b[7]; \
@@ -11697,7 +11697,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -14757,7 +14757,7 @@ void fn_80245CF0(void) {
     HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
-    if (!state->unk0) {
+    if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
         memset(&state->callbacks[0], 0, 8);
         memset(&state->callbacks[1], 0, 8);
@@ -16336,7 +16336,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  fn_803540A0((u8 *)p+0x78);
  while(p[0x9D4/4]==0) fn_803540A0((u8 *)p+0x78);
-   if(p[0x24/4]!=0x10) {
+ if(ThreadStateAtInline80249608((u8 *)p+0x10)!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
@@ -22529,36 +22529,36 @@ s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
     s32 h0, h1, h2, h3, h4, h5;
-    s64 *a;
-    s64 *b;
+    u8 *ap;
+    u8 *bp;
     u8 *desc;
-    s32 i;
+    s32 off;
     CreateFn create;
     s32 size, flags, handle;
 
-    a = (s64 *) arg0;
-    b = a + 17;
-    for (i = 0; i < 17; i++) {
-        a[i] = 0;
+    ap = (u8 *) arg0;
+    bp = (u8 *) arg0 + 0x88;
+    for (off = 0; off < 0x88; off += 8) {
+        M2C_FIELD(ap, s64 *, off) = 0;
     }
-    for (i = 17; i < 34; i++) {
-        a[i] = 0;
+    for (off = 0x88; off < 0x110; off += 8) {
+        M2C_FIELD(ap, s64 *, off) = 0;
     }
-    for (i = 17; i < 34; i++) {
-        b[i] = 0;
+    for (off = 0x88; off < 0x110; off += 8) {
+        M2C_FIELD(bp, s64 *, off) = 0;
     }
-    for (i = 34; i < 51; i++) {
-        b[i] = 0;
+    for (off = 0x110; off < 0x198; off += 8) {
+        M2C_FIELD(bp, s64 *, off) = 0;
     }
     create = M2C_FIELD(arg0, CreateFn *, 0xD3C);
     size = M2C_FIELD(arg0, s32 *, 0xC8C);
     flags = M2C_FIELD(arg0, s32 *, 0xD4C);
     handle = M2C_FIELD(arg0, s32 *, 0xD0C);
-    for (i = 51; i < 68; i++) {
-        b[i] = 0;
+    for (off = 0x198; off < 0x220; off += 8) {
+        M2C_FIELD(bp, s64 *, off) = 0;
     }
-    for (i = 68; i < 79; i++) {
-        b[i] = 0;
+    for (off = 0x220; off < 0x278; off += 8) {
+        M2C_FIELD(bp, s64 *, off) = 0;
     }
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
@@ -39858,7 +39858,7 @@ if(M2C_FIELD(p,s32 *,0x13F8)==M2C_FIELD(p,s32 *,0x13F4)) {
 } else {
 index=M2C_FIELD(p,s32 *,0x13FC);
 next=index+1;
-*(CriQueueEntry *)((u8 *)entries + index * 16) = *arg2;
+*(CriQueueEntry *)((u8 *)entries + (index << 4)) = *arg2;
 wrapped=next-M2C_FIELD(p,s32 *,0x13F4);
 if(next<M2C_FIELD(p,s32 *,0x13F4)) wrapped=next;
 count=M2C_FIELD(p,s32 *,0x13F8)+1;
