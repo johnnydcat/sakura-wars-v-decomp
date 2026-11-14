@@ -88,7 +88,6 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   new_var = arg0;
   return new_var;
 }
-#pragma global_optimizer reset
 void *fn_8015709C(void *arg0, s32 arg1) {
     M2C_UNK fn_8014B4FC(void *, s32);
     M2C_UNK fn_80017884(void *);
