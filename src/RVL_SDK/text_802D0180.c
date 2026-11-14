@@ -1998,15 +1998,13 @@ extern u8 lbl_805703C5,lbl_805703C6;
 extern s32 lbl_805703C8,lbl_805703CC,lbl_805703D0;
 u8 msg1[256]; u8 msg[256];
 u8 *base=lbl_80419158;
-u8 *records;
 s32 n; u8 count; u8 chunk; s32 bytes; struct { s32 v; } i; u32 address,remaining; struct { u8 *v; } src;
 if(arg0) {
 if((u32)lbl_805703D0==(u32)lbl_805703CC) {
-records=base+0x1A4;
-n=records[0]; lbl_805703C5=0; lbl_805703C6=n;
+n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
 n=n<19?n:19;
 count=n; bytes=count*13; msg1[0]=count;
-memcpy(msg1+1,(u8 *)((u32)records+1),bytes);
+{ u8 *records=base+0x1A4; memcpy(msg1+1,records+1,bytes); }
 lbl_805703C5+=count;
 fn_802D33E0((s32)(base+0x8C0));
 fn_802E223C(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650);
@@ -2038,10 +2036,10 @@ void fn_802E1240(void (*)(void));
 void fn_802D0740(s32);
 extern u8 lbl_80419158[];
 extern s32 lbl_805703C8,lbl_805703D0,lbl_805703CC;
-struct {s32 value;} index;
 u8 *base=lbl_80419158;
 u8 msg[256];
 u8 n;
+struct {s32 value;} index;
 fn_802D33E0((s32)(base+0x8F8));
 if(arg0) {
 n=(u32)lbl_805703D0<251?(u32)lbl_805703D0:251;
@@ -2552,11 +2550,12 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_804AA480[1872];
     extern u8 lbl_805703D4;
     
+    u8 *base = lbl_804AA480;
     u8 *str = lbl_80419158;
-    u8 *p = lbl_804AA480;
+    u8 *p = base;
     u8 *data = arg1;
-    u8 *q;
     u8 *dev;
+    u8 *q;
     u8 *buf;
     u8 *reason, *format;
     s32 i;
