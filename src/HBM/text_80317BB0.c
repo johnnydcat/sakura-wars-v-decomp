@@ -77,6 +77,22 @@ extern "C" { static inline void SetHBMPaneColor(void *pane,u32 index,u8 value) {
 } }
 #pragma cplusplus reset
 typedef struct HBMVoice { u8 pad[0x2E1C]; u8 active; u8 pad2[3]; struct HBMVoice *next,*prev; s32 type; } HBMVoice;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void HBMVoiceClear8031B150(HBMVoice *v, u8 *hi, HBMVoice *third, u32 zero) {
+    v[0].active=(u8)zero; v[0].next=(HBMVoice*)zero; v[0].prev=(HBMVoice*)zero;
+    v[1].active=(u8)zero; v[1].next=(HBMVoice*)zero; v[1].prev=(HBMVoice*)zero;
+    third[0].active=(u8)zero; third[0].next=(HBMVoice*)zero; third[0].prev=(HBMVoice*)zero;
+    M2C_FIELD(hi,u8*,-0x4760)=zero; M2C_FIELD(hi,u32*,-0x475C)=zero; M2C_FIELD(hi,u32*,-0x4758)=zero;
+    M2C_FIELD(hi,u8*,-0x1934)=zero; M2C_FIELD(hi,u32*,-0x1930)=zero; M2C_FIELD(hi,u32*,-0x192C)=zero;
+    M2C_FIELD(hi,u8*,0x14F8)=zero; M2C_FIELD(hi,u32*,0x14FC)=zero; M2C_FIELD(hi,u32*,0x1500)=zero;
+    M2C_FIELD(hi,u8*,0x4324)=zero; M2C_FIELD(hi,u32*,0x4328)=zero; M2C_FIELD(hi,u32*,0x432C)=zero;
+    M2C_FIELD(hi,u32*,0x46B4)=zero; M2C_FIELD(hi,u32*,0x46B8)=zero;
+    M2C_FIELD(hi,void**,0x46B0)=hi+0x4700;
+    M2C_FIELD(hi,u32*,0x4334)=zero; M2C_FIELD(hi,u32*,0x4338)=zero; M2C_FIELD(hi,u32*,0x433C)=zero; M2C_FIELD(hi,u32*,0x4340)=zero; M2C_FIELD(hi,u32*,0x4348)=zero;
+}
+#pragma pop
 static inline f32 U16ToFloat8031(u16 value, const f64 *bias) {
     union { f64 d; struct { u32 hi, lo; } w; } convert;
     convert.w.lo = value;
@@ -1871,11 +1887,14 @@ void fn_803198B0(void);
 s32 channel;
 s32 channel2;
 void *alarm;
+u64 now;
 channel = M2C_FIELD(arg0, s32 *, 0);
 if (fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), channel) == 0) {
 if (M2C_FIELD(arg0, u8 *, 0x42)) {
 if (!M2C_FIELD(arg0, u8 *, 0x43)) {
-M2C_FIELD(arg0, s64 *, 0x38) = (s64)OSGetTime();
+now = OSGetTime();
+M2C_FIELD(arg0, u32 *, 0x3c) = (u32)now;
+M2C_FIELD(arg0, u32 *, 0x38) = (u32)(now >> 32);
 M2C_FIELD(arg0, u8 *, 0x43) = 1;
 } else if (((u32)OSGetTime() - M2C_FIELD(arg0, u32 *, 0x3c)) / (*(u32*)0x800000F8/4/1000) >= 1000) {
 M2C_FIELD(arg0, u8 *, 0x42) = 0;
@@ -2428,30 +2447,29 @@ void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
 s32 fn_802D3580(void); void fn_802D3590(s32); void fn_8035A4C0(void);
 void fn_80337C70(void); void fn_803395D0(void); void fn_8033B0D0(void);
 s32 ARCInitHandle(s32,void*); s32 ARCOpen(void*,s32,void*);
-s32 ARCGetStartAddrInMem(void*);
-void OSInitMessageQueue(void*,void*,s32);
+s32 ARCGetStartAddrInMem(void*); s32 OSInitMessageQueue(void*,void*,s32);
 s32 OSCreateThread(void*,void*,void*,void*,u32,s32,s32);
 void OSResumeThread(void*); s32 fn_8035C5D0(s32);
 s32 fn_8031ADD0(void); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 extern const f32 lbl_803D8070[]; extern char lbl_803D8084[]; extern void *lbl_804E7350[];
 u8 info1[12],info2[12]; s32 irq;
 u8 *arg1=(u8*)buffer; u32 arg2=size;
-HBMVoice *v;
+u32 zero;
 u32 stackSize;
 if(arg2<0x18700) return;
 if(!fn_802D3580()) { fn_802D3590(0); fn_8035A4C0(); }
 fn_80337C70();fn_803395D0();fn_8033B0D0();
-v=(HBMVoice*)arg1;
-v[0].active=0; v[0].next=0; v[0].prev=0;
-v[1].active=0; v[1].next=0; v[1].prev=0;
-v[2].active=0; v[2].next=0; v[2].prev=0;
-v[3].active=0; v[3].next=0; v[3].prev=0;
-v[4].active=0; v[4].next=0; v[4].prev=0;
-v[5].active=0; v[5].next=0; v[5].prev=0;
-v[6].active=0; v[6].next=0; v[6].prev=0;
-M2C_FIELD(arg1,u32*,0x146B4)=0;M2C_FIELD(arg1,u32*,0x146B8)=0;
+zero=0;
+M2C_FIELD(arg1,u8*,0x2E1C)=zero;M2C_FIELD(arg1,u32*,0x2E20)=zero;M2C_FIELD(arg1,u32*,0x2E24)=zero;
+M2C_FIELD(arg1,u8*,0x5C48)=zero;M2C_FIELD(arg1,u32*,0x5C4C)=zero;M2C_FIELD(arg1,u32*,0x5C50)=zero;
+M2C_FIELD(arg1,u8*,0x8A74)=zero;M2C_FIELD(arg1,u32*,0x8A78)=zero;M2C_FIELD(arg1,u32*,0x8A7C)=zero;
+M2C_FIELD(arg1,u8*,0xB8A0)=zero;M2C_FIELD(arg1,u32*,0xB8A4)=zero;M2C_FIELD(arg1,u32*,0xB8A8)=zero;
+M2C_FIELD(arg1,u8*,0xE6CC)=zero;M2C_FIELD(arg1,u32*,0xE6D0)=zero;M2C_FIELD(arg1,u32*,0xE6D4)=zero;
+M2C_FIELD(arg1,u8*,0x114F8)=zero;M2C_FIELD(arg1,u32*,0x114FC)=zero;M2C_FIELD(arg1,u32*,0x11500)=zero;
+M2C_FIELD(arg1,u8*,0x14324)=zero;M2C_FIELD(arg1,u32*,0x14328)=zero;M2C_FIELD(arg1,u32*,0x1432C)=zero;
+M2C_FIELD(arg1,u32*,0x146B4)=zero;M2C_FIELD(arg1,u32*,0x146B8)=zero;
 M2C_FIELD(arg1,void**,0x146B0)=arg1+0x14700;
-M2C_FIELD(arg1,u32*,0x14334)=0;M2C_FIELD(arg1,u32*,0x14338)=0;M2C_FIELD(arg1,u32*,0x1433C)=0;M2C_FIELD(arg1,u32*,0x14340)=0;M2C_FIELD(arg1,u32*,0x14348)=0;
+M2C_FIELD(arg1,u32*,0x14334)=zero;M2C_FIELD(arg1,u32*,0x14338)=zero;M2C_FIELD(arg1,u32*,0x1433C)=zero;M2C_FIELD(arg1,u32*,0x14340)=zero;M2C_FIELD(arg1,u32*,0x14348)=zero;
 if(!ARCInitHandle(arg0,arg1+0x1434C)) return;
 if(!ARCOpen(arg1+0x1434C,(s32)lbl_803D8070,info1)) return;
 M2C_FIELD(arg1,s32*,0x146B4)=ARCGetStartAddrInMem(info1);
@@ -2459,7 +2477,7 @@ if(!ARCOpen(arg1+0x1434C,(s32)lbl_803D8084,info2)) return;
 M2C_FIELD(arg1,s32*,0x146B8)=ARCGetStartAddrInMem(info2);
 OSInitMessageQueue(arg1+0x14680,arg1+0x146A0,4);
 stackSize=arg2-0x14700;
-if(!OSCreateThread(arg1+0x14368,fn_8031ADD0,0,M2C_FIELD(arg1,u8**,0x146B0)+stackSize,stackSize,4,0)) return;
+if(!OSCreateThread(arg1+0x14368,(void*)fn_8031ADD0,0,M2C_FIELD(arg1,u8**,0x146B0)+stackSize,stackSize,4,0)) return;
 lbl_804E7350[0]=arg1;
 OSResumeThread(arg1+0x14368);
 irq=OSDisableInterrupts();
@@ -3384,10 +3402,10 @@ void fn_8031CB20(void *arg0) {
 #pragma dont_inline on
 #pragma opt_common_subs off
 Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
- s32 AXFXReverbHiShutdown(void*);
+ s32 fn_802D4450(void*);
  s32 fn_802C1A10(void);
- void AXFXSetHooks(s32,s32);
- void AXRegisterAuxACallback(s32,void*);
+ void fn_802D52E0(s32,s32);
+ void fn_8035B230(s32,void*);
  void fn_8035BEA0(u16);
  void fn_8035BEB0(s32);
  void fn_8035BEC0(s32);
@@ -3412,8 +3430,6 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
  struct { s32 value; } j;
  s32 i;
  u8 flag;
- s32 zero;
- u8 one;
  f32 f31,f30,q;
  f64 d;
  t=lbl_803D80A8;
@@ -3430,9 +3446,9 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
   M2C_FIELD(arg0,s32*,0x61C)=(s32)(M2C_FIELD(t,f32*,0x2F0)/M2C_FIELD(M2C_FIELD(*(void**)lbl_804E7368,void**,4),f32*,0x30));
   M2C_FIELD(arg0,s32*,0x620)=(s32)(M2C_FIELD(t,f32*,0x2F4)/M2C_FIELD(M2C_FIELD(*(void**)lbl_804E7368,void**,4),f32*,0x30));
   if(flag!=0){
-   AXFXReverbHiShutdown((u8*)arg0+0x634);
-   AXRegisterAuxACallback(M2C_FIELD(arg0,s32*,0x794),(void*)M2C_FIELD(arg0,s32*,0x798));
-   AXFXSetHooks(M2C_FIELD(arg0,s32*,0x62C),M2C_FIELD(arg0,s32*,0x630));
+   fn_802D4450((u8*)arg0+0x634);
+   fn_8035B230(M2C_FIELD(arg0,s32*,0x794),(void*)M2C_FIELD(arg0,s32*,0x798));
+   fn_802D52E0(M2C_FIELD(arg0,s32*,0x62C),M2C_FIELD(arg0,s32*,0x630));
    fn_8035BEA0(M2C_FIELD(arg0,u16*,0x624));
    fn_8035BEB0(M2C_FIELD(arg0,u16*,0x626));
    fn_8035BEC0(M2C_FIELD(arg0,u16*,0x628));
@@ -3470,9 +3486,9 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
 #pragma cplusplus reset
   d=M2C_FIELD(t,f32*,0x2F8);
   loc.sc[0]=d;
-  f30=loc.sc[0];
+  f30=(f32)d;
   f31=M2C_FIELD(t,f32*,0x2E0);
-  loc.sc[1]=f30;
+  loc.sc[1]=d;
   for(i=0;i<4;i++){
    o=M2C_FIELD((u8*)arg0+i*4,void**,0x23C);
 #pragma cplusplus on
@@ -3523,12 +3539,10 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
   }
   fn_8031A6B0(M2C_FIELD(arg0,u8**,0x2BC));
   fn_8031D5F0((M2C_UNK)arg0,0);
-  one=1;
   q=M2C_FIELD(t,f32*,0x300)/M2C_FIELD(M2C_FIELD(*(void**)lbl_804E7368,void**,4),f32*,0x30);
-  zero=0;
-  M2C_FIELD(arg0,u8*,0x460)=one;
-  M2C_FIELD(arg0,s32*,0x454)=zero;
-  M2C_FIELD(arg0,s32*,0x45C)=zero;
+  M2C_FIELD(arg0,u8*,0x460)=1;
+  M2C_FIELD(arg0,s32*,0x454)=0;
+  M2C_FIELD(arg0,s32*,0x45C)=0;
   M2C_FIELD(arg0,s32*,0x458)=(s32)q;
  }
 }
@@ -5143,6 +5157,7 @@ extern "C" void OSSetAlarmUserData(void *, s32);
 extern "C" void OSSetAlarm(void *, s64, void (*)(void *, void *));
 #pragma push
 #pragma opt_common_subs off
+#pragma fp_precision single
 extern "C" void fn_80323E10(void *arg0) {
     extern const f64 lbl_803D83B8;
     void (*cb)(s32, s32);
@@ -5150,7 +5165,6 @@ extern "C" void fn_80323E10(void *arg0) {
     register s32 state;
     u8 *p;
     s32 i;
-
 
     if (M2C_FIELD(arg0, u8 *, 0x9A) == 0) {
         M2C_FIELD(arg0, u8 *, 0x9A) = 1;
@@ -5191,14 +5205,14 @@ extern "C" void fn_80323E10(void *arg0) {
             break;
         }
         {
-    union {
-        f64 d;
-        s32 w[2];
-    } u;
-        u.w[1] = M2C_FIELD(arg0, s32 *, 0x458) ^ 0x80000000;
-        M2C_FIELD(arg0, s32 *, 0x14) = 0x13;
-        u.w[0] = 0x43300000;
-        f = (f32) (u.d - lbl_803D83B8);
+            union {
+                f64 d;
+                s32 w[2];
+            } u;
+            u.w[1] = M2C_FIELD(arg0, s32 *, 0x458) ^ 0x80000000;
+            M2C_FIELD(arg0, s32 *, 0x14) = 0x13;
+            u.w[0] = 0x43300000;
+            f = (f32) (u.d - lbl_803D83B8);
         }
         M2C_FIELD(arg0, s32 *, 0x45C) = 1;
         M2C_FIELD(arg0, s32 *, 0xB8) = 2;
@@ -5209,6 +5223,7 @@ extern "C" void fn_80323E10(void *arg0) {
         }
     }
 }
+#pragma fp_precision reset
 #pragma pop
 
 #pragma cplusplus reset
@@ -5471,18 +5486,17 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
     f32 fn_80324140(void*,u32,f32);
  const f32 bias=lbl_803D8424[0];
-    s32 i;
     u8 *resource;
     u8 *track;
-    u8 *animation;
     u32 *offsets;
+    u8 *animation;
     u16 visible;
     u8 color;
     resource=M2C_FIELD(arg0,u8**,0xC);
 
     animation=resource+M2C_FIELD(resource,u32*,M2C_FIELD(resource,u32*,0x10)+arg1*4);
     offsets=(u32*)(animation+0x18);
-    for(i=0;i<animation[0x14];offsets++,i++) {
+    for(s32 i=0;i<animation[0x14];offsets++,i++) {
         u8 *group=animation+*offsets;
         u32 *tracks=(u32*)(group+8);
         switch(*(u32*)group - 0x524C0000) {
