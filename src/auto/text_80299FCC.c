@@ -172,7 +172,7 @@ static inline void ClearGroupList(GroupList *arg0) {
     node=node->next;
     if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
    }
-            if(&group->count!=0)fn_802B1800(&group->count,0);
+            if(&group->count!=NULL)fn_802B1800(&group->count,0);
    }
  fn_802B1960((s32)&arg0->count,(s32)group);
  }
