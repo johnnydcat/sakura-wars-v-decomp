@@ -44620,18 +44620,17 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     extern const u8 lbl_803D2210[16];
     s32 sp10[2];
     s32 sp8[2];
+    void *temp_r31;
 
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
-    {
-        void *temp_r31 = M2C_FIELD(arg0, void **, 0x24);
-        sp10[0] = arg1;
-        sp10[1] = arg2;
-        if (fn_80244A28(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
-            fn_80287F10(temp_r31, 0, 0);
-        } else {
-            fn_80287F10(temp_r31, sp8[0], sp8[1]);
-        }
+    temp_r31 = M2C_FIELD(arg0, void **, 0x24);
+    sp10[0] = arg1;
+    sp10[1] = arg2;
+    if (fn_80244A28(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
+        fn_80287F10(temp_r31, 0, 0);
+    } else {
+        fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
 }
@@ -44941,11 +44940,11 @@ s32 fn_80287828(void) {
     return 0x11;
 }
 
+extern Unk8048A038 lbl_8048A038;
 #pragma push
 #pragma peephole off
 #pragma opt_common_subs off
 void fn_80287830(void) {
-    extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_80289068(void);
@@ -44954,7 +44953,7 @@ void fn_80287830(void) {
     UnkInner8048A048 *q;
     Unk8048A038 *p;
 
-    p = (Unk8048A038 *)lbl_8048A038;
+    p = &lbl_8048A038;
     if (p->unk0 < 1) {
         p->unk8 = lbl_803D2460;
         memset(&p->unk10, 0, 0x528);
@@ -44971,17 +44970,16 @@ void fn_80287830(void) {
 }
 #pragma pop
 void fn_802878BC(void) {
-    extern u8 lbl_8048A038[];
     void fn_80287E6C(void);
     void fn_80287CB4(void);
     void fn_8028906C(void);
 
-    if (M2C_FIELD(lbl_8048A038, s32 *, 0) > 0) {
+    if (M2C_FIELD(&lbl_8048A038, s32 *, 0) > 0) {
         fn_80287E6C();
         fn_80287CB4();
         fn_8028906C();
         fn_8024BC70();
-        M2C_FIELD(lbl_8048A038, s32 *, 0) -= 1;
+        M2C_FIELD(&lbl_8048A038, s32 *, 0) -= 1;
     }
 }
 
