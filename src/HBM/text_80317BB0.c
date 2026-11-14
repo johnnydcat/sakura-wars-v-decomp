@@ -175,6 +175,17 @@ static inline void HBMVolume22680(void *self,const f32 *pool) {
   fn_80319D80(M2C_FIELD(p,void**,0x2AC),1);
  }
 }
+static inline void HBMSetVolumeAllPoolInt(void *arg0, const f32 *pool) {
+ s32 i;
+ u8 *p = (u8*)arg0;
+ union { f64 d; struct { u32 hi, lo; } w; } convert;
+ for (i = 0; i < 4; i++, p += 4) {
+     convert.w.hi = 0x43300000;
+     convert.w.lo = (u32)M2C_FIELD(arg0,s32*,0x84) ^ 0x80000000;
+     ((void (*)(void *, f32))fn_80319D70)(M2C_FIELD(p,void**,0x2AC), (f32)(convert.d - *(const f64*)((const u8*)pool+0x310)) / pool[0x30C/4]);
+     ((void (*)(void *, s32))fn_80319D80)(M2C_FIELD(p,void**,0x2AC), 1);
+ }
+}
 static inline void HBMSetVolumeAllPoolBias(void *arg0, const f32 *pool) {
  s32 i;
  u8 *p = (u8*)arg0;
@@ -4889,22 +4900,24 @@ void fn_80322680(s32 arg0,s32 arg1) {
     extern M2C_UNK lbl_804E7368[24];
     u8 *walk;
     const f32 *pool=lbl_803D80A8;
-    s32 id,index,i,found,count;
+    s32 id,index,i,found,count,sel;
     void *obj,*pane,*type; void *typeId;
     u16 len;
     u16 *str;
 #define I(o) M2C_FIELD(arg0,s32*,o)
 #define P(o) M2C_FIELD(arg0,void**,o)
+#define PX(o) M2C_FIELD((u8*)arg0+index*4,void**,o)
 #define FIND(id,type) FindHBMEntry((const s32*)((const u8*)pool+0x68),id,type)
 #define START(o) HBMStartAnimation(P(o))
 #define LOOK(name) ((VHBM1C150G*)M2C_FIELD(P(0x238),void**,0x10))->s15((void*)(name),1)
+#define STRP() M2C_FIELD((u8*)arg0+M2C_FIELD(obj,s32*,0x1C)*0x18+(id+2)*4,u16**,0xBC)
     id=fn_80323B50((void*)arg0,(void*)arg1);
     if(I(0x14)==2 && id!=-1){
     if(I(0)==0 && id<I(0xC)){
         count=I(0x10);
-        index=id+1; I(0xB8)=index;
+        I(0xB8)=id+1;
         index=FindHBMEntryCount((const s32*)((const u8*)pool+8),count,id+4,1);
-        I(0x18)=index;START(0x2C0+index*4);
+        I(0x18)=index;HBMStartAnimation(PX(0x2C0));
         HBMNotify((void*)arg0,5);
         if(I(0xA0+id*4)){
             I(0x14)=11;I(0)=2;
@@ -4919,14 +4932,14 @@ foundType:
             pane=found?pane:NULL;
             obj=P(4);
             if(M2C_FIELD(obj,s32*,0x24)&(id+1)){
-                str=M2C_FIELD(arg0,u16**,0xBC+M2C_FIELD(obj,s32*,0x1C)*0x18+(id+2)*4);
+                str=STRP();
                 for(len=0;;len++){if(str[len]==0xFF1F || str[len]==0x3F)break;}
             }else{
-                str=M2C_FIELD(arg0,u16**,0xBC+M2C_FIELD(obj,s32*,0x1C)*0x18+(id+2)*4);
+                str=STRP();
                 for(len=0;;len++){if(str[len+1]==0x22)break;}
             }
 #pragma cplusplus on
-            ((VHBM1C150J*)pane)->s28((s32)M2C_FIELD(arg0,u16**,0xBC+M2C_FIELD(obj,s32*,0x1C)*0x18+(id+2)*4),0,(u16)(len+1));
+            ((VHBM1C150J*)pane)->s28((s32)STRP(),0,(u16)(len+1));
             pane=LOOK(lbl_80423944[2]);
 #pragma cplusplus reset
             M2C_FIELD(pane,u8*,0xCF)=(M2C_FIELD(pane,u8*,0xCF)&0xFE)|1;
@@ -4955,31 +4968,31 @@ foundType:
     case 2:
         if(I(0x84)>0){
             I(0x84)--;
-            index=FIND(I(0x84)+21,10);M2C_FIELD(P(0x2F0+index*4),s32*,0x14)=0;
-            index=FIND(I(0x84)+21,9);START(0x2F0+index*4);
+            index=FIND(I(0x84)+21,10);M2C_FIELD(PX(0x2F0),s32*,0x14)=0;
+            index=FIND(I(0x84)+21,9);HBMStartAnimation(PX(0x2F0));
             if(I(0x84)==0){HBMNotify((void*)arg0,12);HBMSetVolumeAllPool((void*)arg0,pool);}
             else {HBMNotify((void*)arg0,10);HBMSetVolumeAllPool((void*)arg0,pool);}
-            index=FIND(11,5);START(0x2F0+index*4);
+            index=FIND(11,5);HBMStartAnimation(PX(0x2F0));
         }else HBMNotify((void*)arg0,13);
         break;
 
     case 3:
         if(I(0x84)<10){
-            index=FIND(I(0x84)+21,9);M2C_FIELD(P(0x2F0+index*4),s32*,0x14)=0;
-            index=FIND(I(0x84)+21,10);START(0x2F0+index*4);I(0x84)++;
+            index=FIND(I(0x84)+21,9);M2C_FIELD(PX(0x2F0),s32*,0x14)=0;
+            index=FIND(I(0x84)+21,10);HBMStartAnimation(PX(0x2F0));I(0x84)++;
             if(I(0x84)==10){HBMNotify((void*)arg0,11);HBMSetVolumeAllPool((void*)arg0,pool);}
             else{HBMNotify((void*)arg0,9);HBMSetVolumeAllPool((void*)arg0,pool);}
-            index=FIND(12,5);START(0x2F0+index*4);
+            index=FIND(12,5);HBMStartAnimation(PX(0x2F0));
         }else HBMNotify((void*)arg0,13);
         break;
     case 4:
         if(!M2C_FIELD(arg0,u8*,0x8C)){
             M2C_FIELD(arg0,u8*,0x8C)=1;fn_802C3420(1);
-            index=FIND(14,8);START(0x2F0+index*4);
-            index=FIND(16,6);I(0x18)=index;START(0x2F0+index*4);
+            index=FIND(14,8);HBMStartAnimation(PX(0x2F0));
+            index=FIND(16,6);I(0x18)=index;HBMStartAnimation(PX(0x2F0));
             HBMNotify((void*)arg0,14);
         }else{
-            index=FIND(16,14);I(0x18)=index;START(0x2F0+index*4);
+            index=FIND(16,14);I(0x18)=index;HBMStartAnimation(PX(0x2F0));
             HBMNotify((void*)arg0,13);
         }
         for(i=0,walk=(u8*)arg0;i<4;i++,walk+=4){
@@ -4990,12 +5003,12 @@ foundType:
     case 5:
         if(M2C_FIELD(arg0,u8*,0x8C)){
             M2C_FIELD(arg0,u8*,0x8C)=0;fn_802C3420(0);
-            index=FIND(14,6);START(0x2F0+index*4);
-            index=FIND(13,8);I(0x18)=index;START(0x2F0+index*4);HBMNotify((void*)arg0,15);
+            index=FIND(14,6);HBMStartAnimation(PX(0x2F0));
+            index=FIND(13,8);I(0x18)=index;HBMStartAnimation(PX(0x2F0));HBMNotify((void*)arg0,15);
         }else HBMNotify((void*)arg0,13);
         I(0x14)=9;break;
     case 6:
-        index=FIND(15,5);I(0x18)=index;START(0x2F0+index*4);
+        index=FIND(15,5);I(0x18)=index;HBMStartAnimation(PX(0x2F0));
         I(0x14)=3;M2C_FIELD(arg0,u8*,0x90)=1;
         for(i=0,walk=(u8*)arg0;i<4;i++,walk+=4){
             M2C_FIELD(walk,f32*,0x210)=pool[0x2E0/4];M2C_FIELD(walk,f32*,0x220)=pool[0x2E0/4];
@@ -5009,20 +5022,23 @@ foundType:
 #pragma cplusplus reset
         HBMNotifyT((void*)arg0,5);HBMNotify((void*)arg0,16);break;
     case 7:
-        index=FIND(19,13);I(0x18)=index;START(0x2F0+index*4);I(0x14)=13;I(0)=0;
-        if(I(0xB8)==1){HBMNotify((void*)arg0,2);M2C_FIELD(arg0,u8*,0x460)=0;}
-        else if(I(0xB8)==2){HBMNotify((void*)arg0,3);M2C_FIELD(arg0,u8*,0x460)=1;}
-        else if(I(0xB8)==4){HBMNotify((void*)arg0,3);M2C_FIELD(arg0,u8*,0x460)=0;}
+        index=FIND(19,13);I(0x18)=index;HBMStartAnimation(PX(0x2F0));
+        sel=I(0xB8);I(0x14)=13;I(0)=0;
+        if(sel==1){HBMNotify((void*)arg0,2);M2C_FIELD(arg0,u8*,0x460)=0;}
+        else if(sel==2){HBMNotify((void*)arg0,3);M2C_FIELD(arg0,u8*,0x460)=1;}
+        else if(sel==4){HBMNotify((void*)arg0,3);M2C_FIELD(arg0,u8*,0x460)=0;}
         break;
     case 8:
-        index=FIND(20,13);I(0x18)=index;START(0x2F0+index*4);I(0x14)=13;I(0xB8)=-1;I(0)=0;HBMNotify((void*)arg0,6);break;
+        index=FIND(20,13);I(0x18)=index;HBMStartAnimation(PX(0x2F0));I(0x14)=13;I(0xB8)=-1;I(0)=0;HBMNotify((void*)arg0,6);break;
     }
 }
 #undef I
 #undef P
+#undef PX
 #undef FIND
 #undef START
 #undef LOOK
+#undef STRP
 }
 #pragma pop
 
