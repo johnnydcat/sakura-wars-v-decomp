@@ -8090,7 +8090,6 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noDst;
     s32 noOp;
     const BlendTbl *tbl;
-    const s32 *tab;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -8142,24 +8141,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            tab = tbl->dst;
-            v = tab[(flags >> 13) & 3];
+            v = tbl->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            tab = tbl->src;
-            v = tab[(flags >> 16) & 0xF];
+            v = tbl->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            tab = tbl->op;
-            v = tab[(flags >> 21) & 3];
+            v = tbl->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -11412,7 +11408,8 @@ void fn_8039C9B0(void)
   o[0x0 / 4] = v[0x40 / 4];
   a = fn_8039DF18(x);
   d = fn_8039DF18(y);
-  o[0x2C / 4] = lbl_80575A90 - ((a >= d) ? (a) : (d));
+  a = (a >= d) ? (a) : (d);
+  o[0x2C / 4] = lbl_80575A90 - a;
   c = fn_8039DF18(v[0x28 / 4] - v[0x18 / 4]);
   y = fn_8039DF18(v[0x2C / 4] - v[0x1C / 4]);
   a = fn_8039DF18(v[0x28 / 4] - v[0x20 / 4]);
