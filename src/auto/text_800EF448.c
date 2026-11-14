@@ -5471,7 +5471,6 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *table;
     void *mat;
     void *dst;
     f32 temp_f1;
@@ -5485,9 +5484,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
+        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
-        table = M2C_FIELD(arg0, void **, 0x238);
-        mat = (u8 *) table + index * 0x10;
         M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
         M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
         M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
@@ -34616,9 +34614,6 @@ void fn_8012DDE8(s32 arg0, s32 arg1) {
     M2C_UNK fn_8012DD5C(s32, s32);
     fn_8012DD5C(arg0 - 0x34, arg1);
 }
-
-static inline void SetVptr10DE60(void *o, u8 *v) { M2C_FIELD(o, void **, 0x10) = v; }
-static inline void SetVptr34DE60(void *o, u8 *v) { M2C_FIELD(o, void **, 0x34) = v; }
 
 void fn_8012DDF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8012DE60();
