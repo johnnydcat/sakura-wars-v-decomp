@@ -7969,7 +7969,6 @@ s32 fn_800169EC(void *arg0) {
 }
 
 #pragma opt_store_scheduling off
-#pragma scheduling off
 #pragma cplusplus on
 extern "C" void fn_80016A00(void *arg0) {
     extern void *lbl_8043B948[4];
@@ -24031,7 +24030,7 @@ void fn_8003C930(void *arg0) {
                 s32 i;
                 for (i = 0; i < (s32)SwapU32_80048E44(M2C_FIELD((p2c = M2C_FIELD(arg0, void **, 0x2C)), u32 *, 0x58)); i++) {
                     if ((s32)SwapU32_80048E44(M2C_FIELD(p2c, u32 *, 0x5C)) == 1 &&
-                        (f32)M2C_FIELD(arg0, s32 *, 0x7C) >= ReadSwapF32(&M2C_FIELD(p2c, f32 *, 0x60))) {
+                        (f32)M2C_FIELD(arg0, s32 *, 0x7C) >= SwapF32_8004B150(&M2C_FIELD(p2c, f32 *, 0x60))) {
                         break;
                     }
                     fn_8003D2D0(arg0, fn_8003F614(arg0), 0);
