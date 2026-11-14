@@ -110,9 +110,8 @@ static inline s32 CriInitSlotsStart8026DA70(void *entries, s32 count) {
 static inline s32 CriInitSlotsStartChk8026DA70(void *entries, s32 count) {
  s32 i;
  s32 *base=(s32*)entries;
- s32 err=0;
  for(i=0;i<count;i++) base[i*0x4C]=1;
- if(err) return 1;
+ if(i!=count) return 1;
  fn_8026C194();
  fn_8026D804();
  return 0;
@@ -1834,10 +1833,9 @@ void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *const p = (S8044E4F0 *) (u8 *) &lbl_8044E4F0;
+    s32 *const n = (s32 *) (u8 *) p;
 
-#pragma peephole off
-    if (!--p->count) {
-#pragma peephole on
+    if (!--*n) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -44627,20 +44625,20 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     extern const u8 lbl_803D2210[16];
     s32 sp10[2];
     s32 sp8[2];
-    void *temp_r31;
 
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
-    temp_r31 = M2C_FIELD(arg0, void **, 0x24);
-    sp10[0] = arg1;
-    sp10[1] = arg2;
-    if (fn_80244A28(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
-        fn_80287F10(temp_r31, 0, 0);
-    } else {
-        fn_80287F10(temp_r31, sp8[0], sp8[1]);
+    {
+        void *temp_r31 = M2C_FIELD(arg0, void **, 0x24);
+        sp10[0] = arg1;
+        sp10[1] = arg2;
+        if (fn_80244A28(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
+            fn_80287F10(temp_r31, 0, 0);
+        } else {
+            fn_80287F10(temp_r31, sp8[0], sp8[1]);
+        }
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
-    return;
 }
 #pragma pop
 
