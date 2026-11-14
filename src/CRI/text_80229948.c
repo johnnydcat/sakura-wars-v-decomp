@@ -5304,7 +5304,8 @@ s32 fn_80230104(s32 arg0, s32 arg1, s32 arg2) {
     return temp_r31;
 }
 
-#pragma fp_precision single
+#pragma push
+#pragma force_fp_precision on
 s32 fn_80230164(s32 arg0, s32 arg1, s32 arg2) {
     typedef struct { u8 pad[0x42]; s16 vol[1]; } VolTbl;
     typedef struct { u8 pad[0x18]; s32 buf[1]; } BufTbl;
@@ -5324,8 +5325,8 @@ s32 fn_80230164(s32 arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 rest;
     s32 work;
-    s32 blocks;
-    s32 bytes;
+    const f64 *bias;
+    const f32 *factor;
 
     base = (arg1 + 0x3F) & ~0x3F;
     rest = arg2 - (base - arg1);
@@ -5394,12 +5395,11 @@ s32 fn_80230164(s32 arg0, s32 arg1, s32 arg2) {
     fn_80240420(M2C_FIELD(p, void **, 0x94), M2C_FIELD(p, s32 *, 8));
     fn_802371DC();
     M2C_FIELD(p, s32 *, 0x38) = lbl_80453660[0];
+    bias=lbl_803CB468;factor=(const f32 *)lbl_803CB460;
     u.words[0] = 0x43300000;
-    bytes=M2C_FIELD(p,s32*,0x24);
-    blocks=bytes/2048;
-    M2C_FIELD(p, s16 *, 0x3C) = blocks;
-    u.words[1] = (s16)blocks ^ 0x80000000;
-    M2C_FIELD(p, s16 *, 0x3E) = *(const f32 *) lbl_803CB460 * (u.d - lbl_803CB468[0]);
+    M2C_FIELD(p, s16 *, 0x3C) = M2C_FIELD(p, s32 *, 0x24) / 2048;
+    u.words[1] = M2C_FIELD(p, s16 *, 0x3C) ^ 0x80000000;
+    M2C_FIELD(p, s16 *, 0x3E) = *factor * (u.d - *bias);
     M2C_FIELD(p, s16 *, 0x40) = 0;
     for (i = 0; i < arg0; i++) {
         ((VolTbl *) p)->vol[i] = -0x80;
@@ -5425,7 +5425,7 @@ s32 fn_80230164(s32 arg0, s32 arg1, s32 arg2) {
     fn_802371E0();
     return (s32) p;
 }
-#pragma fp_precision reset
+#pragma pop
 
 #pragma dont_inline on
 M2C_UNK fn_802305E0(s32 arg0) {
@@ -14344,9 +14344,10 @@ void fn_80244D04(void *arg0) {
 #pragma opt_propagation off
 M2C_UNK fn_80244D08(void) {
  extern HookState lbl_80460E38;
+ extern s32 lbl_80460E48[];
  HookState *state = &lbl_80460E38;
  if (state->callbacks[0].fn) {
- state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
+ state->callbacks[0].fn(lbl_80460E48[1]);
  if (state->depth == 0) state->state = 1;
  return state->depth++;
  }
@@ -24487,7 +24488,7 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     self = (u8 *) arg0;
     buf = (u8 *) arg1;
     ret.value = 0;
-    found.value = ret.value;
+    found.value = 0;
     i = 4;
     n.value = M2C_FIELD(self, s32 *, 0xD58);
     while (i < arg2 - 3) {
@@ -33529,7 +33530,7 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
-#pragma scheduling 7450
+#pragma scheduling 604
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
 
