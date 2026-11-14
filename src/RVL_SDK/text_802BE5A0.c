@@ -1487,12 +1487,12 @@ s32 fn_802BECB0(void) {
     extern u32 lbl_804A6778[];
     extern s32 lbl_80570314;
     u8 buf[28];
-    u32 *base=lbl_804A6778;
-    u16 *v = (u16 *)(base + 0x100);
-    u8 *e = (u8 *)(base + 0x106);
-    u8 *p = buf;
-    s32 n;
-    u32 crc;
+    register u8 *base=(u8*)lbl_804A6778;
+    register u16 *v = (u16 *)(base + 0x400);
+    register u8 *e = base + 0x418;
+    register u8 *p = buf;
+    register s32 n;
+    register u32 crc;
     u16 x0=v[0];
     u16 x1=v[3];
     u16 x2=v[6];
@@ -1525,9 +1525,9 @@ s32 fn_802BECB0(void) {
         fn_802BEBD0();
     }
     crc = -1;
- n=28;
+    n=28;
     while (--n >= 0) {
-        crc = (crc >> 8) ^ base[(u8)crc ^ *p++];
+        crc = (crc >> 8) ^ ((u32*)base)[(u8)crc ^ *p++];
     }
     return crc ^ -1;
 }
@@ -1536,6 +1536,14 @@ s32 fn_802BECB0(void) {
 #pragma function_align 4
 #pragma opt_propagation off
 #pragma opt_common_subs off
+typedef struct Work802BEE30 {
+ u8 pad[0x400];
+ u16 v[12];
+ u8 info[8];
+ u8 pad2[0x10];
+ f64 out[28];
+} Work802BEE30;
+
 void fn_802BEE30(s32 arg0, s32 arg1) {
  extern u32 lbl_804A6778[];
  extern const u32 lbl_80575260,lbl_80575268;
