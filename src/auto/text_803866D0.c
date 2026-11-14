@@ -8056,6 +8056,11 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 }
 #pragma pop
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 BlendLookup(const s32 *tbl, s32 idx) { return tbl[idx]; }
+#pragma pop
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma push
@@ -8139,21 +8144,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl->dst[(flags >> 13) & 3];
+            v = ((const s32 *)tbl)[0 + ((flags >> 13) & 3)];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 16) & 0xF];
+            v = ((const s32 *)tbl)[4 + ((flags >> 16) & 0xF)];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 21) & 3];
+            v = ((const s32 *)tbl)[12 + ((flags >> 21) & 3)];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
