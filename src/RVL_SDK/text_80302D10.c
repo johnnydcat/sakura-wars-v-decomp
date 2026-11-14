@@ -9790,40 +9790,39 @@ void fn_80314430(s32 arg0) {
 }
 
 void fn_80314450(u32 dest,s32 clear){
-extern GXDataPointer __GXData;
+extern GXDataPointer const __GXDataC;
 s32 restore;
 void *gx;
 void *data;
-u32 *pe;
+struct {u32 *p;} saved;
 u32 copy;
 u32 reg;
 if(clear){
-data=__GXData;
+data=__GXDataC;
 reg=M2C_FIELD(data,u32*,0x228); reg=__rlwimi(reg,1,0,31,31); reg=__rlwimi(reg,1,1,30,30); reg=__rlwimi(reg,1,2,29,29); reg=__rlwimi(reg,1,3,28,28);
 *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg;
 reg=M2C_FIELD(data,u32*,0x220); reg=__rlwimi(reg,0,0,31,31); reg=__rlwimi(reg,0,1,30,30);
 *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg;
 }
 restore=0;
-if(clear || ((pe=(u32*)((u8*)(gx=__GXData)+0x22C)),(*pe&7)==3)){
-pe=(u32*)((u8*)(gx=__GXData)+0x22C);
-reg=*pe;
+if(clear || ((saved.p=(u32*)((u8*)(gx=__GXDataC)+0x22C)),(*saved.p&7)==3)){
+saved.p=(u32*)((u8*)(gx=__GXDataC)+0x22C);
+reg=*saved.p;
 if(((reg>>6)&1)==1){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=reg&~0x40U;restore=1;}
 }
 *(volatile u8*)0xCC008000=0x61;
-copy=0;copy=__rlwimi(copy,dest,27,8,31);
-data=__GXData;
-copy=__rlwimi(copy,0x4B,24,0,7);
+data=__GXDataC;
 *(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x230);
 *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x234);
 *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x238);
+copy=0;copy=__rlwimi(copy,dest,27,8,31);copy=__rlwimi(copy,0x4B,24,0,7);
 *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=copy;
 reg=M2C_FIELD(data,u32*,0x23C);
 reg=__rlwimi(reg,clear,11,20,20);reg|=0x4000;reg=__rlwimi(reg,0x52,24,0,7);
 M2C_FIELD(data,u32*,0x23C)=reg;
 *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x23C);
 if(clear){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x228);*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x220);}
-if(restore){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=*pe;}
+if(restore){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=*saved.p;}
 M2C_FIELD(gx,u16*,2)=0;
 }
 
