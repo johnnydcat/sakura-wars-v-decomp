@@ -107,6 +107,13 @@ static inline s32 CriInitSlotsStart8026DA70(void *entries, s32 count) {
  fn_8026D804();
  return 0;
 }
+static inline s32 CriStartOnError8026DA70(s32 err) {
+ if (err != 0) {
+  fn_8026C194();
+  fn_8026D804();
+ }
+ return 0;
+}
 #pragma pop
 #pragma push
 #pragma dont_inline off
@@ -16247,8 +16254,8 @@ void fn_8024935C(void) {
     extern void fn_80249188();
     extern void fn_80249230();
     extern void fn_80249288();
-    s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
-    s32 OSGetCurrentThread();
+    s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
+    s32 fn_80353450();
     s32 fn_803547B0();
     M2C_UNK fn_803546C0(s32, s32);
     s32 OSDisableInterrupts(void);
@@ -16258,25 +16265,20 @@ void fn_8024935C(void) {
     s32 *thread;
     s32 *p;
     u8 *stack;
-    s32 size;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    size = 0x1000;
-    OSCreateThread(p + 0x1E, fn_80249158, 0, stack + size, size, thread[1], 1);
+    fn_80353A10(p + 0x1E, fn_80249158, 0, stack + 0x1000, 0x1000, thread[1], 1);
     stack = (u8 *)(p + 0x744);
-    size = 0x2000;
-    OSCreateThread(p + 0x67E, fn_80249188, 0, stack + size, size, thread[3], 1);
+    fn_80353A10(p + 0x67E, fn_80249188, 0, stack + 0x2000, 0x2000, thread[3], 1);
     stack = (u8 *)(p + 0x100A);
-    size = 0x2000;
-    OSCreateThread(p + 0xF44, fn_80249230, 0, stack + size, size, thread[4], 1);
+    fn_80353A10(p + 0xF44, fn_80249230, 0, stack + 0x2000, 0x2000, thread[4], 1);
     stack = (u8 *)(p + 0x180A);
-    size = 0x2000;
-    OSCreateThread(p + 0xE6, fn_80249288, 0, stack + size, size, thread[6], 1);
-    lbl_8046A1C0[0] = OSGetCurrentThread();
+    fn_80353A10(p + 0xE6, fn_80249288, 0, stack + 0x2000, 0x2000, thread[6], 1);
+    lbl_8046A1C0[0] = fn_80353450();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
         OSDisableScheduler();
@@ -16623,13 +16625,13 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 #pragma opt_lifetimes off
 void fn_80249CF4(void) {
     extern f32 lbl_8046C500[];
-    struct { f32 *p; } base,a,b,c,d,e;
+    f32 (*t)[256] = (f32 (*)[256])lbl_8046C500;
+    struct { f32 *p; } a,b,c,d,e;
     s32 i;
     struct { f32 value; } y;
     f32 v;
 
-    base.p=lbl_8046C500;
-    e.p=base.p+1024; d.p=base.p+768; c.p=base.p+512; b.p=base.p+256; a.p=base.p;
+    e.p=t[4]; d.p=t[3]; c.p=t[2]; b.p=t[1]; a.p=t[0];
 
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
