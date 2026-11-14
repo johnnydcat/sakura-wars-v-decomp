@@ -37992,6 +37992,7 @@ s32 fn_80279DD0(void *arg0) {
     memcpy((u8 *)arg0 + 0x27AC, s_saved30, 0x40);
     return 0;
 }
+#pragma pop
 void fn_80279E98(void *arg0) {
     M2C_UNK memcpy();
 
