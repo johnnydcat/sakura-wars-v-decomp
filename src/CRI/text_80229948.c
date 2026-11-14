@@ -4556,8 +4556,8 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371E0(void);
     void fn_802371E4(void);
     void fn_802371E8(void);
-    s32 prev;
     s32 one;
+    s32 prev;
 
     fn_802371E4();
     fn_802371E4();
@@ -17507,6 +17507,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
 #pragma use_lmw_stmw reset
 #pragma push
 #pragma opt_propagation off
+#pragma scheduling off
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
  s32 mode = *arg2;
