@@ -3101,8 +3101,6 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 a;
-    u16 b;
     s32 i;
     u16 *p;
 
@@ -3110,8 +3108,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     if (i != 0) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
-            a = SwapU16(p[1]);
-            b = SwapU16(p[0]);
+            u16 a = SwapU16(p[1]);
+            u16 b = SwapU16(p[0]);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
@@ -6518,6 +6516,13 @@ void fn_80392D70(void *arg0, void **arg1) {
     M2C_FIELD(temp_r4, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 6);
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u32 MulU32_80392D90(u32 a, u32 b) {
+    return a * b;
+}
+#pragma pop
 #pragma dont_inline on
 #pragma opt_propagation on
 #pragma global_optimizer off
@@ -16649,7 +16654,7 @@ void fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
         fn_803A5454(arg0, &t[4], fn_803A5324(t[4]), fn_803A5770);
         a=*(f32*)&t[11]; r=*(f32*)&t[8]; g=*(f32*)&t[9]; b=*(f32*)&t[10];
         c.a=a; c.r=r; c.g=g; c.b=b;
-        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) << 8) & 0xFF00) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((u32)(u8)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
+        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) << 8) & 0xFF00) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[12];
@@ -17637,7 +17642,8 @@ s32 fn_803A8EA8(M2C_UNK arg0, M2C_UNK arg1) {
     return fn_803A8EB0(arg0, arg1, 0);
 }
 
-#pragma use_lmw_stmw on
+#pragma push
+#pragma scheduling 750
 s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
     s32 fn_803A942C(s32 *, s32);
@@ -17690,7 +17696,7 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     }
     return 1;
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
