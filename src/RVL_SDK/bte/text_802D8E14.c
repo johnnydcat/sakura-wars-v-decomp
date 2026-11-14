@@ -1512,7 +1512,6 @@ fn_8021C474(p+14,(s32)name,32);fn_802D92C0((s32)p);
 #pragma pop
 
 #pragma global_optimizer off
-#pragma scheduling 601
 void fn_802DA750(void) {
  s32 fn_802E3754(s32);
  s32 fn_802DFB14(void *);
