@@ -6945,10 +6945,10 @@ void fn_802332A0(void *arg0) {
  }
  }
  if(M2C_FIELD(arg0,void**,8)!=0 && fn_8022F074(M2C_FIELD(arg0,void**,8))==4) {
- M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
+ M2C_FIELD(arg0,s16*,0x60)=-1;M2C_FIELD(arg0,u8*,1)=6;
  }
  if(M2C_FIELD(arg0,void**,0x94)!=0 && fn_80240A34(M2C_FIELD(arg0,void**,0x94))==3) {
- M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
+ M2C_FIELD(arg0,s16*,0x60)=-1;M2C_FIELD(arg0,u8*,1)=6;
  }
 }
 #pragma pop
