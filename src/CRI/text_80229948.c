@@ -7929,7 +7929,7 @@ void fn_80235CA8(void *arg0) {
  s32 fn_802336F0(void *);
  s32 g; s32 e; s16 *base; s32 f;
  s32 total,c,a,rem,t23,ret,delta,h,q,i; s16 *src,*dst;
- s32 b;
+ register s32 b;
 
  a=M2C_FIELD(arg0,s32 *,0x58);
  c=M2C_FIELD(arg0,s32 *,0x70);
@@ -11728,7 +11728,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -16233,8 +16233,7 @@ void fn_8024935C(void) {
     extern void fn_80249188();
     extern void fn_80249230();
     extern void fn_80249288();
-    s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
-    s32 fn_80353450();
+    s32 OSGetCurrentThread();
     s32 fn_803547B0();
     M2C_UNK fn_803546C0(s32, s32);
     s32 OSDisableInterrupts(void);
@@ -16250,14 +16249,14 @@ void fn_8024935C(void) {
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    fn_80353A10(p + 0x1E, fn_80249158, 0, stack + 0x1000, 0x1000, thread[1], 1);
+    CriCreateThread4935C(p + 0x1E, fn_80249158, stack, 0x1000, thread[1]);
     stack = (u8 *)(p + 0x744);
-    fn_80353A10(p + 0x67E, fn_80249188, 0, stack + 0x2000, 0x2000, thread[3], 1);
+    CriCreateThread4935C(p + 0x67E, fn_80249188, stack, 0x2000, thread[3]);
     stack = (u8 *)(p + 0x100A);
-    fn_80353A10(p + 0xF44, fn_80249230, 0, stack + 0x2000, 0x2000, thread[4], 1);
+    CriCreateThread4935C(p + 0xF44, fn_80249230, stack, 0x2000, thread[4]);
     stack = (u8 *)(p + 0x180A);
-    fn_80353A10(p + 0xE6, fn_80249288, 0, stack + 0x2000, 0x2000, thread[6], 1);
-    lbl_8046A1C0[0] = fn_80353450();
+    CriCreateThread4935C(p + 0xE6, fn_80249288, stack, 0x2000, thread[6]);
+    lbl_8046A1C0[0] = OSGetCurrentThread();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
         OSDisableScheduler();
@@ -16303,16 +16302,15 @@ void fn_802494A4(s32 arg0) {
     M2C_UNK OSResumeThread(volatile void *);
     extern volatile s32 lbl_80462198[];
     extern void *const volatile lbl_803CE860[];
-    volatile s32 *const base = lbl_80462198;
+    volatile s32 *base = lbl_80462198;
     s32 *settings;
-    s32 settingsOff = 0x10;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *)((u8 *)base + settingsOff);
+        settings = (s32 *)((u8 *)lbl_80462198 + 0x10);
         if (arg0 == 0) {
             settings[5] = 0x10;
             base[4] = 1;
@@ -16614,7 +16612,7 @@ void fn_80249CF4(void) {
     struct { f32 value; } y;
     f32 v;
 
-    a = (f32 *)(u32)lbl_8046C500;
+    a = lbl_8046C500;
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
         y.value = 0.5f + v;
@@ -23840,14 +23838,15 @@ void fn_802580C8(void) {
     extern void fn_8025ED50();
     extern void fn_8025F704();
     extern u8 lbl_80471E28[];
+    
 
     memset(&((Unk802580C8Entry*)lbl_80471E28)[0], 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8B), 0, 0x50);
     memset(((Unk802580C8Entry*)table802580C8C), 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8D), 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8E), 0, 0x28);
-
-    ((Unk802580C8Entry*)lbl_80471E28)[0].unk4 = fn_8025ED50;
+    
+((Unk802580C8Entry*)lbl_80471E28)[0].unk4 = fn_8025ED50;
     ((Unk802580C8Entry*)lbl_80471E28)[0].unk8 = fn_8025ED50;
     ((Unk802580C8Entry*)lbl_80471E28)[0].unkC = fn_8025F704;
     ((Unk802580C8Entry*)table802580C8B)[0].unk4 = fn_8025DFF0;
@@ -25736,7 +25735,7 @@ void fn_8025AF9C(void *arg0) {
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
-        s32 cur,prev,p0,p1,p2,p3,p4,p5,p6,p7;
+        s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
         s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
