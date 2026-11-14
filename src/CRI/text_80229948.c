@@ -14501,7 +14501,7 @@ state->depth = state->depth + 1;
 if ((u32)arg1 > 5) HookReportSlot(state, lbl_803CE0E0 + 0xA3);
 else if ((u32)arg0 > 7) HookReportSlot(state, lbl_803CE0E0 + 0xC3);
 else {
-u8 *base=(u8*)state->slots;s32 column=arg1*12;s32 offset=arg0*72;
+u8 *base=(u8*)s_slots;s32 column=arg1*12;s32 offset=arg0*72;
 M2C_FIELD(base,s32*,column+offset)=0;
 row=(struct HookSlot*)(base+offset+column);
 row->arg=0;row->unk8=0;
