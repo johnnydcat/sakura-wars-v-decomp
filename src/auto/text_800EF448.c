@@ -242,6 +242,16 @@ extern const UnkOffsetEntry lbl_803BCB28[12];
 
 typedef struct { s32 a; s32 b; } Pair;
 typedef struct { u8 pad[0x28]; Pair pairs[10]; } Entry;
+typedef struct Entry48D34Fields {
+    u8 pad0[0xC];
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+} Entry48D34Fields;
 
 typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 typedef struct { UnkVec4_1045 a, b; f32 offset; } Bounds80136CB0;
@@ -10207,36 +10217,36 @@ void fn_800FF550(void *arg0) {
 }
 
 #pragma push
-#pragma opt_dead_code on
+#pragma peephole on
 s32 fn_800FF940(void *arg0, s32 arg1) {
     M2C_UNK fn_801C8110();
     extern void *lbl_8056FF68;
     s32 x;
- s16 a,b,rem;
- s32 v;
+    s16 a, b, rem;
+    s32 v;
     if (M2C_FIELD((s32 *) arg0 + arg1, s32 *, 0x60) != 0) return 0;
     x = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
     switch (arg1) {
     case 3:
         if (x == 0) {
-            arg0=M2C_FIELD(arg0,void**,0x4C);
-            b=M2C_FIELD(arg0,s16*,0x7E);
-            a=M2C_FIELD(arg0,s16*,0x7C);
-            rem=a%b;
-            v=rem ? rem : b;
-            if((s16)(a+(b-v))>0) return 1;
+            arg0 = M2C_FIELD(arg0, void **, 0x4C);
+            b = M2C_FIELD(arg0, s16 *, 0x7E);
+            a = M2C_FIELD(arg0, s16 *, 0x7C);
+            rem = a % b;
+            v = rem ? rem : b;
+            if ((s16)(a + (b - v)) > 0) return 1;
         }
         return 0;
     case 10: {
-        s16 a,b,rem;
+        s16 a, b, rem;
         s32 v;
         if (x > 0) {
-            arg0=M2C_FIELD(arg0,void**,0x4C);
-            b=M2C_FIELD(arg0,s16*,0x7E);
-            a=M2C_FIELD(arg0,s16*,0x7C);
-            rem=a%b;
-            v=rem ? rem : b;
-            if((s16)(a+(b-v))>0) return 1;
+            arg0 = M2C_FIELD(arg0, void **, 0x4C);
+            b = M2C_FIELD(arg0, s16 *, 0x7E);
+            a = M2C_FIELD(arg0, s16 *, 0x7C);
+            rem = a % b;
+            v = rem ? rem : b;
+            if ((s16)(a + (b - v)) > 0) return 1;
         }
         return 0;
     }
@@ -27924,11 +27934,11 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0x2A:
         M2C_FIELD(arg0, s32 *, 0x48) &= ~0x10;
-        return;
+        break;
     case 0x2B:
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
-        return;
+        break;
     }
 #pragma peephole reset
 #pragma auto_inline reset
@@ -48683,11 +48693,11 @@ void *mark4;
 void *mark5;
 void *mark6;
 void *mark7;
-s32 b,a; s32 e,d,c,sum,hi,lo; void **list; u8 *entry; void *target,*obj;
+s32 b,a; s32 sum,hi,lo; void **list; u8 *entry; void *target,*obj;
 if(M2C_FIELD(arg0,s32*,0x19C)==6 && M2C_FIELD(arg0,s32*,0x48)==2) {
 entry=(u8*)&lbl_80401440[M2C_FIELD(arg0,s32*,0x198)];
 list=M2C_FIELD(arg0,void***,0x60);
-lo=2*M2C_FIELD(entry,s32*,0x14);
+lo=M2C_FIELD(entry,s32*,0x14)*2;
 hi=M2C_FIELD(entry,s32*,0x20)+M2C_FIELD(entry,s32*,0x1C);
 lo=M2C_FIELD(entry,s32*,0xC)+lo;
 target=list[hi+lo+1];
