@@ -16031,6 +16031,12 @@ void fn_80249034(void) {
 }
 
 #pragma push
+#pragma dont_inline off
+static inline s32 CriOldAt4909C(volatile s32 *p) {
+    return p[6];
+}
+#pragma pop
+#pragma push
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 void fn_8024909C(void) {
@@ -16040,13 +16046,11 @@ void fn_8024909C(void) {
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
-    s32 *sub;
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (s32 *) (base + 4);
-        old = sub[6];
+        old = M2C_FIELD(&base[4], s32 *, 0x18);
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
@@ -16083,7 +16087,7 @@ void fn_80249188(void) {
     extern s32 lbl_80450E24[];
     void (*func)(s32);
     volatile u8 *entry;
-    s32 *counter = lbl_80450E24;
+    s32 *const counter = lbl_80450E24;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
@@ -16401,8 +16405,7 @@ void fn_80249794(s32 *arg0) {
  void fn_8023D67C(void *);
  extern u8 lbl_803CE8D8[];
  extern CriInitOptions49794 lbl_803CE8D4;
- lbl_803CE8D4;
- fn_8023E840((s32)fn_8024978C,0);
+ fn_8023E840((s32)fn_8024978C, (lbl_803CE8D4, 0));
  fn_8023D360(lbl_803CE8D8,fn_80240C18,0);
  fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8+4,fn_8023ED88,0);
@@ -44484,22 +44487,17 @@ typedef struct CriTimer64 {
 #pragma opt_propagation off
 #pragma pool_data on
 void fn_8028678C(s32 arg0) {
-    extern volatile s32 lbl_8048A028[];
-    extern const s8 lbl_803D2208[];
-    volatile s32 *s = lbl_8048A028;
-    volatile s32 *t;
-    s32 sp8;
-    if (fn_8023D288((s8 *)lbl_803D2208, &sp8) == 0) arg0 = sp8;
-    s[0]++;
-    if (s[0] <= 1 || s[1] != arg0) {
-        s[1] = arg0;
-        t = s + 2;
-        if (arg0 == -1) {
-            *(volatile u64 *)t = 1;
-        } else {
-            *(volatile u64 *)t = (u64)(*(u32 *)0x800000F8 >> 2);
-        }
-    }
+extern volatile s32 lbl_8048A028[];
+extern const s8 lbl_803D2208[];
+volatile s32 *s=lbl_8048A028;
+s32 sp8;
+if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
+s[0]++;
+if(s[0]<=1 || s[1]!=arg0){
+s[1]=arg0;
+if(arg0==-1){ *(volatile u64 *)(s+2)=1; }
+else { *(volatile u64 *)(s+2)=(u64)(*(u32 *)0x800000F8>>2); }
+}
 }
 #pragma pop
 extern volatile s32 lbl_8048A028[];
