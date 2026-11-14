@@ -14085,11 +14085,12 @@ f32 fn_800233F0(s32 arg0) {
 extern "C" f32 fn_80023428(void) {
     f32 fn_80381588(u8);
     extern const u8 lbl_803B7918[256];
-    extern u8 lbl_8056FDC0;
+    extern u8 lbl_8056FDC0[8];
     extern const f32 lbl_80570FDC;
-    const u8 *table = lbl_803B7918;
-    u8 idx = ++lbl_8056FDC0;
-    return lbl_80570FDC * fn_80381588(table[idx]);
+    u8 idx;
+
+    idx = ++lbl_8056FDC0[0];
+    return lbl_80570FDC * fn_80381588(lbl_803B7918[idx]);
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -40045,7 +40046,7 @@ static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
     dst->z = q.z;
     dst->w = q.w;
 }
-#pragma scheduling off
+#pragma scheduling on
 void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
     struct Quat sp18;
