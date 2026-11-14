@@ -1615,42 +1615,38 @@ void fn_803882CC(void *arg0) {
 #pragma optimization_level 3
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-s32 fn_803882DC(void *arg0, void *arg1) {
+s32 fn_803882DC(u32 *arg0, u8 *arg1) {
     s32 fn_8039B1D0(s32 *);
     u8 *fn_8039B1D8(u8 *);
     void fn_8039AFEC(u8 *, s32);
     void fn_80382D68(s32, s32);
-    u8 *var_r29;
-    u8 *var_r28;
-    u32 *data;
+    u8 *header;
+    u8 *data;
     u32 x;
     f32 y;
-    u64 *block;
-    u32 *words;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    if (fn_8039B1D0((s32 *) arg1) == 0x484C4D54) {
-        var_r28 = fn_8039B1D8(arg1);
-        if (fn_8039B1D0((s32 *) var_r28) == 0x4B464C4D) {
-            var_r29 = fn_8039B1D8(var_r28);
-            if (!(M2C_FIELD(var_r28, u16 *, 0xC) & 0x100)) {
-                fn_8039AFEC(var_r28, 1);
+    u64 *p;
+    arg0[1] = 0;
+    if (fn_8039B1D0((s32 *)arg1) == 0x484C4D54) {
+        header = fn_8039B1D8(arg1);
+        if (fn_8039B1D0((s32 *)header) == 0x4B464C4D) {
+            data = fn_8039B1D8(header);
+            if (!(M2C_FIELD(header,u16 *,12) & 0x100)) fn_8039AFEC(header,1);
+            x = M2C_FIELD(data,u32 *,0);
+            M2C_FIELD(data,u32 *,0) = __lwbrx(&x,0);
+            y = M2C_FIELD(data,f32 *,4);
+            M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
+            p = M2C_FIELD(data,u64 **,8);
+            if (p) {
+                union { u64 q; u32 w[2]; } value;
+                value.q = *p;
+                *p = SwapU64LocalA(value.q);
             }
-            data = (u32 *) var_r29;
-            x = data[0];
-            data[0] = __lwbrx(&x, 0);
-            y = M2C_FIELD(data, f32 *, 4);
-            M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
-            block = (u64 *) M2C_FIELD(data, void **, 8);
-            if (block != NULL) {
-                words = (u32 *)block;
-                *(u64 *)words = SwapU64Local(*(u64 *)words);
-            }
-            M2C_FIELD(arg0, void **, 0) = var_r29;
-            M2C_FIELD(arg0, void **, 4) = arg1;
+            arg0[0] = (u32)data;
+            arg0[1] = (u32)arg1;
             return 1;
         }
     }
-    fn_80382D68(3, 0xD);
+    fn_80382D68(3,13);
     return 0;
 }
 #pragma pop
@@ -2152,12 +2148,11 @@ u32 b=M2C_FIELD((u8*)M2C_FIELD(arg1,void **,12)+(off4+src4),u32*,0);
 Color4f result, input, product;
 f32 weight;
 
-
+weight=weights[27];
 result.a=lbl_805758F8*(f32)(a>>24); result.b=lbl_805758F8*(f32)((a>>16)&255);
 result.g=lbl_805758F8*(f32)((a>>8)&255); result.r=lbl_805758F8*(f32)(a&255);
 input.a=lbl_805758F8*(f32)(b>>24); input.b=lbl_805758F8*(f32)((b>>16)&255);
 input.g=lbl_805758F8*(f32)((b>>8)&255); input.r=lbl_805758F8*(f32)(b&255);
-weight=weights[27];
 product=ScaleColor893C8(&input,weight);
 result.r=result.r+product.r; result.g=result.g+product.g; result.b=result.b+product.b; result.a=result.a+product.a;
 {u32 r=(u8)(s32)(lbl_805758EC*result.r);u32 g=(u8)(s32)(lbl_805758EC*result.g);u32 a=(s32)(lbl_805758EC*result.a);u32 b=(u8)(s32)(lbl_805758EC*result.b);
@@ -2668,9 +2663,9 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     s32 *pt;
     TriVtx *pv;
     s32 off;
-    u8 *buf1;
-    u8 *buf2;
     struct { s32 value; } boff;
+    u8 *buf2;
+    u8 *buf1;
     s32 outIdx;
     s32 n;
     s32 cnt;
@@ -3106,11 +3101,8 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 spA;
-    u16 sp8;
     u16 a;
     u16 b;
-    u32 t;
     s32 i;
     u16 *p;
 
@@ -3118,12 +3110,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     if (i != 0) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
-            spA = p[1];
-            t = __lhbrx(&spA, 0);
-            a = (u16)t;
-            sp8 = p[0];
-            t = __lhbrx(&sp8, 0);
-            b = (u16)t;
+            a = SwapU16(p[1]);
+            b = SwapU16(p[0]);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
@@ -6531,8 +6519,8 @@ void fn_80392D70(void *arg0, void **arg1) {
 }
 
 #pragma dont_inline on
-#pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
+#pragma global_optimizer off
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     if (arg0 == 8) {
         return (((arg3 >> 3) + (arg4 >> 2) * ((arg1 + 7) >> 3)) << 5) + ((arg3 & 7) + ((arg4 & 3) << 3));
@@ -6540,12 +6528,12 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     if (arg0 == 4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
-    arg2 = arg3 >> 2;
     arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
+    arg2 = arg3 >> 2;
     arg3 = (arg3 & 3) + ((arg4 & 3) << 2);
     return (((arg2 + arg1) << 4) + arg3) * (arg0 >> 3);
 }
-#pragma pop
+#pragma global_optimizer reset
 
 extern s32 lbl_80570B70;
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4);
@@ -8067,7 +8055,8 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 
 #pragma dont_inline on
 #pragma dont_inline on
-#pragma opt_loop_invariants off
+#pragma push
+#pragma pool_data on
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
@@ -8230,7 +8219,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
 }
-#pragma opt_loop_invariants reset
+#pragma pop
 
 #pragma use_lmw_stmw on
 void fn_803967D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
@@ -10608,7 +10597,7 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
             *arg0 = 2;
             return;
         }
-        if ((s32) mode == 0) {
+        if (mode == 0) {
             *arg2 = *arg0;
             return;
         }
@@ -17705,7 +17694,7 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
-#pragma push
+#pragma scheduling reset
 #pragma scheduling 7400
 s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
@@ -17726,16 +17715,16 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     if (arg0 == 0 || M2C_FIELD(arg0, s32 *, 8) != 0 || M2C_FIELD(arg0, s32 *, 0x10) != 0 || arg1 == 0) {
         return 0;
     }
+    x = M2C_FIELD(arg1, s32 *, 4);
     z = M2C_FIELD(arg1, s32 *, 0xC);
     y = M2C_FIELD(arg1, s32 *, 8);
-    x = M2C_FIELD(arg1, s32 *, 4);
     sp10 = x;
     spC = y;
     sp8 = z;
     if (fn_803A922C(info, &sp10, &spC, &sp8) == 0) {
         return 0;
     }
-    if (fn_803A942C((s32 *) arg0, (s32) info) == 0) {
+    if (fn_803A942C((s32 *)arg0, (s32)info) == 0) {
         return 0;
     }
     flags = sp18.unkC;
@@ -17747,7 +17736,7 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma pop
+#pragma scheduling reset
 
 #pragma push
 #pragma global_optimizer off
