@@ -17489,16 +17489,17 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
 #pragma opt_propagation off
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
- s32 mode;
+ void fn_8024B348(Arg8024B4D8, Arg8024B4D8);
  s32 a[8], b[6];
  s32 b3,b2,b1,b0,a5,a4,a3,a2,a1,a0;
+ s32 mode;
  mode = *arg2;
  a0=M2C_FIELD(arg0,s32 *,4); a1=M2C_FIELD(arg0,s32 *,0x14); a2=M2C_FIELD(arg0,s32 *,0x24);
  a3=M2C_FIELD(arg0,s32 *,0x10); a4=M2C_FIELD(arg0,s32 *,0x20); a5=M2C_FIELD(arg0,s32 *,0x30);
  b0=M2C_FIELD(arg1,s32 *,4); b1=M2C_FIELD(arg1,s32 *,8); b2=M2C_FIELD(arg1,s32 *,12); b3=M2C_FIELD(arg1,s32 *,16);
  *(volatile s32 *)&a[0]=a0; *(volatile s32 *)&a[1]=a1; *(volatile s32 *)&a[2]=a2; *(volatile s32 *)&a[3]=a3; *(volatile s32 *)&a[4]=a4; *(volatile s32 *)&a[5]=a5;
  *(volatile s32 *)&b[0]=b0; *(volatile s32 *)&b[1]=b1; *(volatile s32 *)&b[2]=b2; *(volatile s32 *)&b[3]=b3;
- switch(mode) { case 0: fn_8024B348(a,b); break; default: fn_8024B4D8(a,b,(u8 *)mode); break; }
+ if(mode==0) fn_8024B348(a,b); else fn_8024B4D8(a,b,(u8 *)mode);
 }
 #pragma pop
 
@@ -44940,11 +44941,11 @@ s32 fn_80287828(void) {
     return 0x11;
 }
 
-extern Unk8048A038 lbl_8048A038;
 #pragma push
 #pragma peephole off
 #pragma opt_common_subs off
 void fn_80287830(void) {
+    extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_80289068(void);
@@ -44953,7 +44954,7 @@ void fn_80287830(void) {
     UnkInner8048A048 *q;
     Unk8048A038 *p;
 
-    p = &lbl_8048A038;
+    p = (Unk8048A038 *)lbl_8048A038;
     if (p->unk0 < 1) {
         p->unk8 = lbl_803D2460;
         memset(&p->unk10, 0, 0x528);
@@ -44970,16 +44971,17 @@ void fn_80287830(void) {
 }
 #pragma pop
 void fn_802878BC(void) {
+    extern u8 lbl_8048A038[];
     void fn_80287E6C(void);
     void fn_80287CB4(void);
     void fn_8028906C(void);
 
-    if (M2C_FIELD(&lbl_8048A038, s32 *, 0) > 0) {
+    if (M2C_FIELD(lbl_8048A038, s32 *, 0) > 0) {
         fn_80287E6C();
         fn_80287CB4();
         fn_8028906C();
         fn_8024BC70();
-        M2C_FIELD(&lbl_8048A038, s32 *, 0) -= 1;
+        M2C_FIELD(lbl_8048A038, s32 *, 0) -= 1;
     }
 }
 
