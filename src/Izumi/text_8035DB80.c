@@ -1349,7 +1349,7 @@ void fn_8039B674(s32, s32, s32);
 void fn_8039B610(s32, s32);
 void fn_8039D30C(f32);
 void fn_80392710(s32);
-void fn_80392750(s32);
+void fn_80392750(s32, s32);
 void fn_803927B0(s32);
 void fn_8035E0C8(const void *arg0) {
     s32 flags = M2C_FIELD(arg0, const s32 *, 0x10);
@@ -1369,12 +1369,11 @@ void fn_8035E0C8(const void *arg0) {
 #pragma push
 #pragma dont_inline on
 #pragma opt_common_subs off
-#pragma always_inline on
 void fn_8035E150(void *arg0) {
     extern const s32 lbl_803D8758[];
     extern const s32 lbl_803D8768[];
     void fn_80392710(s32);
-    void fn_80392750(s32);
+    void fn_80392750(s32, s32);
     void fn_803927B0(s32);
     u8 bits;
     u32 mode;
@@ -1388,14 +1387,12 @@ void fn_8035E150(void *arg0) {
         if (mode >= 4) {
             mode = 3;
         }
-        fn_80392750(lbl_803D8768[mode]);
+        fn_80392750(lbl_803D8768[mode], mode);
     } else {
         fn_803927B0(0);
     }
     fn_8035E0C8(arg0);
 }
-
-#pragma always_inline reset
 #pragma scheduling on
 #pragma cplusplus on
 extern "C" void fn_8035E1D4(void *arg0) {
