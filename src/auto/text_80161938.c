@@ -9929,6 +9929,7 @@ void fn_801757AC(void *arg0) {
     M2C_FIELD(arg0, u32 *, 4) &= ~0x20000000;
     fn_8000ECA8((const char *) lbl_803C1220 + 0xA1);
 }
+#pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
