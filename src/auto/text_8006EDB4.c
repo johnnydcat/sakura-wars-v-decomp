@@ -14,6 +14,13 @@ typedef struct Table8006EDB4 {
     Entry8006EDB4 a3[8];
 } Table8006EDB4;
 
+typedef struct Tables8006EDB4 {
+    u8 first[0x18];
+    u8 options[0x40];
+    u8 mode[0x18];
+    u8 blend[0x60];
+} Tables8006EDB4;
+
 #pragma push
 #pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
