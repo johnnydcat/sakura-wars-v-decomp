@@ -1719,20 +1719,19 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2)
   M2C_FIELD(arg0, u8 *, 0x40) = 0;
   M2C_FIELD(arg0, u8 *, 0x41) = 0;
   M2C_FIELD(arg0, u8 *, 0x44) = 1;
-  if (arg1 < 4)
-  {
-    a = (u32) base;
-    a = ((u32) base) + 8;
-    offset = arg1 * 0x30;
-    *((u8 *) (a + arg1)) = 0;
-    a = ((u32) base) + 8;
-    OSCreateAlarm((u8 *) (a + offset));
-    a = ((u32) base) + 0xC8;
-    OSCreateAlarm((u8 *) (a + offset));
-    index = arg1 * 4;
-    a = ((u32) base) + 0x188;
-    *((void **) (a + index)) = arg0;
-  }
+     if (arg1 < 4)
+   {
+     a = (u32) base;
+     offset = arg1 * 0x30;
+     *((u8 *) (a + arg1)) = 0;
+     a = ((u32) base) + 8;
+     OSCreateAlarm((u8 *) (a + offset));
+     a = ((u32) base) + 0xC8;
+     OSCreateAlarm((u8 *) (a + offset));
+     index = arg1 * 4;
+     a = ((u32) base) + 0x188;
+     *((void **) (a + index)) = arg0;
+   }
   return arg0;
 }
 #pragma opt_propagation reset
