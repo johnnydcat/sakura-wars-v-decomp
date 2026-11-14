@@ -717,6 +717,18 @@ static inline u64 SwapU64Words(u64 v) {
     return r.q;
 }
 
+static inline s64 SwapS64Local(s64 v) {
+    union { s64 q; u32 w[2]; } r;
+    u32 a, b;
+    u32 *pb = &b;
+    u32 *pa = &a;
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(pa, 0);
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(pb, 0);
+    return r.q;
+}
+
 static inline u64 SwapU64Local(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
@@ -1037,7 +1049,8 @@ void fn_80386C4C(Color4f *arg0, s32 width, s32 height, f32 x, f32 y) {
     *(volatile f32 *)0xCC008000 = 1.0f;
 }
 
-#pragma fp_contract off
+#pragma push
+#pragma optimization_level 3
 s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
 M2C_UNK fn_802158B4();
 M2C_UNK fn_80312C50(s32,s32,s32,s32,s32,s32); M2C_UNK fn_80312EA0(u8);
@@ -1053,7 +1066,7 @@ extern s32 lbl_8056FAD8,lbl_8056FAE4,lbl_8056FAF8,lbl_8056FAFC,lbl_80570AD0,lbl_
 extern f32 lbl_8056FADC,lbl_8056FAE0,lbl_8056FAE8,lbl_8056FB00,lbl_80570AD4;
 extern f32 lbl_8056FAF0[2]; extern u8 lbl_80570AD8;
 extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758BC,lbl_805758C0;
-    u8 *table = lbl_80439B68;
+    struct {u8 *p;} paletteTable;
     f32 matrix[12];
     f32 savedView[6], view[6];
     u8 tex0[32], tex1[32], tex2[32], tex3[32];
@@ -1092,6 +1105,7 @@ extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758B
     void *temp_r4_2;
     void *temp_r5;
 
+    paletteTable.p=lbl_80439B68;
     if (fn_80392878(arg5) == 0) {
         return 0;
     }
@@ -1117,7 +1131,7 @@ extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758B
     view[3] = savedView[3];
     view[4] = savedView[4];
     view[5] = savedView[5];
-    fn_803864E0(table+0x10);
+    fn_803864E0(paletteTable.p+0x10);
     fn_80312EA0(1);
     fn_80314AA0(1);
     fn_80316630(1);
@@ -1165,7 +1179,7 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1;view[3]=temp_f2;
     fn_80316110(0, 0, 0, 0, 1, 0);
     fn_803169A0(1, 1, 0, 5);
     fn_80315350(tex0,0);
-    cC0 = *(Color4f*)table;
+    cC0 = *(Color4f*)paletteTable.p;
     fn_80386AB4(&cC0, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     fn_80316400(7, 0U, 0, 7, 0);
     fn_80316A90(1);
@@ -1276,8 +1290,8 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
                 lbl_80570AD8 = 1;
             }
             color.a = M2C_FIELD(arg4,f32*,0x10);
-            temp_r5 = table + 0x20;
-            color.r = M2C_FIELD(table,f32*,0x20) * lbl_80570AD4;
+            temp_r5 = paletteTable.p + 0x20;
+            color.r = M2C_FIELD(paletteTable.p,f32*,0x20) * lbl_80570AD4;
             color.g = M2C_FIELD(temp_r5,f32*,4) * lbl_80570AD4;
             color.b = M2C_FIELD(temp_r5,f32*,8) * lbl_80570AD4;
             fn_80315350(tex3,0);
@@ -1290,9 +1304,9 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
         fn_80314590(M2C_FIELD(arg1,s32*,0x2C), 1);
         fn_803133F0();
         if (arg3 != NULL) {
-            temp_r4 = table + 0x30;
+            temp_r4 = paletteTable.p + 0x30;
             color.a = M2C_FIELD(temp_r4,f32*,0xC);
-            color.r = M2C_FIELD(table,f32*,0x30) * lbl_8056FB00;
+            color.r = M2C_FIELD(paletteTable.p,f32*,0x30) * lbl_8056FB00;
             color.g = M2C_FIELD(temp_r4,f32*,0x4) * lbl_8056FB00;
             color.b = M2C_FIELD(temp_r4,f32*,0x8) * lbl_8056FB00;
             temp_f1_6 = (f32)M2C_FIELD(arg3,u16*,4);
@@ -1337,12 +1351,12 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
     fn_80316110(0, 0, 0, 0, 1, 0);
     fn_80315350(tex0,0);
     fn_803169A0(1, 1, 0, 5);
-    c40 = *(Color4f*)table;
+    c40 = *(Color4f*)paletteTable.p;
     fn_80386AB4(&c40, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     fn_803169A0(1, 4, 1, 0);
     fn_80315350(tex1,0);
-    temp_r4_2 = table + 0x40;
-    color.r = M2C_FIELD(table,f32*,0x40) * lbl_8056FAE8;
+    temp_r4_2 = paletteTable.p + 0x40;
+    color.r = M2C_FIELD(paletteTable.p,f32*,0x40) * lbl_8056FAE8;
     color.g = M2C_FIELD(temp_r4_2,f32*,4) * lbl_8056FAE8;
     color.b = M2C_FIELD(temp_r4_2,f32*,8) * lbl_8056FAE8;
     color.a = M2C_FIELD(temp_r4_2,f32*,12);
@@ -1355,11 +1369,11 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
         fn_80316110(0, 0, 0, 0, 1, 0);
         fn_803169A0(0, 1, 0, 5);
         fn_80315350(tex1,0);
-                        c20 = *(Color4f*)table;
+                        c20 = *(Color4f*)paletteTable.p;
                         fn_80386AB4(&c20, 0x80, 0x80, lbl_805758A0, lbl_805758BC);
         fn_803169A0(0, 1, 0, 5);
         fn_80315350(tex0,0);
-                        c10 = *(Color4f*)table;
+                        c10 = *(Color4f*)paletteTable.p;
                         fn_80386AB4(&c10, 0x80, 0x80, lbl_805758A0, lbl_805758C0);
     }
     fn_803171C0(savedView[0], savedView[1], savedView[2], savedView[3], savedView[4], savedView[5]);
@@ -1367,7 +1381,7 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
     fn_80316B70(0);
     return 1;
 }
-#pragma fp_contract reset
+#pragma pop
 void fn_80387F70(void) {
 
 }
@@ -7818,7 +7832,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
     u8 *data;
     u32 x;
     f32 y;
-    u64 *p;
+    u64 *__restrict p;
     if (fn_8039B1D0((s32 *)arg1) == 0x4853434D) {
         header = fn_8039B1D8(arg1);
         if (fn_8039B1D0((s32 *)header) == 0x4B46534D) {
@@ -8036,7 +8050,8 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma dont_inline on
 #pragma opt_loop_invariants off
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
-    typedef struct { s32 dst[4]; s32 src[16]; s32 op[4]; } BlendTbl;
+#pragma global_optimizer off
+    typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
@@ -8061,7 +8076,8 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noSrc;
     s32 noDst;
     s32 noOp;
-    BlendTbl *tbl;
+    const BlendTbl *tbl;
+    const s32 *pt;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -8069,7 +8085,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 dst;
     s32 op;
 
-    tbl = (BlendTbl *)(const void *)lbl_803DB588;
+    tbl = (const BlendTbl *)lbl_803DB588;
     cfg = M2C_FIELD(arg1, u32 *, 8);
     vt[3].z = z;
     vt[2].z = z;
@@ -8113,21 +8129,24 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl->dst[(flags >> 13) & 3];
+            pt = tbl->dst;
+            v = pt[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 16) & 0xF];
+            pt = tbl->src;
+            v = pt[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 21) & 3];
+            pt = tbl->op;
+            v = pt[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -8195,6 +8214,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #undef MULC
         fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
+#pragma global_optimizer reset
 }
 #pragma opt_loop_invariants reset
 
@@ -13068,12 +13088,13 @@ void fn_8039F828(f32 *m, const f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
     extern f32 lbl_80575BD0;
+    const volatile f32 *vq = q;
     f32 zz;
     f32 yy;
     f32 xx;
     f32 z2;
-    f32 y2;
     f32 w2;
+    f32 y2;
     f32 x2;
     f32 x;
     f32 y;
@@ -13088,11 +13109,11 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 a;
     f32 b;
 
-    x = q[0];
+    x = vq[0];
     two = lbl_80575BD0;
-    y = q[1];
-    z = q[2];
-    w = q[3];
+    y = vq[1];
+    z = vq[2];
+    w = vq[3];
     x2 = two * x;
     y2 = two * y;
     z2 = two * z;
@@ -15462,7 +15483,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma peephole off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
-    s32 b, a, c, d, f, e, g, h;
+    s32 b, a, c, d, e, f, g, h;
     s32 x;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
@@ -17314,7 +17335,7 @@ s32 fn_803A780C(void *, void *, u32);
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
  u32 v3, v2, v1;
  u32 *swap1=&v1;
- register u32 *swap2=&v2;
+ u32 *swap2=&v2;
  s32 again;
  u32 index=0;
  s32 done=0;
@@ -20157,7 +20178,8 @@ extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
     u8 *data;
     s32 i;
 
-    if (reader->unk4 == NULL) {
+    node = reader->unk4;
+    if (node == NULL) {
         return 0;
     }
     for (i = arg1; i != 0; i--) {
@@ -20173,8 +20195,12 @@ extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
         }
     }
     node = M2C_FIELD(reader->unk4, void **, 0);
-    data = node != NULL ? (u8 *) node + 0xC : lbl_8056FC10;
-    return reader->read(data + reader->unk8);
+    if (node != NULL) {
+        data = (u8 *) node + 0xC;
+    } else {
+        data = lbl_8056FC10;
+    }
+    reader->read(data + reader->unk8);
 }
 #pragma cplusplus reset
 
