@@ -2,10 +2,10 @@
 #include "common.h"
 typedef const void *Arg8029D000;
 static inline void ClearWords8029F3C0(s32 *p) {
- s32 i;
- for (i = 0; i < 16; i++) {
-  p[i] = 0;
- }
+ p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0;
+ p[4] = 0; p[5] = 0; p[6] = 0; p[7] = 0;
+ p[8] = 0; p[9] = 0; p[10] = 0; p[11] = 0;
+ p[12] = 0; p[13] = 0; p[14] = 0; p[15] = 0;
 }
 static inline void InitMemberA0890(void *p) {
  extern u8 lbl_80415D10[];
@@ -1918,7 +1918,7 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
  struct { CallbackNode *v; } node;
- struct { GroupLink *p; } link;
+ union { GroupLink *p; } link;
  CallbackGroup *group;
  if(arg0!=0) {
  if(arg0->handle!=0) {
@@ -3308,23 +3308,22 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    zero = 0;
-    M2C_FIELD(arg0, u32 *, 0x100) = zero;
-    M2C_FIELD(arg0, u32 *, 0x104) = zero;
-    M2C_FIELD(arg0, u32 *, 0x108) = zero;
-    M2C_FIELD(arg0, u32 *, 0x10C) = zero;
-    M2C_FIELD(arg0, u32 *, 0x110) = zero;
-    M2C_FIELD(arg0, u32 *, 0x114) = zero;
-    M2C_FIELD(arg0, u32 *, 0x118) = zero;
-    M2C_FIELD(arg0, u32 *, 0x11C) = zero;
-    M2C_FIELD(arg0, u32 *, 0x120) = zero;
-    M2C_FIELD(arg0, u32 *, 0x124) = zero;
-    M2C_FIELD(arg0, u32 *, 0x128) = zero;
-    M2C_FIELD(arg0, u32 *, 0x12C) = zero;
-    M2C_FIELD(arg0, u32 *, 0x130) = zero;
-    M2C_FIELD(arg0, u32 *, 0x134) = zero;
-    M2C_FIELD(arg0, u32 *, 0x138) = zero;
-    M2C_FIELD(arg0, u32 *, 0x13C) = zero;
+    M2C_FIELD(arg0, u32 *, 0x100) = 0;
+    M2C_FIELD(arg0, u32 *, 0x104) = 0;
+    M2C_FIELD(arg0, u32 *, 0x108) = 0;
+    M2C_FIELD(arg0, u32 *, 0x10C) = 0;
+    M2C_FIELD(arg0, u32 *, 0x110) = 0;
+    M2C_FIELD(arg0, u32 *, 0x114) = 0;
+    M2C_FIELD(arg0, u32 *, 0x118) = 0;
+    M2C_FIELD(arg0, u32 *, 0x11C) = 0;
+    M2C_FIELD(arg0, u32 *, 0x120) = 0;
+    M2C_FIELD(arg0, u32 *, 0x124) = 0;
+    M2C_FIELD(arg0, u32 *, 0x128) = 0;
+    M2C_FIELD(arg0, u32 *, 0x12C) = 0;
+    M2C_FIELD(arg0, u32 *, 0x130) = 0;
+    M2C_FIELD(arg0, u32 *, 0x134) = 0;
+    M2C_FIELD(arg0, u32 *, 0x138) = 0;
+    M2C_FIELD(arg0, u32 *, 0x13C) = 0;
 }
 #pragma opt_lifetimes reset
 #pragma opt_common_subs reset
@@ -3666,7 +3665,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   fn_803519D0(fn_802A7B20()+0x354);
   busy=0;
   i=0;
-  empty=(void*)busy;
+  empty=(void*)(u32)busy;
   offset=0;
   for(; i<16; i++, offset+=4) {
    slot=(void *)((u32)arg0+offset);
