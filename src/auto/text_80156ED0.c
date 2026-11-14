@@ -50,11 +50,10 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
     M2C_FIELD(table, s32 *, 0x1c) = 0;
   }
 
-  new_var2 = (table += 0x24);
-  table = lbl_804027B8;
-  for (i = 0; i < 2; i++, new_var2)
+  clear.p = lbl_804027B8;
+  for (i = 0; i < 2; i++, clear.p += 0x24)
   {
-    M2C_FIELD(table, s32 *, 0) = 0;
+    M2C_FIELD(clear.p, s32 *, 0) = 0;
   }
 
   M2C_FIELD(arg0, s32 *, 0x194) = 0;
