@@ -1464,8 +1464,7 @@ void fn_80368624(void *arg0, s32 x, s32 y, s32 *rect) {
     fn_8039F0F0(lbl_803D89E0 + 0x1DB, (f32)x, (f32)y, M2C_FIELD(info, s32 *, 0x90));
 }
 
-#pragma push
-#pragma dont_inline on
+#pragma scheduling 7400
 void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     extern f32 lbl_805756A8;
     extern const f64 lbl_805756B0;
@@ -1605,7 +1604,7 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
 #undef PRINT
 #undef STR
 }
-#pragma pop
+#pragma scheduling reset
 
 void fn_80369160(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,void *arg5) {
  f32 fn_80381588(u32);
@@ -3991,12 +3990,12 @@ extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     fn_8039289C(temp_r30.value, 0x13, (mode=0, arg1 && (mode=2),mode));
     fn_803914A0(temp_r30.value, arg0);
     fn_80392908(temp_r30.value);
-    mode = 7;
     M2C_FIELD(temp_r31.value, s32 *, 0x124) = 1;
     M2C_FIELD(temp_r30.value, s32 *, 0x48) = M2C_FIELD(temp_r31.value, s32 *, 0x120);
     M2C_FIELD(temp_r30.value, s32 *, 0x50) = 0;
     M2C_FIELD(temp_r30.value, s32 *, 0x4C) = M2C_FIELD(temp_r31.value, s32 *, 0x20);
-    temp_r3 = fn_80362AA4(temp_r31.value, mode, 2);
+    arg2 = 2;
+    temp_r3 = fn_80362AA4(temp_r31.value, 7, arg2);
     if ((s32)temp_r3 == 0) return 0;
     M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), void **, 4) = fn_8036D154;
     M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), s32 *, 0) = temp_r30.value;
@@ -7572,7 +7571,7 @@ void fn_803735D4(void) {
     busy = 1;
     while (busy) {
         busy = 0;
-        for (i = 0; i < (s32)(sizeof(lbl_8050D938) / sizeof(lbl_8050D938[0])); i++) {
+        for (i = 0; i < 0x200; i++) {
             if (lbl_8050D938[i].active) {
                 busy = 1;
                 break;
@@ -16280,8 +16279,6 @@ void fn_80383D20(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
 }
 
-#pragma opt_lifetimes off
-#pragma scheduling 7400
 s32 fn_80383D94(s32 arg0) {
 typedef struct {
 s32 unk0; u32 unk4; s32 unk8; u8 padC[0x14];
