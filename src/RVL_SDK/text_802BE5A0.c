@@ -1543,17 +1543,16 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  extern const f64 lbl_80575270;
  extern u8 lbl_8057032C;extern s32 lbl_80570310;
  u16 table0[3],table1[3],x[3],y[3];
- u32 *base=lbl_804A6778;
+ u8 *base=(u8*)lbl_804A6778;
  s32 i,j;
- u16 *v;u8 *out;
- u8 *const info=(u8*)(base+0x106);
+ u16 *v;u8 *info;u8 *out;
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
- ((u8*)base)[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();
+ base[0x418]=lbl_8057032C;
+ {u32 crc=fn_802BECB0();info=base+0x418;
  if(M2C_FIELD(info,u32*,4)==crc) {
- v=(u16*)(base+0x100);out=(u8*)(base+0x10C);
+ v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
  u16 first=v[0];
  for(j=0;j<3;j++){if(M2C_FIELD(info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
@@ -2199,7 +2198,7 @@ if(changed)fn_802BCB70();
 }
 }
 
-#pragma scheduling 7400
+#pragma scheduling 750
 void fn_802C0AB0(void) {
 s32 WUDGetStatus(void);s32 fn_802D0500(s32);s32 fn_802D0560(s32);
 void fn_802C26D0(void*,s32);void fn_802C2B90(s32,s32);
