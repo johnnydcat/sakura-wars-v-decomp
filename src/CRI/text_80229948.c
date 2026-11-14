@@ -2124,7 +2124,7 @@ s32 fn_8022BC30(s32,s32,s32);
     s32 temp_r0_11;
     s32 temp_r0_13;
     s32 temp_r0_7;
-    s32 temp_r29;
+    s32 var_r27_2;
     s32 temp_r7;
     s32 temp_r7_10;
     s32 temp_r7_12;
@@ -2138,7 +2138,7 @@ s32 fn_8022BC30(s32,s32,s32);
     s32 temp_r8_5;
     s32 temp_r8_6;
     s32 var_r31;
-    s32 var_r27_2;
+    s32 temp_r29;
     s32 var_r3;
     s32 var_r3_2;
     s32 var_r3_3;
@@ -2435,8 +2435,8 @@ loop_57:
     var_r27_2 = 1;
 block_77:
     var_r3_5 = var_r27_2 * 4;
-    temp_r29 = (s32) (lbl_8044ED74 << 0xB) / 4;
     var_r4 = lbl_8044ED60;
+    temp_r29 = (s32) (lbl_8044ED74 << 0xB) / 4;
     for (; var_r27_2 < temp_r29; var_r27_2 += 2, var_r3_5 += 8) {
         if ((s32) M2C_FIELD(temp_r30,u8*,0xF) == 1) {
             temp_r0_7 = var_r4 * 4;
@@ -11687,7 +11687,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -17503,14 +17503,14 @@ void fn_8024B954(void *a, void *b, void *c) {
  f32 *arg0=a,*arg1=b,*arg2=c;
  s32 i;
  for(i=0;i<256;i++) {
- if(i<16) { f32 value=3.0f*(f32)i; *arg0=value/2.0f; }
- else if(i<176) *arg0=(f32)i/2.0f+16.0f;
- else if(i<192) *arg0=(f32)i-72.0f;
- else *arg0=2.0f*(f32)i-264.0f;
- if(i<=104) *arg1=15.0f*(f32)i/13.0f;
- else if(i<152) *arg1=120.0f+(f32)(i-104)/3.0f;
- else *arg1=136.0f+15.0f*(f32)(i-152)/13.0f;
- *arg2=*arg1; ++arg0; ++arg1; ++arg2;
+ if(i<16) { f32 value=3.0f*(f32)i; arg0[i]=value/2.0f; }
+ else if(i<176) arg0[i]=(f32)i/2.0f+16.0f;
+ else if(i<192) arg0[i]=(f32)i-72.0f;
+ else arg0[i]=2.0f*(f32)i-264.0f;
+ if(i<=104) arg1[i]=15.0f*(f32)i/13.0f;
+ else if(i<152) arg1[i]=120.0f+(f32)(i-104)/3.0f;
+ else arg1[i]=136.0f+15.0f*(f32)(i-152)/13.0f;
+ arg2[i]=arg1[i];
  }
 }
 
@@ -24472,7 +24472,7 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *self;
     struct { s32 value; } n;
     struct { s32 value; } ret;
-    struct { s32 value; } found;
+    union { s32 value; u32 bits; } found;
     s32 size;
 
     self = (u8 *) arg0;
