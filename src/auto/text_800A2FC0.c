@@ -461,6 +461,7 @@ static inline void TaskSetFlag(void *p, u32 f) { M2C_FIELD(p,u32*,4) |= f; }
 #pragma cplusplus reset
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 struct Unk803ED228 { s32 a, b, c; };
+extern struct Triple lbl_803ED158;
 extern u8 lbl_803ED188[56];
 typedef struct ResourceA8804 { u8 pad0[4]; u32 flags; u8 pad8[0xC]; s32 resource, count, entries, unk20, data; } ResourceA8804;
 #pragma pack(push, 2)
