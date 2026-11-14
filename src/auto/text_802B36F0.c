@@ -507,7 +507,7 @@ ap->reg_save_area = (char *)&ap - 0x60;
 if (lbl_80570218 != NULL) buf = (char *)lbl_80570218;
 else buf = (char *)__alloca(lbl_8056F5D8);
 n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
-if (n > lbl_8056F5D8 - 1) n = lbl_8056F5D8 - 1;
+n = n > lbl_8056F5D8 - 1 ? lbl_8056F5D8 - 1 : n;
 v0 = arg0->head.v[0];
 v1 = arg0->head.v[1];
 v2 = arg0->head.v[2];
@@ -563,7 +563,7 @@ obj.tail.unk58 = v58t;
 obj.tail.unk5C = v5Ct;
 obj.tail.unk60 = v60t;
 ((M2C_UNK (*)(void *, void *, char *, s32))fn_802B5230)(&obj, arg1, buf, n);
-__dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
+fn_802B31E0(&obj, 0);
 }
 #pragma opt_propagation reset
 
@@ -1094,9 +1094,9 @@ ctx.flags = !space;
 r.l = x;
 w->base.x = x;
 if (useLimit && code != '\n' && prev != 0) {
-Context4C60 ctx2 = ctx;
 Writer4C60 copy;
 Rect4C60 r2;
+Context4C60 ctx2 = ctx;
 M2C_FIELD(&copy, s32 *, 0x00) = M2C_FIELD(w, s32 *, 0x00);
 M2C_FIELD(&copy, s32 *, 0x04) = M2C_FIELD(w, s32 *, 0x04);
 M2C_FIELD(&copy, s32 *, 0x08) = M2C_FIELD(w, s32 *, 0x08);
@@ -2402,160 +2402,114 @@ f32 fn_802B7460(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
     return w;
 }
 
-s32 fn_802B75C0(Obj802B42E0 *arg0, f32 *rect, const char **ppStr, s32 length) {
+s32 fn_802B75C0(Obj802B42E0 *arg0, f32 *rectArg, const char **ppStr, s32 len) {
 #pragma cplusplus on
-    struct Ctx { Obj802B42E0 *writer; const char *str; s32 x; s32 y; s32 flags; };
-    f32 r2[4];
-    f32 r1[4];
-    Reader802B75C0 reader;
-    Ctx ctx2;
-    Ctx ctx;
-    Obj802B42E0 copy;
-    const char *str = *ppStr;
-    const char *end = (const char *)((const u16 *)str + length);
-    bool useLimit = M2C_FIELD(arg0, f32 *, 0x4C) < lbl_80575240;
-    f32 x = lbl_80575244;
-    struct {s32 value;} zero = {0};
-    s32 charSpace = 0;
-    s32 overLimit = 0;
-    const char *prev;
-    u16 code;
-    s32 op;
-    s32 h;
-
-    ctx.writer = arg0;
-    ctx.str = str;
-    ctx.x = zero.value;
-    ctx.y = zero.value;
-    ctx.flags = zero.value;
-    ((void (*)(void *, void *))fn_80293280)(&reader, M2C_FIELD(arg0, void **, 0x48));
-    rect[0] = lbl_80575244;
-    rect[2] = lbl_80575244;
-    if (M2C_FIELD(arg0, Font802B75C0 **, 0x48) != 0) {
-        h = M2C_FIELD(arg0, Font802B75C0 **, 0x48)->v11();
-    } else {
-        h = zero.value;
-    }
-    {
-        f32 scale=M2C_FIELD(arg0, f32 *, 0x28);
-        f32 height=(f32)h;
-        f32 lh=M2C_FIELD(arg0, f32 *, 0x54)+height*scale;
-        rect[1] = lbl_80575244 > lh ? lh : lbl_80575244;
-    }
-    if (M2C_FIELD(arg0, Font802B75C0 **, 0x48) != 0) {
-        h = M2C_FIELD(arg0, Font802B75C0 **, 0x48)->v11();
-    } else {
-        h = 0;
-    }
-    {
-        f32 scale=M2C_FIELD(arg0, f32 *, 0x28);
-        f32 height=(f32)h;
-        f32 lh=M2C_FIELD(arg0, f32 *, 0x54)+height*scale;
-        rect[3] = lbl_80575244 < lh ? lh : lbl_80575244;
-    }
-    prev = 0;
-    reader.pos = str;
-    code = (reader.*reader.next)();
-    while (reader.pos <= end) {
-        if (code < ' ') {
-            r1[0] = x;
-            r1[1] = lbl_80575244;
-            r1[2] = lbl_80575244;
-            r1[3] = lbl_80575244;
-            ctx.str = reader.pos;
-            ctx.flags = !charSpace;
-            M2C_FIELD(arg0, f32 *, 0x2C) = x;
-            if (useLimit && code != '\n' && prev != 0) {
-                ctx2.writer = ctx.writer;
-                ctx2.str = ctx.str;
-                ctx2.x = ctx.x;
-                ctx2.y = ctx.y;
-                ctx2.flags = ctx.flags;
-                M2C_FIELD(&copy, s32 *, 0x00) = M2C_FIELD(arg0, s32 *, 0x00);
-                M2C_FIELD(&copy, s32 *, 0x04) = M2C_FIELD(arg0, s32 *, 0x04);
-                M2C_FIELD(&copy, s32 *, 0x08) = M2C_FIELD(arg0, s32 *, 0x08);
-                M2C_FIELD(&copy, s32 *, 0x0C) = M2C_FIELD(arg0, s32 *, 0x0C);
-                M2C_FIELD(&copy, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0x10);
-                M2C_FIELD(&copy, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x14);
-                M2C_FIELD(&copy, s32 *, 0x18) = M2C_FIELD(arg0, s32 *, 0x18);
-                M2C_FIELD(&copy, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0x1C);
-                M2C_FIELD(&copy, s32 *, 0x20) = M2C_FIELD(arg0, s32 *, 0x20);
-                M2C_FIELD(&copy, Pair802B47E0 *, 0x24) = M2C_FIELD(arg0, Pair802B47E0 *, 0x24);
-                M2C_FIELD(&copy, Pair802B47E0 *, 0x2C) = M2C_FIELD(arg0, Pair802B47E0 *, 0x2C);
-                M2C_FIELD(&copy, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34);
-                M2C_FIELD(&copy, Pair802B47E0 *, 0x38) = M2C_FIELD(arg0, Pair802B47E0 *, 0x38);
-                M2C_FIELD(&copy, u16 *, 0x40) = M2C_FIELD(arg0, u16 *, 0x40);
-                M2C_FIELD(&copy, u8 *, 0x42) = M2C_FIELD(arg0, u8 *, 0x42);
-                M2C_FIELD(&copy, u8 *, 0x43) = M2C_FIELD(arg0, u8 *, 0x43);
-                M2C_FIELD(&copy, f32 *, 0x44) = M2C_FIELD(arg0, f32 *, 0x44);
-                M2C_FIELD(&copy, void **, 0x48) = M2C_FIELD(arg0, void **, 0x48);
-                M2C_FIELD(&copy, f32 *, 0x4C) = M2C_FIELD(arg0, f32 *, 0x4C);
-                M2C_FIELD(&copy, f32 *, 0x50) = M2C_FIELD(arg0, f32 *, 0x50);
-                M2C_FIELD(&copy, f32 *, 0x54) = M2C_FIELD(arg0, f32 *, 0x54);
-                M2C_FIELD(&copy, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x58);
-                M2C_FIELD(&copy, s32 *, 0x5C) = M2C_FIELD(arg0, s32 *, 0x5C);
-                M2C_FIELD(&copy, s32 *, 0x60) = M2C_FIELD(arg0, s32 *, 0x60);
-                r2[0] = lbl_80575244;
-                r2[1] = lbl_80575244;
-                r2[2] = lbl_80575244;
-                r2[3] = lbl_80575244;
-                ctx2.writer = &copy;
-                M2C_FIELD(&copy, TagProc802B75C0 **, 0x60)->calcRect(r2, code, &ctx2);
-                if (r2[2] - r2[0] > lbl_80575244 && M2C_FIELD(&copy, f32 *, 0x2C) - *(f32 *)&ctx.x > M2C_FIELD(arg0, f32 *, 0x4C)) {
-                    reader.pos = prev;
-                    overLimit = 1;
-                    code = '\n';
-                    __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&copy, 0);
-                    continue;
-                }
-                __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&copy, 0);
-            }
-            op = M2C_FIELD(arg0, TagProc802B75C0 **, 0x60)->calcRect(r1, code, &ctx);
-            reader.pos = ctx.str;
-            rect[0] = rect[0] > r1[0] ? r1[0] : rect[0];
-            rect[1] = rect[1] > r1[1] ? r1[1] : rect[1];
-            rect[2] = rect[2] < r1[2] ? r1[2] : rect[2];
-            rect[3] = rect[3] < r1[3] ? r1[3] : rect[3];
-            x = M2C_FIELD(arg0, f32 *, 0x2C);
-            if (op == 4) {
-                *ppStr += length * 2;
-                return 0;
-            } else if (op == 1) {
-                charSpace = 0;
-            } else if (op == 2) {
-                charSpace = 1;
-            } else if (op == 3) {
-                break;
-            }
-        } else {
-            f32 dx = lbl_80575244;
-            if (charSpace) {
-                dx += M2C_FIELD(arg0, f32 *, 0x50);
-            }
-            if (M2C_FIELD(arg0, u8 *, 0x43)) {
-                dx += M2C_FIELD(arg0, f32 *, 0x44);
-            } else {
-                f32 sx = M2C_FIELD(arg0, f32 *, 0x24);
-                dx += (f32)M2C_FIELD(arg0, Font802B75C0 **, 0x48)->charWidth(code) * sx;
-            }
-            if (useLimit && prev != 0 && x + dx > M2C_FIELD(arg0, f32 *, 0x4C)) {
-                reader.pos = prev;
-                overLimit = 1;
-                code = '\n';
-                continue;
-            }
-            x += dx;
-            rect[0] = rect[0] > x ? x : rect[0];
-            rect[2] = rect[2] < x ? x : rect[2];
-            charSpace = 1;
-        }
-        if (useLimit) {
-            prev = reader.pos;
-        }
-        code = (reader.*reader.next)();
-    }
-    *ppStr = reader.pos;
-    return overLimit;
+extern const f32 lbl_80575240;
+extern const f32 lbl_80575244;
+Writer4C60 *w = (Writer4C60 *)arg0;
+Rect4C60 *rect = (Rect4C60 *)rectArg;
+const char **pStr = ppStr;
+const char *start=*pStr;
+const char *end = start + len*2;
+bool useLimit = w->limit < lbl_80575240;
+Context4C60 ctx = { w, start, 0, 0, 0 };
+f32 x = lbl_80575244;
+f32 scale;
+bool space = 0;
+bool over = 0;
+const char *prev;
+Reader4C60 reader;
+u16 code;
+f32 top;
+f64 lh;
+Rect4C60 r = {lbl_80575244,lbl_80575244,lbl_80575244,lbl_80575244};
+((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, w->base.font);
+rect->l = lbl_80575244;
+rect->r = lbl_80575244;
+{ s32 h=w->base.font ? ((Font4C60 *)w->base.font)->height() : 0; f32 scale=w->base.scaleY; f32 height=(f32)h; top=w->lineSpace+height*scale; }
+rect->t = lbl_80575244 > top ? top : lbl_80575244;
+{ s32 h=w->base.font ? ((Font4C60 *)w->base.font)->height() : 0; f32 scale=w->base.scaleY; f32 height=(f32)h; lh=w->lineSpace+height*scale; }
+rect->b = lbl_80575244 < lh ? lh : lbl_80575244;
+r.l=rect->l;r.t=rect->t;r.r=rect->r;r.b=rect->b;
+prev = 0;
+reader.p = start;
+code = (reader.*reader.next)();
+while (reader.p <= end) {
+if (code < ' ') {
+s32 op;
+r.t = lbl_80575244; r.r = lbl_80575244; r.b = lbl_80575244;
+ctx.str = reader.p;
+ctx.flags = !space;
+r.l = x;
+w->base.x = x;
+if (useLimit && code != '\n' && prev != 0) {
+Rect4C60 r2;
+Context4C60 ctx2 = ctx;
+Writer4C60 copy;
+M2C_FIELD(&copy, s32 *, 0x00) = M2C_FIELD(w, s32 *, 0x00);
+M2C_FIELD(&copy, s32 *, 0x04) = M2C_FIELD(w, s32 *, 0x04);
+M2C_FIELD(&copy, s32 *, 0x08) = M2C_FIELD(w, s32 *, 0x08);
+M2C_FIELD(&copy, s32 *, 0x0C) = M2C_FIELD(w, s32 *, 0x0C);
+M2C_FIELD(&copy, s32 *, 0x10) = M2C_FIELD(w, s32 *, 0x10);
+M2C_FIELD(&copy, s32 *, 0x14) = M2C_FIELD(w, s32 *, 0x14);
+M2C_FIELD(&copy, s32 *, 0x18) = M2C_FIELD(w, s32 *, 0x18);
+M2C_FIELD(&copy, s32 *, 0x1C) = M2C_FIELD(w, s32 *, 0x1C);
+M2C_FIELD(&copy, s32 *, 0x20) = M2C_FIELD(w, s32 *, 0x20);
+M2C_FIELD(&copy, Pair802B47E0 *, 0x24) = M2C_FIELD(w, Pair802B47E0 *, 0x24);
+M2C_FIELD(&copy, Pair802B47E0 *, 0x2C) = M2C_FIELD(w, Pair802B47E0 *, 0x2C);
+M2C_FIELD(&copy, s32 *, 0x34) = M2C_FIELD(w, s32 *, 0x34);
+M2C_FIELD(&copy, Pair802B47E0 *, 0x38) = M2C_FIELD(w, Pair802B47E0 *, 0x38);
+M2C_FIELD(&copy, u16 *, 0x40) = M2C_FIELD(w, u16 *, 0x40);
+M2C_FIELD(&copy, u8 *, 0x42) = M2C_FIELD(w, u8 *, 0x42);
+M2C_FIELD(&copy, u8 *, 0x43) = M2C_FIELD(w, u8 *, 0x43);
+M2C_FIELD(&copy, f32 *, 0x44) = M2C_FIELD(w, f32 *, 0x44);
+M2C_FIELD(&copy, void **, 0x48) = M2C_FIELD(w, void **, 0x48);
+M2C_FIELD(&copy, f32 *, 0x4C) = M2C_FIELD(w, f32 *, 0x4C);
+M2C_FIELD(&copy, f32 *, 0x50) = M2C_FIELD(w, f32 *, 0x50);
+M2C_FIELD(&copy, f32 *, 0x54) = M2C_FIELD(w, f32 *, 0x54);
+M2C_FIELD(&copy, s32 *, 0x58) = M2C_FIELD(w, s32 *, 0x58);
+M2C_FIELD(&copy, s32 *, 0x5C) = M2C_FIELD(w, s32 *, 0x5C);
+M2C_FIELD(&copy, s32 *, 0x60) = M2C_FIELD(w, s32 *, 0x60);
+r2.l = lbl_80575244; r2.t = lbl_80575244; r2.r = lbl_80575244; r2.b = lbl_80575244;
+ctx2.writer = &copy;
+copy.tag->calc(&r2, code, &ctx2);
+if (r2.r - r2.l > lbl_80575244 && copy.base.x - ctx.x > w->limit) {
+over = 1; code = '\n'; reader.p = prev;
+__dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&copy, 0);
+continue;
+}
+__dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&copy, 0);
+}
+op = w->tag->calc(&r, code, &ctx);
+reader.p = ctx.str;
+rect->l = rect->l > r.l ? r.l : rect->l;
+rect->t = rect->t > r.t ? r.t : rect->t;
+rect->r = rect->r < r.r ? r.r : rect->r;
+rect->b = rect->b < r.b ? r.b : rect->b;
+x = w->base.x;
+if (op == 4) { *pStr += len*2; return 0; }
+else if (op == 1) space = 0;
+else if (op == 2) space = 1;
+else if (op == 3) break;
+} else {
+f32 cx = lbl_80575244;
+if (space) cx += w->charSpace;
+if (w->base.flag) cx += w->base.width;
+else { scale = w->base.scaleX; s32 width = ((Font4C60 *)w->base.font)->width(code); cx += (f32)width * scale; }
+if (useLimit && prev != 0 && x + cx > w->limit) {
+over = 1; code = '\n'; reader.p = prev;
+continue;
+}
+x += cx;
+rect->l = rect->l > x ? x : rect->l;
+rect->r = rect->r < x ? x : rect->r;
+space = 1;
+}
+if (useLimit) prev = reader.p;
+code = (reader.*reader.next)();
+}
+*pStr = reader.p;
+return over;
 #pragma cplusplus reset
 }
 
