@@ -280,6 +280,10 @@ void fn_8006FF74(void *arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+static inline s32 ReadBE32(u8 *p) {
+    u32 v = M2C_FIELD(p, u32 *, 0);
+    return (s32)__lwbrx(&v, 0);
+}
 extern "C" void fn_8006FFBC(void *arg0) {
     char *base = (char *)lbl_803E7C98;
     s32 sp18;
@@ -289,12 +293,11 @@ extern "C" void fn_8006FFBC(void *arg0) {
     s16 t16a;
     s16 t16b;
     u32 *hdr;
+    u8 *sec;
     u8 *chunk;
     s32 count;
     s32 hsize;
-    u8 *ent;
     s32 i;
-    u8 *sec;
     s16 x;
     s16 y;
     u32 flags;
@@ -302,6 +305,7 @@ extern "C" void fn_8006FFBC(void *arg0) {
     Obj *o;
     void *p;
     u8 *e;
+    u8 *ent;
     s16 *py;
     s16 *px;
 
