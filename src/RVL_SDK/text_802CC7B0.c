@@ -2773,6 +2773,8 @@ static inline u8 *AllocDevSlot_802CEA50(void) {
     return dev;
 }
 #pragma push
+#pragma global_optimizer off
+#pragma opt_strength_reduction off
 #pragma opt_propagation off
 extern u8 lbl_804AA480[];
 static inline u8 *MgrCEA50(void) { return lbl_804AA480; }
@@ -2817,7 +2819,7 @@ s32 fn_802CEA50(void) {
     SCGetBtDeviceInfoArray(base + 0x8B8);
     SCGetBtCmpDevInfoArray(base + 0x1F60);
     db = base + 0x8B8;
-    state = MgrCEA50();
+    state = lbl_804AA480;
     entries = db + 1;
     state[0x6E9] = 0;
     addr = entries;
@@ -2864,7 +2866,7 @@ s32 fn_802CEA50(void) {
         }
     }
     if (lbl_8056F638 != 0 && fn_8021864C(base + 0x8B8 + 0x3DB, str + 0x27C, 0x10) == 0) {
-        state = MgrCEA50();
+        state = lbl_804AA480;
         level = OSDisableInterrupts();
         if (state[0x6E9] == 0) {
             s32 n;
@@ -2899,7 +2901,7 @@ s32 fn_802CEA50(void) {
         u8 *link;
         s32 k;
         added = added;
-        state = MgrCEA50();
+        state = lbl_804AA480;
         db2 = base + 0x1F60;
         base[0x8B8] = added;
         count = base[0x1F60];
@@ -2948,7 +2950,7 @@ s32 fn_802CEA50(void) {
             }
         }
     }
-    state = MgrCEA50();
+    state = lbl_804AA480;
     state[0x6E9] = 0;
     state[0x10] = 4;
     memset(base + 0x1F60, 0, 0x205);
@@ -3272,22 +3274,22 @@ M2C_UNK fn_802CFDF0(void) {
 
 #pragma dont_inline off
 void fn_802CFE00(s32 arg0) {
-void WUD_DEBUGPrint(s32,...); extern char lbl_804198F4[];
+void fn_802D33E0(s32,...); extern char lbl_804198F4[];
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
-void OSCancelAlarm(void*); void OSCreateAlarm(void*);
-s64 OSGetTime(void); void OSSetPeriodicAlarm(void*,s64,s64,void(*)(void));
+void fn_8034B0C0(void*); void OSCreateAlarm(void*);
+s64 OSGetTime(void); void fn_8034B030(void*,s64,s64,void(*)(void));
 M2C_UNK memset(void*,s32,s32); M2C_UNK memcpy(void*,void*,s32);
 s32 level,inner,busy;
 u8 count;
 u8 *buf,*address,*name,*key;
 DevLruNode *node; s32 i;
 u8 *base=lbl_804AA480;
-WUD_DEBUGPrint((s32)lbl_804198F4);
+fn_802D33E0((s32)lbl_804198F4);
 level=OSDisableInterrupts();
 inner=OSDisableInterrupts();
 if(!base[12] && !base[13] && base[15]==4 && base[16]==6) {OSRestoreInterrupts(inner);busy=0;}
 else {OSRestoreInterrupts(inner);busy=1;}
-if(busy) OSCancelAlarm(base+0x710);
+if(busy) fn_8034B0C0(base+0x710);
 buf=lbl_804AAD38;
 memset(buf+1,0,0x2bc);
 node=*(DevLruNode**)(lbl_804AA480+0x64);
@@ -3311,7 +3313,7 @@ inner=OSDisableInterrupts();count=lbl_804AA480[0x13];OSRestoreInterrupts(inner);
 lbl_804AC3E0[0]=count;
 } else lbl_804AC3E0[0]=0;
 base[0x11]=1;OSCreateAlarm(base+0x710);
-OSSetPeriodicAlarm(base+0x710,OSGetTime(),(s64)((*(u32*)0x800000F8/4)/1000*10),(void(*)(void))fn_802CF8C0);
+fn_8034B030(base+0x710,OSGetTime(),(s64)((*(u32*)0x800000F8/4)/1000*10),(void(*)(void))fn_802CF8C0);
 base[0x708]=4;OSRestoreInterrupts(level);
 }
 M2C_UNK WUDGetStatus(void);
