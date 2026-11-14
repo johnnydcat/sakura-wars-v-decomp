@@ -41033,10 +41033,6 @@ s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
 }
 #pragma opt_epilogue reset
 
-void fn_8027F514(void) {
-
-}
-
 s32 fn_8027F518(void *arg0, s32 *arg1, s32 *arg2) {
     s32 spC;
     s32 sp8;
@@ -41751,10 +41747,6 @@ s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     return (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
 }
 #pragma pop
-
-void fn_80280CB0(void) {
-
-}
 
 void fn_80280CB4(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD((arg0 + (arg1 * 0x44)), s32 *, 0x1FD8) = arg2;
@@ -45695,10 +45687,6 @@ s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
 #pragma opt_propagation reset
 #pragma optimization_level 4
 #pragma scheduling reset
-
-void fn_80289298(void) {
-
-}
 
 void fn_8028929C(void) {
     M2C_UNK fn_8028B004();

@@ -20198,10 +20198,6 @@ extern "C" s32 fn_803AD0C0(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
-void fn_803AD10C(void) {
-
-}
-
 #pragma cplusplus on
 extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
     extern u8 *lbl_8056FC10;
@@ -20235,10 +20231,6 @@ extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
     return reader->read(data + reader->unk8);
 }
 #pragma cplusplus reset
-
-void fn_803AD1A8(void) {
-
-}
 
 s32 fn_803AD1AC(void *arg0, u8 *arg1) {
     u8 temp_r4;

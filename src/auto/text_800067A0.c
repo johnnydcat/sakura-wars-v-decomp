@@ -1612,10 +1612,6 @@ s32 fn_80009C68(s32 arg0) {
 }
 #pragma global_optimizer reset
 
-void fn_80009CB4(void) {
-
-}
-
 M2C_UNK fn_80009CB8(s32 arg0) {
     extern const IdEntry lbl_803B32F8[];
     s32 fn_80009C68(s32);

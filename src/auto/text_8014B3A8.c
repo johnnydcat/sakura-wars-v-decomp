@@ -4274,10 +4274,6 @@ extern "C" void fn_80153488(void *arg0, s32 arg1) {
 #pragma cplusplus off
 #pragma cplusplus off
 
-void fn_80153518(void) {
-
-}
-
 void fn_8015351C(void *arg0, void *arg1) {
     u32 i;
     void *elem;

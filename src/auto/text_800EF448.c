@@ -10238,10 +10238,6 @@ s32 fn_800FF940(void *arg0, s32 arg1) {
 }
 #pragma pop
 
-void fn_800FFA1C(void) {
-
-}
-
 s32 fn_800FFA20(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
 
@@ -18696,10 +18692,6 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
 #pragma opt_common_subs reset
 #pragma scheduling reset
 #pragma cplusplus reset
-void fn_8010EAA4(void) {
-
-}
-
 s32 fn_8010EAA8(void *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
     s32 fn_8010E278(s32, void *, s32);
@@ -27930,10 +27922,6 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
 #pragma peephole reset
 #pragma auto_inline reset
 #pragma cplusplus reset
-
-void fn_8011FD78(void) {
-
-}
 
 #pragma dont_inline on
 s32 fn_8011FD7C(void *arg0, s32 arg1) {

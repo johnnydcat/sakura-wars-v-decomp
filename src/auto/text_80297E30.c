@@ -1078,7 +1078,6 @@ extern "C" s32 fn_80299EC0(VObj **arg0, s32 arg1);
 
 #pragma cplusplus reset
 
-void fn_80299EF4(void);
 
 s32 fn_80299F00(void *arg0);
 

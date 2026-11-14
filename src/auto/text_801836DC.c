@@ -15377,10 +15377,6 @@ s32 fn_801A1818(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
 }
 #pragma pop
 
-void fn_801A187C(void) {
-
-}
-
 #pragma push
 #pragma dont_inline off
 void fn_801A1880(s32 arg0) {
@@ -15401,10 +15397,6 @@ return fn_801A0F20(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * volatile 
 }
 #pragma scheduling reset
 #pragma pop
-void fn_801A1914(void) {
-
-}
-
 s32 fn_801A1918(s32 arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
@@ -29560,10 +29552,6 @@ return ((s32 (*)(f32,s32,s32,s32,s32,s32))fn_801A0C20)(M2C_FIELD(temp_r8,f32*,0x
 }
 #pragma opt_dead_code reset
 #pragma pop
-void fn_801BE0EC(void) {
-
-}
-
 void fn_801BE0F0(void *arg0, s32 arg1) {
  void fn_801A0DC8(s32, s32);
  extern void *lbl_8056FF88;
