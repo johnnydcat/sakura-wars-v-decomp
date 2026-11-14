@@ -16194,7 +16194,7 @@ s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
 static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
     OSCreateThread(th, fn, 0, stack + size, size, prio, 1);
 }
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_8024935C(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
@@ -16212,19 +16212,24 @@ void fn_8024935C(void) {
     s32 *thread;
     s32 *p;
     u8 *stack;
+    u8 *end;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    CriCreateThread4935C(p + 0x1E, fn_80249158, stack, 0x1000, thread[1]);
+    end = stack + 0x1000;
+    CriCreateThread4935C(p + 0x1E, fn_80249158, end, 0x1000, thread[1]);
     stack = (u8 *)(p + 0x744);
-    CriCreateThread4935C(p + 0x67E, fn_80249188, stack, 0x2000, thread[3]);
+    end = stack + 0x2000;
+    CriCreateThread4935C(p + 0x67E, fn_80249188, end, 0x2000, thread[3]);
     stack = (u8 *)(p + 0x100A);
-    CriCreateThread4935C(p + 0xF44, fn_80249230, stack, 0x2000, thread[4]);
+    end = stack + 0x2000;
+    CriCreateThread4935C(p + 0xF44, fn_80249230, end, 0x2000, thread[4]);
     stack = (u8 *)(p + 0x180A);
-    CriCreateThread4935C(p + 0xE6, fn_80249288, stack, 0x2000, thread[6]);
+    end = stack + 0x2000;
+    CriCreateThread4935C(p + 0xE6, fn_80249288, end, 0x2000, thread[6]);
     lbl_8046A1C0[0] = OSGetCurrentThread();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
@@ -23810,15 +23815,14 @@ void fn_802580C8(void) {
     extern void fn_8025ED50();
     extern void fn_8025F704();
     extern u8 lbl_80471E28[];
-    
 
     memset(&((Unk802580C8Entry*)lbl_80471E28)[0], 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8B), 0, 0x50);
     memset(((Unk802580C8Entry*)table802580C8C), 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8D), 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8E), 0, 0x28);
-    
-((Unk802580C8Entry*)lbl_80471E28)[0].unk4 = fn_8025ED50;
+
+    ((Unk802580C8Entry*)lbl_80471E28)[0].unk4 = fn_8025ED50;
     ((Unk802580C8Entry*)lbl_80471E28)[0].unk8 = fn_8025ED50;
     ((Unk802580C8Entry*)lbl_80471E28)[0].unkC = fn_8025F704;
     ((Unk802580C8Entry*)table802580C8B)[0].unk4 = fn_8025DFF0;
