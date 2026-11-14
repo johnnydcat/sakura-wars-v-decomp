@@ -16136,8 +16136,8 @@ static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, v
 #pragma optimize_for_size on
 void fn_80249288(void) {
  s32 fn_80245BD0(void);
- M2C_UNK OSResumeThread(volatile void *);
- M2C_UNK OSSuspendThread(void *);
+ M2C_UNK fn_803540A0(volatile void *);
+ M2C_UNK fn_80354340(void *);
  M2C_UNK fn_803546C0(s32,s32);
  extern volatile s32 lbl_80462198[];
  volatile s32 *p=lbl_80462198;
@@ -16149,16 +16149,15 @@ void fn_80249288(void) {
  while(p[0x9E8/4]==1) {
  p[0x54/4]++;
  result=fn_80245BD0();
- if(result!=0 && p[0x44/4]!=1) continue;
-{
+ if(result==0 || p[0x44/4]==1) {
  if(p[0x44/4]==1) {
  p[0x44/4]=zero;
  fn_803546C0((s32)(p+0x398/4),M2C_FIELD(settings,volatile s32 *,0x18));
  }
  func=(void (*)(s32))M2C_FIELD(callback,volatile s32 *,0);
  if(func) func(M2C_FIELD(callback,volatile s32 *,4));
- if(result==0 && p[8/4]==1) OSResumeThread(p+0x6B8/4);
- OSSuspendThread((void *)(p+0x398/4));
+ if(result==0 && p[8/4]==1) fn_803540A0(p+0x6B8/4);
+ fn_80354340((void *)(p+0x398/4));
  }
  }
  p[0x390/4]=1;
@@ -26255,7 +26254,6 @@ void fn_8025D9C8(void) {
 #pragma use_lmw_stmw on
 #pragma optimization_level 2
 void fn_8025DC58(void) {
-    extern u8 lbl_803D1550[];
     extern u8 lbl_80472390[];
     u8 (*base)[1];
     u8 *tbl;
