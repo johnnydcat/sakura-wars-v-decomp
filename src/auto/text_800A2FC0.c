@@ -17824,7 +17824,6 @@ void fn_800C59B0(void *arg0) {
         }
     }
 }
-#pragma opt_propagation reset
 #pragma opt_lifetimes reset
 
 #pragma opt_common_subs reset
