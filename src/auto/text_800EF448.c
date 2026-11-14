@@ -45603,7 +45603,6 @@ fn_8000ED4C(lbl_803BF788+0x4f);
 M2C_FIELD(arg0,u32*,4)|=0x40000000;
 return 0;
 }
-#pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
