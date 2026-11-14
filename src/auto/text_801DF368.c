@@ -9,18 +9,17 @@ static Vec3_801DF368 lbl_8040848C = {1,1,1};
 static Vec3_801DF368 lbl_80408498 = {1,1,1};
 extern const Vec3_801DF368 lbl_803C9750;
 static inline void CopyVec3_801DF368(Vec3_801DF368 *dst,const Vec3_801DF368 *src) {
-s32 x=src->x,y=src->y,z=src->z;
+s32 x=src->x,z=src->z,y=src->y;
 dst->y=y;dst->x=x;dst->z=z;
 }
 
-#pragma global_optimizer off
-#pragma dont_inline off
+#pragma optimization_level 3
 void fn_801DF368(void) {
-CopyVec3_801DF368((Vec3_801DF368*)((u8*)lbl_804083F0+8),(Vec3_801DF368*)&lbl_80408480);
-CopyVec3_801DF368((Vec3_801DF368*)((u8*)lbl_804083F0+0x1C),(Vec3_801DF368*)&lbl_8040848C);
-CopyVec3_801DF368((Vec3_801DF368*)((u8*)lbl_804083F0+0x30),(Vec3_801DF368*)&lbl_80408498);
-CopyVec3_801DF368((Vec3_801DF368*)((u8*)lbl_804083F0+0x44),&lbl_803C9750);
+    Vec3_801DF368 *d = (Vec3_801DF368 *)lbl_804083F0;
+    CopyVec3_801DF368((Vec3_801DF368 *)((u8 *)d + 8), &lbl_80408480);
+    *(Vec3_801DF368 *)((u8 *)d + 0x1C) = lbl_8040848C;
+    *(Vec3_801DF368 *)((u8 *)d + 0x30) = lbl_80408498;
+    *(Vec3_801DF368 *)((u8 *)d + 0x44) = lbl_803C9750;
 }
-#pragma dont_inline reset
-#pragma global_optimizer reset
+#pragma optimization_level reset
 
