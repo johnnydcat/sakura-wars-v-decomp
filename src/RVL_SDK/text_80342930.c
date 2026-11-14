@@ -1503,7 +1503,7 @@ s32 MEMGetNextListObject(void *arg0, s32 arg1);
 
 #pragma global_optimizer on
 #pragma push
-#pragma opt_propagation off
+#pragma peephole off
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
     s16 *vol;
