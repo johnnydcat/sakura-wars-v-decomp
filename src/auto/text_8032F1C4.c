@@ -666,7 +666,6 @@ extern "C" void fn_8032FA10(void *arg0) {
     s32 sp8;
     void *o;
     u8 *s;
-    s32 *kp;
 #define INIT(sp) \
     if ((s8) s[0] == 0) { \
         M2C_FIELD(s, s32 *, 4) = 0; \
@@ -697,9 +696,8 @@ extern "C" void fn_8032FA10(void *arg0) {
     GXSetVtxDesc(0xD, 1);
 
     s = lbl_804E73E0;
-    kp = (s32 *)(s + 8);
     M2C_FIELD(s + 8, s32 *, 0) = 0xFF;
-    kp[1] = 0;
+    M2C_FIELD(s + 8, s32 *, 4) = 0;
     if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
         sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
         sp1C = M2C_FIELD(arg0, s32 *, 4);
@@ -1787,14 +1785,13 @@ s32 fn_80332250(M2C_UNK arg0, s32 arg1, void *arg2) {
 
 #pragma dont_inline on
 f32 __fsel(f32, f32, f32);
-#pragma push
-#pragma opt_propagation off
+#pragma force_fp_precision off
 s32 fn_803323B0(void *arg0, f32 *rect, s32 type, void **arg3) {
 f32 fn_80330770(void *);
 f32 fn_803307E0(void *);
 f32 fn_80335280(void *);
 s32 fn_80335360(void *);
-f32 f0, f2, f3, f4, f5, f6, f7, f30;
+f32 f0, f2, f3, f5, f4, f6, f7, f30;
 f32 temp_f0, temp_f1, temp_f3, temp_f4, var_f31;
 s32 temp_r31, temp_r4;
 void *temp_r30;
@@ -1847,16 +1844,18 @@ f2 = rect[1];
 f6 = rect[0];
 f0 = f2 + f0;
 f4 = rect[2];
-rect[0] = (f32)__fsel(f4 - f6, f6, f4);
-rect[2] = (f32)__fsel(f4 - f6, f4, f6);
-rect[1] = (f32)__fsel(f0 - f2, f2, f0);
-rect[3] = (f32)__fsel(f0 - f2, f0, f2);
+f3 = f0 - f2;
+f5 = f4 - f6;
+rect[0] = (f32)__fsel(f5, f6, f4);
+rect[2] = (f32)__fsel(f5, f4, f6);
+rect[1] = (f32)__fsel(f3, f2, f0);
+rect[3] = (f32)__fsel(f3, f0, f2);
 return 1;
 default:
 return 0;
 }
 }
-#pragma pop
+#pragma force_fp_precision reset
 #pragma dont_inline off
 
 void fn_803325F0(M2C_UNK arg0, void *arg1) {
