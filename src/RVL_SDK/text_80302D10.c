@@ -9412,17 +9412,14 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
 #pragma push
 #pragma dont_inline off
 #pragma opt_prologue on
-void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
-extern GXDataPointer __GXData;
-void fn_80313770(void);
-void *gx=__GXData;
-u32 dirty=M2C_FIELD(gx,u32*,0x5FC);
-if(dirty)fn_80313770();
-if(M2C_FIELD(gx,s32*,0)==0){
-GXFlushPrimitive(gx);
-}
-*(volatile u8*)0xCC008000=arg1|arg0;
-*(volatile u16*)0xCC008000=arg2;
+void fn_803139F0(s32 arg0, s32 arg1, s16 arg2)
+{
+    void fn_80313770(void);
+    void *gx = __GXDataC;
+    if (M2C_FIELD(gx, s32 *, 0x5FC)) fn_80313770();
+    if (M2C_FIELD(gx, s32 *, 0) == 0) GXFlushPrimitive(gx);
+    *(volatile u8 *)0xCC008000 = arg1 | arg0;
+    *(volatile u16 *)0xCC008000 = arg2;
 }
 #pragma pop
 void fn_80313B40(void)
