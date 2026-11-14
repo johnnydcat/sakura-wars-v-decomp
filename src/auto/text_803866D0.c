@@ -6070,7 +6070,7 @@ f32 fn_8039227C(f32 farg0) {
 #pragma dont_inline on
 void fn_803922EC(void *arg0,void *cfg,u32 index,s32 matrix) {
  f32 fn_8039DFF4(s32); f32 fn_8039DFA8(s32); f32 fn_8039E128(f32);
- M2C_UNK fn_8039E5C8(f32*,s32,f32*); void fn_8039E750(f32*,f32*,f32*);
+   M2C_UNK fn_8039E5C8(); void fn_8039E750(f32*,f32*,f32*);
  extern const f32 lbl_80575984,lbl_80575988,lbl_80575994,lbl_805759A8;
  extern const Vec4_803922EC lbl_803DB4D8;
  s32 angle=(index+1)*M2C_FIELD(arg0,s32*,0x48);
