@@ -1313,8 +1313,9 @@ typedef struct SavedState {
     /* 0x74 */ s32 unk74;
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
-} SavedState;
-SavedState lbl_80489F58;
+  } SavedState;
+  extern SavedState lbl_80489F58;
+
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s32 unk4;
@@ -16181,14 +16182,15 @@ void fn_80249288(void) {
  M2C_UNK fn_803546C0(s32,s32);
  extern volatile s32 lbl_80462198[];
  void (*func)(s32);
- volatile u8 *callback;
- volatile u8 *settings;
- s32 zero=0;
  s32 result;
+ s32 zero;
+ volatile u8 *settings;
+ volatile u8 *callback;
  volatile s32 *p;
  s32 settingsOff;
  s32 callbackOff;
  p=lbl_80462198;
+ zero=0;
  settingsOff=0x10;
  callbackOff=0x68;
  settings=(volatile u8 *)p+settingsOff;
@@ -22477,8 +22479,8 @@ ip+=8;
 t1+=8;
 t2+=8;
 }
-M2C_FIELD(work+0x40,u8**,8)=(u8*)arg0+0x1120;
-M2C_FIELD(work+0x4C,u8**,8)=work;
+M2C_FIELD(lbl_80471DA8+0x40,u8**,8)=(u8*)arg0+0x1120;
+M2C_FIELD(lbl_80471DA8+0x4C,u8**,8)=lbl_80471DA8;
 fn_802864A0((s32*)((u8*)arg0+0x1100),(s32*)perm,8);
 memcpy((u8*)arg0+0x11E0,perm+0xA0,0x20);
 M2C_FIELD(arg0,s32*,0x1200)=lbl_804739F8-0x10;
