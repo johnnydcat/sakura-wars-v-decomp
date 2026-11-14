@@ -8184,6 +8184,7 @@ extern "C" void fn_80016A00(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma opt_store_scheduling reset
+#pragma scheduling reset
 
 s32 fn_80016F4C(void) {
     extern s32 lbl_8056FD30;
