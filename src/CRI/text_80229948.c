@@ -4547,25 +4547,18 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     fn_802371E8();
 }
 
-#pragma push
-#pragma scheduling off
-#pragma push
-#pragma peephole off
 M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
     void fn_802371E8(void);
-    s32 one;
 
     fn_802371E4();
     fn_802371E4();
     fn_802371DC();
     if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
-        const s32 prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
-        one = 1;
-        M2C_FIELD(arg0, u8 *, 0x4C) = (u8) one;
-        if (prev == 1) {
+        M2C_FIELD(arg0, u8 *, 0x4C) = 1;
+        if ((s32) M2C_FIELD(arg0, u8 *, 0x4B) == 1) {
             M2C_FIELD(arg0, u8 *, 0x4B) = 0;
         }
     } else {
@@ -4581,8 +4574,6 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     fn_802371E0();
     fn_802371E8();
 }
-#pragma pop
-#pragma pop
 
 void fn_8022EE88(void *arg0) {
     void fn_802371DC(void);
@@ -16132,7 +16123,7 @@ void fn_80249188(void) {
     extern s32 lbl_80450E24[];
     void (*func)(s32);
     volatile u8 *entry;
-    volatile s32 *counter = (volatile s32 *) lbl_80450E24;
+    s32 *counter = lbl_80450E24;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
@@ -16624,13 +16615,13 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 #pragma opt_lifetimes off
 void fn_80249CF4(void) {
     extern f32 lbl_8046C500[];
-    f32 (*t)[256] = (f32 (*)[256])lbl_8046C500;
     struct { f32 *p; } a,b,c,d,e;
     s32 i;
     struct { f32 value; } y;
     f32 v;
 
-    e.p=t[4]; d.p=t[3]; c.p=t[2]; b.p=t[1]; a.p=t[0];
+    a.p=lbl_8046C500;
+    e.p=lbl_8046C500+1024; d.p=lbl_8046C500+768; c.p=lbl_8046C500+512; b.p=lbl_8046C500+256;
 
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
@@ -31845,17 +31836,30 @@ s32 fn_8026D9C8(void *arg0, void *arg1) {
 
 #pragma opt_dead_code off
 s32 fn_8026DA70(s32 arg0, void *arg1) {
- extern void *lbl_80476170[]; extern void *lbl_80476174[]; extern const u8 lbl_803D1720[];
- void fn_80286564(void *, s32, u32);
- s32 *p; s32 sp8; s32 i;
- sp8=0x01020304; lbl_80476170[0]=(void*)lbl_803D1720;
- if(*(u8*)&sp8!=1) { for(;;) ((void (*)(void))-1)(); }
- lbl_80476174[0]=arg1;
- fn_80286564(arg1,0,(u32)((arg0-1)*0x130+0x140)>>2);
- p=(s32*)lbl_80476174[0]; p[0]=0; p[1]=0; p[2]=0;
- M2C_FIELD(*(void *volatile *)&lbl_80476174[0],s32*,0xC)=arg0;
- p=(s32*)((u8*)(*(void *volatile *)&lbl_80476174[0])+0x10);
- i=CriInitSlotsStart8026DA70(p,arg0); if(i) goto done; CriStart8026DA70(); done: return 0;
+    extern void *lbl_80476170[];
+    extern void *lbl_80476174[];
+    extern const u8 lbl_803D1720[];
+    void fn_80286564(void *, s32, u32);
+    s32 *p;
+    s32 sp8;
+    s32 i;
+
+    sp8 = 0x01020304;
+    lbl_80476170[0] = (void *) lbl_803D1720;
+    if (*(u8 *) &sp8 != 1) {
+        for (;;) {
+            ((void (*)(void)) -1)();
+        }
+    }
+    lbl_80476174[0] = arg1;
+    fn_80286564(arg1, 0, (u32)((arg0 - 1) * 0x130 + 0x140) >> 2);
+    p = (s32 *) lbl_80476174[0];
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
+    p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
+    return CriInitSlotsStart8026DA70(p,arg0) ? 0 : CriStart8026DA70();
 }
 #pragma opt_dead_code reset
 void fn_8026DBE0(void) {
