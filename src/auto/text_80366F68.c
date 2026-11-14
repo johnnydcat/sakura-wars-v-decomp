@@ -11730,6 +11730,7 @@ state3:M2C_FIELD(arg0,s32*,0x38)++;{ int i; for(i=0;i<3;i++) ((s32*)&cmd4)[i]=((
 #pragma global_optimizer on
 #pragma cplusplus on
 #pragma push
+#pragma global_optimizer off
 extern "C" s32 fn_8037B8E0(void *arg0) {
  extern Cmd12 lbl_80439428[];
  extern u8 lbl_803DA160[];
