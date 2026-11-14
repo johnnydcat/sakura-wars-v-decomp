@@ -7547,6 +7547,17 @@ void fn_80373558(void) {
     OSResumeThread((s32)lbl_80510138);
 }
 
+static inline s32 AnyPending8037(const PendingEntry *e, s32 n) {
+    s32 j;
+
+    for (j = 0; j < n; j++) {
+        if (e[j].active) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
@@ -9619,27 +9630,35 @@ static inline f32 DeltaLenSq2(const void *a, const void *b, f32 *delta) {
 }
 #pragma scheduling on
 #pragma opt_prologue on
-extern "C" f32 fn_80377790(void *a,void *b,f32 *arg2) {
- f32 *arg1=(f32*)b;
+#pragma push
+#pragma cplusplus on
+#pragma inline all
+#pragma scheduling on
+#pragma opt_prologue on
+extern "C" f32 fn_80377790(const f32 *p,const f32 *q,f32 *arg2) {
  M2C_UNK fn_803A1100(f32 *,f32 *);
  f32 fn_803A10FC(f32 *,f32 *);
  extern const f32 lbl_805757B4,lbl_805757B0,lbl_805757C4;
  f32 delta[4],dir[4];
- f32 len,dot,result;
+ f32 dot,len,result;
  f32 x,y,z;
- len=DeltaLenSq2(a,b,delta);
+ delta[1]=p[1]-q[1];
+ delta[0]=p[0]-q[0];
+ delta[2]=p[2]-q[2];
  delta[3]=lbl_805757B4;
- fn_803A1100(dir,arg1+4);
+ len=delta[2]*delta[2]+(delta[0]*delta[0]+delta[1]*delta[1]);
+ fn_803A1100(dir,(f32*)q+4);
  dot=fn_803A10FC(delta,dir);
  result=len-(f32)(dot*dot);
  if(result>lbl_805757C4) result=fn_8039DF20(result);
  else result=lbl_805757B0;
  if(!arg2) return result;
- z=dir[2]*dot+arg1[2]; y=dir[1]*dot+arg1[1]; x=dir[0]*dot+arg1[0];
+ z=dir[2]*dot+q[2]; y=dir[1]*dot+q[1]; x=dir[0]*dot+q[0];
  arg2[1]=y; arg2[0]=x; arg2[2]=z;
  arg2[3]=lbl_805757B4;
  return result;
 }
+#pragma pop
 #pragma pop
 
 #pragma push
@@ -16015,10 +16034,12 @@ s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
  return 0;
 }
 
+#pragma push
+#pragma scheduling 7400
 void *fn_803837CC(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern S32_80439B48 lbl_80439B48[];
-extern s32 lbl_8056B740[],lbl_8056B760[];
+extern s32 lbl_8056B760[],lbl_8056B740[];
 Param80382E3C s;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
 if(!arg1 || !arg0)return NULL;
@@ -16053,11 +16074,12 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.zero1=0;
 *(void*volatile*)&s.a=(void*)lbl_80439B48;
 *(void*volatile*)&s.b=lbl_8056B740;
-*(void*volatile*)&s.result=(void*)s.zero2;
+*(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
 }
+#pragma pop
 
 #pragma push
 #pragma cplusplus on
