@@ -16261,11 +16261,10 @@ void fn_80383D20(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
 }
 
-static inline s32 HdrAcceptCount_80383D94(void *hdr, s32 count) {
+static inline u32 HdrTakeCap_80383D94(void *hdr, s32 count) {
     u32 cap = M2C_FIELD(hdr, u32 *, 4);
-    u32 size = ((u32)(count * 0x30) >> 4) + 2;
     M2C_FIELD(hdr, s32 *, 8) = count;
-    return size < cap;
+    return cap;
 }
 
 s32 fn_80383D94(s32 arg0) {
