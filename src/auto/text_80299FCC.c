@@ -3310,9 +3310,11 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
+#pragma opt_propagation off
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = i - i;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0;
     }
+#pragma opt_propagation reset
 }
 #pragma opt_propagation reset
 #pragma opt_unroll_loops reset
