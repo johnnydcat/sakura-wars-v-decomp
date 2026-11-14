@@ -8,6 +8,9 @@ typedef void (InitOwner8007::*InitMethod8007)();
 typedef struct InitRecord8007 { s32 a, b, c; } InitRecord8007;
 typedef struct { const InitRecord8007 *p; } RecPtr8007;
 typedef struct { u8 *p; } DstPtr8007;
+typedef struct { s32 a, b, c, pad4, pad5; } DstRecord8007;
+typedef struct { s32 unk00, unk04; DstRecord8007 d[10]; InitRecord8007 tail; } Dst8007;
+typedef struct { u8 pad[0x160]; InitRecord8007 s[10]; } Src8007;
 extern u8 lbl_803E8840[];
 extern const InitRecord8007 lbl_803C9750;
 
