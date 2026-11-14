@@ -214,7 +214,7 @@ void fn_8009497C(void*,void*,s32,void*);void fn_80094904(void*,void*,u32);void f
 void fn_8037D0E8(void*,s32);s32 strlen(const char*);void *fn_803ACD98(void**,char*,s32,s32);
 extern const f32 lbl_80574A5C,lbl_80574A60;extern char lbl_803C96B0[];
 SaveWord137F0 word,temp,copy,assigned; s32 success,error;void *param;
-u8 *data;void *p;u8 *chunk;u8 *other;void *owner; s32 len;u8 *base;
+void *p;u8 *chunk; s32 manager;u8 *other;void *owner; s32 len;
 switch(M2C_FIELD(arg0,s32*,0x58)){
 case 0:
 M2C_FIELD(arg0,void**,0x94)=fn_800D9724();M2C_FIELD(arg0,s32*,0x98)=fn_800D9760();M2C_FIELD(arg0,s32*,0x9c)=0;
@@ -223,22 +223,26 @@ M2C_FIELD(arg0,void**,0xa0)=p;fn_800C01F0(p,0xff000000,lbl_80574A5C,lbl_80574A5C
 fn_800BF478(M2C_FIELD(arg0,void**,0xa0),1);fn_800BF484(M2C_FIELD(arg0,void**,0xa0));M2C_FIELD(arg0,s32*,0x58)++;
 case 1:
 if(fn_800BF544(M2C_FIELD(arg0,void**,0xa0)))break;
-data=M2C_FIELD(arg0,u8**,0x94);base=data+swapSaveWord(M2C_FIELD(data,u32*,8));chunk=base+0x10;
-fn_800106B8(base[4]);p=(void*)fn_80095D1C(0x114);fn_8007160C((s32)p,fn_800A8C9C(chunk,0x4d4c4f47,0));
+{u8 *data=M2C_FIELD(arg0,u8**,0x94);u8 *base=swapSaveWord(M2C_FIELD(data,u32*,8))+data;
+chunk=base+0x10;
+fn_800106B8(base[4]);}manager=fn_80095D1C(0x114);fn_8007160C(manager,fn_800A8C9C(chunk,0x4d4c4f47,0));
 other=(u8*)fn_80095D1C(0x100d);
 fn_801D3478((s32)other,fn_800A8D38(chunk,0x41504943,0,0),2);
 fn_801D3478((s32)other,fn_800A8D38(chunk,0x41504943,1,0),0);M2C_FIELD(arg0,s32*,0x58)++;break;
 case 2:
 if(M2C_FIELD(fn_80095D1C(0x100d),u32*,4)&0x80000000)break;
-data=M2C_FIELD(arg0,u8**,0x94);base=data+swapSaveWord(M2C_FIELD(data,u32*,8))+0x10;
-p=fn_800A8C9C(base,0x53504552,0);if(!fn_800A3438(fn_800A6B18(),p))goto failed;
-data=M2C_FIELD(arg0,u8**,0x94);chunk=data+swapSaveWord(M2C_FIELD(data,u32*,8))+0x10;
+{u8 *data=M2C_FIELD(arg0,u8**,0x94);
+p=fn_800A8C9C(swapSaveWord(M2C_FIELD(data,u32*,8))+data+0x10,0x53504552,0);}
+if(!fn_800A3438(fn_800A6B18(),p))goto failed;
+{u8 *data=M2C_FIELD(arg0,u8**,0x94);
+chunk=swapSaveWord(M2C_FIELD(data,u32*,8))+data+0x10;}
 fn_803AD26C(&word);fn_803AD31C(&word,fn_800A8C9C(chunk,0x4748534c,0));
 temp.value=fn_803AD6E0(&word,lbl_803C96B0+0x14,0);word=temp;copy=word;
 owner=fn_80095D08();M2C_FIELD(owner,u32*,0x88)=copy.words.hi;M2C_FIELD(owner,u32*,0x8c)=copy.words.lo;
 assigned=copy;param=(u8*)owner+0x88;fn_8009497C(arg0,owner,3,&param);M2C_FIELD(arg0,s32*,0x58)++;break;
 case 3:
-data=M2C_FIELD(arg0,u8**,0x94);chunk=data+swapSaveWord(M2C_FIELD(data,u32*,8))+0x10;
+{u8 *data=M2C_FIELD(arg0,u8**,0x94);
+chunk=swapSaveWord(M2C_FIELD(data,u32*,8))+data+0x10;}
 owner=(void*)fn_800A6B60();M2C_FIELD(owner,u32*,4)|=0x8000;
 p=fn_800A8C9C(chunk,0x53535645,0);if(!fn_800A440C(fn_800A6B60(),p))goto recover;
 fn_800BF4E8(M2C_FIELD(arg0,void**,0xa0));M2C_FIELD(arg0,s32*,0x58)++;break;
@@ -256,9 +260,11 @@ M2C_FIELD(arg0,s32*,0x58)=10;
 {void *child=M2C_FIELD(arg0,void**,0xa0);if(child){
 ((VChild*)child)->destroy();
 M2C_FIELD(arg0,void**,0xa0)=0;}}
-{u8 *sys=(u8*)fn_80095D1C(0x1000);p=lbl_803C96B0+0x1c;
+{u8 *sys=(u8*)fn_80095D1C(0x1000);void *name;p=lbl_803C96B0+0x1c;
 owner=M2C_FIELD(sys,void**,0xbc);if(owner&&--M2C_FIELD(owner,s32*,8)==0)fn_8037D0E8(owner,0);
-if(p&&*(char*)p){len=strlen((char*)p);if(!p||len<=0)owner=0;else owner=fn_803ACD98((void**)(sys+0xbc),(char*)p,len,0);M2C_FIELD(sys,void**,0xbc)=owner;}
+if(p&&*(char*)p){len=strlen((char*)p);
+if(!p||len<=0)name=0;else name=fn_803ACD98((void**)(sys+0xbc),(char*)p,len,0);
+M2C_FIELD(sys,void**,0xbc)=name;}
 else M2C_FIELD(sys,void**,0xbc)=0;
 fn_80094904(arg0,sys,0x10001000);}M2C_FIELD(arg0,s32*,0x58)++;break;
 case 11:
