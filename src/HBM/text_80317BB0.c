@@ -1916,7 +1916,8 @@ channel = M2C_FIELD(arg0, s32 *, 0);
 if (fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), channel) == 0) {
 if (M2C_FIELD(arg0, u8 *, 0x42)) {
 if (!M2C_FIELD(arg0, u8 *, 0x43)) {
-M2C_FIELD(arg0, u8 *, 0x43) = (M2C_FIELD(arg0, u64 *, 0x38) = OSGetTime(), 1);
+M2C_FIELD(arg0, u64 *, 0x38) = OSGetTime();
+M2C_FIELD(arg0, u8 *, 0x43) = 1;
 } else if (((u32)OSGetTime() - M2C_FIELD(arg0, u32 *, 0x3c)) / (*(u32*)0x800000F8/4/1000) >= 1000) {
 M2C_FIELD(arg0, u8 *, 0x42) = 0;
 M2C_FIELD(arg0, u8 *, 0x43) = 0;
@@ -5483,6 +5484,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     }
 }
 
+#pragma cplusplus off
 void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
     s32 fn_80325150(void *);
     M2C_UNK fn_8032A120(void *, void *);
