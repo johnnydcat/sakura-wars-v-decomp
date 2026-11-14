@@ -2005,10 +2005,8 @@ s32 fn_8031A190(void *arg0, s32 arg1) {
 #pragma pop
 
 void fn_8031A220(s32 arg0, s32 arg1) {
-    extern u8 lbl_804E71B0[];
-
     if (arg1 == 0 && arg0 < 4) {
-        lbl_804E71B0[arg0] = 1;
+        ((u8 *) &lbl_804E71B0)[arg0] = 1;
     }
 }
 
