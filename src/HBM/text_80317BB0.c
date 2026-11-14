@@ -1697,6 +1697,10 @@ void fn_803198B0(void) {
     M2C_FIELD(obj, u8 *, 0x41) = 0;
 }
 
+static inline void ClearChannel800BLAH(u8 *tbl, s32 idx) {
+    tbl[idx] = 0;
+}
+
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 void *fn_80319920(void *arg0, s32 arg1, s32 arg2)
