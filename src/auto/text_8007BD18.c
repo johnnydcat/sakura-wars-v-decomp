@@ -14,19 +14,18 @@ extern const InitRecord8007 lbl_803C9750;
 #pragma use_lmw_stmw on
 #pragma optimization_level 3
 void fn_8007BD18(void) {
- const InitRecord8007 *src=(const InitRecord8007 *)(lbl_803E8840+0x160);
- u8 *dst=lbl_803E8840;
- M2C_FIELD(dst,s32*,0x8)=src[0].a; M2C_FIELD(dst,s32*,0xC)=src[0].b; M2C_FIELD(dst,s32*,0x10)=src[0].c;
- M2C_FIELD(dst,s32*,0x1C)=src[1].a; M2C_FIELD(dst,s32*,0x20)=src[1].b; M2C_FIELD(dst,s32*,0x24)=src[1].c;
- M2C_FIELD(dst,s32*,0x30)=src[2].a; M2C_FIELD(dst,s32*,0x34)=src[2].b; M2C_FIELD(dst,s32*,0x38)=src[2].c;
- M2C_FIELD(dst,s32*,0x44)=src[3].a; M2C_FIELD(dst,s32*,0x48)=src[3].b; M2C_FIELD(dst,s32*,0x4C)=src[3].c;
- M2C_FIELD(dst,s32*,0x58)=src[4].a; M2C_FIELD(dst,s32*,0x5C)=src[4].b; M2C_FIELD(dst,s32*,0x60)=src[4].c;
- M2C_FIELD(dst,s32*,0x6C)=src[5].a; M2C_FIELD(dst,s32*,0x70)=src[5].b; M2C_FIELD(dst,s32*,0x74)=src[5].c;
- M2C_FIELD(dst,s32*,0x80)=src[6].a; M2C_FIELD(dst,s32*,0x84)=src[6].b; M2C_FIELD(dst,s32*,0x88)=src[6].c;
- M2C_FIELD(dst,s32*,0x94)=src[7].a; M2C_FIELD(dst,s32*,0x98)=src[7].b; M2C_FIELD(dst,s32*,0x9C)=src[7].c;
- M2C_FIELD(dst,s32*,0xA8)=src[8].a; M2C_FIELD(dst,s32*,0xAC)=src[8].b; M2C_FIELD(dst,s32*,0xB0)=src[8].c;
- M2C_FIELD(dst,s32*,0xBC)=src[9].a; M2C_FIELD(dst,s32*,0xC0)=src[9].b; M2C_FIELD(dst,s32*,0xC4)=src[9].c;
- M2C_FIELD(dst,s32*,0xD0)=lbl_803C9750.a; M2C_FIELD(dst,s32*,0xD4)=lbl_803C9750.b; M2C_FIELD(dst,s32*,0xD8)=lbl_803C9750.c;
+ u8 *p=lbl_803E8840;
+ M2C_FIELD(p,s32*,0x08)=M2C_FIELD(p,s32*,0x160); M2C_FIELD(p,s32*,0x0C)=M2C_FIELD(p,s32*,0x164); M2C_FIELD(p,s32*,0x10)=M2C_FIELD(p,s32*,0x168);
+ M2C_FIELD(p,s32*,0x1C)=M2C_FIELD(p,s32*,0x16C); M2C_FIELD(p,s32*,0x20)=M2C_FIELD(p,s32*,0x170); M2C_FIELD(p,s32*,0x24)=M2C_FIELD(p,s32*,0x174);
+ M2C_FIELD(p,s32*,0x30)=M2C_FIELD(p,s32*,0x178); M2C_FIELD(p,s32*,0x34)=M2C_FIELD(p,s32*,0x17C); M2C_FIELD(p,s32*,0x38)=M2C_FIELD(p,s32*,0x180);
+ M2C_FIELD(p,s32*,0x44)=M2C_FIELD(p,s32*,0x184); M2C_FIELD(p,s32*,0x48)=M2C_FIELD(p,s32*,0x188); M2C_FIELD(p,s32*,0x4C)=M2C_FIELD(p,s32*,0x18C);
+ M2C_FIELD(p,s32*,0x58)=M2C_FIELD(p,s32*,0x190); M2C_FIELD(p,s32*,0x5C)=M2C_FIELD(p,s32*,0x194); M2C_FIELD(p,s32*,0x60)=M2C_FIELD(p,s32*,0x198);
+ M2C_FIELD(p,s32*,0x6C)=M2C_FIELD(p,s32*,0x19C); M2C_FIELD(p,s32*,0x70)=M2C_FIELD(p,s32*,0x1A0); M2C_FIELD(p,s32*,0x74)=M2C_FIELD(p,s32*,0x1A4);
+ M2C_FIELD(p,s32*,0x80)=M2C_FIELD(p,s32*,0x1A8); M2C_FIELD(p,s32*,0x84)=M2C_FIELD(p,s32*,0x1AC); M2C_FIELD(p,s32*,0x88)=M2C_FIELD(p,s32*,0x1B0);
+ M2C_FIELD(p,s32*,0x94)=M2C_FIELD(p,s32*,0x1B4); M2C_FIELD(p,s32*,0x98)=M2C_FIELD(p,s32*,0x1B8); M2C_FIELD(p,s32*,0x9C)=M2C_FIELD(p,s32*,0x1BC);
+ M2C_FIELD(p,s32*,0xA8)=M2C_FIELD(p,s32*,0x1C0); M2C_FIELD(p,s32*,0xAC)=M2C_FIELD(p,s32*,0x1C4); M2C_FIELD(p,s32*,0xB0)=M2C_FIELD(p,s32*,0x1C8);
+ M2C_FIELD(p,s32*,0xBC)=M2C_FIELD(p,s32*,0x1CC); M2C_FIELD(p,s32*,0xC0)=M2C_FIELD(p,s32*,0x1D0); M2C_FIELD(p,s32*,0xC4)=M2C_FIELD(p,s32*,0x1D4);
+ M2C_FIELD(p,s32*,0xD0)=M2C_FIELD(&lbl_803C9750,s32*,0); M2C_FIELD(p,s32*,0xD4)=M2C_FIELD(&lbl_803C9750,s32*,4); M2C_FIELD(p,s32*,0xD8)=M2C_FIELD(&lbl_803C9750,s32*,8);
 }
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
