@@ -1824,6 +1824,7 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
     return 0;
 }
 #pragma push
+#pragma opt_common_subs off
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
 s32 hi, mid;
