@@ -8254,7 +8254,8 @@ extern "C" s32 fn_80016F70(void *arg0) {
     s32 fn_8001067C(void);
     extern s32 lbl_8043B210[24];
     extern void *lbl_8043B948[4];
-    s32 i;
+    void **p;
+    void *e0;
 
     fn_80017C04();
     fn_80017370();
@@ -8262,9 +8263,12 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
-    for (i = 0; i < 4; i++) {
-        M2C_FIELD(lbl_8043B948[i], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    }
+    e0 = lbl_8043B948[0];
+    p = lbl_8043B948;
+    M2C_FIELD(e0, f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(p[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(p[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(p[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     return 1;
 }
 #pragma opt_strength_reduction reset
@@ -13684,7 +13688,7 @@ s32 arg3;
     M2C_FIELD(arg0, f32 *, 0x18) = f;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
-    M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
+    M2C_FIELD(arg0, u32 *, 0) = M2C_FIELD(arg0, u32 *, 0) & ~0xC0000000;
     return arg0;
 }
 #pragma pop
@@ -14084,7 +14088,8 @@ extern "C" f32 fn_80023428(void) {
     extern const u8 lbl_803B7918[256];
     extern u8 lbl_8056FDC0;
     extern const f32 lbl_80570FDC;
-    return lbl_80570FDC * fn_80381588(lbl_803B7918[++lbl_8056FDC0]);
+    u8 index = ++lbl_8056FDC0;
+    return lbl_80570FDC * fn_80381588(lbl_803B7918[index]);
 }
 #pragma pop
 #pragma cplusplus reset
@@ -16748,6 +16753,7 @@ void fn_80029C64(void *arg0) {
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
+#pragma cplusplus on
 extern "C" void fn_80029CDC(void *arg0, void *arg1, f32 arg2) {
 #pragma cplusplus off
     M2C_UNK fn_8035E844(s32, f32 *);
@@ -16778,7 +16784,7 @@ extern "C" void fn_80029CDC(void *arg0, void *arg1, f32 arg2) {
     void *src;
     BOOL up;
 
-    if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
+    if ((*(const u32 *)arg0) & 0x40000000) {
         return;
     }
     cam = M2C_FIELD(lbl_805709A0, s32 *, 0x24);
