@@ -1173,7 +1173,7 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
-static s32 HookCallback_GetArg(HookCallback *cb) {
+static inline s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 #pragma cplusplus on
@@ -14781,8 +14781,9 @@ void fn_80245CF0(void) {
 #pragma opt_lifetimes off
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+ HookState *state;
  struct { s32 *p; } counts;
- HookState *const state=&lbl_80460E38;
+ state=&lbl_80460E38;
  state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
@@ -33076,12 +33077,11 @@ s32 fn_802729C4(s32 *arg0) {
 
  fn_80286564(lbl_80477270, 0, 0xC7);
  fn_8026C190(lbl_80477270, lbl_803D1CF8, 0x190);
- result.value = 0;
  b = arg0[1];
  a = arg0[0];
  M2C_FIELD(lbl_80477270, s32 *, 0x190) = a;
  M2C_FIELD(lbl_80477270, s32 *, 0x194) = b;
- M2C_FIELD(lbl_80477270, s32 *, 0x198) = result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x198) = result.value = 0;
  M2C_FIELD(lbl_80477270, s32 *, 0x1F8) = 0x5A5A5A5A;
  fn_8027E8C8(lbl_80477270 + 0x19C, b);
  fn_8026FA8C(lbl_80477270 + 0x1B0);
@@ -34992,7 +34992,7 @@ delta=t-base[9];
 }
 count=delta;
 } else {
-if(M2C_FIELD(M2C_FIELD(arg0,void**,0),const u8**,12)!=lbl_803D1778) {amount=delta=0;rate=(s32)(u32)44100;goto convert;}
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0),const u8**,12)!=lbl_803D1778) {amount=delta=0;rate=44100;goto convert;}
 if(fn_80270DE8((s32)arg0,&amount,&rate)==0) delta=-1;
 else {
 convert:
@@ -43255,8 +43255,6 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_r11;
     s32 temp_r31;
     s32 temp_r9;
-    u32 temp_r5;
-    u32 temp_r8;
 
     temp_r10 = arg2 / 2 * 2;
     temp_r11 = arg1 / 2 * 2;
