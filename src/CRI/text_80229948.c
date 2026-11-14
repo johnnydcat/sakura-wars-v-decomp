@@ -16166,6 +16166,9 @@ void fn_80249230(void) {
 }
 
 #pragma push
+#pragma optimization_level 2
+#pragma use_lmw_stmw on
+#pragma always_inline on
 static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, volatile s32 *callback) {
  s32 fn_80245BD0(void);
  M2C_UNK OSResumeThread(volatile void *);
@@ -16250,7 +16253,7 @@ void fn_8024935C(void) {
     extern void fn_80249188();
     extern void fn_80249230();
     extern void fn_80249288();
-    s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
+    s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
     s32 fn_80353450();
     s32 fn_803547B0();
     M2C_UNK fn_803546C0(s32, s32);
@@ -16267,13 +16270,13 @@ void fn_8024935C(void) {
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    fn_80353A10(p + 0x1E, fn_80249158, 0, stack + 0x1000, 0x1000, thread[1], 1);
+    OSCreateThread(p + 0x1E, fn_80249158, 0, stack + 0x1000, 0x1000, thread[1], 1);
     stack = (u8 *)(p + 0x744);
-    fn_80353A10(p + 0x67E, fn_80249188, 0, stack + 0x2000, 0x2000, thread[3], 1);
+    OSCreateThread(p + 0x67E, fn_80249188, 0, stack + 0x2000, 0x2000, thread[3], 1);
     stack = (u8 *)(p + 0x100A);
-    fn_80353A10(p + 0xF44, fn_80249230, 0, stack + 0x2000, 0x2000, thread[4], 1);
+    OSCreateThread(p + 0xF44, fn_80249230, 0, stack + 0x2000, 0x2000, thread[4], 1);
     stack = (u8 *)(p + 0x180A);
-    fn_80353A10(p + 0xE6, fn_80249288, 0, stack + 0x2000, 0x2000, thread[6], 1);
+    OSCreateThread(p + 0xE6, fn_80249288, 0, stack + 0x2000, 0x2000, thread[6], 1);
     lbl_8046A1C0[0] = fn_80353450();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
@@ -33633,10 +33636,9 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 #pragma scheduling 7450
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
-    s64 c = carry;
 
     arg1 = arg2;
-    return ((c + arg0) << 32) | arg1;
+    return (((s64) carry + arg0) << 32) | arg1;
 }
 #pragma scheduling reset
 
@@ -38046,11 +38048,14 @@ void fn_8027A054(s32 arg0) {
     fn_8027A06C(arg0, lbl_80489F58.unk70, lbl_80489F58.unk74, lbl_80489F58.unk78);
 }
 
+#pragma push
+#pragma opt_store_scheduling on
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 *t = (s32 *)(arg0 + 0x38F8);
     s32 addr;
     s32 i;
+    s32 zero;
 
     if (base == 0 || count == 0 || stride == 0) {
         t[0] = 0; t[1] = 0; t[2] = 0; t[3] = 0; t[4] = 0; t[5] = 0; t[6] = 0; t[7] = 0;
@@ -38063,7 +38068,8 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     if (count < M2C_FIELD(arg0, s32 *, 0x30) + 3) {
         return fn_80272BE8(arg0, 0xFF000F1D);
     }
-    t[4] = 0;
+    zero = 0;
+    t[4] = zero;
     t[0] = base;
     t[1] = count;
     t[2] = stride;
@@ -38073,11 +38079,12 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     for (i = 0; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
-        t[6] = 0;
+        t[6] = zero;
         t += 2;
     }
     return 0;
 }
+#pragma pop
 
 void fn_8027A1A0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
