@@ -22716,6 +22716,7 @@ void fn_80256028(s32 arg0) {
     entries.p[9] = 8;
     entries.p[11] = 8;
 }
+#pragma peephole on
 #pragma pop
 #pragma global_optimizer off
 #pragma push
