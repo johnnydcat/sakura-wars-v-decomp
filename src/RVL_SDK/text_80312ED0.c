@@ -1462,6 +1462,7 @@ void fn_80313320(void) {
     }
     OSRestoreInterrupts(level);
 }
+#pragma pop
 
 void fn_803133F0(void) {
     extern GXDataPointer __GXData;
