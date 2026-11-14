@@ -16619,13 +16619,6 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 }
 }
 
-typedef struct YuvPlaneTable {
-    f32 y[256];
-    f32 b[256];
-    f32 c[256];
-    f32 d[256];
-    f32 e[256];
-} YuvPlaneTable;
 #pragma push
 #pragma global_optimizer off
 #pragma opt_lifetimes off
