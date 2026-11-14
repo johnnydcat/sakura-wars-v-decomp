@@ -20524,6 +20524,14 @@ obj=M2C_FIELD(g,void **,8);
 if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+0x6C);
 }
 #pragma pop
+
+static inline s32 SetRenderConfig(s32 value, u8 *p) {
+    M2C_FIELD(p, s32 *, 0x38) = value;
+    M2C_FIELD(p, s32 *, 0x3C) = 0;
+    M2C_FIELD(p, s32 *, 0x34F0) = 0;
+    return value;
+}
+
 #pragma push
 #pragma global_optimizer off
 s32 fn_80251C54(void *arg0) {
