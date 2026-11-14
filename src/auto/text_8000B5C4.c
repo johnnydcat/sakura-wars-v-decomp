@@ -680,9 +680,7 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  u = SwapU32p_8004747C(&v);
  return *(f32 *)&u;
 }
-static inline int GreaterF32_80026DE4(f32 a, f32 b) {
- return a > b;
-}
+
 
 
 static inline f32 SwapF32_8004B150(f32 *p) {
