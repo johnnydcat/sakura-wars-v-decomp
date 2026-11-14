@@ -6173,6 +6173,7 @@ M2C_UNK fn_80231B9C(s32 arg0, s32 arg1) {
 
 #pragma push
 #pragma fp_precision single
+#pragma force_fp_precision on
 void fn_80231BE4(s32 arg, s32 arg1) {
     M2C_UNK fn_80237FF8(s32);
     void fn_802371DC(void);
@@ -11698,7 +11699,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -33606,9 +33607,11 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 #pragma scheduling 7450
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
+    s64 hi = (s64) carry;
 
     arg1 = arg2;
-    return (((s64) carry + arg0) << 32) | arg1;
+    hi = arg0 + hi;
+    return (hi << 32) | arg1;
 }
 #pragma scheduling reset
 
@@ -50251,7 +50254,7 @@ u8 *entry;
 s32 prev;
 s32 id;
 s32 count;
-s32 next;
+u32 next;
 signed char state;
 u32 len,i;
 if(!arg0) { fn_8023FBE8(lbl_803CD608+0xB1); return -1; }
