@@ -1,5 +1,6 @@
 /* Functions from 0x8032F1C4 to 0x80337B20, found by decomp-toolkit. */
 #include "common.h"
+f32 __fsel(f32, f32, f32);
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 typedef struct TexKeyRef { TexKeyFields *p; } TexKeyRef;
 #pragma push
@@ -1615,7 +1616,7 @@ s32 fn_80331CF0(M2C_UNK arg0, s32 arg1, void *arg2) {
 
 
 #pragma push
-#pragma opt_propagation off
+#pragma fp_relaxed on
 s32 fn_80331E50(void *arg0, f32 *rect, s32 type, void **arg3) {
 f32 fn_80330770(void *);
 f32 fn_803307E0(void *);
@@ -1643,10 +1644,10 @@ f7 = rect[0];
 f5 = rect[2];
 f2 = f0 - f6;
 f3 = f5 - f7;
-rect[1] = __fsel(f2, f6, f0);
-rect[0] = __fsel(f3, f7, f5);
-rect[2] = __fsel(f3, f5, f7);
-rect[3] = __fsel(f2, f0, f6);
+rect[1] = (f32)__fsel(f2, f6, f0);
+rect[0] = (f32)__fsel(f3, f7, f5);
+rect[2] = (f32)__fsel(f3, f5, f7);
+rect[3] = (f32)__fsel(f2, f0, f6);
 return 3;
 case 9:
 r29 = arg3[0];
@@ -1674,10 +1675,10 @@ f2 = rect[1];
 f6 = rect[0];
 f0 = f2 + f0;
 f4 = rect[2];
-rect[0] = __fsel(f4 - f6, f6, f4);
-rect[2] = __fsel(f4 - f6, f4, f6);
-rect[1] = __fsel(f0 - f2, f2, f0);
-rect[3] = __fsel(f0 - f2, f0, f2);
+rect[0] = (f32)__fsel(f4 - f6, f6, f4);
+rect[2] = (f32)__fsel(f4 - f6, f4, f6);
+rect[1] = (f32)__fsel(f0 - f2, f2, f0);
+rect[3] = (f32)__fsel(f0 - f2, f0, f2);
 return 1;
 default:
 return 0;
