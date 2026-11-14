@@ -1545,12 +1545,12 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  u16 table0[3],table1[3],x[3],y[3];
  u8 *base=(u8*)lbl_804A6778;
  s32 i,j;
- u16 *v;u8 *info;u8 *out;
+ u16 *v;u8 *out;
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();info=base+0x418;
+ {u32 crc=fn_802BECB0();u8 *const info=base+0x418;
  if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
@@ -1830,8 +1830,8 @@ M2C_UNK memset(void*,s32,s32);
 s32 hi, mid;
 s32 i,sign,b2,b1,b0,base,qpart,spart,hpart;
 s32 predictor,step,delta,remainder,half,quarter;
-f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
 u8 *dst=output;
+f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
 memset(dst,0,(count+1)/2);
 if(!(flags&1)) {predictor=0;step=127;delta=0;remainder=0;half=0;quarter=0;}
 else {predictor=state[0];step=state[1];delta=state[2];remainder=state[3];half=state[4];quarter=state[5];}
@@ -4218,16 +4218,14 @@ p[0x8C0]=0;
 OSRestoreInterrupts(level);
 }
 #pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
  void WPADiDecode(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
- u8 *strings;
- u8 **table=(u8**)lbl_804A6CD0;
- s32 index=(u8)arg0*4;
- u8 *p=*(u8**)((u8*)table+index);
+ u8 *strings=(u8*)lbl_804178C0;
+ u8 *p=*(u8**)((u8*)lbl_804A6CD0+(u8)arg0*4);
  s32 level;
  u32 high,word;
  u16 low,address;
@@ -4235,7 +4233,6 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  s16 offset;
  u8 *q;
  void (*callback)(s32,s32);
- strings=(u8*)lbl_804178C0;
  level=OSDisableInterrupts();
  if(arg1[3]&15){
  fn_802CC980((s32)(strings+0x464));M2C_FIELD(p,s32*,0x97c)=-1;
@@ -4277,7 +4274,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  M2C_FIELD(p,s32*,0x8bc)=0;
  }
  }else fn_802CC980((s32)(strings+0x500));
- q=*(u8**)((u8*)table+index);
+ q=*(u8**)((u8*)lbl_804A6CD0+(u8)arg0*4);
  memcpy(arg2,q+((u32)__cntlzw(q[0x8c8])>>5)*0x60+0xa0,0x60);
  M2C_FIELD(arg2,u16*,0)=((arg1[1]|(arg1[2]<<8))&0x9f1f)|(M2C_FIELD(arg2,u16*,0)&0x6000);
  if(arg2[0x28]!=p[0x8c1]){arg2[0x28]=p[0x8c1];M2C_FIELD(arg2,s8*,0x29)=-4;}
@@ -4471,7 +4468,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      ((ClStatus *) (*status))->button = ((d[4] << 8) | d[5]) ^ 0xFFFF;
+      { ClStatus *c = (ClStatus *) (*status); c->button = ((d[4] << 8) | d[5]) ^ 0xFFFF; }
       break;
 
   }
