@@ -2244,9 +2244,8 @@ extern char lbl_803C7628[];
 extern f32 lbl_805743E8;
     extern f32 lbl_805743EC;
     extern f32 lbl_805743F4;
-extern const f32 lbl_805743F8;
-extern f32 lbl_805743FC;
-extern f32 lbl_80574400;
+    extern const f32 lbl_805743F8;
+    extern f32 lbl_80574400;
 extern f32 lbl_80574404;
 extern f32 lbl_80574408;
 
