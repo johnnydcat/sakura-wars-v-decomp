@@ -14,19 +14,18 @@ typedef struct {
 } Table80070C78;
 extern Table80070C78 lbl_803E7C98;
 extern const V3_80070C78 lbl_803C9750;
-#pragma global_optimizer on
-#pragma use_lmw_stmw on
+#pragma peephole off
 void fn_80070C78(void) {
- lbl_803E7C98.e[0].v = lbl_803E7C98.s[0];
- lbl_803E7C98.e[1].v = lbl_803E7C98.s[1];
- lbl_803E7C98.e[2].v = lbl_803E7C98.s[2];
- lbl_803E7C98.e[3].v = lbl_803E7C98.s[3];
- lbl_803E7C98.e[4].v = lbl_803E7C98.s[4];
- lbl_803E7C98.e[5].v = lbl_803E7C98.s[5];
- lbl_803E7C98.e[6].v = lbl_803C9750;
- lbl_803E7C98.b[0].v = lbl_803E7C98.s[6];
- lbl_803E7C98.b[1].v = lbl_803E7C98.s[7];
- lbl_803E7C98.b[2].v = lbl_803C9750;
+ u8 *p=(u8 *)&lbl_803E7C98;
+ const V3_80070C78 *def=(const V3_80070C78 *)&lbl_803C9750;
+ *(V3_80070C78 *)(p+0x8)=*(const V3_80070C78 *)(p+0x218);
+ *(V3_80070C78 *)(p+0x1C)=*(const V3_80070C78 *)(p+0x224);
+ *(V3_80070C78 *)(p+0x30)=*(const V3_80070C78 *)(p+0x230);
+ *(V3_80070C78 *)(p+0x44)=*(const V3_80070C78 *)(p+0x23C);
+ *(V3_80070C78 *)(p+0x58)=*(const V3_80070C78 *)(p+0x248);
+ *(V3_80070C78 *)(p+0x6C)=*(const V3_80070C78 *)(p+0x254);
+ *(V3_80070C78 *)(p+0x80)=*def;
+ *(V3_80070C78 *)(p+0x108)=*(const V3_80070C78 *)(p+0x260);
+ *(V3_80070C78 *)(p+0x11C)=*(const V3_80070C78 *)(p+0x26C);
+ *(V3_80070C78 *)(p+0x130)=*def;
 }
-#pragma use_lmw_stmw reset
-#pragma global_optimizer reset
