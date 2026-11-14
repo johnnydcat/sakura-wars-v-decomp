@@ -1,10 +1,7 @@
 /* Functions from 0x802BE5A0 to 0x802CB6E4, split off text_802BCA50.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 u8 lbl_804A6CA0[48];
-#pragma push
-#pragma pool_data off
 void *lbl_804A6CD0[4];
-#pragma pop
 u8 lbl_804A6CE0[4096];
 u8 lbl_804A7CE0[32];
 u8 lbl_804A7D00[9984];
