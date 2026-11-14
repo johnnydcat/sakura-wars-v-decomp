@@ -2670,7 +2670,7 @@ reject5:
                 }
             }
         } else {
-            dev=lbl_804AACD8;
+            dev=base+0x858;
             if(fn_8021864C(dev+0x40,data,6)==0) {
                 p[0xc]=0xff;
                 p[0x6e5]--;
