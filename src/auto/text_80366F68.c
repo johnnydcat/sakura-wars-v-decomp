@@ -6312,6 +6312,7 @@ s32 fn_80370FD8(void *arg0, s32 arg1) {
 #pragma cplusplus off
 static inline u32 SwapU32_80370FFC(u32 x) { return ((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000)); }
 #pragma push
+#pragma opt_lifetimes off
 void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  M2C_UNK fn_8035F2E4(void*,s32);
  M2C_UNK fn_8036A57C(s32,s32);
@@ -6319,7 +6320,8 @@ void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  void *fn_8000D760(s32);
  void *fn_803745D0(void*,void*,s32,s32);
  extern u8 lbl_80439350[32];extern void *lbl_80570A28;
- void **q; s32 i; void **p; struct { u8 *value; } source; s32 remaining; u8 *scan; s32 n; void *owner,*obj; s32 zero;u8 *vtable;u32 tag,magic,chunk, dataSize, headerSize;
+ u32 headerSize, dataSize;
+ void **q; s32 i; void **p; struct { u8 *value; } source; s32 remaining; u8 *scan; s32 n; void *owner,*obj; s32 zero;u8 *vtable;u32 tag,magic,chunk;
  fn_8035F2E4(arg0,0);
  zero=0;vtable=lbl_80439350;tag=0x58455448;
  M2C_FIELD(arg0,void**,0x10)=vtable;
@@ -6331,7 +6333,7 @@ void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  if(magic!=fn_8037EF34(0x48544558)){fn_8036A57C(3,0x1C);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;}
  n=0;source.value=(u8*)arg1+SwapU32_80370FFC(M2C_FIELD(arg1,u32*,8));scan=source.value;remaining=SwapU32_80370FFC(M2C_FIELD(arg1,u32*,4));
  while(remaining>0 && (chunk=M2C_FIELD(scan,u32*,0),chunk==fn_8037EF34(0x48545346))){
- n++; headerSize=M2C_FIELD(scan,u32*,8); remaining-=SwapU32_80370FFC(M2C_FIELD(scan,u32*,4))+SwapU32_80370FFC(headerSize);
+ n++; headerSize=M2C_FIELD(scan,u32*,8); dataSize=M2C_FIELD(scan,u32*,4); remaining-=SwapU32_80370FFC(dataSize)+SwapU32_80370FFC(headerSize);
  scan=(u8*)(SwapU32_80370FFC(M2C_FIELD(scan,u32*,4))+(SwapU32_80370FFC(M2C_FIELD(scan,u32*,8))+(u32)scan));
  }
  if(!n){fn_8036A57C(1,0x25);return arg0;}
@@ -9651,7 +9653,7 @@ f32 fn_8039DF18(f32);
 extern const f32 lbl_805757B4, lbl_805757BC;
 f32 dir[4], delta[4], point[4];
 f32 length, distance;
-f32 nx, ny, nz, dy, dx, dz;
+f32 nx, ny, nz, dx, dy, dz;
 f32 *arg2=(f32 *)output;
 length=fn_8039DF20(arg1[4]*arg1[4]+arg1[5]*arg1[5]+arg1[6]*arg1[6]);
 nz=arg1[6]/length; ny=arg1[5]/length; nx=arg1[4]/length;
