@@ -10207,7 +10207,7 @@ void fn_800FF550(void *arg0) {
 #pragma push
 #pragma peephole on
 s32 fn_800FF940(void *arg0, s32 arg1) {
-    s32 fn_801C8110(void *, s32);
+    M2C_UNK fn_801C8110();
     extern void *lbl_8056FF68;
     s32 x;
  s16 a,b,rem;
@@ -10239,7 +10239,7 @@ s32 fn_800FF940(void *arg0, s32 arg1) {
         return 0;
     }
     }
-    return fn_801C8110(arg0, arg1);
+    return fn_801C8110();
 }
 #pragma pop
 
@@ -46187,7 +46187,7 @@ static inline void InitTail80144264(s32 *t) {
 #pragma cplusplus on
 #pragma scheduling 7400
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 602
 extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_8000D868(s32, s32);
