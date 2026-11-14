@@ -11697,7 +11697,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -15217,7 +15217,7 @@ void fn_80247580(void) {
 #pragma sbss_threshold 0
 #pragma sdata2_threshold 0
 #pragma push
-#pragma optimization_level 1
+#pragma optimization_level 2
 #pragma peephole on
 #pragma opt_common_subs on
 void fn_80247584(void) {
@@ -15226,9 +15226,13 @@ void fn_80247584(void) {
     extern const char *const volatile lbl_803CE2DC;
     extern u8 lbl_80461350[];
     const char *version = lbl_803CE2DC;
+    s32 next;
 
-    if (lbl_80461348 == 0) memset(lbl_80461350, 0, 0xE40);
-    lbl_80461348++;
+    if (lbl_80461348 == 0) {
+        memset(lbl_80461350, 0, 0xE40);
+    }
+    next = lbl_80461348 + 1;
+    lbl_80461348 = next;
 }
 #pragma pop
 #pragma pop
