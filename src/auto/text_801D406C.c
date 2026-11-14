@@ -27,8 +27,14 @@ static Vec3 lbl_80407754 = { 1, 1, 1 };
 static Vec3 lbl_80407760 = { 1, 1, 1 };
 static Vec3 lbl_8040776C = { 1, 1, 1 };
 
-#pragma push
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma scheduling 7400
+static inline void HeapMark801D406C(u32 *heap, u32 p) {
+    heap[2] = p + 0x28;
+    heap[1] = p;
+}
 void fn_801D406C(void) {
 u32 *heap=(u32*)&lbl_8044B838;
 u32 p=heap[0]+8;
@@ -41,5 +47,3 @@ lbl_80407678[3].pos = lbl_80407760;
 lbl_80407678[4].pos = lbl_8040776C;
 lbl_80407678[5].pos=lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
-#pragma pop
