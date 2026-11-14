@@ -5371,6 +5371,7 @@ s32 fn_800AC080(void *arg0) {
 }
 
 #pragma cplusplus reset
+#pragma cplusplus reset
 #pragma cplusplus on
 #pragma push
 #pragma scheduling 750
@@ -5381,10 +5382,12 @@ extern "C" void fn_800AC0A4(void *arg0) {
         delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
-    if ((M2C_FIELD(arg0, u32 *, 4) & 0x8000) && M2C_FIELD(arg0, void **, 0x3C) != NULL) {
-        fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-        M2C_FIELD(arg0, void **, 0x3C) = NULL;
-        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+        }
     }
 }
 #pragma pop
@@ -8193,8 +8196,7 @@ void fn_800B3584(void *, s32);
 static inline void State800B1AF8_0(void *arg0) {}
 static inline void State800B1AF8_1(void *arg0) { fn_800B3584(arg0, 1); }
 #pragma optimization_level 4
-#pragma push
-#pragma optimization_level 1
+#pragma peephole off
 void fn_800B1AF8(void *arg0) {
     switch (M2C_FIELD(arg0, u32 *, 0x38)) {
     case 0:
@@ -8229,7 +8231,7 @@ done:
 one:
     fn_800B3584(arg0, 1);
 }
-#pragma pop
+#pragma peephole reset
 #pragma push
 #pragma optimization_level 3
 void fn_800B1B50(void *arg0){
@@ -27269,8 +27271,8 @@ break;
 #pragma cplusplus off
 }
 
-static Triple stateDA7B8_pad[3]={{0,-1,0},{0,-1,0},{0,-1,0}};
-static Triple stateDA7B8_0={0,-1,0}, stateDA7B8_1={0,-1,0}, stateDA7B8_2={0,-1,0}, stateDA7B8_3={0,-1,0}, stateDA7B8_4={0,-1,0};
+static Triple stateDA7B8_pad[3];
+static Triple stateDA7B8_0, stateDA7B8_1, stateDA7B8_2, stateDA7B8_3, stateDA7B8_4;
 #pragma dont_inline off
 #pragma global_optimizer off
 void fn_800DA7B8(void *input) {
@@ -32575,8 +32577,7 @@ void fn_800E5C68(s32 arg0) {
     s32 n, i, j, k;
 
     e = &lbl_803BB5B8[arg0];
-    n = e->count;
-    n = (n + 8) / 9;
+    n = (e->count + 8) / 9;
     fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
@@ -35710,7 +35711,7 @@ s32 fn_800ED0C0(u32);
 u8 *arg0=(u8 *)base;
 u32 arg1=(u32)size;
 const u32 *arg2=(const u32 *)info;
-struct {s32 word;} data;
+struct {u32 word;} data;
 u32 shift,mask;
 u32 writePos;
 u32 pos=arg2[0];
@@ -35731,13 +35732,13 @@ data.word &= ~(mask<<shift);
 data.word |= (arg3&mask)<<shift;
 writePos=arg2[0];
 if(writePos+3<arg1) *(arg0+writePos+3)=data.word;
-data.word=(u32)data.word>>8;
+data.word>>=8;
 writePos=arg2[0];
 if(writePos+2<arg1) *(arg0+writePos+2)=data.word;
-data.word=(u32)data.word>>8;
+data.word>>=8;
 writePos=arg2[0];
 if(writePos+1<arg1) *(arg0+writePos+1)=data.word;
-data.word=(u32)data.word>>8;
+data.word>>=8;
 writePos=arg2[0];
 if(writePos<arg1) arg0[writePos]=data.word;
 return 1;
