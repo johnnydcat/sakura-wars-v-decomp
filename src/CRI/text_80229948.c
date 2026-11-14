@@ -16166,9 +16166,6 @@ void fn_80249230(void) {
 }
 
 #pragma push
-#pragma optimization_level 2
-#pragma use_lmw_stmw on
-#pragma always_inline on
 static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, volatile s32 *callback) {
  s32 fn_80245BD0(void);
  M2C_UNK OSResumeThread(volatile void *);
@@ -16208,7 +16205,6 @@ void fn_80249288(void) {
  volatile u8 *callback;
  volatile u8 *settings;
  s32 zero=0;
- s32 result;
  volatile s32 *p;
  s32 settingsOff;
  s32 callbackOff;
@@ -16218,6 +16214,7 @@ void fn_80249288(void) {
  settings=(volatile u8 *)p+settingsOff;
  callback=(volatile u8 *)p+callbackOff;
  while(p[0x9E8/4]==1) {
+ s32 result;
  p[0x54/4]++;
  result=fn_80245BD0();
  if(result==0 || p[0x44/4]==1) {
@@ -20593,13 +20590,15 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 #pragma pop
 
 #pragma push
-#pragma opt_propagation off
+#pragma global_optimizer off
 void fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
     extern f32 lbl_803CFFAC[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
+    register s32 zero;
+    register s32 one;
 
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
@@ -20615,12 +20614,11 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    {
-        s32 zero = 0, one = 1;
-        M2C_FIELD(p, s32 *, 0x38) = one;
-        M2C_FIELD(p, s32 *, 0x3C) = zero;
-        M2C_FIELD(p, s32 *, 0x34F0) = zero;
-    }
+    zero = 0;
+    one = 1;
+    M2C_FIELD(p, s32 *, 0x38) = one;
+    M2C_FIELD(p, s32 *, 0x3C) = zero;
+    M2C_FIELD(p, s32 *, 0x34F0) = zero;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -40253,7 +40251,6 @@ void fn_8027E224(void *arg0) {
     s32 temp_r4;
     s32 var_r5;
     s32 var_r6;
-    s32 var_r0;
     s32 temp_r0;
 
     self = arg0;
@@ -40273,9 +40270,8 @@ void fn_8027E224(void *arg0) {
                 temp_r4 = (s32) self + 0x1FD8;
                 temp_r3 = M2C_FIELD((s32) self + temp_r3 * 0x74, s32 *, 0x1408);
                 temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
-                var_r0 = temp_r3 >= 0 ? temp_r3 : -1;
-                if (var_r0 != -1) {
-                    M2C_FIELD(temp_r30, s32 *, 0xDAC) = var_r6 + var_r0;
+                if ((temp_r3 >= 0 ? temp_r3 : -1) != -1) {
+                    M2C_FIELD(temp_r30, s32 *, 0xDAC) = var_r6 + temp_r3;
                     var_r5 = 1;
                 }
             }
