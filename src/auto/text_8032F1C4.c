@@ -1037,14 +1037,9 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
     GXSetVtxDesc(0xD, 1);
 }
 
-typedef struct Triple80331020 { s32 a; s32 b; s32 c; } Triple80331020;
-static inline void CopyTriple80331020(void *dst, const Triple80331020 *src) {
-    ((Triple80331020 *) dst)->b = src->b;
-    ((Triple80331020 *) dst)->a = src->a;
-    ((Triple80331020 *) dst)->c = src->c;
-}
-
 #pragma dont_inline off
+#pragma push
+#pragma pool_data on
 #pragma dont_inline on
 void fn_80331020(void *arg0, s32 arg1) {
     typedef struct {
@@ -1071,7 +1066,7 @@ void fn_80331020(void *arg0, s32 arg1) {
         return;
     }
 }
-#pragma dont_inline off
+#pragma pop
 void *fn_803310D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *var_r7;
