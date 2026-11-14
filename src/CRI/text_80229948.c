@@ -25736,17 +25736,17 @@ void fn_8025B0C0(s32 arg0) {
     if (arg0 != 0) {
         p = fn_8025DD2C(arg0 + 0x5B0);
         M2C_FIELD(base, s32 **, 0x400) = p - 0x20;
-        fn_802864A0(p - 0x20, (s32 *)(base + 0x408), 0x20);
+        fn_802864A0(p - 0x20, (s32 *)((u8 *)base + 0x408), 0x20);
         M2C_FIELD(base, s32 **, 0x488) = p - 0x40;
-        fn_802864A0(p - 0x40, (s32 *)(base + 0x490), 0x20);
+        fn_802864A0(p - 0x40, (s32 *)((u8 *)base + 0x490), 0x20);
         M2C_FIELD(base, s32 **, 0x510) = p - 0x80;
-        fn_802864A0(p - 0x80, (s32 *)(base + 0x518), 0x40);
+        fn_802864A0(p - 0x80, (s32 *)((u8 *)base + 0x518), 0x40);
         M2C_FIELD(base, s32 **, 0x618) = p - 0x90;
-        fn_802864A0(p - 0x90, (s32 *)(base + 0x620), 0x10);
+        fn_802864A0(p - 0x90, (s32 *)((u8 *)base + 0x620), 0x10);
         M2C_FIELD(base, s32 **, 0x660) = p - 0xA0;
-        fn_802864A0(p - 0xA0, (s32 *)(base + 0x668), 0x10);
+        fn_802864A0(p - 0xA0, (s32 *)((u8 *)base + 0x668), 0x10);
         M2C_FIELD(base, s32 **, 0x6A8) = p - 0xC0;
-        fn_802864A0(p - 0xC0, (s32 *)(base + 0x6B0), 0x20);
+        fn_802864A0(p - 0xC0, (s32 *)((u8 *)base + 0x6B0), 0x20);
     }
 }
 #pragma pop
