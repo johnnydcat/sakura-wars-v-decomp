@@ -2112,9 +2112,9 @@ extern const u8 lbl_803CA7C8[];
 M2C_UNK fn_80237FF8(s32); void fn_802371E4(void); void fn_802371E8(void);
 s32 fn_8022F00C(void*); s32 fn_8022F04C(void*); s32 fn_8022BF7C(void*);
 M2C_UNK fn_8022CC3C(void); void fn_8022EE88(void*); M2C_UNK fn_8022EA50();
-s32 fn_8022BC30(s32,s32,s32);
-    void *p;
+ s32 fn_8022BC30(s32,s32,s32);
     void *temp_r30;
+    void *p;
     s16 *var_r29;
     s16 *var_r28;
     s32 *var_r27;
@@ -11687,7 +11687,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -24472,13 +24472,13 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *self;
     struct { s32 value; } n;
     struct { s32 value; } ret;
-    union { s32 value; u32 bits; } found;
+    struct { s32 value; } found;
     s32 size;
 
     self = (u8 *) arg0;
     buf = (u8 *) arg1;
     ret.value = 0;
-    found.value = 0;
+    found.value = ret.value;
     i = 4;
     n.value = M2C_FIELD(self, s32 *, 0xD58);
     while (i < arg2 - 3) {
@@ -24515,10 +24515,7 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(self, s32 *, 0xD94) = size;
         memcpy(M2C_FIELD(self, s32 *, 0xD8C), buf, size);
     }
-    if (found.value != 0) {
-        ret.value = found.value;
-    }
-    return ret.value;
+    return found.value != 0 ? found.value : ret.value;
 }
 #pragma use_lmw_stmw reset
 
