@@ -6634,8 +6634,8 @@ void fn_80393184(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
- M2C_UNK fn_8039E5C8(f32 *,s32,f32 *);
- Vertex8039318C *dst; Vertex8039318C *src; s32 total; s32 k; s32 i; s32 j;
+   M2C_UNK fn_8039E5C8();
+  Vertex8039318C *dst; Vertex8039318C *src; s32 total; s32 k; s32 i; s32 j;
  f32 v[3]; Vertex8039318C buf[256];
  total=0;
  if(arg4==0) {
