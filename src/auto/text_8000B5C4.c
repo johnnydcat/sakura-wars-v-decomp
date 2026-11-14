@@ -40031,19 +40031,13 @@ void fn_80061C28(void *arg0, void *arg1, void *arg2) {
 typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
 static inline Quat_61D18 QuatConj_61D18(const Quat_61D18 *q) {
     Quat_61D18 r;
-    f32 w, z, y, x;
-    f32 b, c, a;
-    a = q->x;
-    c = q->z;
-    x = -a;
-    b = q->y;
-    z = -c;
-    y = -b;
-    w = q->w;
+    f32 x = -q->x;
+    f32 z = -q->z;
+    f32 y = -q->y;
     r.x = x;
     r.y = y;
     r.z = z;
-    r.w = w;
+    r.w = q->w;
     return r;
 }
 static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
