@@ -1488,8 +1488,8 @@ s32 fn_802BECB0(void) {
     extern s32 lbl_80570314;
     u8 buf[28];
     u32 *base=lbl_804A6778;
-    u16 *v = (u16 *)(lbl_804A6778 + 0x100);
-    u8 *e = (u8 *)(lbl_804A6778 + 0x106);
+    u16 *v = (u16 *)(base + 0x100);
+    u8 *e = (u8 *)(base + 0x106);
     u8 *p = buf;
     s32 n;
     u32 crc;
@@ -1535,6 +1535,7 @@ s32 fn_802BECB0(void) {
 #pragma fp_contract off
 #pragma function_align 4
 #pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_802BEE30(s32 arg0, s32 arg1) {
  extern u32 lbl_804A6778[];
  extern const u32 lbl_80575260,lbl_80575268;
@@ -1544,13 +1545,12 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  u16 table0[3],table1[3],x[3],y[3];
  u8 *base=(u8*)lbl_804A6778;
  s32 i,j;
- u16 *v;u8 *out;u8 *info;
+ u16 *v;u8 *info;u8 *out;
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
- info=base+0x418;
- info[0]=lbl_8057032C;
- {u32 crc=fn_802BECB0();
+ base[0x418]=lbl_8057032C;
+ {u32 crc=fn_802BECB0();info=base+0x418;
  if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
@@ -1573,6 +1573,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  }
  }
 }
+#pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma function_align reset
 #pragma fp_contract reset
@@ -4142,6 +4143,7 @@ return (char *)result;
 
 #pragma push
 #pragma dont_inline on
+static inline s32 WPADStatusBit1(u8 value) { return value & 2; }
 void fn_802C8CD0(s32 chan,u8 *data,u8 *out) {
 extern u8 lbl_80570390[4];
 s32 OSDisableInterrupts(void);
