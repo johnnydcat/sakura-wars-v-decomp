@@ -111,7 +111,7 @@ static inline s32 CriInitSlotsStartChk8026DA70(void *entries, s32 count) {
  s32 i;
  s32 *base=(s32*)entries;
  for(i=0;i<count;i++) base[i*0x4C]=1;
- if(i!=count) return 1;
+ if(count>0x7FFFFFFF) return 1;
  fn_8026C194();
  fn_8026D804();
  return 0;
@@ -16630,12 +16630,12 @@ void fn_80249CF4(void) {
     extern f32 lbl_8046CD00[];
     extern f32 lbl_8046D100[];
     extern f32 lbl_8046D500[];
-    register f32 *a;
+    f32 *a;
     s32 i;
     struct { f32 value; } y;
     f32 v;
 
-    a = lbl_8046C500;
+    a = (f32 *)(u32)lbl_8046C500;
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
         y.value = 0.5f + v;
