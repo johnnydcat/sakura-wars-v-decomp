@@ -17,29 +17,26 @@ typedef struct Entry {
 typedef struct Table800746D4 {
     Entry entries[7];
     u8 pad[0x2EC];
+    Vec3 src[6];
 } Table800746D4;
 
 static Table800746D4 lbl_803E7FC0 = { { { 1 } } };
-static Vec3 lbl_803E8338 = { 1, 1, 1 };
-static Vec3 lbl_803E8344 = { 1, 1, 1 };
-static Vec3 lbl_803E8350 = { 1, 1, 1 };
-static Vec3 lbl_803E835C = { 1, 1, 1 };
-static Vec3 lbl_803E8368 = { 1, 1, 1 };
-static Vec3 lbl_803E8374 = { 1, 1, 1 };
 extern const Vec3 lbl_803C9750;
 
-#pragma scheduling 7400
 #pragma use_lmw_stmw on
-#pragma peephole off
 void fn_800746D4(void) {
-    lbl_803E7FC0.entries[0].pos = lbl_803E8338;
-    lbl_803E7FC0.entries[1].pos = lbl_803E8344;
-    lbl_803E7FC0.entries[2].pos = lbl_803E8350;
-    lbl_803E7FC0.entries[3].pos = lbl_803E835C;
-    lbl_803E7FC0.entries[4].pos = lbl_803E8368;
-    lbl_803E7FC0.entries[5].pos = lbl_803E8374;
+    Vec3 *s0 = &lbl_803E7FC0.src[0];
+    Vec3 *s1 = &lbl_803E7FC0.src[1];
+    Vec3 *s2 = &lbl_803E7FC0.src[2];
+    Vec3 *s3 = &lbl_803E7FC0.src[3];
+    Vec3 *s4 = &lbl_803E7FC0.src[4];
+    Vec3 *s5 = &lbl_803E7FC0.src[5];
+    lbl_803E7FC0.entries[0].pos = *s0;
+    lbl_803E7FC0.entries[1].pos = *s1;
+    lbl_803E7FC0.entries[2].pos = *s2;
+    lbl_803E7FC0.entries[3].pos = *s3;
+    lbl_803E7FC0.entries[4].pos = *s4;
+    lbl_803E7FC0.entries[5].pos = *s5;
     lbl_803E7FC0.entries[6].pos = lbl_803C9750;
 }
-#pragma peephole reset
 #pragma use_lmw_stmw reset
-#pragma scheduling reset
