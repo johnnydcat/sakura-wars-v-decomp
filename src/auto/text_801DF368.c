@@ -16,7 +16,6 @@ s32 x=src->x,z=src->z,y=src->y;
 dst->y=y;dst->x=x;dst->z=z;
 }
 
-#pragma optimization_level 3
 void fn_801DF368(void) {
     Vec3_801DF368 *d = (Vec3_801DF368 *)lbl_804083F0;
     CopyVec3_801DF368((Vec3_801DF368 *)((u8 *)d + 8), &lbl_80408480);
