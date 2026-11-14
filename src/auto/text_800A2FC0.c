@@ -27271,8 +27271,8 @@ break;
 #pragma cplusplus off
 }
 
-static Triple stateDA7B8_pad[3];
-static Triple stateDA7B8_0, stateDA7B8_1, stateDA7B8_2, stateDA7B8_3, stateDA7B8_4;
+static Triple stateDA7B8_pad[3]={{0,-1,0},{0,-1,0},{0,-1,0}};
+static Triple stateDA7B8_0={0,-1,0}, stateDA7B8_1={0,-1,0}, stateDA7B8_2={0,-1,0}, stateDA7B8_3={0,-1,0}, stateDA7B8_4={0,-1,0};
 #pragma dont_inline off
 #pragma global_optimizer off
 void fn_800DA7B8(void *input) {
