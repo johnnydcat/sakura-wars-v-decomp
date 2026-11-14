@@ -13496,7 +13496,7 @@ void fn_8019E6A8(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling 603
+#pragma scheduling 601
 void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern const char lbl_803C2878[];
@@ -19001,13 +19001,16 @@ extern "C" s32 fn_801A8578(void *arg0) {
 s32 fn_801A86D4(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 fn_8019F8C0(void *);
 s32 fn_801C1074(void *,void *);
+M2C_UNK fn_800A6B68(void *,s32,s32);
+M2C_UNK fn_8037D0E8(void *,M2C_UNK);
+Variant a,b;
 s32 id,x;
 void *other;
 s32 checkPartner=arg3;
 s32 paired=arg1;
 void *actor=arg0;
 s32 index,y;
-void *left,*right,*stats,*table,*result;
+void *left,*right,*stats,*table,*obj,*result;
 s32 count,adjust;
 s16 value,rem,step;
 if(fn_801C128C(actor)) return 0;
@@ -19053,8 +19056,16 @@ if(x<M2C_FIELD(stats,s32*,0x34)) return 0;
 table=(u8*)stats+0x998;
 if(!table) return 0;
 index=id*16;
-x=VariantIntAt801A(index+7);
-y=VariantIntAt801A(index+8);
+fn_800A6B68(&a,1,index+7);
+if(a.type==0) x=a.value.i;
+else if(a.type==1) x=(s32)a.value.f;
+else x=0;
+if((u8*)&a+4) { obj=a.obj; if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0); }
+fn_800A6B68(&b,1,index+8);
+if(b.type==0) y=b.value.i;
+else if(b.type==1) y=(s32)b.value.f;
+else y=0;
+if((u8*)&b+4) { obj=b.obj; if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0); }
 if(M2C_FIELD(table,s32*,4)*x+M2C_FIELD(table,s32*,8)*y<M2C_FIELD(table,s32*,0)) return 0;
 if(paired) {
 if(checkPartner) {
