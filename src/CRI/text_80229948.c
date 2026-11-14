@@ -2137,7 +2137,7 @@ s32 fn_8022BC30(s32,s32,s32);
     s32 temp_r8_4;
     s32 temp_r8_5;
     s32 temp_r8_6;
-    s32 var_r25;
+    s32 var_r31;
     s32 var_r27_2;
     s32 var_r3;
     s32 var_r3_2;
@@ -2187,8 +2187,7 @@ s32 fn_8022BC30(s32,s32,s32);
     u32 var_ctr;
     void *temp_r10;
     void *temp_r10_2;
-    void *temp_r25;
-    s32 var_r31;
+    s32 var_r25;
     void *p;
     void *temp_r6;
     void *temp_r7_11;
@@ -2227,13 +2226,13 @@ s32 fn_8022BC30(s32,s32,s32);
         lbl_8044ED6C = 4;
         return 4;
     }
-    temp_r25 = lbl_8044ED64;
+    var_r25 = (s32) lbl_8044ED64;
     fn_802371E4();
-    if (temp_r25 == 0) {
+    if (var_r25 == 0) {
         fn_80237FF8((s32)(lbl_803CA7C8 + 0x9D));
         var_r25 = 0;
     } else {
-        var_r25 = fn_8022F00C(M2C_FIELD(temp_r25,void**,0x4));
+        var_r25 = fn_8022F00C(M2C_FIELD((void*)var_r25,void**,0x4));
     }
     fn_802371E8();
     if (var_r25 == 0) {
@@ -33055,7 +33054,6 @@ s32 fn_802728E4(s32 *arg0) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_propagation off
 s32 fn_802729C4(s32 *arg0) {
  void fn_80286564(void *, s32, u32);
  void fn_8026C190();
