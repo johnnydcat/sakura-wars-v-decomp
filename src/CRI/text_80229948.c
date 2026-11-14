@@ -10358,7 +10358,7 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
  self[0x349]=1;
- M2C_FIELD(self,s32 *,0x34C)=0;
+ { s32 v=0; M2C_FIELD(self,s32 *,0x34C)=v; }
  return 0;
 }
 #pragma pop
@@ -16619,6 +16619,13 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 }
 }
 
+typedef struct YuvPlaneTable {
+    f32 y[256];
+    f32 b[256];
+    f32 c[256];
+    f32 d[256];
+    f32 e[256];
+} YuvPlaneTable;
 #pragma push
 #pragma global_optimizer off
 #pragma opt_lifetimes off
@@ -34500,7 +34507,7 @@ s32 fn_802729C4(s32 *arg0) {
  a = arg0[0];
  M2C_FIELD(lbl_80477270, s32 *, 0x190) = a;
  M2C_FIELD(lbl_80477270, s32 *, 0x194) = b;
- M2C_FIELD(lbl_80477270, s32 *, 0x198) = result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x198) = 0;
  M2C_FIELD(lbl_80477270, s32 *, 0x1F8) = 0x5A5A5A5A;
  fn_8027E8C8(lbl_80477270 + 0x19C, b);
  fn_8026FA8C(lbl_80477270 + 0x1B0);
