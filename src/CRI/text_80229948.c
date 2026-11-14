@@ -4583,6 +4583,7 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
 }
 #pragma pop
 #pragma pop
+#pragma use_lmw_stmw on
 
 void fn_8022EE88(void *arg0) {
     void fn_802371DC(void);
