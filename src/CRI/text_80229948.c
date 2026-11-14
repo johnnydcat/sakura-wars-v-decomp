@@ -1834,7 +1834,7 @@ void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *const p = (S8044E4F0 *) (u8 *) &lbl_8044E4F0;
-    s32 *const n = (s32 *) (u8 *) p;
+    s32 *const n = (s32 *) ((u8 *) p + 0);
 
     if (!--*n) {
         fn_8022B988();
@@ -4548,7 +4548,7 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 }
 
 #pragma push
-#pragma scheduling off
+#pragma scheduling on
 #pragma push
 #pragma peephole off
 M2C_UNK fn_8022EDE4(s32 arg0) {
@@ -44951,10 +44951,9 @@ void fn_80287830(void) {
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
+    Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
-    Unk8048A038 *p;
 
-    p = (Unk8048A038 *)lbl_8048A038;
     if (p->unk0 < 1) {
         p->unk8 = lbl_803D2460;
         memset(&p->unk10, 0, 0x528);
