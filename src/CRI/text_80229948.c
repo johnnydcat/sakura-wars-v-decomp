@@ -37985,7 +37985,6 @@ s32 fn_80279D34(void) {
     }
     return 0;
 }
-#pragma pop
 
 M2C_UNK memcpy(void *, const void *, unsigned long);
 M2C_UNK fn_80272BE8(s32, s32);
