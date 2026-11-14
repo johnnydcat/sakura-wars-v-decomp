@@ -7549,26 +7549,28 @@ void fn_80373558(void) {
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
+#pragma opt_loop_invariants on
 void fn_803735D4(void) {
 void fn_80354900(u64);
-s32 fn_80353460(s32);
-M2C_UNK fn_803540A0(s32);
+s32 OSIsThreadTerminated(s32);
+M2C_UNK OSResumeThread(s32);
 void fn_8037D0E8(s32,s32);
 extern u8 lbl_80510138[792];
 extern PendingEntry lbl_8050D938[0x200];
 extern void *lbl_80570A4C;
 extern s32 lbl_80570A50;
+s32 n = 512;
 s32 busy;
 s32 i;
-fn_803540A0((s32)lbl_80510138);
+OSResumeThread((s32)lbl_80510138);
 busy=1;
 while(busy) {
 busy=0;
-for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
+for(i=0;i<n;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
 fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 }
 lbl_80570A50=0;
-while(!fn_80353460((s32)lbl_80510138))
+while(!OSIsThreadTerminated((s32)lbl_80510138))
 fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 fn_8037D0E8((s32)lbl_80570A4C,0);
 }
@@ -16599,10 +16601,12 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma peephole reset
 #pragma scheduling 603
+    const u32 *hdr;
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
 
-    if (M2C_FIELD(arg1, const u32 *, 0) >> 28 == 3) {
+    hdr = (const u32 *)arg1;
+    if (hdr[0] >> 28 == 3) {
         if (M2C_FIELD(arg1, const s16 *, 0x14) != 0) {
             fn_8038E4B0(arg3);
         }
