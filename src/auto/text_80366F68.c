@@ -2860,10 +2860,10 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
-    register f32 temp_f5;
+    f32 temp_f5;
     register f32 temp_f3;
     unsigned long temp_r5;
-    register f32 temp_f4;
+    f32 temp_f4;
 
     temp_f3 = (f32) farg1;
     temp_r5 = M2C_FIELD(arg0, u32 *, 0x60);
@@ -9650,7 +9650,7 @@ f32 fn_8039DF18(f32);
 extern const f32 lbl_805757B4, lbl_805757BC;
 f32 dir[4], delta[4], point[4];
 f32 length, distance;
-f32 nx, ny, nz, dx, dy, dz;
+f32 nx, ny, nz, dy, dx, dz;
 length=fn_8039DF20(arg1[4]*arg1[4]+arg1[5]*arg1[5]+arg1[6]*arg1[6]);
 nz=arg1[6]/length; ny=arg1[5]/length; nx=arg1[4]/length;
 dir[0]=nx; dir[1]=ny; dir[2]=nz; dir[3]=lbl_805757B4;
@@ -13331,7 +13331,6 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
-    s32 ofs;
     Key58 *src;
     Key58 *dst;
     u32 i;
@@ -13345,8 +13344,8 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     src = (Key58 *)arg1;
-    for (i = 0, ofs = 0; i != (u32)arg2; i++, ofs += 0x58, src++) {
-        dst = (Key58 *)((u8 *)M2C_FIELD(arg0, Key58 **, 0x14) + ofs);
+    for (i = 0; i != (u32)arg2; i++, src++) {
+        dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
         dst->f0 = src->f0;
         dst->i[0] = src->i[0];
         dst->i[1] = src->i[1];
@@ -15999,7 +15998,7 @@ s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
 }
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 602
 void *fn_803837CC(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern S32_80439B48 lbl_80439B48[];
@@ -16401,7 +16400,7 @@ for(u32 j=0;j<(u32)M2C_FIELD(arg1,s16*,0);j++){
 u16 *pair=M2C_FIELD(arg1,u16**,4)+j*2;
 dstIndex=pair[1];
 u32 d=(u16)__lhbrx(&dstIndex,0);
-u32 *in; u32 *out;
+u32 *out; u32 *in;
 srcIndex=M2C_FIELD(arg1,u16**,4)[j*2];
 u32 s=(u16)__lhbrx(&srcIndex,0);
 in=(u32*)((u8*)arg2+s*48);
@@ -16597,21 +16596,25 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 #pragma opt_prologue off
 #pragma scheduling 603
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-#pragma peephole reset
-#pragma scheduling 603
-    const u32 *hdr;
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
+    s32 p0;
+    const void *p1;
+    s32 p2;
+    s32 p3;
+    s32 p4;
 
-    hdr = (const u32 *)arg1;
-    if (hdr[0] >> 28 == 3) {
-        if (M2C_FIELD(arg1, const s16 *, 0x14) != 0) {
-            fn_8038E4B0(arg3);
+    p0 = arg0;
+    p1 = arg1;
+    p2 = arg2;
+    p3 = arg3;
+    p4 = arg4;
+    if (M2C_FIELD(p1, const u32 *, 0) >> 28 == 3) {
+        if (M2C_FIELD(p1, const s16 *, 0x14) != 0) {
+            fn_8038E4B0(p3);
         }
-        fn_80384504(arg0, arg1, arg2, arg3, arg4);
+        fn_80384504(p0, p1, p2, p3, p4);
     }
-#pragma peephole off
-#pragma scheduling reset
 }
 #pragma scheduling reset
 #pragma opt_prologue reset
