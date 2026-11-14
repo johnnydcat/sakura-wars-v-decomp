@@ -2848,7 +2848,7 @@ void fn_8038B270(Mesh803898D0 *arg0, const f32 *arg1) {
 void fn_8038B430(f32 *arg0, f32 *arg1, Mesh803898D0 *arg2, f32 (*arg3)[12]) {
  M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
  void fn_8039EBFC();
- M2C_UNK fn_8039E5C8(f32*,s32,f32*);
+ M2C_UNK fn_8039E5C8();
  void fn_8039E750();
  f32 matrix[12];
  s32 offset;
