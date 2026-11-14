@@ -7556,8 +7556,6 @@ void fn_80373558(void) {
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
-#pragma push
-#pragma opt_lifetimes off
 void fn_803735D4(void) {
     void fn_80354900(u64);
     M2C_UNK OSResumeThread(s32);
@@ -7587,7 +7585,6 @@ void fn_803735D4(void) {
         fn_80354900((s64)100 * ((*(u32 *)0x800000F8 / 4) / 1000));
     fn_8037D0E8((s32)lbl_80570A4C, 0);
 }
-#pragma pop
 
 static inline s32 fn_80373770_init(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8000D760(s32);
