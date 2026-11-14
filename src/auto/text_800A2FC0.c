@@ -6152,8 +6152,9 @@ ColorVertex v[4];
 s32 info[8];
 f32 width=lbl_80571D50;
 void *mgr=lbl_805709A0;
-f32 denom,ratio,x=ax,y=ay,left;
+f32 denom,ratio,x,y,left;
 u32 color,i;
+y=ay; x=ax;
 if(arg0) {
 fn_8000FC28(); fn_8000FCF8(); fn_8037D40C(arg0,info,0);
 fn_80362950(mgr); fn_80363004(mgr); fn_80362BB0(mgr);
@@ -9872,18 +9873,18 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
         }
  break;
         } case 8: {
-            u32 v = (s32) farg0;
+            s32 v = (s32) farg0;
             u32 c0,c1,c2,c3;
             switch (arg3) {
             case 0:
-                                                c2 = (v << 24); c2 = (obj->colors[2] & 0xFFFFFF) | c2;
+                                                c2 = (v << 24); c2 |= (obj->colors[2] & 0xFFFFFF);
 c0 = (obj->colors[0] & 0xFFFFFF) | (v << 24);
                 c1 = (v << 24); c1 |= (obj->colors[1] & 0xFFFFFF);
                 c3 = (v << 24); c3 |= (obj->colors[3] & 0xFFFFFF);
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 1:
-                                                c2 = (v & 0xFF); c2 = (obj->colors[2] & 0xFFFFFF00) | c2;
+                                                c2 = (v & 0xFF); c2 |= (obj->colors[2] & 0xFFFFFF00);
 c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
                 c1 = (v & 0xFF); c1 |= (obj->colors[1] & 0xFFFFFF00);
                 c3 = (v & 0xFF); c3 |= (obj->colors[3] & 0xFFFFFF00);
@@ -12832,7 +12833,6 @@ typedef struct BBD30StateView {
  u8 pad74[0x10]; s32 row; s32 column;
 } BBD30StateView;
 #pragma push
-#pragma opt_common_subs off
 void fn_800BBD30(s32 arg0) {
     typedef struct ElemBBD30 {
         u8 *unk0;
@@ -13088,7 +13088,7 @@ void fn_800BC238(void *arg0, void *arg1) {
 #pragma cplusplus on
 extern "C" s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
 extern const f32 lbl_80571E40,lbl_80571E80;
-TextPropertiesBC29C *arg0=(TextPropertiesBC29C*)a0;void *arg1=(void*)a1;u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 color,packed; const u32 *flagptr=&arg0->flags; u32 flags;u8 ch; f32 a,b,c,d;
+void *arg0=(void*)a0;void *arg1=(void*)a1;u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 color,packed,flags;u8 ch; f32 a,b,c,d;
 fn_800B071C(table,arg1);
 if(index<0 || index>=(s32)fn_800B0960(table))return 0;
 width=0;lines=1;maxwidth=0;
@@ -13113,13 +13113,13 @@ M2C_FIELD(arg0,f32*,0x24)=fn_800B0ADC(table,index,2,lbl_80571E40);
 M2C_FIELD(arg0,f32*,0x28)=c;M2C_FIELD(arg0,f32*,0x2C)=b;M2C_FIELD(arg0,f32*,0x30)=a;
 color=fn_800B0A58(table,index,6,0);
 packed=(color&0xFF000000)|(color&0xFF00);
-arg0->scale=lbl_80571E80;
 packed=(packed&~0xFF0000)|((color<<16)&0xFF0000);packed=(packed&~0xFF)|((color>>16)&0xFF);
-arg0->color=packed;
+M2C_FIELD(arg0,f32*,0x34)=lbl_80571E80;
+M2C_FIELD(arg0,u32*,0x40)=packed;
 fn_800BBADC(arg0,lbl_80571E80);
 d=fn_800B0ADC(table,index,9,lbl_80571E40);
-flags=*flagptr|0x4000;
-arg0->value=d,arg0->flags=flags;
+flags=M2C_FIELD(arg0,u32*,4)|0x4000;
+M2C_FIELD(arg0,f32*,0x54)=d;M2C_FIELD(arg0,u32*,4)=flags;
 M2C_FIELD(arg0,f32*,0x38)=fn_800B0ADC(table,index,10,lbl_80571E40);
 fn_800BBAA4(arg0,fn_800B0ADC(table,index,11,lbl_80571E40));
 M2C_FIELD(arg0,u8*,0x49)=fn_800B0A58(table,index,12,0);
