@@ -1738,7 +1738,8 @@ void *fn_800F0C64(void *arg0) {
 
 #pragma push
 #pragma cats on
-void fn_800F0CA8(void *arg0, s32 arg1) {
+#pragma cplusplus on
+extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
     extern M2C_UNK lbl_8056FFBC;
