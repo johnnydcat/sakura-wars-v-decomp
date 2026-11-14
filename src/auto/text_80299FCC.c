@@ -1,7 +1,6 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 typedef const void *Arg8029D000;
-typedef struct ZeroWords8029F6A0 { u32 w[16]; } ZeroWords8029F6A0;
 static inline void ClearWords8029F3C0(s32 *p) {
  s32 i;
  for (i = 0; i < 16; i++) {
