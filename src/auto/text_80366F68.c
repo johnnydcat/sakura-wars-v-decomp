@@ -7551,33 +7551,27 @@ void fn_80373558(void) {
 #pragma global_optimizer on
 #pragma global_optimizer on
 void fn_803735D4(void) {
-    s32 OSResumeThread(s32);
-    s32 OSIsThreadTerminated(s32);
-    void fn_80354900(u64);
-    void fn_8037D0E8(s32, s32);
-    extern u8 lbl_80510138[792];
-    extern PendingEntry lbl_8050D938[0x200];
-    extern void *lbl_80570A4C;
-    extern s32 lbl_80570A50;
-    s32 busy;
-    s32 i;
-
-    OSResumeThread((s32)lbl_80510138);
-    busy = 1;
-    while (busy) {
-        busy = 0;
-        for (i = 0; i < 0x200; i++) {
-            if (lbl_8050D938[i].active) {
-                busy = 1;
-                break;
-            }
-        }
-        fn_80354900((s64)100 * ((*(u32 *)0x800000F8 / 4) / 1000));
-    }
-    lbl_80570A50 = 0;
-    while (!OSIsThreadTerminated((s32)lbl_80510138))
-        fn_80354900((s64)100 * ((*(u32 *)0x800000F8 / 4) / 1000));
-    fn_8037D0E8((s32)lbl_80570A4C, 0);
+void fn_80354900(u64);
+s32 fn_80353460(s32);
+M2C_UNK fn_803540A0(s32);
+void fn_8037D0E8(s32,s32);
+extern u8 lbl_80510138[792];
+extern PendingEntry lbl_8050D938[0x200];
+extern void *lbl_80570A4C;
+extern s32 lbl_80570A50;
+s32 busy;
+s32 i;
+fn_803540A0((s32)lbl_80510138);
+busy=1;
+while(busy) {
+busy=0;
+for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
+fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
+}
+lbl_80570A50=0;
+while(!fn_80353460((s32)lbl_80510138))
+fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
+fn_8037D0E8((s32)lbl_80570A4C,0);
 }
 
 static inline s32 fn_80373770_init(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -12775,42 +12769,38 @@ void *fn_8037D4C8(s32 *arg0, s32 arg1) {
 #pragma opt_common_subs off
 s32 fn_8037D510(s32 arg0, s32 arg1, s32 arg2, s32 name) {
 extern u8 lbl_803DA3E8[];
-typedef struct { u32 magic, flags; u8 *self; u32 size, align; u8 *f20, *f24; u32 f28, f32, f36, f40; s32 f44; u32 f48, f52; } HeapHdr8037D510;
-typedef struct { u32 magic; u32 z0, z1, z2, z3, z4; u8 *heap; u32 len, z5, z6, z7, z8; } BlkHdr8037D510;
-u8 *heap=(u8*)arg0; HeapHdr8037D510 *h=(HeapHdr8037D510*)heap;
-BlkHdr8037D510 *b;
-u32 size=arg1, align=arg2, hdr, rem; u8 *blk;
+u8 *heap=(u8*)arg0; u32 size=arg1, align=arg2, hdr, rem; u8 *blk;
 if(!heap){fn_80379EB8(lbl_803DA3E8+0x17,name);return 0;}
 hdr=0x70; rem=(u32)(heap+0x70)%align;
 if(rem)hdr=align-rem+0x70;
 if(size<=hdr){fn_80379DBC(lbl_803DA3E8+0x30,name);return 0;}
-blk=heap+(hdr-0x30); b=(BlkHdr8037D510*)blk;
-h->magic=0x42485A49;
-h->flags=12;
-h->self=heap;
-h->size=size;
-h->align=align;
-h->f24=blk;
-h->f20=blk;
-h->f28=0;
-h->f32=1;
-h->f40=1;
-h->f44=name;
-h->f52=16;
-h->f36=0;
-h->f48=0;
-b->z0=0;
-b->magic=0x485A49;
-b->z1=0;
-b->z2=0;
-b->z3=0;
-b->z4=0;
-b->heap=heap;
-b->len=(u32)(heap+size)-(u32)(blk+48);
-b->z6=0;
-b->z5=0;
-b->z7=0;
-b->z8=0;
+blk=heap+(hdr-0x30);
+*(s32*)heap=0x42485A49;
+*(s32*)(heap+4)=12;
+*(u8**)(heap+8)=heap;
+*(u32*)(heap+12)=size;
+*(u32*)(heap+16)=align;
+*(u8**)(heap+24)=blk;
+*(u8**)(heap+20)=blk;
+*(s32*)(heap+28)=0;
+*(s32*)(heap+32)=1;
+*(s32*)(heap+40)=1;
+*(s32*)(heap+44)=name;
+*(s32*)(heap+52)=16;
+*(s32*)(heap+36)=0;
+*(s32*)(heap+48)=0;
+*(s32*)(blk+4)=0;
+*(s32*)blk=0x485A49;
+*(s32*)(blk+8)=0;
+*(s32*)(blk+12)=0;
+*(s32*)(blk+16)=0;
+*(s32*)(blk+20)=0;
+*(u8**)(blk+24)=heap;
+*(u32*)(blk+28)=(u32)(heap+size)-(u32)(blk+48);
+*(s32*)(blk+36)=0;
+*(s32*)(blk+32)=0;
+*(s32*)(blk+40)=0;
+*(s32*)(blk+44)=0;
 return 1;
 }
 #pragma opt_common_subs reset
@@ -13205,7 +13195,7 @@ f32 a[3], b[3], c[3];
 const f32 *p=src;
 f32 *ap=a, *bp=b, *cp=c;
 int i;
-f32 zero,c1,b1,b1t,twoYY,b0,fourX,k4,cross,k3,a1,twoX,k1,a0,t,k2,yy,xx;
+f32 zero,c1,b1,b1t,twoYY,b0,fourX,k4,cross,k1,a1,twoX,k3,a0,t,k2,yy,xx;
 zero=0.0f; k4=-4.0f; k3=-2.0f; k1=1.0f; k2=2.0f;
 yy=y*y; xx=x*x; twoYY=k2*yy; twoX=k2*x; fourX=k4*x;
 t=xx-k2*x; cross=twoX*y+yy; b1t=fourX*y-twoYY;
@@ -13479,6 +13469,8 @@ M2C_FIELD(arg2,f32*,0x30)=var_f5*(c*dy+d*dx);
 }
 #pragma pop
 
+#pragma push
+#pragma opt_lifetimes on
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757D0;
     extern f32 lbl_805757D8;
@@ -13506,6 +13498,7 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     e = a[4] - p[4];
     p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
+#pragma pop
 
 #pragma push
 #pragma opt_lifetimes on
