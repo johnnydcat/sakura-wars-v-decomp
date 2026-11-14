@@ -6,6 +6,8 @@ typedef void *Arg8037E640;
 typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
+s32 lbl_80570A20;
+s32 lbl_80570A24;
 
 
 #pragma push
@@ -7068,6 +7070,7 @@ s32 fn_80372650(const s32 *arg0) {
 #pragma opt_common_subs off
 s32 fn_803726DC(void *arg0,s32 arg1) {
 #pragma dont_inline on
+extern u8 lbl_8050D480[];
 M2C_UNK fn_8037EDD0(void*,void*,s32); M2C_UNK fn_8037EEDC(void*,s32,s32);
 void fn_803A0488(void*,s32,s32); void fn_8038EB6C(void); s32 fn_8039ADCC(void);
 void fn_803A0504(s32); void fn_803A0514(s32); void fn_8039D200(s32,s32);
