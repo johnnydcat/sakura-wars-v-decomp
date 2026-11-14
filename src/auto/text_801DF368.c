@@ -15,10 +15,15 @@ static inline void CopyVec3_801DF368(Vec3_801DF368 *dst,const Vec3_801DF368 *src
 s32 x=src->x,z=src->z,y=src->y;
 dst->y=y;dst->x=x;dst->z=z;
 }
+static inline void SetVec3_801DF368(Vec3_801DF368 *dst,s32 x,s32 y,s32 z){dst->y=y;dst->x=x;dst->z=z;}
 
 void fn_801DF368(void) {
+    s32 x = lbl_80408480.x;
+    s32 y = lbl_80408480.y;
     Vec3_801DF368 *d = (Vec3_801DF368 *)lbl_804083F0;
-    CopyVec3_801DF368((Vec3_801DF368 *)((u8 *)d + 8), &lbl_80408480);
+    ((Vec3_801DF368 *)((u8 *)d + 8))->y = y;
+    ((Vec3_801DF368 *)((u8 *)d + 8))->x = x;
+    ((Vec3_801DF368 *)((u8 *)d + 8))->z = lbl_80408480.z;
     *(Vec3_801DF368 *)((u8 *)d + 0x1C) = lbl_8040848C;
     *(Vec3_801DF368 *)((u8 *)d + 0x30) = lbl_80408498;
     *(Vec3_801DF368 *)((u8 *)d + 0x44) = lbl_803C9750;
