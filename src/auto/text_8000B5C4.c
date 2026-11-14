@@ -8262,7 +8262,7 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
-    arr = &lbl_8043B948[0];
+    arr = lbl_8043B948;
     M2C_FIELD(arr[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(arr[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(arr[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
@@ -14082,12 +14082,13 @@ f32 fn_800233F0(s32 arg0) {
 #pragma push
 #pragma scheduling gekko
 extern "C" f32 fn_80023428(void) {
-    f32 fn_80381588(u8);
     extern const u8 lbl_803B7918[256];
-    extern u8 lbl_8056FDC0;
+    extern volatile u8 lbl_8056FDC0;
     extern const f32 lbl_80570FDC;
-    extern LookupState80023428 lbl_8056FDC0v;
-    u8 n = ++((LookupState80023428 *)&lbl_8056FDC0)->index;
+    f32 fn_80381588(u8);
+    u8 n = lbl_8056FDC0 + 1;
+
+    lbl_8056FDC0 = n;
     return lbl_80570FDC * fn_80381588(lbl_803B7918[n]);
 }
 #pragma pop
@@ -19712,17 +19713,17 @@ extern "C" void fn_80031924(void *arg0) {
 s32 fn_80381544(f32);
 f32 fn_80022DB8(void *,u32);
 extern const f32 lbl_80571144,lbl_80571138;
-f32 t,s;
+f32 t;
 void *p;
 t=fn_80022DB8(arg0,ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x28)));
 t=fn_8039DFA8(fn_80381544(lbl_80571144*(M2C_FIELD(arg0,f32*,0x40)*t+ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x24)))));
+t=lbl_80571138+t;
 p=M2C_FIELD(arg0,void**,0x2C);
-s=lbl_80571138+t;
 SetRandomVector((f32*)((u8*)arg0+0x30),
-s*M2C_FIELD(arg0,f32*,0x44)+ReadSwapF32((f32*)((u8*)p+8)),
-s*M2C_FIELD(arg0,f32*,0x48)+ReadSwapF32((f32*)((u8*)p+0x10)),
-s*M2C_FIELD(arg0,f32*,0x4C)+ReadSwapF32((f32*)((u8*)p+0x18)),
-s*M2C_FIELD(arg0,f32*,0x50)+ReadSwapF32((f32*)((u8*)p+0x20)));
+t*M2C_FIELD(arg0,f32*,0x44)+ReadSwapF32((f32*)((u8*)p+8)),
+t*M2C_FIELD(arg0,f32*,0x48)+ReadSwapF32((f32*)((u8*)p+0x10)),
+t*M2C_FIELD(arg0,f32*,0x4C)+ReadSwapF32((f32*)((u8*)p+0x18)),
+t*M2C_FIELD(arg0,f32*,0x50)+ReadSwapF32((f32*)((u8*)p+0x20)));
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -19825,13 +19826,13 @@ extern "C" void fn_80031CF8(void *arg0) {
  s32 fn_80381544(f32);
  f32 fn_8039DFA8(s32);
  f32 fn_8039DFF4(s32);
- extern const f32 lbl_8057114C;
- u32 b;
- f32 vb;
- u32 a;
- f32 va;
- const f32 *data;
- f32 c;
+   extern const f32 lbl_8057114C;
+  const f32 *data;
+  u32 b;
+  f32 vb;
+  u32 a;
+  f32 va;
+  f32 c;
  f32 z, ya;
  u32 x, y;
  s32 mode;
@@ -19861,7 +19862,7 @@ extern "C" void fn_80031CF8(void *arg0) {
   c = fn_8039DFF4(ang);
   M2C_FIELD(obj, f32*, 0x9C) = fn_8039DFA8(ang);
   M2C_FIELD(obj, f32*, 0xA0) = c;
-  data = M2C_FIELD(arg0, const f32 **, 0x2C);
+  data = M2C_FIELD(arg0, f32 **, 0x2C);
   z = M2C_FIELD(arg0, f32*, 0x38);
   va = data[1];
   a = __lwbrx(&va, 0);
