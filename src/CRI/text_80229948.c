@@ -22537,12 +22537,12 @@ s32 fn_802559F8(void *arg0) {
     s32 size, flags, handle;
 
     a = (s64 *) arg0;
-    b = (s64 *) ((u8 *) arg0 + 0x88);
+    b = a + 17;
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
-    for (i = 0; i < 17; i++) {
-        b[i] = 0;
+    for (i = 17; i < 34; i++) {
+        a[i] = 0;
     }
     for (i = 17; i < 34; i++) {
         b[i] = 0;
@@ -22562,7 +22562,7 @@ s32 fn_802559F8(void *arg0) {
     }
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
-    M2C_FIELD(desc, void **, 0x20) = &b[79];
+    M2C_FIELD(desc, void **, 0x20) = (u8 *) arg0 + 0x300;
     M2C_FIELD(desc, s32 *, 0x30) = 0;
     M2C_FIELD(desc, s32 *, 0x2C) = M2C_FIELD(arg0, s32 *, 0xD4C);
     M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF0;
@@ -23595,7 +23595,6 @@ static inline s32 fn_80257BE8_inline(void *arg0, s32 arg1) {
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
     s32 fn_8025A390();
     s32 *var_r4;
-    s32 err;
     HookOwner57B40 owner;
     owner = *(HookOwner57B40 *)&arg0;
 
@@ -23603,12 +23602,11 @@ s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
         var_r4 = (s32 *) lbl_80471E10;
     } else {
         if (fn_8025A390() != 0) {
-            err = 0xFF030203;
-            lbl_80471E10[2] = (void *) err;
+            lbl_80471E10[2] = (void *) 0xFF030203;
             if (lbl_80471E10[0] != NULL) {
-                ((void (*)(void *)) lbl_80471E10[0])(lbl_80471E10[1]);
+                ((void (*)(s32, s32)) lbl_80471E10[0])((s32) lbl_80471E10[1], 0xFF030203);
             }
-            return err;
+            return 0xFF030203;
         }
         var_r4 = (s32 *) (owner.address + 0xBDC);
     }
