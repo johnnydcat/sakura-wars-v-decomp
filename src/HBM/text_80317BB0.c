@@ -1999,7 +1999,7 @@ s32 fn_8031A190(void *arg0, s32 arg1) {
 
 void fn_8031A220(s32 arg0, s32 arg1) {
     if (arg1 == 0 && arg0 < 4) {
-        ((u8 *) &lbl_804E71B0)[arg0] = 1;
+        lbl_804E71B0[arg0] = 1;
     }
 }
 
