@@ -553,27 +553,31 @@ void fn_80337BD0(void *arg0) {
     if ((u32)lbl_804E7498[0] == 2) {
         u8 *q;
         u8 *p;
+        s16 (*bp)[128];
         s32 j2;
         s32 i2;
         i2 = i * 2;
         p = (u8 *)t->b;
+        bp = (s16 (*)[128])t->b;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s16 *)(p + i2);
         j2 = j * 2;
         q = (u8 *)t->c;
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
         M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(p + 254);
+        M2C_FIELD(arg0, s32 *, 0x24) = (*bp)[127];
         M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
         u8 *p;
+        s32 (*ap)[128];
         s32 i4;
         i4 = i * 4;
         p = (u8 *)t->a;
+        ap = (s32 (*)[128])t->a;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
         M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 508);
+        M2C_FIELD(arg0, s32 *, 0x24) = (*ap)[127];
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
@@ -943,6 +947,7 @@ void fn_803394E0(s32 arg0) {
 #pragma auto_inline off
 #pragma push
 #pragma opt_store_scheduling on
+#pragma scheduling 601
 void fn_80339510(void *arg0) {
  extern s8 lbl_804E7428[16];
  extern s8 lbl_804E7438[96];
@@ -987,12 +992,14 @@ void fn_803395D0(void) {
     s32 fn_8035A570(void);
     extern void *lbl_804E7AE8[];
     AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
+    AlarmEntry **slot;
     s32 i;
 
     if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        table->unk4 = table->unk8;
+        slot = (AlarmEntry **) ((u8 *) table + 4);
+        *slot = table->unk8;
         for (i = 0; i < 16; i++) {
-            table->unk4[i].unk8 = 0;
+            (*slot)[i].unk8 = 0;
         }
         table->unk0 = 0;
         table->unk4C8 = 1;
