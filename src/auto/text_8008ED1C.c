@@ -28,6 +28,7 @@ static Vec3f lbl_803EA5C0 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5CC = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5D8 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
+extern const Vec3f lbl_803C9750;
 
 #pragma use_lmw_stmw on
 void fn_8008ED1C(void) {
