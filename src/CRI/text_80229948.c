@@ -16031,12 +16031,6 @@ void fn_80249034(void) {
 }
 
 #pragma push
-#pragma dont_inline off
-static inline s32 CriOldAt4909C(volatile s32 *p) {
-    return p[6];
-}
-#pragma pop
-#pragma push
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 void fn_8024909C(void) {
@@ -16046,11 +16040,13 @@ void fn_8024909C(void) {
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
+    s32 *sub;
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        old = M2C_FIELD(&base[4], s32 *, 0x18);
+        sub = (s32 *) (base + 4);
+        old = sub[6];
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
