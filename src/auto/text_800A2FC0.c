@@ -27287,6 +27287,14 @@ break;
 #pragma cplusplus off
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void SetStateDA7B8C(void *obj, const Triple *state) {
+    M2C_FIELD(obj, Triple *, 0x34) = *state;
+    M2C_FIELD(obj, s32 *, 0x4C) = 0;
+}
+#pragma pop
 static Triple stateDA7B8_pad[3]={{0,-1,0},{0,-1,0},{0,-1,0}};
 static Triple stateDA7B8_0={0,-1,0}, stateDA7B8_1={0,-1,0}, stateDA7B8_2={0,-1,0}, stateDA7B8_3={0,-1,0}, stateDA7B8_4={0,-1,0};
 #pragma dont_inline off
