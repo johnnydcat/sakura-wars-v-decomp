@@ -11372,6 +11372,7 @@ one:
 #pragma global_optimizer off
 #pragma cplusplus on
 #pragma push
+#pragma opt_strength_reduction off
 extern "C" s32 fn_8037ABB4(void *arg0)
 {
   extern Cmd12 lbl_80439428[];
