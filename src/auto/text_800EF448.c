@@ -34636,6 +34636,8 @@ void fn_8012DDF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma push
+#pragma opt_propagation off
+#pragma ANSI_alias off
 void *fn_8012DE60(void *arg0) {
     extern u8 lbl_803FEF88[];
     extern const f32 lbl_80572BC8, lbl_80572BCC, lbl_80572BD0, lbl_80572BD4;
