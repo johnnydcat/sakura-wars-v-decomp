@@ -16261,11 +16261,6 @@ void fn_80383D20(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
 }
 
-static inline s32 HdrCheck_80383D94(void *hdr, s32 count, u32 size, u32 cap) {
-    M2C_FIELD(hdr, s32 *, 8) = count;
-    return size < cap;
-}
-
 s32 fn_80383D94(s32 arg0) {
 typedef struct {
 s32 unk0; u32 unk4; s32 unk8; u8 padC[0x14];
