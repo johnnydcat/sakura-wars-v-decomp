@@ -1366,17 +1366,6 @@ void fn_8035E0C8(const void *arg0) {
     fn_8039D30C(M2C_FIELD(arg0, const f32 *, 0x38));
 }
 
-static inline void SetMode8035E150(u32 bits, u32 mode) {
-    if (!((bits >> 3) & 4)) {
-        if (mode >= 4) {
-            mode = 3;
-        }
-        fn_80392750(lbl_803D8768[mode]);
-    } else {
-        fn_803927B0(0);
-    }
-}
-
 #pragma push
 #pragma dont_inline on
 #pragma opt_common_subs off
