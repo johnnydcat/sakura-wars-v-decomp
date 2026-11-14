@@ -936,21 +936,20 @@ static inline bool IsMode_62FC8(void *actor, s32 m) { return fn_801C113C(actor) 
 #pragma scheduling on
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-#pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
+#pragma global_optimizer off
 extern "C" void fn_80162FC8(void *arg0) {
 extern QuatA040 lbl_803C4968, lbl_803C4958;
 extern const f32 lbl_80573138, lbl_8057313C, lbl_80573140, lbl_80573144, lbl_80573148;
 f32 mtx148[12], mtx118[12], mtxE8[12];
 QuatA040 rot, cC8, vB8, cA8, c98, c88, t78, t68, v58, v48, t38, t28, v18, v8;
 struct {f32 value;} factor;
+u32 z18, z48;
 u8 *entry;
 void *data;
 void *obj;
 void *cam;
 u32 count;
-u32 i;
-s32 off;
 void *actor;
 s32 model;
 s32 type;
@@ -959,7 +958,9 @@ BOOL ok;
 QuatA040 *a;
 QuatA040 *b;
 QuatA040 *c;
-s32 z48, z18, z8;
+u32 i;
+u32 z8;
+s32 off;
 {f32 inputScale=M2C_FIELD(arg0, f32 *, 0x1BC); f32 gain=lbl_8057313C; factor.value=inputScale*gain+lbl_80573138;}
 fn_803A0ED0(&rot, &lbl_803C4968, &lbl_803C4958);
 data = lbl_8056FFBC;
@@ -985,7 +986,7 @@ if (M2C_FIELD(arg0, void ***, 0x1A8) != NULL) {
 }
 cam = M2C_FIELD(fn_8000FBB0(1), void **, 0x24);
 count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x224);
-for (off = 0, i = off, z48 = i, z18 = i, z8 = i; i < count; i++, off += 4) {
+for (i = 0, z18 = i, z48 = i, z8 = i, off = 0; i < count; i++, off += 4) {
     if (*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + off) == NULL) continue;
     {
         u8 *list = (u8 *)lbl_8056FFBC + 0x64;
@@ -3422,8 +3423,10 @@ static inline void SndPlay(void *obj, s32 id, s32 ch) {
 }
 #pragma push
 #pragma optimization_level 1
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
 extern "C" void fn_801684B0(void *arg0) {
     extern void *lbl_805709A0;
     M2C_UNK fn_80362BB0(void *);
