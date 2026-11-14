@@ -838,17 +838,6 @@ for(j=0;j<64;j++) *--s=*d++;
 }
 #pragma pop
 extern const f32 lbl_803CE9C0[12];
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 CriConvFloat8024B954(CriIntFloat80231BE4 *u, s32 value) {
- u->words[1] = (u32)value ^ 0x80000000;
- {
-  f32 sample = u->d - M2C_FIELD(&lbl_803CE9C0, const f64*, 0x28);
-  return sample;
- }
-}
-#pragma pop
 typedef struct CriCoefficientTables { s32 handle; s32 pad4; f64 products[8][8]; s16 scaled1[8][8]; s16 scaled2[8][8]; } CriCoefficientTables;
 extern u8 lbl_80473E58[];
 extern const f64 lbl_803D1648[];
