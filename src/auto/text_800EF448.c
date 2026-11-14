@@ -31133,7 +31133,6 @@ extern "C" void fn_801285CC(void *arg0) {
 
 #pragma push
 #pragma pool_data on
-extern const ActorPreset lbl_803BE200[64];
 void *fn_80128778(void *arg0) {
     static const ActorPreset tbl0[5] = {
         {1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
