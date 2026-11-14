@@ -19832,11 +19832,11 @@ extern "C" void fn_80031CF8(void *arg0) {
  f32 vb;
  u32 a;
  f32 va;
- f32 c;
-   f32 z, ya;
+   f32 c;
+  f32 z, ya;
   u32 x, y;
   s32 mode;
- s32 ang;
+  s32 ang;
  void *obj;
  f32 r;
  u32 flags;
