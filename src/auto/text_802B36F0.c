@@ -1818,7 +1818,7 @@ return rect[3] - rect[1];
 #pragma push
 #pragma opt_propagation off
 #pragma scheduling 750
-void fn_802B6640(const Obj802B42E0 *arg0, f32 rect[4], char *fmt, ...) {
+void fn_802B6640(const Obj802B42E0 *arg0, void *arg1, char *fmt, ...) {
 extern void *lbl_80570220;
 extern s32 lbl_8056F5DC;
 void fn_802B7B90();
@@ -1860,7 +1860,7 @@ ap->reg_save_area = (char *)&ap - 0x60;
 if (lbl_80570220 != NULL) buf = (char *)lbl_80570220;
 else buf = (char *)__alloca(lbl_8056F5DC);
 n = fn_80220694(buf, lbl_8056F5DC, fmt, ap);
-if (n > lbl_8056F5DC - 1) n = lbl_8056F5DC - 1;
+n = n > lbl_8056F5DC - 1 ? lbl_8056F5DC - 1 : n;
 v0 = arg0->head.v[0];
 v1 = arg0->head.v[1];
 v2 = arg0->head.v[2];
@@ -1915,8 +1915,8 @@ obj.tail.unk54 = v54t;
 obj.tail.unk58 = v58t;
 obj.tail.unk5C = v5Ct;
 obj.tail.unk60 = v60t;
-((M2C_UNK (*)(void *, void *, char *, s32))fn_802B7B90)(&obj, rect, buf, n);
-__dt__Q44nw4r2ut10CharWriter12ColorMappingFv(&obj, 0);
+((M2C_UNK (*)(void *, void *, char *, s32))fn_802B7B90)(&obj, arg1, buf, n);
+fn_802B31E0(&obj, 0);
 }
 #pragma pop
 
