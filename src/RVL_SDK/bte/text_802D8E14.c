@@ -4372,7 +4372,6 @@ void fn_802E1728(void) {
 #pragma pop
 #pragma push
 #pragma scheduling 604
-#pragma peephole off
 void fn_802E18EC(u8 *arg0,s32 arg1) {
  void fn_802D8D90(void *,s16,s32); s32 fn_802ECB20(void); s32 fn_802ED5DC(void); s32 fn_802ED6C0(void); void fn_802E49E4(void); void fn_802F3EBC(u16); s32 fn_802ED41C(s32,s32,s32,u16);
  u16 value, temp_r0;
