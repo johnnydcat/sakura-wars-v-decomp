@@ -6,6 +6,8 @@ void fn_80325CD0(const u64 *, const void *, s32 *);
 static inline void Position2f32_80325630(f32 x, f32 y) { *(volatile f32 *)0xCC008000=x; *(volatile f32 *)0xCC008000=y; }
 #pragma pop
 typedef struct LayoutGroupList8032 { u32 count; void *next; void *prev; } LayoutGroupList8032;
+typedef struct LayoutGroupNode8032 { struct LayoutGroupNode8032 *next, *prev; } LayoutGroupNode8032;
+typedef struct LayoutGroupHead8032 { u32 count; LayoutGroupNode8032 node; } LayoutGroupHead8032;
 typedef struct { u32 a, b, c, d; } Resource80326;
 typedef struct { u32 words[12]; } MatrixWords8032;
 typedef struct AlphaState8032 { s32 changed, saved; } AlphaState8032;
@@ -629,6 +631,7 @@ void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 MEMAllocFromAllocator(s32,s32);
 int fn_803311B0();
 extern u8 lbl_80423E68[];
+void *end;
 s32 offset;
 u8 *entries;
 s32 i;
@@ -651,7 +654,7 @@ node=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-PushBackEnd80326((s32)((u8*)arg0+0xC),(s32)((u8*)arg0+0x10),insert);
+fn_803311B0((u8*)arg0+0xC,&end,(end=(u8*)arg0+0x10,insert));
 }
 }
 }
@@ -1678,9 +1681,19 @@ u8 *fn_80328CA0(BitObj *arg0) {
 #pragma scheduling 750
 s32 fn_80328CC0(void *arg0) {
     u32 v;
+    u32 a, b, c, d, e, f, g, h, i;
 
     v = M2C_FIELD(arg0, u32 *, 0x4C);
-    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
+    a = (v >> 24) & 0xF;
+    b = (v >> 4) & 4;
+    c = (v >> 6) & 4;
+    d = (v >> 12) & 4;
+    e = (v >> 5) & 4;
+    f = (v >> 18) & 0x3C;
+    g = (v >> 23) & 0x1E0;
+    h = (v >> 13) & 0x1C;
+    i = (v >> 3) & 4;
+    return ((b + c) + (d + e)) + (a * 0x14 + (f + g)) + (M2C_FIELD(arg0, s32 *, 0x58) + (h + i));
 }
 #pragma pop
 
@@ -1976,7 +1989,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     texgen[1] = 0;
     texgen[2] = 0;
     if ((M2C_FIELD(arg0, u32 *, 0x50) >> 9) & 0x1F) {
-        u32 s;
+        u32 f; u8 *p; u32 s;
         GXSetNumTevStages((M2C_FIELD(arg0, u32 *, 0x50) >> 9) & 0x1F);
         f = M2C_FIELD(arg0, u32 *, 0x4C);
         p = M2C_FIELD(arg0, u8 **, 0x58) + ((((f >> 23) & 0x1E0) + ((f >> 18) & 0x3C)) +
@@ -1995,7 +2008,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
             m = (p[13] >> 3) & 0xF;
             GXSetTevIndirect(s, p[12], p[15] & 3, p[13] & 7, m, p[14] & 7, (p[14] >> 3) & 7, (p[15] >> 2) & 1, (p[15] >> 3) & 1, (p[15] >> 4) & 3);
             if (m >= 1) {
-                if (m <= 3) {
+                if ((u32)m <= 3) {
                     anyTex = 1;
                     texgen[m - 1] = 1;
                 }
@@ -2051,9 +2064,9 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
         }
         check: {
             s32 white = 0;
-            const s16 *ref = (const s16 *)lbl_803D8448;
-            if (M2C_FIELD(arg0, s16 *, 0x24) == ref[0] && M2C_FIELD(arg0, s16 *, 0x26) == ref[1] &&
-                M2C_FIELD(arg0, s16 *, 0x28) == ref[2] && M2C_FIELD(arg0, s16 *, 0x2A) == ref[3]) {
+            
+            if (M2C_FIELD(arg0, s16 *, 0x24) == ((const s16*)lbl_803D8448)[0] && M2C_FIELD(arg0, s16 *, 0x26) == ((const s16*)lbl_803D8448)[1] &&
+                M2C_FIELD(arg0, s16 *, 0x28) == ((const s16*)lbl_803D8448)[2] && M2C_FIELD(arg0, s16 *, 0x2A) == ((const s16*)lbl_803D8448)[3]) {
                 white = 1;
             }
             if (white) {
@@ -2282,8 +2295,8 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     extern u8 lbl_80423F68[];
-    void *end;
     void *it;
+    void *end;
     void *sp8;
     void *current;
     DtorObj8032 *child;
@@ -2466,7 +2479,7 @@ void fn_80345F70(void*,void*,void*);
 void fn_80346300(void*,void*,f32,f32,f32);
 f32 m2[12], m1[12], rot[12];
 Pair32 scale;
-f32 alpha, a, opacity, inherited;
+f32 alpha, a = 0.0f, opacity, inherited;
 s32 changed, saved;
 void *node;
 u32 word11,word10,word9,word8,word7,word6,word5,word4,word3,word2,word1;
@@ -2511,6 +2524,7 @@ M2C_FIELD(arg0,u32*,164)=word8;
 M2C_FIELD(arg0,u32*,168)=word9;
 M2C_FIELD(arg0,u32*,172)=word10;
 M2C_FIELD(arg0,u32*,176)=word11;
+
 } else fn_80345F70((u8*)arg1+4,(u8*)arg0+0x54,(u8*)arg0+0x84);
 if (((M2C_FIELD(arg1,u8*,0x50)>>6)&1) && M2C_FIELD(arg0,s32*,0xC))
 { opacity=(f32)M2C_FIELD(arg0,u8*,0xCD); inherited=M2C_FIELD(arg1,f32*,0x4C); M2C_FIELD(arg0,u8*,0xCE)=(s32)(opacity*inherited); }
@@ -2762,6 +2776,7 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 #pragma push
 #pragma peephole off
 #pragma opt_lifetimes off
+#pragma optimization_level 3
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
@@ -2795,6 +2810,7 @@ u64 fn_8032B1C0(void *arg0) {
     }
     return *(u64 *) v;
 }
+#pragma optimization_level reset
 #pragma pop
 
 #pragma cplusplus reset
