@@ -23,9 +23,9 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-u32 s_savedInfo[9];
-u8 s_saved28[8];
-u8 s_saved30[0x40];
+static u32 s_savedInfo[9];
+static u8 s_saved28[8];
+static u8 s_saved30[0x40];
 static s32 s_saved70[1];
 static s32 s_saved74;
 static s32 s_saved78;
@@ -22541,8 +22541,8 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
-    for (i = 17; i < 34; i++) {
-        a[i] = 0;
+    for (i = 0; i < 17; i++) {
+        b[i] = 0;
     }
     for (i = 17; i < 34; i++) {
         b[i] = 0;
@@ -22562,7 +22562,7 @@ s32 fn_802559F8(void *arg0) {
     }
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
-    M2C_FIELD(desc, void **, 0x20) = (u8 *) arg0 + 0x300;
+    M2C_FIELD(desc, void **, 0x20) = &b[79];
     M2C_FIELD(desc, s32 *, 0x30) = 0;
     M2C_FIELD(desc, s32 *, 0x2C) = M2C_FIELD(arg0, s32 *, 0xD4C);
     M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF0;
