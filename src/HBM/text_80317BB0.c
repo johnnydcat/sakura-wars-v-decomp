@@ -2437,6 +2437,7 @@ static inline void ClearVoices_8031B150(HBMVoice *v, u8 *hi, HBMVoice *third, u3
     M2C_FIELD(hi,void**,0x46B0)=(u8*)v+0x14700;
     M2C_FIELD(hi,u32*,0x4334)=zero; M2C_FIELD(hi,u32*,0x4338)=zero; M2C_FIELD(hi,u32*,0x433C)=zero; M2C_FIELD(hi,u32*,0x4340)=zero; M2C_FIELD(hi,u32*,0x4348)=zero;
 }
+#pragma pop
 
 #pragma global_optimizer off
 void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
