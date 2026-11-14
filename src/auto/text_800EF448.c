@@ -394,6 +394,13 @@ struct ActorVt {
     virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
     virtual void v50();
 };
+extern "C" static inline void *ActorInitVtables(void *obj, void *vt, void *vt2) {
+    M2C_FIELD(obj, void **, 0x10) = vt;
+    void *owner = M2C_FIELD(obj, void **, 0x2C);
+    M2C_FIELD(obj, void **, 0x14) = vt2;
+    return owner;
+}
+
 extern "C" static inline void ActorVt_v44_19(void *obj) { ((ActorVt *) obj)->v44(0x19, 1, -1); }
 extern "C" static inline void ActorVt_v44(void *obj, s32 a, s32 b) { ((ActorVt *) obj)->v44(a, b, -1); }
 extern "C" static inline void ActorVt_ApplyEffect(void *effect) {
@@ -4811,6 +4818,7 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     u32 index;
     s32 value;
     u8 *base;
+    s32 raw;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     base = lbl_803F89F4;
@@ -4823,9 +4831,8 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     actor = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C);
     if (arg3 != 0) {
-        idx = fn_800F6AA4(arg0);
-        if (idx < 0) idx = 0;
-        if (idx > 2) idx = 0;
+        raw = fn_800F6AA4(arg0);
+        if ((idx = raw) < 0 || raw > 2) idx = 0;
         n = idx + 0x47;
         M2C_FIELD(arg0, s32 *, 0x3C) = n;
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94) == 0x138C) {
