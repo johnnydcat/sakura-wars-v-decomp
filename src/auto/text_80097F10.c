@@ -23,36 +23,35 @@ static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
 static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
 static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
+#pragma use_lmw_stmw on
 void fn_80097F10(void) {
-    s32 *lbl_803EAE60_p = (s32 *)&lbl_803EAE60;
-#define lbl_803EAE60 lbl_803EAE60_p
-    extern s32 lbl_803C9750[4];
-
-    lbl_803EAE60[2] = lbl_803EAE60[64];
-    lbl_803EAE60[3] = lbl_803EAE60[65];
-    lbl_803EAE60[4] = lbl_803EAE60[66];
-    lbl_803EAE60[7] = lbl_803EAE60[67];
-    lbl_803EAE60[8] = lbl_803EAE60[68];
-    lbl_803EAE60[9] = lbl_803EAE60[69];
-    lbl_803EAE60[12] = lbl_803EAE60[70];
-    lbl_803EAE60[13] = lbl_803EAE60[71];
-    lbl_803EAE60[14] = lbl_803EAE60[72];
-    lbl_803EAE60[17] = lbl_803EAE60[73];
-    lbl_803EAE60[18] = lbl_803EAE60[74];
-    lbl_803EAE60[19] = lbl_803EAE60[75];
-    lbl_803EAE60[22] = lbl_803EAE60[76];
-    lbl_803EAE60[23] = lbl_803EAE60[77];
-    lbl_803EAE60[24] = lbl_803EAE60[78];
-    lbl_803EAE60[27] = lbl_803EAE60[79];
-    lbl_803EAE60[28] = lbl_803EAE60[80];
-    lbl_803EAE60[29] = lbl_803EAE60[81];
-    lbl_803EAE60[32] = lbl_803EAE60[82];
-    lbl_803EAE60[33] = lbl_803EAE60[83];
-    lbl_803EAE60[34] = lbl_803EAE60[84];
-    lbl_803EAE60[37] = lbl_803EAE60[85];
-    lbl_803EAE60[38] = lbl_803EAE60[86];
-    lbl_803EAE60[39] = lbl_803EAE60[87];
-    lbl_803EAE60[42] = lbl_803C9750[0];
-    lbl_803EAE60[43] = lbl_803C9750[1];
-    lbl_803EAE60[44] = lbl_803C9750[2];
+    extern const CopyVec3 lbl_803C9750;
+    s32 *d = (s32 *)&lbl_803EAE60;
+    d[2] = lbl_803EAF60.x;
+    d[3] = lbl_803EAF60.y;
+    d[4] = lbl_803EAF60.z;
+    d[7] = lbl_803EAF6C.x;
+    d[8] = lbl_803EAF6C.y;
+    d[9] = lbl_803EAF6C.z;
+    d[12] = lbl_803EAF78.x;
+    d[13] = lbl_803EAF78.y;
+    d[14] = lbl_803EAF78.z;
+    d[17] = lbl_803EAF84.x;
+    d[18] = lbl_803EAF84.y;
+    d[19] = lbl_803EAF84.z;
+    d[22] = lbl_803EAF90.x;
+    d[23] = lbl_803EAF90.y;
+    d[24] = lbl_803EAF90.z;
+    d[27] = lbl_803EAF9C.x;
+    d[28] = lbl_803EAF9C.y;
+    d[29] = lbl_803EAF9C.z;
+    d[32] = lbl_803EAFA8.x;
+    d[33] = lbl_803EAFA8.y;
+    d[34] = lbl_803EAFA8.z;
+    d[37] = lbl_803EAFB4.x;
+    d[38] = lbl_803EAFB4.y;
+    d[39] = lbl_803EAFB4.z;
+    d[42] = lbl_803C9750.x;
+    d[43] = lbl_803C9750.y;
+    d[44] = lbl_803C9750.z;
 }
