@@ -35703,10 +35703,6 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     return mask & (value >> shift);
 }
 
-static inline u32 fn_800ED274_poke(u8 *base, u32 size, u32 pos, u32 value) {
-    if (pos < size) base[pos] = (u8)value;
-    return value >> 8;
-}
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 s32 fn_800ED274(s32 base,s32 size,const void *info,u32 arg3) {
