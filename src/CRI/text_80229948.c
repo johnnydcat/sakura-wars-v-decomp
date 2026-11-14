@@ -15,32 +15,6 @@ static inline void CriResetBlockE92C(void *p) {
 #pragma pop
 typedef struct HookOwner57B40 { s32 address; } HookOwner57B40;
 extern void *lbl_80471E10[];
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 CriSetError57BE8(void *arg0, s32 arg1) {
-    void (*temp_r12)(s32);
-
-    if (arg0 == NULL) {
-        lbl_80471E10[2] = (void *) arg1;
-        if (arg1 != 0) {
-            temp_r12 = (void (*)(s32)) lbl_80471E10[0];
-            if (temp_r12 != NULL) {
-                temp_r12((s32) lbl_80471E10[1]);
-            }
-        }
-    } else {
-        M2C_FIELD(arg0, s32 *, 0xBE4) = arg1;
-        if (arg1 != 0) {
-            temp_r12 = M2C_FIELD(arg0, void (**)(s32), 0xBDC);
-            if (temp_r12 != NULL) {
-                temp_r12(M2C_FIELD(arg0, s32 *, 0xBE0));
-            }
-        }
-    }
-    return arg1;
-}
-#pragma pop
 typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
@@ -14372,7 +14346,6 @@ M2C_UNK fn_80244D08(void) {
 #pragma opt_propagation reset
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_propagation off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern s32 lbl_80460E50[];
@@ -23605,7 +23578,6 @@ static inline s32 fn_80257BE8_inline(void *arg0, s32 arg1) {
 #pragma inline on
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
     s32 fn_8025A390();
-    extern void *lbl_80471E10[];
     s32 *var_r4;
     HookOwner57B40 owner;
     owner = *(HookOwner57B40 *)&arg0;
