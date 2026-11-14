@@ -14499,9 +14499,12 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80244E00(const u8 *, ...);
     void fn_80245488(s32, s32, s32, s32, s32);
     HookState *state;
+    HookCallback *cb;
+
     state = &lbl_80460E38;
     if (state->callbacks[0].fn != NULL) {
-        state->callbacks[0].fn(lbl_80460E48[1]);
+        cb = (HookCallback *)lbl_80460E48;
+        state->callbacks[0].fn(cb->arg);
         if (state->depth == 0) state->state = 1;
         state->depth = state->depth + 1;
     }
@@ -14512,7 +14515,8 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             if (state->state != 1) fn_80244E00(lbl_803CE0E0, state->state, 1);
             state->state = 0;
         }
-        state->callbacks[1].fn(lbl_80460E48[3]);
+        cb = (HookCallback *)(lbl_80460E48 + 2);
+        state->callbacks[1].fn(cb->arg);
     }
 }
 #pragma use_lmw_stmw reset
@@ -20481,7 +20485,7 @@ void fn_802519EC(void *arg0) {
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
- s32 fn_80251C54(void *);
+ void fn_80251C54(void *);
 s32 fn_80251E80(s32);
 void fn_802532D8(void *,M2C_UNK,s32);
 s32 fn_80253AC8(void);s32 fn_80253C20(s32);s32 fn_80253E64(s32);
@@ -20525,15 +20529,9 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 }
 #pragma pop
 
-static inline s32 SetRenderConfig(s32 value, u8 *p) {
-    M2C_FIELD(p, s32 *, 0x38) = value;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
-    M2C_FIELD(p, s32 *, 0x34F0) = 0;
-    return value;
-}
-
 #pragma push
-s32 fn_80251C54(void *arg0) {
+#pragma global_optimizer off
+void fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
     extern f32 lbl_803CFFAC[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
