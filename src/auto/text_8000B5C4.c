@@ -45448,8 +45448,6 @@ void fn_8006EB50(void) {
 
 }
 
-typedef struct Tbl8006EB54 { s32 e0[4]; s32 e1[9]; } Tbl8006EB54;
-
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
@@ -45481,7 +45479,6 @@ p=fn_8007FA0C(M2C_FIELD(arg0,s32 *,0x34),p,-1);
 }
 }
 }
-#pragma pop
 void *fn_8006EC50(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
