@@ -25006,7 +25006,7 @@ return 1;
 #pragma global_optimizer reset
 #pragma dont_inline on
 #pragma push
-#pragma opt_loop_invariants on
+#pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #pragma opt_propagation off
 void *fn_801B49EC(void *arg0) {
