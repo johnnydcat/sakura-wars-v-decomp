@@ -912,6 +912,7 @@ f32 fn_80330A80(void *arg0) {
 #pragma push
 #pragma fp_contract off
 #pragma dont_inline off
+#pragma peephole off
 void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     M2C_UNK GXBegin(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80314D70(void *, u32, u16, u16, s32, s32, s32, s32);
@@ -1039,7 +1040,7 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 
 #pragma dont_inline off
 #pragma push
-#pragma pool_data on
+#pragma pool_data off
 #pragma dont_inline on
 void fn_80331020(void *arg0, s32 arg1) {
     typedef struct {
