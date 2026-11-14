@@ -25,9 +25,12 @@ extern u8 lbl_80426AA8[];
 static inline u32 AdpcmAddressA620(u32 sample,u32 base) { u32 block=sample/14; u32 offset=sample%14; return offset+base+block*16+2; }
 static inline u32 AdpcmNibbleA620(u32 sample) { u32 block=sample/14; u32 offset=sample%14; return block*16+offset+2; }
 typedef struct ControllerInitState { s8 channels[16]; s8 voices[96]; s32 mode; u8 *entries; u8 storage[0x640]; s32 initialized; } ControllerInitState;
-s8 lbl_804E7428[16];
-s8 lbl_804E7438[96];
-s32 lbl_804E7498[1];
+s8 lbl_804E7428[16] = {0};
+s8 lbl_804E7438[96] = {0};
+s32 lbl_804E7498[1] = {0};
+s32 lbl_804E749C[1] = {0};
+u8 lbl_804E74A0[0x640] = {0};
+s32 lbl_804E7AE0[8] = {0};
 static inline void FillBytes37C70(s8 *q, s32 n) { s32 j; for(j=0;j<n;j++) *q++=-1; }
 
 static inline void SendControllerB3E0(void *arg0, s32 channel) {
