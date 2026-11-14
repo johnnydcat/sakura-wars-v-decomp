@@ -25851,7 +25851,8 @@ for(i=0;i<1;i++,k.v-=16) {
 #pragma opt_common_subs off
 void fn_8025BA74(void) {
 s32 v,i;
-u32 j,k;
+s32 k;
+s32 a,b,c,d,e,f,g;
 s16 *q;
 s16 *p=(s16*)lbl_80472E80;
 *p++=0x240;
@@ -25878,73 +25879,43 @@ s16 *p=(s16*)lbl_80472E80;
 *p++=0x240;
 *p++=0x240;
 *p++=0x240;
-for(k=0x210;k>=0x160;k-=16) *p++=11|k;
-*p++=346; *p++=346;
-*p++=330; *p++=330;
-*p++=314; *p++=314;
-*p++=298; *p++=298;
-*p++=282; *p++=282;
-*p++=266; *p++=266;
+for(k=0x210;k>=0x160;k-=16) *p++=k|11;
+*p++=0x15a; *p++=0x15a;
+*p++=0x14a; *p++=0x14a;
+*p++=0x13a; *p++=0x13a;
+*p++=0x12a; *p++=0x12a;
+*p++=0x11a; *p++=0x11a;
+*p++=0x10a; *p++=0x10a;
 for(i=0,v=0xF0;i<6;i++,v-=16) {
-s32 a=v|8, b=v|0x900B, c=v|0x980B, d=v|0xB00A, e=v|0xB80A;
+a=v|8; b=v|0x900B; c=v|0x980B; d=v|0xB00A; e=v|0xB80A;
 p[0]=a; p[1]=a;
 p[2]=b; p[3]=c;
 p[4]=d; p[5]=d; p[6]=e; p[7]=e;
 p+=8;
 }
-for(j=0x90;j>=0x80;j-=16) {
-p[0]=j|7;
-p[1]=j|7;
-p[2]=j|40971;
-p[3]=j|43019;
-p[4]=j|36874;
-p[5]=j|36874;
-p[6]=j|38922;
-p[7]=j|38922;
-p[8]=j|45065;
-p[9]=j|45065;
-p[10]=j|45065;
-p[11]=j|45065;
-p[12]=j|47113;
-p[13]=j|47113;
-p[14]=j|47113;
-p[15]=j|47113;
+for(v=0x90;v>=0x80;v-=16) {
+f=v|7; b=v|0xA00B; c=v|0xA80B; a=v|0x900A; d=v|0x980A; e=v|0xB009; g=v|0xB809;
+p[0]=f; p[1]=f;
+p[2]=b; p[3]=c;
+p[4]=a; p[5]=a; p[6]=d; p[7]=d;
+p[8]=e; p[9]=e; p[10]=e; p[11]=e;
+p[12]=g; p[13]=g; p[14]=g; p[15]=g;
 p+=16;
 }
 q=(s16*)lbl_80472F80;
-*q++=576;
-*q++=576;
-*q++=117;
-*q++=101;
-*q++=84;
-*q++=84;
-*q++=68;
-*q++=68;
-*q++=51;
-*q++=51;
-*q++=45109;
-*q++=47157;
-*q++=35;
-*q++=35;
-*q++=45093;
-*q++=47141;
+*q++=0x240; *q++=0x240;
+*q++=0x75;*q++=0x65;
+*q++=0x54;*q++=0x54;
+*q++=0x44;*q++=0x44;
+*q++=0x33;*q++=0x33;*q++=0xB035; *q++=0xB835;
+*q++=0x23;*q++=0x23;*q++=0xB025; *q++=0xB825;
 for(k=0x10;k>0;k-=16) {
-q[0]=k|1;
-q[1]=k|1;
-q[2]=k|40965;
-q[3]=k|43013;
-q[4]=k|36868;
-q[5]=k|36868;
-q[6]=k|38916;
-q[7]=k|38916;
-q[8]=k|45059;
-q[9]=k|45059;
-q[10]=k|45059;
-q[11]=k|45059;
-q[12]=k|47107;
-q[13]=k|47107;
-q[14]=k|47107;
-q[15]=k|47107;
+a=k|1; b=k|0xA005; c=k|0xA805; d=k|0x9004; e=k|0x9804; f=k|0xB003; g=k|0xB803;
+q[0]=a; q[1]=a;
+q[2]=b; q[3]=c;
+q[4]=d; q[5]=d; q[6]=e; q[7]=e;
+q[8]=f; q[9]=f; q[10]=f; q[11]=f;
+q[12]=g; q[13]=g; q[14]=g; q[15]=g;
 q+=16;
 }
 }
@@ -36855,16 +36826,17 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     } Dec;
     s32 fn_80272BE8(s32, s32);
     void fn_80279650(u8 *, s32 *, s32);
-    Dec *self;
     u8 *ctx;
+    Dec *self;
     s32 *dim = arg1;
-    struct {s32 value;} frame;
-s32 sizeA, sizeB;
+    s32 sizeA;
+
     s32 W, H, oldW, oldH;
     s32 rawW=dim[0], rawH=dim[1];
     struct DimValue {s32 v;} width,height;
-    s32 count, buf, total, n, i, m;
+    s32 count, total, n, i, m; u8 *buf;
     void *out;
+    s32 sizeB;
 
     self = arg0;
     ctx = (u8 *)arg0 + 0x27f8;
@@ -36875,20 +36847,19 @@ s32 sizeA, sizeB;
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
     sizeB=H*((W+31)/32*32)+(H/2)*((W/2+31)/32*32)*2+32;
-    frame.value=sizeB;
-    out = self->out;
     count = self->count;
+    out = self->out;
     width=*(struct DimValue*)&W; height=*(struct DimValue*)&H;
-    if (frame.value * 2 > sizeA * 2) {
+    if (sizeB * 2 > sizeA * 2) {
         return fn_80272BE8((s32)self, 0xFF000F17);
     }
-    buf = self->buf;
+    buf = (u8 *)self->buf;
     if (buf == 0) {
         n = count;
     } else {
         total = count * sizeA;
         for (n = 1; n <= 16; n++) {
-            if (n * frame.value > total) {
+            if (n * sizeB > total) {
                 n--;
                 break;
             }
@@ -36897,9 +36868,9 @@ s32 sizeA, sizeB;
             return fn_80272BE8((s32)self, 0xFF000F17);
         }
         self->cur[0] = self->base;
-        self->cur[1] = self->base + frame.value;
+        self->cur[1] = self->base + sizeB;
         for (i = 0; i < n; i++) {
-            self->bufs[i] = buf + i * frame.value;
+            self->bufs[i] = (s32)(buf + i * sizeB);
         }
     }
 
