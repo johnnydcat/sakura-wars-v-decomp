@@ -27,9 +27,6 @@ Vec3 lbl_80407754 = { 1, 1, 1 };
 Vec3 lbl_80407760 = { 1, 1, 1 };
 Vec3 lbl_8040776C = { 1, 1, 1 };
 
-#pragma push
-#pragma ANSI_alias off
-#pragma scheduling 7400
 #pragma use_lmw_stmw on
 void fn_801D406C(void) {
 u32 *heap=(u32*)&lbl_8044B838;
