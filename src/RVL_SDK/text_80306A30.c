@@ -753,7 +753,8 @@ void fn_80306A30(u32 arg0) {
     s64 __OSGetSystemTime(void);
     extern u8 lbl_804E5E20[];
     extern s32 lbl_805704B4;
-    extern s64 lbl_80570508;
+    extern s32 lbl_80570508;
+    extern s32 lbl_8057050C;
     extern s32 lbl_80570514;
     if (arg0 == 0x10) {
         fn_80309DF0(0x01234568, (void (*)(s32, s32))cbForStoreErrorCode2);
@@ -761,10 +762,12 @@ void fn_80306A30(u32 arg0) {
         fn_80309DF0(0x01234569, (void (*)(s32, s32))cbForStoreErrorCode2);
     } else if (arg0 & 1) {
         u8 *alarm;
+        s64 time;
         alarm = lbl_804E5E20;
-        lbl_80570508 = __OSGetSystemTime();
-        lbl_80570514 = 0;
-        lbl_805704B4 = 0;
+        time = __OSGetSystemTime();
+        lbl_8057050C = (s32)time;
+        lbl_80570508 = (s32)(time >> 32);
+        lbl_80570514 = lbl_805704B4 = 0;
         OSCreateAlarm(alarm);
         OSSetAlarm(alarm, (u64)((*(u32 *)0x800000F8 / 4) / 1000 * 100), ResetAlarmHandler);
     } else {
