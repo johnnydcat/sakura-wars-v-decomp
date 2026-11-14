@@ -45177,7 +45177,6 @@ s32 fn_80141B3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 #pragma cplusplus on
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
-#pragma scheduling off
 extern "C" s32 fn_80141BE0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     typedef union { u64 v; struct { s32 hi, lo; } i; } Word;
     typedef s32 (*Fn99C)(void *);
