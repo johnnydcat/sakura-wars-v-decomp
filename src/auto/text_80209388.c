@@ -328,7 +328,7 @@ void fn_80209AF4(void *arg0)
       goto send;
     }
       value = VariantInt((Variant *) (((u8 *) arg0) + 80));
-      new_var = ((u8 *) arg0) + 40;
+      
       if (value != ((M2C_FIELD(manager, void **, 0xb0)) ? (M2C_FIELD((M2C_FIELD(manager, void **, 0xb0)), u16 *, 14)) : (0)))
     {
       goto send;
