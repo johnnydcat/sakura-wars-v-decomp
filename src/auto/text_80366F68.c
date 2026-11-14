@@ -7547,17 +7547,6 @@ void fn_80373558(void) {
     OSResumeThread((s32)lbl_80510138);
 }
 
-static inline s32 AnyPending8037(const PendingEntry *e, s32 n) {
-    s32 j;
-
-    for (j = 0; j < n; j++) {
-        if (e[j].active) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
