@@ -2691,6 +2691,8 @@ static inline s32 SCReadCount(u8 *src, u8 *end, u32 *value) {
     return valid;
 }
 #pragma pop
+#pragma push
+#pragma opt_propagation off
 s32 fn_803579F0(u8 *arg0, u32 arg1) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK memcpy(void *, void *, s32);
@@ -2716,7 +2718,8 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     SCParsedItem item;
     u8 *tbl;
     u8 *endEntry;
-    u8 ok;
+    s32 ok;
+    u16 high;
 
     entry = lbl_80435628;
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
@@ -2730,7 +2733,13 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         end += pad;
         memcpy(end, "SCed", 4);
     }
-    ok = SCReadCount(arg0+4, end, &count);
+    if ((u32)(arg0 + 6) > (u32)end) {
+        ok = 0;
+    } else {
+        high = arg0[4];
+        ok = 1;
+        count = (high << 8) | arg0[5];
+    }
     if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
     offset = (u8 *)(ids + count + 1) - arg0;
@@ -2777,6 +2786,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
 fail:
     return 2;
 }
+#pragma pop
 #pragma pop
 
 s32 UnpackItem(void *input, u8 *arg1);
