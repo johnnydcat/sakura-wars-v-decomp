@@ -2010,7 +2010,7 @@ s32 fn_8031A250(s32 *arg0) {
     if (chan >= 4) {
         return 0;
     }
-    return ((u8 *) &lbl_804E71B0)[chan];
+    return lbl_804E71B0[chan];
 }
 
 void fn_8031A280(s32 *arg0) {
