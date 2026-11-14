@@ -14384,6 +14384,8 @@ M2C_UNK fn_80244D08(void) {
 #pragma opt_propagation reset
 #pragma push
 #pragma opt_lifetimes off
+#pragma push
+#pragma opt_propagation off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern s32 lbl_80460E50[];
@@ -14402,6 +14404,7 @@ M2C_UNK fn_80244D70(void) {
         }
         cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
+#pragma pop
 #pragma pop
 }
 #pragma opt_propagation reset
