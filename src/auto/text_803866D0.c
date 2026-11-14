@@ -5530,7 +5530,7 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
         f32 a11, a12, a13, a14, a15; s32 r[16];
     } Cam;
     typedef struct { f32 x, y, z, w; } V4;
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    M2C_UNK fn_8039E5C8();
     extern const f32 lbl_80575978;
     u32 n;
     f32 *in;
