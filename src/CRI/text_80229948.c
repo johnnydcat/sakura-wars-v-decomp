@@ -23,9 +23,9 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
+u32 s_savedInfo[9];
+u8 s_saved28[8];
+u8 s_saved30[0x40];
 static s32 s_saved70[1];
 static s32 s_saved74;
 static s32 s_saved78;
@@ -22541,8 +22541,8 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
-    for (i = 0; i < 17; i++) {
-        b[i] = 0;
+    for (i = 17; i < 34; i++) {
+        a[i] = 0;
     }
     for (i = 17; i < 34; i++) {
         b[i] = 0;
@@ -23588,12 +23588,14 @@ static inline s32 fn_80257BE8_inline(void *arg0, s32 arg1) {
 }
 
 #pragma opt_lifetimes on
+#pragma opt_lifetimes on
 #pragma push
 #pragma dont_inline off
 #pragma inline on
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
     s32 fn_8025A390();
     s32 *var_r4;
+    s32 err;
     HookOwner57B40 owner;
     owner = *(HookOwner57B40 *)&arg0;
 
@@ -23601,11 +23603,12 @@ s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
         var_r4 = (s32 *) lbl_80471E10;
     } else {
         if (fn_8025A390() != 0) {
-            lbl_80471E10[2] = (void *) 0xFF030203;
+            err = 0xFF030203;
+            lbl_80471E10[2] = (void *) err;
             if (lbl_80471E10[0] != NULL) {
                 ((void (*)(void *)) lbl_80471E10[0])(lbl_80471E10[1]);
             }
-            return 0xFF030203;
+            return err;
         }
         var_r4 = (s32 *) (owner.address + 0xBDC);
     }
@@ -44566,6 +44569,8 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_r11;
     s32 temp_r31;
     s32 temp_r9;
+    u32 temp_r5;
+    u32 temp_r8;
 
     temp_r10 = arg2 / 2 * 2;
     temp_r11 = arg1 / 2 * 2;
@@ -50195,9 +50200,10 @@ M2C_FIELD(entry,s32*,0x4C)=arg4;
 M2C_FIELD(entry,s32*,0x44)=arg2;
 M2C_FIELD(entry,s32*,0x50)=0;
 M2C_FIELD(entry,s32*,0x54)=0;
-next=(M2C_FIELD(arg0,s32*,0x1C)+1)%16;
+next=M2C_FIELD(arg0,s32*,0x1C)+1;
 state=M2C_FIELD(arg0,signed char*,1);
 count=M2C_FIELD(arg0,s32*,0x24)+1;
+next=next%16;
 M2C_FIELD(arg0,s32*,0x1C)=next;
 M2C_FIELD(arg0,s32*,0x24)=count;
 if(state==1) M2C_FIELD(arg0,s8*,1)=2;
