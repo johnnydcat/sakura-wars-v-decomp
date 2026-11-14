@@ -15,7 +15,6 @@ static inline void CriResetBlockE92C(void *p) {
 }
 #pragma pop
 typedef struct HookOwner57B40 { s32 address; } HookOwner57B40;
-typedef struct CriSub80251D28 { u8 pad[0x70]; s32 entries[1]; } CriSub80251D28;
 extern void *lbl_80471E10[];
 typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
