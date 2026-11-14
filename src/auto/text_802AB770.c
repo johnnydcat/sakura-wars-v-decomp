@@ -648,7 +648,7 @@ void fn_802AB7A0(s32 arg0) {
 }
 
 #pragma cplusplus on
-void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void *__ct__Q44nw4r3snd6detail9StrmSoundFPQ44nw4r3snd6detail20SoundInstanceManagerQ44nw4r3snd6detail9StrmSoundii(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct {
         f32 a;
         f32 b;
