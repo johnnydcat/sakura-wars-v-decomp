@@ -898,7 +898,6 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  }}
  return 1;
 }
-#pragma opt_dead_assignments reset
 #pragma scheduling reset
 #pragma dont_inline reset
 #pragma global_optimizer off
