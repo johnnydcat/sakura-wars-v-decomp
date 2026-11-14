@@ -15214,14 +15214,12 @@ void fn_80247584(void) {
     extern s32 lbl_80461348;
     extern const char *const volatile lbl_803CE2DC;
     extern u8 lbl_80461350[];
-    const char *version = lbl_803CE2DC;
-    s32 next;
 
+    (void)lbl_803CE2DC;
     if (lbl_80461348 == 0) {
         memset(lbl_80461350, 0, 0xE40);
     }
-    next = lbl_80461348 + 1;
-    lbl_80461348 = next;
+    lbl_80461348 = lbl_80461348 + 1;
 }
 #pragma pop
 #pragma pop
