@@ -696,10 +696,6 @@ static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
 
-static inline u32 SwapU32Alt(u32 v) {
-    return __lwbrx(&v, 0);
-}
-
 static inline f32 SwapF32(f32 v) {
     u32 w = __lwbrx(&v, 0);
     return *(f32 *) &w;
@@ -7444,14 +7440,13 @@ if(arg0) {
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
-{f32 tx, ty;
+{f32 tx=p[10]; f32 ty=p[11];
  {f32 k19, k4;
   k4=lbl_8056FBC4; k19=p[19];
   sy=k4*k19; sx=p[20]*lbl_8056FBC8;
   ox=lbl_805759B4-(lbl_805759C4-k4/x);
   oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
  }
- tx=p[10]; ty=p[11];
  x=ty/sx; y=tx/sy;}
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
