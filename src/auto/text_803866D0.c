@@ -12445,11 +12445,7 @@ void fn_8039E5AC(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x2C) = M2C_FIELD(arg1, f32 *, 0x2C);
 }
 
-M2C_UNK fn_8039E5C8(arg0, mtx, arg2)
-f32 *arg0;
-s32 mtx;
-f32 *arg2;
-{
+M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2, U4 arg3) {
     f32 *arg1 = (f32 *)mtx;
     f32 x;
     f32 y;
