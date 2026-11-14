@@ -1916,7 +1916,6 @@ void fn_8029C4B0(void *arg0) {
 #pragma cplusplus off
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1800(void*,s32);
  M2C_UNK fn_8000D810(void*);
