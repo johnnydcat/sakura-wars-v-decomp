@@ -696,6 +696,10 @@ static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
 
+static inline u32 SwapU32Alt(u32 v) {
+    return __lwbrx(&v, 0);
+}
+
 static inline f32 SwapF32(f32 v) {
     u32 w = __lwbrx(&v, 0);
     return *(f32 *) &w;
@@ -3708,7 +3712,9 @@ extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
 s32 mode=0;
 u32 type;
-lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
+type=M2C_FIELD(arg0,u32*,0);
+lbl_80570AF0=type>>28;
+type>>=28;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -7438,13 +7444,14 @@ if(arg0) {
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
-{f32 tx=p[10]; f32 ty=p[11];
+{f32 tx, ty;
  {f32 k19, k4;
   k4=lbl_8056FBC4; k19=p[19];
   sy=k4*k19; sx=p[20]*lbl_8056FBC8;
   ox=lbl_805759B4-(lbl_805759C4-k4/x);
   oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
  }
+ tx=p[10]; ty=p[11];
  x=ty/sx; y=tx/sy;}
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
@@ -8078,7 +8085,8 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 v;
     s32 key;
     struct {u32 value;} color;
-    u32 c2, c3, c0, c1;
+    u32 c2, c3, c1, c0;
+    u8 *seqc;
     u32 c;
     f32 tmp;
     struct { f32 value; } blend;
@@ -8193,11 +8201,11 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             vt[0].v = vt[2].v = r[1];
             vt[1].v = vt[3].v = r[3];
         } else {
-            blend.value = M2C_FIELD(seq, f32 *, 0x3C);
             uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1E) * 8 + 4);
             a4 = uv[0]; b4 = __lwbrx(&a4, 0); s[0] = *(f32 *)&b4;
             a5 = uv[2]; b5 = __lwbrx(&a5, 0); s[2] = *(f32 *)&b5;
             a6 = uv[1]; b6 = __lwbrx(&a6, 0); s[1] = *(f32 *)&b6;
+            blend.value = M2C_FIELD(seq, f32 *, 0x3C);
             a7 = uv[3]; b7 = __lwbrx(&a7, 0); s[3] = *(f32 *)&b7;
             vt[0].u = vt[1].u = r[0] + blend.value * (s[0] - r[0]);
             vt[2].u = vt[3].u = r[2] + blend.value * (s[2] - r[2]);
@@ -8212,17 +8220,17 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             tmp = vt[0].v; vt[0].v = vt[1].v; vt[1].v = tmp;
             tmp = vt[2].v; vt[2].v = vt[3].v; vt[3].v = tmp;
         }
-        seq = M2C_FIELD(node, u8 **, 0x98);
+        seqc = M2C_FIELD(node, u8 **, 0x98);
         c = M2C_FIELD(node, u32 *, 0x90);
         c0 = c & 0xFF;
         c1 = (c >> 8) & 0xFF;
         c3 = c >> 24;
         c2 = (c >> 16) & 0xFF;
 #define MULC(m) (((((c0 * ((m) & 0xFF) + 0xFF) >> 8) | ((c1 * (((m) >> 8) & 0xFF) + 0xFF) & 0xFFFFFF00))) | ((((c3 * ((m) >> 24) + 0xFF) << 16) & 0xFF000000) | (((c2 * (((m) >> 16) & 0xFF) + 0xFF) << 8) & 0xFFFF0000)))
-        color.value = M2C_FIELD(seq, u32 *, 0x20); vt[0].c = MULC(color.value);
-        color.value = M2C_FIELD(seq, u32 *, 0x24); vt[1].c = MULC(color.value);
-        color.value = M2C_FIELD(seq, u32 *, 0x28); vt[2].c = MULC(color.value);
-        color.value = M2C_FIELD(seq, u32 *, 0x2C); vt[3].c = MULC(color.value);
+        color.value = M2C_FIELD(seqc, u32 *, 0x20); vt[0].c = MULC(color.value);
+        color.value = M2C_FIELD(seqc, u32 *, 0x24); vt[1].c = MULC(color.value);
+        color.value = M2C_FIELD(seqc, u32 *, 0x28); vt[2].c = MULC(color.value);
+        color.value = M2C_FIELD(seqc, u32 *, 0x2C); vt[3].c = MULC(color.value);
 #undef MULC
         fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
@@ -9542,7 +9550,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   bits = desc[1];
   M2C_FIELD(arg0, void **, 0xC) = arg2;
   M2C_FIELD(arg0, u32 *, 8) |= 0x8000;
-  M2C_FIELD(arg0, u8 *, 0x14) = desc[1];
+  M2C_FIELD(arg0, u8 *, 0x14) = bits;
   M2C_FIELD(arg0, u16 *, 0x16) = count;
   M2C_FIELD(arg0, void **, 0x10) = arg2 + (desc[3] >> 1);
   if (bits == 32)
@@ -12774,6 +12782,7 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_prologue reset
 #pragma opt_lifetimes reset
 #pragma opt_prologue off
+#pragma opt_prologue on
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  s32 index;
  f32 temp1;
@@ -12786,9 +12795,9 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 *values;
  struct { f32 v; } t;
  f32 scl;
- scl=scale;
- arg0=(f32*)dst;
  t.v=time;
+ arg0=(f32*)dst;
+ scl=scale;
  bits=M2C_FIELD(arg1,u64*,0);
  curves=M2C_FIELD(arg1,s32**,8);
  values=M2C_FIELD(arg1,f32**,12);
@@ -12818,6 +12827,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  }
  }
 }
+#pragma opt_prologue off
 
 #pragma dont_inline on
 
@@ -21089,11 +21099,12 @@ extern u8 *lbl_8056FC10;
 u8 *out;
 s32 attrlen;
 u8 *sizepos,*endpos;
+s32 id;
 s32 tag;
 u8 *attrs;
 s32 childsize,childlen;
 u8 *tail;
-s32 totalsize,totallen,shift,id,shift2;
+s32 totalsize,totallen,shift,shift2;
 u8 *node,*p;
 s32 attrsize,len;
 p=M2C_FIELD(arg2,u8**,8);
