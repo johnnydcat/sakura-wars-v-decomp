@@ -4875,6 +4875,7 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     fn_8000ECA8(lbl_803BC430, M2C_FIELD(arg0, s32 *, 0x40));
     return self;
 }
+#pragma opt_strength_reduction reset
 
 #pragma push
 #pragma dont_inline on
