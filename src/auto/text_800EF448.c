@@ -5479,8 +5479,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *mat;
     void *dst;
+    void *mat;
     f32 temp_f1;
     s32 index;
 
@@ -5492,8 +5492,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
+        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
         M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
         M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
@@ -46185,7 +46185,7 @@ static inline void InitTail80144264(s32 *t) {
 #pragma cplusplus on
 #pragma scheduling 7400
 #pragma push
-#pragma scheduling 7455
+#pragma scheduling 7400
 extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_8000D868(s32, s32);
