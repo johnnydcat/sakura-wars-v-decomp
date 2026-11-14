@@ -402,7 +402,7 @@ extern "C" static inline void ActorVt_ApplyEffect(void *effect) {
 extern "C" static inline void ActorVt_v18(void *obj, s32 value) { ((ActorVt *) obj)->v18(value); }
 extern "C" static inline s32 ActorVt_IsActive(void *obj) { return ((ActorVt *) obj)->v25(); }
 extern "C" static inline s32 ActorVt_v21(void *obj) { return ((ActorVt *) obj)->v21(); }
-extern "C" static inline void ActorVt_v45(void *obj, s32 arg) { ((ActorVt *) obj)->v45(arg); }
+extern "C" static inline s32 ActorVt_v45(void *obj, s32 arg) { return ((ActorVt *) obj)->v45(arg); }
 extern "C" static inline void ActorApply255DC(void *actor, void *self) { M2C_FIELD(self, s32 *, 0x6C) = 1; M2C_FIELD(actor, s32 *, 0xF0) = M2C_FIELD(self, s32 *, 0x68); M2C_FIELD(actor, u32 *, 0xA4) |= 0x2000000; M2C_FIELD(actor, u32 *, 0xB0) |= 0x40; }
 
 extern "C" static inline void ActorVt_v48(void *obj) { ((ActorVt *) obj)->v48(); }
@@ -12941,7 +12941,7 @@ void fn_80103FD8(void *arg0)
   extern const f32 lbl_80572600;
   extern const f32 lbl_80572610;
   extern const f32 lbl_805725F8;
-  struct { s32 handle; u32 i; u32 offset; } loop;
+  struct { s32 handle; u32 offset; u32 i; } loop;
   void *item;
   void *table;
   void *data;
@@ -35496,8 +35496,8 @@ void fn_8012FB20(void *arg0, void *arg1) {
     f32 fn_80377728(void *, void *);
     M2C_UNK fn_8039EBFC(void *, void *, s32);
     s32 idx;
-    u8 *p1;
-    u8 *p0;
+    void *p1 = arg1;
+    void *p0 = arg0;
     const Vec4 *entry;
     u8 *sel;
     s32 i;
@@ -35506,8 +35506,6 @@ void fn_8012FB20(void *arg0, void *arg1) {
     f32 dist;
     f32 best;
 
-    p1 = arg1;
-    p0 = arg0;
     if ((s32)p1 == 0) {
         return;
     }
