@@ -8358,7 +8358,6 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
-#pragma opt_strength_reduction off
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
@@ -8367,19 +8366,21 @@ s16 x1,x2;
 s32 blocks;
 s16 sample1,sample2;
 s32 hi1,lo1,lo2;
-s32 nextState;
 s32 b1;
 s32 mix2,j;
-s8 *p=(s8*)arg0;
-s16 *outA=(s16*)arg2,*outB=(s16*)arg4;
-s16 *histA=(s16*)arg3,*histB=(s16*)arg5,*statep=(s16*)arg8;
+s8 *p;
+s16 *outA,*outB;
+s16 *histA,*histB,*statep;
 blocks=arg1/2;
+p=(s8*)arg0;
+outA=(s16*)arg2;outB=(s16*)arg4;
+histA=(s16*)arg3;histB=(s16*)arg5;statep=(s16*)arg8;
 hist1=histA[0];hist2=histA[1];hist3=histB[0];hist4=histB[1];
 for(i=0;i<blocks;i++) {
 sample1=*(s16*)p;if(sample1&0x8000)return i*2;
-x1=((sample1^*statep)&0x1FFF)+1;nextState=arg10+*statep*arg9; *statep=nextState&0x7FFF;
+x1=((sample1^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
 sample2=*(s16*)(p+0x12);if(sample2&0x8000)return i*2;
-x2=((sample2^*statep)&0x1FFF)+1;nextState=arg10+*statep*arg9; *statep=nextState&0x7FFF;
+x2=((sample2^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
 p+=2;
 for(j=0;j<16;j++){
 b1=p[0];b2=p[0x12];p++;
