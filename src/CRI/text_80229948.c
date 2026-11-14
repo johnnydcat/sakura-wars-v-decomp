@@ -33630,9 +33630,14 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 #pragma scheduling 7450
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
+    s64 acc;
+    s32 a;
 
     arg1 = arg2;
-    return (((s64) carry + arg0) << 32) | arg1;
+    acc = carry;
+    a = arg0;
+    acc = acc + a;
+    return (acc << 32) | arg1;
 }
 #pragma scheduling reset
 
@@ -41208,7 +41213,7 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma pop
 #pragma opt_lifetimes reset
 #pragma push
-#pragma opt_propagation off
+#pragma optimization_level 2
 #pragma opt_reorder off
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 a, b, u, t, remainder;
