@@ -2531,7 +2531,7 @@ s32 fn_80356B90(void) {
 
 #pragma push
 #pragma dont_inline on
-#pragma scheduling 604
+#pragma scheduling 7450
 void __OSPlayTimeAlarmExpired(void) {
 extern void (*__OSExpireCallback)(void);
 s32 OSSuspendThread(s32); void fn_803525C0(void);
