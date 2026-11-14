@@ -5783,7 +5783,6 @@ void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma global_optimizer off
-#pragma sdata2_threshold 0
 void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  s32 fn_802158B4(f64);
  M2C_UNK fn_80237FF8(s32);
