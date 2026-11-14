@@ -2143,6 +2143,7 @@ BTA_DmSetVisibility(0,1);
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma pool_data on
+#pragma opt_propagation off
 void fn_802D0E30(void *arg0) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); s32 fn_8021864C(void *,void *,s32);
