@@ -995,11 +995,8 @@ extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern const u32 lbl_803D1550[8];
-#pragma push
-#pragma pool_data on
-u8 lbl_80472390[0x400];
-s32 lbl_80472790[0x49C];
-#pragma pop
+u8 lbl_80472390[0x1670];
+extern s32 lbl_80472790[];
 extern s32 lbl_80415778[6];
 
 extern u8 lbl_8048AA20[4160];
@@ -33574,7 +33571,7 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
 
     arg1 = arg2;
-    return (((s64) carry + (s64) (s32) arg0) << 32) | arg1;
+    return (((s64) carry + arg0) << 32) | arg1;
 }
 #pragma scheduling reset
 
