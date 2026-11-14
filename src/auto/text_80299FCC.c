@@ -3273,7 +3273,6 @@ return (s32)arg0;
 #pragma cplusplus reset
 }
 #pragma scheduling reset
-#pragma opt_loop_invariants off
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma opt_common_subs off
@@ -3284,7 +3283,7 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    u32 zero;
+    s32 zero;
     s32 nil;
     s32 i;
 
