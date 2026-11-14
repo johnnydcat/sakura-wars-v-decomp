@@ -3462,9 +3462,8 @@ void fn_802451B4(M2C_UNK,s32);void fn_80245DA8(void);void fn_8022D2CC(void);void
 void fn_80241900(void);M2C_UNK fn_80242720(void);void fn_80243A74(void);void fn_802371E0(void);void fn_802371B0(void);
 void fn_80244ED8(s32);M2C_UNK fn_802305E0(s32);
 extern u8 lbl_803CAFF8[];
-Unk8022CEE0 *state;
+Unk8022CEE0 *const state=&lbl_80450E10;
 u8 *p;s32 i;
-state=&lbl_80450E10;
 if(state->count<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));}
 else if(--state->count==0){
 fn_80230878();fn_80249860();fn_802299FC();fn_8022E7CC();fn_8023FD20();fn_802371DC();
@@ -16629,7 +16628,7 @@ void fn_80249CF4(void) {
     struct { f32 value; } y;
     f32 v;
 
-    e.p=lbl_8046C500+1024; d.p=lbl_8046C500+768; c.p=lbl_8046C500+512; b.p=lbl_8046C500+256; a.p=lbl_8046C500;
+    e.p=lbl_8046C500+1024; d.p=lbl_8046C500+768; c.p=lbl_8046C500+512; b.p=lbl_8046C500+256; a.p=&lbl_8046C500[0];
 
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
@@ -39957,8 +39956,8 @@ return 0;
 s32 fn_8027DA1C(void *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3) {
 s32 fn_80272BE8(M2C_UNK,M2C_UNK);
 u8 *p;
+s32 index,count,result,wrapped;
 CriQueueEntry *entries;
-s32 index,next,count,result,wrapped;
 *arg3=0;
 if(arg2->time<0) return 0;
 p=(u8 *)arg0+arg1*0x74;
@@ -39968,10 +39967,9 @@ if(M2C_FIELD(p,s32 *,0x13F8)==M2C_FIELD(p,s32 *,0x13F4)) {
 *arg3=1; result=-1;
 } else {
 index=M2C_FIELD(p,s32 *,0x13FC);
-next=index+1;
-*(CriQueueEntry *)((u8 *)entries + (index << 4)) = *arg2;
-wrapped=next-M2C_FIELD(p,s32 *,0x13F4);
-if(next<M2C_FIELD(p,s32 *,0x13F4)) wrapped=next;
+entries[index]=*arg2;
+wrapped=(index+1)-M2C_FIELD(p,s32 *,0x13F4);
+if(index+1<M2C_FIELD(p,s32 *,0x13F4)) wrapped=index+1;
 count=M2C_FIELD(p,s32 *,0x13F8)+1;
 M2C_FIELD(p,s32 *,0x13F8)=count;
 M2C_FIELD(p,s32 *,0x13FC)=wrapped;
