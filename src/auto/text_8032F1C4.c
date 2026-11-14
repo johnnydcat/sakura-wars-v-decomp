@@ -6,6 +6,8 @@ typedef struct TexKeyRef { TexKeyFields *p; } TexKeyRef;
 #pragma dont_inline off
 #pragma always_inline on
 static inline void CopyTexKeyFields(TexKeyFields *dst, const TexKeyFields *src) { *dst = *src; }
+typedef struct { s32 a; s32 b; s32 c; } Triple80331020;
+static inline void CopyTriple80331020(Triple80331020 *dst, const Triple80331020 *src) { *dst = *src; }
 #pragma pop
 extern const f32 lbl_803D84F8[], lbl_803D84FC[];
 extern const f64 lbl_803D8510;
@@ -913,10 +915,10 @@ f32 fn_80330A80(void *arg0) {
 #pragma fp_contract off
 #pragma dont_inline off
 void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
-    M2C_UNK GXBegin(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803139F0(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80314D70(void *, u32, u16, u16, s32, s32, s32, s32);
     M2C_UNK fn_80314FD0(void *, s32, s32, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, f32);
-    M2C_UNK GXLoadTexObj(void *, M2C_UNK);
+    M2C_UNK fn_80315350(void *, M2C_UNK);
     extern TexKeyFields lbl_804E73E8;
     typedef volatile union { f32 f; u32 u; u16 h; } Fifo;
     Fifo *fifo = (Fifo *)0xCC008000;
@@ -946,10 +948,10 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     if (changed) {
         fn_80314D70(texobj, image, M2C_FIELD(arg1,u16*,0xC), M2C_FIELD(arg1,u16*,0xE), M2C_FIELD(arg1, s32 *, 8), 0, 0, 0);
         fn_80314FD0(texobj, M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x3C), 0, 0, 0, lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0]);
-        GXLoadTexObj(texobj, 0);
+        fn_80315350(texobj, 0);
         lbl_804E73E8 = key;
     }
-    GXBegin(0x80, 0, 4);
+    fn_803139F0(0x80, 0, 4);
     fifo->f = x; fifo->f = y; fifo->f = z;
     fifo->u = M2C_FIELD(arg0, u32 *, 8);
     fifo->h = s0; fifo->h = t0;
@@ -1053,16 +1055,16 @@ void fn_80331020(void *arg0, s32 arg1) {
     tbl = lbl_80425338;
     switch (arg1) {
     case 0:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[0];
+        *(Triple *) ((u8 *) arg0 + 4) = *(Triple *) ((u8 *) tbl + 0x0);
         return;
     case 1:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[1];
+        *(Triple *) ((u8 *) arg0 + 4) = *(Triple *) ((u8 *) tbl + 0xC);
         return;
     case 2:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[2];
+        *(Triple *) ((u8 *) arg0 + 4) = *(Triple *) ((u8 *) tbl + 0x18);
         return;
     default:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[3];
+        *(Triple *) ((u8 *) arg0 + 4) = *(Triple *) ((u8 *) tbl + 0x24);
         return;
     }
 }
