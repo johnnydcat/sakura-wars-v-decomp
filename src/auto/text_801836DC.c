@@ -37644,7 +37644,7 @@ void fn_801D0F50(void *arg0) {
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
-#pragma scheduling 750
+#pragma scheduling 604
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
