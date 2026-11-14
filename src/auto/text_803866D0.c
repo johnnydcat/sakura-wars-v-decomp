@@ -10937,7 +10937,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     f32 fn_8039DF20(f32);
     void fn_8039E528(void *, const void *);
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    M2C_UNK fn_8039E5C8();
     void fn_8039E750();
     void fn_8039EBFC();
     void fn_803A0C68(void *, const void *);
