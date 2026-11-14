@@ -2285,7 +2285,8 @@ extern "C" s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
  s32 mode=0, type, override=0, active=1;
  u32 cmd = *M2C_FIELD(arg1,u8**,0x20)++;
  s32 value,note,pitch; s32 velocity; s32 b,a;
- s32 v81,vE; u32 last,w;
+ u8 byte;
+s32 v81,vE; u32 last,w;
  b = arg2;
  
  if(cmd==0xA2) {active=M2C_FIELD(arg1,u8*,0x24)!=0; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
@@ -2350,7 +2351,7 @@ end_0:;
  case_3_0xB0:case_3_0xC0:case_3_0xD0:
  a=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:1);
  if(mode)b=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,mode);
- if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,(u32)(cmd-0xC3)<=1?(s32)((u32)a<<24)>>24:(u8)a,b);
+ if(active) { byte=(u8)a; ((SeqCommandParser*)arg0)->command(arg1,cmd,(u32)(cmd-0xC3)<=1?*(const s8 *)&byte:(u8)a,b); }
  goto end_3;
  case_3_0x90:if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,0,0);goto end_3;
  case_3_0xE0:
