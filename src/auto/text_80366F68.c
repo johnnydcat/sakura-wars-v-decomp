@@ -6312,7 +6312,6 @@ s32 fn_80370FD8(void *arg0, s32 arg1) {
 #pragma cplusplus off
 static inline u32 SwapU32_80370FFC(u32 x) { return ((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000)); }
 #pragma push
-#pragma opt_lifetimes off
 void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  M2C_UNK fn_8035F2E4(void*,s32);
  M2C_UNK fn_8036A57C(s32,s32);
@@ -6320,8 +6319,7 @@ void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  void *fn_8000D760(s32);
  void *fn_803745D0(void*,void*,s32,s32);
  extern u8 lbl_80439350[32];extern void *lbl_80570A28;
- u32 headerSize, dataSize;
- void **q; s32 i; void **p; struct { u8 *value; } source; s32 remaining; u8 *scan; s32 n; void *owner,*obj; s32 zero;u8 *vtable;u32 tag,magic,chunk;
+ void **q; s32 i; void **p; struct { u8 *value; } source; s32 remaining; u8 *scan; s32 n; void *owner,*obj; s32 zero;u8 *vtable;u32 tag,magic,chunk, dataSize, headerSize;
  fn_8035F2E4(arg0,0);
  zero=0;vtable=lbl_80439350;tag=0x58455448;
  M2C_FIELD(arg0,void**,0x10)=vtable;
