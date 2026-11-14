@@ -2011,14 +2011,13 @@ void fn_8031A220(s32 arg0, s32 arg1) {
 }
 
 s32 fn_8031A250(s32 *arg0) {
-    extern u8 lbl_804E71B0[];
     s32 chan;
 
     chan = *arg0;
     if (chan >= 4) {
         return 0;
     }
-    return lbl_804E71B0[chan];
+    return ((u8 *) &lbl_804E71B0)[chan];
 }
 
 void fn_8031A280(s32 *arg0) {
