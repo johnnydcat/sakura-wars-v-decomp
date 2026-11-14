@@ -252,7 +252,7 @@ typedef struct MeshPart89A68 { u8 pad[7]; u8 enabled; u32 unk8, unkC, count; } M
 typedef struct AttributeEmitters8038B8B4 { s32 count; void (*emit[12])(s32,s16); } AttributeEmitters8038B8B4;
 extern s32 lbl_8056FB14, lbl_8056FB60;
 typedef struct PaletteDesc98D20 { u32 type,bits,count,size; } PaletteDesc98D20;
-extern const PaletteDesc98D20 lbl_803DB600[];
+extern PaletteDesc98D20 lbl_803DB600[];
 extern const f32 lbl_80575A20,lbl_80575A24;
 static inline void ReleaseRefAEFF4(void **slot) {
  M2C_UNK fn_8037D0E8(s32,M2C_UNK);
@@ -7428,7 +7428,7 @@ void *fn_8039C840(void);
 f64 fn_80223C80(f64);
 void fn_80346570(void *,f32,f32,f32,f32);
 M2C_UNK fn_80346660(u8 *,f32,f32,f32,f32,f32,f32);
-M2C_UNK GXSetProjection(u8 *,s32);
+M2C_UNK fn_80316EE0(u8 *,s32);
 f32 x,y,aspect,near,far,angle,ox,oy,sx,sy;
 f32 *p;
 fn_8039C840();
@@ -7438,20 +7438,22 @@ if(arg0) {
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
-{f32 tx=p[10]; f32 ty=p[11]; f32 k19, k4;
- k4=lbl_8056FBC4; k19=p[19];
- sy=k4*k19; sx=p[20]*lbl_8056FBC8;
- ox=lbl_805759B4-(lbl_805759C4-k4/x);
- oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
+{f32 tx=p[10]; f32 ty=p[11];
+ {f32 k19, k4;
+  k4=lbl_8056FBC4; k19=p[19];
+  sy=k4*k19; sx=p[20]*lbl_8056FBC8;
+  ox=lbl_805759B4-(lbl_805759C4-k4/x);
+  oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
+ }
  x=ty/sx; y=tx/sy;}
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
-GXSetProjection((u8*)lbl_8056DF30,0);
+fn_80316EE0((u8*)lbl_8056DF30,0);
 } else {
 f32 z=lbl_805759B0;
 f32 a=lbl_8056FBBC;
 fn_80346660((u8*)lbl_8056DEF0,z,y,z,x,lbl_8056FBB8,a);
-GXSetProjection((u8*)lbl_8056DEF0,1);
+fn_80316EE0((u8*)lbl_8056DEF0,1);
 }
 }
 #pragma opt_lifetimes reset
@@ -8142,24 +8144,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            const s32 *p = tbl->dst;
-            v = p[(flags >> 13) & 3];
+            v = tbl->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            const s32 *p = tbl->src;
-            v = p[(flags >> 16) & 0xF];
+            v = tbl->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            const s32 *p = tbl->op;
-            v = p[(flags >> 21) & 3];
+            v = tbl->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -20166,7 +20165,8 @@ static inline s32 VReader_readCurrent(VReader *reader) {
 
 #pragma cplusplus on
 #pragma peephole on
-#pragma peephole off
+#pragma cplusplus on
+#pragma peephole on
 extern "C" s32 fn_803AD0C0(void *arg0) {
     extern u8 *lbl_8056FC10;
     VReader *reader = (VReader *) arg0;
@@ -20187,6 +20187,7 @@ extern "C" s32 fn_803AD0C0(void *arg0) {
     return reader->read(data + reader->unk8);
 }
 #pragma peephole reset
+#pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 void fn_803AD10C(void) {
