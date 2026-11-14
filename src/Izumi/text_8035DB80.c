@@ -4267,7 +4267,7 @@ s32 fn_80362D40(s32 arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma opt_store_scheduling reset
+
 
 #pragma push
 #pragma dont_inline on
