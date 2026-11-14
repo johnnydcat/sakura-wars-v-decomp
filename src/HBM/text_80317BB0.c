@@ -183,8 +183,8 @@ static inline void HBMSetVolumeAllPool(void *arg0, const f32 *pool) {
  s32 i;
  u8 *p = (u8*)arg0;
  for (i = 0; i < 4; i++, p += 4) {
-  fn_80319D70(M2C_FIELD(p,void**,0x2AC), HBMIntToFloat(M2C_FIELD(arg0,s32*,0x84),(const f64*)((const u8*)pool+0x310)) / pool[0x30C/4]);
-  fn_80319D80(M2C_FIELD(p,void**,0x2AC), 1);
+     ((void (*)(void *, f32))fn_80319D70)(M2C_FIELD(p,void**,0x2AC), (f32)M2C_FIELD(arg0,s32*,0x84) / pool[0x30C/4]);
+  ((void (*)(void *, s32))fn_80319D80)(M2C_FIELD(p,void**,0x2AC), 1);
  }
 }
 #pragma push
