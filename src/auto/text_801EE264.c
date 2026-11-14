@@ -2046,8 +2046,6 @@ void fn_801F2204(void *arg0) {
     M2C_UNK fn_800179FC(void *, void *, ...);
     f32 fn_8036AF70(s32);
     extern char lbl_803C7628[];
-    extern f32 lbl_805743DC;
-    extern f32 lbl_805743D8;
     M2C_UNK fn_8000FC9C(s32, s32);
     M2C_UNK fn_8000FB90(s32);
     M2C_UNK fn_801E99AC(s32, void *, s32);
