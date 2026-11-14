@@ -3439,6 +3439,7 @@ void fn_8022CDB0(void) {
 
 #pragma opt_propagation off
 #pragma scheduling 7400
+#pragma opt_strength_reduction off
 void fn_8022CEE0(void) {
 void fn_80230878(void);void fn_80249860(void);void fn_8022E7CC(void);void fn_8023FD20(void);void fn_802371DC(void);
 void fn_802451B4(M2C_UNK,s32);void fn_80245DA8(void);void fn_8022D2CC(void);void fn_80237FB0(void);
@@ -3459,6 +3460,7 @@ p=(u8*)state->records;
 for(i=0;i<16;i++,p+=0xC4){if((s8)*p!=0){fn_80244ED8((s32)(lbl_803CAFF8+0x7E));fn_802305E0((s32)p);}}
 }
 }
+#pragma opt_strength_reduction reset
 #pragma scheduling reset
 #pragma opt_propagation reset
 void fn_8022CFE0(void *arg0, void *arg1) {
@@ -4538,7 +4540,7 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 #pragma scheduling off
 #pragma push
 #pragma peephole off
-M2C_UNK fn_8022EDE4(s32 arg0) {
+void fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
@@ -4808,7 +4810,7 @@ void fn_8022F2E8(s32 arg0) {
  if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
  prev = M2C_FIELD(arg0,u8 *,0x4B);
  M2C_FIELD(arg0,u8 *,0x4C)=(u8)one;
- switch ((s32)prev) { case 1: M2C_FIELD(arg0,u8 *,0x4B)=zero; break; }
+ if((s32)prev==1) M2C_FIELD(arg0,u8 *,0x4B)=zero;
  } else M2C_FIELD(arg0,u8 *,1)=(u8)one;
  fn_802371E0(); fn_802371E8();
  for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
@@ -16030,6 +16032,7 @@ void fn_80249034(void) {
 
 #pragma push
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
@@ -16037,7 +16040,7 @@ void fn_8024909C(void) {
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
-    register s32 *sub;
+    s32 *sub;
     s32 old;
     s32 i;
 
@@ -16073,7 +16076,7 @@ void fn_80249158(void) {
 
 #pragma opt_propagation off
 void fn_80249188(void) {
-    M2C_UNK fn_802BB4A0(void);
+    M2C_UNK VIWaitForRetrace(void);
     M2C_UNK fn_80245990(s32, s32);
     M2C_UNK fn_803540A0(volatile void *);
     extern volatile s32 lbl_80462198[];
@@ -16086,7 +16089,7 @@ void fn_80249188(void) {
 
     entry = (volatile u8 *) &p[0x68 / 4];
     while (p[0x9D8 / 4] == 1) {
-        fn_802BB4A0();
+        VIWaitForRetrace();
         tmp = p[0x4C / 4]++;
         fn_80245990(counter[0]++, tmp);
         if (p[0x390 / 4] == 0) {
@@ -16138,7 +16141,11 @@ static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, v
  }
 }
 
+#pragma push
+#pragma optimization_level 2
+#pragma use_lmw_stmw on
 #pragma optimize_for_size on
+#pragma opt_propagation off
 void fn_80249288(void) {
  s32 fn_80245BD0(void);
  M2C_UNK fn_803540A0(volatile void *);
@@ -16146,11 +16153,17 @@ void fn_80249288(void) {
  M2C_UNK fn_803546C0(s32,s32);
  extern volatile s32 lbl_80462198[];
  volatile s32 *p=lbl_80462198;
- volatile u8 *settings=(volatile u8 *)&p[0x10/4];
- volatile u8 *callback=(volatile u8 *)&p[0x68/4];
- s32 zero=0;
  s32 result;
+ s32 zero=0;
+ volatile u8 *settings;
+ volatile u8 *callback;
+ s32 settingsOff;
+ s32 callbackOff;
  void (*func)(s32);
+ settingsOff=0x10;
+ callbackOff=0x68;
+ settings=(volatile u8 *)p+settingsOff;
+ callback=(volatile u8 *)p+callbackOff;
  while(p[0x9E8/4]==1) {
  p[0x54/4]++;
  result=fn_80245BD0();
@@ -16167,7 +16180,7 @@ void fn_80249288(void) {
  }
  p[0x390/4]=1;
 }
-#pragma optimize_for_size reset
+#pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -44460,22 +44473,33 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
  return result;
 }
 
+typedef struct CriTimer64 {
+    volatile u32 hi;
+    volatile u32 lo;
+} CriTimer64;
+
 #pragma opt_strength_reduction reset
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
+#pragma pool_data on
 void fn_8028678C(s32 arg0) {
-extern volatile s32 lbl_8048A028[];
-extern const s8 lbl_803D2208[];
-volatile s32 *s=lbl_8048A028;
-s32 sp8;
-if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
-s[0]++;
-if(s[0]<=1 || s[1]!=arg0){
-s[1]=arg0;
-if(arg0==-1){ *(u64 *)(s+2)=1; }
-else { *(u64 *)(s+2)=(u64)(*(u32 *)0x800000F8>>2); }
-}
+    extern volatile s32 lbl_8048A028[];
+    extern const s8 lbl_803D2208[];
+    volatile s32 *s = lbl_8048A028;
+    volatile s32 *t;
+    s32 sp8;
+    if (fn_8023D288((s8 *)lbl_803D2208, &sp8) == 0) arg0 = sp8;
+    s[0]++;
+    if (s[0] <= 1 || s[1] != arg0) {
+        s[1] = arg0;
+        t = s + 2;
+        if (arg0 == -1) {
+            *(volatile u64 *)t = 1;
+        } else {
+            *(volatile u64 *)t = (u64)(*(u32 *)0x800000F8 >> 2);
+        }
+    }
 }
 #pragma pop
 extern volatile s32 lbl_8048A028[];
@@ -44544,6 +44568,7 @@ void fn_8028690C(void *arg0, s32 arg1) {
 
 #pragma global_optimizer on
 #pragma opt_lifetimes on
+#pragma push
 #pragma scheduling 7400
 void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
@@ -44565,7 +44590,7 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
 }
-#pragma scheduling reset
+#pragma pop
 
 void fn_802869A4(void *arg0, s32 *arg1, s32 *arg2) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 1) {
@@ -44881,10 +44906,10 @@ void fn_80287830(void) {
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
-    Unk8048A038 *p;
+    Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
 
-    if ((p = (Unk8048A038 *)lbl_8048A038)->unk0 < 1) {
+    if (p->unk0 < 1) {
         p->unk8 = lbl_803D2460;
         memset(&p->unk10, 0, 0x528);
         q = &p->unk10;
