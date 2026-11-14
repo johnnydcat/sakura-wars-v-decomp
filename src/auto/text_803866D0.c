@@ -717,18 +717,6 @@ static inline u64 SwapU64Words(u64 v) {
     return r.q;
 }
 
-static inline s64 SwapS64Local(s64 v) {
-    union { s64 q; u32 w[2]; } r;
-    u32 words[2];
-    u32 *pb = &words[1];
-    u32 *pa = &words[0];
-    words[0] = ((u32 *)&v)[0];
-    r.w[1] = __lwbrx(pa, 0);
-    words[1] = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(pb, 0);
-    return r.q;
-}
-
 static inline u64 SwapU64Local(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
