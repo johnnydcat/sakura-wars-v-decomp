@@ -8,7 +8,7 @@ static inline u32 SwapU32(u32 v) {
 
 
 #pragma push
-#pragma scheduling 602
+#pragma opt_instruction_scheduling on
 void fn_801497E4(void) {
     extern u8 lbl_80401440[];
  u32 first, second;
