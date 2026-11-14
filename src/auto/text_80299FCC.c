@@ -172,7 +172,7 @@ static inline void ClearGroupList(GroupList *arg0) {
     node=node->next;
     if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
    }
-            if(&group->count!=NULL)fn_802B1800(&group->count,0);
+            if(&group->count!=0)fn_802B1800(&group->count,0);
    }
  fn_802B1960((s32)&arg0->count,(s32)group);
  }
@@ -1917,8 +1917,9 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
+ struct IterNode { CallbackNode *value; } node;
  struct { GroupLink *p; } link;
- struct { CallbackNode *p; } node;
+ CallbackNode *prev;
  CallbackGroup *group;
  if(arg0!=0) {
  if(arg0->handle!=0) {
@@ -1927,9 +1928,11 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
    while(arg0->count!=0) {
     group=link.p->next;
     if(group!=0) {
-     for(node.p=&group->head;node.p!=group->head.prev;) {
-      node.p=node.p->next;
-      if(node.p!=0 && node.p->func!=0) node.p->func(node.p->arg0,node.p->arg1,node.p->arg2);
+     node.value=&group->head;
+     while(node.value!=group->head.prev) {
+      prev=node.value->next;
+      node=*(struct IterNode*)&prev;
+      if(node.value!=0 && node.value->func!=0) node.value->func(node.value->arg0,node.value->arg1,node.value->arg2);
      }
      if(&group->count!=0)fn_802B1800(&group->count,0);
     }
@@ -3286,7 +3289,6 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     f32 value1;
     s32 zero;
     s32 i;
-    void **ptrs;
 
     fn_80298900();
     value1 = lbl_805750E8;
@@ -3309,9 +3311,8 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    ptrs = (void **)((u8 *)arg0 + 0x100);
     for (i = 0; i < 16; i++) {
-        ptrs[i] = (void *)0;
+        M2C_FIELD(arg0, u32 *, 0x100 + i * 4) = 0;
     }
 }
 #pragma opt_lifetimes reset
