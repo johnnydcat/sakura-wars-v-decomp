@@ -12,3 +12,10 @@ write_asm: true
 block_relocations:
 - source: 0x80017574
 - source: 0x80017578
+# constants that equal an address inside a function (0x8000C000, 0x80007700, 0x8000FF00): not addresses
+- source: 0x800B6ADC
+- source: 0x800B6AE4
+- source: 0x80365BCC
+- source: 0x80366B5C
+- source: 0x80366118
+- source: 0x8036611C
