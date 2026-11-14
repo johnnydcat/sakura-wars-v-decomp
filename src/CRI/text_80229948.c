@@ -26259,7 +26259,7 @@ void fn_8025DC58(void) {
     u8 *tbl;
 
     base = (u8 (*)[1])lbl_80472390;
-    tbl = lbl_803D1550;
+    tbl = (u8 *) lbl_803D1550;
     *(u8 **) (base + 0x1630) = (u8 *)(base + 0x730);
     *(u8 **) (base + 0x1634) = (u8 *)(base + 0x930);
     *(u8 **) (base + 0x1638) = (u8 *)(base + 0x9B0);
