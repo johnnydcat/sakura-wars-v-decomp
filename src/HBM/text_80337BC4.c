@@ -776,7 +776,7 @@ void fn_80338860(void *arg0, s32 arg1) {
 #pragma auto_inline off
 void fn_803388A0(void *arg0, s32 arg1) {
     extern s8 lbl_804E7438[96];
-    extern s32 lbl_804E749C[8];
+    extern s32 lbl_804E749C[];
     void fn_80337BD0();
     u8 *p;
 
