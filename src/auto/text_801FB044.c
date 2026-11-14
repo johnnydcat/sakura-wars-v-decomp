@@ -150,6 +150,7 @@ fn_800179FC(arg0,lbl_803C8CD8);
 M2C_FIELD(arg0,u32*,4)|=0x40000000;
 return arg0;
 }
+#pragma peephole reset
 extern "C" void *fn_801FB1C8(void *arg0, s32 arg1) {
     extern u8 lbl_80409D10[];
     M2C_UNK fn_80010E90(void *, s32);
