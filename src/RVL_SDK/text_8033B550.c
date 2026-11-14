@@ -5424,7 +5424,7 @@ void fn_80342930(void *arg0) {
     s32 right;
     s32 invLeft;
     s32 invRight;
-    register AiTables *tables;
+    AiTables *tables;
 
     tables = &lbl_80426B88;
     left = M2C_FIELD(arg0, s32 *, 0x18);
@@ -14614,8 +14614,7 @@ s32 fn_80356B90(void) {
 
 #pragma push
 #pragma dont_inline on
-#pragma push
-#pragma scheduling 604
+#pragma scheduling 7455
 void __OSPlayTimeAlarmExpired(void) {
 extern void (*__OSExpireCallback)(void);
 s32 fn_80354340(s32); void fn_803525C0(void);
@@ -14628,7 +14627,7 @@ stack=(u8*)(*(s32*)0x80003128-0x1320);
 if (fn_80353A10(stack,fn_80356B90,NULL,stack+0x1320,0x1000,0,0)==0) fn_803525C0();
 fn_803540A0(stack);
 }
-#pragma pop
+#pragma scheduling reset
 
 M2C_UNK __OSGetPlayTime(void *arg0, s32 *arg1, s32 *arg2) {
     M2C_UNK memcpy(void*,void*,s32);
@@ -14762,8 +14761,7 @@ void fn_80357050(s32 arg0) {
 #pragma opt_tail_call off
 void __init_user(void) {
     void __init_cpp(void);
-    if (!__init_cpp) return;
-    __init_cpp();
+    if (__init_cpp) __init_cpp();
 }
 #pragma opt_tail_call reset
 void __init_cpp(void) {
