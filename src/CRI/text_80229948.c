@@ -5324,6 +5324,8 @@ s32 fn_80230164(s32 arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 rest;
     s32 work;
+    s32 blocks;
+    s32 bytes;
 
     base = (arg1 + 0x3F) & ~0x3F;
     rest = arg2 - (base - arg1);
@@ -5393,8 +5395,10 @@ s32 fn_80230164(s32 arg0, s32 arg1, s32 arg2) {
     fn_802371DC();
     M2C_FIELD(p, s32 *, 0x38) = lbl_80453660[0];
     u.words[0] = 0x43300000;
-    M2C_FIELD(p, s16 *, 0x3C) = M2C_FIELD(p, s32 *, 0x24) / 2048;
-    u.words[1] = M2C_FIELD(p, s16 *, 0x3C) ^ 0x80000000;
+    bytes=M2C_FIELD(p,s32*,0x24);
+    blocks=bytes/2048;
+    M2C_FIELD(p, s16 *, 0x3C) = blocks;
+    u.words[1] = (s16)blocks ^ 0x80000000;
     M2C_FIELD(p, s16 *, 0x3E) = *(const f32 *) lbl_803CB460 * (u.d - lbl_803CB468[0]);
     M2C_FIELD(p, s16 *, 0x40) = 0;
     for (i = 0; i < arg0; i++) {
@@ -36280,7 +36284,8 @@ s32 fn_802865DC(s32,s32,s32);
 void fn_8027ECB0(void *,s32);
 extern void *lbl_8047726C[];
 extern u8 lbl_804154C8[];
-s32 tmp[8]; s32 count; s32 n,t; s32 rate,amount;
+extern const u8 lbl_803D1778[];
+s32 tmp[8]; s32 count; s32 n,t; s32 rate,amount; s32 hi;
 void *state,*obj; s32 *base,*sub; s32 delta; u8 *log;
 state=M2C_FIELD(arg0,void**,0x2068);
 if(fn_8027E748((s32)arg0,6)==0) {
@@ -36292,7 +36297,7 @@ delta=t-base[9];
 }
 count=delta;
 } else {
-if(M2C_FIELD(M2C_FIELD(arg0,void**,0),const u8**,12)!=lbl_803D1778) {amount=delta=0;rate=44100;goto convert;}
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0),const u8**,12)!=lbl_803D1778) {delta=0;amount=delta;hi=0x10000;rate=hi-0x53BC;goto convert;}
 if(fn_80270DE8((s32)arg0,&amount,&rate)==0) delta=-1;
 else {
 convert:
