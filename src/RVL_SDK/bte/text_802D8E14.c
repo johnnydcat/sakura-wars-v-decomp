@@ -1588,7 +1588,7 @@ void fn_802DA994(u8 *arg0) {
  }
 }
 #pragma pop
-#pragma scheduling 750
+#pragma scheduling 604
 #pragma dont_inline on
 void fn_802DAA20(u8 *arg0) {
 #pragma dont_inline on
@@ -4590,16 +4590,16 @@ s32 fn_802E1F6C(s32 arg0) {
 
 #pragma scheduling 750
 #pragma scheduling reset
+#pragma push
+#pragma scheduling 7450
 void fn_802E2024(u8 *arg0, s32 arg1) {
  M2C_UNK fn_802D8E00(void*);
- s32 callback=M2C_FIELD(lbl_804D8ED8,s32*,0x5A8);
+ void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x5A8);
  fn_802D8E00(lbl_804D8ED8+0x590);
- M2C_FIELD(lbl_804D8ED8,s32*,0x5A8)=0;
- if (callback) {
-  if (*arg0 == 0) ((void (*)(void*))callback)(arg0+1);
-  else ((void (*)(void*))callback)(0);
- }
+ M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x5A8)=0;
+ if (callback) { if (*arg0 == 0) callback(arg0+1); else callback(0); }
 }
+#pragma pop
 #pragma scheduling 7400
 s32 fn_802E20B0(void (*arg0)(u8 *, u8 *)) {
     extern u8 lbl_804D8ED8[];
@@ -8546,21 +8546,20 @@ s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
 #pragma push
 #pragma scheduling 604
 #pragma opt_lifetimes off
+#pragma push
+#pragma opt_propagation off
+#pragma opt_common_subs off
 u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
-    u16 len, off;
-    u8 low, high, count;
     u8 *a = arg0;
     BteCommandPacket *p = fn_802D5BC0(2);
     if (p == NULL) return 0;
-    len=16; off=0;
-    p->length=len;
-    low=5; high=4; count=13;
-    p->offset=off;
-    p->opcodeLow=low;
-    p->opcodeHigh=high;
-    p->parameterLength=count;
+    M2C_FIELD(p,s16*,2) = 16;
+    M2C_FIELD(p,s16*,4) = 0;
+    p->opcodeLow = 5;
+    p->opcodeHigh = 4;
+    p->parameterLength = 13;
     p->parameters[0] = a[5];
     p->parameters[1] = a[4];
     p->parameters[2] = a[3];
@@ -8577,6 +8576,7 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     fn_802E96E8(p);
     return 1;
 }
+#pragma pop
 #pragma scheduling reset
 #pragma pop
 #pragma scheduling reset
