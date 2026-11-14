@@ -695,8 +695,8 @@ typedef struct {
 } Vec4;
 
 extern const Vec4 lbl_803BF048[25];
-extern f32 lbl_80572BC8;
-extern f32 lbl_80572BCC;
+extern F32_80572BC8 lbl_80572BC8;
+extern const f32 lbl_80572BCC;
     extern const f32 lbl_80572C00, lbl_80572C04;
 
 typedef struct {
