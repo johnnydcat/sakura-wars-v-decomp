@@ -16065,20 +16065,20 @@ void fn_8024909C(void) {
     void fn_80244ED8();
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
-    volatile s32 *base = lbl_80462198;
+    s32 *base = (s32 *) lbl_80462198;
     s32 *sub;
     s32 old;
     s32 i;
 
-    if (base[0xE4] != 1) {
-        sub = (s32 *) (base + 4);
+    if (((volatile s32 *) base)[0xE4] != 1) {
+        sub = base + 4;
         old = sub[6];
-        base[0x11] = 1;
+        ((volatile s32 *) base)[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
         do {
             OSResumeThread(base + 0xE6);
-            if (base[0x11] == 0) {
+            if (((volatile s32 *) base)[0x11] == 0) {
                 break;
             }
             i++;
@@ -40238,7 +40238,6 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma optimization_level 1
 void fn_8027E224(void *arg0) {
     s32 fn_80270BDC(s32);
     void fn_8027E31C(void *);
@@ -44535,14 +44534,13 @@ void fn_8028678C(s32 arg0) {
 extern volatile s32 lbl_8048A028[];
 extern const s8 lbl_803D2208[];
 volatile s32 *s=lbl_8048A028;
-volatile u64 *t;
 s32 sp8;
 if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
 s[0]++;
 if(s[0]<=1 || s[1]!=arg0){
 s[1]=arg0;
-if(arg0==-1){ t=(volatile u64 *)(s+2); *t=1; }
-else { t=(volatile u64 *)(s+2); *t=(u64)(*(u32 *)0x800000F8>>2); }
+if(arg0==-1){ *(volatile u64 *)&s[2]=(u64)1; }
+else { *(volatile u64 *)&s[2]=(u64)(*(u32 *)0x800000F8>>2); }
 }
 }
 #pragma pop
