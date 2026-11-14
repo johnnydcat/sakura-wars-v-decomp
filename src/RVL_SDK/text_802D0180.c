@@ -2588,12 +2588,12 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
         } else {
             p = data;
         }
-        device.p = lbl_804AACD8;
+        device.p = base + 0x858;
         if (device.p[0x5b] == 4) {
             fn_802D0F90(device.p + 0x40);
             btm_remove_acl(device.p + 0x40);
         }
-        lbl_804AACD8[0x5a] = 1;
+        (base + 0x858)[0x5a] = 1;
         level = OSDisableInterrupts();
         for (i = 0; i < 6; i++) {
             tmp[i] = p[5 - i];
