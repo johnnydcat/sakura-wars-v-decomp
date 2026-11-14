@@ -3314,7 +3314,6 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     }
 #pragma opt_propagation reset
 }
-#pragma opt_loop_invariants reset
 #pragma opt_lifetimes reset
 #pragma opt_common_subs reset
 #pragma opt_common_subs reset
