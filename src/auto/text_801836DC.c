@@ -19193,8 +19193,6 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
     return 1;
 }
 
-#pragma push
-#pragma opt_lifetimes off
 void *fn_801A8EBC(void *arg0) {
     s32 fn_801A9228(s32);
     s32 fn_8019F8C0(void *);
@@ -20064,12 +20062,11 @@ s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
 void fn_801A9A14(void*,s32,s32);
 
-void *actor;
 void *world=(u8*)lbl_8056FFBC+0x64;
-void *entry; void *p; void **ref;
+void *entry; void *p; void **ref; void *actor;
 u32 i,j; s32 found,check;
 actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
-if(actor==NULL) return;
+if(actor) {
 switch(M2C_FIELD(actor,s32*,0x3b4)) {
 case 0: case 3:
 fn_801AA14C(arg0);
@@ -20096,7 +20093,7 @@ if(p) { void *q=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(p,s32*,0xd8)
 }
 }
 if(found) M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)|=0x0ef08000;
-else M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)&=0xf10f7fff;
+else M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)&=~0x0ef08000;
 }
 }
 }
@@ -20113,6 +20110,7 @@ if((void*)fn_8019F284(world,M2C_FIELD(child,s32*,0xd8))==entry) goto done;
 ref=M2C_FIELD(lbl_8056FFBC,void***,0xd40);
 fn_801A9A14(arg0,(s32)(ref ? *ref : 0),8);
 done: fn_801AA14C(arg0); break;
+}
 }
 }
 }
@@ -21378,8 +21376,10 @@ s32 fn_801ACF80(void *arg0) {
  u32 i;
  void *item;
  void *list;
+ void **slot;
  limit=fn_800B4758(M2C_FIELD(arg0,s32 *,0x238)+0x7B4);
- M2C_FIELD(arg0,void **,0x4D4)=0;
+ slot=(void **)((u8 *)arg0+0x4D4);
+ *slot=0;
  i=0; best=lbl_8057360C; offset=0;
  for (; i<M2C_FIELD((list=M2C_FIELD(arg0,void **,0x8C)),u32 *,0xCE4); offset+=4,i++) {
  item=**(void ***)((u8 *)list+offset+0xCE8);
@@ -32801,6 +32801,7 @@ extern "C" void fn_801C548C(Arg801C548C arg0) {
   void *other;
   void *mgr;
   void *self;
+  void **p;
   self=(void *)arg0; mgr=lbl_8056FFBC;
   actorRef=*(struct Actor *)((u8 *)mgr+0x68);
   if(actorRef.p && M2C_FIELD(actorRef.p,s32 *,0x3B4)==1) {
@@ -32810,7 +32811,6 @@ extern "C" void fn_801C548C(Arg801C548C arg0) {
   out=(void **)((u8 *)mgr+0xBB4);
   if(lbl_80570010) enabled=M2C_FIELD(lbl_80570010,u32 *,0x58)&1;
   if(enabled) {
-  void **p;
   n=M2C_FIELD(lbl_8056FFBC,u32 *,0x3B4);
   p=(void **)((u8 *)lbl_8056FFBC+0x228);
   for(i=0;i<n;p++,i++) {
