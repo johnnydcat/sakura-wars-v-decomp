@@ -1856,6 +1856,7 @@ void fn_80319E80(void *arg0) {
 
 #pragma push
 #pragma opt_propagation off
+#pragma scheduling 7400
 void fn_80319E90(s32 arg0) {
 extern u8 lbl_804E7278[];
 s32 fn_8031AB50(s32, s32);
@@ -1874,7 +1875,7 @@ channel = M2C_FIELD(arg0, s32 *, 0);
 if (fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), channel) == 0) {
 if (M2C_FIELD(arg0, u8 *, 0x42)) {
 if (!M2C_FIELD(arg0, u8 *, 0x43)) {
-M2C_FIELD(arg0, u64 *, 0x38) = OSGetTime();
+M2C_FIELD(arg0, s64 *, 0x38) = (s64)OSGetTime();
 M2C_FIELD(arg0, u8 *, 0x43) = 1;
 } else if (((u32)OSGetTime() - M2C_FIELD(arg0, u32 *, 0x3c)) / (*(u32*)0x800000F8/4/1000) >= 1000) {
 M2C_FIELD(arg0, u8 *, 0x42) = 0;
@@ -2421,14 +2422,28 @@ M2C_FIELD(list,void**,4)=obj;
 }
 }
 
+static inline void ClearVoices_8031B150(HBMVoice *v, u8 *hi, HBMVoice *third, u32 zero) {
+    v[0].active=zero; v[0].next=(HBMVoice*)zero; v[0].prev=(HBMVoice*)zero;
+    v[1].active=zero; v[1].next=(HBMVoice*)zero; v[1].prev=(HBMVoice*)zero;
+    third->active=zero; third->next=(HBMVoice*)zero; third->prev=(HBMVoice*)zero;
+    M2C_FIELD(hi,u8*,-0x4760)=zero; M2C_FIELD(hi,u32*,-0x475C)=zero; M2C_FIELD(hi,u32*,-0x4758)=zero;
+    M2C_FIELD(hi,u8*,-0x1934)=zero; M2C_FIELD(hi,u32*,-0x1930)=zero; M2C_FIELD(hi,u32*,-0x192C)=zero;
+    M2C_FIELD(hi,u8*,0x14F8)=zero; M2C_FIELD(hi,u32*,0x14FC)=zero; M2C_FIELD(hi,u32*,0x1500)=zero;
+    M2C_FIELD(hi,u8*,0x4324)=zero; M2C_FIELD(hi,u32*,0x4328)=zero; M2C_FIELD(hi,u32*,0x432C)=zero;
+    M2C_FIELD(hi,u32*,0x46B4)=zero; M2C_FIELD(hi,u32*,0x46B8)=zero;
+    M2C_FIELD(hi,void**,0x46B0)=(u8*)v+0x14700;
+    M2C_FIELD(hi,u32*,0x4334)=zero; M2C_FIELD(hi,u32*,0x4338)=zero; M2C_FIELD(hi,u32*,0x433C)=zero; M2C_FIELD(hi,u32*,0x4340)=zero; M2C_FIELD(hi,u32*,0x4348)=zero;
+}
+
 #pragma global_optimizer off
 void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
 #pragma dont_inline on
 s32 fn_802D3580(void); void fn_802D3590(s32); void fn_8035A4C0(void);
 void fn_80337C70(void); void fn_803395D0(void); void fn_8033B0D0(void);
 s32 ARCInitHandle(s32,void*); s32 ARCOpen(void*,s32,void*);
+s32 ARCGetStartAddrInMem(void*);
 void OSInitMessageQueue(void*,void*,s32);
-s32 OSCreateThread(void*,void*,s32,void*,u32,s32,s32);
+s32 OSCreateThread(void*,void*,void*,void*,u32,s32,s32);
 void OSResumeThread(void*); s32 fn_8035C5D0(s32);
 s32 fn_8031ADD0(void); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 extern const f32 lbl_803D8070[]; extern char lbl_803D8084[]; extern void *lbl_804E7350[];
@@ -4556,8 +4571,9 @@ break;
 
 #pragma push
 #pragma dont_inline off
-#pragma opt_common_subs off
 #pragma inline_depth(8)
+#pragma opt_common_subs off
+#pragma scheduling 7400
 void fn_80320D60(s32 a0, s32 a1, void *a2) {
     s32 fn_80323B50(void *, void *);
     void fn_80317BF0(void *);
@@ -4739,8 +4755,9 @@ if(e){
 k=M2C_FIELD(arg0,s32*,0x448);
 fn_80317BF0((void*)k);
 M2C_FIELD(k,s32*,0x14)=1;
-M2C_FIELD(arg0,s32*,0x74)=0xC;
-M2C_FIELD(arg0,s32*,0x6C)=0;
+{ s32 idle=0, pending=12;
+M2C_FIELD(arg0,s32*,0x74)=pending;
+M2C_FIELD(arg0,s32*,0x6C)=idle; }
 }else{
 M2C_FIELD(arg0,s32*,0x6C)=0xC;
 }
@@ -5146,10 +5163,7 @@ extern "C" void fn_80323E10(void *arg0) {
     register s32 state;
     u8 *p;
     s32 i;
-    union {
-        f64 d;
-        s32 w[2];
-    } u;
+
 
     if (M2C_FIELD(arg0, u8 *, 0x9A) == 0) {
         M2C_FIELD(arg0, u8 *, 0x9A) = 1;
@@ -5189,10 +5203,16 @@ extern "C" void fn_80323E10(void *arg0) {
             M2C_FIELD(arg0, u8 *, 0x99) = 1;
             break;
         }
+        {
+    union {
+        f64 d;
+        s32 w[2];
+    } u;
         u.w[1] = M2C_FIELD(arg0, s32 *, 0x458) ^ 0x80000000;
         M2C_FIELD(arg0, s32 *, 0x14) = 0x13;
         u.w[0] = 0x43300000;
         f = (f32) (u.d - lbl_803D83B8);
+        }
         M2C_FIELD(arg0, s32 *, 0x45C) = 1;
         M2C_FIELD(arg0, s32 *, 0xB8) = 2;
         M2C_FIELD(arg0, f32 *, 0x79C) = f;
@@ -5464,17 +5484,18 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
     f32 fn_80324140(void*,u32,f32);
  const f32 bias=lbl_803D8424[0];
+    s32 i;
     u8 *resource;
     u8 *track;
-    u32 *offsets;
     u8 *animation;
+    u32 *offsets;
     u16 visible;
     u8 color;
     resource=M2C_FIELD(arg0,u8**,0xC);
 
     animation=resource+M2C_FIELD(resource,u32*,M2C_FIELD(resource,u32*,0x10)+arg1*4);
     offsets=(u32*)(animation+0x18);
-    for(s32 i=0;i<animation[0x14];offsets++,i++) {
+    for(i=0;i<animation[0x14];offsets++,i++) {
         u8 *group=animation+*offsets;
         u32 *tracks=(u32*)(group+8);
         switch(*(u32*)group - 0x524C0000) {
