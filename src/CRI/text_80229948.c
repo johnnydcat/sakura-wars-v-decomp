@@ -575,7 +575,7 @@ static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
  slot=slots;
- for(i=0;i<32;i+=4,slot+=0x1f4) {
+ for(i=0;i<32;slot+=0x1f4,i+=4) {
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
   if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
   if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
