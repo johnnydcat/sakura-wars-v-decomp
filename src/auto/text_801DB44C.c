@@ -3,10 +3,12 @@
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
-static inline void InitRangeDB44C(void *obj, s32 *entry) {
+static inline void InitRangeDB44C(void *obj, s32 (*table)[8], s32 index) {
     s32 zero, start, count;
     s32 i;
+    s32 *entry;
     zero=0;
+    entry=table[index];
     count = entry[4];
     start = entry[3];
     M2C_FIELD(obj,s32*,0x1C) = start + count;
