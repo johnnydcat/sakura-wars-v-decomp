@@ -40046,7 +40046,7 @@ static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
     dst->z = q.z;
     dst->w = q.w;
 }
-#pragma scheduling on
+#pragma scheduling off
 void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
     struct Quat sp18;
