@@ -2422,6 +2422,9 @@ M2C_FIELD(list,void**,4)=obj;
 }
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void ClearVoices_8031B150(HBMVoice *v, u8 *hi, HBMVoice *third, u32 zero) {
     v[0].active=zero; v[0].next=(HBMVoice*)zero; v[0].prev=(HBMVoice*)zero;
     v[1].active=zero; v[1].next=(HBMVoice*)zero; v[1].prev=(HBMVoice*)zero;
