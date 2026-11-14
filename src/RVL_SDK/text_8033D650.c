@@ -1994,7 +1994,7 @@ void fn_8033F7A0(void *arg0, void *status) {
             lbl_80570678 = 0;
             lbl_8057067B = 0;
             for (i = 0; i < 4; i++) {
-                lbl_804E9830[i] = lbl_804E9810[i] = lbl_805754E0;
+                lbl_804E9810[i] = lbl_804E9830[i] = lbl_805754E0;
             }
         }
         if (fn_802BF600(arg1[0x33]) == 0) {
