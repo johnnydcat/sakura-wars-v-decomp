@@ -2632,7 +2632,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     typedef struct { V4M pos; V4M nrm; f32 pad[3]; } TriVtx;
     s32 fn_80388CAC(s32);
     f32 fn_8039E128(f32);
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    M2C_UNK fn_8039E5C8();
     void fn_8039E750(f32 *, f32 *, f32 *);
     void fn_803A1018(f32 *, f32 *, f32 *);
     M2C_UNK fn_803A1100(f32 *, f32 *);
