@@ -141,18 +141,20 @@ s32 fn_802057B0(void *arg0) {
 #pragma opt_common_subs on
     M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
     M2C_FIELD(arg0, s32 *, 0xC8) = -1;
-    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
+    z = 0;
+    M2C_FIELD(arg0, s32 *, 0xC0) = z;
+    M2C_FIELD(arg0, s32 *, 0xD4) = z;
+    M2C_FIELD(arg0, s32 *, 0xD8) = z;
+    M2C_FIELD(arg0, s32 *, 0xDC) = z;
+    M2C_FIELD(arg0, s32 *, 0xE0) = z;
+    M2C_FIELD(arg0, s32 *, 0xE4) = z;
+    M2C_FIELD(arg0, s32 *, 0xE8) = z;
+    M2C_FIELD(arg0, s32 *, 0xEC) = z;
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
+    M2C_FIELD(arg0, s32 *, 0x104) = z;
 #pragma opt_common_subs reset
+    return z;
 }
 #pragma opt_common_subs reset
 
