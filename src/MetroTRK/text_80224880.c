@@ -1018,31 +1018,19 @@ static inline void TRKCopyVector(u32 offset) {
 
 #pragma use_lmw_stmw on
 void fn_8022540C(void) {
-    M2C_UNK fn_80224D90(void *, M2C_UNK);
-    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
-    extern u8 gTRKCPUState[1072];
     extern s32 lbl_805700A8;
     extern u32 lbl_8040C168[];
-    extern u8 gTRKInterruptVectorTable[];
-    const u32 *table;
+    u32 *table;
     s32 i;
     u32 mask;
-    u32 value;
-    u8 *mapped;
 
     mask = *(u32 *) fn_802253A4((u8 *) 0x44);
     table = lbl_8040C168;
-    i = 0;
-    do {
-        if ((mask & (1 << i)) && (i != 4)) {
-            value = *table;
-            mapped = fn_802253A4((u8 *) value);
-            fn_80224EF0((void *) mapped, gTRKInterruptVectorTable + value, 0x100);
-            fn_80224D90((void *) mapped, 0x100);
+    for (i = 0; i <= 0xE; i++, table++) {
+        if ((mask & (1 << i)) && i != 4) {
+            TRKCopyVector(*table);
         }
-        i++;
-        table++;
-    } while (i <= 0xE);
+    }
 }
 #pragma use_lmw_stmw reset
 
@@ -3585,29 +3573,21 @@ asm void fn_8022963C(f64 *arg0) {
 #pragma scheduling 750
 s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
     s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
-    extern const u32 lbl_803CA740[10];
+    extern u32 lbl_803CA740[10];
     extern const u32 lbl_803CA6F0[10];
-    struct Instrs {
-        u32 data[10];
-    };
+    struct Instrs { u32 data[10]; };
     s32 result = 0;
-    struct Instrs instr = *(const struct Instrs *) lbl_803CA740;
+    struct Instrs instr = *(struct Instrs *) lbl_803CA740;
     struct Instrs instr2;
-
     if (fpr < 32) {
         instr.data[0] = isRead ? (fpr << 21) | 0xD8030000 : (fpr << 21) | 0xC8030000;
         result = ((s32 (*)(u64 *, u32 *, s32)) fn_80229828)(data, instr.data, isRead);
     } else if (fpr == 32) {
-        if (isRead) {
-            fn_80229618((f64 *) data);
-        } else {
-            fn_8022963C((f64 *) data);
-        }
+        if (isRead) fn_80229618((f64 *) data);
+        else fn_8022963C((f64 *) data);
         *data &= 0xFFFFFFFF;
     } else if (fpr == 33) {
-        if (!isRead) {
-            ((u32 *) data)[0] = ((u32 *) data)[1];
-        }
+        if (!isRead) ((u32 *) data)[0] = ((u32 *) data)[1];
         instr2 = *(const struct Instrs *) lbl_803CA6F0;
         if (isRead) {
             instr2.data[0] = 0x7C9EFAA6;
@@ -3617,9 +3597,7 @@ s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
             instr2.data[1] = 0x7C9EFBA6;
         }
         result = ((s32 (*)(u64 *, u32 *, s32)) fn_80229828)(data, instr2.data, isRead);
-        if (isRead) {
-            *data = (*data >> 32) & 0xFFFFFFFF;
-        }
+        if (isRead) *data = (*data >> 32) & 0xFFFFFFFF;
     }
     return result;
 }
