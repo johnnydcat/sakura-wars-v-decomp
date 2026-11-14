@@ -3973,39 +3973,29 @@ void fn_8036D040(s32 arg0) {
 #pragma global_optimizer off
 extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus off
-    void *fn_80362AA4(s32, s32, s32);
-    s32 fn_80372F34(s32);
-    void fn_803914A0(s32, s32);
-    void fn_80392908(s32);
-    s32 fn_8036D154(void *, s32);
-    extern s32 lbl_805709A0;
-    Handle8036 temp_r31;
-    Handle8036 temp_r30;
-    void *temp_r3;
-    s32 mode;
-    s32 v48;
-    s32 a2;
-    s32 a3;
-    temp_r31.value = lbl_805709A0;
-    if (arg0 == 0) return 0;
-    temp_r30.value = fn_80372F34(0x54);
-    if (temp_r30.value == 0) return 0;
-    fn_8039289C(temp_r30.value, 0x13, (mode=0, arg1 && (mode=2),mode));
-    fn_803914A0(temp_r30.value, arg0);
-    fn_80392908(temp_r30.value);
-    M2C_FIELD(temp_r31.value, s32 *, 0x124) = 1;
-    v48 = M2C_FIELD(temp_r31.value, s32 *, 0x120);
-    a2 = 7;
-    M2C_FIELD(temp_r30.value, s32 *, 0x48) = v48;
-    a3 = 2;
-    M2C_FIELD(temp_r30.value, s32 *, 0x50) = 0;
-    M2C_FIELD(temp_r30.value, s32 *, 0x4C) = M2C_FIELD(temp_r31.value, s32 *, 0x20);
-    temp_r3 = fn_80362AA4(temp_r31.value, a2, a3);
-    if ((s32)temp_r3 == 0) return 0;
-    M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), void **, 4) = fn_8036D154;
-    M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), s32 *, 0) = temp_r30.value;
-    return 1;
-}
+void *fn_80362AA4(s32,s32,s32);
+s32 fn_80372F34(s32);
+void fn_803914A0(s32,s32);
+void fn_80392908(s32);
+s32 fn_8036D154(void*,s32);
+extern s32 lbl_805709A0;
+s32 mgr=lbl_805709A0;
+s32 handle;
+void *obj;
+s32 mode;
+if(arg0==0)return 0;
+handle=fn_80372F34(0x54);if(!handle)return 0;
+fn_8039289C(handle,0x13,(mode=0,arg1&&(mode=2),mode));
+fn_803914A0(handle,arg0);
+fn_80392908(handle);
+M2C_FIELD(mgr,s32*,0x124)=1;
+M2C_FIELD(handle,s32*,0x48)=M2C_FIELD(mgr,s32*,0x120);
+M2C_FIELD(handle,s32*,0x50)=0;
+M2C_FIELD(handle,s32*,0x4C)=M2C_FIELD(mgr,s32*,0x20);
+obj=fn_80362AA4(mgr,7,2);if((s32)obj==0)return 0;
+M2C_FIELD(M2C_FIELD(obj,void**,8),void**,4)=fn_8036D154;
+M2C_FIELD(M2C_FIELD(obj,void**,8),s32*,0)=handle;
+return 1;}
 #pragma pop
 s32 fn_8036D154(void *arg0, s32 arg1) {
     M2C_UNK fn_80362D40(s32, s32);
@@ -15881,9 +15871,7 @@ void fn_80382E20(void *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer on
-#pragma peephole on
-#pragma opt_propagation on
+#pragma scheduling 7400
 void *fn_80382E3C(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
