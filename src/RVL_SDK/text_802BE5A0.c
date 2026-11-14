@@ -1,10 +1,10 @@
 /* Functions from 0x802BE5A0 to 0x802CB6E4, split off text_802BCA50.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
-u8 lbl_804A6CA0[48];
-void *lbl_804A6CD0[4];
-u8 lbl_804A6CE0[4096];
-u8 lbl_804A7CE0[32];
-u8 lbl_804A7D00[9984];
+u8 lbl_804A6CA0[48] = { 0 };
+void *lbl_804A6CD0[4] = { 0 };
+u8 lbl_804A6CE0[4096] = { 0 };
+u8 lbl_804A7CE0[32] = { 0 };
+u8 lbl_804A7D00[9984] = { 0 };
 s32 fn_802B90A0(s32,s32,s32,s32 *);
 void fn_802B9A60(s32,s32,u32,s32,s32,s32);
 void fn_802B99E0(s32,s32,s32,s32,s32,s32,M2C_UNK);
@@ -4823,7 +4823,7 @@ M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-M2C_FIELD(arg2,u16*,0)=((u32)arg1[1]|((u32)arg1[2]<<8))&0x9F1F;
+M2C_FIELD(arg2,u16*,0)=((u32)arg1[2]<<8 | (u32)arg1[1])&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
