@@ -8242,7 +8242,7 @@ extern void *lbl_8043B948[4];
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 #pragma cplusplus on
 extern "C" s32 fn_80016F70(void *arg0) {
 #pragma cplusplus off
@@ -8256,13 +8256,13 @@ extern "C" s32 fn_80016F70(void *arg0) {
     extern void *lbl_8043B948[4];
     void **arr;
 
-    arr = &lbl_8043B948[0];
     fn_80017C04();
     fn_80017370();
     fn_8000F2F4(M2C_FIELD(arg0, s32 *, 4));
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
+    arr = &lbl_8043B948[0];
     M2C_FIELD(arr[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(arr[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(arr[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
