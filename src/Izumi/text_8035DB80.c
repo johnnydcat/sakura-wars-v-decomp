@@ -1406,6 +1406,7 @@ void fn_8035E150(void *arg0) {
     fn_8035E0C8(arg0);
 }
 
+#pragma dont_inline on
 #pragma scheduling on
 #pragma cplusplus on
 extern "C" void fn_8035E1D4(void *arg0) {
