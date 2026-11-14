@@ -1178,6 +1178,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x13b)=0;
     M2C_FIELD(arg0, u8 *, 0x555)=1;
 }
+#pragma opt_propagation reset
 void fn_8033D860(void *arg0, u32 arg1, s32 arg2) {
     u16 val;
 
