@@ -13,7 +13,6 @@ extern const InitRecord8007 lbl_803C9750;
 
 #pragma use_lmw_stmw on
 #pragma optimization_level 3
-#pragma opt_propagation off
 void fn_8007BD18(void) {
  const InitRecord8007 *src=(const InitRecord8007 *)(lbl_803E8840+0x160);
  u8 *dst=lbl_803E8840;
