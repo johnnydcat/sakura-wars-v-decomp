@@ -7558,28 +7558,48 @@ void fn_80373558(void) {
 #pragma global_optimizer on
 #pragma push
 #pragma opt_lifetimes off
-void fn_803735D4(void) {
-void fn_80354900(u64);
-s32 fn_80353460(s32);
-M2C_UNK fn_803540A0(s32);
-void fn_8037D0E8(s32,s32);
-extern u8 lbl_80510138[792];
-extern PendingEntry lbl_8050D938[0x200];
-extern void *lbl_80570A4C;
-extern s32 lbl_80570A50;
-s32 busy;
-s32 i;
-fn_803540A0((s32)lbl_80510138);
-busy=1;
-while(busy) {
-busy=0;
-for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
-fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
+static inline s32 Fn803735D4_pending(void) {
+    extern PendingEntry lbl_8050D938[0x200];
+    s32 i;
+
+    for (i = 0; i < 0x200; i++) {
+        if (lbl_8050D938[i].active) {
+            return 1;
+        }
+    }
+    return 0;
 }
-lbl_80570A50=0;
-while(!fn_80353460((s32)lbl_80510138))
-fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
-fn_8037D0E8((s32)lbl_80570A4C,0);
+
+void fn_803735D4(void) {
+    void fn_80354900(u64);
+    M2C_UNK OSResumeThread(s32);
+    s32 OSIsThreadTerminated(s32);
+    void fn_8037D0E8(s32, s32);
+    extern u8 lbl_80510138[792];
+    extern PendingEntry lbl_8050D938[0x200];
+    extern void *lbl_80570A4C;
+    extern s32 lbl_80570A50;
+    s32 busy;
+    s32 i;
+    s32 n;
+
+    OSResumeThread((s32)lbl_80510138);
+    busy = 1;
+    n = 0x200;
+    while (busy) {
+        busy = 0;
+        for (i = 0; i < n; i++) {
+            if (lbl_8050D938[i].active) {
+                busy = 1;
+                break;
+            }
+        }
+        fn_80354900((s64)100 * ((*(u32 *)0x800000F8 / 4) / 1000));
+    }
+    lbl_80570A50 = 0;
+    while (!OSIsThreadTerminated((s32)lbl_80510138))
+        fn_80354900((s64)100 * ((*(u32 *)0x800000F8 / 4) / 1000));
+    fn_8037D0E8((s32)lbl_80570A4C, 0);
 }
 #pragma pop
 
