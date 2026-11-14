@@ -1,26 +1,5 @@
 /* Functions from 0x801DB44C to 0x801DED7C, found by decomp-toolkit. */
 #include "common.h"
-#pragma push
-#pragma global_optimizer off
-#pragma opt_propagation off
-static inline void InitRangeDB44C(void *obj, s32 (*table)[8], s32 index) {
-    s32 zero, start, count;
-    s32 i;
-    s32 *entry;
-    zero=0;
-    entry=table[index];
-    count = entry[4];
-    start = entry[3];
-    M2C_FIELD(obj,s32*,0x1C) = start + count;
-    M2C_FIELD(obj,s32*,0x18) = start;
-    M2C_FIELD(obj,s32*,0x54) = (count > 0 ? 0x80000000 : 0) | entry[7];
-    M2C_FIELD(obj,f32*,0x60)=0.0f;
-    M2C_FIELD(obj,s32*,0x58)=1;
-    M2C_FIELD(obj,s32*,0x28)=zero;
-    M2C_FIELD(obj,s32*,0x5C)=zero;
-    for(i=0;i<10;++i) M2C_FIELD(obj,s32*,0x2c+i*4)=zero;
-}
-#pragma pop
 
 static inline s32 TimerCompleteC8B0(void *p) { return M2C_FIELD(p,f32*,0x3c) >= M2C_FIELD(p,f32*,0x38); }
 typedef struct EntryDBF30 { u32 id, flags; char *name; u8 data[20]; } EntryDBF30;
@@ -122,7 +101,7 @@ void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     s32 (*tbl2)[8];
     void *obj;
     s32 i;
-    s32 zero, start, count;
+    s32 zero, start;
 
     M2C_FIELD(arg0, s32 *, 0x0) = arg1;
     M2C_FIELD(arg0, s32 *, 0x4) = arg2;
@@ -135,10 +114,10 @@ void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     if (arg6 != 0) {
         zero = 0;
         tbl = (s32 (*)[8]) lbl_803C5368;
-        count=tbl[arg6][4]; start=tbl[arg6][3];
-        M2C_FIELD(arg0, s32 *, 0x1C) = start + count;
+        arg3=tbl[arg6][4]; start=tbl[arg6][3];
+        M2C_FIELD(arg0, s32 *, 0x1C) = start + arg3;
         M2C_FIELD(arg0, s32 *, 0x18) = start;
-        M2C_FIELD(arg0, s32 *, 0x54) = (count > 0 ? 0x80000000 : 0) | tbl[arg6][7];
+        M2C_FIELD(arg0, s32 *, 0x54) = (arg3 > 0 ? 0x80000000 : 0) | tbl[arg6][7];
         M2C_FIELD(arg0, f32 *, 0x60) = 0.0f;
         M2C_FIELD(arg0, s32 *, 0x58) = 1;
         M2C_FIELD(arg0, s32 *, 0x28) = zero;
