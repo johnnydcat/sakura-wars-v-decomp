@@ -3689,8 +3689,8 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-u32 type;
 s32 mode=0;
+u32 type;
 lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
 switch(type) {
 case 0: case 1:
@@ -4203,9 +4203,9 @@ void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
  for(;count>0;count--,out+=12,a+=12,b+=12) {
  f32 bx=b[4], by=b[5], bz=b[6], bw=b[7];
  f32 ax=a[4], ay=a[5], az=a[6], aw=a[7];
- f32 x=a[0]*s+b[0]*t, y=a[1]*s+b[1]*t, z=a[2]*s+b[2]*t;
- out[0]=x; out[1]=y; out[2]=z;
- if(ay*by+ax*bx+az*bz+aw*bw>lbl_80575958) {
+ f32 x=a[0]*s+b[0]*t, y=a[1]*s+b[1]*t, z=b[2]*t;
+ out[0]=x; out[1]=y; out[2]=a[2]*s+z;
+ if(ax*bx+ay*by+az*bz+aw*bw>lbl_80575958) {
  out[4]=ax*s+bx*t; out[5]=ay*s+by*t; out[6]=az*s+bz*t; out[7]=aw*s+bw*t;
  } else {
  out[4]=ax*s-bx*t; out[5]=ay*s-by*t; out[6]=az*s-bz*t; out[7]=aw*s-bw*t;
@@ -7831,7 +7831,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             y = M2C_FIELD(data,f32 *,4);
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
             p = M2C_FIELD(data,u64 **,8);
-            if (p) *p = SwapS64Local((s64)*p);
+            if (p) *p = SwapU64Local(*p);
             arg0[0] = (u32)data;
             arg0[1] = (u32)arg1;
             return 1;
@@ -16395,7 +16395,7 @@ M2C_UNK fn_803A5A88(s32 arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline on
 s32 fn_803A5C04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A5904(s32, s32, s32);
-    M2C_UNK fn_803A5A88(s32, s32, s32);
+    
 
     if (arg0 == 0 || arg1 == 0 || arg3 == 0) {
         return 0;
