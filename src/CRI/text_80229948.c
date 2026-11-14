@@ -16613,16 +16613,15 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 #pragma push
 #pragma global_optimizer off
 #pragma opt_lifetimes off
-#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_80249CF4(void) {
     extern f32 lbl_8046C500[];
-    f32 *base = lbl_8046C500;
     struct { f32 *p; } a,b,c,d,e;
     s32 i;
     struct { f32 value; } y;
     f32 v;
 
-    e.p=base+1024; d.p=base+768; c.p=base+512; b.p=base+256; a.p=base-0;
+    e.p=lbl_8046C500+1024; d.p=lbl_8046C500+768; c.p=lbl_8046C500+512; b.p=lbl_8046C500+256; a.p=lbl_8046C500;
 
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
