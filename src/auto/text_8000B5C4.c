@@ -6662,7 +6662,7 @@ for(i=0;i<8;i++) if(!self->slots[i]) { self->index=i; return; }
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 7400
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 #pragma dont_inline on
@@ -13658,6 +13658,7 @@ s32 fn_80022970(void) {
 
 #pragma push
 #pragma cplusplus off
+#pragma scheduling 7400
 Ret80022978 fn_80022978(arg0, arg1, arg2, arg3)
 void *arg0;
 void *arg1;
@@ -14078,14 +14079,13 @@ f32 fn_800233F0(s32 arg0) {
 #pragma cplusplus on
 #pragma scheduling 750
 #pragma push
-#pragma scheduling gekko
+#pragma scheduling 602
 extern "C" f32 fn_80023428(void) {
+    f32 fn_80381588(u8);
+    extern const u8 lbl_803B7918[256];
     extern u8 lbl_8056FDC0;
-    u8 i;
-
-    ++lbl_8056FDC0;
-    i = lbl_8056FDC0;
-    return fn_80023428_sin(i);
+    extern const f32 lbl_80570FDC;
+    return lbl_80570FDC * fn_80381588(lbl_803B7918[++lbl_8056FDC0]);
 }
 #pragma pop
 #pragma cplusplus reset
