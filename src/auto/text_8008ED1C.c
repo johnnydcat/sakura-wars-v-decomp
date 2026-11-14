@@ -21,8 +21,15 @@ static inline void Entry_setVec(Entry8008ED1C *e, const Vec3f *v) {
     e->v = *v;
 }
 
-static u8 lbl_803EA488[0x18] = { 1 };
-static Table8008ED1C lbl_803EA4A0 = { { { { 1 } } } };
+typedef struct {
+    u8 header[0x18];
+    Entry8008ED1C entries[7];
+    u8 pad[0x7C];
+    Vec3f src[6];
+} Obj8008ED1C;
+
+static Obj8008ED1C lbl_803EA488 = { { 1 } };
+#define lbl_803EA4A0 (*(Table8008ED1C *)&lbl_803EA488.entries[0])
 static Vec3f lbl_803EA5A8 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5B4 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5C0 = { 1.0f, 1.0f, 1.0f };
