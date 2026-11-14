@@ -280,10 +280,6 @@ void fn_8006FF74(void *arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-static inline s32 ReadBE32(u8 *p) {
-    u32 v = M2C_FIELD(p, u32 *, 0);
-    return (s32)__lwbrx(&v, 0);
-}
 extern "C" void fn_8006FFBC(void *arg0) {
     char *base = (char *)lbl_803E7C98;
     s32 sp18;
