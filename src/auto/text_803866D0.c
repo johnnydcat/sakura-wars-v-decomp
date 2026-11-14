@@ -252,7 +252,7 @@ typedef struct MeshPart89A68 { u8 pad[7]; u8 enabled; u32 unk8, unkC, count; } M
 typedef struct AttributeEmitters8038B8B4 { s32 count; void (*emit[12])(s32,s16); } AttributeEmitters8038B8B4;
 extern s32 lbl_8056FB14, lbl_8056FB60;
 typedef struct PaletteDesc98D20 { u32 type,bits,count,size; } PaletteDesc98D20;
-extern PaletteDesc98D20 lbl_803DB600[];
+extern const PaletteDesc98D20 lbl_803DB600[];
 extern const f32 lbl_80575A20,lbl_80575A24;
 static inline void ReleaseRefAEFF4(void **slot) {
  M2C_UNK fn_8037D0E8(s32,M2C_UNK);
@@ -21073,7 +21073,7 @@ return out-arg1;
 }
 
 #pragma use_lmw_stmw on
-s32 fn_803AE7C4(s32 arg0,s32 arg1,u8 *arg2) {
+s32 fn_803AE7C4(s32 input0,s32 input1,u8 *input2) {
 s32 fn_803AE4B4(void *,void *);
 s32 fn_803AEB8C(void *,s32);
 void fn_803AEBE8(void *,u8 *,u32,s32);
@@ -21087,12 +21087,14 @@ extern u8 *lbl_8056FC10;
 u8 *out;
 s32 attrlen;
 u8 *sizepos,*endpos;
+u8 *arg2; s32 arg1,arg0;
 s32 tag,attrsize,len;
 u8 *attrs;
 s32 childsize,childlen;
 u8 *tail;
 s32 totalsize,totallen,shift,id,shift2;
 u8 *node,*p;
+arg0=input0;arg1=input1;arg2=input2;
 p=M2C_FIELD(arg2,u8**,8);
 if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
 p=M2C_FIELD(arg2,u8**,8);
