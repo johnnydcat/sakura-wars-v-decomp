@@ -5,7 +5,7 @@ typedef struct InitWords801FABD8 { u32 words[3]; } InitWords801FABD8;
 typedef struct SrcTriple801FABD8 { u32 fn, arg, unk; } SrcTriple801FABD8;
 typedef struct InitRef801FABD8 { SrcTriple801FABD8 *p; } InitRef801FABD8;
 typedef struct DstTriple801FABD8 { u32 fn, arg, unk, pad[4]; } DstTriple801FABD8;
-u8 lbl_80409770[952];
+extern u8 lbl_80409770[];
 #pragma push
 #pragma cplusplus on
 class InitOwner801FABD8;
