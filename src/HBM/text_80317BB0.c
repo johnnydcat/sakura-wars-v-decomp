@@ -6,7 +6,7 @@ typedef struct HBMChannelGroup {
     u8 alarmsB[0xC0];
     void *objects[4];
 } HBMChannelGroup;
-extern u8 lbl_804E71B0[];
+extern HBMChannelGroup lbl_804E71B0;
 void fn_80317BF0(void *);
 typedef struct HBMVoiceWork {
     u8 buf[8];
