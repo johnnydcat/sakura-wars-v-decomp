@@ -10,6 +10,12 @@ struct FadeHolderAB7B0 { u8 pad0[0xE30]; FadeItemAB7B0 items[8]; };
 inline void *operator new(unsigned long, FadeHolderAB7B0 &p) { return &p; }
 #pragma cplusplus reset
 #pragma cplusplus on
+struct BxProbe { int q; };
+template <class T> struct AtProbe { static int v; };
+template <class T> int AtProbe<T>::v = 0;
+int *probeAtV = &AtProbe<BxProbe>::v;
+#pragma cplusplus reset
+#pragma cplusplus on
 namespace nw4r { namespace snd { namespace detail {
 template <class T> class SoundInstanceManager;
 class BasicSound {
