@@ -11702,7 +11702,7 @@ extern "C" s32 fn_8037D2CC(s32,s32,s32);
 extern "C" void fn_8037D0E8(s32,s32);
 #pragma cplusplus off
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma push
 #pragma dont_inline on
 s32 fn_8037B64C(void *arg0){
