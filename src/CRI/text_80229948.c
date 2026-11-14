@@ -20480,12 +20480,10 @@ u8 *g=lbl_8046E730;
 u8 *constants=lbl_803CFC88;
 void *obj;
 s32 *cfg;
-u8 *version;
 if(!arg0) {fn_8024E658((s32)lbl_803CFFB0);return;}
 obj=M2C_FIELD(g,void **,8);
 if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+4);
 memset(config,0,32);
-version=lbl_803CFC88;
 *(f32 *)config=*(f32 *)arg0;
 config[1]=1;config[2]=1;
 config[3]=M2C_FIELD(arg0,s32 *,12);
@@ -20494,7 +20492,7 @@ config[5]=M2C_FIELD(arg0,s32 *,20);
 config[6]=M2C_FIELD(arg0,s32 *,24);
 config[7]=M2C_FIELD(arg0,s32 *,28);
 cfg=config;
-M2C_FIELD(g,void **,0x3508)=version;
+M2C_FIELD(g,void **,0x3508)=lbl_803CFC88;
 fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
@@ -38532,7 +38530,7 @@ return 0;
 }
 
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 s32 fn_8027DA1C(void *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3) {
 s32 fn_80272BE8(M2C_UNK,M2C_UNK);
 u8 *p;
