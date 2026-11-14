@@ -1040,29 +1040,29 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 #pragma dont_inline off
 #pragma push
 #pragma pool_data off
-typedef struct Triple31020 { s32 a, b, c; } Triple31020;
-extern Triple31020 lbl_80425338[4];
-#pragma push
-#pragma always_inline on
-static inline void CopyTriple31020(void *dst, const Triple31020 *src) {
-    *(Triple31020 *)dst = *src;
-}
-#pragma pop
-__declspec(noinline) void fn_80331020(void *arg0, s32 arg1) {
-    Triple31020 *tbl = lbl_80425338;
+#pragma dont_inline on
+void fn_80331020(void *arg0, s32 arg1) {
+    typedef struct {
+        s32 a;
+        s32 b;
+        s32 c;
+    } Triple;
+    extern Triple lbl_80425338[4];
+    Triple *tbl;
 
+    tbl = lbl_80425338;
     switch (arg1) {
     case 0:
-        CopyTriple31020((u8 *)arg0 + 4, &tbl[0]);
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[0];
         return;
     case 1:
-        CopyTriple31020((u8 *)arg0 + 4, &tbl[1]);
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[1];
         return;
     case 2:
-        CopyTriple31020((u8 *)arg0 + 4, &tbl[2]);
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[2];
         return;
     default:
-        CopyTriple31020((u8 *)arg0 + 4, &tbl[3]);
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[3];
         return;
     }
 }
