@@ -11369,6 +11369,7 @@ one:
 }
 
 #pragma push
+#pragma global_optimizer off
 #pragma cplusplus on
 #pragma push
 extern "C" s32 fn_8037ABB4(void *arg0)
