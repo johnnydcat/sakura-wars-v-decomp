@@ -8,6 +8,9 @@ static Vec3_801DF368 lbl_80408480 = {1,1,1};
 static Vec3_801DF368 lbl_8040848C = {1,1,1};
 static Vec3_801DF368 lbl_80408498 = {1,1,1};
 extern const Vec3_801DF368 lbl_803C9750;
+static inline void CopyVec3bv_801DF368(Vec3_801DF368 *dst,Vec3_801DF368 src) {
+dst->y=src.y;dst->x=src.x;dst->z=src.z;
+}
 static inline void CopyVec3_801DF368(Vec3_801DF368 *dst,const Vec3_801DF368 *src) {
 s32 x=src->x,z=src->z,y=src->y;
 dst->y=y;dst->x=x;dst->z=z;
