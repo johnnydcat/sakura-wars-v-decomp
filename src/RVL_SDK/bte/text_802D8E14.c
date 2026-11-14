@@ -1537,7 +1537,7 @@ void fn_802DA750(void) {
   fn_802DA5B0(M2C_FIELD(lbl_804D8AF8,s32*,4)+2);
   return;
  }
- M2C_FIELD((unsigned short)lbl_804D8AF8,s32*,8)=0;
+ M2C_FIELD(lbl_804D8AF8,s32*,8)=0;
  p=fn_802D5A20(0x110);
  if(p) {
   *p=0x207;
