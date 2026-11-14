@@ -175,6 +175,18 @@ static inline void HBMVolume22680(void *self,const f32 *pool) {
   fn_80319D80(M2C_FIELD(p,void**,0x2AC),1);
  }
 }
+static inline void HBMSetVolumeAllPoolBias(void *arg0, const f32 *pool) {
+ s32 i;
+ u8 *p = (u8*)arg0;
+ const f64 *bias = (const f64*)((const u8*)pool+0x310);
+ for (i = 0; i < 4; i++, p += 4) {
+     union { f64 d; struct { u32 hi, lo; } w; } convert;
+     convert.w.hi = 0x43300000;
+     convert.w.lo = (u32)M2C_FIELD(arg0,s32*,0x84) ^ 0x80000000;
+     ((void (*)(void *, f32))fn_80319D70)(M2C_FIELD(p,void**,0x2AC), (f32)(convert.d - *bias) / pool[0x30C/4]);
+     ((void (*)(void *, s32))fn_80319D80)(M2C_FIELD(p,void**,0x2AC), 1);
+ }
+}
 static inline void HBMSetVolumeAllPool(void *arg0, const f32 *pool) {
  s32 i;
  u8 *p = (u8*)arg0;
@@ -4132,8 +4144,8 @@ void fn_8031F890(void *arg0, void *arg1) {
     s32 fn_802C2DB0(s32, void *);
     f32 fn_8032F2C0(f32, f32);
     void fn_80326C40(void *, void *);
-    void OSSetAlarmUserData(void *, s32);
-    M2C_UNK OSCancelAlarm(void *);
+    void fn_8034B4F0(void *, s32);
+    M2C_UNK fn_8034B0C0(void *);
     void fn_803201F0(void *, s32);
     void OSSetAlarm(void *, s64, void (*)(void *, void *));
     s32 i, k, n, r;
@@ -4270,11 +4282,11 @@ void fn_8031F890(void *arg0, void *arg1) {
                 if (r == 0) fn_8031B010(i + 0x11);
                 fn_80319D50(M2C_FIELD(obj, void **, 0x2AC));
                 fn_8031A0F0(M2C_FIELD(obj, void **, 0x2AC));
-                OSSetAlarmUserData(alarmA, (s32) M2C_FIELD(obj, void **, 0x2AC));
-                OSCancelAlarm(alarmA);
+                fn_8034B4F0(alarmA, (s32) M2C_FIELD(obj, void **, 0x2AC));
+                fn_8034B0C0(alarmA);
                 OSSetAlarm(alarmA, (*(u32 *) 0x800000F8 / 4 / 1000) * 300, (void (*)(void *, void *)) fn_8031F750);
-                OSSetAlarmUserData(alarmB, hi | (i + 2));
-                OSCancelAlarm(alarmB);
+                fn_8034B4F0(alarmB, hi | (i + 2));
+                fn_8034B0C0(alarmB);
                 OSSetAlarm(alarmB, (*(u32 *) 0x800000F8 / 4 / 1000) * 400, (void (*)(void *, void *)) fn_8031F660);
             }
             state = (s8) M2C_FIELD(M2C_FIELD(entry, u8 **, 0), u8 *, 0x5D);
