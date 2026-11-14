@@ -2021,12 +2021,11 @@ s32 fn_8031A250(s32 *arg0) {
 }
 
 void fn_8031A280(s32 *arg0) {
-    extern u8 lbl_804E71B0[];
     s32 chan;
 
     chan = *arg0;
     if (chan < 4) {
-        lbl_804E71B0[chan] = 0;
+        ((u8 *) &lbl_804E71B0)[chan] = 0;
     }
 }
 
