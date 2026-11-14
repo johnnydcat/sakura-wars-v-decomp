@@ -29,20 +29,7 @@ static Vec3f lbl_803EA5CC = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5D8 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
 
-#pragma scheduling 601
 #pragma use_lmw_stmw on
-#pragma scheduling 750
-#pragma peephole off
-#pragma use_lmw_stmw on
-#pragma scheduling 750
-#pragma peephole on
-#pragma use_lmw_stmw on
-#pragma scheduling 750
-#pragma peephole on
-#pragma global_optimizer off
-#pragma use_lmw_stmw on
-#pragma scheduling 750
-#pragma peephole on
 void fn_8008ED1C(void) {
 extern const Vec3f lbl_803C9750;
 Table8008ED1C *table=&lbl_803EA4A0;
