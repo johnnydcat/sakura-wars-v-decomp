@@ -1446,9 +1446,14 @@ void fn_80313320(void) {
     if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
-    for (i = 0; i < 8; i++) {
-        *(volatile s32 *)0xCC008000 = 0;
-    }
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
 
     fn_802D5380();
     lbl_80570610 = 0;
