@@ -6815,7 +6815,7 @@ s32 fn_80393630(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e) {
 
 void fn_80393700(s32 arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4) {
     M2C_UNK fn_80393630(s32, f32, f32, f32, f32, f32);
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    M2C_UNK fn_8039E5C8();
     f32 vec[3];
 
     vec[0] = farg0;
