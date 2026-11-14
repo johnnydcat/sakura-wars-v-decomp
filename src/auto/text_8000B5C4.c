@@ -7969,6 +7969,7 @@ s32 fn_800169EC(void *arg0) {
 }
 
 #pragma opt_store_scheduling off
+#pragma ANSI_alias on
 #pragma cplusplus on
 extern "C" void fn_80016A00(void *arg0) {
     extern void *lbl_8043B948[4];
@@ -13669,8 +13670,8 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     extern f32 lbl_80570FC8;
-    void *p;
     f32 f;
+    void *p;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
@@ -14086,10 +14087,12 @@ extern "C" f32 fn_80023428(void) {
     extern const u8 lbl_803B7918[256];
     extern u8 lbl_8056FDC0;
     extern const f32 lbl_80570FDC;
-    u8 i;
-    i = lbl_8056FDC0 + 1;
-    lbl_8056FDC0 = i;
-    return lbl_80570FDC * fn_80381588(lbl_803B7918[i]);
+    const u8 *table;
+    u32 index;
+    table = lbl_803B7918;
+    index = (u8)(lbl_8056FDC0 + 1);
+    lbl_8056FDC0 = (u8)index;
+    return lbl_80570FDC * fn_80381588(table[index]);
 }
 #pragma pop
 #pragma cplusplus reset
@@ -19711,7 +19714,7 @@ static inline void fn_80031924_Apply(void *p, void *obj, f32 s) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_lifetimes off
 extern "C" void fn_80031924(void *arg0) {
 s32 fn_80381544(f32);
 f32 fn_80022DB8(void *,u32);
