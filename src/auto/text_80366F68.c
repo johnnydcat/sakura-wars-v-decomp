@@ -13321,7 +13321,7 @@ void fn_8037E42C(void *arg0) {
 }
 
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     typedef struct Key58 {
         f32 f0;
@@ -13331,6 +13331,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
+    s32 ofs;
     Key58 *src;
     Key58 *dst;
     u32 i;
@@ -13344,8 +13345,8 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     src = (Key58 *)arg1;
-    for (i = 0; i != (u32)arg2; i++, src++) {
-        dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
+    for (i = 0, ofs = 0; i != (u32)arg2; i++, ofs += 0x58, src++) {
+        dst = (Key58 *)((u8 *)M2C_FIELD(arg0, Key58 **, 0x14) + ofs);
         dst->f0 = src->f0;
         dst->i[0] = src->i[0];
         dst->i[1] = src->i[1];
