@@ -11500,7 +11500,6 @@ extern "C" s32 fn_8037ABB4(void *arg0)
 }
 #pragma pop
 #pragma push
-#pragma global_optimizer on
 extern "C" s32 fn_8037AE48(void *arg0) {
 extern Cmd12 lbl_80439428[]; extern u8 lbl_803DA160[];
 M2C_UNK fn_80379EB8(void *,...);
