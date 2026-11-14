@@ -7549,7 +7549,6 @@ void fn_80373558(void) {
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
-#pragma opt_loop_invariants on
 void fn_803735D4(void) {
 void fn_80354900(u64);
 s32 OSIsThreadTerminated(s32);
@@ -7559,14 +7558,13 @@ extern u8 lbl_80510138[792];
 extern PendingEntry lbl_8050D938[0x200];
 extern void *lbl_80570A4C;
 extern s32 lbl_80570A50;
-s32 n = 512;
 s32 busy;
 s32 i;
 OSResumeThread((s32)lbl_80510138);
 busy=1;
 while(busy) {
 busy=0;
-for(i=0;i<n;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
+for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
 fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 }
 lbl_80570A50=0;
