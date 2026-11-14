@@ -3337,7 +3337,6 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
-#pragma opt_propagation reset
 
 #pragma cplusplus on
 #pragma opt_lifetimes off
@@ -3670,7 +3669,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   fn_803519D0(fn_802A7B20()+0x354);
   busy=0;
   i=0;
-  empty=(void*)(u32)busy;
+  empty=(void*)busy;
   offset=0;
   for(; i<16; i++, offset+=4) {
    slot=(void *)((u32)arg0+offset);
