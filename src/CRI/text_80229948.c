@@ -16194,7 +16194,7 @@ s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
 static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
     OSCreateThread(th, fn, 0, stack + size, size, prio, 1);
 }
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_8024935C(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
@@ -37904,9 +37904,9 @@ s32 fn_80279A5C(void *arg0,void *arg1,s32 *arg2) {
 void fn_80279B8C(void) {
     M2C_UNK memset();
 
-    memset(s_savedInfo, 0, 0x24);
-    memset(s_saved28, 0, 8);
-    memset(s_saved30, 0, 0x40);
+    memset((void *) s_savedInfo, 0, 0x24);
+    memset((void *) s_saved28, 0, 8);
+    memset((void *) s_saved30, 0, 0x40);
 }
 
 #pragma push
