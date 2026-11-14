@@ -1,7 +1,7 @@
 /* Functions from 0x802BE5A0 to 0x802CB6E4, split off text_802BCA50.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 u8 lbl_804A6CA0[48];
-void *lbl_804A6CD0[4];
+void *lbl_804A6CD0[4]={0};
 u8 lbl_804A6CE0[4096];
 u8 lbl_804A7CE0[32];
 u8 lbl_804A7D00[9984];
@@ -2075,7 +2075,7 @@ if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
 
 #pragma opt_lifetimes off
 s32 fn_802BFF50(void *state,void *current,void *previous){
-s32 x,y,z,ax,f;
+s32 x,z,y,ax,f;
 s32 leftScale,rightScale,triggerScale;
 u32 changed=0;
 if(M2C_FIELD(state,u32*,0x8b8)!=14 &&
