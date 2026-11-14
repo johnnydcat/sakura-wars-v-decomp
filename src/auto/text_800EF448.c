@@ -17670,6 +17670,7 @@ void fn_8010C698(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma push
+#pragma opt_propagation off
 void fn_8010C708(void *arg0) {
     s32 fn_801CC49C(void *, void *);
     void fn_801C16CC(void *, s32);
