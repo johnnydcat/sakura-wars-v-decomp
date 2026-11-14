@@ -1738,8 +1738,7 @@ void *fn_800F0C64(void *arg0) {
 
 #pragma push
 #pragma cats on
-#pragma cplusplus on
-extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
+void fn_800F0CA8(void *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
     extern M2C_UNK lbl_8056FFBC;
@@ -17680,12 +17679,13 @@ void fn_8010C708(void *arg0) {
     void fn_8010C890(void *);
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572780, lbl_80572784;
+    struct Blk { void *v; };
     struct {
         void *items[8];
         s32 spec[8];
     } buf;
     f32 f31, f30, x, z, y, f3, xs;
-    u32 cursor;
+    struct Blk *cursor;
     u8 *obj2;
     u8 *obj1;
     u32 count;
@@ -17707,8 +17707,8 @@ void fn_8010C708(void *arg0) {
     count = fn_801CC49C(buf.items, buf.spec);
     f30 = lbl_80572780;
     f31 = lbl_80572784;
-    for (i = 0, cursor = (u32)buf.items; i < count; cursor += 4, i++) {
-        p = *(void **)cursor;
+    for (i = 0, cursor = (struct Blk *)buf.items; i < count; cursor++, i++) {
+        p = cursor->v;
         state = M2C_FIELD(p, s32 *, 0x454);
         switch (state) { case 0: t=1; break; case 1: t=2; break; default: continue; }
         obj1 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + state * 0x17C;
