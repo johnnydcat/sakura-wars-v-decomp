@@ -5,13 +5,10 @@ typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
 static char s_message_804EDC40[0x100];
 static char s_rBuf_804EDD40[0x100];
 static char s_wBuf_804EDE40[0x100];
-#pragma push
-#pragma pool_data on
 u8 lbl_804E8200[0x15E0];
 u8 lbl_804E97E0[0x30];
 f64 lbl_804E9810[4];
 f64 lbl_804E9830[4];
-#pragma pop
 #pragma push
 #pragma pool_data on
 static M2C_UNK Control_804EF140[100] = {0};
