@@ -7849,9 +7849,9 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
             p = M2C_FIELD(data,u64 **,8);
             if (p) {
-                union { u32 w[2]; u64 q; } value;
-                value.q = *(volatile u64 *)p;
-                *p = SwapU64Local(value.q);
+                union { u64 q; u32 w[2]; } value;
+                value.q = *p;
+                *p = SwapU64LocalA(value.q);
             }
             arg0[0] = (u32)data;
             arg0[1] = (u32)arg1;
