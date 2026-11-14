@@ -80,7 +80,7 @@ s32 fn_800194D0(void);
 s32 fn_800194F4(void);
 s32 fn_800116AC(void);
 s32 fn_8000D760(s32);
-M2C_UNK fn_802A4D90(s32);
+M2C_UNK Update__Q34nw4r3snd18SoundArchivePlayerFv(s32);
 u8 fn_802158B4(f32);
 void *fn_80376110();
 void fn_8037638C(void);
@@ -961,10 +961,10 @@ static inline void Apply_800222C8(void *self, s32 slot) {
 }
 
 static inline void Release_800140C0(void *p) {
-    M2C_UNK fn_80298C10(void *, s32);
+    M2C_UNK Stop__Q44nw4r3snd6detail10BasicSoundFi(void *, s32);
 
     if (p != NULL) {
-        fn_80298C10(p, 1);
+        Stop__Q44nw4r3snd6detail10BasicSoundFi(p, 1);
     }
 }
 
@@ -5421,7 +5421,7 @@ s32 fn_80012208(void *arg0, s32 arg1) {
  u32 fn_800145BC(char *);
  void fn_800124F4(s32 *); s32 fn_80012500(s32,s32);
  M2C_UNK fn_800177E8(void *);
- void fn_8029B7C0(void *); void fn_802A41D0(void *); void fn_802A6B50(void *);
+ void fn_8029B7C0(void *); void __ct__Q34nw4r3snd18SoundArchivePlayerFv(void *); void fn_802A6B50(void *);
  void fn_80215630(void *,void *,void *,s32,s32);
  void fn_802D3590(s32); void fn_8035A4C0(void); void fn_80342A30(void);
  void fn_8035C5D0(void *); void fn_802A7840(s32,s32);
@@ -5433,7 +5433,7 @@ s32 fn_80012208(void *arg0, s32 arg1) {
  u8 *buf2; f32 zero;
  fn_800177E8(arg0);
  M2C_FIELD(arg0,void**,0x10)=lbl_803DFC78;
- fn_8029B7C0((u8*)arg0+0x154); fn_802A41D0((u8*)arg0+0x2E0); fn_802A6B50((u8*)arg0+0x3CC);
+ fn_8029B7C0((u8*)arg0+0x154); __ct__Q34nw4r3snd18SoundArchivePlayerFv((u8*)arg0+0x2E0); fn_802A6B50((u8*)arg0+0x3CC);
  fn_80215630((u8*)arg0+0x418,fn_800124F4,fn_80012500,4,8);
  M2C_FIELD(arg0,s32*,0x34)=0;
  M2C_FIELD(arg0,s32*,0x38)=0;
@@ -5519,7 +5519,7 @@ s32 fn_80012500(s32 arg0, s32 arg1) {
 void *fn_80012554(void *arg0, s32 arg1) {
  M2C_UNK fn_80215728(void *, void *, s32, s32);
  M2C_UNK fn_802A6BA0(void *, s32);
- M2C_UNK fn_802A44F0(void *, s32);
+ M2C_UNK __dt__Q34nw4r3snd18SoundArchivePlayerFv(void *, s32);
  M2C_UNK fn_8029B810(void *, s32);
  if (arg0) {
  M2C_FIELD(arg0, void **, 0x10) = lbl_803DFC78;
@@ -5534,7 +5534,7 @@ void *fn_80012554(void *arg0, s32 arg1) {
  M2C_FIELD(arg0,s32 *,0x128)=0;
  fn_80215728((u8 *)arg0+0x418,fn_80012500,4,8);
  fn_802A6BA0((u8 *)arg0+0x3CC,-1);
- fn_802A44F0((u8 *)arg0+0x2E0,-1);
+ __dt__Q34nw4r3snd18SoundArchivePlayerFv((u8 *)arg0+0x2E0,-1);
  fn_8029B810((u8 *)arg0+0x154,-1);
  fn_80017824(arg0,0);
  if(arg1>0) fn_80017884(arg0);
@@ -5582,7 +5582,7 @@ void fn_80012738(void *arg0) {
 
     M2C_FIELD(arg0, s32 *, 0x38) = 1;
     fn_80012D2C(arg0);
-    fn_802A4D90((s32)((u8 *)arg0 + 0x2E0));
+    Update__Q34nw4r3snd18SoundArchivePlayerFv((s32)((u8 *)arg0 + 0x2E0));
     if (M2C_FIELD(arg0, s32 *, 0x48) == 0 && M2C_FIELD(arg0, s32 *, 0x50) != 0) {
         switch (M2C_FIELD(arg0, u32 *, 0x64)) {
         case 0:
@@ -6511,13 +6511,13 @@ M2C_UNK fn_80013ECC(s32 arg0, f32 farg0) {
 }
 
 s32 fn_80013F1C(s32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_802A6530(s32, s32, s32, s32);
-    s32 fn_802A66A0(s32);
+    s32 LoadGroup__Q34nw4r3snd18SoundArchivePlayerFUlPQ34nw4r3snd22SoundMemoryAllocatableUl(s32, s32, s32, s32);
+    s32 IsLoadedGroup__Q34nw4r3snd18SoundArchivePlayerCFUl(s32);
     s32 var_r31;
 
     var_r31 = 1;
-    if (fn_802A66A0(arg0 + 0x2E0) == 0) {
-        var_r31 = fn_802A6530(arg0 + 0x2E0, arg1, arg0 + 0x3CC, arg2);
+    if (IsLoadedGroup__Q34nw4r3snd18SoundArchivePlayerCFUl(arg0 + 0x2E0) == 0) {
+        var_r31 = LoadGroup__Q34nw4r3snd18SoundArchivePlayerFUlPQ34nw4r3snd22SoundMemoryAllocatableUl(arg0 + 0x2E0, arg1, arg0 + 0x3CC, arg2);
     }
     return var_r31;
 }
@@ -6545,13 +6545,13 @@ return result==0;
 }
 
 void fn_800140C0(s32 arg0, s32 arg1) {
- M2C_UNK fn_80298C10(void *,s32);
- if(arg1) { void *p=*(void **)arg1; if(p) { if(p) fn_80298C10(p,1); } }
+ M2C_UNK Stop__Q44nw4r3snd6detail10BasicSoundFi(void *,s32);
+ if(arg1) { void *p=*(void **)arg1; if(p) { if(p) Stop__Q44nw4r3snd6detail10BasicSoundFi(p,1); } }
 }
 
 M2C_UNK fn_800140E4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80298E00(void *, s32, s32);
-    M2C_UNK fn_802A4D90(s32);
+    M2C_UNK Pause__Q44nw4r3snd6detail10BasicSoundFbi(void *, s32, s32);
+    M2C_UNK Update__Q34nw4r3snd18SoundArchivePlayerFv(s32);
     s32 p;
     s32 flag;
     s32 i;
@@ -6566,20 +6566,20 @@ M2C_UNK fn_800140E4(s32 arg0, s32 arg1) {
             q = *(void **) q;
             if (q != NULL) {
                 if (q != NULL) {
-                    fn_80298E00(q, flag, 1);
+                    Pause__Q44nw4r3snd6detail10BasicSoundFbi(q, flag, 1);
                 }
             }
         }
         q = M2C_FIELD(p, void **, 0x418);
         if (q != NULL) {
             if (q != NULL) {
-                fn_80298E00(q, flag, 1);
+                Pause__Q44nw4r3snd6detail10BasicSoundFbi(q, flag, 1);
             }
         }
         i++;
         p += 4;
     } while (i < 8);
-    fn_802A4D90(arg0 + 0x2E0);
+    Update__Q34nw4r3snd18SoundArchivePlayerFv(arg0 + 0x2E0);
 }
 
 s32 fn_80014194(s32 arg0, s32 arg1) {
@@ -6587,18 +6587,18 @@ s32 fn_80014194(s32 arg0, s32 arg1) {
 }
 
 void fn_800141A4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80299CA0(void *, s32);
+    M2C_UNK SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(void *, s32);
 
     if ((void **) arg1 != NULL && *(void **) arg1 != NULL) {
-        fn_80299CA0(*(void **) arg1, 0);
+        SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(*(void **) arg1, 0);
     }
 }
 
 void fn_800141C4(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80299CA0(void *, s32);
+    M2C_UNK SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(void *, s32);
 
     if ((void **) arg1 != NULL && *(void **) arg1 != NULL) {
-        fn_80299CA0(*(void **) arg1, arg2);
+        SetVolume__Q44nw4r3snd6detail10BasicSoundFfi(*(void **) arg1, arg2);
     }
 }
 
@@ -6678,9 +6678,9 @@ extern "C" void fn_80014458(const void *arg0) {
     s32 fn_8029B8A0(void *, const char *);
     s32 fn_8029BB70(void *, void *, u32);
     s32 fn_802A25B0(void *);
-    s32 fn_802A45B0(void *, void *, s32, s32, s32, u32);
-    s32 fn_802A46C0(void *, void *);
-    s32 fn_802A4810(void *, void *);
+    s32 Setup__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchivePvUlPvUl(void *, void *, s32, s32, s32, u32);
+    s32 GetRequiredMemSize__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchive(void *, void *);
+    s32 GetRequiredStrmBufferSize__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchive(void *, void *);
     s32 fn_802A6C10(void *, s32, s32);
     s32 fn_8000F60C(u32);
     s32 fn_8000F660(u32);
@@ -6701,12 +6701,12 @@ extern "C" void fn_80014458(const void *arg0) {
         y = fn_8000D7B8(t1);
         M2C_FIELD(arg0, s32 *, 0x44C) = y;
         fn_8029BB70((u8 *) arg0 + 0x154, (void *) y, t1);
-        t1 = fn_802A46C0((u8 *) arg0 + 0x2E0, (u8 *) arg0 + 0x154);
-        t2 = fn_802A4810((u8 *) arg0 + 0x2E0, (u8 *) arg0 + 0x154);
+        t1 = GetRequiredMemSize__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchive((u8 *) arg0 + 0x2E0, (u8 *) arg0 + 0x154);
+        t2 = GetRequiredStrmBufferSize__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchive((u8 *) arg0 + 0x2E0, (u8 *) arg0 + 0x154);
         M2C_FIELD(arg0, s32 *, 0x440) = fn_8000D7B8(t1);
         s = fn_8000D7B8(t2);
         M2C_FIELD(arg0, s32 *, 0x444) = s;
-        fn_802A45B0((u8 *) arg0 + 0x2E0, (u8 *) arg0 + 0x154, M2C_FIELD(arg0, s32 *, 0x440), t1, s, t2);
+        Setup__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchivePvUlPvUl((u8 *) arg0 + 0x2E0, (u8 *) arg0 + 0x154, M2C_FIELD(arg0, s32 *, 0x440), t1, s, t2);
         if (fn_802A25B0((u8 *) arg0 + 0x154) == 0) {
             OSPanic(lbl_803B6F6C + 0x91, 0xEB0, lbl_803B6F6C + 0xD3);
         }

@@ -577,8 +577,20 @@ auto/text_802948E0.c:
 	.text       start:0x802948E0 end:0x80294920
 	.ctors      start:0x803B31A4 end:0x803B31A8
 
-auto/text_80294920.c:
-	.text       start:0x80294920 end:0x80299FC0
+nw4r/snd/snd_AxVoice.cpp:
+	.text       start:0x80294920 end:0x80297694
+
+nw4r/snd/snd_AxVoiceManager.cpp:
+	.text       start:0x802976A0 end:0x80297E28 align:16
+
+auto/text_80297E30.c:
+	.text       start:0x80297E30 end:0x802989B0 align:16
+
+nw4r/snd/snd_BasicSound.cpp:
+	.text       start:0x802989B0 end:0x80299EB4
+
+auto/text_80299EC0.c:
+	.text       start:0x80299EC0 end:0x80299FC0 align:16
 
 auto/text_80299FC0.c:
 	.text       start:0x80299FC0 end:0x80299FCC
@@ -592,28 +604,85 @@ auto/text_802A1080.c:
 	.ctors      start:0x803B31AC end:0x803B31B0
 
 auto/text_802A108C.c:
-	.text       start:0x802A1090 end:0x802A7AD0 align:16
+	.text       start:0x802A1090 end:0x802A10C8 align:16
+
+nw4r/snd/snd_SeqTrack.cpp:
+	.text       start:0x802A10D0 end:0x802A2528 align:16
+
+auto/text_802A2530.c:
+	.text       start:0x802A2530 end:0x802A41C4 align:16
+
+nw4r/snd/snd_SoundArchivePlayer_802A41D0.cpp:
+	.text       start:0x802A41D0 end:0x802A4370 align:16
+
+auto/text_802A4370.c:
+	.text       start:0x802A4370 end:0x802A44E8
+
+nw4r/snd/snd_SoundArchivePlayer.cpp:
+	.text       start:0x802A44F0 end:0x802A6A7C align:16
+
+auto/text_802A6A80.c:
+	.text       start:0x802A6A80 end:0x802A7AD0 align:16
 
 auto/text_802A7AD0.c:
 	.text       start:0x802A7AD0 end:0x802A7B18
 	.ctors      start:0x803B31B0 end:0x803B31B4
 
-auto/text_802A7B18.c:
-	.text       start:0x802A7B20 end:0x802ABE50 align:16
+nw4r/snd/snd_SoundThread.cpp:
+	.text       start:0x802A7B20 end:0x802A8120 align:16
+
+nw4r/snd/snd_StrmChannel.cpp:
+	.text       start:0x802A8120 end:0x802A8308
+
+auto/text_802A8310.c:
+	.text       start:0x802A8310 end:0x802A8C94 align:16
+
+nw4r/snd/snd_StrmPlayer.cpp:
+	.text       start:0x802A8CA0 end:0x802AB768 align:16
+
+auto/text_802AB770.c:
+	.text       start:0x802AB770 end:0x802AB864 align:16
+
+nw4r/snd/snd_StrmSound.cpp:
+	.text       start:0x802AB870 end:0x802ABE50 align:16
 
 auto/text_802ABE50.c:
 	.text       start:0x802ABE50 end:0x802ABE5C
 	.ctors      start:0x803B31B4 end:0x803B31B8
 
 auto/text_802ABE5C.c:
-	.text       start:0x802ABE60 end:0x802B02D0 align:16
+	.text       start:0x802ABE60 end:0x802AC768 align:16
+
+nw4r/snd/snd_Voice_802AC770.cpp:
+	.text       start:0x802AC770 end:0x802AD27C align:16
+
+auto/text_802AD280.c:
+	.text       start:0x802AD280 end:0x802AD480 align:16
+
+nw4r/snd/snd_Voice.cpp:
+	.text       start:0x802AD480 end:0x802AEFF4
+
+auto/text_802AF000.c:
+	.text       start:0x802AF000 end:0x802B02D0 align:16
 
 auto/text_802B02D0.c:
 	.text       start:0x802B02D0 end:0x802B02DC
 	.ctors      start:0x803B31B8 end:0x803B31BC
 
 auto/text_802B02DC.c:
-	.text       start:0x802B02E0 end:0x802B2310 align:16
+	.text       start:0x802B02E0 end:0x802B06E4 align:16
+
+nw4r/snd/snd_WsdPlayer.cpp:
+	.text       start:0x802B06F0 end:0x802B1704 align:16
+
+auto/text_802B1710.c:
+	.text       start:0x802B1710 end:0x802B1768 align:16
+
+nw4r/snd/snd_adpcm.cpp:
+	.text       start:0x802B1770 end:0x802B17FC align:16
+
+auto/text_802B1800.c:
+	.text       start:0x802B1800 end:0x802B2310 align:16
 
 auto/text_802B2310.c:
 	.text       start:0x802B2310 end:0x802B231C
@@ -626,7 +695,7 @@ auto/text_802B2420.c:
 	.text       start:0x802B2420 end:0x802B242C
 	.ctors      start:0x803B31C0 end:0x803B31C4
 
-auto/text_802B242C.c:
+nw4r/ut/ut_DvdFileStream.cpp:
 	.text       start:0x802B2430 end:0x802B2A60 align:16
 
 auto/text_802B2A60.c:
@@ -640,8 +709,11 @@ auto/text_802B2E50.c:
 	.text       start:0x802B2E50 end:0x802B2E5C
 	.ctors      start:0x803B31C8 end:0x803B31CC
 
-auto/text_802B2E5C.c:
-	.text       start:0x802B2E60 end:0x802B89E0 align:16
+nw4r/ut/ut_CharWriter.cpp:
+	.text       start:0x802B2E60 end:0x802B36EC align:16
+
+auto/text_802B36F0.c:
+	.text       start:0x802B36F0 end:0x802B89E0 align:16
 
 auto/text_802B89E0.c:
 	.text       start:0x802B89E0 end:0x802B8A64

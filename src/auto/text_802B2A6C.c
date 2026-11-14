@@ -6,7 +6,7 @@ void *fn_802B2A70(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     void OSInitThreadQueue(void *);
-    M2C_UNK fn_802B2490();
+    M2C_UNK __ct__Q34nw4r2ut13DvdFileStreamFl();
     M2C_UNK OSInitMutex();
     extern M2C_UNK lbl_80416020[26];
     extern M2C_UNK lbl_804A65A8[6];
@@ -14,7 +14,7 @@ void *fn_802B2A70(void *arg0) {
     extern u8 lbl_80570210;
     s32 temp_r31;
 
-    fn_802B2490();
+    __ct__Q34nw4r2ut13DvdFileStreamFl();
     M2C_FIELD(arg0, void **, 0) = lbl_80416020;
     M2C_FIELD(arg0, s8 *, 0x6F) = 0;
     temp_r31 = OSDisableInterrupts();
@@ -31,7 +31,7 @@ void *fn_802B2B00(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     void OSInitThreadQueue(void *);
-    M2C_UNK fn_802B2550();
+    M2C_UNK __ct__Q34nw4r2ut13DvdFileStreamFPC11DVDFileInfob();
     M2C_UNK OSInitMutex();
     extern M2C_UNK lbl_80416020[26];
     extern M2C_UNK lbl_804A65A8[6];
@@ -39,7 +39,7 @@ void *fn_802B2B00(void *arg0) {
     extern u8 lbl_80570210;
     s32 temp_r31;
 
-    fn_802B2550();
+    __ct__Q34nw4r2ut13DvdFileStreamFPC11DVDFileInfob();
     M2C_FIELD(arg0, void **, 0) = lbl_80416020;
     M2C_FIELD(arg0, s8 *, 0x6F) = 0;
     temp_r31 = OSDisableInterrupts();
@@ -53,11 +53,11 @@ void *fn_802B2B00(void *arg0) {
 }
 
 void *fn_802B2B90(void *arg0, s32 arg1) {
-    M2C_UNK fn_802B2680(void *, s32);
+    M2C_UNK __dt__Q34nw4r2ut13DvdFileStreamFv(void *, s32);
     M2C_UNK fn_8000D810(void *);
 
     if (arg0 != NULL) {
-        fn_802B2680(arg0, 0);
+        __dt__Q34nw4r2ut13DvdFileStreamFv(arg0, 0);
         if (arg1 > 0) {
             fn_8000D810(arg0);
         }
@@ -68,8 +68,8 @@ void *fn_802B2B90(void *arg0, s32 arg1) {
 #pragma push
 #pragma peephole off
 void fn_802B2BF0(void *arg0) {
-    M2C_UNK fn_802B2700();
-    fn_802B2700();
+    M2C_UNK Close__Q34nw4r2ut13DvdFileStreamFv();
+    Close__Q34nw4r2ut13DvdFileStreamFv();
     M2C_FIELD(arg0, s8 *, 0x6F) = 0;
 }
 #pragma pop
@@ -80,7 +80,7 @@ s32 fn_802B2C30(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK OSUnlockMutex(M2C_UNK *);
     s32 OSTryLockMutex(M2C_UNK *);
     M2C_UNK OSWakeupThread(M2C_UNK *);
-    M2C_UNK fn_802B2750(void *, s32, s32);
+    M2C_UNK Read__Q34nw4r2ut13DvdFileStreamFPvUl(void *, s32, s32);
     extern M2C_UNK lbl_804A65A8[6];
     extern M2C_UNK lbl_80570208;
     s32 ret = 0;
@@ -101,7 +101,7 @@ check:
     if (ret == 0) {
         return -3;
     }
-    ret = fn_802B2750(arg0, arg1, arg2);
+    ret = Read__Q34nw4r2ut13DvdFileStreamFPvUl(arg0, arg1, arg2);
     rc = OSDisableInterrupts();
     OSUnlockMutex(lbl_804A65A8);
     OSWakeupThread(&lbl_80570208);
@@ -115,7 +115,7 @@ s32 fn_802B2D10(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK OSUnlockMutex(M2C_UNK *);
     s32 OSTryLockMutex(M2C_UNK *);
     M2C_UNK OSWakeupThread(M2C_UNK *);
-    M2C_UNK fn_802B28E0(void *, s32, s32);
+    M2C_UNK Peek__Q34nw4r2ut13DvdFileStreamFPvUl(void *, s32, s32);
     extern M2C_UNK lbl_804A65A8[6];
     extern M2C_UNK lbl_80570208;
     s32 ret = 0;
@@ -136,7 +136,7 @@ check:
     if (ret == 0) {
         return -3;
     }
-    ret = fn_802B28E0(arg0, arg1, arg2);
+    ret = Peek__Q34nw4r2ut13DvdFileStreamFPvUl(arg0, arg1, arg2);
     rc = OSDisableInterrupts();
     OSUnlockMutex(lbl_804A65A8);
     OSWakeupThread(&lbl_80570208);
@@ -147,7 +147,7 @@ check:
 void fn_802B2DF0(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_802B29B0(void *);
+    M2C_UNK Cancel__Q34nw4r2ut13DvdFileStreamFv(void *);
     M2C_UNK OSWakeupThread(M2C_UNK *);
     extern M2C_UNK lbl_80570208;
     s32 temp_r3;
@@ -156,6 +156,6 @@ void fn_802B2DF0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x6F) = 1;
     OSWakeupThread(&lbl_80570208);
     OSRestoreInterrupts(temp_r3);
-    fn_802B29B0(arg0);
+    Cancel__Q34nw4r2ut13DvdFileStreamFv(arg0);
 }
 

@@ -14974,7 +14974,7 @@ s32 fn_801A0C20(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,f32 farg0) {
  void fn_801A1230(s32,u32);
  s32 fn_80011F5C(s32,s32,s32);
  M2C_UNK fn_80011F78(s32);
- M2C_UNK fn_80298E00(s32,s32,s32);
+ M2C_UNK Pause__Q44nw4r3snd6detail10BasicSoundFbi(s32,s32,s32);
  M2C_UNK fn_802A6B00(void *);
  extern f32 lbl_8057354C,lbl_80573554;
  extern s32 lbl_8056F520;
@@ -14995,7 +14995,7 @@ s32 fn_801A0C20(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,f32 farg0) {
  entry=arg0+result*0x18;
  if(!fn_80011F5C(entry+0x58,M2C_FIELD(entry,s32*,0x5C),M2C_FIELD(entry,s32*,0x68))) {
  fn_80011F78(entry+0x58); fn_801A1230(arg0,result);
- } else if(M2C_FIELD(entry,s32*,0x58)) fn_80298E00(M2C_FIELD(entry,s32*,0x58),1,0);
+ } else if(M2C_FIELD(entry,s32*,0x58)) Pause__Q44nw4r3snd6detail10BasicSoundFbi(M2C_FIELD(entry,s32*,0x58),1,0);
  }
  SoundRequest_Clear(&req[1]);
  return result;
@@ -15122,8 +15122,8 @@ void fn_801A10EC(s32 arg0, u32 arg1) {
     s32 fn_80011F5C(s32, s32, s32);
     M2C_UNK fn_80011F78(s32);
     void fn_801A1230(s32, u32);
-    M2C_UNK fn_80298E00(s32, s32, s32);
-    s32 fn_80299060(s32);
+    M2C_UNK Pause__Q44nw4r3snd6detail10BasicSoundFbi(s32, s32, s32);
+    s32 IsPause__Q44nw4r3snd6detail10BasicSoundCFv(s32);
     s32 entry;
     s32 playing;
     s32 result;
@@ -15131,12 +15131,12 @@ void fn_801A10EC(s32 arg0, u32 arg1) {
     if (lbl_8056F520 != 0) {
         entry = arg0 + (arg1 * 0x18);
         playing = 0;
-        if (M2C_FIELD(entry, s32 *, 0x58) != 0 && fn_80299060(M2C_FIELD(entry, s32 *, 0x58)) != 0) {
+        if (M2C_FIELD(entry, s32 *, 0x58) != 0 && IsPause__Q44nw4r3snd6detail10BasicSoundCFv(M2C_FIELD(entry, s32 *, 0x58)) != 0) {
             playing = 1;
         }
         if (playing != 0) {
             if (M2C_FIELD(entry, s32 *, 0x58) != 0) {
-                fn_80298E00(M2C_FIELD(entry, s32 *, 0x58), 0, 0);
+                Pause__Q44nw4r3snd6detail10BasicSoundFbi(M2C_FIELD(entry, s32 *, 0x58), 0, 0);
             }
             result = 1;
         } else {
