@@ -4236,6 +4236,8 @@ s32 fn_80362CB8(void *arg0, void *arg1) {
 #pragma dont_inline reset
 
 #pragma dont_inline on
+#pragma dont_inline on
+#pragma opt_store_scheduling on
 s32 fn_80362D40(s32 arg0, s32 arg1) {
     void *v = (void *)arg1;
 
