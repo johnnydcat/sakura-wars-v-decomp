@@ -2,10 +2,10 @@
 #include "common.h"
 typedef const void *Arg8029D000;
 static inline void ClearWords8029F3C0(s32 *p) {
- p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0;
- p[4] = 0; p[5] = 0; p[6] = 0; p[7] = 0;
- p[8] = 0; p[9] = 0; p[10] = 0; p[11] = 0;
- p[12] = 0; p[13] = 0; p[14] = 0; p[15] = 0;
+ s32 i;
+ for (i = 0; i < 16; i++) {
+  p[i] = 0;
+ }
 }
 static inline void InitMemberA0890(void *p) {
  extern u8 lbl_80415D10[];
