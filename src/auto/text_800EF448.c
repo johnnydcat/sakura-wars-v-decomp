@@ -33521,6 +33521,7 @@ void fn_8012C130(s32 arg0) {
 }
 
 #pragma push
+#pragma scheduling 750
 void fn_8012C16C(void *arg0)
 {
   M2C_UNK fn_8035E844(s32, f32 *);
@@ -43710,8 +43711,8 @@ extern "C" void *fn_8013E738(void *arg0) {
     f32 fn_800B4758(s32);
     extern u8 lbl_80400D68[];
     extern f32 lbl_80572E38;
-    f64 dbl;
     f32 value;
+    f64 dbl;
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
