@@ -41150,7 +41150,8 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma pop
 #pragma opt_lifetimes reset
 #pragma push
-#pragma optimization_level 2
+#pragma opt_propagation off
+#pragma opt_reorder off
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 a, b, u, t, remainder, sum;
  a = 24000;
