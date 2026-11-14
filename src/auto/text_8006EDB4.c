@@ -15,8 +15,18 @@ typedef struct Table8006EDB4 {
 } Table8006EDB4;
 
 #pragma push
+#pragma pool_data on
+u8 lbl_8043BB28[0x18];
+static u8 selectionOptions8006EDB4[0x40];
+static u8 selectionMode8006EDB4[0x18];
+static u8 selectionBlend8006EDB4[0x60];
+#pragma pop
+
+#pragma push
 #pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
+#pragma pool_data on
 void fn_8006EDB4(void) {
     extern u8 lbl_803E7708[];
     extern u8 lbl_8043BB28[];
