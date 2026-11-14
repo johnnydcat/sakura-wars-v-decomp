@@ -9995,8 +9995,7 @@ void fn_8023B1B8(void *arg0) {
 }
 
 typedef struct Unk8023B1D0 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; s32 unk20; s32 unk24; s32 unk28; } Unk8023B1D0;
-#pragma push
-#pragma opt_common_subs on
+#pragma scheduling on
 void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  s32 first,second,total;
@@ -10016,7 +10015,7 @@ void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2) {
  M2C_FIELD(arg0,s32 *,0x14)=total;
  }
 }
-#pragma pop
+#pragma scheduling reset
 void fn_8023B294(void *arg0) {
  CriPair first,rest;
  s32 size,remaining,capacity,n,used;
@@ -38012,6 +38011,12 @@ s32 fn_80279DD0(void *arg0) {
     return 0;
 }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void SaveInfoCopy(SavedInfo *dst, void *src) { *dst = *(SavedInfo *)((u8 *)src + 0x2780); }
+#pragma pop
+
 void fn_80279E98(void *arg0) {
     M2C_UNK memcpy();
 
