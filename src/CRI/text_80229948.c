@@ -4557,15 +4557,13 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     s32 prev;
-    s32 one;
 
     fn_802371E4();
     fn_802371E4();
     fn_802371DC();
     if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
         prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
-        one = 1;
-        M2C_FIELD(arg0, u8 *, 0x4C) = (u8) one;
+        M2C_FIELD(arg0, u8 *, 0x4C) = 1;
         if (prev == 1) {
             M2C_FIELD(arg0, u8 *, 0x4B) = 0;
         }
@@ -16623,7 +16621,6 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 #pragma push
 #pragma global_optimizer off
 #pragma opt_lifetimes off
-#pragma opt_common_subs off
 void fn_80249CF4(void) {
     extern f32 lbl_8046C500[];
     struct { f32 *p; } a,b,c,d,e;
