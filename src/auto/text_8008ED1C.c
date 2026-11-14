@@ -16,18 +16,12 @@ typedef struct {
     u8 pad[0x7C];
 } Table8008ED1C;
 
-typedef struct {
-    u8 pad0[0x18];
-    Entry8008ED1C entries[7];
-    u8 pad1[0x7C];
-} Table8008ED1CBlob;
-
 static inline void Entry_setVec(Entry8008ED1C *e, const Vec3f *v) {
     e->v = *v;
 }
 
-static Table8008ED1CBlob lbl_803EA488 = { 1 };
-#define lbl_803EA4A0 lbl_803EA488
+static u8 lbl_803EA488[0x18] = { 1 };
+static Table8008ED1C lbl_803EA4A0 = { { { { 1 } } } };
 static Vec3f lbl_803EA5A8 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5B4 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5C0 = { 1.0f, 1.0f, 1.0f };
