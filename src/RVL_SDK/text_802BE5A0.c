@@ -2272,7 +2272,7 @@ else if(*idle==5){void fn_802BFC60(s32,void*);WudCommand7200 copy,cmd;cmd.comman
 fn_802C0910(chan);fn_802BFE40(chan);
 }
 {s16 n;u8 *timer=*slot;if(timer[0x991]){n=M2C_FIELD(timer,s16*,0x992);M2C_FIELD(timer,s16*,0x992)=n-1;if(n<0)((u8*)*slot)[0x991]=0;}}
-chan++;tick++;idle++;slot++;
+chan++;slot++;tick++;idle++;
 }while(chan<4);
 }
 lbl_80570332=lbl_80570332==10?0:lbl_80570332+1;
