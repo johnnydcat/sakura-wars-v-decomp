@@ -24,7 +24,7 @@ struct FadeInit80294480 {
   Fade80294480 v;
   FadeInit80294480() { v.start = lbl_80574FB0; v.end = lbl_80574FB0; v.max = 0; v.cur = 0; }
 };
-struct FadeArray80294480 { FadeInit80294480 item[2]; FadeArray80294480(){} };
+struct FadeArray80294480 { FadeInit80294480 item[2]; };
 #pragma cplusplus reset
 static inline void FadeCtor80294480(Fade80294480 *p) {
   p->start = lbl_80574FB0;
