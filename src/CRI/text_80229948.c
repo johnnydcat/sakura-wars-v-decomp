@@ -14761,8 +14761,7 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 }
 #pragma push
 #pragma global_optimizer off
-#pragma peephole on
-#pragma opt_common_subs off
+#pragma peephole off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 void fn_80245CF0(void) {
