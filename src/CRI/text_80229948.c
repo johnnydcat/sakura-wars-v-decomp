@@ -16115,7 +16115,6 @@ void fn_8024909C(void) {
         fn_803546C0((s32) (base + 0xE6), old);
     }
 }
-#pragma peephole on
 #pragma pop
 void fn_80249158(void) {
     extern volatile s32 lbl_80462198[];
