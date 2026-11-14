@@ -14474,11 +14474,23 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 #pragma pop
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
+void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
+HookCallback *report;
+const u8 *message;
 s32 i;
 s32 remaining;
-if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
+if ((u32)arg0>7) {
+report=(HookCallback*)&state->report;
+message=lbl_803CE0E0+0x47;
+if(message==0) state->report.fn(report->arg,0);
+else {
+fn_80249920((s32)state->message,0x100,(s32)message,0xff);
+if(state->report.fn) state->report.fn(report->arg,state->message);
+}
+return -1;
+}
 slot=state->slots[0];
 slot+=arg0*6;
 for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
@@ -14489,7 +14501,16 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
+if(i==6) {
+report=(HookCallback*)&state->report;
+message=lbl_803CE0E0+0x75;
+if(message==0) state->report.fn(report->arg,0);
+else {
+fn_80249920((s32)state->message,0x100,(s32)message,0xff);
+if(state->report.fn) state->report.fn(report->arg,state->message);
+}
+i=-1;
+}
 return i;
 }
 
@@ -16449,10 +16470,11 @@ void fn_80249794(s32 *arg0) {
  void fn_8023D360(void *,void *,M2C_UNK);
  void fn_8023D67C(void *);
  extern u8 lbl_803CE8D8[];
- extern CriInitOptions49794 lbl_803CE8D4;
+ extern const CriInitOptions49794 lbl_803CE8D4;
  CriInitOptions49794 options=lbl_803CE8D4;
  fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8,fn_80240C18,0);
+ (void)options;
  fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8+4,fn_8023ED88,0);
  fn_8023D67C(lbl_803CE8D8+4);
@@ -38011,12 +38033,6 @@ s32 fn_80279DD0(void *arg0) {
     return 0;
 }
 #pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void SaveInfoCopy(SavedInfo *dst, void *src) { *dst = *(SavedInfo *)((u8 *)src + 0x2780); }
-#pragma pop
-
 void fn_80279E98(void *arg0) {
     M2C_UNK memcpy();
 
