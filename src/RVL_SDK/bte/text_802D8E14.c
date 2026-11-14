@@ -8867,7 +8867,7 @@ s32 fn_802EC3E0(u32 a) {
 #pragma opt_lifetimes off
 s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- s16 hi0; u8 b1,b2,b0,c1,c2,c0,d1,e1; u8 k0,k1,k2; u16 len,off; u8 g1;
+ u8 g1; u16 off,len; u8 k2,k1,k0; u8 e1,d1,c0,c2,c1,b0,b2,b1; s16 hi0;
  u8 *p=fn_802D5BC0(2);
  if(!p) return 0;
  len=20;
@@ -15830,7 +15830,7 @@ s32 fn_802FC0A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma global_optimizer off
 
 #pragma push
-#pragma scheduling 601
+#pragma scheduling 604
 void fn_802FC1BC(void *arg0,s32 arg1,void *arg2) {
 void fn_802FBB48(void*,s32,void*);
 u32 offset=M2C_FIELD(arg2,u16 *,4);
