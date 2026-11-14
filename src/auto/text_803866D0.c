@@ -3112,7 +3112,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     if (i != 0) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
-            a = SwapU16(p[1]);
+            a = p[1];
+            a = SwapU16(a);
             b = SwapU16(p[0]);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
@@ -17743,6 +17744,7 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     }
     return 1;
 }
+#pragma peephole reset
 #pragma scheduling reset
 
 #pragma push
