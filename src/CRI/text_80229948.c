@@ -26341,7 +26341,15 @@ s32 *fn_8025DD2C(s32 *arg0) {
     return arg0 - 0xAC;
 }
 #pragma pop
+void fn_8025DE0C(void);
+#pragma push
+#pragma dont_inline on
 void fn_8025DE08(void) {
+    fn_8025DE0C();
+}
+#pragma pop
+
+void fn_8025DE0C(void) {
     extern void fn_8025A3F0();
     extern void fn_8025A8D0();
     extern void fn_8025AD5C();
