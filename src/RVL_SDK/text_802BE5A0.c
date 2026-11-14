@@ -126,7 +126,11 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void SCGetBtDeviceInfoArray(void *);
 
-f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
+f32 lbl_804AA400[4] = {0};
+f32 lbl_804AA410[4] = {0};
+f32 lbl_804AA420[4] = {0};
+f32 lbl_804AA430[4] = {0};
+f32 lbl_804AA440[4] = {0};
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
