@@ -10560,7 +10560,6 @@ M2C_UNK fn_8039B318(void) {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma optimization_level 3
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern s32 lbl_8056E020[];
     u32 mode;
