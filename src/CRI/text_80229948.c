@@ -111,7 +111,7 @@ static inline s32 CriInitSlotsStartChk8026DA70(void *entries, s32 count) {
  s32 i;
  s32 *base=(s32*)entries;
  for(i=0;i<count;i++) base[i*0x4C]=1;
- if((u8)count>0xFF) return 1;
+ if(i!=count) return 1;
  fn_8026C194();
  fn_8026D804();
  return 0;
@@ -4557,13 +4557,12 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     s32 one;
-    s32 prev;
 
     fn_802371E4();
     fn_802371E4();
     fn_802371DC();
     if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
-        prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
+        const s32 prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
         one = 1;
         M2C_FIELD(arg0, u8 *, 0x4C) = (u8) one;
         if (prev == 1) {
@@ -16133,7 +16132,7 @@ void fn_80249188(void) {
     extern s32 lbl_80450E24[];
     void (*func)(s32);
     volatile u8 *entry;
-    s32 *counter = lbl_80450E24;
+    volatile s32 *counter = (volatile s32 *) lbl_80450E24;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
@@ -17509,9 +17508,10 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
 #pragma opt_propagation off
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
- s32 mode = *arg2;
+ s32 mode;
  s32 a[8], b[6];
  s32 b3,b2,b1,b0,a5,a4,a3,a2,a1,a0;
+ mode = *arg2;
  a0=M2C_FIELD(arg0,s32 *,4); a1=M2C_FIELD(arg0,s32 *,0x14); a2=M2C_FIELD(arg0,s32 *,0x24);
  a3=M2C_FIELD(arg0,s32 *,0x10); a4=M2C_FIELD(arg0,s32 *,0x20); a5=M2C_FIELD(arg0,s32 *,0x30);
  b0=M2C_FIELD(arg1,s32 *,4); b1=M2C_FIELD(arg1,s32 *,8); b2=M2C_FIELD(arg1,s32 *,12); b3=M2C_FIELD(arg1,s32 *,16);
