@@ -574,8 +574,8 @@ typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
- for(i=0;i<32;i+=4) {
-  slot=slots+i*125;
+ slot=slots;
+ for(i=0;i<32;i+=4,slot+=0x1f4) {
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
   if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
   if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
@@ -1805,9 +1805,7 @@ void fn_80229948(void) {
     S8044E4F0 *p = &lbl_8044E4F0;
 
     p->name = lbl_803CA768;
-#pragma peephole off
     if (p->count == 0) {
-#pragma peephole on
         memset(p->a, 0, 0x340);
         memset(p->b, 0, 0x400);
         memset(p->c, 0xFF, 0x100);
@@ -1819,9 +1817,7 @@ void fn_80229948(void) {
         p->i = -1;
         p->j = 1;
     }
-#pragma peephole off
     p->count++;
-#pragma peephole on
 }
 #pragma pop
 #pragma optimization_level 4
@@ -14772,8 +14768,8 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma opt_strength_reduction off
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    struct { s32 *p; } counts;
     HookState *state = &lbl_80460E38;
+    struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
@@ -20595,8 +20591,11 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x34F0) = M2C_FIELD(p, s32 *, 0x3C) = 0;
+    {
+        M2C_FIELD(p, s32 *, 0x38) = 1;
+        M2C_FIELD(p, s32 *, 0x3C) = 0;
+        M2C_FIELD(p, s32 *, 0x34F0) = 0;
+    }
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -44536,13 +44535,14 @@ void fn_8028678C(s32 arg0) {
 extern volatile s32 lbl_8048A028[];
 extern const s8 lbl_803D2208[];
 volatile s32 *s=lbl_8048A028;
+volatile u64 *t;
 s32 sp8;
 if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
 s[0]++;
 if(s[0]<=1 || s[1]!=arg0){
 s[1]=arg0;
-if(arg0==-1){ *(volatile u64 *)(s+2)=1; }
-else { *(volatile u64 *)(s+2)=(u64)(*(u32 *)0x800000F8>>2); }
+if(arg0==-1){ t=(volatile u64 *)(s+2); *t=1; }
+else { t=(volatile u64 *)(s+2); *t=(u64)(*(u32 *)0x800000F8>>2); }
 }
 }
 #pragma pop
@@ -44670,8 +44670,6 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_r11;
     s32 temp_r31;
     s32 temp_r9;
-    u32 temp_r5;
-    u32 temp_r8;
 
     temp_r10 = arg2 / 2 * 2;
     temp_r11 = arg1 / 2 * 2;
@@ -44679,14 +44677,14 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     temp_r9 = temp_r11 / 2;
     y = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
     yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - temp_r10);
-    u = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)));
-    uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31);
-    v = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
-    vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
     M2C_FIELD(arg0, s32 *, 4) = y;
     M2C_FIELD(arg0, s32 *, 0xC) = yh;
+    u = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)));
+    uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31);
     M2C_FIELD(arg0, s32 *, 0x14) = u;
     M2C_FIELD(arg0, s32 *, 0x1C) = uh;
+    v = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
+    vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
     M2C_FIELD(arg0, s32 *, 0x24) = v;
     M2C_FIELD(arg0, s32 *, 0x2C) = vh;
 }
