@@ -8937,7 +8937,6 @@ static inline f32 CriDot32(const f32 *a, const f32 *b) {
 #pragma pop
 #pragma push
 #pragma opt_propagation off
-#pragma optimization_level 2
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
     struct {f32 v;} accum;
     struct {f32 v;} result;
@@ -25156,8 +25155,8 @@ void fn_8025A3C4(s32 *arg0) {
 #pragma push
 #pragma opt_propagation off
 void fn_8025A3F0(void *arg0) {
-    u8 *p;
     u32 *dst;
+    register u8 *p;
     u8 *q;
     u32 stride;
     s32 i;
@@ -25380,6 +25379,7 @@ void fn_8025A3F0(void *arg0) {
         {
 
             u32 m, hi, lo;
+            if (0) __dcbt(p, stride);
             m = *(u32 *)(p + 3);
             lo = p[7];
             hi = *(u32 *)(p - 1);
@@ -25480,6 +25480,7 @@ void fn_8025A3F0(void *arg0) {
         {
 
             u32 m, hi, lo;
+            if (0) __dcbt(p, stride);
             m = *(u32 *)(p + 1);
             lo = *(u32 *)(p + 5);
             hi = *(u32 *)(p - 3);
