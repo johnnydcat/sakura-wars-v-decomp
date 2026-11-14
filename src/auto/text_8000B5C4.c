@@ -19847,8 +19847,8 @@ extern "C" void fn_80031CF8(void *arg0) {
   r = M2C_FIELD(arg0, f32*, 0x34);
   ang = fn_80381544(lbl_8057114C * r);
   obj = NULL;
-  a = M2C_FIELD(M2C_FIELD(arg0, void**, 0x2C), u32*, 0x18);
-  mode = ABDA_SWAP32(a);
+  x = M2C_FIELD(M2C_FIELD(arg0, void**, 0x2C), u32*, 0x18);
+  mode = ABDA_SWAP32(x);
   if (mode == 0) {
    obj = M2C_FIELD(M2C_FIELD(arg0, void**, 0x28), void**, 0x20);
    M2C_FIELD(M2C_FIELD(arg0, void**, 0x28), s32*, 0x24) = 5;
