@@ -2545,6 +2545,7 @@ stack=(u8*)(*(s32*)0x80003128-0x1320);
 if (!OSCreateThread(stack,fn_80356B90,NULL,stack+0x1320,0x1000,0,0)) fn_803525C0();
 OSResumeThread(stack);
 }
+#pragma schedule_z off
 #pragma scheduling reset
 
 M2C_UNK __OSGetPlayTime(void *arg0, s32 *arg1, s32 *arg2) {
