@@ -2860,10 +2860,10 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
-    f32 temp_f5;
+    register f32 temp_f5;
     register f32 temp_f3;
     unsigned long temp_r5;
-    f32 temp_f4;
+    register f32 temp_f4;
 
     temp_f3 = (f32) farg1;
     temp_r5 = M2C_FIELD(arg0, u32 *, 0x60);
@@ -9644,7 +9644,7 @@ extern "C" f32 fn_80377790(const f32 *p,const f32 *q,f32 *arg2) {
 #pragma pop
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 f32 fn_803778A8(const f32 *arg0, const f32 *arg1, CollVec4 *out) {
 f32 fn_8039DF18(f32);
 extern const f32 lbl_805757B4, lbl_805757BC;
@@ -13332,7 +13332,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
-    s32 t0, t1;
+    s32 ofs;
     Key58 *src;
     Key58 *dst;
     u32 i;
@@ -13346,41 +13346,25 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     src = (Key58 *)arg1;
-    for (i = 0; i != (u32)arg2; i++, src++) {
-        dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
+    for (i = 0, ofs = 0; i != (u32)arg2; i++, ofs += 0x58, src++) {
+        dst = (Key58 *)((u8 *)M2C_FIELD(arg0, Key58 **, 0x14) + ofs);
         dst->f0 = src->f0;
-        t0 = src->i[0];
-        dst->i[0] = t0;
-        t1 = src->i[1];
-        dst->i[1] = t1;
-        t0 = src->i[2];
-        dst->i[2] = t0;
-        t1 = src->i[3];
-        dst->i[3] = t1;
-        t0 = src->i[4];
-        dst->i[4] = t0;
-        t1 = src->i[5];
-        dst->i[5] = t1;
-        t0 = src->i[6];
-        dst->i[6] = t0;
-        t1 = src->i[7];
-        dst->i[7] = t1;
-        t0 = src->i[8];
-        dst->i[8] = t0;
-        t1 = src->i[9];
-        dst->i[9] = t1;
-        t0 = src->i[10];
-        dst->i[10] = t0;
-        t1 = src->i[11];
-        dst->i[11] = t1;
-        t0 = src->i[12];
-        dst->i[12] = t0;
-        t1 = src->i[13];
-        dst->i[13] = t1;
-        t0 = src->i[14];
-        dst->i[14] = t0;
-        t1 = src->i[15];
-        dst->i[15] = t1;
+        dst->i[0] = src->i[0];
+        dst->i[1] = src->i[1];
+        dst->i[2] = src->i[2];
+        dst->i[3] = src->i[3];
+        dst->i[4] = src->i[4];
+        dst->i[5] = src->i[5];
+        dst->i[6] = src->i[6];
+        dst->i[7] = src->i[7];
+        dst->i[8] = src->i[8];
+        dst->i[9] = src->i[9];
+        dst->i[10] = src->i[10];
+        dst->i[11] = src->i[11];
+        dst->i[12] = src->i[12];
+        dst->i[13] = src->i[13];
+        dst->i[14] = src->i[14];
+        dst->i[15] = src->i[15];
         dst->f[0] = src->f[0];
         dst->f[1] = src->f[1];
         dst->f[2] = src->f[2];
