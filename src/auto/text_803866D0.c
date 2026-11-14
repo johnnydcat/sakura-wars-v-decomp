@@ -7590,7 +7590,7 @@ void fn_80395004(s32 *arg0) {
 #pragma push
 #pragma auto_inline off
 void fn_80395050(f32 *arg0, f32 *arg1) {
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    M2C_UNK fn_8039E5C8();
     f64 m;
     f32 k;
 
