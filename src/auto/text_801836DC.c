@@ -11300,22 +11300,20 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     extern struct UpdateObj *lbl_8056FF60;
     void *var_r3;
     void *temp_r0;
-    s32 zero;
 
     fn_8019F090((void *) arg0);
     M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
-    zero = 0;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = zero;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
     if (arg1 == 0) {
-        M2C_FIELD(arg0, s32 *, 0xC) = zero;
-        M2C_FIELD(arg0, s32 *, 0x10) = zero;
+        M2C_FIELD(arg0, void **, 0xC) = NULL;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
         var_r3 = M2C_FIELD(arg1, void **, 8);
         if (var_r3 == NULL) {
             M2C_FIELD(arg1, s32 *, 8) = arg0;
-            M2C_FIELD(arg0, s32 *, 0xC) = zero;
+            M2C_FIELD(arg0, void **, 0xC) = NULL;
         } else {
             while ((temp_r0 = M2C_FIELD(var_r3, void **, 0x10)) != NULL) {
                 var_r3 = temp_r0;
@@ -11323,7 +11321,7 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
             M2C_FIELD(arg0, void **, 0xC) = var_r3;
             M2C_FIELD(var_r3, s32 *, 0x10) = arg0;
         }
-        M2C_FIELD(arg0, s32 *, 0x10) = zero;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     return arg0;
 }
@@ -13256,15 +13254,15 @@ void fn_8019DFC4(s32 arg0) {
     fn_8019DBA8(arg0);
 }
 
-#pragma opt_strength_reduction on
+#pragma opt_strength_reduction off
 s32 fn_8019DFF8(void) {
     M2C_UNK fn_8000ED4C(char *, ...);
     M2C_UNK fn_8008F54C();
     extern const char lbl_803C2668[];
     extern u32 lbl_804060D0[];
     extern s32 *lbl_8056FF90;
-    u32 sum;
-    u32 i;
+    register u32 sum;
+    register u32 i;
 
     lbl_804060D0[0] = lbl_8056FF90[0];
     lbl_804060D0[1] = lbl_8056FF90[1];
@@ -14907,6 +14905,8 @@ extern "C" s32 fn_80012054(s32);
 extern "C" s32 fn_800121E8();
 extern "C" void *fn_8001787C(s32);
 #pragma scheduling reset
+#pragma push
+#pragma opt_lifetimes off
 extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     struct Self {
         u8 pad0[4];
@@ -14954,6 +14954,7 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     }
     return 1;
 }
+#pragma pop
 #pragma cplusplus reset
 
 s32 fn_801A0BFC(void *arg0) {
@@ -20063,17 +20064,17 @@ s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
 void fn_801A9A14(void*,s32,s32);
 
-struct { void *p; } actor;
+void *actor;
 void *world=(u8*)lbl_8056FFBC+0x64;
 void *entry; void *p; void **ref;
 u32 i,j; s32 found,check;
-actor.p=M2C_FIELD(lbl_8056FFBC,void**,0x68);
-if(actor.p) {
-switch(M2C_FIELD(actor.p,s32*,0x3b4)) {
+actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
+if(actor==NULL) return;
+switch(M2C_FIELD(actor,s32*,0x3b4)) {
 case 0: case 3:
 fn_801AA14C(arg0);
-fn_801A9764(arg0,actor.p);
-check=fn_801C113C(actor.p)==0;
+fn_801A9764(arg0,actor);
+check=fn_801C113C(actor)==0;
 if(!check) {
 for(i=0;i<99;i++) {
 p=M2C_FIELD((u8*)arg0+i*4,void**,0x378);
@@ -20112,7 +20113,6 @@ if((void*)fn_8019F284(world,M2C_FIELD(child,s32*,0xd8))==entry) goto done;
 ref=M2C_FIELD(lbl_8056FFBC,void***,0xd40);
 fn_801A9A14(arg0,(s32)(ref ? *ref : 0),8);
 done: fn_801AA14C(arg0); break;
-}
 }
 }
 }
@@ -30515,6 +30515,8 @@ typedef struct {
     u32 lo : 4;
 } Bits;
 #pragma cplusplus on
+#pragma push
+#pragma scheduling 601
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
@@ -30539,6 +30541,8 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     }
     return var_r3;
 }
+#pragma scheduling reset
+#pragma pop
 #pragma cplusplus reset
 
 
