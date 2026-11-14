@@ -34639,7 +34639,7 @@ void fn_8012DDF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 void *fn_8012DE60(void *arg0) {
     extern u8 lbl_803FEF88[];
-    extern const f32 lbl_80572BD0, lbl_80572BD4;
+    extern const f32 lbl_80572BC8, lbl_80572BCC, lbl_80572BD0, lbl_80572BD4;
     M2C_UNK fn_801A3E10();
     s32 fn_80186764(s32, s32, s32);
     s32 fn_8036A7EC(s32, s32);
