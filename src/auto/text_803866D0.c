@@ -694,6 +694,11 @@ static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }
 
+static inline u16 SwapU16Tmp(u16 v) {
+    u16 r = __lhbrx(&v, 0);
+    return r;
+}
+
 static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
