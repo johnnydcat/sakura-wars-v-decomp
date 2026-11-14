@@ -46571,15 +46571,17 @@ if(!link)M2C_FIELD(tile,u32*,4)&=~0x0C000000;
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma scheduling 750
-#pragma scheduling 7400
+#pragma scheduling 7450
 extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
+ s32 mode;
  map=M2C_FIELD(arg0,void **,0x34);
+ mode=M2C_FIELD(map,s32 *,0x7C);
  xmin=arg1-arg3; xmax=arg1+arg3;
- if(M2C_FIELD(map,s32 *,0x7C)==0) {
+ if(mode==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
