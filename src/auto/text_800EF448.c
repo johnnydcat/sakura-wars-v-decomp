@@ -1745,8 +1745,8 @@ extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
     extern M2C_UNK lbl_8056FFBC;
     extern const f32 lbl_805723B8;
     extern const f32 lbl_805723BC;
-    void *p;
     void *other;
+    void *p;
     void *obj;
 
     obj = M2C_FIELD(arg0, void **, 0x4C);
@@ -1768,7 +1768,7 @@ extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
         p = NULL;
     }
     if (p != NULL) {
-        ((void (*)(void *, s32, s32, s32, s32, f32, f32, f32))fn_801AF724)(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
+        fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
                     lbl_805723B8, lbl_805723BC, lbl_805723BC);
     }
 }
@@ -5466,6 +5466,9 @@ void fn_800F72F4(s32 arg0) {
 
 #pragma push
 #pragma opt_propagation off
+#pragma dont_inline off
+#pragma auto_inline on
+#pragma inline_depth 8
 void fn_800F732C(void *arg0, s32 arg1) {
     s32 fn_800F6F0C(void *);
     M2C_UNK fn_801C8D28(void *);
@@ -5473,7 +5476,7 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *mat;
+    u8 *mat;
     void *dst;
     f32 temp_f1;
     s32 index;
@@ -5486,8 +5489,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
+        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
         M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
         M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
