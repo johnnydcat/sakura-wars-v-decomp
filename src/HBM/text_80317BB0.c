@@ -1721,9 +1721,9 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2)
   M2C_FIELD(arg0, u8 *, 0x44) = 1;
   if (arg1 < 4)
   {
-    offset = arg1 * 0x30;
-    a = (u32) base;
-    *((u8 *) (a + arg1)) = 0;
+          offset = arg1 * 0x30;
+      a = (u32) base;
+      *((u8 *) (a + arg1)) = 0;
     a = ((u32) base) + 8;
     OSCreateAlarm((u8 *) (a + offset));
     a = ((u32) base) + 0xC8;
@@ -1895,7 +1895,7 @@ void fn_80319E80(void *arg0) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 7400
+#pragma scheduling 750
 void fn_80319E90(s32 arg0) {
 extern u8 lbl_804E7278[];
 s32 fn_8031AB50(s32, s32);
