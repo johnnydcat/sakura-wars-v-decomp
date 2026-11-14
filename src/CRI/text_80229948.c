@@ -1195,9 +1195,6 @@ static s32 HookCallback_GetArg(HookCallback *cb) {
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
 }
-static inline void HookCallback_InvokeRef(HookCallback &cb) {
-    cb.fn(cb.arg);
-}
 #pragma cplusplus reset
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
