@@ -44,6 +44,7 @@ typedef struct Flags8039D224 { s32 reserved, first, second, third; } Flags8039D2
 extern u8 lbl_8056D638[];
 extern f32 lbl_8056FB18,lbl_8056FB20,lbl_805758E8,lbl_805758F4;
 extern s32 lbl_80570AFC;
+extern const s32 lbl_80570C2C;
 extern u8 lbl_8056FB1C[4];
 void GXInitLightColor(void *,void *);
 void GXInitLightPos(void *,f32,f32,f32);
@@ -4104,6 +4105,7 @@ h1=M2C_FIELD(data,s16*,6); M2C_FIELD(data,s16*,6)=__lhbrx(&h1,0);
 f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
 u8 *p;
+u32 a;
 union { u64 q; u32 w[2]; } value, r;
 s32 off,half;
 s32 i=0;
@@ -4111,7 +4113,8 @@ if(M2C_FIELD(data,s16*,4)>0) {
 for(off=0,half=0;i<M2C_FIELD(data,s16*,4);off+=16,half+=2,i++) {
 p=M2C_FIELD(data,u8**,12)+off;
 value.q=M2C_FIELD(p,u64*,0);
-r.w[1]=SwapU32(value.w[0]);
+a=value.w[0];
+r.w[1]=__lwbrx(&a,0);
 r.w[0]=SwapU32(value.w[1]);
 M2C_FIELD(p,u64*,0)=r.q;
 h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0)=__lhbrx(&h2,0);
@@ -8139,21 +8142,24 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl->dst[(flags >> 13) & 3];
+            const s32 *tab = tbl->dst;
+            v = tab[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 16) & 0xF];
+            const s32 *tab = tbl->src;
+            v = tab[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 21) & 3];
+            const s32 *tab = tbl->op;
+            v = tab[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -16311,7 +16317,7 @@ void fn_803A5854(void *arg0) {
 f32 fn_803A58AC(s32 arg0) {
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
-    extern s32 lbl_80570C2C;
+    extern const s32 lbl_80570C2C;
     f32 var_f1;
 
     if (lbl_80570C2C) {
