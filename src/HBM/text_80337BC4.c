@@ -25,6 +25,9 @@ extern u8 lbl_80426AA8[];
 static inline u32 AdpcmAddressA620(u32 sample,u32 base) { u32 block=sample/14; u32 offset=sample%14; return offset+base+block*16+2; }
 static inline u32 AdpcmNibbleA620(u32 sample) { u32 block=sample/14; u32 offset=sample%14; return block*16+offset+2; }
 typedef struct ControllerInitState { s8 channels[16]; s8 voices[96]; s32 mode; u8 *entries; u8 storage[0x640]; s32 initialized; } ControllerInitState;
+s8 lbl_804E7428[16];
+s8 lbl_804E7438[96];
+s32 lbl_804E7498[1];
 static inline void FillBytes37C70(s8 *q, s32 n) { s32 j; for(j=0;j<n;j++) *q++=-1; }
 
 static inline void SendControllerB3E0(void *arg0, s32 channel) {
@@ -553,31 +556,27 @@ void fn_80337BD0(void *arg0) {
     if ((u32)lbl_804E7498[0] == 2) {
         u8 *q;
         u8 *p;
-        s16 (*bp)[128];
         s32 j2;
         s32 i2;
         i2 = i * 2;
         p = (u8 *)t->b;
-        bp = (s16 (*)[128])t->b;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s16 *)(p + i2);
         j2 = j * 2;
         q = (u8 *)t->c;
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
         M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = (*bp)[127];
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)((u32)p + 254);
         M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
         u8 *p;
-        s32 (*ap)[128];
         s32 i4;
         i4 = i * 4;
         p = (u8 *)t->a;
-        ap = (s32 (*)[128])t->a;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
         M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = (*ap)[127];
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)((u32)p + 508);
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
@@ -590,10 +589,11 @@ void fn_80337C70(void) {
 s32 fn_8035A570(void);
 void fn_80337BD0(void *);
 extern s8 lbl_804E7428[16];
-ControllerInitState *state=(ControllerInitState*)lbl_804E7428; s32 off; s32 i; u8 *p; s32 j;
+ControllerInitState *state=(ControllerInitState*)lbl_804E7428; s32 off; s32 i; u8 *p; s32 j; s8 *q;
 if(fn_8035A570() && state->initialized==0) {
-{ s8 *q=state->channels; for(j=0;j<16;j++) *q++=-1; }
-{ s8 *q=state->voices; for(j=0;j<96;j++) *q++=-1; }
+q=state->channels;
+for(j=0;j<16;j++) *q++=-1;
+for(j=0;j<96;j++) *q++=-1;
 state->entries=state->storage;
 for(i=0,off=0;i<16;i++,off+=0x64) {
 M2C_FIELD(state->entries+off,s32*,0)=0;
@@ -991,14 +991,12 @@ void fn_803395D0(void) {
     s32 fn_8035A570(void);
     extern void *lbl_804E7AE8[];
     AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
-    AlarmEntry **slot;
     s32 i;
 
     if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        slot = (AlarmEntry **) ((u8 *) table + 4);
-        *slot = table->unk8;
+        table->unk4 = table->unk8;
         for (i = 0; i < 16; i++) {
-            (*slot)[i].unk8 = 0;
+            table->unk4[i].unk8 = 0;
         }
         table->unk0 = 0;
         table->unk4C8 = 1;
