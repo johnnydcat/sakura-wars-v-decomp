@@ -1744,8 +1744,8 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
     extern M2C_UNK lbl_8056FFBC;
     extern const f32 lbl_805723B8;
     extern const f32 lbl_805723BC;
-    void *other;
     void *p;
+    void *other;
     void *obj;
 
     obj = M2C_FIELD(arg0, void **, 0x4C);
@@ -5471,8 +5471,9 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *dst;
+    void *table;
     void *mat;
+    void *dst;
     f32 temp_f1;
     s32 index;
 
@@ -5484,8 +5485,9 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
+        table = M2C_FIELD(arg0, void **, 0x238);
+        mat = (u8 *) table + index * 0x10;
         M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
         M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
         M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
@@ -10239,7 +10241,7 @@ s32 fn_800FF940(void *arg0, s32 arg1) {
         return 0;
     }
     }
-    fn_801C8110(arg0, arg1);
+    return fn_801C8110(arg0, arg1);
 }
 #pragma pop
 
@@ -19071,7 +19073,8 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
     case 11:
         return 0;
     default:
-        return fn_801C8284(arg0, arg1);
+        fn_801C8284(arg0, arg1);
+        break;
     }
 }
 #pragma global_optimizer reset
@@ -29749,9 +29752,6 @@ void *fn_801247D4(void *arg0) {
         {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
         {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
     };
-    /* Rows 13 and later, and the whole of tbl2 and tbl3, are still zeros here:
-       read_data only shows the first 512 bytes of this pooled table, so the
-       rest of the original rows are not transcribed yet. */
     static const ActorPreset tbl1[52] = {
         {1002, 1, -30.0f, -50.0f, 15.0f, 0, 0x4000},
         {1003, 1, 40.0f, -30.0f, -15.0f, 0, 0x471C},
@@ -31136,9 +31136,6 @@ void *fn_80128778(void *arg0) {
         {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
         {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
     };
-    /* Rows 13 and later, and the whole of tbl2 and tbl3, are still zeros here:
-       read_data only shows the first 512 bytes of this pooled table, so the
-       rest of the original rows are not transcribed yet. */
     static const ActorPreset tbl1[57] = {
         {1000, 0, 0.0f, 790.0f, 130.0f, 0, 0},
         {1002, 0, -450.0f, 480.0f, 400.0f, 0, 0},
@@ -34619,6 +34616,9 @@ void fn_8012DDE8(s32 arg0, s32 arg1) {
     M2C_UNK fn_8012DD5C(s32, s32);
     fn_8012DD5C(arg0 - 0x34, arg1);
 }
+
+static inline void SetVptr10DE60(void *o, u8 *v) { M2C_FIELD(o, void **, 0x10) = v; }
+static inline void SetVptr34DE60(void *o, u8 *v) { M2C_FIELD(o, void **, 0x34) = v; }
 
 void fn_8012DDF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8012DE60();
@@ -43713,8 +43713,8 @@ extern "C" void *fn_8013E738(void *arg0) {
     f32 fn_800B4758(s32);
     extern u8 lbl_80400D68[];
     extern f32 lbl_80572E38;
-    f64 temp_f1;
     f32 temp_f2;
+    f64 temp_f1;
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
