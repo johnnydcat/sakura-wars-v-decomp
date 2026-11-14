@@ -13,7 +13,6 @@ void fn_80156ED0(s32 arg0) {
     fn_8015598C(arg0 - 0x34);
 }
 
-#pragma global_optimizer off
 void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
 {
   void fn_8014B41C(void *, s32, s32);
@@ -26,7 +25,7 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   extern u8 lbl_80402718[];
   extern u8 lbl_804027B8[];
   extern u8 lbl_803C0310[];
-  struct { u8 *p; } clear;
+  u8 *new_var2;
   void *new_var;
   extern s32 lbl_803C0250[][4];
   extern const f32 lbl_80573028;
@@ -50,10 +49,11 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
     M2C_FIELD(table, s32 *, 0x1c) = 0;
   }
 
-  clear.p = lbl_804027B8;
-  for (i = 0; i < 2; i++, clear.p += 0x24)
+  new_var2 = (table += 0x24);
+  table = lbl_804027B8;
+  for (i = 0; i < 2; i++, new_var2)
   {
-    M2C_FIELD(clear.p, s32 *, 0) = 0;
+    M2C_FIELD(table, s32 *, 0) = 0;
   }
 
   M2C_FIELD(arg0, s32 *, 0x194) = 0;
@@ -172,7 +172,7 @@ void fn_80157160(void *arg0) {
     void *actor;
     void *world;
     void *obj;
-    u32 other;
+    void *other;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
@@ -307,11 +307,11 @@ void fn_80157160(void *arg0) {
         case 1:
             if (!(M2C_FIELD(arg0, u32 *, 4) & 0x10)) {
                 if (lbl_8056FFE8 == NULL) {
-                    other = 0;
+                    other = NULL;
                 } else {
-                    other = (u32)fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(lbl_8056FFE8, s32 *, 0xD8));
+                    other = fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(lbl_8056FFE8, s32 *, 0xD8));
                 }
-                fn_8015B1E0(arg0, (void*)other);
+                fn_8015B1E0(arg0, other);
                 fn_8015B60C(arg0);
                 fn_8015B0A8(arg0);
                 M2C_FIELD(arg0, s32 *, 0x194) = 0;
