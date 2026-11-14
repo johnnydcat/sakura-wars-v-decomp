@@ -202,8 +202,7 @@ void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     extern u8 lbl_80570050;
     s32 level;
 
-    level = OSDisableInterrupts();
-    lbl_80570048 = arg1;
+    lbl_80570048 = (level = OSDisableInterrupts(), arg1);
     *arg0 = &lbl_80570050;
     fn_80214E88();
     OSRestoreInterrupts(level);
@@ -265,14 +264,10 @@ s32 fn_80214A08(void *arg0, u32 arg1) {
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
     s32 level;
-    s32 saved;
 
     level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, arg0, (arg1 + 3) & ~3);
-    saved = level;
-    lbl_80570058 = 0;
-    lbl_80570050 = 0;
-    OSRestoreInterrupts(saved);
+    OSRestoreInterrupts((lbl_80570058 = 0, lbl_80570050 = 0, level));
     return 0;
 }
 #pragma opt_lifetimes reset
@@ -304,8 +299,8 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     size = (arg1 + 3) & ~3;
     cnt = lbl_8056F588;
     cnt++;
-    addr = EXI_bufAddr(cnt) | 0x80000000;
     lbl_8056F588 = cnt;
+    addr = EXI_bufAddr(cnt) | 0x80000000;
     while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -479,11 +474,34 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma opt_aliasing on
 #pragma opt_aliasing off
 #pragma opt_common_subs off
+#pragma scheduling reset
+#pragma opt_propagation on
+#pragma opt_aliasing on
+#pragma opt_aliasing off
+#pragma opt_common_subs off
+#pragma scheduling reset
+#pragma opt_propagation on
+#pragma opt_aliasing on
+#pragma opt_aliasing off
+#pragma opt_common_subs off
+#pragma scheduling reset
+#pragma opt_propagation on
+#pragma opt_aliasing on
+#pragma opt_aliasing off
+#pragma opt_common_subs off
+#pragma scheduling reset
+#pragma opt_propagation on
+#pragma opt_aliasing on
+#pragma opt_aliasing off
+#pragma opt_common_subs off
+#pragma scheduling reset
+#pragma scheduling 7455
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
-    TransferWord8021 data;
+    s32 data;
     s32 cmd;
     s32 err;
     s32 *src = arg1;
+    s32 *p;
     u32 val;
 
     cmd = arg0;
@@ -492,9 +510,10 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
     while (arg2 > 0) {
-        data = *(TransferWord8021 *)src;
-        src++;
-        err = (fn_80214BA0(&data, 4, 1) == 0) | err;
+        p = src;
+        *(s32 *)((u8 *)&data + 0) = *p;
+        src = p + 1;
+        err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
         arg2 -= 4;
@@ -503,6 +522,11 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     *(volatile u32 *)0xCD006828 = val & 0x405;
     return err == 0;
 }
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling reset
 
 s32 strlen(u8 *arg0) {
     u8 *p;
