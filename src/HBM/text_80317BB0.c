@@ -1721,8 +1721,9 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2)
   M2C_FIELD(arg0, u8 *, 0x44) = 1;
   if (arg1 < 4)
   {
-    offset = arg1 * 0x30;
-    *((u8 *) (base + arg1)) = 0;
+          a = (u32) base;
+      offset = arg1 * 0x30;
+      *((u8 *) (a + arg1)) = 0;
     a = ((u32) base) + 8;
     OSCreateAlarm((u8 *) (a + offset));
     a = ((u32) base) + 0xC8;
