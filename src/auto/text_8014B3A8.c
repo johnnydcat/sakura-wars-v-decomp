@@ -2405,7 +2405,7 @@ s32 fn_8014F5EC(void *arg0) {
     s32 var_r0;
     s32 kind;
     void *obj;
-    s32 id;
+    u32 id;
 
     ret = 0;
     confirm = 0;
@@ -2635,7 +2635,7 @@ s32 fn_8014F5EC(void *arg0) {
         fn_801528EC((s32)arg0);
         fn_80152B84((s32)arg0);
         fn_80152EF0((s32)arg0);
-        id = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x454);
+        id = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u32 *, 0x454);
         if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != id) {
             fn_8019C7D0(lbl_8056FF88, id, 0);
         }
@@ -2821,7 +2821,7 @@ extern "C" s32 fn_80150234(void *arg0) {
     u32 cur;
     int dir;
     s32 locked;
-    register u32 *list;
+    u32 *list;
     s32 var_r0;
     long n;
     s32 mode;
@@ -2830,7 +2830,7 @@ extern "C" s32 fn_80150234(void *arg0) {
     void *target;
     s32 count;
     Rec8014 *r2;
-    register void *obj;
+    void *obj;
     Rec8014 *rec;
 
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
@@ -2943,11 +2943,11 @@ extern "C" s32 fn_80150234(void *arg0) {
     }
     locked = 0;
     cur = M2C_FIELD(lbl_8056FF68, u32 *, 0x8);
-    rec = findRecOwner8014(lbl_8056FFBC, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
+    rec = findRec8014((RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50), M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
     count = rec->count;
-    r2 = findRecOwner8014(lbl_8056FFBC, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
+    r2 = findRec8014((RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50), M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
     n = r2 != NULL ? r2->count : 0;
-    r2 = findRecOwner8014(lbl_8056FFBC, M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
+    r2 = findRec8014((RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50), M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
     list = r2 != NULL ? (u32 *)r2->pad[0] : (u32 *)NULL;
     idx = findIndexU32(list, n, cur);
     if ((u32)count <= 1 || idx < 0) {
@@ -3853,9 +3853,13 @@ fn_80151CFC(arg0,11,fn_801523E0(arg0,(s32)arg1,3));
 void fn_80152358(void *arg0, s32 arg1) {
     void fn_80151CFC(void *, s32, s32);
     s32 fn_801523E0(void *, s32, s32);
+    BOOL b;
+    s32 n;
     s32 id;
 
-    id = fn_801523E0(arg0, arg1, isNotReady(arg1) == 0 ? 5 : 4);
+    b = isNotReady(arg1);
+    n = 4;
+    id = fn_801523E0(arg0, arg1, b == 0 ? 5 : n);
     if (id >= 0) {
         fn_80151CFC(arg0, 0xC, id);
     } else {
