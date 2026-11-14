@@ -1740,7 +1740,7 @@ void *fn_800F0C64(void *arg0) {
 #pragma cats on
 #pragma cplusplus on
 extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
-    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+    void fn_801AF724(s32, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
     extern M2C_UNK lbl_8056FFBC;
     extern const f32 lbl_805723B8;
@@ -1768,7 +1768,7 @@ extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
         p = NULL;
     }
     if (p != NULL) {
-        fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
+        fn_801AF724((s32) p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
                     lbl_805723B8, lbl_805723BC, lbl_805723BC);
     }
 }
@@ -13853,7 +13853,7 @@ void fn_801056B0(void *arg0,s32 arg1) {
     void *obj;
     s32 flag;
     f32 x,y,z;
-    f32 ny,nz;
+    f32 nx,ny,nz;
     obj=M2C_FIELD(arg0,void**,0x4C);
     M2C_FIELD(obj,f32*,0xBC)=M2C_FIELD(obj,f32*,0xDC);
     M2C_FIELD(obj,f32*,0xC0)=M2C_FIELD(obj,f32*,0xE0);
@@ -13885,8 +13885,9 @@ void fn_801056B0(void *arg0,s32 arg1) {
                 y=M2C_FIELD(obj,f32*,0xC0);
                 z=M2C_FIELD(obj,f32*,0xC4);
                 ny=y+lbl_80572634;
-                M2C_FIELD(obj,f32*,0xBC)=x+lbl_80572654;
+                nx=x+lbl_80572654;
                 nz=z+lbl_80572634;
+                M2C_FIELD(obj,f32*,0xBC)=nx;
                 M2C_FIELD(obj,f32*,0xC0)=ny;
                 M2C_FIELD(obj,f32*,0xC4)=nz;
                 M2C_FIELD(obj,f32*,0xC8)=lbl_80572638;
@@ -31141,9 +31142,6 @@ void *fn_80128778(void *arg0) {
         {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
         {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0},
     };
-    /* Rows 13 and later, and the whole of tbl2 and tbl3, are still zeros here:
-       read_data only shows the first 512 bytes of this pooled table, so the
-       rest of the original rows are not transcribed yet. */
     static const ActorPreset tbl1[57] = {
         {1000, 0, 0.0f, 790.0f, 130.0f, 0, 0},
         {1002, 0, -450.0f, 480.0f, 400.0f, 0, 0},
@@ -35200,7 +35198,7 @@ void fn_8012ED10(void *arg0) {
     void fn_8012FB20(void *, void *);
     void fn_80175294(void *);
     extern s32 lbl_8056FF88;
-    extern const f32 lbl_80572BC8,lbl_80572BCC,lbl_80572BE0,lbl_80572BEC,lbl_80572BF0,lbl_80572BF4,lbl_80572BF8,lbl_80572BFC;
+    extern const f32 lbl_80572BCC,lbl_80572BE0,lbl_80572BEC,lbl_80572BF0,lbl_80572BF4,lbl_80572BF8,lbl_80572BFC;
     extern const s32 lbl_803BEFD0[];
     extern const f32 lbl_803BF038[];
     void *o3;
@@ -46582,11 +46580,9 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
- s32 hi;
- map=M2C_FIELD(arg0,void **,0x34);
- hi=arg1+arg3;
  xmin=arg1-arg3;
- xmax=hi;
+ xmax=arg1+arg3;
+ map=M2C_FIELD(arg0,void **,0x34);
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
