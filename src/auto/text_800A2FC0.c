@@ -9911,7 +9911,6 @@ c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
 #pragma pop
 #pragma push
 #pragma optimization_level 1
-#pragma opt_common_subs on
 void fn_800B5660(void *arg0) {
     void fn_800B5078(void *);
     extern const f32 lbl_80571DD0;
