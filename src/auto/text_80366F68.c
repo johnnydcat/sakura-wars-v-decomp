@@ -7557,6 +7557,7 @@ void fn_80373558(void) {
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 void fn_803735D4(void) {
     s32 OSResumeThread(s32);
     s32 OSIsThreadTerminated(s32);
