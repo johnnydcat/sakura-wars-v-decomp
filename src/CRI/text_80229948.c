@@ -1230,8 +1230,7 @@ static inline void HookReportInvoke(void *report, void *message) {
 static inline HookCallback *BteCallback1(HookState *state) {
     return &state->callbacks[1];
 }
-static inline void HookReportSlot(HookState *state, const u8 *message) {
-    void fn_80249920(s32, M2C_UNK, s32, s32);
+static inline void HookReportSlot(HookState *state, const u8 *message) {    void fn_80249920(s32, M2C_UNK, s32, s32);
     if (message == NULL) HookReportInvoke(&state->report, NULL);
     else {
         fn_80249920((s32)state->message, 0x100, (s32)message, 0xFF);
@@ -14477,17 +14476,15 @@ extern const u8 lbl_803CE0E0[440];
 void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
-HookCallback *report;
 const u8 *message;
 s32 i;
 s32 remaining;
 if ((u32)arg0>7) {
-report=(HookCallback*)&state->report;
 message=lbl_803CE0E0+0x47;
-if(message==0) state->report.fn(report->arg,0);
+if(message==0) state->report.fn(((HookCallback *)&state->report)->arg,0);
 else {
 fn_80249920((s32)state->message,0x100,(s32)message,0xff);
-if(state->report.fn) state->report.fn(report->arg,state->message);
+if(state->report.fn) state->report.fn(((HookCallback *)&state->report)->arg,state->message);
 }
 return -1;
 }
@@ -14502,12 +14499,11 @@ break;
 }
 }
 if(i==6) {
-report=(HookCallback*)&state->report;
 message=lbl_803CE0E0+0x75;
-if(message==0) state->report.fn(report->arg,0);
+if(message==0) state->report.fn(((HookCallback *)&state->report)->arg,0);
 else {
 fn_80249920((s32)state->message,0x100,(s32)message,0xff);
-if(state->report.fn) state->report.fn(report->arg,state->message);
+if(state->report.fn) state->report.fn(((HookCallback *)&state->report)->arg,state->message);
 }
 i=-1;
 }
