@@ -1680,10 +1680,12 @@ u8 *fn_80328CA0(BitObj *arg0) {
 #pragma push
 #pragma scheduling 750
 s32 fn_80328CC0(void *arg0) {
+    s32 base;
     u32 v;
 
+    base = M2C_FIELD(arg0, s32 *, 0x58);
     v = M2C_FIELD(arg0, u32 *, 0x4C);
-    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
+    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (base + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
 }
 #pragma pop
 
@@ -2295,17 +2297,17 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     return arg0;
 }
 
-#pragma push
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     extern u8 lbl_80423F68[];
-    void *it;
-    void *end;
-    void *sp8;
-    void *current;
-    DtorObj8032 *child;
 
     if (arg0 != NULL) {
+        void *it;
+        void *end;
+        void *sp8;
+        void *current;
+        DtorObj8032 *child;
+
         M2C_FIELD(arg0, void **, 0) = lbl_80423F68;
         it = M2C_FIELD(arg0, void **, 0x14);
         end = (char *) arg0 + 0x14;
@@ -2332,7 +2334,6 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma pop
 
 #pragma cplusplus off
 void fn_8032A530(u8 *arg0, u8 *arg1) {
@@ -2775,6 +2776,7 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 #pragma push
+#pragma scheduling 603
 #pragma peephole off
 #pragma opt_lifetimes off
 #pragma optimization_level 3
