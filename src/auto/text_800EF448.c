@@ -242,16 +242,6 @@ extern const UnkOffsetEntry lbl_803BCB28[12];
 
 typedef struct { s32 a; s32 b; } Pair;
 typedef struct { u8 pad[0x28]; Pair pairs[10]; } Entry;
-typedef struct Entry48D34Fields {
-    u8 pad0[0xC];
-    s32 fC;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-} Entry48D34Fields;
 
 typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 typedef struct { UnkVec4_1045 a, b; f32 offset; } Bounds80136CB0;
@@ -48693,13 +48683,14 @@ void *mark4;
 void *mark5;
 void *mark6;
 void *mark7;
-s32 b,a; s32 sum,hi,lo; void **list; u8 *entry; void *target,*obj;
+s32 b,a; s32 sum,hi,lo,fC; void **list; u8 *entry; void *target,*obj;
 if(M2C_FIELD(arg0,s32*,0x19C)==6 && M2C_FIELD(arg0,s32*,0x48)==2) {
 entry=(u8*)&lbl_80401440[M2C_FIELD(arg0,s32*,0x198)];
 list=M2C_FIELD(arg0,void***,0x60);
 lo=M2C_FIELD(entry,s32*,0x14)*2;
 hi=M2C_FIELD(entry,s32*,0x20)+M2C_FIELD(entry,s32*,0x1C);
-lo=M2C_FIELD(entry,s32*,0xC)+lo;
+fC=M2C_FIELD(entry,s32*,0xC);
+lo=fC+lo;
 target=list[hi+lo+1];
 if(fn_8014924C(arg0,0,2)) {
 hi=M2C_FIELD(entry,s32*,0x24)+M2C_FIELD(entry,s32*,0x20);
