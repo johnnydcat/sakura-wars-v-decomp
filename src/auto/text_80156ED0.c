@@ -26,7 +26,7 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   extern u8 lbl_80402718[];
   extern u8 lbl_804027B8[];
   extern u8 lbl_803C0310[];
-  u8 *new_var2; struct { u8 *p; } clear;
+  struct { u8 *p; } clear;
   void *new_var;
   extern s32 lbl_803C0250[][4];
   extern const f32 lbl_80573028;
