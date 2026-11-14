@@ -688,7 +688,7 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return arg0;
 }
-#pragma pop
+#pragma cplusplus reset
 
 #pragma push
 #pragma optimization_level 3
