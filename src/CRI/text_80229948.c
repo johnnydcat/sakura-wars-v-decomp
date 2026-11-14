@@ -5842,7 +5842,6 @@ void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  *arg1+=M2C_FIELD(arg0,s32*,0x88);
  *arg2=M2C_FIELD(state,s32*,0x38);
 }
-#pragma sdata2_threshold 8
 #pragma global_optimizer reset
 s32 fn_80231214(void *arg0) {
     void fn_802371E4(void);
