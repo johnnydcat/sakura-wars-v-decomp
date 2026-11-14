@@ -1702,38 +1702,35 @@ void fn_803198B0(void) {
 #pragma opt_propagation off
 void *fn_80319920(void *arg0, s32 arg1, s32 arg2)
 {
-  s32 *new_var;
-  extern const f32 lbl_803D8060[];
-  extern u8 lbl_804E71B0[];
-  M2C_UNK OSCreateAlarm(void *);
-  u8 *base = lbl_804E71B0;
-  s32 offset;
-  s32 index;
-  u32 a;
-  M2C_FIELD(arg0, s32 *, 0) = arg1;
-  M2C_FIELD(arg0, u8 *, 0x1C) = 0;
-  M2C_FIELD(arg0, f32 *, 4) = lbl_803D8060[0];
-  M2C_FIELD(arg0, s32 *, 0x20) = arg2;
-  M2C_FIELD(arg0, s32 *, 0x24) = 0;
-  new_var = (s32 *) (((s8 *) arg0) + 0x28);
-  *new_var = 0;
-  M2C_FIELD(arg0, u8 *, 0x40) = 0;
-  M2C_FIELD(arg0, u8 *, 0x41) = 0;
-  M2C_FIELD(arg0, u8 *, 0x44) = 1;
-  if (arg1 < 4)
-  {
-    a = (u32) base;
-    a = ((u32) base) + 8;
-    offset = arg1 * 0x30;
-    *((u8 *) (a + arg1)) = 0;
-    a = ((u32) base) + 8;
-    OSCreateAlarm((u8 *) (a + offset));
-    a = ((u32) base) + 0xC8;
-    OSCreateAlarm((u8 *) (a + offset));
-    index = arg1 * 4;
-    a = ((u32) base) + 0x188;
-    *((void **) (a + index)) = arg0;
-  }
+    extern const f32 lbl_803D8060[];
+   extern u8 lbl_804E71B0[];
+   M2C_UNK OSCreateAlarm(void *);
+   u8 *base = lbl_804E71B0;
+   s32 offset;
+   s32 index;
+   u32 a;
+   M2C_FIELD(arg0, s32 *, 0) = arg1;
+   M2C_FIELD(arg0, u8 *, 0x1C) = 0;
+   M2C_FIELD(arg0, f32 *, 4) = lbl_803D8060[0];
+   M2C_FIELD(arg0, s32 *, 0x20) = arg2;
+   M2C_FIELD(arg0, s32 *, 0x24) = 0;
+   M2C_FIELD(arg0, s32 *, 0x28) = 0;
+   M2C_FIELD(arg0, u8 *, 0x40) = 0;
+   M2C_FIELD(arg0, u8 *, 0x41) = 0;
+   M2C_FIELD(arg0, u8 *, 0x44) = 1;
+   if (arg1 < 4)
+   {
+     offset = arg1 * 0x30;
+     a = (u32) base;
+     *((u8 *) (a + arg1)) = 0;
+     a = ((u32) base) + 8;
+     OSCreateAlarm((u8 *) (a + offset));
+     a = ((u32) base) + 0xC8;
+     OSCreateAlarm((u8 *) (a + offset));
+     index = arg1 * 4;
+     a = ((u32) base) + 0x188;
+     *((void **) (a + index)) = arg0;
+   }
   return arg0;
 }
 #pragma opt_propagation reset
