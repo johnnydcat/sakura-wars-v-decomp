@@ -2809,7 +2809,6 @@ void fn_8029E880(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
 void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     u8 buf[0x14];
     s32 i;
