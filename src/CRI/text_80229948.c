@@ -38001,6 +38001,7 @@ void fn_80279E98(void *arg0) {
     s_saved74 = M2C_FIELD(arg0, s32 *, 0x38FC);
     s_saved78 = M2C_FIELD(arg0, s32 *, 0x3900);
 }
+#pragma pop
 
 void fn_80279F54(s32 base, s32 width, s32 height, void *arg3) {
     s32 alignedW;
