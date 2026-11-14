@@ -32456,7 +32456,6 @@ void fn_800E58E8(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-#pragma scheduling off
 void fn_800E597C(void *arg0) {
     struct Item { s16 id; s16 unk2; s16 val; u8 pad[8]; };
     void fn_8009429C(void *, s32 *);
