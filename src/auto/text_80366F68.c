@@ -11722,7 +11722,8 @@ state3:M2C_FIELD(arg0,s32*,0x38)++;{ int i; for(i=0;i<3;i++) ((s32*)&cmd4)[i]=((
 #pragma cplusplus on
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_common_subs off
+#pragma global_optimizer off
+#pragma peephole off
 extern "C" s32 fn_8037B8E0(void *arg0) {
  extern Cmd12 lbl_80439428[];
  extern u8 lbl_803DA160[];
@@ -13451,9 +13452,8 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *b = (f32 *)arg3;
     f32 len = b[0] - p[0];
     f32 pos = a[0] - p[0];
-    f32 ratio = pos / (lbl_805757D8 * len);
     f32 c = lbl_805757DC;
-    f32 w = lbl_805757EC - ratio;
+    f32 w = lbl_805757EC - pos / (lbl_805757D8 * len);
     f32 f = lbl_805757F0;
     f32 scale = lbl_805757D0 - p[0x11];
     f32 d, e;
