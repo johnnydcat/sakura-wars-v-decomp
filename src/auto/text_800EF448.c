@@ -69,6 +69,9 @@ static inline const u8 *ActorTableAtEEE8(const u8 *base, s32 offset) {
 static inline f32 ActorAddOffsetD63C(f32 base, f32 offset) {
     return base + offset;
 }
+static inline u8 *ActorRow10C708(s32 id) {
+    return (u8 *)M2C_FIELD(M2C_FIELD((void *)lbl_8056FFBC, void **, 0x50), void **, 0x20) + id * 0x17C;
+}
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
@@ -1740,8 +1743,6 @@ void *fn_800F0C64(void *arg0) {
 #pragma cats on
 #pragma cplusplus on
 extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
-#pragma push
-#pragma opt_propagation off
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
     extern M2C_UNK lbl_8056FFBC;
@@ -1773,7 +1774,6 @@ extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
         fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
                     lbl_805723B8, lbl_805723BC, lbl_805723BC);
     }
-#pragma pop
 }
 #pragma cplusplus reset
 #pragma pop
@@ -5479,8 +5479,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *dst;
-    void *mat;
+    register void *mat;
+    register void *dst;
     f32 temp_f1;
     s32 index;
 
@@ -5492,8 +5492,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        dst = M2C_FIELD(arg0, void **, 0x8C);
         mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
+        dst = M2C_FIELD(arg0, void **, 0x8C);
         M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
         M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
         M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
@@ -48671,6 +48671,7 @@ void fn_80148CE8(void *arg0) {
 #pragma cplusplus on
 #pragma global_optimizer off
 extern "C" void fn_80148D34(void *arg0) {
+#pragma opt_lifetimes off
 s32 fn_8014924C(void*,s32,s32);
 void fn_80165394(void*,s32,s32,s32,f32,f32);
 extern Entry lbl_80401440[16]; extern const f32 lbl_80572EF0;
@@ -48683,14 +48684,13 @@ void *mark4;
 void *mark5;
 void *mark6;
 void *mark7;
-s32 b,a; s32 sum,hi,lo,fC; void **list; u8 *entry; void *target,*obj;
+s32 b,a; s32 e,d,c,sum,hi,lo; void **list; u8 *entry; void *target,*obj;
 if(M2C_FIELD(arg0,s32*,0x19C)==6 && M2C_FIELD(arg0,s32*,0x48)==2) {
 entry=(u8*)&lbl_80401440[M2C_FIELD(arg0,s32*,0x198)];
 list=M2C_FIELD(arg0,void***,0x60);
 lo=M2C_FIELD(entry,s32*,0x14)*2;
 hi=M2C_FIELD(entry,s32*,0x20)+M2C_FIELD(entry,s32*,0x1C);
-fC=M2C_FIELD(entry,s32*,0xC);
-lo=fC+lo;
+lo=M2C_FIELD(entry,s32*,0xC)+lo;
 target=list[hi+lo+1];
 if(fn_8014924C(arg0,0,2)) {
 hi=M2C_FIELD(entry,s32*,0x24)+M2C_FIELD(entry,s32*,0x20);
@@ -48760,7 +48760,7 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     u32 j;
     void *target;
     void *obj;
-    struct { s32 value; } count;
+    s32 k;
     s32 result;
     s32 sp8;
 
@@ -48769,13 +48769,13 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     void **list = M2C_FIELD(arg0, void ***, 0x60);
     obj = list[0];
     entry = (u8 *)&lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
-    count.value = M2C_FIELD(entry, s32 *, 0xC);
-    target = *(void **)((u8 *)list + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C) + (count.value + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1) * 4);
+    k = M2C_FIELD(entry, s32 *, 0xC);
+    target = *(void **)((u8 *)list + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C) + (k + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1) * 4);
     }
     i = 1;
     j = 0;
     n = 4;
-    while (i < count.value + 1) {
+    while (i < k + 1) {
         if (j <= 1) fn_80165394(*(void **)((u8 *)M2C_FIELD(arg0, void ***, 0x60) + n), 0x14, 0, -1, lbl_80572EF0, lbl_80572EF0);
         else fn_80165394(*(void **)((u8 *)M2C_FIELD(arg0, void ***, 0x60) + n), 0, 0, -1, lbl_80572EF0, lbl_80572EF0);
         n += 4;
