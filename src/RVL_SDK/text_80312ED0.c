@@ -1438,7 +1438,6 @@ void fn_80313320(void) {
     extern M2C_UNK lbl_80570608;
     M2C_UNK level;
     void *gx;
-    u32 i;
     level = OSDisableInterrupts();
     *(volatile u8 *)0xCC008000 = 0x61;
     gx = __GXData;
