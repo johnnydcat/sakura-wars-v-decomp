@@ -934,6 +934,7 @@ static inline void SetStateD8064(s32 obj, Triple state) { fn_800D8064(obj,&state
 #pragma push
 #pragma pool_data on
 void fn_800D1F78(void *); void fn_800D1FEC(void *); void fn_800D2064(void *); void fn_800D2174(void *); void fn_800D2C44(void *); void fn_800D25A8(void *); void fn_800D28EC(void *); void fn_800D29B0(void *);
+void fn_800CF910(void *); void fn_800CF984(void *); void fn_800CFB4C(void *);
 s32 lbl_803ED060[3]={0,-1,(s32)fn_800D1F78};
 Triple lbl_803ED06C={0,-1,(s32)fn_800D1FEC};
 Triple lbl_803ED078={0,-1,(s32)fn_800D2064};
@@ -948,6 +949,9 @@ void fn_800D0180(void *);
 static Triple stateCFB4C_4={0,-1,(s32)fn_800D0180};
 static Triple stateCFB4C_5={0,-1,(s32)fn_800D0180};
 static Triple stateCFB4C_6={0,-1,(s32)fn_800D0180};
+Triple lbl_803ECFAC={0,-1,(s32)fn_800CF910};
+Triple lbl_803ECFB8={0,-1,(s32)fn_800CF984};
+Triple lbl_803ECFC4={0,-1,(s32)fn_800CFB4C};
 #pragma pop
 
 #pragma push
@@ -36857,10 +36861,6 @@ done:
 #pragma opt_propagation off
 void fn_800CFB4C(void *arg0) {
 #pragma cplusplus on
-    void fn_800D0180(void);
-    static Triple stateCFB4C_4 = {0, -1, (s32)fn_800D0180};
-    static Triple stateCFB4C_5 = {0, -1, (s32)fn_800D0180};
-    static Triple stateCFB4C_6 = {0, -1, (s32)fn_800D0180};
     s32 fn_800160C8(void);
     s32 fn_8000C10C(void);
     s32 fn_8000C1C8(void);
@@ -36884,6 +36884,9 @@ void fn_800CFB4C(void *arg0) {
     extern const f32 lbl_80572044;
     extern const f32 lbl_80572048;
     extern const f32 lbl_8057204C;
+    extern Triple stateCFB4C_4;
+    extern Triple stateCFB4C_5;
+    extern Triple stateCFB4C_6;
     s32 dir;
     s32 v;
     s32 saved;
