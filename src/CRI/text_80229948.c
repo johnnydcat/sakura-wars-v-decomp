@@ -1,5 +1,14 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void AdvanceQueue40520(s32 object, s32 next, s32 count, signed char state) {
+M2C_FIELD(object,s32*,0x24)=count;
+M2C_FIELD(object,s32*,0x1C)=next;
+if(state==1) M2C_FIELD(object,s8*,1)=2;
+}
+#pragma pop
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
@@ -11688,7 +11697,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -24477,7 +24486,7 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     self = (u8 *) arg0;
     buf = (u8 *) arg1;
     ret.value = 0;
-    found.value = ret.value;
+    found.value = 0;
     i = 4;
     n.value = M2C_FIELD(self, s32 *, 0xD58);
     while (i < arg2 - 3) {
@@ -24514,7 +24523,10 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(self, s32 *, 0xD94) = size;
         memcpy(M2C_FIELD(self, s32 *, 0xD8C), buf, size);
     }
-    return found.value != 0 ? found.value : ret.value;
+    if (found.value != 0) {
+        ret.value = found.value;
+    }
+    return ret.value;
 }
 #pragma use_lmw_stmw reset
 
