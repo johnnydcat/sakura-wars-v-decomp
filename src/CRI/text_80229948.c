@@ -26276,6 +26276,7 @@ static const u32 lbl_803D15D0[8] = {
 static const u32 lbl_803D15F0[4] = {
     0x01100205, 0x07000302, 0x0401010F, 0x010E0204,
 };
+#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma optimization_level 2
