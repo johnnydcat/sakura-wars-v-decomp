@@ -11746,8 +11746,8 @@ void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
     s32 cnt;
     u8 *p;
-    p = (u8 *)arg0;
     d = 0; c = 0; b = 0; a = 0;
+    p = (u8 *)arg0;
     if (M2C_FIELD(p, s32 *, 0x28)) {
         if ((s32)M2C_FIELD(p, u8 *, 3) == 1) {
             p = (u8 *)p + (M2C_FIELD(arg0, s32 *, 0x20) << 5);
@@ -14479,18 +14479,9 @@ extern const u8 lbl_803CE0E0[440];
 void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
-const u8 *message;
 s32 i;
 s32 remaining;
-if ((u32)arg0>7) {
-message=lbl_803CE0E0+0x47;
-if(message==0) state->report.fn(HookReportCallback(state)->arg,0);
-else {
-fn_80249920((s32)state->message,0x100,(s32)message,0xff);
-if(state->report.fn) state->report.fn(HookReportCallback(state)->arg,state->message);
-}
-return -1;
-}
+if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
 slot+=arg0*6;
 for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
@@ -14501,15 +14492,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) {
-message=lbl_803CE0E0+0x75;
-if(message==0) state->report.fn(HookReportCallback(state)->arg,0);
-else {
-fn_80249920((s32)state->message,0x100,(s32)message,0xff);
-if(state->report.fn) state->report.fn(HookReportCallback(state)->arg,state->message);
-}
-i=-1;
-}
+if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 
@@ -16232,9 +16215,9 @@ void fn_80249288(void) {
  volatile s32 *p;
  s32 settingsOff;
  s32 callbackOff;
+ p=lbl_80462198;
  settingsOff=0x10;
  callbackOff=0x68;
- p=lbl_80462198;
  settings=(volatile u8 *)p+settingsOff;
  callback=(volatile u8 *)p+callbackOff;
  while(p[0x9E8/4]==1) {
