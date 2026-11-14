@@ -16085,7 +16085,6 @@ void fn_80249034(void) {
 #pragma push
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-#pragma peephole off
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
@@ -17562,10 +17561,10 @@ struct {f32 *p;} first; f32 *b,*c; struct {f32 *p;} matrix;
 s32 i;
 const f32 *k=lbl_803CE9A8;
 fn_8024BAC8(lbl_80412488,s->m);
-b=(f32 *)lbl_8046D908[1];
-c=(f32 *)lbl_8046D908[2];
+b=s->b;
+c=s->c;
 matrix.p=(f32 *)(b+512);
-first.p=(f32 *)lbl_8046D908[0];
+first.p=s->a;
 for(i=0;i<256;i++) {
 s->out0[i*4+1]=s->m[0]**first.p+k[5];
 s->out0[i*4+2]=matrix.p[3]**first.p+k[5];
