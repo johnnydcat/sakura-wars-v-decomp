@@ -16635,7 +16635,6 @@ void fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
     u32 *p;
     s32 i;
     s32 ig, ir;
-    f32 fg, fb;
 
     if (arg0 != 0 && arg1 != 0 && arg2 != 0) {
         fn_8039EBFC(t, arg1, 0x40);
@@ -16651,15 +16650,13 @@ void fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
         fn_803A5810(arg0 + 0x10);
         fn_803A5454(arg0, &t[4], fn_803A5324(t[4]), fn_803A5770);
         c[3] = *(f32 *)&t[11];
-        fg = *(f32 *)&t[9];
-        c[1] = fg;
+        c[2] = *(f32 *)&t[10];
+        c[1] = *(f32 *)&t[9];
         c[0] = *(f32 *)&t[8];
-        fb = *(f32 *)&t[10];
-        c[2] = fb;
         ir = (s32)(lbl_80575C38 * c[0]);
-        ig = (s32)(lbl_80575C38 * fg);
+        ig = (s32)(lbl_80575C38 * c[1]);
         M2C_FIELD(arg0, u32 *, 0x38) = (((ig & 0xFF) << 8) | (ir & 0xFF)) |
-            (((s32)(lbl_80575C38 * c[3]) << 24) | (((s32)(lbl_80575C38 * fb) & 0xFF) << 16));
+            (((s32)(lbl_80575C38 * c[3]) << 24) | (((s32)(lbl_80575C38 * c[2]) & 0xFF) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[12];
@@ -17648,7 +17645,7 @@ s32 fn_803A8EA8(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling reset
 s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
     s32 fn_803A942C(s32 *, s32);
