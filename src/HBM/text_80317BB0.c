@@ -2422,23 +2422,6 @@ M2C_FIELD(list,void**,4)=obj;
 }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ClearVoices_8031B150(HBMVoice *v, u8 *hi, HBMVoice *third, u32 zero) {
-    v[0].active=zero; v[0].next=(HBMVoice*)zero; v[0].prev=(HBMVoice*)zero;
-    v[1].active=zero; v[1].next=(HBMVoice*)zero; v[1].prev=(HBMVoice*)zero;
-    third->active=zero; third->next=(HBMVoice*)zero; third->prev=(HBMVoice*)zero;
-    M2C_FIELD(hi,u8*,-0x4760)=zero; M2C_FIELD(hi,u32*,-0x475C)=zero; M2C_FIELD(hi,u32*,-0x4758)=zero;
-    M2C_FIELD(hi,u8*,-0x1934)=zero; M2C_FIELD(hi,u32*,-0x1930)=zero; M2C_FIELD(hi,u32*,-0x192C)=zero;
-    M2C_FIELD(hi,u8*,0x14F8)=zero; M2C_FIELD(hi,u32*,0x14FC)=zero; M2C_FIELD(hi,u32*,0x1500)=zero;
-    M2C_FIELD(hi,u8*,0x4324)=zero; M2C_FIELD(hi,u32*,0x4328)=zero; M2C_FIELD(hi,u32*,0x432C)=zero;
-    M2C_FIELD(hi,u32*,0x46B4)=zero; M2C_FIELD(hi,u32*,0x46B8)=zero;
-    M2C_FIELD(hi,void**,0x46B0)=(u8*)v+0x14700;
-    M2C_FIELD(hi,u32*,0x4334)=zero; M2C_FIELD(hi,u32*,0x4338)=zero; M2C_FIELD(hi,u32*,0x433C)=zero; M2C_FIELD(hi,u32*,0x4340)=zero; M2C_FIELD(hi,u32*,0x4348)=zero;
-}
-#pragma pop
-
 #pragma global_optimizer off
 void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
 #pragma dont_inline on
