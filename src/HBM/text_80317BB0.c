@@ -1721,9 +1721,8 @@ void *fn_80319920(void *arg0, s32 arg1, s32 arg2)
   M2C_FIELD(arg0, u8 *, 0x44) = 1;
   if (arg1 < 4)
   {
-    a = (u32) base;
-    a = ((u32) base) + 8;
     offset = arg1 * 0x30;
+    a = (u32) base;
     *((u8 *) (a + arg1)) = 0;
     a = ((u32) base) + 8;
     OSCreateAlarm((u8 *) (a + offset));
@@ -4900,7 +4899,7 @@ void fn_80322680(s32 arg0,s32 arg1) {
     extern M2C_UNK lbl_804E7368[24];
     u8 *walk;
     const f32 *pool=lbl_803D80A8;
-    s32 id,index,i,found,count,sel;
+    s32 id,index,i,found,count,sel,strOff;
     void *obj,*pane,*type; void *typeId;
     u16 len;
     u16 *str;
@@ -4910,7 +4909,7 @@ void fn_80322680(s32 arg0,s32 arg1) {
 #define FIND(id,type) FindHBMEntry((const s32*)((const u8*)pool+0x68),id,type)
 #define START(o) HBMStartAnimation(P(o))
 #define LOOK(name) ((VHBM1C150G*)M2C_FIELD(P(0x238),void**,0x10))->s15((void*)(name),1)
-#define STRP() M2C_FIELD((u8*)arg0+M2C_FIELD(obj,s32*,0x1C)*0x18+(id+2)*4,u16**,0xBC)
+#define STRP() M2C_FIELD((u8*)arg0+M2C_FIELD(obj,s32*,0x1C)*0x18+strOff,u16**,0xBC)
     id=fn_80323B50((void*)arg0,(void*)arg1);
     if(I(0x14)==2 && id!=-1){
     if(I(0)==0 && id<I(0xC)){
@@ -4919,7 +4918,7 @@ void fn_80322680(s32 arg0,s32 arg1) {
         index=FindHBMEntryCount((const s32*)((const u8*)pool+8),count,id+4,1);
         I(0x18)=index;HBMStartAnimation(PX(0x2C0));
         HBMNotify((void*)arg0,5);
-        if(I(0xA0+id*4)){
+        if(M2C_FIELD((u8*)arg0+id*4,s32*,0xA0)){
             I(0x14)=11;I(0)=2;
 #pragma cplusplus on
             pane=LOOK(lbl_80423944[2]);
@@ -4932,9 +4931,11 @@ foundType:
             pane=found?pane:NULL;
             obj=P(4);
             if(M2C_FIELD(obj,s32*,0x24)&(id+1)){
+                strOff=(id+2)*4;
                 str=STRP();
                 for(len=0;;len++){if(str[len]==0xFF1F || str[len]==0x3F)break;}
             }else{
+                strOff=(id+2)*4;
                 str=STRP();
                 for(len=0;;len++){if(str[len+1]==0x22)break;}
             }
