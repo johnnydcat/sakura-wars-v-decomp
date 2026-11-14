@@ -13501,11 +13501,6 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
-static inline f32 BlendAxis8037E858(f32 base, f32 a, f32 b, f32 k, f32 w, f32 c) {
-  f32 d = base - a;
-  f32 e = base - b;
-  return (d * k) + ((d * w) + (c * (e - (d * k))));
-}
 #pragma push
 #pragma opt_lifetimes on
 void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
