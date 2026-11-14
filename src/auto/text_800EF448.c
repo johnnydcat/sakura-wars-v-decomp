@@ -1762,11 +1762,7 @@ extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
     }
     p = (void *) lbl_8056FF88;
     other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-    if (p != NULL) {
-        p = M2C_FIELD(p, void **, 0x88);
-    } else {
-        p = NULL;
-    }
+    p = (p != NULL) ? M2C_FIELD(p, void **, 0x88) : NULL;
     if (p != NULL) {
         fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
                     lbl_805723B8, lbl_805723BC, lbl_805723BC);
@@ -4634,7 +4630,7 @@ void fn_800F5CFC(void *arg0) {
     {
         void **list = (void **)(lbl_8056FFBC + 0xBB4);
         u32 n = ((u32 *)list)[-1];
-        for (index.value = 0; n > index.value; index.value++) {
+        for (index.value = 0; index.value < n; index.value++) {
             M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
         }
     }
@@ -5476,8 +5472,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *mat;
-    void *dst;
+    f32 *mat;
+    f32 *dst;
     f32 temp_f1;
     s32 index;
 
@@ -5489,11 +5485,14 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
-        dst = M2C_FIELD(arg0, void **, 0x8C);
-        CopyActor732C(dst, mat);
+        dst = M2C_FIELD(arg0, f32 **, 0x8C);
+        mat = (f32 *)((u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10);
+        dst[0x13B] = mat[0x26];
+        dst[0x13C] = mat[0x27];
+        dst[0x13D] = mat[0x28];
+        dst[0x13E] = mat[0x29];
         obj = M2C_FIELD(arg0, void **, 0x46C);
-        dst = M2C_FIELD(arg0, void **, 0x8C);
+        dst = M2C_FIELD(arg0, f32 **, 0x8C);
         temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
         M2C_FIELD(arg0, f32 *, 0xC0) = temp_f1 + M2C_FIELD(obj, f32 *, 0xC0);
         fn_801C8D28(obj);
@@ -9287,6 +9286,7 @@ void fn_800FDC48(void *arg0, s32 arg1)
   extern const f32 lbl_80572504;
   extern const f32 lbl_80572508;
   extern const f32 lbl_8057250C;
+  s32 res;
   extern const f32 lbl_80572510;
   extern const f32 lbl_80572514;
   extern const f32 lbl_80572518;
@@ -9304,7 +9304,6 @@ void fn_800FDC48(void *arg0, s32 arg1)
   u8 mtxB[0x30];
   Vec4f_ED64 saved;
   u32 count;
-  s32 res;
   u32 i;
   void **actors;
   void *eff;
@@ -9317,7 +9316,8 @@ void fn_800FDC48(void *arg0, s32 arg1)
     case 0x2C:
       actors = M2C_FIELD(arg0, void **, 0x4C);
       res = ActorSubResFDC48(actors, (M2C_FIELD(arg0, s32 *, 0x60)) + 0x1B);
-      for (actors = (void **) (lbl_8056FFBC + 0xBB4), i = 0; i < count; actors++, i++)
+      actors = (void **) (lbl_8056FFBC + 0xBB4);
+      for (i = 0; i < count; actors++, i++)
     {
       actor = *actors;
       saved.v[0] = M2C_FIELD(actor, f32 *, 0xBC);
@@ -12467,9 +12467,9 @@ void fn_80102EAC(u8 *arg0) {
                 fn_803A1100(dir, dir);
                 p = *(u8 **)((u8 *)M2C_FIELD(arg0, u8 ***, 0x4EC) + i);
                 x = dir[0]; z = dir[1];
-                sumX = M2C_FIELD(p, f32 *, 0xBC) + x;
-                y = M2C_FIELD(p, f32 *, 0xC0) + lbl_80572604;
                 z = M2C_FIELD(p, f32 *, 0xC4) + z;
+                y = M2C_FIELD(p, f32 *, 0xC0) + lbl_80572604;
+                sumX = M2C_FIELD(p, f32 *, 0xBC) + x;
                 M2C_FIELD(p, f32 *, 0xBC) = sumX;
                 M2C_FIELD(p, f32 *, 0xC0) = y;
                 M2C_FIELD(p, f32 *, 0xC4) = z;
@@ -12728,7 +12728,7 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     u32 a4;
     u32 ac;
     u32 b0;
-#pragma scheduling 7450
+#pragma scheduling 7455
 
     if (arg1 != 0) {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
