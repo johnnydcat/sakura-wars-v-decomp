@@ -69,9 +69,6 @@ static inline const u8 *ActorTableAtEEE8(const u8 *base, s32 offset) {
 static inline f32 ActorAddOffsetD63C(f32 base, f32 offset) {
     return base + offset;
 }
-static inline u8 *ActorRow10C708(s32 id) {
-    return (u8 *)M2C_FIELD(M2C_FIELD((void *)lbl_8056FFBC, void **, 0x50), void **, 0x20) + id * 0x17C;
-}
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
@@ -10212,31 +10209,31 @@ s32 fn_800FF940(void *arg0, s32 arg1) {
     M2C_UNK fn_801C8110();
     extern void *lbl_8056FF68;
     s32 x;
-    s16 a, b, rem;
-    s32 v;
+ s16 a,b,rem;
+ s32 v;
     if (M2C_FIELD((s32 *) arg0 + arg1, s32 *, 0x60) != 0) return 0;
     x = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
     switch (arg1) {
     case 3:
         if (x == 0) {
-            arg0 = M2C_FIELD(arg0, void **, 0x4C);
-            b = M2C_FIELD(arg0, s16 *, 0x7E);
-            a = M2C_FIELD(arg0, s16 *, 0x7C);
-            rem = a % b;
-            v = rem ? rem : b;
-            if ((s16)(a + (b - v)) > 0) return 1;
+            arg0=M2C_FIELD(arg0,void**,0x4C);
+            b=M2C_FIELD(arg0,s16*,0x7E);
+            a=M2C_FIELD(arg0,s16*,0x7C);
+            rem=a%b;
+            v=rem ? rem : b;
+            if((s16)(a+(b-v))>0) return 1;
         }
         return 0;
     case 10: {
-        s16 a, b, rem;
+        s16 a,b,rem;
         s32 v;
         if (x > 0) {
-            arg0 = M2C_FIELD(arg0, void **, 0x4C);
-            b = M2C_FIELD(arg0, s16 *, 0x7E);
-            a = M2C_FIELD(arg0, s16 *, 0x7C);
-            rem = a % b;
-            v = rem ? rem : b;
-            if ((s16)(a + (b - v)) > 0) return 1;
+            arg0=M2C_FIELD(arg0,void**,0x4C);
+            b=M2C_FIELD(arg0,s16*,0x7E);
+            a=M2C_FIELD(arg0,s16*,0x7C);
+            rem=a%b;
+            v=rem ? rem : b;
+            if((s16)(a+(b-v))>0) return 1;
         }
         return 0;
     }
