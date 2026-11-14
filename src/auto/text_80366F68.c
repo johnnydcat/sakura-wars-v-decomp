@@ -1825,10 +1825,10 @@ typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
 void fn_803698A0(void *arg0, u8 *arg1) {
 M2C_UNK fn_80387F80(void *); void fn_80369D3C(void *,s32); void fn_80369BD8(void *,const void *); void fn_80369B04(s32,s32); void fn_80369B1C(s32,s32); M2C_UNK fn_80369C7C(void *,f32,f32);
 extern const Colors698A0 lbl_803D8D38; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
-const Colors698A0 *colors=&lbl_803D8D38;
+const u8 *colors=(const u8 *)&lbl_803D8D38;
 M2C_FIELD(arg0,s32 *,0)=0x54494C48;M2C_FIELD(arg0,u32 *,4)&=~0x20000000;
 fn_80387F80((u8 *)arg0+0x3C);fn_80369D3C(arg0,2);
-fn_80369BD8(arg0,lbl_803D8D38.a);fn_80369B04((s32)arg0,(s32)&colors->b);fn_80369B1C((s32)arg0,(s32)&colors->c);fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
+fn_80369BD8(arg0,(const void *)&lbl_803D8D38);fn_80369B04((s32)arg0,(s32)(colors+0x10));fn_80369B1C((s32)arg0,(s32)(colors+0x20));fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -16261,6 +16261,13 @@ void fn_80383D20(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
 }
 
+static inline s32 HdrAcceptCount_80383D94(void *hdr, s32 count) {
+    u32 cap = M2C_FIELD(hdr, u32 *, 4);
+    u32 size = ((u32)(count * 0x30) >> 4) + 2;
+    M2C_FIELD(hdr, s32 *, 8) = count;
+    return size < cap;
+}
+
 s32 fn_80383D94(s32 arg0) {
 typedef struct {
 s32 unk0; u32 unk4; s32 unk8; u8 padC[0x14];
@@ -16275,8 +16282,8 @@ Hdr *hdr=(Hdr *)arg0;
 s32 result=0;
 s32 count=lbl_80570AC0;
 u8 *dst;
-const u32 cap=hdr->unk4;
 u32 size=(((u32)(count*0x30))>>4)+2;
+u32 cap=hdr->unk4;
 s32 i;
 hdr->unk8=count;
 if(size<cap) {
