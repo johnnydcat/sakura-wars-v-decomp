@@ -591,6 +591,9 @@ config.libs = [
         "progress_category": "sdk",
         "objects": [
             Object(NonMatching, "CRI/text_80229948.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "CRI/text_8024B788.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "CRI/text_8025DC58.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "CRI/text_8026E0E8.c", extra_cflags=cflags_align4),
         ],
     },
     {
