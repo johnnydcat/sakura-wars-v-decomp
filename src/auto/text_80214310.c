@@ -495,13 +495,12 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma opt_aliasing off
 #pragma opt_common_subs off
 #pragma scheduling reset
-#pragma scheduling 7455
+#pragma scheduling 601
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     s32 data;
     s32 cmd;
     s32 err;
     s32 *src = arg1;
-    s32 *p;
     u32 val;
 
     cmd = arg0;
@@ -510,10 +509,8 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
     while (arg2 > 0) {
-        p = src;
-        *(s32 *)((u8 *)&data + 0) = *p;
-        src = p + 1;
-        err |= fn_80214BA0(&data, 4, 1) == 0;
+        data = *src;
+        err |= fn_80214BA0(&data, 4, (src++, 1)) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
         arg2 -= 4;
