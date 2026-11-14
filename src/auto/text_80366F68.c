@@ -16278,43 +16278,6 @@ void fn_80383D20(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
 }
 
-typedef struct {
-    s32 unk0; u32 unk4; s32 unk8; u8 padC[0x14];
-    s32 unk20; s32 unk24; s32 unk28; s32 unk2C;
-    s32 unk30; s32 unk34; s32 unk38; s32 unk3C;
-    u8 data[1][0x30];
-} SaveHdr60;
-extern Entry60 lbl_8056B770[64];
-extern s32 lbl_80570AC0;
-M2C_UNK fn_8039EBFC(void *, s32, s32);
-
-static inline s32 SaveHitHdr60(SaveHdr60 *hdr, s32 count, u32 cap) {
-    s32 result = 0;
-    u32 size = (((u32) (count * 0x30)) >> 4) + 2;
-    u8 *dst;
-    s32 i;
-
-    hdr->unk8 = count;
-    if (size < cap) {
-        hdr->unk30 = count;
-        hdr->unk38 = 2;
-        hdr->unk3C = 0;
-        if (count != 0) {
-            dst = (u8 *) hdr->data;
-            hdr->unk24 = lbl_8056B770[0].unk2C;
-            hdr->unk20 = 0;
-            hdr->unk2C = lbl_8056B770[0].unk28;
-            hdr->unk28 = 0;
-            for (i = 0; i < count; i++) {
-                fn_8039EBFC(dst, (s32) lbl_8056B770[i].data, 0x30);
-                dst += 0x30;
-            }
-            result = 1;
-        }
-    }
-    return result;
-}
-
 s32 fn_80383D94(s32 arg0) {
 typedef struct {
 s32 unk0; u32 unk4; s32 unk8; u8 padC[0x14];
@@ -16329,11 +16292,9 @@ Hdr *hdr=(Hdr *)arg0;
 s32 result=0;
 s32 count=lbl_80570AC0;
 u8 *dst;
-u32 size;
-u32 cap;
+const u32 cap=hdr->unk4;
+u32 size=(((u32)(count*0x30))>>4)+2;
 s32 i;
-cap=hdr->unk4;
-size=(((u32)(count*0x30))>>4)+2;
 hdr->unk8=count;
 if(size<cap) {
 hdr->unk30=count;
