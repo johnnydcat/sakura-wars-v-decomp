@@ -591,16 +591,14 @@ void fn_80337BD0(void *arg0) {
 void fn_80337C70(void) {
 s32 fn_8035A570(void);
 void fn_80337BD0(void *);
-extern s8 lbl_804E7428[16];
-ControllerInitState *state=(ControllerInitState*)lbl_804E7428; s32 off; s32 i; u8 *p; s32 j; s8 *q;
-if(fn_8035A570() && state->initialized==0) {
-q=state->channels;
-for(j=0;j<16;j++) *q++=-1;
-for(j=0;j<96;j++) *q++=-1;
-state->entries=state->storage;
+s32 off; s32 i; u8 *p; s32 j;
+if(fn_8035A570() && lbl_804E7AE0[0]==0) {
+for(j=0;j<16;j++) lbl_804E7428[j]=-1;
+for(j=0;j<96;j++) lbl_804E7438[j]=-1;
+lbl_804E749C[0]=(s32)lbl_804E74A0;
 for(i=0,off=0;i<16;i++,off+=0x64) {
-M2C_FIELD(state->entries+off,s32*,0)=0;
-p=state->entries+off;
+M2C_FIELD((u8*)lbl_804E749C[0]+off,s32*,0)=0;
+p=(u8*)lbl_804E749C[0]+off;
 M2C_FIELD(p,s32*,4)=0x50000000;
 M2C_FIELD(p,s32*,8)=0;
 M2C_FIELD(p,s32*,12)=-960;
@@ -621,8 +619,8 @@ M2C_FIELD(p,s16*,52)=0;
 M2C_FIELD(p,s16*,48)=0;
 fn_80337BD0(p);
 }
-state->mode=1;
-state->initialized=1;
+lbl_804E7498[0]=1;
+lbl_804E7AE0[0]=1;
 }
 }
 #pragma pop
