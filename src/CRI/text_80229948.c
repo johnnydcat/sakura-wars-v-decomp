@@ -1206,8 +1206,8 @@ typedef struct HookState {
 } HookState;
 extern HookState lbl_80460E38;
 static s32 lbl_80460E48[0x46];
-static struct HookSlot s_slots[8][6];
 static HookCallback lbl_804611A0[8];
+static struct HookSlot s_slots[8][6];
 static s32 s_running[8];
 static s32 s_counts[8];
 static inline void HookReportInvoke(void *report, void *message) {
@@ -25754,12 +25754,12 @@ void fn_8025AF9C(void *arg0) {
     u8 *b;
     s32 stride;
     s32 count;
+    s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
     a=M2C_FIELD(arg0,u8**,0x24);
     b=M2C_FIELD(arg0,u8**,0x28);
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
-        s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
         s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
