@@ -4547,18 +4547,26 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     fn_802371E8();
 }
 
+#pragma push
+#pragma scheduling off
+#pragma push
+#pragma peephole off
 M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
     void fn_802371E8(void);
+    s32 prev;
+    s32 one;
 
     fn_802371E4();
     fn_802371E4();
     fn_802371DC();
     if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
-        M2C_FIELD(arg0, u8 *, 0x4C) = 1;
-        if ((s32) M2C_FIELD(arg0, u8 *, 0x4B) == 1) {
+        prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
+        one = 1;
+        M2C_FIELD(arg0, u8 *, 0x4C) = (u8) one;
+        if (prev == 1) {
             M2C_FIELD(arg0, u8 *, 0x4B) = 0;
         }
     } else {
@@ -4574,6 +4582,8 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     fn_802371E0();
     fn_802371E8();
 }
+#pragma pop
+#pragma pop
 
 void fn_8022EE88(void *arg0) {
     void fn_802371DC(void);
