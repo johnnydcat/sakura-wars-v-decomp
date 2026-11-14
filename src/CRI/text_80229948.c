@@ -14369,8 +14369,6 @@ void fn_80244D04(void *arg0) {
 #pragma push
 #pragma opt_propagation off
 M2C_UNK fn_80244D08(void) {
- extern HookState lbl_80460E38;
- extern s32 lbl_80460E48[];
  HookState *state = &lbl_80460E38;
  if (state->callbacks[0].fn) {
  state->callbacks[0].fn(lbl_80460E48[1]);
@@ -15968,10 +15966,8 @@ void fn_80248E40(void *arg0, s32 arg1) {
  u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
- s32 f;
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0; f=arg1;
- m16=f&16; m1=f&1; m2=f&2; m4=f&4; m8=f&8; m15=f&15;
+ p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
@@ -16208,6 +16204,7 @@ void fn_80249288(void) {
  volatile u8 *callback;
  volatile u8 *settings;
  s32 zero=0;
+ s32 result;
  volatile s32 *p;
  s32 settingsOff;
  s32 callbackOff;
@@ -16217,7 +16214,6 @@ void fn_80249288(void) {
  settings=(volatile u8 *)p+settingsOff;
  callback=(volatile u8 *)p+callbackOff;
  while(p[0x9E8/4]==1) {
- s32 result;
  p[0x54/4]++;
  result=fn_80245BD0();
  if(result==0 || p[0x44/4]==1) {
@@ -16225,7 +16221,7 @@ void fn_80249288(void) {
  p[0x44/4]=zero;
  fn_803546C0((s32)(p+0x398/4),M2C_FIELD(settings,volatile s32 *,0x18));
  }
- func=(void (*)(s32))M2C_FIELD(callback,volatile s32 *,0);
+ func=(void (*)(s32))p[0x68/4];
  if(func) func(M2C_FIELD(callback,volatile s32 *,4));
  if(result==0 && p[8/4]==1) OSResumeThread(p+0x6B8/4);
  OSSuspendThread((void *)(p+0x398/4));
@@ -16257,7 +16253,7 @@ void fn_8024935C(void) {
     extern void fn_80249230();
     extern void fn_80249288();
     s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
-    s32 fn_80353450();
+    s32 OSGetCurrentThread();
     s32 fn_803547B0();
     M2C_UNK fn_803546C0(s32, s32);
     s32 OSDisableInterrupts(void);
@@ -16273,14 +16269,18 @@ void fn_8024935C(void) {
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    OSCreateThread(p + 0x1E, fn_80249158, 0, stack + 0x1000, 0x1000, thread[1], 1);
+    stack += 0x1000;
+    OSCreateThread(p + 0x1E, fn_80249158, 0, stack, 0x1000, thread[1], 1);
     stack = (u8 *)(p + 0x744);
-    OSCreateThread(p + 0x67E, fn_80249188, 0, stack + 0x2000, 0x2000, thread[3], 1);
+    stack += 0x2000;
+    OSCreateThread(p + 0x67E, fn_80249188, 0, stack, 0x2000, thread[3], 1);
     stack = (u8 *)(p + 0x100A);
-    OSCreateThread(p + 0xF44, fn_80249230, 0, stack + 0x2000, 0x2000, thread[4], 1);
+    stack += 0x2000;
+    OSCreateThread(p + 0xF44, fn_80249230, 0, stack, 0x2000, thread[4], 1);
     stack = (u8 *)(p + 0x180A);
-    OSCreateThread(p + 0xE6, fn_80249288, 0, stack + 0x2000, 0x2000, thread[6], 1);
-    lbl_8046A1C0[0] = fn_80353450();
+    stack += 0x2000;
+    OSCreateThread(p + 0xE6, fn_80249288, 0, stack, 0x2000, thread[6], 1);
+    lbl_8046A1C0[0] = OSGetCurrentThread();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
         OSDisableScheduler();
@@ -16327,13 +16327,15 @@ void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *const volatile lbl_803CE860[];
     volatile s32 *const base = lbl_80462198;
-    register s32 *const settings = (s32 *)(lbl_80462198 + 4);
+    s32 *settings;
+    s32 settingsOff = 0x10;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
+        settings = (s32 *)((u8 *)base + settingsOff);
         if (arg0 == 0) {
             settings[5] = 0x10;
             base[4] = 1;
@@ -38058,7 +38060,6 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 *t = (s32 *)(arg0 + 0x38F8);
     s32 addr;
     s32 i;
-    s32 zero;
 
     if (base == 0 || count == 0 || stride == 0) {
         t[0] = 0; t[1] = 0; t[2] = 0; t[3] = 0; t[4] = 0; t[5] = 0; t[6] = 0; t[7] = 0;
@@ -38071,8 +38072,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     if (count < M2C_FIELD(arg0, s32 *, 0x30) + 3) {
         return fn_80272BE8(arg0, 0xFF000F1D);
     }
-    zero = 0;
-    t[4] = zero;
+    t[4] = 0;
     t[0] = base;
     t[1] = count;
     t[2] = stride;
@@ -38082,7 +38082,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     for (i = 0; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
-        t[6] = zero;
+        t[6] = 0;
         t += 2;
     }
     return 0;
