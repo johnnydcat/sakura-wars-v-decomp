@@ -21244,6 +21244,7 @@ void fn_801ACBC8(void *arg0) {
 
 #pragma push
 #pragma opt_common_subs off
+#pragma scheduling reset
 void fn_801ACBDC(void *arg0) {
  s32 fn_801887C4(void);
  void fn_801ACEB4(void *, void *);
@@ -26053,6 +26054,8 @@ u32 i;
 void *manager,*actor,*other,*owner;
 f32 distance;
 
+f32 y0,z,y,x,y1;
+f32 sum,scale,zero;
 camera=fn_8000FBB0(1);
 M2C_FIELD(arg0,f32*,0xA0)=lbl_80573710;
 actor=M2C_FIELD(arg0,void**,0x48);
@@ -26076,26 +26079,25 @@ lbl_80573704*(M2C_FIELD(actor,f32*,0x280)+M2C_FIELD(actor,f32*,0x290)));
 context=M2C_FIELD(camera,void**,0x28);
 fn_8036EEEC((s32)context,fn_8035EB38(M2C_FIELD(camera,void**,0x24)),&pos,(u8*)arg0+0x84);
 {
-struct { f32 v; } horizontal, vertical;
-f32 minimum, depth;
+f32 minimum, depth, vertical, horizontal;
 f32 depthOffset, baseDepth, yOffset, yValue, xOffset, xValue;
 xValue=M2C_FIELD(arg0,f32*,0x84);
 xOffset=lbl_80573714;
 yValue=M2C_FIELD(arg0,f32*,0x88);
 xValue-=xOffset;
-horizontal.v=xValue;
+horizontal=xValue;
 yOffset=lbl_80573718;
 minimum=lbl_805736C0;
 yValue-=yOffset;
-vertical.v=yValue;
+vertical=yValue;
 baseDepth=lbl_805736E4;
 depthOffset=M2C_FIELD(arg0,f32*,0xA0);
-M2C_FIELD(arg0,f32*,0x84)=horizontal.v;
+M2C_FIELD(arg0,f32*,0x84)=horizontal;
 depthOffset+=baseDepth;
 depth=depthOffset;
-M2C_FIELD(arg0,f32*,0x88)=vertical.v;
+M2C_FIELD(arg0,f32*,0x88)=vertical;
 M2C_FIELD(arg0,f32*,0x8C)=depth;
-if(horizontal.v<minimum) M2C_FIELD(arg0,f32*,0x84)=minimum;
+if(horizontal<minimum) M2C_FIELD(arg0,f32*,0x84)=minimum;
 }
 if(M2C_FIELD(arg0,f32*,0x84)>lbl_8057371C) M2C_FIELD(arg0,f32*,0x84)=lbl_8057371C;
 if(M2C_FIELD(arg0,f32*,0x88)<lbl_80573720) M2C_FIELD(arg0,f32*,0x88)=lbl_80573720;
@@ -30531,11 +30533,8 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
     lo = a & 0xF;
     hi = (a >> 4) & 0xF;
-    if (lo == (b & 0xF)) {
-        b = (b >> 4) & 0xF;
-        if (hi == b) {
-            var_r3 = 1;
-        }
+    if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
+        var_r3 = 1;
     }
     return var_r3;
 }
