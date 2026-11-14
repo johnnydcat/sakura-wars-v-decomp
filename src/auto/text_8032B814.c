@@ -128,11 +128,11 @@ extern "C" void fn_803313F0(void *,void *);
 extern "C" void *fn_803273A0(void *,void *,void *);
 extern "C" void *memset(void *,s32,u32);
 extern "C" void fn_8000D810();
-extern "C" M2C_UNK fn_803427E0(s32,s32);
+extern "C" M2C_UNK MEMFreeToAllocator(s32,s32);
 extern "C" void fn_803250B0(void *);
 extern "C" void fn_80215728(void *,void (*)(void *),s32,s32);
 extern "C" void fn_8032A3F0(void *,s32);
-extern "C" void *fn_803427D0(s32, u32);
+extern "C" void *MEMAllocFromAllocator(s32, u32);
 extern "C" s32 fn_80220720(s32);
 #pragma cplusplus off
 
@@ -204,7 +204,7 @@ if(font) M2C_FIELD(arg0,void**,0xE0)=font;
 else {
 resource=M2C_FIELD(arg2,Resource8032B814**,12)->get(0x666F6E74,name,0);
 if(resource) {
-mem=fn_803427D0(lbl_804E73B8[0],0x18);
+mem=MEMAllocFromAllocator(lbl_804E73B8[0],0x18);
 if(mem) {
 font=mem;
 if(mem) font=fn_80331350(mem);
@@ -214,7 +214,7 @@ M2C_FIELD(arg0,u8*,0xFD)|=0x80;
 }
 }
 }
-mem=fn_803427D0(lbl_804E73B8[0],0x5C);
+mem=MEMAllocFromAllocator(lbl_804E73B8[0],0x5C);
 if(mem) {
 table=M2C_FIELD(arg2,u8**,8);
 table+=M2C_FIELD(table+M2C_FIELD(arg1,u16*,0x50)*4,u32*,12);
@@ -239,7 +239,7 @@ M2C_FIELD(arg0,void **,0)=lbl_8042408C;
 if((M2C_FIELD(arg0,u8 *,0xFD)>>7)&1) {
 p=M2C_FIELD(arg0,Base8032B814 **,0xE0);
 p->v00(-1);
-fn_803427E0(lbl_804E73B8[0],M2C_FIELD(arg0,s32 *,0xE0));
+MEMFreeToAllocator(lbl_804E73B8[0],M2C_FIELD(arg0,s32 *,0xE0));
 M2C_FIELD(arg0,Flags8032B814 *,0xFD).owned=0;
 }
 M2C_FIELD(arg0,Base8032B814 **,0xE0)=0;
@@ -253,7 +253,7 @@ M2C_FIELD(arg0,f32 *,0xE4)=size[0];M2C_FIELD(arg0,f32 *,0xE8)=size[1];
 p=M2C_FIELD(arg0,Base8032B814 **,0x28);
 if(p && !M2C_FIELD(p,u8 *,0x54)) {
 p->v00(-1);
-fn_803427E0(lbl_804E73B8[0],M2C_FIELD(arg0,s32 *,0x28));
+MEMFreeToAllocator(lbl_804E73B8[0],M2C_FIELD(arg0,s32 *,0x28));
 M2C_FIELD(arg0,Base8032B814 **,0x28)=0;
 }
 ((Base8032B814 *)arg0)->fn68();
@@ -522,7 +522,7 @@ extern "C" void fn_8032C8E0(Base8032B814 *arg0, s32 arg1) {
         size = (arg1 + 1) * 2;
         if (size > M2C_FIELD(arg0, u16 *, 0xF8)) {
             arg0->fn68();
-            p = fn_803427D0(lbl_804E73B8[0], size);
+            p = MEMAllocFromAllocator(lbl_804E73B8[0], size);
             M2C_FIELD(arg0, void **, 0xD4) = p;
             if (p != NULL) {
                 M2C_FIELD(arg0, u16 *, 0xF8) = size;
@@ -533,13 +533,13 @@ extern "C" void fn_8032C8E0(Base8032B814 *arg0, s32 arg1) {
 #pragma cplusplus off
 
 void fn_8032C960(void *arg0) {
-    M2C_UNK fn_803427E0(s32, s32);
+    M2C_UNK MEMFreeToAllocator(s32, s32);
     extern s32 lbl_804E73B8[];
     s32 temp_r4;
 
     temp_r4 = M2C_FIELD(arg0, s32 *, 0xD4);
     if (temp_r4 != 0) {
-        fn_803427E0(lbl_804E73B8[0], temp_r4);
+        MEMFreeToAllocator(lbl_804E73B8[0], temp_r4);
         M2C_FIELD(arg0, s32 *, 0xD4) = 0;
         M2C_FIELD(arg0, s16 *, 0xF8) = 0;
     }

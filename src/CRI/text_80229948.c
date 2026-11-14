@@ -866,7 +866,7 @@ extern const s32 lbl_803D1C64[25];
 extern u8 lbl_804552C4[12];
 s32 fn_80304440(void *);
 s32 fn_803086D0(void *);
-void fn_8034BE40(void *, u32);
+void DCStoreRange(void *, u32);
 s32 fn_802554A0(void *, s32);
 extern const char lbl_803CF5AC[];
 s32 fn_80251E60(s32);
@@ -11145,7 +11145,7 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  excess=need-limit;
  tail=M2C_FIELD(arg0,u8**,8)+size-excess;
  memset(tail,0,excess);
- fn_8034BE40(tail,excess);
+ DCStoreRange(tail,excess);
  }
  M2C_FIELD(arg0,u8*,2)=1; lbl_804552C4[4]=1; return;
  partial:
@@ -48498,7 +48498,7 @@ void fn_802930B4(s32 arg0, s32 arg1, s32 arg2, ...)
   void OSReport(const char *, ...);
   void fn_8034CB60(s32, va_list);
   void OSCreateAlarm(void *);
-  void fn_8034B0C0(void *);
+  void OSCancelAlarm(void *);
   void OSSetAlarm(void *, u64, void (*)(void));
   void fn_80293250(void);
   extern void *lbl_8057013C;
@@ -48542,7 +48542,7 @@ void fn_802930B4(s32 arg0, s32 arg1, s32 arg2, ...)
           lbl_80570140 = 1;
         }
         alarm = lbl_8048BA60;
-        fn_8034B0C0(alarm);
+        OSCancelAlarm(alarm);
         M2C_FIELD(lbl_8057013C, u8 *, 0x22) = 1;
         if (delay)
         {

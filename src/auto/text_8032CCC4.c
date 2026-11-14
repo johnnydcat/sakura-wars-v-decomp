@@ -3,7 +3,7 @@
 
 #pragma cplusplus on
 struct Pooled8032CCC4 { virtual ~Pooled8032CCC4(); };
-extern "C" void fn_803427E0(void *, void *);
+extern "C" void MEMFreeToAllocator(void *, void *);
 extern "C" void *lbl_804E73B8[];
 extern "C" u8 lbl_80424174[];
 extern "C" void fn_80325210(void *);
@@ -93,7 +93,7 @@ void *fn_8032CCD0(void *arg0,void *arg1,void *arg2) {
  void fn_80327390(void *);void fn_803251F0(void *);
  void fn_80215630(void *,void (*)(void*),void (*)(void*),s32,s32);
  void fn_80325260(void*,u8);void fn_803253F0(void*,void*,u8);
- void *fn_803427D0(void*,s32);void *fn_803273A0(void*,void*,void*);
+ void *MEMAllocFromAllocator(void*,s32);void *fn_803273A0(void*,void*,void*);
  u32 *offsets;s32 count;s32 ofs;u32 *table;s32 i; u8 *block;void *colors;u8 *entry;void *p;void *data;
  fn_8032A2D0(arg0,arg1,arg2);
  colors=(u8*)arg0+0xE4;M2C_FIELD(arg0,void**,0)=lbl_80424174;
@@ -112,11 +112,11 @@ void *fn_8032CCD0(void *arg0,void *arg1,void *arg2) {
  fn_80325260((u8*)arg0+0xF4,(u8)count);
  if(M2C_FIELD(arg0,u8*,0xF4))fn_803253F0((u8*)arg0+0xF4,block+0x14,(u8)count);
  }
- p=fn_803427D0(lbl_804E73B8[0],0x5C);
+ p=MEMAllocFromAllocator(lbl_804E73B8[0],0x5C);
  if(p) {data=M2C_FIELD(arg2,u8**,8)+table[M2C_FIELD(block,u16*,0x10)];if(p)p=fn_803273A0(p,data,arg2);M2C_FIELD(arg0,void**,0x28)=p;}
  M2C_FIELD(arg0,u8*,0x100)=0;M2C_FIELD(arg0,void**,0xFC)=0;
  if(M2C_FIELD(arg1,u8*,0x5C)) {
- p=fn_803427D0(lbl_804E73B8[0],(M2C_FIELD(arg1,u8*,0x5C)*8)&0x7F8);
+ p=MEMAllocFromAllocator(lbl_804E73B8[0],(M2C_FIELD(arg1,u8*,0x5C)*8)&0x7F8);
  M2C_FIELD(arg0,void**,0xFC)=p;
  if(p) {
  M2C_FIELD(arg0,u8*,0x100)=M2C_FIELD(arg1,u8*,0x5C);
@@ -125,7 +125,7 @@ void *fn_8032CCD0(void *arg0,void *arg1,void *arg2) {
  entry=(u8*)arg1+*offsets;
  M2C_FIELD(M2C_FIELD(arg0,u8**,0xFC),u8*,ofs)=entry[2];
  M2C_FIELD(M2C_FIELD(arg0,u8**,0xFC)+ofs,void**,4)=0;
- p=fn_803427D0(lbl_804E73B8[0],0x5C);
+ p=MEMAllocFromAllocator(lbl_804E73B8[0],0x5C);
  if(p){data=M2C_FIELD(arg2,u8**,8)+table[M2C_FIELD(entry,u16*,0)];if(p)p=fn_803273A0(p,data,arg2);M2C_FIELD(M2C_FIELD(arg0,u8**,0xFC)+ofs,void**,4)=p;}
  }
  }}
@@ -144,14 +144,14 @@ if(M2C_FIELD(arg0,void**,0xfc)!=NULL) {
 for(i=0,ofs=0;i<M2C_FIELD(arg0,u8*,0x100);ofs+=8,i++) {
 child=M2C_FIELD(M2C_FIELD(arg0,u8**,0xfc)+ofs,Pooled8032CCC4**,4);
 child->~Pooled8032CCC4();
-fn_803427E0(lbl_804E73B8[0],M2C_FIELD(M2C_FIELD(arg0,u8**,0xfc)+ofs,void**,4));
+MEMFreeToAllocator(lbl_804E73B8[0],M2C_FIELD(M2C_FIELD(arg0,u8**,0xfc)+ofs,void**,4));
 }
-fn_803427E0(lbl_804E73B8[0],M2C_FIELD(arg0,void**,0xfc));
+MEMFreeToAllocator(lbl_804E73B8[0],M2C_FIELD(arg0,void**,0xfc));
 }
 child=M2C_FIELD(arg0,Pooled8032CCC4**,0x28);
 if(child!=NULL && M2C_FIELD(child,u8*,0x54)==0) {
 child->~Pooled8032CCC4();
-fn_803427E0(lbl_804E73B8[0],M2C_FIELD(arg0,void**,0x28));
+MEMFreeToAllocator(lbl_804E73B8[0],M2C_FIELD(arg0,void**,0x28));
 M2C_FIELD(arg0,void**,0x28)=NULL;
 }
 fn_80325210((u8*)arg0+0xf4);

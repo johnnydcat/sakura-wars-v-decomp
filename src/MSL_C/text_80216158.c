@@ -4760,15 +4760,15 @@ s32 fwide(void *file, s32 mode) {
 s32 fn_80220874(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 OSGetConsoleType();
     M2C_UNK fn_80227FF0(s32, s32, s32 *, s32);
-    s32 fn_8030D120(M2C_UNK);
-    s32 fn_8030D170(s32, s32);
+    s32 InitializeUART(M2C_UNK);
+    s32 WriteUARTN(s32, s32);
     extern s32 lbl_80570070;
     s32 var_r3;
 
     if (!(OSGetConsoleType() & 0x20000000)) {
         var_r3 = 0;
         if ((s32) lbl_80570070 == 0) {
-            var_r3 = fn_8030D120(0xE100);
+            var_r3 = InitializeUART(0xE100);
             if (var_r3 == 0) {
                 lbl_80570070 = 1;
             }
@@ -4776,7 +4776,7 @@ s32 fn_80220874(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
         if (var_r3 != 0) {
             return 1;
         }
-        if (fn_8030D170(arg1, *arg2) != 0) {
+        if (WriteUARTN(arg1, *arg2) != 0) {
             *arg2 = 0;
             return 1;
         }

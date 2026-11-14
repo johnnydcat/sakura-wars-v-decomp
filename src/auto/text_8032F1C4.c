@@ -634,25 +634,25 @@ static inline void SetPair8032FA10(s32 *p) {
 
 #pragma cplusplus on
 extern "C" void fn_8032FA10(void *arg0) {
-    M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
-    M2C_UNK fn_803127D0();
-    M2C_UNK fn_80312810(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80312C50(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80312EA0(M2C_UNK);
-    M2C_UNK fn_80314AA0(M2C_UNK);
-    M2C_UNK fn_80314AD0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
+    M2C_UNK GXClearVtxDesc();
+    M2C_UNK GXSetVtxAttrFmt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTexCoordGen2(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetNumTexGens(M2C_UNK);
+    M2C_UNK GXSetNumChans(M2C_UNK);
+    M2C_UNK GXSetChanCtrl(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80315EB0(M2C_UNK);
     M2C_UNK fn_80315ED0(M2C_UNK);
-    M2C_UNK fn_80315F90(M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316030(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316070(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_803160B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316110(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316340(M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316380(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316440(M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_803164D0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316630(M2C_UNK);
+    M2C_UNK GXSetTevOp(M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevColorIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevAlphaIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevColorOp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevAlphaOp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevSwapMode(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevSwapModeTable(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetZTexture(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevOrder(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetNumTevStages(M2C_UNK);
     M2C_UNK fn_80316660(M2C_UNK, void *, f32, f32, f32, f32);
     M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     void fn_80330D20(s32 *, s32 *);
@@ -674,27 +674,27 @@ extern "C" void fn_8032FA10(void *arg0) {
     } \
     sp = M2C_FIELD(s, s32 *, 4); \
     fn_80316660(0, &sp, lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0]); \
-    fn_80316380(0, 0, 1, 2, 3); \
-    fn_80316440(0, 0x11, 0); \
-    fn_80314AA0(1); \
-    fn_80314AD0(4, 0, 0, 1, 0, 0, 2); \
-    fn_80314AD0(5, 0, 0, 0, 0, 0, 2); \
-    fn_80312EA0(1); \
-    fn_80312C50(0, 1, 4, 0x3C, 0, 0x7D); \
+    GXSetTevSwapModeTable(0, 0, 1, 2, 3); \
+    GXSetZTexture(0, 0x11, 0); \
+    GXSetNumChans(1); \
+    GXSetChanCtrl(4, 0, 0, 1, 0, 0, 2); \
+    GXSetChanCtrl(5, 0, 0, 0, 0, 0, 2); \
+    GXSetNumTexGens(1); \
+    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D); \
     fn_80315EB0(0); \
     fn_803169A0(1, 4, 5, 0xF); \
-    fn_80316630(1); \
+    GXSetNumTevStages(1); \
     fn_80315ED0(0); \
-    fn_80316340(0, 0, 0); \
-    fn_803164D0(0, 0, 0, 4);
+    GXSetTevSwapMode(0, 0, 0); \
+    GXSetTevOrder(0, 0, 0, 4);
 #define TAIL \
-    fn_80312810(0, 9, 1, 4, 0); \
-    fn_80312810(0, 0xB, 1, 5, 0); \
-    fn_80312810(0, 0xD, 1, 2, 0xF); \
-    fn_803127D0(); \
-    fn_80312380(9, 1); \
-    fn_80312380(0xB, 1); \
-    fn_80312380(0xD, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0); \
+    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0); \
+    GXSetVtxAttrFmt(0, 0xD, 1, 2, 0xF); \
+    GXClearVtxDesc(); \
+    GXSetVtxDesc(9, 1); \
+    GXSetVtxDesc(0xB, 1); \
+    GXSetVtxDesc(0xD, 1);
 
     s = lbl_804E73E0;
     kp = (s32 *)(s + 8);
@@ -712,35 +712,35 @@ extern "C" void fn_8032FA10(void *arg0) {
         case 0:
         case 1:
             INIT(sp18)
-            fn_80316030(0, 0xF, 0xF, 0xF, 0xA);
-            fn_80316070(0, 7, 4, 5, 7);
-            fn_803160B0(0, 0, 0, 0, 1, 0);
-            fn_80316110(0, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(0, 0xF, 0xF, 0xF, 0xA);
+            GXSetTevAlphaIn(0, 7, 4, 5, 7);
+            GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
             TAIL
             break;
         case 2:
         case 3:
             INIT(sp14)
-            fn_80315F90(0, 0);
+            GXSetTevOp(0, 0);
             TAIL
             break;
         case 4:
         case 5:
         case 6:
             INIT(sp10)
-            fn_80315F90(0, 0);
+            GXSetTevOp(0, 0);
             TAIL
             break;
         default:
             INIT(spC)
-            fn_80315F90(0, 0);
+            GXSetTevOp(0, 0);
             TAIL
             break;
         }
         return;
     }
     INIT(sp8)
-    fn_80315F90(0, 0);
+    GXSetTevOp(0, 0);
     TAIL
 #undef INIT
 #undef TAIL
@@ -969,25 +969,25 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
 
 void fn_80330D20(s32 *arg0, s32 *arg1) {
     struct Col { u8 r, g, b, a; };
-    M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
-    M2C_UNK fn_803127D0();
-    M2C_UNK fn_80312810(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80312C50(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80312EA0(M2C_UNK);
-    M2C_UNK fn_80314AA0(M2C_UNK);
-    M2C_UNK fn_80314AD0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
+    M2C_UNK GXClearVtxDesc();
+    M2C_UNK GXSetVtxAttrFmt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTexCoordGen2(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetNumTexGens(M2C_UNK);
+    M2C_UNK GXSetNumChans(M2C_UNK);
+    M2C_UNK GXSetChanCtrl(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80315EB0(M2C_UNK);
     M2C_UNK fn_80315ED0(M2C_UNK);
-    M2C_UNK fn_80316030(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316070(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_803160B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316110(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316170(M2C_UNK, void *);
-    M2C_UNK fn_80316340(M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316380(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316440(M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_803164D0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316630(M2C_UNK);
+    M2C_UNK GXSetTevColorIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevAlphaIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevColorOp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevAlphaOp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevColor(M2C_UNK, void *);
+    M2C_UNK GXSetTevSwapMode(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevSwapModeTable(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetZTexture(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetTevOrder(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetNumTevStages(M2C_UNK);
     M2C_UNK fn_80316660(M2C_UNK, void *, f32, f32, f32, f32);
     M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     extern u8 lbl_804E73E0[];
@@ -1002,41 +1002,41 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
     }
     sp8 = lbl_804E73E4[0];
     fn_80316660(0, &sp8, lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0]);
-    fn_80316380(0, 0, 1, 2, 3);
-    fn_80316440(0, 0x11, 0);
-    fn_80314AA0(1);
-    fn_80314AD0(4, 0, 0, 1, 0, 0, 2);
-    fn_80314AD0(5, 0, 0, 0, 0, 0, 2);
-    fn_80312EA0(1);
-    fn_80312C50(0, 1, 4, 0x3C, 0, 0x7D);
+    GXSetTevSwapModeTable(0, 0, 1, 2, 3);
+    GXSetZTexture(0, 0x11, 0);
+    GXSetNumChans(1);
+    GXSetChanCtrl(4, 0, 0, 1, 0, 0, 2);
+    GXSetChanCtrl(5, 0, 0, 0, 0, 0, 2);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
     fn_80315EB0(0);
     fn_803169A0(1, 4, 5, 0xF);
-    fn_80316630(2);
+    GXSetNumTevStages(2);
     fn_80315ED0(0);
     fn_80315ED0(1);
-    fn_80316340(0, 0, 0);
-    fn_80316340(1, 0, 0);
-    fn_803164D0(0, 0, 0, 0xFF);
+    GXSetTevSwapMode(0, 0, 0);
+    GXSetTevSwapMode(1, 0, 0);
+    GXSetTevOrder(0, 0, 0, 0xFF);
     sp10 = *arg0;
-    fn_80316170(1, &sp10);
+    GXSetTevColor(1, &sp10);
     spC = *arg1;
-    fn_80316170(2, &spC);
-    fn_80316030(0, 2, 4, 8, 0xF);
-    fn_80316070(0, 1, 2, 4, 7);
-    fn_803160B0(0, 0, 0, 0, 1, 0);
-    fn_80316110(0, 0, 0, 0, 1, 0);
-    fn_803164D0(1, 0xFF, 0xFF, 4);
-    fn_80316030(1, 0xF, 0, 0xA, 0xF);
-    fn_80316070(1, 7, 0, 5, 7);
-    fn_803160B0(1, 0, 0, 0, 1, 0);
-    fn_80316110(1, 0, 0, 0, 1, 0);
-    fn_80312810(0, 9, 1, 4, 0);
-    fn_80312810(0, 0xB, 1, 5, 0);
-    fn_80312810(0, 0xD, 1, 2, 0xF);
-    fn_803127D0();
-    fn_80312380(9, 1);
-    fn_80312380(0xB, 1);
-    fn_80312380(0xD, 1);
+    GXSetTevColor(2, &spC);
+    GXSetTevColorIn(0, 2, 4, 8, 0xF);
+    GXSetTevAlphaIn(0, 1, 2, 4, 7);
+    GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+    GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+    GXSetTevOrder(1, 0xFF, 0xFF, 4);
+    GXSetTevColorIn(1, 0xF, 0, 0xA, 0xF);
+    GXSetTevAlphaIn(1, 7, 0, 5, 7);
+    GXSetTevColorOp(1, 0, 0, 0, 1, 0);
+    GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+    GXSetVtxAttrFmt(0, 0xD, 1, 2, 0xF);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(0xB, 1);
+    GXSetVtxDesc(0xD, 1);
 }
 
 #pragma dont_inline off

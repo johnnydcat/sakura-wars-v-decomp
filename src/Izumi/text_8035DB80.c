@@ -78,15 +78,15 @@ typedef struct Heap {
     HeapBlock *blocks;
 } Heap;
 static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
-    M2C_UNK fn_803519D0(void *);
-    M2C_UNK fn_80351AB0(void *);
+    M2C_UNK OSLockMutex(void *);
+    M2C_UNK OSUnlockMutex(void *);
     u32 mask;
     u32 maxSize;
     u32 minOffset;
     void *block;
 
     if (*(u32 *)((u8 *)heap + 0x38) & 4) {
-        fn_803519D0((u8 *)heap + 0x20);
+        OSLockMutex((u8 *)heap + 0x20);
     }
     mask = ~(align - 1);
     block = *(void **)((u8 *)heap + 0x3C);
@@ -106,7 +106,7 @@ static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
         }
     }
     if (*(u32 *)((u8 *)heap + 0x38) & 4) {
-        fn_80351AB0((u8 *)heap + 0x20);
+        OSUnlockMutex((u8 *)heap + 0x20);
     }
     return maxSize;
 }
@@ -592,7 +592,7 @@ void fn_8033B540(void *arg0, s32 arg1);
 #pragma auto_inline off
 void IPCInit(void);
 #pragma pop
-void fn_8033B5A0(void);
+void IPCReInit(void);
 u32 IPCReadReg(u32 reg);
 #pragma push
 #pragma auto_inline off
@@ -614,8 +614,8 @@ s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void *iosAllocAligned(s32 heap, u32 size, u32 align);
 void IPCiProfInit(void);
 void IPCiProfQueueReq(u32 arg0, s32 arg1);
-void fn_8033D5C0(void);
-void fn_8033D5D0(u32 arg0, s32 arg1);
+void IPCiProfAck(void);
+void IPCiProfReply(u32 arg0, s32 arg1);
 void fn_8033D650(s8 arg0, s8 arg1);
 void fn_8033D670(s32 arg0, f32 farg0, f32 farg1);
 void fn_8033DA00(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4, u32 arg5);
@@ -648,15 +648,15 @@ s32 fn_80342420(s32 arg0);
 void fn_80342570(void *arg0, s32 arg1);
 s32 fn_80342610(Heap *heap, s32 tag);
 s32 fn_803426F0(void *arg0, s32 arg1);
-void fn_803427B0(void *arg0, s32 arg1);
-void fn_803427C0(void *arg0, void *arg1);
-void fn_803427D0(void ***arg0, s32 arg1);
-void fn_803427E0(void ***arg0, s32 arg1);
-void fn_803427F0(void *arg0, s32 arg1, s32 arg2);
-void fn_80342810(void *arg0, s16 arg1);
-void fn_80342830(void *arg0, s32 arg1);
-void fn_803428A0(void *arg0, s32 arg1);
-s32 fn_80342910(void *arg0, s32 arg1);
+void AllocatorAllocForExpHeap_(void *arg0, s32 arg1);
+void AllocatorFreeForExpHeap_(void *arg0, void *arg1);
+void MEMAllocFromAllocator(void ***arg0, s32 arg1);
+void MEMFreeToAllocator(void ***arg0, s32 arg1);
+void MEMInitAllocatorForExpHeap(void *arg0, s32 arg1, s32 arg2);
+void MEMInitList(void *arg0, s16 arg1);
+void MEMAppendListObject(void *arg0, s32 arg1);
+void MEMRemoveListObject(void *arg0, s32 arg1);
+s32 MEMGetNextListObject(void *arg0, s32 arg1);
 void fn_80342930(void *arg0);
 u16 fn_803429F0(s32 arg0);
 void fn_80344220(void *arg0);
@@ -707,15 +707,15 @@ void fn_803479D0(s32 arg0, void *arg1);
 s32 fn_80347A50(void *arg0, void *arg1);
 s32 fn_80347AC0(void *arg0, void *arg1, s32 arg2, void *arg3);
 s32 fn_80347B50(void *arg0, void *arg1, s32 arg2, void *arg3);
-s32 fn_80347CF0(s32 arg0, void *arg1, s32 arg2);
-s32 fn_80347D80(s32 arg0, void *arg1, s32 arg2);
-s32 fn_80347E10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+s32 NANDOpen(s32 arg0, void *arg1, s32 arg2);
+s32 NANDPrivateOpen(s32 arg0, void *arg1, s32 arg2);
+s32 NANDOpenAsync(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 s32 NANDPrivateOpenAsync(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 void nandOpenCallback(s32 arg0, void *arg1);
-s32 fn_80347F90(void *arg0);
-s32 fn_80348000(void *arg0, s32 arg1, void *arg2);
+s32 NANDClose(void *arg0);
+s32 NANDCloseAsync(void *arg0, s32 arg1, void *arg2);
 #pragma pop
-void fn_80348090(s32 arg0, void *arg1);
+void nandCloseCallback(s32 arg0, void *arg1);
 void fn_803480F0(char *dst, const char *path);
 void fn_803481D0(char *dir, char *rest, const char *path);
 void fn_803482B0(char *dst, const char *path);
@@ -763,15 +763,15 @@ void __OSInitAlarm(void);
 #pragma dont_inline reset
 void OSCreateAlarm(void *arg0);
 void OSSetAlarm(void *alarm, u64 tick, void *handler);
-void fn_8034B030(void *alarm, u64 start, u64 period, void *handler);
-s32 fn_8034B460(s32 arg0);
-void fn_8034B4F0(void *arg0, s32 arg1);
-s32 fn_8034B500(void *arg0);
+void OSSetPeriodicAlarm(void *alarm, u64 start, u64 period, void *handler);
+s32 OnReset(s32 arg0);
+void OSSetAlarmUserData(void *arg0, s32 arg1);
+s32 OSGetAlarmUserData(void *arg0);
 void fn_8034B510(void *arg0, s32 arg1);
 void fn_8034B520(u32 tag);
-s32 fn_8034B5D0(s32 list, HeapCell *cell);
-void *fn_8034B680(s32 arg0, s32 arg1);
-void fn_8034B780(s32 arg0, void *arg1);
+s32 DLInsert(s32 list, HeapCell *cell);
+void *OSAllocFromHeap(s32 arg0, s32 arg1);
+void OSFreeToHeap(s32 arg0, void *arg1);
 s32 OSGetMEM1ArenaHi(void);
 s32 OSGetMEM2ArenaHi(void);
 s32 OSGetArenaHi(void);
@@ -793,7 +793,7 @@ void DCInvalidateRange(void *arg0, u32 arg1);
 void DCZeroRange(u8 *addr, u32 nBytes);
 s32 ICFlashInvalidate(void);
 void OSSaveFPUContext(s32 arg0, s32 arg1);
-s32 fn_8034C4D0(void);
+s32 OSGetCurrentContext(void);
 void *OSGetStackPointer(void);
 void OSClearContext(void *arg0);
 void OSReport(const char *fmt, ...);
@@ -817,10 +817,10 @@ M2C_UNK __OSMaskInterrupts(M2C_UNK global);
 #pragma pop
 M2C_UNK __OSUnmaskInterrupts(M2C_UNK global);
 void __OSModuleInit(void);
-void fn_80350F10(void *arg0, void *arg1, s32 arg2);
-s32 fn_80350F70(OSMessageQueue *mq, void *msg, s32 flags);
-s32 fn_80351040(OSMessageQueue *mq, void **msg, s32 flags);
-s32 fn_80351120(OSMessageQueue *mq, void *msg, s32 flags);
+void OSInitMessageQueue(void *arg0, void *arg1, s32 arg2);
+s32 OSSendMessage(OSMessageQueue *mq, void *msg, s32 flags);
+s32 OSReceiveMessage(OSMessageQueue *mq, void **msg, s32 flags);
+s32 OSJamMessage(OSMessageQueue *mq, void *msg, s32 flags);
 s32 OSGetPhysicalMem2Size(void);
 s32 OSGetConsoleSimulatedMem1Size(void);
 s32 OSGetConsoleSimulatedMem2Size(void);
@@ -831,16 +831,16 @@ void fn_80351870(u32 arg0);
 #pragma dont_inline on
 void __OSInitMemoryProtection(void);
 #pragma pop
-void fn_80351990(OSMutex *mutex);
-M2C_UNK fn_803519D0(void *arg0);
-M2C_UNK fn_80351AB0(void *mutex);
-void fn_80351B80(OSMutexThread *thread);
-s32 fn_80351BF0(OSMutex *mutex);
+void OSInitMutex(OSMutex *mutex);
+M2C_UNK OSLockMutex(void *arg0);
+M2C_UNK OSUnlockMutex(void *mutex);
+void __OSUnlockAllMutex(OSMutexThread *thread);
+s32 OSTryLockMutex(OSMutex *mutex);
 #pragma push
 #pragma dont_inline on
-void fn_80351CB0(s32 arg0, s32 arg1);
+void __OSReboot(s32 arg0, s32 arg1);
 #pragma pop
-void fn_80351D20(s32 *arg0, s32 *arg1);
+void OSGetSaveRegion(s32 *arg0, s32 *arg1);
 void OSRegisterShutdownFunction(void *arg0);
 s32 fn_80351DD0(s32 final, u32 event);
 #pragma push
@@ -858,8 +858,8 @@ void fn_803525C0(void);
 u32 OSGetResetCode(void);
 void OSResetSystem(void);
 s32 __OSSyncSram(void);
-u16 fn_80352DD0(s32 arg0);
-void fn_80352E50(s32 arg0, u16 arg1);
+u16 OSGetWirelessID(s32 arg0);
+void OSSetWirelessID(s32 arg0, u16 arg1);
 s32 __OSClearRTCFlags(void);
 void __OSInitSystemCall(void);
 void fn_803531A0(void);
@@ -894,11 +894,11 @@ u64 OSGetTime(void);
 s32 OSGetTick(void);
 u64 __OSGetSystemTime(void);
 u64 fn_80354A50(u64 time);
-u16 *fn_80354F00(u16 *arg0, u32 *arg1);
-u8 fn_80354F70(u32 arg0);
-u16 fn_80354FF0(u32 arg0);
-s32 fn_80355030(void);
-s32 fn_80355040(void);
+u16 *OSUTF16to32(u16 *arg0, u32 *arg1);
+u8 OSUTF32toANSI(u32 arg0);
+u16 OSUTF32toSJIS(u32 arg0);
+s32 __OSGetIPCBufferHi(void);
+s32 __OSGetIPCBufferLo(void);
 void __OSInitIPCBuffer(void);
 void *fn_80355070(void *arg0);
 #pragma push
@@ -934,7 +934,7 @@ s32 fn_803563E0(s32 arg0, s32 arg1);
 #pragma pop
 s32 fn_80356450(s32 arg0, s32 arg1);
 s32 fn_80356640(s32 arg0, s32 *arg1);
-s32 fn_80356660(void);
+s32 __OSCreateNandbootInfo(void);
 extern s64 __OSExpireTime;
 extern s32 __OSExpireSetExpiredFlag;
 extern void (*__OSExpireCallback)(void);
@@ -975,19 +975,19 @@ void fn_803587A0(void);
 s8 fn_80358D10(void);
 void fn_80358D90(M2C_UNK arg0);
 u8 SCGetLanguage(void);
-u8 fn_80358E10(void);
-u8 fn_80358E70(void);
-s32 fn_80358ED0(void);
-void fn_80358F10(M2C_UNK arg0);
-void fn_80358F20(M2C_UNK arg0);
-void fn_80358F30(M2C_UNK arg0);
-void fn_80358F40(M2C_UNK arg0);
-u32 fn_80358F50(void);
-u8 fn_80358FC0(void);
-s32 fn_80359020(s32 arg0);
-u8 fn_80359030(void);
-u8 fn_80359090(void);
-s32 fn_803590F0(s32 arg0);
+u8 SCGetScreenSaverMode(void);
+u8 SCGetSoundMode(void);
+s32 SCGetCounterBias(void);
+void SCGetBtDeviceInfoArray(M2C_UNK arg0);
+void SCSetBtDeviceInfoArray(M2C_UNK arg0);
+void SCGetBtCmpDevInfoArray(M2C_UNK arg0);
+void SCSetBtCmpDevInfoArray(M2C_UNK arg0);
+u32 SCGetBtDpdSensibility(void);
+u8 SCGetWpadMotorMode(void);
+s32 SCSetWpadMotorMode(s32 arg0);
+u8 SCGetWpadSensorBarPosition(void);
+u8 SCGetWpadSpeakerVolume(void);
+s32 SCSetWpadSpeakerVolume(s32 arg0);
 s8 fn_80359270(void);
 s32 fn_80359300(void);
 #pragma push
@@ -996,10 +996,10 @@ s32 fn_80359300(void);
 extern "C" void SIInit(void);
 #pragma cplusplus reset
 #pragma pop
-void fn_80359D50(void *alarm, void *context);
+void AlarmHandler(void *alarm, void *context);
 M2C_UNK SISetSamplingRate(s32 msec);
 s32 SISetXY(s32 arg0, s32 arg1);
-void fn_8035A4B0(void);
+void SIRefreshSamplingRate(void);
 #pragma push
 #pragma dont_inline on
 void fn_8035A4C0(void);

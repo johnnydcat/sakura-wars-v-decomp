@@ -91,8 +91,8 @@ struct VObj {
 extern "C" M2C_UNK fn_80299A20(void *);
 extern "C" M2C_UNK fn_8029CEC0(void *, void *);
 extern "C" void fn_802B1960(s32, s32);
-extern "C" M2C_UNK fn_803519D0(s32);
-extern "C" M2C_UNK fn_80351AB0(s32);
+extern "C" M2C_UNK OSLockMutex(s32);
+extern "C" M2C_UNK OSUnlockMutex(s32);
 extern "C" s32 fn_80299C00(void *);
 extern "C" s32 fn_802B0810(void *, s32, s32, s32, s32, s32, s32, s32);
 #pragma cplusplus reset
@@ -2498,15 +2498,15 @@ extern "C" void fn_802B0070(VObj *arg0) {
     fn_80299A20(arg0);
     temp_r30 = M2C_FIELD(arg0, s32 *, 0x22C);
     temp_r31 = temp_r30 + 0x10;
-    fn_803519D0(temp_r31);
+    OSLockMutex(temp_r31);
     if (M2C_FIELD(temp_r30, s32 *, 4) == 0) {
-        fn_80351AB0(temp_r31);
+        OSUnlockMutex(temp_r31);
         return;
     }
     fn_802B1960(temp_r30 + 4, (s32) arg0 + 0xF0);
     arg0->slot1(-1);
     fn_8029CEC0((void *) temp_r30, arg0);
-    fn_80351AB0(temp_r31);
+    OSUnlockMutex(temp_r31);
 }
 #pragma cplusplus reset
 
@@ -2551,7 +2551,7 @@ void fn_802B0170(void *arg0) {
     prio = GetPriority(arg0);
     list = M2C_FIELD(arg0, Queue **, 0x22C);
     lock = (s32) list + 0x10;
-    fn_803519D0(lock);
+    OSLockMutex(lock);
     node = (s32) arg0 + 0xF0;
     fn_802B1960((s32) &list->list, node);
     for (it = list->head; (Iter *) it.p != &list->head; it.p = *(char **) it.p) {
@@ -2561,7 +2561,7 @@ void fn_802B0170(void *arg0) {
     }
     pos = it;
     fn_802B1930(&list->list, (void **) &pos, (void *) node);
-    fn_80351AB0(lock);
+    OSUnlockMutex(lock);
 }
 
 s32 fn_802B0260(void *arg0) {

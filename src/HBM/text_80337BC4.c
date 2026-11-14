@@ -78,15 +78,15 @@ typedef struct Heap {
 } Heap;
 
 static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
-    M2C_UNK fn_803519D0(void *);
-    M2C_UNK fn_80351AB0(void *);
+    M2C_UNK OSLockMutex(void *);
+    M2C_UNK OSUnlockMutex(void *);
     u32 mask;
     u32 maxSize;
     u32 minOffset;
     void *block;
 
     if (*(u32 *)((u8 *)heap + 0x38) & 4) {
-        fn_803519D0((u8 *)heap + 0x20);
+        OSLockMutex((u8 *)heap + 0x20);
     }
     mask = ~(align - 1);
     block = *(void **)((u8 *)heap + 0x3C);
@@ -106,7 +106,7 @@ static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
         }
     }
     if (*(u32 *)((u8 *)heap + 0x38) & 4) {
-        fn_80351AB0((u8 *)heap + 0x20);
+        OSUnlockMutex((u8 *)heap + 0x20);
     }
     return maxSize;
 }
