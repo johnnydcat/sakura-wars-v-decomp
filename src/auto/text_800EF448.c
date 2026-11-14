@@ -27915,6 +27915,7 @@ void *fn_8011FCE4(void *arg0) {
 
 #pragma cplusplus on
 #pragma auto_inline off
+#pragma peephole off
 extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0x2A:
