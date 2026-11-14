@@ -1706,7 +1706,7 @@ void fn_802DAEF0(s32 arg0) {
  for(i=0;i<lbl_804D8B74[0x4D];i++) fn_802E03D8(lbl_804D8B74+i*11,fn_802DB35C);
  }
  if(M2C_FIELD(lbl_804D8B74,u16 *,0x70)) {
- ((void (*)(s32,s32,s32,void (*)(s32),void *))fn_802D92DC)((s32)(lbl_804D8B74+0x54),0,M2C_FIELD(lbl_804D8B74,u16 *,0x70)*1000,(M2C_FIELD(lbl_804D8B74,void(**)(s32),0x5C)=fn_802DAEF0),lbl_804D8B74);
+ ((void (*)(s32,s32,s32,void (*)(s32),void *))fn_802D92DC)((s32)(lbl_804D8B74+0x54),0,M2C_FIELD(lbl_804D8B74,u16 *,0x70)*1000,fn_802DAEF0,lbl_804D8B74);
  }
 }
 #pragma scheduling reset
@@ -14810,7 +14810,7 @@ M2C_FIELD(arg0,u8*,0x6C)=4;
 #pragma pop
 
 void fn_802FB874(void *, s32);
-static inline u8 *BteSetState802FA0B8(u8 *p, u8 v) { p[0x6C] = v; return p; }
+static inline u8 *BteSetState802FA0B8(u8 *p, u8 v) { u8 *r = p; p[0x6C] = v; return r; }
 static inline u8 *BteClearMsg802FA0B8(u8 *p) { p[2] = 0; p[0x20] = 0; p[6] = 0; *(u16 *)p = 0; return p; }
 #pragma push
 #pragma dont_inline off
