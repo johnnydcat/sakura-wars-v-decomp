@@ -2658,11 +2658,11 @@ reject5:
         if(q != NULL) {
             q[0x59]=1;
             p[0x6e5]--;
-            dev=lbl_804AACD8;
+            dev=base+0x858;
             if(fn_8021864C(dev+0x40,data,6)==0) p[0xc]=0xff;
             if(data[6]==0x15) {
                 for(i=0;(u32)i<4;i++) {
-                    buf=lbl_804AAD38+((u8)i+0xa)*0x46+1;
+                    buf=base+0x8b8+((u8)i+0xa)*0x46+1;
                     if(fn_8021864C(buf,data,6)==0) {
                         memset(buf,0,0x46);
                         lbl_805703D4=1;
