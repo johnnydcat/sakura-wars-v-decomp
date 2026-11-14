@@ -9045,6 +9045,7 @@ void fn_800FD644(void *arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
     extern const Vec4 lbl_803BC830;
     Vec4 q;
+    s32 zero;
     void *p;
     s32 a;
     s32 b;
@@ -9053,13 +9054,14 @@ void fn_800FD644(void *arg0, s32 arg1) {
         q = lbl_803BC830;
         fn_803A11D0(&q.x, &q.x, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C) + 0xBC);
         p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
+        zero = 0;
         M2C_FIELD(p, f32 *, 0xBC) = q.x;
         M2C_FIELD(p, f32 *, 0xC0) = q.y;
         M2C_FIELD(p, f32 *, 0xC4) = q.z;
         M2C_FIELD(p, f32 *, 0xC8) = q.w;
         a = M2C_FIELD(p, s32 *, 0xA4) | 0x02000000;
         b = M2C_FIELD(p, s32 *, 0xB0) | 0x40;
-        M2C_FIELD(p, s32 *, 0xEC) = 0;
+        M2C_FIELD(p, s32 *, 0xEC) = zero;
         M2C_FIELD(p, s32 *, 0xA4) = a;
         M2C_FIELD(p, s32 *, 0xB0) = b;
     }
