@@ -325,66 +325,62 @@ void fn_80212994(void *arg0)
   s32 fn_80011CDC(s32);
   void fn_80011CAC(s32, s32);
   void fn_80212DBC(void *);
+  Owner80212C0C *cursor;
+  Entry80212C0C *entry;
   s32 i;
-  s8 *new_var;
-  u8 *entry;
-  u8 *p;
-  s32 force = 0;
-  s32 a;
-  s32 b;
+  Owner80212C0C *owner = (Owner80212C0C *)arg0;
+  s32 force;
+  Entry80212C0C saved;
   s32 last;
-  if ((((fn_8000F1B8() != 0) && ((M2C_FIELD(arg0, s32 *, 0xD4)) > 0)) && (fn_80092B34(0x440000ULL) != 0)) && (fn_80092B34(0x880000ULL) != 0))
-  {
-    force = 1;
-  }
-  p = arg0;
-  entry = ((u8 *) arg0) + 0x94;
-  new_var = ((s8 *) p) + 0x98;
+
+  force = (fn_8000F1B8() != 0) && (owner->count > 0) && (fn_80092B34(0x440000ULL) != 0) && (fn_80092B34(0x880000ULL) != 0);
+  cursor = owner;
+  entry = owner->entries;
   i = 0;
-  while (i < (M2C_FIELD(arg0, s32 *, 0xD4)))
+  while (i < owner->count)
   {
-    if ((fn_80011FA0(*((s32 *) new_var)) != 0) || force)
+    if ((fn_80011FA0(cursor->entries[0].data) != 0) || force)
     {
-      fn_80011F78(M2C_FIELD(p, s32 *, 0x98));
+      fn_80011F78(cursor->entries[0].data);
       if (force)
       {
-        fn_8001788C(arg0, lbl_803C9674, M2C_FIELD(p, s32 *, 0x94));
+        fn_8001788C(owner, lbl_803C9674, cursor->entries[0].id);
       }
-      last = (M2C_FIELD(arg0, s32 *, 0xD4)) - 1;
+      last = owner->count - 1;
       if (i < last)
       {
-        a = M2C_FIELD(p, s32 *, 0x94);
-        b = M2C_FIELD(p, s32 *, 0x98);
-        fn_8037EDD0(entry, (((u8 *) arg0) + ((last * 4) * 2)) + 0x94, 8);
-        {
-          u8 *tail = ((u8 *) arg0) + (((M2C_FIELD(arg0, s32 *, 0xD4)) - 1) * 8);
- do { M2C_FIELD(tail, s32 *, 0x94) = a; M2C_FIELD(tail, s32 *, 0x98) = b; } while (0);
-        }
-        (M2C_FIELD(arg0, s32 *, 0xD4))--;
+        saved.id = cursor->entries[0].id;
+        saved.data = cursor->entries[0].data;
+        fn_8037EDD0(entry, &owner->entries[last], 8);
+        last = owner->count - 1;
+        saved.id = saved.id;
+        owner->entries[last].id = saved.id;
+        owner->entries[last].data = saved.data;
+        owner->count--;
         continue;
       }
-      M2C_FIELD(arg0, s32 *, 0xD4) = last;
+      owner->count = last;
       break;
     }
-    p += 8;
-    entry += 8;
+    cursor = (Owner80212C0C *)((u8 *)cursor + 8);
+    entry++;
     i++;
   }
 
-  if ((M2C_FIELD(arg0, s32 *, 0xDC)) != (-1))
+  if ((M2C_FIELD(owner, s32 *, 0xDC)) != (-1))
   {
-    if ((M2C_FIELD(arg0, u32 *, 4)) & 0x8000)
+    if ((M2C_FIELD(owner, u32 *, 4)) & 0x8000)
     {
-      if (fn_80011CD0(M2C_FIELD(arg0, s32 *, 0xDC)) != 0)
+      if (fn_80011CD0(M2C_FIELD(owner, s32 *, 0xDC)) != 0)
       {
-        fn_80011CAC(M2C_FIELD(arg0, s32 *, 0xDC), 0);
-        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+        fn_80011CAC(M2C_FIELD(owner, s32 *, 0xDC), 0);
+        M2C_FIELD(owner, u32 *, 4) &= ~0x8000;
       }
     }
     else
-      if (fn_80011CDC(M2C_FIELD(arg0, s32 *, 0xDC)) != 0)
+      if (fn_80011CDC(M2C_FIELD(owner, s32 *, 0xDC)) != 0)
     {
-      fn_80212DBC(arg0);
+      fn_80212DBC(owner);
     }
   }
 }
