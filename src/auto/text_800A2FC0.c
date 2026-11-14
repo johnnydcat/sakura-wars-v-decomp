@@ -27124,7 +27124,7 @@ void *fn_8000D760(s32);
 void *fn_8001480C(void *,s32);
 void *fn_800D88EC(void);
 extern u8 lbl_803ED6F0[];
-  extern Triple lbl_803ED5F8[];
+  extern s32 lbl_803ED5F8[3];
 extern const f32 lbl_80572098,lbl_8057209C;
 extern s32 lbl_8056FED8;
 void *p;
