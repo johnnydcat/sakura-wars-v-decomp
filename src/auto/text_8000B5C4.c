@@ -14087,7 +14087,8 @@ extern "C" f32 fn_80023428(void) {
     extern u8 lbl_8056FDC0;
     extern const f32 lbl_80570FDC;
     u8 i;
-    i = ++lbl_8056FDC0;
+    i = lbl_8056FDC0 + 1;
+    lbl_8056FDC0 = i;
     return lbl_80570FDC * fn_80381588(lbl_803B7918[i]);
 }
 #pragma pop
@@ -35591,35 +35592,33 @@ if(M2C_FIELD(arg0,s32*,0x14C))fn_80362968((void*)lbl_805709A0);
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
-#pragma always_inline on
 void fn_80058EAC(void *arg0,s32 arg1,s32 arg2) {
 M2C_UNK fn_8036B194();void fn_8037E458(void*,void*,u32);M2C_UNK fn_8037EAF8(void*,void*,f32);
 void fn_8037ED84(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
 f32 fn_8039E128(f32);M2C_UNK fn_8039E528();M2C_UNK fn_8039E5C8(f32*,void*,f32*);M2C_UNK fn_803A11D0();
 extern const f32 lbl_805715C0,lbl_805715C8,lbl_805715CC;extern f32 lbl_805715C4;
 f32 matrix[12];Vec4_8003EB0C position,offset,sum,temp;
-s32 tableOffset,vectorOffset,curveOffset;u32 i;f32 *data;f32 *point;void *handle;
+s32 tableOffset,vectorOffset,curveOffset;u32 i;f32 *data;Vec4_8003EB0C *point;void *handle;
 f32 one=lbl_805715C4;
 for(i=0,tableOffset=0,vectorOffset=0,curveOffset=0;i<M2C_FIELD(arg0,volatile u32*,0x64);tableOffset+=4,vectorOffset+=16,curveOffset+=0x58,i++){
-point=(f32*)(M2C_FIELD(arg0,u8**,0x68)+vectorOffset);
+point=(Vec4_8003EB0C*)(M2C_FIELD(arg0,u8**,0x68)+vectorOffset);
 data=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),void**,0x30),u8**,4),void**,tableOffset),f32**,4);
 if(arg2){
 SetVec4_80031B38(point,SwapF32p_8004747C(data+3),SwapF32p_8004747C(data+5),SwapF32p_8004747C(data+7),one);
 if(lbl_805715C0!=SwapF32p_8004747C(data+4)||lbl_805715C0!=SwapF32p_8004747C(data+6)||lbl_805715C0!=SwapF32p_8004747C(data+8)){
 SetVec4_80031B38(point,
-SwapF32p_8004747C(data+4)*(fn_8039E128(lbl_805715C8)-one)+point[0],
-SwapF32p_8004747C(data+6)*(fn_8039E128(lbl_805715C8)-one)+point[1],
-SwapF32p_8004747C(data+8)*(fn_8039E128(lbl_805715C8)-one)+point[2],one);
+SwapF32p_8004747C(data+4)*(fn_8039E128(lbl_805715C8)-one)+point->x,
+SwapF32p_8004747C(data+6)*(fn_8039E128(lbl_805715C8)-one)+point->y,
+SwapF32p_8004747C(data+8)*(fn_8039E128(lbl_805715C8)-one)+point->z,one);
 }}
 switch((s32)SwapU32_80048E44(((u32*)data)[1])){
 case -1:
 handle=M2C_FIELD(M2C_FIELD(arg0,void**,0x24),void**,0x40);
-if(handle){fn_8036B194(handle,matrix,arg1,SwapU32_80048E44(((u32*)data)[2]));fn_8039E5C8((f32*)&position,matrix,point);fn_8039E5C8((f32*)&position,(void*)((s32)arg0+0x114),(f32*)&position);}
-else CopyVec4_80014FB4(&position,(Vec4_8003EB0C*)point);
+if(handle){fn_8036B194(handle,matrix,arg1,SwapU32_80048E44(((u32*)data)[2]));fn_8039E5C8((f32*)&position,matrix,(f32*)point);fn_8039E5C8((f32*)&position,(void*)((s32)arg0+0x114),(f32*)&position);}
+else CopyVec4_80014FB4(&position,point);
 break;
-case 0:CopyVec4_80014FB4(&position,(Vec4_8003EB0C*)point);break;
-case 1:fn_8039E5C8((f32*)&position,(void*)((u32)arg0+0x114),point);break;
+case 0:CopyVec4_80014FB4(&position,point);break;
+case 1:fn_8039E5C8((f32*)&position,(void*)((u32)arg0+0x114),(f32*)point);break;
 case 2:fn_8039E528(&offset,arg1);fn_803A11D0(&temp,point,&offset);sum=temp;CopyVec4_80014FB4(&position,&sum);fn_8039E5C8((f32*)&position,(u8*)arg0+0x114,(f32*)&position);break;
 }
 fn_8037ED84(M2C_FIELD(arg0,u8**,0x60)+curveOffset,SwapF32p_8004747C(data),position.x,position.y,position.z,
