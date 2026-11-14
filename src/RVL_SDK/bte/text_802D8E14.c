@@ -12804,7 +12804,8 @@ void fn_802F5804(void *arg0){
 }
 
 #pragma global_optimizer off
-#pragma scheduling 7450
+#pragma push
+#pragma opt_lifetimes off
 void fn_802F58C8(void *arg0,s32 arg1,u32 arg2){
  void *fn_802F5644(u16,s32,s32,s32);void fn_802F3974(void*,s32,void*);
  s32 zero;
