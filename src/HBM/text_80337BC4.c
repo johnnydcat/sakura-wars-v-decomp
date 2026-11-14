@@ -752,7 +752,7 @@ void fn_803387F0(void *arg0) {
 #pragma auto_inline off
 void fn_80338820(void *arg0, s32 arg1) {
     extern s8 lbl_804E7438[96];
-    extern s32 lbl_804E749C[8];
+    extern s32 lbl_804E749C[];
     void *p;
 
     p = (u8 *) lbl_804E749C[0] + lbl_804E7438[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
