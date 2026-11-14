@@ -2198,7 +2198,7 @@ if(changed)fn_802BCB70();
 }
 }
 
-#pragma scheduling 750
+#pragma scheduling 7400
 void fn_802C0AB0(void) {
 s32 WUDGetStatus(void);s32 fn_802D0500(s32);s32 fn_802D0560(s32);
 void fn_802C26D0(void*,s32);void fn_802C2B90(s32,s32);
