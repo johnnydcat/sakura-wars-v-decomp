@@ -3274,6 +3274,9 @@ return (s32)arg0;
 #pragma cplusplus reset
 }
 #pragma scheduling reset
+static inline s32 ZeroFill8029F6A0(void) {
+    return 0;
+}
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma opt_common_subs off
@@ -3308,9 +3311,7 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, u32 *, 0x100 + i * 4) = 0;
-    }
+    { s32 z = 0; for (i = 0; i < 16; i++) M2C_FIELD(arg0, u32 *, 0x100 + i * 4) = z; }
 }
 #pragma opt_lifetimes reset
 #pragma opt_common_subs reset
