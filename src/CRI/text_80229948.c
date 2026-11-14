@@ -16425,11 +16425,10 @@ void fn_80249794(s32 *arg0) {
  void fn_8023D360(void *,void *,M2C_UNK);
  void fn_8023D67C(void *);
  extern u8 lbl_803CE8D8[];
- extern const CriInitOptions49794 lbl_803CE8D4;
- CriInitOptions49794 options=lbl_803CE8D4;
+ extern const volatile s32 lbl_803CE8D4[];
+ (void)lbl_803CE8D4[0];
  fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8,fn_80240C18,0);
- (void)options;
  fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8+4,fn_8023ED88,0);
  fn_8023D67C(lbl_803CE8D8+4);
