@@ -2055,7 +2055,7 @@ lbl_80570AF8=0;
 for(n=4;n<15;n++) {
 light=lbl_8056D638+n*0x40;
 record=(u8 *)lbl_8056E020+n*0x50;
-if(!(M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1<<n))) continue;
+if(!(M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1u<<n))) continue;
 if(n<7) {
 u8 *entry=lbl_8056E678+0x98+offset;
 fn_803A1100(dir,(f32 *)entry);
@@ -3103,6 +3103,8 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
+    u16 spA;
+    u16 sp8;
     u16 a;
     u16 b;
     s32 i;
@@ -3112,10 +3114,10 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     if (i != 0) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
-            a = p[1];
-            a = SwapU16Tmp(a);
-            b = p[0];
-            b = SwapU16Tmp(b);
+            spA = p[1];
+            a = __lhbrx(&spA, 0);
+            sp8 = p[0];
+            b = __lhbrx(&sp8, 0);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
@@ -3435,11 +3437,11 @@ void fn_8038C7AC(const void *arg0, const void *arg1) {
 
 #pragma dont_inline on
 void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
- M2C_UNK GXSetNumChans(s32); M2C_UNK GXSetNumTevStages(u8); M2C_UNK GXSetNumTexGens(u8); M2C_UNK GXSetTevOrder(s32,s32,s32,s32); int GXSetTevOp(); M2C_UNK GXSetChanCtrl();
- void GXSetChanMatColor(s32,Color4b);
+ M2C_UNK fn_80314AA0(s32); M2C_UNK fn_80316630(u8); M2C_UNK fn_80312EA0(u8); M2C_UNK fn_803164D0(s32,s32,s32,s32); int fn_80315F90(); M2C_UNK fn_80314AD0();
+ void fn_803149C0(s32,Color4b);
  void fn_8039E28C(); void fn_8039E290(void*); void fn_8039EBFC();
- int GXLoadPosMtxImm(); int GXLoadNrmMtxImm(); void GXInvalidateVtxCache(void); int GXSetCurrentMtx();
- M2C_UNK GXSetCullMode(s32); M2C_UNK fn_803169A0(s32,s32,s32,s32);
+ int fn_80316FA0(); int fn_80316FF0(); void fn_80312C40(void); int fn_80317050();
+ M2C_UNK fn_80313CE0(s32); M2C_UNK fn_803169A0(s32,s32,s32,s32);
  M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
  f32 fn_803A10FC(const f32*,const f32*);
  extern Color4b lbl_8056FB6C;
@@ -3463,9 +3465,9 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  f32 threshold;
  u32 pass;
  if(M2C_FIELD(arg1,s32*,0)==0)return;
- GXSetNumChans(1);GXSetNumTevStages(1);GXSetNumTexGens(0);
- GXSetTevOrder(0,255,255,4);GXSetTevOp(0,4);GXSetChanCtrl(4,0,0,0,1,0,2);
- color=lbl_8056FB6C;GXSetChanMatColor(4,color);
+ fn_80314AA0(1);fn_80316630(1);fn_80312EA0(0);
+ fn_803164D0(0,255,255,4);fn_80315F90(0,4);fn_80314AD0(4,0,0,0,1,0,2);
+ color=lbl_8056FB6C;fn_803149C0(4,color);
  mode=lbl_80570AF0==4;
  M2C_FIELD(lbl_8056D8B8,s32*,0)=0;M2C_FIELD(lbl_8056D8B8,s32*,0x24)=0;M2C_FIELD(lbl_8056D8B8,s32*,0x28)=0;
  fn_80388CC8();
@@ -3502,10 +3504,10 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  }
  }
  fn_8039E28C(world);fn_8039EBFC(normal,world,48);fn_8039E290(normal);
- GXLoadPosMtxImm(world,0);GXLoadNrmMtxImm(normal,0);GXInvalidateVtxCache();GXSetCurrentMtx(0);
+ fn_80316FA0(world,0);fn_80316FF0(normal,0);fn_80312C40();fn_80317050(0);
  for(pass=0;pass<lbl_8056FB70;pass++){
- if(pass==0){GXSetCullMode(lbl_8056FB78[mode]);fn_803169A0(1,1,1,5);}
- else{GXSetCullMode(lbl_8056FB80[mode]);fn_803169A0(3,1,1,5);}
+ if(pass==0){fn_80313CE0(lbl_8056FB78[mode]);fn_803169A0(1,1,1,5);}
+ else{fn_80313CE0(lbl_8056FB80[mode]);fn_803169A0(3,1,1,5);}
  out=buffer;
  for(i=0;i<M2C_FIELD(arg1,u32*,0);i++){
  group=(u8*)M2C_FIELD(arg1,void**,4)+i*16;
@@ -5748,7 +5750,7 @@ extern const f32 lbl_80575980,lbl_80575984,lbl_80575988,lbl_8057598C,lbl_8057599
 s32 mode,count,kind;
 u32 limit,amount;
 u8 *start,*end,*particle;
-const u8 *table=lbl_803DAFC8;
+u8 *table=lbl_803DAFC8;
 f32 angle58,angle5c,inv,two,scale,r,amplitude;
 s32 randomIndex;
 if(arg0==0 || arg1==0)return;
@@ -12442,7 +12444,11 @@ void fn_8039E5AC(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x2C) = M2C_FIELD(arg1, f32 *, 0x2C);
 }
 
-M2C_UNK fn_8039E5C8(f32 *arg0, s32 mtx, f32 *arg2) {
+M2C_UNK fn_8039E5C8(arg0, mtx, arg2)
+f32 *arg0;
+s32 mtx;
+f32 *arg2;
+{
     f32 *arg1 = (f32 *)mtx;
     f32 x;
     f32 y;
@@ -17410,7 +17416,7 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     s32 out[9]; u32 colWord,rowWord,maskWord,word;
     const u8 *src; u8 *dst; s32 *values;
     s32 kind,num,valid,more,i,vn,vl,n;
-    u32 hdr,low; struct { u32 value; } mask;
+    u32 hdr,low,mask;
     s32 k,cl;
     VifStateA9C20 *st;
     register u32 *wordp = &word;
@@ -17461,23 +17467,23 @@ case 335544320:p+=4;goto success;
 case 352321536:p+=4;goto success;
 case 385875968:p+=4;goto success;
 case 0x20000000:
-maskWord=*(u32*)(p+4); mask.value=__lwbrx(&maskWord,0); st->mask=mask.value;
-st->selectors[0]=(mask.value>>0)&3;
-st->selectors[1]=(mask.value>>2)&3;
-st->selectors[2]=(mask.value>>4)&3;
-st->selectors[3]=(mask.value>>6)&3;
-st->selectors[4]=(mask.value>>8)&3;
-st->selectors[5]=(mask.value>>10)&3;
-st->selectors[6]=(mask.value>>12)&3;
-st->selectors[7]=(mask.value>>14)&3;
-st->selectors[8]=(mask.value>>16)&3;
-st->selectors[9]=(mask.value>>18)&3;
-st->selectors[10]=(mask.value>>20)&3;
-st->selectors[11]=(mask.value>>22)&3;
-st->selectors[12]=(mask.value>>24)&3;
-st->selectors[13]=(mask.value>>26)&3;
-st->selectors[14]=(mask.value>>28)&3;
-st->selectors[15]=(mask.value>>30)&3;
+maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); st->mask=mask;
+st->selectors[0]=(mask>>0)&3;
+st->selectors[1]=(mask>>2)&3;
+st->selectors[2]=(mask>>4)&3;
+st->selectors[3]=(mask>>6)&3;
+st->selectors[4]=(mask>>8)&3;
+st->selectors[5]=(mask>>10)&3;
+st->selectors[6]=(mask>>12)&3;
+st->selectors[7]=(mask>>14)&3;
+st->selectors[8]=(mask>>16)&3;
+st->selectors[9]=(mask>>18)&3;
+st->selectors[10]=(mask>>20)&3;
+st->selectors[11]=(mask>>22)&3;
+st->selectors[12]=(mask>>24)&3;
+st->selectors[13]=(mask>>26)&3;
+st->selectors[14]=(mask>>28)&3;
+st->selectors[15]=(mask>>30)&3;
 st->maskSet=1; p+=8;goto success;
 case 0x30000000:
 src=p;dst=statep;values=rowvp;
