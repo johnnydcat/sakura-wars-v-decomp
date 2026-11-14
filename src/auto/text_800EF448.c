@@ -45518,7 +45518,6 @@ void fn_801424EC(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma opt_strength_reduction off
 extern "C" s32 fn_80142588(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 extern char lbl_803BF788[];
 extern s32 lbl_8056FF9C;
@@ -45534,7 +45533,7 @@ u32 f;
 s16 g,h,j,k;
 u32 x,y,off,offset;
 u8 *src,*dst;
-s32 i,n,total,start;
+s32 i,n,total;
 u8 *hdr,*data;
 void *obj;
 f32 scale;
@@ -45563,8 +45562,7 @@ M2C_FIELD(arg0,f32*,116)=M2C_FIELD(data,f32*,12);
 M2C_FIELD(arg0,s16*,0x78)=M2C_FIELD(data,s16*,16);
 M2C_FIELD(arg0,s16*,0x7a)=M2C_FIELD(data,s16*,18);
 M2C_FIELD(arg0,s32*,0x7c)=M2C_FIELD(data,s16*,20);
-start=0;
-M2C_FIELD(arg0,s32*,0x64)=start;
+M2C_FIELD(arg0,s32*,0x64)=0;
 if(arg3==1) M2C_FIELD(arg0,s32*,0x64)=lbl_8056FF9C;
 else M2C_FIELD(arg0,s32*,0x64)=fn_80010EB0();
 total=M2C_FIELD(arg0,s16*,0x78)*M2C_FIELD(arg0,s16*,0x7a);
@@ -45576,7 +45574,7 @@ if(!obj)goto fail;
 dst=(u8*)obj;
 x=M2C_FIELD(src,u32*,8);
 n=M2C_FIELD(arg0,s32*,0x48);
-i=start;
+i=0;
 src+=__rlwimi(__rlwinm(x,24,16,23),x,8,24,31) | __rlwimi(__rlwinm(x,8,8,15),x,24,0,7);
 while(i<n){
 fn_80145648(dst);
