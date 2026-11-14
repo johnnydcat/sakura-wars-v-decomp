@@ -680,6 +680,9 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  u = SwapU32p_8004747C(&v);
  return *(f32 *)&u;
 }
+static inline int GreaterF32_80026DE4(f32 a, f32 b) {
+ return a > b;
+}
 
 
 static inline f32 SwapF32_8004B150(f32 *p) {
@@ -15636,9 +15639,9 @@ void fn_8036EB8C(s32,void*,void*); void fn_80027540(void*,f32);
 extern s32 lbl_8056FDA0; extern s32 lbl_805709A0; extern const f32 lbl_80571034;
 void *data; s32 obj, count; f32 low,high;
 data=M2C_FIELD(arg0,void**,0x2C);
-if(SwapF32Pair_8005F35C(&M2C_FIELD(data,f32*,0x40)) > SwapF32Pair_8005F35C(&M2C_FIELD(data,f32*,0x6C)))
-{ count=fn_80381544(lbl_80571034*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x40))/SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))); M2C_FIELD(arg0,s32*,0x6C)=count; }
-else { count=fn_80381544(lbl_80571034*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x6C))/SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))); M2C_FIELD(arg0,s32*,0x6C)=count; }
+if(ReadParticleFloat398CC(arg0,0x40) > ReadParticleFloat398CC(arg0,0x6C))
+{ count=fn_80381544(lbl_80571034*ReadParticleFloat398CC(arg0,0x40)/ReadParticleFloat398CC(arg0,0xC)); M2C_FIELD(arg0,s32*,0x6C)=count; }
+else { count=fn_80381544(lbl_80571034*ReadParticleFloat398CC(arg0,0x6C)/ReadParticleFloat398CC(arg0,0xC)); M2C_FIELD(arg0,s32*,0x6C)=count; }
 while((f32)M2C_FIELD(arg0,s32*,0x6C)*SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,0xC))<lbl_80571034) M2C_FIELD(arg0,s32*,0x6C)++;
 data=M2C_FIELD(arg0,void**,0x2C);
 M2C_FIELD(arg0,s32*,0x68)=SwapU32_80048E44(M2C_FIELD(data,u32*,0x10))+1;
