@@ -10,6 +10,10 @@ typedef struct Tab17EA44 { u8 head[8]; Dst17EA44 d[33]; u8 gap[0x6C]; Member17EA
 #pragma cplusplus reset
 extern u8 lbl_80404398[];
 
+static inline void CopyRecord17EA44(Record17EA44 *dst, const Record17EA44 *src) {
+    *dst = *src;
+}
+
 #pragma use_lmw_stmw on
 void fn_8017EA44(void) {
     extern u8 lbl_80404398[];
