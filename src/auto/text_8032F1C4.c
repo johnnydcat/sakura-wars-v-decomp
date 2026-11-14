@@ -1037,24 +1037,41 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
     GXSetVtxDesc(0xD, 1);
 }
 
+typedef struct Triple80331020 { s32 a; s32 b; s32 c; } Triple80331020;
+static inline void CopyTriple80331020(void *dst, const Triple80331020 *src) {
+    ((Triple80331020 *) dst)->b = src->b;
+    ((Triple80331020 *) dst)->a = src->a;
+    ((Triple80331020 *) dst)->c = src->c;
+}
+
 #pragma dont_inline off
-#pragma push
-#pragma peephole off
+#pragma dont_inline on
 void fn_80331020(void *arg0, s32 arg1) {
-typedef struct {s32 a,b,c;} Triple;
-extern Triple lbl_80425338[4];
-Triple *tbl=lbl_80425338;
-Triple *d=(Triple *)((u8 *)arg0+4);
-struct { s32 *p; } src;
-s32 a;
-switch(arg1) {
-case 0: src.p=(s32 *)(tbl+0); a=tbl[0].a; ++src.p; d->b=*src.p++; d->a=a; d->c=*src.p; return;
-case 1: src.p=(s32 *)(tbl+1); a=tbl[1].a; ++src.p; d->b=*src.p++; d->a=a; d->c=*src.p; return;
-case 2: src.p=(s32 *)(tbl+2); a=tbl[2].a; ++src.p; d->b=*src.p++; d->a=a; d->c=*src.p; return;
-default: src.p=(s32 *)(tbl+3); a=tbl[3].a; ++src.p; d->b=*src.p++; d->a=a; d->c=*src.p; return;
+    typedef struct {
+        s32 a;
+        s32 b;
+        s32 c;
+    } Triple;
+    extern Triple lbl_80425338[4];
+    Triple *tbl;
+
+    tbl = lbl_80425338;
+    switch (arg1) {
+    case 0:
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[0];
+        return;
+    case 1:
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[1];
+        return;
+    case 2:
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[2];
+        return;
+    default:
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[3];
+        return;
+    }
 }
-}
-#pragma pop
+#pragma dont_inline off
 void *fn_803310D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *var_r7;
@@ -1619,8 +1636,10 @@ f32 fn_80330770(void *);
 f32 fn_803307E0(void *);
 f32 fn_803328C0(void *);
 s32 fn_803329A0(void *);
+f32 temp_f0;
+f32 minY, maxY, minX, maxX;
 f32 f0, f2, f3, f4, f5, f6, f7, f30;
-f32 temp_f0, temp_f1, temp_f3, temp_f4, var_f31;
+f32 temp_f1, temp_f3, temp_f4, var_f31;
 s32 temp_r31, temp_r4;
 void *temp_r30;
 void *r29;
@@ -1635,16 +1654,20 @@ object = *(struct Ref *)arg3;
 f30 = ((f32 *)arg3)[2];
 fn_80330A20(object.p, f30, fn_80330A80(object.p) + fn_803328C0(object.p));
 rect[0] = fn_80330A70(original.p);
-f0 = fn_80330A80(original.p) + fn_803307E0(arg3[0]);
+temp_f0 = fn_80330A80(original.p) + fn_803307E0(arg3[0]);
 f6 = rect[1];
 f7 = rect[0];
 f5 = rect[2];
-f2 = f0 - f6;
+f2 = temp_f0 - f6;
 f3 = f5 - f7;
-rect[1] = (f32)__fsel(f2, f6, f0);
-rect[0] = (f32)__fsel(f3, f7, f5);
-rect[2] = (f32)__fsel(f3, f5, f7);
-rect[3] = (f32)__fsel(f2, f0, f6);
+minY = (f32)__fsel(f2, f6, temp_f0);
+minX = (f32)__fsel(f3, f7, f5);
+maxX = (f32)__fsel(f3, f5, f7);
+rect[1] = minY;
+maxY = (f32)__fsel(f2, temp_f0, f6);
+rect[0] = minX;
+rect[2] = maxX;
+rect[3] = maxY;
 return 3;
 case 9:
 r29 = arg3[0];
@@ -1667,15 +1690,19 @@ fn_80330A30(temp_r30, temp_f3 + temp_f0);
 }
 rect[2] = fn_80330A70(r29);
 rect[1] = fn_80330A80(r29);
-f0 = fn_803307E0(r29);
+temp_f0 = fn_803307E0(r29);
 f2 = rect[1];
 f6 = rect[0];
-f0 = f2 + f0;
+temp_f0 = f2 + temp_f0;
 f4 = rect[2];
-rect[0] = (f32)__fsel(f4 - f6, f6, f4);
-rect[2] = (f32)__fsel(f4 - f6, f4, f6);
-rect[1] = (f32)__fsel(f0 - f2, f2, f0);
-rect[3] = (f32)__fsel(f0 - f2, f0, f2);
+minX = (f32)__fsel(f4 - f6, f6, f4);
+maxX = (f32)__fsel(f4 - f6, f4, f6);
+minY = (f32)__fsel(temp_f0 - f2, f2, temp_f0);
+rect[0] = minX;
+rect[2] = maxX;
+rect[1] = minY;
+maxY = (f32)__fsel(temp_f0 - f2, temp_f0, f2);
+rect[3] = maxY;
 return 1;
 default:
 return 0;
