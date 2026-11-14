@@ -12860,19 +12860,19 @@ void fn_800BBD30(s32 arg0) {
     if (i == n) {
         ElemBBD30 *elem;
         ElemBBD30 *array;
+        s32 height;
+        struct {s32 v;} width;
 
         i--;
         n--;
         array = ((ElemBBD30*)state->entries);
         state->row = i;
-        elem = &array[i];
-        { struct {s32 v;} width;
-        s32 height;
         width.v=state->totalWidth;
+        elem = &array[i];
         height=state->totalHeight;
         width.v -= elem->unk12;
         state->totalWidth = width.v;
-        state->totalHeight = height-elem->unk14; }
+        state->totalHeight = height-elem->unk14;
         first = array[0].unk0;
         fn_8037EDD0((s32) array, (s32) (array + 1), n * 0x18);
         ((ElemBBD30*)state->entries)[state->row].unk0 = first;
@@ -32532,6 +32532,7 @@ void fn_800E597C(void *arg0) {
         break;
     }
 }
+#pragma scheduling reset
 #pragma use_lmw_stmw reset
 
 void fn_800E5B48(void *arg0) {
