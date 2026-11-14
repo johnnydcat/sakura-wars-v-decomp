@@ -1938,26 +1938,25 @@ s32 fn_802CD150(void) {
  M2C_UNK memset(void*,s32,s32);
  M2C_UNK memcpy(void*,void*,s32);
  extern u8 lbl_8041943C[],lbl_804193D4[];
+ u8 *state;
  void *node;
- struct { u8 *p; } buffer;
  s32 offset, temp, result;
  u8 i;
  s32 r, notReady;
  notReady=(SCCheckStatus()-1)==0;
  if(notReady) return 0x16;
- buffer.p=lbl_804AAD38;
- memset(buffer.p+1,0,0x2BC);
+ memset(lbl_804AAD38+1,0,0x2BC);
  r=OSDisableInterrupts();
- node=lbl_804AA480;
- temp=((u8 *)node)[0x12];
+ state=lbl_804AA480;
+ temp=state[0x12];
  OSRestoreInterrupts(r);
  lbl_804AAD38[0]=temp;
  i=0;
- node=M2C_FIELD(node,void**,0x64);
+ node=M2C_FIELD(state,void**,0x64);
  for(;node!=0;) {
  offset=i*0x46;
- memcpy(buffer.p+offset+1,(u8*)M2C_FIELD(node,void**,0)+0x40,6);
- memcpy((buffer.p+7)+offset,M2C_FIELD(node,void**,0),0x40);
+ memcpy(lbl_804AAD38+offset+1,(u8*)M2C_FIELD(node,void**,0)+0x40,6);
+ memcpy(lbl_804AAD38+7+offset,M2C_FIELD(node,void**,0),0x40);
  node=M2C_FIELD(node,void**,8);
  i++;
  }
