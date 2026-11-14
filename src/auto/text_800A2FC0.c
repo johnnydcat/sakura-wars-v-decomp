@@ -32575,7 +32575,8 @@ void fn_800E5C68(s32 arg0) {
     s32 n, i, j, k;
 
     e = &lbl_803BB5B8[arg0];
-    n = (e->count + 8) / 9;
+    n = e->count;
+    n = (n + 8) / 9;
     fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
@@ -35702,6 +35703,10 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
     return mask & (value >> shift);
 }
 
+static inline u32 fn_800ED274_poke(u8 *base, u32 size, u32 pos, u32 value) {
+    if (pos < size) base[pos] = (u8)value;
+    return value >> 8;
+}
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 s32 fn_800ED274(s32 base,s32 size,const void *info,u32 arg3) {
@@ -35709,7 +35714,7 @@ s32 fn_800ED0C0(u32);
 u8 *arg0=(u8 *)base;
 u32 arg1=(u32)size;
 const u32 *arg2=(const u32 *)info;
-struct {u32 word;} data;
+struct {s32 word;} data;
 u32 shift,mask;
 u32 writePos;
 u32 pos=arg2[0];
@@ -35730,13 +35735,13 @@ data.word &= ~(mask<<shift);
 data.word |= (arg3&mask)<<shift;
 writePos=arg2[0];
 if(writePos+3<arg1) *(arg0+writePos+3)=data.word;
-data.word>>=8;
+data.word=(u32)data.word>>8;
 writePos=arg2[0];
 if(writePos+2<arg1) *(arg0+writePos+2)=data.word;
-data.word>>=8;
+data.word=(u32)data.word>>8;
 writePos=arg2[0];
 if(writePos+1<arg1) *(arg0+writePos+1)=data.word;
-data.word>>=8;
+data.word=(u32)data.word>>8;
 writePos=arg2[0];
 if(writePos<arg1) arg0[writePos]=data.word;
 return 1;
@@ -36590,9 +36595,8 @@ void fn_800EEAD8(void *arg0) {
 #pragma cplusplus reset
             M2C_FIELD(arg0, void **, 0x98) = NULL;
         }
-        for (i = 0, p = (u8 *) arg0 + 0xA8; i < 8; i++, p += 0xA0) {
-            fn_800B9C4C(p);
-        }
+        i=0; p=(u8*)arg0+0xA8;
+        do {fn_800B9C4C(p);p+=0xA0;i++;}while(i<8);
         M2C_FIELD(arg0, u32 *, 4) &= ~0x4000;
         sp8 = 0;
         fn_8009429C(arg0, &sp8);
