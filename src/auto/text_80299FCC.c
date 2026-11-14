@@ -3666,7 +3666,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   fn_803519D0(fn_802A7B20()+0x354);
   busy=0;
   i=0;
-  empty=NULL;
+  empty=(void*)busy;
   offset=0;
   for(; i<16; i++, offset+=4) {
    slot=(void *)((u32)arg0+offset);
