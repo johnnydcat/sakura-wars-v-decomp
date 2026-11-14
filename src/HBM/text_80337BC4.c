@@ -541,7 +541,7 @@ static inline u16 HbmMixVolume(s32 a, s32 b) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 void fn_80337BD0(void *arg0) {
     extern s32 lbl_804E7498[];
     s32 i;
@@ -551,9 +551,9 @@ void fn_80337BD0(void *arg0) {
     i = M2C_FIELD(arg0, s32 *, 0x10);
     j = 127 - i;
     if ((u32)lbl_804E7498[0] == 2) {
-        u8 *q;
-        u8 *p;
-        s16 *bp;
+        register u8 *q;
+        register u8 *p;
+        register s16 *bp;
         s32 j2;
         s32 i2;
         i2 = i * 2;
@@ -569,15 +569,13 @@ void fn_80337BD0(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
         u8 *p;
-        s32 *ap;
         s32 i4;
         i4 = i * 4;
         p = (u8 *)t->a;
-        ap = t->a;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
         M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = ap[127];
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 508);
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
@@ -994,8 +992,7 @@ void fn_803395D0(void) {
     s32 i;
 
     if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        AlarmEntry *entries = (AlarmEntry *) ((u8 *) lbl_804E7AE8 + 8);
-        table->unk4 = entries;
+        table->unk4 = table->unk8;
         for (i = 0; i < 16; i++) {
             table->unk4[i].unk8 = 0;
         }
