@@ -12478,7 +12478,7 @@ f32 *arg2;
 }
 
 void fn_8039E6D0(f32 (*arg0)[4], s32 arg1, f32 (*arg2)[4], s32 arg3) {
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    M2C_UNK fn_8039E5C8();
 
     if (arg2 == NULL) {
         return;
