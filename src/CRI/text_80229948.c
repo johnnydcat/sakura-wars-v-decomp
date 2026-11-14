@@ -11425,6 +11425,7 @@ s32 fn_8023F454(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma opt_common_subs off
+#pragma opt_dead_assignments off
 s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2){
 extern u8 lbl_804552B8[],lbl_803CD380[];extern s32 lbl_80456270[];
 M2C_UNK DCInvalidateRange(void*,u32);s32 DVDReadAsyncPrio(void*,s32,s32,s32,void(*)(void),s32);s32 DVDReadPrio(void*,s32,s32,s32,s32);void fn_8023FBA4(void);
