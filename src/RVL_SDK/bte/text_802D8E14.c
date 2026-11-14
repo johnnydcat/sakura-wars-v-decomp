@@ -1588,7 +1588,7 @@ void fn_802DA994(u8 *arg0) {
  }
 }
 #pragma pop
-#pragma scheduling 604
+#pragma scheduling 7450
 #pragma dont_inline on
 void fn_802DAA20(u8 *arg0) {
 #pragma dont_inline on
@@ -9024,7 +9024,8 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
     void fn_802E96E8(void *);
     BteCommandHeader *p = arg0;
     if (p == NULL && (p = fn_802D5BC0(2)) == NULL) return 0;
-    BteSetHdr802E(p, 5, 0);
+    p->len = 5;
+    p->offset = 0;
     p->data[0] = 6; p->data[1] = 8; p->data[2] = 2; p->data[3] = arg1; p->data[4] = arg1 >> 8;
     fn_802E96E8(p);
     return 1;
