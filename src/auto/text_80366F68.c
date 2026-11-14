@@ -11733,7 +11733,7 @@ state3:M2C_FIELD(arg0,s32*,0x38)++;{ int i; for(i=0;i<3;i++) ((s32*)&cmd4)[i]=((
 #pragma opt_lifetimes off
 #pragma global_optimizer off
 #pragma peephole off
-#pragma scheduling 7400
+#pragma opt_prologue on
 extern "C" s32 fn_8037B8E0(void *arg0) {
  extern Cmd12 lbl_80439428[];
  extern u8 lbl_803DA160[];
