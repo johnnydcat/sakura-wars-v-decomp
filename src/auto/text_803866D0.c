@@ -3103,8 +3103,6 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 spA;
-    u16 sp8;
     u16 a;
     u16 b;
     s32 i;
@@ -3114,10 +3112,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     if (i != 0) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
-            spA = p[1];
-            a = __lhbrx(&spA, 0);
-            sp8 = p[0];
-            b = __lhbrx(&sp8, 0);
+            a = SwapU16(p[1]);
+            b = SwapU16(p[0]);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
@@ -8142,24 +8138,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            const s32 *tab = tbl->dst;
-            v = tab[(flags >> 13) & 3];
+            v = tbl->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            const s32 *tab = tbl->src;
-            v = tab[(flags >> 16) & 0xF];
+            v = tbl->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            const s32 *tab = tbl->op;
-            v = tab[(flags >> 21) & 3];
+            v = tbl->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -10565,7 +10558,7 @@ M2C_UNK fn_8039B318(void) {
 #pragma pop
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 #pragma opt_propagation off
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern s32 lbl_8056E020[];
@@ -16317,10 +16310,9 @@ void fn_803A5854(void *arg0) {
 f32 fn_803A58AC(s32 arg0) {
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
-    extern const s32 lbl_80570C2C;
     f32 var_f1;
 
-    if (lbl_80570C2C) {
+    if (lbl_80570C2C != 0) {
         var_f1 = (f32) arg0 / lbl_80575C30;
     }
     var_f1 = (f32) arg0 / lbl_80575C30;
@@ -20235,7 +20227,7 @@ extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
     } else {
         data = lbl_8056FC10;
     }
-    reader->read(data + reader->unk8);
+    return reader->read(data + reader->unk8);
 }
 #pragma cplusplus reset
 
