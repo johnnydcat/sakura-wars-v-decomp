@@ -14614,7 +14614,7 @@ s32 fn_80356B90(void) {
 
 #pragma push
 #pragma dont_inline on
-#pragma scheduling 7450
+#pragma scheduling 604
 void __OSPlayTimeAlarmExpired(void) {
 extern void (*__OSExpireCallback)(void);
 s32 fn_80354340(s32); void fn_803525C0(void);
