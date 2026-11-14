@@ -1502,8 +1502,6 @@ void MEMRemoveListObject(void *arg0, s32 arg1);
 s32 MEMGetNextListObject(void *arg0, s32 arg1);
 
 #pragma global_optimizer on
-#pragma push
-#pragma peephole off
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
     s16 *vol;
@@ -1539,7 +1537,6 @@ void fn_80342930(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
 }
-#pragma pop
 
 u16 fn_803429F0(s32 arg0) {
     if (arg0 <= -0x388) {
