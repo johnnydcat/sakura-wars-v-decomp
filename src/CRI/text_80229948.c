@@ -16299,6 +16299,7 @@ s32 fn_802495F0(void) {
 }
 
 struct ThreadState80249608 { s32 w[5]; s32 state; };
+inline s32 ThreadStateAtInline80249608(volatile void *base) { return M2C_FIELD(base, volatile s32 *, 4); }
 static inline s32 *ThreadStatePtr80249608(volatile s32 *p) { return (s32 *) ((volatile s32 *) p + 4); }
 static inline s32 ThreadStateState80249608(struct ThreadState80249608 *t) { return t->state; }
 static inline volatile struct ThreadState80249608 *CriSettingsPtr80249608(volatile s32 *p) { return (volatile struct ThreadState80249608 *) (p + 4); }
@@ -33082,7 +33083,7 @@ s32 fn_802729C4(s32 *arg0) {
  a = arg0[0];
  M2C_FIELD(lbl_80477270, s32 *, 0x190) = a;
  M2C_FIELD(lbl_80477270, s32 *, 0x194) = b;
- M2C_FIELD(lbl_80477270, u32 *, 0x198) = result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x198) = result.value;
  M2C_FIELD(lbl_80477270, s32 *, 0x1F8) = 0x5A5A5A5A;
  fn_8027E8C8(lbl_80477270 + 0x19C, b);
  fn_8026FA8C(lbl_80477270 + 0x1B0);
