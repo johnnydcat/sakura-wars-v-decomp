@@ -11746,8 +11746,8 @@ void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
     s32 cnt;
     u8 *p;
-    d = 0; c = 0; b = 0; a = 0;
     p = (u8 *)arg0;
+    d = 0; c = 0; b = 0; a = 0;
     if (M2C_FIELD(p, s32 *, 0x28)) {
         if ((s32)M2C_FIELD(p, u8 *, 3) == 1) {
             p = (u8 *)p + (M2C_FIELD(arg0, s32 *, 0x20) << 5);
@@ -14484,10 +14484,10 @@ s32 i;
 s32 remaining;
 if ((u32)arg0>7) {
 message=lbl_803CE0E0+0x47;
-if(message==0) state->report.fn(((HookCallback *)&state->report)->arg,0);
+if(message==0) state->report.fn(HookReportCallback(state)->arg,0);
 else {
 fn_80249920((s32)state->message,0x100,(s32)message,0xff);
-if(state->report.fn) state->report.fn(((HookCallback *)&state->report)->arg,state->message);
+if(state->report.fn) state->report.fn(HookReportCallback(state)->arg,state->message);
 }
 return -1;
 }
@@ -14503,10 +14503,10 @@ break;
 }
 if(i==6) {
 message=lbl_803CE0E0+0x75;
-if(message==0) state->report.fn(((HookCallback *)&state->report)->arg,0);
+if(message==0) state->report.fn(HookReportCallback(state)->arg,0);
 else {
 fn_80249920((s32)state->message,0x100,(s32)message,0xff);
-if(state->report.fn) state->report.fn(((HookCallback *)&state->report)->arg,state->message);
+if(state->report.fn) state->report.fn(HookReportCallback(state)->arg,state->message);
 }
 i=-1;
 }
@@ -16205,7 +16205,7 @@ static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, v
  p[0x44/4]=zero;
  fn_803546C0((s32)(p+0x398/4),settings[6]);
  }
- func=(void (*)(s32))callback[0];
+ func=(void (*)(s32))p[0x68/4];
  if(func) func(callback[1]);
  if(result==0 && p[8/4]==1) OSResumeThread(p+0x6B8/4);
  OSSuspendThread((void *)(p+0x398/4));
