@@ -1425,6 +1425,8 @@ PPCSync();
 }
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_80313320(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
