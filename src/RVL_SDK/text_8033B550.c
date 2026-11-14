@@ -10694,6 +10694,7 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     extern OSFatalParam lbl_804EE2E8;
     u32 retrace;
     s64 start;
+    OSFatalParam *fp;
 
     OSDisableInterrupts();
     OSDisableScheduler();
@@ -10733,9 +10734,10 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     } else {
         OSSetArenaHi(*(s32 *)0x80000038);
     }
-    lbl_804EE2E8.fg = fg;
-    lbl_804EE2E8.bg = bg;
-    lbl_804EE2E8.msg = msg;
+    fp = &lbl_804EE2E8;
+    fp->fg = fg;
+    fp->bg = bg;
+    fp->msg = msg;
     fn_8034C650(fn_8034EE50, OSGetArenaHi());
 #pragma pop
 }
@@ -17352,6 +17354,7 @@ void fn_8035C270(void) {
     do {
     } while (lbl_805708E0 == 0);
 }
+#pragma scheduling reset
 
 #pragma global_optimizer off
 #pragma opt_common_subs off
