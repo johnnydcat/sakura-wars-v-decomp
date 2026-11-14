@@ -3506,7 +3506,7 @@ s32 fn_803619AC(void *arg0,s32 arg1) {
 #pragma pop
 
 s32 fn_80361B54(void *arg0, s32 arg1) {
-    M2C_UNK fn_80362D40(s32, s32);
+    M2C_UNK fn_80362D40();
     M2C_UNK fn_80362DC8(s32, s32, s32);
     M2C_UNK fn_80374E1C(s32, s32);
     M2C_UNK fn_8039290C(void *, s32);
