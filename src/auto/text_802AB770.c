@@ -14,6 +14,8 @@ struct BxProbe { int q; };
 template <class T> struct AtProbe { static int v; };
 template <class T> int AtProbe<T>::v = 0;
 int *probeAtV = &AtProbe<BxProbe>::v;
+void missingProbeAB7B0(void);
+void (*volatile missingProbePtrAB7B0)(void) = missingProbeAB7B0;
 #pragma cplusplus reset
 #pragma cplusplus on
 namespace nw4r { namespace snd { namespace detail {
