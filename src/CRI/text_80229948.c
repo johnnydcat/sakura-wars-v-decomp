@@ -16615,13 +16615,13 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 #pragma opt_lifetimes off
 void fn_80249CF4(void) {
     extern f32 lbl_8046C500[];
+    f32 *base = lbl_8046C500;
     struct { f32 *p; } a,b,c,d,e;
     s32 i;
     struct { f32 value; } y;
     f32 v;
 
-    a.p=lbl_8046C500;
-    e.p=lbl_8046C500+1024; d.p=lbl_8046C500+768; c.p=lbl_8046C500+512; b.p=lbl_8046C500+256;
+    e.p=base+1024; d.p=base+768; c.p=base+512; b.p=base+256; a.p=base-0;
 
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
@@ -30688,6 +30688,17 @@ void fn_8026B930(void *arg0, s32 arg1) {
     }
     fn_8026BCBC(arg0, arg1);
 }
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f64 CriS32ToF64_8026B944(s32 value, const f64 *c) {
+    CriIntFloat80231BE4 u;
+    u.words[0]=0x43300000;
+    u.words[1]=(u32)value^0x80000000;
+    return u.d-c[13];
+}
+#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
