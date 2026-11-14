@@ -8937,16 +8937,17 @@ static inline f32 CriDot32(const f32 *a, const f32 *b) {
 #pragma pop
 #pragma push
 #pragma opt_propagation off
+#pragma optimization_level 2
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
+    struct {f32 v;} accum;
+    struct {f32 v;} result;
+    f32 total;
     f32 *base = c;
     f32 *lo = out;
     f32 *hi = out + 32;
     f32 *lo2 = out + 33;
     f32 *hi2 = out + 63;
     s32 i;
-    f32 total;
- struct {f32 v;} accum;
-    struct {f32 v;} result;
 
 #define DOT32(a, b) \
     accum.v = a[0]*b[0]; accum.v += a[1]*b[1]; accum.v += a[2]*b[2]; accum.v += a[3]*b[3]; accum.v += a[4]*b[4]; accum.v += a[5]*b[5]; accum.v += a[6]*b[6]; accum.v += a[7]*b[7]; \
@@ -22561,7 +22562,7 @@ s32 fn_802559F8(void *arg0) {
     s32 size, flags, handle;
 
     ap = (u8 *) arg0;
-    bp = (u8 *) arg0 + 0x88;
+    bp = (u8 *)((u32) arg0 + 0x88);
     for (off = 0; off < 0x88; off += 8) {
         M2C_FIELD(ap, s64 *, off) = 0;
     }
@@ -25155,9 +25156,8 @@ void fn_8025A3C4(s32 *arg0) {
 #pragma push
 #pragma opt_propagation off
 void fn_8025A3F0(void *arg0) {
-    typedef struct { u32 a, b; } Pair;
-    u32 *dst;
     u8 *p;
+    u32 *dst;
     u8 *q;
     u32 stride;
     s32 i;
@@ -25380,7 +25380,6 @@ void fn_8025A3F0(void *arg0) {
         {
 
             u32 m, hi, lo;
-            if (0) __dcbt(p, stride);
             m = *(u32 *)(p + 3);
             lo = p[7];
             hi = *(u32 *)(p - 1);
@@ -25481,7 +25480,6 @@ void fn_8025A3F0(void *arg0) {
         {
 
             u32 m, hi, lo;
-            if (0) __dcbt(p, stride);
             m = *(u32 *)(p + 1);
             lo = *(u32 *)(p + 5);
             hi = *(u32 *)(p - 3);
@@ -25504,7 +25502,7 @@ align=(u32)a&3; out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20)
 switch(align) {
 case 0: for(i=0;i<8;i++) {
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1.value=*(u32*)(b+4);
-{u32 first=AvgPel8025A8D0(a0,b0); u32 second=AvgPel8025A8D0(a1,b1.value); out[0]=first;out[1]=second;}
+out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1.value);
 a+=stride; b+=stride; out+=2;
 } break;
 case 1: a-=1; b-=1; for(i=0;i<8;i++) {
@@ -25512,7 +25510,7 @@ am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u32*)a<<8)|(am>>24);
 b0=(*(u32*)b<<8)|(bm>>24);
 a1=(am<<8)|*(u8*)(a+8); b1.value=(bm<<8)|*(u8*)(b+8);
-{u32 first=AvgPel8025A8D0(a0,b0); u32 second=AvgPel8025A8D0(a1,b1.value); out[0]=first;out[1]=second;}
+out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1.value);
 a+=stride; b+=stride; out+=2;
 } break;
 case 2: a-=2; b-=2; for(i=0;i<8;i++) {
@@ -25520,7 +25518,7 @@ am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u16*)(a+2)<<16)|(am>>16);
 b0=(*(u16*)(b+2)<<16)|(bm>>16);
 a1=(am<<16)|*(u16*)(a+8); b1.value=(bm<<16)|*(u16*)(b+8);
-{u32 first=AvgPel8025A8D0(a0,b0); u32 second=AvgPel8025A8D0(a1,b1.value); out[0]=first;out[1]=second;}
+out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1.value);
 a+=stride; b+=stride; out+=2;
 } break;
 case 3: a-=3; b-=3; for(i=0;i<8;i++) {
@@ -25528,7 +25526,7 @@ am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u32*)a<<24)|(am>>8);
 b0=(*(u32*)b<<24)|(bm>>8);
 a1=(am<<24)|(*(u32*)(a+8)>>8); b1.value=(bm<<24)|(*(u32*)(b+8)>>8);
-{u32 first=AvgPel8025A8D0(a0,b0); u32 second=AvgPel8025A8D0(a1,b1.value); out[0]=first;out[1]=second;}
+out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1.value);
 a+=stride; b+=stride; out+=2;
 } break;
 }
@@ -33598,12 +33596,10 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma scheduling 7450
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s64 sum;
     s32 carry = arg1 > arg2;
 
     arg1 = arg2;
-    sum = (s64) carry + (s64) arg0;
-    return (sum << 32) | arg1;
+    return (((s64) carry + arg0) << 32) | arg1;
 }
 #pragma scheduling reset
 
