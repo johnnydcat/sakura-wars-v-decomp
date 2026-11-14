@@ -89,6 +89,7 @@ extern "C" M2C_UNK fn_800121FC(void *);
 
 #pragma push
 #pragma global_optimizer off
+#pragma opt_propagation off
 #pragma opt_lifetimes off
 void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, void *arg7) {
     void fn_80096D40(s32, s32, f32 *);
