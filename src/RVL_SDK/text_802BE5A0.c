@@ -1,7 +1,10 @@
 /* Functions from 0x802BE5A0 to 0x802CB6E4, split off text_802BCA50.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 u8 lbl_804A6CA0[48];
+#pragma push
+#pragma pool_data off
 void *lbl_804A6CD0[4];
+#pragma pop
 u8 lbl_804A6CE0[4096];
 u8 lbl_804A7CE0[32];
 u8 lbl_804A7D00[9984];
@@ -1543,16 +1546,17 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  extern const f64 lbl_80575270;
  extern u8 lbl_8057032C;extern s32 lbl_80570310;
  u16 table0[3],table1[3],x[3],y[3];
- u8 *base=(u8*)lbl_804A6778;
+ u32 *base=lbl_804A6778;
  s32 i,j;
- u16 *v;u8 *info;u8 *out;
+ u16 *v;u8 *out;
+ u8 *const info=(u8*)(base+0x106);
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
- base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();info=base+0x418;
+ ((u8*)base)[0x418]=lbl_8057032C;
+ {u32 crc=fn_802BECB0();
  if(M2C_FIELD(info,u32*,4)==crc) {
- v=(u16*)(base+0x400);out=base+0x430;
+ v=(u16*)(base+0x100);out=(u8*)(base+0x10C);
  for(i=0;i<4;i++,v+=3,out+=0x38) {
  u16 first=v[0];
  for(j=0;j<3;j++){if(M2C_FIELD(info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
