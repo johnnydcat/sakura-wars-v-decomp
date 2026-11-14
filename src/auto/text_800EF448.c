@@ -4615,6 +4615,13 @@ void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
 }
 
 #pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void fn_800F5CFC_setFlag(void *item) {
+    M2C_FIELD(item, u32 *, 0xB0) |= 1;
+}
+#pragma pop
+#pragma push
 #pragma opt_lifetimes off
 void fn_800F5CFC(void *arg0) {
     extern s32 lbl_8056FFBC;
@@ -4634,7 +4641,7 @@ void fn_800F5CFC(void *arg0) {
     {
         void **list = (void **)(lbl_8056FFBC + 0xBB4);
         u32 n = ((u32 *)list)[-1];
-        for (index.value = 0; index.value < n; index.value++) {
+        for (index.value = 0; n > index.value; index.value++) {
             M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
         }
     }
@@ -5476,7 +5483,7 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    u8 *mat;
+    void *mat;
     void *dst;
     f32 temp_f1;
     s32 index;
@@ -5489,12 +5496,9 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        dst = M2C_FIELD(arg0, void **, 0x8C);
         mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
-        M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
-        M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
-        M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
-        M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
+        dst = M2C_FIELD(arg0, void **, 0x8C);
+        CopyActor732C(dst, mat);
         obj = M2C_FIELD(arg0, void **, 0x46C);
         dst = M2C_FIELD(arg0, void **, 0x8C);
         temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
