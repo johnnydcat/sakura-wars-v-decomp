@@ -3969,13 +3969,6 @@ void fn_8036D040(s32 arg0) {
 }
 
 #pragma push
-#pragma always_inline on
-static inline void *StartNode8036(s32 mgr, s32 mode, s32 kind) {
-    void *fn_80362AA4(s32, s32, s32);
-    return fn_80362AA4(mgr, mode, kind);
-}
-#pragma pop
-#pragma push
 #pragma cplusplus on
 #pragma global_optimizer off
 extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
