@@ -46577,15 +46577,18 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
+ s32 hi;
  map=M2C_FIELD(arg0,void **,0x34);
- xmin=arg1-arg3; xmax=arg1+arg3;
+ hi=arg1+arg3;
+ xmin=arg1-arg3;
+ xmax=hi;
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
  }
- {s32 lo=arg2-arg4; s32 hi=arg2+arg4; s32 limit=M2C_FIELD(map,s16 *,0x7A)-1;
- y=lo<0?0:lo; ymax=limit<hi?limit:hi;}
+ {s32 lo=arg2-arg4; s32 hi2=arg2+arg4; s32 limit=M2C_FIELD(map,s16 *,0x7A)-1;
+ y=lo<0?0:lo; ymax=limit<hi2?limit:hi2;}
  for(;y<=ymax;y++) {
  for(x=xmin;x<=xmax;x++) {
  map=M2C_FIELD(arg0,void **,0x34);
@@ -46604,6 +46607,7 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
 #pragma use_lmw_stmw reset
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145B7C(void *const *,s32,s32,u32);
@@ -46633,6 +46637,7 @@ extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
  }
  } return 0;
 }
+#pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
