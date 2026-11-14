@@ -2485,6 +2485,7 @@ M2C_FIELD(arg1,s32*,0x14348)=fn_8035C5D0((s32)fn_8031AD60);
 OSRestoreInterrupts(irq);
 }
 #pragma global_optimizer reset
+#pragma dont_inline on
 M2C_UNK fn_8031B350() {
     extern void *lbl_804E7350[];
     void fn_8031B3F0(void);
