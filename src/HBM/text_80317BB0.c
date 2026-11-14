@@ -1,12 +1,6 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-typedef struct HBMChannelGroup {
-    u8 busy[8];
-    u8 alarmsA[0xC0];
-    u8 alarmsB[0xC0];
-    void *objects[4];
-} HBMChannelGroup;
-extern HBMChannelGroup lbl_804E71B0;
+extern u8 lbl_804E71B0[];
 void fn_80317BF0(void *);
 typedef struct HBMVoiceWork {
     u8 buf[8];
