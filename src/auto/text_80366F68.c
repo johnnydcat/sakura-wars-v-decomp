@@ -16318,8 +16318,6 @@ result=1;
 }
 return result;
 }
-#pragma scheduling reset
-#pragma opt_lifetimes reset
 
 #pragma dont_inline on
 void fn_80383E68(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
