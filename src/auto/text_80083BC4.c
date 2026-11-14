@@ -22,13 +22,17 @@ typedef struct {
 
 typedef struct TableRef80083BC4 { Table80083BC4 *p; } TableRef80083BC4;
 
-static Table80083BC4 lbl_803E9250 = { { { { 1 } } } };
+Table80083BC4 lbl_803E9250 = { { { { 1 } } } };
 static Vec3i lbl_803E9338 = { 1, 1, 1 };
 static Vec3i lbl_803E9344 = { 1, 1, 1 };
 static Vec3i lbl_803E9350 = { 1, 1, 1 };
 
 #pragma global_optimizer on
+#pragma global_optimizer on
+#pragma global_optimizer on
 #pragma scheduling on
+#pragma opt_lifetimes on
+#pragma use_lmw_stmw off
 void fn_80083BC4(void) {
     extern const Vec3i lbl_803C9750;
     lbl_803E9250.entries[0].v = lbl_803E9338;
@@ -36,4 +40,6 @@ void fn_80083BC4(void) {
     lbl_803E9250.entries[2].v = lbl_803E9350;
     lbl_803E9250.entries[3].v = lbl_803C9750;
 }
+#pragma use_lmw_stmw reset
+#pragma opt_lifetimes reset
 #pragma scheduling reset
