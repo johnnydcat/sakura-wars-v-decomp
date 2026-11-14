@@ -4550,7 +4550,7 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 #pragma push
 #pragma scheduling on
 #pragma push
-#pragma peephole off
+#pragma peephole on
 M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
