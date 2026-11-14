@@ -6909,21 +6909,20 @@ void fn_8023317C(void *arg0) {
 M2C_UNK fn_80233268(s32 arg0) {
     void fn_802371E4(void);
     void fn_802371E8(void);
-    void fn_802332A0(s32);
+    void fn_802332A0(void *);
 
     fn_802371E4();
-    fn_802332A0(arg0);
+    fn_802332A0((void *)arg0);
     fn_802371E8();
 }
 
 #pragma push
 #pragma peephole on
-void fn_802332A0(s32 arg) {
+void fn_802332A0(void *arg0) {
  M2C_UNK fn_80237FF8(s32);
  void fn_80232AA0(void *);
  void fn_80232ED0(void *);
  s32 fn_80240A34(void *);
- void *arg0=(void*)arg;
  s32 state;
  if(arg0==0) {fn_80237FF8((s32)(lbl_803CBC18+0x69));return;}
  state=M2C_FIELD(arg0,s8*,1);
@@ -17560,10 +17559,10 @@ struct {f32 *p;} first; f32 *b,*c; struct {f32 *p;} matrix;
 s32 i;
 const f32 *k=lbl_803CE9A8;
 fn_8024BAC8(lbl_80412488,s->m);
-b=s->b;
+b=(f32 *)lbl_8046D908[1];
+c=(f32 *)lbl_8046D908[2];
 matrix.p=(f32 *)(b+512);
-c=s->c;
-first.p=s->a;
+first.p=(f32 *)lbl_8046D908[0];
 for(i=0;i<256;i++) {
 s->out0[i*4+1]=s->m[0]**first.p+k[5];
 s->out0[i*4+2]=matrix.p[3]**first.p+k[5];
