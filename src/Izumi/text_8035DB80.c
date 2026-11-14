@@ -807,7 +807,7 @@ u16 fn_8034F730(void);
 u16 OSSetFontEncode(u16 encode);
 M2C_UNK fn_8034FC30(s32 encode, const u8 *string, void **pfont, s32 *pglyph);
 s32 __OSSetInterruptHandler(s32 arg0, s32 arg1);
-s32 fn_803507B0(s32 arg0);
+s32 __OSGetInterruptHandler(s32 arg0);
 #pragma dont_inline on
 void __OSInterruptInit(void);
 #pragma dont_inline off
@@ -911,7 +911,7 @@ s32 __OSUnRegisterStateEvent(void);
 s32 fn_803555F0(void);
 void __OSDefaultResetCallback(void);
 void __OSDefaultPowerCallback(void);
-void fn_80355780(void);
+void PlayRecordAlarmCallback(void);
 void __OSStartPlayRecord(void);
 #pragma dont_inline on
 M2C_UNK __OSWriteStateFlags(void *arg0);

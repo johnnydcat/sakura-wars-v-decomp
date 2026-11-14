@@ -1,4 +1,4 @@
-/* Functions from 0x8034D230 to 0x80350EF0, split off text_8033B550.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x8034D230 to 0x80350718, split off text_8034D230.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 typedef struct { char shutdown[52]; char suspend[52]; char sync[64]; } OSNetMessages;
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
@@ -308,29 +308,9 @@ f64 __OSLoadFPUContext(void *unused, void *context, f64 value);
 M2C_UNK __OSSaveFPUContext(s32, s32, s32);
 void OSSwitchFPUContext(s32 exception, void *context);
 
-asm s32 OSDisableInterrupts(void) {
-    nofralloc
-    mfmsr r3
-    rlwinm r4, r3, 0, 17, 15
-    mtmsr r4
-    extrwi r3, r3, 1, 16
-    blr
-}
+s32 OSDisableInterrupts(void);
 
-asm M2C_UNK OSRestoreInterrupts(s32 arg0) {
-    nofralloc
-    cmpwi r3, 0x0
-    mfmsr r4
-    beq L_80350774
-    ori r5, r4, 0x8000
-    b L_80350778
-L_80350774:
-    rlwinm r5, r4, 0, 17, 15
-L_80350778:
-    mtmsr r5
-    extrwi r3, r4, 1, 16
-    blr
-}
+M2C_UNK OSRestoreInterrupts(s32 arg0);
 
 void fn_80351330(void);
 
@@ -1096,7 +1076,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 s32 iosCreateHeap(s32 base, s32 size);
 
-void * fn_8033D070(s32 heapIndex,u32 size,u32 align);
+void * __iosAlloc(s32 heapIndex,u32 size,u32 align);
 
 void * iosAllocAligned(s32 heap, u32 size, u32 align);
 
@@ -1952,7 +1932,7 @@ s32 ESP_InitLib(void); s32 ESP_DiGetTicketView(s32,void *); s32 ESP_DiGetTmd(voi
 void fn_8030B2B0(void (*)(s32)); void DVDLowUnencryptedRead(void *,u32,u32,void (*)(s32));
 void fn_8030AB90(u32,void *,s32,void *,s32,s32,void (*)(s32));
 void fn_8030A920(u32,s32,s32,s32,void *,void (*)(s32));
-s32 fn_8030CB50(u64,void *,u32 *); s32 fn_8030CAB0(u64,void *);
+s32 ESP_GetTicketViews(u64,void *,u32 *); s32 ESP_LaunchTitle(u64,void *);
 void fn_8030A790(void *,void (*)(s32)); void DCStoreRange(void *,s32);
 extern s32 lbl_80570718; extern s32 lbl_80570720;
 extern char lbl_804285D0[],lbl_804285F4[]; extern u8 lbl_804EE000[];
@@ -2004,13 +1984,13 @@ if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile
 }
 title=*(u64 *)((u8 *)tmd+0x184);
 rc=ESP_InitLib();if(rc!=0){OSReport(lbl_804285D0,rc,0x400);fn_803525C0();}
-rc=fn_8030CB50(title,0,&count);if(count!=1 || rc!=0){OSReport(lbl_804285D0,rc,0x409);fn_803525C0();}
+rc=ESP_GetTicketViews(title,0,&count);if(count!=1 || rc!=0){OSReport(lbl_804285D0,rc,0x409);fn_803525C0();}
 views=OSAllocFromMEM1ArenaLo((count*0xD8+31)&~31,32);
-rc=fn_8030CB50(title,views,&count);if(rc!=0){OSReport(lbl_804285D0,rc,0x412);fn_803525C0();}
+rc=ESP_GetTicketViews(title,views,&count);if(rc!=0){OSReport(lbl_804285D0,rc,0x412);fn_803525C0();}
 fn_8030A4D0();
 mem=*(u32 *)0x8000311C;arena=*(u32 *)0x80003120;
 DCStoreRange((void *)0x80003100,0x100);
-rc=fn_8030CAB0(title,views);if(rc!=0){OSReport(lbl_804285D0,rc,0x422);fn_803525C0();}
+rc=ESP_LaunchTitle(title,views);if(rc!=0){OSReport(lbl_804285D0,rc,0x422);fn_803525C0();}
 ESP_CloseLib();DCInvalidateRange((void *)0x80003100,0x100);
 if(mem<*(u32 *)0x8000311C){
 *(u32 *)0x80003120=mem-(*(u32 *)0x8000311C-*(u32 *)0x80003120);
@@ -2037,8 +2017,8 @@ if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile
 #pragma global_optimizer off
 __declspec(noinline) M2C_UNK __OSLaunchMenu(void) {
     s32 ESP_InitLib(void);
-    s32 fn_8030CAB0(u64, void *);
-    s32 fn_8030CB50(u64, void *, u32 *);
+    s32 ESP_LaunchTitle(u64, void *);
+    s32 ESP_GetTicketViews(u64, void *, u32 *);
     u32 count;
     s32 rc;
     void *views;
@@ -2050,17 +2030,17 @@ __declspec(noinline) M2C_UNK __OSLaunchMenu(void) {
     if (rc != 0) {
         goto end;
     }
-    rc = fn_8030CB50(0x100000002ULL, NULL, &count);
+    rc = ESP_GetTicketViews(0x100000002ULL, NULL, &count);
     if (count != 1) {
         goto end;
     }
     switch(rc) { case 0: break; default: goto end; }
     views = ((void *(*)(u32, u32)) OSAllocFromMEM1ArenaLo)(((count * 0xD8) + 0x1F) & ~0x1F, 0x20);
-    rc = fn_8030CB50(0x100000002ULL, views, &count);
+    rc = ESP_GetTicketViews(0x100000002ULL, views, &count);
     if (rc != 0) {
         goto end;
     }
-    rc = fn_8030CAB0(0x100000002ULL, views);
+    rc = ESP_LaunchTitle(0x100000002ULL, views);
     if (rc != 0) {
         goto end;
     }
@@ -2862,277 +2842,30 @@ return result;
 }
 #pragma scheduling reset
 
-asm s32 OSEnableInterrupts(void) {
-    nofralloc
-    mfmsr r3
-    ori r4, r3, 0x8000
-    mtmsr r4
-    extrwi r3, r3, 1, 16
-    blr
-}
+s32 OSEnableInterrupts(void);
 
-s32 __OSSetInterruptHandler(s32 arg0, s32 arg1) {
-    extern s32 *InterruptHandlerTable_80570750;
-    s32 old;
+s32 __OSSetInterruptHandler(s32 arg0, s32 arg1);
 
-    old = InterruptHandlerTable_80570750[arg0];
-    InterruptHandlerTable_80570750[arg0] = arg1;
-    return old;
-}
-
-s32 fn_803507B0(s32 arg0) {
-    extern s32 *InterruptHandlerTable_80570750;
-
-    return InterruptHandlerTable_80570750[arg0];
-}
+s32 __OSGetInterruptHandler(s32 arg0);
 
 #pragma dont_inline on
-void __OSInterruptInit(void) {
-    extern s32 *InterruptHandlerTable_80570750;
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    u32 SetInterruptMask(u32, u32);
-    void *__OSSetExceptionHandler(u8 exception, void *handler);
-    extern void ExternalInterruptHandler();
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    u32 global;
-    s32 enabled;
-    u32 prev;
-    u32 current;
-    u32 mask;
-    u32 both;
+void __OSInterruptInit(void);
 
-    InterruptHandlerTable_80570750 = (s32 *) 0x80003040;
-    memset((void *) 0x80003040, 0, 0x80);
-    *(u32 *) 0x800000C4 = 0;
-    *(u32 *) 0x800000C8 = 0;
-    *(volatile u32 *) 0xCC003004 = 0xF0;
-    *(volatile u32 *) 0xCD000034 = 0x40000000;
-    global = 0xFFFFFFF0;
-    enabled = OSDisableInterrupts();
-    prev = *(u32 *) 0x800000C4;
-    current = *(u32 *) 0x800000C8;
-    mask = global & ~(prev | current);
-    global |= prev;
-    *(u32 *) 0x800000C4 = global;
-    both = global | current;
-    while (mask != 0) {
-        mask = SetInterruptMask(mask, both);
-    }
-    OSRestoreInterrupts(enabled);
-    __OSSetExceptionHandler(4, ExternalInterruptHandler);
-}
-
-u32 SetInterruptMask(u32 mask, u32 current) {
- u32 reg;
- switch(__cntlzw(mask)) {
-case 0:case 1:case 2:case 3:case 4:
- reg=0;
- if(!(current & 0x80000000)) reg |= 1;
- if(!(current & 0x40000000)) reg |= 2;
- if(!(current & 0x20000000)) reg |= 4;
- if(!(current & 0x10000000)) reg |= 8;
- if(!(current & 0x8000000)) reg |= 16;
- *(volatile u16 *)0xCC00401C=reg;
- return mask & 0x07FFFFFF;
-case 5:case 6:case 7:
- reg=*(volatile u16 *)0xCC00500A; reg &= ~0x1F8;
- if(!(current & 0x4000000)) reg |= 16;
- if(!(current & 0x2000000)) reg |= 64;
- if(!(current & 0x1000000)) reg |= 256;
- *(volatile u16 *)0xCC00500A=reg;
- return mask & 0xF8FFFFFF;
-case 8:
- reg=*(volatile u32 *)0xCD006C00; reg &= ~0x2C;
- if(!(current & 0x800000)) reg |= 4;
- *(volatile u32 *)0xCD006C00=reg;
- return mask & 0xFF7FFFFF;
-case 9:case 10:case 11:
- reg=*(volatile u32 *)0xCD006800; reg &= ~0x2C0F;
- if(!(current & 0x400000)) reg |= 1;
- if(!(current & 0x200000)) reg |= 4;
- if(!(current & 0x100000)) reg |= 1024;
- *(volatile u32 *)0xCD006800=reg;
- return mask & 0xFF8FFFFF;
-case 12:case 13:case 14:
- reg=*(volatile u32 *)0xCD006814; reg &= ~0xC0F;
- if(!(current & 0x80000)) reg |= 1;
- if(!(current & 0x40000)) reg |= 4;
- if(!(current & 0x20000)) reg |= 1024;
- *(volatile u32 *)0xCD006814=reg;
- return mask & 0xFFF1FFFF;
-case 15:case 16:
- reg=*(volatile u32 *)0xCD006828; reg &= ~0xF;
- if(!(current & 0x10000)) reg |= 1;
- if(!(current & 0x8000)) reg |= 4;
- *(volatile u32 *)0xCD006828=reg;
- return mask & 0xFFFE7FFF;
-case 17:case 18:case 19:case 20:case 21:case 22:case 23:case 24:case 25:case 26:case 27:
- reg=0xF0;
- if(!(current & 0x4000)) reg |= 2048;
- if(!(current & 0x800)) reg |= 8;
- if(!(current & 0x400)) reg |= 4;
- if(!(current & 0x200)) reg |= 2;
- if(!(current & 0x100)) reg |= 1;
- if(!(current & 0x80)) reg |= 256;
- if(!(current & 0x40)) reg |= 4096;
- if(!(current & 0x2000)) reg |= 512;
- if(!(current & 0x1000)) reg |= 1024;
- if(!(current & 0x20)) reg |= 8192;
- if(!(current & 0x10)) reg |= 16384;
- *(volatile u32 *)0xCC003004=reg;
- return mask & 0xFFFF800F;
- }
- return mask;
-}
+u32 SetInterruptMask(u32 mask, u32 current);
 
 #pragma dont_inline off
 
 #pragma push
 #pragma auto_inline off
-M2C_UNK __OSMaskInterrupts(M2C_UNK global) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    u32 SetInterruptMask(u32, u32);
-    s32 enabled;
-    u32 prev;
-    u32 current;
-    u32 mask;
-
-    enabled = OSDisableInterrupts();
-    prev = *(u32 *) 0x800000C4;
-    current = *(u32 *) 0x800000C8;
-    mask = global & ~(prev | current);
-    global |= prev;
-    *(u32 *) 0x800000C4 = global;
-    while (mask != 0) {
-        mask = SetInterruptMask(mask, global | current);
-    }
-    OSRestoreInterrupts(enabled);
-    return prev;
-}
+M2C_UNK __OSMaskInterrupts(M2C_UNK global);
 #pragma pop
 
-M2C_UNK __OSUnmaskInterrupts(M2C_UNK global) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    u32 SetInterruptMask(u32, u32);
-    s32 enabled;
-    u32 prev;
-    u32 current;
-    u32 mask;
+M2C_UNK __OSUnmaskInterrupts(M2C_UNK global);
 
-    enabled = OSDisableInterrupts();
-    prev = *(u32 *) 0x800000C4;
-    current = *(u32 *) 0x800000C8;
-    mask = global & (prev | current);
-    global = prev & ~global;
-    *(u32 *) 0x800000C4 = global;
-    while (mask != 0) {
-        mask = SetInterruptMask(mask, global | current);
-    }
-    OSRestoreInterrupts(enabled);
-    return prev;
-}
-
-void fn_80350BF0(s32 exception,void *context) {
-void OSLoadContext(void*);
-s32 OSDisableScheduler(void);
-s32 OSEnableScheduler(void);
-void __OSReschedule(void);
-u64 OSGetTime(void);
-extern s32 *InterruptHandlerTable_80570750;
-u32 cause,status,pending,masked;
-u32 *priority;
-void (*handler)(s16,void*);
-s16 interrupt;
-cause=*(volatile u32*)0xCC003000;
-status=*(volatile u32*)0xCC003004;
-cause&=~0x10000;
-if(!cause || !(cause&status)) OSLoadContext(context);
-pending=0;
-if(cause&0x80) {status=*(volatile u16*)0xCC00401E;
-if(status&1) pending|=2147483648U;
-if(status&2) pending|=1073741824U;
-if(status&4) pending|=536870912U;
-if(status&8) pending|=268435456U;
-if(status&16) pending|=134217728U;}
-if(cause&0x40) {status=*(volatile u16*)0xCC00500A;
-if(status&8) pending|=67108864U;
-if(status&32) pending|=33554432U;
-if(status&128) pending|=16777216U;}
-if((cause&0x20) && (*(volatile u32*)0xCD006C00&8)) pending|=0x800000;
-if(cause&0x10) {
-status=*(volatile u32*)0xCD006800;
-if(status&2) pending|=4194304U;
-if(status&8) pending|=2097152U;
-if(status&2048) pending|=1048576U;
-status=*(volatile u32*)0xCD006814;
-if(status&2) pending|=524288U;
-if(status&8) pending|=262144U;
-if(status&2048) pending|=131072U;
-status=*(volatile u32*)0xCD006828;
-if(status&2) pending|=65536U;
-if(status&8) pending|=32768U;
-}
-if(cause&8192) pending|=32;
-if(cause&4096) pending|=64;
-if(cause&1024) pending|=4096;
-if(cause&512) pending|=8192;
-if(cause&256) pending|=128;
-if(cause&8) pending|=2048;
-if(cause&4) pending|=1024;
-if(cause&2) pending|=512;
-if(cause&2048) pending|=16384;
-if(cause&1) pending|=256;
-if(cause&16384) pending|=16;
-masked=pending&~(*(u32*)0x800000C4|*(u32*)0x800000C8);
-if(masked) {
-for(priority=lbl_80429150;;priority++) {
-status=masked&*priority;
-if(status) {interrupt=__cntlzw(status);break;}
-}
-handler=(void(*)(s16,void*))InterruptHandlerTable_80570750[interrupt];
-if(handler) {
-if(interrupt>4) {
-__OSLastInterrupt=interrupt;
-__OSLastInterruptTime=OSGetTime();
-__OSLastInterruptSrr0=M2C_FIELD(context,u32*,0x198);
-}
-OSDisableScheduler();
-handler(interrupt,context);
-OSEnableScheduler();
-__OSReschedule();
-OSLoadContext(context);
-}
-}
-OSLoadContext(context);
-}
+void __OSDispatchInterrupt(s32 exception,void *context);
 
 #pragma use_lmw_stmw on
-asm void ExternalInterruptHandler(s32 exception, void *context) {
-    nofralloc
-    stw r0, 0x0(r4)
-    stw r1, 0x4(r4)
-    stw r2, 0x8(r4)
-    stmw r6, 0x18(r4)
-    mfspr r0, 913
-    stw r0, 0x1a8(r4)
-    mfspr r0, 914
-    stw r0, 0x1ac(r4)
-    mfspr r0, 915
-    stw r0, 0x1b0(r4)
-    mfspr r0, 916
-    stw r0, 0x1b4(r4)
-    mfspr r0, 917
-    stw r0, 0x1b8(r4)
-    mfspr r0, 918
-    stw r0, 0x1bc(r4)
-    mfspr r0, 919
-    stw r0, 0x1c0(r4)
-    stwu r1, -0x8(r1)
-    b fn_80350BF0
-}
+void ExternalInterruptHandler(s32 exception, void *context);
 #pragma use_lmw_stmw reset
 
 void __OSModuleInit(void);
@@ -3469,7 +3202,7 @@ void __OSDefaultPowerCallback(void);
 s32 __OSStateEventHandler(s32 arg0);
 #pragma global_optimizer reset
 
-void fn_80355780(void);
+void PlayRecordAlarmCallback(void);
 
 #pragma push
 #pragma dont_inline on

@@ -641,8 +641,8 @@ extern "C" void fn_8032FA10(void *arg0) {
     M2C_UNK GXSetNumTexGens(M2C_UNK);
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetChanCtrl(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80315EB0(M2C_UNK);
-    M2C_UNK fn_80315ED0(M2C_UNK);
+    M2C_UNK GXSetNumIndStages(M2C_UNK);
+    M2C_UNK GXSetTevDirect(M2C_UNK);
     M2C_UNK GXSetTevOp(M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevColorIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevAlphaIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -681,10 +681,10 @@ extern "C" void fn_8032FA10(void *arg0) {
     GXSetChanCtrl(5, 0, 0, 0, 0, 0, 2); \
     GXSetNumTexGens(1); \
     GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D); \
-    fn_80315EB0(0); \
+    GXSetNumIndStages(0); \
     fn_803169A0(1, 4, 5, 0xF); \
     GXSetNumTevStages(1); \
-    fn_80315ED0(0); \
+    GXSetTevDirect(0); \
     GXSetTevSwapMode(0, 0, 0); \
     GXSetTevOrder(0, 0, 0, 4);
 #define TAIL \
@@ -976,8 +976,8 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
     M2C_UNK GXSetNumTexGens(M2C_UNK);
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetChanCtrl(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80315EB0(M2C_UNK);
-    M2C_UNK fn_80315ED0(M2C_UNK);
+    M2C_UNK GXSetNumIndStages(M2C_UNK);
+    M2C_UNK GXSetTevDirect(M2C_UNK);
     M2C_UNK GXSetTevColorIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevAlphaIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevColorOp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -1009,11 +1009,11 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
     GXSetChanCtrl(5, 0, 0, 0, 0, 0, 2);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
-    fn_80315EB0(0);
+    GXSetNumIndStages(0);
     fn_803169A0(1, 4, 5, 0xF);
     GXSetNumTevStages(2);
-    fn_80315ED0(0);
-    fn_80315ED0(1);
+    GXSetTevDirect(0);
+    GXSetTevDirect(1);
     GXSetTevSwapMode(0, 0, 0);
     GXSetTevSwapMode(1, 0, 0);
     GXSetTevOrder(0, 0, 0, 0xFF);

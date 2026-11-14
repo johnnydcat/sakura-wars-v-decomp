@@ -581,11 +581,11 @@ s32 fn_802D3570(void);
 s32 fn_802D3580(void);
 #pragma push
 #pragma auto_inline off
-s32 fn_802D41F0(void *arg0);
-s32 fn_802D4210(void *arg0);
-s32 fn_802D4220(void *arg0);
+s32 ARCGetStartAddrInMem(void *arg0);
+s32 ARCGetLength(void *arg0);
+s32 ARCClose(void *arg0);
 #pragma pop
-s32 fn_802D43D0();
+s32 ARCCloseDir();
 s32 AXFXReverbHiShutdown(void*);
 void AXFXReverbHiCallback(void);
 void __AXFXAllocFunction(s32 arg0);
@@ -593,36 +593,36 @@ void __AXFXFreeFunction(s32 arg0);
 void AXFXSetHooks(s32 arg0, s32 arg1);
 void AXFXGetHooks(s32 *arg0, s32 *arg1);
 void PPCDisableSpeculation(void);
-void fn_802D5A00(void *arg0);
-s32 fn_802D64D0(s32 *arg0);
-u8 fn_802D6500(void *arg0);
-void fn_802D6C90(void *arg0);
-void fn_802D70A0(void);
-void fn_802D70B0(void);
-void fn_802D70C0(void);
-void fn_802D70D0(void);
-s32 fn_802D7190(void);
-void fn_802D7220(void);
-s32 fn_802D7230(void);
-void fn_802D7260(void);
+void GKI_init_q(void *arg0);
+s32 GKI_getfirst(s32 *arg0);
+u8 GKI_queue_is_empty(void *arg0);
+void GKI_init_timer_list(void *arg0);
+void GKI_run(void);
+void GKI_sched_lock(void);
+void GKI_sched_unlock(void);
+void GKI_delay(void);
+s32 GKI_get_taskid(void);
+void GKI_exception(void);
+s32 GKI_os_malloc(void);
+void GKI_os_free(void);
 s32 fn_802D7930(void);
 s32 fn_802D82A0(void);
-void fn_802D85E0(void);
-void fn_802D8680(s32 arg0);
-void fn_802D8690(void);
-void fn_802D8780(void *arg0);
+void bte_hcisu_task(void);
+void bta_ci_hci_msg_handler(s32 arg0);
+void BTE_InitStack(void);
+void LogMsg_0(void *arg0);
 #pragma push
 #pragma auto_inline off
-void fn_802D87A0(void *arg0, const void *arg1, u32 arg2);
+void LogMsg_1(void *arg0, const void *arg1, u32 arg2);
 #pragma pop
 #pragma push
 #pragma auto_inline off
-void fn_802D87C0(void *arg0, const void *arg1, u32 arg2, u32 arg3);
+void LogMsg_2(void *arg0, const void *arg1, u32 arg2, u32 arg3);
 #pragma pop
-void fn_802D87E0(void *arg0);
-void fn_802D8800(void *arg0);
-void fn_802D8820(void *arg0);
-void fn_802D8840(void *arg0);
+void LogMsg_3(void *arg0);
+void LogMsg_4(void *arg0);
+void LogMsg_5(void *arg0);
+void LogMsg_6(void *arg0);
 void bta_sys_register(u8 arg0, s32 arg1);
 void bta_sys_set_trace_level(s8 arg0);
 void ptim_stop_timer(void *arg0);
@@ -735,7 +735,7 @@ s32 DVDLowMaskCoverInterrupt(void);
 s32 fn_8030C9F0(void);
 s32 ESP_InitLib(void);
 s32 ESP_CloseLib(void);
-s32 fn_8030CAB0(u64 titleId, u32 arg2);
+s32 ESP_LaunchTitle(u64 titleId, u32 arg2);
 s32 ESP_DiGetTicketView(void *ticket, void *view);
 s32 ESP_GetDataDir(u64 titleId, void *path);
 s32 InitializeUART(void);
@@ -836,10 +836,10 @@ void fn_80315550(void);
 s32 fn_803155A0(s32 arg0);
 s32 fn_803155C0(s32 arg0);
 void fn_803155E0(u32 arg0, u32 arg1);
-void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9);
-M2C_UNK fn_80315EB0(M2C_UNK arg0);
-void fn_80315ED0(s32 arg0);
-void fn_80315F20(void);
+void GXSetTevIndirect(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9);
+M2C_UNK GXSetNumIndStages(M2C_UNK arg0);
+void GXSetTevDirect(s32 arg0);
+void __GXUpdateBPMask(void);
 void __GXSetIndirectMask(u32 arg0);
 void __GXFlushTextureState(void);
 void GXSetTevOp(s32 arg0, s32 arg1);
@@ -2041,7 +2041,7 @@ void fn_8031A510(void *arg0) {
 
 void *fn_8031A540(void *arg0, s32 arg1) {
     M2C_UNK OSCreateAlarm(void *);
-    s32 fn_802D3A00(s32, void *);
+    s32 ARCInitHandle(s32, void *);
     extern u8 lbl_80422B90[];
     extern void *lbl_804E7348[];
     u8 *p;
@@ -2050,7 +2050,7 @@ void *fn_8031A540(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, void **, 0x1F0) = lbl_80422B90;
     lbl_804E7348[0] = arg0;
     if (arg1 != 0) {
-        M2C_FIELD(arg0, u8 *, 0x1EC) = fn_802D3A00(arg1, (u8 *) arg0 + 0x1D0) != 0;
+        M2C_FIELD(arg0, u8 *, 0x1EC) = ARCInitHandle(arg1, (u8 *) arg0 + 0x1D0) != 0;
     } else {
         M2C_FIELD(arg0, u8 *, 0x1EC) = 0;
     }
@@ -2223,17 +2223,17 @@ void fn_8031AA20(void *arg0, s32 arg1) {
 }
 
 void fn_8031AAB0(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
-    M2C_UNK fn_802D3D50(void *, s32, void *);
+    M2C_UNK ARCFastOpen(void *, s32, void *);
     u8 sp8[0x10];
     s32 addr;
     s32 len;
     void *ch;
 
     if (M2C_FIELD(arg0, u8 *, 0x1EC) != 0) {
-        fn_802D3D50((u8 *) arg0 + 0x1D0, arg2, sp8);
-        addr = fn_802D41F0(sp8);
-        len = fn_802D4210(sp8);
-        fn_802D4220(sp8);
+        ARCFastOpen((u8 *) arg0 + 0x1D0, arg2, sp8);
+        addr = ARCGetStartAddrInMem(sp8);
+        len = ARCGetLength(sp8);
+        ARCClose(sp8);
         ch = (u8 *) arg0 + arg1 * 0x68;
         M2C_FIELD(ch, u8 *, 0x5E) = 0;
         M2C_FIELD(ch, s32 *, 0x58) = arg2;
@@ -2387,7 +2387,7 @@ s32 fn_8031ADD0(void) {
 }
 
 void fn_8031B010(s32 arg0) {
-s32 fn_802D3AA0(void*,s32,void*);
+s32 ARCOpen(void*,s32,void*);
 void *fn_8031ABC0(s32);
 void fn_8033B2B0(void*,s32,s32,s32,s32);
 void fn_8033B3E0(void*,s32);
@@ -2397,7 +2397,7 @@ s32 resource;
 void *obj;
 void *list;
 void *tail;
-if(fn_802D3AA0((u8*)lbl_804E7350[0]+0x1434C,lbl_80422EA0[arg0],info)) resource=fn_802D41F0(info);
+if(ARCOpen((u8*)lbl_804E7350[0]+0x1434C,lbl_80422EA0[arg0],info)) resource=ARCGetStartAddrInMem(info);
 else resource=0;
 if(resource) {
 obj=fn_8031ABC0(arg0);
@@ -2426,7 +2426,7 @@ void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
 #pragma dont_inline on
 s32 fn_802D3580(void); void fn_802D3590(s32); void fn_8035A4C0(void);
 void fn_80337C70(void); void fn_803395D0(void); void fn_8033B0D0(void);
-s32 fn_802D3A00(s32,void*); s32 fn_802D3AA0(void*,s32,void*);
+s32 ARCInitHandle(s32,void*); s32 ARCOpen(void*,s32,void*);
 void OSInitMessageQueue(void*,void*,s32);
 s32 fn_80353A10(void*,void*,s32,void*,u32,s32,s32);
 void fn_803540A0(void*); s32 fn_8035C5D0(s32);
@@ -2450,11 +2450,11 @@ v[6].active=0; v[6].next=0; v[6].prev=0;
 M2C_FIELD(arg1,u32*,0x146B4)=0;M2C_FIELD(arg1,u32*,0x146B8)=0;
 M2C_FIELD(arg1,void**,0x146B0)=arg1+0x14700;
 M2C_FIELD(arg1,u32*,0x14334)=0;M2C_FIELD(arg1,u32*,0x14338)=0;M2C_FIELD(arg1,u32*,0x1433C)=0;M2C_FIELD(arg1,u32*,0x14340)=0;M2C_FIELD(arg1,u32*,0x14348)=0;
-if(!fn_802D3A00(arg0,arg1+0x1434C)) return;
-if(!fn_802D3AA0(arg1+0x1434C,(s32)lbl_803D8070,info1)) return;
-M2C_FIELD(arg1,s32*,0x146B4)=fn_802D41F0(info1);
-if(!fn_802D3AA0(arg1+0x1434C,(s32)lbl_803D8084,info2)) return;
-M2C_FIELD(arg1,s32*,0x146B8)=fn_802D41F0(info2);
+if(!ARCInitHandle(arg0,arg1+0x1434C)) return;
+if(!ARCOpen(arg1+0x1434C,(s32)lbl_803D8070,info1)) return;
+M2C_FIELD(arg1,s32*,0x146B4)=ARCGetStartAddrInMem(info1);
+if(!ARCOpen(arg1+0x1434C,(s32)lbl_803D8084,info2)) return;
+M2C_FIELD(arg1,s32*,0x146B8)=ARCGetStartAddrInMem(info2);
 OSInitMessageQueue(arg1+0x14680,arg1+0x146A0,4);
 stackSize=arg2-0x14700;
 if(!fn_80353A10(arg1+0x14368,fn_8031ADD0,0,M2C_FIELD(arg1,u8**,0x146B0)+stackSize,stackSize,4,0)) return;
@@ -2757,7 +2757,7 @@ void fn_8031BAB0(void) {
     M2C_UNK GXSetNumTexGens(M2C_UNK);
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetChanCtrl(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80315EB0(M2C_UNK);
+    M2C_UNK GXSetNumIndStages(M2C_UNK);
     void GXSetTevAlphaIn(s32, s32, s32, s32, s32);
     M2C_UNK GXSetAlphaCompare(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevOrder(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -2791,7 +2791,7 @@ void fn_8031BAB0(void) {
     fn_80316A20(0);
     fn_80316A50(0, 7, 0);
     GXSetDispCopyGamma(0);
-    fn_80315EB0(0);
+    GXSetNumIndStages(0);
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
     GXSetTevSwapMode(0, 0, 0);
 }
@@ -5737,9 +5737,9 @@ void *fn_80324BC0(struct { u8 pad0[4]; void *next; } *arg0, u32 arg1) {
 }
 
 s32 fn_80324C00(char *path, char *name) {
-    void fn_802D4290(char *, char *, void *);
-    s32 fn_802D4230(char *, char *);
-    s32 fn_802D4310(void *, void *);
+    void ARCOpenDir(char *, char *, void *);
+    s32 ARCChangeDir(char *, char *);
+    s32 ARCReadDir(void *, void *);
     s32 fn_802247E0(char *, char *);
     extern char lbl_80423CD0[];
     extern char lbl_80423CD4[];
@@ -5752,12 +5752,12 @@ s32 fn_80324C00(char *path, char *name) {
     u8 dir[0x18];
     s32 result = -1;
 
-    fn_802D4290(path, lbl_80423CD0, dir);
-    while (fn_802D4310(dir, &entry) != 0) {
+    ARCOpenDir(path, lbl_80423CD0, dir);
+    while (ARCReadDir(dir, &entry) != 0) {
         if (entry.isDir) {
-            fn_802D4230(path, entry.name);
+            ARCChangeDir(path, entry.name);
             result = fn_80324C00(path, name);
-            fn_802D4230(path, lbl_80423CD4);
+            ARCChangeDir(path, lbl_80423CD4);
             if (result == -1) {
                 continue;
             }
@@ -5768,23 +5768,23 @@ s32 fn_80324C00(char *path, char *name) {
             break;
         }
     }
-    fn_802D43D0(dir);
+    ARCCloseDir(dir);
     return result;
 }
 
 #pragma dont_inline on
 s32 fn_80324CE0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 unused) {
-s32 fn_802D3DA0(char*,char*);
-s32 fn_802D4230(char*,char*);
-M2C_UNK fn_802D3D50(void*,s32,void*);
-s32 fn_802D4210(void*);
-M2C_UNK fn_802D4220(void*);
+s32 ARCConvertPathToEntrynum(char*,char*);
+s32 ARCChangeDir(char*,char*);
+M2C_UNK ARCFastOpen(void*,s32,void*);
+s32 ARCGetLength(void*);
+M2C_UNK ARCClose(void*);
 extern char lbl_80423CD4[];
 u8 info[0x10];
 char tag[5];
 s32 id=-1;
 s32 result;
-if(fn_802D3DA0((char*)arg0,(char*)arg1)!=-1 && fn_802D4230((char*)arg0,(char*)arg1)!=0) {
+if(ARCConvertPathToEntrynum((char*)arg0,(char*)arg1)!=-1 && ARCChangeDir((char*)arg0,(char*)arg1)!=0) {
 if(arg2==0) id=fn_80324C00((char*)arg0,(char*)arg3);
 else {
 tag[0]=(u32)arg2>>24;
@@ -5792,18 +5792,18 @@ tag[1]=(u32)arg2>>16;
 tag[2]=(u32)arg2>>8;
 tag[3]=arg2;
 tag[4]=0;
-if(fn_802D3DA0((char*)arg0,tag)!=-1 && fn_802D4230((char*)arg0,tag)!=0) {
-id=fn_802D3DA0((char*)arg0,(char*)arg3);
-fn_802D4230((char*)arg0,lbl_80423CD4);
+if(ARCConvertPathToEntrynum((char*)arg0,tag)!=-1 && ARCChangeDir((char*)arg0,tag)!=0) {
+id=ARCConvertPathToEntrynum((char*)arg0,(char*)arg3);
+ARCChangeDir((char*)arg0,lbl_80423CD4);
 }
 }
-fn_802D4230((char*)arg0,lbl_80423CD4);
+ARCChangeDir((char*)arg0,lbl_80423CD4);
 }
 if(id!=-1) {
-fn_802D3D50((void*)arg0,id,info);
-result=fn_802D41F0(info);
-if(arg4) *(s32*)arg4=fn_802D4210(info);
-fn_802D4220(info);
+ARCFastOpen((void*)arg0,id,info);
+result=ARCGetStartAddrInMem(info);
+if(arg4) *(s32*)arg4=ARCGetLength(info);
+ARCClose(info);
 return result;
 }
 return 0;
@@ -5826,10 +5826,10 @@ void *fn_80324E30(struct { u8 pad[0x20]; s32 unk20; s32 unk24; void *next; void 
 }
 
 s32 fn_80324E90(void *arg0, s32 arg1, void *arg2) {
-    s32 fn_802D3A00(s32, void *);
+    s32 ARCInitHandle(s32, void *);
     M2C_UNK fn_8021C474(void *, void *, s32);
 
-    if (fn_802D3A00(arg1, (u8 *) arg0 + 4) == 0) {
+    if (ARCInitHandle(arg1, (u8 *) arg0 + 4) == 0) {
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0x20) = arg1;

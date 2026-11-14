@@ -1,4 +1,4 @@
-/* Functions from 0x8033B640 to 0x8033D468, split off text_8033B550.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x8033B640 to 0x8033CF3C, split off text_8033B640.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 typedef struct { char shutdown[52]; char suspend[52]; char sync[64]; } OSNetMessages;
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
@@ -1918,170 +1918,13 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 }
 #pragma pop
 
-s32 iosCreateHeap(s32 base, s32 size) {
-extern u8 lbl_804E8080[128];
-s32 OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(s32);
-s32 index=-4;
-s32 enabled=OSDisableInterrupts();
-if(!(base&31)) {
-for(index=0;index<8;index++) {
-if(M2C_FIELD(lbl_804E8080+index*16,s32 *,0)==0) break;
-}
-if(index==8) index=-5;
-else {
-u8 *heap=lbl_804E8080+index*16;
-M2C_FIELD(heap,s32 *,0)=base;
-M2C_FIELD(heap,s32 *,8)=size;
-M2C_FIELD(heap,void **,12)=(void *)base;
-M2C_FIELD(base,u32 *,0)=0xBABE0000;
-M2C_FIELD(M2C_FIELD(heap,void **,12),u32 *,4)=size-16;
-M2C_FIELD(M2C_FIELD(heap,void **,12),u32 *,8)=0;
-M2C_FIELD(M2C_FIELD(heap,void **,12),u32 *,12)=0;
-}
-}
-OSRestoreInterrupts(enabled);
-return index;
-}
+s32 iosCreateHeap(s32 base, s32 size);
 
-void *fn_8033D070(s32 heapIndex,u32 size,u32 align) {
-extern u8 lbl_804E8080[128];
-s32 OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(s32);
-u8 *result=0;
-s32 enabled=OSDisableInterrupts();
-if(size && align && !(align&(align-1))) {
-u8 *heap;
-if(align<32)align=32;
-size=(size+31)&~31;
-if((u32)heapIndex>7 || !(heap=lbl_804E8080+heapIndex*16, M2C_FIELD(heap,u32*,0)))result=0;
-else {
-IOSHeapBlock *best;
-u32 mask,available;
-IOSHeapBlock *block;
-block=M2C_FIELD(heap,IOSHeapBlock**,12);
-mask=align-1;
-best=0;
-while(block) {
-u32 pad;
-available=block->size;
-pad=(align-((u32)(block+1)&mask))&mask;
-if(available==size && !pad){best=block;break;}
-if(available>=size+pad && (!best || available<best->size))best=block;
-block=block->next;
-}
-if(best) {
-u32 used,pad;
-pad=(align-((u32)(best+1)&(align-1)))&(align-1);
-used=size+pad;
-if(best->size>used+16) {
-IOSHeapBlock *next;
-IOSHeapBlock *split=(IOSHeapBlock*)((u8*)best+size+pad+16);
-split->tag=0xBABE0000;
-split->size=best->size-size-pad-16;
-next=best->next;
-split->next=next;
+void * __iosAlloc(s32 heapIndex,u32 size,u32 align);
 
-if(next)next->prev=split;
-best->next=split;
-best->size=used;
-}
-best->tag=0xBABE0001;
-if(best->prev) best->prev->next=best->next;
-else M2C_FIELD(heap,IOSHeapBlock**,12)=best->next;
-if(best->next)best->next->prev=best->prev;
-best->next=0;
-best->prev=0;
-result=(u8*)best+pad+16;
-if(pad) {M2C_FIELD(result,u32*,-16)=0xBABE0002;M2C_FIELD(result,IOSHeapBlock**,-8)=best;}
-}
-}
-}
-OSRestoreInterrupts(enabled);
-return result;
-}
+void * iosAllocAligned(s32 heap, u32 size, u32 align);
 
-void *iosAllocAligned(s32 heap, u32 size, u32 align) {
-    void *fn_8033D070(s32, u32, u32);
-    return fn_8033D070(heap, size, align);
-}
-
-s32 iosFree(u32 id, void *ptr) {
-    typedef struct IOSChunk {
-        u32 magic;
-        u32 size;
-        struct IOSChunk *prev;
-        struct IOSChunk *next;
-    } IOSChunk;
-    typedef struct {
-        u8 *base;
-        u32 unk4;
-        u32 size;
-        IOSChunk *free;
-    } IOSHeap;
-    extern u8 lbl_804E8080[128];
-    s32 OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(s32);
-    s32 ret = -4;
-    s32 enabled;
-    IOSHeap *heap;
-    IOSChunk *c;
-    IOSChunk *p;
-    IOSChunk *n;
-
-    enabled = OSDisableInterrupts();
-    if (ptr != NULL) {
-        if (id > 7 || (heap = &((IOSHeap *)lbl_804E8080)[id], heap->base == NULL)) {
-            ret = -4;
-        } else {
-            if ((u8 *)ptr >= heap->base + 0x10 && (u8 *)ptr <= heap->base + heap->size) {
-                c = (IOSChunk *)((u8 *)ptr - 0x10);
-                if (c->magic == 0xBABE0002) {
-                    c = c->prev;
-                }
-                if (c->magic == 0xBABE0001) {
-                    c->magic = 0xBABE0000;
-                    p = heap->free;
-                    while (p != NULL) {
-                        if (p->next == NULL || p->next > c) break;
-                        p = p->next;
-                    }
-                    if (p != NULL && c > p) {
-                        c->prev = p;
-                        c->next = p->next;
-                        p->next = c;
-                        if (c->next != NULL) c->next->prev = c;
-                    } else {
-                        c->next = heap->free;
-                        heap->free = c;
-                        c->prev = NULL;
-                        if (c->next != NULL) c->next->prev = c;
-                    }
-                    if (c != NULL) {
-                        n = c->next;
-                        if (n == (IOSChunk *)((u8 *)c + c->size + 0x10)) {
-                            c->next = n->next;
-                            if (c->next != NULL) c->next->prev = c;
-                            c->size += n->size + 0x10;
-                        }
-                    }
-                    p = c->prev;
-                    if (p != NULL) {
-                        n = p->next;
-                        if (n == (IOSChunk *)((u8 *)p + p->size + 0x10)) {
-                            p->next = n->next;
-                            if (p->next != NULL) p->next->prev = p;
-                            p->size += n->size + 0x10;
-                        }
-                    }
-                    ret = 0;
-                }
-            }
-        }
-    }
-    OSRestoreInterrupts(enabled);
-    return ret;
-}
+s32 iosFree(u32 id, void *ptr);
 
 void IPCiProfInit(void);
 
@@ -2945,7 +2788,7 @@ s32 OSEnableInterrupts(void);
 
 s32 __OSSetInterruptHandler(s32 arg0, s32 arg1);
 
-s32 fn_803507B0(s32 arg0);
+s32 __OSGetInterruptHandler(s32 arg0);
 
 #pragma dont_inline on
 void __OSInterruptInit(void);
@@ -2961,7 +2804,7 @@ M2C_UNK __OSMaskInterrupts(M2C_UNK global);
 
 M2C_UNK __OSUnmaskInterrupts(M2C_UNK global);
 
-void fn_80350BF0(s32 exception,void *context);
+void __OSDispatchInterrupt(s32 exception,void *context);
 
 #pragma use_lmw_stmw on
 void ExternalInterruptHandler(s32 exception, void *context);
@@ -3301,7 +3144,7 @@ void __OSDefaultPowerCallback(void);
 s32 __OSStateEventHandler(s32 arg0);
 #pragma global_optimizer reset
 
-void fn_80355780(void);
+void PlayRecordAlarmCallback(void);
 
 #pragma push
 #pragma dont_inline on

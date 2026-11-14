@@ -672,7 +672,10 @@ RVL_SDK/wud/debug_msg.c:
 	.text       start:0x802D33E0 end:0x802D3430 align:16
 
 RVL_SDK/text_802D3430.c:
-	.text       start:0x802D3430 end:0x802D43D8
+	.text       start:0x802D3430 end:0x802D39FC
+
+RVL_SDK/arc/arc.c:
+	.text       start:0x802D3A00 end:0x802D43D8 align:16
 
 RVL_SDK/axfx/AXFXReverbHi.c:
 	.text       start:0x802D43E0 end:0x802D4484 align:16
@@ -686,8 +689,35 @@ RVL_SDK/axfx/AXFXHooks.c:
 RVL_SDK/base/PPCArch.c:
 	.text       start:0x802D5310 end:0x802D5530 align:16
 
-RVL_SDK/text_802D5530.c:
-	.text       start:0x802D5530 end:0x802D8E14
+RVL_SDK/bte/gki_buffer.c:
+	.text       start:0x802D5530 end:0x802D69C8
+
+RVL_SDK/bte/gki_time.c:
+	.text       start:0x802D69D0 end:0x802D6F54 align:16
+
+RVL_SDK/bte/gki_ppc.c:
+	.text       start:0x802D6F60 end:0x802D7264 align:16
+
+RVL_SDK/bte/hcisu_h2.c:
+	.text       start:0x802D7270 end:0x802D792C align:16
+
+RVL_SDK/text_802D7930.c:
+	.text       start:0x802D7930 end:0x802D85B4 align:16
+
+RVL_SDK/bte/bte_hcisu.c:
+	.text       start:0x802D85C0 end:0x802D8690 align:16
+
+RVL_SDK/bte/bte_init.c:
+	.text       start:0x802D8690 end:0x802D86BC
+
+RVL_SDK/bte/bte_logmsg.c:
+	.text       start:0x802D86C0 end:0x802D8858 align:16
+
+RVL_SDK/bte/bte_main.c:
+	.text       start:0x802D8860 end:0x802D89D0 align:16
+
+RVL_SDK/bte/btu_task1.c:
+	.text       start:0x802D89D0 end:0x802D8E14
 
 RVL_SDK/bte/bd.c:
 	.text       start:0x802D8E14 end:0x802D8EE8
@@ -885,7 +915,13 @@ RVL_SDK/dvd/dvdDeviceError.c:
 	.text       start:0x8030A0C0 end:0x8030A34C align:16
 
 RVL_SDK/text_8030A350.c:
-	.text       start:0x8030A350 end:0x8030D020 align:16
+	.text       start:0x8030A350 end:0x8030C9F8 align:16
+
+RVL_SDK/esp/esp.c:
+	.text       start:0x8030CA00 end:0x8030CF48 align:16
+
+RVL_SDK/text_8030CF50.c:
+	.text       start:0x8030CF50 end:0x8030D020 align:16
 
 RVL_SDK/euart/euart.c:
 	.text       start:0x8030D020 end:0x8030D3A0
@@ -921,7 +957,10 @@ RVL_SDK/gx/GXLight.c:
 	.text       start:0x80314730 end:0x80314B74 align:16
 
 RVL_SDK/text_80314B80.c:
-	.text       start:0x80314B80 end:0x80315F84 align:16
+	.text       start:0x80314B80 end:0x80315B30 align:16
+
+RVL_SDK/gx/GXBump.c:
+	.text       start:0x80315B30 end:0x80315F84
 
 RVL_SDK/gx/GXTev.c:
 	.text       start:0x80315F90 end:0x80316654 align:16
@@ -994,7 +1033,10 @@ RVL_SDK/ipc/ipcMain.c:
 	.text       start:0x8033B550 end:0x8033B638
 
 RVL_SDK/text_8033B640.c:
-	.text       start:0x8033B640 end:0x8033D468 align:16
+	.text       start:0x8033B640 end:0x8033CF3C align:16
+
+RVL_SDK/ipc/memory.c:
+	.text       start:0x8033CF40 end:0x8033D468 align:16
 
 RVL_SDK/ipc/ipcProfile.c:
 	.text       start:0x8033D470 end:0x8033D64C align:16
@@ -1063,7 +1105,10 @@ RVL_SDK/os/OSError.c:
 	.text       start:0x8034CCA0 end:0x8034D22C align:16
 
 RVL_SDK/text_8034D230.c:
-	.text       start:0x8034D230 end:0x80350EF0 align:16
+	.text       start:0x8034D230 end:0x80350718 align:16
+
+RVL_SDK/os/OSInterrupt.c:
+	.text       start:0x80350720 end:0x80350EF0 align:16
 
 RVL_SDK/os/OSLink.c:
 	.text       start:0x80350EF0 end:0x80350F08
@@ -1099,7 +1144,10 @@ RVL_SDK/os/OSIpc.c:
 	.text       start:0x80355030 end:0x80355068
 
 RVL_SDK/text_80355070.c:
-	.text       start:0x80355070 end:0x80355E9C align:16
+	.text       start:0x80355070 end:0x80355774 align:16
+
+RVL_SDK/os/OSPlayRecord.c:
+	.text       start:0x80355780 end:0x80355E9C align:16
 
 RVL_SDK/os/OSStateFlags.c:
 	.text       start:0x80355EA0 end:0x803560B8 align:16

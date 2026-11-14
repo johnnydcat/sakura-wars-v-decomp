@@ -549,11 +549,11 @@ s32 fn_802D3570(void);
 s32 fn_802D3580(void);
 #pragma push
 #pragma auto_inline off
-s32 fn_802D41F0(void *arg0);
-s32 fn_802D4210(void *arg0);
-s32 fn_802D4220(void *arg0);
+s32 ARCGetStartAddrInMem(void *arg0);
+s32 ARCGetLength(void *arg0);
+s32 ARCClose(void *arg0);
 #pragma pop
-s32 fn_802D43D0(void);
+s32 ARCCloseDir(void);
 s32 AXFXReverbHiShutdown(void);
 void AXFXReverbHiCallback(void);
 void __AXFXAllocFunction(s32 arg0);
@@ -561,36 +561,36 @@ void __AXFXFreeFunction(s32 arg0);
 void AXFXSetHooks(s32 arg0, s32 arg1);
 void AXFXGetHooks(s32 *arg0, s32 *arg1);
 void PPCDisableSpeculation(void);
-void fn_802D5A00(void *arg0);
-s32 fn_802D64D0(s32 *arg0);
-u8 fn_802D6500(void *arg0);
-void fn_802D6C90(void *arg0);
-void fn_802D70A0(void);
-void fn_802D70B0(void);
-void fn_802D70C0(void);
-void fn_802D70D0(void);
-s32 fn_802D7190(void);
-void fn_802D7220(void);
-s32 fn_802D7230(void);
-void fn_802D7260(void);
+void GKI_init_q(void *arg0);
+s32 GKI_getfirst(s32 *arg0);
+u8 GKI_queue_is_empty(void *arg0);
+void GKI_init_timer_list(void *arg0);
+void GKI_run(void);
+void GKI_sched_lock(void);
+void GKI_sched_unlock(void);
+void GKI_delay(void);
+s32 GKI_get_taskid(void);
+void GKI_exception(void);
+s32 GKI_os_malloc(void);
+void GKI_os_free(void);
 s32 fn_802D7930(void);
 s32 fn_802D82A0(void);
-void fn_802D85E0(void);
-void fn_802D8680(s32 arg0);
-void fn_802D8690(void);
-void fn_802D8780(void *arg0);
+void bte_hcisu_task(void);
+void bta_ci_hci_msg_handler(s32 arg0);
+void BTE_InitStack(void);
+void LogMsg_0(void *arg0);
 #pragma push
 #pragma auto_inline off
-void fn_802D87A0(void *arg0, const void *arg1, u32 arg2);
+void LogMsg_1(void *arg0, const void *arg1, u32 arg2);
 #pragma pop
 #pragma push
 #pragma auto_inline off
-void fn_802D87C0(void *arg0, const void *arg1, u32 arg2, u32 arg3);
+void LogMsg_2(void *arg0, const void *arg1, u32 arg2, u32 arg3);
 #pragma pop
-void fn_802D87E0(void *arg0);
-void fn_802D8800(void *arg0);
-void fn_802D8820(void *arg0);
-void fn_802D8840(void *arg0);
+void LogMsg_3(void *arg0);
+void LogMsg_4(void *arg0);
+void LogMsg_5(void *arg0);
+void LogMsg_6(void *arg0);
 void bta_sys_register(u8 arg0, s32 arg1);
 void bta_sys_set_trace_level(s8 arg0);
 void ptim_stop_timer(void *arg0);
@@ -5976,7 +5976,7 @@ s32 ESP_CloseLib(void) {
     return rc;
 }
 
-s32 fn_8030CAB0(u64 titleId, u32 arg2) {
+s32 ESP_LaunchTitle(u64 titleId, u32 arg2) {
     extern s32 __esFd_8056F790;
     M2C_UNK fn_8033CC40(s32, s32, s32, s32, void *);
     u8 stack[0x100] __attribute__((aligned(32)));
@@ -6000,7 +6000,7 @@ s32 fn_8030CAB0(u64 titleId, u32 arg2) {
     return rc;
 }
 
-s32 fn_8030CB50(u64 titleId, void *views, u32 *count)
+s32 ESP_GetTicketViews(u64 titleId, void *views, u32 *count)
 {
     extern s32 __esFd_8056F790;
     s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
@@ -6269,7 +6269,7 @@ s32 WriteUARTN(u8 *arg0, u32 arg1) {
 void SetExiInterruptMask(s32 arg0, void *arg1) {
     void __OSMaskInterrupts(u32);
     M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
-    s32 fn_803507B0(M2C_UNK);
+    s32 __OSGetInterruptHandler(M2C_UNK);
     extern u8 Ecb_804E6320[];
     u8 *ecb;
 
@@ -6291,7 +6291,7 @@ void SetExiInterruptMask(s32 arg0, void *arg1) {
         __OSUnmaskInterrupts(0x80000);
         return;
     case 2:
-        if (fn_803507B0(0x19) == 0 || (M2C_FIELD(arg1, s32 *, 0xC) & 0x10)) {
+        if (__OSGetInterruptHandler(0x19) == 0 || (M2C_FIELD(arg1, s32 *, 0xC) & 0x10)) {
             __OSMaskInterrupts(0x40);
             return;
         }
@@ -7837,9 +7837,9 @@ void __GXInitGX(void) {
     void fn_80315550(void);
     s32 fn_803155A0(s32);
     s32 fn_803155C0(s32);
-    void fn_80315CE0(s32, s32, s32);
-    M2C_UNK fn_80315EB0(M2C_UNK);
-    void fn_80315ED0(s32);
+    void GXSetIndTexCoordScale(s32, s32, s32);
+    M2C_UNK GXSetNumIndStages(M2C_UNK);
+    void GXSetTevDirect(s32);
     void GXSetTevOp(s32, s32);
     void GXSetTevKColorSel(u32, u32);
     void GXSetTevKAlphaSel(u32, u32);
@@ -8004,13 +8004,13 @@ void __GXInitGX(void) {
     GXSetTevSwapModeTable(2, 1, 1, 1, 3);
     GXSetTevSwapModeTable(3, 2, 2, 2, 3);
     for (i = 0; i < 16; i++) {
-        fn_80315ED0(i);
+        GXSetTevDirect(i);
     }
-    fn_80315EB0(0);
-    fn_80315CE0(0, 0, 0);
-    fn_80315CE0(1, 0, 0);
-    fn_80315CE0(2, 0, 0);
-    fn_80315CE0(3, 0, 0);
+    GXSetNumIndStages(0);
+    GXSetIndTexCoordScale(0, 0, 0);
+    GXSetIndTexCoordScale(1, 0, 0);
+    GXSetIndTexCoordScale(2, 0, 0);
+    GXSetIndTexCoordScale(3, 0, 0);
     fogClr = black;
     fn_80316660(0, (u32 *)&fogClr, 0.0f, 1.0f, 0.1f, 1.0f);
     fn_80316890(0, 0, NULL);
@@ -9346,12 +9346,12 @@ void __GXPEInit(void) {
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw off
 void fn_80313770(void) {
- void fn_80315670(void); void fn_80315F20(void); void __GXSetMatrixIndex(s32); void __GXSetViewport(void); void __GXSetProjection(void);
+ void fn_80315670(void); void __GXUpdateBPMask(void); void __GXSetMatrixIndex(s32); void __GXSetViewport(void); void __GXSetProjection(void);
  extern GXDataPointer __GXData;
  u8 *gx=__GXData;
  u32 dirty=M2C_FIELD(gx,u32*,0x5FC);
  if(dirty&1) fn_80315670();
- if(dirty&2) fn_80315F20();
+ if(dirty&2) __GXUpdateBPMask();
  if(dirty&4) {
  u8 *data;
  *(volatile u8*)0xCC008000=0x61;
@@ -10630,7 +10630,7 @@ void __GXSetTmemConfig(u32 config) {
 #pragma opt_lifetimes reset
 #pragma push
 #pragma opt_lifetimes off
-void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
+void GXSetTevIndirect(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
     extern void *__GXData;
     void *gx;
     u32 id = arg0 + 0x10;
@@ -10655,7 +10655,7 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 }
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
-void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2) {
+void GXSetIndTexMtx(s32 arg0, const f32 *arg1, s8 arg2) {
     extern GXDataPointer __GXData;
     extern const f32 lbl_80575458;
     s32 mtx[6];
@@ -10718,7 +10718,7 @@ void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2) {
 }
 #pragma opt_lifetimes reset
 
-void fn_80315CE0(s32 arg0, s32 arg1, s32 arg2) {
+void GXSetIndTexCoordScale(s32 arg0, s32 arg1, s32 arg2) {
     extern GXDataPointer __GXData;
     void *gx;
 
@@ -10755,7 +10755,7 @@ void fn_80315CE0(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
-void fn_80315DE0(s32 stage, s32 coord, s32 map) {
+void GXSetIndTexOrder(s32 stage, s32 coord, s32 map) {
     extern GXDataPointer __GXData;
     void *gx;
 
@@ -10786,7 +10786,7 @@ void fn_80315DE0(s32 stage, s32 coord, s32 map) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-M2C_UNK fn_80315EB0(M2C_UNK arg0) {
+M2C_UNK GXSetNumIndStages(M2C_UNK arg0) {
     extern GXDataPointer __GXData;
     void *gx = __GXData;
 
@@ -10794,13 +10794,13 @@ M2C_UNK fn_80315EB0(M2C_UNK arg0) {
     M2C_FIELD(gx, u32 *, 0x5FC) |= 6;
 }
 
-void fn_80315ED0(s32 arg0) {
-    void fn_80315B30(s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
+void GXSetTevDirect(s32 arg0) {
+    void GXSetTevIndirect(s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
 
-    fn_80315B30(arg0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    GXSetTevIndirect(arg0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
-void fn_80315F20(void) {
+void __GXUpdateBPMask(void) {
 
 }
 

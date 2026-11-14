@@ -1,4 +1,4 @@
-/* Functions from 0x80355070 to 0x80355E9C, split off text_8033B550.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x80355070 to 0x80355774, split off text_80355070.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 typedef struct { char shutdown[52]; char suspend[52]; char sync[64]; } OSNetMessages;
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
@@ -1076,7 +1076,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 s32 iosCreateHeap(s32 base, s32 size);
 
-void * fn_8033D070(s32 heapIndex,u32 size,u32 align);
+void * __iosAlloc(s32 heapIndex,u32 size,u32 align);
 
 void * iosAllocAligned(s32 heap, u32 size, u32 align);
 
@@ -1944,7 +1944,7 @@ s32 OSEnableInterrupts(void);
 
 s32 __OSSetInterruptHandler(s32 arg0, s32 arg1);
 
-s32 fn_803507B0(s32 arg0);
+s32 __OSGetInterruptHandler(s32 arg0);
 
 #pragma dont_inline on
 void __OSInterruptInit(void);
@@ -1960,7 +1960,7 @@ M2C_UNK __OSMaskInterrupts(M2C_UNK global);
 
 M2C_UNK __OSUnmaskInterrupts(M2C_UNK global);
 
-void fn_80350BF0(s32 exception,void *context);
+void __OSDispatchInterrupt(s32 exception,void *context);
 
 #pragma use_lmw_stmw on
 void ExternalInterruptHandler(s32 exception, void *context);
@@ -2507,170 +2507,23 @@ return 0;
 }
 #pragma global_optimizer reset
 
-void fn_80355780(void) {
-    void PlayRecordCallback_80355790(M2C_UNK, M2C_UNK);
-    PlayRecordCallback_80355790(0, 0);
-}
+void PlayRecordAlarmCallback(void);
 
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
 #pragma opt_unroll_loops off
 #pragma opt_propagation off
-void PlayRecordCallback_80355790(s32 result,s32 unused){
-extern u8 lbl_80435360[];
-extern s32 PlayRecordTerminate_805707C0,PlayRecordLastError_805707CC,PlayRecordTerminated_805707C4,PlayRecordRetry_805707C8,PlayRecordState_8056F960,PlayRecordGet_805707B8,PlayRecordError_805707BC;
-extern s64 lbl_805707D0;
-PlayRecordWork2 *work=(PlayRecordWork2*)&lbl_804EEE20;
-PlayRecordData *rec=&work->record;
-s32 error=0;
-u32 sum;
-s32 i;
-u32 *p;
-PlayRecordLastError_805707CC=result;
-if(PlayRecordTerminate_805707C0){PlayRecordTerminated_805707C4=1;return;}
-if(!PlayRecordRetry_805707C8){
-switch(PlayRecordState_8056F960){
-case 0:PlayRecordState_8056F960=1;break;
-case 1:
-if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(u64)(*(u32*)0x800000F8>>2),fn_80355780);return;}
-if(result==0){if(!PlayRecordGet_805707B8)PlayRecordState_8056F960=2;else PlayRecordState_8056F960=4;}
-else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=7;return;}break;
-case 2:
-if((u32)result==128){PlayRecordGet_805707B8=1;lbl_805707D0=rec->time;PlayRecordState_8056F960=3;}
-else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
-case 3:
-if(!result)PlayRecordState_8056F960=4;else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
-case 4:PlayRecordState_8056F960=5;break;
-case 5:
-if((u32)result==128){
-if((s64)OSGetTime()-lbl_805707D0>(s64)(*(u32*)0x800000F8>>2)*300)PlayRecordState_8056F960=6;
-else PlayRecordState_8056F960=3;
-}else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
-case 6:
-if(PlayRecordError_805707BC){PlayRecordState_8056F960=7;return;}
-if(!result){lbl_805707D0=rec->time;PlayRecordState_8056F960=1;}
-else{PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;}break;
-default:PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;
-}
-}
-PlayRecordRetry_805707C8=0;
-switch(PlayRecordState_8056F960){
-case 1:error=NANDOpenAsync((s32)lbl_80435360,(s32)work->file,3,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
-case 2:error=fn_80347230((s32*)work->file,(s32)rec,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
-case 3:error=fn_803473A0((s32*)work->file,0,0,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
-case 4:OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(s64)(*(u32*)0x800000F8>>2)*60,fn_80355780);break;
-case 5:
-rec->time=OSGetTime();
-sum=0;
-p=rec->data;
-for(i=0;i<31;i++)sum+=*p++;
-rec->checksum=sum;
-error=fn_80347320((s32*)work->file,(s32)rec,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
-case 6:error=NANDCloseAsync(work->file,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
-}
-if(error){
-if(error==-3){OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(u64)(*(u32*)0x800000F8>>2),fn_80355780);PlayRecordRetry_805707C8=1;}
-else{
-PlayRecordError_805707BC=1;
-switch(PlayRecordState_8056F960){
-case 2:case 3:case 5:
-PlayRecordState_8056F960=6;
-error=NANDCloseAsync(work->file,(s32)PlayRecordCallback_80355790,work->file+0x8C);
-if(error==-3){PlayRecordRetry_805707C8=1;OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(u64)(*(u32*)0x800000F8>>2),fn_80355780);}
-break;
-default:PlayRecordState_8056F960=7;break;
-}
-}
-}
-PlayRecordLastError_805707CC=error;
-}
+void PlayRecordCallback_80355790(s32 result,s32 unused);
 #pragma pop
 
-void __OSStartPlayRecord(void) {
-    s32 NANDInit(void);
-    void PlayRecordCallback_80355790(M2C_UNK, M2C_UNK);
-    extern s32 PlayRecordError_805707BC;
-    extern s32 PlayRecordGet_805707B8;
-    extern s32 PlayRecordLastError_805707CC;
-    extern s32 PlayRecordRetry_805707C8;
-    extern s32 PlayRecordState_8056F960;
-    extern s32 PlayRecordTerminate_805707C0;
-    extern s32 PlayRecordTerminated_805707C4;
-
-    if (NANDInit() == 0) {
-        PlayRecordTerminate_805707C0 = 0;
-        PlayRecordGet_805707B8 = 0;
-        PlayRecordState_8056F960 = 0;
-        PlayRecordError_805707BC = 0;
-        PlayRecordRetry_805707C8 = 0;
-        PlayRecordTerminated_805707C4 = 0;
-        PlayRecordLastError_805707CC = 0;
-        PlayRecordCallback_80355790(0, 0);
-    }
-}
+void __OSStartPlayRecord(void);
 
 #pragma push
 #pragma dont_inline on
 #pragma opt_unroll_loops off
 #pragma global_optimizer off
-void __OSStopPlayRecord(void) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    u64 OSGetTime(void);
-    void OSCancelAlarm(void *);
-    extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
-    PlayRecordWork2 *work=(PlayRecordWork2*)&lbl_804EEE20;
-    PlayRecordData *rec=(PlayRecordData*)&lbl_804EEE20;
-    s32 enabled;
-    s64 start;
-    u32 sum, *p;
-    s32 i;
-    enabled=OSDisableInterrupts();
-    PlayRecordTerminate_805707C0=1;
-    if(PlayRecordState_8056F960==7) goto stopped;
-    if(PlayRecordState_8056F960==0) goto stopped;
-    if(PlayRecordState_8056F960==9) goto stopped;
-    if(PlayRecordState_8056F960==8) {
-    stopped:
-        OSRestoreInterrupts(enabled);
-        goto done;
-    }
-    if(PlayRecordState_8056F960==4) {
-        OSCancelAlarm(work->alarm);
-        OSRestoreInterrupts(enabled);
-        rec->time=OSGetTime();
-        p=rec->data;
-        sum=0;
-        for(i=31;i;i--) sum+=*p++;
-        work->record.checksum=sum;
-        fn_803472B0((s32*)work->file,(s32)rec,0x80);
-        NANDClose(work->file);
-        goto done;
-    }
-    if(PlayRecordRetry_805707C8) {
-        OSCancelAlarm(work->alarm);
-        OSRestoreInterrupts(enabled);
-    } else {
-        OSRestoreInterrupts(enabled);
-        start=OSGetTime();
-        for(;;) {
-            if(PlayRecordTerminated_805707C4) break;
-            if((s64)(OSGetTime()-start) > (s64)(((*(u32*)0x800000F8/4)/1000)*500)) {
-                PlayRecordState_8056F960=8;
-                return;
-            }
-        }
-    }
-    switch(PlayRecordState_8056F960) {
-    case 4: break;
-    case 2: case 3: case 5: NANDClose(work->file); break;
-    case 1: if(!PlayRecordLastError_805707CC && !PlayRecordRetry_805707C8) NANDClose(work->file); break;
-    case 6: if(PlayRecordRetry_805707C8) NANDClose(work->file); break;
-    }
-done:
-    PlayRecordState_8056F960=9;
-}
+void __OSStopPlayRecord(void);
 #pragma pop
 
 #pragma dont_inline on

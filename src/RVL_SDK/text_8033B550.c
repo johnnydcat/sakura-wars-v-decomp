@@ -2766,7 +2766,7 @@ OSRestoreInterrupts(enabled);
 return index;
 }
 
-void *fn_8033D070(s32 heapIndex,u32 size,u32 align) {
+void *__iosAlloc(s32 heapIndex,u32 size,u32 align) {
 extern u8 lbl_804E8080[128];
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
@@ -2824,8 +2824,8 @@ return result;
 }
 
 void *iosAllocAligned(s32 heap, u32 size, u32 align) {
-    void *fn_8033D070(s32, u32, u32);
-    return fn_8033D070(heap, size, align);
+    void *__iosAlloc(s32, u32, u32);
+    return __iosAlloc(heap, size, align);
 }
 
 s32 iosFree(u32 id, void *ptr) {
@@ -10366,7 +10366,7 @@ s32 ESP_InitLib(void); s32 ESP_DiGetTicketView(s32,void *); s32 ESP_DiGetTmd(voi
 void fn_8030B2B0(void (*)(s32)); void DVDLowUnencryptedRead(void *,u32,u32,void (*)(s32));
 void fn_8030AB90(u32,void *,s32,void *,s32,s32,void (*)(s32));
 void fn_8030A920(u32,s32,s32,s32,void *,void (*)(s32));
-s32 fn_8030CB50(u64,void *,u32 *); s32 fn_8030CAB0(u64,void *);
+s32 ESP_GetTicketViews(u64,void *,u32 *); s32 ESP_LaunchTitle(u64,void *);
 void fn_8030A790(void *,void (*)(s32)); void DCStoreRange(void *,s32);
 extern s32 lbl_80570718; extern s32 lbl_80570720;
 extern char lbl_804285D0[],lbl_804285F4[]; extern u8 lbl_804EE000[];
@@ -10418,13 +10418,13 @@ if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile
 }
 title=*(u64 *)((u8 *)tmd+0x184);
 rc=ESP_InitLib();if(rc!=0){OSReport(lbl_804285D0,rc,0x400);fn_803525C0();}
-rc=fn_8030CB50(title,0,&count);if(count!=1 || rc!=0){OSReport(lbl_804285D0,rc,0x409);fn_803525C0();}
+rc=ESP_GetTicketViews(title,0,&count);if(count!=1 || rc!=0){OSReport(lbl_804285D0,rc,0x409);fn_803525C0();}
 views=OSAllocFromMEM1ArenaLo((count*0xD8+31)&~31,32);
-rc=fn_8030CB50(title,views,&count);if(rc!=0){OSReport(lbl_804285D0,rc,0x412);fn_803525C0();}
+rc=ESP_GetTicketViews(title,views,&count);if(rc!=0){OSReport(lbl_804285D0,rc,0x412);fn_803525C0();}
 fn_8030A4D0();
 mem=*(u32 *)0x8000311C;arena=*(u32 *)0x80003120;
 DCStoreRange((void *)0x80003100,0x100);
-rc=fn_8030CAB0(title,views);if(rc!=0){OSReport(lbl_804285D0,rc,0x422);fn_803525C0();}
+rc=ESP_LaunchTitle(title,views);if(rc!=0){OSReport(lbl_804285D0,rc,0x422);fn_803525C0();}
 ESP_CloseLib();DCInvalidateRange((void *)0x80003100,0x100);
 if(mem<*(u32 *)0x8000311C){
 *(u32 *)0x80003120=mem-(*(u32 *)0x8000311C-*(u32 *)0x80003120);
@@ -10451,8 +10451,8 @@ if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile
 #pragma global_optimizer off
 __declspec(noinline) M2C_UNK __OSLaunchMenu(void) {
     s32 ESP_InitLib(void);
-    s32 fn_8030CAB0(u64, void *);
-    s32 fn_8030CB50(u64, void *, u32 *);
+    s32 ESP_LaunchTitle(u64, void *);
+    s32 ESP_GetTicketViews(u64, void *, u32 *);
     u32 count;
     s32 rc;
     void *views;
@@ -10464,17 +10464,17 @@ __declspec(noinline) M2C_UNK __OSLaunchMenu(void) {
     if (rc != 0) {
         goto end;
     }
-    rc = fn_8030CB50(0x100000002ULL, NULL, &count);
+    rc = ESP_GetTicketViews(0x100000002ULL, NULL, &count);
     if (count != 1) {
         goto end;
     }
     switch(rc) { case 0: break; default: goto end; }
     views = ((void *(*)(u32, u32)) OSAllocFromMEM1ArenaLo)(((count * 0xD8) + 0x1F) & ~0x1F, 0x20);
-    rc = fn_8030CB50(0x100000002ULL, views, &count);
+    rc = ESP_GetTicketViews(0x100000002ULL, views, &count);
     if (rc != 0) {
         goto end;
     }
-    rc = fn_8030CAB0(0x100000002ULL, views);
+    rc = ESP_LaunchTitle(0x100000002ULL, views);
     if (rc != 0) {
         goto end;
     }
@@ -11294,7 +11294,7 @@ s32 __OSSetInterruptHandler(s32 arg0, s32 arg1) {
     return old;
 }
 
-s32 fn_803507B0(s32 arg0) {
+s32 __OSGetInterruptHandler(s32 arg0) {
     extern s32 *InterruptHandlerTable_80570750;
 
     return InterruptHandlerTable_80570750[arg0];
@@ -11449,7 +11449,7 @@ M2C_UNK __OSUnmaskInterrupts(M2C_UNK global) {
     return prev;
 }
 
-void fn_80350BF0(s32 exception,void *context) {
+void __OSDispatchInterrupt(s32 exception,void *context) {
 void OSLoadContext(void*);
 s32 OSDisableScheduler(void);
 s32 OSEnableScheduler(void);
@@ -11545,7 +11545,7 @@ asm void ExternalInterruptHandler(s32 exception, void *context) {
     mfspr r0, 919
     stw r0, 0x1c0(r4)
     stwu r1, -0x8(r1)
-    b fn_80350BF0
+    b __OSDispatchInterrupt
 }
 #pragma use_lmw_stmw reset
 
@@ -13921,7 +13921,7 @@ return 0;
 }
 #pragma global_optimizer reset
 
-void fn_80355780(void) {
+void PlayRecordAlarmCallback(void) {
     void PlayRecordCallback_80355790(M2C_UNK, M2C_UNK);
     PlayRecordCallback_80355790(0, 0);
 }
@@ -13947,7 +13947,7 @@ if(!PlayRecordRetry_805707C8){
 switch(PlayRecordState_8056F960){
 case 0:PlayRecordState_8056F960=1;break;
 case 1:
-if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(u64)(*(u32*)0x800000F8>>2),fn_80355780);return;}
+if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(u64)(*(u32*)0x800000F8>>2),PlayRecordAlarmCallback);return;}
 if(result==0){if(!PlayRecordGet_805707B8)PlayRecordState_8056F960=2;else PlayRecordState_8056F960=4;}
 else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=7;return;}break;
 case 2:
@@ -13973,7 +13973,7 @@ switch(PlayRecordState_8056F960){
 case 1:error=NANDOpenAsync((s32)lbl_80435360,(s32)work->file,3,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 2:error=fn_80347230((s32*)work->file,(s32)rec,128,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 case 3:error=fn_803473A0((s32*)work->file,0,0,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
-case 4:OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(s64)(*(u32*)0x800000F8>>2)*60,fn_80355780);break;
+case 4:OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(s64)(*(u32*)0x800000F8>>2)*60,PlayRecordAlarmCallback);break;
 case 5:
 rec->time=OSGetTime();
 sum=0;
@@ -13984,14 +13984,14 @@ error=fn_80347320((s32*)work->file,(s32)rec,128,(s32)PlayRecordCallback_80355790
 case 6:error=NANDCloseAsync(work->file,(s32)PlayRecordCallback_80355790,work->file+0x8C);break;
 }
 if(error){
-if(error==-3){OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(u64)(*(u32*)0x800000F8>>2),fn_80355780);PlayRecordRetry_805707C8=1;}
+if(error==-3){OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(u64)(*(u32*)0x800000F8>>2),PlayRecordAlarmCallback);PlayRecordRetry_805707C8=1;}
 else{
 PlayRecordError_805707BC=1;
 switch(PlayRecordState_8056F960){
 case 2:case 3:case 5:
 PlayRecordState_8056F960=6;
 error=NANDCloseAsync(work->file,(s32)PlayRecordCallback_80355790,work->file+0x8C);
-if(error==-3){PlayRecordRetry_805707C8=1;OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(u64)(*(u32*)0x800000F8>>2),fn_80355780);}
+if(error==-3){PlayRecordRetry_805707C8=1;OSCreateAlarm(work->alarm);OSSetAlarm(work->alarm,(u64)(*(u32*)0x800000F8>>2),PlayRecordAlarmCallback);}
 break;
 default:PlayRecordState_8056F960=7;break;
 }
@@ -14718,7 +14718,7 @@ void fn_80357050(s32 arg0) {
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);M2C_UNK memcpy(void*,void*,s32);
  s32 ESP_InitLib(void);s32 ESP_GetTitleId(void*);
  s32 ESP_DiGetTicketView(s32,void*);BOOL OSPlayTimeIsLimited(void);
- s32 fn_8030CB50(u64,void*,u32*);s32 fn_8030CAB0(u64,void*);
+ s32 ESP_GetTicketViews(u64,void*,u32*);s32 ESP_LaunchTitle(u64,void*);
  M2C_UNK __OSGetPlayTime(void*,s32*,s32*);
  u8 flags[32];
  u64 title[4] __attribute__((aligned(32)));
@@ -14734,10 +14734,10 @@ void fn_80357050(s32 arg0) {
  memset(ticket,0,0xE0);
  ret=ESP_DiGetTicketView(0,ticket);
  if(ret==-1017){
- if(fn_8030CB50(title[0],NULL,&count)!=0)fn_80352510();
+ if(ESP_GetTicketViews(title[0],NULL,&count)!=0)fn_80352510();
  views=OSAllocFromMEM1ArenaLo((count*0xD8+31)&~31,32);
  if(views==NULL)fn_80352510();
- if(fn_8030CB50(title[0],views,&count)!=0)fn_80352510();
+ if(ESP_GetTicketViews(title[0],views,&count)!=0)fn_80352510();
  memcpy(ticket,views,0xD8);
  }else if(ret!=0)fn_80352510();
  else if(OSPlayTimeIsLimited()){
@@ -14753,7 +14753,7 @@ void fn_80357050(s32 arg0) {
  M2C_FIELD(params,u32*,0xC)=arg0|0x80000000;
  __OSCreateNandbootInfo();__OSWriteNandbootInfo((s32*)params);
  __OSReadStateFlags(flags);flags[5]=3;__OSWriteStateFlags(flags);
- if(fn_8030CAB0(title[0],ticket)!=0)fn_80352510();
+ if(ESP_LaunchTitle(title[0],ticket)!=0)fn_80352510();
  for(;;){}
 }
 #pragma dont_inline reset

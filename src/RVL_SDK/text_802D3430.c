@@ -1,4 +1,4 @@
-/* Functions from 0x802D3430 to 0x802D43D8, split off text_802B8A64.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x802D3430 to 0x802D39FC, split off text_802D3430.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 u8 lbl_804A6CA0[48];
 void *lbl_804A6CD0[4];
@@ -2169,84 +2169,13 @@ void fn_802D3830(void) {
     }
 }
 
-s32 fn_802D3A00(void *arg0,void *arg1) {
- void OSPanic(const char*,s32,const char*,...);
- void *table;
- s32 count;
- if(M2C_FIELD(arg0,u32*,0)!=0x55AA382D) OSPanic(lbl_8056F690,0x4A,lbl_8041A5E0);
- M2C_FIELD(arg1,void**,0)=arg0;
- table=(u8*)arg0+M2C_FIELD(arg0,s32*,4);
- M2C_FIELD(arg1,void**,4)=table;
- M2C_FIELD(arg1,void**,8)=(u8*)arg0+M2C_FIELD(arg0,s32*,0xC);
- count=M2C_FIELD(table,s32*,8);
- M2C_FIELD(arg1,s32*,0xC)=count;
- M2C_FIELD(arg1,void**,0x10)=(u8*)table+count*12;
- M2C_FIELD(arg1,s32*,0x14)=M2C_FIELD(arg0,s32*,8);
- M2C_FIELD(arg1,s32*,0x18)=0;
- return 1;
-}
+s32 ARCInitHandle(void *arg0,void *arg1);
 
 #pragma dont_inline off
 #pragma global_optimizer off
-s32 fn_802D3AA0(char *arg0,char *arg1,void *arg2) {
-s32 fn_802D3DA0(char*,char*);
-u32 fn_802D4020(void*,u32,u8*,u32);
-void OSReport(const char*,...);
-u8 buf[128];
-u8 *p1,*p0; u32 current; u8 *table,*base,*e,*p2,*dst;
-s8 *src;
-u32 r,n,start,left,remaining,off;
-s32 entry;
-table=M2C_FIELD(arg0,u8**,4);
-entry=fn_802D3DA0(arg0,arg1);
-if(entry<0) {
-current=M2C_FIELD(arg0,u32*,0x18);
-table=M2C_FIELD(arg0,u8**,4);
-if(current==0) r=0;
-else {
-base=M2C_FIELD(arg0,u8**,0x10);
-p0=base+(M2C_FIELD(table,u32*,current*12)&0xFFFFFF); n=((u32*)(table+current*12))[1];
-if(n==0) r=0;
-else {
-p1=base+(M2C_FIELD(table,u32*,n*12)&0xFFFFFF); n=((u32*)(table+n*12))[1];
-if(n==0) r=0;
-else {
-off=n*12; p2=base+(M2C_FIELD(table,u32*,off)&0xFFFFFF);
-r=fn_802D4020(arg0,((u32*)(table+off))[1],buf,128);
-r=AppendArchivePath(buf,r,(s8*)p2,128);
-}
-r=AppendArchivePath(buf,r,(s8*)p1,128);
-}
-r=AppendArchivePath(buf,r,(s8*)p0,128);
-}
-if(r==128) buf[127]=0;
-else if(M2C_FIELD(table,u32*,current*12)&0xFF000000) {
-if(r==127) buf[r]=0;
-else {buf[r++]='/';goto terminate;}
-} else {terminate: buf[r]=0;}
-OSReport(lbl_8041A604,arg1,buf);
-return 0;
-}
-entry*=12;
-if(M2C_FIELD(table,u32*,entry)&0xFF000000) return 0;
-M2C_FIELD(arg2,void**,0)=arg0;
-e=table+entry;
-M2C_FIELD(arg2,u32*,4)=M2C_FIELD(e,u32*,4);
-M2C_FIELD(arg2,u32*,8)=M2C_FIELD(e,u32*,8);
-return 1;
-}
+s32 ARCOpen(char *arg0,char *arg1,void *arg2);
 #pragma global_optimizer reset
-s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
- u8 *table=M2C_FIELD(arg0,u8**,4);
- s32 offset;
- u8 *entry;
- if(arg1<0 || (u32)arg1>=M2C_FIELD(arg0,u32*,0xC) || (M2C_FIELD(table,u32*,offset=arg1*12)&0xFF000000))return 0;
- M2C_FIELD(arg2,void**,0)=arg0;
- entry=table+offset;
- M2C_FIELD(arg2,s32*,4)=M2C_FIELD(entry,s32*,4);
- M2C_FIELD(arg2,s32*,8)=M2C_FIELD(entry,s32*,8);
- return 1;
-}
+s32 ARCFastOpen(void *arg0,s32 arg1,void *arg2);
 
 static inline s32 ArchiveLower(s32 ch, u8 *loc) {
     BOOL big = TRUE;
@@ -2296,289 +2225,32 @@ static inline BOOL isSame(s8 *path, s8 *string) {
 }
 
 #pragma opt_common_subs off
-s32 fn_802D3DA0(char *handle, char *pathPtr) {
-    extern u8 lbl_8040B970[72];
-    s8 *path = (s8 *)pathPtr;
-    u8 *loc;
-    u32 end;
-    s8 *ptr;
-    s32 length;
-    u32 dir;
-    u32 *fst;
-    u32 *row;
-    u32 *cur;
-    u32 entry;
-    s8 *str;
-    BOOL isDir;
-    BOOL same;
-
-    dir = M2C_FIELD(handle, u32 *, 0x18);
-    fst = M2C_FIELD(handle, u32 **, 4);
-    while (1) {
-        if (*path == '\0') {
-            return dir;
-        } else if (*path == '/') {
-            dir = 0;
-            path++;
-            continue;
-        } else if (*path == '.') {
-            if (path[1] == '.') {
-                if (path[2] == '/') {
-                    dir = fst[dir * 3 + 1];
-                    path += 3;
-                    continue;
-                } else if (path[2] == '\0') {
-                    return fst[dir * 3 + 1];
-                }
-            } else if (path[1] == '/') {
-                path += 2;
-                continue;
-            } else if (path[1] == '\0') {
-                return dir;
-            }
-        }
-        for (ptr = path; *ptr != '\0' && *ptr != '/'; ptr++) {
-        }
-        isDir = (*ptr == '\0') ? FALSE : TRUE;
-        loc = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
-        length = ptr - path;
-        end=fst[dir*3+2];
-        for (++dir; dir < end; dir = (row = &fst[dir * 3], (row[0] & 0xFF000000)) ? row[2] : dir + 1) {
-            cur = &fst[dir * 3];
-        again:
-            entry = cur[0];
-            if (!(entry & 0xFF000000) && isDir == TRUE) {
-                continue;
-            }
-            str = M2C_FIELD(handle, s8 **, 0x10) + (entry & 0xFFFFFF);
-            if (str[0] == '.' && str[1] == '\0') {
-                cur += 3;
-                dir++;
-                goto again;
-            }
-            same=ArchiveSame(path,str,loc);
-            if (same == TRUE) {
-                goto found;
-            }
-        }
-        return -1;
-    found:
-        if (isDir == FALSE) {
-            return dir;
-        }
-        path += length + 1;
-    }
-}
+s32 ARCConvertPathToEntrynum(char *handle, char *pathPtr);
 #pragma opt_common_subs reset
 
-u32 fn_802D4020(void *,u32,u8 *,u32);
+u32 entryToPath(void *,u32,u8 *,u32);
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
-u32 fn_802D4020(void *arg0, u32 arg1, u8 *arg2, u32 arg3)
-{
-  char *path;
-  u32 maxlen;
-  char *name1;
-  char *name0;
-  char *name2;
-  u8 *table;
-  u32 new_var;
-  u8 *base;
-  u32 len0;
-  u32 prefix0;
-  s32 left;
-  s32 available;
-  char *out;
-  u32 parent0;
-  table = M2C_FIELD(arg0, u8 **, 4);
-  path = (char *) arg2;
-  maxlen = arg3;
-  if (arg1 == 0)
-  {
-    return 0;
-  }
-  base = M2C_FIELD(arg0, u8 **, 0x10);
-  name0 = ((char *) base) + ((M2C_FIELD(table, u32 *, (arg1 * 12))) & 0xFFFFFF);
-  parent0 = ((u32 *) (table + (arg1 * 12)))[1];
-  {
-    u32 len1;
-    u32 prefix1;
-    char *out;
-    s32 left;
-    s32 available;
-    u32 parent1;
-    if (parent0 == 0)
-    {
-      len0 = 0;
-    }
-    else
-    {
-      name1 = ((char *) base) + ((M2C_FIELD(table, u32 *, (parent0 * 12))) & 0xFFFFFF);
-      parent1 = ((u32 *) (table + (parent0 * 12)))[1];
-      {
-        u32 len2;
-        char *out;
-        s32 left;
-        s32 available;
-        if (parent1 == 0)
-        {
-          len1 = 0;
-        }
-        else
-        {
-          name2 = ((char *) base) + ((M2C_FIELD(table, u32 *, (parent1 * 12))) & 0xFFFFFF);
-          len2 = fn_802D4020(arg0, ((u32 *) (table + (parent1 * 12)))[1], (u8 *) path, maxlen);
-          if (len2 == maxlen)
-          {
-            len1 = len2;
-          }
-          else
-          {
-            path[len2++] = '/';
-            available = maxlen - len2;
-            out = path + len2;
-            left = available;
-            while (left && (*name2))
-            {
-              *(out++) = *(name2++);
-              left--;
-            }
+u32 entryToPath(void *arg0, u32 arg1, u8 *arg2, u32 arg3);
+s32 ARCGetStartAddrInMem(void *arg0);
 
-            len1 = len2 + (available - left);
-          }
-        }
-      }
-      if (len1 == maxlen)
-      {
-        len0 = len1;
-      }
-      else
-      {
-        prefix1 = len1 + 1;
-        path[len1] = '/';
-        new_var = maxlen;
-        available = new_var - prefix1;
-        out = path + prefix1;
-        left = available;
-        while (left && (*name1))
-        {
-          *(out++) = *(name1++);
-          left--;
-        }
+s32 ARCGetLength(void *arg0);
 
-        len0 = prefix1 + (available - left);
-      }
-    }
-  }
-  if (len0 == new_var)
-  {
-    return len0;
-  }
-  prefix0 = len0 + 1;
-  path[len0] = '/';
-  available = maxlen - prefix0;
-  out = path + prefix0;
-  left = available;
-  while (left && (*name0))
-  {
-    *(out++) = *(name0++);
-    left--;
-  }
+s32 ARCClose(void *arg0);
 
-  return prefix0 + (available - left);
-}
-s32 fn_802D41F0(void *arg0) {
-    return *M2C_FIELD(arg0, s32 **, 0) + M2C_FIELD(arg0, s32 *, 4);
-}
+s32 ARCChangeDir(u8 *arg0);
 
-s32 fn_802D4210(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
-}
+s32 ARCOpenDir(char *arg0, char *arg1, void *arg2);
 
-s32 fn_802D4220(void *arg0) {
-    return 1;
-}
-
-s32 fn_802D4230(u8 *arg0) {
-    s32 fn_802D3DA0();
-    s32 temp_r3;
-    s32 *table;
-
-    temp_r3 = fn_802D3DA0();
-    table = M2C_FIELD(arg0, s32 **, 4);
-    if (temp_r3 < 0 || (table[temp_r3 * 3] & 0xFF000000) == 0) {
-        return 0;
-    }
-    M2C_FIELD(arg0, s32 *, 0x18) = temp_r3;
-    return 1;
-}
-
-s32 fn_802D4290(char *arg0, char *arg1, void *arg2) {
-    s32 fn_802D3DA0(char *, char *);
-    s32 idx;
-    u8 *table;
-    u8 *entry;
-
-    idx = fn_802D3DA0(arg0, arg1);
-    table = M2C_FIELD(arg0, u8 **, 4);
-    if (idx < 0 || (M2C_FIELD(table, u32 *, idx * 0xC) & 0xFF000000) == 0) {
-        return 0;
-    }
-    entry = table + idx * 0xC;
-    M2C_FIELD(arg2, s32 *, 4) = idx;
-    M2C_FIELD(arg2, void **, 0) = arg0;
-    M2C_FIELD(arg2, s32 *, 8) = idx + 1;
-    M2C_FIELD(arg2, s32 *, 0xC) = M2C_FIELD(entry, s32 *, 8);
-    return 1;
-}
-
-s32 fn_802D4310(void *arg0, u8 *arg1) {
-    u8 *entry;
-    u32 idx;
-    u8 *table;
-    u8 *obj;
-    u8 *name;
-    u32 off;
-    u32 next;
-
-    idx = M2C_FIELD(arg0, u32 *, 8);
-    obj = M2C_FIELD(arg0, u8 **, 0);
-    table = M2C_FIELD(obj, u8 **, 4);
-    entry = table + idx * 0xC;
-    while (1) {
-        if (idx <= M2C_FIELD(arg0, u32 *, 4) || M2C_FIELD(arg0, u32 *, 0xC) <= idx) {
-            return 0;
-        }
-        M2C_FIELD(arg1, void **, 0) = obj;
-        M2C_FIELD(arg1, u32 *, 4) = idx;
-        M2C_FIELD(arg1, s32 *, 8) = (M2C_FIELD(entry, u32 *, 0) & 0xFF000000) != 0;
-        name = M2C_FIELD(obj, u8 **, 0x10) + (M2C_FIELD(entry, u32 *, 0) & 0xFFFFFF);
-        M2C_FIELD(arg1, u8 **, 0xC) = name;
-        if ((s32) name[0] == 0x2E && (s8) name[1] == 0) {
-            entry += 0xC;
-            idx += 1;
-            continue;
-        }
-        off = idx * 0xC;
-        if ((M2C_FIELD(table, u32 *, off) & 0xFF000000) != 0) {
-            next = M2C_FIELD(table + off, u32 *, 8);
-        } else {
-            next = idx + 1;
-        }
-        M2C_FIELD(arg0, u32 *, 8) = next;
-        return 1;
-    }
-}
+s32 ARCReadDir(void *arg0, u8 *arg1);
 
 #pragma pop
 
-s32 fn_802D43D0(void) {
-    return 1;
-}
+s32 ARCCloseDir(void);
 
 void AXFXReverbHiInit(void *arg0);
 
@@ -2664,140 +2336,140 @@ void PPCMthid4(u32 arg0);
 #pragma push
 #pragma opt_propagation off
 #pragma opt_lifetimes on
-void fn_802D5530(u8 index,u32 size,u16 count,u8 *buffer);
+void gki_init_free_queue(u8 index,u32 size,u16 count,u8 *buffer);
 #pragma pop
 #pragma global_optimizer reset
 #pragma push
 #pragma opt_lifetimes off
 #pragma push
 #pragma opt_propagation on
-void fn_802D5750(void);
+void gki_buffer_init(void);
 #pragma pop
 #pragma pop
 
-void fn_802D5A00(void *arg0);
+void GKI_init_q(void *arg0);
 
 #pragma global_optimizer reset
 #pragma opt_common_subs off
 #pragma push
 #pragma opt_propagation on
-void * fn_802D5A20(u32 arg0);
+void * GKI_getbuf(u32 arg0);
 #pragma pop
-void * fn_802D5BC0(u32 arg0);
+void * GKI_getpoolbuf(u32 arg0);
 #pragma global_optimizer reset
 #pragma opt_common_subs off
 
-void fn_802D5CB0(void *arg0);
+void GKI_freebuf(void *arg0);
 
 #pragma pop
-u16 fn_802D5E20(s32 arg0);
+u16 GKI_get_buf_size(s32 arg0);
 
 #pragma global_optimizer off
-void fn_802D5E70(s32 arg0,s32 arg1,s32 arg2);
-void * fn_802D6030(u32 arg0);
+void GKI_send_msg(s32 arg0,s32 arg1,s32 arg2);
+void * GKI_read_mbox(u32 arg0);
 
-void fn_802D60E0(void *arg0, void *arg1);
+void GKI_enqueue(void *arg0, void *arg1);
 
-void fn_802D6220(void *arg0, void *arg1);
+void GKI_enqueue_head(void *arg0, void *arg1);
 
 #pragma global_optimizer reset
-void * fn_802D6360(void *arg0);
+void * GKI_dequeue(void *arg0);
 
-void * fn_802D6400(void *arg0, void *arg1);
+void * GKI_remove_from_queue(void *arg0, void *arg1);
 
-s32 fn_802D64D0(s32 *arg0);
+s32 GKI_getfirst(s32 *arg0);
 
-void * fn_802D64E0(void *arg0);
+void * GKI_getnext(void *arg0);
 
-u8 fn_802D6500(void *arg0);
+u8 GKI_queue_is_empty(void *arg0);
 
 #pragma push
 #pragma opt_strength_reduction off
-u8 fn_802D6510(u16 arg0,u16 arg1,u8 arg2,u8 *arg3);
+u8 GKI_create_pool(u16 arg0,u16 arg1,u8 arg2,u8 *arg3);
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-void fn_802D6860(u32 arg0);
+void GKI_delete_pool(u32 arg0);
 #pragma pop
-void fn_802D69D0(void);
+void gki_timers_init(void);
 
-s32 fn_802D6A90(void);
+s32 GKI_get_tick_count(void);
 
 #pragma global_optimizer off
 #pragma scheduling 7400
 extern u8 lbl_804AC628[];
 static inline s32 *TimerHdr802D6AB0(void) { return (s32 *)(lbl_804AC628 + 0x30000); }
 #pragma scheduling 604
-void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2);
+void GKI_start_timer(s32 arg0,s32 arg1,s32 arg2);
 #define G(o) M2C_FIELD(lbl_804AC628+0x30000,s32 *,o)
 #undef G
 #pragma scheduling reset
 #pragma global_optimizer reset
 
 #pragma opt_common_subs off
-void fn_802D6C00(s32 arg0);
+void GKI_stop_timer(s32 arg0);
 #pragma opt_common_subs reset
-void fn_802D6C90(void *arg0);
+void GKI_init_timer_list(void *arg0);
 
 #pragma global_optimizer reset
-s32 fn_802D6CB0(void *arg0,s32 arg1);
+s32 GKI_update_timer_list(void *arg0,s32 arg1);
 
-void fn_802D6D40(void *arg0,void *arg1);
+void GKI_add_to_timer_list(void *arg0,void *arg1);
 
 #pragma peephole off
-void fn_802D6E30(void *arg0, void *node);
+void GKI_remove_from_timer_list(void *arg0, void *node);
 #pragma peephole reset
-void fn_802D6F60(void);
+void GKI_init(void);
 
 #pragma dont_inline off
-void fn_802D6FF0(void);
-void fn_802D70A0(s32 arg0);
+void GKI_shutdown(void);
+void GKI_run(s32 arg0);
 
-void fn_802D70B0(void);
+void GKI_sched_lock(void);
 
-void fn_802D70C0(void);
+void GKI_sched_unlock(void);
 
-void fn_802D70D0(s32 arg0);
+void GKI_delay(s32 arg0);
 
-s32 fn_802D70E0(u32 arg0, u16 arg1);
+s32 GKI_send_event(u32 arg0, u16 arg1);
 
-s32 fn_802D7190(void);
+s32 GKI_get_taskid(void);
 
-void fn_802D71A0(void);
+void GKI_enable(void);
 
-void fn_802D71D0(void);
+void GKI_disable(void);
 
-void fn_802D7220(void);
+void GKI_exception(void);
 
-s32 fn_802D7230(u32 size);
+s32 GKI_os_malloc(u32 size);
 
-void fn_802D7260(void);
+void GKI_os_free(void);
 
-void fn_802D7270(s32 arg0, s8 arg1);
+void hcisu_h2_usb_cback(s32 arg0, s8 arg1);
 
 #pragma opt_common_subs off
-s32 fn_802D7290(s32 arg0,void *arg1);
+s32 hcisu_h2_receive_msg(s32 arg0,void *arg1);
 #pragma opt_common_subs reset
 #pragma opt_propagation off
-void fn_802D7630(void *arg0, s32 arg1);
+void hcisu_h2_send_msg_now(void *arg0, s32 arg1);
 #pragma opt_propagation reset
 
-void fn_802D77E0(s8 arg0, s8 arg1, s16 arg2);
+void hcisu_h2_init(s8 arg0, s8 arg1, s16 arg2);
 
-s32 fn_802D7810(u16 *arg0);
+s32 hcisu_h2_open(u16 *arg0);
 
 #pragma dont_inline on
-void fn_802D7880(void);
+void hcisu_h2_close(void);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_802D78C0(s32 arg0);
+s32 hcisu_h2_send(s32 arg0);
 
-s32 fn_802D78F0(s32 arg0);
+s32 hcisu_h2_handle_event(s32 arg0);
 
 s32 fn_802D7930(void);
 
@@ -2839,58 +2511,58 @@ void fn_802D84C0(void);
 
 void fn_802D8570(void);
 
-void fn_802D85C0(s16 *arg0, s16 arg1);
+void bte_hcisu_send(s16 *arg0, s16 arg1);
 
-void fn_802D85E0(s32 arg0);
+void bte_hcisu_task(s32 arg0);
 
-void fn_802D8650(void);
+void bte_hcisu_close(void);
 
-void fn_802D8680(s32 arg0);
+void bta_ci_hci_msg_handler(s32 arg0);
 
-void fn_802D8690(void);
+void BTE_InitStack(void);
 
-void fn_802D86C0(void *arg0,const void *fmt,...);
+void LogMsg(void *arg0,const void *fmt,...);
 
-void fn_802D8780(void *arg0, const void *fmt);
-
-#pragma push
-#pragma auto_inline off
-void fn_802D87A0(void *arg0, const void *arg1, u32 arg2);
-#pragma pop
+void LogMsg_0(void *arg0, const void *fmt);
 
 #pragma push
 #pragma auto_inline off
-void fn_802D87C0(void *arg0, const void *arg1, u32 arg2, u32 arg3);
+void LogMsg_1(void *arg0, const void *arg1, u32 arg2);
 #pragma pop
 
-void fn_802D87E0(void *arg0, const void *fmt);
+#pragma push
+#pragma auto_inline off
+void LogMsg_2(void *arg0, const void *arg1, u32 arg2, u32 arg3);
+#pragma pop
 
-void fn_802D8800(void *arg0, const void *fmt);
+void LogMsg_3(void *arg0, const void *fmt);
 
-void fn_802D8820(void *arg0, const void *fmt);
+void LogMsg_4(void *arg0, const void *fmt);
 
-void fn_802D8840(void *arg0, const void *fmt);
+void LogMsg_5(void *arg0, const void *fmt);
 
-void fn_802D8860(void);
+void LogMsg_6(void *arg0, const void *fmt);
+
+void BTUInterruptHandler(void);
 
 #pragma push
 #pragma dont_inline on
-s32 fn_802D8880(void);
+s32 BTA_Init(void);
 #pragma pop
 
-void fn_802D8960(void (*arg0)(s32));
+void BTA_CleanUp(void (*arg0)(s32));
 
-void fn_802D89A0(s8 arg0);
+void bta_usb_close_evt(s8 arg0);
 
 #pragma dont_inline on
-void fn_802D89D0(void);
+void btu_task_init(void);
 
-void fn_802D8A10(void);
+void btu_task_msg_handler(void);
 
 #pragma dont_inline reset
-void fn_802D8D90(void *arg0,s16 arg1,s32 arg2);
+void btu_start_timer(void *arg0,s16 arg1,s32 arg2);
 
-void fn_802D8E00(void *arg0);
+void btu_stop_timer(void *arg0);
 
 extern u16 lbl_80570332;
 #pragma dont_inline off

@@ -531,8 +531,8 @@ void fn_80325CD0(const u64 *arg0, const void *arg1, s32 *arg2) {
     M2C_UNK GXSetChanMatColor(M2C_UNK, s32 *);
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetChanCtrl(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80315EB0(M2C_UNK);
-    M2C_UNK fn_80315ED0(M2C_UNK);
+    M2C_UNK GXSetNumIndStages(M2C_UNK);
+    M2C_UNK GXSetTevDirect(M2C_UNK);
     M2C_UNK GXSetTevOp(M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevSwapMode(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevSwapModeTable(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -555,10 +555,10 @@ void fn_80325CD0(const u64 *arg0, const void *arg1, s32 *arg2) {
     GXSetChanMatColor(4, &sp8);
     GXSetNumTexGens(0);
     GXSetNumTevStages(1);
-    fn_80315EB0(0);
+    GXSetNumIndStages(0);
     GXSetTevOrder(0, 0xFF, 0xFF, 4);
     GXSetTevOp(0, 4);
-    fn_80315ED0(0);
+    GXSetTevDirect(0);
     GXSetTevSwapMode(0, 0, 0);
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
     GXSetAlphaCompare(7, 0, 0, 7, 0);
@@ -1135,7 +1135,7 @@ out[8]=z;out[9]=z;out[10]=lbl_803D8448[7];out[11]=z;
 #pragma pop
 #pragma cplusplus off
 #pragma cplusplus reset
-extern "C" void fn_80315BA0(s32,f32 *,s8);
+extern "C" void GXSetIndTexMtx(s32,f32 *,s8);
 extern "C" void fn_80327180(s32 arg0, const f32 *in) {
  const f32 *constants=lbl_803D8448;
  f32 out[6];
@@ -1187,7 +1187,7 @@ out[2]=v2;
 out[3]=v3;
 out[4]=v4;
 out[5]=v5;
- fn_80315BA0(arg0,out,scale);
+ GXSetIndTexMtx(arg0,out,scale);
 }
 
 #pragma fp_contract reset
@@ -1808,11 +1808,11 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     M2C_UNK fn_80315350();
     M2C_UNK fn_803153B0();
     M2C_UNK fn_803153E0();
-    M2C_UNK fn_80315B30();
-    M2C_UNK fn_80315CE0();
-    M2C_UNK fn_80315DE0();
-    M2C_UNK fn_80315EB0();
-    M2C_UNK fn_80315ED0();
+    M2C_UNK GXSetTevIndirect();
+    M2C_UNK GXSetIndTexCoordScale();
+    M2C_UNK GXSetIndTexOrder();
+    M2C_UNK GXSetNumIndStages();
+    M2C_UNK GXSetTevDirect();
     M2C_UNK GXSetTevColorIn();
     M2C_UNK GXSetTevAlphaIn();
     M2C_UNK GXSetTevColorOp();
@@ -1993,7 +1993,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
             GXSetTevAlphaOp(s, p[10] & 0xF, (p[10] >> 4) & 3, (p[10] >> 6) & 3, p[11] & 1, (p[11] >> 1) & 3);
             GXSetTevKAlphaSel(s, (p[11] >> 3) & 0x1F);
             m = (p[13] >> 3) & 0xF;
-            fn_80315B30(s, p[12], p[15] & 3, p[13] & 7, m, p[14] & 7, (p[14] >> 3) & 7, (p[15] >> 2) & 1, (p[15] >> 3) & 1, (p[15] >> 4) & 3);
+            GXSetTevIndirect(s, p[12], p[15] & 3, p[13] & 7, m, p[14] & 7, (p[14] >> 3) & 7, (p[15] >> 2) & 1, (p[15] >> 3) & 1, (p[15] >> 4) & 3);
             if (m >= 1) {
                 if (m <= 3) {
                     anyTex = 1;
@@ -2085,7 +2085,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
                 u8 stage = (u8)t;
                 GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
                 GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
-                fn_80315ED0(stage);
+                GXSetTevDirect(stage);
                 GXSetTevSwapMode(stage, 0, 0);
             }
         }
@@ -2114,14 +2114,14 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
             p += 0x14;
         }
     }
-    fn_80315EB0((M2C_FIELD(arg0, u32 *, 0x50) >> 15) & 7);
+    GXSetNumIndStages((M2C_FIELD(arg0, u32 *, 0x50) >> 15) & 7);
     if ((M2C_FIELD(arg0, u32 *, 0x50) >> 15) & 7) {
         f = M2C_FIELD(arg0, u32 *, 0x4C);
         p = M2C_FIELD(arg0, u8 **, 0x58) + (((((f >> 24) & 0xF) * 0x14) + (((f >> 18) & 0x3C) + ((f >> 23) & 0x1E0))) +
             ((f >> 3) & 4) + (((f >> 12) & 4) + ((f >> 5) & 4) + (((f >> 4) & 4) + ((f >> 6) & 4))));
         for (i = 0; i < ((M2C_FIELD(arg0, u32 *, 0x50) >> 15) & 7); i++) {
-            fn_80315DE0(i, p[0], p[1]);
-            fn_80315CE0(i, p[2], p[3]);
+            GXSetIndTexOrder(i, p[0], p[1]);
+            GXSetIndTexCoordScale(i, p[2], p[3]);
             p += 4;
         }
     }

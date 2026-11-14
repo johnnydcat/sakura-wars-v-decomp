@@ -1,4 +1,4 @@
-/* Functions from 0x8030A350 to 0x8030D020, split off text_80302D10.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x8030A350 to 0x8030C9F8, split off text_8030A350.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 typedef void *GXDataPointer;
 extern GXDataPointer const __GXDataC;
@@ -496,11 +496,11 @@ s32 fn_802D3570(void);
 s32 fn_802D3580(void);
 #pragma push
 #pragma auto_inline off
-s32 fn_802D41F0(void *arg0);
-s32 fn_802D4210(void *arg0);
-s32 fn_802D4220(void *arg0);
+s32 ARCGetStartAddrInMem(void *arg0);
+s32 ARCGetLength(void *arg0);
+s32 ARCClose(void *arg0);
 #pragma pop
-s32 fn_802D43D0(void);
+s32 ARCCloseDir(void);
 s32 AXFXReverbHiShutdown(void);
 void AXFXReverbHiCallback(void);
 void __AXFXAllocFunction(s32 arg0);
@@ -508,36 +508,36 @@ void __AXFXFreeFunction(s32 arg0);
 void AXFXSetHooks(s32 arg0, s32 arg1);
 void AXFXGetHooks(s32 *arg0, s32 *arg1);
 void PPCDisableSpeculation(void);
-void fn_802D5A00(void *arg0);
-s32 fn_802D64D0(s32 *arg0);
-u8 fn_802D6500(void *arg0);
-void fn_802D6C90(void *arg0);
-void fn_802D70A0(void);
-void fn_802D70B0(void);
-void fn_802D70C0(void);
-void fn_802D70D0(void);
-s32 fn_802D7190(void);
-void fn_802D7220(void);
-s32 fn_802D7230(void);
-void fn_802D7260(void);
+void GKI_init_q(void *arg0);
+s32 GKI_getfirst(s32 *arg0);
+u8 GKI_queue_is_empty(void *arg0);
+void GKI_init_timer_list(void *arg0);
+void GKI_run(void);
+void GKI_sched_lock(void);
+void GKI_sched_unlock(void);
+void GKI_delay(void);
+s32 GKI_get_taskid(void);
+void GKI_exception(void);
+s32 GKI_os_malloc(void);
+void GKI_os_free(void);
 s32 fn_802D7930(void);
 s32 fn_802D82A0(void);
-void fn_802D85E0(void);
-void fn_802D8680(s32 arg0);
-void fn_802D8690(void);
-void fn_802D8780(void *arg0);
+void bte_hcisu_task(void);
+void bta_ci_hci_msg_handler(s32 arg0);
+void BTE_InitStack(void);
+void LogMsg_0(void *arg0);
 #pragma push
 #pragma auto_inline off
-void fn_802D87A0(void *arg0, const void *arg1, u32 arg2);
+void LogMsg_1(void *arg0, const void *arg1, u32 arg2);
 #pragma pop
 #pragma push
 #pragma auto_inline off
-void fn_802D87C0(void *arg0, const void *arg1, u32 arg2, u32 arg3);
+void LogMsg_2(void *arg0, const void *arg1, u32 arg2, u32 arg3);
 #pragma pop
-void fn_802D87E0(void *arg0);
-void fn_802D8800(void *arg0);
-void fn_802D8820(void *arg0);
-void fn_802D8840(void *arg0);
+void LogMsg_3(void *arg0);
+void LogMsg_4(void *arg0);
+void LogMsg_5(void *arg0);
+void LogMsg_6(void *arg0);
 void bta_sys_register(u8 arg0, s32 arg1);
 void bta_sys_set_trace_level(s8 arg0);
 void ptim_stop_timer(void *arg0);
@@ -2143,234 +2143,23 @@ s32 fn_8030C9F0(void) {
     return 0;
 }
 
-s32 ESP_InitLib(void) {
-    s32 IOS_Open(M2C_UNK *, M2C_UNK);
-    extern s32 __esFd_8056F790;
-    extern M2C_UNK lbl_8056F798;
-    s32 temp_r3;
-    s32 var_r31;
+s32 ESP_InitLib(void);
 
-    var_r31 = 0;
-    if ((s32) __esFd_8056F790 < 0) {
-        temp_r3 = IOS_Open(&lbl_8056F798, 0);
-        __esFd_8056F790 = temp_r3;
-        if (temp_r3 < 0) {
-            var_r31 = temp_r3;
-        }
-    }
-    return var_r31;
-}
+s32 ESP_CloseLib(void);
 
-s32 ESP_CloseLib(void) {
-    extern s32 __esFd_8056F790;
-    M2C_UNK fn_8033C110();
-    s32 rc = 0;
+s32 ESP_LaunchTitle(u64 titleId, u32 arg2);
 
-    if (__esFd_8056F790 >= 0) {
-        rc = fn_8033C110(__esFd_8056F790);
-        if (rc == 0) {
-            __esFd_8056F790 = -1;
-        }
-    }
-    return rc;
-}
+s32 ESP_GetTicketViews(u64 titleId, void *views, u32 *count);
 
-s32 fn_8030CAB0(u64 titleId, u32 arg2) {
-    extern s32 __esFd_8056F790;
-    M2C_UNK fn_8033CC40(s32, s32, s32, s32, void *);
-    u8 stack[0x100] __attribute__((aligned(32)));
-    u32 *vec = (u32 *)(stack + 0xD0);
-    u64 *args = (u64 *)stack;
-    s32 rc;
+s32 ESP_DiGetTicketView(void *ticket, void *view);
 
-    if (__esFd_8056F790 < 0) {
-        return -0x3F9;
-    }
-    if (arg2 & 0x1F) {
-        return -0x3F9;
-    }
-    args[0] = titleId;
-    vec[2] = arg2;
-    vec[0] = (u32)args;
-    vec[1] = 8;
-    vec[3] = 0xD8;
-    rc = fn_8033CC40(__esFd_8056F790, 8, 2, 0, vec);
-    __esFd_8056F790 = -1;
-    return rc;
-}
+s32 ESP_DiGetTmd(void *tmd, u32 *size);
 
-s32 fn_8030CB50(u64 titleId, void *views, u32 *count)
-{
-    extern s32 __esFd_8056F790;
-    s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
-    u8 stack[0x100] __attribute__((aligned(32)));
-    u32 *vec = (u32 *)(stack + 0xD0);
-    u64 *tid = (u64 *)stack;
-    u32 *buf = (u32 *)(stack + 0x20);
-    s32 ret;
+s32 ESP_GetDataDir(u64 titleId, void *path);
 
-    if (__esFd_8056F790 < 0 || count == NULL) {
-        return -0x3F9;
-    }
-    if ((u32)views & 0x1F) {
-        return -0x3F9;
-    }
-    *tid = titleId;
-    if (views == NULL) {
-        vec[0] = (u32)tid;
-        vec[1] = 8;
-        vec[2] = (u32)buf;
-        vec[3] = 4;
-        ret = IOS_Ioctlv(__esFd_8056F790, 0x12, 1, 1, vec);
-        if (ret == 0) {
-            *count = *buf;
-        }
-        return ret;
-    }
-    if (*count == 0) {
-        return -0x3F9;
-    }
-    vec[4] = (u32)views;
-    *buf = *count;
-    vec[0] = (u32)tid;
-    vec[1] = 8;
-    vec[2] = (u32)buf;
-    vec[3] = 4;
-    vec[5] = *count * 0xD8;
-    return IOS_Ioctlv(__esFd_8056F790, 0x13, 2, 1, vec);
-}
+s32 ESP_GetTitleId(u64 *titleId);
 
-s32 ESP_DiGetTicketView(void *ticket, void *view) {
-    extern s32 __esFd_8056F790;
-    s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
-    u8 stack[0x100] __attribute__((aligned(32)));
-    u32 *vec = (u32 *)(stack + 0xD0);
-
-    if (__esFd_8056F790 < 0 || view == NULL) {
-        return -0x3F9;
-    }
-    if (((u32)ticket & 0x1F) || ((u32)view & 0x1F)) {
-        return -0x3F9;
-    }
-    vec[0] = (u32)ticket;
-    if (ticket == NULL) {
-        vec[1] = 0;
-    } else {
-        vec[1] = 0x2A4;
-    }
-    vec[2] = (u32)view;
-    vec[3] = 0xD8;
-    return IOS_Ioctlv(__esFd_8056F790, 0x1B, 1, 1, vec);
-}
-
-s32 ESP_DiGetTmd(void *tmd, u32 *size)
-{
-    extern s32 __esFd_8056F790;
-    s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
-    u8 stack[0x100] __attribute__((aligned(32)));
-    u32 *vec = (u32 *)(stack + 0xD0);
-    u32 *buf = (u32 *)stack;
-    s32 ret;
-
-    if (__esFd_8056F790 < 0 || size == NULL) {
-        return -0x3F9;
-    }
-    if ((u32)tmd & 0x1F) {
-        return -0x3F9;
-    }
-    if (tmd == NULL) {
-        vec[0] = (u32)buf;
-        vec[1] = 4;
-        ret = IOS_Ioctlv(__esFd_8056F790, 0x39, 0, 1, vec);
-        if (ret == 0) {
-            *size = *buf;
-        }
-        return ret;
-    }
-    if (*size == 0) {
-        return -0x3F9;
-    }
-    vec[2] = (u32)tmd;
-    *buf = *size;
-    vec[0] = (u32)buf;
-    vec[1] = 4;
-    vec[3] = *size;
-    return IOS_Ioctlv(__esFd_8056F790, 0x3A, 1, 1, vec);
-}
-
-s32 ESP_GetDataDir(u64 titleId, void *path) {
-    extern s32 __esFd_8056F790;
-    s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
-    u8 stack[0x100] __attribute__((aligned(32)));
-    u32 *vec = (u32 *)(stack + 0xD0);
-    u64 *args = (u64 *)stack;
-
-    if (__esFd_8056F790 < 0 || path == NULL) {
-        return -0x3F9;
-    }
-    if ((u32)path & 0x1F) {
-        return -0x3F9;
-    }
-    args[0] = titleId;
-    vec[2] = (u32)path;
-    vec[0] = (u32)args;
-    vec[1] = 8;
-    vec[3] = 0x1E;
-    return IOS_Ioctlv(__esFd_8056F790, 0x1D, 1, 1, vec);
-}
-
-s32 ESP_GetTitleId(u64 *titleId)
-{
-    extern s32 __esFd_8056F790;
-    s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
-    u8 stack[0x100] __attribute__((aligned(32)));
-    u32 *vec = (u32 *)(stack + 0xD0);
-    s32 ret;
-
-    if (__esFd_8056F790 < 0 || titleId == NULL) {
-        return -0x3F9;
-    }
-    vec[0] = (u32)stack;
-    vec[1] = 8;
-    ret = IOS_Ioctlv(__esFd_8056F790, 0x20, 0, 1, vec);
-    if (ret == 0) {
-        *titleId = *(u64 *)stack;
-    }
-    return ret;
-}
-
-s32 fn_8030CF50(u64 titleId, void *buf, u32 *count) {
-    extern s32 __esFd_8056F790;
-    s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
-    u8 stack[0x100] __attribute__((aligned(32)));
-    u32 *vec = (u32 *)(stack + 0xD0);
-    u64 *args = (u64 *)stack;
-    u32 *cnt = (u32 *)(stack + 0x20);
-    s32 rc;
-
-    if (__esFd_8056F790 < 0) {
-        return -0x3F9;
-    }
-    if ((u32)buf & 0x1F) {
-        return -0x3F9;
-    }
-    args[0] = titleId;
-    vec[0] = (u32)args;
-    vec[1] = 8;
-    if (buf == NULL) {
-        vec[2] = 0;
-        vec[3] = 0;
-    } else {
-        vec[2] = (u32)buf;
-        *cnt = *count;
-        vec[3] = *cnt * 8;
-    }
-    vec[4] = (u32)cnt;
-    vec[5] = 4;
-    rc = IOS_Ioctlv(__esFd_8056F790, 0x16, 1, 2, vec);
-    *count = *cnt;
-    return rc;
-}
+s32 fn_8030CF50(u64 titleId, void *buf, u32 *count);
 
 s32 EUARTInit(void);
 
@@ -2790,22 +2579,22 @@ void __GXSetTmemConfig(u32 config);
 #pragma opt_lifetimes reset
 #pragma push
 #pragma opt_lifetimes off
-void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9);
+void GXSetTevIndirect(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9);
 #pragma pop
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
-void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2);
+void GXSetIndTexMtx(s32 arg0, const f32 *arg1, s8 arg2);
 #pragma opt_lifetimes reset
 
-void fn_80315CE0(s32 arg0, s32 arg1, s32 arg2);
+void GXSetIndTexCoordScale(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_80315DE0(s32 stage, s32 coord, s32 map);
+void GXSetIndTexOrder(s32 stage, s32 coord, s32 map);
 
-M2C_UNK fn_80315EB0(M2C_UNK arg0);
+M2C_UNK GXSetNumIndStages(M2C_UNK arg0);
 
-void fn_80315ED0(s32 arg0);
+void GXSetTevDirect(s32 arg0);
 
-void fn_80315F20(void);
+void __GXUpdateBPMask(void);
 
 void __GXSetIndirectMask(u32 arg0);
 

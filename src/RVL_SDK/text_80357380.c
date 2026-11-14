@@ -1099,7 +1099,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 s32 iosCreateHeap(s32 base, s32 size);
 
-void * fn_8033D070(s32 heapIndex,u32 size,u32 align);
+void * __iosAlloc(s32 heapIndex,u32 size,u32 align);
 
 void * iosAllocAligned(s32 heap, u32 size, u32 align);
 
@@ -1967,7 +1967,7 @@ s32 OSEnableInterrupts(void);
 
 s32 __OSSetInterruptHandler(s32 arg0, s32 arg1);
 
-s32 fn_803507B0(s32 arg0);
+s32 __OSGetInterruptHandler(s32 arg0);
 
 #pragma dont_inline on
 void __OSInterruptInit(void);
@@ -1983,7 +1983,7 @@ M2C_UNK __OSMaskInterrupts(M2C_UNK global);
 
 M2C_UNK __OSUnmaskInterrupts(M2C_UNK global);
 
-void fn_80350BF0(s32 exception,void *context);
+void __OSDispatchInterrupt(s32 exception,void *context);
 
 #pragma use_lmw_stmw on
 void ExternalInterruptHandler(s32 exception, void *context);
@@ -2323,7 +2323,7 @@ void __OSDefaultPowerCallback(void);
 s32 __OSStateEventHandler(s32 arg0);
 #pragma global_optimizer reset
 
-void fn_80355780(void);
+void PlayRecordAlarmCallback(void);
 
 #pragma push
 #pragma dont_inline on

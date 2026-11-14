@@ -1,4 +1,4 @@
-/* Functions from 0x80314B80 to 0x80315F84, split off text_80302D10.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x80314B80 to 0x80315B30, split off text_80314B80.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 typedef void *GXDataPointer;
 extern GXDataPointer const __GXDataC;
@@ -496,11 +496,11 @@ s32 fn_802D3570(void);
 s32 fn_802D3580(void);
 #pragma push
 #pragma auto_inline off
-s32 fn_802D41F0(void *arg0);
-s32 fn_802D4210(void *arg0);
-s32 fn_802D4220(void *arg0);
+s32 ARCGetStartAddrInMem(void *arg0);
+s32 ARCGetLength(void *arg0);
+s32 ARCClose(void *arg0);
 #pragma pop
-s32 fn_802D43D0(void);
+s32 ARCCloseDir(void);
 s32 AXFXReverbHiShutdown(void);
 void AXFXReverbHiCallback(void);
 void __AXFXAllocFunction(s32 arg0);
@@ -508,36 +508,36 @@ void __AXFXFreeFunction(s32 arg0);
 void AXFXSetHooks(s32 arg0, s32 arg1);
 void AXFXGetHooks(s32 *arg0, s32 *arg1);
 void PPCDisableSpeculation(void);
-void fn_802D5A00(void *arg0);
-s32 fn_802D64D0(s32 *arg0);
-u8 fn_802D6500(void *arg0);
-void fn_802D6C90(void *arg0);
-void fn_802D70A0(void);
-void fn_802D70B0(void);
-void fn_802D70C0(void);
-void fn_802D70D0(void);
-s32 fn_802D7190(void);
-void fn_802D7220(void);
-s32 fn_802D7230(void);
-void fn_802D7260(void);
+void GKI_init_q(void *arg0);
+s32 GKI_getfirst(s32 *arg0);
+u8 GKI_queue_is_empty(void *arg0);
+void GKI_init_timer_list(void *arg0);
+void GKI_run(void);
+void GKI_sched_lock(void);
+void GKI_sched_unlock(void);
+void GKI_delay(void);
+s32 GKI_get_taskid(void);
+void GKI_exception(void);
+s32 GKI_os_malloc(void);
+void GKI_os_free(void);
 s32 fn_802D7930(void);
 s32 fn_802D82A0(void);
-void fn_802D85E0(void);
-void fn_802D8680(s32 arg0);
-void fn_802D8690(void);
-void fn_802D8780(void *arg0);
+void bte_hcisu_task(void);
+void bta_ci_hci_msg_handler(s32 arg0);
+void BTE_InitStack(void);
+void LogMsg_0(void *arg0);
 #pragma push
 #pragma auto_inline off
-void fn_802D87A0(void *arg0, const void *arg1, u32 arg2);
+void LogMsg_1(void *arg0, const void *arg1, u32 arg2);
 #pragma pop
 #pragma push
 #pragma auto_inline off
-void fn_802D87C0(void *arg0, const void *arg1, u32 arg2, u32 arg3);
+void LogMsg_2(void *arg0, const void *arg1, u32 arg2, u32 arg3);
 #pragma pop
-void fn_802D87E0(void *arg0);
-void fn_802D8800(void *arg0);
-void fn_802D8820(void *arg0);
-void fn_802D8840(void *arg0);
+void LogMsg_3(void *arg0);
+void LogMsg_4(void *arg0);
+void LogMsg_5(void *arg0);
+void LogMsg_6(void *arg0);
 void bta_sys_register(u8 arg0, s32 arg1);
 void bta_sys_set_trace_level(s8 arg0);
 void ptim_stop_timer(void *arg0);
@@ -1043,9 +1043,9 @@ s32 ESP_InitLib(void);
 
 s32 ESP_CloseLib(void);
 
-s32 fn_8030CAB0(u64 titleId, u32 arg2);
+s32 ESP_LaunchTitle(u64 titleId, u32 arg2);
 
-s32 fn_8030CB50(u64 titleId, void *views, u32 *count);
+s32 ESP_GetTicketViews(u64 titleId, void *views, u32 *count);
 
 s32 ESP_DiGetTicketView(void *ticket, void *view);
 
@@ -1958,199 +1958,26 @@ void __GXSetTmemConfig(u32 config) {
 #pragma opt_lifetimes reset
 #pragma push
 #pragma opt_lifetimes off
-void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
-    extern void *__GXData;
-    void *gx;
-    u32 id = arg0 + 0x10;
-    u32 reg;
-
-    reg = 0;
-    reg = __rlwimi(reg, arg1, 0, 30, 31);
-    reg = __rlwimi(reg, arg2, 2, 28, 29);
-    reg = __rlwimi(reg, arg3, 4, 25, 27);
-    reg = __rlwimi(reg, arg9, 7, 23, 24);
-    reg = __rlwimi(reg, arg4, 9, 19, 22);
-    reg = __rlwimi(reg, arg5, 13, 16, 18);
-    reg = __rlwimi(reg, arg6, 16, 13, 15);
-    reg = __rlwimi(reg, arg8, 19, 12, 12);
-    reg = __rlwimi(reg, arg7, 20, 11, 11);
-    reg = __rlwimi(reg, id, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
-    *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(gx, u16 *, 2) = arg8;
+void GXSetTevIndirect(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9);
 #pragma pop
-}
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
-void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2) {
-    extern GXDataPointer __GXData;
-    extern const f32 lbl_80575458;
-    s32 mtx[6];
-    u32 reg;
-    u32 id;
-
-    switch (arg0) {
-    case 1:
-    case 2:
-    case 3:
-        id = arg0 - 1;
-        break;
-    case 5:
-    case 6:
-    case 7:
-        id = arg0 - 5;
-        break;
-    case 9:
-    case 10:
-    case 11:
-        id = arg0 - 9;
-        break;
-    default:
-        id = 0;
-        break;
-    }
-
-    mtx[0] = (s32) (lbl_80575458 * arg1[0]) & 0x7FF;
-    mtx[1] = (s32) (lbl_80575458 * arg1[3]) & 0x7FF;
-    arg2 += 0x11;
-    reg = 0;
-    reg = __rlwimi(reg, mtx[0], 0, 21, 31);
-    reg = __rlwimi(reg, mtx[1], 11, 10, 20);
-    reg = __rlwimi(reg, arg2 & 3, 22, 8, 9);
-    reg = __rlwimi(reg, id * 3 + 6, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg;
-
-    mtx[2] = (s32) (lbl_80575458 * arg1[1]) & 0x7FF;
-    mtx[3] = (s32) (lbl_80575458 * arg1[4]) & 0x7FF;
-    reg = 0;
-    reg = __rlwimi(reg, mtx[2], 0, 21, 31);
-    reg = __rlwimi(reg, mtx[3], 11, 10, 20);
-    reg = __rlwimi(reg, (arg2 >> 2) & 3, 22, 8, 9);
-    reg = __rlwimi(reg, id * 3 + 7, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg;
-
-    mtx[4] = (s32) (lbl_80575458 * arg1[2]) & 0x7FF;
-    mtx[5] = (s32) (lbl_80575458 * arg1[5]) & 0x7FF;
-    reg = 0;
-    reg = __rlwimi(reg, mtx[4], 0, 21, 31);
-    reg = __rlwimi(reg, mtx[5], 11, 10, 20);
-    reg = __rlwimi(reg, (arg2 >> 4) & 3, 22, 8, 9);
-    reg = __rlwimi(reg, id * 3 + 8, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg;
-
-    M2C_FIELD(__GXData, u16 *, 2) = 0;
-}
+void GXSetIndTexMtx(s32 arg0, const f32 *arg1, s8 arg2);
 #pragma opt_lifetimes reset
 
-void fn_80315CE0(s32 arg0, s32 arg1, s32 arg2) {
-    extern GXDataPointer __GXData;
-    void *gx;
+void GXSetIndTexCoordScale(s32 arg0, s32 arg1, s32 arg2);
 
-    switch (arg0) {
-    case 0:
-        gx = __GXData;
-        M2C_FIELD(gx, u32 *, 0x178) = __rlwimi(__rlwimi(__rlwimi(
-            M2C_FIELD(gx, u32 *, 0x178), arg1, 0, 28, 31), arg2, 4, 24, 27), 0x25, 24, 0, 7);
-        *(volatile u8 *) 0xCC008000 = 0x61;
-        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x178);
-        break;
-    case 1:
-        gx = __GXData;
-        M2C_FIELD(gx, u32 *, 0x178) = __rlwimi(__rlwimi(__rlwimi(
-            M2C_FIELD(gx, u32 *, 0x178), arg1, 8, 20, 23), arg2, 12, 16, 19), 0x25, 24, 0, 7);
-        *(volatile u8 *) 0xCC008000 = 0x61;
-        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x178);
-        break;
-    case 2:
-        gx = __GXData;
-        M2C_FIELD(gx, u32 *, 0x17C) = __rlwimi(__rlwimi(__rlwimi(
-            M2C_FIELD(gx, u32 *, 0x17C), arg1, 0, 28, 31), arg2, 4, 24, 27), 0x26, 24, 0, 7);
-        *(volatile u8 *) 0xCC008000 = 0x61;
-        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x17C);
-        break;
-    case 3:
-        gx = __GXData;
-        M2C_FIELD(gx, u32 *, 0x17C) = __rlwimi(__rlwimi(__rlwimi(
-            M2C_FIELD(gx, u32 *, 0x17C), arg1, 8, 20, 23), arg2, 12, 16, 19), 0x26, 24, 0, 7);
-        *(volatile u8 *) 0xCC008000 = 0x61;
-        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x17C);
-        break;
-    }
-    M2C_FIELD(__GXData, u16 *, 2) = 0;
-}
+void GXSetIndTexOrder(s32 stage, s32 coord, s32 map);
 
-void fn_80315DE0(s32 stage, s32 coord, s32 map) {
-    extern GXDataPointer __GXData;
-    void *gx;
+M2C_UNK GXSetNumIndStages(M2C_UNK arg0);
 
-    if (map == 0xFF) {
-        map = 0;
-    }
-    if (coord == 0xFF) {
-        coord = 0;
-    }
-    switch (stage) {
-    case 0:
-        M2C_FIELD(__GXData, u32 *, 0x170) = __rlwimi(__rlwimi(M2C_FIELD(__GXData, u32 *, 0x170), map, 0, 29, 31), coord, 3, 26, 28);
-        break;
-    case 1:
-        M2C_FIELD(__GXData, u32 *, 0x170) = __rlwimi(__rlwimi(M2C_FIELD(__GXData, u32 *, 0x170), map, 6, 23, 25), coord, 9, 20, 22);
-        break;
-    case 2:
-        M2C_FIELD(__GXData, u32 *, 0x170) = __rlwimi(__rlwimi(M2C_FIELD(__GXData, u32 *, 0x170), map, 12, 17, 19), coord, 15, 14, 16);
-        break;
-    case 3:
-        M2C_FIELD(__GXData, u32 *, 0x170) = __rlwimi(__rlwimi(M2C_FIELD(__GXData, u32 *, 0x170), map, 18, 11, 13), coord, 21, 8, 10);
-        break;
-    }
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x170);
-    M2C_FIELD(gx, u32 *, 0x5FC) |= 3;
-    M2C_FIELD(gx, u16 *, 2) = 0;
-}
+void GXSetTevDirect(s32 arg0);
 
-M2C_UNK fn_80315EB0(M2C_UNK arg0) {
-    extern GXDataPointer __GXData;
-    void *gx = __GXData;
+void __GXUpdateBPMask(void);
 
-    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0, 16, 13, 15);
-    M2C_FIELD(gx, u32 *, 0x5FC) |= 6;
-}
+void __GXSetIndirectMask(u32 arg0);
 
-void fn_80315ED0(s32 arg0) {
-    void fn_80315B30(s32, s32, s32, s32, s32, s32, s32, s32, u8, s32);
-
-    fn_80315B30(arg0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-}
-
-void fn_80315F20(void) {
-
-}
-
-void __GXSetIndirectMask(u32 arg0) {
-    extern GXDataPointer __GXData;
-    void *gx = __GXData;
-
-    M2C_FIELD(gx, u32 *, 0x174) = __rlwimi(M2C_FIELD(gx, u32 *, 0x174), arg0, 0, 24, 31);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x174);
-    M2C_FIELD(gx, u16 *, 2) = 0;
-}
-
-void __GXFlushTextureState(void) {
-    extern GXDataPointer __GXData;
-    void *gx;
-
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x174);
-    M2C_FIELD(gx, u16 *, 2) = 0;
-}
+void __GXFlushTextureState(void);
 
 #pragma push
 #pragma global_optimizer off

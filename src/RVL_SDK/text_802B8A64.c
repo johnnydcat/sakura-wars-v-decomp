@@ -2053,13 +2053,13 @@ void fn_802D37C0(s32 callback);
 
 void fn_802D3830(void);
 
-s32 fn_802D3A00(void *arg0,void *arg1);
+s32 ARCInitHandle(void *arg0,void *arg1);
 
 #pragma dont_inline off
 #pragma global_optimizer off
-s32 fn_802D3AA0(char *arg0,char *arg1,void *arg2);
+s32 ARCOpen(char *arg0,char *arg1,void *arg2);
 #pragma global_optimizer reset
-s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2);
+s32 ARCFastOpen(void *arg0,s32 arg1,void *arg2);
 
 static inline s32 ArchiveLower(s32 ch, u8 *loc) {
     BOOL big = TRUE;
@@ -2109,32 +2109,32 @@ static inline BOOL isSame(s8 *path, s8 *string) {
 }
 
 #pragma opt_common_subs off
-s32 fn_802D3DA0(char *handle, char *pathPtr);
+s32 ARCConvertPathToEntrynum(char *handle, char *pathPtr);
 #pragma opt_common_subs reset
 
-u32 fn_802D4020(void *,u32,u8 *,u32);
+u32 entryToPath(void *,u32,u8 *,u32);
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
-u32 fn_802D4020(void *arg0, u32 arg1, u8 *arg2, u32 arg3);
-s32 fn_802D41F0(void *arg0);
+u32 entryToPath(void *arg0, u32 arg1, u8 *arg2, u32 arg3);
+s32 ARCGetStartAddrInMem(void *arg0);
 
-s32 fn_802D4210(void *arg0);
+s32 ARCGetLength(void *arg0);
 
-s32 fn_802D4220(void *arg0);
+s32 ARCClose(void *arg0);
 
-s32 fn_802D4230(u8 *arg0);
+s32 ARCChangeDir(u8 *arg0);
 
-s32 fn_802D4290(char *arg0, char *arg1, void *arg2);
+s32 ARCOpenDir(char *arg0, char *arg1, void *arg2);
 
-s32 fn_802D4310(void *arg0, u8 *arg1);
+s32 ARCReadDir(void *arg0, u8 *arg1);
 
 #pragma pop
 
-s32 fn_802D43D0(void);
+s32 ARCCloseDir(void);
 
 void AXFXReverbHiInit(void *arg0);
 
@@ -2220,140 +2220,140 @@ void PPCMthid4(u32 arg0);
 #pragma push
 #pragma opt_propagation off
 #pragma opt_lifetimes on
-void fn_802D5530(u8 index,u32 size,u16 count,u8 *buffer);
+void gki_init_free_queue(u8 index,u32 size,u16 count,u8 *buffer);
 #pragma pop
 #pragma global_optimizer reset
 #pragma push
 #pragma opt_lifetimes off
 #pragma push
 #pragma opt_propagation on
-void fn_802D5750(void);
+void gki_buffer_init(void);
 #pragma pop
 #pragma pop
 
-void fn_802D5A00(void *arg0);
+void GKI_init_q(void *arg0);
 
 #pragma global_optimizer reset
 #pragma opt_common_subs off
 #pragma push
 #pragma opt_propagation on
-void * fn_802D5A20(u32 arg0);
+void * GKI_getbuf(u32 arg0);
 #pragma pop
-void * fn_802D5BC0(u32 arg0);
+void * GKI_getpoolbuf(u32 arg0);
 #pragma global_optimizer reset
 #pragma opt_common_subs off
 
-void fn_802D5CB0(void *arg0);
+void GKI_freebuf(void *arg0);
 
 #pragma pop
-u16 fn_802D5E20(s32 arg0);
+u16 GKI_get_buf_size(s32 arg0);
 
 #pragma global_optimizer off
-void fn_802D5E70(s32 arg0,s32 arg1,s32 arg2);
-void * fn_802D6030(u32 arg0);
+void GKI_send_msg(s32 arg0,s32 arg1,s32 arg2);
+void * GKI_read_mbox(u32 arg0);
 
-void fn_802D60E0(void *arg0, void *arg1);
+void GKI_enqueue(void *arg0, void *arg1);
 
-void fn_802D6220(void *arg0, void *arg1);
+void GKI_enqueue_head(void *arg0, void *arg1);
 
 #pragma global_optimizer reset
-void * fn_802D6360(void *arg0);
+void * GKI_dequeue(void *arg0);
 
-void * fn_802D6400(void *arg0, void *arg1);
+void * GKI_remove_from_queue(void *arg0, void *arg1);
 
-s32 fn_802D64D0(s32 *arg0);
+s32 GKI_getfirst(s32 *arg0);
 
-void * fn_802D64E0(void *arg0);
+void * GKI_getnext(void *arg0);
 
-u8 fn_802D6500(void *arg0);
+u8 GKI_queue_is_empty(void *arg0);
 
 #pragma push
 #pragma opt_strength_reduction off
-u8 fn_802D6510(u16 arg0,u16 arg1,u8 arg2,u8 *arg3);
+u8 GKI_create_pool(u16 arg0,u16 arg1,u8 arg2,u8 *arg3);
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
-void fn_802D6860(u32 arg0);
+void GKI_delete_pool(u32 arg0);
 #pragma pop
-void fn_802D69D0(void);
+void gki_timers_init(void);
 
-s32 fn_802D6A90(void);
+s32 GKI_get_tick_count(void);
 
 #pragma global_optimizer off
 #pragma scheduling 7400
 extern u8 lbl_804AC628[];
 static inline s32 *TimerHdr802D6AB0(void) { return (s32 *)(lbl_804AC628 + 0x30000); }
 #pragma scheduling 604
-void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2);
+void GKI_start_timer(s32 arg0,s32 arg1,s32 arg2);
 #define G(o) M2C_FIELD(lbl_804AC628+0x30000,s32 *,o)
 #undef G
 #pragma scheduling reset
 #pragma global_optimizer reset
 
 #pragma opt_common_subs off
-void fn_802D6C00(s32 arg0);
+void GKI_stop_timer(s32 arg0);
 #pragma opt_common_subs reset
-void fn_802D6C90(void *arg0);
+void GKI_init_timer_list(void *arg0);
 
 #pragma global_optimizer reset
-s32 fn_802D6CB0(void *arg0,s32 arg1);
+s32 GKI_update_timer_list(void *arg0,s32 arg1);
 
-void fn_802D6D40(void *arg0,void *arg1);
+void GKI_add_to_timer_list(void *arg0,void *arg1);
 
 #pragma peephole off
-void fn_802D6E30(void *arg0, void *node);
+void GKI_remove_from_timer_list(void *arg0, void *node);
 #pragma peephole reset
-void fn_802D6F60(void);
+void GKI_init(void);
 
 #pragma dont_inline off
-void fn_802D6FF0(void);
-void fn_802D70A0(s32 arg0);
+void GKI_shutdown(void);
+void GKI_run(s32 arg0);
 
-void fn_802D70B0(void);
+void GKI_sched_lock(void);
 
-void fn_802D70C0(void);
+void GKI_sched_unlock(void);
 
-void fn_802D70D0(s32 arg0);
+void GKI_delay(s32 arg0);
 
-s32 fn_802D70E0(u32 arg0, u16 arg1);
+s32 GKI_send_event(u32 arg0, u16 arg1);
 
-s32 fn_802D7190(void);
+s32 GKI_get_taskid(void);
 
-void fn_802D71A0(void);
+void GKI_enable(void);
 
-void fn_802D71D0(void);
+void GKI_disable(void);
 
-void fn_802D7220(void);
+void GKI_exception(void);
 
-s32 fn_802D7230(u32 size);
+s32 GKI_os_malloc(u32 size);
 
-void fn_802D7260(void);
+void GKI_os_free(void);
 
-void fn_802D7270(s32 arg0, s8 arg1);
+void hcisu_h2_usb_cback(s32 arg0, s8 arg1);
 
 #pragma opt_common_subs off
-s32 fn_802D7290(s32 arg0,void *arg1);
+s32 hcisu_h2_receive_msg(s32 arg0,void *arg1);
 #pragma opt_common_subs reset
 #pragma opt_propagation off
-void fn_802D7630(void *arg0, s32 arg1);
+void hcisu_h2_send_msg_now(void *arg0, s32 arg1);
 #pragma opt_propagation reset
 
-void fn_802D77E0(s8 arg0, s8 arg1, s16 arg2);
+void hcisu_h2_init(s8 arg0, s8 arg1, s16 arg2);
 
-s32 fn_802D7810(u16 *arg0);
+s32 hcisu_h2_open(u16 *arg0);
 
 #pragma dont_inline on
-void fn_802D7880(void);
+void hcisu_h2_close(void);
 #pragma dont_inline reset
 
 #pragma dont_inline reset
 
 #pragma dont_inline on
-s32 fn_802D78C0(s32 arg0);
+s32 hcisu_h2_send(s32 arg0);
 
-s32 fn_802D78F0(s32 arg0);
+s32 hcisu_h2_handle_event(s32 arg0);
 
 s32 fn_802D7930(void);
 
@@ -2395,58 +2395,58 @@ void fn_802D84C0(void);
 
 void fn_802D8570(void);
 
-void fn_802D85C0(s16 *arg0, s16 arg1);
+void bte_hcisu_send(s16 *arg0, s16 arg1);
 
-void fn_802D85E0(s32 arg0);
+void bte_hcisu_task(s32 arg0);
 
-void fn_802D8650(void);
+void bte_hcisu_close(void);
 
-void fn_802D8680(s32 arg0);
+void bta_ci_hci_msg_handler(s32 arg0);
 
-void fn_802D8690(void);
+void BTE_InitStack(void);
 
-void fn_802D86C0(void *arg0,const void *fmt,...);
+void LogMsg(void *arg0,const void *fmt,...);
 
-void fn_802D8780(void *arg0, const void *fmt);
-
-#pragma push
-#pragma auto_inline off
-void fn_802D87A0(void *arg0, const void *arg1, u32 arg2);
-#pragma pop
+void LogMsg_0(void *arg0, const void *fmt);
 
 #pragma push
 #pragma auto_inline off
-void fn_802D87C0(void *arg0, const void *arg1, u32 arg2, u32 arg3);
+void LogMsg_1(void *arg0, const void *arg1, u32 arg2);
 #pragma pop
 
-void fn_802D87E0(void *arg0, const void *fmt);
+#pragma push
+#pragma auto_inline off
+void LogMsg_2(void *arg0, const void *arg1, u32 arg2, u32 arg3);
+#pragma pop
 
-void fn_802D8800(void *arg0, const void *fmt);
+void LogMsg_3(void *arg0, const void *fmt);
 
-void fn_802D8820(void *arg0, const void *fmt);
+void LogMsg_4(void *arg0, const void *fmt);
 
-void fn_802D8840(void *arg0, const void *fmt);
+void LogMsg_5(void *arg0, const void *fmt);
 
-void fn_802D8860(void);
+void LogMsg_6(void *arg0, const void *fmt);
+
+void BTUInterruptHandler(void);
 
 #pragma push
 #pragma dont_inline on
-s32 fn_802D8880(void);
+s32 BTA_Init(void);
 #pragma pop
 
-void fn_802D8960(void (*arg0)(s32));
+void BTA_CleanUp(void (*arg0)(s32));
 
-void fn_802D89A0(s8 arg0);
+void bta_usb_close_evt(s8 arg0);
 
 #pragma dont_inline on
-void fn_802D89D0(void);
+void btu_task_init(void);
 
-void fn_802D8A10(void);
+void btu_task_msg_handler(void);
 
 #pragma dont_inline reset
-void fn_802D8D90(void *arg0,s16 arg1,s32 arg2);
+void btu_start_timer(void *arg0,s16 arg1,s32 arg2);
 
-void fn_802D8E00(void *arg0);
+void btu_stop_timer(void *arg0);
 
 extern u16 lbl_80570332;
 #pragma dont_inline off

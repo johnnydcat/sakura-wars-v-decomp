@@ -496,11 +496,11 @@ s32 fn_802D3570(void);
 s32 fn_802D3580(void);
 #pragma push
 #pragma auto_inline off
-s32 fn_802D41F0(void *arg0);
-s32 fn_802D4210(void *arg0);
-s32 fn_802D4220(void *arg0);
+s32 ARCGetStartAddrInMem(void *arg0);
+s32 ARCGetLength(void *arg0);
+s32 ARCClose(void *arg0);
 #pragma pop
-s32 fn_802D43D0(void);
+s32 ARCCloseDir(void);
 s32 AXFXReverbHiShutdown(void);
 void AXFXReverbHiCallback(void);
 void __AXFXAllocFunction(s32 arg0);
@@ -508,36 +508,36 @@ void __AXFXFreeFunction(s32 arg0);
 void AXFXSetHooks(s32 arg0, s32 arg1);
 void AXFXGetHooks(s32 *arg0, s32 *arg1);
 void PPCDisableSpeculation(void);
-void fn_802D5A00(void *arg0);
-s32 fn_802D64D0(s32 *arg0);
-u8 fn_802D6500(void *arg0);
-void fn_802D6C90(void *arg0);
-void fn_802D70A0(void);
-void fn_802D70B0(void);
-void fn_802D70C0(void);
-void fn_802D70D0(void);
-s32 fn_802D7190(void);
-void fn_802D7220(void);
-s32 fn_802D7230(void);
-void fn_802D7260(void);
+void GKI_init_q(void *arg0);
+s32 GKI_getfirst(s32 *arg0);
+u8 GKI_queue_is_empty(void *arg0);
+void GKI_init_timer_list(void *arg0);
+void GKI_run(void);
+void GKI_sched_lock(void);
+void GKI_sched_unlock(void);
+void GKI_delay(void);
+s32 GKI_get_taskid(void);
+void GKI_exception(void);
+s32 GKI_os_malloc(void);
+void GKI_os_free(void);
 s32 fn_802D7930(void);
 s32 fn_802D82A0(void);
-void fn_802D85E0(void);
-void fn_802D8680(s32 arg0);
-void fn_802D8690(void);
-void fn_802D8780(void *arg0);
+void bte_hcisu_task(void);
+void bta_ci_hci_msg_handler(s32 arg0);
+void BTE_InitStack(void);
+void LogMsg_0(void *arg0);
 #pragma push
 #pragma auto_inline off
-void fn_802D87A0(void *arg0, const void *arg1, u32 arg2);
+void LogMsg_1(void *arg0, const void *arg1, u32 arg2);
 #pragma pop
 #pragma push
 #pragma auto_inline off
-void fn_802D87C0(void *arg0, const void *arg1, u32 arg2, u32 arg3);
+void LogMsg_2(void *arg0, const void *arg1, u32 arg2, u32 arg3);
 #pragma pop
-void fn_802D87E0(void *arg0);
-void fn_802D8800(void *arg0);
-void fn_802D8820(void *arg0);
-void fn_802D8840(void *arg0);
+void LogMsg_3(void *arg0);
+void LogMsg_4(void *arg0);
+void LogMsg_5(void *arg0);
+void LogMsg_6(void *arg0);
 void bta_sys_register(u8 arg0, s32 arg1);
 void bta_sys_set_trace_level(s8 arg0);
 void ptim_stop_timer(void *arg0);
@@ -1043,9 +1043,9 @@ s32 ESP_InitLib(void);
 
 s32 ESP_CloseLib(void);
 
-s32 fn_8030CAB0(u64 titleId, u32 arg2);
+s32 ESP_LaunchTitle(u64 titleId, u32 arg2);
 
-s32 fn_8030CB50(u64 titleId, void *views, u32 *count);
+s32 ESP_GetTicketViews(u64 titleId, void *views, u32 *count);
 
 s32 ESP_DiGetTicketView(void *ticket, void *view);
 
@@ -1475,22 +1475,22 @@ void __GXSetTmemConfig(u32 config);
 #pragma opt_lifetimes reset
 #pragma push
 #pragma opt_lifetimes off
-void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9);
+void GXSetTevIndirect(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9);
 #pragma pop
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
-void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2);
+void GXSetIndTexMtx(s32 arg0, const f32 *arg1, s8 arg2);
 #pragma opt_lifetimes reset
 
-void fn_80315CE0(s32 arg0, s32 arg1, s32 arg2);
+void GXSetIndTexCoordScale(s32 arg0, s32 arg1, s32 arg2);
 
-void fn_80315DE0(s32 stage, s32 coord, s32 map);
+void GXSetIndTexOrder(s32 stage, s32 coord, s32 map);
 
-M2C_UNK fn_80315EB0(M2C_UNK arg0);
+M2C_UNK GXSetNumIndStages(M2C_UNK arg0);
 
-void fn_80315ED0(s32 arg0);
+void GXSetTevDirect(s32 arg0);
 
-void fn_80315F20(void);
+void __GXUpdateBPMask(void);
 
 void __GXSetIndirectMask(u32 arg0);
 
