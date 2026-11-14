@@ -574,8 +574,8 @@ typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
- slot=slots;
- for(i=0;i<32;i+=4,slot+=0x1f4) {
+ for(i=0;i<32;i+=4) {
+  slot=slots+i*125;
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
   if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
   if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
@@ -20596,8 +20596,7 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
     M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
-    M2C_FIELD(p, s32 *, 0x34F0) = 0;
+    M2C_FIELD(p, s32 *, 0x34F0) = M2C_FIELD(p, s32 *, 0x3C) = 0;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
