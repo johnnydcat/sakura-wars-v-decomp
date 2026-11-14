@@ -4237,26 +4237,24 @@ s32 fn_80362CB8(void *arg0, void *arg1) {
 
 #pragma dont_inline on
 #pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
 #pragma opt_store_scheduling on
-s32 fn_80362D40(s32 arg0, s32 arg1) {
-    void *v = (void *)arg1;
-
-    if (M2C_FIELD(arg0, void **, 0x128) != v) {
-        M2C_FIELD(arg0, void **, 0x128) = v;
-        fn_8035E35C(v);
-        fn_8035E3D8(v);
+s32 fn_80362D40(void *arg0, void *arg1) {
+    if (M2C_FIELD(arg0, void **, 0x128) != arg1) {
+        M2C_FIELD(arg0, void **, 0x128) = arg1;
+        fn_8035E35C(arg1);
+        fn_8035E3D8(arg1);
     }
-    if (M2C_FIELD(arg0, void **, 0x130) != v) {
-        M2C_FIELD(arg0, void **, 0x130) = v;
-        M2C_FIELD(arg0, u64 *, 0x12C) = 0;
-        fn_8035E150(v);
-        fn_8035E080(v);
-        fn_8035E42C(v);
+    if (M2C_FIELD(arg0, void **, 0x130) != arg1) {
+        M2C_FIELD(arg0, void **, 0x130) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x12C) = 0;
+        fn_8035E150(arg1);
+        fn_8035E080(arg1);
+        fn_8035E42C(arg1);
     }
     return 1;
 }
-
-#pragma opt_store_scheduling reset
 
 #pragma push
 #pragma dont_inline on
