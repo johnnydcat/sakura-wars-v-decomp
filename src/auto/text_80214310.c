@@ -254,8 +254,9 @@ s32 fn_80214964(void) {
 }
 
 #pragma scheduling 750
-#pragma push
 #pragma scheduling reset
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_80214A08(void *arg0, u32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -264,19 +265,21 @@ s32 fn_80214A08(void *arg0, u32 arg1) {
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
     s32 level;
-    s32 cleared = 0;
-    struct { s32 v; } lv;
+    s32 saved;
 
     level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, arg0, (arg1 + 3) & ~3);
-    lv.v = level;
-    lbl_80570058 = cleared;
-    lbl_80570050 = cleared;
-    OSRestoreInterrupts(lv.v);
-    return cleared;
+    saved = level;
+    lbl_80570058 = 0;
+    lbl_80570050 = 0;
+    OSRestoreInterrupts(saved);
+    return 0;
 }
+#pragma opt_lifetimes reset
 #pragma pop
-#pragma global_optimizer on
+#pragma scheduling reset
+#pragma push
+#pragma global_optimizer off
 s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -301,8 +304,8 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     size = (arg1 + 3) & ~3;
     cnt = lbl_8056F588;
     cnt++;
-    lbl_8056F588 = cnt;
     addr = EXI_bufAddr(cnt) | 0x80000000;
+    lbl_8056F588 = cnt;
     while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -318,7 +321,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(level);
     return 0;
 }
-#pragma global_optimizer reset
+#pragma pop
 void fn_80214B98(void) {
 
 }
@@ -329,7 +332,6 @@ void fn_80214B9C(void) {
 
 #pragma scheduling 7400
 s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
-    u8 *data;
     u32 v;
     s32 i;
 
@@ -345,9 +347,10 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
         v = *(volatile u32 *)0xCD006834;
     } while (v & 1);
     if (dir == 0) {
+        u8 *data = arg0;
         v = *(volatile u32 *)0xCD006838;
-        for (i = 0, data = arg0; i < len; i++, data++) {
-            *data = v >> ((3 - i) * 8);
+        for (i = 0; i < len; i++) {
+            *data++ = (u8) (v >> ((3 - i) * 8));
         }
     }
     return 1;
@@ -473,8 +476,11 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 }
 
 #pragma opt_propagation on
+#pragma opt_aliasing on
+#pragma opt_aliasing off
+#pragma opt_common_subs off
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
-    s32 data;
+    TransferWord8021 data;
     s32 cmd;
     s32 err;
     s32 *src = arg1;
@@ -486,9 +492,9 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
     while (arg2 > 0) {
-        data = *src;
+        data = *(TransferWord8021 *)src;
         src++;
-        err |= fn_80214BA0(&data, 4, 1) == 0;
+        err = (fn_80214BA0(&data, 4, 1) == 0) | err;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
         arg2 -= 4;
