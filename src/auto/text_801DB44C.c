@@ -1,5 +1,8 @@
 /* Functions from 0x801DB44C to 0x801DED7C, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma global_optimizer off
+#pragma opt_propagation off
 static inline void InitRangeDB44C(void *obj, s32 *entry) {
     s32 start, count;
     count = entry[4];
@@ -8,6 +11,7 @@ static inline void InitRangeDB44C(void *obj, s32 *entry) {
     M2C_FIELD(obj,s32*,0x18) = start;
     M2C_FIELD(obj,s32*,0x54) = (count > 0 ? 0x80000000 : 0) | entry[7];
 }
+#pragma pop
 
 static inline s32 TimerCompleteC8B0(void *p) { return M2C_FIELD(p,f32*,0x3c) >= M2C_FIELD(p,f32*,0x38); }
 typedef struct EntryDBF30 { u32 id, flags; char *name; u8 data[20]; } EntryDBF30;
