@@ -4295,7 +4295,7 @@ SetBoxVertex(buf+56,low[0],high[1],high[2]);
 buf[59]=lbl_8057571C;
 SetBoxVertex(buf+60,high[0],high[1],high[2]);
 buf[63]=lbl_8057571C;
-saved=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32);
+saved=M2C_FIELD(M2C_FIELD((short)ctx,void **,0x120),s32 *,32);
 fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=color;
 r1=fn_80362440(buf,10,arg1);
@@ -11702,7 +11702,7 @@ extern "C" s32 fn_8037D2CC(s32,s32,s32);
 extern "C" void fn_8037D0E8(s32,s32);
 #pragma cplusplus off
 #pragma use_lmw_stmw on
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma push
 #pragma dont_inline on
 s32 fn_8037B64C(void *arg0){
