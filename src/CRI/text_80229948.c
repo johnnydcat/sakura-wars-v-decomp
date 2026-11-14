@@ -8358,6 +8358,7 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
+#pragma opt_strength_reduction off
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
@@ -8368,13 +8369,10 @@ s16 sample1,sample2;
 s32 hi1,lo1,lo2;
 s32 b1;
 s32 mix2,j;
-s8 *p;
-s16 *outA,*outB;
-s16 *histA,*histB,*statep;
+s8 *p=(s8*)arg0;
+s16 *outA=(s16*)arg2,*outB=(s16*)arg4;
+s16 *histA=(s16*)arg3,*histB=(s16*)arg5,*statep=(s16*)arg8;
 blocks=arg1/2;
-p=(s8*)arg0;
-outA=(s16*)arg2;outB=(s16*)arg4;
-histA=(s16*)arg3;histB=(s16*)arg5;statep=(s16*)arg8;
 hist1=histA[0];hist2=histA[1];hist3=histB[0];hist4=histB[1];
 for(i=0;i<blocks;i++) {
 sample1=*(s16*)p;if(sample1&0x8000)return i*2;
@@ -16628,25 +16626,28 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 #pragma opt_lifetimes off
 void fn_80249CF4(void) {
     extern f32 lbl_8046C500[];
-    struct { f32 *p; } a,b,c,d,e;
+    extern f32 lbl_8046C900[];
+    extern f32 lbl_8046CD00[];
+    extern f32 lbl_8046D100[];
+    extern f32 lbl_8046D500[];
+    register f32 *a;
     s32 i;
     struct { f32 value; } y;
     f32 v;
 
-    e.p=lbl_8046C500+1024; d.p=lbl_8046C500+768; c.p=lbl_8046C500+512; b.p=lbl_8046C500+256; a.p=&lbl_8046C500[0];
-
+    a = lbl_8046C500;
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
         y.value = 0.5f + v;
         v = -0.391762f * (f32)(i - 0x80);
-        b.p[i] = v;
+        lbl_8046C900[i] = v;
         v = 2.017232f * (f32)(i - 0x80);
-        c.p[i] = v;
+        lbl_8046CD00[i] = v;
         v = 1.596027f * (f32)(i - 0x80);
-        d.p[i] = v;
+        lbl_8046D100[i] = v;
         v = -0.812968f * (f32)(i - 0x80);
-        e.p[i] = v;
-        a.p[i] = y.value;
+        lbl_8046D500[i] = v;
+        a[i] = y.value;
     }
 }
 #pragma pop
