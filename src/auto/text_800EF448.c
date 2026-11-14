@@ -696,6 +696,7 @@ typedef struct {
 
 extern const Vec4 lbl_803BF048[25];
 extern f32 lbl_80572BC8;
+extern const f32 lbl_80572BCC;
     extern const f32 lbl_80572C00, lbl_80572C04;
 
 typedef struct {
@@ -10238,8 +10239,9 @@ s32 fn_800FF940(void *arg0, s32 arg1) {
         }
         return 0;
     }
+    default:
+        return fn_801C8110();
     }
-    return fn_801C8110();
 }
 #pragma pop
 
