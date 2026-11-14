@@ -12808,10 +12808,9 @@ void fn_802F5804(void *arg0){
 #pragma opt_lifetimes off
 void fn_802F58C8(void *arg0,s32 arg1,u32 arg2){
  void *fn_802F5644(u16,s32,s32,s32);void fn_802F3974(void*,s32,void*);
- s32 zero;
  u8 *p=fn_802F5644(M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u16*,0x28),8,3,M2C_FIELD(arg0,u8*,0x36));
  if(!p){if(lbl_804DBFA0[0]>=2U)fn_802D8780((void*)0x80001,lbl_8041EB44);}
- else{zero=0;p[0x14]=M2C_FIELD(arg0,u16*,0x14);p[0x15]=M2C_FIELD(arg0,u16*,0x14)>>8;p[0x16]=M2C_FIELD(arg0,u16*,0x16);p[0x17]=M2C_FIELD(arg0,u16*,0x16)>>8;p[0x18]=arg1;p[0x19]=arg1>>8;p[0x1A]=arg2;p[0x1B]=arg2>>8;fn_802F3974(M2C_FIELD(arg0,void**,0x10),zero,p);}
+ else{p[0x14]=M2C_FIELD(arg0,u16*,0x14);p[0x15]=M2C_FIELD(arg0,u16*,0x14)>>8;p[0x16]=M2C_FIELD(arg0,u16*,0x16);p[0x17]=M2C_FIELD(arg0,u16*,0x16)>>8;p[0x18]=arg1;p[0x19]=arg1>>8;p[0x1A]=arg2;p[0x1B]=arg2>>8;fn_802F3974(M2C_FIELD(arg0,void**,0x10),0,p);}
 }
 #pragma pop
 #pragma scheduling 7450
