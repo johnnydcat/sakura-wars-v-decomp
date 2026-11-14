@@ -994,7 +994,7 @@ extern s32 lbl_804761AC[];
 extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
-extern u8 lbl_803D1550[];
+extern const u32 lbl_803D1550[8];
 extern u8 lbl_80472390[];
 extern s32 lbl_80415778[6];
 
