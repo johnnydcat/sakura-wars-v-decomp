@@ -4555,6 +4555,7 @@ void fn_80363674(M2C_UNK arg0, M2C_UNK arg1) {
     fn_8036367C(arg0, arg1, 0);
 }
 
+#pragma scheduling 740
 s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
     extern const f32 lbl_80575668;
     extern const f32 lbl_8057566C;
@@ -4586,6 +4587,8 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
     s32 pass;
     s32 r;
     s32 (*cb)(void *, void *);
+    s32 zero;
+    s32 limit;
 
     ent = M2C_FIELD(arg0, u8 **, 0x19C);
     n = M2C_FIELD(arg0, s32 *, 0x1B0);
@@ -4639,12 +4642,14 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
         ent += 0x10;
     }
     fn_8036365C(M2C_FIELD(arg0, s32 *, 0x19C), M2C_FIELD(arg0, s32 *, 0x1B0));
-    M2C_FIELD(arg0, s32 *, 0x128) = 0;
+    zero = 0;
+    limit = 0x3FF;
+    M2C_FIELD(arg0, s32 *, 0x128) = zero;
     ok = 1;
-    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x130) = 0;
-    M2C_FIELD(arg0, s32 *, 0x188) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18C) = 0x3FF;
+    M2C_FIELD(arg0, s32 *, 0x12C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x130) = zero;
+    M2C_FIELD(arg0, s32 *, 0x188) = zero;
+    M2C_FIELD(arg0, s32 *, 0x18C) = limit;
     fn_8039B2C0();
     if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
         fn_8036F1D4(M2C_FIELD(arg0, s32 *, 0x28));
