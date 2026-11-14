@@ -5393,13 +5393,15 @@ extern "C" void fn_800AC0A4(void *arg0) {
         delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
-            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-            M2C_FIELD(arg0, void **, 0x3C) = NULL;
-            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
-        }
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x8000)) {
+        return;
     }
+    if (M2C_FIELD(arg0, void **, 0x3C) == NULL) {
+        return;
+    }
+    fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
+    M2C_FIELD(arg0, void **, 0x3C) = NULL;
+    M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
 }
 #pragma pop
 #pragma cplusplus reset
@@ -10418,8 +10420,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -33066,14 +33068,14 @@ void fn_800E6F10(void *arg0) {
     typedef struct { s16 a; s16 b; s16 c; s8 snd; s8 d; } Ent;
     s32 obj121;
     s32 obj120;
-    const Ent *rows;
+    const u8 *rows;
     s32 sp24, sp20, sp1C, sp18;
     f32 sp14, sp10;
     s32 spC, sp8;
     s32 v;
     s32 w;
     s32 snd;
-    s32 idx;
+    s32 off;
 
     obj121 = fn_80095D1C(0x121);
     obj120 = fn_80095D1C(0x120);
@@ -33100,10 +33102,10 @@ void fn_800E6F10(void *arg0) {
         if (M2C_FIELD(fn_80095D1C(0x100F), u32 *, 4) & 0x80000000) break;
         if (M2C_FIELD(fn_80095D1C(0x120), u32 *, 4) & 0x80000000) break;
         if (fn_80011C24() == 0) break;
-        idx = M2C_FIELD(arg0, s32 *, 0x32C);
-        rows = (const Ent *)lbl_803BB958[M2C_FIELD(arg0, s32 *, 0x318)][0];
-        v = idx[rows].a;
-        w = idx[rows].b;
+        off = M2C_FIELD(arg0, s32 *, 0x32C) * sizeof(Ent);
+        rows = (const u8 *)lbl_803BB958[M2C_FIELD(arg0, s32 *, 0x318)][0];
+        v = *(const s16 *)(rows + off);
+        w = *(const s16 *)(rows + off + 2);
         M2C_FIELD(arg0, s32 *, 0x328) = v;
         if (w < 0) {
             sp20 = v;
