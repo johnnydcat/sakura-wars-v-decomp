@@ -654,8 +654,43 @@ void fn_802AB7A0(s32 arg0) {
 }
 
 #pragma cplusplus on
-nw4r::snd::detail::StrmSound::StrmSound(nw4r::snd::detail::SoundInstanceManager<nw4r::snd::detail::StrmSound> *pManager, int priority, int ambientPriority)
-    : BasicSound(priority, ambientPriority), mTempSpecialHandle(0), mManager(pManager) {
+void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    typedef struct {
+        f32 a;
+        f32 b;
+        s32 c;
+        s32 d;
+    } Item;
+    M2C_UNK __ct__Q44nw4r3snd6detail10BasicSoundFii(void *, s32, s32);
+    void *__ct__Q44nw4r3snd6detail10StrmPlayerFv(void *);
+    extern u8 __vt__Q44nw4r3snd6detail9StrmSound[];
+    extern const f32 lbl_80575170;
+    Item *end;
+    Item *p;
+    u32 n;
+
+    __ct__Q44nw4r3snd6detail10BasicSoundFii(arg0, arg2, arg3);
+    M2C_FIELD(arg0, void **, 0) = __vt__Q44nw4r3snd6detail9StrmSound;
+    __ct__Q44nw4r3snd6detail10StrmPlayerFv((char *) arg0 + 0x110);
+    M2C_FIELD(arg0, s32 *, 0xE28) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE2C) = arg1;
+    M2C_FIELD(arg0, f32 *, 0xE30) = lbl_80575170;
+    M2C_FIELD(arg0, f32 *, 0xE34) = lbl_80575170;
+    M2C_FIELD(arg0, s32 *, 0xE38) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE3C) = 0;
+    p = (Item *) ((char *) arg0 + 0xE40);
+    end = (Item *) ((char *) arg0 + 0xEB0);
+    if (p < end) {
+        n = ((u32) (char *) end + 0xF - (u32) (char *) p) >> 4;
+        do {
+            p->a = lbl_80575170;
+            p->b = lbl_80575170;
+            p->c = 0;
+            p->d = 0;
+            p++;
+        } while (--n != 0);
+    }
+    return arg0;
 }
 #pragma cplusplus reset
 
