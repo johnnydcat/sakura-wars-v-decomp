@@ -18,9 +18,12 @@ static inline u32 swapSaveWord(u32 v) {
 
 static inline u8 *ScriptDataBase802133E0(void *a) { return M2C_FIELD(a, u8 **, 0x94); }
 static inline u8 *SaveChunkBase(void *a) {
-    u8 *data = M2C_FIELD(a, u8 **, 0x94);
+    u32 offset;
+    u8 *data;
 
-    return data + swapSaveWord(M2C_FIELD(data, u32 *, 8));
+    data = M2C_FIELD(a, u8 **, 0x94);
+    offset = M2C_FIELD(data, u32 *, 8);
+    return data + swapSaveWord(offset);
 }
 
 static inline u8 *findSpeChunk(u8 *data) {
