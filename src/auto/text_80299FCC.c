@@ -3277,12 +3277,15 @@ return (s32)arg0;
 #pragma cplusplus reset
 }
 #pragma scheduling reset
+#pragma push
+#pragma always_inline on
 static inline void ZeroWords8029F6A0(u32 *p, u32 v) {
     s32 i;
     for (i = 0; i < 16; i++) {
         p[i] = v;
     }
 }
+#pragma pop
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma opt_common_subs off
