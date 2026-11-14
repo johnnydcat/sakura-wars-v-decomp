@@ -46636,7 +46636,6 @@ extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
  }
  } return 0;
 }
-#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
