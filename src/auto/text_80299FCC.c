@@ -3308,7 +3308,23 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    { s32 z = 0; for (i = 0; i < 16; i++) M2C_FIELD(arg0, u32 *, 0x100 + i * 4) = z; }
+    zero = 0;
+    M2C_FIELD(arg0, u32 *, 0x100) = zero;
+    M2C_FIELD(arg0, u32 *, 0x104) = zero;
+    M2C_FIELD(arg0, u32 *, 0x108) = zero;
+    M2C_FIELD(arg0, u32 *, 0x10C) = zero;
+    M2C_FIELD(arg0, u32 *, 0x110) = zero;
+    M2C_FIELD(arg0, u32 *, 0x114) = zero;
+    M2C_FIELD(arg0, u32 *, 0x118) = zero;
+    M2C_FIELD(arg0, u32 *, 0x11C) = zero;
+    M2C_FIELD(arg0, u32 *, 0x120) = zero;
+    M2C_FIELD(arg0, u32 *, 0x124) = zero;
+    M2C_FIELD(arg0, u32 *, 0x128) = zero;
+    M2C_FIELD(arg0, u32 *, 0x12C) = zero;
+    M2C_FIELD(arg0, u32 *, 0x130) = zero;
+    M2C_FIELD(arg0, u32 *, 0x134) = zero;
+    M2C_FIELD(arg0, u32 *, 0x138) = zero;
+    M2C_FIELD(arg0, u32 *, 0x13C) = zero;
 }
 #pragma opt_lifetimes reset
 #pragma opt_common_subs reset
@@ -3633,7 +3649,7 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 #pragma opt_dead_assignments off
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 fn_802A7B20(void);
