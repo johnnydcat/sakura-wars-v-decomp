@@ -6703,7 +6703,7 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
 M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    M2C_UNK fn_8039E5C8();
     Params tmp;
     Params *p;
     s32 sum;
