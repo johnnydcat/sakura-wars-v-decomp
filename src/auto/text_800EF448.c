@@ -45193,8 +45193,8 @@ extern "C" s32 fn_80141BE0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s
     M2C_FIELD(arg0, s32 *, 0x18) = w1.i.lo;
     M2C_FIELD(arg0, s32 *, 0x14) = w1.i.hi;
     w2.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
-    M2C_FIELD(arg0, s32 *, 0x14) = w2.i.lo;
-    M2C_FIELD(arg0, s32 *, 0x18) = w2.i.hi;
+    M2C_FIELD(arg0, s32 *, 0x18) = w2.i.lo;
+    M2C_FIELD(arg0, s32 *, 0x14) = w2.i.hi;
     idx = fn_801CD8C4((void *) arg0, arg3, fn_801CD7AC((void *) arg0));
     if (idx >= M2C_FIELD(arg2, u32 *, 0x20)) {
         value = 0;
