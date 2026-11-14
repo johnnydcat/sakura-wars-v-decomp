@@ -1537,7 +1537,7 @@ void fn_802DA750(void) {
   fn_802DA5B0(M2C_FIELD(lbl_804D8AF8,s32*,4)+2);
   return;
  }
- M2C_FIELD(lbl_804D8AF8,s32*,8)=0;
+ M2C_FIELD((unsigned short)lbl_804D8AF8,s32*,8)=0;
  p=fn_802D5A20(0x110);
  if(p) {
   *p=0x207;
@@ -8011,8 +8011,8 @@ if(fn_802FE030(&req,&handle)!=0) {
 p=req.data; memset(p,0,0xFA); req.data[0]=15; req.data[1]=1; ((u8*)req.data)[8]=1;
 if(fn_802FDCD0(p,&handle)!=0){handle=0;return 0;}
 }
-fn_802FED40(handle,5,1,&mode); cfg[0]=0;cfg[1]=1;
-((void (*)(s32,s32,s32,s32,void *))fn_802FE9A8)(handle,(u16)(0x8001 + cfg[0]),1,2,cfg);
+fn_802FED40(handle,5,1,&mode); cfg[0]=0; cfg[1]=1;
+fn_802FE9A8(handle,(u16)(0x8001 + cfg[0]),1,2,cfg);
 return 1;
 }
 #pragma pop
@@ -14810,7 +14810,7 @@ M2C_FIELD(arg0,u8*,0x6C)=4;
 #pragma pop
 
 void fn_802FB874(void *, s32);
-static inline u8 *BteSetState802FA0B8(u8 *p, u8 v) { u8 *r = p; p[0x6C] = v; return r; }
+static inline u8 *BteSetState802FA0B8(u8 *p, u8 v) { p[0x6C] = v; return p; }
 static inline u8 *BteClearMsg802FA0B8(u8 *p) { p[2] = 0; p[0x20] = 0; p[6] = 0; *(u16 *)p = 0; return p; }
 #pragma push
 #pragma dont_inline off
