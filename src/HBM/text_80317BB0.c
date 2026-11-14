@@ -2018,7 +2018,7 @@ void fn_8031A280(s32 *arg0) {
 
     chan = *arg0;
     if (chan < 4) {
-        ((u8 *) &lbl_804E71B0)[chan] = 0;
+        lbl_804E71B0[chan] = 0;
     }
 }
 
