@@ -624,7 +624,7 @@ state->initialized=1;
 }
 #pragma pop
 void fn_80337E70(void) {
-    extern s32 lbl_804E749C[8];
+    extern s32 lbl_804E749C[];
     extern s32 lbl_804E7AE0[8];
 
     lbl_804E749C[0] = 0;
