@@ -2776,7 +2776,6 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 #pragma push
-#pragma scheduling 603
 #pragma peephole off
 #pragma opt_lifetimes off
 #pragma optimization_level 3
