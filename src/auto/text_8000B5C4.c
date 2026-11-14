@@ -8267,9 +8267,9 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_80017BB8();
     fn_8001067C();
     M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(lbl_8043B948[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(lbl_8043B948[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(*(lbl_8043B948 + 1), f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(*(lbl_8043B948 + 2), f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(*(lbl_8043B948 + 3), f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     return 1;
 }
 #pragma opt_strength_reduction reset
@@ -10768,6 +10768,7 @@ extern "C" s32 fn_8001BB20(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 ok;
     u32 n;
 u32 size;
+u32 flags;
 f32 initial;
     void *a98, *aA4, *aA8, *aB0;
 
@@ -10806,7 +10807,8 @@ f32 initial;
         M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
     }
     ok = M2C_FIELD(arg0, s32 *, 0x98);
-    M2C_FIELD(arg0, u32 *, 0x9C) |= 8;
+    flags = M2C_FIELD(arg0, u32 *, 0x9C);
+    M2C_FIELD(arg0, u32 *, 0x9C) = flags | 8;
     if (ok != 0) {
         for (n = 0, off = 0; n < M2C_FIELD(arg0, u32 *, 0xAC); off += 4, n++) {
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x98) + off, s32 *, 0) = 0;
@@ -13673,7 +13675,7 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     extern f32 lbl_80570FC8;
-    void *p;
+    void **p;
     f32 f;
 
     fn_8001BAB4(arg0);
@@ -13683,13 +13685,13 @@ s32 arg3;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
-    p = M2C_FIELD(arg1, void **, 0x60);
-    M2C_FIELD(arg0, void **, 8) = p;
-    M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
-    M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
+    p = M2C_FIELD(arg1, void ***, 0x60);
+    M2C_FIELD(arg0, void ***, 8) = p;
+    M2C_FIELD(arg0, void **, 0xC) = p[6];
+    M2C_FIELD(arg0, void **, 0x10) = p[5];
     M2C_FIELD(arg0, f32 *, 0x18) = f;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
+    M2C_FIELD(arg0, void **, 0x2C) = M2C_FIELD(p[6], void **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
     return arg0;
 }
@@ -40313,10 +40315,10 @@ f32 sphere[12];
 Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
 f32 fn_803A1194(void *);
 void *next;
-struct {void *value;} hit;
+struct {s32 value;} hit;
 void *self=arg0;
 void *p;
-hit.value=M2C_FIELD(arg1,void**,0x30);
+hit.value=M2C_FIELD(arg1,s32*,0x30);
 if(!hit.value) return 0;
 sphere[0]=M2C_FIELD(self,f32*,0);
 sphere[1]=M2C_FIELD(self,f32*,4);
@@ -40328,13 +40330,13 @@ sphere[6]=M2C_FIELD(self,f32*,24);
 sphere[7]=M2C_FIELD(self,f32*,28);
 sphere[8]=M2C_FIELD(self,f32*,32);
 if(arg3) fn_8006188C(arg3);
-if(!fn_8035F27C((s32)hit.value,arg1,sphere,arg2)) {
+if(!fn_8035F27C(hit.value,arg1,sphere,arg2)) {
 if(arg3) fn_800618D8();
 return 0;
 }
 if(arg3) {
 p=arg3;
-hit.value=(void*)fn_8035F198();
+hit.value=fn_8035F198();
 segment[0].x=M2C_FIELD(self,f32*,0);segment[0].y=M2C_FIELD(self,f32*,4);segment[0].z=M2C_FIELD(self,f32*,8);segment[0].w=M2C_FIELD(self,f32*,12);
 fn_803A1240(&dirTmp,&((Vec4_80048EF0 *) self)[1],self);
 dir=dirTmp;
@@ -42317,8 +42319,6 @@ void fn_80066F48(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
-#pragma opt_propagation off
 extern "C" void *fn_80066FA4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 void *fn_8037EEDC(void*,s32,u32);
 void fn_80069C8C(void*); void fn_80067EE0(void*,s32);
@@ -42706,9 +42706,9 @@ lbl_8056FDD9=1;
 }
 if((s8)lbl_8056FDDA==0) {
 Entry80067EE0 *table=(Entry80067EE0*)(base+120);
-table->value=-1;
-table->name=lbl_803B8170+27;
-table->one=1;
+table->name=lbl_803B8170+27; table->value=-1; table->one=1;
+table->one=0; table->value=0;
+table->one=0;
 M2C_FIELD(table,const u8**,12)=lbl_803B8170+32;
 M2C_FIELD(table,s32*,16)=1; M2C_FIELD(table,s32*,20)=1;
 lbl_8056FDDA=1;
