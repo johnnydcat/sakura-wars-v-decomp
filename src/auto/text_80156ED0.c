@@ -13,6 +13,7 @@ void fn_80156ED0(s32 arg0) {
     fn_8015598C(arg0 - 0x34);
 }
 
+#pragma global_optimizer off
 void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
 {
   void fn_8014B41C(void *, s32, s32);
