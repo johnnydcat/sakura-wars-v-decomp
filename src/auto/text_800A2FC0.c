@@ -946,12 +946,12 @@ static Triple menuStateD2174_7={0,-1,(s32)fn_800D28EC};
 static Triple menuStateD2174_8={0,-1,(s32)fn_800D29B0};
 static Triple menuStateD2174_9={0,-1,(s32)fn_800D2174};
 void fn_800D0180(void *);
-static Triple stateCFB4C_4={0,-1,(s32)fn_800D0180};
-static Triple stateCFB4C_5={0,-1,(s32)fn_800D0180};
-static Triple stateCFB4C_6={0,-1,(s32)fn_800D0180};
 Triple lbl_803ECFAC={0,-1,(s32)fn_800CF910};
 Triple lbl_803ECFB8={0,-1,(s32)fn_800CF984};
 Triple lbl_803ECFC4={0,-1,(s32)fn_800CFB4C};
+static Triple stateCFB4C_4={0,-1,(s32)fn_800D0180};
+static Triple stateCFB4C_5={0,-1,(s32)fn_800D0180};
+static Triple stateCFB4C_6={0,-1,(s32)fn_800D0180};
 #pragma pop
 
 #pragma push
@@ -17131,7 +17131,7 @@ extern "C" s32 fn_800C43FC(void *arg0) {
     void *elem;
     void *obj;
     u32 j3,i3,j2,i2,j,i;
-    s32 ret;
+    u32 ret;
     s32 v;
 
     list = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC4), u32 **, 0x24)[M2C_FIELD(M2C_FIELD(arg0, void **, 0xC0), u32 *, 0x18)];
