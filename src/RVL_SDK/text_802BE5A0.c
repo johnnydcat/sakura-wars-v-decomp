@@ -4218,7 +4218,7 @@ p[0x8C0]=0;
 OSRestoreInterrupts(level);
 }
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
