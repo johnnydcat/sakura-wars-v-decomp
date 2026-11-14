@@ -946,6 +946,15 @@ static Triple menuStateD2174_8={0,-1,(s32)fn_800D29B0};
 static Triple menuStateD2174_9={0,-1,(s32)fn_800D2174};
 #pragma pop
 
+#pragma push
+#pragma pool_data on
+void fn_800D43A0(void *); void fn_800D4AD4(void *); void fn_800D4C6C(void *); void fn_800D4A24(void *);
+Triple lbl_803ED158={0,-1,(s32)fn_800D43A0};
+static Triple menuStateD43A0_1={0,-1,(s32)fn_800D4AD4};
+static Triple menuStateD43A0_2={0,-1,(s32)fn_800D4C6C};
+static Triple menuStateD43A0_3={0,-1,(s32)fn_800D4A24};
+#pragma pop
+
 static inline s32 SelectModeD2174(void *self) {
  s32 mode=2;
  if(M2C_FIELD(self,s32*,0x45C)!=0)mode=1;
