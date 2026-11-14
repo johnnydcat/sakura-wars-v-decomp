@@ -816,14 +816,13 @@ extern s32 lbl_804124B0[];
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline f64 CriIntToDouble8026B944(s32 value) {
-    extern const f64 lbl_803D1648[];
+static inline f64 CriIntToDouble8026B944(s32 value, f64 two52) {
     CriIntFloat80231BE4 number;
     number.words[0] = 0x43300000;
     number.words[1] = (u32)value ^ 0x80000000;
-    return number.d - lbl_803D1648[13];
+    return number.d - two52;
 }
-static inline s32 CriFloorCoefficient(f64 x) { if (CriIntToDouble8026B944((s32)x) > x) return (s32)x-1; return (s32)x; }
+static inline s32 CriFloorCoefficient(f64 x, f64 two52) { if (CriIntToDouble8026B944((s32)x, two52) > x) return (s32)x-1; return (s32)x; }
 static inline s32 CriFloorPlain8026B944(f64 x) { if ((f64)(s32)x > x) return (s32)x-1; return (s32)x; }
 #pragma pop
 #pragma push
@@ -6911,7 +6910,6 @@ void fn_802332A0(s32 arg) {
  void fn_80232AA0(void *);
  void fn_80232ED0(void *);
  s32 fn_80240A34(void *);
- enum { SW_ERR = -1, SW_STATE = 6 };
  void *arg0=(void*)arg;
  s32 state;
  if(arg0==0) {fn_80237FF8((s32)(lbl_803CBC18+0x69));return;}
@@ -6935,10 +6933,10 @@ void fn_802332A0(s32 arg) {
  }
  }
  if(M2C_FIELD(arg0,void**,8)!=0 && fn_8022F074(M2C_FIELD(arg0,void**,8))==4) {
- M2C_FIELD(arg0,u16*,0x60)=(u16)SW_ERR;M2C_FIELD(arg0,u8*,1)=(u8)SW_STATE;
+ M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
  }
  if(M2C_FIELD(arg0,void**,0x94)!=0 && fn_80240A34(M2C_FIELD(arg0,void**,0x94))==3) {
- M2C_FIELD(arg0,u16*,0x60)=(u16)SW_ERR;M2C_FIELD(arg0,u8*,1)=(u8)SW_STATE;
+ M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
  }
 }
 #pragma pop
@@ -14466,12 +14464,12 @@ s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
-s32 remaining;
 s32 i;
- if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
- slot=s_slots[0];
- slot+=arg0*6;
-for(remaining=6,i=0;remaining;slot++,i++,remaining--) {
+s32 remaining;
+if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
+slot=state->slots[0];
+slot+=arg0*6;
+for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
 if(arg3) slot->unk8=(s32)arg3;
@@ -14479,7 +14477,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) { HookReport(state,lbl_803CE0E0+0x75); return -1; }
+if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 
@@ -16239,10 +16237,7 @@ s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
 static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
     OSCreateThread(th, fn, 0, stack + size, size, prio, 1);
 }
-#pragma push
-#pragma optimization_level 3
-#pragma opt_propagation off
-#pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_8024935C(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
@@ -16261,23 +16256,24 @@ void fn_8024935C(void) {
     s32 *thread;
     s32 *p;
     u8 *stack;
+    s32 size;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    stack += 0x1000;
-    OSCreateThread(p + 0x1E, fn_80249158, 0, stack, 0x1000, thread[1], 1);
+    size = 0x1000;
+    OSCreateThread(p + 0x1E, fn_80249158, 0, stack + size, size, thread[1], 1);
     stack = (u8 *)(p + 0x744);
-    stack += 0x2000;
-    OSCreateThread(p + 0x67E, fn_80249188, 0, stack, 0x2000, thread[3], 1);
+    size = 0x2000;
+    OSCreateThread(p + 0x67E, fn_80249188, 0, stack + size, size, thread[3], 1);
     stack = (u8 *)(p + 0x100A);
-    stack += 0x2000;
-    OSCreateThread(p + 0xF44, fn_80249230, 0, stack, 0x2000, thread[4], 1);
+    size = 0x2000;
+    OSCreateThread(p + 0xF44, fn_80249230, 0, stack + size, size, thread[4], 1);
     stack = (u8 *)(p + 0x180A);
-    stack += 0x2000;
-    OSCreateThread(p + 0xE6, fn_80249288, 0, stack, 0x2000, thread[6], 1);
+    size = 0x2000;
+    OSCreateThread(p + 0xE6, fn_80249288, 0, stack + size, size, thread[6], 1);
     lbl_8046A1C0[0] = OSGetCurrentThread();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
@@ -16291,7 +16287,7 @@ void fn_8024935C(void) {
         OSRestoreInterrupts(enabled);
     }
 }
-#pragma pop
+#pragma global_optimizer reset
 
 static inline volatile s32 *CriSettings802494A4(void) {
     extern volatile s32 lbl_80462198[];
@@ -16625,17 +16621,16 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 #pragma opt_lifetimes off
 void fn_80249CF4(void) {
     extern f32 lbl_8046C500[];
-    struct { f32 *p; } a,b,c,d,e;
+    struct { f32 *p; } base,a,b,c,d,e;
     s32 i;
     struct { f32 value; } y;
     f32 v;
-    struct { f32 value; } luma;
 
-    e.p=lbl_8046C500+1024; d.p=lbl_8046C500+768; c.p=lbl_8046C500+512; b.p=lbl_8046C500+256; a.p=lbl_8046C500;
+    base.p=lbl_8046C500;
+    e.p=base.p+1024; d.p=base.p+768; c.p=base.p+512; b.p=base.p+256; a.p=base.p;
 
     for (i = 0; i < 0x100; i++) {
-        luma.value=(f32)(i-0x10);
-        v = 1.164383f * luma.value;
+        v = 1.164383f * (f32)(i - 0x10);
         y.value = 0.5f + v;
         v = -0.391762f * (f32)(i - 0x80);
         b.p[i] = v;
@@ -25754,12 +25749,12 @@ void fn_8025AF9C(void *arg0) {
     u8 *b;
     s32 stride;
     s32 count;
-    s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
     a=M2C_FIELD(arg0,u8**,0x24);
     b=M2C_FIELD(arg0,u8**,0x28);
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
+        s32 cur,prev,p0,p1,p2,p3,p4,p5,p6,p7;
         s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
@@ -30866,7 +30861,7 @@ struct {s32 v;} x7, x5;
     }
 
     p = blk;
-    i = 8;
+    i = 9;
     while (i--) {
         x1 = p[8];
         x7.v = p[56];
@@ -50303,10 +50298,9 @@ M2C_FIELD(entry,s32*,0x4C)=arg4;
 M2C_FIELD(entry,s32*,0x44)=arg2;
 M2C_FIELD(entry,s32*,0x50)=0;
 M2C_FIELD(entry,s32*,0x54)=0;
-next=M2C_FIELD(arg0,s32*,0x1C)+1;
+next=(M2C_FIELD(arg0,s32*,0x1C)+1)%16;
 state=M2C_FIELD(arg0,signed char*,1);
 count=M2C_FIELD(arg0,s32*,0x24)+1;
-next=next%16;
 M2C_FIELD(arg0,s32*,0x1C)=next;
 M2C_FIELD(arg0,s32*,0x24)=count;
 if(state==1) M2C_FIELD(arg0,s8*,1)=2;
