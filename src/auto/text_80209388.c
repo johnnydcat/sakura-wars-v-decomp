@@ -272,7 +272,7 @@ void fn_80209AF4(void *arg0)
   s32 count;
   s32 value;
   s32 q;
-  u8 *new_var;
+  
   s32 p = fn_80095D1C(0x1002);
   void *manager;
   q = fn_80095D1C(0x1000);
