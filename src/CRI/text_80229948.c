@@ -831,11 +831,14 @@ static inline f64 CriIntToDouble8026B944(s32 value, f64 two52) {
     number.words[1] = (u32)value ^ 0x80000000;
     return number.d - two52;
 }
+static inline CriIntFloat80231BE4 CriBitsToFloat8026B944(u32 lo) {
+    CriIntFloat80231BE4 bits;
+    bits.words[0] = 0x43300000;
+    bits.words[1] = lo;
+    return bits;
+}
 static inline s32 CriFloorCoefficient(f64 x, f64 two52) {
-    CriIntFloat80231BE4 number;
-    number.words[0] = 0x43300000;
-    number.words[1] = (u32)(s32)x ^ 0x80000000;
-    if (number.d - two52 > x) return (s32)x-1;
+    if (CriBitsToFloat8026B944((u32)(s32)x ^ 0x80000000).d - two52 > x) return (s32)x-1;
     return (s32)x;
 }
 static inline s32 CriFloorPlain8026B944(f64 x) { if ((f64)(s32)x > x) return (s32)x-1; return (s32)x; }
