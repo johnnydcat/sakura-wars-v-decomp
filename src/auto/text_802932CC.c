@@ -25,6 +25,12 @@ struct FadeInit80294480 {
 };
 struct FadeArray80294480 { FadeInit80294480 item[2]; };
 #pragma cplusplus reset
+static inline void FadeCtor80294480(Fade80294480 *p) {
+  p->start = lbl_80574FB0;
+  p->end = lbl_80574FB0;
+  p->max = 0;
+  p->cur = 0;
+}
 static inline f32 ClampFade80293C80(f32 v) {
 extern const f32 lbl_80574FB0,lbl_80574FB4;
 if(v>lbl_80574FB4) return lbl_80574FB4;
