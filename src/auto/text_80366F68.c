@@ -7558,18 +7558,6 @@ void fn_80373558(void) {
 #pragma global_optimizer on
 #pragma push
 #pragma opt_lifetimes off
-static inline s32 Fn803735D4_pending(void) {
-    extern PendingEntry lbl_8050D938[0x200];
-    s32 i;
-
-    for (i = 0; i < 0x200; i++) {
-        if (lbl_8050D938[i].active) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
 void fn_803735D4(void) {
     void fn_80354900(u64);
     M2C_UNK OSResumeThread(s32);
@@ -7581,14 +7569,12 @@ void fn_803735D4(void) {
     extern s32 lbl_80570A50;
     s32 busy;
     s32 i;
-    s32 n;
 
     OSResumeThread((s32)lbl_80510138);
     busy = 1;
-    n = 0x200;
     while (busy) {
         busy = 0;
-        for (i = 0; i < n; i++) {
+        for (i = 0; i < 0x200; i++) {
             if (lbl_8050D938[i].active) {
                 busy = 1;
                 break;
