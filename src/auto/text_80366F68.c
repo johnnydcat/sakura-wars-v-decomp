@@ -833,7 +833,6 @@ u8 *p = arg0;
 s32 i;
 s32 k;
 struct { u32 v; } j;
-Ent66 *e;
 struct { u8 *v; } q;
 for (i = 0; i < 256; i++, p += 12) {
 M2C_FIELD(p, u16 *, 0x14) = i;
@@ -843,7 +842,7 @@ M2C_FIELD(p, Ent66 **, 0x1C) = &pool->ent[i + 1];
 }
 q.v = arg0;
 for (k = 0, j.v = 0; k < 32; k++, j.v += 8, q.v += 12) {
-e = &pool->ent[j.v];
+Ent66 *e = &pool->ent[j.v];
 M2C_FIELD(q.v, Ent66 **, 0xC1C) = e;
 M2C_FIELD(q.v, Ent66 **, 0xC18) = e;
 M2C_FIELD(q.v, Ent66 **, 0xC14) = e;
@@ -4296,7 +4295,7 @@ SetBoxVertex(buf+56,low[0],high[1],high[2]);
 buf[59]=lbl_8057571C;
 SetBoxVertex(buf+60,high[0],high[1],high[2]);
 buf[63]=lbl_8057571C;
-saved=M2C_FIELD(M2C_FIELD((short)ctx,void **,0x120),s32 *,32);
+saved=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32);
 fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=color;
 r1=fn_80362440(buf,10,arg1);
@@ -13195,7 +13194,7 @@ f32 a[3], b[3], c[3];
 const f32 *p=src;
 f32 *ap=a, *bp=b, *cp=c;
 int i;
-f32 zero,c1,b1,b1t,twoYY,b0,fourX,k4,cross,k1,a1,twoX,k3,a0,t,k2,yy,xx;
+f32 zero,c1,b1,b1t,twoYY,b0,fourX,k4,cross,k1,a0,twoX,k3,a1,t,k2,yy,xx;
 zero=0.0f; k4=-4.0f; k3=-2.0f; k1=1.0f; k2=2.0f;
 yy=y*y; xx=x*x; twoYY=k2*yy; twoX=k2*x; fourX=k4*x;
 t=xx-k2*x; cross=twoX*y+yy; b1t=fourX*y-twoYY;
@@ -16419,7 +16418,7 @@ for(u32 j=0;j<(u32)M2C_FIELD(arg1,s16*,0);j++){
 u16 *pair=M2C_FIELD(arg1,u16**,4)+j*2;
 dstIndex=pair[1];
 u32 d=(u16)__lhbrx(&dstIndex,0);
-u32 *out; u32 *in;
+u32 *in; u32 *out;
 srcIndex=M2C_FIELD(arg1,u16**,4)[j*2];
 u32 s=(u16)__lhbrx(&srcIndex,0);
 in=(u32*)((u8*)arg2+s*48);
