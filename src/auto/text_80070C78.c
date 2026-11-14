@@ -29,3 +29,4 @@ void fn_80070C78(void) {
  *(V3_80070C78 *)(p+0x11C)=*(const V3_80070C78 *)(p+0x26C);
  *(V3_80070C78 *)(p+0x130)=*def;
 }
+#pragma peephole reset
