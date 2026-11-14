@@ -15915,7 +15915,7 @@ void fn_8035DAE0(s32,s32);
 #pragma scheduling reset
 #pragma use_lmw_stmw on
 #pragma opt_propagation on
-#pragma scheduling 750
+#pragma scheduling off
 void fn_80248E40(void *arg0, s32 arg1) {
  u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
@@ -26686,6 +26686,7 @@ address.value=arg2[0]+(hx>>2);
 table=(u8 *)lbl_80473A20+tableoff+((ycoord.value*8)&8);
 stride0=M2C_FIELD(arg3,s16 *,12); stride1=M2C_FIELD(arg3,s16 *,14);
 f=*(void (**)(void *))(((hx*2)&4)+((u8 *)lbl_80473A00+tableoff+((hy*4)&8)));
+dy=x&1;
 offy=(hy>>2)*stride0;
 g=*(void (**)(void *))(((x*4)&4)+(u8 *)table);
 M2C_FIELD(sub,s32 *,0x20)=stride0;
@@ -26694,7 +26695,7 @@ chromaY=((s32)ycoord.value>>1)*stride1;
 M2C_FIELD(sub,s32 *,0x18)=arg1;
 off0=offy+address.value;
 off1=chromaY+offx;
-dy=x&1; dy &= mode;
+dy &= mode;
 address.value=M2C_FIELD(arg3,s32 *,0)+off0;
 M2C_FIELD(sub,s32 *,0x24)=address.value;
 M2C_FIELD(sub,s32 *,0x28)=address.value+(stride0+dx);
