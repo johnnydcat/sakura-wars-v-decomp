@@ -20062,7 +20062,7 @@ s32 fn_801C113C(void*);
 void fn_801A9A14(void*,s32,s32);
 
 void *world=(u8*)lbl_8056FFBC+0x64;
-void *entry; void *p; void **ref; void *actor;
+void *entry; void *p; void **ref; void *actor; void *q;
 u32 i,j; s32 found,check;
 actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
 if(actor) {
@@ -20088,7 +20088,7 @@ if(M2C_FIELD(p,u32*,0x90)==M2C_FIELD(entry,u32*,0x90)) found=1;
 if(!found) {
 for(j=0;j<99;j++) {
 p=M2C_FIELD((u8*)arg0+j*4,void**,0x50);
-if(p) { void *q=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(p,s32*,0xd8)); if(M2C_FIELD(q,u32*,0x90)==M2C_FIELD(entry,u32*,0x90)) { found=1; break; } }
+if(p) { q=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(p,s32*,0xd8)); if(M2C_FIELD(q,u32*,0x90)==M2C_FIELD(entry,u32*,0x90)) { found=1; break; } }
 }
 }
 if(found) M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)|=0x0ef08000;
@@ -32603,7 +32603,7 @@ block_17:
 #pragma pop
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
+#pragma global_optimizer on
 extern "C" void fn_801C4808(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF68;
@@ -32796,13 +32796,12 @@ extern "C" void fn_801C548C(Arg801C548C arg0) {
   struct Actor {void *p;} actorRef;
   struct Count { s32 *p; } count; s32 *countPtr;
   void **out;
-  u32 n,i;
+  u32 n,i; void *self;
   void *other;
   void *mgr;
-  mgr=lbl_8056FFBC;
+  self=(void *)arg0; mgr=lbl_8056FFBC;
   actorRef=*(struct Actor *)((u8 *)mgr+0x68);
   if(actorRef.p && M2C_FIELD(actorRef.p,s32 *,0x3B4)==1) {
-  void *self=(void *)arg0;
   s32 enabled=0;
   M2C_FIELD(mgr,s32 *,0xBB0)=0;
   countPtr=(s32 *)((u8 *)mgr+0xBB0); count=*(struct Count *)&countPtr;
@@ -33458,9 +33457,9 @@ s32 fn_803767F0(void*,void*);
 ReqB value;
 void **list2;
 u32 count2;
+void **list1;
 void *config;
 u32 count1;
-void **list1;
 f32 distance, chance;
 config=M2C_FIELD(arg0,void**,0x23C);
 chance=M2C_FIELD(config,f32*,0x34);
