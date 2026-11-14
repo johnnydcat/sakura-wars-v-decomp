@@ -1264,6 +1264,17 @@ void *obj=*slot;
 if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0);
 }
 }
+static inline s32 VariantIntAt801A(s32 id) {
+M2C_UNK fn_800A6B68(void *,s32,s32);
+M2C_UNK fn_8037D0E8(void *,M2C_UNK);
+Variant v;
+s32 value;
+void *obj;
+fn_800A6B68(&v,1,id);
+value=VariantToInt801A(&v);
+if((u8*)&v+4) { obj=v.obj; if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0); }
+return value;
+}
 #pragma pop
 
 
@@ -19004,15 +19015,13 @@ s32 fn_801C1074(void *,void *);
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 Variant a,b;
-s32 id;
-s32 x;
+s32 id,x;
 void *other;
 s32 checkPartner=arg3;
 s32 paired=arg1;
 void *actor=arg0;
 s32 index,y;
-void *left,*right,*stats,*obj,*result;
-const void *table;
+void *left,*right,*stats,*table,*obj,*result;
 s32 count,adjust;
 s16 value,rem,step;
 if(fn_801C128C(actor)) return 0;
@@ -19059,14 +19068,10 @@ table=(u8*)stats+0x998;
 if(!table) return 0;
 index=id*16;
 fn_800A6B68(&a,1,index+7);
-if(a.type==0) x=a.value.i;
-else if(a.type==1) x=(s32)a.value.f;
-else x=0;
+x=VariantToInt801A(&a);
 if((u8*)&a+4) { obj=a.obj; if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0); }
 fn_800A6B68(&b,1,index+8);
-if(b.type==0) y=b.value.i;
-else if(b.type==1) y=(s32)b.value.f;
-else y=0;
+y=VariantToInt801A(&b);
 if((u8*)&b+4) { obj=b.obj; if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0); }
 if(M2C_FIELD(table,s32*,4)*x+M2C_FIELD(table,s32*,8)*y<M2C_FIELD(table,s32*,0)) return 0;
 if(paired) {
@@ -32620,7 +32625,7 @@ extern "C" void fn_801C4808(void *arg0) {
     struct { s32 * value; } base;
     struct { u32 value; } count;
     struct { s32 value; } min;
-    struct { void *value; } self;
+    struct { s32 * value; } walk;
     struct { u32 value; } i;
     s32 offset;
     void *obj;
@@ -32637,7 +32642,7 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 v;
     s32 k;
 
-    struct { s32 * value; } walk;
+    struct { void *value; } self;
     self.value=arg0;
     for (k = 1; k < 8; k++) {
         ResetSlot_801C4808(k * 16 + 2);
