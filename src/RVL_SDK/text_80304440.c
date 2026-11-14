@@ -1,4 +1,4 @@
-/* Functions from 0x803117F0 to 0x80312380, split off text_80302D10.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x80304440 to 0x80304848, split off text_80303100.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 typedef void *GXDataPointer;
 extern GXDataPointer const __GXDataC;
@@ -400,10 +400,10 @@ void fn_802B9A60(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5);
 #pragma use_lmw_stmw off
 void fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
-s32 fn_802BAB90(s32 arg0);
-s32 fn_802BABE0(s32 arg0);
-void fn_802BB4A0(void);
-void fn_802BC580(s32 arg0);
+s32 VISetPreRetraceCallback(s32 arg0);
+s32 VISetPostRetraceCallback(s32 arg0);
+void VIWaitForRetrace(void);
+void VISetNextFrameBuffer(s32 arg0);
 void VISetBlack(s32 arg0);
 s32 VIGetRetraceCount(void);
 u32 VIGetCurrentLine(void);
@@ -416,11 +416,11 @@ s32 fn_802BCB70(void);
 #pragma auto_inline off
 void fn_802BCB80(s32 arg0);
 #pragma pop
-void fn_802BD4A0(u8 arg0);
-void fn_802BD540(u8 arg0);
-void fn_802BD580(void);
-void fn_802BD5E0(void);
-void fn_802BD650(void);
+void __VISetYUVSEL(u8 arg0);
+void __VISetFilter4EURGB60(u8 arg0);
+void __VISetCGMS(void);
+void __VISetWSS(void);
+void __VISetClosedCaption(void);
 void fn_802BE5A0(void);
 void fn_802BE5B0(void);
 void fn_802BE5D0(void);
@@ -625,9 +625,9 @@ void fn_80303910(DSPTask *task);
 
 void __DVDFSInit(void);
 
-s32 fn_803039D0(const char *pathPtr);
+s32 DVDConvertPathToEntrynum(const char *pathPtr);
 
-s32 fn_80303CE0(s32 arg0, void *arg1);
+s32 DVDFastOpen(s32 arg0, void *arg1);
 
 static inline u32 myStrncpy(char *dest, char *src, u32 maxlen) {
  u32 i = maxlen;
@@ -635,72 +635,203 @@ static inline u32 myStrncpy(char *dest, char *src, u32 maxlen) {
  return maxlen - i;
 }
 #pragma dont_inline on
-u32 fn_80304040(s32 entry, char *path, u32 maxlen);
+u32 entryToPath(s32 entry, char *path, u32 maxlen);
 #pragma dont_inline off
 
 #pragma dont_inline off
 #pragma inline_depth(3)
-s32 fn_80303D50(const char *path,void *fileInfo);
-s32 fn_80304010(void);
+s32 DVDOpen(const char *path,void *fileInfo);
+s32 DVDClose(void);
 #pragma global_optimizer reset
 #pragma scheduling reset
 
-s32 fn_80304210(void *fileInfo, void *addr, s32 length, s32 offset, void *callback, s32 prio);
+s32 DVDReadAsyncPrio(void *fileInfo, void *addr, s32 length, s32 offset, void *callback, s32 prio);
 
-void fn_803042E0(s32 arg0, void *arg1);
+void cbForReadAsync(s32 arg0, void *arg1);
 
-s32 fn_80304300(void *fileInfo, void *addr, s32 length, s32 offset, s32 prio);
+s32 DVDReadPrio(void *fileInfo, void *addr, s32 length, s32 offset, s32 prio);
 
-void fn_80304430(void);
+void cbForReadSync(void);
 
-s32 fn_80304440(void *arg0);
+s32 fn_80304440(void *arg0) {
+    s32 size;
 
-void fn_803044A0(s32 arg0, s32 arg1, s32 arg2);
+    switch (M2C_FIELD(arg0, s32 *, 0xC)) {
+    case -1:
+    case 0:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 10:
+    case 11:
+    case 12:
+        size = M2C_FIELD(arg0, s32 *, 0x20);
+        break;
+    case 2:
+        size = 0;
+        break;
+    case 1:
+        size = M2C_FIELD(arg0, s32 *, 0x20);
+        break;
+    }
+    return size;
+}
 
-void fn_80304560(void);
+void fn_803044A0(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 OSGetTick(void);
+    extern volatile u32 lbl_805704A0;
+    extern u8 __ErrorInfo[];
+    s32 offset;
+    s32 tick;
+    u8 *info;
+    s32 level;
+
+    level = OSDisableInterrupts();
+    if (lbl_805704A0 >= 5) {
+        lbl_805704A0 = 0;
+    }
+    info = __ErrorInfo;
+    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x1C) = arg0;
+    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x20) = arg1;
+    M2C_FIELD(info + lbl_805704A0 * 0x14, s32 *, 0x24) = arg2;
+    tick = OSGetTick();
+    offset = lbl_805704A0 * 0x14;
+    lbl_805704A0 = lbl_805704A0 + 1;
+    M2C_FIELD(info + offset, s32 *, 0x2C) = tick;
+    OSRestoreInterrupts(level);
+}
+
+void fn_80304560(void) {
+
+}
 
 #pragma dont_inline on
 #pragma push
 #pragma opt_propagation off
-void DVDInit(void);
+void DVDInit(void) {
+    void __DVDClearWaitingQueue(void);
+    s32 DVDLowInit(void);
+    s32 DVDLowUnmaskStatusInterrupts(void);
+    s32 DVDLowMaskCoverInterrupt(void);
+    s32 ESP_InitLib(void);
+    s32 ESP_CloseLib(void);
+    s32 ESP_DiGetTicketView(void *, void *);
+    s32 ESP_DiGetTmd(void *, u32 *);
+    s32 DVDSetAutoFatalMessaging(s32);
+    void *memcpy(void *, const void *, u32);
+    M2C_UNK memset(void *, s32, s32);
+    s32 result;
+    u32 magic;
+    u8 *disc;
+    M2C_UNK OSRegisterVersion(s32);
+    M2C_UNK OSInitThreadQueue(M2C_UNK *);
+    if (DVDInitialized_805704E0 != 0) return;
+    OSRegisterVersion(__DVDVersion);
+    DVDInitialized_805704E0 = 1;
+    DVDLowInit();
+    if (__OSInIPL == 0 && *(u8 *)0x80003187 == 0x80) {
+        result = ESP_InitLib();
+        if (result == 0) result = ESP_DiGetTicketView(0, __DVDTicketViewBuffer_804E1200);
+        if (result == 0) result = ESP_DiGetTmd(0, &__DVDNumTmdBytes_80570500);
+        if (result == 0) ESP_DiGetTmd(__DVDTmdBuffer_804E1300, &__DVDNumTmdBytes_80570500);
+        ESP_CloseLib();
+    }
+    __DVDFSInit();
+    __DVDClearWaitingQueue();
+    MotorState_80570510 = 0;
+    bootInfo_80570528 = (void *)0x80000000;
+    IDShouldBe_8057052C = 0x80000000;
+    OSInitThreadQueue(&__DVDThreadQueue);
+    DVDLowUnmaskStatusInterrupts();
+    DVDLowMaskCoverInterrupt();
+    magic = M2C_FIELD(bootInfo_80570528, u32 *, 0x20);
+    if (magic != 0xE5207C22 && magic != 0x0D15EA5E) FirstTimeInBootrom_805704C0 = 1;
+    memset(__ErrorInfo, 0, 0x80);
+    disc = (u8 *)0x80000000;
+    memcpy(__ErrorInfo, disc, 4);
+    __ErrorInfo[4] = disc[6];
+    __ErrorInfo[5] = disc[7];
+    __DVDLayoutFormat = 0;
+    DVDSetAutoFatalMessaging(1);
+}
 #pragma pop
 
 #pragma opt_common_subs off
-void fn_803046D0(void);
+void fn_803046D0(void) {
+M2C_UNK OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 OSGetTick(void);
+void OSPanic(const char *, int, const char *, ...);
+
+s32 fn_8030C880(s32);
+void cbForStateReadingFST();
+s32 DVDLowRead(void *, u32, u32, void (*)(void));
+extern u32 lbl_804E5D00[];
+extern u32 lbl_80570534;
+extern char lbl_80420378[];
+extern char lbl_8056F764[6];
+extern volatile u32 lbl_805704A0;
+u32 position, size;
+s32 offset, tick;
+u8 *info;
+s32 level;
+lbl_80570534=(u32)fn_803046D0;
+if(M2C_FIELD(bootInfo_80570528,u32*,0x3C)<lbl_804E5D00[2])
+OSPanic(lbl_8056F764,0x442,lbl_80420378);
+fn_8030C880(0);
+size=((lbl_804E5D00[2] << (~*(volatile s32 *)&__DVDLayoutFormat & 2))+31)&~31;
+position=lbl_804E5D00[1]>>*(volatile s32 *)&__DVDLayoutFormat;
+level=OSDisableInterrupts();
+if(lbl_805704A0>=5) lbl_805704A0=0;
+info=__ErrorInfo;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x1C)=1;
+M2C_FIELD(info+lbl_805704A0*0x14,u32*,0x20)=position;
+M2C_FIELD(info+lbl_805704A0*0x14,u32*,0x24)=size;
+tick=OSGetTick();
+offset=lbl_805704A0*0x14;
+lbl_805704A0=lbl_805704A0+1;
+M2C_FIELD(info+offset,s32*,0x2C)=tick;
+OSRestoreInterrupts(level);
+DVDLowRead(M2C_FIELD(bootInfo_80570528,void**,0x38),((lbl_804E5D00[2] << (~*(volatile s32 *)&__DVDLayoutFormat & 2))+31)&~31,lbl_804E5D00[1]>>*(volatile s32 *)&__DVDLayoutFormat,cbForStateReadingFST);
+}
 #pragma opt_common_subs reset
-void fn_80304850(u32 arg0);
+void cbForStateReadingFST(u32 arg0);
 
 #pragma dont_inline reset
-void fn_803049E0(void);
+void FatalAlarmHandler(void);
 
-void fn_803049F0(u32 arg0);
+void cbForStateError(u32 arg0);
 
-void fn_80304B00(void);
+void cbForStoreErrorCode1(void);
 
-void fn_80304B20(void);
+void cbForStoreErrorCode2(void);
 
-s32 fn_80304B60(u32 arg0);
+s32 CategorizeError(u32 arg0);
 
-void fn_80304C60(void);
+void cbForStoreErrorCode3(void);
 
 #pragma push
 #pragma global_optimizer on
-void fn_80304D30();
+void cbForStateGettingError();
 #pragma pop
 
-void fn_80305240(u32 arg0);
+void cbForUnrecoveredError(u32 arg0);
 
-void fn_80305420(u32 intType);
+void cbForUnrecoveredErrorRetry(u32 intType);
 
-void fn_80305500(u32 arg0);
+void cbForStateGoToRetry(u32 arg0);
 
 #pragma global_optimizer off
-void fn_80305740(void);
+void stateCheckID(void);
 #pragma global_optimizer reset
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void fn_80305A80(u32 arg0);
+void cbForStateReadingTOC(u32 arg0);
 #pragma dont_inline on
 #pragma pop
 
@@ -708,21 +839,21 @@ void fn_80305A80(u32 arg0);
 #pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-void fn_80305C20(u32 arg0);
+void cbForStateReadingPartitionInfo(u32 arg0);
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
-void fn_803060A0(u32 arg0);
+void cbForStateOpenPartition(u32 arg0);
 
-void fn_80306230(u32 intType);
+void cbForStateOpenPartition2(u32 intType);
 
-void fn_803063A0(u32 arg0);
+void cbForStateCheckID1(u32 arg0);
 
 void fn_80306570(u32 arg0);
 
 #pragma push
 #pragma opt_propagation off
-void fn_80306710(void);
+void stateCoverClosed(void);
 #pragma opt_propagation reset
 #pragma pop
 
@@ -730,7 +861,7 @@ void fn_80306710(void);
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma scheduling 7400
-void fn_803067E0(void);
+void ResetAlarmHandler(void);
 #pragma pop
 
 #pragma scheduling reset
@@ -749,28 +880,28 @@ void fn_80306A30(u32 arg0);
 #pragma scheduling 750
 #pragma scheduling 750
 
-void fn_80306B20(void);
+void stateDownRotation(void);
 
 #pragma push
 #pragma opt_lifetimes off
-void fn_80306BF0(u32 arg0);
+void cbForStateDownRotation(u32 arg0);
 #pragma pop
 
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-void fn_80306E30(void);
+void stateCoverClosed_CMD(void);
 #pragma opt_lifetimes reset
 void fn_803044A0(s32 arg0, s32 arg1, s32 arg2);
 #pragma pop
-void fn_80306FB0(u32 intType);
+void cbForStateCoverClosed(u32 intType);
 
 #pragma opt_propagation off
 #pragma opt_common_subs off
-void fn_80307090(void);
+void cbForPrepareCoverRegister(void);
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
-void fn_80307220(void);
+void CoverAlarmHandler(void);
 
 #pragma global_optimizer off
 void fn_80307250(void);
@@ -779,7 +910,7 @@ void fn_80307250(void);
 void fn_80307B20();
 #pragma push
 #pragma opt_branch off
-void fn_80307570(void *arg0);
+void stateBusy(void *arg0);
 #pragma pop
 
 extern u32 lbl_8056F76C;
@@ -832,24 +963,24 @@ s32 fn_80308CE0(void);
 
 void fn_80308E20(void);
 
-void fn_80308E30(s32 arg0);
+void __BS2DVDLowCallback(s32 arg0);
 
 #pragma push
 #pragma opt_propagation off
 s32 __DVDGetCoverStatus(void);
 #pragma opt_propagation reset
 #pragma pop
-void fn_80308F10(void (*arg0)(s32, void *));
+void __DVDPrepareResetAsync(void (*arg0)(s32, void *));
 
-void fn_80309030(void);
+void Callback(void);
 
 void __DVDPrepareReset(void);
 
-s32 fn_80309180(void *arg0);
+s32 __DVDTestAlarm(void *arg0);
 
-s32 fn_803091A0(void);
+s32 __DVDStopMotorAsync(void);
 
-void fn_803091B0(void);
+void __DVDRestartMotor(void);
 
 void __DVDClearWaitingQueue(void);
 
@@ -920,37 +1051,37 @@ void lowCallback(s32 arg0);
 s32 __DVDCheckDevice(void);
 #pragma global_optimizer reset
 
-s32 fn_8030A350(s32 arg0, void *arg1);
+s32 doTransactionCallback(s32 arg0, void *arg1);
 
-s32 fn_8030A410(s32 arg0, void *arg1);
+s32 doPrepareCoverRegisterCallback(s32 arg0, void *arg1);
 
-s32 fn_8030A4D0(void);
+s32 DVDLowFinalize(void);
 
 #pragma optimization_level 3
 s32 DVDLowInit(void);
 #pragma optimization_level reset
 #pragma global_optimizer off
-s32 fn_8030A790(void *arg0, void (*arg1)(u32));
+s32 DVDLowReadDiskID(void *arg0, void (*arg1)(u32));
 
 #pragma global_optimizer off
 #pragma push
 #pragma opt_propagation off
-s32 fn_8030A920(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5);
+s32 DVDLowOpenPartition(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5);
 #pragma pop
 #pragma push
 #pragma opt_propagation off
-s32 fn_8030AB90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+s32 DVDLowOpenPartitionWithTmdAndTicketView(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 #pragma pop
-s32 fn_8030AE00(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 DVDLowGetNoDiscBufferSizes(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8030B010(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8);
+s32 DVDLowGetNoDiscOpenPartitionParams(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8);
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
 
 #pragma push
 #pragma opt_propagation off
-s32 fn_8030B2B0(s32 arg0);
+s32 DVDLowClosePartition(s32 arg0);
 #pragma pop
 
 #pragma global_optimizer off
@@ -958,11 +1089,11 @@ s32 DVDLowUnencryptedRead(void *arg0, u32 arg1, u32 arg2, void (*arg3)(u32));
 #pragma global_optimizer reset
 #pragma push
 #pragma global_optimizer off
-s32 fn_8030B5C0(s32 arg0, s32 arg1, void *arg2);
+s32 DVDLowStopMotor(s32 arg0, s32 arg1, void *arg2);
 #pragma pop
 #pragma push
 #pragma global_optimizer off
-s32 fn_8030B760(s32 arg0, s32 arg1);
+s32 DVDLowInquiry(s32 arg0, s32 arg1);
 #pragma pop
 
 #pragma push
@@ -981,14 +1112,14 @@ s32 __EXIProbe(s32 chan);
 s32 EXISelect(s32 chan, s32 dev, s32 freq);
 #pragma pop
 
-s32 fn_8030BA40(s32 arg0);
+s32 DVDLowSetSpinupFlag(s32 arg0);
 
 #pragma opt_propagation off
-s32 fn_8030BA50(Arg8030BA50 arg0);
+s32 DVDLowReset(Arg8030BA50 arg0);
 #pragma opt_propagation reset
 #pragma push
 #pragma global_optimizer off
-s32 fn_8030BBD0(u32 arg0, u32 arg1, void (*arg2)(u32));
+s32 DVDLowAudioBufferConfig(u32 arg0, u32 arg1, void (*arg2)(u32));
 #pragma pop
 
 #pragma push
@@ -997,29 +1128,29 @@ s32 DVDLowReportKey(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
 #pragma pop
 
 #pragma opt_propagation off
-s32 fn_8030BF10(s32 arg0,void *arg1);
+s32 DVDLowSetMaximumRotation(s32 arg0,void *arg1);
 #pragma opt_propagation reset
 #pragma global_optimizer off
-s32 fn_8030C0A0(void *arg0,u32 arg1,u32 arg2,void (*arg3)(void));
+s32 DVDLowRead(void *arg0,u32 arg1,u32 arg2,void (*arg3)(void));
 #pragma global_optimizer reset
 
 #pragma push
 #pragma opt_propagation off
-s32 fn_8030C250(s32 arg0,s32 arg1);
+s32 DVDLowSeek(s32 arg0,s32 arg1);
 #pragma pop
 
-s32 fn_8030C3D0(void);
+s32 DVDLowGetCoverRegister(void);
 
 M2C_UNK * fn_8030C3E0(void);
 
-M2C_UNK * fn_8030C3F0(void);
+M2C_UNK * DVDLowGetStatusRegister(void);
 
 #pragma opt_propagation off
-s32 fn_8030C400(void (*arg0)(void));
+s32 DVDLowPrepareCoverRegister(void (*arg0)(void));
 #pragma opt_propagation reset
 
 #pragma opt_propagation off
-s32 fn_8030C570(void *arg0);
+s32 DVDLowPrepareStatusRegister(void *arg0);
 #pragma opt_propagation reset
 
 M2C_UNK * DVDLowGetImmBufferReg(void);
@@ -1206,463 +1337,42 @@ void __GXInitGX(void);
 
 #pragma push
 #pragma opt_propagation off
-void fn_803117F0(s32 interrupt, void *context) {
-M2C_UNK OSClearContext(void *);
-M2C_UNK OSSetCurrentContext(void *);
-M2C_UNK fn_803540A0(u32);
-M2C_UNK fn_80354340(u32);
-extern GXDataPointer __GXData;
-extern void *__cpReg;
-extern u32 lbl_805705FC;
-extern u32 lbl_805705F8;
-extern u32 lbl_805705EC;
-extern s32 lbl_805705F4;
-void *gx=__GXData;
-u32 value;
-void *cp=__cpReg;
-M2C_FIELD(gx,u32 *,0xC)=M2C_FIELD(cp,u16 *,0);
-if(((M2C_FIELD(gx,u32 *,8)>>3)&1) && ((M2C_FIELD(gx,u32 *,0xC)>>1)&1)) {
-fn_803540A0(lbl_805705FC);
-lbl_805705F8=0;
-value=M2C_FIELD(__GXData,u32 *,0x10)|3;
-M2C_FIELD(__GXData,u32 *,0x10)=value;
-M2C_FIELD(__cpReg,u16 *,4)=value;
-value=(M2C_FIELD(gx,u32 *,8)|4)&~8;
-M2C_FIELD(gx,u32 *,8)=value;
-M2C_FIELD(__cpReg,u16 *,2)=value;
-}
-if(((M2C_FIELD(gx,u32 *,8)>>2)&1) && (M2C_FIELD(gx,u32 *,0xC)&1)) {
-void *data=__GXData;
-lbl_805705EC++;
-value=M2C_FIELD(gx,u32 *,8)&~4;
-value |= 8;
-M2C_FIELD(gx,u32 *,8)=value;
-M2C_FIELD(__cpReg,u16 *,2)=value;
-value=(M2C_FIELD(data,u32 *,0x10)|1)&~2;
-M2C_FIELD(data,u32 *,0x10)=value;
-M2C_FIELD(__cpReg,u16 *,4)=value;
-lbl_805705F8=1;
-fn_80354340(lbl_805705FC);
-}
-if(((M2C_FIELD(gx,u32 *,8)>>5)&1) && ((M2C_FIELD(gx,u32 *,0xC)>>4)&1)) {
-u8 localContext[0x2C8];
-value=M2C_FIELD(gx,u32 *,8)&~0x20;
-M2C_FIELD(gx,u32 *,8)=value;
-M2C_FIELD(__cpReg,u16 *,2)=value;
-if(lbl_805705F4 != 0) {
-OSClearContext(localContext);
-OSSetCurrentContext(localContext);
-((void (*)(void))lbl_805705F4)();
-OSClearContext(localContext);
-OSSetCurrentContext(context);
-}
-}
-}
+void GXCPInterruptHandler(s32 interrupt, void *context);
 #pragma pop
 
 #pragma global_optimizer off
-void GXInitFifoBase(void *fifo, void *base, u32 size)
-{
-    s32 OSDisableInterrupts(void);
-    s32 OSRestoreInterrupts(s32);
-    s32 enabled;
-    s32 rdwt = 0;
-
-    M2C_FIELD(fifo, void **, 0x0) = base;
-    M2C_FIELD(fifo, u8 **, 0x4) = (u8 *)base + size - 4;
-    M2C_FIELD(fifo, u32 *, 0x8) = size;
-    M2C_FIELD(fifo, s32 *, 0x1C) = rdwt;
-    M2C_FIELD(fifo, u32 *, 0xC) = size - 0x4000;
-    M2C_FIELD(fifo, u32 *, 0x10) = (size >> 1) & ~0x1F;
-    enabled = OSDisableInterrupts();
-    M2C_FIELD(fifo, void **, 0x14) = base;
-    M2C_FIELD(fifo, void **, 0x18) = base;
-    M2C_FIELD(fifo, s32 *, 0x1C) = rdwt;
-    if (rdwt < 0) {
-        M2C_FIELD(fifo, s32 *, 0x1C) = M2C_FIELD(fifo, s32 *, 0x8);
-    }
-    OSRestoreInterrupts(enabled);
-}
+void GXInitFifoBase(void *fifo, void *base, u32 size);
 
 #pragma opt_propagation off
-s32 fn_803119E0(void) {
-    M2C_UNK OSReport(const void *, ...);
-    extern u8 lbl_804E6A84[];
-    extern u8 lbl_804E6A60[];
-    extern u8 lbl_805705E8;
-    extern u8 lbl_805705E9;
-    extern u8 lbl_804222A0[];
-    extern u8 lbl_804222B8[];
-    s32 overlap;
-    u32 aEnd;
-    s32 d1;
-    u32 bStart;
-    u32 bEnd;
-    u32 aStart;
-    u32 same;
-    
-
-    same = 0;
-    if (lbl_805705E8 == 0 || (u32)lbl_805705E9 == 0) {
-        return 0;
-    }
-    aStart = *(u32 *)(bStart = (u32)lbl_804E6A60);
-    bStart = M2C_FIELD(lbl_804E6A84, u32 *, 0);
-    if (bStart == aStart) {
-        same = 1;
-    }
-    aEnd = *(u32 *)((bEnd = (u32)lbl_804E6A60) + 4);
-    bEnd = M2C_FIELD(lbl_804E6A84, u32 *, 4);
-    if (bEnd == aEnd) {
-        same += 1;
-    }
-    if (same == 2) {
-        return 1;
-    }
-    d1 = bEnd - aStart;
-    aStart = aEnd - bStart;
-    overlap = 0;
-    if ((d1 > 0 && (s32)aStart > 0) || (d1 < 0 && (s32)aStart < 0)) {
-        overlap = 1;
-    }
-    if (overlap) {
-        OSReport(lbl_804222A0);
-        OSReport(lbl_804222B8, M2C_FIELD(lbl_804E6A60, u32 *, 0), M2C_FIELD(lbl_804E6A60, u32 *, 4));
-    }
-    return 0;
-}
+s32 CPGPLinkCheck(void);
 #pragma opt_propagation reset
 #pragma global_optimizer off
 #pragma global_optimizer on
-void GXSetCPUFifo(void *arg0) {
-    typedef struct { u32 w[8]; u8 wrap, bind_cpu, bind_gp, pad; } FifoCopy;
-    extern u8 lbl_804E6A84[];
-    extern u8 lbl_805705E8,lbl_80570600;
-    extern void *__piReg;
-    s32 OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(s32);
-    s32 fn_803119E0(void);
-    extern GXDataPointer __GXData;
-    FifoCopy *fifo = arg0;
-    s32 enabled=OSDisableInterrupts();
-    void *gx;
-    u32 reg;
-    u32 write;
-    if(!fifo) {
-        lbl_805705E8=0;
-        lbl_80570600=0;
-        ((FifoCopy*)lbl_804E6A84)->bind_gp=0;
-        ((FifoCopy*)lbl_804E6A84)->bind_cpu=0;
-        OSRestoreInterrupts(enabled);
-        return;
-    }
-    ((u32*)lbl_804E6A84)[8]=((u32*)fifo)[8];
-    { u32 h,g,f,e,d,c,b,a; a=fifo->w[0]; b=fifo->w[1]; c=fifo->w[2]; d=fifo->w[3]; e=fifo->w[4]; f=fifo->w[5]; g=fifo->w[6]; h=fifo->w[7];
-((u32*)lbl_804E6A84)[7]=h; ((u32*)lbl_804E6A84)[1]=b; ((u32*)lbl_804E6A84)[2]=c; ((u32*)lbl_804E6A84)[3]=d; ((u32*)lbl_804E6A84)[4]=e; ((u32*)lbl_804E6A84)[5]=f; ((u32*)lbl_804E6A84)[6]=g; ((u32*)lbl_804E6A84)[0]=a; }
-    lbl_805705E8=1;
-    ((FifoCopy*)lbl_804E6A84)->bind_cpu=1;
-    if((u8)fn_803119E0()) {
-        lbl_80570600=1;
-        ((FifoCopy*)lbl_804E6A84)->bind_gp=1;
-        gx=__GXData;
-        M2C_FIELD(__piReg,volatile u32*,0xC)=((FifoCopy*)lbl_804E6A84)->w[0]&0x3FFFFFFF;
-        M2C_FIELD(__piReg,volatile u32*,0x10)=((FifoCopy*)lbl_804E6A84)->w[1]&0x3FFFFFFF;
-        write = ((FifoCopy*)lbl_804E6A84)->w[6];
-        M2C_FIELD(__piReg,volatile u32*,0x14)=__rlwimi(0,write,0,3,26);
-        reg=M2C_FIELD(gx,u32*,0x10)|3;
-        M2C_FIELD(gx,u32*,0x10)=reg;
-        M2C_FIELD(__cpReg,volatile u16*,4)=reg;
-        reg=(M2C_FIELD(gx,u32*,8)|4)&~8;
-        M2C_FIELD(gx,u32*,8)=reg;
-        M2C_FIELD(__cpReg,volatile u16*,2)=reg;
-        reg=M2C_FIELD(gx,u32*,8)|0x10;
-        M2C_FIELD(gx,u32*,8)=reg;
-        M2C_FIELD(__cpReg,volatile u16*,2)=reg;
-    } else {
-        ((FifoCopy*)lbl_804E6A84)->bind_gp=0;
-        if(lbl_80570600) {
-            gx=__GXData;
-            reg=M2C_FIELD(gx,u32*,8)&~0x10;
-            M2C_FIELD(gx,u32*,8)=reg;
-            M2C_FIELD(__cpReg,volatile u16*,2)=reg;
-            lbl_80570600=0;
-        }
-        gx=__GXData;
-        reg=M2C_FIELD(gx,u32*,8)&~12;
-        M2C_FIELD(gx,u32*,8)=reg;
-        M2C_FIELD(__cpReg,volatile u16*,2)=reg;
-        M2C_FIELD(__piReg,volatile u32*,0xC)=((FifoCopy*)lbl_804E6A84)->w[0]&0x3FFFFFFF;
-        M2C_FIELD(__piReg,volatile u32*,0x10)=((FifoCopy*)lbl_804E6A84)->w[1]&0x3FFFFFFF;
-        write = ((FifoCopy*)lbl_804E6A84)->w[6];
-        M2C_FIELD(__piReg,volatile u32*,0x14)=__rlwimi(0,write,0,3,26);
-    }
-    PPCSync();
-    OSRestoreInterrupts(enabled);
-}
+void GXSetCPUFifo(void *arg0);
 #pragma global_optimizer reset
 
 #pragma push
 #pragma opt_pointer_analysis off
 #pragma opt_common_subs off
-void GXSetGPFifo(void *arg0) {
- s32 OSDisableInterrupts(void);
- M2C_UNK OSRestoreInterrupts(s32);
- s32 fn_803119E0(void);
-   struct {GXFifoInfo *p;} fifo;
-  extern GXDataPointer __GXData;
-  void *gx;
- s32 enabled=OSDisableInterrupts();
- unsigned long reg;
- void *data;
- u16 *cp;
- u32 count,end,write,read,low,high,size,base;
- struct {u32 value;} flags;
- gx=__GXData;
-
-
- reg=M2C_FIELD(gx,u32*,8)&~1;
- M2C_FIELD(gx,u32*,8)=reg;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- reg=M2C_FIELD(gx,u32*,8)&~12;
- M2C_FIELD(gx,u32*,8)=reg;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- if(!arg0) {
- lbl_805705E9=0; lbl_80570600=0;
- reg=M2C_FIELD(gx,u32*,8)&~16;
- M2C_FIELD(gx,u32*,8)=reg;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- lbl_804E6A60[0x21]=0; lbl_804E6A60[0x22]=0;
- OSRestoreInterrupts(enabled); return;
- }
- fifo.p=(GXFifoInfo*)lbl_804E6A60;
- flags.value=((GXFifoInfo*)arg0)->flags;
- fifo.p->flags=flags.value;
- end=((GXFifoInfo*)arg0)->end;
- size=((GXFifoInfo*)arg0)->size;
- high=((GXFifoInfo*)arg0)->high;
- low=((GXFifoInfo*)arg0)->low;
- read=((GXFifoInfo*)arg0)->read;
- write=((GXFifoInfo*)arg0)->write;
- count=((GXFifoInfo*)arg0)->count;
- base=((GXFifoInfo*)arg0)->base;
- fifo.p->end=end;
- cp=__cpReg;
- fifo.p->size=size;
- fifo.p->high=high;
- fifo.p->low=low;
- fifo.p->read=read;
- fifo.p->write=write;
- fifo.p->count=count;
- lbl_805705E9=1; lbl_804E6A60[0x22]=1;
- fifo.p->base=base;
- M2C_FIELD(cp,volatile u16*,0x20)=base;
- cp=__cpReg;
- M2C_FIELD(cp,volatile u16*,0x24)=((GXFifoInfo*)lbl_804E6A60)->end;
- cp=__cpReg;
- M2C_FIELD(cp,volatile u16*,0x30)=((GXFifoInfo*)lbl_804E6A60)->count;
- cp=__cpReg;
- M2C_FIELD(cp,volatile u16*,0x34)=((GXFifoInfo*)lbl_804E6A60)->write;
- cp=__cpReg;
- M2C_FIELD(cp,volatile u16*,0x38)=((GXFifoInfo*)lbl_804E6A60)->read;
- cp=__cpReg;
- M2C_FIELD(cp,volatile u16*,0x28)=((GXFifoInfo*)lbl_804E6A60)->high;
- cp=__cpReg;
- M2C_FIELD(cp,volatile u16*,0x2C)=((GXFifoInfo*)lbl_804E6A60)->low;
- M2C_FIELD(__cpReg,volatile u16*,0x22)=(((GXFifoInfo*)lbl_804E6A60)->base>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x26)=(((GXFifoInfo*)lbl_804E6A60)->end>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x32)=(s32)((GXFifoInfo*)lbl_804E6A60)->count>>16;
- M2C_FIELD(__cpReg,volatile u16*,0x36)=(((GXFifoInfo*)lbl_804E6A60)->write>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x3A)=(((GXFifoInfo*)lbl_804E6A60)->read>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x2A)=((GXFifoInfo*)lbl_804E6A60)->high>>16;
- M2C_FIELD(__cpReg,volatile u16*,0x2E)=((GXFifoInfo*)lbl_804E6A60)->low>>16;
- PPCSync();
- if((u8)fn_803119E0()) {
- lbl_80570600=1; lbl_804E6A60[0x21]=1;
- reg=(M2C_FIELD(gx,u32*,8)|4)&~8;
- M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- reg=M2C_FIELD(gx,u32*,8)|16;
- M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- }else {
- lbl_80570600=0; lbl_804E6A60[0x21]=0;
- reg=M2C_FIELD(gx,u32*,8)&~12;
- M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- reg=M2C_FIELD(gx,u32*,8)&~16;
- M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- }
- reg=M2C_FIELD(gx,u32*,8);
- cp=__cpReg;
- data=__GXData;
- reg&=~2; reg&=~32;
- M2C_FIELD(cp,volatile u16*,2)=reg;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- reg=M2C_FIELD(data,u32*,16)|3;
- M2C_FIELD(data,u32*,16)=reg;
- M2C_FIELD(__cpReg,volatile u16*,4)=reg;
- reg=M2C_FIELD(gx,u32*,8)|1;
- M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- OSRestoreInterrupts(enabled);
-}
+void GXSetGPFifo(void *arg0);
 #pragma pop
-s32 fn_80311F50(void) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-         extern void *__piReg;
-     extern u8 lbl_804E6A84[];
-    extern u8 lbl_804E6A60[];
-    extern u8 lbl_805705E8;
-    extern u8 lbl_805705E9;
-    extern u8 lbl_80570600;
-    M2C_UNK level;
-    u8 enabled;
-    u32 pi;
-    s32 diff;
-    u32 v;
-    u8 *cp;
-
-    level = OSDisableInterrupts();
-    enabled = lbl_805705E8;
-    if (enabled != 0) {
-        pi = M2C_FIELD(__piReg, u32 *, 0x14);
-        M2C_FIELD(lbl_804E6A84, u32 *, 0x18) = (pi & 0x1FFFFFE0) + 0x80000000;
-        M2C_FIELD(lbl_804E6A84, u8 *, 0x20) = (pi >> 29) & 1;
-    }
-    if (lbl_805705E9 != 0) {
-        cp = __cpReg;
-        v = (M2C_FIELD(cp, u16 *, 0x3A) << 16) | M2C_FIELD(cp, u16 *, 0x38);
-        M2C_FIELD(lbl_804E6A60, u32 *, 0x14) = v + 0x80000000;
-        v = (M2C_FIELD(cp, u16 *, 0x32) << 16) | M2C_FIELD(cp, u16 *, 0x30);
-        M2C_FIELD(lbl_804E6A60, u32 *, 0x1C) = v;
-    }
-    if (lbl_80570600 != 0) {
-        M2C_FIELD(lbl_804E6A84, u32 *, 0x14) = M2C_FIELD(lbl_804E6A60, u32 *, 0x14);
-        M2C_FIELD(lbl_804E6A84, u32 *, 0x1C) = M2C_FIELD(lbl_804E6A60, u32 *, 0x1C);
-        M2C_FIELD(lbl_804E6A60, u32 *, 0x18) = M2C_FIELD(lbl_804E6A84, u32 *, 0x18);
-        M2C_FIELD(lbl_804E6A60, u8 *, 0x20) = M2C_FIELD(lbl_804E6A84, u8 *, 0x20);
-    } else if (enabled != 0) {
-        diff = M2C_FIELD(lbl_804E6A84, u32 *, 0x18) - M2C_FIELD(lbl_804E6A84, u32 *, 0x14);
-        M2C_FIELD(lbl_804E6A84, u32 *, 0x1C) = diff;
-        if (diff < 0) {
-            M2C_FIELD(lbl_804E6A84, u32 *, 0x1C) = diff + M2C_FIELD(lbl_804E6A84, u32 *, 0x8);
-        }
-    }
-    OSRestoreInterrupts(level);
-}
+s32 __GXSaveFifo(void);
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
-u8 fn_80312050(void) {
-    extern u8 lbl_805705E9;
-    return lbl_805705E9;
-}
+u8 __GXIsGPFifoReady(void);
 
-s32 fn_80312060(void *arg0) {
-    typedef struct Info {
-        u32 words[9];
-    } Info;
-    M2C_UNK fn_80311F50();
-    extern u8 lbl_804E6A84[];
-    extern u8 lbl_805705E8;
+s32 fn_80312060(void *arg0);
 
-    if (lbl_805705E8 == 0) {
-        return 0;
-    }
-    fn_80311F50();
-    *(Info *) arg0 = *(Info *) lbl_804E6A84;
-    return 1;
-}
+s32 fn_803120F0(void *arg0);
 
-s32 fn_803120F0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
-}
+u8 fn_80312100(void *arg0);
 
-u8 fn_80312100(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x20);
-}
+s32 fn_80312110(s32 arg0);
 
-s32 fn_80312110(s32 arg0) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    extern s32 lbl_805705F4;
-    M2C_UNK level;
-    s32 old;
+void __GXFifoInit(void);
 
-    old = lbl_805705F4;
-    level = OSDisableInterrupts();
-    lbl_805705F4 = arg0;
-    OSRestoreInterrupts(level);
-    return old;
-}
-
-void __GXFifoInit(void) {
-    M2C_UNK __OSSetInterruptHandler(M2C_UNK, void *);
-    M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
-    M2C_UNK memset(void *, s32, s32);
-    u32 fn_80353450();
-    void fn_803117F0();
-    extern u32 lbl_805705FC;
-    extern u32 lbl_805705F8;
-    extern u8 lbl_804E6A84[];
-    extern u8 lbl_804E6A60[];
-    extern u8 lbl_805705E8;
-    extern u8 lbl_805705E9;
-
-    __OSSetInterruptHandler(0x11, fn_803117F0);
-    __OSUnmaskInterrupts(0x4000);
-    lbl_805705FC = fn_80353450();
-    lbl_805705F8 = 0;
-    memset(lbl_804E6A84, 0, 0x24);
-    memset(lbl_804E6A60, 0, 0x24);
-    lbl_805705E8 = 0;
-    lbl_805705E9 = 0;
-}
-
-void fn_803121E0(void) {
- M2C_UNK OSDisableInterrupts(void);
- M2C_UNK OSRestoreInterrupts(M2C_UNK);
- extern GXDataPointer __GXData;
- extern void *__piReg;
- s32 enabled;
- void *gx;
- void *data;
- u32 pi = 0;
- if (lbl_805705E9) {
- enabled=OSDisableInterrupts();
- gx=__GXData;
- M2C_FIELD(gx,u32*,8)&=~1;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- M2C_FIELD(gx,u32*,8)&=~12;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- M2C_FIELD(lbl_804E6A60,u32*,0x14)=M2C_FIELD(lbl_804E6A60,u32*,0x18);
- M2C_FIELD(lbl_804E6A60,s32*,0x1C)=0;
- M2C_FIELD(__cpReg,volatile u16*,0x30)=0;
- M2C_FIELD(__cpReg,volatile u16*,0x34)=M2C_FIELD(lbl_804E6A60,u32*,0x18);
- M2C_FIELD(__cpReg,volatile u16*,0x38)=M2C_FIELD(lbl_804E6A60,u32*,0x14);
- M2C_FIELD(__cpReg,volatile u16*,0x32)=M2C_FIELD(lbl_804E6A60,s32*,0x1C)>>16;
- M2C_FIELD(__cpReg,volatile u16*,0x36)=(M2C_FIELD(lbl_804E6A60,u32*,0x18)>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x3A)=(M2C_FIELD(lbl_804E6A60,u32*,0x14)>>16)&0x3FFF;
- PPCSync();
- if(lbl_80570600) {
- M2C_FIELD(lbl_804E6A84,u32*,0x14)=M2C_FIELD(lbl_804E6A60,u32*,0x14);
- M2C_FIELD(lbl_804E6A84,u32*,0x18)=M2C_FIELD(lbl_804E6A60,u32*,0x18);
- M2C_FIELD(lbl_804E6A84,s32*,0x1C)=M2C_FIELD(lbl_804E6A60,s32*,0x1C);
- pi=__rlwimi(pi,M2C_FIELD(lbl_804E6A60,u32*,0x18),0,3,26);
- M2C_FIELD(__piReg,volatile u32*,0x14)=pi;
- M2C_FIELD(gx,u32*,8)=(M2C_FIELD(gx,u32*,8)|4)&~8;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- M2C_FIELD(gx,u32*,8)|=16;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- }
- data=__GXData;
- M2C_FIELD(gx,u32*,8)=__rlwinm(M2C_FIELD(gx,u32*,8)&~2,0,27,25);
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- lbl_805705F0=0;
- M2C_FIELD(data,u32*,0x10)|=3;
- M2C_FIELD(__cpReg,volatile u16*,4)=M2C_FIELD(data,u32*,0x10);
- M2C_FIELD(gx,u32*,8)|=1;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- OSRestoreInterrupts(enabled);
- }
-}
+void fn_803121E0(void);
 
 void GXSetVtxDesc(u32 arg0, u32 arg1);
 
@@ -1742,24 +1452,24 @@ void __GXPEInit(void);
 #pragma push
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw off
-void fn_80313770(void);
+void __GXSetDirtyState(void);
 #pragma pop
 #pragma scheduling 750
 #pragma pop
 #pragma push
 #pragma dont_inline off
 #pragma opt_prologue on
-void fn_803139F0(s32 arg0, s32 arg1, s16 arg2);
+void GXBegin(s32 arg0, s32 arg1, s16 arg2);
 #pragma pop
-void fn_80313B40(void);
+void __GXSendFlushPrim(void);
 
-void fn_80313C20(u32 arg0, u32 arg1);
+void GXSetLineWidth(u32 arg0, u32 arg1);
 
-void fn_80313C60(u32 arg0, u32 arg1);
+void GXSetPointSize(u32 arg0, u32 arg1);
 
-void fn_80313CA0(u32 arg0, u32 arg1, u32 arg2);
+void GXEnableTexOffsets(u32 arg0, u32 arg1, u32 arg2);
 
-void fn_80313CE0(u32 arg0);
+void GXSetCullMode(u32 arg0);
 
 void fn_80313D10(u32 arg0);
 
@@ -1842,37 +1552,37 @@ void fn_80315100(void *arg0, s32 arg1);
 
 M2C_UNK fn_80315110(u32 *arg0, s32 arg1, s32 arg2);
 
-void fn_80315140(void *arg0, s32 arg1);
+void GXInitTexObjUserData(void *arg0, s32 arg1);
 
-s32 fn_80315150(void *arg0);
+s32 GXGetTexObjUserData(void *arg0);
 
-u16 fn_80315160(void *arg0);
+u16 GXGetTexObjWidth(void *arg0);
 
-u16 fn_80315180(void *arg0);
+u16 GXGetTexObjHeight(void *arg0);
 
-s32 fn_803151A0(void *arg0);
+s32 GXGetTexObjFmt(void *arg0);
 
-s32 fn_803151B0(s32 *arg0);
+s32 GXGetTexObjWrapS(s32 *arg0);
 
-s32 fn_803151C0(u32 *arg0);
+s32 GXGetTexObjWrapT(u32 *arg0);
 
-s32 fn_803151D0(void *arg0);
+s32 GXGetTexObjMipMap(void *arg0);
 
-void fn_803151E0(u8 *arg0,s32 arg1,s32 arg2);
+void GXLoadTexObjPreLoaded(u8 *arg0,s32 arg1,s32 arg2);
 
 #pragma push
 #pragma scheduling on
 #pragma global_optimizer on
 #pragma opt_lifetimes off
-Ret80315350 fn_80315350(Arg80315350 *arg0, s32 arg1);
+Ret80315350 GXLoadTexObj(Arg80315350 *arg0, s32 arg1);
 #pragma pop
 
-M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3);
+M2C_UNK GXInitTlutObj(u32 *arg0, u32 arg1, s32 arg2, u16 arg3);
 
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling 8240
-void fn_803153E0(void *arg0, s32 arg1);
+void GXLoadTlut(void *arg0, s32 arg1);
 #pragma scheduling reset
 #pragma pop
 
@@ -1880,16 +1590,16 @@ void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32
 
 void GXInitTlutRegion(u32 *arg0, u32 arg1, u32 arg2);
 
-void fn_80315550(void);
+void GXInvalidateTexAll(void);
 
-s32 fn_803155A0(s32 arg0);
+s32 GXSetTexRegionCallback(s32 arg0);
 
-s32 fn_803155C0(s32 arg0);
+s32 GXSetTlutRegionCallback(s32 arg0);
 
-void fn_803155E0(u32 arg0, u32 arg1);
+void __SetSURegs(u32 arg0, u32 arg1);
 
 #pragma dont_inline on
-void fn_80315670(void);
+void __GXSetSUTexRegs(void);
 
 void __GXSetTmemConfig(u32 config);
 

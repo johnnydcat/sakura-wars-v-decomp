@@ -1,4 +1,4 @@
-/* Functions from 0x802D7930 to 0x802D85B4, split off text_802D5530.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x802D7930 to 0x802D7B88, split off text_802D7930.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 u8 lbl_804A6CA0[48];
 void *lbl_804A6CD0[4];
@@ -1072,25 +1072,25 @@ static inline s32 VISetRegsBA380(u8 *base) {
 
 #pragma push
 #pragma opt_lifetimes on
-void fn_802BA380(s16 intr, void *context);
+void __VIRetraceHandler(s16 intr, void *context);
 #pragma pop
 
 #pragma global_optimizer reset
-s32 fn_802BAB90(s32 arg0);
+s32 VISetPreRetraceCallback(s32 arg0);
 
-s32 fn_802BABE0(s32 arg0);
+s32 VISetPostRetraceCallback(s32 arg0);
 
-char * fn_802BAC30(u32 arg0);
+char * getTiming(u32 arg0);
 
 #pragma push
 #pragma dont_inline on
-void fn_802BAD50(u32 arg0);
+void __VIInit(u32 arg0);
 
 #pragma pop
 
-void fn_802BAF50(void);
+void VIInit(void);
 
-void fn_802BB4A0(void);
+void VIWaitForRetrace(void);
 
 #pragma push
 #pragma dont_inline off
@@ -1140,13 +1140,13 @@ static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLin
 }
 #pragma push
 #pragma opt_common_subs off
-void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4);
+void setFbbRegs(void *obj, void *p1, void *p2, void *p3, void *p4);
 #pragma pop
 
-void fn_802BB7B0(u8 *arg0, s32 arg1, s32 arg2);
+void setHorizontalRegs(u8 *arg0, s32 arg1, s32 arg2);
 
 #pragma opt_lifetimes off
-void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 arg6, u16 arg7, s32 arg8);
+void setVerticalRegs(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 arg6, u16 arg7, s32 arg8);
 #pragma opt_lifetimes on
 
 #pragma global_optimizer off
@@ -1154,12 +1154,12 @@ void fn_802BBA30(const u8 *rm);
 #pragma global_optimizer reset
 #pragma global_optimizer off
 #pragma push
-void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3);
+void VIConfigurePan(u16 arg0,u16 arg1,u16 arg2,u16 arg3);
 #pragma pop
 #pragma global_optimizer reset
-void fn_802BC460(void);
+void VIFlush(void);
 
-void fn_802BC580(s32 arg0);
+void VISetNextFrameBuffer(s32 arg0);
 
 void VISetBlack(s32 arg0);
 
@@ -1210,7 +1210,7 @@ s32 fn_802BCF60(u8 arg0,u8 *arg1,s32 arg2);
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
-void fn_802BD4A0(u8 arg0);
+void __VISetYUVSEL(u8 arg0);
 
 typedef struct GammaTable {
     u8 data[0x1A];
@@ -1235,19 +1235,19 @@ static inline void SendGammaTable(const u8 *table) {
     fn_802BCB80(2);
 }
 
-void fn_802BD540(u8 arg0);
+void __VISetFilter4EURGB60(u8 arg0);
 
-void fn_802BD580(void);
+void __VISetCGMS(void);
 
-void fn_802BD5E0(void);
+void __VISetWSS(void);
 
-void fn_802BD650(void);
+void __VISetClosedCaption(void);
 
 #pragma optimization_level 3
-void fn_802BD6C0(void);
+void __VISetMacrovision(void);
 #pragma optimization_level reset
 
-M2C_UNK fn_802BE440(void *arg0);
+M2C_UNK __VISetGammaImm(void *arg0);
 
 void fn_802BE5A0(void);
 
@@ -1631,7 +1631,7 @@ void fn_802CB530(s32 arg0,u8 *arg1,s32 input);
 void fn_802CB6E0(void);
 
 #pragma opt_strength_reduction off
-void fn_802CB6F0(s32 arg0);
+void WPADiCreateKey(s32 arg0);
 #define S(n) sb.value[buf[n]]
 #define K(dst, xv, rv, a, b_, rr, d, e) \
 #undef K
@@ -1645,9 +1645,9 @@ void fn_802CB6F0(s32 arg0);
 #pragma push
 #pragma dont_inline off
 #pragma pool_data on
-void fn_802CBDE0(s32 chan);
+void WPADiCreateKeyFor3rd(s32 chan);
 #pragma pop
-void fn_802CC4E0(s32 chan,void *buffer,u16 length,s32 address);
+void WPADiDecode(s32 chan,void *buffer,u16 length,s32 address);
 
 void fn_802CC7B0(s32 arg0);
 
@@ -2374,254 +2374,36 @@ void fn_802D79E0(s32 arg0, void *arg1) {
 #pragma opt_propagation reset
 
 #pragma global_optimizer off
-void fn_802D7B90(s16 arg0, void *arg1) {
-extern u8 lbl_804D61A0[];
-extern u8 lbl_804D5140[];
-u32 l2cap_link_chk_pkt_start(void *);
-u8 l2cap_link_chk_pkt_end(void *);
-void bta_ci_hci_msg_handler(s32);
-M2C_UNK OSSwitchFiberEx(s32,s32,M2C_UNK,M2C_UNK,void (*)(),void *);
-M2C_UNK memcpy(void *,void *,s32);
-u32 aligned;
-void *packet;
-u32 handle;
-u32 invalid;
-
-if(lbl_804D5140[0x29]!=2){
-GKI_freebuf(arg1);
-GKI_delete_pool(lbl_804D5140[0x1d]);
-lbl_804D5140[0x1d]=0xff;
-return;
-}
-if(arg0<=0) GKI_freebuf(arg1);
-else {
-M2C_FIELD(arg1,u16*,2)=arg0;
-packet=GKI_getpoolbuf(3);
-if(!packet) GKI_freebuf(arg1);
-else {
-memcpy(packet,arg1,((M2C_FIELD(arg1,u16*,2)+M2C_FIELD(arg1,u16*,4)+8)&~3)+4);
-handle=l2cap_link_chk_pkt_start(packet);
-invalid=0;
-if(handle != invalid && l2cap_link_chk_pkt_end((void*)handle)) OSSwitchFiberEx(handle,0,0,0,(void (*)())bta_ci_hci_msg_handler,lbl_804D61A0+0x1000);
-GKI_freebuf(arg1);
-}
-}
-do {packet=GKI_getpoolbuf(lbl_804D5140[0x1d]);}while(!packet);
-M2C_FIELD(packet,u16*,0)=0x1100;
-M2C_FIELD(packet,u16*,2)=0;
-aligned=((u32)packet+0x27)&~31;
-M2C_FIELD(packet,u16*,4)=aligned-((u32)packet+8);
-if(((s32 (*)(s32,s32,u32,s32,s32,s32))fn_802B9A60)(M2C_FIELD(lbl_804D5140,s32*,0),lbl_804D5140[0x11],GKI_get_buf_size((s32)packet)-0x28-M2C_FIELD(packet,u16*,4),aligned,(s32)fn_802D7B90,(s32)packet)!=0) GKI_freebuf(packet);
-}
+void uusb_ReadBulkDataCB(s16 arg0, void *arg1);
 #pragma global_optimizer reset
 
-void fn_802D7D30(s32 arg0, s32 arg1) {
-    void GKI_freebuf();
-    void GKI_enqueue_head(void *, void *);
-    extern u8 lbl_804D5140[];
-    u8 *p;
-    if (arg1) {
-        GKI_freebuf(arg1);
-        GKI_disable();
-        lbl_804D5140[0x48]--;
-        GKI_enable();
-    }
-    if (lbl_804D5140[0x48] < 5U && M2C_FIELD(lbl_804D5140, u16 *, 0x44) != 0) {
-        p = GKI_dequeue(lbl_804D5140 + 0x3C);
-        if (fn_802BA150(M2C_FIELD(lbl_804D5140, s32 *, 0), 0x20, 0, 0, 0, M2C_FIELD(p, u16 *, 2), (s32)((p + 8) + M2C_FIELD(p, u16 *, 4)), (s32)fn_802D7D30, (s32)p) < 0) {
-            GKI_enqueue_head(lbl_804D5140 + 0x3C, p);
-            return;
-        }
-        GKI_disable();
-        lbl_804D5140[0x48]++;
-        GKI_enable();
-    }
-}
+void uusb_WriteCtrlDataCB(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
-void fn_802D7E20(s32 arg0,s32 arg1) {
-void GKI_freebuf();void GKI_enqueue_head(void*,void*);extern u8 lbl_804D5140[];
-u8 *p;
-if(arg1){GKI_freebuf(arg1);GKI_disable();lbl_804D5140[0x38]--;GKI_enable();}
-if(lbl_804D5140[0x38]<5U && M2C_FIELD(lbl_804D5140,u16*,0x34)!=0){
-p=GKI_dequeue(lbl_804D5140+0x2C);
-if(fn_802B9B00(M2C_FIELD(lbl_804D5140,s32*,0),lbl_804D5140[0x10],M2C_FIELD(p,u16*,2),(s32)(p+M2C_FIELD(p,u16*,4)+8),(s32)fn_802D7E20,(s32)p)<0){GKI_enqueue_head(lbl_804D5140+0x2C,p);return;}
-GKI_disable();lbl_804D5140[0x38]++;GKI_enable();
-}}
+void uusb_WriteBulkDataCB(s32 arg0,s32 arg1);
 
 #pragma global_optimizer off
-void fn_802D7F00(void *arg0){
-M2C_UNK memset(void*,s32,s32);
-s32 IPCCltInit(void);
-u8 GKI_create_pool(u16,u16,u8,u8*);
-extern u8 lbl_804D5140[];
-extern u8 lbl_80570419,lbl_80570424;
-extern u32 lbl_80570420,lbl_8057041C;
-extern s32 lbl_80570428,lbl_8057042C,lbl_8056F6A4,lbl_8056F6A0;
-extern u8 lbl_8056F6A8[4],lbl_8056F6AC[4];
-s32 handle;
-u32 vid,pid;
-u32 mode;
-u8 *state;
-u8 pool;
-memset(lbl_804D5140,0,0x4c);
-GKI_disable();
-lbl_804D5140[0x29]=5;
-GKI_enable();
-if(!lbl_80570419){
-lbl_804D5140[0x28]=0;
-lbl_80570419=1;
-}
-if(IPCCltInit()!=0)return;
-if(IUSB_OpenLib()!=0)return;
-M2C_FIELD(lbl_804D5140,void**,0x24)=arg0;
-if(lbl_80570424==1){
-M2C_FIELD(lbl_804D5140,s32*,0x14)=lbl_80570428;
-M2C_FIELD(lbl_804D5140,s32*,0x18)=lbl_8057042C;
-}else{
-M2C_FIELD(lbl_804D5140,s32*,0x14)=0x57e;
-M2C_FIELD(lbl_804D5140,s32*,0x18)=0x305;
-}
-state=lbl_804D5140;
-state[0x10]=0;
-state[0x11]=0;
-state[0x12]=0;
-state[0x13]=0;
-pid=M2C_FIELD(state,u32*,0x18);
-vid=M2C_FIELD(state,u32*,0x14);
-if(lbl_80570420==1){
-if(lbl_8057041C==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,vid,pid);
-else if(lbl_8057041C==1)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
-}else handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
-if(handle>=0)lbl_8056F6A4=handle;
-if(handle<0)return;
-lbl_804D5140[0x10]=2;
-lbl_804D5140[0x11]=0x82;
-lbl_804D5140[0x12]=0x81;
-lbl_804D5140[0x13]=0;
-GKI_init_q(lbl_804D5140+0x2c);
-lbl_804D5140[0x38]=0;
-GKI_init_q(lbl_804D5140+0x3c);
-lbl_804D5140[0x48]=0;
-lbl_804D5140[0x1c]=GKI_create_pool(0x294,0x2d,1,0);
-pool=GKI_create_pool(0x708,0x1e,1,0);
-lbl_804D5140[0x1d]=pool;
-if(lbl_804D5140[0x1c]==0xff || pool==0xff) return;
-GKI_disable();
-lbl_804D5140[0x29]=4;
-GKI_enable();
-lbl_8056F6A0=1;
-}
+void UUSB_Register(void *arg0);
 #pragma global_optimizer reset
 
 #pragma dont_inline on
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
-void fn_802D8110(void *arg0,void (*arg1)(s32,s8)) {
- extern u8 lbl_804D5140[];
- extern s32 lbl_8056F6A0;
- void fn_802D79E0(s32, void *);void fn_802D7B90(s16, void *);
- u8 *buffer1;
- u8 *packet1;
- u8 *buffer2;
- u8 *packet2;
- if(lbl_804D5140[0x29]!=4 || lbl_804D5140[0x1c]==255 || lbl_804D5140[0x1d]==255)return;
- GKI_disable();M2C_FIELD(lbl_804D5140,s32*,0x20)=(s32)arg1;lbl_804D5140[0x29]=2;GKI_enable();
- do {packet1=GKI_getpoolbuf(lbl_804D5140[0x1c]);}while(!packet1);
- M2C_FIELD(packet1,u16*,0)=0x1000;M2C_FIELD(packet1,u16*,2)=0;
- buffer1=(u8*)(((u32)packet1+0x27)&~31);
- M2C_FIELD(packet1,u16*,4)=buffer1-(packet1+8);
- if(((s32 (*)(s32,s32,s32,s32,s32,s32))fn_802B99E0)(M2C_FIELD(lbl_804D5140,s32*,0),lbl_804D5140[0x12],GKI_get_buf_size((s32)packet1)-0x28-M2C_FIELD(packet1,u16*,4),(s32)buffer1,(s32)fn_802D79E0,(s32)packet1)!=0)GKI_freebuf(packet1);
- lbl_804D5140[0x2b]=1;
- do {packet2=GKI_getpoolbuf(lbl_804D5140[0x1d]);}while(!packet2);
- M2C_FIELD(packet2,u16*,0)=0x1100;M2C_FIELD(packet2,u16*,2)=0;
- buffer2=(u8*)(((u32)packet2+0x27)&~31);
- M2C_FIELD(packet2,u16*,4)=buffer2-(packet2+8);
- if(((s32 (*)(s32,s32,u32,s32,s32,s32))fn_802B9A60)(M2C_FIELD(lbl_804D5140,s32*,0),lbl_804D5140[0x11],GKI_get_buf_size((s32)packet2)-0x28-M2C_FIELD(packet2,u16*,4),(s32)buffer2,(s32)fn_802D7B90,(s32)packet2)!=0)GKI_freebuf(packet2);
- lbl_8056F6A0=0;
-}
+void fn_802D8110(void *arg0,void (*arg1)(s32,s8));
 #pragma pop
 
 #pragma dont_inline reset
 
-s32 fn_802D82A0(void) {
-    return 0;
-}
+s32 fn_802D82A0(void);
 
 #pragma push
 #pragma opt_lifetimes off
-u16 fn_802D82B0(s32 type,u8 *data,u16 size,u16 *unused) {
- M2C_UNK memcpy(void *,void *,s32);
- extern u8 lbl_804D5140[];
- s32 result=0;
- u8 *packet2,*aligned2,*aligned0,*packet0;
- if(lbl_804D5140[0x29]!=2)return 0;
- switch(type) {
- case 0:
- packet0=GKI_getpoolbuf(lbl_804D5140[0x1C]);
- if(!packet0)return 0;
- *(u16*)(packet0+2)=size;
- aligned0=(u8*)(((u32)packet0+0x27)&~31);
- *(u16*)(packet0+4)=aligned0-(packet0+8);
- memcpy(aligned0,data,size);
- if(lbl_804D5140[0x48]<5 && *(u16*)(lbl_804D5140+0x44)==0) {
- result=fn_802BA150(*(s32*)lbl_804D5140,0x20,0,0,0,size,(s32)aligned0,(s32)fn_802D7D30,(s32)packet0);
- }else {GKI_enqueue(lbl_804D5140+0x3C,packet0);return 0;}
- if(result)GKI_freebuf(packet0);
- else {GKI_disable();lbl_804D5140[0x48]++;GKI_enable();}
- break;
- case 2:
- packet2=GKI_getpoolbuf(lbl_804D5140[0x1D]);
- if(!packet2)return 0;
- *(u16*)(packet2+2)=size;
- aligned2=(u8*)(((u32)packet2+0x27)&~31);
- *(u16*)(packet2+4)=aligned2-(packet2+8);
- memcpy(aligned2,data,size);
- if(lbl_804D5140[0x38]<5 && *(u16*)(lbl_804D5140+0x34)==0) {
- result=fn_802B9B00(*(s32*)lbl_804D5140,lbl_804D5140[0x10],size,(s32)aligned2,(s32)fn_802D7E20,(s32)packet2);
- }else {GKI_enqueue(lbl_804D5140+0x2C,packet2);return 0;}
- if(result)GKI_freebuf(packet2);
- else {GKI_disable();lbl_804D5140[0x38]++;GKI_enable();}
- break;
- }
- return result;
-}
+u16 fn_802D82B0(s32 type,u8 *data,u16 size,u16 *unused);
 #pragma pop
-void fn_802D84C0(void) {
-    extern u8 lbl_804D5140[];
-    void GKI_freebuf();
-    void fn_802D7940(s8);
+void fn_802D84C0(void);
 
-    GKI_disable();
-    M2C_FIELD(lbl_804D5140, u8 *, 0x29) = 0;
-    GKI_enable();
-    if (M2C_FIELD(lbl_804D5140, u16 *, 0x34) != 0) {
-        while (M2C_FIELD(lbl_804D5140, u16 *, 0x34) != 0) {
-            GKI_dequeue(lbl_804D5140 + 0x2C);
-            GKI_freebuf();
-        }
-    }
-    if (M2C_FIELD(lbl_804D5140, u16 *, 0x44) != 0) {
-        while (M2C_FIELD(lbl_804D5140, u16 *, 0x44) != 0) {
-            GKI_dequeue(lbl_804D5140 + 0x3C);
-            GKI_freebuf();
-        }
-    }
-    fn_802B91F0(M2C_FIELD(lbl_804D5140, s32 *, 0), (s32) fn_802D7940, 0);
-}
-
-void fn_802D8570(void) {
-    extern u8 lbl_804D5140[];
-    extern u8 lbl_80570419;
-
-    IUSB_CloseLib();
-    GKI_disable();
-    M2C_FIELD(lbl_804D5140, u8 *, 0x29) = 5;
-    M2C_FIELD(lbl_804D5140, u8 *, 0x28) = 0;
-    lbl_80570419 = 0;
-    GKI_enable();
-}
+void fn_802D8570(void);
 
 void bte_hcisu_send(s16 *arg0, s16 arg1);
 

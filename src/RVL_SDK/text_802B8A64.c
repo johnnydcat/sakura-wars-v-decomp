@@ -1121,25 +1121,25 @@ static inline s32 VISetRegsBA380(u8 *base) {
 
 #pragma push
 #pragma opt_lifetimes on
-void fn_802BA380(s16 intr, void *context);
+void __VIRetraceHandler(s16 intr, void *context);
 #pragma pop
 
 #pragma global_optimizer reset
-s32 fn_802BAB90(s32 arg0);
+s32 VISetPreRetraceCallback(s32 arg0);
 
-s32 fn_802BABE0(s32 arg0);
+s32 VISetPostRetraceCallback(s32 arg0);
 
-char * fn_802BAC30(u32 arg0);
+char * getTiming(u32 arg0);
 
 #pragma push
 #pragma dont_inline on
-void fn_802BAD50(u32 arg0);
+void __VIInit(u32 arg0);
 
 #pragma pop
 
-void fn_802BAF50(void);
+void VIInit(void);
 
-void fn_802BB4A0(void);
+void VIWaitForRetrace(void);
 
 #pragma push
 #pragma dont_inline off
@@ -1189,13 +1189,13 @@ static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLin
 }
 #pragma push
 #pragma opt_common_subs off
-void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4);
+void setFbbRegs(void *obj, void *p1, void *p2, void *p3, void *p4);
 #pragma pop
 
-void fn_802BB7B0(u8 *arg0, s32 arg1, s32 arg2);
+void setHorizontalRegs(u8 *arg0, s32 arg1, s32 arg2);
 
 #pragma opt_lifetimes off
-void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 arg6, u16 arg7, s32 arg8);
+void setVerticalRegs(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 arg6, u16 arg7, s32 arg8);
 #pragma opt_lifetimes on
 
 #pragma global_optimizer off
@@ -1203,12 +1203,12 @@ void fn_802BBA30(const u8 *rm);
 #pragma global_optimizer reset
 #pragma global_optimizer off
 #pragma push
-void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3);
+void VIConfigurePan(u16 arg0,u16 arg1,u16 arg2,u16 arg3);
 #pragma pop
 #pragma global_optimizer reset
-void fn_802BC460(void);
+void VIFlush(void);
 
-void fn_802BC580(s32 arg0);
+void VISetNextFrameBuffer(s32 arg0);
 
 void VISetBlack(s32 arg0);
 
@@ -1259,7 +1259,7 @@ s32 fn_802BCF60(u8 arg0,u8 *arg1,s32 arg2);
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
-void fn_802BD4A0(u8 arg0);
+void __VISetYUVSEL(u8 arg0);
 
 typedef struct GammaTable {
     u8 data[0x1A];
@@ -1284,19 +1284,19 @@ static inline void SendGammaTable(const u8 *table) {
     fn_802BCB80(2);
 }
 
-void fn_802BD540(u8 arg0);
+void __VISetFilter4EURGB60(u8 arg0);
 
-void fn_802BD580(void);
+void __VISetCGMS(void);
 
-void fn_802BD5E0(void);
+void __VISetWSS(void);
 
-void fn_802BD650(void);
+void __VISetClosedCaption(void);
 
 #pragma optimization_level 3
-void fn_802BD6C0(void);
+void __VISetMacrovision(void);
 #pragma optimization_level reset
 
-M2C_UNK fn_802BE440(void *arg0);
+M2C_UNK __VISetGammaImm(void *arg0);
 
 void fn_802BE5A0(void);
 
@@ -1680,7 +1680,7 @@ void fn_802CB530(s32 arg0,u8 *arg1,s32 input);
 void fn_802CB6E0(void);
 
 #pragma opt_strength_reduction off
-void fn_802CB6F0(s32 arg0);
+void WPADiCreateKey(s32 arg0);
 #define S(n) sb.value[buf[n]]
 #define K(dst, xv, rv, a, b_, rr, d, e) \
 #undef K
@@ -1694,9 +1694,9 @@ void fn_802CB6F0(s32 arg0);
 #pragma push
 #pragma dont_inline off
 #pragma pool_data on
-void fn_802CBDE0(s32 chan);
+void WPADiCreateKeyFor3rd(s32 chan);
 #pragma pop
-void fn_802CC4E0(s32 chan,void *buffer,u16 length,s32 address);
+void WPADiDecode(s32 chan,void *buffer,u16 length,s32 address);
 
 void fn_802CC7B0(s32 arg0);
 
@@ -2364,16 +2364,16 @@ void fn_802D79E0(s32 arg0, void *arg1);
 #pragma opt_propagation reset
 
 #pragma global_optimizer off
-void fn_802D7B90(s16 arg0, void *arg1);
+void uusb_ReadBulkDataCB(s16 arg0, void *arg1);
 #pragma global_optimizer reset
 
-void fn_802D7D30(s32 arg0, s32 arg1);
+void uusb_WriteCtrlDataCB(s32 arg0, s32 arg1);
 
 #pragma dont_inline on
-void fn_802D7E20(s32 arg0,s32 arg1);
+void uusb_WriteBulkDataCB(s32 arg0,s32 arg1);
 
 #pragma global_optimizer off
-void fn_802D7F00(void *arg0);
+void UUSB_Register(void *arg0);
 #pragma global_optimizer reset
 
 #pragma dont_inline on

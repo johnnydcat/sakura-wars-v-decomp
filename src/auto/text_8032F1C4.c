@@ -915,10 +915,10 @@ f32 fn_80330A80(void *arg0) {
 #pragma fp_contract off
 #pragma dont_inline off
 void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
-    M2C_UNK fn_803139F0(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXBegin(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80314D70(void *, u32, u16, u16, s32, s32, s32, s32);
     M2C_UNK fn_80314FD0(void *, s32, s32, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, f32);
-    M2C_UNK fn_80315350(void *, M2C_UNK);
+    M2C_UNK GXLoadTexObj(void *, M2C_UNK);
     extern TexKeyFields lbl_804E73E8;
     typedef volatile union { f32 f; u32 u; u16 h; } Fifo;
     Fifo *fifo = (Fifo *)0xCC008000;
@@ -948,10 +948,10 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     if (changed) {
         fn_80314D70(texobj, image, M2C_FIELD(arg1,u16*,0xC), M2C_FIELD(arg1,u16*,0xE), M2C_FIELD(arg1, s32 *, 8), 0, 0, 0);
         fn_80314FD0(texobj, M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x3C), 0, 0, 0, lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0]);
-        fn_80315350(texobj, 0);
+        GXLoadTexObj(texobj, 0);
         lbl_804E73E8 = key;
     }
-    fn_803139F0(0x80, 0, 4);
+    GXBegin(0x80, 0, 4);
     fifo->f = x; fifo->f = y; fifo->f = z;
     fifo->u = M2C_FIELD(arg0, u32 *, 8);
     fifo->h = s0; fifo->h = t0;

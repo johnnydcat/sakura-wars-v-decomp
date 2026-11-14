@@ -2904,9 +2904,9 @@ s32 fn_8000EA8C(s32 arg0,s32 arg1) {
  M2C_UNK fn_80248F80(void);
  M2C_UNK fn_80248F84(void);
  s32 sprintf(char *,const char *,...);
- s32 fn_80303D50(void *,void *);
- M2C_UNK fn_80304010(void *);
- s32 fn_80304300(void *,s32,u32,s32,s32);
+ s32 DVDOpen(void *,void *);
+ M2C_UNK DVDClose(void *);
+ s32 DVDReadPrio(void *,s32,u32,s32,s32);
  M2C_UNK fn_8000ED4C(void *,...);
  extern char lbl_803B39E0[];
  char path[512];
@@ -2915,17 +2915,17 @@ s32 fn_8000EA8C(s32 arg0,s32 arg1) {
  path[511]=0;
  fn_80248F80();
  sprintf(path,lbl_803B39E0,arg0);
- if(!fn_80303D50(path,file)) {
+ if(!DVDOpen(path,file)) {
  fn_8000ED4C(lbl_803B39E0+3,path);
  ok=0;
  } else {
  u32 size=file[13];
  if(!arg1) {fn_8000ED4C(lbl_803B39E0+0x31,path);ok=0;}
- else if(fn_80304300(file,arg1,(size+31)&~31U,0,2)<0) {
+ else if(DVDReadPrio(file,arg1,(size+31)&~31U,0,2)<0) {
  fn_8000ED4C(lbl_803B39E0+0x64,path);ok=0;
  }
  }
- fn_80304010(file);
+ DVDClose(file);
  fn_80248F84();
  return ok;
 }
@@ -4959,8 +4959,8 @@ void fn_80011B1C(void) {
 M2C_UNK fn_80011B58() {
     void fn_80313320(void);
     void VISetBlack(s32);
-    void fn_802BC460(void);
-    void fn_802BB4A0(void);
+    void VIFlush(void);
+    void VIWaitForRetrace(void);
     s32 fn_802939F0(void);
     void fn_802946E0(void);
     void fn_802A7A50(void);
@@ -4971,8 +4971,8 @@ M2C_UNK fn_80011B58() {
 
     fn_80313320();
     VISetBlack(1);
-    fn_802BC460();
-    fn_802BB4A0();
+    VIFlush();
+    VIWaitForRetrace();
     fn_802939F0();
     fn_802946E0();
     fn_802A7A50();
@@ -9119,7 +9119,7 @@ extern "C" void fn_80018B60(void *arg0) {
     s32 fn_80018DA0(s32, void *);
     s32 fn_80018CE8(void *, void *, f32, f32);
     void VISetBlack(s32);
-    void fn_802BC460(void);
+    void VIFlush(void);
     void *memcpy(void *, const void *, unsigned long);
     s32 sp8[4];
     s32 i;
@@ -9167,7 +9167,7 @@ extern "C" void fn_80018B60(void *arg0) {
             }
             if (M2C_FIELD(pB + i * 0xB0, u32 *, 0x84) == 0x200) {
                 VISetBlack(0);
-                fn_802BC460();
+                VIFlush();
             }
         } else {
             M2C_FIELD(p1 + i * 0x10, void **, 0x40) = (void *) zero;
@@ -9241,7 +9241,7 @@ M2C_UNK GXSetTevSwapMode(s32,s32,s32);
 M2C_UNK GXSetTevSwapModeTable(s32,s32,s32,s32,s32);
 M2C_UNK GXSetNumTevStages(s32);
 M2C_UNK GXSetCurrentMtx(s32);
-M2C_UNK fn_80313CE0(s32);
+M2C_UNK GXSetCullMode(s32);
 M2C_UNK GXClearVtxDesc();
 M2C_UNK GXSetNumChans(s32);
 M2C_UNK GXSetNumTexGens(s32);
@@ -9262,7 +9262,7 @@ fn_80345F00(sp48);
 GXLoadPosMtxImm(sp48,3);
 fn_80346660(sp8,lbl_80570F3C,lbl_80570F40,lbl_80570F44,lbl_80570F48,lbl_80570F08,lbl_80570F4C);
 GXSetProjection(sp8,1);
-fn_80313CE0(0);
+GXSetCullMode(0);
 GXClearVtxDesc();
 GXSetVtxAttrFmt(4,9,0,4,0);
 GXSetVtxAttrFmt(4,11,0,1,0);
@@ -9295,8 +9295,8 @@ M2C_UNK GXSetTevAlphaOp(s32,s32,s32,s32,s32,s32);
 M2C_UNK fn_803169A0(s32,s32,s32,s32);
 M2C_UNK fn_80316A50(s32,s32,s32);
 M2C_UNK GXSetCurrentMtx(s32);
-void fn_803139F0(u32,u32,u32);
-void fn_80315350(void *,u32);
+void GXBegin(u32,u32,u32);
+void GXLoadTexObj(void *,u32);
 M2C_UNK GXSetTevColor(s32,void *);
 M2C_UNK fn_802B8BB0(s32,void *,s32);
 u8 texture[32];
@@ -9325,8 +9325,8 @@ fn_803169A0(1,4,5,0);
 fn_80316A50(0,3,0);
 GXSetCurrentMtx(3);
 fn_802B8BB0(M2C_FIELD(arg0,s32*,0x2FB0),texture,0);
-fn_80315350(texture,0);
-fn_803139F0(0x80,5,4);
+GXLoadTexObj(texture,0);
+GXBegin(0x80,5,4);
 *(volatile s16*)0xCC008000=-256;
 *(volatile s16*)0xCC008000=132;
 *(volatile s16*)0xCC008000=0;
@@ -9662,8 +9662,8 @@ fn_80019A58(arg0);
 void fn_80019A58(void *arg0) {
 void fn_80019C60(void *,void *,u32);
 void fn_80019D98(f32,f32);
-void fn_80315350(void *,u32);
-void fn_803139F0(u32,u32,u32);
+void GXLoadTexObj(void *,u32);
+void GXBegin(u32,u32,u32);
 u32 tex[8];
 s16 width,height,left,right,top,bottom;
 s32 halfw,halfh; u32 index; u8 alpha;
@@ -9676,10 +9676,10 @@ default: return;
 if(!M2C_FIELD(arg0,u8*,0xC)) {width=lbl_803B77E0[M2C_FIELD(arg0,u32*,8)][0]; height=lbl_803B77E0[M2C_FIELD(arg0,u32*,8)][1];}
 else {index=M2C_FIELD(arg0,u32*,8)+2; width=lbl_803B77E0[index][0]; height=lbl_803B77E0[index][1];}
 fn_80019D98(width,height);
-fn_80315350(tex,0);
+GXLoadTexObj(tex,0);
 halfw=width/2; left=320-halfw; right=320+halfw;
 halfh=height/2; top=240-halfh; bottom=240+halfh;
-fn_803139F0(0x80,0,4);
+GXBegin(0x80,0,4);
 *(volatile s16*)0xCC008000=left;
 *(volatile s16*)0xCC008000=top;
 *(volatile s16*)0xCC008000=0;
@@ -9728,8 +9728,8 @@ void fn_80019C60(void *arg0, void *arg1, u32 arg2) {
     M2C_UNK fn_80314D70(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
     M2C_UNK fn_80314F80(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80314FD0(void *, s32, s32, s32, f32, f32, f32, u8, s32);
-    M2C_UNK fn_803153B0(void *, s32, s32, u16);
-    M2C_UNK fn_803153E0(void *, s32);
+    M2C_UNK GXInitTlutObj(void *, s32, s32, u16);
+    M2C_UNK GXLoadTlut(void *, s32);
     s32 sp10[4];
     u32 flag;
     u32 var_r5;
@@ -9750,8 +9750,8 @@ void fn_80019C60(void *arg0, void *arg1, u32 arg2) {
     if ((u32) (type - 8) <= 1U) {
         fn_80314F80(arg0, M2C_FIELD(temp_r9, s32 *, 8), M2C_FIELD(temp_r9, u16 *, 2), M2C_FIELD(temp_r9, u16 *, 0), type, M2C_FIELD(temp_r9, s32 *, 0xC), M2C_FIELD(temp_r9, s32 *, 0x10), flag, 0);
         temp_r6 = M2C_FIELD(temp_r3, void **, 4);
-        fn_803153B0(sp10, M2C_FIELD(temp_r6, s32 *, 8), M2C_FIELD(temp_r6, s32 *, 4), M2C_FIELD(temp_r6, u16 *, 0));
-        fn_803153E0(sp10, 0);
+        GXInitTlutObj(sp10, M2C_FIELD(temp_r6, s32 *, 8), M2C_FIELD(temp_r6, s32 *, 4), M2C_FIELD(temp_r6, u16 *, 0));
+        GXLoadTlut(sp10, 0);
     } else {
         fn_80314D70(arg0, M2C_FIELD(temp_r9, s32 *, 8), M2C_FIELD(temp_r9, u16 *, 2), M2C_FIELD(temp_r9, u16 *, 0), type, M2C_FIELD(temp_r9, s32 *, 0xC), M2C_FIELD(temp_r9, s32 *, 0x10), flag);
     }
@@ -9765,7 +9765,7 @@ void fn_80019D98(f32 farg0, f32 farg1) {
     M2C_UNK GXSetVtxAttrFmt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTexCoordGen2(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetNumTexGens(M2C_UNK);
-    M2C_UNK fn_80313CE0(M2C_UNK);
+    M2C_UNK GXSetCullMode(M2C_UNK);
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetChanCtrl(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetTevOp(M2C_UNK, M2C_UNK);
@@ -9816,7 +9816,7 @@ void fn_80019D98(f32 farg0, f32 farg1) {
     GXLoadTexMtxImm(sp8, 0x1E, 1);
     GXSetNumTexGens(1);
     GXSetTexCoordGen2(0, 1, 4, 0x1E, 0, 0x7D);
-    fn_80313CE0(0);
+    GXSetCullMode(0);
 }
 
 void fn_80019F80(void) {

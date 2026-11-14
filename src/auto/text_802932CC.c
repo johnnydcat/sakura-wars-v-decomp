@@ -599,12 +599,12 @@ void fn_80293AE0(void *arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK DCFlushRange(void *, s32);
-    M2C_UNK fn_8035B380(void *, void *);
-    M2C_UNK fn_8035B3A0(void *, void *);
-    M2C_UNK fn_8035B3C0(void *, void *);
-    void fn_8035B230(s32, s32);
-    void fn_8035B2A0(s32, s32);
-    void fn_8035B310(s32, s32);
+    M2C_UNK AXGetAuxACallback(void *, void *);
+    M2C_UNK AXGetAuxBCallback(void *, void *);
+    M2C_UNK AXGetAuxCCallback(void *, void *);
+    void AXRegisterAuxACallback(s32, s32);
+    void AXRegisterAuxBCallback(s32, s32);
+    void AXRegisterAuxCCallback(s32, s32);
     s32 fn_8035C5D0(s32);
     void fn_80294320(void);
     extern u8 lbl_8048BAA0[];
@@ -623,12 +623,12 @@ void fn_80293AE0(void *arg0) {
         M2C_FIELD(arg0, void **, 4) = lbl_8048BAA0;
         p = &sp8;
         *p = OSDisableInterrupts();
-        fn_8035B380((u8 *) arg0 + 0xD8, (u8 *) arg0 + 0xE4);
-        fn_8035B3A0((u8 *) arg0 + 0xDC, (u8 *) arg0 + 0xE8);
-        fn_8035B3C0((u8 *) arg0 + 0xE0, (u8 *) arg0 + 0xEC);
-        fn_8035B230(0, 0);
-        fn_8035B2A0(0, 0);
-        fn_8035B310(0, 0);
+        AXGetAuxACallback((u8 *) arg0 + 0xD8, (u8 *) arg0 + 0xE4);
+        AXGetAuxBCallback((u8 *) arg0 + 0xDC, (u8 *) arg0 + 0xE8);
+        AXGetAuxCCallback((u8 *) arg0 + 0xE0, (u8 *) arg0 + 0xEC);
+        AXRegisterAuxACallback(0, 0);
+        AXRegisterAuxBCallback(0, 0);
+        AXRegisterAuxCCallback(0, 0);
         M2C_FIELD(arg0, s32 *, 0x14) = fn_8035C5D0((s32) fn_80294320);
         memset(lbl_8048BBA0, 0, 0x200);
         M2C_FIELD(lbl_8048BBA0, void **, 4) = &lbl_80570158;
@@ -808,9 +808,9 @@ void fn_802945E0(void *arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     void fn_802B18E0(void *);
-    void fn_8035B230(s32, s32);
-    void fn_8035B2A0(s32, s32);
-    void fn_8035B310(s32, s32);
+    void AXRegisterAuxACallback(s32, s32);
+    void AXRegisterAuxBCallback(s32, s32);
+    void AXRegisterAuxCCallback(s32, s32);
     s32 irq;
     void *node;
     void *end;
@@ -829,15 +829,15 @@ void fn_802945E0(void *arg0, s32 arg1) {
     fn_802B18E0(list);
     switch (arg1) {
     case 0:
-        fn_8035B230(0, 0);
+        AXRegisterAuxACallback(0, 0);
         M2C_FIELD(arg0, s32 *, 0xF4) = 0;
         break;
     case 1:
-        fn_8035B2A0(0, 0);
+        AXRegisterAuxBCallback(0, 0);
         M2C_FIELD(arg0, s32 *, 0xF8) = 0;
         break;
     case 2:
-        fn_8035B310(0, 0);
+        AXRegisterAuxCCallback(0, 0);
         M2C_FIELD(arg0, s32 *, 0xFC) = 0;
         break;
     }

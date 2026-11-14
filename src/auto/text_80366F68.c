@@ -7539,8 +7539,8 @@ L_80373534:
 #pragma use_lmw_stmw reset
 
 void fn_80373558(void) {
-    M2C_UNK fn_80353A10(s32, void *, s32, void *, s32, s32, s32);
-    M2C_UNK fn_803540A0(s32);
+    M2C_UNK OSCreateThread(s32, void *, s32, void *, s32, s32, s32);
+    M2C_UNK OSResumeThread(s32);
     void *fn_8037CF7C(s32, s32);
     void *fn_8037343C(void *);
     extern u8 lbl_80510138[792];
@@ -7549,8 +7549,8 @@ void fn_80373558(void) {
 
     lbl_80570A50 = 1;
     lbl_80570A4C = fn_8037CF7C(0xC3D70, 0);
-    fn_80353A10((s32)lbl_80510138, fn_8037343C, 0, (u8 *)lbl_80570A4C + 0xC3D70, 0xC3D70, 0x1F, 1);
-    fn_803540A0((s32)lbl_80510138);
+    OSCreateThread((s32)lbl_80510138, fn_8037343C, 0, (u8 *)lbl_80570A4C + 0xC3D70, 0xC3D70, 0x1F, 1);
+    OSResumeThread((s32)lbl_80510138);
 }
 
 #pragma global_optimizer on
@@ -7560,8 +7560,8 @@ void fn_80373558(void) {
 #pragma opt_lifetimes off
 void fn_803735D4(void) {
 void fn_80354900(u64);
-s32 fn_80353460(s32);
-M2C_UNK fn_803540A0(s32);
+s32 OSIsThreadTerminated(s32);
+M2C_UNK OSResumeThread(s32);
 void fn_8037D0E8(s32,s32);
 extern u8 lbl_80510138[792];
 extern PendingEntry lbl_8050D938[0x200];
@@ -7569,7 +7569,7 @@ extern void *lbl_80570A4C;
 extern s32 lbl_80570A50;
 s32 busy;
 u32 i;
-fn_803540A0((s32)lbl_80510138);
+OSResumeThread((s32)lbl_80510138);
 busy=1;
 while(busy) {
 busy=0;
@@ -7577,7 +7577,7 @@ for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
 fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 }
 lbl_80570A50=0;
-while(!fn_80353460((s32)lbl_80510138))
+while(!OSIsThreadTerminated((s32)lbl_80510138))
 fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 fn_8037D0E8((s32)lbl_80570A4C,0);
 }
@@ -14886,12 +14886,12 @@ void *fn_803815FC(void *arg0, s32 arg1) {
 }
 
 s32 fn_80381668(void *arg0) {
-    s32 fn_80304010(void *);
+    s32 DVDClose(void *);
     M2C_UNK fn_80379EB8(void *, ...);
     extern u8 lbl_803DA8A8[];
 
     if (M2C_FIELD(arg0, s32 *, 0xB8) != 0 && M2C_FIELD(arg0, s32 *, 0x2C) == 2) {
-        if (fn_80304010((u8 *)arg0 + 0x84) == 0) {
+        if (DVDClose((u8 *)arg0 + 0x84) == 0) {
             fn_80379EB8(lbl_803DA8A8);
             return 0;
         }
@@ -14905,7 +14905,7 @@ s32 fn_80381668(void *arg0) {
 s32 fn_803816E8(void *arg0) {
     s32 fn_8037AA3C(void *, s32);
     M2C_UNK fn_80379D08(void *, ...);
-    s32 fn_80303D50(s32, void *);
+    s32 DVDOpen(s32, void *);
     extern u8 lbl_803DA8A8[];
 
     switch (M2C_FIELD(arg0, s32 *, 0x38)) {
@@ -14918,7 +14918,7 @@ s32 fn_803816E8(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x38)++;
     case 1:
         fn_80379D08(lbl_803DA8A8 + 0x12, M2C_FIELD(arg0, s32 *, 0x20));
-        if (fn_80303D50(M2C_FIELD(arg0, s32 *, 0x20), (u8 *)arg0 + 0x84) == 0) {
+        if (DVDOpen(M2C_FIELD(arg0, s32 *, 0x20), (u8 *)arg0 + 0x84) == 0) {
             fn_80379D08(lbl_803DA8A8 + 0x22, M2C_FIELD(arg0, s32 *, 0x20));
             return fn_8037AA3C(arg0, 0xA);
         }
@@ -14970,7 +14970,7 @@ s32 fn_80381858(void *arg0) {
     extern u8 lbl_803DA8A8[];
     s32 fn_8037AA3C(void *, s32);
     M2C_UNK fn_80379D08(void *, ...);
-    M2C_UNK fn_80304210(void *, s32, s32, s32, void *, s32);
+    M2C_UNK DVDReadAsyncPrio(void *, s32, s32, s32, void *, s32);
     void fn_803815AC();
 
     switch (M2C_FIELD(arg0, s32 *, 0x38)) {
@@ -14981,7 +14981,7 @@ s32 fn_80381858(void *arg0) {
             return 0;
         }
         lbl_80570AA0 = 1;
-        fn_80304210((u8 *)arg0 + 0x84, M2C_FIELD(arg0, s32 *, 0x4C), (M2C_FIELD(arg0, s32 *, 0x54) + 0x1F) & ~0x1F, 0, fn_803815AC, 2);
+        DVDReadAsyncPrio((u8 *)arg0 + 0x84, M2C_FIELD(arg0, s32 *, 0x4C), (M2C_FIELD(arg0, s32 *, 0x54) + 0x1F) & ~0x1F, 0, fn_803815AC, 2);
         M2C_FIELD(arg0, s32 *, 0x38)++;
     case 1:
         if (lbl_80570AA0 != 2) {
@@ -15398,7 +15398,7 @@ void fn_8038239C(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_80353A10(s32, void *, s32, void *, s32, s32, s32);
+extern "C" M2C_UNK OSCreateThread(s32, void *, s32, void *, s32, s32, s32);
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
@@ -15408,7 +15408,7 @@ extern s32 lbl_80570AAC;
 StreamRef guard;
 u64 id;
 void *mgr;
-if(!fn_80353A10(M2C_FIELD(arg0,s32*,0x54),(void*)fn_8038291C,(s32)arg0,(void*)(M2C_FIELD(arg0,s32*,0x58)+M2C_FIELD(arg0,s32*,0x60)),M2C_FIELD(arg0,s32*,0x60),arg1,1)) {
+if(!OSCreateThread(M2C_FIELD(arg0,s32*,0x54),(void*)fn_8038291C,(s32)arg0,(void*)(M2C_FIELD(arg0,s32*,0x58)+M2C_FIELD(arg0,s32*,0x60)),M2C_FIELD(arg0,s32*,0x60),arg1,1)) {
 M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
 M2C_FIELD(arg0,u32*,0x68)|=4;
@@ -15566,16 +15566,16 @@ s32 fn_803827B0(void *arg0) {
 }
 
 void fn_803827BC(void *arg0) {
-    M2C_UNK fn_80354340(s32);
-    fn_80354340(M2C_FIELD(arg0, s32 *, 0x54));
+    M2C_UNK OSSuspendThread(s32);
+    OSSuspendThread(M2C_FIELD(arg0, s32 *, 0x54));
 }
 
 #pragma dont_inline on
 void fn_803827C4(void *arg0) {
-    M2C_UNK fn_803540A0(s32);
+    M2C_UNK OSResumeThread(s32);
 
     if (fn_803827A4(arg0) == 0) {
-        fn_803540A0(M2C_FIELD(arg0, s32 *, 0x54));
+        OSResumeThread(M2C_FIELD(arg0, s32 *, 0x54));
     }
 }
 #pragma dont_inline reset
@@ -15608,11 +15608,11 @@ static inline s32 fn_80382880_flag(void *arg0, s32 mask) {
 
 #pragma global_optimizer off
 void fn_80382880(void *arg0) {
- M2C_UNK fn_803540A0(s32);
+ M2C_UNK OSResumeThread(s32);
  if (M2C_FIELD(arg0,volatile u32 *,0x68)&4) {
  if (!(M2C_FIELD(arg0,volatile u32 *,0x68)&0x10)) {
  M2C_FIELD(arg0,u32 *,0x68)|=0x10;
- fn_803540A0(M2C_FIELD(arg0,s32 *,0x54));
+ OSResumeThread(M2C_FIELD(arg0,s32 *,0x54));
  }
  }
 }

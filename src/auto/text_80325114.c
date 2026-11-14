@@ -452,9 +452,9 @@ void fn_80325630(s32 a, s32 b, s32 arg2, s32 c, Color32 *colors) {
 Color32 *arg4=colors;
 Pair32 *arg0=(Pair32 *)a;
 Pair32 *arg1=(Pair32 *)b;
-M2C_UNK fn_803139F0(M2C_UNK,M2C_UNK,M2C_UNK);
+M2C_UNK GXBegin(M2C_UNK,M2C_UNK,M2C_UNK);
 s32 i;
-fn_803139F0(0x80,0,4);
+GXBegin(0x80,0,4);
 *(volatile f32 *)0xCC008000=arg0->x;
 *(volatile f32 *)0xCC008000=arg0->y;
 if(arg4) *(volatile u32 *)0xCC008000=arg4[0].word;
@@ -526,8 +526,8 @@ void fn_80325CD0(const u64 *arg0, const void *arg1, s32 *arg2) {
     M2C_UNK GXClearVtxDesc();
     M2C_UNK GXSetVtxAttrFmt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK GXSetNumTexGens(M2C_UNK);
-    M2C_UNK fn_803139F0(M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80313C20(M2C_UNK, M2C_UNK);
+    M2C_UNK GXBegin(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK GXSetLineWidth(M2C_UNK, M2C_UNK);
     M2C_UNK GXSetChanMatColor(M2C_UNK, s32 *);
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetChanCtrl(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -563,8 +563,8 @@ void fn_80325CD0(const u64 *arg0, const void *arg1, s32 *arg2) {
     GXSetTevSwapModeTable(0, 0, 1, 2, 3);
     GXSetAlphaCompare(7, 0, 0, 7, 0);
     fn_803169A0(1, 4, 5, 0xF);
-    fn_80313C20(6, 0);
-    fn_803139F0(0xB0, 0, 5);
+    GXSetLineWidth(6, 0);
+    GXBegin(0xB0, 0, 5);
     temp_f1 = M2C_FIELD(arg0, f32 *, 0);
     temp_f3 = temp_f1 + M2C_FIELD(arg1, f32 *, 0);
     *(volatile f32 *)0xCC008000 = temp_f1;
@@ -1715,22 +1715,22 @@ void fn_80328DB0(BitObj *arg0, u32 arg1) {
 
 void fn_80328F10(BitObj *arg0, u8 arg1, s32 arg2) {
     M2C_UNK fn_803150E0(u8 *, s32, s32);
-    s32 fn_803151B0(u8 *);
-    s32 fn_803151C0(u8 *);
+    s32 GXGetTexObjWrapS(u8 *);
+    s32 GXGetTexObjWrapT(u8 *);
     M2C_UNK fn_80325E70(u8 *, s32, M2C_UNK);
     u8 *p;
     s32 a;
     s32 b;
 
     p = arg0->unk58 + arg1 * 0x20;
-    a = fn_803151B0(p);
-    b = fn_803151C0(p);
+    a = GXGetTexObjWrapS(p);
+    b = GXGetTexObjWrapT(p);
     fn_80325E70(p, arg2, 0);
     fn_803150E0(p, a, b);
 }
 
 void fn_80328FA0(void *arg0, u8 arg1, const s32 *arg2) {
-    M2C_UNK fn_80315140(void *, s32);
+    M2C_UNK GXInitTexObjUserData(void *, s32);
     s32 *dst;
 
     dst = (s32 *) (M2C_FIELD(arg0, u8 **, 0x58) + (arg1 << 5));
@@ -1742,7 +1742,7 @@ void fn_80328FA0(void *arg0, u8 arg1, const s32 *arg2) {
     dst[5] = arg2[5];
     dst[6] = arg2[6];
     dst[7] = arg2[7];
-    fn_80315140(dst, 0);
+    GXInitTexObjUserData(dst, 0);
 }
 
 #pragma push
@@ -1803,11 +1803,11 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     M2C_UNK GXSetNumChans();
     M2C_UNK GXSetChanCtrl();
     M2C_UNK fn_80315100();
-    void *fn_80315150();
-    s32 fn_803151A0();
-    M2C_UNK fn_80315350();
-    M2C_UNK fn_803153B0();
-    M2C_UNK fn_803153E0();
+    void *GXGetTexObjUserData();
+    s32 GXGetTexObjFmt();
+    M2C_UNK GXLoadTexObj();
+    M2C_UNK GXInitTlutObj();
+    M2C_UNK GXLoadTlut();
     M2C_UNK GXSetTevIndirect();
     M2C_UNK GXSetIndTexCoordScale();
     M2C_UNK GXSetIndTexOrder();
@@ -1930,16 +1930,16 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
         r = 0;
         for (i = 0; i < (M2C_FIELD(arg0, u32 *, 0x50) >> 28); i++) {
             ((u64 *)tmp)[0] = ((u64 *)src)[0]; ((u64 *)tmp)[1] = ((u64 *)src)[1]; ((u64 *)tmp)[2] = ((u64 *)src)[2]; ((u64 *)tmp)[3] = ((u64 *)src)[3];
-            if ((u32)(fn_803151A0(tmp) - 8) <= 1) {
-                u8 *o = fn_80315150(tmp);
+            if ((u32)(GXGetTexObjFmt(tmp) - 8) <= 1) {
+                u8 *o = GXGetTexObjUserData(tmp);
                 if (o != NULL) {
-                    fn_803153B0(objbuf, M2C_FIELD(o, s32 *, 8), M2C_FIELD(o, s32 *, 4), M2C_FIELD(o, u16 *, 0));
-                    fn_803153E0(objbuf, r);
+                    GXInitTlutObj(objbuf, M2C_FIELD(o, s32 *, 8), M2C_FIELD(o, s32 *, 4), M2C_FIELD(o, u16 *, 0));
+                    GXLoadTlut(objbuf, r);
                     fn_80315100(tmp, r);
                     r++;
                 }
             }
-            fn_80315350(tmp, i);
+            GXLoadTexObj(tmp, i);
             src += 8;
         }
     }
@@ -2220,18 +2220,18 @@ extern "C" void fn_8032A170(VNode8032A *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index) {
     extern const f32 lbl_803D8460[];
-    M2C_UNK fn_80315140(void *, s32);
-    u16 fn_80315180(void *);
-    u16 fn_80315160(void *);
+    M2C_UNK GXInitTexObjUserData(void *, s32);
+    u16 GXGetTexObjHeight(void *);
+    u16 GXGetTexObjWidth(void *);
     Quad32 data;
     s32 *p;
     f32 y;
     u16 x;
     if(index >= obj->unk50_0) { out->x=lbl_803D8460[0]; out->y=lbl_803D8460[0]; return; }
     data = *(Quad32 *)(obj->unk58 + (u8)index*32);
-    fn_80315140(&data,0);
-    y=fn_80315180(&data);
-    x=fn_80315160(&data);
+    GXInitTexObjUserData(&data,0);
+    y=GXGetTexObjHeight(&data);
+    x=GXGetTexObjWidth(&data);
     out->y=y; out->x=x;
 }
 #pragma cplusplus on
@@ -2811,7 +2811,7 @@ M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80314D70(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
     M2C_UNK fn_80314F80(void *, s32, u16, u16, s32, s32, s32, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80314FD0(void *, s32, s32, s32, f32, f32, f32, u8, s32);
-    M2C_UNK fn_80315140(void *, s32);
+    M2C_UNK GXInitTexObjUserData(void *, s32);
     void *result;
     void *node;
     s32 flag;
@@ -2824,7 +2824,7 @@ M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2) {
     flag = M2C_FIELD(node, u8 *, 0x21) != M2C_FIELD(node, u8 *, 0x22);
     if (M2C_FIELD(result, s32 *, 4) != 0) {
         fn_80314F80(arg0, M2C_FIELD(node, s32 *, 8), M2C_FIELD(node, u16 *, 2), M2C_FIELD(node, u16 *, 0), M2C_FIELD(node, s32 *, 4), M2C_FIELD(node, s32 *, 0xC), M2C_FIELD(node, s32 *, 0x10), flag, 0);
-        fn_80315140(arg0, M2C_FIELD(result, s32 *, 4));
+        GXInitTexObjUserData(arg0, M2C_FIELD(result, s32 *, 4));
     } else {
         fn_80314D70(arg0, M2C_FIELD(node, s32 *, 8), M2C_FIELD(node, u16 *, 2), M2C_FIELD(node, u16 *, 0), M2C_FIELD(node, s32 *, 4), M2C_FIELD(node, s32 *, 0xC), M2C_FIELD(node, s32 *, 0x10), flag);
     }

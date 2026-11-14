@@ -232,10 +232,10 @@ return width;
 #pragma fp_contract off
 #pragma global_optimizer off
 extern "C" void fn_802B3470(void *arg0,void *arg1,f32 x,f32 y,f32 z) {
-void fn_803139F0(s32,s32,s32);
+void GXBegin(s32,s32,s32);
 void fn_80314D70(void *,u32,u16,u16,u32,s32,s32,s32);
 void fn_80314FD0(void *,s32,s32,s32,s32,s32,f32,f32,f32);
-void fn_80315350(void *,s32);
+void GXLoadTexObj(void *,s32);
 extern TextureState3470 lbl_804A65C0;
 extern const f32 lbl_80575220;
 u8 tex[32];
@@ -259,13 +259,13 @@ if(state.kind!=lbl_804A65C0.kind || (u32)state.image!=(u32)lbl_804A65C0.image ||
 if(changed) {
 fn_80314D70(tex,state.image,tw,th,M2C_FIELD(arg1,u32*,8),0,0,0);
 fn_80314FD0(tex,M2C_FIELD(arg0,s32*,0x38),M2C_FIELD(arg0,s32*,0x3C),0,0,0,lbl_80575220,lbl_80575220,lbl_80575220);
-fn_80315350(tex,0);
+GXLoadTexObj(tex,0);
 lbl_804A65C0.kind=state.kind;
 lbl_804A65C0.image=state.image;
 lbl_804A65C0.wrapS=state.wrapS;
 lbl_804A65C0.wrapT=state.wrapT;
 }
-fn_803139F0(0x80,0,4);
+GXBegin(0x80,0,4);
 *(volatile f32*)0xCC008000=x;
 *(volatile f32*)0xCC008000=y;
 *(volatile f32*)0xCC008000=z;

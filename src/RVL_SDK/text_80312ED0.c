@@ -1,4 +1,4 @@
-/* Functions from 0x80312ED0 to 0x80313EDC, split off text_80302D10.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x80312ED0 to 0x80313764, split off text_80312ED0.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 typedef void *GXDataPointer;
 extern GXDataPointer const __GXDataC;
@@ -400,10 +400,10 @@ void fn_802B9A60(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5);
 #pragma use_lmw_stmw off
 void fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
-s32 fn_802BAB90(s32 arg0);
-s32 fn_802BABE0(s32 arg0);
-void fn_802BB4A0(void);
-void fn_802BC580(s32 arg0);
+s32 VISetPreRetraceCallback(s32 arg0);
+s32 VISetPostRetraceCallback(s32 arg0);
+void VIWaitForRetrace(void);
+void VISetNextFrameBuffer(s32 arg0);
 void VISetBlack(s32 arg0);
 s32 VIGetRetraceCount(void);
 u32 VIGetCurrentLine(void);
@@ -416,11 +416,11 @@ s32 fn_802BCB70(void);
 #pragma auto_inline off
 void fn_802BCB80(s32 arg0);
 #pragma pop
-void fn_802BD4A0(u8 arg0);
-void fn_802BD540(u8 arg0);
-void fn_802BD580(void);
-void fn_802BD5E0(void);
-void fn_802BD650(void);
+void __VISetYUVSEL(u8 arg0);
+void __VISetFilter4EURGB60(u8 arg0);
+void __VISetCGMS(void);
+void __VISetWSS(void);
+void __VISetClosedCaption(void);
 void fn_802BE5A0(void);
 void fn_802BE5B0(void);
 void fn_802BE5D0(void);
@@ -625,9 +625,9 @@ void fn_80303910(DSPTask *task);
 
 void __DVDFSInit(void);
 
-s32 fn_803039D0(const char *pathPtr);
+s32 DVDConvertPathToEntrynum(const char *pathPtr);
 
-s32 fn_80303CE0(s32 arg0, void *arg1);
+s32 DVDFastOpen(s32 arg0, void *arg1);
 
 static inline u32 myStrncpy(char *dest, char *src, u32 maxlen) {
  u32 i = maxlen;
@@ -635,23 +635,23 @@ static inline u32 myStrncpy(char *dest, char *src, u32 maxlen) {
  return maxlen - i;
 }
 #pragma dont_inline on
-u32 fn_80304040(s32 entry, char *path, u32 maxlen);
+u32 entryToPath(s32 entry, char *path, u32 maxlen);
 #pragma dont_inline off
 
 #pragma dont_inline off
 #pragma inline_depth(3)
-s32 fn_80303D50(const char *path,void *fileInfo);
-s32 fn_80304010(void);
+s32 DVDOpen(const char *path,void *fileInfo);
+s32 DVDClose(void);
 #pragma global_optimizer reset
 #pragma scheduling reset
 
-s32 fn_80304210(void *fileInfo, void *addr, s32 length, s32 offset, void *callback, s32 prio);
+s32 DVDReadAsyncPrio(void *fileInfo, void *addr, s32 length, s32 offset, void *callback, s32 prio);
 
-void fn_803042E0(s32 arg0, void *arg1);
+void cbForReadAsync(s32 arg0, void *arg1);
 
-s32 fn_80304300(void *fileInfo, void *addr, s32 length, s32 offset, s32 prio);
+s32 DVDReadPrio(void *fileInfo, void *addr, s32 length, s32 offset, s32 prio);
 
-void fn_80304430(void);
+void cbForReadSync(void);
 
 s32 fn_80304440(void *arg0);
 
@@ -668,39 +668,39 @@ void DVDInit(void);
 #pragma opt_common_subs off
 void fn_803046D0(void);
 #pragma opt_common_subs reset
-void fn_80304850(u32 arg0);
+void cbForStateReadingFST(u32 arg0);
 
 #pragma dont_inline reset
-void fn_803049E0(void);
+void FatalAlarmHandler(void);
 
-void fn_803049F0(u32 arg0);
+void cbForStateError(u32 arg0);
 
-void fn_80304B00(void);
+void cbForStoreErrorCode1(void);
 
-void fn_80304B20(void);
+void cbForStoreErrorCode2(void);
 
-s32 fn_80304B60(u32 arg0);
+s32 CategorizeError(u32 arg0);
 
-void fn_80304C60(void);
+void cbForStoreErrorCode3(void);
 
 #pragma push
 #pragma global_optimizer on
-void fn_80304D30();
+void cbForStateGettingError();
 #pragma pop
 
-void fn_80305240(u32 arg0);
+void cbForUnrecoveredError(u32 arg0);
 
-void fn_80305420(u32 intType);
+void cbForUnrecoveredErrorRetry(u32 intType);
 
-void fn_80305500(u32 arg0);
+void cbForStateGoToRetry(u32 arg0);
 
 #pragma global_optimizer off
-void fn_80305740(void);
+void stateCheckID(void);
 #pragma global_optimizer reset
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void fn_80305A80(u32 arg0);
+void cbForStateReadingTOC(u32 arg0);
 #pragma dont_inline on
 #pragma pop
 
@@ -708,21 +708,21 @@ void fn_80305A80(u32 arg0);
 #pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-void fn_80305C20(u32 arg0);
+void cbForStateReadingPartitionInfo(u32 arg0);
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
-void fn_803060A0(u32 arg0);
+void cbForStateOpenPartition(u32 arg0);
 
-void fn_80306230(u32 intType);
+void cbForStateOpenPartition2(u32 intType);
 
-void fn_803063A0(u32 arg0);
+void cbForStateCheckID1(u32 arg0);
 
 void fn_80306570(u32 arg0);
 
 #pragma push
 #pragma opt_propagation off
-void fn_80306710(void);
+void stateCoverClosed(void);
 #pragma opt_propagation reset
 #pragma pop
 
@@ -730,7 +730,7 @@ void fn_80306710(void);
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma scheduling 7400
-void fn_803067E0(void);
+void ResetAlarmHandler(void);
 #pragma pop
 
 #pragma scheduling reset
@@ -749,28 +749,28 @@ void fn_80306A30(u32 arg0);
 #pragma scheduling 750
 #pragma scheduling 750
 
-void fn_80306B20(void);
+void stateDownRotation(void);
 
 #pragma push
 #pragma opt_lifetimes off
-void fn_80306BF0(u32 arg0);
+void cbForStateDownRotation(u32 arg0);
 #pragma pop
 
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-void fn_80306E30(void);
+void stateCoverClosed_CMD(void);
 #pragma opt_lifetimes reset
 void fn_803044A0(s32 arg0, s32 arg1, s32 arg2);
 #pragma pop
-void fn_80306FB0(u32 intType);
+void cbForStateCoverClosed(u32 intType);
 
 #pragma opt_propagation off
 #pragma opt_common_subs off
-void fn_80307090(void);
+void cbForPrepareCoverRegister(void);
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
-void fn_80307220(void);
+void CoverAlarmHandler(void);
 
 #pragma global_optimizer off
 void fn_80307250(void);
@@ -779,7 +779,7 @@ void fn_80307250(void);
 void fn_80307B20();
 #pragma push
 #pragma opt_branch off
-void fn_80307570(void *arg0);
+void stateBusy(void *arg0);
 #pragma pop
 
 extern u32 lbl_8056F76C;
@@ -832,24 +832,24 @@ s32 fn_80308CE0(void);
 
 void fn_80308E20(void);
 
-void fn_80308E30(s32 arg0);
+void __BS2DVDLowCallback(s32 arg0);
 
 #pragma push
 #pragma opt_propagation off
 s32 __DVDGetCoverStatus(void);
 #pragma opt_propagation reset
 #pragma pop
-void fn_80308F10(void (*arg0)(s32, void *));
+void __DVDPrepareResetAsync(void (*arg0)(s32, void *));
 
-void fn_80309030(void);
+void Callback(void);
 
 void __DVDPrepareReset(void);
 
-s32 fn_80309180(void *arg0);
+s32 __DVDTestAlarm(void *arg0);
 
-s32 fn_803091A0(void);
+s32 __DVDStopMotorAsync(void);
 
-void fn_803091B0(void);
+void __DVDRestartMotor(void);
 
 void __DVDClearWaitingQueue(void);
 
@@ -920,37 +920,37 @@ void lowCallback(s32 arg0);
 s32 __DVDCheckDevice(void);
 #pragma global_optimizer reset
 
-s32 fn_8030A350(s32 arg0, void *arg1);
+s32 doTransactionCallback(s32 arg0, void *arg1);
 
-s32 fn_8030A410(s32 arg0, void *arg1);
+s32 doPrepareCoverRegisterCallback(s32 arg0, void *arg1);
 
-s32 fn_8030A4D0(void);
+s32 DVDLowFinalize(void);
 
 #pragma optimization_level 3
 s32 DVDLowInit(void);
 #pragma optimization_level reset
 #pragma global_optimizer off
-s32 fn_8030A790(void *arg0, void (*arg1)(u32));
+s32 DVDLowReadDiskID(void *arg0, void (*arg1)(u32));
 
 #pragma global_optimizer off
 #pragma push
 #pragma opt_propagation off
-s32 fn_8030A920(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5);
+s32 DVDLowOpenPartition(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5);
 #pragma pop
 #pragma push
 #pragma opt_propagation off
-s32 fn_8030AB90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+s32 DVDLowOpenPartitionWithTmdAndTicketView(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 #pragma pop
-s32 fn_8030AE00(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 DVDLowGetNoDiscBufferSizes(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8030B010(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8);
+s32 DVDLowGetNoDiscOpenPartitionParams(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8);
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
 
 #pragma push
 #pragma opt_propagation off
-s32 fn_8030B2B0(s32 arg0);
+s32 DVDLowClosePartition(s32 arg0);
 #pragma pop
 
 #pragma global_optimizer off
@@ -958,11 +958,11 @@ s32 DVDLowUnencryptedRead(void *arg0, u32 arg1, u32 arg2, void (*arg3)(u32));
 #pragma global_optimizer reset
 #pragma push
 #pragma global_optimizer off
-s32 fn_8030B5C0(s32 arg0, s32 arg1, void *arg2);
+s32 DVDLowStopMotor(s32 arg0, s32 arg1, void *arg2);
 #pragma pop
 #pragma push
 #pragma global_optimizer off
-s32 fn_8030B760(s32 arg0, s32 arg1);
+s32 DVDLowInquiry(s32 arg0, s32 arg1);
 #pragma pop
 
 #pragma push
@@ -981,14 +981,14 @@ s32 __EXIProbe(s32 chan);
 s32 EXISelect(s32 chan, s32 dev, s32 freq);
 #pragma pop
 
-s32 fn_8030BA40(s32 arg0);
+s32 DVDLowSetSpinupFlag(s32 arg0);
 
 #pragma opt_propagation off
-s32 fn_8030BA50(Arg8030BA50 arg0);
+s32 DVDLowReset(Arg8030BA50 arg0);
 #pragma opt_propagation reset
 #pragma push
 #pragma global_optimizer off
-s32 fn_8030BBD0(u32 arg0, u32 arg1, void (*arg2)(u32));
+s32 DVDLowAudioBufferConfig(u32 arg0, u32 arg1, void (*arg2)(u32));
 #pragma pop
 
 #pragma push
@@ -997,29 +997,29 @@ s32 DVDLowReportKey(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
 #pragma pop
 
 #pragma opt_propagation off
-s32 fn_8030BF10(s32 arg0,void *arg1);
+s32 DVDLowSetMaximumRotation(s32 arg0,void *arg1);
 #pragma opt_propagation reset
 #pragma global_optimizer off
-s32 fn_8030C0A0(void *arg0,u32 arg1,u32 arg2,void (*arg3)(void));
+s32 DVDLowRead(void *arg0,u32 arg1,u32 arg2,void (*arg3)(void));
 #pragma global_optimizer reset
 
 #pragma push
 #pragma opt_propagation off
-s32 fn_8030C250(s32 arg0,s32 arg1);
+s32 DVDLowSeek(s32 arg0,s32 arg1);
 #pragma pop
 
-s32 fn_8030C3D0(void);
+s32 DVDLowGetCoverRegister(void);
 
 M2C_UNK * fn_8030C3E0(void);
 
-M2C_UNK * fn_8030C3F0(void);
+M2C_UNK * DVDLowGetStatusRegister(void);
 
 #pragma opt_propagation off
-s32 fn_8030C400(void (*arg0)(void));
+s32 DVDLowPrepareCoverRegister(void (*arg0)(void));
 #pragma opt_propagation reset
 
 #pragma opt_propagation off
-s32 fn_8030C570(void *arg0);
+s32 DVDLowPrepareStatusRegister(void *arg0);
 #pragma opt_propagation reset
 
 M2C_UNK * DVDLowGetImmBufferReg(void);
@@ -1206,14 +1206,14 @@ void __GXInitGX(void);
 
 #pragma push
 #pragma opt_propagation off
-void fn_803117F0(s32 interrupt, void *context);
+void GXCPInterruptHandler(s32 interrupt, void *context);
 #pragma pop
 
 #pragma global_optimizer off
 void GXInitFifoBase(void *fifo, void *base, u32 size);
 
 #pragma opt_propagation off
-s32 fn_803119E0(void);
+s32 CPGPLinkCheck(void);
 #pragma opt_propagation reset
 #pragma global_optimizer off
 #pragma global_optimizer on
@@ -1225,11 +1225,11 @@ void GXSetCPUFifo(void *arg0);
 #pragma opt_common_subs off
 void GXSetGPFifo(void *arg0);
 #pragma pop
-s32 fn_80311F50(void);
+s32 __GXSaveFifo(void);
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
-u8 fn_80312050(void);
+u8 __GXIsGPFifoReady(void);
 
 s32 fn_80312060(void *arg0);
 
@@ -1296,12 +1296,12 @@ void GXSetMisc(s32 arg0, u32 arg1) {
 #pragma always_inline on
 void fn_80312F50(void) {
     extern GXDataPointer const __GXDataC;
-    void fn_80313770(void);
+    void __GXSetDirtyState(void);
     void PPCSync(void);
     void *gx = __GXDataC;
 
     if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
-        fn_80313770();
+        __GXSetDirtyState();
     }
     *(volatile s32 *)0xCC008000 = 0;
     *(volatile s32 *)0xCC008000 = 0;
@@ -1328,11 +1328,11 @@ void fn_80312FF0(void){
 extern GXDataPointer __GXData;
 extern volatile u16 *__memReg;
 u64 OSGetTime(void);
-u8 fn_80312050(void);
+u8 __GXIsGPFifoReady(void);
 u32 last,now;
 u32 check;
 s64 start;
-if(M2C_FIELD(__GXData,u8*,0x5FA) && fn_80312050()){
+if(M2C_FIELD(__GXData,u8*,0x5FA) && __GXIsGPFifoReady()){
 {
 u32 lo,hi,prev;
 u32 mem;
@@ -1368,7 +1368,7 @@ void fn_80313160(void){
 extern GXDataPointer __GXData;
 extern volatile u16 *__memReg;
 u64 OSGetTime(void);
-u8 fn_80312050(void);
+u8 __GXIsGPFifoReady(void);
 u32 last,now;
 u32 check;
 s64 start;
@@ -1376,8 +1376,8 @@ void *gx=__GXData;
 void fn_803121E0(void);
 void __GXInitRevisionBits(void);
 void PPCSync(void);
-void fn_80313770(void);
-if(M2C_FIELD(gx,u8*,0x5FA) && fn_80312050()){
+void __GXSetDirtyState(void);
+if(M2C_FIELD(gx,u8*,0x5FA) && __GXIsGPFifoReady()){
 {
 u32 prev,hi,lo;
 u32 mem;
@@ -1408,11 +1408,11 @@ while((s64)OSGetTime()-start<=50){}
 start=OSGetTime();
 while((s64)OSGetTime()-start<=5){}
 
-if(fn_80312050()) {
+if(__GXIsGPFifoReady()) {
 fn_803121E0();
 __GXInitRevisionBits();
 M2C_FIELD(gx,u32*,0x5FC)=0;
-if(M2C_FIELD(gx,u32*,0x5FC)) fn_80313770();
+if(M2C_FIELD(gx,u32*,0x5FC)) __GXSetDirtyState();
 *(volatile u32*)0xCC008000=0;
 *(volatile u32*)0xCC008000=0;
 *(volatile u32*)0xCC008000=0;
@@ -1430,7 +1430,7 @@ void fn_80313320(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK OSSleepThread(void *);
-    void fn_80313770(void);
+    void __GXSetDirtyState(void);
     void PPCSync(void);
     extern GXDataPointer __GXData;
     extern u8 lbl_80570610;
@@ -1442,7 +1442,7 @@ void fn_80313320(void) {
     gx = __GXData;
     *(volatile u32 *)0xCC008000 = 0x45000002;
     if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
-        fn_80313770();
+        __GXSetDirtyState();
     }
     *(volatile s32 *)0xCC008000 = 0;
     *(volatile s32 *)0xCC008000 = 0;
@@ -1588,7 +1588,7 @@ s32 fn_80313630(s32 arg0) {
 void fn_80313680(s32 arg0, void *arg1) {
     M2C_UNK OSClearContext(void *);
     M2C_UNK OSSetCurrentContext(void *);
-    M2C_UNK fn_803545C0(M2C_UNK *);
+    M2C_UNK OSWakeupThread(M2C_UNK *);
     extern volatile u16 *__peReg;
     extern s32 lbl_80570614;
     extern u8 lbl_80570610;
@@ -1604,7 +1604,7 @@ void fn_80313680(s32 arg0, void *arg1) {
         OSClearContext(ctx);
         OSSetCurrentContext(arg1);
     }
-    fn_803545C0(&lbl_80570608);
+    OSWakeupThread(&lbl_80570608);
 }
 
 void __GXPEInit(void) {
@@ -1629,196 +1629,31 @@ void __GXPEInit(void) {
 #pragma push
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw off
-void fn_80313770(void) {
- void fn_80315670(void); void __GXUpdateBPMask(void); void __GXSetMatrixIndex(s32); void __GXSetViewport(void); void __GXSetProjection(void);
- extern GXDataPointer __GXData;
- u8 *gx=__GXData;
- u32 dirty=M2C_FIELD(gx,u32*,0x5FC);
- if(dirty&1) fn_80315670();
- if(dirty&2) __GXUpdateBPMask();
- if(dirty&4) {
- u8 *data;
- *(volatile u8*)0xCC008000=0x61;
- data=__GXData;
- *(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x254);
- M2C_FIELD(data,u16*,2)=0;
- }
- if(dirty&8) __GXSetVCD();
- if(dirty&16) __GXSetVAT();
- if(dirty&24) __GXCalculateVLim();
- dirty &= 0xFFFFFF00;
- if(dirty) {
- u32 mask=dirty&0xF00;
- if(mask) {if(mask&256) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4106; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,168);}
-if(mask&512) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4107; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,172);}
-if(mask&1024) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4108; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,176);}
-if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,180);}
-}
- {u8 *p; u32 reg; u32 bits; bits=dirty&0x100F000;
- if(bits) {
- reg=0x100E;
- if(bits&0x1000000) {
- u32 value=(M2C_FIELD(gx,u32*,0x254)>>4)&7;
- *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x1009; *(volatile u32*)0xCC008000=value;
- }
- p=gx;
- bits=(bits>>12)&15;
- while(bits) {
- if(bits&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xB8);}
- bits>>=1; p+=4;reg++;
- }
- }}
- {u32 reg2; u32 reg; u8 *p; u32 bits; bits=dirty&0x2FF0000;
- if(bits) {
- reg=0x1040;
- if(bits&0x2000000) {
- u32 value=M2C_FIELD(gx,u32*,0x254)&15;
- *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x103F; *(volatile u32*)0xCC008000=value;
- }
- p=gx;bits=(bits>>16)&255;
- while(bits) {
- reg2=reg+16;
- if(bits&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xC8);
- *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg2; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xE8);}
- bits>>=1;reg++;p+=4;
- }
- }}
- if(dirty&0x4000000) {__GXSetMatrixIndex(0);__GXSetMatrixIndex(5);}
- if(dirty&0x10000000) __GXSetViewport();
- if(dirty&0x8000000) __GXSetProjection();
- M2C_FIELD(gx,u16*,2)=1;
- }
- M2C_FIELD(gx,u32*,0x5FC)=0;
-}
+void __GXSetDirtyState(void);
 #pragma pop
 #pragma scheduling 750
 #pragma pop
 #pragma push
 #pragma dont_inline off
 #pragma opt_prologue on
-void fn_803139F0(s32 arg0, s32 arg1, s16 arg2)
-{
-    void fn_80313770(void);
-    void *gx = __GXDataC;
-    if (M2C_FIELD(gx, s32 *, 0x5FC)) fn_80313770();
-    if (M2C_FIELD(gx, s32 *, 0) == 0) GXFlushPrimitive(gx);
-    *(volatile u8 *)0xCC008000 = arg1 | arg0;
-    *(volatile u16 *)0xCC008000 = arg2;
-}
+void GXBegin(s32 arg0, s32 arg1, s16 arg2);
 #pragma pop
-void fn_80313B40(void)
-{
-    extern GXDataPointer __GXData;
-    void *gx = __GXData;
-    u32 i;
-    u32 n;
+void __GXSendFlushPrim(void);
 
-    n = M2C_FIELD(gx, u16 *, 0x4) * M2C_FIELD(gx, u16 *, 0x6);
-    *(volatile u8 *)0xCC008000 = 0x98;
-    *(volatile u16 *)0xCC008000 = M2C_FIELD(gx, u16 *, 0x4);
-    for (i = 0; i < n; i += 4) {
-        *(volatile s32 *)0xCC008000 = 0;
-    }
-    M2C_FIELD(gx, u16 *, 0x2) = 1;
-}
+void GXSetLineWidth(u32 arg0, u32 arg1);
 
-void fn_80313C20(u32 arg0, u32 arg1) {
-    extern GXDataPointer __GXData;
-    void *gx = __GXData;
-    u32 reg = M2C_FIELD(gx, u32 *, 0x7C);
+void GXSetPointSize(u32 arg0, u32 arg1);
 
-    reg = __rlwimi(reg, arg0, 0, 24, 31);
-    reg = __rlwimi(reg, arg1, 16, 13, 15);
-    M2C_FIELD(gx, u32 *, 0x7C) = reg;
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x7C);
-    M2C_FIELD(gx, u16 *, 2) = 0;
-}
+void GXEnableTexOffsets(u32 arg0, u32 arg1, u32 arg2);
 
-void fn_80313C60(u32 arg0, u32 arg1) {
-    extern GXDataPointer __GXData;
-    void *gx = __GXData;
-    u32 reg = M2C_FIELD(gx, u32 *, 0x7C);
+void GXSetCullMode(u32 arg0);
 
-    reg = __rlwimi(reg, arg0, 8, 16, 23);
-    reg = __rlwimi(reg, arg1, 19, 10, 12);
-    M2C_FIELD(gx, u32 *, 0x7C) = reg;
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x7C);
-    M2C_FIELD(gx, u16 *, 2) = 0;
-}
+void fn_80313D10(u32 arg0);
 
-void fn_80313CA0(u32 arg0, u32 arg1, u32 arg2) {
-    extern GXDataPointer __GXData;
-    struct {
-        u8 pad0[2];
-        u16 bpSentNot;
-        u8 pad4[0x104];
-        u32 suTs0[8];
-    } *gx;
-    u32 reg;
-
-    gx = __GXData;
-    reg = gx->suTs0[arg0];
-    reg = __rlwimi(reg, arg1, 18, 13, 13);
-    reg = __rlwimi(reg, arg2, 19, 12, 12);
-    gx->suTs0[arg0] = reg;
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = gx->suTs0[arg0];
-    gx->bpSentNot = 0;
-}
-
-void fn_80313CE0(u32 arg0) {
- extern GXDataPointer __GXData;
- void *gx;
- u32 v;
- v = (arg0 >> 1) & 1;
- v = __rlwimi(v, arg0, 1, 30, 30);
- M2C_FIELD(gx = __GXData, u32 *, 0x254) = __rlwimi(M2C_FIELD(__GXData, u32 *, 0x254), v, 14, 16, 17);
- M2C_FIELD(gx, u32 *, 0x5FC) |= 4;
-}
-
-void fn_80313D10(u32 arg0) {
-    extern GXDataPointer __GXData;
-    void *gx = __GXData;
-
-    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0, 19, 12, 12);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = 0xFE080000;
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x254);
-    M2C_FIELD(gx, u16 *, 2) = 0;
-}
-
-void fn_80313D50(void) {
-    extern GXDataPointer __GXData;
-    void *gx;
-
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x254);
-    M2C_FIELD(gx, u16 *, 2) = 0;
-}
+void fn_80313D50(void);
 
 #pragma opt_lifetimes off
-void fn_80313D80(const RenderMode80313 *src, RenderMode80313 *dst, u16 x, u16 y) {
-u16 dx = x * 2;
-u16 dy = y * 2;
-u32 scaled;
-u32 mode;
-if(src != dst) *dst = *src;
-mode = src->tvMode & 3;
-dst->fbWidth = src->fbWidth - dx;
-scaled = (u32)(dy * src->efbHeight) / src->xfbHeight;
-dst->efbHeight = src->efbHeight - scaled;
-if(src->xfbMode == 0 && mode == 0) dst->xfbHeight = src->xfbHeight - dy / 2;
-else dst->xfbHeight = src->xfbHeight - dy;
-dst->viWidth = src->viWidth - dx;
-if(mode == 1) dst->viHeight = src->viHeight - dy * 2;
-else dst->viHeight = src->viHeight - dy;
-dst->viXOrigin = src->viXOrigin + x;
-dst->viYOrigin = src->viYOrigin + y;
-}
+void fn_80313D80(const RenderMode80313 *src, RenderMode80313 *dst, u16 x, u16 y);
 #pragma opt_lifetimes reset
 void GXSetDispCopySrc(u32 arg0, u32 arg1, s32 arg2, s32 arg3);
 
@@ -1894,37 +1729,37 @@ void fn_80315100(void *arg0, s32 arg1);
 
 M2C_UNK fn_80315110(u32 *arg0, s32 arg1, s32 arg2);
 
-void fn_80315140(void *arg0, s32 arg1);
+void GXInitTexObjUserData(void *arg0, s32 arg1);
 
-s32 fn_80315150(void *arg0);
+s32 GXGetTexObjUserData(void *arg0);
 
-u16 fn_80315160(void *arg0);
+u16 GXGetTexObjWidth(void *arg0);
 
-u16 fn_80315180(void *arg0);
+u16 GXGetTexObjHeight(void *arg0);
 
-s32 fn_803151A0(void *arg0);
+s32 GXGetTexObjFmt(void *arg0);
 
-s32 fn_803151B0(s32 *arg0);
+s32 GXGetTexObjWrapS(s32 *arg0);
 
-s32 fn_803151C0(u32 *arg0);
+s32 GXGetTexObjWrapT(u32 *arg0);
 
-s32 fn_803151D0(void *arg0);
+s32 GXGetTexObjMipMap(void *arg0);
 
-void fn_803151E0(u8 *arg0,s32 arg1,s32 arg2);
+void GXLoadTexObjPreLoaded(u8 *arg0,s32 arg1,s32 arg2);
 
 #pragma push
 #pragma scheduling on
 #pragma global_optimizer on
 #pragma opt_lifetimes off
-Ret80315350 fn_80315350(Arg80315350 *arg0, s32 arg1);
+Ret80315350 GXLoadTexObj(Arg80315350 *arg0, s32 arg1);
 #pragma pop
 
-M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3);
+M2C_UNK GXInitTlutObj(u32 *arg0, u32 arg1, s32 arg2, u16 arg3);
 
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling 8240
-void fn_803153E0(void *arg0, s32 arg1);
+void GXLoadTlut(void *arg0, s32 arg1);
 #pragma scheduling reset
 #pragma pop
 
@@ -1932,16 +1767,16 @@ void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32
 
 void GXInitTlutRegion(u32 *arg0, u32 arg1, u32 arg2);
 
-void fn_80315550(void);
+void GXInvalidateTexAll(void);
 
-s32 fn_803155A0(s32 arg0);
+s32 GXSetTexRegionCallback(s32 arg0);
 
-s32 fn_803155C0(s32 arg0);
+s32 GXSetTlutRegionCallback(s32 arg0);
 
-void fn_803155E0(u32 arg0, u32 arg1);
+void __SetSURegs(u32 arg0, u32 arg1);
 
 #pragma dont_inline on
-void fn_80315670(void);
+void __GXSetSUTexRegs(void);
 
 void __GXSetTmemConfig(u32 config);
 

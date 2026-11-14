@@ -1,4 +1,4 @@
-/* Functions from 0x8034D230 to 0x80350718, split off text_8034D230.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x8034D230 to 0x8034E810, split off text_8034D230.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 typedef struct { char shutdown[52]; char suspend[52]; char sync[64]; } OSNetMessages;
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
@@ -1036,7 +1036,7 @@ void IPCInterruptHandler(s32 arg0, s32 arg1);
 #pragma dont_inline reset
 s32 IPCCltInit(void);
 
-s32 fn_8033BB40(void);
+s32 IPCCltReInit(void);
 
 s32 __ios_Ipc2(void *arg0, s32 arg1);
 
@@ -1044,34 +1044,34 @@ s32 IOS_OpenAsync(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 IOS_Open(const char *arg0, s32 arg1);
 
-s32 fn_8033C050(s32 arg0, s32 arg1, s32 arg2);
+s32 IOS_CloseAsync(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_8033C110(s32 arg0);
+s32 IOS_Close(s32 arg0);
 
-s32 fn_8033C1C0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 IOS_ReadAsync(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_8033C2C0(s32 arg0, void *arg1, s32 arg2);
+s32 IOS_Read(s32 arg0, void *arg1, s32 arg2);
 
-s32 fn_8033C3D0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 IOS_WriteAsync(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_8033C4D0(s32 arg0, void *arg1, s32 arg2);
+s32 IOS_Write(s32 arg0, void *arg1, s32 arg2);
 
-s32 fn_8033C5E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 IOS_SeekAsync(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 s32 IOS_IoctlAsync(s32 arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, s32 arg5, void *arg6, s32 arg7);
 
-s32 fn_8033C800(s32 arg0, u32 arg1, void *arg2, u32 arg3, void *arg4, u32 arg5);
+s32 IOS_Ioctl(s32 arg0, u32 arg1, void *arg2, u32 arg3, void *arg4, u32 arg5);
 
-s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 __ios_Ioctlv(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_8033CA70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+s32 IOS_IoctlvAsync(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
-s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 IOS_IoctlvReboot(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma pop
 
 s32 iosCreateHeap(s32 base, s32 size);
@@ -1719,7 +1719,7 @@ void __OSContextInit(void);
 #pragma dont_inline reset
 void OSReport(const char *fmt, ...);
 
-void fn_8034CB60(void);
+void OSVReport(void);
 
 #pragma push
 #pragma dont_inline on
@@ -1927,13 +1927,13 @@ void fn_8034D760(s32 arg0) {
 #pragma dont_inline on
 #pragma global_optimizer off
 void fn_8034D770(void) {
-void ESP_CloseLib(void); BOOL OSPlayTimeIsLimited(void); M2C_UNK __OSGetPlayTime(void *,s32 *,s32 *); void fn_80352510(void); void fn_803525C0(void); s32 fn_80356A50(void); void __OSInitMemoryProtection(void); void __OSInitIPCBuffer(void); void fn_8030A4D0(void); void DVDLowInit(void);
+void ESP_CloseLib(void); BOOL OSPlayTimeIsLimited(void); M2C_UNK __OSGetPlayTime(void *,s32 *,s32 *); void fn_80352510(void); void fn_803525C0(void); s32 fn_80356A50(void); void __OSInitMemoryProtection(void); void __OSInitIPCBuffer(void); void DVDLowFinalize(void); void DVDLowInit(void);
 s32 ESP_InitLib(void); s32 ESP_DiGetTicketView(s32,void *); s32 ESP_DiGetTmd(void *,s32 *);
-void fn_8030B2B0(void (*)(s32)); void DVDLowUnencryptedRead(void *,u32,u32,void (*)(s32));
-void fn_8030AB90(u32,void *,s32,void *,s32,s32,void (*)(s32));
-void fn_8030A920(u32,s32,s32,s32,void *,void (*)(s32));
+void DVDLowClosePartition(void (*)(s32)); void DVDLowUnencryptedRead(void *,u32,u32,void (*)(s32));
+void DVDLowOpenPartitionWithTmdAndTicketView(u32,void *,s32,void *,s32,s32,void (*)(s32));
+void DVDLowOpenPartition(u32,s32,s32,s32,void *,void (*)(s32));
 s32 ESP_GetTicketViews(u64,void *,u32 *); s32 ESP_LaunchTitle(u64,void *);
-void fn_8030A790(void *,void (*)(s32)); void DCStoreRange(void *,s32);
+void DVDLowReadDiskID(void *,void (*)(s32)); void DCStoreRange(void *,s32);
 extern s32 lbl_80570718; extern s32 lbl_80570720;
 extern char lbl_804285D0[],lbl_804285F4[]; extern u8 lbl_804EE000[];
 u32 count; s32 size,type,remain;
@@ -1954,7 +1954,7 @@ if(OSPlayTimeIsLimited()) {type=0;remain=-1;__OSGetPlayTime(ticket,&type,&remain
 }
 if(rc==0){part=table;table[1]=*(u32 *)0x80003194;table[0]=*(u32 *)0x80003198;}
 else {
-lbl_80570720=0;fn_8030B2B0(fn_8034D760);
+lbl_80570720=0;DVDLowClosePartition(fn_8034D760);
 while (*(volatile s32 *)&lbl_80570720 == 0) {}
 if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x398); fn_80352510(); }
 
@@ -1972,12 +1972,12 @@ if(!part){p=table+8;for(i=0;i<header[2];p+=2,i++){if(p[1]==(u32)lbl_80570718)par
 if(!part){OSReport(lbl_804285F4);fn_80352510();}
 *(volatile u32 *)0x80003194=part[1];*(volatile u32 *)0x80003198=part[0];
 lbl_80570720=0;
-if (*(u8 *)0x80003187==0x80) fn_8030AB90(part[0],ticket,size,tmd,0,0,fn_8034D760);
-else fn_8030A920(part[0],0,0,0,tmd,fn_8034D760);
+if (*(u8 *)0x80003187==0x80) DVDLowOpenPartitionWithTmdAndTicketView(part[0],ticket,size,tmd,0,0,fn_8034D760);
+else DVDLowOpenPartition(part[0],0,0,0,tmd,fn_8034D760);
 while (*(volatile s32 *)&lbl_80570720 == 0) {}
 if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x3EB); fn_80352510(); }
 
-lbl_80570720=0;fn_8030B2B0(fn_8034D760);
+lbl_80570720=0;DVDLowClosePartition(fn_8034D760);
 while (*(volatile s32 *)&lbl_80570720 == 0) {}
 if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x3F5); fn_80352510(); }
 
@@ -1987,7 +1987,7 @@ rc=ESP_InitLib();if(rc!=0){OSReport(lbl_804285D0,rc,0x400);fn_803525C0();}
 rc=ESP_GetTicketViews(title,0,&count);if(count!=1 || rc!=0){OSReport(lbl_804285D0,rc,0x409);fn_803525C0();}
 views=OSAllocFromMEM1ArenaLo((count*0xD8+31)&~31,32);
 rc=ESP_GetTicketViews(title,views,&count);if(rc!=0){OSReport(lbl_804285D0,rc,0x412);fn_803525C0();}
-fn_8030A4D0();
+DVDLowFinalize();
 mem=*(u32 *)0x8000311C;arena=*(u32 *)0x80003120;
 DCStoreRange((void *)0x80003100,0x100);
 rc=ESP_LaunchTitle(title,views);if(rc!=0){OSReport(lbl_804285D0,rc,0x422);fn_803525C0();}
@@ -2000,14 +2000,14 @@ if(mem<*(u32 *)0x8000311C){
 *(u32 *)0x8000311C=mem;
 }
 if(arena<*(u32 *)0x80003120)__OSInitMemoryProtection();
-__OSInitIPCBuffer();IPCReInit();fn_8033BB40();DVDLowInit();
-lbl_80570720=0;fn_8030A790(lbl_804EE000,fn_8034D760);
+__OSInitIPCBuffer();IPCReInit();IPCCltReInit();DVDLowInit();
+lbl_80570720=0;DVDLowReadDiskID(lbl_804EE000,fn_8034D760);
 while (*(volatile s32 *)&lbl_80570720 == 0) {}
 if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x44E); fn_80352510(); }
 
 lbl_80570720=0;
-if (*(u8 *)0x80003187==0x80) fn_8030AB90(part[0],ticket,size,tmd,0,0,fn_8034D760);
-else fn_8030A920(part[0],0,0,0,tmd,fn_8034D760);
+if (*(u8 *)0x80003187==0x80) DVDLowOpenPartitionWithTmdAndTicketView(part[0],ticket,size,tmd,0,0,fn_8034D760);
+else DVDLowOpenPartition(part[0],0,0,0,tmd,fn_8034D760);
 while (*(volatile s32 *)&lbl_80570720 == 0) {}
 if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x465); fn_80352510(); }
 
@@ -2054,7 +2054,7 @@ end:
 #pragma global_optimizer on
 #pragma opt_common_subs off
 void fn_8034DED0(s32 entry,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 argc,s32 *argv){
-s32 OSDisableInterrupts(void);s32 OSEnableInterrupts(void);M2C_UNK __OSMaskInterrupts(s32);M2C_UNK __OSUnmaskInterrupts(s32);void OSReport(const char*,...);void ICInvalidateRange(void*,u32);void fn_80351870(u32);void fn_80308840(s32);void fn_80308850(void);void fn_80308F10(void(*)(void));
+s32 OSDisableInterrupts(void);s32 OSEnableInterrupts(void);M2C_UNK __OSMaskInterrupts(s32);M2C_UNK __OSUnmaskInterrupts(s32);void OSReport(const char*,...);void ICInvalidateRange(void*,u32);void fn_80351870(u32);void fn_80308840(s32);void fn_80308850(void);void __DVDPrepareResetAsync(void(*)(void));
 void fn_80308500(void*,void*,u32,s32,s32,s32);s32 fn_803086D0(void*);void fn_80352510(void);
 s32 ESP_InitLib(void);s32 ESP_GetTitleId(void*);void ESP_CloseLib(void);
 s32 fn_8021AD08(char*,u32,const char*,...);s32 fn_8021C64C(const char*,const char*,s32);
@@ -2072,7 +2072,7 @@ fn_80351870(0xBA2CF);
 params=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(28,1);
 params[0]=1;params[1]=arg1;params[3]=arg2;params[4]=arg3;params[5]=arg4;
 if(!arg4){params[6]=(s32)((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(0x2000,1);if((u32)lbl_80570718==2&&!__OSInReboot)fn_8034D510((void*)params[6],argc,argv);else fn_8034D230((void*)params[6],argc,argv);}
-DVDInit();fn_80308840(1);fn_80308850();lbl_80570728=0;fn_80308F10(fn_8034D720);
+DVDInit();fn_80308840(1);fn_80308850();lbl_80570728=0;__DVDPrepareResetAsync(fn_8034D720);
 __OSMaskInterrupts(-16);__OSUnmaskInterrupts(16);OSEnableInterrupts();
 while(*(volatile s32*)&lbl_80570728!=1){}
 fn_8034D770();
@@ -2135,90 +2135,10 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
  fn_8034DED0(-1,arg1,a,b,0,count+1,args);
 }
 
-void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
- s32 fn_8034FEF0(const u8*,s32,s32,s32,s32*);
- u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row;
- nextLine:
- if(height-24<top) return;
- x=left;dst=buffer+2*(left+top*width);
- while((s8)*text) {
- if((s8)*text==10){top+=lineHeight;text++;goto nextLine;}
- if(width-48<x){top+=lineHeight;goto nextLine;}
- for(row=0;row<24;row++){tile=(row&7)+(row>>3)*24;glyph[tile]=0;glyph[tile+8]=0;glyph[tile+16]=0;}
- text=((s8*(*)(const u8*,s32,s32,s32,s32*))fn_8034FEF0)((const u8*)text,(s32)glyph,0,6,&advance);
- for(row=0,rowOffset=0;row<24;row++,rowOffset+=width){
- u32 *rowData=&glyph[(row&7)+(row>>3)*24];
- s32 currentX; u32 col;
- for(currentX=x,col=0;col<24;currentX++,col++){
- struct {s32 value;} pixel; s32 off;
- pixel.value=*(rowData+(col&~7)); pixel.value=((u32)pixel.value>>((7-(col&7))*4))&15;
- if(pixel.value){off=2*((s32)col+rowOffset);pixel.value=(s32)color[0]*pixel.value;
- pixel.value = (pixel.value*239)/255; dst[off]=pixel.value/15+16;
- if(currentX&1){dst[off-1]=color[1];dst[off+1]=color[2];}
- else {dst[off-1]=color[2];dst[off+1]=color[1];}
- }}}
- x+=advance;dst+=advance*2;
- }
-}
+void ScreenReport(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text);
 
 #pragma pop
-void fn_8034EB40(s16 arg0, s16 arg1) {
-    typedef struct VIConfig8034EB40 {
-        s32 unk0;
-        s16 unk4;
-        s16 unk6;
-        s16 unk8;
-        s16 unkA;
-        s16 unkC;
-        s16 unkE;
-        s16 unk10;
-        s32 unk14;
-        u8 pad[0x30];
-    } VIConfig8034EB40;
-    u32 VIGetTvFormat();
-    void fn_802BBA30(void *);
-    void fn_802BC100(s32, s32, s32, s32);
-    VIConfig8034EB40 cfg;
-
-    cfg.unk4 = arg0;
-    cfg.unk6 = 0x1E0;
-    cfg.unk8 = arg1;
-    cfg.unkA = 0x28;
-    cfg.unkE = 0x280;
-    cfg.unk10 = arg1;
-    switch (VIGetTvFormat()) {
-    case 0:
-    case 2:
-        if (*(volatile u16 *)0xCC00206C & 1) {
-            cfg.unk0 = 2;
-            cfg.unkC = 0;
-            cfg.unk14 = 0;
-        } else {
-            cfg.unk0 = 0;
-            cfg.unkC = 0;
-            cfg.unk14 = 1;
-        }
-        break;
-    case 5:
-        if (*(volatile u16 *)0xCC00206C & 1) {
-            cfg.unk0 = 0x16;
-            cfg.unkC = 0;
-            cfg.unk14 = 0;
-        } else {
-            cfg.unk0 = 0x14;
-            cfg.unkC = 0;
-            cfg.unk14 = 1;
-        }
-        break;
-    case 1:
-        cfg.unk0 = 4;
-        cfg.unkC = 0x2F;
-        cfg.unk14 = 1;
-        break;
-    }
-    fn_802BBA30(&cfg);
-    fn_802BC100(0, 0, 0x280, 0x1E0);
-}
+void fn_8034EB40(s16 arg0, s16 arg1);
 
 #ifndef GXCOLOR_DEFINED
 #define GXCOLOR_DEFINED
@@ -2227,86 +2147,8 @@ typedef struct GXColor { u8 r, g, b, a; } GXColor;
 typedef struct OSFatalParam { GXColor fg; GXColor bg; const char *msg; } OSFatalParam;
 #pragma push
 #pragma dont_inline on
-void OSFatal(GXColor fg, GXColor bg, const char *msg) {
-    s32 OSDisableInterrupts(void);
-    s32 OSEnableInterrupts(void);
-    s32 OSDisableScheduler(void);
-    void OSClearContext(void *);
-    void OSSetCurrentContext(void *);
-    void __OSStopAudioSystem(void);
-    void fn_802BAF50(void);
-    M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
-    void VISetBlack(s32);
-    void fn_802BC460(void);
-    void fn_802BAB90(s32);
-    void fn_802BABE0(s32);
-    u32 VIGetRetraceCount(void);
-    u64 OSGetTime(void);
-    s32 fn_80351DD0(s32, u32);
-    void fn_8030DB40(s32, void *);
-    s32 EXIDeselect(s32);
-    s32 EXILock(s32, s32, s32);
-    s32 EXISync(s32);
-    s32 EXIUnlock(s32);
-    void *__OSSetExceptionHandler(u8, void *);
-    void OSDefaultExceptionHandler(void);
-    void fn_80313160(void);
-    void OSSetArenaLo(s32);
-    void OSSetArenaHi(s32);
-    s32 OSGetArenaHi(void);
-    void OSSwitchFiber(void *, s32);
-    void fn_8034EE50(void);
-    extern u8 lbl_804EE020[712];
-    extern OSFatalParam lbl_804EE2E8;
-    u32 retrace;
-    s64 start;
-    volatile OSFatalParam *fp;
-
-    OSDisableInterrupts();
-    OSDisableScheduler();
-    OSClearContext(lbl_804EE020);
-    OSSetCurrentContext(lbl_804EE020);
-    __OSStopAudioSystem();
-    fn_802BAF50();
-    __OSUnmaskInterrupts(0x80);
-    VISetBlack(1);
-    fn_802BC460();
-    fn_802BAB90(0);
-    fn_802BABE0(0);
-    OSEnableInterrupts();
-    retrace = VIGetRetraceCount();
-    while ((s32)(VIGetRetraceCount() - retrace) < 1) {
-    }
-    start = OSGetTime();
-    while (fn_80351DD0(0, 0) == 0 && (s64)(OSGetTime() - start) < (*(u32 *)0x800000F8 / 4 / 1000) * 1000) {
-    }
-    OSDisableInterrupts();
-    fn_80351DD0(1, 0);
-    fn_8030DB40(0, 0);
-    fn_8030DB40(2, 0);
-    while (!EXILock(0, 1, 0)) {
-        EXISync(0);
-        EXIDeselect(0);
-        EXIUnlock(0);
-    }
-    EXIUnlock(0);
-    while ((*(volatile u32 *)0xCD00680C & 1) == 1) {
-    }
-    __OSSetExceptionHandler(8, OSDefaultExceptionHandler);
-    fn_80313160();
-    OSSetArenaLo(0x81400000);
-    if (*(s32 *)0x80000038 == 0) {
-        OSSetArenaHi(*(s32 *)0x80003110);
-    } else {
-        OSSetArenaHi(*(s32 *)0x80000038);
-    }
-    fp = &lbl_804EE2E8;
-    fp->fg = fg;
-    fp->bg = bg;
-    fp->msg = msg;
-    OSSwitchFiber(fn_8034EE50, OSGetArenaHi());
+void OSFatal(GXColor fg, GXColor bg, const char *msg);
 #pragma pop
-}
 
 static inline GXColor RGB2YUV(GXColor rgb) {
     f32 Y, Cb, Cr;
@@ -2336,122 +2178,18 @@ static inline void FillXfbColors8034EE50(u8 *p, const GXColor *color) {
 }
 
 static inline void DrawMsg8034EE50(u8 *xfb, GXColor fg, u8 *fontData, OSFatalParam *fp) {
-    ((void (*)(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *))fn_8034E810)(xfb, 640, 480, (u8 *)&fg, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)fp->msg);
+    ((void (*)(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *))ScreenReport)(xfb, 640, 480, (u8 *)&fg, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)fp->msg);
 }
 
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-void fn_8034EE50(void) {
-    s32 OSEnableInterrupts(void);
-    s32 OSDisableInterrupts(void);
-    u32 strlen(const char *);
-    void *memmove(void *, const void *, u32);
-    s32 OSGetArenaLo(void);
-    s32 fn_8034FB10(void *, s32);
-    void fn_802BC580(void *);
-    void fn_802BC460(void);
-    u32 VIGetRetraceCount(void);
-    void VISetBlack(s32);
-    M2C_UNK DCFlushRange(void *, s32);
-    void OSReport(const char *, ...);
-    void PPCHalt(void);
-    void fn_8034EB40(s16, s16);
-    extern OSFatalParam lbl_804EE2E8;
-    GXColor bgColor;
-    u8 *fontData;
-    u8 *xfb;
-    const char *s;
-    OSFatalParam *fp;
-    u32 len;
-    u32 retrace;
-
-    OSEnableInterrupts();
-    fp = &lbl_804EE2E8;
-    s = fp->msg;
-    len = strlen(s) + 1;
-    fp->msg = memmove(((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(len, 32), s, len);
-    fontData = ((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(0xA1004, 32);
-    fn_8034FB10(fontData, ((s32 (*)(void))OSGetArenaLo)());
-    xfb = ((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(640 * 480 * 2, 32);
-    bgColor = RGB2YUV(fp->bg);
-    FillXfbColors8034EE50(xfb, &bgColor);
-    fn_802BC580(xfb);
-    ((void (*)(s16, s16))fn_8034EB40)(640, 480);
-    fn_802BC460();
-    retrace = VIGetRetraceCount();
-    while ((s32)(VIGetRetraceCount() - retrace) < 2) {
-    }
-    DrawMsg8034EE50(xfb, RGB2YUV(fp->fg), fontData, fp);
-    DCFlushRange(xfb, 640 * 480 * 2);
-    VISetBlack(0);
-    fn_802BC460();
-    retrace = VIGetRetraceCount();
-    while ((s32)(VIGetRetraceCount() - retrace) < 1) {
-    }
-    OSDisableInterrupts();
-    OSReport(lbl_8056F940, fp->msg);
-    PPCHalt();
-}
+void fn_8034EE50(void);
 #pragma pop
 
 #pragma push
 #pragma global_optimizer off
-s32 fn_8034F440(u32 arg0, u16 arg1) {
-    extern u16 lbl_80428640[];
-    extern u16 lbl_804287C0[];
-    s32 hi;
-    u32 lo;
-    s32 idx;
-    BOOL valid;
-
-    if (arg0 == 1) {
-        if (arg1 >= 0x20 && arg1 <= 0xDF) {
-            return lbl_80428640[arg1 - 0x20];
-        }
-        if (arg1 > 0x889E && arg1 <= 0x9872) {
-            hi = (arg1 >> 8) & 0xFF;
-            hi -= 0x88;
-            hi *= 0xBC;
-            lo = arg1 & 0xFF;
-            valid = FALSE;
-            if (lo >= 0x40 && lo <= 0xFC && lo != 0x7F) {
-                valid = TRUE;
-            }
-            if (!valid) {
-                return 0;
-            }
-            idx = lo - 0x40;
-            if (idx >= 0x40) {
-                idx--;
-            }
-            return hi + idx + 0x2BE;
-        }
-        if (arg1 >= 0x8140 && arg1 < 0x879E) {
-            hi = (arg1 >> 8) & 0xFF;
-            hi -= 0x81;
-            hi *= 0xBC;
-            lo = arg1 & 0xFF;
-            valid = FALSE;
-            if (lo >= 0x40 && lo <= 0xFC && lo != 0x7F) {
-                valid = TRUE;
-            }
-            if (!valid) {
-                return 0;
-            }
-            idx = lo - 0x40;
-            if (idx >= 0x40) {
-                idx--;
-            }
-            return lbl_804287C0[hi + idx];
-        }
-    } else {
-        if ((u16) (arg1 + 0xFFDF) <= 0xDE) {
-            return arg1 - 0x20;
-        }
-    }
-    return 0;
-}
+s32 fn_8034F440(u32 arg0, u16 arg1);
 
 typedef struct YazHdr8034F580 { u32 tag; s32 size; s32 link; s32 data; u32 flags[1]; } YazHdr8034F580;
 static inline s32 YazCopy8034F580(u8 *dst, s32 out, s32 from, s32 count) {
@@ -2461,71 +2199,13 @@ static inline s32 YazCopy8034F580(u8 *dst, s32 out, s32 from, s32 count) {
 }
 #pragma push
 #pragma optimization_level 3
-void fn_8034F580(u8 *src, u8 *dst) {
-s32 size;
-s32 i, from, out, link, count, bits;
-s32 flags;
-s32 pair;
-s32 data;
-s32 mask;
-mask=16;
-data=M2C_FIELD(src,u32*,12);
-size=M2C_FIELD(src,s32*,4);
-link=M2C_FIELD(src,s32*,8);
-out=0; bits=0;
-do {
-if(bits==0) { flags=*(u32 *)(src+mask); mask+=4; bits=32; }
-if(flags & 0x80000000) dst[out++]=src[data++];
-else {
-pair=(src[link]<<8)|src[link+1];
-count=pair>>12;
-from=out-(pair&0xfff);
-link+=2;
-if(count==0) count=src[data++]+18;
-else count+=2;
-for(i=0;i<count;i++,out++,from++) { dst[out]=dst[from-1]; }
-}
-flags=(u32)flags<<1;
-bits--;
-} while(out<size);
-}
+void fn_8034F580(u8 *src, u8 *dst);
 #pragma pop
 
 #pragma pop
-u16 fn_8034F730(void) {
-    extern M2C_UNK fn_8034FC30();
-    extern u16 lbl_8056F948;
-    extern void *lbl_80570730;
-    s32 enc;
+u16 fn_8034F730(void);
 
-    if (lbl_8056F948 != 0xFFFF) {
-        return lbl_8056F948;
-    }
-    if (*(s32 *)0x800000CC == 0) {
-        enc = (*(volatile u16 *)0xCC00206E >> 1) & 1;
-        lbl_8056F948 = enc;
-    } else {
-        lbl_8056F948 = enc = 0;
-    }
-    lbl_80570730 = fn_8034FC30;
-    return enc;
-}
-
-u16 OSSetFontEncode(u16 encode) {
-    extern M2C_UNK fn_8034FD30();
-    extern u16 lbl_8056F948;
-    extern void *lbl_80570730;
-    u16 old;
-
-    old = fn_8034F730();
-    if (encode <= 5) {
-        lbl_8056F948 = encode;
-        if (3 <= encode && encode <= 5) {
-            lbl_80570730 = fn_8034FD30;
-        }
-    }
-    return old;
-}
+u16 OSSetFontEncode(u16 encode);
 
 s32 __OSReadROM(void *arg0, s32 arg1, s32 arg2);
 
@@ -2548,298 +2228,31 @@ static inline u32 GetFontSize8034F800(u8 *buf) {
     return 0;
 }
 
-s32 fn_8034F800(s32 arg0, s32 arg1, void *font) {
-    extern const u32 lbl_805755B0;
-    extern const u32 lbl_805755B4;
-    u32 size;
+s32 fn_8034F800(s32 arg0, s32 arg1, void *font);
 
-    if ((u32)arg1 == 1) {
-        ReadROM8034F800((u8 *)arg0, 0x4D000, 0x1AFF00);
-    } else {
-        ReadROM8034F800((u8 *)arg0, 0x3000, 0x1FCF00);
-    }
-    size = GetFontSize8034F800((u8 *)arg0);
-    if (size == 0) {
-        return 0;
-    }
-    fn_8034F580((u8 *)arg0, font);
-    if ((u32)arg1 == 1) {
-        u16 mark[4];
-        s32 code;
-        u8 *image;
-        s32 sheet, row, col;
-        s32 y;
-        *(u32 *)&mark[0] = lbl_805755B0;
-        *(u32 *)&mark[2] = lbl_805755B4;
-        code = fn_8034F440(arg1, 0x54);
-        sheet = code / (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
-        code -= sheet * (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
-        row = code / M2C_FIELD(font, u16 *, 0x1A);
-        col = code - row * M2C_FIELD(font, u16 *, 0x1A);
-        row *= M2C_FIELD(font, u16 *, 0x12);
-        col *= M2C_FIELD(font, u16 *, 0x10);
-        image = (u8 *)font + M2C_FIELD(font, u32 *, 0x24);
-        image += (u32)(sheet * M2C_FIELD(font, u32 *, 0x14)) / 2;
-        for (y = 4; y < 8; y++) {
-            u8 *p = image + ((M2C_FIELD(font, u16 *, 0x1E) / 8) * 32 / 2) * ((row + y) / 8);
-            p += (col / 8) * 16;
-            p += ((row + y) % 8) * 2;
-            p += (col % 8) / 4;
-            *(u16 *)p = mark[y - 4];
-        }
-    }
-    return size;
-}
+s32 fn_8034FB10(void *arg0, s32 arg1);
 
-s32 fn_8034FB10(void *arg0, s32 arg1) {
- M2C_UNK fn_8034FC30();
- extern u16 lbl_8056F948;
- extern void *lbl_80570730, *lbl_8057073C, *lbl_80570738;
- s32 fn_8034F800(s32,s32,void*);
- u16 enc;
- s32 result;
- enc = fn_8034F730();
- switch(enc) {
- case 0: lbl_8057073C=arg0; result=fn_8034F800(arg1,0,arg0); break;
- case 1: lbl_80570738=arg0; result=fn_8034F800(arg1,1,arg0); break;
- case 3: case 4: case 5:
- lbl_8057073C=arg0; result=fn_8034F800(arg1,0,arg0);
- if(result) { lbl_80570738=(u8*)lbl_8057073C+result; result+=fn_8034F800(arg1,1,lbl_80570738); } break;
- default: result=0;
- }
- return result;
-}
+M2C_UNK fn_8034FC30(s32 encode, const u8 *string, void **pfont, s32 *pglyph);
 
-M2C_UNK fn_8034FC30(s32 encode, const u8 *string, void **pfont, s32 *pglyph) {
-    extern void *lbl_8057073C;
-    extern void *lbl_80570738;
-    void *font;
-    u16 code;
-
-    code = 0;
-    switch (encode) {
-    case 0:
-        font = lbl_8057073C;
-        code = *string;
-        if (code != 0) {
-            string++;
-        }
-        break;
-    case 1:
-        font = lbl_80570738;
-        code = *string;
-        if (code != 0) {
-            string++;
-            if (IsSjisLeadByte(code) && IsSjisTrailByte(*string)) {
-                code = (code << 8) | *string++;
-            }
-        }
-        break;
-    }
-    *pfont = font;
-    *pglyph = fn_8034F440(encode, code);
-    return (s32) string;
-}
-
-M2C_UNK fn_8034FD30(s32 encoding, u8 *p, s32 *arg2, s32 *arg3) {
-extern s32 lbl_80570734;
-extern void *lbl_80570738,*lbl_8057073C;
-s32 fn_8034F440(u32,u16);
-u8 *OSUTF8to32(u8*,u32*);
-u16 *OSUTF16to32(u16*,u32*);
-u8 OSUTF32toANSI(u32);
-u16 OSUTF32toSJIS(u32);
-u32 code;
-void *font;
-u16 ch;
-ch=0;code=0;
-switch(encoding) {
-case 0:
-ch=*p;font=lbl_8057073C;
-if(ch) p++;
-break;
-case 1:
-ch=*p;font=lbl_80570738;
-if(ch) {
-p++;
-if(IsSjisLeadByte(ch) && IsSjisTrailByte(*p)) {
-ch=(ch<<8)|*p++;
-}
-}
-break;
-case 3:p=OSUTF8to32(p,&code);break;
-case 4:p=(u8*)OSUTF16to32((u16*)p,&code);break;
-case 5:code=*(u32*)p;if(code)p+=4;break;
-}
-if(code) {
-font=lbl_8057073C;encoding=0;
-ch=OSUTF32toANSI(code);
-if(!ch || (lbl_80570734 && code<=0x7F)) {
-ch=OSUTF32toSJIS(code);
-if((u16)ch) {encoding=1;font=lbl_80570738;}
-}
-}
-*arg2=(s32)font;
-*arg3=fn_8034F440(encoding,(u16)ch);
-return (s32)p;
-}
+M2C_UNK fn_8034FD30(s32 encoding, u8 *p, s32 *arg2, s32 *arg3);
 
 #pragma opt_loop_invariants on
 #pragma opt_loop_invariants on
 #pragma opt_loop_invariants on
 #pragma push
 #pragma opt_strength_reduction off
-s32 fn_8034FEF0(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
-extern u16 lbl_8056F948;
-extern void *lbl_80570730;
-M2C_UNK fn_8034FC30();
-Font8034FEF0 *font;
-s32 glyph;
-s32 next;
-s32 sheet, rem, stride;
-s32 index, row, col;
-s32 ybase, xbase, x, y;
-s32 sx, sy, dx;
-s32 sourceRow, sourceY, destRow;
-u32 destY;
-u8 *data, *palette;
-u16 enc = fn_8034F730();
-
-next=((s32 (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,(void**)&font,&glyph);
-stride=((arg3*4)/8)<<5;
-sheet=font->columns*font->rows;
-index=glyph/sheet;
-rem=glyph-index*sheet;
-row=rem/font->columns;
-col=rem-row*font->columns;
-ybase=row*font->height;
-xbase=col*font->width;
-data=(u8*)font+font->imageOffset;
-data+=((u32)(index*font->sheetSize))>>1;
-palette=(u8*)font+0x2C;
-for(y=0;y<font->height;y++) {
-sy=ybase+y;
-sourceRow=sy/8;
-sourceY=(sy%8)*2;
-destRow=arg1+(y/8)*stride;
-destY=(y%8)*4;
-for(x=0;x<font->width;x++) {
-u8 *dst;
-s32 offset;
-u8 color, old;
-s32 pixel;
-s32 sourceOffset;
-s32 mask;
-sx=xbase+x; dx=arg2+x;
-dst=(u8*)(destRow+(dx/8)*32+destY);
-offset=(dx%8)/2;
-sourceOffset=(s32)((font->sheetWidth*4)&~31)/2*sourceRow;
-sourceOffset+=(sx/8)*16;
-sourceOffset+=sourceY;
-pixel=(data[sourceOffset+(sx%8)/4]>>(6-(sx%4)*2))&3;
-old=dst[offset];
-color=palette[pixel];
-mask=0xF0;
-if(dx%2) mask=0xF;
-dst[offset]=old|(u8)(color&mask);
-}
-}
-if(arg4) *arg4=((u8*)font+font->widthOffset)[glyph];
-return next;
-}
+s32 fn_8034FEF0(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
 #pragma pop
 void DCStoreRange(void *, s32);
-void fn_80350180(void *obj, void *srcp, void *dstp) {
-    u8 *arg0 = obj;
-    u8 *src = srcp;
-    u8 *dst = dstp;
-    u8 *pal = arg0 + 0x2C;
-    s32 i;
-    s32 j;
+void fn_80350180(void *obj, void *srcp, void *dstp);
 
-    if (*(u16 *)(arg0 + 0x18) == 0) {
-        i = *(s32 *)(arg0 + 0x28) / 2 - 1;
-        for (j = i * 2; i >= 0; i--, j -= 2) {
-            u8 *d = dst + j;
-            d[0] = (pal[(src[i] >> 6) & 3] & 0xF0) | (pal[(src[i] >> 4) & 3] & 0xF);
-            d[1] = (pal[(src[i] >> 2) & 3] & 0xF0) | (pal[src[i] & 3] & 0xF);
-        }
-    } else if (*(u16 *)(arg0 + 0x18) == 2) {
-        j = *(s32 *)(arg0 + 0x28) / 4 - 1;
-        for (i = j * 4; j >= 0; j--, i -= 4) {
-            u8 *d = dst + i;
-            d[0] = pal[(src[j] >> 6) & 3];
-            d[1] = pal[(src[j] >> 4) & 3];
-            d[2] = pal[(src[j] >> 2) & 3];
-            d[3] = pal[src[j] & 3];
-        }
-    }
-    DCStoreRange(dst, *(s32 *)(arg0 + 0x28));
-}
-
-s32 fn_803503F0(void *arg0) {
- s32 fn_8034F800(s32,s32,void*); void fn_80350180(void*,void*,void*);
- extern void *lbl_8057073C,*lbl_80570738;
- u8 *buffer;
- u16 enc=fn_8034F730();
- switch(enc) {
- case 0:
- lbl_8057073C=arg0;
- if(!fn_8034F800((s32)arg0+0x1D120,0,arg0))return 0;
- {
- u8 *old=(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,u32*,0x24);
- M2C_FIELD(lbl_8057073C,u32*,0x24)=(M2C_FIELD(lbl_8057073C,u32*,0x24)+31)&~31;
- fn_80350180(lbl_8057073C,old,(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,u32*,0x24));
-}
- break;
- case 1:
- lbl_80570738=arg0;
- if(!fn_8034F800((s32)arg0+0xD3F00,1,arg0))return 0;
- {
- u8 *old=(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,u32*,0x24);
- M2C_FIELD(lbl_80570738,u32*,0x24)=(M2C_FIELD(lbl_80570738,u32*,0x24)+31)&~31;
- fn_80350180(lbl_80570738,old,(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,u32*,0x24));
-}
- break;
- case 3:case 4:case 5:
- lbl_8057073C=arg0; buffer=(u8*)arg0+0xF4020;
- if(!fn_8034F800((s32)buffer,0,arg0))return 0;
- {
- u8 *old=(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,u32*,0x24);
- M2C_FIELD(lbl_8057073C,u32*,0x24)=(M2C_FIELD(lbl_8057073C,u32*,0x24)+31)&~31;
- fn_80350180(lbl_8057073C,old,(u8*)lbl_8057073C+M2C_FIELD(lbl_8057073C,u32*,0x24));
-}
- lbl_80570738=(u8*)lbl_8057073C+0x20120;
- if(!fn_8034F800((s32)buffer,1,lbl_80570738))return 0;
- {
- u8 *old=(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,u32*,0x24);
- M2C_FIELD(lbl_80570738,u32*,0x24)=(M2C_FIELD(lbl_80570738,u32*,0x24)+31)&~31;
- fn_80350180(lbl_80570738,old,(u8*)lbl_80570738+M2C_FIELD(lbl_80570738,u32*,0x24));
-}
- break;
- }
- return 1;
-}
+s32 fn_803503F0(void *arg0);
 
 typedef struct Sheet803505D0 { s32 value; } Sheet803505D0;
 typedef struct Val803505D0 { s32 value; } Val803505D0;
 typedef struct FontPtr803505D0 { u8 *p; } FontPtr803505D0;
 #pragma scheduling 750
-M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
-extern void *lbl_80570730;
-u8 *font; s32 glyph; Sheet803505D0 sheet; s32 rem, row, col; M2C_UNK result;
-result = ((M2C_UNK (*)(s32,const u8*,u8**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
-sheet.value = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
-*(u8**)arg1 = font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet.value;
-rem = sheet.value*M2C_FIELD(font,u16*,0x1A);
-rem = glyph-rem*M2C_FIELD(font,u16*,0x1C);
-row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
-col=rem-row*M2C_FIELD(font,u16*,0x1A);
-*arg2=col*M2C_FIELD(font,u16*,0x10);
-*arg3 = row*M2C_FIELD(font,u16*,0x12);
-if(arg4) *arg4 = (font+M2C_FIELD(font,u16*,0x22))[glyph];
-return result;
-}
+M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 #pragma scheduling reset
 
 s32 OSEnableInterrupts(void);
@@ -3043,7 +2456,7 @@ void SystemCallVector(void);
 
 void __OSInitSystemCall(void);
 
-void fn_803531A0(void);
+void DefaultSwitchThreadCallback(void);
 
 #pragma dont_inline on
 #pragma global_optimizer on
@@ -3052,40 +2465,40 @@ void __OSThreadInit(void);
 #pragma dont_inline reset
 void OSInitThreadQueue(void *arg0);
 
-s32 fn_80353450(void);
+s32 OSGetCurrentThread(void);
 
-s32 fn_80353460(void *arg0);
+s32 OSIsThreadTerminated(void *arg0);
 
 s32 OSDisableScheduler(void);
 
 s32 OSEnableScheduler(void);
 
-void fn_80353510(void *arg0);
+void UnsetRun(void *arg0);
 
-s32 fn_80353580(void *arg0);
+s32 __OSGetEffectivePriority(void *arg0);
 
 #pragma push
 #pragma dont_inline on
-void * fn_803535C0(void *arg0,s32 arg1);
+void * SetEffectivePriority(void *arg0,s32 arg1);
 #pragma dont_inline on
 #pragma pop
-void fn_80353770(void *arg0, s32 arg1);
+void __OSPromoteThread(void *arg0, s32 arg1);
 
 #pragma dont_inline on
 void * SelectThread(s32 yield);
 #pragma dont_inline reset
 void __OSReschedule(void);
 
-s32 fn_80353A10(void *arg0, void *arg1, void *arg2, void *arg3, u32 arg4, s32 arg5, s32 arg6);
+s32 OSCreateThread(void *arg0, void *arg1, void *arg2, void *arg3, u32 arg4, s32 arg5, s32 arg6);
 
 #pragma push
 #pragma dont_inline on
-void fn_80353C80(s32 val);
+void OSExitThread(s32 val);
 
 void OSCancelThread(void *thread);
 
 #pragma global_optimizer off
-s32 fn_80353F50(void *arg0,s32 *arg1);
+s32 OSJoinThread(void *arg0,s32 *arg1);
 
 #pragma dont_inline off
 #pragma always_inline on
@@ -3107,18 +2520,18 @@ s32 fn_80353F50(void *arg0,s32 *arg1);
 #pragma always_inline on
 #pragma dont_inline off
 #pragma always_inline on
-s32 fn_803540A0(void *arg0);
+s32 OSResumeThread(void *arg0);
 #pragma always_inline reset
 #pragma dont_inline reset
 #pragma push
 #pragma dont_inline on
-s32 fn_80354340(s32 arg0);
+s32 OSSuspendThread(s32 arg0);
 #pragma pop
 
 #pragma global_optimizer reset
 M2C_UNK OSSleepThread(void *queue);
 
-M2C_UNK fn_803545C0(M2C_UNK *queue);
+M2C_UNK OSWakeupThread(M2C_UNK *queue);
 
 s32 fn_803546C0(void *thread, s32 priority);
 
@@ -3279,8 +2692,8 @@ s32 fn_80346F80(void *);
 s32 fn_80346BC0(void *, s32, s32);
 s32 fn_80356A50(void);
 void fn_803525C0(void);
-s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
-s32 fn_803540A0(void *);
+s32 OSCreateThread(void *, void *, void *, void *, u32, s32, s32);
+s32 OSResumeThread(void *);
 s32 fn_80356B90(void);
 BOOL OSPlayTimeIsLimited(void);
 
@@ -3386,39 +2799,39 @@ void fn_803579E0(void);
 s32 fn_803579F0(u8 *arg0, u32 arg1);
 #pragma pop
 
-s32 fn_80357C40(void *input, u8 *arg1);
+s32 UnpackItem(void *input, u8 *arg1);
 
 #pragma push
 #pragma opt_propagation off
-void fn_80357DC0(u32 arg0);
+void DeleteItemByID(u32 arg0);
 #pragma pop
 #pragma global_optimizer off
-s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3);
+s32 CreateItemByID(u32 arg0, s32 arg1, void *arg2, s32 arg3);
 
 #pragma global_optimizer reset
 #pragma global_optimizer off
-M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2);
+M2C_UNK SCFindByteArrayItem(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2);
 #pragma global_optimizer reset
 
 #pragma global_optimizer off
-s32 fn_803582C0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2);
+s32 SCReplaceByteArrayItem(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2);
 #pragma global_optimizer reset
 #pragma push
 #pragma dont_inline on
 #pragma opt_propagation off
-s32 fn_803583F0(u8 *arg0, M2C_UNK arg1);
-#pragma pop
-
-#pragma push
-#pragma dont_inline on
-#pragma opt_propagation off
-s32 fn_803584D0(s8 *arg0, M2C_UNK arg1);
+s32 SCFindU8Item(u8 *arg0, M2C_UNK arg1);
 #pragma pop
 
 #pragma push
 #pragma dont_inline on
 #pragma opt_propagation off
-s32 fn_803585B0(u8 *arg0, M2C_UNK arg1);
+s32 SCFindS8Item(s8 *arg0, M2C_UNK arg1);
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+#pragma opt_propagation off
+s32 SCFindU32Item(u8 *arg0, M2C_UNK arg1);
 #pragma pop
 
 #pragma push
@@ -3426,7 +2839,7 @@ s32 fn_803585B0(u8 *arg0, M2C_UNK arg1);
 s32 fn_80358690(s32 arg0,u32 arg1);
 #pragma pop
 
-void fn_803587A0(void);
+void __SCFlushSyncCallback(void);
 
 #pragma global_optimizer off
 #pragma always_inline on
@@ -3434,7 +2847,7 @@ static inline u32 SCBusyResult587B0(u32 status) { if (status == 1) return status
 static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
 static inline void FinishConfSave587B0(void) {
     extern u8 BgJobStatus_80570808,lbl_8057081D;
-    M2C_UNK fn_803545C0(M2C_UNK *);
+    M2C_UNK OSWakeupThread(M2C_UNK *);
     u8 *end=ControlPtr_587B0;
     void (*callback)(s32);
     u32 zero;
@@ -3444,20 +2857,20 @@ static inline void FinishConfSave587B0(void) {
         zero=0;
         M2C_FIELD(end,void (**)(s32),0x184)=(void (*)(s32))zero;
         callback(M2C_FIELD(end,s32*,0x188));
-        if(M2C_FIELD(end,u32*,0)!=zero)fn_803545C0((M2C_UNK*)end);
+        if(M2C_FIELD(end,u32*,0)!=zero)OSWakeupThread((M2C_UNK*)end);
     }
     BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
 }
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-void fn_803587B0(void (*callbackAddress)(s32));
+void SCFlushAsync(void (*callbackAddress)(s32));
 #pragma pop
 #pragma dont_inline off
 #pragma opt_propagation off
 #pragma push
 #pragma opt_lifetimes off
-void fn_803589D0(s32 result, void *arg1);
+void MyNandCallback(s32 result, void *arg1);
 #pragma pop
 #pragma dont_inline off
 
@@ -3709,54 +3122,54 @@ AxVoice * fn_8035A8F0(u32 priority, void (*callback)(AxVoice*), s32 context);
 void fn_8035AA80(AxVoice *vpb, s32 priority);
 
 #pragma global_optimizer off
-void fn_8035AB20(void);
+void __AXAuxInit(void);
 #pragma global_optimizer reset
 void fn_8035AC40(void);
 
-void fn_8035AC60(void **arg0);
+void __AXGetAuxAInput(void **arg0);
 
-void fn_8035ACA0(void **arg0);
+void __AXGetAuxAOutput(void **arg0);
 
-void fn_8035ACC0(void **arg0);
+void __AXGetAuxAInputDpl2(void **arg0);
 
-void fn_8035ACE0(void **arg0);
+void __AXGetAuxAOutputDpl2R(void **arg0);
 
-void fn_8035AD00(void **arg0);
+void __AXGetAuxAOutputDpl2Ls(void **arg0);
 
-void fn_8035AD20(void **arg0);
+void __AXGetAuxAOutputDpl2Rs(void **arg0);
 
-void fn_8035AD40(void **arg0);
+void __AXGetAuxBInput(void **arg0);
 
-void fn_8035AD80(void **arg0);
+void __AXGetAuxBOutput(void **arg0);
 
-void fn_8035ADA0(void **arg0);
+void __AXGetAuxBInputDpl2(void **arg0);
 
-void fn_8035ADC0(void **arg0);
+void __AXGetAuxBOutputDpl2R(void **arg0);
 
-void fn_8035ADE0(void **arg0);
+void __AXGetAuxBOutputDpl2Ls(void **arg0);
 
-void fn_8035AE00(void **arg0);
+void __AXGetAuxBOutputDpl2Rs(void **arg0);
 
-void fn_8035AE20(void **arg0);
+void __AXGetAuxCInput(void **arg0);
 
-void fn_8035AE60(void **arg0);
+void __AXGetAuxCOutput(void **arg0);
 
 #pragma global_optimizer reset
 #pragma dont_inline on
 #pragma opt_common_subs off
-void fn_8035AE80(void);
+void __AXProcessAux(void);
 #pragma opt_common_subs reset
-void fn_8035B230(s32 arg0, s32 arg1);
+void AXRegisterAuxACallback(s32 arg0, s32 arg1);
 
-void fn_8035B2A0(s32 arg0, s32 arg1);
+void AXRegisterAuxBCallback(s32 arg0, s32 arg1);
 
-void fn_8035B310(s32 arg0, s32 arg1);
+void AXRegisterAuxCCallback(s32 arg0, s32 arg1);
 
-void fn_8035B380(s32 *arg0, s32 *arg1);
+void AXGetAuxACallback(s32 *arg0, s32 *arg1);
 
-void fn_8035B3A0(s32 *arg0, s32 *arg1);
+void AXGetAuxBCallback(s32 *arg0, s32 *arg1);
 
-void fn_8035B3C0(s32 *arg0, s32 *arg1);
+void AXGetAuxCCallback(s32 *arg0, s32 *arg1);
 
 s32 fn_8035B3E0(void);
 
@@ -3800,22 +3213,22 @@ s32 fn_8035BED0(void);
 void fn_8035C130(void);
 #pragma global_optimizer reset
 
-void fn_8035C1E0(void);
+void __AXDSPInitCallback(void);
 
-void fn_8035C1F0(void);
+void __AXDSPResumeCallback(void);
 
-void fn_8035C250(void);
+void __AXDSPDoneCallback(void);
 
-void fn_8035C260(void);
+void __AXDSPRequestCallback(void);
 
 #pragma dont_inline on
 #pragma opt_lifetimes reset
-void fn_8035C270(void);
+void __AXOutInitDSP(void);
 
 #pragma global_optimizer off
 #pragma opt_common_subs off
 #pragma opt_propagation off
-void fn_8035C360(s32 arg0);
+void __AXOutInit(s32 arg0);
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset

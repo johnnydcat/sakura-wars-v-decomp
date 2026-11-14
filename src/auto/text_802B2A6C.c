@@ -79,7 +79,7 @@ s32 fn_802B2C30(void *arg0, s32 arg1, s32 arg2) {
     void OSSleepThread(void *);
     M2C_UNK OSUnlockMutex(M2C_UNK *);
     s32 OSTryLockMutex(M2C_UNK *);
-    M2C_UNK fn_803545C0(M2C_UNK *);
+    M2C_UNK OSWakeupThread(M2C_UNK *);
     M2C_UNK fn_802B2750(void *, s32, s32);
     extern M2C_UNK lbl_804A65A8[6];
     extern M2C_UNK lbl_80570208;
@@ -104,7 +104,7 @@ check:
     ret = fn_802B2750(arg0, arg1, arg2);
     rc = OSDisableInterrupts();
     OSUnlockMutex(lbl_804A65A8);
-    fn_803545C0(&lbl_80570208);
+    OSWakeupThread(&lbl_80570208);
     OSRestoreInterrupts(rc);
     return ret;
 }
@@ -114,7 +114,7 @@ s32 fn_802B2D10(void *arg0, s32 arg1, s32 arg2) {
     void OSSleepThread(void *);
     M2C_UNK OSUnlockMutex(M2C_UNK *);
     s32 OSTryLockMutex(M2C_UNK *);
-    M2C_UNK fn_803545C0(M2C_UNK *);
+    M2C_UNK OSWakeupThread(M2C_UNK *);
     M2C_UNK fn_802B28E0(void *, s32, s32);
     extern M2C_UNK lbl_804A65A8[6];
     extern M2C_UNK lbl_80570208;
@@ -139,7 +139,7 @@ check:
     ret = fn_802B28E0(arg0, arg1, arg2);
     rc = OSDisableInterrupts();
     OSUnlockMutex(lbl_804A65A8);
-    fn_803545C0(&lbl_80570208);
+    OSWakeupThread(&lbl_80570208);
     OSRestoreInterrupts(rc);
     return ret;
 }
@@ -148,13 +148,13 @@ void fn_802B2DF0(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_802B29B0(void *);
-    M2C_UNK fn_803545C0(M2C_UNK *);
+    M2C_UNK OSWakeupThread(M2C_UNK *);
     extern M2C_UNK lbl_80570208;
     s32 temp_r3;
 
     temp_r3 = OSDisableInterrupts();
     M2C_FIELD(arg0, s8 *, 0x6F) = 1;
-    fn_803545C0(&lbl_80570208);
+    OSWakeupThread(&lbl_80570208);
     OSRestoreInterrupts(temp_r3);
     fn_802B29B0(arg0);
 }

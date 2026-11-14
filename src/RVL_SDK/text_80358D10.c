@@ -1,4 +1,4 @@
-/* Functions from 0x803531A0 to 0x80354DDC, split off text_8033B550.c around the SDK's original files; the declarations are that file's. */
+/* Functions from 0x80358D10 to 0x80358D9C, split off text_80357380.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
 typedef struct { char shutdown[52]; char suspend[52]; char sync[64]; } OSNetMessages;
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
@@ -1036,7 +1036,7 @@ void IPCInterruptHandler(s32 arg0, s32 arg1);
 #pragma dont_inline reset
 s32 IPCCltInit(void);
 
-s32 fn_8033BB40(void);
+s32 IPCCltReInit(void);
 
 s32 __ios_Ipc2(void *arg0, s32 arg1);
 
@@ -1044,34 +1044,34 @@ s32 IOS_OpenAsync(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 s32 IOS_Open(const char *arg0, s32 arg1);
 
-s32 fn_8033C050(s32 arg0, s32 arg1, s32 arg2);
+s32 IOS_CloseAsync(s32 arg0, s32 arg1, s32 arg2);
 
-s32 fn_8033C110(s32 arg0);
+s32 IOS_Close(s32 arg0);
 
-s32 fn_8033C1C0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 IOS_ReadAsync(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_8033C2C0(s32 arg0, void *arg1, s32 arg2);
+s32 IOS_Read(s32 arg0, void *arg1, s32 arg2);
 
-s32 fn_8033C3D0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 IOS_WriteAsync(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_8033C4D0(s32 arg0, void *arg1, s32 arg2);
+s32 IOS_Write(s32 arg0, void *arg1, s32 arg2);
 
-s32 fn_8033C5E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 IOS_SeekAsync(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 s32 IOS_IoctlAsync(s32 arg0, s32 arg1, void *arg2, s32 arg3, void *arg4, s32 arg5, void *arg6, s32 arg7);
 
-s32 fn_8033C800(s32 arg0, u32 arg1, void *arg2, u32 arg3, void *arg4, u32 arg5);
+s32 IOS_Ioctl(s32 arg0, u32 arg1, void *arg2, u32 arg3, void *arg4, u32 arg5);
 
-s32 fn_8033C930(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 __ios_Ioctlv(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-s32 fn_8033CA70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+s32 IOS_IoctlvAsync(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
-s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 IOS_IoctlvReboot(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma pop
 
 s32 iosCreateHeap(s32 base, s32 size);
@@ -1719,7 +1719,7 @@ void __OSContextInit(void);
 #pragma dont_inline reset
 void OSReport(const char *fmt, ...);
 
-void fn_8034CB60(void);
+void OSVReport(void);
 
 #pragma push
 #pragma dont_inline on
@@ -1820,7 +1820,7 @@ void fn_8034DED0(s32 entry,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 argc,s32 *arg
 #pragma dont_inline on
 void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2);
 
-void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text);
+void ScreenReport(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text);
 
 #pragma pop
 void fn_8034EB40(s16 arg0, s16 arg1);
@@ -1863,7 +1863,7 @@ static inline void FillXfbColors8034EE50(u8 *p, const GXColor *color) {
 }
 
 static inline void DrawMsg8034EE50(u8 *xfb, GXColor fg, u8 *fontData, OSFatalParam *fp) {
-    ((void (*)(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *))fn_8034E810)(xfb, 640, 480, (u8 *)&fg, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)fp->msg);
+    ((void (*)(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *))ScreenReport)(xfb, 640, 480, (u8 *)&fg, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)fp->msg);
 }
 
 #pragma push
@@ -2141,474 +2141,49 @@ void SystemCallVector(void);
 
 void __OSInitSystemCall(void);
 
-void fn_803531A0(void) {
-
-}
+void DefaultSwitchThreadCallback(void);
 
 #pragma dont_inline on
 #pragma global_optimizer on
-void __OSThreadInit(void) {
- void OSSetCurrentContext(void *);
- extern u8 DefaultThread_804EE358[];
- extern u8 _stack_addr[], _stack_end[];
- extern void (*SwitchThreadCallback_8056F950)(void *,void *);
- extern volatile s32 RunQueueBits_80570780, RunQueueHint_8057077C;
- extern s32 Reschedule_80570778;
- u8 *thread=DefaultThread_804EE358;
- u8 *stackBase,*stackEnd;
- u32 *p,*end;
- void *prev,*tail;
- u8 *queue;
- s32 i;
- M2C_FIELD(thread,u16 *,0x2C8)=2;
- M2C_FIELD(thread,u16 *,0x2CA)=1;
- M2C_FIELD(thread,s32 *,0x2D4)=16;
- M2C_FIELD(thread,s32 *,0x2D0)=16;
- M2C_FIELD(thread,s32 *,0x2CC)=0;
- M2C_FIELD(thread,s32 *,0x2D8)=-1;
- M2C_FIELD(thread,void **,0x2F0)=NULL;
- M2C_FIELD(thread,void **,0x2EC)=NULL;
- M2C_FIELD(thread,void **,0x2E8)=NULL;
- M2C_FIELD(thread,void **,0x2F8)=NULL;
- M2C_FIELD(thread,void **,0x2F4)=NULL;
- *(void **)0x800000D8=thread;
- OSClearContext(thread);
- OSSetCurrentContext(thread);
- stackBase=_stack_addr;
- stackEnd=_stack_end;
- M2C_FIELD(thread,void **,0x304)=stackBase;
- M2C_FIELD(thread,void **,0x308)=stackEnd;
- *(u32 *)stackEnd=0xDEADBABE;
- prev=*(void **)0x800000E4;
- SwitchThreadCallback_8056F950(prev,thread);
- *(void **)0x800000E4=thread;
- end=OSGetStackPointer();
- p=M2C_FIELD(*(void **)0x800000E4,u32 **,0x308)+1;
- for(;p<end;p++) *p=0;
- RunQueueBits_80570780=0;
- RunQueueHint_8057077C=0;
- queue=lbl_804EE670;
- for(i=0;i<32;i++) {
- M2C_FIELD(queue+i*8,void **,4)=NULL;
- M2C_FIELD(queue+i*8,void **,0)=NULL;
- }
- *(void **)0x800000E0=NULL;
- *(void **)0x800000DC=NULL;
- tail=*(void **)0x800000E0;
- if(tail==NULL) *(void **)0x800000DC=thread;
- else M2C_FIELD(tail,void **,0x2FC)=thread;
- M2C_FIELD(thread,void **,0x300)=tail;
- M2C_FIELD(thread,void **,0x2FC)=NULL;
- *(void **)0x800000E0=thread;
- OSClearContext(lbl_804EE770);
- Reschedule_80570778=0;
-}
+void __OSThreadInit(void);
 #pragma global_optimizer reset
 #pragma dont_inline reset
-void OSInitThreadQueue(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-}
+void OSInitThreadQueue(void *arg0);
 
-s32 fn_80353450(void) {
-    return *(s32 *)0x800000E4;
-}
+s32 OSGetCurrentThread(void);
 
-s32 fn_80353460(void *arg0) {
-    s32 var_r3;
-    u16 temp_r0;
+s32 OSIsThreadTerminated(void *arg0);
 
-    temp_r0 = M2C_FIELD(arg0, u16 *, 0x2C8);
-    var_r3 = 1;
-    if ((temp_r0 != 8) && ((s32) temp_r0 != 0)) {
-        var_r3 = 0;
-    }
-    return var_r3 != 0;
-}
+s32 OSDisableScheduler(void);
 
-s32 OSDisableScheduler(void) {
-    M2C_UNK OSDisableInterrupts();
-    M2C_UNK OSRestoreInterrupts();
-    extern s32 Reschedule_80570778;
-    s32 temp_r31;
+s32 OSEnableScheduler(void);
 
-    OSDisableInterrupts();
-    temp_r31 = Reschedule_80570778;
-    Reschedule_80570778 = temp_r31 + 1;
-    OSRestoreInterrupts();
-    return temp_r31;
-}
+void UnsetRun(void *arg0);
 
-s32 OSEnableScheduler(void) {
-    M2C_UNK OSDisableInterrupts();
-    M2C_UNK OSRestoreInterrupts();
-    extern s32 Reschedule_80570778;
-    s32 temp_r31;
-
-    OSDisableInterrupts();
-    temp_r31 = Reschedule_80570778;
-    Reschedule_80570778 = temp_r31 - 1;
-    OSRestoreInterrupts();
-    return temp_r31;
-}
-
-void fn_80353510(void *arg0) {
-    extern volatile s32 RunQueueBits_80570780;
-    void *temp_r4;
-    void *temp_r5;
-    void *temp_r6;
-
-    temp_r5 = M2C_FIELD(arg0, void **, 0x2E0);
-    temp_r4 = M2C_FIELD(arg0, void **, 0x2DC);
-    temp_r6 = M2C_FIELD(arg0, void **, 0x2E4);
-    if (temp_r5 == NULL) {
-        M2C_FIELD(temp_r4, void **, 4) = temp_r6;
-    } else {
-        M2C_FIELD(temp_r5, void **, 0x2E4) = temp_r6;
-    }
-    if (temp_r6 == NULL) {
-        M2C_FIELD(temp_r4, void **, 0) = temp_r5;
-    } else {
-        M2C_FIELD(temp_r6, void **, 0x2E0) = temp_r5;
-    }
-    if ((void *) M2C_FIELD(temp_r4, void **, 0) == NULL) {
-        RunQueueBits_80570780 &= ~(1 << (0x1F - M2C_FIELD(arg0, s32 *, 0x2D0)));
-    }
-    M2C_FIELD(arg0, void **, 0x2DC) = NULL;
-}
-
-s32 fn_80353580(void *arg0) {
-    s32 priority;
-    void *mutex;
-    void *owner;
-
-    priority = M2C_FIELD(arg0, s32 *, 0x2D4);
-    for (mutex = M2C_FIELD(arg0, void **, 0x2F4); mutex != NULL; mutex = M2C_FIELD(mutex, void **, 0x10)) {
-        owner = M2C_FIELD(mutex, void **, 0);
-        if (owner != NULL && M2C_FIELD(owner, s32 *, 0x2D0) < priority) {
-            priority = M2C_FIELD(owner, s32 *, 0x2D0);
-        }
-    }
-    return priority;
-}
+s32 __OSGetEffectivePriority(void *arg0);
 
 #pragma push
 #pragma dont_inline on
-void *fn_803535C0(void *arg0,s32 arg1){
+void * SetEffectivePriority(void *arg0,s32 arg1);
 #pragma dont_inline on
-extern volatile s32 RunQueueBits_80570780;
-extern volatile s32 RunQueueHint_8057077C;
-extern u8 lbl_804EE670[256];
-void *q,*next,*prev,*p;
-switch(M2C_FIELD(arg0,u16*,0x2C8)){
-case 1:
-fn_80353510(arg0);
-M2C_FIELD(arg0,s32*,0x2D0)=arg1;
-q=lbl_804EE670+arg1*8;
-M2C_FIELD(arg0,void**,0x2DC)=q;
-prev=M2C_FIELD(q,void**,4);
-if(!prev)M2C_FIELD(q,void**,0)=arg0;else M2C_FIELD(prev,void**,0x2E0)=arg0;
-M2C_FIELD(arg0,void**,0x2E4)=prev;
-M2C_FIELD(arg0,void**,0x2E0)=0;
-M2C_FIELD(M2C_FIELD(arg0,void**,0x2DC),void**,4)=arg0;
-RunQueueBits_80570780|=1<<(31-M2C_FIELD(arg0,s32*,0x2D0));RunQueueHint_8057077C=1;
-break;
-case 4: {
-void *before;
-next=M2C_FIELD(arg0,void**,0x2E0);before=M2C_FIELD(arg0,void**,0x2E4);
-if(!next)M2C_FIELD(M2C_FIELD(arg0,void**,0x2DC),void**,4)=before;else M2C_FIELD(next,void**,0x2E4)=before;
-if(!before)M2C_FIELD(M2C_FIELD(arg0,void**,0x2DC),void**,0)=next;else M2C_FIELD(before,void**,0x2E0)=next;
-M2C_FIELD(arg0,s32*,0x2D0)=arg1;
-q=M2C_FIELD(arg0,void**,0x2DC);
-for(p=M2C_FIELD(q,void**,0);p && M2C_FIELD(p,s32*,0x2D0)<=M2C_FIELD(arg0,s32*,0x2D0);p=M2C_FIELD(p,void**,0x2E0)){}
-if(!p){
-prev=M2C_FIELD(q,void**,4);
-if(!prev)M2C_FIELD(q,void**,0)=arg0;else M2C_FIELD(prev,void**,0x2E0)=arg0;
-M2C_FIELD(arg0,void**,0x2E4)=prev;M2C_FIELD(arg0,void**,0x2E0)=0;
-M2C_FIELD(M2C_FIELD(arg0,void**,0x2DC),void**,4)=arg0;
-}else{
-M2C_FIELD(arg0,void**,0x2E0)=p;
-prev=M2C_FIELD(p,void**,0x2E4);
-M2C_FIELD(p,void**,0x2E4)=arg0;
-M2C_FIELD(arg0,void**,0x2E4)=prev;
-if(!prev)M2C_FIELD(M2C_FIELD(arg0,void**,0x2DC),void**,0)=arg0;else M2C_FIELD(prev,void**,0x2E0)=arg0;
-}
-p=M2C_FIELD(arg0,void**,0x2F0);if(p)return M2C_FIELD(p,void**,8);
-break;
-} case 2:RunQueueHint_8057077C=1;M2C_FIELD(arg0,s32*,0x2D0)=arg1;break;
-}
-return 0;
-
-}
 #pragma pop
-void fn_80353770(void *arg0, s32 arg1) {
-    void *fn_803535C0(void *, s32);
-
-    do {
-        if (M2C_FIELD(arg0, s32 *, 0x2CC) > 0 || M2C_FIELD(arg0, s32 *, 0x2D0) <= arg1) {
-            break;
-        }
-        arg0 = fn_803535C0(arg0, arg1);
-    } while (arg0 != NULL);
-}
+void __OSPromoteThread(void *arg0, s32 arg1);
 
 #pragma dont_inline on
-void *SelectThread(s32 yield) {
- s32 OSGetCurrentContext(void); s32 OSSaveContext(void *);
- void OSSetCurrentContext(void *); void OSLoadContext(void *); void OSClearContext(void *);
- s32 OSEnableInterrupts(void); s32 OSDisableInterrupts(void);
- extern s32 Reschedule_80570778; extern volatile s32 RunQueueHint_8057077C;
- extern volatile s32 RunQueueBits_80570780;
- extern u8 lbl_804EE670[256], lbl_804EE770[712];
- extern void (*SwitchThreadCallback_8056F950)(void *, void *);
- void *thread; s32 priority; u8 *queue; void *tail; void *next; s32 context;
- if (Reschedule_80570778 > 0) return NULL;
- context=OSGetCurrentContext(); thread=*(void **)0x800000E4;
- if ((u32)context != (u32)thread) return NULL;
- if (thread != NULL) {
-  if (M2C_FIELD(thread,u16 *,0x2C8)==2) {
-   if (!yield) { priority=__cntlzw(RunQueueBits_80570780); if (M2C_FIELD(thread,s32 *,0x2D0) <= priority) return NULL; }
-   M2C_FIELD(thread,u16 *,0x2C8)=1;
-   queue=lbl_804EE670+M2C_FIELD(thread,s32 *,0x2D0)*8;
-   M2C_FIELD(thread,void **,0x2DC)=queue;
-   tail=*(void **)(queue+4);
-   if (!tail) *(void **)queue=thread;
-   else M2C_FIELD(tail,void **,0x2E0)=thread;
-   M2C_FIELD(thread,void **,0x2E4)=tail;
-   M2C_FIELD(thread,void **,0x2E0)=NULL;
-   M2C_FIELD(M2C_FIELD(thread,void **,0x2DC),void **,4)=thread;
-   RunQueueBits_80570780 |= 1 << (31-M2C_FIELD(thread,s32 *,0x2D0));
-   RunQueueHint_8057077C=1;
-  }
-  if (!(M2C_FIELD(thread,u16 *,0x1A2)&2) && OSSaveContext(thread)) return NULL;
- }
- if (!RunQueueBits_80570780) {
-  SwitchThreadCallback_8056F950(*(void **)0x800000E4,NULL);
-  *(void **)0x800000E4=NULL;
-  OSSetCurrentContext(lbl_804EE770);
-  do { OSEnableInterrupts(); while (!RunQueueBits_80570780) {} OSDisableInterrupts(); } while (!RunQueueBits_80570780);
-  OSClearContext(lbl_804EE770);
- }
- RunQueueHint_8057077C=0;
- priority=__cntlzw(RunQueueBits_80570780);
- queue=lbl_804EE670+priority*8;
- thread=*(void **)queue;
- next=M2C_FIELD(thread,void **,0x2E0);
- if (!next) *(void **)(queue+4)=NULL;
- else M2C_FIELD(next,void **,0x2E4)=NULL;
- *(void **)queue=next;
- if (!next) RunQueueBits_80570780 &= ~(1 << (31-priority));
- M2C_FIELD(thread,void **,0x2DC)=NULL;
- M2C_FIELD(thread,u16 *,0x2C8)=2;
- SwitchThreadCallback_8056F950(*(void **)0x800000E4,thread);
- *(void **)0x800000E4=thread;
- OSSetCurrentContext(thread); OSLoadContext(thread);
- return thread;
-}
+void * SelectThread(s32 yield);
 #pragma dont_inline reset
-void __OSReschedule(void) {
-    extern volatile s32 RunQueueHint_8057077C;
-    void *SelectThread(s32);
+void __OSReschedule(void);
 
-    if (RunQueueHint_8057077C == 0) {
-        return;
-    }
-    SelectThread(0);
-}
-
-s32 fn_80353A10(void *arg0, void *arg1, void *arg2, void *arg3, u32 arg4, s32 arg5, s32 arg6) {
-    s32 OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(s32);
-    void OSInitContext(void *, void *, void *);
-    void fn_80353C80(s32);
-    extern void (*__OSErrorTable[])(s16, void *, ...);
-    extern u32 lbl_8056F928;
-    u32 *stackTop;
-    u32 *stackEnd;
-    u32 *p1;
-    u32 *p2;
-    void *tail;
-    s32 enabled;
-    s32 i;
-
-    if (!(0 <= arg5 && arg5 <= 0x1F)) {
-        return 0;
-    }
-    M2C_FIELD(arg0, u16 *, 0x2C8) = 1;
-    M2C_FIELD(arg0, u16 *, 0x2CA) = arg6 & 1;
-    M2C_FIELD(arg0, s32 *, 0x2D4) = arg5;
-    M2C_FIELD(arg0, s32 *, 0x2D0) = arg5;
-    M2C_FIELD(arg0, s32 *, 0x2CC) = 1;
-    M2C_FIELD(arg0, s32 *, 0x2D8) = -1;
-    M2C_FIELD(arg0, s32 *, 0x2F0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2EC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2E8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2F8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2F4) = 0;
-    stackTop = (u32 *)((u32)arg3 & 0xFFFFFFF8);
-    stackTop[-2] = 0;
-    stackTop[-1] = 0;
-    OSInitContext(arg0, arg1, stackTop - 2);
-    M2C_FIELD(arg0, void **, 0x84) = (void *)fn_80353C80;
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32)arg2;
-    M2C_FIELD(arg0, void **, 0x304) = arg3;
-    stackEnd = (u32 *)((u32)arg3 - arg4);
-    M2C_FIELD(arg0, void **, 0x308) = stackEnd;
-    *stackEnd = 0xDEADBABE;
-    M2C_FIELD(arg0, s32 *, 0x30C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x310) = 0;
-    M2C_FIELD(arg0, s32 *, 0x314) = 0;
-    enabled = OSDisableInterrupts();
-    if (M2C_FIELD(__OSErrorTable, s32 *, 0x40) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x19C) |= 0x900;
-        M2C_FIELD(arg0, u16 *, 0x1A2) |= 1;
-        M2C_FIELD(arg0, s32 *, 0x194) = (lbl_8056F928 & 0xF8) | 4;
-        p1 = (u32 *)((u8 *)arg0 + 0x90);
-        p2 = (u32 *)((u8 *)arg0 + 0x1C8);
-        for (i = 0; i < 0x40; i += 2) {
-            p1[i + 1] = 0xFFFFFFFF;
-            p1[i] = 0xFFFFFFFF;
-            p2[i + 1] = 0xFFFFFFFF;
-            p2[i] = 0xFFFFFFFF;
-        }
-    }
-    tail = *(void **)0x800000E0;
-    if (tail == NULL) {
-        *(void **)0x800000DC = arg0;
-    } else {
-        M2C_FIELD(tail, void **, 0x2FC) = arg0;
-    }
-    M2C_FIELD(arg0, void **, 0x300) = tail;
-    M2C_FIELD(arg0, void **, 0x2FC) = NULL;
-    *(void **)0x800000E0 = arg0;
-    OSRestoreInterrupts(enabled);
-    return 1;
-}
+s32 OSCreateThread(void *arg0, void *arg1, void *arg2, void *arg3, u32 arg4, s32 arg5, s32 arg6);
 
 #pragma push
 #pragma dont_inline on
-void fn_80353C80(s32 val) {
-    extern volatile s32 RunQueueHint_8057077C;
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    void *SelectThread(s32);
-    M2C_UNK fn_803545C0(M2C_UNK *);
-    u8 *current;
-    M2C_UNK enabled;
-    u8 *next;
-    u8 *prev;
+void OSExitThread(s32 val);
 
-    enabled = OSDisableInterrupts();
-    current = *(u8 **)0x800000E4;
-    OSClearContext(current);
-    if (*(u16 *)(current + 0x2CA) & 1) {
-        next = *(u8 **)(current + 0x2FC);
-        prev = *(u8 **)(current + 0x300);
-        if (next == NULL) {
-            *(u8 **)0x800000E0 = prev;
-        } else {
-            *(u8 **)(next + 0x300) = prev;
-        }
-        if (prev == NULL) {
-            *(u8 **)0x800000DC = next;
-        } else {
-            *(u8 **)(prev + 0x2FC) = next;
-        }
-        *(u16 *)(current + 0x2C8) = 0;
-    } else {
-        *(u16 *)(current + 0x2C8) = 8;
-        *(s32 *)(current + 0x2D8) = val;
-    }
-    __OSUnlockAllMutex((OSMutexThread *)current);
-    fn_803545C0((M2C_UNK *)(current + 0x2E8));
-    RunQueueHint_8057077C = 1;
-    if (RunQueueHint_8057077C != 0) {
-        SelectThread(0);
-    }
-    OSRestoreInterrupts(enabled);
-}
-
-void OSCancelThread(void *thread) {
- M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
- void *SelectThread(s32); void OSClearContext(void*); M2C_UNK fn_803545C0(s32*);
- extern volatile s32 RunQueueHint_8057077C;
- s32 enabled=OSDisableInterrupts();
- void *next,*prev,*owner,*mutex,*head;
- s32 effective;
- fn_8034B520((u32)thread);
- switch(M2C_FIELD(thread,u16*,0x2C8)) {
- case 1: if(M2C_FIELD(thread,s32*,0x2CC)<=0)fn_80353510(thread);break;
- case 2: RunQueueHint_8057077C=1;break;
- case 4:
- next=M2C_FIELD(thread,void**,0x2E0);prev=M2C_FIELD(thread,void**,0x2E4);
- if(!next)M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,4)=prev;else M2C_FIELD(next,void**,0x2E4)=prev;
- if(!prev)M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,0)=next;else M2C_FIELD(prev,void**,0x2E0)=next;
- M2C_FIELD(thread,void**,0x2DC)=NULL;
- if(M2C_FIELD(thread,s32*,0x2CC)<=0) {
- owner=M2C_FIELD(thread,void**,0x2F0);
- if(owner) {
- owner=M2C_FIELD(owner,void**,8);
- do {
- if(M2C_FIELD(owner,s32*,0x2CC)>0)break;
- effective=M2C_FIELD(owner,s32*,0x2D4);
- for(mutex=M2C_FIELD(owner,void**,0x2F4);mutex;mutex=M2C_FIELD(mutex,void**,0x10)) {
- head=M2C_FIELD(mutex,void**,0);
- if(head&&M2C_FIELD(head,s32*,0x2D0)<effective)effective=M2C_FIELD(head,s32*,0x2D0);
- }
- if(M2C_FIELD(owner,s32*,0x2D0)==effective)break;
- owner=fn_803535C0(owner,effective);
- }while(owner);
- }
- }
- break;
- default:OSRestoreInterrupts(enabled);return;
- }
- OSClearContext(thread);
- if(M2C_FIELD(thread,u16*,0x2CA)&1) {
- next=M2C_FIELD(thread,void**,0x2FC);prev=M2C_FIELD(thread,void**,0x300);
- if(!next)*(void**)0x800000E0=prev;else M2C_FIELD(next,void**,0x300)=prev;
- if(!prev)*(void**)0x800000DC=next;else M2C_FIELD(prev,void**,0x2FC)=next;
- M2C_FIELD(thread,u16*,0x2C8)=0;
- }else M2C_FIELD(thread,u16*,0x2C8)=8;
- __OSUnlockAllMutex((OSMutexThread*)thread);fn_803545C0((s32*)((u8*)thread+0x2E8));
- if(RunQueueHint_8057077C)SelectThread(0);
- OSRestoreInterrupts(enabled);
-}
+void OSCancelThread(void *thread);
 
 #pragma global_optimizer off
-s32 fn_80353F50(void *arg0,s32 *arg1) {
-s32 OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(s32);
-M2C_UNK OSSleepThread(void*);
-s32 level;
-s32 found;
-void *next,*prev,*p;
-level=OSDisableInterrupts();
-if(!(M2C_FIELD(arg0,u16*,0x2CA)&1) && M2C_FIELD(arg0,u16*,0x2C8)!=8 && M2C_FIELD(arg0,s32*,0x2E8)==0) {
-OSSleepThread((u8*)arg0+0x2E8);
-if(M2C_FIELD(arg0,u16*,0x2C8)==0) found=0;
-else {
-for(p=*(void**)0x800000DC;p;p=M2C_FIELD(p,void**,0x2FC)) {
-if(arg0==p) {found=1;goto checked;}
-}
-found=0;
-}
-checked:
-if(!found) {OSRestoreInterrupts(level);return 0;}
-}
-if(M2C_FIELD(arg0,u16*,0x2C8)==8) {
-if(arg1) *arg1=M2C_FIELD(arg0,s32*,0x2D8);
-next=M2C_FIELD(arg0,void**,0x2FC);
-prev=M2C_FIELD(arg0,void**,0x300);
-if(!next) *(void**)0x800000E0=prev;
-else M2C_FIELD(next,void**,0x300)=prev;
-if(!prev) *(void**)0x800000DC=next;
-else M2C_FIELD(prev,void**,0x2FC)=next;
-M2C_FIELD(arg0,u16*,0x2C8)=0;
-OSRestoreInterrupts(level);return 1;
-}
-OSRestoreInterrupts(level);return 0;
-}
+s32 OSJoinThread(void *arg0,s32 *arg1);
 
 #pragma dont_inline off
 #pragma always_inline on
@@ -2630,447 +2205,48 @@ OSRestoreInterrupts(level);return 0;
 #pragma always_inline on
 #pragma dont_inline off
 #pragma always_inline on
-s32 fn_803540A0(void *arg0) {
-    void *fn_803535C0(void *, s32);
-    s32 OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(s32);
-    extern volatile s32 RunQueueBits_80570780;
-    extern volatile s32 RunQueueHint_8057077C;
-    extern u8 lbl_804EE670[256];
-    s32 enabled, orig, priority, effective, state;
-    void *queue, *next, *prev, *prev2, *p, *owner, *before;
-
-    enabled = OSDisableInterrupts();
-    orig = M2C_FIELD(arg0, s32 *, 0x2CC);
-    M2C_FIELD(arg0, s32 *, 0x2CC) = orig - 1;
-    if (M2C_FIELD(arg0, s32 *, 0x2CC) < 0) {
-        M2C_FIELD(arg0, s32 *, 0x2CC) = 0;
-    } else if (M2C_FIELD(arg0, s32 *, 0x2CC) == 0) {
-        state = M2C_FIELD(arg0, u16 *, 0x2C8);
-        if (state == 1) goto ready;
-        if (state == 4) goto moribund;
-        goto done;
-    ready:
-        priority = EffectivePriorityA0(arg0);
-        M2C_FIELD(arg0, s32 *, 0x2D0) = priority;
-        M2C_FIELD(arg0, void **, 0x2DC) = lbl_804EE670 + priority * 8;
-        prev = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 4);
-        if (!prev) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = arg0;
-        else M2C_FIELD(prev, void **, 0x2E0) = arg0;
-        M2C_FIELD(arg0, void **, 0x2E4) = prev;
-        M2C_FIELD(arg0, void **, 0x2E0) = 0;
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 4) = arg0;
-        RunQueueBits_80570780 |= 1 << (31 - M2C_FIELD(arg0, s32 *, 0x2D0));
-        RunQueueHint_8057077C = 1;
-        goto done;
-    moribund:
-        next = M2C_FIELD(arg0, void **, 0x2E0);
-        prev2 = M2C_FIELD(arg0, void **, 0x2E4);
-        if (!next) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 4) = prev2;
-        else M2C_FIELD(next, void **, 0x2E4) = prev2;
-        if (!prev2) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = next;
-        else M2C_FIELD(prev2, void **, 0x2E0) = next;
-        M2C_FIELD(arg0, s32 *, 0x2D0) = EffectivePriorityC(arg0);
-        queue = M2C_FIELD(arg0, void **, 0x2DC);
-        for (p = M2C_FIELD(queue, void **, 0); p && M2C_FIELD(p, s32 *, 0x2D0) <= M2C_FIELD(arg0, s32 *, 0x2D0); p = M2C_FIELD(p, void **, 0x2E0)) {
-        }
-        if (!p) {
-            before = M2C_FIELD(queue, void **, 4);
-            if (!before) M2C_FIELD(queue, void **, 0) = arg0;
-            else M2C_FIELD(before, void **, 0x2E0) = arg0;
-            M2C_FIELD(arg0, void **, 0x2E4) = before;
-            M2C_FIELD(arg0, void **, 0x2E0) = 0;
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 4) = arg0;
-        } else {
-            M2C_FIELD(arg0, void **, 0x2E0) = p;
-            before = M2C_FIELD(p, void **, 0x2E4);
-            M2C_FIELD(p, void **, 0x2E4) = arg0;
-            M2C_FIELD(arg0, void **, 0x2E4) = before;
-            if (!before) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = arg0;
-            else M2C_FIELD(before, void **, 0x2E0) = arg0;
-        }
-        owner = M2C_FIELD(arg0, void **, 0x2F0);
-        if (owner) {
-            owner = M2C_FIELD(owner, void **, 8);
-            do {
-                if (M2C_FIELD(owner, s32 *, 0x2CC) > 0) break;
-                effective = EffectivePriorityB(owner);
-                if (M2C_FIELD(owner, s32 *, 0x2D0) == effective) break;
-                owner = fn_803535C0(owner, effective);
-            } while (owner);
-        }
-    done:
-        if (RunQueueHint_8057077C != 0) SelectThread(0);
-    }
-    OSRestoreInterrupts(enabled);
-    return orig;
-}
+s32 OSResumeThread(void *arg0);
 #pragma always_inline reset
 #pragma dont_inline reset
 #pragma push
 #pragma dont_inline on
-s32 fn_80354340(s32 arg0) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    void *fn_803535C0(void *, s32);
-    void *SelectThread(s32);
-    extern volatile s32 RunQueueHint_8057077C;
-    s32 enabled, previous, effective;
-    s32 state;
-    void *thread=(void*)arg0;
-    void *next, *prev, *queue, *owner, *mutex, *head, *tail;
-    enabled=OSDisableInterrupts();
-    previous=M2C_FIELD(thread,s32*,0x2CC);
-    M2C_FIELD(thread,s32*,0x2CC)=previous+1;
-    if(previous==0) {
-        state=M2C_FIELD(thread,u16*,0x2C8);
-        if(state==2) goto running;
-        if(state==1) goto ready;
-        if(state==4) goto waiting;
-        goto reschedule;
-        running: {
-        RunQueueHint_8057077C=1; M2C_FIELD(thread,u16*,0x2C8)=1; goto reschedule; }
-        ready: { fn_80353510(thread); goto reschedule; }
-        waiting: {
-            next=M2C_FIELD(thread,void**,0x2E0);
-            prev=M2C_FIELD(thread,void**,0x2E4);
-            if(!next) M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,4)=prev;
-            else M2C_FIELD(next,void**,0x2E4)=prev;
-            if(!prev) M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,0)=next;
-            else M2C_FIELD(prev,void**,0x2E0)=next;
-            M2C_FIELD(thread,s32*,0x2D0)=32;
-            queue=M2C_FIELD(thread,void**,0x2DC);
-            tail=M2C_FIELD(queue,void**,4);
-            if(!tail) M2C_FIELD(queue,void**,0)=thread;
-            else M2C_FIELD(tail,void**,0x2E0)=thread;
-            M2C_FIELD(thread,void**,0x2E4)=tail;
-            queue=M2C_FIELD(thread,void**,0x2DC);
-            M2C_FIELD(thread,void**,0x2E0)=0;
-            M2C_FIELD(queue,void**,4)=thread;
-            owner=M2C_FIELD(thread,void**,0x2F0);
-            if(owner) {
-                owner=M2C_FIELD(owner,void**,8);
-                do {
-                    if(M2C_FIELD(owner,s32*,0x2CC)>0) break;
-                    effective=M2C_FIELD(owner,s32*,0x2D4);
-                    for(mutex=M2C_FIELD(owner,void**,0x2F4);mutex;mutex=M2C_FIELD(mutex,void**,0x10)) {
-                        head=M2C_FIELD(mutex,void**,0);
-                        if(head && M2C_FIELD(head,s32*,0x2D0)<effective) effective=M2C_FIELD(head,s32*,0x2D0);
-                    }
-                    if(M2C_FIELD(owner,s32*,0x2D0)==effective) break;
-                    owner=fn_803535C0(owner,effective);
-                } while(owner);
-            }
-        }
-        reschedule:
-        if(RunQueueHint_8057077C) SelectThread(0);
-    }
-    OSRestoreInterrupts(enabled);
-    return previous;
-}
+s32 OSSuspendThread(s32 arg0);
 #pragma pop
 
 #pragma global_optimizer reset
-M2C_UNK OSSleepThread(void *queue) {
-    extern volatile s32 RunQueueHint_8057077C;
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    void *SelectThread(s32);
-    u8 *current;
-    M2C_UNK enabled;
-    u8 *next;
-    u8 *prev;
+M2C_UNK OSSleepThread(void *queue);
 
-    enabled = OSDisableInterrupts();
-    current = *(u8 **)0x800000E4;
-    *(u16 *)(current + 0x2C8) = 4;
-    *(void **)(current + 0x2DC) = queue;
-    for (next = *(u8 **)queue; next != NULL && *(s32 *)(next + 0x2D0) <= *(s32 *)(current + 0x2D0); next = *(u8 **)(next + 0x2E0)) {
-    }
-    if (next == NULL) {
-        prev = M2C_FIELD(queue, u8 **, 4);
-        if (prev == NULL) {
-            *(u8 **)queue = current;
-        } else {
-            *(u8 **)(prev + 0x2E0) = current;
-        }
-        *(u8 **)(current + 0x2E4) = prev;
-        *(u8 **)(current + 0x2E0) = NULL;
-        M2C_FIELD(queue, u8 **, 4) = current;
-    } else {
-        *(u8 **)(current + 0x2E0) = next;
-        prev = *(u8 **)(next + 0x2E4);
-        *(u8 **)(next + 0x2E4) = current;
-        *(u8 **)(current + 0x2E4) = prev;
-        if (prev == NULL) {
-            *(u8 **)queue = current;
-        } else {
-            *(u8 **)(prev + 0x2E0) = current;
-        }
-    }
-    RunQueueHint_8057077C = 1;
-    if (RunQueueHint_8057077C != 0) {
-        SelectThread(0);
-    }
-    OSRestoreInterrupts(enabled);
-}
+M2C_UNK OSWakeupThread(M2C_UNK *queue);
 
-M2C_UNK fn_803545C0(M2C_UNK *queue) {
-    extern volatile s32 RunQueueHint_8057077C;
-    extern volatile s32 RunQueueBits_80570780;
-    extern u8 lbl_804EE670[256];
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    void *SelectThread(s32);
-    u8 *runq;
-    u8 *prev;
-    u8 *thread;
-    M2C_UNK enabled;
-    u8 *next;
-
-    enabled = OSDisableInterrupts();
-    while ((thread = *(u8 **)queue) != NULL) {
-        next = *(u8 **)(thread + 0x2E0);
-        if (next == NULL) {
-            M2C_FIELD(queue, u8 **, 4) = NULL;
-        } else {
-            *(u8 **)(next + 0x2E4) = NULL;
-        }
-        *(u8 **)queue = next;
-        *(u16 *)(thread + 0x2C8) = 1;
-        if (*(s32 *)(thread + 0x2CC) <= 0) {
-            runq = lbl_804EE670 + *(s32 *)(thread + 0x2D0) * 8;
-            *(u8 **)(thread + 0x2DC) = runq;
-            prev = M2C_FIELD(runq, u8 **, 4);
-            if (prev == NULL) {
-                *(u8 **)runq = thread;
-            } else {
-                *(u8 **)(prev + 0x2E0) = thread;
-            }
-            *(u8 **)(thread + 0x2E4) = prev;
-            *(u8 **)(thread + 0x2E0) = NULL;
-            M2C_FIELD(*(u8 **)(thread + 0x2DC), u8 **, 4) = thread;
-            RunQueueBits_80570780 |= 1 << (0x1F - *(s32 *)(thread + 0x2D0));
-            RunQueueHint_8057077C = 1;
-        }
-    }
-    if (RunQueueHint_8057077C != 0) {
-        SelectThread(0);
-    }
-    OSRestoreInterrupts(enabled);
-}
-
-s32 fn_803546C0(void *thread, s32 priority) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    void *fn_803535C0(void *, s32);
-    extern volatile s32 RunQueueHint_8057077C;
-    void *SelectThread(s32);
-    M2C_UNK enabled;
-    s32 effective;
-    void *mutex;
-    void *owner;
-
-    if (!(0 <= priority && priority <= 0x1F)) {
-        return 0;
-    }
-    enabled = OSDisableInterrupts();
-    if (M2C_FIELD(thread, s32 *, 0x2D4) != priority) {
-        M2C_FIELD(thread, s32 *, 0x2D4) = priority;
-        do {
-            if (M2C_FIELD(thread, s32 *, 0x2CC) > 0) {
-                break;
-            }
-            effective = M2C_FIELD(thread, s32 *, 0x2D4);
-            for (mutex = M2C_FIELD(thread, void **, 0x2F4); mutex != NULL; mutex = M2C_FIELD(mutex, void **, 0x10)) {
-                owner = M2C_FIELD(mutex, void **, 0);
-                if (owner != NULL && M2C_FIELD(owner, s32 *, 0x2D0) < effective) {
-                    effective = M2C_FIELD(owner, s32 *, 0x2D0);
-                }
-            }
-            if (M2C_FIELD(thread, s32 *, 0x2D0) == effective) {
-                break;
-            }
-            thread = fn_803535C0(thread, effective);
-        } while (thread != NULL);
-        if (RunQueueHint_8057077C != 0) {
-            SelectThread(0);
-        }
-    }
-    OSRestoreInterrupts(enabled);
-    return 1;
-}
+s32 fn_803546C0(void *thread, s32 priority);
 
 #pragma pop
-s32 fn_803547B0(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2D4);
-}
+s32 fn_803547B0(void *arg0);
 
-void *fn_803547C0(void *arg0, void *arg1, void *arg2, u32 arg3) {
-    void OSCancelThread(void *);
-    s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
-    s32 fn_803540A0(void *);
-    extern u8 lbl_804EEA38[];
+void * fn_803547C0(void *arg0, void *arg1, void *arg2, u32 arg3);
 
-    if (arg0 != NULL) {
-        if (M2C_FIELD(lbl_804EEA38, u16 *, 0x2C8) == 0) {
-            fn_80353A10(lbl_804EEA38, arg0, arg1, arg2, arg3, 0x1F, 1);
-            fn_803540A0(lbl_804EEA38);
-            return lbl_804EEA38;
-        }
-    } else if (M2C_FIELD(lbl_804EEA38, u16 *, 0x2C8) != 0) {
-        OSCancelThread(lbl_804EEA38);
-    }
-    return NULL;
-}
-
-void *fn_80354860(void) {
-    extern u8 lbl_804EEA38[];
-
-    return M2C_FIELD(lbl_804EEA38, u16 *, 0x2C8) != 0 ? lbl_804EEA38 : NULL;
-}
+void * fn_80354860(void);
 
 #pragma push
 #pragma dont_inline on
-void fn_80354880(void *arg0) {
-    s32 fn_803540A0(void *);
-    u8 *thread;
-    u8 *iter;
-    s32 active;
-
-    thread = (u8 *)OSGetAlarmUserData(arg0);
-    if (M2C_FIELD(thread, u16 *, 0x2C8) == 0) {
-        active = 0;
-    } else {
-        for (iter = *(u8 **)0x800000DC; iter != NULL; iter = M2C_FIELD(iter, u8 **, 0x2FC)) {
-            if (thread == iter) {
-                active = 1;
-                goto done;
-            }
-        }
-        active = 0;
-    }
-done:
-    if (active != 0) {
-        fn_803540A0((void *)OSGetAlarmUserData(arg0));
-    }
-}
+void fn_80354880(void *arg0);
 #pragma pop
 
 #pragma push
 #pragma dont_inline on
-void fn_80354900(u64 ticks) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    void OSSetAlarm(void *, u64, void *);
-    s32 fn_80354340(s32);
-    void OSCancelAlarm(void *);
-    void fn_80354880(void *);
-    u8 alarm[0x30];
-    s32 thread;
-    M2C_UNK level;
+void fn_80354900(u64 ticks);
 
-    level = OSDisableInterrupts();
-    thread = *(s32 *)0x800000E4;
-    if (thread == 0) {
-        OSRestoreInterrupts(level);
-        return;
-    }
-    OSCreateAlarm(alarm);
-    fn_8034B510(alarm, thread);
-    OSSetAlarm(alarm, ticks, fn_80354880);
-    fn_80354340(thread);
-    OSCancelAlarm(alarm);
-    OSRestoreInterrupts(level);
-}
-
-asm u64 OSGetTime(void) {
-    nofralloc
-    mftb r3, 269
-    mftb r4, 268
-    mftb r5, 269
-    cmpw r3, r5
-    bne OSGetTime
-    blr
-}
+u64 OSGetTime(void);
 
 #pragma pop
-asm s32 OSGetTick(void) {
-    nofralloc
-    mftb r3, 268
-    blr
-}
+s32 OSGetTick(void);
 
-u64 __OSGetSystemTime(void) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    u64 OSGetTime(void);
-    M2C_UNK level;
-    u64 time;
-    u64 *adjust;
-    u64 result;
+u64 __OSGetSystemTime(void);
 
-    level = OSDisableInterrupts();
-    time = OSGetTime();
-    adjust = (u64 *)0x800030D8;
-    result = *adjust + time;
-    OSRestoreInterrupts(level);
-    return result;
-}
-
-u64 fn_80354A50(u64 time) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    M2C_UNK level;
-    u64 *adjust;
-    u64 result;
-
-    level = OSDisableInterrupts();
-    adjust = (u64 *)0x800030D8;
-    result = *adjust + time;
-    OSRestoreInterrupts(level);
-    return result;
-}
+u64 fn_80354A50(u64 time);
 
 #pragma global_optimizer off
-void fn_80354AB0(s64 ticks,void *out){
- extern s32 lbl_804293F8[],lbl_80429428[];
- u32 frequency;
- s64 seconds;
- s32 days,daySeconds,year,yearDays,leaps,day,month,leap,minutes;
- s32 *months;
- s64 fraction;
- frequency=*(u32*)0x800000F8>>2;
- fraction=ticks%frequency;
- if(fraction<0)fraction+=frequency;
- M2C_FIELD(out,s32*,0x24)=((fraction*8)/(frequency/125000))%1000;
- M2C_FIELD(out,s32*,0x20)=(fraction/((*(u32*)0x800000F8>>2)/1000))%1000;
- seconds=(ticks-fraction)/(*(u32*)0x800000F8>>2);
- days=seconds/86400+0xb2575;
- daySeconds=seconds%86400;
- if(daySeconds<0){days--;daySeconds+=86400;}
- M2C_FIELD(out,s32*,0x18)=(days+6)%7;
- year=days/365;
- yearDays=year*365;
- while(days < yearDays + (leaps=year>=1 ? (year+3)/4-(year-1)/100+(year-1)/400 : 0)){
- yearDays-=365;year--;
- }
- M2C_FIELD(out,s32*,0x14)=year;
- day=days-(yearDays+leaps);
- M2C_FIELD(out,s32*,0x1c)=day;
- leap=0;
- if((year%4==0 && year%100!=0)||year%400==0)leap=1;
- months=lbl_804293F8;
- if(leap)months=lbl_80429428;
- month=12;
- do{month--;}while(day<months[month]);
- M2C_FIELD(out,s32*,0x10)=month;
- M2C_FIELD(out,s32*,0xc)=day-months[month]+1;
- minutes=daySeconds/60;
- M2C_FIELD(out,s32*,8)=minutes/60;
- M2C_FIELD(out,s32*,4)=minutes%60;
- M2C_FIELD(out,s32*,0)=daySeconds%60;
-}
+void fn_80354AB0(s64 ticks,void *out);
 u8 * OSUTF8to32(u8 *arg0, u32 *arg1);
 #pragma global_optimizer reset
 #pragma global_optimizer off
@@ -3201,8 +2377,8 @@ s32 fn_80346F80(void *);
 s32 fn_80346BC0(void *, s32, s32);
 s32 fn_80356A50(void);
 void fn_803525C0(void);
-s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
-s32 fn_803540A0(void *);
+s32 OSCreateThread(void *, void *, void *, void *, u32, s32, s32);
+s32 OSResumeThread(void *);
 s32 fn_80356B90(void);
 BOOL OSPlayTimeIsLimited(void);
 
@@ -3308,39 +2484,39 @@ void fn_803579E0(void);
 s32 fn_803579F0(u8 *arg0, u32 arg1);
 #pragma pop
 
-s32 fn_80357C40(void *input, u8 *arg1);
+s32 UnpackItem(void *input, u8 *arg1);
 
 #pragma push
 #pragma opt_propagation off
-void fn_80357DC0(u32 arg0);
+void DeleteItemByID(u32 arg0);
 #pragma pop
 #pragma global_optimizer off
-s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3);
+s32 CreateItemByID(u32 arg0, s32 arg1, void *arg2, s32 arg3);
 
 #pragma global_optimizer reset
 #pragma global_optimizer off
-M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2);
+M2C_UNK SCFindByteArrayItem(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2);
 #pragma global_optimizer reset
 
 #pragma global_optimizer off
-s32 fn_803582C0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2);
+s32 SCReplaceByteArrayItem(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2);
 #pragma global_optimizer reset
 #pragma push
 #pragma dont_inline on
 #pragma opt_propagation off
-s32 fn_803583F0(u8 *arg0, M2C_UNK arg1);
-#pragma pop
-
-#pragma push
-#pragma dont_inline on
-#pragma opt_propagation off
-s32 fn_803584D0(s8 *arg0, M2C_UNK arg1);
+s32 SCFindU8Item(u8 *arg0, M2C_UNK arg1);
 #pragma pop
 
 #pragma push
 #pragma dont_inline on
 #pragma opt_propagation off
-s32 fn_803585B0(u8 *arg0, M2C_UNK arg1);
+s32 SCFindS8Item(s8 *arg0, M2C_UNK arg1);
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+#pragma opt_propagation off
+s32 SCFindU32Item(u8 *arg0, M2C_UNK arg1);
 #pragma pop
 
 #pragma push
@@ -3348,7 +2524,7 @@ s32 fn_803585B0(u8 *arg0, M2C_UNK arg1);
 s32 fn_80358690(s32 arg0,u32 arg1);
 #pragma pop
 
-void fn_803587A0(void);
+void __SCFlushSyncCallback(void);
 
 #pragma global_optimizer off
 #pragma always_inline on
@@ -3356,7 +2532,7 @@ static inline u32 SCBusyResult587B0(u32 status) { if (status == 1) return status
 static u8 *const ControlPtr_587B0 = (u8 *)Control_804EF140;
 static inline void FinishConfSave587B0(void) {
     extern u8 BgJobStatus_80570808,lbl_8057081D;
-    M2C_UNK fn_803545C0(M2C_UNK *);
+    M2C_UNK OSWakeupThread(M2C_UNK *);
     u8 *end=ControlPtr_587B0;
     void (*callback)(s32);
     u32 zero;
@@ -3366,27 +2542,42 @@ static inline void FinishConfSave587B0(void) {
         zero=0;
         M2C_FIELD(end,void (**)(s32),0x184)=(void (*)(s32))zero;
         callback(M2C_FIELD(end,s32*,0x188));
-        if(M2C_FIELD(end,u32*,0)!=zero)fn_803545C0((M2C_UNK*)end);
+        if(M2C_FIELD(end,u32*,0)!=zero)OSWakeupThread((M2C_UNK*)end);
     }
     BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
 }
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(8)
-void fn_803587B0(void (*callbackAddress)(s32));
+void SCFlushAsync(void (*callbackAddress)(s32));
 #pragma pop
 #pragma dont_inline off
 #pragma opt_propagation off
 #pragma push
 #pragma opt_lifetimes off
-void fn_803589D0(s32 result, void *arg1);
+void MyNandCallback(s32 result, void *arg1);
 #pragma pop
 #pragma dont_inline off
 
 #pragma global_optimizer reset
-s8 fn_80358D10(void);
+s8 fn_80358D10(void) {
+    s32 SCFindS8Item(s8 *, M2C_UNK);
+    s8 sp8;
 
-void fn_80358D90(M2C_UNK arg0);
+    if (SCFindS8Item(&sp8, 5) == 0) {
+        sp8 = 0;
+    } else if (sp8 < -0x20) {
+        sp8 = -0x20;
+    } else if (sp8 > 0x20) {
+        sp8 = 0x20;
+    }
+    return sp8 & ~1;
+}
+
+void fn_80358D90(M2C_UNK arg0) {
+    M2C_UNK SCFindByteArrayItem(M2C_UNK, M2C_UNK, M2C_UNK);
+    SCFindByteArrayItem(arg0, 2, 9);
+}
 
 u8 SCGetLanguage(void);
 
@@ -3631,54 +2822,54 @@ AxVoice * fn_8035A8F0(u32 priority, void (*callback)(AxVoice*), s32 context);
 void fn_8035AA80(AxVoice *vpb, s32 priority);
 
 #pragma global_optimizer off
-void fn_8035AB20(void);
+void __AXAuxInit(void);
 #pragma global_optimizer reset
 void fn_8035AC40(void);
 
-void fn_8035AC60(void **arg0);
+void __AXGetAuxAInput(void **arg0);
 
-void fn_8035ACA0(void **arg0);
+void __AXGetAuxAOutput(void **arg0);
 
-void fn_8035ACC0(void **arg0);
+void __AXGetAuxAInputDpl2(void **arg0);
 
-void fn_8035ACE0(void **arg0);
+void __AXGetAuxAOutputDpl2R(void **arg0);
 
-void fn_8035AD00(void **arg0);
+void __AXGetAuxAOutputDpl2Ls(void **arg0);
 
-void fn_8035AD20(void **arg0);
+void __AXGetAuxAOutputDpl2Rs(void **arg0);
 
-void fn_8035AD40(void **arg0);
+void __AXGetAuxBInput(void **arg0);
 
-void fn_8035AD80(void **arg0);
+void __AXGetAuxBOutput(void **arg0);
 
-void fn_8035ADA0(void **arg0);
+void __AXGetAuxBInputDpl2(void **arg0);
 
-void fn_8035ADC0(void **arg0);
+void __AXGetAuxBOutputDpl2R(void **arg0);
 
-void fn_8035ADE0(void **arg0);
+void __AXGetAuxBOutputDpl2Ls(void **arg0);
 
-void fn_8035AE00(void **arg0);
+void __AXGetAuxBOutputDpl2Rs(void **arg0);
 
-void fn_8035AE20(void **arg0);
+void __AXGetAuxCInput(void **arg0);
 
-void fn_8035AE60(void **arg0);
+void __AXGetAuxCOutput(void **arg0);
 
 #pragma global_optimizer reset
 #pragma dont_inline on
 #pragma opt_common_subs off
-void fn_8035AE80(void);
+void __AXProcessAux(void);
 #pragma opt_common_subs reset
-void fn_8035B230(s32 arg0, s32 arg1);
+void AXRegisterAuxACallback(s32 arg0, s32 arg1);
 
-void fn_8035B2A0(s32 arg0, s32 arg1);
+void AXRegisterAuxBCallback(s32 arg0, s32 arg1);
 
-void fn_8035B310(s32 arg0, s32 arg1);
+void AXRegisterAuxCCallback(s32 arg0, s32 arg1);
 
-void fn_8035B380(s32 *arg0, s32 *arg1);
+void AXGetAuxACallback(s32 *arg0, s32 *arg1);
 
-void fn_8035B3A0(s32 *arg0, s32 *arg1);
+void AXGetAuxBCallback(s32 *arg0, s32 *arg1);
 
-void fn_8035B3C0(s32 *arg0, s32 *arg1);
+void AXGetAuxCCallback(s32 *arg0, s32 *arg1);
 
 s32 fn_8035B3E0(void);
 
@@ -3722,22 +2913,22 @@ s32 fn_8035BED0(void);
 void fn_8035C130(void);
 #pragma global_optimizer reset
 
-void fn_8035C1E0(void);
+void __AXDSPInitCallback(void);
 
-void fn_8035C1F0(void);
+void __AXDSPResumeCallback(void);
 
-void fn_8035C250(void);
+void __AXDSPDoneCallback(void);
 
-void fn_8035C260(void);
+void __AXDSPRequestCallback(void);
 
 #pragma dont_inline on
 #pragma opt_lifetimes reset
-void fn_8035C270(void);
+void __AXOutInitDSP(void);
 
 #pragma global_optimizer off
 #pragma opt_common_subs off
 #pragma opt_propagation off
-void fn_8035C360(s32 arg0);
+void __AXOutInit(s32 arg0);
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset

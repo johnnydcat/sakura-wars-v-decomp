@@ -405,8 +405,8 @@ s32 fn_802A7C50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_804A2170[];
     extern s8 lbl_805701B8;
     s32 fn_802A7E90(void *);
-    s32 fn_80353A10(void *, void *, void *, s32, s32, s32, s32);
-    void fn_803540A0(void *);
+    s32 OSCreateThread(void *, void *, void *, s32, s32, s32, s32);
+    void OSResumeThread(void *);
     s32 result;
     u8 *self;
     void *list1;
@@ -436,7 +436,7 @@ s32 fn_802A7C50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         __register_global_object(self, fn_802A7BE0, lbl_804A2160);
         lbl_805701B8 = 1;
     }
-    if ((result = fn_80353A10(arg0, fn_802A7E90, lbl_804A2170, arg2 + arg3, arg3, arg1, 0)) != 0) fn_803540A0(arg0);
+    if ((result = OSCreateThread(arg0, fn_802A7E90, lbl_804A2170, arg2 + arg3, arg3, arg1, 0)) != 0) OSResumeThread(arg0);
     return result != 0;
 }
 #pragma pop

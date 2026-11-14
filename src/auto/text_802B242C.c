@@ -19,7 +19,7 @@ typedef struct { u32 a,b,c,d,e,f,g,h,i,j,k,l,m,n,o; } FileInfo802B;
 extern "C" inline void CopyFileInfo802B(FileInfo802B *dst, const FileInfo802B *src) { *dst = *src; }
 #pragma cplusplus reset
 
-s32 fn_80304210(void *, void *, u32, u32, void *, s32);
+s32 DVDReadAsyncPrio(void *, void *, u32, u32, void *, s32);
 void fn_802B2430();
 
 static inline u32 Obj802B2490_ClampSize(Obj802B2490 *arg0, u32 arg1) {
@@ -46,7 +46,7 @@ static inline s32 Obj802B2490_ReadAsync(Obj802B2490 *arg0, void *arg1, u32 arg2,
     if (((offset + arg2 + 0x1F) & ~0x1F) > ((size + 0x1F) & ~0x1F)) {
         arg2 = ((size - offset) + 0x1F) & ~0x1F;
     }
-    return fn_80304210(arg0->sub28, arg1, arg2, offset, fn_802B2430, arg0->unk68) != 0;
+    return DVDReadAsyncPrio(arg0->sub28, arg1, arg2, offset, fn_802B2430, arg0->unk68) != 0;
 }
 
 #pragma cplusplus on
@@ -106,7 +106,7 @@ static inline void Obj802B2490_Init(Obj802B2490 *arg0) {
 #pragma scheduling 740
 Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
     M2C_UNK fn_802B2390();
-    s32 fn_80303CE0(s32, void *);
+    s32 DVDFastOpen(s32, void *);
     M2C_FIELD(arg0, u8 *, 0x6C) = 0;
     M2C_FIELD(arg0, void **, 0) = lbl_80415FB8;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
@@ -125,7 +125,7 @@ Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
     if (arg0->cb1C != NULL) {
         arg0->cb1C();
     }
-    if (fn_80303CE0(arg1, arg0->sub28) != 0) {
+    if (DVDFastOpen(arg1, arg0->sub28) != 0) {
         M2C_FIELD(arg0, s32 *, 0x14) = arg0->unk5C;
         fn_802B2390(arg0->sub14, 0, 0);
         M2C_FIELD(arg0, u8 *, 0x6D) = 1;
@@ -214,16 +214,16 @@ void *fn_802B2680(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void fn_802B2700(void *arg0) {
-    M2C_UNK fn_80304010(void *);
+    M2C_UNK DVDClose(void *);
 
     if (M2C_FIELD(arg0, u8 *, 0x6E) != 0 && M2C_FIELD(arg0, u8 *, 4) != 0) {
-        fn_80304010((u8 *) arg0 + 0x28);
+        DVDClose((u8 *) arg0 + 0x28);
         M2C_FIELD(arg0, u8 *, 4) = 0;
     }
 }
 
 s32 fn_802B2750(Obj802B2490 *arg0, void *arg1, u32 arg2) {
-    s32 fn_80304300(void *, void *, u32, u32, s32);
+    s32 DVDReadPrio(void *, void *, u32, u32, s32);
     M2C_UNK fn_802B2320(void *, s32);
     u32 offset;
     u32 size;
@@ -234,7 +234,7 @@ s32 fn_802B2750(Obj802B2490 *arg0, void *arg1, u32 arg2) {
     if (((offset + arg2 + 0x1F) & ~0x1F) > ((size + 0x1F) & ~0x1F)) {
         arg2 = ((size - offset) + 0x1F) & ~0x1F;
     }
-    ret = fn_80304300(arg0->sub28, arg1, arg2, offset, arg0->unk68);
+    ret = DVDReadPrio(arg0->sub28, arg1, arg2, offset, arg0->unk68);
     if (ret > 0) {
         fn_802B2320(arg0->sub14, ret);
     }
@@ -256,7 +256,7 @@ s32 fn_802B27E0(Obj802B2490 *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
 }
 
 s32 fn_802B28E0(void *arg0, void *arg1, u32 arg2) {
-    s32 fn_80304300(void *, void *, u32, u32, s32);
+    s32 DVDReadPrio(void *, void *, u32, u32, s32);
     u32 offset;
     u32 size;
 
@@ -265,11 +265,11 @@ s32 fn_802B28E0(void *arg0, void *arg1, u32 arg2) {
     if (((offset + arg2 + 0x1F) & ~0x1F) > ((size + 0x1F) & ~0x1F)) {
         arg2 = ((size - offset) + 0x1F) & ~0x1F;
     }
-    return fn_80304300((u8 *)arg0 + 0x28, arg1, arg2, offset, M2C_FIELD(arg0, s32 *, 0x68));
+    return DVDReadPrio((u8 *)arg0 + 0x28, arg1, arg2, offset, M2C_FIELD(arg0, s32 *, 0x68));
 }
 
 s32 fn_802B2920(void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
-    s32 fn_80304210(void *, void *, u32, u32, void *, s32);
+    s32 DVDReadAsyncPrio(void *, void *, u32, u32, void *, s32);
     void fn_802B2430();
     u32 size;
     u32 offset;
@@ -282,7 +282,7 @@ s32 fn_802B2920(void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
     if (((offset + arg2 + 0x1F) & ~0x1F) > ((size + 0x1F) & ~0x1F)) {
         arg2 = ((size - offset) + 0x1F) & ~0x1F;
     }
-    return fn_80304210((u8 *)arg0 + 0x28, arg1, arg2, offset, fn_802B2430, M2C_FIELD(arg0, s32 *, 0x68)) != 0;
+    return DVDReadAsyncPrio((u8 *)arg0 + 0x28, arg1, arg2, offset, fn_802B2430, M2C_FIELD(arg0, s32 *, 0x68)) != 0;
 }
 
 void fn_802B29A0(s32 arg0) {

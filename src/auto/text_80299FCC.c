@@ -359,7 +359,7 @@ struct SeqFile {
 extern "C" void fn_8029CEC0(s32, void *);
 #pragma cplusplus off
 
-s32 fn_803039D0(s32);
+s32 DVDConvertPathToEntrynum(s32);
 
 void fn_802B29A0(void *, s32, s32);
 void fn_802B2A70(void *, s32);
@@ -1378,13 +1378,13 @@ void *fn_8029B810(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     M2C_UNK fn_802A2570(void *, s32);
     M2C_UNK fn_802A25E0(void *);
-    M2C_UNK fn_80304010(void *);
+    M2C_UNK DVDClose(void *);
     extern u8 lbl_804159E8[];
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0) = lbl_804159E8;
         if (M2C_FIELD(arg0, u8 *, 0x188) != 0) {
-            fn_80304010((u8 *) arg0 + 0x14C);
+            DVDClose((u8 *) arg0 + 0x14C);
             M2C_FIELD(arg0, u8 *, 0x188) = 0;
         }
         fn_802A25E0(arg0);
@@ -1398,9 +1398,9 @@ void *fn_8029B810(void *arg0, s32 arg1) {
 
 #pragma global_optimizer off
 s32 fn_8029B8A0(void *arg0, const char *arg1) {
- s32 fn_803039D0(s32);
- s32 fn_80303CE0(s32, void *);
- u32 fn_80304300(void *, void *, u32, u32, s32);
+ s32 DVDConvertPathToEntrynum(s32);
+ s32 DVDFastOpen(s32, void *);
+ u32 DVDReadPrio(void *, void *, u32, u32, s32);
  void fn_802A2C20(void *, void *);
  void fn_802A25D0(void *, void *);
  void fn_802A2B70(void *, const char *);
@@ -1410,13 +1410,13 @@ s32 fn_8029B8A0(void *arg0, const char *arg1) {
  u8 buffer[0x64];
  void *aligned;
  s32 entry, ok, i;
- entry=fn_803039D0((s32)arg1);
+ entry=DVDConvertPathToEntrynum((s32)arg1);
  if(entry<0) return 0;
- if(!fn_80303CE0(entry,(u8 *)arg0+0x14C)) ok=0;
+ if(!DVDFastOpen(entry,(u8 *)arg0+0x14C)) ok=0;
  else {
  M2C_FIELD(arg0,u8 *,0x188)=1;
  aligned=(void *)(((u32)buffer+31)&~31);
- if(fn_80304300((u8 *)arg0+0x14C,aligned,0x40,0,2)!=0x40) ok=0;
+ if(DVDReadPrio((u8 *)arg0+0x14C,aligned,0x40,0,2)!=0x40) ok=0;
  else {
  fn_802A2C20((u8 *)arg0+0x108,aligned);
  fn_802A25D0(arg0,(u8 *)arg0+0x108);
@@ -1467,7 +1467,7 @@ void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s3
     if (arg2 < 0x78) {
         return NULL;
     }
-    handle = fn_803039D0(arg3);
+    handle = DVDConvertPathToEntrynum(arg3);
     if (handle < 0) {
         return NULL;
     }
@@ -1483,7 +1483,7 @@ s32 fn_8029BB60(void) {
 }
 
 s32 fn_8029BB70(void *arg0, void *arg1, u32 arg2) {
-    u32 fn_80304300(void *, void *, u32, u32, s32);
+    u32 DVDReadPrio(void *, void *, u32, u32, s32);
     void fn_802A2CD0(void *, void *, u32);
     u32 size;
     u32 offset;
@@ -1494,7 +1494,7 @@ s32 fn_8029BB70(void *arg0, void *arg1, u32 arg2) {
     if (arg2 < size) {
         return 0;
     }
-    result = fn_80304300((u8 *)arg0 + 0x14C, arg1, size, offset, 2);
+    result = DVDReadPrio((u8 *)arg0 + 0x14C, arg1, size, offset, 2);
     if (result != size) {
         return 0;
     }

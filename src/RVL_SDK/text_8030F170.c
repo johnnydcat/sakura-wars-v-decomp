@@ -400,10 +400,10 @@ void fn_802B9A60(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5);
 #pragma use_lmw_stmw off
 void fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
-s32 fn_802BAB90(s32 arg0);
-s32 fn_802BABE0(s32 arg0);
-void fn_802BB4A0(void);
-void fn_802BC580(s32 arg0);
+s32 VISetPreRetraceCallback(s32 arg0);
+s32 VISetPostRetraceCallback(s32 arg0);
+void VIWaitForRetrace(void);
+void VISetNextFrameBuffer(s32 arg0);
 void VISetBlack(s32 arg0);
 s32 VIGetRetraceCount(void);
 u32 VIGetCurrentLine(void);
@@ -416,11 +416,11 @@ s32 fn_802BCB70(void);
 #pragma auto_inline off
 void fn_802BCB80(s32 arg0);
 #pragma pop
-void fn_802BD4A0(u8 arg0);
-void fn_802BD540(u8 arg0);
-void fn_802BD580(void);
-void fn_802BD5E0(void);
-void fn_802BD650(void);
+void __VISetYUVSEL(u8 arg0);
+void __VISetFilter4EURGB60(u8 arg0);
+void __VISetCGMS(void);
+void __VISetWSS(void);
+void __VISetClosedCaption(void);
 void fn_802BE5A0(void);
 void fn_802BE5B0(void);
 void fn_802BE5D0(void);
@@ -625,9 +625,9 @@ void fn_80303910(DSPTask *task);
 
 void __DVDFSInit(void);
 
-s32 fn_803039D0(const char *pathPtr);
+s32 DVDConvertPathToEntrynum(const char *pathPtr);
 
-s32 fn_80303CE0(s32 arg0, void *arg1);
+s32 DVDFastOpen(s32 arg0, void *arg1);
 
 static inline u32 myStrncpy(char *dest, char *src, u32 maxlen) {
  u32 i = maxlen;
@@ -635,23 +635,23 @@ static inline u32 myStrncpy(char *dest, char *src, u32 maxlen) {
  return maxlen - i;
 }
 #pragma dont_inline on
-u32 fn_80304040(s32 entry, char *path, u32 maxlen);
+u32 entryToPath(s32 entry, char *path, u32 maxlen);
 #pragma dont_inline off
 
 #pragma dont_inline off
 #pragma inline_depth(3)
-s32 fn_80303D50(const char *path,void *fileInfo);
-s32 fn_80304010(void);
+s32 DVDOpen(const char *path,void *fileInfo);
+s32 DVDClose(void);
 #pragma global_optimizer reset
 #pragma scheduling reset
 
-s32 fn_80304210(void *fileInfo, void *addr, s32 length, s32 offset, void *callback, s32 prio);
+s32 DVDReadAsyncPrio(void *fileInfo, void *addr, s32 length, s32 offset, void *callback, s32 prio);
 
-void fn_803042E0(s32 arg0, void *arg1);
+void cbForReadAsync(s32 arg0, void *arg1);
 
-s32 fn_80304300(void *fileInfo, void *addr, s32 length, s32 offset, s32 prio);
+s32 DVDReadPrio(void *fileInfo, void *addr, s32 length, s32 offset, s32 prio);
 
-void fn_80304430(void);
+void cbForReadSync(void);
 
 s32 fn_80304440(void *arg0);
 
@@ -668,39 +668,39 @@ void DVDInit(void);
 #pragma opt_common_subs off
 void fn_803046D0(void);
 #pragma opt_common_subs reset
-void fn_80304850(u32 arg0);
+void cbForStateReadingFST(u32 arg0);
 
 #pragma dont_inline reset
-void fn_803049E0(void);
+void FatalAlarmHandler(void);
 
-void fn_803049F0(u32 arg0);
+void cbForStateError(u32 arg0);
 
-void fn_80304B00(void);
+void cbForStoreErrorCode1(void);
 
-void fn_80304B20(void);
+void cbForStoreErrorCode2(void);
 
-s32 fn_80304B60(u32 arg0);
+s32 CategorizeError(u32 arg0);
 
-void fn_80304C60(void);
+void cbForStoreErrorCode3(void);
 
 #pragma push
 #pragma global_optimizer on
-void fn_80304D30();
+void cbForStateGettingError();
 #pragma pop
 
-void fn_80305240(u32 arg0);
+void cbForUnrecoveredError(u32 arg0);
 
-void fn_80305420(u32 intType);
+void cbForUnrecoveredErrorRetry(u32 intType);
 
-void fn_80305500(u32 arg0);
+void cbForStateGoToRetry(u32 arg0);
 
 #pragma global_optimizer off
-void fn_80305740(void);
+void stateCheckID(void);
 #pragma global_optimizer reset
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void fn_80305A80(u32 arg0);
+void cbForStateReadingTOC(u32 arg0);
 #pragma dont_inline on
 #pragma pop
 
@@ -708,21 +708,21 @@ void fn_80305A80(u32 arg0);
 #pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-void fn_80305C20(u32 arg0);
+void cbForStateReadingPartitionInfo(u32 arg0);
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
-void fn_803060A0(u32 arg0);
+void cbForStateOpenPartition(u32 arg0);
 
-void fn_80306230(u32 intType);
+void cbForStateOpenPartition2(u32 intType);
 
-void fn_803063A0(u32 arg0);
+void cbForStateCheckID1(u32 arg0);
 
 void fn_80306570(u32 arg0);
 
 #pragma push
 #pragma opt_propagation off
-void fn_80306710(void);
+void stateCoverClosed(void);
 #pragma opt_propagation reset
 #pragma pop
 
@@ -730,7 +730,7 @@ void fn_80306710(void);
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma scheduling 7400
-void fn_803067E0(void);
+void ResetAlarmHandler(void);
 #pragma pop
 
 #pragma scheduling reset
@@ -749,28 +749,28 @@ void fn_80306A30(u32 arg0);
 #pragma scheduling 750
 #pragma scheduling 750
 
-void fn_80306B20(void);
+void stateDownRotation(void);
 
 #pragma push
 #pragma opt_lifetimes off
-void fn_80306BF0(u32 arg0);
+void cbForStateDownRotation(u32 arg0);
 #pragma pop
 
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-void fn_80306E30(void);
+void stateCoverClosed_CMD(void);
 #pragma opt_lifetimes reset
 void fn_803044A0(s32 arg0, s32 arg1, s32 arg2);
 #pragma pop
-void fn_80306FB0(u32 intType);
+void cbForStateCoverClosed(u32 intType);
 
 #pragma opt_propagation off
 #pragma opt_common_subs off
-void fn_80307090(void);
+void cbForPrepareCoverRegister(void);
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
-void fn_80307220(void);
+void CoverAlarmHandler(void);
 
 #pragma global_optimizer off
 void fn_80307250(void);
@@ -779,7 +779,7 @@ void fn_80307250(void);
 void fn_80307B20();
 #pragma push
 #pragma opt_branch off
-void fn_80307570(void *arg0);
+void stateBusy(void *arg0);
 #pragma pop
 
 extern u32 lbl_8056F76C;
@@ -832,24 +832,24 @@ s32 fn_80308CE0(void);
 
 void fn_80308E20(void);
 
-void fn_80308E30(s32 arg0);
+void __BS2DVDLowCallback(s32 arg0);
 
 #pragma push
 #pragma opt_propagation off
 s32 __DVDGetCoverStatus(void);
 #pragma opt_propagation reset
 #pragma pop
-void fn_80308F10(void (*arg0)(s32, void *));
+void __DVDPrepareResetAsync(void (*arg0)(s32, void *));
 
-void fn_80309030(void);
+void Callback(void);
 
 void __DVDPrepareReset(void);
 
-s32 fn_80309180(void *arg0);
+s32 __DVDTestAlarm(void *arg0);
 
-s32 fn_803091A0(void);
+s32 __DVDStopMotorAsync(void);
 
-void fn_803091B0(void);
+void __DVDRestartMotor(void);
 
 void __DVDClearWaitingQueue(void);
 
@@ -920,37 +920,37 @@ void lowCallback(s32 arg0);
 s32 __DVDCheckDevice(void);
 #pragma global_optimizer reset
 
-s32 fn_8030A350(s32 arg0, void *arg1);
+s32 doTransactionCallback(s32 arg0, void *arg1);
 
-s32 fn_8030A410(s32 arg0, void *arg1);
+s32 doPrepareCoverRegisterCallback(s32 arg0, void *arg1);
 
-s32 fn_8030A4D0(void);
+s32 DVDLowFinalize(void);
 
 #pragma optimization_level 3
 s32 DVDLowInit(void);
 #pragma optimization_level reset
 #pragma global_optimizer off
-s32 fn_8030A790(void *arg0, void (*arg1)(u32));
+s32 DVDLowReadDiskID(void *arg0, void (*arg1)(u32));
 
 #pragma global_optimizer off
 #pragma push
 #pragma opt_propagation off
-s32 fn_8030A920(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5);
+s32 DVDLowOpenPartition(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5);
 #pragma pop
 #pragma push
 #pragma opt_propagation off
-s32 fn_8030AB90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+s32 DVDLowOpenPartitionWithTmdAndTicketView(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 #pragma pop
-s32 fn_8030AE00(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 DVDLowGetNoDiscBufferSizes(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
-s32 fn_8030B010(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8);
+s32 DVDLowGetNoDiscOpenPartitionParams(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8);
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
 
 #pragma push
 #pragma opt_propagation off
-s32 fn_8030B2B0(s32 arg0);
+s32 DVDLowClosePartition(s32 arg0);
 #pragma pop
 
 #pragma global_optimizer off
@@ -958,11 +958,11 @@ s32 DVDLowUnencryptedRead(void *arg0, u32 arg1, u32 arg2, void (*arg3)(u32));
 #pragma global_optimizer reset
 #pragma push
 #pragma global_optimizer off
-s32 fn_8030B5C0(s32 arg0, s32 arg1, void *arg2);
+s32 DVDLowStopMotor(s32 arg0, s32 arg1, void *arg2);
 #pragma pop
 #pragma push
 #pragma global_optimizer off
-s32 fn_8030B760(s32 arg0, s32 arg1);
+s32 DVDLowInquiry(s32 arg0, s32 arg1);
 #pragma pop
 
 #pragma push
@@ -981,14 +981,14 @@ s32 __EXIProbe(s32 chan);
 s32 EXISelect(s32 chan, s32 dev, s32 freq);
 #pragma pop
 
-s32 fn_8030BA40(s32 arg0);
+s32 DVDLowSetSpinupFlag(s32 arg0);
 
 #pragma opt_propagation off
-s32 fn_8030BA50(Arg8030BA50 arg0);
+s32 DVDLowReset(Arg8030BA50 arg0);
 #pragma opt_propagation reset
 #pragma push
 #pragma global_optimizer off
-s32 fn_8030BBD0(u32 arg0, u32 arg1, void (*arg2)(u32));
+s32 DVDLowAudioBufferConfig(u32 arg0, u32 arg1, void (*arg2)(u32));
 #pragma pop
 
 #pragma push
@@ -997,29 +997,29 @@ s32 DVDLowReportKey(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
 #pragma pop
 
 #pragma opt_propagation off
-s32 fn_8030BF10(s32 arg0,void *arg1);
+s32 DVDLowSetMaximumRotation(s32 arg0,void *arg1);
 #pragma opt_propagation reset
 #pragma global_optimizer off
-s32 fn_8030C0A0(void *arg0,u32 arg1,u32 arg2,void (*arg3)(void));
+s32 DVDLowRead(void *arg0,u32 arg1,u32 arg2,void (*arg3)(void));
 #pragma global_optimizer reset
 
 #pragma push
 #pragma opt_propagation off
-s32 fn_8030C250(s32 arg0,s32 arg1);
+s32 DVDLowSeek(s32 arg0,s32 arg1);
 #pragma pop
 
-s32 fn_8030C3D0(void);
+s32 DVDLowGetCoverRegister(void);
 
 M2C_UNK * fn_8030C3E0(void);
 
-M2C_UNK * fn_8030C3F0(void);
+M2C_UNK * DVDLowGetStatusRegister(void);
 
 #pragma opt_propagation off
-s32 fn_8030C400(void (*arg0)(void));
+s32 DVDLowPrepareCoverRegister(void (*arg0)(void));
 #pragma opt_propagation reset
 
 #pragma opt_propagation off
-s32 fn_8030C570(void *arg0);
+s32 DVDLowPrepareStatusRegister(void *arg0);
 #pragma opt_propagation reset
 
 M2C_UNK * DVDLowGetImmBufferReg(void);
@@ -1289,7 +1289,7 @@ extern s32 __fsFd_8056F7A8;
 extern M2C_UNK _isfsFuncCb(s32, void *);
 u32 strnlen(const char *, u32);
 void *iosAllocAligned(s32, s32, s32);
-s32 fn_8033CA70(s32,s32,s32,s32,void *,M2C_UNK *,void *);
+s32 IOS_IoctlvAsync(s32,s32,s32,s32,void *,M2C_UNK *,void *);
 void *memcpy(void *,const void *,u32);
 u32 len; u8 *buf; u32 *vec; u8 *path; u32 *p2; s32 in,out;
 if(dname==NULL || num==NULL || __fsFd_8056F7A8<0 || ((u32)names&0x1F) || (len=strnlen(dname,0x40))==0x40) return -0x65;
@@ -1309,14 +1309,14 @@ if(names!=NULL) {
 *p2=*num; in=2; out=2;
 vec[4]=(u32)names; vec[5]=*num*13; vec[6]=(u32)p2; vec[7]=4;
 } else { in=1; out=1; }
-return fn_8033CA70(__fsFd_8056F7A8,4,in,out,vec,(M2C_UNK *)_isfsFuncCb,buf);
+return IOS_IoctlvAsync(__fsFd_8056F7A8,4,in,out,vec,(M2C_UNK *)_isfsFuncCb,buf);
 }
 
 s32 fn_8030F7D0(const char *src, s32 *a, u16 *b, s32 *c, s32 *d, s32 *e, s32 *f) {
 extern s32 hId_805705BC, __fsFd_8056F7A8;
 u32 strnlen(const char *,u32);
 void *iosAllocAligned(s32,s32,s32);
-s32 fn_8033C800(s32,s32,void*,s32,void*,s32);
+s32 IOS_Ioctl(s32,s32,void*,s32,void*,s32);
 void *memcpy(void*,const void*,u32);
 M2C_UNK iosFree(s32,void*);
 u32 len;
@@ -1330,7 +1330,7 @@ if(!buf) result=-22;
 else {
 memcpy(buf,src,len+1);
 out=(u8*)(((u32)buf+0x5F)&~31U);
-result=fn_8033C800(__fsFd_8056F7A8,6,buf,0x40,out,0x4C);
+result=IOS_Ioctl(__fsFd_8056F7A8,6,buf,0x40,out,0x4C);
 if(result==0) {
 *a=M2C_FIELD(out,s32*,0);
 *b=M2C_FIELD(out,u16*,4);
@@ -1374,7 +1374,7 @@ s32 fn_8030FA70(const char *fname)
     extern s32 __fsFd_8056F7A8;
     u32 strnlen(const char *, u32);
     void *iosAllocAligned(s32, s32, s32);
-    s32 fn_8033C800(s32, s32, void *, s32, void *, s32);
+    s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
     void *memcpy(void *, const void *, u32);
     M2C_UNK iosFree(s32, void *);
     u32 len;
@@ -1392,7 +1392,7 @@ s32 fn_8030FA70(const char *fname)
         goto done;
     }
     memcpy(buf, fname, len + 1);
-    ret = fn_8033C800(__fsFd_8056F7A8, 7, buf, 0x40, NULL, 0);
+    ret = IOS_Ioctl(__fsFd_8056F7A8, 7, buf, 0x40, NULL, 0);
 done:
     if (buf != NULL) {
         if (buf != NULL) {
@@ -1432,7 +1432,7 @@ extern s32 hId_805705BC;
 extern s32 __fsFd_8056F7A8;
 u32 strnlen(const char *,u32);
 void *iosAllocAligned(s32,s32,s32);
-s32 fn_8033C800(s32,s32,void*,s32,void*,s32);
+s32 IOS_Ioctl(s32,s32,void*,s32,void*,s32);
 void *memcpy(void*,const void*,u32);
 M2C_UNK iosFree(s32,void*);
 u32 len,len2;
@@ -1446,7 +1446,7 @@ buf=iosAllocAligned(hId_805705BC,0x140,0x20);
 if(buf==NULL) { ret=-0x16; goto done; }
 memcpy(buf,src,len+1);
 memcpy(buf+0x40,dst,len2+1);
-ret=fn_8033C800(__fsFd_8056F7A8,8,buf,0x80,NULL,0);
+ret=IOS_Ioctl(__fsFd_8056F7A8,8,buf,0x80,NULL,0);
 done:
 if(buf!=NULL) { if(buf!=NULL) iosFree(hId_805705BC,buf); }
 return ret;
@@ -1479,7 +1479,7 @@ s32 fn_8030FE40(const char *dname, void *names, u32 *num, s32 cb, s32 ctx) {
     extern M2C_UNK _isfsFuncCb(s32, void *);
     u32 strnlen(const char *, u32);
     void *iosAllocAligned(s32, s32, s32);
-    s32 fn_8033CA70(s32, s32, s32, s32, void *, M2C_UNK *, void *);
+    s32 IOS_IoctlvAsync(s32, s32, s32, s32, void *, M2C_UNK *, void *);
     void *memcpy(void *, const void *, u32);
     u32 len;
     u8 *buf;
@@ -1510,7 +1510,7 @@ s32 fn_8030FE40(const char *dname, void *names, u32 *num, s32 cb, s32 ctx) {
     vec[3] = 4;
     vec[4] = ((u32)p2 + 0x23) & ~0x1F;
     vec[5] = 4;
-    return fn_8033CA70(__fsFd_8056F7A8, 0xC, 1, 2, vec, (M2C_UNK *)_isfsFuncCb, buf);
+    return IOS_IoctlvAsync(__fsFd_8056F7A8, 0xC, 1, 2, vec, (M2C_UNK *)_isfsFuncCb, buf);
 }
 
 s32 fn_8030FF70(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 otherPerm) {
@@ -1518,7 +1518,7 @@ s32 fn_8030FF70(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 other
     extern s32 __fsFd_8056F7A8;
     u32 strnlen(const char *, u32);
     void *iosAllocAligned(s32, s32, s32);
-    s32 fn_8033C800(s32, s32, void *, s32, void *, s32);
+    s32 IOS_Ioctl(s32, s32, void *, s32, void *, s32);
     void *memcpy(void *, const void *, u32);
     M2C_UNK iosFree(s32, void *);
     u32 len;
@@ -1540,7 +1540,7 @@ s32 fn_8030FF70(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 other
     buf[0x46] = ownerPerm;
     buf[0x47] = groupPerm;
     buf[0x48] = otherPerm;
-    ret = fn_8033C800(__fsFd_8056F7A8, 9, buf, 0x4C, NULL, 0);
+    ret = IOS_Ioctl(__fsFd_8056F7A8, 9, buf, 0x4C, NULL, 0);
 done:
     if (buf != NULL) {
         if (buf != NULL) {
@@ -1638,7 +1638,7 @@ s32 ISFS_OpenAsync(const char *fname, s32 mode, s32 cb, s32 ctx)
 }
 
 s32 fn_80310300(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 fn_8033C5E0(s32, s32, s32, M2C_UNK *, void *);
+    s32 IOS_SeekAsync(s32, s32, s32, M2C_UNK *, void *);
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
     extern M2C_UNK _isfsFuncCb(s32, void *);
     extern s32 hId_805705BC;
@@ -1651,21 +1651,21 @@ s32 fn_80310300(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(temp_r3, s32 *, 0x100) = arg3;
     M2C_FIELD(temp_r3, s32 *, 0x104) = arg4;
     M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
-    return fn_8033C5E0(arg0, arg1, arg2, (M2C_UNK *)_isfsFuncCb, temp_r3);
+    return IOS_SeekAsync(arg0, arg1, arg2, (M2C_UNK *)_isfsFuncCb, temp_r3);
 }
 
 s32 fn_80310390(s32 arg0, u32 arg1) {
-    s32 fn_8033C2C0(s32, u32);
+    s32 IOS_Read(s32, u32);
     if (arg1 == 0 || (arg1 & 0x1F) != 0) {
         return -0x65;
     }
-    return fn_8033C2C0(arg0, arg1);
+    return IOS_Read(arg0, arg1);
 }
 
 #pragma push
 #pragma use_lmw_stmw off
 s32 fn_803103B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 fn_8033C1C0(s32, s32, s32, M2C_UNK *, void *);
+    s32 IOS_ReadAsync(s32, s32, s32, M2C_UNK *, void *);
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
     extern M2C_UNK _isfsFuncCb(s32, void *);
     extern s32 hId_805705BC;
@@ -1681,21 +1681,21 @@ s32 fn_803103B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(temp_r3, s32 *, 0x100) = arg3;
     M2C_FIELD(temp_r3, s32 *, 0x104) = arg4;
     M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
-    return fn_8033C1C0(arg0, arg1, arg2, (M2C_UNK *)_isfsFuncCb, temp_r3);
+    return IOS_ReadAsync(arg0, arg1, arg2, (M2C_UNK *)_isfsFuncCb, temp_r3);
 }
 
 s32 fn_80310460(s32 arg0, u32 arg1) {
-    s32 fn_8033C4D0(s32, u32);
+    s32 IOS_Write(s32, u32);
     if (arg1 == 0 || (arg1 & 0x1F) != 0) {
         return -0x65;
     }
-    return fn_8033C4D0(arg0, arg1);
+    return IOS_Write(arg0, arg1);
 }
 
 #pragma push
 #pragma use_lmw_stmw off
 s32 fn_80310480(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 fn_8033C3D0(s32, s32, s32, M2C_UNK *, void *);
+    s32 IOS_WriteAsync(s32, s32, s32, M2C_UNK *, void *);
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
     extern M2C_UNK _isfsFuncCb(s32, void *);
     extern s32 hId_805705BC;
@@ -1711,16 +1711,16 @@ s32 fn_80310480(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(temp_r3, s32 *, 0x100) = arg3;
     M2C_FIELD(temp_r3, s32 *, 0x104) = arg4;
     M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
-    return fn_8033C3D0(arg0, arg1, arg2, (M2C_UNK *)_isfsFuncCb, temp_r3);
+    return IOS_WriteAsync(arg0, arg1, arg2, (M2C_UNK *)_isfsFuncCb, temp_r3);
 }
 #pragma pop
 void fn_80310530(void) {
-    M2C_UNK fn_8033C110();
-    fn_8033C110();
+    M2C_UNK IOS_Close();
+    IOS_Close();
 }
 
 s32 fn_80310540(s32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_8033C050(s32, M2C_UNK *, void *);
+    s32 IOS_CloseAsync(s32, M2C_UNK *, void *);
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
     extern M2C_UNK _isfsFuncCb(s32, void *);
     extern s32 hId_805705BC;
@@ -1733,7 +1733,7 @@ s32 fn_80310540(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(temp_r3, s32 *, 0x100) = arg1;
     M2C_FIELD(temp_r3, s32 *, 0x104) = arg2;
     M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
-    return fn_8033C050(arg0, (M2C_UNK *)_isfsFuncCb, temp_r3);
+    return IOS_CloseAsync(arg0, (M2C_UNK *)_isfsFuncCb, temp_r3);
 }
 
 s32 fn_803105D0(s32 arg0, s32 arg1) {
@@ -1781,14 +1781,14 @@ void __GXInitGX(void);
 
 #pragma push
 #pragma opt_propagation off
-void fn_803117F0(s32 interrupt, void *context);
+void GXCPInterruptHandler(s32 interrupt, void *context);
 #pragma pop
 
 #pragma global_optimizer off
 void GXInitFifoBase(void *fifo, void *base, u32 size);
 
 #pragma opt_propagation off
-s32 fn_803119E0(void);
+s32 CPGPLinkCheck(void);
 #pragma opt_propagation reset
 #pragma global_optimizer off
 #pragma global_optimizer on
@@ -1800,11 +1800,11 @@ void GXSetCPUFifo(void *arg0);
 #pragma opt_common_subs off
 void GXSetGPFifo(void *arg0);
 #pragma pop
-s32 fn_80311F50(void);
+s32 __GXSaveFifo(void);
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
-u8 fn_80312050(void);
+u8 __GXIsGPFifoReady(void);
 
 s32 fn_80312060(void *arg0);
 
@@ -1896,24 +1896,24 @@ void __GXPEInit(void);
 #pragma push
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw off
-void fn_80313770(void);
+void __GXSetDirtyState(void);
 #pragma pop
 #pragma scheduling 750
 #pragma pop
 #pragma push
 #pragma dont_inline off
 #pragma opt_prologue on
-void fn_803139F0(s32 arg0, s32 arg1, s16 arg2);
+void GXBegin(s32 arg0, s32 arg1, s16 arg2);
 #pragma pop
-void fn_80313B40(void);
+void __GXSendFlushPrim(void);
 
-void fn_80313C20(u32 arg0, u32 arg1);
+void GXSetLineWidth(u32 arg0, u32 arg1);
 
-void fn_80313C60(u32 arg0, u32 arg1);
+void GXSetPointSize(u32 arg0, u32 arg1);
 
-void fn_80313CA0(u32 arg0, u32 arg1, u32 arg2);
+void GXEnableTexOffsets(u32 arg0, u32 arg1, u32 arg2);
 
-void fn_80313CE0(u32 arg0);
+void GXSetCullMode(u32 arg0);
 
 void fn_80313D10(u32 arg0);
 
@@ -1996,37 +1996,37 @@ void fn_80315100(void *arg0, s32 arg1);
 
 M2C_UNK fn_80315110(u32 *arg0, s32 arg1, s32 arg2);
 
-void fn_80315140(void *arg0, s32 arg1);
+void GXInitTexObjUserData(void *arg0, s32 arg1);
 
-s32 fn_80315150(void *arg0);
+s32 GXGetTexObjUserData(void *arg0);
 
-u16 fn_80315160(void *arg0);
+u16 GXGetTexObjWidth(void *arg0);
 
-u16 fn_80315180(void *arg0);
+u16 GXGetTexObjHeight(void *arg0);
 
-s32 fn_803151A0(void *arg0);
+s32 GXGetTexObjFmt(void *arg0);
 
-s32 fn_803151B0(s32 *arg0);
+s32 GXGetTexObjWrapS(s32 *arg0);
 
-s32 fn_803151C0(u32 *arg0);
+s32 GXGetTexObjWrapT(u32 *arg0);
 
-s32 fn_803151D0(void *arg0);
+s32 GXGetTexObjMipMap(void *arg0);
 
-void fn_803151E0(u8 *arg0,s32 arg1,s32 arg2);
+void GXLoadTexObjPreLoaded(u8 *arg0,s32 arg1,s32 arg2);
 
 #pragma push
 #pragma scheduling on
 #pragma global_optimizer on
 #pragma opt_lifetimes off
-Ret80315350 fn_80315350(Arg80315350 *arg0, s32 arg1);
+Ret80315350 GXLoadTexObj(Arg80315350 *arg0, s32 arg1);
 #pragma pop
 
-M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3);
+M2C_UNK GXInitTlutObj(u32 *arg0, u32 arg1, s32 arg2, u16 arg3);
 
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling 8240
-void fn_803153E0(void *arg0, s32 arg1);
+void GXLoadTlut(void *arg0, s32 arg1);
 #pragma scheduling reset
 #pragma pop
 
@@ -2034,16 +2034,16 @@ void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32
 
 void GXInitTlutRegion(u32 *arg0, u32 arg1, u32 arg2);
 
-void fn_80315550(void);
+void GXInvalidateTexAll(void);
 
-s32 fn_803155A0(s32 arg0);
+s32 GXSetTexRegionCallback(s32 arg0);
 
-s32 fn_803155C0(s32 arg0);
+s32 GXSetTlutRegionCallback(s32 arg0);
 
-void fn_803155E0(u32 arg0, u32 arg1);
+void __SetSURegs(u32 arg0, u32 arg1);
 
 #pragma dont_inline on
-void fn_80315670(void);
+void __GXSetSUTexRegs(void);
 
 void __GXSetTmemConfig(u32 config);
 

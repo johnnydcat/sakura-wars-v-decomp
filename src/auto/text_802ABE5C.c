@@ -134,7 +134,7 @@ struct VJob {
 };
 extern "C" {
 VJob *fn_802AC0F0(void *);
-M2C_UNK fn_803545C0(void *);
+M2C_UNK OSWakeupThread(void *);
 M2C_UNK fn_802AC360(void *);
 }
 #pragma cplusplus reset
@@ -388,7 +388,7 @@ void fn_802AC070(void *arg0, void *arg1, s32 arg2) {
     temp = (u8 *) arg0 + arg2 * 0xC;
     sp8 = temp + 4;
     fn_802B1930(temp, &sp8, (u8 *) arg1 + 4);
-    fn_803545C0((u8 *) arg0 + 0x2C);
+    OSWakeupThread((u8 *) arg0 + 0x2C);
     OSRestoreInterrupts(level);
 }
 
@@ -425,7 +425,7 @@ s32 fn_802AC360(void *arg0) {
     temp_r3->unkC = 0;
     temp_r3->run();
     M2C_FIELD(arg0, VJob **, 0x24) = 0;
-    fn_803545C0((u8 *) arg0 + 0x34);
+    OSWakeupThread((u8 *) arg0 + 0x34);
     return (s32) temp_r3;
 }
 #pragma dont_inline reset
@@ -553,12 +553,12 @@ void fn_802AC4E0(void *arg0) {
 void fn_802AC550(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_803545C0(void *);
+    M2C_UNK OSWakeupThread(void *);
     s32 level;
 
     level = OSDisableInterrupts();
     M2C_FIELD(arg0, u8 *, 0x28) = 1;
-    fn_803545C0((u8 *) arg0 + 0x2C);
+    OSWakeupThread((u8 *) arg0 + 0x2C);
     OSRestoreInterrupts(level);
 }
 
@@ -572,13 +572,13 @@ void fn_802AC5A0(void *arg0) {
 void *fn_802AC5C0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *fn_802ABEE0();
-    M2C_UNK fn_80353F50(void *, s32);
+    M2C_UNK OSJoinThread(void *, s32);
 
     if (arg0 != NULL) {
         if (M2C_FIELD(arg0, u8 *, 0x31D) != 0) {
             M2C_FIELD(arg0, u8 *, 0x31C) = 1;
             fn_802AC550(fn_802ABEE0());
-            fn_80353F50(arg0, 0);
+            OSJoinThread(arg0, 0);
             M2C_FIELD(arg0, u8 *, 0x31D) = 0;
         }
         if (arg1 > 0) {
@@ -590,24 +590,24 @@ void *fn_802AC5C0(void *arg0, s32 arg1) {
 
 s32 fn_802AC640(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_802ABEE0();
-    s32 fn_80353A10(void *, void *, void *, s32, s32, s32, s32);
-    M2C_UNK fn_80353F50(void *, s32);
-    M2C_UNK fn_803540A0(void *);
+    s32 OSCreateThread(void *, void *, void *, s32, s32, s32, s32);
+    M2C_UNK OSJoinThread(void *, s32);
+    M2C_UNK OSResumeThread(void *);
     s32 fn_802AC710(void *);
 
     if (M2C_FIELD(arg0, u8 *, 0x31D) != 0) {
         M2C_FIELD(arg0, u8 *, 0x31C) = 1;
         fn_802AC550(fn_802ABEE0());
-        fn_80353F50(arg0, 0);
+        OSJoinThread(arg0, 0);
         M2C_FIELD(arg0, u8 *, 0x31D) = 0;
     }
-    if (fn_80353A10(arg0, fn_802AC710, arg0, arg2 + arg3, arg3, arg1, 0) == 0) {
+    if (OSCreateThread(arg0, fn_802AC710, arg0, arg2 + arg3, arg3, arg1, 0) == 0) {
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0x318) = arg2;
     M2C_FIELD(arg0, u8 *, 0x31C) = 0;
     M2C_FIELD(arg0, u8 *, 0x31D) = 1;
-    fn_803540A0(arg0);
+    OSResumeThread(arg0);
     return 1;
 }
 
