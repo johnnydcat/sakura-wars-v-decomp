@@ -1255,7 +1255,9 @@ info=(u8*)fn_80331540(arg1);
 }
 if(info==NULL) return 0;
 fn_803316E0(arg0,(s32)arg1,(s32)info);
+#pragma dont_inline on
 fn_80331020(arg0,((VObj80331*)arg0)->slot19());
+#pragma dont_inline off
 return 1;
 }
 #pragma cplusplus reset
