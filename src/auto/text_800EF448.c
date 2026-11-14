@@ -35089,6 +35089,7 @@ void *fn_8012EAAC(void *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_801C8F18(void *);
     extern u8 lbl_803FEF5C[];
     extern const u8 lbl_803BF1D8[];
+    extern F32_80572BCC lbl_80572BCC;
     extern const f32 lbl_80572BDC, lbl_80572BE0, lbl_80572BE4, lbl_80572BE8;
     s32 i;
     s32 type;
