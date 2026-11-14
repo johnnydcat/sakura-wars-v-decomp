@@ -26251,6 +26251,30 @@ void fn_8025D9C8(void) {
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
 
+const u32 lbl_803D1550[8] = {
+    0x12011101, 0x10010F01, 0x03060210, 0x020F020E,
+    0x020D020C, 0x020B011F, 0x011E011D, 0x011C011B,
+};
+static const u32 lbl_803D1570[8] = {
+    0x28002700, 0x26002500, 0x24002300, 0x22002100,
+    0x20000E01, 0x0D010C01, 0x0B010A01, 0x09010801,
+};
+static const u32 lbl_803D1590[8] = {
+    0x1F001E00, 0x1D001C00, 0x1B001A00, 0x19001800,
+    0x17001600, 0x15001400, 0x13001200, 0x11001000,
+};
+static const u32 lbl_803D15B0[8] = {
+    0x020A0209, 0x03050403, 0x05020701, 0x06010F00,
+    0x0E000D00, 0x0C00011A, 0x01190118, 0x01170116,
+};
+static const u32 lbl_803D15D0[8] = {
+    0x0B000208, 0x03040A00, 0x04020207, 0x01150114,
+    0x09000113, 0x01120501, 0x03030800, 0x02060111,
+};
+static const u32 lbl_803D15F0[4] = {
+    0x01100205, 0x07000302, 0x0401010F, 0x010E0204,
+};
+
 #pragma use_lmw_stmw on
 #pragma optimization_level 2
 void fn_8025DC58(void) {
