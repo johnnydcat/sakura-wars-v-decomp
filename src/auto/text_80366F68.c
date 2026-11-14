@@ -11499,6 +11499,8 @@ extern "C" s32 fn_8037ABB4(void *arg0)
   return 0;
 }
 #pragma pop
+#pragma push
+#pragma dont_inline off
 extern "C" s32 fn_8037A984(void *, void *, s32, s32, s32, s32);
 
 static inline s32 SendCmd12(void *self, const Cmd12 *src, s32 arg) {
@@ -11506,7 +11508,6 @@ static inline s32 SendCmd12(void *self, const Cmd12 *src, s32 arg) {
     return fn_8037A984(self, &cmd, M2C_FIELD(self, s32 *, 0x48), arg, M2C_FIELD(self, s32 *, 0x50), M2C_FIELD(self, s32 *, 0x54));
 }
 
-#pragma push
 extern "C" s32 fn_8037AE48(void *arg0) {
 extern Cmd12 lbl_80439428[]; extern u8 lbl_803DA160[];
 M2C_UNK fn_80379EB8(void *,...);
