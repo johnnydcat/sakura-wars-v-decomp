@@ -3079,7 +3079,7 @@ u8 fn_802CF140(void) {
         memcpy(config+0x3DB,header+0x16,0x40);
         memcpy(config+0x3EF,header+6,16);
         WUD_DEBUGPrint((s32)(str+0x70C));
-        WUD_DEBUGPrint((s32)(str+0x478),header[0],header[1],header[2],header[3],header[4],header[5]);
+        WUD_DEBUGPrint((s32)(str+0x478),lbl_804AB1A0[0],header[1],header[2],header[3],header[4],header[5]);
         WUD_DEBUGPrint((s32)(str+0x498),header[6],header[7],header[8],header[9],header[10],header[11],header[12],header[13]);
         WUD_DEBUGPrint((s32)(str+0x498),header[14],header[15],header[16],header[17],header[18],header[19],header[20],header[21]);
         WUD_DEBUGPrint((s32)lbl_8056F670,header+22);
