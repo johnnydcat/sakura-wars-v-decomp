@@ -640,10 +640,14 @@ static inline u32 PackColor893C8(const Color4f *c) { extern const f32 lbl_805758
 static inline Color4f ScaleColor893C8(const Color4f *c, f32 w) { Color4f r; r.r=c->r*w; r.g=c->g*w; r.b=c->b*w; r.a=c->a*w; return r; }
 static inline Color4f AddColor893C8(const Color4f *a, const Color4f *b) { Color4f r; r.r=a->r+b->r; r.g=a->g+b->g; r.b=a->b+b->b; r.a=a->a+b->a; return r; }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline u32 PackColor4f(const Color4f *c) {
  extern const f32 lbl_80575C38;
  return ((u8)(s32)(lbl_80575C38*c->r) | ((u8)(s32)(lbl_80575C38*c->g)<<8)) | (((u8)(s32)(lbl_80575C38*c->b)<<16) | ((s32)(lbl_80575C38*c->a)<<24));
 }
+#pragma pop
 
 typedef struct Color4b {
     u8 r;
@@ -3693,6 +3697,7 @@ void fn_8038D0F4(void *arg0) {
 #pragma scheduling 7400
 typedef void Ret8038D124;
 #pragma scheduling 750
+#pragma push
 #pragma use_lmw_stmw on
 #pragma scheduling 601
 Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
@@ -3726,6 +3731,7 @@ if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 }
 #pragma scheduling reset
 #pragma use_lmw_stmw reset
+#pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -8136,21 +8142,24 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl->dst[(flags >> 13) & 3];
+            const s32 *p = tbl->dst;
+            v = p[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 16) & 0xF];
+            const s32 *p = tbl->src;
+            v = p[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 21) & 3];
+            const s32 *p = tbl->op;
+            v = p[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -12776,13 +12785,13 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  u64 bits;
  s32 *curves;
  f32 *values;
- f32 t;
- *(volatile f32 *)&t=time;
+ struct { f32 v; } t;
+ t.v=time;
  arg0=(f32*)dst;
  bits=M2C_FIELD(arg1,u64*,0);
  curves=M2C_FIELD(arg1,s32**,8);
  values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&t);
+ fn_8039ADDC(&index,&t.v);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12800,7 +12809,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,scale);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t.v,scale);
  }
  curves++; values++;
  }
@@ -16380,6 +16389,7 @@ M2C_UNK fn_803A5A88(s32 arg0, s32 arg1, s32 arg2) {
     u32 t[16];
     u32 *p;
     s32 i;
+    f32 a, r, g, b;
 
     if (arg0 != 0 && arg1 != 0) {
         fn_8039EBFC(t, arg1, 0x40);
@@ -16396,11 +16406,15 @@ M2C_UNK fn_803A5A88(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, f32 *, 0x14) = *(f32 *) &t[1];
         M2C_FIELD(arg0, f32 *, 0x18) = *(f32 *) &t[2];
         fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
-        c.a = *(f32 *) &t[11];
-        c.r = *(f32 *) &t[8];
-        c.g = *(f32 *) &t[9];
-        c.b = *(f32 *) &t[10];
-        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
+        a = *(f32 *) &t[11];
+        r = *(f32 *) &t[8];
+        g = *(f32 *) &t[9];
+        b = *(f32 *) &t[10];
+        c.a = a;
+        c.r = r;
+        c.g = g;
+        c.b = b;
+        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) << 8) & 0xFF00) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[12];
