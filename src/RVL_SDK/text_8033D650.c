@@ -1105,6 +1105,12 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(p, f32 *, 0xB4) = farg1;
 }
 
+#pragma push
+#pragma always_inline on
+static inline void ClearEntryTags690(s8 *p, s8 *end) {
+    do { p[8] = -1; p -= 12; } while (p >= end);
+}
+#pragma pop
 #pragma opt_propagation off
 void fn_8033D690(void *arg0) {
     f32 scale, inv;
@@ -1172,10 +1178,10 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0, Vec2D690 *, 0x4ec);
     M2C_FIELD(arg0, u16 *, 0x4fc)=lbl_8056F840;
     M2C_FIELD(arg0, u16 *, 0x138)=clear;
-    do { p[8]=-1; p-=12; } while((u8 *)p >= (u8 *)arg0+0xf0);
+    do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0xf0);
     p=(s8 *)arg0+0x12c;
-    do { p[8]=-1; p-=12; } while((u8 *)p >= (u8 *)arg0+0x120);
-    M2C_FIELD(arg0, u8 *, 0x13b)=clear;
+    do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0x120);
+    M2C_FIELD(arg0, u8 *, 0x13b)=0;
     M2C_FIELD(arg0, u8 *, 0x555)=1;
 }
 #pragma opt_propagation reset
