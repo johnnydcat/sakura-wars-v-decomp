@@ -542,7 +542,6 @@ static inline u16 HbmMixVolume(s32 a, s32 b) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma opt_strength_reduction off
 void fn_80337BD0(void *arg0) {
     extern s32 lbl_804E7498[];
     s32 i;
@@ -562,7 +561,7 @@ void fn_80337BD0(void *arg0) {
         j2 = j * 2;
         q = (u8 *)t->c;
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
-        M2C_FIELD(arg0, s32 *, 0x20) = *(s16 *)p;
+        M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
         M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(p + 254);
         M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
@@ -573,7 +572,7 @@ void fn_80337BD0(void *arg0) {
         p = (u8 *)t->a;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
-        M2C_FIELD(arg0, s32 *, 0x20) = *(s32 *)p;
+        M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
         M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 508);
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
