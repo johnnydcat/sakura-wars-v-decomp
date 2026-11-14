@@ -10694,7 +10694,7 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     extern OSFatalParam lbl_804EE2E8;
     u32 retrace;
     s64 start;
-    OSFatalParam *fp;
+    volatile OSFatalParam *fp;
 
     OSDisableInterrupts();
     OSDisableScheduler();
