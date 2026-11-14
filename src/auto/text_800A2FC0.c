@@ -17743,6 +17743,7 @@ M2C_FIELD(arg0,f32*,0x5C)+=M2C_FIELD(arg0,f32*,0x68);
 }
 
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_800C59B0(void *arg0) {
     void fn_800C1CA4(void *, s32, s32);
     void fn_800C1D2C(void *, s32, s32);
