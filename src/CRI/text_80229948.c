@@ -4796,12 +4796,10 @@ static inline void CriFinish8022F270(void *arg0) {
 #pragma opt_lifetimes reset
 #pragma optimization_level 3
 typedef struct Zero8022F2E8 { s32 v; } Zero8022F2E8;
-#pragma opt_lifetimes off
+#pragma opt_common_subs off
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
- const s32 zero = 0;
- const s32 one = 1;
- u8 prev;
+ s32 zero = 0; s32 one = 1; u8 prev;
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
@@ -4816,7 +4814,7 @@ void fn_8022F2E8(s32 arg0) {
  for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
  fn_802371E8();
 }
-#pragma opt_lifetimes reset
+#pragma opt_common_subs on
 #pragma optimization_level reset
 #pragma peephole off
 #pragma peephole reset
@@ -16386,7 +16384,7 @@ void fn_80249794(s32 *arg0) {
  void fn_8023D67C(void *);
  extern u8 lbl_803CE8D8[];
  extern CriInitOptions49794 lbl_803CE8D4;
- (void) lbl_803CE8D4;
+ lbl_803CE8D4;
  fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8,fn_80240C18,0);
  fn_8023E840((s32)fn_8024978C,0);
@@ -20483,7 +20481,7 @@ void fn_802519EC(void *arg0) {
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
-void fn_80251C54(void *);
+ s32 fn_80251C54(void *);
 s32 fn_80251E80(s32);
 void fn_802532D8(void *,M2C_UNK,s32);
 s32 fn_80253AC8(void);s32 fn_80253C20(s32);s32 fn_80253E64(s32);
@@ -20528,7 +20526,7 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 #pragma pop
 #pragma push
 #pragma global_optimizer off
-void fn_80251C54(void *arg0) {
+s32 fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
     extern f32 lbl_803CFFAC[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -41153,13 +41151,13 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma opt_propagation off
 #pragma opt_reorder off
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
- s32 a, b, u, t, remainder, sum;
+ s32 a, b, u, t, remainder;
  a = 24000;
  a /= arg4;
  b = 1000;
  b /= arg4;
  t = a * ((M2C_FIELD(arg1,s32 *,0xC)*60+M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600);
- u = (sum = M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18)) * b;
+ u = (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18))*b;
  remainder = arg0 / arg4;
  *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(b/2) + (t + u);
  *arg3 = remainder;
