@@ -21293,7 +21293,8 @@ M2C_FIELD(arg0,s32 *,0x4C)=0;break;
 }
 }
 
-static Triple stateCD770_0={0,-1,0}, stateCD770_1={0,-1,0}, stateCD770_2={0,-1,0}, stateCD770_3={0,-1,0}, stateCD770_4={0,-1,0}, stateCD770_5={0,-1,0};
+void fn_800CD9DC(void *); void fn_800CDD40(void *); void fn_800CDE70(void *); void fn_800CDFA0(void *); void fn_800CE0D0(void *); void fn_800CE368(void *);
+static Triple stateCD770_0={0,-1,(s32)fn_800CD9DC}, stateCD770_1={0,-1,(s32)fn_800CDD40}, stateCD770_2={0,-1,(s32)fn_800CDE70}, stateCD770_3={0,-1,(s32)fn_800CDFA0}, stateCD770_4={0,-1,(s32)fn_800CE0D0}, stateCD770_5={0,-1,(s32)fn_800CE368};
 #pragma push
 #pragma cplusplus on
 #pragma opt_strength_reduction off
