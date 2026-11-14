@@ -2773,8 +2773,6 @@ static inline u8 *AllocDevSlot_802CEA50(void) {
     return dev;
 }
 #pragma push
-#pragma global_optimizer off
-#pragma opt_strength_reduction off
 #pragma opt_propagation off
 extern u8 lbl_804AA480[];
 static inline u8 *MgrCEA50(void) { return lbl_804AA480; }
