@@ -14791,8 +14791,8 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma opt_strength_reduction off
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
+    HookState *state = &lbl_80460E38;
 
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
@@ -16084,6 +16084,7 @@ void fn_80249034(void) {
 #pragma push
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
+#pragma peephole off
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
@@ -20598,8 +20599,6 @@ void fn_80251C54(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
-    register s32 zero;
-    register s32 one;
 
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
@@ -20615,11 +20614,9 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    zero = 0;
-    one = 1;
-    M2C_FIELD(p, s32 *, 0x38) = one;
-    M2C_FIELD(p, s32 *, 0x3C) = zero;
-    M2C_FIELD(p, s32 *, 0x34F0) = zero;
+    M2C_FIELD(p, s32 *, 0x38) = 1;
+    M2C_FIELD(p, s32 *, 0x3C) = 0;
+    M2C_FIELD(p, s32 *, 0x34F0) = 0;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
