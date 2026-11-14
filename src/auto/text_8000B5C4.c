@@ -13671,8 +13671,8 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     extern f32 lbl_80570FC8;
-    void *p;
     f32 f;
+    void *p;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
@@ -15636,7 +15636,7 @@ void fn_8036EB8C(s32,void*,void*); void fn_80027540(void*,f32);
 extern s32 lbl_8056FDA0; extern s32 lbl_805709A0; extern const f32 lbl_80571034;
 void *data; s32 obj, count; f32 low,high;
 data=M2C_FIELD(arg0,void**,0x2C);
-if(SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x40)) > SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x6C)))
+if(SwapF32Pair_8005F35C(&M2C_FIELD(data,f32*,0x40)) > SwapF32Pair_8005F35C(&M2C_FIELD(data,f32*,0x6C)))
 { count=fn_80381544(lbl_80571034*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x40))/SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))); M2C_FIELD(arg0,s32*,0x6C)=count; }
 else { count=fn_80381544(lbl_80571034*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x6C))/SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))); M2C_FIELD(arg0,s32*,0x6C)=count; }
 while((f32)M2C_FIELD(arg0,s32*,0x6C)*SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,0xC))<lbl_80571034) M2C_FIELD(arg0,s32*,0x6C)++;
@@ -40031,13 +40031,19 @@ void fn_80061C28(void *arg0, void *arg1, void *arg2) {
 typedef struct Quat_61D18 { f32 x, y, z, w; } Quat_61D18;
 static inline Quat_61D18 QuatConj_61D18(const Quat_61D18 *q) {
     Quat_61D18 r;
-    f32 x = -q->x;
-    f32 z = -q->z;
-    f32 y = -q->y;
+    f32 w, z, y, x;
+    f32 b, c, a;
+    a = q->x;
+    c = q->z;
+    x = -a;
+    b = q->y;
+    z = -c;
+    y = -b;
+    w = q->w;
     r.x = x;
     r.y = y;
     r.z = z;
-    r.w = q->w;
+    r.w = w;
     return r;
 }
 static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
