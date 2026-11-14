@@ -1,5 +1,14 @@
 /* Functions from 0x801DB44C to 0x801DED7C, found by decomp-toolkit. */
 #include "common.h"
+static inline void InitRangeDB44C(void *obj, s32 *entry) {
+    s32 start, count;
+    count = entry[4];
+    start = entry[3];
+    M2C_FIELD(obj,s32*,0x1C) = start + count;
+    M2C_FIELD(obj,s32*,0x18) = start;
+    M2C_FIELD(obj,s32*,0x54) = (count > 0 ? 0x80000000 : 0) | entry[7];
+}
+
 static inline s32 TimerCompleteC8B0(void *p) { return M2C_FIELD(p,f32*,0x3c) >= M2C_FIELD(p,f32*,0x38); }
 typedef struct EntryDBF30 { u32 id, flags; char *name; u8 data[20]; } EntryDBF30;
 typedef struct ColorVertex { f32 x, y, z; u32 color; } ColorVertex;
@@ -89,6 +98,7 @@ extern "C" M2C_UNK fn_800121FC(void *);
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, void *arg7) {
     void fn_80096D40(s32, s32, f32 *);
     void fn_80096DC8(s32, s32, s32 *, s32 *);
@@ -99,7 +109,7 @@ void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     s32 (*tbl2)[8];
     void *obj;
     s32 i;
-    s32 zero, count, start;
+    s32 zero, start, count;
 
     M2C_FIELD(arg0, s32 *, 0x0) = arg1;
     M2C_FIELD(arg0, s32 *, 0x4) = arg2;
@@ -937,10 +947,10 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
     extern const f32 lbl_80573DC8;
     u16 fn_8039E0C4(f32, f32);
     void fn_8037EDD0(void *, void *, s32);
-    s32 d;
-    s32 ok;
+    register s32 d;
+    register s32 ok;
     u32 f;
-    s32 cur;
+    register struct {s32 value;} cur;
 
     if (M2C_FIELD(o, u32 *, 0x54) & 0x20000) {
         M2C_FIELD(o, s32 *, 0x58) = 1;
@@ -949,7 +959,7 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
     }
     if (M2C_FIELD(o, u32 *, 0x54) & 0x01000000) {
         u16 r;
-        u16 lo, hi;
+        s32 lo, hi;
         if (fn_8039DF18(x) < lbl_80573DC8 && fn_8039DF18(y) < lbl_80573DC8) {
             M2C_FIELD(o, s32 *, 0x58)++;
             M2C_FIELD(o, u32 *, 0x54) &= ~0x10000000;
@@ -965,23 +975,25 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
             M2C_FIELD(o, u32 *, 0x54) |= 0x08000000;
             M2C_FIELD(o, s32 *, 0x24) = r;
         }
-        ANGLE_WRAP2(d, M2C_FIELD(o, s32 *, 0x20) - M2C_FIELD(o, s32 *, 0x24));
+        d=M2C_FIELD(o,s32*,0x20)-M2C_FIELD(o,s32*,0x24);
+while(d>0x8000)d-=0x10000;
+while(d< -0x8000)d+=0x10000;
         fn_8037EDD0((u8 *)o + 0x2C, (u8 *)o + 0x30, 0x24);
-        lo = M2C_FIELD(o, s32 *, 0x18) - 0x2000;
-        hi = M2C_FIELD(o, s32 *, 0x18) + 0x2000;
-        cur = M2C_FIELD(o, s32 *, 0x20);
+        lo = (u16)(M2C_FIELD(o, s32 *, 0x18) - 0x2000);
+        hi = (u16)(M2C_FIELD(o, s32 *, 0x18) + 0x2000);
+        cur.value = M2C_FIELD(o, s32 *, 0x20);
         M2C_FIELD(o, s32 *, 0x50) = d;
-        if ((cur >= lo && cur <= lo + 0x4000) || (cur >= hi - 0x4000 && cur <= hi)) {
+        if ((cur.value >= lo && cur.value <= lo + 0x4000) || (cur.value >= hi - 0x4000 && cur.value <= hi)) {
             if (!(M2C_FIELD(o, u32 *, 0x54) & 0x200000)) {
                 M2C_FIELD(o, u32 *, 0x54) = (M2C_FIELD(o, u32 *, 0x54) | 0x40A00000) & ~0x100000;
             }
             M2C_FIELD(o, u32 *, 0x54) = (M2C_FIELD(o, u32 *, 0x54) | 0x80000) & ~0x10000000;
         } else {
-            lo += 0x8000;
-            hi += 0x8000;
+            lo = (u16)(lo+0x8000);
             M2C_FIELD(o, u32 *, 0x54) &= ~0x80000;
-            cur = M2C_FIELD(o, s32 *, 0x20);
-            if ((cur >= lo && cur <= lo + 0x4000) || (cur >= hi - 0x4000 && cur <= hi)) {
+            hi = (u16)(hi+0x8000);
+            cur.value = M2C_FIELD(o, s32 *, 0x20);
+            if ((cur.value >= lo && cur.value <= lo + 0x4000) || (cur.value >= hi - 0x4000 && cur.value <= hi)) {
                 if (!(M2C_FIELD(o, u32 *, 0x54) & 0x100000)) {
                     M2C_FIELD(o, u32 *, 0x54) = (M2C_FIELD(o, u32 *, 0x54) | 0x40500000) & ~0x200000;
                 }
@@ -1032,13 +1044,13 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
         } else {
             u16 lo = M2C_FIELD(o, s32 *, 0x18) - 0x1000;
             u16 hi = M2C_FIELD(o, s32 *, 0x18) + 0x1000;
-            cur = M2C_FIELD(o, s32 *, 0x20);
-            if (cur >= lo && cur <= lo + 0x2000) {
+            cur.value = M2C_FIELD(o, s32 *, 0x20);
+            if (cur.value >= lo && cur.value <= lo + 0x2000) {
                 M2C_FIELD(o, u32 *, 0x54) = (f | 0x40000000) & ~0x10000000;
                 M2C_FIELD(o, s32 *, 0x28) = 0;
             }
-            cur = M2C_FIELD(o, s32 *, 0x20);
-            if (cur >= hi - 0x2000 && cur <= hi) {
+            cur.value = M2C_FIELD(o, s32 *, 0x20);
+            if (cur.value >= hi - 0x2000 && cur.value <= hi) {
                 M2C_FIELD(o, s32 *, 0x28) = 0;
                 M2C_FIELD(o, u32 *, 0x54) = (M2C_FIELD(o, u32 *, 0x54) | 0x40000000) & ~0x10000000;
             }
@@ -1046,13 +1058,13 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
             if (f & 0x01000000) {
                 lo = M2C_FIELD(o, s32 *, 0x18) - 0x1000;
                 hi = M2C_FIELD(o, s32 *, 0x18) + 0x1000;
-                cur = M2C_FIELD(o, s32 *, 0x20);
-                if (cur >= lo && cur <= lo + 0x2000) {
+                cur.value = M2C_FIELD(o, s32 *, 0x20);
+                if (cur.value >= lo && cur.value <= lo + 0x2000) {
                     M2C_FIELD(o, u32 *, 0x54) = (f | 0x40000000) & ~0x10000000;
                     M2C_FIELD(o, s32 *, 0x28) = 0;
                 }
-                cur = M2C_FIELD(o, s32 *, 0x20);
-                if (cur >= hi - 0x2000 && cur <= hi) {
+                cur.value = M2C_FIELD(o, s32 *, 0x20);
+                if (cur.value >= hi - 0x2000 && cur.value <= hi) {
                     M2C_FIELD(o, s32 *, 0x28) = 0;
                     M2C_FIELD(o, u32 *, 0x54) = (M2C_FIELD(o, u32 *, 0x54) | 0x40000000) & ~0x10000000;
                 }
@@ -1060,15 +1072,18 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
         }
     }
     ok = 1;
-    ANGLE_WRAP2(d, M2C_FIELD(o, s32 *, 0x20) - M2C_FIELD(o, s32 *, 0x24));
+    d=M2C_FIELD(o,s32*,0x20)-M2C_FIELD(o,s32*,0x24);
+while(d>0x8000)d-=0x10000;
+while(d< -0x8000)d+=0x10000;
     fn_8037EDD0((u8 *)o + 0x2C, (u8 *)o + 0x30, 0x24);
     f = M2C_FIELD(o, u32 *, 0x54);
     M2C_FIELD(o, s32 *, 0x50) = d;
     if (f & 0x40000000) {
         s32 prev;
         s32 e;
+        u32 sign=f & 0x80000000;
         ok = 1;
-        if (((f & 0x80000000) && d < 0) || (!(f & 0x80000000) && d > 0)) {
+        if ((sign && d < 0) || (!sign && d > 0)) {
             ok = 0;
         }
         if (d == 0 && (f & 0x10000000)) {
