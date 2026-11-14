@@ -19304,7 +19304,6 @@ void *fn_801A8EBC(void *arg0) {
 check:
     if (rate < (u32)fn_8039E1C8(100)) return NULL;
     return found;
-#pragma pop
 }
 
 s32 fn_801A9228(s32 arg0) {
