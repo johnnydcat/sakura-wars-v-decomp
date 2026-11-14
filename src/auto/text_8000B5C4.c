@@ -7969,6 +7969,7 @@ s32 fn_800169EC(void *arg0) {
 }
 
 #pragma opt_store_scheduling off
+#pragma scheduling off
 #pragma cplusplus on
 extern "C" void fn_80016A00(void *arg0) {
     extern void *lbl_8043B948[4];
