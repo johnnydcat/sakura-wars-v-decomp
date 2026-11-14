@@ -4146,7 +4146,7 @@ return (char *)result;
 static inline s32 WPADStatusBit1(u8 value) { return value & 2; }
 #pragma pop
 #pragma push
-#pragma dont_inline on
+#pragma dont_inline off
 void fn_802C8CD0(s32 chan,u8 *data,u8 *out) {
 extern u8 lbl_80570390[4];
 s32 OSDisableInterrupts(void);
