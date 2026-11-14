@@ -147,11 +147,14 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
+#pragma push
+#pragma pool_data on
 u8 lbl_80471E28[0x28];
 static u8 table802580C8B[0x50];
 static u8 table802580C8C[0x28];
 static u8 table802580C8D[0x28];
 static u8 table802580C8E[0x28];
+#pragma pop
 #pragma pop
 
 
@@ -3437,8 +3440,9 @@ void fn_8022CDB0(void) {
 }
 #pragma opt_propagation reset
 
+#pragma push
 #pragma opt_propagation off
-#pragma scheduling 7400
+#pragma scheduling 7450
 #pragma opt_strength_reduction off
 void fn_8022CEE0(void) {
 void fn_80230878(void);void fn_80249860(void);void fn_8022E7CC(void);void fn_8023FD20(void);void fn_802371DC(void);
@@ -3447,11 +3451,9 @@ void fn_80241900(void);M2C_UNK fn_80242720(void);void fn_80243A74(void);void fn_
 void fn_80244ED8(s32);M2C_UNK fn_802305E0(s32);
 extern u8 lbl_803CAFF8[];
 Unk8022CEE0 *state;
-u8 *p;s32 i;s32 n;
+u8 *p;s32 i;
 state=&lbl_80450E10;
-p=(u8 *)state;
-n=M2C_FIELD(p,s32*,0);
-if(n<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));}
+if(state->count<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));}
 else if(--state->count==0){
 fn_80230878();fn_80249860();fn_802299FC();fn_8022E7CC();fn_8023FD20();fn_802371DC();
 fn_802451B4(2,1);fn_802451B4(4,state->unk10);fn_802451B4(5,state->unk8);
@@ -3460,9 +3462,7 @@ p=(u8*)state->records;
 for(i=0;i<16;i++,p+=0xC4){if((s8)*p!=0){fn_80244ED8((s32)(lbl_803CAFF8+0x7E));fn_802305E0((s32)p);}}
 }
 }
-#pragma opt_strength_reduction reset
-#pragma scheduling reset
-#pragma opt_propagation reset
+#pragma pop
 void fn_8022CFE0(void *arg0, void *arg1) {
     void fn_802308DC(void *, s32);
     M2C_UNK fn_80230BA8(s32);
@@ -4801,7 +4801,7 @@ typedef struct Zero8022F2E8 { s32 v; } Zero8022F2E8;
 #pragma opt_common_subs off
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
- s32 zero = 0; s32 one = 1; u8 prev;
+ s32 zero = 0, one = 1; u8 prev;
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
@@ -40215,13 +40215,10 @@ void fn_8027E224(void *arg0) {
                 var_r6 = M2C_FIELD(temp_r30, s32 *, 0xDD4);
             }
             if (var_r6 >= 0) {
-                var_r0 = -1;
                 temp_r4 = (s32) arg0 + 0x1FD8;
                 temp_r3 = M2C_FIELD((s32) arg0 + M2C_FIELD(arg0, s32 *, 0x1FEC) * 0x74, s32 *, 0x1408);
                 temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
-                if (temp_r3 >= 0) {
-                    var_r0 = temp_r3;
-                }
+                var_r0 = temp_r3 >= 0 ? temp_r3 : -1;
                 if (var_r0 != -1) {
                     M2C_FIELD(temp_r30, s32 *, 0xDAC) = var_r6 + var_r0;
                     var_r5 = 1;
