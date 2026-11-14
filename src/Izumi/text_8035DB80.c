@@ -1366,7 +1366,7 @@ void fn_8035E0C8(const void *arg0) {
     fn_8039D30C(M2C_FIELD(arg0, const f32 *, 0x38));
 }
 
-static inline __attribute__((always_inline)) void SetMode8035E150(u32 bits, u32 mode) {
+static inline void SetMode8035E150(u32 bits, u32 mode) {
     if (!((bits >> 3) & 4)) {
         if (mode >= 4) {
             mode = 3;
