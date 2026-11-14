@@ -138,10 +138,10 @@ extern "C" void fn_8032B4C0(Base8032B2C0 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma opt_propagation off
-#pragma opt_common_subs on
+#pragma opt_common_subs off
 extern "C" void fn_8032B510(void *arg0, s32 arg1) {
  f32 zero[2]; f32 size[2]; Color8032B2C0 copy, color;
- u32 n; void *p; u32 flags; u8 *dst; bool equal;
+ u32 n; void *p; u32 flags; u8 *dst; BOOL equal;
  p=M2C_FIELD(arg0,void**,0x28);
  n=M2C_FIELD(p,u32*,0x50)>>28;
  flags=M2C_FIELD(p,u32*,0x4C);
