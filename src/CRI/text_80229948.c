@@ -110,8 +110,9 @@ static inline s32 CriInitSlotsStart8026DA70(void *entries, s32 count) {
 static inline s32 CriInitSlotsStartChk8026DA70(void *entries, s32 count) {
  s32 i;
  s32 *base=(s32*)entries;
+ s32 err=0;
  for(i=0;i<count;i++) base[i*0x4C]=1;
- if(i>count) return 1;
+ if(err) return 1;
  fn_8026C194();
  fn_8026D804();
  return 0;
@@ -14476,20 +14477,11 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 #pragma pop
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
-void fn_80249920(s32,M2C_UNK,s32,s32);
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 i;
 s32 remaining;
-if ((u32)arg0>7) {
-const u8 *message=lbl_803CE0E0+0x47;
-if(message==NULL) state->report.fn(HookCallback_GetArg((HookCallback*)&state->report),NULL);
-else {
-fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) state->report.fn(HookCallback_GetArg((HookCallback*)&state->report),state->message);
-}
-return -1;
-}
+if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
 slot+=arg0*6;
 for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
@@ -14500,15 +14492,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) {
-const u8 *message=lbl_803CE0E0+0x75;
-if(message==NULL) state->report.fn(HookCallback_GetArg((HookCallback*)&state->report),NULL);
-else {
-fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) state->report.fn(HookCallback_GetArg((HookCallback*)&state->report),state->message);
-}
-i=-1;
-}
+if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 
@@ -41256,18 +41240,19 @@ void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma push
 #pragma opt_strength_reduction off
 void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 a, b, t, ms, remainder;
+    s32 a, b, t, remainder;
     struct { s32 v; } sec;
+    struct { s32 v; } ms;
     a = 30000;
     a /= arg4;
     b = 1000;
     b /= arg4;
     sec.v = (M2C_FIELD(arg1, s32 *, 0xC) * 60 + M2C_FIELD(arg1, s32 *, 0x10)) + M2C_FIELD(arg1, s32 *, 8) * 3600;
-    ms = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18);
-    remainder = arg0 / arg4;
+    ms.v = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18);
     t = a * sec.v;
-    t += ms * b;
+    t += ms.v * b;
     t += (b / 2) * M2C_FIELD(arg1, s16 *, 0x1E);
+    remainder = arg0 / arg4;
     *arg2 = t;
     *arg3 = remainder;
 }
