@@ -14243,7 +14243,7 @@ s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  if(!(M2C_FIELD(header,u16 *,12)&0x100)) fn_8039AFEC(header,1);
  x=M2C_FIELD(data,u32 *,0); M2C_FIELD(data,u32 *,0)=__lwbrx(&x,0);
  y=M2C_FIELD(data,f32 *,4); M2C_FIELD(data,u32 *,4)=__lwbrx(&y,0);
- p=M2C_FIELD(data,u64 **,8); if(p) { union {u32 w[2]; u64 q;} value; value.q=*p; *p=SwapU64Local(value.q); }
+ p=M2C_FIELD(data,u64 **,8); if(p) { union {u64 q; u32 w[2];} value; value.q=*p; *p=SwapU64LocalA(value.q); }
  arg0[0]=(u32)data; arg0[1]=(u32)arg1; return 1;
  }}
  fn_80382D68(3,11); return 0;
