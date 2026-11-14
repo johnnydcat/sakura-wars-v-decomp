@@ -4310,9 +4310,6 @@ s32 fn_800A9A44(void) {
 
 typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
@@ -8255,9 +8252,9 @@ void fn_800B3568(void*);
 void fn_800B3584(void*,s32);
 M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800B36FC(s32);void fn_800B370C(s32);void fn_800B371C(s32);void fn_800B3744(s32);void fn_800B376C(s32);void fn_800B377C(s32);
-s32 NANDOpenAsync(void*,void*,s32,void*,void*);
+s32 fn_80347E10(void*,void*,s32,void*,void*);
 s32 fn_80347230(void*,s32,s32,void*,void*);
-s32 NANDCloseAsync(void*,void*,void*);
+s32 fn_80348000(void*,void*,void*);
 s32 fn_80347AC0(void*,void*,void*,void*);
 s32 fn_80347020(void*,void (*)(s32),void*);
 s32 fn_80348EE0(s32,s32,void*,void*,void*);
@@ -8305,7 +8302,7 @@ path[8]=path[9]=path[10]=path[11]=0;
 path[12]=path[13]=path[14]=path[15]=0;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,NANDOpenAsync(path,(u8*)arg0+0x40,1,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,fn_80347E10(path,(u8*)arg0+0x40,1,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
 M2C_FIELD(arg0,s32*,0x3C)++;
 }
 case 21:
@@ -8322,7 +8319,7 @@ if(fn_800B379C(arg0,lbl_8056FE64))goto close;
 M2C_FIELD(arg0,s32*,0x3C)++;
 case 24:
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,fn_80348000((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
 M2C_FIELD(arg0,s32*,0x3C)++;
 case 25:
 if(lbl_8056FE6C!=1)break;
@@ -8446,7 +8443,7 @@ close:
 M2C_FIELD(arg0,s32*,0x3C)=300;
 lbl_8056FE68=lbl_8056FE64;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto doneError;
+if(fn_800B379C(arg0,fn_80348000((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto doneError;
 M2C_FIELD(arg0,s32*,0x3C)++;
 case 301:
 if(lbl_8056FE6C!=1)break;
@@ -8470,7 +8467,7 @@ void fn_800B36EC(s32);void fn_800B36FC(s32);void fn_800B371C(s32);void fn_800B37
 void fn_800B3604(void*,void*,void**);
 s32 fn_80346CB0(void*,s32,s32,void*,void*);
 s32 fn_80347700(void*,void*,void*,void*);
-s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 fn_80347320(void*,void*,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
+s32 fn_80347E10(void*,void*,s32,void*,void*);s32 fn_80347320(void*,void*,s32,void*,void*);s32 fn_80348000(void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
 extern const char lbl_803B91E0[];extern char lbl_8043BD00[],lbl_8043BD40[];extern s32 lbl_8056FE64,lbl_8056FE68,lbl_8056FE6C;
 switch(M2C_FIELD(arg0,s32*,0x3C)){
@@ -8493,7 +8490,7 @@ case 30: M2C_FIELD(arg0,s32*,0x3C)=30;
 lbl_8056FE64=-128;path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x191),M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x10));
-if(fn_800B379C(arg0,NANDOpenAsync(path,(u8*)arg0+0x40,2,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,fn_80347E10(path,(u8*)arg0+0x40,2,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
 M2C_FIELD(arg0,s32*,0x3C)++;
 }
 case 31: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -8505,7 +8502,7 @@ M2C_FIELD(arg0,s32*,0x3C)++;
 case 41: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
 case 50: M2C_FIELD(arg0,s32*,0x3C)=50;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,fn_80348000((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
 M2C_FIELD(arg0,s32*,0x3C)++;
 
 case 51: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -8535,7 +8532,7 @@ case 130: M2C_FIELD(arg0,s32*,0x3C)=130;
 lbl_8056FE64=-128;path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x191),lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,NANDOpenAsync(path,(u8*)arg0+0x40,2,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,fn_80347E10(path,(u8*)arg0+0x40,2,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
 M2C_FIELD(arg0,s32*,0x3C)++;
 }
 case 131: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -8548,7 +8545,7 @@ M2C_FIELD(arg0,s32*,0x3C)++;
 case 141: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
 case 150: M2C_FIELD(arg0,s32*,0x3C)=150;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,fn_80348000((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
 M2C_FIELD(arg0,s32*,0x3C)++;
 
 case 151: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -8568,7 +8565,7 @@ case 100:error:
 M2C_FIELD(arg0,s32*,0x3C)=100;fn_8001788C((s32)arg0,(void*)(lbl_803B91E0+0x199));fn_800B3568(arg0);fn_800B3584(arg0,0);break;
 case 300:closeError:
 M2C_FIELD(arg0,s32*,0x3C)=300;lbl_8056FE68=lbl_8056FE64;lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto doneError;
+if(fn_800B379C(arg0,fn_80348000((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto doneError;
 M2C_FIELD(arg0,s32*,0x3C)++;
 case 301:
 if(lbl_8056FE6C!=1)break;fn_800B379C(arg0,lbl_8056FE64);
@@ -19832,11 +19829,10 @@ M2C_UNK fn_800C9F70(s32 arg0) {
 
     flags = M2C_FIELD(arg0, s32 *, 4);
     M2C_FIELD(arg0, s32 *, 0xB0) = 1;
-    flags |= (s32) 0x80000000;
-    M2C_FIELD(arg0, s32 *, 4) = flags;
+    M2C_FIELD(arg0, s32 *, 4) = flags | (s32) 0x80000000;
     M2C_FIELD(arg0, s32 *, 0xB4) = -1;
     M2C_FIELD(arg0, s32 *, 0xB8) = -1;
-    return fn_8001788C(arg0, (void *)(lbl_803B9B58 + 0x12B), M2C_FIELD(arg0, s32 *, 0xB0), flags);
+    return fn_8001788C(arg0, (void *)(lbl_803B9B58 + 0x12B), M2C_FIELD(arg0, s32 *, 0xB0), flags | (s32) 0x80000000);
 }
 #pragma scheduling reset
 #pragma scheduling reset
