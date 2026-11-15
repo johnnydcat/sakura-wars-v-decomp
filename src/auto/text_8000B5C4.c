@@ -750,6 +750,14 @@ static inline s32 Angle_80047690(f32 v) {
     return fn_80381544(lbl_805713CC * v);
 }
 
+static inline void SetAngles_80047690(s32 *dst, Vec4_8003EB0C *v) {
+    s32 z = Angle_80047690(v->z);
+    s32 y = Angle_80047690(v->y);
+    M2C_FIELD(dst, s32 *, 0x30) = Angle_80047690(v->x);
+    M2C_FIELD(dst, s32 *, 0x34) = y;
+    M2C_FIELD(dst, s32 *, 0x38) = z;
+}
+
 extern const f32 lbl_80571324;
 static inline s32 SwapAngle_80042D48(f32 v) {
     return fn_80381544(lbl_80571324 * v);
