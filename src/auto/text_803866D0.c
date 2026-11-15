@@ -18071,7 +18071,7 @@ s32 fn_803A9B84(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline off
-static inline s32 DecodeCommandA9C20(s32 state) {
+static inline s32 DecodeCommandA9C20(s32 state,s32 *rowv,s32 *colv) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values;
 s32 kind,num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
