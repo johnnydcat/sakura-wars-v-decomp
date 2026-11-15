@@ -638,7 +638,7 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
         child = M2C_FIELD(arg0, DtorObj8032 **, 0x28);
         if (child != NULL && M2C_FIELD(child, u8 *, 0x54) == 0) {
             child->~DtorObj8032();
-            MEMFreeToAllocator(lbl_804E73B8[0], M2C_FIELD(arg0, s32 *, 0x28));
+            MEMFreeToAllocator(*(u32 *)(void *)lbl_804E73B8, M2C_FIELD(arg0, s32 *, 0x28));
         }
         if ((char *) arg0 + 0x1C != NULL) fn_803310D0((char *) arg0 + 0x1C, 0);
         if ((char *) arg0 + 0x10 != NULL) fn_803310D0((char *) arg0 + 0x10, 0);
@@ -1080,7 +1080,6 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 #pragma push
-#pragma peephole off
 #pragma opt_lifetimes off
 #pragma optimization_level 3
 u64 fn_8032B1C0(void *arg0) {
