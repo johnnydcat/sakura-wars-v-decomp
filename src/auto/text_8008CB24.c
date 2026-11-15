@@ -5,6 +5,7 @@
    from the constants after it, each {this offset, vtable slot (-1: not virtual), function}. The file's .data from
    0x803E9570, as the game has it; mwcc reaches it all from one base, so it is defined here. */
 typedef struct PtmfConst { u32 a, b, c; } PtmfConst;
+#pragma cplusplus on
 /* The file's .data starts here (0x803E9570, 22 bytes of data padded to 0x18): the anchor
    mwcc reaches the table and the pointer-to-member constants from.  Its content belongs to
    the unit at text_800850CC; only the symbol's place matters for this initialiser. */
