@@ -28044,7 +28044,8 @@ void *fn_80120054(void *arg0) {
 }
 
 static inline BOOL IsCameraEvent200A4(s32 id) {
-    return id >= 0x2C && id <= 0x30;
+    if (id >= 0x2C && id <= 0x30) return TRUE;
+    return FALSE;
 }
 
 #pragma fp_contract off
