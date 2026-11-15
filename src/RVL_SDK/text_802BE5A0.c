@@ -4611,7 +4611,6 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
     else M2C_FIELD(out, s8 *, 0x29) = -4;
     M2C_FIELD(p, s32 *, 0x848) = (data[1] >> 7) & 1;
 }
-#pragma scheduling reset
 #pragma global_optimizer off
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
