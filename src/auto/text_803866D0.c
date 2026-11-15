@@ -1063,6 +1063,7 @@ Color4f lbl_80439B98 = {1.0f, 1.0f, 1.0f, 1.0f};
 Color4f lbl_80439BA8 = {1.0f, 1.0f, 1.0f, 1.0f};
 
 #pragma push
+#pragma scheduling 604
 s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
 M2C_UNK __cvt_fp2unsigned();
 M2C_UNK fn_80312C50(s32,s32,s32,s32,s32,s32); M2C_UNK fn_80312EA0(u8);
@@ -2660,13 +2661,16 @@ void fn_8038A7F0(void *arg0, void *arg1) {
 
     n = M2C_FIELD(arg0, s32 *, 0x1C);
     cnt = 0;
-    for (i = 0, off = 0; i < n - 2; i++, off += 2) {
-        tri[0] = M2C_FIELD(arg0,u16**,0x20)[i];
-        tri[1] = M2C_FIELD(arg0,u16**,0x20)[i+1];
-        tri[2] = M2C_FIELD(arg0,u16**,0x20)[i+2];
+    {
+    s32 first;
+    for (first = 0, off = 0; first < n - 2; first++, off += 2) {
+        tri[0] = M2C_FIELD(arg0,u16**,0x20)[first];
+        tri[1] = M2C_FIELD(arg0,u16**,0x20)[first+1];
+        tri[2] = M2C_FIELD(arg0,u16**,0x20)[first+2];
         if ((tri[0] - tri[2]) * ((tri[0] - tri[1]) * (tri[1] - tri[2])) != 0) {
             cnt += 3;
         }
+    }
     }
     size = cnt * 16;
     buf1 = (u8 *)fn_80388CAC(size);
@@ -3675,11 +3679,9 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
+s32 mode=0;
 u32 type;
-s32 mode;
-type=M2C_FIELD(arg0,u32*,0)>>28;
-mode=0;
-lbl_80570AF0=type;
+lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -7235,6 +7237,11 @@ extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056EAF0[];
 extern u8 lbl_8056FBAC;
 extern f32 lbl_805759B0;
+    const TexSetupTable *pt = &lbl_803DB500.table;
+    const TexSetupTriple *p80 = &lbl_803DB500.t80;
+    const TexSetupTriple *p40 = &lbl_803DB500.t40;
+    const TexSetupTriple *p20 = &lbl_803DB500.t20;
+    const TexSetupTable *pdef = &lbl_803DB500.defaults;
     TexSetupTable table, defaults;
     TexSetupTriple t80, t40, t20;
     TexSetupContext context;
@@ -7258,7 +7265,7 @@ extern f32 lbl_805759B0;
     u8 *temp_r28;
     u8 *temp_r5;
 
-    table=lbl_803DB500.table;
+    table=*pt;
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -7266,11 +7273,11 @@ extern f32 lbl_805759B0;
         ctx->coord = fn_80393C0C(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x88));
         ctx->mapping = (u8*)&table + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) * 0xC);
         if ((u32)arg2==0x80) {
-t80=lbl_803DB500.t80;ctx->settings=t80;} else if ((u32)arg2==0x40) {
-t40=lbl_803DB500.t40;ctx->settings=t40;} else if ((u32)arg2==0x20) {
-t20=lbl_803DB500.t20;ctx->settings=t20;} else {
+t80=*p80;ctx->settings=t80;} else if ((u32)arg2==0x40) {
+t40=*p40;ctx->settings=t40;} else if ((u32)arg2==0x20) {
+t20=*p20;ctx->settings=t20;} else {
             temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
-            defaults=lbl_803DB500.defaults;
+            defaults=*pdef;
             ctx->settings=*(TexSetupTriple*)temp_r28;
             if ((s32) arg2 == 0) {
                 ctx->settings.v[2] = 0x3C;
@@ -8022,6 +8029,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma dont_inline on
 #pragma pool_data on
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
+    typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
@@ -8047,7 +8055,8 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noSrc;
     s32 noDst;
     s32 noOp;
-    u8 *tbl;
+    const BlendTbl *tbl;
+    const s32 *p;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -8055,7 +8064,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 dst;
     s32 op;
 
-    tbl = (u8 *)lbl_803DB588;
+    tbl = (const BlendTbl *)lbl_803DB588;
     cfg = M2C_FIELD(arg1, u32 *, 8);
     vt[3].z = z;
     vt[2].z = z;
@@ -8099,21 +8108,24 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = ((const s32 *)(tbl + 0))[(flags >> 13) & 3];
+            p = tbl->dst;
+            v = p[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = ((const s32 *)(tbl + 0x10))[(flags >> 16) & 0xF];
+            p = tbl->src;
+            v = p[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = ((const s32 *)(tbl + 0x30))[(flags >> 21) & 3];
+            p = tbl->op;
+            v = p[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -12728,8 +12740,9 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_lifetimes reset
 #pragma opt_prologue on
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
- f32 savedScale=scale;
+ f32 *tp=&time;
  f32 *arg0=(f32*)dst;
+ f32 savedScale=scale;
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
@@ -12738,7 +12751,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  u64 bits=M2C_FIELD(arg1,u64*,0);
  s32 *curves=M2C_FIELD(arg1,s32**,8);
  f32 *values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&time);
+ fn_8039ADDC(&index,tp);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -17846,7 +17859,6 @@ void fn_803A966C(void *arg0, void *arg1)
 {
   void fn_803A580C();
   void fn_803A57F4();
-  extern f32 lbl_80575C2C;
   f32 d;
   f32 new_var;
   f32 z;
@@ -17858,7 +17870,7 @@ void fn_803A966C(void *arg0, void *arg1)
   if ((arg0 != NULL) && (arg1 != NULL))
   {
     r = (f32) (M2C_FIELD(arg1, s32 *, 0x10));
-    d = lbl_80575C2C;
+    d = 32768.0f;
     x = M2C_FIELD(arg1, f32 *, 0);
     new_var = r / d;
     y = M2C_FIELD(arg1, f32 *, 4);
