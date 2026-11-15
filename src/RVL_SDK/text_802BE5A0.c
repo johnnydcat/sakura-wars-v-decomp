@@ -1483,7 +1483,6 @@ void fn_802BEBD0(void) {
 #pragma push
 #pragma opt_propagation off
 s32 fn_802BECB0(void) {
-#pragma dont_inline on
     extern u32 lbl_804A6778[];
     extern s32 lbl_80570314;
     u8 buf[28];
@@ -1525,7 +1524,7 @@ s32 fn_802BECB0(void) {
         fn_802BEBD0();
     }
     crc = -1;
- n=28;
+    n = 28;
     while (--n >= 0) {
         crc = (crc >> 8) ^ base[(u8)crc ^ *p++];
     }
@@ -4627,6 +4626,7 @@ void fn_802CA290(u8 chan, u8 *data, void *out) {
     M2C_FIELD(out, s16 *, 4) = (s16)((s16)((s16)(data[4] << 2) & ~3) | (s16)((data[2] >> 4) & 2)) - M2C_FIELD(q, s16 *, 0x876);
     M2C_FIELD(out, s16 *, 6) = (s16)((s16)((s16)(data[5] << 2) & ~3) | (s16)((data[2] >> 5) & 2)) - M2C_FIELD(q, s16 *, 0x878);
 }
+#pragma scheduling reset
 #pragma global_optimizer reset
 #pragma global_optimizer off
 void fn_802CA3A0(u8 chan,u8 *data,void *arg2) {
@@ -4805,9 +4805,10 @@ void fn_802C9480(s32,void**,u32,void*,s32);
 void WPADiDecode(s32,void*,u16,s32);
 M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
+u16 btn;
 void *sp8=arg2;
-u8 *p=lbl_804A6CD0[arg0];
-u16 btn=arg1[1];
+u8 *p=lbl_804A6CD0[(u8)arg0];
+btn=arg1[1];
 btn|=arg1[2]<<8;
 btn&=0x9F1F;
 M2C_FIELD(arg2,u16*,0)=btn;
