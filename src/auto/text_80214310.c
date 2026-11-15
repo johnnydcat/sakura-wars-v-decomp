@@ -282,6 +282,7 @@ s32 fn_80214A08(void *arg0, u32 arg1) {
 #pragma scheduling reset
 #pragma push
 #pragma global_optimizer off
+#pragma scheduling 7400
 s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -296,20 +297,14 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     u32 val;
     s32 size;
     u32 addr;
-    u32 bit;
     s32 level;
-    u8 cnt;
 
     level = OSDisableInterrupts();
     do {
         fn_80214F44(0x34000000, &spA, 1);
     } while (spA & 4);
     size = (arg1 + 3) & ~3;
-    cnt = lbl_8056F588;
-    cnt++;
-    bit = cnt & 1;
-    lbl_8056F588 = cnt;
-    addr = ((((-(s32)bit & 0x800) + 0xD10000) << 6) & 0x3FFFFF00) | 0x80000000;
+    addr = EXI_nextBuffer(&lbl_8056F588) | 0x80000000;
     while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -520,8 +515,7 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
     while (arg2 > 0) {
-        data = *src;
-        src++;
+        data = *src++;
         err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
