@@ -1110,6 +1110,8 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(p, f32 *, 0xB4) = farg1;
 }
 
+#pragma push
+#pragma global_optimizer off
 #pragma opt_propagation off
 void fn_8033D690(void *arg0) {
     f32 scale, inv;
@@ -1184,6 +1186,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x555)=1;
 }
 #pragma opt_propagation reset
+#pragma pop
 void fn_8033D860(void *arg0, u32 arg1, s32 arg2) {
     u16 val;
 
@@ -2402,6 +2405,10 @@ s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);void OSRegisterVe
 void fn_802C1990(void); s32 fn_802C1A50(void); s32 fn_802C2E40(s32,void (*)(void)); s32 fn_802C2ED0(s32,void (*)(s32,s32));
 void fn_80340F00(void);void fn_80340C20(s32,s32);void fn_802C3350(s32,s32);u8 fn_802C5700(void);s8 fn_802C5790(s32);void fn_802C7410(s32);
 f64 fn_80224028(f32);f64 fn_80224434();f64 fn_802247DC(f32);
+extern u8 lbl_804E8200[];
+extern u8 lbl_804E97E0[];
+extern f64 lbl_804E9810[];
+extern f64 lbl_804E9830[];
 extern const char *lbl_8056F818;
 extern f32 lbl_8056F81C,lbl_8056F830,lbl_8056F848,lbl_8056F894;
 extern u32 lbl_8056F820,lbl_8056F824,lbl_8056F828,lbl_8056F82C,lbl_80570650,lbl_80570654;
