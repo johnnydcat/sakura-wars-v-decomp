@@ -6669,7 +6669,7 @@ M2C_FIELD(arg2,f32*,0x30)=var_f5*(c*dy+d*dx);
 #pragma pop
 
 #pragma push
-#pragma scheduling 7450
+#pragma scheduling 604
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757D0;
     extern f32 lbl_805757D8;
@@ -7461,12 +7461,14 @@ s32 fn_8037FF10(s32 arg0) {
  extern const f32 lbl_80575830,lbl_80575834;
  f32 x,y;
  s32 result,i;
- s32 all;
- s32 linked;
+ u32 all;
+ u32 linked;
  void *node;
  u8 *src,*dst;
  s32 slots,clear,next;
- switch(M2C_FIELD(arg0,s32*,0x480)){
+ s32 state;
+ state=M2C_FIELD(arg0,s32*,0x480);
+ switch(state){
  default:M2C_FIELD(arg0,s32*,0x480)=-1;break;
  case 0:case 500:
  slots=16;clear=0;next=501;
