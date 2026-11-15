@@ -25,7 +25,6 @@ typedef const f32 F32_710A8;
 typedef struct LookupState80023428 { u8 index; u8 unk1[7]; } LookupState80023428;
 void fn_803A1100(s32,s32);
 static inline void Vec4Normalize_inl(void *v) { fn_803A1100((s32)v, (s32)v); }
-static inline void StoreWord800544A8(void *p, u32 v) { M2C_FIELD(p, u32 *, 0x4C) = v; }
     M2C_UNK fn_8035EB38();
     f32 fn_8036ED2C(s32);
     f32 fn_8036ED3C(s32);
@@ -33889,7 +33888,6 @@ extern "C" void fn_800544A8(void *arg0, s32 arg1) {
                         p5C = &sp5C;
                         p54 = &sp54;
                         p4C = &sp4C;
-                        zero = 0;
                         p44 = &sp44;
                         p3C = &sp3C;
                         p34 = &sp34;
@@ -33901,6 +33899,7 @@ extern "C" void fn_800544A8(void *arg0, s32 arg1) {
                         i = 0;
                         src_off = 0;
                         off = 0;
+                        zero = 0;
                         do {
                             temp_r17 = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x2C) + src_off, void **, 0x38), void **, 4), void **, 0), void **, 4);
                             sp64 = M2C_FIELD(temp_r17, f32 *, 0);
