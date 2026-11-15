@@ -11331,7 +11331,6 @@ void fn_8039C85C(void) {
     fn_8039C9B0();
 }
 
-#pragma opt_lifetimes off
 void fn_8039C9B0(void)
 {
   extern const f32 lbl_80575A84;
