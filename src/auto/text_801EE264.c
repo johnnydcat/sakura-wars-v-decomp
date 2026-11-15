@@ -26,6 +26,7 @@ extern s32 lbl_80408988[];
 extern u8 lbl_803C6B18[];
 extern const f32 lbl_805743D8, lbl_805743FC, lbl_80574450;
 extern const f32 lbl_80574418, lbl_8057441C, lbl_80574420, lbl_80574424, lbl_80574428, lbl_8057442C, lbl_80574430, lbl_80574434, lbl_80574438, lbl_8057443C, lbl_80574440, lbl_80574444, lbl_80574448, lbl_8057444C;
+const f64 lbl_80574410 = 4503601774854144.0;
 const f64 lbl_80574458 = 4503599627370496.0;
 extern const f32 lbl_805743DC, lbl_805743F0;
 extern const f32 lbl_80574460, lbl_80574464, lbl_80574468, lbl_8057446C, lbl_80574470, lbl_80574474;
@@ -2391,7 +2392,7 @@ low_state:
                     if (temp_r4_2 > 1) {
                         fn_8036FD1C(M2C_FIELD(arg0, void * *, 0x70), temp_r4_2 + 6);
                     } else {
-                        fn_8036FD1C(M2C_FIELD(arg0, void * *, 0x70), 0x8);
+                        fn_8036FD1C(M2C_FIELD(arg0, void * *, 0x70), 8);
                     }
                 } else {
                     fn_8036FD1C(M2C_FIELD(arg0, void * *, 0x70), 0x19);
@@ -2638,8 +2639,7 @@ void fn_801F32E8(void *arg0, s32 arg1) {
         for (j = 0; j < 2; j++) {
             a = fn_80381544((f32) (u32) fn_8039E1C8(0x168)) - 0xB4;
             M2C_FIELD(ep, s32 *, 0x234) = (a << 16) / 360;
-            z = (f32) (u32) fn_8039E1C8(0x1E);
-            M2C_FIELD(ep, f32 *, 0x238) = z;
+            M2C_FIELD(ep, f32 *, 0x238) = (f32) (u32) fn_8039E1C8(0x1E);
             M2C_FIELD(ep, s32 *, 0x248) = fn_80381544((f32) (u32) fn_8039E1C8(0x28)) + 0x1E;
             ep += 0x6C;
         }
@@ -4795,7 +4795,7 @@ extern const f32 lbl_803C7AF8[];
 extern const f32 lbl_80574578,lbl_8057457C,lbl_8057459C,lbl_805745A0;
 RouteNode7ADC node,other;
 f32 point[4],position[4],goal[4],candidate[4];
-const RouteNode7ADC *table; s32 i,index,current,newGoal; f32 distance,best,x,z;
+const RouteNode7ADC *table; s32 i,index,current,newGoal,cur; f32 distance,best,x,z;
 const u8 *base=(const u8*)lbl_803C7AF8;
 switch(arg1) {
 case 0: table=(const RouteNode7ADC*)(base+16); break;
@@ -4806,7 +4806,8 @@ case 4: table=(const RouteNode7ADC*)(base+2616); break;
 case 5: table=(const RouteNode7ADC*)(base+3336); break;
 default: M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
-*(RouteNode7ADC*)&node=*(const RouteNode7ADC*)&table[M2C_FIELD(arg0,s32*,0x68)];
+cur=M2C_FIELD(arg0,s32*,0x68);
+node=table[cur];
 *(u32*)&point[0]=0; *(u32*)&point[2]=0; *(u32*)&point[1]=0; *(u32*)&point[3]=0;
 point[0]=node.x; point[2]=node.z;
 ((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,point);
