@@ -7525,7 +7525,7 @@ void fn_8012ED10(void *arg0) {
     }
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_8012FB20(void *arg0, void *arg1) {
     s32 fn_8012FD78(void *, void *);
     f32 fn_80377728(void *, void *);
