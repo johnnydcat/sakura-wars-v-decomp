@@ -23985,8 +23985,8 @@ void fn_801B2934(void *arg0, void *arg1) {
  fn_80362BB0(vi);
  fn_8035E06C(M2C_FIELD(vi,s32*,0x120),-1,0x800000);
  entry=M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),s32*,0x30);
- if(entry) goto type1;
- goto clear;
+ if(entry==0) goto clear;
+ goto type1;
  }
  id=M2C_FIELD(fn_801C116C(arg0),u32*,0x13C);
  p=M2C_FIELD(lbl_8056FFBC,void**,0x54);
