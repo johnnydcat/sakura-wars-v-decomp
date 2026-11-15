@@ -651,6 +651,7 @@ static inline void CameraAddPositionAB478(void *dst, const void *step) {
  f32 z=M2C_FIELD(dst,f32*,8)+M2C_FIELD(step,f32*,8);
  M2C_FIELD(dst,f32*,0)=x;M2C_FIELD(dst,f32*,4)=y;M2C_FIELD(dst,f32*,8)=z;
 }
+static inline void *LoadPtrA73DC(void *p) { return *(void **)p; }
 struct V4 {
     f32 x, y, z, w;
 };
@@ -18564,8 +18565,8 @@ fn_8039E28C(fn_80362980(lbl_805709A0));
 fn_8036E4CC(1,1);
 fn_8036E4D0(M2C_FIELD(arg0,s32*,0x48),0);
 fn_8036E664(4);fn_8036E93C(4);
-vertices=(u8*)lbl_8056FFBC+0x2FC8;
 indices=lbl_803C2F30;
+vertices=(u8*)lbl_8056FFBC+0x2FC8;
 for(i=0;i<6;i++,indices+=4){
 {index=indices[0]; color=color2;if(index<4)color=color1;v=(u8*)vertices+index*16;fn_8036E958(color,M2C_FIELD(v,f32*,0),M2C_FIELD(v,f32*,4),M2C_FIELD(v,f32*,8),lbl_805735AC,lbl_805735AC);}
 {index=indices[1]; color=color2;if(index<4)color=color1;v=(u8*)vertices+index*16;fn_8036E958(color,M2C_FIELD(v,f32*,0),M2C_FIELD(v,f32*,4),M2C_FIELD(v,f32*,8),lbl_805735AC,lbl_805735A8);}
@@ -20408,12 +20409,11 @@ void fn_801AB478(s32 self){
  M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);M2C_UNK fn_8039E270(void*,s32);
  extern void *lbl_8056FFBC,*lbl_8056FFC8,*lbl_8056FFE8;
  extern const f32 lbl_805735D8,lbl_805735DC;
- s32 w0,w1,w2,w3;
  u8 state[0x18];
  struct Quat direction,step,copy,delta,result;
  void *cam,*actor,*table,*row,*scene;
  s32 mode,active;u32 flags;
- f32 speed,rate,distance,factor,x,y,z,finalSpeed;
+ f32 speed,rate,distance,factor,finalSpeed;
  M2C_FIELD(arg0,u32*,0xD4)&=~1;
  fn_801AC5E4(arg0);
  flags=M2C_FIELD(arg0,u32*,0xD4);
@@ -20428,19 +20428,8 @@ void fn_801AB478(s32 self){
  if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)speed=lbl_805735D8;else speed=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  distance=rate*speed;if(distance>lbl_805735DC)distance=lbl_805735DC;
  fn_803A1240(&delta,(s32)arg0+0x5C,(s32)arg0+0x4C);copy=delta;
- fn_803A12B0(&result,&copy,distance);
- w0=result.v[0];
- step.v[0]=w0;
- w1=result.v[1];
- w2=result.v[2];
- step.v[1]=w1;
- step.v[2]=w2;
- w3=result.v[3];
- step.v[3]=w3;
- x=M2C_FIELD(arg0,f32*,0x4C)+M2C_FIELD(&step,f32*,0);
- y=M2C_FIELD(arg0,f32*,0x50)+M2C_FIELD(&step,f32*,4);
- z=M2C_FIELD(arg0,f32*,0x54)+M2C_FIELD(&step,f32*,8);
- M2C_FIELD(arg0,f32*,0x4C)=x;M2C_FIELD(arg0,f32*,0x50)=y;M2C_FIELD(arg0,f32*,0x54)=z;
+ fn_803A12B0(&result,&copy,distance);step=result;
+ CameraAddPositionAB478((u8*)arg0+0x4C,&step);
  fn_800AED0C(state,1,0x1B59,0,0);
  table=M2C_FIELD(lbl_8056FFBC,void**,0x50);
  if(table)row=(u8*)M2C_FIELD(table,void**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C;else row=0;
@@ -32368,10 +32357,10 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
-    struct { s32 * value; } walk;
-    struct { s32 value; } min;
-    struct { u32 value; } count;
     struct { s32 * value; } base;
+    struct { u32 value; } count;
+    struct { s32 value; } min;
+    struct { s32 * value; } walk;
     struct { u32 value; } i;
     s32 offset;
     void *obj;
@@ -32387,8 +32376,8 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 st;
     s32 v;
     s32 k;
-    struct { void *value; } self;
 
+    struct { void *value; } self;
     self.value=arg0;
     for (k = 1; k < 8; k++) {
         ResetSlot_801C4808(k * 16 + 2);
