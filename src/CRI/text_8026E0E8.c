@@ -8296,7 +8296,7 @@ void fn_80273898(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
  *arg3=count;
 }
 
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 s32 fn_802739F4(void *arg0,s32 arg1,s32 arg2,s32 *arg3,s32 *arg4) {
 extern s32 lbl_80477F28[];
 extern s32 (*lbl_803D1C18[])(void*,s32,s32,s32,s32,s32,void*);
