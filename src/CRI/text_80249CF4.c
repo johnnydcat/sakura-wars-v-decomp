@@ -6177,7 +6177,7 @@ void fn_80249CF4(void) {
     extern f32 lbl_8046CD00[];
     extern f32 lbl_8046D100[];
     extern f32 lbl_8046D500[];
-    register f32 *a;
+    f32 *a;
     struct { f32 value; } y;
     f32 v;
     s32 i;
@@ -7029,8 +7029,6 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus off
 void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus reset
-#pragma push
-#pragma global_optimizer off
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; struct {s32 v;} inner; s32 outer; s32 stride; s32 extra; u32 *dest; u32 *src; s32 i;
  struct Word {u32 value;} word; u32 a,b;
