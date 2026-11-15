@@ -2773,7 +2773,6 @@ static inline u8 *AllocDevSlot_802CEA50(void) {
     return dev;
 }
 #pragma push
-#pragma opt_propagation off
 extern u8 lbl_804AA480[];
 static inline u8 *MgrCEA50(void) { return lbl_804AA480; }
 typedef struct { u8 hdr[0x8B8]; } MgrCEA50State;
@@ -2801,8 +2800,9 @@ s32 fn_802CEA50(void) {
     u8 *addr;
     u8 *entries;
     s32 i;
+    s32 j;
     s32 count;
-    s32 added;
+    u8 added;
 
     str = lbl_80419158;
     memset(lbl_804AAD38, 0, 0x461);
@@ -2820,7 +2820,6 @@ s32 fn_802CEA50(void) {
         if (count == 0) break;
         if (fn_8021864C(key, str + 0x268, 0x10) != 0) memset(addr, 0, 0x46);
         if (fn_8021864C(addr, empty, 6) == 0) {
-            s32 j;
             u8 *k;
             if (i >= 9) continue;
             for (j = i + 1, k = lbl_804AAD38 + j * 0x46 + 7; j < 10; k += 0x46, j++) {
@@ -2879,9 +2878,9 @@ s32 fn_802CEA50(void) {
         dev[0x5C] = 3;
         WUD_DEBUGPrint((s32)(str + 0x378), dev[0x40], dev[0x41], dev[0x42], dev[0x43], dev[0x44], dev[0x45]);
         WUD_DEBUGPrint((s32)(str + 0x5F0), dev);
-        memset(lbl_804AAD38 + (u8)added * 0x46 + 1, 0, 0x46);
-        memcpy(lbl_804AAD38 + (u8)added * 0x46 + 1, lbl_804AAD38 + 0x3D5, 6);
-        memcpy(lbl_804AAD38 + (u8)added * 0x46 + 7, lbl_804AAD38 + 0x3DB, 0x13);
+        memset(lbl_804AAD38 + added * 0x46 + 1, 0, 0x46);
+        memcpy(lbl_804AAD38 + added * 0x46 + 1, lbl_804AAD38 + 0x3D5, 6);
+        memcpy(lbl_804AAD38 + added * 0x46 + 7, lbl_804AAD38 + 0x3DB, 0x13);
         added++;
     }
     {
