@@ -806,7 +806,7 @@ static inline f32 RandAround_8002DC58(f32 base, f32 range, f32 half) {
     return base - half * lbl_805710D8 + fn_8039E128(range);
 }
 f32 fn_8002EAE4(f32, f32);
-static inline f32 RandRange_8002DC58(void *obj, f32 hi, f32 lo) {
+static inline f32 RandRange_8002DC58(void *obj, f32 lo, f32 hi) {
     return ((f32 (*)(void *, f32, f32))fn_8002EAE4)(obj, lo, hi);
 }
 static inline void SetRandomVector(f32 *v, f32 x, f32 y, f32 z, f32 w) {
