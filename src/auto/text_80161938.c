@@ -701,6 +701,7 @@ void fn_801625E8(void *arg0) {
     fn_801A0C20(M2C_FIELD(obj, s32 *, 0x48), 3, 0, 1, -1, lbl_80573120);
 }
 
+#pragma opt_lifetimes off
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 s32 fn_8016281C(void *arg0) {
