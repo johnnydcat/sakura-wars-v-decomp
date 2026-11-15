@@ -6287,14 +6287,6 @@ void fn_8024F6C8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *ar
 #pragma opt_strength_reduction on
 #pragma cplusplus off
 s32 fn_8024F868(void *arg0);
-static inline s32 ExtraBytes_8024F868(s32 frame) {
-    return frame * 2;
-}
-static inline s32 FrameBytes_8024F868(s32 w, s32 h) {
-    w = (w + 15) / 16 * 16;
-    h = (h + 15) / 16 * 16;
-    return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
-}
 #pragma cplusplus reset
 s32 fn_8024F868(void *arg0) {
  M2C_UNK fn_8024E658(s32,...);
@@ -6318,7 +6310,7 @@ s32 fn_8024F868(void *arg0) {
  w=M2C_FIELD(arg0,s32 *,8);h=M2C_FIELD(arg0,s32 *,12);
  if(M2C_FIELD(arg0,u32 *,0x24)>3) fn_8024E658((s32)lbl_803CF5AC);
  frame=FrameBytes_8024F868(w,h);
- size=count*frame;extra=frame*2;
+ size=count*frame;extra=ExtraBytes_8024F868(frame);
  }
  extra=(u32)a+(u32)extra; size=(u32)extra+(u32)size; size+=e;
  sum2=b; sum2+=c; sum2+=d;
