@@ -6500,7 +6500,7 @@ extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
 s32 rate=lbl_803D1EE0[index];
-s32 fps=*(const s32*)((const u8*)lbl_803D1C28 + 0x3c + index*4);
+s32 fps=TableEntryD776D0(tabBase+0xf,index);
 s32 ticks;
 s32 remain,hours,minutes,seconds,frame;
 s32 frames;
@@ -10569,6 +10569,8 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma opt_propagation on
 #pragma opt_lifetimes on
 #pragma opt_propagation off
+#pragma global_optimizer off
+#pragma opt_common_subs off
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus off
