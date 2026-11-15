@@ -14978,12 +14978,6 @@ M2C_UNK fn_80024E40(void *arg0) {
  if(M2C_FIELD(arg0,s32*,0x74)!=0){fn_8037D388(lbl_8056FDA0,M2C_FIELD(arg0,s32*,0x74),0);M2C_FIELD(arg0,s32*,0x74)=0;}
 }
 
-static inline f32 rdswapf32(const f32 *p) {
-    f32 raw = *p;
-    u32 bits = __lwbrx(&raw, 0);
-    return *(f32 *)&bits;
-}
-
 void fn_80024F78(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80024D4C(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
