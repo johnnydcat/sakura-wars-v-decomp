@@ -8310,7 +8310,7 @@ void *cbarg=arg0;
 s32 status;
 s32 ret=0;
 s32 id,size,type,extra,hi,lo;
-s32 obj=0,remaining;
+s32 obj,remaining;
 void (*cb)(void*,s32);
 void *state;
 *arg3=0; *arg4=0;
@@ -8367,6 +8367,7 @@ done:
 return ret;
 }
 #pragma opt_lifetimes reset
+#pragma global_optimizer off
 
 s32 fn_80273D0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     s32 fn_8027E748(s32, s32);
