@@ -92,7 +92,7 @@ s32 fn_802057B0(void *arg0) {
     extern const f32 lbl_8057490C, lbl_80574910;
     s32 len;
     char *str;
-    s32 z;
+    register s32 z;
 
     M2C_FIELD(arg0, f32 *, 0x94) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0x98) = lbl_80574910;
@@ -138,7 +138,6 @@ s32 fn_802057B0(void *arg0) {
     } else {
         M2C_FIELD(arg0, void **, 0xBC) = NULL;
     }
-#pragma opt_common_subs on
     M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
     M2C_FIELD(arg0, s32 *, 0xC8) = -1;
     z = 0;
@@ -153,7 +152,6 @@ s32 fn_802057B0(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
     M2C_FIELD(arg0, s32 *, 0x104) = z;
-#pragma opt_common_subs reset
     return z;
 }
 #pragma opt_common_subs reset
@@ -798,7 +796,7 @@ extern "C" void fn_80207050(void *arg0) {
     typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
     Variant v1, v2, v;
     void *p29, *p30;
-    s32 n, i28, i25, i27, i24, i31, value, count, i26, i23;
+    s32 n, i28, i25, i27, i24, i31, value, count, i23, i26;
 void *a24p,*a28p,*a2cp,*a30p;
     s32 blocked,disallow;
     f32 fn_8009195C(void);s32 fn_80011CDC(s32);s32 fn_800160C8(void);
@@ -1272,6 +1270,7 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  if(fn_803AD36C(&x)==0xc0) {fn_800179FC(self,lbl_803C92E8+0x73,M2C_FIELD(self,s32*,0xf0));return 0;}
  active[1]=0;active[2]=0;active[3]=0;
  t4.v=fn_803AD6E0((Pair*)&x,lbl_8056F56C,0);x=t4;
+ message=lbl_803C92E8;
  while(fn_803AD36C(&x)!=0xc0) {
  t5.v=fn_803ADAB8(&x,lbl_8056F570);id=t5.i.lo;
  t6.v=fn_803ADAB8(&x,lbl_8056F574);kind=t6.i.lo;
@@ -1281,7 +1280,6 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  if(M2C_FIELD(p,u32*,4)&0x20000000)script=M2C_FIELD(p,s32*,0x34);else script=0;
  count=fn_8001ED38(script);
  for(i=0;i<count;i++)if(id==fn_8001FEB8(script,i))break;
- message=lbl_803C92E8;
  if(i==count)fn_800179FC(self,message+0x8d,M2C_FIELD(self,s32*,0xf0));
  else {
  slot=lbl_803C92D8[kind];change=1;
