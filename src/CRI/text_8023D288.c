@@ -6422,7 +6422,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining;
+ s32 pos, remaining;
  s32 *m;
  void (*cb)(s32,s32);
  if(!arg0) {
@@ -6450,7 +6450,8 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=m[5]+m[4];
  remaining=m[3];
- m[4]+=arg2;
+ pos=m[4]+arg2;
+ m[4]=pos;
  m[3]=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
@@ -8381,7 +8382,7 @@ HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 i;
 s32 remaining;
-if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
+if ((u32)arg0>7) { HookReport2(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
 slot+=arg0*6;
 for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
@@ -8392,7 +8393,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
+if(i==6) { HookReport2(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 
@@ -10560,7 +10561,6 @@ void fn_80249358(void) {
 }
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
-static inline volatile s32 *CriSettings802494A4(void);
 static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
     OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
 }
