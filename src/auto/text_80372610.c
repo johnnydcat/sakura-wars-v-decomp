@@ -3156,7 +3156,7 @@ extern "C" void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s3
  M2C_UNK fn_8037EDD0(void*,void*,s32);
  extern u8 lbl_80439390[];
  extern u8 lbl_803D9DF0[];
- extern s32 lbl_80570A20;
+ extern Counter80570A20 lbl_80570A20;
  s32 d,c,b,a;
  s32 count,headerSize;
  u32 dataSize;
