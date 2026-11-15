@@ -5898,6 +5898,21 @@ void fn_800DD168(void *arg0) {
 #pragma cplusplus reset
 }
 
+void fn_800DD048(void *); void fn_800DD110(void *); void fn_800DD168(void *);
+void fn_800DD498(void *); void fn_800DDBB4(void *); void fn_800DDDD8(void *);
+void fn_800DE340(void *); void fn_800DE420(void *); void fn_800DDF50(void *);
+void fn_800DE0C0(void *); void fn_800DE1F8(void *);
+u8 lbl_803ED8F8[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xD0,0x48};
+Triple lbl_803ED904 = {0, -1, (s32)fn_800DD110};
+Triple lbl_803ED910 = {0, -1, (s32)fn_800DD168};
+Triple lbl_803ED91C = {0, -1, (s32)fn_800DD498};
+Triple lbl_803ED928 = {0, -1, (s32)fn_800DE340};
+Triple lbl_803ED934 = {0, -1, (s32)fn_800DE420};
+Triple lbl_803ED940 = {0, -1, (s32)fn_800DDBB4};
+Triple lbl_803ED94C = {0, -1, (s32)fn_800DDDD8};
+Triple lbl_803ED958 = {0, -1, (s32)fn_800DDF50};
+Triple lbl_803ED964 = {0, -1, (s32)fn_800DE0C0};
+Triple lbl_803ED970 = {0, -1, (s32)fn_800DE1F8};
 #pragma push
 #pragma dont_inline off
 #pragma cplusplus on
@@ -13080,22 +13095,21 @@ s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
 #pragma global_optimizer on
 void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
     extern M2C_UNK lbl_803BC040[18];
-    extern s32 lbl_803BBFBC[];
+    extern const s32 lbl_803BBFBC[];
     extern u8 *lbl_803F77F0[];
     M2C_UNK fn_8037EEDC(s32, u8, s32);
     s32 i;
     u8 k;
-    u8 b;
     s32 n;
     s32 r;
     s32 j;
     u32 c;
     u32 carryCount;
-    u8 *p;
     s32 m;
     u8 q;
-    s32 nibble;
     s32 start;
+    u8 *p;
+    s32 nibble;
 
     if (count == 0) {
         return;
@@ -13104,7 +13118,7 @@ void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
     fn_8037EEDC((s32)dst, 0, n);
     k = 0;
     for (i = count - 1; i >= 0; i--) {
-        b = src[i];
+        u8 b = src[i];
 
             start=n-lbl_803BBFBC[k];
             p = lbl_803F77F0[k];
@@ -13550,8 +13564,8 @@ void fn_800EEAD8(void *arg0) {
     extern const s32 lbl_803BC088[][2];
     u8 *q;
     void *obj;
-    s32 i;
     u8 *p;
+    s32 i;
     s32 k, idx;
     s32 sp10, spC, sp8;
     f32 old, t1, t2, dt;
