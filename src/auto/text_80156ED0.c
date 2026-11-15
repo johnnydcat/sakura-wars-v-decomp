@@ -13,7 +13,7 @@ void fn_80156ED0(s32 arg0) {
     fn_8015598C(arg0 - 0x34);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
 {
   void fn_8014B41C(void *, s32, s32);
@@ -38,13 +38,12 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   struct { u8 *p; } clear;
   u8 *vtab;
   fn_8014B41C(arg0, arg1, arg2);
+  vtab = lbl_80402B20 + 0x38;
   M2C_FIELD(arg0, void **, 0x10) = lbl_80402B20;
-  vtab = (u8 *) M2C_FIELD(arg0, void **, 0x10) + 0x38;
   M2C_FIELD(arg0, u32 *, 0) = 0x474d4153;
   M2C_FIELD(arg0, void **, 0x34) = vtab;
   M2C_FIELD(arg0, s32 *, 0x50) = 2;
   *((s32 *) (0x4c + ((s8 *) arg0))) = 0;
-  clear.p = lbl_804027B8;
   table = lbl_80402718;
   for (i = 0; i < 5; i++, table += 32)
   {
@@ -53,6 +52,7 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
     M2C_FIELD(table, s32 *, 0x1c) = 0;
   }
 
+  clear.p = lbl_804027B8;
   for (i = 0; i < 2; i++, clear.p += 0x24)
   {
     M2C_FIELD(clear.p, s32 *, 0) = 0;
