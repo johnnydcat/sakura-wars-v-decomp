@@ -5093,7 +5093,7 @@ void fn_8018A8E0(void *arg0) {
                 }
             }
             actorA = M2C_FIELD(arg0, void **, 0x88);
-            valid2.value=0;kind=M2C_FIELD(actorA, s32 *, 0x94);if(kind>=2&&kind<7)valid2.value=1;
+            valid2.value=0;kind=M2C_FIELD(actorA, s32 *, 0x94);if(kind>=2){valid2.value=1;if(kind>=7)valid2.value=0;}
             if (valid2.value) {
                 actorB=M2C_FIELD(arg0,void**,0x90);valid3.value=0;kind=M2C_FIELD(actorB,s32*,0x94);if(kind>=2&&kind<7)valid3.value=1;
             if (valid3.value) {
@@ -13509,10 +13509,10 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     s32 zero;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
-    flags |= 2;
     str = lbl_803C2878;
     f = lbl_80573508;
     zero = 0;
+    flags |= 2;
     M2C_FIELD(arg0, s32 *, 0x64) = arg1;
     M2C_FIELD(arg0, s32 *, 0x68) = arg2;
     M2C_FIELD(arg0, s32 *, 0x60) = zero;
