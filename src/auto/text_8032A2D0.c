@@ -612,6 +612,7 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
 }
 
 #pragma opt_loop_invariants off
+#pragma global_optimizer off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         u8 *it;
@@ -631,7 +632,7 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
             if (M2C_FIELD(current, u8 *, 0xCC) == 0) {
                 child = (DtorObj8032 *) (current - 4);
                 child->~DtorObj8032();
-                MEMFreeToAllocator(lbl_804E73B8[0], (s32) child);
+                MEMFreeToAllocator(*(u32 *)(void *)lbl_804E73B8, (s32) child);
             }
         }
         ((VObj8032A3 *) arg0)->s18(0);
@@ -646,6 +647,7 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus off
 void fn_8032A530(u8 *arg0, u8 *arg1) {
