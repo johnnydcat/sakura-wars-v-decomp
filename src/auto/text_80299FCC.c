@@ -3282,6 +3282,12 @@ return (s32)arg0;
 #pragma scheduling reset
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
+inline void fn_8029F6A0_ClearSlots(void *arg0) {
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0;
+    }
+}
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
