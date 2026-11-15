@@ -9395,7 +9395,6 @@ s32 i;
 void *obj, *entry, *data, *effect;
 s32 resource;
 u32 index,mask;
-u32 b0, ac;
 struct { s32 value; } bit;
 fn_803ABC68(arg0);
 if(M2C_FIELD(arg0,u32*,4)&0x40000000) return;
@@ -9475,11 +9474,9 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),u32*,0xAC)&=~0x200;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x48)=0;
 M2C_FIELD(arg0,s32*,0x4E8)=0; M2C_FIELD(arg0,s32*,0x4CC)=7;
 case 7:
-b0=M2C_FIELD(arg0,u32*,0xB0);
-ac=M2C_FIELD(arg0,u32*,0xAC);
-M2C_FIELD(arg0,u32*,0xB0)=b0|4;
-M2C_FIELD(arg0,u32*,0xAC)=ac|0x200;
-AddField24CMaskB(1<<M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94));
+M2C_FIELD(arg0,u32*,0xB0)|=4;
+M2C_FIELD(arg0,u32*,0xAC)|=0x200;
+AddField24CMaskB(M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94));
 fn_801C319C(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,s32*,0x88):0);
 M2C_FIELD(lbl_8056FFBC,s32*,8)=0; M2C_FIELD(arg0,s32*,0x4CC)=11;break;
 case 8:
