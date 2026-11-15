@@ -23,6 +23,12 @@ static Vec3 sSrcC8007F3BC = { 0 };
 #pragma opt_common_subs on
 #pragma push
 #pragma opt_lifetimes on
+static inline void SetYXZ_8007F3BC(Vec3 *d, s32 x, s32 y, s32 z) {
+    d->y = y;
+    d->x = x;
+    d->z = z;
+}
+
 void fn_8007F3BC(void) {
     extern const Vec3 lbl_803C9750;
     sTable8007F3BC[0].v = sSrcA8007F3BC;
