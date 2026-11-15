@@ -18119,7 +18119,7 @@ src=p;dst=(u8*)state;values=rowv;
 for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; M2C_FIELD(dst,u32*,0x2C)=rowWord;dst+=4; *values++=__lwbrx(&rowWord,0); }
 M2C_FIELD(state,s32*,0x3C)=1;p+=20;goto success;
 case 0x31000000:
-src=p;dst=(u8*)state;values=(s32*)((u8*)state+0x40);
+src=p;dst=(u8*)state;values=colv;
 for(i=0;i<4;i++){ src+=4; colWord=*(u32*)src; M2C_FIELD(dst,u32*,0x40)=colWord;dst+=4; *values++=__lwbrx(&colWord,0); }
 M2C_FIELD(state,s32*,0x50)=1;p+=20;goto success;
 case 0x4A000000:p+=4; p+=num*8;goto success;
