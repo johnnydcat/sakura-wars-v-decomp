@@ -3119,6 +3119,9 @@ void fn_8036108C(s32 arg0, void *arg1) {
 #pragma global_optimizer off
 #pragma opt_lifetimes on
 #pragma global_optimizer on
+#pragma global_optimizer off
+#pragma opt_lifetimes on
+#pragma global_optimizer on
 s32 fn_803610E8(void *arg0, s32 arg1) {
     M2C_UNK fn_80388968(s32);
     M2C_UNK fn_80388A78(s32, s32, s32);
@@ -3333,6 +3336,7 @@ s32 fn_803610E8(void *arg0, s32 arg1) {
         }
     }
     return 1;
+#pragma opt_propagation off
 #pragma global_optimizer off
 }
 
@@ -4149,7 +4153,7 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  void *p;
  s32 m;
  struct Word { u32 value; } flags;
- s32 mask;
+ u32 mask;
  void *child;
  u32 bits;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
@@ -4585,9 +4589,9 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
     s32 ok;
     s32 pass;
     s32 r;
-    s32 (*cb)(void *, void *);
     s32 zero;
     s32 limit;
+    s32 (*cb)(void *, void *);
 
     ent = M2C_FIELD(arg0, u8 **, 0x19C);
     n = M2C_FIELD(arg0, s32 *, 0x1B0);
@@ -5352,7 +5356,6 @@ M2C_FIELD(arg0,u16*,0xDE6)=result*16;
 return 1;
 }
 
-#pragma global_optimizer off
 s32 fn_80364F88(s32 arg0,s32 arg1) {
 void fn_8037EDD0(s32,s32,s32);
 s32 a,b;
