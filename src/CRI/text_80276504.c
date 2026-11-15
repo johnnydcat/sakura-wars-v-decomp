@@ -7904,7 +7904,7 @@ void fn_8027A054(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_store_scheduling off
+#pragma opt_store_scheduling on
 #pragma cplusplus off
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 #pragma cplusplus reset
