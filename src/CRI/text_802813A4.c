@@ -10206,6 +10206,7 @@ s32 fn_80287828(void) {
 u8 lbl_8048A038[0x538];
 
 #pragma push
+#pragma peephole off
 #pragma opt_propagation off
 #pragma cplusplus off
 void fn_80287830(void);
