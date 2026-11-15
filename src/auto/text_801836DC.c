@@ -16873,8 +16873,8 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     fn_8039E28C((s32)((u8*)arg0 + 0x368));
     fn_8037EEDC((u8*)arg0 + 0x1F0, 0, 0x28);
     flags=M2C_FIELD(arg0,u32*,0xA4);
-    temp_r0 = (s32)(M2C_FIELD(arg4,s32*,0x14));
     temp_r4 = (void **)(M2C_FIELD(arg0,void**,0x8C));
+    temp_r0 = (s32)(M2C_FIELD(arg4,s32*,0x14));
     flagset=flags|0x02000000;
     M2C_FIELD(arg0,u32*,0xA4)=flagset|0x40;
     temp_r30 = (void *)(*temp_r4);
@@ -16890,8 +16890,8 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
         var_r0 = (void **)(M2C_FIELD(temp_r4_2,s32*,temp_r3*4));
     }
     M2C_FIELD(arg0,void**,0x238) = var_r0;
-    temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44));
     temp_r3_2 = (u32)(M2C_FIELD(arg4,s32*,0x10));
+    temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44));
     if ((temp_r4_3 == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
         var_r0_2 = (s32)(0);
     } else {
@@ -17196,7 +17196,6 @@ block_118:
     fn_8000ED4C((char*)lbl_803C2E68 + 0x29, arg3, M2C_FIELD(arg0,s32*,0x94));
     M2C_FIELD(arg0,s32*,0x4) = (s32) (M2C_FIELD(arg0,s32*,0x4) | 0x40000000);
     return arg0;
-#pragma opt_propagation off
 }
 #pragma pop
 
@@ -25578,6 +25577,7 @@ if(M2C_FIELD(arg0,f32*,0x98)<lbl_805736C0){M2C_FIELD(arg0,s16*,0x60)=0;M2C_FIELD
 }
 fn_8000FC40();
 }
+#pragma scheduling reset
 #pragma opt_common_subs reset
 s32 fn_801B69D8(void *arg0) {
     s32 fn_801B6EE0();
