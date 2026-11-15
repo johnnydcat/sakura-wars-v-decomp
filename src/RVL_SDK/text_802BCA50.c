@@ -1275,6 +1275,13 @@ static inline void I2CWait(s32 arg0) {
     }
 }
 
+static inline void I2CWaitUnsignedCF60(u32 delay) {
+ u64 __OSGetSystemTime(void);
+ u64 __div2i(u64,u64);
+ s64 start=__OSGetSystemTime();
+ while ((s64)__div2i((__OSGetSystemTime()-start)*8,486) < (s64)delay) {}
+}
+
 #pragma global_optimizer off
 s32 fn_802BCC10(u8 data) {
     extern u32 lbl_8056F618;
@@ -1329,8 +1336,6 @@ s32 fn_802BCF60(u8 arg0,u8 *arg1,s32 arg2) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 extern u32 lbl_8056F618;
 extern s32 lbl_805702F0;
-u64 __OSGetSystemTime(void); u64 __div2i(u64,u64);
-s64 start, elapsed;
 s32 level;
 s32 count;
 u8 *p;
@@ -1342,7 +1347,7 @@ level=OSDisableInterrupts();
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
 if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 &= ~0x8000; } else { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; }
-start=__OSGetSystemTime(); do { elapsed=(s64)__div2i((__OSGetSystemTime()-start)*8,486); } while(elapsed<2);start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
+I2CWait(2);I2CWait(2);
 if(!fn_802BCC10(arg0)){OSRestoreInterrupts(level);return 0;}
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 while(count!=0) {
@@ -1361,16 +1366,16 @@ data.value=*p++;
                 *(volatile u32 *)0xCD8000C0 &= ~0x8000;
             }
         }
-        start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
+        I2CWait(2);
         *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-        start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
+        I2CWait(2);
         data.value <<= 1;
         *(volatile u32 *)0xCD8000C0 &= ~0x4000;
     }
     *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0x4000;
-    start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
+    I2CWait(2);
     *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-    start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
+    I2CWait(2);
     if (lbl_8056F618 == 1 && ((*(volatile u32 *)0xCD8000C8 >> 15) & 1)) {
         OSRestoreInterrupts(level); return 0;
     }
@@ -1385,9 +1390,9 @@ data.value=*p++;
 }
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; } else { *(volatile u32 *)0xCD8000C0 &= ~0x8000; }
-start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
+I2CWait(2);
 *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-start=__OSGetSystemTime(); while((s64)__div2i((__OSGetSystemTime()-start)*8,486)<2) {}
+I2CWait(2);
 if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 &= ~0x8000; } else { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; }
 OSRestoreInterrupts(level);
 return 1;
