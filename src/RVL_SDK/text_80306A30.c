@@ -752,10 +752,10 @@ void fn_80306A30(u32 arg0) {
     M2C_UNK OSSetAlarm(u8 *, u64, void (*)(void));
     s64 __OSGetSystemTime(void);
     extern u8 lbl_804E5E20[];
-    extern s32 lbl_805704B4;
-    extern s32 lbl_80570508;
-    extern s32 lbl_8057050C;
-    extern s32 lbl_80570514;
+    extern volatile s32 lbl_805704B4;
+    extern volatile s32 lbl_80570508;
+    extern volatile s32 lbl_8057050C;
+    extern volatile s32 lbl_80570514;
     if (arg0 == 0x10) {
         fn_80309DF0(0x01234568, (void (*)(s32, s32))cbForStoreErrorCode2);
     } else if (arg0 == 0x20) {
@@ -767,7 +767,8 @@ void fn_80306A30(u32 arg0) {
         time = __OSGetSystemTime();
         lbl_8057050C = (s32)time;
         lbl_80570508 = (s32)(time >> 32);
-        lbl_80570514 = lbl_805704B4 = 0;
+        lbl_80570514 = 0;
+        lbl_805704B4 = 0;
         OSCreateAlarm(alarm);
         OSSetAlarm(alarm, (u64)((*(u32 *)0x800000F8 / 4) / 1000 * 100), ResetAlarmHandler);
     } else {
