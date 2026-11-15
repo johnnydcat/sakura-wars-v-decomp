@@ -407,22 +407,25 @@ static inline void *TableEntry_801D76C8(s32 *base, s32 index) {
     return &base[index];
 }
 
+static const s32 lbl_803C5058[22] = {
+    0xFFEEBA31, 0xFF71DF5E, 0xFF55E3E4, 0xFF55E3E4, 0xFF55E3E4, 0xFF4D96F9, 0xFF594FE1,
+    0xFFFFFF9E, 0xFFC8FFDB, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFCFFFFF, 0xFFDBEAFF,
+    1, 1, 1, 0, 0, 1, 1, 0
+};
+
 #pragma push
 #pragma opt_common_subs off
 #pragma scheduling 750
 void fn_801D76C8(void *arg0) {
-    static const s32 colorsA[7] = {0xFFEEBA31, 0xFF71DF5E, 0xFF55E3E4, 0xFF55E3E4, 0xFF55E3E4, 0xFF4D96F9, 0xFF594FE1};
-    static const s32 colorsB[7] = {0xFFFFFF9E, 0xFFC8FFDB, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFCFFFFF, 0xFFDBEAFF};
-    static const s32 flags[8] = {1, 1, 1, 0, 0, 1, 1, 0};
     extern f32 lbl_80573BF8;
     f32 scale = lbl_80573BF8;
     Config801D76C8 *config = (Config801D76C8 *)((u8 *)arg0 + 0x48);
 
     config->count = 7;
-    config->first = (void *)colorsA;
-    config->second = (void *)colorsB;
+    config->first = (void *) lbl_803C5058;
+    config->second = (void *) (lbl_803C5058 + 7);
     config->color = 0xC0222D34;
-    config->third = (void *)flags;
+    config->third = (void *) (lbl_803C5058 + 14);
     config->scale = scale;
 }
 #pragma pop
@@ -904,8 +907,9 @@ void fn_801D8390(void *arg0) {
     case 0:
         { s32 offset, j;
         s32 count = 19;
+        s32 w;
         for (j = 0, offset = 0; j < count; j++, offset += 4) {
-            s32 w = 3;
+            w = 3;
             fn_80096D40(M2C_FIELD((u8 *)M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), void **, 0x38) + offset, s32 *, 0), 3, &w);
         }
 }
@@ -1052,19 +1056,22 @@ void fn_801D8390(void *arg0) {
         s32 j;
         slot = self + 8;
         next = self + 0xA8;
-        for (j = 1; j < M2C_FIELD(self, s32 *, 0x9C); j++) {
+        for (j = 1; j < M2C_FIELD(self, s32 *, 0x9C); ) {
             p = M2C_FIELD(slot, void **, 0x98);
             if (p != NULL && --M2C_FIELD(p, s32 *, 8) == 0) fn_8037D0E8(p, 0);
             p = M2C_FIELD(next, void **, 0);
-            next += 8;
             if (p != NULL) M2C_FIELD(p, s32 *, 8)++;
             M2C_FIELD(slot, void **, 0x98) = p;
+            next += 8;
+            j++;
             M2C_FIELD(slot, s32 *, 0x9C) = M2C_FIELD(slot, s32 *, 0xA4);
             slot += 8;
         }
         }
-        M2C_FIELD(self, s32 *, 0x9C)--;
-        M2C_FIELD(self, s32 *, 0xB8)++;
+        cA=M2C_FIELD(self, s32 *, 0x9C);
+        cB=M2C_FIELD(self, s32 *, 0xB8);
+        M2C_FIELD(self, s32 *, 0x9C)=cA-1;
+        M2C_FIELD(self, s32 *, 0xB8)=cB+1;
         fn_801D8234(self);
         M2C_FIELD(self, f32 *, 0xD8) += lbl_80573C44;
         M2C_FIELD(self, s32 *, 0x58)++;
@@ -1132,8 +1139,9 @@ void fn_801D8390(void *arg0) {
         M2C_FIELD(self, f32 *, 0xDC) += FrameStep_801D7708();
         M2C_FIELD(self, f32 *, 0xE0) = M2C_FIELD(self, f32 *, 0xE0) - speed * FrameStep_801D7708();
         if (M2C_FIELD(self, f32 *, 0xE0) < lbl_80573C38) {
-            s32 z2 = 0;
+            s32 z2;
             M2C_FIELD(self, f32 *, 0xE0) += lbl_80573C5C;
+            z2 = 0;
             fn_80096D40(ARR(M2C_FIELD(self, s32 *, 0xF4) + 10), 3, &z2);
             M2C_FIELD(self, s32 *, 0xF4)++;
             if (M2C_FIELD(self, s32 *, 0xF4) >= 8) M2C_FIELD(self, s32 *, 0xF4) = 0;
@@ -1163,8 +1171,9 @@ void fn_801D8390(void *arg0) {
         }
         for (i = 0, off = 0; i < 8; i++, off += 4) {
             s32 g2 = 5;
-            s32 g3 = 0;
+            s32 g3;
             fn_80096D40(ARR_AT(off), 3, &g2);
+            g3 = 0;
             fn_80096D40(ARR_AT(off), 0x104, &g3);
         }
         fn_801D974C(self, M2C_FIELD(self, s32 *, 0xD4));
@@ -1252,10 +1261,10 @@ void fn_801D8390(void *arg0) {
             break;
         }
         fn_801D7D4C(self, lbl_80573C38, lbl_80573C38);
-        M2C_FIELD(self, s32 *, 0x58)++;
+        M2C_FIELD(self, s32 *, 0x58) = 32;
         {
             s32 n1, n0;
-            n0 = 0; n1 = 2;
+            n1 = 2; n0 = 0;
             fn_80096DC8(ARR(3), 2, &n1, &n0);
         }
         {
