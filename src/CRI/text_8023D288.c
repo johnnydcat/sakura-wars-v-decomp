@@ -8376,6 +8376,8 @@ s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
+#pragma push
+#pragma global_optimizer off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
@@ -8396,6 +8398,7 @@ break;
 if(i==6) { HookReport2(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
+#pragma pop
 
 #pragma use_lmw_stmw reset
 
