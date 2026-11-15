@@ -16721,7 +16721,3 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
-
-s32 lbl_8046E678[1];
-s32 lbl_8046E67C;
-s32 lbl_8046E680[8];
