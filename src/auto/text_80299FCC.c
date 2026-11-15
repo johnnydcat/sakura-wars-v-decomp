@@ -223,6 +223,9 @@ static inline void DestroyGroup(GroupList *list, CallbackGroup *group) {
     if(group){CallbackNode *node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}
     fn_802B1960((s32)&list->count,(s32)group);
 }
+static inline void DestroyGroupsFrom(GroupList *list, GroupLink *link) {
+    while(list->count!=0) DestroyGroup(list, link->next);
+}
 static inline GroupLink *CallbackListHead(GroupList *list) {
     return &list->head;
 }
