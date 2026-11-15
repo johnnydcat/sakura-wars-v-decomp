@@ -452,6 +452,7 @@ M2C_FIELD(obj,u32*,0x4)&=~0x80;{s32 result=M2C_FIELD((u8*)obj+M2C_FIELD(obj,s32*
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 void fn_801DB0DC(void *arg0, s32 arg1) {
     s32 fn_80096D40(s32,s32,void *);
     M2C_UNK fn_80096C94(s32);
