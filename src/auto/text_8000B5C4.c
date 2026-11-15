@@ -13949,10 +13949,11 @@ M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
  return fn_8039E544(arg1,v);
 end:
  return obj;
-}
-#pragma scheduling reset
-
-#pragma opt_common_subs off
+ }
+ #pragma scheduling reset
+ #pragma peephole reset
+ 
+ #pragma opt_common_subs off
 void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
     M2C_UNK fn_8039E528(f32 *, void *);
     s32 fn_80369D44(void *);
