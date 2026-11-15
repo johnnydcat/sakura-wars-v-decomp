@@ -4459,9 +4459,6 @@ static inline s32 CriClamp16_80237328(s32 v) {
     }
     return v;
 }
-
-#pragma push
-#pragma opt_strength_reduction off
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
