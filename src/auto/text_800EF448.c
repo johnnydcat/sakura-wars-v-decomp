@@ -6396,7 +6396,8 @@ void fn_800F8CA8(void *arg0) {
 }
 
 #pragma dont_inline off
-static inline void SetListFlag800F8CE0(void **list, u32 n) {
+static inline void SetListFlag800F8CE0(void **list) {
+    u32 n = ((u32 *)list)[-1];
     u32 i;
     for (i = 0; i < n; i++) {
         M2C_FIELD(list[i], u32 *, 0xB0) |= 1;
@@ -13873,7 +13874,7 @@ void fn_801056B0(void *arg0,s32 arg1) {
     void *obj;
     s32 flag;
     f32 x,y,z;
-    f32 nx,ny,nz;
+    f32 ny,nz;
     obj=M2C_FIELD(arg0,void**,0x4C);
     M2C_FIELD(obj,f32*,0xBC)=M2C_FIELD(obj,f32*,0xDC);
     M2C_FIELD(obj,f32*,0xC0)=M2C_FIELD(obj,f32*,0xE0);
@@ -13901,13 +13902,13 @@ void fn_801056B0(void *arg0,s32 arg1) {
                 M2C_FIELD(obj,u32*,0xB0)|=0x40;
             } else {
                 obj=*p;
-                y=M2C_FIELD(obj,f32*,0xC0);
-                ny=y+lbl_80572634;
                 x=M2C_FIELD(obj,f32*,0xBC);
-                nx=x+lbl_80572654;
+                y=M2C_FIELD(obj,f32*,0xC0);
                 z=M2C_FIELD(obj,f32*,0xC4);
+                ny=y+lbl_80572634;
+                x+=lbl_80572654;
                 nz=z+lbl_80572634;
-                M2C_FIELD(obj,f32*,0xBC)=nx;
+                M2C_FIELD(obj,f32*,0xBC)=x;
                 M2C_FIELD(obj,f32*,0xC0)=ny;
                 M2C_FIELD(obj,f32*,0xC4)=nz;
                 M2C_FIELD(obj,f32*,0xC8)=lbl_80572638;
