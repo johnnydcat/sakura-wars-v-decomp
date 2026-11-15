@@ -300,7 +300,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     } while (spA & 4);
     size = (arg1 + 3) & ~3;
     addr = EXI_nextBuffer(&lbl_8056F588);
-    while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
+    while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
         fn_80214F44(0x34000000, &sp9, 1);
