@@ -262,6 +262,12 @@ static inline void *Actor_FindById(void *manager, u32 id) {
 }
 static inline BOOL IsKind2To6(s32 kind) { BOOL r = 0; if (kind >= 2) { if (kind < 7) { r = 1; } } return r; }
 static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==1; }
+static inline void PlayActorSe_80190DF4(void *actor, f32 f) {
+    extern void *lbl_8056FF88;
+    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
+    BOOL one = Actor_IsOne(actor);
+    fn_801A0C20(M2C_FIELD(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), one ? 0x1B : 0x1A, 0, 1, -1, f);
+}
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
 static inline s32 Actor_CallB4(void *a, void *b) {
     void *vt = M2C_FIELD(a, void **, 0x10);
@@ -12451,7 +12457,9 @@ void fn_8019B858(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 0x13;
             break;
     case 23:
+        break;
     case 24:
+        break;
     case 25:
         break;
     default:
@@ -13532,8 +13540,8 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     s32 zero;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
-    str = lbl_803C2878;
     f = lbl_80573508;
+    str = lbl_803C2878;
     zero = 0;
     flags |= 2;
     M2C_FIELD(arg0, s32 *, 0x64) = arg1;
@@ -21375,14 +21383,14 @@ s32 fn_801ACF80(void *arg0) {
  f32 fn_801C3C78(void *, s32, void *, void *, void *, void *, s32, s32);
  extern void *lbl_8056FF88;
  f32 a[4], b[4];
- f32 limit, best, value;
+ f32 limit = fn_800B4758(M2C_FIELD(arg0,s32 *,0x238)+0x7B4);
+ f32 best, value;
  void *manager;
  s32 offset;
  u32 i;
  void *item;
  void *list;
- limit=fn_800B4758(M2C_FIELD(arg0,s32 *,0x238)+0x7B4);
- M2C_FIELD(arg0,void **,0x4D4)=NULL;
+ M2C_FIELD(arg0,void **,0x4D4)=0;
  i=0; best=lbl_8057360C; offset=0;
  for (; i<M2C_FIELD((list=M2C_FIELD(arg0,void **,0x8C)),u32 *,0xCE4); offset+=4,i++) {
  item=**(void ***)((u8 *)list+offset+0xCE8);
