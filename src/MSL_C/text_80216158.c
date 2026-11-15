@@ -5,6 +5,7 @@ extern const f64 lbl_80574A68,lbl_80574A70,lbl_80574A78,lbl_80574A80,lbl_80574A8
 #pragma push
 #pragma sdata_threshold 0
 extern f32 lbl_8056F5A4;
+extern f64 lbl_8056F5A8;
 #pragma pop
 extern f64 lbl_8040B780[8];
 f64 fn_80223FFC(f64,f64);
@@ -2874,7 +2875,7 @@ u64 fn_8021DEBC(s32,s32,void*,void*,s32*,s32*,s32*);
 M2C_UNK fn_8021DAA8(s32,s32,void*,s32*,s32*,s32*,s32*);
 f64 fn_8021C728(s32,void*,void*,s32*,s32*);
 extern f32 __float_nan[];
-u8 *ctypeBase=_current_locale;
+u8 *ctypeBase=(u8*)&_current_locale;
 s64 signed64=0;
 u64 unsigned64;
 void *original;
@@ -2948,7 +2949,7 @@ else value=fn_8021DAA8(base,spec.field_width,reader,context,&scanned,&negative,&
 if(!scanned){if(!secure)goto done;unsigned64=0;failed=1;value=0;}
 else{
 chars+=scanned;
-if(negative){if(spec.argument_options==7) { unsigned64=-unsigned64; } else { value=-value; }}
+if(negative){if(spec.argument_options==7){unsigned64=-unsigned64;}else{value=-value;}}
 }}
 if(destination){
 switch(spec.argument_options){
@@ -3371,8 +3372,8 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
     s32 point;
     s32 exp_adjust = 0;
     s32 exponent = 0;
-    s32 count = 1;
     s32 spaces = 0;
+    s32 count = 1;
     s32 hex_state = 0;
     s32 sign_seen = 0;
     s32 exp_negative = 0;
