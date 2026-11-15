@@ -1799,7 +1799,6 @@ extern S8044E4F0 lbl_8044E4F0;
 #pragma optimization_level 4
 #pragma push
 #pragma opt_common_subs reset
-#pragma peephole off
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
