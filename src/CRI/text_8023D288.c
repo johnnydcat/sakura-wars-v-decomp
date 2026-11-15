@@ -1227,9 +1227,6 @@ static s32 s_counts[8];
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
-static inline void HookReportByValue(MsgHook report, u8 *message) {
-    report.func(report.arg, message);
-}
 static inline HookCallback *BteCallback1(HookState *state) {
     return &state->callbacks[1];
 }
@@ -8471,14 +8468,14 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     if ((u32)arg1 > 5) {
         { const u8 *message=lbl_803CE0E0 + 0xE9;
-if(message==NULL) (*(void (**)(s32,void*))&state->report)((&state->report)->arg,NULL);
+if(message==NULL) state->report.fn(((s32 *)&state->report)[1],NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) (*(void (**)(s32,void*))&state->report)((&state->report)->arg,state->message);}}
+if(state->report.fn) state->report.fn(((s32 *)&state->report)[1],state->message);}}
     } else if ((u32)arg0 > 7) {
         { const u8 *message=lbl_803CE0E0 + 0x10B;
-if(message==NULL) (*(void (**)(s32,void*))&state->report)((&state->report)->arg,NULL);
+if(message==NULL) state->report.fn(((s32 *)&state->report)[1],NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) (*(void (**)(s32,void*))&state->report)((&state->report)->arg,state->message);}}
+if(state->report.fn) state->report.fn(((s32 *)&state->report)[1],state->message);}}
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -8488,9 +8485,9 @@ if(state->report.fn) (*(void (**)(s32,void*))&state->report)((&state->report)->a
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
         if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131;
-if(message==NULL) (*(void (**)(s32,void*))&state->report)((&state->report)->arg,NULL);
+if(message==NULL) state->report.fn(((s32 *)&state->report)[1],NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) (*(void (**)(s32,void*))&state->report)((&state->report)->arg,state->message);}}
+if(state->report.fn) state->report.fn(((s32 *)&state->report)[1],state->message);}}
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
