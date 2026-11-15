@@ -9065,7 +9065,7 @@ void fn_80382E20(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 7400
 void *fn_80382E3C(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
