@@ -174,7 +174,7 @@ static inline f32 HBMIntToFloat(s32 value, const f64 *bias) {
 }
 static inline f32 HBMScale201F0(f32 value,f32 scale) { return value*scale; }
 static inline void HBMVolume22680(void *self,const f32 *pool) {
- u8 *p=(u8*)self; s32 i;
+ s32 i; u8 *p=(u8*)self;
  for(i=0;i<4;i++,p+=4) {
   fn_80319D70(M2C_FIELD(p,void**,0x2AC),(f32)M2C_FIELD(self,s32*,0x84)/10.0f);
   fn_80319D80(M2C_FIELD(p,void**,0x2AC),1);
@@ -3233,10 +3233,11 @@ void fn_80322680(s32 arg0,s32 arg1) {
     extern M2C_UNK lbl_804E7368[24];
     u8 *walk;
     const f32 *pool=lbl_803D80A8;
-    s32 id,index,i,found,count,sel,strOff;
+    s32 id,index,found,count,sel,strOff;
     void *obj,*pane,*type; void *typeId;
-    u16 len;
+    s32 len;
     u16 *str;
+    s32 i;
 #define I(o) M2C_FIELD(arg0,s32*,o)
 #define P(o) M2C_FIELD(arg0,void**,o)
 #define PX(o) M2C_FIELD((u8*)arg0+index*4,void**,o)
@@ -3267,14 +3268,14 @@ foundType:
             if(M2C_FIELD(obj,s32*,0x24)&(id+1)){
                 strOff=(id+2)*4;
                 str=STRP();
-                for(len=0;;len++){if(str[len]==0xFF1F || str[len]==0x3F)break;}
+                for(len=0;;len++){if(str[(u16)len]==0xFF1F || str[(u16)len]==0x3F)break;}
             }else{
                 strOff=(id+2)*4;
                 str=STRP();
-                for(len=0;;len++){if(str[len+1]==0x22)break;}
+                for(len=0;;len++){if(str[(u16)len+1]==0x22)break;}
             }
 #pragma cplusplus on
-            ((VHBM1C150J*)pane)->s28((s32)STRP(),0,(u16)(len+1));
+            ((VHBM1C150J*)pane)->s28((s32)STRP(),0,(u16)((u16)len+1));
             pane=LOOK(lbl_80423944[2]);
 #pragma cplusplus reset
             M2C_FIELD(pane,u8*,0xCF)=(M2C_FIELD(pane,u8*,0xCF)&0xFE)|1;
