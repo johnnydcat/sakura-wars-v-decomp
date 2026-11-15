@@ -1756,7 +1756,6 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
  t=lbl_803D80A8;
  s=lbl_80422F60;
  if(M2C_FIELD(arg0,u8*,0x94)==0){
-#define s lbl_80422F60
   M2C_FIELD(arg0,u8*,0x94)=1;
   fn_802C1A10();
   M2C_FIELD(arg0,u8*,0x95)=0;
