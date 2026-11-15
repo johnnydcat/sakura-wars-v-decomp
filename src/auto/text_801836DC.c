@@ -10505,12 +10505,13 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    if ((arg1 = fn_801B3700(temp, arg1, -1, 0)) == NULL) {
+    child = fn_801B3700(temp, arg1, -1, 0);
+    if (child == NULL) {
         return;
     }
-    fn_801B3040(arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
-    fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
-    M2C_FIELD(arg1, u32 *, 0xE8) |= 3;
+    fn_801B3040(child, M2C_FIELD(temp, s32 *, 0x90), arg3);
+    fn_8039E270((u8 *) child + 0x114, (s32) sp8);
+    M2C_FIELD(child, u32 *, 0xE8) |= 3;
 }
 #pragma opt_propagation reset
 
@@ -21549,6 +21550,10 @@ static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
     for (i = 0; i < n; list++, i++) if (key == *list) return i;
 
     return -1;
+}
+static inline s32 StageKeyIndex_801AD3F0(void *tbl, s32 stage, u32 key) {
+    u32 n = M2C_FIELD(tbl, u32 *, 0xB7C);
+    return StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n, stage), StageEntryCountB_801AD3F0(tbl, n, stage), key);
 }
 #pragma opt_common_subs off
 extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
