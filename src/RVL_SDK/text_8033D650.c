@@ -1112,7 +1112,7 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 750
+#pragma scheduling 7450
 void fn_8033D690(void *arg0) {
     f32 scale, inv;
     f32 zero,hi,lo,one,minus;
@@ -1176,7 +1176,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x18)=one;
     M2C_FIELD(arg0, f32 *, 0x1c)=zero;
     M2C_FIELD(arg0, Vec3D690 *, 0x4d8)=M2C_FIELD(arg0,Vec3D690 *,0xc);
-    M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0, Vec2D690 *,0x4ec);
+    M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0,Vec2D690 *,0x4ec);
     M2C_FIELD(arg0, u16 *, 0x4fc)=lbl_8056F840;
     M2C_FIELD(arg0, u16 *, 0x138)=clear;
     do { p->state=-1; p--; } while (p >= (Point8033E870 *)((u8 *)arg0 + 0xF0));
