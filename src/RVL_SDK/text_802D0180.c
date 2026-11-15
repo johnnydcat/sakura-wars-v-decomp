@@ -106,7 +106,8 @@ static char wudEventString464[] = "BTA_HH_GET_IDLE_EVT\n";
 static char wudEventString488[] = "BTA_HH_GET_DCSP_EVT\n";
 static char wudEventString512[] = "BTA_HH_API_ERR_EVT\n";
 #pragma pop
-extern u8 lbl_80419158[],lbl_804AA480[1872];
+extern u8 lbl_80419158[];
+static u8 lbl_804AA480[1872];
 extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
 extern s32 lbl_805703B8,lbl_805703C0;
 extern u32 lbl_805703BC;
@@ -2064,10 +2065,10 @@ BTM_VendorSpecificCommand(0xFC4F,1,&lbl_805703B4,(void (*)(void))fn_802D09A0);
 
 #pragma global_optimizer off
 void fn_802D0BC0(void) {
-    void WUD_DEBUGPrint(s32, ...);
+    void fn_802D33E0(s32, ...);
     void fn_802D09A0(s32);
     void fn_802D0B60(void);
-    void BTM_VendorSpecificCommand(u16, u8, void *, void (*)(void));
+    void fn_802E223C(u16, u8, void *, void (*)(void));
     extern u8 lbl_80419158[];
     extern u8 lbl_80419240[8];
     extern s32 __OSInIPL;
@@ -2077,7 +2078,7 @@ void fn_802D0BC0(void) {
     u8 *t;
  u32 lo, hi, lo2, hi2;
 
-    WUD_DEBUGPrint((s32)(lbl_80419158 + 0x938));
+    fn_802D33E0((s32)(lbl_80419158 + 0x938));
     t = lbl_80419240;
     
  lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
@@ -2085,11 +2086,11 @@ void fn_802D0BC0(void) {
  lbl_805703C8 = (lo << 8) + lbl_80419158[0xE8];
  lbl_805703D0 = (hi << 8) + t[4];
     if (__OSInIPL != 0) {
-        WUD_DEBUGPrint((s32)(lbl_80419158 + 0x954));
-        BTM_VendorSpecificCommand(0xFC0A, 9, lbl_80419158 + 0xDC, fn_802D0B60);
+        fn_802D33E0((s32)(lbl_80419158 + 0x954));
+        fn_802E223C(0xFC0A, 9, lbl_80419158 + 0xDC, fn_802D0B60);
     } else {
-        WUD_DEBUGPrint((s32)(lbl_80419158 + 0x928));
-        BTM_VendorSpecificCommand(0xFC4F, 1, &lbl_805703B4, (void (*)(void))fn_802D09A0);
+        fn_802D33E0((s32)(lbl_80419158 + 0x928));
+        fn_802E223C(0xFC4F, 1, &lbl_805703B4, (void (*)(void))fn_802D09A0);
     }
 }
 
