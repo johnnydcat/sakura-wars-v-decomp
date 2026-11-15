@@ -302,10 +302,13 @@ static inline void *Actor_MotionEntry(const void *p, s32 id) {
 static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
+    void *list;
+    void *prev;
     u32 index;
-    void *prev = M2C_FIELD(p, void **, 0x1BC);
+    prev = M2C_FIELD(p, void **, 0x1BC);
+    list = M2C_FIELD(p, void **, 0x21C);
     M2C_FIELD(p, void **, 0x1C0) = prev;
-    if (M2C_FIELD(p, void **, 0x21C) == NULL) {
+    if (list == NULL) {
         next = NULL;
     } else {
         index = fn_801B2D10(p, id);
@@ -2430,6 +2433,7 @@ s32 fn_80185888(void *arg0, s32 arg1) {
     s32 found;
     void *entry;
     void *e;
+    void *stage;
 
     if (M2C_FIELD(arg0, void **, 0x60) != NULL) {
         return 0;
@@ -2571,7 +2575,8 @@ s32 fn_80185888(void *arg0, s32 arg1) {
                 entry = NULL;
                 count = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), u32 *, 0x1C);
                 for (j = 0; j < count; j++) {
-                    e = StageEntry85888(j);
+                    stage = M2C_FIELD(lbl_8056FFBC, void * volatile *, 0x50);
+                    e = stage != NULL ? M2C_FIELD(stage, u8 **, 0x20) + j * 0x17C : NULL;
                     if ((M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF) ==
                         (M2C_FIELD(lbl_8056FF68, u32 *, (j + 0xB0) * 4) & 0xF) &&
                         M2C_FIELD(e, u32 *, 0x150) == i) {
