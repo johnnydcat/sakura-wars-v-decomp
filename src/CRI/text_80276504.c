@@ -10318,7 +10318,6 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma optimization_level 1
-#pragma opt_common_subs on
 #pragma cplusplus off
 void fn_8027E224(void *arg0);
 #pragma cplusplus reset
