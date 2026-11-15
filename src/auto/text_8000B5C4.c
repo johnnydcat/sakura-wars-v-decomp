@@ -42759,7 +42759,7 @@ void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
 #pragma global_optimizer on
 #pragma use_lmw_stmw off
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 2
 #pragma dont_inline off
 void fn_80067EE0(void *arg0,s32 arg1) {
 typedef struct Entry80067EE0 { const u8 *name; s32 value; s32 one; } Entry80067EE0;
