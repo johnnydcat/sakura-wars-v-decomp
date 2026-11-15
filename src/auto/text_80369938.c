@@ -3837,7 +3837,7 @@ SetBoxVertex(buf+56,low[0],high[1],high[2]);
 buf[59]=lbl_8057571C;
 SetBoxVertex(buf+60,high[0],high[1],high[2]);
 buf[63]=lbl_8057571C;
-saved=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32);
+saved=M2C_FIELD(M2C_FIELD((short)ctx,void **,0x120),s32 *,32);
 fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=color;
 r1=fn_80362440(buf,10,arg1);
@@ -6215,6 +6215,7 @@ s32 fn_80370FD8(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 static inline u32 SwapU32_80370FFC(u32 x) { return ((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000)); }
+static inline u32 SwapU32p_80370FFC(u32 *p) { return SwapU32_80370FFC(*p); }
 #pragma push
 #pragma cplusplus off
 void * fn_80370FFC(void *arg0,void *arg1,s32 arg2);
@@ -6226,7 +6227,7 @@ void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  void *fn_8000D760(s32);
  void *fn_803745D0(void*,void*,s32,s32);
  extern u8 lbl_80439350[32];extern void *lbl_80570A28;
- void **q; s32 i; void **p; struct { u8 *value; } source; s32 remaining; u8 *scan; s32 n; void *owner,*obj; s32 zero;u8 *vtable;u32 tag,magic,chunk, dataSize, headerSize;
+ void **q; s32 i; void **p; struct { u8 *value; } source; s32 remaining; u8 *scan; s32 n; void *owner,*obj; s32 zero;u8 *vtable;u32 tag,magic,chunk;
  fn_8035F2E4(arg0,0);
  zero=0;vtable=lbl_80439350;tag=0x58455448;
  M2C_FIELD(arg0,void**,0x10)=vtable;
@@ -6238,6 +6239,7 @@ void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  if(magic!=fn_8037EF34(0x48544558)){fn_8036A57C(3,0x1C);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;}
  n=0;source.value=(u8*)arg1+SwapU32_80370FFC(M2C_FIELD(arg1,u32*,8));scan=source.value;remaining=SwapU32_80370FFC(M2C_FIELD(arg1,u32*,4));
  while(remaining>0 && (chunk=M2C_FIELD(scan,u32*,0),chunk==fn_8037EF34(0x48545346))){
+ u32 headerSize, dataSize;
  n++; headerSize=M2C_FIELD(scan,u32*,8); dataSize=M2C_FIELD(scan,u32*,4); remaining-=SwapU32_80370FFC(dataSize)+SwapU32_80370FFC(headerSize);
  scan=(u8*)(SwapU32_80370FFC(M2C_FIELD(scan,u32*,4))+(SwapU32_80370FFC(M2C_FIELD(scan,u32*,8))+(u32)scan));
  }
