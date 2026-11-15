@@ -4803,7 +4803,7 @@ static inline void CriFinish8022F270(void *arg0) {
 
 #pragma opt_lifetimes reset
 #pragma push
-#pragma scheduling 602
+#pragma scheduling 750
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
  fn_802371E4();
