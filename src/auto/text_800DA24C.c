@@ -9759,7 +9759,6 @@ break;
 #pragma global_optimizer on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-#pragma scheduling 7450
 void fn_800E5C68(s32 arg0) {
     struct Str { u8 pad[8]; s32 ref; };
     struct TBox { u8 *value; };
