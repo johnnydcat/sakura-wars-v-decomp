@@ -4514,93 +4514,44 @@ return arg1;
 #pragma cplusplus off
 s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10);
 #pragma cplusplus reset
-s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10) {
-    extern const s32 lbl_803CC5B8[];
-    s32 hist1, hist2, hist4;
-    s32 i, j;
-    s32 hist3;
-    s16 x1, x2;
-    s32 n;
-    s32 b2;
-    s16 sample, state;
-    s32 nextState;
-    s32 b1;
-    u8 *p;
-    s16 *outA, *outB;
-    s16 *histA, *histB;
-    s16 *statep;
-
-    p = (u8 *) arg0;
-    outA = (s16 *) arg2;
-    histA = (s16 *) arg3;
-    outB = (s16 *) arg4;
-    histB = (s16 *) arg5;
-    statep = (s16 *) arg8;
-    n = arg1 / 2;
-    hist1 = histA[0];
-    hist2 = histA[1];
-    hist3 = histB[0];
-    hist4 = histB[1];
-    for (i = 0; i < n; i++) {
-        sample = *(s16 *) p;
-        if (sample & 0x8000) {
-            return i * 2;
-        }
-        state = statep[0];
-        nextState = arg10 + state * arg9;
-        state ^= sample;
-        x1 = (state & 0x1FFF) + 1;
-        statep[0] = nextState & 0x7FFF;
-        sample = *(s16 *) (p + 0x12);
-        if (sample & 0x8000) {
-            return i * 2;
-        }
-        state = statep[0];
-        nextState = arg10 + state * arg9;
-        state ^= sample;
-        x2 = (state & 0x1FFF) + 1;
-        statep[0] = nextState & 0x7FFF;
-        p += 2;
-        for (j = 0; j < 16; j++) {
-            b2 = (s8)p[0x12];
-            b1 = (s8)p[0];
-            p++;
-            hist2 = ((arg6 * hist1 + arg7 * hist2) >> 12) + (b1 >> 4) * x1;
-            if ((u32)(hist2 + 0x8000) > 0xFFFF) {
-                if (hist2 < -0x8000) hist2 = -0x8000;
-                else if (hist2 > 0x7FFF) hist2 = 0x7FFF;
-            }
-            hist4 = ((arg6 * hist3 + arg7 * hist4) >> 12) + (b2 >> 4) * x2;
-            if ((u32)(hist4 + 0x8000) > 0xFFFF) {
-                if (hist4 < -0x8000) hist4 = -0x8000;
-                else if (hist4 > 0x7FFF) hist4 = 0x7FFF;
-            }
-            outA[0] = hist2;
-            outB[0] = hist4;
-            b1 = lbl_803CC5B8[b1 & 0xF];
-            b2 = lbl_803CC5B8[b2 & 0xF];
-            hist1 = ((arg6 * hist2 + arg7 * hist1) >> 12) + b1 * x1;
-            if ((u32)(hist1 + 0x8000) > 0xFFFF) {
-                if (hist1 < -0x8000) hist1 = -0x8000;
-                else if (hist1 > 0x7FFF) hist1 = 0x7FFF;
-            }
-            hist3 = ((arg6 * hist4 + arg7 * hist3) >> 12) + b2 * x2;
-            if ((u32)(hist3 + 0x8000) > 0xFFFF) {
-                if (hist3 < -0x8000) hist3 = -0x8000;
-                else if (hist3 > 0x7FFF) hist3 = 0x7FFF;
-            }
-            outA[1] = hist1;
-            outA += 2;
-            outB[1] = hist3;
-            outB += 2;
-        }
-        p += 0x12;
-    }
-    histA[0] = hist1;
-    histA[1] = hist2;
-    histB[0] = hist3;
-    histB[1] = hist4;
-    return arg1;
+s32 fn_80237604(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
+extern const s32 lbl_803CC5B8[];
+s32 t,hist3,hist1,hist2,hist4,i,b1;
+s32 b2;
+s16 x1,x2;
+s32 blocks;
+s16 sample1,sample2;
+s32 j;
+s8 *p=(s8*)arg0;
+s16 *outA=(s16*)arg2,*outB=(s16*)arg4;
+s16 *histA=(s16*)arg3,*histB=(s16*)arg5,*statep=(s16*)arg8;
+blocks=arg1/2;
+hist1=histA[0];hist2=histA[1];hist3=histB[0];hist4=histB[1];
+for(i=0;i<blocks;i++) {
+sample1=*(s16*)p;if(sample1&0x8000)return i*2;
+x1=((sample1^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
+sample2=*(s16*)(p+0x12);if(sample2&0x8000)return i*2;
+x2=((sample2^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
+p+=2;
+for(j=0;j<16;j++){
+b1=p[0];b2=p[0x12];p++;
+t=b1>>4;
+hist2=((arg6*hist1+arg7*hist2)>>12)+t*x1;
+if((u32)(hist2+0x8000)>0xFFFF) {if(hist2 < -0x8000) hist2=-0x8000;else if(hist2>0x7FFF) hist2=0x7FFF;}
+hist4=((arg6*hist3+arg7*hist4)>>12)+(b2>>4)*x2;
+if((u32)(hist4+0x8000)>0xFFFF) {if(hist4 < -0x8000) hist4=-0x8000;else if(hist4>0x7FFF) hist4=0x7FFF;}
+outA[0]=hist2;outB[0]=hist4;
+t=lbl_803CC5B8[b1&15];b1=lbl_803CC5B8[b2&15];
+hist1=((arg6*hist2+arg7*hist1)>>12)+t*x1;
+if((u32)(hist1+0x8000)>0xFFFF) {if(hist1 < -0x8000) hist1=-0x8000;else if(hist1>0x7FFF) hist1=0x7FFF;}
+hist3=((arg6*hist4+arg7*hist3)>>12)+b1*x2;
+if((u32)(hist3+0x8000)>0xFFFF) {if(hist3 < -0x8000) hist3=-0x8000;else if(hist3>0x7FFF) hist3=0x7FFF;}
+outA[1]=hist1;outA+=2;outB[1]=hist3;outB+=2;
+}
+p+=0x12;
+}
+histA[0]=hist1;histA[1]=hist2;histB[0]=hist3;histB[1]=hist4;
+return arg1;
 }
 #pragma pop
 
