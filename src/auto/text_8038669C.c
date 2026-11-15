@@ -12,3 +12,7 @@ void fn_8038669C(void)
   new_var = lbl_8056FAD0 - fn_8039C854();
   lbl_80570AC8 = new_var * lbl_8057589C;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31EC)(void) = (void (*)(void))fn_8038669C;
+#pragma force_active reset

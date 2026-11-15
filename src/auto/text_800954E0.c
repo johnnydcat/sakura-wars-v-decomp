@@ -9,4 +9,6 @@ extern u8 lbl_803EAA70[80];
 void fn_800954E0(void) {
  M2C_FIELD(lbl_803EAA70, Triple800954E0 *, 0x44) = lbl_803C9750;
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30F0)(void) = fn_800954E0;
+#pragma force_active reset

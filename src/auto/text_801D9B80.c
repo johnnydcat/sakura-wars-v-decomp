@@ -39,3 +39,7 @@ lbl_80407C98[1].action=lbl_80407DC4;
 lbl_80407C98[2].action=lbl_80407DD0;
 lbl_80407C98[3].action=lbl_803C9750;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3154)(void) = (void (*)(void))fn_801D9B80;
+#pragma force_active reset

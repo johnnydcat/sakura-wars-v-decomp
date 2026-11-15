@@ -6,3 +6,7 @@ void fn_802B2310(void) {
     extern s32 lbl_805701E8;
     lbl_805701E8 = 0;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31BC)(void) = (void (*)(void))fn_802B2310;
+#pragma force_active reset

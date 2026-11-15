@@ -28,3 +28,7 @@ void fn_800924D8(void) {
     lbl_803EA948[1].v = lbl_803EA9FC;
     lbl_803EA948[2].v = lbl_803C9750;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30EC)(void) = (void (*)(void))fn_800924D8;
+#pragma force_active reset

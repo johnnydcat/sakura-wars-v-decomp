@@ -269,3 +269,7 @@ lbl_8050CE00[254] = SwapU32_80365A94(0x77777777U);
 lbl_8050CE00[255] = SwapU32_80365A94(-2139654281);
 }
 #pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31E8)(void) = (void (*)(void))fn_80365A94;
+#pragma force_active reset

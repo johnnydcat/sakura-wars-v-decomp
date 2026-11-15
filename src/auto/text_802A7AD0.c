@@ -11,4 +11,6 @@ void fn_802A7AD0(void) {
     fn_802AC5A0(lbl_8048C850);
     __register_global_object(lbl_8048C850, fn_802AC5C0, lbl_8048C840);
 }
+#pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B31B0)(void) = fn_802A7AD0;
+#pragma force_active reset

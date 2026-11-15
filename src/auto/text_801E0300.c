@@ -46,3 +46,7 @@ lbl_804086A8[3].cb=lbl_803C9750;
 }
 #pragma peephole reset
 #pragma opt_propagation reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3164)(void) = (void (*)(void))fn_801E0300;
+#pragma force_active reset

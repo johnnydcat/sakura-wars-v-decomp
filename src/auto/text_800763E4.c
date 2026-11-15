@@ -31,3 +31,7 @@ void fn_800763E4(void) {
     *(S3 *)(lbl_803E83F8 + 0x58) = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B309C)(void) = (void (*)(void))fn_800763E4;
+#pragma force_active reset

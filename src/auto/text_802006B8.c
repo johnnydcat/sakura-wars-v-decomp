@@ -47,3 +47,7 @@ lbl_80409FA0_tbl[6].v = s_init6;
 lbl_80409FA0_tbl[7].v = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3180)(void) = (void (*)(void))fn_802006B8;
+#pragma force_active reset

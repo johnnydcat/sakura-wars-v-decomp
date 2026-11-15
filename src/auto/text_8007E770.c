@@ -29,4 +29,6 @@ void fn_8007E770(void) {
 }
 #pragma use_lmw_stmw reset
 
+#pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30B4)(void) = fn_8007E770;
+#pragma force_active reset

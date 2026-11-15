@@ -15,3 +15,7 @@ void fn_80076D70(void) {
     M2C_FIELD(lbl_803E8510, S3 *, 8) = lbl_803E8578;
     M2C_FIELD(lbl_803E8510, S3 *, 0x1C) = lbl_803C9750;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30A0)(void) = (void (*)(void))fn_80076D70;
+#pragma force_active reset

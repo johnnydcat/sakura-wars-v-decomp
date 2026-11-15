@@ -7,3 +7,7 @@ void fn_802A1080(void) {
     extern M2C_UNK *lbl_805701A0;
     lbl_805701A0 = &lbl_80570178;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31AC)(void) = (void (*)(void))fn_802A1080;
+#pragma force_active reset

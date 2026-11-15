@@ -25,3 +25,7 @@ void fn_801FE4FC(void) {
     lbl_80409D48.entries[4].v = lbl_803C9750;
 }
 #pragma pop
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3174)(void) = (void (*)(void))fn_801FE4FC;
+#pragma force_active reset

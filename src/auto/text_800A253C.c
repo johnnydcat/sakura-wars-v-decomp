@@ -185,3 +185,7 @@ void fn_800A253C(void) {
 #pragma use_lmw_stmw reset
 
 #pragma opt_lifetimes reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B310C)(void) = (void (*)(void))fn_800A253C;
+#pragma force_active reset

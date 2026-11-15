@@ -8,3 +8,7 @@ void fn_8032F1B0(void) {
 
     lbl_804E73D8[0] = lbl_804E73C0;
 }
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B31E0)(void) = (void (*)(void))fn_8032F1B0;
+#pragma force_active reset

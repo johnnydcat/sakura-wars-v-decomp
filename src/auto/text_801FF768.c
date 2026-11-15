@@ -21,3 +21,7 @@ void fn_801FF768(void) {
     lbl_80409EC8.entries[4].v = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B317C)(void) = (void (*)(void))fn_801FF768;
+#pragma force_active reset
