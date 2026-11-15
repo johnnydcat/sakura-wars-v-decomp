@@ -30,7 +30,7 @@ static inline void Finish74134(void *p) {
     zero=0;
     fn_8009429C(p,&zero);
 }
-static inline void *AppendCell74134(void *cell, void *v, const char *s, s32 len) {
+static void *AppendCell74134(void *cell, void *v, const char *s, s32 len) {
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     s32 fn_803ACF1C(void *, void *, const char *);
     if (s != NULL) {
@@ -328,11 +328,9 @@ s32 fn_80071328(void *arg0, u32 *arg1) {
     s32 j;
     s32 off;
     s32 *hdr;
-    u8 *dst;
     s32 i;
     u8 *ent;
     u32 v;
-    s32 *tbl;
     s32 end;
     s32 n;
     s32 len;
@@ -349,24 +347,20 @@ s32 fn_80071328(void *arg0, u32 *arg1) {
     off = 0x10;
     hdr[1] = M2C_FIELD(arg0, s32 *, 0xA8);
     hdr[2] = off;
-    dst = ent;
     for (i = 0; i < hdr[0]; i++) {
-        fn_8037EDD0(dst, fn_80071224(arg0, i), 0x10);
-        dst += 0x10;
+        fn_8037EDD0(ent + i * 0x10, fn_80071224(arg0, i), 0x10);
     }
     n = hdr[0] * 0x10;
     off += n;
     hdr[3] = off;
-    tbl = (s32 *)(ent + n);
     off += hdr[1] * 4;
     for (j = 0; (short)j < hdr[1]; j++) {
-        *tbl = off;
+        ((s32 *)(ent + n))[j] = off;
         len = M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xA4)[j], s32 *, 4) : 0;
-        src = ((MlogSlot *)M2C_FIELD(arg0, void **, 0xA4))[j].value;
+        src = ((u8 * volatile *)M2C_FIELD(arg0, u8 ***, 0xA4))[j];
         src = src != NULL ? src + 0xC : (u8 *)lbl_8056FC10;
         fn_8037EDD0((u8 *)hdr + off, src, len + 1);
         off += (M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xA4)[j], s32 *, 4) : 0) + 1;
-        tbl++;
     }
     end = (off + 15) & ~15;
     for (i = off; i < end; i++) {
@@ -700,6 +694,7 @@ void fn_80071CAC(s32 arg0) {
 s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
     u32 strlen(const char *);
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
+    s32 fn_803ACF1C(void *, void *, const char *);
     void *fn_80073700(void *, s32);
     void *fn_80073750(void *, s32);
     void fn_80073830(void *);
@@ -746,7 +741,7 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
     char *cstr;
     void *menu;
     Obj80071708 *self;
-    s32 len, i;
+    s32 i, len;
     void *cell, *str;
     char *msg, *pos;
     u8 *entry;
@@ -809,7 +804,9 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
             cell = CellAt74134(arg0, col, row);
             if (*text != 0) {
                 len = strlen((char *)it.unkC);
-                M2C_FIELD(cell, void **, 0) = AppendCell74134(cell, M2C_FIELD(cell, void **, 0), text, len);
+                str = M2C_FIELD(cell, void **, 0);
+                str = AppendCell74134(cell, str, text, len);
+                M2C_FIELD(cell, void **, 0) = str;
             }
             if (first) {
                 cell = CellAt74134(arg0, col, row);
@@ -1066,14 +1063,18 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
                 cell = CellAt74134(arg0, col, row);
                 if (s0 != NULL && *s0 != 0) {
                     len = strlen(s0);
-                    M2C_FIELD(cell, void **, 0) = AppendCell74134(cell, M2C_FIELD(cell, void **, 0), s0, len);
+                    str = M2C_FIELD(cell, void **, 0);
+                    str = AppendCell74134(cell, str, s0, len);
+                    M2C_FIELD(cell, void **, 0) = str;
                 }
                 fn_803AD110(&it, 1);
                 if (*text == 0x40 || *text == 0x2F || *text == 0x6E || *text == 0x4E || *text == 0x78 || *text == 0x58) {
                     cell = CellAt74134(arg0, col, row);
                     if (*text != 0) {
                         len = strlen((char *)it.unkC);
-                        M2C_FIELD(cell, void **, 0) = AppendCell74134(cell, M2C_FIELD(cell, void **, 0), text, len);
+                        str = M2C_FIELD(cell, void **, 0);
+                        str = AppendCell74134(cell, str, text, len);
+                        M2C_FIELD(cell, void **, 0) = str;
                     }
                     fn_803AD110(&it, 1);
                     break;
@@ -1082,14 +1083,18 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
                     cell = CellAt74134(arg0, col, row);
                     if (*text != 0) {
                         len = strlen((char *)it.unkC);
-                        M2C_FIELD(cell, void **, 0) = AppendCell74134(cell, M2C_FIELD(cell, void **, 0), text, len);
+                        str = M2C_FIELD(cell, void **, 0);
+                        str = AppendCell74134(cell, str, text, len);
+                        M2C_FIELD(cell, void **, 0) = str;
                     }
                     fn_803AD110(&it, 1);
                 }
                 cell = CellAt74134(arg0, col, row);
                 if (s1 != NULL && *s1 != 0) {
                     len = strlen(s1);
-                    M2C_FIELD(cell, void **, 0) = AppendCell74134(cell, M2C_FIELD(cell, void **, 0), s1, len);
+                    str = M2C_FIELD(cell, void **, 0);
+                    str = AppendCell74134(cell, str, s1, len);
+                    M2C_FIELD(cell, void **, 0) = str;
                 }
                 fn_803AD110(&it, 1);
                 break;
@@ -1113,7 +1118,9 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
                 cell = CellAt74134(arg0, col, row);
                 if (s2 != NULL && *s2 != 0) {
                     len = strlen(s2);
-                    M2C_FIELD(cell, void **, 0) = AppendCell74134(cell, M2C_FIELD(cell, void **, 0), s2, len);
+                    str = M2C_FIELD(cell, void **, 0);
+                    str = AppendCell74134(cell, str, s2, len);
+                    M2C_FIELD(cell, void **, 0) = str;
                 }
                 cell = CellAt74134(arg0, col, row);
                 M2C_FIELD(cell, f32 *, 4) = fz;
@@ -1157,7 +1164,9 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
             cell = CellAt74134(arg0, col, row);
             if (*text != 0) {
                 len = strlen((char *)it.unkC);
-                M2C_FIELD(cell, void **, 0) = AppendCell74134(cell, M2C_FIELD(cell, void **, 0), text, len);
+                str = M2C_FIELD(cell, void **, 0);
+                str = AppendCell74134(cell, str, text, len);
+                M2C_FIELD(cell, void **, 0) = str;
             }
             if (first) {
                 cell = CellAt74134(arg0, col, row);
@@ -1558,8 +1567,8 @@ void fn_80074134(void *arg0) {
     void *obj;
     s32 v;
     s32 active;
-    s32 skip;
     void *cell;
+    s32 skip;
     v=M2C_FIELD(arg0,s32*,0x58);
     if(v==0)goto state0;
     if(v==1)goto state1;
