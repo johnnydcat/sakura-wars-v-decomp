@@ -2533,7 +2533,6 @@ s32 fn_80356B90(void) {
 #pragma dont_inline on
 #pragma push
 #pragma dont_inline on
-#pragma opt_lifetimes off
 void __OSPlayTimeAlarmExpired(void) {
 extern void (*__OSExpireCallback)(void);
 s32 fn_80354340(s32); void fn_803525C0(void);
