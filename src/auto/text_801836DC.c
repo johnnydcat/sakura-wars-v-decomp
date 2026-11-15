@@ -8247,10 +8247,10 @@ static inline s32 UnitSlotValue_80192DD4(void *unit) {
     i = fn_801B2D10(unit, 4);
     tbl = M2C_FIELD(unit, void **, 0x21C);
     ent = i >= M2C_FIELD(M2C_FIELD(tbl, void **, 0x18), u32 *, 8) ? 0 : M2C_FIELD(tbl, u8 **, 0x1C) + i * 0xC;
-    if (ent == 0) {
-        return 0;
+    if (ent != 0) {
+        return M2C_FIELD(ent, u8 *, 9) == 0 ? 0 : M2C_FIELD(ent, s32 *, 4);
     }
-    return M2C_FIELD(ent, u8 *, 9) == 0 ? 0 : M2C_FIELD(ent, s32 *, 4);
+    return 0;
 }
 static inline BOOL UnitIsKind12_80192DD4(void *obj) {
     void *unit;
@@ -16875,10 +16875,10 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     fn_8039E28C((s32)((u8*)arg0 + 0x150));
     fn_8039E28C((s32)((u8*)arg0 + 0x368));
     fn_8037EEDC((u8*)arg0 + 0x1F0, 0, 0x28);
+    temp_r0 = (s32)(M2C_FIELD(arg4,s32*,0x14));
     flags=M2C_FIELD(arg0,u32*,0xA4);
     temp_r4 = (void **)(M2C_FIELD(arg0,void**,0x8C));
     flagset=flags|0x02000000;
-    temp_r0 = (s32)(M2C_FIELD(arg4,s32*,0x14));
     M2C_FIELD(arg0,u32*,0xA4)=flagset|0x40;
     temp_r30 = (void *)(*temp_r4);
     temp_r31 = (s32)(M2C_FIELD(lbl_8056FFBC,s32*,0x50));
@@ -17097,8 +17097,8 @@ block_64:
 block_77:
                 temp_r3_9 = (void *)(fn_8019F2E8((u8*)lbl_8056FFBC + 0x64, M2C_FIELD(M2C_FIELD(arg0,void**,0x238),s32*,0x784), 0));
                 M2C_FIELD(arg0,void**,0x46C) = temp_r3_9;
-                M2C_FIELD(arg0,s32*,0x470) = (s32) M2C_FIELD(M2C_FIELD(arg0,void**,0x238),s32*,0x788);
                 temp_r0_2 = (s32)(M2C_FIELD(arg0,s32*,0x90));
+                M2C_FIELD(arg0,s32*,0x470) = (s32) M2C_FIELD(M2C_FIELD(arg0,void**,0x238),s32*,0x788);
                 M2C_FIELD(arg0,s16*,0x362) = (s16) temp_r0_2;
                 if (temp_r3_9 != 0) {
                     M2C_FIELD(temp_r3_9,s32*,0xA4) = (s32) (M2C_FIELD(temp_r3_9,s32*,0xA4) | 0x800000);
