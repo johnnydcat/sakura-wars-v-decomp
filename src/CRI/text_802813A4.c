@@ -7045,20 +7045,6 @@ arg3->b=arg1->b;
 #pragma cplusplus off
 void fn_802817A0(void *arg0,U64Pair *arg1,s32 arg2,U64Pair *arg3);
 #pragma cplusplus reset
-static inline s64 SyncPredict_802817A0(void *obj, const U64Pair *now, const U64Pair *ref) {
-    if (M2C_FIELD(obj, s64 *, 0x180) == -1) {
-        return 0;
-    }
-    return ((s64)now->a - M2C_FIELD(obj, s64 *, 0x180)) * (s64)ref->b / (s64)now->b + M2C_FIELD(obj, s64 *, 0x188);
-}
-static inline s32 SyncWindowSum_802817A0(void *obj) {
-    s32 sum = 0;
-    s32 i;
-    for (i = 0; i < M2C_FIELD(obj, s32 *, 0x10); i++) {
-        sum += ((s32 *)obj)[6 + i];
-    }
-    return sum;
-}
 void fn_802817A0(void *arg0,U64Pair *arg1,s32 arg2,U64Pair *arg3) {
 M2C_UNK memset(void*,s32,s32);int sprintf(char*,const char*,...);M2C_UNK strcpy(void*,void*);
 extern const char lbl_803D2114[];extern s32 lbl_804761A0;
@@ -7106,8 +7092,7 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=arg1->a;
  memset((u8*)arg0+0x18,0,0xF0);M2C_FIELD(arg0,s32*,0x14)=0;M2C_FIELD(arg0,s32*,0x1AC)++;M2C_FIELD(arg0,s32*,0x1B0)++;
  }else{
- index=M2C_FIELD(arg0,s32*,0x14);((s32*)arg0)[6+index%M2C_FIELD(arg0,s32*,0x10)]=(s32)delta.value;
- M2C_FIELD(arg0,s32*,0x14)=index+1;
+ ((s32*)arg0)[6+M2C_FIELD(arg0,s32*,0x14)++%M2C_FIELD(arg0,s32*,0x10)]=(s32)delta.value;
  sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
  mean=sum/M2C_FIELD(arg0,s32*,0x10);M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
  average=mean;
