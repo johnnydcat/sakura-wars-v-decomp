@@ -4344,8 +4344,29 @@ void * fn_80122BE0(void *arg0);
 extern "C" void fn_80122C2C(void *arg0);
 
 #pragma cplusplus off
-static const ActorPresetTable5 tbl0;
-static const ActorPreset tbl1[52];
+static const ActorPresetTable5 tbl0 = {
+    {{1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
+     {2000, 0, 0.0f, 0.0f, 75.0f, 0, 0},
+     {4000, 0, 0.0f, 500.0f, 650.0f, 0, 0},
+     {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
+     {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0}},
+    0,
+};
+static const ActorPreset tbl1[52] = {
+    {1002, 1, -30.0f, -50.0f, 15.0f, 0, 0x4000},
+    {1003, 1, 40.0f, -30.0f, -15.0f, 0, 0x471C},
+    {1001, 1, 0.0f, 17.5f, 80.0f, 0, 0x2000},
+    {1004, 1, 0.0f, 0.0f, 10.0f, 0, 0x4000},
+    {1008, 1, 0.0f, 25.0f, -90.0f, 0, 0},
+    {1005, 1, -20.0f, -60.0f, -120.0f, 0, 0xE38},
+    {1007, 1, 40.0f, -15.0f, 70.0f, 0, 0x4000},
+    {1010, 1, 40.0f, -15.0f, 70.0f, 0, 0x4000},
+    {1009, 1, -30.0f, 5.0f, 0.0f, 0, -0x11C7},
+    {1013, 1, 0.0f, 105.0f, 36.0f, 0, 0x8000},
+    {2000, 1, 0.0f, 11.0f, -2.0f, 0, 0},
+    {2002, 1, -22.0f, 28.0f, -24.0f, 0, 0},
+    {2005, 1, 0.0f, -3.0f, 12.0f, 0, -0x238E},
+};
 static const ActorPreset tbl2[1];
 static const ActorPreset tbl3[1];
 static const f32 lbl_803BE118[16];
