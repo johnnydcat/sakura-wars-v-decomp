@@ -1017,7 +1017,12 @@ static inline void TRKCopyVector(u32 offset) {
 }
 
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma push
+#pragma opt_lifetimes off
 void fn_8022540C(void) {
+    extern u8 gTRKCPUState[1072];
     extern s32 lbl_805700A8;
     extern u32 lbl_8040C168[];
     u32 *table;
@@ -1026,13 +1031,16 @@ void fn_8022540C(void) {
 
     mask = *(u32 *) fn_802253A4((u8 *) 0x44);
     table = lbl_8040C168;
-    for (i = 0; i <= 0xE; i++, table++) {
-        if ((mask & (1 << i)) && i != 4) {
+    i = 0;
+    do {
+        if ((mask & (1u << i)) && (i != 4)) {
             TRKCopyVector(*table);
         }
-    }
+        i++;
+        table++;
+    } while (i <= 0xE);
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
