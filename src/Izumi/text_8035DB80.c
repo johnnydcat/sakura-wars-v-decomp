@@ -5386,7 +5386,6 @@ M2C_FIELD(arg0,u16*,0xDE8)=result;
 M2C_FIELD(arg0,u16*,0xDE6)=result*16;
 return 1;
 }
-#pragma pop
 #pragma global_optimizer reset
 s32 fn_803650D4(s32 arg0, s32 arg1, s32 arg2) {
  void *fn_8037CF7C(s32,s32);
