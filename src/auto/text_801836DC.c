@@ -12568,9 +12568,12 @@ fn_8018609C(M2C_FIELD(arg0,s32*,0x80));
 if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
+u32 slot;
+u32 value;
 if(!lbl_8056FF6C){
-u32 value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value&~15)|(arg3&15);
+slot=(u32)(id+0xB0)*4;
+value=M2C_FIELD(lbl_8056FF68,u32*,slot);
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,slot)=(value&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -20057,18 +20060,6 @@ void fn_801AABD8(void *arg0) {
 
 #pragma opt_loop_invariants reset
 #pragma opt_loop_invariants reset
-static inline s32 FindLinked_801AAC28(void *arg0, void *entry) {
-    s32 fn_8019F284(void*,s32);
-    u32 j;
-    void *p;
-    for (j = 0; j < 99; j++) {
-        p = M2C_FIELD((u8*)arg0 + j*4, void**, 0x50);
-        if (p && M2C_FIELD((void*)fn_8019F284((u8*)lbl_8056FFBC + 0x64, M2C_FIELD(p, s32*, 0xd8)), u32*, 0x90) == M2C_FIELD(entry, u32*, 0x90)) {
-            return 1;
-        }
-    }
-    return 0;
-}
 void fn_801AAC28(void *arg0) {
 s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
