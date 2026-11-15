@@ -6424,9 +6424,8 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 n;
+ s32 n, avail, remaining;
  void (*cb)(s32,s32);
- s32 remaining;
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
  fn_80249918(sp48,64,lbl_803CDBF8+0xBF);
@@ -6451,8 +6450,10 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
+ avail=M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)+=arg2;
+ avail+=arg2;
+ M2C_FIELD(arg0,s32*,0x10)=avail;
  M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
@@ -10564,8 +10565,8 @@ void fn_80249358(void) {
 }
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
-static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
-    OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
+static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackBase, s32 size, s32 prio) {
+    OSCreateThread(th, fn, 0, stackBase + size, size, prio, 1);
 }
 #pragma global_optimizer off
 #pragma cplusplus off
