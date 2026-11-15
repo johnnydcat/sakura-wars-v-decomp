@@ -998,6 +998,7 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     fifo->f = x; fifo->f = y2; fifo->f = z;
     fifo->u = M2C_FIELD(arg0, u32 *, 0x10);
     fifo->h = s0; fifo->h = t1;
+#pragma opt_strength_reduction off
 }
 #pragma pop
 
@@ -1088,16 +1089,16 @@ void fn_80331020(void *arg0, s32 arg1) {
     tbl = lbl_80425338;
     switch (arg1) {
     case 0:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[0];
+        *(Triple *) ((u8 *) arg0 + 4) = *(Triple *) ((u8 *) tbl + 0x0);
         return;
     case 1:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[1];
+        *(Triple *) ((u8 *) arg0 + 4) = *(Triple *) ((u8 *) tbl + 0xC);
         return;
     case 2:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[2];
+        *(Triple *) ((u8 *) arg0 + 4) = *(Triple *) ((u8 *) tbl + 0x18);
         return;
     default:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[3];
+        *(Triple *) ((u8 *) arg0 + 4) = *(Triple *) ((u8 *) tbl + 0x24);
         return;
     }
 }
@@ -1264,6 +1265,8 @@ void *fn_80331390(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma dont_inline on
 extern "C" void *fn_80331540(void *);
 extern "C" void fn_803316E0(void *, s32, s32);
 extern "C" s32 fn_803313F0(void *arg0, void *arg1) {
@@ -1291,6 +1294,7 @@ fn_803316E0(arg0,(s32)arg1,(s32)info);
 fn_80331020(arg0,((VObj80331*)arg0)->slot19());
 return 1;
 }
+#pragma pop
 #pragma cplusplus reset
 
 void *fn_80331540(void *arg0) {
