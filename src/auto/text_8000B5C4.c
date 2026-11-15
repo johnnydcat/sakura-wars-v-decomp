@@ -31129,26 +31129,6 @@ void fn_8004D714(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ApplyLoop8004D754(void *self, f32 v) {
-    u32 i = 0;
-    u32 off = 0;
-    u32 count;
-    u32 val;
-    void *obj;
-    count = ABDA_SWAP32(M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x2C), u32 **, 0), u32 *, 0));
-    while (i < count) {
-        val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
-        val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
-        obj = M2C_FIELD(self, void **, 0x30);
-        ((VBase4Update *) obj)->v12(ABDA_SWAP32(val), v);
-        off += 4;
-        i += 1;
-    }
-}
-#pragma pop
 extern "C" void fn_8004D754(void *arg0) {
  u32 ub;
  f32 vb;
