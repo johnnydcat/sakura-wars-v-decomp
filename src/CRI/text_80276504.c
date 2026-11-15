@@ -10315,11 +10315,6 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma always_inline on
-static inline s32 ClampNeg1_8027E224(s32 v) { return v >= 0 ? v : -1; }
-#pragma pop
-
-#pragma push
 #pragma optimization_level 1
 #pragma cplusplus off
 void fn_8027E224(void *arg0);
