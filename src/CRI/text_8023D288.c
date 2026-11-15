@@ -10204,7 +10204,6 @@ void fn_8035DAE0(s32,s32);
 #pragma scheduling reset
 #pragma use_lmw_stmw on
 #pragma opt_propagation on
-#pragma global_optimizer off
 #pragma cplusplus off
 void fn_80248E40(void *arg0, s32 arg1);
 #pragma cplusplus reset
@@ -10663,7 +10662,7 @@ void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *const volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
-    register s32 *settings;
+    s32 *settings;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
