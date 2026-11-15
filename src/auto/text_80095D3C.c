@@ -33,10 +33,12 @@ static inline void Vec3_Copy(Vec3 *dst, const Vec3 *src) {
     dst->z = src->z;
 }
 
+#pragma opt_propagation off
 void fn_80095D3C(void) {
     lbl_803EAB48[0].pos = lbl_803EAC58;
     lbl_803EAB48[1].pos = lbl_803EAC64;
     lbl_803EAB48[2].pos = lbl_803EAC70;
     lbl_803EAB48[3].pos = lbl_803C9750;
 }
+#pragma scheduling reset
 #pragma scheduling reset
