@@ -430,21 +430,19 @@ M2C_FIELD(obj,u32*,4)|=0x8000;resultDone=0;fn_8009429C(obj,&resultDone);break;
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
-static inline void *FindAnimGraphic_8007DF10(void *arg0, u8 *pay, s32 id1, s32 id2) {
+static inline void *FindAnimGraphic_8007DF10(void *arg0, u8 *pay, s32 id1, s32 id2, u32 taghi) {
     void *fn_8001787C(s32);
     void *fn_800A8C9C(void *, s32, s32);
     void *fn_800A8D38(void *, s32, s32, s32);
     void *fn_800AC25C(void *, void *, void *);
-    u32 a, b, c;
+    u32 c, b, a;
     s16 j0, j1, j2, j3;
     void *p;
     u8 *q;
     s32 j;
     u32 raw;
-    u32 taghi;
     struct {void *value;} chunk;
 
-    taghi = 0x4D4E0000;
     chunk.value = fn_800A8C9C(pay + M2C_FIELD(pay, u32 *, 4), taghi + 0x4341, 0);
     while (chunk.value != NULL) {
         raw = M2C_FIELD(chunk.value, u32 *, 8);
