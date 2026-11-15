@@ -13053,8 +13053,6 @@ s32 fn_8025B0B8(void) {
 #pragma opt_propagation off
 #pragma cplusplus off
 void fn_8025B0C0(s32 arg0);
-u8 lbl_80472390[0x400];
-static u8 work8025B0C0[0x2D0];
 #pragma cplusplus reset
 void fn_8025B0C0(s32 arg0) {
     void fn_8025B1C4(void);
