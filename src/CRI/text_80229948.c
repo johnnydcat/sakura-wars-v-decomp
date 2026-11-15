@@ -1803,10 +1803,9 @@ void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
     S8044E4F0 *p = &lbl_8044E4F0;
-    s32 count = p->count;
 
     p->name = lbl_803CA768;
-    if (count == 0) {
+    if (p->count == 0) {
         memset(p->a, 0, 0x340);
         memset(p->b, 0, 0x400);
         memset(p->c, 0xFF, 0x100);
@@ -2524,9 +2523,7 @@ loop_84:
             lbl_8044ED74 = 0;
             return lbl_8044ED6C;
         }
-        temp_r0_11 = var_r4 * 2;
-        var_r4 += 1;
-        var_r28[var_r4-1] = (s16) var_r7;
+        var_r28[var_r4++] = var_r7;
         lbl_8044ED60 = var_r4;
 block_97:
         if (var_r4 >= (s32) M2C_FIELD(temp_r30,s32*,0x8)) {
@@ -4806,13 +4803,16 @@ static inline void CriFinish8022F270(void *arg0) {
 #pragma pop
 
 #pragma opt_lifetimes reset
+#pragma scheduling 7400
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
- s32 zero = 0;
- s32 one = 1;
+ s32 zero;
+ s32 one;
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
+ zero = 0;
+ one = 1;
  M2C_FIELD(arg0,u8 *,1)=one; M2C_FIELD(arg0,u8 *,2)=zero; M2C_FIELD(arg0,s32 *,0x28)=zero;
  fn_802371E0(); fn_802371E4(); fn_802371DC();
  if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
