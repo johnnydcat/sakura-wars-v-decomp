@@ -10424,8 +10424,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -10841,7 +10841,6 @@ void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
     extern u8 lbl_803B9500[];
     extern void *lbl_805709A0;
     extern const f32 lbl_80571E00;
-    extern const f64 lbl_80571E08;
     s32 verts;
     u8 *buf;
     s32 n;
@@ -17133,11 +17132,11 @@ extern "C" s32 fn_800C43FC(void *arg0) {
     M2C_UNK fn_80379EB8(const char *, ...);
     extern const char lbl_803B9898[];
     u32 list;
-    void *elem;
     void *obj;
     u32 j3,i3,j2,i2,j,i;
     u32 ret;
     s32 v;
+    void *elem;
 
     list = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC4), u32 **, 0x24)[M2C_FIELD(M2C_FIELD(arg0, void **, 0xC0), u32 *, 0x18)];
     ret = fn_800C3220((void *) M2C_FIELD(arg0, s32 *, 0xC8), M2C_FIELD(arg0, s32 *, 0xD0), 0);
