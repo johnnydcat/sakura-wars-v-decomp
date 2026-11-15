@@ -4623,13 +4623,12 @@ u32 OSGetTick(void);
 void fn_803087A0(void);
 s32 fn_80308C10(void *);
 void *arg0=object;
-u32 start;
-u8 *p=lbl_804552B8;
+u32 wrap, elapsed, now, start;
 u8 *msg;
 u8 *sub;
-u32 wrap, elapsed, now;
 s32 result;
 void (*cb)(s32,u8*,void*);
+u8 *p=lbl_804552B8;
 if (!arg0) {
 msg=lbl_803CD380+0x118;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -8253,6 +8252,7 @@ M2C_UNK fn_80244D70(void);
 #pragma cplusplus off
 M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
+#pragma peephole off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern s32 lbl_80460E50[];
@@ -8273,6 +8273,7 @@ M2C_UNK fn_80244D70(void) {
     }
 #pragma pop
 }
+#pragma peephole reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
@@ -8803,21 +8804,21 @@ void fn_80245DA8(void);
 #pragma cplusplus reset
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- struct { HookState *p; } st;
+ HookState *state;
  struct { s32 *p; } counts;
- st.p=&lbl_80460E38;
- st.p->unk0--;
- if(st.p->unk0!=0) return;
- memset(st.p->running,0,0x20);
- memset(&st.p->callbacks[0],0,8);
- memset(&st.p->callbacks[1],0,8);
- memset(&st.p->extra[0],0,8);
- memset(&st.p->extra[1],0,8);
- counts.p=(s32 *)((u8 *)st.p+0x3C8);
+ state=&lbl_80460E38;
+ state->unk0--;
+ if(state->unk0!=0) return;
+ memset(state->running,0,0x20);
+ memset(&state->callbacks[0],0,8);
+ memset(&state->callbacks[1],0,8);
+ memset(&state->extra[0],0,8);
+ memset(&state->extra[1],0,8);
+ counts.p=(s32 *)((u8 *)state+0x3C8);
  counts.p[0]=0; counts.p[1]=0; counts.p[2]=0;
  counts.p[3]=0; counts.p[4]=0; counts.p[5]=0;
- st.p->unk3F8=0;
- memset(&st.p->report,0,8);
+ state->unk3F8=0;
+ memset(&state->report,0,8);
 }
 #pragma pop
 #pragma push
@@ -9676,6 +9677,7 @@ fn_80247528((s32)(lbl_803CE2E0 + 0x163));
 fn_80247510();
 }
 #pragma opt_propagation reset
+#pragma scheduling reset
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus off
