@@ -3723,8 +3723,8 @@ void fn_80168DA4(s32 arg0, s32 arg1) {
 extern "C" void *fn_80168DAC(void *);
 #pragma cplusplus off
 #pragma push
+#pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-#pragma opt_common_subs off
 void *fn_80168DAC(void *arg0) {
 void fn_801CD6E4(void *);
 extern s32 lbl_80403580[];
@@ -9790,7 +9790,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  s32 i;
  s32 dataoff,itemoff,itemoff2,off,slot2,off2;
  void *res,*data,*module;
- void *zero;
+ void *zero = NULL;
  u32 count;
  count=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),u32*,0x1C);
  size=count*8;
@@ -9798,7 +9798,6 @@ s32 fn_80175520(void *arg0, void *arg1) {
  M2C_FIELD(arg0,s32*,0x114)=alloc;
  if(!alloc) goto fail;
  fn_8037EEDC(alloc,0,size);
- zero=NULL;
  for(i=0,off=0;i<count;off+=0x17C,i++) {
  u8 *tbl;
  module=M2C_FIELD(lbl_8056FFBC,void**,0x50);
