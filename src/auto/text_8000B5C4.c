@@ -31176,7 +31176,6 @@ extern "C" void fn_8004D754(void *arg0) {
   i += 1;
  }
 }
-#pragma scheduling reset
 #pragma cplusplus reset
 #pragma auto_inline on
 void fn_8004D894(void *arg0) {
