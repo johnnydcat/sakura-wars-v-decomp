@@ -16408,8 +16408,6 @@ extern "C" void fn_801A3434(u8 *arg0) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-#pragma push
-#pragma scheduling 750
 extern "C" void *fn_801A3494(void *arg0,s32 arg1,s32 arg2,s32 arg3,void *arg4) {
 void *fn_801A3E10(void*,s32,s32,s32,void*);
 void *fn_8000D7B8(s32);
@@ -16444,7 +16442,6 @@ return arg0;
 fail: M2C_FIELD(arg0,u32*,4)|=0x40000000;
 return arg0;
 }
-#pragma pop
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
