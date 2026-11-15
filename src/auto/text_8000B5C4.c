@@ -8129,8 +8129,7 @@ extern "C" void fn_80016A00(void *arg0) {
         break;
     case 1:
         M2C_FIELD(arg0, s32 *, 0x48) = 2;
-        if (lbl_8056FD38 >= 2) lbl_8056FD30=1;
-        else lbl_8056FD30=0;
+        lbl_8056FD30 = lbl_8056FD38 >= 2 ? 1 : 0;
         if (lbl_8056FD38 < 3) {
             lbl_8056FD38++;
         }
@@ -15859,7 +15858,7 @@ fn_80363074(ctx);
 #pragma opt_propagation reset
 #pragma push
 #pragma cplusplus on
-extern "C" void fn_80027540(void *arg0, f32 arg1) {
+extern "C" void fn_80027540(void *arg0) {
     f32 fn_80381560(s32);
     s32 fn_80381544(f32);
     ColF_8003E18C color;
@@ -15869,7 +15868,6 @@ extern "C" void fn_80027540(void *arg0, f32 arg1) {
     f32 f7, f27, f26;
     f32 v18, v40;
 
-    (void) arg1;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
     f7 = fn_80381560(M2C_FIELD(arg0, s32 *, 0x60) - 1);
     f26=lbl_80571044/f7;
@@ -31139,7 +31137,6 @@ void fn_8004D714(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma scheduling 7455
 extern "C" void fn_8004D754(void *arg0) {
  u32 ub;
  f32 vb;
