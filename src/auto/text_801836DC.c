@@ -26149,8 +26149,8 @@ void fn_801B7410(void *arg0) {
         fn_8036EEEC(ctx, mtx, &box, &box);
     }
     n = 0;
-    for (i = 0; i < count; list++, i++) {
-        item = *list;
+    for (i = 0; i < count; i++) {
+        item = list[i];
         #pragma cplusplus on
 if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
 #pragma cplusplus reset
@@ -37823,7 +37823,6 @@ extern "C" void fn_801D0FF0(void *arg0) {
 #pragma opt_lifetimes reset
 #pragma scheduling reset
 }
-#pragma dont_inline on
 
 #pragma global_optimizer reset
 void fn_801D1618(void *arg0){
