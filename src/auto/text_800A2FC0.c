@@ -10832,6 +10832,16 @@ void fn_800B7588(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg
 }
 
 const f64 lbl_80571E08 = 4503601774854144.0;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 SignedToFloat800B(s32 x) {
+    union { f64 d; u32 w[2]; } u;
+    u.w[0] = 0x43300000;
+    u.w[1] = (u32)x ^ 0x80000000;
+    return (f32)(u.d - lbl_80571E08);
+}
+#pragma pop
 #pragma global_optimizer off
 void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0) {
     s32 fn_8000D7B8(s32);
@@ -17288,6 +17298,7 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp3C;
     u32 sp38;
     u32 sp34;
+struct {u32 value;} off;
     u32 sp30;
     u32 sp2C;
     u32 sp28;
@@ -17300,7 +17311,6 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 spC;
     u32 sp8;
     u32 i;
-struct {u32 value;} off;
     u32 n;
     u32 n2;
 
