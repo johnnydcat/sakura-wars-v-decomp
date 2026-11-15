@@ -5403,7 +5403,7 @@ void *sub;
 void (*f)(void *); void (*g)(void *);
 s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
-x=M2C_FIELD(arg4,u32 *,0x18); ycoord=*(struct Coord*)((u8*)arg4+0x1C);
+ycoord=*(struct Coord*)((u8*)arg4+0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
 hx=(x>>31)+x; hy=(ycoord.value>>31)+ycoord.value; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
@@ -6059,7 +6059,7 @@ break;
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 601
 void fn_8026077C(void *arg0) {
     s32 count;
     u32 *out;
