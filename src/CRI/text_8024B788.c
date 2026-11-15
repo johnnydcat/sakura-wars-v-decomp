@@ -4087,26 +4087,20 @@ typedef struct CriColor908 {
 void fn_8024B7D4(void) {
 extern u8 lbl_80412488[];
 void fn_8024BAC8(void *,void *);
-struct {f32 *p;} first; f32 *b,*c; struct {f32 *p;} matrix;
 s32 i;
 const f32 *k=lbl_803CE9A8;
 fn_8024BAC8(lbl_80412488,sCriMatrix);
-b=sCriTableB;
-c=sCriTableC;
-matrix.p=sCriMatrix;
-first.p=sCriTableA;
 for(i=0;i<256;i++) {
-sCriOut0[i*4+1]=sCriMatrix[0]**first.p+k[5];
-sCriOut0[i*4+2]=matrix.p[3]**first.p+k[5];
-sCriOut0[i*4+3]=matrix.p[6]**first.p+k[5];
+sCriOut0[i*4+1]=sCriMatrix[0]*sCriTableA[i]+k[5];
+sCriOut0[i*4+2]=sCriMatrix[3]*sCriTableA[i]+k[5];
+sCriOut0[i*4+3]=sCriMatrix[6]*sCriTableA[i]+k[5];
 sCriOut0[i*4]=k[2];
-sCriOut1[i*4+1]=matrix.p[1]*(*b-k[4]);
-sCriOut1[i*4+2]=matrix.p[4]*(*b-k[4]);
-sCriOut1[i*4+3]=matrix.p[7]*(*b-k[4]);
-sCriOut2[i*4+1]=matrix.p[2]*(*c-k[4]);
-sCriOut2[i*4+2]=matrix.p[5]*(*c-k[4]);
-sCriOut2[i*4+3]=matrix.p[8]*(*c-k[4]);
-first.p++; b++; c++;
+sCriOut1[i*4+1]=sCriMatrix[1]*(sCriTableB[i]-k[4]);
+sCriOut1[i*4+2]=sCriMatrix[4]*(sCriTableB[i]-k[4]);
+sCriOut1[i*4+3]=sCriMatrix[7]*(sCriTableB[i]-k[4]);
+sCriOut2[i*4+1]=sCriMatrix[2]*(sCriTableC[i]-k[4]);
+sCriOut2[i*4+2]=sCriMatrix[5]*(sCriTableC[i]-k[4]);
+sCriOut2[i*4+3]=sCriMatrix[8]*(sCriTableC[i]-k[4]);
 }
 }
 #pragma pop
