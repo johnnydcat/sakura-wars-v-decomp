@@ -19841,16 +19841,14 @@ s32 fn_80381544(f32);
 f32 fn_80022DB8(void *,u32);
 extern const f32 lbl_80571144,lbl_80571138;
 f32 t;
-void *p;
 t=fn_80022DB8(arg0,ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x28)));
-t=fn_8039DFA8(fn_80381544(lbl_80571144*(M2C_FIELD(arg0,f32*,0x40)*t+SwapF32PairN_8005F35C((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x24)))));
-p=M2C_FIELD(arg0,void**,0x2C);
+t=fn_8039DFA8(fn_80381544(lbl_80571144*(M2C_FIELD(arg0,f32*,0x40)*t+SwapF32Pair_8005F35C((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x24)))));
 t=lbl_80571138+t;
 SetRandomVector((f32*)((u8*)arg0+0x30),
-t*M2C_FIELD(arg0,f32*,0x44)+SwapF32PairN_8005F35C((f32*)((u8*)p+8)),
-t*M2C_FIELD(arg0,f32*,0x48)+SwapF32PairN_8005F35C((f32*)((u8*)p+0x10)),
-t*M2C_FIELD(arg0,f32*,0x4C)+SwapF32PairN_8005F35C((f32*)((u8*)p+0x18)),
-t*M2C_FIELD(arg0,f32*,0x50)+SwapF32PairN_8005F35C((f32*)((u8*)p+0x20)));
+t*M2C_FIELD(arg0,f32*,0x44)+SwapF32Pair_8005F35C((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+8)),
+t*M2C_FIELD(arg0,f32*,0x48)+SwapF32Pair_8005F35C((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x10)),
+t*M2C_FIELD(arg0,f32*,0x4C)+SwapF32Pair_8005F35C((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x18)),
+t*M2C_FIELD(arg0,f32*,0x50)+SwapF32Pair_8005F35C((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x20)));
 }
 #pragma cplusplus reset
 void fn_80031A3C(void *arg0) {
