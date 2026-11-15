@@ -40,12 +40,6 @@ static inline s32 MslIsSpace(s32 c) {
     if(outside)return 0;
     return M2C_FIELD(M2C_FIELD(lbl_8040B970,u8**,0x38),u16**,8)[c]&0x100;
 }
-static inline s32 MslIsSpaceB(u8 *b, s32 c) {
-    s32 outside=1;
-    if((u32)c<=255)outside=0;
-    if(outside)return 0;
-    return M2C_FIELD(M2C_FIELD(b,u8**,0x38),u16**,8)[c]&0x100;
-}
 static inline s32 MslIsUpper(s32 c) {
     s32 outside = 1;
     if ((u32)c <= 255) outside = 0;
@@ -2850,6 +2844,7 @@ u64 fn_8021DEBC(s32,s32,void*,void*,s32*,s32*,s32*);
 M2C_UNK fn_8021DAA8(s32,s32,void*,s32*,s32*,s32*,s32*);
 f64 fn_8021C728(s32,void*,void*,s32*,s32*);
 extern f32 lbl_8056F5A0[];
+u8 *ctypeBase=lbl_8040B970;
 s64 signed64=0;
 u64 unsigned64;
 void *original;
@@ -2869,10 +2864,10 @@ u32 capacity;
 s32 failed;
 failed=0;chars=0;assigned=0;converted=0;
 while((formatChar=*format)!=0){
-if(MslIsSpace(formatChar)){
-do{format++;}while(MslIsSpace(*format));
+if(MslIsSpaceB(ctypeBase,formatChar)){
+do{format++;}while(MslIsSpaceB(ctypeBase,*format));
 if(!failed){
-while(MslIsSpace(c=read(context,0,0)))chars++;
+while(MslIsSpaceB(ctypeBase,c=read(context,0,0)))chars++;
 read(context,c,1);
 }
 continue;
@@ -2974,11 +2969,11 @@ c=ch;if(!scanned)goto done;
 converted++;break;
 case '%':
 if(failed)break;
-while(MslIsSpace(c=read(context,0,0)))chars++;
+while(MslIsSpaceB(ctypeBase,c=read(context,0,0)))chars++;
 if(c!='%'){read(context,c,1);if(!secure)goto done;failed=1;}else chars++;
 break;
 case 's':
-if(!failed){c=read(context,0,0);while(MslIsSpace(c)){chars++;c=read(context,0,0);}read(context,c,1);}
+if(!failed){c=read(context,0,0);while(MslIsSpaceB(ctypeBase,c)){chars++;c=read(context,0,0);}read(context,c,1);}
 case '[':
 if(destination){
 if(secure){enough=1;capacity=*(u32*)__va_arg(args,1)-1;}
