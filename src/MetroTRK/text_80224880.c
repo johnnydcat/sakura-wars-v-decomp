@@ -1019,8 +1019,6 @@ static inline void TRKCopyVector(u32 offset) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-#pragma push
-#pragma opt_lifetimes off
 void fn_8022540C(void) {
     extern u8 gTRKCPUState[1072];
     extern s32 lbl_805700A8;
@@ -1040,7 +1038,6 @@ void fn_8022540C(void) {
         table++;
     } while (i <= 0xE);
 }
-#pragma pop
 
 #pragma push
 #pragma auto_inline off
