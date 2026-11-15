@@ -8198,6 +8198,8 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
 }
+
+#pragma peephole reset
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
@@ -9509,11 +9511,11 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   const u32 *desc = (const u32 *) (&lbl_803DB600[arg1]);
   u8 *plane1;
   u8 *plane2;
-  bits = desc[1];
   count = desc[2];
+  bits = desc[1];
   M2C_FIELD(arg0, void **, 0xC) = arg2;
   M2C_FIELD(arg0, u32 *, 8) |= 0x8000;
-  M2C_FIELD(arg0, u8 *, 0x14) = bits;
+  M2C_FIELD(arg0, u8 *, 0x14) = desc[1];
   M2C_FIELD(arg0, u16 *, 0x16) = count;
   M2C_FIELD(arg0, void **, 0x10) = arg2 + (desc[3] >> 1);
   if (bits == 32)
