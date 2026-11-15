@@ -18407,6 +18407,9 @@ extern "C" void fn_800C7790(s32, s32, s32);
 extern "C" M2C_UNK fn_8036C3AC();
 extern "C" M2C_UNK fn_80373900();
 extern "C" s32 fn_800C6EC8(void *arg0);
+static inline s32 FindObj_800C6EC8(void *arg0, void *group, u32 i) {
+    return fn_800C7494(arg0, ScnElem18(group, i));
+}
 #pragma cplusplus on
 extern "C" s32 fn_800C6EC8(void *arg0) {
     extern s32 lbl_8056FE9C, lbl_8056FEA0;
