@@ -4320,7 +4320,7 @@ typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
@@ -12874,14 +12874,13 @@ void fn_800BBD30(s32 arg0) {
         i--;
         n--;
         array = ((ElemBBD30*)state->entries);
-        state->row = i;
-        elem = &array[i];
         { struct {s32 v;} width;
         s32 height;
         width.v=state->totalWidth;
+        state->row = i;
+        elem = &array[i];
         height=state->totalHeight;
-        width.v -= elem->unk12;
-        state->totalWidth = width.v;
+        state->totalWidth = width.v - elem->unk12;
         state->totalHeight = height-elem->unk14; }
         first = array[0].unk0;
         fn_8037EDD0((s32) array, (s32) (array + 1), n * 0x18);
