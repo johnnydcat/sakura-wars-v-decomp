@@ -8,9 +8,8 @@ typedef struct { f32 x, y, z, u, v; s32 color; } Vert;
 static inline void SetQuadVertices(Vert *v, const f32 *r, f32 u, f32 t, f32 width, f32 height, u32 alpha) {
 f32 x1,y1,y0,x0=r[0],t1;
 u32 color=(alpha<<24)|0xffffff;
-v[0].x=x0;y0=r[1];v[0].y=y0;v[0].z=0.0f;y1=r[3];x1=r[2];
+v[0].x=x0;y0=r[1];v[0].y=y0;y1=r[3];t1=t+height;v[0].z=0.0f;x1=r[2];
 v[0].u=u;v[0].v=t;v[0].color=color;
-t1=t+height;
 v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=u;v[1].v=t1;v[1].color=color;
 v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=u+width;v[2].v=t;v[2].color=color;
 v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=u+width;v[3].v=t1;v[3].color=color;
@@ -250,8 +249,8 @@ void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
     void fn_801D2CA8(void *, s32, f32, f32, f32);
     void fn_80362998(s32, s32);
     extern s32 lbl_805709A0;
-    void *p;
     s32 mgr;
+    void *p;
 
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
         p = fn_80095D1C(0x11C);
@@ -466,8 +465,8 @@ s32 fn_801D3280(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  void fn_800943B0(void *,s32,s32 *);
  s32 i;
- u8 *table;
  s32 message;
+ u8 *table;
  u8 *entry;
  u8 *p;
  s32 id;
@@ -475,8 +474,8 @@ s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  fn_801D30B4(arg0,arg2,-1);
  if(M2C_FIELD(arg1,u32 *,0)!=0x41504943) return 0;
  i=0;
- table=(u8 *)arg1+BSWAP32(M2C_FIELD(arg1,u32 *,8));
  message=0x100D0000;
+ table=(u8 *)arg1+BSWAP32(M2C_FIELD(arg1,u32 *,8));
  p=table+M2C_FIELD(table,u32 *,0);
  while(i<M2C_FIELD(table,s32 *,4)) {
  entry=table+i;
