@@ -859,7 +859,6 @@ void fn_80093DC0(void *arg0, s32 arg1) {
 }
 
 #pragma opt_common_subs off
-#pragma scheduling off
 void fn_80093E54(s32 self) {
 s32 fn_80094D18(void*);
 void *fn_800952A0(s32);
