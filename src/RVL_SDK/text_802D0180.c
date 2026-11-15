@@ -2058,7 +2058,6 @@ fn_802E1240(fn_802D0620);
 }
 }
 
-#pragma opt_propagation reset
 void fn_802D0B60(void) {
 void WUD_DEBUGPrint(s32,...);void fn_802D09A0(s32);
 void BTM_VendorSpecificCommand(u16,u8,void *,void (*)(void));
