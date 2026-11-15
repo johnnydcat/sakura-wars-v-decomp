@@ -4570,8 +4570,6 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     fn_802371E0();
     fn_802371E8();
 }
-#pragma scheduling off
-#pragma peephole off
 #pragma pop
 #pragma pop
 
