@@ -6556,7 +6556,6 @@ s32 fn_80250168(void *arg0, void *arg1) {
     void *a1,*a0;
     struct {s32 value;} p23,p22,p21,p20;
     s32 r19,r18,abuf,vbuf;
-    s32 *g;
     s32 bufA[2];
     s32 bufB[16];
     CriConfig80 s;
@@ -6564,6 +6563,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     s32 width,height;
     s32 mode;
     void *handle;
+    s32 *g;
     a0 = arg0;
     a1 = arg1;
     g = lbl_8046E678;
@@ -7345,7 +7345,6 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 #pragma pop
 
 #pragma push
-#pragma global_optimizer off
 #pragma cplusplus off
 void fn_80251C54(void *arg0);
 #pragma cplusplus reset
