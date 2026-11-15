@@ -4238,10 +4238,10 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     volatile W8023ED88 t;
-    W8023ED88 *p;
+    volatile W8023ED88 *p;
 
-    p = (W8023ED88 *)lbl_804552B8;
-    t = *(volatile W8023ED88 *)p;
+    p = (volatile W8023ED88 *)lbl_804552B8;
+    t = *p;
     *p = t;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
@@ -4623,12 +4623,13 @@ u32 OSGetTick(void);
 void fn_803087A0(void);
 s32 fn_80308C10(void *);
 void *arg0=object;
-u32 wrap, elapsed, now, start;
+u32 wrap, elapsed, now;
+u32 start;
+u8 *p=lbl_804552B8;
 u8 *msg;
 u8 *sub;
 s32 result;
 void (*cb)(s32,u8*,void*);
-u8 *p=lbl_804552B8;
 if (!arg0) {
 msg=lbl_803CD380+0x118;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -4946,7 +4947,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -6407,7 +6408,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 pos, avail, n;
+ s32 remaining, n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6433,10 +6434,9 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- avail=M2C_FIELD(arg0,s32*,0xC);
- pos=M2C_FIELD(arg0,s32*,0x10);
- M2C_FIELD(arg0,s32*,0x10)=pos+arg2;
- M2C_FIELD(arg0,s32*,0xC)=avail-M2C_FIELD(arg3,s32*,4);
+ remaining=M2C_FIELD(arg0,s32*,0xC);
+ M2C_FIELD(arg0,s32*,0x10)+=arg2;
+ M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -8767,6 +8767,7 @@ void fn_80245CF0(void);
 #pragma cplusplus off
 void fn_80245CF0(void);
 #pragma cplusplus reset
+#pragma global_optimizer on
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
@@ -10651,7 +10652,7 @@ void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *)(base + 4);
+        settings = (s32 *)((u8 *) base + 0x10);
         if (arg0 == 0) {
             settings[5] = 0x10;
             base[4] = 1;
@@ -15273,8 +15274,8 @@ extern const char lbl_803CD608[920];
 u8 *entry;
 s32 prev;
 s32 id;
-s32 count;
 s32 next;
+s32 count;
 signed char state;
 u32 len,i;
 if(!arg0) { fn_8023FBE8(lbl_803CD608+0xB1); return -1; }
