@@ -17619,7 +17619,6 @@ void fn_801424EC(void *arg0) {
 }
 
 #pragma cplusplus on
-static inline u32 SwapU32_80142588(u32 v) { return __rlwimi(__rlwimi(__rlwimi(v<<24,v,8,8,15),v,24,16,23),v,8,24,31); }
 extern "C" s32 fn_80142588(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 extern char lbl_803BF788[];
 extern s32 lbl_8056FF9C;
