@@ -1275,6 +1275,16 @@ static inline void I2CWait(s32 arg0) {
     }
 }
 
+static inline void I2CWait2(void) {
+    u64 __OSGetSystemTime(void);
+    u64 __div2i(u64, u64);
+    s64 start;
+
+    start = __OSGetSystemTime();
+    while ((s64) __div2i((__OSGetSystemTime() - start) * 8, 0x1E6) < 2) {
+    }
+}
+
 #pragma global_optimizer off
 s32 fn_802BCC10(u8 data) {
     extern u32 lbl_8056F618;
