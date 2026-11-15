@@ -247,15 +247,6 @@ void fn_80209388(void *arg0) {
     }
 }
 
-static inline BOOL SameSelection80209AF4(void *self, void *manager, s32 q) {
-    if (VariantInt((Variant *)((u8 *)self + 20)) != (M2C_FIELD(manager, void **, 0xb0) ? M2C_FIELD(M2C_FIELD(manager, void **, 0xb0), u16 *, 8) : 0)) return FALSE;
-    if (VariantInt((Variant *)((u8 *)self + 40)) != (M2C_FIELD(manager, void **, 0xb0) ? M2C_FIELD(M2C_FIELD(manager, void **, 0xb0), u16 *, 10) : 0)) return FALSE;
-    if (VariantInt((Variant *)((u8 *)self + 60)) != (M2C_FIELD(manager, void **, 0xb0) ? M2C_FIELD(M2C_FIELD(manager, void **, 0xb0), u16 *, 12) : 0)) return FALSE;
-    if (VariantInt((Variant *)((u8 *)self + 80)) != (M2C_FIELD(manager, void **, 0xb0) ? M2C_FIELD(M2C_FIELD(manager, void **, 0xb0), u16 *, 14) : 0)) return FALSE;
-    if (VariantInt((Variant *)((u8 *)self + 100)) != M2C_FIELD(q, s32 *, 0xf0)) return FALSE;
-    return TRUE;
-}
-
 void fn_80209AF4(void *arg0)
 {
   s32 fn_80095D1C(s32);
