@@ -23,6 +23,22 @@ typedef struct {
     s32 type;
 } Variant;
 
+typedef struct {
+    u8 pad0[0x10];
+    s32 argc;
+    Variant args[8];
+    u8 pad1[0x29C - 0xB4];
+    Inner_80178FB4 inner;
+    u8 pad2[0x2BC - 0x2A4];
+    u16 flags2BC;
+    u8 pad3[0x2D4 - 0x2BE];
+    u32 flags;
+    f32 timer;
+    s32 saved2DC;
+    s32 saved2E0;
+    s32 saved2E4;
+} Cmd_80179C40;
+
 extern const f32 lbl_80573290;
 static inline f32 VariantGetFloat_80179C40(Variant *v){
     if(v->type==0) return (f32)v->value.i;
