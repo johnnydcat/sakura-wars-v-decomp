@@ -811,6 +811,10 @@ extern const f32 lbl_805710D8;
 static inline f32 RandAroundP_8002DC58(const f32 *base, f32 half, f32 range) {
     return *base - half * lbl_805710D8 + fn_8039E128(range);
 }
+extern const f32 lbl_8057124C;
+static inline f32 RandAroundP_8003D2D0(const f32 *base, f32 half, f32 range) {
+    return *base - half * lbl_8057124C + fn_8039E128(range);
+}
 extern const f32 lbl_805710E0, lbl_805710F8;
 static inline void RandDir_8002DC58(f32 *dir) {
     f32 x = fn_8039E128(lbl_805710F8) - lbl_805710E0;
