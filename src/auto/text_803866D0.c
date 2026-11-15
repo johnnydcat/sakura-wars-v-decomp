@@ -9505,7 +9505,6 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   u32 size;
   u32 offset;
   u32 flushSize;
-  u32 half;
   unsigned int count;
   u8 bits;
   const u32 *desc = (const u32 *) (&lbl_803DB600[arg1]);
@@ -9517,8 +9516,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   M2C_FIELD(arg0, u32 *, 8) |= 0x8000;
   M2C_FIELD(arg0, u8 *, 0x14) = bits;
   M2C_FIELD(arg0, u16 *, 0x16) = count;
-  half = desc[3] >> 1;
-  M2C_FIELD(arg0, void **, 0x10) = arg2 + half;
+  M2C_FIELD(arg0, void **, 0x10) = arg2 + (desc[3] >> 1);
   if (bits == 32)
   {
     plane1 = first;
@@ -10909,6 +10907,7 @@ void fn_8039BB6C(s32 arg0) {
 }
 
 #pragma opt_lifetimes off
+#pragma opt_propagation off
 Ret8039BBA8 fn_8039BBA8(void *arg0) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     f32 fn_8039DF20(f32);
