@@ -19211,6 +19211,7 @@ void *fn_801A8EBC(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
+    void *self = arg0;
     s32 type;
     u32 group;
     struct {s32 value;} enabled;
@@ -19220,55 +19221,53 @@ void *fn_801A8EBC(void *arg0) {
     void *found;
     void *tbl;
     u32 rate;
+    void **list;
+    struct {u32 value;} n;
+    u32 i;
+    void *e;
 
     player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-    type = M2C_FIELD(arg0, s32 *, 0x94);
+    type = M2C_FIELD(self, s32 *, 0x94);
     enabled.value = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
-    group = M2C_FIELD(arg0, u32 *, 0x454);
-    if (player == arg0) return NULL;
+    group = M2C_FIELD(self, u32 *, 0x454);
+    if (player == self) return NULL;
     if (fn_801A9228(8) != 0) return NULL;
-    st = fn_8019F8C0((char *)arg0 + 0x34);
+    st = fn_8019F8C0((char *)self + 0x34);
     if (enabled.value == 0) return NULL;
     if (st == 5 && type == 4) return NULL;
     if (type == 7) return NULL;
-    if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94)) && type != 0x69) return NULL;
-    if (M2C_FIELD(arg0, u32 *, 0xA4) & 0x01000000) return NULL;
+    if (!isUnset(M2C_FIELD(self, s32 *, 0x94)) && type != 0x69) return NULL;
+    if (M2C_FIELD(self, u32 *, 0xA4) & 0x01000000) return NULL;
     if (!(M2C_FIELD(player, u32 *, 0xA4) & 0x04000000)) return NULL;
     if (group != M2C_FIELD(player, u32 *, 0x454)) return NULL;
-    flags = M2C_FIELD(arg0, u32 *, 0xAC);
+    flags = M2C_FIELD(self, u32 *, 0xAC);
     if (flags & 4) return NULL;
     if (flags & 8) return NULL;
     if (flags & 0x800) return NULL;
     if (flags & 0x1000) return NULL;
-    if (Actor_CanPair(arg0, player) == 0) return NULL;
+    if (Actor_CanPair(self, player) == 0) return NULL;
     found = NULL;
-    {
-        void **list;
-        struct {u32 value;} n;
-        u32 i;
-        void *e;
-        n.value = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
-        list = (void **)((char *)lbl_8056FFBC + 0x228);
-        if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
-            for (i = 0; i < n.value; list++, i++) {
-                e = *list;
-                if ((M2C_FIELD(e, u32 *, 0xA4) & 0x01000000) && isUnset(M2C_FIELD(e, s32 *, 0x94))
-                    && group == M2C_FIELD(e, u32 *, 0x454)) {
-                    flags = M2C_FIELD(e, u32 *, 0xAC);
-                    if (!(flags & 4) && !(flags & 8) && !(flags & 0x800) && !(flags & 0x1000)) {
-                        found = e;
-                        break;
-                    }
-                }
-            }
-        } else {
-            for (i = 0; i < n.value; list++, i++) {
-                e = *list;
-                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
-                    && group == M2C_FIELD(e, u32 *, 0x454)) {
+    n.value = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
+    list = (void **)((char *)lbl_8056FFBC + 0x228);
+    if (isUnset(M2C_FIELD(self, s32 *, 0x94))) {
+        for (i = 0; i < n.value; list++, i++) {
+            e = *list;
+            if ((M2C_FIELD(e, u32 *, 0xA4) & 0x01000000) && isUnset(M2C_FIELD(e, s32 *, 0x94))
+                && group == M2C_FIELD(e, u32 *, 0x454)) {
+                flags = M2C_FIELD(e, u32 *, 0xAC);
+                if (!(flags & 4) && !(flags & 8) && !(flags & 0x800) && !(flags & 0x1000)) {
                     found = e;
                     break;
                 }
+            }
+        }
+    } else {
+        for (i = 0; i < n.value; list++, i++) {
+            e = *list;
+            if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                && group == M2C_FIELD(e, u32 *, 0x454)) {
+                found = e;
+                break;
             }
         }
     }
@@ -25974,6 +25973,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
             fn_800B3EF0((s32 *) (elem.value + 0x14), M2C_FIELD(elem.value, f32 *, 4), M2C_FIELD(elem.value, f32 *, 8), M2C_FIELD(elem.value, f32 *, 0xC));
             fn_801C8D28(item);
             M2C_FIELD(elem.value, void **, 0x48) = (void *) ((u8 *) item + 0x278);
+            n++;
             M2C_FIELD(elem.value, f32 *, 0x24) = M2C_FIELD(elem.value, f32 *, 4);
             M2C_FIELD(elem.value, f32 *, 0x28) = M2C_FIELD(elem.value, f32 *, 8);
             M2C_FIELD(elem.value, f32 *, 0x2C) = M2C_FIELD(elem.value, f32 *, 0xC);
@@ -25984,7 +25984,6 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
             M2C_FIELD(elem.value, s32 *, 0x40) = M2C_FIELD(elem.value, s32 *, 0x20);
             M2C_FIELD(elem.value, s32 *, 0x50) = 0;
             elem.value += 0x54;
-            n++;
         }
     }
     fn_801C8D28(arg0);
@@ -26035,14 +26034,17 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
     }
     {
         u8 *w = (u8 *) M2C_FIELD(arg0, void **, 0x8C);
-        u8 **arr = (u8 **) (w + 0xCE8);
-        u32 cnt = M2C_FIELD(w, u32 *, 0xCE4);
-        u32 b, a;
+        u8 *rhs, *lhs;
+        u32 cnt;
+        u8 **arr;
+        u32 a, b;
+        arr = (u8 **) (w + 0xCE8);
+        cnt = M2C_FIELD(w, u32 *, 0xCE4);
         for (a = 0; a < cnt; a++) {
             for (b = a + 1; b < cnt; b++) {
-                u8 *rhs=arr[b];
-                u8 *lhs=arr[a];
                 s32 d;
+                rhs=arr[b];
+                lhs=arr[a];
                 d = M2C_FIELD(rhs, s32 *, 0x38) - M2C_FIELD(lhs, s32 *, 0x38);
                 { s32 sign=d; d=(u16)d | 0xFFFF0000; if(sign>=0)d=(u16)sign; }
                 if (d < 0x12) {
@@ -26050,12 +26052,12 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
                 }
             }
         }
-        for (a = 0; a < cnt; a++) {
-            for (b = cnt - 1; b > a; b--) {
-                u8 *curr=arr[b]; u8 *prev=arr[b-1];
+        for (b = 0; b < cnt; b++) {
+            for (a = cnt - 1; a > b; a--) {
+                u8 *curr=arr[a]; u8 *prev=arr[a-1];
                 if (M2C_FIELD(prev, s32 *, 0x38) > M2C_FIELD(curr, s32 *, 0x38)) {
-                    arr[b - 1] = curr;
-                    arr[b] = prev;
+                    arr[a - 1] = curr;
+                    arr[a] = prev;
                 }
             }
         }
@@ -37416,6 +37418,12 @@ static inline void *MakeNode_801D0FF0(void *mem, void *owner) {
         kind = 5;
     }
     return fn_800CC838(mem, (s32)owner, kind);
+}
+static inline s32 NodeKind_801D0FF0(void *owner) {
+    if (M2C_FIELD(owner, u32 *, 4) & 0x800) {
+        return 5;
+    }
+    return 4;
 }
 #pragma pop
 #pragma dont_inline off
