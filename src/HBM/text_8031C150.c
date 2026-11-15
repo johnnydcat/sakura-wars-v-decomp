@@ -1861,11 +1861,10 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
   }
   fn_8031A6B0(M2C_FIELD(arg0,u8**,0x2BC));
   fn_8031D5F0((M2C_UNK)arg0,0);
-     zero=0;
-   q=30.0f/M2C_FIELD(M2C_FIELD(*(void**)lbl_804E7368,void**,4),f32*,0x30);
+     q=30.0f/M2C_FIELD(M2C_FIELD(*(void**)lbl_804E7368,void**,4),f32*,0x30);
    M2C_FIELD(arg0,u8*,0x460)=1;
-   M2C_FIELD(arg0,s32*,0x454)=zero;
-   M2C_FIELD(arg0,s32*,0x45C)=zero;
+   M2C_FIELD(arg0,s32*,0x454)=0;
+   M2C_FIELD(arg0,s32*,0x45C)=0;
    M2C_FIELD(arg0,s32*,0x458)=(s32)q;
  }
 }
