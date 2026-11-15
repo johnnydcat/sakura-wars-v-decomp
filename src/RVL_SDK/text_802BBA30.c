@@ -745,8 +745,7 @@ u16 py,ph; s16 yo;
 
 static inline void VIAdjustPositionBC100(u16 active) {
  extern s16 lbl_8057026C,lbl_8057026E;
- s32 top,top2;
- s32 x,maxX,y,parity,divisor,bottom2,bottom,limit,adjustedY,fieldMode;
+ s32 limit,bottom,divisor,parity,y,maxX,x,adjustedY,fieldMode,top;
  u16 py,ph; s16 yo;
  x=M2C_FIELD(lbl_804A66D8,s16*,0)+lbl_8057026C;
  maxX=720-M2C_FIELD(lbl_804A66D8,u16*,4);
@@ -760,15 +759,16 @@ static inline void VIAdjustPositionBC100(u16 active) {
  adjustedY=y>parity?y:parity;
  py=M2C_FIELD(lbl_804A66D8,u16*,2);ph=M2C_FIELD(lbl_804A66D8,u16*,6);
  limit=(s16)active*2-parity;
- y=yo+(s16)py;
- top=y-parity;
- bottom=(s16)ph+y-limit;
- top2=M2C_FIELD(lbl_804A66D8,s16*,2)+yo-parity;
- bottom2=M2C_FIELD(lbl_804A66D8,s16*,6)+y-limit;
+ bottom=(s16)py+(s16)ph;
+ bottom+=yo;
+ bottom-=limit;
+ top=(s16)py+yo;
+ top-=parity;
+
  M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
  M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(bottom);
- M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top2)/divisor;
- M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(bottom2)/divisor;
+ M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top)/divisor;
+ M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(bottom)/divisor;
 
 }
 
