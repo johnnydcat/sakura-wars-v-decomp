@@ -6668,6 +6668,8 @@ M2C_FIELD(arg2,f32*,0x30)=var_f5*(c*dy+d*dx);
 }
 #pragma pop
 
+#pragma push
+#pragma opt_lifetimes on
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757D0;
     extern f32 lbl_805757D8;
@@ -6698,6 +6700,7 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     e = a[4] - p[4];
     p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
+#pragma pop
 
 #pragma push
 #pragma opt_lifetimes on
@@ -7490,11 +7493,13 @@ s32 fn_8037FF10(s32 arg0) {
  M2C_FIELD((u8*)arg0+i*4,s32*,0x3090)=fn_80340080(i,(u8*)arg0+i*0xB00+0x490,16,(u8*)arg0+i*4+0x30A0);
  }
  switch(M2C_FIELD(arg0,s32*,0x30B0)){
- case 2:fn_80341680();fn_8033D650(0,-128);break;
+ case 0:break;
  case 1:fn_80341670();fn_8033D650(0,-128);break;
+ case 2:fn_80341680();fn_8033D650(0,-128);break;
  }
  switch(M2C_FIELD(arg0,s8*,0x4ED)){
  case -7:break;
+ default:break;
  case 0:
  SnapshotPadSample((u8*)arg0+0x68,(u8*)arg0+0x490);
  M2C_FIELD(arg0,s32*,0x120)=fn_8037FB84((u8*)arg0+0x490,M2C_FIELD(arg0,s32*,0x3090),&x,&y);
@@ -7507,6 +7512,7 @@ s32 fn_8037FF10(s32 arg0) {
  for(i=1;i<M2C_FIELD(arg0,s32*,0x478);i++){
  switch(M2C_FIELD((u8*)arg0+i*0xB00,s8*,0x4ED)){
  case -7:break;
+ default:break;
  case 0:fn_802C2CF0(i);
  case -1:
  dst=(u8*)arg0+i*0x118;src=(u8*)arg0+i*0xB00;
@@ -9510,13 +9516,12 @@ s32 fn_80383D94(s32 arg0) {
     u8 *dst;
     s32 i;
     u32 size;
-    u32 cap;
+    u32 cap = hdr->unk4;
 
     size = (u32) (count * 0x30);
-    cap = hdr->unk4;
     hdr->unk8 = count;
     size = (size >> 4) + 2;
-    if (cap > size) {
+    if (size < cap) {
         hdr->unk30 = count;
         hdr->unk38 = 2;
         hdr->unk3C = 0;
