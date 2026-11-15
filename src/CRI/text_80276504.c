@@ -10554,16 +10554,13 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma opt_propagation off
 #pragma global_optimizer off
 #pragma optimization_level 3
-#pragma scheduling 604
+#pragma scheduling 7400
 #pragma opt_lifetimes off
 #pragma optimization_level 4
 #pragma global_optimizer on
 #pragma opt_propagation on
 #pragma opt_lifetimes on
 #pragma opt_propagation off
-static inline void CriCopyWordE92C(s32 *dst, s32 *src) {
-    *dst = *src;
-}
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus off
@@ -10575,6 +10572,7 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
+s32 *vp;
 
     M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
     M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
@@ -10742,7 +10740,8 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x274) = 0;
     M2C_FIELD(arg1, s32 *, 0x278) = 0;
     M2C_FIELD(arg1, s32 *, 0x27C) = 0;
-    M2C_FIELD(arg1, s32 *, 0x2AC) = 0;
+    vp = (s32 *)arg1;
+    vp[0xAB] = 0;
     M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
     M2C_FIELD(arg1, s32 *, 0x2EC) = 0;
@@ -10767,7 +10766,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    M2C_FIELD(arg1, s32 *, 0x2D8) = (s32) M2C_FIELD(arg1, s32 *, 0x2AC);
+    M2C_FIELD(arg1, s32 *, 0x2D8) = M2C_FIELD(arg1, s32 *, 0x2AC);
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;
