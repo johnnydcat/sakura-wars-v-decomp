@@ -10628,9 +10628,6 @@ void fn_8024935C(void) {
 }
 #pragma global_optimizer reset
 
-volatile s32 lbl_80462198[1];
-s32 lbl_8046219C[0x2009];
-
 static inline volatile s32 *CriSettings802494A4(void) {
     extern volatile s32 lbl_80462198[];
     return (volatile s32 *) lbl_80462198 + 4;
