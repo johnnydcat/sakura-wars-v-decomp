@@ -174,7 +174,7 @@ static inline f32 HBMIntToFloat(s32 value, const f64 *bias) {
 }
 static inline f32 HBMScale201F0(f32 value,f32 scale) { return value*scale; }
 static inline void HBMVolume22680(void *self,const f32 *pool) {
- s32 i; u8 *p=(u8*)self;
+ u8 *p=(u8*)self; s32 i;
  for(i=0;i<4;i++,p+=4) {
   fn_80319D70(M2C_FIELD(p,void**,0x2AC),(f32)M2C_FIELD(self,s32*,0x84)/10.0f);
   fn_80319D80(M2C_FIELD(p,void**,0x2AC),1);
@@ -2739,14 +2739,14 @@ void fn_8031F890(void *arg0, void *arg1) {
 #pragma cplusplus reset
             }
         }
-        entry2 += 0x10;
         hi += 0x10000;
-        entry += 0x10;
-        obj += 4;
-        anim += 0x18;
-        alarmA += 0x30;
         alarmB += 0x30;
         names += 0x10;
+        entry += 0x10;
+        obj += 4;
+        entry2 += 0x10;
+        anim += 0x18;
+        alarmA += 0x30;
     } while (++i < 4);
     if (M2C_FIELD(arg0, s32 *, 0x7C) > 0x64) {
         M2C_FIELD(arg0, s32 *, 0x7C) = 0;
@@ -2933,13 +2933,12 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
     void fn_80317BF0(void *);
     void fn_8031A0F0(void *);
     s32 idx;
-    const f32 *pool;
+    const f32 *const pool = lbl_803D80A8;
     void *obj;
     BOOL played;
     s32 k, k1, k2, k3, k4, st, st1, mode, state;
     BOOL en;
 
-    pool = lbl_803D80A8;
     idx = fn_80323B50((void *)a0, (void *)a1);
     played = 0;
     state = M2C_FIELD(a0, s32 *, 0x14);
@@ -3110,9 +3109,8 @@ if(e){
 k=M2C_FIELD(arg0,s32*,0x448);
 fn_80317BF0((void*)k);
 M2C_FIELD(k,s32*,0x14)=1;
-{ s32 idle=0, pending=12;
-M2C_FIELD(arg0,s32*,0x74)=pending;
-M2C_FIELD(arg0,s32*,0x6C)=idle; }
+M2C_FIELD(arg0,s32*,0x74)=0xC;
+M2C_FIELD(arg0,s32*,0x6C)=0;
 }else{
 M2C_FIELD(arg0,s32*,0x6C)=0xC;
 }
