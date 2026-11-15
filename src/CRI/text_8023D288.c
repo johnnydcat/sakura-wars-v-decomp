@@ -1255,6 +1255,18 @@ static inline void HookReportInvokeFn(void *report, void *message) {
     void (*fn)(s32, void *) = M2C_FIELD(report, void (**)(s32, void *), 0);
     fn(M2C_FIELD(report, s32 *, 4), message);
 }
+static inline void HookReport3(HookState *state, const u8 *message) {
+    void fn_80249920(s32, M2C_UNK, s32, s32);
+
+    if (message == NULL) {
+        state->report.fn(HookCallback_GetArg((HookCallback *)&state->report), NULL);
+    } else {
+        fn_80249920((s32) state->message, 0x100, (s32) message, 0xFF);
+        if (state->report.fn != NULL) {
+            state->report.fn(HookCallback_GetArg((HookCallback *)&state->report), state->message);
+        }
+    }
+}
 static inline void HookReport2(HookState *state, const u8 *message) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
 
@@ -10659,27 +10671,29 @@ void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *const volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
+    register s32 *settings;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
+        settings = (s32 *)(base + 4);
         if (arg0 == 0) {
-            M2C_FIELD((s32 *)((u8 *)base + 0x10), s32 *, 0x14) = 0x10;
+            settings[5] = 0x10;
             base[4] = 1;
-            M2C_FIELD((s32 *)((u8 *)base + 0x10), s32 *, 0x4) = 8;
-            M2C_FIELD((s32 *)((u8 *)base + 0x10), s32 *, 0xC) = 0xC;
-            M2C_FIELD((s32 *)((u8 *)base + 0x10), s32 *, 0x10) = 0xE;
-            M2C_FIELD((s32 *)((u8 *)base + 0x10), s32 *, 0x18) = 0x18;
+            settings[1] = 8;
+            settings[3] = 0xC;
+            settings[4] = 0xE;
+            settings[6] = 0x18;
         } else {
             s32 *src = (s32 *)arg0;
-            M2C_FIELD((s32 *)((u8 *)base + 0x10), s32 *, 0x14) = src[4];
+            settings[5] = src[4];
             base[4] = src[0];
-            M2C_FIELD((s32 *)((u8 *)base + 0x10), s32 *, 0x4) = src[1];
-            M2C_FIELD((s32 *)((u8 *)base + 0x10), s32 *, 0xC) = src[2];
-            M2C_FIELD((s32 *)((u8 *)base + 0x10), s32 *, 0x10) = src[3];
-            M2C_FIELD((s32 *)((u8 *)base + 0x10), s32 *, 0x18) = src[5];
+            settings[1] = src[1];
+            settings[3] = src[2];
+            settings[4] = src[3];
+            settings[6] = src[5];
         }
         fn_8024935C();
         base[0x9E0 / 4] = 1;
