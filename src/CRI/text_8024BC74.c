@@ -7426,9 +7426,8 @@ static inline u8 *Unk80251D28_SubOf(u8 *g) {
     return g + 0x10;
 }
 
-#pragma optimization_level 2
 #pragma opt_propagation off
-#pragma opt_common_subs off
+#pragma optimization_level 2
 #pragma cplusplus off
 void fn_80251D28(void);
 #pragma cplusplus reset
