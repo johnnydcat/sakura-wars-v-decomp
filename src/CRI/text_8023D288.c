@@ -8572,7 +8572,7 @@ if (state->depth == 0) state->state = 1;
 ++state->depth;
 }
 state->report.fn = arg0;
-state->report.arg = (unsigned short)arg1;
+state->report.arg = arg1;
 if (state->callbacks[1].fn != NULL) {
 --state->depth;
 if (state->depth == 0) {
@@ -8806,7 +8806,7 @@ void fn_80245DA8(void);
 #pragma cplusplus reset
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state;
+ register HookState *state;
  struct { s32 *p; } counts;
  state=&lbl_80460E38;
  state->unk0--;
