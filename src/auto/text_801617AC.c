@@ -15,9 +15,8 @@ static inline s32 SwapTag(s32 tag) {
     return __lwbrx(&v, 0);
 }
 
-static inline void SetTag(TagEntry *e, s32 tag) {
-    s32 v = tag;
-    e->tag = __lwbrx(&v, 0);
+static inline s32 SwapTag2(s32 tag) {
+    return __lwbrx(&tag, 0);
 }
 
 
@@ -55,20 +54,23 @@ group[0].tag=SwapTag(0x534C4847);
 }
 
 void fn_801617AC(void) {
-lbl_80402F08_t[0].tag=SwapTag(0x534C4842);
-lbl_80402F08_t[1].tag=SwapTag(0x534C4843);
-lbl_80402F08_t[2].tag=SwapTag(0x534C4844);
-lbl_80402F08_t[3].tag=SwapTag(0x534C4845);
-lbl_80402F08_t[4].tag=SwapTag(0x534C4846);
-lbl_80402F08_t[5].tag=SwapTag(0x534C4852);
-lbl_80402F08_t[6].tag=SwapTag(0x534C4855);
-lbl_80402F08_t[7].tag=SwapTag(0x534C484f);
-lbl_80402F08_t[8].tag=SwapTag(0x534C4850);
-lbl_80403020[0].tag=SwapTag(0x534C4848);
-lbl_80403020[1].tag=SwapTag(0x534C4849);
-lbl_80403020[2].tag=SwapTag(0x534C484a);
-lbl_80403020[3].tag=SwapTag(0x534C484b);
-lbl_80403020[4].tag=SwapTag(0x534C484c);
+TagEntry *base = lbl_80402F08_t;
+TagEntry *base2;
+base[0].tag=SwapTag(0x534C4842);
+base[1].tag=SwapTag(0x534C4843);
+base[2].tag=SwapTag(0x534C4844);
+base[3].tag=SwapTag(0x534C4845);
+base[4].tag=SwapTag(0x534C4846);
+base[5].tag=SwapTag(0x534C4852);
+base[6].tag=SwapTag(0x534C4855);
+base[7].tag=SwapTag(0x534C484f);
+base[8].tag=SwapTag(0x534C4850);
+base2 = lbl_80403020;
+base2[0].tag=SwapTag(0x534C4848);
+base2[1].tag=SwapTag(0x534C4849);
+base2[2].tag=SwapTag(0x534C484a);
+base2[3].tag=SwapTag(0x534C484b);
+base2[4].tag=SwapTag(0x534C484c);
 lbl_804030C8[0].tag=SwapTag(0x534C484d);
 lbl_804030C8[1].tag=SwapTag(0x534C484e);
 lbl_804030C8[2].tag=SwapTag(0x534C4855);
