@@ -659,8 +659,7 @@ static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
-#pragma push
-#pragma scheduling 7400
+#pragma global_optimizer on
 void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 fn_803427D0(s32,s32);
 extern u8 lbl_80423E68[];
@@ -692,7 +691,7 @@ PushBack80326((s32)((u8*)arg0+0xC),insert);
 }
 return arg0;
 }
-#pragma pop
+#pragma global_optimizer off
 #pragma opt_lifetimes reset
 #pragma cplusplus off
 #pragma cplusplus off
