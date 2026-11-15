@@ -9613,7 +9613,6 @@ void fn_80383FCC(void *arg0) {
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-static inline u16 SwapHalf_83FE0(u16 v) { return __lhbrx(&v, 0); }
 extern "C" s32 fn_80383FE0(void *arg0, TagSub *arg1, s32 arg2) {
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
