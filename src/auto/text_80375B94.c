@@ -6069,7 +6069,7 @@ void fn_8037D88C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_80379DBC(void *, ...);
     extern u8 lbl_803DA3E8[];
-    struct Blk { u32 magic; u32 tag; struct Blk *prev; struct Blk *next; };
+    struct BlkHdr { u32 used : 1; u32 id : 31; };
     u8 *heap;
     u8 *block;
     u8 *node;
@@ -6092,11 +6092,11 @@ void fn_8037D88C(s32 arg0, s32 arg1) {
         M2C_FIELD(node, u32 *, 0x28)--;
         return;
     }
-    block = (u8 *)((struct Blk *)node)->next;
-    ((struct Blk *)node)->magic = magic & 0x7FFFFFFF;
-    if (((struct Blk *)node)->next != NULL) {
-        ((struct Blk *)block)->prev = ((struct Blk *)node)->prev;
-    }
+    block = M2C_FIELD(node, u8 **, 0xC);
+    ((struct BlkHdr *)node)->used = 0;
+    if (M2C_FIELD(node, u8 **, 0xC) == NULL) goto unlinked;
+    M2C_FIELD(block, u8 **, 0x8) = M2C_FIELD(node, u8 **, 0x8);
+unlinked:
     block = M2C_FIELD(node, u8 **, 0x8);
     if (block != NULL) {
         M2C_FIELD(block, u8 **, 0xC) = M2C_FIELD(node, u8 **, 0xC);
@@ -9397,6 +9397,7 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
 #pragma opt_propagation on
 #pragma opt_common_subs on
 #pragma opt_strength_reduction on
+#pragma scheduling 7400
 M2C_UNK fn_80383BFC(s32 arg0_,s32 arg1,s32 arg2_) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B58[],lbl_8056B760[];
