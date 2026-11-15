@@ -4607,8 +4607,9 @@ M2C_FIELD(arg0,u8*,2)=2;sub=base+12;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 static inline void SetWord8023F7E4(u8 *sub, s32 value) { M2C_FIELD(sub, s32 *, 8) = value; }
+static inline s32 Sync8023F7E4(u8 *sub, void *obj) { s32 fn_80308C10(void *); s32 r; M2C_FIELD(sub, s32 *, 8) = 1; r = fn_80308C10((u8 *)obj + 0x28); M2C_FIELD(sub, s32 *, 8) = 0; return r; }
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 #pragma cplusplus off
 void fn_8023F7E4(void *object);
 #pragma cplusplus reset
@@ -9623,8 +9624,9 @@ extern const u8 lbl_803CE2E0[];
 u16 cmd[8];
 u32 current, end, addr;
 s32 h;
-s32 i;
+u16 ten, one;
 u8 *p;
+s32 i;
 if ((u8 *)arg0 == NULL) return;
 if (arg1 == ((u8 *)arg0 == NULL ? -1 : (((u8 *)arg0)[1] >> 1) & 1)) return;
 fn_8024750C();
@@ -9635,6 +9637,8 @@ arg1 = 0;
 arg1 = 0x800;
 }
 p = (u8 *)arg0;
+one = 1;
+ten = 10;
 for (i = 0; i < (s8)((u8 *)arg0)[3]; i++) {
 h = M2C_FIELD(p, s32 *, 8);
 if (h != 0) {
@@ -9642,8 +9646,8 @@ end = M2C_FIELD(arg0, s32 *, 0x18) * 2;
 addr = M2C_FIELD(p, u32 *, 0x10) + 0x80000000;
 end = addr + end - 2;
 current = addr + arg1;
-cmd[0] = 1;
-cmd[1] = 10;
+cmd[0] = one;
+cmd[1] = ten;
 cmd[2] = addr >> 17;
 cmd[3] = addr >> 1;
 cmd[4] = end >> 17;
