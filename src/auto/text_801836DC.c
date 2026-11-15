@@ -18512,7 +18512,7 @@ void *vertices;
 s32 i;
 u8 *arg0=(u8*)input;
 const u32 *indices;
-struct {void *p;} vi;
+void *vi;
 u32 color;
 struct {s32 n;} loop;
 u32 index;
@@ -18553,12 +18553,12 @@ delta=increment*depth;
 t=one-pos;
 z=t*depth;
 if(((s32 (*)(void*))fn_801A6F24)(arg0)){color1=0xFFFF8000;color2=0x72FF8000;}else{color1=0xFFBFBFBF;color2=color1;}
-vi.p=(void*)lbl_805709A0;
+vi=(void*)lbl_805709A0;
 alpha=lbl_805735AC;
-state=M2C_FIELD(vi.p,void**,0x120);
+state=M2C_FIELD(vi,void**,0x120);
 saved=M2C_FIELD(state,u16*,0x42);
-fn_80362BB0((s32)vi.p);
-M2C_FIELD(M2C_FIELD(vi.p,void**,0x120),u16*,0x42)=7000;
+fn_80362BB0((s32)vi);
+M2C_FIELD(M2C_FIELD(vi,void**,0x120),u16*,0x42)=7000;
 fn_80362950(lbl_805709A0);
 fn_8039E28C(fn_80362980(lbl_805709A0));
 ((void (*)(void))fn_8036E2B0)();
@@ -19007,7 +19007,6 @@ extern "C" s32 fn_801A8578(void *arg0) {
     return (fn_8039E128(lbl_805735C0) > M2C_FIELD(entry, f32 *, 0xE8)) == 0;
 }
 
-#pragma global_optimizer off
 #pragma dont_inline off
 #pragma cplusplus reset
 #pragma push
@@ -32343,10 +32342,10 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
-    struct { s32 * value; } base;
-    struct { u32 value; } count;
-    struct { s32 value; } min;
     struct { s32 * value; } walk;
+    struct { s32 value; } min;
+    struct { u32 value; } count;
+    struct { s32 * value; } base;
     struct { u32 value; } i;
     s32 offset;
     void *obj;
