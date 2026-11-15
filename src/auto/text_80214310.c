@@ -278,7 +278,7 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
 #pragma scheduling reset
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 602
+#pragma scheduling 604
 s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
