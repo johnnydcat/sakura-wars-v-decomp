@@ -3537,6 +3537,8 @@ extern "C" M2C_UNK OSCancelAlarm(void *);
 extern "C" void OSSetAlarmUserData(void *, s32);
 extern "C" void OSSetAlarm(void *, s64, void (*)(void *, void *));
 #pragma push
+#pragma opt_common_subs off
+#pragma fp_precision single
 extern "C" void fn_80323E10(void *arg0) {
     extern const f64 lbl_803D83B8;
     void (*cb)(s32, s32);
@@ -3937,8 +3939,10 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
             for(j=0;j<group[4];tracks++,j++) {
                 track=group+*tracks;
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
+                u8 color;
                 value+=bias;
-                ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],__OSf32tou8(value));
+                color=__OSf32tou8(value);
+                ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],color);
             }
             break; }
         }
