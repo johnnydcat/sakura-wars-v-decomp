@@ -3,11 +3,15 @@
 #include "common.h"
 typedef struct Entry801EDDF0 { u8 *name; s32 id; s32 flag; } Entry801EDDF0;
 Entry801EDDF0 lbl_8044B898[4];
+Entry801EDDF0 lbl_8044B8C8[7];
+Entry801EDDF0 lbl_8044B920[2];
+Entry801EDDF0 lbl_8044B938[36];
+Entry801EDDF0 lbl_8044BAE8[9];
 #define tblA_801EDDF0 lbl_8044B898
-static Entry801EDDF0 tblE_801EDDF0[7];
-static Entry801EDDF0 tblB_801EDDF0[2];
-static Entry801EDDF0 tblC_801EDDF0[36];
-static Entry801EDDF0 tblD_801EDDF0[9];
+#define tblE_801EDDF0 lbl_8044B8C8
+#define tblB_801EDDF0 lbl_8044B920
+#define tblC_801EDDF0 lbl_8044B938
+#define tblD_801EDDF0 lbl_8044BAE8
 
 #pragma push
 #pragma dont_inline off
@@ -24,7 +28,7 @@ static inline void InitEntry801EDDF0(Entry801EDDF0 *entry, u8 *name, s32 id) {
 void fn_801EDDF0(void) {
     extern u8 lbl_803C66C8[];
     u8 *s = lbl_803C66C8;
-#define A tblA_801EDDF0
+#define A lbl_8044B898
 #define E tblE_801EDDF0
 #define B tblB_801EDDF0
 #define C tblC_801EDDF0
