@@ -1237,7 +1237,6 @@ return;
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_propagation off
 #pragma use_lmw_stmw on
 s32 fn_80208E28(void *arg0,s32 arg1) {
  M2C_UNK fn_800179FC(void*,const u8*,...);
