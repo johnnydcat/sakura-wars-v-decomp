@@ -6150,7 +6150,7 @@ ColorVertex v[4];
 s32 info[8];
 f32 width=lbl_80571D50;
 void *mgr=lbl_805709A0;
-f32 denom,used,ratio,x=ax,y=ay,left;
+f32 denom,ratio,x=ax,y=ay,left;
 u32 color,i;
 if(arg0) {
 fn_8000FC28(); fn_8000FCF8(); fn_8037D40C(arg0,info,0);
@@ -6162,7 +6162,7 @@ fn_80362980(mgr); fn_8039E28C(); fn_80360E3C(); fn_80360E18(10);
 fn_8039F0F0(lbl_803B9118,(s8)arg1,x-lbl_80571D50,lbl_80571D58+y);
 fn_80360EA0(); fn_8036E2B0(); fn_8036E4CC(4,0);
 denom=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5])/denom;
-denom=fn_80381588(info[0]); used=fn_80381588(info[2])/denom;
+denom=fn_80381588(info[0]); denom=fn_80381588(info[2])/denom;
 v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D54;
 v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D54;
 v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*ratio; v[2].z=lbl_80571D54;
@@ -6171,16 +6171,16 @@ v[0].color=0xff00ff00;v[1].color=0xff00ff00;v[2].color=0xff00ff00;v[3].color=0xf
 fn_8036E734(v,4,4);
 v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D60;
 v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D60;
-v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*used; v[2].z=lbl_80571D60;
-v[3].x=x+width*lbl_80571D5C; v[3].y=y-height*used; v[3].z=lbl_80571D60;
+v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*denom; v[2].z=lbl_80571D60;
+v[3].x=x+width*lbl_80571D5C; v[3].y=y-height*denom; v[3].z=lbl_80571D60;
 color=0xffff0000; if(ratio>lbl_80571D64) color=0xff0000ff;
 v[0].color=color;v[1].color=color;v[2].color=color;v[3].color=color; fn_8036E734(v,4,4);
-left=x-width; x=x+width; ratio=y-lbl_80571D58; width=height*lbl_80571D68; used=lbl_80571D6C;
+left=x-width; x=x+width; ratio=y-lbl_80571D58; width=height*lbl_80571D68; denom=lbl_80571D6C;
 for(i=0;i<5;i++) {
-v[0].x=left;v[0].y=y-width*(f32)i;v[0].z=used;
-v[1].x=left;v[1].y=ratio-width*(f32)i;v[1].z=used;
-v[2].x=x;v[2].y=y-width*(f32)i;v[2].z=used;
-v[3].x=x;v[3].y=ratio-width*(f32)i;v[3].z=used;
+v[0].x=left;v[0].y=y-width*(f32)i;v[0].z=denom;
+v[1].x=left;v[1].y=ratio-width*(f32)i;v[1].z=denom;
+v[2].x=x;v[2].y=y-width*(f32)i;v[2].z=denom;
+v[3].x=x;v[3].y=ratio-width*(f32)i;v[3].z=denom;
 v[0].color=-1;v[1].color=-1;v[2].color=-1;v[3].color=-1;fn_8036E734(v,4,4);
 }
 fn_8036E3A4();fn_80363074(mgr);fn_80362968(mgr);fn_8000FC40();
@@ -9782,7 +9782,7 @@ void *fn_800B5224(void *arg0, u32 arg1) {
 
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling on
+#pragma scheduling 604
 #pragma opt_propagation off
 void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0) {
 extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
