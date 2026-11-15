@@ -5019,8 +5019,6 @@ static const u32 lbl_803D15F0[4] = {
 };
 #pragma pop
 
-#pragma push
-#pragma pool_data on
 #pragma use_lmw_stmw on
 #pragma optimization_level 2
 void fn_8025DC58(void) {
