@@ -40086,8 +40086,6 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
     f32 b, c, a;
-    u32 *d;
-    u32 *s;
     a = M2C_FIELD(arg2, f32 *, 0x60);
     c = M2C_FIELD(arg2, f32 *, 0x68);
     x = -a;
@@ -40096,22 +40094,20 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg2, s32 *, 0x78) = arg1;
     y = -b;
     w = M2C_FIELD(arg2, f32 *, 0x6C);
-    s = (u32 *)&sp8;
-    d = (u32 *)&sp18;
     sp8.x = x;
     sp8.y = y;
-    t0 = s[0];
+    t0 = M2C_FIELD(&sp8, u32 *, 0);
     sp8.z = z;
-    t1 = s[1];
+    t1 = M2C_FIELD(&sp8, u32 *, 4);
     sp8.w = w;
-    t2 = s[2];
-    t3 = s[3];
-    d[0] = t0;
-    d[1] = t1;
+    t2 = M2C_FIELD(&sp8, u32 *, 8);
+    t3 = M2C_FIELD(&sp8, u32 *, 0xC);
+    M2C_FIELD(&sp18, u32 *, 0) = t0;
+    M2C_FIELD(&sp18, u32 *, 4) = t1;
     rx = sp18.x;
-    d[2] = t2;
+    M2C_FIELD(&sp18, u32 *, 8) = t2;
     ry = sp18.y;
-    d[3] = t3;
+    M2C_FIELD(&sp18, u32 *, 0xC) = t3;
     rz = sp18.z;
     rw = sp18.w;
     M2C_FIELD(arg2, f32 *, 0x60) = rx;
@@ -42369,6 +42365,11 @@ void fn_80066F48(void *arg0) {
     fn_8035E8BC(M2C_FIELD(arg0, s32 *, 0x124), M2C_FIELD(arg0, s32 *, 0x12C));
 }
 
+extern s32 lbl_805709A0;
+static inline s32 DefaultContext_80066FA4(s32 ctx) {
+    if (ctx) return ctx;
+    return lbl_805709A0;
+}
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_propagation off
