@@ -3,6 +3,10 @@
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
+typedef struct CriRect56080 { s32 x; s32 v; } CriRect56080;
+static inline void CriSetRects56080(CriRect56080 *r, s32 w, s32 h) {
+    r[0].v = w; r[1].v = w; r[2].v = h; r[3].v = h; r[4].v = h; r[5].v = h;
+}
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
@@ -6298,7 +6302,8 @@ s32 fn_8024F868(void *arg0) {
  s32 fn_8024EBDC(void *);
  s32 f,e,d,c,b,a;
  s32 count,h,w,size,extra,result,total;
- s32 type, frame, sum, sum2;
+ s32 type, frame, sum;
+ u32 sum2;
  if(!arg0) {fn_8024E658((s32)(lbl_803CF5AC+0x25));return 0;}
  type=M2C_FIELD(arg0,s32 *,0);
  if(type==7 || type==6 || type==10) {fn_8024E658((s32)(lbl_803CF5AC+0x52));return 0;}
@@ -6315,8 +6320,9 @@ s32 fn_8024F868(void *arg0) {
  frame=h*((w+31)/32*32)+(h/2)*((w/2+31)/32*32)*2+32;
  size=count*frame;extra=frame*2;
  }
- extra=(u32)a+(u32)extra; size=(u32)extra+(u32)size; size+=e;
- sum2=b; sum2+=c; sum2+=d;
+ sum2=b;
+ extra=a+extra; size=(u32)extra+(u32)size; size+=e;
+ sum2=(s32)sum2+c; sum2=d+(s32)sum2;
  size=(u32)sum2+(u32)size;
  size=(u32)f+(u32)size;
  total=size+0x5060;
@@ -6559,6 +6565,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     void *a1,*a0;
     struct {s32 value;} p23,p22,p21,p20;
     s32 r19,r18,abuf,vbuf;
+    s32 *g;
     s32 bufA[2];
     s32 bufB[16];
     CriConfig80 s;
@@ -6566,7 +6573,6 @@ s32 fn_80250168(void *arg0, void *arg1) {
     s32 width,height;
     s32 mode;
     void *handle;
-    s32 *g;
     a0 = arg0;
     a1 = arg1;
     g = lbl_8046E678;
@@ -9519,7 +9525,8 @@ s32 fn_80255568(void) {
 void fn_80255570(s32 arg0);
 #pragma cplusplus reset
 void fn_80255570(s32 arg0) {
-extern u8 lbl_80471DA8[], lbl_803D1258[];
+extern u8 lbl_80471DA8[];
+extern const u8 lbl_803D1258[];
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_804739E4,lbl_804739E8,lbl_804739EC,lbl_804739F0,lbl_804739F4,lbl_804739F8;
@@ -9528,35 +9535,31 @@ M2C_UNK memcpy(void*,const void*,u32);
 void fn_802864A0(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
-u8 *perm;
+const u8 *perm;
 u8 *work;
-const s8 *ip;
 const s8 *t1;
 const s8 *t2;
 s32 off;
 struct { s32 n; } index;
-s32 j;
 work=lbl_80471DA8;
 perm=lbl_803D1258;
 for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
-ip=tbl;
-t1=(s8*)(perm+0x20);
-t2=(s8*)(perm+0x60);
+t1=(const s8*)(perm+0x20);
+t2=(const s8*)(perm+0x60);
 off=0;
 for(index.n=0;index.n<8;index.n++) {
 u8 *dst=(u8*)(arg0+off);
-dst[0x1120]=tbl[t1[0]]; work[ip[0]]=t2[0];
-dst[0x1121]=tbl[t1[1]]; work[ip[1]]=t2[1];
-dst[0x1122]=tbl[t1[2]]; work[ip[2]]=t2[2];
-dst[0x1123]=tbl[t1[3]]; work[ip[3]]=t2[3];
-dst[0x1124]=tbl[t1[4]]; work[ip[4]]=t2[4];
-dst[0x1125]=tbl[t1[5]]; work[ip[5]]=t2[5];
-dst[0x1126]=tbl[t1[6]]; work[ip[6]]=t2[6];
-dst[0x1127]=tbl[t1[7]]; work[ip[7]]=t2[7];
-off+=8;
-ip+=8;
+dst[0x1120]=tbl[t1[0]]; work[tbl[off+0]]=t2[0];
+dst[0x1121]=tbl[t1[1]]; work[tbl[off+1]]=t2[1];
+dst[0x1122]=tbl[t1[2]]; work[tbl[off+2]]=t2[2];
+dst[0x1123]=tbl[t1[3]]; work[tbl[off+3]]=t2[3];
+dst[0x1124]=tbl[t1[4]]; work[tbl[off+4]]=t2[4];
+dst[0x1125]=tbl[t1[5]]; work[tbl[off+5]]=t2[5];
+dst[0x1126]=tbl[t1[6]]; work[tbl[off+6]]=t2[6];
+dst[0x1127]=tbl[t1[7]]; work[tbl[off+7]]=t2[7];
 t1+=8;
 t2+=8;
+off+=8;
 }
 M2C_FIELD(lbl_80471DA8+0x40,u8**,8)=(u8*)arg0+0x1120;
 M2C_FIELD(lbl_80471DA8+0x4C,u8**,8)=lbl_80471DA8;
@@ -9795,9 +9798,9 @@ void fn_80255FE8(s32 arg0) {
 void fn_80256028(s32 arg0);
 #pragma cplusplus reset
 void fn_80256028(s32 arg0) {
+    struct { s32 *p; } entries;
     s32 mode;
     s32 buffer;
-    struct { s32 *p; } entries;
 
     entries.p = (s32 *)(arg0 + 0xAD8);
     buffer = arg0 + 0x380;
@@ -13006,6 +13009,7 @@ s32 fn_8025B0B8(void) {
 void fn_8025B0C0(s32 arg0);
 #pragma cplusplus reset
 void fn_8025B0C0(s32 arg0) {
+    struct Bss80472390 { u8 lead[0x400]; };
     void fn_8025B1C4(void);
     void fn_8025B6D8(void);
     void fn_8025BA74(void);
@@ -13032,7 +13036,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC((s32 *)lbl_80472390);
+    fn_8025C3FC((s32 *)((struct Bss80472390 *)lbl_80472390)->lead);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
