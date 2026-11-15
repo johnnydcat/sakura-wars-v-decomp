@@ -2803,10 +2803,9 @@ M2C_FIELD(arg0,u32 *,4)=flags&~1;
     case 8:
         if (fn_8014BFF0(arg0) != 0) {
             s32 busy;
-            mgr = lbl_8056FF88;
-            if (mgr != NULL) sub = M2C_FIELD(mgr, void **, 0x88); else sub = NULL;
-            obj = M2C_FIELD(sub, void **, 0x8C);
+            sub = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
             busy = 0;
+            obj = M2C_FIELD(sub,void **,0x8C);
             if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
                 busy = 1;
             }
@@ -7579,7 +7578,7 @@ void fn_80170570(void *arg0, void *arg1) {
     u32 flags;
     QuatA040 *res;
     void *w, *p;
-    void *g, *cam;
+    void *cam;
     s32 saved;
     f32 radius, len, s, best, dx, dz, vx, vz;
     u8 shape[0x88];
@@ -7596,11 +7595,10 @@ void fn_80170570(void *arg0, void *arg1) {
     } else {
         fn_80171598(arg0, arg1, &pos, &rot);
     }
-    g = lbl_8056FFBC;
     cam = M2C_FIELD(arg0, void **, 0x50);
     radius = M2C_FIELD(cam, f32 *, 0x20);
-    if (lbl_80573200 == M2C_FIELD(g, f32 *, 0x3094)) {
-        if (M2C_FIELD(g, f32 *, 0x30A4) > lbl_80573200) {
+    if (lbl_80573200 == M2C_FIELD(lbl_8056FFBC, f32 *, 0x3094)) {
+        if (M2C_FIELD(lbl_8056FFBC, f32 *, 0x30A4) > lbl_80573200) {
             if (M2C_FIELD(arg1, u32 *, 0xA8) & 1) {
                 M2C_FIELD(arg0, u32 *, 4) &= ~2;
             }
@@ -12779,6 +12777,19 @@ void *fn_8016F164(void *arg0, s32 arg1, s32 arg2) {
     fn_8000ED4C((const char *) lbl_803C11B8 + 0x1E);
     M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
     return arg0;
+}
+
+s32 fn_801CD7AC(void *);
+s32 fn_801CD8C4(void *, void *, s32);
+static inline void ReadIndices16D1F8(void *arg0, s32 *dst, ScriptWord16D1F8 *a, ScriptWord16D1F8 *b, ScriptWord16D1F8 *c) {
+    s32 *w;
+    s32 k;
+    dst[0] = fn_801CD8C4(arg0, a, fn_801CD7AC(arg0));
+    w = dst;
+    for (k = 0; k < 2; k++) {
+        *++w = fn_801CD8C4(arg0, b, fn_801CD7AC(arg0));
+    }
+    dst[3] = fn_801CD8C4(arg0, c, fn_801CD7AC(arg0));
 }
 
 #pragma global_optimizer off
