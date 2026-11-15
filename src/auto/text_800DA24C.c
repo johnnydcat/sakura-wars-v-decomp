@@ -9763,28 +9763,28 @@ void fn_800E5C68(s32 arg0) {
 
     e = &lbl_803BB5B8[arg0];
     n = (e->count + 8) / 9;
-    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
+    fn_8000ECA8(&lbl_803BB628[0x18], lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
-        fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
+        fn_8000ECA8(&lbl_803BB628[0x31], i + 1);
         for (j = 0; j < 3; j++) {
             str = NULL;
             offset = i * 0x7E + j * 0x2A;
             for (k = 0, ko = 0; k < 3; k++, ko += 0xE) {
                 if (fn_800785A0(*(s16 *)&t.value[ko + offset]) != 0) {
-                    fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&t.value[ko + offset]);
+                    fn_803AC8AC(&str, &lbl_803BB628[0x42], *(s16 *)&t.value[ko + offset]);
                 } else {
-                    fn_803AC8AC(&str, lbl_803BB628 + 0x49);
+                    fn_803AC8AC(&str, &lbl_803BB628[0x49]);
                 }
             }
-            fn_8000ECA8(lbl_803BB628 + 0x51, str ? (void *)((u8 *)str + 0xC) : lbl_8056FC10);
+            fn_8000ECA8(&lbl_803BB628[0x51], str ? (void *)((u8 *)str + 0xC) : lbl_8056FC10);
             p = str;
             if (p && --p->ref == 0) {
                 fn_8037D0E8(p, 0);
             }
         }
     }
-    fn_8000ECA8(lbl_803BB628 + 0x54);
+    fn_8000ECA8(&lbl_803BB628[0x54]);
 }
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -12893,36 +12893,33 @@ s32 fn_800ED0C0(u32);
 u8 *arg0=(u8 *)base;
 u32 arg1=(u32)size;
 const u32 *arg2=(const u32 *)info;
-struct {u32 word;} data;
+u32 word;
 u32 shift,mask;
 u32 writePos;
+s32 k;
 u32 pos=arg2[0];
+u8 *p=arg0+pos;
 u32 i;
-struct {u8 *p;} cursor;
-cursor.p=arg0+pos;
-data.word=0;
-if(pos<arg1) data.word=cursor.p[0];
-i=pos+1; data.word<<=8;
-if(i<arg1) data.word|=cursor.p[1];
-i++; data.word<<=8;
-if(i<arg1) data.word|=cursor.p[2];
-i++; data.word<<=8;
-if(i<arg1) data.word|=cursor.p[3];
+word=0;
+for(k=0,i=pos;k<4;k++,i++){
+word<<=8;
+if(i<arg1) word|=p[k];
+}
 shift=(arg2[1]+24)-(arg2[2]-1);
 mask=fn_800ED0C0(arg2[2]);
-data.word &= ~(mask<<shift);
-data.word |= (arg3&mask)<<shift;
+word &= ~(mask<<shift);
+word |= (arg3&mask)<<shift;
 writePos=arg2[0];
-if(writePos+3<arg1) *(arg0+writePos+3)=data.word;
-data.word>>=8;
+if(writePos+3<arg1) *(arg0+writePos+3)=word;
+word>>=8;
 writePos=arg2[0];
-if(writePos+2<arg1) *(arg0+writePos+2)=data.word;
-data.word>>=8;
+if(writePos+2<arg1) *(arg0+writePos+2)=word;
+word>>=8;
 writePos=arg2[0];
-if(writePos+1<arg1) *(arg0+writePos+1)=data.word;
-data.word>>=8;
+if(writePos+1<arg1) *(arg0+writePos+1)=word;
+word>>=8;
 writePos=arg2[0];
-if(writePos<arg1) arg0[writePos]=data.word;
+if(writePos<arg1) arg0[writePos]=word;
 return 1;
 }
 #pragma global_optimizer reset
@@ -13096,6 +13093,7 @@ void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
  u32 carryCount;
     u8 *p;
     s32 m;
+    u8 q;
     s32 h;
  s32 nibble;
  s32 start;
@@ -13118,7 +13116,8 @@ void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
                 }
             }
             for (c = n - 1, carryCount = c > (u32)(n-lbl_803BBFBC[k+1]) ? c-(n-lbl_803BBFBC[k+1]) : 0; carryCount != 0; carryCount--, c--) {
-                dst[c - 1] += (u8)(dst[c] / 10);
+                q = dst[c] / 10;
+                dst[c - 1] += q;
                 dst[c] %= 10;
             }
             k++;
@@ -13131,7 +13130,8 @@ void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
                 }
             }
             for (c = n - 1, carryCount = c > (u32)(n-lbl_803BBFBC[k+1]) ? c-(n-lbl_803BBFBC[k+1]) : 0; carryCount != 0; carryCount--, c--) {
-                dst[c - 1] += (u8)(dst[c] / 10);
+                q = dst[c] / 10;
+                dst[c - 1] += q;
                 dst[c] %= 10;
             }
             k++;
@@ -13774,8 +13774,9 @@ void fn_800EEAD8(void *arg0) {
 #pragma cplusplus reset
             M2C_FIELD(arg0, void **, 0x98) = NULL;
         }
-        i=0; p=(u8*)arg0+0xA8;
-        do {fn_800B9C4C(p);p+=0xA0;i++;}while(i<8);
+        for (i = 0, p = (u8 *) arg0 + 0xA8; i < 8; i++, p += 0xA0) {
+            fn_800B9C4C(p);
+        }
         M2C_FIELD(arg0, u32 *, 4) &= ~0x4000;
         sp8 = 0;
         fn_8009429C(arg0, &sp8);
