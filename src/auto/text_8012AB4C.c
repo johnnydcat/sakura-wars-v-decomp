@@ -61,21 +61,6 @@ static inline void *SelectionEntry36434(u32 index,u32 variant) {
  if(!objects || id>=M2C_FIELD(data,u32*,0x3c))return 0;
  return ((void**)objects)[id];
 }
-static inline void *SelectionEntry36434At(u32 index,u32 offset,u32 variant) {
- void *objects;
- void *list;
- void *data=M2C_FIELD(lbl_8056FFBC,void**,0x64);
- void *entry;
- u32 id;
- list=M2C_FIELD(data,void**,0x54);
- if(!list || index>=M2C_FIELD(data,u32*,0x58)) entry=0;
- else entry=(u8*)list+offset;
- if(!entry)return 0;
- objects=M2C_FIELD(data,void**,0x38);
- id=((u32*)entry)[variant+1];
- if(!objects || id>=M2C_FIELD(data,u32*,0x3c))return 0;
- return ((void**)objects)[id];
-}
 static inline void SelectionVec36434(void *p,f32 x,f32 y,f32 z,f32 w) {
  M2C_FIELD(p,f32*,0)=x;M2C_FIELD(p,f32*,4)=y;M2C_FIELD(p,f32*,8)=z;M2C_FIELD(p,f32*,12)=w;
 }
