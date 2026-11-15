@@ -3883,46 +3883,6 @@ s32 fn_80235B18(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x90);
 }
 
-static inline s32 fn_80235B20_count(void *arg0, s32 ch) {
-    s32 size;
-    s32 pos;
-    s32 base;
-    s32 end60;
-    s32 last;
-    s32 first;
-    s32 rem;
-    s32 cur;
-    s32 tmp;
-    s32 count;
-
-    size = M2C_FIELD(arg0, s32 *, 0x58);
-    pos = M2C_FIELD(arg0, s32 *, 0x70);
-    base = M2C_FIELD(arg0, s32 *, 0x68);
-    end60 = M2C_FIELD(arg0, s32 *, 0x60);
-    tmp = pos + size - 1;
-    last = tmp / size;
-    first = (size + (end60 - base) - 1) / size;
-    rem = (size - 1) - tmp % size;
-    cur = M2C_FIELD(arg0, s32 *, 0x6C);
-    count = M2C_FIELD(arg0, s32 *, 0x4C) / ch;
-    if (last < first && (base + first * size - rem) < end60) {
-        first += 1;
-    }
-    if (pos < cur) {
-        cur += rem;
-    }
-    if (count > cur / size) {
-        count = cur / size;
-    }
-    if (count > last) {
-        count = last;
-    }
-    if (count > first) {
-        count = first;
-    }
-    return count;
-}
-
 #pragma opt_common_subs off
 #pragma cplusplus off
 void fn_80235B20(void *arg0);
