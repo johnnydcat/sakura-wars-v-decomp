@@ -701,7 +701,6 @@ void fn_801625E8(void *arg0) {
     fn_801A0C20(M2C_FIELD(obj, s32 *, 0x48), 3, 0, 1, -1, lbl_80573120);
 }
 
-#pragma opt_lifetimes off
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 s32 fn_8016281C(void *arg0) {
@@ -729,8 +728,6 @@ s32 fn_8016281C(void *arg0) {
     s32 flag;
     s32 state;
     u8 *found;
-    u32 n;
-    u32 cnt;
 
     res = GetResource2816(arg0, 0);
     {
@@ -858,25 +855,27 @@ s32 fn_8016281C(void *arg0) {
         }
     }
     }
-    found = FindStageEntry2816();
-    cnt = found ? M2C_FIELD(found, u32 *, 4) : 0;
-    if (cnt >= 2) {
-        state = fn_8019F8C0((u8 *)arg0 + 0x34);
-        flag = 1;
-        if (state == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
-            flag = 0;
+    {
+        found = FindStageEntry2816();
+        id = found ? (s32) M2C_FIELD(found, u32 *, 4) : 0;
+        if ((u32) id >= 2) {
+            state = fn_8019F8C0((u8 *)arg0 + 0x34);
+            flag = 1;
+            if (state == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
+                flag = 0;
+            }
+            if (flag) {
+                M2C_FIELD(arg0, s32 *, 0x1F0) = 1;
+                M2C_FIELD(arg0, s32 *, 0x1F4) = 1;
+                M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
+            }
         }
-        if (flag) {
-            M2C_FIELD(arg0, s32 *, 0x1F0) = 1;
-            M2C_FIELD(arg0, s32 *, 0x1F4) = 1;
-            M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
+        found = FindStageEntry2816();
+        list = found ? M2C_FIELD(found, u32 **, 8) : NULL;
+        key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
+        for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < (u32) id; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
+            if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
         }
-    }
-    found = FindStageEntry2816();
-    list = found ? M2C_FIELD(found, u32 **, 8) : NULL;
-    key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
-    for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < cnt; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
-        if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
     }
     M2C_FIELD(arg0, u32 *, 0x1C8) = list[M2C_FIELD(arg0, u32 *, 0x1C4)];
     return 1;
