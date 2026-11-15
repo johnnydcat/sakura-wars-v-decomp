@@ -17269,10 +17269,6 @@ s32 fn_80141B3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
 typedef union { u64 v; struct { s32 hi, lo; } i; } Pos64_80141BE0;
-static inline void StorePos_80141BE0(s32 obj, Pos64_80141BE0 *w) {
-    M2C_FIELD(obj, s32 *, 0x18) = w->i.lo;
-    M2C_FIELD(obj, s32 *, 0x14) = w->i.hi;
-}
 extern "C" s32 fn_80141BE0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     typedef s32 (*Fn99C)(void *);
     u64 fn_803AD5E0(void *, s32);
