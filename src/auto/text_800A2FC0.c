@@ -10432,8 +10432,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -12843,11 +12843,9 @@ M2C_UNK fn_800BBCE0(void *arg0) {
 typedef struct BBD30StateView {
  u8 pad0[0x18]; void *entries; s32 width; s32 count;
  u8 pad24[0x48]; s32 totalHeight; s32 totalWidth;
- u8 pad74[0x10]; s32 row; s32 column;
-} BBD30StateView;
-#pragma push
-#pragma opt_common_subs off
-void fn_800BBD30(s32 arg0) {
+   u8 pad74[0x10]; s32 row; s32 column;
+ } BBD30StateView;
+ void fn_800BBD30(s32 arg0) {
     typedef struct ElemBBD30 {
         u8 *unk0;
         u8 pad4[0xA];
