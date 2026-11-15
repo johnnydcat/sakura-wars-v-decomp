@@ -3092,10 +3092,9 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 spA;
-    u16 sp8;
-    u32 a;
-    u32 b;
+    u16 pair[2];
+    u16 a;
+    u16 b;
     s32 i;
     u16 *p;
 
@@ -3103,10 +3102,10 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     if (i != 0) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
-            spA = p[1];
-            a = (u16) __lhbrx(&spA, 0);
-            sp8 = p[0];
-            b = (u16) __lhbrx(&sp8, 0);
+            pair[1] = p[1];
+            a = __lhbrx(&pair[1], 0);
+            pair[0] = p[0];
+            b = __lhbrx(&pair[0], 0);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
@@ -8115,21 +8114,24 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl->dst[(flags >> 13) & 3];
+            const s32 *tab = tbl->dst;
+            v = tab[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 16) & 0xF];
+            const s32 *tab = tbl->src;
+            v = tab[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 21) & 3];
+            const s32 *tab = tbl->op;
+            v = tab[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -11413,6 +11415,7 @@ void fn_8039C9B0(void)
   o[0x44 / 4] = (-y) * sb;
   o[0x48 / 4] = (-k) * sb;
 }
+#pragma opt_lifetimes reset
 
 void fn_8039CC5C(s32 arg0) {
     extern s32 lbl_8056E500[];
