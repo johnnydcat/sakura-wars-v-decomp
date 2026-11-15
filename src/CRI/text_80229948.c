@@ -1803,8 +1803,9 @@ void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
     S8044E4F0 *p = &lbl_8044E4F0;
+    S8044E4F0 *q = &lbl_8044E4F0;
 
-    p->name = lbl_803CA768;
+    q->name = lbl_803CA768;
     if (p->count == 0) {
         memset(p->a, 0, 0x340);
         memset(p->b, 0, 0x400);
@@ -1830,7 +1831,7 @@ void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
-    volatile u32 *cnt = (volatile u32 *) &p->count;
+    s32 *cnt = &p->count;
 
     if (--*cnt == 0) {
         fn_8022B988();
@@ -1894,6 +1895,20 @@ void fn_80229B9C(s32 arg0) {
         fn_8023DE84(info[1]);
     }
 }
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 CriFinish80229CAC(s32 arg7, s32 sp8, s32 a8, s32 a9, s32 a10) {
+    M2C_FIELD(arg7, s32 *, 0x110) = sp8;
+    M2C_FIELD(arg7, u8 *, 0xE) = 0;
+    M2C_FIELD(arg7, u8 *, 0xF) = (s8) a10;
+    lbl_8044ED70 = a8;
+    lbl_8044ED74 = a9 / 2048;
+    M2C_FIELD(arg7, s32 *, 8) = 0;
+    return 0;
+}
+#pragma pop
 
 s32 fn_80229C04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_802371E4(void);
@@ -3761,11 +3776,10 @@ void fn_8022D6A8(void *arg0) {
  extern u8 lbl_803CB248[]; extern void (*lbl_80451A9C[])(void *, s32);
  BufRange range, rest;
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
- s32 size;
+ register s32 size;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
  M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
- size=range.size;
- if(size<=0){
+ if((size=range.size)<=0){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
@@ -3774,8 +3788,7 @@ void fn_8022D6A8(void *arg0) {
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
-  size=range.size;
-  if(size<0x10){
+  if((size=range.size)<0x10){
    M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
@@ -4808,13 +4821,11 @@ static inline void CriFinish8022F270(void *arg0) {
 #pragma scheduling 7400
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
- s32 zero;
- s32 one;
+ u8 zero = 0;
+ u8 one = 1;
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
- zero = 0;
- one = 1;
  M2C_FIELD(arg0,u8 *,1)=one; M2C_FIELD(arg0,u8 *,2)=zero; M2C_FIELD(arg0,s32 *,0x28)=zero;
  fn_802371E0(); fn_802371E4(); fn_802371DC();
  if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
