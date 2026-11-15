@@ -379,8 +379,6 @@ static inline void releaseRef(void **slot) {
 }
 #pragma pop
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
-const f64 lbl_80571D88 = 4503601774854144.0;
-const f64 lbl_80571D90 = 4503599627370496.0;
 typedef struct Rotation4AA110 { s32 x,y,z,w; } Rotation4AA110;
 
 typedef struct ItemTable803BB5B8 { s32 unk0; u8 *tbl; s32 count; } ItemTable803BB5B8;
@@ -5398,17 +5396,20 @@ s32 fn_800AC080(void *arg0) {
 #pragma push
 #pragma opt_lifetimes off
 extern "C" void fn_800AC0A4(void *arg0) {
-    if (M2C_FIELD(arg0, DelObj10 **, 0x48) != NULL) {
-        delete M2C_FIELD(arg0, DelObj10 **, 0x48);
-        M2C_FIELD(arg0, void **, 0x48) = NULL;
+    DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
+
+    if (child) {
+        delete child;
+        M2C_FIELD(arg0, DelObj10 **, 0x48) = 0;
     }
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x8000) != 0) {
+        if (M2C_FIELD(arg0, void **, 0x3C)) {
             fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-            M2C_FIELD(arg0, void **, 0x3C) = NULL;
-            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+            M2C_FIELD(arg0, void **, 0x3C) = 0;
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000u;
         }
     }
+    return;
 }
 #pragma pop
 #pragma cplusplus reset
