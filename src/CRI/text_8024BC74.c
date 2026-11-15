@@ -6297,8 +6297,7 @@ s32 fn_8024F868(void *arg0) {
  s32 fn_8024E93C();
  s32 fn_8024EBDC(void *);
  s32 f,e,d,c,b,a;
- s32 count,h,w,size,result,total;
- u32 extra;
+ s32 count,h,w,size,extra,result,total;
  s32 type, frame, sum, sum2;
  if(!arg0) {fn_8024E658((s32)(lbl_803CF5AC+0x25));return 0;}
  type=M2C_FIELD(arg0,s32 *,0);
@@ -6316,7 +6315,7 @@ s32 fn_8024F868(void *arg0) {
  frame=h*((w+31)/32*32)+(h/2)*((w/2+31)/32*32)*2+32;
  size=count*frame;extra=frame*2;
  }
- extra=(u32)((s32)a+(s32)extra); size=(u32)extra+(u32)size; size+=e;
+ extra=(u32)a+(u32)extra; size=(u32)extra+(u32)size; size+=e;
  sum2=b; sum2+=c; sum2+=d;
  size=(u32)sum2+(u32)size;
  size=(u32)f+(u32)size;
@@ -7375,8 +7374,7 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
     M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
-    M2C_FIELD(p, s32 *, 0x34F0) = 0;
+    M2C_FIELD(p, s32 *, 0x34F0) = M2C_FIELD(p, s32 *, 0x3C) = 0;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -9735,6 +9733,7 @@ s32 fn_802559F8(void *arg0) {
     M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
     return 0;
 }
+#pragma global_optimizer reset
 #pragma opt_strength_reduction reset
 
 #pragma use_lmw_stmw on
@@ -12471,12 +12470,10 @@ void fn_8025A3F0(void *arg0) {
     u8 *p;
     u8 *q;
     u32 stride;
-    u32 idx;
 
     p = M2C_FIELD(arg0, u8 **, 0x24);
     __dcbt(p, 0);
-    idx = (u32)p & 7;
-    switch (idx) {
+    switch ((u32)p & 7) {
     case 0: {
         f64 v1, v2, v3, v4, v5, v6, v7;
         stride = M2C_FIELD(arg0, u32 *, 0x20);
@@ -12791,9 +12788,8 @@ case 3: { u32 a2,b2,a0,b0,a1,b1; a-=3; b-=3; for(i=0;i<8;i++) {
 a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a0=*(u32*)a; b0=*(u32*)b; a2=*(u32*)(a+8); b2=*(u32*)(b+8);
 a0=(a0<<24)|(a1>>8); b0=(b0<<24)|(b1>>8);
-out[0]=AvgPel8025A8D0(a0,b0);
 a2=(a1<<24)|(a2>>8); b2=(b1<<24)|(b2>>8);
-out[1]=AvgPel8025A8D0(a2,b2);
+out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a2,b2);
 a+=stride; b+=stride; out+=2;
 } break; }
 }
@@ -13338,10 +13334,9 @@ void fn_8025C00C(void) {
     q = lbl_804729B0;
     for (i = 0; i < 2; i++) *q++ = 0x7F;
     m = 4;
-    v0 = m | 0x700;
+    v0 = m | 0x700; v1 = (u8)-m | 0x700;
     for (j = 0; j < 16; j++) p[j] = v0;
     p += 16;
-    v1 = (u8)-m | 0x700;
     for (j = 0; j < 16; j++) p[j] = v1;
     p += 16;
     for (i = 3; i >= 3; i--) {
