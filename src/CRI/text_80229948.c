@@ -1820,7 +1820,6 @@ void fn_80229948(void) {
     }
     p->count++;
 }
-#pragma peephole reset
 #pragma pop
 #pragma optimization_level 4
 
