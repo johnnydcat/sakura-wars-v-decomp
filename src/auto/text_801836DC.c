@@ -25577,7 +25577,6 @@ if(M2C_FIELD(arg0,f32*,0x98)<lbl_805736C0){M2C_FIELD(arg0,s16*,0x60)=0;M2C_FIELD
 }
 fn_8000FC40();
 }
-#pragma scheduling reset
 #pragma opt_common_subs reset
 s32 fn_801B69D8(void *arg0) {
     s32 fn_801B6EE0();
