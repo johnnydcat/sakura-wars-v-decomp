@@ -1219,6 +1219,7 @@ typedef struct HookState {
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
 extern HookState lbl_80460E38;
+HookState lbl_80460E38Def;
 static s32 lbl_80460E48[0x46];
 static struct HookSlot s_slots[8][6];
 static HookCallback lbl_804611A0[8];
