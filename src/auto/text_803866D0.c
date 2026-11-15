@@ -1099,6 +1099,8 @@ extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758B
     f32 temp_f2_3;
     f32 temp_f2_5;
     f32 temp_f31_2;
+    f32 temp_f3;
+    f32 temp_f4_2;
     f32 temp_f31;
     f32 temp_f30;
     f32 var_f30;
@@ -1247,7 +1249,8 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1_3;view[3]=temp_f2_2;
 for (; var_f29 <= temp_f30; var_f29 += temp_f31) {
             temp_f28 = var_f29 * M2C_FIELD(render,f32*,0x34);
             temp_f28 *= M2C_FIELD(lbl_8056FAF0,f32*,0x4);
-            temp_f0 = lbl_8056FAE8 * (M2C_FIELD(arg4,f32*,0x8) * (temp_f31 - (var_f29 / temp_f30)));
+            temp_f3 = M2C_FIELD(arg4,f32*,0x8) * (temp_f31 - (var_f29 / temp_f30));
+            temp_f0 = lbl_8056FAE8 * temp_f3;
             color.r = temp_f0;
             color.g = temp_f0;
             color.b = temp_f0;
@@ -1277,7 +1280,8 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1_4;view[3]=temp_f2_3;
 for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             temp_f28_2 = var_f30 * M2C_FIELD(render,f32*,0x30);
             temp_f28_2 *= M2C_FIELD(lbl_8056FAF0,f32*,0x0);
-            temp_f0_2 = lbl_8056FAE8 * (M2C_FIELD(arg4,f32*,0x8) * (temp_f29 - (var_f30 / temp_f31_2)));
+            temp_f4_2 = M2C_FIELD(arg4,f32*,0x8) * (temp_f29 - (var_f30 / temp_f31_2));
+            temp_f0_2 = lbl_8056FAE8 * temp_f4_2;
             color.r = temp_f0_2;
             color.g = temp_f0_2;
             color.b = temp_f0_2;
@@ -4065,7 +4069,6 @@ void fn_8038DC5C(void *arg0, s32 arg1, f32 farg0) {
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma inline_depth 8
-#pragma opt_propagation off
 extern "C" s32 fn_8038DC78(void *arg0, u8 *arg1) {
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
@@ -4092,14 +4095,16 @@ f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
 u8 *p;
 union { u64 q; u32 w[2]; } value, r;
+u32 a,b;
 s32 off,half;
 s32 i=0;
 if(M2C_FIELD(data,s16*,4)>0) {
 for(off=0,half=0;i<M2C_FIELD(data,s16*,4);off+=16,half+=2,i++) {
 p=M2C_FIELD(data,u8**,12)+off;
 value.q=M2C_FIELD(p,u64*,0);
-r.w[1]=SwapU32(value.w[0]);
-r.w[0]=SwapU32(value.w[1]);
+a=value.w[0]; b=value.w[1];
+r.w[1]=SwapU32(a);
+r.w[0]=SwapU32(b);
 M2C_FIELD(p,u64*,0)=r.q;
 h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0)=__lhbrx(&h2,0);
 }
