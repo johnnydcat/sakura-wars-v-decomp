@@ -32326,6 +32326,8 @@ u8 *arg1=(u8*)data;
 #pragma pop
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
+#pragma opt_propagation off
 extern "C" void fn_801C4808(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF68;
