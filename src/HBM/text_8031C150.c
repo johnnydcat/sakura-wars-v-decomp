@@ -222,6 +222,18 @@ static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
 }
 
 #pragma pop
+#pragma push
+#pragma always_inline on
+static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
+    const s32 *p = tbl;
+    s32 k;
+    for (k = 0; k < 74; k++, p += 2) {
+        if (id == p[0] && p[1] == type) return k;
+    }
+    return -1;
+}
+
+#pragma pop
 extern s32 lbl_80422EA0[28];
 typedef struct HBMSource8031 {
     u8 pad0[0x10];
@@ -2936,7 +2948,7 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
     const f32 *const pool = lbl_803D80A8;
     void *obj;
     BOOL played;
-    s32 k, k1, k2, k3, k4, st, st1, mode, state;
+    s32 k, k4, k3, k2, k1, st, st1, mode, state;
     BOOL en;
 
     idx = fn_80323B50((void *)a0, (void *)a1);
@@ -3076,6 +3088,8 @@ void fn_80321BB0(s32 arg0, s32 arg1);
 void fn_80321BB0(s32 arg0, s32 arg1){
 s32 fn_80323B50();
 void fn_80317BF0(void*);
+extern const s32 lbl_803D80B0[];
+extern const s32 lbl_803D8110[];
 s32 idx,st,k,k1,k2,k3,k4,en,mode,flag;
 void *obj;
 idx=fn_80323B50(arg0);
@@ -3253,9 +3267,11 @@ void fn_80322680(s32 arg0,s32 arg1) {
         I(0x18)=index;HBMStartAnimation(PX(0x2C0));
         HBMNotify((void*)arg0,5);
         if(M2C_FIELD((u8*)arg0+id*4,s32*,0xA0)){
-            I(0x14)=11;I(0)=2;
+            I(0x14)=11;
+            pane=P(0x238);
+            I(0)=2;
 #pragma cplusplus on
-            pane=LOOK(lbl_80423944[2]);
+            pane=((VHBM1C150G*)M2C_FIELD(pane,void**,0x10))->s15((void*)lbl_80423944[2],1);
             typeId=lbl_804E73D0;
             type=((VHBM1C150H*)pane)->s3();
 #pragma cplusplus reset
