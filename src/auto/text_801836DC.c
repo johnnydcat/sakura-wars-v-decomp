@@ -32525,14 +32525,14 @@ if(obj)((ActorVt*)obj)->v11();
 
 extern "C" s32 fn_803767F0(void *,void *);
 extern "C" s32 fn_80377264(void *,void *);
-extern "C" { static inline BOOL CanJoin548C(void *self, void *actor, void *other) {
+extern "C" { static inline s32 CanJoin548C(void *self, void *actor, void *other) {
   Ret801C8D28 fn_801C8D28(void *);
   if (Actor_IsZero(actor)) {
     fn_801C8D28(other);
-    return fn_803767F0((u8 *)M2C_FIELD(self, void **, 0x48) + 0x2F24, (u8 *)other + 0x278) != 0;
+    return fn_803767F0((u8 *)M2C_FIELD(self, void **, 0x48) + 0x2F24, (u8 *)other + 0x278);
   }
   fn_801C8D28(other);
-  return fn_80377264((u8 *)M2C_FIELD(self, void **, 0x48) + 0x2F64, (u8 *)other + 0x278) != 0;
+  return fn_80377264((u8 *)M2C_FIELD(self, void **, 0x48) + 0x2F64, (u8 *)other + 0x278);
 } }
 #pragma use_lmw_stmw on
 #pragma opt_propagation reset
