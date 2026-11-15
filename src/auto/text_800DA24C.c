@@ -10339,7 +10339,6 @@ void fn_800E6F10(void *arg0) {
         break;
     }
 }
-#pragma ANSI_alias reset
 #pragma global_optimizer reset
 
 void *fn_800E728C(void *arg0) {
