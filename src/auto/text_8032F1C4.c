@@ -665,7 +665,7 @@ static inline void SetPair8032FA10(s32 *p) {
 
 #pragma cplusplus on
 #pragma push
-#pragma peephole off
+#pragma opt_strength_reduction off
 extern "C" void fn_8032FA10(void *arg0) {
     M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
     M2C_UNK GXClearVtxDesc();
