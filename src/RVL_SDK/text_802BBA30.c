@@ -1149,7 +1149,7 @@ void setHorizontalRegs(u8 *arg0, s32 arg1, s32 arg2);
 void setVerticalRegs(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 arg6, u16 arg7, s32 arg8);
 #pragma opt_lifetimes on
 
-#pragma global_optimizer off
+#pragma global_optimizer reset
 void fn_802BBA30(const u8 *rm) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void OSReport(const char *, ...);
