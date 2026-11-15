@@ -2394,7 +2394,6 @@ void fn_801855E0(void *arg0) {
         }
     }
 }
-#pragma opt_propagation on
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
