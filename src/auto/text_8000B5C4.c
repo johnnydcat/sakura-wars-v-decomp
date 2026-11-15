@@ -8362,7 +8362,6 @@ extern "C" s32 fn_80016F70(void *arg0) {
     s32 fn_8001067C(void);
     extern s32 lbl_8043B210[24];
     extern void *lbl_8043B948[4];
-    void **base;
 
     fn_80017C04();
     fn_80017370();
@@ -8370,11 +8369,10 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
-    base = lbl_8043B948;
     M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(base[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(base[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(base[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     return 1;
 }
 #pragma opt_strength_reduction reset
@@ -12328,29 +12326,40 @@ s32 fn_8001F110(void *arg0, u32 arg1) {
 #pragma cplusplus on
 extern "C" s32 fn_8001F974(void *, s32, s32, u32, s32);
 extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
+    typedef struct Rec {
+        u32 u00, u04, u08;
+        f32 f0C, f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34, f38, f3C, f40;
+        u32 u44, u48;
+        f32 f4C, f50, f54;
+        u32 u58, u5C, u60, u64, u68, u6C;
+        f32 f70, f74, f78, f7C;
+        u32 u80;
+        u8 pad84[0x20];
+        u32 uA4, uA8, uAC, uB0, uB4;
+    } Rec;
     u32 index;
     void *obj;
 
     obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 0x28)[arg1];
     if (arg2 < M2C_FIELD(obj, u32 *, 0x40)) {
-#define REC (u8 *)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 0x28)[arg1], void ***, 0x44)[arg2]
-#define SWU(off) { u8 *p = REC; u32 t = *(u32 *)(p + off); *(u32 *)(p + off) = __lwbrx(&t, 0); }
-#define SWF(off) { u8 *p = REC; f32 t = *(f32 *)(p + off); u32 s = __lwbrx(&t, 0); *(u32 *)(p + off) = s; }
-        SWU(0) SWU(4) SWU(8)
-        SWF(0xC) SWF(0x10) SWF(0x14) SWF(0x18) SWF(0x1C) SWF(0x20) SWF(0x24) SWF(0x28)
-        SWF(0x2C) SWF(0x30) SWF(0x34) SWF(0x38) SWF(0x3C) SWF(0x40)
-        SWU(0x44) SWU(0x48)
-        SWF(0x4C) SWF(0x50) SWF(0x54)
-        SWU(0x58) SWU(0x5C) SWU(0x60) SWU(0x64) SWU(0x68) SWU(0x6C)
-        SWF(0x70) SWF(0x74) SWF(0x78) SWF(0x7C)
-        SWU(0x80) SWU(0xA4) SWU(0xA8) SWU(0xAC) SWU(0xB0)
-        if (arg3 == 0) SWU(0xB4)
+#define REC ((Rec *)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 0x28)[arg1], void ***, 0x44)[arg2])
+#define SWU(fl) { Rec *p = REC; u32 t = p->fl; p->fl = __lwbrx(&t, 0); }
+#define SWF(fl) { Rec *p = REC; f32 t = p->fl; u32 s = __lwbrx(&t, 0); *(u32 *)&p->fl = s; }
+        SWU(u00) SWU(u04) SWU(u08)
+        SWF(f0C) SWF(f10) SWF(f14) SWF(f18) SWF(f1C) SWF(f20) SWF(f24) SWF(f28)
+        SWF(f2C) SWF(f30) SWF(f34) SWF(f38) SWF(f3C) SWF(f40)
+        SWU(u44) SWU(u48)
+        SWF(f4C) SWF(f50) SWF(f54)
+        SWU(u58) SWU(u5C) SWU(u60) SWU(u64) SWU(u68) SWU(u6C)
+        SWF(f70) SWF(f74) SWF(f78) SWF(f7C)
+        SWU(u80) SWU(uA4) SWU(uA8) SWU(uAC) SWU(uB0)
+        if (arg3 == 0) SWU(uB4)
         index = 0;
-        while (index < M2C_FIELD(REC, u32 *, 0xB4)) {
+        while (index < REC->uB4) {
             fn_8001F974(arg0, arg1, arg2, index, arg3);
             index++;
         }
-        if (arg3 != 0) SWU(0xB4)
+        if (arg3 != 0) SWU(uB4)
 #undef SWF
 #undef SWU
 #undef REC
@@ -13922,6 +13931,7 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
 #pragma opt_strength_reduction reset
 #pragma cplusplus off
 #pragma scheduling 7400
+#pragma opt_store_scheduling off
 M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
  M2C_UNK fn_8039E338(s32,s32,s32);
  M2C_UNK fn_8039E544();
@@ -32879,11 +32889,11 @@ if(!fn_800539CC(arg0))goto fail;
 count=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),u32*,0));
 for(i=0;i<count;i++){
 p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[i],f32**,4);
-if(SwapF32Pair_8005F35C(p)<lbl_805714E8)goto fail;
-M2C_FIELD(arg0,f32*,0xA4)+=SwapF32Pair_8005F35C(p);
+if(ReadSwapF32(p)<lbl_805714E8)goto fail;
+M2C_FIELD(arg0,f32*,0xA4)+=ReadSwapF32(p);
 }
 d.p=M2C_FIELD(arg0,void**,0x2C);
-if((s32)SwapU32_80048E44(M2C_FIELD(d.p,u32*,0xAC))==1){duration=SwapF32Pair_8005F35C(&M2C_FIELD(d.p,f32*,0xB8));M2C_FIELD(arg0,f32*,0xA8)=(f32)M2C_FIELD(arg0,s32*,0x80)*duration;}
+if((s32)SwapU32_80048E44(M2C_FIELD(d.p,u32*,0xAC))==1){duration=ReadSwapF32(&M2C_FIELD(d.p,f32*,0xB8));M2C_FIELD(arg0,f32*,0xA8)=(f32)M2C_FIELD(arg0,s32*,0x80)*duration;}
 M2C_FIELD(arg0,f32*,0xAC)=lbl_805714EC/fn_80381560(M2C_FIELD(arg0,s32*,0x90));
 M2C_FIELD(arg0,f32*,0xB0)=lbl_805714EC/fn_80381560(M2C_FIELD(arg0,s32*,0x94));
 return;
@@ -40060,7 +40070,7 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     u32 t3, t2, t1, t0;
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
-    f32 a, c, b;
+    f32 b, c, a;
     a = M2C_FIELD(arg2, f32 *, 0x60);
     c = M2C_FIELD(arg2, f32 *, 0x68);
     x = -a;
