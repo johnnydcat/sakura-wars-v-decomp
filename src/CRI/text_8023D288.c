@@ -1259,14 +1259,7 @@ static inline void HookReportInvokeFn(void *report, void *message) {
     void (*fn)(s32, void *) = M2C_FIELD(report, void (**)(s32, void *), 0);
     fn(M2C_FIELD(report, s32 *, 4), message);
 }
-static inline void HookReportSlotRef(HookState *state, const u8 *message) {
-    void fn_80249920(s32, M2C_UNK, s32, s32);
-    if (message == NULL) state->report.Invoke(NULL);
-    else {
-        fn_80249920((s32)state->message, 0x100, (s32)message, 0xFF);
-        if (state->report.fn) state->report.Invoke(state->message);
-    }
-}
+
 static inline void HookReport2(HookState *state, const u8 *message) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
 
