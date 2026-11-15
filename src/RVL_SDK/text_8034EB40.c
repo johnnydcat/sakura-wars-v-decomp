@@ -2348,7 +2348,6 @@ return (s32)p;
 #pragma opt_loop_invariants on
 #pragma opt_loop_invariants on
 #pragma opt_loop_invariants on
-#pragma global_optimizer off
 #pragma push
 #pragma opt_strength_reduction off
 s32 fn_8034FEF0(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
