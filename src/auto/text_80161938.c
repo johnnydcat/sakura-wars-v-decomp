@@ -9774,7 +9774,7 @@ void fn_801754C8(void *arg0) {
 
 
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 s32 fn_80175520(void *arg0, void *arg1) {
  s32 fn_8000D7B8(s32);
  M2C_UNK fn_8037EEDC(s32,s32,s32);
@@ -9787,10 +9787,10 @@ s32 fn_80175520(void *arg0, void *arg1) {
  s32 alloc, value, size;
  void *obj, *obj2, *entry, *entry2;
  u32 j, i2, j2, n;
- s32 i;
+ u32 i;
  s32 dataoff,itemoff,itemoff2,off,slot2,off2;
  void *res,*data,*module;
- void *zero = NULL;
+ void *zero;
  u32 count;
  count=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),u32*,0x1C);
  size=count*8;
@@ -9798,6 +9798,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  M2C_FIELD(arg0,s32*,0x114)=alloc;
  if(!alloc) goto fail;
  fn_8037EEDC(alloc,0,size);
+ zero=NULL;
  for(i=0,off=0;i<count;off+=0x17C,i++) {
  u8 *tbl;
  module=M2C_FIELD(lbl_8056FFBC,void**,0x50);
