@@ -4539,6 +4539,8 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     fn_802371E8();
 }
 
+#pragma push
+#pragma scheduling 604
 M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
@@ -4566,6 +4568,7 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     fn_802371E0();
     fn_802371E8();
 }
+#pragma pop
 
 void fn_8022EE88(void *arg0) {
     void fn_802371DC(void);
