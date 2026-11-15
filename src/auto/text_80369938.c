@@ -2214,7 +2214,6 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 #pragma push
 #pragma optimization_level 3
 #pragma cplusplus off
-void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
 #pragma cplusplus reset
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
@@ -3885,7 +3884,7 @@ extern const f32 lbl_80575718,lbl_8057571C;
 s32 nv;
 V4_8036DB68 *base,*buf,*tmprow,*src;
 s32 n1,n2,rows,pstep,pos,inner,i,idx,angle,j,r14,r3,tmp,astep;
-f32 one,x,y,sinv,cosv,zc,fx,fy;
+f32 sinv,one,x,y,cosv,zc,fx,fy;
 struct { f32 value; } sz,sy,sx;
 f32 zero;
 void *ctx=(void*)lbl_805709A0;
