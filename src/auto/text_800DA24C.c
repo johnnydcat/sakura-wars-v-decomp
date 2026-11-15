@@ -9154,6 +9154,8 @@ s32 fn_80010E2C(s32,s32);
 void *fn_8000D760(s32);
 void *fn_80370FFC(void*,s32,s32);
 void fn_800E4040(void*);
+void *fn_800A8C9C(u32*,u32,s32);
+void *fn_800A8D38(u32*,u32,s32,s32);
 extern const char lbl_803BAA1C[];
 s32 off,row;
 u8 *chunks;
@@ -9170,13 +9172,13 @@ if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
 {
 void *data,*rs,*map;
-data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
+data=fn_800A8C9C(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
-rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
+rs=fn_800A8C9C(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
-map=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x4c54484d,M2C_FIELD(file,s32*,0x4c));
+map=fn_800A8C9C(M2C_FIELD(file,u32**,0x48),0x4c54484d,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
-atlas=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x47545041,M2C_FIELD(file,s32*,0x4c));
+atlas=fn_800A8C9C(M2C_FIELD(file,u32**,0x48),0x47545041,M2C_FIELD(file,s32*,0x4c));
 if(!data || !rs || !map) {fn_800179FC((s32)arg0,(void*)(lbl_803BAA1C+9));goto error;}
 p=fn_8001787C(0x164);
 if(p) p=fn_800AE3C4(p,(s32)arg0,(u32*)data,(u32*)rs);
@@ -9774,13 +9776,15 @@ void fn_800E5C68(s32 arg0) {
     s32 ko;
     s32 offset;
     const ItemTable803BB5B8 *e;
+    char *slot;
     s32 n, i, j, k;
 
     e = &lbl_803BB5B8[arg0];
     n = (e->count + 8) / 9;
-    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
+    slot = lbl_803F7308[arg0];
+    fn_8000ECA8(lbl_803BB628 + 0x18, slot);
     t = *(struct TBox *)&e->tbl;
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < n; ) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
         for (j = 0; j < 3; j++) {
             str = NULL;
@@ -9798,9 +9802,11 @@ void fn_800E5C68(s32 arg0) {
                 fn_8037D0E8(p, 0);
             }
         }
+        i++;
     }
     fn_8000ECA8(lbl_803BB628 + 0x54);
 }
+#pragma scheduling reset
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma global_optimizer reset
@@ -10257,7 +10263,7 @@ void fn_800E6F10(void *arg0) {
     f32 sp14, sp10;
     s32 spC, sp8;
     s32 v;
-    register s32 w;
+    s32 w;
     s32 snd;
 
     obj121 = fn_80095D1C(0x121);
@@ -13096,36 +13102,34 @@ s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
 #pragma global_optimizer on
 void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
     extern M2C_UNK lbl_803BC040[18];
-    extern const s32 lbl_803BBFBC[];
+    extern const u32 lbl_803BBFBC[];
     extern u8 *lbl_803F77F0[];
     M2C_UNK fn_8037EEDC(s32, u8, s32);
     s32 i;
     u8 k;
-    s32 n;
+    u8 n;
     s32 r;
     s32 j;
     u32 c;
     u32 carryCount;
     s32 m;
     u8 q;
-    s32 start;
-    u8 *p;
-    s32 nibble;
 
     if (count == 0) {
         return;
     }
-    n = (u8)lbl_803BC040[count];
+    n = lbl_803BC040[count];
     fn_8037EEDC((s32)dst, 0, n);
     k = 0;
     for (i = count - 1; i >= 0; i--) {
         u8 b = src[i];
+        s32 nibble;
+        u8 *p;
 
-            start=n-lbl_803BBFBC[k];
             p = lbl_803F77F0[k];
             nibble=b&0xF;
  for (r = 0; r < nibble; r++) {
-                for (j = start, m = 0; j < n; j++, m++) {
+                for (j = n-lbl_803BBFBC[k], m = 0; j < n; j++, m++) {
                     dst[j] += p[m];
                 }
             }
@@ -13135,11 +13139,10 @@ void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
                 dst[c] %= 10;
             }
             k++;
-            start=n-lbl_803BBFBC[k];
             p = lbl_803F77F0[k];
             nibble=b>>4;
  for (r = 0; r < nibble; r++) {
-                for (j = start, m = 0; j < n; j++, m++) {
+                for (j = n-lbl_803BBFBC[k], m = 0; j < n; j++, m++) {
                     dst[j] += p[m];
                 }
             }
