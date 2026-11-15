@@ -41,14 +41,6 @@ static inline void ZeroSpan802559F8(s64 *p, s32 n) {
 }
 #pragma pop
 
-#pragma push
-#pragma dont_inline off
-static inline void ZeroRange559F8(s64 *base, s32 from, s32 to) {
-    s32 i;
-    for (i = from; i < to; i++) base[i] = 0;
-}
-#pragma pop
-
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
@@ -9686,13 +9678,13 @@ s32 fn_802559F8(void *arg0) {
 
     a = (s64 *) arg0;
     b = (s64 *) ((u8 *) arg0 + 0x88);
-    ZeroSpan802559F8(a, 17);
-    ZeroSpan802559F8(b, 17);
-    ZeroSpan802559F8(b + 17, 17);
-    ZeroSpan802559F8(b + 34, 17);
+    ZeroRange559F8(a, 0, 17);
+    ZeroRange559F8(a, 17, 34);
+    ZeroRange559F8(b, 17, 34);
+    ZeroRange559F8(b, 34, 51);
     create = M2C_FIELD(arg0, CreateFn *, 0xD3C);
-    ZeroSpan802559F8(b + 51, 17);
-    ZeroSpan802559F8(b + 68, 11);
+    ZeroRange559F8(b, 51, 68);
+    ZeroRange559F8(b, 68, 79);
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
     M2C_FIELD(desc, void **, 0x20) = (u8 *) arg0 + 0x300;
@@ -12772,8 +12764,8 @@ out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1.value);
 a+=stride; b+=stride; out+=2;
 } break;
 case 3: a-=3; b-=3; for(i=0;i<8;i++) {
-am=*(u32*)(a+4); bm=*(u32*)(b+4); at=*(u32*)(a+8);
-a0=*(u32*)a; b0=*(u32*)b; bt.value=*(u32*)(b+8);
+am=*(u32*)(a+4); bm=*(u32*)(b+4);
+a0=*(u32*)a; b0=*(u32*)b; at=*(u32*)(a+8); bt.value=*(u32*)(b+8);
 a0=(a0<<24)|(am>>8); b0=(b0<<24)|(bm>>8);
 a1=(am<<24)|(at>>8); b1.value=(bm<<24)|(bt.value>>8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1.value);
