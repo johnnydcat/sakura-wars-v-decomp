@@ -5399,16 +5399,17 @@ s32 fn_800AC080(void *arg0) {
 extern "C" void fn_800AC0A4(void *arg0) {
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
 
-    if (child == NULL) goto after;
-    delete child;
-    M2C_FIELD(arg0, void **, 0x48) = NULL;
-after:
-    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x8000)) return;
-    if (M2C_FIELD(arg0, void **, 0x3C) == NULL) return;
-    fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-    M2C_FIELD(arg0, void **, 0x3C) = NULL;
-    M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
-    return;
+    if (child != NULL) {
+        delete child;
+        M2C_FIELD(arg0, void **, 0x48) = NULL;
+    }
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+        }
+    }
 }
 #pragma pop
 #pragma cplusplus reset
@@ -11660,12 +11661,12 @@ static inline void InitNodes_B8F94(FontOwnerB8F94 *owner) {
     u8 *p;
     LinkNode_B8F94(&owner->nodes[0], 0, &owner->nodes[1]);
     LinkNode_B8F94(&owner->nodes[126], &owner->nodes[125], 0);
-    p = (u8 *)owner + 0x2c;
-    for (i = 1; i < 125; i++, p += 0x2c) {
+    for (i = 1, p = (u8 *)owner + 0x2c; i < 125; i++) {
         M2C_FIELD(p, void **, 0x5c) = &owner->nodes[i - 1];
         M2C_FIELD(p, void **, 0x58) = &owner->nodes[i + 1];
         M2C_FIELD(p, u32 *, 0x54) = 0;
         M2C_FIELD(p, u16 *, 0x52) = 0;
+        p += sizeof(FontNodeB8F94);
     }
 }
 #pragma opt_strength_reduction off
@@ -12884,9 +12885,10 @@ void fn_800BBD30(s32 arg0) {
     if (i == n) {
         ElemBBD30 *elem;
         ElemBBD30 *array;
+        s32 last;
 
         i--;
-        n--;
+        last = n - 1;
         array = ((ElemBBD30*)state->entries);
         { struct {s32 v;} width;
         s32 height;
@@ -12897,7 +12899,7 @@ void fn_800BBD30(s32 arg0) {
         state->totalWidth = width.v - elem->unk12;
         state->totalHeight = height-elem->unk14; }
         first = array[0].unk0;
-        fn_8037EDD0((s32) array, (s32) (array + 1), n * 0x18);
+        fn_8037EDD0((s32) array, (s32) (array + 1), last * 0x18);
         ((ElemBBD30*)state->entries)[state->row].unk0 = first;
     }
     {
