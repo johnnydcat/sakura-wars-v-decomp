@@ -496,10 +496,6 @@ break;
 }
 }
 
-static inline u32 GrayTerm800930(u32 v, u32 k) {
-    return (v * k + 0xFF) >> 8;
-}
-
 #pragma opt_unroll_loops off
 void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
     void *fn_8037EDD0(void *, const void *, u32);
@@ -563,9 +559,9 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
             b = (c >> 8) & 0xFF;
             g = (c >> 16) & 0xFF;
             r = c >> 24;
-            s = ((u32)g * 150 + 255) / 256;
-            t = ((u32)r * 76 + 255) / 256 + s;
-            gray = ((u32)b * 29 + 255) / 256 + t;
+            s = GrayTerm800930((u32)g, 150);
+            t = GrayTerm800930((u32)r, 76) + s;
+            gray = GrayTerm800930((u32)b, 29) + t;
             t = (gray * kb + 0xFF) >> 8;
             b = (u32)M2C_FIELD(arg0, f32 *, 0x30) + ((b * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
             if (b > 0xFF) b = 0xFF;
