@@ -12792,8 +12792,8 @@ static inline void ReadIndices16D1F8(void *arg0, s32 *dst, ScriptWord16D1F8 *a, 
 }
 
 static inline void ReadEntryIndices16D1F8(void *arg0, s32 *e, ScriptWord16D1F8 *a, ScriptWord16D1F8 *b, ScriptWord16D1F8 *c) {
-    s32 *p;
     s32 k;
+    s32 *p;
     e[1] = fn_801CD8C4(arg0, a, fn_801CD7AC(arg0));
     p = e;
     for (k = 0; k < 2; k++) {
