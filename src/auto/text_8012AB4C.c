@@ -702,8 +702,8 @@ static inline void AddField24COwner(void *owner) {
     s32 mask;
     s32 sum;
 
-    mask = 1 << M2C_FIELD(owner, s32 *, 0x94);
     flag = lbl_8056FF6C;
+    mask = 1 << M2C_FIELD(owner, s32 *, 0x94);
     if (flag == 0) {
         p = lbl_8056FF68;
         sum = mask + M2C_FIELD(p, s32 *, 0x24C);
@@ -9479,7 +9479,7 @@ b0=M2C_FIELD(arg0,u32*,0xB0);
 ac=M2C_FIELD(arg0,u32*,0xAC);
 M2C_FIELD(arg0,u32*,0xB0)=b0|4;
 M2C_FIELD(arg0,u32*,0xAC)=ac|0x200;
-AddField24CMask(1<<M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94));
+AddField24CMask(1<<(u32)M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94));
 fn_801C319C(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,s32*,0x88):0);
 M2C_FIELD(lbl_8056FFBC,s32*,8)=0; M2C_FIELD(arg0,s32*,0x4CC)=11;break;
 case 8:
@@ -15319,17 +15319,19 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     f1 = lbl_80572E20;
     f0 = M2C_FIELD(arg0, f32 *, 0xBC);
     f3 = f2 + f1;
-    flagsB0 = M2C_FIELD(arg0, u32 *, 0xB0) | 0x08000000;
+    flagsB0 = M2C_FIELD(arg0, u32 *, 0xB0);
     f4 = f0 + f1;
     type = M2C_FIELD(arg0, u32 *, 0x454);
     flagsAC = M2C_FIELD(arg0, u32 *, 0xAC);
-    f0 = lbl_80572E28;
-    flagsAC |= 0x2000;
     flagsA4 = M2C_FIELD(arg0, u32 *, 0xA4);
+    f0 = lbl_80572E28;
+    flagsB0 |= 0x08000000;
+    flagsAC |= 0x2000;
     f2 = M2C_FIELD(arg0, f32 *, 0xC0);
     flagsA4 |= 0x02000000;
     f1 = lbl_80572E24;
     f1 = f2 + f1;
+    flagsB0 |= 0x40;
     M2C_FIELD(arg0, void **, 0x10) = vt;
     M2C_FIELD(arg0, void **, 0x34) = vt + 0x38;
     M2C_FIELD(arg0, u32 *, 0xAC) = flagsAC;
@@ -15338,7 +15340,7 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     M2C_FIELD(arg0, f32 *, 0xC4) = f3;
     M2C_FIELD(arg0, f32 *, 0xC8) = f0;
     M2C_FIELD(arg0, u32 *, 0xA4) = flagsA4;
-    M2C_FIELD(arg0, u32 *, 0xB0) = flagsB0 | 0x40;
+    M2C_FIELD(arg0, u32 *, 0xB0) = flagsB0;
     switch (type) {
     case 1:
         M2C_FIELD(arg0, s32 *, 0x4CC) = 0x40;
