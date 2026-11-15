@@ -21,6 +21,10 @@ typedef struct ActorPreset {
     s32 unk14;
     s32 unk18;
 } ActorPreset;
+typedef struct ActorPresetTable5 {
+    ActorPreset t[5];
+    s32 pad;
+} ActorPresetTable5;
 typedef struct Data80128778 {
     u8 r0[5][0x1C];
     u8 r1[0x39][0x1C];
