@@ -23,6 +23,7 @@ typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNo
 #pragma dont_inline off
 #pragma always_inline on
 static inline void CopyRouteNode7ADC(RouteNode7ADC *dst,const RouteNode7ADC *src) { *dst=*src; }
+static inline void RoutePoint7ADC(f32 *p,f32 x,f32 z,f32 y,f32 w) { p[0]=x;p[1]=y;p[2]=z;p[3]=w; }
 #pragma pop
 
 
@@ -3327,7 +3328,7 @@ void fn_801F4A54(void *arg0) {
     void *obj;
     f32 *m;
     f32 *d;
-struct { f32 *p; } d2;
+    f32 *d2;
     V4 col;
     V4 col2;
     V4 t1;
@@ -3386,11 +3387,11 @@ struct { f32 *p; } d2;
         col2 = *(const V4 *) (tbl + 0x380);
         col2.v[3] = M2C_FIELD(arg0, f32 *, 0xDC);
         fn_80362BB0(obj);
-        d2.p = M2C_FIELD(obj, f32 **, 0x120);
-        d2.p[0] = col2.v[0];
-        d2.p[1] = col2.v[1];
-        d2.p[2] = col2.v[2];
-        d2.p[3] = col2.v[3];
+        d2 = M2C_FIELD(obj, f32 **, 0x120);
+        d2[0] = col2.v[0];
+        d2[1] = col2.v[1];
+        d2[2] = col2.v[2];
+        d2[3] = col2.v[3];
     } else if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) != 1) {
         if ((((s32 (*)(s32, void *)) fn_801E7B80)(M2C_FIELD(arg0, s32 *, 0x34), (u8 *) arg0 + 0xE0) % 10) & 4) {
             fn_80362BB0(obj);
@@ -4799,7 +4800,8 @@ f32 fn_80377728(void*,void*); M2C_UNK fn_803A1010();
 extern const f32 lbl_803C7AF8[];
 extern const f32 lbl_80574578,lbl_8057457C,lbl_8057459C,lbl_805745A0;
 RouteNode7ADC node,other;
-f32 point[4],position[4],goal[4],candidate[4];
+MoveVector3848 point;
+f32 position[4],goal[4],candidate[4];
 const RouteNode7ADC *table; s32 i,index,current,newGoal; f32 distance,best,x,z;
 const u8 *base=(const u8*)lbl_803C7AF8;
 switch(arg1) {
@@ -4812,9 +4814,9 @@ case 5: table=(const RouteNode7ADC*)(base+3336); break;
 default: M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
 node=table[M2C_FIELD(arg0,s32*,0x68)];
-*(u32*)&point[0]=0; *(u32*)&point[2]=0; *(u32*)&point[1]=0; *(u32*)&point[3]=0;
-point[0]=node.x; point[2]=node.z;
-((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,point);
+point.x=0; point.z=0; point.y=0; point.w=0;
+*(f32*)&point.x=node.x; *(f32*)&point.z=node.z;
+((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,&point);
 if(fn_80377728((u8*)arg0+0x3C,(u8*)arg0+0x4C)>lbl_8057459C) { M2C_FIELD(arg0,s32*,0x7C)=0; return; }
 M2C_FIELD(arg0,s32*,0x7C)=1; if(M2C_FIELD(arg0,s32*,0x68)==M2C_FIELD(arg0,s32*,0x60)) M2C_FIELD(arg0,s32*,0x80)=1;
 fn_801F52EC(M2C_FIELD(arg0,s32*,0x34),(s32)position);
