@@ -4947,7 +4947,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8271,8 +8271,8 @@ M2C_UNK fn_80244D70(void) {
         }
         cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
-#pragma pop
 }
+#pragma pop
 #pragma peephole reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
@@ -15274,8 +15274,8 @@ extern const char lbl_803CD608[920];
 u8 *entry;
 s32 prev;
 s32 id;
-s32 next;
 s32 count;
+s32 next;
 signed char state;
 u32 len,i;
 if(!arg0) { fn_8023FBE8(lbl_803CD608+0xB1); return -1; }
