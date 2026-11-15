@@ -1297,10 +1297,9 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
                 lbl_80570AD8 = 1;
             }
             color.a = M2C_FIELD(arg4,f32*,0x10);
-            temp_r5 = paletteTable.p + 0x20;
-            color.r = M2C_FIELD(paletteTable.p,f32*,0x20) * lbl_80570AD4;
-            color.g = M2C_FIELD(temp_r5,f32*,4) * lbl_80570AD4;
-            color.b = M2C_FIELD(temp_r5,f32*,8) * lbl_80570AD4;
+            color.r = M2C_FIELD(paletteTable.p + 0x20,f32*,0) * lbl_80570AD4;
+            color.g = M2C_FIELD(paletteTable.p + 0x20,f32*,4) * lbl_80570AD4;
+            color.b = M2C_FIELD(paletteTable.p + 0x20,f32*,8) * lbl_80570AD4;
             GXLoadTexObj(tex3,0);
             fn_803169A0(1, 4, 5, 0);
             c60 = color;
@@ -1311,11 +1310,10 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
         GXCopyTex(M2C_FIELD(arg1,s32*,0x2C), 1);
         fn_803133F0();
         if (arg3 != NULL) {
-            temp_r4 = paletteTable.p + 0x30;
-            color.a = M2C_FIELD(temp_r4,f32*,0xC);
-            color.r = M2C_FIELD(paletteTable.p,f32*,0x30) * lbl_8056FB00;
-            color.g = M2C_FIELD(temp_r4,f32*,0x4) * lbl_8056FB00;
-            color.b = M2C_FIELD(temp_r4,f32*,0x8) * lbl_8056FB00;
+            color.a = M2C_FIELD(paletteTable.p + 0x30,f32*,0xC);
+            color.r = M2C_FIELD(paletteTable.p + 0x30,f32*,0) * lbl_8056FB00;
+            color.g = M2C_FIELD(paletteTable.p + 0x30,f32*,0x4) * lbl_8056FB00;
+            color.b = M2C_FIELD(paletteTable.p + 0x30,f32*,0x8) * lbl_8056FB00;
             temp_f1_6 = (f32)M2C_FIELD(arg3,u16*,4);
             temp_f2_5 = (f32)M2C_FIELD(arg3,u16*,6);
             zero = lbl_805758A0;
@@ -1362,11 +1360,10 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
     fn_80386AB4(&c40, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     fn_803169A0(1, 4, 1, 0);
     GXLoadTexObj(tex1,0);
-    temp_r4_2 = paletteTable.p + 0x40;
-    color.r = M2C_FIELD(paletteTable.p,f32*,0x40) * lbl_8056FAE8;
-    color.g = M2C_FIELD(temp_r4_2,f32*,4) * lbl_8056FAE8;
-    color.b = M2C_FIELD(temp_r4_2,f32*,8) * lbl_8056FAE8;
-    color.a = M2C_FIELD(temp_r4_2,f32*,12);
+    color.r = M2C_FIELD(paletteTable.p + 0x40,f32*,0) * lbl_8056FAE8;
+    color.g = M2C_FIELD(paletteTable.p + 0x40,f32*,4) * lbl_8056FAE8;
+    color.b = M2C_FIELD(paletteTable.p + 0x40,f32*,8) * lbl_8056FAE8;
+    color.a = M2C_FIELD(paletteTable.p + 0x40,f32*,12);
     c30 = color;
     fn_80386AB4(&c30, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     if ((s32) lbl_80570AE0 != 0) {
@@ -17717,9 +17714,6 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
-static inline s32 fn_803A902C_read(void *info, s32 a, s32 b, s32 c) {
-    return fn_803A922C(info, &a, &b, &c);
-}
 #pragma scheduling reset
 #pragma scheduling 7400
 s32 fn_803A902C(s32 arg0, s32 arg1) {
@@ -17903,11 +17897,11 @@ void fn_803A966C(void *arg0, void *arg1)
   void fn_803A57F4();
   extern f32 lbl_80575C2C;
   f32 d;
+  f32 new_var;
   f32 z;
   f32 y;
   f32 x;
   f32 r;
-  float new_var;
   f32 g;
   f32 b;
   if ((arg0 != NULL) && (arg1 != NULL))
