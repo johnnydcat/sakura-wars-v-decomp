@@ -13501,30 +13501,18 @@ void fn_8019E6A8(void *arg0) {
     }
 }
 
-#pragma push
-#pragma scheduling 603
 void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern const char lbl_803C2878[];
     extern f32 lbl_80573508;
-    s32 flags;
-    const char *str;
-    f32 f;
-    s32 zero;
 
-    flags = M2C_FIELD(arg0, s32 *, 4);
-    str = lbl_803C2878;
-    f = lbl_80573508;
-    zero = 0;
-    flags |= 2;
     M2C_FIELD(arg0, s32 *, 0x64) = arg1;
     M2C_FIELD(arg0, s32 *, 0x68) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x60) = zero;
-    M2C_FIELD(arg0, f32 *, 0x6C) = f;
-    M2C_FIELD(arg0, s32 *, 4) = flags;
-    fn_8000ECA8(str + 0x92, arg2);
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    M2C_FIELD(arg0, f32 *, 0x6C) = lbl_80573508;
+    M2C_FIELD(arg0, s32 *, 4) |= 2;
+    fn_8000ECA8(lbl_803C2878 + 0x92, arg2);
 }
-#pragma pop
 
 void fn_8019E74C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(const char *, ...);
@@ -25016,7 +25004,6 @@ void *fn_801B49EC(void *arg0) {
     fn_8037EEDC((u8 *) o + 0x98, 0, 0xF0);
     fn_8037EEDC((u8 *) o + 0x188, 0, 0xF0);
     return o;
-#pragma opt_propagation off
 }
 #pragma pop
 
