@@ -1112,11 +1112,11 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 750
+#pragma scheduling 7400
 void fn_8033D690(void *arg0) {
     f32 scale, inv;
     f32 zero,hi,lo,one,minus;
-    u32 g0,g1;
+    u32 g1,g0,g2;
     f32 sensitivity;
     extern u32 lbl_8057066C;
     s32 clear=0;
@@ -1125,8 +1125,8 @@ void fn_8033D690(void *arg0) {
     p = (Point8033E870 *)((u8 *)arg0 + 0x114);
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
     hi=lbl_805754BC;
-    scale=M2C_FIELD(arg0, f32 *, 0xd0);
     zero=lbl_805754A8;
+    scale=M2C_FIELD(arg0, f32 *, 0xd0);
     M2C_FIELD(arg0, f32 *, 0x528)=minus+lbl_8056F844;
     M2C_FIELD(arg0, f32 *, 0x530)=one-lbl_8056F844;
     M2C_FIELD(arg0, f32 *, 0x52c)=lo+lbl_8056F844;
@@ -1157,12 +1157,12 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x34)=one;
     M2C_FIELD(arg0, f32 *, 0x4e8)=zero;
     M2C_FIELD(arg0, f32 *, 0x38)=zero;
-    g0=*(u32 *)&lbl_80570668; g1=lbl_8057066C;
+    g2=*(u32 *)&lbl_80570668; g1=lbl_8057066C;
     M2C_FIELD(arg0,u32 *,0x40)=g1;
     M2C_FIELD(arg0, f32 *, 0x14)=zero;
     M2C_FIELD(arg0, f32 *, 0xc)=zero;
     M2C_FIELD(arg0, f32 *, 0x10)=minus;
-    M2C_FIELD(arg0,u32 *,0x3c)=g0;
+    M2C_FIELD(arg0,u32 *,0x3c)=g2;
     M2C_FIELD(arg0, f32 *, 0x44)=zero;
     M2C_FIELD(arg0, f32 *, 0x54)=one;
     M2C_FIELD(arg0, f32 *, 0x58)=zero;
