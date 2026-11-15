@@ -445,6 +445,12 @@ typedef struct Big72 {
     u32 w[18];
 } Big72;
 typedef struct DrawQuad { u32 words[16]; } DrawQuad;
+static inline void SetBar801B618C(DrawQuad *v, f32 x0, f32 y0, f32 x1, f32 y1, f32 z, u32 c0, u32 c1) {
+    M2C_FIELD(v,f32*,0)=x0;M2C_FIELD(v,f32*,4)=y0;M2C_FIELD(v,f32*,8)=z;v->words[3]=c0;
+    M2C_FIELD(v,f32*,16)=x0;M2C_FIELD(v,f32*,20)=y1;M2C_FIELD(v,f32*,24)=z;v->words[7]=c0;
+    M2C_FIELD(v,f32*,32)=x1;M2C_FIELD(v,f32*,36)=y0;M2C_FIELD(v,f32*,40)=z;v->words[11]=c1;
+    M2C_FIELD(v,f32*,48)=x1;M2C_FIELD(v,f32*,52)=y1;M2C_FIELD(v,f32*,56)=z;v->words[15]=c1;
+}
 
 extern const DrawQuad lbl_803C4DF0;
 M2C_UNK fn_8036AF3C(s32, f32);
@@ -19055,7 +19061,7 @@ stats=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(x<M2C_FIELD(stats,s32*,0x34)) return 0;
 table=(u8*)stats+0x998;
 if(!table) return 0;
-index=id*16;
+index=id<<4;
 fn_800A6B68(&a,1,index+7);
 if(a.type==0) x=a.value.i;
 else if(a.type==1) x=(s32)a.value.f;
@@ -23545,6 +23551,9 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *obj;
     f32 cur;
     f32 zero;
+    void *next;
+    void *table;
+    u32 index;
 
     sel = -1;
     id = fn_801B2D10((void *)arg0, arg1);
@@ -23554,7 +23563,15 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, u32 *, 0x1B4) = id;
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
     fn_801B39C0(arg0, old);
-    if (Actor_SwapMotion((void *)arg0, id) == NULL) {
+    if (obj = M2C_FIELD(arg0, void **, 0x21C), M2C_FIELD(arg0, void **, 0x1C0) = M2C_FIELD(arg0, void **, 0x1BC), obj == NULL) {
+        next = NULL;
+    } else {
+        index = fn_801B2D10((void *)arg0, id);
+        table = M2C_FIELD(arg0, void **, 0x21C);
+        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
+        else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
+    }
+    if ((M2C_FIELD(arg0, void **, 0x1BC) = next) == NULL) {
         return 0;
     }
     zero = lbl_80573674;
@@ -32541,6 +32558,7 @@ u8 *arg1=(u8*)data;
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
+#pragma opt_propagation off
 extern "C" void fn_801C4808(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF68;
@@ -33492,8 +33510,8 @@ if(M2C_FIELD(config,s32*,0x50)>=0 && !fn_8019AD50(M2C_FIELD(config,s32*,0x50)))r
  if(!found)return 0;
  }
 }
- return 1;
- }
+return 1;
+}
 
  #pragma push
  #pragma cplusplus on
