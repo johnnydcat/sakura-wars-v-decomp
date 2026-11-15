@@ -17685,7 +17685,7 @@ s32 fn_803A942C(s32 *arg0, s32 arg1);
 static inline s32 ParseTrio_803A902C(void *info, s32 a, s32 b, s32 d) {
     return fn_803A922C(info, &a, &b, &d);
 }
-#pragma scheduling 7400
+#pragma scheduling off
 s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
         u8 pad[0xC];
