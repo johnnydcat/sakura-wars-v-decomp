@@ -3887,69 +3887,82 @@ s32 fn_80235B18(void *arg0) {
 #pragma cplusplus off
 void fn_80235B20(void *arg0);
 #pragma cplusplus reset
-void fn_80235B20(void *arg0) {
-    s32 count;
-    s32 b;
-    void *a;
-    s32 ch;
+void fn_80235B20(void *arg0)
+{
+  s32 new_var;
+  s32 count;
+  s32 b;
+  void *a;
+  s32 ch;
+  {
+    s32 size;
+    s32 pos;
+    s32 base;
+    s32 end60;
+    s32 last;
+    s32 first;
+    s32 rem;
+    s32 cur;
+    s32 tmp;
+    s32 extent;
+    size = M2C_FIELD(arg0, s32 *, 0x58);
+    pos = M2C_FIELD(arg0, s32 *, 0x70);
+    base = M2C_FIELD(arg0, s32 *, 0x68);
+    end60 = M2C_FIELD(arg0, s32 *, 0x60);
+    ch = M2C_FIELD(arg0, s32 *, 0x50);
+    count = M2C_FIELD(arg0, s32 *, 0x4C);
+    rem = size - 1;
+    tmp = (pos + size) - 1;
+    last = tmp / size;
+    first = ((size + (end60 - base)) - 1) / size;
+    rem -= tmp % size;
+    count /= ch;
+    cur = M2C_FIELD(arg0, s32 *, 0x6C);
+    extent = first * size;
+    if ((last < first) && (((base + extent) - rem) < (M2C_FIELD(arg0, s32 *, 0x60))))
     {
-        s32 size;
-        s32 pos;
-        s32 base;
-        s32 end60;
-        s32 last;
-        s32 first;
-        s32 rem;
-        s32 cur;
-        s32 tmp;
-        s32 extent;
-
-        size = M2C_FIELD(arg0, s32 *, 0x58);
-        pos = M2C_FIELD(arg0, s32 *, 0x70);
-        base = M2C_FIELD(arg0, s32 *, 0x68);
-        end60 = M2C_FIELD(arg0, s32 *, 0x60);
-        ch = M2C_FIELD(arg0, s32 *, 0x50);
-        count = M2C_FIELD(arg0, s32 *, 0x4C);
-        rem = size - 1;
-        tmp = pos + rem;
-        last = tmp / size;
-        first = (size + (end60 - base) - 1) / size;
-        rem -= tmp % size;
-        count /= ch;
-        cur = M2C_FIELD(arg0, s32 *, 0x6C);
-        extent = first * size;
-        if (last < first && (base + extent - rem) < end60) {
-            first += 1;
-        }
-        if (pos < cur) {
-            cur += rem;
-        }
-        if (count > cur / size) {
-            count = cur / size;
-        }
-        if (count > last) {
-            count = last;
-        }
-        if (count > first) {
-            count = first;
-        }
+      first += 1;
     }
-    if (ch == 2) {
-        a = (void *) M2C_FIELD(arg0, s32 *, 8);
-        b = M2C_FIELD(arg0, s32 *, 0x5C) + M2C_FIELD(arg0, s32 *, 0x68) * 2;
-        fn_80233638(a, M2C_FIELD(arg0, s32 *, 0x48), count * 2, b, b + M2C_FIELD(arg0, s32 *, 0x64) * 2);
-        fn_802336A0(a);
-    } else if (M2C_FIELD(arg0, s32 *, 0xE0) != 0) {
-        a = (void *) M2C_FIELD(arg0, s32 *, 8);
-        b = M2C_FIELD(arg0, s32 *, 0x5C) + M2C_FIELD(arg0, s32 *, 0x68) * 2;
-        fn_8023366C(a, M2C_FIELD(arg0, s32 *, 0x48), count, b, b + M2C_FIELD(arg0, s32 *, 0x64) * 2);
-        fn_802336A0(a);
-    } else {
-        a = (void *) M2C_FIELD(arg0, s32 *, 8);
-        b = M2C_FIELD(arg0, s32 *, 0x5C) + M2C_FIELD(arg0, s32 *, 0x68) * 2;
-        fn_80233604(a, M2C_FIELD(arg0, s32 *, 0x48), count, b, 0);
-        fn_802336A0(a);
+    if (pos < cur)
+    {
+      cur += rem;
     }
+    if (count > (cur / size))
+    {
+      count = cur / size;
+    }
+    if (count > last)
+    {
+      count = last;
+    }
+    if (count > first)
+    {
+      count = first;
+    }
+  }
+  if (ch == 2)
+  {
+    a = (void *) (M2C_FIELD(arg0, s32 *, 8));
+    b = (M2C_FIELD(arg0, s32 *, 0x5C)) + ((M2C_FIELD(arg0, s32 *, 0x68)) * 2);
+    fn_80233638(a, M2C_FIELD(arg0, s32 *, 0x48), count * 2, b, b + ((M2C_FIELD(arg0, s32 *, 0x64)) * 2));
+    fn_802336A0(a);
+  }
+  else
+    if ((M2C_FIELD(arg0, s32 *, 0xE0)) != 0)
+  {
+    a = (void *) (M2C_FIELD(arg0, s32 *, 8));
+    b = (M2C_FIELD(arg0, s32 *, 0x5C)) + ((M2C_FIELD(arg0, s32 *, 0x68)) * 2);
+    new_var = M2C_FIELD(arg0, s32 *, 0x48);
+    fn_8023366C(a, new_var, count, b, b + ((M2C_FIELD(arg0, s32 *, 0x64)) * 2));
+    fn_802336A0(a);
+  }
+  else
+  {
+    a = (void *) (M2C_FIELD(arg0, s32 *, 8));
+    b = (M2C_FIELD(arg0, s32 *, 0x5C)) + ((M2C_FIELD(arg0, s32 *, 0x68)) * 2);
+    fn_80233604(a, new_var, count, b, 0);
+    fn_802336A0(a);
+  }
 }
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw on
@@ -4186,8 +4199,7 @@ void fn_802364F4(void *arg0) {
  base=M2C_FIELD(arg0,u16 **,0x5C);
  left=base+offset;
  if(M2C_FIELD(arg0,s8 *,0xE)==2){
- s32 sel=M2C_FIELD(arg0,s32 *,0x64);
- right=base+(sel+offset);
+ right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset);
  for(i=0;i<n;i++){left[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
  }else{
  for(i=0;i<n;i++) left[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
@@ -4501,6 +4513,7 @@ return arg1;
 #pragma opt_strength_reduction reset
 #pragma push
 #pragma opt_lifetimes off
+#pragma global_optimizer off
 #pragma cplusplus off
 s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10);
 #pragma cplusplus reset
@@ -4512,7 +4525,7 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     s16 x1, x2;
     s32 n;
     s32 b2;
-    s16 state;
+    s16 sample1, sample2, state;
     s32 nextState;
     s32 hi1, hi2, lo1, lo2;
     s32 b1;
@@ -4533,20 +4546,22 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     hist3 = histB[0];
     hist4 = histB[1];
     for (i = 0; i < n; i++) {
-        if (*(s16 *) p & 0x8000) {
+        sample1 = *(s16 *) p;
+        if (sample1 & 0x8000) {
             return i * 2;
         }
         state = statep[0];
         nextState = arg10 + state * arg9;
-        state ^= *(s16 *) p;
+        state ^= sample1;
         x1 = (state & 0x1FFF) + 1;
         statep[0] = nextState & 0x7FFF;
-        if (*(s16 *) (p + 0x12) & 0x8000) {
+        sample2 = *(s16 *) (p + 0x12);
+        if (sample2 & 0x8000) {
             return i * 2;
         }
         state = statep[0];
         nextState = arg10 + state * arg9;
-        state ^= *(s16 *) (p + 0x12);
+        state ^= sample2;
         x2 = (state & 0x1FFF) + 1;
         statep[0] = nextState & 0x7FFF;
         p += 2;
