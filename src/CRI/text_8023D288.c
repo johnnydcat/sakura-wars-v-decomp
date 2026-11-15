@@ -3,6 +3,7 @@
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
+typedef struct CriByteField80247BFC { u8 b0; u8 b1; u8 b2; s8 nch : 8; } CriByteField80247BFC;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 
 #pragma push
@@ -4622,13 +4623,12 @@ void fn_803087A0(void);
 s32 fn_80308C10(void *);
 void *arg0=object;
 u32 start;
+u8 *p=lbl_804552B8;
 u8 *msg;
 u8 *sub;
 u32 wrap, elapsed, now;
 s32 result;
 void (*cb)(s32,u8*,void*);
-u8 *p;
-p=lbl_804552B8;
 if (!arg0) {
 msg=lbl_803CD380+0x118;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -7053,8 +7053,8 @@ M2C_FIELD(arg3,s32*,4)=available;
 if(available<arg2) arg2=available;
 M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
-newPosition=state->position14+arg2;capacity=state->size;
 oldAvailable=state->available10;oldTotal.v=state->total28;
+newPosition=state->position14+arg2;capacity=state->size;
 state->position14= (remainder=newPosition%capacity);
 state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total28=oldTotal.v+M2C_FIELD(arg3,s32*,4);
@@ -7067,8 +7067,8 @@ M2C_FIELD(arg3,s32*,4)=available;
 if(available<arg2) arg2=available;
 M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
-newPosition=state->position18+arg2;capacity=state->size;
 oldAvailable=state->availableC;oldTotal.v=state->total30;
+newPosition=state->position18+arg2;capacity=state->size;
 state->position18= (remainder=newPosition%capacity);
 state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total30=oldTotal.v+M2C_FIELD(arg3,s32*,4);
@@ -8463,13 +8463,20 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void fn_80249920(s32, M2C_UNK, s32, s32);
     extern const u8 lbl_803CE0E0[440];
     HookState *state = &lbl_80460E38;
 
     if ((u32)arg1 > 5) {
-        HookReport(state, lbl_803CE0E0 + 0xE9);
+        { const u8 *message=lbl_803CE0E0 + 0xE9; void *report=&state->report;
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
+else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
     } else if ((u32)arg0 > 7) {
-        HookReport(state, lbl_803CE0E0 + 0x10B);
+        { const u8 *message=lbl_803CE0E0 + 0x10B; void *report=&state->report;
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
+else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -8478,7 +8485,10 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) HookReport(state, lbl_803CE0E0 + 0x131);
+        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; void *report=&state->report;
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
+else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -9570,7 +9580,8 @@ void fn_80247BFC(s32 arg0,s32 arg1) {
  p[1]=flags|1; }
  fn_80247510();
  }else if(arg1==0) {
- for(i=0;i<M2C_FIELD(base,s8*,3);p+=4,i++) {
+ s8 *sbase=(s8*)base;
+ for(i=0;i<sbase[3];p+=4,i++) {
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x58)==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0xd5));return;}
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x68)==0)break;
@@ -10496,7 +10507,8 @@ void fn_80249288(void) {
  callback=(volatile u8 *)p+callbackOff;
  while(p[0x9E8/4]==1) {
  p[0x54/4]++;
- if((result=fn_80245BD0())!=0 && p[0x44/4]!=1) continue;
+ result=fn_80245BD0();
+ if(result==0 || p[0x44/4]==1) {
  if(p[0x44/4]==1) {
  p[0x44/4]=zero;
  fn_803546C0((s32)(p+0x398/4),M2C_FIELD(settings,volatile s32 *,0x18));
@@ -10505,6 +10517,7 @@ void fn_80249288(void) {
  if(func) func(M2C_FIELD(callback,volatile s32 *,4));
  if(result==0 && p[8/4]==1) OSResumeThread(p+0x6B8/4);
  OSSuspendThread((void *)(p+0x398/4));
+ }
  }
  p[0x390/4]=1;
 }
