@@ -10881,6 +10881,7 @@ f32 initial;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
     return arg0;
 }
+#pragma pop
 #pragma cplusplus reset
 #pragma cplusplus reset
 void *fn_8001BDDC(void *arg0, s32 arg1) {
@@ -40351,13 +40352,13 @@ s32 fn_800626D8(void *arg0,void *arg1,s32 arg2,void *arg3) {
 s32 fn_8035F27C(s32,void *,void *,s32);
 s32 fn_8035F198(void);
 f32 fn_803A10FC(void *,void *);
-struct {s32 value;} hit;
 extern const f32 lbl_805716F0;
 f32 sphere[12];
 Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
 f32 fn_803A1194(void *);
 void *next;
 void *self = arg0;
+struct {s32 value;} hit;
 void *p;
 hit.value=M2C_FIELD(arg1,s32*,0x30);
 if(!hit.value) return 0;
