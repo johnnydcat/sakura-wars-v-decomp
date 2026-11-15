@@ -10204,6 +10204,7 @@ s32 fn_80287828(void) {
 
 #pragma push
 #pragma peephole off
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_80287830(void);
 #pragma cplusplus reset
