@@ -987,7 +987,8 @@ if (M2C_FIELD(arg0, void ***, 0x1A8) != NULL) {
 }
 cam = M2C_FIELD(fn_8000FBB0(1), void **, 0x24);
 count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x224);
-for (i = 0, z18 = i, z48 = i, z8 = i, off = 0; i < count; i++, off += 4) {
+z48 = i; z18 = i; z8 = i;
+for (i = 0, off = 0; i < count; i++, off += 4) {
     if (*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + off) == NULL) continue;
     {
         u8 *list = (u8 *)lbl_8056FFBC + 0x64;
@@ -1201,8 +1202,7 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
         m1 = M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + arg2 * 4), void **, 0x34);
         id = M2C_FIELD(u, s32 *, 0x94);
         if (m1 == NULL) continue;
-        m2 = *(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4);
-        m2 = m2 != NULL ? M2C_FIELD(m2, void **, 0x34) : NULL;
+        m2 = *(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4) != NULL ? M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4), void **, 0x34) : NULL;
         if ((!(M2C_FIELD(u, u32 *, 0xAC) & 1) || (M2C_FIELD(u, u32 *, 0x54) & 0x800)) &&
             (M2C_FIELD(arg0, u32 *, 0x1C8) == M2C_FIELD(u, u32 *, 0x454) || (k = fn_801CC724(id)) == 1 || k == 6)) {
             M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + arg2 * 4), u32 *, 0x18) &= 0xF10F7FFF;
@@ -1242,10 +1242,16 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
                 M2C_FIELD(u, u32 *, 0xB4) |= 4;
             }
             if ((M2C_FIELD(u, u32 *, 0xAC) & 1) || (!(M2C_FIELD(u, u32 *, 0x54) & 0x2000) && id != 0x4E23)) {
-                ShowUnitModels35C0(arg0, arg2);
+                M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + arg2 * 4), u32 *, 0x18) |= 0x0EF08000;
+                if (*(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4) != NULL) {
+                    M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4), u32 *, 0x18) |= 0x0EF08000;
+                }
             }
         } else {
-            ShowUnitModels35C0(arg0, arg2);
+            M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + arg2 * 4), u32 *, 0x18) |= 0x0EF08000;
+            if (*(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4) != NULL) {
+                M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + arg2 * 4), u32 *, 0x18) |= 0x0EF08000;
+            }
             M2C_FIELD(u, u32 *, 0xB4) &= ~4;
         }
     }
@@ -3737,6 +3743,7 @@ void fn_80168DA4(s32 arg0, s32 arg1) {
 extern "C" void *fn_80168DAC(void *);
 #pragma cplusplus off
 #pragma push
+#pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 void *fn_80168DAC(void *arg0) {
