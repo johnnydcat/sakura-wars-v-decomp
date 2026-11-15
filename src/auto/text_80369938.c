@@ -255,6 +255,11 @@ extern const f32 lbl_8057571C;
 static inline void SetBoxVertex(f32 *v, f32 x, f32 y, f32 z) {
  v[0]=x; v[1]=y; v[2]=z;
 }
+void fn_80362BB0(void *);
+static inline void SetDrawColor(void *ctx, s32 color) {
+ fn_80362BB0(ctx);
+ M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=color;
+}
 typedef struct { s32 words[3]; } CommandWords12;
 extern const u8 lbl_803DA678[];
 typedef struct { u8 pad[0x18]; u8 config[0x48]; s32 capacity; u8 tail[0xB4]; } PadEntry8037;
@@ -2297,6 +2302,7 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  void *ctx=(void*)lbl_805709A0;
  s32 *p5=arg5;
  u8 *out;
+ u8 *p4=(u8*)arg4;
  s32 p3=arg3,p2=arg2,p1=arg1;
  void *p0=arg0;
  s32 zero;
@@ -2307,8 +2313,8 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  zero=0;
  while(p0) {
  if(fn_8036ABB4(p0)||fn_8036AD0C(p0)||M2C_FIELD(p0,s32*,0xC0)) {
- if(arg4) {
- fn_8038E8AC(M2C_FIELD(arg4,u8**,4)+0x40,M2C_FIELD(arg4,s32*,0x94));
+ if(p4) {
+ fn_8038E8AC(M2C_FIELD(p4,u8**,4)+0x40,M2C_FIELD(p4,s32*,0x94));
  fn_8036BF48(p0);fn_8038E8AC(0,0);
  } else fn_8036BF48(p0);
  }
@@ -2332,7 +2338,7 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  fn_8037EDD0(buf,M2C_FIELD(p0,void**,0xCC),size);
  M2C_FIELD(out,void**,0xA4)=buf;M2C_FIELD(out,s32*,0xA8)=size;
  } else { M2C_FIELD(out,void**,0xA4)=(void*)zero;M2C_FIELD(out,s32*,0xA8)=zero; }
- M2C_FIELD(p0,s32*,0xFC)=zero;M2C_FIELD(out,u8**,0x84)=(u8*)arg4;M2C_FIELD(out,void**,0x80)=(void*)zero;
+ M2C_FIELD(p0,s32*,0xFC)=zero;M2C_FIELD(out,u8**,0x84)=p4;M2C_FIELD(out,void**,0x80)=(void*)zero;
  *p5=(s32)out;p5=(s32*)(out+0x80);
  if(M2C_FIELD(p0,void**,0xC0)) {
  p5=(s32*)fn_8036B3F4(M2C_FIELD(p0,void**,0xC0),p1,p2,p3,(s32)out,p5);if(!p5)return 0;
