@@ -4655,8 +4655,8 @@ void fn_800F5CFC(void *arg0) {
         return;
     }
     {
-        void **list = (void **)(lbl_8056FFBC + 0xBB4);
-        u32 n = ((u32 *)list)[-1];
+        u32 *list = (u32 *)(lbl_8056FFBC + 0xBB4);
+        u32 n = list[-1];
         for (index.value = 0; index.value < n; index.value++) {
             M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
         }
@@ -6395,6 +6395,12 @@ void fn_800F8CA8(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
+static inline void SetListFlag800F8CE0(void **list, u32 n) {
+    u32 i;
+    for (i = 0; i < n; i++) {
+        M2C_FIELD(list[i], u32 *, 0xB0) |= 1;
+    }
+}
 #pragma opt_lifetimes on
 #pragma scheduling 750
 void fn_800F8CE0(void *arg0) {
@@ -6413,10 +6419,9 @@ void fn_800F8CE0(void *arg0) {
     }
     {
         void **list = (void **)(lbl_8056FFBC + 0xBB4);
-        u32 n = ((u32 *)list)[-1];
-        for (index.value = 0; index.value < n; index.value++) {
-            u32 *flags = (u32 *)((u8 *)list[index.value] + 0xB0);
-            *flags |= 1;
+        s32 n = ((s32 *)list)[-1];
+        for (index.value = 0; index.value < (u32)n; index.value++) {
+            M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
         }
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
@@ -13895,11 +13900,11 @@ void fn_801056B0(void *arg0,s32 arg1) {
                 M2C_FIELD(obj,u32*,0xB0)|=0x40;
             } else {
                 obj=*p;
-                x=M2C_FIELD(obj,f32*,0xBC);
                 y=M2C_FIELD(obj,f32*,0xC0);
-                z=M2C_FIELD(obj,f32*,0xC4);
                 ny=y+lbl_80572634;
+                x=M2C_FIELD(obj,f32*,0xBC);
                 nx=x+lbl_80572654;
+                z=M2C_FIELD(obj,f32*,0xC4);
                 nz=z+lbl_80572634;
                 M2C_FIELD(obj,f32*,0xBC)=nx;
                 M2C_FIELD(obj,f32*,0xC0)=ny;
