@@ -28164,7 +28164,7 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 
 #pragma global_optimizer reset
 #pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma opt_common_subs off
 M2C_UNK fn_80047690(s32 *arg0) {
     s32 fn_80381544(f32);
@@ -28177,12 +28177,9 @@ M2C_UNK fn_80047690(s32 *arg0) {
     f32 sp8;
     void *obj;
     u32 raw;
-    s32 z;
-    s32 y;
     f32 t;
     f32 scale;
     f32 base;
-    s32 *const self = arg0;
 
     obj = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(obj, u32 *, 0x20);
@@ -28196,14 +28193,18 @@ M2C_UNK fn_80047690(s32 *arg0) {
     sp30 = sp20;
     fn_803A11D0(&sp10, (char *)arg0 + 0x44, &sp30, M2C_FIELD(&sp30,s32 *,8), M2C_FIELD(&sp30,s32 *,4), M2C_FIELD(&sp30,s32 *,0));
     sp40 = sp10;
-    t = sp40.z;
-    z = fn_80381544(lbl_805713CC * t);
-    t = sp40.y;
-    y = fn_80381544(lbl_805713CC * t);
-    t = sp40.x;
-    M2C_FIELD(self,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
-    M2C_FIELD(self,s32 *,0x38) = z;
-    M2C_FIELD(self,s32 *,0x34) = y;
+    {
+        s32 z;
+        s32 y;
+        t = sp40.z;
+        z = fn_80381544(lbl_805713CC * t);
+        t = sp40.y;
+        y = fn_80381544(lbl_805713CC * t);
+        t = sp40.x;
+        M2C_FIELD(arg0,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
+        M2C_FIELD(arg0,s32 *,0x38) = z;
+        M2C_FIELD(arg0,s32 *,0x34) = y;
+    }
 }
 #pragma pop
 void fn_800477BC(void *arg0) {
