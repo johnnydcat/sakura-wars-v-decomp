@@ -875,13 +875,6 @@ static inline void SetVec3W_8005E058(f32 *dst, f32 x, f32 y, f32 z) {
     f32 w = lbl_80571654;
     SetVec4_80046DF0(dst, x, y, z, w);
 }
-static inline void SetVec3Wd_8005E058(f32 *dst, f32 x, f32 y, f32 z) {
-    f32 w = lbl_80571654;
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-    dst[3] = w;
-}
 static inline void CenterBounds2_8005E058(void *arg0, f32 x, f32 y, f32 z) {
  extern const f32 lbl_8057165C;
  f32 *v = &M2C_FIELD(arg0,f32 *,0x50);
@@ -42364,7 +42357,7 @@ fn_800636FC(self,arg1,arg3,arg4);
 M2C_FIELD(self,void**,0x10)=lbl_803E74C0;
 fn_80069C8C((u8*)self+0x148);
 M2C_FIELD(self,u32*,0)=0x474C4447;
-if(!arg2)arg2=lbl_805709A0;
+if(arg2){ } else { arg2=lbl_805709A0; }
 M2C_FIELD(self,s32*,0x140)=arg2;
 fn_8037EEDC((u8*)self+0xF4,0,0x4C);
 zero.value=0;
