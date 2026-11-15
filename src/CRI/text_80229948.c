@@ -1790,7 +1790,7 @@ typedef struct {
     s32 j;
 } S8044E4F0;
 
-static S8044E4F0 lbl_8044E4F0;
+extern S8044E4F0 lbl_8044E4F0;
 
 #pragma optimization_level 2
 #pragma optimization_level 4
