@@ -1135,11 +1135,11 @@ static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)MEM
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2) {
 void *p;
 switch(tag) {
-case 0x70616E31: { void *a1=arg1; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,a1);return p;}return 0; }
-case 0x70696331: { void *a1=arg1; u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,a1,&copy);return p;}return 0; }
-case 0x74787431: { void *a1=arg1; u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,a1,&copy);return p;}return 0; }
-case 0x776E6431: { void *a1=arg1; u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,a1,&copy);return p;}return 0; }
-case 0x626E6431: { void *a1=arg1; u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,a1,&copy);return p;}return 0; }
+case 0x70616E31: p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,arg1);return p;}return 0;
+case 0x70696331: { u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&copy);return p;}return 0;}
+case 0x74787431: { u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&copy);return p;}return 0;}
+case 0x776E6431: { u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&copy);return p;}return 0;}
+case 0x626E6431: { u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&copy);return p;}return 0;}
 }
 return 0;
 }
