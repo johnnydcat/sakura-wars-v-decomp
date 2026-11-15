@@ -2768,8 +2768,8 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
  f32 x, y;
  if (M2C_FIELD(arg0,s32*,0x14) == 2) {
   obj = ((u8*(*)(void*))fn_8031A0E0)(M2C_FIELD((u8*)arg0+arg1*4,void**,0x2AC));
-  x = 608.0f * M2C_FIELD(obj,f32*,8) * 0.5f;
-  y = 456.0f * M2C_FIELD(obj,f32*,0xC) * 0.5f;
+  x = 608.0f * M2C_FIELD(obj,f32*,8) / 2.0f;
+  y = 456.0f * M2C_FIELD(obj,f32*,0xC) / 2.0f;
   if (M2C_FIELD(arg0,u8*,0x8F)) {
    o = M2C_FIELD(arg0,void**,4);
    x *= M2C_FIELD(o,f32*,0x34);
@@ -2782,7 +2782,7 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0,VPointer250**,0x250)->SetPointer(arg1,0,0,0,0,0.0f,-180.0f);
     obj = M2C_FIELD(arg0,u8**,0x428); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
     M2C_FIELD(arg0,s32*,0x18) = 2;
-    obj = M2C_FIELD(arg0,u8**,0x420); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
+    obj = M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,s32*,0x18)*4,u8**,0x418); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
     obj = M2C_FIELD(arg0,u8**,0x444); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
     M2C_FIELD(arg0,s32*,0x14) = 10;
     M2C_FIELD(arg0,s32*,0) = 0;
@@ -2794,7 +2794,7 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
     if (M2C_FIELD(obj,s32*,0x14) == 1) M2C_FIELD(obj,s32*,0x14) = 0;
     M2C_FIELD(arg0,s32*,0xB8) = 0;
     M2C_FIELD(arg0,s32*,0x18) = 4;
-    obj = M2C_FIELD(arg0,u8**,0x428); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
+    obj = M2C_FIELD((u8*)arg0+M2C_FIELD(arg0,s32*,0x18)*4,u8**,0x418); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
     M2C_FIELD(arg0,s32*,0x14) = 14;
     HBMNotify(arg0, 1);
    }
