@@ -32524,12 +32524,11 @@ extern "C" void fn_801C548C(Arg801C548C arg0) {
   s32 fn_80377264(void *,void *);
   struct Actor {void *p;} actorRef;
   struct Count { s32 *p; } count; s32 *countPtr;
-  struct Self { void *p; } selfRef;
   void **out;
-  u32 n,i;
+  u32 n,i; void *self;
   void *other;
   void *mgr;
-  selfRef.p=(void *)arg0; mgr=lbl_8056FFBC;
+  self=(void *)arg0; mgr=lbl_8056FFBC;
   actorRef=*(struct Actor *)((u8 *)mgr+0x68);
   if(actorRef.p && M2C_FIELD(actorRef.p,s32 *,0x3B4)==1) {
   s32 enabled=0;
@@ -32541,16 +32540,16 @@ extern "C" void fn_801C548C(Arg801C548C arg0) {
   void **p;
   n=M2C_FIELD(lbl_8056FFBC,u32 *,0x3B4);
   p=(void **)((u8 *)lbl_8056FFBC+0x228);
-  for(i=0;i<n;p++,i++) {
-  other=*p;
+  for(i=0;i<n;i++) {
+  other=p[i];
   if(other && other!=actorRef.p && PairCheck548C(actorRef.p,other) && M2C_FIELD(actorRef.p,u32 *,0x454)==M2C_FIELD(other,u32 *,0x454)) {
   if(Actor_IsZero(actorRef.p)) {
   fn_801C8D28(other);
-  if(!fn_803767F0((u8 *)M2C_FIELD(selfRef.p,void **,0x48)+0x2F24,(u8 *)other+0x278)) continue;
+  if(!fn_803767F0((u8 *)M2C_FIELD(self,void **,0x48)+0x2F24,(u8 *)other+0x278)) continue;
   goto add;
   } else {
   fn_801C8D28(other);
-  if(fn_80377264((u8 *)M2C_FIELD(selfRef.p,void **,0x48)+0x2F64,(u8 *)other+0x278)) goto add;
+  if(fn_80377264((u8 *)M2C_FIELD(self,void **,0x48)+0x2F64,(u8 *)other+0x278)) goto add;
   }
   continue;
   add:
