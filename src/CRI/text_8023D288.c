@@ -6409,6 +6409,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  u8 sp48[64],sp8[64];
  void *message;
  s32 remaining, n;
+ s32 *m;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6430,13 +6431,14 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  return;
  }
  if(arg1==1) {
- n=M2C_FIELD(arg0,s32*,0xC);
+ m=(s32 *)arg0;
+ n=m[3];
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
- M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)+=arg2;
- M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
+ M2C_FIELD(arg3,s32*,0)=m[5]+m[4];
+ remaining=m[3];
+ m[4]+=arg2;
+ m[3]=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -8244,8 +8246,6 @@ M2C_UNK fn_80244D08(void) {
 }
 #pragma pop
 #pragma opt_propagation reset
-#pragma push
-#pragma opt_lifetimes off
 #pragma cplusplus off
 M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
@@ -8253,8 +8253,7 @@ M2C_UNK fn_80244D70(void);
 M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
 #pragma peephole off
-#pragma cplusplus on
-extern "C" M2C_UNK fn_80244D70(void) {
+M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
@@ -8269,12 +8268,10 @@ extern "C" M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb->fn(HookCallback_GetArgRef(*cb));
+        cb->fn(HookCallback_GetArg(cb));
     }
 }
-#pragma cplusplus reset
 #pragma peephole reset
-#pragma pop
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
