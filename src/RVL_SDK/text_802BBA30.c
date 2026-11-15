@@ -1131,7 +1131,7 @@ void fn_802BBA30(const u8 *rm) {
  extern char lbl_8056F610[5];
  extern s32 lbl_805702A4;
  extern s16 lbl_8057026C,lbl_8057026E;
- extern volatile u32 lbl_80570270,lbl_8057027C;
+ extern volatile u32 lbl_80570270,lbl_80570278,lbl_8057027C;
  extern s32 lbl_80570290;
  u32 nonInter, mode;
  
