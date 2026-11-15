@@ -1829,19 +1829,20 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode(fn_8030FE40(fn_80348DF0(), (u8 *) arg4 + 0x9C, (u8 *) arg4 + 0xA0, (void *) fn_80348F90, arg4));
 }
 
-#pragma scheduling 7400
+#pragma scheduling 604
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
 void OSReport(const char *, ...);
 u32 path;
 if(arg0==0 || arg0==-106) {
+void *ctx = arg1;
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
-if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
+arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)ctx+0xB0,(void*)fn_80348F90,ctx);
+if(arg0) M2C_FIELD(ctx, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),ctx);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
 a=M2C_FIELD(arg1,u32 *,0x90);
@@ -1855,7 +1856,7 @@ if(d+b>33) bits|=2;
 if(e+a>0x4400) bits|=4;
 if(f+b>4000) bits|=8;
 *M2C_FIELD(arg1,u32 **,0x98)=bits;
-M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(0),arg1);
+M2C_FIELD(ctx, void (**)(s32, void *), 4)(nandConvertErrorCode(0),ctx);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==21) {
 u32 a=M2C_FIELD(arg1, u32 *, 0xA4),b=M2C_FIELD(arg1, u32 *, 0xA8),c=M2C_FIELD(arg1, u32 *, 0x9C),d=M2C_FIELD(arg1, u32 *, 0xA0);
 u32 e=a>0x4400?0:0x4400-a, f=b>4000?0:4000-b;
@@ -1864,8 +1865,8 @@ if(e<g) g=e;
 *M2C_FIELD(arg1,u32 **,0xC)=g;
 if(f<h) h=f;
 *M2C_FIELD(arg1,u32 **,0x10)=h;
-M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(0),arg1);
-} else { OSReport(lbl_80427934,lbl_8042791C); M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(-117),arg1); }
+M2C_FIELD(ctx, void (**)(s32, void *), 4)(nandConvertErrorCode(0),ctx);
+} else { OSReport(lbl_80427934,lbl_8042791C); M2C_FIELD(ctx, void (**)(s32, void *), 4)(nandConvertErrorCode(-117),ctx); }
 } else M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 }
 s32 reserveFileDescriptor(void);
