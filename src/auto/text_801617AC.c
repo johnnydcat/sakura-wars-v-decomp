@@ -9,6 +9,7 @@ TagEntry lbl_80402F08_t[10] = {{{1}}};
 static TagEntry lbl_80403020[6] = {{{1}}};
 static TagEntry lbl_804030C8[4] = {{{1}}};
 static TagEntry lbl_80403138[2] = {{{1}}};
+extern TagGroups lbl_80402F08;
 
 static inline s32 SwapTag(s32 tag) {
     s32 v = tag;
