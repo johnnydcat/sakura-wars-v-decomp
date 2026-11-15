@@ -18962,7 +18962,6 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     fn_8000ECA8(lbl_803BCBA0 + 0x3E);
     return self;
 }
-#pragma scheduling reset
 #pragma pop
 #pragma cplusplus reset
 
