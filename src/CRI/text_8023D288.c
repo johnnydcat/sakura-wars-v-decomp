@@ -8321,7 +8321,6 @@ void fn_80244ED8(s32 arg0) {
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 #pragma use_lmw_stmw on
-#pragma peephole off
 #pragma cplusplus off
 s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 #pragma cplusplus reset
