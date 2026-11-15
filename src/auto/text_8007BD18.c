@@ -34,7 +34,7 @@ typedef struct { s32 unk00, unk04; DstRecord8007 d[10]; InitRecord8007 tail; } D
 typedef struct { u8 pad[0x160]; InitRecord8007 s[10]; } Src8007;
 
 #pragma use_lmw_stmw on
-#pragma optimization_level 3
+#pragma optimization_level 4
 #pragma cplusplus off
 #pragma use_lmw_stmw on
 void fn_8007BD18(void) {
