@@ -275,6 +275,7 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(saved);
     return 0;
 }
+#pragma scheduling reset
 #pragma opt_lifetimes reset
 #pragma pop
 #pragma scheduling reset
@@ -295,17 +296,13 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 size;
     u32 addr;
     s32 level;
-    u8 cnt;
 
     level = OSDisableInterrupts();
     do {
         fn_80214F44(0x34000000, &spA, 1);
     } while (spA & 4);
     size = (arg1 + 3) & ~3;
-    cnt = lbl_8056F588;
-    cnt++;
-    lbl_8056F588 = cnt;
-    addr = EXI_bufAddr(cnt) | 0x80000000;
+    addr = EXI_nextBuffer(&lbl_8056F588);
     while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -514,7 +511,8 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
     while (arg2 > 0) {
-        data = *src++;
+        data = *src;
+        src++;
         err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
