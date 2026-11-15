@@ -4819,7 +4819,6 @@ memcpy(lbl_804AA450,arg1+13,9);
 WPADiDecode(arg0,arg1+13,9,0);
 if(M2C_FIELD(p,s32*,0x840) && fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,9)==0 && M2C_FIELD(sp8,s8*,0x29)==0) M2C_FIELD(sp8,s8*,0x29)=-7;
 }
-#pragma global_optimizer off
 #pragma global_optimizer on
 void fn_802CAEA0(u8 chan,u8 *data,void *arg2) {
  void fn_802C9480(s32,void**,u32,void*,s32);
