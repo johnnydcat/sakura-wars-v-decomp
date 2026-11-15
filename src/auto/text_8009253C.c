@@ -75,7 +75,6 @@ static inline void CopyElem8009(Elem8009 *d, s16 a, s16 b, s16 c, s16 e, s32 y, 
 d->v[0]=a; d->v[1]=b; d->v[2]=c; d->v[3]=e;
 d->a.y=y; d->a.x=x; d->b.y=w; d->b.x=z;
 }
-static inline f32 Conv80092(u32 v) { return (f32)v; }
 static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
     if (v > max) {
         v = max;
@@ -220,7 +219,7 @@ void fn_80092828(void *arg0) {
             idx1 = 5;
             idx2 = 4;
         }
-        scale = (f32)M2C_FIELD(lbl_8043B210, u32 *, 0);
+        scale = Conv80092(M2C_FIELD(lbl_8043B210, u32 *, 0));
         M2C_FIELD(p->obj, f32 *, 0x2C) = scale * M2C_FIELD(globals.p, f32 *, 0x44);
         p->unk98 = fn_80092AF8(arg0, (s16)fn_8037F71C(p->obj, idx1), p->unk98);
         p->unk9C = fn_80092AF8(arg0, -(s16)fn_8037F71C(p->obj, idx2), p->unk9C);
