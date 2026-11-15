@@ -6,6 +6,21 @@ static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
 
+typedef struct {
+    u8 pad0[8];
+    u32 a;
+    u32 pad1;
+    u32 b;
+    u32 pad2;
+    u32 c;
+    u8 pad3[0x5C];
+} Rec_801497E4;
+
+static inline void SetRecAB_801497E4(Rec_801497E4 *r, u32 a, u32 b) {
+    r->a = SwapU32(a);
+    r->b = SwapU32(b);
+}
+
 
 #pragma push
 #pragma opt_instruction_scheduling on
