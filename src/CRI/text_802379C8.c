@@ -5298,6 +5298,7 @@ static inline void CriSetState349(u8 *self, u8 ready, s32 state) {
 }
 #pragma push
 #pragma scheduling 604
+#pragma dont_inline off
 #pragma cplusplus off
 s32 fn_8023C3CC(s32 arg0);
 #pragma cplusplus reset
