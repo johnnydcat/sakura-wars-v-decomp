@@ -10,6 +10,7 @@ f32 x1,y1,y0,x0=r[0],t1;
 u32 color=(alpha<<24)|0xffffff;
 v[0].x=x0;y0=r[1];v[0].y=y0;v[0].z=0.0f;y1=r[3];x1=r[2];
 v[0].u=u;v[0].v=t;v[0].color=color;
+v[1].x=x0;v[1].y=y1;
 t1=t+height;
 v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=u;v[1].v=t1;v[1].color=color;
 v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=u+width;v[2].v=t;v[2].color=color;
