@@ -24042,7 +24042,7 @@ void fn_8003C930(void *arg0) {
                 s32 i;
                 for (i = 0; i < (s32)SwapU32_80048E44(M2C_FIELD((p2c = M2C_FIELD(arg0, void **, 0x2C)), u32 *, 0x58)); i++) {
                     if ((s32)SwapU32_80048E44(M2C_FIELD(p2c, u32 *, 0x5C)) == 1 &&
-                        (f32)M2C_FIELD(arg0, s32 *, 0x7C) >= SwapF32_8004B150(&M2C_FIELD(p2c, f32 *, 0x60))) {
+                        (f32)M2C_FIELD(arg0, s32 *, 0x7C) >= ReadSwapF32(&M2C_FIELD(p2c, f32 *, 0x60))) {
                         break;
                     }
                     fn_8003D2D0(arg0, fn_8003F614(arg0), 0);
@@ -30050,9 +30050,8 @@ void fn_8004B81C(void *arg0) {
     if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8);
         t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
-        t = t * t;
         v = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4);
-        t = lbl_80571454 * t;
+        t = lbl_80571454 * (t * t);
         u = __lwbrx(&v, 0);
         M2C_FIELD(arg0, f32 *, 0x34) = t * *(f32 *)&u;
     }
@@ -33902,10 +33901,7 @@ extern "C" void fn_800544A8(void *arg0, s32 arg1) {
                         p1C = &sp1C;
                         p14 = &sp14;
                         pC = &spC;
-                        i = 0;
-                        src_off = 0;
-                        off = 0;
-                        zero = 0;
+                        zero = i = src_off = off = 0;
                         do {
                             temp_r17 = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x2C) + src_off, void **, 0x38), void **, 4), void **, 0), void **, 4);
                             sp64 = M2C_FIELD(temp_r17, f32 *, 0);
@@ -40051,6 +40047,7 @@ static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
 }
 #pragma scheduling off
 void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
+    u32 t3, t2, t1, t0;
     struct Quat { f32 x, y, z, w; };
     struct Quat sp18;
     struct Quat sp8;
@@ -40067,14 +40064,18 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     w = M2C_FIELD(arg2, f32 *, 0x6C);
     sp8.x = x;
     sp8.y = y;
-    M2C_FIELD(&sp18, u32 *, 0) = M2C_FIELD(&sp8, u32 *, 0);
+    t0 = M2C_FIELD(&sp8, u32 *, 0);
     sp8.z = z;
-    M2C_FIELD(&sp18, u32 *, 4) = M2C_FIELD(&sp8, u32 *, 4);
+    t1 = M2C_FIELD(&sp8, u32 *, 4);
     sp8.w = w;
-    M2C_FIELD(&sp18, u32 *, 8) = M2C_FIELD(&sp8, u32 *, 8);
-    M2C_FIELD(&sp18, u32 *, 0xC) = M2C_FIELD(&sp8, u32 *, 0xC);
+    t2 = M2C_FIELD(&sp8, u32 *, 8);
+    t3 = M2C_FIELD(&sp8, u32 *, 0xC);
+    M2C_FIELD(&sp18, u32 *, 0) = t0;
+    M2C_FIELD(&sp18, u32 *, 4) = t1;
     rx = sp18.x;
+    M2C_FIELD(&sp18, u32 *, 8) = t2;
     ry = sp18.y;
+    M2C_FIELD(&sp18, u32 *, 0xC) = t3;
     rz = sp18.z;
     rw = sp18.w;
     M2C_FIELD(arg2, f32 *, 0x60) = rx;
@@ -45484,13 +45485,13 @@ s32 y;
 void *p;
 s32 x;
 char *base=lbl_803E7708;
-s32 *a;
+volatile s32 *a;
 s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-a=(s32 *)base;
+a=(volatile s32 *)base;
 b=(s32 *)(base+0x10);
 while(p) {
 fn_8039F0F0((f32)x,(f32)y,base+0x208,
