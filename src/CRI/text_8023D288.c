@@ -10583,6 +10583,8 @@ void fn_8024935C(void);
 #pragma cplusplus off
 void fn_8024935C(void);
 #pragma cplusplus reset
+#pragma push
+#pragma optimization_level 3
 void fn_8024935C(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
