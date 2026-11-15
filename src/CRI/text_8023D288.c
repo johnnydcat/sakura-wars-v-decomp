@@ -8268,8 +8268,8 @@ M2C_UNK fn_80244D70(void) {
         }
         cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
-#pragma pop
 }
+#pragma pop
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
