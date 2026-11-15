@@ -1338,6 +1338,7 @@ cur->notify(begin,end);
 }
 }
 #pragma cplusplus on
+template void NotifyRangeAggregateT<NotifyNode>(s32, s32);
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 #pragma opt_lifetimes on
@@ -1926,7 +1927,7 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
- CallbackNode *node;
+ register CallbackNode *node;
  struct { GroupLink *p; } link;
  CallbackGroup *group;
  if(arg0!=0) {
