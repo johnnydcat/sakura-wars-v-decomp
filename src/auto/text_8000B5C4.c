@@ -42367,8 +42367,10 @@ void fn_80066F48(void *arg0) {
 
 extern s32 lbl_805709A0;
 static inline s32 DefaultContext_80066FA4(s32 ctx) {
-    if (ctx) return ctx;
-    return lbl_805709A0;
+    if (ctx == 0) {
+        ctx = lbl_805709A0;
+    }
+    return ctx;
 }
 #pragma cplusplus on
 #pragma opt_common_subs off
