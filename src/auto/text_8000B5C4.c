@@ -816,6 +816,14 @@ static inline f32 RandAroundP_8003D2D0(const f32 *base, f32 half, f32 range) {
     f32 r = *base - half * lbl_8057124C + fn_8039E128(range);
     return r;
 }
+static inline f32 AddHalfP_8003D2D0(const f32 *base, f32 half) {
+    f32 r = *base + half * lbl_8057124C;
+    return r;
+}
+static inline f32 SubHalfP_8003D2D0(const f32 *base, f32 half) {
+    f32 r = *base - half * lbl_8057124C;
+    return r;
+}
 extern const f32 lbl_805710E0, lbl_805710F8;
 static inline void RandDir_8002DC58(f32 *dir) {
     f32 x = fn_8039E128(lbl_805710F8) - lbl_805710E0;
@@ -24311,8 +24319,8 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
         SetVec4_80046DF0(pos, SWF(0x8), SWF(0xC), SWF(0x10), lbl_80571234);
     }
 #define RNDV(v) SetVec4_80046DF0(v, fn_8039E128(lbl_80571248) - lbl_80571234, fn_8039E128(lbl_80571248) - lbl_80571234, fn_8039E128(lbl_80571248) - lbl_80571234, lbl_80571234)
-#define JM(i, o) (pos[i] - lbl_8057124C * SWF(o))
-#define JP(i, o) (pos[i] + lbl_8057124C * SWF(o))
+#define JM(i, o) (pos[i] - SWF(o) * lbl_8057124C)
+#define JP(i, o) (pos[i] + SWF(o) * lbl_8057124C)
 #define JR(i, o) RandAroundP_8003D2D0(&pos[i], SWF(o), SWF(o))
 #define OUT(xx, yy, zz) SetVec4_80046DF0((f32 *)((u8 *)arg1 + 0x20), xx, yy, zz, lbl_80571234)
     data = M2C_FIELD(arg0, u32 **, 0x2C);
