@@ -6918,12 +6918,15 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
-#pragma scheduling 7450
+#pragma scheduling 7400
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
+    s64 hi;
 
     arg1 = arg2;
-    return (((s64) carry + arg0) << 32) | arg1;
+    hi = carry;
+    hi = arg0 + hi;
+    return (hi << 32) | arg1;
 }
 #pragma scheduling reset
 
@@ -8331,8 +8334,7 @@ if(M2C_FIELD(cbarg,s32*,0x2038)!=8) fn_802709C0((s32)cbarg,M2C_FIELD(cbarg,s32*,
 }
 return 0;
 }
-obj=M2C_FIELD((u8*)state+(id-0xBC)*4,s32*,0x40);
-if(obj) {
+if((obj=M2C_FIELD((u8*)state+(id-0xBC)*4,s32*,0x40))!=0) {
 cbarg=M2C_FIELD(state,void**,0x154);
 cb=M2C_FIELD(state,void(**)(void*,s32),0x150);
 if(((s32(*)(s32,s32))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x24))(obj,0)<size) remaining=0;
