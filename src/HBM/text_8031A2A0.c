@@ -94,6 +94,18 @@ static inline void HBMVoiceClear8031B150(HBMVoice *v, u8 *hi, HBMVoice *third) {
     M2C_FIELD(hi,void**,0x46B0)=hi+0x4700;
     M2C_FIELD(hi,u32*,0x4334)=zero; M2C_FIELD(hi,u32*,0x4338)=zero; M2C_FIELD(hi,u32*,0x433C)=zero; M2C_FIELD(hi,u32*,0x4340)=zero; M2C_FIELD(hi,u32*,0x4348)=zero;
 }
+static inline void HBMVoiceClear2_8031B150(HBMVoice *v, u8 *hi, HBMVoice *third) {
+    v[0].active=0; v[0].next=0; v[0].prev=0;
+    v[1].active=0; v[1].next=0; v[1].prev=0;
+    third[0].active=0; third[0].next=0; third[0].prev=0;
+    M2C_FIELD(hi,u8*,-0x4760)=0; M2C_FIELD(hi,u32*,-0x475C)=0; M2C_FIELD(hi,u32*,-0x4758)=0;
+    M2C_FIELD(hi,u8*,-0x1934)=0; M2C_FIELD(hi,u32*,-0x1930)=0; M2C_FIELD(hi,u32*,-0x192C)=0;
+    M2C_FIELD(hi,u8*,0x14F8)=0; M2C_FIELD(hi,u32*,0x14FC)=0; M2C_FIELD(hi,u32*,0x1500)=0;
+    M2C_FIELD(hi,u8*,0x4324)=0; M2C_FIELD(hi,u32*,0x4328)=0; M2C_FIELD(hi,u32*,0x432C)=0;
+    M2C_FIELD(hi,u32*,0x46B4)=0; M2C_FIELD(hi,u32*,0x46B8)=0;
+    M2C_FIELD(hi,void**,0x46B0)=hi+0x4700;
+    M2C_FIELD(hi,u32*,0x4334)=0; M2C_FIELD(hi,u32*,0x4338)=0; M2C_FIELD(hi,u32*,0x433C)=0; M2C_FIELD(hi,u32*,0x4340)=0; M2C_FIELD(hi,u32*,0x4348)=0;
+}
 #pragma pop
 static inline f32 U16ToFloat8031(u16 value, const f64 *bias) {
     union { f64 d; struct { u32 hi, lo; } w; } convert;
