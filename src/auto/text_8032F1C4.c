@@ -387,6 +387,37 @@ L_8032F26C:
     blr
 }
 #pragma scheduling reset
+#pragma push
+#pragma dont_inline off
+/* The SDK's fast float/u16 casts through the paired-single quantiser (GQR3), as in the SS decomp's OSFastCast.h (CC0). */
+static inline u16 __OSf32tou16(register f32 arg) {
+    f32 a;
+    register f32 *ptr = &a;
+    u16 r;
+
+    asm {
+        psq_st arg, 0(ptr), 1, 3
+    }
+
+    r = *(u16 *)ptr;
+    return r;
+}
+static inline void OSf32tou16(f32 *in, volatile u16 *out) {
+    *out = __OSf32tou16(*in);
+}
+static inline f32 __OSu16tof32(register u16 *arg) {
+    register f32 ret;
+
+    asm {
+        psq_l ret, 0(arg), 1, 3
+    }
+
+    return ret;
+}
+static inline void OSu16tof32(u16 *in, volatile f32 *out) {
+    *out = __OSu16tof32(in);
+}
+
 f32 fn_8032F2C0(f32 farg0, f32 farg1) {
     typedef struct {
         f32 a;
@@ -462,14 +493,13 @@ f32 fn_8032F2C0(f32 farg0, f32 farg1) {
         f32 frac;
         f32 a;
         f32 b;
+        f32 fidx;
 
-        v = farg0 / den * p[3];
-        idx = v;
-        frac = v - (f32) idx;
-        a = lbl_80425230[idx].a;
-        b = lbl_80425230[idx].b;
-        b = frac * b;
-        a = a + b;
+        v = farg0 / den; v = v * p[3];
+        OSf32tou16(&v, &idx);
+        OSu16tof32(&idx, &fidx);
+        b = (v - fidx) * lbl_80425230[idx].b;
+        a = b + lbl_80425230[idx].a;
         return bias - a;
     } else {
         u16 idx;
@@ -477,17 +507,17 @@ f32 fn_8032F2C0(f32 farg0, f32 farg1) {
         f32 frac;
         f32 a;
         f32 b;
+        f32 fidx;
 
-        v = farg0 / den * p[3];
-        idx = v;
-        frac = v - (f32) idx;
-        a = lbl_80425230[idx].a;
-        b = lbl_80425230[idx].b;
-        b = frac * b;
-        a = a + b;
+        v = farg0 / den; v = v * p[3];
+        OSf32tou16(&v, &idx);
+        OSu16tof32(&idx, &fidx);
+        b = (v - fidx) * lbl_80425230[idx].b;
+        a = b + lbl_80425230[idx].a;
         return bias + a;
     }
 }
+#pragma pop
 
 s32 fn_8032F480(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
     if (M2C_FIELD(arg0, u32 *, 0) != arg1) {
