@@ -1281,11 +1281,11 @@ cur->notify(begin,end);
 }
 }
 static inline void NotifyRangeNodesFrom(NotifyNode *node, s32 begin, s32 end) {
-NotifyNode *cur;
+NotifyNode *next;
 while(node!=(NotifyNode*)&GetRangeList()->next) {
-cur=node;
-node=(NotifyNode*)node->next;
-cur->notify(begin,end);
+next=(NotifyNode*)node->next;
+node->notify(begin,end);
+node=next;
 }
 }
 static inline void NotifyRangeNodesRev(s32 begin, s32 end, NotifyNode *node) {
