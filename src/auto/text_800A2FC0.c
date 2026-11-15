@@ -12834,13 +12834,9 @@ M2C_UNK fn_800BBCE0(void *arg0) {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline s32 SubBBD30(s32 a, s32 b) {
     return a - b;
 }
-#pragma pop
 typedef struct BBD30StateView {
  u8 pad0[0x18]; void *entries; s32 width; s32 count;
  u8 pad24[0x48]; s32 totalHeight; s32 totalWidth;
