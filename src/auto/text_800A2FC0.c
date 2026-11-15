@@ -6324,7 +6324,6 @@ M2C_FIELD(arg0,f32*,0x118)=lbl_80571D7C;
 fn_80362968(mgr);
 }
 }
-#pragma scheduling reset
 #pragma global_optimizer reset
 #pragma cplusplus reset
 
