@@ -5921,10 +5921,8 @@ extern "C" s32 fn_8000C3A8(void);
 extern "C" s32 fn_802C2DB0(s32, u32 *);
 #pragma opt_address_propagation off
 extern "C" void fn_800DD498(void *arg0) {
-    extern u8 lbl_803ED8F8[];
     extern s32 lbl_8056F4C0;
     extern f32 lbl_8057212C;
-    StateVecDD498 *tbl = (StateVecDD498 *)lbl_803ED8F8;
     s32 state;
     u32 x;
     u32 y;
@@ -5981,11 +5979,11 @@ extern "C" void fn_800DD498(void *arg0) {
     case 6:
         if (fn_800D657C() != 0) {
             if (fn_8000C308() != 0) {
-                CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 4));
+                SetStateDA7B8(arg0, &lbl_803ED928);
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
-            CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 5));
+            SetStateDA7B8(arg0, &lbl_803ED934);
             break;
         }
         delta = 0;
@@ -6059,23 +6057,23 @@ extern "C" void fn_800DD498(void *arg0) {
                 switch (id) {
                 case 0:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 6));
+                    SetStateDA7B8(arg0, &lbl_803ED940);
                     break;
                 case 1:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 7));
+                    SetStateDA7B8(arg0, &lbl_803ED94C);
                     break;
                 case 2:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 8));
+                    SetStateDA7B8(arg0, &lbl_803ED958);
                     break;
                 case 3:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 9));
+                    SetStateDA7B8(arg0, &lbl_803ED964);
                     break;
                 case 4:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateVecDD498(arg0, (const StateVecDD498 *)(tbl + 10));
+                    SetStateDA7B8(arg0, &lbl_803ED970);
                     break;
                 }
             } else {
