@@ -26034,7 +26034,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
     }
     {
         u8 *w = (u8 *) M2C_FIELD(arg0, void **, 0x8C);
-        u8 *rhs, *lhs;
+        u8 *rhs;
         u32 cnt;
         u8 **arr;
         u32 a, b;
@@ -26044,20 +26044,19 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
             for (b = a + 1; b < cnt; b++) {
                 s32 d;
                 rhs=arr[b];
-                lhs=arr[a];
-                d = M2C_FIELD(rhs, s32 *, 0x38) - M2C_FIELD(lhs, s32 *, 0x38);
+                d = M2C_FIELD(rhs, s32 *, 0x38) - M2C_FIELD(arr[a], s32 *, 0x38);
                 { s32 sign=d; d=(u16)d | 0xFFFF0000; if(sign>=0)d=(u16)sign; }
                 if (d < 0x12) {
                     M2C_FIELD(rhs, s32 *, 0x38) = (s32) ((f32) M2C_FIELD(rhs, s32 *, 0x38) + lbl_8057373C);
                 }
             }
         }
-        for (b = 0; b < cnt; b++) {
-            for (a = cnt - 1; a > b; a--) {
-                u8 *curr=arr[a]; u8 *prev=arr[a-1];
+        for (a = 0; a < cnt; a++) {
+            for (b = cnt - 1; b > a; b--) {
+                u8 *curr=arr[b]; u8 *prev=arr[b-1];
                 if (M2C_FIELD(prev, s32 *, 0x38) > M2C_FIELD(curr, s32 *, 0x38)) {
-                    arr[a - 1] = curr;
-                    arr[a] = prev;
+                    arr[b - 1] = curr;
+                    arr[b] = prev;
                 }
             }
         }
@@ -37420,10 +37419,11 @@ static inline void *MakeNode_801D0FF0(void *mem, void *owner) {
     return fn_800CC838(mem, (s32)owner, kind);
 }
 static inline s32 NodeKind_801D0FF0(void *owner) {
+    s32 kind = 4;
     if (M2C_FIELD(owner, u32 *, 4) & 0x800) {
-        return 5;
+        kind = 5;
     }
-    return 4;
+    return kind;
 }
 #pragma pop
 #pragma dont_inline off
