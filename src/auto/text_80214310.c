@@ -275,7 +275,6 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(saved);
     return 0;
 }
-#pragma scheduling reset
 #pragma opt_lifetimes reset
 #pragma pop
 #pragma scheduling reset
