@@ -12338,8 +12338,10 @@ extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
         SWF(0x70) SWF(0x74) SWF(0x78) SWF(0x7C)
         SWU(0x80) SWU(0xA4) SWU(0xA8) SWU(0xAC) SWU(0xB0)
         if (arg3 == 0) SWU(0xB4)
-        for (index = 0; index < M2C_FIELD(REC, u32 *, 0xB4); index++) {
+        index = 0;
+        while (index < M2C_FIELD(REC, u32 *, 0xB4)) {
             fn_8001F974(arg0, arg1, arg2, index, arg3);
+            index++;
         }
         if (arg3 != 0) SWU(0xB4)
 #undef SWF
@@ -13693,9 +13695,11 @@ s32 arg3;
     extern f32 lbl_80570FC8;
     void *p;
     f32 f;
+    u32 flags;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
+    flags = M2C_FIELD(arg0, u32 *, 0);
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     f = lbl_80570FC8;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
@@ -13708,7 +13712,7 @@ s32 arg3;
     M2C_FIELD(arg0, f32 *, 0x18) = f;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
-    M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
+    M2C_FIELD(arg0, u32 *, 0) = flags & 0x3FFFFFFF;
     return arg0;
 }
 #pragma pop
@@ -23104,7 +23108,7 @@ void fn_80038DA4(f32 *arg0) {
     M2C_FIELD(arg0, f32 *, 0xC0) = lbl_805711C8 / fn_80381560(M2C_FIELD(arg0, s32 *, 0x98));
     e = M2C_FIELD(arg0, void **, 0x2C);
     M2C_FIELD(arg0, f32 *, 0xA0) = SwapF32Res_80026DE4(&M2C_FIELD(e, f32 *, 0x70));
-    if (SwapF32Res_80026DE4(&M2C_FIELD(e, f32 *, 0x70)) > lbl_805711CC && SwapF32Res_80026DE4(&M2C_FIELD(e, f32 *, 0xD0)) > lbl_805711CC) {
+    if (lbl_805711CC < SwapF32Res_80026DE4(&M2C_FIELD(e, f32 *, 0x70)) && lbl_805711CC < SwapF32Res_80026DE4(&M2C_FIELD(e, f32 *, 0xD0))) {
         for (acc = lbl_805711C0; acc < SwapF32_8004B150(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xD0));
              acc += SwapF32_8004B150(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x70))) {
             for (i = 0; p = M2C_FIELD(arg0, void **, 0x2C), raw = M2C_FIELD(p, u32 *, 0x74), i < (s32) ABDA_SWAP32(raw); i++) {
@@ -31054,6 +31058,7 @@ void fn_8004D714(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma scheduling 740
 extern "C" void fn_8004D754(void *arg0) {
  u32 ub;
  f32 vb;
@@ -39449,7 +39454,7 @@ void *fn_80060E50(void *arg0) {
  void fn_8035F194(s32); void fn_8035F18C(s32);
  s32 fn_80061D94(void *,void *,s32,s32);
  M2C_UNK fn_800617C8(void *,s32);
- u32 count; void *end; u32 offset; void *node; void *self;
+ u32 count; register void *end; u32 offset; void *node; void *self;
  s32 old1; s32 old2; void *old; void *result; u32 i; void *group;
  self=arg0;
  old1=fn_8035F198(); fn_8035F194(M2C_FIELD(self,u32*,0xAC)&8);
