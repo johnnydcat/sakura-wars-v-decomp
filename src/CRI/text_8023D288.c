@@ -10701,7 +10701,6 @@ static inline s32 *ThreadStatePtr80249608(volatile s32 *p) { return (s32 *) ((vo
 static inline s32 ThreadStateState80249608(struct ThreadState80249608 *t) { return t->state; }
 static inline s32 ThreadStateAtInline80249608(u8 *h) { return M2C_FIELD(h, s32 *, 0x14); }
 static inline volatile struct ThreadState80249608 *CriSettingsPtr80249608(volatile s32 *p) { return (volatile struct ThreadState80249608 *) (p + 4); }
-static inline s32 CriConfigAt80249608(s32 *cfg, s32 index) { return cfg[index]; }
 static inline void CriSignal80249608(struct ThreadState80249608 *t, s32 *p) {
     s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_803546C0(s32,s32);
