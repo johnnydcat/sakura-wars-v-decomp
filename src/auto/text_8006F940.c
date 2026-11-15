@@ -280,7 +280,6 @@ void fn_8006FF74(void *arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-#pragma opt_lifetimes off
 extern "C" void fn_8006FFBC(void *arg0) {
     char *base = (char *)lbl_803E7C98;
     s32 sp18;
