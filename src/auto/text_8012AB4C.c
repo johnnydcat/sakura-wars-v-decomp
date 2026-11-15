@@ -20861,6 +20861,7 @@ mark7=M2C_FIELD(M2C_FIELD(arg0,void***,0x60),void**,ob3); M2C_FIELD(mark7,u16*,0
 #pragma cplusplus on
 #pragma push
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     s32 fn_80148A1C(void *, s32);
     M2C_UNK fn_80164F2C(void *, void *, s32);
