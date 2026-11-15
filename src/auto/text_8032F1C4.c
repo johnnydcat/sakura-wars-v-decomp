@@ -665,7 +665,7 @@ static inline void SetPair8032FA10(s32 *p) {
 
 #pragma cplusplus on
 #pragma push
-#pragma opt_propagation off
+#pragma peephole off
 extern "C" void fn_8032FA10(void *arg0) {
     M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
     M2C_UNK GXClearVtxDesc();
@@ -691,7 +691,6 @@ extern "C" void fn_8032FA10(void *arg0) {
     void fn_80330D20(s32 *, s32 *);
     extern u8 lbl_804E73E0[];
     extern const f32 lbl_803D84F8[];
-    Pair8032FA10 k;
     s32 sp20;
     s32 sp1C;
     s32 sp18;
@@ -701,6 +700,7 @@ extern "C" void fn_8032FA10(void *arg0) {
     s32 sp8;
     void *o;
     u8 *s;
+    s32 *t;
 #define INIT(sp) \
     if ((s8) s[0] == 0) { \
         M2C_FIELD(s, s32 *, 4) = 0; \
@@ -731,8 +731,9 @@ extern "C" void fn_8032FA10(void *arg0) {
     GXSetVtxDesc(0xD, 1);
 
     s = lbl_804E73E0;
-    k.Set(0xFF, 0);
-    *(Pair8032FA10 *)(s + 8) = k;
+    t = (s32 *)(s + 8);
+    M2C_FIELD(s + 8, s32 *, 0) = 0xFF;
+    t[1] = 0;
     if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
         sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
         sp1C = M2C_FIELD(arg0, s32 *, 4);
