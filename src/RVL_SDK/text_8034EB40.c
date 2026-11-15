@@ -2357,7 +2357,7 @@ M2C_UNK fn_8034FC30();
 Font8034FEF0 *font;
 s32 glyph;
 s32 next;
-s32 sheet, rem, stride;
+s32 sheet, rem;
 s32 index, row, col;
 s32 ybase, xbase, x, y;
 s32 sx, sy, dx;
@@ -2367,7 +2367,6 @@ u8 *data, *palette;
 u16 enc = fn_8034F730();
 
 next=((s32 (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,(void**)&font,&glyph);
-stride=((arg3*4)/8)<<5;
 sheet=font->columns*font->rows;
 index=glyph/sheet;
 rem=glyph-index*sheet;
@@ -2382,7 +2381,7 @@ for(y=0;y<font->height;y++) {
 sy=ybase+y;
 sourceRow=sy/8;
 sourceY=(sy%8)*2;
-destRow=arg1+(y/8)*stride;
+destRow=arg1+(y/8)*(((arg3*4)/8)<<5);
 destY=(y%8)*4;
 for(x=0;x<font->width;x++) {
 u8 *dst;
@@ -2409,6 +2408,7 @@ if(arg4) *arg4=((u8*)font+font->widthOffset)[glyph];
 return next;
 }
 #pragma pop
+#pragma global_optimizer reset
 void DCStoreRange(void *, s32);
 void fn_80350180(void *obj, void *srcp, void *dstp) {
     u8 *arg0 = obj;
