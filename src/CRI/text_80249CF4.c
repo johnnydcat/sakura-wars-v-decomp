@@ -6161,7 +6161,7 @@ void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 #pragma cplusplus off
 void fn_80249CF4(void);
 #pragma cplusplus reset
@@ -6177,15 +6177,14 @@ void fn_80249CF4(void) {
     extern f32 lbl_8046CD00[];
     extern f32 lbl_8046D100[];
     extern f32 lbl_8046D500[];
-    f32 *a = lbl_8046C500;
-    struct { f32 value; } y;
     f32 v;
+    f32 u;
     s32 i;
 
     for (i = 0; i < 0x100; i++) {
-        v = 1.16438353f * (f32)(i - 0x10);
-        y.value = 0.5f + v;
-        a[i] = y.value;
+        u = (f32)(i - 0x10);
+        v = 1.16438353f * u;
+        lbl_8046C500[i] = 0.5f + v;
         v = -0.391607136f * (f32)(i - 0x80);
         lbl_8046C900[i] = v;
         v = 2.01723218f * (f32)(i - 0x80);
@@ -7081,6 +7080,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     struct P8024 { u8 *p; };
     u8 *src;
     s32 extra;
+    s32 rowSkip;
     s32 j;
     s32 i;
     s32 inner;
@@ -7092,6 +7092,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     outer = arg1[2] / 4;
     extra = (arg1[3] - arg1[1]) / 4;
     stride = arg0[3];
+    rowSkip = stride*3;
     src = (u8 *) arg0[0];
     dest = (u32 *) arg1[0];
     for (j = 0; j < outer; j++) {
@@ -7119,7 +7120,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
             src += 4;
             dest += 16;
         }
-        src += stride * 4 - stride;
+        src += rowSkip;
         dest += extra * 16;
         src += arg0[3] - arg1[1];
     }
@@ -7138,20 +7139,20 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma cplusplus reset
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
- void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
- void fn_8024B348(Arg8024B4D8, Arg8024B4D8);
- const s32 *p, *q;
- s32 a[8], b[6];
- s32 b3,b2,b1,b0,a5,a4,a3,a2,a1,a0;
- s32 mode;
- p = arg0; q = arg1;
- mode = *arg2;
- a0=p[1]; a1=p[5]; a2=p[9];
- a3=p[4]; a4=p[8]; a5=p[0xc];
- b0=q[1]; b1=q[2]; b2=q[3]; b3=q[4];
- *(volatile s32 *)&a[0]=a0; *(volatile s32 *)&a[1]=a1; *(volatile s32 *)&a[2]=a2; *(volatile s32 *)&a[3]=a3; *(volatile s32 *)&a[4]=a4; *(volatile s32 *)&a[5]=a5;
- *(volatile s32 *)&b[0]=b0; *(volatile s32 *)&b[1]=b1; *(volatile s32 *)&b[2]=b2; *(volatile s32 *)&b[3]=b3;
- if(mode==0) fn_8024B348(a,b); else fn_8024B4D8(a,b,(u8 *)mode);
+  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
+  void fn_8024B348(Arg8024B4D8, Arg8024B4D8);
+  const s32 *p, *q;
+  s32 a[8], b[6];
+  s32 b3,b2,b1,b0,a5,a4,a3,a2,a1,a0;
+  s32 mode;
+  p = arg0; q = arg1;
+  a0=p[1]; a1=p[5]; a2=p[9];
+  a3=p[4]; a4=p[8]; a5=p[0xc];
+  b0=q[1]; b1=q[2]; b2=q[3]; b3=q[4];
+  *(volatile s32 *)&a[0]=a0; *(volatile s32 *)&a[1]=a1; *(volatile s32 *)&a[2]=a2; *(volatile s32 *)&a[3]=a3; *(volatile s32 *)&a[4]=a4; *(volatile s32 *)&a[5]=a5;
+  *(volatile s32 *)&b[0]=b0; *(volatile s32 *)&b[1]=b1; *(volatile s32 *)&b[2]=b2; *(volatile s32 *)&b[3]=b3;
+  mode = *arg2;
+  if(mode==0) fn_8024B348(a,b); else fn_8024B4D8(a,b,(u8 *)mode);
 }
 #pragma pop
 
