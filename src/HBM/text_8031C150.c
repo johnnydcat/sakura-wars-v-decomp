@@ -3900,7 +3900,9 @@ static inline u8 __OSf32tou8(register f32 arg) {
     return r;
 }
 static inline void SetHBMPaneVisible(void *pane, bool visible) {
-    ((HBMPaneVisibility*)((u8*)pane+0xCF))->visible = visible;
+    u8 *bits = (u8*)pane+0xCF;
+    *bits &= (u8)~1;
+    *bits |= (visible ? 1 : 0);
 }
 extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
@@ -3941,8 +3943,7 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
             for(j=0;j<group[4];tracks++,j++) {
                 track=group+*tracks;
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
-                value+=bias;
-                ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],__OSf32tou8(value));
+                SetHBMPaneColor(arg2,track[1],__OSf32tou8(value+bias));
             }
             break; }
         }
