@@ -410,16 +410,18 @@ static inline void *TableEntry_801D76C8(s32 *base, s32 index) {
 #pragma push
 #pragma opt_common_subs off
 #pragma scheduling 750
+#pragma pool_data on
 void fn_801D76C8(void *arg0) {
     static const s32 colorsA[7] = {0xFFEEBA31, 0xFF71DF5E, 0xFF55E3E4, 0xFF55E3E4, 0xFF55E3E4, 0xFF4D96F9, 0xFF594FE1};
     static const s32 colorsB[7] = {0xFFFFFF9E, 0xFFC8FFDB, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFCFFFFF, 0xFFDBEAFF};
     static const s32 flags[8] = {1, 1, 1, 0, 0, 1, 1, 0};
     extern f32 lbl_80573BF8;
-    f32 scale = lbl_80573BF8;
     Config801D76C8 *config = (Config801D76C8 *)((u8 *)arg0 + 0x48);
+    const s32 *a = colorsA;
+    f32 scale = lbl_80573BF8;
 
     config->count = 7;
-    config->first = (void *)colorsA;
+    config->first = (void *)a;
     config->second = (void *)colorsB;
     config->color = 0xC0222D34;
     config->third = (void *)flags;
@@ -842,12 +844,16 @@ void fn_801D8390(void *arg0) {
     void *fn_803ACD98(void **, char *, s32, s32);
     s32 strlen(const char *);
     extern char lbl_803C5220[];
-    extern Table801D76C8 lbl_803C5170;
     extern s32 lbl_8056FC10;
     extern const f32 lbl_80573C38, lbl_80573C3C, lbl_80573C40, lbl_80573C44, lbl_80573C48, lbl_80573C4C;
     extern const f32 lbl_80573C50, lbl_80573C54, lbl_80573C58, lbl_80573C5C, lbl_80573C60, lbl_80573C64, lbl_80573C68;
+    static const f32 speeds[7] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.5f, 1.5f, 2.0f };
+    static const s32 openA[3] = { 7, 6, 5 };
+    static const s32 moveA[3] = { 1, 4, 3 };
+    static const s32 moveB[3] = { 0x1F, 0x1E, 0x1D };
+    static const s32 closeA[3] = { 10, 9, 8 };
+    static const s32 closeB[3] = { 0x1C, 0x1B, 0x1A };
     s32 off;
-    Table801D76C8 *tbl;
     s32 n;
     s32 i;
     u8 *self;
@@ -861,9 +867,9 @@ void fn_801D8390(void *arg0) {
     u32 flag;
     s32 len;
     s32 idx;
+#define PRESSED(m) ((s32 (*)(u64)) fn_80092B6C)(m)
 #define ARR(k) M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x94), void **, 0x38), s32 *, (k) * 4)
 #define ARR_AT(o) M2C_FIELD((u8 *)M2C_FIELD(M2C_FIELD(self, void **, 0x94), void **, 0x38) + (o), s32 *, 0x28)
-#define ROW(o) ((s32 *)((u8 *)tbl + (o)))
 #define BUILD(CNT, ARRO, IDX, T0, T1, T2) \
     s = M2C_FIELD(self + off, char **, 0x40); \
     flag = s != 0; \
@@ -888,7 +894,6 @@ void fn_801D8390(void *arg0) {
     M2C_FIELD(self + M2C_FIELD(self, s32 *, CNT) * 8, s32 *, IDX) = i; \
     M2C_FIELD(self, s32 *, CNT)++;
     self = arg0;
-    tbl = &lbl_803C5170;
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case -1:
         M2C_FIELD(arg0, s32 *, 0x58) = -1;
@@ -950,7 +955,7 @@ void fn_801D8390(void *arg0) {
             if (M2C_FIELD(self, s32 *, 0xB8) > 0) {
                 x5 = 0;
                 idx = M2C_FIELD(self, s32 *, 0xB8) - 1;
-                x4 = ROW(0x1c)[idx];
+                x4 = openA[idx];
                 fn_80096DC8(ARR(4), 2, &x4, &x5);
             }
             h = fn_80095D1C(0x1000);
@@ -1002,7 +1007,7 @@ void fn_801D8390(void *arg0) {
         {
             s32 v;
             s32 z0 = 0;
-            v = ROW(0x28)[M2C_FIELD(self, s32 *, 0xB8)];
+            v = moveA[M2C_FIELD(self, s32 *, 0xB8)];
             fn_80096DC8(ARR(3), 2, &v, &z0);
         }
         {
@@ -1012,7 +1017,7 @@ void fn_801D8390(void *arg0) {
         {
             s32 v2;
             s32 z1 = 0;
-            v2 = ROW(0x34)[M2C_FIELD(self, s32 *, 0xB8)];
+            v2 = moveB[M2C_FIELD(self, s32 *, 0xB8)];
             fn_80096DC8(ARR(8), 2, &v2, &z1);
         }
         M2C_FIELD(self, f32 *, 0xD8) = lbl_80573C44;
@@ -1085,8 +1090,12 @@ void fn_801D8390(void *arg0) {
         }
         fn_801D95DC(self, M2C_FIELD(self, s32 *, 0xD4));
         {
-            s32 e0 = 1, e1 = 1;
-            f32 e2 = lbl_80573C38, e3 = lbl_80573C50;
+            s32 e0, e1;
+            f32 e2, e3;
+            e3 = lbl_80573C50;
+            e2 = lbl_80573C38;
+            e1 = 1;
+            e0 = 1;
             fn_80096EF0(ARR(3), 2, &e0, &e1, &e2, &e3);
         }
         { f32 r, rArg;
@@ -1105,21 +1114,21 @@ void fn_801D8390(void *arg0) {
     case 11: {
         f32 speed, speedArg;
         old = (f32)M2C_FIELD(self, s32 *, 0xD4);
-        if (fn_80092B6C(0, 0x1000000) != 0) {
+        if (PRESSED(0x1000000ULL) != 0) {
             if (M2C_FIELD(self, f32 *, 0xDC) >= lbl_80573C58) goto state20;
         }
-        if (fn_80092B6C(0, 0x10000000) != 0 && M2C_FIELD(self, s32 *, 0xD4) > 0) {
+        if (PRESSED(0x10000000ULL) != 0 && M2C_FIELD(self, s32 *, 0xD4) > 0) {
             M2C_FIELD(self, s32 *, 0xD4)--;
             fn_8000CD34(7, 0, 0);
         }
-        if (fn_80092B6C(0, 0x20000000) != 0 && M2C_FIELD(self, s32 *, 0xD4) < M2C_FIELD(self, s32 *, 0xB8) - 1) {
+        if (PRESSED(0x20000000ULL) != 0 && M2C_FIELD(self, s32 *, 0xD4) < M2C_FIELD(self, s32 *, 0xB8) - 1) {
             M2C_FIELD(self, s32 *, 0xD4)++;
             fn_8000CD34(7, 0, 0);
         }
         if (old != (f32)M2C_FIELD(self, s32 *, 0xD4)) {
             fn_801D95DC(self, M2C_FIELD(self, s32 *, 0xD4));
         }
-        speed = lbl_80573C54 / M2C_FIELD(self, f32 *, 0x38) * M2C_FIELD(tbl, f32 *, M2C_FIELD(M2C_FIELD(self, void **, 0xE4), s32 *, 0x40) * 4);
+        speed = lbl_80573C54 / M2C_FIELD(self, f32 *, 0x38) * speeds[M2C_FIELD(M2C_FIELD(self, void **, 0xE4), s32 *, 0x40)];
         speedArg = speed;
         fn_80096D40(ARR(3), 0x101, &speedArg);
         M2C_FIELD(self, f32 *, 0xDC) += FrameStep_801D7708();
@@ -1127,7 +1136,7 @@ void fn_801D8390(void *arg0) {
         if (M2C_FIELD(self, f32 *, 0xE0) < lbl_80573C38) {
             s32 z2 = 0;
             M2C_FIELD(self, f32 *, 0xE0) += lbl_80573C5C;
-            fn_80096D40(ARR_AT(M2C_FIELD(self, s32 *, 0xF4) * 4), 3, &z2);
+            fn_80096D40(ARR(M2C_FIELD(self, s32 *, 0xF4) + 10), 3, &z2);
             M2C_FIELD(self, s32 *, 0xF4)++;
             if (M2C_FIELD(self, s32 *, 0xF4) >= 8) M2C_FIELD(self, s32 *, 0xF4) = 0;
         }
@@ -1180,7 +1189,7 @@ void fn_801D8390(void *arg0) {
             s32 h3;
             s32 h2 = 0;
             idx = M2C_FIELD(self, s32 *, 0xB8) - 1;
-            h3 = ROW(0x40)[idx];
+            h3 = closeA[idx];
             fn_80096DC8(ARR(4), 2, &h3, &h2);
         }
         {
@@ -1255,7 +1264,7 @@ void fn_801D8390(void *arg0) {
             s32 n3;
             s32 n2 = 0;
             idx = M2C_FIELD(self, s32 *, 0xB8) - 1;
-            n3 = ROW(0x4c)[idx];
+            n3 = closeB[idx];
             fn_80096DC8(ARR(4), 2, &n3, &n2);
         }
         {
@@ -1283,9 +1292,9 @@ void fn_801D8390(void *arg0) {
         break;
     }
 #undef BUILD
-#undef ROW
 #undef ARR_AT
 #undef ARR
+#undef PRESSED
 }
 #pragma opt_common_subs reset
 #pragma pop
