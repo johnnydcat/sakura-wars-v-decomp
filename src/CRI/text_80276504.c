@@ -11396,7 +11396,6 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma push
 #pragma opt_propagation off
 #pragma opt_reorder off
-#pragma optimization_level 3
 #pragma cplusplus off
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4);
 #pragma cplusplus reset
