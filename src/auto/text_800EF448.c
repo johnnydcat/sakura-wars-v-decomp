@@ -18644,6 +18644,8 @@ s32 fn_8010E1D8(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma scheduling 7450
+#pragma opt_common_subs off
 extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     extern const f32 lbl_80572780;
     extern void *lbl_8056FF68;
@@ -18935,7 +18937,6 @@ static inline s32 InitHdr8010E650(void *s, u8 *vt) {
 #pragma push
 #pragma opt_propagation off
 extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
-    extern const f32 lbl_80572780;
     extern u8 lbl_803FBAC4[];
     extern void *lbl_8056FF68;
     M2C_UNK fn_801B27DC(void *, s32);
@@ -18950,7 +18951,7 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     M2C_FIELD(self, u8 **, 0x10) = lbl_803FBAC4;
     M2C_FIELD(self, u8 **, 0x14) = lbl_803FBAC4 + 0xC;
     M2C_FIELD(self, s32 *, 0x34) = 0;
-    M2C_FIELD(self, f32 *, 0x38) = lbl_80572780;
+    M2C_FIELD(self, f32 *, 0x38) = 0.0f;
     fn_801B1148(obj, 0x45, 0, -1);
     res = FindObject(0x1B65);
     if (res != NULL) {
@@ -28419,10 +28420,6 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
     Vec4 dir2;
     Vec4 pos;
     f64 f;
-    s32 resId;
-    s32 animId;
-    u32 count;
-    void **list;
     void **slot;
     void *eff;
     void *obj;
@@ -28431,6 +28428,10 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
     f32 actorScale;
     BOOL isThree;
     BOOL alt;
+    s32 resId;
+    s32 animId;
+    u32 count;
+    void **list;
 #define OWN M2C_FIELD(arg0, void **, 0x4C)
 #define OWNI M2C_FIELD(arg0, s32 *, 0x4C)
 
@@ -28483,7 +28484,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
         fn_801B4074(OWNI, 0x272E, 0x1AE, 1);
         break;
     case 0x30: {
-        u32 pick; s32 variant; void *chara; s32 k, i, j;
+        u32 pick; s32 base, variant; void *chara; s32 k, i, j;
         M2C_FIELD(arg0, s32 *, 0xD8) = 0;
         fn_801B3A84(OWNI, 0x2724);
         fn_801B3A84(OWNI, 0x272E);
@@ -28513,7 +28514,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
         M2C_FIELD(owner, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(owner, u32 *, 0xB0) |= 0x40;
         pick = fn_8039E1C8(5);
-        for (i = 0; i < 4; i++) {
+        for (i = 0, base = 0; i < 4; i++, base += 3) {
             chara = list[i % count];
             desc.res = GetActorEffectId17888(OWN, 0x43, 6);
             if (i == pick) {
@@ -28529,7 +28530,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
             desc.zero = 0;
             variant = i % 5;
             for (j = 0; j < 3; j++) {
-                k = j + i * 3;
+                k = j + base;
                 desc.anim = GetActorAnimationA9B8(OWN, 0x44, k);
                 if (j == 0) {
                     p = fn_8001787C(0x124);
