@@ -143,15 +143,7 @@ static inline void CriStrUpper8028C014(s8 *name) {
 typedef struct CriCoeffConstants { f32 angle, pad4; f64 root; f32 one, scale, two, pad1C; f64 bias; char copyright[8]; } CriCoeffConstants;
 extern const CriCoeffConstants lbl_803CC5F8;
 typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
-#pragma push
-#pragma pool_data on
-#pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
-#pragma pop
+extern u8 lbl_80471E28[0x28];
 
 
 typedef struct { u32 w[2]; } PixRow8;
