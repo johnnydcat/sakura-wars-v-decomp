@@ -1339,7 +1339,7 @@ M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
 fn_803519D0(fn_802A7B20()+0x354);
-NotifyRangeNodesRev(begin,end,(NotifyNode*)GetRangeList()->next);
+NotifyRangeNodesNextT<NotifyNode>(begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
@@ -3168,7 +3168,7 @@ void fn_8029F370(void) {
 }
 
 #pragma push
-#pragma opt_propagation on
+#pragma opt_propagation off
 #pragma opt_loop_invariants on
 #pragma opt_strength_reduction off
 M2C_UNK fn_8029F3C0(void *arg0) {
