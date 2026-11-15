@@ -217,7 +217,7 @@ extern f32 lbl_8056F838, lbl_8056F844, lbl_8056F84C, lbl_80570680, lbl_80570684;
 extern u16 lbl_8056F840;
 extern f32 lbl_805754A8, lbl_805754B0, lbl_805754B4, lbl_805754B8, lbl_805754BC;
 static inline void KpadAverageF7A0(f64 *out,const f64 *sample,u16 count) { *out=((f64)(count-1)* *out+*sample)/(f64)count; }
-static inline void KpadFilterF7A0(f64 *out,const f64 *sample,f32 weight,f32 one) { *out=(weight* *out+*sample)/(one+weight); }
+static inline void KpadFilterF7A0(f64 *out,const f64 *sample,f32 weight,f32 one) { f64 product = weight * *out; product += *sample; *out = product / (one + weight); }
 static inline void KpadNormalizeF7A0(f32 *out, s32 min, s32 value, s32 max) {
  if(value<=min)*out=lbl_805754A8;else if(value>=max)*out=lbl_805754B4;else *out=(f32)(value-min)/(f32)(max-min);
 }
@@ -1945,7 +1945,7 @@ void fn_8033F7A0(void *arg0, void *status) {
             M2C_FIELD(p, f32 *, 0x14) = one;
             M2C_FIELD(p, f32 *, 0x18) = zero;
         }
-        stick(p, (s8)arg1[0x30], (s8)arg1[0x31], lbl_8056F864, lbl_8056F868);
+        stick(p, M2C_FIELD(status, s8 *, 0x30), M2C_FIELD(status, s8 *, 0x31), lbl_8056F864, lbl_8056F868);
     } else if (type == 2 && (u8)(arg1[0x36] + 250) <= 2) {
         if (M2C_FIELD(arg0, u8 *, 0x555) != 0) {
             f32 zero;
@@ -1998,7 +1998,10 @@ void fn_8033F7A0(void *arg0, void *status) {
         KpadNormalizeRange(&M2C_FIELD(p, f32 *, 0x20), lbl_8056F884, arg1[0x2D], lbl_8057065C);
     } else if (type == 3 && arg1[0x36] == 0xC) {
         f64 *d;
+        f64 first;
         f32 w;
+        f64 product;
+        s32 count;
         s32 r;
         s32 i;
         if (M2C_FIELD(arg0, u8 *, 0x555) != 0) {
@@ -2031,14 +2034,19 @@ void fn_8033F7A0(void *arg0, void *status) {
             s2 = d + 2;
             s3 = d + 3;
             w = lbl_8056F890;
-            KpadFilterF7A0(&lbl_804E9830[0],d,w,lbl_805754B4);
+            first = *d;
+            product = w * lbl_804E9830[0];
+            product += first;
+            lbl_804E9830[0] = product/(lbl_805754B4+w);
 KpadFilterF7A0(&lbl_804E9830[1],s1,w,lbl_805754B4);
 KpadFilterF7A0(&lbl_804E9830[2],s2,w,lbl_805754B4);
 KpadFilterF7A0(&lbl_804E9830[3],s3,w,lbl_805754B4);
             if (lbl_8057067B != 0) {
                 u16 n;
-                n = ++lbl_80570678;
-                lbl_804E9810[0]=((f64)(n-1)*lbl_804E9810[0]+*d)/(f64)n;
+                count = lbl_80570678 + 1;
+                n = count;
+                lbl_80570678 = count;
+                lbl_804E9810[0]=((f64)(n-1)*lbl_804E9810[0]+first)/(f64)n;
                 lbl_804E9810[1]=((f64)(n-1)*lbl_804E9810[1]+*s1)/(f64)n;
                 lbl_804E9810[2]=((f64)(n-1)*lbl_804E9810[2]+*s2)/(f64)n;
                 lbl_804E9810[3]=((f64)(n-1)*lbl_804E9810[3]+*s3)/(f64)n;
