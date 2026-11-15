@@ -4320,7 +4320,6 @@ typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
@@ -5401,15 +5400,13 @@ extern "C" void fn_800AC0A4(void *arg0) {
         delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
-    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x8000)) {
-        return;
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+        }
     }
-    if (M2C_FIELD(arg0, void **, 0x3C) == NULL) {
-        return;
-    }
-    fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-    M2C_FIELD(arg0, void **, 0x3C) = NULL;
-    M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
 }
 #pragma pop
 #pragma cplusplus reset
@@ -7377,7 +7374,8 @@ offset=(((u32)arg1[2])>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
 size=((((u32)arg1[1])>>24)|((((u32)arg1[1])>>8)&0xff00))|((((u32)arg1[1])<<24)|((((u32)arg1[1])<<8)&0xff0000));
 end=size+(u32)cur;
-for(index=0;cur && (u32)cur<end;) {
+index=0;
+for(;cur && (u32)cur<end;cur=fn_800BE5A4(cur)) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
 else {
 p=fn_8000D760(0x48);
@@ -7387,7 +7385,6 @@ p=M2C_FIELD(M2C_FIELD(arg0,void **,0x48),void **,index);
 if(!p || (M2C_FIELD(p,u32 *,4)&0x40000000)) goto fail;
 }
 index+=4;
-cur=fn_800BE5A4(cur);
 }
 return 1;
 fail:
@@ -19838,13 +19835,14 @@ M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
     s32 flags;
+    s32 *p = (s32 *) (arg0 + 0xB0);
 
     flags = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0xB0) = 1;
+    p[0] = 1;
     M2C_FIELD(arg0, s32 *, 4) = flags | (s32) 0x80000000;
-    M2C_FIELD(arg0, s32 *, 0xB4) = -1;
-    M2C_FIELD(arg0, s32 *, 0xB8) = -1;
-    return fn_8001788C(arg0, (void *)(lbl_803B9B58 + 0x12B), M2C_FIELD(arg0, s32 *, 0xB0), flags | (s32) 0x80000000);
+    p[1] = -1;
+    p[2] = -1;
+    return fn_8001788C(arg0, (void *)(lbl_803B9B58 + 0x12B), p[0], flags | (s32) 0x80000000);
 }
 #pragma pop
 #pragma scheduling reset
