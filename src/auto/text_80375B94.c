@@ -7406,7 +7406,6 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
 #pragma optimization_level 4
 #pragma global_optimizer off
 #pragma peephole off
-#pragma opt_common_subs off
 #pragma optimization_level 4
 #pragma global_optimizer off
 #pragma peephole off
