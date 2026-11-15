@@ -7,13 +7,6 @@ typedef struct CriMode56080 { s32 value; } CriMode56080;
 
 #pragma push
 #pragma dont_inline off
-static inline s32 CriClip16_80237604(s32 v) {
-    if ((u32)(v + 0x8000) > 0xFFFF) {
-        if (v < -0x8000) v = -0x8000;
-        else if (v > 0x7FFF) v = 0x7FFF;
-    }
-    return v;
-}
 static inline void CriResetBlockE92C(void *p) {
     s32 *words = (s32*)p;
     words[0]=0; words[1]=0; words[2]=0; words[3]=0;
