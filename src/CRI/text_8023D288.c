@@ -1197,6 +1197,10 @@ static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
 }
 #pragma cplusplus reset
+typedef struct ReportHookBte {
+    /* 0x00 */ void (*fn)(s32, void *);
+    /* 0x04 */ s32 arg;
+} ReportHookBte;
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
     /* 0x04 */ volatile s32 depth;
@@ -1204,10 +1208,7 @@ typedef struct HookState {
     /* 0x0C */ s32 unkC;
     /* 0x10 */ HookCallback callbacks[2];
     /* 0x020 */ u8 message[0x100];
-    /* 0x120 */ struct {
-        void (*fn)(s32, void *);
-        s32 arg;
-    } report;
+    /* 0x120 */ ReportHookBte report;
     /* 0x128 */ struct HookSlot {
         s32 (*fn)(s32);
         s32 arg;
@@ -6424,7 +6425,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 n, avail, remaining;
+ s32 remaining, n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6450,10 +6451,8 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- avail=M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
- avail+=arg2;
- M2C_FIELD(arg0,s32*,0x10)=avail;
+ M2C_FIELD(arg0,s32*,0x10)+=arg2;
  M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
@@ -10215,7 +10214,7 @@ void fn_80248E40(void *arg0, s32 arg1) {
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ i=0; p=arg0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
