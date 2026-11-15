@@ -4109,7 +4109,6 @@ void *fn_800D6868(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 
-#pragma opt_common_subs off
 void fn_800D6918(void *self) {
 
 extern Triple lbl_803ED2E8;
@@ -4162,7 +4161,6 @@ extern const f32 lbl_80572088,lbl_8057208C;
     void *temp_r5_4;
     void *temp_r5_5;
     void *temp_r5_6;
-    s32 nextState;
 
     temp_r5 = M2C_FIELD(arg0,s32*,0x4C);
     switch (temp_r5) {                              
@@ -4499,8 +4497,7 @@ extern const f32 lbl_80572088,lbl_8057208C;
     case 0xC81:                                     
         if (!(M2C_FIELD(M2C_FIELD(arg0,void**,0x70),u32*,4) & 0x80000000)) {
             fn_8001788C((s32)arg0,(void*)(lbl_803BA128 + 0xB9));
-            nextState = (s32) (M2C_FIELD(arg0,s32*,0x4C) + 1);
-            M2C_FIELD(arg0,s32*,0x4C) = nextState;
+            M2C_FIELD(arg0,s32*,0x4C) = (s32) (M2C_FIELD(arg0,s32*,0x4C) + 1);
             M2C_FIELD(lbl_8043B948[0],s32*,0x40) = 0;
             M2C_FIELD(lbl_8043B948[1],s32*,0x40) = 0;
             M2C_FIELD(lbl_8043B948[2],s32*,0x40) = 0;
