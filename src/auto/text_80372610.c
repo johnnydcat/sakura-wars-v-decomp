@@ -6,6 +6,7 @@ typedef void *Arg8037E640;
 typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
+typedef s32 Counter80570A20;
 
 
 #pragma push
@@ -1848,7 +1849,7 @@ fn_8037EDD0(state,arg0,0x40);fn_80370188();
 {s32 p0=M2C_FIELD(arg0,s32*,0x24),p2=M2C_FIELD(arg0,s32*,0x2c);
 a=(((M2C_FIELD(arg0,s32*,4)*((M2C_FIELD(arg0,s32*,8)+31)&~31)*4+8191)&~8191)>>13)*96;
 params[0]=p0;
-{s32 p1=M2C_FIELD(arg0,s32*,0x34),p3=M2C_FIELD(arg0,s32*,0x18),p4=M2C_FIELD(arg0,s32*,0x1c),p5=M2C_FIELD(arg0,s32*,0x20);params[1]=p1;params[2]=p2;b=0x4000-a;params[3]=p3;params[4]=p4;params[5]=p5;}}
+{s32 p1=M2C_FIELD(arg0,s32*,0x34),p3=M2C_FIELD(arg0,s32*,0x18),p4=M2C_FIELD(arg0,s32*,0x1c),p5=M2C_FIELD(arg0,s32*,0x20);params[1]=p1;params[2]=p2;params[3]=p3;params[4]=p4;b=0x4000-a;params[5]=p5;}}
 fn_803A0488(params,arg1,M2C_FIELD(arg0,s32*,0x28));fn_8038EB6C();base=fn_8039ADCC();
 size=(M2C_FIELD(arg0,s32*,0x34)+63)&~63;size2=(M2C_FIELD(arg0,s32*,0x30)+63)&~63;
 size3=(M2C_FIELD(arg0,s32*,0x3c)+63)&~63;
