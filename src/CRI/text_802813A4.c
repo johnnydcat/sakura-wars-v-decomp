@@ -7054,7 +7054,7 @@ s64 latest;
 s64 predicted,limit,amount,steps,shift,average, input;
 struct { u64 value; } delta;
 struct { u32 *p; } log;
-s32 sum,i,mean,difference,length,value,previous,count,index;
+s32 i,sum,mean,difference,length,value,previous,count,index;
 s64 out,in,rate,t;
 s32 ms,last;
 U64Pair *clock=(U64Pair*)arg2;
@@ -9807,6 +9807,7 @@ void fn_8028690C(void *arg0, s32 arg1) {
 #pragma opt_lifetimes on
 #pragma push
 #pragma scheduling 7400
+#pragma scheduling 603
 #pragma cplusplus off
 void fn_80286914(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -9814,19 +9815,18 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
     extern const u8 lbl_803D2210[16];
-    s32 sp10[2];
-    s32 sp8[2];
+    struct { s32 a; s32 b; } in, out;
     void *temp_r31;
 
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
     temp_r31 = M2C_FIELD(arg0, void **, 0x24);
-    sp10[0] = arg1;
-    sp10[1] = arg2;
-    if (fn_80244A28(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
+    in.a = arg1;
+    in.b = arg2;
+    if (fn_80244A28(&in.a, lbl_803D2210, lbl_803D2210 + 5, &out.a) == 0) {
         fn_80287F10(temp_r31, 0, 0);
     } else {
-        fn_80287F10(temp_r31, sp8[0], sp8[1]);
+        fn_80287F10(temp_r31, out.a, out.b);
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
 }
@@ -10217,7 +10217,7 @@ void fn_80287830(void) {
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
-    Unk8048A038 *const p = (Unk8048A038 *)lbl_8048A038;
+    Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
 
     if (p->unk0 < 1) {
