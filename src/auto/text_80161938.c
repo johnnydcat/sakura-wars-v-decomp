@@ -9775,7 +9775,7 @@ void fn_801754C8(void *arg0) {
 
 
 #pragma use_lmw_stmw on
-#pragma opt_common_subs on
+#pragma opt_common_subs off
 s32 fn_80175520(void *arg0, void *arg1) {
  s32 fn_8000D7B8(s32);
  M2C_UNK fn_8037EEDC(s32,s32,s32);
