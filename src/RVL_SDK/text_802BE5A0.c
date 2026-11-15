@@ -126,7 +126,7 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void SCGetBtDeviceInfoArray(void *);
 
-f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
+extern f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
@@ -2542,7 +2542,7 @@ M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
 s32 fn_802C6C10(void*,u32,u8,s32);
 void fn_802CC980(s32,...);
 extern char lbl_8041760C[],lbl_80417644[],lbl_8056F658[4];
-WudCommand7200 copy0,cmd0,copy1,cmd1,copy2,cmd2,copy3,cmd3,copy4,cmd4,copy5,cmd5;
+WudCommand7200 copy0,cmd0,copy1,cmd1,copy2,cmd2,copy3,cmd3,copy4,cmd4;
 u32 address2,address3,address4;
 u16 size2,size3,size4;
 u16 size;
@@ -2615,9 +2615,7 @@ memcpy(cmd4.data,&address4,4);memcpy(cmd4.data+4,&size4,2);
 cmd4.size=size4;cmd4.buffer=(s32)(p+0x934);cmd4.address=address4;
 copy4=cmd4;
 WudPushPtr802C(p,&copy4);
-cmd5.command=0x15;cmd5.length=1;cmd5.data[0]=0;cmd5.callback=0;cmd5.unk28=0;
-copy5=cmd5;
-WudPushPtr802C(p,&copy5);
+WudFinalCmd802C(p,0);
 }
 #pragma global_optimizer reset
 
