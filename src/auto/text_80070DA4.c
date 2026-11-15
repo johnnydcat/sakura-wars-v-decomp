@@ -325,9 +325,6 @@ void fn_800712C0(void *arg0) {
 s32 fn_80071328(void *arg0, u32 *arg1) {
     extern char *lbl_8056FC10;
     M2C_UNK fn_8037EDD0(void *, void *, s32);
-    s32 j;
-    s32 off;
-    s32 *hdr;
     s32 i;
     u8 *ent;
     u32 v;
@@ -335,6 +332,10 @@ s32 fn_80071328(void *arg0, u32 *arg1) {
     s32 n;
     s32 len;
     u8 *src;
+    {
+    s32 j;
+    s32 off;
+    s32 *hdr;
 
     arg1[0] = 0x4D4C4F47;
     arg1[2] = 0x10000000;
@@ -354,7 +355,7 @@ s32 fn_80071328(void *arg0, u32 *arg1) {
     off += n;
     hdr[3] = off;
     off += hdr[1] * 4;
-    for (j = 0; (short)j < hdr[1]; j++) {
+    for (j = 0; j < hdr[1]; j++) {
         ((s32 *)(ent + n))[j] = off;
         len = M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xA4)[j], s32 *, 4) : 0;
         src = ((u8 * volatile *)M2C_FIELD(arg0, u8 ***, 0xA4))[j];
@@ -373,6 +374,7 @@ s32 fn_80071328(void *arg0, u32 *arg1) {
         u32 w = arg1[2];
         return (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))) +
                (((w >> 24) & 0xFF) | ((w >> 8) & 0xFF00) | ((w << 24) | ((w << 8) & 0xFF0000)));
+    }
     }
 }
 #pragma pop
@@ -1573,6 +1575,7 @@ void fn_80074134(void *arg0) {
     void fn_8009429C(void *,s32 *);
     extern char *lbl_8056FC10;
     s32 value[5];
+    s32 zero;
     s32 done;
     u32 flags;
     void *entry;
@@ -1580,7 +1583,6 @@ void fn_80074134(void *arg0) {
     s32 v;
     s32 active;
     s32 skip;
-    void *cell;
     v=M2C_FIELD(arg0,s32*,0x58);
     if(v==0)goto state0;
     if(v==1)goto state1;
@@ -1613,8 +1615,8 @@ void fn_80074134(void *arg0) {
             if(skip) {
                 M2C_FIELD(arg0,u32*,4)|=0x1000;
                 if(M2C_FIELD(arg0,f32*,0x374)>lbl_80571838) {
-                    cell=GetCell74134(arg0);
-                    M2C_FIELD(cell,f32*,4)=M2C_FIELD(arg0,f32*,0x374)+fn_80091774();
+                    active=(s32)GetCell74134(arg0);
+                    M2C_FIELD((void*)active,f32*,4)=M2C_FIELD(arg0,f32*,0x374)+fn_80091774();
                 }
             }
         }
@@ -1659,7 +1661,8 @@ void fn_80074134(void *arg0) {
         M2C_FIELD(arg0,s32*,0x38C)=0;
         M2C_FIELD(arg0,u32*,4)=flags&~0x6000;
         M2C_FIELD(arg0,s32*,0x388)=0;
-        fn_8009429C(arg0,&(s32){0});
+        zero=0;
+        fn_8009429C(arg0,&zero);
 }
 void fn_80074690(void *arg0) {
     M2C_UNK fn_800B9C4C(void *);
