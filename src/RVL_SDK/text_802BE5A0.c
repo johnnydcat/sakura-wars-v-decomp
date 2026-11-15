@@ -425,6 +425,25 @@ static inline void WudPushPtr802C(u8 *p, WudCommand7200 *cmd) {
     p[0x161] = pos == end ? 0 : pos + 1;
     OSRestoreInterrupts(level);
 }
+static inline void WudReadReg802C(u8 *p, u32 address, u16 size, void (*callback)(s32, s32)) {
+    M2C_UNK memcpy(void*,void*,s32);
+    WudCommand7200 copy;
+    WudCommand7200 cmd;
+    u32 addr;
+    u16 len;
+    addr = address;
+    len = size;
+    cmd.command = 0x17;
+    cmd.length = 6;
+    cmd.callback = callback;
+    memcpy(cmd.data, &addr, 4);
+    memcpy(cmd.data + 4, &len, 2);
+    cmd.size = len;
+    cmd.buffer = (s32)(p + 0x934);
+    cmd.address = addr;
+    copy = cmd;
+    WudPushPtr802C(p, &copy);
+}
 static inline void WudSimpleCmd802C(u8 *p, u32 command, u8 data, void (*callback)(s32, s32)) {
     WudCommand7200 cmd;
     cmd.command = command;
@@ -2550,7 +2569,7 @@ s32 level,inner;
 u8 *p=lbl_804A6CD0[arg0];
 s32 address;
 u8 mask;
-s8 count0,countLast,count1,count2,count3;
+s8 count0,count1,count2,count3;
 s32 pos,end,diff,equal;
 if(arg1==-1)return;
 level=OSDisableInterrupts();
@@ -2614,26 +2633,10 @@ address4=address;size4=size;cmd4.command=0x17;cmd4.length=6;cmd4.callback=fn_802
 memcpy(cmd4.data,&address4,4);memcpy(cmd4.data+4,&size4,2);
 cmd4.size=size4;cmd4.buffer=(s32)(p+0x934);cmd4.address=address4;
 copy4=cmd4;
-level=OSDisableInterrupts();inner=OSDisableInterrupts();
-countLast=p[0x161]-p[0x160];if(countLast<0)countLast+=M2C_FIELD(p,s32*,0x168);
-OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)countLast){OSRestoreInterrupts(level);}else {
-memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
-memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy4,0x30);
-pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
-p[0x161]=pos==end?0:pos+1;
-OSRestoreInterrupts(level);}
+WudPushPtr802C(p,&copy4);
 cmd5.command=0x15;cmd5.length=1;cmd5.data[0]=0;cmd5.callback=0;cmd5.unk28=0;
 copy5=cmd5;
-level=OSDisableInterrupts();inner=OSDisableInterrupts();
-countLast=p[0x161]-p[0x160];if(countLast<0)countLast+=M2C_FIELD(p,s32*,0x168);
-OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)countLast){OSRestoreInterrupts(level);}else {
-memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
-memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy5,0x30);
-pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
-p[0x161]=pos==end?0:pos+1;
-OSRestoreInterrupts(level);}
+WudPushPtr802C(p,&copy5);
 }
 #pragma global_optimizer reset
 
@@ -4472,7 +4475,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      ((ClStatus *) (*status))->button = (u16)(((u16)(d[4] << 8)) | d[5]) ^ 0xFFFF;
+      { ClStatus *c = *status; u16 x = d[4]; c->button = ((x << 8) | d[5]) ^ 0xFFFF; }
       break;
 
   }
