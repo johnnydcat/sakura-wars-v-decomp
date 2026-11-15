@@ -145,6 +145,19 @@ QuadVertex8001D424 lbl_803E50D8[4] = {
     { 0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0xFFFFFFFF },
 };
 extern const f32 lbl_80570FA8;
+static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, u32 color) {
+    void *desc;
+    f32 x, y;
+    desc=M2C_FIELD(node,void **,0x94); y=M2C_FIELD(desc,f32*,0x7C); x=M2C_FIELD(desc,f32*,0x70); v[0].x=x; v[0].y=y;
+    desc=M2C_FIELD(node,void **,0x94); y=M2C_FIELD(desc,f32*,0x74); x=M2C_FIELD(desc,f32*,0x70); v[1].x=x; v[1].y=y;
+    desc=M2C_FIELD(node,void **,0x94); y=M2C_FIELD(desc,f32*,0x7C); x=M2C_FIELD(desc,f32*,0x78); v[2].x=x; v[2].y=y;
+    desc=M2C_FIELD(node,void **,0x94); y=M2C_FIELD(desc,f32*,0x74); x=M2C_FIELD(desc,f32*,0x78); v[3].x=x; v[3].y=y;
+    v[0].color=color; v[1].color=color; v[2].color=color; v[3].color=color;
+    y=M2C_FIELD(node,f32*,0x78); x=M2C_FIELD(node,f32*,0x74); v[0].u=x; v[0].v=y;
+    y=M2C_FIELD(node,f32*,0x80); x=M2C_FIELD(node,f32*,0x74); v[1].u=x; v[1].v=y;
+    y=M2C_FIELD(node,f32*,0x78); x=M2C_FIELD(node,f32*,0x7C); v[2].u=x; v[2].v=y;
+    y=M2C_FIELD(node,f32*,0x80); x=M2C_FIELD(node,f32*,0x7C); v[3].u=x; v[3].v=y;
+}
 typedef struct BufferState26DE4 { u8 pad[0x6C]; s32 count; } BufferState26DE4;
 extern const s32 lbl_803B7130[6];
 extern char lbl_8056ED20[7],lbl_8056ED28[7],lbl_8056ED30[7],lbl_8056ED38[5],lbl_8056ED40[5],lbl_8056ED48[7],lbl_8056ED50[3],lbl_8056ED54[3],lbl_8056ED58[5],lbl_8056ED60[8];
