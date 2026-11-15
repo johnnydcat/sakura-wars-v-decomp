@@ -8772,7 +8772,7 @@ void fn_80245CF0(void) {
     HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
-    if (state->unk0 == 0) {
+    if (M2C_FIELD(state, s32 *, 0) == 0) {
         memset(state->running, 0, 0x20);
         memset(&state->callbacks[0], 0, 8);
         memset(&state->callbacks[1], 0, 8);
@@ -8787,7 +8787,7 @@ void fn_80245CF0(void) {
         counts.p[5] = 0;
         state->unk3F8 = 0;
     }
-    state->unk0++;
+    M2C_FIELD(state, s32 *, 0)++;
 }
 #pragma pop
 
@@ -10486,7 +10486,7 @@ static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, v
 #pragma optimization_level 2
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
-#pragma opt_propagation off
+#pragma opt_propagation on
 #pragma cplusplus off
 void fn_80249288(void);
 #pragma cplusplus reset
