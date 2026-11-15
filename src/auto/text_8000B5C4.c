@@ -153,6 +153,7 @@ static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale
     desc=M2C_FIELD(node,void **,0x94); y=M2C_FIELD(desc,f32*,0x74); x=M2C_FIELD(desc,f32*,0x70); v[1].x=x; v[1].y=y;
     desc=M2C_FIELD(node,void **,0x94); y=M2C_FIELD(desc,f32*,0x7C); x=M2C_FIELD(desc,f32*,0x78); v[2].x=x; v[2].y=y;
     desc=M2C_FIELD(node,void **,0x94); y=M2C_FIELD(desc,f32*,0x74); x=M2C_FIELD(desc,f32*,0x78); v[3].x=x; v[3].y=y;
+    color=PackColor8001D424(scale,node);
     v[0].color=color; v[1].color=color; v[2].color=color; v[3].color=color;
     y=M2C_FIELD(node,f32*,0x78); x=M2C_FIELD(node,f32*,0x74); v[0].u=x; v[0].v=y;
     y=M2C_FIELD(node,f32*,0x80); x=M2C_FIELD(node,f32*,0x74); v[1].u=x; v[1].v=y;
