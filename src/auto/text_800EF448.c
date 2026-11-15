@@ -8604,6 +8604,8 @@ void fn_800FC524(void *arg0) {
 
 #pragma push
 #pragma dont_inline off
+static const Vec4f_ED64 FC6F0Front[6], FC6F0Right[6], FC6F0Left[6], FC6F0Back[6];
+static const Vec4f_ED64 FC6F0Direction;
 void fn_800FC6F0(void *arg0) {
 extern u8 lbl_803BC680[];
 extern const f32 lbl_805724D0,lbl_805724D4;
