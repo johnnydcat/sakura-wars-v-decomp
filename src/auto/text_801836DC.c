@@ -20460,10 +20460,12 @@ void fn_801AB478(s32 self){
  fn_8039E270((u8*)M2C_FIELD(arg0,void**,0xD0)+0x10,(s32)arg0+0x8C);
  if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)finalSpeed=lbl_805735D8;else finalSpeed=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  fn_8001A7F8(M2C_FIELD(arg0,void**,0xD0),finalSpeed);
- fn_800AEDE4(state,-1);
+   fn_800AEDE4(state,-1);
+  }
  }
-}
+#pragma scheduling reset
 #pragma pop
+
 
 #pragma push
 #pragma auto_inline off
