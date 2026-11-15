@@ -3470,9 +3470,13 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  for(i=0,groupOffset=0;i<M2C_FIELD(arg1,u32*,0);groupOffset+=16,i++){
  group=(u8*)M2C_FIELD(arg1,void**,4)+groupOffset;
  for(j=0,itemOffset=0;j<M2C_FIELD(group,u32*,8);itemOffset+=12,j++){
- s32 item=(s32)M2C_FIELD(group,void**,12)+itemOffset;
- u8 *matrices=fn_8038BD7C((void*)item,arg2);
- Mesh803898D0 *original=M2C_FIELD(item,Mesh803898D0**,8);
+ u8 *matrices;
+ Mesh803898D0 *original;
+ {
+ void *item=(u8*)M2C_FIELD(group,void**,12)+itemOffset;
+ matrices=fn_8038BD7C(item,arg2);
+ original=M2C_FIELD(item,Mesh803898D0**,8);
+ }
  if(!original)fn_8039EBF0((s32)out,56);
  else{
  f32 *selected,*normals,*vertices;
@@ -3690,13 +3694,9 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-u32 raw;
+s32 mode=0;
 u32 type;
-s32 mode;
-raw = M2C_FIELD(arg0,u32*,0);
-type = raw >> 28;
-mode = 0;
-lbl_80570AF0=type;
+lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -15019,7 +15019,7 @@ void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, voi
 }
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)()) {
     extern u8 lbl_803DB958[];
     void (*callback5)() = arg5;
