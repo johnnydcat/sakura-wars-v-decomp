@@ -10746,7 +10746,7 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         return 0;
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < 2; p += 8, arg3 += 2, i++) {
         for (j = 0; j < 2; j++) {
             c = M2C_FIELD(arg1, u32 *, 0x30);
             if (c != 0xFFFFFFFF) {
@@ -10759,8 +10759,6 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
                 arg3[j] = ((u32 *)(p + 0x84))[j];
             }
         }
-        p += 8;
-        arg3 += 2;
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
@@ -12831,6 +12829,9 @@ M2C_UNK fn_800BBCE0(void *arg0) {
     }
 }
 
+static inline s32 SubBBD30(s32 a, s32 b) {
+    return a - b;
+}
 typedef struct BBD30StateView {
  u8 pad0[0x18]; void *entries; s32 width; s32 count;
  u8 pad24[0x48]; s32 totalHeight; s32 totalWidth;
