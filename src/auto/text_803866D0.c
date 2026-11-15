@@ -7257,10 +7257,10 @@ extern f32 lbl_805759B0;
     u8 *temp_r30;
     s32 coord;
     u8 *mapping;
-    s32 var_r26;
-    s32 var_r27;
-    s32 var_r28;
-    s32 var_r29;
+    u32 var_r26;
+    u32 var_r27;
+    u32 var_r28;
+    u32 var_r29;
     s32 temp_r4_4;
     s32 temp_r4_5;
     s32 temp_r4_6;
@@ -7271,7 +7271,7 @@ extern f32 lbl_805759B0;
     u8 *temp_r28;
     u8 *temp_r5;
 
-    table.v[0]=pt->v[0]; table.v[1]=pt->v[1]; table.v[2]=pt->v[2]; table.v[3]=pt->v[3];
+    table=*pt;
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -12741,7 +12741,6 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_prologue reset
 #pragma opt_lifetimes reset
 #pragma opt_prologue on
-#pragma scheduling 7455
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 savedScale=scale;
  f32 *arg0=(f32*)dst;
