@@ -71,8 +71,7 @@ static inline const u8 *ActorTableAtEEE8(const u8 *base, s32 offset) {
     return base + offset;
 }
 static inline f32 ActorAddOffsetD63C(f32 base, f32 offset) {
-    f32 r = base + offset;
-    return r;
+    return base + offset;
 }
 #pragma push
 #pragma inline all
