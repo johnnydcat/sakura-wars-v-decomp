@@ -15,6 +15,7 @@ static inline void CriResetBlockE92C(void *p) {
 }
 #pragma pop
 typedef struct HookOwner57B40 { s32 address; } HookOwner57B40;
+volatile s32 lbl_80462198[0x1000];
 extern void *lbl_80471E10[];
 typedef const s32 *Arg8024B4D8;
 typedef s32 Ret80240B80;
@@ -6424,7 +6425,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining, n;
+ s32 remaining, n, out4;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6452,7 +6453,8 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
  M2C_FIELD(arg0,s32*,0x10)+=arg2;
- M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
+ out4=M2C_FIELD(arg3,s32*,4);
+ M2C_FIELD(arg0,s32*,0xC)=remaining-out4;
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
