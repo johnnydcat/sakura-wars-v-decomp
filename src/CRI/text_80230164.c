@@ -611,7 +611,8 @@ return (f32)(u->d-lbl_803CC7C0);
 }
 #pragma pop
 extern const f64 lbl_803CB468[];
-extern const u8 lbl_803CB460[];
+typedef struct CriConsts803CB460 { f32 unk0, unk4; f64 bias; f32 zero, thousand, sixty, minus60, hundred, minusOne; } CriConsts803CB460;
+extern __declspec(section ".rodata") const CriConsts803CB460 lbl_803CB460;
 extern __declspec(section ".data") u32 lbl_8040C3FC;
 typedef struct CriMemoryFile41178 { u8 active, state; u8 pad2[2]; s32 block, size, blocks, position, transferred, requested; u8 name[20]; s32 offset, bytes; } CriMemoryFile41178;
 extern s32 lbl_80453658[];
@@ -2686,11 +2687,11 @@ void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  M2C_UNK fn_80237FF8(s32);
  extern const u8 lbl_803CB488[];
  extern s32 lbl_80450E24[];
+ CriUpdateState *state;
  s32 spC, sp8;
  f32 diff, a, b, c;
  s32 saved, updates, scaled;
  u8 mode;
- CriUpdateState *state;
  state=&lbl_80453638;
  if (!arg0 || !arg1 || !arg2) { fn_80237FF8((s32)(lbl_803CB488+0x14B)); return; }
  if (!state->unk20) { fn_80230D78(arg0,arg1,arg2); return; }
