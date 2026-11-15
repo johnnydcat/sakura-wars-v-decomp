@@ -8574,6 +8574,7 @@ state->state = 0;
 HookCallback_Invoke(&state->callbacks[1]);
 }
 }
+#pragma opt_strength_reduction reset
 #pragma opt_propagation reset
 #pragma cplusplus off
 void fn_80245854(s32 arg0, s32 arg1);
