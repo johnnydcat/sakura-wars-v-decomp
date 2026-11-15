@@ -8025,9 +8025,9 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 }
 #pragma pop
 
-#pragma dont_inline off
-#pragma dont_inline off
-#pragma dont_inline off
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
 #pragma pool_data on
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
