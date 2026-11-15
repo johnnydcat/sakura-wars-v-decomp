@@ -4056,7 +4056,6 @@ void fn_8038DC5C(void *arg0, s32 arg1, f32 farg0) {
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma inline_depth 8
-#pragma opt_lifetimes off
 extern "C" s32 fn_8038DC78(void *arg0, u8 *arg1) {
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
@@ -4081,17 +4080,15 @@ h0=M2C_FIELD(data,s16*,4); M2C_FIELD(data,s16*,4)=__lhbrx(&h0,0);
 h1=M2C_FIELD(data,s16*,6); M2C_FIELD(data,s16*,6)=__lhbrx(&h1,0);
 f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
-u8 *p;
-union { u64 q; u32 w[2]; } value, r;
+u64 *p;
+union { u64 q; u32 w[2]; } value;
 s32 off,half;
 s32 i=0;
 if(M2C_FIELD(data,s16*,4)>0) {
 for(off=0,half=0;i<M2C_FIELD(data,s16*,4);off+=16,half+=2,i++) {
-p=M2C_FIELD(data,u8**,12)+off;
-value.q=M2C_FIELD(p,u64*,0);
-r.w[1]=SwapU32(value.w[0]);
-r.w[0]=SwapU32(value.w[1]);
-M2C_FIELD(p,u64*,0)=r.q;
+p=(u64*)(M2C_FIELD(data,u8**,12)+off);
+value.q=*p;
+*p=SwapU64D4(value.q);
 h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0)=__lhbrx(&h2,0);
 }
 }
@@ -9497,8 +9494,8 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   const u32 *desc = (const u32 *) (&lbl_803DB600[arg1]);
   u8 *plane1;
   u8 *plane2;
-  count = desc[2];
   bits = desc[1];
+  count = desc[2];
   M2C_FIELD(arg0, void **, 0xC) = arg2;
   M2C_FIELD(arg0, u32 *, 8) |= 0x8000;
   M2C_FIELD(arg0, u8 *, 0x14) = bits;
