@@ -6519,18 +6519,16 @@ void fn_80392D70(void *arg0, void **arg1) {
 #pragma opt_propagation on
 #pragma global_optimizer off
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
-    s32 t;
-
     if (arg0 == 8) {
         return (((arg3 >> 3) + (arg4 >> 2) * ((arg1 + 7) >> 3)) << 5) + ((arg3 & 7) + ((arg4 & 3) << 3));
     }
     if (arg0 == 4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
-    arg2 = arg3 >> 2;
     arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
-    t = (arg3 & 3) + ((arg4 & 3) << 2);
-    return (((arg2 + arg1) << 4) + t) * (arg0 >> 3);
+    arg2 = arg3 >> 2;
+    arg3 = (arg3 & 3) + ((arg4 & 3) << 2);
+    return (((arg2 + arg1) << 4) + arg3) * (arg0 >> 3);
 }
 #pragma global_optimizer reset
 
@@ -10538,16 +10536,15 @@ M2C_UNK fn_8039B318(void) {
 
 #pragma opt_strength_reduction off
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
-    extern s32 lbl_8056E020[];
     u32 mode;
     s32 v;
 
     *arg0 = 0;
     *arg1 = 1;
     *arg2 = 2;
-    if (lbl_8056E020[0x17] != 0) {
-        if (M2C_FIELD(lbl_8056E020, u32 *, 0x48C) & 1) {
-            mode = M2C_FIELD(lbl_8056E020, u32 *, 0x570);
+    if (M2C_FIELD(b0, s32 *, 0x5C) != 0) {
+        if (M2C_FIELD(b2, u32 *, 0xC) & 1) {
+            mode = M2C_FIELD(b4, u32 *, 0x38);
             if (mode == 2) {
                 *arg1 = 2;
                 *arg0 = 2;
@@ -10569,8 +10566,8 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
         *arg1 = v;
         return;
     }
-    if (M2C_FIELD(lbl_8056E020, u32 *, 0x48C) & 1) {
-        mode = M2C_FIELD(lbl_8056E020, u32 *, 0x570);
+    if (M2C_FIELD(b2, u32 *, 0xC) & 1) {
+        mode = M2C_FIELD(b4, u32 *, 0x38);
         if (mode == 2) {
             *arg1 = 2;
             *arg0 = 2;
@@ -13091,10 +13088,10 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 c3;
     f32 two;
     f32 w;
-    f32 a;
-    f32 b;
     f32 one;
     f32 zero;
+    f32 a;
+    f32 b;
 
     x = vq[0];
     two = lbl_80575BD0;
