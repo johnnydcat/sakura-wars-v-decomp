@@ -1341,7 +1341,7 @@ extern "C" void fn_80318B90(VNode *arg0, void *arg1) {
 
 #pragma cplusplus on
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 extern "C" void fn_80318BB0(void *arg0,void *arg1){
 #pragma global_optimizer off
 void *fn_803427D0(s32,s32);void *fn_8000D760(s32);void fn_80331200(void*,void*);
