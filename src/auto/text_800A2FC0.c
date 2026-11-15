@@ -6006,12 +6006,8 @@ for(;j<M2C_FIELD(group,s16*,2);j++) {
 k=M2C_FIELD((u8*)record,u32*,0);a=k;k=__lwbrx(&a,0);M2C_FIELD((u8*)record,u32*,0)=k;
 k=M2C_FIELD((u8*)record,u32*,4);b=k;k=__lwbrx(&b,0);M2C_FIELD((u8*)record,u32*,4)=k;
 original.value=M2C_FIELD((u8*)record,u64*,8);
-lo=original.words[0];
-lo=__lwbrx(&lo,0);
-swapped.words[1]=lo;
-hi=original.words[1];
-hi=__lwbrx(&hi,0);
-swapped.words[0]=hi;
+lo=original.words[0]; swapped.words[1]=__lwbrx(&lo,0);
+hi=original.words[1]; swapped.words[0]=__lwbrx(&hi,0);
 M2C_FIELD((u8*)record,u64*,8)=swapped.value;
 f0=M2C_FIELD((u8*)record,f32*,16);k=__lwbrx(&f0,0);M2C_FIELD((u8*)record,u32*,16)=k;
 f1=M2C_FIELD((u8*)record,f32*,20);k=__lwbrx(&f1,0);M2C_FIELD((u8*)record,u32*,20)=k;
@@ -13095,7 +13091,7 @@ void fn_800BC238(void *arg0, void *arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline off
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
 extern const f32 lbl_80571E40,lbl_80571E80;
@@ -17295,7 +17291,6 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp3C;
     u32 sp38;
     u32 sp34;
-struct {u32 value;} off;
     u32 sp30;
     u32 sp2C;
     u32 sp28;
@@ -17308,6 +17303,7 @@ struct {u32 value;} off;
     u32 spC;
     u32 sp8;
     u32 i;
+struct {u32 value;} off;
     u32 n;
     u32 n2;
 
