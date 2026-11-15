@@ -37,6 +37,4 @@ void fn_800746D4(void) {
     lbl_803E7FC0.entries[5].pos = lbl_803E8374;
     lbl_803E7FC0.entries[6].pos = lbl_803C9750;
 }
-#pragma peephole reset
-#pragma use_lmw_stmw reset
-#pragma scheduling reset
+
