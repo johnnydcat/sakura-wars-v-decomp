@@ -8767,7 +8767,6 @@ void fn_80245CF0(void);
 #pragma cplusplus off
 void fn_80245CF0(void);
 #pragma cplusplus reset
-#pragma peephole on
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
