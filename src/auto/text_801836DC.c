@@ -11332,7 +11332,7 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *temp_r0;
 
     fn_8019F090((void *) arg0);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = (M2C_UNK *)&lbl_80405DD8;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     if (arg1 == 0) {
@@ -21135,12 +21135,14 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     void fn_801CAC58(void *);
     void fn_801CBE8C(void *);
     s32 flagsB, flagsA;
+    u8 *tbl;
     void *src;
 
     fn_801A3E10(arg0, (s32)arg1, (s32)arg2, arg3, arg4);
-    M2C_FIELD(arg0,void**,0x10)=lbl_80406808;
+    tbl = lbl_80406808;
+    M2C_FIELD(arg0,void**,0x10)=tbl;
     src=M2C_FIELD(arg0,void**,0x240);
-    M2C_FIELD(arg0,void**,0x34)=lbl_80406808+0x38;
+    M2C_FIELD(arg0,void**,0x34)=tbl+0x38;
     M2C_FIELD(arg0,s32*,0x4CC)=0;
     flagsA=M2C_FIELD(arg0,s32*,0xA4)|0x02000000;
     M2C_FIELD(arg0,f32*,0x4D0)=lbl_80573600;
@@ -30255,10 +30257,6 @@ void fn_801C0370(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB0) |= 0x80;
 }
 
-static inline u32 SdbWord801C03C4(s32 base, s32 index) {
-    return *(u32 *) (base + index * 4);
-}
-
 typedef struct {
     u32 pad : 24;
     u32 hi : 4;
@@ -30268,20 +30266,21 @@ typedef struct {
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
+    u32 a;
+    u32 b;
+    u32 lo;
+    u32 hi;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
     }
     var_r3 = 0;
-    {
-        u32 a = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4);
-        u32 b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
-        u32 lo = a & 0xF;
-        u32 hi = (a >> 4) & 0xF;
-
-        if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
-            var_r3 = 1;
-        }
+    a = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4);
+    b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
+    lo = a & 0xF;
+    hi = (a >> 4) & 0xF;
+    if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
+        var_r3 = 1;
     }
     return var_r3;
 }
