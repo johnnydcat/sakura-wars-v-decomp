@@ -1334,14 +1334,14 @@ cur->notify(begin,end);
 #pragma opt_propagation off
 #pragma global_optimizer on
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
-s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
-M2C_UNK OSLockMutex(s32);
-M2C_UNK OSUnlockMutex(s32);
+s32 fn_802A7B20(void);
+M2C_UNK fn_803519D0(s32);
+M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
-OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+fn_803519D0(fn_802A7B20()+0x354);
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
-OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
@@ -3169,6 +3169,9 @@ void fn_8029F370(void) {
 }
 
 #pragma push
+#pragma opt_propagation off
+#pragma opt_loop_invariants on
+#pragma opt_strength_reduction off
 M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_UNK fn_80298840(void *);
     extern u8 lbl_80415C70[];
