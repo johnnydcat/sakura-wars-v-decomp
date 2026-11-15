@@ -7335,6 +7335,8 @@ fail:
 
 #pragma global_optimizer off
 s32 fn_800B01D4(void *arg0,s32 *arg1) {
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
 void *fn_8000D760(s32);
@@ -7382,6 +7384,7 @@ cur=fn_800BE5A4(cur);
 return 1;
 fail:
 return 0;
+#pragma pop
 }
 #pragma global_optimizer reset
 
