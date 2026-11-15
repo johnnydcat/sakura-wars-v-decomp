@@ -663,8 +663,6 @@ static inline void SetPair8032FA10(s32 *p) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-#pragma push
-#pragma opt_strength_reduction off
 extern "C" void fn_8032FA10(void *arg0) {
     M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
     M2C_UNK GXClearVtxDesc();
@@ -778,7 +776,6 @@ extern "C" void fn_8032FA10(void *arg0) {
 #undef INIT
 #undef TAIL
 }
-#pragma pop
 #pragma cplusplus reset
 
 void fn_80330360(u8 *arg0, const u8 *arg1, const u8 *arg2) {
