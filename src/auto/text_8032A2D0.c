@@ -1080,8 +1080,8 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 #pragma push
+#pragma peephole off
 #pragma opt_lifetimes off
-#pragma optimization_level 3
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
