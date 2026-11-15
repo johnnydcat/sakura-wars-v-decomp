@@ -8198,8 +8198,6 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
 }
-
-#pragma peephole reset
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
