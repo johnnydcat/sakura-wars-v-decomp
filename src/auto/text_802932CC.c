@@ -444,7 +444,7 @@ extern "C" void *fn_80293990(void *,s32);
 extern "C" void fn_80215630(void *,void (*)(void *),void *(*)(void *,s32),s32,s32);
 #pragma global_optimizer on
 #pragma opt_unroll_loops off
-#pragma opt_unroll_count 1
+#pragma optimization_level 2
 extern "C" M2C_UNK fn_80293760(void *arg0)
 {
   s8 *new_var;
