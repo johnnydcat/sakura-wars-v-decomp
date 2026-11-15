@@ -3438,11 +3438,11 @@ void fn_8038C7AC(const void *arg0, const void *arg1) {
 
 #pragma dont_inline on
 void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
- M2C_UNK GXSetNumChans(s32); M2C_UNK GXSetNumTevStages(u8); M2C_UNK GXSetNumTexGens(u8); M2C_UNK GXSetTevOrder(s32,s32,s32,s32); int GXSetTevOp(); M2C_UNK GXSetChanCtrl();
- void GXSetChanMatColor(s32,Color4b);
+ M2C_UNK fn_80314AA0(s32); M2C_UNK fn_80316630(u8); M2C_UNK fn_80312EA0(u8); M2C_UNK fn_803164D0(s32,s32,s32,s32); int fn_80315F90(); M2C_UNK fn_80314AD0();
+ void fn_803149C0(s32,Color4b);
  void fn_8039E28C(); void fn_8039E290(void*); void fn_8039EBFC();
- int GXLoadPosMtxImm(); int GXLoadNrmMtxImm(); void GXInvalidateVtxCache(void); int GXSetCurrentMtx();
- M2C_UNK GXSetCullMode(s32); M2C_UNK fn_803169A0(s32,s32,s32,s32);
+ int fn_80316FA0(); int fn_80316FF0(); void fn_80312C40(void); int fn_80317050();
+ M2C_UNK fn_80313CE0(s32); M2C_UNK fn_803169A0(s32,s32,s32,s32);
  M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
  f32 fn_803A10FC(const f32*,const f32*);
  extern Color4b lbl_8056FB6C;
@@ -3466,9 +3466,9 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  f32 threshold;
  u32 pass;
  if(M2C_FIELD(arg1,s32*,0)==0)return;
- GXSetNumChans(1);GXSetNumTevStages(1);GXSetNumTexGens(0);
- GXSetTevOrder(0,255,255,4);GXSetTevOp(0,4);GXSetChanCtrl(4,0,0,0,1,0,2);
- color=lbl_8056FB6C;GXSetChanMatColor(4,color);
+ fn_80314AA0(1);fn_80316630(1);fn_80312EA0(0);
+ fn_803164D0(0,255,255,4);fn_80315F90(0,4);fn_80314AD0(4,0,0,0,1,0,2);
+ color=lbl_8056FB6C;fn_803149C0(4,color);
  mode=lbl_80570AF0==4;
  M2C_FIELD(lbl_8056D8B8,s32*,0)=0;M2C_FIELD(lbl_8056D8B8,s32*,0x24)=0;M2C_FIELD(lbl_8056D8B8,s32*,0x28)=0;
  fn_80388CC8();
@@ -3505,10 +3505,10 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  }
  }
  fn_8039E28C(world);fn_8039EBFC(normal,world,48);fn_8039E290(normal);
- GXLoadPosMtxImm(world,0);GXLoadNrmMtxImm(normal,0);GXInvalidateVtxCache();GXSetCurrentMtx(0);
+ fn_80316FA0(world,0);fn_80316FF0(normal,0);fn_80312C40();fn_80317050(0);
  for(pass=0;pass<lbl_8056FB70;pass++){
- if(pass==0){GXSetCullMode(lbl_8056FB78[mode]);fn_803169A0(1,1,1,5);}
- else{GXSetCullMode(lbl_8056FB80[mode]);fn_803169A0(3,1,1,5);}
+ if(pass==0){fn_80313CE0(lbl_8056FB78[mode]);fn_803169A0(1,1,1,5);}
+ else{fn_80313CE0(lbl_8056FB80[mode]);fn_803169A0(3,1,1,5);}
  out=buffer;
  for(i=0;i<M2C_FIELD(arg1,u32*,0);i++){
  group=(u8*)M2C_FIELD(arg1,void**,4)+i*16;
@@ -11099,6 +11099,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     }
     fn_8039B2D0(0x10);
 }
+#pragma opt_lifetimes reset
 
 M2C_UNK fn_8039BF84(s32 arg0) {
     void fn_8039E270(void);
