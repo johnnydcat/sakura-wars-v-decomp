@@ -14978,6 +14978,12 @@ M2C_UNK fn_80024E40(void *arg0) {
  if(M2C_FIELD(arg0,s32*,0x74)!=0){fn_8037D388(lbl_8056FDA0,M2C_FIELD(arg0,s32*,0x74),0);M2C_FIELD(arg0,s32*,0x74)=0;}
 }
 
+static inline f32 rdswapf32(const f32 *p) {
+    f32 raw = *p;
+    u32 bits = __lwbrx(&raw, 0);
+    return *(f32 *)&bits;
+}
+
 void fn_80024F78(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK fn_80024D4C(void *, void *, M2C_UNK, M2C_UNK);
     void *ptr;
@@ -15012,7 +15018,7 @@ u32 bits6; f32 raw6;
 u32 bits7; f32 raw7;
 u32 bits8; f32 raw8;
 u32 bits9; f32 raw9;
-void *data; s32 remainder,obj; f32 high,low0,low5,low7,low9, numerator, sample, upper5, upper7;
+f32 *data; s32 remainder,obj; f32 high,low0,low5,low7,low9, numerator, sample, upper5, upper7;
 
 if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32*,0x68))<1) goto fail;
 raw1=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc); bits1=__lwbrx(&raw1,0); low0=(*(f32*)&bits1);
@@ -15047,11 +15053,11 @@ M2C_FIELD(arg0,s32*,0x70)=fn_800241D8(M2C_FIELD(arg0,void **,0x28));
 if(!M2C_FIELD(arg0,s32*,0x70))goto fail;
 fn_8036EB8C(M2C_FIELD(lbl_805709A0,s32*,0x28),(u8*)arg0+0x5C,(u8*)arg0+0x60);
 
-data=M2C_FIELD(arg0,void **,0x2c);
-raw3=M2C_FIELD(data,f32*,0x28); bits3=__lwbrx(&raw3,0);
+data=M2C_FIELD(arg0,f32**,0x2c);
+raw3=data[0xa]; bits3=__lwbrx(&raw3,0);
 M2C_FIELD(arg0,f32*,0x54)=(*(f32*)&bits3)*lbl_80571014;
-raw5=M2C_FIELD(data,f32*,0x2c); bits5=__lwbrx(&raw5,0); low5=(*(f32*)&bits5);
-raw4=M2C_FIELD(data,f32*,0x28); bits4=__lwbrx(&raw4,0); upper5=(*(f32*)&bits4);
+raw5=data[0xb]; bits5=__lwbrx(&raw5,0); low5=(*(f32*)&bits5);
+raw4=data[0xa]; bits4=__lwbrx(&raw4,0); upper5=(*(f32*)&bits4);
 M2C_FIELD(arg0,f32*,0x58)=(upper5-low5)/(lbl_80571018*(f32)((s32)SwapU32_80048E44(M2C_FIELD(data,u32*,0x14))));
 raw7=M2C_FIELD(data,f32*,0x58); bits7=__lwbrx(&raw7,0); low7=(*(f32*)&bits7);
 raw6=M2C_FIELD(data,f32*,0x5c); bits6=__lwbrx(&raw6,0); upper7=(*(f32*)&bits6);
@@ -23026,8 +23032,7 @@ f32 *fn_80038DA4(f32 *arg0) {
     void *e;
     u32 raw, raw2, cnt, w, h, sx, sy, cnum;
     s32 n, total, mode;
-    u32 color;
-    f32 d, c, b, a, s;
+    f32 s;
     f32 acc;
     f32 *q;
 
@@ -23102,14 +23107,8 @@ f32 *fn_80038DA4(f32 *arg0) {
         M2C_FIELD(arg0, f32 *, 0xAC) += ReadSwapF32(q);
     }
     e = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0xD4), void ***, 4)[0], void **, 4);
-    a = ReadSwapF32(&M2C_FIELD(e, f32 *, 0xC));
-    b = ReadSwapF32(&M2C_FIELD(e, f32 *, 0x10));
-    c = ReadSwapF32(&M2C_FIELD(e, f32 *, 0x8));
-    d = ReadSwapF32(&M2C_FIELD(e, f32 *, 0x4));
-    color = (u8) fn_8038155C(lbl_805711C4 * a) << 16;
-    color = color | (fn_8038155C(lbl_805711C4 * b) << 24);
-    color = color | ((u8) fn_8038155C(lbl_805711C4 * c) << 8);
-    M2C_FIELD(arg0, u32 *, 0xC4) = color | (u8) fn_8038155C(lbl_805711C4 * d);
+    M2C_FIELD(arg0, u32 *, 0xC4) = PackColor80038DA4(ReadSwapF32(&M2C_FIELD(e, f32 *, 0x4)), ReadSwapF32(&M2C_FIELD(e, f32 *, 0x8)),
+                                                     ReadSwapF32(&M2C_FIELD(e, f32 *, 0x10)), ReadSwapF32(&M2C_FIELD(e, f32 *, 0xC)));
     cfg = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(cfg, u32 *, 0xDC);
     if ((s32) ABDA_SWAP32(raw) == 1) {
