@@ -84,6 +84,19 @@ typedef struct {
     u32 ntrans : 4;
     u32 nlayer : 4;
 } Counts8032;
+typedef struct {
+    u32 pad0 : 4;
+    u32 opt : 3;
+    u32 b24 : 1;
+    u32 b23 : 1;
+    u32 nur : 5;
+    u32 ntr : 3;
+    u32 njr : 2;
+    u32 b12 : 1;
+    u32 nrec : 4;
+    u32 ntrans : 4;
+    u32 nlayer : 4;
+} Header8032;
 typedef struct { u32 w0, w1; f32 f2; u32 w3, w4; } Entry8032;
 typedef struct { u8 b0, b1, b2, b3; } QuadByte8032;
 typedef struct { u8 b0, b1, b2, b3; u32 w1, w2; u8 b4, b5, b6, b7; } TexEntry8032;
@@ -1240,17 +1253,18 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     u8 *tsrc;
     u8 *rsrc;
     u32 cur;
-    u8 b12, b23, b24, b25, b27;
+    bool b27, b25;
+    u8 b24, b23, b12;
     u32 njr, ntr, nur;
     u8 *q;
     u8 *d2;
     u8 *s2;
     u32 i;
     u8 ii;
-    u32 flags;
+    Counts8032 *h;
+    Counts8032 c;
     VFn8032 fn;
     void *res;
-    u8 tmpl[16];
     LayoutGroupList8032 *lst;
 
     M2C_FIELD(arg0, void **, 0) = (void *) lbl_80423F20;
@@ -1297,32 +1311,33 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     ((Words3C8032 *) arg0)->w48 = M2C_FIELD(arg1, s32 *, 0x38);
 
     tbl = arg1 + 0x40;
-    flags = M2C_FIELD(arg1, u32 *, 0x3C);
-    off = ((flags * 4) & 0x3C) + 0x40;
+    h = (Counts8032 *) (arg1 + 0x3C);
+    c = *h;
+    off = c.nlayer * 4 + 0x40;
     tsrc = arg1 + off;
-    off += ((flags >> 4) & 0xF) * 0x14;
+    off += c.ntrans * 0x14;
     rsrc = arg1 + off;
-    off += (flags >> 6) & 0x3C;
+    off += c.nrec * 4;
 
     nlayer = 8;
-    if ((flags & 0xF) <= 8) nlayer = flags & 0xF;
+    if (c.nlayer <= 8) nlayer = c.nlayer;
     ntrans = 0xA;
-    if (((flags >> 4) & 0xF) <= 0xA) ntrans = (flags >> 4) & 0xF;
+    if (c.ntrans <= 0xA) ntrans = c.ntrans;
     nrec = 8;
-    if (((flags >> 8) & 0xF) <= 8) nrec = (flags >> 8) & 0xF;
+    if (c.nrec <= 8) nrec = c.nrec;
 
-    njr = (flags >> 13) & 3;
-    b12 = (flags >> 12) & 1;
-    b23 = (flags >> 23) & 1;
+    njr = c.njr;
+    b12 = c.b12;
+    b23 = c.b23;
     nj = 3;
-    b25 = ((flags >> 25) & 1) != 0;
-    b24 = (flags >> 24) & 1;
-    b27 = ((flags >> 27) & 1) != 0;
+    b25 = c.b25;
+    b24 = c.b24;
+    b27 = c.b27;
     if (njr <= 3) nj = njr;
-    ntr = (flags >> 15) & 7;
+    ntr = c.ntr;
     nt = 4;
     if (ntr <= 4) nt = ntr;
-    nur = (flags >> 18) & 0x1F;
+    nur = c.nur;
     nu = 0x10;
     if (nur <= 0x10) nu = nur;
 
@@ -1364,10 +1379,9 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
         }
         p = M2C_FIELD(arg0, u8 **, 0x58) + (((u32) (M2C_FIELD(arg0, u32 *, 0x4C) >> 24) & 0xF) * 0x14) + ((M2C_FIELD(arg0, u32 *, 0x4C) >> 23) & 0x1E0);
         if (nrec != 0) {
-            q = p + arg0->unk50_8 * 4;
+            QuadByte8032 *qb = (QuadByte8032 *) p;
             for (u32 i = arg0->unk50_8; i < nrec; i++) {
-                q[0] = 1; q[1] = 4; q[2] = 60; q[3] = 0;
-                q += 4;
+                qb[i].b0 = 1; qb[i].b1 = 4; qb[i].b2 = 60; qb[i].b3 = 0;
             }
             arg0->unk50_8 = nrec;
         }
@@ -1410,16 +1424,13 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
                 ed[i] = es[i];
             }
         }
-        off += ((M2C_FIELD(arg1, u32 *, 0x3C) >> 13) & 3) * 0x14;
+        off += h->njr * 0x14;
         if (nt != 0) {
             u32 v = M2C_FIELD(arg0, u32 *, 0x4C);
-            u8 *base = M2C_FIELD(arg0, u8 **, 0x58) + (((v >> 24) & 0xF) * 0x14) + ((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)
-                + (((v >> 12) & 4) + ((v >> 5) & 4) + (((v >> 4) & 4) + ((v >> 6) & 4))) + ((v >> 3) & 4);
-            cur = arg0->unk50_14;
-            q = base + cur * 4;
-            for (u32 i = cur; i < nt; i++) {
-                q[0] = 0; q[1] = 0; q[2] = 0; q[3] = 0;
-                q += 4;
+            QuadByte8032 *base = (QuadByte8032 *) (M2C_FIELD(arg0, u8 **, 0x58) + (((v >> 24) & 0xF) * 0x14) + ((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)
+                + (((v >> 12) & 4) + ((v >> 5) & 4) + (((v >> 4) & 4) + ((v >> 6) & 4))) + ((v >> 3) & 4));
+            for (u32 i = arg0->unk50_14; i < nt; i++) {
+                base[i].b0 = 0; base[i].b1 = 0; base[i].b2 = 0; base[i].b3 = 0;
             }
             arg0->unk50_14 = nt;
             v = M2C_FIELD(arg0, u32 *, 0x4C);
@@ -1431,23 +1442,21 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
                 s2 += 4; d2 += 4;
             }
         }
-        off += ((M2C_FIELD(arg1, u32 *, 0x3C) >> 15) & 7) * 4;
+        off += h->ntr * 4;
         if (nu != 0) {
             u32 v = M2C_FIELD(arg0, u32 *, 0x4C);
-            u8 *base = M2C_FIELD(arg0, u8 **, 0x58) + (((((v >> 24) & 0xF) + ((v >> 13) & 3)) * 0x14) + ((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)
-                + (((v >> 12) & 4) + ((v >> 5) & 4) + (((v >> 4) & 4) + ((v >> 6) & 4))) + ((v >> 13) & 0x1C) + ((v >> 3) & 4));
-            tmpl[0] = 0xFF; tmpl[1] = 4; tmpl[2] = 0xFF; tmpl[3] = 0;
-            tmpl[4] = 0xFF; tmpl[5] = 0xAF; tmpl[6] = 0; tmpl[7] = 0x61;
-            tmpl[8] = 0x77; tmpl[9] = 0x57; tmpl[10] = 0; tmpl[11] = 0x81;
-            tmpl[12] = 0; tmpl[13] = 0; tmpl[14] = 0; tmpl[15] = 0;
-            cur = arg0->unk50_18;
-            q = base + cur * 0x10;
-            for (u32 i = cur; i < nu; i++) {
-                q[0] = tmpl[0]; q[1] = tmpl[1]; q[2] = tmpl[2]; q[3] = tmpl[3];
-                M2C_FIELD(q, u32 *, 4) = M2C_FIELD(tmpl, u32 *, 4);
-                M2C_FIELD(q, u32 *, 8) = M2C_FIELD(tmpl, u32 *, 8);
-                q[0xC] = tmpl[0xC]; q[0xD] = tmpl[0xD]; q[0xE] = tmpl[0xE]; q[0xF] = tmpl[0xF];
-                q += 0x10;
+            TexEntry8032 *base = (TexEntry8032 *) (M2C_FIELD(arg0, u8 **, 0x58) + (((((v >> 24) & 0xF) + ((v >> 13) & 3)) * 0x14) + ((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)
+                + (((v >> 12) & 4) + ((v >> 5) & 4) + (((v >> 4) & 4) + ((v >> 6) & 4))) + ((v >> 13) & 0x1C) + ((v >> 3) & 4)));
+            for (u32 i = arg0->unk50_18; i < nu; i++) {
+                u8 tmpl[16];
+                tmpl[0] = 0xFF; tmpl[1] = 4; tmpl[2] = 0xFF; tmpl[3] = 0;
+                tmpl[4] = 0xFF; tmpl[5] = 0xAF; tmpl[6] = 0; tmpl[7] = 0x61;
+                tmpl[8] = 0x77; tmpl[9] = 0x57; tmpl[10] = 0; tmpl[11] = 0x81;
+                tmpl[12] = 0; tmpl[13] = 0; tmpl[14] = 0; tmpl[15] = 0;
+                base[i].b0 = tmpl[0]; base[i].b1 = tmpl[1]; base[i].b2 = tmpl[2]; base[i].b3 = tmpl[3];
+                base[i].w1 = M2C_FIELD(tmpl, u32 *, 4);
+                base[i].w2 = M2C_FIELD(tmpl, u32 *, 8);
+                base[i].b4 = tmpl[0xC]; base[i].b5 = tmpl[0xD]; base[i].b6 = tmpl[0xE]; base[i].b7 = tmpl[0xF];
             }
             arg0->unk50_18 = nu;
             v = M2C_FIELD(arg0, u32 *, 0x4C);
@@ -1469,7 +1478,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
                 d2 += 0x10;
             }
         }
-        off += ((M2C_FIELD(arg1, u32 *, 0x3C) >> 18) & 0x1F) * 0x10;
+        off += h->nur * 0x10;
         if (b23 != 0) {
             u32 v = M2C_FIELD(arg0, u32 *, 0x4C);
             s2 = arg1 + off;
