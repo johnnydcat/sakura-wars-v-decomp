@@ -42441,6 +42441,7 @@ return self;
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma cplusplus reset
+#pragma dont_inline reset
 
 void *fn_8006723C(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
