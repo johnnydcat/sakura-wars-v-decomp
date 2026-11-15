@@ -38,6 +38,11 @@ extern s32 s_saved78;;
 extern s32 s_saved7C;;
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
+static inline void CriMaskPair8024B348(u32 *dest, const u32 *src) {
+ u32 w = *src;
+ dest[0] &= __rlwimi((w>>8)&0xff00,w,0,0,7)|0x00ff00ff;
+ dest[1] &= __rlwimi((w<<8)&0xff00,w,16,0,7)|0x00ff00ff;
+}
 
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
@@ -6177,7 +6182,7 @@ void fn_80249CF4(void) {
     extern f32 lbl_8046CD00[];
     extern f32 lbl_8046D100[];
     extern f32 lbl_8046D500[];
-    f32 *a;
+    register f32 *a;
     s32 i;
     struct { f32 value; } y;
     f32 v;
@@ -7080,6 +7085,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut);
 #pragma cplusplus reset
 void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     struct P8024 { u8 *p; };
+    struct P8024 r1, r2, r3, r4;
     u8 *src;
     s32 extra;
     s32 j;
@@ -7097,7 +7103,6 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     dest = (u32 *) arg1[0];
     for (j = 0; j < outer; j++) {
         for (i = 0; i < inner; i++) {
-            struct P8024 r1, r2, r3, r4;
             u32 a, b, c, d;
             a=lut[*src++]; b=lut[*src++]; c=lut[*src++]; d=lut[*src++];
             dest[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
@@ -7141,13 +7146,15 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
  void fn_8024B348(Arg8024B4D8, Arg8024B4D8);
+ const s32 *p, *q;
  s32 a[8], b[6];
  s32 b3,b2,b1,b0,a5,a4,a3,a2,a1,a0;
  s32 mode;
+ p = arg0; q = arg1;
  mode = *arg2;
- a0=M2C_FIELD(arg0,s32 *,4); a1=M2C_FIELD(arg0,s32 *,0x14); a2=M2C_FIELD(arg0,s32 *,0x24);
- a3=M2C_FIELD(arg0,s32 *,0x10); a4=M2C_FIELD(arg0,s32 *,0x20); a5=M2C_FIELD(arg0,s32 *,0x30);
- b0=M2C_FIELD(arg1,s32 *,4); b1=M2C_FIELD(arg1,s32 *,8); b2=M2C_FIELD(arg1,s32 *,12); b3=M2C_FIELD(arg1,s32 *,16);
+ a0=p[1]; a1=p[5]; a2=p[9];
+ a3=p[4]; a4=p[8]; a5=p[0xc];
+ b0=q[1]; b1=q[2]; b2=q[3]; b3=q[4];
  *(volatile s32 *)&a[0]=a0; *(volatile s32 *)&a[1]=a1; *(volatile s32 *)&a[2]=a2; *(volatile s32 *)&a[3]=a3; *(volatile s32 *)&a[4]=a4; *(volatile s32 *)&a[5]=a5;
  *(volatile s32 *)&b[0]=b0; *(volatile s32 *)&b[1]=b1; *(volatile s32 *)&b[2]=b2; *(volatile s32 *)&b[3]=b3;
  if(mode==0) fn_8024B348(a,b); else fn_8024B4D8(a,b,(u8 *)mode);
