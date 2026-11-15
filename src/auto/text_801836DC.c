@@ -14934,6 +14934,7 @@ extern "C" void *fn_8001787C(s32);
 #pragma scheduling reset
 #pragma push
 #pragma opt_lifetimes off
+#pragma peephole off
 extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     struct Self {
         u8 pad0[4];
@@ -21135,14 +21136,12 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     void fn_801CAC58(void *);
     void fn_801CBE8C(void *);
     s32 flagsB, flagsA;
-    u8 *tbl;
     void *src;
 
     fn_801A3E10(arg0, (s32)arg1, (s32)arg2, arg3, arg4);
-    tbl = lbl_80406808;
-    M2C_FIELD(arg0,void**,0x10)=tbl;
+    M2C_FIELD(arg0,void**,0x10)=lbl_80406808;
     src=M2C_FIELD(arg0,void**,0x240);
-    M2C_FIELD(arg0,void**,0x34)=tbl+0x38;
+    M2C_FIELD(arg0,void**,0x34)=lbl_80406808+0x38;
     M2C_FIELD(arg0,s32*,0x4CC)=0;
     flagsA=M2C_FIELD(arg0,s32*,0xA4)|0x02000000;
     M2C_FIELD(arg0,f32*,0x4D0)=lbl_80573600;
