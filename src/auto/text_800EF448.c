@@ -1756,14 +1756,16 @@ extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
     void *other;
     void *p;
     void *obj;
+    s32 kind;
 
     obj = M2C_FIELD(arg0, void **, 0x4C);
-    if (M2C_FIELD(obj, s32 *, 0x94) == 0x66) {
+    kind = M2C_FIELD(obj, s32 *, 0x94);
+    if (kind == 0x66) {
         if (arg1 != 0x2E) {
             return;
         }
     }
-    if (M2C_FIELD(obj, s32 *, 0x94) == 0x6E) {
+    if (kind == 0x6E) {
         if (arg1 != 0x30) {
             return;
         }
@@ -15986,6 +15988,7 @@ f32 x,z,y;
 u32 flagsA,flagsB;
 f32 step;
 extern const f32 lbl_80572710;
+extern const f32 lbl_805726D0, lbl_805726DC;
 
     object.p = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x4E21, 0);
     r24 = M2C_FIELD(lbl_8056FFBC, s32 *, 0x3B4);
