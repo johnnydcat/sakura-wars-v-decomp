@@ -268,7 +268,11 @@ s32 fn_80214A08(void *arg0, u32 arg1) {
 
     level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, arg0, (arg1 + 3) & ~3);
-    OSRestoreInterrupts((lbl_80570058 = 0, lbl_80570050 = 0, level));
+    {
+        lbl_80570058 = 0;
+        lbl_80570050 = 0;
+    }
+    OSRestoreInterrupts(level);
     return 0;
 }
 #pragma opt_lifetimes reset
@@ -302,7 +306,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     cnt++;
     lbl_8056F588 = cnt;
     addr = EXI_bufAddr(cnt) | 0x80000000;
-    while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
+    while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
         fn_80214F44(0x34000000, &sp9, 1);
