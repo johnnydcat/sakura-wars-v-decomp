@@ -575,8 +575,9 @@ typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot=slots;
- for(i=0;i<40;i++,slot+=100) {
- if(slot[0]==1 && slot[2]==2) return 1;
+ for(i=0;i<40;i++) {
+ if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
+ slot+=100;
  }
  return 0;
 }
@@ -8441,12 +8442,9 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80244E00(const u8 *, ...);
     void fn_80245488(s32, s32, s32, s32, s32);
     HookState *state;
-    HookCallback *cb;
-
     state = &lbl_80460E38;
     if (state->callbacks[0].fn != NULL) {
-        cb = (HookCallback *)lbl_80460E48;
-        state->callbacks[0].fn(cb->arg);
+        state->callbacks[0].fn(lbl_80460E48[1]);
         if (state->depth == 0) state->state = 1;
         state->depth = state->depth + 1;
     }
@@ -8457,8 +8455,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             if (state->state != 1) fn_80244E00(lbl_803CE0E0, state->state, 1);
             state->state = 0;
         }
-        cb = (HookCallback *)(lbl_80460E48 + 2);
-        state->callbacks[1].fn(cb->arg);
+        state->callbacks[1].fn(lbl_80460E48[3]);
     }
 }
 #pragma use_lmw_stmw reset
