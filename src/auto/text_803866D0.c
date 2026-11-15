@@ -1,6 +1,9 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
 typedef u16 *E594Arg;
+static inline s32 SubTableLookup_80396190(const void *base, s32 off, u32 idx) {
+    return *(const s32 *)((const u8 *)base + off + (idx << 2));
+}
 
 typedef const void *Arg8038CDD8;
 extern s32 lbl_8056E020[];
@@ -5534,7 +5537,7 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
         f32 a11, a12, a13, a14, a15; s32 r[16];
     } Cam;
     typedef struct { f32 x, y, z, w; } V4;
-    M2C_UNK fn_8039E5C8();
+    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
     extern const f32 lbl_80575978;
     u32 n;
     f32 *in;
@@ -8145,21 +8148,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl->dst[(flags >> 13) & 3];
+            v = (&tbl->dst[0])[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 16) & 0xF];
+            v = (&tbl->src[0])[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 21) & 3];
+            v = (&tbl->op[0])[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
