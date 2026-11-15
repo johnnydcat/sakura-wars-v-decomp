@@ -6418,6 +6418,7 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     M2C_UNK fn_80230050(s32,void *);
     M2C_UNK fn_80231B9C(s32,s32);
     M2C_UNK fn_8023137C(s32,s32,s32);
+    M2C_UNK fn_80013D00(s32,s32,f32);
     s32 sprintf(char *,const char *,...);
     extern char lbl_803B6F6C[];
     extern const f32 lbl_80570E4C,lbl_80570E5C;
@@ -6436,7 +6437,7 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     }
     M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
     M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
-    fn_80013D00((s32)arg0,0,lbl_80570E4C);
+    fn_80013D00(arg0,0,M2C_FIELD(arg0,f32*,0x68C));
     return 0;
 }
 #pragma pop
@@ -13990,7 +13991,7 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
 
 #pragma opt_strength_reduction reset
 #pragma cplusplus off
-#pragma scheduling 7400
+#pragma scheduling 7451
 M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
  M2C_UNK fn_8039E338(s32,s32,s32);
  M2C_UNK fn_8039E544();
@@ -28196,6 +28197,7 @@ M2C_UNK fn_80047690(s32 *arg0) {
     f32 fn_80022DB8(void *, u32);
     extern f32 lbl_805713CC;
     Vec4_8003EB0C sp40, sp30, sp20, sp10;
+    struct { s32 *p; } self;
     u32 spC;
     f32 sp8;
     void *obj;
@@ -28205,26 +28207,27 @@ M2C_UNK fn_80047690(s32 *arg0) {
     f32 t;
     f32 scale;
     f32 base;
-    obj = M2C_FIELD(arg0, void **, 0x2C);
+    self.p = arg0;
+    obj = M2C_FIELD(self.p, void **, 0x2C);
     raw = M2C_FIELD(obj, u32 *, 0x20);
-    t = fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
-    sp8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x1C);
+    t = fn_80022DB8(self.p, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
+    sp8 = M2C_FIELD(M2C_FIELD(self.p, void **, 0x2C), f32 *, 0x1C);
     spC = __lwbrx(&sp8, 0);
-    scale = M2C_FIELD(arg0, f32 *, 0x40);
+    scale = M2C_FIELD(self.p, f32 *, 0x40);
     base = *(f32 *)&spC;
     fn_8039DFA8(fn_80381544(lbl_805713CC * (scale * t + base)));
-    ((void (*)(void *, void *)) fn_803A12B0)(&sp20, (char *)arg0 + 0x54);
+    ((void (*)(void *, void *)) fn_803A12B0)(&sp20, (char *)self.p + 0x54);
     sp30 = sp20;
-    fn_803A11D0(&sp10, (char *)arg0 + 0x44, &sp30, M2C_FIELD(&sp30,s32 *,8), M2C_FIELD(&sp30,s32 *,4), M2C_FIELD(&sp30,s32 *,0));
+    fn_803A11D0(&sp10, (char *)self.p + 0x44, &sp30, M2C_FIELD(&sp30,s32 *,8), M2C_FIELD(&sp30,s32 *,4), M2C_FIELD(&sp30,s32 *,0));
     sp40 = sp10;
     t = sp40.z;
     z = fn_80381544(lbl_805713CC * t);
     t = sp40.y;
     y = fn_80381544(lbl_805713CC * t);
     t = sp40.x;
-    M2C_FIELD(arg0,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
-    M2C_FIELD(arg0,s32 *,0x38) = z;
-    M2C_FIELD(arg0,s32 *,0x34) = y;
+    M2C_FIELD(self.p,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
+    M2C_FIELD(self.p,s32 *,0x38) = z;
+    M2C_FIELD(self.p,s32 *,0x34) = y;
 }
 #pragma pop
 void fn_800477BC(void *arg0) {
@@ -31150,16 +31153,18 @@ extern "C" void fn_8004D754(void *arg0) {
  u32 i;
  u32 val;
  void *obj;
- flags=M2C_FIELD(arg0,u32 *,0);
+ void *self;
+ self=arg0;
+ flags=M2C_FIELD(self,u32 *,0);
  if((flags&0x40000000)||!(flags&0x10000000)) return;
- va=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x1C);
- raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x14);
+ va=M2C_FIELD(M2C_FIELD(self,void **,0x2C),f32 *,0x1C);
+ raw=M2C_FIELD(M2C_FIELD(self,void **,0x2C),u32 *,0x14);
  ua=__lwbrx(&va,0);
  va=*(f32 *)&ua;
- vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18);
+ vb=M2C_FIELD(M2C_FIELD(self,void **,0x2C),f32 *,0x18);
  ub=__lwbrx(&vb,0);
  vb=*(f32 *)&ub;
- value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),vb,va);
+ value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(self,f32 *,0x34),vb,va);
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
