@@ -18512,7 +18512,7 @@ void *vertices;
 s32 i;
 u8 *arg0=(u8*)input;
 const u32 *indices;
-void *vi;
+struct {void *p;} vi;
 u32 color;
 struct {s32 n;} loop;
 u32 index;
@@ -18553,12 +18553,12 @@ delta=increment*depth;
 t=one-pos;
 z=t*depth;
 if(((s32 (*)(void*))fn_801A6F24)(arg0)){color1=0xFFFF8000;color2=0x72FF8000;}else{color1=0xFFBFBFBF;color2=color1;}
-vi=LoadPtrA73DC(&lbl_805709A0);
+vi.p=LoadPtrA73DC(&lbl_805709A0);
 alpha=lbl_805735AC;
-state=M2C_FIELD(vi,void**,0x120);
+state=M2C_FIELD(vi.p,void**,0x120);
 saved=M2C_FIELD(state,u16*,0x42);
-fn_80362BB0((s32)vi);
-M2C_FIELD(M2C_FIELD(vi,void**,0x120),u16*,0x42)=7000;
+fn_80362BB0((s32)vi.p);
+M2C_FIELD(M2C_FIELD(vi.p,void**,0x120),u16*,0x42)=7000;
 fn_80362950(lbl_805709A0);
 fn_8039E28C(fn_80362980(lbl_805709A0));
 ((void (*)(void))fn_8036E2B0)();
@@ -20397,7 +20397,6 @@ void fn_801AB468(void *arg0) {
 #pragma global_optimizer off
 #pragma opt_propagation off
 #pragma auto_inline off
-#pragma scheduling 860
 void fn_801AB478(s32 self){
  void *arg0=(void*)self;
  void fn_801AC5E4(void*);void fn_801ABF18(void*,void*);s32 fn_801AC0AC(void*,void*);
