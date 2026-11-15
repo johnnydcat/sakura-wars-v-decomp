@@ -15359,13 +15359,12 @@ s32 fn_801A1760(void *arg0, s32 arg1) {
     case 0:
         goto fail;
     case 1:
-        if (fn_801A0C08(M2C_FIELD(arg0, s32 *, 0x50)) == 0) {
-        } else {
+        if (fn_801A0C08(M2C_FIELD(arg0, s32 *, 0x50)) != 0) {
             goto done;
         }
         goto fail;
     case 2:
-        if (fn_801A0C08(M2C_FIELD(arg0, s32 *, 0x4C))) {
+        if (fn_801A0C08(M2C_FIELD(arg0, s32 *, 0x4C)) != 0) {
             goto done;
         }
     fail:
