@@ -19,6 +19,12 @@ static inline void SetEffectPositionW(void *p, f32 x, f32 z, f32 w, f32 y) {
 }
 
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CopyRouteNode7ADC(RouteNode7ADC *dst,const RouteNode7ADC *src) { *dst=*src; }
+#pragma pop
+
 
 
 typedef struct { s32 x, y, z, w; } MoveVector3848;
@@ -2750,7 +2756,7 @@ extern MoveVector3848 lbl_803C7618;
         if (temp_r0 < 0) {
             temp_r0_2 = fn_80381544((f32)(u32)fn_8039E1C8(0x5A)) - 45;
             M2C_FIELD(var_r24,s32*,0x234) += (s32)(temp_r0_2 << 16) / 360;
-            temp_r0_2 = M2C_FIELD(var_r24, s32 *, 0x234);
+            temp_r0_2 = M2C_FIELD(var_r24,s32*,0x234);
             var_r4 = (u16) temp_r0_2 | 0xFFFF0000;
             if (temp_r0_2 >= 0) {
                 var_r4 = (u16) temp_r0_2;
@@ -4794,7 +4800,7 @@ extern const f32 lbl_803C7AF8[];
 extern const f32 lbl_80574578,lbl_8057457C,lbl_8057459C,lbl_805745A0;
 RouteNode7ADC node,other;
 f32 point[4],position[4],goal[4],candidate[4];
-const RouteNode7ADC *table; s32 i,index,current,newGoal,cur; f32 distance,best,x,z;
+const RouteNode7ADC *table; s32 i,index,current,newGoal; f32 distance,best,x,z;
 const u8 *base=(const u8*)lbl_803C7AF8;
 switch(arg1) {
 case 0: table=(const RouteNode7ADC*)(base+16); break;
@@ -4805,8 +4811,7 @@ case 4: table=(const RouteNode7ADC*)(base+2616); break;
 case 5: table=(const RouteNode7ADC*)(base+3336); break;
 default: M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
-cur=M2C_FIELD(arg0,s32*,0x68);
-node=table[cur];
+node=table[M2C_FIELD(arg0,s32*,0x68)];
 *(u32*)&point[0]=0; *(u32*)&point[2]=0; *(u32*)&point[1]=0; *(u32*)&point[3]=0;
 point[0]=node.x; point[2]=node.z;
 ((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,point);
