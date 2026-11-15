@@ -6010,7 +6010,6 @@ void *fn_8037D4C8(s32 *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma opt_common_subs off
 s32 fn_8037D510(s32 arg0, s32 arg1, s32 arg2, s32 name) {
 extern u8 lbl_803DA3E8[];
 u8 *heap=(u8*)arg0; u32 size=arg1, align=arg2, hdr, rem; u8 *blk;
@@ -9131,9 +9130,9 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(void*volatile*)&s.param=arg2;
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
-s.a=lbl_80439B38;
+*(void*volatile*)&s.a=lbl_80439B38;
 s.b=lbl_8056B740;
-s.result=NULL;
+*(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
