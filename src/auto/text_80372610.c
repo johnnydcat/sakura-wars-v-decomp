@@ -2732,7 +2732,7 @@ void *fn_80373D78(void *arg0, void *arg1, s32 arg2) {
     s32 fn_80398380(void *);
     s32 fn_8039838C(void *);
     extern u8 lbl_80439390[];
-    extern s32 lbl_80570A20;
+    extern Counter80570A20 lbl_80570A20;
     extern s32 lbl_80570A24;
     u8 *src;
     s32 off;
