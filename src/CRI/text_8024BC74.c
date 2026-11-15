@@ -3,10 +3,6 @@
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
-typedef struct CriRect56080 { s32 x; s32 v; } CriRect56080;
-static inline void CriSetRects56080(CriRect56080 *r, s32 w, s32 h) {
-    r[0].v = w; r[1].v = w; r[2].v = h; r[3].v = h; r[4].v = h; r[5].v = h;
-}
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
@@ -6320,9 +6316,8 @@ s32 fn_8024F868(void *arg0) {
  frame=h*((w+31)/32*32)+(h/2)*((w/2+31)/32*32)*2+32;
  size=count*frame;extra=frame*2;
  }
- sum2=b;
  extra=a+extra; size=(u32)extra+(u32)size; size+=e;
- sum2=(s32)sum2+c; sum2=d+(s32)sum2;
+ sum2=b; sum2=(s32)sum2+c; sum2=d+(s32)sum2;
  size=(u32)sum2+(u32)size;
  size=(u32)f+(u32)size;
  total=size+0x5060;
@@ -12973,7 +12968,8 @@ void fn_8025AF9C(void *arg0) {
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
-        s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
+        s32 p0,p1,p2,p3,p4,p5,p6,p7;
+        s32 prev,cur;
         s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
@@ -12986,7 +12982,7 @@ void fn_8025AF9C(void *arg0) {
         cur=a[7]+b[7]; p6=cur+prev;
         p7=a[8]+cur+b[8];
         out[0]=__rlwimi(((p2+2)<<6)&0xFF00,p3+2,30,24,31)
-             | __rlwimi(((p1+2)<<14)&0xFF0000,p0+2,22,0,7);
+             | __rlwimi(((p1+1)<<14)&0xFF0000,p0+2,22,0,7);
         out[1]=__rlwimi(((p6+2)<<6)&0xFF00,p7+2,30,24,31)
              | __rlwimi(((p5+2)<<14)&0xFF0000,p4+2,22,0,7);
         a+=stride; b+=stride; out+=2;
@@ -13036,7 +13032,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC((s32 *)((struct Bss80472390 *)lbl_80472390)->lead);
+    fn_8025C3FC((void *)((u8 *)base));
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
