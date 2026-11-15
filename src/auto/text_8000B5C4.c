@@ -147,7 +147,7 @@ QuadVertex8001D424 lbl_803E50D8[4] = {
 extern const f32 lbl_80570FA8;
 static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale) {
     void *desc;
-    f32 x, y;
+    f32 y, x;
     u32 color;
     desc=M2C_FIELD(node,void **,0x94); y=M2C_FIELD(desc,f32*,0x7C); x=M2C_FIELD(desc,f32*,0x70); v[0].x=x; v[0].y=y;
     desc=M2C_FIELD(node,void **,0x94); y=M2C_FIELD(desc,f32*,0x74); x=M2C_FIELD(desc,f32*,0x70); v[1].x=x; v[1].y=y;
@@ -31245,7 +31245,6 @@ extern "C" void fn_8004DD0C(void *arg0) {
  u32 ua;
  f32 va;
  f32 value;
- void *d;
  u32 raw;
  u32 off;
  u32 count;
@@ -31253,12 +31252,11 @@ extern "C" void fn_8004DD0C(void *arg0) {
  u32 val;
  void *obj;
  if((M2C_FIELD(arg0,u32 *,0)&0x40000000)||!(M2C_FIELD(arg0,u32 *,0)&0x10000000)) return;
- d=M2C_FIELD(arg0,void **,0x2C);
- va=M2C_FIELD(d,f32 *,0x1C);
- raw=M2C_FIELD(d,u32 *,0x14);
+ va=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x1C);
+ raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x14);
  ua=__lwbrx(&va,0);
  va=*(f32 *)&ua;
- vb=M2C_FIELD(d,f32 *,0x18);
+ vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18);
  ub=__lwbrx(&vb,0);
  vb=*(f32 *)&ub;
  value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),vb,va);
