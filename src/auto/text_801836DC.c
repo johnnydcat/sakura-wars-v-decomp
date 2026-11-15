@@ -26103,31 +26103,6 @@ void fn_801B7408(s32 arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma opt_common_subs off
 #pragma opt_propagation on
-static inline void SortEntries801B7410(u8 **arr, u32 cnt) {
-    extern const f32 lbl_8057373C;
-    u32 a, b;
-    for (a = 0; a < cnt; a++) {
-        for (b = a + 1; b < cnt; b++) {
-            u8 *rhs = arr[b];
-            u8 *lhs = arr[a];
-            s32 d;
-            d = M2C_FIELD(rhs, s32 *, 0x38) - M2C_FIELD(lhs, s32 *, 0x38);
-            { s32 sign = d; d = (u16)d | 0xFFFF0000; if (sign >= 0) d = (u16)sign; }
-            if (d < 0x12) {
-                M2C_FIELD(rhs, s32 *, 0x38) = (s32) ((f32) M2C_FIELD(rhs, s32 *, 0x38) + lbl_8057373C);
-            }
-        }
-    }
-    for (a = 0; a < cnt; a++) {
-        for (b = cnt - 1; b > a; b--) {
-            u8 *curr = arr[b]; u8 *prev = arr[b - 1];
-            if (M2C_FIELD(prev, s32 *, 0x38) > M2C_FIELD(curr, s32 *, 0x38)) {
-                arr[b - 1] = curr;
-                arr[b] = prev;
-            }
-        }
-    }
-}
 void fn_801B7410(void *arg0) {
     M2C_UNK fn_8016F50C(s32, s32, void *, void *, s32);
     void fn_801CDD3C(void *, void *, s32, s32);
