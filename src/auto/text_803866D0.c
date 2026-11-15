@@ -15444,7 +15444,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma peephole off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
-    s32 b, a, c, d, e, f, g, h;
+    s32 b, a, c, d, f, e, g, h;
     s32 x;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
@@ -17877,6 +17877,7 @@ void fn_803A966C(void *arg0, void *arg1)
     M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(arg1, s32 *, 0xC);
   }
 }
+#pragma peephole reset
 #pragma dont_inline reset
 #pragma auto_inline reset
 
