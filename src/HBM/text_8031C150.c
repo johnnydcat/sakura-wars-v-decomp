@@ -222,18 +222,6 @@ static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
 }
 
 #pragma pop
-#pragma push
-#pragma always_inline on
-static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
-    const s32 *p = tbl;
-    s32 k;
-    for (k = 0; k < 74; k++, p += 2) {
-        if (id == p[0] && p[1] == type) return k;
-    }
-    return -1;
-}
-
-#pragma pop
 extern s32 lbl_80422EA0[28];
 typedef struct HBMSource8031 {
     u8 pad0[0x10];
