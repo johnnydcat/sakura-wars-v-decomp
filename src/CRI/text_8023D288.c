@@ -4238,9 +4238,9 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     volatile W8023ED88 t;
-    volatile W8023ED88 *p;
+    W8023ED88 *p;
 
-    p = (volatile W8023ED88 *)lbl_804552B8;
+    p = (W8023ED88 *)lbl_804552B8;
     t = *p;
     *p = t;
     memset(lbl_80456278, 0, 0x100);
@@ -8249,13 +8249,11 @@ M2C_UNK fn_80244D08(void) {
 #pragma cplusplus off
 M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
-#pragma cplusplus off
-M2C_UNK fn_80244D70(void);
-#pragma cplusplus reset
 #pragma peephole off
-M2C_UNK fn_80244D70(void) {
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80244D70(void);
+extern "C" M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
-    extern s32 lbl_80460E50[];
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
@@ -8269,10 +8267,11 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb->fn(((HookCallback *)lbl_80460E50)->arg);
+        cb->fn(HookCallback_GetArgRef(*cb));
     }
-#pragma pop
 }
+#pragma cplusplus reset
+#pragma pop
 #pragma peephole reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
@@ -8772,7 +8771,7 @@ void fn_80245CF0(void) {
     HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
-    if (M2C_FIELD(state, s32 *, 0) == 0) {
+    if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
         memset(&state->callbacks[0], 0, 8);
         memset(&state->callbacks[1], 0, 8);
@@ -8787,7 +8786,7 @@ void fn_80245CF0(void) {
         counts.p[5] = 0;
         state->unk3F8 = 0;
     }
-    M2C_FIELD(state, s32 *, 0)++;
+    state->unk0++;
 }
 #pragma pop
 
