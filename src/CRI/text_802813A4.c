@@ -9885,6 +9885,8 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_r11;
     s32 temp_r31;
     s32 temp_r9;
+    u32 temp_r5;
+    u32 temp_r8;
 
     temp_r10 = arg2 / 2 * 2;
     temp_r11 = arg1 / 2 * 2;
@@ -9892,14 +9894,14 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     temp_r9 = temp_r11 / 2;
     y = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
     yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - temp_r10);
-    M2C_FIELD(arg0, s32 *, 4) = y;
-    M2C_FIELD(arg0, s32 *, 0xC) = yh;
     u = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)));
     uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31);
-    M2C_FIELD(arg0, s32 *, 0x14) = u;
-    M2C_FIELD(arg0, s32 *, 0x1C) = uh;
     v = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
     vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
+    M2C_FIELD(arg0, s32 *, 4) = y;
+    M2C_FIELD(arg0, s32 *, 0xC) = yh;
+    M2C_FIELD(arg0, s32 *, 0x14) = u;
+    M2C_FIELD(arg0, s32 *, 0x1C) = uh;
     M2C_FIELD(arg0, s32 *, 0x24) = v;
     M2C_FIELD(arg0, s32 *, 0x2C) = vh;
 }
@@ -10209,14 +10211,14 @@ s32 fn_80287828(void) {
 #pragma cplusplus off
 void fn_80287830(void);
 #pragma cplusplus reset
+extern Unk8048A038 lbl_8048A038;
 void fn_80287830(void) {
-    extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
-    Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
+    Unk8048A038 *p = &lbl_8048A038;
     UnkInner8048A048 *q;
 
     if (p->unk0 < 1) {
@@ -10238,17 +10240,16 @@ void fn_80287830(void) {
 void fn_802878BC(void);
 #pragma cplusplus reset
 void fn_802878BC(void) {
-    extern u8 lbl_8048A038[];
     void fn_80287E6C(void);
     void fn_80287CB4(void);
     void fn_8028906C(void);
 
-    if (M2C_FIELD(lbl_8048A038, s32 *, 0) > 0) {
+    if (M2C_FIELD(&lbl_8048A038, s32 *, 0) > 0) {
         fn_80287E6C();
         fn_80287CB4();
         fn_8028906C();
         fn_8024BC70();
-        M2C_FIELD(lbl_8048A038, s32 *, 0) -= 1;
+        M2C_FIELD(&lbl_8048A038, s32 *, 0) -= 1;
     }
 }
 
