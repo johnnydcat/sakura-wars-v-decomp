@@ -15797,7 +15797,7 @@ void fn_800273A8(void) {
 #pragma push
 #pragma cplusplus off
 #pragma optimization_level 3
-void fn_800273AC(register void *arg0) {
+void fn_800273AC(void *arg0) {
 M2C_UNK fn_803623F8(s32,s32,s32);
 M2C_UNK fn_80362950(void *);
 M2C_UNK fn_80362968(void *);
@@ -15816,10 +15816,7 @@ s32 slot;
 void *ctx;
 s32 old;
 void *restore,*state;
-if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
-switch(M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)) {
-case 0: break;
-case 1: case 2: default:
+if((M2C_FIELD(arg0,u32*,0)&0x40000000) || M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)==0) return;
 ctx=(void*)lbl_805709A0;
 fn_80363004(ctx);
 fn_803629A8(ctx,M2C_FIELD(arg0,s32*,0x34),M2C_FIELD(arg0,s32*,0x70));
@@ -15846,8 +15843,6 @@ fn_80362968((void*)lbl_805709A0);
 restore=(void*)lbl_805709A0;
 SetSlot_800373F4(restore,old);
 fn_80363074(ctx);
-break;
-}
 }
 #pragma pop
 #pragma opt_propagation reset
