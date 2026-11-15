@@ -8288,8 +8288,9 @@ M2C_UNK fn_80244D70(void) {
     }
 #pragma pop
 }
-#pragma peephole reset
-#pragma opt_propagation reset
+ #pragma peephole reset
+ #pragma optimization_level reset
+ #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
