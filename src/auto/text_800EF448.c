@@ -1778,22 +1778,13 @@ extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
     void *obj;
 
     obj = M2C_FIELD(arg0, void **, 0x4C);
-    if (M2C_FIELD(obj, s32 *, 0x94) == 0x66) {
-        if (arg1 != 0x2E) {
-            return;
-        }
+    if (M2C_FIELD(obj, s32 *, 0x94) == 0x66 && arg1 != 0x2E) {
+        return;
+    } else if (M2C_FIELD(obj, s32 *, 0x94) == 0x6E && arg1 != 0x30) {
+        return;
     }
-    if (M2C_FIELD(obj, s32 *, 0x94) == 0x6E) {
-        if (arg1 != 0x30) {
-            return;
-        }
-    }
-    {
-        void *ff88 = (void *) lbl_8056FF88;
-        void *ffbc = (void *) lbl_8056FFBC;
-        p = ff88;
-        other = M2C_FIELD(ffbc, void **, 0xBB4);
-    }
+    p = (void *) lbl_8056FF88;
+    other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
     if (p != NULL) {
         p = M2C_FIELD(p, void **, 0x88);
     } else {
@@ -5508,7 +5499,6 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *mbase;
     void *mat;
     void *dst;
     f32 temp_f1;
@@ -5522,13 +5512,9 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mbase = M2C_FIELD(arg0, void **, 0x238);
+        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
-        mat = (u8 *) mbase + index * 0x10;
-        M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
-        M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
-        M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
-        M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
+        CopyActor732C(dst, mat);
         obj = M2C_FIELD(arg0, void **, 0x46C);
         dst = M2C_FIELD(arg0, void **, 0x8C);
         temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
@@ -12753,7 +12739,7 @@ s32 fn_80103A4C(void *arg0, void *arg1) {
 }
 
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 7455
 void fn_80103ABC(s32 arg0, s32 arg1) {
     M2C_UNK fn_801CBE8C(s32);
     extern const f32 lbl_80572608;
@@ -12762,7 +12748,6 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     u32 a4;
     u32 ac;
     u32 b0;
-#pragma scheduling 7450
 
     if (arg1 != 0) {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
@@ -12971,7 +12956,7 @@ void fn_80103FD8(void *arg0)
   extern const f32 lbl_80572600;
   extern const f32 lbl_80572610;
   extern const f32 lbl_805725F8;
-  struct { s32 handle; u32 offset; u32 i; } loop;
+  struct { s32 handle; u32 i; u32 offset; } loop;
   void *item;
   void *table;
   void *data;
@@ -16078,9 +16063,31 @@ else resource=(u8*)M2C_FIELD(entry,void**,0)+0;
 }else resource=NULL;
 }
         res = M2C_FIELD(resource, s32 *, 4);
-        resource=(void*)GetActorEffectId17888(M2C_FIELD(arg0,void**,0x2C),0x44,0);
+owner=M2C_FIELD(arg0,void**,0x2C);
+if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
+else {
+index=fn_801B2D10(owner,0x44);
+data=M2C_FIELD(owner,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8))entry=NULL;
+else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
+if(entry) {
+if(M2C_FIELD(entry,u8*,9)<=0) resource=NULL;
+else resource=(u8*)M2C_FIELD(entry,void**,4)+0;
+}else resource=NULL;
+}
         eff = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 1);
-        resource=(void*)GetActorEffectId17888(M2C_FIELD(arg0,void**,0x2C),0x44,1);
+owner=M2C_FIELD(arg0,void**,0x2C);
+if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
+else {
+index=fn_801B2D10(owner,0x44);
+data=M2C_FIELD(owner,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8))entry=NULL;
+else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
+if(entry) {
+if(M2C_FIELD(entry,u8*,9)<=1) resource=NULL;
+else resource=(u8*)M2C_FIELD(entry,void**,4)+12;
+}else resource=NULL;
+}
         effect2.p = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 0);
         if (res == 0 || eff == NULL || effect2.p == NULL) break;
         fn_801B27DC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C), res);
@@ -16149,11 +16156,44 @@ else resource=(u8*)M2C_FIELD(entry,void**,0)+40;
 }else resource=NULL;
 }
         res2 = M2C_FIELD(resource, s32 *, 4);
-        resource=(void*)GetActorEffectId17888(M2C_FIELD(arg0,void**,0x2C),0x45,0);
+owner=M2C_FIELD(arg0,void**,0x2C);
+if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
+else {
+index=fn_801B2D10(owner,0x45);
+data=M2C_FIELD(owner,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8))entry=NULL;
+else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
+if(entry) {
+if(M2C_FIELD(entry,u8*,9)<=0) resource=NULL;
+else resource=(u8*)M2C_FIELD(entry,void**,4)+0;
+}else resource=NULL;
+}
         eff = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 1);
-        resource=(void*)GetActorEffectId17888(M2C_FIELD(arg0,void**,0x2C),0x45,1);
+owner=M2C_FIELD(arg0,void**,0x2C);
+if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
+else {
+index=fn_801B2D10(owner,0x45);
+data=M2C_FIELD(owner,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8))entry=NULL;
+else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
+if(entry) {
+if(M2C_FIELD(entry,u8*,9)<=1) resource=NULL;
+else resource=(u8*)M2C_FIELD(entry,void**,4)+12;
+}else resource=NULL;
+}
         effect2.p = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 0);
-        resource=(void*)GetActorEffectId17888(M2C_FIELD(arg0,void**,0x2C),0x45,2);
+owner=M2C_FIELD(arg0,void**,0x2C);
+if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
+else {
+index=fn_801B2D10(owner,0x45);
+data=M2C_FIELD(owner,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8))entry=NULL;
+else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
+if(entry) {
+if(M2C_FIELD(entry,u8*,9)<=2) resource=NULL;
+else resource=(u8*)M2C_FIELD(entry,void**,4)+24;
+}else resource=NULL;
+}
         eff3 = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 0);
         if (res == 0 || res2 == 0 || eff == NULL || effect2.p == NULL || eff3 == NULL) break;
         o = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C);
@@ -16257,7 +16297,16 @@ p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,1,0);
 o=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x88):NULL;
 fn_801C410C(o,M2C_FIELD(p,s32*,0x90),4,0);
 }
-resource=(void*)GetActorEffectId17888(M2C_FIELD(arg0,void**,0x2C),0x43,0);
+owner=M2C_FIELD(arg0,void**,0x2C);
+if(!M2C_FIELD(owner,void**,0x21C))resource=NULL;
+else{
+index=fn_801B2D10(owner,0x43);
+data=M2C_FIELD(owner,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8))entry=NULL;
+else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
+if(entry){if(!M2C_FIELD(entry,u8*,9))resource=NULL;else resource=M2C_FIELD(entry,void**,4);}
+else resource=NULL;
+}
 eff=fn_801B3700(M2C_FIELD(arg0,void**,0x2C),(s32)resource,0x2B5C,1);
 if(eff)fn_801B3040(eff,M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x46C),s32*,0x90),-1);
 M2C_FIELD(arg0,s32*,0x34)=5;
@@ -27361,10 +27410,10 @@ void fn_8011EEE4(void) {
 #pragma opt_lifetimes off
 void *fn_8011EEE8(void *arg0) {
     M2C_UNK fn_8018D934();
-    extern const Data803BD190 lbl_803BD190;
+    extern const Data803BD190Nested lbl_803BD190;
     extern u8 lbl_803FD698[];
     extern const f32 lbl_80572940;
-    const Data803BD190 *tbl = &lbl_803BD190;
+    const Data803BD190Nested *tbl = &lbl_803BD190;
 
     fn_8018D934();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FD698;
@@ -27374,12 +27423,12 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = (const void *)&tbl->t0;
+        M2C_FIELD(arg0, const void **, 0x68) = (const void *)&tbl->inner.t0;
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
-        M2C_FIELD(arg0, const void **, 0x70) = (const void *)&tbl->t1;
+        M2C_FIELD(arg0, const void **, 0x70) = (const void *)&tbl->inner.t1;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
-        M2C_FIELD(arg0, const void **, 0x78) = (const void *)&tbl->t2;
-        M2C_FIELD(arg0, const void **, 0x7C) = (const void *)&tbl->t3;
+        M2C_FIELD(arg0, const void **, 0x78) = (const void *)&tbl->inner.t2;
+        M2C_FIELD(arg0, const void **, 0x7C) = (const void *)&tbl->inner.t3;
     }
     return arg0;
 }
