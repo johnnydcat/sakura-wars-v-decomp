@@ -9807,7 +9807,6 @@ void fn_8028690C(void *arg0, s32 arg1) {
 #pragma opt_lifetimes on
 #pragma push
 #pragma scheduling 7400
-#pragma scheduling 603
 #pragma cplusplus off
 void fn_80286914(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
