@@ -4339,6 +4339,12 @@ void * fn_80122BE0(void *arg0);
 #pragma cplusplus on
 extern "C" void fn_80122C2C(void *arg0);
 
+#pragma cplusplus off
+static const f32 lbl_803BE118[16];
+static const f32 lbl_803BE158[4];
+static const f32 lbl_803BE168[3][4];
+#pragma cplusplus reset
+
 #pragma fp_contract off
 #pragma global_optimizer off
 #pragma opt_common_subs off
