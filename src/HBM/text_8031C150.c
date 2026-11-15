@@ -1750,9 +1750,10 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
  void *o;
  struct { s32 value; } j;
  s32 i;
- u8 flag;
- f32 f31,f30,q;
- f32 d;
+   u8 flag;
+  s32 zero;
+  f32 f31,f30,q;
+  f32 d;
  s=lbl_80422F60;
  t=lbl_803D80A8;
  if(M2C_FIELD(arg0,u8*,0x94)==0){
@@ -3940,11 +3941,8 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                 track=group+*tracks;
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
                 value+=bias;
-                {
-                    u8 color=__OSf32tou8(value);
-                    u8 elem=track[1];
-                    ((HBMAnimatedPane*)arg2)->SetColorElement(elem,color);
-                }
+                u8 color=__OSf32tou8(value);
+                ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],color);
             }
             break; }
         }
