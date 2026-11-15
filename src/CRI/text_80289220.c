@@ -9467,7 +9467,7 @@ u8 *fn_8028BF1C(s32 arg0, s32 arg1) {
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma use_lmw_stmw on
-#pragma opt_lifetimes reset
+#pragma opt_lifetimes off
 #pragma cplusplus off
 void * fn_8028C014(s8 *name, s32 value);
 #pragma cplusplus reset
