@@ -6,6 +6,7 @@ u8 lbl_804A6CE0[4096] = { 0 };
 u8 lbl_804A7CE0[32] = { 0 };
 u8 lbl_804A7D00[9984] = { 0 };
 s32 fn_802B90A0(s32,s32,s32,s32 *);
+void fn_802C7420(s32, s32);
 void fn_802B9A60(s32,s32,u32,s32,s32,s32);
 void fn_802B99E0(s32,s32,s32,s32,s32,s32,M2C_UNK);
 typedef struct WudBodyFC60 { u8 *value; } WudBodyFC60;
