@@ -1338,7 +1338,7 @@ typedef struct IsoDirEntry {
     /* 0x0E */ char name[0x22];
 } IsoDirEntry;
 typedef struct SavedHead {
-    s32 words[8];
+    s64 words[4];
 } SavedHead;
 typedef struct MslFile {
     /* 0x00 */ u32 handle;
@@ -6491,10 +6491,8 @@ s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
-const s32 *fpsTab=tabBase+0xf;
 s32 rate=lbl_803D1EE0[index];
-s32 fps=fpsTab[index];
-
+s32 fps=tabBase[0xf+index];
 s32 ticks;
 s32 remain,hours,minutes,seconds,frame;
 s32 frames;
@@ -6514,14 +6512,14 @@ rate30: table=tabBase+0x18; goto convert;
 rate60: table=tabBase+0x20;
 convert:
 hours=frames/table[0];
-remain=frames-hours*table[0];
+remain=frames%table[0];
 frames=remain/table[1];
-remain-=frames*table[1];
+remain%=table[1];
 if(remain<table[2]) {
-minutes=0; seconds=remain/table[5]; frame=remain-seconds*table[5];
+minutes=0; seconds=remain/table[5]; frame=remain%table[5];
 } else {
 remain-=table[2];
-minutes=remain/table[3]+1; remain%=(table[3]);
+minutes=remain/table[3]+1; remain%=table[3];
 if(remain<table[4]) {seconds=0;frame=remain+table[7];}
 else {remain-=table[4]; seconds=remain/table[5]+1; frame=remain%table[5];}
 }
@@ -9420,7 +9418,7 @@ state=M2C_FIELD((void *)arg0,s32 *,0x54);
 if(state==1) fn_802709C0((s32)arg0,M2C_FIELD((void *)arg0,s32 *,0x1FEC),0);
 else {
 v=CriStopState_8027C940((void *)arg0);
-if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;M2C_FIELD((void *)arg0,s32 *,0x54)=0;v=fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=0;}
+if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;M2C_FIELD((void *)arg0,s32 *,0x54)=0;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=0;}
 }
 fn_80271E0C((u8 *)arg0+0x88);
 fn_8026FE60((void *)arg0);
