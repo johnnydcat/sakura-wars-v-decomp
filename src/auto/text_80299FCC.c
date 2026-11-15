@@ -3280,12 +3280,14 @@ return (s32)arg0;
 #pragma scheduling reset
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
+#pragma opt_common_subs off
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
+    s32 zero;
     s32 i;
 
     fn_80298900();
@@ -3308,8 +3310,9 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
+    zero = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, void **, 0x100 + i * 4) = NULL;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
     }
 }
 #pragma opt_common_subs reset
