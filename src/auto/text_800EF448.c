@@ -9855,8 +9855,6 @@ s32 fn_800FED50(void *arg0) {
     return fn_8019F2E8(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x4CC), 0, lbl_8056FFBC);
 }
 
-typedef struct { u8 pad0[0x4CC]; s32 f4CC; s32 pad1[2]; s32 f4D8; f32 f4DC; } TailED64;
-
 #pragma push
 #pragma global_optimizer off
 #pragma opt_aliasing on
