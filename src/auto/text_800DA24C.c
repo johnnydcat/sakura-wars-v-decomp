@@ -8350,7 +8350,7 @@ void fn_800E26B0(void *arg0) {
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
                 entryType=q[1];
                 rawId=((u8*)q)[0];
-                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = entryType;
+                M2C_FIELD((u8 *)arg0 + (idx << 4), s32 *, 0xA0) = entryType;
                 entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
@@ -10238,11 +10238,11 @@ void fn_800E6F10(void *arg0) {
     s32 obj120;
     s32 off;
     const u8 *rows;
+    s32 v;
+    s32 w;
     s32 sp24, sp20, sp1C, sp18;
     f32 sp14, sp10;
     s32 spC, sp8;
-    s16 v;
-    s16 w;
     s32 snd;
 
     obj121 = fn_80095D1C(0x121);
@@ -13078,6 +13078,8 @@ s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
+#pragma push
+#pragma opt_common_subs off
 void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
     extern M2C_UNK lbl_803BC040[18];
     extern s32 lbl_803BBFBC[];
@@ -13090,13 +13092,12 @@ void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
     s32 r;
     s32 j;
     u32 c;
- u32 carryCount;
+    u32 carryCount;
     u8 *p;
     s32 m;
     u8 q;
-    s32 h;
- s32 nibble;
- s32 start;
+    s32 nibble;
+    s32 start;
 
     if (count == 0) {
         return;
