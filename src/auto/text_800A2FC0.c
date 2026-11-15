@@ -11656,12 +11656,11 @@ static inline void LinkNode_B8F94(FontNodeB8F94 *n, FontNodeB8F94 *prev, FontNod
     n->unk20 = 0;
     n->unk1E = 0;
 }
-static inline void InitNodes_B8F94(FontOwnerB8F94 *owner) {
+static inline void InitNodes_B8F94(FontOwnerB8F94 *owner, u8 *p) {
     s32 i;
-    u8 *p;
     LinkNode_B8F94(&owner->nodes[0], 0, &owner->nodes[1]);
     LinkNode_B8F94(&owner->nodes[126], &owner->nodes[125], 0);
-    for (i = 1, p = (u8 *)owner + 0x2c; i < 125; i++) {
+    for (i = 1; i < 125; i++) {
         M2C_FIELD(p, void **, 0x5c) = &owner->nodes[i - 1];
         M2C_FIELD(p, void **, 0x58) = &owner->nodes[i + 1];
         M2C_FIELD(p, u32 *, 0x54) = 0;
