@@ -4369,7 +4369,10 @@ static const ActorPreset tbl1[52] = {
 };
 static const ActorPreset tbl2[1] = {{0}};
 static const ActorPreset tbl3[1] = {{0}};
-static const f32 lbl_803BE118[16] = {1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f};
+static const struct {
+    f32 w[5][3];
+    f32 pad;
+} lbl_803BE118 = {{{1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f}}, 1.0f};
 static const f32 lbl_803BE158[4] = {1.0f,1.0f,1.0f,1.0f};
 static const f32 lbl_803BE168[3][4] = {{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f}};
 #pragma cplusplus reset
