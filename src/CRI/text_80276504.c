@@ -401,7 +401,7 @@ return 0;
 static inline s32 CriFinishPlaybackB220(void *p) {
 u64 fn_8028111C(void*);u64 fn_802811F4(void*);f32 fn_80215E78(s64);
 s32 result= CriResetStateB220(p);
-s64 rate;
+s32 rate;
  s64 elapsed;
 u64 duration, now;
 f32 seconds;
@@ -411,16 +411,15 @@ now=fn_8028111C(p);
 M2C_FIELD(p,u32*,0x2768)=now>>32;
 M2C_FIELD(p,u32*,0x276C)=now;
   duration=fn_802811F4(p);
-       elapsed=M2C_FIELD(p,s64*,0x2768);
-    elapsed-=M2C_FIELD(p,s64*,0x2760);
+       elapsed=M2C_FIELD(p,u64*,0x2768)-M2C_FIELD(p,u64*,0x2760);
     rate=M2C_FIELD(p,s32*,0x978);
    M2C_FIELD(p,u64*,0x2770)=duration;
    M2C_FIELD(p,s32*,0x2778)=rate;
  if(elapsed!=0){
-     seconds=(f32)elapsed;
+     seconds=fn_80215E78(elapsed);
       rate=M2C_FIELD(p,s32*,0x2778);
     duration=M2C_FIELD(p,u64*,0x2770);
-         M2C_FIELD(p,f32*,0x277C)=fn_80215E78((s64)(duration*rate))/seconds;
+         M2C_FIELD(p,f32*,0x277C)=fn_80215E78((s64)(duration*(s64)rate))/seconds;
 }
 return 0;
 }
@@ -8813,7 +8812,7 @@ status_done:
                         temp_r28 = 0;
                         if ((s32) M2C_FIELD(arg0,s32*,0x980) == 0) {
                             if (fn_8027BAC8((s32)arg0) != 0) {
-                                s32 count = M2C_FIELD(arg0,s32*,0x984);
+                                u32 count = M2C_FIELD(arg0,s32*,0x984);
                                 M2C_FIELD(arg0,s32*,0x980) = 1;
                                 M2C_FIELD(arg0,s32*,0x984) = count + 1;
                                 temp_r28 = fn_8027AD7C(arg0, M2C_FIELD(arg0,s32*,0x980));
