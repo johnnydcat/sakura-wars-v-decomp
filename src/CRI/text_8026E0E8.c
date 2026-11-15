@@ -6918,6 +6918,7 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
+#pragma scheduling 7450
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
     s64 hi;
@@ -6927,6 +6928,7 @@ s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     hi = arg0 + hi;
     return (hi << 32) | arg1;
 }
+#pragma scheduling reset
 
 void fn_80270B50(void) {
     extern volatile s32 lbl_804761B0[];
