@@ -373,8 +373,8 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     extern u8 lbl_80424138[];
     u8 *T = lbl_80424138 + kind * 10;
     f32 *s = &tex.x;
-    u8 i1 = T[9];
     u8 i2 = T[8];
+    u8 i1 = T[9];
     qa[i2] = qc[i2] = T[a + i2];
     qa[i1] = qb[i1] = T[a + i1];
     qd[i2] = qb[i2] = T[a + i2] + size[0] / ((f32)(T[bx + i2] - T[a + i2]) * s[i2]);
