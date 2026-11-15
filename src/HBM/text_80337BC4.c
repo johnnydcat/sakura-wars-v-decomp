@@ -990,6 +990,7 @@ M2C_UNK fn_80339540(void *arg0) {
 #pragma opt_common_subs on
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 void fn_803395D0(void) {
     s32 fn_8035A570(void);
     extern void *lbl_804E7AE8[];
