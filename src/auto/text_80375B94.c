@@ -2866,16 +2866,17 @@ extern "C" f32 fn_80377790(const f32 *p,const f32 *q,f32 *arg2) {
  M2C_UNK fn_803A1100(f32 *,f32 *);
  f32 fn_803A10FC(f32 *,f32 *);
  extern const f32 lbl_805757B4,lbl_805757B0,lbl_805757C4;
- f32 delta[4],dir[4];
+ CollVec4 delta;
+ f32 dir[4];
  f32 dot,len,result;
  f32 x,y,z;
- delta[1]=p[1]-q[1];
- delta[0]=p[0]-q[0];
- delta[2]=p[2]-q[2];
- delta[3]=lbl_805757B4;
- len=delta[2]*delta[2]+(delta[0]*delta[0]+delta[1]*delta[1]);
+ delta.y=p[1]-q[1];
+ delta.x=p[0]-q[0];
+ delta.z=p[2]-q[2];
+ delta.w=lbl_805757B4;
+ len=delta.z*delta.z+(delta.x*delta.x+delta.y*delta.y);
  fn_803A1100(dir,(f32*)q+4);
- dot=fn_803A10FC(delta,dir);
+ dot=fn_803A10FC(&delta.x,dir);
  result=len-(f32)(dot*dot);
  if(result>lbl_805757C4) result=fn_8039DF20(result);
  else result=lbl_805757B0;
@@ -9099,7 +9100,7 @@ void fn_80382E20(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 602
 void *fn_80382E3C(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
