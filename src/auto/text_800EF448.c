@@ -4819,20 +4819,6 @@ s32 fn_800F6100(void *arg0, s32 arg1) {
     return fn_801C8110(arg0, arg1);
 }
 
-typedef struct Obj800F6230 {
-    u8 unk0[0x10];
-    void *vt;
-    void *vt2;
-    u8 unk18[0x14];
-    void *owner;
-    u8 unk30[4];
-    s32 unk34;
-    f32 unk38;
-    s32 unk3C;
-    s32 unk40;
-    s32 unk44;
-} Obj800F6230;
-
 s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     s32 fn_800F6AA4();
