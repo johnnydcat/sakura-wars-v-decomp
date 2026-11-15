@@ -65,6 +65,10 @@ typedef struct Table801D76C8 {
     s32 third[8];
 } Table801D76C8;
 
+static inline s32 TableAt_801D8390(const s32 *row, s32 i) {
+    return row[i];
+}
+
 typedef struct Config801D76C8 {
     s32 count;
     void *first;
@@ -859,6 +863,7 @@ void fn_801D8390(void *arg0) {
     s32 idx;
 #define ARR(k) M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x94), void **, 0x38), s32 *, (k) * 4)
 #define ARR_AT(o) M2C_FIELD((u8 *)M2C_FIELD(M2C_FIELD(self, void **, 0x94), void **, 0x38) + (o), s32 *, 0x28)
+#define ROW(o) ((s32 *)((u8 *)tbl + (o)))
 #define BUILD(CNT, ARRO, IDX, T0, T1, T2) \
     s = M2C_FIELD(self + off, char **, 0x40); \
     flag = s != 0; \
@@ -945,7 +950,7 @@ void fn_801D8390(void *arg0) {
             if (M2C_FIELD(self, s32 *, 0xB8) > 0) {
                 x5 = 0;
                 idx = M2C_FIELD(self, s32 *, 0xB8) - 1;
-                x4 = ((s32 *)((u8 *)tbl + 0x1c))[idx];
+                x4 = ROW(0x1c)[idx];
                 fn_80096DC8(ARR(4), 2, &x4, &x5);
             }
             h = fn_80095D1C(0x1000);
@@ -997,7 +1002,7 @@ void fn_801D8390(void *arg0) {
         {
             s32 v;
             s32 z0 = 0;
-            v = M2C_FIELD(tbl, s32 *, 0x28 + M2C_FIELD(self, s32 *, 0xB8) * 4);
+            v = ROW(0x28)[M2C_FIELD(self, s32 *, 0xB8)];
             fn_80096DC8(ARR(3), 2, &v, &z0);
         }
         {
@@ -1007,7 +1012,7 @@ void fn_801D8390(void *arg0) {
         {
             s32 v2;
             s32 z1 = 0;
-            v2 = M2C_FIELD(tbl, s32 *, 0x34 + M2C_FIELD(self, s32 *, 0xB8) * 4);
+            v2 = ROW(0x34)[M2C_FIELD(self, s32 *, 0xB8)];
             fn_80096DC8(ARR(8), 2, &v2, &z1);
         }
         M2C_FIELD(self, f32 *, 0xD8) = lbl_80573C44;
@@ -1175,7 +1180,7 @@ void fn_801D8390(void *arg0) {
             s32 h3;
             s32 h2 = 0;
             idx = M2C_FIELD(self, s32 *, 0xB8) - 1;
-            h3 = M2C_FIELD(tbl, s32 *, 0x40 + idx * 4);
+            h3 = ROW(0x40)[idx];
             fn_80096DC8(ARR(4), 2, &h3, &h2);
         }
         {
@@ -1250,7 +1255,7 @@ void fn_801D8390(void *arg0) {
             s32 n3;
             s32 n2 = 0;
             idx = M2C_FIELD(self, s32 *, 0xB8) - 1;
-            n3 = M2C_FIELD(tbl, s32 *, 0x4c + idx * 4);
+            n3 = ROW(0x4c)[idx];
             fn_80096DC8(ARR(4), 2, &n3, &n2);
         }
         {
@@ -1278,6 +1283,7 @@ void fn_801D8390(void *arg0) {
         break;
     }
 #undef BUILD
+#undef ROW
 #undef ARR_AT
 #undef ARR
 }
