@@ -82,7 +82,22 @@ void *fn_802056EC(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
-static inline s32 CriZero802057B0(void) { return 0; }
+static inline s32 CriClearTail802057B0(void *arg0, f32 v) {
+    M2C_FIELD(arg0, f32 *, 0xC4) = v;
+    M2C_FIELD(arg0, s32 *, 0xC8) = -1;
+    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
+    M2C_FIELD(arg0, f32 *, 0xFC) = v;
+    M2C_FIELD(arg0, f32 *, 0xF8) = v;
+    M2C_FIELD(arg0, s32 *, 0x104) = 0;
+    return 0;
+}
 #pragma opt_common_subs off
 #pragma opt_propagation off
 s32 fn_802057B0(void *arg0) {
@@ -141,7 +156,7 @@ s32 fn_802057B0(void *arg0) {
         M2C_FIELD(arg0, void **, 0xBC) = NULL;
     }
     M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
-    z = 0;
+    z = CriZero802057B0();
     M2C_FIELD(arg0, s32 *, 0xC8) = -1;
     M2C_FIELD(arg0, s32 *, 0xC0) = z;
     M2C_FIELD(arg0, s32 *, 0xD4) = z;
