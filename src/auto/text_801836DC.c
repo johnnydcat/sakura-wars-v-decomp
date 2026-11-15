@@ -32521,7 +32521,6 @@ extern "C" s32 fn_80377264(void *,void *);
 #pragma opt_propagation reset
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_propagation off
 #pragma always_inline on
 extern "C" void fn_801C548C(Arg801C548C arg0) {
   extern void *lbl_8056FFBC;
