@@ -3448,7 +3448,7 @@ void fn_8022CDB0(void) {
 #pragma opt_propagation off
 #pragma scheduling 7450
 #pragma opt_strength_reduction off
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_8022CEE0(void) {
 void fn_80230878(void);void fn_80249860(void);void fn_8022E7CC(void);void fn_8023FD20(void);void fn_802371DC(void);
 void fn_802451B4(M2C_UNK,s32);void fn_80245DA8(void);void fn_8022D2CC(void);void fn_80237FB0(void);
