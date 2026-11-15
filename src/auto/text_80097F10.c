@@ -14,14 +14,8 @@ typedef struct {
 } Table80097F10;
 
 Table80097F10 lbl_803EAE60 = { { { { 1 } } } };
-static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
-static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF60[8] = { { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 },
+                                     { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 } };
 
 static inline void CopyVec3_Set(CopyVec3 *dst, const CopyVec3 *src) {
     dst->x = src->x;
@@ -31,13 +25,13 @@ static inline void CopyVec3_Set(CopyVec3 *dst, const CopyVec3 *src) {
 
 void fn_80097F10(void) {
     extern const CopyVec3 lbl_803C9750;
-    CopyVec3_Set(&lbl_803EAE60.entries[0].v, &lbl_803EAF60);
-    CopyVec3_Set(&lbl_803EAE60.entries[1].v, &lbl_803EAF6C);
-    CopyVec3_Set(&lbl_803EAE60.entries[2].v, &lbl_803EAF78);
-    CopyVec3_Set(&lbl_803EAE60.entries[3].v, &lbl_803EAF84);
-    CopyVec3_Set(&lbl_803EAE60.entries[4].v, &lbl_803EAF90);
-    CopyVec3_Set(&lbl_803EAE60.entries[5].v, &lbl_803EAF9C);
-    CopyVec3_Set(&lbl_803EAE60.entries[6].v, &lbl_803EAFA8);
-    CopyVec3_Set(&lbl_803EAE60.entries[7].v, &lbl_803EAFB4);
-    CopyVec3_Set(&lbl_803EAE60.entries[8].v, &lbl_803C9750);
+    lbl_803EAE60.entries[0].v = lbl_803EAF60[0];
+    lbl_803EAE60.entries[1].v = lbl_803EAF60[1];
+    lbl_803EAE60.entries[2].v = lbl_803EAF60[2];
+    lbl_803EAE60.entries[3].v = lbl_803EAF60[3];
+    lbl_803EAE60.entries[4].v = lbl_803EAF60[4];
+    lbl_803EAE60.entries[5].v = lbl_803EAF60[5];
+    lbl_803EAE60.entries[6].v = lbl_803EAF60[6];
+    lbl_803EAE60.entries[7].v = lbl_803EAF60[7];
+    lbl_803EAE60.entries[8].v = lbl_803C9750;
 }
