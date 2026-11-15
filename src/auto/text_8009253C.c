@@ -43,6 +43,7 @@ struct VObj80092720 {
 };
 #pragma cplusplus reset
 
+typedef struct Flags93E54 { u32 b31 : 1; u32 pad0 : 1; u32 b29 : 1; u32 pad1 : 29; } Flags93E54;
 typedef struct { s32 x, y; } Pair8009;
 typedef struct { s16 v[4]; Pair8009 a; Pair8009 b; } Elem8009;
 typedef struct { Elem8009 e; s32 idx; u8 pad[4]; } Init8009;
