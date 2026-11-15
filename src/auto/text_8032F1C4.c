@@ -1082,7 +1082,6 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 #pragma dont_inline off
 #pragma push
 #pragma pool_data off
-#pragma opt_propagation off
 void fn_80331020(void *arg0, s32 arg1) {
     extern Triple80331020 lbl_80425338[4];
     Triple80331020 *tbl;
@@ -1090,16 +1089,16 @@ void fn_80331020(void *arg0, s32 arg1) {
     tbl = lbl_80425338;
     switch (arg1) {
     case 0:
-        CopyTriple80331020((Triple80331020 *) ((u8 *) arg0 + 4), tbl + 0);
+        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[0];
         return;
     case 1:
-        CopyTriple80331020((Triple80331020 *) ((u8 *) arg0 + 4), tbl + 1);
+        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[1];
         return;
     case 2:
-        CopyTriple80331020((Triple80331020 *) ((u8 *) arg0 + 4), tbl + 2);
+        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[2];
         return;
     default:
-        CopyTriple80331020((Triple80331020 *) ((u8 *) arg0 + 4), tbl + 3);
+        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[3];
         return;
     }
 }
