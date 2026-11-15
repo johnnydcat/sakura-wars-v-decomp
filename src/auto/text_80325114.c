@@ -1338,9 +1338,10 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     b12 = c.b12;
     b23 = c.b23;
     nj = 3;
-    b25 = !!(c.opt & 1);
+    cur = *(u32 *) &c;
+    b25 = (cur >> 25 & 1) != 0;
     b24 = c.b24;
-    b27 = !!(c.opt & 4);
+    b27 = (cur & 4) != 0;
     if (njr <= 3) nj = njr;
     ntr = c.ntr;
     nt = 4;
