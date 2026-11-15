@@ -6048,6 +6048,7 @@ blk=heap+(hdr-0x30);
 *(s32*)(blk+44)=0;
 return 1;
 }
+#pragma opt_common_subs reset
 void *fn_8037D63C(s32 arg0,s32 size,s32 tag){
  extern u8 lbl_80485A49[];
  u8 *heap=fn_8037D4C8((s32*)arg0,tag); u8 *block,*alloc,*next; u8 **link; u8 *freeNext; u8 **freeLink; u32 rem;
@@ -6657,7 +6658,7 @@ void fn_8037E640(void *arg0, void *arg1, void *arg2, void *arg3) {
 f32 minusBias,plusBias;
 f32 temp_f12_2,a,b,c,d,g,h,i,j,k,l,m,one,dx,dy,temp_f0,temp_f1,temp_f2,temp_f2_2,temp_f3,var_f4,var_f5,temp_f1b;
 temp_f1=M2C_FIELD(arg1,f32*,0x0);var_f4=M2C_FIELD(arg2,f32*,0x0);var_f5=M2C_FIELD(arg3,f32*,0x0);
-if(temp_f1>var_f4){temp_f0=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);var_f4+=temp_f0;var_f5+=temp_f0;}
+if(temp_f1>var_f4){f32 len=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);var_f4+=len;var_f5+=len;}
 else if(var_f4>var_f5)var_f5+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);
 temp_f0=var_f4-temp_f1;
 one=lbl_805757D0;
@@ -6671,9 +6672,9 @@ i=M2C_FIELD(arg2,f32*,0xC);
 var_f5=temp_f1b/temp_f2;
 h=M2C_FIELD(arg2,f32*,0x10);
 l=one-M2C_FIELD(arg2,f32*,0x44);
+j=one-m;
 minusBias=one-temp_f3;
 plusBias=one+temp_f3;
-j=one-m;
 k=l*minusBias;
 temp_f2_2=l*plusBias;
 temp_f12_2=one+m;
