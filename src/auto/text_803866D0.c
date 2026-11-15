@@ -5735,6 +5735,7 @@ rejected:
 clipped:
     return 3;
 }
+#pragma pop
 
 #pragma use_lmw_stmw reset
 
