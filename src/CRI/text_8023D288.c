@@ -6424,8 +6424,9 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining, n, out4;
+ s32 n;
  void (*cb)(s32,s32);
+ s32 remaining;
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
  fn_80249918(sp48,64,lbl_803CDBF8+0xBF);
@@ -6452,8 +6453,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
  M2C_FIELD(arg0,s32*,0x10)+=arg2;
- out4=M2C_FIELD(arg3,s32*,4);
- M2C_FIELD(arg0,s32*,0xC)=remaining-out4;
+ M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -10235,6 +10235,7 @@ void fn_80248E40(void *arg0, s32 arg1) {
 }
 #pragma scheduling reset
 #pragma opt_propagation reset
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma scheduling reset
 #pragma use_lmw_stmw reset
