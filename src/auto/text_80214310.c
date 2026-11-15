@@ -200,11 +200,15 @@ void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     void fn_80214E88(void);
     extern void (*lbl_80570048)(s32);
     extern u8 lbl_80570050;
+    u8 **dst;
+    void (*callback)(s32);
     s32 level;
 
+    dst = arg0;
+    callback = arg1;
     level = OSDisableInterrupts();
-    lbl_80570048 = arg1;
-    *arg0 = &lbl_80570050;
+    lbl_80570048 = callback;
+    *dst = &lbl_80570050;
     fn_80214E88();
     OSRestoreInterrupts(level);
 }
@@ -260,7 +264,7 @@ s32 fn_80214964(void) {
 s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    s32 fn_8021516C(u32, s32 *, s32);
+    M2C_UNK fn_8021516C(u32, s32 *, s32);
     extern u8 lbl_80570050;
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
@@ -268,8 +272,8 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
 
     level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *)arg0, (arg1 + 3) & ~3);
-    lbl_80570058 = 0;
-    lbl_80570050 = 0;
+    M2C_FIELD(&lbl_80570058, s32 *, 0) = 0;
+    M2C_FIELD(&lbl_80570050, u8 *, 0) = 0;
     OSRestoreInterrupts(level);
     return 0;
 }
@@ -293,13 +297,17 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 size;
     u32 addr;
     s32 level;
+    u8 cnt;
 
     level = OSDisableInterrupts();
     do {
         fn_80214F44(0x34000000, &spA, 1);
     } while (spA & 4);
     size = (arg1 + 3) & ~3;
-    addr = EXI_nextBuffer(&lbl_8056F588);
+    cnt = lbl_8056F588;
+    cnt++;
+    lbl_8056F588 = cnt;
+    addr = EXI_bufAddr(cnt) | 0x80000000;
     while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -344,7 +352,8 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
         u8 *data = arg0;
         v = *(volatile u32 *)0xCD006838;
         for (i = 0; i < len; i++, data++) {
-            *data = v >> ((3 - i) * 8);
+            u32 sh = (3 - i) * 8;
+            *data = v >> sh;
         }
     }
     return 1;
