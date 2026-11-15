@@ -9451,6 +9451,7 @@ if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return (s32)s.result;
 }
+#pragma scheduling reset
 #pragma pop
 
 void fn_80383D14(void *arg0, M2C_UNK arg1) {
