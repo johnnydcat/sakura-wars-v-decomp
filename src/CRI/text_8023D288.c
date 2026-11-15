@@ -10350,6 +10350,10 @@ void fn_80249034(void) {
 #pragma cplusplus off
 void fn_8024909C(void);
 #pragma cplusplus reset
+static inline s32 GetOld8024909C(volatile s32 *p) {
+    typedef struct { s32 pad[6]; s32 old; } OldView;
+    return ((OldView *) p)->old;
+}
 #pragma cplusplus off
 void fn_8024909C(void);
 #pragma cplusplus reset
