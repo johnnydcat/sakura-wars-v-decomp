@@ -8257,7 +8257,7 @@ one:
 }
 #pragma peephole reset
 #pragma push
-#pragma optimization_level 4
+#pragma optimization_level 3
 void fn_800B1B50(void *arg0){
 void fn_800B1898(void*);
 s32 fn_803489A0(void*);
