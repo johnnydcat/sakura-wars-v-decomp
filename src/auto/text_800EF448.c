@@ -21,6 +21,13 @@ typedef struct ActorPreset {
     s32 unk14;
     s32 unk18;
 } ActorPreset;
+/* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
+typedef struct Data803BD190 {
+    u8 t0[0x38];
+    u8 t1[0x2A0];
+    u8 t2[0x1C];
+    u8 t3[0x1C];
+} Data803BD190;
 typedef struct Data80128778 {
     u8 r0[5][0x1C];
     u8 r1[0x39][0x1C];
