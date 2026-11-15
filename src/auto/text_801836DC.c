@@ -19007,6 +19007,7 @@ extern "C" s32 fn_801A8578(void *arg0) {
     return (fn_8039E128(lbl_805735C0) > M2C_FIELD(entry, f32 *, 0xE8)) == 0;
 }
 
+#pragma global_optimizer off
 #pragma dont_inline off
 #pragma cplusplus reset
 #pragma push
