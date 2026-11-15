@@ -33898,6 +33898,7 @@ extern "C" void fn_801428B4(void *,s16 *,s16 *,void *);
 extern "C" f64 fn_80223EB0(f64);
 extern "C" M2C_UNK fn_80142AF8(s32,s32,s16,s16,M2C_UNK);
 extern "C" M2C_UNK fn_801C8B90(void *);
+#pragma opt_propagation off
 #pragma dont_inline off
 extern "C" s32 fn_801C835C(TileSearchC835C *arg0, void *arg1, s32 arg2) {
 extern const f32 lbl_8057388C,lbl_80573888;
