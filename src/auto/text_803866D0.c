@@ -1056,6 +1056,12 @@ void fn_80386C4C(Color4f *arg0, s32 width, s32 height, f32 x, f32 y) {
     *(volatile f32 *)0xCC008000 = 1.0f;
 }
 
+Color4f lbl_80439B68 = {1.0f, 1.0f, 1.0f, 1.0f};
+Color4f lbl_80439B78 = {0.0f, 0.0f, 0.0f, 1.0f};
+Color4f lbl_80439B88 = {1.0f, 1.0f, 1.0f, 1.0f};
+Color4f lbl_80439B98 = {1.0f, 1.0f, 1.0f, 1.0f};
+Color4f lbl_80439BA8 = {1.0f, 1.0f, 1.0f, 1.0f};
+
 #pragma push
 #pragma optimization_level 3
 s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
