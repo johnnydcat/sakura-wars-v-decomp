@@ -3746,6 +3746,14 @@ void fn_8022D670(void *arg0) {
 }
 
 #pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 StreamGet_8022D6A8(void *stream, s32 max, BufRange *r) {
+ M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,max,r);
+ return r->size;
+}
+#pragma pop
+#pragma push
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 void fn_8022D6A8(void *arg0) {
@@ -4544,11 +4552,11 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 #pragma push
 #pragma peephole off
 M2C_UNK fn_8022EDE4(s32 arg0) {
-    s32 prev;
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
     void fn_802371E8(void);
+    s32 prev;
 
     fn_802371E4();
     fn_802371E4();
