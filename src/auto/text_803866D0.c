@@ -8060,7 +8060,6 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noDst;
     s32 noOp;
     const BlendTbl *tbl;
-    const s32 *p;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -8112,24 +8111,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            p = tbl->dst;
-            v = p[(flags >> 13) & 3];
+            v = tbl->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            p = tbl->src;
-            v = p[(flags >> 16) & 0xF];
+            v = tbl->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            p = tbl->op;
-            v = p[(flags >> 21) & 3];
+            v = tbl->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -10920,7 +10916,6 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     extern u8 lbl_8056EA90[];
     extern const u8 lbl_803DB7D0[];
     extern const f32 lbl_80575A68;
-    typedef struct B7D0Line8039BBA8 { u32 a, b, c, d; } B7D0Line8039BBA8;
     u8 *p31, *p30, *p29, *p28, *p27, *p26, *p25, *p24;
     u8 *p23b, *p22b;
     u32 count, mask;
@@ -10948,7 +10943,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         if (M2C_FIELD(base020, u32 *, 0xAC) & 4) {
             fn_803A0C68(base678 + 0x78, base020 + 0xE8);
         } else {
-            fn_803A0C68(base678 + 0x78, (const void *) &((const B7D0Line8039BBA8 *) baseB7D0)[0]);
+            fn_803A0C68(base678 + 0x78, baseB7D0 + 0x0);
         }
     }
     if (M2C_FIELD(base020, u32 *, 0xB0) & 8) {
@@ -10956,7 +10951,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         if (M2C_FIELD(base020, u32 *, 0xAC) & 8) {
             fn_803A0C68(base678 + 0x88, base020 + 0xF8);
         } else {
-            fn_803A0C68(base678 + 0x88, (const void *) &((const B7D0Line8039BBA8 *) baseB7D0)[1]);
+            fn_803A0C68(base678 + 0x88, baseB7D0 + 0x10);
         }
     }
     p20 = base020 + 0x108;
@@ -18162,6 +18157,8 @@ return valid;
 }
 #pragma pop
 
+#pragma push
+#pragma opt_propagation off
 #pragma scheduling 750
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
@@ -18267,6 +18264,7 @@ if((u32)(p-M2C_FIELD(state,const u8 **,0x54))<M2C_FIELD(state,u32*,0x58)) {M2C_F
 return 1;
 }
 #pragma scheduling reset
+#pragma pop
 
 s32 fn_803AA360(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) {
     s32 fn_803A9C20(s32, s32, s32, const u8 *, s32);
