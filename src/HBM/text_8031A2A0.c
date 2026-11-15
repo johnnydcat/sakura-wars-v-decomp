@@ -1728,6 +1728,7 @@ work->alarm=fn_8035C5D0((s32)fn_8031AD60);
 OSRestoreInterrupts(irq);
 }
 #pragma global_optimizer reset
+#pragma scheduling reset
 #pragma dont_inline on
 #pragma cplusplus off
 M2C_UNK fn_8031B350();
