@@ -304,11 +304,9 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *next;
     u32 index;
     void *prev;
-    void *list;
     prev = M2C_FIELD(p, void **, 0x1BC);
-    list = M2C_FIELD(p, void **, 0x21C);
     M2C_FIELD(p, void **, 0x1C0) = prev;
-    if (list == NULL) {
+    if (M2C_FIELD(p, void **, 0x21C) == NULL) {
         next = NULL;
     } else {
         index = fn_801B2D10(p, id);
