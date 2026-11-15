@@ -20,7 +20,7 @@ typedef struct {
 
 
 #pragma push
-#pragma scheduling 7400
+#pragma opt_instruction_scheduling on
 void fn_801497E4(void) {
     extern u8 lbl_80401440[];
  u32 first, second;
