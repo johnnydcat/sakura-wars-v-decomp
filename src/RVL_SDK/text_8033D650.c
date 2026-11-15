@@ -1111,7 +1111,6 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
 }
 
 #pragma push
-#pragma global_optimizer off
 void fn_8033D690(void *arg0) {
     f32 scale, inv;
     f32 zero,hi,lo,one,minus;
@@ -1124,8 +1123,8 @@ void fn_8033D690(void *arg0) {
     p = (Point8033E870 *)((u8 *)arg0 + 0x114);
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
     hi=lbl_805754BC;
-    zero=lbl_805754A8;
     scale=M2C_FIELD(arg0, f32 *, 0xd0);
+    zero=lbl_805754A8;
     M2C_FIELD(arg0, f32 *, 0x528)=minus+lbl_8056F844;
     M2C_FIELD(arg0, f32 *, 0x530)=one-lbl_8056F844;
     M2C_FIELD(arg0, f32 *, 0x52c)=lo+lbl_8056F844;
@@ -1673,8 +1672,8 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
         f32 hx, hy, cx, cy, tx, ty;
         hx = kp->dpd_hori.x * kp->accHori.x + kp->dpd_hori.y * kp->accHori.y;
         hy = -kp->dpd_hori.y * kp->accHori.x + kp->dpd_hori.x * kp->accHori.y;
-        cx = 0.5f * (kp->obj[0].x + kp->obj[1].x);
-        cy = 0.5f * (kp->obj[0].y + kp->obj[1].y);
+        cx = lbl_805754AC * (kp->obj[0].x + kp->obj[1].x);
+        cy = lbl_805754AC * (kp->obj[0].y + kp->obj[1].y);
         ty = hy * cx + hx * cy;
         tx = hx * cx - hy * cy;
         vec.x = kp->scale * (kp->center.x - tx);
@@ -2408,6 +2407,7 @@ extern f32 lbl_8056F81C,lbl_8056F830,lbl_8056F848,lbl_8056F894;
 extern u32 lbl_8056F820,lbl_8056F824,lbl_8056F828,lbl_8056F82C,lbl_80570650,lbl_80570654;
 extern u8 lbl_80570664,lbl_8057067A,lbl_8057067B,lbl_8057067C,lbl_8057067D,lbl_8057067E;extern u16 lbl_80570678;
 extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_805754F8,lbl_805754FC;extern f64 lbl_805754E0;
+
     u8 *var_r19;
     f32 temp_f0;
     f32 temp_f0_2;
