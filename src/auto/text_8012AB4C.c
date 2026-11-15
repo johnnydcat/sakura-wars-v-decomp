@@ -8481,8 +8481,6 @@ static inline void SetRingPos_80131268(void *obj, f32 r, f32 angle) {
 }
 void fn_80131268(void *arg0) {
     f32 fn_8039DF9C(f32, f32);
-    f32 fn_8039DFA8(s32);
-    f32 fn_8039DFF4(s32);
     s32 fn_801318CC(void *);
     s32 fn_801CC49C(void *, void *);
     s32 fn_80381544(f32);
@@ -8524,27 +8522,16 @@ void fn_80131268(void *arg0) {
             n--;
         }
         if (n == 0) {
-            f32 s, c;
             f32 r2;
             f32 r = lbl_80572C48 + fn_8039E128(lbl_80572C4C);
             angle = fn_8039E128(lbl_80572C50);
-            s = r * fn_8039DFA8((s32)angle);
-            c = r * fn_8039DFF4((s32)angle);
-            M2C_FIELD(obj, f32 *, 0x4D0) = c;
-            M2C_FIELD(obj, f32 *, 0x4D4) = lbl_80572C38;
-            M2C_FIELD(obj, f32 *, 0x4D8) = s;
-            M2C_FIELD(obj, f32 *, 0x4DC) = lbl_80572C3C;
+            SetRingPos_80131268(obj, r, angle);
             if (fn_801318CC(arg0) == 0) {
                 u32 k;
                 for (k = 0; k < 4; k++) {
                     BOOL found = 0;
                     for (r2 = lbl_80572C4C; r2 < lbl_80572C58; r2 += lbl_80572C54) {
-                        s = r2 * fn_8039DFA8((s32)angle);
-                        c = r2 * fn_8039DFF4((s32)angle);
-                        M2C_FIELD(obj, f32 *, 0x4D0) = c;
-                        M2C_FIELD(obj, f32 *, 0x4D4) = lbl_80572C38;
-                        M2C_FIELD(obj, f32 *, 0x4D8) = s;
-                        M2C_FIELD(obj, f32 *, 0x4DC) = lbl_80572C3C;
+                        SetRingPos_80131268(obj, r2, angle);
                         if (fn_801318CC(arg0)) { found = 1; break; }
                     }
                     if (found) break;
