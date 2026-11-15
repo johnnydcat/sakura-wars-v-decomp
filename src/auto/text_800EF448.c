@@ -8631,6 +8631,7 @@ static u8 lbl_803BC680[400] = {
 };
 #pragma push
 #pragma dont_inline off
+#pragma opt_propagation off
 void fn_800FC6F0(void *arg0) {
 extern u8 lbl_803BC680[];
 extern const f32 lbl_805724D0,lbl_805724D4;
