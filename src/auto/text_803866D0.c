@@ -21601,5 +21601,3 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2) {
     node[1] = (s32)rep;
 }
 #pragma use_lmw_stmw reset
-/* Blend table (dst[4], src[8], op[4]) used by fn_80396190 / fn_80395B64. */
-const s32 lbl_803DB588[16] = { 0, 0, 1, 2, 1, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3 };
