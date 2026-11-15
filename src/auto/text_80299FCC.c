@@ -1317,6 +1317,15 @@ node=*(struct Iterator *)&node.p->next;
 cur->notify(begin,end);
 }
 }
+template <class T> static inline void NotifyRangeIterT(s32 begin, s32 end) {
+struct Iterator { T *p; } node;
+node=*(struct Iterator *)&GetRangeList()->next;
+while(node.p!=(T*)&GetRangeList()->next) {
+T *cur=node.p;
+node=*(struct Iterator *)&node.p->next;
+cur->notify(begin,end);
+}
+}
 template <class T> static inline void NotifyRangeNodesAdvT(s32 begin, s32 end) {
 T *node=(T*)GetRangeList()->next;
 while(node!=(T*)&GetRangeList()->next) node=NotifyAdvanceT<T>(node,begin,end);
@@ -1918,23 +1927,23 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
- struct { CallbackNode *p; } node;
+ CallbackNode *node;
  struct { GroupLink *p; } link;
- struct { CallbackGroup *p; } group;
+ CallbackGroup *group;
  if(arg0!=0) {
  if(arg0->handle!=0) {
   if(arg0->handle!=0) {
    link.p=&arg0->head;
    while(arg0->count!=0) {
-    group.p=link.p->next;
-    if(group.p!=0) {
-     for(node.p=&group.p->head;node.p!=group.p->head.prev;) {
-      node.p=node.p->next;
-      if(node.p!=0 && node.p->func!=0) node.p->func(node.p->arg0,node.p->arg1,node.p->arg2);
+    group=link.p->next;
+    if(group!=0) {
+     for(node=&group->head;node!=group->head.prev;) {
+      node=node->next;
+      if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
      }
-     if(&group.p->count!=0)fn_802B1800(&group.p->count,0);
+     if(&group->count!=0)fn_802B1800(&group->count,0);
     }
-    fn_802B1960((s32)&arg0->count,(s32)group.p);
+    fn_802B1960((s32)&arg0->count,(s32)group);
    }
    fn_80342570(arg0->handle,3);
    fn_80342420(arg0->handle);
