@@ -952,14 +952,12 @@ void fn_803394E0(s32 arg0) {
 #pragma auto_inline off
 #pragma push
 #pragma opt_store_scheduling on
-#pragma scheduling 7450
 void fn_80339510(void *arg0) {
  extern s8 lbl_804E7428[16];
  extern s8 lbl_804E7438[96];
  s32 v = lbl_804E7438[(s32)arg0];
  if (v >= 0) { lbl_804E7438[(s32)arg0] = lbl_804E7428[v] = -1; }
 }
-#pragma scheduling reset
 #pragma pop
 
 M2C_UNK fn_80339540(void *arg0) {
