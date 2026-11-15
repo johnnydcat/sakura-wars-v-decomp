@@ -143,7 +143,6 @@ void fn_800766A0(void *arg0) {
     f32 y1;
     f32 z;
     s32 src;
-    s32 alpha;
     s32 packed;
     union { s32 w; struct { u32 a : 8; u32 b : 8; u32 lo : 16; } f; } color;
     s32 var_r31;
@@ -161,10 +160,8 @@ void fn_800766A0(void *arg0) {
         color.w = src & 0xFF0000;
         y1 = y0 + (sp18 / sp10);
         z = lbl_80571878;
-        alpha = (s32) M2C_FIELD(arg0, f32 *, 0x9C);
-        color.f.a = alpha;
-        color.f.lo = src;
-        packed = color.w;
+        color.f.a = (s32) M2C_FIELD(arg0, f32 *, 0x9C);
+        packed = color.w | (src & 0xFFFF);
         v[0].x = x0;
         v[0].y = y0;
         v[0].z = z;
