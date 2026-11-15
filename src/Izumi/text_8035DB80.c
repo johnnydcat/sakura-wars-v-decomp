@@ -4143,9 +4143,6 @@ s32 fn_803629D8(void *arg0) {
 #pragma global_optimizer off
 #pragma cplusplus off
 #pragma use_lmw_stmw on
-static inline u32 fn_80362AA4_Pack(u32 word, u32 id, u32 mask, s32 hi, s32 lo) {
- return word | ((mask & id) << 12) | (hi << 28) | ((lo & 15) << 8);
-}
 s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  Obj80362 *arg0=(Obj80362*)arg;
  M2C_UNK fn_8039E270();
@@ -5621,8 +5618,8 @@ if(arg3&128)var_r7+=8;
 temp_f2=lbl_80575690/(f32)M2C_FIELD(arg0,u16*,0xDE6);
 M2C_FIELD(arg1,f32*,0)=temp_f2*(f32)(var_r7*M2C_FIELD(arg0,u16*,0xDE8));
 M2C_FIELD(arg1,f32*,4)=temp_f2*(f32)(var_r8*M2C_FIELD(arg0,u16*,0xDE8));
-M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(var_r7*M2C_FIELD(arg0,u16*,0xDE8)+M2C_FIELD(arg0,u16*,0xDE0));
-M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(var_r8*M2C_FIELD(arg0,u16*,0xDE8)+M2C_FIELD(arg0,u16*,0xDE2));
+M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE0)+var_r7*M2C_FIELD(arg0,u16*,0xDE8));
+M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE2)+var_r8*M2C_FIELD(arg0,u16*,0xDE8));
 return M2C_FIELD(arg0,s32*,0xE44);
 }
 #pragma opt_propagation on
