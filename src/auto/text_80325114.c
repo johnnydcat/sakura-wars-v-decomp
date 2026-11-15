@@ -1719,6 +1719,7 @@ u8 *fn_80328CA0(BitObj *arg0) {
 }
 
 #pragma push
+#pragma opt_lifetimes off
 s32 fn_80328CC0(void *arg0) {
     u32 v;
 
