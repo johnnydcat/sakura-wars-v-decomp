@@ -18135,19 +18135,19 @@ vn=(u32)kind>>26&3;vl=(u32)kind>>24&3;out[2]=vn;out[3]=vl;
 out[4]=low&0x8000;out[5]=low&0x4000;out[6]=low&1023;out[7]=(low<<2)&0xFFC;out[8]=n;
 bytes=UnpackStateBytesA9C20(state,vn,vl,n);
 switch(out[1]){
-case 0:fn_803A2EE8((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-case 16777216:fn_803A2EFC((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-case 33554432:fn_803A2F10((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-case 67108864:fn_803A2F24((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-case 83886080:fn_803A2F38((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-case 100663296:fn_803A2F4C((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-case 134217728:fn_803A2F60((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-case 150994944:fn_803A2F74((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-case 167772160:fn_803A2F88((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-case 201326592:fn_803A2F9C((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-case 218103808:fn_803A2FB0((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-case 234881024:fn_803A2FC4((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-case 251658240:fn_803A2FD8((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
+case 0:fn_803A2EE8(VifBufA9C20(state),state,(s32)out,(s32)p);break;
+case 16777216:fn_803A2EFC(VifBufA9C20(state),state,(s32)out,(s32)p);break;
+case 33554432:fn_803A2F10(VifBufA9C20(state),state,(s32)out,(s32)p);break;
+case 67108864:fn_803A2F24(VifBufA9C20(state),state,(s32)out,(s32)p);break;
+case 83886080:fn_803A2F38(VifBufA9C20(state),state,(s32)out,(s32)p);break;
+case 100663296:fn_803A2F4C(VifBufA9C20(state),state,(s32)out,(s32)p);break;
+case 134217728:fn_803A2F60(VifBufA9C20(state),state,(s32)out,(s32)p);break;
+case 150994944:fn_803A2F74(VifBufA9C20(state),state,(s32)out,(s32)p);break;
+case 167772160:fn_803A2F88(VifBufA9C20(state),state,(s32)out,(s32)p);break;
+case 201326592:fn_803A2F9C(VifBufA9C20(state),state,(s32)out,(s32)p);break;
+case 218103808:fn_803A2FB0(VifBufA9C20(state),state,(s32)out,(s32)p);break;
+case 234881024:fn_803A2FC4(VifBufA9C20(state),state,(s32)out,(s32)p);break;
+case 251658240:fn_803A2FD8(VifBufA9C20(state),state,(s32)out,(s32)p);break;
 }
 p+=4;if(bytes>0)p+=bytes;goto success;
 }
