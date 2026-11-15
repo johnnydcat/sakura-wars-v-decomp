@@ -3710,7 +3710,6 @@ block_73:
     return 0;
 }
 
-#pragma pop
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 
