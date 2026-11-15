@@ -5579,14 +5579,6 @@ void fn_8012C130(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
-static inline s32 SetKey_8012C16C(u32 *key, u32 value) {
-    if (*key != value) {
-        *key = value;
-        return 1;
-    }
-    return 0;
-}
-
 #pragma push
 #pragma scheduling 750
 void fn_8012C16C(void *arg0)
