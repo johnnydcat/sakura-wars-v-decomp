@@ -5349,7 +5349,6 @@ return 1;
 }
 
 #pragma global_optimizer off
-#pragma scheduling off
 s32 fn_80364F88(s32 arg0,s32 arg1) {
 void fn_8037EDD0(s32,s32,s32);
 s32 a,b;
