@@ -7374,8 +7374,7 @@ offset=(((u32)arg1[2])>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
 size=((((u32)arg1[1])>>24)|((((u32)arg1[1])>>8)&0xff00))|((((u32)arg1[1])<<24)|((((u32)arg1[1])<<8)&0xff0000));
 end=size+(u32)cur;
-index=0;
-for(;cur && (u32)cur<end;cur=fn_800BE5A4(cur)) {
+for(index=0;cur && (u32)cur<end;) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
 else {
 p=fn_8000D760(0x48);
@@ -7385,6 +7384,7 @@ p=M2C_FIELD(M2C_FIELD(arg0,void **,0x48),void **,index);
 if(!p || (M2C_FIELD(p,u32 *,4)&0x40000000)) goto fail;
 }
 index+=4;
+cur=fn_800BE5A4(cur);
 }
 return 1;
 fail:
@@ -10835,6 +10835,7 @@ void fn_800B7588(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
 
+const f64 lbl_80571E08 = 4503601774854144.0;
 #pragma global_optimizer off
 void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0) {
     s32 fn_8000D7B8(s32);
@@ -12868,19 +12869,19 @@ void fn_800BBD30(s32 arg0) {
     if (i == n) {
         ElemBBD30 *elem;
         ElemBBD30 *array;
-        s32 height;
-        struct {s32 v;} width;
 
         i--;
         n--;
         array = ((ElemBBD30*)state->entries);
-        state->row = i;
-        width.v=state->totalWidth;
         elem = &array[i];
+        state->row = i;
+        { struct {s32 v;} width;
+        s32 height;
+        width.v=state->totalWidth;
         height=state->totalHeight;
         width.v -= elem->unk12;
         state->totalWidth = width.v;
-        state->totalHeight = height-elem->unk14;
+        state->totalHeight = height-elem->unk14; }
         first = array[0].unk0;
         fn_8037EDD0((s32) array, (s32) (array + 1), n * 0x18);
         ((ElemBBD30*)state->entries)[state->row].unk0 = first;
@@ -19843,9 +19844,9 @@ M2C_UNK fn_800C9F70(s32 arg0) {
     s32 flags;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0xB0) = 1;
-    M2C_FIELD(arg0, s32 *, 4) = flags | (s32) 0x80000000;
     M2C_FIELD(arg0, s32 *, 0xB4) = -1;
+    M2C_FIELD(arg0, s32 *, 4) = flags | (s32) 0x80000000;
+    M2C_FIELD(arg0, s32 *, 0xB0) = 1;
     M2C_FIELD(arg0, s32 *, 0xB8) = -1;
     return fn_8001788C(arg0, (void *)(lbl_803B9B58 + 0x12B), M2C_FIELD(arg0, s32 *, 0xB0), flags | (s32) 0x80000000);
 }
