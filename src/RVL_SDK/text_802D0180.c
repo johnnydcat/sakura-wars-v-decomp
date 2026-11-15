@@ -2056,6 +2056,7 @@ fn_802D33E0((s32)(base+0x8B0));
 fn_802E1240(fn_802D0620);
 }
 }
+#pragma opt_lifetimes reset
 
 void fn_802D0B60(void) {
 void WUD_DEBUGPrint(s32,...);void fn_802D09A0(s32);
