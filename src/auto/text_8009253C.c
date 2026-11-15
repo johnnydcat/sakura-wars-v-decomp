@@ -199,20 +199,20 @@ void fn_80092828(void *arg0) {
     f32 fn_80293440(f32);
     f32 fn_8039DFF4(s32);
     f32 fn_8039DFA8(s32);
-    struct {const f32 *p;} angles;
-    struct {const f32 *p;} dirs;
-    struct {const s8 (*p)[5];} idxmap;
+    register u8 *globals;
+    register const s8 (*idxmap)[5];
+    register const f32 *dirs;
+    register const f32 *angles;
     u8 *base;
-struct {u8 *p;} globals;
     Sub8009 *p;
     s32 i, idx1, idx2, angle;
     f32 scale, f27, f26, f0, f1, f2;
 
     base = (u8 *)lbl_803B8678;
-globals.p=lbl_8043B210;
-    idxmap.p = (const s8 (*)[5])(base + 0x50);
-    dirs.p = (const f32 *)(base + 0x40);
-    angles.p = (const f32 *)(base + 0x28);
+    globals=lbl_8043B210;
+    idxmap = (const s8 (*)[5])(base + 0x50);
+    dirs = (const f32 *)(base + 0x40);
+    angles = (const f32 *)(base + 0x28);
     p = (Sub8009 *)arg0;
     for (i = 0; i < 2; i++) {
         if (i == 0) {
@@ -223,14 +223,14 @@ globals.p=lbl_8043B210;
             idx2 = 4;
         }
         scale = (f32)M2C_FIELD(lbl_8043B210, u32 *, 0);
-        M2C_FIELD(p->obj, f32 *, 0x2C) = scale * M2C_FIELD(globals.p, f32 *, 0x44);
+        M2C_FIELD(p->obj, f32 *, 0x2C) = scale * M2C_FIELD(globals, f32 *, 0x44);
         p->unk98 = fn_80092AF8(arg0, (s16)fn_8037F71C(p->obj, idx1), p->unk98);
         p->unk9C = fn_80092AF8(arg0, -(s16)fn_8037F71C(p->obj, idx2), p->unk9C);
         if (M2C_FIELD(p->obj, u32 *, 0x4C) & 0x02000000) {
             if (p->unk98 == 2 && p->unk9C == 2) f26 = *(const f32 *)(base + 0x40);
-            else f26 = dirs.p[3];
+            else f26 = dirs[3];
         } else {
-            f26 = dirs.p[idxmap.p[p->unk98][p->unk9C]];
+            f26 = dirs[idxmap[p->unk98][p->unk9C]];
         }
         if (p->unk98 == 2) {
             f27 = lbl_80571A50;
@@ -239,7 +239,7 @@ globals.p=lbl_8043B210;
             f27 = (p->unk98 > 2) ? f26 : -f26;
             f26 = lbl_80571A50;
         } else {
-            angle = (s32)(lbl_80571A58 * (lbl_80571A54 * fn_80293440(angles.p[p->unk9C] / angles.p[p->unk98])));
+            angle = (s32)(lbl_80571A58 * (lbl_80571A54 * fn_80293440(angles[p->unk9C] / angles[p->unk98])));
             f27 = f26 * fn_8039DFF4(angle);
             f26 = f26 * fn_8039DFA8(angle);
             if (p->unk98 < 2) {
@@ -497,6 +497,7 @@ break;
 }
 
 #pragma opt_unroll_loops off
+#pragma scheduling off
 void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
     void *fn_8037EDD0(void *, const void *, u32);
     void fn_8000ED4C(const char *, ...);
