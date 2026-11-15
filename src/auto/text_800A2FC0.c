@@ -12843,8 +12843,10 @@ M2C_UNK fn_800BBCE0(void *arg0) {
 typedef struct BBD30StateView {
  u8 pad0[0x18]; void *entries; s32 width; s32 count;
  u8 pad24[0x48]; s32 totalHeight; s32 totalWidth;
-   u8 pad74[0x10]; s32 row; s32 column;
+     u8 pad74[0x10]; s32 row; s32 column;
  } BBD30StateView;
+ #pragma push
+ #pragma opt_common_subs off
  void fn_800BBD30(s32 arg0) {
     typedef struct ElemBBD30 {
         u8 *unk0;
@@ -12875,7 +12877,7 @@ typedef struct BBD30StateView {
         i--;
         n--;
         array = ((ElemBBD30*)state->entries);
-        elem = &array[i];
+        elem = (ElemBBD30 *)((u8 *)array + i * 0x18);
         state->row = i;
         { struct {s32 v;} width;
         s32 height;
