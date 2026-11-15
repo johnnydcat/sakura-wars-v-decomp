@@ -71,7 +71,8 @@ static inline const u8 *ActorTableAtEEE8(const u8 *base, s32 offset) {
     return base + offset;
 }
 static inline f32 ActorAddOffsetD63C(f32 base, f32 offset) {
-    return base + offset;
+    f32 r = base + offset;
+    return r;
 }
 #pragma push
 #pragma inline all
@@ -15290,7 +15291,6 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     f2 = M2C_FIELD(arg0, f32 *, 0xC0);
     flagsA4 |= 0x02000000;
     f1 = lbl_80572E24;
-    flagsB0 |= 0x40;
     f1 = f2 + f1;
     M2C_FIELD(arg0, void **, 0x10) = vt;
     M2C_FIELD(arg0, void **, 0x34) = vt + 0x38;
@@ -15300,7 +15300,7 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     M2C_FIELD(arg0, f32 *, 0xC4) = f3;
     M2C_FIELD(arg0, f32 *, 0xC8) = f0;
     M2C_FIELD(arg0, u32 *, 0xA4) = flagsA4;
-    M2C_FIELD(arg0, u32 *, 0xB0) = flagsB0;
+    M2C_FIELD(arg0, u32 *, 0xB0) = flagsB0 | 0x40;
     switch (type) {
     case 1:
         M2C_FIELD(arg0, s32 *, 0x4CC) = 0x40;
@@ -20873,7 +20873,7 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     obj = list[0];
     entry = (u8 *)&lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
     k = M2C_FIELD(entry, s32 *, 0xC);
-    target = *(void **)((u8 *)list + ((k + M2C_FIELD(entry, s32 *, 0x14) * 2) + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C)) + 1) * 4);
+    target = *(void **)((u8 *)list + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C) + (k + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1) * 4);
     }
     i = 1;
     j = 0;
