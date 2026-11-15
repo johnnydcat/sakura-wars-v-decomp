@@ -6349,12 +6349,6 @@ void fn_80013978(void *arg0, s32 arg1, f32 farg0) {
 #pragma cplusplus off
 #pragma cplusplus off
 M2C_UNK fn_80013D00(s32,s32,f32);
-static inline void ResetFade80013A44(s32 self, s32 idx) {
-    extern const f32 lbl_80570E4C, lbl_80570E5C;
-    M2C_FIELD(self, f32 *, 0x68C) = lbl_80570E4C;
-    M2C_FIELD(self, f32 *, 0x694) = lbl_80570E5C;
-    fn_80013D00(self, idx, lbl_80570E4C);
-}
 #pragma cplusplus off
 #pragma cplusplus off
 #pragma push
@@ -6370,7 +6364,6 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     M2C_UNK fn_8023137C(s32,s32,s32);
     s32 sprintf(char *,const char *,...);
     extern char lbl_803B6F6C[];
-    extern const f32 lbl_80570E4C,lbl_80570E5C;
     if(fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==5 || fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==0)
         fn_80013BF8((void*)arg0,0);
     sprintf((char*)arg0+0x698,(char*)lbl_803B6F6C+0x61,arg1,arg2);
@@ -6384,9 +6377,7 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),0,-128);
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),1,-128);
     }
-    M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
-    M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
-    fn_80013D00((s32)arg0,0,M2C_FIELD(arg0,f32*,0x68C));
+    ResetFade80013A44(arg0,0);
     return 0;
 }
 #pragma pop
