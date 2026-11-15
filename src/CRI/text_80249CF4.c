@@ -7029,34 +7029,33 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus off
 void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus reset
-#pragma opt_lifetimes off
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; struct {s32 v;} inner; s32 outer; s32 stride; s32 extra; u32 *dest; u32 *src; s32 i;
- struct Word {u32 value;} word; struct {u32 v;} a; u32 b;
+ struct Word {u32 value;} word; u32 a,b;
  inner.v=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
  stride=arg0[3]>>2;
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
  for(j=0;j<outer;j++) {
  for(i=0;i<inner.v;i++) {
  word=*(struct Word *)src;
- a.v=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
  b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
- dest[0]&=a.v|0x00ff00ff;
+ dest[0]&=a|0x00ff00ff;
  dest[1]&=b|0x00ff00ff;
  src+=stride; word=*(struct Word *)src;
- a.v=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
  b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
- dest[2]&=a.v|0x00ff00ff;
+ dest[2]&=a|0x00ff00ff;
  dest[3]&=b|0x00ff00ff;
  src+=stride; word=*(struct Word *)src;
- a.v=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
  b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
- dest[4]&=a.v|0x00ff00ff;
+ dest[4]&=a|0x00ff00ff;
  dest[5]&=b|0x00ff00ff;
  src+=stride; word=*(struct Word *)src;
- a.v=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
  b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
- dest[6]&=a.v|0x00ff00ff;
+ dest[6]&=a|0x00ff00ff;
  dest[7]&=b|0x00ff00ff;
  src+=stride;
  src-=stride*4; src++;
