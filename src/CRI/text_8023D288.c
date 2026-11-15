@@ -574,8 +574,8 @@ typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
- slot=slots;
- for(i=0;i<32;i+=4,slot+=0x1f4) {
+ for(i=0;i<32;i+=4) {
+  slot=slots+i*125;
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
   if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
   if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
@@ -4579,6 +4579,7 @@ s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2){
 extern u8 lbl_804552B8[],lbl_803CD380[];extern s32 lbl_80456270[];
 M2C_UNK DCInvalidateRange(void*,u32);s32 DVDReadAsyncPrio(void*,s32,s32,s32,void(*)(void),s32);s32 DVDReadPrio(void*,s32,s32,s32,s32);void fn_8023FBA4(void);
 u8 *base=lbl_804552B8;void *arg0=object;
+u8 *grp=base+12;
 s32 i,offset;u8 *slot,*msg; s32 valid,valid2,busy,size,aligned,result,block,length;
 void (*cb)(s32,u8*,void*);
 if(!arg0){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x118;if(cb)cb(M2C_FIELD(base,s32*,8),msg,0);return 0;}
@@ -4587,18 +4588,18 @@ if(!arg2){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x14E;if
 valid=1;if(M2C_FIELD(arg0,s8*,2)!=1 && M2C_FIELD(arg0,s8*,2)!=0)valid=0;if(!valid)return 0;
 length=M2C_FIELD(arg0,s32*,12);valid2=1;if(length!=0 && length!=10)valid2=0;if(!valid2)return 0;
 if(ReadSlotBusy(base+0x18))return 0;
-if(!arg1){CriSetReadStat(arg0,base+12,1);return 0;}
+if(!arg1){M2C_FIELD(arg0,u8*,2)=1;grp[4]=1;return 0;}
 M2C_FIELD(arg0,s32*,0x20)=0;M2C_FIELD(arg0,s32*,8)=arg2;M2C_FIELD(arg0,s32*,0x24)=arg1;
 slot=base+0x18;
 for(i=0;i<40;i++,slot+=0x64)if((s32)slot[0]==1)fn_8023EDFC(slot);
 block=M2C_FIELD(arg0,s32*,0x10);offset=M2C_FIELD(arg0,s32*,0x1C)*block;
 size=M2C_FIELD(arg0,s32*,0x24)*block;length=M2C_FIELD(arg0,s32*,0x14);
-if(offset+size>length){size=length-offset;if(size<0){CriSetReadStat(arg0,base+12,1);return arg1;}}
+if(offset+size>length){size=length-offset;if(size<0){M2C_FIELD(arg0,u8*,2)=1;grp[4]=1;return arg1;}}
 aligned=(size+31)&~31;DCInvalidateRange((void*)arg2,aligned);
 if(!lbl_80456270[0])result=DVDReadAsyncPrio((u8*)arg0+0x28,arg2,aligned,offset,fn_8023FBA4,2);
 else result=DVDReadPrio((u8*)arg0+0x28,arg2,aligned,offset,2);
 if(!result)return 0;
-CriSetReadStat(arg0,base+12,2);return M2C_FIELD(arg0,s32*,0x24);
+M2C_FIELD(arg0,u8*,2)=2;grp[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 }
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
