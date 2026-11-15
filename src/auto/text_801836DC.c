@@ -1039,10 +1039,6 @@ static inline void *GetUnk9C(void) {
     return lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL;
 }
 
-static inline void PlaySe9C(s32 kind, f32 f) {
-    fn_801A0C20(M2C_FIELD(GetUnk9C(), s32 *, 0x48), kind, 0, 1, -1, f);
-}
-
 static inline void *GetUnk68(void) {
     extern void *lbl_8056FFC8;
 
@@ -7316,7 +7312,6 @@ void fn_80190DF4(void *arg0) {
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
     void *fn_801B38B0(void *, void *, s32, void *);
     void fn_801AFCEC(void *);
-    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
     void *p;
     void *res;
     void *table;
@@ -7437,8 +7432,7 @@ void fn_80190DF4(void *arg0) {
     mgr = lbl_8056FF88;
     fn_801AFCEC(mgr ? M2C_FIELD(mgr, void **, 0x88) : NULL);
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11)) {
-        s32 kind = 0x1A + (Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C)) != 0);
-        fn_801A0C20(M2C_FIELD(GetUnk9C(), s32 *, 0x48), kind, 0, 1, -1, lbl_805733D8);
+        PlaySe9C((Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C)) != 0) + 0x1A, lbl_805733D8);
     }
 }
 
