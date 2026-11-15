@@ -674,8 +674,6 @@ s32 i;
 void *value;
 void *node;
 void *insert;
-u8 *list;
-void **slot;
 M2C_FIELD(arg0,s32*,4)=0;
 M2C_FIELD(arg0,void**,0)=lbl_80423E68;
 M2C_FIELD(arg0,s32*,8)=0;
@@ -692,16 +690,13 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-list=(u8*)arg0+0xC;
-slot=&end;
 end=(u8*)arg0+0x10;
-fn_803311B0(list,slot,insert);
+fn_803311B0((u8*)arg0+0xC,&end,insert);
 }
 }
 }
 return arg0;
 }
-#pragma pop
 #pragma opt_lifetimes reset
 #pragma cplusplus off
 #pragma cplusplus off
