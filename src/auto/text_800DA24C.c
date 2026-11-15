@@ -10257,7 +10257,7 @@ void fn_800E6F10(void *arg0) {
     f32 sp14, sp10;
     s32 spC, sp8;
     s32 v;
-    s32 w;
+    register s32 w;
     s32 snd;
 
     obj121 = fn_80095D1C(0x121);
@@ -10328,7 +10328,7 @@ void fn_800E6F10(void *arg0) {
     case 24:
         M2C_FIELD(obj121, u32 *, 4) |= 0x1000;
         goto close;
-    case 26:
+    case 27:
         return;
     close:
         M2C_FIELD(arg0, s32 *, 0x58) = 25;
@@ -10339,9 +10339,10 @@ void fn_800E6F10(void *arg0) {
         if (M2C_FIELD(arg0, s32 *, 0x324) >= 0) {
             spC = M2C_FIELD(arg0, s32 *, 0x324);
             fn_800943B0(obj120, 0x1201000, &spC);
-            M2C_FIELD(arg0, s32 *, 0x58)++;
-            break;
         }
+        M2C_FIELD(arg0, s32 *, 0x58)++;
+        break;
+    case 26:
         fn_800E6B74(arg0);
         goto restart;
     finish:
@@ -10355,6 +10356,7 @@ void fn_800E6F10(void *arg0) {
     }
 }
 #pragma global_optimizer reset
+#pragma opt_propagation reset
 
 void *fn_800E728C(void *arg0) {
     M2C_UNK fn_800EF33C();
