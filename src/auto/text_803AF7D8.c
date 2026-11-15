@@ -622,6 +622,8 @@ s32 fn_803B034C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
 
+const f64 lbl_80575C78 = 4503599627370496.0;
+
 #pragma fp_contract off
 #pragma dont_inline on
 #pragma push
@@ -662,7 +664,7 @@ void fn_803B0354(void *arg0) {
     union {s32 word[4];f32 value[4];} vec;
     struct {u32 value;} x1, x0, x3, x2;
     u32 flags;
-    f32 v, w, h;
+    f32 v, w, h, u;
     void *saved;
     void *cur;
     s32 flag;
@@ -684,16 +686,16 @@ void fn_803B0354(void *arg0) {
         c1[0] = lbl_80575C6C * (f32)(x1.value & 0xFF);
         x2.value = M2C_FIELD(arg0, u32 *, 0x30);
         d0[3] = lbl_80575C6C * (f32)(x2.value >> 24);
-        d0[1] = lbl_80575C6C * (f32)((x2.value >> 8) & 0xFF);
         d0[2] = lbl_80575C6C * (f32)((x2.value >> 16) & 0xFF);
+        d0[1] = lbl_80575C6C * (f32)((x2.value >> 8) & 0xFF);
         d0[0] = lbl_80575C6C * (f32)(x2.value & 0xFF);
         w = M2C_FIELD(arg0, f32 *, 0x10);
         h = M2C_FIELD(arg0, f32 *, 0x14);
         x3.value = M2C_FIELD(arg0, u32 *, 0x34);
-        d1[3] = lbl_80575C6C * (f32)(x3.value >> 24);
         d1[2] = lbl_80575C6C * (f32)((x3.value >> 16) & 0xFF);
-        d1[1] = lbl_80575C6C * (f32)((x3.value >> 8) & 0xFF);
+        d1[3] = lbl_80575C6C * (f32)(x3.value >> 24);
         d1[0] = lbl_80575C6C * (f32)(x3.value & 0xFF);
+        d1[1] = lbl_80575C6C * (f32)((x3.value >> 8) & 0xFF);
         d0[0] -= c0[0];
         d0[1] -= c0[1];
         d0[2] -= c0[2];
@@ -723,21 +725,22 @@ void fn_803B0354(void *arg0) {
         verts[1].z = lbl_80575C60;
         verts[1].u = lbl_80575C60;
         verts[1].v = lbl_80575C60;
+        u = M2C_FIELD(arg0, f32 *, 0x8);
         verts[2].color = ((u8)(s32)(lbl_80575C70 * s0[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * s0[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * s0[3]) << 24) | (((u8)(s32)(lbl_80575C70 * s0[2]) & 0xFF) << 16));
         verts[2].x = w;
         verts[2].y = h;
         verts[2].z = lbl_80575C60;
-        verts[2].u = M2C_FIELD(arg0, f32 *, 0x8);
+        verts[2].u = u;
         verts[2].v = v;
         verts[3].color = ((u8)(s32)(lbl_80575C70 * s1[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * s1[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * s1[3]) << 24) | (((u8)(s32)(lbl_80575C70 * s1[2]) & 0xFF) << 16));
         verts[3].x = w;
         verts[3].y = lbl_80575C60;
         verts[3].z = lbl_80575C60;
-        verts[3].u = M2C_FIELD(arg0, f32 *, 0x8);
+        verts[3].u = u;
         verts[3].v = lbl_80575C60;
         saved = lbl_805709A0;
         cur = saved;
-        if (M2C_FIELD(arg0, void **, 0x38) != NULL) {
+        if (M2C_FIELD(arg0, void **, 0x38)) {
             cur = M2C_FIELD(arg0, void **, 0x38);
             lbl_805709A0 = cur;
         }
