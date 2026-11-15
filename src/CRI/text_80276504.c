@@ -10789,7 +10789,6 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x5F8) = -1;
 }
 #pragma pop
-#pragma peephole reset
 #pragma optimization_level reset
 #pragma opt_propagation reset
 #pragma global_optimizer reset
