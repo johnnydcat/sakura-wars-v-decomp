@@ -664,30 +664,29 @@ static inline void SetPair8032FA10(s32 *p) {
 
 #pragma cplusplus on
 extern "C" void fn_8032FA10(void *arg0) {
-    M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
-    M2C_UNK GXClearVtxDesc();
-    M2C_UNK GXSetVtxAttrFmt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTexCoordGen2(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetNumTexGens(M2C_UNK);
-    M2C_UNK GXSetNumChans(M2C_UNK);
-    M2C_UNK GXSetChanCtrl(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetNumIndStages(M2C_UNK);
-    M2C_UNK GXSetTevDirect(M2C_UNK);
-    M2C_UNK GXSetTevOp(M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevColorIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevAlphaIn(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevColorOp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevAlphaOp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevSwapMode(M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevSwapModeTable(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetZTexture(M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetTevOrder(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK GXSetNumTevStages(M2C_UNK);
+    M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803127D0();
+    M2C_UNK fn_80312810(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80312C50(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80312EA0(M2C_UNK);
+    M2C_UNK fn_80314AA0(M2C_UNK);
+    M2C_UNK fn_80314AD0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80315EB0(M2C_UNK);
+    M2C_UNK fn_80315ED0(M2C_UNK);
+    M2C_UNK fn_80315F90(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316030(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316070(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803160B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316110(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316340(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316380(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316440(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803164D0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316630(M2C_UNK);
     M2C_UNK fn_80316660(M2C_UNK, void *, f32, f32, f32, f32);
     M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     void fn_80330D20(s32 *, s32 *);
     extern u8 lbl_804E73E0[];
-    extern const f32 lbl_803D84F8[];
     s32 sp20;
     s32 sp1C;
     s32 sp18;
@@ -697,7 +696,6 @@ extern "C" void fn_8032FA10(void *arg0) {
     s32 sp8;
     void *o;
     u8 *s;
-    s32 *t;
 #define INIT(sp) \
     if ((s8) s[0] == 0) { \
         M2C_FIELD(s, s32 *, 4) = 0; \
@@ -705,32 +703,31 @@ extern "C" void fn_8032FA10(void *arg0) {
     } \
     sp = M2C_FIELD(s, s32 *, 4); \
     fn_80316660(0, &sp, lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0]); \
-    GXSetTevSwapModeTable(0, 0, 1, 2, 3); \
-    GXSetZTexture(0, 0x11, 0); \
-    GXSetNumChans(1); \
-    GXSetChanCtrl(4, 0, 0, 1, 0, 0, 2); \
-    GXSetChanCtrl(5, 0, 0, 0, 0, 0, 2); \
-    GXSetNumTexGens(1); \
-    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D); \
-    GXSetNumIndStages(0); \
+    fn_80316380(0, 0, 1, 2, 3); \
+    fn_80316440(0, 0x11, 0); \
+    fn_80314AA0(1); \
+    fn_80314AD0(4, 0, 0, 1, 0, 0, 2); \
+    fn_80314AD0(5, 0, 0, 0, 0, 0, 2); \
+    fn_80312EA0(1); \
+    fn_80312C50(0, 1, 4, 0x3C, 0, 0x7D); \
+    fn_80315EB0(0); \
     fn_803169A0(1, 4, 5, 0xF); \
-    GXSetNumTevStages(1); \
-    GXSetTevDirect(0); \
-    GXSetTevSwapMode(0, 0, 0); \
-    GXSetTevOrder(0, 0, 0, 4);
+    fn_80316630(1); \
+    fn_80315ED0(0); \
+    fn_80316340(0, 0, 0); \
+    fn_803164D0(0, 0, 0, 4);
 #define TAIL \
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0); \
-    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0); \
-    GXSetVtxAttrFmt(0, 0xD, 1, 2, 0xF); \
-    GXClearVtxDesc(); \
-    GXSetVtxDesc(9, 1); \
-    GXSetVtxDesc(0xB, 1); \
-    GXSetVtxDesc(0xD, 1);
+    fn_80312810(0, 9, 1, 4, 0); \
+    fn_80312810(0, 0xB, 1, 5, 0); \
+    fn_80312810(0, 0xD, 1, 2, 0xF); \
+    fn_803127D0(); \
+    fn_80312380(9, 1); \
+    fn_80312380(0xB, 1); \
+    fn_80312380(0xD, 1);
 
     s = lbl_804E73E0;
-    t = (s32 *)(s + 8);
     M2C_FIELD(s + 8, s32 *, 0) = 0xFF;
-    t[1] = 0;
+    M2C_FIELD(s + 8, s32 *, 4) = 0;
     if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
         sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
         sp1C = M2C_FIELD(arg0, s32 *, 4);
@@ -743,35 +740,35 @@ extern "C" void fn_8032FA10(void *arg0) {
         case 0:
         case 1:
             INIT(sp18)
-            GXSetTevColorIn(0, 0xF, 0xF, 0xF, 0xA);
-            GXSetTevAlphaIn(0, 7, 4, 5, 7);
-            GXSetTevColorOp(0, 0, 0, 0, 1, 0);
-            GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+            fn_80316030(0, 0xF, 0xF, 0xF, 0xA);
+            fn_80316070(0, 7, 4, 5, 7);
+            fn_803160B0(0, 0, 0, 0, 1, 0);
+            fn_80316110(0, 0, 0, 0, 1, 0);
             TAIL
             break;
         case 2:
         case 3:
             INIT(sp14)
-            GXSetTevOp(0, 0);
+            fn_80315F90(0, 0);
             TAIL
             break;
         case 4:
         case 5:
         case 6:
             INIT(sp10)
-            GXSetTevOp(0, 0);
+            fn_80315F90(0, 0);
             TAIL
             break;
         default:
             INIT(spC)
-            GXSetTevOp(0, 0);
+            fn_80315F90(0, 0);
             TAIL
             break;
         }
         return;
     }
     INIT(sp8)
-    GXSetTevOp(0, 0);
+    fn_80315F90(0, 0);
     TAIL
 #undef INIT
 #undef TAIL
@@ -980,7 +977,9 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
         fn_80314D70(texobj, image, M2C_FIELD(arg1,u16*,0xC), M2C_FIELD(arg1,u16*,0xE), M2C_FIELD(arg1, s32 *, 8), 0, 0, 0);
         fn_80314FD0(texobj, M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x3C), 0, 0, 0, lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0]);
         GXLoadTexObj(texobj, 0);
+#pragma peephole off
         lbl_804E73E8 = key;
+#pragma peephole on
     }
     GXBegin(0x80, 0, 4);
     fifo->f = x; fifo->f = y; fifo->f = z;
