@@ -3556,6 +3556,7 @@ for(sb=sblimit;sb<32;sb++){
 for(ch=0;ch<stereo;ch++) for(k=0;k<3;k++) out[ch][k][sb]=lbl_803CC7B8;
 }
 }
+#pragma pool_data reset
 
 #pragma use_lmw_stmw reset
 
