@@ -4,6 +4,7 @@
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
+typedef struct Pair69F8 { s32 x, y; } Pair69F8;
 
 #pragma push
 #pragma dont_inline off
@@ -9814,18 +9815,19 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
     extern const u8 lbl_803D2210[16];
-    struct { s32 a; s32 b; } in, out;
+    s32 sp10[2];
+    s32 sp8[2];
     void *temp_r31;
 
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
     temp_r31 = M2C_FIELD(arg0, void **, 0x24);
-    in.a = arg1;
-    in.b = arg2;
-    if (fn_80244A28(&in.a, lbl_803D2210, lbl_803D2210 + 5, &out.a) == 0) {
+    sp10[0] = arg1;
+    sp10[1] = arg2;
+    if (fn_80244A28(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
         fn_80287F10(temp_r31, 0, 0);
     } else {
-        fn_80287F10(temp_r31, out.a, out.b);
+        fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
 }
@@ -9883,18 +9885,16 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_r11;
     s32 temp_r31;
     s32 temp_r9;
-    u32 temp_r5;
-    u32 temp_r8;
 
     temp_r10 = arg2 / 2 * 2;
     temp_r11 = arg1 / 2 * 2;
     temp_r31 = temp_r10 / 2;
     temp_r9 = temp_r11 / 2;
-    y = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
+    y = (s32) ((temp_r11 + M2C_FIELD(arg0, s32 *, 4)) + (temp_r10 * M2C_FIELD(arg0, s32 *, 8)));
     yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - temp_r10);
-    u = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)));
+    u = (s32) ((temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)) + (temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)));
     uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31);
-    v = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
+    v = (s32) ((temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)) + (temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)));
     vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
     M2C_FIELD(arg0, s32 *, 4) = y;
     M2C_FIELD(arg0, s32 *, 0xC) = yh;
