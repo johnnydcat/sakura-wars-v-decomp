@@ -11,18 +11,17 @@ typedef struct {
 typedef struct {
     Entry80097F10 entries[9];
     u8 pad[0x4C];
-    CopyVec3 defaults[8];
 } Table80097F10;
 
-Table80097F10 lbl_803EAE60 = { { { { 1 } } }, { 0 }, { { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 } } };
-#define lbl_803EAF60 lbl_803EAE60.defaults[0]
-#define lbl_803EAF6C lbl_803EAE60.defaults[1]
-#define lbl_803EAF78 lbl_803EAE60.defaults[2]
-#define lbl_803EAF84 lbl_803EAE60.defaults[3]
-#define lbl_803EAF90 lbl_803EAE60.defaults[4]
-#define lbl_803EAF9C lbl_803EAE60.defaults[5]
-#define lbl_803EAFA8 lbl_803EAE60.defaults[6]
-#define lbl_803EAFB4 lbl_803EAE60.defaults[7]
+Table80097F10 lbl_803EAE60 = { { { { 1 } } } };
+static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
 static inline void CopyVec3_Set(CopyVec3 *dst, const CopyVec3 *src) {
     dst->x = src->x;
