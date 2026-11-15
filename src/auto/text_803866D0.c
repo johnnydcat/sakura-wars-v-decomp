@@ -3439,15 +3439,14 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  extern f32 lbl_805758F0;
  f32 world[12], normal[12];
  Color4b color;
+ u32 mode;
+ u32 groupOffset;
+ Mesh803898D0 *out;
  u32 itemOffset;
  u32 i;
- u32 mode;
- Mesh803898D0 *out;
  u32 j;
  Mesh803898D0 *buffer;
- s32 count;
  void *group;
- u32 groupOffset;
  f32 threshold;
  u32 pass;
  if(M2C_FIELD(arg1,s32*,0)==0)return;
@@ -3457,19 +3456,22 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  mode=lbl_80570AF0==4;
  M2C_FIELD(lbl_8056D8B8,s32*,0)=0;M2C_FIELD(lbl_8056D8B8,s32*,0x24)=0;M2C_FIELD(lbl_8056D8B8,s32*,0x28)=0;
  fn_80388CC8();
- count=0;
+ {u32 i,j;
+ void *group;
+ s32 count=0;
  for(i=0;i<M2C_FIELD(arg1,u32*,0);i++){
  group=(u8*)M2C_FIELD(arg1,void**,4)+i*16;
  for(j=0;j<M2C_FIELD(group,u32*,8);j++)count++;
  }
  buffer=(Mesh803898D0*)fn_80388CAC(count*56);
+ }
  out=buffer;
  threshold=lbl_805758F0;
  for(i=0,groupOffset=0;i<M2C_FIELD(arg1,u32*,0);groupOffset+=16,i++){
  group=(u8*)M2C_FIELD(arg1,void**,4)+groupOffset;
  for(j=0,itemOffset=0;j<M2C_FIELD(group,u32*,8);itemOffset+=12,j++){
- void *item=(u8*)M2C_FIELD(group,void**,12)+itemOffset;
- u8 *matrices=fn_8038BD7C(item,arg2);
+ s32 item=(s32)M2C_FIELD(group,void**,12)+itemOffset;
+ u8 *matrices=fn_8038BD7C((void*)item,arg2);
  Mesh803898D0 *original=M2C_FIELD(item,Mesh803898D0**,8);
  if(!original)fn_8039EBF0((s32)out,56);
  else{
@@ -3491,17 +3493,19 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  }
  fn_8039E28C(world);fn_8039EBFC(normal,world,48);fn_8039E290(normal);
  fn_80316FA0(world,0);fn_80316FF0(normal,0);fn_80312C40();fn_80317050(0);
+ {u32 pass;u32 i;Mesh803898D0 *out;u32 offset;u32 j;void *group;
  for(pass=0;pass<lbl_8056FB70;pass++){
  if(pass==0){fn_80313CE0(lbl_8056FB78[mode]);fn_803169A0(1,1,1,5);}
  else{fn_80313CE0(lbl_8056FB80[mode]);fn_803169A0(3,1,1,5);}
  out=buffer;
  for(i=0;i<M2C_FIELD(arg1,u32*,0);i++){
  group=(u8*)M2C_FIELD(arg1,void**,4)+i*16;
- for(j=0;j<M2C_FIELD(group,u32*,8);j++){
- void *item=(u8*)M2C_FIELD(group,void**,12)+j*12;
+ for(j=0,offset=0;j<M2C_FIELD(group,u32*,8);offset+=12,j++){
+ void *item=(u8*)M2C_FIELD(group,void**,12)+offset;
  Mesh803898D0 *original=M2C_FIELD(item,Mesh803898D0**,8);
  if(original)fn_8038BBF8(out,original);
  out++;
+ }
  }
  }
  }
@@ -6519,16 +6523,15 @@ void fn_80392D70(void *arg0, void **arg1) {
 #pragma opt_propagation on
 #pragma global_optimizer off
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
+    u32 mask;
     if (arg0 == 8) {
         return (((arg3 >> 3) + (arg4 >> 2) * ((arg1 + 7) >> 3)) << 5) + ((arg3 & 7) + ((arg4 & 3) << 3));
     }
     if (arg0 == 4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
-    arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
-    arg2 = arg3 >> 2;
-    arg3 = (arg3 & 3) + ((arg4 & 3) << 2);
-    return (((arg2 + arg1) << 4) + arg3) * (arg0 >> 3);
+    mask = arg3 & 3;
+    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 >> 3);
 }
 #pragma global_optimizer reset
 
@@ -17686,7 +17689,7 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
 #pragma scheduling reset
-#pragma scheduling 750
+#pragma scheduling 7400
 s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
         u8 pad[0xC];
