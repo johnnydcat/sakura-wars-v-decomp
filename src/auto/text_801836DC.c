@@ -303,8 +303,8 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
     u32 index;
-    void *list;
     void *prev;
+    void *list;
     list = M2C_FIELD(p, void **, 0x21C);
     prev = M2C_FIELD(p, void **, 0x1BC);
     M2C_FIELD(p, void **, 0x1C0) = prev;
@@ -23561,9 +23561,6 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *obj;
     f32 cur;
     f32 zero;
-    void *next;
-    void *table;
-    u32 index;
 
     sel = -1;
     id = fn_801B2D10((void *)arg0, arg1);
@@ -23573,18 +23570,7 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, u32 *, 0x1B4) = id;
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
     fn_801B39C0(arg0, old);
-    obj = M2C_FIELD(arg0, void **, 0x21C);
-    old = M2C_FIELD(arg0, s32 *, 0x1BC);
-    M2C_FIELD(arg0, s32 *, 0x1C0) = old;
-    if (obj == NULL) {
-        next = NULL;
-    } else {
-        index = fn_801B2D10((void *)arg0, id);
-        table = M2C_FIELD(arg0, void **, 0x21C);
-        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
-        else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
-    }
-    if ((M2C_FIELD(arg0, void **, 0x1BC) = next) == NULL) {
+    if (Actor_SwapMotion((void *)arg0, id) == NULL) {
         return 0;
     }
     zero = lbl_80573674;
