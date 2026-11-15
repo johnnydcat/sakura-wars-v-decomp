@@ -20057,6 +20057,18 @@ void fn_801AABD8(void *arg0) {
 
 #pragma opt_loop_invariants reset
 #pragma opt_loop_invariants reset
+static inline s32 FindLinked_801AAC28(void *arg0, void *entry) {
+    s32 fn_8019F284(void*,s32);
+    u32 j;
+    void *p;
+    for (j = 0; j < 99; j++) {
+        p = M2C_FIELD((u8*)arg0 + j*4, void**, 0x50);
+        if (p && M2C_FIELD((void*)fn_8019F284((u8*)lbl_8056FFBC + 0x64, M2C_FIELD(p, s32*, 0xd8)), u32*, 0x90) == M2C_FIELD(entry, u32*, 0x90)) {
+            return 1;
+        }
+    }
+    return 0;
+}
 void fn_801AAC28(void *arg0) {
 s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
@@ -21376,10 +21388,8 @@ s32 fn_801ACF80(void *arg0) {
  u32 i;
  void *item;
  void *list;
- void **slot;
- slot=(void **)((u8 *)arg0+0x4D4);
  limit=fn_800B4758(M2C_FIELD(arg0,s32 *,0x238)+0x7B4);
- *slot=0;
+ M2C_FIELD(arg0,void **,0x4D4)=0;
  i=0; best=lbl_8057360C; offset=0;
  for (; i<M2C_FIELD((list=M2C_FIELD(arg0,void **,0x8C)),u32 *,0xCE4); offset+=4,i++) {
  item=**(void ***)((u8 *)list+offset+0xCE8);
@@ -21391,9 +21401,9 @@ s32 fn_801ACF80(void *arg0) {
  manager=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void **,0x88):0;
  value=fn_801C3C78(manager,0,arg0,item,a,b,0,0);
  }
- if (!(best<=value)) { best=value; *slot=item; }
+ if (!(best<=value)) { best=value; M2C_FIELD(arg0,void **,0x4D4)=item; }
  }
- return *slot!=0;
+ return M2C_FIELD(arg0,void **,0x4D4)!=0;
 }
 #pragma pop
 static inline void *fn_801AD110_Find(void *mgr, s32 id) {
