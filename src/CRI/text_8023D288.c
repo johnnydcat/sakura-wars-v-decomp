@@ -8249,11 +8249,13 @@ M2C_UNK fn_80244D08(void) {
 #pragma cplusplus off
 M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
+#pragma cplusplus off
+M2C_UNK fn_80244D70(void);
+#pragma cplusplus reset
 #pragma peephole off
-#pragma cplusplus on
-extern "C" M2C_UNK fn_80244D70(void);
-extern "C" M2C_UNK fn_80244D70(void) {
+M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
+    extern s32 lbl_80460E50[];
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
@@ -8267,11 +8269,10 @@ extern "C" M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb->fn(HookCallback_GetArgRef(*cb));
+        cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
-}
-#pragma cplusplus reset
 #pragma pop
+}
 #pragma peephole reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
@@ -10415,7 +10416,7 @@ void fn_80249188(void) {
     extern s32 lbl_80450E24[];
     void (*func)(s32);
     volatile u8 *entry;
-    s32 *const counter = lbl_80450E24;
+    s32 *counter = lbl_80450E24;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
