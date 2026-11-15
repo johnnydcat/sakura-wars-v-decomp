@@ -661,6 +661,12 @@ static inline void SetPair8032FA10(s32 *p) {
     p[0] = 0xFF;
     p[1] = 0;
 }
+static inline Pair8032FA10 MakeKey8032FA10(s32 a, s32 b) {
+    Pair8032FA10 k;
+    k.a = a;
+    k.b = b;
+    return k;
+}
 #pragma cplusplus reset
 
 #pragma cplusplus on
