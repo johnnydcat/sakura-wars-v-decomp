@@ -7343,8 +7343,8 @@ void fn_80271E0C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x90) = 0;
 }
 
-#pragma use_lmw_stmw on
-#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+#pragma global_optimizer off
 s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     void fn_8026C190(void *, const void *, u32);
     void *fn_80282778(s32, s32, void *);
