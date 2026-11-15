@@ -10356,7 +10356,6 @@ void fn_800E6F10(void *arg0) {
     }
 }
 #pragma global_optimizer reset
-#pragma opt_propagation reset
 
 void *fn_800E728C(void *arg0) {
     M2C_UNK fn_800EF33C();
