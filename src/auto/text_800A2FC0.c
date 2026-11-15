@@ -4478,6 +4478,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  u8 *source;
  u32 i,v;
  u8 *record;
+ s32 j;
  fn_800AA45C(arg0);
  if(M2C_FIELD(arg1,u32*,0)==0x47434F44){
  v=M2C_FIELD(arg1,u32*,4);
@@ -4491,34 +4492,25 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  source=(u8*)arg1+v;
  for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
- ((f32*)record)[0]=((f32*)source)[0];
- ((f32*)record)[1]=((f32*)source)[1];
- ((f32*)record)[2]=((f32*)source)[2];
- ((f32*)record)[3]=((f32*)source)[3];
- M2C_FIELD(record,u32*,0x10)=M2C_FIELD(source,u32*,0x10);
- M2C_FIELD(record,u32*,0x14)=M2C_FIELD(source,u32*,0x14);
- M2C_FIELD(record,u32*,0x18)=M2C_FIELD(source,u32*,0x18);
- M2C_FIELD(record,u32*,0x1C)=M2C_FIELD(source,u32*,0x1C);
- ((f32*)record)[8]=((f32*)source)[8];
- ((f32*)record)[9]=((f32*)source)[9];
- ((f32*)record)[10]=((f32*)source)[10];
- ((f32*)record)[11]=((f32*)source)[11];
+ for(j=0;j<4;j++)((f32*)record)[j]=((f32*)source)[j];
+ for(j=0;j<4;j++)((u32*)(record+16))[j]=((u32*)(source+16))[j];
+ for(j=0;j<4;j++)((f32*)(record+32))[j]=((f32*)(source+32))[j];
  M2C_FIELD(record,u32*,0x60)=M2C_FIELD(source,u32*,0x30);
  M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
  M2C_FIELD(record,u32*,0x68)=0;M2C_FIELD(record,u32*,0x6C)=0;M2C_FIELD(record,u32*,0x70)=0;M2C_FIELD(record,u32*,0x74)=0;
  M2C_FIELD(record,f32*,0x78)=lbl_80571CF8;
- SwapFloatAD508((f32*)(record+0));
- SwapFloatAD508((f32*)(record+4));
- SwapFloatAD508((f32*)(record+8));
- SwapFloatAD508((f32*)(record+12));
+ M2C_FIELD(record,u32*,0)=SwapFloatAD508((f32*)(record+0));
+ M2C_FIELD(record,u32*,4)=SwapFloatAD508((f32*)(record+4));
+ M2C_FIELD(record,u32*,8)=SwapFloatAD508((f32*)(record+8));
+ M2C_FIELD(record,u32*,12)=SwapFloatAD508((f32*)(record+12));
  SwapWordPtrAD508((u32*)(record+16));
  SwapWordPtrAD508((u32*)(record+20));
  SwapWordPtrAD508((u32*)(record+24));
  SwapWordPtrAD508((u32*)(record+28));
- SwapFloatAD508((f32*)(record+32));
- SwapFloatAD508((f32*)(record+36));
- SwapFloatAD508((f32*)(record+40));
- SwapFloatAD508((f32*)(record+44));
+ M2C_FIELD(record,u32*,32)=SwapFloatAD508((f32*)(record+32));
+ M2C_FIELD(record,u32*,36)=SwapFloatAD508((f32*)(record+36));
+ M2C_FIELD(record,u32*,40)=SwapFloatAD508((f32*)(record+40));
+ M2C_FIELD(record,u32*,44)=SwapFloatAD508((f32*)(record+44));
  SwapWordPtrAD508((u32*)(record+96));
  SwapWordPtrAD508((u32*)(record+100));
  if(lbl_80571CF8!=M2C_FIELD(record,f32*,0)||lbl_80571CF8!=M2C_FIELD(record,f32*,4)||lbl_80571CF8!=M2C_FIELD(record,f32*,8))M2C_FIELD(record,u32*,0x6C)|=1;
@@ -12853,7 +12845,7 @@ typedef struct BBD30StateView {
  } BBD30StateView;
  #pragma push
  #pragma opt_common_subs off
- void fn_800BBD30(s32 arg0) {
+void fn_800BBD30(s32 arg0) {
     typedef struct ElemBBD30 {
         u8 *unk0;
         u8 pad4[0xA];
@@ -12883,8 +12875,8 @@ typedef struct BBD30StateView {
         i--;
         n--;
         array = ((ElemBBD30*)state->entries);
-        elem = (ElemBBD30 *)((u8 *)array + i * 0x18);
         state->row = i;
+        elem = &array[i];
         { struct {s32 v;} width;
         s32 height;
         width.v=state->totalWidth;
@@ -19846,6 +19838,7 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
+#pragma global_optimizer off
 M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
