@@ -8505,7 +8505,6 @@ if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(r
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus off
-#pragma opt_propagation off
 #pragma opt_common_subs off
 #pragma cplusplus off
 void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2);
