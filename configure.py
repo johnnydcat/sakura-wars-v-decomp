@@ -634,6 +634,8 @@ config.libs = [
         "progress_category": "sdk",
         "objects": [
             Object(NonMatching, "HBM/text_80317BB0.c"),
+            Object(NonMatching, "HBM/text_80319690.c"),
+            Object(NonMatching, "HBM/text_8031A2A0.c"),
             Object(NonMatching, "HBM/text_8031C150.c"),
             Object(NonMatching, "auto/text_80325100.c"),
             Object(NonMatching, "auto/text_80325114.c"),
