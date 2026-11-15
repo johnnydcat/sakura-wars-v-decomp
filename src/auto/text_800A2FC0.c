@@ -5398,18 +5398,17 @@ s32 fn_800AC080(void *arg0) {
 extern "C" void fn_800AC0A4(void *arg0) {
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
 
-    if (child) {
+    if (child != NULL) {
         delete child;
-        M2C_FIELD(arg0, DelObj10 **, 0x48) = 0;
+        M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
-    if ((M2C_FIELD(arg0, u32 *, 4) & 0x8000) != 0) {
-        if (M2C_FIELD(arg0, void **, 0x3C)) {
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
             fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-            M2C_FIELD(arg0, void **, 0x3C) = 0;
-            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000u;
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
         }
     }
-    return;
 }
 #pragma pop
 #pragma cplusplus reset
@@ -17371,6 +17370,7 @@ struct {u32 value;} off;
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
+#pragma opt_lifetimes reset
 extern "C" s32 fn_800C4D7C(void *arg0) {
     u32 i;
 
