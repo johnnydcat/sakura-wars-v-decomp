@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 typedef struct TexKeyRef { TexKeyFields *p; } TexKeyRef;
+typedef struct KeyBlob8032F1C4 { u8 flag; u32 color; TexKeyFields key; } KeyBlob8032F1C4;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -687,6 +688,7 @@ extern "C" void fn_8032FA10(void *arg0) {
     M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     void fn_80330D20(s32 *, s32 *);
     extern u8 lbl_804E73E0[];
+    extern const f32 lbl_803D84F8[];
     s32 sp20;
     s32 sp1C;
     s32 sp18;
@@ -696,6 +698,7 @@ extern "C" void fn_8032FA10(void *arg0) {
     s32 sp8;
     void *o;
     u8 *s;
+    s32 *t;
 #define INIT(sp) \
     if ((s8) s[0] == 0) { \
         M2C_FIELD(s, s32 *, 4) = 0; \
@@ -726,8 +729,9 @@ extern "C" void fn_8032FA10(void *arg0) {
     GXSetVtxDesc(0xD, 1);
 
     s = lbl_804E73E0;
-    M2C_FIELD(s + 8, s32 *, 0) = 0xFF;
-    M2C_FIELD(s + 8, s32 *, 4) = 0;
+    t = (s32 *)(s + 8);
+    t[0] = 0xFF;
+    t[1] = 0;
     if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
         sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
         sp1C = M2C_FIELD(arg0, s32 *, 4);
