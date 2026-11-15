@@ -686,15 +686,6 @@ static inline u32 SwapU32_80048E44(u32 x) {
     return ABDA_SWAP32(x);
 }
 
-static inline s32 Path_TotalTime(void *p) {
-    s32 i;
-    s32 t = 0;
-    for (i = 0; i < M2C_FIELD(p, s32 *, 0x70) - 1; i++) {
-        t += M2C_FIELD(M2C_FIELD(p, u8 **, 0x78) + i * 24, s32 *, 0x10);
-    }
-    return t;
-}
-
 static inline int SwapGE_80035C10(u32 b, u32 a) {
     return ABDA_SWAP32(a) >= ABDA_SWAP32(b);
 }
