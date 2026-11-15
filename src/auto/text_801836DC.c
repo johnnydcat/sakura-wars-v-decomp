@@ -27313,8 +27313,8 @@ extern "C" void fn_801BA068(void *arg0) {
         if (M2C_FIELD(p, u32 *, 4) & 0x80000000) break;
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x228) != 0 || M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x234) != 0) {
             if (!fn_80020690(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x234), (s32)fn_800BE474(M2C_FIELD(p, void **, 0x3C), 3), 0)) break;
-            if (fn_800B065C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x228))) goto child_block;
-            break;
+            if (!fn_800B065C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x228))) break;
+            goto child_block;
         } else {
             fn_801BA7E0(arg0, M2C_FIELD(p, void **, 0x3C));
             break;
