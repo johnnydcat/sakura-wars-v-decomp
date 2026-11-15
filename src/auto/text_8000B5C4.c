@@ -8031,10 +8031,10 @@ s32 fn_800169EC(void *arg0) {
 
 #pragma opt_store_scheduling off
 #pragma cplusplus on
-static s32 lbl_8056FD38;
+extern s32 lbl_8056FD38;
 extern "C" void fn_80016A00(void *arg0) {
     extern void *lbl_8043B948[4];
-    extern s32 lbl_8056EC70, lbl_8056EC68, lbl_8056FD30, lbl_8056FD38;
+    extern s32 lbl_8056EC70, lbl_8056EC68, lbl_8056FD30;
     extern const char lbl_803B7400[];
     void fn_8001743C(void);
     void *fn_8001787C(s32);
@@ -19801,7 +19801,7 @@ extern const f32 lbl_80571144,lbl_80571138;
 f32 t;
 void *p;
 t=fn_80022DB8(arg0,ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x28)));
-t=fn_8039DFA8(fn_80381544(lbl_80571144*(M2C_FIELD(arg0,f32*,0x40)*t+SwapF32Pair_8005F35C((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x24)))));
+t=fn_8039DFA8(fn_80381544(lbl_80571144*(M2C_FIELD(arg0,f32*,0x40)*t+ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x24)))));
 p=M2C_FIELD(arg0,void**,0x2C);
 t=lbl_80571138+t;
 SetRandomVector((f32*)((u8*)arg0+0x30),
@@ -32876,7 +32876,7 @@ M2C_FIELD(arg0,s32*,0x90)=SwapU32_80048E44(M2C_FIELD(initial,u32*,0xC0));
 if((s32)SwapU32_80048E44(M2C_FIELD(initial,u32*,0xC4))>0)M2C_FIELD(arg0,s32*,0x94)=SwapU32_80048E44(M2C_FIELD(initial,u32*,0xC4));
 else M2C_FIELD(arg0,s32*,0x94)=M2C_FIELD(arg0,s32*,0x90);
 M2C_FIELD(arg0,s32*,0x80)=M2C_FIELD(arg0,s32*,0x90)*M2C_FIELD(arg0,s32*,0x94);
-if(count){
+if(!count)goto fail;
 d.p=M2C_FIELD(arg0,void**,0x2C);
 if((s32)SwapU32_80048E44(M2C_FIELD(d.p,u32*,0xB0))>=count)goto fail;
 startFrame=M2C_FIELD(d.p,u32*,0xC8);
@@ -32895,7 +32895,6 @@ mode1:
 if((s32)SwapU32_80048E44(startFrame)<(s32)SwapU32_80048E44(endFrame))M2C_FIELD(arg0,s32*,0x84)=2;
 else M2C_FIELD(arg0,s32*,0x84)=3;
 modeEnd:;
-}else goto fail;
 }
 M2C_FIELD(arg0,s32*,0x34)=fn_8037D2CC(lbl_8056FDA0,SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x48))*0x5C,0);
 if(!M2C_FIELD(arg0,s32*,0x34))goto fail;
