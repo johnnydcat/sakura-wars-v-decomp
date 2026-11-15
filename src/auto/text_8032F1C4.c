@@ -997,7 +997,6 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
 #pragma pop
 
 void fn_80330D20(s32 *arg0, s32 *arg1) {
-    struct Col { u8 r, g, b, a; };
     M2C_UNK GXSetVtxDesc(M2C_UNK, M2C_UNK);
     M2C_UNK GXClearVtxDesc();
     M2C_UNK GXSetVtxAttrFmt(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
