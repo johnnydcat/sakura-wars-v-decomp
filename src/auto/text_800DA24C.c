@@ -9809,7 +9809,6 @@ void fn_800E5C68(s32 arg0) {
 #pragma opt_strength_reduction reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
-#pragma scheduling reset
 void *fn_800E5DE8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_800EF33C();
     s32 fn_8000D7B8(s32);
