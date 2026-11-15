@@ -1831,8 +1831,9 @@ void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
+    volatile u32 *cnt = (volatile u32 *) &p->count;
 
-    if (--p->count == 0) {
+    if (--*cnt == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -2525,7 +2526,7 @@ loop_84:
         }
         temp_r0_11 = var_r4 * 2;
         var_r4 += 1;
-        *(s16 *)((u8 *)var_r28 + temp_r0_11) = (s16) var_r7;
+        var_r28[var_r4-1] = (s16) var_r7;
         lbl_8044ED60 = var_r4;
 block_97:
         if (var_r4 >= (s32) M2C_FIELD(temp_r30,s32*,0x8)) {
