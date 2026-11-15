@@ -42719,7 +42719,8 @@ struct SelEntry80067EE0 {
 #pragma use_lmw_stmw off
 #pragma push
 #pragma optimization_level 2
-void fn_80067EE0(void *arg0,s32 arg1) {
+#pragma cplusplus on
+extern "C" void fn_80067EE0(void *arg0,s32 arg1) {
 typedef struct Entry80067EE0 { const u8 *name; s32 value; s32 one; } Entry80067EE0;
 extern u8 lbl_8043BA68[192];
 extern const u8 lbl_803B8170[];
