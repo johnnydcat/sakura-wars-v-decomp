@@ -186,7 +186,8 @@ void fn_800927F4(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_loop_invariants off
+#pragma opt_propagation on
 void fn_80092828(void *arg0) {
     extern u8 lbl_8043B210[];
     extern const f32 lbl_80571A50, lbl_80571A54, lbl_80571A58, lbl_80571A5C, lbl_80571A60, lbl_80571A64;
