@@ -3081,7 +3081,7 @@ void fn_8039B1D8(void*);u32 fn_8039B1D0(void);
 void fn_803983C8(void*,void*,s32);
 M2C_UNK fn_8037EDD0(void*,void*,s32);
 extern u8 lbl_80439390[];
-extern s32 lbl_80570A20;
+extern Counter80570A20 lbl_80570A20;
 void *p;
 s32 size;
 u32 a,b,magic,a2,b2;
