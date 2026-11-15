@@ -18016,7 +18016,7 @@ void fn_8002CD30(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
 }
 
-void fn_8002CD4C(void *arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, f32 farg0, f32 farg1, f32 farg2, s32 arg8, s32 arg9, s32 arg10) {
+void fn_8002CD4C(void *arg0, s32 arg1, s32 arg2, void **arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK fn_8039EBFC(M2C_UNK, M2C_UNK, s32);
     M2C_UNK fn_803A1010();
     extern const f32 lbl_805710D8;
