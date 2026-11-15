@@ -303,8 +303,9 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
     u32 index;
-    void *list = M2C_FIELD(p, void **, 0x21C);
+    void *list;
     M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
+    list = M2C_FIELD(p, void **, 0x21C);
     if (list == NULL) {
         next = NULL;
     } else {
@@ -7328,7 +7329,6 @@ void fn_80190DF4(void *arg0) {
     void *entry;
     u32 index;
     void *mgr;
-    void *m;
 
     M2C_FIELD(arg0, f32 *, 0x64) = lbl_805733D8;
     if (Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C))) {
@@ -7444,8 +7444,8 @@ void fn_80190DF4(void *arg0) {
     fn_801AFCEC(mgr ? M2C_FIELD(mgr, void **, 0x88) : NULL);
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11)) {
         s32 kind = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C)) ? 0x1B : 0x1A;
-        m = lbl_8056FF88;
-        fn_801A0C20(M2C_FIELD(m ? M2C_FIELD(m, void **, 0x9C) : NULL, s32 *, 0x48), kind, 0, 1, -1, lbl_805733D8);
+        mgr = lbl_8056FF88;
+        fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), kind, 0, 1, -1, lbl_805733D8);
     }
 }
 
@@ -13529,10 +13529,12 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     extern const char lbl_803C2878[];
     extern f32 lbl_80573508;
     s32 flags;
+    const char *str;
     f32 f;
     s32 zero;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
+    str = lbl_803C2878;
     f = lbl_80573508;
     zero = 0;
     flags |= 2;
@@ -13541,7 +13543,7 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x60) = zero;
     M2C_FIELD(arg0, f32 *, 0x6C) = f;
     M2C_FIELD(arg0, s32 *, 4) = flags;
-    fn_8000ECA8(lbl_803C2878 + 0x92, arg2);
+    fn_8000ECA8(str + 0x92, arg2);
 }
 #pragma pop
 
@@ -32337,10 +32339,10 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
-    struct { s32 * value; } walk;
-    struct { s32 value; } min;
-    struct { u32 value; } count;
     struct { s32 * value; } base;
+    struct { u32 value; } count;
+    struct { s32 value; } min;
+    struct { s32 * value; } walk;
     struct { u32 value; } i;
     s32 offset;
     void *obj;
