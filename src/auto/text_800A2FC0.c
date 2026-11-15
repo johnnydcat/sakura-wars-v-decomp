@@ -10850,8 +10850,10 @@ void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
     s32 dir;
     s32 pos;
     s32 color;
-    f32 sv,cv,t;
-union {f32 value; s32 word;} z;
+    f32 t;
+    f32 cv;
+    f32 sv;
+struct {f32 value;} z;
     u8 *q;
     u8 *p;
 s32 tailOffset;
@@ -19844,6 +19846,7 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
+#pragma opt_propagation off
 M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
