@@ -5500,8 +5500,7 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_801BC388(s32);
     void *obj;
     void *mat;
-    f32 *d;
-    f32 *dst;
+    void *dst;
     f32 temp_f1;
     s32 index;
 
@@ -5513,14 +5512,14 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
+        dst = M2C_FIELD(arg0, void **, 0x8C);
         mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
-        d = M2C_FIELD(arg0, f32 **, 0x8C);
-        M2C_FIELD(d, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
-        M2C_FIELD(d, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
-        M2C_FIELD(d, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
-        M2C_FIELD(d, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
+        M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
+        M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
+        M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
+        M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
         obj = M2C_FIELD(arg0, void **, 0x46C);
-        dst = M2C_FIELD(arg0, f32 **, 0x8C);
+        dst = M2C_FIELD(arg0, void **, 0x8C);
         temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
         M2C_FIELD(arg0, f32 *, 0xC0) = temp_f1 + M2C_FIELD(obj, f32 *, 0xC0);
         fn_801C8D28(obj);
@@ -8600,12 +8599,6 @@ void fn_800FC524(void *arg0) {
         fn_801C19FC(M2C_FIELD(arg0, s32 *, 0x4C));
     }
 }
-
-static const Vec4f_ED64 posA_FC6F0[6];
-static const Vec4f_ED64 posB_FC6F0[6];
-static const Vec4f_ED64 posC_FC6F0[6];
-static const Vec4f_ED64 posD_FC6F0[6];
-static const Vec4f_ED64 dirInit_FC6F0;
 
 #pragma push
 #pragma dont_inline off
