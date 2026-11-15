@@ -10946,6 +10946,7 @@ void fn_8039BB6C(s32 arg0) {
     }
 }
 
+#pragma opt_lifetimes off
 Ret8039BBA8 fn_8039BBA8(void *arg0) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     f32 fn_8039DF20(f32);
