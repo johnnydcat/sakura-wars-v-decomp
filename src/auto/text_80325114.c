@@ -483,10 +483,11 @@ void fn_80325540(s32 arg0, s32 arg1) {
 }
 
 #pragma scheduling 7400
+extern volatile WGPipe8032 GXWGFifo_80325630 : 0xCC008000;
 void fn_80325630(s32 a, s32 b, s32 arg2, s32 c, Color32 *colors) {
 Color32 *arg4=colors;
-Pair32 *arg0=(Pair32 *)a;
-Pair32 * __restrict arg1=(Pair32 *)b;
+const Pair32 *arg0=(const Pair32 *)a;
+const Pair32 *arg1=(const Pair32 *)b;
 M2C_UNK fn_803139F0(M2C_UNK,M2C_UNK,M2C_UNK);
 s32 i;
 fn_803139F0(0x80,0,4);
@@ -656,7 +657,7 @@ extern "C" void *memcpy(void *, const void *, unsigned long);
 static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B0(); sp8 = list + 4; fn_803311B0(list, &sp8, node); }
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling on
+#pragma scheduling 750
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
@@ -1717,12 +1718,10 @@ u8 *fn_80328CA0(BitObj *arg0) {
 
 #pragma push
 s32 fn_80328CC0(void *arg0) {
-    s32 base;
     u32 v;
 
-    base = M2C_FIELD(arg0, s32 *, 0x58);
     v = M2C_FIELD(arg0, u32 *, 0x4C);
-    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (base + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
+    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
 }
 #pragma pop
 
