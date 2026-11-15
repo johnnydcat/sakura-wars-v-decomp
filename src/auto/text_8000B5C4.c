@@ -31079,6 +31079,8 @@ void fn_8004D714(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma opt_common_subs off
 extern "C" void fn_8004D754(void *arg0) {
     u32 flags;
     void *p;
@@ -31122,6 +31124,7 @@ extern "C" void fn_8004D754(void *arg0) {
         i += 1;
     }
 }
+#pragma pop
 #pragma cplusplus reset
 #pragma auto_inline on
 void fn_8004D894(void *arg0) {
