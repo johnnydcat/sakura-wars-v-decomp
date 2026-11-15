@@ -8069,7 +8069,6 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noDst;
     s32 noOp;
     const BlendTbl *tbl;
-    const s32 *tp;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -11347,10 +11346,10 @@ void fn_8039C9B0(void)
   f32 *o = (f32 *) lbl_8056E420;
   f32 y;
   f32 k;
-  f32 a;
   f32 c;
+  f32 a;
   f32 scale;
-  f64 b;
+  f32 b;
   f32 d;
   f32 x;
   f32 w;
@@ -11367,7 +11366,7 @@ void fn_8039C9B0(void)
   }
   x = g[0x80 / 4] + (v[0x28 / 4] - (lbl_80575A84 * g[0x78 / 4]));
   h = g[0x84 / 4] + (v[0x2C / 4] - (lbl_80575A84 * g[0x7C / 4]));
-  y = h * k;
+  h = h * k;
   w = v[0x34 / 4] * k;
   if (((s32 *) g)[0x98 / 4] == 0)
   {
@@ -11384,9 +11383,9 @@ void fn_8039C9B0(void)
   }
   o[0x4 / 4] = v[0x3C / 4];
   o[0x0 / 4] = v[0x40 / 4];
-  a = fn_8039DF18(x);
-  y = fn_8039DF18(y);
-  o[0x2C / 4] = lbl_80575A90 - ((a >= y) ? (a) : (y));
+  w = fn_8039DF18(x);
+  y = fn_8039DF18(h);
+  o[0x2C / 4] = lbl_80575A90 - ((w >= y) ? (w) : (y));
   c = fn_8039DF18(v[0x28 / 4] - v[0x18 / 4]);
   y = fn_8039DF18(v[0x2C / 4] - v[0x1C / 4]);
   a = fn_8039DF18(v[0x28 / 4] - v[0x20 / 4]);
@@ -11401,18 +11400,18 @@ void fn_8039C9B0(void)
   o[0x34 / 4] = -o[0x30 / 4];
   o[0x3C / 4] = -o[0x38 / 4];
   y = v[0x38 / 4];
-  a = v[0x30 / 4] * o[0xC / 4];
+  c = v[0x30 / 4] * o[0xC / 4];
   k = (v[0x34 / 4] * ((f32) m)) / k;
-  c = lbl_80575A80 / fn_8039DF20((y * y) + (a * a));
+  a = lbl_80575A80 / fn_8039DF20((y * y) + (c * c));
   sb = lbl_80575A80 / fn_8039DF20((y * y) + (k * k));
   o[0x64 / 4] = lbl_80575A7C;
   o[0x74 / 4] = lbl_80575A7C;
   o[0x50 / 4] = lbl_80575A7C;
   o[0x40 / 4] = lbl_80575A7C;
-  o[0x68 / 4] = (-a) * c;
-  o[0x60 / 4] = y * c;
-  o[0x70 / 4] = (-y) * c;
-  o[0x78 / 4] = (-a) * c;
+  o[0x68 / 4] = (-c) * a;
+  o[0x60 / 4] = y * a;
+  o[0x70 / 4] = (-y) * a;
+  o[0x78 / 4] = (-c) * a;
   o[0x54 / 4] = y * sb;
   o[0x58 / 4] = (-k) * sb;
   o[0x44 / 4] = (-y) * sb;
