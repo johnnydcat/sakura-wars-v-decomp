@@ -1013,7 +1013,6 @@ goto idle;
 }
 M2C_FIELD(arg0,void**,0x64)=0;
 }
-#pragma scheduling reset
 #pragma opt_common_subs on
 
 #pragma dont_inline on
