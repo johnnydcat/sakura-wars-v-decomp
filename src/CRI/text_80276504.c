@@ -422,7 +422,7 @@ M2C_FIELD(p,u32*,0x276C)=now;
   seconds=(f32)elapsed;
       rate2=M2C_FIELD(p,s32*,0x2778);
     duration2=M2C_FIELD(p,u64*,0x2770);
-    M2C_FIELD(p,f32*,0x277C)=(f32)(s64)(duration2*(s64)rate2)/seconds;
+    M2C_FIELD(p,f32*,0x277C)=(f32)((s64)duration2*rate2)/seconds;
 }
 return 0;
 }
