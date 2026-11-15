@@ -7409,18 +7409,17 @@ fn_8039C840();
 p=(f32*)lbl_8056E500;
 x=p[2]/p[19]; y=p[3]/p[20];
 if(arg0) {
-f32 tx,ty;
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
-{f32 k19, k4;
- k4=lbl_8056FBC4; k19=p[19];
- sy=k4*k19; sx=p[20]*lbl_8056FBC8;
- ox=lbl_805759B4-(lbl_805759C4-k4/x);
- oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
-}
-tx=p[10]; ty=p[11];
-x=ty/sx; y=tx/sy;
+{f32 tx=p[10]; f32 ty=p[11];
+ {f32 k19, k4;
+  k19=p[19]; k4=lbl_8056FBC4;
+  sy=k4*k19; sx=p[20]*lbl_8056FBC8;
+  ox=lbl_805759B4-(lbl_805759C4-k4/x);
+  oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
+ }
+ x=ty/sx; y=tx/sy;}
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
 fn_80316EE0((u8*)lbl_8056DF30,0);
@@ -11394,7 +11393,8 @@ void fn_8039C9B0(void)
   b = y * k;
   d = d * k;
   o[0xC / 4] = (c >= a) ? (c) : (a);
-  o[0x1C / 4] = m = (b >= d) ? (b) : (d);
+  m = (b >= d) ? (b) : (d);
+  o[0x1C / 4] = m;
   o[0x38 / 4] = o[0x14 / 4] / ((f32) m);
   o[0x30 / 4] = o[0x10 / 4] / o[0xC / 4];
   o[0x34 / 4] = -o[0x30 / 4];
@@ -15055,6 +15055,7 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
     } while (remaining>0);
 }
 #pragma global_optimizer reset
+#pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 void fn_803A2EE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
