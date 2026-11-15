@@ -7065,9 +7065,6 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  }
 }
 
-static inline u32 CriPair8024B4D8(u8 *lut, const u8 *p) {
-    return __rlwimi((u32)lut[p[1]] << 8, lut[p[0]], 24, 0, 7) | (u32)0x00FF00FF;
-}
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma push
