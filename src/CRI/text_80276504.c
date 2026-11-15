@@ -7776,21 +7776,20 @@ void fn_80279B8C(void) {
 }
 
 #pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma scheduling 7400
 #pragma cplusplus off
 void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2);
 #pragma cplusplus reset
 void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2) {
+    SavedHead *src;
     s32 i;
-    *(SavedHead *) s_savedInfo = *(SavedHead *) arg0;
+    src = (SavedHead *) arg0;
+    *(SavedHead *) s_savedInfo = *src;
     s_savedInfo[4] = 0;
     s_savedInfo[8] = 0;
     ((s32 *) s_saved28)[0] = (arg1[0] + 0x1F) & ~0x1F;
     ((s32 *) s_saved28)[1] = (arg1[1] + 0x1F) & ~0x1F;
     for (i = 0; i < 16; i++) {
-        if (i < arg0[7]) {
+        if (i < src->words[7]) {
             ((s32 *) s_saved30)[i] = (arg2[i] + 0x1F) & ~0x1F;
         } else {
             ((s32 *) s_saved30)[i] = 0;
