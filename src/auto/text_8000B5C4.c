@@ -773,7 +773,7 @@ return fn_802158B4(lbl_805710FC*r) | (fn_802158B4(lbl_805710FC*g)<<8) | ((fn_802
 static inline u32 PackColor80038DA4(f32 r,f32 g,f32 a,f32 b) {
 s32 fn_8038155C();
 extern const f32 lbl_805711C4;
-return (u8)fn_8038155C(lbl_805711C4*r) | ((u8)fn_8038155C(lbl_805711C4*g)<<8) | ((fn_8038155C(lbl_805711C4*a)<<24) | ((u8)fn_8038155C(lbl_805711C4*b)<<16));
+return (u8)fn_8038155C(lbl_805711C4*r) | (((u8)fn_8038155C(lbl_805711C4*g)<<8) | ((fn_8038155C(lbl_805711C4*a)<<24) | ((u8)fn_8038155C(lbl_805711C4*b)<<16)));
 }
 static inline f32 ReadParticleFloat398CC(void *obj, s32 offset) {
     f32 value = M2C_FIELD(M2C_FIELD(obj,void **,0x2C),f32 *,offset);
