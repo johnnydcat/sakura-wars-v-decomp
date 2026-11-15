@@ -4452,6 +4452,16 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
 #pragma cplusplus off
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10);
 #pragma cplusplus reset
+#pragma push
+#pragma always_inline on
+static inline s32 CriClamp16_80237328(s32 v) {
+    if ((u32)(v + 0x8000) > 0xFFFF) {
+        if (v < -0x8000) v = -0x8000;
+        else if (v > 0x7FFF) v = 0x7FFF;
+    }
+    return v;
+}
+#pragma pop
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
