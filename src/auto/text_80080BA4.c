@@ -46,6 +46,7 @@ void fn_80080BA4(void) {
     *(PtmfConst *)((u8 *)lbl_803E8D78 + 0xBC) = lbl_803E8D78_ptmf19C;
     *(PtmfConst *)((u8 *)lbl_803E8D78 + 0xD0) = lbl_803C9750;
 }
+#pragma scheduling reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
