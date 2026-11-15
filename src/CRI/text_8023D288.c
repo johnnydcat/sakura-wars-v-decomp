@@ -8481,10 +8481,11 @@ if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(repo
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
 if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
     } else {
-        u32 off, a;
+        u32 off;
+        s32 a;
         struct {u8 *p;} slots;
         struct HookSlot *slot;
-        a = (u32)arg0 * 0x48;
+        a = arg0 * 0x48;
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
@@ -8539,6 +8540,7 @@ state->callbacks[1].fn(lbl_80460E48[3]);
 }
 }
 #pragma opt_common_subs reset
+#pragma opt_propagation reset
 #pragma cplusplus reset
 
 #pragma cplusplus off
@@ -9643,9 +9645,9 @@ p = (u8 *)arg0;
 for (i = 0, one = 1, ten = 10; i < (s8)((u8 *)arg0)[3]; i++) {
 h = M2C_FIELD(p, s32 *, 8);
 if (h != 0) {
-end = (u32)M2C_FIELD(arg0, s32 *, 0x18) * sizeof(u16);
+end = M2C_FIELD(arg0, s32 *, 0x18) * 2;
 addr = M2C_FIELD(p, u32 *, 0x10) + 0x80000000;
-end = end + addr - sizeof(u16);
+end = end + addr - 2;
 current = addr + arg1;
 cmd[0] = one;
 cmd[1] = ten;
