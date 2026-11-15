@@ -39860,7 +39860,8 @@ void fn_80061648(void) {
     fn_8039E544();
 }
 
-#pragma opt_lifetimes on
+#pragma push
+#pragma optimization_level 4
 void fn_8006164C(void *arg0, void *arg1) {
     M2C_UNK fn_803A1240();
     typedef struct {
