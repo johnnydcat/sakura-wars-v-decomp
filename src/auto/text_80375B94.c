@@ -6683,9 +6683,9 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 pos = a[0] - p[0];
     f32 c = lbl_805757DC;
     f32 f = lbl_805757F0;
-    f32 scale, d, e, w;
+    f32 scale = lbl_805757D0 - p[0x11];
+    f32 d, e, w;
 
-    scale = lbl_805757D0 - p[0x11];
     d = b[2] - p[2];
     e = a[2] - p[2];
     w = lbl_805757EC - pos / (lbl_805757D8 * len);
@@ -9065,7 +9065,7 @@ void fn_80382E20(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 601
 void *fn_80382E3C(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
