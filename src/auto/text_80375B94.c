@@ -6065,7 +6065,6 @@ if(!block){fail:return NULL;}
 #pragma push
 #pragma opt_propagation on
 #pragma dont_inline off
-#pragma scheduling 7450
 void fn_8037D88C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_80379DBC(void *, ...);
