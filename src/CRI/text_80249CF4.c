@@ -7031,31 +7031,31 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus reset
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; struct {s32 v;} inner; s32 outer; s32 stride; s32 extra; u32 *dest; u32 *src; s32 i;
- struct Word {u32 value;} word; u32 a,b;
+ struct Word {u32 value;} word; struct {u32 v;} a; u32 b;
  inner.v=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
  stride=arg0[3]>>2;
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
  for(j=0;j<outer;j++) {
  for(i=0;i<inner.v;i++) {
  word=*(struct Word *)src;
- a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ a.v=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
  b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
- dest[0]&=a|0x00ff00ff;
+ dest[0]&=a.v|0x00ff00ff;
  dest[1]&=b|0x00ff00ff;
  src+=stride; word=*(struct Word *)src;
- a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ a.v=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
  b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
- dest[2]&=a|0x00ff00ff;
+ dest[2]&=a.v|0x00ff00ff;
  dest[3]&=b|0x00ff00ff;
  src+=stride; word=*(struct Word *)src;
- a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ a.v=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
  b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
- dest[4]&=a|0x00ff00ff;
+ dest[4]&=a.v|0x00ff00ff;
  dest[5]&=b|0x00ff00ff;
  src+=stride; word=*(struct Word *)src;
- a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ a.v=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
  b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
- dest[6]&=a|0x00ff00ff;
+ dest[6]&=a.v|0x00ff00ff;
  dest[7]&=b|0x00ff00ff;
  src+=stride;
  src-=stride*4; src++;
@@ -7065,6 +7065,7 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  }
 }
 
+#pragma opt_propagation reset
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma push
@@ -7080,7 +7081,6 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut);
 #pragma cplusplus reset
 void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     struct P8024 { u8 *p; };
-    u32 a, b;
     u8 *src;
     s32 extra;
     s32 j;
@@ -7088,41 +7088,41 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     s32 inner;
     s32 outer;
     s32 stride;
-    u8 *dest;
-    u32 c, d;
+    u32 *dest;
 
     inner = arg1[1] / 4;
     outer = arg1[2] / 4;
     extra = (arg1[3] - arg1[1]) / 4;
     stride = arg0[3];
     src = (u8 *) arg0[0];
-    dest = (u8 *) arg1[0];
+    dest = (u32 *) arg1[0];
     for (j = 0; j < outer; j++) {
         for (i = 0; i < inner; i++) {
             struct P8024 r1, r2, r3, r4;
+            u32 a, b, c, d;
             a=lut[*src++]; b=lut[*src++]; c=lut[*src++]; d=lut[*src++];
-            ((u32 *)dest)[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            ((u32 *)dest)[1] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
+            dest[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
+            dest[1] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
             r1.p = src + stride;
             r2.p = r1.p + stride;
             r3.p = r2.p + stride;
             r4.p = r3.p + stride;
             a=lut[r1.p[-4]]; b=lut[r1.p[-3]]; c=lut[r1.p[-2]]; d=lut[r1.p[-1]];
-            ((u32 *)dest)[2] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            ((u32 *)dest)[3] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
+            dest[2] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
+            dest[3] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
             a=lut[r2.p[-4]]; b=lut[r2.p[-3]]; c=lut[r2.p[-2]]; d=lut[r2.p[-1]];
-            ((u32 *)dest)[4] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            ((u32 *)dest)[5] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
+            dest[4] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
+            dest[5] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
             a=lut[r3.p[-4]]; b=lut[r3.p[-3]]; c=lut[r3.p[-2]]; d=lut[r3.p[-1]];
-            ((u32 *)dest)[6] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            ((u32 *)dest)[7] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
+            dest[6] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
+            dest[7] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
+            dest += 16;
             r4.p -= 4;
             src = r4.p - stride * 4;
             src += 4;
-            dest += 64;
         }
         src += stride * 4 - stride;
-        dest += extra * 64;
+        dest += extra * 16;
         src += arg0[3] - arg1[1];
     }
 }
