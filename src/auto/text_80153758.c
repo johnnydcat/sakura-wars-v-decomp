@@ -396,8 +396,7 @@ void fn_801541F8(void *arg0, s32 arg1) {
     void **arr;
     s32 cnt, sel, d;
     s32 n;
-    u32 i, j, grp, group;
-    struct { u32 value; } k;
+    u32 i, j, grp, k, group;
     struct { void *p; } player;
     struct { s32 value; } level;
     struct { void *p; } arg;
@@ -439,8 +438,8 @@ void fn_801541F8(void *arg0, s32 arg1) {
             break;
         }
     }
-    y = fn_80372FDC();
-    y = (y * lbl_80572FA8 - lbl_80572FAC) - lbl_80572FB0 - lbl_80572FB4 * o->rate;
+    x = fn_80372FDC();
+    y = (x * lbl_80572FA8 - lbl_80572FAC) - lbl_80572FB0 - lbl_80572FB4 * o->rate;
     x = fn_80372FDC();
     m.a = lbl_80572F98;
     m.type = 1;
@@ -520,7 +519,7 @@ void fn_801541F8(void *arg0, s32 arg1) {
     fC = lbl_80572FE0;
     fD = lbl_80572FD8;
     group = 0;
-    k.value = 0;
+    k = 0;
     for (i = 0; i < o->numParts; i++) {
         arr = o->parts;
         if (arr[i] == 0 || i == 0) continue;
@@ -563,7 +562,7 @@ void fn_801541F8(void *arg0, s32 arg1) {
         case 3:
             tag4 = 0x534C5443;
             key = __lwbrx(&tag4, 0);
-            obj = *(void **)((u8 *)o->parts + sel * 4);
+            obj = o->parts[sel];
 #pragma cplusplus on
             res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
@@ -592,16 +591,16 @@ void fn_801541F8(void *arg0, s32 arg1) {
 #pragma cplusplus reset
                 fn_80164F2C(*(void **)((u8 *)arr + j), arr[i], res);
             }
-            if (o->icons[k.value]) {
+            if (o->icons[k]) {
                 tag7 = 0x534C5443;
                 key = __lwbrx(&tag7, 0);
                 obj = o->parts[i];
 #pragma cplusplus on
                 res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(o->parts[i], o->icons[k.value], res);
+                fn_80164F2C(o->parts[i], o->icons[k], res);
             }
-            k.value++;
+            k++;
             if (group != o->pos) {
                 tag8 = 0x534C5444;
                 key = __lwbrx(&tag8, 0);
@@ -1196,6 +1195,19 @@ void fn_80155EC8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 2;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void ScnSetObjPos(void *obj, f32 y) {
+    extern const f32 lbl_8057300C, lbl_80573010, lbl_80573014;
+    u32 flags;
+
+    M2C_FIELD(obj,f32*,0x9c)=lbl_8057300C;
+    flags=M2C_FIELD(obj,u32*,0xf0);
+    M2C_FIELD(obj,f32*,0xa0)=lbl_80573014*y+lbl_80573010;
+    M2C_FIELD(obj,u32*,0xf0)=flags|0x80000000;
+}
+#pragma pop
 #pragma opt_strength_reduction on
 void fn_80155F00(void *arg0){
 M2C_UNK fn_8014BEA0(void*);
@@ -1246,7 +1258,8 @@ M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[i],u16*,0x128)|=0x4000;
 y=lbl_80573008;
 loops=5;j=0;do{
 obj=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x60)+j,void**,0);if(obj){M2C_FIELD(obj,f32*,0x9c)=lbl_8057300C;flags=M2C_FIELD(obj,u32*,0xf0);M2C_FIELD(obj,f32*,0xa0)=lbl_80573014*y+lbl_80573010;M2C_FIELD(obj,u32*,0xf0)=flags|0x80000000;}y+=lbl_80573018;j+=4;
-}while(--loops);
+loops--;
+}while(loops);
 {
 s32 i,index;
 void **mp;
@@ -1324,14 +1337,15 @@ M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x194),s32*,0x74)=lbl_8056F500;
 }n++;
 }
 }
-M2C_FIELD((u8*)arg0+i*4,void**,0x194)=fn_80163DF0(owner,0x3d);
-if(M2C_FIELD((u8*)arg0+i*4,void**,0x194)){tagD=0x534c4c47;key=__lwbrx(&tagD,0);
+walk=(u8*)arg0+i*4;
+M2C_FIELD(walk,void**,0x194)=fn_80163DF0(owner,0x3d);
+if(M2C_FIELD(walk,void**,0x194)){tagD=0x534c4c47;key=__lwbrx(&tagD,0);
 #pragma cplusplus on
 res=M2C_FIELD(arg0,TagObj***,0x60)[21]->find(key);
 #pragma cplusplus reset
-fn_80164F2C(M2C_FIELD(arg0,void***,0x60)[21],M2C_FIELD((u8*)arg0+i*4,void**,0x194),res);
+fn_80164F2C(M2C_FIELD(arg0,void***,0x60)[21],M2C_FIELD(walk,void**,0x194),res);
 
-if(!mainReady)M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x194),s32*,0x74)=lbl_8056F504;
+if(!mainReady)M2C_FIELD(M2C_FIELD(walk,void**,0x194),s32*,0x74)=lbl_8056F504;
 }
 ((void(*)(void*,void*,void**,s32,s32*))fn_801566A4)(arg0,owner,members,mainReady,ready);
 }
