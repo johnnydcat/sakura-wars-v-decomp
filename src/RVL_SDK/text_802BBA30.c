@@ -729,8 +729,10 @@ u16 py,ph; s16 yo;
  divisor=((u32)__cntlzw(fieldMode)>>5)+1;
  adjustedY=y>parity?y:parity;
  py=M2C_FIELD(lbl_804A66D8,u16*,2);ph=M2C_FIELD(lbl_804A66D8,u16*,6);
- bottom=(s16)active*2-parity;
- bottom=(s16)py+(s16)ph+yo-bottom;
+ limit=(s16)active*2-parity;
+ bottom=(s16)py+(s16)ph;
+ bottom+=yo;
+ bottom-=limit;
  top=(s16)py+yo;
  top-=parity;
 
