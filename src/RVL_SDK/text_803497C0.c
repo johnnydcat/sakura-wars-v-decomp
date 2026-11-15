@@ -1865,7 +1865,7 @@ void OSInit(void) {
  revision=version&0xFFFFFF;
  required.value=*(u32 *)0x80003188;
  if(ios.minor!=(required.value>>16)||(ios.minor==(required.value>>16)&&revision<required.value)) {
- OSReport(messages+0x2B0); *(u32 *)&fg=fgWord; *(u32 *)&bg=bgWord; OSFatal(fg,bg,messages+0x310); OSPanic("OS.c",0x4D4,messages+0x240); }
+ OSReport(messages+0x2B0); *(u32 *)&fg=fgWord; *(u32 *)&bg=bgWord; OSFatal(bg,fg,messages+0x310); OSPanic("OS.c",0x4D4,messages+0x240); }
  DVDInit();
  if(__OSIsGcam) *(u16 *)0x800030E6=0x9000;
  else if(!*(u16 *)0x800030E6) { DCInvalidateRange(reboot+0x20,0x20); DVDInquiryAsync(reboot+0x40,reboot+0x20,InquiryCallback); }
