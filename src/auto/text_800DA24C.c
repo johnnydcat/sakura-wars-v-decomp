@@ -6087,7 +6087,6 @@ extern "C" void fn_800DD498(void *arg0) {
         break;
     }
 }
-#pragma pop
 #pragma opt_address_propagation reset
 #pragma cplusplus reset
 #pragma pop
