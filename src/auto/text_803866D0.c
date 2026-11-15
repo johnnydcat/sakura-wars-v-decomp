@@ -3681,10 +3681,9 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-s32 mode;
-u32 type;
-mode=0;
-type=M2C_FIELD(arg0,u32*,0)>>28;
+s32 mode = 0;
+u32 word = M2C_FIELD(arg0,u32*,0);
+u32 type = word >> 28;
 lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
@@ -12778,6 +12777,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  }
  }
 }
+#pragma scheduling reset
 #pragma opt_prologue off
 
 #pragma dont_inline on
