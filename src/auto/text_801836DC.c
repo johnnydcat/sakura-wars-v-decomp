@@ -5256,7 +5256,7 @@ void fn_8018A8E0(void *arg0) {
             }
         }
         if(Actor_IsOne(M2C_FIELD(arg0,void**,0x4C))) {
-            index=1+(M2C_FIELD(lbl_8056FFBC,s32*,0x2F74)!=0);
+            index=M2C_FIELD(lbl_8056FFBC,s32*,0x2F74)?2:1;
             mgr=M2C_FIELD(arg0,void**,0x4C);
             entry=Actor_MotionEntry(mgr,0x25);
             resource=entry?Motion_Part(entry,(u8)index):NULL;
@@ -16448,6 +16448,7 @@ return arg0;
 fail: M2C_FIELD(arg0,u32*,4)|=0x40000000;
 return arg0;
 }
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
