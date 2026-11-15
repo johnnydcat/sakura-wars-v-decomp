@@ -619,7 +619,8 @@ void fn_802AB7A0(s32 arg0) {
 #pragma cplusplus reset
 #pragma opt_unroll_loops off
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
+#pragma opt_unroll_count 1
 void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct {
         f32 a;
