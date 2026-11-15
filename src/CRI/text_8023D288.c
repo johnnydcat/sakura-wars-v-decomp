@@ -10179,7 +10179,7 @@ void fn_8035DAE0(s32,s32);
 #pragma use_lmw_stmw on
 #pragma scheduling reset
 #pragma use_lmw_stmw on
-#pragma opt_propagation off
+#pragma opt_propagation on
 #pragma cplusplus off
 void fn_80248E40(void *arg0, s32 arg1);
 #pragma cplusplus reset
@@ -10207,9 +10207,9 @@ void fn_80248E40(void *arg0, s32 arg1) {
  } else fn_8035DAE0(M2C_FIELD(p,s32*,8),0);
  }
  fn_80247510(); p+=4; i++;
-  }
-  }
  }
+ }
+}
 #pragma scheduling reset
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
