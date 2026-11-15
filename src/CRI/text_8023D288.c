@@ -574,12 +574,16 @@ typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
- s32 i; u8 *slot=slots;
- for(i=0;i<40;i++) {
- if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
- slot+=100;
+ s32 i; u8 *slot;
+ slot=slots;
+  for(i=0;i<40;i+=5,slot+=0x1f4) {
+  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
+  if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
+  if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
+  if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
+  if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
  }
- return 0;
+  return 0;
 }
 extern void (*lbl_80415790[10])(void *,void *,void *);
 static inline s32 CriKeyIsZero92680(u8 *key,s32 size) {
@@ -4249,14 +4253,16 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
+    volatile W8023ED88 *p;
     volatile W8023ED88 t;
 
-    t = *(volatile W8023ED88 *)lbl_804552B8;
-    *(W8023ED88 *)lbl_804552B8 = t;
+    p = (volatile W8023ED88 *)lbl_804552B8;
+    t = *p;
+    *p = t;
     memset(lbl_80456278, 0, 0x100);
-    M2C_FIELD(lbl_804552B8, s32 *, 4) = 0;
-    M2C_FIELD(lbl_804552B8, s32 *, 8) = 0;
-    memset(lbl_804552B8 + 0xC, 0, 0xC);
+    M2C_FIELD(p, s32 *, 4) = 0;
+    M2C_FIELD(p, s32 *, 8) = 0;
+    memset((u8 *)p + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
 #pragma pop
