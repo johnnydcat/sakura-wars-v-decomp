@@ -18187,8 +18187,6 @@ extern "C" void fn_800C7504(void *, s32, u32);
 #pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-static inline u32 ScnPairOffset(u32 j) { return j * 8; }
-
 extern "C" void fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8037EEDC(s32, u8, s32);
     u32 off;
