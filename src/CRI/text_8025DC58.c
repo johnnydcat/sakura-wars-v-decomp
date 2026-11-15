@@ -5467,7 +5467,7 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
  }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma use_lmw_stmw on
 void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
     u8 *clip;
