@@ -6059,7 +6059,7 @@ break;
 }
 
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 750
 void fn_8026077C(void *arg0) {
     s32 count;
     u32 *out;
