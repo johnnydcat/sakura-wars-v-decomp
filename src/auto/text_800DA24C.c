@@ -5925,7 +5925,6 @@ extern "C" s32 fn_802C2DB0(s32, u32 *);
 extern "C" void fn_800DD498(void *arg0) {
     extern s32 lbl_8056F4C0;
     extern f32 lbl_8057212C;
-    extern u8 lbl_803ED928[12], lbl_803ED934[12], lbl_803ED940[12], lbl_803ED94C[12], lbl_803ED958[12], lbl_803ED964[12], lbl_803ED970[12];
     s32 state;
     u32 x;
     u32 y;
