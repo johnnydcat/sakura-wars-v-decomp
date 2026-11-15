@@ -2058,7 +2058,6 @@ s32 fn_8029C920(void *arg0) {
 #pragma pop
 
 #pragma push
-#pragma opt_dead_code on
 #pragma opt_propagation off
 #pragma global_optimizer on
 void fn_8029C9F0(GroupList *arg0,s32 arg1){
