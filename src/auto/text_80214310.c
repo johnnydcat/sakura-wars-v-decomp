@@ -491,6 +491,7 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma opt_propagation on
 #pragma opt_aliasing on
+#pragma opt_aliasing on
 #pragma opt_aliasing off
 #pragma opt_common_subs off
 #pragma scheduling reset
