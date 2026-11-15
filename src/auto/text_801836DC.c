@@ -8480,7 +8480,7 @@ c5:
         } else {
             position.value = (s32 *)((u8 *)a + 0x5DC);
         }
-        UnitPlayBgm_80192DD4(position.value);
+        UnitPlayBgmMode_80192DD4(position.value, 0);
     }
     M2C_FIELD(arg0, u32 *, 4) |= 1;
     M2C_FIELD(arg0, s32 *, 0x60)++;
@@ -20090,8 +20090,7 @@ void fn_801A9A14(void*,s32,s32);
 void *world=(u8*)lbl_8056FFBC+0x64;
 void *entry; void *p; void **ref; void *actor;
 u32 i,j; s32 found,check;
-actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
-if(actor) {
+if((actor=M2C_FIELD(lbl_8056FFBC,void**,0x68))!=0) {
 switch(M2C_FIELD(actor,s32*,0x3b4)) {
 case 0: case 3:
 fn_801AA14C(arg0);
@@ -22990,6 +22989,8 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
     s32 temp_r23_2;
     s32 temp_r4;
  s32 sum;
+ s32 baseValue;
+ s32 extraValue;
  s32 lookupOffset;
  void *lookupBase;
     s32 temp_r29_2;
@@ -23124,8 +23125,10 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
             if (temp_r22 == 7) {
                 temp_r29 = (void *) fn_8016CD18(M2C_FIELD(lbl_8056FFBC, void **, 0x64), temp_r22);
                 temp_r4 = fn_80169420((s32) M2C_FIELD(lbl_8056FFBC, void **, 0x50), temp_r22);
-                sum = temp_r4 + M2C_FIELD(temp_r29, s16 *, 0x64);
-                var_r29 = M2C_FIELD(temp_r29, s16 *, 0x6A) + sum;
+                baseValue=M2C_FIELD(temp_r29,s16*,0x64);
+ extraValue=M2C_FIELD(temp_r29,s16*,0x6A);
+ sum=baseValue+extraValue;
+ var_r29=temp_r4+sum;
                 if (fn_8019F8C0((u8 *) arg0 + 0x34) > 2) {
                     lookupOffset=fn_801C0B18(arg1);
  lookupBase=M2C_FIELD(lbl_8056FFBC,void**,0x50);
