@@ -18641,6 +18641,11 @@ s32 fn_8010E1D8(void *arg0, s32 arg1) {
     }
 }
 
+static inline void *SpawnEffect8010E278(void *self, s32 id, s32 key) {
+    fn_801B3A84(M2C_FIELD(self, s32 *, 0x2C), id);
+    return fn_801B3700(M2C_FIELD(self, void **, 0x2C), ActorSubResFDC48(M2C_FIELD(self, void **, 0x2C), key), id, 0);
+}
+
 #pragma cplusplus on
 #pragma scheduling 7450
 #pragma opt_common_subs off
