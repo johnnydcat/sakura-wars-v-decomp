@@ -4947,7 +4947,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -10578,13 +10578,17 @@ void fn_8024935C(void) {
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    CriCreateThread4935C(p + 0x1E, fn_80249158, stack, 0x1000, thread[1]);
+    end = stack + 0x1000;
+    CriCreateThread4935C(p + 0x1E, fn_80249158, end, 0x1000, thread[1]);
     stack = (u8 *)(p + 0x744);
-    CriCreateThread4935C(p + 0x67E, fn_80249188, stack, 0x2000, thread[3]);
+    end = stack + 0x2000;
+    CriCreateThread4935C(p + 0x67E, fn_80249188, end, 0x2000, thread[3]);
     stack = (u8 *)(p + 0x100A);
-    CriCreateThread4935C(p + 0xF44, fn_80249230, stack, 0x2000, thread[4]);
+    end = stack + 0x2000;
+    CriCreateThread4935C(p + 0xF44, fn_80249230, end, 0x2000, thread[4]);
     stack = (u8 *)(p + 0x180A);
-    CriCreateThread4935C(p + 0xE6, fn_80249288, stack, 0x2000, thread[6]);
+    end = stack + 0x2000;
+    CriCreateThread4935C(p + 0xE6, fn_80249288, end, 0x2000, thread[6]);
     lbl_8046A1C0[0] = OSGetCurrentThread();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
