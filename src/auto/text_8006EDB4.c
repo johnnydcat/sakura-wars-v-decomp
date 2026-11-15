@@ -26,6 +26,10 @@ typedef struct Tables8006EDB4 {
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
 #pragma pool_data on
+u8 lbl_8043BB28[0x18];
+static u8 lbl_8043BB40[0x40];
+static u8 lbl_8043BB80[0x18];
+static u8 lbl_8043BB98[0x60];
 void fn_8006EDB4(void) {
     extern u8 lbl_803E7708[];
     extern u8 lbl_8043BB28[];
