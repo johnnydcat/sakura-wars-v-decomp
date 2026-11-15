@@ -1191,6 +1191,9 @@ static inline void HookCallback_Invoke(HookCallback *cb) {
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
+static inline s32 HookCallback_ArgInline(HookCallback *cb) {
+    return cb->arg;
+}
 #pragma cplusplus on
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
@@ -4942,7 +4945,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
