@@ -8271,7 +8271,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb->fn(HookCallback_GetArg(&state->callbacks[1]));
+        cb->fn(((HookCallback *)((u8 *)state + 0x18))->arg);
     }
 #pragma pop
 }
@@ -8368,12 +8368,12 @@ HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 remaining;
 s32 i;
-s32 offset;
 if ((u32)arg0>7) { HookReportSlot(state,lbl_803CE0E0+0x47); return -1; }
+remaining=6;
+i=0;
 slot=state->slots[0];
-offset=arg0*6;
-slot+=offset;
-for(remaining=6,i=0;remaining;slot++,i++,remaining--) {
+slot+=arg0*6;
+for(;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
 if(arg3) slot->unk8=(s32)arg3;
