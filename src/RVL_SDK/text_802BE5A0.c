@@ -4798,7 +4798,7 @@ memcpy(lbl_804AA450,data+6,16);
 
 #pragma global_optimizer reset
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_802CAD90(u8 arg0,u8 *arg1,void *arg2) {
 void fn_802C9480(s32,void**,u32,void*,s32);
 void WPADiDecode(s32,void*,u16,s32);
@@ -4809,7 +4809,8 @@ void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
 btn=arg1[1];
 btn|=arg1[2]<<8;
-M2C_FIELD(arg2,u16*,0)=btn&0x9F1F;
+btn&=0x9F1F;
+M2C_FIELD(arg2,u16*,0)=btn;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
