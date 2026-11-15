@@ -6439,7 +6439,7 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     }
     M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
     M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
-    fn_80013D00(arg0,0,lbl_80570E4C);
+    fn_80013D00((s32)arg0,0,lbl_80570E4C);
     return 0;
 }
 #pragma pop
@@ -28138,26 +28138,27 @@ M2C_UNK fn_80047690(s32 *arg0) {
     f32 t;
     f32 scale;
     f32 base;
+    s32 *self = arg0;
     obj = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(obj, u32 *, 0x20);
-    t = fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
-    sp8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x1C);
+    t = fn_80022DB8(self, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
+    sp8 = M2C_FIELD(M2C_FIELD(self, void **, 0x2C), f32 *, 0x1C);
     spC = __lwbrx(&sp8, 0);
-    scale = M2C_FIELD(arg0, f32 *, 0x40);
+    scale = M2C_FIELD(self, f32 *, 0x40);
     base = *(f32 *)&spC;
     fn_8039DFA8(fn_80381544(lbl_805713CC * (scale * t + base)));
-    ((void (*)(void *, void *)) fn_803A12B0)(&sp20, (char *)arg0 + 0x54);
+    ((void (*)(void *, void *)) fn_803A12B0)(&sp20, (char *)self + 0x54);
     sp30 = sp20;
-    fn_803A11D0(&sp10, (char *)arg0 + 0x44, &sp30, M2C_FIELD(&sp30,s32 *,8), M2C_FIELD(&sp30,s32 *,4), M2C_FIELD(&sp30,s32 *,0));
+    fn_803A11D0(&sp10, (char *)self + 0x44, &sp30, M2C_FIELD(&sp30,s32 *,8), M2C_FIELD(&sp30,s32 *,4), M2C_FIELD(&sp30,s32 *,0));
     sp40 = sp10;
     t = sp40.z;
     z = fn_80381544(lbl_805713CC * t);
     t = sp40.y;
     y = fn_80381544(lbl_805713CC * t);
     t = sp40.x;
-    M2C_FIELD(arg0,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
-    M2C_FIELD(arg0,s32 *,0x38) = z;
-    M2C_FIELD(arg0,s32 *,0x34) = y;
+    M2C_FIELD(self,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
+    M2C_FIELD(self,s32 *,0x38) = z;
+    M2C_FIELD(self,s32 *,0x34) = y;
 }
 #pragma pop
 void fn_800477BC(void *arg0) {
@@ -31103,11 +31104,12 @@ extern "C" void fn_8004D754(void *arg0) {
   ((VBase4Update *)obj)->v12(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), value);
   off += 4;
   i += 1;
+   }
  }
-}
+#pragma scheduling reset
 #pragma cplusplus reset
 #pragma auto_inline on
-void fn_8004D894(void *arg0) {
+ void fn_8004D894(void *arg0) {
 
  s32 fn_8038155C();
  f32 fn_8039E128(f32);
