@@ -10483,7 +10483,6 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
 }
 #pragma opt_propagation reset
 
-#pragma opt_lifetimes reset
 void fn_80198838(s32 arg0) {
     M2C_UNK fn_800F252C(s32);
     fn_800F252C(arg0 - 0x34);
@@ -30275,8 +30274,7 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     u32 *tbl;
     s32 ib;
     s32 ia;
-    u32 b;
-    u32 a;
+    u32 b, a;
 
     ret = 0;
     ib = M2C_FIELD(arg1, s32 *, 0x454) + 0xB0;
