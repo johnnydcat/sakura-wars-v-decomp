@@ -8323,7 +8323,6 @@ void fn_80244ED8(s32 arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
-#pragma peephole off
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
@@ -9585,7 +9584,8 @@ void fn_80247BFC(s32 arg0,s32 arg1) {
  p[1]=flags|1; }
  fn_80247510();
  }else if(arg1==0) {
- for(i=0;(s32)(s8)base[3]>i;p+=4,i++) {
+ flags=base[3];
+ for(i=0;i<(s8)flags;p+=4,i++) {
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x58)==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0xd5));return;}
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x68)==0)break;
