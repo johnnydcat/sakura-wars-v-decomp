@@ -719,6 +719,15 @@ static inline f32 SwapF32_8004B150(f32 *p) {
  u=SwapU32p_8004747C(&v.value);
  return *(f32 *)&u;
 }
+static inline void SortRange8002B424(f32 *b, f32 *p) {
+    if (SwapF32p_8004747C(&p[0]) > SwapF32p_8004747C(&p[2])) {
+        b[0] = SwapF32p_8004747C(&p[2]); b[2] = SwapF32p_8004747C(&p[3]);
+        b[1] = SwapF32p_8004747C(&p[0]); b[3] = SwapF32p_8004747C(&p[1]);
+    } else {
+        b[0] = SwapF32p_8004747C(&p[0]); b[2] = SwapF32p_8004747C(&p[1]);
+        b[1] = SwapF32p_8004747C(&p[2]); b[3] = SwapF32p_8004747C(&p[3]);
+    }
+}
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
@@ -17559,7 +17568,7 @@ f32 fn_8036EBA0(),fn_8036EBA8();
       delta[1]=y-cy;delta[2]=0.0f;delta[0]=x-cx;delta[3]=1.0f;
       totalDistance=fn_803A1194(delta);
 entry=M2C_FIELD(arg0,void**,0xA4);
-      if(SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10))>SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18))){
+      if(SwapF32_8004B150(&M2C_FIELD(entry,f32*,0x10))>SwapF32_8004B150(&M2C_FIELD(entry,f32*,0x18))){
         bounds[0]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18));bounds[2]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x1C));
         bounds[1]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10));bounds[3]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x14));
       }else{
@@ -17571,7 +17580,7 @@ entry=M2C_FIELD(arg0,void**,0xA4);
       else M2C_FIELD(arg0,f32*,0xB0)=(bounds[3]-bounds[2])*((distance-bounds[0])/(bounds[1]-bounds[0]))+bounds[2];
       fn_803A1010(temp,origin);fn_803A1240(delta,temp,(u8*)arg0+0x94);
       measured[1]=fn_803A1194(delta);data=M2C_FIELD(arg0,void**,0x2C);
-      if(SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))>SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x14))){
+      if(SwapF32_8004B150(&M2C_FIELD(data,f32*,0xC))>SwapF32_8004B150(&M2C_FIELD(data,f32*,0x14))){
         bounds[0]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x14));bounds[2]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x18));
         bounds[1]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));bounds[3]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x10));
       }else{
