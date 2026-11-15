@@ -1111,9 +1111,7 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
 }
 
 #pragma push
-#pragma scheduling 604
 #pragma global_optimizer off
-#pragma opt_propagation off
 void fn_8033D690(void *arg0) {
     f32 scale, inv;
     f32 zero,hi,lo,one,minus;
