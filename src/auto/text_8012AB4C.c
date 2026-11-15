@@ -13582,33 +13582,6 @@ static inline s32 SelValue8013AC4C(void *owner, s32 id, s32 variant) {
     return M2C_FIELD(entry, s32 *, 4);
 }
 
-static inline void Collect8013AC4C(u32 *count, void **list, void *arg0) {
-    extern s32 lbl_8056FFBC;
-    s32 fn_801CC084(s32);
-    void **src;
-    u32 i, n;
-    void *o, *base2, *owner;
-    s32 flag;
-    *count = 0;
-    i = 0;
-    base2 = (void *)lbl_8056FFBC;
-    n = M2C_FIELD(base2, u32 *, 0x3B4);
-    src = (void **)((s8 *)base2 + 0x228);
-    for (; i < n; src++, i++) {
-        o = *src;
-        M2C_FIELD(o, u32 *, 0xA4) &= ~0x01000000;
-        owner = M2C_FIELD(arg0, void **, 0x2C);
-        if (owner != o && M2C_FIELD(owner, u32 *, 0x454) == M2C_FIELD(o, u32 *, 0x454)) {
-            flag = fn_801CC084(M2C_FIELD(o, s32 *, 0x94)) == 0;
-            if (flag) {
-                M2C_FIELD(o, u32 *, 0xA4) |= 0x01000000;
-                list[*count] = o;
-                (*count)++;
-            }
-        }
-    }
-}
-
 #pragma push
 #pragma opt_common_subs off
 extern "C" void fn_8013AC4C(void *arg0) {
