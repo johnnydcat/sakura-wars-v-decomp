@@ -14,7 +14,8 @@ typedef struct {
 } Table80070C78;
 extern Table80070C78 lbl_803E7C98;
 extern const V3_80070C78 lbl_803C9750;
-#pragma use_lmw_stmw on
+#pragma peephole off
+#pragma peephole off
 #pragma global_optimizer off
 void fn_80070C78(void) {
  u8 *p=(u8 *)&lbl_803E7C98;
