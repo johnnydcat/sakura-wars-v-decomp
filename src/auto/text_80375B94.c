@@ -6669,7 +6669,7 @@ M2C_FIELD(arg2,f32*,0x30)=var_f5*(c*dy+d*dx);
 #pragma pop
 
 #pragma push
-#pragma opt_lifetimes on
+#pragma scheduling 7450
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757D0;
     extern f32 lbl_805757D8;
@@ -7461,8 +7461,8 @@ s32 fn_8037FF10(s32 arg0) {
  extern const f32 lbl_80575830,lbl_80575834;
  f32 x,y;
  s32 result,i;
- u32 all;
- u32 linked;
+ s32 all;
+ s32 linked;
  void *node;
  u8 *src,*dst;
  s32 slots,clear,next;
@@ -7499,7 +7499,6 @@ s32 fn_8037FF10(s32 arg0) {
  }
  switch(M2C_FIELD(arg0,s8*,0x4ED)){
  case -7:break;
- default:break;
  case 0:
  SnapshotPadSample((u8*)arg0+0x68,(u8*)arg0+0x490);
  M2C_FIELD(arg0,s32*,0x120)=fn_8037FB84((u8*)arg0+0x490,M2C_FIELD(arg0,s32*,0x3090),&x,&y);
@@ -7512,7 +7511,6 @@ s32 fn_8037FF10(s32 arg0) {
  for(i=1;i<M2C_FIELD(arg0,s32*,0x478);i++){
  switch(M2C_FIELD((u8*)arg0+i*0xB00,s8*,0x4ED)){
  case -7:break;
- default:break;
  case 0:fn_802C2CF0(i);
  case -1:
  dst=(u8*)arg0+i*0x118;src=(u8*)arg0+i*0xB00;
