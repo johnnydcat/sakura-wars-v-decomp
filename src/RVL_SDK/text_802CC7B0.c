@@ -2772,6 +2772,24 @@ static inline u8 *AllocDevSlot_802CEA50(void) {
     OSRestoreInterrupts(level);
     return dev;
 }
+static inline u8 *AllocDevSlotWithStrings_802CEA50(u8 *str) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    void WUD_DEBUGPrint(s32, ...);
+    extern u8 lbl_80419158[];
+    extern u8 lbl_804AA480[1872];
+    u8 *base = lbl_804AA480;
+    u8 *dev;
+    u8 *q;
+    s32 n;
+    s32 level = OSDisableInterrupts();
+    if (base[0x6E9] == 0) {
+        q = base; dev = 0;
+        for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = base + n * 0x60 + 0xE4; break; }
+    } else dev = *M2C_FIELD(base, u8 ***, 0x18);
+    OSRestoreInterrupts(level);
+    return dev;
+}
 #pragma push
 #pragma opt_propagation off
 extern u8 lbl_804AA480[];
@@ -2782,7 +2800,7 @@ s32 fn_802CEA50(void) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK memset(void *, s32, s32);
     M2C_UNK memcpy(void *, void *, s32);
-    s32 memcmp(void *, void *, s32);
+    s32 fn_8021864C(void *, void *, s32);
     void WUD_DEBUGPrint(s32, ...);
     void fn_802D11F0(u8 *);
     void fn_802CEA00();
@@ -2797,13 +2815,13 @@ s32 fn_802CEA50(void) {
     u8 *dev;
     u8 *q;
     s32 level;
+    s32 j;
     u8 *key;
     u8 *addr;
     u8 *entries;
     s32 i;
-    s32 j;
     s32 count;
-    u8 added;
+    s32 added;
 
     str = lbl_80419158;
     memset(lbl_804AAD38, 0, 0x461);
@@ -2817,14 +2835,15 @@ s32 fn_802CEA50(void) {
     count = lbl_804AAD38[0];
     key = lbl_804AAD38 + 7;
     added = 0;
+    j = 0;
     for (i = 0; i < 10; i++, addr += 0x46, key += 0x46) {
         if (count == 0) break;
-        if (memcmp(key, str + 0x268, 0x10) != 0) memset(addr, 0, 0x46);
-        if (memcmp(addr, empty, 6) == 0) {
+        if (fn_8021864C(key, str + 0x268, 0x10) != 0) memset(addr, 0, 0x46);
+        if (fn_8021864C(addr, empty, 6) == 0) {
             u8 *k;
             if (i >= 9) continue;
             for (j = i + 1, k = lbl_804AAD38 + j * 0x46 + 7; j < 10; k += 0x46, j++) {
-                if (memcmp(k, str + 0x268, 0x10) == 0) {
+                if (fn_8021864C(k, str + 0x268, 0x10) == 0) {
                     memcpy(addr, lbl_804AAD38 + j * 0x46 + 1, 0x46);
                     memset(lbl_804AAD38 + j * 0x46 + 1, 0, 0x46);
                     goto found;
@@ -2855,7 +2874,7 @@ s32 fn_802CEA50(void) {
             count--;
         }
     }
-    if (lbl_8056F638 != 0 && memcmp(lbl_804AAD38 + 0x3DB, str + 0x27C, 0x10) == 0) {
+    if (lbl_8056F638 != 0 && fn_8021864C(lbl_804AAD38 + 0x3DB, str + 0x27C, 0x10) == 0) {
         level = OSDisableInterrupts();
         if (lbl_804AA480[0x6E9] == 0) {
             s32 n;
@@ -2879,9 +2898,9 @@ s32 fn_802CEA50(void) {
         dev[0x5C] = 3;
         WUD_DEBUGPrint((s32)(str + 0x378), dev[0x40], dev[0x41], dev[0x42], dev[0x43], dev[0x44], dev[0x45]);
         WUD_DEBUGPrint((s32)(str + 0x5F0), dev);
-        memset(lbl_804AAD38 + added * 0x46 + 1, 0, 0x46);
-        memcpy(lbl_804AAD38 + added * 0x46 + 1, lbl_804AAD38 + 0x3D5, 6);
-        memcpy(lbl_804AAD38 + added * 0x46 + 7, lbl_804AAD38 + 0x3DB, 0x13);
+        memset(lbl_804AAD38 + (u8)added * 0x46 + 1, 0, 0x46);
+        memcpy(lbl_804AAD38 + (u8)added * 0x46 + 1, lbl_804AAD38 + 0x3D5, 6);
+        memcpy(lbl_804AAD38 + (u8)added * 0x46 + 7, lbl_804AAD38 + 0x3DB, 0x13);
         added++;
     }
     {
@@ -2896,13 +2915,13 @@ s32 fn_802CEA50(void) {
         for (k = 5; k >= 0; k--, key -= 0x56, link -= 0x56, addr -= 0x56) {
             BOOL known;
             if (count == 0) break;
-            if (memcmp(addr, empty, 6) == 0) continue;
+            if (fn_8021864C(addr, empty, 6) == 0) continue;
             {
                 u8 *a = entries;
                 s32 total = lbl_804AAD38[0];
                 s32 m;
                 for (m = 0; m < total; m++, a += 0x46) {
-                    if (memcmp(a, addr, 6) == 0) { known = 1; goto chk; }
+                    if (fn_8021864C(a, addr, 6) == 0) { known = 1; goto chk; }
                 }
                 known = 0;
             }
@@ -2922,7 +2941,7 @@ s32 fn_802CEA50(void) {
                 dev[0x59] = 1;
                 dev[0x5B] = 1;
                 dev[0x5C] = 3;
-                if (memcmp(dev, str + 0x5FC, 0x13) == 0) {
+                if (fn_8021864C(dev, str + 0x5FC, 0x13) == 0) {
                     dev[0x57] = 2;
                     *(u16 *)(dev + 0x5E) = 0x8074;
                     dev[0x58] = 3;
