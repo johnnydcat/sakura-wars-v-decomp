@@ -10207,10 +10207,11 @@ void fn_80248E40(void *arg0, s32 arg1) {
  } else fn_8035DAE0(M2C_FIELD(p,s32*,8),0);
  }
  fn_80247510(); p+=4; i++;
+  }
+  }
  }
- }
-}
 #pragma scheduling reset
+#pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 #pragma scheduling reset
 #pragma use_lmw_stmw reset
@@ -15263,7 +15264,7 @@ u8 *entry;
 s32 prev;
 s32 id;
 s32 count;
-u32 next;
+s32 next;
 signed char state;
 u32 len,i;
 if(!arg0) { fn_8023FBE8(lbl_803CD608+0xB1); return -1; }
