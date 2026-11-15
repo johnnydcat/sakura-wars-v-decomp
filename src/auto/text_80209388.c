@@ -1047,7 +1047,6 @@ b.obj=0;b.value.i=value;b.type=0;M2C_FIELD(arg0,u16*,0x2bc)|=0x80;fn_8009AE54((s
 }
 
 #pragma push
-#pragma opt_common_subs on
 void fn_8020BDC8(void *arg0){
 s32 fn_80095D1C(s32);
 M2C_UNK fn_80094348(s32,s32);
