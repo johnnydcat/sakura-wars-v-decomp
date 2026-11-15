@@ -6920,10 +6920,12 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma scheduling 7450
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s32 carry = arg1 > arg2;
+    s64 sum;
 
+    sum = arg1 > arg2;
     arg1 = arg2;
-    return (((s64) carry + arg0) << 32) | arg1;
+    sum = sum + arg0;
+    return (sum << 32) | arg1;
 }
 #pragma scheduling reset
 
@@ -7754,6 +7756,7 @@ s32 fn_802728E4(s32 *arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 fn_802729C4(s32 *arg0) {
  void fn_80286564(void *, s32, u32);
  void fn_8026C190();
