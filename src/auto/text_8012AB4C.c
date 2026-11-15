@@ -17955,7 +17955,7 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 swap, rx, ry;
     void *posA, *posB, *obj;
     s16 prevX, prevY;
-    s16 i, count, adx, ady;
+    s16 i, count, ady;
     f32 height, scale;
     u32 flags;
     s32 kind;
@@ -17974,10 +17974,9 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_801428B4((void *)arg0, &x2, &y2, posA);
 
     swap = 0;
-    adx = (s16)__abs((s32)x2 - (s32)x1);
+    count = (s16)__abs((s32)x2 - (s32)x1);
     ady = (s16)__abs((s32)y2 - (s32)y1);
-    count = adx;
-    if (adx >= ady) {
+    if (count >= ady) {
         if (x1 > x2) swap = 1;
     } else {
         count = ady;
