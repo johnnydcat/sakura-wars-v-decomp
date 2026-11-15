@@ -218,7 +218,6 @@ extern u16 lbl_8056F840;
 extern f32 lbl_805754A8, lbl_805754B0, lbl_805754B4, lbl_805754B8, lbl_805754BC;
 static inline void KpadAverageF7A0(f64 *out,const f64 *sample,u16 count) { *out=((f64)(count-1)* *out+*sample)/(f64)count; }
 static inline void KpadFilterF7A0(f64 *out,const f64 *sample,f32 weight,f32 one) { *out=(weight* *out+*sample)/(one+weight); }
-static inline void KpadFilterAltF7A0(f64 *out,const f64 *sample,f32 weight,f32 one) { *out=(*sample+weight* *out)/(one+weight); }
 static inline void KpadNormalizeF7A0(f32 *out, s32 min, s32 value, s32 max) {
  if(value<=min)*out=lbl_805754A8;else if(value>=max)*out=lbl_805754B4;else *out=(f32)(value-min)/(f32)(max-min);
 }
@@ -2027,10 +2026,10 @@ void fn_8033F7A0(void *arg0, void *status) {
         if (r >= 0) {
             d = (f64 *)(p + 8);
             w = lbl_8056F890;
-            KpadFilterOneF7A0(&lbl_804E9830[0],&d[0],w);
-KpadFilterOneF7A0(&lbl_804E9830[1],&d[1],w);
-KpadFilterOneF7A0(&lbl_804E9830[2],&d[2],w);
-KpadFilterOneF7A0(&lbl_804E9830[3],&d[3],w);
+            KpadFilterAltF7A0(&lbl_804E9830[0],&d[0],w,lbl_805754B4);
+KpadFilterAltF7A0(&lbl_804E9830[1],&d[1],w,lbl_805754B4);
+KpadFilterAltF7A0(&lbl_804E9830[2],&d[2],w,lbl_805754B4);
+KpadFilterAltF7A0(&lbl_804E9830[3],&d[3],w,lbl_805754B4);
             if (lbl_8057067B != 0) {
                 lbl_80570678++;
                 for (i=0;i<4;i++) { lbl_804E9810[i]=((f64)(lbl_80570678-1)*lbl_804E9810[i]+d[i])/(f64)lbl_80570678; }
