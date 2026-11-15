@@ -18157,8 +18157,6 @@ return valid;
 }
 #pragma pop
 
-#pragma push
-#pragma opt_propagation off
 #pragma scheduling 750
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
@@ -18264,7 +18262,6 @@ if((u32)(p-M2C_FIELD(state,const u8 **,0x54))<M2C_FIELD(state,u32*,0x58)) {M2C_F
 return 1;
 }
 #pragma scheduling reset
-#pragma pop
 
 s32 fn_803AA360(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) {
     s32 fn_803A9C20(s32, s32, s32, const u8 *, s32);
