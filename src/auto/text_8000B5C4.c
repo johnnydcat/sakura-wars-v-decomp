@@ -144,7 +144,6 @@ QuadVertex8001D424 lbl_803E50D8[4] = {
     { 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0xFFFFFFFF },
     { 0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0xFFFFFFFF },
 };
-QuadVertex8001D424 lbl_803E50D8_v1 = { -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0xFFFFFFFF };
 extern const f32 lbl_80570FA8;
 typedef struct BufferState26DE4 { u8 pad[0x6C]; s32 count; } BufferState26DE4;
 extern const s32 lbl_803B7130[6];
