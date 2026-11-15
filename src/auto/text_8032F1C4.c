@@ -20,6 +20,12 @@ static u8 lbl_804E73E0[1];
 #pragma always_inline on
 static inline void CopyTexKeyFields(TexKeyFields *dst, const TexKeyFields *src) { *dst = *src; }
 #pragma pop
+typedef struct Triple80331020 { s32 a; s32 b; s32 c; } Triple80331020;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CopyTriple80331020(Triple80331020 *dst, const Triple80331020 *src) { *dst = *src; }
+#pragma pop
 extern const f32 lbl_803D84F8[], lbl_803D84FC[];
 extern const f64 lbl_803D8510;
 void fn_80336F20(void*,f32*,s32,s32);
