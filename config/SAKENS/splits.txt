@@ -623,7 +623,16 @@ CRI/text_8026C168.c:
 	.text       start:0x8026C168 end:0x8026E0E8
 
 CRI/text_8026E0E8.c:
-	.text       start:0x8026E0E8 end:0x80293270
+	.text       start:0x8026E0E8 end:0x80276504
+
+CRI/text_80276504.c:
+	.text       start:0x80276504 end:0x802813A4
+
+CRI/text_802813A4.c:
+	.text       start:0x802813A4 end:0x80289220
+
+CRI/text_80289220.c:
+	.text       start:0x80289220 end:0x80293270
 
 auto/text_80293270.c:
 	.text       start:0x80293270 end:0x8029327C
