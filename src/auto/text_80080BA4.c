@@ -30,9 +30,9 @@ static inline void CopyInitMember80080BA4(InitMember80080BA4 *dst, const InitMem
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-#pragma optimization_level 4
+#pragma optimization_level 3
 #pragma use_lmw_stmw on
-#pragma optimization_level 4
+#pragma optimization_level 3
 void fn_80080BA4(void) {
     extern const PtmfConst lbl_803C9750;
     PtmfConst src;
