@@ -1876,6 +1876,7 @@ else fn_803885D4(p,buf,end);
 }
 #pragma pop
 
+#pragma global_optimizer off
 void fn_80388A78(void **arg0, s32 arg1, s32 arg2) {
 void fn_80388C98(void);
 s32 fn_80388CAC(s32);
