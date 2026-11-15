@@ -37828,6 +37828,7 @@ extern "C" void fn_801D0FF0(void *arg0) {
 #pragma opt_lifetimes reset
 #pragma scheduling reset
 }
+#pragma dont_inline on
 
 #pragma global_optimizer reset
 void fn_801D1618(void *arg0){
