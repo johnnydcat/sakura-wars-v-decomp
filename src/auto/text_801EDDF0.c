@@ -2,11 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct Entry801EDDF0 { u8 *name; s32 id; s32 flag; } Entry801EDDF0;
-extern Entry801EDDF0 lbl_8044B898[];
-#define lbl_8044B8C8 ((Entry801EDDF0 *)((u8 *)lbl_8044B898 + 0x30))
-#define lbl_8044B920 ((Entry801EDDF0 *)((u8 *)lbl_8044B898 + 0x88))
-#define lbl_8044B938 ((Entry801EDDF0 *)((u8 *)lbl_8044B898 + 0xA0))
-#define lbl_8044BAE8 ((Entry801EDDF0 *)((u8 *)lbl_8044B898 + 0x250))
+static Entry801EDDF0 lbl_8044B898[4];
+static Entry801EDDF0 lbl_8044B8C8[7];
+static Entry801EDDF0 lbl_8044B920[2];
+static Entry801EDDF0 lbl_8044B938[36];
+static Entry801EDDF0 lbl_8044BAE8[9];
 #define tblA_801EDDF0 lbl_8044B898
 #define tblE_801EDDF0 lbl_8044B8C8
 #define tblB_801EDDF0 lbl_8044B920
