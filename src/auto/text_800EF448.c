@@ -9883,6 +9883,7 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     void *p;
     u32 temp;
     u32 temp_a4;
+    TailED64 *t;
 
     obj = fn_800FED50((void *)arg0);
     if (obj != 0) {
@@ -9916,8 +9917,9 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
+    *(s32 *)(arg0 + 0x4CC) = 0;
+    *(s32 *)(arg0 + 0x4D8) = 0;
     *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
-    *(s32 *)(arg0 + 0x4D8) = *(s32 *)(arg0 + 0x4CC) = 0;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
