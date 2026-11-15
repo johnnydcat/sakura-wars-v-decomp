@@ -14934,7 +14934,6 @@ extern "C" void *fn_8001787C(s32);
 #pragma scheduling reset
 #pragma push
 #pragma opt_lifetimes off
-#pragma peephole off
 extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     struct Self {
         u8 pad0[4];
