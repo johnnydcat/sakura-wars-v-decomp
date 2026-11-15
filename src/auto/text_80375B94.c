@@ -4956,7 +4956,6 @@ if(fn_8037A984(arg0,&cmd4,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2
 #pragma cplusplus on
 #pragma push
 extern "C" s32 fn_8037B8E0(void *arg0) {
- extern Cmd12 lbl_80439428[];
  extern u8 lbl_803DA160[];
  M2C_UNK fn_80379EB8(void *,...);
  void *fn_8037CF7C(s32,s32);
@@ -4964,27 +4963,20 @@ extern "C" s32 fn_8037B8E0(void *arg0) {
  void fn_8037D0E8(s32,s32);
  s32 fn_8037A984(void*,void*,s32,s32,s32,s32);
  Cmd12 a,b,c,d;
- struct { Cmd12 *p; } src;
- s32 t2,t1,t0;
- struct { u8 *p; } base;
- struct { s32 value; } state;
  u32 pos,size;
- base.p=(u8 *)&lbl_80439428;
- state.value=M2C_FIELD(arg0,s32 *,0x38);
- if(state.value==0) goto zero;
- if(state.value==1) goto one;
- if(state.value==2) goto two;
- if(state.value==3) goto three;
- if(state.value==4) goto four;
- if(state.value==5) goto five;
- if(state.value==6) return 1;
+ s32 state=M2C_FIELD(arg0,s32 *,0x38);
+ if(state==0) goto zero;
+ if(state==1) goto one;
+ if(state==2) goto two;
+ if(state==3) goto three;
+ if(state==4) goto four;
+ if(state==5) goto five;
+ if(state==6) return 1;
  return fn_8037AA3C(arg0,1);
 zero:
  if(M2C_FIELD(arg0,s16 *,0x16)==0) {
- M2C_FIELD(arg0,s32 *,0x38)=state.value+1;
- src.p=(Cmd12 *)(base.p+0x108);
- t0=M2C_FIELD(base.p,s32*,0x108); t1=M2C_FIELD(src.p,s32*,4); t2=M2C_FIELD(src.p,s32*,8);
- M2C_FIELD(&a,s32*,4)=t1; M2C_FIELD(&a,s32*,8)=t2; M2C_FIELD(&a,s32*,0)=t0;
+ M2C_FIELD(arg0,s32 *,0x38)=state+1;
+ a=lbl_80439530;
  if(fn_8037A984(arg0,&a,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54))==0) return fn_8037AA3C(arg0,3);
  return 0;
  }
@@ -4992,9 +4984,7 @@ one:
  M2C_FIELD(arg0,s32 *,0x38)=1;
  if(M2C_FIELD(arg0,s32 *,0x28)<0) {
  M2C_FIELD(arg0,s32 *,0x38)=2;
- src.p=(Cmd12 *)(base.p+0x114);
- t0=M2C_FIELD(base.p,s32*,0x114); t1=M2C_FIELD(src.p,s32*,4); t2=M2C_FIELD(src.p,s32*,8);
- M2C_FIELD(&b,s32*,4)=t1; M2C_FIELD(&b,s32*,8)=t2; M2C_FIELD(&b,s32*,0)=t0;
+ b=lbl_8043953C;
  if(fn_8037A984(arg0,&b,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54))==0) return fn_8037AA3C(arg0,3);
  return 0;
  }
@@ -5027,16 +5017,12 @@ three:
  M2C_FIELD(arg0,s32 *,0x38)++;
 four:
  M2C_FIELD(arg0,s32 *,0x38)++;
- src.p=(Cmd12 *)(base.p+0x120);
- t0=M2C_FIELD(base.p,s32*,0x120); t1=M2C_FIELD(src.p,s32*,4); t2=M2C_FIELD(src.p,s32*,8);
- M2C_FIELD(&c,s32*,4)=t1; M2C_FIELD(&c,s32*,8)=t2; M2C_FIELD(&c,s32*,0)=t0;
+ c=lbl_80439548;
  if(fn_8037A984(arg0,&c,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54))==0) return fn_8037AA3C(arg0,3);
  return 0;
 five:
- M2C_FIELD(arg0,s32 *,0x38)=state.value+1;
- src.p=(Cmd12 *)(base.p+0x12C);
- t0=M2C_FIELD(base.p,s32*,0x12C); t1=M2C_FIELD(src.p,s32*,4); t2=M2C_FIELD(src.p,s32*,8);
- M2C_FIELD(&d,s32*,4)=t1; M2C_FIELD(&d,s32*,8)=t2; M2C_FIELD(&d,s32*,0)=t0;
+ M2C_FIELD(arg0,s32 *,0x38)=state+1;
+ d=lbl_80439554;
  if(fn_8037A984(arg0,&d,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x24),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54))==0) return fn_8037AA3C(arg0,3);
  return 0;
 }
