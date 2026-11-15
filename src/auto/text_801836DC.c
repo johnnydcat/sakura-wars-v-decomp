@@ -303,9 +303,6 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
     u32 index;
-    void *prev;
-    prev = M2C_FIELD(p, void **, 0x1BC);
-    M2C_FIELD(p, void **, 0x1C0) = prev;
     if (M2C_FIELD(p, void **, 0x21C) == NULL) {
         next = NULL;
     } else {
@@ -314,6 +311,7 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
         if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
         else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
     }
+    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
     M2C_FIELD(p, void **, 0x1BC) = next;
     return M2C_FIELD(p, void **, 0x1BC);
 }
