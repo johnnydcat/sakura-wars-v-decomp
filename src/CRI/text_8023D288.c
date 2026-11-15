@@ -4241,7 +4241,7 @@ u8 *fn_8023ED88(void) {
     W8023ED88 *p;
 
     p = (W8023ED88 *)lbl_804552B8;
-    t = *p;
+    t = *(volatile W8023ED88 *)p;
     *p = t;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
@@ -8238,7 +8238,7 @@ M2C_UNK fn_80244D08(void) {
  extern HookState lbl_80460E38;
  HookState *state = &lbl_80460E38;
  if (state->callbacks[0].fn) {
- state->callbacks[0].fn(lbl_80460E48[1]);
+ state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
  if (state->depth == 0) state->state = 1;
  return state->depth++;
  }
@@ -10529,6 +10529,7 @@ void fn_80249288(void) {
   }
   p[0x390/4]=1;
 }
+#pragma opt_strength_reduction reset
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
@@ -10571,19 +10572,24 @@ void fn_8024935C(void) {
     s32 *thread;
     s32 *p;
     u8 *stack;
+    u8 *end;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    CriCreateThread4935C(p + 0x1E, fn_80249158, stack, 0x1000, thread[1]);
+    end = stack + 0x1000;
+    CriCreateThread4935C(p + 0x1E, fn_80249158, end, 0x1000, thread[1]);
     stack = (u8 *)(p + 0x744);
-    CriCreateThread4935C(p + 0x67E, fn_80249188, stack, 0x2000, thread[3]);
+    end = stack + 0x2000;
+    CriCreateThread4935C(p + 0x67E, fn_80249188, end, 0x2000, thread[3]);
     stack = (u8 *)(p + 0x100A);
-    CriCreateThread4935C(p + 0xF44, fn_80249230, stack, 0x2000, thread[4]);
+    end = stack + 0x2000;
+    CriCreateThread4935C(p + 0xF44, fn_80249230, end, 0x2000, thread[4]);
     stack = (u8 *)(p + 0x180A);
-    CriCreateThread4935C(p + 0xE6, fn_80249288, stack, 0x2000, thread[6]);
+    end = stack + 0x2000;
+    CriCreateThread4935C(p + 0xE6, fn_80249288, end, 0x2000, thread[6]);
     lbl_8046A1C0[0] = OSGetCurrentThread();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
