@@ -7271,7 +7271,7 @@ extern f32 lbl_805759B0;
     u8 *temp_r28;
     u8 *temp_r5;
 
-    table=*pt;
+    table.v[0]=pt->v[0]; table.v[1]=pt->v[1]; table.v[2]=pt->v[2]; table.v[3]=pt->v[3];
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -12741,10 +12741,11 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_prologue reset
 #pragma opt_lifetimes reset
 #pragma opt_prologue on
+#pragma scheduling 7400
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
- f32 *tp=&time;
- f32 *arg0=(f32*)dst;
  f32 savedScale=scale;
+ f32 *arg0=(f32*)dst;
+ f32 *tp=&time;
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
@@ -12779,6 +12780,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  }
  }
 }
+#pragma scheduling reset
 #pragma opt_prologue off
 
 #pragma dont_inline on
@@ -15044,7 +15046,7 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
         for (i=0; i<width && remaining>0; i++,remaining--,dest+=16)
             fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)callback5);
         for (; i<count && remaining>0; i++,remaining--,dest+=16)
-            fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)&fn_803A2C60);
+            fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)fn_803A2C60);
     } while (remaining>0);
 }
 #pragma global_optimizer reset
