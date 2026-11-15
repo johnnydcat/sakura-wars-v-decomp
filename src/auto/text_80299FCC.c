@@ -1955,8 +1955,9 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
 #pragma opt_strength_reduction on
 #pragma push
 #pragma opt_propagation off
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma opt_dead_code on
+#pragma peephole off
 s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
 M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_80342420(s32);s32 fn_80342390(u32,u32,s32);
@@ -3286,6 +3287,7 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
+    s32 zero;
     s32 i;
 
     fn_80298900();
@@ -3308,8 +3310,9 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
+    zero = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, u32 *, 0x100 + i * 4) = 0u;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
     }
 }
 #pragma opt_common_subs reset
