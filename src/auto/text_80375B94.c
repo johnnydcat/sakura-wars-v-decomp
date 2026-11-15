@@ -3492,6 +3492,7 @@ M2C_UNK fn_803A1010(void *,void *);
     s32 var_r30;
     f32 *var_r21;
     s32 var_r20;
+    s32 var_n;
 
     var_f31 = lbl_805757B0;
     fn_803786D4(&ray[0], (s32)(arg0), (s32)(arg0 + 0x10));
@@ -3556,6 +3557,7 @@ M2C_UNK fn_803A1010(void *,void *);
 block_25:
         if ((s32)arg2 != 0) {
             f32 zero, invalid, maxT;
+            var_n = 8;
             zero = lbl_805757B0;
             var_r25 = &points[0];
             invalid = lbl_805757C0;
@@ -3632,7 +3634,7 @@ block_25:
                 if (var_r30 == 0) {
                     *arg2 = distances[7];
                 }
-                var_r21_3 = 7;
+                var_r21_3 = var_n - 1;
                 while (var_r21_3 >= 0) {
                     f32 d=distances[var_r21_3];
                     if(d>=zero && d<*arg2) *arg2=d;
@@ -3709,6 +3711,7 @@ block_25:
 block_73:
     return 0;
 }
+#pragma scheduling reset
 
 #pragma global_optimizer reset
 #pragma global_optimizer reset
@@ -6683,8 +6686,8 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *b = (f32 *)arg3;
     f32 len = b[0] - p[0];
     f32 pos = a[0] - p[0];
-    f32 c = lbl_805757DC;
-    f32 f = lbl_805757F0;
+    const f32 c = lbl_805757DC;
+    const f32 f = lbl_805757F0;
     f32 scale = lbl_805757D0 - p[0x11];
     f32 d, e, w;
 
@@ -6704,30 +6707,32 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
 #pragma push
 #pragma opt_lifetimes on
 void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
-  extern f32 lbl_805757D0;
-  extern f32 lbl_805757D8;
-  extern f32 lbl_805757DC;
-  extern f32 lbl_805757EC;
-  extern f32 lbl_805757F0;
-  f32 c, k, base0, base1, one, base2, w, scale, d, e, new_var;
- f32 d1,e1,d2,e2;
-  base0 = M2C_FIELD(arg3, f32 *, 8);
-  k = lbl_805757DC;
-  c = lbl_805757F0;
-  one = lbl_805757D0;
-  d = base0 - M2C_FIELD(arg1, f32 *, 8);
-  w = lbl_805757EC - ((M2C_FIELD(arg3, f32 *, 0) - (new_var = M2C_FIELD(arg2, f32 *, 0))) / (lbl_805757D8 * (M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0))));
-  scale = one - M2C_FIELD(arg3, f32 *, 0x44);
-  base1 = M2C_FIELD(arg3, f32 *, 0xC);
-  base2 = M2C_FIELD(arg3, f32 *, 0x10);
-  e = base0 - M2C_FIELD(arg2, f32 *, 8);
-  M2C_FIELD(arg3, f32 *, 0x18) = scale * ((d * k) + ((d * w) + (c * (e - (d * k)))));
-  d1 = base1 - M2C_FIELD(arg1, f32 *, 0xC);
-  e1 = base1 - M2C_FIELD(arg2, f32 *, 0xC);
-  M2C_FIELD(arg3, f32 *, 0x1C) = scale * ((d1 * k) + ((d1 * w) + (c * (e1 - (d1 * k)))));
-  d2 = base2 - M2C_FIELD(arg1, f32 *, 0x10);
-  e2 = base2 - M2C_FIELD(arg2, f32 *, 0x10);
-  M2C_FIELD(arg3, f32 *, 0x20) = scale * ((d2 * k) + ((d2 * w) + (c * (e2 - (d2 * k)))));
+    extern f32 lbl_805757D0;
+    extern f32 lbl_805757D8;
+    extern f32 lbl_805757DC;
+    extern f32 lbl_805757EC;
+    extern f32 lbl_805757F0;
+    f32 *o = (f32 *)arg3;
+    f32 *a = (f32 *)arg1;
+    f32 *b = (f32 *)arg2;
+    f32 len = o[0] - a[0];
+    f32 pos = o[0] - b[0];
+    f32 c = lbl_805757DC;
+    f32 f = lbl_805757F0;
+    f32 w;
+    f32 scale = lbl_805757D0 - o[0x11];
+    f32 d, e;
+
+    d = o[2] - a[2];
+    e = o[2] - b[2];
+    w = lbl_805757EC - pos / (lbl_805757D8 * len);
+    o[6] = scale * (d * c + (d * w + f * (e - d * c)));
+    d = o[3] - a[3];
+    e = o[3] - b[3];
+    o[7] = scale * (d * c + (d * w + f * (e - d * c)));
+    d = o[4] - a[4];
+    e = o[4] - b[4];
+    o[8] = scale * (d * c + (d * w + f * (e - d * c)));
 }
 #pragma pop
 
@@ -9505,18 +9510,20 @@ s32 fn_80383D94(s32 arg0) {
     u8 *dst;
     s32 i;
     u32 cap = hdr->unk4;
+    s32 two = 2;
+    s32 zero = 0;
 
     hdr->unk8 = count;
     if (((u32) (count * 0x30) >> 4) + 2 < cap) {
         hdr->unk30 = count;
-        hdr->unk38 = 2;
-        hdr->unk3C = 0;
+        hdr->unk38 = two;
+        hdr->unk3C = zero;
         if (count != 0) {
             dst = (u8 *) hdr->data;
             hdr->unk24 = lbl_8056B770[0].unk2C;
-            hdr->unk20 = 0;
+            hdr->unk20 = zero;
             hdr->unk2C = lbl_8056B770[0].unk28;
-            hdr->unk28 = 0;
+            hdr->unk28 = zero;
             for (i = 0; i < count; i++) {
                 fn_8039EBFC(dst, (s32) lbl_8056B770[i].data, 0x30);
                 dst += 0x30;
