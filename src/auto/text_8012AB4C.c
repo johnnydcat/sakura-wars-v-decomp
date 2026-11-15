@@ -15904,9 +15904,11 @@ extern "C" void fn_8013E914(void *arg0) {
     f32 scale;
     s32 pressed;
     s32 bit;
+    u8 *g;
 
-    n.value = M2C_FIELD(lbl_8056FFBC, s32 *, 0x3B4);
-    base = (void **)((u8 *)lbl_8056FFBC + 0x228);
+    g = (u8 *)lbl_8056FFBC;
+    n.value = M2C_FIELD(g, s32 *, 0x3B4);
+    base = (void **)(g + 0x228);
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
     case 0:
         obj = M2C_FIELD(arg0, void **, 0x2C);
@@ -18456,6 +18458,12 @@ inline void TileVecSetFlat(TileVec &d, const TileVec &s, f32 y) {
     d.z = s.z;
     d.w = s.w;
     d.y = y;
+}
+inline TileVec TileVecScaleV(TileVec a, f32 k) {
+    void fn_803A12B0(void *, void *, f32);
+    TileVec r;
+    fn_803A12B0(&r, (void *)&a, k);
+    return r;
 }
 inline f32 TileVecLenV(TileVec a) {
     f32 fn_803A1194(void *);
