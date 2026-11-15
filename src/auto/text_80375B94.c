@@ -9215,7 +9215,6 @@ s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
 }
 
 #pragma push
-#pragma scheduling 7400
 void *fn_803837CC(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern S32_80439B48 lbl_80439B48[];
@@ -9250,8 +9249,7 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.fields[10]=v10;
 *(volatile s32*)&s.fields[11]=v11;
 *(void*volatile*)&s.param=arg2;
-*(volatile s32*)&s.zero2=0;
-*(volatile s32*)&s.zero1=0;
+*(volatile s32*)&s.zero1=*(volatile s32*)&s.zero2=0;
 *(void*volatile*)&s.a=(void*)lbl_80439B48;
 *(void*volatile*)&s.b=lbl_8056B740;
 *(void*volatile*)&s.result=NULL;
