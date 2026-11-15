@@ -9464,7 +9464,6 @@ u8 *fn_8028BF1C(s32 arg0, s32 arg1) {
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma use_lmw_stmw on
-#pragma opt_lifetimes off
 #pragma cplusplus off
 void * fn_8028C014(s8 *name, s32 value);
 #pragma cplusplus reset
@@ -9472,8 +9471,8 @@ void *fn_8028C014(s8 *name, s32 value) {
 extern void *lbl_80570108;
 u32 strlen(s8 *);
 u8 *entry;
-s32 count;
 s32 index;
+s32 count;
 s32 channels;
 u8 *base;
 void *work;
@@ -9488,7 +9487,10 @@ u8 *p=(u8*)name;
 for(;n>0;n--,p++) {u8 c=*p; if((u8)(c-'a')<=25U) *p=c-32;}
 }
 if(fn_8028BF1C((s32)name,0)) return NULL;
-index=CriFindFreeSlot8028C014(base,count);
+{
+u8 *p=base;
+for(index=0;index<count;p+=0x34,index++) if(!M2C_FIELD(p,s8*,0x16)) break;
+}
 if(index>=count) return NULL;
 count=index*0x34;
 entry=base+count;
@@ -9497,7 +9499,12 @@ fn_80249920((s32)(entry+0x16),9,(s32)name,8);
 M2C_FIELD(entry,s32*,0)=value;
 M2C_FIELD(entry,s32*,0x20)=0;
 memset(entry+0x24,0,8);
-work=CriWork8028C014(index);
+{
+s32 n=M2C_FIELD(lbl_80570108,s32*,8);
+s32 c=M2C_FIELD(lbl_80570108,s32*,12);
+if(index<0 || index>n) work=NULL;
+else work=M2C_FIELD(lbl_80570108,u8**,0x28)+n*0x34+index*(c*0x30+0x18);
+}
 if(!work) {
 if(entry) memset(entry,0,0x34);
 if(entry==M2C_FIELD(lbl_80570108,u8**,0x2C)) M2C_FIELD(lbl_80570108,u8**,0x2C)=NULL;
@@ -11874,12 +11881,12 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  s32 hash=0;
  s32 n=strlen(arg0);
  s32 j,i,k;
+ s32 m;
  u32 v;
  u8 hi,lo,mid;
  for(i=0;i<n;i++) {
  hash=arg0[i]*(hash+arg0[i]);
- j=i+1;
- while(j<n) { hash+=arg0[j]; j++; }
+ for(j=i+1;j<n;j++) { s32 ch=arg0[j]; hash+=ch; }
  }
  hash=hash+(hash<<20);
  lo=(u32)hash>>8;mid=(u32)hash>>16;hi=(u32)hash>>24;
@@ -11891,11 +11898,11 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  arg1[5]=mid;
  arg1[6]=hash;
  arg1[7]=hi;
- for(k=0;k<8;k+=2) {
- fn_80291C34(arg1+k,2,&a,&b,&c);
+ for(m=0;m<8;m+=2) {
+ fn_80291C34(arg1+m,2,&a,&b,&c);
  v=a;
- arg1[k+1]=v;
- arg1[k]=(s32)v>>8;
+ arg1[m+1]=v;
+ arg1[m]=(s32)v>>8;
  }
  return 0;
 }
