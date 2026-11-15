@@ -4318,8 +4318,8 @@ s32 fn_800A9A44(void) {
 
 typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
-static inline s32 SumEntryValue(SumEntry *entry, s32 i) { return entry->items[i].value; }
 #pragma push
+#pragma opt_common_subs off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
