@@ -3371,8 +3371,8 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
     s32 point;
     s32 exp_adjust = 0;
     s32 exponent = 0;
-    s32 spaces = 0;
     s32 count = 1;
+    s32 spaces = 0;
     s32 hex_state = 0;
     s32 sign_seen = 0;
     s32 exp_negative = 0;
