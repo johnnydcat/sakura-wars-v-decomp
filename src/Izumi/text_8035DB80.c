@@ -4559,14 +4559,6 @@ void fn_80363674(M2C_UNK arg0, M2C_UNK arg1) {
     fn_8036367C(arg0, arg1, 0);
 }
 
-static inline void ResetDrawState8036367C(s32 obj) {
-    M2C_FIELD(obj, s32 *, 0x128) = 0;
-    M2C_FIELD(obj, s32 *, 0x12C) = 0;
-    M2C_FIELD(obj, s32 *, 0x130) = 0;
-    M2C_FIELD(obj, s32 *, 0x188) = 0;
-    M2C_FIELD(obj, s32 *, 0x18C) = 0x3FF;
-}
-
 s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
     extern const f32 lbl_80575668;
     extern const f32 lbl_8057566C;
@@ -5385,10 +5377,10 @@ e=M2C_FIELD(arg0,u32*,0xDD8);
 a=(u16)((a>>8)|(a<<8));
 b=(u16)((b>>8)|(b<<8));
 cl=(c>>24)|((c>>8)&0xFF00);
-dl=(d>>24)|((d>>8)&0xFF00);
-el=(e>>24)|((e>>8)&0xFF00);
 ch=(c<<24)|((c<<8)&0xFF0000);
+dl=(d>>24)|((d>>8)&0xFF00);
 dh=(d<<24)|((d<<8)&0xFF0000);
+el=(e>>24)|((e>>8)&0xFF00);
 eh=(e<<24)|((e<<8)&0xFF0000);
 max=a;
 if(b>a) max=b;
