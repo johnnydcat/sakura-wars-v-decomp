@@ -6549,9 +6549,9 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
+    u32 i;
     Key58 *src;
     Key58 *dst;
-    u32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x14));
@@ -6669,7 +6669,7 @@ M2C_FIELD(arg2,f32*,0x30)=var_f5*(c*dy+d*dx);
 #pragma pop
 
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757D0;
     extern f32 lbl_805757D8;
@@ -6683,9 +6683,9 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 pos = a[0] - p[0];
     f32 c = lbl_805757DC;
     f32 f = lbl_805757F0;
-    f32 scale = lbl_805757D0 - p[0x11];
-    f32 d, e, w;
+    f32 scale, d, e, w;
 
+    scale = lbl_805757D0 - p[0x11];
     d = b[2] - p[2];
     e = a[2] - p[2];
     w = lbl_805757EC - pos / (lbl_805757D8 * len);
