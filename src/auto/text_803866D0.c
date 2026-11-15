@@ -352,38 +352,6 @@ M2C_FIELD(arg0,s32*,0x90)=a84;
 M2C_FIELD(arg0,f32*,0xec)=v9c;
 M2C_FIELD(arg0,s32*,0x20)=1;M2C_FIELD(arg0,f32*,0x80)=lbl_80575984;M2C_FIELD(arg0,s32*,0xF4)=0;
 }
-static inline void InitParticleRest914D0(void *arg0,s32 a14,f32 v18,f32 v1c,f32 v20,f32 v24,f32 v28,s32 a2c,f32 v30,f32 v34,f32 v38,f32 v3c,f32 v40,f32 v44,f32 v48,f32 v4c,f32 v50,f32 v54,f32 v58,f32 v5c,f32 v60,f32 v64,f32 v68,f32 v6c,f32 v70,s32 a74,s32 a80,s32 a84,f32 v9c) {
-extern const f32 lbl_80575984;
-M2C_FIELD(arg0,s32*,0x24)=a14;
-M2C_FIELD(arg0,f32*,0x28)=v18;
-M2C_FIELD(arg0,f32*,0x2c)=v1c;
-M2C_FIELD(arg0,f32*,0x30)=v20;
-M2C_FIELD(arg0,f32*,0x34)=v24;
-M2C_FIELD(arg0,f32*,0x38)=v28;
-M2C_FIELD(arg0,s32*,0x3c)=a2c;
-M2C_FIELD(arg0,f32*,0x40)=v30;
-M2C_FIELD(arg0,f32*,0x44)=v34;
-M2C_FIELD(arg0,f32*,0x48)=v38;
-M2C_FIELD(arg0,f32*,0x4c)=v3c;
-M2C_FIELD(arg0,f32*,0x50)=v40;
-M2C_FIELD(arg0,f32*,0x54)=v44;
-M2C_FIELD(arg0,f32*,0x58)=v48;
-M2C_FIELD(arg0,f32*,0x5c)=v4c;
-M2C_FIELD(arg0,f32*,0x60)=v50;
-M2C_FIELD(arg0,f32*,0x64)=v54;
-M2C_FIELD(arg0,f32*,0x68)=v58;
-M2C_FIELD(arg0,f32*,0x6c)=v5c;
-M2C_FIELD(arg0,f32*,0x70)=v60;
-M2C_FIELD(arg0,f32*,0x74)=v64;
-M2C_FIELD(arg0,f32*,0x78)=v68;
-M2C_FIELD(arg0,f32*,0x7c)=v6c;
-M2C_FIELD(arg0,f32*,0x84)=v70;
-M2C_FIELD(arg0,s32*,0x88)=a74;
-M2C_FIELD(arg0,s32*,0x8c)=a80;
-M2C_FIELD(arg0,s32*,0x90)=a84;
-M2C_FIELD(arg0,f32*,0xec)=v9c;
-M2C_FIELD(arg0,s32*,0x20)=1;M2C_FIELD(arg0,f32*,0x80)=lbl_80575984;M2C_FIELD(arg0,s32*,0xF4)=0;
-}
 #pragma pop
 
 
