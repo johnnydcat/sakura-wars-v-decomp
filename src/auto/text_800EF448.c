@@ -1756,22 +1756,24 @@ extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
     void *other;
     void *p;
     void *obj;
-    s32 kind;
 
     obj = M2C_FIELD(arg0, void **, 0x4C);
-    kind = M2C_FIELD(obj, s32 *, 0x94);
-    if (kind == 0x66) {
+    if (M2C_FIELD(obj, s32 *, 0x94) == 0x66) {
         if (arg1 != 0x2E) {
             return;
         }
     }
-    if (kind == 0x6E) {
+    if (M2C_FIELD(obj, s32 *, 0x94) == 0x6E) {
         if (arg1 != 0x30) {
             return;
         }
     }
-    p = (void *) lbl_8056FF88;
-    other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
+    {
+        void *ff88 = (void *) lbl_8056FF88;
+        void *ffbc = (void *) lbl_8056FFBC;
+        p = ff88;
+        other = M2C_FIELD(ffbc, void **, 0xBB4);
+    }
     if (p != NULL) {
         p = M2C_FIELD(p, void **, 0x88);
     } else {
@@ -5486,12 +5488,13 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *mat;
-    void *dst;
     f32 temp_f1;
     s32 index;
 
     if (arg1 == 0x10) {
+        void *dst;
+        void *mat;
+
         index = fn_800F6F0C(arg0) + 1;
         if (index > 4) {
             index = 4;
@@ -15944,8 +15947,9 @@ extern const f32 lbl_805726D0, lbl_805726DC;
 /* The actor's placement tail: keep the previous rotation, zero the offset and
    mark the transform dirty. */
 static inline void ResetPlacement80108E04(void *p) {
-    u32 a = M2C_FIELD(p, u32 *, 0xA4) | 0x2000000;
-    u32 b = M2C_FIELD(p, u32 *, 0xB0) | 0x40;
+    u32 a, b;
+    a = M2C_FIELD(p, u32 *, 0xA4) | 0x2000000;
+    b = M2C_FIELD(p, u32 *, 0xB0) | 0x40;
     M2C_FIELD(p, s32 *, 0xEC) = 0;
     M2C_FIELD(p, s32 *, 0xF0) = 0xC000;
     M2C_FIELD(p, s32 *, 0xF4) = 0;
@@ -15954,9 +15958,10 @@ static inline void ResetPlacement80108E04(void *p) {
 }
 /* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 static inline void NudgeActorPos80108E04(void *p) {
-    f32 x = M2C_FIELD(p, f32 *, 0xBC) + lbl_80572710;
-    f32 z = M2C_FIELD(p, f32 *, 0xC4) + lbl_805726D0;
-    f32 y = M2C_FIELD(p, f32 *, 0xC0) + lbl_805726D0;
+    f32 x, y, z;
+    x = M2C_FIELD(p, f32 *, 0xBC) + lbl_80572710;
+    z = M2C_FIELD(p, f32 *, 0xC4) + lbl_805726D0;
+    y = M2C_FIELD(p, f32 *, 0xC0) + lbl_805726D0;
     M2C_FIELD(p, f32 *, 0xBC) = x;
     M2C_FIELD(p, f32 *, 0xC0) = y;
     M2C_FIELD(p, f32 *, 0xC4) = z;
@@ -16012,8 +16017,6 @@ s32 fn_80142D94(void*,Vec4*,void*,s32,s32,s32,s32,s32,s32,s32,f32);
 f32 x,z,y;
 u32 flagsA,flagsB;
 f32 step;
-extern const f32 lbl_80572710;
-extern const f32 lbl_805726D0, lbl_805726DC;
 
     object.p = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x4E21, 0);
     r24 = M2C_FIELD(lbl_8056FFBC, s32 *, 0x3B4);
@@ -16336,13 +16339,7 @@ M2C_FIELD(p,f32*,0xBC)=work.position.x;
 M2C_FIELD(p,f32*,0xC0)=work.position.y;
 M2C_FIELD(p,f32*,0xC4)=work.position.z;
 M2C_FIELD(p,f32*,0xC8)=work.position.w;
-flagsA=M2C_FIELD(p,u32*,0xA4)|0x2000000;
-flagsB=M2C_FIELD(p,u32*,0xB0)|0x40;
-M2C_FIELD(p,s32*,0xEC)=0;
-M2C_FIELD(p,s32*,0xF0)=0xC000;
-M2C_FIELD(p,s32*,0xF4)=0;
-M2C_FIELD(p,u32*,0xA4)=flagsA;
-M2C_FIELD(p,u32*,0xB0)=flagsB;
+ResetPlacement80108E04(p);
 }
 p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,3,0);
 if(p && M2C_FIELD(arg0,s32*,0xF4)){
@@ -16355,13 +16352,7 @@ M2C_FIELD(p,f32*,0xBC)=work.position.x;
 M2C_FIELD(p,f32*,0xC0)=work.position.y;
 M2C_FIELD(p,f32*,0xC4)=work.position.z;
 M2C_FIELD(p,f32*,0xC8)=work.position.w;
-flagsA=M2C_FIELD(p,u32*,0xA4)|0x2000000;
-flagsB=M2C_FIELD(p,u32*,0xB0)|0x40;
-M2C_FIELD(p,s32*,0xEC)=0;
-M2C_FIELD(p,s32*,0xF0)=0xC000;
-M2C_FIELD(p,s32*,0xF4)=0;
-M2C_FIELD(p,u32*,0xA4)=flagsA;
-M2C_FIELD(p,u32*,0xB0)=flagsB;
+ResetPlacement80108E04(p);
 }
 p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,6,0);
 if(p && M2C_FIELD(arg0,s32*,0xF8)){
@@ -16374,13 +16365,7 @@ M2C_FIELD(p,f32*,0xBC)=work.position.x;
 M2C_FIELD(p,f32*,0xC0)=work.position.y;
 M2C_FIELD(p,f32*,0xC4)=work.position.z;
 M2C_FIELD(p,f32*,0xC8)=work.position.w;
-flagsA=M2C_FIELD(p,u32*,0xA4)|0x2000000;
-flagsB=M2C_FIELD(p,u32*,0xB0)|0x40;
-M2C_FIELD(p,s32*,0xEC)=0;
-M2C_FIELD(p,s32*,0xF0)=0xC000;
-M2C_FIELD(p,s32*,0xF4)=0;
-M2C_FIELD(p,u32*,0xA4)=flagsA;
-M2C_FIELD(p,u32*,0xB0)=flagsB;
+ResetPlacement80108E04(p);
 }
 M2C_FIELD(arg0,s32*,0x3C)=0;
 M2C_FIELD(arg0,s32*,0x34)=8;
@@ -16416,41 +16401,17 @@ break;
 if(M2C_FIELD(arg0,s32*,0xF0) && M2C_FIELD(arg0,s32*,0x3C)>10) {
 p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,1,0);
 if(p) {
-x=M2C_FIELD(p,f32*,0xBC)+lbl_80572710;
-z=M2C_FIELD(p,f32*,0xC4)+lbl_805726D0;
-y=M2C_FIELD(p,f32*,0xC0)+lbl_805726D0;
-M2C_FIELD(p,f32*,0xBC)=x;
-M2C_FIELD(p,f32*,0xC0)=y;
-M2C_FIELD(p,f32*,0xC4)=z;
-M2C_FIELD(p,f32*,0xC8)=lbl_805726DC;
-M2C_FIELD(p,u32*,0xA4)|=0x2000000;
-M2C_FIELD(p,u32*,0xB0)|=0x40;
+NudgeActorPos80108E04(p);
 }}
 if(M2C_FIELD(arg0,s32*,0xF4) && (u32)(M2C_FIELD(arg0,s32*,0x3C)-6)<=18) {
 p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,3,0);
 if(p) {
-x=M2C_FIELD(p,f32*,0xBC)+lbl_80572710;
-z=M2C_FIELD(p,f32*,0xC4)+lbl_805726D0;
-y=M2C_FIELD(p,f32*,0xC0)+lbl_805726D0;
-M2C_FIELD(p,f32*,0xBC)=x;
-M2C_FIELD(p,f32*,0xC0)=y;
-M2C_FIELD(p,f32*,0xC4)=z;
-M2C_FIELD(p,f32*,0xC8)=lbl_805726DC;
-M2C_FIELD(p,u32*,0xA4)|=0x2000000;
-M2C_FIELD(p,u32*,0xB0)|=0x40;
+NudgeActorPos80108E04(p);
 }}
 if(M2C_FIELD(arg0,s32*,0xF8) && M2C_FIELD(arg0,s32*,0x3C)<20) {
 p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,6,0);
 if(p) {
-x=M2C_FIELD(p,f32*,0xBC)+lbl_80572710;
-z=M2C_FIELD(p,f32*,0xC4)+lbl_805726D0;
-y=M2C_FIELD(p,f32*,0xC0)+lbl_805726D0;
-M2C_FIELD(p,f32*,0xBC)=x;
-M2C_FIELD(p,f32*,0xC0)=y;
-M2C_FIELD(p,f32*,0xC4)=z;
-M2C_FIELD(p,f32*,0xC8)=lbl_805726DC;
-M2C_FIELD(p,u32*,0xA4)|=0x2000000;
-M2C_FIELD(p,u32*,0xB0)|=0x40;
+NudgeActorPos80108E04(p);
 }}
 if(M2C_FIELD(arg0,s32*,0x3C)>30){
 if(M2C_FIELD(arg0,s32*,0xF0)){
