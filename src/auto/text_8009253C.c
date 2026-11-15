@@ -186,8 +186,6 @@ void fn_800927F4(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_loop_invariants off
-#pragma opt_propagation on
 void fn_80092828(void *arg0) {
     extern u8 lbl_8043B210[];
     extern const f32 lbl_80571A50, lbl_80571A54, lbl_80571A58, lbl_80571A5C, lbl_80571A60, lbl_80571A64;
@@ -197,17 +195,17 @@ void fn_80092828(void *arg0) {
     f32 fn_80293440(f32);
     f32 fn_8039DFF4(s32);
     f32 fn_8039DFA8(s32);
-    struct {u8 *p;} globals;
-    struct {const s8 (*p)[5];} idxmap;
-    struct {const f32 *p;} dirs;
     struct {const f32 *p;} angles;
+    struct {const f32 *p;} dirs;
+    struct {const s8 (*p)[5];} idxmap;
+    struct {u8 *p;} globals;
     u8 *base;
     Sub8009 *p;
     s32 i, idx1, idx2, angle;
     f32 scale, f27, f26, f0, f1, f2;
 
     base = (u8 *)lbl_803B8678;
-globals.p=lbl_8043B210;
+    globals.p = lbl_8043B210;
     idxmap.p = (const s8 (*)[5])(base + 0x50);
     dirs.p = (const f32 *)(base + 0x40);
     angles.p = (const f32 *)(base + 0x28);
@@ -889,8 +887,8 @@ for(;;){
 stateFlags=M2C_FIELD(arg0,u32*,4);
 node=M2C_FIELD(arg0,u8**,0x60);
 M2C_FIELD(arg0,s32*,0x5c)=0;
-M2C_FIELD(arg0,u32*,4)=stateFlags&0xdfffffff;
 M2C_FIELD(arg0,u32*,4)&=0x7fffffff;
+M2C_FIELD(arg0,u32*,4)=stateFlags&0xdfffffff;
 if(!node)return;
 if(M2C_FIELD(node,u32*,0)!=2)break;
 fn_80095484(arg0,node);
@@ -907,8 +905,8 @@ for(;;){
 stateFlags=M2C_FIELD(arg0,u32*,4);
 node=M2C_FIELD(arg0,u8**,0x60);
 M2C_FIELD(arg0,s32*,0x5c)=1;
-M2C_FIELD(arg0,u32*,4)=stateFlags|0x20000000;
 M2C_FIELD(arg0,u32*,4)&=0x7fffffff;
+M2C_FIELD(arg0,u32*,4)=stateFlags|0x20000000;
 if(!node)return;
 if(M2C_FIELD(node,u32*,0)!=1)break;
 fn_80095484(arg0,node);
