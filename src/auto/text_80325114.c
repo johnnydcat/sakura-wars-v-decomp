@@ -1143,7 +1143,6 @@ case 0x626E6431: { void *a1=arg1; u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a
 }
 return 0;
 }
-#pragma global_optimizer reset
 
 #pragma cplusplus reset
 #pragma global_optimizer reset
