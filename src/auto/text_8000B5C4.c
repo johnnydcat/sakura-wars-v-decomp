@@ -8292,6 +8292,7 @@ extern "C" s32 fn_80016F70(void *arg0) {
     s32 fn_8001067C(void);
     extern s32 lbl_8043B210[24];
     extern void *lbl_8043B948[4];
+    void *e0;
     void **p;
 
     fn_80017C04();
@@ -8300,8 +8301,9 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
+    e0 = lbl_8043B948[0];
     p = lbl_8043B948;
-    M2C_FIELD(p[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(e0, f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(p[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(p[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(p[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
@@ -18436,7 +18438,7 @@ pos[0]=pos[0]+lbl_805710DC+fwd[0];
 pos[2]=pos[2]+lbl_805710DC+fwd[2];
 pos[1]=pos[1]+a+fwd[1];
 }else{
-SetVec4_80031B38(pos,ReadSwapF32((f32*)(data+0xC)),ReadSwapF32((f32*)(data+0x10)),ReadSwapF32((f32*)(data+0x14)),lbl_805710E0);
+SetVec4_80046DF0(pos,ReadSwapF32((f32*)(data+0xC)),ReadSwapF32((f32*)(data+0x10)),ReadSwapF32((f32*)(data+0x14)),lbl_805710E0);
 }
 sw=M2C_FIELD(arg0,u8**,0x2C);
 mode=abda_swap32s(M2C_FIELD(sw,u32*,0x8));
@@ -28231,16 +28233,16 @@ void fn_80047944(void *arg0) {
     f32 fn_80022DB8(void *, u32);
     extern const f32 lbl_805713D0;
     extern const f32 lbl_805713D4;
+    u32 raw;
     f32 scale;
     f32 t;
     f32 k;
-    u32 raw;
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     t *= t;
     k = lbl_805713D4;
     scale = k * t;
-    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 0) + lbl_805713D0, scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 1) + lbl_805713D0, scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 2) + lbl_805713D0, lbl_805713D0);
+    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 0) + lbl_805713D0, scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 1) + lbl_805713D0, scale * SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C) + 2) + lbl_805713D0, lbl_805713D0);
 }
 #pragma pop
 void fn_80047A04(void *arg0) {
@@ -40075,7 +40077,6 @@ static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
     dst->z = q.z;
     dst->w = q.w;
 }
-#pragma scheduling off
 void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
     struct Quat sp18;
