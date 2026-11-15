@@ -36,4 +36,3 @@ void fn_8007F3BC(void) {
     sTable8007F3BC[2].v = sSrcC8007F3BC;
     sTable8007F3BC[3].v = lbl_803C9750;
 }
-#pragma pop
