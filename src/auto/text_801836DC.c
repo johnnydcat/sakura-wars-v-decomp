@@ -37606,6 +37606,7 @@ void fn_801D0F50(void *arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma cplusplus off
+#pragma dont_inline off
 #pragma always_inline on
 void *fn_800CC838(void *, void *, s32);
 static inline void *MakeNode_801D0FF0(void *mem, void *owner) {
