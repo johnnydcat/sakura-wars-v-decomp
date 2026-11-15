@@ -5385,6 +5385,7 @@ void fn_801255A0(void *arg0) {
 #pragma global_optimizer off
 #pragma dont_inline off
 #pragma cplusplus on
+#pragma opt_propagation off
 extern "C" void fn_801255DC(void *arg0) {
  s32 fn_801253E4(void*); s32 fn_801887C4(void*);
  M2C_UNK fn_80197B48(); M2C_UNK fn_801B41DC(s32,s32); M2C_UNK fn_801B4214(s32,s32);
