@@ -42367,9 +42367,10 @@ void fn_80066F48(void *arg0) {
 
 extern s32 lbl_805709A0;
 static inline s32 DefaultContext_80066FA4(s32 ctx) {
-    if (ctx == 0) {
-        ctx = lbl_805709A0;
+    if (ctx != 0) {
+        return ctx;
     }
+    ctx = lbl_805709A0;
     return ctx;
 }
 #pragma cplusplus on
@@ -42393,8 +42394,7 @@ fn_800636FC(self,arg1,arg3,arg4);
 M2C_FIELD(self,void**,0x10)=lbl_803E74C0;
 fn_80069C8C((u8*)self+0x148);
 M2C_FIELD(self,u32*,0)=0x474C4447;
-if(arg2){ } else { arg2=lbl_805709A0; }
-M2C_FIELD(self,s32*,0x140)=arg2;
+M2C_FIELD(self,s32*,0x140)=DefaultContext_80066FA4(arg2);
 fn_8037EEDC((u8*)self+0xF4,0,0x4C);
 zero.value=0;
 M2C_FIELD(self,s32*,0x144)=zero.value;
