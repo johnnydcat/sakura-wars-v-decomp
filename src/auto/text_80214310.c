@@ -525,6 +525,7 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     *(volatile u32 *)0xCD006828 = val & 0x405;
     return err == 0;
 }
+#pragma opt_lifetimes reset
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
