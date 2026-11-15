@@ -3694,9 +3694,11 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-s32 mode=0;
+s32 mode;
 u32 type;
-lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
+mode=0;
+type=M2C_FIELD(arg0,u32*,0)>>28;
+lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -10858,12 +10860,6 @@ void fn_8039B950(void) {
     }
     fn_8039B2D0(0x10);
 }
-
-static const TexSetupTable lbl_803DB500_table = {{{0, 0, 1}, {2, 2, 3}, {4, 4, 5}, {6, 6, 7}}};
-static const TexSetupTriple lbl_803DB530 = {{0xA, 0x13, 0x3C}};
-static const TexSetupTriple lbl_803DB53C = {{1, 1, 0x2D}};
-static const TexSetupTriple lbl_803DB548 = {{0, 0, 0x30}};
-static const TexSetupTable lbl_803DB558 = {{{1, 4, 0x1E}, {1, 5, 0x21}, {1, 6, 0x3C}, {1, 7, 0x3C}}};
 
 void fn_8039BA48(void) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
