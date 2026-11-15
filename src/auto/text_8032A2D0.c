@@ -647,6 +647,7 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma pop
 
 #pragma cplusplus off
 void fn_8032A530(u8 *arg0, u8 *arg1) {
