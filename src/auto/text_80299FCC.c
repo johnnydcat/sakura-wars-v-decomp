@@ -2065,11 +2065,6 @@ s32 fn_8029C920(void *arg0) {
 }
 #pragma pop
 
-static inline void DestroyGroupsAbove(GroupList *list, GroupLink *head, s32 keep) {
-    while (keep < list->count) {
-        DestroyGroup(list, head->next);
-    }
-}
 #pragma push
 #pragma opt_propagation off
 #pragma global_optimizer on
