@@ -652,7 +652,7 @@ extern u8 lbl_805703D4;
 extern s32 lbl_804AB240[];
 typedef struct VideoRegisterBank { u16 regs[60]; u16 shadow[60]; u8 state[0x34]; } VideoRegisterBank;
 
-extern u64 lbl_80570278;
+extern volatile u32 lbl_80570278;
 
 static inline s32 VISetControlBA30(const void *timing) {
 s32 stereo;
