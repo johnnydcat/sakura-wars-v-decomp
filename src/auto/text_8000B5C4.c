@@ -42420,6 +42420,7 @@ static inline s32 DefaultContext_80066FA4(s32 ctx) {
     ctx = lbl_805709A0;
     return ctx;
 }
+#pragma opt_lifetimes off
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_propagation off
