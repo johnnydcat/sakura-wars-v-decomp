@@ -7,9 +7,6 @@ static inline f32 FrameStep801D5818(void) {
     return (f32)(u32)lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
 }
 #pragma pop
-static inline f32 Lerp801D5818(f32 lo, f32 hi, f32 t) {
-    return lo + (hi - lo) * t;
-}
 typedef struct Vtx801D6B94 { f32 x, y, z; u32 color; } Vtx801D6B94;
 s32 strlen(const char *);
 s32 fn_803ACD98(void **, const char *, s32, s32);
