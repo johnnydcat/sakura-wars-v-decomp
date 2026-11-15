@@ -4887,6 +4887,7 @@ void fn_802CAEA0(u8 chan,u8 *data,void *arg2) {
  }
 }
 #pragma global_optimizer reset
+#pragma global_optimizer off
 
 void fn_802CB250(s32 arg0,u8 *arg1,void *arg2) {
  void fn_802CA070(s32,void**,u8,void*,s32);
