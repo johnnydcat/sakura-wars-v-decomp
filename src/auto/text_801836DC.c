@@ -2437,9 +2437,9 @@ s32 fn_80185888(void *arg0, s32 arg1) {
     u32 k;
     s32 j;
     u32 count;
-    s32 found;
-    u32 n;
     void *c4;
+    u32 n;
+    s32 found;
     void *entry;
     void *e;
     void *stage;
@@ -10441,11 +10441,8 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 
 #pragma opt_propagation reset
 #pragma opt_propagation on
-#pragma push
-#pragma opt_lifetimes off
 void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
     s32 fn_8019F284(void *, s32);
-#pragma pop
     s32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, void *, s32, s32);
     void fn_801B3040(void *, s32, s32);
