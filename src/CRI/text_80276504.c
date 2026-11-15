@@ -6484,6 +6484,12 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
 }
 
 #pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 TableEntryD776D0(const s32 *t, s32 i) { return t[i]; }
+#pragma pop
+
+#pragma push
 #pragma opt_propagation on
 #pragma cplusplus off
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out);
@@ -6494,7 +6500,7 @@ extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
 s32 rate=lbl_803D1EE0[index];
-s32 fps=((struct{ s32 pre[15]; s32 fpsTab[512]; }*)lbl_803D1C28)->fpsTab[index];
+s32 fps=*(const s32*)((const u8*)lbl_803D1C28 + 0x3c + index*4);
 s32 ticks;
 s32 remain,hours,minutes,seconds,frame;
 s32 frames;
@@ -9417,7 +9423,7 @@ state=M2C_FIELD((void *)arg0,s32 *,0x54);
 if(state==1) fn_802709C0((s32)arg0,M2C_FIELD((void *)arg0,s32 *,0x1FEC),0);
 else {
 v=CriStopState_8027C940((void *)arg0);
-if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;M2C_FIELD((void *)arg0,s32 *,0x54)=0;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=0;}
+if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD(lbl_80477270,volatile s32 *,0x1F0)=1;M2C_FIELD((void *)arg0,s32 *,0x54)=0;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,volatile s32 *,0x1F0)=0;}
 }
 fn_80271E0C((u8 *)arg0+0x88);
 fn_8026FE60((void *)arg0);
