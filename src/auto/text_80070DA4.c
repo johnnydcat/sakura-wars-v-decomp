@@ -42,9 +42,9 @@ static inline void *AppendCell74134(void *cell, void *v, const char *s, s32 len)
     return (void *)fn_803ACF1C(cell, v, s, len);
 }
 static inline void *CellAt74134(void *p, s32 col, s32 row) {
+    void *result;
     u8 *data=M2C_FIELD(p,u8**,0x368);
     s32 width;
-    void *result;
     if(!data || col>(width=M2C_FIELD(p,s32*,0x36C)+2) || row>M2C_FIELD(p,s32*,0x370))result=0;
     else result=data+(col+row*width)*12;
     return result;
