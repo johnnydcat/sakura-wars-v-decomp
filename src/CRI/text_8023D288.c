@@ -10551,7 +10551,6 @@ s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
 static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
     OSCreateThread(th, fn, 0, stack, size, prio, 1);
 }
-#pragma peephole off
 #pragma global_optimizer off
 #pragma cplusplus off
 void fn_8024935C(void);
@@ -10576,24 +10575,19 @@ void fn_8024935C(void) {
     s32 *thread;
     s32 *p;
     u8 *stack;
-    u8 *end;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    end = stack + 0x1000;
-    CriCreateThread4935C(p + 0x1E, fn_80249158, end, 0x1000, thread[1]);
+    CriCreateThread4935C(p + 0x1E, fn_80249158, stack, 0x1000, thread[1]);
     stack = (u8 *)(p + 0x744);
-    end = stack + 0x2000;
-    CriCreateThread4935C(p + 0x67E, fn_80249188, end, 0x2000, thread[3]);
+    CriCreateThread4935C(p + 0x67E, fn_80249188, stack, 0x2000, thread[3]);
     stack = (u8 *)(p + 0x100A);
-    end = stack + 0x2000;
-    CriCreateThread4935C(p + 0xF44, fn_80249230, end, 0x2000, thread[4]);
+    CriCreateThread4935C(p + 0xF44, fn_80249230, stack, 0x2000, thread[4]);
     stack = (u8 *)(p + 0x180A);
-    end = stack + 0x2000;
-    CriCreateThread4935C(p + 0xE6, fn_80249288, end, 0x2000, thread[6]);
+    CriCreateThread4935C(p + 0xE6, fn_80249288, stack, 0x2000, thread[6]);
     lbl_8046A1C0[0] = OSGetCurrentThread();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
@@ -10607,7 +10601,6 @@ void fn_8024935C(void) {
         OSRestoreInterrupts(enabled);
     }
 }
-#pragma peephole on
 #pragma global_optimizer reset
 
 static inline volatile s32 *CriSettings802494A4(void) {
