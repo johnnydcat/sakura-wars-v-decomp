@@ -4140,6 +4140,7 @@ s32 fn_803629D8(void *arg0) {
     return 1;
 }
 
+#pragma global_optimizer off
 #pragma cplusplus off
 #pragma use_lmw_stmw on
 s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
