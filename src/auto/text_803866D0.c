@@ -11415,7 +11415,6 @@ void fn_8039C9B0(void)
   o[0x44 / 4] = (-y) * sb;
   o[0x48 / 4] = (-k) * sb;
 }
-#pragma opt_lifetimes reset
 
 void fn_8039CC5C(s32 arg0) {
     extern s32 lbl_8056E500[];
