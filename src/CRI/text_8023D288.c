@@ -8547,6 +8547,7 @@ M2C_UNK fn_80245738(M2C_UNK arg0) {
 }
 
 #pragma opt_propagation off
+#pragma opt_strength_reduction off
 #pragma cplusplus off
 void fn_80245764(void (*arg0)(s32, void *), s32 arg1);
 #pragma cplusplus reset
@@ -8797,9 +8798,9 @@ void fn_80245DA8(void);
 #pragma cplusplus reset
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- register HookState *state;
+ HookState *state;
  struct { s32 *p; } counts;
- state=&lbl_80460E38;
+ state=(HookState *)((u8 *)&lbl_80460E38+0);
  state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
