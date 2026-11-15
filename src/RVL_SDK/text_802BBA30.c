@@ -714,33 +714,21 @@ s32 stereo;
  return stereo;
 }
 
+#define VI_CLAMP802B(x,l,h) (((x)>(h))?(h):(((x)<(l))?(l):(x)))
+#define VI_MAX802B(a,b) (((a)>(b))?(a):(b))
+#define VI_MIN802B(a,b) (((a)<(b))?(a):(b))
 static inline void VIAdjustConfigureBA30(u16 xOrigin,u16 width,u16 active) {
 extern s16 lbl_8057026C,lbl_8057026E;
-s32 limit,bottom,divisor,parity,y,maxX,x,adjustedY,fieldMode,top;
-u16 py,ph; s16 yo;
- x=(s16)xOrigin+lbl_8057026C;
- maxX=720-width;
- maxX=x>maxX?maxX:(x<0?0:x);
- M2C_FIELD(lbl_804A66D8,u16*,8)=maxX;
- py=M2C_FIELD(lbl_804A66D8,u16*,2);yo=lbl_8057026E;
- parity=py&1;
- y=(s16)py+yo;
- fieldMode=M2C_FIELD(lbl_804A66D8,s32*,0x20);
- divisor=((u32)__cntlzw(fieldMode)>>5)+1;
- adjustedY=y>parity?y:parity;
- py=M2C_FIELD(lbl_804A66D8,u16*,2);ph=M2C_FIELD(lbl_804A66D8,u16*,6);
- limit=(s16)active*2-parity;
- bottom=(s16)py+(s16)ph;
- bottom+=yo;
- bottom-=limit;
- top=(s16)py+yo;
- top-=parity;
-
- M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
- M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(bottom);
- M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top)/divisor;
- M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(bottom)/divisor;
-
+s32 coeff,frac,tmp;
+ tmp=(s16)xOrigin+lbl_8057026C;
+ M2C_FIELD(lbl_804A66D8,u16*,8)=(u16)VI_CLAMP802B(tmp,0,720-width);
+ coeff=(M2C_FIELD(lbl_804A66D8,s32*,0x20)==0)?2:1;
+ frac=M2C_FIELD(lbl_804A66D8,u16*,2)&1;
+ tmp=(s16)M2C_FIELD(lbl_804A66D8,u16*,2)+lbl_8057026E;
+ M2C_FIELD(lbl_804A66D8,u16*,10)=(u16)VI_MAX802B(tmp,frac);
+ M2C_FIELD(lbl_804A66D8,u16*,12)=(u16)(M2C_FIELD(lbl_804A66D8,u16*,6)+VI_MIN802B((s16)M2C_FIELD(lbl_804A66D8,u16*,2)+lbl_8057026E-frac,0)-VI_MAX802B((s16)M2C_FIELD(lbl_804A66D8,u16*,2)+(s16)M2C_FIELD(lbl_804A66D8,u16*,6)+lbl_8057026E-((s16)active*2-frac),0));
+ M2C_FIELD(lbl_804A66D8,u16*,14)=(u16)(M2C_FIELD(lbl_804A66D8,u16*,0x18)-VI_MIN802B((s16)M2C_FIELD(lbl_804A66D8,u16*,2)+lbl_8057026E-frac,0)/coeff);
+ M2C_FIELD(lbl_804A66D8,u16*,16)=(u16)(M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VI_MIN802B((s16)M2C_FIELD(lbl_804A66D8,u16*,2)+lbl_8057026E-frac,0)/coeff-VI_MAX802B((s16)M2C_FIELD(lbl_804A66D8,u16*,2)+(s16)M2C_FIELD(lbl_804A66D8,u16*,6)+lbl_8057026E-((s16)active*2-frac),0)/coeff);
 }
 
 static inline void VIAdjustPositionBC100(u16 active) {
