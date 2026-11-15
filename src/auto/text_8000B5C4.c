@@ -28313,7 +28313,6 @@ void fn_80047944(void *arg0) {
     scale = k * t;
     SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 0) + lbl_805713D0, scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 1) + lbl_805713D0, scale * SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C) + 2) + lbl_805713D0, lbl_805713D0);
 }
-#pragma pop
 void fn_80047A04(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
