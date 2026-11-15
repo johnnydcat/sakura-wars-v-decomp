@@ -23,6 +23,13 @@ typedef struct {
     s32 type;
 } Variant;
 
+extern const f32 lbl_80573290;
+static inline f32 VariantGetFloat_80179C40(Variant *v){
+    if(v->type==0) return (f32)v->value.i;
+    else if(v->type==1) return v->value.f;
+    else return lbl_80573290;
+}
+
 void fn_800B15F8(void*,void*);
 static inline void SetColor3_80179C40(void *temp, f32 *a, void *self){
     if(M2C_FIELD(self,f32*,0x2D8)==0.0f){
@@ -364,21 +371,7 @@ extern "C" void fn_80179C40(void *arg0){
   else if(M2C_FIELD(arg0,s32*,0x88)==1)f4=M2C_FIELD(arg0,f32*,0x78);
   else f4=lbl_80573290;
   b[0]=f2;b[1]=f3;b[2]=f4;b[3]=lbl_805732A0;
-  if(M2C_FIELD(arg0,f32*,0x2D8)==lbl_80573290){
-   M2C_FIELD(temp,f32*,0x70)=b[0];
-   M2C_FIELD(temp,f32*,0x74)=b[1];
-   M2C_FIELD(temp,f32*,0x78)=b[2];
-   M2C_FIELD(temp,f32*,0x7C)=b[3];
-   M2C_FIELD(temp,f32*,0x90)=b[0];
-   M2C_FIELD(temp,f32*,0x94)=b[1];
-   M2C_FIELD(temp,f32*,0x98)=b[2];
-   M2C_FIELD(temp,f32*,0x9C)=b[3];
-   M2C_FIELD(temp,f32*,0x80)=b[0];
-   M2C_FIELD(temp,f32*,0x84)=b[1];
-   M2C_FIELD(temp,f32*,0x88)=b[2];
-   M2C_FIELD(temp,f32*,0x8C)=b[3];
-   M2C_FIELD(temp,s32*,0xAC)=1;
-  }else fn_800B167C(temp,b);
+  SetColor4_80179C40(temp,b,arg0);
   M2C_FIELD(arg0,u32*,0x2D4)|=1;
  }
  if(M2C_FIELD(arg0,f32*,0x2D8)>lbl_80573290){
