@@ -2442,6 +2442,7 @@ s32 fn_80185888(void *arg0, s32 arg1) {
     s32 found;
     void *entry;
     void *e;
+    void *mgr;
     void *stage;
 
     if (M2C_FIELD(arg0, void **, 0x60) != NULL) {
@@ -2582,9 +2583,10 @@ s32 fn_80185888(void *arg0, s32 arg1) {
             if (fn_800BE474(c4, n) != NULL) {
                 found = -1;
                 entry = NULL;
-                count = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), u32 *, 0x1C);
+                mgr = lbl_8056FFBC;
+                count = M2C_FIELD(M2C_FIELD(mgr, void **, 0x50), u32 *, 0x1C);
                 for (j = 0; j < count; j++) {
-                    stage = M2C_FIELD(lbl_8056FFBC, void * volatile *, 0x50);
+                    stage = M2C_FIELD(mgr, void * volatile *, 0x50);
                     e = stage != NULL ? M2C_FIELD(stage, u8 **, 0x20) + j * 0x17C : NULL;
                     if ((M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF) ==
                         (M2C_FIELD(lbl_8056FF68, u32 *, (j + 0xB0) * 4) & 0xF) &&
@@ -30329,10 +30331,8 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     tbl = (u32 *) lbl_8056FF68;
     b = tbl[ib];
     a = tbl[ia];
-    if ((a & 0xF) == (b & 0xF)) {
-        if (((a >> 4) & 0xF) == ((b >> 4) & 0xF)) {
-            ret = 1;
-        }
+    if ((a & 0xF) == (b & 0xF) && ((a >> 4) & 0xF) == ((b >> 4) & 0xF)) {
+        ret = 1;
     }
     return ret;
 }
