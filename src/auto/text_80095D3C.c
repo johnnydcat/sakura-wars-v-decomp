@@ -40,5 +40,4 @@ void fn_80095D3C(void) {
     lbl_803EAB48[2].pos = lbl_803EAC70;
     lbl_803EAB48[3].pos = lbl_803C9750;
 }
-#pragma scheduling reset
-#pragma scheduling reset
+#pragma opt_propagation reset
