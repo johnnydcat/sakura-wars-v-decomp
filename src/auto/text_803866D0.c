@@ -2622,6 +2622,13 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
 }
 
 #pragma dont_inline off
+static inline void EmitVtx_8038A7F0(void *arg0, void *arg1, u8 *dst1, u8 *dst2, u8 *tag, s32 tri, f32 *pos, f32 *nrm) {
+    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    void fn_8039E750(f32 *, f32 *, f32 *);
+    fn_8039E5C8((f32 *)dst1, (s32)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + tri * 16, s32 *, 0xC) * 0x30, pos);
+    fn_8039E750((f32 *)dst2, (f32 *)((u8 *)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + tri * 16, s32 *, 0xC) * 0x30), nrm);
+    M2C_FIELD(tag, s32 *, 0xC) = tri;
+}
 #pragma push
 void fn_8038A7F0(void *arg0, void *arg1) {
     typedef struct { V4M pos; V4M nrm; f32 pad[3]; } TriVtx;
@@ -12766,16 +12773,16 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 savedScale=scale;
  f32 *arg0=(f32*)dst;
- f32 *tp=&time;
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
+ f32 t=time;
  u64 bits=M2C_FIELD(arg1,u64*,0);
  s32 *curves=M2C_FIELD(arg1,s32**,8);
  f32 *values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,tp);
+ fn_8039ADDC(&index,&t);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12793,7 +12800,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,savedScale);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,savedScale);
  }
  curves++; values++;
  }
