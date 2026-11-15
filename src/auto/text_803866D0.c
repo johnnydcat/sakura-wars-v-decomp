@@ -9887,7 +9887,7 @@ fn_80346660(projection,lbl_80575A38,ph,lbl_80575A38,pw,lbl_80575A38,lbl_80575A3C
 fn_80316EE0(projection,1);fn_803127D0();fn_80312380(9,1);fn_80312380(13,1);
 fn_80312810(0,9,1,4,0);fn_80312810(0,13,1,4,0);fn_80345F00(matrix);fn_80316FA0(matrix,0);fn_80317050(0);
 fn_803139F0(0x80,0,4);
-x=lbl_80570BA0;y=lbl_80570BA4;
+y=lbl_80570BA4;x=lbl_80570BA0;
 width=lbl_8056FBDC;
 *(volatile f32*)0xCC008000=x;
 *(volatile f32*)0xCC008000=y;
@@ -17686,7 +17686,7 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
 #pragma scheduling reset
-#pragma scheduling 7400
+#pragma scheduling 750
 s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
         u8 pad[0xC];
