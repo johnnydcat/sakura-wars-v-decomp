@@ -25721,7 +25721,6 @@ s32 fn_80041ED0(void) {
 #pragma global_optimizer off
 #pragma opt_common_subs off
 #pragma global_optimizer off
-#pragma opt_propagation off
 void fn_80041ED8(void *arg0) {
 s32 fn_8037D2CC(s32,s32,s32);
 void fn_803A1100(s32,s32);
