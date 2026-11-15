@@ -9473,7 +9473,7 @@ extern void *lbl_80570108;
 u32 strlen(s8 *);
 u8 *entry;
 s32 count;
-register s32 index;
+s32 index;
 s32 channels;
 u8 *base;
 void *work;
@@ -9488,10 +9488,7 @@ u8 *p=(u8*)name;
 for(;n>0;n--,p++) {u8 c=*p; if((u8)(c-'a')<=25U) *p=c-32;}
 }
 if(fn_8028BF1C((s32)name,0)) return NULL;
-{
-u8 *p=base;
-for(index=0;index<count;p+=0x34,index++) if(!M2C_FIELD(p,s8*,0x16)) break;
-}
+index=CriFindFreeSlot8028C014(base,count);
 if(index>=count) return NULL;
 count=index*0x34;
 entry=base+count;
@@ -9500,12 +9497,7 @@ fn_80249920((s32)(entry+0x16),9,(s32)name,8);
 M2C_FIELD(entry,s32*,0)=value;
 M2C_FIELD(entry,s32*,0x20)=0;
 memset(entry+0x24,0,8);
-{
-s32 n=M2C_FIELD(lbl_80570108,s32*,8);
-s32 c=M2C_FIELD(lbl_80570108,s32*,12);
-if(index<0 || index>n) work=NULL;
-else work=M2C_FIELD(lbl_80570108,u8**,0x28)+n*0x34+index*(c*0x30+0x18);
-}
+work=CriWork8028C014(index);
 if(!work) {
 if(entry) memset(entry,0,0x34);
 if(entry==M2C_FIELD(lbl_80570108,u8**,0x2C)) M2C_FIELD(lbl_80570108,u8**,0x2C)=NULL;
