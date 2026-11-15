@@ -28216,12 +28216,9 @@ void fn_80047944(void *arg0) {
     u32 raw;
     f32 scale;
     f32 t;
-    f32 k;
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
-    k = lbl_805713D4;
-    t *= t;
-    scale = k * t;
+    scale = lbl_805713D4 * (t * t);
     SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 0) + lbl_805713D0, scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 1) + lbl_805713D0, scale * SwapF32Pair_8005F35C(M2C_FIELD(arg0, f32 **, 0x2C) + 2) + lbl_805713D0, lbl_805713D0);
 }
 void fn_80047A04(void *arg0) {
