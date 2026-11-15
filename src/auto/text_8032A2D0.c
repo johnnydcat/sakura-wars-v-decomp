@@ -252,6 +252,17 @@ struct DtorObj8032 {
     virtual ~DtorObj8032();
 };
 
+struct Obj8032A3F0 {
+    void *vtbl;
+    u8 pad04[0xC];
+    u32 size;
+    void *head;
+    u8 pad18[4];
+    u32 size2;
+    u8 pad20[8];
+    DtorObj8032 *child;
+};
+
 struct VObj8032A3 {
     virtual void s0();
     virtual void s1();
@@ -1092,11 +1103,11 @@ u64 fn_8032B1C0(void *arg0) {
     u8 mode;
 
     mode = M2C_FIELD(arg0, u8 *, 0xCC);
-    v[0] = 0.0f;
-    v[1] = 0.0f;
+    v[0] = lbl_803D8478[0];
+    v[1] = lbl_803D8478[0];
     switch (mode % 3) {
     default:
-        v[0] = 0.0f;
+        v[0] = lbl_803D8478[0];
         break;
     case 1:
         v[0] = -M2C_FIELD(arg0, f32 *, 0x4C) * lbl_803D8490[0];
@@ -1107,7 +1118,7 @@ u64 fn_8032B1C0(void *arg0) {
     }
     switch (mode / 3) {
     default:
-        v[1] = 0.0f;
+        v[1] = lbl_803D8478[0];
         break;
     case 1:
         v[1] = -M2C_FIELD(arg0, f32 *, 0x50) * lbl_803D8490[0];
