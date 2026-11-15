@@ -13136,7 +13136,6 @@ void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
             k++;
     }
 }
-#pragma pop
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
