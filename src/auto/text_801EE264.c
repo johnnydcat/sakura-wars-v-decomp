@@ -2208,10 +2208,6 @@ void fn_801F2204(void *arg0) {
     }
 }
 
-static inline f32 ScaleEffect_801F260C(f32 v) {
-    extern const f32 lbl_80574404;
-    return v * lbl_80574404;
-}
 void fn_801F260C(void *arg0) {
 s32 fn_8000FB90(s32);
 void *fn_8000FBB0(s32);
