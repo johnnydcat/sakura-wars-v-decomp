@@ -8547,7 +8547,6 @@ M2C_UNK fn_80245738(M2C_UNK arg0) {
 }
 
 #pragma opt_propagation off
-#pragma opt_strength_reduction off
 #pragma cplusplus off
 void fn_80245764(void (*arg0)(s32, void *), s32 arg1);
 #pragma cplusplus reset
@@ -8799,21 +8798,21 @@ void fn_80245DA8(void);
 #pragma cplusplus reset
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state;
+ struct { HookState *p; } st;
  struct { s32 *p; } counts;
- state=(HookState *)((u8 *)&lbl_80460E38+0);
- state->unk0--;
- if(state->unk0!=0) return;
- memset(state->running,0,0x20);
- memset(&state->callbacks[0],0,8);
- memset(&state->callbacks[1],0,8);
- memset(&state->extra[0],0,8);
- memset(&state->extra[1],0,8);
- counts.p=(s32 *)((u8 *)state+0x3C8);
+ st.p=&lbl_80460E38;
+ st.p->unk0--;
+ if(st.p->unk0!=0) return;
+ memset(st.p->running,0,0x20);
+ memset(&st.p->callbacks[0],0,8);
+ memset(&st.p->callbacks[1],0,8);
+ memset(&st.p->extra[0],0,8);
+ memset(&st.p->extra[1],0,8);
+ counts.p=(s32 *)((u8 *)st.p+0x3C8);
  counts.p[0]=0; counts.p[1]=0; counts.p[2]=0;
  counts.p[3]=0; counts.p[4]=0; counts.p[5]=0;
- state->unk3F8=0;
- memset(&state->report,0,8);
+ st.p->unk3F8=0;
+ memset(&st.p->report,0,8);
 }
 #pragma pop
 #pragma push
