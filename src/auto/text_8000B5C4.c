@@ -42420,7 +42420,6 @@ static inline s32 DefaultContext_80066FA4(s32 ctx) {
     ctx = lbl_805709A0;
     return ctx;
 }
-#pragma opt_lifetimes off
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_propagation off
@@ -42453,7 +42452,7 @@ fn_8037EEDC(p,0,0x48);
 if(!lbl_8056FDD8){
 p8=lbl_803B8170+8; p10=lbl_803B8170+10; p12=lbl_803B8170+12; p14=lbl_803B8170+14;
 p16=lbl_803B8170+16; p18=lbl_803B8170+18; p20=lbl_803B8170+20; p22=lbl_803B8170+22;
-InitSelectionEntryV(-1, lbl_803B8170, &((Unk80065930 *)lbl_8043BA68)[0]);
+InitSelectionEntry(&((Unk80065930 *)lbl_8043BA68)[0], lbl_803B8170, -1);
 InitSelectionEntry(&((Unk80065930 *)lbl_8043BA68)[1], p8, zero.value);
 InitSelectionEntry(&((Unk80065930 *)lbl_8043BA68)[2], p10, 1);
 InitSelectionEntry(&((Unk80065930 *)lbl_8043BA68)[3], p12, 2);
