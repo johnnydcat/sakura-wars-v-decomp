@@ -7414,8 +7414,8 @@ angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
 {f32 tx=p[10]; f32 ty=p[11];
  {f32 k19, k4;
-  k19=p[19]; k4=lbl_8056FBC4;
-  sy=k4*k19; sx=p[20]*lbl_8056FBC8;
+  k4=lbl_8056FBC4; k19=p[19];
+  sy=lbl_8056FBC4*k19; sx=p[20]*lbl_8056FBC8;
   ox=lbl_805759B4-(lbl_805759C4-k4/x);
   oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
  }
@@ -15017,6 +15017,7 @@ void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, voi
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
+#pragma opt_propagation off
 void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)()) {
     extern u8 lbl_803DB958[];
     void (*callback5)() = arg5;
