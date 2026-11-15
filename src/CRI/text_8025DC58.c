@@ -5728,6 +5728,22 @@ static inline void CopyBlockRow8025F81C(u32 *dst, const u8 *src) {
     dst[17] = a3;
 }
 
+static inline void SwapRow2_8025F81C(u32 *dst, const u8 *p) {
+    u32 a1, a2, a3;
+    u32 x0, x1, x2, x3;
+    a1 = M2C_FIELD(p, u32 *, 2);
+    a2 = M2C_FIELD(p, u32 *, 6);
+    a3 = M2C_FIELD(p, u32 *, 10);
+    x0 = (M2C_FIELD(p, u16 *, 0) << 16) | (a1 >> 16);
+    x1 = (a1 << 16) | (a2 >> 16);
+    x2 = (a2 << 16) | (a3 >> 16);
+    x3 = M2C_FIELD(p, u16 *, 14) | (a3 << 16);
+    dst[0] = x0;
+    dst[1] = x1;
+    dst[16] = x2;
+    dst[17] = x3;
+}
+
 #pragma push
 #pragma scheduling 750
 void fn_8025F81C(void *arg0) {
@@ -5821,8 +5837,8 @@ void fn_8025F81C(void *arg0) {
         u32 *dst;
         u8 *p = a;
         u32 x0,x1,x2,x3,a1,a2,a3;
-        dst = M2C_FIELD(arg0, u32 **, 0x18);
         stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
+        dst = M2C_FIELD(arg0, u32 **, 0x18);
         for (i = 0; i < 16; i++) {
             a1 = M2C_FIELD(p, u32 *, 2);
             a2 = M2C_FIELD(p, u32 *, 6);
