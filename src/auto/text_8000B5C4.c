@@ -149,6 +149,11 @@ static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale
 static inline void FillQuadLit8001D424(QuadVertex8001D424 *v, void *node) {
     FillQuad8001D424(v, node, lbl_80570FA8);
 }
+static inline void DrawQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale) {
+    M2C_UNK fn_8036E7B4(void *,s32,s32,void *);
+    FillQuad8001D424(v, node, scale);
+    fn_8036E7B4(v, 4, 4, (u8 *)node + 8);
+}
 static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale) {
     void *desc;
     f32 y, x;
@@ -11454,7 +11459,7 @@ M2C_UNK fn_8036E2B0(void); M2C_UNK fn_8036E3A4(void);
 M2C_UNK fn_8036E4CC(s32,s32); M2C_UNK fn_8036E4D0(s32,u32);
 M2C_UNK fn_8036E664(s32); M2C_UNK fn_8036E7B4(void *,s32,s32,void *);
 s32 fn_8037D2CC(s32,s32,s32);
-u32 oldbit; void *ctx; u16 olddepth; void *node; u32 j,lasttex,lastmode; s32 offset; u32 i; Unk8001D20CEntry *arr; s32 depth; u32 flags,texture; s32 renderflags; void *state,*renderdesc; f32 scale;
+u32 oldbit; void *ctx; u16 olddepth; void *node; u32 j,lasttex,lastmode; s32 offset; u32 i; Unk8001D20CEntry *arr; s32 depth; u32 flags,texture; s32 renderflags; void *state,*renderdesc;
 flags=M2C_FIELD(arg0,u32 *,0x0);
 if((flags&0x10000000) && !(flags&0x08000000) && !(flags&0x40000000) && !(flags&0x04000000) && M2C_FIELD(arg0,void **,0x98)) {
 ctx=(void*)lbl_805709A0; oldbit=(M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u32 *,0x10)>>6)&1;
@@ -11474,7 +11479,6 @@ if(M2C_FIELD(arg0,void **,0x84)&&M2C_FIELD(arg0,s32 *,0x80)) {
 lasttex=0;lastmode=-1;
 fn_80362950(ctx);fn_8039E28C((void*)fn_80362980(ctx));fn_8036E2B0();fn_8036E4CC(1,1);
 arr=(Unk8001D20CEntry*)M2C_FIELD(arg0,void **,0x84);fn_8001D2AC(arg0,arr,M2C_FIELD(arg0,u32 *,0x80));fn_8036E664(3);
-scale=lbl_80570FA8;
 for(j=0;j<M2C_FIELD(arg0,u32 *,0x80);arr++,j++) {
 node=(void*)arr->unk0;
 texture=M2C_FIELD(node,u32 *,0x6C);
@@ -11485,7 +11489,7 @@ fn_8036E4D0(texture,lastmode);
 }
 renderdesc=M2C_FIELD(node,void **,0x94);
 if(M2C_FIELD(renderdesc,u32 *,0x0)&0x100) fn_8036E664(M2C_FIELD(renderdesc,s32 *,0x58)); else fn_8036E664(3);
-FillQuad8001D424(lbl_803E50D8,node,scale);
+FillQuadLit8001D424(lbl_803E50D8,node);
 fn_8036E7B4(lbl_803E50D8,4,4,(u8*)node+8);
 }
 fn_8036E3A4();fn_80362968(ctx);
