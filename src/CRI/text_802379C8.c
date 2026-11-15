@@ -4836,7 +4836,7 @@ void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2);
 #pragma cplusplus off
 void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2);
 #pragma cplusplus reset
-#pragma scheduling 604
+#pragma scheduling 750
 void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  s32 first,second,total;
