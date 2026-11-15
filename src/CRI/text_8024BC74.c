@@ -167,7 +167,6 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma pool_data on
 #pragma force_active on
 u8 lbl_80471E28[0x28];
-u8 lbl_80472390[0x400];
 u8 table802580C8B[0x50];
 u8 table802580C8C[0x28];
 u8 table802580C8D[0x28];
@@ -13055,7 +13054,6 @@ s32 fn_8025B0B8(void) {
 void fn_8025B0C0(s32 arg0);
 #pragma cplusplus reset
 void fn_8025B0C0(s32 arg0) {
-    struct Bss80472390 { u8 lead[0x400]; };
     void fn_8025B1C4(void);
     void fn_8025B6D8(void);
     void fn_8025BA74(void);
@@ -13073,7 +13071,7 @@ void fn_8025B0C0(s32 arg0) {
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
     extern u8 lbl_80472390[];
-    s32 *base = (s32 *)lbl_80472390;
+    u8 *base = lbl_80472390;
     s32 *p;
 
     fn_8025B1C4();
@@ -13082,7 +13080,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC((void *)((u8 *)base));
+    fn_8025C3FC(base);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -13093,17 +13091,17 @@ void fn_8025B0C0(s32 arg0) {
     if (arg0 != 0) {
         p = fn_8025DD2C(arg0 + 0x5B0);
         M2C_FIELD(base, s32 **, 0x400) = p - 0x20;
-        fn_802864A0(p - 0x20, (s32 *)((u8 *)base + 0x408), 0x20);
+        fn_802864A0(p - 0x20, (s32 *)(base + 0x408), 0x20);
         M2C_FIELD(base, s32 **, 0x488) = p - 0x40;
-        fn_802864A0(p - 0x40, (s32 *)((u8 *)base + 0x490), 0x20);
+        fn_802864A0(p - 0x40, (s32 *)(base + 0x490), 0x20);
         M2C_FIELD(base, s32 **, 0x510) = p - 0x80;
-        fn_802864A0(p - 0x80, (s32 *)((u8 *)base + 0x518), 0x40);
+        fn_802864A0(p - 0x80, (s32 *)(base + 0x518), 0x40);
         M2C_FIELD(base, s32 **, 0x618) = p - 0x90;
-        fn_802864A0(p - 0x90, (s32 *)((u8 *)base + 0x620), 0x10);
+        fn_802864A0(p - 0x90, (s32 *)(base + 0x620), 0x10);
         M2C_FIELD(base, s32 **, 0x660) = p - 0xA0;
-        fn_802864A0(p - 0xA0, (s32 *)((u8 *)base + 0x668), 0x10);
+        fn_802864A0(p - 0xA0, (s32 *)(base + 0x668), 0x10);
         M2C_FIELD(base, s32 **, 0x6A8) = p - 0xC0;
-        fn_802864A0(p - 0xC0, (s32 *)((u8 *)base + 0x6B0), 0x20);
+        fn_802864A0(p - 0xC0, (s32 *)(base + 0x6B0), 0x20);
     }
 }
 #pragma pop
