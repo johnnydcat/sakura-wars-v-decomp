@@ -6285,12 +6285,11 @@ M2C_FIELD(p,f32*,0x94)=lbl_80571D78;
 M2C_FIELD(p,f32*,0x98)=lbl_80571D78;
 M2C_FIELD(p,f32*,0x9C)=lbl_80571D78;
 } else {
-color.w=lbl_80571D80*((s32)(c>>24)-255);
-color.z=lbl_80571D80*((s32)((c>>16)&255)-255);
-color.y=lbl_80571D80*((s32)((c>>8)&255)-255);
-color.x=lbl_80571D80*((s32)(c&255)-255);
+color.w=lbl_80571D80*(f32)((s32)(c>>24)-255);
+color.z=lbl_80571D80*(f32)((s32)((c>>16)&255)-255);
+color.y=lbl_80571D80*(f32)((s32)((c>>8)&255)-255);
+color.x=lbl_80571D80*(f32)((s32)(c&255)-255);
 M2C_FIELD(p,s32*,0x90)=1;
-
 M2C_FIELD(p,f32*,0xA0)=lbl_80571D78+color.w;
 M2C_FIELD(p,f32*,0x94)=lbl_80571D78+color.x;
 M2C_FIELD(p,f32*,0x98)=lbl_80571D78+color.y;
@@ -9913,7 +9912,8 @@ c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
 }
 #pragma pop
 #pragma push
-#pragma optimization_level 1
+#pragma optimization_level 2
+#pragma opt_propagation off
 void fn_800B5660(void *arg0) {
     void fn_800B5078(void *);
     extern const f32 lbl_80571DD0;
@@ -10746,7 +10746,7 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         return 0;
     }
-    for (i = 0; i < 2; p += 8, arg3 += 2, i++) {
+    for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
             c = M2C_FIELD(arg1, u32 *, 0x30);
             if (c != 0xFFFFFFFF) {
@@ -10759,6 +10759,8 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
                 arg3[j] = ((u32 *)(p + 0x84))[j];
             }
         }
+        p += 8;
+        arg3 += 2;
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
