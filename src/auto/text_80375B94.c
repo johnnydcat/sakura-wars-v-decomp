@@ -758,6 +758,17 @@ extern "C" { static inline void CallV2Sub68b10(void *p) { ((V2Derived68 *) p)->b
 
 typedef struct { s32 a, b, c; } Cmd12;
 
+Cmd12 lbl_80439428[26] = {
+    {0, 0x10, 0x10},
+    {0, 0x18, 0x10}, {0, 0x10, 0x10}, {0, 0x18, 0x10}, {0, 0x28, 0x10},
+    {0, 0x1C, 0x10}, {0, 0x10, 0x10}, {0, 0x18, 0x10}, {0, 0x28, 0x10},
+    {0, 0x1C, 0x10}, {0, 0x10, 0x10}, {0, 0x18, 0x10}, {0, 0x28, 0x10},
+    {0, 0x24, 0x10}, {0, 0x14, 0x10}, {0, 0x20, 0x10}, {0, 0x2C, 0x10},
+    {0, 0x34, 0x10}, {0, 0x2C, 0x10}, {0, 0x34, 0x10}, {0, 0x40, 0x10},
+    {0, 0x38, 0x10}, {0, 0x2C, 0x10}, {0, 0x34, 0x10}, {0, 0x40, 0x10},
+    {0, 0x38, 0x10},
+};
+
 typedef struct {
     u8 pad[0x54];
     s32 unk54;
@@ -6659,7 +6670,7 @@ void fn_8037E640(void *arg0, void *arg1, void *arg2, void *arg3) {
 f32 minusBias,plusBias;
 f32 temp_f12_2,a,b,c,d,g,h,i,j,k,l,m,one,dx,dy,temp_f0,temp_f1,temp_f2,temp_f2_2,temp_f3,var_f4,var_f5,temp_f1b;
 temp_f1=M2C_FIELD(arg1,f32*,0x0);var_f4=M2C_FIELD(arg2,f32*,0x0);var_f5=M2C_FIELD(arg3,f32*,0x0);
-if(temp_f1>var_f4){f32 len=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);var_f4+=len;var_f5+=len;}
+if(temp_f1>var_f4){temp_f0=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);var_f4+=temp_f0;var_f5+=temp_f0;}
 else if(var_f4>var_f5)var_f5+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);
 temp_f0=var_f4-temp_f1;
 one=lbl_805757D0;
