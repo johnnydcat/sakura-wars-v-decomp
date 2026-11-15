@@ -38,6 +38,14 @@ static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 lo = (x & 0x01010101) + (a & b);
  return lo + ((x & 0xFEFEFEFE) >> 1);
 }
+#pragma push
+#pragma dont_inline off
+static inline u32 AvgPelCC8025FE6C(u32 a, u32 b, u32 one, u32 mask) {
+ u32 x = a ^ b;
+ u32 lo = (x & one) + (a & b);
+ return lo + ((x & mask) >> 1);
+}
+#pragma pop
 typedef struct CriThreads4935C {
  u8 pad0[0x10]; s32 config[7]; u8 pad2C[0x9F8-0x2C];
  u8 stack0[0x1000]; u8 pad19F8[0x318];
@@ -5820,7 +5828,7 @@ void fn_8025F81C(void *arg0) {
         u8 *p = a;
         u32 x0,x1,x2,x3,a1,a2,a3;
         dst = M2C_FIELD(arg0, u32 **, 0x18);
-        stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
+        stride = M2C_FIELD(arg0, s32 *, 0x20);
         for (i = 0; i < 16; i++) {
             a1 = M2C_FIELD(p, u32 *, 2);
             a2 = M2C_FIELD(p, u32 *, 6);
@@ -5833,7 +5841,7 @@ void fn_8025F81C(void *arg0) {
             dst[1] = x1;
             dst[16] = x2;
             dst[17] = x3;
-            p += stride;
+            p += stride & ~1;
             dst += 2;
             if (i == 7) dst += 16;
         }
@@ -5973,9 +5981,9 @@ void fn_80260324(void *arg0) {
 case 0:
 for(i=0;i<16;i++){
 __dcbt(p,stride);
-a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);e=M2C_FIELD(p,u8*,16);
+a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);
 x3=d;
-y3=(d<<8)|e;
+y3=(d<<8)|M2C_FIELD(p,u8*,16);
 x0=a;
 y0=(a<<8)|(b>>24);
 x1=b;
@@ -6034,14 +6042,14 @@ p-=3;
 for(i=0;i<16;i++){
 __dcbt(p,stride);
 a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);e=M2C_FIELD(p,u32*,16);
-x3=(d<<24)|(e>>8);
-y3=e;
-x0=(a<<24)|(b>>8);
-y0=b;
-x1=(b<<24)|(c>>8);
-y1=c;
-x2=(c<<24)|(d>>8);
-y2=d;
+x3=e;
+y3=(d<<24)|(e>>8);
+x0=b;
+y0=(a<<24)|(b>>8);
+x1=c;
+y1=(b<<24)|(c>>8);
+x2=d;
+y2=(c<<24)|(d>>8);
 dst[0]=AvgPel8025A8D0(x0,y0);
 dst[1]=AvgPel8025A8D0(x1,y1);
 dst[16]=AvgPel8025A8D0(x2,y2);
