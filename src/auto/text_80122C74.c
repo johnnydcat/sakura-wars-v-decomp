@@ -4375,6 +4375,7 @@ static const struct {
 } lbl_803BE118 = {{{1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f}}, 1.0f};
 static const f32 lbl_803BE158[4] = {1.0f,1.0f,1.0f,1.0f};
 static const f32 lbl_803BE168[3][4] = {{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f}};
+static const f32 lbl_803BE158_tbl[4][4] = {{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f}};
 #pragma cplusplus reset
 
 #pragma fp_contract off
@@ -5715,9 +5716,9 @@ extern "C" void fn_80126108(void *arg0, s32 arg1) {
     void *p;
 
     s32 eff;
+    s32 alt;
     struct{s32 v;} animId;
     struct{s32 v;} resId;
-    s32 alt;
 
 #define OWN M2C_FIELD(arg0, void **, 0x4C)
 #define OWNI M2C_FIELD(arg0, s32 *, 0x4C)
