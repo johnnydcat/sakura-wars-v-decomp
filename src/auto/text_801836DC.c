@@ -10,6 +10,13 @@ static inline u32 SdbEntry801C0458(s32 idx) {
     extern s32 lbl_8056FF68;
     return ((u32 *)lbl_8056FF68)[idx];
 }
+static inline void *PtrArrayInit801A3494(void *arr, u32 n) {
+    void *fn_8000D7B8(s32);
+    M2C_FIELD(arr, void **, 0) = NULL;
+    M2C_FIELD(arr, u32 *, 4) = n;
+    M2C_FIELD(arr, void **, 0) = fn_8000D7B8(n * 4);
+    return M2C_FIELD(arr, void **, 0);
+}
 typedef struct Obj801C8D28 { u8 pad[0x10]; VTable801C8D28 *vt; } Obj801C8D28;
 typedef void VOID;
 typedef const void *Arg801A1444;
@@ -11295,13 +11302,13 @@ void fn_8019A240(s32 arg0) {
 #pragma scheduling 7450
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *fn_8019F090(void *);
-    extern const M2C_UNK lbl_80405DD8[6];
+    extern M2C_UNK lbl_80405DD8[6];
     extern struct UpdateObj *lbl_8056FF60;
     void *var_r3;
     void *temp_r0;
 
     fn_8019F090((void *) arg0);
-    M2C_FIELD(arg0, const M2C_UNK **, 0) = lbl_80405DD8;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     if (arg1 == 0) {
