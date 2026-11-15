@@ -34565,6 +34565,7 @@ return 1;
 #pragma global_optimizer reset
 #pragma global_optimizer on
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 fn_80056F2C(void *);
     s32 fn_80056F8C(void *);
