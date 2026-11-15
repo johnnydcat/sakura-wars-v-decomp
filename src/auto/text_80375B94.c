@@ -7424,6 +7424,7 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
 #pragma peephole off
 #pragma optimization_level 4
 #pragma global_optimizer off
+#pragma opt_propagation off
 #pragma peephole off
 #pragma optimization_level 4
 #pragma global_optimizer off
@@ -7488,7 +7489,6 @@ s32 fn_8037FF10(s32 arg0) {
  switch(M2C_FIELD(arg0,s32*,0x30B0)){
  case 2:fn_80341680();fn_8033D650(0,-128);break;
  case 1:fn_80341670();fn_8033D650(0,-128);break;
- default:break;
  }
  switch(M2C_FIELD(arg0,s8*,0x4ED)){
  case -7:break;
@@ -7500,7 +7500,6 @@ s32 fn_8037FF10(s32 arg0) {
  case -1:
  ResetSnapshotPadSampleZ((u8*)arg0+0x68,(u8*)arg0+0x490,0);
  break;
- default:break;
  }
  for(i=1;i<M2C_FIELD(arg0,s32*,0x478);i++){
  switch(M2C_FIELD((u8*)arg0+i*0xB00,s8*,0x4ED)){
@@ -7511,7 +7510,6 @@ s32 fn_8037FF10(s32 arg0) {
  M2C_FIELD(dst,s32*,0x120)=0;M2C_FIELD(dst,u16*,0x1C)=0;M2C_FIELD(dst,u8*,0x1A)=0;
  M2C_FIELD(dst,u8*,0x1A)|=4;
  CopyPadSample(dst+0x68,src+0x490);break;
- default:break;
  }
  }
  for(i=0;i<M2C_FIELD(arg0,s32*,0x478);i++){
