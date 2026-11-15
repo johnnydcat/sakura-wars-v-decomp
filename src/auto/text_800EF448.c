@@ -5488,13 +5488,13 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
+    void *mbase;
+    void *mat;
+    void *dst;
     f32 temp_f1;
     s32 index;
 
     if (arg1 == 0x10) {
-        void *dst;
-        void *mat;
-
         index = fn_800F6F0C(arg0) + 1;
         if (index > 4) {
             index = 4;
@@ -5502,8 +5502,9 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
+        mbase = M2C_FIELD(arg0, void **, 0x238);
         dst = M2C_FIELD(arg0, void **, 0x8C);
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
+        mat = (u8 *) mbase + index * 0x10;
         M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
         M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
         M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
@@ -15948,11 +15949,11 @@ extern const f32 lbl_805726D0, lbl_805726DC;
    mark the transform dirty. */
 static inline void ResetPlacement80108E04(void *p) {
     u32 a, b;
-    a = M2C_FIELD(p, u32 *, 0xA4) | 0x2000000;
-    b = M2C_FIELD(p, u32 *, 0xB0) | 0x40;
     M2C_FIELD(p, s32 *, 0xEC) = 0;
     M2C_FIELD(p, s32 *, 0xF0) = 0xC000;
     M2C_FIELD(p, s32 *, 0xF4) = 0;
+    a = M2C_FIELD(p, u32 *, 0xA4) | 0x2000000;
+    b = M2C_FIELD(p, u32 *, 0xB0) | 0x40;
     M2C_FIELD(p, u32 *, 0xA4) = a;
     M2C_FIELD(p, u32 *, 0xB0) = b;
 }
@@ -16424,7 +16425,7 @@ if(M2C_FIELD(arg0,s32*,0xF8)){
 p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,6,0);
 if(p){fn_801CBE8C((s32)p);fn_801CAC58(p);}}
 M2C_FIELD(arg0,s32*,0x34)=11;
-M2C_FIELD(arg0,u32*,4)|=0x8000000;
+M2C_FIELD(arg0,u32*,0x4)|=0x8000000;
 }
 break;
     }
