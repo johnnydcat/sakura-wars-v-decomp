@@ -611,7 +611,9 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     return arg0;
 }
 
-#pragma opt_loop_invariants off
+#pragma push
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants reset
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         u8 *it;
@@ -646,6 +648,8 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma opt_loop_invariants off
+#pragma pop
 
 #pragma cplusplus off
 void fn_8032A530(u8 *arg0, u8 *arg1) {
