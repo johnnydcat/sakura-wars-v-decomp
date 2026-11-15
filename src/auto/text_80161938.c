@@ -2726,6 +2726,10 @@ s32 busy=0;
 if(M2C_FIELD(mgr,s32 *,4)!=0 || M2C_FIELD(mgr,s32 *,8)!=0) busy=1;
 return busy;
 }
+static inline void *GetPlayer66BF0(void) {
+    void *sub = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
+    return M2C_FIELD(sub, void **, 0x8C);
+}
 static inline void ReleaseActor66BF0(void *obj) {
     if (!IsBusy66BF0(lbl_8056FFBC)) {
         if (fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)) == NULL ||
@@ -2793,16 +2797,9 @@ M2C_FIELD(arg0,u32 *,4)=flags&~1;
         break;
     case 8:
         if (fn_8014BFF0(arg0) != 0) {
-            void *scene;
-            sub = Mgr_get88();
-            scene = lbl_8056FFBC;
-            obj = M2C_FIELD(sub,void **,0x8C);
-            if (!IsBusy66BF0(scene)) {
-                if (fn_8019F284((u8 *)scene + 0x64, M2C_FIELD(obj, s32 *, 0x198)) == NULL ||
-                    (M2C_FIELD(fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)), u32 *, 0x54) & 0x100000)) {
-                    M2C_FIELD(obj, u32 *, 4) &= ~0x10;
-                }
-            }
+            if (lbl_8056FF88 != NULL) sub = M2C_FIELD(lbl_8056FF88, void **, 0x88);
+            else sub = NULL;
+            ReleaseActor66BF0(M2C_FIELD(sub,void **,0x8C));
             M2C_FIELD(arg0, s32 *, 0x4C) = 9;
         }
         break;
