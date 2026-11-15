@@ -19213,7 +19213,6 @@ void *fn_801A8EBC(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 type;
     u32 group;
-    void *self;
     struct {s32 value;} enabled;
     void *player;
     s32 st;
@@ -19222,27 +19221,26 @@ void *fn_801A8EBC(void *arg0) {
     void *tbl;
     u32 rate;
 
-    self = arg0;
     player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-    type = M2C_FIELD(self, s32 *, 0x94);
+    type = M2C_FIELD(arg0, s32 *, 0x94);
     enabled.value = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
-    group = M2C_FIELD(self, u32 *, 0x454);
-    if (player == self) return NULL;
+    group = M2C_FIELD(arg0, u32 *, 0x454);
+    if (player == arg0) return NULL;
     if (fn_801A9228(8) != 0) return NULL;
-    st = fn_8019F8C0((char *)self + 0x34);
+    st = fn_8019F8C0((char *)arg0 + 0x34);
     if (enabled.value == 0) return NULL;
     if (st == 5 && type == 4) return NULL;
     if (type == 7) return NULL;
-    if (!isUnset(M2C_FIELD(self, s32 *, 0x94)) && type != 0x69) return NULL;
-    if (M2C_FIELD(self, u32 *, 0xA4) & 0x01000000) return NULL;
+    if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94)) && type != 0x69) return NULL;
+    if (M2C_FIELD(arg0, u32 *, 0xA4) & 0x01000000) return NULL;
     if (!(M2C_FIELD(player, u32 *, 0xA4) & 0x04000000)) return NULL;
     if (group != M2C_FIELD(player, u32 *, 0x454)) return NULL;
-    flags = M2C_FIELD(self, u32 *, 0xAC);
+    flags = M2C_FIELD(arg0, u32 *, 0xAC);
     if (flags & 4) return NULL;
     if (flags & 8) return NULL;
     if (flags & 0x800) return NULL;
     if (flags & 0x1000) return NULL;
-    if (Actor_CanPair(self, player) == 0) return NULL;
+    if (Actor_CanPair(arg0, player) == 0) return NULL;
     found = NULL;
     {
         void **list;
@@ -19251,7 +19249,7 @@ void *fn_801A8EBC(void *arg0) {
         void *e;
         n.value = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         list = (void **)((char *)lbl_8056FFBC + 0x228);
-        if (isUnset(M2C_FIELD(self, s32 *, 0x94))) {
+        if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
             for (i = 0; i < n.value; list++, i++) {
                 e = *list;
                 if ((M2C_FIELD(e, u32 *, 0xA4) & 0x01000000) && isUnset(M2C_FIELD(e, s32 *, 0x94))
@@ -21546,12 +21544,6 @@ static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
 
     return -1;
 }
-static inline s32 StageListIndexOfU_801AD3F0(u32 *list, u32 n, u32 key) {
-    u32 i;
-    for (i = 0; i < n; list++, i++) if (key == *list) return i;
-
-    return -1;
-}
 #pragma opt_common_subs off
 extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
     typedef struct { f32 x, y, z, w; } V4b;
@@ -21649,11 +21641,11 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
         break;
     }
     case 0xA: {
-        void *sys, *tbl;
-        s32 stage, idx1;
+        void *tbl;
+        s32 stage, idx1, idx2;
         u32 n1, n2;
         s32 ctx;
-        s32 idx2;
+        void *sys;
         if (M2C_FIELD(arg0, void **, 0x140) == NULL) break;
         sys = lbl_8056FFBC;
         ctx = lbl_8056FF68;
