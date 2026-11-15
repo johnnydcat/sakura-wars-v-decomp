@@ -255,6 +255,8 @@ cflags_sdk = [
 # of a file and changed where its loops are aligned (a stray nop in functions whose C was right)
 cflags_game_extra = ["-inline noauto", "-func_align 4"]
 cflags_align4 = ["-func_align 4"]
+# CRI before 0x8026E0E8 has no small data: its code has no sda21 reference
+cflags_cri_nosdata = ["-func_align 4", "-sdata 0", "-sdata2 0"]
 
 # RVL SDK files from the SMG decomp: the SDK's own flags, with the headers they were written against
 cflags_rvl = [
@@ -603,6 +605,8 @@ config.libs = [
         "progress_category": "sdk",
         "objects": [
             Object(NonMatching, "CRI/text_80229948.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "CRI/text_80230164.c", extra_cflags=cflags_cri_nosdata),
+            Object(NonMatching, "CRI/text_80232500.c", extra_cflags=cflags_align4),
             Object(NonMatching, "CRI/text_8024B788.c", extra_cflags=cflags_align4),
             Object(NonMatching, "CRI/text_8025DC58.c", extra_cflags=cflags_align4),
             Object(NonMatching, "CRI/text_8026E0E8.c", extra_cflags=cflags_align4),

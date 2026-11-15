@@ -587,7 +587,13 @@ MetroTRK/text_80224880.c:
 	.text       start:0x80224880 end:0x80229948
 
 CRI/text_80229948.c:
-	.text       start:0x80229948 end:0x8024B788
+	.text       start:0x80229948 end:0x80230164
+
+CRI/text_80230164.c:
+	.text       start:0x80230164 end:0x80232500
+
+CRI/text_80232500.c:
+	.text       start:0x80232500 end:0x8024B788
 
 CRI/text_8024B788.c:
 	.text       start:0x8024B788 end:0x8025DC58
