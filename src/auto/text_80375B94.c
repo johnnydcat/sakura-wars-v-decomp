@@ -9815,7 +9815,7 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 #pragma use_lmw_stmw on
 #pragma peephole off
 #pragma opt_prologue off
-#pragma scheduling 750
+#pragma scheduling 603
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
