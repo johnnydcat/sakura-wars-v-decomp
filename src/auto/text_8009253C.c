@@ -497,7 +497,6 @@ break;
 }
 
 #pragma opt_unroll_loops off
-#pragma scheduling off
 void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
     void *fn_8037EDD0(void *, const void *, u32);
     void fn_8000ED4C(const char *, ...);
