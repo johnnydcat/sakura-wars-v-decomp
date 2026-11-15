@@ -10569,6 +10569,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma opt_propagation on
 #pragma opt_lifetimes on
 #pragma opt_propagation off
+#pragma peephole off
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus off
