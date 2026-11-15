@@ -95,11 +95,7 @@ virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
 virtual s32 width(u16);
 };
 struct Rect4C60 { f32 l,t,r,b; };
-struct MaxRect4C60 {
-    f32 l,t,r,b;
-    MaxRect4C60() { extern const f32 lbl_80575244; l = lbl_80575244; t = lbl_80575244; r = lbl_80575244; b = lbl_80575244; }
-    void operator=(const Rect4C60 &o) { l = o.l; t = o.t; r = o.r; b = o.b; }
-};
+
 struct Writer4C60;
 struct Context4C60 { Writer4C60 *writer; const char *str; f32 x; f32 y; u32 flags; };
 struct Tag4C60 { virtual void v0(); virtual s32 proc(u16,Context4C60 *); virtual s32 calc(Rect4C60 *,u16,Context4C60 *); };
