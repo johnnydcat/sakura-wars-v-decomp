@@ -9619,7 +9619,6 @@ Ret80247EFC fn_80247EFC(s32 arg0, s32 arg1);
 Ret80247EFC fn_80247EFC(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 #pragma opt_propagation off
-#pragma scheduling off
 Ret80247EFC fn_80247EFC(s32 arg0, s32 arg1) {
 void fn_8024750C(void); void fn_80247510(void);
 M2C_UNK fn_8035D820(s32, s32);
