@@ -2108,7 +2108,7 @@ lbl_80570AF8=mask;
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 void fn_803893C8(void *arg0,void *arg1,void *arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
 extern f32 lbl_805758F0;
 extern const f32 lbl_805758F8,lbl_805758EC;
