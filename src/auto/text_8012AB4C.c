@@ -18459,12 +18459,6 @@ inline void TileVecSetFlat(TileVec &d, const TileVec &s, f32 y) {
     d.w = s.w;
     d.y = y;
 }
-inline TileVec TileVecScaleV(TileVec a, f32 k) {
-    void fn_803A12B0(void *, void *, f32);
-    TileVec r;
-    fn_803A12B0(&r, (void *)&a, k);
-    return r;
-}
 inline f32 TileVecLenV(TileVec a) {
     f32 fn_803A1194(void *);
     return fn_803A1194((void *)&a);
@@ -18695,9 +18689,8 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
- xmin=arg1-arg3;
- xmax=arg1+arg3;
  map=M2C_FIELD(arg0,void **,0x34);
+ xmin=(s16)(arg1-arg3); xmax=(s16)(arg1+arg3);
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
