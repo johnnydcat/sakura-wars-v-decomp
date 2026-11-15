@@ -1,6 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800CA060, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-const f64 lbl_80571D88 = 4503599627370496.0;
+const f64 lbl_80571D88 = 4503601774854144.0;
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -6292,6 +6292,7 @@ color.z=lbl_80571D80*(f32)((s32)((c>>16)&255)-255);
 color.y=lbl_80571D80*(f32)((s32)((c>>8)&255)-255);
 color.x=lbl_80571D80*(f32)((s32)(c&255)-255);
 M2C_FIELD(p,s32*,0x90)=1;
+
 M2C_FIELD(p,f32*,0xA0)=lbl_80571D78+color.w;
 M2C_FIELD(p,f32*,0x94)=lbl_80571D78+color.x;
 M2C_FIELD(p,f32*,0x98)=lbl_80571D78+color.y;
