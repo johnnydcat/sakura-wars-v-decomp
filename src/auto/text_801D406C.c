@@ -35,16 +35,19 @@ Vec3 lbl_8040776C = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma global_optimizer off
+#pragma use_lmw_stmw on
 void fn_801D406C(void) {
-u32 *heap=(u32*)&lbl_8044B838;
+u32 *heap=(u32*)lbl_8044B838;
 u32 p=heap[0]+8;
 heap[2]=p+0x28;
 heap[1]=p;
-CopyVec3_801D406C(&lbl_80407678[0].pos, &lbl_8040773C);
-CopyVec3_801D406C(&lbl_80407678[1].pos, &lbl_80407748);
-CopyVec3_801D406C(&lbl_80407678[2].pos, &lbl_80407754);
-CopyVec3_801D406C(&lbl_80407678[3].pos, &lbl_80407760);
-CopyVec3_801D406C(&lbl_80407678[4].pos, &lbl_8040776C);
-CopyVec3_801D406C(&lbl_80407678[5].pos, &lbl_803C9750);
+lbl_80407678[0].pos = lbl_8040773C;
+lbl_80407678[1].pos = lbl_80407748;
+lbl_80407678[2].pos = lbl_80407754;
+lbl_80407678[3].pos = lbl_80407760;
+lbl_80407678[4].pos = lbl_8040776C;
+lbl_80407678[5].pos=lbl_803C9750;
 }
 #pragma ANSI_alias reset
