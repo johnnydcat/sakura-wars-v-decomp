@@ -17717,6 +17717,9 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
+static inline s32 fn_803A902C_read(void *info, s32 a, s32 b, s32 c) {
+    return fn_803A922C(info, &a, &b, &c);
+}
 #pragma scheduling reset
 #pragma scheduling 7400
 s32 fn_803A902C(s32 arg0, s32 arg1) {
@@ -17900,9 +17903,9 @@ void fn_803A966C(void *arg0, void *arg1)
   void fn_803A57F4();
   extern f32 lbl_80575C2C;
   f32 d;
-  f32 x;
-  f32 y;
   f32 z;
+  f32 y;
+  f32 x;
   f32 r;
   float new_var;
   f32 g;
