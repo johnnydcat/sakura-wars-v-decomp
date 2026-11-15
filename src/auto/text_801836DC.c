@@ -21110,19 +21110,6 @@ static inline void SyncFromSrcAC8C0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB0) |= 0x40;
 }
 
-static inline void InitStateAC8C0(void *arg0, f32 a, f32 b) {
-    extern u8 lbl_80406808[];
-    M2C_FIELD(arg0, void **, 0x10) = lbl_80406808;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_80406808 + 0x38;
-    M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
-    M2C_FIELD(arg0, f32 *, 0x4D0) = a;
-    M2C_FIELD(arg0, s32 *, 0x4D4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4D8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4DC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4E0) = 0;
-    M2C_FIELD(arg0, f32 *, 0x4E4) = b;
-}
-
 #pragma push
 #pragma scheduling 604
 #pragma opt_lifetimes off
