@@ -6391,7 +6391,6 @@ void fn_80241F88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma global_optimizer off
 #pragma cplusplus off
-#pragma scheduling 7450
 void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 #pragma cplusplus off
