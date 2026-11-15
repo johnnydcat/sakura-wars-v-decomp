@@ -12840,10 +12840,6 @@ typedef struct BBD30StateView {
  u8 pad24[0x48]; s32 totalHeight; s32 totalWidth;
  u8 pad74[0x10]; s32 row; s32 column;
 } BBD30StateView;
-static inline void ShrinkBBD30(BBD30StateView *state, const u16 *size) {
-    state->totalWidth -= size[0];
-    state->totalHeight -= size[1];
-}
 #pragma push
 #pragma opt_common_subs off
 void fn_800BBD30(s32 arg0) {
