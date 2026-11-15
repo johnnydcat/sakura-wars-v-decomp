@@ -9396,15 +9396,6 @@ void fn_8027C910(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-static inline void CriStopLocked_8027C940(void *arg0) {
-    s32 fn_8027CDF8(void *);
-    extern u8 lbl_80477270[];
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(lbl_80477270, s32 *, 0x1F0) = 1;
-    fn_8027CDF8(arg0);
-    M2C_FIELD(lbl_80477270, s32 *, 0x1F0) = 0;
-}
-
 #pragma dont_inline off
 #pragma opt_propagation off
 #pragma cplusplus off
