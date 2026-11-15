@@ -766,15 +766,14 @@ void fn_80158A6C(void *arg0, s32 arg1) {
     extern struct Entry804027B8 lbl_804027B8[];
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80573048, lbl_80573054, lbl_8057305C;
-    s32 level;
-    s32 index;
-    struct Entry804027B8 *e;
-    void *data;
-    f32 t;
+    s32 level, index;
     void *obj;
+    void *data;
+    struct Entry804027B8 *e;
+    f32 t;
 
     e = &lbl_804027B8[arg1];
-    if (lbl_804027B8[arg1].enabled == 0) return;
+    if (e->enabled == 0) return;
     data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
     if ((s32)data == 0) level = 0;
     else if (arg1 == 0) {
