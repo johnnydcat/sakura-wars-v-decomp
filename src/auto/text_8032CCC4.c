@@ -1,5 +1,6 @@
 /* Functions from 0x8032CCC4 to 0x8032F1B0, found by decomp-toolkit. */
 #include "common.h"
+static inline f32 SameF8032(f32 x) { return x; }
 
 #pragma cplusplus on
 struct Pooled8032CCC4 { virtual ~Pooled8032CCC4(); };
@@ -567,8 +568,8 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     s32 colors[4];
     Vec2f8032 pos;
     f32 size[2];
-    s32 ret;
     s32 base;
+    s32 ret;
     u8 kind;
     void *self=arg0;
 
