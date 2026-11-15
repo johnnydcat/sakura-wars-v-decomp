@@ -37,7 +37,6 @@ typedef struct { u8 pad[0x160]; InitRecord8007 s[10]; } Src8007;
 #pragma optimization_level 3
 #pragma cplusplus off
 #pragma use_lmw_stmw on
-#pragma scheduling 7450
 void fn_8007BD18(void) {
     extern const PtmfConst lbl_803C9750;
     PtmfConst src[1];
