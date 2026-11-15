@@ -5957,8 +5957,6 @@ a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-#pragma push
-#pragma scheduling 750
 void fn_80260324(void *arg0) {
  u32 *dst;
  u8 *p;
