@@ -5391,7 +5391,7 @@ fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
 void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
-extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
+extern void *lbl_80473A20[8]; extern void *lbl_80473A00[8];
 s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr2,ptr3;
 struct {s32 value;} address;
 struct Coord {u32 value;} ycoord;
@@ -5814,27 +5814,25 @@ void fn_8025F81C(void *arg0) {
     }
     case 2:
     case 6: {
-        u8 *p = a;
         s32 stride;
-        u32 x0,x1,x2,x3;
         s32 i;
         u32 *dst;
-        u32 a1,a2,a3;
+        u32 a0,a1,a2,a3;
+        u8 *p = a;
         dst = M2C_FIELD(arg0, u32 **, 0x18);
-        stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
+        stride = M2C_FIELD(arg0, s32 *, 0x20);
         for (i = 0; i < 16; i++) {
-            a1 = M2C_FIELD(p, u32 *, 2);
-            a2 = M2C_FIELD(p, u32 *, 6);
-            a3 = M2C_FIELD(p, u32 *, 10);
-            x0 = (M2C_FIELD(p, u16 *, 0) << 16) | (a1 >> 16);
-            x1 = (a1 << 16) | (a2 >> 16);
-            x2 = (a2 << 16) | (a3 >> 16);
-            x3 = M2C_FIELD(p, u16 *, 14) | (a3 << 16);
-            p += stride;
-            dst[0] = x0;
-            dst[1] = x1;
-            dst[16] = x2;
-            dst[17] = x3;
+            a0 = M2C_FIELD(p, u16 *, 0); a1 = M2C_FIELD(p, u32 *, 2);
+            a2 = M2C_FIELD(p, u32 *, 6); a3 = M2C_FIELD(p, u32 *, 10);
+            a0 = (a0 << 16) | (a1 >> 16);
+            a1 = (a1 << 16) | (a2 >> 16);
+            a2 = (a2 << 16) | (a3 >> 16);
+            a3 = (a3 << 16) | M2C_FIELD(p, u16 *, 14);
+            p += stride & ~1;
+            dst[0] = a0;
+            dst[1] = a1;
+            dst[16] = a2;
+            dst[17] = a3;
             dst += 2;
             if (i == 7) dst += 16;
         }
@@ -5842,29 +5840,26 @@ void fn_8025F81C(void *arg0) {
     }
     case 1:
     case 5: {
-        u8 *p = a;
-        u32 x0,x1,x2,x3,a0;
         s32 stride;
         s32 i;
         u32 *dst;
-        u32 a1,a2,a3;
+        u32 a0,a1,a2,a3;
+        u8 *p = a;
         dst = M2C_FIELD(arg0, u32 **, 0x18);
         stride = M2C_FIELD(arg0, s32 *, 0x20);
         for (i = 0; i < 16; i++) {
             __dcbt(p, stride);
-            a0 = M2C_FIELD(p, u32 *, -1);
-            a1 = M2C_FIELD(p, u32 *, 3);
-            a2 = M2C_FIELD(p, u32 *, 7);
-            a3 = M2C_FIELD(p, u32 *, 11);
-            x0 = (a0 << 8) | (a1 >> 24);
-            x1 = (a1 << 8) | (a2 >> 24);
-            x2 = (a2 << 8) | (a3 >> 24);
-            x3 = M2C_FIELD(p, u8 *, 15) | (a3 << 8);
+            a0 = M2C_FIELD(p, u32 *, -1); a1 = M2C_FIELD(p, u32 *, 3);
+            a2 = M2C_FIELD(p, u32 *, 7); a3 = M2C_FIELD(p, u32 *, 11);
+            a0 = (a0 << 8) | (a1 >> 24);
+            a1 = (a1 << 8) | (a2 >> 24);
+            a2 = (a2 << 8) | (a3 >> 24);
+            a3 = (a3 << 8) | M2C_FIELD(p, u8 *, 15);
             p += stride;
-            dst[0] = x0;
-            dst[1] = x1;
-            dst[16] = x2;
-            dst[17] = x3;
+            dst[0] = a0;
+            dst[1] = a1;
+            dst[16] = a2;
+            dst[17] = a3;
             dst += 2;
             if (i == 7) dst += 16;
         }
@@ -5872,30 +5867,24 @@ void fn_8025F81C(void *arg0) {
     }
     case 3:
     case 7: {
-        u8 *p = a;
-        u32 x0,x1,x2,x3,a0;
         s32 stride;
         s32 i;
         u32 *dst;
-        u32 a1,a2,a3,a4;
+        u32 a0,a1,a2,a3,a4;
+        u8 *p = a;
         dst = M2C_FIELD(arg0, u32 **, 0x18);
         stride = M2C_FIELD(arg0, s32 *, 0x20);
         for (i = 0; i < 16; i++) {
             __dcbt(p, stride);
             a0 = M2C_FIELD(p, u32 *, -3);
-            a1 = M2C_FIELD(p, u32 *, 1);
-            a2 = M2C_FIELD(p, u32 *, 5);
-            a3 = M2C_FIELD(p, u32 *, 9);
-            a4 = M2C_FIELD(p, u32 *, 13);
-            x0 = (a0 << 24) | (a1 >> 8);
-            x1 = (a1 << 24) | (a2 >> 8);
-            x2 = (a2 << 24) | (a3 >> 8);
-            x3 = (a3 << 24) | (a4 >> 8);
+            a1 = M2C_FIELD(p, u32 *, 1); a2 = M2C_FIELD(p, u32 *, 5);
+            a3 = M2C_FIELD(p, u32 *, 9); a4 = M2C_FIELD(p, u32 *, 13);
             p += stride;
-            dst[0] = x0;
-            dst[1] = x1;
-            dst[16] = x2;
-            dst[17] = x3;
+            dst[0] = (a0 << 24) | (a1 >> 8);
+            dst[1] = (a1 << 24) | (a2 >> 8);
+            a2 = (a2 << 24) | (a3 >> 8);
+            dst[16] = a2;
+            dst[17] = (a3 << 24) | (a4 >> 8);
             dst += 2;
             if (i == 7) dst += 16;
         }
