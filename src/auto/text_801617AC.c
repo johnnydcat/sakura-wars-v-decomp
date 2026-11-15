@@ -53,8 +53,8 @@ group[0].tag=SwapTag(0x534C4847);
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
-#pragma push
-#pragma global_optimizer on
+#pragma scheduling 7400
+#pragma opt_store_scheduling off
 void fn_801617AC(void) {
 lbl_80402F08_t[0].tag=SwapTag(0x534C4842);
 lbl_80402F08_t[1].tag=SwapTag(0x534C4843);
@@ -75,4 +75,3 @@ lbl_804030C8[1].tag=SwapTag(0x534C484e);
 lbl_804030C8[2].tag=SwapTag(0x534C4855);
 lbl_80403138[0].tag=SwapTag(0x534C4847);
 }
-#pragma pop
