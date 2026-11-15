@@ -10764,7 +10764,6 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     return 1;
 }
 #pragma scheduling reset
-#pragma scheduling reset
 
 void fn_800B74E0(void *arg0, void *arg1) {
     M2C_UNK fn_8039EBA4(void *);
