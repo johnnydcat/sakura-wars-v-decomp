@@ -11125,7 +11125,7 @@ textured[2].color=textured[3].color=c1;
                 s32 x0, x1;
                 a=one-t0;
                 x0=(s32)(a*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48));
-                x1=(s32)((f32)M2C_FIELD(record,s32*,0x44)*(one-t1)+t1*(f32)M2C_FIELD(record,s32*,0x48));
+                x1=(s32)((one-t1)*(f32)M2C_FIELD(record,s32*,0x44)+t1*(f32)M2C_FIELD(record,s32*,0x48));
                 fn_800B75A8(record+0x28,x0,x1,c0,c1,arg3,farg2);
             }
             distance+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14)+off,f32*,4);
@@ -18192,8 +18192,8 @@ extern "C" void fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 off;
     u32 i;
     u32 ii;
-    void *elem;
     u32 outerOff;
+    void *elem;
     s32 flag27, flag26;
     u32 j;
     u32 pairOff;
@@ -19841,6 +19841,7 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
+#pragma scheduling 7400
 M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
