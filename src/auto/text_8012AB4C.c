@@ -15351,7 +15351,6 @@ void fn_8013DBF4(void) {
 }
 
 #pragma cplusplus on
-#pragma scheduling 750
 extern "C" void fn_8013DBF8(void *arg0, s32 arg1)
 {
   M2C_UNK fn_801BC2B8(s32);
