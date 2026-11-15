@@ -8791,7 +8791,6 @@ void fn_80245CF0(void) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma peephole off
 #pragma opt_propagation off
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
@@ -10413,7 +10412,7 @@ void fn_80249188(void) {
     extern s32 lbl_80450E24[];
     void (*func)(s32);
     volatile u8 *entry;
-    s32 *counter = lbl_80450E24;
+    s32 *const counter = lbl_80450E24;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
