@@ -257,7 +257,6 @@ s32 fn_80214964(void) {
 #pragma scheduling reset
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 604
 s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
