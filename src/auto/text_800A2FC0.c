@@ -19837,6 +19837,7 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
+#pragma opt_propagation off
 M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
@@ -19846,7 +19847,7 @@ M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0xB4) = -1;
     M2C_FIELD(arg0, s32 *, 4) = flags | (s32) 0x80000000;
     M2C_FIELD(arg0, s32 *, 0xB0) = 1;
-    M2C_FIELD(arg0, s32 *, 0xB8) = -1;
+    M2C_FIELD(arg0, s32 *, 0xB8) = M2C_FIELD(arg0, s32 *, 0xB4);
     return fn_8001788C(arg0, (void *)(lbl_803B9B58 + 0x12B), M2C_FIELD(arg0, s32 *, 0xB0), flags | (s32) 0x80000000);
 }
 #pragma pop
