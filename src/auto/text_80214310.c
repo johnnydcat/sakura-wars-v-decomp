@@ -257,7 +257,7 @@ s32 fn_80214964(void) {
 #pragma scheduling reset
 #pragma push
 #pragma opt_lifetimes off
-s32 fn_80214A08(void *arg0, u32 arg1) {
+s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_8021516C(u32, s32 *, s32);
@@ -267,13 +267,9 @@ s32 fn_80214A08(void *arg0, u32 arg1) {
     s32 level;
 
     level = OSDisableInterrupts();
-    fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, arg0, (arg1 + 3) & ~3);
-    {
-        s32 lvl = level;
-        lbl_80570058 = 0;
-        lbl_80570050 = 0;
-        level = lvl;
-    }
+    fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *)arg0, (arg1 + 3) & ~3);
+    lbl_80570058 = 0;
+    lbl_80570050 = 0;
     OSRestoreInterrupts(level);
     return 0;
 }
@@ -334,7 +330,7 @@ void fn_80214B9C(void) {
 
 }
 
-#pragma scheduling 7400
+#pragma scheduling 7450
 s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     u32 v;
     s32 i;
