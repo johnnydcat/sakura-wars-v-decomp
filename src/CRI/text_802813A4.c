@@ -7054,7 +7054,7 @@ s64 latest;
 s64 predicted,limit,amount,steps,shift,average, input;
 struct { u64 value; } delta;
 struct { u32 *p; } log;
-s32 i,sum,mean,difference,length,value,previous,count,index;
+s32 sum,i,mean,difference,length,value,previous,count,index;
 s64 out,in,rate,t;
 s32 ms,last;
 U64Pair *clock=(U64Pair*)arg2;
@@ -9874,7 +9874,7 @@ s32 fn_802869F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x64);
 }
 
-#pragma opt_propagation off
+#pragma opt_propagation on
 #pragma cplusplus off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -10217,7 +10217,7 @@ void fn_80287830(void) {
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
-    Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
+    Unk8048A038 *const p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
 
     if (p->unk0 < 1) {
