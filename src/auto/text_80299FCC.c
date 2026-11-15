@@ -940,6 +940,7 @@ void fn_8029A710(void *arg0, s32 arg1) {
     s32 cur, max;
     u16 count, total;
     union { s32 v; } mode;
+    s32 i;
 
     if (M2C_FIELD(arg0, u8 *, 0x36) == 0) {
         return;
@@ -1018,15 +1019,13 @@ void fn_8029A710(void *arg0, s32 arg1) {
     mode.v = M2C_FIELD(arg0, u8 *, 0x3C);
     f24 = lbl_80575040;
     f24 += M2C_FIELD(arg0, f32 *, 0x60);
-    {
-        f32 *src = (f32 *)((u8 *)arg0 + 0x64);
-        pos[0] = lbl_80575040 + src[0];
-        pos[1] = lbl_80575040 + src[1];
-        pos[2] = lbl_80575040 + src[2];
-        scale[0] = lbl_80575044 * src[3];
-        scale[1] = lbl_80575044 * src[4];
-        scale[2] = lbl_80575044 * src[5];
-        scale[3] = lbl_80575044 * src[6];
+    for (i = 0; i < 3; i++) {
+        pos[i] = lbl_80575040;
+        pos[i] += ((f32 *)((u8 *)arg0 + 0x64))[i];
+    }
+    for (i = 0; i < 4; i++) {
+        scale[i] = lbl_80575044;
+        scale[i] *= ((f32 *)((u8 *)arg0 + 0x70))[i];
     }
     if (arg1 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
@@ -1062,14 +1061,11 @@ void fn_8029A710(void *arg0, s32 arg1) {
     SetOutputLine__Q44nw4r3snd6detail5VoiceFi(M2C_FIELD(arg0, s32 *, 0xD0), M2C_FIELD(arg0, s32 *, 0x58));
     SetMainOutVolume__Q44nw4r3snd6detail5VoiceFf(M2C_FIELD(arg0, s32 *, 0xD0), f25);
     SetMainSend__Q44nw4r3snd6detail5VoiceFf(M2C_FIELD(arg0, s32 *, 0xD0), f24);
-    {
-        s32 i;
-        for (i = 0; i < 3; i++) {
-            SetFxSend__Q44nw4r3snd6detail5VoiceFQ34nw4r3snd6AuxBusf(M2C_FIELD(arg0, s32 *, 0xD0), i, pos[i]);
-        }
-        for (i = 0; i < 4; i++) {
-            SetRemoteOutVolume__Q44nw4r3snd6detail5VoiceFif(M2C_FIELD(arg0, s32 *, 0xD0), i, scale[i]);
-        }
+    for (i = 0; i < 3; i++) {
+        SetFxSend__Q44nw4r3snd6detail5VoiceFQ34nw4r3snd6AuxBusf(M2C_FIELD(arg0, s32 *, 0xD0), i, pos[i]);
+    }
+    for (i = 0; i < 4; i++) {
+        SetRemoteOutVolume__Q44nw4r3snd6detail5VoiceFif(M2C_FIELD(arg0, s32 *, 0xD0), i, scale[i]);
     }
 }
 #pragma cplusplus reset
@@ -2062,7 +2058,6 @@ s32 fn_8029C920(void *arg0) {
 #pragma pop
 
 #pragma push
-#pragma opt_propagation off
 #pragma global_optimizer on
 void fn_8029C9F0(GroupList *arg0,s32 arg1){
 M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
@@ -2828,7 +2823,7 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 i;
     s32 empty;
     s32 *p;
-    s32 level;
+    s32 level = 0;
     s32 start;
     s32 stop;
     s32 active;
@@ -3032,16 +3027,17 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK OSGetAlarmUserData(s32);
     void OSCancelAlarm(void *);
-    s32 temp_r31 = OSDisableInterrupts();
-    s32 temp_r30;
+    u8 *obj;
+    s32 level;
 
-    temp_r30 = OSGetAlarmUserData(arg0);
-    if (((u8 *)temp_r30)[7] != 0) {
-        OSCancelAlarm((u8 *)temp_r30 + 0x40);
-        ((u8 *)temp_r30)[6] = 0;
+    level = OSDisableInterrupts();
+    obj = (u8 *)OSGetAlarmUserData(arg0);
+    if (obj[7] != 0) {
+        OSCancelAlarm(obj + 0x40);
+        obj[6] = 0;
     }
-    ((u8 *)temp_r30)[7] = 0;
-    OSRestoreInterrupts(temp_r31);
+    obj[7] = 0;
+    OSRestoreInterrupts(level);
 }
 
 #pragma dont_inline off
