@@ -719,15 +719,6 @@ static inline f32 SwapF32_8004B150(f32 *p) {
  u=SwapU32p_8004747C(&v.value);
  return *(f32 *)&u;
 }
-static inline void SortRange8002B424(f32 *b, f32 *p) {
-    if (SwapF32p_8004747C(&p[0]) > SwapF32p_8004747C(&p[2])) {
-        b[0] = SwapF32p_8004747C(&p[2]); b[2] = SwapF32p_8004747C(&p[3]);
-        b[1] = SwapF32p_8004747C(&p[0]); b[3] = SwapF32p_8004747C(&p[1]);
-    } else {
-        b[0] = SwapF32p_8004747C(&p[0]); b[2] = SwapF32p_8004747C(&p[1]);
-        b[1] = SwapF32p_8004747C(&p[2]); b[3] = SwapF32p_8004747C(&p[3]);
-    }
-}
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
