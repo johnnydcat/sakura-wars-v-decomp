@@ -788,6 +788,13 @@ static inline void fn_8007AFAC_finish(void *arg0, s32 *out) {
     M2C_FIELD(arg0, s32 *, 0x20C) = zero;
     *out = zero;
 }
+void fn_8009429C(void *, s32 *);
+static inline void SetIndex8007(void *arg0, s32 idx) {
+    s32 v;
+    M2C_FIELD(arg0, s32 *, 0x20C) = idx;
+    v = idx;
+    fn_8009429C(arg0, &v);
+}
 static inline void SetCoords8007(void *arg0, s8 x, s16 y) {
     M2C_FIELD(arg0, s32 *, 0xA4) = x;
     M2C_FIELD(arg0, s32 *, 0xAC) = y;
