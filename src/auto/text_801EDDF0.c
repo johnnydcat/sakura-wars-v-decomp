@@ -2,11 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct Entry801EDDF0 { u8 *name; s32 id; s32 flag; } Entry801EDDF0;
-static Entry801EDDF0 lbl_8044B898[4];
-static Entry801EDDF0 lbl_8044B8C8[7];
-static Entry801EDDF0 lbl_8044B920[2];
-static Entry801EDDF0 lbl_8044B938[36];
-static Entry801EDDF0 lbl_8044BAE8[9];
+Entry801EDDF0 lbl_8044B898[4];
+Entry801EDDF0 lbl_8044B8C8[7];
+Entry801EDDF0 lbl_8044B920[2];
+Entry801EDDF0 lbl_8044B938[36];
+Entry801EDDF0 lbl_8044BAE8[9];
 #define tblA_801EDDF0 lbl_8044B898
 #define tblE_801EDDF0 lbl_8044B8C8
 #define tblB_801EDDF0 lbl_8044B920
@@ -28,11 +28,11 @@ static inline void InitEntry801EDDF0(Entry801EDDF0 *entry, u8 *name, s32 id) {
 void fn_801EDDF0(void) {
     extern u8 lbl_803C66C8[];
     u8 *s = lbl_803C66C8;
-#define A lbl_8044B898
-#define E lbl_8044B8C8
-#define B lbl_8044B920
-#define C lbl_8044B938
-#define D lbl_8044BAE8
+#define A tblA_801EDDF0
+#define E tblE_801EDDF0
+#define B tblB_801EDDF0
+#define C tblC_801EDDF0
+#define D tblD_801EDDF0
     A[0].name = s + 0x187; A[0].id = -1; A[0].flag = 1;
     A[1].name = s + 0x18F; A[1].id = 0; A[1].flag = 1;
     A[2].id = 1; A[2].name = s + 0x193; A[2].flag = 1;
