@@ -4327,7 +4327,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 sum;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
-    for (i = 0; i < entry->count; i++) {
+    for (i = 0; i < entry->count; ++i) {
         sum += entry->items[i].value;
     }
     return sum;
@@ -5224,7 +5224,7 @@ extern "C" void fn_800ABB80(void *arg0) {
     void *obj;
     u8 *dest;
     u32 destOffset, sourceOffset, sourceSize;
-    u32 source;
+    u8 *source;
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x80000000)) {
         return;
@@ -5304,12 +5304,12 @@ extern "C" void fn_800ABB80(void *arg0) {
         }
         obj = fn_8000D760(0x2038);
         if (obj != NULL) {
-            source = M2C_FIELD(arg0, u32 *, 0x50);
+            source = M2C_FIELD(arg0, u8 **, 0x50);
             dest = M2C_FIELD(arg0, u8 **, 0x54);
-            sourceOffset = M2C_FIELD((u8 *)source, u32 *, 8);
+            sourceOffset = M2C_FIELD(source, u32 *, 8);
             destOffset = M2C_FIELD(dest, u32 *, 8);
-            sourceSize = M2C_FIELD((u8 *)source, u32 *, 4);
-            obj = fn_800AB698(obj, (s32)(dest + Swap32_B071C(destOffset)), (u8 *)source + Swap32_B071C(sourceOffset), Swap32_B071C(sourceSize));
+            sourceSize = M2C_FIELD(source, u32 *, 4);
+            obj = fn_800AB698(obj, (s32)(dest + Swap32_B071C(destOffset)), source + Swap32_B071C(sourceOffset), Swap32_B071C(sourceSize));
         }
         M2C_FIELD(arg0, void **, 0x48) = obj;
         if (obj == NULL) {
@@ -5338,7 +5338,7 @@ extern "C" void fn_800ABB80(void *arg0) {
     case 13:
     case 20:
         M2C_FIELD(arg0, s32 *, 0x38) = 20;
-        used = M2C_FIELD(arg0, u32 *, 0x54) - M2C_FIELD(arg0, u32 *, 0x3C);
+        used = M2C_FIELD(arg0, u32 *, 0x54) - M2C_FIELD(arg0, s32 *, 0x3C);
         if (used < M2C_FIELD(arg0, u32 *, 0x40)) {
             goto state2;
         }
@@ -6146,7 +6146,7 @@ check5:
 
 #pragma push
 #pragma opt_lifetimes off
-void fn_800ADB50(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height) {
+M2C_UNK fn_800ADB50(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height) {
 M2C_UNK fn_80362950(void*); M2C_UNK fn_80363004(void*); M2C_UNK fn_80362BB0(void*); M2C_UNK fn_80362980(void*); M2C_UNK fn_80363074(void*); M2C_UNK fn_80362968(void*);
 M2C_UNK fn_8035E06C(void*,s32,s32); M2C_UNK fn_8039E28C();
 void fn_80360E3C(void); void fn_80360E18(s32); void fn_80360EA0(void);
@@ -6158,9 +6158,7 @@ ColorVertex v[4];
 s32 info[8];
 f32 width=lbl_80571D50;
 void *mgr=lbl_805709A0;
-f32 denom,ratio,x=ax;
-const f32 y=ay;
-f32 left;
+f32 denom,used,ratio,x=ax,y=ay,left;
 u32 color,i;
 if(arg0) {
 fn_8000FC28(); fn_8000FCF8(); fn_8037D40C(arg0,info,0);
@@ -6171,8 +6169,8 @@ fn_80362BB0(mgr); M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=0xffff;
 fn_80362980(mgr); fn_8039E28C(); fn_80360E3C(); fn_80360E18(10);
 fn_8039F0F0(lbl_803B9118,(s8)arg1,x-lbl_80571D50,lbl_80571D58+y);
 fn_80360EA0(); fn_8036E2B0(); fn_8036E4CC(4,0);
-denom=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5]); ratio/=denom;
-denom=fn_80381588(info[0]); denom=fn_80381588(info[2])/denom;
+denom=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5])/denom;
+denom=fn_80381588(info[0]); used=fn_80381588(info[2])/denom;
 v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D54;
 v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D54;
 v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*ratio; v[2].z=lbl_80571D54;
@@ -6181,16 +6179,16 @@ v[0].color=0xff00ff00;v[1].color=0xff00ff00;v[2].color=0xff00ff00;v[3].color=0xf
 fn_8036E734(v,4,4);
 v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D60;
 v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D60;
-v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*denom; v[2].z=lbl_80571D60;
-v[3].x=x+width*lbl_80571D5C; v[3].y=y-height*denom; v[3].z=lbl_80571D60;
+v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*used; v[2].z=lbl_80571D60;
+v[3].x=x+width*lbl_80571D5C; v[3].y=y-height*used; v[3].z=lbl_80571D60;
 color=0xffff0000; if(ratio>lbl_80571D64) color=0xff0000ff;
 v[0].color=color;v[1].color=color;v[2].color=color;v[3].color=color; fn_8036E734(v,4,4);
-left=x-width; x=x+width; ratio=y-lbl_80571D58; width=height*lbl_80571D68; denom=lbl_80571D6C;
+left=x-width; x=x+width; ratio=y-lbl_80571D58; width=height*lbl_80571D68; used=lbl_80571D6C;
 for(i=0;i<5;i++) {
-v[0].x=left;v[0].y=y-width*(f32)i;v[0].z=denom;
-v[1].x=left;v[1].y=ratio-width*(f32)i;v[1].z=denom;
-v[2].x=x;v[2].y=y-width*(f32)i;v[2].z=denom;
-v[3].x=x;v[3].y=ratio-width*(f32)i;v[3].z=denom;
+v[0].x=left;v[0].y=y-width*(f32)i;v[0].z=used;
+v[1].x=left;v[1].y=ratio-width*(f32)i;v[1].z=used;
+v[2].x=x;v[2].y=y-width*(f32)i;v[2].z=used;
+v[3].x=x;v[3].y=ratio-width*(f32)i;v[3].z=used;
 v[0].color=-1;v[1].color=-1;v[2].color=-1;v[3].color=-1;fn_8036E734(v,4,4);
 }
 fn_8036E3A4();fn_80363074(mgr);fn_80362968(mgr);fn_8000FC40();
@@ -10431,8 +10429,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -17776,13 +17774,14 @@ void fn_800C59B0(void *arg0) {
     s32 v;
     struct ValueRef {s32 v;} valueRef;
     s32 w;
-    void *self=arg0;
+    void *self;
     u32 pairOffset;
 
     row = 4;
-    if (M2C_FIELD(self, void **, 0x14) == 0) {
+    if (M2C_FIELD(arg0, void **, 0x14) == 0) {
         return;
     }
+    self = (void *)((u32)arg0 + 0);
     for (i = 0; i < M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x14), void **, 0x14), u32 *, 0x10); i++) {
         obj = ScnElemC59B0(M2C_FIELD(self, void **, 0x14), i);
         for (j = 0, pairOffset = 0; j < M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30); j++, pairOffset+=8) {
@@ -18404,7 +18403,7 @@ extern "C" s32 fn_800C6EC8(void *arg0);
 extern "C" s32 fn_800C6EC8(void *arg0) {
     extern s32 lbl_8056FE9C, lbl_8056FEA0;
     extern F32_71F78 lbl_80571F78;
-    void *group, *entry, *tmp, *data;
+    void *entry, *tmp, *data, *group;
     f32 save;
     s32 flag, index, key, idx;
 
