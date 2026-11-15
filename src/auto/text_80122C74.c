@@ -4378,7 +4378,6 @@ static const f32 lbl_803BE168[3][4] = {{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0
 #pragma cplusplus reset
 
 #pragma fp_contract off
-#pragma global_optimizer off
 #pragma opt_common_subs off
 extern "C" void fn_80122C74(void *arg0) {
 M2C_UNK fn_801AF97C(void*,s32); f32 fn_801AFD10(void*,void*,void*,s32,s32,s32);
@@ -5414,7 +5413,7 @@ extern "C" void fn_801255DC(void *arg0) {
  if(fn_801887C4(actor)==0 || M2C_FIELD(arg0,s32 *,0x70)) {
  fn_801B41DC((s32)M2C_FIELD(arg0,void **,0x4C),10);
  fn_801B4214((s32)M2C_FIELD(arg0,void **,0x4C),0x283C);
- ActorVt_v45(M2C_FIELD(arg0, void **, 0x4C),3);
+ ActorVt_v45(M2C_FIELD(arg0,void **,0x4C),3);
  actor=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(arg0,s32 *,0x6C)=1;
  M2C_FIELD(actor,s32 *,0xF0)=M2C_FIELD(arg0,s32 *,0x68);
@@ -5715,9 +5714,9 @@ extern "C" void fn_80126108(void *arg0, s32 arg1) {
     void *p;
 
     s32 eff;
-    s32 alt;
     struct{s32 v;} animId;
     struct{s32 v;} resId;
+    s32 alt;
 
 #define OWN M2C_FIELD(arg0, void **, 0x4C)
 #define OWNI M2C_FIELD(arg0, s32 *, 0x4C)
