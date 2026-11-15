@@ -223,6 +223,14 @@ static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
 }
 
 #pragma pop
+static inline s32 FindHBMEntryR(const s32 *tbl, s32 id, s32 type) {
+    s32 k;
+    s32 ret = -1;
+    for (k = 0; k < 74; k++) {
+        if (id == tbl[k * 2] && tbl[k * 2 + 1] == type) { ret = k; break; }
+    }
+    return ret;
+}
 static inline BOOL HBMChannelsIdle(void *arg0, s32 state) {
     BOOL en = 1;
     s32 k1 = FindHBMEntry(lbl_803D8110, 4, 2);
@@ -2937,15 +2945,12 @@ void fn_80320D60(s32 a0, s32 a1, void *a2);
 s32 fn_80323B50(void *, void *);
 #pragma cplusplus reset
 #pragma cplusplus on
-void fn_80320D60(s32 a0, s32 a1, void *a2) {
-    s32 fn_80323B50(void *, void *);
-    void fn_80317BF0(void *);
-    void fn_8031A0F0(void *);
+extern "C" void fn_80320D60(s32 a0, s32 a1, void *a2) {
     s32 idx;
     const f32 *const pool = lbl_803D80A8;
     void *obj;
     BOOL played;
-    s32 k, st, st1, mode, state;
+    s32 k, k4, k3, k2, k1, st, st1, mode, state;
     BOOL en;
 
     idx = fn_80323B50((void *)a0, (void *)a1);
@@ -2970,7 +2975,7 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
             case 0:
                 if (mode != 0) break;
                 en = 1;
-                if (state != 2 || M2C_FIELD(M2C_FIELD(a0, void **, 0x448), s32 *, 0x14) == 1 || M2C_FIELD(M2C_FIELD(a0, void **, 0x424), s32 *, 0x14) == 1) en = 0;
+                if (!(state == 2 && M2C_FIELD(M2C_FIELD(a0, void **, 0x448), s32 *, 0x14) != 1 && M2C_FIELD(M2C_FIELD(a0, void **, 0x424), s32 *, 0x14) != 1)) en = 0;
                 if (en) {
                     s32 n;
                     obj = M2C_FIELD(a0, void **, 0x424);
@@ -2993,7 +2998,17 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
                 if (mode==0) {
                     s32 n;
                     k=FindHBMEntry(lbl_803D8110,4,2);
-                    if (HBMChannelsIdle((void *)a0, state)) {
+                    en = 1;
+                    k1 = FindHBMEntry(lbl_803D8110, 4, 2);
+                    k2 = FindHBMEntry(lbl_803D8110, 5, 3);
+                    k3 = FindHBMEntry(lbl_803D8110, 4, 0x13);
+                    k4 = FindHBMEntry(lbl_803D8110, 5, 0x14);
+                    if (!(state == 2
+                        && M2C_FIELD(M2C_FIELD((u8 *)a0 + k1 * 4, void **, 0x2F0), s32 *, 0x14) != 1
+                        && M2C_FIELD(M2C_FIELD((u8 *)a0 + k2 * 4, void **, 0x2F0), s32 *, 0x14) != 1
+                        && M2C_FIELD(M2C_FIELD((u8 *)a0 + k3 * 4, void **, 0x2F0), s32 *, 0x14) != 1
+                        && M2C_FIELD(M2C_FIELD((u8 *)a0 + k4 * 4, void **, 0x2F0), s32 *, 0x14) != 1)) en = 0;
+                    if (en) {
                         obj = M2C_FIELD((u8 *)a0 + k * 4, void **, 0x2F0);
                         fn_80317BF0(obj);
                         M2C_FIELD(obj, s32 *, 0x14) = 1;
@@ -3011,7 +3026,17 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
                 } else if (mode==1) {
                     s32 n;
                     k=FindHBMEntry(lbl_803D8110,4,19);
-                    if (HBMChannelsIdle((void *)a0, state)) {
+                    en = 1;
+                    k1 = FindHBMEntry(lbl_803D8110, 4, 2);
+                    k2 = FindHBMEntry(lbl_803D8110, 5, 3);
+                    k3 = FindHBMEntry(lbl_803D8110, 4, 0x13);
+                    k4 = FindHBMEntry(lbl_803D8110, 5, 0x14);
+                    if (!(state == 2
+                        && M2C_FIELD(M2C_FIELD((u8 *)a0 + k1 * 4, void **, 0x2F0), s32 *, 0x14) != 1
+                        && M2C_FIELD(M2C_FIELD((u8 *)a0 + k2 * 4, void **, 0x2F0), s32 *, 0x14) != 1
+                        && M2C_FIELD(M2C_FIELD((u8 *)a0 + k3 * 4, void **, 0x2F0), s32 *, 0x14) != 1
+                        && M2C_FIELD(M2C_FIELD((u8 *)a0 + k4 * 4, void **, 0x2F0), s32 *, 0x14) != 1)) en = 0;
+                    if (en) {
                         obj = M2C_FIELD((u8 *)a0 + k * 4, void **, 0x2F0);
                         fn_80317BF0(obj);
                         M2C_FIELD(obj, s32 *, 0x14) = 1;
@@ -3049,7 +3074,7 @@ case 8: if(mode==2){ k=FindHBMEntry(lbl_803D8110,18,11); obj=M2C_FIELD((u8*)a0+k
     if (played && a2 && M2C_FIELD(M2C_FIELD((u8 *)a0 + *(s32 *)a2 * 4, void **, 0x2AC), u8 *, 0x1C) == 0
         && M2C_FIELD((u8 *)a0 + *(s32 *)a2 * 4, f32 *, 0x220) <= 0.0f) {
         M2C_FIELD((u8 *)a0 + *(s32 *)a2 * 4, f32 *, 0x210) = 3.0f;
-        ((void (*)(void *))fn_8031A0F0)(M2C_FIELD((u8 *)a0 + *(s32 *)a2 * 4, void **, 0x2AC));
+        fn_8031A0F0(M2C_FIELD((u8 *)a0 + *(s32 *)a2 * 4, void **, 0x2AC));
     }
 }
 #pragma pop
