@@ -1076,10 +1076,8 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 #pragma dont_inline off
 #pragma push
 #pragma pool_data off
-#pragma dont_inline off
-typedef struct { s32 a, b, c; } Triple80331020;
-static inline void CopyTriple80331020(Triple80331020 *dst, const Triple80331020 *src) { *dst = *src; }
-__declspec(noinline) void fn_80331020(void *arg0, s32 arg1) {
+#pragma dont_inline on
+void fn_80331020(void *arg0, s32 arg1) {
     typedef struct {
         s32 a;
         s32 b;
