@@ -105,7 +105,7 @@ extern const f32 lbl_80573054;
 static inline s32 GetGaugeLevel(void *data, s32 kind) {
     s32 fn_801C0B18(s32);
     extern s32 lbl_8056FFBC;
-    if (data == NULL) return 0;
+    if ((s32)data == 0) return 0;
     if (kind == 0) {
         s32 index = fn_801C0B18((s32)data);
         return (s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC,u8**,0x50)+index*16,s16*,0x220)/M2C_FIELD(data,s16*,0x7E));
@@ -758,25 +758,34 @@ M2C_FIELD(lastObj,u32*,0xF0)=flags|0x80000000;
 #pragma global_optimizer off
 void fn_80158A6C(void *arg0, s32 arg1) {
     s32 fn_8019F284(s32, s32);
+    s32 fn_801C0B18(s32);
+    f32 fn_80381560(s32);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
     M2C_UNK fn_8015927C(void *, f32);
     M2C_UNK fn_801590DC(void *, f32);
     extern struct Entry804027B8 lbl_804027B8[];
     extern s32 lbl_8056FFBC;
-    extern const f32 lbl_80573048;
-    struct Entry804027B8 *e;
+    extern const f32 lbl_80573048, lbl_80573054, lbl_8057305C;
     s32 level;
+    s32 index;
+    struct Entry804027B8 *e;
+    void *data;
     f32 t;
     void *obj;
 
     e = &lbl_804027B8[arg1];
     if (lbl_804027B8[arg1].enabled == 0) return;
-    level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), arg1);
-    if (level < 1) return;
-    if (level <= 10) goto update;
-    if (level > 10) return;
-update:
-    t = GaugeLevelValue(level);
+    data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
+    if ((s32)data == 0) level = 0;
+    else if (arg1 == 0) {
+        index = fn_801C0B18((s32)data);
+        level = (s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + index * 16, s16 *, 0x220) / M2C_FIELD(data, s16 *, 0x7E));
+    } else if (arg1 == 1) {
+        index = fn_801C0B18((s32)data);
+        level = (s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + index * 16, s16 *, 0x222) / M2C_FIELD(data, s16 *, 0x7E));
+    } else level = 0;
+    if (level < 1 || level > 10) return;
+    t = fn_80381560(level) - lbl_8057305C;
     fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
     obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
     M2C_FIELD(obj, f32 *, 0xA0) = lbl_80573048;
