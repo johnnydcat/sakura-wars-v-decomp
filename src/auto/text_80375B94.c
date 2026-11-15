@@ -9611,6 +9611,7 @@ extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
 extern void (*lbl_80570AC4)(void *);
 CollVec4 tri[3];
+u16 dstIndex, srcIndex;
 u16 *indices;
 u32 i;
 void *mesh;
@@ -9624,11 +9625,10 @@ result=0;
 if(!mesh) return 0;
 nearest=lbl_80575870;
 for(u32 j=0;j<(u32)M2C_FIELD(arg1,s16*,0);j++){
-u16 dstIndex, srcIndex;
 u16 *pair=M2C_FIELD(arg1,u16**,4)+j*2;
 dstIndex=pair[1];
 u32 d=(u16)__lhbrx(&dstIndex,0);
-u32 *in; u32 *out;
+u32 *out; u32 *in;
 srcIndex=M2C_FIELD(arg1,u16**,4)[j*2];
 u32 s=(u16)__lhbrx(&srcIndex,0);
 in=(u32*)((u8*)arg2+s*48);
@@ -9814,8 +9814,8 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 
 #pragma use_lmw_stmw on
 #pragma peephole off
-#pragma opt_prologue on
-#pragma scheduling 603
+#pragma opt_prologue off
+#pragma scheduling 601
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
