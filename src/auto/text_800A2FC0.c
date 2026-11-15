@@ -8478,7 +8478,7 @@ void fn_800B36EC(s32);void fn_800B36FC(s32);void fn_800B371C(s32);void fn_800B37
 void fn_800B3604(void*,void*,void**);
 s32 fn_80346CB0(void*,s32,s32,void*,void*);
 s32 fn_80347700(void*,void*,void*,void*);
-s32 fn_80347E10(void*,void*,s32,void*,void*);s32 fn_80347320(void*,void*,s32,void*,void*);s32 fn_80348000(void*,void*,void*);
+s32 NANDOpenAsync(void*,void*,s32,void*,void*);s32 fn_80347320(void*,void*,s32,void*,void*);s32 NANDCloseAsync(void*,void*,void*);
 M2C_UNK sprintf(s32,void*,...);
 extern const char lbl_803B91E0[];extern char lbl_8043BD00[],lbl_8043BD40[];extern s32 lbl_8056FE64,lbl_8056FE68,lbl_8056FE6C;
 switch(M2C_FIELD(arg0,s32*,0x3C)){
@@ -8503,7 +8503,7 @@ path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;
 lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x191),M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x10));
-if(fn_800B379C(arg0,fn_80347E10(path,(u8*)arg0+0x40,2,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDOpenAsync(path,(u8*)arg0+0x40,2,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
 M2C_FIELD(arg0,s32*,0x3C)++;
 }
 case 31: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -8515,7 +8515,7 @@ M2C_FIELD(arg0,s32*,0x3C)++;
 case 41: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
 case 50: M2C_FIELD(arg0,s32*,0x3C)=50;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,fn_80348000((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
 M2C_FIELD(arg0,s32*,0x3C)++;
 
 case 51: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -8548,7 +8548,7 @@ path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;
 lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x191),lbl_803B91E0+0x1F);
-if(fn_800B379C(arg0,fn_80347E10(path,(u8*)arg0+0x40,2,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDOpenAsync(path,(u8*)arg0+0x40,2,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
 M2C_FIELD(arg0,s32*,0x3C)++;
 }
 case 131: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -8561,7 +8561,7 @@ M2C_FIELD(arg0,s32*,0x3C)++;
 case 141: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
 case 150: M2C_FIELD(arg0,s32*,0x3C)=150;
 lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,fn_80348000((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
+if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
 M2C_FIELD(arg0,s32*,0x3C)++;
 
 case 151: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
@@ -8582,7 +8582,7 @@ case 100:error:
 M2C_FIELD(arg0,s32*,0x3C)=100;fn_8001788C((s32)arg0,(void*)(lbl_803B91E0+0x199));fn_800B3568(arg0);fn_800B3584(arg0,0);break;
 case 300:closeError:
 M2C_FIELD(arg0,s32*,0x3C)=300;lbl_8056FE68=lbl_8056FE64;lbl_8056FE64=-128;lbl_8056FE6C=0;
-if(fn_800B379C(arg0,fn_80348000((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto doneError;
+if(fn_800B379C(arg0,NANDCloseAsync((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto doneError;
 M2C_FIELD(arg0,s32*,0x3C)++;
 case 301:
 if(lbl_8056FE6C!=1)break;fn_800B379C(arg0,lbl_8056FE64);
