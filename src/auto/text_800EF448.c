@@ -9883,7 +9883,6 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     void *p;
     u32 temp;
     u32 temp_a4;
-    TailED64 *t;
 
     obj = fn_800FED50((void *)arg0);
     if (obj != 0) {
