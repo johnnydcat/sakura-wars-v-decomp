@@ -8,6 +8,17 @@ typedef struct { u32 w[3]; u32 pad[2]; } BteDst5_98794;
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 typedef struct { s32 x, y, z; } Vec3_80098794;
+typedef struct { s32 a, b; Vec3_80098794 v; } Entry_80098794;
+Entry_80098794 lbl_803EAFC0x[9];
+u8 lbl_803EB074[0x4C];
+Vec3_80098794 lbl_803EB0C0;
+Vec3_80098794 lbl_803EB0CC;
+Vec3_80098794 lbl_803EB0D8;
+Vec3_80098794 lbl_803EB0E4;
+Vec3_80098794 lbl_803EB0F0;
+Vec3_80098794 lbl_803EB0FC;
+Vec3_80098794 lbl_803EB108;
+Vec3_80098794 lbl_803EB114;
 
 void fn_80098794(void) {
     extern u8 lbl_803EAFC0[];
