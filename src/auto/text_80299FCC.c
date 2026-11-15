@@ -1916,8 +1916,8 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
- CallbackNode *node;
  struct { GroupLink *p; } link;
+ struct { CallbackNode *p; } node;
  CallbackGroup *group;
  if(arg0!=0) {
  if(arg0->handle!=0) {
@@ -1926,9 +1926,9 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
    while(arg0->count!=0) {
     group=link.p->next;
     if(group!=0) {
-     for(node=&group->head;node!=group->head.prev;) {
-      node=node->next;
-      if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
+     for(node.p=&group->head;node.p!=group->head.prev;) {
+      node.p=node.p->next;
+      if(node.p!=0 && node.p->func!=0) node.p->func(node.p->arg0,node.p->arg1,node.p->arg2);
      }
      if(&group->count!=0)fn_802B1800(&group->count,0);
     }
@@ -3173,6 +3173,7 @@ void fn_8029F370(void) {
 #pragma opt_propagation off
 #pragma opt_loop_invariants on
 #pragma opt_strength_reduction off
+#pragma scheduling 604
 M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_UNK fn_80298840(void *);
     extern u8 lbl_80415C70[];
