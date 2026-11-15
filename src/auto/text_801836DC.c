@@ -21380,13 +21380,15 @@ s32 fn_801ACF80(void *arg0) {
  f32 limit, best, value;
  void *manager;
  void *self;
+ void *none;
  s32 offset;
  u32 i;
  void *item;
  void *list;
  self=arg0;
  limit=fn_800B4758(M2C_FIELD(self,s32 *,0x238)+0x7B4);
- M2C_FIELD(self,void **,0x4D4)=(void *)(limit, 0);
+ none=0;
+ M2C_FIELD(self,void **,0x4D4)=none;
  i=0; best=lbl_8057360C; offset=0;
  for (; i<M2C_FIELD((list=M2C_FIELD(self,void **,0x8C)),u32 *,0xCE4); offset+=4,i++) {
  item=**(void ***)((u8 *)list+offset+0xCE8);
@@ -25053,9 +25055,9 @@ u64 fn_803AD5E0(s32, s32);
 #pragma dont_inline off
 #pragma always_inline on
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
-    s64 w;
-    w = fn_803AD5E0(src, 0);
-    M2C_FIELD(obj, s64 *, 0x14) = w;
+    Word801CE w;
+    w.v = fn_803AD5E0(src, 0);
+    M2C_FIELD(obj, Word801CE *, 0x14).v = w.v;
 }
 #pragma pop
 
@@ -26415,11 +26417,11 @@ void fn_801B8538(s32 arg0) {
     void *p;
     void *manager;
     void *other;
+    struct Pointer {void *p;} q;
     void *posQ;
     void *posOther;
     void *mp;
     void *src;
-    struct Pointer {void *p;} q;
     u32 flags, mask;
     s32 state;
     s32 cond;
