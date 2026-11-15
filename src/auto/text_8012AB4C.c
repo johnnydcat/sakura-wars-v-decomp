@@ -125,7 +125,7 @@ struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtu
 extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
 #pragma cplusplus reset
 static inline s32 IsMiddle48220(s32 i,s32 start,s32 count) { s32 result=0; if(start+count<=i && i<start+count*2)result=1;return result; }
-static inline s32 IsLast48220(s32 i,s32 start,s32 count,s32 *e) { s32 result=0; s32 first=count*2+(e[7]+start); if(first<=i && i<e[8]+first)result=1;return result; }
+static inline s32 IsLast48220(s32 i,s32 start,s32 count,s32 *e) { s32 base=e[7]+start; s32 result=0; s32 first=count*2+base; if(first<=i && i<e[8]+first)result=1;return result; }
 static inline void SetFloat48220(void *p,s32 offset,f32 value) { M2C_FIELD(p,f32*,offset)=value; M2C_FIELD(p,u32*,0xf0)|=0x80000000; }
 static inline s16 ActorHP46798(void *actor) { return M2C_FIELD(actor,s16*,0x7C); }
 
@@ -17952,10 +17952,11 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s16 x1, x2, y1, y2;
     s16 sx, sy, px, py;
     s16 cx1, cx2, cy1, cy2;
-    s32 swap, rx, ry;
+    s16 count;
     void *posA, *posB, *obj;
+    s32 swap, rx, ry;
     s16 prevX, prevY;
-    s16 i, count, ady;
+    s16 i, ady;
     f32 height, scale;
     u32 flags;
     s32 kind;
@@ -20474,7 +20475,7 @@ u32 ids[4];s32 j;
 s32 *e; void *obj,*root,*manager;
 M2C_FIELD(self,s32*,0x19c)=fn_8019F8C0((s32)self+0x34);
 fn_8014BEA0(self);
-for(i=1;i<10;i++){if(M2C_FIELD(&lbl_80401440[i],s32*,0)==M2C_FIELD(self,s32*,0x19c)){M2C_FIELD(self,s32*,0x198)=i;break;}}
+for(i=1;i<10;i++){e=(s32*)&lbl_80401440[i];if(e[0]==M2C_FIELD(self,s32*,0x19c)){M2C_FIELD(self,s32*,0x198)=i;break;}}
 if(M2C_FIELD(self,s32*,0x198)<0)M2C_FIELD(self,s32*,0x198)=0;
 e=(s32*)&lbl_80401440[M2C_FIELD(self,s32*,0x198)];
 manager=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x90):0;
@@ -20492,8 +20493,8 @@ if(!IsLast48220(count,start,i,e))M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],u
 }
 switch(M2C_FIELD(self,s32*,0x48)){
 case 1:
-count=e[5];start=e[3]+1;
-for(i=0;i<M2C_FIELD(self,s32*,0x64);i++)if(!IsMiddle48220(i,start,count)){M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1f8)=lbl_80572F04;M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1fc)=lbl_80572F04;}
+i=e[5];start=e[3]+1;
+for(count=0;count<M2C_FIELD(self,s32*,0x64);count++)if(!IsMiddle48220(count,start,i)){M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],f32*,0x1f8)=lbl_80572F04;M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],f32*,0x1fc)=lbl_80572F04;}
 break;
 case 2:
 start=e[3]+1;
