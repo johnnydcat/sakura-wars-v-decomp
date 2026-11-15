@@ -21362,7 +21362,6 @@ void fn_801ACEB4(void *arg0, void *arg1) {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma opt_strength_reduction off
 s32 fn_801ACF80(void *arg0) {
  s32 fn_801C113C(void *);
@@ -21376,8 +21375,10 @@ s32 fn_801ACF80(void *arg0) {
  u32 i;
  void *item;
  void *list;
+ void **slot;
+ slot=(void **)((u8 *)arg0+0x4D4);
  limit=fn_800B4758(M2C_FIELD(arg0,s32 *,0x238)+0x7B4);
- M2C_FIELD(arg0,void **,0x4D4)=0;
+ *slot=0;
  i=0; best=lbl_8057360C; offset=0;
  for (; i<M2C_FIELD((list=M2C_FIELD(arg0,void **,0x8C)),u32 *,0xCE4); offset+=4,i++) {
  item=**(void ***)((u8 *)list+offset+0xCE8);
@@ -21389,9 +21390,9 @@ s32 fn_801ACF80(void *arg0) {
  manager=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void **,0x88):0;
  value=fn_801C3C78(manager,0,arg0,item,a,b,0,0);
  }
- if (!(best<=value)) { best=value; M2C_FIELD(arg0,void **,0x4D4)=item; }
+ if (!(best<=value)) { best=value; *slot=item; }
  }
- return M2C_FIELD(arg0,void **,0x4D4)!=0;
+ return *slot!=0;
 }
 #pragma pop
 static inline void *fn_801AD110_Find(void *mgr, s32 id) {
@@ -30325,8 +30326,10 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     tbl = (u32 *) lbl_8056FF68;
     b = tbl[ib];
     a = tbl[ia];
-    if ((a & 0xF) == (b & 0xF) && ((a >> 4) & 0xF) == ((b >> 4) & 0xF)) {
-        ret = 1;
+    if ((a & 0xF) == (b & 0xF)) {
+        if (((a >> 4) & 0xF) == ((b >> 4) & 0xF)) {
+            ret = 1;
+        }
     }
     return ret;
 }
