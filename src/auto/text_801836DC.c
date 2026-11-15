@@ -37419,23 +37419,6 @@ static inline void *MakeNode_801D0FF0(void *mem, void *owner) {
     }
     return fn_800CC838(mem, (s32)owner, kind);
 }
-static inline void *NodeNew_801D0FF0(void *mem, s32 owner, u32 flags) {
-    s32 kind = 4;
-    if (flags & 0x800) {
-        kind = 5;
-    }
-    return fn_800CC838(mem, owner, kind);
-}
-static inline s32 NodeKind_801D0FF0(void *owner) {
-    s32 kind = 4;
-    if (M2C_FIELD(owner, u32 *, 4) & 0x800) {
-        kind = 5;
-    }
-    return kind;
-}
-static inline void *NodeCtor_801D0FF0(void *mem, void *owner, s32 kind) {
-    return fn_800CC838(mem, (s32)owner, kind);
-}
 #pragma pop
 #pragma dont_inline off
 extern "C" void fn_801D0FF0(void *arg0) {
@@ -37621,11 +37604,7 @@ extern "C" void fn_801D0FF0(void *arg0) {
         fn_801CFE44(M2C_FIELD(arg0, void **, 0xCC), 1, 1, 0);
         node = fn_8001787C(0x8C);
         if (node) {
-            s16 kind = 4;
-            if (M2C_FIELD(arg0, u32 *, 4) & 0x800) {
-                kind = 5;
-            }
-            node = fn_800CC838(node, (s32)arg0, kind);
+            node = MakeNode_801D0FF0(node, arg0);
         }
         M2C_FIELD(arg0, void **, 0xD0) = node;
         M2C_FIELD(arg0, s32 *, 0x58)++;
