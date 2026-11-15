@@ -64,7 +64,11 @@ static inline u32 StrNodeDifferent(u8 *a, s32 b) { s32 fn_8021C530(u8 *,s32); re
 
 typedef struct { f32 x, y, z, w; } V4M;
 typedef struct { u32 a, b, c, d; } U4;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void U4_Clear(U4 *p) { p->a = 0; p->b = 0; p->c = 0; p->d = 0; }
+#pragma pop
 void fn_803A1240(f32 *, const f32 *, const f32 *);
 void fn_803A12B0(f32 *, const f32 *, f32);
 void fn_803A11D0(f32 *, const f32 *, const f32 *);
@@ -18207,7 +18211,7 @@ if(!num)num=256;
 M2C_FIELD(state,s32*,0x64)=kind; M2C_FIELD(state,u32*,0x6C)=low;
 kind=M2C_FIELD(state,s32*,0x64);
 M2C_FIELD(state,s32*,0x68)=num;
-switch((s32)kind) {
+switch(kind) {
 case 0: p+=4;goto success;
 case 0x01000000: low=M2C_FIELD(state,u32*,0x6C); M2C_FIELD(state,s32*,8)=1; M2C_FIELD(state,s32*,0)=low&255; M2C_FIELD(state,s32*,4)=(low>>8)&255; p+=4; goto success;
 case 33554432:p+=4;goto success;
