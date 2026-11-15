@@ -1232,6 +1232,9 @@ static inline void HookReportInvoke(void *report, void *message) {
 static inline HookCallback *BteCallback1(HookState *state) {
     return &state->callbacks[1];
 }
+static inline HookCallback *HookCallbackAt(HookState *state, s32 i) {
+    return &state->callbacks[i];
+}
 static inline void HookReportSlot(HookState *state, const u8 *message) {    void fn_80249920(s32, M2C_UNK, s32, s32);
     if (message == NULL) HookReportInvoke(&state->report, NULL);
     else {
