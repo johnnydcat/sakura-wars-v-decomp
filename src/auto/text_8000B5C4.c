@@ -19794,8 +19794,6 @@ static inline void fn_80031924_Apply(void *p, void *obj, f32 s) {
         s * M2C_FIELD(obj, f32 *, 0x50) + ReadSwapF32((f32 *)((u8 *)p + 0x20)));
 }
 
-#pragma push
-#pragma opt_lifetimes off
 extern "C" void fn_80031924(void *arg0) {
 s32 fn_80381544(f32);
 f32 fn_80022DB8(void *,u32);
@@ -30173,6 +30171,7 @@ void fn_8004B8A0(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_8004B8E0(void *arg0) {
     u32 raw;
+    u32 sw;
     u32 count;
     u32 i;
     f32 scale;
@@ -30184,8 +30183,8 @@ extern "C" void fn_8004B8E0(void *arg0) {
         return;
     }
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
-    scale = fn_80023768(ABDA_SWAP32(raw),
-                        M2C_FIELD(arg0, f32 *, 0x34),
+    sw = ABDA_SWAP32(raw);
+    scale = fn_80023768(sw, M2C_FIELD(arg0, f32 *, 0x34),
                         ReadParticleFloat398CC(arg0, 0x10),
                         ReadParticleFloat398CC(arg0, 0x14));
     raw = *M2C_FIELD(M2C_FIELD(arg0, u32 **, 0x2C), u32 **, 0);
