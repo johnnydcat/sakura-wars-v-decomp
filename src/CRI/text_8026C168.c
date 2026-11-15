@@ -119,7 +119,8 @@ static inline s32 CriInitSlotsStartChk8026DA70(void *entries, s32 count) {
 static inline s32 CriInitSlotsStartLt8026DA70(void *entries, s32 count) {
   s32 i;
   s32 *base=(s32*)entries;
-  for(i=0;i<count;i++) base[i*0x4C]=1;
+  i=0;
+  while(i<count) { base[i*0x4C]=1; i++; }
   if(i<count) return 1;
   fn_8026C194();
   fn_8026D804();
