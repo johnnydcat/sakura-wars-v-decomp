@@ -6351,7 +6351,6 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *mgr;
     u8 *p;
     s32 i;
-    s32 cur;
     s32 j;
     s32 k;
     s16 v;
@@ -6389,28 +6388,28 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
             }
         }
     }
-    cur = M2C_FIELD(arg1, s32 *, 0x14) % 64;
-    ring[cur].a = M2C_FIELD(arg0, s16 *, 0xDD0);
-    e = &ring[cur];
+    i = M2C_FIELD(arg1, s32 *, 0x14) % 64;
+    ring[i].a = M2C_FIELD(arg0, s16 *, 0xDD0);
+    e = &ring[i];
     if (arg2 != 0) {
         e->b = 0;
     } else if (M2C_FIELD(arg1, s32 *, 0x14) == 0 && ring[0].b == -1) {
         ring[0].b = 0;
     } else {
         for (j = 0; j < 64; j++) {
-            k = (cur - j + 63) % 64;
+            k = (i - j + 63) % 64;
             previous=&ring[k];
             if (previous->a != -1) {
-                ring[cur].b = previous->a + previous->b;
+                ring[i].b = previous->a + previous->b;
                 break;
             }
         }
     }
-    M2C_FIELD(arg0, s16 *, 0xDD2) = ring[cur].b;
+    M2C_FIELD(arg0, s16 *, 0xDD2) = ring[i].b;
     if (M2C_FIELD(arg1, s32 *, 0x18) == 3 && e->a != 0) {
         p = M2C_FIELD(mgr, u8 **, 0xEC);
         if (p != NULL) {
-            v = e->a + ring[cur].b;
+            v = e->a + ring[i].b;
             ring[M2C_FIELD(p, s32 *, 0x7C) % 64].b = v;
             M2C_FIELD(M2C_FIELD(mgr, u8 **, 0xEC), s16 *, 0x3A) = v;
             p = M2C_FIELD(mgr, u8 **, 0xEC);
@@ -10314,6 +10313,11 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
     M2C_FIELD(p, s32 *, 0xDD4) = arg1;
     return 0;
 }
+
+#pragma push
+#pragma always_inline on
+static inline s32 ClampNeg1_8027E224(s32 v) { return v >= 0 ? v : -1; }
+#pragma pop
 
 #pragma push
 #pragma optimization_level 1
