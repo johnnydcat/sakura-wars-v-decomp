@@ -257,6 +257,7 @@ s32 fn_80214964(void) {
 #pragma scheduling reset
 #pragma push
 #pragma opt_lifetimes off
+#pragma scheduling 7450
 s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -265,14 +266,12 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
     s32 level;
-    s32 saved;
 
     level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *)arg0, (arg1 + 3) & ~3);
-    saved = level;
     lbl_80570058 = 0;
     lbl_80570050 = 0;
-    OSRestoreInterrupts(saved);
+    OSRestoreInterrupts(level);
     return 0;
 }
 #pragma opt_lifetimes reset
@@ -295,18 +294,14 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 size;
     u32 addr;
     s32 level;
-    u8 cnt;
 
     level = OSDisableInterrupts();
     do {
         fn_80214F44(0x34000000, &spA, 1);
     } while (spA & 4);
     size = (arg1 + 3) & ~3;
-    cnt = lbl_8056F588;
-    cnt++;
-    lbl_8056F588 = cnt;
-    addr = EXI_bufAddr(cnt) | 0x80000000;
-    while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
+    addr = EXI_nextBuffer(&lbl_8056F588);
+    while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
     }
     do {
         fn_80214F44(0x34000000, &sp9, 1);
@@ -349,8 +344,8 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     if (dir == 0) {
         u8 *data = arg0;
         v = *(volatile u32 *)0xCD006838;
-        for (i = 0; i < len; i++) {
-            *data++ = v >> ((3 - i) * 8);
+        for (i = 0; i < len; i++, data++) {
+            *data = v >> ((3 - i) * 8);
         }
     }
     return 1;
