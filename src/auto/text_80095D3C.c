@@ -41,4 +41,7 @@ void fn_80095D3C(void) {
     lbl_803EAB48[3].pos = lbl_803C9750;
 }
 #pragma scheduling reset
-#pragma scheduling reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30F4)(void) = fn_80095D3C;
+#pragma force_active reset
