@@ -12739,6 +12739,7 @@ s32 fn_80103A4C(void *arg0, void *arg1) {
 }
 
 #pragma push
+#pragma scheduling 7455
 void fn_80103ABC(s32 arg0, s32 arg1) {
     M2C_UNK fn_801CBE8C(s32);
     extern const f32 lbl_80572608;
