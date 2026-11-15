@@ -889,8 +889,8 @@ for(;;){
 stateFlags=M2C_FIELD(arg0,u32*,4);
 node=M2C_FIELD(arg0,u8**,0x60);
 M2C_FIELD(arg0,s32*,0x5c)=0;
-M2C_FIELD(arg0,u32*,4)&=0x7fffffff;
 M2C_FIELD(arg0,u32*,4)=stateFlags&0xdfffffff;
+M2C_FIELD(arg0,u32*,4)&=0x7fffffff;
 if(!node)return;
 if(M2C_FIELD(node,u32*,0)!=2)break;
 fn_80095484(arg0,node);
