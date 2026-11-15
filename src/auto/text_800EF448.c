@@ -15949,11 +15949,11 @@ extern const f32 lbl_805726D0, lbl_805726DC;
    mark the transform dirty. */
 static inline void ResetPlacement80108E04(void *p) {
     u32 a, b;
+    a = M2C_FIELD(p, u32 *, 0xA4) | 0x2000000;
+    b = M2C_FIELD(p, u32 *, 0xB0) | 0x40;
     M2C_FIELD(p, s32 *, 0xEC) = 0;
     M2C_FIELD(p, s32 *, 0xF0) = 0xC000;
     M2C_FIELD(p, s32 *, 0xF4) = 0;
-    a = M2C_FIELD(p, u32 *, 0xA4) | 0x2000000;
-    b = M2C_FIELD(p, u32 *, 0xB0) | 0x40;
     M2C_FIELD(p, u32 *, 0xA4) = a;
     M2C_FIELD(p, u32 *, 0xB0) = b;
 }
