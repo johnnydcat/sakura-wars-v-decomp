@@ -241,8 +241,8 @@ static inline void *GetCtx_801D2AD8(void) {
 }
 #pragma opt_lifetimes off
 #pragma global_optimizer on
-#pragma opt_lifetimes off
-#pragma global_optimizer off
+#pragma opt_lifetimes on
+#pragma global_optimizer on
 void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
     s32 fn_8007ECAC(void);
     void *fn_80095D1C(s32);
