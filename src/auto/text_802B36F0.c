@@ -1074,7 +1074,8 @@ Reader4C60 reader;
 u16 code;
 f32 top;
 f64 lh;
-Rect4C60 r = {lbl_80575244,lbl_80575244,lbl_80575244,lbl_80575244};
+Rect4C60 maxRect;
+maxRect.l = lbl_80575244; maxRect.t = lbl_80575244; maxRect.r = lbl_80575244; maxRect.b = lbl_80575244;
 ((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, w->base.font);
 rect->l = lbl_80575244;
 rect->r = lbl_80575244;
@@ -1082,21 +1083,23 @@ top = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.
 rect->t = lbl_80575244 > top ? top : lbl_80575244;
 lh = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0);
 rect->b = lbl_80575244 < lh ? lh : lbl_80575244;
+maxRect.l = rect->l; maxRect.t = rect->t; maxRect.r = rect->r; maxRect.b = rect->b;
 prev = 0;
 reader.p = start;
 code = (reader.*reader.next)();
 while (reader.p <= end) {
 if (code < ' ') {
 s32 op;
+Rect4C60 r;
 r.t = lbl_80575244; r.r = lbl_80575244; r.b = lbl_80575244;
 ctx.str = reader.p;
 ctx.flags = !space;
 r.l = x;
 w->base.x = x;
 if (useLimit && code != '\n' && prev != 0) {
+Context4C60 ctx2 = ctx;
 Writer4C60 copy;
 Rect4C60 r2;
-Context4C60 ctx2 = ctx;
 M2C_FIELD(&copy, s32 *, 0x00) = M2C_FIELD(w, s32 *, 0x00);
 M2C_FIELD(&copy, s32 *, 0x04) = M2C_FIELD(w, s32 *, 0x04);
 M2C_FIELD(&copy, s32 *, 0x08) = M2C_FIELD(w, s32 *, 0x08);
@@ -2418,11 +2421,12 @@ f32 scale;
 bool space = 0;
 bool over = 0;
 const char *prev;
+Rect4C60 maxR = {lbl_80575244,lbl_80575244,lbl_80575244,lbl_80575244};
 Reader4C60 reader;
 u16 code;
 f32 top;
-f64 lh;
-Rect4C60 r = {lbl_80575244,lbl_80575244,lbl_80575244,lbl_80575244};
+f32 lh;
+Rect4C60 r;
 ((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, w->base.font);
 rect->l = lbl_80575244;
 rect->r = lbl_80575244;
@@ -2430,7 +2434,7 @@ rect->r = lbl_80575244;
 rect->t = lbl_80575244 > top ? top : lbl_80575244;
 { s32 h=w->base.font ? ((Font4C60 *)w->base.font)->height() : 0; f32 scale=w->base.scaleY; f32 height=(f32)h; lh=w->lineSpace+height*scale; }
 rect->b = lbl_80575244 < lh ? lh : lbl_80575244;
-r.l=rect->l;r.t=rect->t;r.r=rect->r;r.b=rect->b;
+maxR.l=rect->l;maxR.t=rect->t;maxR.r=rect->r;maxR.b=rect->b;
 prev = 0;
 reader.p = start;
 code = (reader.*reader.next)();
