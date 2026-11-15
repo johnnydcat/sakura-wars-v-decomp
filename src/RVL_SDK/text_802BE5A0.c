@@ -4423,26 +4423,6 @@ M2C_FIELD((u8*)*arg1+b,u8*,0x34)=0;
 M2C_FIELD((u8*)*arg1+a,u8*,14)=arg2;
 }
 
-typedef struct {
-    u8 pad[0x2A];
-    u16 button;
-    s16 lx;
-    s16 rx;
-    s16 ly;
-    s16 ry;
-    u8 tl;
-    u8 tr;
-} ClStatusFmt;
-static inline void ClParseFormat1(void **status, u8 *d) {
-    ((ClStatusFmt *)(*status))->lx = (s16)((d[0] & 0x3F) << 4);
-    ((ClStatusFmt *)(*status))->rx = (s16)((d[1] & 0x3F) << 4);
-    { s16 a=d[0]>>3,b=d[1]>>5; a&=0x18; b&=6; ((ClStatusFmt *)(*status))->ly=(s16)((s16)(d[2]>>7)|(a|b))<<5; }
-    ((ClStatusFmt *)(*status))->ry = (s16)((d[2] & 0x1F) << 5);
-    ((ClStatusFmt *)(*status))->tl = (u8)(((((s16)(d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
-    ((ClStatusFmt *)(*status))->tr = (u8)((d[3] & 0x1F) << 3);
-    ((ClStatusFmt *)(*status))->button = ((d[4] << 8) | d[5]) ^ 0xFFFF;
-}
-
 #pragma push
 #pragma opt_lifetimes off
 void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
@@ -4492,8 +4472,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      len = d[4];
-      ((ClStatus *) (*status))->button = ((len << 8) | d[5]) ^ 0xFFFF;
+      ((ClStatus *) (*status))->button = (u16)(((u16)(d[4] << 8)) | d[5]) ^ 0xFFFF;
       break;
 
   }
