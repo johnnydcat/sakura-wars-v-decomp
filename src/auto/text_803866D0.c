@@ -642,6 +642,7 @@ typedef struct Color4f {
 static inline u32 PackColor893C8(const Color4f *c) { extern const f32 lbl_805758EC; u32 lo=(u8)(s32)(lbl_805758EC*c->r); u32 hi=((s32)(lbl_805758EC*c->b)<<16)&0xFF0000; lo=(lo&~0xFF00)|(((s32)(lbl_805758EC*c->g)<<8)&0xFF00); hi=(hi&~0xFF000000)|((s32)(lbl_805758EC*c->a)<<24); return lo|hi; }
 static inline Color4f ScaleColor893C8(const Color4f *c, f32 w) { Color4f r; r.r=c->r*w; r.g=c->g*w; r.b=c->b*w; r.a=c->a*w; return r; }
 static inline Color4f AddColor893C8(const Color4f *a, const Color4f *b) { Color4f r; r.r=a->r+b->r; r.g=a->g+b->g; r.b=a->b+b->b; r.a=a->a+b->a; return r; }
+static inline f32 Weight893C8(f32 *w, s32 i) { return w[i]; }
 #pragma pop
 #pragma push
 #pragma dont_inline off
@@ -3094,7 +3095,7 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     extern u8 lbl_8056D908[];
     u16 spA;
     u16 sp8;
-    u32 a;
+    u16 a;
     u16 b;
     s32 i;
     u16 *p;
@@ -3106,7 +3107,6 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
             spA = p[1];
             a = __lhbrx(&spA, 0);
             sp8 = p[0];
-            a = (u16)a;
             b = __lhbrx(&sp8, 0);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
@@ -6526,9 +6526,9 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     if (arg0 == 4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
+    arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
     arg2 = arg3 >> 2;
     arg3 = (arg3 & 3) + ((arg4 & 3) << 2);
-    arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
     return (((arg2 + arg1) << 4) + arg3) * (arg0 >> 3);
 }
 #pragma global_optimizer reset
@@ -7226,34 +7226,32 @@ void fn_803941C8(void) {
 #pragma opt_propagation off
 #pragma opt_common_subs off
 void fn_803942C4(s32 arg0, s32 arg1, u32 arg2) {
-M2C_UNK GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);            
-M2C_UNK fn_80314D70(u8 *, s32, u16, u16, s32, s32, s32, s32); 
-M2C_UNK fn_80314F80(void *, s32, u16, u16, s32, s32, s32, s32, s32); 
-M2C_UNK fn_80314FD0(u8 *, s32, s32, f32, f32, f32, s32, s32, s32); 
-M2C_UNK GXLoadTexObj(u8 *, s32);                         
-M2C_UNK GXInitTlutObj(void *, s32, s32, u16);                    
-M2C_UNK GXLoadTlut(void *, s32);                            
-M2C_UNK GXSetTevColorIn(s32, s32, s32, s32, s32);                     
-M2C_UNK GXSetTevAlphaIn(s32, s32, s32, s32, s32);                     
-M2C_UNK GXSetTevColorOp(s32, s32, s32, s32, s32, s32);                 
-M2C_UNK GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);                 
-M2C_UNK GXSetTevKColorSel(s32, s32);                              
-M2C_UNK GXSetTevSwapMode(s32, s32, s32);                           
-M2C_UNK GXSetTevSwapModeTable(s32, s32, s32, s32, s32);                  
-M2C_UNK GXSetTevOrder(s32, s32, s32, s32);                    
-s32 fn_80393BFC(s32, s32);                    
-s32 fn_80393C04(s32, s32);                            
-s32 fn_80393C0C(s32, s32);                            
-s32 fn_80393C14(s32, u32, s32, s32, s32);                 
-
+M2C_UNK GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
+M2C_UNK fn_80314D70(u8 *, s32, u16, u16, s32, s32, s32, s32);
+M2C_UNK fn_80314F80(void *, s32, u16, u16, s32, s32, s32, s32, s32);
+M2C_UNK fn_80314FD0(u8 *, s32, s32, f32, f32, f32, s32, s32, s32);
+M2C_UNK GXLoadTexObj(u8 *, s32);
+M2C_UNK GXInitTlutObj(void *, s32, s32, u16);
+M2C_UNK GXLoadTlut(void *, s32);
+M2C_UNK GXSetTevColorIn(s32, s32, s32, s32, s32);
+M2C_UNK GXSetTevAlphaIn(s32, s32, s32, s32, s32);
+M2C_UNK GXSetTevColorOp(s32, s32, s32, s32, s32, s32);
+M2C_UNK GXSetTevAlphaOp(s32, s32, s32, s32, s32, s32);
+M2C_UNK GXSetTevKColorSel(s32, s32);
+M2C_UNK GXSetTevSwapMode(s32, s32, s32);
+M2C_UNK GXSetTevSwapModeTable(s32, s32, s32, s32, s32);
+M2C_UNK GXSetTevOrder(s32, s32, s32, s32);
+s32 fn_80393BFC(s32, s32);
+s32 fn_80393C04(s32, s32);
+s32 fn_80393C0C(s32, s32);
+s32 fn_80393C14(s32, u32, s32, s32, s32);
 extern u8 lbl_8056DE54[];
 extern s32 lbl_8056E020[];
 extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056EAF0[];
 extern u8 lbl_8056FBAC;
 extern f32 lbl_805759B0;
-
-
+    const Data803DB500 *d = (const Data803DB500 *)lbl_803DB500;
     TexSetupTable table, defaults;
     TexSetupTriple t80, t40, t20;
     TexSetupContext context;
@@ -7277,7 +7275,7 @@ extern f32 lbl_805759B0;
     u8 *temp_r28;
     u8 *temp_r5;
 
-    table=*(const TexSetupTable*)lbl_803DB500;
+    table=d->table;
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -7285,11 +7283,11 @@ extern f32 lbl_805759B0;
         ctx->coord = fn_80393C0C(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x88));
         ctx->mapping = (u8*)&table + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) * 0xC);
         if ((u32)arg2==0x80) {
-t80=*(const TexSetupTriple*)(lbl_803DB500+0x30);ctx->settings=t80;} else if ((u32)arg2==0x40) {
-t40=*(const TexSetupTriple*)(lbl_803DB500+0x3C);ctx->settings=t40;} else if ((u32)arg2==0x20) {
-t20=*(const TexSetupTriple*)(lbl_803DB500+0x48);ctx->settings=t20;} else {                                    
+t80=d->t80;ctx->settings=t80;} else if ((u32)arg2==0x40) {
+t40=d->t40;ctx->settings=t40;} else if ((u32)arg2==0x20) {
+t20=d->t20;ctx->settings=t20;} else {
             temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
-            defaults=*(const TexSetupTable*)(lbl_803DB500+0x58);
+            defaults=d->defaults;
             ctx->settings=*(TexSetupTriple*)temp_r28;
             if ((s32) arg2 == 0) {
                 ctx->settings.v[2] = 0x3C;
@@ -9610,9 +9608,9 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma auto_inline off
-M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip){
+M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,u32 width,u32 height,s32 mip){
 s32 n9;u32 tiles9,y9,x9;
-u8 *data=(u8*)dataArg;u8 *src;u32 width=widthArg;
+u8 *data=(u8*)dataArg;u8 *src;
 void DCFlushRange(void*,u32);void fn_8039EBFC();
 extern const u16 lbl_803DB640[];extern const u32 lbl_803DB680[];
 u16 plane1[16],plane2[16];
@@ -17397,17 +17395,21 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     VifStateA9C20 s;
     s32 out[9]; u32 colWord,rowWord,maskWord,word;
     const u8 *src; u8 *dst; s32 *values;
-    s32 kind,num,valid,more,i,vn,vl,n;
     u32 hdr,low,mask;
+    s32 kind,num,valid,more,i,vn,vl,n;
     s32 k,cl;
     VifStateA9C20 *st;
     s32 bytes;
     const u8 *p;
-    register s32 *outp = out;
-    register s32 *rowvp = (s32 *)s.row;
-    register s32 *colvp = (s32 *)s.col;
-    register u8 *statep = (u8 *)&s;
+    register s32 *outp;
+    register s32 *rowvp;
+    register s32 *colvp;
+    register u8 *statep;
 
+    statep = (u8 *)&s;
+    rowvp = (s32 *)s.row;
+    colvp = (s32 *)s.col;
+    outp = out;
     s.cl = 1;
     s.wl = 1;
     s.cycleSet = 0;
