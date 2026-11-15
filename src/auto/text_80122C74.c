@@ -4367,11 +4367,11 @@ static const ActorPreset tbl1[52] = {
     {2002, 1, -22.0f, 28.0f, -24.0f, 0, 0},
     {2005, 1, 0.0f, -3.0f, 12.0f, 0, -0x238E},
 };
-static const ActorPreset tbl2[1];
-static const ActorPreset tbl3[1];
-static const f32 lbl_803BE118[16];
-static const f32 lbl_803BE158[4];
-static const f32 lbl_803BE168[3][4];
+static const ActorPreset tbl2[1] = {{0}};
+static const ActorPreset tbl3[1] = {{0}};
+static const f32 lbl_803BE118[16] = {1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f};
+static const f32 lbl_803BE158[4] = {1.0f,1.0f,1.0f,1.0f};
+static const f32 lbl_803BE168[3][4] = {{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f}};
 #pragma cplusplus reset
 
 #pragma fp_contract off
