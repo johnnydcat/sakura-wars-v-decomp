@@ -8817,9 +8817,8 @@ void fn_80245DA8(void);
 #pragma cplusplus reset
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state;
+ HookState *state = &lbl_80460E38;
  struct { s32 *p; } counts;
- state=&lbl_80460E38;
  state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
@@ -10448,6 +10447,7 @@ void fn_80249188(void) {
     }
     p[0x9DC / 4] = 1;
 }
+#pragma global_optimizer reset
 #pragma opt_propagation reset
 #pragma cplusplus off
 void fn_80249230(void);
