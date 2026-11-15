@@ -252,17 +252,6 @@ struct DtorObj8032 {
     virtual ~DtorObj8032();
 };
 
-struct Obj8032A3F0 {
-    void *vtbl;
-    u8 pad04[0xC];
-    u32 size;
-    void *head;
-    u8 pad18[4];
-    u32 size2;
-    u8 pad20[8];
-    DtorObj8032 *child;
-};
-
 struct VObj8032A3 {
     virtual void s0();
     virtual void s1();
