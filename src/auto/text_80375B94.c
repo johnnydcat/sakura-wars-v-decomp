@@ -6046,7 +6046,6 @@ blk=heap+(hdr-0x30);
 *(s32*)(blk+44)=0;
 return 1;
 }
-#pragma opt_common_subs reset
 void *fn_8037D63C(s32 arg0,s32 size,s32 tag){
  extern u8 lbl_80485A49[];
  u8 *heap=fn_8037D4C8((s32*)arg0,tag); u8 *block,*alloc,*next; u8 **link; u8 *freeNext; u8 **freeLink; u32 rem;
