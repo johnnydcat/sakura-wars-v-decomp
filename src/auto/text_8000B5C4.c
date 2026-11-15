@@ -45506,8 +45506,8 @@ if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-a=((Tbl6EB54 *)lbl_803E7708)->m0;
-b=((Tbl6EB54 *)lbl_803E7708)->m1;
+a=(s32 *)(lbl_803E7708+0);
+b=(s32 *)(lbl_803E7708+0x10);
 while(p) {
 fn_8039F0F0((f32)x,(f32)y,base+0x208,
 M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
