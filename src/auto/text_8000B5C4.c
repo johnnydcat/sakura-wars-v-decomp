@@ -19810,7 +19810,6 @@ t*M2C_FIELD(arg0,f32*,0x48)+ReadSwapF32((f32*)((u8*)p+0x10)),
 t*M2C_FIELD(arg0,f32*,0x4C)+ReadSwapF32((f32*)((u8*)p+0x18)),
 t*M2C_FIELD(arg0,f32*,0x50)+ReadSwapF32((f32*)((u8*)p+0x20)));
 }
-#pragma pop
 #pragma cplusplus reset
 void fn_80031A3C(void *arg0) {
     M2C_UNK fn_80022D84(void *);
