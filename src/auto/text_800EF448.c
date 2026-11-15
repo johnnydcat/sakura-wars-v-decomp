@@ -9862,7 +9862,6 @@ s32 fn_800FED50(void *arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_aliasing on
-#pragma scheduling 604
 void fn_800FED64(s32 arg0, s32 arg1) {
     extern Vec4i_ED64 lbl_803BC860;
     extern Vec4i_ED64 lbl_803BC870;
