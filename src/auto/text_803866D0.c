@@ -12777,7 +12777,6 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  }
  }
 }
-#pragma scheduling reset
 #pragma opt_prologue off
 
 #pragma dont_inline on
