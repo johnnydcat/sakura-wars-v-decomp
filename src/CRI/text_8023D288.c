@@ -10419,6 +10419,7 @@ void fn_80249188(void);
 #pragma cplusplus off
 void fn_80249188(void);
 #pragma cplusplus reset
+#pragma global_optimizer off
 void fn_80249188(void) {
     M2C_UNK fn_802BB4A0(void);
     M2C_UNK fn_80245990(s32, s32);
