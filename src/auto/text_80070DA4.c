@@ -30,7 +30,7 @@ static inline void Finish74134(void *p) {
     zero=0;
     fn_8009429C(p,&zero);
 }
-static void *AppendCell74134(void *cell, void *v, const char *s, s32 len) {
+static inline void *AppendCell74134(void *cell, void *v, const char *s, s32 len) {
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     s32 fn_803ACF1C(void *, void *, const char *);
     if (s != NULL) {
