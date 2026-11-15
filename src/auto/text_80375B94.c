@@ -3551,7 +3551,7 @@ M2C_UNK fn_803A1010(void *,void *);
         f32 f, e, d, c, b, a;
         a=M2C_FIELD(arg0,f32 *,0); b=M2C_FIELD(arg0,f32 *,4); c=M2C_FIELD(arg0,f32 *,8);
         d=M2C_FIELD(arg0,f32 *,16); e=M2C_FIELD(arg0,f32 *,20); f=M2C_FIELD(arg0,f32 *,24);
-        points[6]=f; points[5]=e; points[4]=d; points[2]=c; points[1]=b; points[0]=a;
+        points[0]=a; points[1]=b; points[2]=c; points[4]=d; points[5]=e; points[6]=f;
         }
 block_25:
         if ((s32)arg2 != 0) {
@@ -3708,6 +3708,7 @@ block_73:
     return 0;
 }
 
+#pragma scheduling reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 
