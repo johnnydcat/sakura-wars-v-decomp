@@ -40322,6 +40322,7 @@ s32 fn_80062494(void *arg0, void *arg1, void *arg2, void *arg3) {
     return 1;
 }
 #pragma global_optimizer reset
+#pragma opt_lifetimes off
 s32 fn_800626D8(void *arg0,void *arg1,s32 arg2,void *arg3) {
 s32 fn_8035F27C(s32,void *,void *,s32);
 s32 fn_8035F198(void);
@@ -45503,8 +45504,8 @@ if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-a=(s32 *)(lbl_803E7708+0);
-b=(s32 *)(lbl_803E7708+0x10);
+a=(s32 *)base;
+b=(s32 *)(base+0x10);
 while(p) {
 fn_8039F0F0((f32)x,(f32)y,base+0x208,
 M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
