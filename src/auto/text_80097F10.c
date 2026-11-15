@@ -13,7 +13,7 @@ typedef struct {
     u8 pad[0x4C];
 } Table80097F10;
 
-static Table80097F10 lbl_803EAE60 = { { { { 1 } } } };
+Table80097F10 lbl_803EAE60 = { { { { 1 } } } };
 static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
 static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
 static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
