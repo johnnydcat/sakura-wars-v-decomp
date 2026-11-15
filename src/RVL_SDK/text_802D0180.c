@@ -2062,13 +2062,14 @@ WUD_DEBUGPrint((s32)lbl_80419A68);WUD_DEBUGPrint((s32)lbl_80419A80);
 BTM_VendorSpecificCommand(0xFC4F,1,&lbl_805703B4,(void (*)(void))fn_802D09A0);
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_802D0BC0(void) {
     void WUD_DEBUGPrint(s32, ...);
     void fn_802D09A0(s32);
     void fn_802D0B60(void);
     void BTM_VendorSpecificCommand(u16, u8, void *, void (*)(void));
     extern u8 lbl_80419158[];
+    extern u8 lbl_80419240[8];
     extern s32 __OSInIPL;
     extern u8 lbl_805703B4;
     extern s32 lbl_805703C8;
@@ -2077,8 +2078,8 @@ void fn_802D0BC0(void) {
  u32 lo, hi, lo2, hi2;
 
     WUD_DEBUGPrint((s32)(lbl_80419158 + 0x938));
-    t = lbl_80419158 + 0xE8;
-
+    t = lbl_80419240;
+    
  lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
  lo = (lo2 << 8) + t[1]; hi = (hi2 << 8) + t[5];
  lbl_805703C8 = (lo << 8) + lbl_80419158[0xE8];
@@ -2091,7 +2092,6 @@ void fn_802D0BC0(void) {
         BTM_VendorSpecificCommand(0xFC4F, 1, &lbl_805703B4, (void (*)(void))fn_802D09A0);
     }
 }
-#pragma global_optimizer off
 
 M2C_UNK fn_802D0CC0(void) {
 void WUD_DEBUGPrint(s32,...);
