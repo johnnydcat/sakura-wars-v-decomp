@@ -1896,20 +1896,6 @@ void fn_80229B9C(s32 arg0) {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 CriFinish80229CAC(s32 arg7, s32 sp8, s32 a8, s32 a9, s32 a10) {
-    M2C_FIELD(arg7, s32 *, 0x110) = sp8;
-    M2C_FIELD(arg7, u8 *, 0xE) = 0;
-    M2C_FIELD(arg7, u8 *, 0xF) = (s8) a10;
-    lbl_8044ED70 = a8;
-    lbl_8044ED74 = a9 / 2048;
-    M2C_FIELD(arg7, s32 *, 8) = 0;
-    return 0;
-}
-#pragma pop
-
 s32 fn_80229C04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_802371E4(void);
     void fn_802371E8(void);
