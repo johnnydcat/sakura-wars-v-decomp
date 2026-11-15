@@ -401,10 +401,9 @@ return 0;
 static inline s32 CriFinishPlaybackB220(void *p) {
 u64 fn_8028111C(void*);u64 fn_802811F4(void*);f32 fn_80215E78(s64);
 s32 result= CriResetStateB220(p);
-u64 now;
-s64 elapsed;
-u64 duration;
 s32 rate;
+ s64 elapsed;
+u64 duration, now;
 f32 seconds;
 if(result!=0)return result;
 M2C_FIELD(p,s32*,0x58)=6;
@@ -418,8 +417,6 @@ M2C_FIELD(p,u32*,0x276C)=now;
    M2C_FIELD(p,u64*,0x2770)=duration;
    M2C_FIELD(p,s32*,0x2778)=rate;
  if(elapsed!=0){
-s32 rate;
-u64 duration;
      seconds=(f32)elapsed;
       rate=M2C_FIELD(p,s32*,0x2778);
     duration=M2C_FIELD(p,u64*,0x2770);
