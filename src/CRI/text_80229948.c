@@ -4802,6 +4802,8 @@ static inline void CriFinish8022F270(void *arg0) {
 #pragma pop
 
 #pragma opt_lifetimes reset
+#pragma push
+#pragma scheduling 602
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
  fn_802371E4();
@@ -4817,6 +4819,7 @@ void fn_8022F2E8(s32 arg0) {
  for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
  fn_802371E8();
 }
+#pragma pop
 #pragma opt_common_subs on
 #pragma optimization_level reset
 #pragma peephole off
