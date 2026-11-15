@@ -45229,6 +45229,12 @@ extern "C" s16 fn_8037F754(void*,s32);
 #pragma push
 #pragma always_inline on
 static inline f32 AddScaledD4F8(f32 base, f32 delta, f32 scale) { return delta * scale + base; }
+static inline void ColorSyncD4F8(void *arg0, u32 *color, s32 *s0, s32 *s1, s32 *s2, s32 *s3) {
+ {VValue *ctl=M2C_FIELD(arg0,VValue**,0x110);s0[0]=(color[0x1D]>>24);s0[1]=1;ctl->v14(s0);}
+ {VValue *ctl=M2C_FIELD(arg0,VValue**,0x114);s1[0]=(color[0x1D]&255);s1[1]=1;ctl->v14(s1);}
+ {VValue *ctl=M2C_FIELD(arg0,VValue**,0x118);s2[0]=((color[0x1D]>>8)&255);s2[1]=1;ctl->v14(s2);}
+ {VValue *ctl=M2C_FIELD(arg0,VValue**,0x11C);s3[0]=((color[0x1D]>>16)&255);s3[1]=1;ctl->v14(s3);}
+}
 #pragma pop
 #pragma global_optimizer on
 #pragma opt_common_subs off
