@@ -4874,6 +4874,10 @@ void *fn_801247D4(void *arg0) {
     return arg0;
 }
 
+extern const f32 lbl_803BE118[16] = {1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f};
+extern const f32 lbl_803BE158[4] = {1.0f,1.0f,1.0f,1.0f};
+extern const f32 lbl_803BE168[3][4] = {{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f}};
+
 #pragma cplusplus on
 extern "C" void fn_80124870(void *arg0) {
     if (Actor_IsKind(arg0, 1)) {
@@ -5404,11 +5408,7 @@ extern "C" void fn_801255DC(void *arg0) {
  fn_801B41DC((s32)M2C_FIELD(arg0,void **,0x4C),10);
  fn_801B4214((s32)M2C_FIELD(arg0,void **,0x4C),0x283C);
  ActorVt_v45(M2C_FIELD(arg0, void **, 0x4C),3);
- actor=M2C_FIELD(arg0,void **,0x4C);
- M2C_FIELD(arg0,s32 *,0x6C)=1;
- M2C_FIELD(actor,s32 *,0xF0)=M2C_FIELD(arg0,s32 *,0x68);
- M2C_FIELD(actor,u32 *,0xA4)|=0x2000000;
- M2C_FIELD(actor,u32 *,0xB0)|=0x40;
+ ActorApply255DC(M2C_FIELD(arg0, void **, 0x4C),arg0);
  } else {
  actor=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(arg0,s32 *,0x68)=M2C_FIELD(actor,s32 *,0xF0);
@@ -5550,10 +5550,9 @@ void fn_80125AD8(void *arg0,s32 arg1) {
  void *owner; void *initialOwner; void *effect;
  void *table2,*entry; u32 type,index,kind; s32 key;
  f32 height,d;
- if(arg1<0x2c) return;
- else if(arg1<=0x30) goto start;
- else goto done;
-start:
+ if(arg1<0x2c)return;
+ if(arg1<=0x30)
+ {
  count=M2C_FIELD((void*)lbl_8056FFBC,u32*,0xBB0);
  table=(u8*)lbl_8056FFBC+0xBB4;
  manager=(void*)lbl_8056FF88?M2C_FIELD((void*)lbl_8056FF88,void**,0x88):0;
@@ -5615,8 +5614,8 @@ start:
  }
  }
  }
-done:
-return;
+ }
+ else return;
 }
 #pragma opt_common_subs reset
 
