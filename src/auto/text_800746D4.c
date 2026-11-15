@@ -17,6 +17,7 @@ typedef struct Entry {
 typedef struct Table800746D4 {
     Entry entries[7];
     u8 pad[0x2EC];
+    Vec3 src[6];
 } Table800746D4;
 
 Table800746D4 lbl_803E7FC0 = { { { 1 } } };
