@@ -24994,6 +24994,7 @@ return 1;
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #pragma opt_propagation off
+#pragma opt_strength_reduction off
 void *fn_801B49EC(void *arg0) {
     void *fn_801CD6E4(void *);
     void fn_8037EEDC(void *, s32, s32);
