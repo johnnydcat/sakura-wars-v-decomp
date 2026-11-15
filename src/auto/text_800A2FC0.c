@@ -19841,7 +19841,6 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma scheduling 750
 M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
