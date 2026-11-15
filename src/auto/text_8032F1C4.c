@@ -117,17 +117,6 @@ static inline void Triple_Set(Triple *dst, const Triple *src) {
     dst->a = a;
     dst->c = src->c;
 }
-static inline void Triple_SetAt(Triple *dst, const Triple *base, s32 index) {
-    const Triple *src = base + index;
-    s32 a;
-    s32 b;
-
-    a = src->a;
-    b = src->b;
-    dst->b = b;
-    dst->a = a;
-    dst->c = src->c;
-}
 #pragma pop
 #include "stdarg.h"
 extern const f64 lbl_803D8518;
