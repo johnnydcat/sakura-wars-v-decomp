@@ -1207,13 +1207,13 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  u8 *start; u8 *end; u8 *header;
  void *prev; void *next; u8 *base;
  u32 bytes;
- end=(u8*)(arg3+arg2);
  prev=M2C_FIELD(arg1,void**,8);
+ end=arg3+(u8*)arg2;
+ header=(u8*)(arg2-16);
  next=M2C_FIELD(arg1,void**,12);
+ start=header;
  base=(u8*)arg1-((M2C_FIELD(arg1,u16*,2)>>8)&127);
  arg3=(u32)arg1+M2C_FIELD(arg1,u32*,4)+16;
- header=(u8*)(arg2-16);
- start=header;
  if(prev) M2C_FIELD(prev,void**,12)=next; else M2C_FIELD(arg0,void**,0)=next;
  if(next) M2C_FIELD(next,void**,8)=prev; else M2C_FIELD(arg0,void**,4)=prev;
  if((u32)(header-base)<20 || (arg4==0 && !((M2C_FIELD(arg0,u16*,18)>>1)&1))) start=base;
@@ -1262,9 +1262,10 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  M2C_FIELD(header,void**,12)=next;
  if(next) M2C_FIELD(next,void**,8)=header;else M2C_FIELD(arg0,void**,12)=header;
  }
- return arg2;
-}
-#pragma pop
+   return arg2;
+  }
+  #pragma scheduling reset
+  #pragma pop
 
 #pragma pop
 #pragma opt_lifetimes off
