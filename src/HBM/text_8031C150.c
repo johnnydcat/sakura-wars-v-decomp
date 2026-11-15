@@ -109,15 +109,6 @@ static inline f32 U16ToFloat8031(u16 value, const f64 *bias) {
 typedef struct HBMPointerPosition { f32 x, y; } HBMPointerPosition;
 typedef struct HBMVec3 { f32 x, y, z; } HBMVec3;
 static inline void SetHBMPointerPosition(HBMPointerPosition *p, f32 y, f32 x) { p->y=y; p->x=x; }
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline BOOL HBMEntryHeld(u8 *entry) {
-    if (M2C_FIELD(entry, u32 *, 0xC) == 2 && M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5C) == 2) return TRUE;
-    if ((s8) M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5E) > 0) return TRUE;
-    return FALSE;
-}
-#pragma pop
 
 extern f32 lbl_803D83A0[6];
 extern f32 lbl_803D83D8[12];
