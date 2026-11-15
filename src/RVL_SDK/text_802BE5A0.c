@@ -2080,7 +2080,6 @@ if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
 }
 #pragma pop
 
-#pragma opt_lifetimes off
 s32 fn_802BFF50(void *state,void *current,void *previous){
 s32 x,y,z,ax,f;
 s32 leftScale,rightScale,triggerScale,i;
@@ -2542,7 +2541,7 @@ M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
 s32 fn_802C6C10(void*,u32,u8,s32);
 void fn_802CC980(s32,...);
 extern char lbl_8041760C[],lbl_80417644[],lbl_8056F658[4];
-WudCommand7200 copy0,cmd0,copy1,cmd1,copy2,cmd2,copy3,cmd3,copy4,cmd4;
+WudCommand7200 copy0,cmd0,copy1,cmd1,copy2,cmd2,copy3,cmd3,copy4,cmd4,copy5,cmd5;
 u32 address2,address3,address4;
 u16 size2,size3,size4;
 u16 size;
@@ -2615,7 +2614,9 @@ memcpy(cmd4.data,&address4,4);memcpy(cmd4.data+4,&size4,2);
 cmd4.size=size4;cmd4.buffer=(s32)(p+0x934);cmd4.address=address4;
 copy4=cmd4;
 WudPushPtr802C(p,&copy4);
-WudFinalCmd802C(p,0);
+cmd5.command=0x15;cmd5.length=1;cmd5.data[0]=0;cmd5.callback=0;cmd5.unk28=0;
+copy5=cmd5;
+WudPushPtr802C(p,&copy5);
 }
 #pragma global_optimizer reset
 
