@@ -429,6 +429,7 @@ static inline void Vec4Copy_SetPoint(Vec4Copy *v, f32 x, f32 y, f32 z) {
 extern f32 lbl_805736D4;
 v->x=x; v->y=y; v->z=z; v->w=lbl_805736D4;
 }
+static inline f32 KeepF801B7178(f32 v) { return v; }
 
 typedef struct Pair8 {
     u32 unk0;
@@ -30483,11 +30484,11 @@ typedef struct {
 #pragma cplusplus on
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
+    s32 var_r3;
     u32 a;
     u32 b;
     u32 lo;
     u32 hi;
-    s32 var_r3;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
@@ -30497,8 +30498,10 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
     lo = a & 0xF;
     hi = (a >> 4) & 0xF;
-    if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
-        var_r3 = 1;
+    if (lo == (b & 0xF)) {
+        if (hi == ((b >> 4) & 0xF)) {
+            var_r3 = 1;
+        }
     }
     return var_r3;
 }
