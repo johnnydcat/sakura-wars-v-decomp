@@ -221,8 +221,13 @@ static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
     }
     return -1;
 }
-static inline void FindHBMEntryTo(const s32 *tbl, s32 id, s32 type, s32 *out) {
-    *out = FindHBMEntry(tbl, id, type);
+static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
+    const s32 *p = tbl;
+    s32 k;
+    for (k = 0; k < 74; k++, p += 2) {
+        if (id == p[0] && p[1] == type) return k;
+    }
+    return -1;
 }
 
 #pragma pop
@@ -3081,8 +3086,7 @@ s32 fn_80323B50();
 void fn_80317BF0(void*);
 extern const s32 lbl_803D80B0[];
 extern const s32 lbl_803D8110[];
-s32 idx,st,k,en,mode,flag;
-register s32 k1,k2,k3,k4;
+s32 idx,st,k,k1,k2,k3,k4,en,mode,flag;
 void *obj;
 idx=fn_80323B50(arg0);
 if(M2C_FIELD((u8*)arg0+idx*4,s32*,0x20)>0){
@@ -3127,10 +3131,10 @@ case 9:
 if(mode==0){
 k=FindHBMEntry(lbl_803D8110,5,3);
 en=1;
-k1=FindHBMEntry(lbl_803D8110,4,2);
-k2=FindHBMEntry(lbl_803D8110,5,3);
-k3=FindHBMEntry(lbl_803D8110,4,0x13);
-k4=FindHBMEntry(lbl_803D8110,5,0x14);
+FindHBMEntryTo(lbl_803D8110,4,2,&k1);
+FindHBMEntryTo(lbl_803D8110,5,3,&k2);
+FindHBMEntryTo(lbl_803D8110,4,0x13,&k3);
+FindHBMEntryTo(lbl_803D8110,5,0x14,&k4);
 if(flag!=2
 ||M2C_FIELD(M2C_FIELD((u8*)arg0+k1*4,void**,0x2F0),s32*,0x14)==1
 ||M2C_FIELD(M2C_FIELD((u8*)arg0+k2*4,void**,0x2F0),s32*,0x14)==1
@@ -3148,10 +3152,10 @@ M2C_FIELD(arg0,s32*,0x70)=k;
 }else if(mode==1){
 k=FindHBMEntry(lbl_803D8110,5,0x14);
 en=1;
-k1=FindHBMEntry(lbl_803D8110,4,2);
-k2=FindHBMEntry(lbl_803D8110,5,3);
-k3=FindHBMEntry(lbl_803D8110,4,0x13);
-k4=FindHBMEntry(lbl_803D8110,5,0x14);
+FindHBMEntryTo(lbl_803D8110,4,2,&k1);
+FindHBMEntryTo(lbl_803D8110,5,3,&k2);
+FindHBMEntryTo(lbl_803D8110,4,0x13,&k3);
+FindHBMEntryTo(lbl_803D8110,5,0x14,&k4);
 if(flag!=2
 ||M2C_FIELD(M2C_FIELD((u8*)arg0+k1*4,void**,0x2F0),s32*,0x14)==1
 ||M2C_FIELD(M2C_FIELD((u8*)arg0+k2*4,void**,0x2F0),s32*,0x14)==1
