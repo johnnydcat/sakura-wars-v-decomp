@@ -17372,7 +17372,6 @@ struct {u32 value;} off2;
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
-#pragma opt_lifetimes reset
 extern "C" s32 fn_800C4D7C(void *arg0) {
     u32 i;
 
