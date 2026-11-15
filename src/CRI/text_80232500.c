@@ -3905,12 +3905,12 @@ void fn_80235B20(void *arg0)
     s32 base;
     s32 size;
     size = M2C_FIELD(arg0, s32 *, 0x58);
-    rem = size - 1;
     pos = M2C_FIELD(arg0, s32 *, 0x70);
     base = M2C_FIELD(arg0, s32 *, 0x68);
     end60 = M2C_FIELD(arg0, s32 *, 0x60);
     ch = M2C_FIELD(arg0, s32 *, 0x50);
     count = M2C_FIELD(arg0, s32 *, 0x4C);
+    rem = size - 1;
     last = ((pos + size) - 1) / size;
     first = ((size + (end60 - base)) - 1) / size;
     rem -= ((pos + size) - 1) % size;
@@ -3977,9 +3977,9 @@ void fn_80235CA8(void *arg0);
 #pragma cplusplus reset
 void fn_80235CA8(void *arg0) {
  s32 fn_802336F0(void *);
- s32 g; s32 e; s16 *base; s32 f;
  s32 total,c,a,rem,t23,ret,delta,h,q,i; s16 *src,*dst;
- s32 b;
+ {
+ s32 b; s32 e; s16 *base; s32 f; s32 g;
 
  a=M2C_FIELD(arg0,s32 *,0x58);
  c=M2C_FIELD(arg0,s32 *,0x70);
@@ -4006,6 +4006,7 @@ void fn_80235CA8(void *arg0) {
  }else{
  src=base+f;
  for(i=e;i>0;i--) *base++=*src++;
+ }
  }
 }
 #pragma use_lmw_stmw reset
@@ -4493,8 +4494,9 @@ hist4=((arg6*hist3+arg7*hist4)>>12)+(b2>>4)*x2;
 if((u32)(hist4+0x8000)>0xFFFF) {if(hist4 < -0x8000) hist4=-0x8000;else if(hist4>0x7FFF) hist4=0x7FFF;}
 mix1=(hist2+hist4)*7/10;
 if((u32)(mix1+0x8000)>0xFFFF) {if(mix1 < -0x8000) mix1=-0x8000;else if(mix1>0x7FFF) mix1=0x7FFF;}
+lo2=lbl_803CC5B8[b2&15];
 outB[0]=mix1;outA[0]=mix1;
-lo2=lbl_803CC5B8[b2&15];lo1=lbl_803CC5B8[b1&15];
+lo1=lbl_803CC5B8[b1&15];
 hist1=((arg6*hist2+arg7*hist1)>>12)+lo1*x1;
 if((u32)(hist1+0x8000)>0xFFFF) {if(hist1 < -0x8000) hist1=-0x8000;else if(hist1>0x7FFF) hist1=0x7FFF;}
 hist3=((arg6*hist4+arg7*hist3)>>12)+lo2*x2;
@@ -4522,9 +4524,8 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     s16 x1, x2;
     s32 n;
     s32 b2;
-    s16 sample1, sample2, state;
+    s16 sample, state;
     s32 nextState;
-    s32 hi1, hi2, lo1, lo2;
     s32 b1;
     u8 *p;
     s16 *outA, *outB;
@@ -4543,22 +4544,22 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     hist3 = histB[0];
     hist4 = histB[1];
     for (i = 0; i < n; i++) {
-        sample1 = *(s16 *) p;
-        if (sample1 & 0x8000) {
+        sample = *(s16 *) p;
+        if (sample & 0x8000) {
             return i * 2;
         }
         state = statep[0];
         nextState = arg10 + state * arg9;
-        state ^= sample1;
+        state ^= sample;
         x1 = (state & 0x1FFF) + 1;
         statep[0] = nextState & 0x7FFF;
-        sample2 = *(s16 *) (p + 0x12);
-        if (sample2 & 0x8000) {
+        sample = *(s16 *) (p + 0x12);
+        if (sample & 0x8000) {
             return i * 2;
         }
         state = statep[0];
         nextState = arg10 + state * arg9;
-        state ^= sample2;
+        state ^= sample;
         x2 = (state & 0x1FFF) + 1;
         statep[0] = nextState & 0x7FFF;
         p += 2;
@@ -4566,14 +4567,12 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
             b2 = (s8)p[0x12];
             b1 = (s8)p[0];
             p++;
-            hi1 = (s8) b1 >> 4;
-            hist2 = ((arg6 * hist1 + arg7 * hist2) >> 12) + hi1 * x1;
+            hist2 = ((arg6 * hist1 + arg7 * hist2) >> 12) + (b1 >> 4) * x1;
             if ((u32)(hist2 + 0x8000) > 0xFFFF) {
                 if (hist2 < -0x8000) hist2 = -0x8000;
                 else if (hist2 > 0x7FFF) hist2 = 0x7FFF;
             }
-            hi2 = (s8) b2 >> 4;
-            hist4 = ((arg6 * hist3 + arg7 * hist4) >> 12) + hi2 * x2;
+            hist4 = ((arg6 * hist3 + arg7 * hist4) >> 12) + (b2 >> 4) * x2;
             if ((u32)(hist4 + 0x8000) > 0xFFFF) {
                 if (hist4 < -0x8000) hist4 = -0x8000;
                 else if (hist4 > 0x7FFF) hist4 = 0x7FFF;
