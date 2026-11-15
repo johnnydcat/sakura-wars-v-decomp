@@ -411,8 +411,7 @@ now=fn_8028111C(p);
 M2C_FIELD(p,u32*,0x2768)=now>>32;
 M2C_FIELD(p,u32*,0x276C)=now;
   duration=fn_802811F4(p);
-       elapsed=M2C_FIELD(p,s64*,0x2768);
-    elapsed-=M2C_FIELD(p,s64*,0x2760);
+                elapsed=M2C_FIELD(p,s64*,0x2768)-M2C_FIELD(p,s64*,0x2760);
     rate=M2C_FIELD(p,s32*,0x978);
    M2C_FIELD(p,u64*,0x2770)=duration;
    M2C_FIELD(p,s32*,0x2778)=rate;
@@ -7908,6 +7907,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 *t = (s32 *)(arg0 + 0x38F8);
+    s32 zero;
     s32 addr;
     s32 i;
 
@@ -7922,7 +7922,8 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     if (count < M2C_FIELD(arg0, s32 *, 0x30) + 3) {
         return fn_80272BE8(arg0, 0xFF000F1D);
     }
-    t[4] = 0;
+    zero = 0;
+    t[4] = zero;
     t[0] = base;
     t[1] = count;
     t[2] = stride;
@@ -7932,7 +7933,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     for (i = 0; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
-        t[6] = 0;
+        t[6] = zero;
         t += 2;
     }
     return 0;
@@ -10572,7 +10573,7 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
-s32 *vp;
+volatile s32 *vp;
 
     M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
     M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
@@ -10740,7 +10741,7 @@ s32 *vp;
     M2C_FIELD(arg1, s32 *, 0x274) = 0;
     M2C_FIELD(arg1, s32 *, 0x278) = 0;
     M2C_FIELD(arg1, s32 *, 0x27C) = 0;
-    vp = (s32 *)arg1;
+    vp = (volatile s32 *)arg1;
     vp[0xAB] = 0;
     M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
