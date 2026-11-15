@@ -1464,7 +1464,6 @@ void fn_80313320(void) {
     }
     OSRestoreInterrupts(level);
 }
-#pragma scheduling reset
 #pragma pop
 
 void fn_803133F0(void) {
