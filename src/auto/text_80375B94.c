@@ -170,7 +170,7 @@ static inline void ResetSnapshotPadSample(void *dst,const void *src){
 }
 
 static inline void ResetSnapshotPadSampleZ(void *dst,const void *src,u32 zero){
- u32 flags=(u8)zero|4;
+ u32 flags=zero|4;
  s32 v0=M2C_FIELD(src,s32*,0);
  s32 v1=M2C_FIELD(src,s32*,4);
  s32 v2=M2C_FIELD(src,s32*,8);
@@ -6679,8 +6679,8 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *b = (f32 *)arg3;
     f32 len = b[0] - p[0];
     f32 pos = a[0] - p[0];
-    const f32 c = lbl_805757DC;
-    const f32 f = lbl_805757F0;
+    f32 c = lbl_805757DC;
+    f32 f = lbl_805757F0;
     f32 scale = lbl_805757D0 - p[0x11];
     f32 d, e, w;
 
