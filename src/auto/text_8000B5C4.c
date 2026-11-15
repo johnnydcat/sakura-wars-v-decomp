@@ -138,7 +138,7 @@ const f64 lbl_80571038 = 4503601774854144.0;
 extern const f32 lbl_805710D8, lbl_805710DC, lbl_805710E0, lbl_805710F0;
 extern const f64 lbl_805710E8;
 extern s32 lbl_8056FDA0;
-static QuadVertex8001D424 lbl_803E50D8[4] = {
+QuadVertex8001D424 lbl_803E50D8[4] = {
     { -0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0xFFFFFFFF },
     { -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0xFFFFFFFF },
     { 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0xFFFFFFFF },
@@ -11515,7 +11515,7 @@ y=M2C_FIELD(node,f32*,0x78); x=M2C_FIELD(node,f32*,0x74); M2C_FIELD(lbl_803E50D8
 y=M2C_FIELD(node,f32*,0x80); x=M2C_FIELD(node,f32*,0x74); M2C_FIELD(lbl_803E50D8,f32*,0x24)=x; M2C_FIELD(lbl_803E50D8,f32*,0x28)=y;
 y=M2C_FIELD(node,f32*,0x78); x=M2C_FIELD(node,f32*,0x7C); M2C_FIELD(lbl_803E50D8,f32*,0x3C)=x; M2C_FIELD(lbl_803E50D8,f32*,0x40)=y;
 y=M2C_FIELD(node,f32*,0x80); x=M2C_FIELD(node,f32*,0x7C); M2C_FIELD(lbl_803E50D8,f32*,0x54)=x; M2C_FIELD(lbl_803E50D8,f32*,0x58)=y;
-fn_8036E7B4((u8*)lbl_803E50D8+0,4,4,(u8*)node+8);
+fn_8036E7B4(lbl_803E50D8,4,4,(u8*)node+8);
 }
 fn_8036E3A4();fn_80362968(ctx);
 }
