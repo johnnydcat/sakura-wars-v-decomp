@@ -42709,12 +42709,6 @@ void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
     fn_80369EA0(M2C_FIELD(temp_r31_2, s32 *, 0x180), arg1, arg2);
 }
 
-#pragma cplusplus on
-struct SelEntry80067EE0 {
-    const u8 *name; s32 value; s32 one;
-    SelEntry80067EE0(const u8 *n, s32 v) { name = n; value = v; one = 1; }
-};
-#pragma cplusplus reset
 #pragma global_optimizer on
 #pragma use_lmw_stmw off
 #pragma push
