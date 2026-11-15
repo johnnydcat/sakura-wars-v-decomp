@@ -1264,7 +1264,6 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  }
    return arg2;
   }
-  #pragma scheduling reset
   #pragma pop
 
 #pragma pop
