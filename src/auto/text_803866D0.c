@@ -2652,13 +2652,13 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     f32 f31, f30, f29, f28, f27, f26, f25, f24;
     f32 s, c;
     s32 size;
-    s32 i;
     s32 k;
+    s32 outIdx;
     s32 off;
     u8 *buf2;
     u8 *buf1;
     struct { s32 value; } boff;
-    s32 outIdx;
+    s32 i;
     s32 n;
     s32 cnt;
     f32 *cfg;
@@ -4086,15 +4086,17 @@ h0=M2C_FIELD(data,s16*,4); M2C_FIELD(data,s16*,4)=__lhbrx(&h0,0);
 h1=M2C_FIELD(data,s16*,6); M2C_FIELD(data,s16*,6)=__lhbrx(&h1,0);
 f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
-u64 *p;
-union { u64 q; u32 w[2]; } value;
+u8 *p;
+union { u64 q; u32 w[2]; } value, r;
 s32 off,half;
 s32 i=0;
 if(M2C_FIELD(data,s16*,4)>0) {
 for(off=0,half=0;i<M2C_FIELD(data,s16*,4);off+=16,half+=2,i++) {
-p=(u64*)(M2C_FIELD(data,u8**,12)+off);
-value.q=*p;
-*p=SwapU64D4(value.q);
+p=M2C_FIELD(data,u8**,12)+off;
+value.q=M2C_FIELD(p,u64*,0);
+r.w[1]=SwapU32(value.w[0]);
+r.w[0]=SwapU32(value.w[1]);
+M2C_FIELD(p,u64*,0)=r.q;
 h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0)=__lhbrx(&h2,0);
 }
 }
@@ -9600,6 +9602,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma auto_inline off
+#pragma opt_lifetimes off
 M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip){
 s32 n9;u32 tiles9,y9,x9;
 u8 *data=(u8*)dataArg;u8 *src;u32 width=widthArg;
