@@ -1,6 +1,5 @@
 /* Functions from 0x8032CCC4 to 0x8032F1B0, found by decomp-toolkit. */
 #include "common.h"
-static inline f32 SameF8032(f32 x) { return x; }
 
 #pragma cplusplus on
 struct Pooled8032CCC4 { virtual ~Pooled8032CCC4(); };
