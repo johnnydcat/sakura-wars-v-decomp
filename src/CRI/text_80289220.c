@@ -8965,14 +8965,11 @@ done:
         return -0xC8;
     }
     if (ret != 0) {
-        s32 zero = (s32) 0;
-        s16 two = (s16) 2;
-        s16 one = (s16) 1;
         M2C_FIELD(arg0, s32 *, 0x20) = arg1;
-        M2C_FIELD(arg0, s16 *, 0x38) = two;
-        M2C_FIELD(arg0, s16 *, 0x36) = one;
-        M2C_FIELD(arg0, s32 *, 0x24) = zero;
-        M2C_FIELD(arg0, s32 *, 0x28) = zero;
+        M2C_FIELD(arg0, s16 *, 0x38) = 2;
+        M2C_FIELD(arg0, s16 *, 0x36) = 1;
+        M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = ret;
         M2C_FIELD(arg0, s32 *, 0x30) = arg2;
     } else {
@@ -9467,7 +9464,7 @@ u8 *fn_8028BF1C(s32 arg0, s32 arg1) {
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma use_lmw_stmw on
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 #pragma cplusplus off
 void * fn_8028C014(s8 *name, s32 value);
 #pragma cplusplus reset
@@ -9476,7 +9473,7 @@ extern void *lbl_80570108;
 u32 strlen(s8 *);
 u8 *entry;
 s32 count;
-s32 index;
+register s32 index;
 s32 channels;
 u8 *base;
 void *work;
