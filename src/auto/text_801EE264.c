@@ -26,7 +26,7 @@ extern s32 lbl_80408988[];
 extern u8 lbl_803C6B18[];
 extern const f32 lbl_805743D8, lbl_805743FC, lbl_80574450;
 extern const f32 lbl_80574418, lbl_8057441C, lbl_80574420, lbl_80574424, lbl_80574428, lbl_8057442C, lbl_80574430, lbl_80574434, lbl_80574438, lbl_8057443C, lbl_80574440, lbl_80574444, lbl_80574448, lbl_8057444C;
-extern const f64 lbl_80574458;
+const f64 lbl_80574458 = 4503599627370496.0;
 extern const f32 lbl_805743DC, lbl_805743F0;
 extern const f32 lbl_80574460, lbl_80574464, lbl_80574468, lbl_8057446C, lbl_80574470, lbl_80574474;
 static inline u32 SwapLoadE3FC(u32 x) { return ((x>>8)&0xFF00)|(x>>24)|(((x<<8)&0xFF0000)|(x<<24)); }
@@ -2596,7 +2596,7 @@ void fn_801F32E8(void *arg0, s32 arg1) {
     u8 *ep;
     void *obj;
     s32 mode, idx, i, a, b, j;
-    f32 z, f30, f29, f28, x;
+    f32 z, f29, f30, f28, x;
 
     if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) != 0) return;
     mode = M2C_FIELD(arg0, s32 *, 0x1B4);
