@@ -13271,7 +13271,7 @@ extern s16 lbl_804729B0[32];
 #pragma cplusplus off
 void fn_8025C00C(void);
 #pragma cplusplus reset
-static s16 *VlcFillPair_8025C00C(s16 *p, s32 len, s32 v, s32 n) {
+static inline s16 *VlcFillPair_8025C00C(s16 *p, s32 len, s32 v, s32 n) {
     s32 j;
     s16 a = (len << 8) | v;
     s16 b = (len << 8) | (u8)-v;
