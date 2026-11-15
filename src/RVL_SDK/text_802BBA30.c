@@ -730,11 +730,8 @@ u16 py,ph; s16 yo;
  adjustedY=y>parity?y:parity;
  py=M2C_FIELD(lbl_804A66D8,u16*,2);ph=M2C_FIELD(lbl_804A66D8,u16*,6);
  limit=(s16)active*2-parity;
- bottom=(s16)py+(s16)ph;
- bottom+=yo;
- bottom-=limit;
- top=(s16)py+yo;
- top-=parity;
+ bottom=(s16)py+(s16)ph+yo-limit;
+ top=(s16)py+yo-parity;
 
  M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
  M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(bottom);
@@ -1236,8 +1233,7 @@ void fn_802BBA30(const u8 *rm) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void OSReport(const char *, ...);
  void OSPanic(const char *, s32, const char *, ...);
- char *getTiming(u32);
-  extern char lbl_804168E8[];
+ extern char lbl_804168E8[];
  extern char lbl_8056F610[5];
  extern s32 lbl_805702A4;
  extern s16 lbl_8057026C,lbl_8057026E;
@@ -1297,7 +1293,7 @@ void fn_802BBA30(const u8 *rm) {
  M2C_FIELD(lbl_804A66D8,u16*,0x18)=0;
  M2C_FIELD(lbl_804A66D8,u16*,6)=mode==2 ? M2C_FIELD(lbl_804A66D8,u16*,0x1C) : mode==3 ? M2C_FIELD(lbl_804A66D8,u16*,0x1C) : M2C_FIELD(rm,u32*,0x14)==0 ? (u16)(M2C_FIELD(lbl_804A66D8,u16*,0x1C)*2) : M2C_FIELD(lbl_804A66D8,u16*,0x1C);
  M2C_FIELD(lbl_804A66D8,s32*,0x44)=M2C_FIELD(lbl_804A66D8,u32*,0x24)==3;
- timing=getTiming(M2C_FIELD(lbl_804A66D8,u32*,0x28)*4+M2C_FIELD(lbl_804A66D8,u32*,0x24));
+ timing=getTiming((M2C_FIELD(lbl_804A66D8,u32*,0x28)<<2)+M2C_FIELD(lbl_804A66D8,u32*,0x24));
  M2C_FIELD(lbl_804A66D8,void**,0x54)=timing;
  VIAdjustConfigureBA30(M2C_FIELD(lbl_804A66D8,u16*,0),M2C_FIELD(lbl_804A66D8,u16*,4),M2C_FIELD(timing,u16*,2));
  fieldMode=VISetControlBA30(timing);
@@ -1318,7 +1314,7 @@ void fn_802BBA30(const u8 *rm) {
  M2C_FIELD(lbl_804A6660,u16*,0x4A)=0x100;
  lbl_8057027C|=0x04000000;lbl_80570278=dirty;
  }
- setHorizontalRegs(timing,M2C_FIELD(lbl_804A66D8,u16*,8),dispWidth);
+ setHorizontalRegs((u8*)timing,M2C_FIELD(lbl_804A66D8,u16*,8),dispWidth);
  stride=(M2C_FIELD(lbl_804A66D8,u16*,0x12)+15)/16;
  panX=M2C_FIELD(lbl_804A66D8,u16*,0x16);
  srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);
