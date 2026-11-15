@@ -6,7 +6,6 @@ typedef void (MenuCFB4C::*MenuActionCFB4C)();
 #pragma cplusplus reset
 typedef const void *Arg800B4E48T;
 typedef const f32 F32_71F78;
-const f64 lbl_80571DF0 = 4503599627370496.0;
 void fn_800C6094(void *);
 #pragma push
 #pragma dont_inline off
