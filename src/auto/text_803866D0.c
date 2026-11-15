@@ -16291,7 +16291,7 @@ f32 fn_803A58AC(s32 arg0, s32 arg1) {
     s32 flag = lbl_80570C2C;
     f32 var_f1;
 
-    if (flag != 0) {
+    if (flag) {
         var_f1 = (f32) arg0 / lbl_80575C30;
     }
     var_f1 = (f32) arg0 / lbl_80575C30;
@@ -16659,11 +16659,12 @@ void fn_803A57F4();
 void fn_803A5854();
 extern const f32 lbl_80575C38;
 u32 t[12];
-Color4f color;
+f32 c[4];
 u32 x;
 u32 *p;
 s32 i;
-f32 a,r,g,b;
+s32 ig, ir;
+f32 fg, fb;
 if(arg0 && arg1 && arg2) {
 fn_8039EBFC(t,arg1,0x30);
 p=t;
@@ -16673,9 +16674,16 @@ M2C_FIELD(arg0,f32*,4)=*(f32*)&t[1];
 M2C_FIELD(arg0,f32*,8)=*(f32*)&t[2];
 fn_803A5810(arg0+0x10);
 fn_803A5824((void*)arg0,fn_803A326C((void*)arg2));
-a=*(f32*)&t[7]; g=*(f32*)&t[5]; r=*(f32*)&t[4]; b=*(f32*)&t[6];
-color.a=a; color.r=r; color.g=g; color.b=b;
-M2C_FIELD(arg0,u32*,0x38)=((((s32)(lbl_80575C38*color.g)<<8)&0xFF00) | (u8)(s32)(lbl_80575C38*color.r)) | (((s32)(lbl_80575C38*color.a)<<24) | (((s32)(lbl_80575C38*color.b)&255)<<16));
+c[3] = *(f32 *)&t[7];
+fb = *(f32 *)&t[6];
+fg = *(f32 *)&t[5];
+c[0] = *(f32 *)&t[4];
+c[1] = fg;
+c[2] = fb;
+ir = (s32)(lbl_80575C38 * c[0]);
+ig = (s32)(lbl_80575C38 * fg);
+M2C_FIELD(arg0, u32 *, 0x38) = (((ig & 0xFF) << 8) | (ir & 0xFF)) |
+    (((s32)(lbl_80575C38 * c[3]) << 24) | (((s32)(lbl_80575C38 * fb) & 0xFF) << 16));
 fn_803A580C(arg0);
 fn_803A57F4(arg0);
 M2C_FIELD(arg0,f32*,0x3C)=*(f32*)&t[8];
