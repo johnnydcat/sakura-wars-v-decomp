@@ -10367,7 +10367,7 @@ void fn_8024909C(void);
 #pragma cplusplus off
 void fn_8024909C(void);
 #pragma cplusplus reset
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
