@@ -744,6 +744,8 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
     Obj80071708 *self;
     s32 len, i;
     void *cell, *str;
+    u8 *cellData;
+    s32 cellWidth;
     char *msg, *pos;
     u8 *entry;
     f32 k2, k1, fz, fw, fh;
@@ -773,10 +775,10 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
     first = 1;
     k2 = lbl_80571840;
     done = 0;
+    while (!done) {
     s0 = (char *)&lbl_8056EFE0;
     s1 = (char *)&lbl_8056EFE4;
     s2 = (char *)&lbl_8056EFE8;
-    while (!done) {
         switch (it.unk10) {
         case 2:
             cell = CellAt74134(arg0, col, row);
@@ -1074,7 +1076,9 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
                 }
                 fn_803AD110(&it, 1);
                 if (*text == 0x40 || *text == 0x2F || *text == 0x6E || *text == 0x4E || *text == 0x78 || *text == 0x58) {
-                    cell = CellAt74134(arg0, col, row);
+                    cellData=M2C_FIELD(arg0,u8**,0x368);
+                    if(!cellData || col>(cellWidth=M2C_FIELD(arg0,s32*,0x36C)+2) || row>M2C_FIELD(arg0,s32*,0x370))cell=0;
+                    else cell=cellData+(col+row*cellWidth)*12;
                     if (*text != 0) {
                         len = strlen((char *)it.unkC);
                         str = M2C_FIELD(cell, void **, 0);
@@ -1126,7 +1130,9 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
                     fn_803AD01C(&it, 0);
                     return 0;
                 }
-                cell = CellAt74134(arg0, col, row);
+                cellData=M2C_FIELD(arg0,u8**,0x368);
+                if(!cellData || col>(cellWidth=M2C_FIELD(arg0,s32*,0x36C)+2) || row>M2C_FIELD(arg0,s32*,0x370))cell=0;
+                else cell=cellData+(col+row*cellWidth)*12;
                 if (s2 != NULL && *s2 != 0) {
                     len = strlen(s2);
                     str = M2C_FIELD(cell, void **, 0);
@@ -1583,6 +1589,7 @@ void fn_80074134(void *arg0) {
     s32 v;
     s32 active;
     s32 skip;
+    void *cell;
     v=M2C_FIELD(arg0,s32*,0x58);
     if(v==0)goto state0;
     if(v==1)goto state1;
@@ -1615,8 +1622,8 @@ void fn_80074134(void *arg0) {
             if(skip) {
                 M2C_FIELD(arg0,u32*,4)|=0x1000;
                 if(M2C_FIELD(arg0,f32*,0x374)>lbl_80571838) {
-                    active=(s32)GetCell74134(arg0);
-                    M2C_FIELD((void*)active,f32*,4)=M2C_FIELD(arg0,f32*,0x374)+fn_80091774();
+                    cell=GetCell74134(arg0);
+                    M2C_FIELD(cell,f32*,4)=M2C_FIELD(arg0,f32*,0x374)+fn_80091774();
                 }
             }
         }
@@ -1657,9 +1664,9 @@ void fn_80074134(void *arg0) {
     state2:
         M2C_FIELD(arg0,s32*,0x58)=2;
         if(fn_80073678(arg0)>0)return;
-        flags=M2C_FIELD(arg0,u32*,4);
+        v=M2C_FIELD(arg0,u32*,4);
         M2C_FIELD(arg0,s32*,0x38C)=0;
-        M2C_FIELD(arg0,u32*,4)=flags&~0x6000;
+        M2C_FIELD(arg0,u32*,4)=(u32)v&~0x6000;
         M2C_FIELD(arg0,s32*,0x388)=0;
         zero=0;
         fn_8009429C(arg0,&zero);
