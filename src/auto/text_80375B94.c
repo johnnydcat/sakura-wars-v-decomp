@@ -3436,13 +3436,6 @@ return 1;
 }
 
 #pragma global_optimizer on
-static inline void SetRay80378D00(f32 *r, f32 px, f32 py, f32 pz, f32 dx, f32 dy, f32 dz) {
-    r[0] = px; r[1] = py; r[2] = pz;
-    r[4] = dx; r[5] = dy; r[6] = dz;
-}
-static inline void SetVec80378D00(f32 *v, f32 x, f32 y, f32 z) {
-    v[0] = x; v[1] = y; v[2] = z;
-}
 s32 fn_80378D00(void *p0, void *p1, f32 *p2) {
 f32 fn_8039DF18(f32);
 f32 fn_80377D60(s32,s32,void *,void *);
