@@ -1790,7 +1790,7 @@ typedef struct {
     s32 j;
 } S8044E4F0;
 
-extern S8044E4F0 lbl_8044E4F0;
+S8044E4F0 lbl_8044E4F0;
 
 #pragma optimization_level 2
 #pragma optimization_level 4
@@ -4552,19 +4552,19 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 #pragma push
 #pragma peephole off
 M2C_UNK fn_8022EDE4(s32 arg0) {
+    s32 prev;
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
     void fn_802371E8(void);
-    u8 prev;
 
     fn_802371E4();
     fn_802371E4();
     fn_802371DC();
     if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
-        prev = M2C_FIELD(arg0, u8 *, 0x4B);
+        prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
         M2C_FIELD(arg0, u8 *, 0x4C) = 1;
-        if ((s32) prev == 1) {
+        if (prev == 1) {
             M2C_FIELD(arg0, u8 *, 0x4B) = 0;
         }
     } else {
