@@ -9520,8 +9520,9 @@ s32 fn_80255568(void) {
 void fn_80255570(s32 arg0);
 #pragma cplusplus reset
 void fn_80255570(s32 arg0) {
+typedef struct { u16 masks[16]; s8 zigzag[64]; s8 quant[64]; u8 shift[32]; } JpegTbl;
 extern u8 lbl_80471DA8[];
-extern const u8 lbl_803D1258[];
+extern const JpegTbl lbl_803D1258;
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_804739E4,lbl_804739E8,lbl_804739EC,lbl_804739F0,lbl_804739F4,lbl_804739F8;
@@ -9530,17 +9531,17 @@ M2C_UNK memcpy(void*,const void*,u32);
 void fn_802864A0(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
-const u8 *perm;
+const JpegTbl *perm;
 u8 *work;
 const s8 *t1;
 const s8 *t2;
 s32 off;
 struct { s32 n; } index;
 work=lbl_80471DA8;
-perm=lbl_803D1258;
+perm=&lbl_803D1258;
 for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
-t1=(const s8*)(perm+0x20);
-t2=(const s8*)(perm+0x60);
+t1=perm->zigzag;
+t2=perm->quant;
 off=0;
 for(index.n=0;index.n<8;index.n++) {
 u8 *dst=(u8*)(arg0+off);
@@ -9552,14 +9553,14 @@ dst[0x1124]=tbl[t1[4]]; work[tbl[off+4]]=t2[4];
 dst[0x1125]=tbl[t1[5]]; work[tbl[off+5]]=t2[5];
 dst[0x1126]=tbl[t1[6]]; work[tbl[off+6]]=t2[6];
 dst[0x1127]=tbl[t1[7]]; work[tbl[off+7]]=t2[7];
+off+=8;
 t1+=8;
 t2+=8;
-off+=8;
 }
 M2C_FIELD(lbl_80471DA8+0x40,u8**,8)=(u8*)arg0+0x1120;
 M2C_FIELD(lbl_80471DA8+0x4C,u8**,8)=lbl_80471DA8;
-fn_802864A0((s32*)((u8*)arg0+0x1100),(s32*)perm,8);
-memcpy((u8*)arg0+0x11E0,perm+0xA0,0x20);
+fn_802864A0((s32*)((u8*)arg0+0x1100),(s32*)perm->masks,8);
+memcpy((u8*)arg0+0x11E0,perm->shift,0x20);
 M2C_FIELD(arg0,s32*,0x1200)=lbl_804739F8-0x10;
 M2C_FIELD(arg0,s32*,0x1204)=0x15;
 M2C_FIELD(arg0,s32*,0x1208)=lbl_804739F4-0x20;
@@ -13000,7 +13001,6 @@ s32 fn_8025B0B8(void) {
 
 #pragma push
 #pragma push
-#pragma opt_propagation off
 #pragma cplusplus off
 void fn_8025B0C0(s32 arg0);
 #pragma cplusplus reset
@@ -13032,7 +13032,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC((void *)((u8 *)base));
+    fn_8025C3FC(lbl_80472390);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
