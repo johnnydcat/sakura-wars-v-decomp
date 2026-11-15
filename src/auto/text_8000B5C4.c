@@ -400,12 +400,6 @@ static inline void InitSelectionEntry(Unk80065930 *entry, const void *name, s32 
  entry->unk4.unk4=1;
 }
 
-static inline void InitSelectionEntryV(s32 value, const void *name, Unk80065930 *entry) {
- entry->unk0=(s32)name;
- entry->unk4.unk0=value;
- entry->unk4.unk4=1;
-}
-
 
 extern const f64 lbl_805716A8;
 extern const f32 lbl_805716B0;
