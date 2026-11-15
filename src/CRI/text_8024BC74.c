@@ -6565,9 +6565,9 @@ s32 fn_80250168(void *arg0, void *arg1) {
     s32 width,height;
     s32 mode;
     void *handle;
-    g = lbl_8046E678;
     a0 = arg0;
     a1 = arg1;
+    g = lbl_8046E678;
     save_count = M2C_FIELD(a1, s32 *, 0x10);
     save_w = M2C_FIELD(a1, s32 *, 0x8);
     save_h = M2C_FIELD(a1, s32 *, 0xC);
@@ -9800,6 +9800,10 @@ void fn_80256028(s32 arg0) {
     entries.p[11] = 8;
 }
 #pragma pop
+static inline void CriSetEntries56080(s32 *p, s32 width, s32 height) {
+    p[1] = width; p[3] = width;
+    p[5] = height; p[7] = height; p[9] = height; p[11] = height;
+}
 #pragma global_optimizer off
 #pragma push
 #pragma opt_propagation off
@@ -12457,13 +12461,13 @@ void fn_8025A3F0(void *arg0) {
         stride = M2C_FIELD(arg0, u32 *, 0x20);
         dst = M2C_FIELD(arg0, u32 **, 0x18);
         q = p;
-        v1 = *(f64 *)(q += stride);
-        v2 = *(f64 *)(q += stride);
-        v3 = *(f64 *)(q += stride);
-        v4 = *(f64 *)(q += stride);
-        v5 = *(f64 *)(q += stride);
-        v6 = *(f64 *)(q += stride);
-        v7 = *(f64 *)(q += stride);
+        q += stride; v1 = *(f64 *)q;
+        q += stride; v2 = *(f64 *)q;
+        q += stride; v3 = *(f64 *)q;
+        q += stride; v4 = *(f64 *)q;
+        q += stride; v5 = *(f64 *)q;
+        q += stride; v6 = *(f64 *)q;
+        q += stride; v7 = *(f64 *)q;
         ((f64 *)dst)[0] = *(f64 *)p;
         ((f64 *)dst)[1] = v1;
         ((f64 *)dst)[2] = v2;
@@ -12480,19 +12484,19 @@ void fn_8025A3F0(void *arg0) {
         dst = M2C_FIELD(arg0,u32**,0x18);
         q = p;
         a=*(u32*)p; b=*(u32*)(p+4);
-        c=*(u32*)(q+=stride); d=*(u32*)(q+4);
+        q+=stride; c=*(u32*)q; d=*(u32*)(q+4);
         dst[0]=a; dst[1]=b;
-        a=*(u32*)(q+=stride); b=*(u32*)(q+4);
+        q+=stride; a=*(u32*)q; b=*(u32*)(q+4);
         dst[2]=c; dst[3]=d;
-        c=*(u32*)(q+=stride); d=*(u32*)(q+4);
+        q+=stride; c=*(u32*)q; d=*(u32*)(q+4);
         dst[4]=a; dst[5]=b;
-        a=*(u32*)(q+=stride); b=*(u32*)(q+4);
+        q+=stride; a=*(u32*)q; b=*(u32*)(q+4);
         dst[6]=c; dst[7]=d;
-        c=*(u32*)(q+=stride); d=*(u32*)(q+4);
+        q+=stride; c=*(u32*)q; d=*(u32*)(q+4);
         dst[8]=a; dst[9]=b;
-        a=*(u32*)(q+=stride); b=*(u32*)(q+4);
+        q+=stride; a=*(u32*)q; b=*(u32*)(q+4);
         dst[10]=c; dst[11]=d;
-        c=*(u32*)(q+=stride); d=*(u32*)(q+4);
+        q+=stride; c=*(u32*)q; d=*(u32*)(q+4);
         dst[12]=a; dst[13]=b;
         dst[14]=c; dst[15]=d;
         break;
