@@ -815,8 +815,9 @@ extern const f32 lbl_8057124C;
 static inline f32 RandAroundP_8003D2D0(const f32 *base, f32 half, f32 range) {
     return *base - half * lbl_8057124C + fn_8039E128(range);
 }
-static inline f32 RandAroundPR_8003D2D0(const f32 *base, f32 range, f32 half) {
-    return *base - half * lbl_8057124C + fn_8039E128(range);
+static inline f32 RandAroundPR_8003D2D0(const f32 *base, f32 half, f32 range) {
+    f32 r = fn_8039E128(range);
+    return *base - half * lbl_8057124C + r;
 }
 extern const f32 lbl_805710E0, lbl_805710F8;
 static inline void RandDir_8002DC58(f32 *dir) {
@@ -17680,7 +17681,7 @@ entry=M2C_FIELD(arg0,void**,0xA4);
       packed=(packed&0xFFFFFF)|((u32)alpha<<24);
       
 
-SetQuad8002B424((QuadVertex8001D424*)((u8*)arg0+0x34),px-0.5f*width,py-0.5f*height,px+0.5f*width,py+0.5f*height,packed);
+SetQuad8002B424((QuadVertex8001D424*)((u8*)arg0+0x34),px-width/2.0f,py-height/2.0f,px+width/2.0f,py+height/2.0f,packed);
 M2C_FIELD(arg0,f32*,52)/=sx;M2C_FIELD(arg0,f32*,56)/=sy;
 M2C_FIELD(arg0,f32*,76)/=sx;M2C_FIELD(arg0,f32*,80)/=sy;
 M2C_FIELD(arg0,f32*,100)/=sx;M2C_FIELD(arg0,f32*,104)/=sy;
