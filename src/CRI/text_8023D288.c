@@ -10571,7 +10571,6 @@ void fn_8024935C(void) {
     s32 *thread;
     s32 *p;
     u8 *stack;
-    u8 *end;
     s32 enabled;
     s32 priority;
 
