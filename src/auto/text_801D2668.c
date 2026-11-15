@@ -262,7 +262,6 @@ void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
                     farg0);
     }
 }
-#pragma global_optimizer on
 #pragma opt_lifetimes on
 #pragma opt_lifetimes on
 void fn_801D2BC0(void *arg0, const f32 *arg1, u32 arg2) {
