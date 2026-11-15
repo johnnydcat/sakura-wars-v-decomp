@@ -1816,8 +1816,8 @@ void OSInit(void) {
  u32 revision, version, date;
  struct { u32 value; } required;
  GXColor fg, bg;
- static const GXColor fgInit = {0,0,255,0};
- static const GXColor bgInit = {255,255,255,0};
+ static const GXColor fgInit = {255,255,255,0};
+ static const GXColor bgInit = {0,0,255,0};
  OSIOSVersion ios;
  char *messages=OSMessages_804279A0;
  u8 *reboot=(u8 *)__OSRebootParams;
@@ -1826,19 +1826,19 @@ void OSInit(void) {
  AreWeInitialized_805706C4=1;
  __OSStartTime=__OSGetSystemTime();
  OSDisableInterrupts();
- __OSGetExecParams((s32 *)reboot);
+ __OSGetExecParams((s32 *)(void *)&__OSRebootParams);
  PPCMtmmcr0(0); PPCMtmmcr1(0); PPCMtpmc1(0); PPCMtpmc2(0); PPCMtpmc3(0); PPCMtpmc4(0);
  PPCMthid4(0x83900000); PPCDisableSpeculation(); PPCSetFpNonIEEEMode();
  BootInfo_805706F0=(void *)0x80000000;
  BI2DebugFlag_805706EC=0; __DVDLongFileNameFlag=0;
  bi=*(void **)0x800000F4;
- if(bi) { BI2DebugFlag_805706EC=(u32 *)((u8 *)bi+12); __PADSpec=M2C_FIELD(bi,s32 *,0x24); *(u8 *)0x800030E8=M2C_FIELD(bi,u32 *,12); *(u8 *)0x800030E9=__PADSpec; }
+ if(bi) { BI2DebugFlag_805706EC=(u32 *)((u8 *)bi+12); __PADSpec=M2C_FIELD(bi,s32 *,0x24); *(u8 *)0x800030E8=*BI2DebugFlag_805706EC; *(u8 *)0x800030E9=__PADSpec; }
  else if(*(u32 *)0x80000034) { BI2DebugFlagHolder_805706E8=*(u8 *)0x800030E8; BI2DebugFlag_805706EC=&BI2DebugFlagHolder_805706E8; __PADSpec=*(u8 *)0x800030E9; }
  __DVDLongFileNameFlag=1;
  p=*(void **)0x8000310C;
  if(!p) { p=__ArenaLo; if(!((u32)__ArenaLo&0x30000000)) { p = !M2C_FIELD(BootInfo_805706F0,void **,0x30) ? p : M2C_FIELD(BootInfo_805706F0,void **,0x30);
  if(!M2C_FIELD(BootInfo_805706F0,void **,0x30)&&BI2DebugFlag_805706EC&&*BI2DebugFlag_805706EC<2) p=(void *)(((u32)_stack_addr+31)&~31);
- } else p=(void *)memcpy; }
+ } else p=(void *)0x80004000; }
  OSSetMEM1ArenaLo((s32)p);
  p=*(void **)0x80003110; if(!p) { p=M2C_FIELD(BootInfo_805706F0,void **,0x34); if(!p) p=__ArenaHi; } OSSetMEM1ArenaHi((s32)p);
  p=*(void **)0x80003124;
