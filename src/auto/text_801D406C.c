@@ -24,12 +24,12 @@ typedef struct Table801D406C {
     u8 pad[0x4C];
 } Table801D406C;
 
-extern Table801D406C lbl_80407678;
-extern Vec3 lbl_8040773C;
-extern Vec3 lbl_80407748;
-extern Vec3 lbl_80407754;
-extern Vec3 lbl_80407760;
-extern Vec3 lbl_8040776C;
+static Table801D406C lbl_80407678 = { { { 1 } } };
+static Vec3 lbl_8040773C = { 1, 1, 1 };
+static Vec3 lbl_80407748 = { 1, 1, 1 };
+static Vec3 lbl_80407754 = { 1, 1, 1 };
+static Vec3 lbl_80407760 = { 1, 1, 1 };
+static Vec3 lbl_8040776C = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_801D406C(void) {
