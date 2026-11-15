@@ -10558,7 +10558,19 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
+#pragma scheduling on
+#pragma opt_propagation off
+#pragma global_optimizer off
+#pragma optimization_level 3
+#pragma scheduling 604
+#pragma opt_lifetimes off
+#pragma optimization_level 4
+#pragma global_optimizer on
+#pragma opt_propagation on
+#pragma opt_lifetimes on
+#pragma opt_propagation off
 #pragma push
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_8027E92C(s32 arg0, void *arg1);
 #pragma cplusplus reset
