@@ -4290,7 +4290,7 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
 }
 
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma fp_contract off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
