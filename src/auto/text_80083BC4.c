@@ -28,6 +28,7 @@ static Vec3i lbl_803E9344 = { 1, 1, 1 };
 static Vec3i lbl_803E9350 = { 1, 1, 1 };
 
 #pragma opt_propagation off
+#pragma scheduling 601
 void fn_80083BC4(void) {
     s32 z, y, x;
     Table80083BC4 *d = &lbl_803E9250;
