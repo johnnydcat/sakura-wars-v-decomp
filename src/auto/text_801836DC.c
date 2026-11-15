@@ -5074,7 +5074,7 @@ void fn_8018A8E0(void *arg0) {
             actorA = M2C_FIELD(arg0, void **, 0x8C);
             count = 0;
             stage = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-            valid0.value=0;kind=M2C_FIELD(actorA, s32 *, 0x94);if(kind>=2&&kind<7)valid0.value=1;
+            valid0.value=0;kind=M2C_FIELD(actorA, s32 *, 0x94);if(kind>=2){valid0.value=1;if(kind>=7)valid0.value=0;}
             if (valid0.value) {
                 actorB=M2C_FIELD(arg0,void**,0x90);valid1.value=0;kind=M2C_FIELD(actorB,s32*,0x94);if(kind>=2&&kind<7)valid1.value=1;
             if (valid1.value) {
