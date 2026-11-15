@@ -7030,8 +7030,8 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus reset
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
- struct {s32 v;} inner; s32 j; s32 outer; s32 stride; s32 extra; u32 *dest; u32 *src; s32 i;
- struct Word {u32 value;} word, last; u32 a,b;
+ s32 j; struct {s32 v;} inner; s32 outer; s32 stride; s32 extra; u32 *dest; u32 *src; s32 i;
+ struct Word {u32 value;} word; u32 a,b;
  inner.v=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
  stride=arg0[3]>>2;
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
@@ -7052,9 +7052,9 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
  dest[4]&=a|0x00ff00ff;
  dest[5]&=b|0x00ff00ff;
- src+=stride; last=*(struct Word *)src;
- a=__rlwimi((last.value>>8)&0xff00,last.value,0,0,7);
- b=__rlwimi((last.value<<8)&0xff00,last.value,16,0,7);
+ src+=stride; word=*(struct Word *)src;
+ a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
+ b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
  dest[6]&=a|0x00ff00ff;
  dest[7]&=b|0x00ff00ff;
  src+=stride;
@@ -7065,6 +7065,9 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  }
 }
 
+static inline u32 CriPair8024B4D8(u8 *lut, const u8 *p) {
+    return __rlwimi((u32)lut[p[1]] << 8, lut[p[0]], 24, 0, 7) | (u32)0x00FF00FF;
+}
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma push
@@ -7080,6 +7083,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut);
 #pragma cplusplus reset
 void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     struct P8024 { u8 *p; };
+    u32 a, b;
     u8 *src;
     s32 extra;
     s32 j;
@@ -7088,7 +7092,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     s32 outer;
     s32 stride;
     u8 *dest;
-    u32 a, b, c, d;
+    u32 c, d;
 
     inner = arg1[1] / 4;
     outer = arg1[2] / 4;
