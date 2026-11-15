@@ -18464,6 +18464,12 @@ inline void TileVecSetFlat(TileVec &d, const TileVec &s, f32 y) {
     d.w = s.w;
     d.y = y;
 }
+static inline u8 *GetMapCell80144624(void *map, s16 x, s16 y) {
+    s32 fn_80142D30(void *, s16, s32);
+    s32 n = fn_80142D30(map, x, y);
+    if (n < 0 || n >= M2C_FIELD(map, s32 *, 0x48)) return 0;
+    return M2C_FIELD(map, u8 **, 0x4C) + n * 16;
+}
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma cplusplus on
