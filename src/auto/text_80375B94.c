@@ -6682,14 +6682,13 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 len = b[0] - p[0];
     f32 pos = a[0] - p[0];
     f32 c = lbl_805757DC;
-    f32 w = lbl_805757EC;
     f32 f = lbl_805757F0;
     f32 scale = lbl_805757D0 - p[0x11];
-    f32 d, e;
+    f32 d, e, w;
 
-    w -= pos / (lbl_805757D8 * len);
     d = b[2] - p[2];
     e = a[2] - p[2];
+    w = lbl_805757EC - pos / (lbl_805757D8 * len);
     p[10] = scale * (d * c + (d * w + f * (e - d * c)));
     d = b[3] - p[3];
     e = a[3] - p[3];
@@ -9066,7 +9065,7 @@ void fn_80382E20(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 750
 void *fn_80382E3C(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
@@ -9102,9 +9101,9 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(void*volatile*)&s.param=arg2;
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
-*(void*volatile*)&s.a=lbl_80439B38;
-*(void*volatile*)&s.b=lbl_8056B740;
-*(void*volatile*)&s.result=NULL;
+s.a=lbl_80439B38;
+s.b=lbl_8056B740;
+s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
@@ -9965,7 +9964,8 @@ s32 fn_803855D0(void *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restrict arg3)
  f32 s;
  fn_803A1240(&raw8,(s32)arg2,(s32)arg1);t8=raw8;
  rr=*arg3**arg3;
- s=t8.x*t8.x+t8.y*t8.y;
+ s=t8.y*t8.y;
+ s=t8.x*t8.x+s;
  len2=t8.z*t8.z+s;
  d.x=t8.x;d.y=t8.y;d.z=t8.z;d.w=t8.w;
  if(len2<=rr) {
