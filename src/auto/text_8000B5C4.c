@@ -13930,7 +13930,7 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
 
 #pragma opt_strength_reduction reset
 #pragma cplusplus off
-#pragma scheduling 603
+#pragma scheduling 7400
 M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
  M2C_UNK fn_8039E338(s32,s32,s32);
  M2C_UNK fn_8039E544();
