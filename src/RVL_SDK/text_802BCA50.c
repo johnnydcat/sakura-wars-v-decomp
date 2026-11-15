@@ -1275,46 +1275,6 @@ static inline void I2CWait(s32 arg0) {
     }
 }
 
-static inline s32 I2CSendByte(u8 data) {
-    extern u32 lbl_8056F618;
-    s32 i;
-
-    for (i = 0; i < 8; i++) {
-        if (data & 0x80) {
-            if (lbl_8056F618 == 0) {
-                *(volatile u32 *)0xCD8000C0 &= ~0x8000;
-            } else {
-                *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
-            }
-        } else {
-            if (lbl_8056F618 == 0) {
-                *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
-            } else {
-                *(volatile u32 *)0xCD8000C0 &= ~0x8000;
-            }
-        }
-        I2CWait(2);
-        *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-        I2CWait(2);
-        data <<= 1;
-        *(volatile u32 *)0xCD8000C0 &= ~0x4000;
-    }
-    *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0x4000;
-    I2CWait(2);
-    *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-    I2CWait(2);
-    if (lbl_8056F618 == 1 && ((*(volatile u32 *)0xCD8000C8 >> 15) & 1)) {
-        return 0;
-    }
-    if (lbl_8056F618 == 0) {
-        *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
-    } else {
-        *(volatile u32 *)0xCD8000C0 &= ~0x8000;
-    }
-    *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
-    *(volatile u32 *)0xCD8000C0 &= ~0x4000;
-    return 1;
-}
 
 #pragma global_optimizer off
 s32 fn_802BCC10(u8 data) {
