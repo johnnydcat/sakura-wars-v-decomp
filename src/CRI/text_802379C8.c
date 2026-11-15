@@ -3507,6 +3507,7 @@ static inline f32 CriDot32(const f32 *a, const f32 *b) {
 #pragma pop
 #pragma pop
 #pragma push
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_80238790(f32 *in, f32 *c, f32 *out);
 #pragma cplusplus reset
@@ -3521,7 +3522,7 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *hi2 = out + 63;
     s32 i;
     f32 total;
- struct {f32 v;} accum;
+    struct {f32 v;} accum;
     struct {f32 v;} result;
 
 #define DOT32(a, b) \
