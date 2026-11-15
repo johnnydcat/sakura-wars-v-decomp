@@ -17436,13 +17436,6 @@ static inline u64 Seek64(void *pos) {
     u64 fn_803AD5E0(void *, s32);
     return fn_803AD5E0(pos, 0);
 }
-typedef union { u64 v; u32 w[2]; } Word8012;
-static inline Word8012 SeekW(void *pos) {
-    u64 fn_803AD5E0(void *, s32);
-    Word8012 r;
-    r.v = fn_803AD5E0(pos, 0);
-    return r;
-}
 #pragma pop
 
 extern "C" s32 fn_80142058(s32 arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
