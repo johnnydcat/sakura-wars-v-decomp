@@ -6259,6 +6259,7 @@ extern "C" void fn_800AE0E4(void *arg0) {
 
 #pragma cplusplus off
 #pragma global_optimizer off
+#pragma scheduling 604
 void fn_800AE144(void *arg0) {
 M2C_UNK fn_8039E28C();
 void fn_800B3CA0(void*,s32,s32,void*,void*);
