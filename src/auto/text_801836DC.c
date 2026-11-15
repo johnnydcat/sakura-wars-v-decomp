@@ -33897,7 +33897,7 @@ f32 rect[4],left[4],right[4],pos[4];
 s16 cx,cy,lx,ly,rx,ry,bx,by;
 u32 mask;
 s32 mode;
-void *chosen,*map,*cell,*obj;
+void *chosen,*m,*cell,*obj;
 s32 old;
 void *c;
 void *mgr;
@@ -33965,18 +33965,18 @@ obj=fn_8000D760(0x24);
 if(obj)obj=fn_80145C34(obj,arg0->map);
 arg0->path=obj;
 if(!obj)return 0;
-map=arg0->map;wrap=M2C_FIELD(map,s32 *,0x7C);
-cell=CellAt801C8958(map,(s16)bestx,(s16)besty);
+wrap=M2C_FIELD(arg0->map,s32 *,0x7C);
+cell=CellAt801C8958(arg0->map,(s16)bestx,(s16)besty);
 best=M2C_FIELD(cell,s16 *,0xE);
 do{
 fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
 for(i=0;i<4;i++){
 nx=bestx+lbl_80573898[i];ny=besty+lbl_805738A0[i];
 if(ny<0)continue;
-map=arg0->map;
-if(ny>=M2C_FIELD(map,s16 *,0x7A))continue;
-if(!wrap){if(nx<0 || nx>=M2C_FIELD(map,s16 *,0x78))continue;}
-cell=CellAt801C8958(map,nx,ny);
+m=arg0->map;
+if(ny>=M2C_FIELD(m,s16 *,0x7A))continue;
+if(!wrap){if(nx<0 || nx>=M2C_FIELD(m,s16 *,0x78))continue;}
+cell=CellAt801C8958(m,nx,ny);
 if(!cell)continue;
 u32 flags=M2C_FIELD(cell,u32 *,4);
 if(!(flags&0x02000000))continue;
@@ -37392,12 +37392,13 @@ void fn_801D0F50(void *arg0) {
 #pragma dont_inline off
 #pragma always_inline on
 void *fn_800CC838(void *, s32, s32);
+static inline void *SameP_801D0FF0(void *p) { return p; }
 static inline void *MakeNode_801D0FF0(void *mem, void *owner) {
     s32 kind = 4;
     if (M2C_FIELD(owner, u32 *, 4) & 0x800) {
         kind = 5;
     }
-    return fn_800CC838(mem, (s32)owner, kind);
+    return fn_800CC838(mem, (s32)SameP_801D0FF0(owner), kind);
 }
 #pragma pop
 #pragma dont_inline off
