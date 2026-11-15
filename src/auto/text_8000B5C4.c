@@ -929,6 +929,10 @@ static inline f32 One_800376C4(void) {
     return lbl_805711B4;
 }
 
+static inline void SetVec4Rev_800376C4(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
+    dst[3] = w; dst[2] = z; dst[1] = y; dst[0] = x;
+}
+
 static inline f32 SwapF32v_800376C4(f32 x) {
     f32 v;
     u32 u;
@@ -22596,8 +22600,7 @@ void fn_800376C4(void *arg0) {
             work.b[3] = SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x20));
             work.c = SwapU32_80048E44(M2C_FIELD(src, u32 *, 0x2C));
             work.d = SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x30));
-            one = lbl_805711B4;
-            SetVec4_80046DF0(work.e, SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x34)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x38)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x3C)), one);
+            SetVec4_80046DF0(work.e, SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x34)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x38)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x3C)), one = lbl_805711B4);
             work.f = SwapU32_80048E44(M2C_FIELD(src, u32 *, 0x40));
             SetVec4_80046DF0(work.g, SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x44)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x48)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x4C)), one);
             SetVec4_80046DF0(work.h, SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x50)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x54)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x58)), one);
