@@ -11656,8 +11656,8 @@ static inline void LinkNode_B8F94(FontNodeB8F94 *n, FontNodeB8F94 *prev, FontNod
     n->unk1E = 0;
 }
 static inline void InitNodes_B8F94(FontOwnerB8F94 *owner) {
-    u8 *p;
     s32 i;
+    u8 *p;
     LinkNode_B8F94(&owner->nodes[0], 0, &owner->nodes[1]);
     LinkNode_B8F94(&owner->nodes[126], &owner->nodes[125], 0);
     p = (u8 *)owner + 0x2c;
