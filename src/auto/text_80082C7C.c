@@ -9,7 +9,7 @@ static Vec3_80082C7C lbl_803E9234 = {1,1,1};
 static Vec3_80082C7C lbl_803E9240 = {1,1,1};
 extern const Vec3_80082C7C lbl_803C9750;
 
-#pragma scheduling 7450
+#pragma scheduling 750
 #pragma push
 #pragma cplusplus on
 #pragma opt_lifetimes on
