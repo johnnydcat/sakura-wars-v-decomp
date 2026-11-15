@@ -863,8 +863,8 @@ static inline void LoadVec3W_800376C4(f32 *dst, f32 *s, f32 w) {
     SetVec4_80046DF0(dst, SwapF32p_8004747C(&s[0]), SwapF32p_8004747C(&s[1]), SwapF32p_8004747C(&s[2]), w);
 }
 
+extern const f32 lbl_80571654;
 static inline void SetVec3One_8005E058(f32 *dst, f32 x, f32 y, f32 z) {
-    extern const f32 lbl_80571654;
     dst[0] = x;
     dst[1] = y;
     dst[2] = z;
@@ -872,15 +872,8 @@ static inline void SetVec3One_8005E058(f32 *dst, f32 x, f32 y, f32 z) {
 }
 
 static inline void SetVec3W_8005E058(f32 *dst, f32 x, f32 y, f32 z) {
-    extern const f32 lbl_80571654;
     f32 w = lbl_80571654;
     SetVec4_80046DF0(dst, x, y, z, w);
-}
-static inline void SetVec4RevW_8005E058(f32 *dst, f32 w, f32 x, f32 y, f32 z) {
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-    dst[3] = w;
 }
 static inline void CenterBounds2_8005E058(void *arg0, f32 x, f32 y, f32 z) {
  extern const f32 lbl_8057165C;
@@ -38038,7 +38031,7 @@ void fn_8005E058(void *arg0) {
  f32 fn_8039DF18(f32);
  extern const f32 lbl_80571654,lbl_80571658,lbl_8057165C;
  f32 rx,ry,rz;
- f32 w,x,y,z;
+ f32 w,z,y,x;
  M2C_FIELD(arg0,f32 *,0x40)=lbl_80571658/SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[0]);
  z=SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[5]);
  y=SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[3]);
