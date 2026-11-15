@@ -28,17 +28,16 @@ Vec3 lbl_803E8368 = { 1, 1, 1 };
 Vec3 lbl_803E8374 = { 1, 1, 1 };
 extern const Vec3 lbl_803C9750;
 
-#pragma scheduling 7400
 #pragma use_lmw_stmw on
-#pragma peephole off
 void fn_800746D4(void) {
-    lbl_803E7FC0.entries[0].pos = lbl_803E8338;
-    lbl_803E7FC0.entries[1].pos = lbl_803E8344;
-    lbl_803E7FC0.entries[2].pos = lbl_803E8350;
-    lbl_803E7FC0.entries[3].pos = lbl_803E835C;
-    lbl_803E7FC0.entries[4].pos = lbl_803E8368;
-    lbl_803E7FC0.entries[5].pos = lbl_803E8374;
-    lbl_803E7FC0.entries[6].pos = lbl_803C9750;
+    Entry *e = lbl_803E7FC0.entries;
+    e[0].pos = lbl_803E8338;
+    e[1].pos = lbl_803E8344;
+    e[2].pos = lbl_803E8350;
+    e[3].pos = lbl_803E835C;
+    e[4].pos = lbl_803E8368;
+    e[5].pos = lbl_803E8374;
+    e[6].pos = lbl_803C9750;
 }
 #pragma peephole reset
 #pragma use_lmw_stmw reset
