@@ -20397,6 +20397,7 @@ void fn_801AB468(void *arg0) {
 #pragma global_optimizer off
 #pragma opt_propagation off
 #pragma auto_inline off
+#pragma scheduling 860
 void fn_801AB478(s32 self){
  void *arg0=(void*)self;
  void fn_801AC5E4(void*);void fn_801ABF18(void*,void*);s32 fn_801AC0AC(void*,void*);
