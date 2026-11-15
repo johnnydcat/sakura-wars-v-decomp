@@ -1363,7 +1363,7 @@ s32 fn_800A3568(s32 arg0, const s32 *arg1, u8 *arg2, u32 arg3) {
     s32 fn_800998A0(s32, void *, s32);
     extern const char lbl_803B8C60[];
     u8 *p;
-    u32 size, t, u, a, b;
+    u32 a, b, t, u, size;
 
     if (arg3 >= 0x10) {
         u = 0x10000000;
@@ -7335,8 +7335,6 @@ fail:
 #pragma use_lmw_stmw reset
 
 #pragma global_optimizer off
-#pragma push
-#pragma opt_lifetimes off
 s32 fn_800B01D4(void *arg0,s32 *arg1) {
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
