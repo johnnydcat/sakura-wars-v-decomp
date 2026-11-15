@@ -28043,11 +28043,6 @@ void *fn_80120054(void *arg0) {
     return arg0;
 }
 
-static inline BOOL IsCameraEvent200A4(s32 id) {
-    if (id >= 0x2C && id <= 0x30) return TRUE;
-    return FALSE;
-}
-
 #pragma fp_contract off
 void fn_801200A4(s32 arg0, s32 arg1) {
     typedef struct { f32 v[5]; } F5;
