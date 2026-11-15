@@ -25469,6 +25469,7 @@ s32 fn_801B6EE0(void *);
 void fn_801B7178(void *);
 void fn_801B6D88(void *,u32,s32,s32);
 #pragma opt_common_subs off
+#pragma scheduling 604
 void fn_801B618C(void *arg0) {
 extern f32 lbl_805736C0,lbl_805736D4,lbl_805736E0,lbl_805736E4,lbl_805736E8,lbl_805736EC;
 extern u32 lbl_805736D8,lbl_805736DC;
