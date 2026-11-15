@@ -6403,8 +6403,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 n, remaining;
- register s32 sum;
+ s32 n, total, cur, out0;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6429,11 +6428,12 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  n=M2C_FIELD(arg0,s32*,0xC);
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
- M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- sum=M2C_FIELD(arg0,s32*,0x10)+arg2;
- remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)=sum;
- M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
+ out0=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
+ M2C_FIELD(arg3,s32*,0)=out0;
+ cur=M2C_FIELD(arg0,s32*,0xC);
+ total=M2C_FIELD(arg0,s32*,0x10)+arg2;
+ M2C_FIELD(arg0,s32*,0x10)=total;
+ M2C_FIELD(arg0,s32*,0xC)=cur-M2C_FIELD(arg3,s32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -10193,7 +10193,7 @@ void fn_80248E40(void *arg0, s32 arg1) {
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ p=arg0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15; i=0;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
@@ -10566,24 +10566,19 @@ void fn_8024935C(void) {
     s32 *thread;
     s32 *p;
     u8 *stack;
-    u8 *end;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    end = stack + 0x1000;
-    CriCreateThread4935C(p + 0x1E, fn_80249158, end, 0x1000, thread[1]);
+    CriCreateThread4935C(p + 0x1E, fn_80249158, stack, 0x1000, thread[1]);
     stack = (u8 *)(p + 0x744);
-    end = stack + 0x2000;
-    CriCreateThread4935C(p + 0x67E, fn_80249188, end, 0x2000, thread[3]);
+    CriCreateThread4935C(p + 0x67E, fn_80249188, stack, 0x2000, thread[3]);
     stack = (u8 *)(p + 0x100A);
-    end = stack + 0x2000;
-    CriCreateThread4935C(p + 0xF44, fn_80249230, end, 0x2000, thread[4]);
+    CriCreateThread4935C(p + 0xF44, fn_80249230, stack, 0x2000, thread[4]);
     stack = (u8 *)(p + 0x180A);
-    end = stack + 0x2000;
-    CriCreateThread4935C(p + 0xE6, fn_80249288, end, 0x2000, thread[6]);
+    CriCreateThread4935C(p + 0xE6, fn_80249288, stack, 0x2000, thread[6]);
     lbl_8046A1C0[0] = OSGetCurrentThread();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
