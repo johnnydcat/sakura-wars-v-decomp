@@ -695,6 +695,11 @@ static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }
 
+static inline u16 SwapU16p(u16 *p) {
+    u16 v = *p;
+    return __lhbrx(&v, 0);
+}
+
 static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
@@ -7409,7 +7414,7 @@ angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
 {f32 tx=p[10]; f32 ty=p[11];
  {f32 k19, k4;
-  k19=p[19]; k4=lbl_8056FBC4;
+  k4=lbl_8056FBC4; k19=p[19];
   sy=k4*k19; sx=p[20]*lbl_8056FBC8;
   ox=lbl_805759B4-(lbl_805759C4-k4/x);
   oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
@@ -17695,20 +17700,22 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     s32 sp8;
     register void *info;
     register s32 x;
-    s32 y;
-    s32 z;
+    register s32 y;
+    register s32 z;
     register s32 flags;
+    const volatile s32 *src;
 
     info = &sp18;
     if (arg0 == 0 || M2C_FIELD(arg0, s32 *, 8) != 0 || M2C_FIELD(arg0, s32 *, 0x10) != 0 || arg1 == 0) {
         return 0;
     }
-    x = M2C_FIELD(arg1, s32 *, 4);
-    z = M2C_FIELD(arg1, s32 *, 0xC);
-    y = M2C_FIELD(arg1, s32 *, 8);
-    sp10 = x;
+    src = (const volatile s32 *) arg1;
+    x = src[1];
+    y = src[2];
+    z = src[3];
     spC = y;
     sp8 = z;
+    sp10 = x;
     if (fn_803A922C(info, &sp10, &spC, &sp8) == 0) {
         return 0;
     }
