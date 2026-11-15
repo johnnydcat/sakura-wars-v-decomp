@@ -285,7 +285,6 @@ fn_80362428(v,4,1);
 
 #pragma dont_inline off
 #pragma push
-#pragma opt_store_scheduling on
 void fn_801D2CA8(void *arg0,s32 arg1,f32 width,f32 height,f32 spread) {
 void fn_80362428(Vert*,s32,s32);
 s32 __cvt_fp2unsigned(f32);void fn_80362420(Vert*,s32,s32,s32);
@@ -301,8 +300,7 @@ f32 u=((f32)x-1.5f)*spread/256.0f;
 f32 u1=u+width;
 for(y=0;y<4;y++){
 f32 t=((f32)y-1.5f)*spread/256.0f;
-u32 color=(__cvt_fp2unsigned(255.0f/(f32)++count)<<24)|0xffffff;
-SetQuadVertices(v,(f32*)arg1,u,t,width,height,color);
+SetQuadVertices(v,(f32*)arg1,u,t,width,height,__cvt_fp2unsigned(255.0f/(f32)++count));
 v+=4;
 }
 }
