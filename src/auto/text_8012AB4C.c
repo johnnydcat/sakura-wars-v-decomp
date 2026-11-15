@@ -62,6 +62,10 @@ static inline void *SelectionEntry36434(u32 index,u32 variant) {
 static inline void SelectionVec36434(void *p,f32 x,f32 y,f32 z,f32 w) {
  M2C_FIELD(p,f32*,0)=x;M2C_FIELD(p,f32*,4)=y;M2C_FIELD(p,f32*,8)=z;M2C_FIELD(p,f32*,12)=w;
 }
+static inline void SetVtables44264(s32 p, void **vt) {
+    M2C_FIELD(p, void **, 0) = vt;
+    M2C_FIELD(p, void **, 0x24) = (void **) ((u8 *) vt + 0x14);
+}
 M2C_UNK fn_80148AF0();
 static inline const u8 *ActorTableAtEEE8(const u8 *base, s32 offset) {
     return base + offset;
@@ -18248,19 +18252,27 @@ extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     extern u8 lbl_80401200[];
     extern const u8 lbl_803BF800[];
     s32 base;
+    s32 zero;
+    s32 *tail;
 
+    zero = 0;
     base = (s32) arg1;
     if (arg1 != NULL) {
         base = (s32) arg1 + 0x34;
     }
     fn_8019A248(arg0, base);
     fn_8000D868(arg0 + 0x14, 0);
+    tail = (s32 *) (arg0 + 0x180000);
     M2C_FIELD(arg0, void **, 0) = lbl_80401200;
     M2C_FIELD(arg0, void **, 0x24) = lbl_80401200 + 0x14;
-    M2C_FIELD(arg0, void **, 0x34) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    InitTail80144264((s32 *) (arg0 + 0x186A54));
+    M2C_FIELD(arg0, s32 *, 0x34) = (s32) arg1;
+    M2C_FIELD(arg0, s32 *, 0x38) = zero;
+    M2C_FIELD(arg0, s32 *, 0x44) = zero;
+    M2C_FIELD(tail, s32 *, 0x6A58) = zero;
+    M2C_FIELD(tail, s32 *, 0x6A5C) = zero;
+    M2C_FIELD(tail, s32 *, 0x6A60) = zero;
+    M2C_FIELD(tail, s32 *, 0x6A64) = zero;
+    M2C_FIELD(tail, s32 *, 0x6A54) = zero;
     fn_8000ECA8((void *) lbl_803BF800);
     return arg0;
 }
@@ -18690,6 +18702,7 @@ extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
