@@ -4410,6 +4410,11 @@ static inline void SetClButton_802C9BA0(void *status, u8 hi, u8 lo)
   M2C_FIELD(status, u16 *, 0x2A) = ((hi << 8) | lo) ^ 0xFFFF;
 }
 
+static inline void SetClButtonB_802C9BA0(u8 hi, u8 lo, void *status)
+{
+  M2C_FIELD(status, u16 *, 0x2A) = ((hi << 8) | lo) ^ 0xFFFF;
+}
+
 #pragma push
 #pragma opt_lifetimes off
 void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
@@ -4459,7 +4464,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      { ClStatus *c = *status; u16 x = d[4]; c->button = ((x << 8) | d[5]) ^ 0xFFFF; }
+      SetClButton_802C9BA0(*status, d[4], d[5]);
       break;
 
   }
