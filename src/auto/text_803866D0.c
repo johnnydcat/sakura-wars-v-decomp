@@ -6520,6 +6520,8 @@ void fn_80392D70(void *arg0, void **arg1) {
 }
 
 #pragma dont_inline on
+#pragma opt_propagation on
+#pragma global_optimizer off
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     if (arg0 == 8) {
         return (((arg3 >> 3) + (arg4 >> 2) * ((arg1 + 7) >> 3)) << 5) + ((arg3 & 7) + ((arg4 & 3) << 3));
