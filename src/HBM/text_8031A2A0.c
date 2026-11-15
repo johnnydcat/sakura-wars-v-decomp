@@ -1685,6 +1685,7 @@ typedef struct HBMSoundWork_8031B150 {
 void fn_8031B150(s32 arg0,s32 buffer,s32 size);
 #pragma cplusplus reset
 void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
+#pragma dont_inline on
 s32 fn_802D3580(void); void fn_802D3590(s32); void fn_8035A4C0(void);
 void fn_80337C70(void); void fn_803395D0(void); void fn_8033B0D0(void);
 s32 fn_802D3A00(s32,void*); s32 fn_802D3AA0(void*,s32,void*);
