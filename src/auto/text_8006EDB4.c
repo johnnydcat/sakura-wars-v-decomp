@@ -22,16 +22,12 @@ typedef struct Tables8006EDB4 {
 } Tables8006EDB4;
 
 #pragma push
-#pragma pool_data on
-u8 lbl_8043BB28[0xd0];
-#pragma pop
-#pragma push
 #pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
 void fn_8006EDB4(void) {
-    extern u8 lbl_803E7708[];
     extern u8 lbl_8043BB28[];
+    extern u8 lbl_803E7708[];
     extern u8 lbl_8056EEC0;
     extern u8 lbl_8056EEC8;
     extern u8 lbl_8056EED0;
