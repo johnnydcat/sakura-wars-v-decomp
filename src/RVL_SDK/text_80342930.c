@@ -1501,23 +1501,27 @@ void MEMRemoveListObject(void *arg0, s32 arg1);
 
 s32 MEMGetNextListObject(void *arg0, s32 arg1);
 
+static inline AiTables *AiTables_80342930(void) {
+    return &lbl_80426B88;
+}
+
 #pragma global_optimizer on
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
-    s16 *vol;
-    s16 *sur;
-    s32 *vol32;
+    const s16 *vol;
+    const s16 *sur;
+    const s32 *vol32;
     s32 left;
     s32 right;
     s32 invLeft;
     s32 invRight;
-    AiTables *tables;
+    const AiTables *tables;
 
+    tables = &lbl_80426B88;
     left = M2C_FIELD(arg0, s32 *, 0x18);
     right = M2C_FIELD(arg0, s32 *, 0x1C);
     invLeft = 0x7F - left;
     invRight = 0x7F - right;
-    tables = &lbl_80426B88;
     if (lbl_8057069C == 3) {
         vol = tables->volume16;
         sur = tables->surround;
