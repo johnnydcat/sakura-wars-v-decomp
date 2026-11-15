@@ -4296,8 +4296,9 @@ void fn_8023A540(void) {
     void fn_8023BF84(void);
     extern s32 lbl_80454C08[];
     extern const s32 lbl_803CC728[];
-    s32 spC = lbl_803CC728[0];
-    s32 sp8 = lbl_803CC728[0];
+    const s32 *tab = lbl_803CC728;
+    s32 spC = tab[0];
+    s32 sp8 = tab[0];
 
     if (lbl_80454C08[0] == 0) {
         fn_8023B088(&spC, &sp8);
@@ -4835,6 +4836,7 @@ void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2);
 #pragma cplusplus off
 void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2);
 #pragma cplusplus reset
+#pragma scheduling 7400
 void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  s32 first,second,total;
