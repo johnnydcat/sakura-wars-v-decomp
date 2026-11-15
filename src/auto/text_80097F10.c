@@ -11,22 +11,29 @@ typedef struct {
 typedef struct {
     Entry80097F10 entries[9];
     u8 pad[0x4C];
-    CopyVec3 src[8];
 } Table80097F10;
 
 Table80097F10 lbl_803EAE60 = { { { { 1 } } } };
+static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
 void fn_80097F10(void) {
     extern const CopyVec3 lbl_803C9750;
     Table80097F10 *p = &lbl_803EAE60;
 
-    p->entries[0].v = p->src[0];
-    p->entries[1].v = p->src[1];
-    p->entries[2].v = p->src[2];
-    p->entries[3].v = p->src[3];
-    p->entries[4].v = p->src[4];
-    p->entries[5].v = p->src[5];
-    p->entries[6].v = p->src[6];
-    p->entries[7].v = p->src[7];
+    p->entries[0].v = lbl_803EAF60;
+    p->entries[1].v = lbl_803EAF6C;
+    p->entries[2].v = lbl_803EAF78;
+    p->entries[3].v = lbl_803EAF84;
+    p->entries[4].v = lbl_803EAF90;
+    p->entries[5].v = lbl_803EAF9C;
+    p->entries[6].v = lbl_803EAFA8;
+    p->entries[7].v = lbl_803EAFB4;
     p->entries[8].v = lbl_803C9750;
 }
