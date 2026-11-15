@@ -4968,7 +4968,6 @@ if(M2C_FIELD(arg0,u32*,0x50)+M2C_FIELD(arg0,u32*,0x54)>M2C_FIELD(arg0,u32*,0x28)
 M2C_FIELD(arg0,s32*,0x38)++;{ int i; for(i=0;i<3;i++) ((s32*)&cmd3)[i]=((s32*)(base+0xF0))[i]; }if(fn_8037A984(arg0,&cmd3,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54))==0)return fn_8037AA3C(arg0,3);return 0;
 state3:M2C_FIELD(arg0,s32*,0x38)++;{ int i; for(i=0;i<3;i++) ((s32*)&cmd4)[i]=((s32*)(base+0xFC))[i]; }if(fn_8037A984(arg0,&cmd4,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54))==0)return fn_8037AA3C(arg0,3);return 0;
 }
-#pragma peephole reset
 #pragma pop
 #pragma global_optimizer on
 
