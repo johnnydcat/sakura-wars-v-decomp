@@ -8246,6 +8246,8 @@ M2C_UNK fn_80244D08(void) {
 }
 #pragma pop
 #pragma opt_propagation reset
+#pragma push
+#pragma opt_lifetimes off
 #pragma cplusplus off
 M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
@@ -8255,6 +8257,7 @@ M2C_UNK fn_80244D70(void);
 #pragma peephole off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
+    extern s32 lbl_80460E50[];
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
@@ -8268,8 +8271,9 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb->fn(HookCallback_GetArg(cb));
+        cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
+#pragma pop
 }
 #pragma peephole reset
 #pragma opt_propagation reset
@@ -8360,11 +8364,23 @@ s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
+void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 remaining;
 s32 i;
-if ((u32)arg0>7) { HookReportSlot(state,lbl_803CE0E0+0x47); return -1; }
+if ((u32)arg0>7) {
+const u8 *msg=lbl_803CE0E0+0x47;
+if(msg==NULL) {
+state->report.fn(((s32 *)&state->report)[1],NULL);
+} else {
+fn_80249920((s32)state->message,0x100,(s32)msg,0xFF);
+if(state->report.fn) {
+state->report.fn(((s32 *)&state->report)[1],state->message);
+}
+}
+return -1;
+}
 slot=state->slots[0];
 slot+=arg0*6;
 for(remaining=6,i=0;remaining;slot++,i++,remaining--) {
@@ -8375,7 +8391,18 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) { HookReportSlot(state,lbl_803CE0E0+0x75); i=-1; }
+if(i==6) {
+const u8 *msg=lbl_803CE0E0+0x75;
+if(msg==NULL) {
+state->report.fn(((s32 *)&state->report)[1],NULL);
+} else {
+fn_80249920((s32)state->message,0x100,(s32)msg,0xFF);
+if(state->report.fn) {
+state->report.fn(((s32 *)&state->report)[1],state->message);
+}
+}
+i=-1;
+}
 return i;
 }
 
