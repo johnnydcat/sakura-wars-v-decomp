@@ -8805,6 +8805,14 @@ if(M2C_FIELD(arg0,s32*,0x70)>limit)M2C_FIELD(arg0,s32*,0x70)=limit;
 else if(M2C_FIELD(arg0,s32*,0x70)<-limit)M2C_FIELD(arg0,s32*,0x70)=-limit;
 }
 
+static inline void MoveBounded73AAC(void *pos, QuatA040 d, void *bounds) {
+    void fn_803787CC(void*,void*,void*);
+    M2C_FIELD(pos,f32*,0)+=d.x;
+    M2C_FIELD(pos,f32*,4)+=d.y;
+    M2C_FIELD(pos,f32*,8)+=d.z;
+    fn_803787CC(pos,pos,bounds);
+}
+
 #pragma push
 #pragma opt_lifetimes off
 void fn_80173AAC(void *arg0) {
