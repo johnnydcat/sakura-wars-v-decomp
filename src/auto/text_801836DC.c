@@ -33485,7 +33485,7 @@ static inline s32 Check801C6B74(void *arg0, void **list2, u32 count2) {
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-#pragma dont_inline on
+#pragma dont_inline off
 #pragma cplusplus on
 extern "C" s32 fn_801C6B74(void *arg0) {
 #pragma cplusplus off
