@@ -5555,6 +5555,8 @@ void fn_8012C130(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+static inline u32 SameU32C16C(u32 x) { return x; }
+
 #pragma push
 #pragma scheduling 750
 void fn_8012C16C(void *arg0)
@@ -7244,7 +7246,7 @@ void fn_8012ED10(void *arg0) {
     f32 fv, x, y, z;
     f32 v5[4], v4[4], v3[4], v2[4], v1[4], v0[4];
     u8 matrix[48];
-    f32 f31, f30;
+    f32 f30, f31;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x08000000) return;
     count = M2C_FIELD(lbl_8056FFBC, s32 *, 0x3B4);
@@ -7344,9 +7346,9 @@ void fn_8012ED10(void *arg0) {
         M2C_FIELD(actor, u32 *, 0x54) |= 0x4000;
         fn_8016FB80(2);
         fn_8016F954(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x90));
+        f31 = lbl_80572BC8;
         value = lbl_803BEFD0[M2C_FIELD(arg0, s32 *, 0x50)] - 1;
         f30 = lbl_803BF038[value];
-        f31 = lbl_80572BC8;
         M2C_FIELD(v4, u32 *, 0) = 0;
         M2C_FIELD(v4, u32 *, 4) = 0;
         M2C_FIELD(v4, u32 *, 8) = 0;
@@ -7530,9 +7532,9 @@ void fn_8012FB20(void *arg0, void *arg1) {
     s32 fn_8012FD78(void *, void *);
     f32 fn_80377728(void *, void *);
     M2C_UNK fn_8039EBFC(void *, void *, s32);
-    s32 idx;
-    void *p1 = arg1;
-    void *p0 = arg0;
+    register s32 idx;
+    void *p1;
+    void *p0;
     const Vec4 *entry;
     u8 *sel;
     s32 i;
@@ -7541,6 +7543,8 @@ void fn_8012FB20(void *arg0, void *arg1) {
     f32 dist;
     f32 best;
 
+    p1 = arg1;
+    p0 = arg0;
     if ((s32)p1 == 0) {
         return;
     }
@@ -7578,8 +7582,8 @@ void fn_8012FB20(void *arg0, void *arg1) {
         }
     } else {
         lim = lbl_80572C04;
-        sel = (u8 *)p0 + 0x60;
         entry = lbl_803BF048 + 24;
+        sel = (u8 *)p0 + 0x60;
         for (i = 24; i >= 0; i--) {
             if (M2C_FIELD(sel, u32 *, 0x5C) == 0) {
                 M2C_FIELD(p1, f32 *, 0xBC) = entry->x;
@@ -15263,10 +15267,10 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     type = M2C_FIELD(arg0, u32 *, 0x454);
     flagsAC = M2C_FIELD(arg0, u32 *, 0xAC);
     flagsB0 |= 0x08000000;
-    flagsAC |= 0x2000;
     flagsA4 = M2C_FIELD(arg0, u32 *, 0xA4);
-    f2 = M2C_FIELD(arg0, f32 *, 0xC0);
     flagsA4 |= 0x02000000;
+    flagsAC |= 0x2000;
+    f2 = M2C_FIELD(arg0, f32 *, 0xC0);
     f1 = lbl_80572E24;
     f1 = f2 + f1;
     f0 = lbl_80572E28;
@@ -15749,12 +15753,12 @@ extern "C" void *fn_8013E738(void *arg0) {
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
-    M2C_FIELD(arg0, u8 **, 0x34) = lbl_80400D68 + 0x38;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_80400D68 + 0x38;
     value = fn_800B4758(M2C_FIELD(arg0, s32 *, 0x238) + 0x7AC);
     dbl = value;
     M2C_FIELD(arg0, f32 *, 0x4D0) = (f32) dbl / lbl_80572E38;
     M2C_FIELD(arg0, f32 *, 0x4CC) = value;
-    return (void *) ((u8 *) arg0);
+    return arg0;
 }
 #pragma pop
 
