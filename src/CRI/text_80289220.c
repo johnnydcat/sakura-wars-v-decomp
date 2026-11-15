@@ -8886,7 +8886,6 @@ s32 fn_8028B004(void *arg0) {
 }
 
 #pragma push
-#pragma opt_common_subs off
 #pragma cplusplus off
 M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2);
 #pragma cplusplus reset
