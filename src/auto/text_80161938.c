@@ -1123,7 +1123,6 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
     void *m1;
     s32 old;
     void *m2;
-    void *m3;
     u32 i;
     s32 id;
     s32 k;
@@ -1219,13 +1218,13 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
             }
             if (M2C_FIELD(lbl_8056FFBC, void **, 0x68) == u) {
                 M2C_FIELD(M2C_FIELD(arg0, void **, 0x1A4), u32 *, 0x18) &= 0xF10F7FFF;
-                m3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1A4), void **, 0x34);
-                if (m3 != NULL) {
-                    fn_8001AE30(m3);
+                m2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1A4), void **, 0x34);
+                if (m2 != NULL) {
+                    fn_8001AE30(m2);
                     if (M2C_FIELD(arg0, s32 *, 0x1D0) == 0) {
-                        fn_8001B480(m3, 0, 0, 0);
+                        fn_8001B480(m2, 0, 0, 0);
                     } else {
-                        fn_8001B480(m3, 0, 0, 1);
+                        fn_8001B480(m2, 0, 0, 1);
                     }
                 }
             }
@@ -12790,6 +12789,21 @@ static inline void ReadIndices16D1F8(void *arg0, s32 *dst, ScriptWord16D1F8 *a, 
         *++w = fn_801CD8C4(arg0, b, fn_801CD7AC(arg0));
     }
     dst[3] = fn_801CD8C4(arg0, c, fn_801CD7AC(arg0));
+}
+
+u64 fn_803AD5E0(ScriptPair16D1F8 *, s32);
+static inline void ReadIndexTable16D1F8(void *arg0, ScriptWord16D1F8 *a, ScriptWord16D1F8 *b, ScriptWord16D1F8 *c) {
+    ScriptWord16D1F8 t;
+    u32 j;
+    u32 o;
+    u8 *q;
+    for (j = 0, o = 0; j < M2C_FIELD(arg0, u32 *, 0x58); o += 0x10, j++) {
+        q = M2C_FIELD(arg0, u8 **, 0x54) + o;
+        t.v = fn_803AD5E0((ScriptPair16D1F8 *)((u8 *)arg0 + 0x14), 0);
+        M2C_FIELD(arg0, s32 *, 0x14) = t.i.hi;
+        M2C_FIELD(arg0, s32 *, 0x18) = t.i.lo;
+        ReadIndices16D1F8(arg0, (s32 *)q, a, b, c);
+    }
 }
 
 #pragma global_optimizer off
