@@ -2053,6 +2053,7 @@ WUD_DEBUGPrint((s32)(base+0x8B0));
 BTM_DeviceReset(fn_802D0620);
 }
 }
+#pragma opt_propagation reset
 
 void fn_802D0B60(void) {
 void WUD_DEBUGPrint(s32,...);void fn_802D09A0(s32);
@@ -2144,20 +2145,20 @@ BTA_DmSetVisibility(0,1);
 void fn_802D0E30(void *arg0) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); s32 fn_8021864C(void *,void *,s32);
- void WUD_DEBUGPrint(s32,...); u8 BTA_DmAddDevice(void *,void *,s32,s32);
- void BTA_HhAddDev(void *,u16,u8,u8,BteDeviceConfig *);
+ void fn_802D33E0(s32,...); u8 fn_802DBBDC(void *,void *,s32,s32);
+ void fn_802DE278(void *,u16,u8,u8,BteDeviceConfig *);
  extern u8 lbl_80419158[];
  BteDeviceConfig config,copy;
  u8 *str=lbl_80419158; u8 *base=lbl_804AA480; u8 *p; s32 level; u8 status;
  level=OSDisableInterrupts();
  p=fn_802D1110(arg0);
- status=BTA_DmAddDevice(p+0x40,p+0x46,0,0);
- WUD_DEBUGPrint((s32)(str+0x97C),status);
+ status=fn_802DBBDC(p+0x40,p+0x46,0,0);
+ fn_802D33E0((s32)(str+0x97C),status);
  if(fn_8021864C(p,str+0x268,16)==0 || (fn_8021864C(p,str+0x27C,16)==0 && lbl_8056F638)) {
- config.value=0xD9; config.data=&lbl_80419158[0];
- WUD_DEBUGPrint((s32)(str+0x998));
+ config.value=0xD9; config.data=lbl_80419158;
+ fn_802D33E0((s32)(str+0x998));
  copy=config;
- BTA_HhAddDev(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
+ fn_802DE278(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
  }
  if(p[0x5B]==0 || p[0x5B]==4 || p[0x5B]==2 || p[0x5B]==5) base[0x12]++;
  else base[0x13]++;
