@@ -37392,9 +37392,10 @@ void fn_801D0F50(void *arg0) {
 #pragma dont_inline off
 #pragma always_inline on
 void *fn_800CC838(void *, s32, s32);
-static inline void *MakeNode_801D0FF0(void *mem, void *owner) {
+#define MakeNode_801D0FF0(mem, owner) MakeNode2_801D0FF0((mem), (owner), M2C_FIELD((owner), u32 *, 4))
+static inline void *MakeNode2_801D0FF0(void *mem, void *owner, u32 flags) {
     s32 kind = 4;
-    if (M2C_FIELD(owner, u32 *, 4) & 0x800) {
+    if (flags & 0x800) {
         kind = 5;
     }
     return fn_800CC838(mem, (s32)owner, kind);
