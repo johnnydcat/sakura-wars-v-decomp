@@ -2533,17 +2533,18 @@ s32 fn_80356B90(void) {
 #pragma dont_inline on
 #pragma push
 #pragma dont_inline on
-#pragma scheduling 604
+#pragma scheduling 860
 void __OSPlayTimeAlarmExpired(void) {
 extern void (*__OSExpireCallback)(void);
-s32 OSSuspendThread(s32); void fn_803525C0(void);
-s32 OSCreateThread(void *, void *, void *, void *, u32, s32, s32);
-s32 OSResumeThread(void *);
+s32 fn_80354340(s32); void fn_803525C0(void);
+s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
+s32 fn_803540A0(void *);
 s32 thread; u8 *stack;
 if (__OSExpireCallback != NULL) { __OSExpireCallback(); return; }
-for(thread=*(s32*)0x800000DC;thread!=0;thread=*(s32*)(thread+0x2FC)) OSSuspendThread(thread);
-if (!OSCreateThread(stack=(u8*)(*(s32*)0x80003128-0x1320),fn_80356B90,NULL,stack+0x1320,0x1000,(s32)NULL,0)) fn_803525C0();
-OSResumeThread(stack);
+for(thread=*(s32*)0x800000DC;thread!=0;thread=*(s32*)(thread+0x2FC)) fn_80354340(thread);
+stack=(u8*)(*(s32*)0x80003128-0x1320);
+if (fn_80353A10(stack,fn_80356B90,NULL,stack+0x1320,0x1000,0,0)==0) fn_803525C0();
+fn_803540A0(stack);
 }
 #pragma pop
 
