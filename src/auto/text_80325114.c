@@ -695,7 +695,6 @@ fn_803311B0((u8*)arg0+0xC,&end,insert);
 }
 return arg0;
 }
-#pragma scheduling reset
 #pragma opt_lifetimes reset
 #pragma cplusplus off
 #pragma cplusplus off
