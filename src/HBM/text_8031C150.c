@@ -1751,7 +1751,6 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
  struct { s32 value; } j;
  s32 i;
    u8 flag;
-  s32 zero;
   f32 f31,f30,q;
   f32 d;
  s=lbl_80422F60;
