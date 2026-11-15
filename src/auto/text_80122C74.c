@@ -6,6 +6,8 @@ typedef struct Data803BCB88 {
     s32 v[6];
 } Data803BCB88;
 
+static inline BOOL InRange80125AD8(s32 v, s32 lo, s32 hi) { return v >= lo && v <= hi; }
+
 typedef const f32 F32_8057267C;
 typedef const f32 F32_80572680;
 typedef const f32 F32_80572BC8;
