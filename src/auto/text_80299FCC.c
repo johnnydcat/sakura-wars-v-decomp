@@ -1334,14 +1334,10 @@ cur->notify(begin,end);
 #pragma opt_propagation off
 #pragma global_optimizer on
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
-s32 fn_802A7B20(void);
-M2C_UNK fn_803519D0(s32);
-M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
-fn_803519D0(fn_802A7B20()+0x354);
+RangeLock354 lock;
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
-fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
@@ -3175,7 +3171,6 @@ void fn_8029F370(void) {
 #pragma opt_propagation off
 #pragma opt_loop_invariants on
 #pragma opt_strength_reduction off
-#pragma scheduling 604
 M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_UNK fn_80298840(void *);
     extern u8 lbl_80415C70[];
