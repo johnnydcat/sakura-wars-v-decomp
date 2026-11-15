@@ -42373,6 +42373,7 @@ static inline s32 DefaultContext_80066FA4(s32 ctx) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_propagation off
+#pragma dont_inline off
 extern "C" void *fn_80066FA4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 void *fn_8037EEDC(void*,s32,u32);
 void fn_80069C8C(void*); void fn_80067EE0(void*,s32);
