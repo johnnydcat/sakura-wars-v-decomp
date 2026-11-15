@@ -697,6 +697,14 @@ typedef struct {
 extern const Vec4 lbl_803BF048[25];
 extern F32_80572BC8 lbl_80572BC8;
     extern const f32 lbl_80572C00, lbl_80572C04;
+static inline void SetPos_8012FB20(void *obj, const f32 *v) {
+    M2C_FIELD(obj, f32 *, 0xBC) = v[0];
+    M2C_FIELD(obj, f32 *, 0xC0) = v[1];
+    M2C_FIELD(obj, f32 *, 0xC4) = v[2];
+    M2C_FIELD(obj, f32 *, 0xC8) = v[3];
+    M2C_FIELD(obj, u32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(obj, u32 *, 0xB0) |= 0x40;
+}
 
 typedef struct {
     u8 pad[0x4D0];
@@ -15765,17 +15773,15 @@ extern "C" void *fn_8013E738(void *arg0) {
     f32 fn_800B4758(s32);
     extern u8 lbl_80400D68[];
     extern f32 lbl_80572E38;
-    f32 value;
+    f32 value, ratio;
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
     M2C_FIELD(arg0, void **, 0x34) = lbl_80400D68 + 0x38;
     value = fn_800B4758(M2C_FIELD(arg0, s32 *, 0x238) + 0x7AC);
-    {
-        f64 dbl = value;
-        M2C_FIELD(arg0, f32 *, 0x4D0) = (f32) dbl / lbl_80572E38;
-    }
+    ratio = (f32) (f64) value / lbl_80572E38;
     M2C_FIELD(arg0, f32 *, 0x4CC) = value;
+    M2C_FIELD(arg0, f32 *, 0x4D0) = ratio;
     return arg0;
 }
 #pragma pop
@@ -17046,14 +17052,12 @@ extern "C" M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict
     void *fn_8001787C(s32);
     M2C_UNK fn_801A3E10(void *, void *, s32, s32, s32 *);
     M2C_UNK fn_801A3494(void *, void *, s32, s32, s32 *);
-    void **table;
-    u32 index;
+    void **table = M2C_FIELD(arg3, void ***, 0x38);
+    u32 index = arg4[arg5 + 2];
     void *entry;
     void *obj;
 #define CALL(f) ((void (*)(void *, s32, s32, s32 *)) (f))(arg0, arg1, arg2, arg4); break
 
-    table = M2C_FIELD(arg3, void ***, 0x38);
-    index = arg4[arg5 + 2];
     if (table == NULL || index >= M2C_FIELD(arg3, u32 *, 0x3C)) {
         entry = NULL;
     } else {
