@@ -6484,7 +6484,7 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 #pragma cplusplus off
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out);
 #pragma cplusplus reset
