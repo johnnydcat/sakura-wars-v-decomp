@@ -13516,7 +13516,6 @@ void fn_8019E6A8(void *arg0) {
 
 #pragma push
 #pragma scheduling 603
-#pragma opt_lifetimes off
 void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern const char lbl_803C2878[];
