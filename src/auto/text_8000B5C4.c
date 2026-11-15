@@ -42817,6 +42817,7 @@ sp10.unk0=((VSelect65AAC*)obj)->v15(&sp8);sp10.unk4=1;
 }
 }
 }
+#pragma dont_inline reset
 #pragma pop
 
 #pragma push
