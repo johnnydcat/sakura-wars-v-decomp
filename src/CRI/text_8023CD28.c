@@ -3569,12 +3569,12 @@ out[ch][1][sb]=CriConvSample3CD28(&ub,c1)*mult+bias;
 out[ch][2][sb]=CriConvSample3CD28(&ua,c2)*mult+bias;
 }
 }
-}else{for(k=0;k<3;k++) out[ch][k][sb]=lbl_803CC7B8;}
+}else{for(k=0;k<3;k++) out[ch][k][sb]=0.0f;}
 if(stereo==2&&sb>=bound){for(k=0;k<3;k++) out[1][k][sb]=out[0][k][sb];}
 }
 }
 for(sb=sblimit;sb<32;sb++){
-for(ch=0;ch<stereo;ch++) for(k=0;k<3;k++) out[ch][k][sb]=lbl_803CC7B8;
+for(ch=0;ch<stereo;ch++) for(k=0;k<3;k++) out[ch][k][sb]=0.0f;
 }
 }
 
