@@ -33,6 +33,14 @@ static s32 s_saved7C;
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
+#pragma push
+#pragma dont_inline off
+static inline void ZeroSpan802559F8(s64 *p, s32 n) {
+    s32 i;
+    for (i = 0; i < n; i++) p[i] = 0;
+}
+#pragma pop
+
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
@@ -11448,9 +11456,7 @@ s32 fn_80258D30(void *arg0, void **arg1)
 {
   void fn_802449D0(BufRange *, s32, BufRange *, BufRange *);
   extern u8 lbl_803D1470[];
-  extern u8 lbl_80471E28[];
   BufRange sp8;
-  u8 *tbl;
   u32 next;
   s32 bits;
   u32 acc;
@@ -11463,15 +11469,12 @@ s32 fn_80258D30(void *arg0, void **arg1)
   s32 t;
   s32 counter;
   s32 sel;
-  s32 idx;
   s32 tableIndex;
   u32 tableValue;
-  struct { u8 *p; } tableA;
-  u8 *tableB;
-  u8 *tableC;
-  u8 *tableD;
-  u8 *tableE;
-  tbl = lbl_80471E28;
+  s32 rowOff;
+  u32 cValue;
+  s32 idx;
+  s32 col;
   M2C_FIELD(arg0, s32 *, 0xD58) = 3;
   (M2C_FIELD((*arg1), void (**)(void *, s32, s32, void *), 0x18))(arg1, 1, 0x7FFFFFFF, ((u8 *) arg0) + 0xD2C);
   addr = M2C_FIELD(arg0, u32 *, 0xD2C);
@@ -11648,24 +11651,21 @@ s32 fn_80258D30(void *arg0, void **arg1)
     M2C_FIELD(arg0, u32 *, 0xCBC) = 0x1B - v;
     M2C_FIELD(arg0, u32 *, 0xCC0) = 1 << v;
   }
-  tableA.p = tbl;
-  tableB = tbl + 0x28;
-  tableC = tbl + 0x78;
-  tableD = tbl + 0xA0;
-  tableE = tbl + 0xC8;
   t = M2C_FIELD(arg0, s32 *, 0xB28);
+  col = M2C_FIELD(arg0, s32 *, 0xB20);
   sel = ((u32) ((3 - t) | (t - 3))) >> 31;
   idx = mode * 4;
   tableValue = *((u32 *) (lbl_803D1470 + idx));
   M2C_FIELD(arg0, u32 *, 0xC60) = tableValue;
-  tableIndex = idx + (sel * 0x14);
-  M2C_FIELD(arg0, u32 *, 0xC64) = *((u32 *)(tableA.p + tableIndex));
-  M2C_FIELD(arg0, u32 *, 0xC70) = *((u32 *) ((idx + tableB) + ((M2C_FIELD(arg0, s32 *, 0xB20) * 0x28) + (sel * 0x14))));
-  M2C_FIELD(arg0, u32 *, 0xC78) = *((u32 *) (tableD + tableIndex));
-  tableValue = *((u32 *) (tableC + tableIndex));
-  M2C_FIELD(arg0, u32 *, 0xC7C) = tableValue;
-  M2C_FIELD(arg0, u32 *, 0xC80) = *((u32 *) (tableE + tableIndex));
-  M2C_FIELD(arg0, u32 *, 0xC74) = tableValue;
+  rowOff = sel * 0x14;
+  tableIndex = idx + rowOff;
+  M2C_FIELD(arg0, u32 *, 0xC64) = *((u32 *)(lbl_80471E28 + tableIndex));
+  M2C_FIELD(arg0, u32 *, 0xC70) = *((u32 *) ((table802580C8B + idx) + (rowOff + (col * 0x28))));
+  M2C_FIELD(arg0, u32 *, 0xC78) = *((u32 *) (table802580C8D + tableIndex));
+  cValue = *((u32 *) (table802580C8C + tableIndex));
+  M2C_FIELD(arg0, u32 *, 0xC7C) = cValue;
+  M2C_FIELD(arg0, u32 *, 0xC80) = *((u32 *) (table802580C8E + tableIndex));
+  M2C_FIELD(arg0, u32 *, 0xC74) = cValue;
   for (;;)
   {
     if ((acc >> 0x1F) == 0)
@@ -11755,8 +11755,8 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     struct { s32 value; } n;
-    struct { s32 value; } found;
     struct { s32 value; } ret;
+    struct { s32 value; } found;
     s32 size;
 
     self = (u8 *) arg0;
@@ -12819,8 +12819,8 @@ a+=stride; b+=stride; out+=2;
 } break;
 case 1: a-=1; b-=1; for(i=0;i<8;i++) {
 am=*(u32*)(a+4); bm=*(u32*)(b+4);
-a0=(*(u32*)a<<8)|(am>>24);
-b0=(*(u32*)b<<8)|(bm>>24);
+a0=*(u32*)a<<8; b0=*(u32*)b<<8;
+a0|=am>>24; b0|=bm>>24;
 a1=(am<<8)|*(u8*)(a+8); b1.value=(bm<<8)|*(u8*)(b+8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1.value);
 a+=stride; b+=stride; out+=2;
