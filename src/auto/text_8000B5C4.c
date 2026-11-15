@@ -912,6 +912,10 @@ static inline void SetVec3One_800376C4(f32 *dst, f32 x, f32 y, f32 z) {
     dst[3] = lbl_805711B4;
 }
 
+static inline f32 One_800376C4(void) {
+    return lbl_805711B4;
+}
+
 static inline void LoadVec3W_800376C4(f32 *dst, f32 *s, f32 w) {
     SetVec4_80046DF0(dst, SwapF32p_8004747C(&s[0]), SwapF32p_8004747C(&s[1]), SwapF32p_8004747C(&s[2]), w);
 }
@@ -6144,10 +6148,11 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     M2C_FIELD(arg0, s32 *, 0xB8) = 1;
     obj = M2C_FIELD(arg0, void **, 0x6C);
     M2C_FIELD(arg0, s32 *, 0xBC) = arg3;
+    f32 vol = lbl_80570E7C;
     M2C_FIELD(arg0, s32 *, 0xC0) = arg4;
     M2C_FIELD(arg0, s32 *, 0xC4) = 0;
     M2C_FIELD(arg0, s32 *, 0xC8) = arg5;
-    fn_803B0320((s32) obj, lbl_80570E7C);
+    fn_803B0320((s32) obj, vol);
     fn_800138F0(arg0, fn_8000FBD0());
     tbl = *(Tbl7 *) lbl_803B6F50;
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 0;
@@ -15818,7 +15823,7 @@ SetSlot_800373F4(restore,old);
 fn_80363074(ctx);
 break;
 case 0:
-break;
+return;
 }
 }
 #pragma pop
@@ -15996,7 +16001,8 @@ next=j+1;out=self->vertices;SplineVertex27A10((Vtx_80025B28*)((u8*)out+vertexOff
 next=j+1;out=self->vertices;SplineVertex27A10(&out[next],b.x,b.y,b.z,u1,v1);
 break;
 }
-time-=step;if(time<lbl_80571030)time=lbl_80571030;
+time-=step;
+time=time<lbl_80571030?lbl_80571030:time;
 }
 }
 #pragma cplusplus off
@@ -19194,7 +19200,7 @@ void fn_80030118(void *arg0) {
 #pragma global_optimizer reset
 #pragma cplusplus on
 #pragma global_optimizer off
-extern "C" s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
+extern "C" s32 fn_800301E0(void *arg0, s32 arg1, u32 arg2, void *arg3) {
     extern const f32 lbl_8057110C;
     f32 fn_800303C4(void *, s32, f32, f32);
     s32 off=0; u32 v; void *obj; void *other; f64 t;
