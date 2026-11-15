@@ -3089,10 +3089,10 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 spA;
-    u16 sp8;
     u16 a;
     u16 b;
+    u16 spA;
+    u16 sp8;
     s32 i;
     u16 *p;
 
@@ -3686,9 +3686,13 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-s32 mode=0;
+u32 raw;
 u32 type;
-lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
+s32 mode;
+raw = M2C_FIELD(arg0,u32*,0);
+type = raw >> 28;
+mode = 0;
+lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -4200,7 +4204,7 @@ void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
  for(;count>0;count--,out+=12,a+=12,b+=12) {
  f32 bx=b[4], by=b[5];
  f32 ax=a[4], ay=a[5];
- register Vec8039318C pos;
+ Vec8039318C pos;
  f32 x,y,z;
  pos.x=a[0]*s+b[0]*t; pos.y=a[1]*s+b[1]*t; pos.z=a[2]*s+b[2]*t;
  out[0]=pos.x;
@@ -8065,6 +8069,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noDst;
     s32 noOp;
     const BlendTbl *tbl;
+    const s32 *tp;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -8123,14 +8128,16 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 16) & 0xF];
+            tp = tbl->src;
+            v = tp[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 21) & 3];
+            tp = tbl->op;
+            v = tp[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -11345,7 +11352,7 @@ void fn_8039C9B0(void)
   f32 a;
   f32 c;
   f32 scale;
-  f32 b;
+  f64 b;
   f32 d;
   f32 x;
   f32 w;
@@ -15462,7 +15469,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma peephole off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
-    s32 b, a, c, d, f, e, g, h;
+    s32 b, a, c, d, e, f, g, h;
     s32 x;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
