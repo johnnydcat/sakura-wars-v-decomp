@@ -51,22 +51,10 @@ group[0].tag=SwapTag(0x534C4847);
 }
 
 void fn_801617AC(void) {
-lbl_80402F08_t[0].tag=SwapTag(0x534C4842);
-lbl_80402F08_t[1].tag=SwapTag(0x534C4843);
-lbl_80402F08_t[2].tag=SwapTag(0x534C4844);
-lbl_80402F08_t[3].tag=SwapTag(0x534C4845);
-lbl_80402F08_t[4].tag=SwapTag(0x534C4846);
-lbl_80402F08_t[5].tag=SwapTag(0x534C4852);
-lbl_80402F08_t[6].tag=SwapTag(0x534C4855);
-lbl_80402F08_t[7].tag=SwapTag(0x534C484f);
-lbl_80402F08_t[8].tag=SwapTag2(0x534C4850);
-lbl_80403020[0].tag=SwapTag(0x534C4848);
-lbl_80403020[1].tag=SwapTag(0x534C4849);
-lbl_80403020[2].tag=SwapTag(0x534C484a);
-lbl_80403020[3].tag=SwapTag(0x534C484b);
-lbl_80403020[4].tag=SwapTag(0x534C484c);
-lbl_804030C8[0].tag=SwapTag(0x534C484d);
-lbl_804030C8[1].tag=SwapTag(0x534C484e);
-lbl_804030C8[2].tag=SwapTag(0x534C4855);
-lbl_80403138[0].tag=SwapTag(0x534C4847);
+InitFirstTags(lbl_80402F08.first);
+InitFirstTagsB(lbl_80402F08.first);
+InitFirstTagsC(lbl_80402F08.first);
+InitSecondTags(lbl_80402F08.second);
+InitThirdTags(lbl_80402F08.third);
+InitFourthTags(lbl_80402F08.fourth);
 }
