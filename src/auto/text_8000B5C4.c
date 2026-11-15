@@ -145,9 +145,10 @@ QuadVertex8001D424 lbl_803E50D8[4] = {
     { 0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0xFFFFFFFF },
 };
 extern const f32 lbl_80570FA8;
-static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, u32 color) {
+static inline void FillQuad8001D424(QuadVertex8001D424 *v, void *node, f32 scale) {
     void *desc;
     f32 x, y;
+    u32 color;
     desc=M2C_FIELD(node,void **,0x94); y=M2C_FIELD(desc,f32*,0x7C); x=M2C_FIELD(desc,f32*,0x70); v[0].x=x; v[0].y=y;
     desc=M2C_FIELD(node,void **,0x94); y=M2C_FIELD(desc,f32*,0x74); x=M2C_FIELD(desc,f32*,0x70); v[1].x=x; v[1].y=y;
     desc=M2C_FIELD(node,void **,0x94); y=M2C_FIELD(desc,f32*,0x7C); x=M2C_FIELD(desc,f32*,0x78); v[2].x=x; v[2].y=y;
