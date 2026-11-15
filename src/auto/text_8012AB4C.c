@@ -15407,7 +15407,6 @@ extern "C" void fn_8013DBF8(void *arg0, s32 arg1)
   }
 
 }
-#pragma scheduling reset
 #pragma cplusplus off
 void *fn_8013DD10(void *arg0) {
     M2C_UNK fn_80192BB8();
