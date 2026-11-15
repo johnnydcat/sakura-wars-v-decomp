@@ -8250,6 +8250,7 @@ done:
 one:
     fn_800B3584(arg0, 1);
 }
+#pragma global_optimizer reset
 #pragma peephole reset
 #pragma push
 #pragma optimization_level 3
