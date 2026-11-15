@@ -667,7 +667,7 @@ void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 fn_803427D0(s32,s32);
 int fn_803311B0();
 extern u8 lbl_80423E68[];
-void *end;
+void *end[1];
 s32 offset;
 u8 *entries;
 s32 i;
@@ -690,8 +690,8 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-end=(u8*)arg0+0x10;
-fn_803311B0((u8*)arg0+0xC,&end,insert);
+end[0]=(u8*)arg0+0x10;
+fn_803311B0((u8*)arg0+0xC,end,insert);
 }
 }
 }
@@ -884,7 +884,7 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
 #pragma cplusplus off
 #pragma global_optimizer on
 #pragma dont_inline on
-#pragma scheduling 750
+#pragma scheduling 601
 s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  void *fn_80326E60(u32,void*,Resource80326*);
  void fn_8032A530(u8*,u8*);
@@ -895,9 +895,7 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  s32 i;
  void *node, *p;
  s32 tag;
- s32 ok;
- ok = fn_803251B0((void*)((u32)arg1),(u32)'RLYT');
- if(ok==0)return 0;
+ if(!fn_803251B0(arg1,0x524C5954))return 0;
  res.a=0;res.b=0;res.c=0;res.d=arg2;
  parent=0;last=0;group=0;depth=0;i=0;
  block=(u8*)arg1+M2C_FIELD(arg1,u16*,0xC);
