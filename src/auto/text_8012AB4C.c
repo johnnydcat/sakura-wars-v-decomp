@@ -15869,8 +15869,8 @@ extern "C" void fn_8013E914(void *arg0) {
     s32 pressed;
     s32 bit;
 
-    base = (void **)((u8 *)lbl_8056FFBC + 0x228);
     n.value = M2C_FIELD(lbl_8056FFBC, s32 *, 0x3B4);
+    base = (void **)((u8 *)lbl_8056FFBC + 0x228);
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
     case 0:
         obj = M2C_FIELD(arg0, void **, 0x2C);
@@ -17993,7 +17993,7 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     f32 height, scale;
     u32 flags;
     s32 kind;
-    s16 t;
+    s16 tx1, tx2, ty1, ty2;
 
     if (M2C_FIELD(arg1, s8 *, 0x84) == 2) {
         flags = M2C_FIELD(arg1, u32 *, 0x78);
@@ -18007,9 +18007,9 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_801428B4((void *)arg0, &x1, &y1, arg1);
     fn_801428B4((void *)arg0, &x2, &y2, posA);
 
-    swap = 0;
     count = (s16)__abs((s32)x2 - (s32)x1);
     ady = (s16)__abs((s32)y2 - (s32)y1);
+    swap = 0;
     if (count >= ady) {
         if (x1 > x2) swap = 1;
     } else {
@@ -18038,30 +18038,30 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     v40 = *(Vec4 *)posB;
     fn_801428B4((void *)arg0, &sx, &sy, &v40);
-    t = (s16)(sx - rx);
+    tx1 = (s16)(sx - rx);
     if (M2C_FIELD(arg0, s32 *, 0x7C) == 0) {
-        if (t < 0) cx1 = 0;
-        else if (t >= M2C_FIELD(arg0, s16 *, 0x78)) cx1 = M2C_FIELD(arg0, s16 *, 0x78) - 1;
-        else cx1 = t;
+        if (tx1 < 0) cx1 = 0;
+        else if (tx1 >= M2C_FIELD(arg0, s16 *, 0x78)) cx1 = M2C_FIELD(arg0, s16 *, 0x78) - 1;
+        else cx1 = tx1;
     } else {
-        cx1 = (s16)(t % M2C_FIELD(arg0, s16 *, 0x78));
+        cx1 = (s16)(tx1 % M2C_FIELD(arg0, s16 *, 0x78));
     }
-    t = (s16)(sx + rx);
+    tx2 = (s16)(sx + rx);
     if (M2C_FIELD(arg0, s32 *, 0x7C) == 0) {
-        if (t < 0) cx2 = 0;
-        else if (t >= M2C_FIELD(arg0, s16 *, 0x78)) cx2 = M2C_FIELD(arg0, s16 *, 0x78) - 1;
-        else cx2 = t;
+        if (tx2 < 0) cx2 = 0;
+        else if (tx2 >= M2C_FIELD(arg0, s16 *, 0x78)) cx2 = M2C_FIELD(arg0, s16 *, 0x78) - 1;
+        else cx2 = tx2;
     } else {
-        cx2 = (s16)(t % M2C_FIELD(arg0, s16 *, 0x78));
+        cx2 = (s16)(tx2 % M2C_FIELD(arg0, s16 *, 0x78));
     }
-    t = (s16)(sy - ry);
-    if (t < 0) cy1 = 0;
-    else if (t >= M2C_FIELD(arg0, s16 *, 0x7A)) cy1 = M2C_FIELD(arg0, s16 *, 0x7A) - 1;
-    else cy1 = t;
-    t = (s16)(sy + ry);
-    if (t < 0) cy2 = 0;
-    else if (t >= M2C_FIELD(arg0, s16 *, 0x7A)) cy2 = M2C_FIELD(arg0, s16 *, 0x7A) - 1;
-    else cy2 = t;
+    ty1 = (s16)(sy - ry);
+    if (ty1 < 0) cy1 = 0;
+    else if (ty1 >= M2C_FIELD(arg0, s16 *, 0x7A)) cy1 = M2C_FIELD(arg0, s16 *, 0x7A) - 1;
+    else cy1 = ty1;
+    ty2 = (s16)(sy + ry);
+    if (ty2 < 0) cy2 = 0;
+    else if (ty2 >= M2C_FIELD(arg0, s16 *, 0x7A)) cy2 = M2C_FIELD(arg0, s16 *, 0x7A) - 1;
+    else cy2 = ty2;
 
     fn_80143EE0((void *)arg0, (s32)arg1, arg2, arg3, arg4, cx1, cx2, cy1, cy2);
 
@@ -18086,30 +18086,30 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         v40.z += v30.z;
         fn_801428B4((void *)arg0, &px, &py, &v40);
 
-        t = (s16)(px - rx);
+        tx1 = (s16)(px - rx);
         if (M2C_FIELD(arg0, s32 *, 0x7C) == 0) {
-            if (t < 0) cx1 = 0;
-            else if (t >= M2C_FIELD(arg0, s16 *, 0x78)) cx1 = M2C_FIELD(arg0, s16 *, 0x78) - 1;
-            else cx1 = t;
+            if (tx1 < 0) cx1 = 0;
+            else if (tx1 >= M2C_FIELD(arg0, s16 *, 0x78)) cx1 = M2C_FIELD(arg0, s16 *, 0x78) - 1;
+            else cx1 = tx1;
         } else {
-            cx1 = (s16)(t % M2C_FIELD(arg0, s16 *, 0x78));
+            cx1 = (s16)(tx1 % M2C_FIELD(arg0, s16 *, 0x78));
         }
-        t = (s16)(px + rx);
+        tx2 = (s16)(px + rx);
         if (M2C_FIELD(arg0, s32 *, 0x7C) == 0) {
-            if (t < 0) cx2 = 0;
-            else if (t >= M2C_FIELD(arg0, s16 *, 0x78)) cx2 = M2C_FIELD(arg0, s16 *, 0x78) - 1;
-            else cx2 = t;
+            if (tx2 < 0) cx2 = 0;
+            else if (tx2 >= M2C_FIELD(arg0, s16 *, 0x78)) cx2 = M2C_FIELD(arg0, s16 *, 0x78) - 1;
+            else cx2 = tx2;
         } else {
-            cx2 = (s16)(t % M2C_FIELD(arg0, s16 *, 0x78));
+            cx2 = (s16)(tx2 % M2C_FIELD(arg0, s16 *, 0x78));
         }
-        t = (s16)(py - ry);
-        if (t < 0) cy1 = 0;
-        else if (t >= M2C_FIELD(arg0, s16 *, 0x7A)) cy1 = M2C_FIELD(arg0, s16 *, 0x7A) - 1;
-        else cy1 = t;
-        t = (s16)(py + ry);
-        if (t < 0) cy2 = 0;
-        else if (t >= M2C_FIELD(arg0, s16 *, 0x7A)) cy2 = M2C_FIELD(arg0, s16 *, 0x7A) - 1;
-        else cy2 = t;
+        ty1 = (s16)(py - ry);
+        if (ty1 < 0) cy1 = 0;
+        else if (ty1 >= M2C_FIELD(arg0, s16 *, 0x7A)) cy1 = M2C_FIELD(arg0, s16 *, 0x7A) - 1;
+        else cy1 = ty1;
+        ty2 = (s16)(py + ry);
+        if (ty2 < 0) cy2 = 0;
+        else if (ty2 >= M2C_FIELD(arg0, s16 *, 0x7A)) cy2 = M2C_FIELD(arg0, s16 *, 0x7A) - 1;
+        else cy2 = ty2;
 
         if (prevX != px) {
             if (x1 < x2) fn_80143EE0((void *)arg0, (s32)arg1, arg2, arg3, arg4, cx2, cx2, cy1, cy2);
@@ -18431,7 +18431,6 @@ inline void TileVecSetFlat(TileVec &d, const TileVec &s, f32 y) {
 #pragma dont_inline off
 #pragma cplusplus on
 #pragma dont_inline off
-#pragma opt_lifetimes off
 extern "C" void fn_80144624(void *arg0, void *arg1){
 s32 fn_80142D30(void*,s16,s32);
 void fn_80142AF8(void*,void*,s16,s32,s32);
