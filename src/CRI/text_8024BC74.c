@@ -7345,7 +7345,6 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 #pragma pop
 
 #pragma push
-#pragma global_optimizer off
 #pragma cplusplus off
 s32 fn_80251C54(void *arg0);
 #pragma cplusplus reset
