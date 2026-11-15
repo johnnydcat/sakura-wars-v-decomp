@@ -78,7 +78,7 @@ typedef struct { s32 v[3]; } TexSetupTriple;
 typedef struct { TexSetupTriple v[4]; } TexSetupTable;
 typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
 typedef struct { TexSetupTable table; TexSetupTriple t80, t40, t20; s32 unk54; TexSetupTable defaults; } Data803DB500;
-extern const u8 lbl_803DB500[];
+extern const Data803DB500 lbl_803DB500;
 extern u8 lbl_80439BB8[],lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
 extern s32 lbl_8056FB24,lbl_8056FB28,lbl_8056FB2C,lbl_8056FB30,lbl_80570AF8,lbl_80570B08,lbl_80570B0C;
 extern const f32 lbl_805758EC;
@@ -3094,8 +3094,7 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 spA;
-    u16 sp8;
+    u16 pair[2];
     s32 a;
     s32 b;
     s32 i;
@@ -3105,10 +3104,10 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     if (i != 0) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
-            spA = p[1];
-            a = __lhbrx(&spA, 0) & 0xFFFF;
-            sp8 = p[0];
-            b = __lhbrx(&sp8, 0) & 0xFFFF;
+            pair[1] = p[1];
+            a = __lhbrx(&pair[1], 0) & 0xFFFF;
+            pair[0] = p[0];
+            b = __lhbrx(&pair[0], 0) & 0xFFFF;
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
@@ -6523,16 +6522,18 @@ void fn_80392D70(void *arg0, void **arg1) {
 #pragma opt_propagation on
 #pragma global_optimizer off
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
+    s32 t;
+
     if (arg0 == 8) {
         return (((arg3 >> 3) + (arg4 >> 2) * ((arg1 + 7) >> 3)) << 5) + ((arg3 & 7) + ((arg4 & 3) << 3));
     }
     if (arg0 == 4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
-    arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
     arg2 = arg3 >> 2;
-    arg3 = (arg3 & 3) + ((arg4 & 3) << 2);
-    return (((arg2 + arg1) << 4) + arg3) * (arg0 >> 3);
+    arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
+    t = (arg3 & 3) + ((arg4 & 3) << 2);
+    return (((arg2 + arg1) << 4) + t) * (arg0 >> 3);
 }
 #pragma global_optimizer reset
 
@@ -7254,7 +7255,7 @@ extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056EAF0[];
 extern u8 lbl_8056FBAC;
 extern f32 lbl_805759B0;
-    const Data803DB500 *d = (const Data803DB500 *)lbl_803DB500;
+    const Data803DB500 *d = (const Data803DB500 *)&lbl_803DB500;
     TexSetupTable table, defaults;
     TexSetupTriple t80, t40, t20;
     TexSetupContext context;
@@ -10539,13 +10540,11 @@ M2C_UNK fn_8039B318(void) {
 }
 #pragma pop
 
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
+#pragma opt_strength_reduction off
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern s32 lbl_8056E020[];
     u32 mode;
-    s32 tmp;
+    s32 v;
 
     *arg0 = 0;
     *arg1 = 1;
@@ -10559,19 +10558,19 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
                 return;
             }
             if (mode == 1) {
-                tmp = *arg1;
-                *arg2 = tmp;
-                *arg0 = tmp;
+                v = *arg1;
+                *arg2 = v;
+                *arg0 = v;
                 return;
             }
-            tmp = *arg0;
-            *arg2 = tmp;
-            *arg1 = tmp;
+            v = *arg0;
+            *arg2 = v;
+            *arg1 = v;
             return;
         }
-        tmp = *arg0;
-        *arg2 = tmp;
-        *arg1 = tmp;
+        v = *arg0;
+        *arg2 = v;
+        *arg1 = v;
         return;
     }
     if (M2C_FIELD(lbl_8056E020, u32 *, 0x48C) & 1) {
@@ -10588,7 +10587,6 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
         *arg2 = *arg1;
     }
 }
-#pragma pop
 
 #pragma push
 #pragma opt_propagation off
@@ -13096,10 +13094,10 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 c3;
     f32 two;
     f32 w;
-    f32 one;
-    f32 zero;
     f32 a;
     f32 b;
+    f32 one;
+    f32 zero;
 
     x = vq[0];
     two = lbl_80575BD0;
@@ -17882,7 +17880,7 @@ void fn_803A966C(void *arg0, void *arg1)
   f32 r;
   f32 g;
   f32 b;
-  if (arg0 && arg1)
+  if ((arg0 != NULL) && (arg1 != NULL))
   {
     r = (f32) (M2C_FIELD(arg1, s32 *, 0x10));
     d = lbl_80575C2C;
@@ -18207,25 +18205,31 @@ case 318767104:p+=4;goto success;
 case 335544320:p+=4;goto success;
 case 352321536:p+=4;goto success;
 case 385875968:p+=4;goto success;
-case 0x20000000:
+case 0x20000000: {
+u8 m0,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12,m13,m14,m15;
 maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); M2C_FIELD(state,u32*,0x14)=mask;
-M2C_FIELD(state,u8*,24)=(mask>>0)&3;
-M2C_FIELD(state,u8*,25)=(mask>>2)&3;
-M2C_FIELD(state,u8*,26)=(mask>>4)&3;
-M2C_FIELD(state,u8*,27)=(mask>>6)&3;
-M2C_FIELD(state,u8*,28)=(mask>>8)&3;
-M2C_FIELD(state,u8*,29)=(mask>>10)&3;
-M2C_FIELD(state,u8*,30)=(mask>>12)&3;
-M2C_FIELD(state,u8*,31)=(mask>>14)&3;
-M2C_FIELD(state,u8*,32)=(mask>>16)&3;
-M2C_FIELD(state,u8*,33)=(mask>>18)&3;
-M2C_FIELD(state,u8*,34)=(mask>>20)&3;
-M2C_FIELD(state,u8*,35)=(mask>>22)&3;
-M2C_FIELD(state,u8*,36)=(mask>>24)&3;
-M2C_FIELD(state,u8*,37)=(mask>>26)&3;
-M2C_FIELD(state,u8*,38)=(mask>>28)&3;
-M2C_FIELD(state,u8*,39)=(mask>>30)&3;
+m0=(mask>>0)&3; m1=(mask>>2)&3; m2=(mask>>4)&3; m3=(mask>>6)&3;
+m4=(mask>>8)&3; m5=(mask>>10)&3; m6=(mask>>12)&3; m7=(mask>>14)&3;
+m8=(mask>>16)&3; m9=(mask>>18)&3; m10=(mask>>20)&3; m11=(mask>>22)&3;
+m12=(mask>>24)&3; m13=(mask>>26)&3; m14=(mask>>28)&3; m15=(mask>>30)&3;
+M2C_FIELD(state,u8*,24)=m0;
+M2C_FIELD(state,u8*,25)=m1;
+M2C_FIELD(state,u8*,26)=m2;
+M2C_FIELD(state,u8*,27)=m3;
+M2C_FIELD(state,u8*,28)=m4;
+M2C_FIELD(state,u8*,29)=m5;
+M2C_FIELD(state,u8*,30)=m6;
+M2C_FIELD(state,u8*,31)=m7;
+M2C_FIELD(state,u8*,32)=m8;
+M2C_FIELD(state,u8*,33)=m9;
+M2C_FIELD(state,u8*,34)=m10;
+M2C_FIELD(state,u8*,35)=m11;
+M2C_FIELD(state,u8*,36)=m12;
+M2C_FIELD(state,u8*,37)=m13;
+M2C_FIELD(state,u8*,38)=m14;
+M2C_FIELD(state,u8*,39)=m15;
 M2C_FIELD(state,s32*,0x28)=1; p+=8;goto success;
+}
 case 0x30000000:
 src=p;dst=(u8*)state;values=rowv;
 for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; M2C_FIELD(dst,u32*,0x2C)=rowWord;dst+=4; *values++=__lwbrx(&rowWord,0); }
