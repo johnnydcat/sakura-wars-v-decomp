@@ -10421,6 +10421,7 @@ void fn_800B6B1C(void) {
 
 }
 
+#pragma scheduling 740
 void fn_800B6B20(void *arg0) {
     extern const f32 lbl_80571DF8;
     extern const f32 lbl_80571DFC;
