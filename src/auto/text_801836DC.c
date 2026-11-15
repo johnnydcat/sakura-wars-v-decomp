@@ -11327,14 +11327,16 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     extern struct UpdateObj *lbl_8056FF60;
     void *var_r3;
     void *temp_r0;
+    s32 zero;
 
     fn_8019F090((void *) arg0);
+    zero = 0;
     M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = zero;
     if (arg1 == 0) {
         M2C_FIELD(arg0, void **, 0xC) = NULL;
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        M2C_FIELD(arg0, s32 *, 0x10) = zero;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
         var_r3 = M2C_FIELD(arg1, void **, 8);
@@ -11348,7 +11350,7 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
             M2C_FIELD(arg0, void **, 0xC) = var_r3;
             M2C_FIELD(var_r3, s32 *, 0x10) = arg0;
         }
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        M2C_FIELD(arg0, s32 *, 0x10) = zero;
     }
     return arg0;
 }
@@ -21648,8 +21650,9 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
         break;
     }
     case 0xA: {
+        s32 idx2;
         void *tbl, *sys;
-        s32 stage, idx1, idx2;
+        s32 stage, idx1;
         u32 n1, n2;
         s32 ctx;
         if (M2C_FIELD(arg0, void **, 0x140) == NULL) break;
@@ -37581,11 +37584,8 @@ extern "C" void fn_801D0FF0(void *arg0) {
         fn_801CFE44(M2C_FIELD(arg0, void **, 0xCC), 1, 1, 0);
         node = fn_8001787C(0x8C);
         if (node) {
-            i = 4;
-            if (M2C_FIELD(arg0, u32 *, 4) & 0x800) {
-                i = 5;
-            }
-            node = fn_800CC838(node, (s32)arg0, i);
+            enum { NormalNode = 4, ExtendedNode = 5 };
+            node = fn_800CC838(node, (s32)arg0, (M2C_FIELD(arg0,u32*,4)&0x800) ? ExtendedNode : NormalNode);
         }
         M2C_FIELD(arg0, void **, 0xD0) = node;
         M2C_FIELD(arg0, s32 *, 0x58)++;
