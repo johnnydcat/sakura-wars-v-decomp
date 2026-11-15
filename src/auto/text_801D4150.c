@@ -9,9 +9,8 @@ static inline f32 FrameStep801D5818(void) {
 #pragma pop
 extern const f32 lbl_80573B24;
 extern const f32 lbl_80573B28;
-static inline f32 Lerp801D5818(f32 lo, f32 hi, s32 v) {
-    f32 t = ((f32)v - lbl_80573B24) / lbl_80573B28;
-    return lo + (hi - lo) * t;
+static inline f32 Norm801D5818(s32 v) {
+    return ((f32)v - lbl_80573B24) / lbl_80573B28;
 }
 typedef struct Vtx801D6B94 { f32 x, y, z; u32 color; } Vtx801D6B94;
 s32 strlen(const char *);
