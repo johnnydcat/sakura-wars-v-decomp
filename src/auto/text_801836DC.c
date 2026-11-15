@@ -10508,8 +10508,7 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    arg1 = fn_801B3700(temp, arg1, -1, 0);
-    if (arg1 == NULL) {
+    if ((arg1 = fn_801B3700(temp, arg1, -1, 0)) == NULL) {
         return;
     }
     fn_801B3040(arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
@@ -21371,6 +21370,7 @@ void fn_801ACEB4(void *arg0, void *arg1) {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
+static inline void ClearBestItem801A(void *o) { M2C_FIELD(o, void **, 0x4D4) = 0; }
 s32 fn_801ACF80(void *arg0) {
  s32 fn_801C113C(void *);
  f32 fn_800B4758(s32);
@@ -23782,7 +23782,7 @@ struct V4 center,color,point,end,side,cross,diagonal1,diagonal2,vertex;
 struct V4 t1C0,t1B0,t1A0,t190,t180,t170,t160,t150,t140,t130,t120,t110;
 u32 tag;
 f32 opacity,distance,scale,offset,width,hitDistance;
-u8 *defaultPlane,*defaultHit;
+u8 *defaultHit,*defaultPlane;
 u32 count;
 void *matrix;
 void *object,*hit,*resource;
