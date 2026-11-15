@@ -550,7 +550,6 @@ extern const u8 lbl_803D7B60[];
 extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
-#pragma pool_data on
 u8 lbl_804AA480[1872]={0};
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
@@ -2785,10 +2784,10 @@ s32 fn_802CEA50(void) {
     s32 fn_8021864C(void *, void *, s32);
     void WUD_DEBUGPrint(s32, ...);
     void fn_802D11F0(u8 *);
-    s32 SCSetBtDeviceInfoArray(void *);
-    void SCGetBtCmpDevInfoArray(void *);
-    s32 SCSetBtCmpDevInfoArray(void *);
-    void SCFlushAsync(s32);
+    s32 fn_80358F20(void *);
+    void fn_80358F30(void *);
+    s32 fn_80358F40(void *);
+    void fn_803587B0(s32);
     void fn_802CEA00();
     extern u8 lbl_80419158[];
     extern u8 lbl_804AA480[1872];
@@ -2806,7 +2805,7 @@ s32 fn_802CEA50(void) {
     s32 level;
     s32 i;
     s32 j;
-    u8 added;
+    s32 added;
     s32 count;
 
     base = lbl_804AA480;
@@ -2814,10 +2813,10 @@ s32 fn_802CEA50(void) {
     memset(base + 0x8B8, 0, 0x461);
     memset(base + 0x1F60, 0, 0x205);
     memset(empty, 0, 6);
-    SCGetBtDeviceInfoArray(base + 0x8B8);
-    SCGetBtCmpDevInfoArray(base + 0x1F60);
+    fn_80358F10(base + 0x8B8);
+    fn_80358F30(base + 0x1F60);
     db = base + 0x8B8;
-    state = lbl_804AA480;
+    state = ((MgrCEA50State *)lbl_804AA480)->hdr;
     entries = db + 1;
     state[0x6E9] = 0;
     addr = entries;
@@ -2864,7 +2863,7 @@ s32 fn_802CEA50(void) {
         }
     }
     if (lbl_8056F638 != 0 && fn_8021864C(base + 0x8B8 + 0x3DB, str + 0x27C, 0x10) == 0) {
-        state = lbl_804AA480;
+        state = ((MgrCEA50State *)lbl_804AA480)->hdr;
         level = OSDisableInterrupts();
         if (state[0x6E9] == 0) {
             s32 n;
@@ -2899,7 +2898,7 @@ s32 fn_802CEA50(void) {
         u8 *link;
         s32 k;
         added = added;
-        state = lbl_804AA480;
+        state = ((MgrCEA50State *)lbl_804AA480)->hdr;
         db2 = base + 0x1F60;
         base[0x8B8] = added;
         count = base[0x1F60];
@@ -2948,13 +2947,13 @@ s32 fn_802CEA50(void) {
             }
         }
     }
-    state = lbl_804AA480;
+    state = ((MgrCEA50State *)lbl_804AA480)->hdr;
     state[0x6E9] = 0;
     state[0x10] = 4;
     memset(base + 0x1F60, 0, 0x205);
-    SCSetBtDeviceInfoArray(base + 0x8B8);
-    SCSetBtCmpDevInfoArray(base + 0x1F60);
-    SCFlushAsync((s32)fn_802CEA00);
+    fn_80358F20(base + 0x8B8);
+    fn_80358F40(base + 0x1F60);
+    fn_803587B0((s32)fn_802CEA00);
     return 5;
 }
 #pragma pop
