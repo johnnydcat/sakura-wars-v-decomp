@@ -10,9 +10,10 @@ static Vec3_80082C7C lbl_803E9234 = {1,1,1};
 static Vec3_80082C7C lbl_803E9240 = {1,1,1};
 extern const Vec3_80082C7C lbl_803C9750;
 
-#pragma scheduling 604
+#pragma scheduling 750
 #pragma push
 #pragma cplusplus on
+#pragma opt_lifetimes on
 extern "C" void fn_80082C7C(void) {
     Vec3_80082C7C *d = (Vec3_80082C7C *)lbl_803E9198;
     u64 pair = ((u64)(u32)lbl_803E9228.x << 32) | (u64)(u32)lbl_803E9228.y;
