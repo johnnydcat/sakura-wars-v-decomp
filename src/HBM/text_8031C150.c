@@ -3899,11 +3899,6 @@ static inline u8 __OSf32tou8(register f32 arg) {
     r = *(u8 *)ptr;
     return r;
 }
-static inline void SetHBMPaneVisible(void *pane, bool visible) {
-    u8 *bits = (u8*)pane+0xCF;
-    *bits &= (u8)~1;
-    *bits |= (visible ? 1 : 0);
-}
 extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
     f32 fn_80324140(void*,u32,f32);
