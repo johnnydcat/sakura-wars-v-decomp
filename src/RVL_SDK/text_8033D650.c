@@ -1112,7 +1112,7 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma peephole off
+#pragma optimization_level 3
 void fn_8033D690(void *arg0) {
     f32 scale, inv;
     f32 zero,hi,lo,one,minus;
