@@ -2778,11 +2778,12 @@ static inline u8 *AllocDevSlotWithStrings_802CEA50(u8 *str) {
     void WUD_DEBUGPrint(s32, ...);
     extern u8 lbl_80419158[];
     extern u8 lbl_804AA480[1872];
-    u8 *base = lbl_804AA480;
+    u8 *base;
     u8 *dev;
     u8 *q;
     s32 n;
     s32 level = OSDisableInterrupts();
+    base = lbl_804AA480;
     if (base[0x6E9] == 0) {
         q = base; dev = 0;
         for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = base + n * 0x60 + 0xE4; break; }
@@ -2815,7 +2816,6 @@ s32 fn_802CEA50(void) {
     u8 *dev;
     u8 *q;
     s32 level;
-    s32 j;
     u8 *key;
     u8 *addr;
     u8 *entries;
@@ -2835,11 +2835,11 @@ s32 fn_802CEA50(void) {
     count = lbl_804AAD38[0];
     key = lbl_804AAD38 + 7;
     added = 0;
-    j = 0;
     for (i = 0; i < 10; i++, addr += 0x46, key += 0x46) {
         if (count == 0) break;
         if (fn_8021864C(key, str + 0x268, 0x10) != 0) memset(addr, 0, 0x46);
         if (fn_8021864C(addr, empty, 6) == 0) {
+            s32 j;
             u8 *k;
             if (i >= 9) continue;
             for (j = i + 1, k = lbl_804AAD38 + j * 0x46 + 7; j < 10; k += 0x46, j++) {
@@ -2875,13 +2875,7 @@ s32 fn_802CEA50(void) {
         }
     }
     if (lbl_8056F638 != 0 && fn_8021864C(lbl_804AAD38 + 0x3DB, str + 0x27C, 0x10) == 0) {
-        level = OSDisableInterrupts();
-        if (lbl_804AA480[0x6E9] == 0) {
-            s32 n;
-            q = lbl_804AA480; dev = 0;
-            for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = lbl_804AA480 + n * 0x60 + 0xE4; break; }
-        } else dev = *M2C_FIELD(lbl_804AA480, u8 ***, 0x18);
-        OSRestoreInterrupts(level);
+        dev = AllocDevSlotWithStrings_802CEA50(str);
         if (dev == NULL) {
             OSRestoreInterrupts(OSDisableInterrupts());
             added--;
@@ -2927,13 +2921,7 @@ s32 fn_802CEA50(void) {
             }
         chk:
             if (known) continue;
-            level = OSDisableInterrupts();
-            if (lbl_804AA480[0x6E9] == 0) {
-                s32 n;
-                q = lbl_804AA480; dev = 0;
-                for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = lbl_804AA480 + n * 0x60 + 0xE4; break; }
-            } else dev = *M2C_FIELD(lbl_804AA480, u8 ***, 0x18);
-            OSRestoreInterrupts(level);
+            dev = AllocDevSlotWithStrings_802CEA50(str);
             if (dev) {
                 memcpy(dev + 0x40, addr, 6);
                 memcpy(dev, key, 0x40);
