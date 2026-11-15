@@ -87,9 +87,9 @@ typedef struct {
 } Counts8032;
 typedef struct {
     u32 pad0 : 4;
-    s32 b27 : 1;
+    u8 b27 : 1;
     u32 pad5 : 1;
-    s32 b25 : 1;
+    u8 b25 : 1;
     u32 b24 : 1;
     u32 b23 : 1;
     u32 nur : 5;
@@ -1340,10 +1340,9 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     b12 = c.b12;
     b23 = c.b23;
     nj = 3;
-    cur = *(u32 *) &c;
-    b25 = (cur >> 25 & 1) != 0;
+    b25 = c.b25 != 0;
     b24 = c.b24;
-    b27 = (cur >> 27 & 1) != 0;
+    b27 = c.b27 != 0;
     if (njr <= 3) nj = njr;
     ntr = c.ntr;
     nt = 4;
