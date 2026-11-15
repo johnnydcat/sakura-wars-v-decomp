@@ -17,6 +17,9 @@ dst->y=y;dst->x=x;dst->z=z;
 }
 static inline void SetVec3_801DF368(Vec3_801DF368 *dst,s32 x,s32 y,s32 z){dst->y=y;dst->x=x;dst->z=z;}
 
+#pragma push
+#pragma optimization_level 3
+#pragma scheduling 603
 void fn_801DF368(void) {
     s32 x = lbl_80408480.x;
     s32 y = lbl_80408480.y;
@@ -28,5 +31,6 @@ void fn_801DF368(void) {
     *(Vec3_801DF368 *)((u8 *)d + 0x30) = lbl_80408498;
     *(Vec3_801DF368 *)((u8 *)d + 0x44) = lbl_803C9750;
 }
+#pragma pop
 #pragma optimization_level reset
 
