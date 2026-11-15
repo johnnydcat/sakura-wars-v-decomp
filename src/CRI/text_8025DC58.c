@@ -5613,9 +5613,10 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     *(u64 *)d = a; \
     *(u64 *)(d + n * 8) = b;
 #define Y_NEXT() d += n * 16; s += n * 16;
-#define C_ROW_Z() __dcbz(d, 0); a = ((u64 *)s)[0]; b = ((u64 *)s)[1]; ((u64 *)d)[0] = a; ((u64 *)d)[1] = b;
-#define C_ROW() a = ((u64 *)s)[0]; b = ((u64 *)s)[1]; ((u64 *)d)[0] = a; ((u64 *)d)[1] = b;
-#define C_NEXT() d += n * 8; s += n * 8;
+#define Y_NEXT2() s += n * 16; d += n * 16;
+#define C_ROW_Z() __dcbz(d, 0); a = ((u64 *)s)[0]; b = ((u64 *)s)[1]; s += n * 8; ((u64 *)d)[0] = a; ((u64 *)d)[1] = b;
+#define C_ROW() a = ((u64 *)s)[0]; b = ((u64 *)s)[1]; s += n * 8; ((u64 *)d)[0] = a; ((u64 *)d)[1] = b;
+#define C_NEXT() d += n * 8;
 
     off = arg0[0];
     n = M2C_FIELD(arg2, s16 *, 0xC) / 8;
@@ -5626,7 +5627,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
         off = arg0[0];
         s = ((u8 **)arg1)[1] + off;
         d = ((u8 **)arg2)[1] + off;
-        Y_ROW_Z() Y_NEXT() Y_ROW_Z() Y_NEXT() Y_ROW_Z() Y_NEXT() Y_ROW_Z()
+        Y_ROW_Z() Y_NEXT2() Y_ROW_Z() Y_NEXT2() Y_ROW_Z() Y_NEXT2() Y_ROW_Z()
     } else {
         s = ((u8 **)arg1)[0] + off;
         d = ((u8 **)arg2)[0] + off;
@@ -5636,7 +5637,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
         d = ((u8 **)arg2)[1];
         s += off;
         d += off;
-        Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
+        Y_ROW() Y_NEXT2() Y_ROW() Y_NEXT2() Y_ROW() Y_NEXT2() Y_ROW()
     }
     off = arg0[1];
     n = M2C_FIELD(arg2, s16 *, 0xE) / 8;
@@ -5658,6 +5659,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
 #undef Y_ROW_Z
 #undef Y_ROW
 #undef Y_NEXT
+#undef Y_NEXT2
 #undef C_ROW_Z
 #undef C_ROW
 #undef C_NEXT
@@ -5955,6 +5957,8 @@ a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma dont_inline off
+#pragma push
+#pragma scheduling 750
 void fn_80260324(void *arg0) {
  u32 *dst;
  u8 *p;
