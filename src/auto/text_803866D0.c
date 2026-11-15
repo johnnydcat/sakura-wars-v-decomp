@@ -1058,6 +1058,7 @@ void fn_80386C4C(Color4f *arg0, s32 width, s32 height, f32 x, f32 y) {
 
 #pragma push
 #pragma optimization_level 3
+#pragma opt_propagation off
 s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
 M2C_UNK fn_802158B4();
 M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32); M2C_UNK GXSetNumTexGens(u8);
@@ -8145,21 +8146,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = (&tbl->dst[0])[(flags >> 13) & 3];
+            v = tbl->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = (&tbl->src[0])[(flags >> 16) & 0xF];
+            v = tbl->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = (&tbl->op[0])[(flags >> 21) & 3];
+            v = tbl->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
