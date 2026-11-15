@@ -5497,13 +5497,6 @@ void fn_800F72F4(s32 arg0) {
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma inline_depth 8
-static inline void CopyQuad800F732C(void *dst, void *src) {
-    M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(src, f32 *, 0x98);
-    M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(src, f32 *, 0x9C);
-    M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(src, f32 *, 0xA0);
-    M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(src, f32 *, 0xA4);
-}
-
 void fn_800F732C(void *arg0, s32 arg1) {
     s32 fn_800F6F0C(void *);
     M2C_UNK fn_801C8D28(void *);
@@ -5513,7 +5506,6 @@ void fn_800F732C(void *arg0, s32 arg1) {
     void *obj;
     void *mat;
     void *dst;
-    u32 dstv;
     f32 temp_f1;
     s32 index;
 
@@ -5526,11 +5518,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
             index = 0;
         }
         mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
-        dstv = (u32) M2C_FIELD(arg0, void **, 0x8C);
-        M2C_FIELD((void *) dstv, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
-        M2C_FIELD((void *) dstv, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
-        M2C_FIELD((void *) dstv, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
-        M2C_FIELD((void *) dstv, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
+        dst = M2C_FIELD(arg0, void **, 0x8C);
+        CopyQuad800F732C(dst, mat);
         obj = M2C_FIELD(arg0, void **, 0x46C);
         dst = M2C_FIELD(arg0, void **, 0x8C);
         temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
