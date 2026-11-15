@@ -5237,6 +5237,7 @@ void fn_8026B588(f64 *arg0, f64 *arg1, f64 mtx[8][8]);
 #pragma cplusplus off
 void fn_8026B7B4(void);
 #pragma cplusplus reset
+#pragma global_optimizer off
 void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
@@ -5259,6 +5260,7 @@ void fn_8026B7B4(void) {
  }
  fn_8026B944();
 }
+#pragma global_optimizer reset
 #pragma dont_inline reset
 #pragma cplusplus off
 void fn_8026B920(void *arg0);
