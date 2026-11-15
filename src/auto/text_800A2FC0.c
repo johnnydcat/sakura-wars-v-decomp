@@ -8584,6 +8584,7 @@ M2C_FIELD(arg0,s32*,0x3C)=302;fn_800B379C(arg0,lbl_8056FE68);fn_8001788C((s32)ar
 if(M2C_FIELD(arg0,u32*,0x1F0)!=1){M2C_FIELD(arg0,s32*,0x1EC)=0;M2C_FIELD(arg0,s32*,0x1E8)=0;M2C_FIELD(arg0,s32*,0x1E4)=1;}
 fn_800B3584(arg0,0);break;
 }}
+#pragma opt_propagation reset
 #pragma scheduling reset
 
 #pragma opt_common_subs reset
@@ -10429,8 +10430,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
