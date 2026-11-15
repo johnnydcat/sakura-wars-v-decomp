@@ -9467,7 +9467,7 @@ u8 *fn_8028BF1C(s32 arg0, s32 arg1) {
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma use_lmw_stmw on
-#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
 #pragma cplusplus off
 void * fn_8028C014(s8 *name, s32 value);
 #pragma cplusplus reset
@@ -11888,8 +11888,9 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  u32 v;
  u8 hi,lo,mid;
  for(i=0;i<n;i++) {
- hash=(s32)arg0[i]*(hash+(s32)arg0[i]);
- for(j=i+1;j<n;j++) { hash=(s32)arg0[j]+hash; }
+ hash=arg0[i]*(hash+arg0[i]);
+ j=i+1;
+ while(j<n) { hash+=arg0[j]; j++; }
  }
  hash=hash+(hash<<20);
  lo=(u32)hash>>8;mid=(u32)hash>>16;hi=(u32)hash>>24;
