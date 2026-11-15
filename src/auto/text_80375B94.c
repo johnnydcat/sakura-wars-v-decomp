@@ -6710,14 +6710,14 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *o = (f32 *)arg3;
     f32 *a = (f32 *)arg1;
     f32 *b = (f32 *)arg2;
-    f32 len = o[0] - a[0];
-    f32 pos = o[0] - b[0];
-    f32 c = lbl_805757DC;
-    f32 o8 = o[2];
-    f32 scale = lbl_805757D0 - o[0x11];
-    f32 w;
-    f32 f = lbl_805757F0;
-    f32 d, e;
+    f32 len, pos, o8, c, f, scale, w, d, e;
+
+    len = o[0] - a[0];
+    pos = o[0] - b[0];
+    o8 = o[2];
+    c = lbl_805757DC;
+    f = lbl_805757F0;
+    scale = lbl_805757D0 - o[0x11];
 
     d = o8 - a[2];
     e = o8 - b[2];
@@ -9531,6 +9531,7 @@ s32 fn_80383D94(s32 arg0) {
 }
 
 #pragma dont_inline on
+#pragma scheduling reset
 void fn_80383E68(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80383BFC(s32, s32, s32);
     M2C_UNK fn_80383D94(s32);
