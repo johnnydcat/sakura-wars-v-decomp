@@ -697,14 +697,7 @@ typedef struct {
 extern const Vec4 lbl_803BF048[25];
 extern F32_80572BC8 lbl_80572BC8;
     extern const f32 lbl_80572C00, lbl_80572C04;
-static inline void SetPos_8012FB20(void *obj, const f32 *v) {
-    M2C_FIELD(obj, f32 *, 0xBC) = v[0];
-    M2C_FIELD(obj, f32 *, 0xC0) = v[1];
-    M2C_FIELD(obj, f32 *, 0xC4) = v[2];
-    M2C_FIELD(obj, f32 *, 0xC8) = v[3];
-    M2C_FIELD(obj, u32 *, 0xA4) |= 0x02000000;
-    M2C_FIELD(obj, u32 *, 0xB0) |= 0x40;
-}
+
 
 typedef struct {
     u8 pad[0x4D0];
@@ -7565,12 +7558,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
         sel = (u8 *)p0;
         for (i = 0; i < 25; i++) {
             if (M2C_FIELD(sel, u32 *, 0x5C) == 0) {
-                M2C_FIELD(p1, f32 *, 0xBC) = entry->x;
-                M2C_FIELD(p1, f32 *, 0xC0) = entry->y;
-                M2C_FIELD(p1, f32 *, 0xC4) = entry->z;
-                M2C_FIELD(p1, f32 *, 0xC8) = entry->w;
-                M2C_FIELD(p1, u32 *, 0xA4) |= 0x02000000;
-                M2C_FIELD(p1, u32 *, 0xB0) |= 0x40;
+                SetPos_8012FB20(p1, &entry->x);
                 if (fn_8012FD78(p0, p1) == 0) {
                     dist = fn_80377728(pos, (u8 *)p1 + 0xBC);
                     if (dist < best) {
@@ -7592,12 +7580,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
         sel = (u8 *)p0 + 0x60;
         for (i = 24; i >= 0; i--) {
             if (M2C_FIELD(sel, u32 *, 0x5C) == 0) {
-                M2C_FIELD(p1, f32 *, 0xBC) = entry->x;
-                M2C_FIELD(p1, f32 *, 0xC0) = entry->y;
-                M2C_FIELD(p1, f32 *, 0xC4) = entry->z;
-                M2C_FIELD(p1, f32 *, 0xC8) = entry->w;
-                M2C_FIELD(p1, u32 *, 0xA4) |= 0x02000000;
-                M2C_FIELD(p1, u32 *, 0xB0) |= 0x40;
+                SetPos_8012FB20(p1, &entry->x);
                 if (fn_8012FD78(p0, p1) == 0) {
                     dist = fn_80377728(pos, (u8 *)p1 + 0xBC);
                     if (dist < best) {
@@ -7614,12 +7597,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
             sel -= 4;
         }
     }
-    M2C_FIELD(p1, f32 *, 0xBC) = pos[0];
-    M2C_FIELD(p1, f32 *, 0xC0) = pos[1];
-    M2C_FIELD(p1, f32 *, 0xC4) = pos[2];
-    M2C_FIELD(p1, f32 *, 0xC8) = pos[3];
-    M2C_FIELD(p1, u32 *, 0xA4) |= 0x02000000;
-    M2C_FIELD(p1, u32 *, 0xB0) |= 0x40;
+    SetPos_8012FB20(p1, pos);
     M2C_FIELD((u8 *)p0 + idx * 4, u32 *, 0x5C) = 1;
 }
 #pragma global_optimizer reset
