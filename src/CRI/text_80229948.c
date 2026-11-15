@@ -1824,7 +1824,9 @@ void fn_80229948(void) {
 #pragma optimization_level 4
 
 #pragma push
-#pragma peephole off
+#pragma optimization_level 3
+#pragma optimization_level 2
+#pragma optimization_level 4
 void fn_8022B988(void);
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
