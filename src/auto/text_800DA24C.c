@@ -8365,7 +8365,7 @@ void fn_800E26B0(void *arg0) {
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
                 entryType=q[1];
                 rawId=((u8*)q)[0];
-                M2C_FIELD((u8 *)arg0 + (idx << 4), s32 *, 0xA0) = entryType;
+                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = entryType;
                 entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
@@ -10230,6 +10230,7 @@ case 1: b=0;fn_8009429C(arg0,&b);break;
 }
 }
 
+#pragma ANSI_alias on
 #pragma global_optimizer off
 void fn_800E6F10(void *arg0) {
     s32 fn_80095D1C(s32);
