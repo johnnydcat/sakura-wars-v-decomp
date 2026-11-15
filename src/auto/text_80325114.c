@@ -69,6 +69,21 @@ typedef struct {
 } Pair32;
 typedef struct { f32 x,y,angle,sx,sy; } Transform32;
 typedef struct { u8 pad0[0x3C]; s32 w3C, w40, w44, w48; } Words3C8032;
+typedef struct {
+    u32 pad0 : 4;
+    u32 b27 : 1;
+    u32 pad5 : 1;
+    u32 b25 : 1;
+    u32 b24 : 1;
+    u32 b23 : 1;
+    u32 nur : 5;
+    u32 ntr : 3;
+    u32 njr : 2;
+    u32 b12 : 1;
+    u32 nrec : 4;
+    u32 ntrans : 4;
+    u32 nlayer : 4;
+} Counts8032;
 typedef struct { u32 w0, w1; f32 f2; u32 w3, w4; } Entry8032;
 typedef struct { u8 b0, b1, b2, b3; } QuadByte8032;
 typedef struct { u8 b0, b1, b2, b3; u32 w1, w2; u8 b4, b5, b6, b7; } TexEntry8032;
@@ -1221,6 +1236,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     u8 nlayer, ntrans;
     u8 *p;
     u32 off;
+    u8 *tbl;
     u8 *tsrc;
     u8 *rsrc;
     u32 cur;
@@ -1231,20 +1247,19 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     u8 *s2;
     u32 i;
     u8 ii;
-    u32 v4c, v50;
     u32 flags;
     VFn8032 fn;
     void *res;
     u8 tmpl[16];
+    LayoutGroupList8032 *lst;
 
     M2C_FIELD(arg0, void **, 0) = (void *) lbl_80423F20;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, void **, 0x1C) = (u8 *) arg0 + 0x1C;
-    M2C_FIELD(arg0, void **, 0x20) = (u8 *) arg0 + 0x1C;
+    lst = (LayoutGroupList8032 *) ((u8 *) arg0 + 0x18);
+    lst->count = 0;
+    lst->next = (u8 *) lst + 4;
+    lst->prev = (u8 *) lst + 4;
     fn_80215630((u8 *) arg0 + 0x3C, (void *) fn_80327390, (void *) fn_803250B0, 4, 4);
 
-    v50 = M2C_FIELD(arg0, u32 *, 0x50) & 0x1F;
-    v4c = M2C_FIELD(arg0, u32 *, 0x4C) & 0x1F;
     M2C_FIELD(arg0, s16 *, 0x24) = ((const s16 *) lbl_803D8448)[0];
     M2C_FIELD(arg0, s16 *, 0x26) = ((const s16 *) lbl_803D8448)[1];
     M2C_FIELD(arg0, s16 *, 0x28) = ((const s16 *) lbl_803D8448)[2];
@@ -1257,8 +1272,8 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     M2C_FIELD(arg0, s16 *, 0x36) = 0xFF;
     M2C_FIELD(arg0, s16 *, 0x38) = 0xFF;
     M2C_FIELD(arg0, s16 *, 0x3A) = 0xFF;
-    M2C_FIELD(arg0, u32 *, 0x4C) = v4c;
-    M2C_FIELD(arg0, u32 *, 0x50) = v50;
+    M2C_FIELD(arg0, u32 *, 0x4C) &= 0x1F;
+    M2C_FIELD(arg0, u32 *, 0x50) &= 0x1F;
     M2C_FIELD(arg0, u8 *, 0x54) = 0;
     M2C_FIELD(arg0, u8 **, 0x58) = 0;
 
@@ -1276,11 +1291,12 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     M2C_FIELD(arg0, s16 *, 0x36) = M2C_FIELD(arg1, s16 *, 0x26);
     M2C_FIELD(arg0, s16 *, 0x38) = M2C_FIELD(arg1, s16 *, 0x28);
     M2C_FIELD(arg0, s16 *, 0x3A) = M2C_FIELD(arg1, s16 *, 0x2A);
-    M2C_FIELD(arg0, s32 *, 0x3C) = M2C_FIELD(arg1, s32 *, 0x2C);
-    M2C_FIELD(arg0, s32 *, 0x40) = M2C_FIELD(arg1, s32 *, 0x30);
-    M2C_FIELD(arg0, s32 *, 0x44) = M2C_FIELD(arg1, s32 *, 0x34);
-    M2C_FIELD(arg0, s32 *, 0x48) = M2C_FIELD(arg1, s32 *, 0x38);
+    ((Words3C8032 *) arg0)->w3C = M2C_FIELD(arg1, s32 *, 0x2C);
+    ((Words3C8032 *) arg0)->w40 = M2C_FIELD(arg1, s32 *, 0x30);
+    ((Words3C8032 *) arg0)->w44 = M2C_FIELD(arg1, s32 *, 0x34);
+    ((Words3C8032 *) arg0)->w48 = M2C_FIELD(arg1, s32 *, 0x38);
 
+    tbl = arg1 + 0x40;
     flags = M2C_FIELD(arg1, u32 *, 0x3C);
     off = ((flags * 4) & 0x3C) + 0x40;
     tsrc = arg1 + off;
@@ -1323,14 +1339,16 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
         }
         if (nlayer != 0) {
             u8 *prov = M2C_FIELD(arg2, u8 **, 0) + 0xC;
+            u8 *layers = M2C_FIELD(arg0, u8 **, 0x58);
             for (ii = 0; ii < arg0->unk50_0; ii++) {
+                u8 *ent = tbl + ii * 4;
                 u8 *obj = M2C_FIELD(arg2, u8 **, 0xC);
                 u8 *vt = M2C_FIELD(obj, u8 **, 0);
-                u32 idx = M2C_FIELD(arg1 + 0x40, u16 *, ii * 4);
+                u32 idx = M2C_FIELD(ent, u16 *, 0);
                 fn = M2C_FIELD(vt, VFn8032 *, 0xC);
                 res = fn(obj, 0x74696D67, prov + M2C_FIELD(prov, u32 *, idx * 8), 0);
                 fn_80325E70(M2C_FIELD(arg0, u8 **, 0x58) + ((u32) ii << 5), (s32) res, 0);
-                fn_803150E0(M2C_FIELD(arg0, u8 **, 0x58) + ((u32) ii << 5), M2C_FIELD(arg1 + 0x40, u8 *, ii * 4 + 2), M2C_FIELD(arg1 + 0x40, u8 *, ii * 4 + 3));
+                fn_803150E0(layers + ((u32) ii << 5), ent[2], ent[3]);
             }
         }
         if (ntrans != 0) {
