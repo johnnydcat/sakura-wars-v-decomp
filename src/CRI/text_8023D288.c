@@ -8339,6 +8339,7 @@ void fn_80244ED8(s32 arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
+#pragma global_optimizer off
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
@@ -8349,10 +8350,12 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  s32 fn_80245058(s32,s32,s32,s32);
  extern const u8 lbl_803CE0E0[440];
+ extern s32 lbl_80460E48[];
+ extern s32 lbl_80460E50[];
  HookState *state=&lbl_80460E38;
  s32 result;
  if(state->callbacks[0].fn) {
- state->callbacks[0].fn(lbl_80460E48[1]);
+ state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
  if(state->depth==0) state->state=1;
  ++state->depth;
  }
@@ -8363,7 +8366,7 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
  state->state=0;
  }
- state->callbacks[1].fn(lbl_80460E48[3]);
+ state->callbacks[1].fn(((HookCallback *)lbl_80460E50)->arg);
  }
  return result;
 }
