@@ -1117,11 +1117,6 @@ remaining=1;
 }
 return remaining;
 }
-static inline s32 ReadPacket_802739F4(s32 obj,s32 arg1,s32 size,void (*cb)(void*,s32),void *cbarg,s32 id) {
-s32 remaining=CopyPacket_802739F4(obj,arg1,size);
-if(remaining==1 && cb) cb(cbarg,id);
-return remaining;
-}
 #pragma pop
 typedef struct {
     u8 pad[0xD2C];
