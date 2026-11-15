@@ -6422,8 +6422,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 pos, remaining;
- s32 *m;
+ s32 remaining, n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6445,14 +6444,13 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  return;
  }
  if(arg1==1) {
- m=(s32 *)arg0;
- if(m[3]<arg2)arg2=m[3];
+ n=M2C_FIELD(arg0,s32*,0xC);
+ if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
- M2C_FIELD(arg3,s32*,0)=m[5]+m[4];
- remaining=m[3];
- pos=m[4]+arg2;
- m[4]=pos;
- m[3]=remaining-M2C_FIELD(arg3,s32*,4);
+ M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
+ remaining=M2C_FIELD(arg0,s32*,0xC);
+ M2C_FIELD(arg0,s32*,0x10)+=arg2;
+ M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -8376,8 +8374,6 @@ s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-#pragma push
-#pragma global_optimizer off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
@@ -8398,7 +8394,6 @@ break;
 if(i==6) { HookReport2(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
-#pragma pop
 
 #pragma use_lmw_stmw reset
 
