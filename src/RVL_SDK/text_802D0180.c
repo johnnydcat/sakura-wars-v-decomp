@@ -1987,7 +1987,7 @@ void fn_802D0650(s32 arg0) {
 }
 #pragma pop
 
-#pragma scheduling reset
+#pragma scheduling 7400
 void fn_802D0740(s32 arg0) {
 void fn_802D33E0(s32,...);
 void fn_802E1240(void (*)(void));
@@ -1999,15 +1999,15 @@ extern s32 lbl_805703C8,lbl_805703CC,lbl_805703D0;
 typedef struct BteRecord802D0740 { u8 len; u8 data[12]; } BteRecord802D0740;
 u8 msg1[256]; u8 msg[256];
 u8 *base=lbl_80419158;
-s32 n; u8 count; u8 chunk; s32 bytes; BteRecord802D0740 *records; struct { s32 v; } i; u32 address,remaining; struct { u8 *v; } src;
+s32 n; u8 count; u8 chunk; s32 bytes; struct { s32 v; } i; u32 address,remaining; struct { u8 *v; } src;
+BteRecord802D0740 *records;
 if(arg0) {
 if((u32)lbl_805703D0==(u32)lbl_805703CC) {
-n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
-n=n<19?n:19;
-count=n;
 records=(BteRecord802D0740 *)(base+0x1A4);
-bytes=count*13; msg1[0]=count;
-memcpy(msg1+1,&records->len+1,bytes);
+n=records->len; lbl_805703C5=0; lbl_805703C6=n;
+n=n<19?n:19;
+count=n; bytes=count*13; msg1[0]=count;
+memcpy(msg1+1,records->data,bytes);
 lbl_805703C5+=count;
 fn_802D33E0((s32)(base+0x8C0));
 fn_802E223C(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650);
@@ -2033,7 +2033,7 @@ fn_802E1240(fn_802D0620);
 #pragma opt_lifetimes reset
 #pragma scheduling reset
 void fn_802D09A0(s32 arg0) {
-void WUD_DEBUGPrint(s32,...);
+void fn_802D33E0(s32,...);
 void fn_802E223C(u16,u8,void*,void (*)(void));
 void fn_802E1240(void (*)(void));
 void fn_802D0740(s32);
@@ -2043,16 +2043,16 @@ u8 *base=lbl_80419158;
 u8 msg[256];
 u8 n;
 struct {s32 value;} index;
-WUD_DEBUGPrint((s32)(base+0x8F8));
+fn_802D33E0((s32)(base+0x8F8));
 if(arg0) {
 n=(u32)lbl_805703D0<251?(u32)lbl_805703D0:251;
 msg[0]=lbl_805703C8; msg[1]=(u32)lbl_805703C8>>8; msg[2]=(u32)lbl_805703C8>>16; msg[3]=(u32)lbl_805703C8>>24;
 for(index.value=0;index.value<n;index.value++) msg[index.value+4]=((u8 *)(index.value+((u32)base+0xE8)))[8];
 lbl_805703CC=n;
-WUD_DEBUGPrint((s32)(base+0x8D8),n);
+fn_802D33E0((s32)(base+0x8D8),n);
 fn_802E223C(0xFC4C,(u8)(n+4),msg,(void (*)(void))fn_802D0740);
 } else {
-WUD_DEBUGPrint((s32)(base+0x8B0));
+fn_802D33E0((s32)(base+0x8B0));
 fn_802E1240(fn_802D0620);
 }
 }
