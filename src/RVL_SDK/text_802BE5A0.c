@@ -4798,7 +4798,7 @@ memcpy(lbl_804AA450,data+6,16);
 
 #pragma global_optimizer reset
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802CAD90(u8 arg0,u8 *arg1,void *arg2) {
 void fn_802C9480(s32,void**,u32,void*,s32);
 void WPADiDecode(s32,void*,u16,s32);
