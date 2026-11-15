@@ -4967,8 +4967,8 @@ void fn_8018A8E0(void *arg0) {
     S3_801AE0DC fn_80371F58(void *);
     f32 fn_8018C6A8();
     void fn_8018A820(void *);
-    void fn_801B41DC(void *,s32); 
-     void fn_801C0CC0();
+    void fn_801B41DC(void *,s32);
+    void fn_801C0CC0();
     void fn_801A2734(void *,s32,f32); void fn_801AFCEC(void *);
     f32 matBase[12], matEffect[12], matFinal[12], matAnim[12], matOffset[12];
     Variant b, a, d, c;
@@ -4978,14 +4978,12 @@ void fn_8018A8E0(void *arg0) {
     f32 offset1[4],offset2[4],offset3[4];
     s32 i, index, ready;
     void *actor, *linked, *transform, *entry, *resource, *effect;
-        void *actor13;
+    void *actor13;
     u8 *cursor;
     u8 *cursor13;
     s32 i13;
-
-
     s32 value, base, count, kind;
-    struct {s32 value;} valid0,valid1,valid2,valid3;
+    BOOL valid0,valid1,valid2,valid3;
     void *mgr, *v, *actorA, *p, *actorB;
     void *stage;
     fn_803ABC60();
@@ -5088,10 +5086,13 @@ void fn_8018A8E0(void *arg0) {
             actorA = M2C_FIELD(arg0, void **, 0x8C);
             count = 0;
             stage = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
-            valid0.value=0;kind=M2C_FIELD(actorA, s32 *, 0x94);if(kind>=2){valid0.value=1;if(kind>=7)valid0.value=0;}
-            if (valid0.value) {
-                actorB=M2C_FIELD(arg0,void**,0x90);valid1.value=0;kind=M2C_FIELD(actorB,s32*,0x94);if(kind>=2){valid1.value=1;if(kind>=7)valid1.value=0;}
-            if (valid1.value) {
+            valid0=0;
+            if (M2C_FIELD(actorA, s32 *, 0x94) >= 2 && M2C_FIELD(actorA, s32 *, 0x94) < 7) valid0=1;
+            if (valid0) {
+                actorB=M2C_FIELD(arg0,void**,0x90);
+                valid1=0;
+                if (M2C_FIELD(actorB, s32 *, 0x94) >= 2 && M2C_FIELD(actorB, s32 *, 0x94) < 7) valid1=1;
+            if (valid1) {
                     kind = fn_801A23B4(M2C_FIELD(actorA, s32 *, 0x94), M2C_FIELD(actorB,s32*,0x94));
                     if (kind >= 0
                         && (u32) M2C_FIELD(lbl_8056FF68, s32 *, ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) * 16) + 5) * 4) < (u32) M2C_FIELD(stage, s32 *, 0x188)) {
@@ -5107,10 +5108,13 @@ void fn_8018A8E0(void *arg0) {
                 }
             }
             actorA = M2C_FIELD(arg0, void **, 0x88);
-            valid2.value=0;kind=M2C_FIELD(actorA, s32 *, 0x94);if(kind>=2){valid2.value=1;if(kind>=7)valid2.value=0;}
-            if (valid2.value) {
-                actorB=M2C_FIELD(arg0,void**,0x90);valid3.value=0;kind=M2C_FIELD(actorB,s32*,0x94);if(kind>=2){valid3.value=1;if(kind>=7)valid3.value=0;}
-            if (valid3.value) {
+            valid2=0;
+            if (M2C_FIELD(actorA, s32 *, 0x94) >= 2 && M2C_FIELD(actorA, s32 *, 0x94) < 7) valid2=1;
+            if (valid2) {
+                actorB=M2C_FIELD(arg0,void**,0x90);
+                valid3=0;
+                if (M2C_FIELD(actorB, s32 *, 0x94) >= 2 && M2C_FIELD(actorB, s32 *, 0x94) < 7) valid3=1;
+            if (valid3) {
                     kind = fn_801A23B4(M2C_FIELD(actorB,s32*,0x94), M2C_FIELD(actorA, s32 *, 0x94));
                     if (kind >= 0
                         && (u32) M2C_FIELD(lbl_8056FF68, s32 *, ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) * 16) + 5) * 4) < (u32) M2C_FIELD(stage, s32 *, 0x188)) {
@@ -25779,6 +25783,21 @@ s32 fn_801B6EE0(void *arg0) {
  return 1;
 }
 #pragma global_optimizer reset
+static inline void CriScreenClamp801B7178(void *obj, f32 x, f32 y) {
+    extern f32 lbl_80573714, lbl_80573718, lbl_805736C0, lbl_805736E4;
+    f32 minimum, depth, vertical, horizontal;
+    f32 baseDepth, depthOffset;
+    horizontal = x - lbl_80573714;
+    vertical = y - lbl_80573718;
+    minimum = lbl_805736C0;
+    M2C_FIELD(obj, f32 *, 0x84) = horizontal;
+    baseDepth = lbl_805736E4;
+    depthOffset = M2C_FIELD(obj, f32 *, 0xA0);
+    depth = baseDepth + depthOffset;
+    M2C_FIELD(obj, f32 *, 0x88) = vertical;
+    M2C_FIELD(obj, f32 *, 0x8C) = depth;
+    if (horizontal < minimum) M2C_FIELD(obj, f32 *, 0x84) = minimum;
+}
 #pragma push
 #pragma dont_inline off
 #pragma opt_common_subs off
