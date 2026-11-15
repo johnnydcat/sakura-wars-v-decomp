@@ -8216,7 +8216,6 @@ static inline void State800B1AF8_0(void *arg0) {}
 static inline void State800B1AF8_1(void *arg0) { fn_800B3584(arg0, 1); }
 #pragma optimization_level 4
 #pragma peephole off
-#pragma global_optimizer off
 void fn_800B1AF8(void *arg0) {
     switch (M2C_FIELD(arg0, u32 *, 0x38)) {
     case 0:
