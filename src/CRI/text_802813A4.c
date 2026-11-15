@@ -10207,7 +10207,6 @@ s32 fn_80287828(void) {
 
 #pragma push
 #pragma peephole off
-#pragma global_optimizer off
 #pragma cplusplus off
 void fn_80287830(void);
 #pragma cplusplus reset
@@ -10218,7 +10217,7 @@ void fn_80287830(void) {
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
-    Unk8048A038 *p = (Unk8048A038 *) lbl_8048A038;
+    register Unk8048A038 *p = (Unk8048A038 *) lbl_8048A038;
     UnkInner8048A048 *q;
 
     if (p->unk0 < 1) {
