@@ -263,7 +263,7 @@ static inline void CleanupCollectionA5C9C(void *p) { void fn_800A9750(void *); M
 static inline u32 SwapWordAD508(u32 value) { return __lwbrx(&value,0); }
 static inline u16 SwapHalfAD508(u16 value) { return __lhbrx(&value,0); }
 static inline u32 SwapFloatAD508(f32 *p) { f32 raw=*p; f32 value=raw; return __lwbrx(&value,0); }
-static inline void SwapWordPtrAD508(u32 *p) { u32 value=*p; *p=__lwbrx(&value,0); }
+static inline void SwapWordPtrAD508(u32 *p) { u32 raw=*p; u32 value=raw; *p=__lwbrx(&value,0); }
 static inline void SwapHalfPtrAD508(u16 *p) { u16 value=*p; *p=__lhbrx(&value,0); }
 static inline void SwapSignedHalfPtrAD508(s16 *p) { s16 value=*p; *p=__lhbrx(&value,0); }
 static inline u8 ReadByteAB7B4(void *p) { return ~*M2C_FIELD(p,u8**,0x20)++; }
@@ -6289,10 +6289,10 @@ M2C_FIELD(p,f32*,0x94)=lbl_80571D78;
 M2C_FIELD(p,f32*,0x98)=lbl_80571D78;
 M2C_FIELD(p,f32*,0x9C)=lbl_80571D78;
 } else {
-color.w=lbl_80571D80*(f32)((s32)(c>>24)-255);
-color.z=lbl_80571D80*(f32)((s32)((c>>16)&255)-255);
-color.y=lbl_80571D80*(f32)((s32)((c>>8)&255)-255);
-color.x=lbl_80571D80*(f32)((s32)(c&255)-255);
+color.w=lbl_80571D80*((s32)(c>>24)-255);
+color.z=lbl_80571D80*((s32)((c>>16)&255)-255);
+color.y=lbl_80571D80*((s32)((c>>8)&255)-255);
+color.x=lbl_80571D80*((s32)(c&255)-255);
 M2C_FIELD(p,s32*,0x90)=1;
 
 M2C_FIELD(p,f32*,0xA0)=lbl_80571D78+color.w;
