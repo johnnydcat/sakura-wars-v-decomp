@@ -4828,7 +4828,7 @@ void fn_8023B1B8(void *arg0) {
 }
 
 typedef struct Unk8023B1D0 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; s32 unk20; s32 unk24; s32 unk28; } Unk8023B1D0;
-#pragma scheduling 750
+#pragma scheduling on
 #pragma cplusplus off
 void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2);
 #pragma cplusplus reset
