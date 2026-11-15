@@ -17122,169 +17122,6 @@ extern "C" void fn_800C4360(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ScnPass1Elem(void *arg0, void *elem) {
-    u32 j;
-    s32 v;
-
-    j = 0;
-    while (j < M2C_FIELD(M2C_FIELD(elem, void **, 0x14), u32 *, 0x30)) {
-        if (M2C_FIELD(M2C_FIELD(elem, void **, 0x14), s32 *, 0x40) != 0) {
-            v = ScnPair2C(elem, j, 0);
-            if (v != 0 && M2C_FIELD(elem, ScnPair **, 0x1C)[j].a != 0 && fn_800C24F4(elem, j) != 0) {
-                fn_800C2438(elem, M2C_FIELD(arg0, s32 *, 0x20), j);
-            }
-            v = ScnPair2C(elem, j, 1);
-            if (v != 0 && M2C_FIELD(elem, ScnPair **, 0x1C)[j].b != 0 && fn_800C2634(elem, j) != 0) {
-                fn_800C2588(elem, M2C_FIELD(arg0, s32 *, 0x20), j);
-            }
-        } else {
-            v = ScnPair2C(elem, j, 0);
-            if (v != 0 && M2C_FIELD(elem, ScnPair **, 0x1C)[j].a != 0 && fn_800C218C(elem, j) != 0) {
-                fn_800C26B8(elem, M2C_FIELD(arg0, s32 *, 0x20), j);
-            }
-        }
-        j++;
-    }
-}
-
-static inline s32 ScnCleanupPasses(void *arg0) {
-    void *fn_8001BB14(s32);
-    s32 *fn_8001E1F0(void *, u32 *);
-    M2C_UNK fn_80379EB8(const char *, ...);
-    extern const char lbl_803B9898[];
-    u32 list;
-    void *elem;
-    void *obj;
-    u32 j3,i3,j2,i2,j,i;
-    u32 ret;
-    s32 v;
-
-    list = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC4), u32 **, 0x24)[M2C_FIELD(M2C_FIELD(arg0, void **, 0xC0), u32 *, 0x18)];
-    ret = fn_800C3220((void *) M2C_FIELD(arg0, s32 *, 0xC8), M2C_FIELD(arg0, s32 *, 0xD0), 0);
-    if (ret != 0) return ret;
-
-    i = 0;
-    while (i < M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), void **, 0x14), u32 *, 0x10)) {
-        elem = ScnElem18b(M2C_FIELD(arg0, void **, 0x24), i);
-        ScnPass1Elem(arg0, elem);
-        i++;
-    }
-
-    ret = fn_800C3220((void *) M2C_FIELD(arg0, s32 *, 0xC8), M2C_FIELD(arg0, s32 *, 0xD0), 0);
-    if (ret != 0) return ret;
-
-    i2 = 0;
-    while (i2 < M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), void **, 0x14), u32 *, 0x10)) {
-        elem = ScnElem18b(M2C_FIELD(arg0, void **, 0x24), i2);
-        j2 = 0;
-        while (j2 < M2C_FIELD(M2C_FIELD(elem, void **, 0x14), u32 *, 0x30)) {
-            if (M2C_FIELD(elem, u32 **, 0x24)[j2] < list) {
-                if (M2C_FIELD(M2C_FIELD(elem, void **, 0x14), s32 *, 0x40) != 0) {
-                    v = ScnPair2C(elem,j2,0);
-                    if (v != 0 && fn_800C24F4(elem, j2) != 0) {
-                        fn_800C2438(elem, M2C_FIELD(arg0, s32 *, 0x20), j2);
-                    }
-                    v = ScnPair2C(elem,j2,1);
-                    if (v != 0 && fn_800C2634(elem, j2) != 0) {
-                        fn_800C2588(elem, M2C_FIELD(arg0, s32 *, 0x20), j2);
-                    }
-                } else {
-                    v = ScnPair2C(elem,j2,0);
-                    if (v != 0 && fn_800C218C(elem, j2) != 0) {
-                        fn_800C26B8(elem, M2C_FIELD(arg0, s32 *, 0x20), j2);
-                    }
-                }
-            }
-            j2++;
-        }
-        if (M2C_FIELD(elem, s32 *, 0x28) != 0 && M2C_FIELD(elem, u32 **, 0x24)[0] < list) {
-            fn_800C23C0(elem, M2C_FIELD(arg0, s32 *, 0x1C));
-        }
-        i2++;
-    }
-
-    ret = fn_800C3220((void *) M2C_FIELD(arg0, s32 *, 0xC8), M2C_FIELD(arg0, s32 *, 0xD0), 0);
-    if (ret != 0) return ret;
-    if (list <= M2C_FIELD(arg0, u32 *, 0xD4)) return 0;
-
-    i3 = 0;
-    while (i3 < M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), void **, 0x14), u32 *, 0x10)) {
-        elem = ScnElem18b(M2C_FIELD(arg0, void **, 0x24), i3);
-        if (M2C_FIELD(elem, u32 **, 0x24)[0] > M2C_FIELD(arg0, u32 *, 0xD4)) {
-            v = M2C_FIELD(elem, s32 *, 0x18);
-            if (v == 0 && M2C_FIELD(elem, s32 *, 0x28) != 0) {
-                obj = fn_8001BB14(0x3C);
-                if (obj != NULL) {
-                    obj = fn_8001E1F0(obj, (u32 *) M2C_FIELD(elem, s32 *, 0x28));
-                }
-                v = (s32) obj;
-                M2C_FIELD(elem, s32 *, 0x18) = v;
-            }
-            if (v != 0) {
-                j3 = 0;
-                while (j3 < M2C_FIELD(M2C_FIELD(elem, void **, 0x14), u32 *, 0x30)) {
-                    if (M2C_FIELD(elem, u32 **, 0x24)[j3] > M2C_FIELD(arg0, u32 *, 0xD4)) {
-                        if (M2C_FIELD(M2C_FIELD(elem, void **, 0x14), s32 *, 0x40) != 0) {
-                            if (M2C_FIELD(elem, ScnPair **, 0x1C)[j3].a == 0) {
-                                v = ScnPair2C(elem,j3,0);
-                                if (v == 0) goto block_92;
-                                if (fn_800C1E3C(elem, j3) != 0) {
-                                    fn_800C2438(elem, M2C_FIELD(arg0, s32 *, 0x20), j3);
-                                }
-                            } else {
-block_92:
-                                v = ScnPair2C(elem,j3,0);
-                                if (v != 0 && fn_800C24F4(elem, j3) != 0) {
-                                    fn_800C2438(elem, M2C_FIELD(arg0, s32 *, 0x20), j3);
-                                }
-                            }
-                            if (M2C_FIELD(elem, ScnPair **, 0x1C)[j3].b == 0) {
-                                v = ScnPair2C(elem,j3,1);
-                                if (v == 0) goto block_105;
-                                if (fn_800C1F64(elem, j3) != 0) {
-                                    fn_800C2588(elem, M2C_FIELD(arg0, s32 *, 0x20), j3);
-                                }
-                            } else {
-block_105:
-                                v = ScnPair2C(elem,j3,1);
-                                if (v != 0 && fn_800C2634(elem, j3) != 0) {
-                                    fn_800C2588(elem, M2C_FIELD(arg0, s32 *, 0x20), j3);
-                                }
-                            }
-                        } else {
-                            if (M2C_FIELD(elem, ScnPair **, 0x1C)[j3].a == 0) {
-                                v = ScnPair2C(elem,j3,0);
-                                if (v == 0) goto block_118;
-                                if (fn_800C209C(elem, j3) != 0) {
-                                    fn_800C26B8(elem, M2C_FIELD(arg0, s32 *, 0x20), j3);
-                                }
-                            } else {
-block_118:
-                                v = ScnPair2C(elem,j3,0);
-                                if (v != 0 && fn_800C218C(elem, j3) != 0) {
-                                    fn_800C26B8(elem, M2C_FIELD(arg0, s32 *, 0x20), j3);
-                                }
-                            }
-                        }
-                    }
-                    j3++;
-                }
-            }
-        }
-        i3++;
-    }
-
-    ret = fn_800C3220((void *) M2C_FIELD(arg0, s32 *, 0xC8), M2C_FIELD(arg0, s32 *, 0xD0), 0);
-    if (ret != 0) return ret;
-    ret = fn_800C3220((void *) M2C_FIELD(arg0, s32 *, 0xC8), M2C_FIELD(arg0, s32 *, 0xD0), 1);
-    if (ret != 0) return ret;
-    fn_80379EB8(lbl_803B9898 + 0x1AD, (u8 *) arg0 + 0x80);
-    return 0;
-}
-#pragma pop
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 extern "C" s32 fn_800C43FC(void *arg0) {
@@ -20007,14 +19844,12 @@ M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
     s32 flags;
-    s32 off;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
-    off = -1;
     M2C_FIELD(arg0, s32 *, 0xB0) = 1;
     M2C_FIELD(arg0, s32 *, 4) = flags | (s32) 0x80000000;
-    M2C_FIELD(arg0, s32 *, 0xB4) = off;
-    M2C_FIELD(arg0, s32 *, 0xB8) = off;
+    M2C_FIELD(arg0, s32 *, 0xB4) = -1;
+    M2C_FIELD(arg0, s32 *, 0xB8) = -1;
     return fn_8001788C(arg0, (void *)(lbl_803B9B58 + 0x12B), M2C_FIELD(arg0, s32 *, 0xB0), flags | (s32) 0x80000000);
 }
 #pragma pop
