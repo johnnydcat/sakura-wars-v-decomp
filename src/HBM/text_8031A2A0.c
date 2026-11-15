@@ -1680,7 +1680,7 @@ typedef struct HBMSoundWork_8031B150 {
     s32 res1;
     u8 pad[0x44];
 } HBMSoundWork_8031B150;
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma cplusplus off
 void fn_8031B150(s32 arg0,s32 buffer,s32 size);
 #pragma cplusplus reset
@@ -1688,7 +1688,7 @@ void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
 #pragma dont_inline on
 s32 fn_802D3580(void); void fn_802D3590(s32); void fn_8035A4C0(void);
 void fn_80337C70(void); void fn_803395D0(void); void fn_8033B0D0(void);
-s32 ARCInitHandle(s32,void*); s32 ARCOpen(void*,s32,void*);
+s32 ARCInitHandle(s32,void*); s32 ARCOpen(void*,s32,void*); s32 ARCGetStartAddrInMem(void*);
 void OSInitMessageQueue(void*,void*,s32);
 s32 OSCreateThread(void*,void*,s32,void*,u32,s32,s32);
 void OSResumeThread(void*); s32 fn_8035C5D0(s32);
@@ -1697,12 +1697,18 @@ extern const f32 lbl_803D8070[]; extern char lbl_803D8084[]; extern void *lbl_80
 u8 info1[12],info2[12]; s32 irq;
 u8 *arg1=(u8*)buffer; u32 arg2=size;
 HBMVoice *v;
-s32 i;
 u32 stackSize;
 if(arg2<0x18700) return;
 if(!fn_802D3580()) { fn_802D3590(0); fn_8035A4C0(); }
 fn_80337C70();fn_803395D0();fn_8033B0D0();
-for(v=(HBMVoice*)arg1,i=0;i<7;i++,v++) { v->active=0; v->next=0; v->prev=0; }
+v=(HBMVoice*)arg1;
+v[0].active=0; v[0].next=0; v[0].prev=0;
+v[1].active=0; v[1].next=0; v[1].prev=0;
+v[2].active=0; v[2].next=0; v[2].prev=0;
+v[3].active=0; v[3].next=0; v[3].prev=0;
+v[4].active=0; v[4].next=0; v[4].prev=0;
+v[5].active=0; v[5].next=0; v[5].prev=0;
+v[6].active=0; v[6].next=0; v[6].prev=0;
 M2C_FIELD(arg1,u32*,0x146B4)=0;M2C_FIELD(arg1,u32*,0x146B8)=0;
 M2C_FIELD(arg1,void**,0x146B0)=arg1+0x14700;
 M2C_FIELD(arg1,u32*,0x14334)=0;M2C_FIELD(arg1,u32*,0x14338)=0;M2C_FIELD(arg1,u32*,0x1433C)=0;M2C_FIELD(arg1,u32*,0x14340)=0;M2C_FIELD(arg1,u32*,0x14348)=0;
