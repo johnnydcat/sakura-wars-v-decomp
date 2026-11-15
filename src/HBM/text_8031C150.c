@@ -3537,8 +3537,6 @@ extern "C" M2C_UNK OSCancelAlarm(void *);
 extern "C" void OSSetAlarmUserData(void *, s32);
 extern "C" void OSSetAlarm(void *, s64, void (*)(void *, void *));
 #pragma push
-#pragma opt_common_subs off
-#pragma fp_precision single
 extern "C" void fn_80323E10(void *arg0) {
     extern const f64 lbl_803D83B8;
     void (*cb)(s32, s32);
@@ -3930,7 +3928,8 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
             f32 frame=M2C_FIELD(arg0,f32*,0x10);
             for(j=0;j<group[4];tracks++,j++) {
                 track=group+*tracks;
-                ((HBMPaneVisibility*)((u8*)arg2+0xCF))->visible=fn_80324050((FKey*)(track+M2C_FIELD(track,u32*,8)),M2C_FIELD(track,u16*,4),frame)!=0;
+                u8 bit=fn_80324050((FKey*)(track+M2C_FIELD(track,u32*,8)),M2C_FIELD(track,u16*,4),frame)!=0;
+                M2C_FIELD(arg2,u8*,0xCF)=(M2C_FIELD(arg2,u8*,0xCF)&0xFE)|bit;
             }
             break; }
         case 0x5643: {
