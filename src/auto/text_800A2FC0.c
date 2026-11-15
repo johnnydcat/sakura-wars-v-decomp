@@ -7335,8 +7335,6 @@ fail:
 
 #pragma global_optimizer off
 s32 fn_800B01D4(void *arg0,s32 *arg1) {
-#pragma push
-#pragma opt_lifetimes off
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
 void *fn_8000D760(s32);
@@ -7384,7 +7382,6 @@ cur=fn_800BE5A4(cur);
 return 1;
 fail:
 return 0;
-#pragma pop
 }
 #pragma global_optimizer reset
 
@@ -10427,8 +10424,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
