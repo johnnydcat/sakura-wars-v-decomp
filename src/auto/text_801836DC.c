@@ -4,14 +4,7 @@
 typedef struct Obj80193AF0 { s32 id; u8 pad04[12]; u8 *vptr; u8 pad14[32]; u8 *stateVptr; u8 pad38[40]; s32 timer; f32 elapsed; } Obj80193AF0;
 typedef struct Timer8019E710 { u32 pad; u32 flags; u8 pad08[0x58]; s32 timer; s32 first; s32 second; f32 elapsed; } Timer8019E710;
 typedef struct ActorAAC28 { void *p; } ActorAAC28;
-#pragma push
-#pragma dont_inline off
-static inline s32 Actor_Resource44(void *resources, u32 index) {
-    s32 *table = M2C_FIELD(resources, s32 **, 0x44);
-    if (table == NULL || index >= M2C_FIELD(resources, u32 *, 0x48)) return 0;
-    return table[index];
-}
-#pragma pop
+
 typedef const f32 F32C801C;
 typedef struct VTable801C8D28 { u8 pad[0x60]; void (*call)(void *); } VTable801C8D28;
 static inline u32 SdbEntry801C0458(s32 idx) {
@@ -10521,13 +10514,13 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    child = fn_801B3700(temp, arg1, -1, 0);
-    if (child == NULL) {
+    arg1 = fn_801B3700(temp, arg1, -1, 0);
+    if (arg1 == NULL) {
         return;
     }
-    fn_801B3040(child, M2C_FIELD(temp, s32 *, 0x90), arg3);
-    fn_8039E270((u8 *) child + 0x114, (s32) sp8);
-    M2C_FIELD(child, u32 *, 0xE8) |= 3;
+    fn_801B3040(arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
+    fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
+    M2C_FIELD(arg1, u32 *, 0xE8) |= 3;
 }
 #pragma opt_propagation reset
 
@@ -21396,13 +21389,13 @@ s32 fn_801ACF80(void *arg0) {
  f32 fn_801C3C78(void *, s32, void *, void *, void *, void *, s32, s32);
  extern void *lbl_8056FF88;
  f32 a[4], b[4];
- f32 limit = fn_800B4758(M2C_FIELD(arg0,s32 *,0x238)+0x7B4);
- f32 best, value;
+ f32 limit, best, value;
  void *manager;
  s32 offset;
  u32 i;
  void *item;
  void *list;
+ limit=fn_800B4758(M2C_FIELD(arg0,s32 *,0x238)+0x7B4);
  M2C_FIELD(arg0,void **,0x4D4)=0;
  i=0; best=lbl_8057360C; offset=0;
  for (; i<M2C_FIELD((list=M2C_FIELD(arg0,void **,0x8C)),u32 *,0xCE4); offset+=4,i++) {
