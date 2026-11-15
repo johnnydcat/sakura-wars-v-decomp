@@ -611,6 +611,8 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     return arg0;
 }
 
+static inline s32 Allocator8032A3(void) { return lbl_804E73B8[0]; }
+
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
