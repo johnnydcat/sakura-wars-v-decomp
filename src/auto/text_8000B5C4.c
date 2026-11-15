@@ -19908,7 +19908,10 @@ extern "C" void fn_80031CF8(void *arg0) {
   c = fn_8039DFF4(ang);
   M2C_FIELD(obj, f32*, 0x9C) = fn_8039DFA8(ang);
   M2C_FIELD(obj, f32*, 0xA0) = c;
-  SetEmitPosDat_80031CF8(obj, M2C_FIELD(arg0, f32 **, 0x2C), arg0);
+  SetVec4_80046DF0((f32 *)((u8 *)obj + 0xAC), M2C_FIELD(arg0, f32 *, 0x30),
+      SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C)),
+      SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C) + 1),
+      M2C_FIELD(arg0, f32 *, 0x38));
   fn_803A1010((u8*)obj + 0x7C, (u8*)arg0 + 0x3C);
 }
 #pragma cplusplus reset
@@ -30133,7 +30136,6 @@ extern "C" void fn_8004B8E0(void *arg0) {
     f32 scale;
     void *obj;
     u32 flags;
-    void *q;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
@@ -30144,12 +30146,11 @@ extern "C" void fn_8004B8E0(void *arg0) {
                         M2C_FIELD(arg0, f32 *, 0x34),
                         ReadParticleFloat398CC(arg0, 0x10),
                         ReadParticleFloat398CC(arg0, 0x14));
-    q = arg0;
-    raw = *M2C_FIELD(M2C_FIELD(q, u32 **, 0x2C), u32 **, 0);
+    raw = *M2C_FIELD(M2C_FIELD(arg0, u32 **, 0x2C), u32 **, 0);
     count = ABDA_SWAP32(raw);
     for (i = 0; i < count; i++) {
-        obj = M2C_FIELD(q, void **, 0x30);
-        raw = *M2C_FIELD(((void **) M2C_FIELD(*M2C_FIELD(q, void ***, 0x2C), void **, 4))[i], u32 **, 4);
+        obj = M2C_FIELD(arg0, void **, 0x30);
+        raw = *M2C_FIELD(((void **) M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x2C), void **, 4))[i], u32 **, 4);
         ((VBase4Update *) obj)->v12(ABDA_SWAP32(raw), scale);
     }
 }
