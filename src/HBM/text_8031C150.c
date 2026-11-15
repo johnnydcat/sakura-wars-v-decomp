@@ -3950,7 +3950,6 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
         }
     }
 }
-#pragma scheduling reset
 #pragma pop
 #pragma cplusplus reset
 #pragma push
