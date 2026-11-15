@@ -1,6 +1,5 @@
 /* Functions from 0x800A2FC0 to 0x800CA060, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-const f64 lbl_80571E08 = 4503601774854144.0;
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
