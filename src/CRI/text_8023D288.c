@@ -10537,7 +10537,8 @@ void fn_80249358(void) {
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
 static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
-    OSCreateThread(th, fn, 0, stack + size, size, prio, 1);
+    u8 *top = stack + size;
+    OSCreateThread(th, fn, 0, top, size, prio, 1);
 }
 #pragma global_optimizer off
 #pragma cplusplus off
@@ -10560,7 +10561,7 @@ void fn_8024935C(void) {
     M2C_UNK OSDisableScheduler(void);
     M2C_UNK OSEnableScheduler(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    s32 *thread;
+    register s32 *thread;
     s32 *p;
     u8 *stack;
     u8 *end;
