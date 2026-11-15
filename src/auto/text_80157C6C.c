@@ -1275,6 +1275,7 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     extern const f32 lbl_80573054;
     Rot8015 base;
     Rot8015 sub;
+    s32 angle;
     void *node;
     s32 offset;
     s32 i;
@@ -1283,20 +1284,18 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
         return;
     }
     if (lbl_8057305C != speed) {
-        s32 angle;
         s32 total;
         if (self->rot + delta >= 360) {
             fn_8015A0F0(self, -360, 0, lbl_8057305C);
         } else if (self->rot + delta <= -360) {
             fn_8015A0F0(self, 360, 0, lbl_8057305C);
         }
-        total = self->rot + delta;
-        angle = AngleFixed8015(total);
         node = self->nodes[12];
+        total = self->rot + delta;
         base.cur = M2C_FIELD(node, s32 *, 0xD4);
         base.a = lbl_80573054;
         base.type = 1;
-        base.angle = angle;
+        base.angle = angle = AngleFixed8015(total);
         base.b = speed;
         base.c = lbl_80573054;
         fn_8037EDD0((u8 *)node + 0x19C, &base, 0x18);
@@ -3119,7 +3118,7 @@ extern "C" void fn_8015DCDC(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_8015DD94(void *arg0) {
-extern Table8015 lbl_80402D70[];
+extern const Table8015 lbl_80402D70[];
 extern const f32 lbl_805730D8,lbl_805730E0,lbl_805730E4,lbl_805730E8,lbl_805730EC,lbl_805730F0,lbl_805730F4,lbl_805730F8,lbl_805730FC;
 Motion8015 first,second;
 s32 i,idx,key,j,count;
@@ -3129,7 +3128,7 @@ void **list;
 f32 y,x;
 M2C_FIELD(arg0,s32*,0x1C8)=0;
 for(i=0;i<M2C_FIELD(arg0,s32*,0x64);i++){
-Table8015 *t;
+const Table8015 *t;
 idx=i<7?i:(i-7)%3+7;
 t=&lbl_80402D70[idx];
 M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[i],s32*,0xE8)=t->a;
