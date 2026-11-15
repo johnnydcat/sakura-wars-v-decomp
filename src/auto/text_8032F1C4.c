@@ -117,6 +117,17 @@ static inline void Triple_Set(Triple *dst, const Triple *src) {
     dst->a = a;
     dst->c = src->c;
 }
+static inline void Triple_SetAt(Triple *dst, const Triple *base, s32 index) {
+    const Triple *src = base + index;
+    s32 a;
+    s32 b;
+
+    a = src->a;
+    b = src->b;
+    dst->b = b;
+    dst->a = a;
+    dst->c = src->c;
+}
 #pragma pop
 #include "stdarg.h"
 extern const f64 lbl_803D8518;
@@ -1004,7 +1015,6 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     fifo->f = x; fifo->f = y2; fifo->f = z;
     fifo->u = M2C_FIELD(arg0, u32 *, 0x10);
     fifo->h = s0; fifo->h = t1;
-#pragma opt_strength_reduction off
 }
 #pragma pop
 
@@ -1085,20 +1095,22 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 void fn_80331020(void *arg0, s32 arg1) {
     extern Triple80331020 lbl_80425338[4];
     Triple80331020 *tbl;
+    Triple80331020 *dst;
 
     tbl = lbl_80425338;
+    dst = (Triple80331020 *) ((u8 *) arg0 + 4);
     switch (arg1) {
     case 0:
-        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[0];
+        Triple_Set((Triple *) dst, (const Triple *) &tbl[0]);
         return;
     case 1:
-        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[1];
+        Triple_Set((Triple *) dst, (const Triple *) &tbl[1]);
         return;
     case 2:
-        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[2];
+        Triple_Set((Triple *) dst, (const Triple *) &tbl[2]);
         return;
     default:
-        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[3];
+        Triple_Set((Triple *) dst, (const Triple *) &tbl[3]);
         return;
     }
 }
