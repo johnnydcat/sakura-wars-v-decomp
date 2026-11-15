@@ -18383,7 +18383,6 @@ s32 fn_800C6CBC(void *arg0) {
  return 0;
 }
 
-#pragma global_optimizer on
 #pragma cplusplus on
 struct Vobj6EC8 {
     s32 pad0;
