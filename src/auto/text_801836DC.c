@@ -10442,7 +10442,6 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 }
 
 #pragma opt_propagation reset
-#pragma opt_lifetimes off
 void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
     s32 fn_8019F284(void *, s32);
     void *fn_801B3700(void *, void *, s32, s32);
@@ -13498,20 +13497,19 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     extern const char lbl_803C2878[];
     extern f32 lbl_80573508;
     s32 flags;
-    const char *str;
     f32 f;
-    s32 zero = 0;
+    s32 zero;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
-    str = lbl_803C2878;
     f = lbl_80573508;
+    zero = 0;
     flags |= 2;
     M2C_FIELD(arg0, s32 *, 0x64) = arg1;
     M2C_FIELD(arg0, s32 *, 0x68) = arg2;
     M2C_FIELD(arg0, s32 *, 0x60) = zero;
     M2C_FIELD(arg0, f32 *, 0x6C) = f;
     M2C_FIELD(arg0, s32 *, 4) = flags;
-    fn_8000ECA8(str + 0x92, arg2);
+    fn_8000ECA8(lbl_803C2878 + 0x92, arg2);
 }
 #pragma pop
 
