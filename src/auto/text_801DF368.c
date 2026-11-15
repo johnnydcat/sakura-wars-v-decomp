@@ -22,7 +22,7 @@ static inline void SetVec3_801DF368(Vec3_801DF368 *dst,s32 x,s32 y,s32 z){dst->y
 void fn_801DF368(void) {
     s32 x = lbl_80408480.x;
     s32 y = lbl_80408480.y;
-    Vec3_801DF368 *d = (Vec3_801DF368 *)lbl_804083F0;
+    Vec3_801DF368 *d = (Vec3_801DF368 *)&lbl_804083F0;
     ((Vec3_801DF368 *)((u8 *)d + 8))->y = y;
     ((Vec3_801DF368 *)((u8 *)d + 8))->x = x;
     ((Vec3_801DF368 *)((u8 *)d + 8))->z = lbl_80408480.z;
