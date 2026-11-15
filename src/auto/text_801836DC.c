@@ -25016,6 +25016,7 @@ void *fn_801B49EC(void *arg0) {
     fn_8037EEDC((u8 *) o + 0x98, 0, 0xF0);
     fn_8037EEDC((u8 *) o + 0x188, 0, 0xF0);
     return o;
+#pragma opt_propagation off
 }
 #pragma pop
 
@@ -32519,15 +32520,6 @@ if(obj)((ActorVt*)obj)->v11();
 
 extern "C" s32 fn_803767F0(void *,void *);
 extern "C" s32 fn_80377264(void *,void *);
-extern "C" { static inline BOOL CanJoin548C(void *self, void *actor, void *other) {
-  Ret801C8D28 fn_801C8D28(void *);
-  if (Actor_IsZero(actor)) {
-    fn_801C8D28(other);
-    return fn_803767F0((u8 *)M2C_FIELD(self, void **, 0x48) + 0x2F24, (u8 *)other + 0x278) != 0;
-  }
-  fn_801C8D28(other);
-  return fn_80377264((u8 *)M2C_FIELD(self, void **, 0x48) + 0x2F64, (u8 *)other + 0x278) != 0;
-} }
 #pragma use_lmw_stmw on
 #pragma opt_propagation reset
 #pragma push
