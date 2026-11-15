@@ -9393,8 +9393,6 @@ void fn_8027C910(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma dont_inline off
 #pragma opt_propagation off
-#pragma push
-#pragma scheduling 604
 #pragma cplusplus off
 s32 fn_8027C940(s32 arg0);
 #pragma cplusplus reset
