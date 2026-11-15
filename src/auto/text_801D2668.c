@@ -5,7 +5,7 @@ typedef struct { void *value; } ContextHandle801D;
 typedef struct { u8 pad[0x94]; f32 width, height; s32 cols, rows; f32 scale; } Context801D;
 typedef struct { f32 x, y, z, u, v; s32 color; } Vert;
 #pragma push
-static inline void SetQuadVertices(Vert *v, f32 *r, f32 u, f32 t, f32 width, f32 height, u32 alpha) {
+static inline void SetQuadVertices(Vert *v, const f32 *r, f32 u, f32 t, f32 width, f32 height, u32 alpha) {
 f32 x1,y1,y0,x0=r[0],t1;
 u32 color=(alpha<<24)|0xffffff;
 v[0].x=x0;y0=r[1];v[0].y=y0;v[0].z=0.0f;y1=r[3];x1=r[2];t1=t+height;
