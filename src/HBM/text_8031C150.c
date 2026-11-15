@@ -107,6 +107,7 @@ static inline f32 U16ToFloat8031(u16 value, const f64 *bias) {
     return (f32)(convert.d - *bias);
 }
 typedef struct HBMPointerPosition { f32 x, y; } HBMPointerPosition;
+typedef struct HBMVec3 { f32 x, y, z; } HBMVec3;
 static inline void SetHBMPointerPosition(HBMPointerPosition *p, f32 y, f32 x) { p->y=y; p->x=x; }
 
 extern f32 lbl_803D83A0[6];
@@ -3545,6 +3546,11 @@ extern "C" void fn_80323E10(void *arg0) {
     register s32 state;
     u8 *p;
     s32 i;
+    union {
+        f64 d;
+        s32 w[2];
+    } u;
+    f64 d;
 
     if (M2C_FIELD(arg0, u8 *, 0x9A) == 0) {
         M2C_FIELD(arg0, u8 *, 0x9A) = 1;
@@ -3584,16 +3590,11 @@ extern "C" void fn_80323E10(void *arg0) {
             M2C_FIELD(arg0, u8 *, 0x99) = 1;
             break;
         }
-        {
-            union {
-                f64 d;
-                s32 w[2];
-            } u;
-            u.w[1] = M2C_FIELD(arg0, s32 *, 0x458) ^ 0x80000000;
-            M2C_FIELD(arg0, s32 *, 0x14) = 0x13;
-            u.w[0] = 0x43300000;
-            f = (f32) (u.d - lbl_803D83B8);
-        }
+        u.w[1] = M2C_FIELD(arg0, s32 *, 0x458) ^ 0x80000000;
+        M2C_FIELD(arg0, s32 *, 0x14) = 0x13;
+        u.w[0] = 0x43300000;
+        d = u.d;
+        f = (f32) (d - lbl_803D83B8);
         M2C_FIELD(arg0, s32 *, 0x45C) = 1;
         M2C_FIELD(arg0, s32 *, 0xB8) = 2;
         M2C_FIELD(arg0, f32 *, 0x79C) = f;
