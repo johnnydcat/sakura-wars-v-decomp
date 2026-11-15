@@ -886,8 +886,8 @@ static inline u64 SwapU64D3(u64 v) {
 
 static inline u64 SwapU64D4(u64 v) {
     union { u64 q; u32 w[2]; } r;
-    u32 b;
     u32 a;
+    u32 b;
     a = ((u32 *)&v)[0];
     r.w[1] = SwapU32(a);
     b = ((u32 *)&v)[1];
