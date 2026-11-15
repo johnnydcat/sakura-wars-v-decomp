@@ -4543,9 +4543,9 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 }
 
 #pragma push
-#pragma scheduling off
+#pragma scheduling on
 #pragma push
-#pragma peephole off
+#pragma peephole on
 M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
@@ -8938,15 +8938,15 @@ static inline f32 CriDot32(const f32 *a, const f32 *b) {
 #pragma push
 #pragma opt_propagation off
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
-    struct {f32 v;} accum;
-    struct {f32 v;} result;
-    f32 total;
     f32 *base = c;
     f32 *lo = out;
     f32 *hi = out + 32;
     f32 *lo2 = out + 33;
     f32 *hi2 = out + 63;
     s32 i;
+    f32 total;
+ struct {f32 v;} accum;
+    struct {f32 v;} result;
 
 #define DOT32(a, b) \
     accum.v = a[0]*b[0]; accum.v += a[1]*b[1]; accum.v += a[2]*b[2]; accum.v += a[3]*b[3]; accum.v += a[4]*b[4]; accum.v += a[5]*b[5]; accum.v += a[6]*b[6]; accum.v += a[7]*b[7]; \
@@ -17536,16 +17536,11 @@ s32 fn_8024C5E8(void *arg0);
 #pragma opt_lifetimes on
 #pragma opt_dead_assignments on
 void fn_8024C624(s32 arg0, s32 arg1, void *info);
-s32 fn_80282BD4();
-s32 fn_80282B68();
-s32 fn_80282BF8();
-s32 fn_80282C1C();
 #pragma pop
 
 void fn_8024C8CC(void *arg0);
 
 void fn_8024CAB8(void *arg0);
-void fn_8027E758();
 
 #pragma use_lmw_stmw on
 void fn_8024CACC(void *arg0, s32 arg1, s32 arg2);
@@ -17561,7 +17556,6 @@ void fn_8024CF28(void *arg0);
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
 void fn_8024D19C(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
-s32 fn_80282D1C();
 
 void fn_8024D278(void *arg0, void *arg1);
 
@@ -17569,7 +17563,6 @@ void fn_8024D278(void *arg0, void *arg1);
 #pragma global_optimizer reset
 
 void fn_8024D4BC(void *arg0, s32 arg1);
-void fn_8026F6D0();
 
 void fn_8024D4C4(void);
 
@@ -17666,15 +17659,12 @@ void fn_8024E8FC(void);
 void fn_8024E92C(M2C_UNK arg0, s32 arg1);
 
 void fn_8024E938(void);
-void fn_802878BC();
 
 s32 fn_8024E93C(s32 arg0, s32 arg1);
 
 void fn_8024E944(void);
-M2C_UNK fn_80287920();
 
 void fn_8024E948(void);
-void fn_80287BC4();
 
 s32 fn_8024E94C(void *arg0, void *arg1);
 
@@ -17685,7 +17675,6 @@ s32 fn_8024EA08(void *arg0, s32 arg1);
 void fn_8024EA40(void *arg0, s32 *arg1, s32 *arg2);
 
 void fn_8024EAFC(void *arg0);
-M2C_UNK fn_802868F8();
 
 s32 fn_8024EB04(s32 arg0);
 
@@ -17706,17 +17695,12 @@ void fn_8024ED58(void *arg0);
 void fn_8024ED78(void *arg0);
 
 void fn_8024EE30(void *arg0);
-M2C_UNK memcpy();
 
 #pragma use_lmw_stmw on
 void fn_8024EFDC(void *arg0,void *arg1,s32 *arg2,s32 *arg3);
-M2C_UNK fn_802868F8();
-void fn_802869D4();
 
 #pragma use_lmw_stmw on
 void fn_8024F338(void *arg0,s32 arg1,s32 arg2,s32 arg3);
-M2C_UNK fn_802868F8();
-void fn_802869D4();
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
@@ -17770,7 +17754,6 @@ s32 fn_80250A2C(void *arg0);
 
 #pragma use_lmw_stmw on
 s32 fn_80250B48(void *arg0);
-s32 fn_8027E83C();
 #pragma use_lmw_stmw reset
 
 s32 fn_80251420(void *arg0);
@@ -17853,10 +17836,8 @@ s32 fn_80251E80(s32 arg0);
 void fn_80251F44(void *arg0, s32 arg1);
 #pragma pop
 s32 fn_80252228(void *arg0);
-s32 fn_8027CB58();
 
 void fn_8025227C(void *arg0);
-s32 fn_8027D4B8();
 
 #pragma global_optimizer off
 void fn_802522BC(void *arg0);
@@ -17881,7 +17862,6 @@ void fn_80252DB8(void *arg0, s32 arg1, s32 arg2);
 void fn_80252F08(void *arg0);
 
 void fn_80252F64(void *arg0);
-s32 fn_8027D4B8();
 
 void fn_80252FCC(void *arg0, s8 *arg1);
 
@@ -17896,10 +17876,8 @@ void fn_80253188(void *arg0, s32 arg1);
 s32 fn_80253198(void *arg0);
 
 void fn_802531F0(void *arg0);
-s32 fn_8027B024();
 
 void fn_80253264(void *arg0);
-s32 fn_8027B08C();
 
 void fn_802532D8(void *arg0, M2C_UNK arg1, s32 arg2);
 
@@ -18116,7 +18094,6 @@ s32 fn_80255EA0(void *arg0);
 #pragma use_lmw_stmw reset
 
 void fn_80255FE8(s32 arg0);
-M2C_UNK fn_8025F7F0();
 
 #pragma global_optimizer on
 #pragma push
@@ -18230,8 +18207,6 @@ void fn_80257C70(void);
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 s32 fn_80257C74(u8 *arg0, s32 arg1, u8 *arg2);
-s32 fn_802609A0();
-void fn_8025DFEC();
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
@@ -18240,7 +18215,6 @@ void fn_8025DFEC();
 void fn_80257DA4(s32 arg0, s32 arg1);
 #pragma pop
 void fn_80257E4C(void *arg0);
-void fn_802609A8();
 #pragma pop
 
 #pragma push
@@ -18263,12 +18237,6 @@ s32 fn_80258054(void *arg0, s32 *arg1, s32 *arg2);
 #pragma push
 #pragma opt_address_propagation off
 void fn_802580C8(void);
-extern void fn_8025DFF0();
-extern void fn_8025E1F4();
-extern void fn_8025E2F8();
-extern void fn_8025E3FC();
-extern void fn_8025ED50();
-extern void fn_8025F704();
 #pragma pop
 void fn_802581CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
@@ -18278,7 +18246,6 @@ void fn_802581F8(void *arg0, s32 *arg1, s32 *arg2);
 
 #pragma use_lmw_stmw on
 s32 fn_8025821C(s32 arg0p,void *arg1p);
-s32 fn_80260998();
 #pragma use_lmw_stmw reset
 
 s32 fn_80258420(s32 arg0, s32 *arg1, s32 *arg2);
@@ -18305,7 +18272,6 @@ s32 fn_80259260(CriBufferOwner *arg0, void **arg1);
 
 #pragma use_lmw_stmw on
 s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2);
-M2C_UNK memcpy();
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -18360,8 +18326,6 @@ M2C_UNK fn_80259F3C(void);
 
 #pragma use_lmw_stmw on
 s32 fn_80259FBC(u8 *arg0);
-void fn_8026B0AC();
-s32 fn_80260984();
 #pragma push
 #pragma sdata_threshold 0
 #pragma pop
@@ -18377,12 +18341,10 @@ s32 fn_8025A188(u8 *arg0);
 #pragma intrinsic reset
 
 s32 fn_8025A244(s32 arg0,s32 arg1,s32 arg2);
-void fn_80260990();
 
 s32 fn_8025A310(void *arg0, s32 arg1, s32 *arg2);
 
 void fn_8025A380(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void fn_80260994();
 
 s32 fn_8025A390(void *arg0);
 
@@ -18410,7 +18372,6 @@ s32 fn_8025B0B8(void);
 #pragma push
 #pragma opt_propagation off
 void fn_8025B0C0(s32 arg0);
-s32 *fn_8025DD2C();
 #pragma pop
 
 void fn_8025B1C4(void);
@@ -18718,7 +18679,6 @@ void fn_8026B588(f64 *arg0, f64 *arg1, f64 mtx[8][8]);
 void fn_8026B7B4(void);
 #pragma dont_inline reset
 void fn_8026B920(void *arg0);
-M2C_UNK memcpy();
 
 void fn_8026B930(void *arg0, s32 arg1);
 
@@ -18739,7 +18699,6 @@ s32 fn_8026C168(void);
 void fn_8026C17C(s32 arg0, s32 arg1);
 
 void fn_8026C190(void *dst, const void *src, u32 size);
-M2C_UNK memcpy();
 
 void fn_8026C194(void);
 
@@ -19545,17 +19504,14 @@ s32 fn_802755C0(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3);
 #pragma use_lmw_stmw reset
 
 s32 fn_80275964(void *arg0, s32 arg1, u8 *arg2);
-M2C_UNK memcpy();
 
 #pragma use_lmw_stmw on
 s32 fn_80275B40(void *arg0, s32 arg1, s32 *arg2);
-M2C_UNK memcpy();
 #pragma dont_inline on
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 u8 * fn_80275C88(void *arg0, s32 arg1, s32 *arg2);
-M2C_UNK memcpy();
 #pragma dont_inline on
 
 static inline void fn_80275DD0_sync(void *arg0)
@@ -19758,7 +19714,6 @@ s32 fn_80279A54(void);
 s32 fn_80279A5C(void *arg0,void *arg1,s32 *arg2);
 #pragma global_optimizer reset
 void fn_80279B8C(void);
-M2C_UNK memset();
 
 #pragma push
 #pragma opt_common_subs off
@@ -19777,7 +19732,6 @@ M2C_UNK fn_80272BE8(s32, s32);
 s32 fn_80279DD0(void *arg0);
 #pragma pop
 void fn_80279E98(void *arg0);
-M2C_UNK memcpy();
 
 void fn_80279F54(s32 base, s32 width, s32 height, void *arg3);
 
@@ -21017,7 +20971,6 @@ void fn_80289344(void);
 s32 fn_80289348(void *arg0, s32 arg1);
 
 s32 fn_802895A0(s32 *arg0, void *arg1);
-M2C_UNK memcpy();
 
 s32 fn_802896A0(void *arg0, void *arg1);
 
@@ -21027,7 +20980,6 @@ s32 fn_802896F8(s32 *arg0, void *arg1);
 s32 fn_802897BC(s32 *arg0, void *arg1);
 
 s32 fn_80289840(s32 op,s32 type,void *arg2,void *arg3);
-M2C_UNK memset();
 
 s32 fn_80289A10(void *arg0, void *arg1);
 
@@ -21064,7 +21016,6 @@ s32 fn_80289DCC(u8 *arg0, void *arg1);
 
 #pragma use_lmw_stmw on
 s32 fn_80289F34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-M2C_UNK memcpy();
 #pragma use_lmw_stmw reset
 
 #pragma opt_prologue on
@@ -21256,8 +21207,6 @@ M2C_UNK fn_8028BC40(void *arg0);
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 s32 fn_8028BC74(u8 *arg0,u8 *arg1,s32 arg2,s32 arg3,u8 *arg4);
-M2C_UNK memcpy();
-M2C_UNK memset();
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
 
