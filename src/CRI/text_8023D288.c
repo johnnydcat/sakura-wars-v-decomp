@@ -10446,7 +10446,6 @@ void fn_80249188(void) {
     }
     p[0x9DC / 4] = 1;
 }
-#pragma global_optimizer reset
 #pragma opt_propagation reset
 #pragma cplusplus off
 void fn_80249230(void);
