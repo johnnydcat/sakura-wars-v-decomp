@@ -559,7 +559,6 @@ void fn_80337BD0(void *arg0) {
     if ((u32)lbl_804E7498[0] == 2) {
         u8 *q;
         u8 *p;
-        s16 (*pr)[128];
         s32 j2;
         s32 i2;
         i2 = i * 2;
@@ -569,21 +568,18 @@ void fn_80337BD0(void *arg0) {
         q = (u8 *)t->c;
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
         M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
-        pr = (s16 (*)[128])p;
-        M2C_FIELD(arg0, s32 *, 0x24) = (*pr)[127];
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(p + 254);
         M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
         u8 *p;
-        s32 (*pr)[128];
         s32 i4;
         i4 = i * 4;
         p = (u8 *)t->a;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
         M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
-        pr = (s32 (*)[128])p;
-        M2C_FIELD(arg0, s32 *, 0x24) = (*pr)[127];
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 508);
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
@@ -958,6 +954,7 @@ void fn_80339510(void *arg0) {
  s32 v = lbl_804E7438[(s32)arg0];
  if (v >= 0) { lbl_804E7438[(s32)arg0] = lbl_804E7428[v] = -1; }
 }
+#pragma scheduling reset
 #pragma pop
 
 M2C_UNK fn_80339540(void *arg0) {
