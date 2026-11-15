@@ -788,6 +788,10 @@ static inline void fn_8007AFAC_finish(void *arg0, s32 *out) {
     M2C_FIELD(arg0, s32 *, 0x20C) = zero;
     *out = zero;
 }
+static inline void SetCoords8007(void *arg0, s8 x, s16 y) {
+    M2C_FIELD(arg0, s32 *, 0xA4) = x;
+    M2C_FIELD(arg0, s32 *, 0xAC) = y;
+}
 
 #pragma push
 void fn_8007AFAC(void *arg0) {
@@ -813,6 +817,7 @@ void fn_8007AFAC(void *arg0) {
     void fn_8009497C(void *, s32, s32, s32 *);
     void fn_80094A08(void *, void *, s32, s32 *, s32 *);
     void fn_80094BAC(void *, void *, s32, s32 *, s32 *, s32 *, s32 *, s32 *);
+    s32 state;
     s32 sp3C;
     s32 sp38;
     void *sp34;
@@ -837,7 +842,6 @@ void fn_8007AFAC(void *arg0) {
     void *q3;
     s32 n;
     s32 i;
-    s32 state;
 
     mgr = fn_80095D1C(0x10A);
     fn_80095D1C(0x105);
