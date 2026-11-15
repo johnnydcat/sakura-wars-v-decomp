@@ -1576,8 +1576,6 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
   u32 c;
   u32 bitsA;
   u32 bitsC;
-  u32 color;
-  void *gx;
   f32 spC;
   f32 sp8;
   f32 temp_f3;
@@ -1644,7 +1642,6 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
     *((volatile u8 *) 0xCC008000) = 0x61;
     *((volatile u32 *) 0xCC008000) = b;
   }
-  color = *arg1;
   bitsA = *((u32 *) (&spC));
   bitsC = *((u32 *) (&sp8));
   a = __rlwimi(0, bitsA, 20, 21, 31);
@@ -1657,16 +1654,15 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
   b = __rlwimi(b, temp_r30, 20, 11, 11);
   b = __rlwimi(b, type, 21, 8, 10);
   b = __rlwimi(b, 0xF1, 24, 0, 7);
-  c = __rlwimi(0, color, 24, 8, 31);
+  c = __rlwimi(0, *arg1, 24, 8, 31);
   *((volatile u8 *) 0xCC008000) = 0x61;
   *((volatile u32 *) 0xCC008000) = a;
   *((volatile u8 *) 0xCC008000) = 0x61;
   *((volatile u32 *) 0xCC008000) = b;
   c = __rlwimi(c, 0xF2, 24, 0, 7);
-  gx = __GXData;
   *((volatile u8 *) 0xCC008000) = 0x61;
   *((volatile u32 *) 0xCC008000) = c;
-  M2C_FIELD(gx, u16 *, 2) = 0;
+  M2C_FIELD(__GXDataC, u16 *, 2) = 0;
 }
 #pragma pop
 
