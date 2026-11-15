@@ -9559,7 +9559,7 @@ void fn_80247BFC(s32 arg0,s32 arg1) {
  extern const u8 lbl_803CE2E0[];
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
  u8 *base=(u8*)arg0;
- u8 *p=base;
+ u8 *p;
  u8 *a,*b,*c;
  s32 i,k,j,state;
  u8 flags;
@@ -9570,6 +9570,7 @@ void fn_80247BFC(s32 arg0,s32 arg1) {
  if(arg1==state)return;
  if(arg1==1) {
  fn_8024750C();
+ p=base;
  a=p;b=p+0x38;c=p+0x48;
  for(i=0;i<(s8)p[3];a+=4,b+=8,c+=8,i++) {
  obj=M2C_FIELD(a,void**,0x30);vt=*(void***)obj;((void(*)(void*,void**))vt[5])(obj,vt);
@@ -9584,8 +9585,7 @@ void fn_80247BFC(s32 arg0,s32 arg1) {
  p[1]=flags|1; }
  fn_80247510();
  }else if(arg1==0) {
- flags=base[3];
- for(i=0;i<(s8)flags;p+=4,i++) {
+ for(i=0,p=base;i<(s8)base[3];p+=4,i++) {
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x58)==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0xd5));return;}
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x68)==0)break;
