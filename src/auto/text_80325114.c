@@ -204,7 +204,11 @@ typedef struct {
     u32 unk50_14 : 3;
     u32 unk50_17 : 1;
     u32 unk50_18 : 5;
-    u32 unk50_23 : 9;
+    u32 unk50_23 : 1;
+    u32 unk50_24 : 1;
+    u32 unk50_25 : 1;
+    u32 unk50_26 : 1;
+    u32 unk50_27 : 5;
     u8 pad54[4];
     u8 *unk58;
 } BitObj;
@@ -1721,9 +1725,11 @@ u8 *fn_80328CA0(BitObj *arg0) {
 #pragma push
 s32 fn_80328CC0(void *arg0) {
     u32 v;
+    s32 base;
 
     v = M2C_FIELD(arg0, u32 *, 0x4C);
-    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
+    base = M2C_FIELD(arg0, s32 *, 0x58);
+    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (base + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
 }
 #pragma pop
 
