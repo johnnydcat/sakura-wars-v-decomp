@@ -16296,13 +16296,17 @@ void fn_803A5854(void *arg0) {
     }
 }
 
+#pragma push
 #pragma peephole off
+#pragma scheduling 7400
 f32 fn_803A58AC(s32 arg0, s32 arg1) {
-    extern f32 lbl_80575C30;
-    extern f32 lbl_80575C34;
+    extern const f32 lbl_80575C30;
+    extern const f32 lbl_80575C34;
+    s32 flag;
     f32 var_f1;
 
-    if (lbl_80570C2C != 0) {
+    flag = lbl_80570C2C;
+    if (flag != 0) {
         var_f1 = (f32) arg0 / lbl_80575C30;
     }
     var_f1 = (f32) arg0 / lbl_80575C30;
@@ -17401,9 +17405,6 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     u32 hdr,low,mask;
     s32 k,cl;
     VifStateA9C20 *st;
-    register u32 *wordp = &word;
-    register u32 *rowp = &rowWord;
-    register s32 *colp = (s32 *)&colWord;
     s32 bytes;
     const u8 *p;
     register s32 *outp = out;
@@ -17429,7 +17430,7 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     s.next = data;
     st = &s;
     do {
-p=st->current; word=*(u32*)p; hdr=__lwbrx(wordp,0);
+p=st->current; word=*(u32*)p; hdr=__lwbrx(&word,0);
 num=(hdr>>16)&255; st->kind=hdr&0x7F000000; st->immediate=hdr&65535;
 if(!num)num=256;
 st->num=num;
@@ -17469,11 +17470,11 @@ st->selectors[15]=(mask>>30)&3;
 st->maskSet=1; p+=8;goto success;
 case 0x30000000:
 src=p;dst=statep;values=rowvp;
-for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; M2C_FIELD(dst,u32*,0x2C)=rowWord;dst+=4; *values++=__lwbrx(rowp,0); }
+for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; M2C_FIELD(dst,u32*,0x2C)=rowWord;dst+=4; *values++=__lwbrx(&rowWord,0); }
 st->rowSet=1;p+=20;goto success;
 case 0x31000000:
 src=p;dst=statep;values=colvp;
-for(i=0;i<4;i++){ src+=4; colWord=*(u32*)src; M2C_FIELD(dst,u32*,0x40)=colWord;dst+=4; *values++=__lwbrx(colp,0); }
+for(i=0;i<4;i++){ src+=4; colWord=*(u32*)src; M2C_FIELD(dst,u32*,0x40)=colWord;dst+=4; *values++=__lwbrx(&colWord,0); }
 st->colSet=1;p+=20;goto success;
 case 0x4A000000:p+=4; p+=num*8;goto success;
 case 0x50000000:
@@ -17489,12 +17490,11 @@ vn=(u32)kind>>26&3;vl=(u32)kind>>24&3;outp[2]=vn;outp[3]=vl;
 outp[4]=low&0x8000;outp[5]=low&0x4000;outp[6]=low&1023;outp[7]=(low<<2)&0xFFC;outp[8]=n;
 {
 s32 wl,q,r,bits,rem,samples;
-if(cl<0 || (wl=s.wl)<0 || vn<0 || vl<0 || n<0) bytes=0;
-else {
+if(cl<0 || (wl=s.wl)<0 || vn<0 || vl<0 || n<0) { bytes=0; goto size_done; }
 if(cl>=wl) samples=n;
 else { q=n/wl; r=n%wl; samples=cl*q; if(r>cl) r=cl; samples+=r; }
 bits=samples*(32>>vl); bits*=vn+1; rem=bits%32; if(rem) bits+=32-rem; bytes=bits/8;
-}
+size_done:;
 }
 switch(outp[1]){
 case 0:fn_803A2EE8((s32)buf,(s32)&s,(s32)outp,(s32)p);break;
