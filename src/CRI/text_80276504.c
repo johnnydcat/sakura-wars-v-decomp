@@ -9436,7 +9436,6 @@ p=lbl_8047726C[0];
 if(p) M2C_FIELD(*(void **)p,void (**)(void *,u8 *),0x24)(p,lbl_80414714+0x6C);
 return result;
 }
-#pragma pop
 #pragma opt_propagation reset
 #pragma dont_inline reset
 #pragma cplusplus off
