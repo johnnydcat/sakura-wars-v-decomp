@@ -9405,7 +9405,7 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
 #pragma opt_propagation on
 #pragma opt_common_subs on
 #pragma opt_strength_reduction on
-#pragma scheduling 601
+#pragma scheduling 750
 M2C_UNK fn_80383BFC(s32 arg0_,s32 arg1,s32 arg2_) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_80439B58[];
