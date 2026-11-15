@@ -8244,7 +8244,6 @@ void fn_802534A4(void *arg0) {
 }
 
 #pragma push
-#pragma peephole off
 #pragma cplusplus off
 void fn_80253520(void *arg0, s32 *arg1, s32 *arg2);
 #pragma cplusplus reset
