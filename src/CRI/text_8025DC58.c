@@ -259,19 +259,11 @@ return 1;
 #pragma push
 #pragma dont_inline off
 static inline u32 CriBlendWordE83C(u32 a,u32 b) {
- u32 h,m,z;
- u32 x,y,p,q;
- x=a>>24; p=(a>>16)&255; y=b>>24; q=(b>>16)&255;
- h=x+1; m=p+1; h+=y; m+=q;
- x=(a>>8)&255; p=a&255; y=(b>>8)&255; q=b&255;
- z=p+1; z+=q;
- h=(h<<23)&0xFF000000; m=(m<<15)&0xFF0000;
- m|=h;
- h=x+1; h+=y;
- h=(h<<7)&0xFF00;
- z=(z>>1)&255;
- h|=m;
- return z|h;
+ u32 ah=a>>24,bh=b>>24,am=(a>>16)&255,bm=(b>>16)&255;
+ u32 al=(a>>8)&255,bl=(b>>8)&255,az=a&255,bz=b&255;
+ u32 h=ah+1; u32 m=am+1; u32 l=al+1; u32 z=az+1;
+ h+=bh;m+=bm;l+=bl;z+=bz;
+ return (z>>1)|((l<<7)&0xFF00)|((m<<15)&0xFF0000)|((h<<23)&0xFF000000);
 }
 static inline u32 CriBlendResidualE83C(u32 a,u32 b,s16 *res,u8 *clip) {
 u32 h=(a>>24)+1;u32 m=((a>>16)&255)+1;u32 l=((a>>8)&255)+1;u32 z=(a&255)+1;
@@ -5978,7 +5970,7 @@ void fn_80260324(void *arg0) {
  u32 y3;
  u32 e;
  s32 i;
- u32 a,b,c,x2,y2,d,y0,y1,f,x0,x1,x3;
+ u32 a,b,c,x2,y2,d,x0,x1,x3,y0,y1,f;
  p=M2C_FIELD(arg0,u8**,0x24);
  dst=M2C_FIELD(arg0,u32**,0x18);
  stride=M2C_FIELD(arg0,s32*,0x20);
