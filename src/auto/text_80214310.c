@@ -269,8 +269,10 @@ s32 fn_80214A08(void *arg0, u32 arg1) {
     level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, arg0, (arg1 + 3) & ~3);
     {
+        s32 lvl = level;
         lbl_80570058 = 0;
         lbl_80570050 = 0;
+        level = lvl;
     }
     OSRestoreInterrupts(level);
     return 0;
@@ -294,6 +296,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     u32 val;
     s32 size;
     u32 addr;
+    u32 bit;
     s32 level;
     u8 cnt;
 
@@ -304,8 +307,9 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     size = (arg1 + 3) & ~3;
     cnt = lbl_8056F588;
     cnt++;
+    bit = cnt & 1;
     lbl_8056F588 = cnt;
-    addr = EXI_bufAddr(cnt) | 0x80000000;
+    addr = ((((-(s32)bit & 0x800) + 0xD10000) << 6) & 0x3FFFFF00) | 0x80000000;
     while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -350,7 +354,9 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
         u8 *data = arg0;
         v = *(volatile u32 *)0xCD006838;
         for (i = 0; i < len; i++) {
-            *data++ = v >> ((3 - i) * 8);
+            u8 b = (u8) (v >> ((3 - i) * 8));
+            *data = b;
+            data++;
         }
     }
     return 1;
