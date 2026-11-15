@@ -15760,7 +15760,7 @@ void fn_8013E6C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma cplusplus on
 #pragma fp_contract off
-#pragma scheduling 604
+#pragma scheduling 603
 extern "C" void *fn_8013E738(void *arg0) {
     M2C_UNK fn_801A3E10(void *);
     f32 fn_800B4758(s32);
