@@ -1236,7 +1236,7 @@ return;
 }
 
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 #pragma use_lmw_stmw on
 s32 fn_80208E28(void *arg0,s32 arg1) {
  M2C_UNK fn_800179FC(void*,const u8*,...);
@@ -1253,7 +1253,6 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  s32 i;
  void *self;
  s32 active[4];
- s32 one;
  const u8 *message;
  s32 count;
  u32 id;
@@ -1278,7 +1277,6 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  active[1]=zero;active[2]=zero;active[3]=zero;
  t4.v=fn_803AD6E0((Pair*)&x,lbl_8056F56C,0);x=t4;
  message=lbl_803C92E8;
- one=1;
  while(fn_803AD36C(&x)!=0xc0) {
  t5.v=fn_803ADAB8(&x,lbl_8056F570);id=t5.i.lo;
  t6.v=fn_803ADAB8(&x,lbl_8056F574);kind=t6.i.lo;
@@ -1298,7 +1296,7 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  b=zero;fn_80096D40(M2C_FIELD(M2C_FIELD(self,void**,0xa4),s32**,0x38)[slot],3,&b);
  }
  }
- active[kind]=one;
+ active[kind]=1;
  t7.v=fn_803AD888(&x,lbl_8056F56C);x=t7;
  }
  for(j=1;j<4;j++)if(active[j]==0) {
