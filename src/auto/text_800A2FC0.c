@@ -8253,7 +8253,7 @@ one:
 }
 #pragma peephole reset
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 #pragma opt_propagation off
 void fn_800B1B50(void *arg0){
 void fn_800B1898(void*);
@@ -8280,11 +8280,9 @@ M2C_FIELD(arg0,s32*,0x1E4)=0;
 if(fn_800B379C(arg0,fn_803489A0(lbl_8043BD00)))goto error;
 case 10:
 M2C_FIELD(arg0,s32*,0x3C)=10;
-{s32 path[16];
-lbl_8056FE64=-128;path[0]=path[1]=path[2]=path[3]=0;
-path[4]=path[5]=path[6]=path[7]=0;
-path[8]=path[9]=path[10]=path[11]=0;
-path[12]=path[13]=path[14]=path[15]=0;
+{s32 path[16];s32 result=-128;
+path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
+lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,lbl_803B91E0+0x1F);
 if(fn_800B379C(arg0,fn_80347AC0(path,(u8*)arg0+0x1F8,fn_800B370C,(u8*)arg0+0xD0)))goto error;
@@ -8306,11 +8304,9 @@ break;
 case 20:
 state20:
 M2C_FIELD(arg0,s32*,0x3C)=20;
-{s32 path[16];
-lbl_8056FE64=-128;path[0]=path[1]=path[2]=path[3]=0;
-path[4]=path[5]=path[6]=path[7]=0;
-path[8]=path[9]=path[10]=path[11]=0;
-path[12]=path[13]=path[14]=path[15]=0;
+{s32 path[16];s32 result=-128;
+path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
+lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,lbl_803B91E0+0x1F);
 if(fn_800B379C(arg0,NANDOpenAsync(path,(u8*)arg0+0x40,1,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
@@ -8338,11 +8334,9 @@ if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 if((s64)lbl_8056FE68==M2C_FIELD(M2C_FIELD(arg0,void**,0x34),s64*,0x18))goto state40;
 case 30:
 M2C_FIELD(arg0,s32*,0x3C)=30;
-{s32 path[16];
-lbl_8056FE64=-128;path[0]=path[1]=path[2]=path[3]=0;
-path[4]=path[5]=path[6]=path[7]=0;
-path[8]=path[9]=path[10]=path[11]=0;
-path[12]=path[13]=path[14]=path[15]=0;
+{s32 path[16];s32 result=-128;
+path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
+lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,M2C_FIELD(M2C_FIELD(arg0,void**,0x34),s32*,0x10));
 if(fn_800B379C(arg0,fn_80347020(path,fn_800B376C,(u8*)arg0+0xD0)))goto error;
@@ -8356,11 +8350,9 @@ goto state50;
 case 40:
 state40:
 M2C_FIELD(arg0,s32*,0x3C)=40;
-{s32 path[16];
-lbl_8056FE64=-128;path[0]=path[1]=path[2]=path[3]=0;
-path[4]=path[5]=path[6]=path[7]=0;
-path[8]=path[9]=path[10]=path[11]=0;
-path[12]=path[13]=path[14]=path[15]=0;
+{s32 path[16];s32 result=-128;
+path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
+lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,M2C_FIELD(M2C_FIELD(arg0,void**,0x34),s32*,0x10));
 if(fn_800B379C(arg0,fn_80347AC0(path,(u8*)arg0+0x1F8,fn_800B370C,(u8*)arg0+0xD0)))goto error;
@@ -8387,11 +8379,9 @@ goto state200;
 case 50:
 state50:
 M2C_FIELD(arg0,s32*,0x3C)=50;
-{s32 path[16];
-lbl_8056FE64=-128;path[0]=path[1]=path[2]=path[3]=0;
-path[4]=path[5]=path[6]=path[7]=0;
-path[8]=path[9]=path[10]=path[11]=0;
-path[12]=path[13]=path[14]=path[15]=0;
+{s32 path[16];s32 result=-128;
+path[0]=0;path[1]=0;path[2]=0;path[3]=0;path[4]=0;path[5]=0;path[6]=0;path[7]=0;path[8]=0;path[9]=0;path[10]=0;path[11]=0;path[12]=0;path[13]=0;path[14]=0;path[15]=0;
+lbl_8056FE64=result;
 lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,M2C_FIELD(M2C_FIELD(arg0,void**,0x34),s32*,0x10));
 if(fn_800B379C(arg0,fn_80347020(path,fn_800B376C,(u8*)arg0+0xD0)))goto error;
@@ -8408,15 +8398,17 @@ u8 *base=M2C_FIELD(arg0,void**,0x34);
 u64 pos;
 u32 lo,hi;
 s32 type=M2C_FIELD(base,s32*,4);
+s32 result=-128;
+s32 fail=0;
 pos=M2C_FIELD(base,u64*,8);
 pos+=0x3FFF;
 lo=(u32)(pos>>14);
 hi=(u32)(pos>>32);
 lo+=(M2C_FIELD(base,u32*,0x14)*0x1200+0xA09F)>>14;
-lbl_8056FE64=-128;lbl_8056FE6C=0;
+lbl_8056FE64=result;lbl_8056FE6C=0;
 M2C_FIELD(arg0,s32*,0xCC)=-1;
 if(fn_800B379C(arg0,fn_80348EE0((s32)lo,type,(u8*)arg0+0xCC,fn_800B377C,(u8*)arg0+0xD0))){
-M2C_FIELD(arg0,s32*,0x1E8)=0;
+M2C_FIELD(arg0,s32*,0x1E8)=fail;
 goto error;
 }
 M2C_FIELD(arg0,s32*,0x3C)++;
