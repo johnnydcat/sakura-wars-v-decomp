@@ -816,10 +816,6 @@ static inline f32 RandAroundP_8003D2D0(const f32 *base, f32 half, f32 range) {
     f32 r = *base - half * lbl_8057124C + fn_8039E128(range);
     return r;
 }
-extern const f32 lbl_805711DC;
-static inline f32 RandAroundP_800398CC(const f32 *base, f32 half, f32 range) {
-    return *base - half * lbl_805711DC + fn_8039E128(range);
-}
 static inline f32 AddHalfP_8003D2D0(const f32 *base, f32 half) {
     f32 r = *base + half * lbl_8057124C;
     return r;
