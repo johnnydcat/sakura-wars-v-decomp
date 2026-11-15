@@ -1375,8 +1375,8 @@ void fn_8031C150(void *arg0) {
     s32 fn_8021C530();
     void fn_803311E0();
     M2C_UNK fn_80345F00();
-    HBMPointerPosition pos;
-    HBMPointerPosition pos2;
+    f32 pos2[2];
+    f32 pos[2];
     Mtx1C150 matrix;
     char text[0x40];
     f32 scale;
@@ -1390,7 +1390,6 @@ void fn_8031C150(void *arg0) {
     struct {const s32 *p;} e;
     struct {void **p;} names;
     struct {s32 *p;} ids;
-    const f32 *pool = lbl_803D80A8;
     u8 *data = lbl_80422F60;
 
     M2C_FIELD(arg0, u8 *, 0x94) = 0;
@@ -1445,8 +1444,8 @@ void fn_8031C150(void *arg0) {
         if (fn_8021C530((u8 *) node.p + 0xB0, (s32) (data + 0xB38)) == 0) {
             scale = 1.20000005f;
             M2C_FIELD(node.p, f32 *, 0x40) = scale;
-            pos.x = scale;
-            pos.y = scale;
+            pos[0] = scale;
+            pos[1] = scale;
             M2C_FIELD(node.p, f32 *, 0x44) = scale;
             break;
         }
@@ -1600,10 +1599,10 @@ void fn_8031C150(void *arg0) {
 #pragma cplusplus reset
     scale = 1.0f;
     factor = scale / M2C_FIELD(M2C_FIELD(arg0, void **, 4), f32 *, 0x34);
-    pos2.y = scale;
+    pos2[1] = scale;
     M2C_FIELD(arg0, f32 *, 0x2A0) = scale;
     ((HBMFlags *) ((u8 *) arg0 + 0x2A8))->enabled = M2C_FIELD(arg0, u8 *, 0x8F);
-    pos2.x = factor;
+    pos2[0] = factor;
     M2C_FIELD(arg0, f32 *, 0x29C) = factor;
     fn_80345F00((M2C_UNK *) &matrix);
     M2C_FIELD(arg0, Mtx1C150 *, 0x25C) = matrix;
@@ -3899,7 +3898,7 @@ static inline u8 __OSf32tou8(register f32 arg) {
     r = *(u8 *)ptr;
     return r;
 }
-static inline void HbmSetColorElement_80324700(HBMAnimatedPane *pane, u8 color, s32 elem) {
+static inline void HbmSetColorElement_80324700(HBMAnimatedPane *pane, u8 elem, u8 color) {
     pane->SetColorElement(elem, color);
 }
 extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
