@@ -1206,8 +1206,11 @@ RVL_SDK/gx/GXPerf.c:
 	.text       start:0x80317380 end:0x80317BB0 align:16
 
 HBM/text_80317BB0.c:
-	.text       start:0x80317BB0 end:0x80325100
+	.text       start:0x80317BB0 end:0x8031C150
 	.rodata     start:0x803D8048 end:0x803D8428
+
+HBM/text_8031C150.c:
+	.text       start:0x8031C150 end:0x80325100
 
 auto/text_80325100.c:
 	.text       start:0x80325100 end:0x80325114
