@@ -6287,6 +6287,11 @@ void fn_8024F6C8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *ar
 #pragma opt_strength_reduction on
 #pragma cplusplus off
 s32 fn_8024F868(void *arg0);
+static inline s32 FrameBytes_8024F868(s32 w, s32 h) {
+    w = (w + 15) / 16 * 16;
+    h = (h + 15) / 16 * 16;
+    return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
+}
 #pragma cplusplus reset
 s32 fn_8024F868(void *arg0) {
  M2C_UNK fn_8024E658(s32,...);
