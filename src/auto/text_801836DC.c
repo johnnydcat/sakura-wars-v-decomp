@@ -33495,7 +33495,6 @@ if(M2C_FIELD(config,s32*,0x50)>=0 && !fn_8019AD50(M2C_FIELD(config,s32*,0x50)))r
  return 1;
  }
 
- #pragma dont_inline on
  #pragma push
  #pragma cplusplus on
  extern "C" void fn_801C6F0C(void *arg0) {
