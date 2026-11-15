@@ -3818,7 +3818,6 @@ extern "C" s32 fn_8000FD50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_8001003C((s32)arg0);
     return 0;
 }
-#pragma pop
 #pragma cplusplus reset
 
 #pragma cplusplus on
