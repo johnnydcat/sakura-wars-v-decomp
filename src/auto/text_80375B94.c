@@ -9813,7 +9813,7 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 #pragma pop
 
 #pragma use_lmw_stmw on
-#pragma peephole on
+#pragma peephole off
 #pragma opt_prologue off
 #pragma scheduling 603
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
