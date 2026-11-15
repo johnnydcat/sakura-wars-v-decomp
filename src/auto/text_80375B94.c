@@ -170,7 +170,7 @@ static inline void ResetSnapshotPadSample(void *dst,const void *src){
 }
 
 static inline void ResetSnapshotPadSampleZ(void *dst,const void *src,u32 zero){
- u32 flags=zero|4;
+ u32 flags=(u8)zero|4;
  s32 v0=M2C_FIELD(src,s32*,0);
  s32 v1=M2C_FIELD(src,s32*,4);
  s32 v2=M2C_FIELD(src,s32*,8);
