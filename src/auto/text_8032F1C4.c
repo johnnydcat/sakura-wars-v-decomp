@@ -2,7 +2,6 @@
 #include "common.h"
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 typedef struct TexKeyRef { TexKeyFields *p; } TexKeyRef;
-typedef struct KeyBlob8032F1C4 { u8 flag; u32 color; TexKeyFields key; } KeyBlob8032F1C4;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
