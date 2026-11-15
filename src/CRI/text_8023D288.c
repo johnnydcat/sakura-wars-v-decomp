@@ -10417,9 +10417,6 @@ void fn_80249158(void) {
     p[0x9D4 / 4] = 1;
 }
 
-#pragma push
-#pragma global_optimizer off
-#pragma opt_propagation off
 #pragma cplusplus off
 void fn_80249188(void);
 #pragma cplusplus reset
@@ -10427,32 +10424,32 @@ void fn_80249188(void);
 void fn_80249188(void);
 #pragma cplusplus reset
 void fn_80249188(void) {
-    M2C_UNK VIWaitForRetrace(void);
+    M2C_UNK fn_802BB4A0(void);
     M2C_UNK fn_80245990(s32, s32);
-    M2C_UNK OSResumeThread(volatile void *);
+    M2C_UNK fn_803540A0(volatile void *);
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
-    Cb80249188 *entry;
     void (*func)(s32);
+    volatile u8 *entry;
+    s32 *counter = lbl_80450E24;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
-    entry = (Cb80249188 *) &p[0x68 / 4];
+    entry = (volatile u8 *) &p[0x68 / 4];
     while (p[0x9D8 / 4] == 1) {
-        VIWaitForRetrace();
+        fn_802BB4A0();
         tmp = p[0x4C / 4]++;
-        fn_80245990(lbl_80450E24[0]++, tmp);
+        fn_80245990(counter[0]++, tmp);
         if (p[0x390 / 4] == 0) {
-            OSResumeThread(&p[0x398 / 4]);
-            func = entry->fn;
-            if (func) {
-                func(entry->arg);
+            fn_803540A0(&p[0x398 / 4]);
+            func = (void (*)(s32)) M2C_FIELD(entry, volatile s32 *, 0);
+            if (func != NULL) {
+                func(M2C_FIELD(entry, volatile s32 *, 4));
             }
         }
     }
     p[0x9DC / 4] = 1;
 }
-#pragma pop
 #pragma opt_propagation reset
 #pragma cplusplus off
 void fn_80249230(void);
