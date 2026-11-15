@@ -582,9 +582,10 @@ static inline s32 ReadSlotBusy(u8 *slots) {
   if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
   if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
   if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
-  if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
- }
- return 0;
+     if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
+   slot+=0x1f4;
+  }
+  return 0;
 }
 extern void (*lbl_80415790[10])(void *,void *,void *);
 static inline s32 CriKeyIsZero92680(u8 *key,s32 size) {
