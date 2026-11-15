@@ -625,6 +625,8 @@ s32 fn_803B034C(void *arg0) {
 #pragma fp_contract off
 #pragma dont_inline on
 #pragma push
+#pragma global_optimizer off
+#pragma opt_strength_reduction off
 void fn_803B0354(void *arg0) {
     extern void *lbl_805709A0;
     extern const f32 lbl_80575C60;
