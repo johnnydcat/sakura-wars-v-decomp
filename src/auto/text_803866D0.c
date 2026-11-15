@@ -16296,17 +16296,13 @@ void fn_803A5854(void *arg0) {
     }
 }
 
-#pragma push
 #pragma peephole off
-#pragma scheduling 7400
 f32 fn_803A58AC(s32 arg0, s32 arg1) {
-    extern const f32 lbl_80575C30;
-    extern const f32 lbl_80575C34;
-    s32 flag;
+    extern f32 lbl_80575C30;
+    extern f32 lbl_80575C34;
     f32 var_f1;
 
-    flag = lbl_80570C2C;
-    if (flag != 0) {
+    if (lbl_80570C2C != 0) {
         var_f1 = (f32) arg0 / lbl_80575C30;
     }
     var_f1 = (f32) arg0 / lbl_80575C30;
