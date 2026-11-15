@@ -1,8 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
 typedef u16 *E594Arg;
-typedef union WGPipe8039 { u8 u8; u16 u16; u32 u32; s8 s8; s16 s16; s32 s32; f32 f32; } WGPipe8039;
-extern volatile WGPipe8039 GXWGFifo_8039A08C : 0xCC008000;
 
 typedef const void *Arg8038CDD8;
 extern s32 lbl_8056E020[];
