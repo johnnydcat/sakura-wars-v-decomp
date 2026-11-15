@@ -21530,12 +21530,6 @@ static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
 
     return -1;
 }
-static inline s32 StageListIndexOfK_801AD3F0(u32 *list, u32 n, s32 ctx) {
-    s32 i;
-    for (i = 0; i < n; list++, i++) if (M2C_FIELD((void *)ctx, u32 *, 8) == *list) return i;
-
-    return -1;
-}
 #pragma opt_common_subs off
 extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
     typedef struct { f32 x, y, z, w; } V4b;
