@@ -702,10 +702,14 @@ s32 stereo;
  reg=(reg&~8)|(stereo<<3);
  reg=reg&~0x300;
  if((u32)(M2C_FIELD(lbl_804A66D8,u32*,0x28)-1)<=2) reg|=M2C_FIELD(lbl_804A66D8,u32*,0x28)<<8;
+ dirty=lbl_80570278;
+ lbl_8057027C=lbl_8057027C;
+ lbl_80570278=dirty|0x40000000;
+ dirty=lbl_80570278;
  M2C_FIELD(lbl_804A6660,u16*,2)=reg;
+ lbl_8057027C|=0x200;
  M2C_FIELD(lbl_804A6660,u16*,0x6C)=dcr;
- lbl_80570278|=1ull<<(63-0x01);
- lbl_80570278|=1ull<<(63-0x36);
+ lbl_80570278=dirty;
 
  return stereo;
 }
