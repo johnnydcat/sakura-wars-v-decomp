@@ -5401,10 +5401,12 @@ extern "C" void fn_800AC0A4(void *arg0) {
         delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
-    if ((M2C_FIELD(arg0, u32 *, 4) & 0x8000) && M2C_FIELD(arg0, void **, 0x3C) != NULL) {
-        fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-        M2C_FIELD(arg0, void **, 0x3C) = NULL;
-        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+        }
     }
 }
 #pragma pop
@@ -12838,6 +12840,10 @@ typedef struct BBD30StateView {
  u8 pad24[0x48]; s32 totalHeight; s32 totalWidth;
  u8 pad74[0x10]; s32 row; s32 column;
 } BBD30StateView;
+static inline void ShrinkBBD30(BBD30StateView *state, const u16 *size) {
+    state->totalWidth -= size[0];
+    state->totalHeight -= size[1];
+}
 #pragma push
 #pragma opt_common_subs off
 void fn_800BBD30(s32 arg0) {
