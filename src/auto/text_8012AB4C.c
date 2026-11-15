@@ -18464,6 +18464,10 @@ inline void TileVecSetFlat(TileVec &d, const TileVec &s, f32 y) {
     d.w = s.w;
     d.y = y;
 }
+inline f32 TileVecLenV(TileVec a) {
+    f32 fn_803A1194(void *);
+    return fn_803A1194((void *)&a);
+}
 static inline u8 *GetMapCell80144624(void *map, s16 x, s16 y) {
     s32 fn_80142D30(void *, s16, s32);
     s32 n = fn_80142D30(map, x, y);
