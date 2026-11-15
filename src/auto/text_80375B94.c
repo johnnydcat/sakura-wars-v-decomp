@@ -3708,7 +3708,6 @@ block_73:
     return 0;
 }
 
-#pragma scheduling reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 
