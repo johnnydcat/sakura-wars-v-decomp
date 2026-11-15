@@ -1,5 +1,15 @@
 /* Functions from 0x802B1800 to 0x802B2308, split off text_802B02DC.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+/* nw4r::math::FSelect, as in the ogws decomp's math_arithmetic.h (CC0): fsel as inline asm, no rounding after it */
+static inline f32 FSelect(register f32 value, register f32 ge_zero, register f32 lt_zero) {
+    register f32 ret;
+
+    asm {
+        fsel ret, value, ge_zero, lt_zero
+    }
+
+    return ret;
+}
 typedef void Ret802B1200;
 #pragma cplusplus on
 struct WsdSource {
@@ -353,10 +363,10 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         temp_f5 = M2C_FIELD(arg1, f32 *, 8);
         temp_f2=temp_f0-temp_f6;
         temp_f3=temp_f5-temp_f7;
-        minY = __fsel(temp_f2, temp_f6, temp_f0);
-        minX = __fsel(temp_f3, temp_f7, temp_f5);
-        maxX = __fsel(temp_f3, temp_f5, temp_f7);
-        maxY = __fsel(temp_f2, temp_f0, temp_f6);
+        minY = FSelect(temp_f2, temp_f6, temp_f0);
+        minX = FSelect(temp_f3, temp_f7, temp_f5);
+        maxX = FSelect(temp_f3, temp_f5, temp_f7);
+        maxY = FSelect(temp_f2, temp_f0, temp_f6);
         M2C_FIELD(arg1,f32*,4)=minY;
         M2C_FIELD(arg1,f32*,0)=minX;
         M2C_FIELD(arg1,f32*,8)=maxX;
@@ -388,10 +398,10 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         temp_f6 = M2C_FIELD(arg1, f32 *, 0);
         __repair_temp_f0_1 = temp_f2 + __repair_temp_f0_1;
         temp_f4 = M2C_FIELD(arg1, f32 *, 8);
-        minX = __fsel(temp_f4 - temp_f6, temp_f6, temp_f4);
-        maxX = __fsel(temp_f4 - temp_f6, temp_f4, temp_f6);
-        minY = __fsel(__repair_temp_f0_1 - temp_f2, temp_f2, __repair_temp_f0_1);
-        maxY = __fsel(__repair_temp_f0_1 - temp_f2, __repair_temp_f0_1, temp_f2);
+        minX = FSelect(temp_f4 - temp_f6, temp_f6, temp_f4);
+        maxX = FSelect(temp_f4 - temp_f6, temp_f4, temp_f6);
+        minY = FSelect(__repair_temp_f0_1 - temp_f2, temp_f2, __repair_temp_f0_1);
+        maxY = FSelect(__repair_temp_f0_1 - temp_f2, __repair_temp_f0_1, temp_f2);
         M2C_FIELD(arg1,f32*,0)=minX;
         M2C_FIELD(arg1,f32*,8)=maxX;
         M2C_FIELD(arg1,f32*,4)=minY;
@@ -549,10 +559,10 @@ s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         temp_f5 = M2C_FIELD(arg1, f32 *, 8);
         temp_f2 = temp_f0 - temp_f6;
         temp_f3 = temp_f5 - temp_f7;
-        M2C_FIELD(arg1, f32 *, 0) = __fsel(temp_f3, temp_f7, temp_f5);
-        M2C_FIELD(arg1, f32 *, 8) = __fsel(temp_f3, temp_f5, temp_f7);
-        M2C_FIELD(arg1, f32 *, 4) = __fsel(temp_f2, temp_f6, temp_f0);
-        M2C_FIELD(arg1, f32 *, 0xC) = __fsel(temp_f2, temp_f0, temp_f6);
+        M2C_FIELD(arg1, f32 *, 0) = FSelect(temp_f3, temp_f7, temp_f5);
+        M2C_FIELD(arg1, f32 *, 8) = FSelect(temp_f3, temp_f5, temp_f7);
+        M2C_FIELD(arg1, f32 *, 4) = FSelect(temp_f2, temp_f6, temp_f0);
+        M2C_FIELD(arg1, f32 *, 0xC) = FSelect(temp_f2, temp_f0, temp_f6);
         return 3;
     case 9:
         temp_r29 = M2C_FIELD(arg3, void **, 0);
@@ -584,10 +594,10 @@ s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         temp_f6 = M2C_FIELD(arg1, f32 *, 0);
         res = temp_f2 + res;
         temp_f4 = M2C_FIELD(arg1, f32 *, 8);
-        M2C_FIELD(arg1, f32 *, 0) = __fsel(temp_f4 - temp_f6, temp_f6, temp_f4);
-        M2C_FIELD(arg1, f32 *, 8) = __fsel(temp_f4 - temp_f6, temp_f4, temp_f6);
-        M2C_FIELD(arg1, f32 *, 4) = __fsel(res - temp_f2, temp_f2, res);
-        M2C_FIELD(arg1, f32 *, 0xC) = __fsel(res - temp_f2, res, temp_f2);
+        M2C_FIELD(arg1, f32 *, 0) = FSelect(temp_f4 - temp_f6, temp_f6, temp_f4);
+        M2C_FIELD(arg1, f32 *, 8) = FSelect(temp_f4 - temp_f6, temp_f4, temp_f6);
+        M2C_FIELD(arg1, f32 *, 4) = FSelect(res - temp_f2, temp_f2, res);
+        M2C_FIELD(arg1, f32 *, 0xC) = FSelect(res - temp_f2, res, temp_f2);
         return 1;
     default:
         return 0;
