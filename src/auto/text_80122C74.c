@@ -5385,7 +5385,6 @@ void fn_801255A0(void *arg0) {
 #pragma global_optimizer off
 #pragma dont_inline off
 #pragma cplusplus on
-#pragma opt_propagation off
 extern "C" void fn_801255DC(void *arg0) {
  s32 fn_801253E4(void*); s32 fn_801887C4(void*);
  M2C_UNK fn_80197B48(); M2C_UNK fn_801B41DC(s32,s32); M2C_UNK fn_801B4214(s32,s32);
@@ -5415,8 +5414,12 @@ extern "C" void fn_801255DC(void *arg0) {
  if(fn_801887C4(actor)==0 || M2C_FIELD(arg0,s32 *,0x70)) {
  fn_801B41DC((s32)M2C_FIELD(arg0,void **,0x4C),10);
  fn_801B4214((s32)M2C_FIELD(arg0,void **,0x4C),0x283C);
- ActorVt_v45(M2C_FIELD(arg0,void **,0x4C),3);
- ActorApply255DC(arg0,M2C_FIELD(arg0,void **,0x4C));
+ ActorVt_v45(M2C_FIELD(arg0, void **, 0x4C),3);
+ actor=M2C_FIELD(arg0,void **,0x4C);
+ M2C_FIELD(arg0,s32 *,0x6C)=1;
+ M2C_FIELD(actor,s32 *,0xF0)=M2C_FIELD(arg0,s32 *,0x68);
+ M2C_FIELD(actor,u32 *,0xA4)|=0x2000000;
+ M2C_FIELD(actor,u32 *,0xB0)|=0x40;
  } else {
  actor=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(arg0,s32 *,0x68)=M2C_FIELD(actor,s32 *,0xF0);
