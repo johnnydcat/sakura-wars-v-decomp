@@ -6177,15 +6177,15 @@ void fn_80249CF4(void) {
     extern f32 lbl_8046CD00[];
     extern f32 lbl_8046D100[];
     extern f32 lbl_8046D500[];
-    f32 *a;
+    f32 *a = lbl_8046C500;
     struct { f32 value; } y;
     f32 v;
     s32 i;
 
-    a = lbl_8046C500;
     for (i = 0; i < 0x100; i++) {
         v = 1.16438353f * (f32)(i - 0x10);
         y.value = 0.5f + v;
+        a[i] = y.value;
         v = -0.391607136f * (f32)(i - 0x80);
         lbl_8046C900[i] = v;
         v = 2.01723218f * (f32)(i - 0x80);
@@ -6194,7 +6194,6 @@ void fn_80249CF4(void) {
         lbl_8046D100[i] = v;
         v = -0.812812448f * (f32)(i - 0x80);
         lbl_8046D500[i] = v;
-        a[i] = y.value;
     }
 }
 #pragma pop
@@ -7080,7 +7079,6 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut);
 #pragma cplusplus reset
 void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     struct P8024 { u8 *p; };
-    struct P8024 r1, r2, r3, r4;
     u8 *src;
     s32 extra;
     s32 j;
@@ -7098,6 +7096,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     dest = (u32 *) arg1[0];
     for (j = 0; j < outer; j++) {
         for (i = 0; i < inner; i++) {
+            struct P8024 r1, r2, r3, r4;
             u32 a, b, c, d;
             a=lut[*src++]; b=lut[*src++]; c=lut[*src++]; d=lut[*src++];
             dest[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
@@ -7115,10 +7114,10 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
             a=lut[r3.p[-4]]; b=lut[r3.p[-3]]; c=lut[r3.p[-2]]; d=lut[r3.p[-1]];
             dest[6] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
             dest[7] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
-            dest += 16;
             r4.p -= 4;
             src = r4.p - stride * 4;
             src += 4;
+            dest += 16;
         }
         src += stride * 4 - stride;
         dest += extra * 16;
@@ -7138,6 +7137,7 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma cplusplus off
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma cplusplus reset
+#pragma scheduling 7450
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
  void fn_8024B348(Arg8024B4D8, Arg8024B4D8);
