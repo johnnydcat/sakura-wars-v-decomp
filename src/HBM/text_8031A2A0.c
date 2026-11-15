@@ -1665,7 +1665,21 @@ M2C_FIELD(list,void**,4)=obj;
 }
 }
 
-#pragma opt_common_subs off
+typedef struct HBMSoundWork_8031B150 {
+    HBMVoice voices[7];
+    void *list0[2];
+    void *list1[2];
+    u32 unk14344;
+    s32 alarm;
+    u8 arc[0x1C];
+    u8 thread[0x318];
+    u8 queue[0x20];
+    void *msgs[4];
+    u8 *stack;
+    s32 res0;
+    s32 res1;
+    u8 pad[0x44];
+} HBMSoundWork_8031B150;
 #pragma cplusplus off
 void fn_8031B150(s32 arg0,s32 buffer,s32 size);
 #pragma cplusplus reset
@@ -1682,18 +1696,12 @@ extern const f32 lbl_803D8070[]; extern char lbl_803D8084[]; extern void *lbl_80
 u8 info1[12],info2[12]; s32 irq;
 u8 *arg1=(u8*)buffer; u32 arg2=size;
 HBMVoice *v;
+s32 i;
 u32 stackSize;
 if(arg2<0x18700) return;
 if(!fn_802D3580()) { fn_802D3590(0); fn_8035A4C0(); }
 fn_80337C70();fn_803395D0();fn_8033B0D0();
-v=(HBMVoice*)arg1;
-v[0].active=0; v[0].next=0; v[0].prev=0;
-v[1].active=0; v[1].next=0; v[1].prev=0;
-v[2].active=0; v[2].next=0; v[2].prev=0;
-v[3].active=0; v[3].next=0; v[3].prev=0;
-v[4].active=0; v[4].next=0; v[4].prev=0;
-v[5].active=0; v[5].next=0; v[5].prev=0;
-v[6].active=0; v[6].next=0; v[6].prev=0;
+for(v=(HBMVoice*)arg1,i=0;i<7;i++,v++) { v->active=0; v->next=0; v->prev=0; }
 M2C_FIELD(arg1,u32*,0x146B4)=0;M2C_FIELD(arg1,u32*,0x146B8)=0;
 M2C_FIELD(arg1,void**,0x146B0)=arg1+0x14700;
 M2C_FIELD(arg1,u32*,0x14334)=0;M2C_FIELD(arg1,u32*,0x14338)=0;M2C_FIELD(arg1,u32*,0x1433C)=0;M2C_FIELD(arg1,u32*,0x14340)=0;M2C_FIELD(arg1,u32*,0x14348)=0;
