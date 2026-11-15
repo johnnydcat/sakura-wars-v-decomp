@@ -284,7 +284,7 @@ fn_80362428(v,4,1);
 
 #pragma dont_inline off
 #pragma push
-#pragma opt_store_scheduling off
+#pragma opt_store_scheduling on
 void fn_801D2CA8(void *arg0,s32 arg1,f32 width,f32 height,f32 spread) {
 void fn_80362428(Vert*,s32,s32);
 s32 fn_802158B4(f32);void fn_80362420(Vert*,s32,s32,s32);
