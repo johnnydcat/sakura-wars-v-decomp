@@ -1955,7 +1955,7 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
 #pragma opt_strength_reduction on
 #pragma push
 #pragma opt_propagation off
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma opt_dead_code on
 s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
 M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
@@ -3032,16 +3032,15 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK OSGetAlarmUserData(s32);
     void OSCancelAlarm(void *);
-    s32 temp_r31;
-    u8 *temp_r30;
+    s32 temp_r31 = OSDisableInterrupts();
+    s32 temp_r30;
 
-    temp_r31 = OSDisableInterrupts();
-    temp_r30 = (u8 *)OSGetAlarmUserData(arg0);
-    if (temp_r30[7] != 0) {
-        OSCancelAlarm(temp_r30 + 0x40);
-        temp_r30[6] = 0;
+    temp_r30 = OSGetAlarmUserData(arg0);
+    if (((u8 *)temp_r30)[7] != 0) {
+        OSCancelAlarm((u8 *)temp_r30 + 0x40);
+        ((u8 *)temp_r30)[6] = 0;
     }
-    temp_r30[7] = 0;
+    ((u8 *)temp_r30)[7] = 0;
     OSRestoreInterrupts(temp_r31);
 }
 
