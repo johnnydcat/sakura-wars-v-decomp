@@ -38105,13 +38105,8 @@ void fn_8005E058(void *arg0) {
  f32 fn_8039DF18(f32);
  extern const f32 lbl_80571654,lbl_80571658,lbl_8057165C;
  f32 rx,ry,rz;
- f32 w,x,y,z;
  M2C_FIELD(arg0,f32 *,0x40)=lbl_80571658/SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[0]);
- z=SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[5]);
- y=SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[3]);
- x=SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[1]);
- w=lbl_80571654;
- SetVec4_80046DF0(&M2C_FIELD(arg0,f32 *,0x54),x,y,z,w);
+ SetVec4WX_8005E058(&M2C_FIELD(arg0,f32 *,0x54),One_8005E058(),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[1]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[3]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[5]));
  CenterBounds_8005E058(arg0,SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[2]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[4]),SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[6]));
  rz=fn_8039DF18(M2C_FIELD(arg0,f32 *,0x5C));
  ry=fn_8039DF18(M2C_FIELD(arg0,f32 *,0x58));
