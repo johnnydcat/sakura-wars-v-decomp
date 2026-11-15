@@ -7370,9 +7370,10 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
-    M2C_FIELD(p, s32 *, 0x34F0) = M2C_FIELD(p, s32 *, 0x3C);
+    {
+        M2C_FIELD(p, s32 *, 0x38) = 1;
+        M2C_FIELD(p, s32 *, 0x34F0) = M2C_FIELD(p, s32 *, 0x3C) = 0;
+    }
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -8242,6 +8243,7 @@ void fn_802534A4(void *arg0) {
 }
 
 #pragma push
+#pragma optimization_level 3
 #pragma cplusplus off
 void fn_80253520(void *arg0, s32 *arg1, s32 *arg2);
 #pragma cplusplus reset
