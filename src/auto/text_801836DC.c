@@ -8237,6 +8237,21 @@ static inline f32 UnitHpRatio_80192DD4(void *p) {
     }
     return r;
 }
+static inline s32 UnitSlotValue_80192DD4(void *unit) {
+    u32 i;
+    void *tbl;
+    u8 *ent;
+    if (M2C_FIELD(unit, void **, 0x21C) == 0) {
+        return 0;
+    }
+    i = fn_801B2D10(unit, 4);
+    tbl = M2C_FIELD(unit, void **, 0x21C);
+    ent = i >= M2C_FIELD(M2C_FIELD(tbl, void **, 0x18), u32 *, 8) ? 0 : M2C_FIELD(tbl, u8 **, 0x1C) + i * 0xC;
+    if (ent == 0) {
+        return 0;
+    }
+    return M2C_FIELD(ent, u8 *, 9) == 0 ? 0 : M2C_FIELD(ent, s32 *, 4);
+}
 static inline BOOL UnitIsKind12_80192DD4(void *obj) {
     void *unit;
     BOOL flag;
