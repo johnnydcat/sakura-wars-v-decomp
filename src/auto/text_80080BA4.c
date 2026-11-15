@@ -29,10 +29,13 @@ typedef struct InitMember80080BA4 { s32 a, b, c; } InitMember80080BA4;
 static inline void CopyInitMember80080BA4(InitMember80080BA4 *dst, const InitMember80080BA4 *src) { *dst=*src; }
 
 #pragma use_lmw_stmw on
-#pragma cplusplus off
 #pragma use_lmw_stmw on
+#pragma optimization_level 4
+#pragma use_lmw_stmw on
+#pragma optimization_level 4
 void fn_80080BA4(void) {
     extern const PtmfConst lbl_803C9750;
+    PtmfConst src;
 
     *(PtmfConst *)((u8 *)lbl_803E8D78 + 0x8) = lbl_803E8D78_ptmf130;
     *(PtmfConst *)((u8 *)lbl_803E8D78 + 0x1C) = lbl_803E8D78_ptmf13C;
@@ -44,9 +47,10 @@ void fn_80080BA4(void) {
     *(PtmfConst *)((u8 *)lbl_803E8D78 + 0x94) = lbl_803E8D78_ptmf184;
     *(PtmfConst *)((u8 *)lbl_803E8D78 + 0xA8) = lbl_803E8D78_ptmf190;
     *(PtmfConst *)((u8 *)lbl_803E8D78 + 0xBC) = lbl_803E8D78_ptmf19C;
-    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0xD0) = lbl_803C9750;
+    src = lbl_803C9750;
+    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0xD0) = src;
 }
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
