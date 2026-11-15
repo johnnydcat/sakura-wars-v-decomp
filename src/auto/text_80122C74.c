@@ -4443,6 +4443,7 @@ M2C_FIELD(effect,u32*,0xE8)|=2;
 }
 }
 }
+#pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma fp_contract reset
 #pragma global_optimizer reset
