@@ -2223,19 +2223,19 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 #pragma optimization_level 3
 #pragma cplusplus off
 #pragma cplusplus reset
-#pragma dont_inline off
-static inline f32 ToF32_8036B320(f64 v) { f32 r = (f32)v; return r; }
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
 
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
     f32 temp_f5;
-    register f32 temp_f3;
+    f32 temp_f3;
+    f64 temp_d;
     unsigned long temp_r5;
     f32 temp_f4;
 
-    temp_f3 = (f32) farg1;
+    temp_d = farg1;
+    temp_f3 = (f32) temp_d;
     temp_r5 = M2C_FIELD(arg0, u32 *, 0x60);
     temp_f4 = M2C_FIELD(arg0, f32 *, 0x64);
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
