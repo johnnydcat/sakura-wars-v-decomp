@@ -21235,6 +21235,14 @@ void fn_801ACBC8(void *arg0) {
 }
 
 #pragma push
+#pragma dont_inline off
+static inline s32 CriStoreFlag4DC_801ACBDC(void *o, s32 v) {
+    M2C_FIELD(o, s32 *, 0x4DC) = v;
+    return v;
+}
+#pragma pop
+
+#pragma push
 #pragma opt_common_subs off
 void fn_801ACBDC(void *arg0) {
  s32 fn_801887C4(void);
