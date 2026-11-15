@@ -7,6 +7,13 @@ typedef struct CriMode56080 { s32 value; } CriMode56080;
 
 #pragma push
 #pragma dont_inline off
+static inline s32 CriClip16_80237604(s32 v) {
+    if ((u32)(v + 0x8000) > 0xFFFF) {
+        if (v < -0x8000) v = -0x8000;
+        else if (v > 0x7FFF) v = 0x7FFF;
+    }
+    return v;
+}
 static inline void CriResetBlockE92C(void *p) {
     s32 *words = (s32*)p;
     words[0]=0; words[1]=0; words[2]=0; words[3]=0;
@@ -4186,7 +4193,8 @@ void fn_802364F4(void *arg0) {
  base=M2C_FIELD(arg0,u16 **,0x5C);
  left=base+offset;
  if(M2C_FIELD(arg0,s8 *,0xE)==2){
- right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset);
+ s32 sel=M2C_FIELD(arg0,s32 *,0x64);
+ right=base+(sel+offset);
  for(i=0;i<n;i++){left[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
  }else{
  for(i=0;i<n;i++) left[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
@@ -4511,7 +4519,7 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     s16 x1, x2;
     s32 n;
     s32 b2;
-    s16 sample1, sample2, state;
+    s16 state;
     s32 nextState;
     s32 hi1, hi2, lo1, lo2;
     s32 b1;
@@ -4532,22 +4540,20 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     hist3 = histB[0];
     hist4 = histB[1];
     for (i = 0; i < n; i++) {
-        sample1 = *(s16 *) p;
-        if (sample1 & 0x8000) {
+        if (*(s16 *) p & 0x8000) {
             return i * 2;
         }
         state = statep[0];
         nextState = arg10 + state * arg9;
-        state ^= sample1;
+        state ^= *(s16 *) p;
         x1 = (state & 0x1FFF) + 1;
         statep[0] = nextState & 0x7FFF;
-        sample2 = *(s16 *) (p + 0x12);
-        if (sample2 & 0x8000) {
+        if (*(s16 *) (p + 0x12) & 0x8000) {
             return i * 2;
         }
         state = statep[0];
         nextState = arg10 + state * arg9;
-        state ^= sample2;
+        state ^= *(s16 *) (p + 0x12);
         x2 = (state & 0x1FFF) + 1;
         statep[0] = nextState & 0x7FFF;
         p += 2;
