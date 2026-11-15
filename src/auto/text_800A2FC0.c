@@ -4479,6 +4479,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  u32 i,v;
  u8 *record;
  s32 j;
+ u32 word;
  fn_800AA45C(arg0);
  if(M2C_FIELD(arg1,u32*,0)==0x47434F44){
  v=M2C_FIELD(arg1,u32*,4);
@@ -4493,7 +4494,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
  for(j=0;j<4;j++)((f32*)record)[j]=((f32*)source)[j];
- for(j=0;j<4;j++)((u32*)(record+16))[j]=((u32*)(source+16))[j];
+ for(j=0;j<4;j++){word=((u32*)(source+16))[j];((u32*)(record+16))[j]=word;}
  for(j=0;j<4;j++)((f32*)(record+32))[j]=((f32*)(source+32))[j];
  M2C_FIELD(record,u32*,0x60)=M2C_FIELD(source,u32*,0x30);
  M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
@@ -6149,9 +6150,11 @@ void fn_8036E734(void*,s32,s32); void fn_8037D40C(s32,void*,s32); f32 fn_8038158
 extern void *lbl_805709A0;
 ColorVertex v[4];
 s32 info[8];
+f32 h=height;
 f32 width=lbl_80571D50;
+f32 left;
 void *mgr=lbl_805709A0;
-f32 denom,used,ratio,x=ax,y=ay,left;
+f32 denom,used,ratio,x=ax,y=ay;
 u32 color,i;
 if(arg0) {
 fn_8000FC28(); fn_8000FCF8(); fn_8037D40C(arg0,info,0);
@@ -6166,22 +6169,23 @@ denom=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5])/denom;
 denom=fn_80381588(info[0]); used=fn_80381588(info[2])/denom;
 v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D54;
 v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D54;
-v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*ratio; v[2].z=lbl_80571D54;
-v[3].x=x+width*lbl_80571D5C; v[3].y=y-height*ratio; v[3].z=lbl_80571D54;
+v[2].x=x-width*lbl_80571D5C; v[2].y=y-h*ratio; v[2].z=lbl_80571D54;
+v[3].x=x+width*lbl_80571D5C; v[3].y=y-h*ratio; v[3].z=lbl_80571D54;
 v[0].color=0xff00ff00;v[1].color=0xff00ff00;v[2].color=0xff00ff00;v[3].color=0xff00ff00;
 fn_8036E734(v,4,4);
 v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D60;
 v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D60;
-v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*used; v[2].z=lbl_80571D60;
-v[3].x=x+width*lbl_80571D5C; v[3].y=y-height*used; v[3].z=lbl_80571D60;
+v[2].x=x-width*lbl_80571D5C; v[2].y=y-h*used; v[2].z=lbl_80571D60;
+v[3].x=x+width*lbl_80571D5C; v[3].y=y-h*used; v[3].z=lbl_80571D60;
 color=0xffff0000; if(ratio>lbl_80571D64) color=0xff0000ff;
 v[0].color=color;v[1].color=color;v[2].color=color;v[3].color=color; fn_8036E734(v,4,4);
-left=x-width; x=x+width; ratio=y-lbl_80571D58; width=height*lbl_80571D68; used=lbl_80571D6C;
+left=x-width;
+h*=lbl_80571D68;
 for(i=0;i<5;i++) {
-v[0].x=left;v[0].y=y-width*(f32)i;v[0].z=used;
-v[1].x=left;v[1].y=ratio-width*(f32)i;v[1].z=used;
-v[2].x=x;v[2].y=y-width*(f32)i;v[2].z=used;
-v[3].x=x;v[3].y=ratio-width*(f32)i;v[3].z=used;
+v[0].x=left;v[0].y=y-h*(f32)i;v[0].z=lbl_80571D6C;
+v[1].x=left;v[1].y=(y-lbl_80571D58)-h*(f32)i;v[1].z=lbl_80571D6C;
+v[2].x=x+width;v[2].y=y-h*(f32)i;v[2].z=lbl_80571D6C;
+v[3].x=x+width;v[3].y=(y-lbl_80571D58)-h*(f32)i;v[3].z=lbl_80571D6C;
 v[0].color=-1;v[1].color=-1;v[2].color=-1;v[3].color=-1;fn_8036E734(v,4,4);
 }
 fn_8036E3A4();fn_80363074(mgr);fn_80362968(mgr);fn_8000FC40();
