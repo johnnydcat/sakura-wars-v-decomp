@@ -11323,23 +11323,21 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
-#pragma scheduling 604
+#pragma scheduling 750
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *fn_8019F090(void *);
     extern M2C_UNK lbl_80405DD8[6];
     extern struct UpdateObj *lbl_8056FF60;
     void *var_r3;
     void *temp_r0;
-    s32 zero;
 
     fn_8019F090((void *) arg0);
-    zero = 0;
     M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = zero;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
     if (arg1 == 0) {
         M2C_FIELD(arg0, void **, 0xC) = NULL;
-        M2C_FIELD(arg0, s32 *, 0x10) = zero;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
         var_r3 = M2C_FIELD(arg1, void **, 8);
@@ -11353,7 +11351,7 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
             M2C_FIELD(arg0, void **, 0xC) = var_r3;
             M2C_FIELD(var_r3, s32 *, 0x10) = arg0;
         }
-        M2C_FIELD(arg0, s32 *, 0x10) = zero;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
     }
     return arg0;
 }
@@ -13290,18 +13288,18 @@ s32 fn_8019DFF8(void) {
     M2C_UNK fn_8000ED4C(char *, ...);
     M2C_UNK fn_8008F54C();
     extern const char lbl_803C2668[];
-    extern struct { u32 a; u32 b; u32 c[5]; u32 h; } lbl_804060D0;
+    extern u32 lbl_804060D0[];
     extern s32 *lbl_8056FF90;
     u32 sum;
-    s32 i;
+    u32 i;
 
-    lbl_804060D0.a = lbl_8056FF90[0];
-    lbl_804060D0.b = lbl_8056FF90[1];
+    lbl_804060D0[0] = lbl_8056FF90[0];
+    lbl_804060D0[1] = lbl_8056FF90[1];
     sum = 0;
     for (i = 0; i < 5; i++) {
-        sum += lbl_804060D0.c[i];
+        sum += lbl_804060D0[2 + i];
     }
-    if (sum > lbl_804060D0.b) {
+    if (sum > lbl_804060D0[1]) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
         return 0;
     }
