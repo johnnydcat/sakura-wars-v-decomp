@@ -3450,6 +3450,11 @@ void fn_8022CDB0(void) {
 }
 #pragma opt_propagation reset
 
+#pragma push
+#pragma opt_propagation off
+#pragma scheduling 7450
+#pragma opt_strength_reduction off
+#pragma global_optimizer off
 void fn_8022CEE0(void) {
 void fn_80230878(void);void fn_80249860(void);void fn_8022E7CC(void);void fn_8023FD20(void);void fn_802371DC(void);
 void fn_802451B4(M2C_UNK,s32);void fn_80245DA8(void);void fn_8022D2CC(void);void fn_80237FB0(void);
@@ -3468,6 +3473,7 @@ p=(u8*)state->records;
 for(i=0;i<16;i++,p+=0xC4){if((s8)*p!=0){fn_80244ED8((s32)(lbl_803CAFF8+0x7E));fn_802305E0((s32)p);}}
 }
 }
+#pragma pop
 void fn_8022CFE0(void *arg0, void *arg1) {
     void fn_802308DC(void *, s32);
     M2C_UNK fn_80230BA8(s32);
