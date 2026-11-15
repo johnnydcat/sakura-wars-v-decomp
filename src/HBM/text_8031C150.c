@@ -2923,8 +2923,7 @@ break;
 void fn_80320D60(s32 a0, s32 a1, void *a2);
 s32 fn_80323B50(void *, void *);
 #pragma cplusplus reset
-#pragma cplusplus on
-extern "C" void fn_80320D60(s32 a0, s32 a1, void *a2) {
+void fn_80320D60(s32 a0, s32 a1, void *a2) {
     s32 idx;
     const f32 *const pool = lbl_803D80A8;
     void *obj;
