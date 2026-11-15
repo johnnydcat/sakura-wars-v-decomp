@@ -1063,7 +1063,6 @@ Color4f lbl_80439B98 = {1.0f, 1.0f, 1.0f, 1.0f};
 Color4f lbl_80439BA8 = {1.0f, 1.0f, 1.0f, 1.0f};
 
 #pragma push
-#pragma optimization_level 3
 s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
 M2C_UNK fn_802158B4();
 M2C_UNK fn_80312C50(s32,s32,s32,s32,s32,s32); M2C_UNK fn_80312EA0(u8);
@@ -1079,12 +1078,11 @@ extern s32 lbl_8056FAD8,lbl_8056FAE4,lbl_8056FAF8,lbl_8056FAFC,lbl_80570AD0,lbl_
 extern f32 lbl_8056FADC,lbl_8056FAE0,lbl_8056FAE8,lbl_8056FB00,lbl_80570AD4;
 extern f32 lbl_8056FAF0[2]; extern u8 lbl_80570AD8;
 extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758BC,lbl_805758C0;
-#define DRAW ((void (*)(Color4f, s32, s32, f32, f32))fn_80386AB4)
-#define DRAW2 ((void (*)(Color4f, s32, s32, f32, f32))fn_80386C4C)
     f32 matrix[12];
     f32 savedView[6], view[6];
     u8 tex0[32], tex1[32], tex2[32], tex3[32];
     Color4f color, savedColor, oldColor;
+    Color4f cC0,cB0,cA0,c90,c80,c70,c60,c50,c40,c30,c20,c10;
     u32 cull;
     f32 zero;
     f32 temp_f0;
@@ -1101,8 +1099,6 @@ extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758B
     f32 temp_f2_3;
     f32 temp_f2_5;
     f32 temp_f31_2;
-    f32 temp_f3;
-    f32 temp_f4_2;
     f32 temp_f31;
     f32 temp_f30;
     f32 var_f30;
@@ -1188,7 +1184,8 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1;view[3]=temp_f2;
     fn_80316110(0, 0, 0, 0, 1, 0);
     fn_803169A0(1, 1, 0, 5);
     fn_80315350(tex0,0);
-    DRAW(lbl_80439B68, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
+    cC0 = lbl_80439B68;
+    fn_80386AB4(&cC0, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     fn_80316400(7, 0U, 0, 7, 0);
     fn_80316A90(1);
     if ((u32) (M2C_FIELD(arg4,s32*,0x0) - 1) <= 2U) {
@@ -1211,7 +1208,8 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1;view[3]=temp_f2;
         } else {
             fn_803169A0(3, 0, 0, 5);
         }
-        DRAW2(color, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
+        cB0 = color;
+        fn_80386C4C(&cB0, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     }
     fn_80313F20((u16) view[0], (u16) view[1], (u16) view[2], (u16) view[3]);
     fn_80313F90(M2C_FIELD(arg1,u16*,0x4), M2C_FIELD(arg1,u16*,0x6), M2C_FIELD(arg1,s32*,0x14), (u8) lbl_80570AD0);
@@ -1249,13 +1247,14 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1_3;view[3]=temp_f2_2;
 for (; var_f29 <= temp_f30; var_f29 += temp_f31) {
             temp_f28 = var_f29 * M2C_FIELD(render,f32*,0x34);
             temp_f28 *= M2C_FIELD(lbl_8056FAF0,f32*,0x4);
-            temp_f3 = M2C_FIELD(arg4,f32*,0x8) * (temp_f31 - (var_f29 / temp_f30));
-            temp_f0 = lbl_8056FAE8 * temp_f3;
+            temp_f0 = lbl_8056FAE8 * (M2C_FIELD(arg4,f32*,0x8) * (temp_f31 - (var_f29 / temp_f30)));
             color.r = temp_f0;
             color.g = temp_f0;
             color.b = temp_f0;
-            DRAW(color, (s32) view[2], (s32) view[3], lbl_805758A0, temp_f28);
-            DRAW(color, (s32) view[2], (s32) view[3], lbl_805758A0, -temp_f28);
+            cA0 = color;
+            fn_80386AB4(&cA0, (s32) view[2], (s32) view[3], lbl_805758A0, temp_f28);
+            c90 = color;
+            fn_80386AB4(&c90, (s32) view[2], (s32) view[3], lbl_805758A0, -temp_f28);
 
         }
         fn_80313F20((u16) view[0], (u16) view[1], (u16) view[2], (u16) view[3]);
@@ -1278,13 +1277,14 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1_4;view[3]=temp_f2_3;
 for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             temp_f28_2 = var_f30 * M2C_FIELD(render,f32*,0x30);
             temp_f28_2 *= M2C_FIELD(lbl_8056FAF0,f32*,0x0);
-            temp_f4_2 = M2C_FIELD(arg4,f32*,0x8) * (temp_f29 - (var_f30 / temp_f31_2));
-            temp_f0_2 = lbl_8056FAE8 * temp_f4_2;
+            temp_f0_2 = lbl_8056FAE8 * (M2C_FIELD(arg4,f32*,0x8) * (temp_f29 - (var_f30 / temp_f31_2)));
             color.r = temp_f0_2;
             color.g = temp_f0_2;
             color.b = temp_f0_2;
-            DRAW(color, (s32) view[2], (s32) view[3], temp_f28_2, lbl_805758A0);
-            DRAW(color, (s32) view[2], (s32) view[3], -temp_f28_2, lbl_805758A0);
+            c80 = color;
+            fn_80386AB4(&c80, (s32) view[2], (s32) view[3], temp_f28_2, lbl_805758A0);
+            c70 = color;
+            fn_80386AB4(&c70, (s32) view[2], (s32) view[3], -temp_f28_2, lbl_805758A0);
 
         }
         if (((s32) lbl_8056FAFC != 0) && (arg3 != NULL) && ((s32) M2C_FIELD(arg4,s32*,0x14) == 0)) {
@@ -1298,7 +1298,8 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             color.b = lbl_80439B88.b * lbl_80570AD4;
             fn_80315350(tex3,0);
             fn_803169A0(1, 4, 5, 0);
-            DRAW(color, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
+            c60 = color;
+            fn_80386AB4(&c60, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
         }
         fn_80313F20((u16) view[0], (u16) view[1], (u16) view[2], (u16) view[3]);
         fn_80313F90(M2C_FIELD(arg1,u16*,0x4), M2C_FIELD(arg1,u16*,0x6), M2C_FIELD(arg1,s32*,0x14), (u8) lbl_80570AD0);
@@ -1328,7 +1329,8 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             fn_80316110(0, 0, 0, 0, 1, 0);
             fn_803169A0(1, 1, 0, 5);
             fn_80315350(tex1,0);
-            DRAW(color, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
+            c50 = color;
+            fn_80386AB4(&c50, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
             fn_80313F20((u16) view[0], (u16) view[1], (u16) view[2], (u16) view[3]);
             fn_80313F90(M2C_FIELD(arg3,u16*,0x4), M2C_FIELD(arg3,u16*,0x6), M2C_FIELD(arg3,s32*,0x14), (u8) lbl_80570ADC);
             fn_80314590(M2C_FIELD(arg3,s32*,0x2C), 1);
@@ -1350,14 +1352,16 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
     fn_80316110(0, 0, 0, 0, 1, 0);
     fn_80315350(tex0,0);
     fn_803169A0(1, 1, 0, 5);
-    DRAW(lbl_80439B68, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
+    c40 = lbl_80439B68;
+    fn_80386AB4(&c40, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     fn_803169A0(1, 4, 1, 0);
     fn_80315350(tex1,0);
     color.r = lbl_80439BA8.r * lbl_8056FAE8;
     color.g = lbl_80439BA8.g * lbl_8056FAE8;
     color.b = lbl_80439BA8.b * lbl_8056FAE8;
     color.a = lbl_80439BA8.a;
-    DRAW(color, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
+    c30 = color;
+    fn_80386AB4(&c30, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     if ((s32) lbl_80570AE0 != 0) {
         fn_80316030(0, 0xF, 8, 0xA, 0xF);
         fn_803160B0(0, 0, 0, 0, 1, 0);
@@ -1365,17 +1369,17 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
         fn_80316110(0, 0, 0, 0, 1, 0);
         fn_803169A0(0, 1, 0, 5);
         fn_80315350(tex1,0);
-        DRAW(lbl_80439B68, 0x80, 0x80, lbl_805758A0, lbl_805758BC);
+        c20 = lbl_80439B68;
+        fn_80386AB4(&c20, 0x80, 0x80, lbl_805758A0, lbl_805758BC);
         fn_803169A0(0, 1, 0, 5);
         fn_80315350(tex0,0);
-        DRAW(lbl_80439B68, 0x80, 0x80, lbl_805758A0, lbl_805758C0);
+        c10 = lbl_80439B68;
+        fn_80386AB4(&c10, 0x80, 0x80, lbl_805758A0, lbl_805758C0);
     }
     fn_803171C0(savedView[0], savedView[1], savedView[2], savedView[3], savedView[4], savedView[5]);
     fn_80316BA0(&cull);
     fn_80316B70(0);
     return 1;
-#undef DRAW
-#undef DRAW2
 }
 #pragma pop
 void fn_80387F70(void) {
@@ -12741,17 +12745,18 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_lifetimes reset
 #pragma opt_prologue on
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
+ f32 savedScale=scale;
+ f32 *arg0=(f32*)dst;
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
- f32 *arg0=(f32*)dst;
+ f32 t=time;
  u64 bits=M2C_FIELD(arg1,u64*,0);
  s32 *curves=M2C_FIELD(arg1,s32**,8);
  f32 *values=M2C_FIELD(arg1,f32**,12);
- f32 savedScale=scale;
- fn_8039ADDC(&index,&time);
+ fn_8039ADDC(&index,&t);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12769,7 +12774,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,savedScale);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,savedScale);
  }
  curves++; values++;
  }
