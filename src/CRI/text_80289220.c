@@ -9522,7 +9522,6 @@ return NULL;
 }
 return entry;
 }
-#pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 #pragma opt_propagation reset
