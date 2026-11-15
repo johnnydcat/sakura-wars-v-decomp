@@ -17084,15 +17084,13 @@ extern "C" M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict
     M2C_UNK fn_801A3E10(void *, void *, s32, s32, s32 *);
     M2C_UNK fn_801A3494(void *, void *, s32, s32, s32 *);
     void **table;
-    s32 *p;
     u32 index;
     void *entry;
     void *obj;
 #define CALL(f) ((void (*)(void *, s32, s32, s32 *)) (f))(arg0, arg1, arg2, arg4); break
 
-    p = arg4 + arg5;
-    index = ((const u32 *)p)[2];
     table = M2C_FIELD(arg3, void ***, 0x38);
+    index = arg4[arg5 + 2];
     if (table == NULL || index >= M2C_FIELD(arg3, u32 *, 0x3C)) {
         entry = NULL;
     } else {
@@ -20784,6 +20782,7 @@ void fn_80148CE8(void *arg0) {
 
 #pragma push
 #pragma cplusplus on
+#pragma global_optimizer off
 extern "C" void fn_80148D34(void *arg0) {
 s32 fn_8014924C(void*,s32,s32);
 void fn_80165394(void*,s32,s32,s32,f32,f32);
