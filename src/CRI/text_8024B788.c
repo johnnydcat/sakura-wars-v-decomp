@@ -4112,6 +4112,7 @@ first.p++; b++; c++;
 }
 }
 #pragma pop
+#pragma pop
 
 void fn_8024B954(void *a, void *b, void *c);
 
