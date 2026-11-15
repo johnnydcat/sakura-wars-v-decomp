@@ -1236,7 +1236,7 @@ void fn_802BBA30(const u8 *rm) {
  M2C_FIELD(lbl_804A6660,u16*,0x4A)=0x100;
  lbl_8057027C|=0x04000000;lbl_80570278=dirty;
  }
- setHorizontalRegs(timing,M2C_FIELD(lbl_804A66D8,u16*,8),dispWidth);
+ fn_802BB7B0(timing,M2C_FIELD(lbl_804A66D8,u16*,8),dispWidth);
  stride=(M2C_FIELD(lbl_804A66D8,u16*,0x12)+15)/16;
  panX=M2C_FIELD(lbl_804A66D8,u16*,0x16);
  srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);
