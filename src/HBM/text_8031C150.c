@@ -1756,6 +1756,7 @@ Ret8031CBB0 fn_8031CBB0(s32 arg0p) {
  t=lbl_803D80A8;
  s=lbl_80422F60;
  if(M2C_FIELD(arg0,u8*,0x94)==0){
+#define s lbl_80422F60
   M2C_FIELD(arg0,u8*,0x94)=1;
   fn_802C1A10();
   M2C_FIELD(arg0,u8*,0x95)=0;
@@ -3242,7 +3243,6 @@ void fn_80322680(s32 arg0,s32 arg1) {
 #define P(o) M2C_FIELD(arg0,void**,o)
 #define PX(o) M2C_FIELD((u8*)arg0+index*4,void**,o)
 #define FIND(id,type) FindHBMEntry(lbl_803D8110,id,type)
-#define START(o) HBMStartAnimation(P(o))
 #define LOOK(name) ((VHBM1C150G*)M2C_FIELD(P(0x238),void**,0x10))->s15((void*)(name),1)
 #define STRP() M2C_FIELD((u8*)arg0+M2C_FIELD(obj,s32*,0x1C)*0x18+strOff,u16**,0xBC)
     id=fn_80323B50((void*)arg0,(void*)arg1);
@@ -3286,12 +3286,21 @@ foundType:
     case 0:
         obj=P(0x448);if(M2C_FIELD(obj,s32*,0x14)==1)M2C_FIELD(obj,s32*,0x14)=0;
         obj=P(0x424);if(M2C_FIELD(obj,s32*,0x14)==1)M2C_FIELD(obj,s32*,0x14)=0;
-        I(0xB8)=0;I(0x18)=4;START(0x428);I(0x14)=14;HBMNotify((void*)arg0,1);break;
+        I(0xB8)=0;I(0x18)=4;
+        obj=P(0x428);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
+        I(0x14)=14;HBMNotify((void*)arg0,1);break;
     case 1: case 9:
         if(I(0)==1){
-            START(0x428);START(0x444);I(0x18)=2;START(0x420);I(0x14)=10;I(0)=0;HBMNotify((void*)arg0,8);
+            obj=P(0x428);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
+            obj=P(0x444);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
+            I(0x18)=2;
+            obj=P(0x420);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
+            I(0x14)=10;I(0)=0;HBMNotify((void*)arg0,8);
         }else if(I(0)==0){
-            START(0x41C);I(0x18)=9;START(0x43C);I(0x14)=10;
+            obj=P(0x41C);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
+            I(0x18)=9;
+            obj=P(0x43C);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
+            I(0x14)=10;
             for(i=2;i<7;i++){
 #pragma cplusplus on
                 pane=LOOK(lbl_804238F8[i]);
@@ -3372,7 +3381,6 @@ foundType:
 #undef P
 #undef PX
 #undef FIND
-#undef START
 #undef LOOK
 #undef STRP
 }
