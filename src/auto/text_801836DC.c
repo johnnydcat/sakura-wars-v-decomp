@@ -21232,6 +21232,7 @@ void fn_801ACBC8(void *arg0) {
 
 #pragma push
 #pragma opt_common_subs off
+#pragma scheduling 602
 void fn_801ACBDC(void *arg0) {
  s32 fn_801887C4(void);
  void fn_801ACEB4(void *, void *);
@@ -26036,8 +26037,7 @@ vertical=yValue;
 baseDepth=lbl_805736E4;
 depthOffset=M2C_FIELD(arg0,f32*,0xA0);
 M2C_FIELD(arg0,f32*,0x84)=horizontal;
-depthOffset+=baseDepth;
-depth=depthOffset;
+depth=baseDepth+depthOffset;
 M2C_FIELD(arg0,f32*,0x88)=vertical;
 M2C_FIELD(arg0,f32*,0x8C)=depth;
 if(horizontal<minimum) M2C_FIELD(arg0,f32*,0x84)=minimum;
