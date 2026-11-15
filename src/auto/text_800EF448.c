@@ -18922,6 +18922,7 @@ static inline s32 InitHdr8010E650(void *s, u8 *vt) {
 }
 #pragma push
 #pragma opt_propagation off
+#pragma scheduling 750
 extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     extern const f32 lbl_80572780;
     extern u8 lbl_803FBAC4[];
