@@ -19566,7 +19566,7 @@ void fn_801A9A14(void *arg0, s32 arg1, s32 arg2) {
     s32 found;
     u32 i;
     u32 j;
-    f32 z, m, sx, sy;
+    f32 z, t, x, y;
     struct { u32 value; } id;
     void *base;
     BOOL cond;
@@ -19790,12 +19790,13 @@ void fn_801A9A14(void *arg0, s32 arg1, s32 arg2) {
         }
         fn_801C8D28((void *)arg1);
         z = lbl_805735D0 * (M2C_FIELD(arg1, f32 *, 0x280) + M2C_FIELD(arg1, f32 *, 0x290));
-        m = M2C_FIELD(arg1, f32 *, 0x27C) > M2C_FIELD(arg1, f32 *, 0x28C) ? M2C_FIELD(arg1, f32 *, 0x27C) : M2C_FIELD(arg1, f32 *, 0x28C);
-        sx = M2C_FIELD(arg1, f32 *, 0x278) + M2C_FIELD(arg1, f32 *, 0x288);
-        sy = m + M2C_FIELD(arg1, f32 *, 0x298);
+        t = M2C_FIELD(arg1, f32 *, 0x27C);
+        t = t > M2C_FIELD(arg1, f32 *, 0x28C) ? t : M2C_FIELD(arg1, f32 *, 0x28C);
+        y = M2C_FIELD(arg1, f32 *, 0x298) + t;
+        x = lbl_805735D0 * (M2C_FIELD(arg1, f32 *, 0x278) + M2C_FIELD(arg1, f32 *, 0x288));
         param.pos.z = z;
-        param.pos.x = lbl_805735D0 * sx;
-        param.pos.y = sy;
+        param.pos.y = y;
+        param.pos.x = x;
         param.pos.w = lbl_805735CC;
         object.p = fn_8001787C(0xE8);
         if (object.p != NULL) {
