@@ -10544,8 +10544,8 @@ void fn_80249358(void) {
 }
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
-static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
-    OSCreateThread(th, fn, 0, stack + size, size, prio, 1);
+static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
+    OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
 }
 #pragma global_optimizer off
 #pragma cplusplus off
@@ -10649,8 +10649,8 @@ void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *)(base + 4);
         if (arg0 == 0) {
+            settings = (s32 *)(base + 4);
             settings[5] = 0x10;
             base[4] = 1;
             settings[1] = 8;
@@ -10659,6 +10659,7 @@ void fn_802494A4(s32 arg0) {
             settings[6] = 0x18;
         } else {
             s32 *src = (s32 *)arg0;
+            settings = (s32 *)(base + 4);
             settings[5] = src[4];
             base[4] = src[0];
             settings[1] = src[1];
