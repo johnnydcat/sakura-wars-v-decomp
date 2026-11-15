@@ -22927,6 +22927,20 @@ void fn_801AFCEC(void *arg0) {
     }
 }
 
+s32 fn_80169420(s32, s32);
+s32 fn_8016951C(s32, s32);
+s32 fn_801C0B58(void *);
+s32 fn_801C0BD0(void *);
+static inline s32 UnitTotal80169420(void *unit) {
+    s32 sum = M2C_FIELD(unit, s16 *, 0x86) + fn_80169420((s32) M2C_FIELD(lbl_8056FFBC, void **, 0x50), M2C_FIELD(unit, s32 *, 0x94));
+    s32 base = M2C_FIELD(unit, s16 *, 0x80);
+    return fn_801C0B58(unit) + (base + sum);
+}
+static inline s32 UnitTotal8016951C(void *unit) {
+    s32 sum = M2C_FIELD(unit, s16 *, 0x88) + fn_8016951C((s32) M2C_FIELD(lbl_8056FFBC, void **, 0x50), M2C_FIELD(unit, s32 *, 0x94));
+    s32 base = M2C_FIELD(unit, s16 *, 0x82);
+    return fn_801C0BD0(unit) + (base + sum);
+}
 #pragma opt_common_subs off
 #pragma global_optimizer on
 #pragma opt_common_subs off
@@ -25534,8 +25548,9 @@ colors[0]=lbl_805736D8;colors[1]=lbl_805736DC;
 step=lbl_805736E8;
 color=colors;i=0;
 do {
-z=M2C_FIELD(arg0,f32*,0xA0);y0=step*(f32)i+top;y1=step*(f32)i+bottom;
+z=M2C_FIELD(arg0,f32*,0xA0);y0=step*(f32)i+top;
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
+y1=step*(f32)i+bottom;
 M2C_FIELD(&v,f32*,16)=left;M2C_FIELD(&v,f32*,20)=y1;M2C_FIELD(&v,f32*,24)=z;v.words[7]=*color;
 M2C_FIELD(&v,f32*,32)=right;M2C_FIELD(&v,f32*,36)=y0;M2C_FIELD(&v,f32*,40)=z;v.words[11]=*color;
 M2C_FIELD(&v,f32*,48)=right;M2C_FIELD(&v,f32*,52)=y1;M2C_FIELD(&v,f32*,56)=z;v.words[15]=*color;
@@ -25545,7 +25560,7 @@ other=M2C_FIELD(arg0,void**,0x48);
 if(!M2C_FIELD(other,s32*,0x48)||M2C_FIELD(other,s32*,0x94)==0x4E26)table=lbl_80406AF0;else table=lbl_80406B08;
 width=lbl_805736EC*M2C_FIELD(arg0,f32*,0x4C);
 if(width>lbl_805736EC*M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),f32*,0xA8)){ca=table[0];cb=table[1];}else{ca=table[2];cb=table[3];}
-z=M2C_FIELD(arg0,f32*,0xA0);zz=lbl_805736D4+z;y0=top;y1=lbl_805736E0+top;x=left+width;
+z=M2C_FIELD(arg0,f32*,0xA0);x=left+width;zz=lbl_805736D4+z;y0=top;y1=lbl_805736E0+top;
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=zz;v.words[3]=ca;
 M2C_FIELD(&v,f32*,16)=left;M2C_FIELD(&v,f32*,20)=y1;M2C_FIELD(&v,f32*,24)=zz;v.words[7]=ca;
 M2C_FIELD(&v,f32*,32)=x;M2C_FIELD(&v,f32*,36)=y0;M2C_FIELD(&v,f32*,40)=zz;v.words[11]=cb;
