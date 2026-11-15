@@ -397,6 +397,7 @@ static u8 lbl_8050D530[0x2B0];
 static u8 lbl_8050D7E0[208];
 static u8 lbl_8050D8B0[40];
 static u8 lbl_8050D8D8[32];
+u8 lbl_8050D8F8[720];
 #pragma cplusplus reset
 
 typedef struct { u8 pad[0xC]; } TagSub;
@@ -3144,7 +3145,6 @@ return arg0;
 #pragma opt_common_subs off
 #pragma opt_strength_reduction on
 extern "C" void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
-#pragma global_optimizer on
  void fn_803981D4(void*);void fn_80398268(void*);void fn_8037195C(void*);void fn_8037404C(void*);
  s32 fn_80373BCC(s32,s32*,s32*,s32*,s32*);
  void fn_80398434(void*);
@@ -3162,7 +3162,7 @@ extern "C" void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s3
  u32 type;
  s32 i,total;
  void *p;
- struct {u64 value;} id;
+ union {u64 value; u32 words[2];} id;
  s32 off;
  s32 offset;
  void *slot;
@@ -3197,7 +3197,7 @@ extern "C" void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s3
  fn_80379EB8(lbl_803D9DF0);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;
  }
  id.value=M2C_FIELD(&lbl_80570A20,u64*,0)++;
- M2C_FIELD(arg0,u32*,0x54)=(u32)id.value;M2C_FIELD(arg0,u32*,0x50)=id.value>>32;
+ M2C_FIELD(arg0,u32*,0x54)=id.words[1];M2C_FIELD(arg0,u32*,0x50)=id.words[0];
  M2C_FIELD(arg0,u16*,0xDC)=d;M2C_FIELD(arg0,u16*,0xDE)=c;M2C_FIELD(arg0,u16*,0xE0)=b;
  if(!fn_803985B8((u8*)arg0+0x68,a,arg2,arg3,0)){
  fn_80379EB8(lbl_803D9DF0+0x14);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;
@@ -3230,7 +3230,7 @@ extern "C" void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s3
  if(type==0xF4000000)M2C_FIELD(p,s32*,0x10)=0;
  }
  id.value=M2C_FIELD(&lbl_80570A20,u64*,0)++;
- M2C_FIELD(arg0,u32*,0x54)=(u32)id.value;M2C_FIELD(arg0,u32*,0x50)=id.value>>32;
+ M2C_FIELD(arg0,u32*,0x54)=id.words[1];M2C_FIELD(arg0,u32*,0x50)=id.words[0];
  M2C_FIELD(arg0,u16*,0xDC)=d;M2C_FIELD(arg0,u16*,0xDE)=c;M2C_FIELD(arg0,u16*,0xE0)=b;
  if(!fn_803984B8((u8*)arg0+0x68,a,arg2,arg3,0,arg5)){
  fn_80379EB8(lbl_803D9DF0+0x47);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;
@@ -3247,7 +3247,6 @@ extern "C" void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s3
  M2C_FIELD(M2C_FIELD(arg0,void**,0x3C),s32*,0x38)++;
  M2C_FIELD(arg0,u32*,4)|=0x1000;
  return arg0;
-#pragma global_optimizer off
 }
 #pragma pop
 #pragma use_lmw_stmw reset
