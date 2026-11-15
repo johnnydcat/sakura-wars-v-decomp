@@ -2407,7 +2407,7 @@ case 5: fn_80150234(arg0); break;
 }
 
 #pragma opt_common_subs reset
-#pragma scheduling 604
+#pragma scheduling 7400
 s32 fn_8014F5EC(void *arg0) {
     s32 fn_80188764(void);
     void fn_80151718(void *);
