@@ -8237,8 +8237,11 @@ static inline f32 UnitHpRatio_80192DD4(void *p) {
     }
     return r;
 }
-static inline BOOL UnitIsKind12_80192DD4(void *unit) {
-    BOOL flag = 0;
+static inline BOOL UnitIsKind12_80192DD4(void *obj) {
+    BOOL flag;
+    void *unit;
+    flag = 0;
+    unit = M2C_FIELD(obj, void **, 0x4C);
     if (fn_801CC084(M2C_FIELD(unit, s32 *, 0x94)) == 1 || fn_801CC084(M2C_FIELD(unit, s32 *, 0x94)) == 2) {
         flag = 1;
     }
@@ -8492,12 +8495,7 @@ c6:
     e = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x4C0));
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 3;
     if (cond) goto count;
-    a = M2C_FIELD(arg0, void **, 0x4C);
-    flag = 0;
-    if (fn_801CC084(M2C_FIELD(a, s32 *, 0x94)) == 1 || fn_801CC084(M2C_FIELD(a, s32 *, 0x94)) == 2) {
-        flag = 1;
-    }
-    if (flag != 0) goto count;
+    if (UnitIsKind12_80192DD4(M2C_FIELD(arg0, void **, 0x4C))) goto count;
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 4;
     if (!cond) goto done6;
 count:
