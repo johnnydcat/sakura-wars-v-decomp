@@ -1236,7 +1236,6 @@ return;
 }
 
 #pragma push
-#pragma opt_lifetimes off
 #pragma use_lmw_stmw on
 s32 fn_80208E28(void *arg0,s32 arg1) {
  M2C_UNK fn_800179FC(void*,const u8*,...);
@@ -1250,7 +1249,7 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  extern const void *lbl_8056F568,*lbl_8056F56C,*lbl_8056F570,*lbl_8056F574,*lbl_8056F578;
  u32 kind;
  s32 zero;
- s32 i;
+ register s32 i;
  void *self;
  s32 active[4];
  const u8 *message;
