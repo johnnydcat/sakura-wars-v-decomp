@@ -1830,10 +1830,14 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 }
 
 void fn_80348F90(s32 arg0, void *arg1);
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline s32 GetUsage_80348F90(u32 path, void *block) {
     s32 fn_8030FE40(void *,void *,void *,void *,void *);
     return fn_8030FE40((void *)path, (u8 *)block + 0xAC, (u8 *)block + 0xB0, (void *)fn_80348F90, block);
 }
+#pragma pop
 #pragma scheduling 7400
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
