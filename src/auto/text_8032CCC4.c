@@ -375,10 +375,10 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     f32 *s = &tex.x;
     u8 i1 = T[9];
     u8 i2 = T[8];
-    qa[i2] = qc[i2] = UnsignedToFloat8032(T[a + i2]);
-    qa[i1] = qb[i1] = UnsignedToFloat8032(T[a + i1]);
-    qd[i2] = qb[i2] = UnsignedToFloat8032(T[a + i2]) + size[0] / (SignedToFloat8032(T[bx + i2] - T[a + i2]) * s[i2]);
-    qd[i1] = qc[i1] = UnsignedToFloat8032(T[a + i1]) + size[1] / (SignedToFloat8032(T[by + i1] - T[a + i1]) * s[i1]);
+    qa[i2] = qc[i2] = T[a + i2];
+    qa[i1] = qb[i1] = T[a + i1];
+    qd[i2] = qb[i2] = T[a + i2] + size[0] / ((f32)(T[bx + i2] - T[a + i2]) * s[i2]);
+    qd[i1] = qc[i1] = T[a + i1] + size[1] / ((f32)(T[by + i1] - T[a + i1]) * s[i1]);
 }
 
 static inline void SetEightPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
