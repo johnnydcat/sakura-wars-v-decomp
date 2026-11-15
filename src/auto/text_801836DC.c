@@ -13500,10 +13500,10 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     s32 zero;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
+    flags |= 2;
     str = lbl_803C2878;
     f = lbl_80573508;
     zero = 0;
-    flags |= 2;
     M2C_FIELD(arg0, s32 *, 0x64) = arg1;
     M2C_FIELD(arg0, s32 *, 0x68) = arg2;
     M2C_FIELD(arg0, s32 *, 0x60) = zero;
@@ -19185,8 +19185,8 @@ void *fn_801A8EBC(void *arg0) {
     s32 fn_8039E1C8(s32);
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
+    extern void *lbl_8056FFBC;
     void *self = arg0;
     s32 type;
     u32 group;
@@ -21530,6 +21530,12 @@ static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
 
     return -1;
 }
+static inline s32 StageListIndexOfK_801AD3F0(u32 *list, u32 n, s32 ctx) {
+    s32 i;
+    for (i = 0; i < n; list++, i++) if (M2C_FIELD((void *)ctx, u32 *, 8) == *list) return i;
+
+    return -1;
+}
 #pragma opt_common_subs off
 extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
     typedef struct { f32 x, y, z, w; } V4b;
@@ -21639,7 +21645,7 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
         n1 = M2C_FIELD(tbl, u32 *, 0xB7C);
         idx1 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n1, stage), StageEntryCountB_801AD3F0(tbl, n1, stage), M2C_FIELD(sys, u32 *, 0x14));
         n2 = M2C_FIELD(tbl, u32 *, 0xB7C);
-        idx2 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n2, stage), StageEntryCountB_801AD3F0(tbl, n2, stage), M2C_FIELD(ctx, u32 *, 8));
+        idx2 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n2, stage), StageEntryCountB_801AD3F0(tbl, n2, stage), (u32)M2C_FIELD(ctx, s32 *, 8));
         if (idx1 >= 0 && (u32)idx1 < M2C_FIELD(arg0, u32 *, 0x14C)) {
             s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx1];
             void *cam;
@@ -26096,7 +26102,6 @@ void fn_801B7410(void *arg0) {
     struct V4 seg[2];
     u8 mtx[0x30];
     f32 dist;
-    u32 zero;
 
     list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
@@ -26115,7 +26120,6 @@ void fn_801B7410(void *arg0) {
         fn_8036EEEC(ctx, mtx, &box, &box);
     }
     n = 0;
-    zero = 0;
     for (i = 0; i < count; list++, i++) {
         item = *list;
         #pragma cplusplus on
@@ -26152,7 +26156,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
             M2C_FIELD(elem.value, s32 *, 0x38) = M2C_FIELD(elem.value, s32 *, 0x18);
             M2C_FIELD(elem.value, s32 *, 0x3C) = M2C_FIELD(elem.value, s32 *, 0x1C);
             M2C_FIELD(elem.value, s32 *, 0x40) = M2C_FIELD(elem.value, s32 *, 0x20);
-            M2C_FIELD(elem.value, s32 *, 0x50) = zero;
+            M2C_FIELD(elem.value, s32 *, 0x50) = 0;
             elem.value += 0x54;
         }
     }
@@ -37618,6 +37622,7 @@ extern "C" void fn_801D0FF0(void *arg0) {
     s32 i;
     s32 v;
     void *node;
+    void *self;
 
     ctx = fn_80095D1C(0x100D);
     ok = M2C_FIELD(arg0, s32 *, 0x34) >= 6;
@@ -37776,10 +37781,11 @@ extern "C" void fn_801D0FF0(void *arg0) {
         node = fn_8001787C(0x8C);
         if (node) {
             s32 kind = 4;
+            self = arg0;
             if (M2C_FIELD(arg0, u32 *, 4) & 0x800) {
                 kind = 5;
             }
-            node = (void *)fn_800CC838(node, arg0, kind);
+            node = (void *)fn_800CC838(node, self, kind);
         }
         M2C_FIELD(arg0, void **, 0xD0) = node;
         M2C_FIELD(arg0, s32 *, 0x58)++;
