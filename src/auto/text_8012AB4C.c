@@ -20905,7 +20905,6 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     result = __lwbrx(&sp8,0);
     fn_80164F2C(obj, target, ResolveNode48220(obj, M2C_FIELD(entry, s32 *, 8) + result));
 }
-#pragma opt_lifetimes reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
