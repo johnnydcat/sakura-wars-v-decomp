@@ -9822,7 +9822,7 @@ void fn_80256028(s32 arg0) {
     entries.p[11] = 8;
 }
 #pragma pop
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus off
@@ -9844,7 +9844,6 @@ void fn_80256080(void *arg0) {
  entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
 }
 #pragma pop
-#pragma global_optimizer off
 #pragma peephole on
 
 #pragma cplusplus off
