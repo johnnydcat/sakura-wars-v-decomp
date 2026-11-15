@@ -16262,7 +16262,7 @@ void fn_803A5854(void *arg0) {
     }
 }
 
-#pragma peephole off
+const f64 lbl_80575C18 = 4503599627370496.0;
 f32 fn_803A58AC(s32 arg0, s32 arg1) {
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
