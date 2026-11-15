@@ -884,7 +884,6 @@ fail:
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
-#pragma opt_lifetimes reset
 
 #pragma cplusplus on
 extern "C" s32 fn_80162DF4(void *arg0) {
