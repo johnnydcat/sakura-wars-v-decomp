@@ -438,12 +438,16 @@ typedef struct PairOwner801B49EC {
     u8 pad[0x7B4];
     Pair8 pairs[9];
 } PairOwner801B49EC;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void Pair8_ClearRange(Pair8 *p, Pair8 *end) {
     for (; p < end; p++) {
         p->unk0 = 0;
         p->unk4 = 0;
     }
 }
+#pragma pop
 
 
 
