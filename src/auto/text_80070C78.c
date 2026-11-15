@@ -2,32 +2,34 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct { s32 x, y, z; } V3_80070C78;
-typedef struct { V3_80070C78 v; s32 pad[2]; } Entry80070C78;
-typedef struct {
- s32 hdr[2];
- Entry80070C78 e[7];
- u8 padA[0x100 - 8 - 7 * 0x14];
- s32 hdrB[2];
- Entry80070C78 b[3];
- u8 padB[0x218 - 0x100 - 8 - 3 * 0x14];
- V3_80070C78 s[8];
-} Table80070C78;
-extern Table80070C78 lbl_803E7C98;
-extern const V3_80070C78 lbl_803C9750;
-#pragma peephole off
-#pragma peephole off
-#pragma global_optimizer off
+typedef struct { s32 pad[2]; V3_80070C78 v; } Entry80070C78;
+
+extern V3_80070C78 lbl_803C9750;
+
+static Entry80070C78 lbl_803E7C98[7] = { { { 1 } } };
+static u8 lbl_803E7D40[0x74] = { 1 };
+static Entry80070C78 lbl_803E7D98[3] = { { { 1 } } };
+static u8 lbl_803E7DD4[0xDC] = { 1 };
+static V3_80070C78 lbl_803E7EB0 = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7EBC = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7EC8 = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7ED4 = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7EE0 = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7EEC = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7EF8 = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7F04 = { 1, 1, 1 };
+
+#pragma use_lmw_stmw on
 void fn_80070C78(void) {
- u8 *p=(u8 *)&lbl_803E7C98;
- const V3_80070C78 *def=(const V3_80070C78 *)&lbl_803C9750;
- *(V3_80070C78 *)(p+0x8)=*(const V3_80070C78 *)(p+0x218);
- *(V3_80070C78 *)(p+0x1C)=*(const V3_80070C78 *)(p+0x224);
- *(V3_80070C78 *)(p+0x30)=*(const V3_80070C78 *)(p+0x230);
- *(V3_80070C78 *)(p+0x44)=*(const V3_80070C78 *)(p+0x23C);
- *(V3_80070C78 *)(p+0x58)=*(const V3_80070C78 *)(p+0x248);
- *(V3_80070C78 *)(p+0x6C)=*(const V3_80070C78 *)(p+0x254);
- *(V3_80070C78 *)(p+0x80)=*def;
- *(V3_80070C78 *)(p+0x108)=*(const V3_80070C78 *)(p+0x260);
- *(V3_80070C78 *)(p+0x11C)=*(const V3_80070C78 *)(p+0x26C);
- *(V3_80070C78 *)(p+0x130)=*def;
+    lbl_803E7C98[0].v = lbl_803E7EB0;
+    lbl_803E7C98[1].v = lbl_803E7EBC;
+    lbl_803E7C98[2].v = lbl_803E7EC8;
+    lbl_803E7C98[3].v = lbl_803E7ED4;
+    lbl_803E7C98[4].v = lbl_803E7EE0;
+    lbl_803E7C98[5].v = lbl_803E7EEC;
+    lbl_803E7C98[6].v = lbl_803C9750;
+    lbl_803E7D98[0].v = lbl_803E7EF8;
+    lbl_803E7D98[1].v = lbl_803E7F04;
+    lbl_803E7D98[2].v = lbl_803C9750;
 }
+#pragma use_lmw_stmw reset
