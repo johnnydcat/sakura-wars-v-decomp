@@ -4111,10 +4111,10 @@ void *fn_800D6868(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 extern void *lbl_8043B948[4];
 static inline void ClearTable_800D6918(void) {
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        M2C_FIELD(lbl_8043B948[i], s32 *, 0x40) = 0;
-    }
+    M2C_FIELD(lbl_8043B948[0], s32 *, 0x40) = 0;
+    M2C_FIELD(lbl_8043B948[1], s32 *, 0x40) = 0;
+    M2C_FIELD(lbl_8043B948[2], s32 *, 0x40) = 0;
+    M2C_FIELD(lbl_8043B948[3], s32 *, 0x40) = 0;
 }
 
 #pragma opt_common_subs off
