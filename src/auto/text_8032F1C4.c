@@ -1089,32 +1089,26 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
     GXSetVtxDesc(0xD, 1);
 }
 
-Triple80331020 lbl_80425338 = {0, -1, (s32)fn_8032F500};
-Triple80331020 lbl_80425344 = {0, -1, (s32)fn_8032F580};
-Triple80331020 lbl_80425350 = {0, -1, (s32)fn_8032F5C0};
-Triple80331020 lbl_8042535C = {0, -1, (s32)fn_8032F5A0};
-
 #pragma dont_inline off
 #pragma push
 #pragma pool_data off
 void fn_80331020(void *arg0, s32 arg1) {
-    extern Triple80331020 lbl_80425338;
-    extern Triple80331020 lbl_80425344;
-    extern Triple80331020 lbl_80425350;
-    extern Triple80331020 lbl_8042535C;
+    extern Triple80331020 lbl_80425338[4];
+    Triple80331020 *tbl;
 
+    tbl = lbl_80425338;
     switch (arg1) {
     case 0:
-        *(Triple80331020 *) ((u8 *) arg0 + 4) = lbl_80425338;
+        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[0];
         return;
     case 1:
-        *(Triple80331020 *) ((u8 *) arg0 + 4) = lbl_80425344;
+        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[1];
         return;
     case 2:
-        *(Triple80331020 *) ((u8 *) arg0 + 4) = lbl_80425350;
+        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[2];
         return;
     default:
-        *(Triple80331020 *) ((u8 *) arg0 + 4) = lbl_8042535C;
+        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[3];
         return;
     }
 }
