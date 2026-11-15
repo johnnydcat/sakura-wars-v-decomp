@@ -8247,7 +8247,7 @@ one:
 }
 #pragma peephole reset
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 #pragma opt_propagation off
 void fn_800B1B50(void *arg0){
 void fn_800B1898(void*);
@@ -8292,9 +8292,8 @@ goto state20;
 case -12:
 goto state40;
 default:
-break;
+return;
 }
-break;
 case 20:
 state20:
 M2C_FIELD(arg0,s32*,0x3C)=20;
@@ -8367,7 +8366,7 @@ break;
 case -12:
 goto state60;
 default:
-break;
+goto state200;
 }
 goto state200;
 case 50:
@@ -18414,17 +18413,18 @@ extern "C" s32 fn_800C6EC8(void *arg0);
 extern "C" s32 fn_800C6EC8(void *arg0) {
     extern s32 lbl_8056FE9C, lbl_8056FEA0;
     extern F32_71F78 lbl_80571F78;
-    void *entry, *tmp, *data, *item;
+    void *group, *entry, *tmp, *data;
     f32 save;
-    s32 flag, index, key, idx;
+    s32 flag, key, idx;
+    u32 index;
 
     if (M2C_FIELD(arg0, s32 *, 0x48) < 0 || M2C_FIELD(arg0, s32 *, 0x54) < 0) return 1;
-    {
-    void *group = ScnElem1C(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(arg0, s32 *, 0x48));
+    group = ScnElem1C(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(arg0, s32 *, 0x48));
     if (M2C_FIELD(arg0, s32 *, 0x50) < 0 || (u32)M2C_FIELD(arg0, s32 *, 0x50) >= M2C_FIELD(M2C_FIELD(group, void **, 0x14), u32 *, 0x1C)) return 1;
     entry = ScnElem1Cb(group, M2C_FIELD(arg0, s32 *, 0x50));
     save = lbl_80571F78;
     for (; (u32)M2C_FIELD(arg0, s32 *, 0x54) < M2C_FIELD(M2C_FIELD(entry, void **, 0x14), u32 *, 0x20); M2C_FIELD(arg0, s32 *, 0x54)++) {
+        void *item;
         flag = 0;
         item = ScnElem18c(entry, M2C_FIELD(arg0, s32 *, 0x54));
         data = M2C_FIELD(item, void **, 0x14);
@@ -18523,7 +18523,7 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
             }
             break;
         case 12:
-            index = M2C_FIELD(data, s32 *, 0x14);
+            index = M2C_FIELD(data, u32 *, 0x14);
             tmp = ScnElem1C(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(arg0, s32 *, 0x48));
             key = (s32)ScnElem18(tmp, index);
             idx = fn_800C7494(arg0, (void *)key);
@@ -18541,7 +18541,6 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
             return 0;
         }
         M2C_FIELD(arg0, f32 *, 0x60) = save;
-    }
     }
     return 1;
 }
