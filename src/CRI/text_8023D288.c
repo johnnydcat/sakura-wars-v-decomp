@@ -1241,11 +1241,11 @@ static inline void HookReport(HookState *state, const u8 *message) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
 
     if (message == NULL) {
-        state->report.fn(state->report.arg, NULL);
+        HookReportInvoke(&state->report, NULL);
     } else {
         fn_80249920((s32) state->message, 0x100, (s32) message, 0xFF);
         if (state->report.fn != NULL) {
-            state->report.fn(state->report.arg, state->message);
+            HookReportInvoke(&state->report, state->message);
         }
     }
 }
@@ -6403,7 +6403,8 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining, n;
+ s32 n, remaining;
+ register s32 sum;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6429,8 +6430,9 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
+ sum=M2C_FIELD(arg0,s32*,0x10)+arg2;
  remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)+=arg2;
+ M2C_FIELD(arg0,s32*,0x10)=sum;
  M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
@@ -10560,7 +10562,7 @@ void fn_8024935C(void) {
     M2C_UNK OSDisableScheduler(void);
     M2C_UNK OSEnableScheduler(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    register s32 *thread;
+    s32 *thread;
     s32 *p;
     u8 *stack;
     u8 *end;
