@@ -1275,13 +1275,6 @@ static inline void I2CWait(s32 arg0) {
     }
 }
 
-static inline void I2CWaitWordsCF60(u32 hi, u32 lo) {
- u64 __OSGetSystemTime(void);
- u64 __div2i(u64,u64);
- s64 start=__OSGetSystemTime();
- while ((s64)__div2i((__OSGetSystemTime()-start)*8,486) < (s64)(((u64)hi << 32) | lo)) {}
-}
-
 #pragma global_optimizer off
 s32 fn_802BCC10(u8 data) {
     extern u32 lbl_8056F618;
