@@ -837,6 +837,7 @@ extern const f32 lbl_80574920;
     if (v1.type == 0) value = v1.value.i;
     else if (v1.type == 1) value = (s32) v1.value.f;
     else value = 0;
+    i26 = 0;
     if (value == 0) {
         if ((u32)fn_802158B4(lbl_80574930 * (M2C_FIELD(arg0, f32 *, 0x94) * M2C_FIELD(arg0, f32 *, 0x98))) == 0xff) i26 = 1;
     }
