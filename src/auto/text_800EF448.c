@@ -1740,13 +1740,13 @@ void *fn_800F0C64(void *arg0) {
 #pragma cats on
 #pragma cplusplus on
 extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
-    void fn_801AF724(s32, s32, s32, s32, s32, f32, f32, f32);
+    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
     extern M2C_UNK lbl_8056FFBC;
     extern const f32 lbl_805723B8;
     extern const f32 lbl_805723BC;
-    void *p;
     void *other;
+    void *p;
     void *obj;
 
     obj = M2C_FIELD(arg0, void **, 0x4C);
@@ -1760,10 +1760,15 @@ extern "C" void fn_800F0CA8(void *arg0, s32 arg1) {
             return;
         }
     }
+    p = (void *) lbl_8056FF88;
     other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-    p = (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL;
     if (p != NULL) {
-        fn_801AF724((s32) p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
+        p = M2C_FIELD(p, void **, 0x88);
+    } else {
+        p = NULL;
+    }
+    if (p != NULL) {
+        fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
                     lbl_805723B8, lbl_805723BC, lbl_805723BC);
     }
 }
@@ -5484,8 +5489,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
+        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
         M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
         M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
@@ -8712,14 +8717,13 @@ void fn_800FCB24(void *arg0, s32 arg1) {
         for (i = 0; i < *SelectedCount37EB4(lbl_8056FFBC); i++) {
             obj = *list;
             pw = &w.x;
-            j = 0;
-            do {
+            for (j = 0; j < 3; j++) {
                 f = *pw;
                 eff = (void *)fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), v, 0x2774, 0);
                 fn_801B3040(eff, M2C_FIELD(obj, s32 *, 0x90), -1);
                 M2C_FIELD(eff, f32 *, 0xFC) = f;
                 pw++;
-            } while (++j < 3);
+            }
             list++;
         }
         break;
@@ -12724,7 +12728,7 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     u32 a4;
     u32 ac;
     u32 b0;
-#pragma scheduling 7455
+#pragma scheduling 7450
 
     if (arg1 != 0) {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
@@ -18632,7 +18636,7 @@ s32 fn_8010E1D8(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma scheduling 7450
+#pragma scheduling 509
 #pragma opt_common_subs off
 extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     extern const f32 lbl_80572780;
@@ -20044,6 +20048,7 @@ extern "C" void fn_8011052C(void *arg0) {
     void *o;
     void *e1;
     void *e2;
+    void *owner;
     s32 res;
     u32 index;
     void *table;
@@ -20176,11 +20181,11 @@ extern "C" void fn_8011052C(void *arg0) {
                 fn_801C8D28(o);
                 fn_8039E270((u8 *)e1 + 0x114, (u8 *)o + 0x150);
                 M2C_FIELD(e1, u32 *, 0xE8) |= 2;
-                e2 = M2C_FIELD(arg0, void **, 0x2C);
-                if (!M2C_FIELD(e2, void **, 0x21C)) res = 0;
+                owner = M2C_FIELD(arg0, void **, 0x2C);
+                if (!M2C_FIELD(owner, void **, 0x21C)) res = 0;
                 else {
-                    index = fn_801B2D10(e2, 0x45);
-                    table = M2C_FIELD(e2, void **, 0x21C);
+                    index = fn_801B2D10(owner, 0x45);
+                    table = M2C_FIELD(owner, void **, 0x21C);
                     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
                     else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
                     if (entry) {
@@ -20196,11 +20201,11 @@ extern "C" void fn_8011052C(void *arg0) {
             } else {
                 e1 = (void *)fn_801B4334(M2C_FIELD(arg0, s32 *, 0x2C), 0x30D41);
                 ((UnkSelectionOwner *)e1)->selection.v06(M2C_FIELD(arg0, s32 *, 0x40) + 0x3DD);
-                e2 = M2C_FIELD(arg0, void **, 0x2C);
-                if (!M2C_FIELD(e2, void **, 0x21C)) res = 0;
+                owner = M2C_FIELD(arg0, void **, 0x2C);
+                if (!M2C_FIELD(owner, void **, 0x21C)) res = 0;
                 else {
-                    index = fn_801B2D10(e2, 0x46);
-                    table = M2C_FIELD(e2, void **, 0x21C);
+                    index = fn_801B2D10(owner, 0x46);
+                    table = M2C_FIELD(owner, void **, 0x21C);
                     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
                     else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
                     if (entry) {
@@ -27912,11 +27917,13 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0x2A:
         M2C_FIELD(arg0, s32 *, 0x48) &= ~0x10;
-        break;
+        return;
     case 0x2B:
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
-        break;
+        return;
+    default:
+        return;
     }
 }
 #pragma peephole reset
@@ -28068,7 +28075,7 @@ void fn_801200A4(s32 arg0, s32 arg1) {
     f32 t;
 
     if (arg1 < 0x2C) return;
-    if (arg1 > 0x30) return;
+    if (arg1 <= 0x30) {
     if (lbl_8056FF88 != 0) {
         gfx = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
     } else {
@@ -28251,6 +28258,9 @@ void fn_801200A4(s32 arg0, s32 arg1) {
             p++;
         }
         break;
+    }
+    } else {
+        return;
     }
 }
 #pragma fp_contract reset
@@ -28618,7 +28628,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
             if (loop == pick) {
                 f = lbl_80572994;
             } else {
-                f32 random = fn_8039E128(lbl_80572998); f = random;
+                f = fn_8039E128(lbl_80572998);
             }
             desc.scale = f;
             desc.a = lbl_80572994;
