@@ -823,7 +823,7 @@ void fn_80307B20(u32 arg0) {
     extern volatile u32 lbl_805704A0;
     extern u32 lbl_80570524;
     extern s32 lbl_80570530, lbl_805704B0, lbl_805704B4, lbl_805704C4, lbl_805704C8, lbl_805704CC, lbl_80570514;
-    extern s64 lbl_80570508;
+    extern volatile s64 lbl_80570508;
     extern u32 lbl_8057050C;
     extern u32 lbl_8056F76C;
     extern u32 lbl_804205B0[];
@@ -831,6 +831,7 @@ void fn_80307B20(u32 arg0) {
     u8 *base = __DVDTicketViewBuffer_804E1200;
     s32 level;
     u8 *block;
+    u32 *commands;
     u32 command;
     s32 cancelled;
     u32 match;
@@ -852,11 +853,11 @@ void fn_80307B20(u32 arg0) {
     if (*(volatile u32 *)&lbl_80570524 == 3 || *(volatile u32 *)&lbl_80570524 == 0xF) {
         if (arg0 & 2) { fn_80309DF0(0x1234567, (void (*)(s32, s32))cbForStoreErrorCode1); return; }
         lbl_805704B8 = 0;
-        if (*(volatile u32 *)&lbl_80570524 == 0xF) lbl_80570514 = 1;
+        if (*(volatile u32 *)&lbl_80570524 == 0xF) *(volatile s32 *)&lbl_80570514 = 1;
         if (lbl_805704B0) {
             first = (u8 *)lbl_80570530;
-            lbl_805704B4 = 7;
-            lbl_805704B0 = 0;
+            *(volatile s32 *)&lbl_805704B4 = 7;
+            *(volatile s32 *)&lbl_805704B0 = 0;
             lbl_80570530 = (s32)(base + 0x4B20);
             M2C_FIELD(first, s32 *, 0xC) = 10;
             if (M2C_FIELD(first, void (**)(s32, void *), 0x28)) M2C_FIELD(first, void (**)(s32, void *), 0x28)(-3, first);
@@ -884,8 +885,8 @@ void fn_80307B20(u32 arg0) {
     }
     if (lbl_805704C4) {
         block = (u8 *)lbl_80570530;
-        lbl_805704C4 = 0;
-        lbl_805704B0 = 0;
+        *(volatile s32 *)&lbl_805704C4 = 0;
+        *(volatile s32 *)&lbl_805704B0 = 0;
         lbl_80570530 = (s32)(base + 0x4B20);
         M2C_FIELD(block, s32 *, 0xC) = 10;
         if (M2C_FIELD(block, void (**)(s32, void *), 0x28)) M2C_FIELD(block, void (**)(s32, void *), 0x28)(-3, block);
@@ -907,12 +908,12 @@ void fn_80307B20(u32 arg0) {
         }
         if (*(volatile u32 *)&lbl_80570524 == 0x20) {
             now = __OSGetSystemTime();
-            lbl_8057050C = (u32)now;
-            ((u32 *)&lbl_80570508)[0] = (u32)(now >> 32);
+            *(volatile u32 *)&lbl_8057050C = (u32)now;
+            ((volatile u32 *)&lbl_80570508)[0] = (u32)(now >> 32);
             block = (u8 *)lbl_80570530;
-            lbl_80570514 = 0;
+            *(volatile s32 *)&lbl_80570514 = 0;
             lbl_80570530 = (s32)(base + 0x4B20);
-            lbl_805704B4 = 0;
+            *(volatile s32 *)&lbl_805704B4 = 0;
             M2C_FIELD(block, s32 *, 0xC) = 0;
             if (M2C_FIELD(block, void (**)(s32, void *), 0x28)) M2C_FIELD(block, void (**)(s32, void *), 0x28)(0, block);
             fn_80307250();
@@ -920,8 +921,8 @@ void fn_80307B20(u32 arg0) {
         }
         if (lbl_805704B0) {
             block = (u8 *)lbl_80570530;
-            lbl_805704B4 = 0;
-            lbl_805704B0 = 0;
+            *(volatile s32 *)&lbl_805704B4 = 0;
+            *(volatile s32 *)&lbl_805704B0 = 0;
             lbl_80570530 = (s32)(base + 0x4B20);
             M2C_FIELD(block, s32 *, 0xC) = 10;
             if (M2C_FIELD(block, void (**)(s32, void *), 0x28)) M2C_FIELD(block, void (**)(s32, void *), 0x28)(-3, block);
@@ -932,7 +933,7 @@ void fn_80307B20(u32 arg0) {
         if (cancelled) return;
         if (*(volatile u32 *)&lbl_80570524 == 0x26) {
             status = DVDLowGetCoverRegister();
-            if (__OSGetSystemTime() - (((s64)(*(volatile u32 *)&lbl_80570508) << 32) | (*(volatile u32 *)&lbl_8057050C)) < (u32)((*(u32 *)0x800000F8 / 4 / 1000) * 100)) result = 0;
+            if (__OSGetSystemTime() - lbl_80570508 < 100 * (*(u32 *)0x800000F8 / 4 / 1000)) result = 0;
             else if (status & 1) result = 1;
             else result = 2;
             block = (u8 *)lbl_80570530;
@@ -1010,10 +1011,13 @@ void fn_80307B20(u32 arg0) {
         }
         command=lbl_80570524;
         if (command == 9 || command == 0xA || command == 0xB || command == 0xC) match = 1;
-        else if (command == lbl_804205B0[0]) match = 1;
-        else if (command == lbl_804205B0[1]) match = 1;
-        else if (command == lbl_804205B0[2]) match = 1;
-        else match = 0;
+        else {
+            commands = lbl_804205B0;
+            if(command == commands[0]) match=1;
+            else if(command == commands[1]) match=1;
+            else if(command == commands[2]) match=1;
+            else match=0;
+        }
         if (match) {
             if (*(volatile u32 *)&lbl_80570524 == 0xB || *(volatile u32 *)&lbl_80570524 == 0xA) result = (u32)DVDLowGetImmBufferReg() << 2;
             else result = (s32)DVDLowGetImmBufferReg();
@@ -1038,8 +1042,8 @@ void fn_80307B20(u32 arg0) {
     if ((*(volatile u32 *)&lbl_80570524 == 1 || *(volatile u32 *)&lbl_80570524 == 4 || *(volatile u32 *)&lbl_80570524 == 5 || *(volatile u32 *)&lbl_80570524 == 0x21 || *(volatile u32 *)&lbl_80570524 == 0xE) && M2C_FIELD(lbl_80570530, u32 *, 0x20) == M2C_FIELD(lbl_80570530, u32 *, 0x14)) {
         if (lbl_805704B0) {
             first = (u8 *)lbl_80570530;
-            lbl_805704B4 = 0;
-            lbl_805704B0 = 0;
+            *(volatile s32 *)&lbl_805704B4 = 0;
+            *(volatile s32 *)&lbl_805704B0 = 0;
             lbl_80570530 = (s32)(base + 0x4B20);
             M2C_FIELD(first, s32 *, 0xC) = 10;
             if (M2C_FIELD(first, void (**)(s32, void *), 0x28)) M2C_FIELD(first, void (**)(s32, void *), 0x28)(-3, first);
