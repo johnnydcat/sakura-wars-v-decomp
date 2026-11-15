@@ -5579,6 +5579,12 @@ void fn_8012C130(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
+static inline s32 SetKey_8012C16C(u32 *key, u32 value) {
+    if (*key == value) return 0;
+    *key = value;
+    return 1;
+}
+
 #pragma push
 #pragma scheduling 750
 void fn_8012C16C(void *arg0)
@@ -15767,17 +15773,15 @@ extern "C" void *fn_8013E738(void *arg0) {
     extern f32 lbl_80572E38;
     f32 value;
     f64 dbl;
-    void *ret;
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
     M2C_FIELD(arg0, void **, 0x34) = lbl_80400D68 + 0x38;
     value = fn_800B4758(M2C_FIELD(arg0, s32 *, 0x238) + 0x7AC);
-    ret = arg0;
     dbl = value;
     M2C_FIELD(arg0, f32 *, 0x4D0) = (f32) dbl / lbl_80572E38;
     M2C_FIELD(arg0, f32 *, 0x4CC) = value;
-    return ret;
+    return arg0;
 }
 #pragma pop
 
