@@ -5519,7 +5519,10 @@ void fn_800F732C(void *arg0, s32 arg1) {
         }
         mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
-        CopyQuad800F732C(dst, mat);
+        M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
+        M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
+        M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
+        M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
         obj = M2C_FIELD(arg0, void **, 0x46C);
         dst = M2C_FIELD(arg0, void **, 0x8C);
         temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
@@ -12751,6 +12754,7 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     u32 a4;
     u32 ac;
     u32 b0;
+#pragma scheduling 7450
 
     if (arg1 != 0) {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
@@ -12945,111 +12949,83 @@ extern "C" void fn_80103F3C(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
-void fn_80103FD8(void *arg0)
-{
-  s32 fn_801B4334(s32, s32);
-  void *fn_801B437C(s32);
-  M2C_UNK fn_801B4074(s32, s32, s32, s32);
-  M2C_UNK fn_8001FFA0(s32, s32, s32, s32, s32, s32);
-  u32 new_var2;
-  s8 *new_var;
-  M2C_UNK fn_8019F2E8(s32, s32, M2C_UNK, s32);
-  extern void *lbl_8056FF68;
-  extern s32 lbl_8056FFBC;
-  extern const f32 lbl_80572600;
-  extern const f32 lbl_80572610;
-  extern const f32 lbl_805725F8;
-  struct { s32 handle; u32 i; u32 offset; } loop;
-  void *item;
-  void *table;
-  void *data;
-  s32 value;
-  void *obj;
-  u32 b;
-  u32 a;
-  if ((fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 0x21) == 0) || ((M2C_FIELD(arg0, s32 *, 0xB0)) != 0))
-  {
-    goto tail;
-  }
-  if (fn_801B437C(M2C_FIELD(arg0, s32 *, 0x4C)) == NULL)
-  {
-    return;
-  }
-  table = fn_801B437C(M2C_FIELD(arg0, s32 *, 0x4C));
-  if (table == NULL)
-  {
-    return;
-  }
-  loop.offset=0;
-  loop.i=0;
-  loop.handle = M2C_FIELD(table, s32 *, 0xE4);
-  for (; loop.i < (M2C_FIELD(arg0, u32 *, 0xAC)); loop.offset += 4, loop.i++)
-  {
-    item = *((void **) (((u8 *) (M2C_FIELD(arg0, void **, 0xA4))) + loop.offset));
-    if ((M2C_FIELD(item, s32 *, 0x94)) == (M2C_FIELD(lbl_8056FF68, s32 *, 0x284)))
-    {
-      continue;
-    }
-    item = *((void **) (((u8 *) (M2C_FIELD(arg0, void **, 0xA4))) + loop.offset));
-    new_var = (s8 *) lbl_8056FF68;
-    if ((M2C_FIELD(item, s32 *, 0x94)) == (*((s32 *) (new_var + 0x288))))
-    {
-      M2C_FIELD(item, f32 *, 0xBC) = lbl_80572600;
-      M2C_FIELD(item, f32 *, 0xC0) = lbl_80572600;
-      M2C_FIELD(item, f32 *, 0xC4) = lbl_80572610;
-      M2C_FIELD(item, f32 *, 0xC8) = lbl_805725F8;
-      a = M2C_FIELD(item, u32 *, 0xA4);
-      b = M2C_FIELD(item, u32 *, 0xB0);
-      a |= 0x02000000;
-      b |= 0x40;
-      M2C_FIELD(item, s32 *, 0xEC) = 0;
-      M2C_FIELD(item, s32 *, 0xF0) = 0x8000;
-      M2C_FIELD(item, s32 *, 0xF4) = 0;
-      M2C_FIELD(item, u32 *, 0xA4) = a;
-      M2C_FIELD(item, u32 *, 0xB0) = b;
-    }
-    else
-    {
-      fn_801B4074(M2C_FIELD(arg0, s32 *, 0x4C), 0x21, loop.i, 1);
-      table = M2C_FIELD(item, void **, 0x220);
-      data = M2C_FIELD(table, void **, 0x18);
-      if ((data == NULL) || ((M2C_FIELD(table, s32 *, 0x14)) == 0))
-      {
-        value = 0;
-      }
-      else
-      {
-        value = M2C_FIELD(data, s32 *, 0);
-      }
-      fn_8001FFA0(loop.handle, value, 0x484D444C, loop.i, 0, 0);
-      table = M2C_FIELD(item, void **, 0x220);
-      data = M2C_FIELD(table, void **, 0x48);
-      if ((data == NULL) || ((M2C_FIELD(table, s32 *, 0x44)) == 0))
-      {
-        value = 0;
-      }
-      else
-      {
-        value = M2C_FIELD(data, s32 *, 0);
-      }
-      fn_8001FFA0(loop.handle, value, 0x48544558, loop.i + 10, 0, 0);
-      new_var2 = 1;
-      M2C_FIELD(item, u32 *, 0xB0) |= new_var2;
-      M2C_FIELD(arg0, s32 *, 0xB4) = new_var2;
-    }
-  }
+void fn_80103FD8(void *arg0) {
+    s32 fn_801B4334(s32, s32);
+    void *fn_801B437C(s32);
+    M2C_UNK fn_801B4074(s32, s32, s32, s32);
+    M2C_UNK fn_8001FFA0(s32, s32, s32, s32, s32, s32);
+    M2C_UNK fn_8019F2E8(s32, s32, M2C_UNK, s32);
+    extern void *lbl_8056FF68;
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_80572600;
+    extern const f32 lbl_80572610;
+    extern const f32 lbl_805725F8;
+    u32 i;
+    s32 handle;
+    void *item;
+    void *table;
+    void *data;
+    s32 value;
+    void *obj;
 
-  M2C_FIELD(arg0, s32 *, 0xB0) = 1;
-  tail:
-  obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, M2C_FIELD(lbl_8056FF68, s32 *, 0x284), 0, lbl_8056FFBC);
-
-  if (obj != NULL)
-  {
-    M2C_FIELD(obj, u32 *, 0xB0) &= 0xFFFFFFFE;
-  }
-  after:
-  M2C_FIELD(arg0, s32 *, 0xA8) = 0;
-
+    if (fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 0x21) != 0 && M2C_FIELD(arg0, s32 *, 0xB0) == 0) {
+        if (fn_801B437C(M2C_FIELD(arg0, s32 *, 0x4C)) == NULL) {
+            return;
+        }
+        table = fn_801B437C(M2C_FIELD(arg0, s32 *, 0x4C));
+        if (table == NULL) {
+            return;
+        }
+        handle = M2C_FIELD(table, s32 *, 0xE4);
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xAC); i++) {
+            item = *(void **) ((u8 *) M2C_FIELD(arg0, void **, 0xA4) + i * 4);
+            if (M2C_FIELD(item, s32 *, 0x94) == M2C_FIELD(lbl_8056FF68, s32 *, 0x284)) {
+                continue;
+            }
+            if (M2C_FIELD(item, s32 *, 0x94) == M2C_FIELD(lbl_8056FF68, s32 *, 0x288)) {
+                u32 b, a;
+                M2C_FIELD(item, f32 *, 0xBC) = lbl_80572600;
+                M2C_FIELD(item, f32 *, 0xC0) = lbl_80572600;
+                M2C_FIELD(item, f32 *, 0xC4) = lbl_80572610;
+                M2C_FIELD(item, f32 *, 0xC8) = lbl_805725F8;
+                a = M2C_FIELD(item, u32 *, 0xA4);
+                b = M2C_FIELD(item, u32 *, 0xB0);
+                a |= 0x02000000;
+                b |= 0x40;
+                M2C_FIELD(item, s32 *, 0xEC) = 0;
+                M2C_FIELD(item, s32 *, 0xF0) = 0x8000;
+                M2C_FIELD(item, s32 *, 0xF4) = 0;
+                M2C_FIELD(item, u32 *, 0xA4) = a;
+                M2C_FIELD(item, u32 *, 0xB0) = b;
+                continue;
+            }
+            fn_801B4074(M2C_FIELD(arg0, s32 *, 0x4C), 0x21, i, 1);
+            table = M2C_FIELD(item, void **, 0x220);
+            data = M2C_FIELD(table, void **, 0x18);
+            if (data == NULL || M2C_FIELD(table, s32 *, 0x14) == 0) {
+                value = 0;
+            } else {
+                value = M2C_FIELD(data, s32 *, 0);
+            }
+            fn_8001FFA0(handle, value, 0x484D444C, i, 0, 0);
+            table = M2C_FIELD(item, void **, 0x220);
+            data = M2C_FIELD(table, void **, 0x48);
+            if (data == NULL || M2C_FIELD(table, s32 *, 0x44) == 0) {
+                value = 0;
+            } else {
+                value = M2C_FIELD(data, s32 *, 0);
+            }
+            fn_8001FFA0(handle, value, 0x48544558, i + 10, 0, 0);
+            M2C_FIELD(item, u32 *, 0xB0) |= 1;
+            M2C_FIELD(arg0, s32 *, 0xB4) = 1;
+        }
+        M2C_FIELD(arg0, s32 *, 0xB0) = 1;
+    }
+    obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, M2C_FIELD(lbl_8056FF68, s32 *, 0x284), 0, lbl_8056FFBC);
+    if (obj != NULL) {
+        M2C_FIELD(obj, u32 *, 0xB0) &= ~1;
+    }
+    M2C_FIELD(arg0, s32 *, 0xA8) = 0;
 }
 #pragma opt_lifetimes reset
 #pragma opt_loop_invariants reset
@@ -28421,18 +28397,19 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
     Vec4 dir2;
     Vec4 pos;
     f64 f;
+    void **list;
+    u32 count;
+    s32 animId;
+    s32 resId;
     void **slot;
     void *eff;
     void *obj;
     void *p;
     void *owner;
     f32 actorScale;
+    void *chara;
     BOOL isThree;
     BOOL alt;
-    s32 resId;
-    s32 animId;
-    u32 count;
-    void **list;
 #define OWN M2C_FIELD(arg0, void **, 0x4C)
 #define OWNI M2C_FIELD(arg0, s32 *, 0x4C)
 
@@ -28606,7 +28583,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
         break;
     }
     case 0x31: {
- void *chara; s32 base,j,k; u32 n,pick,loop;
+ s32 base,j,k; u32 n,pick,loop;
         fn_801B3A84(OWNI, 0x2710);
         fn_801B3A84(OWNI, 0x271A);
         fn_801B3A84(OWNI, 0x2724);
