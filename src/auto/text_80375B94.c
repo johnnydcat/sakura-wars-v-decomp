@@ -6624,7 +6624,6 @@ f32 fn_8037E5C4(f32 arg0, f32 arg1, f32 arg2) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma opt_lifetimes on
 void fn_8037E640(void *arg0, void *arg1, void *arg2, void *arg3) {
 f32 minusBias,plusBias;
 f32 temp_f12_2,a,b,c,d,g,h,i,j,k,l,m,one,dx,dy,temp_f0,temp_f1,temp_f2,temp_f2_2,temp_f3,var_f4,var_f5,temp_f1b;
