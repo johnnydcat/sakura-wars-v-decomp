@@ -3746,14 +3746,6 @@ void fn_8022D670(void *arg0) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 StreamGet_8022D6A8(void *stream, s32 max, BufRange *r) {
- M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,max,r);
- return r->size;
-}
-#pragma pop
-#pragma push
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 void fn_8022D6A8(void *arg0) {
@@ -3765,10 +3757,8 @@ void fn_8022D6A8(void *arg0) {
  extern u8 lbl_803CB248[]; extern void (*lbl_80451A9C[])(void *, s32);
  BufRange range, rest;
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
- register s32 size;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
- M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
- if((size=range.size)<=0){
+ if(StreamGet_8022D6A8(stream,0xC800,&range)<=0){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
@@ -3777,7 +3767,7 @@ void fn_8022D6A8(void *arg0) {
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
-  if((size=range.size)<0x10){
+  if(range.size<0x10){
    M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
