@@ -21370,6 +21370,7 @@ void fn_801ACEB4(void *arg0, void *arg1) {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 s32 fn_801ACF80(void *arg0) {
  s32 fn_801C113C(void *);
  f32 fn_800B4758(s32);
@@ -25496,7 +25497,9 @@ colors[0]=lbl_805736D8;colors[1]=lbl_805736DC;
 step=lbl_805736E8;
 color=colors;i=0;
 do {
-z=M2C_FIELD(arg0,f32*,0xA0);y0=step*(f32)i+top;y1=step*(f32)i+bottom;
+z=M2C_FIELD(arg0,f32*,0xA0);
+y0=step*(f32)i+top;
+y1=step*(f32)i+bottom;
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
 M2C_FIELD(&v,f32*,16)=left;M2C_FIELD(&v,f32*,20)=y1;M2C_FIELD(&v,f32*,24)=z;v.words[7]=*color;
 M2C_FIELD(&v,f32*,32)=right;M2C_FIELD(&v,f32*,36)=y0;M2C_FIELD(&v,f32*,40)=z;v.words[11]=*color;
