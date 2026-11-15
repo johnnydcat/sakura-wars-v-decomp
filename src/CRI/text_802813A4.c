@@ -9695,6 +9695,10 @@ typedef struct CriTimer64 {
     volatile u32 lo;
 } CriTimer64;
 
+volatile s32 lbl_8048A028[1];
+s32 lbl_8048A02C;
+u64 lbl_8048A030[1];
+
 #pragma opt_strength_reduction reset
 #pragma push
 #pragma global_optimizer off
