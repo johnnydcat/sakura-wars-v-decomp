@@ -31058,7 +31058,7 @@ void fn_8004D714(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma scheduling 740
+#pragma scheduling 745
 extern "C" void fn_8004D754(void *arg0) {
  u32 ub;
  f32 vb;
