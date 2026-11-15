@@ -484,12 +484,12 @@ void fn_80325540(s32 arg0, s32 arg1) {
     }
 }
 
-#pragma scheduling 7400
+#pragma scheduling 7450
 extern volatile WGPipe8032 GXWGFifo_80325630 : 0xCC008000;
 void fn_80325630(s32 a, s32 b, s32 arg2, s32 c, Color32 *colors) {
 Color32 *arg4=colors;
-const Pair32 *arg0=(const Pair32 *)a;
-const Pair32 *arg1=(const Pair32 *)b;
+Pair32 *arg0=(Pair32 *)a;
+Pair32 *arg1=(Pair32 *)b;
 M2C_UNK fn_803139F0(M2C_UNK,M2C_UNK,M2C_UNK);
 s32 i;
 fn_803139F0(0x80,0,4);
@@ -895,7 +895,9 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  s32 i;
  void *node, *p;
  s32 tag;
- if(!fn_803251B0(arg1,0x524C5954))return 0;
+ s32 sig;
+ sig=0x524C5954;
+ if(!fn_803251B0(arg1,sig))return 0;
  res.a=0;res.b=0;res.c=0;res.d=arg2;
  parent=0;last=0;group=0;depth=0;i=0;
  block=(u8*)arg1+M2C_FIELD(arg1,u16*,0xC);
@@ -1903,10 +1905,9 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     u32 f;
     u8 *base;
     u8 *p;
-    s32 ok, ret, any, anyTex;
+    s32 ok, both, ret, any, anyTex;
     u32 i;
     s32 r;
-    s32 both;
     f32 sc, sn, scale;
 
     ok = 1;
