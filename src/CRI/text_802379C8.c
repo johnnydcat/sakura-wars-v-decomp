@@ -3508,7 +3508,6 @@ static inline f32 CriDot32(const f32 *a, const f32 *b) {
 #pragma pop
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 604
 #pragma cplusplus off
 void fn_80238790(f32 *in, f32 *c, f32 *out);
 #pragma cplusplus reset
