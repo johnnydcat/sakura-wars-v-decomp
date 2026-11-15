@@ -750,21 +750,6 @@ static inline s32 Angle_80047690(f32 v) {
     return fn_80381544(lbl_805713CC * v);
 }
 
-static inline void SetAnglesA_80047690(s32 *dst, Vec4_8003EB0C v) {
-    s32 z = Angle_80047690(v.z);
-    s32 y = Angle_80047690(v.y);
-    M2C_FIELD(dst, s32 *, 0x30) = Angle_80047690(v.x);
-    M2C_FIELD(dst, s32 *, 0x34) = y;
-    M2C_FIELD(dst, s32 *, 0x38) = z;
-}
-
-static inline void SetAngles_80047690(s32 *dst, Vec4_8003EB0C *v) {
-    s32 z = Angle_80047690(v->z);
-    s32 y = Angle_80047690(v->y);
-    M2C_FIELD(dst, s32 *, 0x30) = Angle_80047690(v->x);
-    M2C_FIELD(dst, s32 *, 0x34) = y;
-    M2C_FIELD(dst, s32 *, 0x38) = z;
-}
 
 extern const f32 lbl_80571324;
 static inline s32 SwapAngle_80042D48(f32 v) {
@@ -13719,10 +13704,11 @@ s32 arg3;
     extern f32 lbl_80570FC8;
     void *p;
     f32 f;
+    s32 zero = 0;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = zero;
     f = lbl_80570FC8;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
@@ -13732,7 +13718,7 @@ s32 arg3;
     M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
     M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
     M2C_FIELD(arg0, f32 *, 0x18) = f;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = zero;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
     return arg0;
@@ -13939,7 +13925,7 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
 #pragma opt_strength_reduction reset
 #pragma cplusplus off
 #pragma scheduling 7400
-M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
+M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, f32 *src, s32 arg4) {
  M2C_UNK fn_8039E338(s32,s32,s32);
  M2C_UNK fn_8039E544();
  M2C_UNK fn_8039E528(f32 *, void *);
@@ -13948,15 +13934,14 @@ M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
  s32 fn_8035EB38(s32);
  extern s32 lbl_805709A0;
  f32 m4[12], m3[12], v4[4], v[4], v3[4];
- f32 *src=arg3;
  s32 obj;
- if(type==0) {return fn_8039E338((s32)arg1,(s32)arg1,(s32)arg3);}
- if(type==2) {return fn_8039E544(arg1,arg3);}
+ if(type==0) {return fn_8039E338((s32)arg1,(s32)arg1,(s32)src);}
+ if(type==2) {return fn_8039E544(arg1,src);}
  if(type==4) {
  obj=M2C_FIELD((void*)lbl_805709A0,s32*,0x24);
  if(obj==0) goto end;
  fn_8039E508(m4,fn_8035EB38(obj));
- fn_8039E750(v4,m4,arg3);
+ fn_8039E750(v4,m4,src);
  return fn_8039E544(arg1,v4);
  }
  fn_8039E528(v,arg1);
@@ -13965,7 +13950,7 @@ M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
  obj=M2C_FIELD((void*)lbl_805709A0,s32*,0x24);
  if(obj==0) goto end;
  fn_8039E508(m3,fn_8035EB38(obj));
- fn_8039E750(v3,m3,arg3);
+ fn_8039E750(v3,m3,src);
  {f32 x=v[0]+v3[0], y=v[1]+v3[1], z=v[2]+v3[2];v[0]=x;v[1]=y;v[2]=z;}
  }
  return fn_8039E544(arg1,v);
@@ -31096,30 +31081,47 @@ void fn_8004D714(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_8004D754(void *arg0) {
- f32 value;
- u32 raw;
- u32 flags;
- u32 off;
- u32 count;
- u32 i;
- u32 val;
- void *obj;
- flags=M2C_FIELD(arg0,u32 *,0);
- if((flags&0x40000000)||!(flags&0x10000000)) return;
- raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x14);
- value=fn_80023768(SwapU32_80048E44(raw),M2C_FIELD(arg0,f32 *,0x34),ReadParticleFloat398CC(arg0,0x18),ReadParticleFloat398CC(arg0,0x1C));
- i = 0;
- off = 0;
- val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
- count = ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF);
- while (i < count) {
-  val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
-  val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
-  obj = M2C_FIELD(arg0, void **, 0x30);
-  ((VBase4Update *)obj)->v12(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), value);
-  off += 4;
-  i += 1;
- }
+    u32 flags;
+    void *p;
+    u32 bitsB;
+    f32 rawB;
+    u32 bitsA;
+    f32 rawA;
+    f32 fA;
+    u32 c;
+    f32 value;
+    u32 off;
+    u32 count;
+    u32 i;
+    u32 raw;
+    u32 val;
+    void *obj;
+
+    flags = M2C_FIELD(arg0, u32 *, 0);
+    if ((flags & 0x40000000) || !(flags & 0x10000000)) {
+        return;
+    }
+    p = M2C_FIELD(arg0, void **, 0x2C);
+    rawA = M2C_FIELD(p, f32 *, 0x1C);
+    c = M2C_FIELD(p, u32 *, 0x14);
+    bitsA = __lwbrx(&rawA, 0);
+    fA = *(f32 *)&bitsA;
+    rawB = M2C_FIELD(p, f32 *, 0x18);
+    bitsB = __lwbrx(&rawB, 0);
+    value = fn_80023768(((c << 24) & 0xFF000000) | ((c << 8) & 0xFF0000) | ((c >> 8) & 0xFF00) | ((c >> 24) & 0xFF),
+                        M2C_FIELD(arg0, f32 *, 0x34), *(f32 *)&bitsB, fA);
+    i = 0;
+    off = 0;
+    raw = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    while (i < count) {
+        val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
+        val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
+        obj = M2C_FIELD(arg0, void **, 0x30);
+        ((VBase4Update *)obj)->v12(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), value);
+        off += 4;
+        i += 1;
+    }
 }
 #pragma cplusplus reset
 #pragma auto_inline on
