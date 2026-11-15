@@ -15055,7 +15055,6 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
     } while (remaining>0);
 }
 #pragma global_optimizer reset
-#pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 void fn_803A2EE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
