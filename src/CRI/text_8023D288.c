@@ -4942,7 +4942,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -6403,7 +6403,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 n, remaining, total;
+ s32 remaining, n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6430,8 +6430,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
- total=M2C_FIELD(arg0,s32*,0x10)+arg2;
- M2C_FIELD(arg0,s32*,0x10)=total;
+ M2C_FIELD(arg0,s32*,0x10)+=arg2;
  M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
@@ -6439,7 +6438,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_FIELD(arg3,s32*,0)=0;
  cb=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
  if(cb)cb(M2C_FIELD(arg0,s32*,0x20),-3);
- }
+}
  #pragma global_optimizer reset
  #pragma opt_common_subs reset
 #pragma cplusplus off
