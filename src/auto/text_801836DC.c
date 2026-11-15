@@ -37392,13 +37392,12 @@ void fn_801D0F50(void *arg0) {
 #pragma dont_inline off
 #pragma always_inline on
 void *fn_800CC838(void *, s32, s32);
-static inline void *SameP_801D0FF0(void *p) { return p; }
 static inline void *MakeNode_801D0FF0(void *mem, void *owner) {
     s32 kind = 4;
     if (M2C_FIELD(owner, u32 *, 4) & 0x800) {
         kind = 5;
     }
-    return fn_800CC838(mem, (s32)SameP_801D0FF0(owner), kind);
+    return fn_800CC838(mem, (s32)owner, kind);
 }
 #pragma pop
 #pragma dont_inline off
