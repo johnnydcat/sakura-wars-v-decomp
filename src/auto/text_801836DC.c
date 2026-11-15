@@ -21553,7 +21553,9 @@ static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
 }
 static inline s32 StageKeyIndex_801AD3F0(void *tbl, s32 stage, u32 key) {
     u32 n = M2C_FIELD(tbl, u32 *, 0xB7C);
-    return StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n, stage), StageEntryCountB_801AD3F0(tbl, n, stage), key);
+    u32 c = StageEntryCountB_801AD3F0(tbl, n, stage);
+    u32 *l = StageEntryListB_801AD3F0(tbl, n, stage);
+    return StageListIndexOf_801AD3F0(l, c, key);
 }
 #pragma opt_common_subs off
 extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
