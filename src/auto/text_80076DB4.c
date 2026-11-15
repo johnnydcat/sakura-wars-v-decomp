@@ -447,9 +447,67 @@ static inline void SetupChild776B4(void *owner, u32 v, void **pt3, void **pt4) {
 #pragma opt_propagation on
 #pragma dont_inline off
 #pragma always_inline on
-#pragma opt_common_subs off
+#pragma dont_inline on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
 #pragma dont_inline off
 #pragma always_inline on
+#pragma dont_inline on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma dont_inline off
+#pragma always_inline on
+#pragma opt_common_subs off
 extern "C" void fn_800776B4(void *arg0) {
     extern s32 lbl_8056FDF8;
     extern u8 lbl_8043BBF8[];
@@ -461,7 +519,6 @@ extern "C" void fn_800776B4(void *arg0) {
     void *s2;
     u32 f;
     u32 flags;
-    u32 v;
     s32 mode;
 
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
@@ -544,8 +601,8 @@ extern "C" void fn_800776B4(void *arg0) {
         void *t3;
         void *t4;
         u32 raw = M2C_FIELD(obj, u32 *, 4);
-        v = raw << 24;
-        v = (v & 0xFF00FFFF) | ((raw << 8) & 0xFF0000);
+        u32 v;
+        v = ((raw << 8) & 0xFF0000) | (raw << 24);
         v = (v & 0xFFFF00FF) | ((raw >> 8) & 0xFF00);
         v = (v & 0xFFFFFF00) | (raw >> 24);
         SetupChild776B4(arg0, v, &t3, &t4);
@@ -569,7 +626,7 @@ extern "C" void fn_800776B4(void *arg0) {
     case 31:
     state31:
         M2C_FIELD(arg0, volatile s32 *, 0x34) = 31;
-        mode = M2C_FIELD(arg0, s32 *, 0x40);
+        mode = M2C_FIELD(arg0, volatile s32 *, 0x40);
         if ((u32)(mode - 1) > 1) {
             if (mode != 0) {
                 goto error;
@@ -640,9 +697,25 @@ extern "C" void fn_800776B4(void *arg0) {
         break;
     }
 }
-#pragma always_inline off
-#pragma dont_inline on
 #pragma opt_common_subs reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
 #pragma optimize_for_size reset
 #pragma optimize_for_size reset
 #pragma optimize_for_size reset
