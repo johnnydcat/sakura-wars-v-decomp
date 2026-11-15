@@ -21,18 +21,6 @@ u8 *pixels; void *unkE3C; void *texture; void *unkE44; s32 material; u8 *widths;
 extern u8 lbl_80438A60[];
 #include "stdarg.h"
 typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry803634;
-static inline void SwapEntry803634(SortEntry803634 *a, s32 i, s32 j) {
-    SortEntry803634 tmp;
-    tmp.key = a[i].key;
-    tmp.value = a[i].value;
-    tmp.extra = a[i].extra;
-    a[i].key = a[j].key;
-    a[i].value = a[j].value;
-    a[i].extra = a[j].extra;
-    a[j].key = tmp.key;
-    a[j].value = tmp.value;
-    a[j].extra = tmp.extra;
-}
 
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
