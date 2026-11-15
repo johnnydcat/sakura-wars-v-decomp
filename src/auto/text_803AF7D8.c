@@ -622,19 +622,6 @@ s32 fn_803B034C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
 
-const f64 lbl_80575C78 = 4503599627370496.0;
-typedef union { f64 value; u32 word[2]; } FloatBitsC78;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 UnsignedFloatC78(u32 value) {
-    FloatBitsC78 bits;
-    bits.word[0] = 0x43300000;
-    bits.word[1] = value;
-    return (f32)(bits.value - lbl_80575C78);
-}
-#pragma pop
-
 #pragma fp_contract off
 #pragma dont_inline on
 #pragma push
