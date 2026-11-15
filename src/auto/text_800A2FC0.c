@@ -6158,7 +6158,9 @@ ColorVertex v[4];
 s32 info[8];
 f32 width=lbl_80571D50;
 void *mgr=lbl_805709A0;
-f32 denom,ratio,x=ax,y=ay,left;
+f32 denom,ratio,x=ax;
+const f32 y=ay;
+f32 left;
 u32 color,i;
 if(arg0) {
 fn_8000FC28(); fn_8000FCF8(); fn_8037D40C(arg0,info,0);
@@ -13091,7 +13093,7 @@ void fn_800BC238(void *arg0, void *arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline off
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma cplusplus on
 extern "C" s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
 extern const f32 lbl_80571E40,lbl_80571E80;
