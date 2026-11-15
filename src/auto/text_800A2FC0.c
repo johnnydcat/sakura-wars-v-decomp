@@ -1363,7 +1363,7 @@ s32 fn_800A3568(s32 arg0, const s32 *arg1, u8 *arg2, u32 arg3) {
     s32 fn_800998A0(s32, void *, s32);
     extern const char lbl_803B8C60[];
     u8 *p;
-    u32 size, t, u, a, b;
+    u32 size, u, t, a, b;
 
     if (arg3 >= 0x10) {
         u = 0x10000000;
@@ -4320,7 +4320,7 @@ typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_loop_invariants off
+#pragma opt_lifetimes off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
