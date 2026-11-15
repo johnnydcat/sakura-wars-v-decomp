@@ -1,5 +1,6 @@
 /* Functions from 0x8026E0E8 to 0x80276504, a part of text_8026E0E8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+static inline s64 Widen80270B2C(s32 v) { return v; }
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
