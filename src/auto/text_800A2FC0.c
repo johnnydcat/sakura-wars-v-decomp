@@ -11649,6 +11649,12 @@ void fn_800B8F0C(void *arg0, void *arg1, s32 arg2) {
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma dont_inline off
+static inline void LinkNode_B8F94(FontNodeB8F94 *n, FontNodeB8F94 *prev, FontNodeB8F94 *next) {
+    n->prev = prev;
+    n->next = next;
+    n->unk20 = 0;
+    n->unk1E = 0;
+}
 #pragma opt_strength_reduction off
 s32 fn_800B8F94(void *arg0, s32 arg1) {
 M2C_UNK fn_800177E8(void *,s32);
