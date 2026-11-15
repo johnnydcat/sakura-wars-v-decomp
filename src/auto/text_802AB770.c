@@ -620,8 +620,6 @@ void fn_802AB7A0(s32 arg0) {
 #pragma opt_unroll_loops off
 #pragma push
 #pragma optimization_level 2
-#pragma cplusplus on
-#pragma exceptions on
 void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct {
         f32 a;
