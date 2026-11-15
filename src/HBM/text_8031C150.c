@@ -2474,6 +2474,10 @@ void fn_8031F850(s32 arg0, s32 arg1) {
 #pragma cplusplus off
 void fn_8031F890(void *arg0, void *arg1);
 #pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
 void fn_8031F890(void *arg0, void *arg1) {
     extern u8 lbl_80422F60[];
     extern M2C_UNK lbl_804E7368[24];
@@ -2517,9 +2521,9 @@ void fn_8031F890(void *arg0, void *arg1) {
 
     c334 = 5.0f;
     c31c = 0.5f;
-    c338 = 15.0f;
     c33c = 1.40625f;
     c2e0 = 0.0f;
+    c338 = 15.0f;
 
     entry = (u8 *) arg1;
     obj = (u8 *) arg0;
