@@ -8321,6 +8321,7 @@ void fn_80244ED8(s32 arg0) {
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 #pragma use_lmw_stmw on
+#pragma peephole off
 #pragma cplusplus off
 s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 #pragma cplusplus reset
@@ -8801,21 +8802,21 @@ void fn_80245DA8(void);
 #pragma cplusplus reset
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state;
+ struct { HookState *p; } s;
  struct { s32 *p; } counts;
- state=&lbl_80460E38;
- state->unk0--;
- if(state->unk0!=0) return;
- memset(state->running,0,0x20);
- memset(&state->callbacks[0],0,8);
- memset(&state->callbacks[1],0,8);
- memset(&state->extra[0],0,8);
- memset(&state->extra[1],0,8);
- counts.p=(s32 *)((u8 *)state+0x3C8);
+ s.p=&lbl_80460E38;
+ s.p->unk0--;
+ if(s.p->unk0!=0) return;
+ memset(s.p->running,0,0x20);
+ memset(&s.p->callbacks[0],0,8);
+ memset(&s.p->callbacks[1],0,8);
+ memset(&s.p->extra[0],0,8);
+ memset(&s.p->extra[1],0,8);
+ counts.p=(s32 *)((u8 *)s.p+0x3C8);
  counts.p[0]=0; counts.p[1]=0; counts.p[2]=0;
  counts.p[3]=0; counts.p[4]=0; counts.p[5]=0;
- state->unk3F8=0;
- memset(&state->report,0,8);
+ s.p->unk3F8=0;
+ memset(&s.p->report,0,8);
 }
 #pragma pop
 #pragma push
@@ -10400,9 +10401,9 @@ void fn_80249188(void);
 void fn_80249188(void);
 #pragma cplusplus reset
 void fn_80249188(void) {
-    M2C_UNK VIWaitForRetrace(void);
+    M2C_UNK fn_802BB4A0(void);
     M2C_UNK fn_80245990(s32, s32);
-    M2C_UNK OSResumeThread(volatile void *);
+    M2C_UNK fn_803540A0(volatile void *);
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
     void (*func)(s32);
@@ -10413,11 +10414,11 @@ void fn_80249188(void) {
 
     entry = (volatile u8 *) &p[0x68 / 4];
     while (p[0x9D8 / 4] == 1) {
-        VIWaitForRetrace();
+        fn_802BB4A0();
         tmp = p[0x4C / 4]++;
         fn_80245990(counter[0]++, tmp);
         if (p[0x390 / 4] == 0) {
-            OSResumeThread(&p[0x398 / 4]);
+            fn_803540A0(&p[0x398 / 4]);
             func = (void (*)(s32)) M2C_FIELD(entry, volatile s32 *, 0);
             if (func != NULL) {
                 func(M2C_FIELD(entry, volatile s32 *, 4));
