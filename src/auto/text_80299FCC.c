@@ -1336,8 +1336,6 @@ cur->notify(begin,end);
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma global_optimizer on
-#pragma push
-#pragma opt_lifetimes off
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
@@ -1348,7 +1346,6 @@ fn_803519D0(fn_802A7B20()+0x354);
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
-#pragma pop
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
