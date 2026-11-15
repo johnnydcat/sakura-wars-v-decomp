@@ -4800,7 +4800,6 @@ if(!fn_8037A984(arg0,&cmd4,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x24),M
 #pragma pop
 
 #pragma global_optimizer off
-#pragma peephole off
 s32 fn_8037B180(void *arg0) {
  extern Cmd12 lbl_80439428[];
  extern u8 lbl_803DA160[];
