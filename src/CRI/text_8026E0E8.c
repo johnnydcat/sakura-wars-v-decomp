@@ -1117,6 +1117,11 @@ remaining=1;
 }
 return remaining;
 }
+static inline s32 ReadPacket_802739F4(s32 obj,s32 arg1,s32 size,void (*cb)(void*,s32),void *cbarg,s32 id) {
+s32 remaining=CopyPacket_802739F4(obj,arg1,size);
+if(remaining==1 && cb) cb(cbarg,id);
+return remaining;
+}
 #pragma pop
 typedef struct {
     u8 pad[0xD2C];
@@ -7762,14 +7767,14 @@ s32 fn_802729C4(s32 *arg0) {
  s32 fn_80280634(void *, s32);
  extern u8 lbl_80477270[804];
  extern u8 lbl_803D1CF8[404];
- union { void *p; s32 value; } result;
+ struct {s32 value;} result;
 
  s32 err;
  s32 a, b;
 
  fn_80286564(lbl_80477270, 0, 0xC7);
  fn_8026C190(lbl_80477270, lbl_803D1CF8, 0x190);
- result.p = 0;
+ result.value = 0;
  b = arg0[1];
  a = arg0[0];
  M2C_FIELD(lbl_80477270, s32 *, 0x190) = a;
@@ -7789,7 +7794,7 @@ s32 fn_802729C4(s32 *arg0) {
  M2C_FIELD(lbl_80477270, s32 *, 0x214) = result.value;
  M2C_FIELD(lbl_80477270, s32 *, 0x218) = result.value;
  err = fn_80280634(lbl_80477270 + 0x1B4, arg0[0]);
- if (err != 0) result.p = (void *) err;
+ if (err != 0) result.value = err;
  return result.value;
 }
 #pragma pop
