@@ -301,6 +301,7 @@ typedef struct ChunkHeaderABB80 { u32 magic, size, offset; u16 flags; } ChunkHea
 static inline void ClearChunkFlag_ABB80(u16 v, u8 *p) { s32 x = (u16)((v >> 8) | (v << 8)); x &= ~0x400; M2C_FIELD(p,u16*,12) = (x >> 8) | (x << 8); }
 static inline u16 Swap16_ABB80(u16 x) { return (x >> 8) | (x << 8); }
 static inline u16 GetFlagU16_ABB80(const void *p) { return M2C_FIELD(p, u16 *, 0xC); }
+static inline u32 InitChunkHeader_A3568(u8 *hdr, u32 magic, u32 ver) { M2C_FIELD(hdr, u32 *, 0) = magic; M2C_FIELD(hdr, u32 *, 8) = ver; M2C_FIELD(hdr, u16 *, 0xE) = 0; M2C_FIELD(hdr, u16 *, 0xC) = 0; return ((ver >> 24) | ((ver >> 8) & 0xFF00)) | ((ver << 24) | ((ver << 8) & 0xFF0000)); }
 static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
 static inline s32 GetRes3C_E3108(void *o) { return (M2C_FIELD(o, u32 *, 4) & 0x20000000) ? M2C_FIELD(o, s32 *, 0x3C) : 0; }
 static inline s32 IsHalfChar_BB44C(u8 c) { s32 r = 0; if ((u8)(c + 0xE0) <= 0x5E) r = 1; return r; }
@@ -1367,8 +1368,8 @@ s32 fn_800A3568(s32 arg0, const s32 *arg1, u8 *arg2, u32 arg3) {
 
     if (arg3 >= 0x10) {
         u = 0x10000000;
-        M2C_FIELD(arg2, u32 *, 0) = 0x53504552;
         M2C_FIELD(arg2, u32 *, 8) = u;
+        M2C_FIELD(arg2, u32 *, 0) = 0x53504552;
         M2C_FIELD(arg2, u16 *, 0xE) = 0;
         M2C_FIELD(arg2, u16 *, 0xC) = 0;
         p = (u8 *)arg2 + (((u >> 24) | ((u >> 8) & 0xFF00)) | ((u << 24) | ((u << 8) & 0xFF0000)));
@@ -8396,13 +8397,14 @@ M2C_FIELD(arg0,s32*,0x3C)=60;
 {
 u8 *base=M2C_FIELD(arg0,void**,0x34);
 u64 pos;
-u32 lo;
+u32 lo,hi;
 s32 type=M2C_FIELD(base,s32*,4);
 s32 result=-128;
 s32 fail;
 pos=M2C_FIELD(base,u64*,8);
 pos+=0x3FFF;
 lo=(u32)(pos>>14);
+hi=(u32)(pos>>32);
 lo+=(M2C_FIELD(base,u32*,0x14)*0x1200+0xA09F)>>14;
 lbl_8056FE64=result;lbl_8056FE6C=0;
 M2C_FIELD(arg0,s32*,0xCC)=-1;
