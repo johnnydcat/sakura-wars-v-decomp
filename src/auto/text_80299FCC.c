@@ -1917,20 +1917,20 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
- CallbackNode *node;
- struct { GroupLink *p; } link;
- CallbackGroup *group;
- if(arg0!=0) {
- if(arg0->handle!=0) {
+   CallbackNode *node;
+  struct { GroupLink *p; } link;
+  CallbackGroup *group;
+  if(arg0!=0) {
   if(arg0->handle!=0) {
-   link.p=&arg0->head;
-   while(arg0->count!=0) {
-    group=link.p->next;
-    if(group!=0) {
-     for(node=&group->head;node!=group->head.prev;) {
-      node=node->next;
-      if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
-     }
+   if(arg0->handle!=0) {
+    link.p=&arg0->head;
+    while(arg0->count!=0) {
+     group=link.p->next;
+     if(group!=0) {
+      for(node=&group->head;node!=group->head.prev;) {
+       node=node->next;
+       if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
+      }
      if(&group->count!=0)fn_802B1800(&group->count,0);
     }
     fn_802B1960((s32)&arg0->count,(s32)group);
