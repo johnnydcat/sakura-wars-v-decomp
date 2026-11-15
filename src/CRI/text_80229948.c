@@ -3757,13 +3757,9 @@ void fn_8022D6A8(void *arg0) {
  extern u8 lbl_803CB248[]; extern void (*lbl_80451A9C[])(void *, s32);
  BufRange range, rest;
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
- s32 size;
- BufRange *pr;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
- size=0xC800;
- M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,size,&range);
- size=range.size;
- if(size<=0){
+ M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
+ if(range.size<=0 ? 1 : 0){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
@@ -3771,10 +3767,8 @@ void fn_8022D6A8(void *arg0) {
   char *p; s32 i;
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
-  pr=&rest;
-  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,pr);
-  pr=(BufRange*)range.size;
-  if((s32)pr<0x10){
+  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
+  if(range.size<0x10 ? 1 : 0){
    M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
@@ -4545,7 +4539,7 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 }
 
 #pragma push
-#pragma scheduling off
+#pragma scheduling on
 #pragma push
 #pragma peephole off
 M2C_UNK fn_8022EDE4(s32 arg0) {
