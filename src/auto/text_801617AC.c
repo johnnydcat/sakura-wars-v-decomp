@@ -15,6 +15,11 @@ static inline s32 SwapTag(s32 tag) {
     return __lwbrx(&v, 0);
 }
 
+static inline void SetTag(TagEntry *e, s32 tag) {
+    s32 v = tag;
+    e->tag = __lwbrx(&v, 0);
+}
+
 
 
 
