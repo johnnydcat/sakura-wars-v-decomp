@@ -18538,7 +18538,6 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
     return 1;
 }
 #pragma cplusplus off
-#pragma global_optimizer reset
 #pragma cplusplus off
 
 s32 fn_800C7494(void *arg0, void *arg1) {
