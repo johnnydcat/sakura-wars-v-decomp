@@ -662,7 +662,6 @@ static inline void SetPair8032FA10(s32 *p) {
 }
 #pragma cplusplus reset
 
-#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" void fn_8032FA10(void *arg0) {
     M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
