@@ -17226,7 +17226,7 @@ s32 fn_80141B3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
 extern "C" s32 fn_80141BE0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    typedef union { u64 v; struct { s32 lo, hi; } i; } Word;
+    typedef union { u64 v; struct { s32 hi, lo; } i; } Word;
     typedef s32 (*Fn99C)(void *);
     u64 fn_803AD5E0(void *, s32);
     s32 fn_801CD7AC(void *);
@@ -17242,11 +17242,11 @@ extern "C" s32 fn_80141BE0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s
     u32 i;
 
     w1.v = fn_803AD5E0(arg1, 0);
-    M2C_FIELD(arg0, s32 *, 0x14) = w1.i.lo;
-    M2C_FIELD(arg0, s32 *, 0x18) = w1.i.hi;
+    M2C_FIELD(arg0, s32 *, 0x18) = w1.i.lo;
+    M2C_FIELD(arg0, s32 *, 0x14) = w1.i.hi;
     w2.v = fn_803AD5E0((u8 *) arg0 + 0x14, 0);
-    M2C_FIELD(arg0, s32 *, 0x14) = w2.i.lo;
-    M2C_FIELD(arg0, s32 *, 0x18) = w2.i.hi;
+    M2C_FIELD(arg0, s32 *, 0x18) = w2.i.lo;
+    M2C_FIELD(arg0, s32 *, 0x14) = w2.i.hi;
     idx = fn_801CD8C4((void *) arg0, arg3, fn_801CD7AC((void *) arg0));
     if (idx >= M2C_FIELD(arg2, u32 *, 0x20)) {
         value = 0;
