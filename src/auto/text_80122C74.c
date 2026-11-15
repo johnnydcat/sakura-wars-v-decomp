@@ -4373,7 +4373,8 @@ static const struct {
     f32 w[5][3];
     f32 pad;
 } lbl_803BE118 = {{{1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f}}, 1.0f};
-static const f32 lbl_803BE158[4][4] = {{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f}};
+static const f32 lbl_803BE158[4] = {1.0f,1.0f,1.0f,1.0f};
+static const f32 lbl_803BE168[3][4] = {{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f}};
 #pragma cplusplus reset
 
 #pragma fp_contract off
