@@ -2032,6 +2032,7 @@ fn_802E1240(fn_802D0620);
 
 #pragma opt_lifetimes reset
 #pragma scheduling reset
+#pragma opt_propagation off
 void fn_802D09A0(s32 arg0) {
 void fn_802D33E0(s32,...);
 void fn_802E223C(u16,u8,void*,void (*)(void));
