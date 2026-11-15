@@ -1650,9 +1650,10 @@ void fn_801F151C(void *arg0) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
         return;
     case 0: {
-        struct {u8 *p; s32 i;} q;
+        struct {u8 *p;} q;
+        s32 i;
         s32 r;
-        for (q.p = arg0, q.i = 0; q.i < M2C_FIELD(arg0, s32 *, 0x1B8); q.p += 4, q.i++) {
+        for (q.p = arg0, i = 0; i < M2C_FIELD(arg0, s32 *, 0x1B8); q.p += 4, i++) {
             r = fn_8001BB14(0xD0);
             if (r != 0) {
                 r = fn_8001A024(r, lbl_805743D8);
@@ -2637,7 +2638,8 @@ void fn_801F32E8(void *arg0, s32 arg1) {
         for (j = 0; j < 2; j++) {
             a = fn_80381544((f32) (u32) fn_8039E1C8(0x168)) - 0xB4;
             M2C_FIELD(ep, s32 *, 0x234) = (a << 16) / 360;
-            M2C_FIELD(ep, f32 *, 0x238) = (f32) (u32) fn_8039E1C8(0x1E);
+            z = (f32) (u32) fn_8039E1C8(0x1E);
+            M2C_FIELD(ep, f32 *, 0x238) = z;
             M2C_FIELD(ep, s32 *, 0x248) = fn_80381544((f32) (u32) fn_8039E1C8(0x28)) + 0x1E;
             ep += 0x6C;
         }
@@ -2723,7 +2725,6 @@ extern MoveVector3848 lbl_803C7618;
     f32 sp28[4];
     MoveVector3848 sp18;
     MoveVector3848 sp8;
-    f32 step;
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -2738,7 +2739,6 @@ extern MoveVector3848 lbl_803C7618;
     s32 var_r19;
     s32 var_r4;
 
-    step = lbl_805743D8;
     var_r23 = (u8 *)arg0 + 0x1F4;
     var_r24 = arg0;
     var_r21 = var_r23;
@@ -2751,7 +2751,7 @@ extern MoveVector3848 lbl_803C7618;
         if (temp_r0 < 0) {
             temp_r0_2 = fn_80381544((f32)(u32)fn_8039E1C8(0x5A)) - 45;
             M2C_FIELD(var_r24,s32*,0x234) += (s32)(temp_r0_2 << 16) / 360;
-            temp_r0_2 = M2C_FIELD(var_r24,s32*,0x234);
+            temp_r0_2 = M2C_FIELD(var_r24, s32 *, 0x234);
             var_r4 = (u16) temp_r0_2 | 0xFFFF0000;
             if (temp_r0_2 >= 0) {
                 var_r4 = (u16) temp_r0_2;
@@ -2786,7 +2786,7 @@ extern MoveVector3848 lbl_803C7618;
 if(temp_r0_3 == 1) goto idle;
 goto other;
 moving: {
-            M2C_FIELD(var_r24, f32 *, 0x238) = (f32) (M2C_FIELD(var_r24, f32 *, 0x238) + step);
+            M2C_FIELD(var_r24, f32 *, 0x238) = (f32) (M2C_FIELD(var_r24, f32 *, 0x238) + lbl_805743D8);
             ((M2C_UNK (*)(void *,void *))fn_803A1010)(sp28, var_r22);
             fn_803A11D0(var_r22, var_r22, var_r21);
             if (fn_80377728((u8 *)arg0 + 0x1E4, (u8 *)arg0 + 0x250) < lbl_80574468) {
@@ -2844,7 +2844,7 @@ idle: {
             M2C_FIELD(var_r24, f32 *, 0x1FC) = lbl_805743DC;
             M2C_FIELD(var_r24, f32 *, 0x1F8) = lbl_805743DC;
             M2C_FIELD(var_r24, f32 *, 0x1F4) = lbl_805743DC;
-            M2C_FIELD(var_r24, f32 *, 0x200) = step;
+            M2C_FIELD(var_r24, f32 *, 0x200) = lbl_805743D8;
             M2C_FIELD(var_r24, f32 *, 0x238) = (f32) (M2C_FIELD(var_r24, f32 *, 0x238) + lbl_80574474);
             M2C_FIELD(var_r24, s32 *, 0x248) = (s32) (M2C_FIELD(var_r24, s32 *, 0x248) - 1);
 goto done;
@@ -4787,7 +4787,7 @@ void fn_801F7AD4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x90) = arg1;
 }
 
-#pragma scheduling 750
+#pragma scheduling 860
 void fn_801F7ADC(void *arg0,s32 arg1) {
 s32 fn_801E7ABC(s32); void fn_801F52EC(s32,s32);
 f32 fn_80377728(void*,void*); M2C_UNK fn_803A1010();
@@ -4806,7 +4806,7 @@ case 4: table=(const RouteNode7ADC*)(base+2616); break;
 case 5: table=(const RouteNode7ADC*)(base+3336); break;
 default: M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
-node=table[M2C_FIELD(arg0,s32*,0x68)];
+*(RouteNode7ADC*)&node=*(const RouteNode7ADC*)&table[M2C_FIELD(arg0,s32*,0x68)];
 *(u32*)&point[0]=0; *(u32*)&point[2]=0; *(u32*)&point[1]=0; *(u32*)&point[3]=0;
 point[0]=node.x; point[2]=node.z;
 ((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,point);
