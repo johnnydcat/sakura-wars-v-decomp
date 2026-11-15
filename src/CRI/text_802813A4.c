@@ -4,7 +4,6 @@
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
-typedef struct Pair69F8 { s32 x, y; } Pair69F8;
 
 #pragma push
 #pragma dont_inline off
