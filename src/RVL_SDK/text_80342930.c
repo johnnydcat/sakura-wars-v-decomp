@@ -1501,10 +1501,6 @@ void MEMRemoveListObject(void *arg0, s32 arg1);
 
 s32 MEMGetNextListObject(void *arg0, s32 arg1);
 
-static inline AiTables *AiTables_80342930(void) {
-    return &lbl_80426B88;
-}
-
 #pragma global_optimizer on
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
