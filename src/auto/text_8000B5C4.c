@@ -19820,10 +19820,10 @@ M2C_FIELD(arg0,u32 *,0)|=0x10000000;
 extern "C" 
 static inline void fn_80031924_Apply(void *p, void *obj, f32 s) {
     SetRandomVector((f32 *)((u8 *)obj + 0x30),
-        s * M2C_FIELD(obj, f32 *, 0x44) + SwapF32Pair_8005F35C((f32 *)((u8 *)p + 8)),
-        s * M2C_FIELD(obj, f32 *, 0x48) + SwapF32Pair_8005F35C((f32 *)((u8 *)p + 0x10)),
-        s * M2C_FIELD(obj, f32 *, 0x4C) + SwapF32Pair_8005F35C((f32 *)((u8 *)p + 0x18)),
-        s * M2C_FIELD(obj, f32 *, 0x50) + SwapF32Pair_8005F35C((f32 *)((u8 *)p + 0x20)));
+        s * M2C_FIELD(obj, f32 *, 0x44) + ReadSwapF32((f32 *)((u8 *)p + 8)),
+        s * M2C_FIELD(obj, f32 *, 0x48) + ReadSwapF32((f32 *)((u8 *)p + 0x10)),
+        s * M2C_FIELD(obj, f32 *, 0x4C) + ReadSwapF32((f32 *)((u8 *)p + 0x18)),
+        s * M2C_FIELD(obj, f32 *, 0x50) + ReadSwapF32((f32 *)((u8 *)p + 0x20)));
 }
 
 extern "C" void fn_80031924(void *arg0) {
