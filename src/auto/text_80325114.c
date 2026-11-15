@@ -657,7 +657,7 @@ extern "C" void *memcpy(void *, const void *, unsigned long);
 static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B0(); sp8 = list + 4; fn_803311B0(list, &sp8, node); }
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 750
+#pragma scheduling on
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
