@@ -6920,12 +6920,10 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma scheduling 7450
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s64 sum;
+    s32 carry = arg1 > arg2;
 
-    sum = arg1 > arg2;
     arg1 = arg2;
-    sum = sum + arg0;
-    return (sum << 32) | arg1;
+    return (((s64) carry + arg0) << 32) | arg1;
 }
 #pragma scheduling reset
 
@@ -7756,6 +7754,7 @@ s32 fn_802728E4(s32 *arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 fn_802729C4(s32 *arg0) {
  void fn_80286564(void *, s32, u32);
  void fn_8026C190();
@@ -7764,7 +7763,7 @@ s32 fn_802729C4(s32 *arg0) {
  s32 fn_80280634(void *, s32);
  extern u8 lbl_80477270[804];
  extern u8 lbl_803D1CF8[404];
- struct {s32 value;} result;
+ struct {void *value;} result;
 
  s32 err;
  s32 a, b;
@@ -7776,23 +7775,23 @@ s32 fn_802729C4(s32 *arg0) {
  a = arg0[0];
  M2C_FIELD(lbl_80477270, s32 *, 0x190) = a;
  M2C_FIELD(lbl_80477270, s32 *, 0x194) = b;
- M2C_FIELD(lbl_80477270, s32 *, 0x198) = result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x198) = (s32) result.value;
  M2C_FIELD(lbl_80477270, s32 *, 0x1F8) = 0x5A5A5A5A;
  fn_8027E8C8(lbl_80477270 + 0x19C, b);
  fn_8026FA8C(lbl_80477270 + 0x1B0);
- M2C_FIELD(lbl_80477270, s32 *, 0x1F0) = result.value;
- M2C_FIELD(lbl_80477270, s32 *, 0x1F4) = result.value;
- M2C_FIELD(lbl_80477270, s32 *, 0x1FC) = result.value;
- M2C_FIELD(lbl_80477270, s32 *, 0x200) = result.value;
- M2C_FIELD(lbl_80477270, s32 *, 0x204) = result.value;
- M2C_FIELD(lbl_80477270, s32 *, 0x208) = result.value;
- M2C_FIELD(lbl_80477270, s32 *, 0x20C) = result.value;
- M2C_FIELD(lbl_80477270, s32 *, 0x210) = result.value;
- M2C_FIELD(lbl_80477270, s32 *, 0x214) = result.value;
- M2C_FIELD(lbl_80477270, s32 *, 0x218) = result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x1F0) = (s32) result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x1F4) = (s32) result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x1FC) = (s32) result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x200) = (s32) result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x204) = (s32) result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x208) = (s32) result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x20C) = (s32) result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x210) = (s32) result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x214) = (s32) result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x218) = (s32) result.value;
  err = fn_80280634(lbl_80477270 + 0x1B4, arg0[0]);
- if (err != 0) result.value = err;
- return result.value;
+ if (err != 0) result.value = (void *) err;
+ return (s32) result.value;
 }
 #pragma pop
 
