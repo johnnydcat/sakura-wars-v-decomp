@@ -576,7 +576,7 @@ static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
  slot=slots;
-  for(i=0;i!=32;i+=4,slot+=0x1f4) {
+  for(i=0;i<32;i+=4,slot+=0x1f4) {
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
   if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
   if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
@@ -4253,15 +4253,14 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
-    volatile W8023ED88 *p;
+    volatile W8023ED88 *const p = (volatile W8023ED88 *)lbl_804552B8;
     volatile W8023ED88 t;
 
-    p = (volatile W8023ED88 *)lbl_804552B8;
     t = *p;
     *p = t;
     memset(lbl_80456278, 0, 0x100);
-    M2C_FIELD(p, s32 *, 4) = 0;
-    M2C_FIELD(p, s32 *, 8) = 0;
+    M2C_FIELD((void *)p, s32 *, 4) = 0;
+    M2C_FIELD((void *)p, s32 *, 8) = 0;
     memset((u8 *)p + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
