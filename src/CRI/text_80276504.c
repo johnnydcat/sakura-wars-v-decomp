@@ -9425,7 +9425,7 @@ state=M2C_FIELD((void *)arg0,s32 *,0x54);
 if(state==1) fn_802709C0((s32)arg0,M2C_FIELD((void *)arg0,s32 *,0x1FEC),0);
 else {
 v=CriStopState_8027C940((void *)arg0);
-if(v==0) {result=0;M2C_FIELD((void *)arg0,s32 *,0x58)=result;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;M2C_FIELD((void *)arg0,s32 *,0x54)=result;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=result;}
+if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;M2C_FIELD((void *)arg0,s32 *,0x54)=0;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=0;}
 }
 fn_80271E0C((u8 *)arg0+0x88);
 fn_8026FE60((void *)arg0);
@@ -10317,7 +10317,7 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma optimization_level 1
+#pragma optimization_level 2
 #pragma cplusplus off
 void fn_8027E224(void *arg0);
 #pragma cplusplus reset
