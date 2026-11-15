@@ -5993,7 +5993,8 @@ record=M2C_FIELD(group,s16*,2);count=record;record=__lhbrx(&count,0);M2C_FIELD(g
 record=M2C_FIELD(group,u32*,4);offset=record;record=__lwbrx(&offset,0);M2C_FIELD(group,u32*,4)=record;
 record=(s32)(group+record);
 j=0;
-if(M2C_FIELD(group,s16*,2)>0) {
+k=M2C_FIELD(group,s16*,2);
+if(k>0) {
 for(;j<M2C_FIELD(group,s16*,2);j++) {
 k=M2C_FIELD((u8*)record,u32*,0);a=k;k=__lwbrx(&a,0);M2C_FIELD((u8*)record,u32*,0)=k;
 k=M2C_FIELD((u8*)record,u32*,4);b=k;k=__lwbrx(&b,0);M2C_FIELD((u8*)record,u32*,4)=k;
@@ -9783,7 +9784,7 @@ void *fn_800B5224(void *arg0, u32 arg1) {
 #pragma push
 #pragma global_optimizer on
 #pragma scheduling on
-#pragma opt_propagation off
+#pragma opt_propagation on
 void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0) {
 extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
     TransformB527C *obj=(TransformB527C*)arg1;
