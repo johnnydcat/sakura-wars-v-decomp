@@ -1,8 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 
-typedef struct Tbl6EB54 { s32 m0[4]; s32 m1[4]; char text[0x200]; } Tbl6EB54;
-
 void fn_8039F0F0(f32, f32, const char *, ...);
 #pragma push
 #pragma dont_inline off
