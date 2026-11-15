@@ -18407,7 +18407,7 @@ extern "C" s32 fn_800C6EC8(void *arg0);
 extern "C" s32 fn_800C6EC8(void *arg0) {
     extern s32 lbl_8056FE9C, lbl_8056FEA0;
     extern F32_71F78 lbl_80571F78;
-    void *group, *entry, *tmp, *data;
+    void *group, *entry, *tmp, *data, *p;
     f32 save;
     s32 flag, index, key, idx;
 
@@ -18429,7 +18429,8 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
                 tmp = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x74)[idx], void **, 0x1C);
                 if (tmp != 0 && fn_8001B544((s32)tmp) == 0) {
                     tmp = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x74)[idx], void **, 0x1C);
-                    ((Vobj6EC8 *)tmp)->v0C(M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x18));
+                    p = M2C_FIELD(item, void **, 0x14);
+                    ((Vobj6EC8 *)tmp)->v0C(M2C_FIELD(p, s32 *, 0x18));
                 }
             }
             flag = 1;
@@ -18439,8 +18440,10 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
             idx = fn_800C7494(arg0, (void *)key);
             if (idx >= 0) {
                 tmp = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x74)[idx], void **, 0x1C);
-                if (tmp != 0)
-                    ((Vobj6EC8 *)tmp)->v10(M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x18));
+                if (tmp != 0) {
+                    p = M2C_FIELD(item, void **, 0x14);
+                    ((Vobj6EC8 *)tmp)->v10(M2C_FIELD(p, s32 *, 0x18));
+                }
             }
             flag = 1;
             break;
@@ -18449,8 +18452,10 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
             idx = fn_800C7494(arg0, (void *)key);
             if (idx >= 0) {
                 tmp = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x74)[idx], void **, 0x1C);
-                if (tmp != 0)
-                    ((Vobj6EC8 *)tmp)->v14(M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x18), M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x1C));
+                if (tmp != 0) {
+                    p = M2C_FIELD(item, void **, 0x14);
+                    ((Vobj6EC8 *)tmp)->v14(M2C_FIELD(p, s32 *, 0x18), M2C_FIELD(p, s32 *, 0x1C));
+                }
             }
             flag = 1;
             break;
@@ -18459,8 +18464,10 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
             idx = fn_800C7494(arg0, (void *)key);
             if (idx >= 0) {
                 tmp = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x74)[idx], void **, 0x1C);
-                if (tmp != 0)
-                    ((Vobj6EC8 *)tmp)->v20(M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x18));
+                if (tmp != 0) {
+                    p = M2C_FIELD(item, void **, 0x14);
+                    ((Vobj6EC8 *)tmp)->v20(M2C_FIELD(p, s32 *, 0x18));
+                }
             }
             flag = 1;
             break;
@@ -18486,8 +18493,10 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
             idx = fn_800C7494(arg0, (void *)key);
             if (idx >= 0) {
                 tmp = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x74)[idx], void **, 0x1C);
-                if (tmp != 0)
-                    fn_8001B480((s32)tmp, M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x18), M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x1C), M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x20));
+                if (tmp != 0) {
+                    p = M2C_FIELD(item, void **, 0x14);
+                    fn_8001B480((s32)tmp, M2C_FIELD(p, s32 *, 0x18), M2C_FIELD(p, s32 *, 0x1C), M2C_FIELD(p, s32 *, 0x20));
+                }
             }
             flag = 1;
             break;
@@ -18496,8 +18505,10 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
             idx = fn_800C7494(arg0, (void *)key);
             if (idx >= 0) {
                 tmp = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x74)[idx], void **, 0x1C);
-                if (tmp != 0)
-                    fn_8001B6A0((s32)tmp, M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x18), M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x1C), M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x20), M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x24));
+                if (tmp != 0) {
+                    p = M2C_FIELD(item, void **, 0x14);
+                    fn_8001B6A0((s32)tmp, M2C_FIELD(p, s32 *, 0x18), M2C_FIELD(p, s32 *, 0x1C), M2C_FIELD(p, s32 *, 0x20), M2C_FIELD(p, s32 *, 0x24));
+                }
             }
             flag = 1;
             break;
@@ -18538,6 +18549,7 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
     return 1;
 }
 #pragma cplusplus off
+#pragma opt_propagation reset
 #pragma cplusplus off
 
 s32 fn_800C7494(void *arg0, void *arg1) {
