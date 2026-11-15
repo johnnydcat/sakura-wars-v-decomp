@@ -6161,6 +6161,7 @@ void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
 
 #pragma push
 #pragma global_optimizer off
+#pragma opt_lifetimes off
 #pragma cplusplus off
 void fn_80249CF4(void);
 #pragma cplusplus reset
@@ -6177,9 +6178,9 @@ void fn_80249CF4(void) {
     extern f32 lbl_8046D100[];
     extern f32 lbl_8046D500[];
     register f32 *a;
-    s32 i;
     struct { f32 value; } y;
     f32 v;
+    s32 i;
 
     a = lbl_8046C500;
     for (i = 0; i < 0x100; i++) {
