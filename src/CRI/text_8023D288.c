@@ -4589,18 +4589,18 @@ if(!arg2){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x14E;if
 valid=1;if(M2C_FIELD(arg0,s8*,2)!=1 && M2C_FIELD(arg0,s8*,2)!=0)valid=0;if(!valid)return 0;
 length=M2C_FIELD(arg0,s32*,12);valid2=1;if(length!=0 && length!=10)valid2=0;if(!valid2)return 0;
 if(ReadSlotBusy(base+0x18))return 0;
-if(!arg1){M2C_FIELD(arg0,u8*,2)=1;sub=base+12;sub[4]=1;return 0;}
+if(!arg1){sub=base+12;CriSetReadStat((u8*)arg0,sub,1);return 0;}
 M2C_FIELD(arg0,s32*,0x20)=0;M2C_FIELD(arg0,s32*,8)=arg2;M2C_FIELD(arg0,s32*,0x24)=arg1;
 slot=base+0x18;
 for(i=0;i<40;i++,slot+=0x64)if((s32)slot[0]==1)fn_8023EDFC(slot);
 block=M2C_FIELD(arg0,s32*,0x10);offset=M2C_FIELD(arg0,s32*,0x1C)*block;
 size=M2C_FIELD(arg0,s32*,0x24)*block;length=M2C_FIELD(arg0,s32*,0x14);
-if(offset+size>length){size=length-offset;if(size<0){M2C_FIELD(arg0,u8*,2)=1;sub=base+12;sub[4]=1;return arg1;}}
+if(offset+size>length){size=length-offset;if(size<0){sub=base+12;CriSetReadStat((u8*)arg0,sub,1);return arg1;}}
 aligned=(size+31)&~31;DCInvalidateRange((void*)arg2,aligned);
 if(!lbl_80456270[0])result=fn_80304210((u8*)arg0+0x28,arg2,aligned,offset,fn_8023FBA4,2);
 else result=fn_80304300((u8*)arg0+0x28,arg2,aligned,offset,2);
 if(!result)return 0;
-M2C_FIELD(arg0,u8*,2)=2;sub=base+12;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
+sub=base+12;CriSetReadStat((u8*)arg0,sub,2);return M2C_FIELD(arg0,s32*,0x24);
 }
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
@@ -8253,9 +8253,9 @@ M2C_UNK fn_80244D70(void);
 M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
 #pragma peephole off
-M2C_UNK fn_80244D70(void) {
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
-    extern s32 lbl_80460E50[];
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
@@ -8269,11 +8269,12 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb->fn(((HookCallback *)lbl_80460E50)->arg);
+        cb->fn(HookCallback_GetArgRef(*cb));
     }
-#pragma pop
 }
+#pragma cplusplus reset
 #pragma peephole reset
+#pragma pop
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
