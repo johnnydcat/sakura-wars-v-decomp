@@ -716,16 +716,6 @@ static inline f32 SwapF32Res_80026DE4(f32 *p) {
     return r;
 }
 
-static inline f32 SwapF32PairRes_80026DE4(f32 *p) {
- f32 pair[2];
- f32 raw = *p;
- f32 res;
- pair[0] = raw;
- *(u32 *)&pair[1] = SwapU32p_8004747C(&pair[0]);
- res = pair[1];
- return res;
-}
-
 static inline f32 SwapF32p_8004747C(f32 *p) {
  f32 v;
  u32 u;
@@ -45504,7 +45494,7 @@ void fn_8006E780(void *arg0) {
  p=fn_8007F8AC(mgr,M2C_FIELD(M2C_FIELD(arg0,void**,0x108),s32*,0xf4));
  if(p) o=M2C_FIELD(p,void**,0xb8);
  if(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),void**,8)!=arg0) return;
- p=M2C_FIELD(arg0,void**,0x38);
+ p=(void *)(s32)M2C_FIELD(arg0,s32*,0x38);
  { s32 x=M2C_FIELD(p,s32*,0x18)+M2C_FIELD(p,s32*,0xc)*0x14;
  s.y=M2C_FIELD(p,s32*,0x1c); s.x=x; }
  if(o) {
