@@ -417,10 +417,10 @@ M2C_FIELD(p,u32*,0x276C)=now;
    M2C_FIELD(p,u64*,0x2770)=duration;
    M2C_FIELD(p,s32*,0x2778)=rate;
  if(elapsed!=0){
-     seconds=(f32)elapsed;
+     seconds=fn_80215E78(elapsed);
       rate=M2C_FIELD(p,s32*,0x2778);
     duration=M2C_FIELD(p,u64*,0x2770);
-         M2C_FIELD(p,f32*,0x277C)=fn_80215E78((s64)(duration*(s64)rate))/seconds;
+         M2C_FIELD(p,f32*,0x277C)=fn_80215E78((s64)((s64)rate*duration))/seconds;
 }
 return 0;
 }
@@ -6177,7 +6177,6 @@ s32 cbarg;
 s32 *base,*last,*latest;
 CriTimeRecord76504 *rec;
 s32 mask;
-mask=flags;
 state=M2C_FIELD(self,u8**,0x2068);decoder=M2C_FIELD(state,void**,0);packet=state+0x14;
 M2C_FIELD(self,s32*,0x3908)=0;
 fn_802581E4(decoder,M2C_FIELD(self,s32*,0x3904),M2C_FIELD(self,s32*,0x3900));
@@ -6199,7 +6198,7 @@ if(result)return result;
 if(*status==-2)return 0;
 *status=fn_80257EB0(decoder,packet);
 if(*status)return fn_80272BE8((s32)self,0xff000f05);
-feature=mask&0x40;
+feature=flags&0x40;
 if(feature&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4))){*status=-2;return 0;}
 mode=M2C_FIELD(packet,s32*,0x18);
 if(mode==1)M2C_FIELD(state,s32*,0xfc)=0;
@@ -6225,7 +6224,7 @@ if(M2C_FIELD(self,s32*,0x88)&&M2C_FIELD(self,s32*,0xf4)!=-1)codec=M2C_FIELD(self
 time=fn_80276C7C((u8*)self+0xd98,(u8*)other+0xa0,packet,&queue,changed,&outTime,codec);
 }
 M2C_FIELD(state,s64*,0x100)=outTime;
-if(!(mask&M2C_FIELD(state,s32*,8)))return 0;
+if(!(flags&M2C_FIELD(state,s32*,8)))return 0;
 fn_80276F54(self,packet,M2C_FIELD(state,s32*,0x98));
 mask=M2C_FIELD(state,s32*,0x98);
 enabled=fn_8027E748((s32)self,0x34);
