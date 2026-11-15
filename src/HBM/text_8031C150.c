@@ -3548,7 +3548,6 @@ extern "C" void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
 extern "C" M2C_UNK OSCancelAlarm(void *);
 extern "C" void OSSetAlarmUserData(void *, s32);
 extern "C" void OSSetAlarm(void *, s64, void (*)(void *, void *));
-extern "C" const f64 lbl_803D83B8 = 4503601774854144.0;
 #pragma push
 #pragma opt_common_subs off
 #pragma fp_precision single
