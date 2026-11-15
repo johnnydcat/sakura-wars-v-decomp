@@ -524,14 +524,12 @@ extern const f32 lbl_8057310C;
 s32 i,id;
 fn_8014B810(arg0,19,arg1,0);
 id=200;
-i=0;
-while(i<19) {
+for(i=0;i<19;i++,id++) {
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xE8)=id;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xF0)|=0x1000;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],f32 *,0x1F8)=lbl_8057310C;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],f32 *,0x1FC)=lbl_8057310C;
 i++;
-id++;
 }
 M2C_FIELD(arg0,s32 *,0x4C)=5;
 return 1;
