@@ -28164,7 +28164,7 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 
 #pragma global_optimizer reset
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma opt_common_subs off
 M2C_UNK fn_80047690(s32 *arg0) {
     s32 fn_80381544(f32);
@@ -28182,6 +28182,8 @@ M2C_UNK fn_80047690(s32 *arg0) {
     f32 t;
     f32 scale;
     f32 base;
+    s32 *const self = arg0;
+
     obj = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(obj, u32 *, 0x20);
     t = fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
@@ -28199,9 +28201,9 @@ M2C_UNK fn_80047690(s32 *arg0) {
     t = sp40.y;
     y = fn_80381544(lbl_805713CC * t);
     t = sp40.x;
-    M2C_FIELD(arg0,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
-    M2C_FIELD(arg0,s32 *,0x38) = z;
-    M2C_FIELD(arg0,s32 *,0x34) = y;
+    M2C_FIELD(self,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
+    M2C_FIELD(self,s32 *,0x38) = z;
+    M2C_FIELD(self,s32 *,0x34) = y;
 }
 #pragma pop
 void fn_800477BC(void *arg0) {
@@ -30173,7 +30175,6 @@ void fn_8004B8A0(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_8004B8E0(void *arg0) {
     u32 raw;
-    u32 sw;
     u32 count;
     u32 i;
     f32 scale;
@@ -30185,8 +30186,8 @@ extern "C" void fn_8004B8E0(void *arg0) {
         return;
     }
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
-    sw = ABDA_SWAP32(raw);
-    scale = fn_80023768(sw, M2C_FIELD(arg0, f32 *, 0x34),
+    scale = fn_80023768(ABDA_SWAP32(raw),
+                        M2C_FIELD(arg0, f32 *, 0x34),
                         ReadParticleFloat398CC(arg0, 0x10),
                         ReadParticleFloat398CC(arg0, 0x14));
     raw = *M2C_FIELD(M2C_FIELD(arg0, u32 **, 0x2C), u32 **, 0);
