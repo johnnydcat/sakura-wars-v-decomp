@@ -593,7 +593,13 @@ CRI/text_80230164.c:
 	.text       start:0x80230164 end:0x80232500
 
 CRI/text_80232500.c:
-	.text       start:0x80232500 end:0x8024B788
+	.text       start:0x80232500 end:0x8023CD28
+
+CRI/text_8023CD28.c:
+	.text       start:0x8023CD28 end:0x8023D288
+
+CRI/text_8023D288.c:
+	.text       start:0x8023D288 end:0x8024B788
 
 CRI/text_8024B788.c:
 	.text       start:0x8024B788 end:0x8025DC58
