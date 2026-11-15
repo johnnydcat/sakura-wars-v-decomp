@@ -30,7 +30,7 @@ static Vec3f lbl_803EA5D8 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
 extern const Vec3f lbl_803C9750;
 
-#pragma scheduling 603
+#pragma scheduling 601
 #pragma use_lmw_stmw on
 void fn_8008ED1C(void) {
 const Vec3f *pv;
