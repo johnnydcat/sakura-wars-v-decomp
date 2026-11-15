@@ -4949,7 +4949,6 @@ extern "C" void fn_8037D0E8(s32,s32);
 #pragma global_optimizer on
 #pragma push
 #pragma dont_inline on
-#pragma peephole off
 s32 fn_8037B64C(void *arg0){
 extern Cmd12 lbl_80439428[]; extern u8 lbl_803DA160[];
 Cmd12 cmd1,cmd2,cmd3,cmd4;
@@ -9119,6 +9118,7 @@ v8=M2C_FIELD(arg0,s32*,32);
 v9=M2C_FIELD(arg0,s32*,36);
 v10=M2C_FIELD(arg0,s32*,40);
 v11=M2C_FIELD(arg0,s32*,44);
+s.a=lbl_80439B38;
 *(volatile s32*)&s.count=arg1;
 *(volatile s32*)&s.fields[0]=v0;
 *(volatile s32*)&s.fields[1]=v1;
@@ -9135,8 +9135,7 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(void*volatile*)&s.param=arg2;
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
-*(void*volatile*)&s.a=lbl_80439B38;
-*(void*volatile*)&s.b=lbl_8056B740;
+s.b=lbl_8056B740;
 *(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
