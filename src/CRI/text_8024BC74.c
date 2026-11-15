@@ -7374,7 +7374,8 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
     M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x34F0) = M2C_FIELD(p, s32 *, 0x3C) = 0;
+    M2C_FIELD(p, s32 *, 0x3C) = 0;
+    M2C_FIELD(p, s32 *, 0x34F0) = 0;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -16720,3 +16721,7 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+
+s32 lbl_8046E678[1];
+s32 lbl_8046E67C;
+s32 lbl_8046E680[8];
