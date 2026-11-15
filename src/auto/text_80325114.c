@@ -97,6 +97,8 @@ typedef struct {
     u32 ntrans : 4;
     u32 nlayer : 4;
 } Header8032;
+typedef struct { u32 a, b; } WordPair8032;
+typedef struct { WordPair8032 p0; f32 f; WordPair8032 p1; } JointEntry8032;
 typedef struct { u32 w0, w1; f32 f2; u32 w3, w4; } Entry8032;
 typedef struct { u8 b0, b1, b2, b3; } QuadByte8032;
 typedef struct { u8 b0, b1, b2, b3; u32 w1, w2; u8 b4, b5, b6, b7; } TexEntry8032;
@@ -1253,16 +1255,15 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     u8 *tsrc;
     u8 *rsrc;
     u32 cur;
-    bool b27, b25;
-    u8 b24, b23, b12;
+    u8 b12, b23, b24, b25, b27;
     u32 njr, ntr, nur;
     u8 *q;
     u8 *d2;
     u8 *s2;
     u32 i;
     u8 ii;
-    Counts8032 *h;
-    Counts8032 c;
+    Header8032 *h;
+    Header8032 c;
     VFn8032 fn;
     void *res;
     LayoutGroupList8032 *lst;
@@ -1311,7 +1312,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     ((Words3C8032 *) arg0)->w48 = M2C_FIELD(arg1, s32 *, 0x38);
 
     tbl = arg1 + 0x40;
-    h = (Counts8032 *) (arg1 + 0x3C);
+    h = (Header8032 *) (arg1 + 0x3C);
     c = *h;
     off = c.nlayer * 4 + 0x40;
     tsrc = arg1 + off;
@@ -1330,9 +1331,9 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     b12 = c.b12;
     b23 = c.b23;
     nj = 3;
-    b25 = c.b25;
+    b25 = (c.opt & 1) != 0;
     b24 = c.b24;
-    b27 = c.b27;
+    b27 = (c.opt & 4) != 0;
     if (njr <= 3) nj = njr;
     ntr = c.ntr;
     nt = 4;
