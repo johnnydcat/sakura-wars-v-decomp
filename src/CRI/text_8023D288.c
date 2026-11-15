@@ -4945,7 +4945,6 @@ extern "C" void fn_8023FDC0(void *arg) {
         M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
-#pragma scheduling reset
 #pragma cplusplus reset
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 Ret80240B80 fn_80240B80();
