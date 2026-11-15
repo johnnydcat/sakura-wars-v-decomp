@@ -8399,7 +8399,7 @@ u64 pos;
 u32 lo,hi;
 s32 type=M2C_FIELD(base,s32*,4);
 s32 result=-128;
-s32 fail=0;
+s32 fail;
 pos=M2C_FIELD(base,u64*,8);
 pos+=0x3FFF;
 lo=(u32)(pos>>14);
@@ -8407,6 +8407,7 @@ hi=(u32)(pos>>32);
 lo+=(M2C_FIELD(base,u32*,0x14)*0x1200+0xA09F)>>14;
 lbl_8056FE64=result;lbl_8056FE6C=0;
 M2C_FIELD(arg0,s32*,0xCC)=-1;
+fail=0;
 if(fn_800B379C(arg0,fn_80348EE0((s32)lo,type,(u8*)arg0+0xCC,fn_800B377C,(u8*)arg0+0xD0))){
 M2C_FIELD(arg0,s32*,0x1E8)=fail;
 goto error;
@@ -17121,6 +17122,34 @@ extern "C" void fn_800C4360(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void ScnPass1Elem(void *arg0, void *elem) {
+    u32 j;
+    s32 v;
+
+    j = 0;
+    while (j < M2C_FIELD(M2C_FIELD(elem, void **, 0x14), u32 *, 0x30)) {
+        if (M2C_FIELD(M2C_FIELD(elem, void **, 0x14), s32 *, 0x40) != 0) {
+            v = ScnPair2C(elem, j, 0);
+            if (v != 0 && M2C_FIELD(elem, ScnPair **, 0x1C)[j].a != 0 && fn_800C24F4(elem, j) != 0) {
+                fn_800C2438(elem, M2C_FIELD(arg0, s32 *, 0x20), j);
+            }
+            v = ScnPair2C(elem, j, 1);
+            if (v != 0 && M2C_FIELD(elem, ScnPair **, 0x1C)[j].b != 0 && fn_800C2634(elem, j) != 0) {
+                fn_800C2588(elem, M2C_FIELD(arg0, s32 *, 0x20), j);
+            }
+        } else {
+            v = ScnPair2C(elem, j, 0);
+            if (v != 0 && M2C_FIELD(elem, ScnPair **, 0x1C)[j].a != 0 && fn_800C218C(elem, j) != 0) {
+                fn_800C26B8(elem, M2C_FIELD(arg0, s32 *, 0x20), j);
+            }
+        }
+        j++;
+    }
+}
+#pragma pop
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 extern "C" s32 fn_800C43FC(void *arg0) {
