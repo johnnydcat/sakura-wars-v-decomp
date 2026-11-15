@@ -9925,8 +9925,8 @@ void fn_800B5660(void *arg0) {
     f32 cur;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        cnt = ((u32 *) lbl_8043B210)[0];
-        coef = ((f32 *) lbl_8043B210)[17];
+        cnt = lbl_8043B210[0];
+        coef = M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
         speed = M2C_FIELD(arg0, f32 *, 0x48);
         prior = M2C_FIELD(arg0, f32 *, 0x3C);
         converted = (f32)cnt;
@@ -19833,6 +19833,7 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
+#pragma scheduling 601
 M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
