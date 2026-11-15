@@ -716,7 +716,6 @@ s32 fn_8016281C(void *arg0) {
     s32 fn_801CC804(s32);
     s32 fn_8019F8C0(void *);
     extern u32 lbl_803C0780[];
-    u32 n;
     s32 res0;
     s32 i;
     s32 res;
@@ -857,6 +856,7 @@ s32 fn_8016281C(void *arg0) {
     }
     }
     {
+        u32 n;
         found = FindStageEntry2816();
         n = found ? M2C_FIELD(found, u32 *, 4) : 0;
         if (n >= 2) {
@@ -3737,7 +3737,7 @@ extern "C" void *fn_80168DAC(void *);
 #pragma cplusplus off
 #pragma push
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 void *fn_80168DAC(void *arg0) {
 void fn_801CD6E4(void *);
 extern s32 lbl_80403580[];
@@ -8866,9 +8866,9 @@ switch(mode){default:axis=lbl_80573258;break;case 1:axis=M2C_FIELD(lbl_8056FFBC,
 if(M2C_FIELD(entry,s32*,0)==2){
 fn_803A1100(&neg1,entry+0x80);
 fn_803A12B0(&t2,&neg1,lbl_8057326C*axis);delta1=t2;
-M2C_FIELD(arg0,f32*,0x88)=M2C_FIELD(arg0,f32*,0x88)+delta1.x;
-M2C_FIELD(arg0,f32*,0x8c)=M2C_FIELD(arg0,f32*,0x8c)+delta1.y;
-M2C_FIELD(arg0,f32*,0x90)=M2C_FIELD(arg0,f32*,0x90)+delta1.z;
+M2C_FIELD(arg0,f32*,0x88)+=delta1.x;
+M2C_FIELD(arg0,f32*,0x8c)+=delta1.y;
+M2C_FIELD(arg0,f32*,0x90)+=delta1.z;
 fn_803787CC((u8*)arg0+0x88,(u8*)arg0+0x88,&bounds);
 }else{
 rate=lbl_80573258;
@@ -8884,9 +8884,9 @@ switch(mode){default:axis2=lbl_80573258;break;case 1:axis2=M2C_FIELD(lbl_8056FFB
 if(M2C_FIELD(entry,s32*,0)==1){
 fn_803A1100(&neg2,entry+0x80);
 fn_803A12B0(&t3,&neg2,lbl_8057326C*axis2);delta2=t3;
-M2C_FIELD(arg0,f32*,0x88)=M2C_FIELD(arg0,f32*,0x88)+delta2.x;
-M2C_FIELD(arg0,f32*,0x8c)=M2C_FIELD(arg0,f32*,0x8c)+delta2.y;
-M2C_FIELD(arg0,f32*,0x90)=M2C_FIELD(arg0,f32*,0x90)+delta2.z;
+M2C_FIELD(arg0,f32*,0x88)+=delta2.x;
+M2C_FIELD(arg0,f32*,0x8c)+=delta2.y;
+M2C_FIELD(arg0,f32*,0x90)+=delta2.z;
 fn_803787CC((u8*)arg0+0x88,(u8*)arg0+0x88,&bounds);
 }else{
 rate2=lbl_80573258;
