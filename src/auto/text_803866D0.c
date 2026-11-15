@@ -9602,7 +9602,6 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma auto_inline off
-#pragma opt_lifetimes off
 M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip){
 s32 n9;u32 tiles9,y9,x9;
 u8 *data=(u8*)dataArg;u8 *src;u32 width=widthArg;
@@ -15045,7 +15044,7 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
         for (i=0; i<width && remaining>0; i++,remaining--,dest+=16)
             fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)callback5);
         for (; i<count && remaining>0; i++,remaining--,dest+=16)
-            fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)fn_803A2C60);
+            fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)&fn_803A2C60);
     } while (remaining>0);
 }
 #pragma global_optimizer reset
