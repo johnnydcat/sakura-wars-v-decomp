@@ -501,7 +501,6 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma opt_common_subs off
 #pragma scheduling reset
 #pragma scheduling 7455
-#pragma opt_lifetimes off
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     s32 data;
     s32 cmd;
