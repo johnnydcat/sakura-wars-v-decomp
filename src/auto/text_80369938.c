@@ -2239,7 +2239,7 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    M2C_FIELD((s32)arg0, f32 *, 0x68) = (f32) farg1;
+    *(volatile f32 *) ((u8 *) arg0 + 0x68) = farg1;
     if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
@@ -2303,9 +2303,9 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  extern const s32 lbl_803D9CF0[];
  extern s32 lbl_805709A0;
  void *ctx=(void*)lbl_805709A0;
- u8 *p4;
- s32 *p5;
+ s32 *p5=arg5;
  u8 *out;
+ u8 *p4=(u8*)arg4;
  s32 p3=arg3,p2=arg2,p1=arg1;
  void *p0=arg0;
  s32 zero;
@@ -2313,8 +2313,6 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  s32 one=1;
  u8 *buf;
  s32 size,mode;
- p4=(u8*)arg4;
- p5=arg5;
  zero=0;
  while(p0) {
  if(fn_8036ABB4(p0)||fn_8036AD0C(p0)||M2C_FIELD(p0,s32*,0xC0)) {
@@ -3839,7 +3837,7 @@ SetBoxVertex(buf+56,low[0],high[1],high[2]);
 buf[59]=lbl_8057571C;
 SetBoxVertex(buf+60,high[0],high[1],high[2]);
 buf[63]=lbl_8057571C;
-saved=M2C_FIELD(M2C_FIELD((short)ctx,void **,0x120),s32 *,32);
+saved=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32);
 fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=color;
 r1=fn_80362440(buf,10,arg1);
@@ -3960,7 +3958,7 @@ idx+=rows;
 }else{
 sinv=fn_8039DFA8(pos);
 cosv=fn_8039DFF4(pos);
-zc=farg0+sz.value*cosv;
+zc=sz.value*cosv+farg0;
 fx=sx.value*sinv;
 fy=sy.value*sinv;
 dstrow=tmprow;
