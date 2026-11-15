@@ -196,17 +196,17 @@ void fn_80092828(void *arg0) {
     f32 fn_80293440(f32);
     f32 fn_8039DFF4(s32);
     f32 fn_8039DFA8(s32);
-    struct {const f32 *p;} angles;
-    struct {const f32 *p;} dirs;
-    struct {const s8 (*p)[5];} idxmap;
-    u8 *base;
     struct {u8 *p;} globals;
+    struct {const s8 (*p)[5];} idxmap;
+    struct {const f32 *p;} dirs;
+    struct {const f32 *p;} angles;
+    u8 *base;
     Sub8009 *p;
     s32 i, idx1, idx2, angle;
     f32 scale, f27, f26, f0, f1, f2;
 
     base = (u8 *)lbl_803B8678;
-    globals.p = lbl_8043B210;
+globals.p=lbl_8043B210;
     idxmap.p = (const s8 (*)[5])(base + 0x50);
     dirs.p = (const f32 *)(base + 0x40);
     angles.p = (const f32 *)(base + 0x28);
@@ -219,7 +219,7 @@ void fn_80092828(void *arg0) {
             idx1 = 5;
             idx2 = 4;
         }
-        scale = Conv80092(M2C_FIELD(lbl_8043B210, u32 *, 0));
+        scale = (f32)M2C_FIELD(lbl_8043B210, u32 *, 0);
         M2C_FIELD(p->obj, f32 *, 0x2C) = scale * M2C_FIELD(globals.p, f32 *, 0x44);
         p->unk98 = fn_80092AF8(arg0, (s16)fn_8037F71C(p->obj, idx1), p->unk98);
         p->unk9C = fn_80092AF8(arg0, -(s16)fn_8037F71C(p->obj, idx2), p->unk9C);
@@ -1014,6 +1014,7 @@ goto idle;
 }
 M2C_FIELD(arg0,void**,0x64)=0;
 }
+#pragma scheduling reset
 #pragma opt_common_subs on
 
 #pragma dont_inline on
