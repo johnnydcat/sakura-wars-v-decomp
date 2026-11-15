@@ -4,8 +4,6 @@
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
-typedef struct CriFsGrp8023F4B4 { s32 value; u8 status; u8 pad[7]; } CriFsGrp8023F4B4;
-typedef struct CriFsBase8023F4B4 { u8 pad0[4]; void *cb; s32 ctx; CriFsGrp8023F4B4 grp; } CriFsBase8023F4B4;
 
 #pragma push
 #pragma dont_inline off
