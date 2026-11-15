@@ -10560,6 +10560,7 @@ void fn_80249358(void) {
 }
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
+static inline volatile s32 *CriSettings802494A4(void);
 static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
     OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
 }
