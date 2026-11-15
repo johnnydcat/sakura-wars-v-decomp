@@ -21561,12 +21561,6 @@ static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
 
     return -1;
 }
-static inline s32 StageIndexB_801AD3F0(void *t, s32 stage, u32 key) {
-    u32 n = M2C_FIELD(t, u32 *, 0xB7C);
-    u32 cnt = StageEntryCountB_801AD3F0(t, n, stage);
-    u32 *list = StageEntryListB_801AD3F0(t, n, stage);
-    return StageListIndexOf_801AD3F0(list, cnt, key);
-}
 #pragma opt_common_subs off
 extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
     typedef struct { f32 x, y, z, w; } V4b;
