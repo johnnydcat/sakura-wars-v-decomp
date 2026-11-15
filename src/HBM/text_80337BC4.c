@@ -989,15 +989,17 @@ M2C_UNK fn_80339540(void *arg0) {
 #pragma opt_common_subs off
 #pragma opt_common_subs on
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 void fn_803395D0(void) {
     s32 fn_8035A570(void);
     extern void *lbl_804E7AE8[];
     AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
+    AlarmEntry *base;
     s32 i;
 
     if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        table->unk4 = table->unk8;
+        base = &table->unk8[0];
+        table->unk4 = base;
         for (i = 0; i < 16; i++) {
             table->unk4[i].unk8 = 0;
         }
