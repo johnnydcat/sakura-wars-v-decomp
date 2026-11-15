@@ -13,10 +13,10 @@ static inline f32 FSelect(register f32 value, register f32 ge_zero, register f32
 /* nw4r::ut::Rect and Rect::Normalize */
 typedef struct UtRect_802B1800 { f32 left, top, right, bottom; } UtRect_802B1800;
 static inline void UtRect_Normalize(UtRect_802B1800 *rect) {
-    f32 b = rect->bottom;
-    f32 t = rect->top;
     f32 l = rect->left;
+    f32 t = rect->top;
     f32 r = rect->right;
+    f32 b = rect->bottom;
 
     rect->left = FSelect(r - l, l, r);
     rect->right = FSelect(r - l, r, l);
