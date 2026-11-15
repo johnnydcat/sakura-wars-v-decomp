@@ -23,6 +23,12 @@ static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
 static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
 static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
+static inline void CopyVec3_Set(CopyVec3 *dst, const CopyVec3 *src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
 void fn_80097F10(void) {
     extern const CopyVec3 lbl_803C9750;
     s32 *d = (s32 *)&lbl_803EAE60;
