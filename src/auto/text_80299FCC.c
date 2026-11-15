@@ -1917,7 +1917,7 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
-   CallbackNode *node;
+ struct { CallbackNode *p; } node;
   struct { GroupLink *p; } link;
   CallbackGroup *group;
   if(arg0!=0) {
@@ -1927,9 +1927,9 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
     while(arg0->count!=0) {
      group=link.p->next;
      if(group!=0) {
-      for(node=&group->head;node!=group->head.prev;) {
-       node=node->next;
-       if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
+      for(node.p=&group->head;node.p!=group->head.prev;) {
+       node.p=node.p->next;
+       if(node.p!=0 && node.p->func!=0) node.p->func(node.p->arg0,node.p->arg1,node.p->arg2);
       }
      if(&group->count!=0)fn_802B1800(&group->count,0);
     }
@@ -2058,6 +2058,7 @@ s32 fn_8029C920(void *arg0) {
 #pragma pop
 
 #pragma push
+#pragma opt_dead_code on
 #pragma opt_propagation off
 #pragma global_optimizer on
 void fn_8029C9F0(GroupList *arg0,s32 arg1){
@@ -2065,7 +2066,7 @@ M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_803426F0(s32,s32);s32 fn_80342610(s32,s32);
 void *fn_80342450(s32,s32,s32);M2C_UNK fn_802B1930(s32,s32*,void*);
 s32 pos1,pos2;void *block,*nn;GroupLink *link;
-if(arg1==0){if(arg0->count)link=&arg0->head;while(arg0->count!=0){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos1=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos1,nn);}}
+if(arg1==0){if(arg0->count!=0)link=&arg0->head;while(arg0->count!=0){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos1=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos1,nn);}}
 else {if(arg1<arg0->count)link=&arg0->head;while(arg1<arg0->count){CallbackGroup *group=link->next;if(group){CallbackNode *node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_803426F0(arg0->handle,arg1);fn_80342610(arg0->handle,arg0->count);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos2=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos2,nn);}}
 }
 #pragma pop
@@ -3028,17 +3029,17 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK OSGetAlarmUserData(s32);
     void OSCancelAlarm(void *);
+    void *level;
     u8 *obj;
-    s32 level;
 
-    level = OSDisableInterrupts();
+    level = (void *)OSDisableInterrupts();
     obj = (u8 *)OSGetAlarmUserData(arg0);
     if (obj[7] != 0) {
         OSCancelAlarm(obj + 0x40);
         obj[6] = 0;
     }
     obj[7] = 0;
-    OSRestoreInterrupts(level);
+    OSRestoreInterrupts((s32)level);
 }
 
 #pragma dont_inline off
@@ -3283,6 +3284,7 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
+    s32 zero;
     s32 i;
 
     fn_80298900();
@@ -3305,11 +3307,9 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
+    zero = 0;
     for (i = 0; i < 16; i++) {
-        s32 z;
-        z = 0;
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = z;
-        z++;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
     }
 }
 #pragma opt_common_subs reset
@@ -3653,7 +3653,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   fn_803519D0(fn_802A7B20()+0x354);
   busy=0;
   i=0;
-  empty=(void*)busy;
+  empty=NULL;
   offset=0;
   for(; i<16; i++, offset+=4) {
    slot=(void *)((u32)arg0+offset);
