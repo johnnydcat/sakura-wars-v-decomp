@@ -7437,7 +7437,7 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
 #pragma peephole off
 #pragma optimization_level 4
 #pragma global_optimizer off
-#pragma peephole off
+#pragma peephole on
 s32 fn_8037FF10(s32 arg0) {
  M2C_UNK fn_802C1A30(void*,void*);
  M2C_UNK fn_802C6C00(void*);
