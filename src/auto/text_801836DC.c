@@ -5093,7 +5093,7 @@ void fn_8018A8E0(void *arg0) {
                 }
             }
             actorA = M2C_FIELD(arg0, void **, 0x88);
-            valid2.value=0;kind=M2C_FIELD(actorA, s32 *, 0x94);if(kind>=2){if(kind<7)valid2.value=1;}
+            valid2.value=0;kind=M2C_FIELD(actorA, s32 *, 0x94);if(kind>=2&&kind<7)valid2.value=1;
             if (valid2.value) {
                 actorB=M2C_FIELD(arg0,void**,0x90);valid3.value=0;kind=M2C_FIELD(actorB,s32*,0x94);if(kind>=2){if(kind<7)valid3.value=1;}
             if (valid3.value) {
