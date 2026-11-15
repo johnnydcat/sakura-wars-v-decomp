@@ -9874,7 +9874,7 @@ s32 fn_802869F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x64);
 }
 
-#pragma opt_propagation on
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
