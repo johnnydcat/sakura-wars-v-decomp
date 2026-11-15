@@ -4237,12 +4237,10 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
-    volatile W8023ED88 t;
     W8023ED88 *p;
 
+    TouchW8023ED88((volatile W8023ED88 *)lbl_804552B8);
     p = (W8023ED88 *)lbl_804552B8;
-    t = *p;
-    *p = t;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
@@ -8795,7 +8793,7 @@ void fn_80245CF0(void) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma peephole off
+#pragma peephole on
 #pragma opt_propagation off
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
@@ -8809,7 +8807,7 @@ void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state;
  struct { s32 *p; } counts;
- state=&lbl_80460E38;
+ state=(HookState *)&lbl_80460E38.unk0;
  state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
