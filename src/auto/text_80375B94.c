@@ -9397,7 +9397,6 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
 #pragma opt_propagation on
 #pragma opt_common_subs on
 #pragma opt_strength_reduction on
-#pragma scheduling 7400
 M2C_UNK fn_80383BFC(s32 arg0_,s32 arg1,s32 arg2_) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B58[],lbl_8056B760[];
@@ -9419,25 +9418,25 @@ v8=M2C_FIELD(arg0,s32*,32);
 v9=M2C_FIELD(arg0,s32*,36);
 v10=M2C_FIELD(arg0,s32*,40);
 v11=M2C_FIELD(arg0,s32*,44);
-M2C_FIELD(&s,volatile s32*,0xA8)=arg1;
-M2C_FIELD(&s,volatile s32*,0x0)=v0;
-M2C_FIELD(&s,volatile s32*,0x4)=v1;
-M2C_FIELD(&s,volatile s32*,0x8)=v2;
-M2C_FIELD(&s,volatile s32*,0xC)=v3;
-M2C_FIELD(&s,volatile s32*,0x10)=v4;
-M2C_FIELD(&s,volatile s32*,0x14)=v5;
-M2C_FIELD(&s,volatile s32*,0x18)=v6;
-M2C_FIELD(&s,volatile s32*,0x1C)=v7;
-M2C_FIELD(&s,volatile s32*,0x20)=v8;
-M2C_FIELD(&s,volatile s32*,0x24)=v9;
-M2C_FIELD(&s,volatile s32*,0x28)=v10;
-M2C_FIELD(&s,volatile s32*,0x2C)=v11;
-M2C_FIELD(&s,void*volatile*,0xA4)=arg2;
-M2C_FIELD(&s,volatile s32*,0xA0)=0;
-M2C_FIELD(&s,volatile s32*,0x9C)=0;
-M2C_FIELD(&s,void*volatile*,0x30)=lbl_80439B58;
-M2C_FIELD(&s,void*volatile*,0x34)=lbl_8056B740;
-M2C_FIELD(&s,void*volatile*,0x98)=NULL;
+*(volatile s32*)&s.count=arg1;
+*(volatile s32*)&s.fields[0]=v0;
+*(volatile s32*)&s.fields[1]=v1;
+*(volatile s32*)&s.fields[2]=v2;
+*(volatile s32*)&s.fields[3]=v3;
+*(volatile s32*)&s.fields[4]=v4;
+*(volatile s32*)&s.fields[5]=v5;
+*(volatile s32*)&s.fields[6]=v6;
+*(volatile s32*)&s.fields[7]=v7;
+*(volatile s32*)&s.fields[8]=v8;
+*(volatile s32*)&s.fields[9]=v9;
+*(volatile s32*)&s.fields[10]=v10;
+*(volatile s32*)&s.fields[11]=v11;
+*(void*volatile*)&s.param=arg2;
+*(volatile s32*)&s.zero2=0;
+*(volatile s32*)&s.zero1=0;
+*(void*volatile*)&s.a=lbl_80439B58;
+*(void*volatile*)&s.b=lbl_8056B740;
+*(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return (s32)s.result;
