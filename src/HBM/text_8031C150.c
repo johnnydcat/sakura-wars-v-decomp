@@ -3902,7 +3902,6 @@ static inline u8 __OSf32tou8(register f32 arg) {
 static inline void HbmSetColorElement_80324700(HBMAnimatedPane *pane, u8 color, s32 elem) {
     pane->SetColorElement(elem, color);
 }
-#pragma scheduling off
 extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
     f32 fn_80324140(void*,u32,f32);
