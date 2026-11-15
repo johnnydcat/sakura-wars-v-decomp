@@ -126,7 +126,10 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void SCGetBtDeviceInfoArray(void *);
 
+#pragma push
+#pragma pool_data on
 f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
+#pragma pop
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
@@ -1836,7 +1839,8 @@ s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
 AdpcmScaleTable table;
 s32 hi, mid;
-s32 i,sign,b2,b1,b0,qpart,base,spart,hpart;
+s32 i,sign,b2,b1,b0,spart,hpart;
+register s32 qpart,base;
 s32 predictor,step,delta,remainder,half,quarter;
 table=lbl_803D7AE0;
 memset(output,0,(count+1)/2);
@@ -1850,13 +1854,13 @@ remainder=__abs(sample-predictor);
 if(remainder>=step){b2=1;remainder-=step;}
 half=step/2;if(remainder>=half){b1=1;remainder-=half;}
 quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
-base=quarter/2;qpart=quarter*b0;spart=step*b2;hpart=half*b1;
+qpart=quarter*b0;base=quarter/2;spart=step*b2;hpart=half*b1;
 delta=(1-sign*2)*((qpart+spart)+(base+hpart));
 if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
 predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
 hi=b2*4; mid=b1*2;
 output[i/2]|=(u8)(sign*8+(b0+(hi+mid)))<<(((i&1)-1)&4);
-step=(s32)(step*table.scale[mid+(b0+hi)]);
+step=(s32)(step*table.scale[(b0+hi)+mid]);
 if(step<=127)step=127;if(step>=0x6000)step=0x6000;
 }
 state[0]=predictor;state[1]=step;state[2]=delta;state[3]=remainder;state[4]=half;state[5]=quarter;
@@ -3744,7 +3748,7 @@ f32 offX,offY,base,angleX,angleY;
 const u8 *msg;
 f32 *cal; s32 channelOffset;
 state=lbl_804A6CD0[arg0];
-cal=(f32*)lbl_804AA400;channelOffset=arg0*4;
+cal=lbl_804AA400;channelOffset=arg0*4;
 msg=(u8*)lbl_804178C0;
 *(u32*)dx=lbl_805752D0;*(u32*)dy=lbl_805752D8;
 data=M2C_FIELD(state,u8**,0x974);
@@ -4211,8 +4215,8 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
  void fn_802CC4E0(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
- u8 *strings=(u8*)lbl_804178C0;
  s32 index=(u8)arg0*4;
+ u8 *strings=(u8*)lbl_804178C0;
  u8 *p=*(u8**)((u8*)lbl_804A6CD0+index);
  s32 level;
  u32 high,word;
@@ -4231,8 +4235,9 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  }
  M2C_FIELD(p,s32*,0x8bc)=0;
  }
- word=M2C_FIELD(p,u32*,0x978);low=word;high=word>>16;
+ word=M2C_FIELD(p,u32*,0x978);low=word;
  count=(arg1[3]>>4)+1;address=(arg1[4]<<8)|arg1[5];
+ high=word>>16;
  offset=address-low;
  if(address>=low && address<=low+M2C_FIELD(p,u16*,0x980)){
  memcpy(M2C_FIELD(p,u8**,0x974)+offset,arg1+6,count);
@@ -4455,7 +4460,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      ((ClStatus *) (*status))->button = ((d[4] << 8) | d[5]) ^ 0xFFFF;
+      { ClStatus *c = (ClStatus *) (*status); u16 *bp = &c->button; u16 hi = d[4]; *bp = (u16) ((d[5] | (hi << 8)) ^ 0xFFFF); }
       break;
 
   }
