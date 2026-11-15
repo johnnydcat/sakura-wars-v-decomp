@@ -1251,6 +1251,22 @@ static inline void HookReport(HookState *state, const u8 *message) {
         }
     }
 }
+static inline void HookReportInvokeFn(void *report, void *message) {
+    void (*fn)(s32, void *) = M2C_FIELD(report, void (**)(s32, void *), 0);
+    fn(M2C_FIELD(report, s32 *, 4), message);
+}
+static inline void HookReport2(HookState *state, const u8 *message) {
+    void fn_80249920(s32, M2C_UNK, s32, s32);
+
+    if (message == NULL) {
+        HookReportInvokeFn(&state->report, NULL);
+    } else {
+        fn_80249920((s32) state->message, 0x100, (s32) message, 0xFF);
+        if (state->report.fn != NULL) {
+            HookReportInvokeFn(&state->report, state->message);
+        }
+    }
+}
 static inline s32 RunCallbacks(s32 type) {
     struct HookSlot *slot;
     s32 i;
@@ -6406,7 +6422,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining, n;
+ s32 remaining;
  s32 *m;
  void (*cb)(s32,s32);
  if(!arg0) {
@@ -6430,8 +6446,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  }
  if(arg1==1) {
  m=(s32 *)arg0;
- n=m[3];
- if(n<arg2)arg2=n;
+ if(m[3]<arg2)arg2=m[3];
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=m[5]+m[4];
  remaining=m[3];
@@ -7039,7 +7054,7 @@ u8 sp88[64],sp48[64],sp8[64];
 u8 *message;
 CriRingBuffer42DE4 *state=(CriRingBuffer42DE4*)arg0;
 s32 size,available,limit;
-s32 oldAvailable,capacity,newPosition;
+s32 oldAvailable,remainder,capacity,newPosition;
 void (*cb)(s32,s32);
 struct { s32 v; } oldTotal;
 if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);fn_80244D04(sp88);return;}
@@ -7056,7 +7071,7 @@ M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
 oldAvailable=state->available10;oldTotal.v=state->total28;
 newPosition=state->position14+arg2;capacity=state->size;
-state->position14=newPosition%capacity;
+state->position14= (remainder=newPosition%capacity);
 state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total28=oldTotal.v+M2C_FIELD(arg3,s32*,4);
 }
@@ -7070,7 +7085,7 @@ M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
 oldAvailable=state->availableC;oldTotal.v=state->total30;
 newPosition=state->position18+arg2;capacity=state->size;
-state->position18=newPosition%capacity;
+state->position18= (remainder=newPosition%capacity);
 state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total30=oldTotal.v+M2C_FIELD(arg3,s32*,4);
 }
