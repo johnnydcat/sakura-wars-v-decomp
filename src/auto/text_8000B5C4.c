@@ -1,6 +1,8 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Tbl6EB54 { s32 m0[4]; s32 m1[4]; char text[0x200]; } Tbl6EB54;
+
 void fn_8039F0F0(f32, f32, const char *, ...);
 #pragma push
 #pragma dont_inline off
@@ -23328,7 +23330,7 @@ s32 fn_800398CC(void *arg0, void *arg1, s32 arg2) {
     extern f32 lbl_803B7B48[];
     f32 position[4], offset[4], direction[4], rotation[4], forward[4], side[4], origin[4];
     f32 x,y,z,radius,width,height,sine,cosine;
-    void *camera;
+    void *camera, *cfg;
     u32 mode;
     if (!arg1) return 0;
     if ((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0))==2) {
@@ -23338,7 +23340,8 @@ s32 fn_800398CC(void *arg0, void *arg1, s32 arg2) {
         fn_8039F828(M2C_FIELD(arg0,u8 **,0xD8)+M2C_FIELD(arg1,s32 *,0x60)*0x30,rotation);
     }
 
-    if ((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x30)) != 0) {
+    cfg=M2C_FIELD(arg0,void **,0x2C);
+    if ((s32)ABDA_SWAP32(M2C_FIELD(cfg,u32 *,0x30)) != 0) {
         camera=M2C_FIELD(lbl_805709A0,void **,0x24);
         fn_803A1240(forward,(u8 *)camera+0xD0,(u8 *)camera+0xC0);
         fn_803A1100((s32)forward,(s32)forward);
@@ -23353,7 +23356,8 @@ s32 fn_800398CC(void *arg0, void *arg1, s32 arg2) {
     } else {
         SetVec4_80031B38(position,ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x24)),ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x28)),ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x2c)),lbl_805711C8);
     }
-    mode=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x1c));
+    cfg=M2C_FIELD(arg0,void **,0x2C);
+    mode=SwapU32_80048E44(M2C_FIELD(cfg,u32 *,0x1c));
     switch ((s32)mode) {
     default:
         radius=fn_8039E128(ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x34)));
