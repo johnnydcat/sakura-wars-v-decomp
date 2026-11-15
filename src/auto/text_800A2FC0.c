@@ -263,7 +263,6 @@ static inline void CleanupCollectionA5C9C(void *p) { void fn_800A9750(void *); M
 static inline u32 SwapWordAD508(u32 value) { return __lwbrx(&value,0); }
 static inline u16 SwapHalfAD508(u16 value) { return __lhbrx(&value,0); }
 static inline u32 SwapFloatAD508(f32 *p) { f32 raw=*p; f32 value=raw; return __lwbrx(&value,0); }
-static inline u32 SwapFloatValueAA110(f32 raw) { f32 value=raw; return __lwbrx(&value,0); }
 static inline void SwapWordPtrAD508(u32 *p) { u32 value=*p; *p=__lwbrx(&value,0); }
 static inline void SwapHalfPtrAD508(u16 *p) { u16 value=*p; *p=__lhbrx(&value,0); }
 static inline void SwapSignedHalfPtrAD508(s16 *p) { s16 value=*p; *p=__lhbrx(&value,0); }
@@ -4480,7 +4479,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  u8 *source;
  u32 i,v;
  u8 *record;
- s32 j, k, l;
+ s32 j;
  u32 word;
  fn_800AA45C(arg0);
  if(M2C_FIELD(arg1,u32*,0)==0x47434F44){
@@ -4496,8 +4495,8 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
  for(j=0;j<4;j++)((f32*)record)[j]=((f32*)source)[j];
- for(k=0;k<4;k++){word=((u32*)(source+16))[k];((u32*)(record+16))[k]=word;}
- for(l=0;l<4;l++)((f32*)(record+32))[l]=((f32*)(source+32))[l];
+ for(j=0;j<4;j++){v=((u32*)(source+16))[j];((u32*)(record+16))[j]=v;}
+ for(j=0;j<4;j++)((f32*)(record+32))[j]=((f32*)(source+32))[j];
  M2C_FIELD(record,u32*,0x60)=M2C_FIELD(source,u32*,0x30);
  M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
  M2C_FIELD(record,u32*,0x68)=0;M2C_FIELD(record,u32*,0x6C)=0;M2C_FIELD(record,u32*,0x70)=0;M2C_FIELD(record,u32*,0x74)=0;
