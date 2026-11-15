@@ -4174,7 +4174,6 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
-#pragma global_optimizer reset
 
 void fn_80362BB0(void *arg0) {
     s32 fn_80372F34(s32);
