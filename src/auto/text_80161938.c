@@ -8805,14 +8805,6 @@ if(M2C_FIELD(arg0,s32*,0x70)>limit)M2C_FIELD(arg0,s32*,0x70)=limit;
 else if(M2C_FIELD(arg0,s32*,0x70)<-limit)M2C_FIELD(arg0,s32*,0x70)=-limit;
 }
 
-static inline void MoveBounded73AAC(void *pos, QuatA040 d, void *bounds) {
-    void fn_803787CC(void*,void*,void*);
-    M2C_FIELD(pos,f32*,0)+=d.x;
-    M2C_FIELD(pos,f32*,4)+=d.y;
-    M2C_FIELD(pos,f32*,8)+=d.z;
-    fn_803787CC(pos,pos,bounds);
-}
-
 #pragma push
 #pragma opt_lifetimes off
 void fn_80173AAC(void *arg0) {
@@ -8832,6 +8824,7 @@ u8 *entry;
 u8 mode;
 s32 held;
 f32 rate,axis,axis2,rate2,speed;
+Params673B4 *bp;
 if(!(M2C_FIELD(arg0,u32*,4)&0x20000000))return;
 mode=lbl_8056FF40?fn_8037F970(M2C_FIELD(lbl_8056FF40,s32*,0x4c)):0;
 if(mode==1){
@@ -8857,11 +8850,11 @@ mode=lbl_8056FF40?fn_8037F970(M2C_FIELD(lbl_8056FF40,s32*,0x4c)):0;
 switch(mode){default:axis=lbl_80573258;break;case 1:axis=M2C_FIELD(lbl_8056FFBC,f32*,12420);break;case 2:axis=M2C_FIELD(lbl_8056FFBC,f32*,12436);break;}
 if(M2C_FIELD(entry,s32*,0)==2){
 fn_803A1100(&neg1,entry+0x80);
-fn_803A12B0(&t2,&neg1,lbl_8057326C*axis);delta1=t2;
+fn_803A12B0(&t2,&neg1,lbl_8057326C*axis);bp=&bounds;delta1=t2;
 M2C_FIELD(arg0,f32*,0x88)+=delta1.x;
 M2C_FIELD(arg0,f32*,0x8c)+=delta1.y;
 M2C_FIELD(arg0,f32*,0x90)+=delta1.z;
-fn_803787CC((u8*)arg0+0x88,(u8*)arg0+0x88,&bounds);
+fn_803787CC((u8*)arg0+0x88,(u8*)arg0+0x88,bp);
 }else{
 rate=lbl_80573258;
 if(rate!=axis){
@@ -8875,11 +8868,11 @@ mode=lbl_8056FF40?fn_8037F970(M2C_FIELD(lbl_8056FF40,s32*,0x4c)):0;
 switch(mode){default:axis2=lbl_80573258;break;case 1:axis2=M2C_FIELD(lbl_8056FFBC,f32*,12424);break;case 2:axis2=M2C_FIELD(lbl_8056FFBC,f32*,12440);break;}
 if(M2C_FIELD(entry,s32*,0)==1){
 fn_803A1100(&neg2,entry+0x80);
-fn_803A12B0(&t3,&neg2,lbl_8057326C*axis2);delta2=t3;
+fn_803A12B0(&t3,&neg2,lbl_8057326C*axis2);bp=&bounds;delta2=t3;
 M2C_FIELD(arg0,f32*,0x88)+=delta2.x;
 M2C_FIELD(arg0,f32*,0x8c)+=delta2.y;
 M2C_FIELD(arg0,f32*,0x90)+=delta2.z;
-fn_803787CC((u8*)arg0+0x88,(u8*)arg0+0x88,&bounds);
+fn_803787CC((u8*)arg0+0x88,(u8*)arg0+0x88,bp);
 }else{
 rate2=lbl_80573258;
 if(rate2!=axis2){
