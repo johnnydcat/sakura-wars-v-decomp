@@ -10,7 +10,7 @@ typedef struct {
 
 NameEntry lbl_8044BB58[7];
 
-static inline void NameEntry_init(char *name, s32 id, s32 flag, NameEntry *e) {
+static inline void NameEntry_init(NameEntry *e, char *name, s32 id, s32 flag) {
     e->name = name;
     e->id = id;
     e->flag = flag;
