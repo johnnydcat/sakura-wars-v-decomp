@@ -259,16 +259,19 @@ return 1;
 #pragma push
 #pragma dont_inline off
 static inline u32 CriBlendWordE83C(u32 a,u32 b) {
- s32 h,m,l,z;
- u32 out;
- h=(a>>24)+1; h+=b>>24;
- m=((a>>16)&255)+1; m+=(b>>16)&255;
- l=((a>>8)&255)+1; l+=(b>>8)&255;
- z=(a&255)+1; z+=b&255;
- out=((h>>1)&255)<<24;
- out=((m>>1)&255)<<16 | out;
- out=((l>>1)&255)<<8 | out;
- return ((z>>1)&255) | out;
+ u32 h,m,z;
+ u32 x,y,p,q;
+ x=a>>24; p=(a>>16)&255; y=b>>24; q=(b>>16)&255;
+ h=x+1; m=p+1; h+=y; m+=q;
+ x=(a>>8)&255; p=a&255; y=(b>>8)&255; q=b&255;
+ z=p+1; z+=q;
+ h=(h<<23)&0xFF000000; m=(m<<15)&0xFF0000;
+ m|=h;
+ h=x+1; h+=y;
+ h=(h<<7)&0xFF00;
+ z=(z>>1)&255;
+ h|=m;
+ return z|h;
 }
 static inline u32 CriBlendResidualE83C(u32 a,u32 b,s16 *res,u8 *clip) {
 u32 h=(a>>24)+1;u32 m=((a>>16)&255)+1;u32 l=((a>>8)&255)+1;u32 z=(a&255)+1;
