@@ -32533,10 +32533,12 @@ extern "C" { static inline s32 CanJoin548C(void *self, void *actor, void *other)
   Ret801C8D28 fn_801C8D28(void *);
   if (Actor_IsZero(actor)) {
     fn_801C8D28(other);
-    return fn_803767F0((u8 *)M2C_FIELD(self, void **, 0x48) + 0x2F24, (u8 *)other + 0x278);
+    if (!fn_803767F0((u8 *)M2C_FIELD(self, void **, 0x48) + 0x2F24, (u8 *)other + 0x278)) return 0;
+  } else {
+    fn_801C8D28(other);
+    if (!fn_80377264((u8 *)M2C_FIELD(self, void **, 0x48) + 0x2F64, (u8 *)other + 0x278)) return 0;
   }
-  fn_801C8D28(other);
-  return fn_80377264((u8 *)M2C_FIELD(self, void **, 0x48) + 0x2F64, (u8 *)other + 0x278);
+  return 1;
 } }
 #pragma use_lmw_stmw on
 #pragma opt_propagation reset
