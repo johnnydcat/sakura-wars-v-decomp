@@ -45482,6 +45482,7 @@ void fn_8006E780(void *arg0) {
   fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1fc);
  }
 }
+#pragma pop
 
 void fn_8006EB50(void) {
 
