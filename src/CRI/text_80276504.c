@@ -6500,10 +6500,11 @@ extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
 const s32 *fpsTab=tabBase+0xf;
 s32 rate=lbl_803D1EE0[index];
-s32 fps=fpsTab[index];
+s32 fps=*(index + fpsTab);
 
 s32 ticks;
-s32 remain,hours,minutes,seconds,frame;
+s32 remain,hours,minutes,seconds;
+struct {s32 value;} last;
 s32 frames;
 const s32 *table;
 ticks=(s32)fn_80286634(time,rate*2,90000000);
@@ -6525,14 +6526,14 @@ remain=frames%table[0];
 frames=remain/table[1];
 remain%=table[1];
 if(remain<table[2]) {
-minutes=0; seconds=remain/table[5]; frame=remain%table[5];
+minutes=0; seconds=remain/table[5]; last.value=remain%table[5];
 } else {
 remain-=table[2];
 minutes=remain/table[3]+1; remain%=table[3];
-if(remain<table[4]) {seconds=0;frame=remain+table[7];}
-else {remain-=table[4]; seconds=remain/table[5]+1; frame=remain%table[5];}
+if(remain<table[4]) {seconds=0;last.value=remain+table[7];}
+else {remain-=table[4]; seconds=remain/table[5]+1; last.value=remain%table[5];}
 }
-minutes+=table[6]*frames;
+minutes=table[6]*frames+minutes;
 } else {
 normal:
 remain=frames/fps;
@@ -6540,12 +6541,12 @@ minutes=remain/60;
 seconds=remain%60;
 hours=minutes/60;
 minutes%=60;
-frame=frames%fps;
+last.value=frames%fps;
 }
 M2C_FIELD(out,s32*,8)=hours;
 M2C_FIELD(out,s32*,12)=minutes;
 M2C_FIELD(out,s32*,16)=seconds;
-M2C_FIELD(out,s32*,20)=frame;
+M2C_FIELD(out,s32*,20)=last.value;
 }
 #pragma pop
 
@@ -6696,8 +6697,6 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     } Dec;
     s32 fn_80272BE8(s32, s32);
     void fn_80279650(u8 *, s32 *, s32);
-    Dec *self;
-    u8 *ctx;
     s32 *dim = arg1;
     s32 sizeA;
     s32 W, H, oldW, oldH;
@@ -6705,18 +6704,19 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     struct DimValue {s32 v;} width,height;
     s32 count, total, n, i, m; u8 *buf;
     void *out;
+    u8 *ctx;
+    Dec *self;
 
     self = arg0;
     ctx = (u8 *)arg0 + 0x27f8;
     oldW=(self->w+15)/16*16;
     oldH=(self->h+15)/16*16;
     sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
-    
+    count = self->count;
+    out = self->out;
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
     arg2=H*((W+31)/32*32)+(H/2)*((W/2+31)/32*32)*2+32;
-    count = self->count;
-    out = self->out;
     width=*(struct DimValue*)&W; height=*(struct DimValue*)&H;
     if (arg2 * 2 > sizeA * 2) {
         return fn_80272BE8((s32)self, 0xFF000F17);
@@ -6742,16 +6742,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         }
     }
 
-    M2C_FIELD(out, s16 *, 0xD6) = (width.v + 31) / 32 * 32;
-    M2C_FIELD(out, s16 *, 0xD4) = (width.v / 2 + 31) / 32 * 32;
-    M2C_FIELD(out, s32 *, 0xD0) = self->cur[0];
-    M2C_FIELD(out, s32 *, 0xC8) = M2C_FIELD(out, s32 *, 0xD0) + height.v * ((width.v + 31) / 32 * 32);
-    M2C_FIELD(out, s32 *, 0xCC) = M2C_FIELD(out, s32 *, 0xC8) + (height.v / 2) * ((width.v / 2 + 31) / 32 * 32);
-    M2C_FIELD(out, s16 *, 0xE6) = (width.v + 31) / 32 * 32;
-    M2C_FIELD(out, s16 *, 0xE4) = (width.v / 2 + 31) / 32 * 32;
-    M2C_FIELD(out, s32 *, 0xE0) = self->cur[1];
-    M2C_FIELD(out, s32 *, 0xD8) = M2C_FIELD(out, s32 *, 0xE0) + height.v * ((width.v + 31) / 32 * 32);
-    M2C_FIELD(out, s32 *, 0xDC) = M2C_FIELD(out, s32 *, 0xD8) + (height.v / 2) * ((width.v / 2 + 31) / 32 * 32);
+    SetPlanes_80277C5C(out, self->cur, width.v, height.v);
     if (self->mode == 3) {
         m = 14;
         if (n < 14) {
@@ -7910,7 +7901,7 @@ void fn_8027A054(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_store_scheduling on
+#pragma opt_store_scheduling off
 #pragma cplusplus off
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 #pragma cplusplus reset
@@ -8812,9 +8803,9 @@ status_done:
                         temp_r28 = 0;
                         if ((s32) M2C_FIELD(arg0,s32*,0x980) == 0) {
                             if (fn_8027BAC8((s32)arg0) != 0) {
-                                u32 count = M2C_FIELD(arg0,s32*,0x984);
+                                u32 count = M2C_FIELD(arg0,s32*,0x984) + 1;
                                 M2C_FIELD(arg0,s32*,0x980) = 1;
-                                M2C_FIELD(arg0,s32*,0x984) = count + 1;
+                                M2C_FIELD(arg0,s32*,0x984) = count;
                                 temp_r28 = fn_8027AD7C(arg0, M2C_FIELD(arg0,s32*,0x980));
                             }
                         } else if (fn_8027BD80((s32)arg0) != 0) {
