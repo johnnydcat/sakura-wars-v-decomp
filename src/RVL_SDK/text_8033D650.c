@@ -1125,6 +1125,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
     hi=lbl_805754BC;
     zero=lbl_805754A8;
+    scale=M2C_FIELD(arg0, f32 *, 0xd0);
     M2C_FIELD(arg0, f32 *, 0x528)=minus+lbl_8056F844;
     M2C_FIELD(arg0, f32 *, 0x530)=one-lbl_8056F844;
     M2C_FIELD(arg0, f32 *, 0x52c)=lo+lbl_8056F844;
@@ -1135,7 +1136,6 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x548)=lbl_80570684;
     sensitivity=lbl_80570680;
     M2C_FIELD(arg0, f32 *, 0x544)=sensitivity;
-    scale=M2C_FIELD(arg0, f32 *, 0xd0);
     inv=sensitivity/scale;
     M2C_FIELD(arg0,s32 *,8)=clear;
     M2C_FIELD(arg0,s32 *,4)=clear;
@@ -2403,16 +2403,11 @@ s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);void OSRegisterVe
 void fn_802C1990(void); s32 fn_802C1A50(void); s32 fn_802C2E40(s32,void (*)(void)); s32 fn_802C2ED0(s32,void (*)(s32,s32));
 void fn_80340F00(void);void fn_80340C20(s32,s32);void fn_802C3350(s32,s32);u8 fn_802C5700(void);s8 fn_802C5790(s32);void fn_802C7410(s32);
 f64 fn_80224028(f32);f64 fn_80224434();f64 fn_802247DC(f32);
-extern u8 lbl_804E8200[];
-extern u8 lbl_804E97E0[];
-extern f64 lbl_804E9810[];
-extern f64 lbl_804E9830[];
 extern const char *lbl_8056F818;
 extern f32 lbl_8056F81C,lbl_8056F830,lbl_8056F848,lbl_8056F894;
 extern u32 lbl_8056F820,lbl_8056F824,lbl_8056F828,lbl_8056F82C,lbl_80570650,lbl_80570654;
 extern u8 lbl_80570664,lbl_8057067A,lbl_8057067B,lbl_8057067C,lbl_8057067D,lbl_8057067E;extern u16 lbl_80570678;
 extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_805754F8,lbl_805754FC;extern f64 lbl_805754E0;
-
     u8 *var_r19;
     f32 temp_f0;
     f32 temp_f0_2;
@@ -2565,6 +2560,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
     }
 }
 #pragma opt_common_subs reset
+#pragma peephole reset
 #pragma push
 #pragma optimization_level 3
 void fn_80340C20(s32 arg0, s32 arg1) {
