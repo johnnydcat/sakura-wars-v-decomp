@@ -8843,13 +8843,14 @@ void fn_80245DA8(void) {
 #pragma opt_propagation on
 #pragma opt_strength_reduction on
 #pragma opt_common_subs on
-#pragma cplusplus off
-s32 fn_80245E70(s32 *arg0);
+#pragma cplusplus on
+extern "C" s32 fn_80245E70(s32 *arg0);
 #pragma cplusplus reset
-#pragma cplusplus off
-s32 fn_80245E70(s32 *arg0);
+#pragma cplusplus on
+extern "C" s32 fn_80245E70(s32 *arg0);
 #pragma cplusplus reset
-s32 fn_80245E70(s32 *arg0) {
+#pragma cplusplus on
+extern "C" s32 fn_80245E70(s32 *arg0) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
 s32 result; s32 old;
