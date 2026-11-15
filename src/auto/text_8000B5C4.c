@@ -40322,7 +40322,6 @@ s32 fn_80062494(void *arg0, void *arg1, void *arg2, void *arg3) {
     return 1;
 }
 #pragma global_optimizer reset
-#pragma opt_lifetimes off
 s32 fn_800626D8(void *arg0,void *arg1,s32 arg2,void *arg3) {
 s32 fn_8035F27C(s32,void *,void *,s32);
 s32 fn_8035F198(void);
@@ -40330,9 +40329,12 @@ f32 fn_803A10FC(void *,void *);
 extern const f32 lbl_805716F0;
 f32 fn_803A1194(void *);
 f32 sphere[12];
-struct { s32 value; } hit;
-hit.value=M2C_FIELD(arg1,s32*,0x30);
-if(!hit.value) return 0;
+Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
+void *next;
+s32 hit;
+void *p;
+hit=M2C_FIELD(arg1,s32*,0x30);
+if(!hit) return 0;
 sphere[0]=M2C_FIELD(arg0,f32*,0);
 sphere[1]=M2C_FIELD(arg0,f32*,4);
 sphere[2]=M2C_FIELD(arg0,f32*,8);
@@ -40343,16 +40345,13 @@ sphere[6]=M2C_FIELD(arg0,f32*,24);
 sphere[7]=M2C_FIELD(arg0,f32*,28);
 sphere[8]=M2C_FIELD(arg0,f32*,32);
 if(arg3) fn_8006188C(arg3);
-if(!fn_8035F27C(hit.value,arg1,sphere,arg2)) {
+if(!fn_8035F27C(hit,arg1,sphere,arg2)) {
 if(arg3) fn_800618D8();
 return 0;
 }
 if(arg3) {
-Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
-void *next;
-void *p;
 p=arg3;
-hit.value=fn_8035F198();
+hit=fn_8035F198();
 segment[0].x=M2C_FIELD(arg0,f32*,0);segment[0].y=M2C_FIELD(arg0,f32*,4);segment[0].z=M2C_FIELD(arg0,f32*,8);segment[0].w=M2C_FIELD(arg0,f32*,12);
 fn_803A1240(&dirTmp,&((Vec4_80048EF0 *) arg0)[1],arg0);
 dir=dirTmp;
@@ -40363,7 +40362,7 @@ fn_803787CC(&point,p,segment);
 fn_803A1240(&tmp,&point,p);
 copy=tmp;
 M2C_FIELD(p,f32*,0x74)=fn_803A10FC(&((Vec4_80048EF0 *) p)[1],&copy);
-if(hit.value && !(M2C_FIELD(p,volatile f32*,0x74)>lbl_805716F0)) {
+if(hit && !(M2C_FIELD(p,volatile f32*,0x74)>lbl_805716F0)) {
 if(!M2C_FIELD(p,void**,0x7C)) {
 void *nx=M2C_FIELD(p,void**,0x80);
 if(nx) {
