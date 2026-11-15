@@ -1338,7 +1338,7 @@ typedef struct IsoDirEntry {
     /* 0x0E */ char name[0x22];
 } IsoDirEntry;
 typedef struct SavedHead {
-    s64 words[4];
+    s32 words[8];
 } SavedHead;
 typedef struct MslFile {
     /* 0x00 */ u32 handle;
