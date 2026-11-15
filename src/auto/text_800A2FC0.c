@@ -7345,8 +7345,8 @@ s32 *cur;
 u8 *table;
 u32 end;
 u32 offset,size;
-void *p;
 s32 index;
+void *p;
 s32 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x44)=count;
 if(!count) return 1;
@@ -7365,10 +7365,9 @@ offset=((((u32)arg1[2])<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((((u32)arg1[2])>>8)&0xff00)|(offset&0xffff00ff);
 offset=(((u32)arg1[2])>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
-index=0;
 size=((((u32)arg1[1])>>24)|((((u32)arg1[1])>>8)&0xff00))|((((u32)arg1[1])<<24)|((((u32)arg1[1])<<8)&0xff0000));
 end=size+(u32)cur;
-for(;cur && (u32)cur<end;) {
+for(index=0;cur && (u32)cur<end;) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
 else {
 p=fn_8000D760(0x48);
@@ -8248,7 +8247,7 @@ one:
 #pragma peephole reset
 #pragma push
 #pragma optimization_level 3
-#pragma opt_propagation on
+#pragma opt_propagation off
 void fn_800B1B50(void *arg0){
 void fn_800B1898(void*);
 s32 fn_803489A0(void*);
@@ -10852,7 +10851,7 @@ void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
     s32 pos;
     s32 color;
     f32 sv,cv,t;
-struct {f32 value;} z;
+union {f32 value; s32 word;} z;
     u8 *q;
     u8 *p;
 s32 tailOffset;
@@ -10892,8 +10891,8 @@ s32 tailOffset;
         color = fn_803A0C8C(arg3, arg4, t);
         M2C_FIELD((void*)pos, s32 *, 0x1C) = color;
         M2C_FIELD((void*)pos, s32 *, 0x0C) = color;
-        dist += M2C_FIELD(arg0, s32 *, 0x18);
         i++;
+        dist += M2C_FIELD(arg0, s32 *, 0x18);
     }
     pos = arg2;
     sv = fn_8039DFA8(pos);
