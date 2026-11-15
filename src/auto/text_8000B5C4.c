@@ -138,7 +138,7 @@ const f64 lbl_80571038 = 4503601774854144.0;
 extern const f32 lbl_805710D8, lbl_805710DC, lbl_805710E0, lbl_805710F0;
 extern const f64 lbl_805710E8;
 extern s32 lbl_8056FDA0;
-QuadVertex8001D424 lbl_803E50D8[4] = {
+static QuadVertex8001D424 lbl_803E50D8[4] = {
     { -0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 0xFFFFFFFF },
     { -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0xFFFFFFFF },
     { 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0xFFFFFFFF },
@@ -11472,9 +11472,9 @@ M2C_UNK fn_80362950(void *); M2C_UNK fn_80362968(void *);
 s32 fn_80362980(void *); M2C_UNK fn_80362BB0(void *);
 M2C_UNK fn_8036E2B0(void); M2C_UNK fn_8036E3A4(void);
 M2C_UNK fn_8036E4CC(s32,s32); M2C_UNK fn_8036E4D0(s32,u32);
-M2C_UNK fn_8036E664(s32);
+M2C_UNK fn_8036E664(s32); M2C_UNK fn_8036E7B4(void *,s32,s32,void *);
 s32 fn_8037D2CC(s32,s32,s32);
-u32 oldbit; void *ctx; u16 olddepth; void *node; u32 j,lasttex,lastmode; s32 offset; u32 i; Unk8001D20CEntry *arr; s32 depth; u32 flags,texture; s32 renderflags; void *state,*renderdesc; f32 scale;
+u32 oldbit; void *ctx; u16 olddepth; void *node; u32 j,lasttex,lastmode; s32 offset; u32 i; Unk8001D20CEntry *arr; s32 depth; u32 flags,color,texture; s32 renderflags; void *state,*desc,*renderdesc; f32 scale,x,y;
 flags=M2C_FIELD(arg0,u32 *,0x0);
 if((flags&0x10000000) && !(flags&0x08000000) && !(flags&0x40000000) && !(flags&0x04000000) && M2C_FIELD(arg0,void **,0x98)) {
 ctx=(void*)lbl_805709A0; oldbit=(M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u32 *,0x10)>>6)&1;
@@ -11505,7 +11505,17 @@ fn_8036E4D0(texture,lastmode);
 }
 renderdesc=M2C_FIELD(node,void **,0x94);
 if(M2C_FIELD(renderdesc,u32 *,0x0)&0x100) fn_8036E664(M2C_FIELD(renderdesc,s32 *,0x58)); else fn_8036E664(3);
-DrawQuad8001D424(lbl_803E50D8,node,scale);
+desc=M2C_FIELD(node,void **,0x94);y=M2C_FIELD(desc,f32*,0x7C); x=M2C_FIELD(desc,f32*,0x70); M2C_FIELD(lbl_803E50D8,f32*,0x0)=x; M2C_FIELD(lbl_803E50D8,f32*,0x4)=y;
+desc=M2C_FIELD(node,void **,0x94);y=M2C_FIELD(desc,f32*,0x74); x=M2C_FIELD(desc,f32*,0x70); M2C_FIELD(lbl_803E50D8,f32*,0x18)=x; M2C_FIELD(lbl_803E50D8,f32*,0x1C)=y;
+desc=M2C_FIELD(node,void **,0x94);y=M2C_FIELD(desc,f32*,0x7C); x=M2C_FIELD(desc,f32*,0x78); M2C_FIELD(lbl_803E50D8,f32*,0x30)=x; M2C_FIELD(lbl_803E50D8,f32*,0x34)=y;
+desc=M2C_FIELD(node,void **,0x94);y=M2C_FIELD(desc,f32*,0x74); x=M2C_FIELD(desc,f32*,0x78); M2C_FIELD(lbl_803E50D8,f32*,0x48)=x; M2C_FIELD(lbl_803E50D8,f32*,0x4C)=y;
+color=PackColor8001D424(scale,node);
+M2C_FIELD(lbl_803E50D8,u32 *,0x14)=color;M2C_FIELD(lbl_803E50D8,u32 *,0x2C)=color;M2C_FIELD(lbl_803E50D8,u32 *,0x44)=color;M2C_FIELD(lbl_803E50D8,u32 *,0x5C)=color;
+y=M2C_FIELD(node,f32*,0x78); x=M2C_FIELD(node,f32*,0x74); M2C_FIELD(lbl_803E50D8,f32*,0xC)=x; M2C_FIELD(lbl_803E50D8,f32*,0x10)=y;
+y=M2C_FIELD(node,f32*,0x80); x=M2C_FIELD(node,f32*,0x74); M2C_FIELD(lbl_803E50D8,f32*,0x24)=x; M2C_FIELD(lbl_803E50D8,f32*,0x28)=y;
+y=M2C_FIELD(node,f32*,0x78); x=M2C_FIELD(node,f32*,0x7C); M2C_FIELD(lbl_803E50D8,f32*,0x3C)=x; M2C_FIELD(lbl_803E50D8,f32*,0x40)=y;
+y=M2C_FIELD(node,f32*,0x80); x=M2C_FIELD(node,f32*,0x7C); M2C_FIELD(lbl_803E50D8,f32*,0x54)=x; M2C_FIELD(lbl_803E50D8,f32*,0x58)=y;
+fn_8036E7B4((u8*)lbl_803E50D8+0,4,4,(u8*)node+8);
 }
 fn_8036E3A4();fn_80362968(ctx);
 }
@@ -15671,7 +15681,7 @@ void fn_8036EB8C(s32,void*,void*); void fn_80027540(void*,f32);
 extern s32 lbl_8056FDA0; extern s32 lbl_805709A0; extern const f32 lbl_80571034;
 void *data; s32 obj, count; f32 low,high;
 data=M2C_FIELD(arg0,void**,0x2C);
-if(SwapF32Pair_8005F35C(&M2C_FIELD(data,f32*,0x40)) > ReadSwapF32(&M2C_FIELD(data,f32*,0x6C)))
+if(SwapF32Pair_8005F35C(&M2C_FIELD(data,f32*,0x40)) > SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x6C)))
 { count=fn_80381544(lbl_80571034*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x40))/SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))); M2C_FIELD(arg0,s32*,0x6C)=count; }
 else { count=fn_80381544(lbl_80571034*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x6C))/SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))); M2C_FIELD(arg0,s32*,0x6C)=count; }
 while((f32)M2C_FIELD(arg0,s32*,0x6C)*SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,0xC))<lbl_80571034) M2C_FIELD(arg0,s32*,0x6C)++;
