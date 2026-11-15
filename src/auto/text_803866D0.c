@@ -18166,7 +18166,7 @@ return valid;
 }
 #pragma pop
 
-#pragma scheduling 604
+#pragma scheduling 7400
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
