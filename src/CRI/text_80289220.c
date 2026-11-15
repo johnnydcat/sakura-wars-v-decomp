@@ -9521,10 +9521,10 @@ return NULL;
 }
 return entry;
 }
-#pragma opt_lifetimes reset
-#pragma use_lmw_stmw reset
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
+
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
 
