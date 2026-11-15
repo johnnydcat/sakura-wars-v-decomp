@@ -10441,7 +10441,6 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x80) = -1;
     M2C_FIELD(arg0, s32 *, 0x94) = 3;
 }
-#pragma scheduling reset
 
 void fn_800B6BC4(void *arg0, void *arg1) {
     M2C_UNK fn_800B72FC();
