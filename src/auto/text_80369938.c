@@ -2223,10 +2223,8 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 #pragma optimization_level 3
 #pragma cplusplus off
 #pragma cplusplus reset
-#pragma push
 #pragma dont_inline off
 static inline f32 ToF32_8036B320(f64 v) { f32 r = (f32)v; return r; }
-#pragma pop
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
 
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
