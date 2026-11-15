@@ -403,7 +403,7 @@ u64 fn_8028111C(void*);u64 fn_802811F4(void*);f32 fn_80215E78(s64);
 s32 result= CriResetStateB220(p);
 s32 rate;
  s64 elapsed;
-s64 duration; u64 now;
+u64 duration, now;
 f32 seconds;
 if(result!=0)return result;
 M2C_FIELD(p,s32*,0x58)=6;
@@ -417,9 +417,9 @@ M2C_FIELD(p,u32*,0x276C)=now;
    M2C_FIELD(p,u64*,0x2770)=duration;
    M2C_FIELD(p,s32*,0x2778)=rate;
  if(elapsed!=0){
-     seconds=fn_80215E78(elapsed);
-      rate=M2C_FIELD(p,s32*,0x2778);
-    duration=M2C_FIELD(p,u64*,0x2770);
+     seconds=(f32)elapsed;
+      duration=M2C_FIELD(p,u64*,0x2770);
+    rate=M2C_FIELD(p,s32*,0x2778);
          M2C_FIELD(p,f32*,0x277C)=fn_80215E78((s64)(duration*(s64)rate))/seconds;
 }
 return 0;
