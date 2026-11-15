@@ -4293,6 +4293,8 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma dont_inline off
+#pragma push
+#pragma pool_data on
 void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  extern f32 lbl_804AA400[];
  extern const f32 lbl_80575320, lbl_80575308;
