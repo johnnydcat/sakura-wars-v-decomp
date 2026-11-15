@@ -7778,7 +7778,6 @@ void fn_80279B8C(void) {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma scheduling 7400
 #pragma cplusplus off
 void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2);
 #pragma cplusplus reset
