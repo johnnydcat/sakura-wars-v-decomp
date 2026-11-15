@@ -3456,10 +3456,9 @@ void fn_80241900(void);M2C_UNK fn_80242720(void);void fn_80243A74(void);void fn_
 void fn_80244ED8(s32);M2C_UNK fn_802305E0(s32);
 extern u8 lbl_803CAFF8[];
 Unk8022CEE0 *state=&lbl_80450E10;
-s32 *cntp=&state->count;
 u8 *p;s32 i;
-if(*cntp<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));}
-else if(--*cntp==0){
+if(state->count<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));}
+else if(--state->count==0){
 fn_80230878();fn_80249860();fn_802299FC();fn_8022E7CC();fn_8023FD20();fn_802371DC();
 fn_802451B4(2,1);fn_802451B4(4,state->unk10);fn_802451B4(5,state->unk8);
 fn_80245DA8();fn_8022D2CC();fn_80237FB0();fn_80241900();fn_80242720();fn_80243A74();fn_802371E0();fn_802371B0();
@@ -4540,7 +4539,7 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 }
 
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 603
 M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
