@@ -230,6 +230,12 @@ static inline void ResetSnapshotPadSampleZ(void *dst,const void *src,u32 zero){
  M2C_FIELD(dst,u8*,95)=v26;
  M2C_FIELD(dst,PadExtension80*,0x60)=M2C_FIELD(src,PadExtension80*,0x60);
 }
+static inline void ResetCopyPadSampleZ(u8 *dst,const u8 *src,u32 zero){
+ M2C_FIELD(dst,s32*,0x120)=zero;
+ M2C_FIELD(dst,u16*,0x1C)=zero;
+ M2C_FIELD(dst,u8*,0x1A)=(u8)zero|4;
+ CopyPadSample(dst+0x68,src+0x490);
+}
 typedef struct { f32 x,y,z,w; } V4_8036DB68;
 static inline void SetSphereVertex(V4_8036DB68 *v, f32 x, f32 y, f32 z, f32 w) { v->x=x; v->y=y; v->z=z; v->w=w; }
 #pragma cplusplus on
@@ -7439,10 +7445,8 @@ s32 fn_8037FF10(s32 arg0) {
  extern u8 lbl_805106A0[],lbl_803DA708[];
  extern const f32 lbl_80575830,lbl_80575834;
  f32 x,y;
- s32 result,index,samples,off,i;
+ s32 result,i;
  u32 all;
- s32 noff;
- s32 soff,doff;
  u32 linked;
  void *node;
  u8 *src,*dst;
@@ -7462,8 +7466,8 @@ s32 fn_8037FF10(s32 arg0) {
  fn_80340E10(0,fn_8037FB80);
  fn_8033D670(0,lbl_80575830,lbl_80575834);
  M2C_FIELD(arg0,u32*,0x47C)|=0x80000000;
- for(i=0,off=0;i<M2C_FIELD(arg0,s32*,0x478);i++,off+=0x118){
- M2C_FIELD((u8*)arg0+off,u8*,0x1A)|=0x80;
+ for(i=0;i<M2C_FIELD(arg0,s32*,0x478);i++){
+ M2C_FIELD((u8*)arg0+i*0x118,u8*,0x1A)|=0x80;
  fn_80340DD0(i);
  }
  M2C_FIELD(arg0,s32*,0x480)++;
@@ -7471,8 +7475,8 @@ s32 fn_8037FF10(s32 arg0) {
  case 502:case 1000:
  M2C_FIELD(arg0,s32*,0x480)=1000;
  all=1;
- for(i=0,samples=0,index=0;i<M2C_FIELD(arg0,s32*,0x478);i++,samples+=0xB00,index+=4){
- M2C_FIELD((u8*)arg0+index,s32*,0x3090)=fn_80340080(i,(u8*)arg0+samples+0x490,16,(u8*)arg0+index+0x30A0);
+ for(i=0;i<M2C_FIELD(arg0,s32*,0x478);i++){
+ M2C_FIELD((u8*)arg0+i*4,s32*,0x3090)=fn_80340080(i,(u8*)arg0+i*0xB00+0x490,16,(u8*)arg0+i*4+0x30A0);
  }
  switch(M2C_FIELD(arg0,s32*,0x30B0)){
  case 2:fn_80341680();fn_8033D650(0,-128);break;
@@ -7489,19 +7493,19 @@ s32 fn_8037FF10(s32 arg0) {
  ResetSnapshotPadSampleZ((u8*)arg0+0x68,(u8*)arg0+0x490,0);
  break;
  }
- for(i=1,soff=0xB00,doff=0x118;i<M2C_FIELD(arg0,s32*,0x478);i++,soff+=0xB00,doff+=0x118){
- switch(M2C_FIELD((u8*)arg0+soff,s8*,0x4ED)){
+ for(i=1;i<M2C_FIELD(arg0,s32*,0x478);i++){
+ switch(M2C_FIELD((u8*)arg0+i*0xB00,s8*,0x4ED)){
  case -7:break;
  case 0:fn_802C2CF0(i);
  case -1:
- dst=(u8*)arg0+doff;src=(u8*)arg0+soff;
+ dst=(u8*)arg0+i*0x118;src=(u8*)arg0+i*0xB00;
  zero=0;
  M2C_FIELD(dst,s32*,0x120)=zero;M2C_FIELD(dst,u16*,0x1C)=zero;M2C_FIELD(dst,u8*,0x1A)=zero|4;
  CopyPadSample(dst+0x68,src+0x490);break;
  }
  }
- for(i=0,noff=0;i<M2C_FIELD(arg0,s32*,0x478);i++,noff+=0x118){
- result=fn_8038068C((u8*)arg0+noff+0x18);all=all&&result;
+ for(i=0;i<M2C_FIELD(arg0,s32*,0x478);i++){
+ result=fn_8038068C((u8*)arg0+i*0x118+0x18);all=all&&result;
  }
  if(!all)fn_80379EB8(lbl_803DA708+0xA3);
  node=M2C_FIELD(arg0,void**,0x488);linked=1;
