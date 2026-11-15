@@ -3761,6 +3761,7 @@ s32 fn_8000FD38(void) {
 
 typedef struct Unk8000FD50 { void *unk0; void *unk4; void *unk8; void *unkC; s32 unk10; s32 unk14; } Unk8000FD50;
 #pragma cplusplus on
+#pragma scheduling 604
 extern "C" s32 fn_8000FD50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_803624D8(void *, s32);
     void *fn_8036E988(void *);
