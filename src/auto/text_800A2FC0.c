@@ -262,7 +262,7 @@ extern const f32 lbl_80571CF8, lbl_80571CFC;
 static inline void CleanupCollectionA5C9C(void *p) { void fn_800A9750(void *); M2C_UNK fn_8009BBE4(void *); fn_800A9750(p); fn_8009BBE4(p); if(p) fn_800A9750(p); }
 static inline u32 SwapWordAD508(u32 value) { return __lwbrx(&value,0); }
 static inline u16 SwapHalfAD508(u16 value) { return __lhbrx(&value,0); }
-static inline void SwapFloatAD508(f32 *p) { f32 value=*p; *(u32*)p=__lwbrx(&value,0); }
+static inline void SwapFloatAD508(f32 *p) { f32 raw=*p; f32 value=raw; *(u32*)p=__lwbrx(&value,0); }
 static inline void SwapWordPtrAD508(u32 *p) { u32 value=*p; *p=__lwbrx(&value,0); }
 static inline void SwapHalfPtrAD508(u16 *p) { u16 value=*p; *p=__lhbrx(&value,0); }
 static inline void SwapSignedHalfPtrAD508(s16 *p) { s16 value=*p; *p=__lhbrx(&value,0); }
@@ -6279,7 +6279,6 @@ s32 fn_8001B544(s32);
 extern void *lbl_805709A0;
 extern const f32 lbl_80571D78,lbl_80571D7C,lbl_80571D80;
 u8 result[0x30],matrix[0x30];
-f32 base;
 Vec4B111C color;
 s32 enabled;
 u32 flags,c;
@@ -6299,7 +6298,6 @@ color.z=lbl_80571D80*((s32)((c>>16)&255)-255);
 color.y=lbl_80571D80*((s32)((c>>8)&255)-255);
 color.x=lbl_80571D80*((s32)(c&255)-255);
 M2C_FIELD(p,s32*,0x90)=1;
-
 M2C_FIELD(p,f32*,0xA0)=lbl_80571D78+color.w;
 M2C_FIELD(p,f32*,0x94)=lbl_80571D78+color.x;
 M2C_FIELD(p,f32*,0x98)=lbl_80571D78+color.y;
@@ -11132,11 +11130,11 @@ textured[2].color=textured[3].color=c1;
                     fn_80362968(lbl_805709A0);
                 }
             } else if(M2C_FIELD(record,s32*,0)==1) {
+                s32 x0, x1;
                 a=one-t0;
-                fn_800B75A8(record+0x28,
-                    (s32)(a*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48)),
-                    (s32)((f32)M2C_FIELD(record,s32*,0x44)*(one-t1)+t1*(f32)M2C_FIELD(record,s32*,0x48)),
-                    c0,c1,arg3,farg2);
+                x0=(s32)(a*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48));
+                x1=(s32)((f32)M2C_FIELD(record,s32*,0x44)*(one-t1)+t1*(f32)M2C_FIELD(record,s32*,0x48));
+                fn_800B75A8(record+0x28,x0,x1,c0,c1,arg3,farg2);
             }
             distance+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14)+off,f32*,4);
         }
@@ -18406,7 +18404,7 @@ extern "C" s32 fn_800C6EC8(void *arg0);
 extern "C" s32 fn_800C6EC8(void *arg0) {
     extern s32 lbl_8056FE9C, lbl_8056FEA0;
     extern F32_71F78 lbl_80571F78;
-    void *entry, *tmp, *data, *group;
+    void *group, *entry, *tmp, *data;
     f32 save;
     s32 flag, index, key, idx;
 
