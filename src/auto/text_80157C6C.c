@@ -420,11 +420,6 @@ void fn_80157C74(s32 arg0, s32 arg1) {
     fn_8015B674((void *)(arg0 - 0x34), arg1);
 }
 
-static inline s32 DegToAngle80157C7C(s32 degrees) {
-    s32 fixed = degrees << 16;
-    return fixed / 360;
-}
-
 #pragma cplusplus on
 extern "C" void fn_80157C7C(void *arg0)
 {
