@@ -13921,7 +13921,7 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
 #pragma opt_strength_reduction reset
 #pragma cplusplus off
 #pragma scheduling 7400
-M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, f32 *src, s32 arg4) {
+M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
  M2C_UNK fn_8039E338(s32,s32,s32);
  M2C_UNK fn_8039E544();
  M2C_UNK fn_8039E528(f32 *, void *);
@@ -13930,14 +13930,15 @@ M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, f32 *src, s32 arg4) {
  s32 fn_8035EB38(s32);
  extern s32 lbl_805709A0;
  f32 m4[12], m3[12], v4[4], v[4], v3[4];
+ f32 *src=arg3;
  s32 obj;
- if(type==0) {return fn_8039E338((s32)arg1,(s32)arg1,(s32)src);}
- if(type==2) {return fn_8039E544(arg1,src);}
+ if(type==0) {return fn_8039E338((s32)arg1,(s32)arg1,(s32)arg3);}
+ if(type==2) {return fn_8039E544(arg1,arg3);}
  if(type==4) {
  obj=M2C_FIELD((void*)lbl_805709A0,s32*,0x24);
  if(obj==0) goto end;
  fn_8039E508(m4,fn_8035EB38(obj));
- fn_8039E750(v4,m4,src);
+ fn_8039E750(v4,m4,arg3);
  return fn_8039E544(arg1,v4);
  }
  fn_8039E528(v,arg1);
@@ -13946,7 +13947,7 @@ M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, f32 *src, s32 arg4) {
  obj=M2C_FIELD((void*)lbl_805709A0,s32*,0x24);
  if(obj==0) goto end;
  fn_8039E508(m3,fn_8035EB38(obj));
- fn_8039E750(v3,m3,src);
+ fn_8039E750(v3,m3,arg3);
  {f32 x=v[0]+v3[0], y=v[1]+v3[1], z=v[2]+v3[2];v[0]=x;v[1]=y;v[2]=z;}
  }
  return fn_8039E544(arg1,v);
@@ -31075,8 +31076,6 @@ void fn_8004D714(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma push
-#pragma opt_propagation off
 extern "C" void fn_8004D754(void *arg0) {
     u32 flags;
     void *p;
@@ -31120,7 +31119,6 @@ extern "C" void fn_8004D754(void *arg0) {
         i += 1;
     }
 }
-#pragma pop
 #pragma cplusplus reset
 #pragma auto_inline on
 void fn_8004D894(void *arg0) {
