@@ -12777,6 +12777,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  }
  }
 }
+#pragma scheduling reset
 #pragma opt_prologue off
 
 #pragma dont_inline on
@@ -17859,6 +17860,7 @@ void fn_803A966C(void *arg0, void *arg1)
 {
   void fn_803A580C();
   void fn_803A57F4();
+  extern f32 lbl_80575C2C;
   f32 d;
   f32 new_var;
   f32 z;
@@ -17870,7 +17872,7 @@ void fn_803A966C(void *arg0, void *arg1)
   if ((arg0 != NULL) && (arg1 != NULL))
   {
     r = (f32) (M2C_FIELD(arg1, s32 *, 0x10));
-    d = 32768.0f;
+    d = lbl_80575C2C;
     x = M2C_FIELD(arg1, f32 *, 0);
     new_var = r / d;
     y = M2C_FIELD(arg1, f32 *, 4);
