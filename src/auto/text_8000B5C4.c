@@ -750,6 +750,14 @@ static inline s32 Angle_80047690(f32 v) {
     return fn_80381544(lbl_805713CC * v);
 }
 
+static inline void SetAnglesA_80047690(s32 *dst, Vec4_8003EB0C v) {
+    s32 z = Angle_80047690(v.z);
+    s32 y = Angle_80047690(v.y);
+    M2C_FIELD(dst, s32 *, 0x30) = Angle_80047690(v.x);
+    M2C_FIELD(dst, s32 *, 0x34) = y;
+    M2C_FIELD(dst, s32 *, 0x38) = z;
+}
+
 static inline void SetAngles_80047690(s32 *dst, Vec4_8003EB0C *v) {
     s32 z = Angle_80047690(v->z);
     s32 y = Angle_80047690(v->y);
@@ -31099,7 +31107,7 @@ extern "C" void fn_8004D754(void *arg0) {
  flags=M2C_FIELD(arg0,u32 *,0);
  if((flags&0x40000000)||!(flags&0x10000000)) return;
  raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x14);
- value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),ReadParticleFloat398CC(arg0,0x18),ReadParticleFloat398CC(arg0,0x1C));
+ value=fn_80023768(SwapU32_80048E44(raw),M2C_FIELD(arg0,f32 *,0x34),ReadParticleFloat398CC(arg0,0x18),ReadParticleFloat398CC(arg0,0x1C));
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
