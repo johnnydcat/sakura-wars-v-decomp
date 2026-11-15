@@ -15841,6 +15841,14 @@ extern "C" M2C_UNK fn_8013E878(void *arg0, s32 arg1) {
 
 extern "C" s32 fn_8013F3E0(void *arg0, void *arg1);
 extern "C" s32 fn_8013F544(void *arg0, void *arg1);
+static inline BOOL IsPushTarget8013E914(void *arg0, void *p) {
+    if (IsTypeCategory(M2C_FIELD(p, s32 *, 0x94), 4)) return FALSE;
+    if (IsTypeCategory(M2C_FIELD(p, s32 *, 0x94), 5)) return FALSE;
+    if (M2C_FIELD(p, s32 *, 0x94) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94)) return FALSE;
+    if (M2C_FIELD(p, s32 *, 0x94) == 0x44C) return FALSE;
+    if (fn_8013F544(arg0, p) != 0) return FALSE;
+    return TRUE;
+}
 #pragma push
 #pragma dont_inline off
 extern "C" void fn_8013E914(void *arg0) {
@@ -18005,9 +18013,9 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_801428B4((void *)arg0, &x1, &y1, arg1);
     fn_801428B4((void *)arg0, &x2, &y2, posA);
 
+    swap = 0;
     count = (s16)__abs((s32)x2 - (s32)x1);
     ady = (s16)__abs((s32)y2 - (s32)y1);
-    swap = 0;
     if (count >= ady) {
         if (x1 > x2) swap = 1;
     } else {
@@ -18651,11 +18659,11 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  map=M2C_FIELD(arg0,void **,0x34);
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
- xmin=(s16)(arg1-arg3)<0?0:xmin;
- xmax=limit<(s16)(arg1+arg3)?limit:xmax;
+ xmin=xmin<0?0:xmin;
+ xmax=limit<xmax?limit:xmax;
  }
- {s32 lo=arg2-arg4; s32 hi2=arg2+arg4; s32 limit=M2C_FIELD(map,s16 *,0x7A)-1;
- y=lo<0?0:lo; ymax=limit<hi2?limit:hi2;}
+ {s32 lo=arg2-arg4; s32 hi=arg2+arg4; s32 limit=M2C_FIELD(map,s16 *,0x7A)-1;
+ y=lo<0?0:lo; ymax=limit<hi?limit:hi;}
  for(;y<=ymax;y++) {
  for(x=xmin;x<=xmax;x++) {
  map=M2C_FIELD(arg0,void **,0x34);
@@ -20526,7 +20534,7 @@ if(!IsLast48220(count,start,i,e))M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],u
 switch(M2C_FIELD(self,s32*,0x48)){
 case 1:
 count=e[5];start=e[3]+1;
-for(i=0;i<M2C_FIELD(self,s32*,0x64);i++)if(!IsMiddle48220(i,start,count)){M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1f8)=lbl_80572F04;M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1fc)=lbl_80572F04;}
+for(i=0;i<M2C_FIELD(self,s32*,0x64);i++){otherStart=start+count;inside=0;if(otherStart<=i && i<start+count*2)inside=1;if(!inside){M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1f8)=lbl_80572F04;M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1fc)=lbl_80572F04;}}
 break;
 case 2:
 obj=M2C_FIELD(self,void***,0x60)[0];
