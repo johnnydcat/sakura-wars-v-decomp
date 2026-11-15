@@ -556,7 +556,7 @@ extern "C" void fn_8032D680(void *arg0, const Vec2f8032 *arg1, void *arg2, const
 #pragma global_optimizer reset
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg3, u8 arg4) {
     extern u8 lbl_80424138[];
     s32 fn_80325490(void *, u8);
