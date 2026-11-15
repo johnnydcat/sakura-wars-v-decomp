@@ -194,15 +194,13 @@ void fn_80214890(s32 arg0, s32 arg1) {
 #pragma scheduling on
 #pragma scheduling on
 #pragma opt_lifetimes on
-#pragma push
-#pragma opt_propagation off
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     void fn_80214E88(void);
     extern void (*lbl_80570048)(s32);
     extern u8 lbl_80570050;
-    register s32 level;
+    s32 level;
 
     level = OSDisableInterrupts();
     lbl_80570048 = arg1;
