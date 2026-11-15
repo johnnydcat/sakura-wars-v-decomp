@@ -3689,9 +3689,9 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-u32 type = M2C_FIELD(arg0,u32*,0)>>28;
-s32 mode = 0;
-lbl_80570AF0 = type;
+s32 mode=0;
+u32 type;
+lbl_80570AF0=type=((struct { u32 type:4; u32 rest:28; } *)arg0)->type;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -12751,6 +12751,7 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_prologue off
 #pragma opt_prologue on
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
+ f32 savedScale=scale;
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
@@ -12778,7 +12779,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,scale);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,savedScale);
  }
  curves++; values++;
  }
@@ -12786,6 +12787,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  }
  }
 }
+#pragma opt_propagation reset
 #pragma opt_prologue off
 
 #pragma dont_inline on
