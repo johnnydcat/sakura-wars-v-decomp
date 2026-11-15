@@ -16,14 +16,8 @@ typedef struct Heap801D406C {
     u32 unkC;
 } Heap801D406C;
 
-extern u8 lbl_8044B838[16];
+extern Heap801D406C lbl_8044B838;
 extern Vec3 lbl_803C9750;
-
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CopyVec3_801D406C(Vec3 *dst, const Vec3 *src) { *dst = *src; }
-#pragma pop
 
 Entry801D406C lbl_80407678[6] = { { { 1 } } };
 u8 lbl_804076F0[0x4C] = { 1 };
@@ -34,12 +28,8 @@ Vec3 lbl_80407760 = { 1, 1, 1 };
 Vec3 lbl_8040776C = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
-#pragma use_lmw_stmw on
-#pragma push
-#pragma global_optimizer off
-#pragma use_lmw_stmw on
 void fn_801D406C(void) {
-u32 *heap=(u32*)lbl_8044B838;
+u32 *heap=(u32*)&lbl_8044B838;
 u32 p=heap[0]+8;
 heap[2]=p+0x28;
 heap[1]=p;
