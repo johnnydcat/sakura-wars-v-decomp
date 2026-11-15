@@ -8243,7 +8243,6 @@ M2C_UNK fn_80244D08(void) {
 #pragma opt_propagation reset
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_propagation off
 #pragma cplusplus off
 M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
