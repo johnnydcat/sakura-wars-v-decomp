@@ -256,15 +256,6 @@ static inline ExpBlock *ExpInsertBlock(ExpBlockList *list, ExpBlock *target, Exp
  if (next) next->prev = target; else list->tail = target;
  return target;
 }
-static inline ExpBlock *ExpInitBlock(MemoryRange *range, u16 signature) {
- ExpBlock *block = (ExpBlock *)range->start;
- block->signature = signature;
- block->flags = 0;
- block->size = range->end - (range->start + 16);
- block->prev = 0;
- block->next = 0;
- return block;
-}
 static inline ExpBlock *ExpInitFreeBlock(MemoryRange *range) {
  ExpBlock *block = (ExpBlock *)range->start;
  block->signature = 0x4652;
