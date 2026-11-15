@@ -1055,7 +1055,6 @@ f32 fn_802B4B00(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK __dt__Q44nw4r2ut10CharWriter12ColorMappingFv(void *, s32);
-#pragma opt_lifetimes off
 extern "C" M2C_UNK fn_802B4C60(void *a0, void *a1, void *a2, s32 len) {
 extern const f32 lbl_80575240;
 extern const f32 lbl_80575244;
@@ -1071,35 +1070,35 @@ f32 scale;
 bool space = 0;
 bool over = 0;
 const char *prev;
+Rect4C60 maxR = {lbl_80575244,lbl_80575244,lbl_80575244,lbl_80575244};
 Reader4C60 reader;
 u16 code;
 f32 top;
-f64 lh;
-Rect4C60 maxRect = {lbl_80575244,lbl_80575244,lbl_80575244,lbl_80575244};
+f32 lh;
+Rect4C60 r;
 ((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, w->base.font);
 rect->l = lbl_80575244;
 rect->r = lbl_80575244;
-top = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0);
+{ s32 h=w->base.font ? ((Font4C60 *)w->base.font)->height() : 0; f32 scale=w->base.scaleY; f32 height=(f32)h; top=w->lineSpace+height*scale; }
 rect->t = lbl_80575244 > top ? top : lbl_80575244;
-lh = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0);
+{ s32 h=w->base.font ? ((Font4C60 *)w->base.font)->height() : 0; f32 scale=w->base.scaleY; f32 height=(f32)h; lh=w->lineSpace+height*scale; }
 rect->b = lbl_80575244 < lh ? lh : lbl_80575244;
-maxRect.l = rect->l; maxRect.t = rect->t; maxRect.r = rect->r; maxRect.b = rect->b;
+maxR.l=rect->l;maxR.t=rect->t;maxR.r=rect->r;maxR.b=rect->b;
 prev = 0;
 reader.p = start;
 code = (reader.*reader.next)();
 while (reader.p <= end) {
 if (code < ' ') {
 s32 op;
-Rect4C60 r;
 r.t = lbl_80575244; r.r = lbl_80575244; r.b = lbl_80575244;
 ctx.str = reader.p;
 ctx.flags = !space;
 r.l = x;
 w->base.x = x;
 if (useLimit && code != '\n' && prev != 0) {
+Rect4C60 r2;
 Context4C60 ctx2 = ctx;
 Writer4C60 copy;
-Rect4C60 r2;
 M2C_FIELD(&copy, s32 *, 0x00) = M2C_FIELD(w, s32 *, 0x00);
 M2C_FIELD(&copy, s32 *, 0x04) = M2C_FIELD(w, s32 *, 0x04);
 M2C_FIELD(&copy, s32 *, 0x08) = M2C_FIELD(w, s32 *, 0x08);
