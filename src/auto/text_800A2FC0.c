@@ -10735,6 +10735,7 @@ void fn_800B7358(void) {
 }
 
 #pragma scheduling 750
+#pragma scheduling off
 s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     void fn_8039E2A8(s32, void *, void *);
     u8 *p = arg0;
