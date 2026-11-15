@@ -9518,7 +9518,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   bits = desc[1];
   M2C_FIELD(arg0, void **, 0xC) = arg2;
   M2C_FIELD(arg0, u32 *, 8) |= 0x8000;
-  M2C_FIELD(arg0, u8 *, 0x14) = desc[1];
+  M2C_FIELD(arg0, u8 *, 0x14) = bits;
   M2C_FIELD(arg0, u16 *, 0x16) = count;
   M2C_FIELD(arg0, void **, 0x10) = arg2 + (desc[3] >> 1);
   if (bits == 32)
@@ -15055,6 +15055,7 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
     } while (remaining>0);
 }
 #pragma global_optimizer reset
+#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 void fn_803A2EE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
