@@ -8398,7 +8398,7 @@ HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 i;
 s32 remaining;
-if ((u32)arg0>7) { HookReport3(state,lbl_803CE0E0+0x47); return -1; }
+if ((u32)arg0>7) { HookReportSlotRef(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
 slot+=arg0*6;
 for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
@@ -8409,7 +8409,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) { HookReport3(state,lbl_803CE0E0+0x75); i=-1; }
+if(i==6) { HookReportSlotRef(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 
@@ -10634,6 +10634,9 @@ void fn_8024935C(void) {
     }
 }
 #pragma global_optimizer reset
+
+volatile s32 lbl_80462198[1];
+s32 lbl_8046219C[0x2009];
 
 static inline volatile s32 *CriSettings802494A4(void) {
     extern volatile s32 lbl_80462198[];
