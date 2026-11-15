@@ -699,9 +699,13 @@ static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline s32 BlendLookup(const s32 *table, u32 idx) {
     return table[idx];
 }
+#pragma pop
 
 static inline f32 SwapF32(f32 v) {
     u32 w = __lwbrx(&v, 0);
