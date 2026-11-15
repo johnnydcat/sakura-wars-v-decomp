@@ -10856,6 +10856,12 @@ void fn_8039B950(void) {
     fn_8039B2D0(0x10);
 }
 
+static const TexSetupTable lbl_803DB500_table = {{{0, 0, 1}, {2, 2, 3}, {4, 4, 5}, {6, 6, 7}}};
+static const TexSetupTriple lbl_803DB530 = {{0xA, 0x13, 0x3C}};
+static const TexSetupTriple lbl_803DB53C = {{1, 1, 0x2D}};
+static const TexSetupTriple lbl_803DB548 = {{0, 0, 0x30}};
+static const TexSetupTable lbl_803DB558 = {{{1, 4, 0x1E}, {1, 5, 0x21}, {1, 6, 0x3C}, {1, 7, 0x3C}}};
+
 void fn_8039BA48(void) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
 
@@ -15479,7 +15485,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma peephole off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
-    s32 b, a, c, d, e, f, g, h;
+    s32 b, a, c, d, f, e, g, h;
     s32 x;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
