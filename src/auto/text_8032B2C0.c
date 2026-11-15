@@ -168,7 +168,6 @@ extern "C" void fn_8032B510(void *arg0, s32 arg1) {
  }
  }
 }
-#pragma global_optimizer on
 #pragma opt_common_subs on
 #pragma opt_propagation on
 #pragma cplusplus off
