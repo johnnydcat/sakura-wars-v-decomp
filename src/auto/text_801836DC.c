@@ -21563,7 +21563,9 @@ static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
 }
 static inline s32 StageIndexB_801AD3F0(void *t, s32 stage, u32 key) {
     u32 n = M2C_FIELD(t, u32 *, 0xB7C);
-    return StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(t, n, stage), StageEntryCountB_801AD3F0(t, n, stage), key);
+    u32 cnt = StageEntryCountB_801AD3F0(t, n, stage);
+    u32 *list = StageEntryListB_801AD3F0(t, n, stage);
+    return StageListIndexOf_801AD3F0(list, cnt, key);
 }
 #pragma opt_common_subs off
 extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
@@ -33908,7 +33910,7 @@ f32 rect[4],left[4],right[4],pos[4];
 s16 cx,cy,lx,ly,rx,ry,bx,by;
 u32 mask;
 s32 mode;
-void *chosen,*m,*cell,*obj;
+void *chosen,*map,*cell,*obj;
 s32 old;
 void *c;
 void *mgr;
@@ -33976,19 +33978,18 @@ obj=fn_8000D760(0x24);
 if(obj)obj=fn_80145C34(obj,arg0->map);
 arg0->path=obj;
 if(!obj)return 0;
-y=(s32)arg0->map;
-x=M2C_FIELD((void*)y,s32 *,0x7C);
-cell=CellAt801C8958((void*)y,(s16)bestx,(s16)besty);
+map=arg0->map;wrap=M2C_FIELD(map,s32 *,0x7C);
+cell=CellAt801C8958(map,(s16)bestx,(s16)besty);
 best=M2C_FIELD(cell,s16 *,0xE);
 do{
 fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
 for(i=0;i<4;i++){
 nx=bestx+lbl_80573898[i];ny=besty+lbl_805738A0[i];
 if(ny<0)continue;
-m=arg0->map;
-if(ny>=M2C_FIELD(m,s16 *,0x7A))continue;
-if(!x){if(nx<0 || nx>=M2C_FIELD(m,s16 *,0x78))continue;}
-cell=CellAt801C8958(m,nx,ny);
+map=arg0->map;
+if(ny>=M2C_FIELD(map,s16 *,0x7A))continue;
+if(!wrap){if(nx<0 || nx>=M2C_FIELD(map,s16 *,0x78))continue;}
+cell=CellAt801C8958(map,nx,ny);
 if(!cell)continue;
 u32 flags=M2C_FIELD(cell,u32 *,4);
 if(!(flags&0x02000000))continue;
