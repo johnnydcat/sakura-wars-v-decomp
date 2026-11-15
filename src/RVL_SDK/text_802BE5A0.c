@@ -4613,7 +4613,7 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
 }
 #pragma scheduling reset
 #pragma global_optimizer off
-#pragma scheduling 7450
+#pragma scheduling 8260
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     void *q;
