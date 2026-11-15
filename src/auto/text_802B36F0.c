@@ -1164,7 +1164,6 @@ code = (reader.*reader.next)();
 *pStr = reader.p;
 return over;
 }
-#pragma opt_lifetimes reset
 #pragma cplusplus reset
 
 f32 fn_802B5220(void *arg0) {
