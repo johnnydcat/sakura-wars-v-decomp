@@ -1018,13 +1018,20 @@ void fn_8029A710(void *arg0, s32 arg1) {
     mode.v = M2C_FIELD(arg0, u8 *, 0x3C);
     f24 = lbl_80575040;
     f24 += M2C_FIELD(arg0, f32 *, 0x60);
-    pos[0] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x64);
-    pos[1] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x68);
-    pos[2] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x6C);
-    scale[0] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x70);
-    scale[1] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x74);
-    scale[2] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x78);
-    scale[3] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x7C);
+    pos[0] = lbl_80575040;
+    pos[0] += M2C_FIELD(arg0, f32 *, 0x64);
+    pos[1] = lbl_80575040;
+    pos[1] += M2C_FIELD(arg0, f32 *, 0x68);
+    pos[2] = lbl_80575040;
+    pos[2] += M2C_FIELD(arg0, f32 *, 0x6C);
+    scale[0] = lbl_80575044;
+    scale[0] *= M2C_FIELD(arg0, f32 *, 0x70);
+    scale[1] = lbl_80575044;
+    scale[1] *= M2C_FIELD(arg0, f32 *, 0x74);
+    scale[2] = lbl_80575044;
+    scale[2] *= M2C_FIELD(arg0, f32 *, 0x78);
+    scale[3] = lbl_80575044;
+    scale[3] *= M2C_FIELD(arg0, f32 *, 0x7C);
     if (arg1 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
             max = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -2058,6 +2065,11 @@ s32 fn_8029C920(void *arg0) {
 }
 #pragma pop
 
+static inline void DestroyGroupsAbove(GroupList *list, GroupLink *head, s32 keep) {
+    while (keep < list->count) {
+        DestroyGroup(list, head->next);
+    }
+}
 #pragma push
 #pragma opt_propagation off
 #pragma global_optimizer on
