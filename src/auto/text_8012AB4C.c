@@ -5555,8 +5555,6 @@ void fn_8012C130(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
-static inline u32 SameU32C16C(u32 x) { return x; }
-
 #pragma push
 #pragma scheduling 750
 void fn_8012C16C(void *arg0)
@@ -5599,7 +5597,7 @@ void fn_8012C16C(void *arg0)
     fn_8035E844(cam, info);
     fn_8035E898(cam, pos);
     pos[1] = lbl_80572B88;
-    if ((M2C_FIELD(arg0, u32 *, 0x454)) != lbl_8056FF10)
+    if (SameU32C16C(lbl_8056FF10) != (M2C_FIELD(arg0, u32 *, 0x454)))
     {
       lbl_8056FF10 = *((u32 *) (new_var + 0x454));
       rz = 0;
