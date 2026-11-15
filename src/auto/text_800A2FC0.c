@@ -5392,6 +5392,7 @@ s32 fn_800AC080(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus on
+static inline void DeleteChild_800AC0A4(DelObj10 *p) { delete p; }
 #pragma push
 #pragma opt_lifetimes off
 extern "C" void fn_800AC0A4(void *arg0) {
@@ -5401,12 +5402,10 @@ extern "C" void fn_800AC0A4(void *arg0) {
         delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
-            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-            M2C_FIELD(arg0, void **, 0x3C) = NULL;
-            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
-        }
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x8000) && M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+        fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
+        M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
     }
 }
 #pragma pop
@@ -19840,14 +19839,14 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
 M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
-    u32 flags;
+    s32 flags;
 
-    flags = M2C_FIELD(arg0, u32 *, 4);
+    flags = M2C_FIELD(arg0, s32 *, 4);
     M2C_FIELD(arg0, s32 *, 0xB0) = 1;
-    M2C_FIELD(arg0, u32 *, 4) = flags | 0x80000000;
+    M2C_FIELD(arg0, s32 *, 4) = flags | (s32) 0x80000000;
     M2C_FIELD(arg0, s32 *, 0xB4) = -1;
     M2C_FIELD(arg0, s32 *, 0xB8) = -1;
-    fn_8001788C(arg0, (void *) (lbl_803B9B58 + 0x12B));
+    return fn_8001788C(arg0, (void *)(lbl_803B9B58 + 0x12B), M2C_FIELD(arg0, s32 *, 0xB0), flags | (s32) 0x80000000);
 }
 #pragma pop
 #pragma scheduling reset
