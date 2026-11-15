@@ -10204,12 +10204,13 @@ s32 fn_80287828(void) {
 
 #pragma push
 #pragma peephole off
+#pragma scheduling off
 #pragma cplusplus off
 void fn_80287830(void);
 #pragma cplusplus reset
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
-    extern u8 lbl_803D2460[];
+    extern const char lbl_803D2460[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_80289068(void);
     void fn_80287E20(void);
@@ -10218,7 +10219,7 @@ void fn_80287830(void) {
     UnkInner8048A048 *q;
 
     if (p->unk0 < 1) {
-        p->unk8 = lbl_803D2460;
+        p->unk8 = (void *)lbl_803D2460;
         memset(&p->unk10, 0, 0x528);
         q = &p->unk10;
         q->unk4 = 8;
