@@ -17759,42 +17759,6 @@ void fn_8039F0F0(const char *, ...);
 extern const char lbl_803B9A80[];
 extern f32 lbl_80571F7C;
 extern f32 lbl_80571F80;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u32 DumpObjC59B0(void *obj, u32 row) {
-    char buf[0x20];
-    u32 j;
-    s32 v;
-    struct ValueRef {s32 v;} valueRef;
-    u32 pairOffset;
-    for (j = 0, pairOffset = 0; j < M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30); j++, pairOffset+=8) {
-        if (M2C_FIELD(M2C_FIELD(obj, void **, 0x14), s32 *, 0x40) != 0) {
-            fn_800C1D2C(obj, (s32)buf, j);
-            fn_8039F0F0(lbl_803B9A80, lbl_80571F7C, (f32)(row * 12), buf);
-            if(j>=M2C_FIELD(M2C_FIELD(obj,void**,0x14),u32*,0x30)) v=0;
-            else v=M2C_FIELD(obj,s32**,0x2C)[j*2];
-            valueRef=*(struct ValueRef*)&v;
-            fn_8039F0F0(lbl_803B9A80 + 3, lbl_80571F80, (f32)((row+1)*12), M2C_FIELD(obj,s32**,0x20)[j], M2C_FIELD(obj,s32**,0x24)[j], (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x1C)+pairOffset)).a,valueRef.v);
-            fn_800C1DB4(obj, (s32)buf, j);
-            fn_8039F0F0(lbl_803B9A80, lbl_80571F7C, (f32)((row + 2) * 12), buf);
-            fn_8039F0F0(lbl_803B9A80 + 3, lbl_80571F80, (f32)((row + 3) * 12), M2C_FIELD(obj, s32 **, 0x20)[j], M2C_FIELD(obj, s32 **, 0x24)[j],
-                        (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x1C)+pairOffset)).b,
-                        j >= M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30) ? 0 : (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x2C)+pairOffset)).b);
-            row += 4;
-        } else {
-            fn_800C1CA4(obj, (s32)buf, j);
-            fn_8039F0F0(lbl_803B9A80, lbl_80571F7C, (f32)(row * 12), buf);
-            fn_8039F0F0(lbl_803B9A80 + 3, lbl_80571F80, (f32)((row + 1) * 12), M2C_FIELD(obj, s32 **, 0x20)[j], M2C_FIELD(obj, s32 **, 0x24)[j],
-                        (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x1C)+pairOffset)).a,
-                        j >= M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30) ? 0 : (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x2C)+pairOffset)).a);
-            row += 2;
-        }
-    }
-    return row;
-}
-#pragma pop
-#pragma opt_lifetimes off
 void fn_800C59B0(void *arg0) {
     void fn_800C1CA4(void *, s32, s32);
     void fn_800C1D2C(void *, s32, s32);
