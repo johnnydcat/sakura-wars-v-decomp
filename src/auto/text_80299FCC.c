@@ -85,6 +85,10 @@ virtual void slot0();
 virtual void slot1();
 virtual void notify(s32,s32);
 };
+struct RangeNode2 : RangeNodeLinks {
+virtual void slot0();
+virtual void notify(s32,s32);
+};
 extern "C" {
 void *fn_8029B4C0(void *,s32);
 s32 OSDisableInterrupts(void);
@@ -3275,30 +3279,27 @@ return (s32)arg0;
 #pragma cplusplus reset
 }
 #pragma scheduling reset
-void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
-#pragma opt_common_subs off
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
-    void fn_80298900();
+void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    s32 zero;
     s32 i;
 
     fn_80298900();
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
-    zero = 0;
-    M2C_FIELD(arg0, s8 *, 0xCD) = zero;
-    M2C_FIELD(arg0, s8 *, 0xCE) = zero;
+    M2C_FIELD(arg0, s8 *, 0xCD) = 0;
+    M2C_FIELD(arg0, s8 *, 0xCE) = 0;
     M2C_FIELD(arg0, f32 *, 0xD4) = value1;
-    M2C_FIELD(arg0, s32 *, 0xDC) = zero;
+    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, f32 *, 0xE0) = value2;
     M2C_FIELD(arg0, f32 *, 0xD0) = value1;
-    M2C_FIELD(arg0, s32 *, 0x160) = zero;
+    M2C_FIELD(arg0, s32 *, 0x160) = 0;
     M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
     M2C_FIELD(arg0, s16 *, 0xEC) = 0x78;
     M2C_FIELD(arg0, s8 *, 0xEA) = 0x30;
@@ -3309,22 +3310,9 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    M2C_FIELD(arg0, u32 *, 0x100) = 0;
-    M2C_FIELD(arg0, u32 *, 0x104) = 0;
-    M2C_FIELD(arg0, u32 *, 0x108) = 0;
-    M2C_FIELD(arg0, u32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, u32 *, 0x110) = 0;
-    M2C_FIELD(arg0, u32 *, 0x114) = 0;
-    M2C_FIELD(arg0, u32 *, 0x118) = 0;
-    M2C_FIELD(arg0, u32 *, 0x11C) = 0;
-    M2C_FIELD(arg0, u32 *, 0x120) = 0;
-    M2C_FIELD(arg0, u32 *, 0x124) = 0;
-    M2C_FIELD(arg0, u32 *, 0x128) = 0;
-    M2C_FIELD(arg0, u32 *, 0x12C) = 0;
-    M2C_FIELD(arg0, u32 *, 0x130) = 0;
-    M2C_FIELD(arg0, u32 *, 0x134) = 0;
-    M2C_FIELD(arg0, u32 *, 0x138) = 0;
-    M2C_FIELD(arg0, u32 *, 0x13C) = 0;
+    for (i = 0; i < 0x40; i += 4) {
+        M2C_FIELD(arg0, s32 *, 0x100 + i) = 0;
+    }
 }
 #pragma opt_lifetimes reset
 #pragma opt_common_subs reset
