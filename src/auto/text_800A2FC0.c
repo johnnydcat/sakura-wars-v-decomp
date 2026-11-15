@@ -11701,10 +11701,8 @@ M2C_FIELD(arg0,u32*,0x1600)=0;
 M2C_FIELD(arg0,u32*,0x15fc)=0;
 M2C_FIELD(arg0,u16*,0x15fa)=0;
 for(i=1;i<125;i++) {
-FontNodeB8F94 *prev=&owner->nodes[i-1];
-FontNodeB8F94 *next=&owner->nodes[i+1];
-owner->nodes[i].prev=prev;
-owner->nodes[i].next=next;
+owner->nodes[i].prev=&owner->nodes[i-1];
+owner->nodes[i].next=&owner->nodes[i+1];
 owner->nodes[i].unk20=0;
 owner->nodes[i].unk1E=0;
 }
@@ -17767,6 +17765,7 @@ extern f32 lbl_80571F7C;
 extern f32 lbl_80571F80;
 void fn_800C59B0(void *arg0) {
     void *fn_800C19F8(void *, s32);
+    void *self=arg0;
     char buf[0x20];
     u32 row;
     u32 i;
@@ -17779,14 +17778,13 @@ void fn_800C59B0(void *arg0) {
     s32 v;
     struct ValueRef {s32 v;} valueRef;
     s32 w;
-    void *self;
     u32 pairOffset;
 
     row = 4;
-    if (M2C_FIELD(arg0, void **, 0x14) == 0) {
+    if (M2C_FIELD(self, void **, 0x14) == 0) {
         return;
     }
-    for (self = arg0, i = 0; i < M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x14), void **, 0x14), u32 *, 0x10); i++) {
+    for (i = 0; i < M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x14), void **, 0x14), u32 *, 0x10); i++) {
         obj = ScnElemC59B0(M2C_FIELD(self, void **, 0x14), i);
         for (j = 0, pairOffset = 0; j < M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30); j++, pairOffset+=8) {
             if (M2C_FIELD(M2C_FIELD(obj, void **, 0x14), s32 *, 0x40) != 0) {
@@ -19841,7 +19839,6 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma opt_propagation off
 M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
