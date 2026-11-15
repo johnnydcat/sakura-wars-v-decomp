@@ -1831,13 +1831,13 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
     return 0;
 }
 #pragma push
-#pragma opt_common_subs off
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
-u64 table[8]={0x3FECC00000000000ULL,0x3FECC00000000000ULL,0x3FECC00000000000ULL,0x3FECC00000000000ULL,0x3FF3300000000000ULL,0x3FF9900000000000ULL,0x4000000000000000ULL,0x4003300000000000ULL};
+AdpcmScaleTable table;
 s32 hi, mid;
-s32 i,sign,b2,b1,b0,base,qpart,spart,hpart;
+s32 i,sign,b2,b1,b0,qpart,base,spart,hpart;
 s32 predictor,step,delta,remainder,half,quarter;
+table=lbl_803D7AE0;
 memset(output,0,(count+1)/2);
 if(!(flags&1)) {predictor=0;step=127;delta=0;remainder=0;half=0;quarter=0;}
 else {predictor=state[0];step=state[1];delta=state[2];remainder=state[3];half=state[4];quarter=state[5];}
@@ -1849,13 +1849,13 @@ remainder=__abs(sample-predictor);
 if(remainder>=step){b2=1;remainder-=step;}
 half=step/2;if(remainder>=half){b1=1;remainder-=half;}
 quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
-qpart=quarter*b0;base=quarter/2;spart=step*b2;hpart=half*b1;
+base=quarter/2;qpart=quarter*b0;spart=step*b2;hpart=half*b1;
 delta=(1-sign*2)*((qpart+spart)+(base+hpart));
 if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
 predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
 hi=b2*4; mid=b1*2;
 output[i/2]|=(u8)(sign*8+(b0+(hi+mid)))<<(((i&1)-1)&4);
-step=(s32)(step*((f64 *)table)[mid+(b0+hi)]);
+step=(s32)(step*table.scale[mid+(b0+hi)]);
 if(step<=127)step=127;if(step>=0x6000)step=0x6000;
 }
 state[0]=predictor;state[1]=step;state[2]=delta;state[3]=remainder;state[4]=half;state[5]=quarter;
