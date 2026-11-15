@@ -891,7 +891,9 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  s32 i;
  void *node, *p;
  s32 tag;
- if(fn_803251B0(arg1,(u32)0x524C5954)==0)return 0;
+ s32 ok;
+ ok = fn_803251B0((void*)((u32)arg1),(u32)'RLYT');
+ if(ok==0)return 0;
  res.a=0;res.b=0;res.c=0;res.d=arg2;
  parent=0;last=0;group=0;depth=0;i=0;
  block=(u8*)arg1+M2C_FIELD(arg1,u16*,0xC);
@@ -1127,10 +1129,10 @@ extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2) {
 void *p;
 switch(tag) {
 case 0x70616E31: p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,arg1);return p;}return 0;
-case 0x70696331: { u32 copy[4]; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&copy);return p;}return 0;}
-case 0x74787431: { u32 copy[4]; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&copy);return p;}return 0;}
-case 0x776E6431: { u32 copy[4]; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&copy);return p;}return 0;}
-case 0x626E6431: { u32 copy[4]; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&copy);return p;}return 0;}
+case 0x70696331: { u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&copy);return p;}return 0;}
+case 0x74787431: { u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&copy);return p;}return 0;}
+case 0x776E6431: { u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&copy);return p;}return 0;}
+case 0x626E6431: { u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&copy);return p;}return 0;}
 }
 return 0;
 }
@@ -1249,8 +1251,10 @@ void fn_80327390(s32 *arg0) {
 #pragma opt_lifetimes on
 extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     u8 nu, nt, nj, nrec;
+    u8 *ent;
     u8 nlayer, ntrans;
     u8 *p;
+    u32 lofs;
     u32 off;
     u8 *tbl;
     u8 *tsrc;
@@ -1332,9 +1336,9 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     b12 = c.b12;
     b23 = c.b23;
     nj = 3;
-    b25 = (c.opt & 1) != 0;
+    b25 = !!(c.opt & 1);
     b24 = c.b24;
-    b27 = (c.opt & 4) != 0;
+    b27 = !!(c.opt & 4);
     if (njr <= 3) nj = njr;
     ntr = c.ntr;
     nt = 4;
@@ -1358,14 +1362,15 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
             u8 *prov = M2C_FIELD(arg2, u8 **, 0) + 0xC;
             u8 *layers = M2C_FIELD(arg0, u8 **, 0x58);
             for (ii = 0; ii < arg0->unk50_0; ii++) {
-                u8 *ent = tbl + ii * 4;
+                ent = tbl + ii * 4;
                 u8 *obj = M2C_FIELD(arg2, u8 **, 0xC);
                 u8 *vt = M2C_FIELD(obj, u8 **, 0);
                 u32 idx = M2C_FIELD(ent, u16 *, 0);
                 fn = M2C_FIELD(vt, VFn8032 *, 0xC);
                 res = fn(obj, 0x74696D67, prov + M2C_FIELD(prov, u32 *, idx * 8), 0);
-                fn_80325E70(M2C_FIELD(arg0, u8 **, 0x58) + ((u32) ii << 5), (s32) res, 0);
-                fn_803150E0(layers + ((u32) ii << 5), ent[2], ent[3]);
+                lofs = (u32) ii << 5;
+                fn_80325E70(M2C_FIELD(arg0, u8 **, 0x58) + lofs, (s32) res, 0);
+                fn_803150E0(layers + lofs, ent[2], ent[3]);
             }
         }
         if (ntrans != 0) {
@@ -1449,18 +1454,18 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
         off += h->ntr * 4;
         if (nu != 0) {
             u32 v = M2C_FIELD(arg0, u32 *, 0x4C);
-            TexEntry8032 *base = (TexEntry8032 *) (M2C_FIELD(arg0, u8 **, 0x58) + (((((v >> 24) & 0xF) + ((v >> 13) & 3)) * 0x14) + ((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)
+            TexDef8032 *base = (TexDef8032 *) (M2C_FIELD(arg0, u8 **, 0x58) + (((((v >> 24) & 0xF) + ((v >> 13) & 3)) * 0x14) + ((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)
                 + (((v >> 12) & 4) + ((v >> 5) & 4) + (((v >> 4) & 4) + ((v >> 6) & 4))) + ((v >> 13) & 0x1C) + ((v >> 3) & 4)));
+            TexDef8032 def;
+            def.c0.b0 = 0xFF; def.c0.b1 = 4; def.c0.b2 = 0xFF; def.c0.b3 = 0;
+            def.c1.b0 = 0xFF; def.c1.b1 = 0xAF; def.c1.b2 = 0; def.c1.b3 = 0x61;
+            def.c2.b0 = 0x77; def.c2.b1 = 0x57; def.c2.b2 = 0; def.c2.b3 = 0x81;
+            def.c3.b0 = 0; def.c3.b1 = 0; def.c3.b2 = 0; def.c3.b3 = 0;
             for (u32 i = arg0->unk50_18; i < nu; i++) {
-                u8 tmpl[16];
-                tmpl[0] = 0xFF; tmpl[1] = 4; tmpl[2] = 0xFF; tmpl[3] = 0;
-                tmpl[4] = 0xFF; tmpl[5] = 0xAF; tmpl[6] = 0; tmpl[7] = 0x61;
-                tmpl[8] = 0x77; tmpl[9] = 0x57; tmpl[10] = 0; tmpl[11] = 0x81;
-                tmpl[12] = 0; tmpl[13] = 0; tmpl[14] = 0; tmpl[15] = 0;
-                base[i].b0 = tmpl[0]; base[i].b1 = tmpl[1]; base[i].b2 = tmpl[2]; base[i].b3 = tmpl[3];
-                base[i].w1 = M2C_FIELD(tmpl, u32 *, 4);
-                base[i].w2 = M2C_FIELD(tmpl, u32 *, 8);
-                base[i].b4 = tmpl[0xC]; base[i].b5 = tmpl[0xD]; base[i].b6 = tmpl[0xE]; base[i].b7 = tmpl[0xF];
+                base[i].c0.b0 = def.c0.b0; base[i].c0.b1 = def.c0.b1; base[i].c0.b2 = def.c0.b2; base[i].c0.b3 = def.c0.b3;
+                base[i].c1 = def.c1;
+                base[i].c2 = def.c2;
+                base[i].c3.b0 = def.c3.b0; base[i].c3.b1 = def.c3.b1; base[i].c3.b2 = def.c3.b2; base[i].c3.b3 = def.c3.b3;
             }
             arg0->unk50_18 = nu;
             v = M2C_FIELD(arg0, u32 *, 0x4C);
@@ -1710,7 +1715,6 @@ u8 *fn_80328CA0(BitObj *arg0) {
 }
 
 #pragma push
-#pragma scheduling 750
 s32 fn_80328CC0(void *arg0) {
     s32 base;
     u32 v;
