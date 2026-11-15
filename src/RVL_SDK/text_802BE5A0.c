@@ -4405,11 +4405,6 @@ M2C_FIELD((u8*)*arg1+b,u8*,0x34)=0;
 M2C_FIELD((u8*)*arg1+a,u8*,14)=arg2;
 }
 
-static inline void SetClButton_802C9BA0(void *status, u8 hi, u8 lo)
-{
-  M2C_FIELD(status, u16 *, 0x2A) = ((hi << 8) | lo) ^ 0xFFFF;
-}
-
 #pragma push
 #pragma opt_lifetimes off
 void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
