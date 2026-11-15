@@ -6668,8 +6668,6 @@ M2C_FIELD(arg2,f32*,0x30)=var_f5*(c*dy+d*dx);
 }
 #pragma pop
 
-#pragma push
-#pragma scheduling 604
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757D0;
     extern f32 lbl_805757D8;
@@ -6700,7 +6698,6 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     e = a[4] - p[4];
     p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
-#pragma pop
 
 #pragma push
 #pragma opt_lifetimes on
@@ -7466,9 +7463,7 @@ s32 fn_8037FF10(s32 arg0) {
  void *node;
  u8 *src,*dst;
  s32 slots,clear,next;
- s32 state;
- state=M2C_FIELD(arg0,s32*,0x480);
- switch(state){
+ switch(M2C_FIELD(arg0,s32*,0x480)){
  default:M2C_FIELD(arg0,s32*,0x480)=-1;break;
  case 0:case 500:
  slots=16;clear=0;next=501;
