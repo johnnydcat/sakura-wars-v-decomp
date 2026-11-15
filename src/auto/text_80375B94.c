@@ -9531,7 +9531,6 @@ s32 fn_80383D94(s32 arg0) {
 }
 
 #pragma dont_inline on
-#pragma scheduling reset
 void fn_80383E68(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80383BFC(s32, s32, s32);
     M2C_UNK fn_80383D94(s32);
