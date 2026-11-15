@@ -31088,10 +31088,6 @@ void fn_8004D714(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_8004D754(void *arg0) {
- u32 ub;
- f32 vb;
- u32 ua;
- f32 va;
  f32 value;
  u32 raw;
  u32 flags;
@@ -31102,14 +31098,8 @@ extern "C" void fn_8004D754(void *arg0) {
  void *obj;
  flags=M2C_FIELD(arg0,u32 *,0);
  if((flags&0x40000000)||!(flags&0x10000000)) return;
- va=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x1C);
  raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x14);
- ua=__lwbrx(&va,0);
- va=*(f32 *)&ua;
- vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18);
- ub=__lwbrx(&vb,0);
- vb=*(f32 *)&ub;
- value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),vb,va);
+ value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),ReadParticleFloat398CC(arg0,0x18),ReadParticleFloat398CC(arg0,0x1C));
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
@@ -42757,6 +42747,7 @@ void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw off
 #pragma push
 #pragma optimization_level 2
+#pragma dont_inline off
 void fn_80067EE0(void *arg0,s32 arg1) {
 typedef struct Entry80067EE0 { const u8 *name; s32 value; s32 one; } Entry80067EE0;
 extern u8 lbl_8043BA68[192];
