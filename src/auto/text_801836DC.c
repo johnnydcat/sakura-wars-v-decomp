@@ -37605,6 +37605,8 @@ void fn_801D0F50(void *arg0) {
 #pragma cplusplus on
 #pragma cplusplus on
 extern "C" void *fn_800CC838(void *, void *, s32);
+#pragma push
+#pragma always_inline on
 static inline void *MakeNode_801D0FF0(void *mem, void *owner) {
     s32 kind = 4;
     if (M2C_FIELD(owner, u32 *, 4) & 0x800) {
@@ -37612,6 +37614,7 @@ static inline void *MakeNode_801D0FF0(void *mem, void *owner) {
     }
     return fn_800CC838(mem, owner, kind);
 }
+#pragma pop
 extern "C" void fn_801D0FF0(void *arg0) {
 #pragma cplusplus off
 #pragma opt_lifetimes off
