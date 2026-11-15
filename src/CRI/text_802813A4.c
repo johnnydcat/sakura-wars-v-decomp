@@ -9810,7 +9810,6 @@ void fn_8028690C(void *arg0, s32 arg1) {
 #pragma cplusplus off
 void fn_80286914(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
-#pragma opt_prologue on
 void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
