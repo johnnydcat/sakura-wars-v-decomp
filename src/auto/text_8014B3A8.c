@@ -2407,7 +2407,7 @@ case 5: fn_80150234(arg0); break;
 }
 
 #pragma opt_common_subs reset
-#pragma scheduling 7400
+#pragma scheduling 750
 s32 fn_8014F5EC(void *arg0) {
     s32 fn_80188764(void);
     void fn_80151718(void *);
@@ -2661,7 +2661,7 @@ s32 fn_8014F5EC(void *arg0) {
         fn_801528EC((s32)arg0);
         fn_80152B84((s32)arg0);
         fn_80152EF0((s32)arg0);
-        id = SceneId8014F5EC();
+        id = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u32 *, 0x454);
         if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != id) {
             fn_8019C7D0(lbl_8056FF88, id, 0);
         }
@@ -2863,7 +2863,7 @@ extern "C" s32 fn_80150234(void *arg0) {
     register void *target;
     s32 count;
     Rec8014 *r2;
-    register void *obj;
+    void *obj;
     Rec8014 *rec;
     s32 key;
 
