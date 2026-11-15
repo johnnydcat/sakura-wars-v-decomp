@@ -1442,7 +1442,13 @@ auto/text_80365A94.c:
 	.ctors      start:0x803B31E8 end:0x803B31EC
 
 auto/text_80366F68.c:
-	.text       start:0x80366F68 end:0x8038669C
+	.text       start:0x80366F68 end:0x80372610
+
+auto/text_80372610.c:
+	.text       start:0x80372610 end:0x80375B94
+
+auto/text_80375B94.c:
+	.text       start:0x80375B94 end:0x8038669C
 
 auto/text_8038669C.c:
 	.text       start:0x8038669C end:0x803866D0

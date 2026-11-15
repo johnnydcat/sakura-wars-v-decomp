@@ -467,6 +467,8 @@ config.libs = [
             Object(NonMatching, "auto/text_802B36F0.c"),
             Object(NonMatching, "Izumi/text_8035DB80.c", extra_cflags=cflags_align4),
             Object(NonMatching, "auto/text_80366F68.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "auto/text_80372610.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "auto/text_80375B94.c", extra_cflags=cflags_align4),
             Object(NonMatching, "auto/text_803866D0.c", extra_cflags=cflags_align4),
             Object(NonMatching, "auto/text_803AF7D8.c", extra_cflags=cflags_align4),
             Object(NonMatching, "auto/text_8000B590.c", extra_cflags=cflags_game_extra),
