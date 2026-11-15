@@ -2824,7 +2824,9 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 i;
     s32 empty;
     s32 *p;
-    s32 level = 0;
+    s32 level3;
+    s32 level2;
+    s32 level;
     s32 start;
     s32 stop;
     s32 active;
@@ -2872,35 +2874,35 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
             arg0->flags[1] = 0;
             arg0->flags[2] = 0;
             OSCancelAlarm(arg0->alarm0);
-            M2C_FIELD(arg0, u8 *, 6) = 0;
+            arg0->unk6 = 0;
             OSCancelAlarm(arg0->alarm1);
-            M2C_FIELD(arg0, volatile u8 *, 7) = 0;
-            arg0->flags[6] = 0;
+            arg0->unk7 = 0;
+            arg0->unk6 = 0;
             arg0->flags[1] = 0;
             arg0->flags[2] = 1;
-            arg0->flags[7] = 0;
+            arg0->unk7 = 0;
             OSRestoreInterrupts(level);
             return;
         }
         OSRestoreInterrupts(level);
     }
     if (start) {
-        level = OSDisableInterrupts();
-        if (M2C_FIELD(arg0, u8 *, 6) == 0) {
+        level2 = OSDisableInterrupts();
+        if (arg0->unk6 == 0) {
             OSSetAlarm(arg0->alarm0, (s64)(*(u32 *)0x800000F8 / 4) * 480, fn_8029EF20);
             M2C_FIELD(arg0, u64 *, 0xA0) = OSGetTime();
-            M2C_FIELD(arg0, u8 *, 6) = 1;
+            arg0->unk6 = 1;
         }
         OSCancelAlarm(arg0->alarm1);
-        M2C_FIELD(arg0, u8 *, 7) = 0;
-        OSRestoreInterrupts(level);
+        arg0->unk7 = 0;
+        OSRestoreInterrupts(level2);
     }
     if (stop) {
-        level = OSDisableInterrupts();
-        M2C_FIELD(arg0, u8 *, 7) = 1;
+        level3 = OSDisableInterrupts();
+        arg0->unk7 = 1;
         OSCancelAlarm(arg0->alarm1);
         OSSetAlarm(arg0->alarm1, *(u32 *)0x800000F8 / 4, fn_8029EF70);
-        OSRestoreInterrupts(level);
+        OSRestoreInterrupts(level3);
     }
     arg0->flags[1] = active;
 }
@@ -3028,17 +3030,19 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK OSGetAlarmUserData(s32);
     void OSCancelAlarm(void *);
-    void *level;
+    s32 level;
     u8 *obj;
+    void *data;
 
-    level = (void *)OSDisableInterrupts();
-    obj = (u8 *)OSGetAlarmUserData(arg0);
+    level = OSDisableInterrupts();
+    data = (void *)OSGetAlarmUserData(arg0);
+    obj = (u8 *)data;
     if (obj[7] != 0) {
         OSCancelAlarm(obj + 0x40);
         obj[6] = 0;
     }
     obj[7] = 0;
-    OSRestoreInterrupts((s32)level);
+    OSRestoreInterrupts(level);
 }
 
 #pragma dont_inline off
