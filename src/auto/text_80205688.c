@@ -795,9 +795,8 @@ extern "C" void fn_80207050(void *arg0) {
     extern const u8 lbl_803C92E8[176];
     typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
     Variant v1, v2, v;
-    s32 n, i23, i24, i25, i26, i27, i28, value, count;
     void *p29, *p30;
-    s32 i31;
+    s32 n, i28, i25, i27, i24, i23, i26, i31, value, count;
 void *a24p,*a28p,*a2cp,*a30p;
     s32 blocked,disallow;
     f32 fn_8009195C(void);s32 fn_80011CDC(s32);s32 fn_800160C8(void);
