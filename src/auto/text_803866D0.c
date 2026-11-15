@@ -14997,7 +14997,7 @@ void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, voi
 #pragma global_optimizer off
 void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)()) {
     extern u8 lbl_803DB958[];
-    void (*callback5)() = arg5;
+    s32 callback5 = (s32)arg5;
     s32 obj2 = arg2;
     s32 obj1 = arg1;
     void (*callback4)() = arg4;
@@ -15009,30 +15009,28 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
     s32 count;
     s32 table;
     if (!arg0 || !obj1 || !obj2 || !arg3 || !callback4 || !callback5) return;
-    {
-        arg3 += 4;
-        stream = arg3;
-        dest = arg0 + M2C_FIELD(obj2,s32*,0x1C) * 4;
-        remaining = M2C_FIELD(obj2,s32*,0x20);
-        width = M2C_FIELD(obj1,s32*,0);
-        count = M2C_FIELD(obj1,s32*,4);
-        if (M2C_FIELD(obj2,s32*,0)) table = obj1 + 0x18;
-        else table = (s32)lbl_803DB958;
-        if (width >= count) {
-            do {
-                for (i=0; i<count && remaining>0; i++,remaining--,dest+=16)
-                    fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)callback5);
-                if (i<width) dest += (width-i)*16;
-            } while (remaining>0);
-            return;
-        }
+    arg3 += 4;
+    stream = arg3;
+    dest = arg0 + M2C_FIELD(obj2,s32*,0x1C) * 4;
+    remaining = M2C_FIELD(obj2,s32*,0x20);
+    width = M2C_FIELD(obj1,s32*,0);
+    count = M2C_FIELD(obj1,s32*,4);
+    if (M2C_FIELD(obj2,s32*,0)) table = obj1 + 0x18;
+    else table = (s32)lbl_803DB958;
+    if (width >= count) {
         do {
-            for (i=0; i<width && remaining>0; i++,remaining--,dest+=16)
-                fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)callback5);
-            for (; i<count && remaining>0; i++,remaining--,dest+=16)
-                fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)fn_803A2C60);
+            for (i=0; i<count && remaining>0; i++,remaining--,dest+=16)
+                fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,callback5);
+            if (i<width) dest += (width-i)*16;
         } while (remaining>0);
+        return;
     }
+    do {
+        for (i=0; i<width && remaining>0; i++,remaining--,dest+=16)
+            fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,callback5);
+        for (; i<count && remaining>0; i++,remaining--,dest+=16)
+            fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)fn_803A2C60);
+    } while (remaining>0);
 }
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
@@ -17364,7 +17362,6 @@ checked_command: if(!valid) break;
 #pragma push
 #pragma dont_inline off
 #pragma use_lmw_stmw on
-#pragma scheduling 604
 void fn_803A8004(void *arg0, u8 *data, u32 size) {
     u8 buf[0x4008];
     VifStateA9C20 s;
@@ -18165,7 +18162,7 @@ p=M2C_FIELD(state,const u8 **,0x5C); word=*(u32*)p; hdr=__lwbrx(&word,0);
 num=(hdr>>16)&255; kind=hdr&0x7F000000; low=hdr&65535;
 if(!num)num=256;
 M2C_FIELD(state,s32*,0x64)=kind; M2C_FIELD(state,u32*,0x6C)=low;
-kind=((s32*)state)[0x19];
+kind=M2C_FIELD(state,s32*,0x64);
 M2C_FIELD(state,s32*,0x68)=num;
 switch(kind) {
 case 0: p+=4;goto success;
@@ -18182,31 +18179,25 @@ case 318767104:p+=4;goto success;
 case 335544320:p+=4;goto success;
 case 352321536:p+=4;goto success;
 case 385875968:p+=4;goto success;
-case 0x20000000: {
-u8 m0,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12,m13,m14,m15;
+case 0x20000000:
 maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); M2C_FIELD(state,u32*,0x14)=mask;
-m0=(mask>>0)&3; m1=(mask>>2)&3; m2=(mask>>4)&3; m3=(mask>>6)&3;
-m4=(mask>>8)&3; m5=(mask>>10)&3; m6=(mask>>12)&3; m7=(mask>>14)&3;
-m8=(mask>>16)&3; m9=(mask>>18)&3; m10=(mask>>20)&3; m11=(mask>>22)&3;
-m12=(mask>>24)&3; m13=(mask>>26)&3; m14=(mask>>28)&3; m15=(mask>>30)&3;
-M2C_FIELD(state,u8*,24)=m0;
-M2C_FIELD(state,u8*,25)=m1;
-M2C_FIELD(state,u8*,26)=m2;
-M2C_FIELD(state,u8*,27)=m3;
-M2C_FIELD(state,u8*,28)=m4;
-M2C_FIELD(state,u8*,29)=m5;
-M2C_FIELD(state,u8*,30)=m6;
-M2C_FIELD(state,u8*,31)=m7;
-M2C_FIELD(state,u8*,32)=m8;
-M2C_FIELD(state,u8*,33)=m9;
-M2C_FIELD(state,u8*,34)=m10;
-M2C_FIELD(state,u8*,35)=m11;
-M2C_FIELD(state,u8*,36)=m12;
-M2C_FIELD(state,u8*,37)=m13;
-M2C_FIELD(state,u8*,38)=m14;
-M2C_FIELD(state,u8*,39)=m15;
+M2C_FIELD(state,u8*,24)=(mask>>0)&3;
+M2C_FIELD(state,u8*,25)=(mask>>2)&3;
+M2C_FIELD(state,u8*,26)=(mask>>4)&3;
+M2C_FIELD(state,u8*,27)=(mask>>6)&3;
+M2C_FIELD(state,u8*,28)=(mask>>8)&3;
+M2C_FIELD(state,u8*,29)=(mask>>10)&3;
+M2C_FIELD(state,u8*,30)=(mask>>12)&3;
+M2C_FIELD(state,u8*,31)=(mask>>14)&3;
+M2C_FIELD(state,u8*,32)=(mask>>16)&3;
+M2C_FIELD(state,u8*,33)=(mask>>18)&3;
+M2C_FIELD(state,u8*,34)=(mask>>20)&3;
+M2C_FIELD(state,u8*,35)=(mask>>22)&3;
+M2C_FIELD(state,u8*,36)=(mask>>24)&3;
+M2C_FIELD(state,u8*,37)=(mask>>26)&3;
+M2C_FIELD(state,u8*,38)=(mask>>28)&3;
+M2C_FIELD(state,u8*,39)=(mask>>30)&3;
 M2C_FIELD(state,s32*,0x28)=1; p+=8;goto success;
-}
 case 0x30000000:
 src=p;dst=(u8*)state;values=rowv;
 for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; M2C_FIELD(dst,u32*,0x2C)=rowWord;dst+=4; *values++=__lwbrx(&rowWord,0); }
