@@ -5728,6 +5728,8 @@ static inline void CopyBlockRow8025F81C(u32 *dst, const u8 *src) {
     dst[17] = a3;
 }
 
+#pragma push
+#pragma scheduling 750
 void fn_8025F81C(void *arg0) {
     u8 *a;
 
@@ -5820,7 +5822,7 @@ void fn_8025F81C(void *arg0) {
         u8 *p = a;
         u32 x0,x1,x2,x3,a1,a2,a3;
         dst = M2C_FIELD(arg0, u32 **, 0x18);
-        stride = M2C_FIELD(arg0, s32 *, 0x20);
+        stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
         for (i = 0; i < 16; i++) {
             a1 = M2C_FIELD(p, u32 *, 2);
             a2 = M2C_FIELD(p, u32 *, 6);
@@ -5833,7 +5835,7 @@ void fn_8025F81C(void *arg0) {
             dst[1] = x1;
             dst[16] = x2;
             dst[17] = x3;
-            p += stride & ~1;
+            p += stride;
             dst += 2;
             if (i == 7) dst += 16;
         }
@@ -5939,14 +5941,15 @@ out[0]=AvgPel8025A8D0(x0,y0); out[1]=AvgPel8025A8D0(x1,y1);
 out[16]=AvgPel8025A8D0(x2,y2); out[17]=AvgPel8025A8D0(x3,y3);
 a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
-case 3: { u32 a0,b0,a1,b1,a2,b2,a3,b3; a-=3; b-=3; for(i=0;i<16;i++) {
+case 3: { u32 a0,b0,a1,b1,a2,b2,a3,b3,a4,b4; a-=3; b-=3; for(i=0;i<16;i++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
+a4=*(u32*)(a+16); b4=*(u32*)(b+16);
 x0=(a0<<24)|(a1>>8); y0=(b0<<24)|(b1>>8);
 x1=(a1<<24)|(a2>>8); y1=(b1<<24)|(b2>>8);
 x2=(a2<<24)|(a3>>8); y2=(b2<<24)|(b3>>8);
-x3=(a3<<24)|(*(u32*)(a+16)>>8); y3=(b3<<24)|(*(u32*)(b+16)>>8);
+x3=(a3<<24)|(a4>>8); y3=(b3<<24)|(b4>>8);
 out[0]=AvgPel8025A8D0(x0,y0); out[1]=AvgPel8025A8D0(x1,y1);
 out[16]=AvgPel8025A8D0(x2,y2); out[17]=AvgPel8025A8D0(x3,y3);
 a+=stride; b+=stride; out+=2; if(i==7) out+=16;
