@@ -4614,11 +4614,8 @@ one:
 }
 
 #pragma push
-#pragma global_optimizer off
 #pragma cplusplus on
 #pragma push
-#pragma opt_strength_reduction off
-#pragma peephole off
 extern "C" s32 fn_8037ABB4(void *arg0)
 {
   extern Cmd12 lbl_80439428[];
@@ -6674,9 +6671,9 @@ i=M2C_FIELD(arg2,f32*,0xC);
 var_f5=temp_f1b/temp_f2;
 h=M2C_FIELD(arg2,f32*,0x10);
 l=one-M2C_FIELD(arg2,f32*,0x44);
-j=one-m;
 minusBias=one-temp_f3;
 plusBias=one+temp_f3;
+j=one-m;
 k=l*minusBias;
 temp_f2_2=l*plusBias;
 temp_f12_2=one+m;
