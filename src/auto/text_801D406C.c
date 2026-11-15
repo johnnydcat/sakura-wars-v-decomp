@@ -22,7 +22,7 @@ typedef struct Heap801D406C {
     u32 unkC;
 } Heap801D406C;
 
-extern Heap801D406C lbl_8044B838;
+Heap801D406C lbl_8044B838;
 extern const Vec3 lbl_803C9750;
 
 static Table801D406C lbl_80407678 = { { { 1 } } };
