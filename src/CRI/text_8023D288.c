@@ -8456,6 +8456,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma push
 #pragma opt_propagation off
 #pragma opt_common_subs off
+#pragma peephole off
 #pragma cplusplus off
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
@@ -10482,23 +10483,21 @@ void fn_80249288(void) {
  M2C_UNK fn_803546C0(s32,s32);
  extern volatile s32 lbl_80462198[];
  void (*func)(s32);
- s32 result;
- s32 zero;
- volatile u8 *settings;
  volatile u8 *callback;
+ volatile u8 *settings;
+ s32 zero=0;
+ s32 result;
  volatile s32 *p;
  s32 settingsOff;
  s32 callbackOff;
- p=lbl_80462198;
- zero=0;
  settingsOff=0x10;
  callbackOff=0x68;
+ p=lbl_80462198;
  settings=(volatile u8 *)p+settingsOff;
  callback=(volatile u8 *)p+callbackOff;
  while(p[0x9E8/4]==1) {
  p[0x54/4]++;
- result=fn_80245BD0();
- if(result==0 || p[0x44/4]==1) {
+ if((result=fn_80245BD0())!=0 && p[0x44/4]!=1) continue;
  if(p[0x44/4]==1) {
  p[0x44/4]=zero;
  fn_803546C0((s32)(p+0x398/4),M2C_FIELD(settings,volatile s32 *,0x18));
@@ -10507,7 +10506,6 @@ void fn_80249288(void) {
  if(func) func(M2C_FIELD(callback,volatile s32 *,4));
  if(result==0 && p[8/4]==1) OSResumeThread(p+0x6B8/4);
  OSSuspendThread((void *)(p+0x398/4));
- }
  }
  p[0x390/4]=1;
 }
