@@ -3522,7 +3522,7 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *hi2 = out + 63;
     s32 i;
     f32 total;
-    struct {f32 v;} accum;
+ struct {f32 v;} accum;
     struct {f32 v;} result;
 
 #define DOT32(a, b) \
@@ -5293,7 +5293,6 @@ void fn_8023C20C(s32 arg0) {
     }
 }
 #pragma push
-#pragma scheduling 604
 #pragma cplusplus off
 s32 fn_8023C3CC(s32 arg0);
 #pragma cplusplus reset
@@ -5318,9 +5317,10 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
+ ret=1;
+ self[0x349]=ret;
  ret=0;
- self[0x349]=1;
- M2C_FIELD(self,s32 *,0x34C)=ret;
+ M2C_FIELD(self,s32 *,0x34C)=0;
  return ret;
 }
 #pragma pop
