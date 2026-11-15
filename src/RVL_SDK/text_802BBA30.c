@@ -1267,8 +1267,8 @@ void fn_802BBA30(const u8 *rm) {
  M2C_FIELD(lbl_804A66D8,u8*,0x2E)=words;
  M2C_FIELD(lbl_804A6660,u16*,0x48)=((words<<8)&0xff00)|pitch;
  lbl_80570278=dirty;
- if(lbl_80570290) setFbbRegs(lbl_804A66D8,lbl_804A66D8+0x34,lbl_804A66D8+0x38,lbl_804A66D8+0x4C,lbl_804A66D8+0x50);
- setVerticalRegs(M2C_FIELD(lbl_804A66D8,u16*,10),M2C_FIELD(lbl_804A66D8,u16*,12),M2C_FIELD(timing,u8*,0),M2C_FIELD(timing,u16*,2),M2C_FIELD(timing,u16*,4),M2C_FIELD(timing,u16*,6),M2C_FIELD(timing,u16*,8),M2C_FIELD(timing,u16*,10),M2C_FIELD(lbl_804A66D8,s32*,0x40));
+ if(lbl_80570290) fn_802BB500(lbl_804A66D8,lbl_804A66D8+0x34,lbl_804A66D8+0x38,lbl_804A66D8+0x4C,lbl_804A66D8+0x50);
+ fn_802BB890(M2C_FIELD(lbl_804A66D8,u16*,10),M2C_FIELD(lbl_804A66D8,u16*,12),M2C_FIELD(timing,u8*,0),M2C_FIELD(timing,u16*,2),M2C_FIELD(timing,u16*,4),M2C_FIELD(timing,u16*,6),M2C_FIELD(timing,u16*,8),M2C_FIELD(timing,u16*,10),M2C_FIELD(lbl_804A66D8,s32*,0x40));
  OSRestoreInterrupts(enabled);
 }
 #pragma global_optimizer reset
