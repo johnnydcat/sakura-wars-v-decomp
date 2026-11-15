@@ -1010,7 +1010,6 @@ extern void (*lbl_804761A4)(void *,s32,s32,s32);
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern const u32 lbl_803D1550[8];
 extern u8 lbl_80472390[];
-u8 lbl_80472390[0x1670];
 extern s32 lbl_80472790[];
 extern s32 lbl_80415778[6];
 
