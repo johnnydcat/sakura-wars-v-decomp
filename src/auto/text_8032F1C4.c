@@ -942,7 +942,6 @@ f32 fn_80330A80(void *arg0) {
 #pragma push
 #pragma fp_contract off
 #pragma dont_inline off
-#pragma peephole off
 void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     M2C_UNK GXBegin(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80314D70(void *, u32, u16, u16, s32, s32, s32, s32);
