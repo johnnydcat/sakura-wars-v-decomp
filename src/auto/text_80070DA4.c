@@ -44,8 +44,10 @@ static inline void *AppendCell74134(void *cell, void *v, const char *s, s32 len)
 static inline void *CellAt74134(void *p, s32 col, s32 row) {
     u8 *data=M2C_FIELD(p,u8**,0x368);
     s32 width;
-    if(!data || col>(width=M2C_FIELD(p,s32*,0x36C)+2) || row>M2C_FIELD(p,s32*,0x370))return 0;
-    return data+(col+row*width)*12;
+    void *result;
+    if(!data || col>(width=M2C_FIELD(p,s32*,0x36C)+2) || row>M2C_FIELD(p,s32*,0x370))result=0;
+    else result=data+(col+row*width)*12;
+    return result;
 }
 static inline void *GetCell74134(void *p) {
     u8 *data=M2C_FIELD(p,u8**,0x368);
@@ -767,8 +769,8 @@ s32 fn_80071CB4(void *arg0, char *arg1, void **arg2, s32 arg3) {
     text = (char *)it.unkC;
     k1 = lbl_8057183C;
     first = 1;
-    done = 0;
     k2 = lbl_80571840;
+    done = 0;
     s0 = (char *)&lbl_8056EFE0;
     s1 = (char *)&lbl_8056EFE4;
     s2 = (char *)&lbl_8056EFE8;
