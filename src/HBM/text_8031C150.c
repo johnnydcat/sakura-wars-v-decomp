@@ -342,7 +342,6 @@ struct VBinder {
     virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
     virtual void s12();
     virtual void *s13(void *, s32); virtual void *s14(void *, s32);
-    virtual void *s15(void *, s32); virtual void *s16(void *, s32);
 };
 extern "C" { static inline void *CallBinder13(void *p, void *a, s32 b) { return ((VBinder *) p)->s13(a, b); } }
 extern "C" { static inline void *CallBinder14(void *p, void *a, s32 b) { return ((VBinder *) p)->s14(a, b); } }
