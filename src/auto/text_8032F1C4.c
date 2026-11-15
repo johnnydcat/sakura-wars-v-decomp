@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 typedef struct TexKeyRef { TexKeyFields *p; } TexKeyRef;
+struct Col { u8 r, g, b, a; };
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
