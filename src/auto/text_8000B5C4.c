@@ -31075,6 +31075,17 @@ void fn_8004D714(void *arg0) {
     }
 }
 
+static inline f32 EvalCurve_8004D754(void *self) {
+    void *p = M2C_FIELD(self, void **, 0x2C);
+    f32 rawA = M2C_FIELD(p, f32 *, 0x1C);
+    u32 c = M2C_FIELD(p, u32 *, 0x14);
+    u32 bitsA = __lwbrx(&rawA, 0);
+    f32 fA = *(f32 *)&bitsA;
+    f32 rawB = M2C_FIELD(p, f32 *, 0x18);
+    u32 bitsB = __lwbrx(&rawB, 0);
+    return fn_80023768(((c << 24) & 0xFF000000) | ((c << 8) & 0xFF0000) | ((c >> 8) & 0xFF00) | ((c >> 24) & 0xFF),
+                       M2C_FIELD(self, f32 *, 0x34), *(f32 *)&bitsB, fA);
+}
 #pragma cplusplus on
 extern "C" void fn_8004D754(void *arg0) {
     u32 flags;
