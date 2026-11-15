@@ -5225,6 +5225,7 @@ extern "C" void fn_800ABB80(void *arg0) {
     u8 *dest;
     u32 destOffset, sourceOffset, sourceSize;
     u8 *source;
+    u8 *chunk;
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x80000000)) {
         return;
@@ -5237,17 +5238,17 @@ extern "C" void fn_800ABB80(void *arg0) {
         return;
     case 0:
         M2C_FIELD(arg0, s32 *, 0x40) = 0;
-        p = M2C_FIELD(arg0, u8 **, 0x34);
+        chunk = M2C_FIELD(arg0, u8 **, 0x34);
         for (;;) {
-            M2C_FIELD(arg0, s32 *, 0x40) += fn_800AC140(p);
-            magic = M2C_FIELD(p, u32 *, 0);
-            rawOffset = M2C_FIELD(p, u32 *, 8);
-        rawSize = M2C_FIELD(p, u32 *, 4);
-        p = (u8 *) (Swap32_B071C(rawOffset) + (u32)p + Swap32_B071C(rawSize));
+            M2C_FIELD(arg0, s32 *, 0x40) += fn_800AC140(chunk);
+            magic = M2C_FIELD(chunk, u32 *, 0);
+            rawOffset = M2C_FIELD(chunk, u32 *, 8);
+            rawSize = M2C_FIELD(chunk, u32 *, 4);
+            chunk = (u8 *) (Swap32_B071C(rawOffset) + (u32)chunk + Swap32_B071C(rawSize));
             if (magic == fn_8037EF34(0x454F4643)) {
                 break;
             }
-            if (M2C_FIELD(arg0, s32 *, 0x4C) >= 0 && (u32) (p - M2C_FIELD(arg0, u8 **, 0x34)) >= M2C_FIELD(arg0, u32 *, 0x4C)) {
+            if (M2C_FIELD(arg0, s32 *, 0x4C) >= 0 && (u32) (chunk - M2C_FIELD(arg0, u8 **, 0x34)) >= M2C_FIELD(arg0, u32 *, 0x4C)) {
                 break;
             }
         }
@@ -5338,7 +5339,7 @@ extern "C" void fn_800ABB80(void *arg0) {
     case 13:
     case 20:
         M2C_FIELD(arg0, s32 *, 0x38) = 20;
-        used = M2C_FIELD(arg0, u32 *, 0x54) - M2C_FIELD(arg0, s32 *, 0x3C);
+        used = M2C_FIELD(arg0, u32 *, 0x54) - M2C_FIELD(arg0, u32 *, 0x3C);
         if (used < M2C_FIELD(arg0, u32 *, 0x40)) {
             goto state2;
         }
