@@ -18641,11 +18641,6 @@ s32 fn_8010E1D8(void *arg0, s32 arg1) {
     }
 }
 
-static inline void *SpawnEffect8010E278(void *self, s32 id, s32 key) {
-    fn_801B3A84(M2C_FIELD(self, s32 *, 0x2C), id);
-    return fn_801B3700(M2C_FIELD(self, void **, 0x2C), ActorSubResFDC48(M2C_FIELD(self, void **, 0x2C), key), id, 0);
-}
-
 #pragma cplusplus on
 #pragma scheduling 7450
 #pragma opt_common_subs off
@@ -18667,7 +18662,7 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
-    fn_801B3A84(owner, 0x1ADB2);
+    fn_801B3A84(owner, 110002);
     obj = M2C_FIELD(arg0, void **, 0x2C);
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
@@ -18689,14 +18684,14 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
             value = 0;
         }
     }
-    p = fn_801B3700(obj, value, 0x1ADB2, 0);
-    ((V4 *)((u8 *) p + 0x14))->v03(0x7D0, 1);
+    obj = fn_801B3700(obj, value, 110002, 0);
+    ((V4 *)((u8 *) obj + 0x14))->v03(0x7D0, 1);
     actor = M2C_FIELD(arg0, void **, 0x2C);
     fn_801C8D28(actor);
-    fn_8039E270((u8 *) p + 0x114, (u8 *) actor + 0x150);
-    M2C_FIELD(p, u32 *, 0xE8) |= 2;
-    obj = M2C_FIELD(arg0, void **, 0x2C);
-    fn_801BFED8(obj, M2C_FIELD(obj, s16 *, 0x7E));
+    fn_8039E270((u8 *) obj + 0x114, (u8 *) actor + 0x150);
+    M2C_FIELD(obj, u32 *, 0xE8) |= 2;
+    p = M2C_FIELD(arg0, void **, 0x2C);
+    fn_801BFED8(p, M2C_FIELD(p, s16 *, 0x7E));
     M2C_FIELD(arg0, ActorVt **, 0x2C)->v44(0x19, 1, -1);
     if (lbl_8056FF6C == 0) {
         M2C_FIELD(lbl_8056FF68, s32 *, 0x244) = 1;
