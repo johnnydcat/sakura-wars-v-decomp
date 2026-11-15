@@ -1804,32 +1804,6 @@ typedef struct {
 
 extern S8044E4F0 lbl_8044E4F0;
 
-static inline u64 inline_8028111C(void *arg0) {
-    s32 fn_802868B4(void);
-    u64 fn_802868E4(void);
-    u64 fn_80286870(void);
-    extern u64 lbl_8048A000;
-    extern u8 lbl_80477270[804];
-    s32 spC;
-    s32 sp8;
-    void (*cb)(s32, s32 *, s32 *);
-
-    if (fn_802868B4() == 0) {
-        lbl_8048A000 = fn_802868E4();
-        return fn_80286870();
-    }
-    if (arg0 != NULL && M2C_FIELD(arg0, s32 *, 0x54) != 0) {
-        cb = M2C_FIELD(arg0, void (**)(s32, s32 *, s32 *), 0x107C);
-        if (cb != NULL) {
-            cb(M2C_FIELD(arg0, s32 *, 0x1090), &spC, &sp8);
-            lbl_8048A000 = (u64)sp8;
-            return (u64)spC;
-        }
-    }
-    lbl_8048A000 = (u64)M2C_FIELD(lbl_80477270, s32 *, 0x1A8);
-    return (u64)((s32)M2C_FIELD(lbl_80477270, s32 *, 0x19C) * (s32)M2C_FIELD(lbl_80477270, s32 *, 0x1AC));
-}
-
 #pragma optimization_level 2
 #pragma optimization_level 4
 #pragma optimization_level 2
