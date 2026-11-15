@@ -8456,7 +8456,6 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma push
 #pragma opt_propagation off
 #pragma opt_common_subs off
-#pragma peephole off
 #pragma cplusplus off
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
