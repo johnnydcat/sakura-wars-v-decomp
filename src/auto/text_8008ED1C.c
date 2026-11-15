@@ -43,3 +43,4 @@ lbl_803EA4A0.entries[6].v.x = lbl_803C9750.x;
 lbl_803EA4A0.entries[6].v.y = lbl_803C9750.y;
 lbl_803EA4A0.entries[6].v.z = lbl_803C9750.z;
 }
+#pragma scheduling reset
