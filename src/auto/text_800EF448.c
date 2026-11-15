@@ -9862,7 +9862,7 @@ s32 fn_800FED50(void *arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_aliasing on
-#pragma scheduling 7400
+#pragma scheduling 750
 void fn_800FED64(s32 arg0, s32 arg1) {
     extern Vec4i_ED64 lbl_803BC860;
     extern Vec4i_ED64 lbl_803BC870;
@@ -17703,8 +17703,6 @@ void fn_8010C708(void *arg0) {
     count = fn_801CC49C(buf.items, buf.spec);
     f30 = lbl_80572780;
     f31 = lbl_80572784;
-    obj1 = 0;
-    obj2 = 0;
     for (i = 0, cursor = (u32)buf.items; i < count; cursor += 4, i++) {
         p = *(void **)cursor;
         state = M2C_FIELD(p, s32 *, 0x454);
