@@ -2229,17 +2229,17 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
     f32 temp_f5;
-    register f32 temp_f3;
+    f32 temp_f3;
     unsigned long temp_r5;
     f32 temp_f4;
 
-    temp_f3 = (f32) farg1;
+    temp_f3 = farg1;
     temp_r5 = M2C_FIELD(arg0, u32 *, 0x60);
     temp_f4 = M2C_FIELD(arg0, f32 *, 0x64);
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    M2C_FIELD((s32)arg0, f32 *, 0x68) = (f32) farg1;
+    M2C_FIELD(arg0, f32 *, 0x68) = farg1;
     if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
@@ -2304,8 +2304,8 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  extern s32 lbl_805709A0;
  void *ctx=(void*)lbl_805709A0;
  s32 *p5=arg5;
- u8 *out;
  u8 *p4=(u8*)arg4;
+ u8 *out;
  s32 p3=arg3,p2=arg2,p1=arg1;
  void *p0=arg0;
  s32 zero;
@@ -3837,7 +3837,7 @@ SetBoxVertex(buf+56,low[0],high[1],high[2]);
 buf[59]=lbl_8057571C;
 SetBoxVertex(buf+60,high[0],high[1],high[2]);
 buf[63]=lbl_8057571C;
-saved=M2C_FIELD(M2C_FIELD((short)ctx,void **,0x120),s32 *,32);
+saved=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32);
 fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=color;
 r1=fn_80362440(buf,10,arg1);
@@ -3894,11 +3894,11 @@ extern const f32 lbl_80575718,lbl_8057571C;
 s32 nv;
 V4_8036DB68 *base,*buf,*tmprow,*src;
 s32 n1,n2,rows,pstep,pos,inner,i,idx,angle,j,r14,r3,tmp,astep;
-f32 sinv,one,x,y,cosv,zc,fx,fy;
+f32 one,x,y,sinv,cosv,zc,fx,fy;
 struct { f32 value; } sz,sy,sx;
 f32 zero;
 void *ctx=(void*)lbl_805709A0;
-V4_8036DB68 *dstrow,*dst,*pole;
+V4_8036DB68 *dstrow,*dst;
 s32 sp8=arg4;
 
 if(M2C_FIELD(arg0,s32*,0x14)<1)return 0;
@@ -3948,11 +3948,11 @@ if(i==0||i==n1-1){
 tmp=(i==0)?1:-1;
 zc=sz.value*(f32)tmp+farg0;
 for(j=0;j<n2;j++){
-pole=(V4_8036DB68*)((u8*)base+idx*16);
-pole->x=zero;
-pole->y=zero;
-pole->z=zc;
-pole->w=one;
+dst=(V4_8036DB68*)((u8*)base+idx*16);
+dst->x=zero;
+dst->y=zero;
+dst->z=zc;
+dst->w=one;
 idx+=rows;
 }
 }else{
