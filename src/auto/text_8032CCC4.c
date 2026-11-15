@@ -375,10 +375,10 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     f32 *s = &tex.x;
     u8 i1 = T[9];
     u8 i2 = T[8];
-    qa[i2] = qc[i2] = T[a + i2];
-    qa[i1] = qb[i1] = T[a + i1];
-    qd[i2] = qb[i2] = T[a + i2] + size[0] / ((f32)(T[bx + i2] - T[a + i2]) * s[i2]);
-    qd[i1] = qc[i1] = T[a + i1] + size[1] / ((f32)(T[by + i1] - T[a + i1]) * s[i1]);
+    qa[i2] = qc[i2] = UnsignedToFloat8032(T[a + i2]);
+    qa[i1] = qb[i1] = UnsignedToFloat8032(T[a + i1]);
+    qd[i2] = qb[i2] = UnsignedToFloat8032(T[a + i2]) + size[0] / (SignedToFloat8032(T[bx + i2] - T[a + i2]) * s[i2]);
+    qd[i1] = qc[i1] = UnsignedToFloat8032(T[a + i1]) + size[1] / (SignedToFloat8032(T[by + i1] - T[a + i1]) * s[i1]);
 }
 
 static inline void SetEightPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
@@ -397,7 +397,7 @@ static inline void SetEightPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *
 #pragma push
 #pragma sdata2_threshold 0
 #pragma push
-#pragma opt_propagation on
+#pragma cplusplus on
 extern "C" void fn_8032D680(void *arg0, const Vec2f8032 *arg1, void *arg2, const Rect8032 *arg3, u8 arg4)
 {
   s32 fn_80325490(void *, u8);
@@ -427,6 +427,9 @@ extern "C" void fn_8032D680(void *arg0, const Vec2f8032 *arg1, void *arg2, const
   colors[0] = -1;
   colors[1] = -1;
   colors[2] = -1;
+  if (!arg1)
+  {
+  }
   colors[3] = -1;
   size[0] = lbl_803D84B8[0];
   size[1] = lbl_803D84B8[0];
