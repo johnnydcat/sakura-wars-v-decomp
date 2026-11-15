@@ -2478,6 +2478,7 @@ void fn_8031F890(void *arg0, void *arg1);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
+const f32 lbl_803D83DC[3] = { 5.0f, 15.0f, 1.40625f };
 void fn_8031F890(void *arg0, void *arg1) {
     extern u8 lbl_80422F60[];
     extern M2C_UNK lbl_804E7368[24];
@@ -2490,6 +2491,7 @@ void fn_8031F890(void *arg0, void *arg1) {
     void OSSetAlarm(void *, s64, void (*)(void *, void *));
     s32 i, k, n, r;
     u8 *strs = lbl_80422F60;
+    const f32 *pool = lbl_803D80A8;
     u8 *entry;
     u8 *obj;
     u8 *entry2;
@@ -2519,11 +2521,11 @@ void fn_8031F890(void *arg0, void *arg1) {
         M2C_FIELD(arg0, s32 *, 0x454) = M2C_FIELD(arg0, s32 *, 0x458);
     }
 
-    c334 = 5.0f;
-    c31c = 0.5f;
-    c33c = 1.40625f;
-    c2e0 = 0.0f;
-    c338 = 15.0f;
+    c334 = pool[0x334 / 4];
+    c31c = pool[0x31C / 4];
+    c33c = pool[0x33C / 4];
+    c2e0 = pool[0x2E0 / 4];
+    c338 = pool[0x338 / 4];
 
     entry = (u8 *) arg1;
     obj = (u8 *) arg0;
