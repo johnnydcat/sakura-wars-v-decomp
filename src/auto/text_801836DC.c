@@ -18553,7 +18553,7 @@ delta=increment*depth;
 t=one-pos;
 z=t*depth;
 if(((s32 (*)(void*))fn_801A6F24)(arg0)){color1=0xFFFF8000;color2=0x72FF8000;}else{color1=0xFFBFBFBF;color2=color1;}
-vi.p=LoadPtrA73DC(&lbl_805709A0);
+vi.p=(void*)lbl_805709A0;
 alpha=lbl_805735AC;
 state=M2C_FIELD(vi.p,void**,0x120);
 saved=M2C_FIELD(state,u16*,0x42);
@@ -20414,6 +20414,7 @@ void fn_801AB478(s32 self){
  void *cam,*actor,*table,*row,*scene;
  s32 mode,active;u32 flags;
  f32 speed,rate,distance,factor,finalSpeed;
+ u32 *d,*s;
  M2C_FIELD(arg0,u32*,0xD4)&=~1;
  fn_801AC5E4(arg0);
  flags=M2C_FIELD(arg0,u32*,0xD4);
@@ -20428,7 +20429,9 @@ void fn_801AB478(s32 self){
  if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)speed=lbl_805735D8;else speed=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  distance=rate*speed;if(distance>lbl_805735DC)distance=lbl_805735DC;
  fn_803A1240(&delta,(s32)arg0+0x5C,(s32)arg0+0x4C);copy=delta;
- fn_803A12B0(&result,&copy,distance);step=result;
+ fn_803A12B0(&result,&copy,distance);
+ d=(u32*)&step;s=(u32*)&result;
+ d[0]=s[0];d[1]=s[1];d[2]=s[2];d[3]=s[3];
  CameraAddPositionAB478((u8*)arg0+0x4C,&step);
  fn_800AED0C(state,1,0x1B59,0,0);
  table=M2C_FIELD(lbl_8056FFBC,void**,0x50);
@@ -20460,9 +20463,9 @@ void fn_801AB478(s32 self){
  fn_8039E270((u8*)M2C_FIELD(arg0,void**,0xD0)+0x10,(s32)arg0+0x8C);
  if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)finalSpeed=lbl_805735D8;else finalSpeed=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  fn_8001A7F8(M2C_FIELD(arg0,void**,0xD0),finalSpeed);
-   fn_800AEDE4(state,-1);
-  }
+ fn_800AEDE4(state,-1);
  }
+}
 #pragma pop
 
 
@@ -32323,8 +32326,6 @@ u8 *arg1=(u8*)data;
 #pragma pop
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
-#pragma opt_propagation off
 extern "C" void fn_801C4808(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF68;
