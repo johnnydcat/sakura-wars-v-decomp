@@ -611,10 +611,9 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     return arg0;
 }
 
-#pragma opt_loop_invariants off
+#pragma push
+#pragma opt_loop_invariants on
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
-    extern u8 lbl_80423F68[];
-
     if (arg0 != NULL) {
         void *it;
         void *end;
@@ -1088,35 +1087,37 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
-    f32 v[2];
     u8 mode;
 
     mode = M2C_FIELD(arg0, u8 *, 0xCC);
-    v[0] = lbl_803D8478[0];
-    v[1] = lbl_803D8478[0];
-    switch (mode % 3) {
-    default:
+    {
+        f32 v[2];
         v[0] = lbl_803D8478[0];
-        break;
-    case 1:
-        v[0] = -M2C_FIELD(arg0, f32 *, 0x4C) * lbl_803D8490[0];
-        break;
-    case 2:
-        v[0] = -M2C_FIELD(arg0, f32 *, 0x4C);
-        break;
-    }
-    switch (mode / 3) {
-    default:
         v[1] = lbl_803D8478[0];
-        break;
-    case 1:
-        v[1] = -M2C_FIELD(arg0, f32 *, 0x50) * lbl_803D8490[0];
-        break;
-    case 2:
-        v[1] = -M2C_FIELD(arg0, f32 *, 0x50);
-        break;
+        switch (mode % 3) {
+        default:
+            v[0] = lbl_803D8478[0];
+            break;
+        case 1:
+            v[0] = -M2C_FIELD(arg0, f32 *, 0x4C) * lbl_803D8490[0];
+            break;
+        case 2:
+            v[0] = -M2C_FIELD(arg0, f32 *, 0x4C);
+            break;
+        }
+        switch (mode / 3) {
+        default:
+            v[1] = lbl_803D8478[0];
+            break;
+        case 1:
+            v[1] = -M2C_FIELD(arg0, f32 *, 0x50) * lbl_803D8490[0];
+            break;
+        case 2:
+            v[1] = -M2C_FIELD(arg0, f32 *, 0x50);
+            break;
+        }
+        return *(u64 *) v;
     }
-    return *(u64 *) v;
 }
 #pragma optimization_level reset
 #pragma pop
