@@ -37617,6 +37617,7 @@ static inline void *MakeNode_801D0FF0(void *mem, void *owner) {
     return fn_800CC838(mem, owner, kind);
 }
 #pragma pop
+#pragma dont_inline off
 extern "C" void fn_801D0FF0(void *arg0) {
 #pragma cplusplus off
 #pragma opt_lifetimes off
