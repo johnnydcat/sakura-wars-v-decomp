@@ -430,48 +430,6 @@ M2C_FIELD(obj,u32*,4)|=0x8000;resultDone=0;fn_8009429C(obj,&resultDone);break;
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
-static inline void *FindAnimGraphic_8007DF10(void *arg0, u8 *pay, s32 id1, s32 id2, u32 taghi) {
-    void *fn_8001787C(s32);
-    void *fn_800A8C9C(void *, s32, s32);
-    void *fn_800A8D38(void *, s32, s32, s32);
-    void *fn_800AC25C(void *, void *, void *);
-    u32 c, b, a;
-    s16 j0, j1, j2, j3;
-    void *p;
-    u8 *q;
-    s32 j;
-    u32 raw;
-    struct {void *value;} chunk;
-
-    chunk.value = fn_800A8C9C(pay + M2C_FIELD(pay, u32 *, 4), taghi + 0x4341, 0);
-    while (chunk.value != NULL) {
-        raw = M2C_FIELD(chunk.value, u32 *, 8);
-        p = (u8 *) chunk.value + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
-        a = M2C_FIELD(p, u32 *, 0); M2C_FIELD(p, u32 *, 0) = __lwbrx(&a, 0);
-        b = M2C_FIELD(p, u32 *, 4); M2C_FIELD(p, u32 *, 4) = __lwbrx(&b, 0);
-        c = M2C_FIELD(p, u32 *, 8); M2C_FIELD(p, u32 *, 8) = __lwbrx(&c, 0);
-        if (M2C_FIELD(p, s32 *, 4) == id1) {
-            q = (u8 *) p + 0xC;
-            for (j = 0; j < M2C_FIELD(p, s32 *, 8); q += 0x10, j++) {
-                j0 = M2C_FIELD(q, s16 *, 0); M2C_FIELD(q, s16 *, 0) = __lhbrx(&j0, 0);
-                j1 = M2C_FIELD(q, s16 *, 2); M2C_FIELD(q, s16 *, 2) = __lhbrx(&j1, 0);
-                j2 = M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 4); M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 4) = __lhbrx(&j2, 0);
-                j3 = M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 6); M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 6) = __lhbrx(&j3, 0);
-                if (id2 == M2C_FIELD(q, s16 *, 2)) break;
-            }
-            if (j == M2C_FIELD(p, s32 *, 8)) break;
-            taghi = (u32) fn_800A8D38((u8 *) p + M2C_FIELD(p, u32 *, 0), 0x4D444347, j, 0);
-            p = fn_8001787C(0x50);
-            if (p != NULL) {
-                p = fn_800AC25C(p, arg0, (void *) taghi);
-            }
-            return p;
-        }
-        chunk.value = fn_800A8D38(chunk.value, taghi + 0x4341, 1, 0);
-    }
-    return NULL;
-}
-
 #pragma opt_propagation off
 void fn_8007DF10(void *arg0) {
     void *fn_8001787C(s32);
