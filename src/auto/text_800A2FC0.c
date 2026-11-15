@@ -9931,8 +9931,8 @@ void fn_800B5660(void *arg0) {
     f32 cur;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        cnt = *(u32 *)lbl_8043B210;
-        coef = *(f32 *)((u8 *)lbl_8043B210 + 4 * 17);
+        cnt = lbl_8043B210[0];
+        coef = M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
         speed = M2C_FIELD(arg0, f32 *, 0x48);
         prior = M2C_FIELD(arg0, f32 *, 0x3C);
         converted = (f32)cnt;
@@ -10428,8 +10428,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -11649,7 +11649,6 @@ void fn_800B8F0C(void *arg0, void *arg1, s32 arg2) {
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-#pragma opt_strength_reduction off
 s32 fn_800B8F94(void *arg0, s32 arg1) {
 M2C_UNK fn_800177E8(void *,s32);
 s32 fn_8000F660(u32);
@@ -18201,8 +18200,8 @@ extern "C" void fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 off;
     u32 i;
     u32 ii;
-    void *elem;
     u32 outerOff;
+    void *elem;
     s32 flag27, flag26;
     u32 j;
     u32 pairOff;
