@@ -1241,11 +1241,11 @@ static inline void HookReport(HookState *state, const u8 *message) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
 
     if (message == NULL) {
-        HookReportInvoke(&state->report, NULL);
+        state->report.fn(state->report.arg, NULL);
     } else {
         fn_80249920((s32) state->message, 0x100, (s32) message, 0xFF);
         if (state->report.fn != NULL) {
-            HookReportInvoke(&state->report, state->message);
+            state->report.fn(state->report.arg, state->message);
         }
     }
 }
