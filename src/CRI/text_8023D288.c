@@ -10529,7 +10529,6 @@ void fn_80249288(void) {
   }
   p[0x390/4]=1;
 }
-#pragma opt_strength_reduction reset
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
