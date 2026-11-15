@@ -6,7 +6,7 @@ typedef struct { s32 pad[2]; V3_80070C78 v; } Entry80070C78;
 
 extern V3_80070C78 lbl_803C9750;
 
-static Entry80070C78 lbl_803E7C98[7] = { { { 1 } } };
+Entry80070C78 lbl_803E7C98[7] = { { { 1 } } };
 static u8 lbl_803E7D40[0x74] = { 1 };
 static Entry80070C78 lbl_803E7D98[3] = { { { 1 } } };
 static u8 lbl_803E7DD4[0xDC] = { 1 };
