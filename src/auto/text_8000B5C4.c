@@ -40393,7 +40393,6 @@ fn_800619A4(arg3);fn_80061B38(arg3);fn_800618D8();
 }
 return 1;
 }
-#pragma opt_lifetimes reset
 #pragma global_optimizer reset
 
 s32 fn_80062990(s32 arg0, s32 arg1) {
