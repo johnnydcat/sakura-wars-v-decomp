@@ -2264,13 +2264,13 @@ extern "C" void fn_803B2ED4(void *arg0) {
 #pragma cplusplus off
 
 void fn_803B3008(void *arg0, s32 arg1) {
-    M2C_UNK fn_8021C474(void *, s32, s32);
+    M2C_UNK strncpy(void *, s32, s32);
 
     if (arg1 == 0) {
         M2C_FIELD(arg0, u8 *, 0x130) = 0;
         return;
     }
-    fn_8021C474((u8 *) arg0 + 0x130, arg1, 0x20);
+    strncpy((u8 *) arg0 + 0x130, arg1, 0x20);
 }
 
 s32 fn_803B302C(void *arg0) {

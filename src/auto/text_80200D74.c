@@ -1673,7 +1673,7 @@ void fn_80204020(void *arg0) {
     void fn_8000CD34(s32, s32, s32);
     s32 fn_80096C94(s32);
     s32 fn_800711FC(s32);
-    s32 fn_802158B4(f32);
+    s32 __cvt_fp2unsigned(f32);
     extern f32 lbl_80574880, lbl_80574890;
     extern u32 lbl_8043B210[24];
     void fn_800B9C4C(void*);
@@ -1748,7 +1748,7 @@ reset:
         if (M2C_FIELD(arg0, f32 *, 0x1130) < 0.0f) {
             M2C_FIELD(arg0, f32 *, 0x1130) = 0.0f;
         }
-        alpha = fn_802158B4(lbl_80574890 * (lbl_80574880 - M2C_FIELD(arg0, f32 *, 0x1130) / 15.0f));
+        alpha = __cvt_fp2unsigned(lbl_80574890 * (lbl_80574880 - M2C_FIELD(arg0, f32 *, 0x1130) / 15.0f));
         p = (s32 *)fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), void **, 0x38), s32 *, 0));
         p[0x74/4] &= 0xFFFFFF;
         p[0x74/4] |= alpha << 24;
@@ -1965,7 +1965,7 @@ confirm:
     case 21:
         M2C_FIELD(arg0,f32*,0x1130)-=Menu_FrameDelta();
         if(M2C_FIELD(arg0,f32*,0x1130)<0.0f) M2C_FIELD(arg0,f32*,0x1130)=0.0f;
-        alpha=fn_802158B4(lbl_80574890*(M2C_FIELD(arg0,f32*,0x1130)/15.0f));
+        alpha=__cvt_fp2unsigned(lbl_80574890*(M2C_FIELD(arg0,f32*,0x1130)/15.0f));
         p=(s32*)fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x98),void**,0x38),s32*,0));
         p[0x74/4]&=0xffffff;
         p[0x74/4]|=alpha<<24;

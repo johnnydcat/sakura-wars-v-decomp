@@ -92,7 +92,7 @@ typedef struct Vtbl802A15F0 {
 } Vtbl802A15F0;
 
 M2C_UNK fn_802A3350();
-M2C_UNK fn_8021C474();
+M2C_UNK strncpy();
 M2C_UNK fn_8021C4E4();
 s32 strlen();
 s32 fn_802A3700();
@@ -137,7 +137,7 @@ static inline s32 VFileSys_openPathChecked(VFileSys *fs, s32 arg2, s32 arg3, cha
     if ((u32) (len1 + len2) >= 0x100) {
         return 0;
     }
-    fn_8021C474(buf, fs->root, len2 + 1);
+    strncpy(buf, fs->root, len2 + 1);
     fn_8021C4E4(buf, path, len1 + 1);
     return fs->openPath(arg2, arg3, buf, b, c);
 }
@@ -153,7 +153,7 @@ static inline char *VFileSys_fullPath2(VFileSys *fs, char *buf, char *path) {
     if ((u32) (len1 + len2) >= 0x100) {
         return 0;
     }
-    fn_8021C474(buf, fs->root, len2 + 1);
+    strncpy(buf, fs->root, len2 + 1);
     fn_8021C4E4(buf, path, len1 + 1);
     return buf;
 }
@@ -170,7 +170,7 @@ static inline s32 VFileSys_resolvePath(VFileSys *fs, char *buf, char *path, char
     if ((u32) (len1 + len2) >= 0x100) {
         return 0;
     }
-    fn_8021C474(buf, fs->root, len2 + 1);
+    strncpy(buf, fs->root, len2 + 1);
     fn_8021C4E4(buf, path, len1 + 1);
     *out = buf;
     return 1;

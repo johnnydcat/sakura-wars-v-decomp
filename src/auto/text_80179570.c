@@ -357,7 +357,7 @@ extern "C" void fn_80179C40(void *arg0){
  M2C_UNK fn_8016FB80(s32);
  M2C_UNK fn_8016F840(u32,s32);
  M2C_UNK fn_8016F920(u32,s32);
- s32 fn_802158B4(f32);
+ s32 __cvt_fp2unsigned(f32);
  extern void *lbl_8056FF88,*lbl_8056FFC8;
  extern const f64 lbl_80573298;
  Cmd_80179C40 *self=(Cmd_80179C40*)arg0;
@@ -377,7 +377,7 @@ extern "C" void fn_80179C40(void *arg0){
    else f0=lbl_80573290;
    self->timer=f0;
   }else self->timer=lbl_80573290;
-  fn_8016F840((u32)var_r31,fn_802158B4(self->timer));
+  fn_8016F840((u32)var_r31,__cvt_fp2unsigned(self->timer));
   if(self->argc>7){
    if(self->args[7].type==0)f0=(f32)self->args[7].value.i;
    else if(self->args[7].type==1)f0=self->args[7].value.f;

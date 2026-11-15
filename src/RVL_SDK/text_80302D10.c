@@ -364,7 +364,7 @@ typedef struct Locale {
 } Locale;
 
 static inline BOOL isSame(s8 *path, s8 *name) {
-    extern Locale lbl_8040B970;
+    extern Locale _current_locale;
     s8 *cursor;
     struct {s32 value;} first;
     struct {s32 value;} second;
@@ -374,11 +374,11 @@ static inline BOOL isSame(s8 *path, s8 *name) {
         first.value = *cursor++;
         big = TRUE;
         if ((u32)first.value <= 0xFF) big = FALSE;
-        first.value = big ? first.value : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[first.value];
+        first.value = big ? first.value : _current_locale.ctype_cmpt_ptr->lower_map_ptr[first.value];
         second.value = *path++;
         big = TRUE;
         if ((u32)second.value <= 0xFF) big = FALSE;
-        second.value = big ? second.value : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[second.value];
+        second.value = big ? second.value : _current_locale.ctype_cmpt_ptr->lower_map_ptr[second.value];
         if (second.value != first.value) {
             return FALSE;
         }
@@ -2128,7 +2128,7 @@ M2C_UNK DVDLowStopMotor(s32,s32,void*);
 void *memcpy(void*,const void*,unsigned long);
 M2C_UNK DCInvalidateRange(void*,u32);
 M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
-s32 OSGetTick(void); s32 DVDCompareDiskID(const char*,const char*); s32 fn_8021864C(void*,s32,s32);
+s32 OSGetTick(void); s32 DVDCompareDiskID(const char*,const char*); s32 memcmp(void*,s32,s32);
 s32 fn_8030C880(s32); s32 DVDLowUnencryptedRead(void*,u32,u32,void(*)(u32));
 void cbForStateReadingTOC(u32); void cbForStateCheckID1(u32);
 extern volatile u32 lbl_805704A0;
@@ -2162,7 +2162,7 @@ tick=OSGetTick();offset=lbl_805704A0*0x14;lbl_805704A0=lbl_805704A0+1;
 M2C_FIELD(errorInfo+offset,s32*,0x2C)=tick; OSRestoreInterrupts(level); }DVDLowStopMotor(0,0,cbForStateCheckID1);}
 break;
 default:
-if(fn_8021864C(base+0x4BC0,IDShouldBe_8057052C,0x20)) {{
+if(memcmp(base+0x4BC0,IDShouldBe_8057052C,0x20)) {{
 level=OSDisableInterrupts();
 if(lbl_805704A0>=5)lbl_805704A0=0;
 errorInfo=__ErrorInfo;
@@ -4708,7 +4708,7 @@ s32 DVDLowInit(void) {
     void IPCSetBufferLo(u32);
     s32 IOS_Open(s32 *, s32);
     M2C_UNK OSReport(const void *, ...);
-    M2C_UNK fn_8021C474(void *, void *, s32);
+    M2C_UNK strncpy(void *, void *, s32);
     extern char lbl_804210D0[];
     extern DVDAsyncRequest lbl_804E6160[4];
     extern u8 lbl_80570564;
@@ -4782,7 +4782,7 @@ s32 DVDLowInit(void) {
             lbl_80570564 = 1;
         }
     }
-    fn_8021C474(lbl_80570570, lbl_8056F788, 0x20);
+    strncpy(lbl_80570570, lbl_8056F788, 0x20);
     rv = IOS_Open((s32 *)lbl_80570570, 0);
     lbl_8056F780 = rv;
     if (rv >= 0) {
@@ -9649,7 +9649,7 @@ void GXSetCopyClamp(u32 arg0) {
 u32 GXSetDispCopyYScale(f32 farg0) {
     extern GXDataPointer __GXData;
     extern const f32 lbl_80575418;
-    u32 fn_802158B4(f32);
+    u32 __cvt_fp2unsigned(f32);
     u32 reg;
     u32 height;
     u32 scale;
@@ -9657,7 +9657,7 @@ u32 GXSetDispCopyYScale(f32 farg0) {
     u32 s;
     void *gx;
 
-    scale = fn_802158B4(lbl_80575418 / farg0) & 0x1FF;
+    scale = __cvt_fp2unsigned(lbl_80575418 / farg0) & 0x1FF;
     *(volatile u8 *) 0xCC008000 = 0x61;
     reg = 0;
     reg = __rlwimi(reg, scale, 0, 23, 31);
@@ -11232,7 +11232,7 @@ void GXSetNumTevStages(s32 arg0) {
 #pragma opt_common_subs off
 void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
 {
-  u32 fn_802158B4(f32);
+  u32 __cvt_fp2unsigned(f32);
   extern const f32 lbl_80575460;
   extern const f32 lbl_80575464;
   extern const f32 lbl_80575468;
@@ -11302,7 +11302,7 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
     }
 
     spC = var_f3 / ((f32) (1 << (var_r28 + 1)));
-    temp_r3 = fn_802158B4(lbl_80575488 * var_f4);
+    temp_r3 = __cvt_fp2unsigned(lbl_80575488 * var_f4);
     a = __rlwimi(0, temp_r3, 0, 8, 31);
     b = __rlwimi(0, var_r28 + 1, 0, 27, 31);
     a = __rlwimi(a, 0xEF, 24, 0, 7);

@@ -8,7 +8,7 @@ extern f32 lbl_8056F5A4;
 #pragma pop
 extern f64 lbl_8040B780[8];
 f64 fn_80223FFC(f64,f64);
-f64 fn_8022458C(f64,f64);
+f64 pow(f64,f64);
 #include "stdarg.h"
 typedef u16 wchar_t;
 extern u8 *lbl_8040B7C0[];
@@ -21,42 +21,42 @@ s32 fn_80218980(f64);
 f64 fn_80224240(f64, s32 *);
 f64 fn_802242C8(f64, s32);
 void fn_802166B8(void *, s32);
-extern u8 lbl_8040B970[72];
+extern u8 _current_locale[72];
 static inline s32 MslCtypeUpper(s32 c) {
     s32 outside = 1;
     if ((u32)c <= 255) outside = 0;
     if (outside) return c;
-    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c];
+    return M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u8 **, 0xC)[c];
 }
 static inline s32 MslIsDigit(s32 c) {
     s32 outside = 1;
     if ((u32)c <= 255) outside = 0;
     if (outside) return 0;
-    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x8;
+    return M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 8)[c] & 0x8;
 }
 static inline s32 MslIsSpace(s32 c) {
     s32 outside=1;
     if((u32)c<=255)outside=0;
     if(outside)return 0;
-    return M2C_FIELD(M2C_FIELD(lbl_8040B970,u8**,0x38),u16**,8)[c]&0x100;
+    return M2C_FIELD(M2C_FIELD(_current_locale,u8**,0x38),u16**,8)[c]&0x100;
 }
 static inline s32 MslIsUpper(s32 c) {
     s32 outside = 1;
     if ((u32)c <= 255) outside = 0;
     if (outside) return 0;
-    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x200;
+    return M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 8)[c] & 0x200;
 }
 static inline s32 MslIsXDigit(s32 c) {
     s32 outside = 1;
     if ((u32)c <= 255) outside = 0;
     if (outside) return 0;
-    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x400;
+    return M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 8)[c] & 0x400;
 }
 static inline s32 MslIsAlpha(s32 c) {
     s32 outside = 1;
     if ((u32)c <= 255) outside = 0;
     if (outside) return 0;
-    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 1;
+    return M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 8)[c] & 1;
 }
 static inline s32 MslIsSpaceB(u8 *base, s32 c) {
     s32 outside = 1;
@@ -93,7 +93,7 @@ static inline s32 MslWIsUpper(u16 c) {
     if ((u32)c >= 0x100)
         flag = 0;
     else
-        flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 0x14)[c] & 0x200;
+        flag = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 0x14)[c] & 0x200;
     return flag;
 }
 struct decimal;
@@ -247,7 +247,7 @@ typedef struct {
     void (*func)(s32, u8 *);
     s32 arg;
 } MsgHook;
-extern u8 lbl_8040B970[72];
+extern u8 _current_locale[72];
 static inline s32 ctypeLower2(s32 c, u8 *table) {
     s32 out;
 
@@ -945,8 +945,8 @@ sum=scaled+chunk;
 if(chunk!=0&&scaled==sum)break;
 x=sum;exponent-=n;
 }
-if(exponent<0)x/=fn_8022458C(lbl_80574A80,-exponent);
-else x*=fn_8022458C(lbl_80574A80,exponent);
+if(exponent<0)x/=pow(lbl_80574A80,-exponent);
+else x*=pow(lbl_80574A80,exponent);
 x=fn_802242C8(x,exponent);
 value.d=x;
 if(fn_80218980(x)==2){x=lbl_80574A88;value.d=x;}
@@ -1174,7 +1174,7 @@ s32 fn_80217F8C(MslFile *file) {
 }
 #pragma dont_inline reset
 s32 fn_802180C0(MslFile *file) {
-    extern s32 lbl_80570068;
+    extern s32 errno;
     u8 kind;
     u32 state;
     s32 undo;
@@ -1186,7 +1186,7 @@ s32 fn_802180C0(MslFile *file) {
     undo = 0;
     kind = file->file_kind;
     if ((u8) (kind + 0xFF) > 1 || file->error != 0) {
-        lbl_80570068 = 0x28;
+        errno = 0x28;
         return -1;
     }
     state = file->io_state;
@@ -1217,10 +1217,10 @@ s32 fn_80218168(MslFile *file) {
 #pragma push
 #pragma dont_inline on
 s32 _fseek(MslFile *file,u32 offset,s32 whence) {
- extern s32 lbl_80570068;
+ extern s32 errno;
  u32 start;
- if(file->file_kind!=1 || file->error){lbl_80570068=40;return -1;}
- if(file->io_state==1 && __flush_buffer(file,0)!=0){file->error=1;file->buffer_len=0;lbl_80570068=40;return -1;}
+ if(file->file_kind!=1 || file->error){errno=40;return -1;}
+ if(file->io_state==1 && __flush_buffer(file,0)!=0){file->error=1;file->buffer_len=0;errno=40;return -1;}
  if(whence==1){whence=0;offset+=fn_802180C0(file);}
  if(whence!=2 && file->io_mode!=3 && (u32)(file->io_state-2)<=1){
  if(offset>=(u32)file->position || offset<(start=(u32)file->buffer_pos))file->io_state=0;
@@ -1228,7 +1228,7 @@ s32 _fseek(MslFile *file,u32 offset,s32 whence) {
  }else file->io_state=0;
  if(file->io_state==0){
  s32 (*seek)(u32,u32*,s32,void*)=M2C_FIELD(file,s32 (**)(u32,u32*,s32,void*),0x38);
- if(seek && seek(file->handle,&offset,whence,file->ref_con)!=0){file->error=1;file->buffer_len=0;lbl_80570068=40;return -1;}
+ if(seek && seek(file->handle,&offset,whence,file->ref_con)!=0){file->error=1;file->buffer_len=0;errno=40;return -1;}
  file->eof=0;file->position=offset;file->buffer_len=0;
  }
  return 0;
@@ -1236,9 +1236,9 @@ s32 _fseek(MslFile *file,u32 offset,s32 whence) {
 #pragma pop
 #pragma dont_inline on
 s32 fn_80218330(u16 *arg0, u8 *arg1, s32 arg2) {
-    extern u8 lbl_8040B970[72];
+    extern u8 _current_locale[72];
 
-    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), s32 (**)(u16 *, u8 *, s32), 0x20)(arg0, arg1, arg2);
+    return M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), s32 (**)(u16 *, u8 *, s32), 0x20)(arg0, arg1, arg2);
 }
 #pragma dont_inline reset
 
@@ -1268,7 +1268,7 @@ s32 fn_80218394(s8 *arg0, s8 arg1) {
 
 #pragma use_lmw_stmw on
 u32 fn_802183B0(u16 *dst, s8 *src, u32 n) {
-    extern u8 lbl_8040B970[72];
+    extern u8 _current_locale[72];
     u32 strlen(s8 *);
     u32 i;
     s32 result;
@@ -1278,7 +1278,7 @@ u32 fn_802183B0(u16 *dst, s8 *src, u32 n) {
     if (dst != NULL) {
         for (i = 0; i < n; i++) {
             if (*src != 0) {
-                result = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), s32 (**)(u16 *, s8 *, s32), 0x20)(dst++, src, len);
+                result = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), s32 (**)(u16 *, s8 *, s32), 0x20)(dst++, src, len);
                 if (result > 0) {
                     src += result;
                     len -= result;
@@ -1298,8 +1298,8 @@ u32 fn_802183B0(u16 *dst, s8 *src, u32 n) {
 
 #pragma use_lmw_stmw on
 u32 wcstombs(u8 *dst, u16 *src, u32 n) {
-    extern u8 lbl_8040B970[72];
-    M2C_UNK fn_8021C474(s32, s32, s32);
+    extern u8 _current_locale[72];
+    M2C_UNK strncpy(s32, s32, s32);
     u8 buf[8];
     s32 num;
     u32 count;
@@ -1315,11 +1315,11 @@ u32 wcstombs(u8 *dst, u16 *src, u32 n) {
             dst[count] = 0;
             break;
         }
-        num = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), s32 (**)(u8 *, u16), 0x24)(buf, *p++);
+        num = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), s32 (**)(u8 *, u16), 0x24)(buf, *p++);
         if (count + num > n) {
             break;
         }
-        fn_8021C474((s32) (dst + count), (s32) buf, num);
+        strncpy((s32) (dst + count), (s32) buf, num);
         count += num;
     }
     return count;
@@ -1392,7 +1392,7 @@ void *__memrchr(const void *ptr, s32 ch, u32 count) {
 
 #pragma push
 #pragma auto_inline off
-M2C_UNK fn_8021864C(void *arg0, void *arg1, s32 arg2) {
+M2C_UNK memcmp(void *arg0, void *arg1, s32 arg2) {
     const u8 *p1 = (const u8 *) arg0 - 1;
     const u8 *p2 = (const u8 *) arg1 - 1;
     u32 n = arg2 + 1;
@@ -2873,8 +2873,8 @@ char *fn_8021AED0();
 u64 fn_8021DEBC(s32,s32,void*,void*,s32*,s32*,s32*);
 M2C_UNK fn_8021DAA8(s32,s32,void*,s32*,s32*,s32*,s32*);
 f64 fn_8021C728(s32,void*,void*,s32*,s32*);
-extern f32 lbl_8056F5A0[];
-u8 *ctypeBase=lbl_8040B970;
+extern f32 __float_nan[];
+u8 *ctypeBase=_current_locale;
 s64 signed64=0;
 u64 unsigned64;
 void *original;
@@ -2966,10 +2966,10 @@ if(!failed)assigned++;
 converted++;break;
 case 'a':case 'A':case 'e':case 'E':case 'f':case 'F':case 'g':case 'G':{
 f64 number;
-if(failed)number=lbl_8056F5A0[0];
+if(failed)number=__float_nan[0];
 else{
 number=fn_8021C728(spec.field_width,reader,context,&scanned,&overflow);
-if(!scanned){if(!secure)goto done;failed=1;number=lbl_8056F5A0[0];}else chars+=scanned;
+if(!scanned){if(!secure)goto done;failed=1;number=__float_nan[0];}else chars+=scanned;
 }
 if(destination){
 switch(spec.argument_options){case 0:*(f32*)destination=number;break;case 8:*(f64*)destination=number;break;case 9:*(long double*)destination=number;break;}
@@ -3088,7 +3088,7 @@ s32 fn_8021C284(s8 *str, const char *format, ...) {
     info.str = str;
     if (str == 0 || *str == 0) goto fail;
     {
-        u8 *table = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
+        u8 *table = M2C_FIELD(_current_locale, u8 **, 0x38);
         while (*str) {
             s32 c = *str++;
             s32 outside = 1;
@@ -3158,7 +3158,7 @@ bytecopy:
     return (M2C_UNK)dst;
 }
 
-s32 fn_8021C474(s32 dst, s32 src, s32 n) {
+s32 strncpy(s32 dst, s32 src, s32 n) {
     const u8 *p;
     u8 *q;
 
@@ -3840,7 +3840,7 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
 
 void fn_8021DA4C(s32 str) {
     f64 fn_8021C728(s32, void *, void *, s32 *, s32 *);
-    extern s32 lbl_80570068;
+    extern s32 errno;
     s32 info[2];
     s32 overflow;
     s32 count;
@@ -3849,7 +3849,7 @@ void fn_8021DA4C(s32 str) {
     info[1] = 0;
     fn_8021C728(0x7FFFFFFF, fn_8021C1FC, info, &count, &overflow);
     if (overflow != 0) {
-        lbl_80570068 = 0x22;
+        errno = 0x22;
     }
 }
 
@@ -3857,7 +3857,7 @@ void fn_8021DA4C(s32 str) {
 #pragma use_lmw_stmw on
 #pragma opt_loop_invariants off
 M2C_UNK fn_8021DAA8(s32 base, s32 max_width, void *proc, s32 *ReadProcArg, s32 *chars_scanned, s32 *negative, s32 *overflow) {
-    extern u8 lbl_8040B970[72];
+    extern u8 _current_locale[72];
     s32 scan_state = 1;
     s32 count = 0;
     s32 spaces = 0;
@@ -3886,7 +3886,7 @@ M2C_UNK fn_8021DAA8(s32 base, s32 max_width, void *proc, s32 *ReadProcArg, s32 *
             outside = 1;
             if ((u32)c <= 255) outside = 0;
             if (outside) flag = 0;
-            else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x100;
+            else flag = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 8)[c] & 0x100;
             if (flag) {
                 c = ReadProc(ReadProcArg, 0, 0);
                 spaces++;
@@ -3929,7 +3929,7 @@ M2C_UNK fn_8021DAA8(s32 base, s32 max_width, void *proc, s32 *ReadProcArg, s32 *
             outside = 1;
             if ((u32)c <= 255) outside = 0;
             if (outside) flag = 0;
-            else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x8;
+            else flag = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 8)[c] & 0x8;
             if (flag) {
                 if ((c -= '0') >= base) {
                     scan_state = (scan_state == 0x10) ? 0x20 : 0x40;
@@ -3940,13 +3940,13 @@ M2C_UNK fn_8021DAA8(s32 base, s32 max_width, void *proc, s32 *ReadProcArg, s32 *
                 outside = 1;
                 if ((u32)c <= 255) outside = 0;
                 if (outside) flag = 0;
-                else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 1;
+                else flag = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 8)[c] & 1;
                 if (!flag) goto invalid_digit;
                 {
                     outside = 1;
                     if ((u32)c <= 255) outside = 0;
                     if (outside) upper = c;
-                    else upper = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c];
+                    else upper = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u8 **, 0xC)[c];
                 }
                 if (upper - '7' >= base) {
 invalid_digit:
@@ -3956,7 +3956,7 @@ invalid_digit:
                 }
                 outside = 1;
                 if ((u32)c <= 255) outside = 0;
-                c = outside ? c : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c];
+                c = outside ? c : M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u8 **, 0xC)[c];
                 c -= '7';
             }
             if (value > value_max) *overflow = 1;
@@ -3987,7 +3987,7 @@ invalid_digit:
 #pragma opt_loop_invariants off
 u64 fn_8021DEBC(s32 base, s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned, s32 *negative, s32 *overflow) {
  s32 scan_state = 1;
- extern u8 lbl_8040B970[72];
+ extern u8 _current_locale[72];
  s32 count = 0;
  register s32 spaces = 0;
  u64 value = 0;
@@ -4014,7 +4014,7 @@ u64 fn_8021DEBC(s32 base, s32 max_width, void *proc, void *ReadProcArg, s32 *cha
    outside = 1;
    if ((u32)c <= 255) outside = 0;
    if (outside) flag = 0;
-   else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x100;
+   else flag = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 8)[c] & 0x100;
    if (flag) {
     c = ReadProc(ReadProcArg, 0, 0);
     spaces += 1;
@@ -4057,7 +4057,7 @@ u64 fn_8021DEBC(s32 base, s32 max_width, void *proc, void *ReadProcArg, s32 *cha
    outside = 1;
    if ((u32)c <= 255) outside = 0;
    if (outside) flag = 0;
-   else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x8;
+   else flag = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 8)[c] & 0x8;
    if (flag) {
     if ((c -= '0') >= base) {
      scan_state = (scan_state == 0x10) ? 0x20 : 0x40;
@@ -4068,13 +4068,13 @@ u64 fn_8021DEBC(s32 base, s32 max_width, void *proc, void *ReadProcArg, s32 *cha
     outside = 1;
     if ((u32)c <= 255) outside = 0;
     if (outside) flag = 0;
-    else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 1;
+    else flag = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 8)[c] & 1;
     if (!flag) goto invalid_digit;
     {
      outside = 1;
      if ((u32)c <= 255) outside = 0;
      if (outside) upper = c;
-     else upper = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c];
+     else upper = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u8 **, 0xC)[c];
     }
     if (upper - '7' >= base) {
 invalid_digit:
@@ -4084,7 +4084,7 @@ invalid_digit:
     }
     outside = 1;
     if ((u32)c <= 255) outside = 0;
-    c = outside ? c : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c];
+    c = outside ? c : M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u8 **, 0xC)[c];
     c -= '7';
    }
    if (value > value_max) *overflow = 1;
@@ -4113,7 +4113,7 @@ invalid_digit:
 
 s32 fn_8021E364(s32 str, s32 *end, s32 base) {
     M2C_UNK fn_8021DAA8(s32, s32, void *, s32 *, s32 *, s32 *, s32 *);
-    extern s32 lbl_80570068;
+    extern s32 errno;
     s32 info[2];
     s32 count;
     s32 negative;
@@ -4127,7 +4127,7 @@ s32 fn_8021E364(s32 str, s32 *end, s32 base) {
         *end = str + count;
     }
     if (overflow != 0) {
-        lbl_80570068 = 0x22;
+        errno = 0x22;
         return -1;
     }
     if (negative != 0) {
@@ -4138,7 +4138,7 @@ s32 fn_8021E364(s32 str, s32 *end, s32 base) {
 
 s32 fn_8021E40C(s32 str) {
     M2C_UNK fn_8021DAA8(s32, s32, void *, s32 *, s32 *, s32 *, s32 *);
-    extern s32 lbl_80570068;
+    extern s32 errno;
     s32 info[2];
     s32 overflow;
     s32 negative;
@@ -4149,7 +4149,7 @@ s32 fn_8021E40C(s32 str) {
     info[1] = 0;
     value = fn_8021DAA8(10, 0x7FFFFFFF, fn_8021C1FC, info, &count, &negative, &overflow);
     if (overflow || (!negative && value > 0x7FFFFFFF) || (negative && value > 0x80000000)) {
-        lbl_80570068 = 0x22;
+        errno = 0x22;
         return negative ? 0x80000000 : 0x7FFFFFFF;
     }
     if (negative) {
@@ -4236,7 +4236,7 @@ const u16 *fn_8021E500(const u16 *format_string, va_list *arg, wprint_format *fo
         }
         c = *++s;
     } else {
-        while ((c >= 0x100 ? 0 : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 0x14)[c] & 8)) {
+        while ((c >= 0x100 ? 0 : M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 0x14)[c] & 8)) {
             f.field_width = (f.field_width * 10) + (c - '0');
             c = *++s;
         }
@@ -4257,7 +4257,7 @@ const u16 *fn_8021E500(const u16 *format_string, va_list *arg, wprint_format *fo
             }
             c = *++s;
         } else {
-            while ((c >= 0x100 ? 0 : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 0x14)[c] & 8)) {
+            while ((c >= 0x100 ? 0 : M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u16 **, 0x14)[c] & 8)) {
                 f.precision = (f.precision * 10) + (c - '0');
                 c = *++s;
             }
@@ -5318,7 +5318,7 @@ void __msl_runtime_constraint_violation_s(void) {
     }
 }
 
-f64 fn_80220964(f64 x, s32 arg0) {
+f64 scalbn(f64 x, s32 arg0) {
     f64 fn_80224240(f64, s32 *);
     f64 fn_802242C8(f64, s32);
     s32 sp8;
@@ -5331,14 +5331,14 @@ f64 fn_80220964(f64 x, s32 arg0) {
 #pragma fp_contract off
 f64 fn_802209A4(f64 x) {
 f64 fn_802247DC(f64);
-extern s32 lbl_80570068;extern f32 lbl_8056F5A0[];
+extern s32 errno;extern f32 __float_nan[];
 extern const f64 lbl_80574AE8,lbl_80574AF0,lbl_80574AF8,lbl_80574B00,lbl_80574B08,lbl_80574B10,lbl_80574B18,lbl_80574B20,lbl_80574B28,lbl_80574B30,lbl_80574B38,lbl_80574B40,lbl_80574B48,lbl_80574B50,lbl_80574B58,lbl_80574B60,lbl_80574B68;
 f64 z,p,q,r,s,w,c,df;
 s32 hx,ix;
 hx=*(s32*)&x;ix=hx&0x7fffffff;
 if(ix>=0x3ff00000){
 if(((ix-0x3ff00000)|((u32*)&x)[1])==0){if(hx>0)return lbl_80574AE8;return lbl_80574AF0;}
-lbl_80570068=33;return lbl_8056F5A0[0];
+errno=33;return __float_nan[0];
 }
 if(ix<0x3fe00000){
 if(ix<=0x3c600000)return lbl_80574AF8;
@@ -5446,7 +5446,7 @@ f64 fn_80220EC8(f64 x,f64 y) {
 #pragma push
 #pragma fp_contract off
 f64 fn_80221248(f64 x) {
-extern s32 lbl_80570068;
+extern s32 errno;
 extern f64 lbl_80570088;
 extern const f64 lbl_80574BC8,lbl_80574BD0,lbl_80574BD8,lbl_80574BE0,lbl_80574BE8,lbl_80574BF0,lbl_80574BF8,lbl_80574C00,lbl_80574C08,lbl_80574C10,lbl_80574C18,lbl_80574C20,lbl_80574C28,lbl_80574C30,lbl_80574C38;
 f64 hfsq,f,s,z,R,w,t1,t2,dk;
@@ -5455,7 +5455,7 @@ u32 lx;
 hx=*(s32*)&x;lx=((u32*)&x)[1];k=0;
 if(hx<0x100000) {
 if(((hx&0x7fffffff)|lx)==0)return lbl_80574BC8/lbl_80570088;
-if(hx<0){lbl_80570068=33;return (x-x)/lbl_80570088;}
+if(hx<0){errno=33;return (x-x)/lbl_80570088;}
 k-=54;x*=lbl_80574BD0;hx=*(s32*)&x;
 }
 if(hx>=0x7ff00000)return x+x;
@@ -5492,14 +5492,14 @@ return lbl_80574BE0*dk-((s*(f-R)-lbl_80574BE8*dk)-f);
 #pragma fp_contract off
 f64 fn_802214FC(f64 x) {
 f64 fn_80221248(f64);
-extern s32 lbl_80570068;
+extern s32 errno;
 extern f64 lbl_80570090;
 extern const f64 lbl_80574C48,lbl_80574C50,lbl_80574C58,lbl_80574C60,lbl_80574C68;
 s32 k, hi; u32 low, i; f64 y, z;
 hi=*(s32*)&x; low=((u32*)&x)[1]; k=0;
 if(hi<0x100000){
-if(((hi&0x7fffffff)|low)==0){lbl_80570068=33;return lbl_80574C48/lbl_80570090;}
-if(hi<0){lbl_80570068=33;return (x-x)/lbl_80570090;}
+if(((hi&0x7fffffff)|low)==0){errno=33;return lbl_80574C48/lbl_80570090;}
+if(hi<0){errno=33;return (x-x)/lbl_80570090;}
 k=-54; x*=lbl_80574C50; hi=*(s32*)&x;
 }
 if(hi>=0x7ff00000) return x+x;
@@ -5577,7 +5577,7 @@ void fn_80224584(void);
 
 void fn_80224588(void);
 
-f64 fn_8022458C(f64 x, f64 y);
+f64 pow(f64 x, f64 y);
 
 #pragma fp_contract off
 #pragma global_optimizer reset

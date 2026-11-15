@@ -6719,7 +6719,7 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
 s32 fn_8037204C(s32 *arg0, u32 *arg1, u32 arg2);
 #pragma cplusplus reset
 s32 fn_8037204C(s32 *arg0, u32 *arg1, u32 arg2) {
-    M2C_UNK fn_802158B4();
+    M2C_UNK __cvt_fp2unsigned();
     f32 fn_80372FDC(void);
     f32 fn_80372FEC(void);
     s32 fn_80372FFC(void);
@@ -6728,8 +6728,8 @@ s32 fn_8037204C(s32 *arg0, u32 *arg1, u32 arg2) {
     u32 align;
     u32 size;
 
-    width = fn_802158B4(fn_80372FDC());
-    height = fn_802158B4(fn_80372FEC());
+    width = __cvt_fp2unsigned(fn_80372FDC());
+    height = __cvt_fp2unsigned(fn_80372FEC());
     if (fn_80372FFC() == 0) {
         height >>= 1;
     }

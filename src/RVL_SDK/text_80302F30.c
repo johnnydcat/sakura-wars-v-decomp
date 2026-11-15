@@ -311,7 +311,7 @@ typedef struct Locale {
 } Locale;
 
 static inline BOOL isSame(s8 *path, s8 *name) {
-    extern Locale lbl_8040B970;
+    extern Locale _current_locale;
     s8 *cursor;
     struct {s32 value;} first;
     struct {s32 value;} second;
@@ -321,11 +321,11 @@ static inline BOOL isSame(s8 *path, s8 *name) {
         first.value = *cursor++;
         big = TRUE;
         if ((u32)first.value <= 0xFF) big = FALSE;
-        first.value = big ? first.value : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[first.value];
+        first.value = big ? first.value : _current_locale.ctype_cmpt_ptr->lower_map_ptr[first.value];
         second.value = *path++;
         big = TRUE;
         if ((u32)second.value <= 0xFF) big = FALSE;
-        second.value = big ? second.value : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[second.value];
+        second.value = big ? second.value : _current_locale.ctype_cmpt_ptr->lower_map_ptr[second.value];
         if (second.value != first.value) {
             return FALSE;
         }

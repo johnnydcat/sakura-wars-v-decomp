@@ -311,7 +311,7 @@ typedef struct Locale {
 } Locale;
 
 static inline BOOL isSame(s8 *path, s8 *name) {
-    extern Locale lbl_8040B970;
+    extern Locale _current_locale;
     s8 *cursor;
     struct {s32 value;} first;
     struct {s32 value;} second;
@@ -321,11 +321,11 @@ static inline BOOL isSame(s8 *path, s8 *name) {
         first.value = *cursor++;
         big = TRUE;
         if ((u32)first.value <= 0xFF) big = FALSE;
-        first.value = big ? first.value : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[first.value];
+        first.value = big ? first.value : _current_locale.ctype_cmpt_ptr->lower_map_ptr[first.value];
         second.value = *path++;
         big = TRUE;
         if ((u32)second.value <= 0xFF) big = FALSE;
-        second.value = big ? second.value : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[second.value];
+        second.value = big ? second.value : _current_locale.ctype_cmpt_ptr->lower_map_ptr[second.value];
         if (second.value != first.value) {
             return FALSE;
         }
@@ -1563,7 +1563,7 @@ void GXSetNumTevStages(s32 arg0);
 #pragma opt_common_subs off
 void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3)
 {
-  u32 fn_802158B4(f32);
+  u32 __cvt_fp2unsigned(f32);
   extern const f32 lbl_80575460;
   extern const f32 lbl_80575464;
   extern const f32 lbl_80575468;
@@ -1631,7 +1631,7 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
     }
 
     spC = var_f3 / ((f32) (1 << (var_r28 + 1)));
-    temp_r3 = fn_802158B4(lbl_80575488 * var_f4);
+    temp_r3 = __cvt_fp2unsigned(lbl_80575488 * var_f4);
     a = __rlwimi(0, temp_r3, 0, 8, 31);
     b = __rlwimi(0, var_r28 + 1, 0, 27, 31);
     a = __rlwimi(a, 0xEF, 24, 0, 7);

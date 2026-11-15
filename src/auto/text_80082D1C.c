@@ -29,7 +29,7 @@ extern "C" void *fn_8000D760(s32);
 extern "C" void *fn_8001167C(u32,s32);
 extern "C" void fn_8001169C(void *);
 extern "C" void fn_800B3E2C(void *,s32);
-extern "C" u32 fn_802158B4(f32);
+extern "C" u32 __cvt_fp2unsigned(f32);
 extern "C" s32 fn_80083740(void *,s32,s32);
 extern "C" void fn_80083878(s32);
 extern "C" void fn_80083888(s32,s32);
@@ -179,11 +179,11 @@ extern "C" void fn_80082FCC(TextureRectObject *arg0) {
  child=M2C_FIELD(arg0,Obj**,0x3C);
  if(child) {child->destroy();M2C_FIELD(arg0,void**,0x3C)=0;}
  fn_800B3E2C(&arg0->left,0);
- n=fn_802158B4(arg0->right-arg0->left);
+ n=__cvt_fp2unsigned(arg0->right-arg0->left);
  for(bit=30;bit>=0;bit--) {if(n>(u32)(1<<bit)) {width=1<<(bit+1);goto widthDone;}}
  width=n;
 widthDone:
- n=fn_802158B4(arg0->bottom-arg0->top);
+ n=__cvt_fp2unsigned(arg0->bottom-arg0->top);
  for(bit=30;bit>=0;bit--) {if(n>(u32)(1<<bit)) {height=1<<(bit+1);goto heightDone;}}
  height=n;
 heightDone:

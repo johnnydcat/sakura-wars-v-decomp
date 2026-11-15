@@ -8072,8 +8072,8 @@ s32 fn_80381544(f32 farg0) {
 }
 
 void fn_8038155C(void) {
-    M2C_UNK fn_802158B4();
-    fn_802158B4();
+    M2C_UNK __cvt_fp2unsigned();
+    __cvt_fp2unsigned();
 }
 
 f32 fn_80381560(s32 arg0) {
@@ -8276,8 +8276,8 @@ s32 fn_803819B0(void) {
 }
 
 f32 fn_803819B8(s32 arg0, s32 arg1) {
-    f64 fn_8022458C(f32, f32);
-    return (f32) fn_8022458C((f32) arg0, (f32) arg1);
+    f64 pow(f32, f32);
+    return (f32) pow((f32) arg0, (f32) arg1);
 }
 
 void fn_80381A0C(f32 *a, f32 *b) {
@@ -10176,7 +10176,7 @@ void fn_80386258(void) {
 
 void fn_80386300(void) {
 u32 VIGetTvFormat(void);
-M2C_UNK fn_802158B4();
+M2C_UNK __cvt_fp2unsigned();
 void GXSetDispCopySrc(s32,u16,u16,u16);
 void GXSetDispCopyDst(u32,u32);
 void GXSetDispCopyYScale(f32);
@@ -10203,7 +10203,7 @@ if(VIGetTvFormat()==1) {x=lbl_80570AC8; y=lbl_80575884;}
 if(!M2C_FIELD(p,u8*,0x18)){
 height=fn_8039C854();
 GXSetViewport(lbl_80575880,lbl_80570AC8,fn_8039C84C(),height,lbl_80575880,lbl_80575888);
-GXSetScissor(0,fn_802158B4(lbl_80570AC8),fn_802158B4(fn_8039C84C()),fn_802158B4(fn_8039C854()));
+GXSetScissor(0,__cvt_fp2unsigned(lbl_80570AC8),__cvt_fp2unsigned(fn_8039C84C()),__cvt_fp2unsigned(fn_8039C854()));
 }
 GXSetDispCopySrc(0,(u16)x,M2C_FIELD(p,u16*,4),(u16)y);
 GXSetDispCopyDst(M2C_FIELD(p,u16*,4),M2C_FIELD(p,u16*,8));

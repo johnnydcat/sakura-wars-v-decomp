@@ -501,7 +501,7 @@ void fn_80200400(void *arg0) {
     }
 }
 
-s32 fn_802158B4(f32);
+s32 __cvt_fp2unsigned(f32);
 f32 fn_8039DFA8(s32);
 f32 fn_8039DFF4(s32);
 void fn_80362998(s32, s32);
@@ -532,7 +532,7 @@ void fn_80200490(s32 arg0, s32 arg1)
   if ((M2C_FIELD(arg0, u32 *, 4)) & 0x10)
   {
     ratio = (M2C_FIELD(arg0, f32 *, 0xA0)) / (M2C_FIELD(arg0, f32 *, 0xA4));
-    alpha = fn_802158B4(ratio * ((f32) ((M2C_FIELD(arg1, u32 *, 0x74)) >> 24)));
+    alpha = __cvt_fp2unsigned(ratio * ((f32) ((M2C_FIELD(arg1, u32 *, 0x74)) >> 24)));
     M2C_FIELD(arg0, f32 *, 0xA4) = M2C_FIELD(arg0, f32 *, 0xA0);
     if (alpha)
     {

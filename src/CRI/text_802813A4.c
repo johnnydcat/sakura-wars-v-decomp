@@ -1137,7 +1137,7 @@ typedef struct Unk8026F320Slot {
     s32 unk14;
     s32 unk18;
 } Unk8026F320Slot;
-extern u8 lbl_8040B970[72];
+extern u8 _current_locale[72];
 static inline s32 ctypeLower2(s32 c, u8 *table) {
     s32 out;
 
@@ -1596,7 +1596,7 @@ void *__memrchr(const void *ptr, s32 ch, u32 count);
 #pragma use_lmw_stmw reset
 #pragma push
 #pragma auto_inline off
-M2C_UNK fn_8021864C(void *arg0, void *arg1, s32 arg2);
+M2C_UNK memcmp(void *arg0, void *arg1, s32 arg2);
 #pragma pop
 void fn_80218698(void *dst, const void *src, u32 n);
 void fn_80218754(void *dst, const void *src, u32 n);
@@ -1618,7 +1618,7 @@ s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2);
 #pragma push
 #pragma auto_inline off
 M2C_UNK strcpy(void *dst, void *src);
-s32 fn_8021C474(s32 dst, s32 src, s32 n);
+s32 strncpy(s32 dst, s32 src, s32 n);
 s32 fn_8021C4B8(void *dst, void *src);
 s32 fn_8021C4E4(s32 dst, s32 src, s32 n);
 s32 fn_8021C64C(void *str1, s8 *str2, s32 n);
@@ -1641,7 +1641,7 @@ s32 fwide(void *file, s32 mode);
 s32 fn_80220874(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 s32 fn_80220944(void);
 void __msl_runtime_constraint_violation_s(void);
-f64 fn_80220964(f64 x, s32 arg0);
+f64 scalbn(f64 x, s32 arg0);
 #pragma push
 #pragma fp_contract off
 f64 fn_80223970(f64 x, f64 y, s32 iy);
@@ -1655,7 +1655,7 @@ void fn_80224580(void);
 f64 fn_80224584(f32);
 extern const u8 lbl_803D1778[];
 void fn_80224588(void);
-void fn_8022458C(void);
+void pow(void);
 void fn_802247D8(void);
 f64 fn_802247DC(f64);
 s32 fn_802247E0(s8 *arg0, s8 *arg1);
@@ -7921,14 +7921,14 @@ s32 fn_80282ED0(void *arg0, s32 arg1, s32 *arg2) {
 s32 fn_80282EF4(void *arg0, s32 *arg1);
 #pragma cplusplus reset
 s32 fn_80282EF4(void *arg0, s32 *arg1) {
-    M2C_UNK fn_8021864C(void *, void *, s32);
+    M2C_UNK memcmp(void *, void *, s32);
     s32 fn_802831D4(void *, s32, s32 *);
     extern const u8 lbl_803D21C8[];
     s32 spC;
     s32 sp8;
 
     *arg1 = 0;
-    if (fn_8021864C((u8 *) M2C_FIELD(arg0, void **, 4) + 0x20, (void *) lbl_803D21C8, 0x18) != 0) {
+    if (memcmp((u8 *) M2C_FIELD(arg0, void **, 4) + 0x20, (void *) lbl_803D21C8, 0x18) != 0) {
         M2C_FIELD(arg0, s32 *, 0) = -1;
         return 0;
     }
@@ -8766,7 +8766,7 @@ s8 *p,*q;
 s32 digit,digit2;
 s32 a,b,x,y;
 *arg1=0;
-if(fn_8021864C(M2C_FIELD(arg0,u8**,4)+32,lbl_803D21E8,24)!=0) {
+if(memcmp(M2C_FIELD(arg0,u8**,4)+32,lbl_803D21E8,24)!=0) {
 M2C_FIELD(arg0,s32*,0)=-1;return 0;
 }
 a=fn_802824F0(M2C_FIELD(arg0,u8**,4)+0x38,fn_80282748(0x38,0x39));
@@ -10891,7 +10891,7 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2);
 void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
     extern s32 lbl_8048A698[];
     extern const f32 lbl_803D2500[];
-    s32 fn_802158B4(f64);
+    s32 __cvt_fp2unsigned(f64);
     u32 *src;
     s32 *dst;
     f64 nearValue = M2C_FIELD(arg0, f32 *, 0x3C);
@@ -10939,7 +10939,7 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
             }
             u.w[1] = *src;
             u.w[0] = 0x43300000;
-            *dst = fn_802158B4(a - b / (farValue * (u.d - M2C_FIELD(constants, const f64 *, 0x28)) / M2C_FIELD(constants, const f64 *, 0x20)));
+            *dst = __cvt_fp2unsigned(a - b / (farValue * (u.d - M2C_FIELD(constants, const f64 *, 0x28)) / M2C_FIELD(constants, const f64 *, 0x20)));
             src++;
             dst++;
         }
@@ -11017,7 +11017,7 @@ s32 fn_8028910C(void *arg0, s32 arg1) {
 void fn_80289160(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3);
 #pragma cplusplus reset
 void fn_80289160(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
-    M2C_UNK fn_8021864C(void *, void *, s32);
+    M2C_UNK memcmp(void *, void *, s32);
     extern s8 lbl_803D2764[];
     s32 i;
     s32 p;
@@ -11029,7 +11029,7 @@ void fn_80289160(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
         return;
     }
     for (i = 0; i < arg1; i++) {
-        if (fn_8021864C((void *)p, lbl_803D2764 + 0x1F, 1) == 0 && fn_8021864C((void *)p, lbl_803D2764, 8) == 0) {
+        if (memcmp((void *)p, lbl_803D2764 + 0x1F, 1) == 0 && memcmp((void *)p, lbl_803D2764, 8) == 0) {
             *arg2 = p;
             *arg3 = p == 0 ? 0 : 0x23;
         }

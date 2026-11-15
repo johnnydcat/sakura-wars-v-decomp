@@ -225,7 +225,7 @@ extern "C" void *fn_801EE31C(void *arg0, s32 arg1) {
 #pragma opt_propagation off
 void fn_801EE3FC(void *arg0) {
  s32 fn_801E61B4(s32); s32 fn_801E6190(s32); void *fn_800119B4(void);
- void fn_8021C474(void*,s32,s32); void fn_8021C4B8(void*,void*);
+ void strncpy(void*,s32,s32); void fn_8021C4B8(void*,void*);
  s32 strlen(const char*); s32 fn_8000D848(void*,s32); s32 fn_8000D860(s32);
  void fn_8000D858(s32,s32,s32); void fn_8000D850(s32);
  s32 fn_8001167C(s32,s32); s32 fn_8001787C(s32);
@@ -244,7 +244,7 @@ void fn_801EE3FC(void *arg0) {
  case 0:
  if(fn_801E61B4(M2C_FIELD(arg0,s32*,0x34))){
  u8 *buf;
- fn_8021C474(path,M2C_FIELD(fn_800119B4(),s32*,0xC),256);
+ strncpy(path,M2C_FIELD(fn_800119B4(),s32*,0xC),256);
  end=strlen((char*)M2C_FIELD(fn_800119B4(),s32*,0xC));
  buf=path;
  if((s32)M2C_FIELD(end+(s32)buf,u8*,-1)!='\\') fn_8021C4B8(buf,lbl_803C6B18);
@@ -2457,7 +2457,7 @@ state_done:
 void fn_801F2CC0(void *arg0, void *arg1) {
     s32 fn_801E7A80(s32);
     void fn_80362BB0(void *);
-    u8 fn_802158B4(f32);
+    u8 __cvt_fp2unsigned(f32);
     extern const u8 lbl_803C73A8[];
     extern const f32 lbl_805743F8;
     f32 color[4];
@@ -2493,7 +2493,7 @@ void fn_801F2CC0(void *arg0, void *arg1) {
     color[2] = M2C_FIELD(entry, f32 *, 0x1C);
     color[3] = M2C_FIELD(entry, f32 *, 0x10);
     fn_80362BB0(arg1);
-    M2C_FIELD(M2C_FIELD(arg1, void **, 0x120), u32 *, 0x34) = fn_802158B4(lbl_805743F8 * color[0]) | (fn_802158B4(lbl_805743F8 * color[1]) << 8) | ((fn_802158B4(lbl_805743F8 * color[3]) << 24) | (fn_802158B4(lbl_805743F8 * color[2]) << 16));
+    M2C_FIELD(M2C_FIELD(arg1, void **, 0x120), u32 *, 0x34) = __cvt_fp2unsigned(lbl_805743F8 * color[0]) | (__cvt_fp2unsigned(lbl_805743F8 * color[1]) << 8) | ((__cvt_fp2unsigned(lbl_805743F8 * color[3]) << 24) | (__cvt_fp2unsigned(lbl_805743F8 * color[2]) << 16));
 }
 #pragma global_optimizer reset
 void fn_801F2E3C(void *arg0) {

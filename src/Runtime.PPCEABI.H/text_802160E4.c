@@ -56,7 +56,7 @@ typedef struct {
 } MsgHook;
 
 
-extern u8 lbl_8040B970[72];
+extern u8 _current_locale[72];
 
 static inline s32 ctypeLower2(s32 c, u8 *table) {
     s32 out;

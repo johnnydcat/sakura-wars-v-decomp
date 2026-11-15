@@ -2526,7 +2526,7 @@ M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
 s32 UnpackItem(void*,u8*);
 M2C_UNK memcpy(void*,void*,s32);
-s32 fn_8021864C(void*,void*,s32);
+s32 memcmp(void*,void*,s32);
 void DeleteItemByID(u32);
 s32 CreateItemByID(u32,s32,void*,s32);
 extern u8 ConfBuf_804EF2E0[];
@@ -2553,7 +2553,7 @@ missing: result=0;
 have:
 if(result) {
 if(buf[8]==0x60) {
-if(fn_8021864C(M2C_FIELD(buf,void**,0x18),&value,M2C_FIELD(buf,s32*,0x10))) {
+if(memcmp(M2C_FIELD(buf,void**,0x18),&value,M2C_FIELD(buf,s32*,0x10))) {
 memcpy(M2C_FIELD(buf,void**,0x18),&value,M2C_FIELD(buf,s32*,0x10));
 lbl_8057081D=1;
 }

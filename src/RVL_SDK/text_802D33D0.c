@@ -138,8 +138,8 @@ typedef struct GkiPoolState6510 { u8 pad[0x2898C]; GkiPoolEntry6510 pools[9]; vo
 typedef struct ReverbTables { u32 delay[8][3]; f32 gain[8][3]; u32 filter[6][8]; } ReverbTables;
 extern const f32 lbl_80575348, lbl_8057534C, lbl_80575360, lbl_80575370;
 extern const f64 lbl_80575368;
-s32 fn_802158B4(f32);
-f64 fn_8022458C(f64, f64);
+s32 __cvt_fp2unsigned(f32);
+f64 pow(f64, f64);
 extern u8 lbl_80417CF8[],lbl_80417D0C[];
 static inline s32 AdpcmAbs(s32 value) { return value < 0 ? -value : value; }
 typedef struct AdpcmScaleTable { f64 scale[8]; } AdpcmScaleTable;
@@ -602,7 +602,7 @@ extern s8 lbl_805703C4;
 extern char lbl_8041A5E0[];
 extern char lbl_8056F690[6];
 typedef struct TimerGlobals802D69D0 { u8 pad[0x28838]; s32 a,b; s32 table[5][8]; } TimerGlobals802D69D0;
-extern u8 lbl_804AC628[];
+extern u8 gki_cb[];
 #include "stdarg.h"
 extern u8 lbl_804AA480[1872];
 extern s32 lbl_805703B0;
@@ -640,7 +640,7 @@ extern u8 lbl_804D7980[4096];
 extern u8 lbl_804D8980[48];
 extern char lbl_804D71A0[2016];
 extern char lbl_8056F6E0[4];
-extern u8 lbl_804D89B0[136];
+extern u8 btu_cb[136];
 extern s8 lbl_8056F6F0;
 extern s32 lbl_8056F6F4;
 extern s32 lbl_80570440;
@@ -2039,18 +2039,18 @@ static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
 }
 
 static inline BOOL isSame(s8 *path, s8 *string) {
-    extern u8 lbl_8040B970[72];
+    extern u8 _current_locale[72];
     while (*string != '\0') {
         s32 a, b;
         BOOL big;
         a = *string++;
         big = TRUE;
         if ((u32)a <= 0xFF) big = FALSE;
-        if (!big) a = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[a];
+        if (!big) a = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u8 **, 0x10)[a];
         b = *path++;
         big = TRUE;
         if ((u32)b <= 0xFF) big = FALSE;
-        if (!big) b = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[b];
+        if (!big) b = M2C_FIELD(M2C_FIELD(_current_locale, u8 **, 0x38), u8 **, 0x10)[b];
         if (a != b) {
             return FALSE;
         }
@@ -2236,11 +2236,11 @@ s32 GKI_get_tick_count(void);
 
 #pragma global_optimizer off
 #pragma scheduling 7400
-extern u8 lbl_804AC628[];
-static inline s32 *TimerHdr802D6AB0(void) { return (s32 *)(lbl_804AC628 + 0x30000); }
+extern u8 gki_cb[];
+static inline s32 *TimerHdr802D6AB0(void) { return (s32 *)(gki_cb + 0x30000); }
 #pragma scheduling 604
 void GKI_start_timer(s32 arg0,s32 arg1,s32 arg2);
-#define G(o) M2C_FIELD(lbl_804AC628+0x30000,s32 *,o)
+#define G(o) M2C_FIELD(gki_cb+0x30000,s32 *,o)
 #undef G
 #pragma scheduling reset
 #pragma global_optimizer reset

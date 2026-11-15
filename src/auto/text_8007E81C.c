@@ -95,7 +95,7 @@ void fn_8007E928(void) {
 }
 
 void fn_8007E92C(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
-    u32 fn_802158B4(f32);
+    u32 __cvt_fp2unsigned(f32);
     s32 temp_r0;
     s32 var_r30;
     s32 var_r30_2;
@@ -111,12 +111,12 @@ void fn_8007E92C(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     }
     var_r30 = 0x1E;
 loop_4:
-    if (fn_802158B4(farg0) > (u32) (1 << var_r30)) {
+    if (__cvt_fp2unsigned(farg0) > (u32) (1 << var_r30)) {
         var_r3 = 1 << (var_r30 + 1);
     } else {
         var_r30 -= 1;
         if (var_r30 < 0) {
-            var_r3 = fn_802158B4(farg0);
+            var_r3 = __cvt_fp2unsigned(farg0);
         } else {
             goto loop_4;
         }
@@ -124,12 +124,12 @@ loop_4:
     M2C_FIELD(arg0, u32 *, 0x9C) = var_r3;
     var_r30_2 = 0x1E;
 loop_9:
-    if (fn_802158B4(farg1) > (u32) (1 << var_r30_2)) {
+    if (__cvt_fp2unsigned(farg1) > (u32) (1 << var_r30_2)) {
         var_r3_2 = 1 << (var_r30_2 + 1);
     } else {
         var_r30_2 -= 1;
         if (var_r30_2 < 0) {
-            var_r3_2 = fn_802158B4(farg1);
+            var_r3_2 = __cvt_fp2unsigned(farg1);
         } else {
             goto loop_9;
         }

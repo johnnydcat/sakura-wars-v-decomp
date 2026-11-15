@@ -7942,7 +7942,7 @@ void nandCloseCallback(s32 arg0, void *arg1) {
 }
 
 void fn_803480F0(char *dst, const char *path) {
-    void fn_8021C474(char *, const char *, s32);
+    void strncpy(char *, const char *, s32);
     u32 strlen(const char *);
     s32 i;
 
@@ -7954,7 +7954,7 @@ void fn_803480F0(char *dst, const char *path) {
     for (i = (s32) strlen(path) - 1; i >= 0; i--) {
         if ((s32) *(const u8 *) (path + i) == '/') {
             if (i != 0) {
-                fn_8021C474(dst, path, i);
+                strncpy(dst, path, i);
                 dst[i] = '\0';
                 return;
             }
@@ -7966,7 +7966,7 @@ void fn_803480F0(char *dst, const char *path) {
 }
 
 void fn_803481D0(char *dir, char *rest, const char *path) {
-    void fn_8021C474(char *, const char *, s32);
+    void strncpy(char *, const char *, s32);
     u32 strlen(const char *);
     char *strcpy(char *, const char *);
     u32 i;
@@ -7974,7 +7974,7 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
 
     for (i = 0; i <= strlen(path); i++) {
         if (path[i] == '/') {
-            fn_8021C474(dir, path, i);
+            strncpy(dir, path, i);
             q = (const char *)(i + (u32)path);
             dir[i] = 0;
             if (q[1] == 0) {
@@ -7985,7 +7985,7 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
             return;
         }
         if (path[i] == 0) {
-            fn_8021C474(dir, path, i);
+            strncpy(dir, path, i);
             dir[i] = 0;
             *rest = 0;
             return;
@@ -8424,7 +8424,7 @@ M2C_UNK fn_80310480(s32,s32,s32,void *,void *);
 s32 fn_80310540(s32,void *,void *);
 s32 fn_8021E40C(void *);
 s32 fn_8021AD08(char *,u32,const char *,...);
-void fn_8021C474(char *,const char *,s32);
+void strncpy(char *,const char *,s32);
 void *fn_80348DF0(void);
 u64 OSGetTime(void);
 void fn_80354AB0(s64,void *);
@@ -8458,7 +8458,7 @@ s_rBuf_804EDD40[0xff]=0;
 result=fn_8021E40C(s_rBuf_804EDD40);
 memset(s_wBuf_804EDE40,0x20,0xfe);
 fn_80354AB0(OSGetTime(),calendar);
-fn_8021C474(name,(char *)fn_80348DF0()+7,0x11);
+strncpy(name,(char *)fn_80348DF0()+7,0x11);
 name[8]='-';name[17]=(char)(len=0);
 len=fn_8021AD08(s_wBuf_804EDE40,0x100,lbl_80427974,result%63+1,calendar[5],calendar[4]+1,calendar[3],calendar[2],calendar[1],calendar[0],name,s_message_804EDC40);
 if(len<0x100){s_wBuf_804EDE40[len]=' ';}
@@ -9998,7 +9998,7 @@ asm void OSInitContext(void *arg0, void *arg1, void *arg2) {
 #pragma dont_inline off
 void OSDumpContext(void *input) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
- u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
+ u32 __cvt_fp2unsigned(f64); void OSClearContext(void *); extern char lbl_80428110[440];
  u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; struct { void *v; } old; struct { char *s; } messages;
  messages.s=lbl_80428110;
  OSReport((const char *)&lbl_80428110,input);
@@ -10011,9 +10011,9 @@ void OSDumpContext(void *input) {
  enabled=OSDisableInterrupts(); old.v=*(void **)0x800000D4;
  OSClearContext(context);
  OSSetCurrentContext(context); OSReport(messages.s+0x110);
- for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages.s+0x124,i,fn_802158B4(*(f64 *)((u8 *)p+0x90)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x98))); }
+ for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages.s+0x124,i,__cvt_fp2unsigned(*(f64 *)((u8 *)p+0x90)),i+1,__cvt_fp2unsigned(*(f64 *)((u8 *)p+0x98))); }
  OSReport(messages.s+0x140);
- for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages.s+0x154,i,fn_802158B4(*(f64 *)((u8 *)p+0x1C8)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x1D0))); }
+ for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages.s+0x154,i,__cvt_fp2unsigned(*(f64 *)((u8 *)p+0x1C8)),i+1,__cvt_fp2unsigned(*(f64 *)((u8 *)p+0x1D0))); }
  OSClearContext(context);
  OSSetCurrentContext(old.v); OSRestoreInterrupts(enabled);
  }
@@ -15012,7 +15012,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK memcpy(void *, void *, s32);
     u32 strlen(const char *);
-    s32 fn_8021864C(void *, void *, s32);
+    s32 memcmp(void *, void *, s32);
     s32 UnpackItem(void *, u8 *);
     extern u32 lbl_80570814, ItemIDOffsetTblOffset_80570818, ItemNumTotal_80570810, ItemRestSize_8057080C;
     extern u8 lbl_80435628[];
@@ -15039,8 +15039,8 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
     lbl_80570814 = 0x25;
     end = arg0 + arg1 - 4;
-    if (fn_8021864C(arg0, "SCv0", 4) != 0) goto fail;
-    if (fn_8021864C(end, "SCed", 4) != 0) goto fail;
+    if (memcmp(arg0, "SCv0", 4) != 0) goto fail;
+    if (memcmp(end, "SCed", 4) != 0) goto fail;
     if (arg1 < 0x4000) {
         pad = 0x4000 - arg1;
         memset(end, 0, pad);
@@ -15084,7 +15084,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         for (j = 0; j < count; j++) {
             v = *p;
             q = arg0 + v;
-            if ((len == (u32)((*q & 0x1F) + 1)) && (fn_8021864C(name, q + 1, len) == 0)) {
+            if ((len == (u32)((*q & 0x1F) + 1)) && (memcmp(name, q + 1, len) == 0)) {
                 *(u16 *)((u8 *)tbl + (-M2C_FIELD(entry, s32 *, 4) * 2)) = (u16)((u8 *)&ids[j] - (u8 *)arg0);
                 break;
             }
@@ -15348,7 +15348,7 @@ M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
 s32 UnpackItem(void*,u8*);
 M2C_UNK memcpy(void*,void*,s32);
-s32 fn_8021864C(void*,void*,s32);
+s32 memcmp(void*,void*,s32);
 void DeleteItemByID(u32);
 s32 CreateItemByID(u32,s32,void*,s32);
 extern u8 ConfBuf_804EF2E0[];
@@ -15370,7 +15370,7 @@ result=UnpackItem(base+M2C_FIELD(base,u16*,offset),buf);
 else result=0;
 if(result) {
 if(buf[9] && M2C_FIELD(buf,u32*,0x10)==(u32)arg1) {
-if(fn_8021864C(M2C_FIELD(buf,void**,0x18),(void*)arg0,arg1)) {
+if(memcmp(M2C_FIELD(buf,void**,0x18),(void*)arg0,arg1)) {
 memcpy(M2C_FIELD(buf,void**,0x18),(void*)arg0,arg1);
 lbl_8057081D=1;
 }
@@ -15507,7 +15507,7 @@ M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
 s32 UnpackItem(void*,u8*);
 M2C_UNK memcpy(void*,void*,s32);
-s32 fn_8021864C(void*,void*,s32);
+s32 memcmp(void*,void*,s32);
 void DeleteItemByID(u32);
 s32 CreateItemByID(u32,s32,void*,s32);
 extern u8 ConfBuf_804EF2E0[];
@@ -15534,7 +15534,7 @@ missing: result=0;
 have:
 if(result) {
 if(buf[8]==0x60) {
-if(fn_8021864C(M2C_FIELD(buf,void**,0x18),&value,M2C_FIELD(buf,s32*,0x10))) {
+if(memcmp(M2C_FIELD(buf,void**,0x18),&value,M2C_FIELD(buf,s32*,0x10))) {
 memcpy(M2C_FIELD(buf,void**,0x18),&value,M2C_FIELD(buf,s32*,0x10));
 lbl_8057081D=1;
 }

@@ -1391,7 +1391,7 @@ s32 fn_80011DA4(void);
 s32 fn_80011DB8(void);
 s32 fn_80091F34(void);
 s32 fn_80092B6C(s32,s32);
-s32 fn_802158B4(f32);
+s32 __cvt_fp2unsigned(f32);
 void fn_803B0328(s32,s32);
 extern char lbl_803EA998[];
 extern u8 lbl_8043B210[];
@@ -1438,7 +1438,7 @@ extern const f32 lbl_80571A3C, lbl_80571A40, lbl_80571A44;
             var_r29 = 1;
             M2C_FIELD(arg0, f32 *, 0x94) = M2C_FIELD(arg0, f32 *, 0x38);
         }
-        alpha = fn_802158B4((lbl_80571A40 * M2C_FIELD(arg0, f32 *, 0x94)) / M2C_FIELD(arg0, f32 *, 0x38));
+        alpha = __cvt_fp2unsigned((lbl_80571A40 * M2C_FIELD(arg0, f32 *, 0x94)) / M2C_FIELD(arg0, f32 *, 0x38));
         color = 0xFFFFFF | (alpha << 24);
         fn_803B0328(temp_r30, color);
         if (var_r29 != 0) {
@@ -1470,7 +1470,7 @@ extern const f32 lbl_80571A3C, lbl_80571A40, lbl_80571A44;
                     temp_r30 = 1;
                     M2C_FIELD(arg0, f32 *, 0x94) = M2C_FIELD(arg0, f32 *, 0x3C);
                 }
-                alpha = 0xFF - fn_802158B4((lbl_80571A40 * M2C_FIELD(arg0, f32 *, 0x94)) / M2C_FIELD(arg0, f32 *, 0x3C));
+                alpha = 0xFF - __cvt_fp2unsigned((lbl_80571A40 * M2C_FIELD(arg0, f32 *, 0x94)) / M2C_FIELD(arg0, f32 *, 0x3C));
                 color = 0xFFFFFF | (alpha << 24);
                 fn_803B0328(var_r29, color);
                 if (temp_r30 != 0) {

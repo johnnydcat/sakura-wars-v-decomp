@@ -1406,7 +1406,7 @@ s32 fn_8029B8A0(void *arg0, const char *arg1) {
  void fn_802A2C20(void *, void *);
  void fn_802A25D0(void *, void *);
  void fn_802A2B70(void *, const char *);
- void *fn_8021C474(void *, const void *, u32);
+ void *strncpy(void *, const void *, u32);
  u32 strlen(const char *);
  char path[256];
  u8 buffer[0x64];
@@ -1429,7 +1429,7 @@ s32 fn_8029B8A0(void *arg0, const char *arg1) {
  for(i=strlen(arg1)-1;i>=0;i--) {
  if(arg1[i]=='/' || arg1[i]=='\\') {
  if(i>=256) return 0;
- fn_8021C474(path,arg1,i);
+ strncpy(path,arg1,i);
  path[i]=0;
  fn_802A2B70(arg0,path);
  break;

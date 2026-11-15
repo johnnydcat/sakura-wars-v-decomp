@@ -259,7 +259,7 @@ M2C_UNK fn_80215728(void *, void *, s32, s32);
 M2C_UNK fn_803310D0(void *, s32);
 void fn_803250B0(void);
 M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
-void fn_8021C474(void *, void *, s32);
+void strncpy(void *, void *, s32);
 void fn_80327390(s32 *);
 M2C_UNK fn_80325E70(u8 *, s32, s32);
 M2C_UNK fn_803150E0(u8 *, s32, s32);
@@ -1301,7 +1301,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     M2C_FIELD(arg0, u8 *, 0x54) = 0;
     M2C_FIELD(arg0, u8 **, 0x58) = 0;
 
-    fn_8021C474((u8 *) arg0 + 4, arg1, 0x14);
+    strncpy((u8 *) arg0 + 4, arg1, 0x14);
 
     M2C_FIELD(arg0, s16 *, 0x24) = M2C_FIELD(arg1, s16 *, 0x14);
     M2C_FIELD(arg0, s16 *, 0x26) = M2C_FIELD(arg1, s16 *, 0x16);
@@ -2298,7 +2298,7 @@ extern "C" void fn_8032A1C0(Pair32 *out, BitObj *obj, u32 index) {
 extern "C" const f32 lbl_803D8478[];
 extern "C" const f32 lbl_803D8490[];
 extern "C" u8 lbl_80423F68[];
-extern "C" void fn_8021C474(void *, void *, s32);
+extern "C" void strncpy(void *, void *, s32);
 #pragma cplusplus on
 extern "C" void * fn_8032A2D0(void *arg0, void *arg1);
 

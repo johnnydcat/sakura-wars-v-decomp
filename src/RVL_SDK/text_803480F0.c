@@ -1438,7 +1438,7 @@ s32 NANDCloseAsync(void *arg0, s32 arg1, void *arg2);
 void nandCloseCallback(s32 arg0, void *arg1);
 
 void fn_803480F0(char *dst, const char *path) {
-    void fn_8021C474(char *, const char *, s32);
+    void strncpy(char *, const char *, s32);
     u32 strlen(const char *);
     s32 i;
 
@@ -1450,7 +1450,7 @@ void fn_803480F0(char *dst, const char *path) {
     for (i = (s32) strlen(path) - 1; i >= 0; i--) {
         if ((s32) *(const u8 *) (path + i) == '/') {
             if (i != 0) {
-                fn_8021C474(dst, path, i);
+                strncpy(dst, path, i);
                 dst[i] = '\0';
                 return;
             }
@@ -1462,7 +1462,7 @@ void fn_803480F0(char *dst, const char *path) {
 }
 
 void fn_803481D0(char *dir, char *rest, const char *path) {
-    void fn_8021C474(char *, const char *, s32);
+    void strncpy(char *, const char *, s32);
     u32 strlen(const char *);
     char *strcpy(char *, const char *);
     u32 i;
@@ -1470,7 +1470,7 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
 
     for (i = 0; i <= strlen(path); i++) {
         if (path[i] == '/') {
-            fn_8021C474(dir, path, i);
+            strncpy(dir, path, i);
             q = (const char *)(i + (u32)path);
             dir[i] = 0;
             if (q[1] == 0) {
@@ -1481,7 +1481,7 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
             return;
         }
         if (path[i] == 0) {
-            fn_8021C474(dir, path, i);
+            strncpy(dir, path, i);
             dir[i] = 0;
             *rest = 0;
             return;

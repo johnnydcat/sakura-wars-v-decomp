@@ -2195,7 +2195,7 @@ f32 fn_80381588(u32);
 M2C_UNK GXGetViewportv(f32*);
 M2C_UNK GXSetViewport(f32,f32,f32,f32,f32,f32);
 M2C_UNK GXSetScissor(s32,s32,s32,s32);
-M2C_UNK fn_802158B4();
+M2C_UNK __cvt_fp2unsigned();
 f32 saved[6];
 u32 width,height;
 u8 *state=lbl_8050D7E0;
@@ -2210,7 +2210,7 @@ GXGetViewportv(saved);
 lbl_8050D920[0]=saved[0];lbl_8050D920[1]=saved[1];lbl_8050D920[2]=saved[2];
 lbl_8050D920[3]=saved[3];lbl_8050D920[4]=saved[4];lbl_8050D920[5]=saved[5];
 GXSetViewport(lbl_8057578C,M2C_FIELD(state,f32*,0xC8),width,height,saved[4],saved[5]);
-GXSetScissor(0,fn_802158B4(M2C_FIELD(state,f32*,0xC8)),width,height);
+GXSetScissor(0,__cvt_fp2unsigned(M2C_FIELD(state,f32*,0xC8)),width,height);
 return 1;
 }
 #pragma pop
@@ -2224,7 +2224,7 @@ void fn_80373240(void){
 extern void *lbl_80570A44;
 extern s32 lbl_80570A40;
 extern f32 lbl_80570A38,lbl_80570A3C,lbl_8050D920[6];
-M2C_UNK fn_802158B4();
+M2C_UNK __cvt_fp2unsigned();
 M2C_UNK GXSetTexCopySrc(s32,u16,u16,u16);
 M2C_UNK GXSetTexCopyDst(u16,u16,s32,s32);
 M2C_UNK GXCopyTex(s32,s32);
@@ -2242,7 +2242,7 @@ GXCopyTex(M2C_FIELD(p,s32*,0x94),0);fn_803133F0();
 }}
 fn_8037307C(lbl_80570A40);fn_8037300C(lbl_80570A38);fn_80373044(lbl_80570A3C);
 GXSetViewport(lbl_8050D920[0],lbl_8050D920[1],lbl_8050D920[2],lbl_8050D920[3],lbl_8050D920[4],lbl_8050D920[5]);
-GXSetScissor(fn_802158B4(lbl_8050D920[0]),fn_802158B4(lbl_8050D920[1]),fn_802158B4(lbl_8050D920[2]),fn_802158B4(lbl_8050D920[3]));
+GXSetScissor(__cvt_fp2unsigned(lbl_8050D920[0]),__cvt_fp2unsigned(lbl_8050D920[1]),__cvt_fp2unsigned(lbl_8050D920[2]),__cvt_fp2unsigned(lbl_8050D920[3]));
 fn_8039FE44(M2C_FIELD(state,s32*,0x74));
 }
 #pragma pop

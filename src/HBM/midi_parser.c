@@ -8,14 +8,14 @@ extern f32 lbl_80426128[128];
 #pragma sdata2_threshold 0
 #pragma pool_data on
 static inline s32 EnvelopeTime39E80(s32 value,s32 scale,u8 key,const u8 *constants) {
-f64 fn_8022458C(f64,f64);
+f64 pow(f64,f64);
 f32 scaled,base,result;
 if(value==(s32)0x80000000) return 0;
 if(scale==(s32)0x80000000) {
-result=(f32)fn_8022458C(2.0,(f32)value/78643200.0f);
+result=(f32)pow(2.0,(f32)value/78643200.0f);
 return (s32)(1000.0f*result);
 }
-result=(f32)fn_8022458C(2.0,((f32)value+(f32)scale*lbl_80426128[key])/78642000.0f);
+result=(f32)pow(2.0,((f32)value+(f32)scale*lbl_80426128[key])/78642000.0f);
 return (s32)(1000.0f*result);
 }
 #pragma pop
@@ -727,7 +727,7 @@ static inline void ModPush(ModNode *node) {
 void fn_8033AC50(void *arg0,void *arg1) {
 MidiTrack *track=arg1;
 void fn_80339980(void *,u8 *);
-u32 fn_802158B4(f32);
+u32 __cvt_fp2unsigned(f32);
 u8 message[3]; 
 u8 b=*track->cursor;
 if(b>=0x80) {track->status=b;track->cursor++;}
@@ -750,7 +750,7 @@ seq=track->sequence;
 middle=high;middle+=*track->cursor;middle<<=8;track->cursor++;
 value=middle+*track->cursor;track->cursor++;
 track->tempo=1000000.0f/(f32)value;
-track->tick=fn_802158B4(65536.0f*(96.0f/((32000.0f/track->tempo)/(f32)seq->division)));
+track->tick=__cvt_fp2unsigned(65536.0f*(96.0f/((32000.0f/track->tempo)/(f32)seq->division)));
 break;
 }
 default: {s32 length;u8 b=*track->cursor;length=b&0x7f;while(b&0x80) {++track->cursor;b=*track->cursor;length=(length<<7)+(b&0x7f);}track->cursor+=1;track->cursor+=length;break;}
@@ -768,7 +768,7 @@ if(track->cursor>=track->end) {MidiSequence *seq=track->sequence;seq->tracks--;t
 }
 
 void fn_8033AF20(ModNode *arg0, u8 *arg1, u32 arg2) {
-u32 fn_802158B4(f32);
+u32 __cvt_fp2unsigned(f32);
 u8 *track=(u8*)arg0+0x241C;
 u8 *cursor=arg1;
 s32 size;
@@ -785,7 +785,7 @@ M2C_FIELD(track,void **,0)=arg0;
 M2C_FIELD(track,u8 **,4)=cursor;
 M2C_FIELD(track,u8 **,8)=cursor+size;
 M2C_FIELD(track,u8 **,12)=cursor;
-M2C_FIELD(track,s32 *,0x18)=fn_802158B4(65536.0f*(96.0f/(16000.0f/(f32)M2C_FIELD(arg0,s16 *,10))));
+M2C_FIELD(track,s32 *,0x18)=__cvt_fp2unsigned(65536.0f*(96.0f/(16000.0f/(f32)M2C_FIELD(arg0,s16 *,10))));
 cursor+=size;
 M2C_FIELD(track,s32 *,0x24)=0;
 } else {cursor+=size;goto next_chunk;}

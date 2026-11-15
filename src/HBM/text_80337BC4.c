@@ -8,14 +8,14 @@ extern f32 lbl_80426128[128];
 #pragma sdata2_threshold 0
 #pragma pool_data on
 static inline s32 EnvelopeTime39E80(s32 value,s32 scale,u8 key,const u8 *constants) {
-f64 fn_8022458C(f64,f64);
+f64 pow(f64,f64);
 f32 scaled,base,result;
 if(value==(s32)0x80000000) return 0;
 if(scale==(s32)0x80000000) {
-result=(f32)fn_8022458C(2.0,(f32)value/78643200.0f);
+result=(f32)pow(2.0,(f32)value/78643200.0f);
 return (s32)(1000.0f*result);
 }
-result=(f32)fn_8022458C(2.0,((f32)value+(f32)scale*lbl_80426128[key])/78642000.0f);
+result=(f32)pow(2.0,((f32)value+(f32)scale*lbl_80426128[key])/78642000.0f);
 return (s32)(1000.0f*result);
 }
 #pragma pop
@@ -1451,12 +1451,12 @@ void fn_8033A4B0(void *arg0) {
 }
 
 void fn_8033A520(void *arg0) {
-    u32 fn_802158B4(f32);
+    u32 __cvt_fp2unsigned(f32);
     f32 fn_8033A3A0(void *);
     u32 temp_r3;
     u8 *temp_r5;
 
-    temp_r3 = fn_802158B4(65536.0f * (M2C_FIELD(arg0, f32 *, 0x24) * fn_8033A3A0(arg0)));
+    temp_r3 = __cvt_fp2unsigned(65536.0f * (M2C_FIELD(arg0, f32 *, 0x24) * fn_8033A3A0(arg0)));
     M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u16 *, 0x30) = 1;
     temp_r5 = M2C_FIELD(arg0, u8 **, 4);
     M2C_FIELD(temp_r5, u16 *, 0xCE) = temp_r3 >> 16;
@@ -1473,11 +1473,11 @@ void fn_8033A520(void *arg0) {
 }
 
 void fn_8033A5C0(void *arg0) {
-    u32 fn_802158B4(f32);
+    u32 __cvt_fp2unsigned(f32);
     f32 fn_8033A3A0(void *);
     u8 *temp_r3;
 
-    M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u32 *, 0xCE) = fn_802158B4(65536.0f * (M2C_FIELD(arg0, f32 *, 0x24) * fn_8033A3A0(arg0)));
+    M2C_FIELD(M2C_FIELD(arg0, u8 **, 4), u32 *, 0xCE) = __cvt_fp2unsigned(65536.0f * (M2C_FIELD(arg0, f32 *, 0x24) * fn_8033A3A0(arg0)));
     temp_r3 = M2C_FIELD(arg0, u8 **, 4);
     M2C_FIELD(temp_r3, s32 *, 0x1C) |= 0x20000;
 }

@@ -103,13 +103,13 @@ OSRestoreInterrupts(inner);
 
 }
 static inline void SetVoiceRatio(void *arg0, f32 ratio) {
-s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); u32 fn_802158B4(f32); extern const f32 lbl_80574FE8;
+s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); u32 __cvt_fp2unsigned(f32); extern const f32 lbl_80574FE8;
 s32 inner; void *obj; u32 value;
 inner=OSDisableInterrupts();
 obj=M2C_FIELD(arg0,void**,0);
 if(obj==NULL) OSRestoreInterrupts(inner);
 else {
-value=fn_802158B4(lbl_80574FE8*ratio);
+value=__cvt_fp2unsigned(lbl_80574FE8*ratio);
 M2C_FIELD(obj,u16*,0xCE)=value>>16;
 M2C_FIELD(M2C_FIELD(arg0,void**,0),u16*,0xD0)=value;
 if(!(M2C_FIELD(arg0,u32*,4)&0x10000)) M2C_FIELD(arg0,u32*,4)|=0x20000;

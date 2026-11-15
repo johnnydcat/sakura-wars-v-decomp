@@ -1138,7 +1138,7 @@ typedef struct Unk8026F320Slot {
     s32 unk14;
     s32 unk18;
 } Unk8026F320Slot;
-extern u8 lbl_8040B970[72];
+extern u8 _current_locale[72];
 static inline s32 ctypeLower2(s32 c, u8 *table) {
     s32 out;
 
@@ -1598,7 +1598,7 @@ void *__memrchr(const void *ptr, s32 ch, u32 count);
 #pragma use_lmw_stmw reset
 #pragma push
 #pragma auto_inline off
-M2C_UNK fn_8021864C(void *arg0, void *arg1, s32 arg2);
+M2C_UNK memcmp(void *arg0, void *arg1, s32 arg2);
 #pragma pop
 void fn_80218698(void *dst, const void *src, u32 n);
 void fn_80218754(void *dst, const void *src, u32 n);
@@ -1620,7 +1620,7 @@ s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2);
 #pragma push
 #pragma auto_inline off
 M2C_UNK strcpy(void *dst, void *src);
-s32 fn_8021C474(s32 dst, s32 src, s32 n);
+s32 strncpy(s32 dst, s32 src, s32 n);
 s32 fn_8021C4B8(void *dst, void *src);
 s32 fn_8021C4E4(s32 dst, s32 src, s32 n);
 s32 fn_8021C64C(void *str1, s8 *str2, s32 n);
@@ -1643,7 +1643,7 @@ s32 fwide(void *file, s32 mode);
 s32 fn_80220874(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 s32 fn_80220944(void);
 void __msl_runtime_constraint_violation_s(void);
-f64 fn_80220964(f64 x, s32 arg0);
+f64 scalbn(f64 x, s32 arg0);
 #pragma push
 #pragma fp_contract off
 f64 fn_80223970(f64 x, f64 y, s32 iy);
@@ -1657,7 +1657,7 @@ void fn_80224580(void);
 f64 fn_80224584(f32);
 extern const u8 lbl_803D1778[];
 void fn_80224588(void);
-void fn_8022458C(void);
+void pow(void);
 void fn_802247D8(void);
 f64 fn_802247DC(f64);
 s32 fn_802247E0(s8 *arg0, s8 *arg1);
@@ -8992,10 +8992,10 @@ s32 fn_802464B0(void *arg0);
 s32 fn_802464B0(void *arg0);
 #pragma cplusplus reset
 s32 fn_802464B0(void *arg0) {
-    M2C_UNK fn_8021864C(void *, void *, s32);
+    M2C_UNK memcmp(void *, void *, s32);
     extern u8 lbl_803CE298[];
 
-    return fn_8021864C(arg0, lbl_803CE298, 4) == 0;
+    return memcmp(arg0, lbl_803CE298, 4) == 0;
 }
 
 #pragma cplusplus off
@@ -9067,10 +9067,10 @@ s32 fn_802466FC(void *arg0);
 s32 fn_802466FC(void *arg0);
 #pragma cplusplus reset
 s32 fn_802466FC(void *arg0) {
-    M2C_UNK fn_8021864C(void *, void *, s32);
+    M2C_UNK memcmp(void *, void *, s32);
     extern u8 lbl_803CE2A0[16];
 
-    if ((fn_8021864C(arg0, lbl_803CE2A0, 4) == 0) || (fn_8021864C(arg0, lbl_803CE2A0 + 5, 4) == 0)) {
+    if ((memcmp(arg0, lbl_803CE2A0, 4) == 0) || (memcmp(arg0, lbl_803CE2A0 + 5, 4) == 0)) {
         return 1;
     }
     return 0;
@@ -9314,11 +9314,11 @@ void fn_80247528(s32 arg0);
 void fn_80247528(s32 arg0);
 #pragma cplusplus reset
 void fn_80247528(s32 arg0) {
-    M2C_UNK fn_8021C474(s32, s32, s32);
+    M2C_UNK strncpy(s32, s32, s32);
     extern s32 lbl_80461240[];
     u8 *base = (u8 *)lbl_80461240;
 
-    fn_8021C474((s32)(base + 8), arg0, 0xFF);
+    strncpy((s32)(base + 8), arg0, 0xFF);
     if (M2C_FIELD(base, s32 *, 0) != 0) {
         M2C_FIELD(base, void (**)(s32, u8 *), 0)(M2C_FIELD(base, s32 *, 4), base + 8);
     }
@@ -11046,9 +11046,9 @@ void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 void fn_80249920(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_8021C474(s32, s32, s32);
+    M2C_UNK strncpy(s32, s32, s32);
 
-    fn_8021C474(arg0, arg2, arg3);
+    strncpy(arg0, arg2, arg3);
 }
 
 #pragma cplusplus off

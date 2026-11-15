@@ -53,7 +53,7 @@ L_802158AC:
 }
 
 extern u8 lbl_803C9760[24];
-asm void fn_802158B4(void) {
+asm void __cvt_fp2unsigned(void) {
     nofralloc
     stwu r1, -0x10(r1)
     lis r4, lbl_803C9760@ha

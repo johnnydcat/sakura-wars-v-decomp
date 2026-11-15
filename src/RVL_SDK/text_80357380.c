@@ -2681,7 +2681,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK memcpy(void *, void *, s32);
     u32 strlen(const char *);
-    s32 fn_8021864C(void *, void *, s32);
+    s32 memcmp(void *, void *, s32);
     s32 UnpackItem(void *, u8 *);
     extern u32 lbl_80570814, ItemIDOffsetTblOffset_80570818, ItemNumTotal_80570810, ItemRestSize_8057080C;
     extern u8 lbl_80435628[];
@@ -2709,8 +2709,8 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
     lbl_80570814 = 0x25;
     end = arg0 + arg1 - 4;
-    if (fn_8021864C(arg0, "SCv0", 4) != 0) goto fail;
-    if (fn_8021864C(end, "SCed", 4) != 0) goto fail;
+    if (memcmp(arg0, "SCv0", 4) != 0) goto fail;
+    if (memcmp(end, "SCed", 4) != 0) goto fail;
     if (arg1 < 0x4000) {
         pad = 0x4000 - arg1;
         memset(end, 0, pad);
@@ -2755,7 +2755,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         for (j = 0; j < count; j++) {
             v = *p;
             q = arg0 + v;
-            if ((len == (u32)((*q & 0x1F) + 1)) && (fn_8021864C(name, q + 1, len) == 0)) {
+            if ((len == (u32)((*q & 0x1F) + 1)) && (memcmp(name, q + 1, len) == 0)) {
                 *(u16 *)((u8 *)tbl + (-M2C_FIELD(entry, s32 *, 4) * 2)) = (u16)((u8 *)&ids[j] - (u8 *)arg0);
                 break;
             }

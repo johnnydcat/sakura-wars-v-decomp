@@ -92,7 +92,7 @@ typedef struct Vtbl802A15F0 {
 } Vtbl802A15F0;
 
 M2C_UNK fn_802A3350();
-M2C_UNK fn_8021C474();
+M2C_UNK strncpy();
 M2C_UNK fn_8021C4E4();
 s32 strlen();
 s32 fn_802A3700();
@@ -137,7 +137,7 @@ static inline s32 VFileSys_openPathChecked(VFileSys *fs, s32 arg2, s32 arg3, cha
     if ((u32) (len1 + len2) >= 0x100) {
         return 0;
     }
-    fn_8021C474(buf, fs->root, len2 + 1);
+    strncpy(buf, fs->root, len2 + 1);
     fn_8021C4E4(buf, path, len1 + 1);
     return fs->openPath(arg2, arg3, buf, b, c);
 }
@@ -153,7 +153,7 @@ static inline char *VFileSys_fullPath2(VFileSys *fs, char *buf, char *path) {
     if ((u32) (len1 + len2) >= 0x100) {
         return 0;
     }
-    fn_8021C474(buf, fs->root, len2 + 1);
+    strncpy(buf, fs->root, len2 + 1);
     fn_8021C4E4(buf, path, len1 + 1);
     return buf;
 }
@@ -170,7 +170,7 @@ static inline s32 VFileSys_resolvePath(VFileSys *fs, char *buf, char *path, char
     if ((u32) (len1 + len2) >= 0x100) {
         return 0;
     }
-    fn_8021C474(buf, fs->root, len2 + 1);
+    strncpy(buf, fs->root, len2 + 1);
     fn_8021C4E4(buf, path, len1 + 1);
     *out = buf;
     return 1;
@@ -549,7 +549,7 @@ extern "C" s32 fn_802A2700(s32 self,s32 arg1,s32 arg2,s32 arg3) {
  if(*path=='/') { full=path; } else {
  len1=strlen(path); len2=strlen(((VFileSys*)self)->root);
  if((u32)(len1+len2)>=256) return 0;
- fn_8021C474(buf1,((VFileSys*)self)->root,len2+1);
+ strncpy(buf1,((VFileSys*)self)->root,len2+1);
  fn_8021C4E4(buf1,path,len1+1);
  full=buf1;
  }
@@ -563,7 +563,7 @@ extern "C" s32 fn_802A2700(s32 self,s32 arg1,s32 arg2,s32 arg3) {
  if(*path=='/') { full=path; } else {
  len1=strlen(path); len2=strlen(((VFileSys*)self)->root);
  if((u32)(len1+len2)>=256) return 0;
- fn_8021C474(buf2,((VFileSys*)self)->root,len2+1);
+ strncpy(buf2,((VFileSys*)self)->root,len2+1);
  fn_8021C4E4(buf2,path,len1+1); full=buf2;
  }
  return ((VFileSys*)self)->openPath(arg2,arg3,full,b,c);
@@ -597,7 +597,7 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
             if ((u32) (len1 + len2) >= 0x100) {
                 return 0;
             }
-            fn_8021C474(buf, arg0->root, len2 + 1);
+            strncpy(buf, arg0->root, len2 + 1);
             fn_8021C4E4(buf, name, len1 + 1);
             path = buf;
         }
@@ -633,7 +633,7 @@ extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
             if ((u32) (len1 + len2) >= 0x100) {
                 return 0;
             }
-            fn_8021C474(buf, arg0->root, len2 + 1);
+            strncpy(buf, arg0->root, len2 + 1);
             fn_8021C4E4(buf, name, len1 + 1);
             path = buf;
         }
@@ -655,7 +655,7 @@ void fn_802A2B70(s32 arg0, s32 arg1) {
         var_r4 = temp_r3 + 1;
     }
     M2C_FIELD((arg0 + var_r4), s8 *, 8) = 0;
-    fn_8021C474(arg0 + 8, arg1, temp_r3);
+    strncpy(arg0 + 8, arg1, temp_r3);
 }
 
 void fn_802A2BF0(void *arg0) {
