@@ -6918,15 +6918,13 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
+static inline s64 AddHi80270B2C(s64 c, s32 a) { return a + c; }
 #pragma scheduling 7450
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
-    s64 hi;
 
     arg1 = arg2;
-    hi = carry;
-    hi = arg0 + hi;
-    return (hi << 32) | arg1;
+    return (((s64) carry + arg0) << 32) | arg1;
 }
 #pragma scheduling reset
 
