@@ -144,6 +144,7 @@ QuadVertex8001D424 lbl_803E50D8[4] = {
     { 0.5f, 0.5f, 0.0f, 1.0f, 0.0f, 0xFFFFFFFF },
     { 0.5f, -0.5f, 0.0f, 1.0f, 1.0f, 0xFFFFFFFF },
 };
+QuadVertex8001D424 lbl_803E50D8_v1 = { -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0xFFFFFFFF };
 extern const f32 lbl_80570FA8;
 typedef struct BufferState26DE4 { u8 pad[0x6C]; s32 count; } BufferState26DE4;
 extern const s32 lbl_803B7130[6];
@@ -40062,6 +40063,8 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
     f32 b, c, a;
+    u32 *d;
+    u32 *s;
     a = M2C_FIELD(arg2, f32 *, 0x60);
     c = M2C_FIELD(arg2, f32 *, 0x68);
     x = -a;
@@ -40070,20 +40073,22 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg2, s32 *, 0x78) = arg1;
     y = -b;
     w = M2C_FIELD(arg2, f32 *, 0x6C);
+    s = (u32 *)&sp8;
+    d = (u32 *)&sp18;
     sp8.x = x;
     sp8.y = y;
-    t0 = M2C_FIELD(&sp8, u32 *, 0);
+    t0 = s[0];
     sp8.z = z;
-    t1 = M2C_FIELD(&sp8, u32 *, 4);
+    t1 = s[1];
     sp8.w = w;
-    t2 = M2C_FIELD(&sp8, u32 *, 8);
-    t3 = M2C_FIELD(&sp8, u32 *, 0xC);
-    M2C_FIELD(&sp18, u32 *, 0) = t0;
-    M2C_FIELD(&sp18, u32 *, 4) = t1;
+    t2 = s[2];
+    t3 = s[3];
+    d[0] = t0;
+    d[1] = t1;
     rx = sp18.x;
-    M2C_FIELD(&sp18, u32 *, 8) = t2;
+    d[2] = t2;
     ry = sp18.y;
-    M2C_FIELD(&sp18, u32 *, 0xC) = t3;
+    d[3] = t3;
     rz = sp18.z;
     rw = sp18.w;
     M2C_FIELD(arg2, f32 *, 0x60) = rx;
