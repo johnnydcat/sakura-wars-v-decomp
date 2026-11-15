@@ -1988,8 +1988,6 @@ void fn_802D0650(s32 arg0) {
 #pragma pop
 
 #pragma scheduling reset
-#pragma push
-#pragma opt_propagation off
 void fn_802D0740(s32 arg0) {
 void fn_802D33E0(s32,...);
 void fn_802E1240(void (*)(void));
