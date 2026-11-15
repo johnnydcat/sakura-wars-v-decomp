@@ -84,23 +84,6 @@ void *fn_802056EC(u8 *arg0, s32 arg1) {
 
 #pragma opt_common_subs off
 #pragma opt_propagation off
-static inline s32 InitTail_802057B0(void *arg0, s32 z) {
-    extern const f32 lbl_8057490C;
-    M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
-    M2C_FIELD(arg0, s32 *, 0xC8) = -1;
-    M2C_FIELD(arg0, s32 *, 0xC0) = z;
-    M2C_FIELD(arg0, s32 *, 0xD4) = z;
-    M2C_FIELD(arg0, s32 *, 0xD8) = z;
-    M2C_FIELD(arg0, s32 *, 0xDC) = z;
-    M2C_FIELD(arg0, s32 *, 0xE0) = z;
-    M2C_FIELD(arg0, s32 *, 0xE4) = z;
-    M2C_FIELD(arg0, s32 *, 0xE8) = z;
-    M2C_FIELD(arg0, s32 *, 0xEC) = z;
-    M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
-    M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
-    M2C_FIELD(arg0, s32 *, 0x104) = z;
-    return z;
-}
 s32 fn_802057B0(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
     void *fn_803ACD98(void *, char *, s32, s32);
@@ -155,22 +138,7 @@ s32 fn_802057B0(void *arg0) {
     } else {
         M2C_FIELD(arg0, void **, 0xBC) = NULL;
     }
-    {
-        s32 z;
-        M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
-        M2C_FIELD(arg0, s32 *, 0xC8) = -1;
-        z = (M2C_FIELD(arg0, s32 *, 0xC0) = 0);
-        M2C_FIELD(arg0, s32 *, 0xD4) = z;
-        M2C_FIELD(arg0, s32 *, 0xD8) = z;
-        M2C_FIELD(arg0, s32 *, 0xDC) = z;
-        M2C_FIELD(arg0, s32 *, 0xE0) = z;
-        M2C_FIELD(arg0, s32 *, 0xE4) = z;
-        M2C_FIELD(arg0, s32 *, 0xE8) = z;
-        M2C_FIELD(arg0, s32 *, 0xEC) = z;
-        M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
-        M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
-        return M2C_FIELD(arg0, s32 *, 0x104) = z;
-    }
+    return InitTail_802057B0(arg0, 0);
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
