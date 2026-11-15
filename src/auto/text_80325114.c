@@ -661,8 +661,6 @@ static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
-#pragma push
-#pragma scheduling reset
 void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 fn_803427D0(s32,s32);
 int fn_803311B0();
