@@ -31,7 +31,7 @@ static Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
 extern const Vec3f lbl_803C9750;
 
 #pragma use_lmw_stmw on
-#pragma scheduling 7450
+#pragma use_lmw_stmw on
 void fn_8008ED1C(void) {
 lbl_803EA4A0.entries[0].v = lbl_803EA5A8;
 lbl_803EA4A0.entries[1].v = lbl_803EA5B4;
