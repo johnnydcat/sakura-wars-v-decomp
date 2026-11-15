@@ -660,12 +660,10 @@ static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 7400
 void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 fn_803427D0(s32,s32);
-int fn_803311B0();
 extern u8 lbl_80423E68[];
-void *end;
 s32 offset;
 u8 *entries;
 s32 i;
@@ -688,8 +686,7 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-end=(u8*)arg0+0x10;
-fn_803311B0((u8*)arg0+0xC,&end,insert);
+PushBack80326((s32)((u8*)arg0+0xC),insert);
 }
 }
 }
