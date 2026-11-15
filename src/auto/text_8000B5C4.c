@@ -770,6 +770,11 @@ u8 fn_802158B4(f32);
 extern const f32 lbl_805710FC;
 return fn_802158B4(lbl_805710FC*r) | (fn_802158B4(lbl_805710FC*g)<<8) | ((fn_802158B4(lbl_805710FC*a)<<24) | (fn_802158B4(lbl_805710FC*b)<<16));
 }
+static inline u32 PackColor80038DA4(f32 r,f32 g,f32 a,f32 b) {
+s32 fn_8038155C();
+extern const f32 lbl_805711C4;
+return (u8)fn_8038155C(lbl_805711C4*r) | ((u8)fn_8038155C(lbl_805711C4*g)<<8) | ((fn_8038155C(lbl_805711C4*a)<<24) | ((u8)fn_8038155C(lbl_805711C4*b)<<16));
+}
 static inline f32 ReadParticleFloat398CC(void *obj, s32 offset) {
     f32 value = M2C_FIELD(M2C_FIELD(obj,void **,0x2C),f32 *,offset);
     u32 bits = __lwbrx(&value,0);
@@ -23102,9 +23107,9 @@ f32 *fn_80038DA4(f32 *arg0) {
     c = ReadSwapF32(&M2C_FIELD(e, f32 *, 0x8));
     d = ReadSwapF32(&M2C_FIELD(e, f32 *, 0x4));
     color = (u8) fn_8038155C(lbl_805711C4 * a) << 16;
-    color = (fn_8038155C(lbl_805711C4 * b) << 24) | color;
-    color = ((u8) fn_8038155C(lbl_805711C4 * c) << 8) | color;
-    M2C_FIELD(arg0, u32 *, 0xC4) = (u8) fn_8038155C(lbl_805711C4 * d) | color;
+    color = color | (fn_8038155C(lbl_805711C4 * b) << 24);
+    color = color | ((u8) fn_8038155C(lbl_805711C4 * c) << 8);
+    M2C_FIELD(arg0, u32 *, 0xC4) = color | (u8) fn_8038155C(lbl_805711C4 * d);
     cfg = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(cfg, u32 *, 0xDC);
     if ((s32) ABDA_SWAP32(raw) == 1) {
