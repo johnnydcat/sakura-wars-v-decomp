@@ -5,10 +5,6 @@
 typedef struct { u32 unk0[4]; u32 tag; u32 unk14[2]; } TagEntry;
 typedef struct { TagEntry first[10]; TagEntry second[6]; TagEntry third[4]; TagEntry fourth[2]; } TagGroups;
 
-TagEntry lbl_80402F08_t[10] = {{{1}}};
-static TagEntry lbl_80403020[6] = {{{1}}};
-static TagEntry lbl_804030C8[4] = {{{1}}};
-static TagEntry lbl_80403138[2] = {{{1}}};
 extern TagGroups lbl_80402F08;
 
 static inline s32 SwapTag(s32 tag) {
