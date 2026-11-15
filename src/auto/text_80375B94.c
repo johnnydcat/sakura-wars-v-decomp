@@ -6669,7 +6669,7 @@ M2C_FIELD(arg2,f32*,0x30)=var_f5*(c*dy+d*dx);
 #pragma pop
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757D0;
     extern f32 lbl_805757D8;
