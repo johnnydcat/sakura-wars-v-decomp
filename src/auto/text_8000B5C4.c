@@ -24036,6 +24036,13 @@ s32 fn_8003C928(void) {
     return 0x67;
 }
 
+static inline BOOL EmitLimitReached_8003C930(void *self, void *cfg) {
+    if ((s32)SwapU32_80048E44(M2C_FIELD(cfg, u32 *, 0x5C)) == 1 &&
+        (f32)M2C_FIELD(self, s32 *, 0x7C) >= ReadSwapF32(&M2C_FIELD(cfg, f32 *, 0x60))) {
+        return TRUE;
+    }
+    return FALSE;
+}
 #pragma push
 #pragma opt_common_subs off
 void fn_8003C930(void *arg0) {
