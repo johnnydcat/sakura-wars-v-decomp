@@ -2394,6 +2394,7 @@ void fn_803407C0(void) {
     fn_803407D0(0, 0);
 }
 
+#pragma peephole off
 #pragma global_optimizer on
 #pragma opt_common_subs off
 void fn_803407D0(s32 arg0, u32 arg1) {
