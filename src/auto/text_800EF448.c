@@ -6395,15 +6395,6 @@ void fn_800F8CA8(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
-#pragma dont_inline off
-static inline void SetListFlag800F8CE0(u8 *mgr) {
-    void **list = (void **)(mgr + 0xBB4);
-    u32 n = ((u32 *)list)[-1];
-    u32 i;
-    for (i = 0; i < n; i++) {
-        M2C_FIELD(list[i], u32 *, 0xB0) |= 1;
-    }
-}
 #pragma opt_lifetimes on
 #pragma scheduling 750
 void fn_800F8CE0(void *arg0) {
