@@ -6662,6 +6662,19 @@ static inline s32 FrameSize_80277C5C(s32 w, s32 h) {
     return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
 }
 
+static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
+    M2C_FIELD(out, s16 *, 0xD6) = (w + 31) / 32 * 32;
+    M2C_FIELD(out, s16 *, 0xD4) = (w / 2 + 31) / 32 * 32;
+    M2C_FIELD(out, s32 *, 0xD0) = cur[0];
+    M2C_FIELD(out, s32 *, 0xC8) = M2C_FIELD(out, s32 *, 0xD0) + h * ((w + 31) / 32 * 32);
+    M2C_FIELD(out, s32 *, 0xCC) = M2C_FIELD(out, s32 *, 0xC8) + (h / 2) * ((w / 2 + 31) / 32 * 32);
+    M2C_FIELD(out, s16 *, 0xE6) = (w + 31) / 32 * 32;
+    M2C_FIELD(out, s16 *, 0xE4) = (w / 2 + 31) / 32 * 32;
+    M2C_FIELD(out, s32 *, 0xE0) = cur[1];
+    M2C_FIELD(out, s32 *, 0xD8) = M2C_FIELD(out, s32 *, 0xE0) + h * ((w + 31) / 32 * 32);
+    M2C_FIELD(out, s32 *, 0xDC) = M2C_FIELD(out, s32 *, 0xD8) + (h / 2) * ((w / 2 + 31) / 32 * 32);
+}
+
 
 #pragma push
 #pragma opt_lifetimes off
@@ -6676,17 +6689,15 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     } Dec;
     s32 fn_80272BE8(s32, s32);
     void fn_80279650(u8 *, s32 *, s32);
-    u8 *ctx;
     Dec *self;
+    u8 *ctx;
     s32 *dim = arg1;
     s32 sizeA;
-
     s32 W, H, oldW, oldH;
     s32 rawW=dim[0], rawH=dim[1];
     struct DimValue {s32 v;} width,height;
     s32 count, total, n, i, m; u8 *buf;
     void *out;
-    s32 sizeB;
 
     self = arg0;
     ctx = (u8 *)arg0 + 0x27f8;
@@ -6696,11 +6707,11 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
-    sizeB=H*((W+31)/32*32)+(H/2)*((W/2+31)/32*32)*2+32;
+    arg2=H*((W+31)/32*32)+(H/2)*((W/2+31)/32*32)*2+32;
     count = self->count;
     out = self->out;
     width=*(struct DimValue*)&W; height=*(struct DimValue*)&H;
-    if (sizeB * 2 > sizeA * 2) {
+    if (arg2 * 2 > sizeA * 2) {
         return fn_80272BE8((s32)self, 0xFF000F17);
     }
     buf = (u8 *)self->buf;
@@ -6709,7 +6720,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     } else {
         total = count * sizeA;
         for (n = 1; n <= 16; n++) {
-            if (n * sizeB > total) {
+            if (n * arg2 > total) {
                 n--;
                 break;
             }
@@ -6718,9 +6729,9 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
             return fn_80272BE8((s32)self, 0xFF000F17);
         }
         self->cur[0] = self->base;
-        self->cur[1] = self->base + sizeB;
+        self->cur[1] = self->base + arg2;
         for (i = 0; i < n; i++) {
-            self->bufs[i] = (s32)(buf + i * sizeB);
+            self->bufs[i] = (s32)(buf + i * arg2);
         }
     }
 
