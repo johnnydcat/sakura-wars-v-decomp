@@ -1337,7 +1337,6 @@ cur->notify(begin,end);
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-#pragma opt_lifetimes on
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 M2C_UNK OSLockMutex(s32);
@@ -3287,6 +3286,8 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     f32 value2;
     f32 value1;
     s32 i;
+    s16 *ids;
+    void **slots;
 
     fn_80298900();
     value1 = lbl_805750E8;
@@ -3305,11 +3306,13 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s8 *, 0xE9) = 0x40;
     M2C_FIELD(arg0, s32 *, 0xF0) = arg2;
     M2C_FIELD(arg0, f32 *, 0xD8) = value2;
+    ids = (s16 *)((u8 *)arg0 + 0x140);
+    slots = (void **)((u8 *)arg0 + 0x100);
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
+        ids[i] = -1;
     }
-    for (i = 0; i < 0x40; i += 4) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i) = 0;
+    for (i = 0; i < 16; i++) {
+        slots[i] = NULL;
     }
 }
 #pragma opt_lifetimes reset
