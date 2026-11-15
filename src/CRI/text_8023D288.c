@@ -8803,8 +8803,8 @@ void fn_80245DA8(void);
 #pragma cplusplus reset
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state;
  struct { s32 *p; } counts;
+ HookState *state;
  state=&lbl_80460E38;
  state->unk0--;
  if(state->unk0!=0) return;
@@ -10352,20 +10352,20 @@ void fn_8024909C(void) {
     void fn_80244ED8();
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
-    s32 *base = (s32 *) lbl_80462198;
+    volatile s32 *base = lbl_80462198;
     s32 *sub;
     s32 old;
     s32 i;
 
-    if (((volatile s32 *) base)[0xE4] != 1) {
-        sub = base + 4;
+    if (base[0xE4] != 1) {
+        sub = (s32 *)((u8 *)lbl_80462198 + 0x10);
         old = sub[6];
-        ((volatile s32 *) base)[0x11] = 1;
+        base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
         do {
             OSResumeThread(base + 0xE6);
-            if (((volatile s32 *) base)[0x11] == 0) {
+            if (base[0x11] == 0) {
                 break;
             }
             i++;
@@ -10391,6 +10391,13 @@ void fn_80249158(void) {
         p[0x48 / 4]++;
     }
     p[0x9D4 / 4] = 1;
+}
+
+static inline void CallCb_80249188(volatile Cb80249188 *cb) {
+    void (*func)(s32) = cb->fn;
+    if (func != NULL) {
+        func(cb->arg);
+    }
 }
 
 #pragma cplusplus off
