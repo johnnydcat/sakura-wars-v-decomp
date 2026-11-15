@@ -3442,7 +3442,6 @@ return 1;
 }
 
 #pragma global_optimizer on
-#pragma opt_propagation on
 s32 fn_80378D00(void *p0, void *p1, f32 *p2) {
 f32 fn_8039DF18(f32);
 f32 fn_80377D60(s32,s32,void *,void *);
@@ -3633,11 +3632,9 @@ block_25:
                 if (var_r30 == 0) {
                     *arg2 = distances[7];
                 }
-                var_r21_3 = 7;
-                while (var_r21_3 >= 0) {
+                for (var_r21_3=7;var_r21_3>=0;--var_r21_3) {
                     f32 d=distances[var_r21_3];
                     if(d>=zero && d<*arg2) *arg2=d;
-                    var_r21_3--;
                 }
             }
         }
