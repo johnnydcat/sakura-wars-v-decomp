@@ -1363,7 +1363,7 @@ s32 fn_800A3568(s32 arg0, const s32 *arg1, u8 *arg2, u32 arg3) {
     s32 fn_800998A0(s32, void *, s32);
     extern const char lbl_803B8C60[];
     u8 *p;
-    u32 size, t, u, a, b;
+    u32 u, size, t, a, b;
 
     if (arg3 >= 0x10) {
         u = 0x10000000;
@@ -5395,6 +5395,7 @@ s32 fn_800AC080(void *arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma opt_lifetimes off
+#pragma scheduling off
 extern "C" void fn_800AC0A4(void *arg0) {
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
 
@@ -9112,7 +9113,7 @@ s32 fn_800B4068(void *arg0, void *arg1) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     void fn_800B4350(void *);
-    s32 off;
+    u32 off;
     void *p;
     u8 *v;
     u8 *base;
@@ -9121,7 +9122,7 @@ s32 fn_800B4068(void *arg0, void *arg1) {
     u32 j;
     s32 size;
     u32 sp1C;
-    u32 sp18;
+    s32 sp18;
     u32 sp14;
     u32 sp10;
     u32 spC;
@@ -9178,7 +9179,7 @@ s32 fn_800B4068(void *arg0, void *arg1) {
             M2C_FIELD(base, void **, 0) = end;
             for (k = 0, off = 0; k < M2C_FIELD(base, u8 *, 8); off += 0x28, k++) {
                 e = (u8 *) M2C_FIELD(base, void **, 0) + off;
-                sp18 = M2C_FIELD(e, u32 *, 0x10);
+                sp18 = M2C_FIELD(e, s32 *, 0x10);
                 M2C_FIELD(e, u32 *, 0x10) = __lwbrx(&sp18, 0);
                 e = (u8 *) M2C_FIELD(base, void **, 0) + off;
                 sp14 = M2C_FIELD(e, u32 *, 0x14);
@@ -17306,8 +17307,8 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp10;
     u32 spC;
     u32 sp8;
-    u32 i;
 struct {u32 value;} off;
+    u32 i;
     u32 n;
     u32 n2;
 
