@@ -24255,7 +24255,7 @@ void fn_8003D17C(void *arg0, void *arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_common_subs off
 s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     f32 fn_8003E13C(void *, f32, f32);
     s32 fn_8003F070(void *);
