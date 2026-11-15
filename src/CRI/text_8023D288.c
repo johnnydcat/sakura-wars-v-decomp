@@ -4963,7 +4963,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8784,7 +8784,7 @@ void fn_80245CF0(void);
 #pragma cplusplus reset
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    register HookState *state = (HookState *)(s32 *) &lbl_80460E38;
+    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
@@ -8820,8 +8820,9 @@ void fn_80245DA8(void);
 #pragma cplusplus reset
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state = &lbl_80460E38;
+ HookState *state;
  struct { s32 *p; } counts;
+ state=&lbl_80460E38;
  state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
@@ -10416,6 +10417,9 @@ void fn_80249158(void) {
     p[0x9D4 / 4] = 1;
 }
 
+#pragma push
+#pragma global_optimizer off
+#pragma opt_strength_reduction off
 #pragma cplusplus off
 void fn_80249188(void);
 #pragma cplusplus reset
@@ -10423,32 +10427,32 @@ void fn_80249188(void);
 void fn_80249188(void);
 #pragma cplusplus reset
 void fn_80249188(void) {
-    M2C_UNK fn_802BB4A0(void);
+    M2C_UNK VIWaitForRetrace(void);
     M2C_UNK fn_80245990(s32, s32);
-    M2C_UNK fn_803540A0(volatile void *);
+    M2C_UNK OSResumeThread(volatile void *);
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
+    Cb80249188 *entry;
     void (*func)(s32);
-    volatile u8 *entry;
-    s32 *counter = lbl_80450E24;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
-    entry = (volatile u8 *) &p[0x68 / 4];
+    entry = (Cb80249188 *) &p[0x68 / 4];
     while (p[0x9D8 / 4] == 1) {
-        fn_802BB4A0();
+        VIWaitForRetrace();
         tmp = p[0x4C / 4]++;
-        fn_80245990(counter[0]++, tmp);
+        fn_80245990(lbl_80450E24[0]++, tmp);
         if (p[0x390 / 4] == 0) {
-            fn_803540A0(&p[0x398 / 4]);
-            func = (void (*)(s32)) M2C_FIELD(entry, volatile s32 *, 0);
-            if (func != NULL) {
-                func(M2C_FIELD(entry, volatile s32 *, 4));
+            OSResumeThread(&p[0x398 / 4]);
+            func = entry->fn;
+            if (func) {
+                func(entry->arg);
             }
         }
     }
     p[0x9DC / 4] = 1;
 }
+#pragma pop
 #pragma opt_propagation reset
 #pragma cplusplus off
 void fn_80249230(void);
