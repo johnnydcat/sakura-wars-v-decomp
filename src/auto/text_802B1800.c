@@ -10,6 +10,18 @@ static inline f32 FSelect(register f32 value, register f32 ge_zero, register f32
 
     return ret;
 }
+static inline f32 MinF32_802B1800(register f32 a, register f32 b) {
+    register f32 d = b - a;
+
+    return FSelect(d, a, b);
+}
+
+static inline f32 MaxF32_802B1800(register f32 a, register f32 b) {
+    register f32 d = b - a;
+
+    return FSelect(d, b, a);
+}
+
 /* nw4r::ut::Rect and Rect::Normalize */
 typedef struct UtRect_802B1800 { f32 left, top, right, bottom; } UtRect_802B1800;
 static inline void UtRect_Normalize(UtRect_802B1800 *rect) {
@@ -359,7 +371,8 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(temp_r30, f32 *, 0x2C);
         {
             f32 y = M2C_FIELD(temp_r30, f32 *, 0x30);
-            M2C_FIELD(arg1, f32 *, 0xC) = y + fn_802B3280(M2C_FIELD(arg3, void **, 0));
+            f32 h = fn_802B3280(M2C_FIELD(arg3, void **, 0));
+            M2C_FIELD(arg1, f32 *, 0xC) = y + h;
         }
         {
             f32 b, r, t, l;
