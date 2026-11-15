@@ -1,10 +1,5 @@
 /* Functions from 0x802BE5A0 to 0x802CB6E4, split off text_802BCA50.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
-u32 lbl_804A6778[0x100];
-u8 lbl_804A6B78[0x18];
-u8 lbl_804A6B90[0x18];
-u8 lbl_804A6BA8[0xE0];
-u8 lbl_804A6C88[0x18];
 u8 lbl_804A6CA0[48] = { 0 };
 void *lbl_804A6CD0[4] = { 0 };
 u8 lbl_804A6CE0[4096] = { 0 };
