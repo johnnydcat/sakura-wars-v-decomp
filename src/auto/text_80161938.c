@@ -1096,6 +1096,7 @@ normal_transform:
     }
 }
 }
+#pragma global_optimizer reset
 #pragma pop
 
 extern "C" s32 fn_8019F8C0(void *);
