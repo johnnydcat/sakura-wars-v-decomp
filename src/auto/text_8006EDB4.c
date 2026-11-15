@@ -21,10 +21,10 @@ typedef struct Tables8006EDB4 {
     u8 blend[0x60];
 } Tables8006EDB4;
 
-u8 lbl_8043BB28[0x18];
-static u8 lbl_8043BB40[0x40];
-static u8 lbl_8043BB80[0x18];
-static u8 lbl_8043BB98[0x60];
+#pragma push
+#pragma pool_data on
+u8 lbl_8043BB28[0xd0];
+#pragma pop
 #pragma push
 #pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
