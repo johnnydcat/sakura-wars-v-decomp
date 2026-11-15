@@ -8463,20 +8463,13 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void fn_80249920(s32, M2C_UNK, s32, s32);
     extern const u8 lbl_803CE0E0[440];
     HookState *state = &lbl_80460E38;
 
     if ((u32)arg1 > 5) {
-        { const u8 *message=lbl_803CE0E0 + 0xE9; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
-else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
+        HookReport(state, lbl_803CE0E0 + 0xE9);
     } else if ((u32)arg0 > 7) {
-        { const u8 *message=lbl_803CE0E0 + 0x10B; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
-else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
+        HookReport(state, lbl_803CE0E0 + 0x10B);
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -8485,10 +8478,7 @@ if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(r
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
-else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
+        if (slot->fn != 0) HookReport(state, lbl_803CE0E0 + 0x131);
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -10475,7 +10465,10 @@ static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, v
 }
 
 #pragma push
+#pragma optimization_level 2
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_80249288(void);
 #pragma cplusplus reset
