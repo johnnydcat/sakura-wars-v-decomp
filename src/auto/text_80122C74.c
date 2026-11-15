@@ -4344,6 +4344,10 @@ void * fn_80122BE0(void *arg0);
 extern "C" void fn_80122C2C(void *arg0);
 
 #pragma cplusplus off
+static const ActorPresetTable5 tbl0;
+static const ActorPreset tbl1[52];
+static const ActorPreset tbl2[1];
+static const ActorPreset tbl3[1];
 static const f32 lbl_803BE118[16];
 static const f32 lbl_803BE158[4];
 static const f32 lbl_803BE168[3][4];
