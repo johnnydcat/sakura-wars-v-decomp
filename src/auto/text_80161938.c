@@ -934,6 +934,11 @@ static inline bool IsModelKind3_62FC8(void *actor) { return fn_801CC084(M2C_FIEL
 static inline bool IsMode_62FC8(void *actor, s32 m) { return fn_801C113C(actor) == m; }
 
 #pragma push
+#pragma opt_common_subs off
+#pragma scheduling on
+#pragma opt_propagation off
+#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 extern "C" void fn_80162FC8(void *arg0) {
 extern QuatA040 lbl_803C4968, lbl_803C4958;
 extern const f32 lbl_80573138, lbl_8057313C, lbl_80573140, lbl_80573144, lbl_80573148;
