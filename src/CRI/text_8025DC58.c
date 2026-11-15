@@ -5596,26 +5596,6 @@ M2C_FIELD(arg0,s32*,0xCDC)++;
 }
 #pragma pop
 #pragma opt_strength_reduction off
-static inline void CriCopyRowsYZ(u8 *d, u8 *s, s32 n) {
-    u64 a, b;
-    __dcbz(d, 0); a = *(u64 *)s; __dcbz(d, n * 8); b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
-    d += n * 16; s += n * 16;
-    __dcbz(d, 0); a = *(u64 *)s; __dcbz(d, n * 8); b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
-    d += n * 16; s += n * 16;
-    __dcbz(d, 0); a = *(u64 *)s; __dcbz(d, n * 8); b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
-    d += n * 16; s += n * 16;
-    __dcbz(d, 0); a = *(u64 *)s; __dcbz(d, n * 8); b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
-}
-static inline void CriCopyRowsY(u8 *d, u8 *s, s32 n) {
-    u64 a, b;
-    a = *(u64 *)s; b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
-    d += n * 16; s += n * 16;
-    a = *(u64 *)s; b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
-    d += n * 16; s += n * 16;
-    a = *(u64 *)s; b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
-    d += n * 16; s += n * 16;
-    a = *(u64 *)s; b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
-}
 void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     s32 off;
     s32 n;
