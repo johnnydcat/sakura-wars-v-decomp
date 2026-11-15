@@ -38,11 +38,6 @@ extern s32 s_saved78;;
 extern s32 s_saved7C;;
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
-static inline void CriMaskPair8024B348(u32 *dest, const u32 *src) {
- u32 w = *src;
- dest[0] &= __rlwimi((w>>8)&0xff00,w,0,0,7)|0x00ff00ff;
- dest[1] &= __rlwimi((w<<8)&0xff00,w,16,0,7)|0x00ff00ff;
-}
 
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
