@@ -3,12 +3,18 @@
 #include "common.h"
 
 typedef struct Vec3 {
-    f32 x, y, z;
+    f32 x;
+    f32 y;
+    f32 z;
 } Vec3;
 typedef struct Entry801D406C {
     u32 unk0[2];
     Vec3 pos;
 } Entry801D406C;
+typedef struct Table801D406C {
+    Entry801D406C entries[6];
+    u8 pad[0x4C];
+} Table801D406C;
 typedef struct Heap801D406C {
     u32 unk0;
     u32 unk4;
@@ -17,15 +23,14 @@ typedef struct Heap801D406C {
 } Heap801D406C;
 
 extern Heap801D406C lbl_8044B838;
-extern Vec3 lbl_803C9750;
+extern const Vec3 lbl_803C9750;
 
-Entry801D406C lbl_80407678[6] = { { { 1 } } };
-u8 lbl_804076F0[0x4C] = { 1 };
-Vec3 lbl_8040773C = { 1, 1, 1 };
-Vec3 lbl_80407748 = { 1, 1, 1 };
-Vec3 lbl_80407754 = { 1, 1, 1 };
-Vec3 lbl_80407760 = { 1, 1, 1 };
-Vec3 lbl_8040776C = { 1, 1, 1 };
+static Table801D406C lbl_80407678 = { { { 1 } } };
+static Vec3 lbl_8040773C = { 1, 1, 1 };
+static Vec3 lbl_80407748 = { 1, 1, 1 };
+static Vec3 lbl_80407754 = { 1, 1, 1 };
+static Vec3 lbl_80407760 = { 1, 1, 1 };
+static Vec3 lbl_8040776C = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_801D406C(void) {
@@ -33,11 +38,11 @@ u32 *heap=(u32*)&lbl_8044B838;
 u32 p=heap[0]+8;
 heap[2]=p+0x28;
 heap[1]=p;
-lbl_80407678[0].pos = lbl_8040773C;
-lbl_80407678[1].pos = lbl_80407748;
-lbl_80407678[2].pos = lbl_80407754;
-lbl_80407678[3].pos = lbl_80407760;
-lbl_80407678[4].pos = lbl_8040776C;
-lbl_80407678[5].pos=lbl_803C9750;
+lbl_80407678.entries[0].pos = lbl_8040773C;
+lbl_80407678.entries[1].pos = lbl_80407748;
+lbl_80407678.entries[2].pos = lbl_80407754;
+lbl_80407678.entries[3].pos = lbl_80407760;
+lbl_80407678.entries[4].pos = lbl_8040776C;
+lbl_80407678.entries[5].pos=lbl_803C9750;
 }
 #pragma ANSI_alias reset
