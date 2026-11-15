@@ -307,6 +307,8 @@ void fn_80179B4C(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma opt_common_subs off
+#pragma opt_propagation off
 extern "C" void fn_80179C40(void *arg0){
  M2C_UNK fn_8009AE54(s32,Variant*);
  M2C_UNK fn_8037D0E8(void*,M2C_UNK);
