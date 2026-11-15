@@ -15055,7 +15055,6 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
             fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)fn_803A2C60);
     } while (remaining>0);
 }
-#pragma opt_lifetimes reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
