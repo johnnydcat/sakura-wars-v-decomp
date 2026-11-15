@@ -6395,6 +6395,7 @@ void fn_800F8CA8(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
+#pragma dont_inline off
 static inline void SetListFlag800F8CE0(void **list, u32 n) {
     u32 i;
     for (i = 0; i < n; i++) {
