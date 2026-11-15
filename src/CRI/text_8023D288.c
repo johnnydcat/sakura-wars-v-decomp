@@ -8573,6 +8573,7 @@ void fn_80245764(void (*arg0)(s32, void *), s32 arg1);
 #pragma cplusplus off
 void fn_80245764(void (*arg0)(s32, void *), s32 arg1);
 #pragma cplusplus reset
+#pragma global_optimizer off
 void fn_80245764(void (*arg0)(s32, void *), s32 arg1) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8 *, ...);
@@ -8593,6 +8594,7 @@ state->state = 0;
 HookCallback_Invoke(&state->callbacks[1]);
 }
 }
+#pragma global_optimizer reset
 #pragma opt_propagation reset
 #pragma cplusplus off
 void fn_80245854(s32 arg0, s32 arg1);
