@@ -7045,6 +7045,20 @@ arg3->b=arg1->b;
 #pragma cplusplus off
 void fn_802817A0(void *arg0,U64Pair *arg1,s32 arg2,U64Pair *arg3);
 #pragma cplusplus reset
+static inline s64 SyncPredict_802817A0(void *obj, const U64Pair *now, const U64Pair *ref) {
+    if (M2C_FIELD(obj, s64 *, 0x180) == -1) {
+        return 0;
+    }
+    return ((s64)now->a - M2C_FIELD(obj, s64 *, 0x180)) * (s64)ref->b / (s64)now->b + M2C_FIELD(obj, s64 *, 0x188);
+}
+static inline s32 SyncWindowSum_802817A0(void *obj) {
+    s32 sum = 0;
+    s32 i;
+    for (i = 0; i < M2C_FIELD(obj, s32 *, 0x10); i++) {
+        sum += ((s32 *)obj)[6 + i];
+    }
+    return sum;
+}
 void fn_802817A0(void *arg0,U64Pair *arg1,s32 arg2,U64Pair *arg3) {
 M2C_UNK memset(void*,s32,s32);int sprintf(char*,const char*,...);M2C_UNK strcpy(void*,void*);
 extern const char lbl_803D2114[];extern s32 lbl_804761A0;
@@ -9880,30 +9894,30 @@ s32 fn_802869F0(void *arg0) {
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
-    s32 *p;
     s32 vh, v, uh, u, yh, y;
-    s32 w;
-    s32 h;
-    s32 hw;
-    s32 hh;
+    s32 temp_r10;
+    s32 temp_r11;
+    s32 temp_r31;
+    s32 temp_r9;
+    u32 temp_r5;
+    u32 temp_r8;
 
-    p = (s32 *)arg0;
-    w = arg2 / 2 * 2;
-    h = arg1 / 2 * 2;
-    hw = w / 2;
-    hh = h / 2;
-    y = w * p[2] + (h + p[1]);
-    yh = p[3] - w;
-    u = hw * p[6] + (hh + p[5]);
-    uh = p[7] - hw;
-    v = hw * p[0xA] + (hh + p[9]);
-    vh = p[0xB] - hw;
-    p[1] = y;
-    p[3] = yh;
-    p[5] = u;
-    p[7] = uh;
-    p[9] = v;
-    p[0xB] = vh;
+    temp_r10 = arg2 / 2 * 2;
+    temp_r11 = arg1 / 2 * 2;
+    temp_r31 = temp_r10 / 2;
+    temp_r9 = temp_r11 / 2;
+    y = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
+    yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - temp_r10);
+    u = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)));
+    uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31);
+    v = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
+    vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
+    M2C_FIELD(arg0, s32 *, 4) = y;
+    M2C_FIELD(arg0, s32 *, 0xC) = yh;
+    M2C_FIELD(arg0, s32 *, 0x14) = u;
+    M2C_FIELD(arg0, s32 *, 0x1C) = uh;
+    M2C_FIELD(arg0, s32 *, 0x24) = v;
+    M2C_FIELD(arg0, s32 *, 0x2C) = vh;
 }
 #pragma opt_propagation reset
 
