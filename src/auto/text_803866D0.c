@@ -10643,9 +10643,9 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = lbl_8056EB40[1];
     v = lbl_8056EB40[2];
     *arg2 = v;
-    if (M2C_FIELD(BlockE020(0), s32 *, 0x5C) != 0) {
-        if (M2C_FIELD(BlockE020(0x480), u32 *, 0xC) & 1) {
-            mode = M2C_FIELD(BlockE020(0x538), u32 *, 0x38);
+    if (M2C_FIELD(b0, s32 *, 0x5C) != 0) {
+        if (M2C_FIELD(b2, u32 *, 0xC) & 1) {
+            mode = M2C_FIELD(b4, u32 *, 0x38);
             if (mode == 2) {
                 *arg1 = v;
                 *arg0 = v;
@@ -10663,8 +10663,8 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
             *arg2 = v;
             *arg1 = v;
         }
-    } else if (M2C_FIELD(BlockE020(0x480), u32 *, 0xC) & 1) {
-        mode = M2C_FIELD(BlockE020(0x538), u32 *, 0x38);
+    } else if (M2C_FIELD(b2, u32 *, 0xC) & 1) {
+        mode = M2C_FIELD(b4, u32 *, 0x38);
         if (mode == 2) {
             *arg1 = v;
             *arg0 = v;
@@ -17899,6 +17899,7 @@ void fn_803A966C(void *arg0, void *arg1)
   void fn_803A580C();
   void fn_803A57F4();
   extern f32 lbl_80575C2C;
+  f32 d;
   f32 x;
   f32 y;
   f32 z;
@@ -17906,7 +17907,6 @@ void fn_803A966C(void *arg0, void *arg1)
   float new_var;
   f32 g;
   f32 b;
-  f32 d;
   if ((arg0 != NULL) && (arg1 != NULL))
   {
     r = (f32) (M2C_FIELD(arg1, s32 *, 0x10));
