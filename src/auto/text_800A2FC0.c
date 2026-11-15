@@ -10835,7 +10835,6 @@ void fn_800B7588(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
 
-const f64 lbl_80571E08 = 4503601774854144.0;
 #pragma global_optimizer off
 void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0) {
     s32 fn_8000D7B8(s32);
