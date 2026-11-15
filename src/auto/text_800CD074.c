@@ -3560,7 +3560,7 @@ void fn_800CD034(s32 arg0);
 
 #pragma cplusplus on
 #pragma push
-#pragma common_subs off
+#pragma opt_propagation off
 extern "C" M2C_UNK fn_800CD074(void *arg0, s32 arg1) {
     s32 fn_800D7E74(void *);
     s32 fn_800160C0(void);
