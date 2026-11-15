@@ -1271,6 +1271,7 @@ void *fn_80331390(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma dont_inline on
 extern "C" void *fn_80331540(void *);
 extern "C" void fn_803316E0(void *, s32, s32);
 extern "C" s32 fn_803313F0(void *arg0, void *arg1) {
@@ -1298,6 +1299,7 @@ fn_803316E0(arg0,(s32)arg1,(s32)info);
 fn_80331020(arg0,((VObj80331*)arg0)->slot19());
 return 1;
 }
+#pragma dont_inline off
 #pragma cplusplus reset
 
 void *fn_80331540(void *arg0) {
