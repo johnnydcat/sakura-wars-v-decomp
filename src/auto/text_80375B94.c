@@ -6715,8 +6715,8 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
     len = o[0] - a[0];
     pos = o[0] - b[0];
     o8 = o[2];
-    f = lbl_805757F0;
     c = lbl_805757DC;
+    f = lbl_805757F0;
     scale = lbl_805757D0 - o[0x11];
 
     d = o8 - a[2];
@@ -9481,7 +9481,6 @@ void fn_80383D20(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
 }
 
-#pragma scheduling 750
 s32 fn_80383D94(s32 arg0) {
     typedef struct {
         s32 unk0;
