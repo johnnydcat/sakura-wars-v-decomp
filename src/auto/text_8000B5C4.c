@@ -932,6 +932,13 @@ static inline f32 One_8005E058(void) {
     return lbl_80571654;
 }
 
+static inline void SetVec4WX_8005E058(f32 *dst, f32 w, f32 x, f32 y, f32 z) {
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    dst[3] = w;
+}
+
 static inline void SetVec3W_8005E058(f32 *dst, f32 x, f32 y, f32 z) {
     f32 w = lbl_80571654;
     SetVec4_80046DF0(dst, x, y, z, w);
