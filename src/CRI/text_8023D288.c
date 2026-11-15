@@ -3,7 +3,6 @@
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
-typedef struct CriByteField80247BFC { u8 b0; u8 b1; u8 b2; s8 nch : 8; } CriByteField80247BFC;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 
 #pragma push
@@ -9580,8 +9579,7 @@ void fn_80247BFC(s32 arg0,s32 arg1) {
  p[1]=flags|1; }
  fn_80247510();
  }else if(arg1==0) {
- s8 *sbase=(s8*)base;
- for(i=0;i<sbase[3];p+=4,i++) {
+ for(i=0;(s8)base[3]>i;p+=4,i++) {
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x58)==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0xd5));return;}
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x68)==0)break;
