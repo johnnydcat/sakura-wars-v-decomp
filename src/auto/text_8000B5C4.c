@@ -19625,18 +19625,18 @@ if(i==0) {
 SetColorRaw_800312B0(arg0,ReadSwapF32(p+1),ReadSwapF32(p+2),ReadSwapF32(p+3),ReadSwapF32(p+4));
 } else {
 f32 *q=M2C_FIELD(M2C_FIELD(track,void***,4)[(u32)(i-1)],f32**,4);
-f32 ratio=(t-previous)/(SwapF32p_8004747C(p)-previous);
+f32 ratio=(t-previous)/(ReadSwapF32(p)-previous);
 SetColorRaw_800312B0(arg0,
-ratio*(SwapF32p_8004747C(p+1)-SwapF32p_8004747C(q+1))+SwapF32p_8004747C(q+1),
-ratio*(SwapF32p_8004747C(p+2)-SwapF32p_8004747C(q+2))+SwapF32p_8004747C(q+2),
-ratio*(SwapF32p_8004747C(p+3)-SwapF32p_8004747C(q+3))+SwapF32p_8004747C(q+3),
-ratio*(SwapF32p_8004747C(p+4)-SwapF32p_8004747C(q+4))+SwapF32p_8004747C(q+4));
+ratio*(ReadSwapF32(p+1)-ReadSwapF32(q+1))+ReadSwapF32(q+1),
+ratio*(ReadSwapF32(p+2)-ReadSwapF32(q+2))+ReadSwapF32(q+2),
+ratio*(ReadSwapF32(p+3)-ReadSwapF32(q+3))+ReadSwapF32(q+3),
+ratio*(ReadSwapF32(p+4)-ReadSwapF32(q+4))+ReadSwapF32(q+4));
 }
 found=1; break;
 }
 previous=ReadSwapF32(p);
 }
-if(!found) {
+if(found==0) {
 f32 *p=M2C_FIELD(M2C_FIELD(track,void***,4)[(u32)(SwapU32_80048E44(M2C_FIELD(track,u32*,0))-1)],f32**,4);
 SetColorRaw_800312B0(arg0,ReadSwapF32(p+1),ReadSwapF32(p+2),ReadSwapF32(p+3),ReadSwapF32(p+4));
 }
@@ -34565,7 +34565,6 @@ return 1;
 #pragma global_optimizer reset
 #pragma global_optimizer on
 #pragma opt_common_subs off
-#pragma opt_propagation off
 void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 fn_80056F2C(void *);
     s32 fn_80056F8C(void *);
