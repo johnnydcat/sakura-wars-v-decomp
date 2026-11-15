@@ -10787,8 +10787,6 @@ void fn_8001BB1C(void) {
 extern "C" s32 fn_8037D2CC(s32, s32, s32);
 #pragma cplusplus on
 extern "C" s32 fn_8037D2CC(s32,s32,s32);
-#pragma push
-#pragma scheduling 750
 extern "C" s32 fn_8001BB20(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     extern M2C_UNK lbl_803E5138[4];
     extern s32 lbl_8056FDA0;
@@ -32879,7 +32877,7 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),f32*,0)=lbl_805714E8;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),f32*,4)=lbl_805714EC/fn_80381560(M2C_FIELD(arg0,s32*,0x88));
 for(i=2,offset=8;i<M2C_FIELD(arg0,s32*,0x88);i++,offset+=4){
 values=M2C_FIELD(arg0,f32**,0x4C);
-M2C_FIELD(values,f32*,offset)=values[1]+M2C_FIELD((u8*)values+offset,f32*,-4);
+*(f32*)((u8*)values+offset)=values[1]+((f32*)((u8*)values+offset))[-1];
 }
 typeEnd:
 if(!M2C_FIELD(arg0,void**,0x54))goto fail;
@@ -40357,9 +40355,9 @@ f32 sphere[12];
 Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
 f32 fn_803A1194(void *);
 void *next;
-void *self = arg0;
-struct {s32 value;} hit;
 void *p;
+void * const self = arg0;
+struct {s32 value;} hit;
 hit.value=M2C_FIELD(arg1,s32*,0x30);
 if(!hit.value) return 0;
 sphere[0]=M2C_FIELD(self,f32*,0);
