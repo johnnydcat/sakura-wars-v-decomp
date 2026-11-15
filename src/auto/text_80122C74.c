@@ -4380,7 +4380,6 @@ static const f32 lbl_803BE168[3][4] = {{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0
 #pragma fp_contract off
 #pragma global_optimizer off
 #pragma opt_common_subs off
-#pragma opt_propagation off
 extern "C" void fn_80122C74(void *arg0) {
 M2C_UNK fn_801AF97C(void*,s32); f32 fn_801AFD10(void*,void*,void*,s32,s32,s32);
 M2C_UNK fn_801AF724(void*,s32,s32,s32,s32,f32,f32,f32);
@@ -4408,7 +4407,7 @@ if(entry) {if(!M2C_FIELD(entry,u8*,9))resource=0;else resource=M2C_FIELD(entry,s
 }
 fn_801AF97C(manager,0);
 points=base+0x6C8; weights=points-0x50;
-c24=lbl_805729FC;c22=M2C_FIELD(points,f32*,8);c23=M2C_FIELD(points,f32*,0x18);c26=M2C_FIELD(points,f32*,0x28);
+c24=lbl_805729FC;c22=((const f32*)points)[2];c23=((const f32*)points)[6];c26=((const f32*)points)[10];
 nearLimit=lbl_8056FF00;farLimit=lbl_8056FF08;c28=lbl_80572A00;c21=lbl_805729F8;c29=lbl_80572A04;c30=lbl_80572A08;c31=lbl_80572A0C;
 for(i=0;i<count;list++,i++){
 actor=*list;
