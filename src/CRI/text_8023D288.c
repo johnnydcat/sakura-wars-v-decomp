@@ -8540,7 +8540,6 @@ state->callbacks[1].fn(lbl_80460E48[3]);
 }
 }
 #pragma opt_common_subs reset
-#pragma opt_propagation reset
 #pragma cplusplus reset
 
 #pragma cplusplus off
