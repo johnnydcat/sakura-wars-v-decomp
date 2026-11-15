@@ -1169,6 +1169,12 @@ static inline void UpdateUnitModels35C0(void *arg0, void *u, s32 i) {
         M2C_FIELD(u, u32 *, 0xB4) &= ~4;
     }
 }
+static inline void ShowUnitModels35C0(void *arg0, s32 i) {
+    M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + i * 4), u32 *, 0x18) |= 0x0EF08000;
+    if (*(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + i * 4) != NULL) {
+        M2C_FIELD(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B4) + i * 4), u32 *, 0x18) |= 0x0EF08000;
+    }
+}
 #pragma push
 #pragma dont_inline off
 #pragma use_lmw_stmw on
