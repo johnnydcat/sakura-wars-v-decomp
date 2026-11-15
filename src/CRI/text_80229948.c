@@ -1823,7 +1823,6 @@ void fn_80229948(void) {
 #pragma pop
 #pragma optimization_level 4
 
-#pragma push
 #pragma optimization_level 3
 #pragma optimization_level 2
 #pragma optimization_level 4
@@ -1847,7 +1846,8 @@ void fn_802299FC(void) {
         memset(p->a, 0, 0x340);
     }
 }
-#pragma pop
+#pragma optimization_level 4
+#pragma optimization_level 4
 void fn_80229AA0(void) {
     void fn_8023D360(void *, void *, M2C_UNK);
     extern M2C_UNK fn_80289220[];
