@@ -2080,6 +2080,29 @@ if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
 }
 #pragma pop
 
+static inline u8 WpadCoreChangedFF50(void *state,void *current,void *previous){
+s32 x,y,z,ax,f;
+u8 changed;
+x=M2C_FIELD(current,u16*,0)!=M2C_FIELD(previous,u16*,0);
+y=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,4),M2C_FIELD(previous,s16*,4))>12;
+z=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,2),M2C_FIELD(previous,s16*,2))>12;
+ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,6),M2C_FIELD(previous,s16*,6))>12;
+f=WpadFilterFF50(state,0,ax|(z|y));
+changed=(u8)(x|f);
+{
+s32 ax, ay, by, bx, cx, cy, dx, dy;
+ay=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0xa),M2C_FIELD(previous,s16*,0xa))>2;
+ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x8),M2C_FIELD(previous,s16*,0x8))>2;
+bx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x10),M2C_FIELD(previous,s16*,0x10))>2;
+by=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x12),M2C_FIELD(previous,s16*,0x12))>2;
+cx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x18),M2C_FIELD(previous,s16*,0x18))>2;
+cy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x1a),M2C_FIELD(previous,s16*,0x1a))>2;
+dx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x20),M2C_FIELD(previous,s16*,0x20))>2;
+dy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x22),M2C_FIELD(previous,s16*,0x22))>2;
+f=WpadFilterFF50(state,1,dy|((dx|(cx|(bx|ax)))|(cy|(by|ay))));
+}
+return (u8)(changed|f);
+}
 #pragma opt_lifetimes off
 s32 fn_802BFF50(void *state,void *current,void *previous){
 s32 x,y,z,ax,f;
