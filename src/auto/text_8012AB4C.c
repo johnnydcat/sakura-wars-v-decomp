@@ -15905,11 +15905,9 @@ extern "C" void fn_8013E914(void *arg0) {
     f32 scale;
     s32 pressed;
     s32 bit;
-    u8 *g;
 
-    g = (u8 *)lbl_8056FFBC;
-    n.value = M2C_FIELD(g, s32 *, 0x3B4);
-    base = (void **)(g + 0x228);
+    n.value = M2C_FIELD(lbl_8056FFBC, s32 *, 0x3B4);
+    base = (void **)((u8 *)lbl_8056FFBC + 0x228);
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
     case 0:
         obj = M2C_FIELD(arg0, void **, 0x2C);
@@ -17644,9 +17642,8 @@ x=M2C_FIELD(arg1,u32*,8);
 off=__rlwimi(__rlwinm(x,24,16,23),x,8,24,31) | __rlwimi(__rlwinm(x,8,8,15),x,24,0,7);
 hdr=(u8*)arg1+off;
 if (M2C_FIELD(hdr,u32*,0)!=0x47444946) goto fail;
-y=M2C_FIELD(hdr,u32*,8);
+offset=M2C_FIELD(hdr,u32*,4); y=M2C_FIELD(hdr,u32*,8);
 data=hdr+__rlwimi(__rlwimi(__rlwimi(y<<24,y,8,8,15),y,24,16,23),y,8,24,31);
-offset=M2C_FIELD(hdr,u32*,4);
 off=__rlwimi(__rlwinm(offset,24,16,23),offset,8,24,31) | __rlwimi(__rlwinm(offset,8,8,15),offset,24,0,7);
 src=data+off;
 if(M2C_FIELD(src,u32*,0)!=0x4744434c) goto fail;
@@ -18044,7 +18041,7 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     height = M2C_FIELD(arg1, f32 *, 0x20);
     posA = (u8 *)arg1 + 0x10;
     posB = arg1;
-    fn_801428B4((void *)arg0, &x1, &y1, posB);
+    fn_801428B4((void *)arg0, &x1, &y1, arg1);
     fn_801428B4((void *)arg0, &x2, &y2, posA);
 
     swap = 0;
@@ -18057,11 +18054,11 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (y1 > y2) swap = 1;
     }
     if (swap) {
-        x1 ^= x2; x2 ^= x1; x1 ^= x2;
-        y1 ^= y2; y2 ^= y1; y1 ^= y2;
         posA = (void *)((s32)posA ^ (s32)posB);
         posB = (void *)((s32)posB ^ (s32)posA);
         posA = (void *)((s32)posA ^ (s32)posB);
+        x1 ^= x2; x2 ^= x1; x1 ^= x2;
+        y1 ^= y2; y2 ^= y1; y1 ^= y2;
     }
 
     if (M2C_FIELD(arg0, s32 *, 0x7C) == 0) {
@@ -20908,6 +20905,7 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     result = __lwbrx(&sp8,0);
     fn_80164F2C(obj, target, ResolveNode48220(obj, M2C_FIELD(entry, s32 *, 8) + result));
 }
+#pragma opt_propagation off
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
