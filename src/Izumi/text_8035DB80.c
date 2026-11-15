@@ -4144,12 +4144,12 @@ s32 fn_803629D8(void *arg0) {
 #pragma cplusplus off
 #pragma use_lmw_stmw on
 s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
- u32 mask;
  Obj80362 *arg0=(Obj80362*)arg;
  M2C_UNK fn_8039E270();
  void *p;
  s32 m;
  struct Word { u32 value; } flags;
+ u32 mask;
  void *child;
  u32 bits;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
@@ -4167,8 +4167,8 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  bits=M2C_FIELD(arg0->unk120,u32*,0x10);
  bits=M2C_FIELD(child,u32*,8)|bits;
  M2C_FIELD(child,u32*,8)=bits;
- flags.value=mask&M2C_FIELD(arg0->unk120,u16*,0x42);
- flags.value=M2C_FIELD(p,u32*,0)|(flags.value<<12);
+ flags.value=M2C_FIELD(p,u32*,0);
+ flags.value=flags.value|((mask&M2C_FIELD(arg0->unk120,u16*,0x42))<<12);
  flags.value|=arg1<<28;
  M2C_FIELD(p,u32*,0)=flags.value|((arg2&15)<<8);
  return (s32)p;
@@ -4523,12 +4523,14 @@ u64 pivot=a[low+(high-low)/2].key;
 s32 i=low,j=high;
 SortEntry803634 tmp;
 while(i<j) {
-if(a[i].key<pivot) {i++; continue;}
-if(a[j].key>pivot) {j--; continue;}
-{ tmp.key=a[i].key; tmp.value=a[i].value; tmp.extra=a[i].extra;
+if(a[i].key<pivot) {i++;}
+else if(a[j].key>pivot) {j--;}
+else {
+tmp.value=a[i].value; tmp.extra=a[i].extra; tmp.key=a[i].key;
 a[i].key=a[j].key; a[i].value=a[j].value; a[i].extra=a[j].extra;
-a[j].key=tmp.key; a[j].value=tmp.value; a[j].extra=tmp.extra; }
+a[j].key=tmp.key; a[j].value=tmp.value; a[j].extra=tmp.extra;
 i++; j--;
+}
 }
 if(i==j) {
 s32 less;
@@ -5600,16 +5602,11 @@ s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
     return fn_80365934(arg0, arg1, arg2, temp_r3);
 }
 
-#pragma opt_lifetimes off
-#pragma opt_lifetimes off
-#pragma opt_lifetimes off
-#pragma opt_lifetimes off
-#pragma opt_propagation off
 s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3) {
 extern const f32 lbl_80575690;
 f32 temp_f2;
-u16 var_r8;
 u16 var_r7;
+u16 var_r8;
 if(M2C_FIELD(arg0,s32*,0xE44)==0)return 0;
 var_r8=0;var_r7=0;
 if(arg3&1)var_r8=1;
@@ -5623,8 +5620,8 @@ if(arg3&128)var_r7+=8;
 temp_f2=lbl_80575690/(f32)M2C_FIELD(arg0,u16*,0xDE6);
 M2C_FIELD(arg1,f32*,0)=temp_f2*(f32)(var_r7*M2C_FIELD(arg0,u16*,0xDE8));
 M2C_FIELD(arg1,f32*,4)=temp_f2*(f32)(var_r8*M2C_FIELD(arg0,u16*,0xDE8));
-M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE0)+var_r7*M2C_FIELD(arg0,u16*,0xDE8));
-M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE2)+var_r8*M2C_FIELD(arg0,u16*,0xDE8));
+M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(var_r7*M2C_FIELD(arg0,u16*,0xDE8)+M2C_FIELD(arg0,u16*,0xDE0));
+M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(var_r8*M2C_FIELD(arg0,u16*,0xDE8)+M2C_FIELD(arg0,u16*,0xDE2));
 return M2C_FIELD(arg0,s32*,0xE44);
 }
 #pragma opt_propagation on
