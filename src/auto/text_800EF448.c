@@ -22,11 +22,15 @@ typedef struct ActorPreset {
     s32 unk18;
 } ActorPreset;
 /* The pooled .rodata blob fn_8011EEE8 points four actor tables into. */
+typedef struct { u8 b[0x38]; } Tab803BD190_0;
+typedef struct { u8 b[0x2A0]; } Tab803BD190_1;
+typedef struct { u8 b[0x1C]; } Tab803BD190_2;
+typedef struct { u8 b[0x1C]; } Tab803BD190_3;
 typedef struct Data803BD190 {
-    u8 t0[0x38];
-    u8 t1[0x2A0];
-    u8 t2[0x1C];
-    u8 t3[0x1C];
+    Tab803BD190_0 t0;
+    Tab803BD190_1 t1;
+    Tab803BD190_2 t2;
+    Tab803BD190_3 t3;
 } Data803BD190;
 typedef struct Data80128778 {
     u8 r0[5][0x1C];
@@ -16065,31 +16069,9 @@ else resource=(u8*)M2C_FIELD(entry,void**,0)+0;
 }else resource=NULL;
 }
         res = M2C_FIELD(resource, s32 *, 4);
-owner=M2C_FIELD(arg0,void**,0x2C);
-if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
-else {
-index=fn_801B2D10(owner,0x44);
-data=M2C_FIELD(owner,void**,0x21C);
-if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8))entry=NULL;
-else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
-if(entry) {
-if(M2C_FIELD(entry,u8*,9)<=0) resource=NULL;
-else resource=(u8*)M2C_FIELD(entry,void**,4)+0;
-}else resource=NULL;
-}
+        resource=(void*)GetActorEffectId17888(M2C_FIELD(arg0,void**,0x2C),0x44,0);
         eff = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 1);
-owner=M2C_FIELD(arg0,void**,0x2C);
-if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
-else {
-index=fn_801B2D10(owner,0x44);
-data=M2C_FIELD(owner,void**,0x21C);
-if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8))entry=NULL;
-else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
-if(entry) {
-if(M2C_FIELD(entry,u8*,9)<=1) resource=NULL;
-else resource=(u8*)M2C_FIELD(entry,void**,4)+12;
-}else resource=NULL;
-}
+        resource=(void*)GetActorEffectId17888(M2C_FIELD(arg0,void**,0x2C),0x44,1);
         effect2.p = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 0);
         if (res == 0 || eff == NULL || effect2.p == NULL) break;
         fn_801B27DC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C), res);
@@ -16158,44 +16140,11 @@ else resource=(u8*)M2C_FIELD(entry,void**,0)+40;
 }else resource=NULL;
 }
         res2 = M2C_FIELD(resource, s32 *, 4);
-owner=M2C_FIELD(arg0,void**,0x2C);
-if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
-else {
-index=fn_801B2D10(owner,0x45);
-data=M2C_FIELD(owner,void**,0x21C);
-if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8))entry=NULL;
-else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
-if(entry) {
-if(M2C_FIELD(entry,u8*,9)<=0) resource=NULL;
-else resource=(u8*)M2C_FIELD(entry,void**,4)+0;
-}else resource=NULL;
-}
+        resource=(void*)GetActorEffectId17888(M2C_FIELD(arg0,void**,0x2C),0x45,0);
         eff = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 1);
-owner=M2C_FIELD(arg0,void**,0x2C);
-if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
-else {
-index=fn_801B2D10(owner,0x45);
-data=M2C_FIELD(owner,void**,0x21C);
-if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8))entry=NULL;
-else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
-if(entry) {
-if(M2C_FIELD(entry,u8*,9)<=1) resource=NULL;
-else resource=(u8*)M2C_FIELD(entry,void**,4)+12;
-}else resource=NULL;
-}
+        resource=(void*)GetActorEffectId17888(M2C_FIELD(arg0,void**,0x2C),0x45,1);
         effect2.p = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 0);
-owner=M2C_FIELD(arg0,void**,0x2C);
-if(!M2C_FIELD(owner,void**,0x21C)) resource=NULL;
-else {
-index=fn_801B2D10(owner,0x45);
-data=M2C_FIELD(owner,void**,0x21C);
-if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8))entry=NULL;
-else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
-if(entry) {
-if(M2C_FIELD(entry,u8*,9)<=2) resource=NULL;
-else resource=(u8*)M2C_FIELD(entry,void**,4)+24;
-}else resource=NULL;
-}
+        resource=(void*)GetActorEffectId17888(M2C_FIELD(arg0,void**,0x2C),0x45,2);
         eff3 = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), (s32)resource, 0x2710, 0);
         if (res == 0 || res2 == 0 || eff == NULL || effect2.p == NULL || eff3 == NULL) break;
         o = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C);
@@ -16299,16 +16248,7 @@ p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,1,0);
 o=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x88):NULL;
 fn_801C410C(o,M2C_FIELD(p,s32*,0x90),4,0);
 }
-owner=M2C_FIELD(arg0,void**,0x2C);
-if(!M2C_FIELD(owner,void**,0x21C))resource=NULL;
-else{
-index=fn_801B2D10(owner,0x43);
-data=M2C_FIELD(owner,void**,0x21C);
-if(index>=M2C_FIELD(M2C_FIELD(data,void**,0x18),u32*,8))entry=NULL;
-else entry=(u8*)M2C_FIELD(data,void**,0x1C)+index*12;
-if(entry){if(!M2C_FIELD(entry,u8*,9))resource=NULL;else resource=M2C_FIELD(entry,void**,4);}
-else resource=NULL;
-}
+resource=(void*)GetActorEffectId17888(M2C_FIELD(arg0,void**,0x2C),0x43,0);
 eff=fn_801B3700(M2C_FIELD(arg0,void**,0x2C),(s32)resource,0x2B5C,1);
 if(eff)fn_801B3040(eff,M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x46C),s32*,0x90),-1);
 M2C_FIELD(arg0,s32*,0x34)=5;
@@ -16432,7 +16372,7 @@ if(M2C_FIELD(arg0,s32*,0xF8)){
 p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,6,0);
 if(p){fn_801CBE8C((s32)p);fn_801CAC58(p);}}
 M2C_FIELD(arg0,s32*,0x34)=11;
-M2C_FIELD(arg0,u32*,0x4)|=0x8000000;
+M2C_FIELD(arg0,u32*,4)|=0x8000000;
 }
 break;
     }
