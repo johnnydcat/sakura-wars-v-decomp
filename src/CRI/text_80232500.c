@@ -4466,12 +4466,11 @@ s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s
 #pragma cplusplus reset
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
-s32 mix1,hist3,hist1,hist2,hist4,i;
+s32 t,hist3,hist1,hist2,hist4,i;
 s32 b2;
 s16 x1,x2;
 s32 blocks;
 s16 sample1,sample2;
-s32 hi1,lo1,lo2;
 s32 b1;
 s32 mix2,j;
 s8 *p=(s8*)arg0;
@@ -4487,19 +4486,18 @@ x2=((sample2^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
 p+=2;
 for(j=0;j<16;j++){
 b1=p[0];b2=p[0x12];p++;
-hi1=b1>>4;
-hist2=((arg6*hist1+arg7*hist2)>>12)+hi1*x1;
+t=b1>>4;
+hist2=((arg6*hist1+arg7*hist2)>>12)+t*x1;
 if((u32)(hist2+0x8000)>0xFFFF) {if(hist2 < -0x8000) hist2=-0x8000;else if(hist2>0x7FFF) hist2=0x7FFF;}
 hist4=((arg6*hist3+arg7*hist4)>>12)+(b2>>4)*x2;
 if((u32)(hist4+0x8000)>0xFFFF) {if(hist4 < -0x8000) hist4=-0x8000;else if(hist4>0x7FFF) hist4=0x7FFF;}
-mix1=(hist2+hist4)*7/10;
-if((u32)(mix1+0x8000)>0xFFFF) {if(mix1 < -0x8000) mix1=-0x8000;else if(mix1>0x7FFF) mix1=0x7FFF;}
-lo2=lbl_803CC5B8[b2&15];
-outB[0]=mix1;outA[0]=mix1;
-lo1=lbl_803CC5B8[b1&15];
-hist1=((arg6*hist2+arg7*hist1)>>12)+lo1*x1;
+t=(hist2+hist4)*7/10;
+if((u32)(t+0x8000)>0xFFFF) {if(t < -0x8000) t=-0x8000;else if(t>0x7FFF) t=0x7FFF;}
+outB[0]=t;outA[0]=t;
+t=lbl_803CC5B8[b2&15];b1=lbl_803CC5B8[b1&15];
+hist1=((arg6*hist2+arg7*hist1)>>12)+b1*x1;
 if((u32)(hist1+0x8000)>0xFFFF) {if(hist1 < -0x8000) hist1=-0x8000;else if(hist1>0x7FFF) hist1=0x7FFF;}
-hist3=((arg6*hist4+arg7*hist3)>>12)+lo2*x2;
+hist3=((arg6*hist4+arg7*hist3)>>12)+t*x2;
 if((u32)(hist3+0x8000)>0xFFFF) {if(hist3 < -0x8000) hist3=-0x8000;else if(hist3>0x7FFF) hist3=0x7FFF;}
 mix2=(hist1+hist3)*7/10;
 if((u32)(mix2+0x8000)>0xFFFF) {if(mix2 < -0x8000) mix2=-0x8000;else if(mix2>0x7FFF) mix2=0x7FFF;}
