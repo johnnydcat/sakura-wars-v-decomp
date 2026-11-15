@@ -7292,11 +7292,13 @@ void fn_802519E0(M2C_UNK arg0, s32 arg1) {
 
 #pragma opt_common_subs on
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma cplusplus off
 void fn_802519EC(void *arg0);
 #pragma cplusplus reset
 void fn_802519EC(void *arg0) {
+typedef struct CriErrSub { u8 pad[0x68]; s32 code; } CriErrSub;
+typedef struct CriErrTop { u8 pad[0x10]; CriErrSub sub[1]; } CriErrTop;
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
@@ -7326,7 +7328,7 @@ fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
 fn_8022CDB0();fn_802426C4();fn_802418A4();fn_80243A18();
-if(fn_8024E7F0()!=0) {M2C_FIELD(g+16,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
+if(fn_8024E7F0()!=0) {((CriErrTop *)g)->sub[0].code=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
 fn_80251C54(cfg);
 lbl_80471D8C=0;
 if(fn_80251E80((s32)(M2C_FIELD(constants,f32 *,0x320)* *(f32 *)config+M2C_FIELD(constants,f32 *,0x31C)))!=0) fn_8024E658((s32)(lbl_803CFFB0+0x4C));
