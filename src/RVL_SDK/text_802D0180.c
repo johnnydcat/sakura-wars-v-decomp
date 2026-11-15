@@ -2028,7 +2028,6 @@ fn_802D33E0((s32)(base+0x8B0));
 fn_802E1240(fn_802D0620);
 }
 }
-#pragma pop
 #pragma scheduling 7400
 
 #pragma opt_lifetimes reset
