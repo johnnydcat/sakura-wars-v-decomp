@@ -2559,7 +2559,6 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
         OSRegisterVersion(lbl_8056F818);
     }
 }
-#pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma push
 #pragma optimization_level 3
