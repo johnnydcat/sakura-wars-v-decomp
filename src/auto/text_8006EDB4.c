@@ -94,7 +94,6 @@ static inline void InitTableD8006EDB4(u8 *g) {
 }
 #pragma pop
 #pragma push
-#pragma global_optimizer off
 #pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
