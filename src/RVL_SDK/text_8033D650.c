@@ -1111,6 +1111,7 @@ void fn_8033D670(s32 arg0, f32 farg0, f32 farg1) {
 }
 
 #pragma push
+#pragma scheduling 603
 #pragma global_optimizer off
 void fn_8033D690(void *arg0) {
     f32 scale, inv;
@@ -1125,7 +1126,6 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
     hi=lbl_805754BC;
     zero=lbl_805754A8;
-    scale=M2C_FIELD(arg0, f32 *, 0xd0);
     M2C_FIELD(arg0, f32 *, 0x528)=minus+lbl_8056F844;
     M2C_FIELD(arg0, f32 *, 0x530)=one-lbl_8056F844;
     M2C_FIELD(arg0, f32 *, 0x52c)=lo+lbl_8056F844;
@@ -1136,6 +1136,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x548)=lbl_80570684;
     sensitivity=lbl_80570680;
     M2C_FIELD(arg0, f32 *, 0x544)=sensitivity;
+    scale=M2C_FIELD(arg0, f32 *, 0xd0);
     inv=sensitivity/scale;
     M2C_FIELD(arg0,s32 *,8)=clear;
     M2C_FIELD(arg0,s32 *,4)=clear;
