@@ -5259,7 +5259,6 @@ void fn_8026B7B4(void) {
  }
  fn_8026B944();
 }
-#pragma global_optimizer reset
 #pragma dont_inline reset
 #pragma cplusplus off
 void fn_8026B920(void *arg0);
