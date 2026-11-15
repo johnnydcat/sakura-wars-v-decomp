@@ -774,7 +774,6 @@ extern "C" void fn_8032FA10(void *arg0) {
 #undef TAIL
 }
 #pragma cplusplus reset
-#pragma global_optimizer reset
 
 void fn_80330360(u8 *arg0, const u8 *arg1, const u8 *arg2) {
     arg0[0] = arg1[0];
