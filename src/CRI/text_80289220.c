@@ -8966,8 +8966,8 @@ done:
     }
     if (ret != 0) {
         M2C_FIELD(arg0, s32 *, 0x20) = arg1;
-        M2C_FIELD(arg0, s16 *, 0x38) = 2;
-        M2C_FIELD(arg0, s16 *, 0x36) = 1;
+        M2C_FIELD(arg0, u16 *, 0x38) = 2;
+        M2C_FIELD(arg0, u16 *, 0x36) = 1;
         M2C_FIELD(arg0, s32 *, 0x24) = 0;
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = ret;
@@ -9490,7 +9490,8 @@ for(;n>0;n--,p++) {u8 c=*p; if((u8)(c-'a')<=25U) *p=c-32;}
 if(fn_8028BF1C((s32)name,0)) return NULL;
 {
 u8 *p=base;
-for(index=0;index<count;p+=0x34,index++) if(!M2C_FIELD(p,s8*,0x16)) break;
+index=0;
+while(index<count) { if(!M2C_FIELD(p,s8*,0x16)) break; p+=0x34; index++; }
 }
 if(index>=count) return NULL;
 count=index*0x34;
@@ -9522,6 +9523,7 @@ return NULL;
 }
 return entry;
 }
+#pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 #pragma opt_propagation reset
@@ -11898,12 +11900,14 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  arg1[5]=mid;
  arg1[6]=hash;
  arg1[7]=hi;
- for(k=0;k<8;k+=2) {
+ k=0;
+ do {
  fn_80291C34(arg1+k,2,&a,&b,&c);
  v=a;
  arg1[k+1]=v;
  arg1[k]=(s32)v>>8;
- }
+ k+=2;
+ } while(k<8);
  return 0;
 }
 #pragma opt_lifetimes reset
