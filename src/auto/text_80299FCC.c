@@ -1335,7 +1335,6 @@ cur->notify(begin,end);
 }
 }
 #pragma cplusplus on
-template void NotifyRangeAggregateT<NotifyNode>(s32, s32);
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 #pragma opt_lifetimes on
