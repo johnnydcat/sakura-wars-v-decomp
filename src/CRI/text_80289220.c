@@ -9465,7 +9465,6 @@ u8 *fn_8028BF1C(s32 arg0, s32 arg1) {
 #pragma opt_propagation off
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
-#pragma opt_strength_reduction off
 #pragma cplusplus off
 void * fn_8028C014(s8 *name, s32 value);
 #pragma cplusplus reset
@@ -9491,8 +9490,7 @@ for(;n>0;n--,p++) {u8 c=*p; if((u8)(c-'a')<=25U) *p=c-32;}
 if(fn_8028BF1C((s32)name,0)) return NULL;
 {
 u8 *p=base;
-index=0;
-while(index<count) { if(!M2C_FIELD(p,s8*,0x16)) break; p+=0x34; index++; }
+for(index=0;index<count;p+=0x34,index++) if(!M2C_FIELD(p,s8*,0x16)) break;
 }
 if(index>=count) return NULL;
 count=index*0x34;
