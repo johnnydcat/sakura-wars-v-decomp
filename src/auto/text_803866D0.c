@@ -699,6 +699,10 @@ static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
 
+static inline s32 BlendLookup(const s32 *table, u32 idx) {
+    return table[idx];
+}
+
 static inline f32 SwapF32(f32 v) {
     u32 w = __lwbrx(&v, 0);
     return *(f32 *) &w;
@@ -8049,6 +8053,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noDst;
     s32 noOp;
     const BlendTbl *tbl;
+    const s32 *tp;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -8100,21 +8105,24 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl->dst[(flags >> 13) & 3];
+            tp = tbl->dst;
+            v = tp[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 16) & 0xF];
+            tp = tbl->src;
+            v = tp[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 21) & 3];
+            tp = tbl->op;
+            v = tp[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
