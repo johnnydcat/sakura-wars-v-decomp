@@ -3489,6 +3489,7 @@ void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32
 #pragma cplusplus off
 void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32 arg6);
 #pragma cplusplus reset
+#pragma pool_data on
 void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32 arg6) {
 extern s32 lbl_80411EC0[];
 s32 sb,ch,k;
