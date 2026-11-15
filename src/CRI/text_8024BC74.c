@@ -826,6 +826,11 @@ typedef struct CriConfig80 { s32 words[20]; } CriConfig80;
 extern CriConfig80 lbl_80413728, lbl_80413778, lbl_804137C8;
 #pragma push
 #pragma sdata_threshold 0
+#pragma sbss_threshold 0
+static s32 lbl_8046E678[10] = {1};
+#pragma pop
+#pragma push
+#pragma sdata_threshold 0
 extern s32 lbl_8046E67C;
 #pragma pop
 extern s32 lbl_8046E680[];
@@ -9673,7 +9678,6 @@ s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
     s32 h0, h1, h2, h3, h4, h5;
-    u32 off;
     s64 *a;
     s64 *b;
     u8 *desc;
@@ -9681,9 +9685,8 @@ s32 fn_802559F8(void *arg0) {
     CreateFn create;
     s32 size, flags, handle;
 
-    off = 0x88;
     a = (s64 *) arg0;
-    b = (s64 *) ((u8 *) arg0 + off);
+    b = (s64 *) ((u8 *) arg0 + 0x88);
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
