@@ -15444,7 +15444,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma peephole off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
-    s32 b, a, c, d, f, e, g, h;
+    s32 b, a, c, d, e, f, g, h;
     s32 x;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
@@ -16259,7 +16259,7 @@ void fn_803A5854(void *arg0) {
     }
 }
 
-const f64 lbl_80575C18 = 4503599627370496.0;
+const f64 lbl_80575C18 = 4503601774854144.0; /* 0x4330000080000000: signed int->double bias, the game's bytes */
 f32 fn_803A58AC(s32 arg0, s32 arg1) {
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
@@ -17402,7 +17402,7 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     st = &s;
     do {
 p=st->current; word=*(u32*)p; hdr=__lwbrx(&word,0);
-num=(hdr>>16)&255; kind=hdr&0x7F000000; st->kind=kind; st->immediate=hdr&65535;
+num=(hdr>>16)&255; st->kind=hdr&0x7F000000; st->immediate=hdr&65535;
 if(!num)num=256;
 st->num=num;
 switch(kind=st->kind) {
