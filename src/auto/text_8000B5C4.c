@@ -13966,7 +13966,8 @@ end:
  return obj;
 }
  #pragma scheduling reset
- 
+#pragma opt_store_scheduling reset
+
  #pragma opt_common_subs off
 void fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
     M2C_UNK fn_8039E528(f32 *, void *);
