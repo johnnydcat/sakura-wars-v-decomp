@@ -16448,7 +16448,6 @@ return arg0;
 fail: M2C_FIELD(arg0,u32*,4)|=0x40000000;
 return arg0;
 }
-#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
