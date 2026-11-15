@@ -12780,17 +12780,6 @@ void *fn_8016F164(void *arg0, s32 arg1, s32 arg2) {
 
 s32 fn_801CD7AC(void *);
 s32 fn_801CD8C4(void *, void *, s32);
-static inline void ReadIndices16D1F8(void *arg0, s32 *dst, ScriptWord16D1F8 *a, ScriptWord16D1F8 *b, ScriptWord16D1F8 *c) {
-    s32 *w;
-    s32 k;
-    dst[0] = fn_801CD8C4(arg0, a, fn_801CD7AC(arg0));
-    w = dst;
-    for (k = 0; k < 2; k++) {
-        *++w = fn_801CD8C4(arg0, b, fn_801CD7AC(arg0));
-    }
-    dst[3] = fn_801CD8C4(arg0, c, fn_801CD7AC(arg0));
-}
-
 static inline void ReadEntryIndices16D1F8(void *arg0, s32 *e, ScriptWord16D1F8 *a, ScriptWord16D1F8 *b, ScriptWord16D1F8 *c) {
     s32 k;
     s32 *p;
