@@ -14084,9 +14084,9 @@ f32 fn_800233F0(s32 arg0) {
 extern "C" f32 fn_80023428(void) {
     f32 fn_80381588(u8);
     extern const u8 lbl_803B7918[256];
-    extern u8 lbl_8056FDC0;
+    extern const u8 lbl_8056FDC0;
     extern const f32 lbl_80570FDC;
-    return lbl_80570FDC * fn_80381588(lbl_803B7918[++lbl_8056FDC0]);
+    return lbl_80570FDC * fn_80381588(lbl_803B7918[++*(u8 *)&lbl_8056FDC0]);
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
