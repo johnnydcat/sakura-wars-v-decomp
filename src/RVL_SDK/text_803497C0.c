@@ -120,6 +120,7 @@ extern u32 lbl_80575568, lbl_8057556C;
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
 #endif
 void OSFatal(GXColor, GXColor, const char *);
+static inline void FatalColorsOSInit(GXColor background, GXColor foreground, const char *message) { OSFatal(foreground, background, message); }
 extern s32 AreWeInitialized_805706C4, __DVDLongFileNameFlag, __PADSpec, __OSInIPL, __OSInNandBoot, __OSInReboot, __OSIsGcam;
 extern u32 BI2DebugFlagHolder_805706E8;
 extern u64 __OSStartTime;
