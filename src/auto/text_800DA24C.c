@@ -9763,28 +9763,28 @@ void fn_800E5C68(s32 arg0) {
 
     e = &lbl_803BB5B8[arg0];
     n = (e->count + 8) / 9;
-    fn_8000ECA8(&lbl_803BB628[0x18], lbl_803F7308[arg0]);
+    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
-        fn_8000ECA8(&lbl_803BB628[0x31], i + 1);
+        fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
         for (j = 0; j < 3; j++) {
             str = NULL;
             offset = i * 0x7E + j * 0x2A;
             for (k = 0, ko = 0; k < 3; k++, ko += 0xE) {
                 if (fn_800785A0(*(s16 *)&t.value[ko + offset]) != 0) {
-                    fn_803AC8AC(&str, &lbl_803BB628[0x42], *(s16 *)&t.value[ko + offset]);
+                    fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&t.value[ko + offset]);
                 } else {
-                    fn_803AC8AC(&str, &lbl_803BB628[0x49]);
+                    fn_803AC8AC(&str, lbl_803BB628 + 0x49);
                 }
             }
-            fn_8000ECA8(&lbl_803BB628[0x51], str ? (void *)((u8 *)str + 0xC) : lbl_8056FC10);
+            fn_8000ECA8(lbl_803BB628 + 0x51, str ? (void *)((u8 *)str + 0xC) : lbl_8056FC10);
             p = str;
             if (p && --p->ref == 0) {
                 fn_8037D0E8(p, 0);
             }
         }
     }
-    fn_8000ECA8(&lbl_803BB628[0x54]);
+    fn_8000ECA8(lbl_803BB628 + 0x54);
 }
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -10216,6 +10216,7 @@ case 1: b=0;fn_8009429C(arg0,&b);break;
 }
 
 #pragma global_optimizer off
+#pragma ANSI_alias on
 void fn_800E6F10(void *arg0) {
     s32 fn_80095D1C(s32);
     s32 fn_80010730(void);
@@ -10241,8 +10242,8 @@ void fn_800E6F10(void *arg0) {
     s32 sp24, sp20, sp1C, sp18;
     f32 sp14, sp10;
     s32 spC, sp8;
-    s32 v;
-    s32 w;
+    s16 v;
+    s16 w;
     s32 snd;
 
     obj121 = fn_80095D1C(0x121);
