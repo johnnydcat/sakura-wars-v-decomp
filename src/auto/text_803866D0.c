@@ -886,8 +886,8 @@ static inline u64 SwapU64D3(u64 v) {
 
 static inline u64 SwapU64D4(u64 v) {
     union { u64 q; u32 w[2]; } r;
-    u32 a;
     u32 b;
+    u32 a;
     a = ((u32 *)&v)[0];
     r.w[1] = SwapU32(a);
     b = ((u32 *)&v)[1];
@@ -1064,7 +1064,7 @@ Color4f lbl_80439BA8 = {1.0f, 1.0f, 1.0f, 1.0f};
 
 #pragma push
 s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
-M2C_UNK __cvt_fp2unsigned();
+M2C_UNK fn_802158B4();
 M2C_UNK fn_80312C50(s32,s32,s32,s32,s32,s32); M2C_UNK fn_80312EA0(u8);
 M2C_UNK fn_803133F0(void); M2C_UNK fn_80313CE0(s32); M2C_UNK fn_80313F20(u16,u16,u16,u16); M2C_UNK fn_80313F90(u16,u16,s32,s32); M2C_UNK fn_80314590(s32,u8);
 M2C_UNK fn_80314AA0(s32); M2C_UNK fn_80314AD0(s32,s32,s32,s32,s32,s32,s32); M2C_UNK fn_80315350(u8*,s32);
@@ -1099,6 +1099,8 @@ extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758B
     f32 temp_f2_3;
     f32 temp_f2_5;
     f32 temp_f31_2;
+    f32 temp_f3;
+    f32 temp_f4_2;
     f32 temp_f31;
     f32 temp_f30;
     f32 var_f30;
@@ -1233,8 +1235,8 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1_3;view[3]=temp_f2_2;
         fn_80386730(view);
         fn_803869B0((s32) view[2], (s32) view[3]);
         render=lbl_8056E500;
-        temp_r31 = __cvt_fp2unsigned(M2C_FIELD(render,f32*,0x8));
-        temp_r3 = __cvt_fp2unsigned(M2C_FIELD(render,f32*,0xC));
+        temp_r31 = fn_802158B4(M2C_FIELD(render,f32*,0x8));
+        temp_r3 = fn_802158B4(M2C_FIELD(render,f32*,0xC));
         var_r23 = temp_r3;
         if ((s32) M2C_FIELD(lbl_8056E020,s32*,0x64) == 0) {
             var_r23 = temp_r3 >> 1U;
@@ -1247,7 +1249,8 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1_3;view[3]=temp_f2_2;
 for (; var_f29 <= temp_f30; var_f29 += temp_f31) {
             temp_f28 = var_f29 * M2C_FIELD(render,f32*,0x34);
             temp_f28 *= M2C_FIELD(lbl_8056FAF0,f32*,0x4);
-            temp_f0 = lbl_8056FAE8 * ((temp_f31 - (var_f29 / temp_f30)) * M2C_FIELD(arg4,f32*,0x8));
+            temp_f3 = M2C_FIELD(arg4,f32*,0x8) * (temp_f31 - (var_f29 / temp_f30));
+            temp_f0 = lbl_8056FAE8 * temp_f3;
             color.r = temp_f0;
             color.g = temp_f0;
             color.b = temp_f0;
@@ -1277,7 +1280,8 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1_4;view[3]=temp_f2_3;
 for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             temp_f28_2 = var_f30 * M2C_FIELD(render,f32*,0x30);
             temp_f28_2 *= M2C_FIELD(lbl_8056FAF0,f32*,0x0);
-            temp_f0_2 = lbl_8056FAE8 * ((temp_f29 - (var_f30 / temp_f31_2)) * M2C_FIELD(arg4,f32*,0x8));
+            temp_f4_2 = M2C_FIELD(arg4,f32*,0x8) * (temp_f29 - (var_f30 / temp_f31_2));
+            temp_f0_2 = lbl_8056FAE8 * temp_f4_2;
             color.r = temp_f0_2;
             color.g = temp_f0_2;
             color.b = temp_f0_2;
@@ -10915,6 +10919,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     extern u8 lbl_8056EA90[];
     extern const u8 lbl_803DB7D0[];
     extern const f32 lbl_80575A68;
+    typedef struct B7D0Line8039BBA8 { u32 a, b, c, d; } B7D0Line8039BBA8;
     u8 *p31, *p30, *p29, *p28, *p27, *p26, *p25, *p24;
     u8 *p23b, *p22b;
     u32 count, mask;
@@ -10942,7 +10947,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         if (M2C_FIELD(base020, u32 *, 0xAC) & 4) {
             fn_803A0C68(base678 + 0x78, base020 + 0xE8);
         } else {
-            fn_803A0C68(base678 + 0x78, baseB7D0 + 0x0);
+            fn_803A0C68(base678 + 0x78, (const void *) &((const B7D0Line8039BBA8 *) baseB7D0)[0]);
         }
     }
     if (M2C_FIELD(base020, u32 *, 0xB0) & 8) {
@@ -10950,7 +10955,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         if (M2C_FIELD(base020, u32 *, 0xAC) & 8) {
             fn_803A0C68(base678 + 0x88, base020 + 0xF8);
         } else {
-            fn_803A0C68(base678 + 0x88, baseB7D0 + 0x10);
+            fn_803A0C68(base678 + 0x88, (const void *) &((const B7D0Line8039BBA8 *) baseB7D0)[1]);
         }
     }
     p20 = base020 + 0x108;
@@ -15009,7 +15014,7 @@ void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, voi
 #pragma global_optimizer off
 void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)()) {
     extern u8 lbl_803DB958[];
-    s32 callback5 = (s32)arg5;
+    void (*callback5)() = arg5;
     s32 obj2 = arg2;
     s32 obj1 = arg1;
     void (*callback4)() = arg4;
@@ -15032,14 +15037,14 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
     if (width >= count) {
         do {
             for (i=0; i<count && remaining>0; i++,remaining--,dest+=16)
-                fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,callback5);
+                fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)callback5);
             if (i<width) dest += (width-i)*16;
         } while (remaining>0);
         return;
     }
     do {
         for (i=0; i<width && remaining>0; i++,remaining--,dest+=16)
-            fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,callback5);
+            fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)callback5);
         for (; i<count && remaining>0; i++,remaining--,dest+=16)
             fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)fn_803A2C60);
     } while (remaining>0);
