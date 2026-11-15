@@ -33596,12 +33596,13 @@ if(M2C_FIELD(config,s32*,0x50)>=0 && !fn_8019AD50(M2C_FIELD(config,s32*,0x50)))r
  if(!found)return 0;
  }
 }
-return 1;
-}
+ return 1;
+ }
 
-#pragma push
-#pragma cplusplus on
-extern "C" void fn_801C6F0C(void *arg0) {
+ #pragma dont_inline on
+ #pragma push
+ #pragma cplusplus on
+ extern "C" void fn_801C6F0C(void *arg0) {
     extern void *lbl_8056FFBC;
     extern u8 lbl_8044AF00[];
     s32 fn_801BFF68(void *, s32);
