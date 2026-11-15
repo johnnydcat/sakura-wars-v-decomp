@@ -2,7 +2,17 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct Vec3_801DF368 { s32 x,y,z; } Vec3_801DF368;
-u32 lbl_804083F0[20] = {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10081000, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+typedef struct Data_804083F0 {
+    u32 unk0, unk4;
+    Vec3_801DF368 unk8;
+    u32 unk14, unk18;
+    Vec3_801DF368 unk1C;
+    u32 unk28, unk2C;
+    Vec3_801DF368 unk30;
+    u32 unk3C, unk40;
+    Vec3_801DF368 unk44;
+} Data_804083F0;
+Data_804083F0 lbl_804083F0 = {1, 0, {0, 0, 0}, 0, 0, {0, 0, 0}, 0x10081000, 0, {0, 0, 0}, 0, 0, {0, 0, 0}};
 static u8 lbl_80408440[0x40] = {1};
 static Vec3_801DF368 lbl_80408480 = {1,1,1};
 static Vec3_801DF368 lbl_8040848C = {1,1,1};
