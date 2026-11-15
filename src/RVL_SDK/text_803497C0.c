@@ -127,7 +127,7 @@ extern u8 __ArenaLo[], __ArenaHi[], _stack_addr[];
 extern char *__OSVersion;
 #pragma push
 #pragma pool_data on
-s32 __OSRebootParams[7];
+static s32 __OSRebootParams[7];
 static u8 OSDriveInfo[32] __attribute__((aligned(32)));
 static u8 OSInquiryBlock[48];
 #pragma pop
