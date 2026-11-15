@@ -10,42 +10,47 @@ typedef struct {
 
 NameEntry lbl_8044BB58[7];
 
-static inline void NameEntry_init(NameEntry *e, char *name, s32 id, s32 flag) {
+static inline void NameEntry_init(char *name, s32 id, s32 flag, NameEntry *e) {
     e->name = name;
     e->id = id;
     e->flag = flag;
 }
 
 #pragma use_lmw_stmw on
-#pragma push
-void fn_801FF168(void) {
-    extern char lbl_803C8DD8[];
-    char *n3 = lbl_803C8DD8 + 0x1C3;
-    char *n4 = lbl_803C8DD8 + 0x1CB;
-    char *n5 = lbl_803C8DD8 + 0x1D3;
-    char *n6 = lbl_803C8DD8 + 0x1DB;
-    char *n7 = lbl_803C8DD8 + 0x1E3;
-    lbl_8044BB58[0].name = lbl_803C8DD8 + 0x1B3;
-    lbl_8044BB58[0].id = 1;
-    lbl_8044BB58[0].flag = 1;
-    lbl_8044BB58[1].name = lbl_803C8DD8 + 0x1BB;
-    lbl_8044BB58[1].id = 2;
-    lbl_8044BB58[1].flag = 1;
-    lbl_8044BB58[2].name = n3;
-    lbl_8044BB58[2].id = 3;
-    lbl_8044BB58[2].flag = 1;
-    lbl_8044BB58[3].name = n4;
-    lbl_8044BB58[3].id = 4;
-    lbl_8044BB58[3].flag = 1;
-    lbl_8044BB58[4].name = n5;
-    lbl_8044BB58[4].id = 5;
-    lbl_8044BB58[4].flag = 1;
-    lbl_8044BB58[5].name = n6;
-    lbl_8044BB58[5].id = 6;
-    lbl_8044BB58[5].flag = 1;
-    lbl_8044BB58[6].name = n7;
-    lbl_8044BB58[6].id = 7;
-    lbl_8044BB58[6].flag = 1;
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+void fn_801FF168(void)
+{
+  extern char lbl_803C8DD8[];
+  char *s = lbl_803C8DD8;
+  s32 new_var;
+  char *n0 = s + 0x1b3;
+  char *n1;
+  char *n2 = s + 0x1c3;
+  char *n3 = s + 0x1cb;
+  char *n4 = s + 0x1d3;
+  char *n5 = s + 0x1db;
+  char *n6 = s + 0x1e3;
+  new_var = (lbl_8044BB58[1].flag = 1);
+  lbl_8044BB58[0].name = n0;
+  lbl_8044BB58[0].flag = new_var;
+  lbl_8044BB58[1].name = s + 0x1bb;
+  lbl_8044BB58[6 * 0].id = 1;
+  lbl_8044BB58[1].id = 2;
+  lbl_8044BB58[2].name = n2;
+  lbl_8044BB58[2].id = 3;
+  lbl_8044BB58[2].flag = 1;
+  lbl_8044BB58[3].name = n3;
+  lbl_8044BB58[3].id = 4;
+  lbl_8044BB58[3].flag = 1;
+  lbl_8044BB58[4].name = n4;
+  lbl_8044BB58[4].id = 5;
+  lbl_8044BB58[4].flag = 1;
+  lbl_8044BB58[5].name = n5;
+  lbl_8044BB58[5].id = 6;
+  lbl_8044BB58[5].flag = 1;
+  lbl_8044BB58[6].name = n6;
+  lbl_8044BB58[6].id = 7;
+  lbl_8044BB58[6].flag = 1;
 }
-#pragma pop
-#pragma use_lmw_stmw reset
+#pragma opt_propagation reset
