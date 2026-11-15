@@ -3089,7 +3089,8 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 pair[2];
+    u16 spA;
+    u16 sp8;
     u16 a;
     u16 b;
     s32 i;
@@ -3099,10 +3100,10 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     if (i != 0) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
-            pair[1] = p[1];
-            a = __lhbrx(&pair[1], 0);
-            pair[0] = p[0];
-            b = __lhbrx(&pair[0], 0);
+            spA = p[1];
+            a = __lhbrx(&spA, 0);
+            sp8 = p[0];
+            b = __lhbrx(&sp8, 0);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
@@ -17681,6 +17682,9 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
 #pragma scheduling reset
+static s32 ParseTrio_803A902C(void *info, s32 a, s32 b, s32 d) {
+    return fn_803A922C(info, &a, &b, &d);
+}
 #pragma scheduling 7400
 s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
