@@ -3512,58 +3512,69 @@ void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32
 void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32 arg6);
 #pragma cplusplus reset
 void fn_8023CD28(s32 arg0,void *arg1,void *arg2,void *arg3,s32 arg4,s32 arg5,s32 arg6) {
-
 extern s32 lbl_80411EC0[];
-s32 count=M2C_FIELD(arg1,s32*,4),bands=M2C_FIELD(arg1,s32*,16),bound=M2C_FIELD(arg1,s32*,20);
-u8 *table=M2C_FIELD(arg1,u8**,24);
-s32 channel,band; struct {s32 v;} offset = {0};u8 *scaleBase=(u8*)arg3+(arg4<<7);
-for(band=0;band<bands;band++,offset.v+=4,table+=384){
-f32 *out=(f32*)(arg5+offset.v),*base=out;
-s32 *alloc=(s32*)((u8*)arg2+offset.v),*scale=(s32*)(scaleBase+offset.v);
-for(channel=0;channel<(band<bound?count:1);alloc+=32,scale+=96,out+=96,channel++){
-s32 index=*alloc;
+s32 sb,ch,k;
+s32 (*alloc)[32]=arg2;
+s32 (*scale)[3][32]=arg3;
+f32 (*out)[3][32]=(void*)arg5;
+f32 *factors=(f32*)arg6;
+s32 n;
+s32 stereo,bound,sblimit;
+u8 (*table)[16][24];
+s32 value;
+stereo=M2C_FIELD(arg1,s32*,4);
+sblimit=M2C_FIELD(arg1,s32*,16);
+bound=M2C_FIELD(arg1,s32*,20);
+table=M2C_FIELD(arg1,u8(**)[16][24],24);
+for(sb=0;sb<sblimit;sb++){
+for(ch=0;ch<(sb<bound?stereo:1);ch++){
+s32 index=alloc[ch][sb];
 if(index){
-u8 *entry=table+index*24;
-f32 factor=((f32*)arg6)[*scale];
+u8 *entry=table[sb][index];
+f32 factor=factors[scale[ch][arg4][sb]];
 f32 mult,bias;
-s32 n,value;
 bias=M2C_FIELD(entry,f32*,20)*factor;
 mult=M2C_FIELD(entry,f32*,16)*factor;
 if(M2C_FIELD(entry,s32*,8)==3){
-n=M2C_FIELD(entry,s32*,4);
-if(n<=8){
-s32 shifted,mask;
-value=fn_8023B534((void*)arg0,n*3);
-shifted=value>>n;mask=lbl_80411EC0[n];
-out[64]=mult*CriConvSample3CD28(&ua,value&mask)+bias;
-out[32]=mult*CriConvSample3CD28(&ub,shifted&mask)+bias;
-out[0]=CriConvSample3CD28(&ua,shifted>>n)*mult+bias;
+s32 bits=M2C_FIELD(entry,s32*,4);
+if(bits<=8){
+s32 mask;
+value=fn_8023B534((void*)arg0,bits*3);
+mask=lbl_80411EC0[bits];
+out[ch][2][sb]=mult*CriConvSample3CD28(&ua,value&mask)+bias;
+value>>=bits;
+out[ch][1][sb]=mult*CriConvSample3CD28(&ub,value&mask)+bias;
+value>>=bits;
+out[ch][0][sb]=CriConvSample3CD28(&ua,value)*mult+bias;
 }else{
-out[0]=CriConvSample3CD28(&ub,fn_8023B534((void*)arg0,n))*mult+bias;
-out[32]=CriConvSample3CD28(&ua,fn_8023B534((void*)arg0,n))*mult+bias;
-out[64]=CriConvSample3CD28(&ub,fn_8023B534((void*)arg0,n))*mult+bias;
+value=fn_8023B534((void*)arg0,bits);
+out[ch][0][sb]=CriConvSample3CD28(&ub,value)*mult+bias;
+value=fn_8023B534((void*)arg0,bits);
+out[ch][1][sb]=CriConvSample3CD28(&ua,value)*mult+bias;
+value=fn_8023B534((void*)arg0,bits);
+out[ch][2][sb]=CriConvSample3CD28(&ub,value)*mult+bias;
 }
 }else{
 n=M2C_FIELD(entry,s32*,0);value=fn_8023B534((void*)arg0,M2C_FIELD(entry,s32*,4));
 if(n==3){
-out[0]=CriConvSample3CD28(&ua,value%3)*mult+bias;out[32]=CriConvSample3CD28(&ub,(value/3)%3)*mult+bias;out[64]=CriConvSample3CD28(&ua,((value/3)/3)%3)*mult+bias;
+out[ch][0][sb]=CriConvSample3CD28(&ua,value%3)*mult+bias;out[ch][1][sb]=CriConvSample3CD28(&ub,(value/3)%3)*mult+bias;out[ch][2][sb]=CriConvSample3CD28(&ua,((value/3)/3)%3)*mult+bias;
 }else if(n==5){
-out[0]=CriConvSample3CD28(&ub,value%5)*mult+bias;out[32]=CriConvSample3CD28(&ua,(value/5)%5)*mult+bias;out[64]=CriConvSample3CD28(&ub,((value/5)/5)%5)*mult+bias;
+out[ch][0][sb]=CriConvSample3CD28(&ub,value%5)*mult+bias;out[ch][1][sb]=CriConvSample3CD28(&ua,(value/5)%5)*mult+bias;out[ch][2][sb]=CriConvSample3CD28(&ub,((value/5)/5)%5)*mult+bias;
 }else if(n==9){
-out[0]=CriConvSample3CD28(&ua,value%9)*mult+bias;out[32]=CriConvSample3CD28(&ub,(value/9)%9)*mult+bias;out[64]=CriConvSample3CD28(&ua,((value/9)/9)%9)*mult+bias;
+out[ch][0][sb]=CriConvSample3CD28(&ua,value%9)*mult+bias;out[ch][1][sb]=CriConvSample3CD28(&ub,(value/9)%9)*mult+bias;out[ch][2][sb]=CriConvSample3CD28(&ua,((value/9)/9)%9)*mult+bias;
 }else{
-out[0]=CriConvSample3CD28(&ub,value%n)*mult+bias;out[32]=CriConvSample3CD28(&ub,(value/n)%n)*mult+bias;out[64]=CriConvSample3CD28(&ua,((value/n)/n)%n)*mult+bias;
+s32 c0=value%n,c1=(value/n)%n,c2=((value/n)/n)%n;
+out[ch][0][sb]=CriConvSample3CD28(&ub,c0)*mult+bias;
+out[ch][1][sb]=CriConvSample3CD28(&ub,c1)*mult+bias;
+out[ch][2][sb]=CriConvSample3CD28(&ua,c2)*mult+bias;
 }
 }
-}else{out[0]=lbl_803CC7B8;out[32]=lbl_803CC7B8;out[64]=lbl_803CC7B8;}
-if(count==2&&band>=bound){base[96]=base[0];base[128]=base[32];base[160]=base[64];}
+}else{for(k=0;k<3;k++) out[ch][k][sb]=lbl_803CC7B8;}
+if(stereo==2&&sb>=bound){for(k=0;k<3;k++) out[1][k][sb]=out[0][k][sb];}
 }
 }
-for(;bands<32;bands++){
-f32 *out=(f32*)arg5+bands;
-s32 ch;
-ch=count;
-if(ch>0) do {out[0]=lbl_803CC7B8;out[32]=lbl_803CC7B8;out[64]=lbl_803CC7B8;out+=96;} while(--ch);
+for(sb=sblimit;sb<32;sb++){
+for(ch=0;ch<stereo;ch++) for(k=0;k<3;k++) out[ch][k][sb]=lbl_803CC7B8;
 }
 }
 
