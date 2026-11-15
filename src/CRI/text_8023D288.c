@@ -9677,6 +9677,7 @@ fn_80247528((s32)(lbl_803CE2E0 + 0x163));
 }
 fn_80247510();
 }
+#pragma scheduling reset
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
