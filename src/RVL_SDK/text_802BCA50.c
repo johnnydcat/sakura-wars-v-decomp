@@ -1275,14 +1275,45 @@ static inline void I2CWait(s32 arg0) {
     }
 }
 
-static inline void I2CWait2(void) {
-    u64 __OSGetSystemTime(void);
-    u64 __div2i(u64, u64);
-    s64 start;
+static inline s32 I2CSendByte(u8 data) {
+    extern u32 lbl_8056F618;
+    s32 i;
 
-    start = __OSGetSystemTime();
-    while ((s64) __div2i((__OSGetSystemTime() - start) * 8, 0x1E6) < 2) {
+    for (i = 0; i < 8; i++) {
+        if (data & 0x80) {
+            if (lbl_8056F618 == 0) {
+                *(volatile u32 *)0xCD8000C0 &= ~0x8000;
+            } else {
+                *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
+            }
+        } else {
+            if (lbl_8056F618 == 0) {
+                *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
+            } else {
+                *(volatile u32 *)0xCD8000C0 &= ~0x8000;
+            }
+        }
+        I2CWait(2);
+        *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
+        I2CWait(2);
+        data <<= 1;
+        *(volatile u32 *)0xCD8000C0 &= ~0x4000;
     }
+    *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0x4000;
+    I2CWait(2);
+    *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
+    I2CWait(2);
+    if (lbl_8056F618 == 1 && ((*(volatile u32 *)0xCD8000C8 >> 15) & 1)) {
+        return 0;
+    }
+    if (lbl_8056F618 == 0) {
+        *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
+    } else {
+        *(volatile u32 *)0xCD8000C0 &= ~0x8000;
+    }
+    *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
+    *(volatile u32 *)0xCD8000C0 &= ~0x4000;
+    return 1;
 }
 
 #pragma global_optimizer off
@@ -1369,16 +1400,16 @@ data.value=*p++;
                 *(volatile u32 *)0xCD8000C0 &= ~0x8000;
             }
         }
-        I2CWait(2);
+        I2CWait2();
         *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-        I2CWait(2);
+        I2CWait2();
         data.value <<= 1;
         *(volatile u32 *)0xCD8000C0 &= ~0x4000;
     }
     *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0x4000;
-    I2CWait(2);
+    I2CWait2();
     *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-    I2CWait(2);
+    I2CWait2();
     if (lbl_8056F618 == 1 && ((*(volatile u32 *)0xCD8000C8 >> 15) & 1)) {
         OSRestoreInterrupts(level); return 0;
     }
