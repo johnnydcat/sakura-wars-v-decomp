@@ -4312,7 +4312,6 @@ void fn_8023A540(void) {
     }
     lbl_80454C08[0] += 1;
 }
-#pragma pop
 #pragma cplusplus off
 void fn_8023A5EC(void);
 #pragma cplusplus reset
