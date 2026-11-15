@@ -176,7 +176,6 @@ typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; }
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
 typedef struct Vec3D690 { f32 x, y, z; } Vec3D690;
-typedef struct Obj12D690 { f32 x, y; s8 id; u8 pad[3]; } Obj12D690;
 f64 fn_802247DC(f32);
 #define KPF(o) M2C_FIELD(kp, f32 *, o)
 #define KPV(o) M2C_FIELD(kp, Vec2D690 *, o)
@@ -1178,9 +1177,9 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0, Vec2D690 *, 0x4ec);
     M2C_FIELD(arg0, u16 *, 0x4fc)=lbl_8056F840;
     M2C_FIELD(arg0, u16 *, 0x138)=clear;
-    do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0xf0);
+    do { p[8]=-1; p-=12; } while((u32)p >= 0xf0 + (u32)arg0);
     p=(s8 *)arg0+0x12c;
-    do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0x120);
+    do { p[8]=-1; p-=12; } while((u32)p >= 0x120 + (u32)arg0);
     M2C_FIELD(arg0, u8 *, 0x13b)=0;
     M2C_FIELD(arg0, u8 *, 0x555)=1;
 }
