@@ -255,6 +255,9 @@ extern const f32 lbl_8057571C;
 static inline void SetBoxVertex(f32 *v, f32 x, f32 y, f32 z) {
  v[0]=x; v[1]=y; v[2]=z;
 }
+static inline void SetBoxVertexW(f32 *v, f32 x, f32 y, f32 z, f32 w) {
+ v[0]=x; v[1]=y; v[2]=z; v[3]=w;
+}
 void fn_80362BB0(void *);
 static inline void SetDrawColor(void *ctx, s32 color) {
  fn_80362BB0(ctx);
