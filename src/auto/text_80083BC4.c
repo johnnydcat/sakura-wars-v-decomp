@@ -42,5 +42,4 @@ void fn_80083BC4(void) {
     *(Vec3i *)((u8 *)d + 0x30) = lbl_803E9350;
     *(Vec3i *)((u8 *)d + 0x44) = lbl_803C9750;
 }
-#pragma scheduling reset
 #pragma opt_propagation reset
