@@ -6401,6 +6401,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
+#pragma global_optimizer on
 void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  void fn_80244D04(void *);
  void fn_80249918(void *,s32,void *);
@@ -6408,7 +6409,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining, avail, n;
+ s32 remaining, n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6436,8 +6437,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
  M2C_FIELD(arg0,s32*,0x10)+=arg2;
- avail=M2C_FIELD(arg3,s32*,4);
- M2C_FIELD(arg0,s32*,0xC)=remaining-avail;
+ M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -6445,6 +6445,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  cb=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
  if(cb)cb(M2C_FIELD(arg0,s32*,0x20),-3);
 }
+#pragma global_optimizer off
  #pragma global_optimizer reset
  #pragma opt_common_subs reset
 #pragma cplusplus off
@@ -8365,12 +8366,12 @@ s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
-s32 i;
 s32 remaining;
+s32 i;
 if ((u32)arg0>7) { HookReportSlot(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
 slot+=arg0*6;
-for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
+for(remaining=6,i=0;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
 if(arg3) slot->unk8=(s32)arg3;
@@ -10575,19 +10576,24 @@ void fn_8024935C(void) {
     s32 *thread;
     s32 *p;
     u8 *stack;
+    u8 *end;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    CriCreateThread4935C(p + 0x1E, fn_80249158, stack, 0x1000, thread[1]);
+    end = stack + 0x1000;
+    CriCreateThread4935C(p + 0x1E, fn_80249158, end, 0x1000, thread[1]);
     stack = (u8 *)(p + 0x744);
-    CriCreateThread4935C(p + 0x67E, fn_80249188, stack, 0x2000, thread[3]);
+    end = stack + 0x2000;
+    CriCreateThread4935C(p + 0x67E, fn_80249188, end, 0x2000, thread[3]);
     stack = (u8 *)(p + 0x100A);
-    CriCreateThread4935C(p + 0xF44, fn_80249230, stack, 0x2000, thread[4]);
+    end = stack + 0x2000;
+    CriCreateThread4935C(p + 0xF44, fn_80249230, end, 0x2000, thread[4]);
     stack = (u8 *)(p + 0x180A);
-    CriCreateThread4935C(p + 0xE6, fn_80249288, stack, 0x2000, thread[6]);
+    end = stack + 0x2000;
+    CriCreateThread4935C(p + 0xE6, fn_80249288, end, 0x2000, thread[6]);
     lbl_8046A1C0[0] = OSGetCurrentThread();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
