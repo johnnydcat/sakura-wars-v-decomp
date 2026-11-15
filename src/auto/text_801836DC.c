@@ -8237,6 +8237,16 @@ static inline f32 UnitHpRatio_80192DD4(void *p) {
     }
     return r;
 }
+static inline s32 *UnitVoice_80192DD4(void *unit, void *p) {
+    extern f32 lbl_80573430;
+    s32 *voice;
+    if (UnitHpRatio_80192DD4(p) >= lbl_80573430) {
+        voice = (s32 *)((u8 *)unit + 0x5D4);
+    } else {
+        voice = (s32 *)((u8 *)unit + 0x5DC);
+    }
+    return voice;
+}
 static inline s32 UnitSlotValue_80192DD4(void *unit) {
     u32 i;
     void *tbl;
@@ -8381,21 +8391,8 @@ c5:
     M2C_FIELD(arg0, f32 *, 0x70) = 0.0f;
     fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 4, 0, -1);
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 9)) {
-        a = M2C_FIELD(arg0, void **, 0x4C);
         flag = 0;
-        if (M2C_FIELD(a, void **, 0x21C) == 0) {
-            v = 0;
-        } else {
-            u32 idx2 = fn_801B2D10(a, 4);
-            void *tbl = M2C_FIELD(a, void **, 0x21C);
-            u8 *ent = idx2 >= M2C_FIELD(M2C_FIELD(tbl, void **, 0x18), u32 *, 8) ? 0 : M2C_FIELD(tbl, u8 **, 0x1C) + idx2 * 0xC;
-            if (ent != 0) {
-                v = M2C_FIELD(ent, u8 *, 9) == 0 ? 0 : M2C_FIELD(ent, s32 *, 4);
-            } else {
-                v = 0;
-            }
-        }
-        if (v == 0) {
+        if (UnitSlotValue_80192DD4(M2C_FIELD(arg0, void **, 0x4C)) == 0) {
             t = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94);
             if ((0x271D <= t && 0x271F >= t) || t == 0x2718) {
                 kind = 0x1F;
