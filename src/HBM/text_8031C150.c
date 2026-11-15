@@ -3899,6 +3899,9 @@ static inline u8 __OSf32tou8(register f32 arg) {
     r = *(u8 *)ptr;
     return r;
 }
+static inline void HbmSetColorElement_80324700(HBMAnimatedPane *pane, u8 color, s32 elem) {
+    pane->SetColorElement(elem, color);
+}
 extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
     f32 fn_80324140(void*,u32,f32);
@@ -3928,7 +3931,7 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
             break; }
         case 0x5649: {
             f32 frame=M2C_FIELD(arg0,f32*,0x10);
-            for(j=0;j<group[4];tracks++,j++) {
+            for(j=0;j<group[4];j++,tracks++) {
                 track=group+*tracks;
                 u8 bit=fn_80324050((FKey*)(track+M2C_FIELD(track,u32*,8)),M2C_FIELD(track,u16*,4),frame)!=0;
                 M2C_FIELD(arg2,u8*,0xCF)=(M2C_FIELD(arg2,u8*,0xCF)&0xFE)|bit;
@@ -3940,9 +3943,11 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                 track=group+*tracks;
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
                 u8 color;
+                s32 elem;
                 value+=bias;
                 color=__OSf32tou8(value);
-                ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],color);
+                elem=track[1];
+                ((HBMAnimatedPane*)arg2)->SetColorElement(elem,color);
             }
             break; }
         }
