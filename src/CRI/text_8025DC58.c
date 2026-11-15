@@ -5388,7 +5388,7 @@ fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 #pragma opt_propagation reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma use_lmw_stmw on
 void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
 extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
@@ -5403,7 +5403,7 @@ void *sub;
 void (*f)(void *); void (*g)(void *);
 s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
-ycoord=*(struct Coord*)((u8*)arg4+0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
+x=M2C_FIELD(arg4,u32 *,0x18); ycoord=*(struct Coord*)((u8*)arg4+0x1C);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
 hx=(x>>31)+x; hy=(ycoord.value>>31)+ycoord.value; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
