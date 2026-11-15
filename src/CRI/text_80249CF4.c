@@ -7065,8 +7065,6 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  }
 }
 
-#pragma opt_propagation reset
-#pragma opt_lifetimes reset
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma push
