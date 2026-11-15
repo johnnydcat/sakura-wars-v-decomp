@@ -702,11 +702,14 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
     return pair[1];
 }
 
-static inline f32 SwapF32Slot_80026DE4(f32 *p) {
-    f32 pair[2];
-    pair[0] = *p;
-    *(u32 *)&pair[1] = SwapU32p_8004747C(&pair[0]);
-    return pair[1];
+static inline f32 SwapF32Res_80026DE4(f32 *p) {
+    f32 v;
+    u32 u;
+    f32 r;
+    v = *p;
+    u = SwapU32p_8004747C(&v);
+    r = *(f32 *)&u;
+    return r;
 }
 
 static inline f32 SwapF32p_8004747C(f32 *p) {
