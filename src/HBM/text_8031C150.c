@@ -223,27 +223,6 @@ static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
 }
 
 #pragma pop
-static inline s32 FindHBMEntryR(const s32 *tbl, s32 id, s32 type) {
-    s32 k;
-    s32 ret = -1;
-    for (k = 0; k < 74; k++) {
-        if (id == tbl[k * 2] && tbl[k * 2 + 1] == type) { ret = k; break; }
-    }
-    return ret;
-}
-static inline BOOL HBMChannelsIdle(void *arg0, s32 state) {
-    BOOL en = 1;
-    s32 k1 = FindHBMEntry(lbl_803D8110, 4, 2);
-    s32 k2 = FindHBMEntry(lbl_803D8110, 5, 3);
-    s32 k3 = FindHBMEntry(lbl_803D8110, 4, 0x13);
-    s32 k4 = FindHBMEntry(lbl_803D8110, 5, 0x14);
-    if (state != 2
-        || M2C_FIELD(M2C_FIELD((u8 *)arg0 + k1 * 4, void **, 0x2F0), s32 *, 0x14) == 1
-        || M2C_FIELD(M2C_FIELD((u8 *)arg0 + k2 * 4, void **, 0x2F0), s32 *, 0x14) == 1
-        || M2C_FIELD(M2C_FIELD((u8 *)arg0 + k3 * 4, void **, 0x2F0), s32 *, 0x14) == 1
-        || M2C_FIELD(M2C_FIELD((u8 *)arg0 + k4 * 4, void **, 0x2F0), s32 *, 0x14) == 1) en = 0;
-    return en;
-}
 extern s32 lbl_80422EA0[28];
 typedef struct HBMSource8031 {
     u8 pad0[0x10];
