@@ -6514,14 +6514,14 @@ rate30: table=tabBase+0x18; goto convert;
 rate60: table=tabBase+0x20;
 convert:
 hours=frames/table[0];
-remain=frames%table[0];
+remain=frames-hours*table[0];
 frames=remain/table[1];
-remain%=table[1];
+remain-=frames*table[1];
 if(remain<table[2]) {
-minutes=0; seconds=remain/table[5]; frame=remain%table[5];
+minutes=0; seconds=remain/table[5]; frame=remain-seconds*table[5];
 } else {
 remain-=table[2];
-minutes=remain/table[3]+1; remain%=table[3];
+minutes=remain/table[3]+1; remain%=(table[3]);
 if(remain<table[4]) {seconds=0;frame=remain+table[7];}
 else {remain-=table[4]; seconds=remain/table[5]+1; frame=remain%table[5];}
 }
@@ -9393,6 +9393,8 @@ void fn_8027C910(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma dont_inline off
 #pragma opt_propagation off
+#pragma push
+#pragma scheduling off
 #pragma cplusplus off
 s32 fn_8027C940(s32 arg0);
 #pragma cplusplus reset
@@ -9436,6 +9438,7 @@ p=lbl_8047726C[0];
 if(p) M2C_FIELD(*(void **)p,void (**)(void *,u8 *),0x24)(p,lbl_80414714+0x6C);
 return result;
 }
+#pragma pop
 #pragma opt_propagation reset
 #pragma dont_inline reset
 #pragma cplusplus off
