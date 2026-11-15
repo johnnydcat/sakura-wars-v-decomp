@@ -3561,6 +3561,7 @@ block_25:
             invalid = lbl_805757C0;
             var_r30 = 0;
             maxT = lbl_805757B4;
+            var_r20 = 8;
             for (; var_r30 < var_r31; var_r25 += 4, var_r30++) {
                 var_r24 = &edges[0][0];
                 var_r21_2 = arg1;
@@ -3632,7 +3633,7 @@ block_25:
                 if (var_r30 == 0) {
                     *arg2 = distances[7];
                 }
-                for (var_r21_3=7;var_r21_3>=0;--var_r21_3) {
+                for (var_r21_3=var_r20-1;var_r21_3>=0;--var_r21_3) {
                     f32 d=distances[var_r21_3];
                     if(d>=zero && d<*arg2) *arg2=d;
                 }
@@ -9071,7 +9072,7 @@ void fn_80382E20(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 7450
 void *fn_80382E3C(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
@@ -9829,7 +9830,7 @@ void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
 
-    if (M2C_FIELD(arg1, const u32 *, 0) >> 28 == 3) {
+    if (3 == M2C_FIELD(arg1, const u32 *, 0) >> 28) {
         if (M2C_FIELD(arg1, const s16 *, 0x14) != 0) {
             fn_8038E4B0(arg3);
         }
