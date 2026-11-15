@@ -15937,6 +15937,7 @@ M2C_UNK fn_80108D5C(void *arg0, s32 arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_80108E04(void *arg0) {
     typedef struct { f32 x, y, z, w; } Vec4_80108E04;
     M2C_UNK fn_8019F2E8();
@@ -16375,7 +16376,7 @@ break;
             }
         }
         if(res){
-            (*(void (**)(void*,s32))(M2C_FIELD(arg0,u8**,0x14)+0xC))((u8*)arg0+0x14,14);
+            NotifyV14((u8 *)arg0 + 0x14, 14);
             M2C_FIELD(arg0,s32*,0x34)=9;
         }else M2C_FIELD(arg0,s32*,0x34)=10;
         break;
