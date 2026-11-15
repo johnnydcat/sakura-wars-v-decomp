@@ -6550,6 +6550,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
     Key58 *src;
+    Key58 *dst;
     u32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
@@ -6562,7 +6563,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     }
     src = (Key58 *)arg1;
     for (i = 0; i != (u32)arg2; i++, src++) {
-        Key58 *dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
+        dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
         dst->f0 = src->f0;
         dst->i[0] = src->i[0];
         dst->i[1] = src->i[1];
@@ -6676,16 +6677,17 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *p = (f32 *)arg1;
     f32 *a = (f32 *)arg2;
     f32 *b = (f32 *)arg3;
-    f32 len, pos, p2, c, f, scale, w, d, e;
+    f32 len, pos, c, f, p2, ref, d0, d, w, e, scale;
 
     len = b[0] - p[0];
     pos = a[0] - p[0];
-    p2 = p[2];
     c = lbl_805757DC;
     f = lbl_805757F0;
-    scale = lbl_805757D0 - p[0x11];
+    d0 = lbl_805757D0;
+    ref = p[0x11];
+    scale = d0 - ref;
 
-    d = b[2] - p2;
+    d = b[2] - (p2 = p[2]);
     e = a[2] - p2;
     w = lbl_805757EC - pos / (lbl_805757D8 * len);
     p[10] = scale * (d * c + (d * w + f * (e - d * c)));
@@ -6710,11 +6712,11 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *b = (f32 *)arg2;
     f32 len, pos, o8, c, f, scale, w, d, e;
 
+    f = lbl_805757F0;
+    c = lbl_805757DC;
     len = o[0] - a[0];
     pos = o[0] - b[0];
     o8 = o[2];
-    c = lbl_805757DC;
-    f = lbl_805757F0;
     scale = lbl_805757D0 - o[0x11];
 
     d = o8 - a[2];
@@ -9512,7 +9514,7 @@ s32 fn_80383D94(s32 arg0) {
     cap = hdr->unk4;
     hdr->unk8 = count;
     size = (size >> 4) + 2;
-    if (size < cap) {
+    if (cap > size) {
         hdr->unk30 = count;
         hdr->unk38 = 2;
         hdr->unk3C = 0;
@@ -9611,6 +9613,7 @@ void fn_80383FCC(void *arg0) {
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
+static inline u16 SwapHalf_83FE0(u16 v) { return __lhbrx(&v, 0); }
 extern "C" s32 fn_80383FE0(void *arg0, TagSub *arg1, s32 arg2) {
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
