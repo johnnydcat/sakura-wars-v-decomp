@@ -23245,10 +23245,10 @@ if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x20))==1 && arg1
 fn_8039E270(arg1,matrix);
 }
 
-static inline void AddVec3_800398CC(f32 *dst, const f32 *a, const f32 *b) {
-    dst[0] = a[0] + b[0];
-    dst[1] = a[1] + b[1];
-    dst[2] = a[2] + b[2];
+f32 fn_8039E128(f32);
+extern const f32 lbl_805711DC;
+static inline f32 Spread_800398CC(const f32 *pos, f32 *field) {
+    return *pos - lbl_805711DC * ReadSwapF32(field) + fn_8039E128(ReadSwapF32(field));
 }
 #pragma opt_common_subs off
 s32 fn_800398CC(void *arg0, void *arg1, s32 arg2) {
