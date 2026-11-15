@@ -7754,7 +7754,6 @@ s32 fn_802728E4(s32 *arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 s32 fn_802729C4(s32 *arg0) {
  void fn_80286564(void *, s32, u32);
  void fn_8026C190();
