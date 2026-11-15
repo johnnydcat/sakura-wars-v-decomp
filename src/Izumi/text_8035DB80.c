@@ -5507,7 +5507,6 @@ s32 fn_80365460(void *arg0) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
 void fn_80365474(void *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, s32 x, s32 y, u32 clip) {
  u8 fn_80363F84(s32);
  u32 px;
