@@ -677,23 +677,6 @@ static inline void AddField24CBits(s32 owner) {
     }
 }
 
-static inline void AddField24CMask(s32 mask) {
-    extern void *lbl_8056FF68;
-    extern s32 lbl_8056FF6C;
-    void *p;
-    s32 flag;
-    s32 sum;
-
-    flag = lbl_8056FF6C;
-    if (flag == 0) {
-        p = lbl_8056FF68;
-        sum = mask + M2C_FIELD(p, s32 *, 0x24C);
-        if (flag == 0) {
-            M2C_FIELD(p, s32 *, 0x24C) = sum;
-        }
-    }
-}
-
 static inline void AddField24CMaskB(s32 shift) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
