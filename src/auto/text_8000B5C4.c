@@ -322,11 +322,6 @@ static inline void Vec3Add_80025B28(Vec3_80025B28 *d, const Vec3_80025B28 *a, co
     d->x = x;
     d->y = y;
 }
-static inline void Vec3AddF_80022F6C(f32 *a, f32 *b, f32 *d) {
-    d[0] = a[0] + b[0];
-    d[1] = a[1] + b[1];
-    d[2] = a[2] + b[2];
-}
 static inline void Vec3Set_80025B28(Vec3_80025B28 *d, const Vec3_80025B28 *s) {
     f32 z = s->z;
     f32 y = s->y;
