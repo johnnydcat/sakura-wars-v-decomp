@@ -6768,7 +6768,6 @@ void *fn_8012DE60(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x520) |= 2;
     return arg0;
 }
-#pragma scheduling reset
 #pragma pop
 
 void *fn_8012E008(s32 arg0) {
