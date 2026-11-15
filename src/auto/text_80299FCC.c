@@ -2808,6 +2808,35 @@ void fn_8029E880(void *arg0, s32 arg1) {
     }
 }
 
+static inline void StartRepeat8029E920(AlarmOwner *o) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    void OSCancelAlarm(void *);
+    M2C_UNK OSSetAlarm(void *, s64, void *);
+    u64 OSGetTime();
+    void fn_8029EF20(s32);
+    s32 level = OSDisableInterrupts();
+    if (o->unk6 == 0) {
+        OSSetAlarm(o->alarm0, (s64)(*(u32 *)0x800000F8 / 4) * 480, fn_8029EF20);
+        M2C_FIELD(o, u64 *, 0xA0) = OSGetTime();
+        o->unk6 = 1;
+    }
+    OSCancelAlarm(o->alarm1);
+    o->unk7 = 0;
+    OSRestoreInterrupts(level);
+}
+static inline void StopRepeat8029E920(AlarmOwner *o) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    void OSCancelAlarm(void *);
+    M2C_UNK OSSetAlarm(void *, s64, void *);
+    void fn_8029EF70(s32);
+    s32 level = OSDisableInterrupts();
+    o->unk7 = 1;
+    OSCancelAlarm(o->alarm1);
+    OSSetAlarm(o->alarm1, *(u32 *)0x800000F8 / 4, fn_8029EF70);
+    OSRestoreInterrupts(level);
+}
 #pragma push
 void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 OSDisableInterrupts();
