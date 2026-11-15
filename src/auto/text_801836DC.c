@@ -4974,7 +4974,6 @@ void fn_8018A8E0(void *arg0) {
     struct {s32 value;} valid0,valid1,valid2,valid3;
     void *mgr, *v, *actorA, *p, *actorB;
     void *stage;
-    u8 *tmp;
     fn_803ABC60();
     if (M2C_FIELD(arg0, u32 *, 0x48) & 3) return;
     if (lbl_8056FF40 == 0 || fn_80188764() == 0) kind=0;
