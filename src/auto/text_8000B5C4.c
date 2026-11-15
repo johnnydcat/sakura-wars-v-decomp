@@ -42801,14 +42801,6 @@ void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
     fn_80369EA0(M2C_FIELD(temp_r31_2, s32 *, 0x180), arg1, arg2);
 }
 
-static inline void InitSelectionEntryPair(Unk80065930 *entry, const void *name, s32 value) {
- Unk80065930Pair pair;
- pair.unk0=value;
- pair.unk4=1;
- entry->unk0=(s32)name;
- entry->unk4=pair;
-}
-
 #pragma global_optimizer on
 #pragma use_lmw_stmw off
 #pragma push
