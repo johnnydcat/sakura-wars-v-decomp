@@ -960,9 +960,11 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     M2C_UNK fn_80314FD0(void *, s32, s32, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, f32);
     M2C_UNK fn_80315350(void *, M2C_UNK);
     extern TexKeyFields lbl_804E73E8;
+    typedef struct { s32 atSmall, atLarge; } TexFilter;
+    typedef struct { s32 slot; u32 texture; TexFilter filter; } LoadingTex;
     typedef volatile union { f32 f; u32 u; u16 h; } Fifo;
     Fifo *fifo = (Fifo *)0xCC008000;
-    TexKeyFields key;
+    LoadingTex key;
     u8 texobj[0x20];
     u8 w, h;
     u32 us0,ut0,us1,ut1;
@@ -980,16 +982,18 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     x2 = x + w * M2C_FIELD(arg0, f32 *, 0x24);
     y2 = y + h * M2C_FIELD(arg0, f32 *, 0x28);
     s0=us0;t0=ut0;s1=us1;t1=ut1;
-    key.a = 0;
-    image=M2C_FIELD(arg1, u32 *, 0); key.b=image;
-    key.c = M2C_FIELD(arg0, s32 *, 0x38);
-    key.d = M2C_FIELD(arg0, s32 *, 0x3C);
-    changed = (key.a != lbl_804E73E8.a || key.b != lbl_804E73E8.b || key.c != lbl_804E73E8.c || key.d != lbl_804E73E8.d);
+    key.slot = 0;
+    image=M2C_FIELD(arg1, u32 *, 0); key.texture=image;
+    key.filter.atSmall = M2C_FIELD(arg0, s32 *, 0x38);
+    key.filter.atLarge = M2C_FIELD(arg0, s32 *, 0x3C);
+    changed = (key.slot != lbl_804E73E8.a || key.texture != lbl_804E73E8.b || key.filter.atSmall != lbl_804E73E8.c || key.filter.atLarge != lbl_804E73E8.d);
     if (changed) {
         fn_80314D70(texobj, image, M2C_FIELD(arg1,u16*,0xC), M2C_FIELD(arg1,u16*,0xE), M2C_FIELD(arg1, s32 *, 8), 0, 0, 0);
         fn_80314FD0(texobj, M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x3C), 0, 0, 0, lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0]);
         fn_80315350(texobj, 0);
-        lbl_804E73E8 = key;
+        ((LoadingTex *)&lbl_804E73E8)->slot = key.slot;
+        ((LoadingTex *)&lbl_804E73E8)->texture = key.texture;
+        ((LoadingTex *)&lbl_804E73E8)->filter = key.filter;
     }
     fn_803139F0(0x80, 0, 4);
     fifo->f = x; fifo->f = y; fifo->f = z;
@@ -1082,22 +1086,27 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 #pragma push
 #pragma pool_data off
 void fn_80331020(void *arg0, s32 arg1) {
-    extern Triple80331020 lbl_80425338[4];
-    Triple80331020 *tbl;
+    typedef struct {
+        s32 a;
+        s32 b;
+        s32 c;
+    } Triple;
+    extern Triple lbl_80425338[4];
+    Triple *tbl;
 
     tbl = lbl_80425338;
     switch (arg1) {
     case 0:
-        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[0];
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[0];
         return;
     case 1:
-        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[1];
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[1];
         return;
     case 2:
-        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[2];
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[2];
         return;
     default:
-        *(Triple80331020 *) ((u8 *) arg0 + 4) = tbl[3];
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[3];
         return;
     }
 }
