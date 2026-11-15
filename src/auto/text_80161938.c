@@ -8821,14 +8821,6 @@ if(M2C_FIELD(arg0,s32*,0x70)>limit)M2C_FIELD(arg0,s32*,0x70)=limit;
 else if(M2C_FIELD(arg0,s32*,0x70)<-limit)M2C_FIELD(arg0,s32*,0x70)=-limit;
 }
 
-static inline void MoveClamp80173AAC(f32 *pos, void *b, QuatA040 d) {
-    void fn_803787CC(void*,void*,void*);
-    pos[0] += d.x;
-    pos[1] += d.y;
-    pos[2] += d.z;
-    fn_803787CC(pos, pos, b);
-}
-
 #pragma push
 #pragma opt_lifetimes off
 void fn_80173AAC(void *arg0) {
