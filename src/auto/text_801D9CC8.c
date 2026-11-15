@@ -491,7 +491,6 @@ void fn_801DB0DC(void *arg0, s32 arg1) {
     g=M2C_FIELD((u8 *)arg0+M2C_FIELD(arg0,s32 *,0xB8)*8,s32 *,0xA4)+1;
     fn_800943B0(handle,0x10021004,&g);
 }
-#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 void fn_801DB29C(void *arg0, s32 arg1) {
