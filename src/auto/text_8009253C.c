@@ -185,6 +185,8 @@ void fn_800927F4(s32 arg0) {
     fn_80093E54(arg0);
 }
 
+const f64 lbl_80571A68 = 4503599627370496.0;
+
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_propagation on
@@ -200,14 +202,14 @@ void fn_80092828(void *arg0) {
     struct {const f32 *p;} angles;
     struct {const f32 *p;} dirs;
     struct {const s8 (*p)[5];} idxmap;
-    struct {u8 *p;} globals;
     u8 *base;
+struct {u8 *p;} globals;
     Sub8009 *p;
     s32 i, idx1, idx2, angle;
     f32 scale, f27, f26, f0, f1, f2;
 
     base = (u8 *)lbl_803B8678;
-    globals.p = lbl_8043B210;
+globals.p=lbl_8043B210;
     idxmap.p = (const s8 (*)[5])(base + 0x50);
     dirs.p = (const f32 *)(base + 0x40);
     angles.p = (const f32 *)(base + 0x28);
