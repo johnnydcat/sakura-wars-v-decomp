@@ -10907,18 +10907,7 @@ void fn_8039BB6C(s32 arg0) {
 }
 
 static inline u8 *LightSlot8039BBA8(u8 *base, s32 n) { return base + (n << 5) + 0x98; }
-static inline void LightColor8039BBA8(u8 *state, u8 *out, const u8 *defaults, s32 idx) {
-    void fn_803A0C68(void *, const void *);
-    u32 bit = 4 << idx;
-    if (M2C_FIELD(state, u32 *, 0xB0) & bit) {
-        M2C_FIELD(state, u32 *, 0xB0) &= ~bit;
-        if (M2C_FIELD(state, u32 *, 0xAC) & bit) {
-            fn_803A0C68(out + 0x78 + idx * 0x10, state + 0xE8 + idx * 0x10);
-        } else {
-            fn_803A0C68(out + 0x78 + idx * 0x10, defaults + idx * 0x10);
-        }
-    }
-}
+static inline const u8 *LightDefault8039BBA8(const u8 *tbl, s32 idx) { return tbl + idx * 0x10; }
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 Ret8039BBA8 fn_8039BBA8(void *arg0) {
@@ -10946,7 +10935,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     u8 *base020, *base678;
     s32 n, i;
     u8 *p15;
-    const f32 (*baseB7D0)[4];
+    u8 *baseB7D0;
     f32 sp38[4];
     f32 sp28[4];
     f32 sp18[4];
@@ -10954,7 +10943,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     f32 f30, f29, f4, f3;
 
     base020 = (u8 *) lbl_8056E020;
-    baseB7D0 = (const f32 (*)[4]) lbl_803DB7D0;
+    baseB7D0 = (u8 *) lbl_803DB7D0;
     base678 = lbl_8056E678;
     if (M2C_FIELD(base020, u32 *, 0xB0) & 2) {
         M2C_FIELD(base020, u32 *, 0xB0) = (M2C_FIELD(base020, u32 *, 0xB0) & ~2) | (M2C_FIELD(base020, u32 *, 0xAC) & 0x7FF0);
@@ -10964,7 +10953,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         if (M2C_FIELD(base020, u32 *, 0xAC) & 4) {
             fn_803A0C68(base678 + 0x78, base020 + 0xE8);
         } else {
-            fn_803A0C68(base678 + 0x78, baseB7D0[0]);
+            fn_803A0C68(base678 + 0x78, baseB7D0 + 0x0);
         }
     }
     if (M2C_FIELD(base020, u32 *, 0xB0) & 8) {
@@ -10972,7 +10961,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         if (M2C_FIELD(base020, u32 *, 0xAC) & 8) {
             fn_803A0C68(base678 + 0x88, base020 + 0xF8);
         } else {
-            fn_803A0C68(base678 + 0x88, baseB7D0[1]);
+            fn_803A0C68(base678 + 0x88, baseB7D0 + 0x10);
         }
     }
     p20 = base020 + 0x108;
@@ -11066,8 +11055,8 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         }
         fn_8039B2D0(1);
     }
-    for (p15 = base678 + (n << 5) + 0x98; n < 3; n++) {
-        fn_8039EBFC(p15, baseB7D0[2], 0x20);
+    for (p15 = LightSlot8039BBA8(base678, n); n < 3; n++) {
+        fn_8039EBFC(p15, baseB7D0 + 0x20, 0x20);
         p15 += 0x20;
     }
     fn_8039B2D0(0x10);
