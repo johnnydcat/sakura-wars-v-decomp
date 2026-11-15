@@ -109,6 +109,11 @@ static inline f32 U16ToFloat8031(u16 value, const f64 *bias) {
 typedef struct HBMPointerPosition { f32 x, y; } HBMPointerPosition;
 typedef struct HBMVec3 { f32 x, y, z; } HBMVec3;
 static inline void SetHBMPointerPosition(HBMPointerPosition *p, f32 y, f32 x) { p->y=y; p->x=x; }
+static inline BOOL HBMEntryHeld(u8 *entry) {
+    if (M2C_FIELD(entry, u32 *, 0xC) == 2 && M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5C) == 2) return TRUE;
+    if ((s8) M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5E) > 0) return TRUE;
+    return FALSE;
+}
 
 extern f32 lbl_803D83A0[6];
 extern f32 lbl_803D83D8[12];
@@ -3837,12 +3842,6 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2);
 void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     M2C_UNK fn_8032AF30(void *, void *);
     M2C_UNK fn_8032A120(void *, void *);
-    struct VtTable {
-        u8 pad0[0x3C];
-        void *(*call13)(void *, void *, s32);
-        void *(*call14)(void *, void *, s32);
-    };
-    struct VtHolder { struct VtTable *vt; };
     u8 *hdr;
     u8 *p;
     s32 *table;
@@ -3855,7 +3854,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
         p += table[i];
         if (p[0x15] == 0) {
-            r = ((struct VtHolder *)arg1)->vt->call13(arg1, p, arg2);
+            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C))(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -3864,7 +3863,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
                 fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
             }
         } else {
-            r = ((struct VtHolder *)arg1)->vt->call14(arg1, p, arg2);
+            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40))(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
