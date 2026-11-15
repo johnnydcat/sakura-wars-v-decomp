@@ -7456,7 +7456,6 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     *arg4 = flag;
     return 1;
 }
-#pragma scheduling reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
