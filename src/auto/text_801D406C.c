@@ -19,6 +19,12 @@ typedef struct Heap801D406C {
 extern Heap801D406C lbl_8044B838;
 extern Vec3 lbl_803C9750;
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CopyVec3_801D406C(Vec3 *dst, const Vec3 *src) { *dst = *src; }
+#pragma pop
+
 Entry801D406C lbl_80407678[6] = { { { 1 } } };
 u8 lbl_804076F0[0x4C] = { 1 };
 Vec3 lbl_8040773C = { 1, 1, 1 };
