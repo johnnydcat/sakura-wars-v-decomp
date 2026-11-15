@@ -8,8 +8,9 @@ typedef struct { f32 x, y, z, u, v; s32 color; } Vert;
 static inline void SetQuadVertices(Vert *v, const f32 *r, f32 u, f32 t, f32 width, f32 height, u32 alpha) {
 f32 x1,y1,y0,x0=r[0],t1;
 u32 color=(alpha<<24)|0xffffff;
-v[0].x=x0;y0=r[1];v[0].y=y0;v[0].z=0.0f;y1=r[3];x1=r[2];t1=t+height;
+v[0].x=x0;y0=r[1];v[0].y=y0;v[0].z=0.0f;y1=r[3];x1=r[2];
 v[0].u=u;v[0].v=t;v[0].color=color;
+t1=t+height;
 v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=u;v[1].v=t1;v[1].color=color;
 v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=u+width;v[2].v=t;v[2].color=color;
 v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=u+width;v[3].v=t1;v[3].color=color;
@@ -300,7 +301,7 @@ f32 u=((f32)x-1.5f)*spread/256.0f;
 f32 u1=u+width;
 for(y=0;y<4;y++){
 f32 t=((f32)y-1.5f)*spread/256.0f;
-SetQuadVertices(v,(f32*)arg1,u,t,width,height,__cvt_fp2unsigned(255.0f/(f32)++count));
+SetQuadVertices(v,(const f32*)arg1,u,t,width,height,__cvt_fp2unsigned(255.0f/(f32)++count));
 v+=4;
 }
 }
