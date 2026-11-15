@@ -21236,7 +21236,6 @@ void fn_801ACBC8(void *arg0) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma peephole off
 void fn_801ACBDC(void *arg0) {
  s32 fn_801887C4(void);
  void fn_801ACEB4(void *, void *);
