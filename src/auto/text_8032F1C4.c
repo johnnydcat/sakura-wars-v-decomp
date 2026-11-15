@@ -1076,8 +1076,10 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 #pragma dont_inline off
 #pragma push
 #pragma pool_data off
-#pragma dont_inline on
-void fn_80331020(void *arg0, s32 arg1) {
+#pragma dont_inline off
+typedef struct { s32 a, b, c; } Triple80331020;
+static inline void CopyTriple80331020(Triple80331020 *dst, const Triple80331020 *src) { *dst = *src; }
+__declspec(noinline) void fn_80331020(void *arg0, s32 arg1) {
     typedef struct {
         s32 a;
         s32 b;
@@ -1089,16 +1091,16 @@ void fn_80331020(void *arg0, s32 arg1) {
     tbl = lbl_80425338;
     switch (arg1) {
     case 0:
-        *(Triple *) ((u8 *) arg0 + 4) = *(Triple *) ((u8 *) tbl + 0x0);
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[0];
         return;
     case 1:
-        *(Triple *) ((u8 *) arg0 + 4) = *(Triple *) ((u8 *) tbl + 0xC);
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[1];
         return;
     case 2:
-        *(Triple *) ((u8 *) arg0 + 4) = *(Triple *) ((u8 *) tbl + 0x18);
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[2];
         return;
     default:
-        *(Triple *) ((u8 *) arg0 + 4) = *(Triple *) ((u8 *) tbl + 0x24);
+        *(Triple *) ((u8 *) arg0 + 4) = tbl[3];
         return;
     }
 }
