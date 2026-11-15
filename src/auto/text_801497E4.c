@@ -16,9 +16,9 @@ typedef struct {
     u8 pad3[0x5C];
 } Rec_801497E4;
 
-static inline void SetRecAB_801497E4(Rec_801497E4 *r, u32 a, u32 b) {
-    r->a = SwapU32(a);
-    r->b = SwapU32(b);
+static inline u32 SwapU32c_801497E4(u32 v) {
+    u32 t = v;
+    return __lwbrx(&t, 0);
 }
 
 
