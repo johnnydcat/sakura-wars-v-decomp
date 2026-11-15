@@ -661,6 +661,8 @@ static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
+#pragma push
+#pragma scheduling reset
 void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 fn_803427D0(s32,s32);
 int fn_803311B0();
@@ -672,6 +674,8 @@ s32 i;
 void *value;
 void *node;
 void *insert;
+u8 *list;
+void **slot;
 M2C_FIELD(arg0,s32*,4)=0;
 M2C_FIELD(arg0,void**,0)=lbl_80423E68;
 M2C_FIELD(arg0,s32*,8)=0;
@@ -688,8 +692,10 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
+list=(u8*)arg0+0xC;
+slot=&end;
 end=(u8*)arg0+0x10;
-fn_803311B0((u8*)arg0+0xC,&end,insert);
+fn_803311B0(list,slot,insert);
 }
 }
 }
@@ -1903,9 +1909,10 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     u32 f;
     u8 *base;
     u8 *p;
-    s32 ok, both, ret, any, anyTex;
+    s32 ok, ret, any, anyTex;
     u32 i;
     s32 r;
+    s32 both;
     f32 sc, sn, scale;
 
     ok = 1;
@@ -2090,13 +2097,15 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
             s32 *ka = lbl_80423EE0;
             s32 *kb = lbl_80423F00;
             for (t = 0; t < (M2C_FIELD(arg0, u32 *, 0x50) >> 28); t++) {
+                s32 a, b;
                 stage=(u8)st;
                 fn_803164D0(stage, t, t, 0xFF);
-                { s32 a=0, b=0;
-                if (t == 0) a=15;
-                if (t == 0) b=7;
+                a = 0;
+                if (t == 0) a = 15;
+                b = 0;
+                if (t == 0) b = 7;
                 fn_80316030(stage, 0xF, 8, 0xE, a);
-                fn_80316070(stage, 7, 4, 6, b); }
+                fn_80316070(stage, 7, 4, 6, b);
                 fn_803162A0(stage, *ka);
                 fn_803162F0(stage, *kb);
                 st++;
