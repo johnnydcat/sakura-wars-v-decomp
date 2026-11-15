@@ -10355,9 +10355,6 @@ void fn_80249034(void) {
     }
 }
 
-volatile s32 lbl_80462198[4];
-static volatile s32 lbl_804621A8[0x380];
-
 #pragma push
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
