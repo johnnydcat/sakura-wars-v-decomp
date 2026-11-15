@@ -8695,7 +8695,6 @@ void fn_800FCB24(void *arg0, s32 arg1) {
     V4_800FCB24 q;
     void **list;
     void *owner;
-    void *obj;
     f32 *pw;
     s32 v;
     void *eff;
@@ -8742,12 +8741,12 @@ void fn_800FCB24(void *arg0, s32 arg1) {
             if (entry) { if (!M2C_FIELD(entry, u8 *, 9)) v = 0; else v = M2C_FIELD(entry, s32 *, 4); } else v = 0;
         }
         for (i = 0; i < *SelectedCount37EB4(lbl_8056FFBC); i++) {
-            obj = *list;
+            table = *list;
             pw = &w.x;
             for (j = 0; j < 3; j++) {
                 f = *pw;
                 eff = (void *)fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), v, 0x2774, 0);
-                fn_801B3040(eff, M2C_FIELD(obj, s32 *, 0x90), -1);
+                fn_801B3040(eff, M2C_FIELD(table, s32 *, 0x90), -1);
                 M2C_FIELD(eff, f32 *, 0xFC) = f;
                 pw++;
             }
@@ -12752,12 +12751,14 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     extern const f32 lbl_80572608;
     extern const f32 lbl_8057260C;
     extern const f32 lbl_805725F8;
-#pragma scheduling 7450
+    u32 a4;
+    u32 ac;
+    u32 b0;
 
     if (arg1 != 0) {
-        u32 b0 = M2C_FIELD(arg1, u32 *, 0xB0);
-        u32 a4 = M2C_FIELD(arg1, u32 *, 0xA4);
-        u32 ac = M2C_FIELD(arg1, u32 *, 0xAC);
+        b0 = M2C_FIELD(arg1, u32 *, 0xB0);
+        a4 = M2C_FIELD(arg1, u32 *, 0xA4);
+        ac = M2C_FIELD(arg1, u32 *, 0xAC);
         M2C_FIELD(arg1, u32 *, 0xAC) = ac | 0xA20;
         M2C_FIELD(arg1, s32 *, 0x48) = 2;
         M2C_FIELD(arg1, f32 *, 0xBC) = lbl_80572608;
@@ -18660,7 +18661,7 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBAF0;
-    s32 owner = (s32) M2C_FIELD(arg0, void **, 0x2C);
+    s32 owner = M2C_FIELD(arg0, s32 *, 0x2C);
     M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
@@ -18937,6 +18938,7 @@ static inline s32 InitHdr8010E650(void *s, u8 *vt) {
 #pragma push
 #pragma opt_propagation off
 extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
+    extern const f32 lbl_80572780;
     extern u8 lbl_803FBAC4[];
     extern void *lbl_8056FF68;
     M2C_UNK fn_801B27DC(void *, s32);
@@ -18951,7 +18953,7 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     M2C_FIELD(self, u8 **, 0x10) = lbl_803FBAC4;
     M2C_FIELD(self, u8 **, 0x14) = lbl_803FBAC4 + 0xC;
     M2C_FIELD(self, s32 *, 0x34) = 0;
-    M2C_FIELD(self, f32 *, 0x38) = 0.0f;
+    M2C_FIELD(self, f32 *, 0x38) = lbl_80572780;
     fn_801B1148(obj, 0x45, 0, -1);
     res = FindObject(0x1B65);
     if (res != NULL) {
@@ -28041,6 +28043,10 @@ void *fn_80120054(void *arg0) {
     return arg0;
 }
 
+static inline BOOL IsCameraEvent200A4(s32 id) {
+    return id >= 0x2C && id <= 0x30;
+}
+
 #pragma fp_contract off
 void fn_801200A4(s32 arg0, s32 arg1) {
     typedef struct { f32 v[5]; } F5;
@@ -28082,7 +28088,7 @@ void fn_801200A4(s32 arg0, s32 arg1) {
     f32 t;
 
     if (arg1 < 0x2C) return;
-    if (arg1 > 0x30) return;
+    if (arg1 <= 0x30) {
     if (lbl_8056FF88 != 0) {
         gfx = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
     } else {
@@ -28265,6 +28271,7 @@ void fn_801200A4(s32 arg0, s32 arg1) {
             p++;
         }
         break;
+    }
     }
 }
 #pragma fp_contract reset
