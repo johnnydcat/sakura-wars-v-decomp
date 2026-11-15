@@ -11661,12 +11661,9 @@ static inline void InitNodes_B8F94(FontOwnerB8F94 *owner) {
     s32 i;
     LinkNode_B8F94(&owner->nodes[0], 0, &owner->nodes[1]);
     LinkNode_B8F94(&owner->nodes[126], &owner->nodes[125], 0);
-    i = 1;
-    for (n = (FontNodeB8F94 *)((u8 *)owner + 0x2c); n < (FontNodeB8F94 *)((u8 *)owner + 0x2c + 124 * 0x2c); n++, i++) {
-        M2C_FIELD(n, void **, 0x5c) = &owner->nodes[i - 1];
-        M2C_FIELD(n, void **, 0x58) = &owner->nodes[i + 1];
-        M2C_FIELD(n, u32 *, 0x54) = 0;
-        M2C_FIELD(n, u16 *, 0x52) = 0;
+    for (i = 1; i < 125; i++) {
+        n = &((FontOwnerB8F94 *)((u8 *)owner + i * sizeof(FontNodeB8F94)))->nodes[0];
+        LinkNode_B8F94(n, &owner->nodes[i - 1], &owner->nodes[i + 1]);
     }
 }
 #pragma opt_strength_reduction off
