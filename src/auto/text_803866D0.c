@@ -10907,7 +10907,6 @@ void fn_8039BB6C(s32 arg0) {
 }
 
 static inline u8 *LightSlot8039BBA8(u8 *base, s32 n) { return base + (n << 5) + 0x98; }
-static inline const u8 *LightDefault8039BBA8(const u8 *tbl, s32 idx) { return tbl + idx * 0x10; }
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 Ret8039BBA8 fn_8039BBA8(void *arg0) {
@@ -10953,7 +10952,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         if (M2C_FIELD(base020, u32 *, 0xAC) & 4) {
             fn_803A0C68(base678 + 0x78, base020 + 0xE8);
         } else {
-            fn_803A0C68(base678 + 0x78, baseB7D0 + 0x0);
+            fn_803A0C68(base678 + 0x78, (const void *) baseB7D0);
         }
     }
     if (M2C_FIELD(base020, u32 *, 0xB0) & 8) {
