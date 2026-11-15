@@ -10480,6 +10480,7 @@ static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, v
 #pragma use_lmw_stmw on
 #pragma optimize_for_size on
 #pragma opt_propagation off
+#pragma peephole off
 #pragma cplusplus off
 void fn_80249288(void);
 #pragma cplusplus reset
@@ -10487,41 +10488,42 @@ void fn_80249288(void);
 void fn_80249288(void);
 #pragma cplusplus reset
 void fn_80249288(void) {
- s32 fn_80245BD0(void);
- M2C_UNK OSResumeThread(volatile void *);
- M2C_UNK OSSuspendThread(void *);
- M2C_UNK fn_803546C0(s32,s32);
- extern volatile s32 lbl_80462198[];
- void (*func)(s32);
- volatile u8 *callback;
- volatile u8 *settings;
- s32 zero;
- volatile s32 *p;
- s32 settingsOff;
- s32 callbackOff;
- s32 result;
- settingsOff=0x10;
- callbackOff=0x68;
- p=lbl_80462198;
- result=0;
- zero=0;
- settings=(volatile u8 *)p+settingsOff;
- callback=(volatile u8 *)p+callbackOff;
- while(p[0x9E8/4]==1) {
- p[0x54/4]++;
- result=fn_80245BD0();
- if(result==0 || p[0x44/4]==1) {
- if(p[0x44/4]==1) {
- p[0x44/4]=zero;
- fn_803546C0((s32)(p+0x398/4),M2C_FIELD(settings,volatile s32 *,0x18));
- }
- func=(void (*)(s32))p[0x68/4];
- if(func) func(M2C_FIELD(callback,volatile s32 *,4));
- if(result==0 && p[8/4]==1) OSResumeThread(p+0x6B8/4);
- OSSuspendThread((void *)(p+0x398/4));
- }
- }
- p[0x390/4]=1;
+  s32 fn_80245BD0(void);
+  M2C_UNK OSResumeThread(volatile void *);
+  M2C_UNK OSSuspendThread(void *);
+  M2C_UNK fn_803546C0(s32,s32);
+  extern volatile s32 lbl_80462198[];
+  void (*func)(s32);
+  volatile u8 *callback;
+  volatile u8 *settings;
+  s32 zero;
+  s32 ret;
+  s32 settingsOff;
+  s32 callbackOff;
+  s32 result;
+  volatile s32 *p;
+  settingsOff=0x10;
+  callbackOff=0x68;
+  p=lbl_80462198;
+  zero=0;
+  settings=(volatile u8 *)p+settingsOff;
+  callback=(volatile u8 *)p+callbackOff;
+  while(p[0x9E8/4]==1) {
+  p[0x54/4]++;
+  ret=fn_80245BD0();
+  result=ret;
+  if(result==0 || p[0x44/4]==1) {
+  if(p[0x44/4]==1) {
+  p[0x44/4]=zero;
+  fn_803546C0((s32)(p+0x398/4),M2C_FIELD(settings,volatile s32 *,0x18));
+  }
+  func=(void (*)(s32))p[0x68/4];
+  if(func) func(M2C_FIELD(callback,volatile s32 *,4));
+  if(result==0 && p[8/4]==1) OSResumeThread(p+0x6B8/4);
+  OSSuspendThread((void *)(p+0x398/4));
+  }
+  }
+  p[0x390/4]=1;
 }
 #pragma pop
 #pragma use_lmw_stmw reset
