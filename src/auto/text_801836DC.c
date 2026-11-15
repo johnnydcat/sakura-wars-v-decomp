@@ -429,7 +429,6 @@ static inline void Vec4Copy_SetPoint(Vec4Copy *v, f32 x, f32 y, f32 z) {
 extern f32 lbl_805736D4;
 v->x=x; v->y=y; v->z=z; v->w=lbl_805736D4;
 }
-static inline f32 KeepF801B7178(f32 v) { return v; }
 
 typedef struct Pair8 {
     u32 unk0;
