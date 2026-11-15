@@ -699,14 +699,6 @@ static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 BlendLookup(const s32 *table, u32 idx) {
-    return table[idx];
-}
-#pragma pop
-
 static inline f32 SwapF32(f32 v) {
     u32 w = __lwbrx(&v, 0);
     return *(f32 *) &w;
@@ -8030,7 +8022,6 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma dont_inline on
 #pragma pool_data on
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
-    typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
@@ -8056,8 +8047,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noSrc;
     s32 noDst;
     s32 noOp;
-    const BlendTbl *tbl;
-    const s32 *tp;
+    u8 *tbl;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -8065,7 +8055,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 dst;
     s32 op;
 
-    tbl = (const BlendTbl *)lbl_803DB588;
+    tbl = (u8 *)lbl_803DB588;
     cfg = M2C_FIELD(arg1, u32 *, 8);
     vt[3].z = z;
     vt[2].z = z;
@@ -8109,24 +8099,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            tp = tbl->dst;
-            v = tp[(flags >> 13) & 3];
+            v = ((const s32 *)(tbl + 0))[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            tp = tbl->src;
-            v = tp[(flags >> 16) & 0xF];
+            v = ((const s32 *)(tbl + 0x10))[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            tp = tbl->op;
-            v = tp[(flags >> 21) & 3];
+            v = ((const s32 *)(tbl + 0x30))[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
