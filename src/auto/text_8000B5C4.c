@@ -38031,8 +38031,8 @@ void fn_8005E058(void *arg0) {
  f32 rx,ry,rz;
  f32 w,x,y,z;
  M2C_FIELD(arg0,f32 *,0x40)=lbl_80571658/SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[0]);
- z=SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[5]),
- y=SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[3]),
+ z=SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[5]);
+ y=SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[3]);
  x=SwapF32p_8004747C(&M2C_FIELD(arg0,f32 **,0x2C)[1]);
  w=lbl_80571654;
  SetVec4_80046DF0(&M2C_FIELD(arg0,f32 *,0x54),x,y,z,w);
@@ -39451,13 +39451,14 @@ static inline void *SavedNode80060E50(void *self, void *group, u32 i) {
 }
 
 #pragma opt_lifetimes on
-void *fn_80060E50(void *self) {
+void *fn_80060E50(void *arg0) {
  s32 fn_8035F198(void); s32 fn_8035F190(void);
  void fn_8035F194(s32); void fn_8035F18C(s32);
  s32 fn_80061D94(void *,void *,s32,s32);
  M2C_UNK fn_800617C8(void *,s32);
- u32 count; void *end; u32 offset; void *node;
+ u32 count; void *end; u32 offset; void *node; void *self;
  s32 old1; s32 old2; void *old; void *result; u32 i; void *group;
+ self=arg0;
  old1=fn_8035F198(); fn_8035F194(M2C_FIELD(self,u32*,0xAC)&8);
  old2=fn_8035F190(); fn_8035F18C(M2C_FIELD(self,u32*,0xAC)&16);
  old=M2C_FIELD(self,void**,0xA4); result=fn_80060D60(self);
@@ -42708,6 +42709,12 @@ void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
     fn_80369EA0(M2C_FIELD(temp_r31_2, s32 *, 0x180), arg1, arg2);
 }
 
+#pragma cplusplus on
+struct SelEntry80067EE0 {
+    const u8 *name; s32 value; s32 one;
+    SelEntry80067EE0(const u8 *n, s32 v) { name = n; value = v; one = 1; }
+};
+#pragma cplusplus reset
 #pragma global_optimizer on
 #pragma use_lmw_stmw off
 #pragma push
