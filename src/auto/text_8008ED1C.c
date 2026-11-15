@@ -30,15 +30,18 @@ static Vec3f lbl_803EA5D8 = { 1.0f, 1.0f, 1.0f };
 static Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
 extern const Vec3f lbl_803C9750;
 
+#pragma scheduling 603
 #pragma use_lmw_stmw on
 void fn_8008ED1C(void) {
+const Vec3f *pv;
 lbl_803EA4A0.entries[0].v = lbl_803EA5A8;
 lbl_803EA4A0.entries[1].v = lbl_803EA5B4;
 lbl_803EA4A0.entries[2].v = lbl_803EA5C0;
 lbl_803EA4A0.entries[3].v = lbl_803EA5CC;
 lbl_803EA4A0.entries[4].v = lbl_803EA5D8;
 lbl_803EA4A0.entries[5].v = lbl_803EA5E4;
-lbl_803EA4A0.entries[6].v.x = lbl_803C9750.x;
-lbl_803EA4A0.entries[6].v.y = lbl_803C9750.y;
-lbl_803EA4A0.entries[6].v.z = lbl_803C9750.z;
+pv = &lbl_803C9750;
+lbl_803EA4A0.entries[6].v.x = pv->x;
+lbl_803EA4A0.entries[6].v.y = pv->y;
+lbl_803EA4A0.entries[6].v.z = pv->z;
 }
