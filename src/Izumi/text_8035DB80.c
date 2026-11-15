@@ -4524,7 +4524,7 @@ s32 i=low,j=high;
 SortEntry803634 tmp;
 while(i<j) {
 if(a[i].key<pivot) {i++; continue;}
-if(pivot<a[j].key) {j--; continue;}
+if(a[j].key>pivot) {j--; continue;}
 { tmp.key=a[i].key; tmp.value=a[i].value; tmp.extra=a[i].extra;
 a[i].key=a[j].key; a[i].value=a[j].value; a[i].extra=a[j].extra;
 a[j].key=tmp.key; a[j].value=tmp.value; a[j].extra=tmp.extra; }
@@ -5348,6 +5348,7 @@ M2C_FIELD(arg0,u16*,0xDE6)=result*16;
 return 1;
 }
 
+#pragma global_optimizer off
 s32 fn_80364F88(s32 arg0,s32 arg1) {
 void fn_8037EDD0(s32,s32,s32);
 s32 a,b;
