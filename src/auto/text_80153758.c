@@ -1195,19 +1195,6 @@ void fn_80155EC8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 2;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ScnSetObjPos(void *obj, f32 y) {
-    extern const f32 lbl_8057300C, lbl_80573010, lbl_80573014;
-    u32 flags;
-
-    M2C_FIELD(obj,f32*,0x9c)=lbl_8057300C;
-    flags=M2C_FIELD(obj,u32*,0xf0);
-    M2C_FIELD(obj,f32*,0xa0)=lbl_80573014*y+lbl_80573010;
-    M2C_FIELD(obj,u32*,0xf0)=flags|0x80000000;
-}
-#pragma pop
 #pragma opt_strength_reduction on
 void fn_80155F00(void *arg0){
 M2C_UNK fn_8014BEA0(void*);
