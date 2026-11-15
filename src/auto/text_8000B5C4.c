@@ -6349,6 +6349,12 @@ void fn_80013978(void *arg0, s32 arg1, f32 farg0) {
 #pragma cplusplus off
 #pragma cplusplus off
 M2C_UNK fn_80013D00(s32,s32,f32);
+static inline void ResetFade80013A44(s32 self, s32 idx) {
+    extern const f32 lbl_80570E4C, lbl_80570E5C;
+    M2C_FIELD(self, f32 *, 0x68C) = lbl_80570E4C;
+    M2C_FIELD(self, f32 *, 0x694) = lbl_80570E5C;
+    fn_80013D00(self, idx, lbl_80570E4C);
+}
 #pragma cplusplus off
 #pragma cplusplus off
 #pragma push
