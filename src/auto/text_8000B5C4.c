@@ -710,13 +710,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  return *(f32 *)&u;
 }
 
-static inline f32 SwapF32Arr_8004747C(f32 *p) {
- f32 t[2];
- t[0] = *p;
- *(u32 *)&t[1] = SwapU32p_8004747C(&t[0]);
- return t[1];
-}
-
 
 
 static inline f32 SwapF32_8004B150(f32 *p) {
