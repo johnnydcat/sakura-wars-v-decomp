@@ -565,6 +565,7 @@ extern "C" M2C_UNK fn_80293760(void *arg0)
   M2C_FIELD(self, s32 *, 252) = 0;
   return (s32) arg0;
 }
+#pragma optimization_level reset
 #pragma opt_unroll_count reset
 #pragma global_optimizer reset
 #pragma cplusplus off
