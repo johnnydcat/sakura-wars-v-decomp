@@ -5293,7 +5293,7 @@ void fn_8023C20C(s32 arg0) {
     }
 }
 #pragma push
-#pragma scheduling 601
+#pragma scheduling 604
 #pragma cplusplus off
 s32 fn_8023C3CC(s32 arg0);
 #pragma cplusplus reset
