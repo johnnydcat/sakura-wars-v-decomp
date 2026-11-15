@@ -1665,7 +1665,6 @@ M2C_FIELD(list,void**,4)=obj;
 }
 }
 
-#pragma global_optimizer off
 #pragma cplusplus off
 void fn_8031B150(s32 arg0,s32 buffer,s32 size);
 #pragma cplusplus reset
