@@ -2029,6 +2029,7 @@ BTM_DeviceReset(fn_802D0620);
 
 #pragma opt_lifetimes reset
 #pragma scheduling reset
+#pragma opt_propagation off
 void fn_802D09A0(s32 arg0) {
 void WUD_DEBUGPrint(s32,...);
 void BTM_VendorSpecificCommand(u16,u8,void*,void (*)(void));
