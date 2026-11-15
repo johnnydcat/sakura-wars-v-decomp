@@ -6710,14 +6710,16 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *o = (f32 *)arg3;
     f32 *a = (f32 *)arg1;
     f32 *b = (f32 *)arg2;
-    f32 len, pos, o8, c, f, scale, w, d, e;
+    f32 len, pos, c, f, o8, ref, d0, d, w, e, scale;
 
-    f = lbl_805757F0;
-    c = lbl_805757DC;
     len = o[0] - a[0];
     pos = o[0] - b[0];
     o8 = o[2];
-    scale = lbl_805757D0 - o[0x11];
+    c = lbl_805757DC;
+    f = lbl_805757F0;
+    d0 = lbl_805757D0;
+    ref = o[0x11];
+    scale = d0 - ref;
 
     d = o8 - a[2];
     e = o8 - b[2];
