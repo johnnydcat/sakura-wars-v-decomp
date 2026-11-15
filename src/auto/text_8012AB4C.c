@@ -18289,7 +18289,7 @@ static inline void InitTail80144264(s32 *t) {
 #pragma cplusplus on
 #pragma scheduling 7400
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 7450
 extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_8000D868(s32, s32);
