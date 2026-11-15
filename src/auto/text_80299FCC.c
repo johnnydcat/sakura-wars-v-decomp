@@ -1018,20 +1018,16 @@ void fn_8029A710(void *arg0, s32 arg1) {
     mode.v = M2C_FIELD(arg0, u8 *, 0x3C);
     f24 = lbl_80575040;
     f24 += M2C_FIELD(arg0, f32 *, 0x60);
-    pos[0] = lbl_80575040;
-    pos[0] += M2C_FIELD(arg0, f32 *, 0x64);
-    pos[1] = lbl_80575040;
-    pos[1] += M2C_FIELD(arg0, f32 *, 0x68);
-    pos[2] = lbl_80575040;
-    pos[2] += M2C_FIELD(arg0, f32 *, 0x6C);
-    scale[0] = lbl_80575044;
-    scale[0] *= M2C_FIELD(arg0, f32 *, 0x70);
-    scale[1] = lbl_80575044;
-    scale[1] *= M2C_FIELD(arg0, f32 *, 0x74);
-    scale[2] = lbl_80575044;
-    scale[2] *= M2C_FIELD(arg0, f32 *, 0x78);
-    scale[3] = lbl_80575044;
-    scale[3] *= M2C_FIELD(arg0, f32 *, 0x7C);
+    {
+        f32 *src = (f32 *)((u8 *)arg0 + 0x64);
+        pos[0] = lbl_80575040 + src[0];
+        pos[1] = lbl_80575040 + src[1];
+        pos[2] = lbl_80575040 + src[2];
+        scale[0] = lbl_80575044 * src[3];
+        scale[1] = lbl_80575044 * src[4];
+        scale[2] = lbl_80575044 * src[5];
+        scale[3] = lbl_80575044 * src[6];
+    }
     if (arg1 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
             max = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -1340,6 +1336,8 @@ cur->notify(begin,end);
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma global_optimizer on
+#pragma push
+#pragma opt_lifetimes off
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
@@ -1350,6 +1348,7 @@ fn_803519D0(fn_802A7B20()+0x354);
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
+#pragma pop
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
@@ -3036,15 +3035,17 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK OSGetAlarmUserData(s32);
     void OSCancelAlarm(void *);
-    s32 level = OSDisableInterrupts();
-    u8 *obj = (u8 *)OSGetAlarmUserData(arg0);
+    s32 temp_r31;
+    u8 *temp_r30;
 
-    if (obj[7] != 0) {
-        OSCancelAlarm(obj + 0x40);
-        obj[6] = 0;
+    temp_r31 = OSDisableInterrupts();
+    temp_r30 = (u8 *)OSGetAlarmUserData(arg0);
+    if (temp_r30[7] != 0) {
+        OSCancelAlarm(temp_r30 + 0x40);
+        temp_r30[6] = 0;
     }
-    obj[7] = 0;
-    OSRestoreInterrupts(level);
+    temp_r30[7] = 0;
+    OSRestoreInterrupts(temp_r31);
 }
 
 #pragma dont_inline off
