@@ -15841,14 +15841,6 @@ extern "C" M2C_UNK fn_8013E878(void *arg0, s32 arg1) {
 
 extern "C" s32 fn_8013F3E0(void *arg0, void *arg1);
 extern "C" s32 fn_8013F544(void *arg0, void *arg1);
-static inline BOOL IsPushTarget8013E914(void *arg0, void *p) {
-    if (IsTypeCategory(M2C_FIELD(p, s32 *, 0x94), 4)) return FALSE;
-    if (IsTypeCategory(M2C_FIELD(p, s32 *, 0x94), 5)) return FALSE;
-    if (M2C_FIELD(p, s32 *, 0x94) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94)) return FALSE;
-    if (M2C_FIELD(p, s32 *, 0x94) == 0x44C) return FALSE;
-    if (fn_8013F544(arg0, p) != 0) return FALSE;
-    return TRUE;
-}
 #pragma push
 #pragma dont_inline off
 extern "C" void fn_8013E914(void *arg0) {
