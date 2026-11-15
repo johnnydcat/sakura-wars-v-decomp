@@ -5529,6 +5529,9 @@ fail:
     return 0;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
     typedef struct { s32 m[12]; } Mtx34;
     typedef struct {
