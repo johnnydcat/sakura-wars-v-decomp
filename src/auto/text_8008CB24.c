@@ -119,8 +119,6 @@ static PtmfConst lbl_803E9570_ptmfCB0 = { 0x00000000, 0xFFFFFFFF, 0x8008C6F4 };
 #pragma push
 #pragma peephole off
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-#pragma cplusplus off
 #pragma use_lmw_stmw on
 void fn_8008CB24(void) {
     *(PtmfConst *)((u8 *)lbl_803E9948 + 0x8) = lbl_803E9570_ptmfA28;
