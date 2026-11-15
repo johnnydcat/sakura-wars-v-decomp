@@ -1399,6 +1399,11 @@ static inline Rec8014 *findRecI8014(RecTable8014 *tbl, s32 key) {
 }
 static inline u32 countRec50234(RecTable8014 *table,s32 key) { Rec8014 *r=findRec8014(table,key); return r ? r->count : 0; }
 static inline u32 *listRec50234(RecTable8014 *table,s32 key) { Rec8014 *r=findRec8014(table,key); return r ? (u32*)r->pad[0] : 0; }
+static inline s32 indexRec50234(RecTable8014 *table, s32 key, u32 value) {
+    u32 n = countRec50234(table, key);
+    u32 *list = listRec50234(table, key);
+    return findIndexU32(list, n, value);
+}
 #pragma cplusplus on
 #pragma opt_common_subs off
 extern "C" void fn_8014D63C(void *arg0, s32 arg1) {
@@ -2413,6 +2418,7 @@ s32 fn_8014F5EC(void *arg0) {
     s32 confirm;
     s32 motion;
     s32 var_r0;
+    s32 kind;
     void *obj;
     u32 id;
 
@@ -2612,7 +2618,11 @@ s32 fn_8014F5EC(void *arg0) {
             var_r0 = (M2C_FIELD(lbl_8056FF40, u64 *, 0x80) & 0x300) != 0;
         }
         if (var_r0 != 0) {
-            SetCursorKind8014F5EC(arg0, 7, M2C_FIELD(arg0, s32 *, 0x48));
+            kind = 3;
+            if (M2C_FIELD(arg0, s32 *, 0x48) == 3) {
+                kind = 4;
+            }
+            fn_8015334C(arg0, 7, kind, lbl_80572F68);
             return 1;
         }
         if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
@@ -2832,7 +2842,6 @@ extern "C" s32 fn_80150234(void *arg0) {
     s32 mode;
     long next;
     s32 idx;
-    register void *target;
     s32 count;
     register void *obj;
     Rec8014 *rec;
@@ -2881,24 +2890,20 @@ extern "C" s32 fn_80150234(void *arg0) {
         if (mode == 2) {
             M2C_FIELD(arg0, s32 *, 0x48) = 0;
         }
-        if (lbl_8056FFE8 == 0) {
-            target = NULL;
-        } else {
-            target = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(lbl_8056FFE8, s32 *, 0xD8));
-        }
-        fn_8015351C(arg0, target);
+        count = lbl_8056FFE8 == 0 ? 0 : fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(lbl_8056FFE8, s32 *, 0xD8));
+        fn_8015351C(arg0, (void *)count);
         switch (M2C_FIELD(arg0, s32 *, 0x48)) {
         case 0:
         case 3:
         case 4:
-            if (fn_80153260(arg0, target) == 0) {
+            if (fn_80153260(arg0, (void *)count) == 0) {
                 fn_8015351C(arg0, M2C_FIELD(arg0, void **, 0x1B8));
             }
             break;
         case 1:
             if (fn_801532E4((const Items532E4 *)arg0) == 0) {
                 M2C_FIELD(arg0, s32 *, 0x48) = 0;
-                if (fn_80153260(arg0, target) == 0) {
+                if (fn_80153260(arg0, (void *)count) == 0) {
                     fn_8015351C(arg0, M2C_FIELD(arg0, void **, 0x1B8));
                 }
             }
@@ -2906,7 +2911,7 @@ extern "C" s32 fn_80150234(void *arg0) {
         case 2:
             if (fn_801532AC(arg0) == 0) {
                 M2C_FIELD(arg0, s32 *, 0x48) = 0;
-                if (fn_80153260(arg0, target) == 0) {
+                if (fn_80153260(arg0, (void *)count) == 0) {
                     fn_8015351C(arg0, M2C_FIELD(arg0, void **, 0x1B8));
                 }
             }
