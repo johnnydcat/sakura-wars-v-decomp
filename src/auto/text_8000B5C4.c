@@ -28202,34 +28202,34 @@ M2C_UNK fn_80047690(s32 *arg0) {
     f32 sp8;
     void *obj;
     u32 raw;
+    s32 *self;
+    s32 y;
+    s32 z;
     f32 t;
     f32 scale;
     f32 base;
 
+    self = arg0;
     obj = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(obj, u32 *, 0x20);
     t = fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
-    sp8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x1C);
+    sp8 = M2C_FIELD(M2C_FIELD(self, void **, 0x2C), f32 *, 0x1C);
     spC = __lwbrx(&sp8, 0);
-    scale = M2C_FIELD(arg0, f32 *, 0x40);
+    scale = M2C_FIELD(self, f32 *, 0x40);
     base = *(f32 *)&spC;
     fn_8039DFA8(fn_80381544(lbl_805713CC * (scale * t + base)));
-    ((void (*)(void *, void *)) fn_803A12B0)(&sp20, (char *)arg0 + 0x54);
+    ((void (*)(void *, void *)) fn_803A12B0)(&sp20, (char *)self + 0x54);
     sp30 = sp20;
-    fn_803A11D0(&sp10, (char *)arg0 + 0x44, &sp30, M2C_FIELD(&sp30,s32 *,8), M2C_FIELD(&sp30,s32 *,4), M2C_FIELD(&sp30,s32 *,0));
+    fn_803A11D0(&sp10, (char *)self + 0x44, &sp30, M2C_FIELD(&sp30,s32 *,8), M2C_FIELD(&sp30,s32 *,4), M2C_FIELD(&sp30,s32 *,0));
     sp40 = sp10;
-    {
-        s32 z;
-        s32 y;
-        t = sp40.z;
-        z = fn_80381544(lbl_805713CC * t);
-        t = sp40.y;
-        y = fn_80381544(lbl_805713CC * t);
-        t = sp40.x;
-        M2C_FIELD(arg0,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
-        M2C_FIELD(arg0,s32 *,0x38) = z;
-        M2C_FIELD(arg0,s32 *,0x34) = y;
-    }
+    t = sp40.z;
+    z = fn_80381544(lbl_805713CC * t);
+    t = sp40.y;
+    y = fn_80381544(lbl_805713CC * t);
+    t = sp40.x;
+    M2C_FIELD(self,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
+    M2C_FIELD(self,s32 *,0x38) = z;
+    M2C_FIELD(self,s32 *,0x34) = y;
 }
 #pragma pop
 void fn_800477BC(void *arg0) {
@@ -30212,7 +30212,7 @@ extern "C" void fn_8004B8E0(void *arg0) {
         return;
     }
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
-    scale = fn_80023768(ABDA_SWAP32(raw),
+    scale = fn_80023768(abda_swap32s(raw),
                         M2C_FIELD(arg0, f32 *, 0x34),
                         ReadParticleFloat398CC(arg0, 0x10),
                         ReadParticleFloat398CC(arg0, 0x14));
@@ -31179,6 +31179,7 @@ extern "C" void fn_8004D754(void *arg0) {
   i += 1;
  }
 }
+#pragma scheduling reset
 #pragma cplusplus reset
 #pragma auto_inline on
 void fn_8004D894(void *arg0) {
