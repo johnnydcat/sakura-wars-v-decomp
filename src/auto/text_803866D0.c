@@ -3675,9 +3675,10 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-s32 mode = 0;
-u32 word = M2C_FIELD(arg0,u32*,0);
-u32 type = word >> 28;
+u32 type;
+s32 mode;
+type=M2C_FIELD(arg0,u32*,0)>>28;
+mode=0;
 lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
@@ -12728,6 +12729,7 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 
 #pragma opt_prologue reset
 #pragma opt_lifetimes reset
+#pragma scheduling 750
 #pragma opt_prologue on
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 savedScale=scale;
@@ -12737,11 +12739,10 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
- f32 t=time;
  u64 bits=M2C_FIELD(arg1,u64*,0);
  s32 *curves=M2C_FIELD(arg1,s32**,8);
  f32 *values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&t);
+ fn_8039ADDC(&index,&time);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12759,7 +12760,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,savedScale);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,savedScale);
  }
  curves++; values++;
  }
