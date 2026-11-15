@@ -2531,7 +2531,6 @@ void fn_802D1B90(s32 arg0) {
 
 #pragma optimization_level 2
 #pragma opt_common_subs off
-#pragma opt_propagation off
 void fn_802D1BD0(u32 arg0, u8 *arg1) {
     void WUD_DEBUGPrint(s32, ...);
     s32 OSDisableInterrupts(void);
