@@ -10476,10 +10476,7 @@ static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, v
 }
 
 #pragma push
-#pragma optimization_level 2
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
-#pragma opt_propagation off
 #pragma cplusplus off
 void fn_80249288(void);
 #pragma cplusplus reset
