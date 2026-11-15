@@ -21370,7 +21370,7 @@ void fn_801ACEB4(void *arg0, void *arg1) {
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
+static inline f32 GetLimit801A(void *s) { f32 fn_800B4758(s32); return fn_800B4758(M2C_FIELD(s, s32 *, 0x238) + 0x7B4); }
 s32 fn_801ACF80(void *arg0) {
  s32 fn_801C113C(void *);
  f32 fn_800B4758(s32);
@@ -21386,7 +21386,7 @@ s32 fn_801ACF80(void *arg0) {
  void *list;
  self=arg0;
  limit=fn_800B4758(M2C_FIELD(self,s32 *,0x238)+0x7B4);
- ClearBestItem801A(self);
+ M2C_FIELD(self,s32 *,0x4D4)=0;
  i=0; best=lbl_8057360C; offset=0;
  for (; i<M2C_FIELD((list=M2C_FIELD(self,void **,0x8C)),u32 *,0xCE4); offset+=4,i++) {
  item=**(void ***)((u8 *)list+offset+0xCE8);
