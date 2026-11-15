@@ -17759,7 +17759,13 @@ extern f32 lbl_80571F7C;
 extern f32 lbl_80571F80;
 void fn_800C59B0(void *arg0) {
     void *fn_800C19F8(void *, s32);
-    void *self=arg0;
+    void fn_800C1CA4(void *, s32, s32);
+    void fn_800C1D2C(void *, s32, s32);
+    void fn_800C1DB4(void *, s32, s32);
+    void fn_8039F0F0(const char *, ...);
+    extern const char lbl_803B9A80[];
+    extern f32 lbl_80571F7C;
+    extern f32 lbl_80571F80;
     char buf[0x20];
     u32 row;
     u32 i;
@@ -17773,7 +17779,9 @@ void fn_800C59B0(void *arg0) {
     struct ValueRef {s32 v;} valueRef;
     s32 w;
     u32 pairOffset;
+    void *self;
 
+    self = arg0;
     row = 4;
     if (M2C_FIELD(self, void **, 0x14) == 0) {
         return;
@@ -18179,13 +18187,15 @@ extern "C" void fn_800C7504(void *, s32, u32);
 #pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
+static inline u32 ScnPairOffset(u32 j) { return j * 8; }
+
 extern "C" void fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8037EEDC(s32, u8, s32);
     u32 off;
     u32 i;
     u32 ii;
-    u32 outerOff;
     void *elem;
+    u32 outerOff;
     s32 flag27, flag26;
     u32 j;
     u32 pairOff;
