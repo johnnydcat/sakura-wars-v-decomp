@@ -4085,7 +4085,7 @@ typedef struct CriColor908 {
 #pragma push
 #pragma opt_propagation off
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void fn_8024B7D4(void) {
 extern u8 lbl_80412488[];
 void fn_8024BAC8(void *,void *);
