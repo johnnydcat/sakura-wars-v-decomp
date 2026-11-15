@@ -615,6 +615,7 @@ CRI/text_8024B788.c:
 
 CRI/text_8024B954.c:
 	.text       start:0x8024B954 end:0x8024BC74
+	.rodata     start:0x803CE9C0 end:0x803CE9F0
 
 CRI/text_8024BC74.c:
 	.text       start:0x8024BC74 end:0x8025DC58
@@ -853,6 +854,8 @@ RVL_SDK/text_802D3430.c:
 
 RVL_SDK/arc/arc.c:
 	.text       start:0x802D3A00 end:0x802D43D8 align:16
+	.data       start:0x8041A5E0 end:0x8041A64C
+	.sdata      start:0x8056F690 end:0x8056F698
 
 RVL_SDK/axfx/AXFXReverbHi.c:
 	.text       start:0x802D43E0 end:0x802D4484 align:16
@@ -865,9 +868,11 @@ RVL_SDK/axfx/AXFXHooks.c:
 
 RVL_SDK/base/PPCArch.c:
 	.text       start:0x802D5310 end:0x802D5530 align:16
+	.data       start:0x8041A7F0 end:0x8041A828
 
 RVL_SDK/bte/gki_buffer.c:
 	.text       start:0x802D5530 end:0x802D69C8
+	.data       start:0x8041A828 end:0x8041A96C
 
 RVL_SDK/bte/gki_time.c:
 	.text       start:0x802D69D0 end:0x802D6F54 align:16
@@ -889,6 +894,7 @@ RVL_SDK/text_802D8110.c:
 
 RVL_SDK/bte/bte_hcisu.c:
 	.text       start:0x802D85C0 end:0x802D8690 align:16
+	.sbss       start:0x80570430 end:0x80570438
 
 RVL_SDK/bte/bte_init.c:
 	.text       start:0x802D8690 end:0x802D86BC
@@ -910,6 +916,9 @@ RVL_SDK/bte/bta_sys_conn.c:
 
 RVL_SDK/bte/bta_sys_main.c:
 	.text       start:0x802D913C end:0x802D9380
+	.data       start:0x8041A9E0 end:0x8041AA18
+	.bss        start:0x804D8A38 end:0x804D8AC8
+	.sbss       start:0x80570448 end:0x80570450
 
 RVL_SDK/bte/ptim.c:
 	.text       start:0x802D9380 end:0x802D9560
@@ -937,18 +946,24 @@ RVL_SDK/bte/bta_hh_api.c:
 
 RVL_SDK/bte/bta_hh_main.c:
 	.text       start:0x802DE3E0 end:0x802DE934
+	.rodata     start:0x803D7E00 end:0x803D7E88
+	.data       start:0x8041B0D0 end:0x8041B3B0
+	.bss        start:0x804D8CA8 end:0x804D8ED8
 
 RVL_SDK/bte/bta_hh_utils.c:
 	.text       start:0x802DE934 end:0x802DECE0
 
 RVL_SDK/bte/btm_acl.c:
 	.text       start:0x802DECE0 end:0x802E0A24
+	.data       start:0x8041B670 end:0x8041BA90
 
 RVL_SDK/bte/btm_dev.c:
 	.text       start:0x802E0A24 end:0x802E10F0
 
 RVL_SDK/bte/btm_devctl.c:
 	.text       start:0x802E10F0 end:0x802E2A78
+	.data       start:0x8041BA90 end:0x8041BCEC
+	.sdata      start:0x8056F700 end:0x8056F714
 
 RVL_SDK/bte/btm_discovery.c:
 	.text       start:0x802E2A78 end:0x802E2BAC
@@ -958,18 +973,25 @@ RVL_SDK/bte/btm_inq.c:
 
 RVL_SDK/bte/btm_main.c:
 	.text       start:0x802E4644 end:0x802E46A0
+	.bss        start:0x804D8ED8 end:0x804DB6A0
 
 RVL_SDK/bte/btm_pm.c:
 	.text       start:0x802E46A0 end:0x802E5334
+	.rodata     start:0x803D7E88 end:0x803D7E98
+	.data       start:0x8041BF00 end:0x8041BF40
+	.sdata2     start:0x805753C0 end:0x805753C8
 
 RVL_SDK/bte/btm_sco.c:
 	.text       start:0x802E5334 end:0x802E616C
+	.rodata     start:0x803D7E98 end:0x803D7EA8
+	.data       start:0x8041BF40 end:0x8041C23C
 
 RVL_SDK/bte/btm_sec.c:
 	.text       start:0x802E616C end:0x802E9130
 
 RVL_SDK/bte/btu_hcif.c:
 	.text       start:0x802E9130 end:0x802EA38C
+	.data       start:0x8041CC50 end:0x8041CCE0
 
 RVL_SDK/bte/btu_init.c:
 	.text       start:0x802EA38C end:0x802EA404
@@ -988,6 +1010,7 @@ RVL_SDK/bte/gap_utils.c:
 
 RVL_SDK/bte/hcicmds.c:
 	.text       start:0x802EB69C end:0x802EDDB8
+	.rodata     start:0x803D7EA8 end:0x803D7EB8
 
 RVL_SDK/bte/hidd_api.c:
 	.text       start:0x802EDDB8 end:0x802EDE20
@@ -1069,6 +1092,8 @@ RVL_SDK/bte/sdp_utils.c:
 
 RVL_SDK/db/db.c:
 	.text       start:0x80302D10 end:0x80302E10 align:16
+	.data       start:0x8041FFF0 end:0x80420008
+	.sbss       start:0x80570450 end:0x80570458
 
 RVL_SDK/dsp/dsp.c:
 	.text       start:0x80302E10 end:0x80302F30
@@ -1117,6 +1142,7 @@ RVL_SDK/dvd/dvd_80308E30.c:
 
 RVL_SDK/dvd/dvdqueue.c:
 	.text       start:0x803091C0 end:0x80309440 align:16
+	.bss        start:0x804E5EB0 end:0x804E5ED0
 
 RVL_SDK/text_80309440.c:
 	.text       start:0x80309440 end:0x80309E58
@@ -1201,6 +1227,7 @@ RVL_SDK/gx/GXBump.c:
 
 RVL_SDK/gx/GXTev.c:
 	.text       start:0x80315F90 end:0x80316654 align:16
+	.data       start:0x80422730 end:0x804227A8
 
 RVL_SDK/text_80316660.c:
 	.text       start:0x80316660 end:0x80316E84 align:16
@@ -1343,9 +1370,11 @@ RVL_SDK/os/OSArena.c:
 
 RVL_SDK/os/OSAudioSystem.c:
 	.text       start:0x8034B900 end:0x8034BDC0 align:16
+	.data       start:0x80427E58 end:0x80427ED8
 
 RVL_SDK/os/OSCache.c:
 	.text       start:0x8034BDC0 end:0x8034C1F8
+	.data       start:0x80427ED8 end:0x80428110
 
 RVL_SDK/os/OSContext.c:
 	.text       start:0x8034C200 end:0x8034CAD8 align:16
@@ -1403,6 +1432,7 @@ RVL_SDK/text_803546C0.c:
 
 RVL_SDK/os/OSUtf.c:
 	.text       start:0x80354DE0 end:0x80355030 align:16
+	.data       start:0x80429458 end:0x80435298
 
 RVL_SDK/os/OSIpc.c:
 	.text       start:0x80355030 end:0x80355068
@@ -1497,6 +1527,7 @@ auto/text_80366F68.c:
 
 auto/text_803698A0.c:
 	.text       start:0x803698A0 end:0x80369938
+	.rodata     start:0x803D8D38 end:0x803D8D68
 
 auto/text_80369938.c:
 	.text       start:0x80369938 end:0x80372610
