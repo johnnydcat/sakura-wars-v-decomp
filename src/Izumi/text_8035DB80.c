@@ -21,6 +21,18 @@ u8 *pixels; void *unkE3C; void *texture; void *unkE44; s32 material; u8 *widths;
 extern u8 lbl_80438A60[];
 #include "stdarg.h"
 typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry803634;
+static inline void SwapEntry803634(SortEntry803634 *a, s32 i, s32 j) {
+    SortEntry803634 tmp;
+    tmp.key = a[i].key;
+    tmp.value = a[i].value;
+    tmp.extra = a[i].extra;
+    a[i].key = a[j].key;
+    a[i].value = a[j].value;
+    a[i].extra = a[j].extra;
+    a[j].key = tmp.key;
+    a[j].value = tmp.value;
+    a[j].extra = tmp.extra;
+}
 
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
@@ -5607,31 +5619,28 @@ s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3) {
-extern const f32 lbl_80575690;
-f32 temp_f2;
-if(M2C_FIELD(arg0,s32*,0xE44)==0)return 0;
-{
-u16 var_r7;
-u16 var_r8;
-u16 stride;
-var_r8=0;var_r7=0;
-if(arg3&1)var_r8=1;
-if(arg3&2)var_r7=1;
-if(arg3&4)var_r8+=2;
-if(arg3&8)var_r7+=2;
-if(arg3&16)var_r8+=4;
-if(arg3&32)var_r7+=4;
-if(arg3&64)var_r8+=8;
-if(arg3&128)var_r7+=8;
-temp_f2=lbl_80575690/(f32)M2C_FIELD(arg0,u16*,0xDE6);
-M2C_FIELD(arg1,f32*,0)=temp_f2*(f32)(var_r7*M2C_FIELD(arg0,u16*,0xDE8));
-M2C_FIELD(arg1,f32*,4)=temp_f2*(f32)(var_r8*M2C_FIELD(arg0,u16*,0xDE8));
-stride=M2C_FIELD(arg0,u16*,0xDE0);
-M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(stride+var_r7*M2C_FIELD(arg0,u16*,0xDE8));
-stride=M2C_FIELD(arg0,u16*,0xDE2);
-M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(stride+var_r8*M2C_FIELD(arg0,u16*,0xDE8));
-}
-return M2C_FIELD(arg0,s32*,0xE44);
+    extern const f32 lbl_80575690;
+    f32 temp_f2;
+    u32 var_r7;
+    u32 var_r8;
+
+    if (M2C_FIELD(arg0, s32 *, 0xE44) == 0) return 0;
+    var_r8 = 0;
+    var_r7 = 0;
+    if (arg3 & 1) var_r8 = 1;
+    if (arg3 & 2) var_r7 = 1;
+    if (arg3 & 4) var_r8 = (var_r8 + 2) & 0xFFFF;
+    if (arg3 & 8) var_r7 = (var_r7 + 2) & 0xFFFF;
+    if (arg3 & 16) var_r8 = (var_r8 + 4) & 0xFFFF;
+    if (arg3 & 32) var_r7 = (var_r7 + 4) & 0xFFFF;
+    if (arg3 & 64) var_r8 = (var_r8 + 8) & 0xFFFF;
+    if (arg3 & 128) var_r7 = (var_r7 + 8) & 0xFFFF;
+    temp_f2 = lbl_80575690 / (f32)M2C_FIELD(arg0, u16 *, 0xDE6);
+    M2C_FIELD(arg1, f32 *, 0) = temp_f2 * (f32)(s32)(var_r7 * M2C_FIELD(arg0, u16 *, 0xDE8));
+    M2C_FIELD(arg1, f32 *, 4) = temp_f2 * (f32)(s32)(var_r8 * M2C_FIELD(arg0, u16 *, 0xDE8));
+    M2C_FIELD(arg1, f32 *, 8) = temp_f2 * (f32)(s32)(M2C_FIELD(arg0, u16 *, 0xDE0) + var_r7 * M2C_FIELD(arg0, u16 *, 0xDE8));
+    M2C_FIELD(arg1, f32 *, 12) = temp_f2 * (f32)(s32)(M2C_FIELD(arg0, u16 *, 0xDE2) + var_r8 * M2C_FIELD(arg0, u16 *, 0xDE8));
+    return M2C_FIELD(arg0, s32 *, 0xE44);
 }
 #pragma opt_propagation on
 #pragma opt_lifetimes off
