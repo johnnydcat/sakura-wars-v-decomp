@@ -731,17 +731,6 @@ static inline s32 CriStopState_8027C940(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x58) = 1;
     return 0;
 }
-static inline s32 CriFlush_8027C940(void *arg0) {
-    s32 fn_8027CDF8(void *);
-    extern u8 lbl_80477270[];
-    s32 v;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(lbl_80477270, s32 *, 0x1F0) = 1;
-    v = fn_8027CDF8(arg0);
-    M2C_FIELD(lbl_80477270, s32 *, 0x1F0) = 0;
-    return v;
-}
 extern s32 lbl_80412048[112];
 static inline void CriParseSize_80240D88(u8 **end, s32 *out) {
     s32 fn_8021E364(s32, s32 *, s32);
