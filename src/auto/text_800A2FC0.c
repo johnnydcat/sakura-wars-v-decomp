@@ -9782,7 +9782,7 @@ void *fn_800B5224(void *arg0, u32 arg1) {
 
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling on
+#pragma scheduling 604
 #pragma opt_propagation off
 void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0) {
 extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
