@@ -580,6 +580,9 @@ static inline void Actor_MarkStarted(void *p) {
 static inline s32 *Actor_TypeEntry(void *table, s32 id) {
     return table ? (s32 *)(M2C_FIELD(table,u8**,0x20) + id * 0x17C) : 0;
 }
+static inline BOOL Actor_TypeIsSet(s32 id) {
+    return *Actor_TypeEntry(M2C_FIELD(lbl_8056FFBC,void**,0x50), id) != 0;
+}
 
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
