@@ -813,7 +813,8 @@ static inline f32 RandAroundP_8002DC58(const f32 *base, f32 half, f32 range) {
 }
 extern const f32 lbl_8057124C;
 static inline f32 RandAroundP_8003D2D0(const f32 *base, f32 half, f32 range) {
-    return *base - half * lbl_8057124C + fn_8039E128(range);
+    f32 r = *base - half * lbl_8057124C + fn_8039E128(range);
+    return r;
 }
 extern const f32 lbl_805710E0, lbl_805710F8;
 static inline void RandDir_8002DC58(f32 *dir) {
@@ -17573,7 +17574,7 @@ f32 fn_8036EBA0(),fn_8036EBA8();
     f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,cameraWidth,distance,totalDistance,falloff;
     f32 measured[2];
     f32 bounds[4];
-    f32 d;
+    f32 d, range, dot, limit;
     f32 quadX0,quadX1,quadY0,quadY1;
 
     s32 camera,indexOffset,colorOffset,context,alpha,saved,idx,amount;
@@ -17648,20 +17649,20 @@ entry=M2C_FIELD(arg0,void**,0xA4);
       entry=M2C_FIELD(arg0,void**,0xA4);
       if(distance<SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x30)))alpha=baseAlpha*SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x34));
       else if(distance<SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x28))){
-        d=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x28))-SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x30));
+        range=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x28))-SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x30));
         amount=baseAlpha*SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x34))-baseAlpha*SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x2C));
-        alpha=baseAlpha*SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x2C))+amount*((SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x28))-distance)/d);
+        alpha=baseAlpha*SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x2C))+amount*((SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x28))-distance)/range);
       }else if(distance<SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x20))){
-        d=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x20))-SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x28));
+        range=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x20))-SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x28));
         amount=baseAlpha*SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x2C));
-        alpha=amount*((SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x20))-distance)/d);
+        alpha=amount*((SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x20))-distance)/range);
       }else alpha=baseAlpha*SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x24));
       data=M2C_FIELD(arg0,void**,0x2C);raw=M2C_FIELD(data,u32*,0x1C);
       if((s32)ABDA_SWAP32(raw)>0){
         fn_803A1100((s32)delta,(s32)delta);temp[0]=0.0f;temp[1]=0.0f;temp[2]=1.0f;temp[3]=1.0f;
         fn_8039E750(temp,rotation,temp);fn_803A1100((s32)temp,(s32)temp);
-        d=fn_803A10FC(delta,temp);data=M2C_FIELD(arg0,void**,0x2C);raw=M2C_FIELD(data,u32*,0x1C);
-        falloff=1.0f+90.0f*(d-1.0f)/(s32)ABDA_SWAP32(raw);
+        dot=fn_803A10FC(delta,temp);data=M2C_FIELD(arg0,void**,0x2C);raw=M2C_FIELD(data,u32*,0x1C);
+        falloff=1.0f+90.0f*(dot-1.0f)/(s32)ABDA_SWAP32(raw);
         if(falloff<0.0f)falloff=0.0f;
         alpha*=falloff;
       }
@@ -17688,16 +17689,15 @@ translate[2]=M2C_FIELD(arg0,f32*,0xB4);translate[0]=0.0f;translate[1]=0.0f;trans
 { s32 m=fn_80362980((void*)lbl_805709A0); fn_8039E338(m,m,(s32)translate); }
 fn_80362420((u8*)arg0+0x34,4,4,1);
 entry=M2C_FIELD(arg0,void**,0xA4);
-d=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0xC));
-if(d>=0.0f && M2C_FIELD(arg0,f32*,0xB8)>=d)
+limit=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0xC));
+if(limit>=0.0f && M2C_FIELD(arg0,f32*,0xB8)>=limit)
 M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0xC0)+indexOffset,f32*,0)+=farg0*SwapF32p_8004747C(&M2C_FIELD(entry,f32*,8));
 }
 M2C_FIELD(arg0,f32*,0xB8)+=farg0;
 height=fn_8036EBA8(camera);width=fn_8036EBA0(camera);
-data=M2C_FIELD(arg0,void**,0x2C);
-alpha=lbl_805710B4*SwapF32p_8004747C(&M2C_FIELD(data,f32*,4))*(lbl_805710AC-totalDistance/(radius*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0))));
+alpha=lbl_805710B4*SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,4))*(lbl_805710AC-totalDistance/(radius*SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,0))));
 alpha*=falloff;
-if(alpha>lbl_805710B4*SwapF32p_8004747C(&M2C_FIELD(data,f32*,4)))alpha=lbl_805710B4*SwapF32p_8004747C(&M2C_FIELD(data,f32*,4));
+if(alpha>lbl_805710B4*SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,4)))alpha=lbl_805710B4*SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,4));
 if(alpha<0)alpha=0;
 packed=((u32)alpha<<24)|0xFFFFFF;
 screen[0]=lbl_805710A8;screen[1]=lbl_805710A8;screen[2]=lbl_805710A8;((u32*)screen)[3]=packed;
@@ -24280,6 +24280,7 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     f32 y;
     f32 len;
     void *cam;
+    u32 *data;
 
     if (arg1 == NULL) {
         return 0;
@@ -24310,13 +24311,14 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
         SetVec4_80046DF0(pos, SWF(0x8), SWF(0xC), SWF(0x10), lbl_80571234);
     }
 #define RNDV(v) SetVec4_80046DF0(v, fn_8039E128(lbl_80571248) - lbl_80571234, fn_8039E128(lbl_80571248) - lbl_80571234, fn_8039E128(lbl_80571248) - lbl_80571234, lbl_80571234)
-#define JM(i, o) (pos[i] - SWF(o) * lbl_8057124C)
-#define JP(i, o) (pos[i] + SWF(o) * lbl_8057124C)
+#define JM(i, o) (pos[i] - lbl_8057124C * SWF(o))
+#define JP(i, o) (pos[i] + lbl_8057124C * SWF(o))
 #define JR(i, o) RandAroundP_8003D2D0(&pos[i], SWF(o), SWF(o))
 #define OUT(xx, yy, zz) SetVec4_80046DF0((f32 *)((u8 *)arg1 + 0x20), xx, yy, zz, lbl_80571234)
-    switch ((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x0))) {
+    data = M2C_FIELD(arg0, u32 **, 0x2C);
+    switch ((s32)SwapU32_80048E44(*data)) {
     default:
-        len = fn_8039E128(SWF(0x18));
+        len = fn_8039E128(SwapF32Pair_8005F35C((f32 *)&data[6]));
         RNDV(dir);
         fn_803A1100((s32)dir, (s32)dir);
         fn_803A12B0(dir, dir, len);
@@ -24329,7 +24331,7 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
         fn_803A11D0((u8 *)arg1 + 0x20, pos, dir);
         break;
     case 2:
-        OUT(JR(0, 0x1C), JR(1, 0x20), JR(2, 0x24));
+        OUT(JR(0, 0x1C), JR(1, 0x20), RandAroundP_8003D2D0(&pos[2], SwapF32Pair_8005F35C((f32 *)&data[9]), SwapF32Pair_8005F35C((f32 *)&data[9])));
         break;
     case 3:
         switch ((u32)fn_8039E1C8(6)) {
