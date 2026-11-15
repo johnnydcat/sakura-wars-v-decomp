@@ -3755,32 +3755,30 @@ extern "C" s32 fn_8000FD50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *p, *q, *v;
     void *p3, *p4, *q2;
     Unk8000F39C *cfg;
-    Unk8000FD50 *s;
-    s = (Unk8000FD50 *)arg0;
     if (arg0) {
         a = *(const Vec4_8003EB0C *)lbl_803B3E58;
         b[0]=0; b[1]=0; b[2]=0; b[3]=0;
         cfg=(Unk8000F39C *)lbl_8043B210;
-        s->unk0=0;
-        s->unk4=0;
-        s->unk8=0;
-        s->unkC=0;
-        s->unk10=arg3;
-        s->unk14=1;
+        M2C_FIELD(arg0,void **,0)=0;
+        M2C_FIELD(arg0,void **,4)=0;
+        M2C_FIELD(arg0,void **,8)=0;
+        M2C_FIELD(arg0,void **,12)=0;
+        M2C_FIELD(arg0,s32 *,16)=arg3;
+        M2C_FIELD(arg0,s32 *,20)=1;
         v=(void *)fn_8000D760(0x1F4);
         if(v) v=fn_803624D8(v,0x400);
-        s->unk0=v;
+        M2C_FIELD(arg0,void **,0)=v;
         v=(void *)fn_8000D760(0x88);
         if(v) v=fn_8036E988(v);
-        s->unk4=v;
+        M2C_FIELD(arg0,void **,4)=v;
         v=(void *)fn_8000D760(0xF8);
         if(v) v=fn_8035E538(v,&a,&b,0);
-        s->unk8=v;
+        M2C_FIELD(arg0,void **,8)=v;
         v=(void *)fn_8000D760(0x98);
         if(v) v=fn_803696A4(v);
-        p=s->unk0;
-        s->unkC=v;
-        if(s->unk0 && s->unk4 && s->unk8 && v) {
+        p=M2C_FIELD(arg0,void **,0);
+        M2C_FIELD(arg0,void **,12)=v;
+        if(M2C_FIELD(arg0,void **,0) && M2C_FIELD(arg0,void **,4) && M2C_FIELD(arg0,void **,8) && v) {
             if(arg1) {
                 fn_80362BB0(p);
                 fn_8035E06C(M2C_FIELD(p,s32 *,0x120),-1,0x800);
@@ -3788,28 +3786,28 @@ extern "C" s32 fn_8000FD50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
                 fn_80362BB0(p);
                 fn_8035E06C(M2C_FIELD(p,s32 *,0x120),-0x801,0);
             }
-            p=s->unk0;
+            p=M2C_FIELD(arg0,void **,0);
             fn_80362BB0(p);
             q=M2C_FIELD(p,void **,0x120);
             M2C_FIELD(q,u8 *,0x4D)=(arg2&7)|(M2C_FIELD(q,u8 *,0x4D)&0xF8);
             if((s32)cfg->unk18==2 || (s32)cfg->unk18==4 || (s32)cfg->unk18==6) {
-                fn_8036ECA4(s->unk4,(f32)cfg->unk4*lbl_80570CD0,(f32)cfg->unk6);
-                fn_8036ECC4(s->unk4,cfg->unk48,cfg->unk4C);
+                fn_8036ECA4(M2C_FIELD(arg0,void **,4),(f32)cfg->unk4*lbl_80570CD0,(f32)cfg->unk6);
+                fn_8036ECC4(M2C_FIELD(arg0,void **,4),cfg->unk48,cfg->unk4C);
             } else {
-                fn_8036ECA4(s->unk4,(f32)cfg->unk4*lbl_80570CD0,(f32)cfg->unk6*lbl_80570CD0);
-                fn_8036ECC4(s->unk4,cfg->unk48,cfg->unk4C);
+                fn_8036ECA4(M2C_FIELD(arg0,void **,4),(f32)cfg->unk4*lbl_80570CD0,(f32)cfg->unk6*lbl_80570CD0);
+                fn_8036ECC4(M2C_FIELD(arg0,void **,4),cfg->unk48,cfg->unk4C);
             }
-            fn_8036ECE4(s->unk4,cfg->unk8,cfg->unkC);
-            fn_8036ED04(s->unk4,cfg->unk10,cfg->unk14);
+            fn_8036ECE4(M2C_FIELD(arg0,void **,4),cfg->unk8,cfg->unkC);
+            fn_8036ED04(M2C_FIELD(arg0,void **,4),cfg->unk10,cfg->unk14);
             c.w=lbl_80570CD4; c.x=lbl_80570CD4; c.y=lbl_80570CD4; c.z=lbl_80570CD4;
-            fn_803699FC(s->unkC,&c);
-            M2C_FIELD(s->unk0,void **,0x28)=s->unk4;
-            M2C_FIELD(s->unk0,void **,0x24)=s->unk8;
-            p3=s->unk0;
-            q2=s->unkC;
+            fn_803699FC(M2C_FIELD(arg0,void **,12),&c);
+            M2C_FIELD(M2C_FIELD(arg0,void **,0),void **,0x28)=M2C_FIELD(arg0,void **,4);
+            M2C_FIELD(M2C_FIELD(arg0,void **,0),void **,0x24)=M2C_FIELD(arg0,void **,8);
+            p3=M2C_FIELD(arg0,void **,0);
+            q2=M2C_FIELD(arg0,void **,12);
             fn_80362C34(p3);
             fn_80369E98(M2C_FIELD(p3,s32 *,0x180),(s32)q2);
-            p4=s->unk0;
+            p4=M2C_FIELD(arg0,void **,0);
             fn_80362BB0(p4);
             M2C_FIELD(M2C_FIELD(p4,void **,0x120),f32 *,0x38)=lbl_80570CD0;
             return 1;
@@ -12392,6 +12390,7 @@ extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     }
     return 0;
 }
+#pragma opt_lifetimes reset
 #pragma cplusplus reset
 
 s32 fn_8001F808(void *arg0, s32 arg1) {
