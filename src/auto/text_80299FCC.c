@@ -1330,6 +1330,7 @@ cur->notify(begin,end);
 }
 }
 #pragma cplusplus on
+#pragma opt_propagation off
 #pragma global_optimizer on
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
