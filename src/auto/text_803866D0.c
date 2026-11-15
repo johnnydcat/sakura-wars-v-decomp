@@ -4195,7 +4195,7 @@ void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
  for(;count>0;count--,out+=12,a+=12,b+=12) {
  f32 bx=b[4], by=b[5];
  f32 ax=a[4], ay=a[5];
- Vec8039318C pos;
+ register Vec8039318C pos;
  f32 x,y,z;
  pos.x=a[0]*s+b[0]*t; pos.y=a[1]*s+b[1]*t; pos.z=a[2]*s+b[2]*t;
  out[0]=pos.x;
@@ -12739,7 +12739,6 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_prologue reset
 #pragma opt_lifetimes reset
 #pragma opt_prologue on
-#pragma scheduling 601
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 *tp=&time;
  f32 *arg0=(f32*)dst;
