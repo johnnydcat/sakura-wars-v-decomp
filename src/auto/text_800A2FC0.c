@@ -7383,7 +7383,6 @@ return 1;
 fail:
 return 0;
 }
-#pragma global_optimizer reset
 
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes off
