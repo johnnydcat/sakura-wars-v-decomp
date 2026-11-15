@@ -425,23 +425,6 @@ static inline void WudPushPtr802C(u8 *p, WudCommand7200 *cmd) {
     p[0x161] = pos == end ? 0 : pos + 1;
     OSRestoreInterrupts(level);
 }
-static inline void WudPushPtr802CB(u8 *p, WudCommand7200 *cmd) {
-    s32 OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
-    s32 pos, end;
-    s32 level = OSDisableInterrupts();
-    if ((u32)(*(s32 *)(p + 0x168) - 1) == (u32)WudQueueCount802C(p)) {
-        OSRestoreInterrupts(level);
-        return;
-    }
-    memset(*(u8 **)(p + 0x164) + (s8)p[0x161] * 0x30, 0, 0x30);
-    memcpy(*(u8 **)(p + 0x164) + (s8)p[0x161] * 0x30, cmd, 0x30);
-    pos = (s8)p[0x161];
-    end = *(s32 *)(p + 0x168) - 1;
-    p[0x161] = pos == end ? 0 : pos + 1;
-    OSRestoreInterrupts(level);
-}
 static inline void WudSimpleCmd802C(u8 *p, u32 command, u8 data, void (*callback)(s32, s32)) {
     WudCommand7200 cmd;
     cmd.command = command;
@@ -2632,10 +2615,10 @@ address4=address;size4=size;cmd4.command=0x17;cmd4.length=6;cmd4.callback=fn_802
 memcpy(cmd4.data,&address4,4);memcpy(cmd4.data+4,&size4,2);
 cmd4.size=size4;cmd4.buffer=(s32)(p+0x934);cmd4.address=address4;
 copy4=cmd4;
-WudPushPtr802C(p,&copy4);
+WudPushPtr802CB(p,&copy4);
 cmd5.command=0x15;cmd5.length=1;cmd5.data[0]=0;cmd5.callback=0;cmd5.unk28=0;
 copy5=cmd5;
-WudPushPtr802C(p,&copy5);
+WudPushPtr802CB(p,&copy5);
 }
 #pragma global_optimizer reset
 
@@ -4824,13 +4807,9 @@ void fn_802C9480(s32,void**,u32,void*,s32);
 void WPADiDecode(s32,void*,u16,s32);
 M2C_UNK memcpy(void*,void*,s32);
 s32 memcmp(void*,void*,s32);
-u16 btn;
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-btn=arg1[1];
-btn|=arg1[2]<<8;
-btn&=0x9F1F;
-M2C_FIELD(arg2,u16*,0)=btn;
+M2C_FIELD(arg2,u16*,0)=(arg1[1]|(arg1[2]<<8))&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
