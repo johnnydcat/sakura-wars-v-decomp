@@ -102,6 +102,7 @@ typedef struct { WordPair8032 p0; f32 f; WordPair8032 p1; } JointEntry8032;
 typedef struct { u32 w0, w1; f32 f2; u32 w3, w4; } Entry8032;
 typedef struct { u8 b0, b1, b2, b3; } QuadByte8032;
 typedef struct { u8 b0, b1, b2, b3; u32 w1, w2; u8 b4, b5, b6, b7; } TexEntry8032;
+typedef struct { QuadByte8032 c0, c1, c2, c3; } TexDef8032;
 typedef void *(*VFn8032)(void *, u32, void *, s32);
 #pragma fp_contract off
 static inline void BuildMatrix32(f32 *out, f32 *in, Pair32 *origin, f32 c, f32 s) {
@@ -1417,12 +1418,14 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
         }
         if (nj != 0) {
             u32 v = M2C_FIELD(arg0, u32 *, 0x4C);
-            Entry8032 *es = (Entry8032 *) (arg1 + off);
-            Entry8032 *ed = (Entry8032 *) (M2C_FIELD(arg0, u8 **, 0x58) + ((v >> 13) & 0x1C) + ((v >> 3) & 4)
+            JointEntry8032 *es = (JointEntry8032 *) (arg1 + off);
+            JointEntry8032 *ed = (JointEntry8032 *) (M2C_FIELD(arg0, u8 **, 0x58) + ((v >> 13) & 0x1C) + ((v >> 3) & 4)
                 + (((v >> 12) & 4) + ((v >> 5) & 4) + (((v >> 4) & 4) + ((v >> 6) & 4)))
                 + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))));
             for (s32 i = 0; i < nj; i++) {
-                ed[i] = es[i];
+                ed[i].p0 = es[i].p0;
+                ed[i].f = es[i].f;
+                ed[i].p1 = es[i].p1;
             }
         }
         off += h->njr * 0x14;
