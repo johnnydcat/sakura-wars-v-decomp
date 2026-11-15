@@ -13273,8 +13273,8 @@ void fn_8025C00C(void);
 #pragma cplusplus reset
 static inline s16 *VlcFillPair_8025C00C(s16 *p, s32 len, s32 v, s32 n) {
     s32 j;
-    u16 a = v | (len << 8);
     u16 b = (u8)-v | (len << 8);
+    u16 a = v | (len << 8);
     for (j = 0; j < n; j++) p[j] = a;
     p += n;
     for (j = 0; j < n; j++) p[j] = b;
