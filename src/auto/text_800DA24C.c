@@ -9777,12 +9777,10 @@ void fn_800E5C68(s32 arg0) {
     s32 offset;
     const ItemTable803BB5B8 *e;
     s32 n, i, j, k;
-    char *name;
 
     e = &lbl_803BB5B8[arg0];
-    name = lbl_803F7308[arg0];
     n = (e->count + 8) / 9;
-    fn_8000ECA8(lbl_803BB628 + 0x18, name);
+    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
@@ -10234,7 +10232,7 @@ case 1: b=0;fn_8009429C(arg0,&b);break;
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_800E6F10(void *arg0) {
     s32 fn_80095D1C(s32);
     s32 fn_80010730(void);
