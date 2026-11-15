@@ -10,13 +10,6 @@ static inline u32 SdbEntry801C0458(s32 idx) {
     extern s32 lbl_8056FF68;
     return ((u32 *)lbl_8056FF68)[idx];
 }
-static inline void *PtrArrayInit801A3494(void *arr, u32 n) {
-    void *fn_8000D7B8(s32);
-    M2C_FIELD(arr, void **, 0) = NULL;
-    M2C_FIELD(arr, u32 *, 4) = n;
-    M2C_FIELD(arr, void **, 0) = fn_8000D7B8(n * 4);
-    return M2C_FIELD(arr, void **, 0);
-}
 typedef struct Obj801C8D28 { u8 pad[0x10]; VTable801C8D28 *vt; } Obj801C8D28;
 typedef void VOID;
 typedef const void *Arg801A1444;
@@ -14937,10 +14930,9 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
 
     fn_801A0730(arg0);
     if (!self->ready) {
-        s32 zero = 0;
-        self->state = zero;
+        self->state = 0;
         self->failed = 1;
-        return zero;
+        return 0;
     }
     if (self->child != 0) {
         self->child->v11();
@@ -14956,11 +14948,12 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     {
         s32 r = fn_80012054(arg1);
         u32 flags = M2C_FIELD(arg0, u32 *, 4);
+        s32 ret = 1;
         self->v118 = r;
         self->state = 1;
         M2C_FIELD(arg0, u32 *, 4) = flags | 0x80000000;
+        return ret;
     }
-    return 1;
 }
 #pragma pop
 #pragma cplusplus reset
