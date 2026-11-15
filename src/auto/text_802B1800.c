@@ -13,10 +13,10 @@ static inline f32 FSelect(register f32 value, register f32 ge_zero, register f32
 /* nw4r::ut::Rect and Rect::Normalize */
 typedef struct UtRect_802B1800 { f32 left, top, right, bottom; } UtRect_802B1800;
 static inline void UtRect_Normalize(UtRect_802B1800 *rect) {
-    f32 l = rect->left;
-    f32 t = rect->top;
-    f32 r = rect->right;
     f32 b = rect->bottom;
+    f32 t = rect->top;
+    f32 l = rect->left;
+    f32 r = rect->right;
 
     rect->left = FSelect(r - l, l, r);
     rect->right = FSelect(r - l, r, l);
@@ -561,10 +561,10 @@ s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
             M2C_FIELD(arg1, f32 *, 0xC) = y + GetFontHeight__Q34nw4r2ut10CharWriterCFv(M2C_FIELD(arg3, void **, 0));
         }
         {
-            f32 l = M2C_FIELD(arg1, f32 *, 0);
-            f32 t = M2C_FIELD(arg1, f32 *, 4);
-            f32 r = M2C_FIELD(arg1, f32 *, 8);
             f32 b = M2C_FIELD(arg1, f32 *, 0xC);
+            f32 r = M2C_FIELD(arg1, f32 *, 8);
+            f32 t = M2C_FIELD(arg1, f32 *, 4);
+            f32 l = M2C_FIELD(arg1, f32 *, 0);
             M2C_FIELD(arg1, f32 *, 0) = FSelect(r - l, l, r);
             M2C_FIELD(arg1, f32 *, 8) = FSelect(r - l, r, l);
             M2C_FIELD(arg1, f32 *, 4) = FSelect(b - t, t, b);
@@ -598,10 +598,10 @@ s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(temp_r29, f32 *, 0x30);
         M2C_FIELD(arg1, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 4) + GetFontHeight__Q34nw4r2ut10CharWriterCFv(temp_r29);
         {
-            f32 l = M2C_FIELD(arg1, f32 *, 0);
-            f32 t = M2C_FIELD(arg1, f32 *, 4);
-            f32 r = M2C_FIELD(arg1, f32 *, 8);
             f32 b = M2C_FIELD(arg1, f32 *, 0xC);
+            f32 r = M2C_FIELD(arg1, f32 *, 8);
+            f32 t = M2C_FIELD(arg1, f32 *, 4);
+            f32 l = M2C_FIELD(arg1, f32 *, 0);
             M2C_FIELD(arg1, f32 *, 0) = FSelect(r - l, l, r);
             M2C_FIELD(arg1, f32 *, 8) = FSelect(r - l, r, l);
             M2C_FIELD(arg1, f32 *, 4) = FSelect(b - t, t, b);
