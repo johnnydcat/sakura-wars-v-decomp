@@ -3441,7 +3441,7 @@ if(slope[2]*x[3]+intercept[2]<y[3]) return 0;
 return 1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 s32 fn_80378D00(void *p0, void *p1, f32 *p2) {
 f32 fn_8039DF18(f32);
 f32 fn_80377D60(s32,s32,void *,void *);
