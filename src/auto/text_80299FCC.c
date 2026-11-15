@@ -3169,7 +3169,6 @@ void fn_8029F370(void) {
 }
 
 #pragma push
-#pragma opt_propagation off
 #pragma opt_loop_invariants on
 #pragma opt_strength_reduction off
 M2C_UNK fn_8029F3C0(void *arg0) {
