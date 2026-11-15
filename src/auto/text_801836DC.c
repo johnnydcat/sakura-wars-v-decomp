@@ -302,13 +302,10 @@ static inline void *Actor_MotionEntry(const void *p, s32 id) {
 static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
-    u32 list;
-    void *prev;
     u32 index;
-    prev = M2C_FIELD(p, void **, 0x1BC);
-    list = M2C_FIELD(p, u32 *, 0x21C);
-    M2C_FIELD(p, void **, 0x1C0) = prev;
-    if (list == 0) {
+    void *list = M2C_FIELD(p, void **, 0x21C);
+    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
+    if (list == NULL) {
         next = NULL;
     } else {
         index = fn_801B2D10(p, id);
@@ -32678,15 +32675,15 @@ q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x4E0);
 for(k=0,off=0;k<m;off+=4,k++)if(M2C_FIELD((u8*)q+off,u32*,0x354)==arg1)break;
 if(k<m){for(;k<m-1;k++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+k*4,u32*,0x354)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+k*4,u32*,0x354+4);M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x4E0)--;}}
 M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x350)--;
-{u32 k;u32 off;void *q;u32 m;
+{u32 k;u32 off;void *q;u32 m,j;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x350);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x1C4))break;
-{u32 lim;u32 j;lim=m;for(j=k;lim>j;j+=1)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4+4);}}
+for(j=k;j<m;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4+4,u32*,0x1C4);}
 if(M2C_FIELD(obj,s32*,0x4A4)>=0){M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x1C0)--;
-{u32 k;u32 off;void *q;u32 m;
+{u32 k;u32 off;void *q;u32 m,j;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x1C0);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x34))break;
-{u32 lim;u32 j;lim=m;for(j=k;lim>j;j+=1)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34+4);}}
+for(j=k;j<m;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4+4,u32*,0x34);}
 if(obj)((ActorVt*)obj)->v11();
 }}}
 #pragma opt_lifetimes reset
