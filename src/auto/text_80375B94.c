@@ -106,7 +106,7 @@ static inline void SnapshotPadSample(void *dst,const void *src){
  M2C_FIELD(dst,u8*,95)=v26;
  M2C_FIELD(dst,PadExtension80*,0x60)=M2C_FIELD(src,PadExtension80*,0x60);
 }
-static inline void SnapshotPadSampleR(void *dst,const void *src){
+static inline void SnapshotPadSampleR_unused(void *dst,const void *src){
  u8 v26,v25,v24,v23;
  s32 v22,v21;
  f32 v20,v19,v18,v17;
