@@ -7346,6 +7346,7 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 
 #pragma push
 #pragma global_optimizer off
+#pragma opt_store_scheduling on
 #pragma cplusplus off
 void fn_80251C54(void *arg0);
 #pragma cplusplus reset
@@ -9792,16 +9793,12 @@ void fn_80255FE8(s32 arg0) {
 void fn_80256028(s32 arg0);
 #pragma cplusplus reset
 void fn_80256028(s32 arg0) {
-    s32 mode = 4;
     struct { s32 *p; } entries;
     s32 buffer;
 
     entries.p = (s32 *)(arg0 + 0xAD8);
     buffer = arg0 + 0x380;
-    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
-        mode = -1;
-    }
-    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
+    M2C_FIELD(arg0, s32 *, 0xAD4) = (M2C_FIELD(arg0, s32 *, 0xB24) == 0) ? -1 : 4;
     entries.p[0] = buffer;
     entries.p[2] = buffer;
     entries.p[4] = buffer;
@@ -9823,10 +9820,10 @@ void fn_80256028(s32 arg0) {
 void fn_80256080(void *arg0);
 #pragma cplusplus reset
 void fn_80256080(void *arg0) {
+ CriEntries56080 entries;
  s32 mode;
  s32 height;
  s32 width;
- CriEntries56080 entries;
  entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
  mode = 4;
  if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
