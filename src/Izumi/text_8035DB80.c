@@ -4143,6 +4143,9 @@ s32 fn_803629D8(void *arg0) {
 #pragma global_optimizer off
 #pragma cplusplus off
 #pragma use_lmw_stmw on
+static inline u32 fn_80362AA4_Pack(u32 word, u32 id, u32 mask, s32 hi, s32 lo) {
+ return word | ((mask & id) << 12) | (hi << 28) | ((lo & 15) << 8);
+}
 s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  Obj80362 *arg0=(Obj80362*)arg;
  M2C_UNK fn_8039E270();
@@ -4523,14 +4526,12 @@ u64 pivot=a[low+(high-low)/2].key;
 s32 i=low,j=high;
 SortEntry803634 tmp;
 while(i<j) {
-if(a[i].key<pivot) {i++;}
-else if(a[j].key>pivot) {j--;}
-else {
-tmp.value=a[i].value; tmp.extra=a[i].extra; tmp.key=a[i].key;
+if(a[i].key<pivot) {i++; continue;}
+if(pivot<a[j].key) {j--; continue;}
+{ tmp.key=a[i].key; tmp.value=a[i].value; tmp.extra=a[i].extra;
 a[i].key=a[j].key; a[i].value=a[j].value; a[i].extra=a[j].extra;
-a[j].key=tmp.key; a[j].value=tmp.value; a[j].extra=tmp.extra;
+a[j].key=tmp.key; a[j].value=tmp.value; a[j].extra=tmp.extra; }
 i++; j--;
-}
 }
 if(i==j) {
 s32 less;
