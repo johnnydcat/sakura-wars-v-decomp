@@ -32,6 +32,7 @@ extern const Vec3f lbl_803C9750;
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 void fn_8008ED1C(void) {
 lbl_803EA4A0.entries[0].v = lbl_803EA5A8;
 lbl_803EA4A0.entries[1].v = lbl_803EA5B4;
