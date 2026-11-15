@@ -28190,7 +28190,6 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 #pragma push
 #pragma global_optimizer off
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
 M2C_UNK fn_80047690(s32 *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
