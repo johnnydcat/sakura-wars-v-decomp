@@ -49,11 +49,6 @@ static inline void InitFourthTags(TagEntry *group) {
 group[0].tag=SwapTag(0x534C4847);
 }
 
-#pragma scheduling reset
-#pragma scheduling reset
-#pragma scheduling reset
-#pragma scheduling reset
-#pragma scheduling 7400
 void fn_801617AC(void) {
 lbl_80402F08_t[0].tag=SwapTag(0x534C4842);
 lbl_80402F08_t[1].tag=SwapTag(0x534C4843);
