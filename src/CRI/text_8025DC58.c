@@ -5596,6 +5596,26 @@ M2C_FIELD(arg0,s32*,0xCDC)++;
 }
 #pragma pop
 #pragma opt_strength_reduction off
+static inline void CriCopyRowsYZ(u8 *d, u8 *s, s32 n) {
+    u64 a, b;
+    __dcbz(d, 0); a = *(u64 *)s; __dcbz(d, n * 8); b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
+    d += n * 16; s += n * 16;
+    __dcbz(d, 0); a = *(u64 *)s; __dcbz(d, n * 8); b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
+    d += n * 16; s += n * 16;
+    __dcbz(d, 0); a = *(u64 *)s; __dcbz(d, n * 8); b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
+    d += n * 16; s += n * 16;
+    __dcbz(d, 0); a = *(u64 *)s; __dcbz(d, n * 8); b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
+}
+static inline void CriCopyRowsY(u8 *d, u8 *s, s32 n) {
+    u64 a, b;
+    a = *(u64 *)s; b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
+    d += n * 16; s += n * 16;
+    a = *(u64 *)s; b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
+    d += n * 16; s += n * 16;
+    a = *(u64 *)s; b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
+    d += n * 16; s += n * 16;
+    a = *(u64 *)s; b = *(u64 *)(s + n * 8); *(u64 *)d = a; *(u64 *)(d + n * 8) = b;
+}
 void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     s32 off;
     s32 n;
@@ -5814,11 +5834,12 @@ void fn_8025F81C(void *arg0) {
     }
     case 2:
     case 6: {
+        u8 *p = a;
         s32 stride;
+        u32 x0,x1,x2,x3;
         s32 i;
         u32 *dst;
-        u8 *p = a;
-        u32 x0,x1,x2,x3,a1,a2,a3;
+        u32 a1,a2,a3;
         dst = M2C_FIELD(arg0, u32 **, 0x18);
         stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
         for (i = 0; i < 16; i++) {
@@ -5829,11 +5850,11 @@ void fn_8025F81C(void *arg0) {
             x1 = (a1 << 16) | (a2 >> 16);
             x2 = (a2 << 16) | (a3 >> 16);
             x3 = M2C_FIELD(p, u16 *, 14) | (a3 << 16);
+            p += stride;
             dst[0] = x0;
             dst[1] = x1;
             dst[16] = x2;
             dst[17] = x3;
-            p += stride;
             dst += 2;
             if (i == 7) dst += 16;
         }
@@ -5841,11 +5862,12 @@ void fn_8025F81C(void *arg0) {
     }
     case 1:
     case 5: {
+        u8 *p = a;
+        u32 x0,x1,x2,x3,a0;
         s32 stride;
         s32 i;
         u32 *dst;
-        u8 *p = a;
-        u32 x0,x1,x2,x3,a0,a1,a2,a3;
+        u32 a1,a2,a3;
         dst = M2C_FIELD(arg0, u32 **, 0x18);
         stride = M2C_FIELD(arg0, s32 *, 0x20);
         for (i = 0; i < 16; i++) {
@@ -5858,11 +5880,11 @@ void fn_8025F81C(void *arg0) {
             x1 = (a1 << 8) | (a2 >> 24);
             x2 = (a2 << 8) | (a3 >> 24);
             x3 = M2C_FIELD(p, u8 *, 15) | (a3 << 8);
+            p += stride;
             dst[0] = x0;
             dst[1] = x1;
             dst[16] = x2;
             dst[17] = x3;
-            p += stride;
             dst += 2;
             if (i == 7) dst += 16;
         }
@@ -5870,11 +5892,12 @@ void fn_8025F81C(void *arg0) {
     }
     case 3:
     case 7: {
+        u8 *p = a;
+        u32 x0,x1,x2,x3,a0;
         s32 stride;
         s32 i;
         u32 *dst;
-        u8 *p = a;
-        u32 x0,x1,x2,x3,a0,a1,a2,a3;
+        u32 a1,a2,a3,a4;
         dst = M2C_FIELD(arg0, u32 **, 0x18);
         stride = M2C_FIELD(arg0, s32 *, 0x20);
         for (i = 0; i < 16; i++) {
@@ -5883,15 +5906,16 @@ void fn_8025F81C(void *arg0) {
             a1 = M2C_FIELD(p, u32 *, 1);
             a2 = M2C_FIELD(p, u32 *, 5);
             a3 = M2C_FIELD(p, u32 *, 9);
+            a4 = M2C_FIELD(p, u32 *, 13);
             x0 = (a0 << 24) | (a1 >> 8);
             x1 = (a1 << 24) | (a2 >> 8);
             x2 = (a2 << 24) | (a3 >> 8);
-            x3 = (a3 << 24) | (M2C_FIELD(p, u32 *, 13) >> 8);
+            x3 = (a3 << 24) | (a4 >> 8);
+            p += stride;
             dst[0] = x0;
             dst[1] = x1;
             dst[16] = x2;
             dst[17] = x3;
-            p += stride;
             dst += 2;
             if (i == 7) dst += 16;
         }
@@ -5907,7 +5931,7 @@ b=M2C_FIELD(arg0,u8**,0x28); a=M2C_FIELD(arg0,u8**,0x24);
 out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
 __dcbt(b,0);
 switch((u32)a&3) {
-case 0: { u32 a0,b0,a1,b1,a2,b2,a3,b3; for(i=0;i<16;i++) {
+case 0: { u32 a1,b1,a0,b0,a2,b2,a3,b3; for(i=0;i<16;i++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
