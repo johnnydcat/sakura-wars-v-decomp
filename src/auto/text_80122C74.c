@@ -4378,6 +4378,7 @@ static const f32 lbl_803BE168[3][4] = {{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0
 #pragma cplusplus reset
 
 #pragma fp_contract off
+#pragma global_optimizer off
 #pragma opt_common_subs off
 extern "C" void fn_80122C74(void *arg0) {
 M2C_UNK fn_801AF97C(void*,s32); f32 fn_801AFD10(void*,void*,void*,s32,s32,s32);
