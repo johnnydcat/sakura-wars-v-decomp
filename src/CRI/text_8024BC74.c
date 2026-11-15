@@ -9669,6 +9669,7 @@ static inline void ClearTail_802559F8(s64 *p) {
 #pragma cplusplus off
 s32 fn_802559F8(void *arg0);
 #pragma cplusplus reset
+#pragma global_optimizer off
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
