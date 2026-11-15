@@ -625,8 +625,6 @@ s32 fn_803B034C(void *arg0) {
 #pragma fp_contract off
 #pragma dont_inline on
 #pragma push
-#pragma global_optimizer off
-#pragma opt_strength_reduction off
 void fn_803B0354(void *arg0) {
     extern void *lbl_805709A0;
     extern const f32 lbl_80575C60;
@@ -659,40 +657,41 @@ void fn_803B0354(void *arg0) {
     f32 c0[4];
     f32 d1[4];
     f32 d0[4];
-    s32 vec[4];
-    u32 x0, x1, x2, x3;
-    f32 w, h, v;
+    union {s32 word[4];f32 value[4];} vec;
+    struct {u32 value;} x1, x0, x3, x2;
+    u32 flags;
+    f32 v, w, h;
     void *saved;
     void *cur;
     s32 flag;
-    void *obj;
+    struct {void *value;} obj;
     f32 vx, vy, vz;
     s32 value;
 
-    x0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4);
-    if (!(x0 & 0x40000000) && (x0 & 0x20000000)) {
-        x0 = M2C_FIELD(arg0, u32 *, 0x28);
-        x1 = M2C_FIELD(arg0, u32 *, 0x2C);
-        x2 = M2C_FIELD(arg0, u32 *, 0x30);
-        c0[3] = lbl_80575C6C * (f32)(x0 >> 24);
-        c0[2] = lbl_80575C6C * (f32)((x0 >> 16) & 0xFF);
-        c0[1] = lbl_80575C6C * (f32)((x0 >> 8) & 0xFF);
-        c0[0] = lbl_80575C6C * (f32)(x0 & 0xFF);
-        c1[3] = lbl_80575C6C * (f32)(x1 >> 24);
-        c1[2] = lbl_80575C6C * (f32)((x1 >> 16) & 0xFF);
-        c1[1] = lbl_80575C6C * (f32)((x1 >> 8) & 0xFF);
-        c1[0] = lbl_80575C6C * (f32)(x1 & 0xFF);
-        d0[3] = lbl_80575C6C * (f32)(x2 >> 24);
-        d0[2] = lbl_80575C6C * (f32)((x2 >> 16) & 0xFF);
-        d0[1] = lbl_80575C6C * (f32)((x2 >> 8) & 0xFF);
-        d0[0] = lbl_80575C6C * (f32)(x2 & 0xFF);
+    flags = M2C_FIELD(M2C_FIELD(arg0, void **, 0), u32 *, 4);
+    if (!(flags & 0x40000000) && (flags & 0x20000000)) {
+        x0.value = M2C_FIELD(arg0, u32 *, 0x28);
+        x1.value = M2C_FIELD(arg0, u32 *, 0x2C);
+        c0[3] = lbl_80575C6C * (f32)(x0.value >> 24);
+        c0[2] = lbl_80575C6C * (f32)((x0.value >> 16) & 0xFF);
+        c0[1] = lbl_80575C6C * (f32)((x0.value >> 8) & 0xFF);
+        c0[0] = lbl_80575C6C * (f32)(x0.value & 0xFF);
+        c1[3] = lbl_80575C6C * (f32)(x1.value >> 24);
+        c1[2] = lbl_80575C6C * (f32)((x1.value >> 16) & 0xFF);
+        c1[1] = lbl_80575C6C * (f32)((x1.value >> 8) & 0xFF);
+        c1[0] = lbl_80575C6C * (f32)(x1.value & 0xFF);
+        x2.value = M2C_FIELD(arg0, u32 *, 0x30);
+        d0[3] = lbl_80575C6C * (f32)(x2.value >> 24);
+        d0[1] = lbl_80575C6C * (f32)((x2.value >> 8) & 0xFF);
+        d0[2] = lbl_80575C6C * (f32)((x2.value >> 16) & 0xFF);
+        d0[0] = lbl_80575C6C * (f32)(x2.value & 0xFF);
         w = M2C_FIELD(arg0, f32 *, 0x10);
         h = M2C_FIELD(arg0, f32 *, 0x14);
-        x3 = M2C_FIELD(arg0, u32 *, 0x34);
-        d1[3] = lbl_80575C6C * (f32)(x3 >> 24);
-        d1[2] = lbl_80575C6C * (f32)((x3 >> 16) & 0xFF);
-        d1[1] = lbl_80575C6C * (f32)((x3 >> 8) & 0xFF);
-        d1[0] = lbl_80575C6C * (f32)(x3 & 0xFF);
+        x3.value = M2C_FIELD(arg0, u32 *, 0x34);
+        d1[3] = lbl_80575C6C * (f32)(x3.value >> 24);
+        d1[2] = lbl_80575C6C * (f32)((x3.value >> 16) & 0xFF);
+        d1[1] = lbl_80575C6C * (f32)((x3.value >> 8) & 0xFF);
+        d1[0] = lbl_80575C6C * (f32)(x3.value & 0xFF);
         d0[0] -= c0[0];
         d0[1] -= c0[1];
         d0[2] -= c0[2];
@@ -710,30 +709,30 @@ void fn_803B0354(void *arg0) {
         s1[2] = c1[2] + d1[2];
         s1[3] = c1[3] + d1[3];
         v = M2C_FIELD(arg0, f32 *, 0xC);
+        verts[0].color = ((u8)(s32)(lbl_80575C70 * c0[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * c0[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * c0[3]) << 24) | (((u8)(s32)(lbl_80575C70 * c0[2]) & 0xFF) << 16));
         verts[0].x = lbl_80575C60;
         verts[0].y = h;
         verts[0].z = lbl_80575C60;
         verts[0].u = lbl_80575C60;
         verts[0].v = v;
-        verts[0].color = ((s32)(lbl_80575C70 * c0[0]) & 0xFF) | (((s32)(lbl_80575C70 * c0[1]) & 0xFF) << 8) | ((((s32)(lbl_80575C70 * c0[2]) & 0xFF) << 16) | ((s32)(lbl_80575C70 * c0[3]) << 24));
+        verts[1].color = ((u8)(s32)(lbl_80575C70 * c1[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * c1[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * c1[3]) << 24) | (((u8)(s32)(lbl_80575C70 * c1[2]) & 0xFF) << 16));
         verts[1].x = lbl_80575C60;
         verts[1].y = lbl_80575C60;
         verts[1].z = lbl_80575C60;
         verts[1].u = lbl_80575C60;
         verts[1].v = lbl_80575C60;
-        verts[1].color = ((s32)(lbl_80575C70 * c1[0]) & 0xFF) | (((s32)(lbl_80575C70 * c1[1]) & 0xFF) << 8) | ((((s32)(lbl_80575C70 * c1[2]) & 0xFF) << 16) | ((s32)(lbl_80575C70 * c1[3]) << 24));
+        verts[2].color = ((u8)(s32)(lbl_80575C70 * s0[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * s0[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * s0[3]) << 24) | (((u8)(s32)(lbl_80575C70 * s0[2]) & 0xFF) << 16));
         verts[2].x = w;
         verts[2].y = h;
         verts[2].z = lbl_80575C60;
         verts[2].u = M2C_FIELD(arg0, f32 *, 0x8);
         verts[2].v = v;
-        verts[2].color = ((s32)(lbl_80575C70 * s0[0]) & 0xFF) | (((s32)(lbl_80575C70 * s0[1]) & 0xFF) << 8) | ((((s32)(lbl_80575C70 * s0[2]) & 0xFF) << 16) | ((s32)(lbl_80575C70 * s0[3]) << 24));
+        verts[3].color = ((u8)(s32)(lbl_80575C70 * s1[0]) & 0xFF) | (((u8)(s32)(lbl_80575C70 * s1[1]) & 0xFF) << 8) | (((u8)(s32)(lbl_80575C70 * s1[3]) << 24) | (((u8)(s32)(lbl_80575C70 * s1[2]) & 0xFF) << 16));
         verts[3].x = w;
         verts[3].y = lbl_80575C60;
         verts[3].z = lbl_80575C60;
         verts[3].u = M2C_FIELD(arg0, f32 *, 0x8);
         verts[3].v = lbl_80575C60;
-        verts[3].color = ((s32)(lbl_80575C70 * s1[0]) & 0xFF) | (((s32)(lbl_80575C70 * s1[1]) & 0xFF) << 8) | ((((s32)(lbl_80575C70 * s1[2]) & 0xFF) << 16) | ((s32)(lbl_80575C70 * s1[3]) << 24));
         saved = lbl_805709A0;
         cur = saved;
         if (M2C_FIELD(arg0, void **, 0x38) != NULL) {
@@ -746,21 +745,21 @@ void fn_803B0354(void *arg0) {
         fn_80362BB0(cur);
         fn_8035E06C(M2C_FIELD(cur, void **, 0x120), -1, 0x800);
         fn_80362BB0(cur);
-        obj = M2C_FIELD(cur, void **, 0x120);
-        M2C_FIELD(obj, u32 *, 0x10) &= ~0x40;
+        obj.value = M2C_FIELD(cur, void **, 0x120);
+        M2C_FIELD(obj.value, u32 *, 0x10) &= ~0x40;
         value = M2C_FIELD(arg0, s32 *, 0x44);
         fn_80362BB0(cur);
         M2C_FIELD(M2C_FIELD(cur, void **, 0x120), u8 *, 0x4C) = value;
         value = M2C_FIELD(arg0, s32 *, 0x40);
         fn_80362BB0(cur);
-        M2C_FIELD(M2C_FIELD(cur, void **, 0x120), u16 *, 0x42) = value & 0xFFFF;
+        M2C_FIELD(M2C_FIELD(cur, void **, 0x120), u16 *, 0x42) = (u64)value & 0xFFFFULL;
         value = M2C_FIELD(arg0, s32 *, 0x3C);
         fn_80362BB0(cur);
-        obj = M2C_FIELD(cur, void **, 0x120);
-        M2C_FIELD(obj, u8 *, 0x4D) = (M2C_FIELD(obj, u8 *, 0x4D) & ~7) | (value & 7);
+        obj.value = M2C_FIELD(cur, void **, 0x120);
+        M2C_FIELD(obj.value, u8 *, 0x4D) = (value & 7) | (M2C_FIELD(obj.value, u8 *, 0x4D) & 0xF8);
         fn_80362BB0(cur);
-        obj = M2C_FIELD(cur, void **, 0x120);
-        M2C_FIELD(obj, u8 *, 0x4D) = (M2C_FIELD(obj, u8 *, 0x4D) & 0xC7) | 0x18;
+        obj.value = M2C_FIELD(cur, void **, 0x120);
+        M2C_FIELD(obj.value, u8 *, 0x4D) = (M2C_FIELD(obj.value, u8 *, 0x4D) & 0xC7) | 0x18;
         fn_80362950(cur);
         fn_80362980(lbl_805709A0);
         fn_8039E28C();
@@ -768,14 +767,14 @@ void fn_803B0354(void *arg0) {
         vy = M2C_FIELD(arg0, f32 *, 0x1C);
         vx = M2C_FIELD(arg0, f32 *, 0x18);
         value = fn_80362980(lbl_805709A0);
-        vec[0] = 0;
-        vec[1] = 0;
-        vec[2] = 0;
-        vec[3] = 0;
-        ((f32 *)vec)[0] = vx;
-        ((f32 *)vec)[1] = vy;
-        ((f32 *)vec)[2] = vz;
-        fn_8039E338(value, value, (f32 *)vec);
+        vec.word[0] = 0;
+        vec.word[1] = 0;
+        vec.word[2] = 0;
+        vec.word[3] = 0;
+        vec.value[0] = vx;
+        vec.value[1] = vy;
+        vec.value[2] = vz;
+        fn_8039E338(value, value, vec.value);
         flag = 0;
         if (M2C_FIELD(fn_803B27B0(*(s32 *)arg0), s32 *, 0x20) == 0x11) {
             if ((M2C_FIELD(arg0, u32 *, 0x28) >> 24) != 0xFF || (M2C_FIELD(arg0, u32 *, 0x2C) >> 24) != 0xFF ||
