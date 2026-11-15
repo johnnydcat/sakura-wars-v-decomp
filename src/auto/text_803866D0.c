@@ -3094,8 +3094,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     extern u8 lbl_8056D908[];
     u16 spA;
     u16 sp8;
-    u16 a;
-    u16 b;
+    s32 a;
+    s32 b;
     s32 i;
     u16 *p;
 
@@ -3104,9 +3104,9 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
             spA = p[1];
-            a = __lhbrx(&spA, 0);
+            a = __lhbrx(&spA, 0) & 0xFFFF;
             sp8 = p[0];
-            b = __lhbrx(&sp8, 0);
+            b = __lhbrx(&sp8, 0) & 0xFFFF;
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
@@ -11062,6 +11062,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     }
     fn_8039B2D0(0x10);
 }
+#pragma opt_propagation reset
 #pragma opt_lifetimes reset
 
 M2C_UNK fn_8039BF84(s32 arg0) {
@@ -16288,11 +16289,10 @@ void fn_803A5854(void *arg0) {
 f32 fn_803A58AC(s32 arg0, s32 arg1) {
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
-    s32 flag = lbl_80570C2C;
     f32 var_f1;
 
-    if (flag) {
-        var_f1 = (f32) arg0 / lbl_80575C30;
+    if (lbl_80570C2C) {
+        var_f1 = 0.0f;
     }
     var_f1 = (f32) arg0 / lbl_80575C30;
     if (var_f1 > lbl_80575C34) {
@@ -17364,9 +17364,9 @@ void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; u32 n; index+=4; q=arg1+index; n=0; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n<<2; goto valid_command;}
+   case 1: {u32 n; index+=4; n=0; if(arg1+index) {v2=*(arg1+index); n=__lwbrx(swap2,0);} index+=n<<2; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 *q; u32 n; index+=8; q=arg1+index; n=0; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
+   case 3: {u32 n; index+=8; n=0; if(arg1+index) {v3=*(arg1+index); n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
