@@ -8801,8 +8801,8 @@ void fn_80245DA8(void);
 #pragma cplusplus reset
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- struct { s32 *p; } counts;
  HookState *state;
+ struct { s32 *p; } counts;
  state=&lbl_80460E38;
  state->unk0--;
  if(state->unk0!=0) return;
@@ -9620,11 +9620,11 @@ void fn_8024750C(void); void fn_80247510(void);
 M2C_UNK fn_8035D820(s32, s32);
 M2C_UNK fn_8035D890(s32, u16 *);
 extern const u8 lbl_803CE2E0[];
+u16 cmd[8];
 u32 current, end, addr;
 s32 h;
 s32 i;
 u8 *p;
-u16 cmd[8];
 if ((u8 *)arg0 == NULL) return;
 if (arg1 == ((u8 *)arg0 == NULL ? -1 : (((u8 *)arg0)[1] >> 1) & 1)) return;
 fn_8024750C();
@@ -10344,6 +10344,7 @@ void fn_8024909C(void);
 #pragma cplusplus off
 void fn_8024909C(void);
 #pragma cplusplus reset
+#pragma opt_common_subs off
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
@@ -10356,7 +10357,7 @@ void fn_8024909C(void) {
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (s32 *)((u8 *)lbl_80462198 + 0x10);
+        sub = (s32 *) (base + 4);
         old = sub[6];
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), base[4]);
@@ -10374,6 +10375,7 @@ void fn_8024909C(void) {
         fn_803546C0((s32) (base + 0xE6), old);
     }
 }
+#pragma opt_common_subs reset
 #pragma pop
 #pragma cplusplus off
 void fn_80249158(void);
@@ -10389,13 +10391,6 @@ void fn_80249158(void) {
         p[0x48 / 4]++;
     }
     p[0x9D4 / 4] = 1;
-}
-
-static inline void CallCb_80249188(volatile Cb80249188 *cb) {
-    void (*func)(s32) = cb->fn;
-    if (func != NULL) {
-        func(cb->arg);
-    }
 }
 
 #pragma cplusplus off
