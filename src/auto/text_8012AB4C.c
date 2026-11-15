@@ -61,6 +61,21 @@ static inline void *SelectionEntry36434(u32 index,u32 variant) {
  if(!objects || id>=M2C_FIELD(data,u32*,0x3c))return 0;
  return ((void**)objects)[id];
 }
+static inline void *SelectionEntry36434At(u32 index,u32 offset,u32 variant) {
+ void *objects;
+ void *list;
+ void *data=M2C_FIELD(lbl_8056FFBC,void**,0x64);
+ void *entry;
+ u32 id;
+ list=M2C_FIELD(data,void**,0x54);
+ if(!list || index>=M2C_FIELD(data,u32*,0x58)) entry=0;
+ else entry=(u8*)list+offset;
+ if(!entry)return 0;
+ objects=M2C_FIELD(data,void**,0x38);
+ id=((u32*)entry)[variant+1];
+ if(!objects || id>=M2C_FIELD(data,u32*,0x3c))return 0;
+ return ((void**)objects)[id];
+}
 static inline void SelectionVec36434(void *p,f32 x,f32 y,f32 z,f32 w) {
  M2C_FIELD(p,f32*,0)=x;M2C_FIELD(p,f32*,4)=y;M2C_FIELD(p,f32*,8)=z;M2C_FIELD(p,f32*,12)=w;
 }
@@ -8465,8 +8480,8 @@ void fn_80131268(void *arg0) {
     void *o2, *o1;
     void **slot;
     u32 n;
-    void *obj;
     u32 i;
+    void *obj;
     void *e;
     void *p;
     f32 angle;
@@ -11942,7 +11957,6 @@ M2C_UNK fn_801B1148(s32,s32,s32,s32);
 extern s32 lbl_8056FF88, lbl_8056FFBC;
 extern const f32 lbl_80572D50,lbl_80572D54;
 void **scan;
-s32 zero;
 s32 *count;
 void **selected;
 u32 total;
@@ -11965,8 +11979,7 @@ M2C_FIELD(arg0,s32*,0x34)++;
 state1:
 selected=(void**)((u8*)lbl_8056FFBC+0xbb4);
 count=(s32*)selected-1;
-zero=0;
-*count=zero;
+*count=0;
 total=M2C_FIELD((void*)lbl_8056FFBC,u32*,0x3b4);
 scan=(void**)((u8*)lbl_8056FFBC+0x228);
 for(i=0;i<total;scan++,i++) {
@@ -13573,7 +13586,18 @@ extern "C" void fn_8013AC4C(void *arg0) {
     extern void *lbl_8056FF68;
     extern u8 lbl_803BF548[];
     extern f32 lbl_80572D98, lbl_80572D9C;
+    u32 n;
     s32 vol;
+    void **src;
+    u32 *count;
+    void **list;
+    u32 i;
+    void *o;
+    void *base2;
+    void *cam;
+    u32 off;
+    s32 done;
+    u32 j;
     void *owner;
     void *table;
     void *entry;
@@ -13654,18 +13678,6 @@ extern "C" void fn_8013AC4C(void *arg0) {
         fn_801C19C8(M2C_FIELD(arg0, void **, 0x2C), 0x14);
         M2C_FIELD(arg0, s32 *, 0x34)++;
     case 3:
-        {
-            u32 n;
-            void **src;
-            u32 *count;
-            void **list;
-            u32 i;
-            void *o;
-            void *base2;
-            void *cam;
-            u32 off;
-            s32 done;
-            u32 j;
             list = (void **)(lbl_8056FFBC + 0xBB4);
             count = (u32 *)((s8 *)list - 4);
             *count = 0;
@@ -13698,16 +13710,14 @@ extern "C" void fn_8013AC4C(void *arg0) {
         off = 0;
         for (; j < *count; list++, j++) {
             void *elem = *list;
-            f32 scale, speed;
+            f32 scale;
             fn_801CE010((void *)(lbl_8056FF18 + off), (u8 *)elem + 0x150);
             scale=lbl_80572D9C;
-            speed=lbl_80572D98;
             M2C_FIELD(elem, u32 *, 0xA4) &= ~0x02000000;
-            fn_801AF724(cam, M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x90), M2C_FIELD(elem, s32 *, 0x90), 0, 1, scale, angle, speed);
+            fn_801AF724(cam, M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x90), M2C_FIELD(elem, s32 *, 0x90), 0, 1, scale, angle, lbl_80572D98);
             done++;
             off += 0x14;
             if (done >= 3) break;
-        }
         }
         owner = M2C_FIELD(arg0, void **, 0x2C);
         if (M2C_FIELD(owner, void **, 0x21C) == NULL) value = 0;
@@ -17611,9 +17621,8 @@ if(!obj)goto fail;
 dst=(u8*)obj;
 x=M2C_FIELD(src,u32*,8);
 n=M2C_FIELD(arg0,s32*,0x48);
-i=0;
 src+=__rlwimi(__rlwinm(x,24,16,23),x,8,24,31) | __rlwimi(__rlwinm(x,8,8,15),x,24,0,7);
-while(i<n){
+for(i=0;i<n;){
 fn_80145648(dst);
 e=M2C_FIELD(src,f32*,4); M2C_FIELD(src,u32*,4)=__lwbrx(&e,0);
 f=M2C_FIELD(src,u32*,0); M2C_FIELD(src,u32*,0)=__lwbrx(&f,0);
@@ -17622,7 +17631,8 @@ M2C_FIELD(dst,f32*,8)=M2C_FIELD(src,f32*,4);
 M2C_FIELD(dst,u32*,4)=M2C_FIELD(src,u32*,0);
 M2C_FIELD(dst,s16*,12)=M2C_FIELD(src,s16*,8);
 src+=12;dst+=16;
-}}
+}
+}
 M2C_FIELD(arg0,s32*,0x5c)=arg2;
 obj=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(obj) obj=(u8*)M2C_FIELD(obj,void**,0x20)+arg2*0x17c;
