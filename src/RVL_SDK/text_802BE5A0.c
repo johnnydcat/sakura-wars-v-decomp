@@ -4809,8 +4809,7 @@ void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
 btn=arg1[1];
 btn|=arg1[2]<<8;
-btn&=0x9F1F;
-M2C_FIELD(arg2,u16*,0)=btn;
+M2C_FIELD(arg2,u16*,0)=btn&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
@@ -4819,7 +4818,7 @@ memcpy(lbl_804AA450,arg1+13,9);
 WPADiDecode(arg0,arg1+13,9,0);
 if(M2C_FIELD(p,s32*,0x840) && fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,9)==0 && M2C_FIELD(sp8,s8*,0x29)==0) M2C_FIELD(sp8,s8*,0x29)=-7;
 }
-
+#pragma global_optimizer off
 #pragma global_optimizer on
 void fn_802CAEA0(u8 chan,u8 *data,void *arg2) {
  void fn_802C9480(s32,void**,u32,void*,s32);
