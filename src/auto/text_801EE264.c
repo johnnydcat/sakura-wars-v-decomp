@@ -19,12 +19,6 @@ static inline void SetEffectPositionW(void *p, f32 x, f32 z, f32 w, f32 y) {
 }
 
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CopyRouteNode7ADC(RouteNode7ADC *dst,const RouteNode7ADC *src) { *dst=*src; }
-static inline void RoutePoint7ADC(f32 *p,f32 x,f32 z,f32 y,f32 w) { p[0]=x;p[1]=y;p[2]=z;p[3]=w; }
-#pragma pop
 
 
 
@@ -4800,8 +4794,7 @@ f32 fn_80377728(void*,void*); M2C_UNK fn_803A1010();
 extern const f32 lbl_803C7AF8[];
 extern const f32 lbl_80574578,lbl_8057457C,lbl_8057459C,lbl_805745A0;
 RouteNode7ADC node,other;
-MoveVector3848 point;
-f32 position[4],goal[4],candidate[4];
+f32 point[4],position[4],goal[4],candidate[4];
 const RouteNode7ADC *table; s32 i,index,current,newGoal; f32 distance,best,x,z;
 const u8 *base=(const u8*)lbl_803C7AF8;
 switch(arg1) {
@@ -4814,9 +4807,9 @@ case 5: table=(const RouteNode7ADC*)(base+3336); break;
 default: M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
 node=table[M2C_FIELD(arg0,s32*,0x68)];
-point.x=0; point.z=0; point.y=0; point.w=0;
-*(f32*)&point.x=node.x; *(f32*)&point.z=node.z;
-((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,&point);
+*(u32*)&point[0]=0; *(u32*)&point[2]=0; *(u32*)&point[1]=0; *(u32*)&point[3]=0;
+point[0]=node.x; point[2]=node.z;
+((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,point);
 if(fn_80377728((u8*)arg0+0x3C,(u8*)arg0+0x4C)>lbl_8057459C) { M2C_FIELD(arg0,s32*,0x7C)=0; return; }
 M2C_FIELD(arg0,s32*,0x7C)=1; if(M2C_FIELD(arg0,s32*,0x68)==M2C_FIELD(arg0,s32*,0x60)) M2C_FIELD(arg0,s32*,0x80)=1;
 fn_801F52EC(M2C_FIELD(arg0,s32*,0x34),(s32)position);
@@ -4827,7 +4820,7 @@ newGoal=M2C_FIELD(arg0,s32*,0x64); M2C_FIELD(arg0,s32*,0x84)=1; if(newGoal!=M2C_
 }
 if(M2C_FIELD(arg0,s32*,0x80)==0) {
 *(u32*)&goal[0]=0; *(u32*)&goal[1]=0; *(u32*)&goal[2]=0; *(u32*)&goal[3]=0;
-{ const RouteNode7ADC *dest=table+M2C_FIELD(arg0,s32*,0x60); goal[0]=dest->x; goal[2]=dest->z; }
+{ const RouteNode7ADC *dest=table+M2C_FIELD(arg0,s32*,0x60); goal[0]=dest->x; ++dest; goal[2]=dest[-1].z; }
 best=lbl_805745A0;
 M2C_FIELD(arg0,s32*,0x70)=M2C_FIELD(arg0,s32*,0x6C); M2C_FIELD(arg0,s32*,0x6C)=M2C_FIELD(arg0,s32*,0x68); M2C_FIELD(arg0,s32*,0x68)=-1;
 for(i=0;i<6;i++) {
