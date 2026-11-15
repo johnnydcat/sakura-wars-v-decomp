@@ -701,6 +701,7 @@ fn_803311B0(list,slot,insert);
 }
 return arg0;
 }
+#pragma pop
 #pragma opt_lifetimes reset
 #pragma cplusplus off
 #pragma cplusplus off
