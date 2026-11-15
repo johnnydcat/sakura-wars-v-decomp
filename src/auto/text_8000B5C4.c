@@ -712,11 +712,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 
 
 
-static inline f32 Bias_80047944(f32 scale, f32 *p) {
-    extern const f32 lbl_805713D0;
-    return scale * SwapF32Pair_8005F35C(p) + lbl_805713D0;
-}
-
 static inline f32 SwapF32_8004B150(f32 *p) {
  struct { f32 value; } v;
  u32 u;
@@ -18442,7 +18437,7 @@ pos[0]=pos[0]+lbl_805710DC+fwd[0];
 pos[2]=pos[2]+lbl_805710DC+fwd[2];
 pos[1]=pos[1]+a+fwd[1];
 }else{
-SetVec4_80046DF0(pos,ReadSwapF32((f32*)(data+0xC)),ReadSwapF32((f32*)(data+0x10)),ReadSwapF32((f32*)(data+0x14)),lbl_805710E0);
+SetVec4_80031B38(pos,ReadSwapF32((f32*)(data+0xC)),ReadSwapF32((f32*)(data+0x10)),ReadSwapF32((f32*)(data+0x14)),lbl_805710E0);
 }
 sw=M2C_FIELD(arg0,u8**,0x2C);
 mode=abda_swap32s(M2C_FIELD(sw,u32*,0x8));
