@@ -5433,6 +5433,7 @@ extern "C" void fn_801255DC(void *arg0) {
  } else {actor=M2C_FIELD(arg0,void **,0x4C);M2C_FIELD(actor,u32 *,0xAC)&=~0x400;}
  actor=M2C_FIELD(arg0,void **,0x4C); M2C_FIELD(actor,u32 *,0x358)|=2;
 }
+#pragma opt_lifetimes reset
 #pragma cplusplus reset
 M2C_UNK fn_80125830(void *arg0, s32 arg1) {
 #pragma global_optimizer reset
@@ -5707,7 +5708,6 @@ extern "C" void fn_80126108(void *arg0, s32 arg1) {
     u8 mtx[0x30];
     EffectStep232D4 desc2;
     Vec4 dir,dir2,pos;
-    BOOL alt;
     u32 n,pick,k,next;struct{u32 v;} count;
     s32 isThree;
     struct{void **v;} list;
@@ -5718,6 +5718,7 @@ extern "C" void fn_80126108(void *arg0, s32 arg1) {
     s32 eff;
     struct{s32 v;} animId;
     struct{s32 v;} resId;
+    s32 alt;
 
 #define OWN M2C_FIELD(arg0, void **, 0x4C)
 #define OWNI M2C_FIELD(arg0, s32 *, 0x4C)
