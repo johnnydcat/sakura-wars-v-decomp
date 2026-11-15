@@ -2375,7 +2375,6 @@ L_80373534:
     addi r1, r1, 0x30
     blr
 }
-#pragma use_lmw_stmw reset
 
 #pragma cplusplus off
 void fn_80373558(void);
