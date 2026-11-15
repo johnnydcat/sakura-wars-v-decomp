@@ -17840,6 +17840,7 @@ static inline void fn_803A966C_set(void *obj, f32 x, f32 y, f32 z, f32 r, f32 g,
     M2C_FIELD(obj, f32 *, 0x18) = b;
 }
 
+#pragma peephole off
 #pragma dont_inline off
 #pragma auto_inline off
 void fn_803A966C(void *arg0, void *arg1)
