@@ -1118,6 +1118,7 @@ u64 fn_8032B1C0(void *arg0) {
         return *(u64 *) v;
     }
 }
+#pragma scheduling reset
 #pragma optimization_level reset
 #pragma pop
 
