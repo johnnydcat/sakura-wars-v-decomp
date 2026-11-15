@@ -4513,7 +4513,7 @@ return arg1;
 #pragma opt_strength_reduction reset
 #pragma push
 #pragma opt_lifetimes off
-#pragma global_optimizer off
+#pragma scheduling 601
 #pragma cplusplus off
 s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10);
 #pragma cplusplus reset
