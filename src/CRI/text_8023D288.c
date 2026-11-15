@@ -10599,6 +10599,7 @@ void fn_8024935C(void) {
     }
 }
 #pragma global_optimizer reset
+#pragma opt_propagation on
 
 static inline volatile s32 *CriSettings802494A4(void) {
     extern volatile s32 lbl_80462198[];
