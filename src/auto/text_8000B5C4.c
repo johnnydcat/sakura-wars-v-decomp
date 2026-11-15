@@ -34634,8 +34634,6 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
     return arg0;
 }
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 void *fn_800567D4(void *arg0, s32 arg1) {
