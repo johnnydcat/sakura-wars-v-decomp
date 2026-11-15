@@ -4,6 +4,14 @@
 typedef struct Obj80193AF0 { s32 id; u8 pad04[12]; u8 *vptr; u8 pad14[32]; u8 *stateVptr; u8 pad38[40]; s32 timer; f32 elapsed; } Obj80193AF0;
 typedef struct Timer8019E710 { u32 pad; u32 flags; u8 pad08[0x58]; s32 timer; s32 first; s32 second; f32 elapsed; } Timer8019E710;
 typedef struct ActorAAC28 { void *p; } ActorAAC28;
+#pragma push
+#pragma dont_inline off
+static inline s32 Actor_Resource44(void *resources, u32 index) {
+    s32 *table = M2C_FIELD(resources, s32 **, 0x44);
+    if (table == NULL || index >= M2C_FIELD(resources, u32 *, 0x48)) return 0;
+    return table[index];
+}
+#pragma pop
 typedef const f32 F32C801C;
 typedef struct VTable801C8D28 { u8 pad[0x60]; void (*call)(void *); } VTable801C8D28;
 static inline u32 SdbEntry801C0458(s32 idx) {
@@ -16767,8 +16775,9 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     s32 temp_r4_3;
     u32 var_r25;
     void **temp_r4;
-    u32 flags;
     u32 flagset;
+    u32 flags;
+ void *manager;
     s32 temp_r0;
     void **temp_r4_4;
     void **var_r0;
@@ -16882,12 +16891,14 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     flags=M2C_FIELD(arg0,u32*,0xA4);
     temp_r4 = (void **)(M2C_FIELD(arg0,void**,0x8C));
     flagset=flags|0x02000000;
-    temp_r0 = (s32)(M2C_FIELD(arg4,s32*,0x14));
-    M2C_FIELD(arg0,u32*,0xA4)=flagset|0x40;
+    flags = M2C_FIELD(arg4,u32*,0x14);
+    flagset|=0x40;
+ M2C_FIELD(arg0,u32*,0xA4)=flagset;
     temp_r30 = (void *)(*temp_r4);
-    temp_r31 = (s32)(M2C_FIELD(lbl_8056FFBC,s32*,0x50));
-    M2C_FIELD(arg0,s32*,0x454) = temp_r0;
-    M2C_FIELD(arg0,s32*,0x458) = temp_r0;
+    flagset=(u32)lbl_8056FFBC;
+ temp_r31 = M2C_FIELD(flagset,s32*,0x50);
+    M2C_FIELD(arg0,s32*,0x454) = flags;
+    M2C_FIELD(arg0,s32*,0x458) = flags;
     M2C_FIELD(arg0,void**,0x240) = arg4;
     temp_r3 = (u32)(M2C_FIELD(((u8*)arg4 + (fn_801C113C(arg0) * 4)),s32*,0x8));
     temp_r4_2 = (s32)(M2C_FIELD(temp_r30,s32**,0x38));
@@ -16897,8 +16908,8 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
         var_r0 = (void **)(M2C_FIELD(temp_r4_2,s32*,temp_r3*4));
     }
     M2C_FIELD(arg0,void**,0x238) = var_r0;
-    temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44));
     temp_r3_2 = (u32)(M2C_FIELD(arg4,s32*,0x10));
+    temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44));
     if ((temp_r4_3 == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
         var_r0_2 = (s32)(0);
     } else {
@@ -20090,7 +20101,8 @@ void fn_801A9A14(void*,s32,s32);
 void *world=(u8*)lbl_8056FFBC+0x64;
 void *entry; void *p; void **ref; void *actor;
 u32 i,j; s32 found,check;
-if((actor=M2C_FIELD(lbl_8056FFBC,void**,0x68))!=0) {
+actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
+if(actor) {
 switch(M2C_FIELD(actor,s32*,0x3b4)) {
 case 0: case 3:
 fn_801AA14C(arg0);
