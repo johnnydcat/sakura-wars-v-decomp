@@ -31140,12 +31140,15 @@ void fn_8004D714(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma scheduling 7410
 extern "C" void fn_8004D754(void *arg0) {
  u32 ub;
  f32 vb;
  u32 ua;
  f32 va;
  f32 value;
+ f32 scale;
  u32 raw;
  u32 flags;
  u32 off;
@@ -31153,16 +31156,19 @@ extern "C" void fn_8004D754(void *arg0) {
  u32 i;
  u32 val;
  void *obj;
+ void *p;
  flags=M2C_FIELD(arg0,u32 *,0);
  if((flags&0x40000000)||!(flags&0x10000000)) return;
- va=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x1C);
- raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x14);
+ p=M2C_FIELD(arg0,void **,0x2C);
+ va=M2C_FIELD(p,f32 *,0x1C);
+ raw=M2C_FIELD(p,u32 *,0x14);
  ua=__lwbrx(&va,0);
  va=*(f32 *)&ua;
- vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18);
+ vb=M2C_FIELD(p,f32 *,0x18);
  ub=__lwbrx(&vb,0);
  vb=*(f32 *)&ub;
- value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),vb,va);
+ scale=M2C_FIELD(arg0,f32 *,0x34);
+ value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),scale,vb,va);
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
@@ -31176,6 +31182,7 @@ extern "C" void fn_8004D754(void *arg0) {
   i += 1;
  }
 }
+#pragma pop
 #pragma cplusplus reset
 #pragma auto_inline on
 void fn_8004D894(void *arg0) {
