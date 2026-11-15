@@ -39892,6 +39892,7 @@ void fn_8006164C(void *arg0, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x14) = py.v;
     M2C_FIELD(arg0, f32 *, 0x18) = pz.v;
 }
+#pragma pop
 #pragma opt_common_subs reset
 #pragma opt_common_subs reset
 void fn_800616FC(void *arg0, const void *arg1) {
