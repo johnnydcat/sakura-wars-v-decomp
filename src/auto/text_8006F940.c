@@ -280,6 +280,7 @@ void fn_8006FF74(void *arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 extern "C" void fn_8006FFBC(void *arg0) {
     char *base = (char *)lbl_803E7C98;
     s32 sp18;
@@ -293,6 +294,7 @@ extern "C" void fn_8006FFBC(void *arg0) {
     u8 *chunk;
     s32 count;
     s32 hsize;
+    u8 *ent;
     s32 i;
     s16 x;
     s16 y;
@@ -301,7 +303,6 @@ extern "C" void fn_8006FFBC(void *arg0) {
     Obj *o;
     void *p;
     u8 *e;
-    u8 *ent;
     s16 *py;
     s16 *px;
 
