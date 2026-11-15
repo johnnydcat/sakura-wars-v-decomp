@@ -3144,6 +3144,7 @@ return arg0;
 #pragma global_optimizer off
 #pragma opt_common_subs off
 #pragma opt_strength_reduction on
+#pragma scheduling off
 extern "C" void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
  void fn_803981D4(void*);void fn_80398268(void*);void fn_8037195C(void*);void fn_8037404C(void*);
  s32 fn_80373BCC(s32,s32*,s32*,s32*,s32*);
