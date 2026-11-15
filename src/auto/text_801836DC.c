@@ -142,7 +142,7 @@ static inline void *ResChunk85888(void *res, u32 index) {
 }
 extern void *lbl_8056FFBC;
 static inline void *StageEntry85888(s32 index) {
-    void *stage = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    void *stage = M2C_FIELD(lbl_8056FFBC, void * volatile *, 0x50);
     if (stage != NULL) return M2C_FIELD(stage, u8 **, 0x20) + index * 0x17C;
     return NULL;
 }
@@ -2428,9 +2428,9 @@ s32 fn_80185888(void *arg0, s32 arg1) {
     s32 j;
     u32 count;
     s32 found;
-    void *entry;
-    void *e;
     void *stage;
+    void *e;
+    void *entry;
 
     if (M2C_FIELD(arg0, void **, 0x60) != NULL) {
         return 0;
@@ -2554,7 +2554,7 @@ s32 fn_80185888(void *arg0, s32 arg1) {
             goto fail;
         }
         fn_8037EEDC(p, 0, M2C_FIELD(arg0, u32 *, 0xEC) * 4);
-        for (k = 0; k < M2C_FIELD(arg0, u32 *, 0xEC); k++) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xEC); i++) {
             p = fn_8001787C(0x80);
             if (p != NULL) {
                 base = arg0;
@@ -2563,11 +2563,11 @@ s32 fn_80185888(void *arg0, s32 arg1) {
                 }
                 p = fn_8014233C(p, arg0, base);
             }
-            M2C_FIELD(arg0, void ***, 0xF0)[k] = p;
-            if (M2C_FIELD(arg0, void ***, 0xF0)[k] == NULL) {
+            M2C_FIELD(arg0, void ***, 0xF0)[i] = p;
+            if (M2C_FIELD(arg0, void ***, 0xF0)[i] == NULL) {
                 goto fail;
             }
-            if (fn_800BE474(c4, k) != NULL) {
+            if (fn_800BE474(c4, i) != NULL) {
                 found = -1;
                 entry = NULL;
                 count = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), u32 *, 0x1C);
@@ -2576,14 +2576,14 @@ s32 fn_80185888(void *arg0, s32 arg1) {
                     e = stage != NULL ? M2C_FIELD(stage, u8 **, 0x20) + j * 0x17C : NULL;
                     if ((M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF) ==
                         (M2C_FIELD(lbl_8056FF68, u32 *, (j + 0xB0) * 4) & 0xF) &&
-                        M2C_FIELD(e, u32 *, 0x150) == k) {
+                        M2C_FIELD(e, u32 *, 0x150) == i) {
                         found = j;
                         entry = e;
                         break;
                     }
                 }
                 if (found >= 0) {
-                    fn_80142588(M2C_FIELD(arg0, void ***, 0xF0)[k], fn_800BE474(c4, k), found, M2C_FIELD(entry, s32 *, 0x154));
+                    fn_80142588(M2C_FIELD(arg0, void ***, 0xF0)[i], fn_800BE474(c4, i), found, M2C_FIELD(entry, s32 *, 0x154));
                 }
             }
         }
