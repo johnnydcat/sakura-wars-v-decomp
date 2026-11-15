@@ -7383,6 +7383,7 @@ return 1;
 fail:
 return 0;
 }
+#pragma global_optimizer reset
 
 #pragma use_lmw_stmw reset
 #pragma opt_lifetimes off
@@ -8290,8 +8291,9 @@ goto state20;
 case -12:
 goto state40;
 default:
-return;
+break;
 }
+break;
 case 20:
 state20:
 M2C_FIELD(arg0,s32*,0x3C)=20;
@@ -8364,7 +8366,7 @@ break;
 case -12:
 goto state60;
 default:
-goto state200;
+break;
 }
 goto state200;
 case 50:
