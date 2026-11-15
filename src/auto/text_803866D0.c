@@ -17699,7 +17699,7 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
 #pragma scheduling reset
-#pragma scheduling 602
+#pragma scheduling 7450
 s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
         u8 pad[0xC];
