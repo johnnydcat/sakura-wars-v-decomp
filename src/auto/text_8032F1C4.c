@@ -708,11 +708,7 @@ extern "C" void fn_8032FA10(void *arg0) {
     struct Col sp8;
     void *o;
 #define INIT(sp) \
-    if ((s8) lbl_804E73E0[0] == 0) { \
-        *(s32 *) lbl_804E73E4 = 0; \
-        lbl_804E73E0[0] = 1; \
-    } \
-    sp = lbl_804E73E4[0]; \
+    sp = GetClearColor8032(); \
     fn_80316660(0, &sp, lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0]); \
     fn_80316380(0, 0, 1, 2, 3); \
     fn_80316440(0, 0x11, 0); \
