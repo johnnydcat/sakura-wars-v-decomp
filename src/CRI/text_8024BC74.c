@@ -7346,7 +7346,6 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_store_scheduling on
 #pragma cplusplus off
 void fn_80251C54(void *arg0);
 #pragma cplusplus reset
