@@ -412,10 +412,9 @@ M2C_FIELD(p,u32*,0x2768)=now>>32;
 M2C_FIELD(p,u32*,0x276C)=now;
  duration=fn_802811F4(p);
     elapsed=M2C_FIELD(p,s64*,0x2768);
-   elapsed-=M2C_FIELD(p,s64*,0x2760);
-   rate=M2C_FIELD(p,s32*,0x978);
-M2C_FIELD(p,u64*,0x2770)=duration;
-M2C_FIELD(p,s32*,0x2778)=rate;
+      elapsed-=M2C_FIELD(p,s64*,0x2760);
+  M2C_FIELD(p,u64*,0x2770)=duration;
+  M2C_FIELD(p,s32*,0x2778)=M2C_FIELD(p,s32*,0x978);
  if(elapsed!=0){
   seconds=(f32)elapsed;
   rate=M2C_FIELD(p,s32*,0x2778);
@@ -6694,7 +6693,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     u8 *ctx;
     s32 *dim = arg1;
     s32 sizeA;
-    s32 W, H, oldW, oldH;
+    s32 W, H;
     s32 rawW=dim[0], rawH=dim[1];
     struct DimValue {s32 v;} width,height;
     s32 count, total, n, i, m; u8 *buf;
@@ -6702,10 +6701,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 
     self = arg0;
     ctx = (u8 *)arg0 + 0x27f8;
-    oldW=(self->w+15)/16*16;
-    oldH=(self->h+15)/16*16;
-    sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
-    
+    sizeA = FrameSizeRaw_80277C5C(self->w, self->h);
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
     arg2=H*((W+31)/32*32)+(H/2)*((W/2+31)/32*32)*2+32;
@@ -6736,16 +6732,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         }
     }
 
-    M2C_FIELD(out, s16 *, 0xD6) = (width.v + 31) / 32 * 32;
-    M2C_FIELD(out, s16 *, 0xD4) = (width.v / 2 + 31) / 32 * 32;
-    M2C_FIELD(out, s32 *, 0xD0) = self->cur[0];
-    M2C_FIELD(out, s32 *, 0xC8) = M2C_FIELD(out, s32 *, 0xD0) + height.v * ((width.v + 31) / 32 * 32);
-    M2C_FIELD(out, s32 *, 0xCC) = M2C_FIELD(out, s32 *, 0xC8) + (height.v / 2) * ((width.v / 2 + 31) / 32 * 32);
-    M2C_FIELD(out, s16 *, 0xE6) = (width.v + 31) / 32 * 32;
-    M2C_FIELD(out, s16 *, 0xE4) = (width.v / 2 + 31) / 32 * 32;
-    M2C_FIELD(out, s32 *, 0xE0) = self->cur[1];
-    M2C_FIELD(out, s32 *, 0xD8) = M2C_FIELD(out, s32 *, 0xE0) + height.v * ((width.v + 31) / 32 * 32);
-    M2C_FIELD(out, s32 *, 0xDC) = M2C_FIELD(out, s32 *, 0xD8) + (height.v / 2) * ((width.v / 2 + 31) / 32 * 32);
+    SetPlanes_80277C5C(out, self->cur, width.v, height.v);
     if (self->mode == 3) {
         m = 14;
         if (n < 14) {
