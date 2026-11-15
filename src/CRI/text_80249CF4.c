@@ -7066,6 +7066,7 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  src+=stride*4-inner.v; dest+=extra*16;
  }
 }
+#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
