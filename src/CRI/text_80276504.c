@@ -11393,8 +11393,8 @@ void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  a /= arg4;
  b = 1000;
  b /= arg4;
- t = ((M2C_FIELD(arg1,s32 *,0xC)*60+M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600) * a;
- u = b * (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18));
+ t = a * ((M2C_FIELD(arg1,s32 *,0xC)*60+M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600);
+ u = (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18))*(b/1);
  remainder = arg0 / arg4;
  *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(b/2) + (t + u);
  *arg3 = remainder;
@@ -11402,26 +11402,21 @@ void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma pop
 #pragma push
 #pragma opt_propagation off
+#pragma opt_reorder off
 #pragma cplusplus off
 void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4);
 #pragma cplusplus reset
 void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 f18, f14, a, b, t, ms, remainder;
-    struct { s32 v; } sec;
-    a = 30000;
-    a /= arg4;
-    b = 1000;
-    b /= arg4;
-    sec.v = (M2C_FIELD(arg1, s32 *, 0xC) * 60 + M2C_FIELD(arg1, s32 *, 0x10)) + M2C_FIELD(arg1, s32 *, 8) * 3600;
-    f18 = M2C_FIELD(arg1, s32 *, 0x18);
-    f14 = M2C_FIELD(arg1, s32 *, 0x14);
-    ms = f14 + f18;
-    t = a * sec.v;
-    t += ms * b;
-    t += (b / 2) * M2C_FIELD(arg1, s16 *, 0x1E);
-    remainder = arg0 / arg4;
-    *arg2 = t;
-    *arg3 = remainder;
+ s32 a, b, u, t, remainder;
+ a = 30000;
+ a /= arg4;
+ b = 1000;
+ b /= arg4;
+ t = a * ((M2C_FIELD(arg1,s32 *,0xC)*60+M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600);
+ u = (M2C_FIELD(arg1,u32 *,0x14)+M2C_FIELD(arg1,u32 *,0x18))*b;
+ remainder = arg0 / arg4;
+ *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(b/2) + (t + u);
+ *arg3 = remainder;
 }
 #pragma opt_strength_reduction reset
 #pragma pop
