@@ -40175,7 +40175,6 @@ void *after;
 void *head=arg3;
 f32 sphere[8];
 Vec4_80048EF0 copy,tmp;
-s32 filter;
 handle=M2C_FIELD(owner,s32*,0x30);
 if(!handle) return 0;
 sphere[0]=M2C_FIELD(shape,f32*,0);
@@ -40190,13 +40189,13 @@ return 0;
 }
 if(head) {
 p=head;
-filter=fn_8035F198();
+handle=fn_8035F198();
 while(p) {
 next=M2C_FIELD(p,void**,0x80);
 fn_803A1240(&tmp,shape,p);
 copy=tmp;
 M2C_FIELD(p,f32*,0x74)=fn_803A10FC((u8*)p+0x10,&copy);
-if(filter && !(M2C_FIELD(p,f32*,0x74)>lbl_805716F0)) {
+if(handle && !(M2C_FIELD(p,f32*,0x74)>lbl_805716F0)) {
 if(!M2C_FIELD(p,void**,0x7C)) {
 next=M2C_FIELD(p,void**,0x80);
 if(next) {
@@ -42706,6 +42705,7 @@ void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw off
 #pragma push
 #pragma optimization_level 2
+#pragma global_optimizer off
 void fn_80067EE0(void *arg0,s32 arg1) {
 typedef struct Entry80067EE0 { const u8 *name; s32 value; s32 one; } Entry80067EE0;
 extern u8 lbl_8043BA68[192];
