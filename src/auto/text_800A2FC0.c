@@ -17279,6 +17279,16 @@ block_118:
 
 extern "C" s32 fn_800C4D7C(void *);
 extern "C" s32 fn_800C4E24(void *);
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u32 SwapWordAtA4EC(void *base, u32 off) {
+    u32 v = M2C_FIELD(base, u32 *, off);
+    u32 r = __lwbrx(&v, 0);
+    M2C_FIELD(base, u32 *, off) = r;
+    return r;
+}
+#pragma pop
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma opt_common_subs off
