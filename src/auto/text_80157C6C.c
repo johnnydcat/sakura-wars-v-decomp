@@ -783,6 +783,7 @@ update:
     if (arg1 == 1) fn_8015927C(arg0, t);
     else if (arg1 == 0) fn_801590DC(arg0, t);
 }
+#pragma opt_strength_reduction reset
 #pragma pop
 
 M2C_UNK fn_801654C8(void*,s32,s32,f32,f32,f32);
