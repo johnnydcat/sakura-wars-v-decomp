@@ -4061,7 +4061,8 @@ void fn_8038DC5C(void *arg0, s32 arg1, f32 farg0) {
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma inline_depth 8
-#pragma opt_lifetimes off
+#pragma optimization_level 3
+#pragma opt_propagation off
 extern "C" s32 fn_8038DC78(void *arg0, u8 *arg1) {
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
