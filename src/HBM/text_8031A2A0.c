@@ -1693,7 +1693,6 @@ typedef struct HBMSoundWork_8031B150 {
     u8 pad[0x44];
 } HBMSoundWork_8031B150;
 #pragma global_optimizer off
-#pragma scheduling off
 #pragma cplusplus off
 void fn_8031B150(s32 arg0,s32 buffer,s32 size);
 #pragma cplusplus reset
