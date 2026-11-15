@@ -15937,7 +15937,6 @@ M2C_UNK fn_80108D5C(void *arg0, s32 arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma opt_common_subs off
-#pragma global_optimizer off
 void fn_80108E04(void *arg0) {
     typedef struct { f32 x, y, z, w; } Vec4_80108E04;
     M2C_UNK fn_8019F2E8();
