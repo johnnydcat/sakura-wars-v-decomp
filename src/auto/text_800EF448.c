@@ -32,6 +32,15 @@ typedef struct Data803BD190 {
     Tab803BD190_2 t2;
     Tab803BD190_3 t3;
 } Data803BD190;
+typedef struct Data803BD190Tables {
+    Tab803BD190_0 t0;
+    Tab803BD190_1 t1;
+    Tab803BD190_2 t2;
+    Tab803BD190_3 t3;
+} Data803BD190Tables;
+typedef struct Data803BD190Nested {
+    Data803BD190Tables inner;
+} Data803BD190Nested;
 typedef struct Data80128778 {
     u8 r0[5][0x1C];
     u8 r1[0x39][0x1C];
@@ -27352,10 +27361,10 @@ void fn_8011EEE4(void) {
 #pragma opt_lifetimes off
 void *fn_8011EEE8(void *arg0) {
     M2C_UNK fn_8018D934();
-    extern const u8 lbl_803BD190[];
+    extern const Data803BD190 lbl_803BD190;
     extern u8 lbl_803FD698[];
     extern const f32 lbl_80572940;
-    const u8 *tbl = lbl_803BD190;
+    const Data803BD190 *tbl = &lbl_803BD190;
 
     fn_8018D934();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FD698;
@@ -27365,12 +27374,12 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = tbl;
+        M2C_FIELD(arg0, const void **, 0x68) = (const void *)&tbl->t0;
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
-        M2C_FIELD(arg0, const void **, 0x70) = tbl + 0x38;
+        M2C_FIELD(arg0, const void **, 0x70) = (const void *)&tbl->t1;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
-        M2C_FIELD(arg0, const void **, 0x78) = tbl + 0x2D8;
-        M2C_FIELD(arg0, const void **, 0x7C) = tbl + 0x2F4;
+        M2C_FIELD(arg0, const void **, 0x78) = (const void *)&tbl->t2;
+        M2C_FIELD(arg0, const void **, 0x7C) = (const void *)&tbl->t3;
     }
     return arg0;
 }
