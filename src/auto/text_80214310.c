@@ -306,7 +306,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     cnt++;
     lbl_8056F588 = cnt;
     addr = EXI_bufAddr(cnt) | 0x80000000;
-    while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
+    while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
     }
     do {
         fn_80214F44(0x34000000, &sp9, 1);
@@ -350,7 +350,7 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
         u8 *data = arg0;
         v = *(volatile u32 *)0xCD006838;
         for (i = 0; i < len; i++) {
-            *data++ = (u8) (v >> ((3 - i) * 8));
+            *data++ = v >> ((3 - i) * 8);
         }
     }
     return 1;
@@ -500,7 +500,7 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma opt_aliasing off
 #pragma opt_common_subs off
 #pragma scheduling reset
-#pragma scheduling 7455
+#pragma scheduling 601
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     s32 data;
     s32 cmd;
@@ -515,7 +515,6 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     }
     while (arg2 > 0) {
         data = *src;
-        *(s32 *)((u8 *)&data + 0) = data;
         src++;
         err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
