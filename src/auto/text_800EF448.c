@@ -407,6 +407,14 @@ extern "C" static inline void ActorApply255DC(void *actor, void *self) { M2C_FIE
 
 extern "C" static inline void ActorVt_v48(void *obj) { ((ActorVt *) obj)->v48(); }
 
+/* The small notifier embedded at +0x14 of an actor: its vtable sits at the
+   start of the object and slot 1 takes the event id. */
+struct VtNotifier {
+    virtual void v00();
+    virtual void v01(s32 arg);
+};
+extern "C" static inline void NotifyV14(void *obj, s32 arg) { ((VtNotifier *) obj)->v01(arg); }
+
 extern "C" s32 fn_801CC084(s32);
 extern "C" s32 fn_801C113C(void *);
 static inline bool SelectionIsInactive(void *obj) {
