@@ -9807,7 +9807,7 @@ void fn_8028690C(void *arg0, s32 arg1) {
 #pragma global_optimizer on
 #pragma opt_lifetimes on
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 7450
 #pragma cplusplus off
 void fn_80286914(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -9880,30 +9880,30 @@ s32 fn_802869F0(void *arg0) {
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
+    s32 *p;
     s32 vh, v, uh, u, yh, y;
-    s32 temp_r10;
-    s32 temp_r11;
-    s32 temp_r31;
-    s32 temp_r9;
-    u32 temp_r5;
-    u32 temp_r8;
+    s32 w;
+    s32 h;
+    s32 hw;
+    s32 hh;
 
-    temp_r10 = arg2 / 2 * 2;
-    temp_r11 = arg1 / 2 * 2;
-    temp_r31 = temp_r10 / 2;
-    temp_r9 = temp_r11 / 2;
-    y = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
-    yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - temp_r10);
-    u = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)));
-    uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31);
-    v = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
-    vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
-    M2C_FIELD(arg0, s32 *, 4) = y;
-    M2C_FIELD(arg0, s32 *, 0xC) = yh;
-    M2C_FIELD(arg0, s32 *, 0x14) = u;
-    M2C_FIELD(arg0, s32 *, 0x1C) = uh;
-    M2C_FIELD(arg0, s32 *, 0x24) = v;
-    M2C_FIELD(arg0, s32 *, 0x2C) = vh;
+    p = (s32 *)arg0;
+    w = arg2 / 2 * 2;
+    h = arg1 / 2 * 2;
+    hw = w / 2;
+    hh = h / 2;
+    y = w * p[2] + (h + p[1]);
+    yh = p[3] - w;
+    u = hw * p[6] + (hh + p[5]);
+    uh = p[7] - hw;
+    v = hw * p[0xA] + (hh + p[9]);
+    vh = p[0xB] - hw;
+    p[1] = y;
+    p[3] = yh;
+    p[5] = u;
+    p[7] = uh;
+    p[9] = v;
+    p[0xB] = vh;
 }
 #pragma opt_propagation reset
 
