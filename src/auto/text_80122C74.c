@@ -394,7 +394,7 @@ struct ActorVt {
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual s32 v40(s32 arg); virtual void v41(); virtual void v42(); virtual void v43();
     virtual s32 v44(s32 arg0, s32 arg1, s32 arg2);
-    virtual s32 v45(s32 arg);
+    virtual void v45(s32 arg);
     virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
     virtual void v50();
 };
@@ -5415,8 +5415,8 @@ extern "C" void fn_801255DC(void *arg0) {
  fn_801B41DC((s32)M2C_FIELD(arg0,void **,0x4C),10);
  fn_801B4214((s32)M2C_FIELD(arg0,void **,0x4C),0x283C);
  ActorVt_v45(M2C_FIELD(arg0,void **,0x4C),3);
- actor=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(arg0,s32 *,0x6C)=1;
+ actor=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(actor,s32 *,0xF0)=M2C_FIELD(arg0,s32 *,0x68);
  M2C_FIELD(actor,u32 *,0xA4)|=0x2000000;
  M2C_FIELD(actor,u32 *,0xB0)|=0x40;
@@ -5717,7 +5717,7 @@ extern "C" void fn_80126108(void *arg0, s32 arg1) {
     s32 eff;
     struct{s32 v;} animId;
     struct{s32 v;} resId;
-    register s32 alt;
+    s32 alt;
 
 #define OWN M2C_FIELD(arg0, void **, 0x4C)
 #define OWNI M2C_FIELD(arg0, s32 *, 0x4C)
