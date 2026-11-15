@@ -13004,6 +13004,7 @@ L_8025AF30:
 #pragma global_optimizer on
 #pragma use_lmw_stmw on
 #pragma cplusplus off
+#pragma scheduling 7450
 void fn_8025AF9C(void *arg0);
 #pragma cplusplus reset
 void fn_8025AF9C(void *arg0) {
