@@ -85,7 +85,7 @@ static inline void SetColor4_80179C40(void *temp, f32 *a, void *self){
 }
 static inline void SetColors_80179C40(Cmd_80179C40 *self, void *temp){
     extern const f32 lbl_805732A0;
-    f32 a[4],b[4],f2,f3,f4;
+    f32 b[4],a[4],f4,f3,f2;
     if(self->args[0].type==0)f2=(f32)self->args[0].value.i;
     else if(self->args[0].type==1)f2=self->args[0].value.f;
     else f2=lbl_80573290;
@@ -360,12 +360,10 @@ extern "C" void fn_80179C40(void *arg0){
  s32 fn_802158B4(f32);
  extern void *lbl_8056FF88,*lbl_8056FFC8;
  extern const f64 lbl_80573298;
- extern const f32 lbl_805732A0;
  Cmd_80179C40 *self=(Cmd_80179C40*)arg0;
- f32 a[4],b[4],f0,f2,f3,f4;
+ f32 f0;
  Variant v;
  void *var_r31,*obj;
- register void *temp;
  s32 r4,count;
  var_r31=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x8C):0;
  if(!(self->flags&1)){
@@ -387,29 +385,7 @@ extern "C" void fn_80179C40(void *arg0){
    r4=(s32)f0;
   }else r4=2;
   fn_8016F920((u32)var_r31,r4);
-  temp=M2C_FIELD(var_r31,void**,0x50);
-  if(self->args[0].type==0)f2=(f32)self->args[0].value.i;
-  else if(self->args[0].type==1)f2=self->args[0].value.f;
-  else f2=lbl_80573290;
-  if(self->args[1].type==0)f3=(f32)self->args[1].value.i;
-  else if(self->args[1].type==1)f3=self->args[1].value.f;
-  else f3=lbl_80573290;
-  if(self->args[2].type==0)f4=(f32)self->args[2].value.i;
-  else if(self->args[2].type==1)f4=self->args[2].value.f;
-  else f4=lbl_80573290;
-  a[0]=f2;a[1]=f3;a[2]=f4;a[3]=lbl_805732A0;
-  SetColor3_80179C40(temp,a,self);
-  if(self->args[3].type==0)f2=(f32)self->args[3].value.i;
-  else if(self->args[3].type==1)f2=self->args[3].value.f;
-  else f2=lbl_80573290;
-  if(self->args[4].type==0)f3=(f32)self->args[4].value.i;
-  else if(self->args[4].type==1)f3=self->args[4].value.f;
-  else f3=lbl_80573290;
-  if(self->args[5].type==0)f4=(f32)self->args[5].value.i;
-  else if(self->args[5].type==1)f4=self->args[5].value.f;
-  else f4=lbl_80573290;
-  b[0]=f2;b[1]=f3;b[2]=f4;b[3]=lbl_805732A0;
-  SetColor4_80179C40(temp,b,self);
+  SetColors_80179C40(self,M2C_FIELD(var_r31,void**,0x50));
   self->flags|=1;
  }
  if(self->timer>lbl_80573290){
