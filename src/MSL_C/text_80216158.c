@@ -58,6 +58,36 @@ static inline s32 MslIsAlpha(s32 c) {
     if (outside) return 0;
     return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 1;
 }
+static inline s32 MslIsSpaceB(u8 *base, s32 c) {
+    s32 outside = 1;
+    if ((u32)c <= 255) outside = 0;
+    if (outside) return 0;
+    return M2C_FIELD(M2C_FIELD(base, u8 **, 0x38), u16 **, 8)[c] & 0x100;
+}
+static inline s32 MslIsDigitB(u8 *base, s32 c) {
+    s32 outside = 1;
+    if ((u32)c <= 255) outside = 0;
+    if (outside) return 0;
+    return M2C_FIELD(M2C_FIELD(base, u8 **, 0x38), u16 **, 8)[c] & 0x8;
+}
+static inline s32 MslIsXDigitB(u8 *base, s32 c) {
+    s32 outside = 1;
+    if ((u32)c <= 255) outside = 0;
+    if (outside) return 0;
+    return M2C_FIELD(M2C_FIELD(base, u8 **, 0x38), u16 **, 8)[c] & 0x400;
+}
+static inline s32 MslIsAlphaB(u8 *base, s32 c) {
+    s32 outside = 1;
+    if ((u32)c <= 255) outside = 0;
+    if (outside) return 0;
+    return M2C_FIELD(M2C_FIELD(base, u8 **, 0x38), u16 **, 8)[c] & 1;
+}
+static inline s32 MslCtypeUpperB(u8 *base, s32 c) {
+    s32 outside = 1;
+    if ((u32)c <= 255) outside = 0;
+    if (outside) return c;
+    return M2C_FIELD(M2C_FIELD(base, u8 **, 0x38), u8 **, 0xC)[c];
+}
 static inline s32 MslWIsUpper(u16 c) {
     s32 flag;
     if ((u32)c >= 0x100)
