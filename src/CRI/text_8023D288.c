@@ -6434,10 +6434,10 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- avail=M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)=avail+arg2;
- M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
+ M2C_FIELD(arg0,s32*,0x10)+=arg2;
+ avail=M2C_FIELD(arg3,s32*,4);
+ M2C_FIELD(arg0,s32*,0xC)=remaining-avail;
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -10549,7 +10549,7 @@ void fn_80249358(void) {
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
 static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
-    OSCreateThread(th, fn, 0, stack + size, size, prio, 1);
+    OSCreateThread(th, fn, 0, stack, size, prio, 1);
 }
 #pragma peephole off
 #pragma global_optimizer off
@@ -10655,7 +10655,7 @@ void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *)((u8 *) base + 0x10);
+        settings = (s32 *)(base + 4);
         if (arg0 == 0) {
             settings[5] = 0x10;
             base[4] = 1;
