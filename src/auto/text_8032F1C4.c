@@ -3,6 +3,9 @@
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 typedef struct TexKeyRef { TexKeyFields *p; } TexKeyRef;
 struct Col { u8 r, g, b, a; };
+static u8 lbl_804E73E0[4];
+static struct Col lbl_804E73E4[1];
+static TexKeyFields lbl_804E73E8;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
