@@ -12792,21 +12792,6 @@ static inline void ReadEntryIndices16D1F8(void *arg0, s32 *e, ScriptWord16D1F8 *
     e[4] = fn_801CD8C4(arg0, c, fn_801CD7AC(arg0));
 }
 
-u64 fn_803AD5E0(ScriptPair16D1F8 *, s32);
-static inline void ReadIndexTable16D1F8(void *arg0, ScriptWord16D1F8 *a, ScriptWord16D1F8 *b, ScriptWord16D1F8 *c) {
-    ScriptWord16D1F8 t;
-    u32 j;
-    u32 o;
-    u8 *q;
-    for (j = 0, o = 0; j < M2C_FIELD(arg0, u32 *, 0x58); o += 0x10, j++) {
-        q = M2C_FIELD(arg0, u8 **, 0x54) + o;
-        t.v = fn_803AD5E0((ScriptPair16D1F8 *)((u8 *)arg0 + 0x14), 0);
-        M2C_FIELD(arg0, s32 *, 0x14) = t.i.hi;
-        M2C_FIELD(arg0, s32 *, 0x18) = t.i.lo;
-        ReadIndices16D1F8(arg0, (s32 *)q, a, b, c);
-    }
-}
-
 #pragma global_optimizer off
 s32 fn_8016D1F8(void *obj, void *arg1) {
     M2C_UNK fn_803AD26C(void *);
