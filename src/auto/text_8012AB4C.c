@@ -5580,9 +5580,11 @@ void fn_8012C130(s32 arg0) {
 }
 
 static inline s32 SetKey_8012C16C(u32 *key, u32 value) {
-    if (*key == value) return 0;
-    *key = value;
-    return 1;
+    if (*key != value) {
+        *key = value;
+        return 1;
+    }
+    return 0;
 }
 
 #pragma push
