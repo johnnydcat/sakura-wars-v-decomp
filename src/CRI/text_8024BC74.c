@@ -9719,7 +9719,9 @@ s32 fn_802559F8(void *arg0) {
     M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD1C), h4);
     M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
     return 0;
+#pragma global_optimizer off
 }
+#pragma global_optimizer reset
 #pragma opt_strength_reduction reset
 
 #pragma use_lmw_stmw on
