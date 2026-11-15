@@ -1341,10 +1341,10 @@ extern "C" void fn_80318B90(VNode *arg0, void *arg1) {
 
 #pragma cplusplus on
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 extern "C" void fn_80318BB0(void *arg0,void *arg1){
 #pragma global_optimizer off
-void *MEMAllocFromAllocator(s32,s32);void *fn_8000D760(s32);void fn_80331200(void*,void*);
+void *fn_803427D0(s32,s32);void *fn_8000D760(s32);void fn_80331200(void*,void*);
 extern s32 lbl_804E71A8[];
 struct { void *value; } tC8;
 struct { void *value; } tD8;
@@ -1375,8 +1375,8 @@ end=(u8*)arg1+4;
 
 while(link!=end){
 if(M2C_FIELD(self,s32*,0x14)){
-node.value=MEMAllocFromAllocator(M2C_FIELD(self,s32*,0x14),0x30);
-entry=MEMAllocFromAllocator(M2C_FIELD(self,s32*,0x14),0x10);
+node.value=fn_803427D0(M2C_FIELD(self,s32*,0x14),0x30);
+entry=fn_803427D0(M2C_FIELD(self,s32*,0x14),0x10);
 if(node.value){id=lbl_804E71A8[0];M2C_FIELD(node.value,u8**,0)=(u8*)tAD8;
 M2C_FIELD(node.value,u8*,0x18)=0;M2C_FIELD(node.value,s32*,0x1c)=0;M2C_FIELD(node.value,s32*,0x20)=id;
 M2C_FIELD(node.value,u8*,0x24)=0;M2C_FIELD(node.value,s32*,0x28)=0;
