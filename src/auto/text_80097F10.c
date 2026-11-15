@@ -14,14 +14,14 @@ typedef struct {
 } Table80097F10;
 
 Table80097F10 lbl_803EAE60 = { { { { 1 } } } };
-static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
-static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
+CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
+CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
+CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
+CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
+CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
+CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
+CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
+CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
 void fn_80097F10(void) {
     extern const CopyVec3 lbl_803C9750;
