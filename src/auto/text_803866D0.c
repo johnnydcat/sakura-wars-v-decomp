@@ -64,6 +64,7 @@ static inline u32 StrNodeDifferent(u8 *a, s32 b) { s32 fn_8021C530(u8 *,s32); re
 
 typedef struct { f32 x, y, z, w; } V4M;
 typedef struct { u32 a, b, c, d; } U4;
+static inline void U4_Clear(U4 *p) { p->a = 0; p->b = 0; p->c = 0; p->d = 0; }
 void fn_803A1240(f32 *, const f32 *, const f32 *);
 void fn_803A12B0(f32 *, const f32 *, f32);
 void fn_803A11D0(f32 *, const f32 *, const f32 *);
