@@ -21658,7 +21658,7 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
         break;
     }
     case 0xA: {
-        void *sys, *tbl;
+        void *tbl, *sys;
         s32 stage, idx1, idx2;
         u32 n1, n2;
         s32 ctx;
@@ -30255,6 +30255,10 @@ void fn_801C0370(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB0) |= 0x80;
 }
 
+static inline u32 SdbWord801C03C4(s32 base, s32 index) {
+    return *(u32 *) (base + index * 4);
+}
+
 typedef struct {
     u32 pad : 24;
     u32 hi : 4;
@@ -30264,27 +30268,20 @@ typedef struct {
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
-    u32 a;
-    u32 b;
-    u32 lo;
-    u32 hi;
-    u32 offA;
-    u32 offB;
-    u32 *tbl;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
     }
     var_r3 = 0;
-    tbl = (u32 *) lbl_8056FF68;
-    offA = (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4;
-    offB = (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4;
-    a = tbl[offA / 4];
-    b = tbl[offB / 4];
-    lo = a & 0xF;
-    hi = (a >> 4) & 0xF;
-    if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
-        var_r3 = 1;
+    {
+        u32 a = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4);
+        u32 b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
+        u32 lo = a & 0xF;
+        u32 hi = (a >> 4) & 0xF;
+
+        if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
+            var_r3 = 1;
+        }
     }
     return var_r3;
 }
