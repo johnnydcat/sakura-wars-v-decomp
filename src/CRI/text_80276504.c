@@ -9393,8 +9393,6 @@ void fn_8027C910(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma dont_inline off
 #pragma opt_propagation off
-#pragma push
-#pragma scheduling 7450
 #pragma cplusplus off
 s32 fn_8027C940(s32 arg0);
 #pragma cplusplus reset
@@ -9422,7 +9420,7 @@ state=M2C_FIELD((void *)arg0,s32 *,0x54);
 if(state==1) fn_802709C0((s32)arg0,M2C_FIELD((void *)arg0,s32 *,0x1FEC),0);
 else {
 v=CriStopState_8027C940((void *)arg0);
-if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD((void *)arg0,s32 *,0x54)=0;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=0;}
+if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;M2C_FIELD((void *)arg0,s32 *,0x54)=0;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=0;}
 }
 fn_80271E0C((u8 *)arg0+0x88);
 fn_8026FE60((void *)arg0);
@@ -9438,7 +9436,6 @@ p=lbl_8047726C[0];
 if(p) M2C_FIELD(*(void **)p,void (**)(void *,u8 *),0x24)(p,lbl_80414714+0x6C);
 return result;
 }
-#pragma pop
 #pragma opt_propagation reset
 #pragma dont_inline reset
 #pragma cplusplus off
