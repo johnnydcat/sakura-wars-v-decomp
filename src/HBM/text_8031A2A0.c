@@ -1693,6 +1693,7 @@ typedef struct HBMSoundWork_8031B150 {
     u8 pad[0x44];
 } HBMSoundWork_8031B150;
 #pragma global_optimizer off
+#pragma scheduling off
 #pragma cplusplus off
 void fn_8031B150(s32 arg0,s32 buffer,s32 size);
 #pragma cplusplus reset
@@ -1738,6 +1739,7 @@ irq=OSDisableInterrupts();
 M2C_FIELD(arg1,s32*,0x14348)=fn_8035C5D0((s32)fn_8031AD60);
 OSRestoreInterrupts(irq);
 }
+#pragma scheduling on
 #pragma global_optimizer reset
 #pragma dont_inline on
 #pragma cplusplus off
