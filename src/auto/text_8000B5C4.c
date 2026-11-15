@@ -45388,6 +45388,8 @@ if(M2C_FIELD(pad,u32*,0x4C)&0x80) {{f32 base=M2C_FIELD(obj,f32*,0xBC);M2C_FIELD(
 
 #pragma opt_common_subs off
 #pragma opt_common_subs on
+#pragma push
+#pragma opt_common_subs off
 void fn_8006E780(void *arg0) {
  extern char lbl_803E7708[];
  extern s32 lbl_805709A0;
