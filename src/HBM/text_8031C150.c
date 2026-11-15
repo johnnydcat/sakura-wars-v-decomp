@@ -3825,7 +3825,8 @@ extern "C" void fn_803243F0(void *arg0, const ResNameList *arg1, ResAccessor *ar
 #pragma cplusplus off
 void fn_80324540(void *arg0, void **arg1, s32 arg2);
 #pragma cplusplus reset
-void fn_80324540(void *arg0, void **arg1, s32 arg2) {
+#pragma cplusplus on
+extern "C" void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     M2C_UNK fn_8032AF30(void *, void *);
     M2C_UNK fn_8032A120(void *, void *);
     u8 *hdr;
@@ -3840,7 +3841,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
         p += table[i];
         if (p[0x15] == 0) {
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C))(arg1, p, arg2);
+            r = ((VBinder *) arg1)->s15(p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -3849,7 +3850,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
                 fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
             }
         } else {
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40))(arg1, p, arg2);
+            r = ((VBinder *) arg1)->s16(p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -3860,6 +3861,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
         }
     }
 }
+#pragma cplusplus reset
 
 void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
     s32 fn_80325150(void *);
