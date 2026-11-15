@@ -1202,7 +1202,6 @@ M2C_UNK MEMiFinalizeHeap(u32 *arg0);
 
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling 604
 s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  u8 *start; u8 *end; u8 *header;
