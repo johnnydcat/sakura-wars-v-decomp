@@ -10501,14 +10501,15 @@ void fn_80249288(void) {
  volatile s32 *p;
  s32 settingsOff;
  s32 callbackOff;
+ s32 result;
  settingsOff=0x10;
  callbackOff=0x68;
  p=lbl_80462198;
+ result=0;
  zero=0;
  settings=(volatile u8 *)p+settingsOff;
  callback=(volatile u8 *)p+callbackOff;
  while(p[0x9E8/4]==1) {
- s32 result;
  p[0x54/4]++;
  result=fn_80245BD0();
  if(result==0 || p[0x44/4]==1) {
@@ -10566,24 +10567,19 @@ void fn_8024935C(void) {
     s32 *thread;
     s32 *p;
     u8 *stack;
-    u8 *end;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
     thread = p + 4;
     stack = (u8 *)(p + 0x27E);
-    end = stack + 0x1000;
-    CriCreateThread4935C(p + 0x1E, fn_80249158, end, 0x1000, thread[1]);
+    CriCreateThread4935C(p + 0x1E, fn_80249158, stack, 0x1000, thread[1]);
     stack = (u8 *)(p + 0x744);
-    end = stack + 0x2000;
-    CriCreateThread4935C(p + 0x67E, fn_80249188, end, 0x2000, thread[3]);
+    CriCreateThread4935C(p + 0x67E, fn_80249188, stack, 0x2000, thread[3]);
     stack = (u8 *)(p + 0x100A);
-    end = stack + 0x2000;
-    CriCreateThread4935C(p + 0xF44, fn_80249230, end, 0x2000, thread[4]);
+    CriCreateThread4935C(p + 0xF44, fn_80249230, stack, 0x2000, thread[4]);
     stack = (u8 *)(p + 0x180A);
-    end = stack + 0x2000;
-    CriCreateThread4935C(p + 0xE6, fn_80249288, end, 0x2000, thread[6]);
+    CriCreateThread4935C(p + 0xE6, fn_80249288, stack, 0x2000, thread[6]);
     lbl_8046A1C0[0] = OSGetCurrentThread();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
