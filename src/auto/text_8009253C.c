@@ -75,6 +75,7 @@ static inline void CopyElem8009(Elem8009 *d, s16 a, s16 b, s16 c, s16 e, s32 y, 
 d->v[0]=a; d->v[1]=b; d->v[2]=c; d->v[3]=e;
 d->a.y=y; d->a.x=x; d->b.y=w; d->b.x=z;
 }
+static inline f32 Conv80092(u32 v) { return (f32)v; }
 static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
     if (v > max) {
         v = max;
@@ -200,13 +201,13 @@ void fn_80092828(void *arg0) {
     struct {const f32 *p;} dirs;
     struct {const s8 (*p)[5];} idxmap;
     u8 *base;
-struct {u8 *p;} globals;
+    struct {u8 *p;} globals;
     Sub8009 *p;
     s32 i, idx1, idx2, angle;
     f32 scale, f27, f26, f0, f1, f2;
 
     base = (u8 *)lbl_803B8678;
-globals.p=lbl_8043B210;
+    globals.p = lbl_8043B210;
     idxmap.p = (const s8 (*)[5])(base + 0x50);
     dirs.p = (const f32 *)(base + 0x40);
     angles.p = (const f32 *)(base + 0x28);
@@ -559,7 +560,7 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
             r = c >> 24;
             s = ((u32)g * 0x96 + 0xFF) >> 8;
             t = (((u32)r * 0x4C + 0xFF) >> 8) + s;
-            gray = t + (((u32)b * 0x1D + 0xFF) >> 8);
+            gray = (((u32)b * 0x1D + 0xFF) >> 8) + t;
             s = fn_802158B4(M2C_FIELD(arg0, f32 *, 0x30));
             t = (gray * kb + 0xFF) >> 8;
             b = s + ((b * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
@@ -877,7 +878,6 @@ s32 handlerWord;
 u32 type;
 s32 len;
 void *obj;
-s32 runSel;
 u8 flags;
 if(fn_80094D18(arg0))return;
 if(M2C_FIELD(arg0,s32*,0x5c)==0)goto idle;
@@ -889,8 +889,8 @@ for(;;){
 stateFlags=M2C_FIELD(arg0,u32*,4);
 node=M2C_FIELD(arg0,u8**,0x60);
 M2C_FIELD(arg0,s32*,0x5c)=0;
-M2C_FIELD(arg0,u32*,4)=stateFlags&0xdfffffff;
 M2C_FIELD(arg0,u32*,4)&=0x7fffffff;
+M2C_FIELD(arg0,u32*,4)=stateFlags&0xdfffffff;
 if(!node)return;
 if(M2C_FIELD(node,u32*,0)!=2)break;
 fn_80095484(arg0,node);
@@ -907,8 +907,8 @@ for(;;){
 stateFlags=M2C_FIELD(arg0,u32*,4);
 node=M2C_FIELD(arg0,u8**,0x60);
 M2C_FIELD(arg0,s32*,0x5c)=1;
-M2C_FIELD(arg0,u32*,4)=stateFlags|0x20000000;
 M2C_FIELD(arg0,u32*,4)&=0x7fffffff;
+M2C_FIELD(arg0,u32*,4)=stateFlags|0x20000000;
 if(!node)return;
 if(M2C_FIELD(node,u32*,0)!=1)break;
 fn_80095484(arg0,node);
@@ -956,8 +956,7 @@ M2C_FIELD(node,u8*,0x40)|=0x10;
 run:
 stateFlags=M2C_FIELD(arg0,u32*,4)|0xa0000000;
 node=M2C_FIELD(arg0,u8**,0x60);
-runSel=2;
-M2C_FIELD(arg0,s32*,0x5c)=runSel;
+M2C_FIELD(arg0,s32*,0x5c)=2;
 M2C_FIELD(arg0,u32*,4)=stateFlags;
 M2C_FIELD(arg0,u8**,0x64)=node;
 #pragma cplusplus on
