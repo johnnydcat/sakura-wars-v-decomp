@@ -88,11 +88,6 @@ static inline void *FindStageEntry2816(void) {
     }
     return NULL;
 }
-static inline void *GetUnit35C0(u32 index) {
-void *list = (u8 *)lbl_8056FFBC + 0x64;
-if(index>=M2C_FIELD(list,u32*,0x1C0)) return NULL;
-return M2C_FIELD(list,void**,0x34+index*4);
-}
 static inline void *GetIndexedEntry76(void *list,u32 index) {
 if(index>=M2C_FIELD(M2C_FIELD(list,void**,0x14),u32*,0x18)) return NULL;
 return M2C_FIELD(list,void***,0x1C)[index];
