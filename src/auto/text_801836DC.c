@@ -20463,7 +20463,6 @@ void fn_801AB478(s32 self){
    fn_800AEDE4(state,-1);
   }
  }
-#pragma scheduling reset
 #pragma pop
 
 
