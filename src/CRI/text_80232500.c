@@ -3909,13 +3909,15 @@ void fn_80235B20(void *arg0) {
         base = M2C_FIELD(arg0, s32 *, 0x68);
         end60 = M2C_FIELD(arg0, s32 *, 0x60);
         ch = M2C_FIELD(arg0, s32 *, 0x50);
-        tmp = pos + size - 1;
+        count = M2C_FIELD(arg0, s32 *, 0x4C);
+        rem = size - 1;
+        tmp = pos + rem;
         last = tmp / size;
         first = (size + (end60 - base) - 1) / size;
-        rem = (size - 1) - tmp % size;
+        rem -= tmp % size;
+        count /= ch;
         cur = M2C_FIELD(arg0, s32 *, 0x6C);
         extent = first * size;
-        count = M2C_FIELD(arg0, s32 *, 0x4C) / ch;
         if (last < first && (base + extent - rem) < end60) {
             first += 1;
         }
@@ -3966,7 +3968,7 @@ void fn_80235CA8(void *arg0) {
  s32 fn_802336F0(void *);
  s32 g; s32 e; s16 *base; s32 f;
  s32 total,c,a,rem,t23,ret,delta,h,q,i; s16 *src,*dst;
- register s32 b;
+ s32 b;
 
  a=M2C_FIELD(arg0,s32 *,0x58);
  c=M2C_FIELD(arg0,s32 *,0x70);
@@ -4450,6 +4452,16 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
 #pragma cplusplus off
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10);
 #pragma cplusplus reset
+static inline s32 CriClamp16_80237328(s32 v) {
+    if ((u32)(v + 0x8000) > 0xFFFF) {
+        if (v < -0x8000) v = -0x8000;
+        else if (v > 0x7FFF) v = 0x7FFF;
+    }
+    return v;
+}
+
+#pragma push
+#pragma opt_strength_reduction off
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
