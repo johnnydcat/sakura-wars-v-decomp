@@ -25783,21 +25783,6 @@ s32 fn_801B6EE0(void *arg0) {
  return 1;
 }
 #pragma global_optimizer reset
-static inline void CriScreenClamp801B7178(void *obj, f32 x, f32 y) {
-    extern f32 lbl_80573714, lbl_80573718, lbl_805736C0, lbl_805736E4;
-    f32 minimum, depth, vertical, horizontal;
-    f32 baseDepth, depthOffset;
-    horizontal = x - lbl_80573714;
-    vertical = y - lbl_80573718;
-    minimum = lbl_805736C0;
-    M2C_FIELD(obj, f32 *, 0x84) = horizontal;
-    baseDepth = lbl_805736E4;
-    depthOffset = M2C_FIELD(obj, f32 *, 0xA0);
-    depth = baseDepth + depthOffset;
-    M2C_FIELD(obj, f32 *, 0x88) = vertical;
-    M2C_FIELD(obj, f32 *, 0x8C) = depth;
-    if (horizontal < minimum) M2C_FIELD(obj, f32 *, 0x84) = minimum;
-}
 #pragma push
 #pragma dont_inline off
 #pragma opt_common_subs off
