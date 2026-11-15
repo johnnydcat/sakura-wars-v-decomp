@@ -3442,7 +3442,6 @@ return 1;
 }
 
 #pragma global_optimizer on
-#pragma scheduling 7400
 s32 fn_80378D00(void *p0, void *p1, f32 *p2) {
 f32 fn_8039DF18(f32);
 f32 fn_80377D60(s32,s32,void *,void *);
@@ -6716,10 +6715,10 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *o = (f32 *)arg3;
     f32 *a = (f32 *)arg1;
     f32 *b = (f32 *)arg2;
-    f32 len = o[0] - a[0];
-    f32 pos = o[0] - b[0];
     f32 c = lbl_805757DC;
     f32 f = lbl_805757F0;
+    f32 len = o[0] - a[0];
+    f32 pos = o[0] - b[0];
     f32 w;
     f32 scale = lbl_805757D0 - o[0x11];
     f32 d, e;
