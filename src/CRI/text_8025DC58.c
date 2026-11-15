@@ -6049,8 +6049,6 @@ p+=stride;dst+=2;if(i==7)dst+=16;
  }
 }
 
-#pragma pop
-
 #pragma push
 #pragma scheduling 750
 void fn_8026077C(void *arg0) {
