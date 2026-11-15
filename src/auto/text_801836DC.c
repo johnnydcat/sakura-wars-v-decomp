@@ -10444,15 +10444,20 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 #pragma opt_propagation reset
 void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
     s32 fn_8019F284(void *, s32);
+    s32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, void *, s32, s32);
     void fn_801B3040(void *, s32, s32);
     M2C_UNK fn_8036AFF0(void *, void *, s32);
     M2C_UNK fn_8039E414(void *, void *);
     extern s32 lbl_8056FF50;
     f32 sp8[12];
+    void *entry;
+    void *table;
+    void *p;
+    void *child;
+    u32 index;
     s32 id;
     s32 type;
-    void *child;
     void *temp;
 
     temp = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xF0));
@@ -10460,7 +10465,26 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         return;
     }
     id = M2C_FIELD(lbl_8056FF50, s32 *, 0x60) != 0 ? 0xD : 0xB;
-    arg1 = (Arg80198684) fn_80198684_GetParam(temp, id);
+    if (M2C_FIELD(temp, void **, 0x21C) == NULL) {
+        arg1 = 0;
+    } else {
+        index = fn_801B2D10(temp, id);
+        table = M2C_FIELD(temp, void **, 0x21C);
+        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
+            entry = NULL;
+        } else {
+            entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 0xC;
+        }
+        if (entry != NULL) {
+            if (M2C_FIELD(entry, u8 *, 9) == 0) {
+                arg1 = 0;
+            } else {
+                arg1 = (Arg80198684) M2C_FIELD(entry, s32 *, 4);
+            }
+        } else {
+            arg1 = 0;
+        }
+    }
     child = M2C_FIELD(temp, void **, 0x1A8);
     if (child != NULL) {
         fn_8036AFF0(child, sp8, arg3);
@@ -10474,12 +10498,12 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    arg1 = fn_801B3700(temp, (void *) arg1, -1, 0);
-    if (arg1 != NULL) {
-        fn_801B3040((void *) arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
-        fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
-        M2C_FIELD((void *) arg1, u32 *, 0xE8) |= 3;
+    if ((p = fn_801B3700(temp, (void *) arg1, -1, 0)) == NULL) {
+        return;
     }
+    fn_801B3040(p, M2C_FIELD(temp, s32 *, 0x90), arg3);
+    fn_8039E270((u8 *) p + 0x114, (s32) sp8);
+    M2C_FIELD(p, u32 *, 0xE8) |= 3;
 }
 #pragma opt_propagation reset
 
@@ -13259,7 +13283,7 @@ s32 fn_8019DFF8(void) {
     extern struct { u32 a; u32 b; u32 c[5]; u32 h; } lbl_804060D0;
     extern s32 *lbl_8056FF90;
     u32 sum;
-    u32 i;
+    s32 i;
 
     lbl_804060D0.a = lbl_8056FF90[0];
     lbl_804060D0.b = lbl_8056FF90[1];
@@ -13490,7 +13514,7 @@ void fn_8019E6A8(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling 603
+#pragma scheduling off
 void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern const char lbl_803C2878[];
@@ -13500,9 +13524,9 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     s32 zero;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
+    flags |= 2;
     f = lbl_80573508;
     zero = 0;
-    flags |= 2;
     M2C_FIELD(arg0, s32 *, 0x64) = arg1;
     M2C_FIELD(arg0, s32 *, 0x68) = arg2;
     M2C_FIELD(arg0, s32 *, 0x60) = zero;
@@ -30237,24 +30261,24 @@ typedef struct {
 #pragma cplusplus on
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
-    u32 *tbl;
-    s32 i;
-    s32 j;
     s32 var_r3;
     u32 a;
     u32 b;
     u32 lo;
     u32 hi;
+    u32 offA;
+    u32 offB;
+    u32 *tbl;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
     }
     var_r3 = 0;
     tbl = (u32 *) lbl_8056FF68;
-    i = M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0;
-    j = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
-    a = tbl[i];
-    b = tbl[j];
+    offA = (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4;
+    offB = (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4;
+    a = tbl[offA / 4];
+    b = tbl[offB / 4];
     lo = a & 0xF;
     hi = (a >> 4) & 0xF;
     if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
