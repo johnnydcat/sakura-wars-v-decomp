@@ -12738,11 +12738,11 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 
 #pragma opt_prologue reset
 #pragma opt_lifetimes reset
-#pragma opt_prologue on
+#pragma opt_prologue off
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
- f32 *tp=&time;
- f32 *arg0=(f32*)dst;
  f32 savedScale=scale;
+ f32 *arg0=(f32*)dst;
+ f32 *tp=&time;
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
