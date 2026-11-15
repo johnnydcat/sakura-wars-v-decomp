@@ -7239,6 +7239,9 @@ void fn_803941C8(void) {
 #pragma global_optimizer on
 #pragma opt_propagation off
 #pragma opt_common_subs off
+static const TexSetupTable lbl_803DB500_table;
+static const TexSetupTriple lbl_803DB530, lbl_803DB53C, lbl_803DB548;
+static const TexSetupTable lbl_803DB558;
 void fn_803942C4(s32 arg0, s32 arg1, u32 arg2) {
 M2C_UNK GXSetTexCoordGen2(s32, s32, s32, s32, s32, s32);
 M2C_UNK fn_80314D70(u8 *, s32, u16, u16, s32, s32, s32, s32);
