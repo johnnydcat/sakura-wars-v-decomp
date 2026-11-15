@@ -6,7 +6,6 @@ typedef void (MenuCFB4C::*MenuActionCFB4C)();
 #pragma cplusplus reset
 typedef const void *Arg800B4E48T;
 typedef const f32 F32_71F78;
-typedef struct Timing8043B210 { s32 count; u8 pad[0x40]; f32 scale; } Timing8043B210;
 void fn_800C6094(void *);
 #pragma push
 #pragma dont_inline off
