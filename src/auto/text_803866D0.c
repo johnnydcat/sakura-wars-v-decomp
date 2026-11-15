@@ -30,7 +30,6 @@ static inline u8 SwapByteDC78(u8 value) {
 }
 #pragma pop
 const f64 lbl_80575C08 = 6755399441055744.0;
-const f64 lbl_80575C18 = 4503601774854144.0;
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
@@ -15014,7 +15013,8 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
     s32 table;
     if (!arg0 || !obj1 || !obj2 || !arg3 || !callback4 || !callback5) return;
     {
-        stream = arg3 + 4;
+        arg3 += 4;
+        stream = arg3;
         dest = arg0 + M2C_FIELD(obj2,s32*,0x1C) * 4;
         remaining = M2C_FIELD(obj2,s32*,0x20);
         width = M2C_FIELD(obj1,s32*,0);
