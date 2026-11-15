@@ -2694,7 +2694,6 @@ reject5:
 #pragma global_optimizer reset
 #pragma optimization_level reset
 }
-#pragma opt_propagation reset
 #pragma opt_common_subs reset
 void fn_802D2130(s32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_805703D6, lbl_805703D7;
