@@ -6176,6 +6176,8 @@ void (*callback)(s32,s32,s32);
 s32 cbarg;
 s32 *base,*last,*latest;
 CriTimeRecord76504 *rec;
+s32 mask;
+mask=flags;
 state=M2C_FIELD(self,u8**,0x2068);decoder=M2C_FIELD(state,void**,0);packet=state+0x14;
 M2C_FIELD(self,s32*,0x3908)=0;
 fn_802581E4(decoder,M2C_FIELD(self,s32*,0x3904),M2C_FIELD(self,s32*,0x3900));
@@ -6197,7 +6199,7 @@ if(result)return result;
 if(*status==-2)return 0;
 *status=fn_80257EB0(decoder,packet);
 if(*status)return fn_80272BE8((s32)self,0xff000f05);
-feature=flags&0x40;
+feature=mask&0x40;
 if(feature&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4))){*status=-2;return 0;}
 mode=M2C_FIELD(packet,s32*,0x18);
 if(mode==1)M2C_FIELD(state,s32*,0xfc)=0;
@@ -6223,13 +6225,13 @@ if(M2C_FIELD(self,s32*,0x88)&&M2C_FIELD(self,s32*,0xf4)!=-1)codec=M2C_FIELD(self
 time=fn_80276C7C((u8*)self+0xd98,(u8*)other+0xa0,packet,&queue,changed,&outTime,codec);
 }
 M2C_FIELD(state,s64*,0x100)=outTime;
-if(!(flags&M2C_FIELD(state,s32*,8)))return 0;
+if(!(mask&M2C_FIELD(state,s32*,8)))return 0;
 fn_80276F54(self,packet,M2C_FIELD(state,s32*,0x98));
-changed=M2C_FIELD(state,s32*,0x98);
+mask=M2C_FIELD(state,s32*,0x98);
 enabled=fn_8027E748((s32)self,0x34);
 if(!enabled){
 if(time<0&&M2C_FIELD(packet,s32*,0x30)!=0&&M2C_FIELD(packet,s8*,0x57)==0){
-if(changed){
+if(mask){
 rec=(CriTimeRecord76504*)((u8*)self+0xdd4);rec++;
 last=rec->v;
 if(!last[0])test=0;
@@ -6247,7 +6249,7 @@ enable:
 fn_8027E608((s32)self,0x34,1);enabled=1;
 }
 }
-if(enabled==1)fn_802775AC(self,packet,time,changed);
+if(enabled==1)fn_802775AC(self,packet,time,mask);
 rec=(CriTimeRecord76504*)((u8*)self+0xda8);rec++;
 base=rec->v;
 if(!base[0]){
@@ -6698,8 +6700,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 count, total, n, i, m; u8 *buf;
     void *out;
 
-    ctx = (u8 *)arg0 + 0x27f8;
     self = arg0;
+    ctx = (u8 *)arg0 + 0x27f8;
     oldW=(self->w+15)/16*16;
     oldH=(self->h+15)/16*16;
     sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
@@ -7902,7 +7904,7 @@ void fn_8027A054(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_store_scheduling on
+#pragma opt_store_scheduling off
 #pragma cplusplus off
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 #pragma cplusplus reset
@@ -10572,8 +10574,6 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
-typedef struct { u8 pad[0x2AC]; s32 f2AC; } Init8027E92C;
-s32 v2AC;
 
     M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
     M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
@@ -10743,7 +10743,6 @@ s32 v2AC;
     M2C_FIELD(arg1, s32 *, 0x27C) = 0;
     M2C_FIELD(arg1, s32 *, 0x2AC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
-    v2AC = ((Init8027E92C *) arg1)->f2AC;
     M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
     M2C_FIELD(arg1, s32 *, 0x2EC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F0) = 1;
@@ -10767,7 +10766,7 @@ s32 v2AC;
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    M2C_FIELD(arg1, s32 *, 0x2D8) = v2AC;
+    M2C_FIELD(arg1, s32 *, 0x2D8) = (s32) M2C_FIELD(arg1, s32 *, 0x2AC);
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;
