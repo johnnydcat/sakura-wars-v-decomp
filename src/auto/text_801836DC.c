@@ -33895,7 +33895,6 @@ extern "C" void fn_801428B4(void *,s16 *,s16 *,void *);
 extern "C" f64 fn_80223EB0(f64);
 extern "C" M2C_UNK fn_80142AF8(s32,s32,s16,s16,M2C_UNK);
 extern "C" M2C_UNK fn_801C8B90(void *);
-#pragma opt_propagation off
 #pragma dont_inline off
 extern "C" s32 fn_801C835C(TileSearchC835C *arg0, void *arg1, s32 arg2) {
 extern const f32 lbl_8057388C,lbl_80573888;
@@ -33973,8 +33972,9 @@ obj=fn_8000D760(0x24);
 if(obj)obj=fn_80145C34(obj,arg0->map);
 arg0->path=obj;
 if(!obj)return 0;
-wrap=M2C_FIELD(arg0->map,s32 *,0x7C);
-cell=CellAt801C8958(arg0->map,(s16)bestx,(s16)besty);
+y=(s32)arg0->map;
+x=M2C_FIELD((void*)y,s32 *,0x7C);
+cell=CellAt801C8958((void*)y,(s16)bestx,(s16)besty);
 best=M2C_FIELD(cell,s16 *,0xE);
 do{
 fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
@@ -33983,7 +33983,7 @@ nx=bestx+lbl_80573898[i];ny=besty+lbl_805738A0[i];
 if(ny<0)continue;
 m=arg0->map;
 if(ny>=M2C_FIELD(m,s16 *,0x7A))continue;
-if(!wrap){if(nx<0 || nx>=M2C_FIELD(m,s16 *,0x78))continue;}
+if(!x){if(nx<0 || nx>=M2C_FIELD(m,s16 *,0x78))continue;}
 cell=CellAt801C8958(m,nx,ny);
 if(!cell)continue;
 u32 flags=M2C_FIELD(cell,u32 *,4);
