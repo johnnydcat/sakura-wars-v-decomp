@@ -3899,8 +3899,8 @@ static inline u8 __OSf32tou8(register f32 arg) {
     r = *(u8 *)ptr;
     return r;
 }
-static inline void OSf32tou8(const f32 *in, u8 *out) {
-    *out = __OSf32tou8(*in);
+static inline void SetHBMPaneVisible(void *pane, bool visible) {
+    ((HBMPaneVisibility*)((u8*)pane+0xCF))->visible = visible;
 }
 extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
@@ -3912,9 +3912,8 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u32 *offsets;
     u32 *tracks;
     s32 i;
-    s32 j;
     u8 *track;
-    u16 visible;
+    s32 j;
     resource=M2C_FIELD(arg0,u8**,0xC);
 
     animation=resource+M2C_FIELD(resource,u32*,M2C_FIELD(resource,u32*,0x10)+arg1*4);
@@ -3934,20 +3933,16 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
             f32 frame=M2C_FIELD(arg0,f32*,0x10);
             for(j=0;j<group[4];tracks++,j++) {
                 track=group+*tracks;
-                visible=fn_80324050((FKey*)(track+M2C_FIELD(track,u32*,8)),M2C_FIELD(track,u16*,4),frame);
-                ((HBMPaneVisibility*)((u8*)arg2+0xCF))->visible=visible!=0;
+                ((HBMPaneVisibility*)((u8*)arg2+0xCF))->visible=fn_80324050((FKey*)(track+M2C_FIELD(track,u32*,8)),M2C_FIELD(track,u16*,4),frame)!=0;
             }
             break; }
         case 0x5643: {
             f32 frame=M2C_FIELD(arg0,f32*,0x10);
-            j=0;
-            if(j<(s32)group[4]) {
-                for(;j<group[4];tracks++,j++) {
-                    track=group+*tracks;
-                    f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
-                    value+=bias;
-                    ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],__OSf32tou8(value));
-                }
+            for(j=0;j<group[4];tracks++,j++) {
+                track=group+*tracks;
+                f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
+                value+=bias;
+                ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],__OSf32tou8(value));
             }
             break; }
         }
