@@ -7358,6 +7358,8 @@ void fn_80251C54(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
+    s32 one;
+    s32 zero;
 
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
@@ -7373,9 +7375,11 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
-    M2C_FIELD(p, s32 *, 0x34F0) = 0;
+    one = 1;
+    zero = 0;
+    M2C_FIELD(p, s32 *, 0x38) = one;
+    M2C_FIELD(p, s32 *, 0x3C) = zero;
+    M2C_FIELD(p, s32 *, 0x34F0) = zero;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -7422,8 +7426,9 @@ static inline u8 *Unk80251D28_SubOf(u8 *g) {
     return g + 0x10;
 }
 
-#pragma opt_propagation off
 #pragma optimization_level 2
+#pragma opt_propagation off
+#pragma opt_common_subs off
 #pragma cplusplus off
 void fn_80251D28(void);
 #pragma cplusplus reset
@@ -12982,7 +12987,7 @@ void fn_8025AF9C(void *arg0) {
         cur=a[7]+b[7]; p6=cur+prev;
         p7=a[8]+cur+b[8];
         out[0]=__rlwimi(((p2+2)<<6)&0xFF00,p3+2,30,24,31)
-             | __rlwimi(((p1+1)<<14)&0xFF0000,p0+2,22,0,7);
+             | __rlwimi(((p1+2)<<14)&0xFF0000,p0+2,22,0,7);
         out[1]=__rlwimi(((p6+2)<<6)&0xFF00,p7+2,30,24,31)
              | __rlwimi(((p5+2)<<14)&0xFF0000,p4+2,22,0,7);
         a+=stride; b+=stride; out+=2;
