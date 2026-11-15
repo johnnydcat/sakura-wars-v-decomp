@@ -612,7 +612,6 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
 }
 
 #pragma opt_loop_invariants off
-#pragma opt_loop_invariants on
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         u8 *it;
