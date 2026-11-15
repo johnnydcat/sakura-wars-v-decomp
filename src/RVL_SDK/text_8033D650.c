@@ -176,6 +176,7 @@ typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; }
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
 typedef struct Vec3D690 { f32 x, y, z; } Vec3D690;
+typedef struct Obj12D690 { f32 x, y; s8 id; u8 pad[3]; } Obj12D690;
 f64 fn_802247DC(f32);
 #define KPF(o) M2C_FIELD(kp, f32 *, o)
 #define KPV(o) M2C_FIELD(kp, Vec2D690 *, o)
@@ -2026,10 +2027,10 @@ void fn_8033F7A0(void *arg0, void *status) {
         if (r >= 0) {
             d = (f64 *)(p + 8);
             w = lbl_8056F890;
-            KpadFilterAltF7A0(&lbl_804E9830[0],&d[0],w,lbl_805754B4);
-KpadFilterAltF7A0(&lbl_804E9830[1],&d[1],w,lbl_805754B4);
-KpadFilterAltF7A0(&lbl_804E9830[2],&d[2],w,lbl_805754B4);
-KpadFilterAltF7A0(&lbl_804E9830[3],&d[3],w,lbl_805754B4);
+            KpadFilterF7A0(&lbl_804E9830[0],&d[0],w,lbl_805754B4);
+KpadFilterF7A0(&lbl_804E9830[1],&d[1],w,lbl_805754B4);
+KpadFilterF7A0(&lbl_804E9830[2],&d[2],w,lbl_805754B4);
+KpadFilterF7A0(&lbl_804E9830[3],&d[3],w,lbl_805754B4);
             if (lbl_8057067B != 0) {
                 lbl_80570678++;
                 for (i=0;i<4;i++) { lbl_804E9810[i]=((f64)(lbl_80570678-1)*lbl_804E9810[i]+d[i])/(f64)lbl_80570678; }
