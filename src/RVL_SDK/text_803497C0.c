@@ -125,7 +125,9 @@ extern u32 BI2DebugFlagHolder_805706E8;
 extern u64 __OSStartTime;
 extern u8 __ArenaLo[], __ArenaHi[], _stack_addr[];
 extern char *__OSVersion;
-extern s32 __OSRebootParams[7];
+s32 __OSRebootParams[7];
+static u8 OSDriveInfo[32] __attribute__((aligned(32)));
+static u8 OSInquiryBlock[48];
 typedef struct LoggingBuffersAsync { char message[256]; char header[256]; char record[256]; } LoggingBuffersAsync;
 static inline void TerminateAsyncBuffer(char *buffer, u32 size) { buffer[size - 1] = 0; }
 extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_80570858,*lbl_80570854;
@@ -1826,7 +1828,7 @@ void OSInit(void) {
  AreWeInitialized_805706C4=1;
  __OSStartTime=__OSGetSystemTime();
  OSDisableInterrupts();
- __OSGetExecParams((s32 *)(void *)&__OSRebootParams);
+ __OSGetExecParams((s32 *)reboot);
  PPCMtmmcr0(0); PPCMtmmcr1(0); PPCMtpmc1(0); PPCMtpmc2(0); PPCMtpmc3(0); PPCMtpmc4(0);
  PPCMthid4(0x83900000); PPCDisableSpeculation(); PPCSetFpNonIEEEMode();
  BootInfo_805706F0=(void *)0x80000000;
@@ -1865,7 +1867,7 @@ void OSInit(void) {
  revision=version&0xFFFFFF;
  required.value=*(u32 *)0x80003188;
  if(ios.minor!=(required.value>>16)||(ios.minor==(required.value>>16)&&revision<required.value)) {
- OSReport(messages+0x2B0); *(u32 *)&fg=fgWord; *(u32 *)&bg=bgWord; OSFatal(bg,fg,messages+0x310); OSPanic("OS.c",0x4D4,messages+0x240); }
+ OSReport(messages+0x2B0); *(u32 *)&fg=fgWord; *(u32 *)&bg=bgWord; OSFatal(fg,bg,messages+0x310); OSPanic("OS.c",0x4D4,messages+0x240); }
  DVDInit();
  if(__OSIsGcam) *(u16 *)0x800030E6=0x9000;
  else if(!*(u16 *)0x800030E6) { DCInvalidateRange(reboot+0x20,0x20); DVDInquiryAsync(reboot+0x40,reboot+0x20,InquiryCallback); }
