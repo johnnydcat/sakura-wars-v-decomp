@@ -35,10 +35,12 @@ typedef struct { u8 pad[0x160]; InitRecord8007 s[10]; } Src8007;
 
 #pragma use_lmw_stmw on
 #pragma optimization_level 3
+#pragma scheduling off
 #pragma cplusplus off
 #pragma use_lmw_stmw on
 void fn_8007BD18(void) {
     extern const PtmfConst lbl_803C9750;
+    const PtmfConst last = lbl_803C9750;
 
     *(PtmfConst *)((u8 *)lbl_803E8840 + 0x8) = lbl_803E8840_ptmf160;
     *(PtmfConst *)((u8 *)lbl_803E8840 + 0x1C) = lbl_803E8840_ptmf16C;
@@ -50,7 +52,7 @@ void fn_8007BD18(void) {
     *(PtmfConst *)((u8 *)lbl_803E8840 + 0x94) = lbl_803E8840_ptmf1B4;
     *(PtmfConst *)((u8 *)lbl_803E8840 + 0xA8) = lbl_803E8840_ptmf1C0;
     *(PtmfConst *)((u8 *)lbl_803E8840 + 0xBC) = lbl_803E8840_ptmf1CC;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0xD0) = lbl_803C9750;
+    *(PtmfConst *)((u8 *)lbl_803E8840 + 0xD0) = last;
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
