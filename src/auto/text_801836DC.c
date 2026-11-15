@@ -10444,20 +10444,15 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 #pragma opt_propagation reset
 void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
     s32 fn_8019F284(void *, s32);
-    s32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, void *, s32, s32);
     void fn_801B3040(void *, s32, s32);
     M2C_UNK fn_8036AFF0(void *, void *, s32);
     M2C_UNK fn_8039E414(void *, void *);
     extern s32 lbl_8056FF50;
-    s32 a3 = arg3;
     f32 sp8[12];
-    void *entry;
-    void *table;
-    void *child;
-    u32 index;
     s32 id;
     s32 type;
+    void *child;
     void *temp;
 
     temp = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xF0));
@@ -10465,29 +10460,10 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         return;
     }
     id = M2C_FIELD(lbl_8056FF50, s32 *, 0x60) != 0 ? 0xD : 0xB;
-    if (M2C_FIELD(temp, void **, 0x21C) == NULL) {
-        arg1 = NULL;
-    } else {
-        index = fn_801B2D10(temp, id);
-        table = M2C_FIELD(temp, void **, 0x21C);
-        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
-            entry = NULL;
-        } else {
-            entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 0xC;
-        }
-        if (entry != NULL) {
-            if (M2C_FIELD(entry, u8 *, 9) == 0) {
-                arg1 = NULL;
-            } else {
-                arg1 = M2C_FIELD(entry, void **, 4);
-            }
-        } else {
-            arg1 = NULL;
-        }
-    }
+    arg1 = (Arg80198684) fn_80198684_GetParam(temp, id);
     child = M2C_FIELD(temp, void **, 0x1A8);
     if (child != NULL) {
-        fn_8036AFF0(child, sp8, a3);
+        fn_8036AFF0(child, sp8, arg3);
         fn_8039E414(sp8, sp8);
         fn_8039E2A8((s32) sp8, (s32) sp8, arg2);
     } else {
@@ -10498,15 +10474,16 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    arg1 = fn_801B3700(temp, arg1, -1, 0);
+    arg1 = fn_801B3700(temp, (void *) arg1, -1, 0);
     if (arg1 != NULL) {
-        fn_801B3040(arg1, M2C_FIELD(temp, s32 *, 0x90), a3);
+        fn_801B3040((void *) arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
         fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
-        M2C_FIELD(arg1, u32 *, 0xE8) |= 3;
+        M2C_FIELD((void *) arg1, u32 *, 0xE8) |= 3;
     }
 }
 #pragma opt_propagation reset
 
+#pragma opt_lifetimes reset
 void fn_80198838(s32 arg0) {
     M2C_UNK fn_800F252C(s32);
     fn_800F252C(arg0 - 0x34);
@@ -32518,11 +32495,12 @@ extern "C" void fn_801C548C(Arg801C548C arg0) {
   s32 fn_80377264(void *,void *);
   struct Actor {void *p;} actorRef;
   struct Count { s32 *p; } count; s32 *countPtr;
+  struct Self { void *p; } selfRef;
   void **out;
-  u32 n,i; void *self;
+  u32 n,i;
   void *other;
   void *mgr;
-  self=(void *)arg0; mgr=lbl_8056FFBC;
+  selfRef.p=(void *)arg0; mgr=lbl_8056FFBC;
   actorRef=*(struct Actor *)((u8 *)mgr+0x68);
   if(actorRef.p && M2C_FIELD(actorRef.p,s32 *,0x3B4)==1) {
   s32 enabled=0;
@@ -32539,11 +32517,11 @@ extern "C" void fn_801C548C(Arg801C548C arg0) {
   if(other && other!=actorRef.p && PairCheck548C(actorRef.p,other) && M2C_FIELD(actorRef.p,u32 *,0x454)==M2C_FIELD(other,u32 *,0x454)) {
   if(Actor_IsZero(actorRef.p)) {
   fn_801C8D28(other);
-  if(!fn_803767F0((u8 *)M2C_FIELD(self,void **,0x48)+0x2F24,(u8 *)other+0x278)) continue;
+  if(!fn_803767F0((u8 *)M2C_FIELD(selfRef.p,void **,0x48)+0x2F24,(u8 *)other+0x278)) continue;
   goto add;
   } else {
   fn_801C8D28(other);
-  if(fn_80377264((u8 *)M2C_FIELD(self,void **,0x48)+0x2F64,(u8 *)other+0x278)) goto add;
+  if(fn_80377264((u8 *)M2C_FIELD(selfRef.p,void **,0x48)+0x2F64,(u8 *)other+0x278)) goto add;
   }
   continue;
   add:
