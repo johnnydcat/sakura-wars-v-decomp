@@ -611,6 +611,7 @@ config.libs = [
             Object(NonMatching, "CRI/text_802379C8.c", extra_cflags=cflags_align4),
             Object(NonMatching, "CRI/text_8023CD28.c", extra_cflags=cflags_cri_nosdata),
             Object(NonMatching, "CRI/text_8023D288.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "CRI/text_80249CF4.c", extra_cflags=cflags_cri_nosdata),
             Object(NonMatching, "CRI/text_8024B788.c", extra_cflags=cflags_align4),
             Object(NonMatching, "CRI/text_8025DC58.c", extra_cflags=cflags_align4),
             Object(NonMatching, "CRI/text_8026E0E8.c", extra_cflags=cflags_align4),

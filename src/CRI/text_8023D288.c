@@ -1,4 +1,4 @@
-/* Functions from 0x8023D288 to 0x8024B788, a part of text_80232500.c cut where an original source file begins (its data is first in its sections). */
+/* Functions from 0x8023D288 to 0x80249CF4, a part of text_8023D288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
 
@@ -23,13 +23,13 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
+extern u32 s_savedInfo[9];;
+extern u8 s_saved28[8];;
+extern u8 s_saved30[0x40];;
+extern s32 s_saved70[1];;
+extern s32 s_saved74;;
+extern s32 s_saved78;;
+extern s32 s_saved7C;;
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
@@ -156,11 +156,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
-static u8 table802580C8E[0x28];
+extern u8 lbl_80471E28[0x28];;
+extern u8 table802580C8B[0x50];;
+extern u8 table802580C8C[0x28];;
+extern u8 table802580C8D[0x28];;
+extern u8 table802580C8E[0x28];;
 #pragma pop
 
 
@@ -1314,7 +1314,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
   } SavedState;
-  SavedState lbl_80489F58;
+  extern SavedState lbl_80489F58;;
 
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -11124,32 +11124,7 @@ void fn_80249CF4(void);
 #pragma cplusplus off
 void fn_80249CF4(void);
 #pragma cplusplus reset
-void fn_80249CF4(void) {
-    extern f32 lbl_8046C500[];
-    extern f32 lbl_8046C900[];
-    extern f32 lbl_8046CD00[];
-    extern f32 lbl_8046D100[];
-    extern f32 lbl_8046D500[];
-    f32 *a;
-    s32 i;
-    struct { f32 value; } y;
-    f32 v;
-
-    a = lbl_8046C500;
-    for (i = 0; i < 0x100; i++) {
-        v = 1.164383f * (f32)(i - 0x10);
-        y.value = 0.5f + v;
-        v = -0.391762f * (f32)(i - 0x80);
-        lbl_8046C900[i] = v;
-        v = 2.017232f * (f32)(i - 0x80);
-        lbl_8046CD00[i] = v;
-        v = 1.596027f * (f32)(i - 0x80);
-        lbl_8046D100[i] = v;
-        v = -0.812968f * (f32)(i - 0x80);
-        lbl_8046D500[i] = v;
-        a[i] = y.value;
-    }
-}
+void fn_80249CF4(void);
 #pragma pop
 #pragma cplusplus off
 void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2);
@@ -11157,16 +11132,7 @@ void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2);
 #pragma cplusplus off
 void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2);
 #pragma cplusplus reset
-void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2) {
-    void fn_80249E70(s32, s32, s32 *);
-    void fn_8024A2D8(s32, s32, s32 *);
-
-    if (*arg2 == 0) {
-        fn_80249E70(arg0, arg1, arg2);
-        return;
-    }
-    fn_8024A2D8(arg0, arg1, arg2);
-}
+void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2);
 
 #pragma push
 #pragma global_optimizer on
@@ -11180,295 +11146,7 @@ void fn_80249E70(s32 arg0, s32 arg1, s32* arg2);
 #pragma cplusplus off
 void fn_80249E70(s32 arg0, s32 arg1, s32* arg2);
 #pragma cplusplus reset
-asm void fn_80249E70(s32 arg0, s32 arg1, s32* arg2) {
-    nofralloc
-    stwu r1, -0x70(r1)
-    mflr r0
-    stw r0, 0x74(r1)
-    addi r11, r1, 0x70
-    bl _savegpr_14
-    lis r5, lbl_8046C500@ha
-    lis r6, lbl_803CE960@ha
-    addi r5, r5, lbl_8046C500@l
-    stw r5, 0x10(r1)
-    lfs f12, lbl_803CE960@l(r6)
-    mfspr r0, 916
-    li r6, 0x4
-    stw r0, 0x1400(r5)
-    oris r6, r6, 0x4
-    mtspr 916, r6
-    lwz r7, 0x10(r3)
-    lwz r10, 0x8(r3)
-    li r0, 0x10
-    lwz r8, 0x8(r4)
-    addi r18, r5, 0x0
-    lwz r6, 0x10(r4)
-    srawi r12, r10, 2
-    lwz r11, 0xc(r4)
-    clrrwi r30, r7, 2
-    subf r5, r8, r6
-    slwi r8, r7, 2
-    mullw r0, r5, r0
-    lwz r5, 0x4(r4)
-    addze r4, r12
-    lwz r6, 0x20(r3)
-    subf r9, r7, r8
-    stw r4, 0xc(r1)
-    subf r8, r10, r7
-    clrrwi r0, r0, 2
-    add r10, r9, r8
-    extlwi r31, r7, 29, 1
-    srawi r11, r11, 2
-    lwz r4, 0x4(r3)
-    lwz r8, 0x14(r3)
-    addi r16, r5, 0x20
-    lwz r9, 0x24(r3)
-    addze r3, r11
-    stw r3, 0x8(r1)
-    clrrwi r12, r6, 1
-    lwz r3, 0x10(r1)
-    extlwi r14, r6, 30, 1
-    stw r0, 0x18(r1)
-    li r15, 0x0
-    addi r20, r3, 0xc00
-    addi r22, r3, 0x800
-    addi r23, r3, 0x1000
-    addi r24, r3, 0x400
-    clrrwi r3, r10, 2
-    stw r3, 0x14(r1)
-    li r7, 0x0
-    b L_8024A2A8
-L_80249F50:
-    lwz r0, 0xc(r1)
-    mr r3, r8
-    mr r6, r9
-    add r11, r12, r9
-    add r10, r12, r8
-    mtctr r0
-    cmpwi r0, 0x0
-    ble L_8024A288
-L_80249F70:
-    lwz r29, 0x0(r4)
-    lhz r25, 0x0(r6)
-    lhz r0, 0x0(r3)
-    dcbz r5, r15
-    dcbz r16, r15
-    rlwinm r19, r25, 26, 22, 29
-    rlwinm r21, r0, 26, 22, 29
-    clrlslwi r27, r25, 24, 2
-    rlwinm r17, r29, 10, 22, 29
-    rlwinm r25, r29, 18, 22, 29
-    rlwinm r26, r29, 26, 22, 29
-    lfsx f0, r18, r17
-    lfsx f3, r18, r25
-    clrlslwi r28, r0, 24, 2
-    lfsx f6, r23, r19
-    clrlslwi r29, r29, 24, 2
-    ps_merge11 f1, f0, f3
-    lfsx f7, r24, r21
-    lfsx f5, r20, r19
-    ps_add f6, f6, f7
-    lfsx f4, r22, r21
-    ps_add f8, f1, f5
-    lfsx f0, r18, r26
-    ps_add f9, f1, f4
-    lfsx f3, r18, r29
-    lfsx f5, r23, r27
-    ps_add f6, f1, f6
-    ps_merge11 f2, f0, f3
-    lfsx f7, r24, r28
-    lfsx f3, r20, r27
-    ps_merge10 f10, f12, f8
-    ps_add f5, f5, f7
-    lfsx f0, r22, r28
-    ps_add f3, f2, f3
-    ps_add f4, f2, f5
-    ps_merge00 f5, f6, f9
-    ps_merge10 f11, f12, f3
-    ps_add f0, f2, f0
-    ps_merge11 f7, f12, f8
-    ps_merge11 f3, f12, f3
-    ps_merge00 f8, f4, f0
-    ps_merge11 f6, f6, f9
-    ps_merge11 f0, f4, f0
-    psq_st f10, 0x0(r5), 0, 4
-    psq_st f7, 0x2(r5), 0, 4
-    psq_st f11, 0x4(r5), 0, 4
-    psq_st f3, 0x6(r5), 0, 4
-    psq_st f5, 0x0(r16), 0, 4
-    psq_st f6, 0x2(r16), 0, 4
-    psq_st f8, 0x4(r16), 0, 4
-    psq_st f0, 0x6(r16), 0, 4
-    clrlwi r26, r0, 24
-    lwzx r29, r4, r30
-    lfsx f5, r20, r19
-    rlwinm r17, r29, 10, 22, 29
-    rlwinm r0, r29, 18, 22, 29
-    lfsx f0, r18, r17
-    extrwi r25, r29, 8, 16
-    lfsx f4, r22, r21
-    lfsx f6, r23, r19
-    lfsx f7, r24, r21
-    lfsx f3, r18, r0
-    ps_merge11 f1, f0, f3
-    slwi r19, r25, 2
-    clrlslwi r0, r29, 24, 2
-    ps_add f6, f6, f7
-    slwi r17, r26, 2
-    lfsx f0, r18, r19
-    ps_add f8, f1, f5
-    lfsx f3, r18, r0
-    lfsx f5, r23, r27
-    ps_add f6, f1, f6
-    ps_merge11 f2, f0, f3
-    lfsx f7, r24, r17
-    ps_add f5, f5, f7
-    lfsx f3, r20, r27
-    lfsx f0, r22, r17
-    ps_add f9, f1, f4
-    ps_add f3, f2, f3
-    ps_add f4, f2, f5
-    ps_merge00 f5, f6, f9
-    ps_merge10 f11, f12, f3
-    ps_add f0, f2, f0
-    ps_merge10 f10, f12, f8
-    ps_merge11 f7, f12, f8
-    ps_merge00 f8, f4, f0
-    ps_merge11 f3, f12, f3
-    ps_merge11 f6, f6, f9
-    ps_merge11 f0, f4, f0
-    psq_st f10, 0x8(r5), 0, 4
-    psq_st f7, 0xa(r5), 0, 4
-    psq_st f11, 0xc(r5), 0, 4
-    psq_st f3, 0xe(r5), 0, 4
-    psq_st f5, 0x8(r16), 0, 4
-    psq_st f6, 0xa(r16), 0, 4
-    psq_st f8, 0xc(r16), 0, 4
-    psq_st f0, 0xe(r16), 0, 4
-    lwzux r29, r4, r31
-    lhz r0, 0x0(r10)
-    rlwinm r19, r29, 10, 22, 29
-    rlwinm r27, r29, 18, 22, 29
-    rlwinm r17, r0, 26, 22, 29
-    lhz r25, 0x0(r11)
-    clrlslwi r21, r0, 24, 2
-    lfsx f0, r18, r19
-    rlwinm r0, r25, 26, 22, 29
-    lfsx f3, r18, r27
-    lfsx f6, r23, r0
-    clrlslwi r25, r25, 24, 2
-    lfsx f7, r24, r17
-    ps_merge11 f1, f0, f3
-    lfsx f5, r20, r0
-    rlwinm r26, r29, 26, 22, 29
-    ps_add f6, f6, f7
-    clrlslwi r28, r29, 24, 2
-    ps_add f8, f1, f5
-    lfsx f4, r22, r17
-    lfsx f0, r18, r26
-    ps_add f6, f1, f6
-    lfsx f3, r18, r28
-    ps_add f9, f1, f4
-    lfsx f5, r23, r25
-    ps_merge10 f10, f12, f8
-    ps_merge11 f2, f0, f3
-    lfsx f7, r24, r21
-    lfsx f3, r20, r25
-    ps_add f5, f5, f7
-    lfsx f0, r22, r21
-    ps_add f3, f2, f3
-    ps_add f0, f2, f0
-    ps_add f4, f2, f5
-    ps_merge10 f11, f12, f3
-    ps_merge11 f7, f12, f8
-    ps_merge00 f5, f6, f9
-    ps_merge00 f8, f4, f0
-    ps_merge11 f3, f12, f3
-    ps_merge11 f6, f6, f9
-    ps_merge11 f0, f4, f0
-    psq_st f10, 0x10(r5), 0, 4
-    psq_st f7, 0x12(r5), 0, 4
-    psq_st f11, 0x14(r5), 0, 4
-    psq_st f3, 0x16(r5), 0, 4
-    psq_st f5, 0x10(r16), 0, 4
-    psq_st f6, 0x12(r16), 0, 4
-    psq_st f8, 0x14(r16), 0, 4
-    psq_st f0, 0x16(r16), 0, 4
-    lwzx r29, r4, r30
-    lfsx f6, r23, r0
-    rlwinm r26, r29, 10, 22, 29
-    rlwinm r19, r29, 18, 22, 29
-    lfsx f0, r18, r26
-    rlwinm r26, r29, 26, 22, 29
-    lfsx f3, r18, r19
-    clrlslwi r19, r29, 24, 2
-    lfsx f7, r24, r17
-    ps_merge11 f1, f0, f3
-    lfsx f5, r20, r0
-    ps_add f6, f6, f7
-    lfsx f4, r22, r17
-    lfsx f0, r18, r26
-    ps_add f8, f1, f5
-    lfsx f3, r18, r19
-    ps_add f6, f1, f6
-    lfsx f5, r23, r25
-    ps_add f9, f1, f4
-    ps_merge11 f2, f0, f3
-    lfsx f7, r24, r21
-    ps_merge10 f10, f12, f8
-    lfsx f3, r20, r25
-    ps_add f5, f5, f7
-    lfsx f0, r22, r21
-    ps_add f3, f2, f3
-    ps_add f0, f2, f0
-    ps_add f4, f2, f5
-    ps_merge10 f11, f12, f3
-    ps_merge11 f7, f12, f8
-    ps_merge00 f5, f6, f9
-    ps_merge00 f8, f4, f0
-    ps_merge11 f3, f12, f3
-    ps_merge11 f6, f6, f9
-    ps_merge11 f0, f4, f0
-    psq_st f10, 0x18(r5), 0, 4
-    psq_st f7, 0x1a(r5), 0, 4
-    psq_st f11, 0x1c(r5), 0, 4
-    psq_st f3, 0x1e(r5), 0, 4
-    psq_st f5, 0x18(r16), 0, 4
-    psq_st f6, 0x1a(r16), 0, 4
-    psq_st f8, 0x1c(r16), 0, 4
-    psq_st f0, 0x1e(r16), 0, 4
-    addi r4, r4, 0x4
-    subf r4, r31, r4
-    addi r5, r5, 0x40
-    addi r16, r16, 0x40
-    addi r3, r3, 0x2
-    addi r10, r10, 0x2
-    addi r6, r6, 0x2
-    addi r11, r11, 0x2
-    bdnz L_80249F70
-L_8024A288:
-    lwz r0, 0x14(r1)
-    add r8, r8, r14
-    add r9, r9, r14
-    addi r7, r7, 0x1
-    add r4, r4, r0
-    lwz r0, 0x18(r1)
-    add r5, r5, r0
-    add r16, r16, r0
-L_8024A2A8:
-    lwz r0, 0x8(r1)
-    cmpw r7, r0
-    blt L_80249F50
-    lwz r3, 0x10(r1)
-    lwz r0, 0x1400(r3)
-    mtspr 916, r0
-    addi r11, r1, 0x70
-    bl _restgpr_14
-    lwz r0, 0x74(r1)
-    mtlr r0
-    addi r1, r1, 0x70
-    blr
-}
+void fn_80249E70(s32 arg0, s32 arg1, s32* arg2);
 
 extern f32 lbl_8046D900[];
 void _savegpr_14(void);
@@ -11479,343 +11157,7 @@ void fn_8024A2D8(s32 arg0, s32 arg1, s32* arg2);
 #pragma cplusplus off
 void fn_8024A2D8(s32 arg0, s32 arg1, s32* arg2);
 #pragma cplusplus reset
-asm void fn_8024A2D8(s32 arg0, s32 arg1, s32* arg2) {
-    nofralloc
-    stwu r1, -0x80(r1)
-    mflr r0
-    stw r0, 0x84(r1)
-    addi r11, r1, 0x70
-    stfd f31, 0x70(r1)
-    psq_st f31, 0x78(r1), 0, 0
-    bl _savegpr_14
-    lwz r5, 0x0(r5)
-    addi r0, r5, 0x1000
-    addi r6, r5, 0x2000
-    mfspr r8, 916
-    li r9, 0x4
-    lis r7, lbl_8046D900@ha
-    oris r9, r9, 0x4
-    stw r8, lbl_8046D900@l(r7)
-    mtspr 916, r9
-    lwz r12, 0x8(r4)
-    lwz r11, 0x10(r4)
-    li r10, 0x10
-    lwz r7, 0x10(r3)
-    li r21, 0x0
-    subf r11, r12, r11
-    lwz r15, 0x8(r3)
-    mullw r10, r11, r10
-    slwi r8, r7, 2
-    lwz r23, 0x4(r4)
-    srawi r14, r15, 2
-    lwz r11, 0xc(r4)
-    subf r8, r7, r8
-    addze r4, r14
-    stw r4, 0xc(r1)
-    subf r4, r15, r7
-    lwz r9, 0x20(r3)
-    add r4, r8, r4
-    clrrwi r8, r7, 2
-    srawi r11, r11, 2
-    lwz r20, 0x4(r3)
-    lwz r16, 0x14(r3)
-    addi r22, r23, 0x20
-    lwz r15, 0x24(r3)
-    addze r3, r11
-    stw r3, 0x8(r1)
-    clrrwi r3, r9, 1
-    extlwi r7, r7, 29, 1
-    li r14, 0x0
-    stw r3, 0x10(r1)
-    clrrwi r3, r4, 2
-    stw r3, 0x14(r1)
-    extlwi r3, r9, 30, 1
-    stw r3, 0x18(r1)
-    clrrwi r3, r10, 2
-    stw r3, 0x1c(r1)
-    b L_8024A7C8
-L_8024A3AC:
-    lwz r3, 0x10(r1)
-    mr r19, r16
-    lwz r9, 0xc(r1)
-    mr r18, r15
-    add r4, r3, r15
-    add r3, r3, r16
-    mtctr r9
-    cmpwi r9, 0x0
-    ble L_8024A7A4
-L_8024A3D0:
-    lwz r25, 0x0(r20)
-    lhz r9, 0x0(r18)
-    lhz r17, 0x0(r19)
-    dcbz r23, r21
-    dcbz r22, r21
-    rlwinm r28, r25, 20, 20, 27
-    rlwinm r30, r25, 28, 20, 27
-    rlwinm r11, r9, 28, 20, 27
-    add r26, r6, r11
-    rlwinm r24, r25, 12, 20, 27
-    clrlslwi r10, r25, 24, 4
-    add r25, r5, r24
-    add r29, r5, r28
-    clrlslwi r9, r9, 24, 4
-    add r12, r6, r9
-    rlwinm r11, r17, 28, 20, 27
-    add r27, r0, r11
-    clrlslwi r9, r17, 24, 4
-    add r11, r0, r9
-    add r31, r5, r30
-    lfs f0, 0x4(r25)
-    add r9, r5, r10
-    lfs f3, 0x4(r29)
-    lfs f7, 0x8(r26)
-    ps_merge11 f1, f0, f3
-    lfs f8, 0x8(r27)
-    lfs f6, 0x4(r26)
-    ps_add f7, f7, f8
-    lfs f5, 0xc(r27)
-    lfs f4, 0x4(r31)
-    lfs f0, 0x4(r9)
-    ps_add f6, f1, f6
-    lfsx f11, r5, r24
-    ps_merge11 f2, f4, f0
-    lfs f3, 0x4(r12)
-    lfs f0, 0xc(r11)
-    ps_add f5, f1, f5
-    lfs f9, 0x8(r12)
-    ps_add f7, f1, f7
-    lfs f10, 0x8(r11)
-    ps_add f3, f2, f3
-    ps_add f0, f2, f0
-    lfsx f12, r5, r28
-    ps_add f9, f9, f10
-    lfsx f13, r5, r30
-    ps_merge10 f8, f11, f6
-    ps_merge00 f10, f7, f5
-    ps_add f4, f2, f9
-    lfsx f31, r5, r10
-    ps_merge10 f11, f13, f3
-    ps_merge11 f6, f12, f6
-    ps_merge00 f9, f4, f0
-    ps_merge11 f3, f31, f3
-    ps_merge11 f5, f7, f5
-    ps_merge11 f0, f4, f0
-    psq_st f8, 0x0(r23), 0, 4
-    psq_st f6, 0x2(r23), 0, 4
-    psq_st f11, 0x4(r23), 0, 4
-    psq_st f3, 0x6(r23), 0, 4
-    psq_st f10, 0x0(r22), 0, 4
-    psq_st f5, 0x2(r22), 0, 4
-    psq_st f9, 0x4(r22), 0, 4
-    psq_st f0, 0x6(r22), 0, 4
-    extrwi r24, r17, 8, 16
-    lwzx r25, r20, r8
-    lfs f6, 0x4(r26)
-    rlwinm r10, r25, 12, 20, 27
-    lfs f5, 0xc(r27)
-    add r9, r5, r10
-    lfsx f11, r5, r10
-    lfs f0, 0x4(r9)
-    extrwi r9, r25, 8, 8
-    lfs f7, 0x8(r26)
-    slwi r27, r9, 4
-    rlwinm r26, r25, 28, 20, 27
-    add r9, r5, r27
-    clrlslwi r10, r25, 24, 4
-    lfs f3, 0x4(r9)
-    slwi r17, r24, 4
-    add r24, r0, r17
-    add r9, r5, r10
-    ps_merge11 f1, f0, f3
-    add r17, r5, r26
-    lfs f8, 0x8(r24)
-    lfs f4, 0x4(r17)
-    lfs f0, 0x4(r9)
-    ps_add f7, f7, f8
-    ps_add f6, f1, f6
-    lfs f9, 0x8(r12)
-    lfs f10, 0x8(r11)
-    ps_merge11 f2, f4, f0
-    lfs f3, 0x4(r12)
-    ps_add f9, f9, f10
-    lfs f0, 0xc(r11)
-    ps_add f3, f2, f3
-    ps_add f7, f1, f7
-    lfsx f12, r5, r27
-    ps_add f5, f1, f5
-    ps_merge10 f8, f11, f6
-    lfsx f13, r5, r26
-    ps_add f4, f2, f9
-    ps_add f0, f2, f0
-    lfsx f31, r5, r10
-    ps_merge10 f11, f13, f3
-    ps_merge00 f10, f7, f5
-    ps_merge00 f9, f4, f0
-    ps_merge11 f6, f12, f6
-    ps_merge11 f3, f31, f3
-    ps_merge11 f5, f7, f5
-    ps_merge11 f0, f4, f0
-    psq_st f8, 0x8(r23), 0, 4
-    psq_st f6, 0xa(r23), 0, 4
-    psq_st f11, 0xc(r23), 0, 4
-    psq_st f3, 0xe(r23), 0, 4
-    psq_st f10, 0x8(r22), 0, 4
-    psq_st f5, 0xa(r22), 0, 4
-    psq_st f9, 0xc(r22), 0, 4
-    psq_st f0, 0xe(r22), 0, 4
-    lwzux r25, r20, r7
-    lhz r17, 0x0(r3)
-    rlwinm r24, r25, 12, 20, 27
-    rlwinm r29, r25, 20, 20, 27
-    rlwinm r27, r25, 28, 20, 27
-    lhz r9, 0x0(r4)
-    rlwinm r10, r17, 28, 20, 27
-    add r12, r5, r24
-    add r10, r0, r10
-    rlwinm r11, r9, 28, 20, 27
-    add r11, r6, r11
-    add r28, r5, r29
-    add r26, r5, r27
-    lfs f0, 0x4(r12)
-    lfsx f11, r5, r24
-    clrlwi r24, r17, 24
-    lfs f6, 0x4(r11)
-    clrlwi r12, r9, 24
-    lfs f5, 0xc(r10)
-    lfs f7, 0x8(r11)
-    lfs f8, 0x8(r10)
-    lfs f3, 0x4(r28)
-    lfsx f12, r5, r29
-    lfs f4, 0x4(r26)
-    lfsx f13, r5, r27
-    slwi r12, r12, 4
-    ps_merge11 f1, f0, f3
-    add r26, r6, r12
-    clrlslwi r25, r25, 24, 4
-    slwi r12, r24, 4
-    ps_add f7, f7, f8
-    add r24, r0, r12
-    add r12, r5, r25
-    lfs f9, 0x8(r26)
-    lfs f10, 0x8(r24)
-    ps_add f6, f1, f6
-    lfs f0, 0x4(r12)
-    ps_add f7, f1, f7
-    ps_add f9, f9, f10
-    lfs f3, 0x4(r26)
-    ps_merge11 f2, f4, f0
-    lfs f0, 0xc(r24)
-    ps_add f5, f1, f5
-    ps_merge10 f8, f11, f6
-    ps_add f3, f2, f3
-    lfsx f31, r5, r25
-    ps_merge00 f10, f7, f5
-    ps_add f4, f2, f9
-    ps_add f0, f2, f0
-    ps_merge10 f11, f13, f3
-    ps_merge11 f6, f12, f6
-    ps_merge00 f9, f4, f0
-    ps_merge11 f3, f31, f3
-    ps_merge11 f5, f7, f5
-    ps_merge11 f0, f4, f0
-    psq_st f8, 0x10(r23), 0, 4
-    psq_st f6, 0x12(r23), 0, 4
-    psq_st f11, 0x14(r23), 0, 4
-    psq_st f3, 0x16(r23), 0, 4
-    psq_st f10, 0x10(r22), 0, 4
-    psq_st f5, 0x12(r22), 0, 4
-    psq_st f9, 0x14(r22), 0, 4
-    psq_st f0, 0x16(r22), 0, 4
-    clrlslwi r9, r9, 24, 4
-    add r12, r6, r9
-    lwzx r25, r20, r8
-    clrlslwi r9, r17, 24, 4
-    add r9, r0, r9
-    lfs f7, 0x8(r11)
-    rlwinm r28, r25, 12, 20, 27
-    rlwinm r24, r25, 28, 20, 27
-    clrlslwi r30, r25, 24, 4
-    rlwinm r26, r25, 20, 20, 27
-    add r27, r5, r28
-    add r17, r5, r24
-    add r25, r5, r26
-    lfs f8, 0x8(r10)
-    lfs f0, 0x4(r27)
-    add r29, r5, r30
-    lfs f3, 0x4(r25)
-    ps_add f7, f7, f8
-    lfs f4, 0x4(r17)
-    ps_merge11 f1, f0, f3
-    lfs f0, 0x4(r29)
-    lfs f6, 0x4(r11)
-    ps_merge11 f2, f4, f0
-    lfs f5, 0xc(r10)
-    lfs f3, 0x4(r12)
-    lfs f0, 0xc(r9)
-    ps_add f6, f1, f6
-    lfsx f11, r5, r28
-    lfs f9, 0x8(r12)
-    ps_add f3, f2, f3
-    lfs f10, 0x8(r9)
-    ps_add f7, f1, f7
-    ps_add f5, f1, f5
-    lfsx f12, r5, r26
-    ps_add f9, f9, f10
-    ps_merge10 f8, f11, f6
-    lfsx f13, r5, r24
-    ps_merge00 f10, f7, f5
-    ps_add f0, f2, f0
-    lfsx f31, r5, r30
-    ps_add f4, f2, f9
-    ps_merge10 f11, f13, f3
-    ps_merge11 f6, f12, f6
-    ps_merge00 f9, f4, f0
-    ps_merge11 f3, f31, f3
-    ps_merge11 f5, f7, f5
-    ps_merge11 f0, f4, f0
-    psq_st f8, 0x18(r23), 0, 4
-    psq_st f6, 0x1a(r23), 0, 4
-    psq_st f11, 0x1c(r23), 0, 4
-    psq_st f3, 0x1e(r23), 0, 4
-    psq_st f10, 0x18(r22), 0, 4
-    psq_st f5, 0x1a(r22), 0, 4
-    psq_st f9, 0x1c(r22), 0, 4
-    psq_st f0, 0x1e(r22), 0, 4
-    addi r20, r20, 0x4
-    addi r22, r22, 0x40
-    subf r20, r7, r20
-    addi r19, r19, 0x2
-    addi r3, r3, 0x2
-    addi r18, r18, 0x2
-    addi r4, r4, 0x2
-    addi r23, r23, 0x40
-    bdnz L_8024A3D0
-L_8024A7A4:
-    lwz r3, 0x14(r1)
-    addi r14, r14, 0x1
-    add r20, r20, r3
-    lwz r3, 0x18(r1)
-    add r16, r16, r3
-    add r15, r15, r3
-    lwz r3, 0x1c(r1)
-    add r23, r23, r3
-    add r22, r22, r3
-L_8024A7C8:
-    lwz r3, 0x8(r1)
-    cmpw r14, r3
-    blt L_8024A3AC
-    lis r3, lbl_8046D900@ha
-    lwz r0, lbl_8046D900@l(r3)
-    mtspr 916, r0
-    addi r11, r1, 0x70
-    psq_l f31, 0x78(r1), 0, 0
-    lfd f31, 0x70(r1)
-    bl _restgpr_14
-    lwz r0, 0x84(r1)
-    mtlr r0
-    addi r1, r1, 0x80
-    blr
-}
+void fn_8024A2D8(s32 arg0, s32 arg1, s32* arg2);
 
 #pragma cplusplus off
 void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3);
@@ -11823,62 +11165,7 @@ void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #pragma cplusplus off
 void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #pragma cplusplus reset
-void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    u8 *r9;
-    u8 *r10;
-    u8 *r11;
-    u8 *p;
-    s32 i;
-    s32 diff;
-    f32 v = 255.0f;
-
-    r9 = (u8 *)arg3;
-    r10 = (u8 *)arg3 + 0x1000;
-    r11 = (u8 *)arg3 + 0x2000;
-    for (i = 0; i < 0x100; i++) {
-        v = 1.164f * (f32)(i - 0x10) + 0.5f;
-        M2C_FIELD(r9, f32 *, 0xC) = v;
-        M2C_FIELD(r9, f32 *, 0x8) = v;
-        M2C_FIELD(r9, f32 *, 0x4) = v;
-        r9 += 0x10;
-        M2C_FIELD(r10, f32 *, 0xC) = 2.017f * (f32)(i - 0x80) + 0.5f;
-        M2C_FIELD(r10, f32 *, 0x8) = -0.392f * (f32)(i - 0x80) + 0.5f;
-        M2C_FIELD(r10, f32 *, 0x4) = 0.0f;
-        M2C_FIELD(r10, f32 *, 0x0) = 0.0f;
-        r10 += 0x10;
-        M2C_FIELD(r11, f32 *, 0xC) = 0.0f;
-        M2C_FIELD(r11, f32 *, 0x8) = -0.813f * (f32)(i - 0x80) + 0.5f;
-        M2C_FIELD(r11, f32 *, 0x4) = 1.596f * (f32)(i - 0x80) + 0.5f;
-        M2C_FIELD(r11, f32 *, 0x0) = 0.0f;
-        r11 += 0x10;
-    }
-    diff = arg2 - arg1;
-    v = 255.0f / (f32)diff;
-    p = (u8 *)arg3;
-    if (arg0 == 1) {
-        for (i = 0; i < 0x100; i++) {
-            if (i < arg1) {
-                M2C_FIELD(p, f32 *, 0x0) = 255.0f;
-            } else if (i > arg2) {
-                M2C_FIELD(p, f32 *, 0x0) = 0.0f;
-            } else {
-                M2C_FIELD(p, f32 *, 0x0) = v * (f32)(diff - (i - arg1));
-            }
-            p += 0x10;
-        }
-    } else {
-        for (i = 0; i < 0x100; i++) {
-            if (i < arg1) {
-                M2C_FIELD(p, f32 *, 0x0) = 0.0f;
-            } else if (i > arg2) {
-                M2C_FIELD(p, f32 *, 0x0) = 255.0f;
-            } else {
-                M2C_FIELD(p, f32 *, 0x0) = v * (f32)(i - arg1);
-            }
-            p += 0x10;
-        }
-    }
-}
+void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #pragma pop
 
 #pragma cplusplus off
@@ -11887,36 +11174,7 @@ void fn_8024AADC(void *arg0,u32 arg1,u32 arg2,u32 arg3);
 #pragma cplusplus off
 void fn_8024AADC(void *arg0,u32 arg1,u32 arg2,u32 arg3);
 #pragma cplusplus reset
-void fn_8024AADC(void *arg0,u32 arg1,u32 arg2,u32 arg3) {
-u8 *u=(u8*)arg0+0x1000;
-u8 *v=(u8*)arg0+0x2000;
-s32 i,j,k;
-u8 *p;
-f32 x;
-for(i=0;i<256;i++){
-M2C_FIELD(u,f32*,12)=2.017f*(f32)(i-128)+0.5f;
-M2C_FIELD(u,f32*,8)=-0.392f*(f32)(i-128)+0.5f;
-M2C_FIELD(u,f32*,4)=0.0f;M2C_FIELD(u,f32*,0)=0.0f;
-M2C_FIELD(v,f32*,12)=0.0f;
-M2C_FIELD(v,f32*,8)=-0.813f*(f32)(i-128)+0.5f;
-M2C_FIELD(v,f32*,4)=1.596f*(f32)(i-128)+0.5f;
-M2C_FIELD(v,f32*,0)=0.0f;
-u+=16;v+=16;
-}
-p=arg0;
-for(i=0;i<9;i++){
-M2C_FIELD(p,f32*,12)=0.0f;M2C_FIELD(p,f32*,8)=0.0f;M2C_FIELD(p,f32*,4)=0.0f;M2C_FIELD(p,f32*,0)=(f32)arg1;p+=16;
-}
-for(j=9;j<134;j++){
-x=2.3181818f*((f32)j-16.0f<0.0f?0.0f:((f32)j-16.0f>255.0f?255.0f:(f32)j-16.0f))+0.5f;
-M2C_FIELD((u8*)arg0+j*16,f32*,12)=x;M2C_FIELD((u8*)arg0+j*16,f32*,8)=x;M2C_FIELD((u8*)arg0+j*16,f32*,4)=x;M2C_FIELD((u8*)arg0+j*16,f32*,0)=(f32)arg2;
-}
-p=(u8*)arg0+0x860;
-for(k=134;k<256;k++){
-x=2.3181818f*(251.0f-(f32)k<0.0f?0.0f:(251.0f-(f32)k>255.0f?255.0f:251.0f-(f32)k))+0.5f;
-M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f32*,0)=(f32)arg3;p+=16;
-}
-}
+void fn_8024AADC(void *arg0,u32 arg1,u32 arg2,u32 arg3);
 
 #pragma cplusplus off
 void fn_8024AED8(void *arg0,u32 arg1,u32 arg2,u32 arg3);
@@ -11924,36 +11182,7 @@ void fn_8024AED8(void *arg0,u32 arg1,u32 arg2,u32 arg3);
 #pragma cplusplus off
 void fn_8024AED8(void *arg0,u32 arg1,u32 arg2,u32 arg3);
 #pragma cplusplus reset
-void fn_8024AED8(void *arg0,u32 arg1,u32 arg2,u32 arg3) {
-u8 *u=(u8*)arg0+0x1000;
-u8 *v=(u8*)arg0+0x2000;
-s32 i,j,k;
-u8 *p;
-f32 x;
-for(i=0;i<256;i++){
-M2C_FIELD(u,f32*,12)=2.017232f*(f32)(i-128);
-M2C_FIELD(u,f32*,8)=-0.391762f*(f32)(i-128);
-M2C_FIELD(u,f32*,4)=0.0f;M2C_FIELD(u,f32*,0)=0.0f;
-M2C_FIELD(v,f32*,12)=0.0f;
-M2C_FIELD(v,f32*,8)=-0.812968f*(f32)(i-128);
-M2C_FIELD(v,f32*,4)=1.596027f*(f32)(i-128);
-M2C_FIELD(v,f32*,0)=0.0f;
-u+=16;v+=16;
-}
-p=arg0;
-for(i=0;i<48;i++){
-M2C_FIELD(p,f32*,12)=-18.130135f;M2C_FIELD(p,f32*,8)=-18.130135f;M2C_FIELD(p,f32*,4)=-18.130135f;M2C_FIELD(p,f32*,0)=(f32)arg1;p+=16;
-}
-for(j=48;j<130;j++){
-x=4.6363635f*((f32)j-68.0f<0.0f?0.0f:((f32)j-68.0f>255.0f?255.0f:(f32)j-68.0f))+0.5f;
-M2C_FIELD((u8*)arg0+j*16,f32*,12)=x;M2C_FIELD((u8*)arg0+j*16,f32*,8)=x;M2C_FIELD((u8*)arg0+j*16,f32*,4)=x;M2C_FIELD((u8*)arg0+j*16,f32*,0)=(f32)arg2;
-}
-p=(u8*)arg0+0x820;
-for(k=130;k<256;k++){
-x=2.2972972f*(247.0f-(f32)k<0.0f?0.0f:(247.0f-(f32)k>255.0f?255.0f:247.0f-(f32)k))+0.5f;
-M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f32*,0)=(f32)arg3;p+=16;
-}
-}
+void fn_8024AED8(void *arg0,u32 arg1,u32 arg2,u32 arg3);
 
 #pragma cplusplus off
 void fn_8024B348(const s32 *arg0, const s32 *arg1);
@@ -11961,41 +11190,7 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus off
 void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus reset
-void fn_8024B348(const s32 *arg0, const s32 *arg1) {
- struct {s32 v;} inner; s32 j; s32 outer; s32 stride; s32 extra; u32 *dest; u32 *src; s32 i;
- struct Word {u32 value;} word, last; u32 a,b;
- inner.v=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
- stride=arg0[3]>>2;
- dest=(u32*)arg1[0]; src=(u32*)arg0[0];
- for(j=0;j<outer;j++) {
- for(i=0;i<inner.v;i++) {
- word=*(struct Word *)src;
- a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
- b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
- dest[0]&=a|0x00ff00ff;
- dest[1]&=b|0x00ff00ff;
- src+=stride; word=*(struct Word *)src;
- a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
- b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
- dest[2]&=a|0x00ff00ff;
- dest[3]&=b|0x00ff00ff;
- src+=stride; word=*(struct Word *)src;
- a=__rlwimi((word.value>>8)&0xff00,word.value,0,0,7);
- b=__rlwimi((word.value<<8)&0xff00,word.value,16,0,7);
- dest[4]&=a|0x00ff00ff;
- dest[5]&=b|0x00ff00ff;
- src+=stride; last=*(struct Word *)src;
- a=__rlwimi((last.value>>8)&0xff00,last.value,0,0,7);
- b=__rlwimi((last.value<<8)&0xff00,last.value,16,0,7);
- dest[6]&=a|0x00ff00ff;
- dest[7]&=b|0x00ff00ff;
- src+=stride;
- src-=stride*4; src++;
- dest+=16;
- }
- src+=stride*4-inner.v; dest+=extra*16;
- }
-}
+void fn_8024B348(const s32 *arg0, const s32 *arg1);
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
@@ -12007,53 +11202,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut);
 #pragma cplusplus off
 void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut);
 #pragma cplusplus reset
-void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
-    struct P8024 { u8 *p; };
-    u8 *src;
-    s32 extra;
-    s32 j;
-    s32 i;
-    s32 inner;
-    s32 outer;
-    s32 stride;
-    u8 *dest;
-    u32 a, b, c, d;
-
-    inner = arg1[1] / 4;
-    outer = arg1[2] / 4;
-    extra = (arg1[3] - arg1[1]) / 4;
-    stride = arg0[3];
-    src = (u8 *) arg0[0];
-    dest = (u8 *) arg1[0];
-    for (j = 0; j < outer; j++) {
-        for (i = 0; i < inner; i++) {
-            struct P8024 r1, r2, r3, r4;
-            a=lut[*src++]; b=lut[*src++]; c=lut[*src++]; d=lut[*src++];
-            ((u32 *)dest)[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            ((u32 *)dest)[1] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
-            r1.p = src + stride;
-            r2.p = r1.p + stride;
-            r3.p = r2.p + stride;
-            r4.p = r3.p + stride;
-            a=lut[r1.p[-4]]; b=lut[r1.p[-3]]; c=lut[r1.p[-2]]; d=lut[r1.p[-1]];
-            ((u32 *)dest)[2] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            ((u32 *)dest)[3] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
-            a=lut[r2.p[-4]]; b=lut[r2.p[-3]]; c=lut[r2.p[-2]]; d=lut[r2.p[-1]];
-            ((u32 *)dest)[4] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            ((u32 *)dest)[5] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
-            a=lut[r3.p[-4]]; b=lut[r3.p[-3]]; c=lut[r3.p[-2]]; d=lut[r3.p[-1]];
-            ((u32 *)dest)[6] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            ((u32 *)dest)[7] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
-            r4.p -= 4;
-            src = r4.p - stride * 4;
-            src += 4;
-            dest += 64;
-        }
-        src += stride * 4 - stride;
-        dest += extra * 64;
-        src += arg0[3] - arg1[1];
-    }
-}
+void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut);
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma push
@@ -12064,20 +11213,7 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma cplusplus off
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma cplusplus reset
-void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
- void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
- void fn_8024B348(Arg8024B4D8, Arg8024B4D8);
- s32 a[8], b[6];
- s32 b3,b2,b1,b0,a5,a4,a3,a2,a1,a0;
- s32 mode;
- mode = *arg2;
- a0=M2C_FIELD(arg0,s32 *,4); a1=M2C_FIELD(arg0,s32 *,0x14); a2=M2C_FIELD(arg0,s32 *,0x24);
- a3=M2C_FIELD(arg0,s32 *,0x10); a4=M2C_FIELD(arg0,s32 *,0x20); a5=M2C_FIELD(arg0,s32 *,0x30);
- b0=M2C_FIELD(arg1,s32 *,4); b1=M2C_FIELD(arg1,s32 *,8); b2=M2C_FIELD(arg1,s32 *,12); b3=M2C_FIELD(arg1,s32 *,16);
- *(volatile s32 *)&a[0]=a0; *(volatile s32 *)&a[1]=a1; *(volatile s32 *)&a[2]=a2; *(volatile s32 *)&a[3]=a3; *(volatile s32 *)&a[4]=a4; *(volatile s32 *)&a[5]=a5;
- *(volatile s32 *)&b[0]=b0; *(volatile s32 *)&b[1]=b1; *(volatile s32 *)&b[2]=b2; *(volatile s32 *)&b[3]=b3;
- if(mode==0) fn_8024B348(a,b); else fn_8024B4D8(a,b,(u8 *)mode);
-}
+void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma pop
 
 typedef struct PtrRef8024B788 { void *p; } PtrRef8024B788;

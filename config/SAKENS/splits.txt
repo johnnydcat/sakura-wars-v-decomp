@@ -605,7 +605,10 @@ CRI/text_8023CD28.c:
 	.text       start:0x8023CD28 end:0x8023D288
 
 CRI/text_8023D288.c:
-	.text       start:0x8023D288 end:0x8024B788
+	.text       start:0x8023D288 end:0x80249CF4
+
+CRI/text_80249CF4.c:
+	.text       start:0x80249CF4 end:0x8024B788
 
 CRI/text_8024B788.c:
 	.text       start:0x8024B788 end:0x8025DC58
