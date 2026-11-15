@@ -13001,6 +13001,7 @@ s32 fn_8025B0B8(void) {
 
 #pragma push
 #pragma push
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_8025B0C0(s32 arg0);
 #pragma cplusplus reset
@@ -13032,7 +13033,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(lbl_80472390);
+    fn_8025C3FC((void *)((u8 *)base));
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
