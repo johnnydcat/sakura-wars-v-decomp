@@ -13683,7 +13683,7 @@ s32 fn_80022970(void) {
 
 #pragma push
 #pragma cplusplus off
-#pragma scheduling 750
+#pragma scheduling 7450
 Ret80022978 fn_80022978(arg0, arg1, arg2, arg3)
 void *arg0;
 void *arg1;
@@ -40054,7 +40054,7 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     u32 t3, t2, t1, t0;
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
-    f32 a, c, b;
+    f32 b, c, a;
     a = M2C_FIELD(arg2, f32 *, 0x60);
     c = M2C_FIELD(arg2, f32 *, 0x68);
     x = -a;
