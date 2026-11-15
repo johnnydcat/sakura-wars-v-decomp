@@ -17362,7 +17362,7 @@ checked_command: if(!valid) break;
 #pragma push
 #pragma dont_inline off
 #pragma use_lmw_stmw on
-#pragma scheduling 603
+#pragma scheduling 604
 void fn_803A8004(void *arg0, u8 *data, u32 size) {
     u8 buf[0x4008];
     VifStateA9C20 s;
