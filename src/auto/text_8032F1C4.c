@@ -3,6 +3,15 @@
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 typedef struct TexKeyRef { TexKeyFields *p; } TexKeyRef;
 struct Col { u8 r, g, b, a; };
+static inline struct Col GetClearColor8032(void) {
+    static u8 guard;
+    static struct Col color;
+    if ((s8) guard == 0) {
+        *(s32 *) &color = 0;
+        guard = 1;
+    }
+    return color;
+}
 static TexKeyFields lbl_804E73E8;
 static struct Col lbl_804E73E4[1];
 static u8 lbl_804E73E0[1];
@@ -690,7 +699,6 @@ extern "C" void fn_8032FA10(void *arg0) {
     M2C_UNK fn_80316660(M2C_UNK, void *, f32, f32, f32, f32);
     M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     void fn_80330D20(s32 *, s32 *);
-    struct Col sp20x;
     s32 sp20;
     s32 sp1C;
     struct Col sp18;
