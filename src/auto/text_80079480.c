@@ -41,7 +41,7 @@ static inline void SetHidden8007(void *arg0,s32 hidden) {
 typedef struct Flags8007 { u32 tag; u32 high:25; u32 hidden:1; u32 low:6; } Flags8007;
 typedef union Color8007 { u32 value; struct { u32 alpha:8; u32 rgb:24; } bits; } Color8007;
 
-static u32 SetAlpha8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xFFFFFF; c.bits.alpha=alpha; return c.value; }
+static inline u32 SetAlpha8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xFFFFFF; c.bits.alpha=alpha; return c.value; }
 static inline Color8007 SetAlphaColor8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xFFFFFF; c.bits.alpha=alpha; return c; }
 
 typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord79;
