@@ -1418,7 +1418,7 @@ void fn_80319E80(void *arg0) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 603
+#pragma scheduling 750
 #pragma cplusplus off
 void fn_80319E90(s32 arg0);
 #pragma cplusplus reset
