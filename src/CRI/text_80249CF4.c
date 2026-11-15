@@ -6161,7 +6161,6 @@ void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_lifetimes off
 #pragma cplusplus off
 void fn_80249CF4(void);
 #pragma cplusplus reset
