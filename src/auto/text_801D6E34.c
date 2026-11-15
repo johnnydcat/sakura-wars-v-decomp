@@ -407,7 +407,7 @@ static inline void *TableEntry_801D76C8(s32 *base, s32 index) {
     return &base[index];
 }
 
-const Table801D76C8 lbl_803C5058 = {
+static const Table801D76C8 lbl_803C5058 = {
     {0xFFEEBA31, 0xFF71DF5E, 0xFF55E3E4, 0xFF55E3E4, 0xFF55E3E4, 0xFF4D96F9, 0xFF594FE1},
     {0xFFFFFF9E, 0xFFC8FFDB, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFCFFFFF, 0xFFDBEAFF},
     {1, 1, 1, 0, 0, 1, 1, 0}
