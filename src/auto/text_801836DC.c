@@ -25067,6 +25067,7 @@ static inline void Seek801B4C0C(u8 *obj, s32 src) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
+#pragma dont_inline off
 s32 fn_801B4C0C(s32 object, void *arg1) {
     Word801CE w1, w2, w3, w4, w5, w6, w7, w8, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24, w25, w26, w27, w28, w29, w30, w31, w32, w33, w34, w35, w36, w37, w38;
     u8 *p;
