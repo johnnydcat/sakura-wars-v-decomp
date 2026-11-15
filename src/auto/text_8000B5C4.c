@@ -8129,9 +8129,10 @@ extern "C" void fn_80016A00(void *arg0) {
         break;
     case 1:
         M2C_FIELD(arg0, s32 *, 0x48) = 2;
-        lbl_8056FD30 = *(const s32*)&lbl_8056FD38 >= 2 ? 1 : 0;
-        if (*(const s32*)&lbl_8056FD38 < 3) {
-            lbl_8056FD38=*(const s32*)&lbl_8056FD38+1;
+        if (lbl_8056FD38 >= 2) lbl_8056FD30=1;
+        else lbl_8056FD30=0;
+        if (lbl_8056FD38 < 3) {
+            lbl_8056FD38++;
         }
         break;
     case 2:
@@ -11548,9 +11549,7 @@ if(M2C_FIELD(arg0,void **,0x84)&&M2C_FIELD(arg0,s32 *,0x80)) {
 lasttex=0;lastmode=-1;
 fn_80362950(ctx);fn_8039E28C((void*)fn_80362980(ctx));fn_8036E2B0();fn_8036E4CC(1,1);
 arr=(Unk8001D20CEntry*)M2C_FIELD(arg0,void **,0x84);fn_8001D2AC(arg0,arr,M2C_FIELD(arg0,u32 *,0x80));fn_8036E664(3);
-scale=lbl_80570FA8;
-j=0;
-for(;j<M2C_FIELD(arg0,u32 *,0x80);arr++,j++) {
+for(j=0;j<M2C_FIELD(arg0,u32 *,0x80);arr++,j++) {
 node=(void*)arr->unk0;
 texture=M2C_FIELD(node,u32 *,0x6C);
 if(lasttex!=texture||lastmode!=M2C_FIELD(node,u32 *,0x70)) {
@@ -11564,7 +11563,7 @@ desc=M2C_FIELD(node,void **,0x94);y=M2C_FIELD(desc,f32*,0x7C); x=M2C_FIELD(desc,
 desc=M2C_FIELD(node,void **,0x94);y=M2C_FIELD(desc,f32*,0x74); x=M2C_FIELD(desc,f32*,0x70); M2C_FIELD(lbl_803E50D8,f32*,0x18)=x; M2C_FIELD(lbl_803E50D8,f32*,0x1C)=y;
 desc=M2C_FIELD(node,void **,0x94);y=M2C_FIELD(desc,f32*,0x7C); x=M2C_FIELD(desc,f32*,0x78); M2C_FIELD(lbl_803E50D8,f32*,0x30)=x; M2C_FIELD(lbl_803E50D8,f32*,0x34)=y;
 desc=M2C_FIELD(node,void **,0x94);y=M2C_FIELD(desc,f32*,0x74); x=M2C_FIELD(desc,f32*,0x78); M2C_FIELD(lbl_803E50D8,f32*,0x48)=x; M2C_FIELD(lbl_803E50D8,f32*,0x4C)=y;
-color=PackColor8001D424(scale,node);
+color=PackColor8001D424(lbl_80570FA8,node);
 M2C_FIELD(lbl_803E50D8,u32 *,0x14)=color;M2C_FIELD(lbl_803E50D8,u32 *,0x2C)=color;M2C_FIELD(lbl_803E50D8,u32 *,0x44)=color;M2C_FIELD(lbl_803E50D8,u32 *,0x5C)=color;
 y=M2C_FIELD(node,f32*,0x78); x=M2C_FIELD(node,f32*,0x74); M2C_FIELD(lbl_803E50D8,f32*,0xC)=x; M2C_FIELD(lbl_803E50D8,f32*,0x10)=y;
 y=M2C_FIELD(node,f32*,0x80); x=M2C_FIELD(node,f32*,0x74); M2C_FIELD(lbl_803E50D8,f32*,0x24)=x; M2C_FIELD(lbl_803E50D8,f32*,0x28)=y;
@@ -31176,7 +31175,7 @@ extern "C" void fn_8004D754(void *arg0) {
   i += 1;
  }
 }
-#pragma scheduling 750
+#pragma scheduling reset
 #pragma cplusplus reset
 #pragma auto_inline on
 void fn_8004D894(void *arg0) {
