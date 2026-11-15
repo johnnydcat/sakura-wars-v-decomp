@@ -10203,6 +10203,7 @@ void fn_8035DAE0(s32,s32);
 #pragma scheduling reset
 #pragma use_lmw_stmw on
 #pragma opt_propagation on
+#pragma global_optimizer off
 #pragma cplusplus off
 void fn_80248E40(void *arg0, s32 arg1);
 #pragma cplusplus reset
