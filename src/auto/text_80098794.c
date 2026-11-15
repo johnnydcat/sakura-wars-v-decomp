@@ -9,8 +9,7 @@ typedef struct { u32 w[3]; u32 pad[2]; } BteDst5_98794;
 #pragma opt_propagation off
 typedef struct { s32 x, y, z; } Vec3_80098794;
 typedef struct { s32 a, b; Vec3_80098794 v; } Entry_80098794;
-Entry_80098794 lbl_803EAFC0x[9];
-u8 lbl_803EB074[0x4C];
+struct { Entry_80098794 e[9]; u8 pad[0x4C]; } lbl_803EAFC0x;
 Vec3_80098794 lbl_803EB0C0;
 Vec3_80098794 lbl_803EB0CC;
 Vec3_80098794 lbl_803EB0D8;
