@@ -5977,6 +5977,11 @@ s32 fn_800BA140(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 
+s32 fn_8000C1C8(void);
+s32 fn_8000C358(void);
+M2C_UNK fn_8000905C(M2C_UNK);
+s32 fn_80009B38(s32);
+
 #pragma push
 #pragma opt_propagation off
 void fn_800CFB4C(void *arg0) {
