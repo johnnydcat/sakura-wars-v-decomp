@@ -6039,7 +6039,7 @@ void fn_800CFB4C(void *arg0) {
             if (dir != 0) {
                 fn_800D17D4(arg0);
                 fn_800D0CD0(arg0, 4);
-                { s32 a = stateCFB4C_4.unk0; M2C_FIELD(arg0, s32 *, 0x38) = stateCFB4C_4.unk4; M2C_FIELD(arg0, s32 *, 0x34) = a; M2C_FIELD(arg0, s32 *, 0x3C) = stateCFB4C_4.unk8; }
+                M2C_FIELD(arg0, Triple *, 0x34) = stateCFB4C_4;
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 return;
             }
@@ -6223,7 +6223,7 @@ void fn_800CFB4C(void *arg0) {
                 fn_800D17D4(arg0);
                 fn_8000CD34(1, 0, 0);
                 fn_800D0CD0(arg0, 3);
-                { s32 a = stateCFB4C_5.unk0; M2C_FIELD(arg0, s32 *, 0x38) = stateCFB4C_5.unk4; M2C_FIELD(arg0, s32 *, 0x34) = a; M2C_FIELD(arg0, s32 *, 0x3C) = stateCFB4C_5.unk8; }
+                M2C_FIELD(arg0, Triple *, 0x34) = stateCFB4C_5;
                 M2C_FIELD(arg0, s32 *, 0x4C) = 0;
                 M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572044;
                 return;
@@ -6232,7 +6232,7 @@ void fn_800CFB4C(void *arg0) {
             fn_800D17D4(arg0);
             fn_8000CD34(2, 0, 0);
             fn_800D0CD0(arg0, 4);
-            { s32 a = stateCFB4C_6.unk0; M2C_FIELD(arg0, s32 *, 0x38) = stateCFB4C_6.unk4; M2C_FIELD(arg0, s32 *, 0x34) = a; M2C_FIELD(arg0, s32 *, 0x3C) = stateCFB4C_6.unk8; }
+            M2C_FIELD(arg0, Triple *, 0x34) = stateCFB4C_6;
             M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         }
         break;
