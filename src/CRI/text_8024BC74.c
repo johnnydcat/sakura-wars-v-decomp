@@ -9544,15 +9544,18 @@ t2=(s8*)(perm+0x60);
 off=0;
 for(index.n=0;index.n<8;index.n++) {
 u8 *dst=(u8*)(arg0+off);
-dst[0x1120]=tbl[*t1++]; work[*ip++]=*t2++;
-dst[0x1121]=tbl[*t1++]; work[*ip++]=*t2++;
-dst[0x1122]=tbl[*t1++]; work[*ip++]=*t2++;
-dst[0x1123]=tbl[*t1++]; work[*ip++]=*t2++;
-dst[0x1124]=tbl[*t1++]; work[*ip++]=*t2++;
-dst[0x1125]=tbl[*t1++]; work[*ip++]=*t2++;
-dst[0x1126]=tbl[*t1++]; work[*ip++]=*t2++;
-dst[0x1127]=tbl[*t1++]; work[*ip++]=*t2++;
+dst[0x1120]=tbl[t1[0]]; work[ip[0]]=t2[0];
+dst[0x1121]=tbl[t1[1]]; work[ip[1]]=t2[1];
+dst[0x1122]=tbl[t1[2]]; work[ip[2]]=t2[2];
+dst[0x1123]=tbl[t1[3]]; work[ip[3]]=t2[3];
+dst[0x1124]=tbl[t1[4]]; work[ip[4]]=t2[4];
+dst[0x1125]=tbl[t1[5]]; work[ip[5]]=t2[5];
+dst[0x1126]=tbl[t1[6]]; work[ip[6]]=t2[6];
+dst[0x1127]=tbl[t1[7]]; work[ip[7]]=t2[7];
 off+=8;
+ip+=8;
+t1+=8;
+t2+=8;
 }
 M2C_FIELD(lbl_80471DA8+0x40,u8**,8)=(u8*)arg0+0x1120;
 M2C_FIELD(lbl_80471DA8+0x4C,u8**,8)=lbl_80471DA8;
@@ -9806,17 +9809,19 @@ void fn_80256028(s32 arg0) {
 void fn_80256080(void *arg0);
 #pragma cplusplus reset
 void fn_80256080(void *arg0) {
- CriEntries56080 entries;
+ s32 mode;
  s32 height;
  s32 width;
- s32 mode;
- entries.p=(s32*)((u8*)arg0+0xAA4);
- mode=4;
- if(M2C_FIELD(arg0,s32*,0xB24)==0) mode=-1;
- height=M2C_FIELD(arg0,s16*,0xC0E);
- width=M2C_FIELD(arg0,s16*,0xC0C);
- entries.p[-1]=mode;
- CriSetEntries56080(entries.p,width,height);
+ CriEntries56080 entries;
+ entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
+ mode = 4;
+ if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
+ height = M2C_FIELD(arg0, s16 *, 0xC0E);
+ width = M2C_FIELD(arg0, s16 *, 0xC0C);
+ entries.p[1] = width;
+ M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
+ entries.p[3] = width;
+ entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
 }
 #pragma pop
 #pragma peephole on
@@ -13266,6 +13271,15 @@ extern s16 lbl_804729B0[32];
 #pragma cplusplus off
 void fn_8025C00C(void);
 #pragma cplusplus reset
+static s16 *VlcFillPair_8025C00C(s16 *p, s32 len, s32 v, s32 n) {
+    s32 j;
+    s16 a = (len << 8) | v;
+    s16 b = (len << 8) | (u8)-v;
+    for (j = 0; j < n; j++) *p++ = a;
+    for (j = 0; j < n; j++) *p++ = b;
+    return p;
+}
+
 void fn_8025C00C(void) {
     s16 *p = lbl_804728A8;
     s16 *q;
