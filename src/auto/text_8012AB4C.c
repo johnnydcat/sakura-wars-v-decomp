@@ -15841,6 +15841,44 @@ extern "C" M2C_UNK fn_8013E878(void *arg0, s32 arg1) {
 
 extern "C" s32 fn_8013F3E0(void *arg0, void *arg1);
 extern "C" s32 fn_8013F544(void *arg0, void *arg1);
+static inline u8 *UnitSlotEntry8013E914(void *obj) {
+    u32 idx;
+    void *tbl;
+    idx = fn_801B2D10(obj, 0x44);
+    tbl = M2C_FIELD(obj, void **, 0x21C);
+    if (idx >= M2C_FIELD(M2C_FIELD(tbl, void **, 0x18), u32 *, 8)) {
+        return 0;
+    }
+    return M2C_FIELD(tbl, u8 **, 0x1C) + idx * 12;
+}
+static inline s32 UnitSlotValue8013E914(void *obj) {
+    u8 *ent;
+    if (M2C_FIELD(obj, void **, 0x21C) == 0) {
+        return 0;
+    }
+    ent = UnitSlotEntry8013E914(obj);
+    if (ent != 0) {
+        if (ent[9] == 0) {
+            return 0;
+        }
+        return M2C_FIELD(ent, s32 *, 4);
+    }
+    return 0;
+}
+static inline s32 UnitSlotValue2_8013E914(void *obj) {
+    u8 *ent;
+    if (M2C_FIELD(obj, void **, 0x21C) == 0) {
+        return 0;
+    }
+    ent = UnitSlotEntry8013E914(obj);
+    if (ent != 0) {
+        if (ent[9] <= 1) {
+            return 0;
+        }
+        return M2C_FIELD(ent, s32 *, 4) + 0xC;
+    }
+    return 0;
+}
 #pragma push
 #pragma dont_inline off
 extern "C" void fn_8013E914(void *arg0) {
