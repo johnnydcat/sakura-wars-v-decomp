@@ -9800,10 +9800,6 @@ void fn_80256028(s32 arg0) {
     entries.p[11] = 8;
 }
 #pragma pop
-static inline void CriSetEntries56080(s32 *p, s32 width, s32 height) {
-    p[1] = width; p[3] = width;
-    p[5] = height; p[7] = height; p[9] = height; p[11] = height;
-}
 #pragma global_optimizer off
 #pragma push
 #pragma opt_propagation off
@@ -9812,16 +9808,16 @@ void fn_80256080(void *arg0);
 #pragma cplusplus reset
 void fn_80256080(void *arg0) {
  CriEntries56080 entries;
- s32 mode=4;
  s32 height;
  s32 width;
+ s32 mode;
  entries.p=(s32*)((u8*)arg0+0xAA4);
+ mode=4;
  if(M2C_FIELD(arg0,s32*,0xB24)==0) mode=-1;
  height=M2C_FIELD(arg0,s16*,0xC0E);
  width=M2C_FIELD(arg0,s16*,0xC0C);
  entries.p[-1]=mode;
- entries.p[1]=width; entries.p[3]=width;
- entries.p[5]=height; entries.p[7]=height; entries.p[9]=height; entries.p[11]=height;
+ CriSetEntries56080(entries.p,width,height);
 }
 #pragma pop
 #pragma peephole on
