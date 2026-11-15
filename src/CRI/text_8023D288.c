@@ -10350,27 +10350,26 @@ void fn_80249034(void) {
 #pragma cplusplus off
 void fn_8024909C(void);
 #pragma cplusplus reset
-static inline s32 GetOld8024909C(volatile s32 *p) {
-    return p[6];
-}
 #pragma cplusplus off
 void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_8024909C(void) {
+    typedef struct {
+        s32 pad[6];
+        s32 old;
+    } OldView;
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     void fn_80244ED8();
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
-    s32 *sub;
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (s32 *) (base + 4);
-        old = sub[6];
+        old = ((OldView *) (base + 4))->old;
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
