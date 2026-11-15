@@ -1197,10 +1197,13 @@ static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
 }
 #pragma cplusplus reset
+#pragma cplusplus on
 typedef struct ReportHookBte {
     /* 0x00 */ void (*fn)(s32, void *);
     /* 0x04 */ s32 arg;
+    void Invoke(void *message) { fn(arg, message); }
 } ReportHookBte;
+#pragma cplusplus reset
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
     /* 0x04 */ volatile s32 depth;
