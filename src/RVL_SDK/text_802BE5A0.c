@@ -425,25 +425,6 @@ static inline void WudPushPtr802C(u8 *p, WudCommand7200 *cmd) {
     p[0x161] = pos == end ? 0 : pos + 1;
     OSRestoreInterrupts(level);
 }
-static inline void WudReadReg802C(u8 *p, u32 address, u16 size, void (*callback)(s32, s32)) {
-    M2C_UNK memcpy(void*,void*,s32);
-    WudCommand7200 copy;
-    WudCommand7200 cmd;
-    u32 addr;
-    u16 len;
-    addr = address;
-    len = size;
-    cmd.command = 0x17;
-    cmd.length = 6;
-    cmd.callback = callback;
-    memcpy(cmd.data, &addr, 4);
-    memcpy(cmd.data + 4, &len, 2);
-    cmd.size = len;
-    cmd.buffer = (s32)(p + 0x934);
-    cmd.address = addr;
-    copy = cmd;
-    WudPushPtr802C(p, &copy);
-}
 static inline void WudSimpleCmd802C(u8 *p, u32 command, u8 data, void (*callback)(s32, s32)) {
     WudCommand7200 cmd;
     cmd.command = command;
