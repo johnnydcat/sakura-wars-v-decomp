@@ -576,10 +576,11 @@ static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
  slot=slots;
  for(i=0;i<32;i+=4,slot+=0x1f4) {
-  s32 j;
-  for(j=0;j<5;j++) {
-   if((s32)slot[j*0x64]==1 && (s32)slot[j*0x64+2]==2) return 1;
-  }
+  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
+  if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
+  if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
+  if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
+  if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
  }
  return 0;
 }
