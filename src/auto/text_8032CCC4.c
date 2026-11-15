@@ -377,8 +377,8 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     u8 i1 = T[9];
     qa[i2] = qc[i2] = T[a + i2];
     qa[i1] = qb[i1] = T[a + i1];
-    qd[i2] = qb[i2] = T[a + i2] + size[0] / ((f32)(T[bx + i2] - T[a + i2]) * s[i2]);
-    qd[i1] = qc[i1] = T[a + i1] + size[1] / ((f32)(T[by + i1] - T[a + i1]) * s[i1]);
+    qd[i2] = qb[i2] = T[a + i2] + size[0] / (s[i2] * (f32)(T[bx + i2] - T[a + i2]));
+    qd[i1] = qc[i1] = T[a + i1] + size[1] / (s[i1] * (f32)(T[by + i1] - T[a + i1]));
 }
 
 static inline void SetEightPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
@@ -567,8 +567,8 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     s32 colors[4];
     Vec2f8032 pos;
     f32 size[2];
-    s32 base;
     s32 ret;
+    s32 base;
     u8 kind;
     void *self=arg0;
 
