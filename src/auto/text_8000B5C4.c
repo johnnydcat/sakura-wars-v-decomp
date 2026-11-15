@@ -3761,7 +3761,6 @@ s32 fn_8000FD38(void) {
 
 typedef struct Unk8000FD50 { void *unk0; void *unk4; void *unk8; void *unkC; s32 unk10; s32 unk14; } Unk8000FD50;
 #pragma cplusplus on
-#pragma scheduling 604
 extern "C" s32 fn_8000FD50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_803624D8(void *, s32);
     void *fn_8036E988(void *);
@@ -18821,13 +18820,13 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  s32 changed;
  u32 flag;
  void *data;
- f32 fcheck,duration,curve,scale;
- u32 shape;
  u32 u0; f32 v0;
  u32 u1; f32 v1;
  u32 u2; f32 v2;
  u32 u3; f32 v3;
  s32 index;
+ f32 fcheck,duration,curve,scale;
+ u32 shape;
  extern const f32 lbl_80571104;
  if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
  state=(u8*)arg0+0x40;
