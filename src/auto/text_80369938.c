@@ -2224,22 +2224,29 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 #pragma cplusplus off
 #pragma cplusplus reset
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
+static inline void Clamp68_8036B320(void *obj, f32 v, f32 lo, f32 hi) {
+    if (v < lo) {
+        M2C_FIELD(obj, f32 *, 0x68) = lo;
+    } else if (v > hi) {
+        M2C_FIELD(obj, f32 *, 0x68) = hi;
+    }
+}
 
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
     f32 temp_f5;
-    f32 temp_f3;
+    register f32 temp_f3;
     unsigned long temp_r5;
     f32 temp_f4;
 
-    temp_f3 = farg1;
+    temp_f3 = (f32) farg1;
     temp_r5 = M2C_FIELD(arg0, u32 *, 0x60);
     temp_f4 = M2C_FIELD(arg0, f32 *, 0x64);
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x68) = farg1;
+    M2C_FIELD((s32)arg0, f32 *, 0x68) = (f32) farg1;
     if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
@@ -3958,7 +3965,7 @@ idx+=rows;
 }else{
 sinv=fn_8039DFA8(pos);
 cosv=fn_8039DFF4(pos);
-zc=sz.value*cosv+farg0;
+zc=farg0+sz.value*cosv;
 fx=sx.value*sinv;
 fy=sy.value*sinv;
 dstrow=tmprow;
