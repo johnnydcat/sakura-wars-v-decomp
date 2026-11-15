@@ -33964,8 +33964,7 @@ extern "C" void fn_800544A8(void *arg0, s32 arg1) {
                             off += 0x5C;
                         } while (i < 4);
                         fn_80054C94(arg0, 0, sp8);
-                        temp_r5_5 = M2C_FIELD(arg0, void **, 0x34);
-                        M2C_FIELD(temp_r5_5, f32 *, 0xC) = f31;
+                        M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0xC) = f31;
                         M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0x10) = f30;
                         M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0x24) = f31;
                         M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0x28) = f28;
@@ -33973,10 +33972,9 @@ extern "C" void fn_800544A8(void *arg0, s32 arg1) {
                         M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0x40) = f30;
                         M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0x54) = f29;
                         M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0x58) = f28;
-                        temp_r4 = M2C_FIELD(arg0, void **, 0x2C);
-                        temp_r5_8 = M2C_FIELD(temp_r4, u32 *, 0x48);
-                        M2C_FIELD(arg0, s32 *, 0x68) = 1;
+                        temp_r5_8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x48);
                         M2C_FIELD(arg0, u32 *, 0x6C) = ABDA_SWAP32(temp_r5_8);
+                        M2C_FIELD(arg0, s32 *, 0x68) = 1;
                         return;
                     }
                 }
@@ -40172,6 +40170,7 @@ s32 fn_8035F214(s32,void *,void *,s32);
 s32 fn_8035F198(void);
 f32 fn_803A10FC(void *,void *);
 extern const f32 lbl_805716F0;
+s32 filter;
 void *owner=arg1;
 s32 handle;
 void *next;
@@ -40181,7 +40180,6 @@ void *after;
 void *head=arg3;
 f32 sphere[8];
 Vec4_80048EF0 copy,tmp;
-s32 filter;
 handle=M2C_FIELD(owner,s32*,0x30);
 if(!handle) return 0;
 sphere[0]=M2C_FIELD(shape,f32*,0);
