@@ -5903,16 +5903,16 @@ void fn_800DD498(void *); void fn_800DDBB4(void *); void fn_800DDDD8(void *);
 void fn_800DE340(void *); void fn_800DE420(void *); void fn_800DDF50(void *);
 void fn_800DE0C0(void *); void fn_800DE1F8(void *);
 u8 lbl_803ED8F8[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xD0,0x48};
-Triple lbl_803ED904 = {0, -1, (s32)fn_800DD110};
-Triple lbl_803ED910 = {0, -1, (s32)fn_800DD168};
-Triple lbl_803ED91C = {0, -1, (s32)fn_800DD498};
-Triple lbl_803ED928 = {0, -1, (s32)fn_800DE340};
-Triple lbl_803ED934 = {0, -1, (s32)fn_800DE420};
-Triple lbl_803ED940 = {0, -1, (s32)fn_800DDBB4};
-Triple lbl_803ED94C = {0, -1, (s32)fn_800DDDD8};
-Triple lbl_803ED958 = {0, -1, (s32)fn_800DDF50};
-Triple lbl_803ED964 = {0, -1, (s32)fn_800DE0C0};
-Triple lbl_803ED970 = {0, -1, (s32)fn_800DE1F8};
+u8 stateBlockDD498_1[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xD1,0x10};
+u8 stateBlockDD498_2[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xD1,0x68};
+u8 stateBlockDD498_3[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xD4,0x98};
+u8 lbl_803ED928[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xE3,0x40};
+u8 lbl_803ED934[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xE4,0x20};
+u8 lbl_803ED940[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xDB,0xB4};
+u8 lbl_803ED94C[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xDD,0xD8};
+u8 lbl_803ED958[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xDF,0x50};
+u8 lbl_803ED964[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xE0,0xC0};
+u8 lbl_803ED970[12] = {0x00,0x00,0x00,0x00,0xFF,0xFF,0xFF,0xFF,0x80,0x0D,0xE1,0xF8};
 #pragma push
 #pragma dont_inline off
 #pragma cplusplus on
@@ -5923,6 +5923,7 @@ extern "C" s32 fn_802C2DB0(s32, u32 *);
 extern "C" void fn_800DD498(void *arg0) {
     extern s32 lbl_8056F4C0;
     extern f32 lbl_8057212C;
+    extern u8 lbl_803ED928[12], lbl_803ED934[12], lbl_803ED940[12], lbl_803ED94C[12], lbl_803ED958[12], lbl_803ED964[12], lbl_803ED970[12];
     s32 state;
     u32 x;
     u32 y;
@@ -5979,11 +5980,11 @@ extern "C" void fn_800DD498(void *arg0) {
     case 6:
         if (fn_800D657C() != 0) {
             if (fn_8000C308() != 0) {
-                SetStateDA7B8(arg0, &lbl_803ED928);
+                SetStateDA7B8(arg0, (const Triple *)&lbl_803ED928);
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
-            SetStateDA7B8(arg0, &lbl_803ED934);
+            SetStateDA7B8(arg0, (const Triple *)&lbl_803ED934);
             break;
         }
         delta = 0;
@@ -6057,23 +6058,23 @@ extern "C" void fn_800DD498(void *arg0) {
                 switch (id) {
                 case 0:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, &lbl_803ED940);
+                    SetStateDA7B8(arg0, (const Triple *)&lbl_803ED940);
                     break;
                 case 1:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, &lbl_803ED94C);
+                    SetStateDA7B8(arg0, (const Triple *)&lbl_803ED94C);
                     break;
                 case 2:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, &lbl_803ED958);
+                    SetStateDA7B8(arg0, (const Triple *)&lbl_803ED958);
                     break;
                 case 3:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, &lbl_803ED964);
+                    SetStateDA7B8(arg0, (const Triple *)&lbl_803ED964);
                     break;
                 case 4:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, &lbl_803ED970);
+                    SetStateDA7B8(arg0, (const Triple *)&lbl_803ED970);
                     break;
                 }
             } else {
