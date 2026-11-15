@@ -6279,7 +6279,7 @@ s32 fn_8001B544(s32);
 extern void *lbl_805709A0;
 extern const f32 lbl_80571D78,lbl_80571D7C,lbl_80571D80;
 u8 result[0x30],matrix[0x30];
-f32 k;
+f32 base;
 Vec4B111C color;
 s32 enabled;
 u32 flags,c;
@@ -6294,12 +6294,12 @@ M2C_FIELD(p,f32*,0x94)=lbl_80571D78;
 M2C_FIELD(p,f32*,0x98)=lbl_80571D78;
 M2C_FIELD(p,f32*,0x9C)=lbl_80571D78;
 } else {
-k=lbl_80571D80;
-color.w=k*((s32)(c>>24)-255);
-color.z=k*((s32)((c>>16)&255)-255);
-color.y=k*((s32)((c>>8)&255)-255);
-color.x=k*((s32)(c&255)-255);
+color.w=lbl_80571D80*((s32)(c>>24)-255);
+color.z=lbl_80571D80*((s32)((c>>16)&255)-255);
+color.y=lbl_80571D80*((s32)((c>>8)&255)-255);
+color.x=lbl_80571D80*((s32)(c&255)-255);
 M2C_FIELD(p,s32*,0x90)=1;
+
 M2C_FIELD(p,f32*,0xA0)=lbl_80571D78+color.w;
 M2C_FIELD(p,f32*,0x94)=lbl_80571D78+color.x;
 M2C_FIELD(p,f32*,0x98)=lbl_80571D78+color.y;
@@ -9122,7 +9122,7 @@ s32 fn_800B4068(void *arg0, void *arg1) {
     void *p;
     u8 *v;
     u8 *base;
-    u32 end;
+    u8 *end;
     u32 i;
     u32 j;
     s32 size;
@@ -9176,12 +9176,12 @@ s32 fn_800B4068(void *arg0, void *arg1) {
         }
     }
     M2C_FIELD(arg0, void **, 0x1C) = base;
-    end = (u32) base + M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s32 *, 8) * 0xC;
+    end = base + M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s32 *, 8) * 0xC;
     for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), s32 *, 8); i++) {
         if (M2C_FIELD(base, u8 *, 8) != 0) {
             u32 k;
 
-            M2C_FIELD(base, void **, 0) = (void *) end;
+            M2C_FIELD(base, void **, 0) = end;
             for (k = 0, off = 0; k < M2C_FIELD(base, u8 *, 8); off += 0x28, k++) {
                 e = (u8 *) M2C_FIELD(base, void **, 0) + off;
                 sp18 = M2C_FIELD(e, u32 *, 0x10);
@@ -9199,7 +9199,7 @@ s32 fn_800B4068(void *arg0, void *arg1) {
             end += M2C_FIELD(base, u8 *, 8) * 0x28;
         }
         if (M2C_FIELD(base, u8 *, 9) != 0) {
-            M2C_FIELD(base, void **, 4) = (void *) end;
+            M2C_FIELD(base, void **, 4) = end;
             for (j = 0, off = 0; j < M2C_FIELD(base, u8 *, 9); off += 0xC, j++) {
                 e = (u8 *) M2C_FIELD(base, void **, 4) + off;
                 sp8 = M2C_FIELD(e, u32 *, 4);
@@ -10834,8 +10834,7 @@ void fn_800B7588(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
 }
 
-#pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000ED4C(char *, ...);
