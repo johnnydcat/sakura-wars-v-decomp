@@ -19,7 +19,6 @@ static inline void SetVec3_801DF368(Vec3_801DF368 *dst,s32 x,s32 y,s32 z){dst->y
 
 #pragma push
 #pragma optimization_level 3
-#pragma scheduling 601
 void fn_801DF368(void) {
     s32 x = lbl_80408480.x;
     s32 y = lbl_80408480.y;
