@@ -9830,7 +9830,6 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
 }
-#pragma opt_prologue reset
 #pragma pop
 
 #pragma cplusplus off
