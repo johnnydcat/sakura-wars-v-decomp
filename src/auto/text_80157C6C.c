@@ -754,7 +754,7 @@ M2C_FIELD(lastObj,u32*,0xF0)=flags|0x80000000;
 }
 #pragma global_optimizer reset
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 4
 void fn_80158A6C(void *arg0, s32 arg1) {
     s32 fn_8019F284(s32, s32);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
@@ -1284,18 +1284,17 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
         return;
     }
     if (lbl_8057305C != speed) {
-        s32 total;
         if (self->rot + delta >= 360) {
             fn_8015A0F0(self, -360, 0, lbl_8057305C);
         } else if (self->rot + delta <= -360) {
             fn_8015A0F0(self, 360, 0, lbl_8057305C);
         }
+        angle = AngleFixed8015(self->rot + delta);
         node = self->nodes[12];
-        total = self->rot + delta;
         base.cur = M2C_FIELD(node, s32 *, 0xD4);
         base.a = lbl_80573054;
         base.type = 1;
-        base.angle = angle = AngleFixed8015(total);
+        base.angle = angle;
         base.b = speed;
         base.c = lbl_80573054;
         fn_8037EDD0((u8 *)node + 0x19C, &base, 0x18);
