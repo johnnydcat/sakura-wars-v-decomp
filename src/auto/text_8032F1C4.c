@@ -1076,12 +1076,7 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 #pragma dont_inline off
 #pragma push
 #pragma pool_data off
-typedef struct TripleCopy80331020 { s32 a, b, c; } TripleCopy80331020;
-static inline void CopyTriple80331020(void *dst, const TripleCopy80331020 *src) {
-    M2C_FIELD(dst, s32 *, 4) = src->a;
-    M2C_FIELD(dst, s32 *, 8) = src->b;
-    M2C_FIELD(dst, s32 *, 0xC) = src->c;
-}
+#pragma dont_inline on
 void fn_80331020(void *arg0, s32 arg1) {
     typedef struct {
         s32 a;
