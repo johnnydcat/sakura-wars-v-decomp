@@ -8267,6 +8267,7 @@ M2C_UNK fn_80244D70(void);
 M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
 #pragma peephole off
+#pragma optimization_level 1
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern s32 lbl_80460E50[];
@@ -8380,7 +8381,7 @@ HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 i;
 s32 remaining;
-if ((u32)arg0>7) { HookReport2(state,lbl_803CE0E0+0x47); return -1; }
+if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
 slot+=arg0*6;
 for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
@@ -8391,7 +8392,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) { HookReport2(state,lbl_803CE0E0+0x75); i=-1; }
+if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 
