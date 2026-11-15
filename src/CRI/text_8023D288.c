@@ -4608,7 +4608,7 @@ M2C_FIELD(arg0,u8*,2)=2;sub=base+12;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 #pragma global_optimizer off
 static inline void SetWord8023F7E4(u8 *sub, s32 value) { M2C_FIELD(sub, s32 *, 8) = value; }
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_common_subs off
 #pragma cplusplus off
 void fn_8023F7E4(void *object);
 #pragma cplusplus reset
