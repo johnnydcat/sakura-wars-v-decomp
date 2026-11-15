@@ -4787,7 +4787,7 @@ void fn_801F7AD4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x90) = arg1;
 }
 
-#pragma scheduling 8260
+#pragma scheduling 7450
 void fn_801F7ADC(void *arg0,s32 arg1) {
 s32 fn_801E7ABC(s32); void fn_801F52EC(s32,s32);
 f32 fn_80377728(void*,void*); M2C_UNK fn_803A1010();
