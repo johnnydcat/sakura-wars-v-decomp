@@ -6401,7 +6401,6 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-#pragma global_optimizer on
 void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  void fn_80244D04(void *);
  void fn_80249918(void *,s32,void *);
@@ -6445,7 +6444,6 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  cb=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
  if(cb)cb(M2C_FIELD(arg0,s32*,0x20),-3);
 }
-#pragma global_optimizer off
  #pragma global_optimizer reset
  #pragma opt_common_subs reset
 #pragma cplusplus off
