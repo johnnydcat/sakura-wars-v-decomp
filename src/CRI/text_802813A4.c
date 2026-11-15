@@ -9708,16 +9708,14 @@ u64 lbl_8048A030[1];
 void fn_8028678C(s32 arg0);
 #pragma cplusplus reset
 void fn_8028678C(s32 arg0) {
-extern volatile s32 lbl_8048A028[];
 extern const s8 lbl_803D2208[];
-volatile s32 *s=lbl_8048A028;
 s32 sp8;
 if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
-s[0]++;
-if(s[0]<=1 || s[1]!=arg0){
-s[1]=arg0;
-if(arg0==-1){ *(volatile u64 *)&s[2]=(u64)1; }
-else { *(volatile u64 *)&s[2]=(u64)(*(u32 *)0x800000F8>>2); }
+lbl_8048A028[0]++;
+if(lbl_8048A028[0]<=1 || lbl_8048A02C!=arg0){
+lbl_8048A02C=arg0;
+if(arg0==-1){ lbl_8048A030[0]=1; }
+else { lbl_8048A030[0]=*(u32 *)0x800000F8>>2; }
 }
 }
 #pragma pop
@@ -10213,7 +10211,7 @@ void fn_80287830(void);
 #pragma cplusplus reset
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
-    extern const char lbl_803D2460[];
+    extern u8 lbl_803D2460[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_80289068(void);
     void fn_80287E20(void);
@@ -10222,7 +10220,7 @@ void fn_80287830(void) {
     UnkInner8048A048 *q;
 
     if (p->unk0 < 1) {
-        p->unk8 = (void *)lbl_803D2460;
+        p->unk8 = lbl_803D2460;
         memset(&p->unk10, 0, 0x528);
         q = &p->unk10;
         q->unk4 = 8;
