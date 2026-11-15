@@ -3492,7 +3492,6 @@ M2C_UNK fn_803A1010(void *,void *);
     s32 var_r30;
     f32 *var_r21;
     s32 var_r20;
-    s32 var_n;
 
     var_f31 = lbl_805757B0;
     fn_803786D4(&ray[0], (s32)(arg0), (s32)(arg0 + 0x10));
@@ -3557,7 +3556,6 @@ M2C_UNK fn_803A1010(void *,void *);
 block_25:
         if ((s32)arg2 != 0) {
             f32 zero, invalid, maxT;
-            var_n = 8;
             zero = lbl_805757B0;
             var_r25 = &points[0];
             invalid = lbl_805757C0;
@@ -3634,11 +3632,9 @@ block_25:
                 if (var_r30 == 0) {
                     *arg2 = distances[7];
                 }
-                var_r21_3 = var_n - 1;
-                while (var_r21_3 >= 0) {
+                for (var_r21_3=7;var_r21_3>=0;--var_r21_3) {
                     f32 d=distances[var_r21_3];
                     if(d>=zero && d<*arg2) *arg2=d;
-                    var_r21_3--;
                 }
             }
         }
@@ -6553,9 +6549,9 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
-    u32 i;
     Key58 *src;
     Key58 *dst;
+    u32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x14));
@@ -6714,16 +6710,17 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *o = (f32 *)arg3;
     f32 *a = (f32 *)arg1;
     f32 *b = (f32 *)arg2;
-    f32 c = lbl_805757DC;
-    f32 f = lbl_805757F0;
     f32 len = o[0] - a[0];
     f32 pos = o[0] - b[0];
-    f32 w;
+    f32 c = lbl_805757DC;
+    f32 o8 = o[2];
     f32 scale = lbl_805757D0 - o[0x11];
+    f32 w;
+    f32 f = lbl_805757F0;
     f32 d, e;
 
-    d = o[2] - a[2];
-    e = o[2] - b[2];
+    d = o8 - a[2];
+    e = o8 - b[2];
     w = lbl_805757EC - pos / (lbl_805757D8 * len);
     o[6] = scale * (d * c + (d * w + f * (e - d * c)));
     d = o[3] - a[3];
@@ -9220,7 +9217,7 @@ s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
 }
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 604
 void *fn_803837CC(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern S32_80439B48 lbl_80439B48[];
@@ -9825,8 +9822,9 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
+    typedef struct { unsigned kind : 4; } Hdr8464C;
 
-    if (M2C_FIELD(arg1, const u32 *, 0) >> 28 == 3) {
+    if (((const Hdr8464C *) arg1)->kind == 3) {
         if (M2C_FIELD(arg1, const s16 *, 0x14) != 0) {
             fn_8038E4B0(arg3);
         }
@@ -9966,7 +9964,7 @@ s32 fn_803855D0(void *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restrict arg3)
  rr=*arg3**arg3;
  s=t8.y*t8.y;
  s=t8.x*t8.x+s;
- len2=t8.z*t8.z+s;
+ len2=s+t8.z*t8.z;
  d.x=t8.x;d.y=t8.y;d.z=t8.z;d.w=t8.w;
  if(len2<=rr) {
  f32 qw,qz,qy,qx;
@@ -9983,7 +9981,7 @@ s32 fn_803855D0(void *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restrict arg3)
  rr=*arg3**arg3;
  s=t9.y*t9.y;
  s=t9.x*t9.x+s;
- len2=t9.z*t9.z+s;
+ len2=s+t9.z*t9.z;
  d.x=t9.x;d.y=t9.y;d.z=t9.z;d.w=t9.w;
  if(len2<=rr) {
  f32 qw,qz,qy,qx;
@@ -10000,7 +9998,7 @@ s32 fn_803855D0(void *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restrict arg3)
  rr=*arg3**arg3;
  s=t10.y*t10.y;
  s=t10.x*t10.x+s;
- len2=t10.z*t10.z+s;
+ len2=s+t10.z*t10.z;
  d.x=t10.x;d.y=t10.y;d.z=t10.z;d.w=t10.w;
  if(len2<=rr) {
  f32 qw,qz,qy,qx;
