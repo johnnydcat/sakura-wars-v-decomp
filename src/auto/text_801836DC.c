@@ -302,13 +302,13 @@ static inline void *Actor_MotionEntry(const void *p, s32 id) {
 static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
-    void *list;
+    u32 list;
     void *prev;
     u32 index;
     prev = M2C_FIELD(p, void **, 0x1BC);
-    list = M2C_FIELD(p, void **, 0x21C);
+    list = M2C_FIELD(p, u32 *, 0x21C);
     M2C_FIELD(p, void **, 0x1C0) = prev;
-    if (list == NULL) {
+    if (list == 0) {
         next = NULL;
     } else {
         index = fn_801B2D10(p, id);
