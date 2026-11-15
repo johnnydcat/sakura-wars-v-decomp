@@ -6484,7 +6484,7 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
 }
 
 #pragma push
-#pragma opt_propagation on
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out);
 #pragma cplusplus reset
@@ -6494,7 +6494,7 @@ extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
 s32 rate=lbl_803D1EE0[index];
-s32 fps=tabBase[0xf+index];
+s32 fps=((struct{ s32 pre[15]; s32 fpsTab[512]; }*)lbl_803D1C28)->fpsTab[index];
 s32 ticks;
 s32 remain,hours,minutes,seconds,frame;
 s32 frames;
