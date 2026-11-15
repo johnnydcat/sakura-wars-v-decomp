@@ -11656,16 +11656,14 @@ static inline void LinkNode_B8F94(FontNodeB8F94 *n, FontNodeB8F94 *prev, FontNod
     n->unk20 = 0;
     n->unk1E = 0;
 }
-static inline void InitNodes_B8F94(FontOwnerB8F94 *owner, u8 *p) {
+static inline void InitNodes_B8F94(FontOwnerB8F94 *owner) {
+    FontNodeB8F94 *n;
     s32 i;
     LinkNode_B8F94(&owner->nodes[0], 0, &owner->nodes[1]);
     LinkNode_B8F94(&owner->nodes[126], &owner->nodes[125], 0);
-    for (i = 1; i < 125; i++) {
-        M2C_FIELD(p, void **, 0x5c) = &owner->nodes[i - 1];
-        M2C_FIELD(p, void **, 0x58) = &owner->nodes[i + 1];
-        M2C_FIELD(p, u32 *, 0x54) = 0;
-        M2C_FIELD(p, u16 *, 0x52) = 0;
-        p += sizeof(FontNodeB8F94);
+    n = &owner->nodes[1];
+    for (i = 1; i < 125; i++, n++) {
+        LinkNode_B8F94(n, &owner->nodes[i - 1], &owner->nodes[i + 1]);
     }
 }
 #pragma opt_strength_reduction off
@@ -12884,10 +12882,9 @@ void fn_800BBD30(s32 arg0) {
     if (i == n) {
         ElemBBD30 *elem;
         ElemBBD30 *array;
-        s32 last;
 
+        n--;
         i--;
-        last = n - 1;
         array = ((ElemBBD30*)state->entries);
         { struct {s32 v;} width;
         s32 height;
@@ -12898,7 +12895,7 @@ void fn_800BBD30(s32 arg0) {
         state->totalWidth = width.v - elem->unk12;
         state->totalHeight = height-elem->unk14; }
         first = array[0].unk0;
-        fn_8037EDD0((s32) array, (s32) (array + 1), last * 0x18);
+        fn_8037EDD0((s32) array, (s32) (array + 1), n * 0x18);
         ((ElemBBD30*)state->entries)[state->row].unk0 = first;
     }
     {
