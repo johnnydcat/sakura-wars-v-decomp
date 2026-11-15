@@ -4886,9 +4886,6 @@ void *fn_801247D4(void *arg0) {
     return arg0;
 }
 
-static const f32 lbl_803BE118[16] = {1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f,1.0f};
-static const f32 lbl_803BE158[4] = {1.0f,1.0f,1.0f,1.0f};
-static const f32 lbl_803BE168[3][4] = {{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f},{1.0f,1.0f,1.0f,1.0f}};
 
 #pragma cplusplus on
 extern "C" void fn_80124870(void *arg0) {
