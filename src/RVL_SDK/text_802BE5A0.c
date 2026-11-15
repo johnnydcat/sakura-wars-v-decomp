@@ -4646,6 +4646,7 @@ void fn_802CA290(u8 chan, u8 *data, void *out) {
     M2C_FIELD(out, s16 *, 4) = (s16)((s16)((s16)(data[4] << 2) & ~3) | (s16)((data[2] >> 4) & 2)) - M2C_FIELD(q, s16 *, 0x876);
     M2C_FIELD(out, s16 *, 6) = (s16)((s16)((s16)(data[5] << 2) & ~3) | (s16)((data[2] >> 5) & 2)) - M2C_FIELD(q, s16 *, 0x878);
 }
+#pragma scheduling reset
 #pragma global_optimizer reset
 #pragma global_optimizer off
 void fn_802CA3A0(u8 chan,u8 *data,void *arg2) {
