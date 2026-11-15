@@ -42,53 +42,6 @@ static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 lo = (x & 0x01010101) + (a & b);
  return lo + ((x & 0xFEFEFEFE) >> 1);
 }
-/* One line (row or column) of the fast IDCT used by fn_8026BE60. */
-static inline void CriIdctLine8026BE60(s16 *p, s32 stride, s32 round, s32 shift) {
-    s32 x6, x4, x3, x2, x0;
-    s32 x7, x5, x1;
-    s32 z13, z12, z11, z10, z5;
-    s32 t13, t12, t11, t10, t3, t2, t1, t0;
-    s32 tmp7, tmp6, tmp5, tmp4;
-
-    x1 = p[stride];
-    x7 = p[stride * 7];
-    x3 = p[stride * 3];
-    x5 = p[stride * 5];
-    x2 = p[stride * 2];
-    x6 = p[stride * 6];
-    x0 = p[0] << 16;
-    x4 = p[stride * 4] << 16;
-
-    z12 = x1 - x7;
-    z10 = x5 - x3;
-    z13 = x3 + x5;
-    z11 = x1 + x7;
-    t12 = x2 - x6;
-    t13 = x6 + x2;
-    z5 = (z10 - z12) * 0xC3EF;
-    tmp7 = (z13 + z11) << 16;
-    tmp6 = z12 * 0x11518 - z5 - tmp7;
-    tmp5 = (z11 - z13) * 0x16A0A - tmp6;
-    tmp4 = -((z5 - z10 * 0x29CF6) + tmp5);
-
-    t10 = x0 + x4;
-    t11 = x0 - x4;
-    t13 <<= 16;
-    t12 = t12 * 0x16A0A - t13;
-    t0 = t10 + t13;
-    t3 = t10 - t13;
-    t1 = t11 + t12;
-    t2 = t11 - t12;
-
-    p[0] = (t0 + tmp7 + round) >> shift;
-    p[stride] = (t1 + tmp6 + round) >> shift;
-    p[stride * 2] = (t2 + tmp5 + round) >> shift;
-    p[stride * 3] = (t3 + tmp4 + round) >> shift;
-    p[stride * 4] = (t3 - tmp4 + round) >> shift;
-    p[stride * 5] = (t2 - tmp5 + round) >> shift;
-    p[stride * 6] = (t1 - tmp6 + round) >> shift;
-    p[stride * 7] = (t0 - tmp7 + round) >> shift;
-}
 typedef struct CriThreads4935C {
  u8 pad0[0x10]; s32 config[7]; u8 pad2C[0x9F8-0x2C];
  u8 stack0[0x1000]; u8 pad19F8[0x318];
