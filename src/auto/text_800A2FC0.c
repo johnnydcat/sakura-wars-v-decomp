@@ -7345,8 +7345,8 @@ s32 *cur;
 u8 *table;
 u32 end;
 u32 offset,size;
-s32 index;
 void *p;
+s32 index;
 s32 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x44)=count;
 if(!count) return 1;
@@ -10850,9 +10850,7 @@ void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
     s32 dir;
     s32 pos;
     s32 color;
-    f32 t;
-    f32 cv;
-    f32 sv;
+    f32 sv,cv,t;
 struct {f32 value;} z;
     u8 *q;
     u8 *p;
@@ -19846,6 +19844,7 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
+#pragma scheduling 604
 M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
