@@ -26033,8 +26033,8 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
         }
     }
     {
+        u8 *rhs, *lhs;
         u8 *w = (u8 *) M2C_FIELD(arg0, void **, 0x8C);
-        u8 *rhs;
         u32 cnt;
         u8 **arr;
         u32 a, b;
@@ -26044,7 +26044,8 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
             for (b = a + 1; b < cnt; b++) {
                 s32 d;
                 rhs=arr[b];
-                d = M2C_FIELD(rhs, s32 *, 0x38) - M2C_FIELD(arr[a], s32 *, 0x38);
+                lhs=arr[a];
+                d = M2C_FIELD(rhs, s32 *, 0x38) - M2C_FIELD(lhs, s32 *, 0x38);
                 { s32 sign=d; d=(u16)d | 0xFFFF0000; if(sign>=0)d=(u16)sign; }
                 if (d < 0x12) {
                     M2C_FIELD(rhs, s32 *, 0x38) = (s32) ((f32) M2C_FIELD(rhs, s32 *, 0x38) + lbl_8057373C);
@@ -37418,12 +37419,12 @@ static inline void *MakeNode_801D0FF0(void *mem, void *owner) {
     }
     return fn_800CC838(mem, (s32)owner, kind);
 }
-static inline s32 NodeKind_801D0FF0(void *owner) {
+static inline void *NodeNew_801D0FF0(void *mem, s32 owner, u32 flags) {
     s32 kind = 4;
-    if (M2C_FIELD(owner, u32 *, 4) & 0x800) {
+    if (flags & 0x800) {
         kind = 5;
     }
-    return kind;
+    return fn_800CC838(mem, owner, kind);
 }
 #pragma pop
 #pragma dont_inline off
@@ -37610,7 +37611,7 @@ extern "C" void fn_801D0FF0(void *arg0) {
         fn_801CFE44(M2C_FIELD(arg0, void **, 0xCC), 1, 1, 0);
         node = fn_8001787C(0x8C);
         if (node) {
-            node = MakeNode_801D0FF0(node, arg0);
+            node = fn_800CC838(node, (s32)arg0, NodeKind_801D0FF0(arg0));
         }
         M2C_FIELD(arg0, void **, 0xD0) = node;
         M2C_FIELD(arg0, s32 *, 0x58)++;
