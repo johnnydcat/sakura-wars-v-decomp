@@ -8237,16 +8237,6 @@ static inline f32 UnitHpRatio_80192DD4(void *p) {
     }
     return r;
 }
-static inline s32 *UnitVoice_80192DD4(void *unit, void *p) {
-    extern f32 lbl_80573430;
-    s32 *voice;
-    if (UnitHpRatio_80192DD4(p) >= lbl_80573430) {
-        voice = (s32 *)((u8 *)unit + 0x5D4);
-    } else {
-        voice = (s32 *)((u8 *)unit + 0x5DC);
-    }
-    return voice;
-}
 static inline s32 UnitSlotValue_80192DD4(void *unit) {
     u32 i;
     void *tbl;
