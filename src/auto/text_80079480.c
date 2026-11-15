@@ -41,7 +41,7 @@ static inline void SetHidden8007(void *arg0,s32 hidden) {
 typedef struct Flags8007 { u32 tag; u32 high:25; u32 hidden:1; u32 low:6; } Flags8007;
 typedef union Color8007 { u32 value; struct { u32 alpha:8; u32 rgb:24; } bits; } Color8007;
 
-static inline u32 SetAlpha8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xFFFFFF; c.bits.alpha=alpha; return c.value; }
+static u32 SetAlpha8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xFFFFFF; c.bits.alpha=alpha; return c.value; }
 static inline Color8007 SetAlphaColor8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xFFFFFF; c.bits.alpha=alpha; return c; }
 
 typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord79;
@@ -1067,7 +1067,8 @@ case 2:other=lbl_805718F8;alpha=M2C_FIELD(arg0,f32*,0x210)/duration;break;
 for(node=(void*)fn_80079A30(arg0,-1);node;node=(void*)fn_80079A64(arg0,(s32)node,-1)){
 if(fn_800787D8(node)<=2U){
 p=M2C_FIELD(node,void**,0xA8);
-M2C_FIELD(p,u32*,116)=SetAlpha8007(M2C_FIELD(p,u32*,116),(s32)(lbl_80571900*other));
+color=SetAlphaColor8007(M2C_FIELD(p,u32*,116),(s32)(lbl_80571900*other));
+M2C_FIELD(p,u32*,116)=color.value;
 color.value=M2C_FIELD(p,u32*,120)&0xFFFFFF;
 color.bits.alpha=(s32)(lbl_80571900*other);
 M2C_FIELD(p,u32*,120)=color.value;
@@ -1079,7 +1080,8 @@ color.bits.alpha=(s32)(lbl_80571900*other);
 M2C_FIELD(p,u32*,128)=color.value;
 }else{
 p=M2C_FIELD(node,void**,0xA8);
-M2C_FIELD(p,u32*,116)=SetAlpha8007(M2C_FIELD(p,u32*,116),(s32)(lbl_80571900*alpha));
+color=SetAlphaColor8007(M2C_FIELD(p,u32*,116),(s32)(lbl_80571900*alpha));
+M2C_FIELD(p,u32*,116)=color.value;
 color.value=M2C_FIELD(p,u32*,120)&0xFFFFFF;
 color.bits.alpha=(s32)(lbl_80571900*alpha);
 M2C_FIELD(p,u32*,120)=color.value;
