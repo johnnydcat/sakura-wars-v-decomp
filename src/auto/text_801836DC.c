@@ -305,8 +305,8 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     u32 index;
     void *prev;
     void *list;
-    list = M2C_FIELD(p, void **, 0x21C);
     prev = M2C_FIELD(p, void **, 0x1BC);
+    list = M2C_FIELD(p, void **, 0x21C);
     M2C_FIELD(p, void **, 0x1C0) = prev;
     if (list == NULL) {
         next = NULL;
@@ -16423,22 +16423,16 @@ void *fn_801A31F0(void*,void*,s32,u8*);
 void fn_8037EEDC(void*,s32,s32);
 extern u8 lbl_804063A8[];
 u32 count;
-u32 magic;
-u32 zero;
-u8 *base;
 void *buf;
 void *obj;
 s32 i;
 fn_801A3E10(arg0,arg1,arg2,arg3,arg4);
-magic=0x544E554D;
-zero=0;
-base=lbl_804063A8;
 count=M2C_FIELD(arg4,u32*,0x4C);
 M2C_FIELD(arg0,u32*,0x4D0)=count;
-M2C_FIELD(arg0,void**,0x10)=base;
-M2C_FIELD(arg0,void**,0x34)=base+0x38;
-M2C_FIELD(arg0,u32*,0)=magic;
-M2C_FIELD(arg0,u32*,0x4CC)=zero;
+M2C_FIELD(arg0,void**,0x10)=lbl_804063A8;
+M2C_FIELD(arg0,void**,0x34)=lbl_804063A8+0x38;
+M2C_FIELD(arg0,u32*,0)=0x544E554D;
+M2C_FIELD(arg0,u32*,0x4CC)=0;
 
 buf=fn_8000D7B8(count*4);
 M2C_FIELD(arg0,void**,0x4CC)=buf;
