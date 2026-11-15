@@ -8471,6 +8471,7 @@ break;
 #pragma pop
 
 #pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_800B24E8(void *arg0){
 void fn_800B1898(void*);s32 fn_803489A0(void*);s32 fn_800B379C(void*,s32);void fn_800B3568(void*);void fn_800B3584(void*,s32);M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800B36EC(s32);void fn_800B36FC(s32);void fn_800B371C(s32);void fn_800B378C(s32);
