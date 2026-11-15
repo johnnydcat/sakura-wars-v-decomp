@@ -387,6 +387,47 @@ M2C_FIELD(arg0,f32*,0xd0)=wc4;
 #pragma pop
 
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+#pragma global_optimizer off
+static inline void InitParticle914D0x(void *arg0,u8 *start,u8 *end,s32 count,f32 v34,f32 v38,f32 v3c,f32 v40,f32 v44,f32 v48,f32 v4c,f32 v50,f32 v30,f32 v28,f32 v24,f32 v20,f32 v1c,f32 v18,f32 v54,f32 v58,f32 v5c,f32 v60,f32 v64,f32 v68,f32 v6c,f32 v70,f32 v9c,f32 v4,f32 v8,f32 vc,f32 v10,s32 a84,s32 a80,s32 a74,s32 a2c,s32 a14) {
+extern const f32 lbl_80575984;
+M2C_FIELD(arg0,void**,0)=start;M2C_FIELD(arg0,void**,8)=end;M2C_FIELD(arg0,s32*,0xC)=0;M2C_FIELD(arg0,s32*,4)=count;
+ SetParticleVec4914D0((Vec4_803922EC*)((u8*)arg0+0x10),v4,v8,vc,v10);
+M2C_FIELD(arg0,s32*,0x24)=a14;
+M2C_FIELD(arg0,f32*,0x28)=v18;
+M2C_FIELD(arg0,f32*,0x2c)=v1c;
+M2C_FIELD(arg0,f32*,0x30)=v20;
+M2C_FIELD(arg0,f32*,0x34)=v24;
+M2C_FIELD(arg0,f32*,0x38)=v28;
+M2C_FIELD(arg0,s32*,0x3c)=a2c;
+M2C_FIELD(arg0,f32*,0x40)=v30;
+M2C_FIELD(arg0,f32*,0x44)=v34;
+M2C_FIELD(arg0,f32*,0x48)=v38;
+M2C_FIELD(arg0,f32*,0x4c)=v3c;
+M2C_FIELD(arg0,f32*,0x50)=v40;
+M2C_FIELD(arg0,f32*,0x54)=v44;
+M2C_FIELD(arg0,f32*,0x58)=v48;
+M2C_FIELD(arg0,f32*,0x5c)=v4c;
+M2C_FIELD(arg0,f32*,0x60)=v50;
+M2C_FIELD(arg0,f32*,0x64)=v54;
+M2C_FIELD(arg0,f32*,0x68)=v58;
+M2C_FIELD(arg0,f32*,0x6c)=v5c;
+M2C_FIELD(arg0,f32*,0x70)=v60;
+M2C_FIELD(arg0,f32*,0x74)=v64;
+M2C_FIELD(arg0,f32*,0x78)=v68;
+M2C_FIELD(arg0,f32*,0x7c)=v6c;
+M2C_FIELD(arg0,f32*,0x84)=v70;
+M2C_FIELD(arg0,s32*,0x88)=a74;
+M2C_FIELD(arg0,s32*,0x8c)=a80;
+M2C_FIELD(arg0,s32*,0x90)=a84;
+M2C_FIELD(arg0,f32*,0xec)=v9c;
+M2C_FIELD(arg0,s32*,0x20)=1;M2C_FIELD(arg0,f32*,0x80)=lbl_80575984;M2C_FIELD(arg0,s32*,0xF4)=0;
+}
+#pragma pop
+
+
 #pragma function_align 4
 static inline s32 StrAppendBuffer(s32 *out, s32 rep, char *data, s32 length) {
     s32 fn_803ACD98();
