@@ -11099,7 +11099,6 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     }
     fn_8039B2D0(0x10);
 }
-#pragma opt_lifetimes reset
 
 M2C_UNK fn_8039BF84(s32 arg0) {
     void fn_8039E270(void);
