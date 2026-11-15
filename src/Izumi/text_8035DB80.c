@@ -4586,6 +4586,8 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
     s32 pass;
     s32 r;
     s32 (*cb)(void *, void *);
+    s32 zero;
+    s32 limit;
 
     ent = M2C_FIELD(arg0, u8 **, 0x19C);
     n = M2C_FIELD(arg0, s32 *, 0x1B0);
@@ -4639,12 +4641,14 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
         ent += 0x10;
     }
     fn_8036365C(M2C_FIELD(arg0, s32 *, 0x19C), M2C_FIELD(arg0, s32 *, 0x1B0));
-    M2C_FIELD(arg0, s32 *, 0x128) = 0;
+    zero = 0;
+    limit = 0x3FF;
+    M2C_FIELD(arg0, s32 *, 0x128) = zero;
     ok = 1;
-    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x130) = 0;
-    M2C_FIELD(arg0, s32 *, 0x188) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18C) = 0x3FF;
+    M2C_FIELD(arg0, s32 *, 0x12C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x130) = zero;
+    M2C_FIELD(arg0, s32 *, 0x188) = zero;
+    M2C_FIELD(arg0, s32 *, 0x18C) = limit;
     fn_8039B2C0();
     if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
         fn_8036F1D4(M2C_FIELD(arg0, s32 *, 0x28));
@@ -5503,6 +5507,7 @@ s32 fn_80365460(void *arg0) {
 
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_80365474(void *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, s32 x, s32 y, u32 clip) {
  u8 fn_80363F84(s32);
  u32 px;
