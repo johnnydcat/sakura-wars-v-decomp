@@ -6,7 +6,7 @@ typedef void *Arg8037E640;
 typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
-typedef s32 Counter80570A20;
+typedef s64 Counter80570A20;
 
 
 #pragma push
