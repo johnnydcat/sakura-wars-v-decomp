@@ -31,12 +31,6 @@ static Vec3 lbl_80407754 = { 1, 1, 1 };
 static Vec3 lbl_80407760 = { 1, 1, 1 };
 static Vec3 lbl_8040776C = { 1, 1, 1 };
 
-static inline void HeapInit801D406C(u32 *heap) {
-    u32 p = heap[0] + 8;
-    heap[2] = p + 0x28;
-    heap[1] = p;
-}
-
 #pragma use_lmw_stmw on
 void fn_801D406C(void) {
     volatile u32 *heap = (volatile u32 *)&lbl_8044B838;
