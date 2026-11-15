@@ -816,6 +816,10 @@ static inline f32 RandAroundP_8003D2D0(const f32 *base, f32 half, f32 range) {
     f32 r = *base - half * lbl_8057124C + fn_8039E128(range);
     return r;
 }
+extern const f32 lbl_805711DC;
+static inline f32 RandAroundP_800398CC(const f32 *base, f32 half, f32 range) {
+    return *base - half * lbl_805711DC + fn_8039E128(range);
+}
 static inline f32 AddHalfP_8003D2D0(const f32 *base, f32 half) {
     f32 r = *base + half * lbl_8057124C;
     return r;
@@ -39544,8 +39548,9 @@ void *fn_80060E50(void *arg0) {
  old1=fn_8035F198(); fn_8035F194(M2C_FIELD(self,u32*,0xAC)&8);
  old2=fn_8035F190(); fn_8035F18C(M2C_FIELD(self,u32*,0xAC)&16);
  old=M2C_FIELD(self,void**,0xA4); result=fn_80060D60(self);
- i=M2C_FIELD(self,u32*,0x10); offset=i*4;
- for(count=M2C_FIELD(M2C_FIELD(self,void**,8),u32*,0);i<count;offset+=4,i++) {
+ i=M2C_FIELD(self,u32*,0x10); count=M2C_FIELD(M2C_FIELD(self,void**,8),u32*,0);
+ offset=i*4;
+ for(;i<count;offset+=4,i++) {
  if(M2C_FIELD(self,s32*,0)<0||i==M2C_FIELD(self,u32*,0)) {
  group=*(void**)((u8*)M2C_FIELD(M2C_FIELD(self,void**,8),void**,4)+offset);
  node=SavedNode80060E50(self,group,i);
