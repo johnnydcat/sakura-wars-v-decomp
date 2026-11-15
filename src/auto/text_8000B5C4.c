@@ -788,7 +788,7 @@ static inline f32 ReadSwapF32(f32 *p) {
 }
 f32 fn_8039E128(f32);
 extern const f32 lbl_805710D8;
-static inline f32 RandAroundP_8002DC58(const f32 *base, f32 range, f32 half) {
+static inline f32 RandAroundP_8002DC58(const f32 *base, f32 half, f32 range) {
     f32 r = fn_8039E128(range);
     return r + (*base - half * lbl_805710D8);
 }
@@ -18463,10 +18463,11 @@ fn_803A12B0(dir,dir,a);
 fn_803A11D0(res,pos,dir);
 goto done;
 case2:
-c=RandAroundP_8002DC58(&pos[2],ReadSwapF32((f32*)(sw+0x28)),ReadSwapF32((f32*)(sw+0x28)));
-b=RandAroundP_8002DC58(&pos[1],ReadSwapF32((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x24)),ReadSwapF32((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x24)));
-a=RandAroundP_8002DC58(&pos[0],ReadSwapF32((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x20)),ReadSwapF32((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x20)));
-res[1]=b;res[2]=c;res[3]=lbl_805710E0;res[0]=a;
+SetVec4_80046DF0(res,
+RandAroundP_8002DC58(&pos[0],ReadSwapF32((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x20)),ReadSwapF32((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x20))),
+RandAroundP_8002DC58(&pos[1],ReadSwapF32((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x24)),ReadSwapF32((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x24))),
+RandAroundP_8002DC58(&pos[2],ReadSwapF32((f32*)(sw+0x28)),ReadSwapF32((f32*)(sw+0x28))),
+lbl_805710E0);
 goto done;
 case3:
 pick=(u32)fn_8039E1C8(6);
