@@ -12320,19 +12320,15 @@ s32 fn_8001F110(void *arg0, u32 arg1) {
 
 #pragma cplusplus on
 extern "C" s32 fn_8001F974(void *, s32, s32, u32, s32);
-static inline void SwapU32At_8001F148(u8 *q) { u32 t = *(u32 *)q; *(u32 *)q = __lwbrx(&t, 0); }
-static inline void SwapF32At_8001F148(u8 *q) { f32 t = *(f32 *)q; u32 s = __lwbrx(&t, 0); *(u32 *)q = s; }
 extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     u32 index;
     void *obj;
-    u8 *p;
 
-    obj = M2C_FIELD(arg0, void **, 0xC);
-    obj = M2C_FIELD(obj, void ***, 0x28)[arg1];
+    obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 0x28)[arg1];
     if (arg2 < M2C_FIELD(obj, u32 *, 0x40)) {
 #define REC (u8 *)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 0x28)[arg1], void ***, 0x44)[arg2]
-#define SWU(off) { u32 t; p = REC; t = *(u32 *)(p + off); *(u32 *)(p + off) = __lwbrx(&t, 0); }
-#define SWF(off) { f32 t; u32 s; p = REC; t = *(f32 *)(p + off); s = __lwbrx(&t, 0); *(u32 *)(p + off) = s; }
+#define SWU(off) { u8 *p = REC; u32 t = *(u32 *)(p + off); *(u32 *)(p + off) = __lwbrx(&t, 0); }
+#define SWF(off) { u8 *p = REC; f32 t = *(f32 *)(p + off); u32 s = __lwbrx(&t, 0); *(u32 *)(p + off) = s; }
         SWU(0) SWU(4) SWU(8)
         SWF(0xC) SWF(0x10) SWF(0x14) SWF(0x18) SWF(0x1C) SWF(0x20) SWF(0x24) SWF(0x28)
         SWF(0x2C) SWF(0x30) SWF(0x34) SWF(0x38) SWF(0x3C) SWF(0x40)
