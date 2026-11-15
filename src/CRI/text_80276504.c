@@ -10562,7 +10562,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma opt_propagation off
 #pragma global_optimizer off
 #pragma optimization_level 3
-#pragma scheduling 604
+#pragma scheduling 750
 #pragma opt_lifetimes off
 #pragma optimization_level 4
 #pragma global_optimizer on
