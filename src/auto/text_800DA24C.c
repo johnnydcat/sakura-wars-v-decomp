@@ -9755,6 +9755,7 @@ break;
 }
 }
 
+#pragma scheduling 604
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma opt_strength_reduction off
