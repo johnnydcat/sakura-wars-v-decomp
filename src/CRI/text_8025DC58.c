@@ -6047,9 +6047,11 @@ dst[16]=AvgPel8025A8D0(x2,y2);
 dst[17]=AvgPel8025A8D0(x3,y3);
 p+=stride;dst+=2;if(i==7)dst+=16;
 }
-break;
+ break;
+ }
 }
-}
+
+#pragma pop
 
 #pragma push
 #pragma scheduling 750
