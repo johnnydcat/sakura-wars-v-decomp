@@ -3283,7 +3283,6 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    s32 zero;
     s32 i;
 
     fn_80298900();
@@ -3306,11 +3305,14 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    zero = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
+        s32 z;
+        z = 0;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = z;
+        z++;
     }
 }
+#pragma peephole reset
 #pragma opt_common_subs reset
 #pragma opt_lifetimes reset
 #pragma opt_common_subs reset
