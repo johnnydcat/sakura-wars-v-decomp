@@ -1363,7 +1363,7 @@ s32 fn_800A3568(s32 arg0, const s32 *arg1, u8 *arg2, u32 arg3) {
     s32 fn_800998A0(s32, void *, s32);
     extern const char lbl_803B8C60[];
     u8 *p;
-    u32 u, size, t, a, b;
+    u32 size, t, u, a, b, sum;
 
     if (arg3 >= 0x10) {
         u = 0x10000000;
@@ -1384,8 +1384,9 @@ s32 fn_800A3568(s32 arg0, const s32 *arg1, u8 *arg2, u32 arg3) {
             b = ((t << 8) & 0xFF0000) | (b & ~0xFF0000);
             b = ((t >> 8) & 0xFF00) | (b & ~0xFF00);
             b = (t >> 24) | (b & ~0xFF);
-            arg3 -= a + b;
-            p += a + b;
+            sum = a + b;
+            arg3 -= sum;
+            p += sum;
             if (arg1[2] != 0) {
                 if (fn_80099F84(arg0 + 0x4C, p, arg3) < 0) goto fail;
                 u = M2C_FIELD(p, u32 *, 8);
@@ -4324,7 +4325,7 @@ typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEnt
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
-    s32 sum;
+    u32 sum;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) {
@@ -7340,6 +7341,7 @@ fail:
 
 #pragma global_optimizer off
 s32 fn_800B01D4(void *arg0,s32 *arg1) {
+#pragma opt_propagation off
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
 void *fn_8000D760(s32);
@@ -7384,6 +7386,7 @@ if(!p || (M2C_FIELD(p,u32 *,4)&0x40000000)) goto fail;
 index+=4;
 cur=fn_800BE5A4(cur);
 }
+#pragma opt_propagation reset
 return 1;
 fail:
 return 0;
@@ -11668,7 +11671,7 @@ u32 magic;
 u8 *d,*e,*base;
 void *font;
 u32 offset, size;
-u32 i;
+s32 i;
 FontOwnerB8F94 *owner=arg0;
 fn_800177E8(arg0,arg1);
 M2C_FIELD(arg0,void**,0x10)=lbl_803EC750;
@@ -11692,10 +11695,19 @@ if(magic!=fn_8037EF34(0x48465052))e=0;
 font=fn_80363E1C(a,b,c,d,e);
 if(!font){fn_800179FC((s32)arg0,(void*)(lbl_803B9640+0x17));goto error;}
 fn_8036491C(fn_80363EEC(font),7);
-LinkNode_B8F94(&owner->nodes[0],0,&owner->nodes[1]);
-LinkNode_B8F94(&owner->nodes[126],&owner->nodes[125],0);
+M2C_FIELD(arg0,void**,0x5c)=0;
+M2C_FIELD(arg0,void**,0x58)=(u8*)arg0+0x60;
+M2C_FIELD(arg0,u32*,0x54)=0;
+M2C_FIELD(arg0,u16*,0x52)=0;
+M2C_FIELD(arg0,void**,0x1604)=(u8*)arg0+0x15b0;
+M2C_FIELD(arg0,u32*,0x1600)=0;
+M2C_FIELD(arg0,u32*,0x15fc)=0;
+M2C_FIELD(arg0,u16*,0x15fa)=0;
 for(i=1;i<125;i++) {
-LinkNode_B8F94(&owner->nodes[i],&owner->nodes[i-1],&owner->nodes[i+1]);
+owner->nodes[i].prev=&owner->nodes[i-1];
+owner->nodes[i].next=&owner->nodes[i+1];
+owner->nodes[i].unk20=0;
+owner->nodes[i].unk1E=0;
 }
 M2C_FIELD(arg0,void**,0x160c)=(u8*)arg0+0x34;
 M2C_FIELD(arg0,u32*,0x1608)=0;
