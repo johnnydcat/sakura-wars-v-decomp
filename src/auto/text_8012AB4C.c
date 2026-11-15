@@ -694,13 +694,15 @@ static inline void AddField24CMask(s32 mask) {
     }
 }
 
-static inline void AddField24CMaskB(s32 mask) {
+static inline void AddField24CMaskB(s32 shift) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     s32 sum;
     s32 flag;
     void *p;
+    s32 mask;
 
+    mask = 1 << shift;
     flag = lbl_8056FF6C;
     if (flag == 0) {
         p = lbl_8056FF68;
@@ -9477,7 +9479,7 @@ b0=M2C_FIELD(arg0,u32*,0xB0);
 ac=M2C_FIELD(arg0,u32*,0xAC);
 M2C_FIELD(arg0,u32*,0xB0)=b0|4;
 M2C_FIELD(arg0,u32*,0xAC)=ac|0x200;
-AddField24CMask(1<<(u32)M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94));
+AddField24CMaskB(1<<M2C_FIELD(M2C_FIELD(arg0,void**,0x4D4),s32*,0x94));
 fn_801C319C(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,s32*,0x88):0);
 M2C_FIELD(lbl_8056FFBC,s32*,8)=0; M2C_FIELD(arg0,s32*,0x4CC)=11;break;
 case 8:
