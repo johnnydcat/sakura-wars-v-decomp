@@ -705,6 +705,10 @@ typedef struct CriRingBuffer42DE4 {
  void (*callback)(s32,s32);
  s32 context;
 } CriRingBuffer42DE4;
+
+static inline s32 CriRingWrap42DE4(s32 pos, s32 size) {
+    return pos % size;
+}
 extern s8 lbl_80472798[];
 extern s8 lbl_80472820[128];
 static inline s32 CriStopState_8027C940(void *arg0) {
