@@ -681,6 +681,12 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
  return *(f32 *)&u;
 }
 
+static inline f32 SwapF32v80047944(f32 v) {
+ u32 u;
+ u = SwapU32p_8004747C(&v);
+ return *(f32 *)&u;
+}
+
 
 
 static inline f32 SwapF32_8004B150(f32 *p) {
@@ -13690,7 +13696,7 @@ s32 arg3;
     M2C_FIELD(arg0, f32 *, 0x18) = f;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
-    M2C_FIELD(arg0, u32 *, 0) = M2C_FIELD(arg0, u32 *, 0) & 0x3FFFFFFF;
+    M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
     return arg0;
 }
 #pragma pop
@@ -15852,7 +15858,7 @@ extern const f32 lbl_80571040;
 SplineState27A10 *self=(SplineState27A10*)arg0;
 Vec80036E70 a,b,dir,camera,uvdir;
 f32 u0,v0,u1,v1;
-f32 width,time,step,frac,denom;
+f32 width,time,step,frac,denom,zero;
 s32 vertexOffset,j,i,index,next;
 u32 raw;
 f32 *p;
@@ -15875,12 +15881,13 @@ else self->index=fn_80381544(time);
 for(i=1;i<self->index;i++)if(!self->valid[i])self->index=i;
 if(self->index>=self->capacity){
 if(self->time-self->previous>=lbl_80571044){
+zero=lbl_80571030;
 for(j=0;j<self->capacity-1;j++){
 ((M2C_UNK (*)(void*,void*))fn_803A1010)(self->posA+j*4,self->posA+(j+1)*4);
 ((M2C_UNK (*)(void*,void*))fn_803A1010)(self->posB+j*4,self->posB+(j+1)*4);
 self->times[j]=self->times[j+1];
-fn_8037ED84(self->nodesA+j*0x58,self->times[j],(self->posA+j*4)[0],(self->posA+j*4)[1],(self->posA+j*4)[2],lbl_80571030,lbl_80571030,lbl_80571030,lbl_80571030,lbl_80571030);
-fn_8037ED84(self->nodesB+j*0x58,self->times[j],(self->posB+j*4)[0],(self->posB+j*4)[1],(self->posB+j*4)[2],lbl_80571030,lbl_80571030,lbl_80571030,lbl_80571030,lbl_80571030);
+fn_8037ED84(self->nodesA+j*0x58,self->times[j],(self->posA+j*4)[0],(self->posA+j*4)[1],(self->posA+j*4)[2],zero,zero,zero,zero,zero);
+fn_8037ED84(self->nodesB+j*0x58,self->times[j],(self->posB+j*4)[0],(self->posB+j*4)[1],(self->posB+j*4)[2],zero,zero,zero,zero,zero);
 }}
 self->index=self->capacity-1;
 raw=M2C_FIELD(self->data,u32*,0x10);
@@ -33901,7 +33908,7 @@ extern "C" void fn_800544A8(void *arg0, s32 arg1) {
                         p1C = &sp1C;
                         p14 = &sp14;
                         pC = &spC;
-                        zero = i = src_off = off = 0;
+                        zero = off = src_off = i = 0;
                         do {
                             temp_r17 = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x2C) + src_off, void **, 0x38), void **, 4), void **, 0), void **, 4);
                             sp64 = M2C_FIELD(temp_r17, f32 *, 0);
@@ -33961,7 +33968,8 @@ extern "C" void fn_800544A8(void *arg0, s32 arg1) {
                             off += 0x5C;
                         } while (i < 4);
                         fn_80054C94(arg0, 0, sp8);
-                        M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0xC) = f31;
+                        temp_r5_5 = M2C_FIELD(arg0, void **, 0x34);
+                        M2C_FIELD(temp_r5_5, f32 *, 0xC) = f31;
                         M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0x10) = f30;
                         M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0x24) = f31;
                         M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0x28) = f28;
@@ -33969,7 +33977,8 @@ extern "C" void fn_800544A8(void *arg0, s32 arg1) {
                         M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0x40) = f30;
                         M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0x54) = f29;
                         M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), f32 *, 0x58) = f28;
-                        temp_r5_8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x48);
+                        temp_r4 = M2C_FIELD(arg0, void **, 0x2C);
+                        temp_r5_8 = M2C_FIELD(temp_r4, u32 *, 0x48);
                         M2C_FIELD(arg0, s32 *, 0x68) = 1;
                         M2C_FIELD(arg0, u32 *, 0x6C) = ABDA_SWAP32(temp_r5_8);
                         return;
