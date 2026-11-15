@@ -695,6 +695,11 @@ static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }
 
+static inline u32 SwapU16Raw(u16 *p) {
+    u16 v = *p;
+    return __lhbrx(&v, 0);
+}
+
 static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
@@ -3092,8 +3097,10 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 a;
-    u16 b;
+    u16 spA;
+    u16 sp8;
+    u32 a;
+    u32 b;
     s32 i;
     u16 *p;
 
@@ -3101,8 +3108,10 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     if (i != 0) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
-            a = SwapU16p(&p[1]);
-            b = SwapU16p(&p[0]);
+            spA = p[1];
+            a = (u16) __lhbrx(&spA, 0);
+            sp8 = p[0];
+            b = (u16) __lhbrx(&sp8, 0);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
