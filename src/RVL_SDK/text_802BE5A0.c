@@ -1489,8 +1489,8 @@ s32 fn_802BECB0(void) {
     extern s32 lbl_80570314;
     u8 buf[28];
     u32 *base=lbl_804A6778;
-    u16 *v = (u16 *)(base + 0x100);
-    u8 *e = (u8 *)(base + 0x106);
+    u16 *v = (u16 *)&lbl_804A6778[0x100];
+    u8 *e = (u8 *)&lbl_804A6778[0x106];
     u8 *p = buf;
     s32 n;
     u32 crc;
@@ -4816,17 +4816,16 @@ memcpy(lbl_804AA450,data+6,16);
 #pragma global_optimizer reset
 
 #pragma global_optimizer off
-#pragma global_optimizer on
 void fn_802CAD90(u8 arg0,u8 *arg1,void *arg2) {
 void fn_802C9480(s32,void**,u32,void*,s32);
 void WPADiDecode(s32,void*,u16,s32);
 M2C_UNK memcpy(void*,void*,s32);
 s32 memcmp(void*,void*,s32);
 void *sp8=arg2;
-u8 lo;
+u8 hi;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-lo=arg1[1];
-M2C_FIELD(arg2,u16*,0)=((arg1[2]<<8)|lo)&0x9F1F;
+hi=arg1[2];
+M2C_FIELD(arg2,u16*,0)=((hi<<8)|arg1[1])&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
