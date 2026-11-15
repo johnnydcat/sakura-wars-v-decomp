@@ -652,18 +652,42 @@ extern u8 lbl_805703D4;
 extern s32 lbl_804AB240[];
 typedef struct VideoRegisterBank { u16 regs[60]; u16 shadow[60]; u8 state[0x34]; } VideoRegisterBank;
 
-extern volatile u32 lbl_80570278;
+static inline void VISetScaleBC100(u16 srcWidth,u16 dispWidth,s32 stereo) {
+ extern volatile u32 lbl_80570278,lbl_8057027C;
+ s32 width=srcWidth;u32 ratio,dirty;
+ if(stereo) width=(u16)width*2;
+ if((u16)width<dispWidth) {
+ ratio=(((u32)(u16)width<<8)+dispWidth-1)/dispWidth;
+ dirty=lbl_80570278;
+ lbl_8057027C|=0x04000000;lbl_80570278=dirty;
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,0x4A)=ratio|0x1000;
+ lbl_8057027C|=0x80;
+ M2C_FIELD(lbl_804A6660,u16*,0x70)=width;
+ lbl_80570278=dirty;
+ } else {
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,0x4A)=0x100;
+ lbl_8057027C|=0x04000000;lbl_80570278=dirty;
+ }
+
+}
 
 static inline s32 VISetControlBA30(const void *timing) {
+extern volatile u32 lbl_80570278,lbl_8057027C;
 s32 stereo;
- u32 hct,reg,dcr; u16 hbe,halfLine;
+ u32 dirty,hct,reg,dcr; u16 hbe,halfLine;
  hct=M2C_FIELD(timing,u16*,0x18);
  halfLine=(u16)(hct>>1);
  hbe=(u16)((s32)hct%2)?M2C_FIELD(timing,u16*,0x1A):0;
+ dirty=lbl_80570278;
+ lbl_8057027C=lbl_8057027C;
+ lbl_80570278=dirty|0x40;
+ dirty=lbl_80570278;
+ lbl_8057027C=lbl_8057027C;
  M2C_FIELD(lbl_804A6660,u16*,0x32)=hbe+1;
- lbl_80570278|=1ull<<(63-0x19);
  M2C_FIELD(lbl_804A6660,u16*,0x30)=(u16)(halfLine+1)|0x1000;
- lbl_80570278|=1ull<<(63-0x18);
+ lbl_80570278=dirty|0x80;
  reg=M2C_FIELD(lbl_804A6660,u16*,2);
  dcr=M2C_FIELD(lbl_804A6660,u16*,0x6C);
  if((u32)(M2C_FIELD(lbl_804A66D8,u32*,0x24)-2)<=1){
