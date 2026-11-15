@@ -262,12 +262,6 @@ static inline void *Actor_FindById(void *manager, u32 id) {
 }
 static inline BOOL IsKind2To6(s32 kind) { BOOL r = 0; if (kind >= 2) { if (kind < 7) { r = 1; } } return r; }
 static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==1; }
-static inline void PlayActorSe_80190DF4(void *actor, f32 f) {
-    extern void *lbl_8056FF88;
-    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
-    BOOL one = Actor_IsOne(actor);
-    fn_801A0C20(M2C_FIELD(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), one ? 0x1B : 0x1A, 0, 1, -1, f);
-}
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
 static inline s32 Actor_CallB4(void *a, void *b) {
     void *vt = M2C_FIELD(a, void **, 0x10);
@@ -7330,7 +7324,6 @@ void fn_80190DF4(void *arg0) {
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
     void *fn_801B38B0(void *, void *, s32, void *);
     void fn_801AFCEC(void *);
-    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
     void *p;
     void *res;
     void *table;
@@ -7451,9 +7444,7 @@ void fn_80190DF4(void *arg0) {
     mgr = lbl_8056FF88;
     fn_801AFCEC(mgr ? M2C_FIELD(mgr, void **, 0x88) : NULL);
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11)) {
-        s32 kind = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C)) ? 0x1B : 0x1A;
-        mgr = lbl_8056FF88;
-        fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), kind, 0, 1, -1, lbl_805733D8);
+        PlayActorSe_80190DF4(M2C_FIELD(arg0, void **, 0x4C), lbl_805733D8);
     }
 }
 
