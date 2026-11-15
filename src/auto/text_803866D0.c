@@ -9607,9 +9607,9 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma auto_inline off
-M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,u32 width,u32 height,s32 mip){
+M2C_UNK fn_80398F60(TextureInfo8F60 *tex,u32 format,s32 dataArg,s32 widthArg,u32 height,s32 mip){
 s32 n9;u32 tiles9,y9,x9;
-u8 *data=(u8*)dataArg;u8 *src;
+u8 *data=(u8*)dataArg;u8 *src;u32 width=widthArg;
 void DCFlushRange(void*,u32);void fn_8039EBFC();
 extern const u16 lbl_803DB640[];extern const u32 lbl_803DB680[];
 u16 plane1[16],plane2[16];
@@ -10542,50 +10542,41 @@ M2C_UNK fn_8039B318(void) {
 #pragma opt_propagation off
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern s32 lbl_8056E020[];
-    u8 *base = (u8 *)lbl_8056E020;
-    u8 *blk;
     u32 mode;
-    s32 v;
-    s32 two;
+    s32 tmp;
 
     *arg0 = 0;
     *arg1 = 1;
-    two = 2;
-    *arg2 = two;
-    blk = base + 0;
-    if (M2C_FIELD(blk, s32 *, 0x5C) != 0) {
-        blk = base + 0x480;
-        if (M2C_FIELD(blk, u32 *, 0xC) & 1) {
-            blk = base + 0x538;
-            mode = M2C_FIELD(blk, u32 *, 0x38);
+    *arg2 = 2;
+    if (lbl_8056E020[0x17] != 0) {
+        if (M2C_FIELD(lbl_8056E020, u32 *, 0x48C) & 1) {
+            mode = M2C_FIELD(lbl_8056E020, u32 *, 0x570);
             if (mode == 2) {
-                *arg1 = two;
-                *arg0 = two;
+                *arg1 = 2;
+                *arg0 = 2;
                 return;
             }
             if (mode == 1) {
-                v = *arg1;
-                *arg2 = v;
-                *arg0 = v;
+                tmp = *arg1;
+                *arg2 = tmp;
+                *arg0 = tmp;
                 return;
             }
-            v = *arg0;
-            *arg2 = v;
-            *arg1 = v;
+            tmp = *arg0;
+            *arg2 = tmp;
+            *arg1 = tmp;
             return;
         }
-        v = *arg0;
-        *arg2 = v;
-        *arg1 = v;
+        tmp = *arg0;
+        *arg2 = tmp;
+        *arg1 = tmp;
         return;
     }
-    blk = base + 0x480;
-    if (M2C_FIELD(blk, u32 *, 0xC) & 1) {
-        blk = base + 0x538;
-        mode = M2C_FIELD(blk, u32 *, 0x38);
+    if (M2C_FIELD(lbl_8056E020, u32 *, 0x48C) & 1) {
+        mode = M2C_FIELD(lbl_8056E020, u32 *, 0x570);
         if (mode == 2) {
-            *arg1 = two;
-            *arg0 = two;
+            *arg1 = 2;
+            *arg0 = 2;
             return;
         }
         if ((s32) mode == 0) {
@@ -16294,12 +16285,14 @@ void fn_803A5854(void *arg0) {
 }
 
 #pragma peephole off
+#pragma scheduling 7450
 f32 fn_803A58AC(s32 arg0, s32 arg1) {
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
+    s32 flag = lbl_80570C2C;
     f32 var_f1;
 
-    if (lbl_80570C2C != 0) {
+    if (flag != 0) {
         var_f1 = (f32) arg0 / lbl_80575C30;
     }
     var_f1 = (f32) arg0 / lbl_80575C30;
@@ -16308,6 +16301,7 @@ f32 fn_803A58AC(s32 arg0, s32 arg1) {
     }
     return var_f1;
 }
+#pragma scheduling reset
 #pragma peephole reset
 M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039EBFC();
@@ -17879,7 +17873,7 @@ void fn_803A966C(void *arg0, void *arg1)
   f32 r;
   f32 g;
   f32 b;
-  if ((arg0 != NULL) && (arg1 != NULL))
+  if (arg0 && arg1)
   {
     r = (f32) (M2C_FIELD(arg1, s32 *, 0x10));
     d = lbl_80575C2C;
