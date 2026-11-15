@@ -10230,7 +10230,7 @@ case 1: b=0;fn_8009429C(arg0,&b);break;
 }
 }
 
-#pragma opt_propagation off
+#pragma global_optimizer off
 void fn_800E6F10(void *arg0) {
     s32 fn_80095D1C(s32);
     s32 fn_80010730(void);
