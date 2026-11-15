@@ -18867,7 +18867,6 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  M2C_FIELD(arg0,f32*,0x3C)=w;M2C_FIELD(arg0,f32*,0x30)=x;M2C_FIELD(arg0,f32*,0x34)=y;M2C_FIELD(arg0,f32*,0x38)=z;}
  }
 }
-#pragma pop
 #pragma cplusplus reset
 
 #pragma dont_inline on
