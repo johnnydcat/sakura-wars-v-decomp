@@ -10419,7 +10419,7 @@ void fn_80249158(void) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_strength_reduction off
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_80249188(void);
 #pragma cplusplus reset
