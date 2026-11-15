@@ -87,7 +87,9 @@ typedef struct {
 } Counts8032;
 typedef struct {
     u32 pad0 : 4;
-    u32 opt : 3;
+    s32 b27 : 1;
+    u32 pad5 : 1;
+    s32 b25 : 1;
     u32 b24 : 1;
     u32 b23 : 1;
     u32 nur : 5;
