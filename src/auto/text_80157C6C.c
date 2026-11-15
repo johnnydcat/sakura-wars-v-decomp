@@ -754,7 +754,7 @@ M2C_FIELD(lastObj,u32*,0xF0)=flags|0x80000000;
 }
 #pragma global_optimizer reset
 #pragma push
-#pragma global_optimizer off
+#pragma optimization_level 2
 void fn_80158A6C(void *arg0, s32 arg1) {
     s32 fn_8019F284(s32, s32);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
