@@ -2408,7 +2408,6 @@ if(arg4) *arg4=((u8*)font+font->widthOffset)[glyph];
 return next;
 }
 #pragma pop
-#pragma global_optimizer reset
 void DCStoreRange(void *, s32);
 void fn_80350180(void *obj, void *srcp, void *dstp) {
     u8 *arg0 = obj;
