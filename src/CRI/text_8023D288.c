@@ -4942,7 +4942,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8232,7 +8232,7 @@ M2C_UNK fn_80244D08(void) {
  extern HookState lbl_80460E38;
  HookState *state = &lbl_80460E38;
  if (state->callbacks[0].fn) {
- state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
+ state->callbacks[0].fn(lbl_80460E48[1]);
  if (state->depth == 0) state->state = 1;
  return state->depth++;
  }
@@ -8265,7 +8265,6 @@ M2C_UNK fn_80244D70(void) {
         }
         cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
-#pragma pop
 }
 #pragma opt_propagation reset
 #pragma opt_propagation reset
@@ -8761,10 +8760,10 @@ void fn_80245CF0(void);
 #pragma cplusplus reset
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state;
+    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
-    if ((state = &lbl_80460E38)->unk0 == 0) {
+    if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
         memset(&state->callbacks[0], 0, 8);
         memset(&state->callbacks[1], 0, 8);
@@ -8788,7 +8787,6 @@ void fn_80245CF0(void) {
 #pragma peephole off
 #pragma opt_propagation off
 #pragma global_optimizer off
-#pragma opt_strength_reduction off
 #pragma cplusplus off
 void fn_80245DA8(void);
 #pragma cplusplus reset
