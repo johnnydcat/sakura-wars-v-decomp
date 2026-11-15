@@ -342,6 +342,7 @@ struct VBinder {
     virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
     virtual void s12();
     virtual void *s13(void *, s32); virtual void *s14(void *, s32);
+    virtual void *s15(void *, s32); virtual void *s16(void *, s32);
 };
 extern "C" { static inline void *CallBinder13(void *p, void *a, s32 b) { return ((VBinder *) p)->s13(a, b); } }
 extern "C" { static inline void *CallBinder14(void *p, void *a, s32 b) { return ((VBinder *) p)->s14(a, b); } }
@@ -3943,7 +3944,7 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                 track=group+*tracks;
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
                 value+=bias;
-                HbmSetColorElement_80324700((HBMAnimatedPane*)arg2,__OSf32tou8(value),track[1]);
+                ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],__OSf32tou8(value));
             }
             break; }
         }
