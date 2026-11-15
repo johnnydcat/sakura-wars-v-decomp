@@ -22916,7 +22916,7 @@ void fn_801AFCEC(void *arg0) {
 }
 
 #pragma opt_common_subs off
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma opt_common_subs off
 f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) {
     extern void *lbl_8056FFBC;
