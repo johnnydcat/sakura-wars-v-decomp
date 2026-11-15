@@ -728,6 +728,8 @@ s32 fn_8016281C(void *arg0) {
     s32 flag;
     s32 state;
     u8 *found;
+    u32 n;
+    u32 cnt;
 
     res = GetResource2816(arg0, 0);
     {
@@ -855,28 +857,25 @@ s32 fn_8016281C(void *arg0) {
         }
     }
     }
-    {
-        u32 n;
-        found = FindStageEntry2816();
-        n = found ? M2C_FIELD(found, u32 *, 4) : 0;
-        if (n >= 2) {
-            state = fn_8019F8C0((u8 *)arg0 + 0x34);
-            flag = 1;
-            if (state == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
-                flag = 0;
-            }
-            if (flag) {
-                M2C_FIELD(arg0, s32 *, 0x1F0) = 1;
-                M2C_FIELD(arg0, s32 *, 0x1F4) = 1;
-                M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
-            }
+    found = FindStageEntry2816();
+    cnt = found ? M2C_FIELD(found, u32 *, 4) : 0;
+    if (cnt >= 2) {
+        state = fn_8019F8C0((u8 *)arg0 + 0x34);
+        flag = 1;
+        if (state == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
+            flag = 0;
         }
-        found = FindStageEntry2816();
-        list = found ? M2C_FIELD(found, u32 **, 8) : NULL;
-        key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
-        for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < n; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
-            if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
+        if (flag) {
+            M2C_FIELD(arg0, s32 *, 0x1F0) = 1;
+            M2C_FIELD(arg0, s32 *, 0x1F4) = 1;
+            M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
         }
+    }
+    found = FindStageEntry2816();
+    list = found ? M2C_FIELD(found, u32 **, 8) : NULL;
+    key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
+    for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < cnt; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
+        if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
     }
     M2C_FIELD(arg0, u32 *, 0x1C8) = list[M2C_FIELD(arg0, u32 *, 0x1C4)];
     return 1;
@@ -9799,7 +9798,7 @@ void fn_801754C8(void *arg0) {
 
 
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 s32 fn_80175520(void *arg0, void *arg1) {
   s32 fn_8000D7B8(s32);
   M2C_UNK fn_8037EEDC(s32,s32,s32);
