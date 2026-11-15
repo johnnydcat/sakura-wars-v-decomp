@@ -645,6 +645,12 @@ static inline void CameraAccumulatePositionAB478(void *dst, struct Quat step) {
  f32 z=M2C_FIELD(dst,f32*,8)+M2C_FIELD(&step,f32*,8);
  M2C_FIELD(dst,f32*,0)=x;M2C_FIELD(dst,f32*,4)=y;M2C_FIELD(dst,f32*,8)=z;
 }
+static inline void CameraAddPositionAB478(void *dst, const void *step) {
+ f32 x=M2C_FIELD(dst,f32*,0)+M2C_FIELD(step,f32*,0);
+ f32 y=M2C_FIELD(dst,f32*,4)+M2C_FIELD(step,f32*,4);
+ f32 z=M2C_FIELD(dst,f32*,8)+M2C_FIELD(step,f32*,8);
+ M2C_FIELD(dst,f32*,0)=x;M2C_FIELD(dst,f32*,4)=y;M2C_FIELD(dst,f32*,8)=z;
+}
 struct V4 {
     f32 x, y, z, w;
 };
