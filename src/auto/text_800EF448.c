@@ -16440,7 +16440,6 @@ M2C_FIELD(arg0,u32*,4)|=0x8000000;
 break;
     }
 }
-#pragma global_optimizer reset
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 #pragma pop
