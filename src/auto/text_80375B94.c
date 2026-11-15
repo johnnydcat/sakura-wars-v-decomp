@@ -6700,6 +6700,7 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     e = a[4] - p[4];
     p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
+#pragma pop
 
 #pragma push
 #pragma opt_lifetimes on
