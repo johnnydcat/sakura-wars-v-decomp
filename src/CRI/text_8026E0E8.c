@@ -6918,14 +6918,18 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
+#pragma push
+#pragma opt_propagation off
 #pragma scheduling 7450
+#pragma opt_strength_reduction off
+#pragma global_optimizer off
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
 
     arg1 = arg2;
     return (((s64) carry + arg0) << 32) | arg1;
 }
-#pragma scheduling reset
+#pragma pop
 
 void fn_80270B50(void) {
     extern volatile s32 lbl_804761B0[];
