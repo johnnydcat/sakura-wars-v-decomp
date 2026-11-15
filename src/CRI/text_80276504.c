@@ -10558,21 +10558,7 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
-#pragma scheduling on
-#pragma opt_propagation off
-#pragma global_optimizer off
-#pragma optimization_level 3
-#pragma scheduling 604
-#pragma opt_lifetimes off
-#pragma optimization_level 4
-#pragma global_optimizer on
-#pragma opt_propagation on
-#pragma opt_lifetimes on
-#pragma opt_propagation off
-#pragma global_optimizer off
-#pragma opt_common_subs off
 #pragma push
-#pragma opt_propagation off
 #pragma cplusplus off
 void fn_8027E92C(s32 arg0, void *arg1);
 #pragma cplusplus reset
@@ -10774,7 +10760,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    M2C_FIELD(arg1, s32 *, 0x2D8) = (s32) M2C_FIELD(arg1, s32 *, 0x2AC);
+    M2C_FIELD(arg1, s32 *, 0x2D8) = *(volatile s32 *)((u8 *)arg1 + 0x2AC);
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;
