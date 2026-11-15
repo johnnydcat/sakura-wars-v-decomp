@@ -4801,29 +4801,22 @@ if(!fn_8037A984(arg0,&cmd4,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x24),M
 
 #pragma global_optimizer off
 s32 fn_8037B180(void *arg0) {
- extern Cmd12 lbl_80439428[];
  extern u8 lbl_803DA160[];
  M2C_UNK fn_80379EB8(void *, ...);
  void *fn_8037CF7C(s32,s32);
  Cmd12 cmd1,cmd2,cmd3,cmd4;
- struct { Cmd12 *p; } src;
- s32 t2,t1,t0;
- struct { u8 *p; } base;
  void *obj;
- struct { s32 value; } state;
- base.p=(u8*)&lbl_80439428;
- state.value=M2C_FIELD(arg0,s32 *,0x38);
- if(state.value==0) goto zero;
- if(state.value==1) goto one;
- if(state.value==2) goto two;
- if(state.value==3) goto three;
- if(state.value==4) return 1;
+ s32 state=M2C_FIELD(arg0,s32 *,0x38);
+ if(state==0) goto zero;
+ if(state==1) goto one;
+ if(state==2) goto two;
+ if(state==3) goto three;
+ if(state==4) return 1;
  return fn_8037AA3C(arg0,1);
 zero:
  if(M2C_FIELD(arg0,s16 *,0x16)==0) {
- M2C_FIELD(arg0,s32 *,0x38)=state.value+1;
- src.p=(Cmd12 *)(base.p+0x78);
- t0=M2C_FIELD(base.p,s32*,0x78); t1=M2C_FIELD(src.p,s32*,4); t2=M2C_FIELD(src.p,s32*,8); M2C_FIELD(&cmd1,s32*,8)=t2; M2C_FIELD(&cmd1,s32*,4)=t1; M2C_FIELD(&cmd1,s32*,0)=t0;
+ M2C_FIELD(arg0,s32 *,0x38)=state+1;
+ cmd1=lbl_804394A0;
  if(!fn_8037A984(arg0,&cmd1,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
  }
@@ -4831,8 +4824,7 @@ one:
  M2C_FIELD(arg0,s32 *,0x38)=1;
  if(M2C_FIELD(arg0,s32 *,0x28)<0) {
  M2C_FIELD(arg0,s32 *,0x38)=2;
- src.p=(Cmd12 *)(base.p+0x84);
- t0=M2C_FIELD(base.p,s32*,0x84); t1=M2C_FIELD(src.p,s32*,4); t2=M2C_FIELD(src.p,s32*,8); M2C_FIELD(&cmd2,s32*,8)=t2; M2C_FIELD(&cmd2,s32*,4)=t1; M2C_FIELD(&cmd2,s32*,0)=t0;
+ cmd2=lbl_804394AC;
  if(!fn_8037A984(arg0,&cmd2,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
  }
@@ -4847,14 +4839,12 @@ two:
  M2C_FIELD(obj,s32 *,8)=M2C_FIELD(arg0,s32 *,0x54);
  M2C_FIELD(obj,s32 *,12)=M2C_FIELD(arg0,s32 *,0x48);
  M2C_FIELD(arg0,s32 *,0x38)++;
- src.p=(Cmd12 *)(base.p+0x90);
- t0=M2C_FIELD(base.p,s32*,0x90); t1=M2C_FIELD(src.p,s32*,4); t2=M2C_FIELD(src.p,s32*,8); M2C_FIELD(&cmd3,s32*,8)=t2; M2C_FIELD(&cmd3,s32*,4)=t1; M2C_FIELD(&cmd3,s32*,0)=t0;
+ cmd3=lbl_804394B8;
  if(!fn_8037A984(arg0,&cmd3,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 three:
- M2C_FIELD(arg0,s32 *,0x38)=state.value+1;
- src.p=(Cmd12 *)(base.p+0x9C);
- t0=M2C_FIELD(base.p,s32*,0x9C); t1=M2C_FIELD(src.p,s32*,4); t2=M2C_FIELD(src.p,s32*,8); M2C_FIELD(&cmd4,s32*,8)=t2; M2C_FIELD(&cmd4,s32*,4)=t1; M2C_FIELD(&cmd4,s32*,0)=t0;
+ M2C_FIELD(arg0,s32 *,0x38)++;
+ cmd4=lbl_804394C4;
  if(!fn_8037A984(arg0,&cmd4,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 }
