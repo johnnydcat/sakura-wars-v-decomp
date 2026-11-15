@@ -745,6 +745,11 @@ static inline void SRTDraw_80050C8C(void *arg0, u8 *mtx, f32 *p, Vec4W_80050C8C 
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void (**)(s32, void *, u32, f32), 0x74)(3, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24), SwapF32p_8004747C(&p[0]));
 }
 
+extern f32 lbl_805713CC;
+static inline s32 Angle_80047690(f32 v) {
+    return fn_80381544(lbl_805713CC * v);
+}
+
 extern const f32 lbl_80571324;
 static inline s32 SwapAngle_80042D48(f32 v) {
     return fn_80381544(lbl_80571324 * v);
@@ -6360,10 +6365,9 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     s32 sprintf(char *,const char *,...);
     extern char lbl_803B6F6C[];
     extern const f32 lbl_80570E4C,lbl_80570E5C;
-
     if(fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==5 || fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==0)
         fn_80013BF8((void*)arg0,0);
-    sprintf((char*)arg0+0x698,lbl_803B6F6C+0x61,arg1,arg2);
+    sprintf((char*)arg0+0x698,(char*)lbl_803B6F6C+0x61,arg1,arg2);
     if(arg4) fn_8022CFE0(M2C_FIELD(arg0,s32*,0x680),(u8*)arg0+0x698);
     else fn_80230050(M2C_FIELD(arg0,s32*,0x680),(u8*)arg0+0x698);
     fn_80231B9C(M2C_FIELD(arg0,s32*,0x680),arg3);
@@ -6376,7 +6380,7 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     }
     M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
     M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
-    fn_80013D00((s32)arg0,0,lbl_80570E4C);
+    fn_80013D00((s32)arg0,0,M2C_FIELD(arg0,f32*,0x68C));
     return 0;
 }
 #pragma pop
@@ -19761,8 +19765,8 @@ extern "C" void fn_80031924(void *arg0) {
 s32 fn_80381544(f32);
 f32 fn_80022DB8(void *,u32);
 extern const f32 lbl_80571144,lbl_80571138;
-void *p;
 f32 t;
+void *p;
 t=fn_80022DB8(arg0,ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x28)));
 t=fn_8039DFA8(fn_80381544(lbl_80571144*(M2C_FIELD(arg0,f32*,0x40)*t+ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x24)))));
 p=M2C_FIELD(arg0,void**,0x2C);
@@ -40199,7 +40203,7 @@ s32 fn_8035F214(s32,void *,void *,s32);
 s32 fn_8035F198(void);
 f32 fn_803A10FC(void *,void *);
 extern const f32 lbl_805716F0;
-void *owner;
+void *owner=(void *)((u32)arg1);
 s32 handle;
 void *next;
 void *shape=arg0;
@@ -40209,7 +40213,6 @@ void *head=arg3;
 f32 sphere[8];
 Vec4_80048EF0 copy,tmp;
 s32 filter;
-owner=arg1;
 handle=M2C_FIELD(owner,s32*,0x30);
 if(!handle) return 0;
 sphere[0]=M2C_FIELD(shape,f32*,0);
