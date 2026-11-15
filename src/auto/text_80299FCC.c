@@ -1955,9 +1955,8 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
 #pragma opt_strength_reduction on
 #pragma push
 #pragma opt_propagation off
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma opt_dead_code on
-#pragma peephole off
 s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
 M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_80342420(s32);s32 fn_80342390(u32,u32,s32);
