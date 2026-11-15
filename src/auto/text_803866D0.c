@@ -885,9 +885,9 @@ static inline u64 SwapU64D3(u64 v) {
 }
 
 static inline u64 SwapU64D4(u64 v) {
-    union { u64 q; u32 w[2]; } r;
     u32 a;
     u32 b;
+    union { u64 q; u32 w[2]; } r;
     a = ((u32 *)&v)[0];
     r.w[1] = SwapU32(a);
     b = ((u32 *)&v)[1];
@@ -4085,8 +4085,8 @@ h0=M2C_FIELD(data,s16*,4); M2C_FIELD(data,s16*,4)=__lhbrx(&h0,0);
 h1=M2C_FIELD(data,s16*,6); M2C_FIELD(data,s16*,6)=__lhbrx(&h1,0);
 f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
-u64 *p;
 union { u64 q; u32 w[2]; } value;
+u64 *p;
 s32 off,half;
 s32 i=0;
 if(M2C_FIELD(data,s16*,4)>0) {
