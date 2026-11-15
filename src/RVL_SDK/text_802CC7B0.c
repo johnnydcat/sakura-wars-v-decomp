@@ -3272,22 +3272,22 @@ M2C_UNK fn_802CFDF0(void) {
 
 #pragma dont_inline off
 void fn_802CFE00(s32 arg0) {
-void fn_802D33E0(s32,...); extern char lbl_804198F4[];
+void WUD_DEBUGPrint(s32,...); extern char lbl_804198F4[];
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
-void fn_8034B0C0(void*); void OSCreateAlarm(void*);
-s64 OSGetTime(void); void fn_8034B030(void*,s64,s64,void(*)(void));
+void OSCancelAlarm(void*); void OSCreateAlarm(void*);
+s64 OSGetTime(void); void OSSetPeriodicAlarm(void*,s64,s64,void(*)(void));
 M2C_UNK memset(void*,s32,s32); M2C_UNK memcpy(void*,void*,s32);
 s32 level,inner,busy;
 u8 count;
 u8 *buf,*address,*name,*key;
 DevLruNode *node; s32 i;
 u8 *base=lbl_804AA480;
-fn_802D33E0((s32)lbl_804198F4);
+WUD_DEBUGPrint((s32)lbl_804198F4);
 level=OSDisableInterrupts();
 inner=OSDisableInterrupts();
 if(!base[12] && !base[13] && base[15]==4 && base[16]==6) {OSRestoreInterrupts(inner);busy=0;}
 else {OSRestoreInterrupts(inner);busy=1;}
-if(busy) fn_8034B0C0(base+0x710);
+if(busy) OSCancelAlarm(base+0x710);
 buf=lbl_804AAD38;
 memset(buf+1,0,0x2bc);
 node=*(DevLruNode**)(lbl_804AA480+0x64);
@@ -3311,7 +3311,7 @@ inner=OSDisableInterrupts();count=lbl_804AA480[0x13];OSRestoreInterrupts(inner);
 lbl_804AC3E0[0]=count;
 } else lbl_804AC3E0[0]=0;
 base[0x11]=1;OSCreateAlarm(base+0x710);
-fn_8034B030(base+0x710,OSGetTime(),(s64)((*(u32*)0x800000F8/4)/1000*10),(void(*)(void))fn_802CF8C0);
+OSSetPeriodicAlarm(base+0x710,OSGetTime(),(s64)((*(u32*)0x800000F8/4)/1000*10),(void(*)(void))fn_802CF8C0);
 base[0x708]=4;OSRestoreInterrupts(level);
 }
 M2C_UNK WUDGetStatus(void);

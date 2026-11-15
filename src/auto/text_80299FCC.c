@@ -2820,7 +2820,7 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 fn_802C5460(s32);
     s32 fn_802C54F0(s32, void *, s32);
     M2C_UNK fn_802BF754(void *, s32, void *, s32, void *);
-    void fn_8034B0C0(void *);
+    void OSCancelAlarm(void *);
     M2C_UNK OSSetAlarm(void *, s64, void *);
     u64 OSGetTime();
     void fn_8029EF20(s32);
@@ -2876,9 +2876,9 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
             arg0->unk8 = 0;
             arg0->flags[1] = 0;
             arg0->flags[2] = 0;
-            fn_8034B0C0(arg0->alarm0);
+            OSCancelAlarm(arg0->alarm0);
             M2C_FIELD(arg0, u8 *, 6) = 0;
-            fn_8034B0C0(arg0->alarm1);
+            OSCancelAlarm(arg0->alarm1);
             M2C_FIELD(arg0, volatile u8 *, 7) = 0;
             arg0->flags[6] = 0;
             arg0->flags[1] = 0;
@@ -2896,14 +2896,14 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
             M2C_FIELD(arg0, u64 *, 0xA0) = OSGetTime();
             M2C_FIELD(arg0, u8 *, 6) = 1;
         }
-        fn_8034B0C0(arg0->alarm1);
+        OSCancelAlarm(arg0->alarm1);
         M2C_FIELD(arg0, u8 *, 7) = 0;
         OSRestoreInterrupts(level);
     }
     if (stop) {
         level = OSDisableInterrupts();
         M2C_FIELD(arg0, u8 *, 7) = 1;
-        fn_8034B0C0(arg0->alarm1);
+        OSCancelAlarm(arg0->alarm1);
         OSSetAlarm(arg0->alarm1, *(u32 *)0x800000F8 / 4, fn_8029EF70);
         OSRestoreInterrupts(level);
     }
@@ -3655,18 +3655,18 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 #pragma opt_common_subs off
 #pragma opt_dead_assignments off
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
-  s32 fn_802A7B20(void);
-  M2C_UNK fn_803519D0(s32);
-  M2C_UNK fn_80351AB0(s32);
-  M2C_UNK fn_802A1520(void *);
-  s32 fn_802A15F0(void *, s32);
-  M2C_UNK fn_802A1450(void *);
+  s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
+  M2C_UNK OSLockMutex(s32);
+  M2C_UNK OSUnlockMutex(s32);
+  M2C_UNK UpdateChannelLength__Q44nw4r3snd6detail8SeqTrackFv(void *);
+  s32 ParseNextTick__Q44nw4r3snd6detail8SeqTrackFb(void *, s32);
+  M2C_UNK Close__Q44nw4r3snd6detail8SeqTrackFv(void *);
   s32 offset;
   void *empty;
   void *slot, *channel;
   s32 busy, i;
   void *p;
-  fn_803519D0(fn_802A7B20()+0x354);
+  OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
   busy=0;
   i=0;
   empty=(void*)busy;
@@ -3675,22 +3675,22 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
    slot=(void *)((u32)arg0+offset);
    channel=M2C_FIELD(slot,void**,0x100);
    if(!channel) continue;
-   fn_802A1520(channel);
-   if(fn_802A15F0(channel,arg1)<0) {
-    fn_803519D0(fn_802A7B20()+0x354);
+   UpdateChannelLength__Q44nw4r3snd6detail8SeqTrackFv(channel);
+   if(ParseNextTick__Q44nw4r3snd6detail8SeqTrackFb(channel,arg1)<0) {
+    OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
     if(i>15) p=NULL; else p=M2C_FIELD(slot,void**,0x100);
-    if(p==NULL) fn_80351AB0(fn_802A7B20()+0x354);
+    if(p==NULL) OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
     else {
-     fn_802A1450(p);
+     Close__Q44nw4r3snd6detail8SeqTrackFv(p);
      M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(slot,void**,0x100));
      M2C_FIELD(slot,void**,0x100)=empty;
-     fn_80351AB0(fn_802A7B20()+0x354);
+     OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
     }
    }
    if(M2C_FIELD(channel,u8*,5)!=0) busy=1;
   }
-  if(busy==0) {fn_80351AB0(fn_802A7B20()+0x354);return 1;}
-  fn_80351AB0(fn_802A7B20()+0x354);
+  if(busy==0) {OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);return 1;}
+  OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
   return 0;
 }
 #pragma pop

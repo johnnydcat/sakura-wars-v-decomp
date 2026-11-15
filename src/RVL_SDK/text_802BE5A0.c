@@ -2401,7 +2401,7 @@ fn_802CC7B0(chan);
 void fn_802C1730(void) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 void OSInitThreadQueue(void*);void OSCreateAlarm(void*);M2C_UNK OSRegisterVersion(s32);
-s64 OSGetTime(void);void fn_8034B030(void*,s64,s64,void(*)(void));
+s64 OSGetTime(void);void OSSetPeriodicAlarm(void*,s64,s64,void(*)(void));
 void fn_802C14B0(s32);void fn_802CC980(s32,...);
 s32 fn_8034AC50(void);u8 fn_8034ACE0(void);
 u8 fn_80358F50(void);u8 fn_80359030(void);u8 fn_80358FC0(void);u8 fn_80359090(void);
@@ -2437,7 +2437,7 @@ v=fn_80359090();volume=v;if(v==0)volume=0;if(v>=127)volume=127;lbl_80570377=volu
 lbl_80570332=0;lbl_80570334=0;lbl_80570336=0;lbl_80570375=0;lbl_80570376=1;*(s8*)&lbl_80570374=-1;lbl_80570368=0;
 OSRegisterVersion((s32)lbl_8056F640);
 if(lbl_80570348)lbl_80570348();if(lbl_8057034C)lbl_8057034C();if(lbl_80570350)lbl_80570350();if(lbl_80570354)lbl_80570354();
-OSCreateAlarm(lbl_804A6CA0);fn_8034B030(lbl_804A6CA0,OSGetTime(),(u64)((*(u32*)0x800000F8/4)/1000),(void(*)(void))fn_802C1490);
+OSCreateAlarm(lbl_804A6CA0);OSSetPeriodicAlarm(lbl_804A6CA0,OSGetTime(),(u64)((*(u32*)0x800000F8/4)/1000),(void(*)(void))fn_802C1490);
 }
 #pragma opt_propagation reset
 void fn_802C1990(void) {
