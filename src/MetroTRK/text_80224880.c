@@ -1020,7 +1020,6 @@ static inline void TRKCopyVector(u32 offset) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma push
-#pragma global_optimizer off
 #pragma opt_lifetimes off
 void fn_8022540C(void) {
     extern u8 gTRKCPUState[1072];
