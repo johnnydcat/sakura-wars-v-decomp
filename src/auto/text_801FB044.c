@@ -218,7 +218,7 @@ s32 fn_801E6190(s32);void fn_801E7A70(s32);void fn_801FB8AC(void*);void fn_801FB
 M2C_UNK fn_8037EDD0(void*,void*,s32);
 extern const f32 lbl_805745C8,lbl_805745CC,lbl_805745D0,lbl_805745D4;
 extern const char lbl_803C8CD8[];extern s32 lbl_8043B948[];
-u32 state,a,sb,sa,b,flags;
+u32 state,a,b,sb,sa,flags;
 void *part,*p,*obj,*resource;
 s32 size,i;
 void *cursor;
