@@ -12390,7 +12390,6 @@ extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     }
     return 0;
 }
-#pragma opt_lifetimes reset
 #pragma cplusplus reset
 
 s32 fn_8001F808(void *arg0, s32 arg1) {
