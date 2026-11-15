@@ -8251,10 +8251,8 @@ void fn_80253520(void *arg0, s32 *arg1, s32 *arg2) {
 M2C_UNK fn_8024E658(s32,...);
 s32 fn_8027F204(void *,s32 *,s32 *);
 extern const char lbl_803D0998[1720];
-s32 stat;
 *arg1=0; *arg2=1;
-if(arg0 == NULL) stat = *arg1; else stat = M2C_FIELD(arg0,s32 *,0);
-if(stat!=1) { fn_8024E658((s32)(lbl_803D0998+0x40D)); return; }
+if((arg0 == NULL ? (s32)arg0 : M2C_FIELD(arg0,s32 *,0))!=1) { fn_8024E658((s32)(lbl_803D0998+0x40D)); return; }
 if(M2C_FIELD(arg0,void **,0x58)) {
 if(fn_8027F204(M2C_FIELD(arg0,void **,0x58),arg1,arg2)) {
 fn_80251E60(-0x135);
@@ -9682,13 +9680,17 @@ s32 fn_802559F8(void *arg0) {
 
     a = (s64 *) arg0;
     b = (s64 *) ((u8 *) arg0 + 0x88);
-    ZeroRange559F8(a, 0, 17);
-    ZeroRange559F8(a, 17, 34);
-    ZeroRange559F8(b, 17, 34);
-    ZeroRange559F8(b, 34, 51);
+#define Z4(p, i) p[i] = 0; p[i + 1] = 0; p[i + 2] = 0; p[i + 3] = 0;
+#define Z17(p, i) Z4(p, i) Z4(p, i + 4) Z4(p, i + 8) Z4(p, i + 12) p[i + 16] = 0;
+    Z17(a, 0)
+    Z17(a, 17)
+    Z17(b, 17)
+    Z17(b, 34)
     create = M2C_FIELD(arg0, CreateFn *, 0xD3C);
-    ZeroRange559F8(b, 51, 68);
-    ZeroRange559F8(b, 68, 79);
+    Z17(b, 51)
+    Z4(b, 68) Z4(b, 72) b[76] = 0; b[77] = 0; b[78] = 0;
+#undef Z17
+#undef Z4
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
     M2C_FIELD(desc, void **, 0x20) = (u8 *) arg0 + 0x300;
