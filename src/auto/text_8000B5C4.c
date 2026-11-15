@@ -880,15 +880,6 @@ static inline void SetScaledVec80047B9C(void *self, f32 *src, f32 t) {
 extern const f32 lbl_805713D8;
 SetVec4_80046DF0(&M2C_FIELD(self,f32 *,0x30),t*SwapF32Pair_8005F35C(src)+lbl_805713D8,t*SwapF32Pair_8005F35C(src+1)+lbl_805713D8,t*SwapF32Pair_8005F35C(src+2)+lbl_805713D8,lbl_805713D8);
 }
-static inline void SetSwingVec_80031924(void *self, u8 *p, f32 t) {
-extern const f32 lbl_80571138;
-t=lbl_80571138+t;
-SetRandomVector((f32*)((u8*)self+0x30),
-t*M2C_FIELD(self,f32*,0x44)+ReadSwapF32((f32*)(p+8)),
-t*M2C_FIELD(self,f32*,0x48)+ReadSwapF32((f32*)(p+0x10)),
-t*M2C_FIELD(self,f32*,0x4C)+ReadSwapF32((f32*)(p+0x18)),
-t*M2C_FIELD(self,f32*,0x50)+ReadSwapF32((f32*)(p+0x20)));
-}
 static inline void SetScaledBiasVec80047B9C(void *self, f32 *src, f32 t, f32 c) {
 SetVec4_80046DF0(&M2C_FIELD(self,f32 *,0x30),t*SwapF32p_8004747C(src)+c,t*SwapF32p_8004747C(src+1)+c,t*SwapF32p_8004747C(src+2)+c,c);
 }
