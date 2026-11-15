@@ -321,7 +321,6 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(level);
     return 0;
 }
-#pragma scheduling reset
 #pragma pop
 void fn_80214B98(void) {
 
