@@ -6160,8 +6160,8 @@ void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
 void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3);
 
 #pragma push
-#pragma global_optimizer off
-#pragma opt_lifetimes on
+#pragma global_optimizer on
+#pragma opt_lifetimes off
 #pragma cplusplus off
 void fn_80249CF4(void);
 #pragma cplusplus reset
@@ -6178,12 +6178,10 @@ void fn_80249CF4(void) {
     extern f32 lbl_8046D100[];
     extern f32 lbl_8046D500[];
     f32 v;
-    f32 u;
     s32 i;
 
     for (i = 0; i < 0x100; i++) {
-        u = (f32)(i - 0x10);
-        v = 1.16438353f * u;
+        v = 1.16438353f * (f32)(i - 0x10);
         lbl_8046C500[i] = 0.5f + v;
         v = -0.391607136f * (f32)(i - 0x80);
         lbl_8046C900[i] = v;
@@ -7079,7 +7077,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut);
 void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     struct P8024 { u8 *p; };
     u8 *src;
-    s32 extra;
+    u32 extra;
     s32 rowSkip;
     s32 j;
     s32 i;
@@ -7092,7 +7090,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     outer = arg1[2] / 4;
     extra = (arg1[3] - arg1[1]) / 4;
     stride = arg0[3];
-    rowSkip = stride*3;
+    rowSkip = stride*4-stride;
     src = (u8 *) arg0[0];
     dest = (u32 *) arg1[0];
     for (j = 0; j < outer; j++) {
