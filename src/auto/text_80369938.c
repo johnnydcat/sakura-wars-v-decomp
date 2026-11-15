@@ -2223,6 +2223,10 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 #pragma optimization_level 3
 #pragma cplusplus off
 #pragma cplusplus reset
+#pragma push
+#pragma dont_inline off
+static inline f32 ToF32_8036B320(f64 v) { f32 r = (f32)v; return r; }
+#pragma pop
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
 
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
@@ -3839,7 +3843,7 @@ SetBoxVertex(buf+56,low[0],high[1],high[2]);
 buf[59]=lbl_8057571C;
 SetBoxVertex(buf+60,high[0],high[1],high[2]);
 buf[63]=lbl_8057571C;
-saved=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32);
+saved=M2C_FIELD(M2C_FIELD((short)ctx,void **,0x120),s32 *,32);
 fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=color;
 r1=fn_80362440(buf,10,arg1);
