@@ -2314,6 +2314,12 @@ void fn_80185554(void *arg0) {
 }
 
 void fn_801855E0(void *arg0) {
+    typedef struct PadEntry {
+        f32 x;
+        f32 y;
+        f32 z;
+        u8 unk_0xC[0x1C];
+    } PadEntry;
     M2C_UNK fn_8001AAF0(s32);
     void fn_8018727C(void *);
     void fn_8018747C(void *);
@@ -2327,15 +2333,15 @@ void fn_801855E0(void *arg0) {
     extern void *lbl_8056FFC8;
     s32 offset;
     u32 i;
-    void *elem;
+    PadEntry *elem;
     void *obj;
     s32 item;
     u32 flags;
     u32 kind;
-    u32 index;
     s32 sum;
     f32 scale;
     f32 end, start, rate;
+    u32 index;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
         if (lbl_805732FC != M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 8)) {
@@ -2355,19 +2361,19 @@ void fn_801855E0(void *arg0) {
             obj = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
             if (obj != NULL) {
                 index = M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF;
-                elem = (u8 *) M2C_FIELD(obj, void **, 0x40) + index * 0x28;
+                elem = &((PadEntry *) M2C_FIELD(obj, void **, 0x40))[index];
             } else {
                 elem = NULL;
             }
             scale = ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000
                 ? lbl_805732FC : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50));
-            M2C_FIELD(arg0, s32 *, 0x8C) += fn_80381544(lbl_80573300 * (M2C_FIELD(elem, f32 *, 0) * scale));
+            M2C_FIELD(arg0, s32 *, 0x8C) += fn_80381544(lbl_80573300 * (elem->x * scale));
             scale = ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000
                 ? lbl_805732FC : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50));
-            M2C_FIELD(arg0, s32 *, 0x90) += fn_80381544(lbl_80573300 * (M2C_FIELD(elem, f32 *, 4) * scale));
+            M2C_FIELD(arg0, s32 *, 0x90) += fn_80381544(lbl_80573300 * (elem->y * scale));
             scale = ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000
                 ? lbl_805732FC : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50));
-            sum = M2C_FIELD(arg0, s32 *, 0x94) + fn_80381544(lbl_80573300 * (M2C_FIELD(elem, f32 *, 8) * scale));
+            sum = M2C_FIELD(arg0, s32 *, 0x94) + fn_80381544(lbl_80573300 * (elem->z * scale));
             M2C_FIELD(arg0, s32 *, 0x94) = sum;
             M2C_FIELD(arg0, s32 *, 0x88) = (M2C_FIELD(arg0, s32 *, 0x8C) != 0 || M2C_FIELD(arg0, s32 *, 0x90) != 0 || sum != 0);
         }
@@ -2388,6 +2394,7 @@ void fn_801855E0(void *arg0) {
         }
     }
 }
+#pragma opt_propagation on
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
