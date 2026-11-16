@@ -13811,6 +13811,10 @@ s32 fn_80022970(void) {
     extern s32 lbl_8056FDB8;
     return lbl_8056FDB8;
 }
+#pragma push
+#pragma inline all
+static inline s32 Zero80022978(void) { return 0; }
+#pragma pop
 
 #pragma cplusplus off
 #pragma scheduling 750
@@ -13857,10 +13861,12 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     void *p;
+    f32 f;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    f = 0.0f;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
@@ -13868,7 +13874,7 @@ s32 arg3;
     M2C_FIELD(arg0, void **, 8) = p;
     M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
     M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
-    M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x18) = f;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
@@ -39658,7 +39664,7 @@ void *fn_80060E50(void *arg0) {
  old1=fn_8035F198(); fn_8035F194(M2C_FIELD(self,u32*,0xAC)&8);
  old2=fn_8035F190(); fn_8035F18C(M2C_FIELD(self,u32*,0xAC)&16);
  old=M2C_FIELD(self,void**,0xA4); result=fn_80060D60(self);
- i=M2C_FIELD(self,u32*,0x10); count=GroupCount80060E50(self);
+ i=M2C_FIELD(self,u32*,0x10); count=M2C_FIELD(M2C_FIELD(self,void**,8),u32*,0);
  offset=i*4;
  for(;i<count;offset+=4,i++) {
  if(M2C_FIELD(self,s32*,0)<0||i==M2C_FIELD(self,u32*,0)) {
@@ -45534,8 +45540,8 @@ case 21:
 
 if(obj) {
  value130=M2C_FIELD(arg0,VValue**,0x10C)->v13();s32 index=fn_800B4718(&value130);if(index<0) index=0;
- out=(f32*)obj;
- out += index;
+ control=(u8*)obj;
+ out=(f32*)(control+index*4);
  {VValue *ctl=M2C_FIELD(arg0,VValue**,0x110);set23[0]=(M2C_FIELD(out,u32*,0x74)>>24);set23[1]=1;ctl->v14(set23);}
  {VValue *ctl=M2C_FIELD(arg0,VValue**,0x114);set24[0]=(M2C_FIELD(out,u32*,0x74)&255);set24[1]=1;ctl->v14(set24);}
  {VValue *ctl=M2C_FIELD(arg0,VValue**,0x118);set25[0]=((M2C_FIELD(out,u32*,0x74)>>8)&255);set25[1]=1;ctl->v14(set25);}
