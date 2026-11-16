@@ -6,7 +6,6 @@ typedef void *Arg8037E640;
 typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
-static inline void StoreF32D8036(f32 *p, f64 v) { *p = v; }
 
 
 #pragma push
