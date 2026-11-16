@@ -438,11 +438,6 @@ M2C_FIELD(obj,u32*,4)|=0x8000;resultDone=0;fn_8009429C(obj,&resultDone);break;
 }
 #pragma auto_inline reset
 
-static inline void *NextChunk_8007DF10(void *chunk, u32 tag) {
-    void *fn_800A8D38(void *, s32, s32, s32);
-    return fn_800A8D38(chunk, tag + 0x4341, 1, 0);
-}
-
 #pragma opt_propagation off
 void fn_8007DF10(void *arg0) {
     void *fn_8001787C(s32);
