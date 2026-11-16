@@ -1,5 +1,16 @@
 /* Functions from 0x800DA24C to 0x800EF3E4, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 InitMenuItemE26B0(void *self, s32 index, const s8 *row) {
+    s32 entryType = row[1];
+    u8 raw = ((const u8*)row)[0];
+    M2C_FIELD((u8*)self+index*16,s32*,0xA0)=entryType;
+    return (s8)raw;
+}
+#pragma pop
+
 /* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
 u32 data_803ED5F8[9] = { 0x00000000, 0xFFFFFFFF, 0x800DA50C, 0x00000000, 0xFFFFFFFF, 0x800DA68C, 0x00000000, 0xFFFFFFFF, 0x800DA7B8 };
 #pragma cplusplus on
@@ -8302,7 +8313,7 @@ void fn_800E26B0(void *arg0) {
     s32 type;
     s32 value;
     s32 idx;
-    s32 off;
+s32 *entry;
     s32 count;
     s32 a, done;
     s32 entryId, entryType;
@@ -8376,10 +8387,10 @@ void fn_800E26B0(void *arg0) {
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, p);
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
-                off = idx * 0x10;
                 entryType=q[1];
                 rawId=((u8*)q)[0];
-                M2C_FIELD((u8 *)arg0 + off, s32 *, 0xA0) = (s8)entryType;
+                entry=(s32*)arg0+idx*4;
+entry[0xA0/4]=entryType;
                 entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
@@ -9187,9 +9198,9 @@ if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
 {
 void *data,*rs,*map;
-data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
+data=((void*(*)(u32*,s32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
-rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
+rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41420000|0x5253,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 map=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x4c54484d,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
@@ -9793,6 +9804,7 @@ void fn_800E5C68(s32 arg0) {
     struct Str *p;
     s32 ko;
     s32 offset;
+    s32 base;
     const ItemTable803BB5B8 *e;
     s32 n, i, j, k;
 
@@ -9800,11 +9812,12 @@ void fn_800E5C68(s32 arg0) {
     n = (e->count + 8) / 9;
     fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
-    for (i = 0; i < n;) {
+    for (i = 0; i < n; i++) {
+        base = i * 0x7E;
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
         for (j = 0; j < 3; j++) {
             str = NULL;
-            offset = i * 0x7E + j * 0x2A;
+            offset = base + j * 0x2A;
             for (k = 0, ko = 0; k < 3; k++, ko += 0xE) {
                 if (fn_800785A0(*(s16 *)&t.value[ko + offset]) != 0) {
                     fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&t.value[ko + offset]);
@@ -9818,7 +9831,6 @@ void fn_800E5C68(s32 arg0) {
                 fn_8037D0E8(p, 0);
             }
         }
-        i++;
     }
     fn_8000ECA8(lbl_803BB628 + 0x54);
 }
