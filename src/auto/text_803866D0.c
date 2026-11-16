@@ -3701,8 +3701,8 @@ extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
 u32 type = M2C_FIELD(arg0,u32*,0)>>28;
 s32 mode;
-lbl_80570AF0 = type;
 mode = 0;
+lbl_80570AF0 = type;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -12873,43 +12873,43 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma push
 #pragma opt_store_scheduling on
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
- s32 index;
- f32 temp1;
- union {u32 i; f32 f;} swap1;
- f32 temp2;
- union {u32 i; f32 f;} swap2;
- f32 s=scale;
- f32 *arg0=(f32*)dst;
- f32 t=time;
- u64 bits=M2C_FIELD(arg1,u64*,0);
- s32 *curves=M2C_FIELD(arg1,s32**,8);
- f32 *values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&t);
- if(curves==0) {
- while(bits != 0) {
- if(bits & 0x8000000000000000ULL) {
- temp1=*values;
- swap1.i=__lwbrx(&temp1,0);
- *arg0=swap1.f;
- values++;
- }
- bits <<= 1; arg0++;
- }
- } else {
- while(bits != 0) {
- if(bits & 0x8000000000000000ULL) {
- f32 sum;
- temp2=*values;
- swap2.i=__lwbrx(&temp2,0);
- *arg0=swap2.f;
- {s32 curve=*curves;
- if(curve) { sum=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,s); *arg0=*arg0+sum; }
- }
- curves++; values++;
- }
- bits <<= 1; arg0++;
- }
- }
+  s32 index;
+  f32 temp1;
+  union {u32 i; f32 f;} swap1;
+  f32 temp2;
+  union {u32 i; f32 f;} swap2;
+  f32 s=scale;
+  f32 *arg0=(f32*)dst;
+  f32 t=time;
+  u64 bits=M2C_FIELD(arg1,u64*,0);
+  s32 *curves=M2C_FIELD(arg1,s32**,8);
+  f32 *values=M2C_FIELD(arg1,f32**,12);
+  fn_8039ADDC(&index,&t);
+  if(curves==0) {
+  while(bits != 0) {
+  if(bits & 0x8000000000000000ULL) {
+  temp1=*values;
+  swap1.i=__lwbrx(&temp1,0);
+  *arg0=swap1.f;
+  values++;
+  }
+  bits <<= 1; arg0++;
+  }
+  } else {
+  while(bits != 0) {
+  if(bits & 0x8000000000000000ULL) {
+  f32 sum;
+  temp2=*values;
+  swap2.i=__lwbrx(&temp2,0);
+  *arg0=swap2.f;
+  {s32 curve=*curves;
+  if(curve) { sum=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,s); *arg0=*arg0+sum; }
+  }
+  curves++; values++;
+  }
+  bits <<= 1; arg0++;
+  }
+  }
 }
 
 #pragma dont_inline on
@@ -18366,22 +18366,22 @@ case 352321536:p+=4;goto success;
 case 385875968:p+=4;goto success;
 case 0x20000000:
 maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); M2C_FIELD(state,u32*,0x14)=mask;
-M2C_FIELD(state,u8*,24)=(u8)(mask>>0)&3;
-M2C_FIELD(state,u8*,25)=(u8)(mask>>2)&3;
-M2C_FIELD(state,u8*,26)=(u8)(mask>>4)&3;
-M2C_FIELD(state,u8*,27)=(u8)(mask>>6)&3;
-M2C_FIELD(state,u8*,28)=(u8)(mask>>8)&3;
-M2C_FIELD(state,u8*,29)=(u8)(mask>>10)&3;
-M2C_FIELD(state,u8*,30)=(u8)(mask>>12)&3;
-M2C_FIELD(state,u8*,31)=(u8)(mask>>14)&3;
-M2C_FIELD(state,u8*,32)=(u8)(mask>>16)&3;
-M2C_FIELD(state,u8*,33)=(u8)(mask>>18)&3;
-M2C_FIELD(state,u8*,34)=(u8)(mask>>20)&3;
-M2C_FIELD(state,u8*,35)=(u8)(mask>>22)&3;
-M2C_FIELD(state,u8*,36)=(u8)(mask>>24)&3;
-M2C_FIELD(state,u8*,37)=(u8)(mask>>26)&3;
-M2C_FIELD(state,u8*,38)=(u8)(mask>>28)&3;
-M2C_FIELD(state,u8*,39)=(u8)(mask>>30)&3;
+M2C_FIELD(state,u8*,24)=(mask>>0)&3;
+M2C_FIELD(state,u8*,25)=(mask>>2)&3;
+M2C_FIELD(state,u8*,26)=(mask>>4)&3;
+M2C_FIELD(state,u8*,27)=(mask>>6)&3;
+M2C_FIELD(state,u8*,28)=(mask>>8)&3;
+M2C_FIELD(state,u8*,29)=(mask>>10)&3;
+M2C_FIELD(state,u8*,30)=(mask>>12)&3;
+M2C_FIELD(state,u8*,31)=(mask>>14)&3;
+M2C_FIELD(state,u8*,32)=(mask>>16)&3;
+M2C_FIELD(state,u8*,33)=(mask>>18)&3;
+M2C_FIELD(state,u8*,34)=(mask>>20)&3;
+M2C_FIELD(state,u8*,35)=(mask>>22)&3;
+M2C_FIELD(state,u8*,36)=(mask>>24)&3;
+M2C_FIELD(state,u8*,37)=(mask>>26)&3;
+M2C_FIELD(state,u8*,38)=(mask>>28)&3;
+M2C_FIELD(state,u8*,39)=(mask>>30)&3;
 M2C_FIELD(state,s32*,0x28)=1; p+=8;goto success;
 case 0x30000000:
 src=p;dst=(u8*)state;values=rowv;
@@ -21776,3 +21776,11 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2) {
     node[1] = (s32)rep;
 }
 #pragma use_lmw_stmw reset
+#pragma push
+#pragma pool_data off
+const Data803DB500 lbl_803DB500 = {
+{{{{0,0,1}},{{2,2,3}},{{4,4,5}},{{6,6,7}}}},
+{{10,19,60}},{{1,1,45}},{{0,0,48}},0,
+{{{{1,4,30}},{{1,5,33}},{{1,6,60}},{{1,7,60}}}}
+};
+#pragma pop
