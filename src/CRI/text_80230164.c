@@ -2686,40 +2686,36 @@ void fn_80230F34(void *arg0, s32 *arg1, s32 *arg2) {
  M2C_UNK fn_80237FF8(s32);
  extern const u8 lbl_803CB488[];
  extern s32 lbl_80450E24[];
- CriUpdateState *state;
+ struct { CriUpdateState *p; } state;
  s32 spC, sp8;
- f32 diff, a, b, c;
+ f32 diff;
  s32 saved, updates, scaled;
  u8 mode;
- state=&lbl_80453638;
+ state.p=&lbl_80453638;
  if (!arg0 || !arg1 || !arg2) { fn_80237FF8((s32)(lbl_803CB488+0x14B)); return; }
- if (!state->unk20) { fn_80230D78(arg0,arg1,arg2); return; }
- M2C_FIELD(state,f32*,0x40)=0.0f;
+ if (!state.p->unk20) { fn_80230D78(arg0,arg1,arg2); return; }
+ M2C_FIELD(state.p,f32*,0x40)=0.0f;
  mode=M2C_FIELD(arg0,u8*,1);
  if ((u8)(mode-3)<=1U) {
  if (!M2C_FIELD(arg0,s8*,0x72)) *arg1=M2C_FIELD(arg0,s32*,0x9C)+(lbl_80450E24[0]-M2C_FIELD(arg0,s32*,0xA0))*100;
  else *arg1=M2C_FIELD(arg0,s32*,0x9C);
  fn_80230D78(arg0,&spC,&sp8);
- diff=1000.0f*((f32)spC/(f32)sp8-(f32)*arg1/(f32)M2C_FIELD(state,s32*,0x38));
- M2C_FIELD(state,f32*,0x40)=diff;
+ diff=1000.0f*((f32)spC/(f32)sp8-(f32)*arg1/(f32)M2C_FIELD(state.p,s32*,0x38));
+ M2C_FIELD(state.p,f32*,0x40)=diff;
  if(diff>60.0f||diff<-60.0f){
- if(lbl_8040C3FC==1U){saved=state->unk20;state->unk20=0;fn_80230F34(arg0,&spC,&sp8);updates=M2C_FIELD(state,s32*,0x3C);state->unk20=saved;M2C_FIELD(state,s32*,0x3C)=updates+1;}
- M2C_FIELD(arg0,s32*,0x9C)=__cvt_fp2unsigned((f32)M2C_FIELD(state,s32*,0x38)*((f32)spC/(f32)sp8));
+ if(lbl_8040C3FC==1U){saved=state.p->unk20;state.p->unk20=0;fn_80230F34(arg0,&spC,&sp8);updates=M2C_FIELD(state.p,s32*,0x3C);state.p->unk20=saved;M2C_FIELD(state.p,s32*,0x3C)=updates+1;}
+ M2C_FIELD(arg0,s32*,0x9C)=__cvt_fp2unsigned((f32)M2C_FIELD(state.p,s32*,0x38)*((f32)spC/(f32)sp8));
  M2C_FIELD(arg0,s32*,0xA0)=lbl_80450E24[0];
  }
  }else if((s8)mode==5){
  spC=fn_8022E65C(M2C_FIELD(arg0,void**,4));
  sp8=fn_8022E63C(M2C_FIELD(arg0,void**,4));
  scaled=spC*(16/((s32(*)(void*))fn_8022E64C)(M2C_FIELD(arg0,void**,4)));
- a=(f32)M2C_FIELD(state,s32*,0x38);
- b=(f32)scaled;
- c=(f32)sp8;
- spC=scaled;
- *arg1=(s32)(a*(b/c));
- *arg1=M2C_FIELD(arg0,s32*,0x9C)+*arg1+1;
+ *arg1=(s32)((f32)M2C_FIELD(state.p,s32*,0x38)*((f32)(spC=scaled)/(f32)sp8));
+ *arg1+=M2C_FIELD(arg0,s32*,0x9C)+1;
  }else *arg1=0;
  *arg1+=M2C_FIELD(arg0,s32*,0x88);
- *arg2=M2C_FIELD(state,s32*,0x38);
+ *arg2=M2C_FIELD(state.p,s32*,0x38);
 }
 #pragma global_optimizer reset
 #pragma cplusplus off
