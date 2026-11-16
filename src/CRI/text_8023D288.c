@@ -8304,7 +8304,6 @@ M2C_UNK fn_80244D70(void) {
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
     HookCallback *cb = &state->callbacks[1];
-#pragma peephole off
 
     if (cb->fn != NULL) {
         state->depth = state->depth - 1;
@@ -8316,7 +8315,6 @@ M2C_UNK fn_80244D70(void) {
         }
         cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
-#pragma peephole reset
 #pragma pop
 }
 #pragma pop
@@ -8860,8 +8858,8 @@ void fn_80245CF0(void);
 #pragma peephole 3
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    struct { s32 *p; } counts;
     HookState *state = &lbl_80460E38;
+    struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
@@ -10459,7 +10457,7 @@ void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_8024909C(void) {
-    typedef struct { s32 head; s32 unk4; s32 value; s32 unkC; } Sub;
+    typedef struct { s32 head; u8 pad[0x14]; s32 value; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     void fn_80244ED8();
