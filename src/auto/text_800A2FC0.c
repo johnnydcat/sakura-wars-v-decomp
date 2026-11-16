@@ -4329,7 +4329,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 sum;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
-    for (i = 0; i < entry->count; i++) {
+    for (i = 0; entry->count > i; i++) {
         sum += entry->items[i].value;
     }
     return sum;
@@ -5405,14 +5405,16 @@ s32 fn_800AC080(void *arg0) {
 extern "C" void fn_800AC0A4(void *arg0) {
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
 
-    if (child) {
+    if (child != NULL) {
         delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000 && M2C_FIELD(arg0, void **, 0x3C) != NULL) {
-        fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-        M2C_FIELD(arg0, void **, 0x3C) = NULL;
-        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+        }
     }
 }
 #pragma pop
@@ -5638,13 +5640,13 @@ void fn_800AC6A4(void *arg0) {
     C16 colors;
     f32 rect[4];
     f32 pt[4];
-    void *mtx;
+    f32 (*mtx)[4];
     void *data;
     s32 lastTex;
     f32 w, h;
     f32 scaleX, scaleY, scale;
     f32 rad;
-    s32 i, j, k, hasTex, cull, multi, nquads, ntris, a, b, n;
+    s32 i, j, k, cull, multi, nquads, ntris, a, b, n;
     u32 tex0, tex1;
     f32 texWidth, texHeight;
     u32 col;
@@ -5699,14 +5701,14 @@ void fn_800AC6A4(void *arg0) {
     w = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), f32 *, 0x44);
     h = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), f32 *, 0x48);
     fn_800B3E2C(rect, 0);
-    mtx = (u8 *)arg0 + 0x14;
-    scaleY = fn_8039DF20(M2C_FIELD(mtx, f32 *, 4) * M2C_FIELD(mtx, f32 *, 4) + M2C_FIELD(mtx, f32 *, 0x14) * M2C_FIELD(mtx, f32 *, 0x14));
-    scaleX = fn_8039DF20(M2C_FIELD(mtx, f32 *, 0) * M2C_FIELD(mtx, f32 *, 0) + M2C_FIELD(mtx, f32 *, 0x10) * M2C_FIELD(mtx, f32 *, 0x10));
+    mtx = (f32 (*)[4])((u8 *)arg0 + 0x14);
+    scaleY = fn_8039DF20(mtx[0][1] * mtx[0][1] + mtx[1][1] * mtx[1][1]);
+    scaleX = fn_8039DF20(mtx[0][0] * mtx[0][0] + mtx[1][0] * mtx[1][0]);
     scale = fn_8039DF20(scaleX * scaleY);
-    hasTex = 1;
+    k = 1;
     if ((M2C_FIELD(arg0, u32 *, 0x84) >> 24) == 0 && (M2C_FIELD(arg0, u32 *, 0x88) >> 24) == 0 &&
         (M2C_FIELD(arg0, u32 *, 0x8C) >> 24) == 0 && (M2C_FIELD(arg0, u32 *, 0x90) >> 24) == 0) {
-        hasTex = 0;
+        k = 0;
         if (!(M2C_FIELD(arg0, u8 *, 0x120) & 0x80)) return;
     }
     lastTex = -1;
@@ -5715,7 +5717,7 @@ void fn_800AC6A4(void *arg0) {
     strip = hdr + M2C_FIELD(hdr, s32 *, 4);
     fn_8036E2B0();
     fn_8036E4CC(3, 1);
-    if (hasTex) {
+    if (k) {
         col = M2C_FIELD(arg0, u32 *, 0x84);
         multi = 0;
         if (col != M2C_FIELD(arg0, u32 *, 0x88)) {
@@ -7354,9 +7356,9 @@ M2C_UNK fn_8037EDD0(s32,s32,s32);
 s32 *fn_800BE5A4(s32 *);
 s32 *cur;
 u8 *table;
-void *p;
 u32 end;
 u32 offset,size;
+void *p;
 s32 index;
 s32 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x44)=count;
@@ -7375,11 +7377,10 @@ offset=((u32)arg1[2])<<24;
 offset=((((u32)arg1[2])<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((((u32)arg1[2])>>8)&0xff00)|(offset&0xffff00ff);
 offset=(((u32)arg1[2])>>24)|(offset&0xffffff00);
-index=0;
 cur=(s32 *)((u8 *)arg1+offset);
 size=((((u32)arg1[1])>>24)|((((u32)arg1[1])>>8)&0xff00))|((((u32)arg1[1])<<24)|((((u32)arg1[1])<<8)&0xff0000));
 end=size+(u32)cur;
-while(cur && (u32)cur<end) {
+for(index=0;cur && (u32)cur<end;) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
 else {
 p=fn_8000D760(0x48);
@@ -8223,6 +8224,14 @@ static inline void State800B1AF8_1(void *arg0) { fn_800B3584(arg0, 1); }
 #pragma optimization_level 4
 #pragma peephole off
 void fn_800B1AF8(void *arg0) {
+    void fn_800B1B50(void *);
+    void fn_800B24E8(void *);
+    void fn_800B2EC4(void *);
+    void fn_800B329C(void *);
+    void fn_800B3514(void);
+    void fn_800B3518(void);
+    void fn_800B351C(void);
+    void fn_800B3584(void *, s32);
     switch (M2C_FIELD(arg0, u32 *, 0x38)) {
     case 0:
         goto done;
@@ -10434,7 +10443,7 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
@@ -10757,7 +10766,7 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         return 0;
     }
-    for (i = 0; i < 2; p += 8, arg3 += 2) {
+    for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
             c = M2C_FIELD(arg1, u32 *, 0x30);
             if (c != 0xFFFFFFFF) {
@@ -10770,7 +10779,8 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
                 arg3[j] = ((u32 *)(p + 0x84))[j];
             }
         }
-        i++;
+        p += 8;
+        arg3 += 2;
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
@@ -11051,7 +11061,8 @@ void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0
     QuadVertex textured[4];
     ColorVertex plain[4];
     s32 v[4], vt[4];
-    f32 one, distance, t0, t1, a;
+    f32 one, distance, t0, t1;
+struct { f32 value; } a;
     s32 i, off, c1;
     u8 *record;
     void *matrix;
@@ -11079,11 +11090,11 @@ void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0
             record=M2C_FIELD(arg0,u8**,0x14)+off;
             if(M2C_FIELD(record,s32*,0)==0) {
                 if(arg4==0) {
-                    a=one-t0;
-                    plain[0].x=a*M2C_FIELD(record,f32*,8)+t0*M2C_FIELD(record,f32*,24);
-plain[0].y=a*M2C_FIELD(record,f32*,12)+t0*M2C_FIELD(record,f32*,28);
-plain[1].x=a*M2C_FIELD(record,f32*,16)+t0*M2C_FIELD(record,f32*,32);
-plain[1].y=a*M2C_FIELD(record,f32*,20)+t0*M2C_FIELD(record,f32*,36);
+                    a.value=one-t0;
+                    plain[0].x=a.value*M2C_FIELD(record,f32*,8)+t0*M2C_FIELD(record,f32*,24);
+plain[0].y=a.value*M2C_FIELD(record,f32*,12)+t0*M2C_FIELD(record,f32*,28);
+plain[1].x=a.value*M2C_FIELD(record,f32*,16)+t0*M2C_FIELD(record,f32*,32);
+plain[1].y=a.value*M2C_FIELD(record,f32*,20)+t0*M2C_FIELD(record,f32*,36);
 { struct { f32 v; } b2;
 b2.v=one-t1;
 plain[2].x=b2.v*M2C_FIELD(record,f32*,8)+t1*M2C_FIELD(record,f32*,24);
@@ -11103,11 +11114,11 @@ plain[2].color=plain[3].color=c1;
                     fn_80362410(plain,4,arg3);
                     fn_80362968(lbl_805709A0);
                 } else {
- a=one-t0;
- textured[0].x=a*M2C_FIELD(record,f32*,8)+t0*M2C_FIELD(record,f32*,24);
-textured[0].y=a*M2C_FIELD(record,f32*,12)+t0*M2C_FIELD(record,f32*,28);
-textured[1].x=a*M2C_FIELD(record,f32*,16)+t0*M2C_FIELD(record,f32*,32);
-textured[1].y=a*M2C_FIELD(record,f32*,20)+t0*M2C_FIELD(record,f32*,36);
+ a.value=one-t0;
+ textured[0].x=a.value*M2C_FIELD(record,f32*,8)+t0*M2C_FIELD(record,f32*,24);
+textured[0].y=a.value*M2C_FIELD(record,f32*,12)+t0*M2C_FIELD(record,f32*,28);
+textured[1].x=a.value*M2C_FIELD(record,f32*,16)+t0*M2C_FIELD(record,f32*,32);
+textured[1].y=a.value*M2C_FIELD(record,f32*,20)+t0*M2C_FIELD(record,f32*,36);
 { struct { f32 v; } b2;
 b2.v=one-t1;
 textured[2].x=b2.v*M2C_FIELD(record,f32*,8)+t1*M2C_FIELD(record,f32*,24);
@@ -11672,7 +11683,7 @@ u32 magic;
 u8 *d,*e,*base;
 void *font;
 u32 offset, size;
-s32 i;
+u32 i;
 FontOwnerB8F94 *owner=arg0;
 fn_800177E8(arg0,arg1);
 M2C_FIELD(arg0,void**,0x10)=lbl_803EC750;
@@ -12851,8 +12862,8 @@ typedef struct BBD30StateView {
  u8 pad24[0x48]; s32 totalHeight; s32 totalWidth;
      u8 pad74[0x10]; s32 row; s32 column;
  } BBD30StateView;
- #pragma push
- #pragma opt_common_subs off
+#pragma push
+#pragma opt_common_subs off
 void fn_800BBD30(s32 arg0) {
     typedef struct ElemBBD30 {
         u8 *unk0;
@@ -12879,11 +12890,9 @@ void fn_800BBD30(s32 arg0) {
     if (i == n) {
         ElemBBD30 *elem;
         ElemBBD30 *array;
-        s32 size;
 
         i--;
         n--;
-        size = n * 0x18;
         array = ((ElemBBD30*)state->entries);
         { struct {s32 v;} width;
         s32 height;
@@ -12895,7 +12904,7 @@ void fn_800BBD30(s32 arg0) {
         state->totalWidth = width.v;
         state->totalHeight = height-elem->unk14; }
         first = array[0].unk0;
-        fn_8037EDD0((s32) array, (s32) (array + 1), size);
+        fn_8037EDD0((s32) array, (s32) (array + 1), n * 0x18);
         ((ElemBBD30*)state->entries)[state->row].unk0 = first;
     }
     {
