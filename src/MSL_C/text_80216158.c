@@ -2873,7 +2873,7 @@ void *__va_arg(va_list,s32);
 char *fn_8021AED0();
 u64 fn_8021DEBC(s32,s32,void*,void*,s32*,s32*,s32*);
 M2C_UNK fn_8021DAA8(s32,s32,void*,s32*,s32*,s32*,s32*);
-f64 fn_8021C728(s32,void*,void*,s32*,s32*);
+f64 fn_8021C728();
 extern f32 __float_nan[];
 const u8 *ctypeBase;
 s64 signed64=0;
@@ -3378,7 +3378,7 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
     s32 negative = 0;
     u8 *base;
     s32 scan_state = 1;
-    s32 c, digit, shift, i, bad;
+    s32 bad, i, shift, digit, c;
     u8 carry;
     u8 *p;
     f64 v;
@@ -3827,8 +3827,7 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
             }
             digit &= 7;
             *dst |= (u8)(b >> digit);
-            dst++;
-            *dst |= (u8)(b << (8 - digit));
+            *++dst |= (u8)(b << (8 - digit));
             src++;
             bit += 8;
         }
