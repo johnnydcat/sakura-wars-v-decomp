@@ -1313,7 +1313,6 @@ s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
 
 #pragma opt_lifetimes off
 s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_80341B00(void *, void *, u32, u32, s32);
     struct {
         u8 pad[0x12];
         u16 rsv : 15;
