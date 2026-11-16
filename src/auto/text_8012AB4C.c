@@ -190,6 +190,7 @@ static inline BOOL IsTypeCategory(s32 type, s32 category) {
 }
 
 typedef struct { s32 v[4]; } Vec4i_ED64;
+extern const struct IntroConstantsC420 { Vec4i_ED64 pos, angle, exitPos, exitAngle; } lbl_803BF5C8;
 typedef struct { f32 v[4]; } Vec4f_ED64;
 typedef struct { s32 v[15]; } DirectionTable15860;
 extern const Vec4i_ED64 lbl_803BCFB8;
@@ -17657,17 +17658,18 @@ s16 g,h,j,k;
 u32 x,y,off,offset;
 u8 *src;
 s32 total;
-u8 *hdr,*data;
+u32 *hdr;
+u8 *data;
 void *obj;
 f32 scale;
 M2C_FIELD(arg0,u32*,4)&=~0x20000000;
 if (!arg1 || M2C_FIELD(arg1,u32*,0)!=0x47524944) goto fail;
 x=M2C_FIELD(arg1,u32*,8);
 off=__rlwimi(__rlwinm(x,24,16,23),x,8,24,31) | __rlwimi(__rlwinm(x,8,8,15),x,24,0,7);
-hdr=(u8*)arg1+off;
-if (M2C_FIELD(hdr,u32*,0)!=0x47444946) goto fail;
-offset=M2C_FIELD(hdr,u32*,4); y=M2C_FIELD(hdr,u32*,8);
-data=hdr+__rlwimi(__rlwimi(__rlwimi(y<<24,y,8,8,15),y,24,16,23),y,8,24,31);
+hdr=(u32*)((u8*)arg1+off);
+if (hdr[0]!=0x47444946) goto fail;
+offset=hdr[1]; y=hdr[2];
+data=(u8*)hdr+__rlwimi(__rlwimi(__rlwimi(y<<24,y,8,8,15),y,24,16,23),y,8,24,31);
 off=__rlwimi(__rlwinm(offset,24,16,23),offset,8,24,31) | __rlwimi(__rlwinm(offset,8,8,15),offset,24,0,7);
 src=data+off;
 if(M2C_FIELD(src,u32*,0)!=0x4744434c) goto fail;
@@ -18719,11 +18721,8 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
- s32 s;
  map=M2C_FIELD(arg0,void **,0x34);
- xmin=arg1-arg3;
- s=arg1+arg3;
- xmax=s;
+ xmin=arg1-arg3; xmax=arg1+arg3;
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
@@ -20884,6 +20883,9 @@ mark7=M2C_FIELD(M2C_FIELD(arg0,void***,0x60),void**,ob3); M2C_FIELD(mark7,u16*,0
 }
 }
 #pragma pop
+#pragma cplusplus on
+#pragma push
+#pragma opt_propagation off
 #pragma cplusplus on
 #pragma push
 #pragma opt_propagation off
