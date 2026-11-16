@@ -9744,7 +9744,7 @@ case 78:
 if(M2C_FIELD(lbl_8056FF68,s32 *,0x2A0)==M2C_FIELD(arg0,s32 *,0x4CC)){
 p=fn_800FED50(arg0);
 M2C_FIELD(p,u32 *,0xAC)&=~8;
-fn_800FED64((s32)arg0,0);
+fn_800FED64((void *)arg0,0);
 if(lbl_8056FF88) obj=M2C_FIELD(lbl_8056FF88,s32 *,0x88);
 else obj=0;
 fn_801C319C(obj);
