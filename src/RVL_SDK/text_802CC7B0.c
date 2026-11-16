@@ -2798,11 +2798,11 @@ static inline u8 *AllocDevSlotAt_802CEA50(s32 address, u8 *str) {
     void WUD_DEBUGPrint(s32, ...);
     extern u8 lbl_80419158[];
     extern u8 lbl_804AA480[1872];
+    u8 *base;
     s32 level;
     u8 *dev;
     u8 *q;
     s32 n;
-    u8 *base;
     level = OSDisableInterrupts();
     base = (u8*)address;
     if (base[0x6E9] == 0) {
@@ -2954,7 +2954,7 @@ s32 fn_802CEA50(void) {
             }
         chk:
             if (known) continue;
-            dev3 = AllocDevSlotWithStrings_802CEA50(str);
+            dev3 = AllocDevSlotAt_802CEA50((s32)lbl_804AA480,str);
             if (dev3) {
                 memcpy(dev3 + 0x40, addr3, 6);
                 memcpy(dev3, key3, 0x40);
