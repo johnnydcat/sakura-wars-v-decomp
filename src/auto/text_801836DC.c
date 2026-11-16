@@ -23626,11 +23626,13 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
     fn_801B39C0(arg0, old);
 {
-void *table,*next,*list,*previous;
+void *table,*next,*list;
+struct { void *value; } prev;
 u32 index;
 list=M2C_FIELD(arg0,void**,0x21C);
-previous=M2C_FIELD(arg0,void**,0x1BC);
-if((M2C_FIELD(arg0,void**,0x1C0)=previous,list)==NULL) next=NULL;
+prev.value=M2C_FIELD(arg0,void**,0x1BC);
+M2C_FIELD(arg0,void**,0x1C0)=prev.value;
+if(list==NULL) next=NULL;
 else {
  index=fn_801B2D10((void*)arg0,id);
  table=M2C_FIELD(arg0,void**,0x21C);
@@ -25552,10 +25554,9 @@ void fn_80362410(void*,s32,s32);
 M2C_UNK fn_80362950(s32); M2C_UNK fn_80362968(s32);
 void fn_8036FED8(s32,s32);
 DrawQuad v;
-s32 colors[2];
+u32 colors[2];
 u32 a,b,c,d,e,f,g,h,j,k,l,m;
-u32 *table;
-s32 *color;
+u32 *table,*color;
 s32 i,n;
 void *ctx,*mat,*other;
 f32 left,top,z,y0,y1,dt,zz;
@@ -25574,15 +25575,15 @@ top=lbl_805736E4+M2C_FIELD(arg0,f32*,0x88);
 colors[0]=lbl_805736D8;right[0]=lbl_805736EC+left;
 colors[1]=lbl_805736DC;bottom[0]=lbl_805736E0+top;
 step[0]=lbl_805736E8;
-color=colors;i=0;
-do {
+color=colors;
+for(i=0;i<2;i++,color++) {
 z=M2C_FIELD(arg0,f32*,0xA0);y0=10.0f*(f32)i+top;y1=10.0f*(f32)i+bottom[0];
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
 M2C_FIELD(&v,f32*,16)=left;M2C_FIELD(&v,f32*,20)=y1;M2C_FIELD(&v,f32*,24)=z;v.words[7]=*color;
 M2C_FIELD(&v,f32*,32)=right[0];M2C_FIELD(&v,f32*,36)=y0;M2C_FIELD(&v,f32*,40)=z;v.words[11]=*color;
 M2C_FIELD(&v,f32*,48)=right[0];M2C_FIELD(&v,f32*,52)=y1;M2C_FIELD(&v,f32*,56)=z;v.words[15]=*color;
-fn_80362410(&v,4,0);i++;color++;
-}while(i<2);
+fn_80362410(&v,4,0);
+}
 other=M2C_FIELD(arg0,void**,0x48);
 if(!M2C_FIELD(other,s32*,0x48)||M2C_FIELD(other,s32*,0x94)==0x4E26)table=lbl_80406AF0;else table=lbl_80406B08;
 width=lbl_805736EC*M2C_FIELD(arg0,f32*,0x4C);
@@ -30359,7 +30360,7 @@ extern "C" s32 fn_801C03C4(void *arg0) {
 s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
-    volatile u32 *tbl;
+    u32 *tbl;
     s32 ib;
     s32 ia;
     u32 b;
