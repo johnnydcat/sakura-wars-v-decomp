@@ -421,6 +421,8 @@ void fn_80157C74(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma opt_pointer_aliasing off
 extern "C" void fn_80157C7C(void *arg0)
 {
   extern u8 lbl_80402800[];
@@ -491,6 +493,7 @@ extern "C" void fn_80157C7C(void *arg0)
   group = fn_80148070(M2C_FIELD(arg0, void **, 0x224));
   fn_80164F2C(M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), Model **, 0x58), group, index);
 }
+#pragma pop
 #pragma cplusplus reset
 
 void fn_80157FBC(void *arg0) {
@@ -1269,6 +1272,17 @@ static inline void InitRotMotion8015(RotMotion8015 *m, void *node, s32 angle, f3
     m->b = speed;
     m->c = lbl_80573054;
 }
+static inline s32 InitRotDegrees8015(RotMotion8015 *m, void *node, s32 degrees, f32 speed) {
+    extern const f32 lbl_80573054;
+    s32 angle = AngleFixed8015(degrees);
+    m->cur = M2C_FIELD(node, s32 *, 0xD4);
+    m->a = lbl_80573054;
+    m->type = 1;
+    m->angle = angle;
+    m->b = speed;
+    m->c = lbl_80573054;
+    return angle;
+}
 static inline void SetOffsetAngle8015(void *node, s32 base, s32 degrees) {
     s32 angle = AngleFixed8015(degrees);
     M2C_FIELD(node, s32 *, 0xD4) = base + angle;
@@ -1296,7 +1310,7 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
         } else if (self->rot + delta <= -360) {
             fn_8015A0F0(self, 360, 0, lbl_8057305C);
         }
-        angle = AngleFixedMut8015(self->rot + delta);
+        angle = AngleFixed8015(self->rot + delta);
         node = self->nodes[12];
         base.cur = M2C_FIELD(node, s32 *, 0xD4);
         base.a = lbl_80573054;
