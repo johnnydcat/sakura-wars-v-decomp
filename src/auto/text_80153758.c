@@ -1219,7 +1219,7 @@ void *owner,*obj,*res,*context;
 void **out,**mp;
 s32 *rp;
 s32 count,mainReady,i,j,level,priority,index,key,n;
-s32 memberCount; u32 loops;
+s32 memberCount,loops;
 u32 k,flags;
 f32 py;
 f32 y;
@@ -1244,9 +1244,16 @@ M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[i],u32*,0xf0)|=0x1000;
 M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[i],u16*,0x128)|=0x4000;
 }}
 y=lbl_80573008;
-loops=5;j=0;do{
-obj=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x60)+j,void**,0);if(obj){M2C_FIELD(obj,f32*,0x9c)=lbl_8057300C;flags=M2C_FIELD(obj,u32*,0xf0);M2C_FIELD(obj,f32*,0xa0)=lbl_80573014*y+lbl_80573010;M2C_FIELD(obj,u32*,0xf0)=flags|0x80000000;}y+=lbl_80573018;j+=4;
-}while(--loops > 0);
+for(i=0;i<5;i++){
+obj=M2C_FIELD(arg0,void***,0x60)[i];
+if(obj){
+M2C_FIELD(obj,f32*,0x9c)=lbl_8057300C;
+M2C_FIELD(obj,u32*,0xf0)|=0x80000000;
+M2C_FIELD(obj,f32*,0xa0)=lbl_80573014*y+lbl_80573010;
+M2C_FIELD(obj,u32*,0xf0)|=0x80000000;
+}
+y+=lbl_80573018;
+}
 {
 s32 i,index;
 void **mp;
