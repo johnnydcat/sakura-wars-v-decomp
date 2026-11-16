@@ -2,11 +2,6 @@
 #include "common.h"
 
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 CriOld8024909C(volatile s32 *p) { return p[6]; }
-#pragma pop
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 
