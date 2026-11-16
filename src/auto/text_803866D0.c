@@ -18263,6 +18263,25 @@ static inline s32 ParseHdrA9C20(s32 state, u32 hdr) {
 #pragma scheduling 750
 #pragma scheduling 750
 #pragma scheduling 750
+static inline void UnpackMaskA9C20(u32 mask, s32 state) {
+M2C_FIELD(state,u8*,24)=(mask>>0)&3;
+M2C_FIELD(state,u8*,25)=(mask>>2)&3;
+M2C_FIELD(state,u8*,26)=(mask>>4)&3;
+M2C_FIELD(state,u8*,27)=(mask>>6)&3;
+M2C_FIELD(state,u8*,28)=(mask>>8)&3;
+M2C_FIELD(state,u8*,29)=(mask>>10)&3;
+M2C_FIELD(state,u8*,30)=(mask>>12)&3;
+M2C_FIELD(state,u8*,31)=(mask>>14)&3;
+M2C_FIELD(state,u8*,32)=(mask>>16)&3;
+M2C_FIELD(state,u8*,33)=(mask>>18)&3;
+M2C_FIELD(state,u8*,34)=(mask>>20)&3;
+M2C_FIELD(state,u8*,35)=(mask>>22)&3;
+M2C_FIELD(state,u8*,36)=(mask>>24)&3;
+M2C_FIELD(state,u8*,37)=(mask>>26)&3;
+M2C_FIELD(state,u8*,38)=(mask>>28)&3;
+M2C_FIELD(state,u8*,39)=(mask>>30)&3;
+}
+
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
