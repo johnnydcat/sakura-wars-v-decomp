@@ -16075,34 +16075,33 @@ extern "C" void fn_8013E914(void *arg0) {
             }
         } while (M2C_FIELD(arg0, s32 *, 0x3C) != 0);
         break;
-    case 2: { struct {ActorPos8013E914 *value;} actor;
+    case 2:
         for (i = 0; i < n; i++) {
-            actor.value = (ActorPos8013E914 *)base.value[i];
-            if (IsTypeCategory(M2C_FIELD(actor.value, s32 *, 0x94), 4)) continue;
-            if (IsTypeCategory(M2C_FIELD(actor.value, s32 *, 0x94), 5)) continue;
-            if (M2C_FIELD(actor.value, s32 *, 0x94) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94)) continue;
-            if (M2C_FIELD(actor.value, s32 *, 0x94) == 0x44C) continue;
-            if (fn_8013F544(arg0, actor.value) != 0) continue;
-            v18.v[0] = M2C_FIELD(actor.value, f32 *, 0xBC);
-            v18.v[1] = M2C_FIELD(actor.value, f32 *, 0xC0);
-            v18.v[2] = M2C_FIELD(actor.value, f32 *, 0xC4);
-            v18.v[3] = M2C_FIELD(actor.value, f32 *, 0xC8);
+            p = (ActorPos8013E914 *)base.value[i];
+            if (IsTypeCategory(M2C_FIELD(p, s32 *, 0x94), 4)) continue;
+            if (IsTypeCategory(M2C_FIELD(p, s32 *, 0x94), 5)) continue;
+            if (M2C_FIELD(p, s32 *, 0x94) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94)) continue;
+            if (M2C_FIELD(p, s32 *, 0x94) == 0x44C) continue;
+            if (fn_8013F544(arg0, p) != 0) continue;
+            v18.v[0] = M2C_FIELD(p, f32 *, 0xBC);
+            v18.v[1] = M2C_FIELD(p, f32 *, 0xC0);
+            v18.v[2] = M2C_FIELD(p, f32 *, 0xC4);
+            v18.v[3] = M2C_FIELD(p, f32 *, 0xC8);
             if (v18.v[0] * v18.v[0] + v18.v[2] * v18.v[2] < 136000.0f) {
                 v18.v[1] = 0.0f;
                 fn_803A1100(&v8, &v18);
                 fn_803A12B0(&v8, &v8, -120.0f);
                 fn_803A11D0(v18.v, v18.v, (s32)&v8);
                 v18.v[1] = -300.0f;
-                SetPosV8013E914(actor.value, v18.v);
-                fn_801CBE8C((s32)actor.value);
+                SetPosV8013E914(p, v18.v);
+                fn_801CBE8C((s32)p);
             } else {
-                fn_801CAD48(actor.value, &v18, 0, 0, 0);
-                SetPosV8013E914(actor.value, v18.v);
+                fn_801CAD48(p, &v18, 0, 0, 0);
+                SetPosV8013E914(p, v18.v);
             }
         }
         ActorVt_v18(M2C_FIELD(arg0, void **, 0x2C), 0xC);
         M2C_FIELD(arg0, s32 *, 0x34) = 3;
-}
     case 3:
         for (i = 0, offset = 0; i < n; offset = ++i * 4) {
             p = *(ActorPos8013E914 **)((u8 *)base.value + offset);
