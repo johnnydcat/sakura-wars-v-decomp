@@ -4196,10 +4196,3 @@ M2C_UNK *fn_802A1070(void) {
     extern M2C_UNK lbl_805701A0;
     return &lbl_805701A0;
 }
-#pragma push
-#pragma inline on
-static inline void ClearTracks_8029F3C0(void **tracks) {
-    s32 i;
-    for (i = 0; i < 16; ++i) tracks[i] = NULL;
-}
-#pragma pop
