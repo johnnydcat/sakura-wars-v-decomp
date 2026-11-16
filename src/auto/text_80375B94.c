@@ -6670,27 +6670,25 @@ M2C_FIELD(arg2,f32*,0x30)=var_f5*(c*dy+d*dx);
 #pragma pop
 
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
-    extern f32 lbl_805757D0;
-    extern f32 lbl_805757D8;
-    extern f32 lbl_805757DC;
-    extern f32 lbl_805757EC;
-    extern f32 lbl_805757F0;
     f32 *p = (f32 *)arg1;
     f32 *a = (f32 *)arg2;
     f32 *b = (f32 *)arg3;
     f32 len, pos, c, f, p2, ref, d0, d, w, e, scale;
+    struct { f32 value; } b2;
 
     len = b[0] - p[0];
     pos = a[0] - p[0];
-    c = lbl_805757DC;
-    f = lbl_805757F0;
-    d0 = lbl_805757D0;
+    c = 0.5f;
+    f = 1.5f;
+    d0 = 1.0f;
     ref = p[0x11];
     scale = d0 - ref;
 
-    d = b[2] - (p2 = p[2]);
+    b2.value = b[2];
+    p2 = p[2];
+    d = b2.value - p2;
     e = a[2] - p2;
-    w = lbl_805757EC - pos / (lbl_805757D8 * len);
+    w = 0.25f - pos / (2.0f * len);
     p[10] = scale * (d * c + (d * w + f * (e - d * c)));
     d = b[3] - p[3];
     e = a[3] - p[3];
@@ -9262,7 +9260,7 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.zero1=zero;
 *(void*volatile*)&s.a=(void*)lbl_80439B48;
 *(void*volatile*)&s.b=lbl_8056B740;
-*(void*volatile*)&s.result=(void*)zero;
+s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
@@ -9416,8 +9414,7 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
 #pragma opt_strength_reduction on
 M2C_UNK fn_80383BFC(s32 arg0_,s32 arg1,s32 arg2_) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
-extern s32 lbl_80439B58[];
-extern s32 lbl_8056B760[],lbl_8056B740[];
+extern s32 lbl_8056B740[],lbl_80439B58[],lbl_8056B760[];
 void *arg0=(void*)arg0_;
 void *arg2=(void*)arg2_;
 Param80382E3C s;
@@ -9452,9 +9449,9 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(void*volatile*)&s.param=arg2;
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
-*(void*volatile*)&s.a=(void*)(u32)lbl_80439B58;
-*(void*volatile*)&s.b=(void*)(u32)lbl_8056B740;
-*(volatile s32*)&s.result=0;
+*(void*volatile*)&s.a=lbl_80439B58;
+*(void*volatile*)&s.b=lbl_8056B740;
+*(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return (s32)s.result;
@@ -9508,12 +9505,11 @@ s32 fn_80383D94(s32 arg0) {
     M2C_UNK fn_8039EBFC(void *, s32, s32);
     Hdr *hdr = (Hdr *) arg0;
     s32 result = 0;
+    u32 cap = hdr->unk4;
     s32 count = lbl_80570AC0;
     u8 *dst;
     s32 i;
-    u32 cap;
 
-    cap = hdr->unk4;
     hdr->unk8 = count;
     if (((u32) (count * 0x30) >> 4) + 2 < cap) {
         hdr->unk30 = count;
@@ -9828,7 +9824,7 @@ void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
 
-    if (3 == M2C_FIELD(arg1, const u32 *, 0) >> 28) {
+    if ((M2C_FIELD(arg1, const u32 *, 0) & 0xF0000000u) >> 28 == 3) {
         if (M2C_FIELD(arg1, const s16 *, 0x14) != 0) {
             fn_8038E4B0(arg3);
         }
