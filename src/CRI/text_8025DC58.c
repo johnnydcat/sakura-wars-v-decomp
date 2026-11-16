@@ -7883,7 +7883,7 @@ case 4:case 5:case 6:case 7:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
 bits<<=1;
 M2C_FIELD(arg1,s32*,0xc)=20;
- size=(bits>>11)&65535; size=(s32)size>>2; M2C_FIELD(arg1,s32*,0)=(s8)((u32)size>>8);
+ weight=(bits>>11)&65535; size=(s32)weight>>2; M2C_FIELD(arg1,s32*,0)=(s8)((u32)size>>8);
  value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
