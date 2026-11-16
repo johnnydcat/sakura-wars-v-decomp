@@ -12719,7 +12719,7 @@ typedef struct Curve8039EDB4 { u16 f0; u16 f2; u32 f4; u32 f8; } Curve8039EDB4;
 typedef const Curve8039EDB4 *CurveArg8039EDB4;
 f32 fn_8039EDB4(CurveArg8039EDB4, s32, f32, f32);
 #pragma push
-#pragma dont_inline off
+#pragma dont_inline reset
 #pragma always_inline on
 static inline f32 CurveEval8039EF84(s32 curve, s32 input, f32 time, f32 scale) {
     return fn_8039EDB4((CurveArg8039EDB4)curve, input, time, scale);
