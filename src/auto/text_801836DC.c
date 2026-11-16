@@ -13322,8 +13322,6 @@ void fn_8019DFC4(s32 arg0) {
     fn_8019DBA8(arg0);
 }
 
-static inline u32 *RecBase4935C(u32 *p) { return p; }
-
 #pragma push
 #pragma optimization_level 3
 s32 fn_8019DFF8(void) {
