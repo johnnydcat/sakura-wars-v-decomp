@@ -548,7 +548,8 @@ static inline u16 HbmMixVolume(s32 a, s32 b) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma peephole 2
+#pragma global_optimizer on
+#pragma peephole off
 void fn_80337BD0(void *arg0) {
     extern s32 lbl_804E7498[];
     s32 i;
