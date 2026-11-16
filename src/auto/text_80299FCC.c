@@ -2,12 +2,16 @@
 #include "common.h"
 
 typedef const void *Arg8029D000;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void ClearWords8029F3C0(s32 *p) {
  s32 i;
  for (i = 0; i < 16; i++) {
   p[i] = 0;
  }
 }
+#pragma pop
 static inline void InitMemberA0890(void *p) {
  extern u8 lbl_80415D10[];
  M2C_FIELD(p,s32 *,4)=0;
@@ -1334,14 +1338,11 @@ cur->notify(begin,end);
 #pragma opt_propagation off
 #pragma global_optimizer on
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
-s32 fn_802A7B20(void);
-M2C_UNK fn_803519D0(s32);
-M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
-fn_803519D0(fn_802A7B20()+0x354);
+OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
-fn_80351AB0(fn_802A7B20()+0x354);
+OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 }
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
@@ -3238,7 +3239,7 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     }
     q = (s32 *)((u8 *)arg0 + 0x100);
     for (i = 0; i < 16; i++) {
-        q[i] = 0;
+        q[i] = i - i;
     }
     return (M2C_UNK) arg0;
 }
@@ -3299,7 +3300,7 @@ return (s32)arg0;
 #pragma scheduling reset
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
@@ -3307,7 +3308,7 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     f32 value2;
     f32 value1;
     s32 zero;
-    u32 i;
+    s32 i;
 
     fn_80298900();
     value1 = 1.0f;
@@ -3330,11 +3331,10 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
     zero = 0;
-    for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
+    for (i = 0x100; i < 0x140; i += 4) {
+        M2C_FIELD(arg0, s32 *, i) = zero;
     }
 }
-#pragma opt_common_subs reset
 #pragma opt_lifetimes reset
 #pragma opt_common_subs reset
 #pragma opt_common_subs reset
