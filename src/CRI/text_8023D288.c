@@ -576,8 +576,8 @@ static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
    s32 i, j; u8 *slot;
   slot=slots;
-    for(i=0;i<32;i+=4,slot+=0x1f4) {
-  for(j=0;j<5;j++) { if((s32)slot[j*0x64]==1 && (s32)slot[j*0x64+2]==2) return 1; }
+    for(i=0;i<40;i++,slot+=0x64) {
+  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
  }
   return 0;
 }
@@ -4992,7 +4992,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
