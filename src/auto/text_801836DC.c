@@ -21592,12 +21592,6 @@ static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
 
     return -1;
 }
-static inline s32 StageListIndexOfK_801AD3F0(u32 key, u32 *list, u32 n) {
-    s32 i;
-    for (i = 0; i < n; list++, i++) if (key == *list) return i;
-
-    return -1;
-}
 #pragma opt_common_subs off
 extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
     typedef struct { f32 x, y, z, w; } V4b;
@@ -25959,7 +25953,7 @@ void fn_801B7410(void *arg0) {
     void **list;
     struct {u8 *value;} elem;
     u32 n, i, j;
-    void *item;
+
     u8 *other;
     u8 *o;
     u8 *p;
@@ -25989,7 +25983,7 @@ void fn_801B7410(void *arg0) {
     }
     n = 0;
     for (i = 0; i < count; list++, i++) {
-        item = *list;
+        void *item = *list;
         #pragma cplusplus on
 if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
 #pragma cplusplus reset
@@ -26034,8 +26028,8 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
     pos2[0].z = M2C_FIELD(arg0, f32 *, 0x2A4);
     pos2[0].w = M2C_FIELD(arg0, f32 *, 0x2A8);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) = 0;
-    for (count = 0; count < n; count++) {
-        other = (u8 *) M2C_FIELD(arg0, void **, 0x8C) + count * 0x54;
+    for (i = 0; i < n; i++) {
+        other = (u8 *) M2C_FIELD(arg0, void **, 0x8C) + i * 0x54;
         elem.value = other + 0xE74;
         if (M2C_FIELD(other, s32 *, 0xEC4) == 0) {
             pos2[1].x = M2C_FIELD(elem.value, f32 *, 4);
@@ -26043,7 +26037,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
             pos2[1].z = M2C_FIELD(elem.value, f32 *, 0xC);
             pos2[1].w = M2C_FIELD(elem.value, f32 *, 0x10);
             if (Actor_fn_801C113C_Is0(arg0)) {
-                for (j = count + 1; j < n; j++) {
+                for (j = i + 1; j < n; j++) {
                     o = (u8 *) M2C_FIELD(arg0, void **, 0x8C) + j * 0x54;
                     if (M2C_FIELD(o, void **, 0xE74) != arg0 && M2C_FIELD(o, s32 *, 0xEC4) == 0) {
                         p = (u8 *) M2C_FIELD(o, void **, 0xEBC);
@@ -26109,8 +26103,8 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
         }
     }
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0xCE0) = -1;
-    item = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
-    fn_801AAA58(M2C_FIELD(item, void **, 0x54), arg0);
+    { void *item = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
+    fn_801AAA58(M2C_FIELD(item, void **, 0x54), arg0); }
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
@@ -34448,14 +34442,13 @@ extern const struct Quat lbl_803C4928;
 u8 query[0x88],ray[0x88],capsule[0x88];CapsuleCA56C shape;SphereC92AC sphere;u32 flags[5];RayCA56C first,second;
 struct V4 delta;struct Quat dir,a,b;
 struct V4 neg,sum,diff,added;struct V4 *dest;
-void *world,*sub,*hit,*hit2;s32 id,ang,raw;BOOL mode;f32 scale,lift,dx,dz;u32 test;
-f32 radius;
+void *world,*sub,*hit,*hit2;s32 id,ang,raw;BOOL mode;f32 scale,lift,radius,dx,dz;u32 test;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
 id=M2C_FIELD(actor,s32*,0x90);M2C_FIELD(query,s16*,0x80)=id;id=(s16)id;if(M2C_FIELD(query,s16*,0x82)<0)M2C_FIELD(query,s16*,0x82)=id;
 radius=M2C_FIELD(actor,f32*,0x264);V4_CopyFloats(&sphere.center,(struct V4*)pointArg);sphere.radius=radius;
-*(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=sphere.radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
+*(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
 world=M2C_FIELD(lbl_8056FFBC,void**,0x60);sub=world;if(world)sub=(u8*)world+0x104;
