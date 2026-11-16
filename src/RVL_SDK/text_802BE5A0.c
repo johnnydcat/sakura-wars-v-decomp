@@ -127,7 +127,7 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void SCGetBtDeviceInfoArray(void *);
 
-f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
+extern f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
@@ -4217,11 +4217,10 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
  void WPADiDecode(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
- 
+ u8 **table=(u8**)lbl_804A6CD0;
  u8 *strings=(u8*)lbl_804178C0;
- u32 index=(u8)arg0;
-
- u8 *p=*(u8**)((u8*)lbl_804A6CD0+index*4);
+ s32 index=(u8)arg0*4;
+ u8 *p=*(u8**)((u8*)table+index);
  s32 level;
  u32 word;
  u16 high;
@@ -4272,7 +4271,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  M2C_FIELD(p,s32*,0x8bc)=0;
  }
  }else fn_802CC980((s32)(strings+0x500));
- q=*(u8**)((u8*)lbl_804A6CD0+index*4);
+ q=*(u8**)((u8*)table+index);
  memcpy(arg2,q+((u32)__cntlzw(q[0x8c8])>>5)*0x60+0xa0,0x60);
  M2C_FIELD(arg2,u16*,0)=((arg1[1]|(arg1[2]<<8))&0x9f1f)|(M2C_FIELD(arg2,u16*,0)&0x6000);
  if(arg2[0x28]!=p[0x8c1]){arg2[0x28]=p[0x8c1];M2C_FIELD(arg2,s8*,0x29)=-4;}
@@ -4628,7 +4627,7 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     void *q;
-    M2C_FIELD(out, u16 *, 0) = ((data[2] << 8) + data[1]) & 0x9F1F;
+    M2C_FIELD(out, u16 *, 0) = (u16)(((data[2] << 8) + data[1]) & 0x9F1F);
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
     if (M2C_FIELD(p, u32 *, 0x8B8) <= 1) M2C_FIELD(out, s8 *, 0x29) = 0;
     else M2C_FIELD(out, s8 *, 0x29) = -4;
@@ -4819,7 +4818,7 @@ s32 memcmp(void*,void*,s32);
 void *sp8=arg2;
 u16 btn;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-btn=((arg1[2]<<8)|arg1[1])&0x9F1F;
+btn=((u16)(arg1[2]<<8)|arg1[1])&0x9F1F;
 M2C_FIELD(arg2,u16*,0)=btn;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
