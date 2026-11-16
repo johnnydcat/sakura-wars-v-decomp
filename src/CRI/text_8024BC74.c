@@ -9528,7 +9528,6 @@ s32 fn_80255568(void) {
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
-void fn_80255570(s32 arg0);
 #pragma cplusplus reset
 typedef struct Work80255570 { u8 arr[0x40]; struct { u8 pad[8]; u8 *p; } a; struct { u8 pad[8]; u8 *p; } b; } Work80255570;
 void fn_80255570(s32 arg0) {
@@ -9686,15 +9685,13 @@ s32 fn_802559F8(void *arg0) {
     s32 h0, h1, h2, h3, h4, h5;
     s64 *a;
     s64 *b;
-    u8 *base;
     u8 *desc;
     s32 i;
     CreateFn create;
     s32 size, flags, handle;
 
-    base = arg0;
-    a = (s64 *) base;
-    b = (s64 *) (base + 0x88);
+    a = (s64 *) arg0;
+    b = (s64 *) ((u8 *) arg0 + 0x88);
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
