@@ -9818,10 +9818,6 @@ void fn_80255FE8(s32 arg0) {
     fn_80256028(arg0);
 }
 
-static inline void CriStoreMode56028(void *arg0, s32 mode) {
-    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-}
-
 #pragma global_optimizer on
 #pragma push
 #pragma global_optimizer off
@@ -9836,13 +9832,13 @@ void fn_80256028(void *arg0) {
     s32 buffer;
     CriEntries56080 entries;
 
-    mode = 4;
     entries.p = (s32 *)((u8 *)arg0 + 0xAD8);
     buffer = (s32)((u8 *)arg0 + 0x380);
+    mode = 4;
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
-    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
+    CriStoreMode56028(arg0, mode);
     entries.p[0] = buffer;
     entries.p[2] = buffer;
     entries.p[4] = buffer;
