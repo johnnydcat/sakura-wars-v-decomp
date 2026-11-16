@@ -18329,37 +18329,13 @@ static inline s32 ParseHdrA9C20(s32 state, u32 hdr) {
 #pragma scheduling 750
 #pragma scheduling 750
 #pragma scheduling 750
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void UnpackMaskFieldsA9C20(u32 mask, s32 state) {
-M2C_FIELD(state,u32*,0x14)=mask;
-M2C_FIELD(state,u8*,24)=(mask>>0)&3;
-M2C_FIELD(state,u8*,25)=(mask>>2)&3;
-M2C_FIELD(state,u8*,26)=(mask>>4)&3;
-M2C_FIELD(state,u8*,27)=(mask>>6)&3;
-M2C_FIELD(state,u8*,28)=(mask>>8)&3;
-M2C_FIELD(state,u8*,29)=(mask>>10)&3;
-M2C_FIELD(state,u8*,30)=(mask>>12)&3;
-M2C_FIELD(state,u8*,31)=(mask>>14)&3;
-M2C_FIELD(state,u8*,32)=(mask>>16)&3;
-M2C_FIELD(state,u8*,33)=(mask>>18)&3;
-M2C_FIELD(state,u8*,34)=(mask>>20)&3;
-M2C_FIELD(state,u8*,35)=(mask>>22)&3;
-M2C_FIELD(state,u8*,36)=(mask>>24)&3;
-M2C_FIELD(state,u8*,37)=(mask>>26)&3;
-M2C_FIELD(state,u8*,38)=(mask>>28)&3;
-M2C_FIELD(state,u8*,39)=(mask>>30)&3;
-
-}
-#pragma pop
 
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
 s32 num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
 u32 kind;
-u32 mask,low,hdr;
+u32 hdr,low,mask;
 if(count>0) {
 if(!data) return 0;
 rowv=(s32*)((u8*)state+0x2C);
@@ -18390,22 +18366,22 @@ case 352321536:p+=4;goto success;
 case 385875968:p+=4;goto success;
 case 0x20000000:
 maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); M2C_FIELD(state,u32*,0x14)=mask;
-M2C_FIELD(state,u8*,24)=(mask>>0)&3;
-M2C_FIELD(state,u8*,25)=(mask>>2)&3;
-M2C_FIELD(state,u8*,26)=(mask>>4)&3;
-M2C_FIELD(state,u8*,27)=(mask>>6)&3;
-M2C_FIELD(state,u8*,28)=(mask>>8)&3;
-M2C_FIELD(state,u8*,29)=(mask>>10)&3;
-M2C_FIELD(state,u8*,30)=(mask>>12)&3;
-M2C_FIELD(state,u8*,31)=(mask>>14)&3;
-M2C_FIELD(state,u8*,32)=(mask>>16)&3;
-M2C_FIELD(state,u8*,33)=(mask>>18)&3;
-M2C_FIELD(state,u8*,34)=(mask>>20)&3;
-M2C_FIELD(state,u8*,35)=(mask>>22)&3;
-M2C_FIELD(state,u8*,36)=(mask>>24)&3;
-M2C_FIELD(state,u8*,37)=(mask>>26)&3;
-M2C_FIELD(state,u8*,38)=(mask>>28)&3;
-M2C_FIELD(state,u8*,39)=(mask>>30)&3;
+M2C_FIELD(state,u8*,24)=(u8)(mask>>0)&3;
+M2C_FIELD(state,u8*,25)=(u8)(mask>>2)&3;
+M2C_FIELD(state,u8*,26)=(u8)(mask>>4)&3;
+M2C_FIELD(state,u8*,27)=(u8)(mask>>6)&3;
+M2C_FIELD(state,u8*,28)=(u8)(mask>>8)&3;
+M2C_FIELD(state,u8*,29)=(u8)(mask>>10)&3;
+M2C_FIELD(state,u8*,30)=(u8)(mask>>12)&3;
+M2C_FIELD(state,u8*,31)=(u8)(mask>>14)&3;
+M2C_FIELD(state,u8*,32)=(u8)(mask>>16)&3;
+M2C_FIELD(state,u8*,33)=(u8)(mask>>18)&3;
+M2C_FIELD(state,u8*,34)=(u8)(mask>>20)&3;
+M2C_FIELD(state,u8*,35)=(u8)(mask>>22)&3;
+M2C_FIELD(state,u8*,36)=(u8)(mask>>24)&3;
+M2C_FIELD(state,u8*,37)=(u8)(mask>>26)&3;
+M2C_FIELD(state,u8*,38)=(u8)(mask>>28)&3;
+M2C_FIELD(state,u8*,39)=(u8)(mask>>30)&3;
 M2C_FIELD(state,s32*,0x28)=1; p+=8;goto success;
 case 0x30000000:
 src=p;dst=(u8*)state;values=rowv;
