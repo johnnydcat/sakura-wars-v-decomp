@@ -668,7 +668,7 @@ static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 void *fn_80326070(void *arg0, void *arg1, void *arg2) {
-s32 fn_803427D0(s32,s32);
+s32 MEMAllocFromAllocator(s32,s32);
 int fn_803311B0();
 extern u8 lbl_80423E68[];
 void *end;
@@ -691,7 +691,7 @@ entries=(u8*)arg1+0x1C;
 for(i=0,offset=0;i<M2C_FIELD(arg1,u16*,0x18);offset+=0x10,i++) {
 value=Lookup80326(arg2,(s32)(entries+offset));
 if((s32)value!=0) {
-node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
+node=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; }
