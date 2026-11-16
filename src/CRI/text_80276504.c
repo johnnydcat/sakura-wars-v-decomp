@@ -7903,6 +7903,7 @@ void fn_8027A054(s32 arg0) {
 
 #pragma push
 #pragma dont_inline off
+#pragma always_inline on
 static inline s32 CriSetupDescA06C(s32 *t, s32 base, s32 count, s32 stride, s32 zero) {
     s32 addr;
     s32 i;
