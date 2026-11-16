@@ -815,21 +815,6 @@ static inline f32 ReadSwapF32(f32 *p) {
     u32 u = __lwbrx(&v, 0);
     return *(f32 *)&u;
 }
-#pragma push
-#pragma dont_inline off
-static inline s32 SumTrackTimes51530(void *arg0) {
-s32 count,i; f32 *p; f32 frameTime;
-count=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),u32*,0));
-for(i=0;i<count;i++){
-p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[i],f32**,4);
-frameTime=ReadSwapF32(p);
-if(frameTime<0.0f)return 0;
-frameTime=ReadSwapF32(p);
-M2C_FIELD(arg0,f32*,0xA4)+=frameTime;
-}
-return 1;
-}
-#pragma pop
 f32 fn_8039E128(f32);
 extern const f32 lbl_805710D8;
 static inline f32 RandAroundP_8002DC58(const f32 *base, f32 half, f32 range) {
