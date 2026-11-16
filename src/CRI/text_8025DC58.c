@@ -7754,8 +7754,9 @@ case 39:
  if((s32)(size&255)!=64){
   M2C_FIELD(arg1,s32*,0xc)=size>>16;
   bits >>= 33-(size>>16);
-  M2C_FIELD(arg1,s32*,8)=bits&1;
-  M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
+     {s32 decoded=(s8)(size>>8);bool negative=(bits&1)!=0;
+   M2C_FIELD(arg1,s32*,4)=decoded;
+   M2C_FIELD(arg1,s32*,8)=negative;}
  }else{M2C_FIELD(arg1,s32*,0xc)=20;
  M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
  value=(s8)((bits>>13)&255);
@@ -7984,7 +7985,7 @@ case 8:
 scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
- quant=((((M2C_FIELD(arg1,s32*,0x24)*4)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
+ factor=(M2C_FIELD(arg1,s32*,0x24)*4)*M2C_FIELD(arg1,u8**,0x20)[index];quant=factor>>4;factor=quant-1;quant=factor|1;
  
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
