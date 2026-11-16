@@ -238,6 +238,13 @@ static inline void ResetSnapshotPadSampleZ(void *dst,const void *src,u32 zero){
  M2C_FIELD(dst,u8*,95)=v26;
  M2C_FIELD(dst,PadExtension80*,0x60)=M2C_FIELD(src,PadExtension80*,0x60);
 }
+static inline void ResetCopyPadSample(u8 *dst,const u8 *src){
+ u32 zero=0;
+ M2C_FIELD(dst,s32*,0x120)=zero;
+ M2C_FIELD(dst,u16*,0x1C)=zero;
+ M2C_FIELD(dst,u8*,0x1A)=(u8)zero|4;
+ CopyPadSample(dst+0x68,src+0x490);
+}
 static inline void ResetCopyPadSampleZ(u8 *dst,const u8 *src,u32 zero){
  M2C_FIELD(dst,s32*,0x120)=zero;
  M2C_FIELD(dst,u16*,0x1C)=zero;
