@@ -9682,14 +9682,13 @@ s32 fn_802559F8(void *arg0) {
     s32 size, flags, handle;
 
     a = (s64 *) arg0;
-    b = (s64 *) ((u8 *) arg0 + 0x88);
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
+    b = &a[i];
     for (i = 0; i < 17; i++) {
         b[i] = 0;
     }
-    b = &b[0];
     for (i = 17; i < 34; i++) {
         b[i] = 0;
     }
@@ -13020,7 +13019,7 @@ void fn_8025AF9C(void *arg0) {
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
-        s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
+        s32 p0,p1,p2,p3,p4,p5,p6,p7,prev,cur;
         s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
@@ -13353,68 +13352,160 @@ static inline s16 *VlcFillPair_8025C00C(s16 *p, s32 len, s32 v, s32 n) {
     return p;
 }
 
-void fn_8025C00C(void) {
-    s16 *p = lbl_804728A8;
-    s16 *q;
-    u16 v0, v1;
-    s32 i, j, m;
+void fn_8025C00C(void)
+{
+  s16 *p = lbl_804728A8;
+  s16 *q;
+  u16 v0;
+  u16 v1;
+  s32 i;
+  s32 j;
+  s32 m;
+  for (i = 0; i < 24; i++)
+  {
+    *(p++) = 0x7F;
+  }
 
-    for (i = 0; i < 24; i++) *p++ = 0x7F;
-    for (i = 16; i >= 11; i--) {
-        v0 = (u8)i | 0xB00; v1 = (u8)-i | 0xB00;
-        for (j = 0; j < 1; j++) p[j] = v0;
-        p++;
-        for (j = 0; j < 1; j++) p[j] = v1;
-        p++;
+  for (i = 16; i >= 11; i--)
+  {
+    v0 = ((u8) i) | 0xB00;
+    v1 = ((u8) (-i)) | 0xB00;
+    for (j = 0; j < 1; j++)
+    {
+      p[j] = v0;
     }
-    for (i = 10; i >= 8; i--) {
-        v0 = (u8)i | 0xA00; v1 = (u8)-i | 0xA00;
-        for (j = 0; j < 2; j++) p[j] = v0;
-        p += 2;
-        for (j = 0; j < 2; j++) p[j] = v1;
-        p += 2;
+
+    p++;
+    for (j = 0; j < 1; j++)
+    {
+      p[j] = v1;
     }
-    for (i = 7; i >= 5; i--) {
-        m=i-1;
-        v0 = (u8)i | 0x800; v1 = (u8)-i | 0x800;
-        for (j = 0; j < 8; j++) p[j] = v0;
-        p += 8;
-        for (j = 0; j < 8; j++) p[j] = v1;
-        p += 8;
+
+    p++;
+  }
+
+  for (i = 10; i >= 8; i--)
+  {
+    v0 = ((u8) i) | 0xA00;
+    v1 = ((u8) (-i)) | 0xA00;
+    for (j = 0; j < 2; j++)
+    {
+      p[j] = v0;
     }
-    q = lbl_804729B0;
-    for (i = 0; i < 2; i++) *q++ = 0x7F;
-    v0 = (u8)m | 0x700; v1 = (u8)-m | 0x700;
-    for (j = 0; j < 16; j++) p[j] = v0;
-    p += 16;
-    for (j = 0; j < 16; j++) p[j] = v1;
-    p += 16;
-    for (i = 3; i >= 3; i--) {
-        v0 = (u8)i | 0x500; v1 = (u8)-i | 0x500;
-        for (j = 0; j < 1; j++) q[j] = v0;
-        q++;
-        for (j = 0; j < 1; j++) q[j] = v1;
-        q++;
+
+    p += 2;
+    for (j = 0; j < 2; j++)
+    {
+      p[j] = v1;
     }
-    for (i = 2; i >= 2; i--) {
-        v0 = (u8)i | 0x400; v1 = (u8)-i | 0x400;
-        for (j = 0; j < 2; j++) q[j] = v0;
-        q += 2;
-        for (j = 0; j < 2; j++) q[j] = v1;
-        q += 2;
+
+    p += 2;
+  }
+
+  for (i = 7; i >= 5; i--)
+  {
+    v0 = ((u8) i) | 0x800;
+    v1 = ((u8) (-i)) | 0x800;
+    for (j = 0; j < 8; j++)
+    {
+      p[j] = v0;
     }
-    for (i = 1; i >= 1; i--) {
-        v0 = (u8)i | 0x300; v1 = (u8)-i | 0x300;
-        for (j = 0; j < 4; j++) q[j] = v0;
-        q += 4;
-        for (j = 0; j < 4; j++) q[j] = v1;
-        q += 4;
+
+    p += 8;
+    for (j = 0; j < 8; j++)
+    {
+      p[j] = v1;
     }
-    for (i = 0; i >= 0; i--) {
-        v0 = (u8)i | 0x100;
-        for (j = 0; j < 16; j++) q[j] = v0;
-        q += 16;
+
+    p += 8;
+  }
+
+  m = i;
+  q = lbl_804729B0;
+  for (i = 0; i < 2; i++)
+  {
+    *(q++) = 0x7F;
+  }
+
+  v0 = ((u8) m) | 0x700;
+  v1 = ((u8) (-m)) | 0x700;
+  for (j = 0; j < 16; j++)
+  {
+    p[j] = v0;
+  }
+
+  p += 16;
+  for (j = 0; j < 16; j++)
+  {
+    p[j] = v1;
+  }
+
+  p += 16;
+  for (i = 3; i >= 3; i--)
+  {
+    v0 = ((u8) i) | 0x500;
+    v1 = ((u8) (-i)) | 0x500;
+    for (j = 0; j < 1; j++)
+    {
+      q[j] = v0;
     }
+
+    q++;
+    for (j = 0; j < 1; j++)
+    {
+      q[j] = v1;
+    }
+
+    q++;
+  }
+
+  for (i = 2; i >= 2; i--)
+  {
+    v0 = ((u8) i) | 0x400;
+    v1 = ((u8) (-i)) | 0x400;
+    for (j = 0; j < 2; j++)
+    {
+      q[j] = v0;
+    }
+
+    q += 2;
+    for (j = 0; j < 2; j++)
+    {
+      q[j] = v1;
+    }
+
+    q += 2;
+  }
+
+  for (i = 1; i >= 1; i--)
+  {
+    v0 = ((u8) i) | 0x300;
+    v1 = ((u8) (-i)) | 0x300;
+    for (j = 0; j < 4; j++)
+    {
+      q[j] = v0;
+    }
+
+    q += 4;
+    for (j = 0; j < 4; j++)
+    {
+      q[j] = v1;
+    }
+
+    q += 4;
+  }
+
+  for (i = 0; i >= 0; i--)
+  {
+    v0 = ((u8) i) | 0x100;
+    for (j = 0; j < 16; j++)
+    {
+      q[j] = v0;
+    }
+
+    q += 16;
+  }
+
 }
 
 #pragma use_lmw_stmw on
