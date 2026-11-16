@@ -38,6 +38,14 @@ static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 lo = (x & 0x01010101) + (a & b);
  return lo + ((x & 0xFEFEFEFE) >> 1);
 }
+
+static inline u32 AvgPelRounded60324(u32 a, u32 b) {
+ u32 common = a & b;
+ u32 difference = a ^ b;
+ u32 half = (difference & 0xFEFEFEFE) >> 1;
+ return half + ((difference & 0x01010101) + common);
+}
+
 typedef struct CriThreads4935C {
  u8 pad0[0x10]; s32 config[7]; u8 pad2C[0x9F8-0x2C];
  u8 stack0[0x1000]; u8 pad19F8[0x318];
@@ -5409,17 +5417,18 @@ hx=(x>>31)+x; hy=(ycoord.value>>31)+ycoord.value; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
 address.value=arg2[0]+(hx>>2);
 table=(u8 *)lbl_80473A20+tableoff+((ycoord.value*8)&8);
+g=*(void (**)(void *))(((x*4)&4)+(u8 *)table);
+dy=x&1;
 stride0=M2C_FIELD(arg3,s16 *,12); stride1=M2C_FIELD(arg3,s16 *,14);
 f=*(void (**)(void *))(((hx*2)&4)+((u8 *)lbl_80473A00+tableoff+((hy*4)&8)));
 offy=(hy>>2)*stride0;
-g=*(void (**)(void *))(((x*4)&4)+(u8 *)table);
 M2C_FIELD(sub,s32 *,0x20)=stride0;
 dx=(((u32)hx>>1)&1); dx &= mode;
 chromaY=((s32)ycoord.value>>1)*stride1;
 M2C_FIELD(sub,s32 *,0x18)=arg1;
 off0=offy+address.value;
 off1=chromaY+offx;
-dy=x&1; dy &= mode;
+dy &= mode;
 address.value=M2C_FIELD(arg3,s32 *,0)+off0;
 M2C_FIELD(sub,s32 *,0x24)=address.value;
 M2C_FIELD(sub,s32 *,0x28)=address.value+(stride0+dx);
@@ -5481,7 +5490,7 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
     s32 i;
     u32 a0, b0, a1, b1;
 #define AVG_PK(a, b) (((((b) & 0xFF) + (((a) & 0xFF) + 1)) >> 1 & 0xFF) | (((((b) >> 8 & 0xFF) + (((a) >> 8 & 0xFF) + 1)) << 7 & 0xFF00) | (((((b) >> 16 & 0xFF) + (((a) >> 16 & 0xFF) + 1)) << 15 & 0xFF0000) | ((((b) >> 24) + (((a) >> 24) + 1)) << 23 & 0xFF000000))))
-#define AVG_CL(a, b, d) (clip[((((a) & 0xFF) + 1 + ((b) & 0xFF)) >> 1) + (d)[3]] | ((clip[((((a) >> 8 & 0xFF) + 1 + ((b) >> 8 & 0xFF)) >> 1) + (d)[2]] << 8 & 0xFF00) | ((clip[((((a) >> 16 & 0xFF) + 1 + ((b) >> 16 & 0xFF)) >> 1) + (d)[1]] << 16 & 0xFF0000) | (clip[((((a) >> 24) + 1 + ((b) >> 24)) >> 1) + (d)[0]] << 24))))
+#define AVG_CL(a, b, d) (clip[((((a) & 0xFF) + 1 + ((b) & 0xFF)) >> 1) + (d)[3]] | ((clip[((((a) >> 8 & 0xFF) + 1 + ((b) >> 8 & 0xFF)) >> 1) + (d)[2]] << 8) | ((clip[((((a) >> 16 & 0xFF) + 1 + ((b) >> 16 & 0xFF)) >> 1) + (d)[1]] << 16) | (clip[((((a) >> 24) + 1 + ((b) >> 24)) >> 1) + (d)[0]] << 24))))
 
     blk = (u32 *)((u8 *)arg1 + 4);
     dc = M2C_FIELD(arg0, s16 **, 0x4);
@@ -5598,9 +5607,9 @@ M2C_FIELD(arg0,s32*,0xCDC)++;
 #pragma opt_strength_reduction off
 void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     s32 off;
-    s32 n;
-    u8 *d;
+    s16 n;
     u8 *s;
+    u8 *d;
     u64 a, b;
 
 #define Y_ROW_Z() \
@@ -5632,10 +5641,8 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
         d = ((u8 **)arg2)[0] + off;
         Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
         off = arg0[0];
-        s = ((u8 **)arg1)[1];
-        d = ((u8 **)arg2)[1];
-        s += off;
-        d += off;
+        s = ((u8 **)arg1)[1] + off;
+        d = ((u8 **)arg2)[1] + off;
         Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
     }
     off = arg0[1];
@@ -5900,7 +5907,7 @@ b=M2C_FIELD(arg0,u8**,0x28); a=M2C_FIELD(arg0,u8**,0x24);
 out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
 __dcbt(b,0);
 switch((u32)a&3) {
-case 0: { u32 a1,b1,a0,b0,a2,b2,a3,b3; for(i=0;i<16;i++) {
+case 0: { u32 a0,b0,a1,b1,a2,b2,a3,b3; for(i=0;i<16;i++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
@@ -6068,21 +6075,21 @@ void fn_8026077C(void *arg0) {
         __dcbt(b,stride);
         s0=a[0]+b[0];
         s1=a[1]+b[1]; p0=s1+s0+2;
-        s0=a[2]+b[2]; p1=s1+s0+2;
+        s0=a[2]+b[2]; p1=s0+s1+2;
         s1=a[3]+b[3]; p2=s1+s0+2;
-        s0=a[4]+b[4]; p3=s1+s0+2;
+        s0=a[4]+b[4]; p3=s0+s1+2;
         s1=a[5]+b[5]; p4=s1+s0+2;
-        s0=a[6]+b[6]; p5=s1+s0+2;
+        s0=a[6]+b[6]; p5=s0+s1+2;
         s1=a[7]+b[7]; p6=s1+s0+2;
-        s0=a[8]+b[8]; p7=s1+s0+2;
+        s0=a[8]+b[8]; p7=s0+s1+2;
         out[0]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31) | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
         out[1]=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31) | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
         s1=a[9]+b[9]; p0=s1+s0+2;
-        s0=a[10]+b[10]; p1=s1+s0+2;
+        s0=a[10]+b[10]; p1=s0+s1+2;
         s1=a[11]+b[11]; p2=s1+s0+2;
-        s0=a[12]+b[12]; p3=s1+s0+2;
+        s0=a[12]+b[12]; p3=s0+s1+2;
         s1=a[13]+b[13]; p4=s1+s0+2;
-        s0=a[14]+b[14]; p5=s1+s0+2;
+        s0=a[14]+b[14]; p5=s0+s1+2;
         s1=a[15]+b[15]; p6=s1+s0+2;
         p7=a[16]+s1+b[16]+2;
         out[16]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31) | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
