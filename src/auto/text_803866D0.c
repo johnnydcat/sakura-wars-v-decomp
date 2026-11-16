@@ -10818,11 +10818,11 @@ void fn_8039B944(s32 arg0, s32 arg1) {
     lbl_80570BBC = arg1;
 }
 
+    static const f32 lightDefaultA8039[4] = {0.0f, 0.0f, 0.0f, 1.0f};
+    static const f32 lightDefaultB8039[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    static const f32 lightDefaultC8039[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    static const f32 lightDefaultD8039[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 void fn_8039B950(void) {
-    static const f32 a[4] = {0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 b[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    static const f32 c[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 e[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
     extern s32 lbl_8056E020[];
     void fn_8039EBFC();
     u8 *d;
@@ -10834,22 +10834,22 @@ void fn_8039B950(void) {
     M2C_FIELD(p, s32 *, 0xAC) = 0;
     M2C_FIELD(p, s32 *, 0xB0) = 0;
     q = (f32 *) (p + 0xE8);
-    q[0] = a[0];
-    q[1] = a[1];
-    q[2] = a[2];
-    q[3] = a[3];
-    q[4] = b[0];
-    q[5] = b[1];
-    q[6] = b[2];
-    q[7] = b[3];
+    q[0] = lightDefaultA8039[0];
+    q[1] = lightDefaultA8039[1];
+    q[2] = lightDefaultA8039[2];
+    q[3] = lightDefaultA8039[3];
+    q[4] = lightDefaultB8039[0];
+    q[5] = lightDefaultB8039[1];
+    q[6] = lightDefaultB8039[2];
+    q[7] = lightDefaultB8039[3];
     d = p + 0x108;
     for (i = 0; i < 3; i++) {
-        fn_8039EBFC(d, c, 0x20);
+        fn_8039EBFC(d, lightDefaultC8039, 0x20);
         d += 0x20;
     }
     d = p + 0x168;
     for (j = 0; j < 8; j++) {
-        fn_8039EBFC(d, e, 0x50);
+        fn_8039EBFC(d, lightDefaultD8039, 0x50);
         d += 0x50;
     }
     fn_8039B2D0(0x10);
@@ -10918,10 +10918,7 @@ void fn_8039BB6C(s32 arg0) {
     }
 }
 
-static const u8 lightDefaultA8039[16] = {0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x3f,0x80,0x00,0x00};
-static const u8 lightDefaultB8039[16] = {0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
-static const u8 lightDefaultC8039[32] = {0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x3f,0x80,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x3f,0x80,0x00,0x00};
-static const u8 lightDefaultD8039[80] = {0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x3f,0x80,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x3f,0x80,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x3f,0x80,0x00,0x00};
+
 static inline u8 *LightSlot8039BBA8(u8 *base, s32 n) { return base + (n << 5) + 0x98; }
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -10968,7 +10965,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         if (M2C_FIELD(base020, u32 *, 0xAC) & 4) {
             fn_803A0C68(base678 + 0x78, base020 + 0xE8);
         } else {
-            fn_803A0C68(base678 + 0x78, baseB7D0 + 0x0);
+            fn_803A0C68(base678 + 0x78, lightDefaultA8039);
         }
     }
     if (M2C_FIELD(base020, u32 *, 0xB0) & 8) {
@@ -10976,7 +10973,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         if (M2C_FIELD(base020, u32 *, 0xAC) & 8) {
             fn_803A0C68(base678 + 0x88, base020 + 0xF8);
         } else {
-            fn_803A0C68(base678 + 0x88, baseB7D0 + 0x10);
+            fn_803A0C68(base678 + 0x88, lightDefaultB8039);
         }
     }
     p20 = base020 + 0x108;
@@ -11071,7 +11068,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         fn_8039B2D0(1);
     }
     for (p15 = LightSlot8039BBA8(base678, n); n < 3; n++) {
-        fn_8039EBFC(p15, baseB7D0 + 0x20, 0x20);
+        fn_8039EBFC(p15, lightDefaultC8039, 0x20);
         p15 += 0x20;
     }
     fn_8039B2D0(0x10);
