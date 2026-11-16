@@ -4985,8 +4985,8 @@ void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
     s32 cnt;
     u8 *p;
-    p = (u8 *)arg0;
     d = 0; c = 0; b = 0; a = 0;
+    p = (u8 *)arg0;
     if (M2C_FIELD(p, s32 *, 0x28)) {
         if ((s32)M2C_FIELD(p, u8 *, 3) == 1) {
             p = (u8 *)p + (M2C_FIELD(arg0, s32 *, 0x20) << 5);
@@ -8273,7 +8273,8 @@ M2C_UNK fn_80244D70(void);
 #pragma cplusplus off
 M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
-#pragma peephole off
+#pragma push
+#pragma opt_common_subs off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern s32 lbl_80460E50[];
@@ -8294,7 +8295,7 @@ M2C_UNK fn_80244D70(void) {
     }
 #pragma pop
 }
- #pragma peephole reset
+#pragma pop
  #pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_propagation reset
@@ -8451,25 +8452,24 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
 M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    extern const u8 lbl_803CE0E0[440];
-    void fn_80244E00(const u8 *, ...);
-    void fn_80245488(s32, s32, s32, s32, s32);
-    HookState *state;
-    state = &lbl_80460E38;
-    if (state->callbacks[0].fn != NULL) {
-        state->callbacks[0].fn(lbl_80460E48[1]);
-        if (state->depth == 0) state->state = 1;
-        state->depth = state->depth + 1;
-    }
-    fn_80245488(arg0, arg1, arg2, arg3, arg4);
-    if (state->callbacks[1].fn != NULL) {
-        state->depth = state->depth - 1;
-        if (state->depth == 0) {
-            if (state->state != 1) fn_80244E00(lbl_803CE0E0, state->state, 1);
-            state->state = 0;
-        }
-        state->callbacks[1].fn(lbl_80460E48[3]);
-    }
+extern const u8 lbl_803CE0E0[440];
+void fn_80244E00(const u8 *, ...);
+void fn_80245488(s32,s32,s32,s32,s32);
+HookState *state=&lbl_80460E38;
+if(state->callbacks[0].fn != NULL) {
+state->callbacks[0].fn(((HookCallback*)lbl_80460E48)->arg);
+if(state->depth==0) state->state=1;
+state->depth++;
+}
+fn_80245488(arg0,arg1,arg2,arg3,arg4);
+if(state->callbacks[1].fn != NULL) {
+state->depth--;
+if(state->depth==0) {
+if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
+state->state=0;
+}
+state->callbacks[1].fn(((HookCallback*)lbl_80460E48+1)->arg);
+}
 }
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
@@ -8819,10 +8819,12 @@ void fn_80245DA8(void);
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state;
+ volatile s32 *count;
  struct { s32 *p; } counts;
  state=&lbl_80460E38;
- state->unk0--;
- if(state->unk0!=0) return;
+ count=&state->unk0;
+ --*count;
+ if(*count!=0) return;
  memset(state->running,0,0x20);
  memset(&state->callbacks[0],0,8);
  memset(&state->callbacks[1],0,8);
@@ -8848,6 +8850,7 @@ s32 fn_80245E70(s32 *arg0);
 s32 fn_80245E70(s32 *arg0);
 #pragma cplusplus reset
 s32 fn_80245E70(s32 *arg0) {
+extern s32 lbl_80460E50[];
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
 s32 result; s32 old;
@@ -8865,7 +8868,7 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-state->callbacks[1].fn(((HookCallback *)lbl_80460E58)->arg);
+state->callbacks[1].fn(((HookCallback *)lbl_80460E50)->arg);
 }
 }
 return result;
@@ -10209,10 +10212,10 @@ void fn_80248E40(void *arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_80248E40(void *arg0, s32 arg1) {
  u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
- a=-960; b=-960; c=-960; d=-960;
+ a=-960; b=-960; c=-960; d=-960; i=0;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ p=arg0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
@@ -10382,7 +10385,7 @@ void fn_8024909C(void) {
         sub = (s32 *) (base + 4);
         old = sub[6];
         base[0x11] = 1;
-        fn_803546C0((s32) (base + 0xE6), base[4]);
+        fn_803546C0((s32) (base + 0xE6), sub[0]);
         i = 0;
         do {
             OSResumeThread(base + 0xE6);
@@ -10659,6 +10662,7 @@ void fn_802494A4(s32 arg0) {
     extern void *const volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
     s32 *settings;
+    s32 *source = (s32 *)arg0;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
@@ -10666,7 +10670,7 @@ void fn_802494A4(s32 arg0) {
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
         settings = (s32 *)((u8 *)base + 0x10);
-        if (arg0 == 0) {
+        if (source == 0) {
             settings[5] = 0x10;
             base[4] = 1;
             settings[1] = 8;
@@ -10674,7 +10678,7 @@ void fn_802494A4(s32 arg0) {
             settings[4] = 0xE;
             settings[6] = 0x18;
         } else {
-            s32 *src = (s32 *)arg0;
+            s32 *src = source;
             settings[5] = src[4];
             base[4] = src[0];
             settings[1] = src[1];
@@ -10697,7 +10701,7 @@ void fn_802494A4(s32 arg0) {
         OSResumeThread((u8 *) base + 0x398);
         fn_80245634(6, (void (*)(s32)) fn_8024909C, 0);
     }
-    base[1]++;
+    ((s32 *)base)[1]++;
 }
 #pragma pop
 #pragma cplusplus off
