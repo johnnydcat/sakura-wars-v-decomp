@@ -379,6 +379,10 @@ static inline void releaseRef(void **slot) {
 }
 #pragma pop
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
+#pragma push
+#pragma always_inline on
+static inline void SetColorAE144(Vec4B111C *p,f32 x,f32 y,f32 z,f32 w) { p->w=w;p->z=z;p->y=y;p->x=x; }
+#pragma pop
 typedef struct Rotation4AA110 { s32 x,y,z,w; } Rotation4AA110;
 
 typedef struct ItemTable803BB5B8 { s32 unk0; u8 *tbl; s32 count; } ItemTable803BB5B8;
@@ -5963,6 +5967,7 @@ ScriptValue original,swapped;
 u32 h0,h1,h2,h3,h4,h5;
 f32 h6,h7;
 u32 offset,a,b,hi,lo;
+u32 second;
 f32 f0,f1,f2,f3,v0,v1,v2,v3;
 u16 id;
 s16 count;
@@ -5999,11 +6004,14 @@ record=M2C_FIELD(group,s16*,2);count=record;record=__lhbrx(&count,0);M2C_FIELD(g
 record=M2C_FIELD(group,u32*,4);offset=record;record=__lwbrx(&offset,0);M2C_FIELD(group,u32*,4)=record;
 record=(s32)(group+record);
 j=0;
-if(M2C_FIELD(group,s16*,2)>0) {
+k=M2C_FIELD(group,s16*,2);
+if(k>0) {
 for(;j<M2C_FIELD(group,s16*,2);j++) {
 k=M2C_FIELD((u8*)record,u32*,0);a=k;k=__lwbrx(&a,0);M2C_FIELD((u8*)record,u32*,0)=k;
 k=M2C_FIELD((u8*)record,u32*,4);b=k;k=__lwbrx(&b,0);M2C_FIELD((u8*)record,u32*,4)=k;
-original.value=M2C_FIELD((u8*)record,u64*,8);
+k=M2C_FIELD((u8*)record,u32*,8);
+second=M2C_FIELD((u8*)record,u32*,12);
+original.value=((u64)(u32)k<<32)|second;
 lo=original.words[0]; swapped.words[1]=__lwbrx(&lo,0);
 hi=original.words[1]; swapped.words[0]=__lwbrx(&hi,0);
 M2C_FIELD((u8*)record,u64*,8)=swapped.value;
@@ -6293,10 +6301,10 @@ M2C_FIELD(p,f32*,0x94)=1.0f;
 M2C_FIELD(p,f32*,0x98)=1.0f;
 M2C_FIELD(p,f32*,0x9C)=1.0f;
 } else {
-color.w=0.0039215688593685627f*((s32)(c>>24)-255);
-color.z=0.0039215688593685627f*((s32)((c>>16)&255)-255);
-color.y=0.0039215688593685627f*((s32)((c>>8)&255)-255);
-color.x=0.0039215688593685627f*((s32)(c&255)-255);
+color.w=(f32)((s32)(c>>24)-255)*0.0039215688593685627f;
+color.z=(f32)((s32)((c>>16)&255)-255)*0.0039215688593685627f;
+color.y=(f32)((s32)((c>>8)&255)-255)*0.0039215688593685627f;
+color.x=(f32)((s32)(c&255)-255)*0.0039215688593685627f;
 M2C_FIELD(p,s32*,0x90)=1;
 
 M2C_FIELD(p,f32*,0xA0)=1.0f+color.w;
@@ -10432,8 +10440,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -11136,7 +11144,7 @@ textured[2].color=textured[3].color=c1;
                 u0.v=one-t0;
                 fn_800B75A8(record+0x28,
                     (s32)(u0.v*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48)),
-                    (s32)((one-t1)*(f32)M2C_FIELD(record,s32*,0x44)+t1*(f32)M2C_FIELD(record,s32*,0x48)),
+                    (s32)((f32)M2C_FIELD(record,s32*,0x44)*(one-t1)+t1*(f32)M2C_FIELD(record,s32*,0x48)),
                     c0,c1,arg3,farg2);
                 }
             }
@@ -17300,6 +17308,7 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp3C;
     u32 sp38;
     u32 sp34;
+struct {u32 value;} off;
     u32 sp30;
     u32 sp2C;
     u32 sp28;
@@ -17311,7 +17320,6 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp10;
     u32 spC;
     u32 sp8;
-struct {u32 value;} off;
     u32 i;
     u32 n;
     u32 n2;
@@ -17796,7 +17804,8 @@ void fn_800C59B0(void *arg0) {
     if (M2C_FIELD(self, void **, 0x14) == 0) {
         return;
     }
-    for (i = 0; i < M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x14), void **, 0x14), u32 *, 0x10); i++) {
+    i = 0;
+    while ( i < M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x14), void **, 0x14), u32 *, 0x10)) {
         obj = ScnElemC59B0(M2C_FIELD(self, void **, 0x14), i);
         for (j = 0, pairOffset = 0; j < M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30); j++, pairOffset+=8) {
             if (M2C_FIELD(M2C_FIELD(obj, void **, 0x14), s32 *, 0x40) != 0) {
@@ -17821,6 +17830,7 @@ void fn_800C59B0(void *arg0) {
                 row += 2;
             }
         }
+        i++;
     }
     idx = M2C_FIELD(self, s32 *, 0x48);
     if (idx < 0) {
