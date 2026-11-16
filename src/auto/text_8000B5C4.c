@@ -100,13 +100,10 @@ typedef struct Flags8001AC78 { unsigned high:3; unsigned loading:1; unsigned low
 typedef struct Obj13520 { u8 pad0[0x6C]; void *object; u8 pad70[0x40]; void *buffer; s32 id, active, valueBC, valueC0, valueC4, valueC8; } Obj13520;
 extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
-#pragma push
-#pragma pool_data on
 u8 lbl_8043BB28[0x18];
 u8 selectionOptions8006CD08[0x40];
 u8 selectionMode8006CD08[0x18];
 u8 selectionBlend8006CD08[0x60];
-#pragma pop
 extern char lbl_803B8218[];
 extern s32 lbl_805709A0;
 M2C_UNK fn_80069D28(void *, s32, s32);
@@ -6220,7 +6217,7 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
 
     fn_800137A0(arg0);
     obj = (void *)fn_8000D760(0x1D0);
-    if (obj != NULL) {
+    if (obj) {
         obj = fn_803B0BC0(obj, 1, arg1, arg2);
     }
     id = M2C_FIELD(arg0, s32 *, 0xB4);
@@ -31276,18 +31273,16 @@ extern "C" void fn_8004D754(void *arg0) {
  u32 i;
  u32 val;
  void *obj;
- void *pre;
  flags=M2C_FIELD(arg0,u32 *,0);
  if((flags&0x40000000)||!(flags&0x10000000)) return;
- pre = arg0;
- va=M2C_FIELD(M2C_FIELD(pre,void **,0x2C),f32 *,0x1C);
- raw=M2C_FIELD(M2C_FIELD(pre,void **,0x2C),u32 *,0x14);
+ va=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x1C);
+ raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x14);
  ua=SwapU32p_8004747C(&va);
  va=*(f32 *)&ua;
- vb=M2C_FIELD(M2C_FIELD(pre,void **,0x2C),f32 *,0x18);
+ vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18);
  ub=SwapU32p_8004747C(&vb);
  vb=*(f32 *)&ub;
- value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(pre,f32 *,0x34),vb,va);
+ value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),vb,va);
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
@@ -40549,11 +40544,11 @@ extern const f32 lbl_805716F0;
 f32 sphere[12];
 Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
 f32 fn_803A1194(void *);
+Unk80065930Pair state;
 void *next;
-s32 handle;
 void *p;
-handle=M2C_FIELD(arg1,s32*,0x30);
-if(!handle) return 0;
+state.unk0=M2C_FIELD(arg1,s32*,0x30);
+if(!state.unk0) return 0;
 sphere[0]=M2C_FIELD(arg0,f32*,0);
 sphere[1]=M2C_FIELD(arg0,f32*,4);
 sphere[2]=M2C_FIELD(arg0,f32*,8);
@@ -40564,13 +40559,13 @@ sphere[6]=M2C_FIELD(arg0,f32*,24);
 sphere[7]=M2C_FIELD(arg0,f32*,28);
 sphere[8]=M2C_FIELD(arg0,f32*,32);
 if(arg3) fn_8006188C(arg3);
-if(!fn_8035F27C(handle,arg1,sphere,arg2)) {
+if(!fn_8035F27C(state.unk0,arg1,sphere,arg2)) {
 if(arg3) fn_800618D8();
 return 0;
 }
 if(arg3) {
 p=arg3;
-handle=fn_8035F198();
+state.unk0=fn_8035F198();
 segment[0].x=M2C_FIELD(arg0,f32*,0);segment[0].y=M2C_FIELD(arg0,f32*,4);segment[0].z=M2C_FIELD(arg0,f32*,8);segment[0].w=M2C_FIELD(arg0,f32*,12);
 fn_803A1240(&dirTmp,&((Vec4_80048EF0 *) arg0)[1],arg0);
 dir=dirTmp;
@@ -40581,7 +40576,7 @@ fn_803787CC(&point,p,segment);
 fn_803A1240(&tmp,&point,p);
 copy=tmp;
 M2C_FIELD(p,f32*,0x74)=fn_803A10FC(&((Vec4_80048EF0 *) p)[1],&copy);
-if(handle && !(M2C_FIELD(p,f32*,0x74)>lbl_805716F0)) {
+if(state.unk0 && !(M2C_FIELD(p,f32*,0x74)>lbl_805716F0)) {
 if(!M2C_FIELD(p,void**,0x7C)) {
 void *nx=M2C_FIELD(p,void**,0x80);
 if(nx) {
