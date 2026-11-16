@@ -5921,7 +5921,11 @@ void fn_800DDBB4(void *);
 #pragma cplusplus on
 extern "C" void fn_800DDDD8(void *);
 #pragma cplusplus reset
-void fn_800DE340(void *); void fn_800DE420(void *); void fn_800DDF50(void *);
+#pragma cplusplus on
+extern "C" void fn_800DE340(void *);
+extern "C" void fn_800DE420(void *);
+#pragma cplusplus reset
+void fn_800DDF50(void *);
 void fn_800DE0C0(void *); void fn_800DE1F8(void *);
 #pragma push
 #pragma dont_inline off
