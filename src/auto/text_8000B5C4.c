@@ -1,17 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void Store4_8006164C(void *p, f32 a, f32 b, f32 c, f32 d) {
-    M2C_FIELD(p, f32 *, 0) = d;
-    M2C_FIELD(p, f32 *, 4) = c;
-    M2C_FIELD(p, f32 *, 8) = b;
-    M2C_FIELD(p, f32 *, 0xC) = a;
-}
-#pragma pop
-
 void fn_8039F0F0(f32, f32, const char *, ...);
 #pragma push
 #pragma dont_inline off
