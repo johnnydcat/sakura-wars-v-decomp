@@ -148,6 +148,7 @@ static inline void GXFlush80313320(void *gx) {
     *(volatile s32 *)0xCC008000 = 0;
     fn_802D5380();
 }
+#pragma pop
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
