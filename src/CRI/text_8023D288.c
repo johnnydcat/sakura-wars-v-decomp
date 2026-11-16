@@ -10705,7 +10705,6 @@ void fn_802494A4(s32 arg0);
 void fn_802494A4(s32 arg0);
 #pragma cplusplus reset
 #pragma push
-#pragma global_optimizer off
 #pragma opt_propagation off
 void fn_802494A4(s32 arg0) {
     void fn_80245CF0(void);
