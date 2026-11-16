@@ -1422,7 +1422,7 @@ void fn_80319E80(void *arg0) {
 #pragma cplusplus off
 void fn_80319E90();
 #pragma cplusplus reset
-void fn_80319E90(s32 arg0) {
+void fn_80319E90(void *arg0) {
 extern u8 lbl_804E7278[];
 s32 fn_8031AB50(s32, s32);
 u64 OSGetTime();
