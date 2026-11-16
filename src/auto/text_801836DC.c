@@ -306,8 +306,9 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
     u32 index;
+    void *prev = M2C_FIELD(p, void **, 0x1BC);
     void *list = M2C_FIELD(p, void **, 0x21C);
-    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
+    M2C_FIELD(p, void **, 0x1C0) = prev;
     if (list == NULL) {
         next = NULL;
     } else {
@@ -25541,7 +25542,7 @@ colors[0]=lbl_805736D8;colors[1]=lbl_805736DC;
 step[0]=lbl_805736E8;
 color=colors;i=0;
 do {
-z=M2C_FIELD(arg0,f32*,0xA0);y0=step[0]*(f32)i+top;y1=step[0]*(f32)i+bottom[0];
+z=M2C_FIELD(arg0,f32*,0xA0);y0=10.0f*(f32)i+top;y1=10.0f*(f32)i+bottom[0];
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
 M2C_FIELD(&v,f32*,16)=left;M2C_FIELD(&v,f32*,20)=y1;M2C_FIELD(&v,f32*,24)=z;v.words[7]=*color;
 M2C_FIELD(&v,f32*,32)=right[0];M2C_FIELD(&v,f32*,36)=y0;M2C_FIELD(&v,f32*,40)=z;v.words[11]=*color;
