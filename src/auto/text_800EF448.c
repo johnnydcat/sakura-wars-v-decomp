@@ -6419,6 +6419,7 @@ void fn_800F8CA8(void *arg0) {
 void fn_800F8CE0(void *arg0) {
     extern s32 lbl_8056FFBC;
     struct { u32 value; } index;
+    void **p;
     void **list;
     u32 n;
 
@@ -6434,8 +6435,9 @@ void fn_800F8CE0(void *arg0) {
     }
     list = (void **)(lbl_8056FFBC + 0xBB4);
     n = ((u32 *)list)[-1];
+    p = list;
     for (index.value = 0; index.value < n; index.value++) {
-        M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
+        M2C_FIELD(p[index.value], u32 *, 0xB0) |= 1;
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
 }
@@ -18646,7 +18648,7 @@ s32 fn_8010E1D8(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma scheduling 7450
+#pragma scheduling 7400
 #pragma opt_common_subs off
 extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     extern const f32 lbl_80572780;
