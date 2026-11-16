@@ -18900,7 +18900,6 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 }
 
 #pragma cplusplus on
-static inline int IsZeroF0082F328(f32 v) { return lbl_80571104 == v; }
 extern "C" void fn_8002F328(void *arg0, f32 dt) {
 
  void *state;
