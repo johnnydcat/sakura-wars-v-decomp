@@ -282,7 +282,7 @@ virtual u64 buttons();
 virtual s16 axis(s32);
 };
 #pragma cplusplus reset
-typedef void Fn_8037D88C_t(s32, s32);
+typedef void Fn_8037D88C_t(void *, s32);
 typedef struct HeapHead8037 {
     u32 magic, flags;
     struct HeapHead8037 *self;
@@ -5904,7 +5904,7 @@ M2C_UNK fn_8037D388(s32 arg0, s32 arg1, s32 arg2) {
     if (M2C_FIELD(obj, s32 *, 0x18) & 2) {
         M2C_FIELD(obj, u32 *, 0x1C) = fn_8037CEBC((u8 *) arg1, M2C_FIELD(obj, u32 *, 0x1C), M2C_FIELD(obj, u8 *, 0x20), M2C_FIELD(obj, u8 *, 0x21));
     }
-    fn_8037D88C(arg1, var_r31);
+    fn_8037D88C((void *)arg1, var_r31);
     fn_8037CEB0();
 }
 #pragma pop
@@ -6063,7 +6063,7 @@ if(!block){fail:return NULL;}
 #pragma push
 #pragma opt_propagation on
 #pragma dont_inline off
-void fn_8037D88C(s32 arg0, s32 arg1) {
+void fn_8037D88C(void *arg0, s32 arg1) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_80379DBC(void *, ...);
     extern u8 lbl_803DA3E8[];
@@ -6377,7 +6377,7 @@ void fn_8037DFEC(s32 arg0, s32 arg1) {
         goto error;
     }
     if (M2C_FIELD(arg0, s32 *, -0x18) != 0) {
-        fn_8037D88C(arg0, arg1);
+        fn_8037D88C((void *)arg0, arg1);
         return;
     }
     if (M2C_FIELD(arg0, u32 *, -0x30) != fn_8037EF34(0x21555345)) {
@@ -9411,10 +9411,11 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
 }
 
 #pragma opt_lifetimes on
+#pragma push
+#pragma scheduling 7400
 M2C_UNK fn_80383BFC(s32 arg0_,s32 arg1,s32 arg2_) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B58[],lbl_8056B760[];
-s32 zero;
 void *arg0=(void*)arg0_;
 void *arg2=(void*)arg2_;
 Param80382E3C s;
@@ -9433,7 +9434,6 @@ v8=M2C_FIELD(arg0,s32*,32);
 v9=M2C_FIELD(arg0,s32*,36);
 v10=M2C_FIELD(arg0,s32*,40);
 v11=M2C_FIELD(arg0,s32*,44);
-zero=0;
 *(volatile s32*)&s.count=arg1;
 *(volatile s32*)&s.fields[0]=v0;
 *(volatile s32*)&s.fields[1]=v1;
@@ -9448,15 +9448,16 @@ zero=0;
 *(volatile s32*)&s.fields[10]=v10;
 *(volatile s32*)&s.fields[11]=v11;
 *(void*volatile*)&s.param=arg2;
-*(volatile s32*)&s.zero2=zero;
-*(volatile s32*)&s.zero1=zero;
+*(volatile s32*)&s.zero2=0;
+*(volatile s32*)&s.zero1=0;
 *(void*volatile*)&s.a=lbl_80439B58;
 *(void*volatile*)&s.b=lbl_8056B740;
-*(volatile s32*)&s.result=zero;
+*(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return (s32)s.result;
 }
+#pragma pop
 #pragma scheduling reset
 
 void fn_80383D14(void *arg0, M2C_UNK arg1) {
