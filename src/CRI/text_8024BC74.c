@@ -11,15 +11,17 @@ typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
 
 
-static inline void CriSetEntriesAA4(void *arg0, s32 mode, s32 *base) {
+static inline void CriSetEntriesAA4(void *arg0, s32 mode) {
+    CriEntries56080 entries;
     s32 height;
     s32 width;
+    entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
     height = M2C_FIELD(arg0, s16 *, 0xC0E);
     width = M2C_FIELD(arg0, s16 *, 0xC0C);
-    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    base[1] = width;
-    base[3] = width;
-    base[5] = height; base[7] = height; base[9] = height; base[11] = height;
+    entries.p[-1] = mode;
+    entries.p[1] = width;
+    entries.p[3] = width;
+    entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
 }
 
 #pragma push
@@ -13120,6 +13122,7 @@ void fn_8025B0C0(s32 arg0) {
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
     extern u8 lbl_80472390[];
+    typedef struct { s32 unk0; } S8025B0C0;
     u8 *base = lbl_80472390;
     s32 *p;
 
@@ -13129,7 +13132,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(&lbl_80472390);
+    fn_8025C3FC(&((S8025B0C0 *)base)->unk0);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
