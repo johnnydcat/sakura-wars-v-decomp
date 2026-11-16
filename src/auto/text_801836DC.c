@@ -13316,15 +13316,6 @@ if(!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32 *,4)=-1;
 #pragma cplusplus reset
 #pragma global_optimizer reset
 
-typedef struct DfSum804060D0 { u32 a; u32 b; u32 c[5]; u32 h; } DfSum804060D0;
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline u32 SumC804060D0(DfSum804060D0 *p) {
-    return p->c[0] + p->c[1] + p->c[2] + p->c[3] + p->c[4];
-}
-#pragma pop
-
 void fn_8019DFC4(s32 arg0) {
     M2C_UNK fn_8019DBA8(s32);
     
