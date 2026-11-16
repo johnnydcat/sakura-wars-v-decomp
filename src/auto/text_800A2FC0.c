@@ -4323,14 +4323,17 @@ typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEnt
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
+#pragma scheduling 7455
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
     s32 sum;
+    SumItem *it;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) {
-        sum += entry->items[i].value;
+        it = &entry->items[i];
+        sum += it->value;
     }
     return sum;
 }
@@ -4481,7 +4484,8 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  u32 i,v;
  u8 *record;
  s32 j;
- f32 *dst, *src;
+ f32 * __restrict dst;
+ f32 * __restrict src;
  fn_800AA45C(arg0);
  if(M2C_FIELD(arg1,u32*,0)==0x47434F44){
  v=M2C_FIELD(arg1,u32*,4);
@@ -4496,11 +4500,9 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
  dst=(f32*)record; src=(f32*)source;
- for(j=0;j<4;j+=2){dst[j]=src[j]; dst[j+1]=src[j+1];}
- dst=(f32*)(record+16); src=(f32*)(source+16);
- for(j=0;j<4;j+=2){s32 a=((s32*)src)[j]; ((s32*)dst)[j]=a; a=((s32*)src)[j+1]; ((s32*)dst)[j+1]=a;}
- dst=(f32*)(record+32); src=(f32*)(source+32);
- for(j=0;j<4;j+=2){dst[j]=src[j]; dst[j+1]=src[j+1];}
+ for(j=0;j<4;j++)dst[j]=src[j];
+ for(j=4;j<8;j++)((s32*)dst)[j]=((s32*)src)[j];
+ for(j=8;j<12;j++)dst[j]=src[j];
  M2C_FIELD(record,u32*,0x60)=M2C_FIELD(source,u32*,0x30);
  M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
  M2C_FIELD(record,u32*,0x68)=0;M2C_FIELD(record,u32*,0x6C)=0;M2C_FIELD(record,u32*,0x70)=0;M2C_FIELD(record,u32*,0x74)=0;
