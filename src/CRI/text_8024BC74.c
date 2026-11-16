@@ -1023,7 +1023,7 @@ extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern const u32 lbl_803D1550[8];
-extern u8 lbl_80472390[];
+u8 lbl_80472390[1024];
 extern s32 lbl_80472790[];
 extern s32 lbl_80415778[6];
 
@@ -7446,7 +7446,6 @@ static inline u8 *Unk80251D28_SubOf(u8 *g) {
 #pragma cplusplus off
 void fn_80251D28(void);
 #pragma cplusplus reset
-#pragma push
 #pragma opt_propagation off
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
@@ -7503,7 +7502,6 @@ void fn_80251D28(void) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 0x6C);
     }
 }
-#pragma pop
 #pragma optimization_level reset
 #pragma opt_common_subs reset
 #pragma cplusplus off
@@ -9830,7 +9828,7 @@ void fn_80256028();
 void fn_80256028(void *arg0) {
     s32 mode;
     s32 buffer;
-    CriEntries56080 entries;
+    struct { s32 *p; } entries;
 
     entries.p = (s32 *)((u8 *)arg0 + 0xAD8);
     buffer = (s32)((u8 *)arg0 + 0x380);
@@ -9838,7 +9836,7 @@ void fn_80256028(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
-    CriStoreMode56028(arg0, mode);
+    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
     entries.p[0] = buffer;
     entries.p[2] = buffer;
     entries.p[4] = buffer;
@@ -13111,7 +13109,6 @@ void fn_8025B0C0(s32 arg0) {
     void fn_8025DC58(void);
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
-    typedef struct { s32 unk0; } S8025B0C0;
     u8 *base = lbl_80472390;
     s32 *p;
 
@@ -13121,7 +13118,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(&((S8025B0C0 *)base)->unk0);
+    fn_8025C3FC(&((s32 *)base)[0]);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
