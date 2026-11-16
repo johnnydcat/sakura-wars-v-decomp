@@ -5325,7 +5325,7 @@ s32 fn_8023C3CC();
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
-s32 fn_8023C3CC(s32 arg0) {
+s32 fn_8023C3CC(void *arg0) {
  s32 fn_8023B5D8(void *);
  s32 fn_8023C5BC(void *,void *);
  void fn_8023C6DC(void *,void *);
@@ -5342,8 +5342,9 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- self[0x349]=1;
- return M2C_FIELD(self,s32 *,0x34C)=0;
+   self[0x349]=1;
+  M2C_FIELD(self,s32 *,0x34C)=0;
+  return 0;
 }
 #pragma pop
 #pragma pop
