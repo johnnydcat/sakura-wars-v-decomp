@@ -2050,8 +2050,7 @@ void OSSetAlarmUserData(void *,s32);
     s32 d,c,b,a,probe,index,k,j,i;
     void *pane;
     s32 (*callback)(s32,s32);
-             u8 *strings;
-      strings=lbl_80422F60;
+#define strings lbl_80422F60
     void *obj;
 
     obj = M2C_FIELD(arg0, void **, 0x250);
