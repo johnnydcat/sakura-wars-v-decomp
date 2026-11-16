@@ -4330,7 +4330,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) {
-        sum = sum + entry->items[i].value;
+        sum += entry->items[i].value;
     }
     return sum;
 }
@@ -4473,6 +4473,8 @@ void *fn_800AA090(void *arg0, s32 arg1) {
 
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
 s32 fn_800AA110(void *arg0, void *arg1) {
  void fn_800AA45C(void*);
  s32 fn_8000D7B8(s32);
@@ -4538,7 +4540,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  error:
  if(M2C_FIELD(arg0,s32*,0x18)){fn_8000D82C(M2C_FIELD(arg0,s32*,0x18));M2C_FIELD(arg0,s32*,0x18)=0;}
  M2C_FIELD(arg0,u32*,0x14)=0;
- M2C_FIELD(arg0,u32*,4)|=0x40000000;
+ M2C_FIELD(arg0,u32*,0x4)|=0x40000000;
  return 0;
 }
 void fn_800AA45C(void *arg0) {
@@ -5408,7 +5410,6 @@ s32 fn_800AC080(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void fn_800AC0A4(void *arg0) {
-#pragma scheduling 7455
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
 
     if (child != NULL) {
@@ -5422,9 +5423,7 @@ extern "C" void fn_800AC0A4(void *arg0) {
             M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
         }
     }
-#pragma scheduling reset
 }
-#pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 
@@ -6008,7 +6007,8 @@ record=M2C_FIELD(group,s16*,2);count=record;record=__lhbrx(&count,0);M2C_FIELD(g
 record=M2C_FIELD(group,u32*,4);offset=record;record=__lwbrx(&offset,0);M2C_FIELD(group,u32*,4)=record;
 record=(s32)(group+record);
 j=0;
-if((k=M2C_FIELD(group,s16*,2))<=0) continue;
+k=M2C_FIELD(group,s16*,2);
+if(k<=0) continue;
 for(;j<M2C_FIELD(group,s16*,2);j++) {
 k=M2C_FIELD((u8*)record,u32*,0);a=k;k=__lwbrx(&a,0);M2C_FIELD((u8*)record,u32*,0)=k;
 k=M2C_FIELD((u8*)record,u32*,4);b=k;k=__lwbrx(&b,0);M2C_FIELD((u8*)record,u32*,4)=k;
@@ -6292,7 +6292,6 @@ u8 result[0x30],matrix[0x30];
 f32 base;
 Vec4B111C color;
 f32 blue,green,red,alphaRaw;
-struct { f32 value; } alpha;
 s32 enabled;
 u32 flags,c;
 void *mgr,*p;
@@ -6307,11 +6306,11 @@ M2C_FIELD(p,f32*,0x98)=1.0f;
 M2C_FIELD(p,f32*,0x9C)=1.0f;
 } else {
 alphaRaw=(s32)(c>>24)-255;
-alpha.value=0.003921568859368563f*alphaRaw;
+color.w=0.003921568859368563f*alphaRaw;
 red=0.003921568859368563f*((s32)((c>>16)&255)-255);
 green=0.003921568859368563f*((s32)((c>>8)&255)-255);
 blue=0.003921568859368563f*((s32)(c&255)-255);
-color.w=alpha.value; color.z=red; color.y=green; color.x=blue;
+color.z=red; color.y=green; color.x=blue;
 M2C_FIELD(p,s32*,0x90)=1;
 
 M2C_FIELD(p,f32*,0xA0)=1.0f+color.w;
@@ -9902,16 +9901,16 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
             u32 c0,c1,c2,c3;
             switch (arg3) {
             case 0:
-                                c2 = (v << 24); c2 |= (obj->colors[2] & 0xFFFFFF);
+                                                c2 = (v << 24); c2 |= (obj->colors[2] & 0xFFFFFF);
 c0 = (obj->colors[0] & 0xFFFFFF) | (v << 24);
-                c1 = (v << 24) | (obj->colors[1] & 0xFFFFFF);
+                c1 = (v << 24); c1 |= (obj->colors[1] & 0xFFFFFF);
                 c3 = (v << 24); c3 |= (obj->colors[3] & 0xFFFFFF);
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 1:
                                                 c2 = (v & 0xFF); c2 |= (obj->colors[2] & 0xFFFFFF00);
 c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
-                c1 = (v & 0xFF) | (obj->colors[1] & 0xFFFFFF00);
+                c1 = (v & 0xFF); c1 |= (obj->colors[1] & 0xFFFFFF00);
                 c3 = (v & 0xFF); c3 |= (obj->colors[3] & 0xFFFFFF00);
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
@@ -10767,7 +10766,7 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         return 0;
     }
-    for (i = 0; i < 2; p += 8, arg3 += 2, i++) {
+    for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
             c = M2C_FIELD(arg1, u32 *, 0x30);
             if (c != 0xFFFFFFFF) {
@@ -10780,11 +10779,12 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
                 arg3[j] = ((u32 *)(p + 0x84))[j];
             }
         }
+        p += 8;
+        arg3 += 2;
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
 }
-#pragma scheduling reset
 
 void fn_800B74E0(void *arg0, void *arg1) {
     M2C_UNK fn_8039EBA4(void *);
