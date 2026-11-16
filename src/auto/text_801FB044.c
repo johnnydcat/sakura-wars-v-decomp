@@ -235,8 +235,8 @@ if(obj){part=fn_800BE474(resource,1);obj=fn_800B82D0(obj,arg0,fn_800BE474(resour
 M2C_FIELD(arg0,void**,0x38)=obj;if(!obj)goto error;
 a=M2C_FIELD(fn_800BE474(resource,3),u32*,8);
 b=M2C_FIELD(fn_800BE474(resource,3),u32*,4);
-sa=SwapWord801FB(a);
-sb=SwapWord801FB(b);
+sa=__rlwimi(__rlwimi(__rlwimi(a<<24,a,8,8,15),a,24,16,23),a,8,24,31);
+sb=__rlwimi(__rlwimi(__rlwimi(b<<24,b,8,8,15),b,24,16,23),b,8,24,31);
 size=sb+sa;
 obj=fn_80010E2C(size,0);M2C_FIELD(arg0,void**,0x98)=obj;if(!obj)goto error;
 fn_8037EDD0(M2C_FIELD(arg0,void**,0x98),fn_800BE474(resource,3),size);
