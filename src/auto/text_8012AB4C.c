@@ -18063,7 +18063,7 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (M2C_FIELD(arg1, s32 *, 0x40) == 1) {
     height = M2C_FIELD(arg1, f32 *, 0x20);
     posA = (u8 *)arg1 + 0x10;
-    posB = (u8 *)arg1;
+    posB = arg1;
     fn_801428B4((void *)arg0, &x1, &y1, arg1);
     fn_801428B4((void *)arg0, &x2, &y2, posA);
 
@@ -20933,6 +20933,7 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     result = __lwbrx(&sp8,0);
     fn_80164F2C(obj, target, ResolveNode48220(obj, M2C_FIELD(entry, s32 *, 8) + result));
 }
+#pragma opt_propagation off
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
