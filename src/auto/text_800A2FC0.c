@@ -10435,8 +10435,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -11136,10 +11136,11 @@ textured[2].color=textured[3].color=c1;
                 }
             } else if(M2C_FIELD(record,s32*,0)==1) {
                 { f32 u0;
+                s32 x0, x1;
                 u0=one-t0;
-                fn_800B75A8(record+0x28,
-                    (s32)(u0*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48)),
-                    (s32)((one-t1)*(f32)M2C_FIELD(record,s32*,0x44)+t1*(f32)M2C_FIELD(record,s32*,0x48)),
+                x0=(s32)(u0*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48));
+                x1=(s32)((one-t1)*(f32)M2C_FIELD(record,s32*,0x44)+t1*(f32)M2C_FIELD(record,s32*,0x48));
+                fn_800B75A8(record+0x28,x0,x1,
                     c0,c1,arg3,farg2);
                 }
             }
@@ -18427,8 +18428,7 @@ extern "C" s32 fn_800C6EC8(void *arg0) {
     save = lbl_80571F78;
     for (; (u32)M2C_FIELD(arg0, s32 *, 0x54) < M2C_FIELD(M2C_FIELD(entry, void **, 0x14), u32 *, 0x20); M2C_FIELD(arg0, s32 *, 0x54)++) {
         void *item;
-        flag = 0;
-        item = ScnElem18c(entry, M2C_FIELD(arg0, s32 *, 0x54));
+        item = (flag=0, ScnElem18c(entry, M2C_FIELD(arg0,s32*,0x54)));
         switch (M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x10)) {
         case 0:
             key = ScnElem18(group, M2C_FIELD(M2C_FIELD(item, void **, 0x14), s32 *, 0x14));
