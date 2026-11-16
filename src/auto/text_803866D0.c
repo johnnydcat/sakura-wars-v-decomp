@@ -1877,7 +1877,6 @@ else fn_803885D4(p,buf,end);
 #pragma pop
 
 #pragma global_optimizer off
-#pragma opt_lifetimes off
 void fn_80388A78(void **arg0, s32 arg1, s32 arg2) {
 void fn_80388C98(void);
 s32 fn_80388CAC(s32);
@@ -3696,10 +3695,9 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-u32 flags = *(volatile u32 *)arg0;
-s32 mode=0;
-u32 type;
-lbl_80570AF0=type=flags>>28;
+u32 type = M2C_FIELD(arg0,u32*,0)>>28;
+s32 mode = 0;
+lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -12812,24 +12810,24 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma push
 #pragma opt_store_scheduling on
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
- struct {s32 value;} index;
+ s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
- f32 s;
- f32 *arg0;
  f32 t;
+ f32 *arg0;
  u64 bits;
  s32 *curves;
  f32 *values;
- t=time;
- arg0=(f32*)dst;
+ f32 s;
  s=scale;
+ arg0=(f32*)dst;
+ t=time;
  bits=M2C_FIELD(arg1,u64*,0);
  curves=M2C_FIELD(arg1,s32**,8);
  values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index.value,&t);
+ fn_8039ADDC(&index,&t);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12847,7 +12845,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=CurveEval8039EF84(curve,index.value,t,s);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,s);
  }
  curves++; values++;
  }
