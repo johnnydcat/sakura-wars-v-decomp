@@ -4124,13 +4124,6 @@ static inline void MenuClearPads2D6918(void **pads, void *self) {
     M2C_FIELD(pads[2], s32 *, 0x40) = 0;
     M2C_FIELD(pads[3], s32 *, 0x40) = 0;
 }
-static inline void MenuClearPadsD6918(s32 next, void **pads, void *self) {
-    M2C_FIELD(self, s32 *, 0x4C) = next;
-    M2C_FIELD(pads[0], s32 *, 0x40) = 0;
-    M2C_FIELD(pads[1], s32 *, 0x40) = 0;
-    M2C_FIELD(pads[2], s32 *, 0x40) = 0;
-    M2C_FIELD(pads[3], s32 *, 0x40) = 0;
-}
 void fn_800D6918(void *self) {
 
 extern Triple lbl_803ED2E8;
@@ -4491,7 +4484,7 @@ extern const f32 lbl_80572088,lbl_8057208C;
     case 0xC81:
         if (!(M2C_FIELD(M2C_FIELD(arg0,void**,0x70),u32*,4) & 0x80000000)) {
             fn_8001788C((s32)arg0,(void*)(lbl_803BA128 + 0xB9));
-            MenuClearPadsD6918(M2C_FIELD(arg0,s32*,0x4C) + 1, lbl_8043B948, arg0);
+            MenuClearPads2D6918(lbl_8043B948, arg0);
             lbl_8056FCE8 = 1;
             fn_80019518();
         }
