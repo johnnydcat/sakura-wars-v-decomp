@@ -15280,7 +15280,7 @@ void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_801A3E10(void *);
     extern u8 lbl_8040096C[];
-    static const f32 k10 = 10.0f;
+    extern const f32 lbl_80572E24;
     f32 f0;
     f32 f1;
     f32 f2;
@@ -15305,7 +15305,7 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     flagsAC = M2C_FIELD(arg0, u32 *, 0xAC) | 0x2000;
     midB0 = flagsB0 | 0x08000000;
     f2 = M2C_FIELD(arg0, f32 *, 0xC0);
-    f1 = f2 + k10;
+    f1 = f2 + lbl_80572E24;
     type = M2C_FIELD(arg0, u32 *, 0x454);
     M2C_FIELD(arg0, void **, 0x10) = (void *)vt;
     M2C_FIELD(arg0, void **, 0x34) = (void *)vt2;
