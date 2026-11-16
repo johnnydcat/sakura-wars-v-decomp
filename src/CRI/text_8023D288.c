@@ -4938,6 +4938,11 @@ void fn_8023FD20(void) {
     fn_80240C14(lock);
 }
 
+static inline s32 fn_8023FDC0_SetPlaying(u8 *obj) {
+    M2C_FIELD(obj, u8 *, 2) = 1;
+    return 1;
+}
+
 #pragma cplusplus on
 extern "C" void fn_8023FDC0(void *arg) {
     extern u8 lbl_803CD5B0[88];
@@ -8261,6 +8266,12 @@ M2C_UNK fn_80244D08(void);
 #pragma cplusplus off
 M2C_UNK fn_80244D08(void);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
 M2C_UNK fn_80244D08(void) {
  extern HookState lbl_80460E38;
  HookState *state = &lbl_80460E38;
@@ -8270,6 +8281,8 @@ M2C_UNK fn_80244D08(void) {
  return state->depth++;
  }
 }
+#pragma pop
+#pragma opt_propagation reset
 #pragma pop
 #pragma opt_propagation reset
 #pragma push
