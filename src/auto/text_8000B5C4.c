@@ -28325,21 +28325,12 @@ SetVec4_80031B38((u8*)arg0+0x44,
 M2C_FIELD(arg0,u32*,0)|=0x10000000;
 }
 #pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void SetVec3i80047690(s32 *self, s32 x, s32 y, s32 z) {
-    M2C_FIELD(self, s32 *, 0x30) = x;
-    M2C_FIELD(self, s32 *, 0x34) = y;
-    M2C_FIELD(self, s32 *, 0x38) = z;
-}
-#pragma pop
 
 #pragma global_optimizer reset
 #pragma global_optimizer on
 #pragma global_optimizer reset
 #pragma global_optimizer on
-M2C_UNK fn_80047690(s32 *arg0) {
+void fn_80047690(s32 *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
     void fn_803A12B0(void *, void *, f32);
