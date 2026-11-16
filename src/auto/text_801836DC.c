@@ -307,8 +307,7 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *next;
     u32 index;
     void *list = M2C_FIELD(p, void **, 0x21C);
-    void *prev = M2C_FIELD(p, void **, 0x1BC);
-    M2C_FIELD(p, void **, 0x1C0) = prev;
+    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
     if (list == NULL) {
         next = NULL;
     } else {
@@ -19246,9 +19245,9 @@ void *fn_801A8EBC(s32 selfArg) {
     s32 st;
     u32 flags;
     void *found;
+    u32 rate;
     void *tbl;
     s32 result;
-    u32 rate;
 
     type = M2C_FIELD(self, s32 *, 0x94);
     enabled.value = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
