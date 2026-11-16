@@ -3236,9 +3236,22 @@ M2C_UNK fn_8029F3C0(void *arg0) {
         p[i] = -1;
     }
     q = (s32 *)((u8 *)arg0 + 0x100);
-    for (i = 16; i > 0; i--) {
-        *q++ = 0;
-    }
+    q[0]=0;
+q[1]=0;
+q[2]=0;
+q[3]=0;
+q[4]=0;
+q[5]=0;
+q[6]=0;
+q[7]=0;
+q[8]=0;
+q[9]=0;
+q[10]=0;
+q[11]=0;
+q[12]=0;
+q[13]=0;
+q[14]=0;
+q[15]=0;
     return (M2C_UNK) arg0;
 }
 #pragma pop
@@ -3672,9 +3685,9 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 busy, i;
   void *p;
   fn_803519D0(fn_802A7B20()+0x354);
+  empty=(void*)busy;
   busy=0;
   i=0;
-  empty=(void*)busy;
   offset=0;
   for(; i<16; i++, offset+=4) {
    slot=(void *)((u32)arg0+offset);
@@ -4183,4 +4196,10 @@ M2C_UNK *fn_802A1070(void) {
     extern M2C_UNK lbl_805701A0;
     return &lbl_805701A0;
 }
-
+#pragma push
+#pragma inline on
+static inline void ClearTracks_8029F3C0(void **tracks) {
+    s32 i;
+    for (i = 0; i < 16; ++i) tracks[i] = NULL;
+}
+#pragma pop
