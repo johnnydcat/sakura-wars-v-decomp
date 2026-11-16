@@ -1949,6 +1949,7 @@ void fn_80231690(s32);
 void fn_8023FBB4(s32,s32);
 void fn_80249864(void);
 s32 fn_8022E780(void);
+void fn_80245CF0(void);
 M2C_UNK fn_80245390(M2C_UNK,s32,s32,s32,s32);
 s32 fn_80244F60(s32,s32,s32,s32,s32);
 #pragma opt_propagation off
@@ -8781,6 +8782,7 @@ void fn_80245CF0(void);
 #pragma cplusplus off
 void fn_80245CF0(void);
 #pragma cplusplus reset
+#pragma opt_propagation on
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
