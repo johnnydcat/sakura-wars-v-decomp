@@ -15280,6 +15280,7 @@ void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_801A3E10(void *);
     extern u8 lbl_8040096C[];
+    static const f32 k10 = 10.0f;
     f32 f0;
     f32 f1;
     f32 f2;
@@ -15304,9 +15305,10 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     flagsAC = M2C_FIELD(arg0, u32 *, 0xAC) | 0x2000;
     midB0 = flagsB0 | 0x08000000;
     f2 = M2C_FIELD(arg0, f32 *, 0xC0);
-    f1 = f2 + 10.0f;
+    f1 = f2 + k10;
     type = M2C_FIELD(arg0, u32 *, 0x454);
     M2C_FIELD(arg0, void **, 0x10) = (void *)vt;
+    M2C_FIELD(arg0, void **, 0x34) = (void *)vt2;
     M2C_FIELD(arg0, void **, 0x34) = (void *)vt2;
     M2C_FIELD(arg0, u32 *, 0xAC) = flagsAC;
     M2C_FIELD(arg0, f32 *, 0xBC) = f4;
@@ -15367,9 +15369,9 @@ extern "C" void fn_8013DBF8(void *arg0, s32 arg1)
   M2C_UNK fn_801BC2B8(s32);
   extern void *lbl_8056FF68;
   extern s32 lbl_8056FF6C;
-  extern f32 lbl_80572E20;
-  extern f32 lbl_80572E24;
-  extern f32 lbl_80572E28;
+  extern const f32 lbl_80572E20;
+  extern const f32 lbl_80572E24;
+  extern const f32 lbl_80572E28;
   fn_801BC2B8((s32) arg0);
   switch (arg1)
   {
@@ -17089,12 +17091,14 @@ static inline void *GetTableEntry_80140C68(void *list, u32 index) {
 M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, s32 * __restrict arg4, s32 arg5) {
     M2C_UNK fn_801A3494();
     void **table;
-    void *owner=arg0;
+    void *owner;
     u32 index;
     void *entry;
     void *obj;
+    u32 type;
 #define CALL(f) ((void (*)(void *, s32, s32, s32 *)) (f))(owner, arg1, arg2, arg4); break
 
+    owner=arg0;
     table = M2C_FIELD(arg3, void ***, 0x38);
     index = ((const u32 *)arg4)[arg5 + 2];
     if (table == NULL || index >= M2C_FIELD(arg3, const u32 *, 0x3C)) {
@@ -17102,7 +17106,8 @@ M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, s32 
     } else {
         entry = table[index];
     }
-    switch (M2C_FIELD(entry, s32 *, 0x1C)) {
+    type = M2C_FIELD(entry, u32 *, 0x1C);
+    switch ((s32)type) {
     case 1: case 0xC351: CALL(fn_80128C8C);
     case 2: case 0xC352: CALL(fn_8011D690);
     case 3: case 0xC353: CALL(fn_80122850);
