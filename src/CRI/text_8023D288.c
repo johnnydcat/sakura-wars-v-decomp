@@ -10396,7 +10396,7 @@ void fn_80249034(void) {
 }
 
 #pragma push
-#pragma optimization_level 1
+#pragma global_optimizer off
 #pragma cplusplus off
 void fn_8024909C(void);
 #pragma cplusplus reset
