@@ -6293,14 +6293,6 @@ s32 fn_8024F868(void *arg0);
 #pragma cplusplus reset
 #pragma push
 #pragma opt_common_subs off
-#pragma push
-#pragma inline all
-static inline u32 SumParts8024F868(s32 b, s32 c, s32 d) {
-    u32 sum = b;
-    sum = (s32)sum + c;
-    return (u32)d + sum;
-}
-#pragma pop
 s32 fn_8024F868(void *arg0) {
  M2C_UNK fn_8024E658(s32,...);
  s32 fn_80255568(void);
