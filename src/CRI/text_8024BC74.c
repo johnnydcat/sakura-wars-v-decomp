@@ -3,19 +3,6 @@
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
-static inline void CriSetEntries56080(s32 *p, s32 w, s32 h) { p[1] = w; p[3] = w; p[5] = h; p[7] = h; p[9] = h; p[11] = h; }
-static inline void CriInitEntries56080(void *obj, s32 *p) {
-    s32 mode;
-    s32 height;
-    s32 width;
-    mode = 4;
-    if (M2C_FIELD(obj, s32 *, 0xB24) == 0) mode = -1;
-    height = M2C_FIELD(obj, s16 *, 0xC0E);
-    width = M2C_FIELD(obj, s16 *, 0xC0C);
-    M2C_FIELD(obj, s32 *, 0xAA0) = mode;
-    p[1] = width; p[3] = width;
-    p[5] = height; p[7] = height; p[9] = height; p[11] = height;
-}
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
