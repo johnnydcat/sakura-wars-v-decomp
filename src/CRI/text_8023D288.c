@@ -8864,10 +8864,10 @@ void fn_80245CF0(void) {
 #pragma pop
 
 #pragma push
-#pragma global_optimizer off
-#pragma peephole 1
+#pragma global_optimizer on
+#pragma peephole off
 #pragma opt_propagation off
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma opt_strength_reduction off
 #pragma cplusplus off
 void fn_80245DA8(void);
