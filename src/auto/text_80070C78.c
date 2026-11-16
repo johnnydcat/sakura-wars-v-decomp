@@ -6,7 +6,17 @@ typedef struct { s32 hdr[2]; V3_80070C78 v; } Entry80070C78;
 
 extern const V3_80070C78 lbl_803C9750;
 
-extern u8 lbl_803E7C98[];
+u8 lbl_803E7C98[0x100] = { 1 };
+static Entry80070C78 lbl_803E7D98[3] = { { { 1 } } };
+static u8 lbl_803E7DD4[0xDC] = { 1 };
+static V3_80070C78 lbl_803E7EB0 = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7EBC = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7EC8 = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7ED4 = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7EE0 = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7EEC = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7EF8 = { 1, 1, 1 };
+static V3_80070C78 lbl_803E7F04 = { 1, 1, 1 };
 #pragma peephole off
 #pragma peephole off
 #pragma pool_data on
