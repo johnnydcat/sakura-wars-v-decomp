@@ -731,7 +731,7 @@ u16 py,ph; s16 yo;
  py=M2C_FIELD(lbl_804A66D8,u16*,2);ph=M2C_FIELD(lbl_804A66D8,u16*,6);
  limit=(s16)active*2-parity;
  bottom=(s16)py+(s16)ph;
- bottom+=yo;
+ bottom=yo+bottom;
  bottom-=limit;
  top=(s16)py+yo;
  top-=parity;
@@ -1300,7 +1300,7 @@ void fn_802BBA30(const u8 *rm) {
  M2C_FIELD(lbl_804A66D8,void**,0x54)=timing;
  VIAdjustConfigureBA30(M2C_FIELD(lbl_804A66D8,u16*,0),M2C_FIELD(lbl_804A66D8,u16*,4),M2C_FIELD(timing,u16*,2));
  fieldMode=VISetControlBA30(timing);
- srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);dispWidth=M2C_FIELD(lbl_804A66D8,u16*,4);width=srcWidth;
+ dispWidth=M2C_FIELD(lbl_804A66D8,u16*,4);srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);width=srcWidth;
  if(fieldMode) width=(u16)width*2;
  scaledWidth=width;
  if(scaledWidth<dispWidth) {
