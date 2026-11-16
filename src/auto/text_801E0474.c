@@ -5703,7 +5703,7 @@ return result;
 
 #pragma dont_inline on
 s32 fn_801EC908(void *arg0,f32 *arg1,s32 arg2) {
-s32 fn_801E6AF0(void *,s32,void *,s32);
+s32 fn_801E6AF0();
 M2C_UNK fn_803A1010();
 M2C_UNK fn_803A1100(void *,void *);
 M2C_UNK fn_803A1240(void *,void *,void *);
