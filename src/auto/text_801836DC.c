@@ -23737,6 +23737,7 @@ fail:
     fn_8000ED4C(lbl_803C3450, M2C_FIELD(arg0, s32 *, 0x90), id);
     return 0;
 }
+#pragma pop
 #pragma opt_strength_reduction reset
 void fn_801B1968(void *arg0) {
 f32 fn_801BC04C();
@@ -25518,10 +25519,10 @@ void fn_80362410(void*,s32,s32);
 M2C_UNK fn_80362950(s32); M2C_UNK fn_80362968(s32);
 void fn_8036FED8(s32,s32);
 DrawQuad v;
-struct { u32 value[2]; } palette;
+u32 colors[2];
 u32 a,b,c,d,e,f,g,h,j,k,l,m;
 u32 *table,*color;
-s32 i,n;
+s32 n;
 void *ctx,*mat,*other;
 f32 left,top,z,y0,y1,dt,zz;
 f32 width;
@@ -25537,9 +25538,10 @@ fn_8036FED8(M2C_FIELD(arg0,s32*,0x7C),1);fn_80362968(lbl_805709A0);
 left=lbl_805736E0+M2C_FIELD(arg0,f32*,0x84);
 top=lbl_805736E4+M2C_FIELD(arg0,f32*,0x88);
 right[0]=lbl_805736EC+left;bottom[0]=lbl_805736E0+top;
-palette.value[0]=lbl_805736D8;palette.value[1]=lbl_805736DC;
+colors[0]=lbl_805736D8;colors[1]=lbl_805736DC;
 step[0]=lbl_805736E8;
-color=palette.value;i=0;
+color=colors;
+{ s32 i=0;
 do {
 z=M2C_FIELD(arg0,f32*,0xA0);y0=10.0f*(f32)i+top;y1=10.0f*(f32)i+bottom[0];
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
@@ -25548,6 +25550,7 @@ M2C_FIELD(&v,f32*,32)=right[0];M2C_FIELD(&v,f32*,36)=y0;M2C_FIELD(&v,f32*,40)=z;
 M2C_FIELD(&v,f32*,48)=right[0];M2C_FIELD(&v,f32*,52)=y1;M2C_FIELD(&v,f32*,56)=z;v.words[15]=*color;
 fn_80362410(&v,4,0);i++;color++;
 }while(i<2);
+}
 other=M2C_FIELD(arg0,void**,0x48);
 if(!M2C_FIELD(other,s32*,0x48)||M2C_FIELD(other,s32*,0x94)==0x4E26)table=lbl_80406AF0;else table=lbl_80406B08;
 width=lbl_805736EC*M2C_FIELD(arg0,f32*,0x4C);
