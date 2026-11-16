@@ -16,11 +16,6 @@ typedef struct {
     u8 pad3[0x5C];
 } Rec_801497E4;
 
-static inline void SetPair_801497E4(u8 *e, u32 a, u32 b) {
-    M2C_FIELD(e, u32 *, 0) = SwapU32(a);
-    M2C_FIELD(e, u32 *, 8) = SwapU32(b);
-}
-
 
 
 
