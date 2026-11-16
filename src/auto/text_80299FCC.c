@@ -1,11 +1,5 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
-static inline void SetSoundSend3(f32 *dst, f32 a, f32 b, f32 c) {
-    dst[0] = a; dst[1] = b; dst[2] = c;
-}
-static inline void SetSoundSend4(f32 *dst, f32 a, f32 b, f32 c, f32 d) {
-    dst[0] = a; dst[1] = b; dst[2] = c; dst[3] = d;
-}
 typedef const void *Arg8029D000;
 static inline void ClearWords8029F3C0(s32 *p) {
  s32 i;
@@ -1026,12 +1020,10 @@ void fn_8029A710(void *arg0, s32 arg1) {
     f24 = lbl_80575040;
     f24 += M2C_FIELD(arg0, f32 *, 0x60);
     for (i = 0; i < 3; i++) {
-        pos[i] = lbl_80575040;
-        pos[i] += ((f32 *)((u8 *)arg0 + 0x64))[i];
+        pos[i] = ((f32 *)((u8 *)arg0 + 0x64))[i] + lbl_80575040;
     }
     for (i = 0; i < 4; i++) {
-        scale[i] = lbl_80575044;
-        scale[i] *= ((f32 *)((u8 *)arg0 + 0x70))[i];
+        scale[i] = ((f32 *)((u8 *)arg0 + 0x70))[i] * lbl_80575044;
     }
     if (arg1 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
