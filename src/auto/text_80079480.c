@@ -45,7 +45,7 @@ static inline u32 SetAlpha8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xF
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
-static inline u32 FloatAlpha8007(u32 rgb, f32 alpha) { Color8007 c; c.value=rgb&0xFFFFFF; c.bits.alpha=(s32)alpha; return c.value; }
+static inline u32 FloatAlpha8007(u32 rgb, f32 alpha) { Color8007 c; c.value=rgb; c.bits.alpha=(s32)alpha; return c.value; }
 #pragma pop
 
 static inline void SetAlpha4_8007(void *node,f32 a) {
