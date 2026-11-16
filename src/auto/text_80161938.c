@@ -1,20 +1,6 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
 #include "stdarg.h"
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline f32 CameraRadius70570(void *state, void *camera, void *input) {
-    extern const f32 lbl_80573200;
-    f32 radius = M2C_FIELD(M2C_FIELD(camera, void **, 0x50), f32 *, 0x20);
-    if (lbl_80573200 == M2C_FIELD(state, f32 *, 0x3094)) {
-        if (M2C_FIELD(state, f32 *, 0x30A4) > lbl_80573200 && (M2C_FIELD(input, u32 *, 0xA8) & 1)) {
-            M2C_FIELD(camera, u32 *, 4) &= ~2;
-        }
-    }
-    return radius;
-}
-#pragma pop
 
 extern const char lbl_803C0CA8[];
 extern s32 lbl_8056FF6C;
