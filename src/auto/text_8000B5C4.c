@@ -8403,7 +8403,6 @@ s32 fn_800171F8(s32 arg0) {
 
 extern s32 lbl_8043B210[24];
 extern void *lbl_8043B948[4];
-const f64 lbl_80570EE8 = 4503599627370496.0;
 #pragma cplusplus on
 #pragma cplusplus on
 extern "C" s32 fn_80016F70(void *arg0) {
@@ -8414,8 +8413,6 @@ extern "C" s32 fn_80016F70(void *arg0) {
     s32 fn_800171F8(s32);
     void fn_80017BB8(void);
     s32 fn_8001067C(void);
-    extern s32 lbl_8043B210[24];
-    extern void *lbl_8043B948[4];
 
     fn_80017C04();
     fn_80017370();
