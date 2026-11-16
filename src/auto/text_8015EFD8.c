@@ -520,15 +520,16 @@ s32 fn_8015FE88(void *arg0) {
 #pragma scheduling 750
 s32 fn_8015FF18(void *arg0,s32 arg1) {
 void fn_8014B810(void *,s32,s32,s32);
-extern const f32 lbl_8057310C;
+
 s32 i,id;
 fn_8014B810(arg0,19,arg1,0);
 id=200;
-for(i=0;i<19;i++,id++) {
+for(i=0;i<19;++i) {
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xE8)=id;
+++id;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xF0)|=0x1000;
-M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],f32 *,0x1F8)=lbl_8057310C;
-M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],f32 *,0x1FC)=lbl_8057310C;
+M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],f32 *,0x1F8)=1.0f;
+M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],f32 *,0x1FC)=1.0f;
 }
 M2C_FIELD(arg0,s32 *,0x4C)=5;
 return 1;
