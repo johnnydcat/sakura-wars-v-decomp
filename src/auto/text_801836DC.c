@@ -33204,7 +33204,6 @@ return M2C_FIELD(lbl_8044AF00,s32*,0x630)!=0;
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma push
-#pragma opt_lifetimes off
 #pragma cplusplus on
 extern "C" s32 fn_801C6B74(void *arg0) {
 #pragma cplusplus off
@@ -33215,9 +33214,9 @@ s32 fn_803767F0(void*,void*);
 ReqB value;
 void **list2;
 u32 count2;
-struct {void **p;} actors;
 struct {void *p;} settings;
 u32 count1;
+struct {void **p;} actors;
 f32 distance, chance;
 settings.p=M2C_FIELD(arg0,void**,0x23C);
 chance=M2C_FIELD(settings.p,f32*,0x34);
