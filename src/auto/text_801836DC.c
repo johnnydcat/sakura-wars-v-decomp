@@ -19228,6 +19228,14 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
     return 1;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 TypeNear801A8EBC(void *cand) {
+ return (u32)(M2C_FIELD(cand, s32 *, 0x94) - 3000) <= 4;
+}
+#pragma pop
+
 void *fn_801A8EBC(s32 selfArg) {
     s32 fn_801A9228(s32);
     s32 fn_8019F8C0(void *);
@@ -19245,9 +19253,9 @@ void *fn_801A8EBC(s32 selfArg) {
     s32 st;
     u32 flags;
     void *found;
-    u32 rate;
     void *tbl;
     s32 result;
+    u32 rate;
 
     type = M2C_FIELD(self, s32 *, 0x94);
     enabled.value = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
@@ -19290,8 +19298,8 @@ void *fn_801A8EBC(s32 selfArg) {
                 }
             }
         } else {
-            for (i = 0; i < n.value; list++, i++) {
-                e = *list;
+            for (i = 0; i < n.value; i++) {
+                e = list[i];
                 if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
                     && group == M2C_FIELD(e, u32 *, 0x454)) {
                     found = e;
