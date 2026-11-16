@@ -6918,14 +6918,17 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
+#pragma push
+#pragma opt_strength_reduction off
 s64 fn_80270B2C(s64 cur, u32 newlo) {
     s32 hi = (s32) ((u64) cur >> 32);
     s32 carry = (u32) cur > newlo;
     s64 sum = (s64) carry;
 
-    sum = (s64) hi + sum;
+    sum = (s64) ((u64) hi + (u64) sum);
     return (sum << 32) | newlo;
 }
+#pragma pop
 
 #pragma scheduling 7450
 #pragma scheduling reset
@@ -8300,7 +8303,8 @@ void fn_80273898(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
  *arg3=count;
 }
 
-#pragma opt_lifetimes off
+#pragma push
+#pragma opt_register_coloring off
 s32 fn_802739F4(void *arg0,s32 arg1,s32 arg2,s32 *arg3,s32 *arg4) {
 extern s32 lbl_80477F28[];
 extern s32 (*lbl_803D1C18[])(void*,s32,s32,s32,s32,s32,void*);
@@ -8371,7 +8375,7 @@ ret=status;
 done:
 return ret;
 }
-#pragma opt_lifetimes reset
+#pragma pop
 
 s32 fn_80273D0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     s32 fn_8027E748(s32, s32);
