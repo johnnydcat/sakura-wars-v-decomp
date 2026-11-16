@@ -210,7 +210,7 @@ void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 level;
 
     level = OSDisableInterrupts();
-    lbl_80570048 = arg1;
+    lbl_80570048 = (void (*)(s32))arg1;
     *arg0 = &lbl_80570050;
     fn_80214E88();
     OSRestoreInterrupts(level);
@@ -350,7 +350,7 @@ void fn_80214B9C(void) {
 
 }
 
-#pragma scheduling 7450
+#pragma scheduling 7400
 #pragma opt_propagation on
 s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     u32 v;
