@@ -3883,6 +3883,30 @@ s32 fn_80235B18(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x90);
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 criCalcCount80235B20(s32 size, s32 pos, s32 base, s32 end, s32 count, s32 cur) {
+    s32 last;
+    s32 rem;
+    s32 first;
+    rem = size - 1;
+    last = ((pos + size) - 1) / size;
+    first = ((size + (end - base)) - 1) / size;
+    rem -= ((pos + size) - 1) % size;
+    if ((last < first) && (((base + first * size) - rem) < end))
+        first += 1;
+    if (pos < cur)
+        cur += rem;
+    if (count > (cur / size))
+        count = cur / size;
+    if (count > last)
+        count = last;
+    if (count > first)
+        count = first;
+    return count;
+}
+#pragma pop
 #pragma opt_common_subs off
 #pragma cplusplus off
 void fn_80235B20(void *arg0);
