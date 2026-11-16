@@ -1,11 +1,7 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
 typedef u16 *E594Arg;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u8 *LightEntry8E20(u8 *base, s32 offset) { return base + offset; }
-#pragma pop
+
 
 typedef const void *Arg8038CDD8;
 extern s32 lbl_8056E020[];
