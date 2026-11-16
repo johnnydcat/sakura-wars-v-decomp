@@ -3081,6 +3081,8 @@ void fn_8036101C(s32 arg0, s32 arg1) {
     fn_80373B24(arg0, 1);
 }
 
+static inline void *SceneCamera(void *self) { return (u8 *)M2C_FIELD(self, void **, 0xC) + 0x30; }
+
 #pragma push
 #pragma dont_inline on
 void fn_80361024(s32 arg0, void *arg1) {
@@ -3158,8 +3160,7 @@ s32 fn_803610E8(void *arg0, s32 arg1) {
     void *p;
     s32 context = arg1;
     void *self = arg0;
-    s32 e;
-    u32 b;
+    s32 e,b;
  struct {s32 v;} a;
     s32 idx;
     f32 x, y, z, w;
@@ -3336,7 +3337,6 @@ s32 fn_803610E8(void *arg0, s32 arg1) {
         }
     }
     return 1;
-#pragma opt_propagation off
 #pragma global_optimizer off
 }
 
@@ -4586,7 +4586,6 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
     s32 flags;
     f32 f;
     u64 v;
-    u64 bits;
     s32 ok;
     s32 pass;
     s32 r;
@@ -4640,8 +4639,7 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
         } else {
             v = (0xFFFULL - (u64)((u32 (*)(f32))fn_8038155C)(lbl_80575674 * -f)) << 27;
         }
-        bits = M2C_FIELD(ent, u64 *, 0x0) & 0xFFFFFF0000000000ULL;
-        M2C_FIELD(ent, u64 *, 0x0) = bits | v;
+        M2C_FIELD(ent, u64 *, 0x0) = (M2C_FIELD(ent, u64 *, 0x0) & 0xFFFFFF0000000000ULL) | v;
         ent += 0x10;
     }
     fn_8036365C(M2C_FIELD(arg0, s32 *, 0x19C), M2C_FIELD(arg0, s32 *, 0x1B0));
@@ -5355,7 +5353,7 @@ return 1;
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma scheduling 603
 s32 fn_80364F88(s32 arg0,s32 arg1) {
 void fn_8037EDD0(s32,s32,s32);
 u16 a,b;
@@ -5608,6 +5606,7 @@ s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
     return fn_80365934(arg0, arg1, arg2, temp_r3);
 }
 
+#pragma opt_lifetimes off
 s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3) {
 extern const f32 lbl_80575690;
 f32 temp_f2;
@@ -5630,6 +5629,7 @@ M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE0)+var_r7*M2C_FIELD
 M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE2)+var_r8*M2C_FIELD(arg0,u16*,0xDE8));
 return M2C_FIELD(arg0,s32*,0xE44);
 }
+#pragma opt_lifetimes reset
 #pragma opt_propagation on
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
