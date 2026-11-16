@@ -8279,11 +8279,9 @@ static inline void UnitPlayBgmMode_80192DD4(s32 *pos, s32 mode) {
         fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, pos[0], mode, ((f32 *)pos)[1]);
     }
 }
-static inline BOOL UnitIsKind12_80192DD4(void *obj) {
+static inline BOOL UnitIsKind12_80192DD4(void *unit) {
     BOOL flag;
-    void *unit;
     flag = 0;
-    unit = M2C_FIELD(obj, void **, 0x4C);
     if (fn_801CC084(M2C_FIELD(unit, s32 *, 0x94)) == 1 || fn_801CC084(M2C_FIELD(unit, s32 *, 0x94)) == 2) {
         flag = 1;
     }
