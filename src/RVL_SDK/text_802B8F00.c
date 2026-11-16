@@ -1222,7 +1222,7 @@ s32 fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 static inline void StoreLE16_802B9BA0(u16 *p, u16 v) { __sthbrx(v, p, 0); }
 
 #pragma global_optimizer off
-s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32 arg7,s32 arg8,u8 arg9) {
+s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s32 arg7,s32 arg8,u8 arg9) {
  void *iosAllocAligned(s32,u32,u32);
  s32 iosFree(s32,void*);
  M2C_UNK memset(void*,s32,s32);
@@ -1235,17 +1235,17 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32
  void *vectors;
  u8 *reqType;
  u8 *request;
- u8 *pad;
+ void *pad;
  u16 *value;
  u16 *index;
  u16 *length;
  void *req;
  s32 error;
- u32 wordSize, byteSize;
+ u16 wordSize; u8 byteSize;
  u8 padding;
- void *flushPtr;
+ u8 *flushPtr;
  u32 flushSize;
- if((arg6==0 && arg5!=0) || (arg6&0x1F)) {
+ if((arg6==0 && arg5!=0) || ((u32)arg6&0x1F)) {
  arg0=-4;USB_ERR(base+0x48C);
  } else {
  vectors=iosAllocAligned(lbl_8056F5E8,0xE0,0x20);
@@ -1265,22 +1265,26 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32
  if(!reqType||!request||!pad||!value||!index||!length||!vectors) {
  USB_ERR(base+0x4A8);arg0=-22;goto cleanup;
  }
- padding=0; byteSize=1; wordSize=2;
+
  *reqType=arg1;
+ padding=0;
+ byteSize=1;
  *request=arg2;
+ wordSize=2;
  flushSize=0x20;
  StoreLE16_802B9BA0(value,arg3);
+ flushPtr=reqType;
  StoreLE16_802B9BA0(index,arg4);
  StoreLE16_802B9BA0(length,arg5);
- *pad=padding;
+ *(u8*)pad=padding;
  M2C_FIELD(vectors,void**,0)=reqType;M2C_FIELD(vectors,u32*,4)=byteSize;
  M2C_FIELD(vectors,void**,8)=request;M2C_FIELD(vectors,u32*,12)=byteSize;
  M2C_FIELD(vectors,void**,16)=value;M2C_FIELD(vectors,u32*,20)=wordSize;
  M2C_FIELD(vectors,void**,24)=index;M2C_FIELD(vectors,u32*,28)=wordSize;
  M2C_FIELD(vectors,void**,32)=length;M2C_FIELD(vectors,u32*,36)=wordSize;
  M2C_FIELD(vectors,void**,40)=pad;M2C_FIELD(vectors,u32*,44)=byteSize;
- M2C_FIELD(vectors,s32*,48)=arg6;M2C_FIELD(vectors,u32*,52)=arg5;
- Flush802B9BA0(reqType,flushSize);
+ M2C_FIELD(vectors,void**,48)=arg6;M2C_FIELD(vectors,u32*,52)=arg5;
+ Flush802B9BA0(flushPtr,flushSize);
  DCFlushRange((s32)request,0x20);DCFlushRange((s32)pad,0x20);
  DCFlushRange((s32)value,0x20);DCFlushRange((s32)index,0x20);DCFlushRange((s32)length,0x20);
  DCFlushRange((s32)vectors,0xE0);
@@ -1305,7 +1309,7 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32
  M2C_FIELD(req,void**,0x24)=length;
  M2C_FIELD(req,void**,0x28)=pad;
  M2C_FIELD(req,void**,0x2C)=vectors;
- M2C_FIELD(req,s32*,0x40)=arg6;
+ M2C_FIELD(req,void**,0x40)=arg6;
  M2C_FIELD(req,u16*,0x44)=arg5;
  arg0=IOS_IoctlvAsync(arg0,0,6,1,vectors,(void*)fn_802B8F00,req);
  USB_LOG(base+0x514,arg0);
@@ -1329,7 +1333,7 @@ s32 fn_802BA150(s32 arg0, u8 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, s32 ar
     M2C_UNK DCFlushRange(s32, s32);
 
     DCFlushRange(arg6, arg5);
-    return fn_802B9BA0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, 1);
+    return fn_802B9BA0(arg0, arg1, arg2, arg3, arg4, arg5, (void *)arg6, arg7, arg8, 1);
 }
 
 #pragma global_optimizer off
