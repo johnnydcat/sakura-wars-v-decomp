@@ -416,8 +416,8 @@ M2C_FIELD(p,u32*,0x276C)=now;
     rate=M2C_FIELD(p,s32*,0x978);
    M2C_FIELD(p,u64*,0x2770)=duration;
    M2C_FIELD(p,s32*,0x2778)=rate;
- if(elapsed!=0){
-     seconds=(f32)elapsed;
+   if(elapsed!=0){
+      seconds=fn_80215E78(elapsed);
     M2C_FIELD(p,f32*,0x277C)=fn_80215E78((s64)M2C_FIELD(p,s32*,0x2778)*M2C_FIELD(p,s64*,0x2770))/seconds;
 }
 return 0;
@@ -7930,7 +7930,8 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     t[3] = base;
     addr = base + stride;
     count--;
-    for (i = 0; i < (count < 16 ? count : 16); i++) {
+    i = 0;
+    for (; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
         t[6] = 0;
