@@ -900,6 +900,7 @@ static inline void SoundStop(void *arg0) {
 }
 #pragma opt_common_subs off
 #pragma cplusplus off
+#pragma scheduling 750
 void fn_8029A710(void *arg0, s32 arg1) {
     f32 fn_8029D000();
     f32 fn_8029BEC0(void *);
@@ -1070,8 +1071,7 @@ void fn_8029A710(void *arg0, s32 arg1) {
         SetRemoteOutVolume__Q44nw4r3snd6detail5VoiceFif(M2C_FIELD(arg0, s32 *, 0xD0), i, ((f32 *)&scale)[i]);
     }
 }
-#pragma cplusplus reset
-#pragma opt_common_subs reset
+#pragma scheduling reset
 #pragma cplusplus off
 #pragma opt_common_subs reset
 void fn_8029ADF0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1936,7 +1936,7 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
- CallbackNode *node;
+ struct { CallbackNode *p; } node;
  struct { GroupLink *p; } link;
  CallbackGroup *group;
  if(arg0!=0) {
@@ -1946,9 +1946,9 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
    while(arg0->count!=0) {
     group=link.p->next;
     if(group!=0) {
-     for(node=&group->head;node!=group->head.prev;) {
-      node=node->next;
-      if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
+     for(node.p=&group->head;node.p!=group->head.prev;) {
+      node.p=node.p->next;
+      if(node.p!=0 && node.p->func!=0) node.p->func(node.p->arg0,node.p->arg1,node.p->arg2);
      }
      if(&group->count!=0)fn_802B1800(&group->count,0);
     }
@@ -2088,6 +2088,19 @@ s32 fn_8029C920(void *arg0) {
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma global_optimizer on
+#pragma push
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma push
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma push
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma opt_loop_invariants off
 extern "C" void fn_8029C9F0(GroupList *arg0,s32 arg1){
 M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_803426F0(s32,s32);s32 fn_80342610(s32,s32);
@@ -2096,6 +2109,12 @@ s32 pos1,pos2;void *block,*nn;GroupLink *link;
 if(arg1==0){if(arg0->count)link=&arg0->head;while(arg0->count!=0){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos1=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos1,nn);}}
 else {if(arg1<arg0->count)link=&arg0->head;while(arg1<arg0->count){CallbackGroup *group=link->next;if(group){CallbackNode *node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_803426F0(arg0->handle,arg1);fn_80342610(arg0->handle,arg0->count);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos2=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos2,nn);}}
 }
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
+#pragma cplusplus reset
+#pragma pop
 #pragma cplusplus reset
 #pragma pop
 #pragma cplusplus reset
@@ -3346,7 +3365,7 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    u32 uzero;
+    s32 zero;
     s32 i;
 
     fn_80298900();
@@ -3369,9 +3388,9 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    uzero = 0;
+    zero = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, u32 *, 0x100 + i * 4) = uzero;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
     }
 }
 #pragma cplusplus reset
