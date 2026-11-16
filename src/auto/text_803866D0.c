@@ -2056,7 +2056,7 @@ lbl_80570AF8=0;
 for(n=4;n<15;n++) {
 light=lbl_8056D638+n*0x40;
 record=(u8 *)lbl_8056E020+n*0x50;
-if(!(M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1u<<n))) continue;
+if((M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1<<n)) == 0) continue;
 if(n<7) {
 u8 *entry=lbl_8056E678+0x98+offset;
 fn_803A1100(dir,(f32 *)entry);
@@ -2067,8 +2067,9 @@ else {fn_80388D7C(c,(f32 *)(entry+0x10),(s32)entry);color.r=(s32)(lbl_805758EC*c
 fn_80314820(light,pos[0],pos[1],pos[2]);fn_80314830(light,dir[0],dir[1],dir[2]);fn_80314730(light,lbl_805758E8,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0);fn_80314750(light,0,lbl_805758E8,lbl_805758F4);
 used++;offset+=0x20;
 } else {
+u32 type=M2C_FIELD(record,u32 *,-0xBC);
 u8 *entry=lbl_8056E678+(s32)(n-7)*0x50;
-switch((u32)(u8)M2C_FIELD(record,u32 *,-0xBC)) {
+switch(type & 255) {
 case 1:
 dir[0]=M2C_FIELD(entry,f32 *,0xF8);dir[1]=M2C_FIELD(entry,f32 *,0xFC);dir[2]=M2C_FIELD(entry,f32 *,0x100);
 fn_80388D7C(c,(f32 *)(entry+0x128),(s32)dir);color.r=(s32)(lbl_805758EC*c[0]);color.g=(s32)(lbl_805758EC*c[1]);color.b=(s32)(lbl_805758EC*c[2]);color.a=(s32)(lbl_805758EC*c[3]);
@@ -2098,7 +2099,7 @@ break;
 default:continue;
 }
 }
-fn_80314860(light,1u<<count);mask|=1u<<count;count++;
+fn_80314860(light,1<<count);mask|=1<<count;count++;
 }
 lbl_80570AF8=mask;
 }
@@ -4119,7 +4120,7 @@ h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**
 }
 for(s32 k=0,offset=0;k<M2C_FIELD(data,s16*,6);offset+=16,k++) {
 h3=*(s16*)(M2C_FIELD(data,u8**,24)+offset); *(s16*)(M2C_FIELD(data,u8**,24)+offset)=__lhbrx(&h3,0);
-for(s32 j=0;j<14;j++) {M2C_FIELD(data,u8**,24)[offset+j+2] = SwapByteDC78(M2C_FIELD(data,u8**,24)[offset+j+2]);}
+for(j=0;j<14;j++) {M2C_FIELD(data,u8**,24)[offset+j+2] = SwapByteDC78(M2C_FIELD(data,u8**,24)[offset+j+2]);}
 }
 *(void**)arg0=data; M2C_FIELD(arg0,void**,4)=arg1;
 return 1;
@@ -5545,7 +5546,7 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
     V4 t;
     Mtx34 mtx;
     Cam cam;
-    u32 i;
+    s32 i;
     f32 *out;
     u32 n21, n22;
     u32 all, flags;
