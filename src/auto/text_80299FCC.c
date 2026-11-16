@@ -1,13 +1,6 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ClearEntries8029F6A0(s32 *entries) {
-    int i;
-    for (i = 0; i < 16; ++i) entries[i] = 0;
-}
-#pragma pop
+
 typedef const void *Arg8029D000;
 static inline void ClearWords8029F3C0(s32 *p) {
  s32 i;
