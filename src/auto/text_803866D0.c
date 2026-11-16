@@ -280,6 +280,13 @@ typedef struct { f32 x, y, z, w; } Vec4_803922EC;
 static inline void CopyBytes80392E38(u8 *dst, const u8 *src, s32 n) { s32 i; for (i = 0; i < n; i++) dst[i] = src[i]; }
 static inline void CopyBytesR80392E38(const u8 *src, u8 *dst, s32 n) { s32 i; for (i = 0; i < n; i++) dst[i] = src[i]; }
 static inline void Vec8039318C_Set(f32 *v, f32 x, f32 y, f32 z) { v[0]=x; v[1]=y; v[2]=z; }
+static inline Vec8039318C Lerp3Vec8039318C(const f32 *a, const f32 *b, f32 s, f32 t) {
+    Vec8039318C r;
+    r.x = a[0]*s + b[0]*t;
+    r.y = a[1]*s + b[1]*t;
+    r.z = a[2]*s + b[2]*t;
+    return r;
+}
 extern u8 lbl_80439F30[];
 extern s32 lbl_80570BC0;
 extern const f32 lbl_80575AC0;
@@ -6561,7 +6568,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
     mask = arg3 & 3;
-    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 << 2) & 0xC))) * (arg0 >> 3);
+    return (arg0 >> 3) * ((mask + ((arg4 << 2) & 0xC)) + ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4)));
 }
 #pragma pop
 #pragma global_optimizer reset
