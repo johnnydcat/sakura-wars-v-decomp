@@ -699,10 +699,6 @@ static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }
 
-static inline u16 ReadSwapU16(void *p) {
-    return __lhbrx(p, 0);
-}
-
 static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
@@ -9631,8 +9627,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
         u8 a;
         u16 out;
         raw = ((u16 *) arg2)[idx];
-        v = raw;
-        v = (u16) __lhbrx(&raw, 0);
+        v = ReadSwapU16(&raw);
         a = -((v >> 15) & 1);
         r = ((v >> 7) & 0xF8) | 3;
         g = ((v >> 2) & 0xF8) | 3;
