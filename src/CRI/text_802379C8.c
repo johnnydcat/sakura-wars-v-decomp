@@ -5313,11 +5313,6 @@ void fn_8023C20C(s32 arg0) {
     }
 }
 #pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void CriSetFlag8023C349(s32 v, void *h) { M2C_FIELD(h, u8 *, 0x349) = v; }
-#pragma pop
-#pragma push
 #pragma scheduling 604
 #pragma cplusplus off
 s32 fn_8023C3CC(s32 arg0);
