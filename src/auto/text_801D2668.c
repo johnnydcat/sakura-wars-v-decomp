@@ -7,8 +7,8 @@ typedef struct { f32 x, y, z, u, v; s32 color; } Vert;
 #pragma push
 static inline void SetQuadVertices(Vert *v, const f32 *r, f32 u, f32 t, f32 width, f32 height, u32 alpha) {
 f32 x1,y1,y0,x0=r[0],t1;
-u32 color=(alpha<<24)|0xffffff;
-v[0].x=x0;y0=r[1];v[0].y=y0;v[0].z=0.0f;y1=r[3];x1=r[2];
+u32 color=alpha<<24;
+v[0].x=x0;y0=r[1];v[0].y=y0;color |= 0xffffff;v[0].z=0.0f;y1=r[3];x1=r[2];
 v[0].u=u;v[0].v=t;v[0].color=color;
 t1=t+height;
 v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=u;v[1].v=t1;v[1].color=color;
@@ -292,6 +292,7 @@ fn_80362428(v,4,1);
 }}
 
 #pragma dont_inline off
+#pragma dont_inline off
 #pragma push
 #pragma opt_store_scheduling on
 void fn_801D2CA8(void *arg0,void *arg1,f32 width,f32 height,f32 spread) {
@@ -325,7 +326,6 @@ fn_80362428(v,4,1);
 }
 fn_80363074(lbl_805709A0);
 }
-#pragma pop
 void fn_801D2F90(void *arg0) {
 #pragma global_optimizer on
     void fn_8007E92C(void *, s32, f32, f32);
