@@ -8288,6 +8288,7 @@ static inline BOOL UnitIsKind12_80192DD4(void *unit) {
     return flag;
 }
 #pragma push
+#pragma opt_strength_reduction off
 extern "C" void fn_80192DD4(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern const char lbl_803C24A0[];
