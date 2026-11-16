@@ -1,15 +1,6 @@
 /* Functions from 0x8026E0E8 to 0x80276504, a part of text_8026E0E8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s64 CriAddNewLo80270B2C(s64 cur, u32 newlo) {
-    s64 carry = (u32)cur > newlo;
-    return (((cur >> 32) + carry) << 32) | newlo;
-}
-#pragma pop
-
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
