@@ -25,24 +25,32 @@ static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_80097F10(void) {
-    Entry80097F10 *d = lbl_803EAE60;
-    CopyVec3 *s0 = &lbl_803EAF60;
-    CopyVec3 *s1 = &lbl_803EAF6C;
-    CopyVec3 *s2 = &lbl_803EAF78;
-    CopyVec3 *s3 = &lbl_803EAF84;
-    CopyVec3 *s4 = &lbl_803EAF90;
-    CopyVec3 *s5 = &lbl_803EAF9C;
-    CopyVec3 *s6 = &lbl_803EAFA8;
-    CopyVec3 *s7 = &lbl_803EAFB4;
-
-    d[0].v = *s0;
-    d[1].v = *s1;
-    d[2].v = *s2;
-    d[3].v = *s3;
-    d[4].v = *s4;
-    d[5].v = *s5;
-    d[6].v = *s6;
-    d[7].v = *s7;
-    d[8].v = lbl_803C9750;
+    lbl_803EAE60[0].v.x = lbl_803EAF60.x;
+    lbl_803EAE60[0].v.y = lbl_803EAF60.y;
+    lbl_803EAE60[0].v.z = lbl_803EAF60.z;
+    lbl_803EAE60[1].v.x = lbl_803EAF6C.x;
+    lbl_803EAE60[1].v.y = lbl_803EAF6C.y;
+    lbl_803EAE60[1].v.z = lbl_803EAF6C.z;
+    lbl_803EAE60[2].v.x = lbl_803EAF78.x;
+    lbl_803EAE60[2].v.y = lbl_803EAF78.y;
+    lbl_803EAE60[2].v.z = lbl_803EAF78.z;
+    lbl_803EAE60[3].v.x = lbl_803EAF84.x;
+    lbl_803EAE60[3].v.y = lbl_803EAF84.y;
+    lbl_803EAE60[3].v.z = lbl_803EAF84.z;
+    lbl_803EAE60[4].v.x = lbl_803EAF90.x;
+    lbl_803EAE60[4].v.y = lbl_803EAF90.y;
+    lbl_803EAE60[4].v.z = lbl_803EAF90.z;
+    lbl_803EAE60[5].v.x = lbl_803EAF9C.x;
+    lbl_803EAE60[5].v.y = lbl_803EAF9C.y;
+    lbl_803EAE60[5].v.z = lbl_803EAF9C.z;
+    lbl_803EAE60[6].v.x = lbl_803EAFA8.x;
+    lbl_803EAE60[6].v.y = lbl_803EAFA8.y;
+    lbl_803EAE60[6].v.z = lbl_803EAFA8.z;
+    lbl_803EAE60[7].v.x = lbl_803EAFB4.x;
+    lbl_803EAE60[7].v.y = lbl_803EAFB4.y;
+    lbl_803EAE60[7].v.z = lbl_803EAFB4.z;
+    lbl_803EAE60[8].v.x = lbl_803C9750.x;
+    lbl_803EAE60[8].v.y = lbl_803C9750.y;
+    lbl_803EAE60[8].v.z = lbl_803C9750.z;
 }
 #pragma use_lmw_stmw reset
