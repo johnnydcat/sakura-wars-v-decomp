@@ -173,15 +173,20 @@ static inline void ClearGroupList(GroupList *arg0) {
     node=node->next;
     if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
    }
-            if(&group->count!=NULL)fn_802B1800(&group->count,0);
+                          if(&group->count!=NULL)fn_802B1800(&group->count,0);
+     }
+   fn_802B1960((s32)&arg0->count,(s32)group);
    }
- fn_802B1960((s32)&arg0->count,(s32)group);
+   fn_80342570(arg0->handle,3);
+   fn_80342420(arg0->handle);
+   arg0->handle=0;
+   }
  }
- fn_80342570(arg0->handle,3);
- fn_80342420(arg0->handle);
- arg0->handle=0;
- }
+
+static inline GroupLink *Head8029C4D0(GroupList *arg0) {
+    return &arg0->head;
 }
+
 
 
 
@@ -1344,13 +1349,14 @@ cur->notify(begin,end);
 #pragma opt_propagation reset
 #pragma global_optimizer reset
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
-NotifyNode *node;
+s32 fn_802A7B20(void);
+M2C_UNK fn_803519D0(s32);
+M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
-OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
-node=(NotifyNode*)GetRangeList()->next;
-NotifyRangeNodesFrom(node,begin,end);
-OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+fn_803519D0(fn_802A7B20()+0x354);
+NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
+fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
@@ -3318,15 +3324,14 @@ return (s32)arg0;
 #pragma scheduling reset
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
-#pragma push
-#pragma opt_strength_reduction off
-void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
+#pragma cplusplus on
+extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    s32 z2;
+    s32 zero;
     s32 i;
 
     fn_80298900();
@@ -3349,12 +3354,15 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    z2 = 0;
+#pragma push
+#pragma opt_propagation off
+    zero = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = z2;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
     }
-}
 #pragma pop
+}
+#pragma cplusplus reset
 #pragma opt_common_subs reset
 #pragma opt_common_subs reset
 #pragma opt_common_subs reset
