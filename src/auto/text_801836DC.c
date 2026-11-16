@@ -11342,11 +11342,13 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     extern struct UpdateObj *lbl_8056FF60;
     void *var_r3;
     void *temp_r0;
+    s32 *fields;
 
     fn_8019F090((void *) arg0);
     M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    fields = (s32 *)arg0;
+    fields[1] = arg1;
+    fields[2] = 0;
     if (arg1 == 0) {
         M2C_FIELD(arg0, void **, 0xC) = NULL;
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
@@ -12251,8 +12253,8 @@ void fn_8019B858(void *arg0) {
 #pragma cplusplus on
                 ((Vt10Actor *)p)->v0B();
 #pragma cplusplus reset
+                M2C_FIELD(arg0, void **, 0x50) = 0;
             }
-            M2C_FIELD(arg0, void **, 0x50) = 0;
             fn_8019DFC4(((s32 *)lbl_8056FF68)[1]);
             M2C_FIELD(arg0, u32 *, 0x54) |= 1;
             M2C_FIELD(arg0, s32 *, 0x4C)++;
@@ -12278,8 +12280,8 @@ void fn_8019B858(void *arg0) {
 #pragma cplusplus on
                 ((Vt10Actor *)p)->v0B();
 #pragma cplusplus reset
+                M2C_FIELD(arg0, void **, 0x50) = 0;
             }
-            M2C_FIELD(arg0, void **, 0x50) = 0;
             M2C_FIELD(arg0, s32 *, 0x4C)++;
             break;
     case 7:
@@ -12308,8 +12310,8 @@ void fn_8019B858(void *arg0) {
 #pragma cplusplus on
                 ((Vt10Actor *)p)->v0B();
 #pragma cplusplus reset
+                M2C_FIELD(arg0, void **, 0x50) = 0;
             }
-            M2C_FIELD(arg0, void **, 0x50) = 0;
             M2C_FIELD(arg0, u32 *, 0x54) |= 2;
             M2C_FIELD(arg0, s32 *, 0x4C)++;
             break;
@@ -12337,8 +12339,8 @@ void fn_8019B858(void *arg0) {
 #pragma cplusplus on
                 ((Vt10Actor *)p)->v0B();
 #pragma cplusplus reset
+                M2C_FIELD(arg0, void **, 0x50) = 0;
             }
-            M2C_FIELD(arg0, void **, 0x50) = 0;
             M2C_FIELD(arg0, s32 *, 0x4C)++;
             break;
     case 12:
@@ -12369,8 +12371,8 @@ void fn_8019B858(void *arg0) {
 #pragma cplusplus on
                 ((Vt10Actor *)p)->v0B();
 #pragma cplusplus reset
+                M2C_FIELD(arg0, void **, 0x50) = 0;
             }
-            M2C_FIELD(arg0, void **, 0x50) = 0;
             if (M2C_FIELD(M2C_FIELD(lbl_8056FFBC, s32 *, 0x64), s32 *, 0x1C)) M2C_FIELD(arg0, s32 *, 0x4C)++;
     case 15:
             p = fn_8001787C(0x58);
@@ -12392,8 +12394,8 @@ void fn_8019B858(void *arg0) {
 #pragma cplusplus on
                 ((Vt10Actor *)p)->v0B();
 #pragma cplusplus reset
+                M2C_FIELD(arg0, void **, 0x50) = 0;
             }
-            M2C_FIELD(arg0, void **, 0x50) = 0;
             M2C_FIELD(arg0, s32 *, 0x4C)++;
     case 17:
             M2C_FIELD(arg0, s32 *, 0x4C) = 0x11;
@@ -16445,11 +16447,10 @@ s32 i;
 fn_801A3E10(arg0,arg1,arg2,arg3,arg4);
 count=M2C_FIELD(arg4,u32*,0x4C);
 M2C_FIELD(arg0,u32*,0x4D0)=count;
+M2C_FIELD(arg0,u32*,0)=0x544E554D;
 M2C_FIELD(arg0,void**,0x10)=lbl_804063A8;
 M2C_FIELD(arg0,void**,0x34)=lbl_804063A8+0x38;
-M2C_FIELD(arg0,u32*,0)=0x544E554D;
 M2C_FIELD(arg0,u32*,0x4CC)=0;
-
 buf=fn_8000D7B8(count*4);
 M2C_FIELD(arg0,void**,0x4CC)=buf;
 if(buf!=NULL) {
@@ -30340,14 +30341,17 @@ extern "C" s32 fn_801C03C4(void *arg0) {
 
 
 #pragma opt_lifetimes off
+static inline u32 ReadTableValue_801C0458(u32 *const *table, s32 index) {
+    return (*table)[index];
+}
 s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
     u32 *tbl;
     s32 ia;
     s32 ib;
-    u32 b;
-    u32 a;
+    s32 b;
+    s32 a;
 
     ret = 0;
     ib = M2C_FIELD(arg1, s32 *, 0x454) + 0xB0;
@@ -30355,10 +30359,10 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     tbl = (u32 *) lbl_8056FF68;
     b = tbl[ib];
     a = tbl[ia];
-    if ((a & 0xF) == (b & 0xF)) {
-        b = (b >> 4) & 0xF;
-        a = (a >> 4) & 0xF;
-        if (a == b) {
+    if ((a & 0xFU) == (b & 0xFU)) {
+        b = ((u32)b >> 4) & 0xFU;
+        a = ((u32)a >> 4) & 0xFU;
+        if ((u32)a == (u32)b) {
             ret = 1;
         }
     }
