@@ -81,8 +81,6 @@ typedef struct { TexSetupTriple v[4]; } TexSetupTable;
 typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
 typedef struct { TexSetupTable table; TexSetupTriple t80, t40, t20; s32 unk54; TexSetupTable defaults; } Data803DB500;
 extern const Data803DB500 lbl_803DB500;
-static inline TexSetupTable CopySetupTable942C4(const TexSetupTable *src) { return *src; }
-static inline TexSetupTriple CopySetupTriple942C4(const TexSetupTriple *src) { return *src; }
 extern u8 lbl_80439BB8[],lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
 extern s32 lbl_8056FB24,lbl_8056FB28,lbl_8056FB2C,lbl_8056FB30,lbl_80570AF8,lbl_80570B08,lbl_80570B0C;
 extern const f32 lbl_805758EC;
@@ -6558,7 +6556,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
     mask = arg3 & 3;
-    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 >> 3);
+    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 / 8);
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -7281,12 +7279,12 @@ extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056EAF0[];
 extern u8 lbl_8056FBAC;
 
-    const u8 *data = (const u8*)&lbl_803DB500;
+    const Data803DB500 *src = &lbl_803DB500;
     TexSetupTable table, defaults;
     TexSetupTriple t80, t40, t20;
     TexSetupContext context;
     TexSetupContext *ctx=&context;
-    u8 sp1C[12],sp10[12];
+    u32 sp1C[3],sp10[3];
     s32 sp8;
     u8 *temp_r30;
     struct {s32 value;} coordLocal;
@@ -7305,7 +7303,7 @@ extern u8 lbl_8056FBAC;
     u8 *temp_r28;
     u8 *temp_r5;
 
-    {const TexSetupTable *cursor=(const TexSetupTable*)data; table=*cursor++;}
+    {const TexSetupTable *cursor=&src->table; table=*cursor++;}
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -7313,11 +7311,11 @@ extern u8 lbl_8056FBAC;
         ctx->coord = fn_80393C0C(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x88));
         ctx->mapping = (u8*)&table + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) * 0xC);
         if ((u32)arg2==0x80) {
-t80=*(const TexSetupTriple*)(data+0x30);ctx->settings=t80;} else if ((u32)arg2==0x40) {
-t40=*(const TexSetupTriple*)(data+0x3c);ctx->settings=t40;} else if ((u32)arg2==0x20) {
-t20=*(const TexSetupTriple*)(data+0x48);ctx->settings=t20;} else {
+t80=src->t80;ctx->settings=t80;} else if ((u32)arg2==0x40) {
+t40=src->t40;ctx->settings=t40;} else if ((u32)arg2==0x20) {
+t20=src->t20;ctx->settings=t20;} else {
             temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
-            {const TexSetupTable *cursor=(const TexSetupTable*)(data+0x58); defaults=*cursor++;}
+            {const TexSetupTable *cursor=&src->defaults; defaults=*cursor++;}
             ctx->settings=*(TexSetupTriple*)temp_r28;
             if ((s32) arg2 == 0) {
                 ctx->settings.v[2] = 0x3C;
@@ -13148,7 +13146,7 @@ void fn_8039F828(f32 *m, const f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
     extern f32 lbl_80575BD0;
-    const volatile f32 *vq = q;
+    const volatile f32 (*vq)[4] = (const volatile f32 (*)[4]) q;
     f32 zz;
     f32 yy;
     f32 xx;
@@ -13169,11 +13167,11 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 a;
     f32 b;
 
-    x = vq[0];
+    x = (*vq)[0];
     two = lbl_80575BD0;
-    y = vq[1];
-    z = vq[2];
-    w = vq[3];
+    y = (*vq)[1];
+    z = (*vq)[2];
+    w = (*vq)[3];
     x2 = two * x;
     y2 = two * y;
     z2 = two * z;
