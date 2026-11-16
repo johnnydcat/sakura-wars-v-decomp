@@ -53,6 +53,13 @@ static inline void CopyActor732C(void *dst, void *src) {
  M2C_FIELD(dst,f32*,0x4F4)=M2C_FIELD(src,f32*,0xA0);
  M2C_FIELD(dst,f32*,0x4F8)=M2C_FIELD(src,f32*,0xA4);
 }
+static inline void CopyRowF732C(f32 *dst, void *actor, s32 index) {
+ u8 *mat=(u8*)M2C_FIELD(actor,void**,0x238)+index*0x10;
+ M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(mat,f32*,0x98);
+ M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(mat,f32*,0x9C);
+ M2C_FIELD(dst,f32*,0x4F4)=M2C_FIELD(mat,f32*,0xA0);
+ M2C_FIELD(dst,f32*,0x4F8)=M2C_FIELD(mat,f32*,0xA4);
+}
 static inline void MarkDirty188CC(void *p) {
  M2C_FIELD(p,s32*,0xA4)|=0x2000000;
  M2C_FIELD(p,s32*,0xB0)|=0x40;
