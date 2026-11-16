@@ -14,7 +14,6 @@ void fn_80156ED0(s32 arg0) {
 }
 
 #pragma global_optimizer off
-#pragma opt_lifetimes off
 void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
 {
   void fn_8014B41C(void *, s32, s32);
@@ -37,9 +36,9 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   void *p;
   u8 *table;
   struct { u8 *p; } clear;
-     u8 *vtab;
-   fn_8014B41C(arg0, arg1, arg2);
-   vtab = lbl_80402B20 + 0x38;
+  u8 *vtab;
+  fn_8014B41C(arg0, arg1, arg2);
+  vtab = lbl_80402B20 + 0x38;
   M2C_FIELD(arg0, void **, 0x10) = lbl_80402B20;
   M2C_FIELD(arg0, u32 *, 0) = 0x474d4153;
   M2C_FIELD(arg0, void **, 0x34) = vtab;
