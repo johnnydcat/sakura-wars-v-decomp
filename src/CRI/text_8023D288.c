@@ -8864,7 +8864,7 @@ void fn_80245CF0(void);
 #pragma cplusplus reset
 #pragma opt_propagation on
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma peephole off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
@@ -8876,7 +8876,7 @@ void fn_80245CF0(void);
 #pragma peephole 3
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = &lbl_80460E38;
+    HookState *const state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
@@ -10476,7 +10476,7 @@ void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_8024909C(void) {
-    typedef struct { s32 head; u8 pad[0x14]; s32 value; } Sub;
+    typedef struct { s32 head; s32 unk4; s32 value; s32 unkC; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     void fn_80244ED8();
@@ -10488,7 +10488,7 @@ void fn_8024909C(void) {
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (Sub *)((u8 *) base + 0x10);
+        sub = (Sub *) base + 1;
         old = sub->value;
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), sub->head);
