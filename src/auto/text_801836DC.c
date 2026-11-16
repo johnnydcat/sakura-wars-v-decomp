@@ -25101,7 +25101,7 @@ u64 fn_803AD5E0(s32, s32);
 #pragma always_inline on
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
     Word801CE w;
-    M2C_FIELD(obj, Word801CE *, 0x14).v = w.v = fn_803AD5E0(src, 0);
+    w.v = M2C_FIELD(obj, Word801CE *, 0x14).v = fn_803AD5E0(src, 0);
 }
 #pragma pop
 
@@ -25935,9 +25935,8 @@ void fn_801B7410(void *arg0) {
     extern const f32 lbl_803C4938[4];
     u32 count;
     void **list;
-    u32 n, i, j;
     struct {u8 *value;} elem;
-    void *item;
+    u32 n, i, j;
     u8 *other;
     void *o;
     u8 *p;
@@ -25948,6 +25947,7 @@ void fn_801B7410(void *arg0) {
     struct V4 seg[2];
     u8 mtx[0x30];
     f32 dist;
+    void *item;
 
     list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
