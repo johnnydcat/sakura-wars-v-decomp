@@ -9560,26 +9560,28 @@ void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
 Work80255570 *w;
 const u8 *perm;
-const s8 *t2;
+u8 *work;
 const s8 *t1;
+const s8 *t2;
 s32 off;
 struct { s32 n; } index;
 w=&lbl_80471DA8;
 perm=lbl_803D1258;
 for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
+work=lbl_80471DA8.arr;
 t1=(const s8*)(perm+0x20);
 t2=(const s8*)(perm+0x60);
 off=0;
 for(index.n=0;index.n<8;index.n++) {
 u8 *dst=(u8*)(arg0+off);
-dst[0x1120]=tbl[t1[0]]; lbl_80471DA8.arr[tbl[off+0]]=t2[0];
-dst[0x1121]=tbl[t1[1]]; lbl_80471DA8.arr[tbl[off+1]]=t2[1];
-dst[0x1122]=tbl[t1[2]]; lbl_80471DA8.arr[tbl[off+2]]=t2[2];
-dst[0x1123]=tbl[t1[3]]; lbl_80471DA8.arr[tbl[off+3]]=t2[3];
-dst[0x1124]=tbl[t1[4]]; lbl_80471DA8.arr[tbl[off+4]]=t2[4];
-dst[0x1125]=tbl[t1[5]]; lbl_80471DA8.arr[tbl[off+5]]=t2[5];
-dst[0x1126]=tbl[t1[6]]; lbl_80471DA8.arr[tbl[off+6]]=t2[6];
-dst[0x1127]=tbl[t1[7]]; lbl_80471DA8.arr[tbl[off+7]]=t2[7];
+dst[0x1120]=tbl[t1[0]]; work[tbl[off+0]]=t2[0];
+dst[0x1121]=tbl[t1[1]]; work[tbl[off+1]]=t2[1];
+dst[0x1122]=tbl[t1[2]]; work[tbl[off+2]]=t2[2];
+dst[0x1123]=tbl[t1[3]]; work[tbl[off+3]]=t2[3];
+dst[0x1124]=tbl[t1[4]]; work[tbl[off+4]]=t2[4];
+dst[0x1125]=tbl[t1[5]]; work[tbl[off+5]]=t2[5];
+dst[0x1126]=tbl[t1[6]]; work[tbl[off+6]]=t2[6];
+dst[0x1127]=tbl[t1[7]]; work[tbl[off+7]]=t2[7];
 off+=8;
 t1+=8;
 t2+=8;
@@ -9819,7 +9821,7 @@ void fn_80255FE8(s32 arg0) {
 #pragma global_optimizer off
 #pragma opt_propagation off
 #pragma cplusplus off
-void fn_80256028();
+void fn_80256028(s32 arg0);
 #pragma cplusplus reset
 #pragma push
 #pragma global_optimizer off
