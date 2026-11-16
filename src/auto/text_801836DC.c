@@ -33942,42 +33942,6 @@ extern "C" void fn_801428B4(void *,s16 *,s16 *,void *);
 extern "C" f64 fn_80223EB0(f64);
 extern "C" M2C_UNK fn_80142AF8(s32,s32,s16,s16,M2C_UNK);
 extern "C" M2C_UNK fn_801C8B90(void *);
-static inline s32 TracePathC835C(TileSearchC835C *arg0, void *arg1, void *chosen, s32 bestx, s32 besty, s16 *pcx, s16 *pcy) {
-extern const s16 lbl_80573898[4],lbl_805738A0[4];
-extern const char lbl_803C48B8[];
-void *map,*cell;
-s32 wrap,best;
-u8 i;
-s16 nx,ny,e;
-map=arg0->map;wrap=M2C_FIELD(map,s32 *,0x7C);
-cell=CellAt801C8958(map,(s16)bestx,(s16)besty);
-best=M2C_FIELD(cell,s16 *,0xE);
-do{
-fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
-for(i=0;i<4;i++){
-nx=bestx+lbl_80573898[i];ny=besty+lbl_805738A0[i];
-if(ny<0)continue;
-map=arg0->map;
-if(ny>=M2C_FIELD(map,s16 *,0x7A))continue;
-if(!wrap){if(nx<0 || nx>=M2C_FIELD(map,s16 *,0x78))continue;}
-cell=CellAt801C8958(map,nx,ny);
-if(!cell)continue;
-u32 flags=M2C_FIELD(cell,u32 *,4);
-if(!(flags&0x02000000))continue;
-if(nx!=*pcx || ny!=*pcy){if(flags&0x0C000000)continue;if(flags&4)continue;}
-e=M2C_FIELD(cell,s16 *,0xE);
-if(e==0)goto success;
-if((s16)best>e){best=e;bestx=nx;besty=ny;M2C_FIELD(cell,u32 *,4)|=0x80000000;break;}
-}
-}while(i<4);
-if((s16)best!=0)goto fail;
-success:
-M2C_FIELD(chosen,u32 *,4)|=0x40000000;
-fn_8000ECA8(lbl_803C48B8,M2C_FIELD(arg1,s32 *,0x90),(s16)bestx,(s16)besty);
-return 1;
-fail:
-fn_801C8B90(arg0);return 0;
-}
 #pragma opt_propagation off
 #pragma dont_inline off
 extern "C" s32 fn_801C835C(TileSearchC835C *arg0, void *arg1, s32 arg2) {
