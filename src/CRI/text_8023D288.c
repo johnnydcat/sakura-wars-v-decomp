@@ -4972,7 +4972,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -9690,6 +9690,10 @@ static inline void SetLoop80247EFC(s32 h, u32 addr, u32 end, u32 mid) {
     fn_8035D890(h, cmd);
 }
 #pragma always_inline reset
+#pragma push
+#pragma dont_inline off
+static inline u32 CriLoopEnd80247EFC(u32 addr, u32 len2) { return addr + len2 - 2; }
+#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
