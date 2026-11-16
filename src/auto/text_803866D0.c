@@ -21640,3 +21640,7 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2) {
     node[1] = (s32)rep;
 }
 #pragma use_lmw_stmw reset
+
+static const s32 blendDst80396190[4] = {0, 0, 1, 2};
+static const s32 blendSrc80396190[8] = {1, 1, 2, 3, 4, 5, 6, 7};
+static const s32 blendOp80396190[4] = {0, 1, 2, 3};
