@@ -1,5 +1,13 @@
 /* Functions from 0x802BE5A0 to 0x802CB6E4, split off text_802BCA50.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void SetButtonsRef802C9BA0(void *const *status, u8 *const *data) {
+    u8 *d=*data;
+    M2C_FIELD(*status,u16*,0x2A)=((d[4]<<8)|d[5])^0xFFFF;
+}
+#pragma pop
 u8 lbl_804A6CA0[48] = { 0 };
 void *lbl_804A6CD0[4] = { 0 };
 u8 lbl_804A6CE0[4096] = { 0 };
@@ -1855,7 +1863,7 @@ qpart=quarter*b0;base=quarter/2;spart=step*b2;hpart=half*b1;
 delta=(1-sign*2)*((qpart+spart)+(base+hpart));
 if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
 predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
-hi=b2*4; mid=b1*2;
+hi=b2*4; b1*=2; mid=b1;
 output[i/2]|=(u8)(sign*8+(b0+(hi+mid)))<<(((i&1)-1)&4);
 step=(s32)(step*table[mid+(b0+hi)]);
 if(step<=127)step=127;if(step>=0x6000)step=0x6000;
@@ -2083,9 +2091,11 @@ if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
 
 #pragma opt_lifetimes off
 s32 fn_802BFF50(void *state,void *current,void *previous){
-s32 x,y,z,ax,f;
+s32 x,z,ax,f;
+u32 y;
 s32 leftScale,rightScale,triggerScale,i;
-u32 changed=0;
+u32 changed;
+changed=0;
 if(M2C_FIELD(state,u32*,0x8b8)!=14 &&
 (M2C_FIELD(current,s8*,0x29)==0||M2C_FIELD(current,s8*,0x29)==-7) &&
 (M2C_FIELD(previous,s8*,0x29)==0||M2C_FIELD(previous,s8*,0x29)==-7)){
@@ -2096,7 +2106,7 @@ ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,6),M2C_FIELD(previous,s16*,6))>12;
 f=WpadFilterFF50(state,0,ax|(z|y));
 changed=(u8)(x|f);
 {
-s32 ax, ay, by, bx, cx, cy, dx, dy;
+u32 ax, ay, by, bx, cx, cy, dx, dy;
 ay=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0xa),M2C_FIELD(previous,s16*,0xa))>2;
 ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x8),M2C_FIELD(previous,s16*,0x8))>2;
 bx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x10),M2C_FIELD(previous,s16*,0x10))>2;
@@ -2551,7 +2561,7 @@ s32 level,inner;
 u8 *p=lbl_804A6CD0[arg0];
 s32 address;
 u8 mask;
-s8 count0,count1,count2,count3,count4,count5;
+s8 count0,count1,count2,count3;
 s32 pos,end,diff,equal;
 if(arg1==-1)return;
 level=OSDisableInterrupts();
@@ -2615,24 +2625,10 @@ address4=address;size4=size;cmd4.command=0x17;cmd4.length=6;cmd4.callback=fn_802
 memcpy(cmd4.data,&address4,4);memcpy(cmd4.data+4,&size4,2);
 cmd4.size=size4;cmd4.buffer=(s32)(p+0x934);cmd4.address=address4;
 copy4=cmd4;
-address=OSDisableInterrupts();count4=WudQueueCount802C(p);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count4){OSRestoreInterrupts(address);}else {
-memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
-memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy4,0x30);
-pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
-p[0x161]=pos==end?0:pos+1;
-OSRestoreInterrupts(address);}
-
+WudPushPtr802C(p,&copy4);
 cmd5.command=0x15;cmd5.length=1;cmd5.data[0]=0;cmd5.callback=0;cmd5.unk28=0;
 copy5=cmd5;
-address=OSDisableInterrupts();count5=WudQueueCount802C(p);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count5){OSRestoreInterrupts(address);}else {
-memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
-memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy5,0x30);
-pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
-p[0x161]=pos==end?0:pos+1;
-OSRestoreInterrupts(address);}
-
+WudPushPtr802C(p,&copy5);
 }
 #pragma global_optimizer reset
 
@@ -4226,12 +4222,16 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
  void fn_802CC4E0(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
+ 
  u8 *strings=(u8*)lbl_804178C0;
- s32 index=(u8)arg0*4;
- u8 *p=*(u8**)((u8*)lbl_804A6CD0+index);
+ u32 index=(u8)arg0;
+
+ u8 *p=*(u8**)((u8*)lbl_804A6CD0+index*4);
  s32 level;
- u32 high,word;
- u16 low,address;
+ u32 word;
+ u16 high;
+ u32 address;
+ u16 low;
  u8 count;
  s16 offset;
  u8 *q;
@@ -4249,9 +4249,9 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  word=M2C_FIELD(p,u32*,0x978);low=word;high=word>>16;
  count=(arg1[3]>>4)+1;address=(arg1[4]<<8)|arg1[5];
  offset=address-low;
- if(address>=low && address<=low+M2C_FIELD(p,u16*,0x980)){
+ if(address>=low && (u16)address<=low+M2C_FIELD(p,u16*,0x980)){
  memcpy(M2C_FIELD(p,u8**,0x974)+offset,arg1+6,count);
- if(low+M2C_FIELD(p,u16*,0x980)==address+count){
+ if(low+M2C_FIELD(p,u16*,0x980)==(u16)address+count){
  s32 error;
  fn_802CC980((s32)(strings+0x47c),M2C_FIELD(p,u32*,0x978));
  fn_802CC980((s32)(strings+0x490),M2C_FIELD(p,u16*,0x980));
@@ -4277,7 +4277,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  M2C_FIELD(p,s32*,0x8bc)=0;
  }
  }else fn_802CC980((s32)(strings+0x500));
- q=*(u8**)((u8*)lbl_804A6CD0+index);
+ q=*(u8**)((u8*)lbl_804A6CD0+index*4);
  memcpy(arg2,q+((u32)__cntlzw(q[0x8c8])>>5)*0x60+0xa0,0x60);
  M2C_FIELD(arg2,u16*,0)=((arg1[1]|(arg1[2]<<8))&0x9f1f)|(M2C_FIELD(arg2,u16*,0)&0x6000);
  if(arg2[0x28]!=p[0x8c1]){arg2[0x28]=p[0x8c1];M2C_FIELD(arg2,s8*,0x29)=-4;}
@@ -4466,12 +4466,11 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
     default:
       ((ClStatus *) (*status))->lx = (s16) ((d[0] & 0x3F) << 4);
       ((ClStatus *) (*status))->rx = (s16) ((d[1] & 0x3F) << 4);
-      { s16 a=d[0]>>3,b=d[1]>>5; a&=0x18; b&=6; ((ClStatus *)(*status))->ly=(s16)((s16)(d[2]>>7)|(a|b))<<5;
+      { s16 a=d[0]>>3,b=d[1]>>5; a&=0x18; b&=6; ((ClStatus *)(*status))->ly=(s16)((s16)(d[2]>>7)|(a|b))<<5; }
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      b = d[4];
-      ((ClStatus *) (*status))->button = ((b << 8) | d[5]) ^ 0xFFFF; }
+      ((ClStatus *) (*status))->button = ((d[4] << 8) | d[5]) ^ 0xFFFF;
       break;
 
   }
