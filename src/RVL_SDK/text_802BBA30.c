@@ -716,7 +716,7 @@ s32 stereo;
 
 static inline void VIAdjustConfigureBA30(u16 xOrigin,u16 width,u16 active) {
 extern s16 lbl_8057026C,lbl_8057026E;
-long limit,bottom,divisor,parity,y,maxX,x,adjustedY,fieldMode,top;
+s32 limit,bottom,divisor,parity,y,maxX,x,adjustedY,fieldMode,top;
 u16 py,ph; s16 yo;
  x=(s16)xOrigin+lbl_8057026C;
  maxX=720-width;
@@ -1304,7 +1304,7 @@ void fn_802BBA30(const u8 *rm) {
  if(fieldMode != 0) width += width;
  scaledWidth=width;
  if(scaledWidth<dispWidth) {
- ratio=(((u32)scaledWidth<<8)+(dispWidth-1))/dispWidth;
+ ratio=(((u32)scaledWidth<<8)+dispWidth-1)/dispWidth;
  dirty=lbl_80570278;
  lbl_8057027C|=0x04000000;lbl_80570278=dirty;
  dirty=lbl_80570278;
