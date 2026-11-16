@@ -5506,6 +5506,13 @@ static inline void CopyF4_800F732C(void *dst, u8 *src) {
     M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(src, f32 *, 0xA0);
     M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(src, f32 *, 0xA4);
 }
+static inline void CopyF4i_800F732C(void *dst, void *arg0, s32 index) {
+    u8 *src = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
+    M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(src, f32 *, 0x98);
+    M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(src, f32 *, 0x9C);
+    M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(src, f32 *, 0xA0);
+    M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(src, f32 *, 0xA4);
+}
 #pragma pop
 #pragma push
 #pragma opt_propagation off
@@ -5520,7 +5527,6 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *mat;
     void *dst;
     f32 temp_f1;
     s32 index;
@@ -5533,12 +5539,7 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
-        dst = M2C_FIELD(arg0, void **, 0x8C);
-        M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
-        M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
-        M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
-        M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
+        CopyF4_800F732C(M2C_FIELD(arg0, void **, 0x8C), (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10);
         obj = M2C_FIELD(arg0, void **, 0x46C);
         dst = M2C_FIELD(arg0, void **, 0x8C);
         temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
@@ -16008,8 +16009,8 @@ void fn_80108E04(void *arg0) {
     void *r27;
     void *p;
     void *o;
-    s32 res;
-    s32 res2;
+    register s32 res;
+    register s32 res2;
     void *eff;
     void *eff3;
     void *effect2;
