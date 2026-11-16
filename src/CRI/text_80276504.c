@@ -26,34 +26,6 @@ static inline void CriResetBlockE92C(void *p) {
     ((s16*)p)[16]=0; ((s16*)p)[17]=0;
 }
 #pragma pop
-#pragma push
-#pragma dont_inline off
-static inline void CriInitModeBlockE92C(void *o) {
-    M2C_FIELD(o,s32*,0x2E8)=-5;
-    M2C_FIELD(o,s32*,0x2EC)=0;
-    M2C_FIELD(o,s32*,0x2F0)=1;
-    M2C_FIELD(o,s32*,0x280)=-5;
-    M2C_FIELD(o,s32*,0x284)=1;
-    M2C_FIELD(o,s32*,0x288)=-5;
-    M2C_FIELD(o,s32*,0x28C)=1;
-    M2C_FIELD(o,s32*,0x290)=-1;
-    M2C_FIELD(o,s32*,0x294)=1;
-    M2C_FIELD(o,s32*,0x298)=-5;
-    M2C_FIELD(o,s32*,0x29C)=0x7FFFFFFF;
-    M2C_FIELD(o,s32*,0x2A0)=0;
-    M2C_FIELD(o,s32*,0x2A4)=0x7FFFFFFF;
-    M2C_FIELD(o,s32*,0x2A8)=0;
-    M2C_FIELD(o,s32*,0x2B0)=1;
-    M2C_FIELD(o,s32*,0x2B4)=1;
-    M2C_FIELD(o,s32*,0x2B8)=0;
-    M2C_FIELD(o,s32*,0x2BC)=0;
-    M2C_FIELD(o,s32*,0x2C0)=1;
-    M2C_FIELD(o,s32*,0x2C4)=100;
-    M2C_FIELD(o,s32*,0x2C8)=-1;
-    M2C_FIELD(o,s32*,0x2CC)=0;
-    M2C_FIELD(o,s32*,0x2D0)=-1;
-}
-#pragma pop
 typedef struct HookOwner57B40 { s32 address; } HookOwner57B40;
 extern void *lbl_80471E10[];
 typedef const s32 *Arg8024B4D8;
@@ -10772,29 +10744,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x27C) = 0;
     M2C_FIELD(arg1, s32 *, 0x2AC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
-    M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
-    M2C_FIELD(arg1, s32 *, 0x2EC) = 0;
-    M2C_FIELD(arg1, s32 *, 0x2F0) = 1;
-    M2C_FIELD(arg1, s32 *, 0x280) = -5;
-    M2C_FIELD(arg1, s32 *, 0x284) = 1;
-    M2C_FIELD(arg1, s32 *, 0x288) = -5;
-    M2C_FIELD(arg1, s32 *, 0x28C) = 1;
-    M2C_FIELD(arg1, s32 *, 0x290) = -1;
-    M2C_FIELD(arg1, s32 *, 0x294) = 1;
-    M2C_FIELD(arg1, s32 *, 0x298) = -5;
-    M2C_FIELD(arg1, s32 *, 0x29C) = 0x7FFFFFFF;
-    M2C_FIELD(arg1, s32 *, 0x2A0) = 0;
-    M2C_FIELD(arg1, s32 *, 0x2A4) = 0x7FFFFFFF;
-    M2C_FIELD(arg1, s32 *, 0x2A8) = 0;
-    M2C_FIELD(arg1, s32 *, 0x2B0) = 1;
-    M2C_FIELD(arg1, s32 *, 0x2B4) = 1;
-    M2C_FIELD(arg1, s32 *, 0x2B8) = 0;
-    M2C_FIELD(arg1, s32 *, 0x2BC) = 0;
-    M2C_FIELD(arg1, s32 *, 0x2C0) = 1;
-    M2C_FIELD(arg1, s32 *, 0x2C4) = 0x64;
-    M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
-    M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
-    M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
+    CriInitModeBlockE92C(arg1);
     M2C_FIELD(arg1, s32 *, 0x2D8) = (s32) M2C_FIELD(arg1, s32 *, 0x2AC);
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
