@@ -1,5 +1,44 @@
 /* Functions from 0x80375B94 to 0x8038669C, a part of text_80366F68.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma push
+#pragma inline all
+#pragma inline_max_size 2000
+typedef struct Key8037E458 {
+    f32 f0;
+    s32 i[16];
+    f32 f[5];
+} Key8037E458;
+static inline void CopyKeys8037E458(void *self, Key8037E458 *src, s32 off, s32 count) {
+    Key8037E458 *dst;
+    s32 i;
+    for (i = 0; i < count; i++, src++) {
+        dst = (Key8037E458 *)((u8 *)M2C_FIELD(self, void **, 0x14) + off);
+        dst->f0 = src->f0;
+        dst->i[0] = src->i[0];
+        dst->i[1] = src->i[1];
+        dst->i[2] = src->i[2];
+        dst->i[3] = src->i[3];
+        dst->i[4] = src->i[4];
+        dst->i[5] = src->i[5];
+        dst->i[6] = src->i[6];
+        dst->i[7] = src->i[7];
+        dst->i[8] = src->i[8];
+        dst->i[9] = src->i[9];
+        dst->i[10] = src->i[10];
+        dst->i[11] = src->i[11];
+        dst->i[12] = src->i[12];
+        dst->i[13] = src->i[13];
+        dst->i[14] = src->i[14];
+        dst->i[15] = src->i[15];
+        dst->f[0] = src->f[0];
+        dst->f[1] = src->f[1];
+        dst->f[2] = src->f[2];
+        dst->f[3] = src->f[3];
+        dst->f[4] = src->f[4];
+        off += 0x58;
+    }
+}
+#pragma pop
 typedef struct { f32 value; } CurveScalar8037;
 typedef struct { s32 value; } Handle8036;
 typedef void *Arg8037E640;
@@ -6651,7 +6690,7 @@ temp_f1=M2C_FIELD(arg1,f32*,0x0);var_f4=M2C_FIELD(arg2,f32*,0x0);var_f5=M2C_FIEL
 if(temp_f1>var_f4){temp_f0=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);var_f4+=temp_f0;var_f5+=temp_f0;}
 else if(var_f4>var_f5)var_f5+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);
 temp_f0=var_f4-temp_f1;
-one=lbl_805757D0;
+one=1.0f;
 temp_f2=var_f5-temp_f1;
 temp_f1b=var_f5-var_f4;
 temp_f3=M2C_FIELD(arg2,f32*,0x48);
