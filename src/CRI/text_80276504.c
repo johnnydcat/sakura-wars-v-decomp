@@ -7924,13 +7924,14 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
         return fn_80272BE8(arg0, 0xFF000F1D);
     }
     t[4] = 0;
+    i = 0;
     t[0] = base;
     t[1] = count;
     t[2] = stride;
     t[3] = base;
     addr = base + stride;
     count--;
-    for (i = 0; i < (count < 16 ? count : 16); i++) {
+    for (; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
         t[6] = 0;
