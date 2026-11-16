@@ -7358,6 +7358,12 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 }
 #pragma pop
 
+static inline void fn_80251C54_tail(u8 *p, s32 a, s32 b) {
+    M2C_FIELD(p, s32 *, 0x38) = a;
+    M2C_FIELD(p, s32 *, 0x3C) = b;
+    M2C_FIELD(p, s32 *, 0x34F0) = b;
+}
+
 #pragma push
 #pragma global_optimizer off
 #pragma cplusplus off
@@ -9827,13 +9833,18 @@ void fn_80256028();
 #pragma cplusplus reset
 #pragma push
 #pragma global_optimizer off
-void fn_80256028(s32 arg0) {
-    CriEntries56080 entries;
+void fn_80256028(void *arg0) {
+    s32 mode;
     s32 buffer;
+    CriEntries56080 entries;
 
-    entries.p = (s32 *)(arg0 + 0xAD8);
-    buffer = arg0 + 0x380;
-    M2C_FIELD(arg0, s32 *, 0xAD4) = (M2C_FIELD(arg0, s32 *, 0xB24) == 0) ? -1 : 4;
+    entries.p = (s32 *)((u8 *)arg0 + 0xAD8);
+    buffer = (s32)((u8 *)arg0 + 0x380);
+    mode = 4;
+    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
+        mode = -1;
+    }
+    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
     entries.p[0] = buffer;
     entries.p[2] = buffer;
     entries.p[4] = buffer;
@@ -9856,12 +9867,11 @@ void fn_80256028(s32 arg0) {
 void fn_80256080(void *arg0);
 #pragma cplusplus reset
 void fn_80256080(void *arg0) {
+ s32 mode=4;
  CriEntries56080 entries;
- s32 mode;
  s32 height;
  s32 width;
  entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
- mode = 4;
  if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
  height = M2C_FIELD(arg0, s16 *, 0xC0E);
  width = M2C_FIELD(arg0, s16 *, 0xC0C);
