@@ -14510,7 +14510,6 @@ extern "C" void *fn_8013C36C(void *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 #pragma dont_inline on
-#pragma pool_data off
 #pragma cplusplus on
 extern "C" void fn_8013C420(void *arg0) {
 #pragma cplusplus reset
