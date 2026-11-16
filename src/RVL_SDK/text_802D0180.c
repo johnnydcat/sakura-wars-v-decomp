@@ -2527,7 +2527,6 @@ void fn_802D1B90(s32 arg0) {
     WUD_DEBUGPrint((s32) lbl_80419BB4);
 }
 
-static inline u8 *SmpDevAddr802D1BD0(u8 idx) { return lbl_804AAD38 + (idx + 10) * 0x46 + 1; }
 #pragma optimization_level 2
 #pragma pool_data on
 #pragma pool_data on
