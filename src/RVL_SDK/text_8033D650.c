@@ -1669,16 +1669,17 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     }
 
     {
-        f32 sy, hx, hy, cx, cy, tx, ty;
+        f32 sy = -kp->accXY.y;
+        f32 hx, hy, cx, cy, tx;
+        struct { f32 value; } ty;
         hx = kp->dpd_hori.x * kp->accHori.x + kp->dpd_hori.y * kp->accHori.y;
         hy = -kp->dpd_hori.y * kp->accHori.x + kp->dpd_hori.x * kp->accHori.y;
-        cx = lbl_805754AC * (kp->obj[0].x + kp->obj[1].x);
-        cy = lbl_805754AC * (kp->obj[0].y + kp->obj[1].y);
-        sy = -kp->accXY.y;
-        ty = hy * cx + hx * cy;
+        cx = 0.5f * (kp->obj[0].x + kp->obj[1].x);
+        cy = 0.5f * (kp->obj[0].y + kp->obj[1].y);
+        ty.value = hy * cx + hx * cy;
         tx = hx * cx - hy * cy;
         vec.x = kp->scale * (kp->center.x - tx);
-        vec.y = kp->scale * (kp->center.y - ty);
+        vec.y = kp->scale * (kp->center.y - ty.value);
         pos.x = kp->accXY.x * vec.y + sy * vec.x;
         pos.y = -kp->accXY.x * vec.x - kp->accXY.y * vec.y;
     }
@@ -2402,7 +2403,7 @@ void fn_803407C0(void) {
 }
 
 #pragma global_optimizer on
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 void fn_803407D0(s32 arg0, u32 arg1) {
  s32 interrupts;
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
