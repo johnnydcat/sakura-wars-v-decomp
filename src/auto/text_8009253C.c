@@ -515,9 +515,9 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
         u32 c;
         s32 i;
         u32 gray;
-        kr = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x18));
-        kg = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x1C));
-        kb = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x20));
+        kr = (u32)(M2C_FIELD(arg0, f32 *, 0x18));
+        kg = (u32)(M2C_FIELD(arg0, f32 *, 0x1C));
+        kb = (u32)(M2C_FIELD(arg0, f32 *, 0x20));
         for (i = 0; i < n; i++) {
             c = *src++;
             gray = (((c >> 24) * 0x4C + 0xFF) >> 8) + ((((c >> 16) & 0xFF) * 0x96 + 0xFF) >> 8) + ((((c >> 8) & 0xFF) * 0x1D + 0xFF) >> 8);
@@ -530,9 +530,9 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
         u32 c;
         s32 i;
         u32 gray;
-        kr = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x18));
-        kg = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x1C));
-        kb = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x20));
+        kr = (u32)(M2C_FIELD(arg0, f32 *, 0x18));
+        kg = (u32)(M2C_FIELD(arg0, f32 *, 0x1C));
+        kb = (u32)(M2C_FIELD(arg0, f32 *, 0x20));
         for (i = 0; i < n; i++) {
             c = *src++;
             gray = 0xFF - ((((c >> 24) * 0x4C + 0xFF) >> 8) + ((((c >> 16) & 0xFF) * 0x96 + 0xFF) >> 8) + ((((c >> 8) & 0xFF) * 0x1D + 0xFF) >> 8));
@@ -544,17 +544,17 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
     case 6: {
         u32 inv;
         s32 g;
-        u32 gray;
+        s32 gray;
         s32 i;
         u32 c;
         s32 r;
         s32 b;
         u32 t;
         u32 s;
-        kr = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x18));
-        kg = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x1C));
-        kb = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x20));
-        ka = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x24));
+        kr = (u32)(M2C_FIELD(arg0, f32 *, 0x18));
+        kg = (u32)(M2C_FIELD(arg0, f32 *, 0x1C));
+        kb = (u32)(M2C_FIELD(arg0, f32 *, 0x20));
+        ka = (u32)(M2C_FIELD(arg0, f32 *, 0x24));
         inv = 0xFF - ka;
         for (i = 0; i < n; i++) {
             c = *src;
@@ -564,17 +564,17 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
             s = ((u32)g * 0x96 + 0xFF) >> 8;
             t = (((u32)r * 0x4C + 0xFF) >> 8) + s;
             gray = (((u32)b * 0x1D + 0xFF) >> 8) + t;
-            s = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x30));
+            s = (u32)(M2C_FIELD(arg0, f32 *, 0x30));
             t = (gray * kb + 0xFF) >> 8;
             b = s + ((b * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
             if (b > 0xFF) b = 0xFF;
             if (b < 0) b = 0;
-            s = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x28));
+            s = (u32)(M2C_FIELD(arg0, f32 *, 0x28));
             t = (gray * kr + 0xFF) >> 8;
             r = s + ((r * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
             if (r > 0xFF) r = 0xFF;
             if (r < 0) r = 0;
-            s = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0x2C));
+            s = (u32)(M2C_FIELD(arg0, f32 *, 0x2C));
             t = (gray * kg + 0xFF) >> 8;
             g = s + ((g * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
             if (g > 0xFF) g = 0xFF;
@@ -911,9 +911,8 @@ for(;;){
 stateFlags=M2C_FIELD(arg0,u32*,4);
 node=M2C_FIELD(arg0,u8**,0x60);
 M2C_FIELD(arg0,s32*,0x5c)=1;
-M2C_FIELD(&stateFlags,Flags93E54*,0).b29=1;
-M2C_FIELD(&stateFlags,Flags93E54*,0).b31=0;
-M2C_FIELD(arg0,u32*,4)=stateFlags;
+M2C_FIELD(arg0,u32*,4)&=0x7fffffff;
+M2C_FIELD(arg0,u32*,4)=stateFlags|0x20000000;
 if(!node)return;
 if(M2C_FIELD(node,u32*,0)!=1)break;
 fn_80095484(arg0,node);
