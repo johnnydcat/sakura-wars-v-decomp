@@ -14087,6 +14087,8 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
     }
 }
 
+static inline f32 addv_80022F6C(f32 a, f32 b) { return a + b; }
+
 #pragma opt_strength_reduction reset
 #pragma cplusplus off
 #pragma scheduling 7400
@@ -40266,7 +40268,7 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
     struct Quat sp18;
     struct Quat sp8;
-    u32 t3, t2, t1, t0;
+    u32 t4, t3, t2, t1, t0;
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
     f32 b, c, a;
@@ -40544,16 +40546,16 @@ s32 fn_8035F27C(s32,void *,void *,s32);
 s32 fn_8035F198(void);
 f32 fn_803A10FC(void *,void *);
 extern const f32 lbl_805716F0;
-void *self;
 f32 sphere[12];
 Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
 f32 fn_803A1194(void *);
 void *next;
+s32 filter;
+s32 handle;
+void *self=arg0;
 void *p;
-Unk80065930Pair state;
-self=arg0;
-state.unk0=M2C_FIELD(arg1,s32*,0x30);
-if(!state.unk0) return 0;
+handle=M2C_FIELD(arg1,s32*,0x30);
+if(!handle) return 0;
 sphere[0]=M2C_FIELD(self,f32*,0);
 sphere[1]=M2C_FIELD(self,f32*,4);
 sphere[2]=M2C_FIELD(self,f32*,8);
@@ -40564,13 +40566,13 @@ sphere[6]=M2C_FIELD(self,f32*,24);
 sphere[7]=M2C_FIELD(self,f32*,28);
 sphere[8]=M2C_FIELD(self,f32*,32);
 if(arg3) fn_8006188C(arg3);
-if(!fn_8035F27C(state.unk0,arg1,sphere,arg2)) {
+if(!fn_8035F27C(handle,arg1,sphere,arg2)) {
 if(arg3) fn_800618D8();
 return 0;
 }
 if(arg3) {
 p=arg3;
-state.unk0=fn_8035F198();
+filter=fn_8035F198();
 segment[0].x=M2C_FIELD(self,f32*,0);segment[0].y=M2C_FIELD(self,f32*,4);segment[0].z=M2C_FIELD(self,f32*,8);segment[0].w=M2C_FIELD(self,f32*,12);
 fn_803A1240(&dirTmp,&((Vec4_80048EF0 *) self)[1],self);
 dir=dirTmp;
@@ -40581,7 +40583,7 @@ fn_803787CC(&point,p,segment);
 fn_803A1240(&tmp,&point,p);
 copy=tmp;
 M2C_FIELD(p,f32*,0x74)=fn_803A10FC(&((Vec4_80048EF0 *) p)[1],&copy);
-if(state.unk0 && !(M2C_FIELD(p,f32*,0x74)>lbl_805716F0)) {
+if(filter && !(M2C_FIELD(p,volatile f32*,0x74)>lbl_805716F0)) {
 if(!M2C_FIELD(p,void**,0x7C)) {
 void *nx=M2C_FIELD(p,void**,0x80);
 if(nx) {
