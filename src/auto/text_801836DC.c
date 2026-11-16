@@ -13322,6 +13322,8 @@ void fn_8019DFC4(s32 arg0) {
     fn_8019DBA8(arg0);
 }
 
+static inline u32 *RecBase4935C(u32 *p) { return p; }
+
 #pragma push
 #pragma optimization_level 3
 s32 fn_8019DFF8(void) {
@@ -19268,7 +19270,6 @@ void *fn_801A8EBC(s32 selfArg) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
-    u32 rate;
     s32 type;
     u32 group;
     void *self = (void *)selfArg;
@@ -19277,8 +19278,9 @@ void *fn_801A8EBC(s32 selfArg) {
     s32 st;
     u32 flags;
     void *found;
-    void *tbl;
+    u32 *tbl;
     s32 result;
+    u32 rate;
 
     type = M2C_FIELD(self, s32 *, 0x94);
     enabled.value = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
@@ -19332,7 +19334,7 @@ void *fn_801A8EBC(s32 selfArg) {
         }
     }
     if (found == NULL) return NULL;
-    tbl = (char *)M2C_FIELD(lbl_8056FFBC, void **, 0x50) + 0x198;
+    tbl = (u32 *)((char *)M2C_FIELD(lbl_8056FFBC, void **, 0x50) + 0x198);
     if (type == 6) {
         Variant v;
         void *obj;
@@ -19356,16 +19358,16 @@ void *fn_801A8EBC(s32 selfArg) {
             }
         }
         if (result == 0) {
-            rate = M2C_FIELD(tbl, u32 *, 0x18);
+            rate = tbl[6];
             goto check;
         }
     }
     if (type == 0x69) {
-        rate = M2C_FIELD(tbl, u32 *, 0x1C);
+        rate = tbl[7];
     } else if (type == M2C_FIELD((void *)lbl_8056FF68, s32 *, 0x30)) {
-        rate = M2C_FIELD(tbl, u32 *, 0x14);
+        rate = tbl[5];
     } else {
-        rate = ((u32 *)tbl)[fn_80169A2C(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), type, M2C_FIELD(found, s32 *, 0x94))];
+        rate = tbl[fn_80169A2C(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), type, M2C_FIELD(found, s32 *, 0x94))];
     }
 check:
     if (rate < (u32)fn_8039E1C8(100)) return NULL;
@@ -20136,8 +20138,7 @@ void fn_801A9A14(void*,s32,s32);
 
 void *world=(u8*)lbl_8056FFBC+0x64;
 void *entry; void *p; void **ref; void *actor;
-u32 i,j; u32 mask; s32 found,check;
-mask=0xf10f7fff;
+u32 i,j; s32 found,check;
 actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
 if(actor) {
 switch(M2C_FIELD(actor,s32*,0x3b4)) {
@@ -20166,7 +20167,7 @@ if(p) { void *q=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(p,s32*,0xd8)
 }
 }
 if(found) M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)|=0x0ef08000;
-else M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)&=mask;
+else M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)=0xf10f7fff&M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18);
 }
 }
 }
@@ -30335,7 +30336,6 @@ typedef struct {
     u32 lo : 4;
 } Bits;
 #pragma cplusplus on
-#pragma opt_lifetimes off
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
@@ -30357,7 +30357,6 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     }
     return var_r3;
 }
-#pragma opt_lifetimes reset
 #pragma cplusplus reset
 
 
