@@ -733,7 +733,8 @@ u16 py,ph; s16 yo;
  bottom=(s16)py+(s16)ph;
  bottom=yo+bottom;
  limit=bottom-limit;
- top=(s16)py+yo-parity;
+ top=(s16)py+yo;
+ top-=parity;
 
  M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
  M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(limit);
