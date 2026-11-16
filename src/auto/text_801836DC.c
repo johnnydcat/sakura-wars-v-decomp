@@ -20111,38 +20111,6 @@ void fn_801AABD8(void *arg0) {
 
 #pragma opt_loop_invariants reset
 #pragma opt_loop_invariants reset
-static inline void UpdateLinkFlags_801AAC28(void *arg0) {
-    s32 fn_8019F284(void *, s32);
-    void *entry; void *p; void **ref;
-    u32 i, j; s32 found;
-    for (i = 0; i < 99; i++) {
-        p = M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x378);
-        if (p) {
-            entry = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(p, s32 *, 0xd8));
-            if (entry) {
-                found = 0;
-                if (M2C_FIELD(arg0, s32 *, 0x4c)) {
-                    ref = M2C_FIELD(lbl_8056FFBC, void ***, 0xd40);
-                    if (ref ? *ref : 0) {
-                        p = ref ? *ref : 0;
-                        if (M2C_FIELD(p, u32 *, 0x90) == M2C_FIELD(entry, u32 *, 0x90)) found = 1;
-                    }
-                }
-                if (!found) {
-                    for (j = 0; j < 99; j++) {
-                        p = M2C_FIELD((u8 *)arg0 + j * 4, void **, 0x50);
-                        if (p) {
-                            void *q = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(p, s32 *, 0xd8));
-                            if (M2C_FIELD(q, u32 *, 0x90) == M2C_FIELD(entry, u32 *, 0x90)) { found = 1; break; }
-                        }
-                    }
-                }
-                if (found) M2C_FIELD(M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x378), u32 *, 0x18) |= 0x0ef08000;
-                else M2C_FIELD(M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x378), u32 *, 0x18) &= 0xf10f7fff;
-            }
-        }
-    }
-}
 void fn_801AAC28(void *arg0) {
 s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
