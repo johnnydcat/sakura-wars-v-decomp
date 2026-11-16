@@ -1261,10 +1261,6 @@ static inline s32 AngleFixed8015(s32 degrees) {
     s32 fixed = degrees << 16;
     return fixed / 360;
 }
-static inline s32 AngleFixedInPlace8015(s32 degrees) {
-    degrees <<= 16;
-    return degrees / 360;
-}
 typedef struct RotMotion8015 { s32 type; f32 a, b, c; s32 cur; s32 angle; } RotMotion8015;
 static inline void InitRotMotion8015(RotMotion8015 *m, void *node, s32 angle, f32 speed) {
     extern const f32 lbl_80573054;
@@ -1300,8 +1296,7 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
         } else if (self->rot + delta <= -360) {
             fn_8015A0F0(self, 360, 0, 1.0f);
         }
-        angle = self->rot + delta;
-        angle = AngleFixed8015(angle);
+        angle = AngleFixedInPlace8015(self->rot + delta);
         node = self->nodes[12];
         base.cur = M2C_FIELD(node, s32 *, 0xD4);
         base.a = 0.0f;
