@@ -80,6 +80,10 @@ return result;
 }
 #pragma cplusplus on
 struct RangeNodeLinks { void *next; void *prev; };
+struct NotifyRangeNode : RangeNodeLinks {
+virtual void slot0();
+virtual void notify(s32,s32);
+};
 struct RangeNode : RangeNodeLinks {
 virtual void slot0();
 virtual void slot1();
