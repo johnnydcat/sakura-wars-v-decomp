@@ -17443,7 +17443,7 @@ static inline u64 Seek64(void *pos) {
 }
 #pragma pop
 
-extern "C" s32 fn_80142058(s32 arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
+extern "C" s32 fn_80142058(void *arg0, void *arg1, s32 a2, s32 a3, s32 a4) {
     typedef union { u64 v; u32 w[2]; } Word;
     u64 fn_803AD5E0(void *, s32);
     u32 fn_803AD4A0(void *);
