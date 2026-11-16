@@ -6,8 +6,7 @@ typedef struct { s32 hdr[2]; V3_80070C78 v; } Entry80070C78;
 
 extern const V3_80070C78 lbl_803C9750;
 
-static Entry80070C78 lbl_803E7C98[7] = { { { 1 } } };
-static u8 lbl_803E7D24[0x74] = { 1 };
+static u8 lbl_803E7C98[0x100] = { 1 };
 static Entry80070C78 lbl_803E7D98[3] = { { { 1 } } };
 static u8 lbl_803E7DD4[0xDC] = { 1 };
 static V3_80070C78 lbl_803E7EB0 = { 1, 1, 1 };
