@@ -8849,7 +8849,7 @@ void fn_80245CF0(void);
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma opt_propagation on
-#pragma peephole on
+#pragma peephole 1
 void fn_80245CF0(void) {
 #pragma peephole 2
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
