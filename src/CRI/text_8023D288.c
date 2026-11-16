@@ -1196,6 +1196,9 @@ static inline s32 HookCallback_ArgWord(s32 *cb) {
     return cb[1];
 }
 #pragma cplusplus on
+static inline void HookCallback_InvokeRef(HookCallback &cb) {
+    cb.fn(cb.arg);
+}
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
 }
