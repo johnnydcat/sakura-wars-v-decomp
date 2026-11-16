@@ -8057,7 +8057,6 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma dont_inline on
 #pragma pool_data on
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
-    typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
@@ -8083,7 +8082,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noSrc;
     s32 noDst;
     s32 noOp;
-    const BlendTbl *tbl;
+    const s32 *tbl;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -8091,7 +8090,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 dst;
     s32 op;
 
-    tbl = (const BlendTbl *)lbl_803DB588;
+    tbl = lbl_803DB588;
     cfg = M2C_FIELD(arg1, u32 *, 8);
     vt[3].z = z;
     vt[2].z = z;
@@ -8135,21 +8134,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl->dst[(flags >> 13) & 3];
+            v = tbl[0 + ((flags >> 13) & 3)];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 16) & 0xF];
+            v = tbl[4 + ((flags >> 16) & 0xF)];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 21) & 3];
+            v = tbl[12 + ((flags >> 21) & 3)];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -15504,6 +15503,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma auto_inline off
 #pragma push
 #pragma peephole off
+#pragma opt_prologue on
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 b, a, c, d, f, e, g, h;
@@ -17682,20 +17682,21 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
     s32 fn_803A942C(s32 *, s32);
     s32 fn_803A9124(void *, s32);
+    void *src = (void *) arg1;
     s32 c;
     s32 a, b, d;
     u32 buf[24];
     s32 n;
     u32 *p;
 
-    if (arg0 == 0 || arg1 == 0 || arg2 < 0 || (M2C_FIELD(arg1, u16 *, 0) & 0xFFF) <= arg2) {
+    if (arg0 == 0 || arg1 == 0 || arg2 < 0 || (M2C_FIELD(src, u16 *, 0) & 0xFFF) <= arg2) {
         return 0;
     }
     {
         s32 t0, t1, t2;
-        t2 = M2C_FIELD(arg1, s32 *, 0xC);
-        t1 = M2C_FIELD(arg1, s32 *, 8);
-        t0 = M2C_FIELD(arg1, s32 *, 4);
+        t2 = M2C_FIELD(src, s32 *, 0xC);
+        t1 = M2C_FIELD(src, s32 *, 8);
+        t0 = M2C_FIELD(src, s32 *, 4);
         c = arg2;
         p = buf;
         a = t0;
@@ -17707,7 +17708,7 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
             return 0;
         }
     }
-    for (c = (M2C_FIELD(arg1, u16 *, 0) & 0xFFF) - arg2; c > 0; c--) {
+    for (c = (M2C_FIELD(src, u16 *, 0) & 0xFFF) - arg2; c > 0; c--) {
         if (fn_803A922C(p, &a, &b, &d) == 0) {
             return 0;
         }
