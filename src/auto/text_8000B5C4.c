@@ -13812,12 +13812,6 @@ s32 fn_80022970(void) {
     return lbl_8056FDB8;
 }
 
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void *Get80022978Field60(void *o) { return M2C_FIELD(o, void **, 0x60); }
-#pragma pop
-
 #pragma cplusplus off
 #pragma scheduling 750
 #pragma cplusplus off
@@ -13830,7 +13824,30 @@ static inline void *Get80022978Field60(void *o) { return M2C_FIELD(o, void **, 0
 #pragma scheduling 750
 #pragma cplusplus off
 #pragma scheduling 750
-#pragma opt_lifetimes off
+#pragma cplusplus off
+#pragma scheduling 750
+#pragma cplusplus off
+#pragma scheduling 750
+#pragma cplusplus off
+#pragma scheduling 750
+#pragma cplusplus off
+#pragma scheduling 750
+#pragma cplusplus off
+#pragma scheduling 750
+#pragma cplusplus off
+#pragma scheduling 750
+#pragma cplusplus off
+#pragma scheduling 750
+#pragma cplusplus off
+#pragma scheduling 750
+#pragma cplusplus off
+#pragma scheduling 750
+#pragma cplusplus off
+#pragma scheduling 750
+#pragma cplusplus off
+#pragma scheduling 750
+#pragma cplusplus off
+#pragma scheduling 750
 Ret80022978 fn_80022978(arg0, arg1, arg2, arg3)
 void *arg0;
 void *arg1;
@@ -13839,13 +13856,11 @@ s32 arg3;
 {
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
-    f32 f;
     void *p;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    f = 0.0f;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
@@ -13853,13 +13868,16 @@ s32 arg3;
     M2C_FIELD(arg0, void **, 8) = p;
     M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
     M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
-    M2C_FIELD(arg0, f32 *, 0x18) = f;
+    M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
     return arg0;
 }
-#pragma opt_lifetimes reset
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
 #pragma dont_inline on
 
 #pragma dont_inline on
@@ -16012,7 +16030,7 @@ extern const f32 lbl_80571040;
 SplineState27A10 *self=(SplineState27A10*)arg0;
 Vec80036E70 a,b,dir,camera,uvdir;
 f32 u0,v0,u1,v1;
-f32 zero,width,time,step,frac,denom;
+f32 width,time,step,frac,denom,zero;
 s32 vertexOffset,j,i,index,next;
 u32 raw;
 f32 *p;
@@ -16098,7 +16116,7 @@ next=j+1;out=self->vertices;SplineVertex27A10((Vtx_80025B28*)((u8*)out+vertexOff
 next=j+1;out=self->vertices;SplineVertex27A10(&out[next],b.x,b.y,b.z,u1,v1);
 break;
 }
-time = time - step; time = time < lbl_80571030 ? lbl_80571030 : time;
+time-=step;if(time<lbl_80571030)time=lbl_80571030;
 }
 }
 #pragma cplusplus off
@@ -45688,8 +45706,8 @@ if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-b=(s32 *)(base+0x10);
 a=(s32 *)base;
+b=(s32 *)(base+0x10);
 while(p) {
 fn_8039F0F0((f32)x,(f32)y,base+0x208,
 M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
