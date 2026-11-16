@@ -411,8 +411,7 @@ now=fn_8028111C(p);
 M2C_FIELD(p,u32*,0x2768)=now>>32;
 M2C_FIELD(p,u32*,0x276C)=now;
   duration=fn_802811F4(p);
-         elapsed=M2C_FIELD(p,s64*,0x2768);
-     elapsed-=M2C_FIELD(p,s64*,0x2760);
+         { s64 *t=&M2C_FIELD(p,s64*,0x2760); elapsed=t[1]-t[0]; }
     rate=M2C_FIELD(p,s32*,0x978);
    M2C_FIELD(p,u64*,0x2770)=duration;
    M2C_FIELD(p,s32*,0x2778)=rate;
@@ -6502,12 +6501,13 @@ extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
 const s32 *fpsTab=tabBase+0xf;
 s32 rate=lbl_803D1EE0[index];
-s32 fps=*(index + fpsTab);
+s32 fps=fpsTab[index];
 
 s32 ticks;
 s32 remain,hours,minutes,seconds;
 struct {s32 value;} last;
 s32 frames;
+s32 tens;
 const s32 *table;
 ticks=(s32)fn_80286634(time,rate*2,90000000);
 frames=ticks>>1;
@@ -6525,7 +6525,7 @@ rate60: table=tabBase+0x20;
 convert:
 hours=frames/table[0];
 remain=frames%table[0];
-frames=remain/table[1];
+tens=remain/table[1];
 remain%=table[1];
 if(remain<table[2]) {
 minutes=0; seconds=remain/table[5]; last.value=remain%table[5];
@@ -6535,12 +6535,12 @@ minutes=remain/table[3]+1; remain%=table[3];
 if(remain<table[4]) {seconds=0;last.value=remain+table[7];}
 else {remain-=table[4]; seconds=remain/table[5]+1; last.value=remain%table[5];}
 }
-minutes=table[6]*frames+minutes;
+minutes+=table[6]*tens;
 } else {
 normal:
-remain=frames/fps;
-minutes=remain/60;
-seconds=remain%60;
+tens=frames/fps;
+minutes=tens/60;
+seconds=tens%60;
 hours=minutes/60;
 minutes%=60;
 last.value=frames%fps;
@@ -9417,7 +9417,8 @@ state=M2C_FIELD((void *)arg0,s32 *,0x54);
 if(state==1) fn_802709C0((s32)arg0,M2C_FIELD((void *)arg0,s32 *,0x1FEC),0);
 else {
 v=CriStopState_8027C940((void *)arg0);
-if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;M2C_FIELD((void *)arg0,s32 *,0x54)=0;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=0;}
+if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;M2C_FIELD((void *)arg0,s32 *,0x54)=0;
+p=(void *)arg0;fn_8027CDF8(p);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=0;}
 }
 fn_80271E0C((u8 *)arg0+0x88);
 fn_8026FE60((void *)arg0);
