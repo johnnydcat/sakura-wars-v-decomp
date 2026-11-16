@@ -4627,7 +4627,6 @@ else result=DVDReadPrio((u8*)arg0+0x28,arg2,aligned,offset,2);
 if(!result)return 0;
 M2C_FIELD(arg0,u8*,2)=2;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 }
-#pragma pop
  #pragma opt_common_subs reset
  #pragma global_optimizer reset
  #pragma use_lmw_stmw reset
