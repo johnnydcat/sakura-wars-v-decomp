@@ -14,7 +14,7 @@ void fn_80156ED0(s32 arg0) {
 }
 
 #pragma global_optimizer off
-#pragma optimization_level 3
+#pragma opt_common_subs off
 static inline u8 *CriVtab80156ED8(u8 *p) { return p + 0x38; }
 void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
 {
