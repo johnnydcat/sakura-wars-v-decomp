@@ -2246,9 +2246,7 @@ extern const f32 lbl_805743E8;
 extern const f32 lbl_805743EC;
 extern const f32 lbl_805743F4;
 extern const f32 lbl_805743F8;
-extern const f32 lbl_80574400;
 extern const f32 lbl_80574404;
-extern const f32 lbl_80574408;
     f32 sp20[4];
     MoveVector3848 pos;
     f32 spC;
@@ -2394,10 +2392,10 @@ state_done:
             if ((s32) M2C_FIELD(var_r19, s32 *, 0x78) != 3) {
                 temp_r0_5 = M2C_FIELD(temp_r24, s32 *, 0x8);
                 temp_r5 = M2C_FIELD(temp_r24, s32 *, 0xC);
-                temp_f18 = lbl_80574400 * (f32) temp_r0_5 / 2.0f;
-                temp_f19 = lbl_80574400 * (f32) temp_r5 / 2.0f;
-                temp_f17 = lbl_80574408 * (f32) temp_r0_5;
-                temp_f16 = lbl_80574408 * (f32) temp_r5;
+                temp_f18 = (-24.0f) * (f32) temp_r0_5 * lbl_80574404;
+                temp_f19 = (-24.0f) * (f32) temp_r5 * lbl_80574404;
+                temp_f17 = 24.0f * (f32) temp_r0_5;
+                temp_f16 = 24.0f * (f32) temp_r5;
                 temp_r16_2 = fn_8000FBB0(2);
                 fn_80362BB0(temp_r16_2);
                 M2C_FIELD(M2C_FIELD(temp_r16_2, void **, 0x120), u16 *, 0x42) = 0xA4;
