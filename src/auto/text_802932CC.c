@@ -444,6 +444,8 @@ extern "C" void *fn_80293990(void *,s32);
 extern "C" void fn_80215630(void *,void (*)(void *),void *(*)(void *,s32),s32,s32);
 #pragma global_optimizer on
 #pragma opt_unroll_loops off
+#pragma push
+#pragma opt_unroll_loops off
 extern "C" M2C_UNK fn_80293760(void *arg0)
 {
   s8 *new_var;
@@ -564,6 +566,7 @@ extern "C" M2C_UNK fn_80293760(void *arg0)
   M2C_FIELD(self, s32 *, 252) = 0;
   return (s32) arg0;
 }
+#pragma pop
 #pragma global_optimizer reset
 #pragma cplusplus off
 void fn_80293970(void *arg0) {
