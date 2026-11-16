@@ -427,11 +427,11 @@ extern "C" void fn_80157C7C(void *arg0)
   s32 sp14;
   s32 sp10;
   s32 spC;
-  s8 *new_var;
   s32 sp8;
   s32 key;
   s32 index;
   s32 angle;
+  u32 flags;
   void *group;
   void *node;
   fn_8014BEA0(arg0);
@@ -455,38 +455,36 @@ extern "C" void fn_80157C7C(void *arg0)
   angle = (lbl_803C0250[0][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 52);
   M2C_FIELD(node, s32 *, 0xD4) = angle;
-  M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
+  flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
   angle = (lbl_803C0250[1][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 56);
   M2C_FIELD(node, s32 *, 0xD4) = angle;
-  M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
+  flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
   angle = (lbl_803C0250[2][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 60);
   M2C_FIELD(node, s32 *, 0xD4) = angle;
-  M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
+  flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
   angle = (lbl_803C0250[3][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 64);
   M2C_FIELD(node, s32 *, 0xD4) = angle;
-  M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
+  flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
   angle = (lbl_803C0250[4][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 68);
   M2C_FIELD(node, s32 *, 0xD4) = angle;
-  M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
-  new_var = (s8 *) lbl_8056FFBC;
+  flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 72);
   angle = (lbl_803C0250[5][0] << 16) / 360;
   M2C_FIELD(node, s32 *, 0xD4) = angle;
-  M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
+  flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
   angle = (lbl_803C0250[6][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 76);
   M2C_FIELD(node, s32 *, 0xD4) = angle;
-  M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
-  index = lbl_803C0250[7][0] << 16;
-  angle = index / 360;
+  flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
+  angle = (lbl_803C0250[7][0] << 16) / 360;
   node = M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), void **, 80);
   M2C_FIELD(node, s32 *, 0xD4) = angle;
-  M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
-  fn_80148020(M2C_FIELD(arg0, void **, 0x224), *((s32 *) (new_var + 0x68)));
+  flags = M2C_FIELD(node, u32 *, 0xF0); M2C_FIELD(node, u32 *, 0xF0) = flags | 0x80000000;
+  fn_80148020(M2C_FIELD(arg0, void **, 0x224), M2C_FIELD((void *)lbl_8056FFBC, s32 *, 0x68));
   sp8 = 0x4147534B;
   key = __lwbrx(&sp8, 0);
   index = (M2C_FIELD((M2C_FIELD(arg0, void **, 0x60)), Model **, 0x58))->find(key);
@@ -1261,6 +1259,10 @@ static inline s32 AngleFixed8015(s32 degrees) {
     s32 fixed = degrees << 16;
     return fixed / 360;
 }
+static inline s32 AngleFixedMut8015(s32 degrees) {
+    degrees <<= 16;
+    return degrees / 360;
+}
 typedef struct RotMotion8015 { s32 type; f32 a, b, c; s32 cur; s32 angle; } RotMotion8015;
 static inline void InitRotMotion8015(RotMotion8015 *m, void *node, s32 angle, f32 speed) {
     extern const f32 lbl_80573054;
@@ -1280,6 +1282,8 @@ static inline void SetOffsetAngle8015(void *node, s32 base, s32 degrees) {
 void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     typedef struct { s32 type; f32 a, b, c; s32 cur; s32 angle; } Rot8015;
     f32 fn_8015A540(void *, f32);
+    extern const f32 lbl_8057305C;
+    extern const f32 lbl_80573054;
     Rot8015 base;
     Rot8015 sub;
     s32 angle;
@@ -1290,29 +1294,29 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     if (delta == 0) {
         return;
     }
-    if (1.0f != speed) {
+    if (lbl_8057305C != speed) {
         if (self->rot + delta >= 360) {
-            fn_8015A0F0(self, -360, 0, 1.0f);
+            fn_8015A0F0(self, -360, 0, lbl_8057305C);
         } else if (self->rot + delta <= -360) {
-            fn_8015A0F0(self, 360, 0, 1.0f);
+            fn_8015A0F0(self, 360, 0, lbl_8057305C);
         }
-        angle = AngleFixedInPlace8015(self->rot + delta);
+        angle = AngleFixed8015(self->rot + delta);
         node = self->nodes[12];
         base.cur = M2C_FIELD(node, s32 *, 0xD4);
-        base.a = 0.0f;
+        base.a = lbl_80573054;
         base.type = 1;
         base.angle = angle;
         base.b = speed;
-        base.c = 0.0f;
+        base.c = lbl_80573054;
         fn_8037EDD0((u8 *)node + 0x19C, &base, 0x18);
         for (i = 13, offset = 0x34; i < 21; i++, offset += 4) {
             node = M2C_FIELD(self->nodes, void **, offset);
             sub.cur = M2C_FIELD(node, s32 *, 0xD4);
-            sub.a = 0.0f;
+            sub.a = lbl_80573054;
             sub.type = 1;
             sub.angle = AngleFixed8015(lbl_803C0250[i - 13][0]) + angle;
             sub.b = speed;
-            sub.c = 0.0f;
+            sub.c = lbl_80573054;
             fn_8037EDD0((u8 *)node + 0x19C, &sub, 0x18);
         }
     } else {
@@ -1339,7 +1343,7 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
                 self->dir -= 8;
             }
         }
-        fn_8015A540(self, 1.0f / speed);
+        fn_8015A540(self, lbl_8057305C / speed);
     }
 }
 #pragma pop
