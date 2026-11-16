@@ -16,7 +16,7 @@ typedef struct Heap801D406C {
     u32 unkC;
 } Heap801D406C;
 
-extern volatile Heap801D406C lbl_8044B838;
+extern Heap801D406C lbl_8044B838;
 extern Vec3 lbl_803C9750;
 
 typedef struct Table801D406C {
