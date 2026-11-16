@@ -477,23 +477,21 @@ s32 fn_801D3280(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  void fn_800943B0(void *,s32,s32 *);
  s32 i;
- u8 *table;
- s32 message;
  u8 *entry;
  u8 *p;
  s32 id;
  u32 a,b;
+ u8 *table;
  fn_801D30B4(arg0,arg2,-1);
  if(M2C_FIELD(arg1,u32 *,0)!=0x41504943) return 0;
- i=0;
- message=0x100D0000;
  table=(u8 *)arg1+BSWAP32(M2C_FIELD(arg1,u32 *,8));
  p=table+M2C_FIELD(table,u32 *,0);
+ i=0;
  while(i<M2C_FIELD(table,s32 *,4)) {
  entry=table+i;
  fn_801D2874(arg0,arg2,entry[8],(s32 *)p);
  if(arg2==0) {
- id=entry[8]; fn_800943B0(arg0,message+0x1001,&id);
+ id=entry[8]; fn_800943B0(arg0,0x100D1001,&id);
  }
  i++;
  a=M2C_FIELD(p,u32 *,4);
