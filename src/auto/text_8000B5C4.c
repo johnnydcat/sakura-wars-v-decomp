@@ -14087,7 +14087,10 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
     }
 }
 
+#pragma push
+#pragma always_inline on
 static inline f32 addv_80022F6C(f32 a, f32 b) { return a + b; }
+#pragma pop
 
 #pragma opt_strength_reduction reset
 #pragma cplusplus off
