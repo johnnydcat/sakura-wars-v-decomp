@@ -10465,6 +10465,11 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 }
 
 #pragma opt_propagation reset
+static inline void SpawnRef80198684(void *obj, void **value) {
+    void *fn_801B3700(void *, void *, s32, s32);
+    *value = fn_801B3700(obj, *value, -1, 0);
+}
+
 void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
     s32 fn_8019F284(void *, s32);
     s32 fn_801B2D10(void *, s32);
@@ -10520,13 +10525,13 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    arg2 = fn_801B3700(temp, arg1, -1, 0);
-    if (arg2 == NULL) {
+    arg1 = fn_801B3700(temp, arg1, -1, 0);
+    if (arg1 == NULL) {
         return;
     }
-    fn_801B3040(arg2, M2C_FIELD(temp, s32 *, 0x90), arg3);
-    fn_8039E270((u8 *) arg2 + 0x114, (s32) sp8);
-    M2C_FIELD(arg2, u32 *, 0xE8) |= 3;
+    fn_801B3040(arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
+    fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
+    M2C_FIELD(arg1, u32 *, 0xE8) |= 3;
 }
 #pragma opt_propagation reset
 
@@ -33233,8 +33238,8 @@ ReqB value;
 void **list2;
 u32 count2;
 void **list1;
-u32 count1;
 void *config;
+u32 count1;
 f32 distance, chance;
 config=M2C_FIELD(arg0,void**,0x23C);
 chance=M2C_FIELD(config,f32*,0x34);
