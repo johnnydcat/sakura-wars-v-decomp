@@ -2991,8 +2991,8 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
                     obj = M2C_FIELD(a0, void **, 0x424);
                     fn_80317BF0(obj);
                     M2C_FIELD(obj, s32 *, 0x14) = 1;
-                    n = M2C_FIELD(a0, s32 *, 0x68);
                     M2C_FIELD(a0, s32 *, 0x74) = 3;
+                    n = M2C_FIELD(a0, s32 *, 0x68);
                     M2C_FIELD(a0, s32 *, 0x6C) = 0;
                     if (n > 2) {
                         HBMNotify((void *)a0, 4);
@@ -3256,19 +3256,23 @@ break;
 #pragma cplusplus off
 void fn_80322680(s32 arg0,s32 arg1);
 #pragma cplusplus reset
+#pragma opt_common_subs off
 void fn_80322680(s32 arg0,s32 arg1) {
     s32 fn_80323B50(void*,void*);
     extern s32 lbl_804238F8[],lbl_80423944[];
     extern u8 lbl_804E73D0[];
     extern M2C_UNK lbl_804E7368[24];
+    u16 c;
     u8 *walk;
     const f32 *pool=lbl_803D80A8;
-    s32 id,index,found,count,sel,strOff;
+    s32 id,index,found,count,sel;
     void *cfg;
-    void *layout; void *obj,*pane,*type; void *typeId;
     s32 len;
-    u16 *str;
+    s32 strOff;
+    void *layout; void *obj,*pane,*type; void *typeId;
     s32 i;
+    void *cur;
+    s32 mode;
 #define I(o) M2C_FIELD(arg0,s32*,o)
 #define P(o) M2C_FIELD(arg0,void**,o)
 #define PX(o) M2C_FIELD((u8*)arg0+index*4,void**,o)
@@ -3277,7 +3281,8 @@ void fn_80322680(s32 arg0,s32 arg1) {
 #define STRP() M2C_FIELD((u8*)arg0+M2C_FIELD(cfg,s32*,0x1C)*0x18+strOff,u16**,0xBC)
     id=fn_80323B50((void*)arg0,(void*)arg1);
     if(I(0x14)==2 && id!=-1){
-    if(I(0)==0 && id<I(0xC)){
+    mode=I(0);
+    if(mode==0 && id<I(0xC)){
         count=I(0x10);
         I(0xB8)=id+1;
         index=FindHBMEntryCount(lbl_803D80B0,count,id+4,1);
@@ -3285,10 +3290,10 @@ void fn_80322680(s32 arg0,s32 arg1) {
         HBMNotify((void*)arg0,5);
         if(M2C_FIELD((u8*)arg0+id*4,s32*,0xA0)){
             I(0x14)=11;
-            pane=P(0x238);
+            layout=P(0x238);
             I(0)=2;
 #pragma cplusplus on
-            pane=((VHBM1C150G*)M2C_FIELD(pane,void**,0x10))->s15((void*)lbl_80423944[2],1);
+            pane=((VHBM1C150G*)M2C_FIELD(layout,void**,0x10))->s15((void*)lbl_80423944[2],1);
             typeId=lbl_804E73D0;
             type=((VHBM1C150H*)pane)->s3();
 #pragma cplusplus reset
@@ -3299,12 +3304,10 @@ foundType:
             cfg=P(4);
             if(M2C_FIELD(cfg,s32*,0x24)&(id+1)){
                 strOff=(id+2)*4;
-                str=STRP();
-                for(len=0;;len++){if(str[(u16)len]==0xFF1F || str[(u16)len]==0x3F)break;}
+                for(len=0;;len++){c=STRP()[(u16)len];if(c==0xFF1F || c==0x3F)break;}
             }else{
                 strOff=(id+2)*4;
-                str=STRP();
-                for(len=0;;len++){if(str[(u16)len+1]==0x22)break;}
+                for(len=0;;len++){if(M2C_FIELD(M2C_FIELD(cfg,s32*,0x1C)*0x18+(strOff+arg0),u16**,0xBC)[(u16)len+1]==0x22)break;}
             }
 #pragma cplusplus on
             ((VHBM1C150J*)pane)->s28((s32)STRP(),0,(u16)((u16)len+1));
@@ -3316,19 +3319,19 @@ foundType:
     }
     switch(id-I(0xC)){
     case 0:
-        obj=P(0x448);if(M2C_FIELD(obj,s32*,0x14)==1)M2C_FIELD(obj,s32*,0x14)=0;
-        obj=P(0x424);if(M2C_FIELD(obj,s32*,0x14)==1)M2C_FIELD(obj,s32*,0x14)=0;
+        cur=P(0x448);if(M2C_FIELD(cur,s32*,0x14)==1)M2C_FIELD(cur,s32*,0x14)=0;
+        cur=P(0x424);if(M2C_FIELD(cur,s32*,0x14)==1)M2C_FIELD(cur,s32*,0x14)=0;
         I(0xB8)=0;I(0x18)=4;
         obj=P(0x428);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
         I(0x14)=14;HBMNotify((void*)arg0,1);break;
     case 1: case 9:
-        if(I(0)==1){
+        if(mode==1){
             obj=P(0x428);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
             obj=P(0x444);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
             I(0x18)=2;
             obj=P(0x420);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
             I(0x14)=10;I(0)=0;HBMNotify((void*)arg0,8);
-        }else if(I(0)==0){
+        }else if(mode==0){
             obj=P(0x41C);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
             I(0x18)=9;
             obj=P(0x43C);fn_80317BF0(obj);M2C_FIELD(obj,s32*,0x14)=1;
@@ -3417,6 +3420,7 @@ foundType:
 #undef LOOK
 #undef STRP
 }
+#pragma opt_common_subs reset
 #pragma pop
 
 #pragma global_optimizer on
@@ -3930,10 +3934,11 @@ static inline u8 __OSf32tou8(register f32 arg) {
 static inline void HbmSetColorElement_80324700(HBMAnimatedPane *pane, u8 color, s32 elem) {
     pane->SetColorElement(elem, color);
 }
+#pragma cplusplus on
 extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
     f32 fn_80324140(void*,u32,f32);
- const f32 bias=lbl_803D8424[0];
+    const f32 bias=lbl_803D8424[0];
     u8 *resource;
     u8 *animation;
     u8 *group;
@@ -3971,12 +3976,13 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                 track=group+*tracks;
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
                 value+=bias;
-                SetHBMPaneColor(arg2,track[1],__OSf32tou8(value));
+                HbmSetColorElement_80324700((HBMAnimatedPane*)arg2,__OSf32tou8(value),track[1]);
             }
             break; }
         }
     }
 }
+#pragma cplusplus reset
 #pragma pop
 #pragma cplusplus reset
 #pragma push
