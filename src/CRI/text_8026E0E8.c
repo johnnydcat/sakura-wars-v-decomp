@@ -6924,15 +6924,12 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 static inline s64 CriAddCarry80270B2C(s64 cur, u32 newlo) {
     s32 lo = (s32) cur;
     s32 carry = (u32) ((u64) cur >> 32) > newlo;
-    return (((s64) carry + lo) << 32) | newlo;
+    return (((s64) lo + carry) << 32) | newlo;
 }
 #pragma pop
 #pragma scheduling 7450
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s32 carry = arg1 > arg2;
-
-    arg1 = arg2;
-    return (((s64) carry + arg0) << 32) | arg1;
+    return CriAddCarry80270B2C(((s64) (u32) arg1 << 32) | (u32) arg0, arg2);
 }
 #pragma scheduling reset
 
