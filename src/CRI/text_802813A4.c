@@ -9822,7 +9822,6 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 sp10[2];
     s32 sp8[2];
     void *temp_r31;
-#pragma scheduling 750
 
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
@@ -9884,7 +9883,7 @@ s32 fn_802869F0(void *arg0) {
 #pragma push
 #pragma dont_inline off
 static inline s32 CriRoundEven937F8(s32 v) {
-    return (((u32) v >> 31) + v) & ~1;
+    return (v + ((u32) v >> 31)) & ~1;
 }
 #pragma pop
 
@@ -9905,8 +9904,8 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 a2;
 
     b = CriRoundEven937F8(arg2);
-    a = CriRoundEven937F8(arg1);
     b2 = b / 2;
+    a = CriRoundEven937F8(arg1);
     a2 = a / 2;
     y = (s32) ((b * M2C_FIELD(arg0, s32 *, 8)) + (a + M2C_FIELD(arg0, s32 *, 4)));
     yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - b);
@@ -10239,11 +10238,14 @@ void fn_80287830(void) {
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
-    Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
+    Unk8048A038 *p;
     UnkInner8048A048 *q;
+    u8 *ro;
 
+    p = (Unk8048A038 *)lbl_8048A038;
     if (p->unk0 < 1) {
-        p->unk8 = lbl_803D2460;
+        ro = lbl_803D2460;
+        p->unk8 = ro;
         memset(&p->unk10, 0, 0x528);
         q = &p->unk10;
         q->unk4 = 8;
