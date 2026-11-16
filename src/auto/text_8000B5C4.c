@@ -8375,7 +8375,6 @@ extern "C" s32 fn_80016F70(void *arg0) {
     s32 fn_8001067C(void);
     extern s32 lbl_8043B210[24];
     extern void *lbl_8043B948[4];
-    void **p;
 
     fn_80017C04();
     fn_80017370();
@@ -8383,11 +8382,10 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
-    p = lbl_8043B948;
-    M2C_FIELD(p[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(p[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(p[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(p[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     return 1;
 }
 #pragma opt_strength_reduction reset
@@ -40226,7 +40224,7 @@ s32 fn_8035F214(s32,void *,void *,s32);
 s32 fn_8035F198(void);
 f32 fn_803A10FC(void *,void *);
 extern const f32 lbl_805716F0;
-void *owner=arg1;
+u8 *owner=(u8 *)arg1;
 s32 handle;
 void *next;
 void *shape=arg0;
@@ -42794,8 +42792,6 @@ lbl_8056FDD9=1;
 if((s8)lbl_8056FDDA==0) {
 Entry80067EE0 *table=(Entry80067EE0*)(base+120);
 table->name=lbl_803B8170+27; table->value=-1; table->one=1;
-table->one=0; table->value=0;
-table->one=0;
 M2C_FIELD(table,const u8**,12)=lbl_803B8170+32;
 M2C_FIELD(table,s32*,16)=1; M2C_FIELD(table,s32*,20)=1;
 lbl_8056FDDA=1;
@@ -45305,9 +45301,9 @@ s32 set25[2];
 s32 set26[2];
  extern const f32 lbl_80571810,lbl_80571808,lbl_80571814,lbl_80571818,lbl_8057180C,lbl_8057181C;
  extern s32 lbl_8056FDF8;
- f32 *out;
  s32 first;
  u8 *control;
+ f32 *out;
  void *group;
  s32 manager=fn_80095D1C(0x105);
  void *obj; void *event;
