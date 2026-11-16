@@ -6567,7 +6567,6 @@ s32 fn_80250168(void *arg0, void *arg1) {
     void *a1,*a0;
     struct {s32 value;} p23,p22,p21,p20;
     s32 r19,r18,abuf,vbuf;
-    s32 *g;
     s32 bufA[2];
     s32 bufB[16];
     CriConfig80 s;
@@ -6575,6 +6574,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     s32 width,height;
     s32 mode;
     void *handle;
+    s32 *g;
     a0 = arg0;
     a1 = arg1;
     g = lbl_8046E678;
@@ -16903,4 +16903,3 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
-s32 lbl_8046E678[10];
