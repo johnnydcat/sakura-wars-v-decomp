@@ -8688,8 +8688,7 @@ s32 fn_8027B170(s32 arg0) {
 #pragma cplusplus off
 void fn_8027B220();
 #pragma cplusplus reset
-void fn_8027B220(s32 arg) {
-void *arg0=(void*)arg;
+void fn_8027B220(void *arg0) {
 f32 fn_80215E78(s64);
 s32 fn_8027023C(Unk74Owner*);s32 fn_802709D8(s32,s32);
 M2C_UNK fn_80272DCC(s32*);M2C_UNK fn_80272DD0(s32*);
@@ -8792,7 +8791,31 @@ u64 fn_8028111C(void*);u64 fn_802811F4(void*);void fn_80281310(void*,s64);s32 fn
                     }
                     {
 block_50:
-var_r3_2=CriFinishPlaybackB220(arg0);
+{
+u64 fn_8028111C(void*);u64 fn_802811F4(void*);f32 fn_80215E78(s64);
+s32 result= CriResetStateB220(arg0);
+s32 rate;
+ s64 elapsed;
+u64 duration, now;
+f32 seconds;
+if(result!=0) {var_r3_2=result;goto finish_done;}
+M2C_FIELD(arg0,s32*,0x58)=6;
+now=fn_8028111C(arg0);
+M2C_FIELD(arg0,u32*,0x2768)=now>>32;
+M2C_FIELD(arg0,u32*,0x276C)=now;
+      duration=fn_802811F4(arg0);
+             elapsed=M2C_FIELD(arg0,u32*,0x276C) | ((u64)M2C_FIELD(arg0,u32*,0x2768)<<32);
+    elapsed-=M2C_FIELD(arg0,u32*,0x2764) | ((u64)M2C_FIELD(arg0,u32*,0x2760)<<32);
+     rate=M2C_FIELD(arg0,s32*,0x978);
+    M2C_FIELD(arg0,u64*,0x2770)=duration;
+   M2C_FIELD(arg0,s32*,0x2778)=rate;
+   if(elapsed!=0){
+      seconds=(f32)elapsed;
+    M2C_FIELD(arg0,f32*,0x277C)=fn_80215E78((s64)M2C_FIELD(arg0,s32*,0x2778)*M2C_FIELD(arg0,s64*,0x2770))/seconds;
+}
+var_r3_2=0;
+finish_done:;
+}
 }
                     goto status_done;
 no_trigger:
