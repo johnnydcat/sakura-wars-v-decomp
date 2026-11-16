@@ -735,7 +735,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/bte/l2c_link.c", mw_version="GC/3.0a3", cflags=cflags_bte),
             Object(NonMatching, "RVL_SDK/bte/l2c_main.c", mw_version="GC/3.0a3", cflags=cflags_bte),
             Object(NonMatching, "RVL_SDK/bte/l2c_utils.c", mw_version="GC/3.0a3", cflags=cflags_bte),
-            Object(NonMatching, "RVL_SDK/bte/port_api.c", mw_version="GC/3.0a3", cflags=cflags_bte),
+            Object(Matching, "RVL_SDK/bte/port_api.c", mw_version="GC/3.0a3", cflags=cflags_bte),
             Object(Matching, "RVL_SDK/bte/port_rfc.c", mw_version="GC/3.0a3", cflags=cflags_bte),
             Object(NonMatching, "RVL_SDK/bte/port_utils.c", mw_version="GC/3.0a3", cflags=cflags_bte),
             Object(Matching, "RVL_SDK/bte/rfc_l2cap_if.c", mw_version="GC/3.0a3", cflags=cflags_bte),
