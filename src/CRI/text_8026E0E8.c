@@ -7343,6 +7343,17 @@ void fn_80271E0C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x90) = 0;
 }
 
+static inline u8 *GetState_80271E20(void *arg0) {
+    s32 fn_80274DEC(void *);
+    if (M2C_FIELD(arg0, void **, 0x2670) == 0) {
+        return 0;
+    }
+    if (fn_80274DEC(arg0) > 0) {
+        return 0;
+    }
+    return M2C_FIELD(arg0, u8 **, 0x2670) + 0xC;
+}
+
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
@@ -7774,7 +7785,7 @@ s32 fn_802729C4(s32 *arg0) {
  a = arg0[0];
  M2C_FIELD(lbl_80477270, s32 *, 0x190) = a;
  M2C_FIELD(lbl_80477270, s32 *, 0x194) = b;
- M2C_FIELD(lbl_80477270, s32 *, 0x198) = result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x198) = *(s32 *)&result;
  M2C_FIELD(lbl_80477270, s32 *, 0x1F8) = 0x5A5A5A5A;
  fn_8027E8C8(lbl_80477270 + 0x19C, b);
  fn_8026FA8C(lbl_80477270 + 0x1B0);
