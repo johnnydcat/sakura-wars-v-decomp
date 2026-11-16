@@ -2,7 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct {
-    s32 x, y, z;
+    f32 x, y, z;
 } CopyVec3;
 
 typedef struct {
