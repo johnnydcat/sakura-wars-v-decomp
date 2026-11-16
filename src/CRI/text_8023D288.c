@@ -8517,7 +8517,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             if (state->state != 1) fn_80244E00(lbl_803CE0E0, state->state, 1);
             state->state = 0;
         }
-        state->callbacks[1].fn(lbl_80460E48[3]);
+        state->callbacks[1].fn(state->callbacks[1].arg);
     }
 }
 #pragma use_lmw_stmw reset
