@@ -2,6 +2,11 @@
 #include "common.h"
 
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 CriOld8024909C(volatile s32 *p) { return p[6]; }
+#pragma pop
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 
@@ -4968,7 +4973,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8816,15 +8821,14 @@ void fn_80245DA8(void);
 #pragma cplusplus off
 void fn_80245DA8(void);
 #pragma cplusplus reset
+#pragma opt_propagation on
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state;
- volatile s32 *count;
  struct { s32 *p; } counts;
  state=&lbl_80460E38;
- count=&state->unk0;
- --*count;
- if(*count!=0) return;
+ state->unk0--;
+ if(state->unk0!=0) return;
  memset(state->running,0,0x20);
  memset(&state->callbacks[0],0,8);
  memset(&state->callbacks[1],0,8);
