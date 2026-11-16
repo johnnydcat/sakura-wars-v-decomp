@@ -86,6 +86,18 @@ static inline f32 Clamp80092(f32 v, f32 min, f32 max) {
     return v;
 }
 
+const s32 lbl_803B8678[5] = { -0x10000, -0x60, -0x30, 0x24, 0x54 };
+const s32 lbl_803B868C[5] = { -0x54, -0x24, 0x30, 0x60, 0x10000 };
+static const f32 lbl_803B86A0[6] = { -6.0f, -2.0f, 0.0f, 2.0f, 6.0f, 0.0f };
+static const f32 lbl_803B86B8[4] = { 0.0f, 2.0f, 6.0f, 12.0f };
+static const s8 lbl_803B86C8[5][5] = {
+    { 2, 2, 2, 2, 2 },
+    { 2, 1, 1, 1, 2 },
+    { 2, 1, 0, 1, 2 },
+    { 2, 1, 1, 1, 2 },
+    { 2, 2, 2, 2, 2 },
+};
+
 M2C_UNK fn_8009253C(void *arg0, s32 arg1) {
     void *fn_80093C3C(void *, s32, s32);
     void *fn_8000D760(s32);
@@ -199,22 +211,23 @@ void fn_80092828(void *arg0) {
     f32 fn_80293440(f32);
     f32 fn_8039DFF4(s32);
     f32 fn_8039DFA8(s32);
-    register u8 *globals;
-    register const s8 (*idxmap)[5];
-    register const f32 *dirs;
-    register const f32 *angles;
+    struct {const f32 *p;} angles;
+    struct {const f32 *p;} dirs;
+    struct {const s8 (*p)[5];} idxmap;
     u8 *base;
+struct {u8 *p;} globals;
     Sub8009 *p;
     s32 i, idx1, idx2, angle;
     f32 scale, f27, f26, f0, f1, f2;
 
     base = (u8 *)lbl_803B8678;
-    globals=lbl_8043B210;
-    idxmap = (const s8 (*)[5])(base + 0x50);
-    dirs = (const f32 *)(base + 0x40);
-    angles = (const f32 *)(base + 0x28);
+globals.p=lbl_8043B210;
+    idxmap.p = (const s8 (*)[5])(base + 0x50);
+    dirs.p = (const f32 *)(base + 0x40);
+    angles.p = (const f32 *)(base + 0x28);
     p = (Sub8009 *)arg0;
-    for (i = 0; i < 2; i++) {
+    i = 0;
+    do {
         if (i == 0) {
             idx1 = 1;
             idx2 = 0;
@@ -223,14 +236,14 @@ void fn_80092828(void *arg0) {
             idx2 = 4;
         }
         scale = (f32)M2C_FIELD(lbl_8043B210, u32 *, 0);
-        M2C_FIELD(p->obj, f32 *, 0x2C) = scale * M2C_FIELD(globals, f32 *, 0x44);
+        M2C_FIELD(p->obj, f32 *, 0x2C) = scale * M2C_FIELD(globals.p, f32 *, 0x44);
         p->unk98 = fn_80092AF8(arg0, (s16)fn_8037F71C(p->obj, idx1), p->unk98);
         p->unk9C = fn_80092AF8(arg0, -(s16)fn_8037F71C(p->obj, idx2), p->unk9C);
         if (M2C_FIELD(p->obj, u32 *, 0x4C) & 0x02000000) {
             if (p->unk98 == 2 && p->unk9C == 2) f26 = *(const f32 *)(base + 0x40);
-            else f26 = dirs[3];
+            else f26 = dirs.p[3];
         } else {
-            f26 = dirs[idxmap[p->unk98][p->unk9C]];
+            f26 = dirs.p[idxmap.p[p->unk98][p->unk9C]];
         }
         if (p->unk98 == 2) {
             f27 = lbl_80571A50;
@@ -239,7 +252,7 @@ void fn_80092828(void *arg0) {
             f27 = (p->unk98 > 2) ? f26 : -f26;
             f26 = lbl_80571A50;
         } else {
-            angle = (s32)(lbl_80571A58 * (lbl_80571A54 * fn_80293440(angles[p->unk9C] / angles[p->unk98])));
+            angle = (s32)(lbl_80571A58 * (lbl_80571A54 * fn_80293440(angles.p[p->unk9C] / angles.p[p->unk98])));
             f27 = f26 * fn_8039DFF4(angle);
             f26 = f26 * fn_8039DFA8(angle);
             if (p->unk98 < 2) {
@@ -263,7 +276,7 @@ void fn_80092828(void *arg0) {
         p->unkA8 = f1;
         p->unkAC = f2;
         p = (Sub8009 *)((u8 *)p + 0x1C);
-    }
+    } while (++i < 2);
 }
 #pragma pop
 
@@ -499,6 +512,7 @@ break;
 #pragma opt_unroll_loops off
 void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
     void *fn_8037EDD0(void *, const void *, u32);
+    s32 fn_802158B4(f32);
     void fn_8000ED4C(const char *, ...);
     extern char lbl_803EAA48[];
     u32 kg, kr, kb, ka;
@@ -547,8 +561,8 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
         u32 c;
         s32 r;
         s32 b;
-        u32 t;
         u32 s;
+        u32 t;
         kr = (u32)M2C_FIELD(arg0, f32 *, 0x18);
         kg = (u32)M2C_FIELD(arg0, f32 *, 0x1C);
         kb = (u32)M2C_FIELD(arg0, f32 *, 0x20);
@@ -559,19 +573,22 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
             b = (c >> 8) & 0xFF;
             g = (c >> 16) & 0xFF;
             r = c >> 24;
-            s = GrayTerm800930((u32)g, 150);
-            t = GrayTerm800930((u32)r, 76) + s;
-            gray = GrayTerm800930((u32)b, 29) + t;
+            s = ((u32)g * 0x96 + 0xFF) >> 8;
+            t = (((u32)r * 0x4C + 0xFF) >> 8) + s;
+            gray = (((u32)b * 0x1D + 0xFF) >> 8) + t;
+            s = (u32)M2C_FIELD(arg0, f32 *, 0x30);
             t = (gray * kb + 0xFF) >> 8;
-            b = (u32)M2C_FIELD(arg0, f32 *, 0x30) + ((b * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
+            b = s + ((b * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
             if (b > 0xFF) b = 0xFF;
             if (b < 0) b = 0;
+            s = (u32)M2C_FIELD(arg0, f32 *, 0x28);
             t = (gray * kr + 0xFF) >> 8;
-            r = (u32)M2C_FIELD(arg0, f32 *, 0x28) + ((r * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
+            r = s + ((r * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
             if (r > 0xFF) r = 0xFF;
             if (r < 0) r = 0;
+            s = (u32)M2C_FIELD(arg0, f32 *, 0x2C);
             t = (gray * kg + 0xFF) >> 8;
-            g = (u32)M2C_FIELD(arg0, f32 *, 0x2C) + ((g * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
+            g = s + ((g * inv + 0xFF) >> 8) + ((t * ka + 0xFF) >> 8);
             if (g > 0xFF) g = 0xFF;
             if (g < 0) g = 0;
             *dst++ = ((u8)c | ((u8)b << 8)) | (((u8)r << 24) | ((u8)g << 16));
