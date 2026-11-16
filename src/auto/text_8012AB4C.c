@@ -13581,6 +13581,12 @@ static inline s32 SelValue8013AC4C(void *owner, s32 id, s32 variant) {
     return M2C_FIELD(entry, s32 *, 4);
 }
 
+static inline void SetSeVol8013AC4C(void *se, s32 vol) {
+    if (se) {
+        ((V4 *)((u8 *)se + 0x14))->v03(vol, 1);
+    }
+}
+
 #pragma push
 #pragma opt_common_subs off
 extern "C" void fn_8013AC4C(void *arg0) {
@@ -13604,9 +13610,21 @@ extern "C" void fn_8013AC4C(void *arg0) {
         p = M2C_FIELD(arg0, void **, 0x2C);
         fn_801BFED8(p, M2C_FIELD(p, s16 *, 0x7E));
         M2C_FIELD(arg0, s32 *, 0x34)++;
-    case 1:
     {
-        s32 vol;
+            u32 n;
+            s32 vol;
+            void **src;
+            u32 *count;
+            void **list;
+            u32 i;
+            void *o;
+            void *base2;
+            void *cam;
+            u32 off;
+            s32 done;
+            u32 j;
+            u8 *stage;
+    case 1:
         fn_801C16CC(M2C_FIELD(arg0, void **, 0x2C), M2C_FIELD(lbl_8056FF68, s32 *, 0x244));
         fn_8019C7D0((void *)lbl_8056FF88, M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x454), 0);
         switch (M2C_FIELD(lbl_8056FF68, s32 *, 0x244)) {
@@ -13652,7 +13670,6 @@ extern "C" void fn_8013AC4C(void *arg0) {
         if (p) {
             ((V4 *)((u8 *)p + 0x14))->v03(vol, 1);
         }
-    }
         if (M2C_FIELD(lbl_8056FF68, s32 *, 0x240) == 0) {
             M2C_FIELD(arg0, ActorVt **, 0x2C)->v44(0x1B, 1, -1);
         } else {
@@ -13671,19 +13688,6 @@ extern "C" void fn_8013AC4C(void *arg0) {
         fn_801C19C8(M2C_FIELD(arg0, void **, 0x2C), 0x14);
         M2C_FIELD(arg0, s32 *, 0x34)++;
     case 3:
-        {
-            u32 n;
-            void **src;
-            u32 *count;
-            void **list;
-            u32 i;
-            void *o;
-            void *base2;
-            void *cam;
-            u32 off;
-            s32 done;
-            u32 j;
-            u8 *stage;
             stage = (u8 *)lbl_8056FFBC;
             count = (u32 *)(stage + 0xBB4);
             *--count = 0;
@@ -13725,7 +13729,7 @@ extern "C" void fn_8013AC4C(void *arg0) {
             off += 0x14;
             if (done >= 3) break;
         }
-        }
+    }
         owner = M2C_FIELD(arg0, void **, 0x2C);
         if (M2C_FIELD(owner, void **, 0x21C) == NULL) value = 0;
         else {
