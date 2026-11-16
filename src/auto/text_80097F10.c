@@ -6,32 +6,50 @@ typedef struct {
 } CopyVec3;
 
 typedef struct {
-    CopyVec3 v;
-    u32 unkC[2];
-} Entry80097F10;
-
-typedef struct {
     u32 unk0[2];
-    Entry80097F10 dst[9];
-    u32 unkBC[0x11];
-    CopyVec3 src[8];
-} Data80097F10;
+    CopyVec3 v;
+} Entry80097F10;
 
 extern const CopyVec3 lbl_803C9750;
 
-Data80097F10 lbl_803EAE60 = { { 1 } };
+Entry80097F10 lbl_803EAE60[9] = { { { 1 } } };
+static u8 lbl_803EAF14[0x4C] = { 1 };
+static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_80097F10(void) {
-    lbl_803EAE60.dst[0].v = lbl_803EAE60.src[0];
-    lbl_803EAE60.dst[1].v = lbl_803EAE60.src[1];
-    lbl_803EAE60.dst[2].v = lbl_803EAE60.src[2];
-    lbl_803EAE60.dst[3].v = lbl_803EAE60.src[3];
-    lbl_803EAE60.dst[4].v = lbl_803EAE60.src[4];
-    lbl_803EAE60.dst[5].v = lbl_803EAE60.src[5];
-    lbl_803EAE60.dst[6].v = lbl_803EAE60.src[6];
-    lbl_803EAE60.dst[7].v = lbl_803EAE60.src[7];
-    lbl_803EAE60.dst[8].v = lbl_803C9750;
+    lbl_803EAE60[0].v.x = lbl_803EAF60.x;
+    lbl_803EAE60[0].v.y = lbl_803EAF60.y;
+    lbl_803EAE60[0].v.z = lbl_803EAF60.z;
+    lbl_803EAE60[1].v.x = lbl_803EAF6C.x;
+    lbl_803EAE60[1].v.y = lbl_803EAF6C.y;
+    lbl_803EAE60[1].v.z = lbl_803EAF6C.z;
+    lbl_803EAE60[2].v.x = lbl_803EAF78.x;
+    lbl_803EAE60[2].v.y = lbl_803EAF78.y;
+    lbl_803EAE60[2].v.z = lbl_803EAF78.z;
+    lbl_803EAE60[3].v.x = lbl_803EAF84.x;
+    lbl_803EAE60[3].v.y = lbl_803EAF84.y;
+    lbl_803EAE60[3].v.z = lbl_803EAF84.z;
+    lbl_803EAE60[4].v.x = lbl_803EAF90.x;
+    lbl_803EAE60[4].v.y = lbl_803EAF90.y;
+    lbl_803EAE60[4].v.z = lbl_803EAF90.z;
+    lbl_803EAE60[5].v.x = lbl_803EAF9C.x;
+    lbl_803EAE60[5].v.y = lbl_803EAF9C.y;
+    lbl_803EAE60[5].v.z = lbl_803EAF9C.z;
+    lbl_803EAE60[6].v.x = lbl_803EAFA8.x;
+    lbl_803EAE60[6].v.y = lbl_803EAFA8.y;
+    lbl_803EAE60[6].v.z = lbl_803EAFA8.z;
+    lbl_803EAE60[7].v.x = lbl_803EAFB4.x;
+    lbl_803EAE60[7].v.y = lbl_803EAFB4.y;
+    lbl_803EAE60[7].v.z = lbl_803EAFB4.z;
+    lbl_803EAE60[8].v = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
 
