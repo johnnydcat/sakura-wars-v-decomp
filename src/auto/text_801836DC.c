@@ -77,6 +77,9 @@ static inline void ResetSlot_801C4808(s32 slot) {
 static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((const u8 *)p + 4); }
 #define SWCALL_801C9A28 fn_801C9A28
 typedef struct ActorTailAC8C0 { s32 state; f32 time; s32 unk4D4, unk4D8, unk4DC, unk4E0; f32 value; } ActorTailAC8C0;
+typedef struct SrcAC8C0 { u8 pad[0x18]; f32 f18, f1C, f20, f24; u32 u28, u2C, u30, u34; } SrcAC8C0;
+typedef struct Arg4AC8C0 { u8 pad[0x54]; f32 v54; } Arg4AC8C0;
+typedef struct ActorAC8C0 { u8 pad00[0x10]; void *vt10; u8 pad14[0x20]; void *sub34; u8 pad38[0x6C]; u32 flagsA4; u8 padA8[8]; u32 flagsB0; u8 padB4[8]; f32 fBC, fC0, fC4, fC8; u8 padCC[0x1C]; u32 eEC, eF0, eF4, eF8; u8 padFC[0x144]; SrcAC8C0 *src240; u8 pad244[0x288]; u32 t4CC; f32 t4D0; u32 t4D4, t4D8, t4DC, t4E0; f32 t4E4; } ActorAC8C0;
 
 #include "ActorSpawnVt.h"
 void fn_8018609C(s32);
@@ -8313,7 +8316,7 @@ extern "C" void fn_80192DD4(void *arg0) {
     void *tmp;
     f32 r;
     f32 snd;
-    s32 *position;
+    register s32 *position;
     BOOL cond;
     s32 flag;
     s32 obj3c;
@@ -13314,7 +13317,7 @@ s32 fn_8019DFF8(void) {
     lbl_804060D0.b = lbl_8056FF90[1];
     sum = 0;
     for (i = 0; i < 5; i++) {
-        sum += lbl_804060D0.c[i];
+        sum += M2C_FIELD(&lbl_804060D0, u32 *, 8 + i * 4);
     }
     if (sum > lbl_804060D0.b) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
@@ -19298,9 +19301,9 @@ void *fn_801A8EBC(s32 selfArg) {
                 }
             }
         } else {
-            for (i = 0; i < n.value; i++) {
-                e = list[i];
-                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+            for (i = 0; i < n.value; list++, i++) {
+                e = *list;
+                if (TypeNear801A8EBC(e) && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
                     && group == M2C_FIELD(e, u32 *, 0x454)) {
                     found = e;
                     break;
@@ -20462,10 +20465,15 @@ void fn_801AB478(s32 self){
  distance=rate*speed;if(distance>lbl_805735DC)distance=lbl_805735DC;
  fn_803A1240((struct Quat*)&delta,(s32)arg0+0x5C,(s32)arg0+0x4C);copy=delta;
  fn_803A12B0((struct Quat*)&result,(struct Quat*)&copy,distance);
- step=result;
+ M2C_FIELD(&step,u32*,0)=M2C_FIELD(&result,u32*,0);
+
+
+M2C_FIELD(&step,u32*,12)=M2C_FIELD(&result,u32*,12);
  {
 x=M2C_FIELD(&step,f32*,0)+M2C_FIELD(arg0,f32*,0x4C);
+M2C_FIELD(&step,u32*,4)=M2C_FIELD(&result,u32*,4);
 y=M2C_FIELD(arg0,f32*,0x50)+M2C_FIELD(&step,f32*,4);
+M2C_FIELD(&step,u32*,8)=M2C_FIELD(&result,u32*,8);
 z=M2C_FIELD(arg0,f32*,0x54)+M2C_FIELD(&step,f32*,8);
 M2C_FIELD(arg0,f32*,0x4C)=x;M2C_FIELD(arg0,f32*,0x50)=y;M2C_FIELD(arg0,f32*,0x54)=z;
 }
@@ -34436,10 +34444,7 @@ M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
 id=M2C_FIELD(actor,s32*,0x90);M2C_FIELD(query,s16*,0x80)=id;id=(s16)id;if(M2C_FIELD(query,s16*,0x82)<0)M2C_FIELD(query,s16*,0x82)=id;
-radius=M2C_FIELD(actor,f32*,0x264);
-sphere.center.x=((struct V4*)pointArg)->x;sphere.center.y=((struct V4*)pointArg)->y;
-sphere.radius=radius;
-sphere.center.z=((struct V4*)pointArg)->z;sphere.center.w=((struct V4*)pointArg)->w;
+radius=M2C_FIELD(actor,f32*,0x264);V4_CopyFloats(&sphere.center,(struct V4*)pointArg);sphere.radius=radius;
 *(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=sphere.radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
