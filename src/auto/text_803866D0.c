@@ -291,7 +291,6 @@ extern const s32 lbl_8056FB54;
 extern const f32 lbl_80575910, lbl_80575914;
 static inline f32 GetRenderScale(void) { extern s32 lbl_8056E500[]; return M2C_FIELD(lbl_8056E500, f32 *, 0x40); }
 static inline void SetRenderScale(f32 value) { extern s32 lbl_8056E500[]; M2C_FIELD(lbl_8056E500, f32 *, 0x40) = value; }
-static inline f32 SwapRenderScale(s32 *p) { extern f32 lbl_8056FB08; f32 old = M2C_FIELD(p, f32 *, 0x40); M2C_FIELD(p, f32 *, 0x40) = lbl_8056FB08; return old; }
 extern s32 lbl_8056E020[];
 typedef struct CursorRec39D { s32 id; u32 x; u32 y; s32 pad; } CursorRec39D;
 static inline void SetCursor39D(const CursorRec39D *tbl, s32 i) {
@@ -12826,7 +12825,8 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  u64 bits=M2C_FIELD(arg1,u64*,0);
  s32 *curves=M2C_FIELD(arg1,s32**,8);
  f32 *values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&time);
+ f32 *ptime=&time;
+ fn_8039ADDC(&index,ptime);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
