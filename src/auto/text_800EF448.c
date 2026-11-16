@@ -9709,7 +9709,7 @@ void fn_800FE830(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0x4DC) += v;
         if (M2C_FIELD(arg0, f32 *, 0x4DC) > lbl_8057252C) {
             fn_801B28A4(M2C_FIELD(arg0, s32 *, 0x46C));
-            fn_800FED64((s32)arg0, 1);
+            fn_800FED64((void *)arg0, 1);
             M2C_FIELD(lbl_8056FFBC, s32 *, 8) = 0;
             M2C_FIELD(arg0, s32 *, 0x4E8) = 0;
         }
