@@ -8,10 +8,6 @@ static inline u16 Swap16(u16 v) { return (v>>8)|(v<<8); }
 static inline u32 Swap32(u32 v) { return ((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)); }
 static inline f32 U16ToF80365934(u16 v) { return (f32)v; }
 static inline f32 S32ToF80365934(s32 v) { return (f32)v; }
-#pragma push
-#pragma always_inline on
-static inline void PlotNibble65474(void *ctx, u8 *dst, s32 dx, s32 line, u8 color) { if (color) dst[(dx + M2C_FIELD(ctx,u16 *,0xDE4)*line)/2] |= color; }
-#pragma pop
 
 static inline s32 TextureFlags(s32 enabled) {
     s32 flags = 0;
