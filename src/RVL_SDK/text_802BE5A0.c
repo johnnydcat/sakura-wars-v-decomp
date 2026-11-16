@@ -1577,8 +1577,8 @@ s32 fn_802BECB0(void) {
 #pragma global_optimizer reset
 #pragma fp_contract off
 #pragma function_align 4
-#pragma opt_propagation off
-#pragma opt_common_subs on
+#pragma opt_propagation on
+#pragma opt_common_subs off
 typedef struct Work802BEE30 {
  u8 pad[0x400];
  u16 v[12];
@@ -1602,11 +1602,11 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
  {u32 crc=fn_802BECB0();info=base+0x418;
- if(((u32*)info)[1]==crc) {
+ if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
  u16 first=v[0];
- for(j=0;j<3;j++){if(((volatile u8*)info)[3]==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
+ for(j=0;j<3;j++){if(M2C_FIELD(info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
  {u16 *px=x,*py=y; f64 *m=(f64*)out,*b=(f64*)(out+0x18);
  for(j=0;j<2;j++,px++,py++,m++,b++) {
  f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
