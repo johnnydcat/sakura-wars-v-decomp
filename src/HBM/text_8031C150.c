@@ -240,11 +240,11 @@ static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
       static inline s32 FindHBMEntryR(const s32 *tbl, s32 id, s32 type) {
         s32 k = 0;
         while (k < 74) {
-            if (id == tbl[0] && tbl[1] == type) break;
+            if (id == tbl[0] && tbl[1] == type) return k;
             ++k;
             tbl += 2;
         }
-        return k == 74 ? -1 : k;
+        return -1;
     }
     static inline s32 FindHBMEntryQ(const s32 *tbl, s32 id, s32 type) {
       s32 k;
