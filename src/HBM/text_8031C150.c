@@ -3101,6 +3101,8 @@ case 8: if(mode==2){ k=FindHBMEntry(lbl_803D8110,18,11); obj=M2C_FIELD((u8*)a0+k
 void fn_80321BB0(s32 arg0, s32 arg1);
 #pragma cplusplus reset
 void fn_80321BB0(s32 arg0, s32 arg1){
+#pragma push
+#pragma opt_lifetimes on
 s32 fn_80323B50();
 void fn_80317BF0(void*);
 extern const s32 lbl_803D80B0[];
@@ -3148,7 +3150,7 @@ break;
 case 1:
 case 9:
 if(mode==0){
-k=FindHBMEntryQ(lbl_803D8110,5,3);
+k=FindHBMEntry(lbl_803D8110,5,3);
 en=1;
 k1=FindHBMEntryQ(lbl_803D8110,4,2);
 k2=FindHBMEntryQ(lbl_803D8110,5,3);
@@ -3169,7 +3171,7 @@ M2C_FIELD(arg0,s32*,0x70)=0;
 M2C_FIELD(arg0,s32*,0x70)=k;
 }
 }else if(mode==1){
-k=FindHBMEntryQ(lbl_803D8110,5,0x14);
+k=FindHBMEntry(lbl_803D8110,5,0x14);
 en=1;
 k1=FindHBMEntryQ(lbl_803D8110,4,2);
 k2=FindHBMEntryQ(lbl_803D8110,5,3);
@@ -3243,6 +3245,7 @@ break;
 }
 }
 }
+#pragma pop
 }
 #pragma opt_lifetimes reset
 #pragma pop
@@ -3553,7 +3556,7 @@ extern "C" void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
     d = M2C_FIELD(arg0, s32 *, 8);
     switch (arg2) {
     case 1:
-        fn_80320D60(d, c, (s32 *)arg3);
+        fn_80320D60((s32)d, c, (s32 *)arg3);
         break;
     case 2:
         fn_80321BB0(d, c);
