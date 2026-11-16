@@ -4153,10 +4153,10 @@ s32 fn_803629D8(void *arg0) {
 s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  Obj80362 *arg0=(Obj80362*)arg;
  M2C_UNK fn_8039E270();
- u32 mask;
  void *p;
  s32 m;
  struct Word { u32 value; } flags;
+ u32 mask;
  void *child;
  u32 bits;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
@@ -5358,7 +5358,7 @@ return 1;
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling reset
 s32 fn_80364F88(void *arg0, s32 arg1) {
     void fn_8037EDD0(s32, s32, s32);
     u16 a, b;
