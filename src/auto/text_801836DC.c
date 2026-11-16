@@ -8311,7 +8311,7 @@ extern "C" void fn_80192DD4(void *arg0) {
     void *tmp;
     f32 r;
     f32 snd;
-    register s32 *position;
+    const UnitSound_80192DD4 *position;
     BOOL cond;
     s32 flag;
     s32 obj3c;
@@ -8488,12 +8488,12 @@ c5:
     if (p != 0 && a != 0) {
         r = UnitHpRatio_80192DD4(p);
         if (r >= lbl_80573430) {
-            position = (s32 *)((u8 *)a + 0x5D4);
+            position = (UnitSound_80192DD4 *)((u8 *)a + 0x5D4);
         } else {
-            position = (s32 *)((u8 *)a + 0x5DC);
+            position = (UnitSound_80192DD4 *)((u8 *)a + 0x5DC);
         }
         if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-            fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, *position, 0, M2C_FIELD(position, f32 *, 4));
+            ((s32 (*)(void *, s32, f32, s32))fn_801A2CF0)(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, position->id, position->volume, 0);
         }
     }
     M2C_FIELD(arg0, u32 *, 4) |= 1;
@@ -8508,12 +8508,12 @@ c6:
     if (p != 0 && a != 0) {
         r = UnitHpRatio_80192DD4(p);
         if (r >= lbl_80573430) {
-            position = (s32 *)((u8 *)a + 0x5D4);
+            position = (UnitSound_80192DD4 *)((u8 *)a + 0x5D4);
         } else {
-            position = (s32 *)((u8 *)a + 0x5DC);
+            position = (UnitSound_80192DD4 *)((u8 *)a + 0x5DC);
         }
         if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-            fn_801A2FA0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, *position);
+            fn_801A2FA0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, position->id);
         }
     }
     fn_80192CE0(arg0);
@@ -8526,13 +8526,7 @@ c6:
     e = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x4C0));
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 3;
     if (cond) goto count;
-    {
-        s32 unit = M2C_FIELD(arg0, s32 *, 0x4C);
-        s32 isKind = 0;
-        if (fn_801CC084(M2C_FIELD(unit, s32 *, 0x94)) == 1 ||
-            fn_801CC084(M2C_FIELD(unit, s32 *, 0x94)) == 2) isKind = 1;
-        if (isKind) goto count;
-    }
+    if (UnitIsKind12_80192DD4(M2C_FIELD(arg0, void **, 0x4C))) goto count;
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 4;
     if (!cond) goto done6;
 count:
@@ -10494,7 +10488,6 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
     f32 sp8[12];
     void *entry;
     void *table;
-    void *p;
     void *child;
     u32 index;
     s32 id;
@@ -10539,13 +10532,13 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    if ((p = fn_801B3700(temp, arg1, -1, 0)) == NULL) {
+    arg2 = fn_801B3700(temp, arg1, -1, 0);
+    if (arg2 == NULL) {
         return;
     }
-    arg1 = (Arg80198684) p;
-    fn_801B3040((void *) arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
-    fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
-    M2C_FIELD((void *) arg1, u32 *, 0xE8) |= 3;
+    fn_801B3040(arg2, M2C_FIELD(temp, s32 *, 0x90), arg3);
+    fn_8039E270((u8 *) arg2 + 0x114, (s32) sp8);
+    M2C_FIELD(arg2, u32 *, 0xE8) |= 3;
 }
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
@@ -13335,18 +13328,18 @@ s32 fn_8019DFF8(void) {
     M2C_UNK fn_8000ED4C(char *, ...);
     M2C_UNK fn_8008F54C();
     extern const char lbl_803C2668[];
-    extern struct { u32 a; u32 b; u32 c[5]; u32 h; } lbl_804060D0;
+    extern u32 lbl_804060D0[];
     extern s32 *lbl_8056FF90;
     u32 sum;
     s32 i;
 
-    lbl_804060D0.a = lbl_8056FF90[0];
-    lbl_804060D0.b = lbl_8056FF90[1];
+    lbl_804060D0[0] = lbl_8056FF90[0];
+    lbl_804060D0[1] = lbl_8056FF90[1];
     sum = 0;
     for (i = 0; i < 5; i++) {
-        sum += lbl_804060D0.c[i];
+        sum += lbl_804060D0[i + 2];
     }
-    if (sum > lbl_804060D0.b) {
+    if (sum > lbl_804060D0[1]) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
         return 0;
     }
@@ -19313,7 +19306,6 @@ void *fn_801A8EBC(s32 selfArg) {
         struct {u32 value;} n;
         u32 i;
         void *e;
-        void *et;
         n.value = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         list = (void **)((char *)lbl_8056FFBC + 0x228);
         if (isUnset(M2C_FIELD(self, s32 *, 0x94))) {
@@ -20131,18 +20123,24 @@ void fn_801AABD8(void *arg0) {
 
 #pragma opt_loop_invariants reset
 #pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
+#pragma opt_loop_invariants reset
 void fn_801AAC28(void *arg0) {
 s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
 void fn_801A9A14(void*,s32,s32);
 
 void *world=(u8*)lbl_8056FFBC+0x64;
-void *entry; void *p; void *sel; void **ref; void *actor;
-u32 i,j; s32 found,check,state;
+void *entry; void *p; void **ref; void *actor;
+u32 i,j; u32 mask; s32 found,check;
+mask=0xf10f7fff;
 actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
 if(actor) {
-state=M2C_FIELD(actor,s32*,0x3b4);
-switch(state) {
+switch(M2C_FIELD(actor,s32*,0x3b4)) {
 case 0: case 3:
 fn_801AA14C(arg0);
 fn_801A9764(arg0,actor);
@@ -20157,8 +20155,8 @@ found=0;
 if(M2C_FIELD(arg0,s32*,0x4c)) {
 ref=M2C_FIELD(lbl_8056FFBC,void***,0xd40);
 if(ref ? *ref : 0) {
-sel=ref ? *ref : 0;
-if(M2C_FIELD(sel,u32*,0x90)==M2C_FIELD(entry,u32*,0x90)) found=1;
+p=ref ? *ref : 0;
+if(M2C_FIELD(p,u32*,0x90)==M2C_FIELD(entry,u32*,0x90)) found=1;
 }
 }
 if(!found) {
@@ -20168,7 +20166,7 @@ if(p) { void *q=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(p,s32*,0xd8)
 }
 }
 if(found) M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)|=0x0ef08000;
-else M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)&=0xf10f7fff;
+else M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x378),u32*,0x18)&=mask;
 }
 }
 }
@@ -23854,7 +23852,8 @@ struct V4 center,color,point,end,side,cross,diagonal1,diagonal2,vertex;
 struct V4 t1C0,t1B0,t1A0,t190,t180,t170,t160,t150,t140,t130,t120,t110;
 u32 tag;
 f32 opacity,distance,scale,offset,width,hitDistance;
-u8 *defaultHit,*defaultPlane;
+register u8 *defaultPlane;
+register u8 *defaultHit;
 u32 count;
 void *matrix;
 void *object,*hit,*resource;
@@ -23893,7 +23892,7 @@ vertices[3]=lbl_80573674;vertices[4]=lbl_80573674;
 vertices[9]=lbl_80573674;vertices[10]=lbl_80573678;
 vertices[15]=lbl_80573678;vertices[16]=lbl_80573674;
 vertices[21]=lbl_80573678;vertices[22]=lbl_80573678;
-if((M2C_FIELD(arg0,volatile u32*,0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
+if(((*(const u32*)((const u8*)arg0+0xB0))&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  stage=M2C_FIELD(lbl_8056FFBC,void**,0x60);
  if(!stage||!(M2C_FIELD(stage,u32*,4)&0x20000000)){fn_80174E6C(query,-1);return;}
  sphere[0]=M2C_FIELD(arg0,f32*,0xBC);sphere[1]=M2C_FIELD(arg0,f32*,0xC0);sphere[2]=M2C_FIELD(arg0,f32*,0xC4);sphere[3]=M2C_FIELD(arg0,f32*,0xC8);sphere[4]=distance;
@@ -23918,7 +23917,7 @@ i=0;if(count){matrix=(u8*)arg0+0x150;defaultHit=lbl_8044AE5C;defaultPlane=lbl_80
  t1A0=V4_Scale((struct V4*)arg2,lbl_80573680);
  t1B0=V4_Sub(&center,&t1A0);V4_CopyFloats(&ray[0],&t1B0);
  t190=V4_Scale((struct V4*)arg2,lbl_80573680+distance);V4_CopyFloats(&ray[1],&t190);
- *(struct V4*)query=ray[0];*(struct V4*)(query+16)=ray[1];M2C_FIELD(query,s32*,0x40)=4;fn_8006063C(query+0x4C,query);
+ *(struct V4*)query=ray[0];*(struct V4*)(query+16)=ray[1];M2C_FIELD(query,u32*,0x40)=4U;fn_8006063C(query+0x4C,query);
  hit=0;
  if(M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  if(!(s8)lbl_8056FFF0){fn_80061720(lbl_8044AE5C);__register_global_object(lbl_8044AE5C,fn_80060C20,lbl_8044AE50);lbl_8056FFF0=1;}
@@ -25126,7 +25125,9 @@ u64 fn_803AD5E0(s32, s32);
 #pragma always_inline on
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
     Word801CE w;
-    w.v = M2C_FIELD(obj, Word801CE *, 0x14).v = fn_803AD5E0(src, 0);
+    w.v = fn_803AD5E0(src, 0);
+    M2C_FIELD(obj, s32 *, 0x18) = w.i.lo;
+    M2C_FIELD(obj, s32 *, 0x14) = w.i.hi;
 }
 #pragma pop
 
@@ -26490,8 +26491,8 @@ void fn_801B8538(s32 arg0) {
     void *p;
     void *manager;
     void *other;
-    void *posQ;
     struct Pointer {void *p;} q;
+    void *posQ;
     void *posOther;
     void *mp;
     void *src;
@@ -26800,11 +26801,11 @@ blockB:
         }
         {
             f32 f3 = M2C_FIELD(manager, f32 *, 0x3048);
-            const f32 zero=lbl_80573730;
-            const f32 one=lbl_80573734;
+            f32 zero=lbl_80573730;
+            f32 one=lbl_80573734;
             f32 f4 = -f0;
             f32 f5 = M2C_FIELD(manager, f32 *, 0x3050);
-            f32 f6 = f3 + f0;
+            f32 f6 = f0 + f3;
             f32 f7 = -f3 - f0;
             f32 f8 = f5 * f6;
             f32 f9 = f5 * f7;
@@ -33398,7 +33399,7 @@ extern "C" void fn_801C6F0C(void *arg0) {
 
     res = M2C_FIELD(config, void **, 0x23C);
     {
-        const u32 *ids = (const u32 *)((u8 *)res + 0x28);
+        s32 *ids = (s32 *)((u8 *)res + 0x28);
         u32 cost, k;
         if (((VtActionSelector*)arg0)->CanSelect(1) != 0) {
             cost = ((VtActionSelector*)arg0)->SelectCost(1);
