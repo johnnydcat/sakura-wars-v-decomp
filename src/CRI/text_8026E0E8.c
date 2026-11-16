@@ -5433,7 +5433,7 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
     s32 fn_802709A0(s32, s32);
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
-    s64 fn_80270B2C(s32, u32, u32);
+    s64 fn_80270B2C(s64, u32);
     s32 fn_80230D1C(void *);
     void fn_802316D0(void *, s32);
     void fn_8026EC24(s32, s32);
@@ -5473,11 +5473,11 @@ static inline s32 criProcess8026E334(const void *arg0, s32 &ofs) {
         void *vt2 = M2C_FIELD(arg0, void **, 0x20AC);
         fn_8027089C((void *)arg0, M2C_FIELD(arg0, s32 *, 0x20B4), &info);
         fn_80270A2C((void *)info, &lo, &hi);
-        M2C_FIELD(arg0, s64 *, 0x9C8) = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9C8), M2C_FIELD(arg0, u32 *, 0x9CC), lo);
-        M2C_FIELD(arg0, s64 *, 0x9D0) = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9D0), M2C_FIELD(arg0, u32 *, 0x9D4), hi);
+        M2C_FIELD(arg0, s64 *, 0x9C8) = fn_80270B2C(M2C_FIELD(arg0, s64 *, 0x9C8), lo);
+        M2C_FIELD(arg0, s64 *, 0x9D0) = fn_80270B2C(M2C_FIELD(arg0, s64 *, 0x9D0), hi);
         fn_80270A2C(M2C_FIELD(vt2, void **, 4), &lo, &hi);
-        M2C_FIELD(arg0, s64 *, 0x9E0) = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E0), M2C_FIELD(arg0, u32 *, 0x9E4), lo);
-        M2C_FIELD(arg0, s64 *, 0x9E8) = fn_80270B2C(M2C_FIELD(arg0, s32 *, 0x9E8), M2C_FIELD(arg0, u32 *, 0x9EC), hi);
+        M2C_FIELD(arg0, s64 *, 0x9E0) = fn_80270B2C(M2C_FIELD(arg0, s64 *, 0x9E0), lo);
+        M2C_FIELD(arg0, s64 *, 0x9E8) = fn_80270B2C(M2C_FIELD(arg0, s64 *, 0x9E8), hi);
     }
     return result.value;
 }
