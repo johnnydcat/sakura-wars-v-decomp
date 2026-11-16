@@ -35,7 +35,6 @@ static Vec3 lbl_8040776C = { 1, 1, 1 };
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-#pragma ANSI_alias off
 void fn_801D406C(void) {
     u8 **heap = (u8 **)&lbl_8044B838;
     u8 *p = heap[0] + 8;
