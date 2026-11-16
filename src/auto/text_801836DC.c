@@ -13304,10 +13304,14 @@ s32 fn_8019DFF8(void) {
     extern struct { u32 a; u32 b; u32 c[5]; u32 h; } lbl_804060D0;
     extern s32 *lbl_8056FF90;
     u32 sum;
+    s32 i;
 
     lbl_804060D0.a = lbl_8056FF90[0];
     lbl_804060D0.b = lbl_8056FF90[1];
-    sum = Sum5_8019DFF8(lbl_804060D0.c);
+    sum = 0;
+    for (i = 0; i < 5; i++) {
+        sum += lbl_804060D0.c[i];
+    }
     if (sum > lbl_804060D0.b) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
         return 0;
