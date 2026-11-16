@@ -21567,7 +21567,7 @@ static inline u32 *StageEntryListB_801AD3F0(void *t, u32 count, s32 innerKey) {
     u8 *e = FindStageEntryB_801AD3F0(t, count, innerKey);
     return e ? M2C_FIELD(e, u32 **, 8) : 0;
 }
-static inline s32 StageListIndexRef_801AD3F0(u32 *list, u32 n, const u32 &key) {
+static inline s32 StageListIndexRef_801AD3F0(u32 key, u32 n, u32 *list) {
     s32 i;
     for (i = 0; i < n; list++, i++) if (key == *list) return i;
     return -1;
@@ -21678,7 +21678,7 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
         void *sys, *tbl;
         s32 stage, idx1, idx2;
         u32 n1, n2;
-        s32 ctx;
+        u32 ctx;
         if (M2C_FIELD(arg0, void **, 0x140) == NULL) break;
         sys = lbl_8056FFBC;
         ctx = lbl_8056FF68;
@@ -21687,7 +21687,7 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
         n1 = M2C_FIELD(tbl, u32 *, 0xB7C);
         idx1 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n1, stage), StageEntryCountB_801AD3F0(tbl, n1, stage), M2C_FIELD(sys, u32 *, 0x14));
         n2 = M2C_FIELD(tbl, u32 *, 0xB7C);
-        idx2 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n2, stage), StageEntryCountB_801AD3F0(tbl, n2, stage), M2C_FIELD(ctx, u32 *, 8));
+        idx2 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n2, stage), StageEntryCountB_801AD3F0(tbl, n2, stage), ((const u32 *)ctx)[2]);
         if (idx1 >= 0 && (u32)idx1 < M2C_FIELD(arg0, u32 *, 0x14C)) {
             s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx1];
             void *cam;
@@ -33234,13 +33234,13 @@ s32 fn_803767F0(void*,void*);
 ReqB value;
 void **list2;
 u32 count2;
-u32 list1;
-void *config;
+void **list1;
 u32 count1;
+void *config;
 f32 distance, chance;
 config=M2C_FIELD(arg0,void**,0x23C);
 chance=M2C_FIELD(config,f32*,0x34);
-list1=(u32)((u8*)lbl_8056FFBC+0x98);
+list1=(void**)((u8*)lbl_8056FFBC+0x98);
 count1=M2C_FIELD(lbl_8056FFBC,u32*,0x224);
 list2=(void**)((u8*)lbl_8056FFBC+0x228);
 count2=M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);
@@ -33258,7 +33258,7 @@ if(M2C_FIELD(lbl_8056FF68,u32*,0x14)<=M2C_FIELD(config,u32*,0x40))return 0;
  s32 found=0;
  u32 i;
  for(i=0;i<count1;i++){
- void *obj=((void**)list1)[i];
+ void *obj=list1[i];
  if(id==M2C_FIELD(obj,s32*,0x94) && M2C_FIELD(obj,s16*,0x6E)!=M2C_FIELD(obj,s16*,0x6C)){found=1;break;}
  }
  if(!found)return 0;
@@ -33270,7 +33270,7 @@ if(M2C_FIELD(lbl_8056FF68,u32*,0x14)<=M2C_FIELD(config,u32*,0x40))return 0;
  s32 found=0;
  u32 i;
  for(i=0;i<count1;i++){
- void *obj=((void**)list1)[i];
+ void *obj=list1[i];
  if(id==M2C_FIELD(obj,s32*,0x94) && (M2C_FIELD(obj,u32*,0xAC)&1)){found=1;break;}
  }
  if(!found)return 0;
