@@ -7436,14 +7436,14 @@ s32 fn_80271E20(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
             fn_80272210(temp, (s32 *)arg0 + 0x22);
             fn_8028280C(temp);
         }
-        obj = M2C_FIELD(arg0, s32 *, 0x2670) == 0;
-        c = M2C_FIELD(arg0, s32 *, 0xB4);
+        obj = M2C_FIELD(arg0, s32 *, 0x2670);
         a = M2C_FIELD(arg0, s32 *, 0xAC);
         b = M2C_FIELD(arg0, s32 *, 0xB0);
+        c = M2C_FIELD(arg0, s32 *, 0xB4);
         M2C_FIELD(arg0, s32 *, 0x940) = a;
         M2C_FIELD(arg0, s32 *, 0x944) = b;
         M2C_FIELD(arg0, s32 *, 0x948) = c;
-        if (obj) {
+        if (obj == 0) {
             state = 0;
         } else if (fn_80274DEC((void *)arg0) > 0) {
             state = 0;
