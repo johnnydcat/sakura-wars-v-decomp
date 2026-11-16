@@ -13295,16 +13295,6 @@ void fn_8019DFC4(s32 arg0) {
     fn_8019DBA8(arg0);
 }
 
-static inline u32 Sum5_8019DFF8(u32 *c) {
-    u32 sum = 0;
-    s32 i;
-
-    for (i = 0; i < 5; i++) {
-        sum += c[i];
-    }
-    return sum;
-}
-
 #pragma push
 #pragma optimization_level 3
 s32 fn_8019DFF8(void) {
