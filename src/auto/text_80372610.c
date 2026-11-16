@@ -2405,9 +2405,7 @@ static inline void SleepMs_803735D4(s32 ms) {
 void fn_803735D4(void);
 #pragma cplusplus reset
 #pragma push
-#pragma opt_unroll_count 8
 void fn_803735D4(void) {
-void fn_80354900(u64);
 s32 OSIsThreadTerminated(s32);
 M2C_UNK OSResumeThread(s32);
 void fn_8037D0E8(s32,s32);
@@ -2418,13 +2416,16 @@ extern s32 lbl_80570A50;
 s32 i;
 s32 busy;
 OSResumeThread((s32)lbl_80510138);
-for(busy=1; busy != 0; fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000))) {
+busy=1;
+while(busy) {
 busy=0;
 for(i=0;i<0x200;i++) { if(lbl_8050D938[i].active != 0) {busy=1;break;} }
+SleepMs_803735D4(100);
 }
 lbl_80570A50=0;
-while(!OSIsThreadTerminated((s32)lbl_80510138))
-fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
+while(!OSIsThreadTerminated((s32)lbl_80510138)) {
+SleepMs_803735D4(100);
+}
 fn_8037D0E8((s32)lbl_80570A4C,0);
 }
 #pragma pop
