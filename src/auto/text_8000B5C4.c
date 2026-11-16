@@ -13858,6 +13858,15 @@ s32 fn_80022970(void) {
 #pragma scheduling 750
 #pragma cplusplus off
 #pragma scheduling 750
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void SetHead80022978(void *self, void *p) {
+    M2C_FIELD(self, void **, 8) = p;
+    M2C_FIELD(self, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
+    M2C_FIELD(self, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
+}
+#pragma pop
 Ret80022978 fn_80022978(arg0, arg1, arg2, arg3)
 void *arg0;
 void *arg1;
