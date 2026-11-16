@@ -116,6 +116,12 @@ static inline s32 CriInitSlotsStartChk8026DA70(void *entries, s32 count) {
   fn_8026D804();
   return 0;
 }
+static inline s32 CriFillCount8026DA70(void *entries, s32 count) {
+ s32 i;
+ s32 *base=(s32*)entries;
+ for(i=0;i<count;i++) base[i*0x4C]=1;
+ return i;
+}
 #pragma pop
 #pragma push
 #pragma dont_inline off
