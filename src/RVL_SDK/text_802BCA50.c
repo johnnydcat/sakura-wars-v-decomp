@@ -1276,6 +1276,43 @@ static inline void I2CWait(s32 arg0) {
 }
 
 
+extern u32 lbl_8056F618;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void I2CWriteByte802BCF60(u8 data, s64 delay) {
+    u64 __OSGetSystemTime(void);
+    u64 __div2i(u64, u64);
+    s64 start;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (data & 0x80) {
+            if (lbl_8056F618 == 0) {
+                *(volatile u32 *)0xCD8000C0 &= ~0x8000;
+            } else {
+                *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
+            }
+        } else {
+            if (lbl_8056F618 == 0) {
+                *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
+            } else {
+                *(volatile u32 *)0xCD8000C0 &= ~0x8000;
+            }
+        }
+        start = __OSGetSystemTime();
+        while ((s64) __div2i((__OSGetSystemTime() - start) * 8, 0x1E6) < delay) {
+        }
+        *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
+        start = __OSGetSystemTime();
+        while ((s64) __div2i((__OSGetSystemTime() - start) * 8, 0x1E6) < delay) {
+        }
+        data <<= 1;
+        *(volatile u32 *)0xCD8000C0 &= ~0x4000;
+    }
+}
+#pragma pop
+
 #pragma global_optimizer off
 s32 fn_802BCC10(u8 data) {
     extern u32 lbl_8056F618;
@@ -1332,13 +1369,13 @@ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 extern u32 lbl_8056F618;
 extern s32 lbl_805702F0;
 u64 __OSGetSystemTime(void); u64 __div2i(u64,u64);
-s64 delay;
-s64 start0,start1,start3,start2,start5,start4,start7,start6;
+s32 i;
+u8 data;
 s32 level;
 s32 count;
 u8 *p;
-struct { u8 value; } data;
-struct { s32 value; } i;
+s64 delay;
+s64 start0,start1,start2,start3,start4,start5,start6,start7;
 p=arg1;count=arg2;
 if(lbl_805702F0==0){lbl_8056F618=1;lbl_805702F0=1;}
 level=OSDisableInterrupts();
@@ -1350,9 +1387,9 @@ if(!fn_802BCC10(arg0)){OSRestoreInterrupts(level);return 0;}
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 delay=2;
 while(count!=0) {
-data.value=*p++;
-    for (i.value = 0; i.value < 8; i.value++) {
-        if (data.value & 0x80) {
+data=*p++;
+    for (i = 0; i < 8; i++) {
+        if (data & 0x80) {
             if (lbl_8056F618 == 0) {
                 *(volatile u32 *)0xCD8000C0 &= ~0x8000;
             } else {
@@ -1368,7 +1405,7 @@ data.value=*p++;
         start2=__OSGetSystemTime(); while ((s64)__div2i((__OSGetSystemTime()-start2)*8,0x1E6)<delay) {}
         *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
         start3=__OSGetSystemTime(); while ((s64)__div2i((__OSGetSystemTime()-start3)*8,0x1E6)<delay) {}
-        data.value <<= 1;
+        data <<= 1;
         *(volatile u32 *)0xCD8000C0 &= ~0x4000;
     }
     *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0x4000;
