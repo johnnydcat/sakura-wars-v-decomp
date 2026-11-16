@@ -18701,7 +18701,7 @@ s32 fn_8010EAA8(void *arg0, s32 arg1) {
             if (arg0 != NULL) {
                 q = (u8 *) arg0 + 0x34;
             }
-            p = fn_8010E278(p, q, M2C_FIELD(arg0, s32 *, 0x4C));
+            p = (s32) ((void *(*)(void *, void *, s32)) fn_8010E278)((void *) p, q, M2C_FIELD(arg0, s32 *, 0x4C));
         }
         return p;
     case 11:
