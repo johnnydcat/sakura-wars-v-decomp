@@ -17703,20 +17703,21 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
 #pragma scheduling reset
-#pragma scheduling 7400
+#pragma push
+#pragma scheduling 603
 s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
         u8 pad[0xC];
         s32 unkC;
         u8 pad2[0x50];
     } sp18;
-    s32 sp10;
-    s32 spC;
-    s32 sp8;
+    volatile s32 sp10;
+    volatile s32 spC;
+    volatile s32 sp8;
     register void *info;
-    register s32 x;
-    register s32 y;
     register s32 z;
+    register s32 y;
+    register s32 x;
     register s32 flags;
     const volatile s32 *src;
 
@@ -17728,10 +17729,10 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     x = src[1];
     y = src[2];
     z = src[3];
+    sp10 = x;
     spC = y;
     sp8 = z;
-    sp10 = x;
-    if (fn_803A922C(info, &sp10, &spC, &sp8) == 0) {
+    if (fn_803A922C(info, (s32 *)&sp10, (s32 *)&spC, (s32 *)&sp8) == 0) {
         return 0;
     }
     if (fn_803A942C((s32 *)arg0, (s32)info) == 0) {
@@ -17746,7 +17747,7 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma scheduling reset
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
