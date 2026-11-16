@@ -701,6 +701,9 @@ static inline u32 SwapU32p_8004747C(void *p) {
 static inline f32 *ScaleRef8004DD0C(void *const *owner) {
     return &M2C_FIELD(*owner, f32 *, 0x34);
 }
+static inline f32 ScaleValue8004DD0C(void *const *owner) {
+    return M2C_FIELD(*owner, f32 *, 0x34);
+}
 
 static inline f32 SwapF32Pair_8005F35C(f32 *p) {
     f32 pair[2];
@@ -31280,6 +31283,7 @@ void fn_8004DCCC(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_8004DD0C(void *arg0) {
+ void *data;
  u32 ub;
  f32 vb;
  u32 ua;
@@ -31292,8 +31296,9 @@ extern "C" void fn_8004DD0C(void *arg0) {
  u32 val;
  void *obj;
  if((M2C_FIELD(arg0,u32 *,0)&0x40000000)||!(M2C_FIELD(arg0,u32 *,0)&0x10000000)) return;
- raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x14);
- value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),SwapF32Pair_8005F35C(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18)),SwapF32Pair_8005F35C(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x1C)));
+ data=M2C_FIELD(arg0,void **,0x2C);
+ raw=M2C_FIELD(data,u32 *,0x14);
+ value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),*ScaleRef8004DD0C(&arg0),SwapF32Pair_8005F35C(&M2C_FIELD(data,f32 *,0x18)),SwapF32Pair_8005F35C(&M2C_FIELD(data,f32 *,0x1C)));
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
