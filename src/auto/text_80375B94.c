@@ -9541,7 +9541,7 @@ void fn_80383E68(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     fn_80383D20((void *) arg0, arg2);
     fn_80383BFC(arg1, arg2, arg3);
-    fn_80383D94(arg0);
+    ((s32 (*)(void *)) fn_80383D94)((void *) arg0);
 }
 #pragma dont_inline off
 
