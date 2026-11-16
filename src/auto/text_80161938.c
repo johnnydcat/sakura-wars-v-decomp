@@ -8873,7 +8873,7 @@ else if(M2C_FIELD(arg0,s32*,0x70)<-limit)M2C_FIELD(arg0,s32*,0x70)=-limit;
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_common_subs off
 void fn_80173AAC(void *arg0) {
 void fn_80170D1C(void*);
 void fn_80170FD4(void*,s32);
@@ -8886,7 +8886,7 @@ void fn_803A12B0(void*,void*,f32);
 extern void *lbl_8056FF68;
 Params673B4 bounds;
 QuatA040 scaled,neg1,neg2,sum,delta1,delta2,t0,t1,t2,t3;
-void *data;
+void *data; void *input;
 u8 *entry;
 u8 mode;
 s32 held;
@@ -8908,19 +8908,19 @@ if(data)entry=M2C_FIELD(data,u8**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17c;els
 data=entry+0x4c;
 fn_803A11D0(&t0,data,(u8*)data+16);sum=t0;
 fn_803A12B0(&t1,&sum,lbl_80573268);scaled=t1;
-bounds=M2C_FIELD(entry,Params673B4*,0x70);
+bounds=M2C_FIELD(entry,Params673B4*,0x70); input=lbl_8056FF40;
 M2C_FIELD(&bounds,f32*,0)+=scaled.x;
 M2C_FIELD(&bounds,f32*,4)+=scaled.y;
 M2C_FIELD(&bounds,f32*,8)+=scaled.z;
-mode=lbl_8056FF40?fn_8037F970(M2C_FIELD(lbl_8056FF40,s32*,0x4c)):0;
+mode=input?fn_8037F970(M2C_FIELD(input,s32*,0x4c)):0;
 switch(mode){default:axis=lbl_80573258;break;case 1:axis=M2C_FIELD(lbl_8056FFBC,f32*,12420);break;case 2:axis=M2C_FIELD(lbl_8056FFBC,f32*,12436);break;}
 if(M2C_FIELD(entry,s32*,0)==2){
 fn_803A1100(&neg1,entry+0x80);
-fn_803A12B0(&t2,&neg1,lbl_8057326C*axis);data=&bounds;delta1=t2;
+fn_803A12B0(&t2,&neg1,lbl_8057326C*axis);delta1=t2;
 M2C_FIELD(arg0,f32*,0x88)+=delta1.x;
 M2C_FIELD(arg0,f32*,0x8c)+=delta1.y;
 M2C_FIELD(arg0,f32*,0x90)+=delta1.z;
-fn_803787CC((u8*)arg0+0x88,(u8*)arg0+0x88,data);
+fn_803787CC((u8*)arg0+0x88,(u8*)arg0+0x88,&bounds);
 }else{
 rate=lbl_80573258;
 if(rate!=axis){
@@ -8934,11 +8934,11 @@ mode=lbl_8056FF40?fn_8037F970(M2C_FIELD(lbl_8056FF40,s32*,0x4c)):0;
 switch(mode){default:axis2=lbl_80573258;break;case 1:axis2=M2C_FIELD(lbl_8056FFBC,f32*,12424);break;case 2:axis2=M2C_FIELD(lbl_8056FFBC,f32*,12440);break;}
 if(M2C_FIELD(entry,s32*,0)==1){
 fn_803A1100(&neg2,entry+0x80);
-fn_803A12B0(&t3,&neg2,lbl_8057326C*axis2);data=&bounds;delta2=t3;
+fn_803A12B0(&t3,&neg2,lbl_8057326C*axis2);delta2=t3;
 M2C_FIELD(arg0,f32*,0x88)+=delta2.x;
 M2C_FIELD(arg0,f32*,0x8c)+=delta2.y;
 M2C_FIELD(arg0,f32*,0x90)+=delta2.z;
-fn_803787CC((u8*)arg0+0x88,(u8*)arg0+0x88,data);
+fn_803787CC((u8*)arg0+0x88,(u8*)arg0+0x88,&bounds);
 }else{
 rate2=lbl_80573258;
 if(rate2!=axis2){
