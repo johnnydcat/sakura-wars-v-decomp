@@ -11328,14 +11328,16 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     extern struct UpdateObj *lbl_8056FF60;
     void *var_r3;
     void *temp_r0;
+    s32 zero = 0;
 
+    zero = 0;
     fn_8019F090((void *) arg0);
     M2C_FIELD(arg0, u32 *, 0) = (u32) lbl_80405DD8;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = zero;
     if (arg1 == 0) {
         M2C_FIELD(arg0, void **, 0xC) = NULL;
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        M2C_FIELD(arg0, s32 *, 0x10) = zero;
         lbl_8056FF60 = (struct UpdateObj *) arg0;
     } else {
         var_r3 = M2C_FIELD(arg1, void **, 8);
@@ -11349,7 +11351,7 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
             M2C_FIELD(arg0, void **, 0xC) = var_r3;
             M2C_FIELD(var_r3, s32 *, 0x10) = arg0;
         }
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        M2C_FIELD(arg0, s32 *, 0x10) = zero;
     }
     return arg0;
 }
@@ -14945,7 +14947,7 @@ extern "C" void *fn_8001787C(s32);
 #pragma scheduling reset
 #pragma opt_lifetimes on
 #pragma push
-#pragma scheduling 7451
+#pragma scheduling 860
 extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     struct Self {
         u8 pad0[4];
@@ -21156,20 +21158,22 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     void fn_801CBE8C(void *);
     s32 flagsB, flagsA;
     void *src;
+    ActorTailAC8C0 *tail;
 
     fn_801A3E10(arg0, (s32)arg1, (s32)arg2, arg3, arg4);
     M2C_FIELD(arg0,void**,0x10)=lbl_80406808;
     src=M2C_FIELD(arg0,void**,0x240);
     M2C_FIELD(arg0,void**,0x34)=lbl_80406808+0x38;
-    M2C_FIELD(arg0,s32*,0x4CC)=0;
+    tail=(ActorTailAC8C0 *)((u8 *)arg0 + 0x4CC);
+    tail->state=0;
     flagsA=M2C_FIELD(arg0,s32*,0xA4)|0x02000000;
-    M2C_FIELD(arg0,f32*,0x4D0)=lbl_80573600;
+    tail->time=lbl_80573600;
     flagsB=M2C_FIELD(arg0,s32*,0xB0)|0x40;
-    M2C_FIELD(arg0,s32*,0x4D4)=0;
-    M2C_FIELD(arg0,s32*,0x4D8)=0;
-    M2C_FIELD(arg0,s32*,0x4DC)=0;
-    M2C_FIELD(arg0,s32*,0x4E0)=0;
-    M2C_FIELD(arg0,f32*,0x4E4)=M2C_FIELD(arg4,f32*,0x54);
+    tail->unk4D4=0;
+    tail->unk4D8=0;
+    tail->unk4DC=0;
+    tail->unk4E0=0;
+    tail->value=M2C_FIELD(arg4,f32*,0x54);
     M2C_FIELD(arg0,f32*,0xBC)=M2C_FIELD(src,f32*,0x18);
     M2C_FIELD(arg0,f32*,0xC0)=M2C_FIELD(src,f32*,0x1C);
     M2C_FIELD(arg0,f32*,0xC4)=M2C_FIELD(src,f32*,0x20);
