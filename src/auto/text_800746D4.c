@@ -44,3 +44,7 @@ void fn_800746D4(void) {
 #pragma use_lmw_stmw reset
 #pragma scheduling reset
 
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3094)(void) = fn_800746D4;
+#pragma force_active reset
+
