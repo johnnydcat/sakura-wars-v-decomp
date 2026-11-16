@@ -4467,7 +4467,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
   } ClStatus;
   extern void *lbl_804A6CD0[];
   u8 *p = lbl_804A6CD0[chan];
-  const u8 *d = data;
+  u8 *d = data;
   s16 v;
   s16 t;
   switch (format)
@@ -4499,8 +4499,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      len = d[4];
-      ((ClStatus *) (*status))->button = (u16) ((((u32) len << 8) | d[5]) ^ 0xFFFFu);
+      { u16 button; button = (u16)(d[4] * 256); button = (button & 0xFF00) | d[5]; ((ClStatus *)(*status))->button=button ^ 0xFFFF; }
       break;
 
   }
