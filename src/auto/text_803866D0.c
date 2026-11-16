@@ -9621,13 +9621,15 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
         idx = j;
       }
       {
-        u16 raw = ((u16 *) arg2)[idx];
-        u32 v = (u16) __lhbrx(&raw, 0);
+        u16 raw[1];
+        u32 v;
         u32 b;
         u32 g;
         u32 r;
         u8 a;
         u16 out;
+        raw[0] = ((u16 *) arg2)[idx];
+        v = (u16) __lhbrx(raw, 0);
         a = -((v >> 15) & 1);
         r = ((v >> 7) & 0xF8) | 3;
         g = ((v >> 2) & 0xF8) | 3;
@@ -12875,12 +12877,11 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
- f32 t=time;
  f32 *arg0=(f32*)dst;
  u64 bits=M2C_FIELD(arg1,u64*,0);
  s32 *curves=M2C_FIELD(arg1,s32**,8);
  f32 *values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&t);
+ fn_8039ADDC(&index,&time);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12898,7 +12899,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,scale);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,scale);
  }
  curves++; values++;
  }
@@ -15598,7 +15599,8 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma push
 #pragma auto_inline off
 #pragma push
-#pragma peephole off
+#pragma peephole on
+#pragma opt_propagation off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 b, a, c, d, f, e, g, h;
