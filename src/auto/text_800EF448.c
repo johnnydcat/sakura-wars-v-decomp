@@ -31723,5 +31723,3 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
-/* The unit's 28-row actor placement table (0x1C bytes per row), pooled in .rodata. */
-const u8 lbl_803BD190[0x310] = {1};
