@@ -28162,15 +28162,6 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 
 #pragma global_optimizer reset
 #pragma global_optimizer on
-static inline void StoreAngles_80047690(s32 *self, Vec4_8003EB0C *v) {
-    s32 fn_80381544(f32);
-    extern f32 lbl_805713CC;
-    s32 z = fn_80381544(lbl_805713CC * v->z);
-    s32 y = fn_80381544(lbl_805713CC * v->y);
-    M2C_FIELD(self,s32 *,0x30) = fn_80381544(lbl_805713CC * v->x);
-    M2C_FIELD(self,s32 *,0x34) = y;
-    M2C_FIELD(self,s32 *,0x38) = z;
-}
 void fn_80047690(s32 *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
