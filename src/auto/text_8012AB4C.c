@@ -5596,7 +5596,7 @@ void fn_8012C16C(void *arg0)
   extern f32 lbl_8044AE30[4];
   extern f32 lbl_80572B88;
   extern f32 lbl_80572B8C;
-  u8 *new_var;
+  s8 *new_var;
   extern f32 lbl_80572B90;
   extern f32 lbl_80572B94;
   extern f32 lbl_80572B98;
@@ -5617,7 +5617,7 @@ void fn_8012C16C(void *arg0)
       return;
     }
     M2C_FIELD(obj, u32 *, 0xE8) &= ~8;
-    new_var = (u8 *) arg0;
+    new_var = (s8 *) arg0;
     cam = M2C_FIELD(lbl_805709A0, s32 *, 0x24);
     fn_8035E844(cam, info);
     fn_8035E898(cam, pos);
@@ -7250,7 +7250,7 @@ void fn_8012ED10(void *arg0) {
     void *fn_8018667C(s32, s32);
     u32 fn_800A8BDC(void *, s32, s32);
     f32 fn_800B4758(s32);
-    void fn_8012FB20(void *, void *);
+    void fn_8012FB20();
     void fn_80175294(void *);
     extern s32 lbl_8056FF88;
     extern const f32 lbl_80572BC8,lbl_80572BCC,lbl_80572BE0,lbl_80572BEC,lbl_80572BF0,lbl_80572BF4,lbl_80572BF8,lbl_80572BFC;
@@ -7549,7 +7549,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
     s32 fn_8012FD78(void *, void *);
     f32 fn_80377728(void *, void *);
     M2C_UNK fn_8039EBFC(void *, void *, s32);
-    register s32 idx;
+    register u32 idx;
     void *p0;
     const Vec4 *entry;
     u8 *sel;
@@ -7562,8 +7562,8 @@ void fn_8012FB20(void *arg0, void *arg1) {
     u8 *sel2;
     void *p1;
 
-    p1 = arg1;
     p0 = arg0;
+    p1 = arg1;
     if ((s32)p1 == 0) {
         return;
     }
