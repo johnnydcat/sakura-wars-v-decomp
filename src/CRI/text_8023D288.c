@@ -10779,12 +10779,15 @@ void fn_80249608(void);
 #pragma cplusplus off
 void fn_80249608(void);
 #pragma cplusplus reset
+#pragma inline auto
 void fn_80249608(void) {
  extern volatile s32 lbl_80462198[];
  extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
  M2C_UNK fn_803546C0(s32,s32); M2C_UNK OSResumeThread(volatile void *); void OSCancelThread(void *); s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
  s32 *p=(s32 *)lbl_80462198;
  s32 enabled;
+#pragma inline auto
+
  if(--p[1]==0) {
  p[0x9E8/4]=0; fn_803546C0((s32)p+0x398,1);
  while(p[0x390/4]==0) OSResumeThread((u8 *)p+0x398);
@@ -10792,13 +10795,14 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  OSResumeThread((u8 *)p+0x78);
  while(p[0x9D4/4]==0) OSResumeThread((u8 *)p+0x78);
-   if(ThreadStateAtInline80249608((u8 *)p+0x10)!=0x10) {
+   if(ThreadStateAtCall80249608((u8 *)p+0x10)!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
  }
  fn_80245DA8();
  }
+#pragma inline reset
 }
 #pragma opt_propagation reset
 #pragma global_optimizer reset
