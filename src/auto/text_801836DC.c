@@ -79,7 +79,7 @@ static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((cons
 typedef struct ActorTailAC8C0 { s32 state; f32 time; s32 unk4D4, unk4D8, unk4DC, unk4E0; f32 value; } ActorTailAC8C0;
 typedef struct SrcAC8C0 { u8 pad[0x18]; f32 f18, f1C, f20, f24; u32 u28, u2C, u30, u34; } SrcAC8C0;
 typedef struct Arg4AC8C0 { u8 pad[0x54]; f32 v54; } Arg4AC8C0;
-typedef struct ActorAC8C0 { u8 pad00[0x10]; void *vt10; u8 pad14[0x20]; void *sub34; u8 pad38[0x6C]; u32 flagsA4; u8 padA8[8]; u32 flagsB0; u8 padB4[8]; f32 fBC, fC0, fC4, fC8; u8 padCC[0x1C]; u32 eEC, eF0, eF4, eF8; u8 padFC[0x144]; SrcAC8C0 *src240; u8 pad244[0x288]; u32 t4CC; f32 t4D0; u32 t4D4, t4D8, t4DC, t4E0; f32 t4E4; } ActorAC8C0;
+typedef struct ActorAC8C0 { u8 pad00[0x10]; void *vt10; u8 pad14[0x20]; void *sub34; u8 pad38[0x6C]; u32 flagsA4; u8 padA8[8]; u32 flagsB0; u8 padB4[8]; f32 fBC, fC0, fC4, fC8; u8 padCC[0x20]; u32 eEC, eF0, eF4, eF8; u8 padFC[0x144]; SrcAC8C0 *src240; u8 pad244[0x288]; u32 t4CC; f32 t4D0; u32 t4D4, t4D8, t4DC, t4E0; f32 t4E4; } ActorAC8C0;
 
 #include "ActorSpawnVt.h"
 void fn_8018609C(s32);
