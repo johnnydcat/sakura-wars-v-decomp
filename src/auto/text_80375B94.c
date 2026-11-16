@@ -5973,42 +5973,40 @@ void *fn_8037D4C8(s32 *arg0, s32 arg1) {
 }
 
 #pragma opt_common_subs on
-s32 fn_8037D510(s32 arg0, s32 arg1, s32 arg2, s32 name) {
+s32 fn_8037D510(void *arg0, s32 arg1, s32 arg2, s32 name) {
 extern u8 lbl_803DA3E8[];
-u8 *heap=(u8*)arg0; u32 size=arg1, align=arg2, hdr, rem; u8 *blk;
-u32 magic;
+HeapHead8037 *heap=(HeapHead8037*)arg0; u32 size=arg1, align=arg2, hdr, rem; BlockHead8037 *blk;
 if(!heap){fn_80379EB8(lbl_803DA3E8+0x17,name);return 0;}
-hdr=0x70; rem=(u32)(heap+0x70)%align;
+hdr=0x70; rem=(u32)((u8*)heap+0x70)%align;
 if(rem)hdr=align-rem+0x70;
 if(size<=hdr){fn_80379DBC(lbl_803DA3E8+0x30,name);return 0;}
-blk=heap+(hdr-0x30);
-magic=0x42485A49;
-*(u32*)heap=magic;
-*(u32*)(heap+4)=12;
-*(u8**)(heap+8)=heap;
-*(u32*)(heap+12)=size;
-*(u32*)(heap+16)=align;
-*(u8**)(heap+24)=blk;
-*(u8**)(heap+20)=blk;
-*(s32*)(heap+28)=0;
-*(s32*)(heap+32)=1;
-*(s32*)(heap+40)=1;
-*(u32*)(heap+44)=name;
-*(s32*)(heap+52)=16;
-*(s32*)(heap+36)=0;
-*(s32*)(heap+48)=0;
-*(s32*)(blk+4)=0;
-*(u32*)blk=0x485A49;
-*(s32*)(blk+8)=0;
-*(s32*)(blk+12)=0;
-*(s32*)(blk+16)=0;
-*(s32*)(blk+20)=0;
-*(u8**)(blk+24)=heap;
-*(u32*)(blk+28)=(u32)(heap+size)-(u32)(blk+48);
-*(s32*)(blk+36)=0;
-*(s32*)(blk+32)=0;
-*(s32*)(blk+40)=0;
-*(s32*)(blk+44)=0;
+blk=(BlockHead8037*)((u8*)heap+hdr)-1;
+heap->magic=0x42485A49;
+heap->flags=12;
+heap->self=heap;
+heap->size=size;
+heap->align=align;
+heap->usedHead=blk;
+heap->freeHead=blk;
+heap->unk1C=0;
+heap->n20=1;
+heap->n28=1;
+heap->name=name;
+heap->unk34=16;
+heap->unk24=0;
+heap->unk30=0;
+blk->tag=0;
+blk->magic=0x485A49;
+blk->prev=0;
+blk->next=0;
+blk->prevFree=0;
+blk->nextFree=0;
+blk->heap=heap;
+blk->size=(u32)((u8*)heap+size)-(u32)(blk+1);
+blk->unk24=0;
+blk->unk20=0;
+blk->unk28=0;
+blk->unk2C=0;
 return 1;
 }
 static inline void HeapUnlink(u8 **head, u8 *blk) {
