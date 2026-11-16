@@ -27,7 +27,10 @@ typedef const void *Arg801C548C;
 #pragma dont_inline off
 #pragma always_inline on
 static inline u32 Sum5C8019DFF8(u32 *p) {
- return p[0] + p[1] + p[2] + p[3] + p[4];
+ u32 s = 0;
+ s32 i;
+ for (i = 0; i < 5; i++) s += p[i];
+ return s;
 }
 #pragma pop
 #pragma push
@@ -11335,16 +11338,19 @@ void fn_8019A240(s32 arg0) {
 
 #pragma scheduling 7450
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
+    typedef struct { void *vt; s32 parent; s32 child; } Head8019A248;
     void *fn_8019F090(void *);
     extern M2C_UNK lbl_80405DD8[6];
     extern struct UpdateObj *lbl_8056FF60;
+    Head8019A248 *self;
     void *var_r3;
     void *temp_r0;
 
     fn_8019F090((void *) arg0);
-    ((void **) arg0)[0] = lbl_80405DD8;
-    ((s32 *) arg0)[1] = arg1;
-    ((s32 *) arg0)[2] = 0;
+    self = (Head8019A248 *) arg0;
+    self->vt = lbl_80405DD8;
+    self->parent = arg1;
+    self->child = 0;
     if (arg1 == 0) {
         M2C_FIELD(arg0, void **, 0xC) = NULL;
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
