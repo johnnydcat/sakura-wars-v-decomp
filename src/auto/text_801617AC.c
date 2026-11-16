@@ -10,12 +10,6 @@ static TagEntry lbl_80403020[6] = {{{1}}};
 static TagEntry lbl_804030C8[4] = {{{1}}};
 static TagEntry lbl_80403138[2] = {{{1}}};
 
-static inline void StoreTag(u32 *dst, u32 tag) {
-    struct { u32 value; } word;
-    word.value = tag;
-    *dst = __lwbrx(&word.value, 0);
-}
-
 static inline s32 SwapTag(s32 tag) {
     s32 v = tag;
     return __lwbrx(&v, 0);
@@ -33,7 +27,8 @@ lbl_80402F08[4].tag=SwapTag(0x534C4846);
 lbl_80402F08[5].tag=SwapTag(0x534C4852);
 lbl_80402F08[6].tag=SwapTag(0x534C4855);
 lbl_80402F08[7].tag=SwapTag(0x534C484f);
-M2C_FIELD(lbl_80402F08,u32*,0xF0)=SwapTag(0x534C4850);
+{ struct { u32 value; } tag;
+ tag.value=SwapTag(0x534C4850); lbl_80402F08[8].tag=tag.value; }
 lbl_80403020[0].tag=SwapTag(0x534C4848);
 lbl_80403020[1].tag=SwapTag(0x534C4849);
 lbl_80403020[2].tag=SwapTag(0x534C484a);
