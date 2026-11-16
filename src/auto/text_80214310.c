@@ -264,8 +264,8 @@ static inline void ExiUnlock80214A08(s32 level) {
     OSRestoreInterrupts(lv);
 }
 #pragma push
-#pragma opt_lifetimes off
-s32 fn_80214A08(void *arg0, s32 arg1) {
+#pragma opt_propagation off
+s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_8021516C(u32, s32 *, s32);
@@ -281,7 +281,6 @@ s32 fn_80214A08(void *arg0, s32 arg1) {
     OSRestoreInterrupts(level);
     return 0;
 }
-#pragma opt_lifetimes reset
 #pragma pop
 #pragma scheduling reset
 #pragma push
@@ -312,7 +311,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     cnt++;
     lbl_8056F588 = cnt;
     addr = EXI_bufAddr(cnt) | 0x80000000;
-    while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
+    while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
         fn_80214F44(0x34000000, &sp9, 1);
