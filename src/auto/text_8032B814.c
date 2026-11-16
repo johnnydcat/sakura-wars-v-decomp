@@ -463,18 +463,15 @@ extern "C" void fn_8032BD70(void *arg0) {
 }
 #pragma fp_contract reset
 
-static inline void fillRect32C490(Rect32 *r, f32 l) {
-    f32 z = lbl_803D84A0[0];
-    r->l = l; r->t = z; r->r = z; r->b = z;
-}
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 extern "C" s32 fn_8032C490(f32 *arg0,void *writer,u16 *start,s32 count,u8 *overflow,f32 limit) {
 Rect32 *out=(Rect32 *)arg0;
 Context32 ctx={writer,start,0,0,0};
 Reader32 reader;
 Rect32 saved,rect;
 u16 (Reader32::*next)()=fn_8032FA00(writer)->next;
+f32 scale;
 s32 spaced=0;u16 *previous=0;f32 x=lbl_803D84A0[0];
 reader.p=(u16 *)spaced;reader.next=next;
 out->l=x;out->r=x;
@@ -504,7 +501,7 @@ else if(result==3)break;
 if(spaced)x+=fn_80335340(writer);
 spaced=1;
 if(fn_803308C0(writer))x+=fn_803308D0(writer);
-else {f32 scale=fn_80330680(writer);f32 w=(f32)fn_8032FA00(writer)->width(ch);f32 advance=w*scale;x+=advance;}
+else {scale=fn_80330680(writer);f32 w=(f32)fn_8032FA00(writer)->width(ch);f32 advance=w*scale;x+=advance;}
 f32 left=out->l;if(left>x)left=x;
 f32 right=out->r;out->l=left;if(right<x)right=x;out->r=right;
 if(out->r-out->l>limit){*overflow=1;break;}
@@ -514,7 +511,6 @@ previous=reader.p;ch=(reader.*reader.next)();saved=*out;
 if(*overflow && previous){*out=saved;return previous-start;}
 return reader.p-start;
 }
-#pragma pop
 
 #pragma cplusplus on
 extern "C" void fn_8032C8E0(Base8032B814 *arg0, s32 arg1) {
