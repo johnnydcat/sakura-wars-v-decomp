@@ -4255,6 +4255,13 @@ u8 * fn_8023ED88(void);
 #pragma cplusplus reset
 #pragma peephole off
 #pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma optimization_level 4
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
@@ -4973,7 +4980,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -8853,8 +8860,8 @@ void fn_80245CF0(void);
 #pragma peephole 3
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
+    HookState *state = &lbl_80460E38;
 
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
