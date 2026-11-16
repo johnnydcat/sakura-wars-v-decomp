@@ -12159,7 +12159,6 @@ void fn_8019B844(void *arg0) {
 
 #pragma push
 #pragma opt_common_subs off
-static inline void AdvanceStateB858(s32 *state) { ++*state; }
 void fn_8019B858(void *arg0) {
     void fn_800E2288(void);
     M2C_UNK fn_800A6B68(void *, s32, s32);
