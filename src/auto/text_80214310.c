@@ -194,6 +194,9 @@ void fn_80214890(s32 arg0, s32 arg1) {
 #pragma scheduling on
 #pragma scheduling on
 #pragma scheduling 750
+#pragma scheduling on
+#pragma scheduling on
+#pragma scheduling 750
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -266,7 +269,8 @@ static inline void ExiUnlock80214A08(s32 level) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma optimization_level 3
+#pragma push
+#pragma opt_propagation off
 s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -283,13 +287,12 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(level);
     return 0;
 }
-#pragma pop
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma push
-#pragma global_optimizer off
+#pragma push
 s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -314,8 +317,8 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     size = (arg1 + 3) & ~3;
     cnt = lbl_8056F588;
     cnt++;
-    addr = EXI_bufAddr(cnt) | 0x80000000;
     lbl_8056F588 = cnt;
+    addr = EXI_bufAddr(cnt) | 0x80000000;
     while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -331,7 +334,6 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(level);
     return 0;
 }
-#pragma pop
 void fn_80214B98(void) {
 
 }
@@ -341,6 +343,7 @@ void fn_80214B9C(void) {
 }
 
 #pragma scheduling 7400
+#pragma opt_propagation on
 s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     u32 v;
     s32 i;
@@ -365,6 +368,7 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     }
     return 1;
 }
+#pragma opt_propagation reset
 #pragma scheduling reset
 void fn_80214E88(void) {
     M2C_UNK __OSMaskInterrupts(s32);
@@ -526,8 +530,8 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     }
     while (arg2 > 0) {
         data = *src;
-        src++;
         err |= fn_80214BA0(&data, 4, 1) == 0;
+        src++;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
         arg2 -= 4;
