@@ -18720,8 +18720,7 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
  map=M2C_FIELD(arg0,void **,0x34);
- xmin=(s16)(arg1-arg3);
- xmax=(s16)(arg1+arg3);
+ xmin=arg1-arg3; xmax=arg1+arg3;
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
@@ -20882,6 +20881,13 @@ fn_80165394(M2C_FIELD(M2C_FIELD(arg0,void***,0x60),void**,ob3),15,0,-1,lbl_80572
 mark7=M2C_FIELD(M2C_FIELD(arg0,void***,0x60),void**,ob3); M2C_FIELD(mark7,u16*,0x128)|=0x4000;
 }
 }
+}
+#pragma pop
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline s32 SlotIndex801490C0(u8 *entry, s32 k, s32 e1c, s32 e20) {
+    return e20 + e1c + (k + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1;
 }
 #pragma pop
 #pragma cplusplus on
