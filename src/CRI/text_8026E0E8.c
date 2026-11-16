@@ -5572,7 +5572,7 @@ extern "C" s32 fn_8026E334(const void *input) {
     s32 fn_802709A0(s32, s32);
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
-    s64 fn_80270B2C(s32, u32, u32);
+    s64 fn_80270B2C(s64, u32);
     s32 fn_80230D1C(void *);
     void fn_802316D0(void *, s32);
     void fn_8026EC24(s32, s32);
