@@ -2224,15 +2224,6 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 #pragma cplusplus off
 #pragma cplusplus reset
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
-extern const f32 lbl_805756F4;
-extern const f32 lbl_805756F0;
-static inline void ClampField68_8036B320(void *obj, f32 v) {
-    if (v < lbl_805756F0) {
-        M2C_FIELD(obj, f32 *, 0x68) = lbl_805756F0;
-    } else if (v > lbl_805756F4) {
-        M2C_FIELD(obj, f32 *, 0x68) = lbl_805756F4;
-    }
-}
 
 #pragma global_optimizer off
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
