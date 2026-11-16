@@ -13858,15 +13858,6 @@ s32 fn_80022970(void) {
 #pragma scheduling 750
 #pragma cplusplus off
 #pragma scheduling 750
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void SetHead80022978(void *self, void *p) {
-    M2C_FIELD(self, void **, 8) = p;
-    M2C_FIELD(self, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
-    M2C_FIELD(self, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
-}
-#pragma pop
 Ret80022978 fn_80022978(arg0, arg1, arg2, arg3)
 void *arg0;
 void *arg1;
@@ -13886,9 +13877,7 @@ s32 arg3;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
     p = M2C_FIELD(arg1, void **, 0x60);
-    M2C_FIELD(arg0, void **, 8) = p;
-    M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
-    M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
+    SetHead80022978(arg0, p);
     M2C_FIELD(arg0, f32 *, 0x18) = f;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
@@ -40561,21 +40550,19 @@ f32 sphere[12];
 Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
 f32 fn_803A1194(void *);
 void *next;
-s32 filter;
 s32 handle;
-void *self=arg0;
 void *p;
 handle=M2C_FIELD(arg1,s32*,0x30);
 if(!handle) return 0;
-sphere[0]=M2C_FIELD(self,f32*,0);
-sphere[1]=M2C_FIELD(self,f32*,4);
-sphere[2]=M2C_FIELD(self,f32*,8);
-sphere[3]=M2C_FIELD(self,f32*,12);
-sphere[4]=M2C_FIELD(self,f32*,16);
-sphere[5]=M2C_FIELD(self,f32*,20);
-sphere[6]=M2C_FIELD(self,f32*,24);
-sphere[7]=M2C_FIELD(self,f32*,28);
-sphere[8]=M2C_FIELD(self,f32*,32);
+sphere[0]=M2C_FIELD(arg0,f32*,0);
+sphere[1]=M2C_FIELD(arg0,f32*,4);
+sphere[2]=M2C_FIELD(arg0,f32*,8);
+sphere[3]=M2C_FIELD(arg0,f32*,12);
+sphere[4]=M2C_FIELD(arg0,f32*,16);
+sphere[5]=M2C_FIELD(arg0,f32*,20);
+sphere[6]=M2C_FIELD(arg0,f32*,24);
+sphere[7]=M2C_FIELD(arg0,f32*,28);
+sphere[8]=M2C_FIELD(arg0,f32*,32);
 if(arg3) fn_8006188C(arg3);
 if(!fn_8035F27C(handle,arg1,sphere,arg2)) {
 if(arg3) fn_800618D8();
@@ -40583,9 +40570,9 @@ return 0;
 }
 if(arg3) {
 p=arg3;
-filter=fn_8035F198();
-segment[0].x=M2C_FIELD(self,f32*,0);segment[0].y=M2C_FIELD(self,f32*,4);segment[0].z=M2C_FIELD(self,f32*,8);segment[0].w=M2C_FIELD(self,f32*,12);
-fn_803A1240(&dirTmp,&((Vec4_80048EF0 *) self)[1],self);
+handle=fn_8035F198();
+segment[0].x=M2C_FIELD(arg0,f32*,0);segment[0].y=M2C_FIELD(arg0,f32*,4);segment[0].z=M2C_FIELD(arg0,f32*,8);segment[0].w=M2C_FIELD(arg0,f32*,12);
+fn_803A1240(&dirTmp,&((Vec4_80048EF0 *) arg0)[1],arg0);
 dir=dirTmp;
 segment[1].x=dir.x;segment[1].y=dir.y;segment[1].z=dir.z;segment[1].w=dir.w;
 while(p) {
@@ -40594,7 +40581,7 @@ fn_803787CC(&point,p,segment);
 fn_803A1240(&tmp,&point,p);
 copy=tmp;
 M2C_FIELD(p,f32*,0x74)=fn_803A10FC(&((Vec4_80048EF0 *) p)[1],&copy);
-if(filter && !(M2C_FIELD(p,volatile f32*,0x74)>lbl_805716F0)) {
+if(handle && !(M2C_FIELD(p,f32*,0x74)>lbl_805716F0)) {
 if(!M2C_FIELD(p,void**,0x7C)) {
 void *nx=M2C_FIELD(p,void**,0x80);
 if(nx) {
@@ -40616,7 +40603,7 @@ M2C_FIELD(p,f32*,0x60)=M2C_FIELD(p,f32*,0x10);
 M2C_FIELD(p,f32*,0x64)=M2C_FIELD(p,f32*,0x14);
 M2C_FIELD(p,f32*,0x68)=M2C_FIELD(p,f32*,0x18);
 M2C_FIELD(p,f32*,0x6C)=M2C_FIELD(p,f32*,0x1C);
-M2C_FIELD(p,f32*,0x70)=M2C_FIELD(self,f32*,0x20)-fn_803A1194(&copy);
+M2C_FIELD(p,f32*,0x70)=M2C_FIELD(arg0,f32*,0x20)-fn_803A1194(&copy);
 M2C_FIELD(p,void**,0x78)=arg1;
 }
 p=next;
