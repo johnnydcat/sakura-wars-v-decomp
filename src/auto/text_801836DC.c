@@ -19348,7 +19348,6 @@ check:
     if (rate < (u32)fn_8039E1C8(100)) return NULL;
     return found;
 }
-#pragma opt_lifetimes reset
 
 s32 fn_801A9228(s32 arg0) {
     extern void *lbl_80570010;
