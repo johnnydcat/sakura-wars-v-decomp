@@ -302,19 +302,12 @@ static inline void *Actor_MotionEntry(const void *p, s32 id) {
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) return NULL;
     return M2C_FIELD(table, u8 **, 0x1C) + index * 12;
 }
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void Actor_SetPrev(void *p, void *prev) {
-    M2C_FIELD(p, void **, 0x1C0) = prev;
-}
-#pragma pop
 static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
     u32 index;
     void *list = M2C_FIELD(p, void **, 0x21C);
-    Actor_SetPrev(p, M2C_FIELD(p, void **, 0x1BC));
+    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
     if (list == NULL) {
         next = NULL;
     } else {
