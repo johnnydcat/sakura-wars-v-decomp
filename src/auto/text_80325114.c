@@ -1,17 +1,6 @@
 /* Functions from 0x80325120 to 0x8032A2D0, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#pragma push
-#pragma inline_depth(8)
-#pragma dont_inline off
-static inline u8 *MaterialChanData291C0(void *obj) {
-u32 flags=M2C_FIELD(obj,u32*,0x4C);
-u32 size=((flags>>24)&15)*20;
-u32 coords=((flags>>18)&0x3C)+((flags>>23)&0x1E0);
-return (u8*)(M2C_FIELD(obj,u32*,0x58)+size+coords);
-}
-#pragma pop
-
 void fn_80325CD0(const u64 *, const void *, s32 *);
 #pragma push
 #pragma dont_inline off
@@ -2016,14 +2005,13 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     u32 f;
     u8 *base;
     u8 *p;
-    s32 ok,ret,any,anyTex;
-struct {s32 value;} chan;
+    s32 ok, both, ret, any, anyTex;
     u32 i;
     s32 r;
     f32 sc, sn, scale;
 
     ok = 1;
-    chan.value = 0;
+    both = 0;
     fn_80314AA0(1);
     f = M2C_FIELD(arg0, u32 *, 0x4C);
     if ((f >> 8) & 1) {
@@ -2034,9 +2022,9 @@ struct {s32 value;} chan;
         if ((s32)p[0] != 1 && (s32)p[1] != 1) {
             ok = 0;
         }
-        chan.value = 0;
+        both = 0;
         if (p[0] == 0 || p[1] == 0) {
-            chan.value = 1;
+            both = 1;
         }
     } else {
         fn_80314AD0(4, 0, 0, 1, 0, 0, 2);
@@ -2048,7 +2036,7 @@ struct {s32 value;} chan;
             ret = 0;
         }
     }
-    if (chan.value) {
+    if (both) {
         f = M2C_FIELD(arg0, u32 *, 0x4C);
         colorw = -1;
         if ((f >> 7) & 1) {
@@ -2173,8 +2161,8 @@ struct {s32 value;} chan;
         }
         ret = 1;
     } else {
-        u32 st = 0;
-        u32 stage;
+        u8 st = 0;
+        s32 stage;
         if ((M2C_FIELD(arg0, u32 *, 0x50) >> 28) == 0) {
             fn_803164D0(0, 0xFF, 0xFF, 4);
             fn_80316030(0, 0xF, 4, 0xA, 0xF);
