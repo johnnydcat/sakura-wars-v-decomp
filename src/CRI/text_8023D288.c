@@ -10437,10 +10437,6 @@ void fn_80249034(void) {
     }
 }
 
-static inline volatile s32 *CriSettings802494A4(void) {
-    extern volatile s32 lbl_80462198[];
-    return (volatile s32 *) lbl_80462198 + 4;
-}
 #pragma push
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
