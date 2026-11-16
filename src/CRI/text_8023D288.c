@@ -4258,13 +4258,15 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     volatile W8023ED88 t;
+    W8023ED88 *p;
 
-    t = *(volatile W8023ED88 *)lbl_804552B8;
-    *(volatile W8023ED88 *)lbl_804552B8 = t;
+    p = (W8023ED88 *)lbl_804552B8;
+    t = p[0];
+    p[0] = t;
     memset(lbl_80456278, 0, 0x100);
-    M2C_FIELD(lbl_804552B8, s32 *, 4) = 0;
-    M2C_FIELD(lbl_804552B8, s32 *, 8) = 0;
-    memset(lbl_804552B8 + 0xC, 0, 0xC);
+    p[1].v = 0;
+    p[2].v = 0;
+    memset(&p[3], 0, 0xC);
     return lbl_80411EE8;
 }
 #pragma pop
@@ -4619,12 +4621,13 @@ if(offset+size>length){size=length-offset;if(size<0){M2C_FIELD(arg0,u8*,2)=1;sub
 aligned=(size+31)&~31;DCInvalidateRange((void*)arg2,aligned);
 if(!lbl_80456270[0])result=fn_80304210((u8*)arg0+0x28,arg2,aligned,offset,fn_8023FBA4,2);
 else result=fn_80304300((u8*)arg0+0x28,arg2,aligned,offset,2);
-if(!result)return 0;
-M2C_FIELD(arg0,u8*,2)=2;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
-}
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma use_lmw_stmw reset
+ if(!result)return 0;
+ M2C_FIELD(arg0,u8*,2)=2;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
+ }
+ #pragma opt_lifetimes reset
+ #pragma opt_common_subs reset
+ #pragma global_optimizer reset
+ #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
