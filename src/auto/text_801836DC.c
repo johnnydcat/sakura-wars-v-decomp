@@ -21421,7 +21421,7 @@ s32 fn_801ACF80(void *arg0) {
  void *list;
  limit=fn_800B4758(M2C_FIELD(arg0,s32 *,0x238)+0x7B4);
  M2C_FIELD(arg0,void **,0x4D4)=0;
- i=0; best=lbl_8057360C; offset=0;
+ i=0; best=10000000.0f; offset=0;
  for (; i<M2C_FIELD((list=M2C_FIELD(arg0,void **,0x8C)),u32 *,0xCE4); offset+=4,i++) {
  item=**(void ***)((u8 *)list+offset+0xCE8);
  manager=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void **,0x88):0;
@@ -23614,25 +23614,9 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     obj = M2C_FIELD(arg0, void **, 0x1A8);
     M2C_FIELD(arg0, u32 *, 0x1B4) = id;
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
-    fn_801B39C0(arg0, old);
-    {
-        void *table;
-        void *next;
-        u32 index;
-        u32 prev;
-        void *list;
-        list = M2C_FIELD(arg0, void **, 0x21C);
-        prev = M2C_FIELD(arg0, u32 *, 0x1BC);
-        M2C_FIELD(arg0, u32 *, 0x1C0) = prev;
-        if (list == NULL) next = NULL;
-        else {
-            index = fn_801B2D10((void*)arg0, id);
-            table = M2C_FIELD(arg0, void **, 0x21C);
-            if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
-            else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
-        }
-        M2C_FIELD(arg0, void **, 0x1BC) = next;
-        if (next == NULL) return 0;
+    ((void (*)(s32, s32))fn_801B39C0)(arg0, old);
+    if (Actor_SwapMotion((void *)arg0, id) == NULL) {
+        return 0;
     }
     zero = lbl_80573674;
     cur = M2C_FIELD(arg0, f32 *, 0x1D8);
@@ -25547,7 +25531,7 @@ u32 a,b,c,d,e,f,g,h,j,k,l,m;
 u32 *table,*color;
 s32 i,n;
 void *ctx,*mat,*other;
-f32 left,top,z,y0,y1,x,dt,zz;
+f32 left,top,z,y0,x,y1,dt,zz;
 f32 width;
 f32 right[1];
 f32 bottom[1];
