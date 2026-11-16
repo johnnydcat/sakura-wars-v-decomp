@@ -9,6 +9,15 @@ typedef void (MenuCFB4C::*MenuActionCFB4C)();
 typedef const void *Arg800B4E48T;
 typedef const f32 F32_71F78;
 void fn_800C6094(void *);
+void fn_8000ECA8(const void *, ...);
+extern const u8 lbl_803BB628[];
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void ReportName800E5C68(char *name) {
+    fn_8000ECA8(lbl_803BB628 + 0x18, name);
+}
+#pragma pop
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -5936,7 +5945,7 @@ extern "C" s32 fn_802C2DB0(s32, u32 *);
 #pragma opt_address_propagation off
 extern "C" void fn_800DD498(void *arg0) {
     extern s32 lbl_8056F4C0;
-
+    extern f32 lbl_8057212C;
     s32 state;
     u32 x;
     u32 y;
@@ -6060,7 +6069,7 @@ extern "C" void fn_800DD498(void *arg0) {
                     }
                 }
             }
-            M2C_FIELD(arg0, f32 *, 0x44) = 8.0f;
+            M2C_FIELD(arg0, f32 *, 0x44) = lbl_8057212C;
         } else if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x5C), u32 *, 0x54) & 0x01000000) {
             list = M2C_FIELD(arg0, void **, 0x60);
             cur = M2C_FIELD(list, s32 *, 0x34) <= 0 ? NULL : fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C));
@@ -6092,7 +6101,7 @@ extern "C" void fn_800DD498(void *arg0) {
                 }
             } else {
                 fn_8000CD34(3, 0, 0);
-                M2C_FIELD(arg0, f32 *, 0x44) = 8.0f;
+                M2C_FIELD(arg0, f32 *, 0x44) = lbl_8057212C;
             }
         }
         break;
@@ -8275,7 +8284,7 @@ value=0; if(first) value=2; return value;
 value=0; if(first) value=2; return value;
 }
 
-#pragma global_optimizer on
+#pragma push
 #pragma opt_common_subs off
 void fn_800E26B0(void *arg0) {
     void fn_8009429C(void *, s32 *);
@@ -8375,9 +8384,9 @@ void fn_800E26B0(void *arg0) {
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, p);
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
-                entryType=q[1];
+                entryType=((u8*)q)[1];
                 rawId=((u8*)q)[0];
-                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = entryType;
+                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = (s8)entryType;
                 entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
@@ -8465,8 +8474,7 @@ void fn_800E26B0(void *arg0) {
         return;
     }
 }
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
+#pragma pop
 
 #pragma opt_propagation off
 void fn_800E2CA4(void *arg0) {
@@ -9181,7 +9189,7 @@ flags=M2C_FIELD(file,u32*,4);
 if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
 {
-register void *data,*rs,*map;
+void *data,*rs,*map;
 data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
@@ -9663,9 +9671,9 @@ void fn_800E597C(void *arg0) {
     extern const ItemTable803BB5B8 lbl_803BB5B8[];
     extern const u8 lbl_803BB628[];
     extern const char *lbl_8056F4C8;
-    s32 off;
     struct ItemPtr {struct Item *v;} item;
     u8 *tbl;
+    s32 off;
     s32 *slot;
     const ItemTable803BB5B8 *e;
     s32 i;
@@ -9786,13 +9794,11 @@ void fn_800E5C68(s32 arg0) {
     s32 ko;
     s32 offset;
     const ItemTable803BB5B8 *e;
-    char *item;
     s32 n, i, j, k;
 
     e = &lbl_803BB5B8[arg0];
     n = (e->count + 8) / 9;
-    item = lbl_803F7308[arg0];
-    fn_8000ECA8(lbl_803BB628 + 0x18, item);
+    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
@@ -13123,7 +13129,7 @@ for(r=0;r<nibble;r++) {
 for(j=n-lbl_803BBFBC[k],m=0;j<n;j++,m++) dst[j]+=p[m];
 }
 for(c=n-1,carryCount=c-(n-lbl_803BBFBC[k+1]);(s32)carryCount>0;carryCount--,c--){
-dst[c-1]+=(u8)(dst[c]/10); dst[c]%=10;
+q=dst[c]/10; dst[c-1]+=q; dst[c]%=10;
 }
 k++;
 p=lbl_803F77F0[k]; nibble=byte.value>>4;
@@ -13131,7 +13137,7 @@ for(r=0;r<nibble;r++) {
 for(j=n-lbl_803BBFBC[k],m=0;j<n;j++,m++) dst[j]+=p[m];
 }
 for(c=n-1,carryCount=c-(n-lbl_803BBFBC[k+1]);(s32)carryCount>0;carryCount--,c--){
-dst[c-1]+=(u8)(dst[c]/10); dst[c]%=10;
+q=dst[c]/10; dst[c-1]+=q; dst[c]%=10;
 }
 k++;
 }
