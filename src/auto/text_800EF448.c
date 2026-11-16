@@ -27419,13 +27419,13 @@ void fn_8011EEE4(void) {
 
 }
 
-__declspec(section ".rodata") extern const u8 lbl_803BD190[];
 #pragma opt_lifetimes off
 void *fn_8011EEE8(void *arg0) {
     M2C_UNK fn_8018D934();
+    extern const u8 lbl_803BD190[];
     extern u8 lbl_803FD698[];
     extern const f32 lbl_80572940;
-    register const u8 *tbl = lbl_803BD190;
+    const u8 *tbl = lbl_803BD190;
 
     fn_8018D934();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FD698;
