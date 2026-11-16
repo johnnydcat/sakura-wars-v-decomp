@@ -25,17 +25,33 @@ static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_80097F10(void) {
-    s32 *d = (s32 *)lbl_803EAE60;
-    const s32 *s;
-    s = (const s32 *)&lbl_803EAF60; d[2] = s[0]; d[3] = s[1]; d[4] = s[2];
-    s = (const s32 *)&lbl_803EAF6C; d[7] = s[0]; d[8] = s[1]; d[9] = s[2];
-    s = (const s32 *)&lbl_803EAF78; d[12] = s[0]; d[13] = s[1]; d[14] = s[2];
-    s = (const s32 *)&lbl_803EAF84; d[17] = s[0]; d[18] = s[1]; d[19] = s[2];
-    s = (const s32 *)&lbl_803EAF90; d[22] = s[0]; d[23] = s[1]; d[24] = s[2];
-    s = (const s32 *)&lbl_803EAF9C; d[27] = s[0]; d[28] = s[1]; d[29] = s[2];
-    s = (const s32 *)&lbl_803EAFA8; d[32] = s[0]; d[33] = s[1]; d[34] = s[2];
-    s = (const s32 *)&lbl_803EAFB4; d[37] = s[0]; d[38] = s[1]; d[39] = s[2];
-    s = (const s32 *)&lbl_803C9750; d[42] = s[0]; d[43] = s[1]; d[44] = s[2];
+    lbl_803EAE60[0].v.x = lbl_803EAF60.x;
+    lbl_803EAE60[0].v.y = lbl_803EAF60.y;
+    lbl_803EAE60[0].v.z = lbl_803EAF60.z;
+    lbl_803EAE60[1].v.x = lbl_803EAF6C.x;
+    lbl_803EAE60[1].v.y = lbl_803EAF6C.y;
+    lbl_803EAE60[1].v.z = lbl_803EAF6C.z;
+    lbl_803EAE60[2].v.x = lbl_803EAF78.x;
+    lbl_803EAE60[2].v.y = lbl_803EAF78.y;
+    lbl_803EAE60[2].v.z = lbl_803EAF78.z;
+    lbl_803EAE60[3].v.x = lbl_803EAF84.x;
+    lbl_803EAE60[3].v.y = lbl_803EAF84.y;
+    lbl_803EAE60[3].v.z = lbl_803EAF84.z;
+    lbl_803EAE60[4].v.x = lbl_803EAF90.x;
+    lbl_803EAE60[4].v.y = lbl_803EAF90.y;
+    lbl_803EAE60[4].v.z = lbl_803EAF90.z;
+    lbl_803EAE60[5].v.x = lbl_803EAF9C.x;
+    lbl_803EAE60[5].v.y = lbl_803EAF9C.y;
+    lbl_803EAE60[5].v.z = lbl_803EAF9C.z;
+    lbl_803EAE60[6].v.x = lbl_803EAFA8.x;
+    lbl_803EAE60[6].v.y = lbl_803EAFA8.y;
+    lbl_803EAE60[6].v.z = lbl_803EAFA8.z;
+    lbl_803EAE60[7].v.x = lbl_803EAFB4.x;
+    lbl_803EAE60[7].v.y = lbl_803EAFB4.y;
+    lbl_803EAE60[7].v.z = lbl_803EAFB4.z;
+    lbl_803EAE60[8].v.x = lbl_803C9750.x;
+    lbl_803EAE60[8].v.y = lbl_803C9750.y;
+    lbl_803EAE60[8].v.z = lbl_803C9750.z;
 }
 #pragma use_lmw_stmw reset
 
