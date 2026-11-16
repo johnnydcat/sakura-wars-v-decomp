@@ -13343,7 +13343,7 @@ static inline s16 *VlcFill_8025C00C(s16 *p, u16 v, s32 n) {
 
 static inline s16 *VlcFillPair_8025C00C(s16 *p, s32 len, s32 v, s32 n) {
     s32 j;
-    u16 a = (u8)v | (len << 8);
+    u16 a = v | (len << 8);
     u16 b = (u8)-v | (len << 8);
     for (j = 0; j < n; j++) p[j] = a;
     p += n;
@@ -13381,14 +13381,12 @@ void fn_8025C00C(void) {
         p += 8;
     }
     q = lbl_804729B0;
-    for (i = 0; i < 2; i++) *q++ = 0x7F;
-    for(m=4;m>=4;m--) {
-    v0 = (u8)m | 0x700; v1 = (u8)-m | 0x700;
+    for (j = 0; j < 2; j++) *q++ = 0x7F;
+    v0 = (u8)i | 0x700; v1 = (u8)-i | 0x700;
     for (j = 0; j < 16; j++) p[j] = v0;
     p += 16;
     for (j = 0; j < 16; j++) p[j] = v1;
     p += 16;
-    }
     for (i = 3; i >= 3; i--) {
         v0 = (u8)i | 0x500; v1 = (u8)-i | 0x500;
         for (j = 0; j < 1; j++) q[j] = v0;
