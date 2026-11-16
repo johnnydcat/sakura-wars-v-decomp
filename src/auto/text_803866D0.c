@@ -9533,7 +9533,6 @@ base+=width*64;
 #pragma opt_common_subs on
 #pragma push
 #pragma opt_lifetimes on
-#pragma opt_common_subs off
 s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 {
   void fn_8039EBFC();
