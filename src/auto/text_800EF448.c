@@ -9843,7 +9843,8 @@ s32 fn_800FED50(void *arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_aliasing on
-void fn_800FED64(s32 arg0, s32 arg1) {
+void fn_800FED64(void *arg0, s32 arg1) {
+    struct Tail64 { u8 pad0[0x4CC]; s32 a; u8 pad1[8]; s32 b; f32 c; };
     extern Vec4i_ED64 lbl_803BC860;
     extern Vec4i_ED64 lbl_803BC870;
     extern void *lbl_8056FF68;
@@ -9868,7 +9869,7 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     u32 temp_a4;
     f32 resetValue;
 
-    obj = fn_800FED50((void *)arg0);
+    obj = fn_800FED50(arg0);
     if (obj != 0) {
         fn_801B28A4();
         fn_801A5B18((void *)obj, 2, 0, 0, 1, lbl_80572528);
@@ -9882,7 +9883,7 @@ void fn_800FED64(s32 arg0, s32 arg1) {
                 p = NULL;
             }
             ((s32 (*)(s32, void *, void *, void *, s32, s32, f32))fn_80142D94)(
-                fn_801866F0(p, *(s32 *)(arg0 + 0x454)),
+                fn_801866F0(p, *(s32 *)((u8 *)arg0 + 0x454)),
                 &out, *(u8 **)(obj + 0x238) + 0x294, &a, 0, 2, lbl_80572530);
             ((f32 *)(obj + 0xBC))[0] = out.v[0];
             ((f32 *)(obj + 0xBC))[1] = out.v[1];
@@ -9898,11 +9899,12 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801C8D28((void *)obj);
             fn_801CBE8C(obj);
             fn_801CAC58((void *)obj);
-            resetValue = lbl_80572528;
         }
     }
-    *(s32 *)(arg0 + 0x4D8) = *(s32 *)(arg0 + 0x4CC) = 0;
-    *(f32 *)(arg0 + 0x4DC) = resetValue;
+    resetValue = lbl_80572528;
+    ((struct Tail64 *)arg0)->a = 0;
+    ((struct Tail64 *)arg0)->b = 0;
+    ((struct Tail64 *)arg0)->c = resetValue;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
