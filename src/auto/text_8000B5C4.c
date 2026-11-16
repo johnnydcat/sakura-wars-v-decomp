@@ -6235,17 +6235,18 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     }
     fn_803B3008(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), (s32) (lbl_803B6F6C + 0x67));
     fn_803B2280(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0));
+    id = 0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 1;
     obj = M2C_FIELD(arg0, void **, 0x6C);
     M2C_FIELD(arg0, s32 *, 0xBC) = arg3;
     fv = lbl_80570E7C;
     M2C_FIELD(arg0, s32 *, 0xC0) = arg4;
-    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC4) = id;
     M2C_FIELD(arg0, s32 *, 0xC8) = arg5;
     fn_803B0320((s32) obj, fv);
     fn_800138F0(arg0, fn_8000FBD0());
     tbl = *(Tbl7 *) lbl_803B6F50;
-    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 0;
+    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = id;
     for (p = tbl.w; *p; ++p) {
         if (fn_8021C530(arg2, *p) == 0) {
             M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 1;
@@ -13866,13 +13867,11 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     void *p;
-    s32 c0;
     f32 f;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
-    c0 = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = c0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
     f = 0.0f;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
@@ -13882,7 +13881,7 @@ s32 arg3;
     M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
     M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
     M2C_FIELD(arg0, f32 *, 0x18) = f;
-    M2C_FIELD(arg0, s32 *, 0x1C) = c0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
     return arg0;
@@ -18919,7 +18918,7 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  s32 changed;
  u32 flag;
  void *data;
- f32 scale,curve,duration,rawf;
+ f32 rawf,scale,curve,duration;
  u32 shape;
  u32 u0; f32 v0;
  u32 u1; f32 v1;
@@ -30312,41 +30311,56 @@ void fn_8004B8A0(void *arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline off
+struct Obj8004B8E0 {
+    u32 flags;
+    u8 pad[0x28];
+    void *map;
+    void *obj;
+    f32 gain;
+};
 extern "C" void fn_8004B8E0(void *arg0) {
- u32 ub;
- f32 vb;
- u32 ua;
- f32 va;
- f32 value;
- u32 raw;
- u32 flags;
- u32 off;
- u32 count;
- u32 i;
- u32 val;
- void *obj;
- flags=M2C_FIELD(arg0,u32 *,0);
- if((flags&0x40000000)||!(flags&0x10000000)) return;
- va=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x14);
- raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0xC);
- ua=SwapU32p_8004747C(&va);
- va=*(f32 *)&ua;
- vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x10);
- ub=SwapU32p_8004747C(&vb);
- vb=*(f32 *)&ub;
- value=fn_80023768(ABDA_SWAP32(raw),M2C_FIELD(arg0,f32 *,0x34),vb,va);
- i = 0;
- off = 0;
- val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
- count = ABDA_SWAP32(val);
- while (i < count) {
-  val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
-  val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
-  obj = M2C_FIELD(arg0, void **, 0x30);
-  ((VBase4Update *)obj)->v12(ABDA_SWAP32(val), value);
-  off += 4;
-  i += 1;
- }
+    struct Obj8004B8E0 {
+        u32 flags;
+        u8 pad[0x28];
+        void *map;
+        void *obj;
+        f32 gain;
+    };
+    Obj8004B8E0 *u = (Obj8004B8E0 *)arg0;
+    u32 ub;
+    f32 vb;
+    u32 ua;
+    f32 va;
+    f32 value;
+    u32 raw;
+    u32 flags;
+    u32 off;
+    u32 count;
+    u32 i;
+    u32 val;
+    void *obj;
+    flags = u->flags;
+    if ((flags & 0x40000000) || !(flags & 0x10000000)) return;
+    va = M2C_FIELD(u->map, f32 *, 0x14);
+    raw = M2C_FIELD(u->map, u32 *, 0xC);
+    ua = SwapU32p_8004747C(&va);
+    va = *(f32 *)&ua;
+    vb = M2C_FIELD(u->map, f32 *, 0x10);
+    ub = SwapU32p_8004747C(&vb);
+    vb = *(f32 *)&ub;
+    value = fn_80023768(ABDA_SWAP32(raw), u->gain, vb, va);
+    i = 0;
+    off = 0;
+    val = M2C_FIELD(M2C_FIELD(u->map, u32 **, 0), u32 *, 0);
+    count = ABDA_SWAP32(val);
+    while (i < count) {
+        val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(u->map, u32 **, 0), u32 *, 4) + off, u32 *, 0);
+        val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
+        obj = u->obj;
+        ((VBase4Update *)obj)->v12(ABDA_SWAP32(val), value);
+        off += 4;
+        i += 1;
+    }
 }
 #pragma pop
 #pragma cplusplus reset
@@ -31452,8 +31466,7 @@ extern "C" void fn_8004DD0C(void *arg0) {
  vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18);
  ub=__lwbrx(&vb,0);
  vb=*(f32 *)&ub;
- raw=((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
- value=fn_80023768(raw,M2C_FIELD(arg0,f32 *,0x34),vb,va);
+ value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),vb,va);
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
@@ -33011,7 +33024,7 @@ u32 offset; f32 *values; f32 *previous;
 void *initial;void *data; struct {void *p;} typeData; void *tail;
 f32 *p;
 u32 startFrame, endFrame;
-s32 kind,i,count; s32 trackIndex; s32 allocationSize;
+s32 kind,i,count; s32 trackIndex; u32 rawCount; void *trackData; s32 allocationSize;
 f32 duration; f32 frameTime;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000)return;
 initial=M2C_FIELD(arg0,void**,0x2C);
@@ -33082,7 +33095,10 @@ if(!M2C_FIELD(arg0,void**,0x54))goto fail;
 if(SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x34))){
 if(!fn_800539CC(arg0))goto fail;
 }else M2C_FIELD(arg0,s32*,0x50)=0;
-count=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),u32*,0));
+trackData=M2C_FIELD(arg0,void**,0x2C);
+trackData=M2C_FIELD(trackData,void**,0xA4);
+rawCount=M2C_FIELD(trackData,u32*,0);
+count=SwapU32_80048E44(rawCount);
 for(trackIndex=0;trackIndex<count;trackIndex++){
 p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[trackIndex],f32**,4);
 frameTime=SwapF32p_8004747C(p);
