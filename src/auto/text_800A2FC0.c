@@ -9806,10 +9806,6 @@ void *fn_800B5224(void *arg0, u32 arg1) {
     return NULL;
 }
 
-static inline u32 ColA_B527C(u32 c, s32 v) { return (c & 0xFFFFFF) | (v << 24); }
-static inline u32 ColB_B527C(u32 c, s32 v) { return (c & 0xFFFFFF00) | (v & 0xFF); }
-static inline u32 ColG_B527C(u32 c, s32 v) { return (c & 0xFFFF00FF) | ((v << 8) & 0xFF00); }
-static inline u32 ColR_B527C(u32 c, s32 v) { return (c & 0xFF00FFFF) | ((v << 16) & 0xFF0000); }
 #pragma push
 #pragma global_optimizer on
 #pragma scheduling on
