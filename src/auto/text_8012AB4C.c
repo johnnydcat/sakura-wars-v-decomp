@@ -124,8 +124,12 @@ static inline u32 SwapId48220(u32 id) {return __lwbrx(&id,0);}
 static inline void SwapF32Ptr42588(f32 *p) { f32 v=*p; *(u32*)p=__lwbrx(&v,0); }
 static inline void SwapU32Ptr42588(u32 *p) { u32 v=*p; *p=__lwbrx(&v,0); }
 static inline void SwapS16Ptr42588(s16 *p) { s16 v=*p; *p=__lhbrx(&v,0); }
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
 static inline u32 SwapWord42588(u32 v) { return __rlwimi(__rlwinm(v,24,16,23),v,8,24,31) | __rlwimi(__rlwinm(v,8,8,15),v,24,0,7); }
 static inline u8 *SwapAdd42588(u8 *base, u32 v) { return base+__rlwimi(__rlwimi(__rlwimi(v<<24,v,8,8,15),v,24,16,23),v,8,24,31); }
+#pragma pop
 #pragma cplusplus on
 struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
 extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
