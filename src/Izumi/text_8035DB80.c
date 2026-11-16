@@ -5358,7 +5358,7 @@ return 1;
 }
 
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 602
 s32 fn_80364F88(void *arg0, s32 arg1) {
     void fn_8037EDD0(s32, s32, s32);
     u16 a, b;
