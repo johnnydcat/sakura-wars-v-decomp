@@ -1,6 +1,8 @@
 /* Functions from 0x802813A4 to 0x80289220, a part of text_8026E0E8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
+u8 lbl_8048A038[0x538];
+
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
@@ -9894,8 +9896,7 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma opt_propagation off
 #pragma cplusplus off
 #pragma cplusplus reset
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
     s32 b;
@@ -9904,8 +9905,8 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 a2;
 
     b = CriRoundEven937F8(arg2);
-    b2 = b / 2;
     a = CriRoundEven937F8(arg1);
+    b2 = b / 2;
     a2 = a / 2;
     y = (s32) ((b * M2C_FIELD(arg0, s32 *, 8)) + (a + M2C_FIELD(arg0, s32 *, 4)));
     yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - b);
@@ -9920,7 +9921,6 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x24) = v;
     M2C_FIELD(arg0, s32 *, 0x2C) = vh;
 }
-#pragma pop
 #pragma opt_propagation reset
 #pragma opt_propagation reset
 
@@ -10238,14 +10238,11 @@ void fn_80287830(void) {
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
-    Unk8048A038 *p;
+    Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
-    u8 *ro;
 
-    p = (Unk8048A038 *)lbl_8048A038;
     if (p->unk0 < 1) {
-        ro = lbl_803D2460;
-        p->unk8 = ro;
+        p->unk8 = lbl_803D2460;
         memset(&p->unk10, 0, 0x528);
         q = &p->unk10;
         q->unk4 = 8;
