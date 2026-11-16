@@ -6669,8 +6669,6 @@ M2C_FIELD(arg2,f32*,0x30)=var_f5*(c*dy+d*dx);
 }
 #pragma pop
 
-#pragma push
-#pragma scheduling 7400
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757D0;
     extern f32 lbl_805757D8;
@@ -6702,7 +6700,6 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     e = a[4] - p[4];
     p[12] = scale * (d * c + (d * w + f * (e - d * c)));
 }
-#pragma pop
 
 #pragma push
 #pragma opt_lifetimes on
