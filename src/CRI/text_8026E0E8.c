@@ -7753,7 +7753,7 @@ s32 fn_802728E4(s32 *arg0) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_propagation on
+#pragma opt_propagation off
 s32 fn_802729C4(s32 *arg0) {
  void fn_80286564(void *, s32, u32);
  void fn_8026C190();
@@ -7769,9 +7769,9 @@ s32 fn_802729C4(s32 *arg0) {
 
  fn_80286564(lbl_80477270, 0, 0xC7);
  fn_8026C190(lbl_80477270, lbl_803D1CF8, 0x190);
+ result.value = 0;
  b = arg0[1];
  a = arg0[0];
- result.value = 0;
  M2C_FIELD(lbl_80477270, s32 *, 0x190) = a;
  M2C_FIELD(lbl_80477270, s32 *, 0x194) = b;
  M2C_FIELD(lbl_80477270, s32 *, 0x198) = result.value;
