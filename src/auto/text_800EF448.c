@@ -8641,7 +8641,7 @@ u8 *a,*b,*c,*p;
 u32 i;
 u32 index; void *obj,*table,*entry;
 f32 rate; u32 v3,v2,v1,v0;
-base=(u8*)lbl_803BC680;
+base=lbl_803BC680;
 fn_803ABC68(arg0);
 p=M2C_FIELD(arg0,void**,0x4c);
 switch(M2C_FIELD(p,s32*,0x94)){
@@ -31723,3 +31723,5 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
+/* The unit's 28-row actor placement table (0x1C bytes per row), pooled in .rodata. */
+const u8 lbl_803BD190[0x310] = {1};
