@@ -22264,7 +22264,7 @@ void fn_801AE7EC(void *arg0) {
         return;
     }
     fn_801ABB94(arg0);
-    fn_801AB478((s32) arg0);
+    ((void (*)(void *))fn_801AB478)(arg0);
 }
 void *fn_801AE838(void *arg0, void *arg1) {
     M2C_UNK fn_801AB1EC();
