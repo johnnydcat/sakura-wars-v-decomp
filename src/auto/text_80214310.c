@@ -512,6 +512,7 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma scheduling 7455
 #pragma opt_aliasing on
+#pragma opt_lifetimes off
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     volatile s32 data;
     s32 cmd;
