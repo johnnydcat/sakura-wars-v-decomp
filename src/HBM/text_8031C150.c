@@ -2951,10 +2951,10 @@ break;
 #pragma opt_common_subs off
 #pragma scheduling 7400
 #pragma cplusplus off
-void fn_80320D60(s32 a0, s32 a1, void *a2);
+void fn_80320D60(void *a0, s32 a1, void *a2);
 s32 fn_80323B50(void *, void *);
 #pragma cplusplus reset
-void fn_80320D60(s32 a0, s32 a1, void *a2) {
+void fn_80320D60(void *a0, s32 a1, void *a2) {
     s32 idx;
     const f32 *const pool = lbl_803D80A8;
     void *obj;
@@ -3556,7 +3556,7 @@ extern "C" void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
     d = M2C_FIELD(arg0, s32 *, 8);
     switch (arg2) {
     case 1:
-        fn_80320D60((s32)d, c, (s32 *)arg3);
+        fn_80320D60((void *)d, c, (s32 *)arg3);
         break;
     case 2:
         fn_80321BB0(d, c);
