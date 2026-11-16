@@ -328,47 +328,6 @@ extern "C" void fn_8032D570(void *arg0, Vec2f8032 *arg1, Rect8032 *arg2, u8 arg3
 }
 
 const f32 lbl_803D84B8[1] = { 0.0f };
-const f64 lbl_803D84C0 = 4503599627370496.0;
-const f64 lbl_803D84C8 = 4503601774854144.0;
-static inline f64 UnsignedToDouble8032(u32 x) {
-    union { f64 d; u32 w[2]; } u;
-    u.w[0] = 0x43300000;
-    u.w[1] = x;
-    return u.d - lbl_803D84C0;
-}
-static inline f64 SignedToDouble8032(s32 x) {
-    union { f64 d; u32 w[2]; } u;
-    u.w[0] = 0x43300000;
-    u.w[1] = (u32)x ^ 0x80000000;
-    return u.d - lbl_803D84C8;
-}
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 UnsignedToFloat8032(u32 x) {
-    union { f64 d; u32 w[2]; } u;
-    u.w[0] = 0x43300000;
-    u.w[1] = x;
-    return (f32)(u.d - lbl_803D84C0);
-}
-static inline f32 SignedToFloat8032(s32 x) {
-    union { f64 d; u32 w[2]; } u;
-    u.w[0] = 0x43300000;
-    u.w[1] = (u32)x ^ 0x80000000;
-    return (f32)(u.d - lbl_803D84C8);
-}
-#pragma pop
-static inline void SetPieceUVNamed8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
-    extern u8 lbl_80424138[];
-    u8 *T = lbl_80424138 + kind * 10;
-    f32 *s = &tex.x;
-    u8 i1 = T[9];
-    u8 i2 = T[8];
-    qa[i2] = qc[i2] = UnsignedToDouble8032(T[a + i2]);
-    qa[i1] = qb[i1] = UnsignedToDouble8032(T[a + i1]);
-    qd[i2] = qb[i2] = (f32)UnsignedToDouble8032(T[a + i2]) + size[0] / ((f32)SignedToDouble8032(T[bx + i2] - T[a + i2]) * s[i2]);
-    qd[i1] = qc[i1] = (f32)UnsignedToDouble8032(T[a + i1]) + size[1] / ((f32)SignedToDouble8032(T[by + i1] - T[a + i1]) * s[i1]);
-}
 static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
     extern u8 lbl_80424138[];
     u8 *T = lbl_80424138 + kind * 10;
