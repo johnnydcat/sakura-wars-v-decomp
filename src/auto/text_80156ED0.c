@@ -8,11 +8,6 @@ static inline void *GetOtherActor57160(void *other) {
     return fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(other, s32 *, 0xD8));
 }
 
-static inline void *fn_80156ED8_vtab(void) {
-    extern u8 lbl_80402B20[];
-    return lbl_80402B20 + 0x38;
-}
-
 void fn_80156ED0(s32 arg0) {
     M2C_UNK fn_8015598C(s32);
     fn_8015598C(arg0 - 0x34);
