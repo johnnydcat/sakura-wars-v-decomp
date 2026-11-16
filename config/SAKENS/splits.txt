@@ -15,17 +15,16 @@ Sections:
 
 auto/text_800067A0.c:
 	.text       start:0x800067A0 end:0x8000B590
+	.sdata2     start:0x80570C68 end:0x80570C70
 
 auto/text_8000B590.c:
 	.text       start:0x8000B590 end:0x8000B5C4
 	.ctors      start:0x803B3084 end:0x803B3088
 
 auto/text_8000B5C4.c:
-	.text       start:0x8000B5C4 end:0x8006EDB4
-
-auto/text_8006EDB4.c:
-	.text       start:0x8006EDB4 end:0x8006EF18
+	.text       start:0x8000B5C4 end:0x8006EF18
 	.ctors      start:0x803B3088 end:0x803B308C
+	.bss        start:0x8043BB28 end:0x8043BBF8
 
 auto/text_8006EF18.c:
 	.text       start:0x8006EF18 end:0x8006F894
@@ -36,6 +35,7 @@ auto/text_8006F894.c:
 
 auto/text_8006F940.c:
 	.text       start:0x8006F940 end:0x80070C78
+	.sdata2     start:0x80571830 end:0x80571838
 
 auto/text_80070C78.c:
 	.text       start:0x80070C78 end:0x80070DA4
@@ -43,6 +43,7 @@ auto/text_80070C78.c:
 
 auto/text_80070DA4.c:
 	.text       start:0x80070DA4 end:0x800746D4
+	.data       start:0x803E7F10 end:0x803E7F58
 
 auto/text_800746D4.c:
 	.text       start:0x800746D4 end:0x800747B8
@@ -50,6 +51,7 @@ auto/text_800746D4.c:
 
 auto/text_800747B8.c:
 	.text       start:0x800747B8 end:0x800750F8
+	.sdata2     start:0x80571870 end:0x80571878
 
 auto/text_800750F8.c:
 	.text       start:0x800750F8 end:0x8007513C
@@ -61,9 +63,11 @@ auto/text_8007513C.c:
 auto/text_800763E4.c:
 	.text       start:0x800763E4 end:0x80076490
 	.ctors      start:0x803B309C end:0x803B30A0
+	.data       start:0x803E83F8 end:0x803E8510
 
 auto/text_80076490.c:
 	.text       start:0x80076490 end:0x80076D70
+	.sdata2     start:0x80571888 end:0x80571890
 
 auto/text_80076D70.c:
 	.text       start:0x80076D70 end:0x80076DB4
@@ -78,6 +82,7 @@ auto/text_80078960.c:
 
 auto/text_80078A28.c:
 	.text       start:0x80078A28 end:0x8007943C
+	.sdata2     start:0x805718D8 end:0x805718E8
 
 auto/text_8007943C.c:
 	.text       start:0x8007943C end:0x80079480
@@ -89,6 +94,7 @@ auto/text_80079480.c:
 auto/text_8007BD18.c:
 	.text       start:0x8007BD18 end:0x8007BEA0
 	.ctors      start:0x803B30AC end:0x803B30B0
+	.data       start:0x803E8840 end:0x803E8A18
 
 auto/text_8007BEA0.c:
 	.text       start:0x8007BEA0 end:0x8007CB14
@@ -99,6 +105,7 @@ auto/text_8007CB14.c:
 
 auto/text_8007CB78.c:
 	.text       start:0x8007CB78 end:0x8007E770
+	.sdata2     start:0x80571910 end:0x80571918
 
 auto/text_8007E770.c:
 	.text       start:0x8007E770 end:0x8007E81C
@@ -117,9 +124,11 @@ auto/text_8007F45C.c:
 auto/text_80080BA4.c:
 	.text       start:0x80080BA4 end:0x80080D2C
 	.ctors      start:0x803B30BC end:0x803B30C0
+	.data       start:0x803E8D78 end:0x803E8F20
 
 auto/text_80080D2C.c:
 	.text       start:0x80080D2C end:0x80081BB4
+	.sdata2     start:0x80571948 end:0x80571950
 
 auto/text_80081BB4.c:
 	.text       start:0x80081BB4 end:0x80081C60
@@ -127,6 +136,7 @@ auto/text_80081BB4.c:
 
 auto/text_80081C60.c:
 	.text       start:0x80081C60 end:0x800822A4
+	.sdata2     start:0x80571978 end:0x80571980
 
 auto/text_800822A4.c:
 	.text       start:0x800822A4 end:0x800822E8
@@ -134,6 +144,7 @@ auto/text_800822A4.c:
 
 auto/text_800822E8.c:
 	.text       start:0x800822E8 end:0x800828A8
+	.sdata2     start:0x80571980 end:0x80571988
 
 auto/text_800828A8.c:
 	.text       start:0x800828A8 end:0x80082954
@@ -183,6 +194,7 @@ auto/text_8008E15C.c:
 
 auto/text_8008E224.c:
 	.text       start:0x8008E224 end:0x8008ED1C
+	.sdata2     start:0x80571A08 end:0x80571A18
 
 auto/text_8008ED1C.c:
 	.text       start:0x8008ED1C end:0x8008EE00
@@ -204,6 +216,7 @@ auto/text_800924D8.c:
 
 auto/text_8009253C.c:
 	.text       start:0x8009253C end:0x800954E0
+	.rodata     start:0x803B8678 end:0x803B86E8
 
 auto/text_800954E0.c:
 	.text       start:0x800954E0 end:0x80095508
@@ -218,6 +231,7 @@ auto/text_80095D3C.c:
 
 auto/text_80095DDC.c:
 	.text       start:0x80095DDC end:0x80096004
+	.sdata2     start:0x80571A90 end:0x80571A98
 
 auto/text_80096004.c:
 	.text       start:0x80096004 end:0x80096048
@@ -225,6 +239,7 @@ auto/text_80096004.c:
 
 auto/text_80096048.c:
 	.text       start:0x80096048 end:0x800977EC
+	.sdata2     start:0x80571A98 end:0x80571AA8
 
 auto/text_800977EC.c:
 	.text       start:0x800977EC end:0x80097850
@@ -246,6 +261,7 @@ auto/text_80098794.c:
 
 auto/text_800988B0.c:
 	.text       start:0x800988B0 end:0x80098DB0
+	.sdata2     start:0x80571B48 end:0x80571B50
 
 auto/text_80098DB0.c:
 	.text       start:0x80098DB0 end:0x80098F00
@@ -257,30 +273,41 @@ auto/text_80098F00.c:
 auto/text_800A253C.c:
 	.text       start:0x800A253C end:0x800A2FC0
 	.ctors      start:0x803B310C end:0x803B3110
+	.data       start:0x803EB350 end:0x803EBF7C
 
 auto/text_800A2FC0.c:
 	.text       start:0x800A2FC0 end:0x800CA060
+	.rodata     start:0x803B9098 end:0x803B9100
 
 auto/text_800CA060.c:
 	.text       start:0x800CA060 end:0x800CD074
+	.data       start:0x803ECB90 end:0x803ECCD8
 
 auto/text_800CD074.c:
 	.text       start:0x800CD074 end:0x800CF5F4
+	.data       start:0x803ECDF0 end:0x803ECEB4
+	.sdata2     start:0x80572028 end:0x80572030
 
 auto/text_800CF5F4.c:
 	.text       start:0x800CF5F4 end:0x800D1A60
+	.data       start:0x803ECFA0 end:0x803ED028
+	.sdata2     start:0x80572058 end:0x80572060
 
 auto/text_800D1A60.c:
 	.text       start:0x800D1A60 end:0x800D4234
+	.data       start:0x803ED060 end:0x803ED0D8
+	.sdata2     start:0x80572080 end:0x80572088
 
 auto/text_800D4234.c:
 	.text       start:0x800D4234 end:0x800D6868
 
 auto/text_800D6868.c:
 	.text       start:0x800D6868 end:0x800DA24C
+	.data       start:0x803ED2E8 end:0x803ED348
 
 auto/text_800DA24C.c:
 	.text       start:0x800DA24C end:0x800EF3E4
+	.rodata     start:0x803BA698 end:0x803BA6AC
 
 auto/text_800EF3E4.c:
 	.text       start:0x800EF3E4 end:0x800EF448
@@ -311,6 +338,7 @@ auto/text_8014B318.c:
 
 auto/text_8014B3A8.c:
 	.text       start:0x8014B3A8 end:0x80153660
+	.sdata2     start:0x80572F70 end:0x80572F78
 
 auto/text_80153660.c:
 	.text       start:0x80153660 end:0x80153758
@@ -318,6 +346,7 @@ auto/text_80153660.c:
 
 auto/text_80153758.c:
 	.text       start:0x80153758 end:0x80156E50
+	.rodata     start:0x803C01C8 end:0x803C01DC
 
 auto/text_80156E50.c:
 	.text       start:0x80156E50 end:0x80156ED0
@@ -339,6 +368,8 @@ auto/text_8015EF98.c:
 
 auto/text_8015EFD8.c:
 	.text       start:0x8015EFD8 end:0x801617AC
+	.data       start:0x80402F08 end:0x80403330
+	.sdata2     start:0x80573108 end:0x80573120
 
 auto/text_801617AC.c:
 	.text       start:0x801617AC end:0x80161938
@@ -350,6 +381,7 @@ auto/text_80161938.c:
 auto/text_80179104.c:
 	.text       start:0x80179104 end:0x80179570
 	.ctors      start:0x803B3130 end:0x803B3134
+	.data       start:0x804038D0 end:0x80403E70
 
 auto/text_80179570.c:
 	.text       start:0x80179570 end:0x8017A274
@@ -360,24 +392,30 @@ auto/text_8017A274.c:
 
 auto/text_8017A33C.c:
 	.text       start:0x8017A33C end:0x8017BE40
+	.sdata2     start:0x805732B0 end:0x805732C0
 
 auto/text_8017BE40.c:
 	.text       start:0x8017BE40 end:0x8017C100
 	.ctors      start:0x803B3138 end:0x803B313C
+	.data       start:0x80403FD8 end:0x80404398
 
 auto/text_8017C100.c:
 	.text       start:0x8017C100 end:0x8017EA44
+	.sdata2     start:0x805732D0 end:0x805732D8
 
 auto/text_8017EA44.c:
 	.text       start:0x8017EA44 end:0x8017EEB0
 	.ctors      start:0x803B313C end:0x803B3140
+	.data       start:0x80404398 end:0x80404938
 
 auto/text_8017EEB0.c:
 	.text       start:0x8017EEB0 end:0x80183204
+	.sdata2     start:0x805732E8 end:0x805732F0
 
 auto/text_80183204.c:
 	.text       start:0x80183204 end:0x801836DC
 	.ctors      start:0x803B3140 end:0x803B3144
+	.data       start:0x80404938 end:0x80404F28
 
 auto/text_801836DC.c:
 	.text       start:0x801836DC end:0x801D1B10
@@ -388,6 +426,7 @@ auto/text_801D1B10.c:
 
 auto/text_801D1C10.c:
 	.text       start:0x801D1C10 end:0x801D25BC
+	.sdata2     start:0x80573A98 end:0x80573AA0
 
 auto/text_801D25BC.c:
 	.text       start:0x801D25BC end:0x801D2668
@@ -409,6 +448,7 @@ auto/text_801D6D70.c:
 
 auto/text_801D6E34.c:
 	.text       start:0x801D6E34 end:0x801D9B80
+	.sdata2     start:0x80573BD0 end:0x80573BE0
 
 auto/text_801D9B80.c:
 	.text       start:0x801D9B80 end:0x801D9CC8
@@ -437,6 +477,7 @@ auto/text_801DF368.c:
 
 auto/text_801DF408.c:
 	.text       start:0x801DF408 end:0x801E0300
+	.sdata2     start:0x80573EC8 end:0x80573ED0
 
 auto/text_801E0300.c:
 	.text       start:0x801E0300 end:0x801E0474
@@ -451,6 +492,7 @@ auto/text_801ED024.c:
 
 auto/text_801ED068.c:
 	.text       start:0x801ED068 end:0x801EDDF0
+	.bss        start:0x8044B898 end:0x8044BB58
 
 auto/text_801EDDF0.c:
 	.text       start:0x801EDDF0 end:0x801EE264
@@ -462,9 +504,11 @@ auto/text_801EE264.c:
 auto/text_801FABD8.c:
 	.text       start:0x801FABD8 end:0x801FB044
 	.ctors      start:0x803B3170 end:0x803B3174
+	.data       start:0x80409770 end:0x80409CE8
 
 auto/text_801FB044.c:
 	.text       start:0x801FB044 end:0x801FE4FC
+	.sdata2     start:0x80574678 end:0x80574680
 
 auto/text_801FE4FC.c:
 	.text       start:0x801FE4FC end:0x801FE5A8
@@ -476,6 +520,7 @@ auto/text_801FE5A8.c:
 auto/text_801FF168.c:
 	.text       start:0x801FF168 end:0x801FF218
 	.ctors      start:0x803B3178 end:0x803B317C
+	.bss        start:0x8044BB58 end:0x8044BBB0
 
 auto/text_801FF218.c:
 	.text       start:0x801FF218 end:0x801FF768
@@ -486,6 +531,7 @@ auto/text_801FF768.c:
 
 auto/text_801FF814.c:
 	.text       start:0x801FF814 end:0x802006B8
+	.sdata2     start:0x80574710 end:0x80574718
 
 auto/text_802006B8.c:
 	.text       start:0x802006B8 end:0x802007B8
@@ -518,6 +564,7 @@ auto/text_80209388.c:
 auto/text_80211860.c:
 	.text       start:0x80211860 end:0x8021213C
 	.ctors      start:0x803B3190 end:0x803B3194
+	.data       start:0x8040A7C8 end:0x8040B278
 
 auto/text_8021213C.c:
 	.text       start:0x8021213C end:0x802131C4
@@ -579,6 +626,7 @@ MSL_C/text_80216158.c:
 
 MSL_C/e_pow.c:
 	.text       start:0x80221610 end:0x80221E24
+	.rodata     start:0x803CA3D8 end:0x803CA408
 
 MSL_C/texttext_80221E24.c:
 	.text       start:0x80221E24 end:0x80224880
@@ -591,27 +639,33 @@ CRI/text_80229948.c:
 
 CRI/text_80230164.c:
 	.text       start:0x80230164 end:0x80232500
+	.rodata     start:0x803CB460 end:0x803CB488
 
 CRI/text_80232500.c:
 	.text       start:0x80232500 end:0x802378A4
 
 CRI/text_802378A4.c:
 	.text       start:0x802378A4 end:0x802379C8
+	.rodata     start:0x803CC5F8 end:0x803CC628
 
 CRI/text_802379C8.c:
 	.text       start:0x802379C8 end:0x8023CD28
 
 CRI/text_8023CD28.c:
 	.text       start:0x8023CD28 end:0x8023D288
+	.rodata     start:0x803CC7C0 end:0x803CC7C8
 
 CRI/text_8023D288.c:
 	.text       start:0x8023D288 end:0x80249CF4
 
 CRI/text_80249CF4.c:
 	.text       start:0x80249CF4 end:0x8024B788
+	.rodata     start:0x803CE940 end:0x803CE9A8
+	.bss        start:0x8046C500 end:0x8046D900
 
 CRI/text_8024B788.c:
 	.text       start:0x8024B788 end:0x8024B954
+	.rodata     start:0x803CE9A8 end:0x803CE9C0
 
 CRI/text_8024B954.c:
 	.text       start:0x8024B954 end:0x8024BC74
@@ -622,9 +676,11 @@ CRI/text_8024BC74.c:
 
 CRI/text_8025DC58.c:
 	.text       start:0x8025DC58 end:0x8026B7B4
+	.rodata     start:0x803D1550 end:0x803D1600
 
 CRI/text_8026B7B4.c:
 	.text       start:0x8026B7B4 end:0x8026C168
+	.rodata     start:0x803D1648 end:0x803D16C8
 
 CRI/text_8026C168.c:
 	.text       start:0x8026C168 end:0x8026E0E8
@@ -634,6 +690,7 @@ CRI/text_8026E0E8.c:
 
 CRI/text_80276504.c:
 	.text       start:0x80276504 end:0x802813A4
+	.rodata     start:0x803D1EE0 end:0x803D1F80
 
 CRI/text_802813A4.c:
 	.text       start:0x802813A4 end:0x80289220
@@ -661,6 +718,7 @@ auto/text_802948E0.c:
 
 nw4r/snd/snd_AxVoice.cpp:
 	.text       start:0x80294920 end:0x80297694
+	.sdata2     start:0x80574FC8 end:0x80574FF0
 
 nw4r/snd/snd_AxVoiceManager.cpp:
 	.text       start:0x802976A0 end:0x80297E28 align:16
@@ -670,6 +728,8 @@ auto/text_80297E30.c:
 
 nw4r/snd/snd_BasicSound.cpp:
 	.text       start:0x802989B0 end:0x80299EB4
+	.data       start:0x804158D0 end:0x80415930
+	.sdata2     start:0x80575020 end:0x80575030
 
 auto/text_80299EC0.c:
 	.text       start:0x80299EC0 end:0x80299FC0 align:16
@@ -690,6 +750,9 @@ auto/text_802A108C.c:
 
 nw4r/snd/snd_SeqTrack.cpp:
 	.text       start:0x802A10D0 end:0x802A2528 align:16
+	.rodata     start:0x803D5638 end:0x803D5660
+	.data       start:0x80415D28 end:0x80415D38
+	.sdata2     start:0x80575100 end:0x80575130
 
 auto/text_802A2530.c:
 	.text       start:0x802A2530 end:0x802A41C4 align:16
@@ -721,12 +784,15 @@ auto/text_802A8310.c:
 
 nw4r/snd/snd_StrmPlayer.cpp:
 	.text       start:0x802A8CA0 end:0x802AB768 align:16
+	.data       start:0x80415E00 end:0x80415EB0
+	.sdata2     start:0x80575148 end:0x80575170
 
 auto/text_802AB770.c:
 	.text       start:0x802AB770 end:0x802AB864 align:16
 
 nw4r/snd/snd_StrmSound.cpp:
 	.text       start:0x802AB870 end:0x802ABE50 align:16
+	.sdata2     start:0x80575170 end:0x80575180
 
 auto/text_802ABE50.c:
 	.text       start:0x802ABE50 end:0x802ABE5C
@@ -756,6 +822,7 @@ auto/text_802B02DC.c:
 
 nw4r/snd/snd_WsdPlayer.cpp:
 	.text       start:0x802B06F0 end:0x802B1704 align:16
+	.sdata2     start:0x805751F0 end:0x80575218
 
 auto/text_802B1710.c:
 	.text       start:0x802B1710 end:0x802B1768 align:16
@@ -765,6 +832,7 @@ nw4r/snd/snd_adpcm.cpp:
 
 auto/text_802B1800.c:
 	.text       start:0x802B1800 end:0x802B2310 align:16
+	.sdata2     start:0x80575218 end:0x80575220
 
 auto/text_802B2310.c:
 	.text       start:0x802B2310 end:0x802B231C
@@ -793,9 +861,11 @@ auto/text_802B2E50.c:
 
 nw4r/ut/ut_CharWriter.cpp:
 	.text       start:0x802B2E60 end:0x802B36EC align:16
+	.sdata2     start:0x80575220 end:0x80575240
 
 auto/text_802B36F0.c:
 	.text       start:0x802B36F0 end:0x802B89E0 align:16
+	.sdata2     start:0x80575248 end:0x80575250
 
 auto/text_802B89E0.c:
 	.text       start:0x802B89E0 end:0x802B8A64
@@ -803,6 +873,7 @@ auto/text_802B89E0.c:
 
 RVL_SDK/text_802B8A64.c:
 	.text       start:0x802B8A70 end:0x802B8C90 align:16
+	.sdata2     start:0x80575258 end:0x80575260
 
 RVL_SDK/usb/usb.c:
 	.text       start:0x802B8C90 end:0x802B8EF8
@@ -812,6 +883,8 @@ RVL_SDK/text_802B8F00.c:
 
 RVL_SDK/vi/vi_802BA380.c:
 	.text       start:0x802BA380 end:0x802BBA24 align:16
+	.sdata      start:0x8056F5F8 end:0x8056F618
+	.sbss       start:0x80570240 end:0x805702F0
 
 RVL_SDK/text_802BBA30.c:
 	.text       start:0x802BBA30 end:0x802BC0FC align:16
@@ -824,18 +897,23 @@ RVL_SDK/text_802BCA50.c:
 
 RVL_SDK/vi/vi3in1.c:
 	.text       start:0x802BD4A0 end:0x802BE5A0 align:16
+	.data       start:0x80416E40 end:0x80417450
+	.sdata      start:0x8056F620 end:0x8056F630
 
 RVL_SDK/text_802BE5A0.c:
 	.text       start:0x802BE5A0 end:0x802CB6E4
+	.rodata     start:0x803D7AE0 end:0x803D7B20
 
 RVL_SDK/wpad/WPADEncrypt.c:
 	.text       start:0x802CB6F0 end:0x802CC7B0 align:16
+	.data       start:0x80417E30 end:0x80419158
 
 RVL_SDK/text_802CC7B0.c:
 	.text       start:0x802CC7B0 end:0x802D0020
 
 RVL_SDK/wud/WUD.c:
 	.text       start:0x802D0020 end:0x802D017C
+	.sdata2     start:0x80575330 end:0x80575338
 
 RVL_SDK/text_802D0180.c:
 	.text       start:0x802D0180 end:0x802D3370 align:16
@@ -859,12 +937,15 @@ RVL_SDK/arc/arc.c:
 
 RVL_SDK/axfx/AXFXReverbHi.c:
 	.text       start:0x802D43E0 end:0x802D4484 align:16
+	.sdata2     start:0x80575338 end:0x80575340
 
 RVL_SDK/axfx/AXFXReverbHiExp.c:
 	.text       start:0x802D4490 end:0x802D52B4 align:16
+	.data       start:0x8041A64C end:0x8041A7F0
 
 RVL_SDK/axfx/AXFXHooks.c:
 	.text       start:0x802D52C0 end:0x802D5304 align:16
+	.sdata      start:0x8056F698 end:0x8056F6A0
 
 RVL_SDK/base/PPCArch.c:
 	.text       start:0x802D5310 end:0x802D5530 align:16
@@ -879,15 +960,19 @@ RVL_SDK/bte/gki_time.c:
 
 RVL_SDK/bte/gki_ppc.c:
 	.text       start:0x802D6F60 end:0x802D7264 align:16
+	.bss        start:0x804AC628 end:0x804D5108
 
 RVL_SDK/bte/hcisu_h2.c:
 	.text       start:0x802D7270 end:0x802D792C align:16
+	.data       start:0x8041A96C end:0x8041A9E0
+	.sdata2     start:0x80575380 end:0x80575390
 
 RVL_SDK/text_802D7930.c:
 	.text       start:0x802D7930 end:0x802D7B88 align:16
 
 RVL_SDK/bte/uusb_ppc.c:
 	.text       start:0x802D7B90 end:0x802D8108 align:16
+	.sdata      start:0x8056F6A0 end:0x8056F6B0
 
 RVL_SDK/text_802D8110.c:
 	.text       start:0x802D8110 end:0x802D85B4 align:16
@@ -901,12 +986,17 @@ RVL_SDK/bte/bte_init.c:
 
 RVL_SDK/bte/bte_logmsg.c:
 	.text       start:0x802D86C0 end:0x802D8858 align:16
+	.sdata      start:0x8056F6E0 end:0x8056F6E8
 
 RVL_SDK/bte/bte_main.c:
 	.text       start:0x802D8860 end:0x802D89D0 align:16
+	.sdata      start:0x8056F6E8 end:0x8056F6F0
+	.sbss       start:0x80570438 end:0x80570440
 
 RVL_SDK/bte/btu_task1.c:
 	.text       start:0x802D89D0 end:0x802D8E14
+	.bss        start:0x804D89B0 end:0x804D8A38
+	.sdata      start:0x8056F6F0 end:0x8056F6F8
 
 RVL_SDK/bte/bd.c:
 	.text       start:0x802D8E14 end:0x802D8EE8
@@ -928,9 +1018,12 @@ RVL_SDK/bte/utl.c:
 
 RVL_SDK/bte/bta_dm_act.c:
 	.text       start:0x802D95A4 end:0x802DB8E0
+	.rodata     start:0x803D7C30 end:0x803D7CD8
+	.sdata2     start:0x80575398 end:0x805753A0
 
 RVL_SDK/bte/bta_dm_api.c:
 	.text       start:0x802DB8E0 end:0x802DBD4C
+	.sdata2     start:0x805753A0 end:0x805753B0
 
 RVL_SDK/bte/bta_dm_main.c:
 	.text       start:0x802DBD4C end:0x802DBEAC
@@ -939,12 +1032,16 @@ RVL_SDK/bte/bta_dm_main.c:
 
 RVL_SDK/bte/bta_dm_pm.c:
 	.text       start:0x802DBEAC end:0x802DC8C8
+	.data       start:0x8041AB58 end:0x8041ABA8
 
 RVL_SDK/bte/bta_hh_act.c:
 	.text       start:0x802DC8C8 end:0x802DE010
+	.data       start:0x8041ABA8 end:0x8041B0A0
+	.sdata      start:0x8056F6F8 end:0x8056F700
 
 RVL_SDK/bte/bta_hh_api.c:
 	.text       start:0x802DE010 end:0x802DE3E0
+	.sdata2     start:0x805753B0 end:0x805753B8
 
 RVL_SDK/bte/bta_hh_main.c:
 	.text       start:0x802DE3E0 end:0x802DE934
@@ -954,6 +1051,7 @@ RVL_SDK/bte/bta_hh_main.c:
 
 RVL_SDK/bte/bta_hh_utils.c:
 	.text       start:0x802DE934 end:0x802DECE0
+	.data       start:0x8041B3B0 end:0x8041B670
 
 RVL_SDK/bte/btm_acl.c:
 	.text       start:0x802DECE0 end:0x802E0A24
@@ -972,6 +1070,7 @@ RVL_SDK/bte/btm_discovery.c:
 
 RVL_SDK/bte/btm_inq.c:
 	.text       start:0x802E2BAC end:0x802E4644
+	.sdata2     start:0x805753B8 end:0x805753C0
 
 RVL_SDK/bte/btm_main.c:
 	.text       start:0x802E4644 end:0x802E46A0
@@ -990,6 +1089,8 @@ RVL_SDK/bte/btm_sco.c:
 
 RVL_SDK/bte/btm_sec.c:
 	.text       start:0x802E616C end:0x802E9130
+	.data       start:0x8041C23C end:0x8041CC50
+	.sdata2     start:0x805753C8 end:0x805753D0
 
 RVL_SDK/bte/btu_hcif.c:
 	.text       start:0x802E9130 end:0x802EA38C
@@ -1006,6 +1107,7 @@ RVL_SDK/bte/gap_api.c:
 
 RVL_SDK/bte/gap_conn.c:
 	.text       start:0x802EA544 end:0x802EB080
+	.sdata      start:0x8056F714 end:0x8056F720
 
 RVL_SDK/bte/gap_utils.c:
 	.text       start:0x802EB080 end:0x802EB69C
@@ -1021,6 +1123,7 @@ RVL_SDK/bte/hidd_api.c:
 
 RVL_SDK/bte/hidd_conn.c:
 	.text       start:0x802EDE20 end:0x802EDEE0
+	.rodata     start:0x803D7EB8 end:0x803D7EE0
 
 RVL_SDK/bte/hidd_mgmt.c:
 	.text       start:0x802EDEE0 end:0x802EDFA8
@@ -1030,6 +1133,7 @@ RVL_SDK/bte/hidd_pm.c:
 
 RVL_SDK/bte/hidh_api.c:
 	.text       start:0x802EE324 end:0x802EF0A4
+	.data       start:0x8041D0F0 end:0x8041D208
 
 RVL_SDK/bte/hidh_conn.c:
 	.text       start:0x802EF0A4 end:0x802F10E4
@@ -1048,9 +1152,12 @@ RVL_SDK/bte/l2c_link.c:
 
 RVL_SDK/bte/l2c_main.c:
 	.text       start:0x802F4318 end:0x802F5348
+	.data       start:0x8041E824 end:0x8041EB28
+	.bss        start:0x804DBFA0 end:0x804DC788
 
 RVL_SDK/bte/l2c_utils.c:
 	.text       start:0x802F5348 end:0x802F720C
+	.sdata      start:0x8056F720 end:0x8056F730
 
 RVL_SDK/bte/port_api.c:
 	.text       start:0x802F720C end:0x802F725C
@@ -1061,6 +1168,7 @@ RVL_SDK/bte/port_rfc.c:
 
 RVL_SDK/bte/port_utils.c:
 	.text       start:0x802F8658 end:0x802F8C30
+	.data       start:0x8041EF3C end:0x8041F088
 
 RVL_SDK/bte/rfc_l2cap_if.c:
 	.text       start:0x802F8C30 end:0x802F9564
@@ -1084,6 +1192,8 @@ RVL_SDK/bte/rfc_ts_frames.c:
 
 RVL_SDK/bte/rfc_utils.c:
 	.text       start:0x802FCEBC end:0x802FD69C
+	.rodata     start:0x803D7EE0 end:0x803D7FE0
+	.data       start:0x8041F880 end:0x8041F910
 
 RVL_SDK/bte/sdp_api.c:
 	.text       start:0x802FD69C end:0x802FE504
@@ -1098,6 +1208,8 @@ RVL_SDK/bte/sdp_discovery.c:
 
 RVL_SDK/bte/sdp_main.c:
 	.text       start:0x80300448 end:0x80300FB4
+	.data       start:0x8041FB54 end:0x8041FEB8
+	.bss        start:0x804DCBA0 end:0x804E1200
 
 RVL_SDK/bte/sdp_server.c:
 	.text       start:0x80300FB4 end:0x80301CC4
@@ -1115,6 +1227,7 @@ RVL_SDK/db/db.c:
 
 RVL_SDK/dsp/dsp.c:
 	.text       start:0x80302E10 end:0x80302F30
+	.sdata      start:0x8056F740 end:0x8056F748
 
 RVL_SDK/text_80302F30.c:
 	.text       start:0x80302F30 end:0x803030AC
@@ -1124,15 +1237,19 @@ RVL_SDK/dsp/dsp_debug.c:
 
 RVL_SDK/text_80303100.c:
 	.text       start:0x80303100 end:0x80303998
+	.data       start:0x80420088 end:0x804201C8
 
 RVL_SDK/dvd/dvdfs.c:
 	.text       start:0x803039A0 end:0x80304438 align:16
+	.sdata      start:0x8056F748 end:0x8056F758
 
 RVL_SDK/text_80304440.c:
 	.text       start:0x80304440 end:0x80304848 align:16
 
 RVL_SDK/dvd/dvd.c:
 	.text       start:0x80304850 end:0x80306568 align:16
+	.bss        start:0x804E1200 end:0x804E5EB0
+	.sdata      start:0x8056F758 end:0x8056F770
 
 RVL_SDK/text_80306570.c:
 	.text       start:0x80306570 end:0x80306704 align:16
@@ -1188,6 +1305,7 @@ RVL_SDK/text_8030C6E0.c:
 
 RVL_SDK/esp/esp.c:
 	.text       start:0x8030CA00 end:0x8030CF48 align:16
+	.sdata      start:0x8056F790 end:0x8056F7A0
 
 RVL_SDK/text_8030CF50.c:
 	.text       start:0x8030CF50 end:0x8030D020 align:16
@@ -1212,12 +1330,14 @@ RVL_SDK/gx/GXInit.c:
 
 RVL_SDK/gx/GXFifo.c:
 	.text       start:0x803117F0 end:0x80312058
+	.data       start:0x804222A0 end:0x804222D0
 
 RVL_SDK/text_80312060.c:
 	.text       start:0x80312060 end:0x80312380 align:16
 
 RVL_SDK/gx/GXAttr.c:
 	.text       start:0x80312380 end:0x80312EC4
+	.sdata      start:0x8056F7C0 end:0x8056F7D0
 
 RVL_SDK/text_80312ED0.c:
 	.text       start:0x80312ED0 end:0x80313764 align:16
@@ -1230,6 +1350,7 @@ RVL_SDK/text_80313D10.c:
 
 RVL_SDK/gx/GXFrameBuf.c:
 	.text       start:0x80313EE0 end:0x80314728 align:16
+	.sdata2     start:0x805758C0 end:0x805758D0
 
 RVL_SDK/gx/GXLight.c:
 	.text       start:0x80314730 end:0x80314B74 align:16
@@ -1262,6 +1383,7 @@ HBM/text_80317BB0.c:
 
 HBM/text_80319690.c:
 	.text       start:0x80319690 end:0x8031A2A0
+	.bss        start:0x804E71B0 end:0x804E7348
 
 HBM/text_8031A2A0.c:
 	.text       start:0x8031A2A0 end:0x8031C150
@@ -1311,6 +1433,7 @@ auto/text_8032F1B0.c:
 auto/text_8032F1C4.c:
 	.text       start:0x8032F1D0 end:0x80337B20 align:16
 	.rodata     start:0x803D84D0 end:0x803D8538
+	.data       start:0x80425338 end:0x80425368
 
 auto/text_80337B20.c:
 	.text       start:0x80337B20 end:0x80337BC4
@@ -1319,6 +1442,7 @@ auto/text_80337B20.c:
 HBM/text_80337BC4.c:
 	.text       start:0x80337BD0 end:0x8033AC50 align:16
 	.rodata     start:0x803D8538 end:0x803D8598
+	.bss        start:0x804E7428 end:0x804E7FB0
 
 HBM/midi_parser.c:
 	.text       start:0x8033AC50 end:0x8033B550
@@ -1396,6 +1520,7 @@ RVL_SDK/os/OSCache.c:
 
 RVL_SDK/os/OSContext.c:
 	.text       start:0x8034C200 end:0x8034CAD8 align:16
+	.data       start:0x80428110 end:0x804282F0
 
 RVL_SDK/os/OSError.c:
 	.text       start:0x8034CAE0 end:0x8034D22C align:16
@@ -1467,9 +1592,11 @@ RVL_SDK/os/OSPlayRecord.c:
 
 RVL_SDK/os/OSStateFlags.c:
 	.text       start:0x80355EA0 end:0x803560B8 align:16
+	.data       start:0x804353A8 end:0x804353D0
 
 RVL_SDK/os/OSNet.c:
 	.text       start:0x803560C0 end:0x80356174 align:16
+	.data       start:0x804353D0 end:0x80435490
 
 RVL_SDK/text_80356180.c:
 	.text       start:0x80356180 end:0x80356238 align:16
@@ -1492,6 +1619,8 @@ RVL_SDK/pad/Pad.c:
 
 RVL_SDK/text_80357380.c:
 	.text       start:0x80357380 end:0x80357C38 align:16
+	.data       start:0x80435848 end:0x804358E0
+	.sdata      start:0x8056FA78 end:0x8056FA88
 
 RVL_SDK/sc/scsystem.c:
 	.text       start:0x80357C40 end:0x80358684 align:16
@@ -1540,6 +1669,7 @@ RVL_SDK/text_8035C560.c:
 
 Izumi/text_8035DB80.c:
 	.text       start:0x8035DB80 end:0x80365A94
+	.rodata     start:0x803D8788 end:0x803D87B8
 
 auto/text_80365A94.c:
 	.text       start:0x80365A94 end:0x80366F68
@@ -1547,6 +1677,7 @@ auto/text_80365A94.c:
 
 auto/text_80366F68.c:
 	.text       start:0x80366F68 end:0x803698A0
+	.sdata2     start:0x80575A48 end:0x80575A60
 
 auto/text_803698A0.c:
 	.text       start:0x803698A0 end:0x80369938
@@ -1560,6 +1691,9 @@ auto/text_80372610.c:
 
 auto/text_80375B94.c:
 	.text       start:0x80375B94 end:0x8038669C
+	.rodata     start:0x803D9FC8 end:0x803DA058
+	.data       start:0x80439428 end:0x80439560
+	.bss        start:0x80510450 end:0x80510670
 
 auto/text_8038669C.c:
 	.text       start:0x8038669C end:0x803866D0
@@ -1567,6 +1701,8 @@ auto/text_8038669C.c:
 
 auto/text_803866D0.c:
 	.text       start:0x803866D0 end:0x803AF6FC
+	.rodata     start:0x803DB7D0 end:0x803DB860
+	.data       start:0x80439B68 end:0x80439C88
 
 auto/text_803AF6FC.c:
 	.text       start:0x803AF6FC end:0x803AF7D8

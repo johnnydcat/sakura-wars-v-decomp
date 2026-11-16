@@ -9324,7 +9324,15 @@ forward+=8;
 }
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
-void fn_8026B588(f64 *arg0, f64 *arg1, f64 mtx[8][8]) {
+void fn_8026B594(f64 *arg0, f64 *arg1, f64 mtx[8][8]);
+
+/* The forward DCT: the worker below with the file's coefficient table (lbl_80473A58). */
+void fn_8026B588(f64 *arg0, f64 *arg1) {
+    extern f64 lbl_80473A58[8][8];
+    fn_8026B594(arg0, arg1, lbl_80473A58);
+}
+
+void fn_8026B594(f64 *arg0, f64 *arg1, f64 mtx[8][8]) {
 extern const f64 lbl_803D1640[];
 f64 tmp[64];
 s32 i,j,k;
