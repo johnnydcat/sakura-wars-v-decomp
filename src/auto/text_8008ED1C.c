@@ -20,24 +20,26 @@ static inline void Entry_setVec(Entry8008ED1C *e, const Vec3f *v) {
     e->v = *v;
 }
 
-typedef struct {
-    u8 pad0[0x18];
-    Entry8008ED1C entries[7];
-    u8 pad1[0x7C];
-    Vec3f src[6];
-} Data8008ED1C;
-
-extern Data8008ED1C lbl_803EA488;
+static u8 lbl_803EA488[0x18] = { 1 };
+static Table8008ED1C lbl_803EA4A0 = { { { { 1 } } } };
+static Vec3f lbl_803EA5A8 = { 1.0f, 1.0f, 1.0f };
+static Vec3f lbl_803EA5B4 = { 1.0f, 1.0f, 1.0f };
+static Vec3f lbl_803EA5C0 = { 1.0f, 1.0f, 1.0f };
+static Vec3f lbl_803EA5CC = { 1.0f, 1.0f, 1.0f };
+static Vec3f lbl_803EA5D8 = { 1.0f, 1.0f, 1.0f };
+static Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
 extern const Vec3f lbl_803C9750;
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 void fn_8008ED1C(void) {
-lbl_803EA488.entries[0].v = lbl_803EA488.src[0];
-lbl_803EA488.entries[1].v = lbl_803EA488.src[1];
-lbl_803EA488.entries[2].v = lbl_803EA488.src[2];
-lbl_803EA488.entries[3].v = lbl_803EA488.src[3];
-lbl_803EA488.entries[4].v = lbl_803EA488.src[4];
-lbl_803EA488.entries[5].v = lbl_803EA488.src[5];
-lbl_803EA488.entries[6].v = lbl_803C9750;
+lbl_803EA4A0.entries[0].v = lbl_803EA5A8;
+lbl_803EA4A0.entries[1].v = lbl_803EA5B4;
+lbl_803EA4A0.entries[2].v = lbl_803EA5C0;
+lbl_803EA4A0.entries[3].v = lbl_803EA5CC;
+lbl_803EA4A0.entries[4].v = lbl_803EA5D8;
+lbl_803EA4A0.entries[5].v = lbl_803EA5E4;
+lbl_803EA4A0.entries[6].v.x = lbl_803C9750.x;
+lbl_803EA4A0.entries[6].v.y = lbl_803C9750.y;
+lbl_803EA4A0.entries[6].v.z = lbl_803C9750.z;
 }
