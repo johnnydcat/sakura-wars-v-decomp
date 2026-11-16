@@ -4979,7 +4979,6 @@ extern "C" void fn_8023FDC0(void *arg) {
     }
 }
 #pragma cplusplus reset
-static inline u8 *fn_8023FF6C_ptr(void *p) { return (u8 *)p; }
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 Ret80240B80 fn_80240B80();
 #pragma use_lmw_stmw on
