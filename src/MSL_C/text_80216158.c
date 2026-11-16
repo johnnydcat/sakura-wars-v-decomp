@@ -3848,7 +3848,6 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
 #undef hex_value
 #undef ReadProc
 }
-#pragma pop
 
 void fn_8021DA4C(s32 str) {
     f64 fn_8021C728();
