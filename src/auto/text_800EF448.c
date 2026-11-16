@@ -18656,10 +18656,9 @@ s32 fn_8010E1D8(void *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma scheduling 7450
 #pragma opt_common_subs off
-extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
+extern "C" s32 fn_8010E278(void *arg0, void *arg1, s32 arg2) {
     extern const f32 lbl_80572780;
     extern void *lbl_8056FF68;
-    void *arg0 = (void *) self;
     void *table;
     u32 index;
     s32 value;
@@ -18709,7 +18708,7 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
         M2C_FIELD(lbl_8056FF68, s32 *, 0x244) = 1;
     }
     fn_8000ECA8(lbl_803BCBA0);
-    return self;
+    return (s32) arg0;
 }
 #pragma opt_common_subs reset
 #pragma scheduling reset
