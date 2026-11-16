@@ -109,7 +109,7 @@ static inline void SnapshotPadSample(void *dst,const void *src){
 }
 s32 fn_8037FB84(void *arg0, s32 arg1, f32 *arg2, f32 *arg3);
 static inline void UpdatePadSample(u8 *p){
- f32 x,y;
+ f32 y,x;
  SnapshotPadSample(p+0x68,p+0x490);
  M2C_FIELD(p,s32*,0x120)=fn_8037FB84(p+0x490,M2C_FIELD(p,s32*,0x3090),&x,&y);
  M2C_FIELD(p,f32*,0x118)=x;M2C_FIELD(p,f32*,0x11C)=y;
@@ -7487,7 +7487,6 @@ s32 fn_8037FF10(void *arg0) {
  s32 fn_8038068C(void*);
  extern u8 lbl_805106A0[],lbl_803DA708[];
  extern const f32 lbl_80575830,lbl_80575834;
- f32 x,y;
  s32 result,i;
  u32 all;
  u32 linked;
@@ -7530,9 +7529,7 @@ s32 fn_8037FF10(void *arg0) {
  switch(status){
  case -7:break;
  case 0:
- SnapshotPadSample((u8*)arg0+0x68,(u8*)arg0+0x490);
- M2C_FIELD(arg0,s32*,0x120)=fn_8037FB84((u8*)arg0+0x490,M2C_FIELD(arg0,s32*,0x3090),&x,&y);
- M2C_FIELD(arg0,f32*,0x118)=x;M2C_FIELD(arg0,f32*,0x11C)=y;
+ UpdatePadSample((u8*)arg0);
  break;
  case -1:
  ResetSnapshotPadSample((u8*)arg0+0x68,(u8*)arg0+0x490);
