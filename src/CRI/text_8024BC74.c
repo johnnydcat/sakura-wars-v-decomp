@@ -7430,22 +7430,6 @@ static inline u8 *Unk80251D28_Sub(void) {
 static inline u8 *Unk80251D28_SubOf(u8 *g) {
     return g + 0x10;
 }
-static inline s32 Unk80251D28_Poll(u8 *p) {
-    s32 *entry;
-    s32 i, count;
-    entry = (s32 *) (p + 0x70);
-    count = 0;
-    i = 0;
-    do {
-        if (*entry == 1) {
-            fn_80251514(entry);
-            count++;
-        }
-        i++;
-        entry = (s32 *) ((u8 *) entry + 0x690);
-    } while (i < 8);
-    return count;
-}
 
 #pragma opt_propagation off
 #pragma optimization_level 2
