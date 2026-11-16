@@ -4551,8 +4551,8 @@ void fn_8023AC24(void *arg0);
 void fn_8023AC24(void *arg0) {
     void fn_8023A97C(void *);
     void fn_8023C20C(s32);
-    M2C_UNK fn_8023C3CC(s32);
-    s8 state = M2C_FIELD(arg0, s8 *, 9);
+         M2C_UNK fn_8023C3CC();
+     s8 state = M2C_FIELD(arg0, s8 *, 9);
 
     if (state == 2) {
         fn_8023A97C(arg0);
