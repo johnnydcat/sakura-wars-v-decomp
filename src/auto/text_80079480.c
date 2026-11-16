@@ -779,14 +779,14 @@ void fn_8007AE78(void *arg0) {
 #pragma dont_inline off
 static inline void fn_8007AFAC_finish(void *arg0, s32 index) {
     void fn_8009429C(void *, s32 *);
-    s32 sp8;
+    struct { s32 value; } sp8;
     M2C_FIELD(arg0, s32 *, 0x58)++;
     M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (s8) M2C_FIELD(arg0, s32 *, 0xA4);
     M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (s16) M2C_FIELD(arg0, s32 *, 0xAC);
     ((struct { u32 pad : 16; u32 done : 1; u32 rest : 15; } *) ((u8 *) arg0 + 4))->done = 1;
     M2C_FIELD(arg0, s32 *, 0x20C) = index;
-    sp8 = index;
-    fn_8009429C(arg0, &sp8);
+    sp8.value = index;
+    fn_8009429C(arg0, &sp8.value);
 }
 
 #pragma push
@@ -954,7 +954,6 @@ void fn_8007AFAC(void *arg0) {
         } else {
             fn_80079CF0(arg0);
         }
-        M2C_FIELD(arg0, s32 *, 0x58)++;
         fn_8007AFAC_finish(arg0, 0);
         break;
     }
