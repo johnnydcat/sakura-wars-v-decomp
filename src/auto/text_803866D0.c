@@ -5546,7 +5546,7 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
     V4 t;
     Mtx34 mtx;
     Cam cam;
-    s32 i;
+    u32 i;
     f32 *out;
     u32 n21, n22;
     u32 all, flags;
@@ -5581,11 +5581,11 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
         s32 r9;
         s32 r8;
         s32 r7;
-        s32 r2;
-        s32 r3;
-        s32 r4;
-        s32 r5;
         s32 r6;
+        s32 r5;
+        s32 r4;
+        s32 r3;
+        s32 r2;
         s32 r1;
         s32 r0;
         f32 a15;
@@ -8091,9 +8091,9 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     u32 c;
     f32 tmp;
     struct { f32 value; } blend;
-    f32 *uv;
     u8 *seq;
     u8 *frame;
+    f32 *uv;
     u8 *node;
     u32 flags;
     u8 *anim;
@@ -18362,7 +18362,7 @@ return 1;
 #pragma scheduling reset
 
 s32 fn_803AA360(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) {
-    s32 fn_803A9C20(s32, s32, s32, const u8 *, s32);
+    s32 fn_803A9C20();
     u32 kind;
     u32 v;
 
