@@ -1,17 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void Store4_8006164C(void *p, f32 a, f32 b, f32 c, f32 d) {
-    M2C_FIELD(p, f32 *, 0) = a;
-    M2C_FIELD(p, f32 *, 4) = b;
-    M2C_FIELD(p, f32 *, 8) = c;
-    M2C_FIELD(p, f32 *, 0xC) = d;
-}
-#pragma pop
-
 void fn_8039F0F0(f32, f32, const char *, ...);
 #pragma push
 #pragma dont_inline off
@@ -33003,7 +32992,7 @@ void fn_800537EC(void *); s32 fn_80053948(void *); s32 fn_800539CC(void *);
 s32 fn_8037D2CC(s32,s32,s32); f32 fn_80381560(s32);
 u32 offset; f32 *values; f32 *previous;
 void *initial;void *data; struct {void *p;} typeData; void *tail;
-const f32 *p;
+f32 *p;
 u32 startFrame, endFrame;
 s32 kind,i,count; s32 trackIndex; s32 allocationSize;
 f32 duration; f32 frameTime;
@@ -33079,9 +33068,9 @@ if(!fn_800539CC(arg0))goto fail;
 count=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),u32*,0));
 for(trackIndex=0;trackIndex<count;trackIndex++){
 p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[trackIndex],f32**,4);
-frameTime=ReadSwapF32((f32 *)p);
+frameTime=SwapF32p_8004747C(p);
 if(frameTime<0.0f)goto fail;
-frameTime=ReadSwapF32((f32 *)p);
+frameTime=ReadSwapF32(p);
 M2C_FIELD(arg0,f32*,0xA4)+=frameTime;
 }
 tail=M2C_FIELD(arg0,void**,0x2C);
