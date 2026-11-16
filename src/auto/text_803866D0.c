@@ -12816,6 +12816,41 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_store_scheduling off
 #pragma opt_prologue reset
 #pragma opt_lifetimes reset
+static inline void fn_8039EF84_apply(f32 *arg0, s32 arg1, f32 time, f32 scale) {
+ s32 index;
+ f32 temp1;
+ union {u32 i; f32 f;} swap1;
+ f32 temp2;
+ union {u32 i; f32 f;} swap2;
+ u64 bits=M2C_FIELD(arg1,u64*,0);
+ s32 *curves=M2C_FIELD(arg1,s32**,8);
+ f32 *values=M2C_FIELD(arg1,f32**,12);
+ fn_8039ADDC(&index,&time);
+ if(curves==0) {
+ while(bits != 0) {
+ if(bits & 0x8000000000000000ULL) {
+ temp1=*values;
+ swap1.i=__lwbrx(&temp1,0);
+ *arg0=swap1.f;
+ values++;
+ }
+ bits <<= 1; arg0++;
+ }
+ } else {
+ while(bits != 0) {
+ if(bits & 0x8000000000000000ULL) {
+ temp2=*values;
+ swap2.i=__lwbrx(&temp2,0);
+ *arg0=swap2.f;
+ {s32 curve=*curves;
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,scale);
+ }
+ curves++; values++;
+ }
+ bits <<= 1; arg0++;
+ }
+ }
+}
 #pragma push
 #pragma opt_store_scheduling on
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
