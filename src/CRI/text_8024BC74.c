@@ -7358,12 +7358,6 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 }
 #pragma pop
 
-static inline void fn_80251C54_tail(u8 *p, s32 a, s32 b) {
-    M2C_FIELD(p, s32 *, 0x38) = a;
-    M2C_FIELD(p, s32 *, 0x3C) = b;
-    M2C_FIELD(p, s32 *, 0x34F0) = b;
-}
-
 #pragma push
 #pragma global_optimizer off
 #pragma cplusplus off
@@ -7398,9 +7392,7 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
-    M2C_FIELD(p, s32 *, 0x34F0) = 0;
+    fn_80251C54_tail(p, 1, 0);
 }
 #pragma pop
 #pragma opt_store_scheduling reset
