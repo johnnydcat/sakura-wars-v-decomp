@@ -17640,6 +17640,15 @@ void fn_801424EC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) &= 0x9FFFFFFF;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma inline all
+#pragma inline_max_size 1000
+static inline u8 *SwapAdd80142588(u8 *base, u32 v) {
+    return base + __rlwimi(__rlwimi(__rlwimi(v << 24, v, 8, 8, 15), v, 24, 16, 23), v, 8, 24, 31);
+}
+#pragma pop
+
 #pragma cplusplus on
 extern "C" s32 fn_80142588(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 extern char lbl_803BF788[];
@@ -18719,9 +18728,12 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
+ s32 s;
  map=M2C_FIELD(arg0,void **,0x34);
- {s32 cx=arg1; s32 r=arg3; xmin=cx-r; xmax=cx+r;}
- if(!M2C_FIELD(map,s32 *,0x7C)) {
+ xmin=arg1-arg3;
+ s=arg1+arg3;
+ xmax=s;
+ if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
@@ -20823,14 +20835,12 @@ void *mark4;
 void *mark5;
 void *mark6;
 void *mark7;
-s32 b,a; s32 e,d,c,sum,hi,lo; void **list; u8 *entry; void *target,*obj;
+s32 b,a; s32 e,d,c,sum,hi,lo; u8 *entry; void *target,*obj;
 if(M2C_FIELD(arg0,s32*,0x19C)==6 && M2C_FIELD(arg0,s32*,0x48)==2) {
 entry=(u8*)&lbl_80401440[M2C_FIELD(arg0,s32*,0x198)];
-list=M2C_FIELD(arg0,void***,0x60);
-lo=M2C_FIELD(entry,s32*,0x14)*2;
 hi=M2C_FIELD(entry,s32*,0x20)+M2C_FIELD(entry,s32*,0x1C);
-lo=M2C_FIELD(entry,s32*,0xC)+lo;
-target=list[hi+lo+1];
+lo=M2C_FIELD(entry,s32*,0xC)+M2C_FIELD(entry,s32*,0x14)*2;
+target=M2C_FIELD(arg0,void***,0x60)[hi+lo+1];
 if(fn_8014924C(arg0,0,2)) {
 hi=M2C_FIELD(entry,s32*,0x24)+M2C_FIELD(entry,s32*,0x20);
 lo=M2C_FIELD(entry,s32*,0xC)+M2C_FIELD(entry,s32*,0x14)*2;
