@@ -19046,14 +19046,13 @@ s32 fn_801C1074(void *,void *);
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 Variant a,b;
-s32 id,x;
+s32 id; struct { s32 n; } countX;
 void *other;
 s32 checkPartner=arg3;
 s32 paired=arg1;
 void *actor=arg0;
 s32 index,y;
-struct { void *p; } weights;
-void *left,*right,*stats,*obj,*result;
+void *left,*right,*stats,*table,*obj,*result;
 s32 count,adjust;
 s16 value,rem,step;
 if(fn_801C128C(actor)) return 0;
@@ -19093,23 +19092,23 @@ rem=value%step;
 adjust=rem?rem:step;
 if((s16)((s16)(value+(step-adjust))/step)<=0) return 0;
 if(M2C_FIELD(actor,s16*,0x74)<M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),s16*,0x254)) return 0;
-x=((s32 (*)(s32))fn_801A21C8)(id);
+countX.n=((s32 (*)(s32))fn_801A21C8)(id);
 stats=M2C_FIELD(lbl_8056FFBC,void**,0x50);
-if(x<M2C_FIELD(stats,s32*,0x34)) return 0;
-weights.p=(u8*)stats+0x998;
-if(!weights.p) return 0;
+if(countX.n<M2C_FIELD(stats,s32*,0x34)) return 0;
+table=(u8*)stats+0x998;
+if(!table) return 0;
 index=id*16;
 fn_800A6B68(&a,1,index+7);
-if(a.type==0) x=a.value.i;
-else if(a.type==1) x=(s32)a.value.f;
-else x=0;
+if(a.type==0) countX.n=a.value.i;
+else if(a.type==1) countX.n=(s32)a.value.f;
+else countX.n=0;
 if((u8*)&a+4) { obj=a.obj; if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0); }
 fn_800A6B68(&b,1,index+8);
 if(b.type==0) y=b.value.i;
 else if(b.type==1) y=(s32)b.value.f;
 else y=0;
 if((u8*)&b+4) { obj=b.obj; if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0); }
-if(M2C_FIELD(weights.p,s32*,4)*x+M2C_FIELD(weights.p,s32*,8)*y<M2C_FIELD(weights.p,s32*,0)) return 0;
+if(M2C_FIELD(table,s32*,4)*countX.n+M2C_FIELD(table,s32*,8)*y<M2C_FIELD(table,s32*,0)) return 0;
 if(paired) {
 if(checkPartner) {
 step=M2C_FIELD(actor,s16*,0x7E);
@@ -22264,7 +22263,7 @@ void fn_801AE7EC(void *arg0) {
         return;
     }
     fn_801ABB94(arg0);
-    ((void (*)(void *))fn_801AB478)(arg0);
+    fn_801AB478((s32) arg0);
 }
 void *fn_801AE838(void *arg0, void *arg1) {
     M2C_UNK fn_801AB1EC();
