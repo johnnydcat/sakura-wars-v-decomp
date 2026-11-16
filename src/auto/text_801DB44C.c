@@ -2,6 +2,11 @@
 #include "common.h"
 
 static inline s32 TimerCompleteC8B0(void *p) { return M2C_FIELD(p,f32*,0x3c) >= M2C_FIELD(p,f32*,0x38); }
+static inline s32 WrapAngle_801DD7E4(s32 v) {
+    while (v > 0x8000) v -= 0x10000;
+    while (v < -0x8000) v += 0x10000;
+    return v;
+}
 typedef struct EntryDBF30 { u32 id, flags; char *name; u8 data[20]; } EntryDBF30;
 typedef struct ColorVertex { f32 x, y, z; u32 color; } ColorVertex;
 #define ANGLE_SIGN (~0x7FFFFFFF)
@@ -89,8 +94,6 @@ extern "C" M2C_UNK fn_800121FC(void *);
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_propagation off
-#pragma opt_lifetimes off
 void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, void *arg7) {
     void fn_80096D40(s32, s32, f32 *);
     void fn_80096DC8(s32, s32, s32 *, s32 *);
@@ -981,7 +984,7 @@ while(d< -0x8000)d+=0x10000;
             }
             M2C_FIELD(o, u32 *, 0x54) = (M2C_FIELD(o, u32 *, 0x54) | 0x80000) & ~0x10000000;
         } else {
-            lo = (u16)(lo+0x8000);
+            lo = (lo + 0x8000) & 0xFFFF;
             M2C_FIELD(o, u32 *, 0x54) &= ~0x80000;
             hi = (u16)(hi+0x8000);
             cur.value = M2C_FIELD(o, s32 *, 0x20);
