@@ -10647,7 +10647,7 @@ void fn_80249358(void) {
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
 static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
-    OSCreateThread(th, fn, 0, stackEnd + size, size, prio, 1);
+    OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
 }
 #pragma global_optimizer off
 #pragma cplusplus off
