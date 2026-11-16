@@ -3086,10 +3086,10 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 a;
-    u16 b;
     u16 spA;
     u16 sp8;
+    u16 a;
+    u16 b;
     s32 i;
     u16 *p;
 
@@ -6542,7 +6542,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
     mask = arg3 & 3;
-    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + (((arg4 & 3) << 1) << 1))) * (arg0 >> 3);
+    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 >> 3);
 }
 #pragma global_optimizer reset
 
@@ -12758,21 +12758,27 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 
 #pragma opt_prologue reset
 #pragma opt_lifetimes reset
+static inline f32 CurveEval8039EF84(s32 curve, f32 time, s32 input, f32 scale) {
+ return fn_8039EDB4((CurveArg8039EDB4)curve, input, time, scale);
+}
 #pragma push
 #pragma opt_store_scheduling off
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
-#pragma opt_store_scheduling on
- f32 *arg0=(f32*)dst;
  struct {s32 value;} index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
- f32 t=time;
+ f32 t;
  f32 s=scale;
- u64 bits=M2C_FIELD(arg1,u64*,0);
- s32 *curves=M2C_FIELD(arg1,s32**,8);
- f32 *values=M2C_FIELD(arg1,f32**,12);
+ f32 *arg0=(f32*)dst;
+ u64 bits;
+ s32 *curves;
+ f32 *values;
+ t=time;
+ bits=M2C_FIELD(arg1,u64*,0);
+ curves=M2C_FIELD(arg1,s32**,8);
+ values=M2C_FIELD(arg1,f32**,12);
  fn_8039ADDC(&index.value,&t);
  if(curves==0) {
  while(bits != 0) {
@@ -12798,7 +12804,6 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  bits <<= 1; arg0++;
  }
  }
-#pragma opt_store_scheduling off
 }
 #pragma pop
 
