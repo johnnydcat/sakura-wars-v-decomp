@@ -4,6 +4,7 @@ extern const f32 lbl_803D84A0[];
 extern u16 lbl_80424088[];
 #pragma cplusplus on
 struct Rect32 { f32 l,t,r,b; Rect32() {} Rect32(f32 a,f32 c,f32 d,f32 e):l(a),t(c),r(d),b(e) {} void Set(f32 a,f32 c,f32 d,f32 e) { l=a; t=c; r=d; b=e; } };
+static inline void SetPenRect32(Rect32 *r, f32 x) { f32 z=lbl_803D84A0[0]; r->l=x; r->t=z; r->r=z; r->b=z; }
 struct Reader32 { u16 *p; u16 (Reader32::*next)(); };
 struct Context32 { void *writer; u16 *p; s32 a,b,first; };
 struct Font32 {
@@ -463,7 +464,8 @@ extern "C" void fn_8032BD70(void *arg0) {
 }
 #pragma fp_contract reset
 
-#pragma cplusplus on
+#pragma push
+#pragma opt_lifetimes off
 extern "C" s32 fn_8032C490(f32 *arg0,void *writer,u16 *start,s32 count,u8 *overflow,f32 limit) {
 Rect32 *out=(Rect32 *)arg0;
 Context32 ctx={writer,start,0,0,0};
@@ -471,17 +473,16 @@ Reader32 reader;
 Rect32 saved,rect;
 u16 (Reader32::*next)()=fn_8032FA00(writer)->next;
 s32 spaced=0;u16 *previous=0;f32 x=lbl_803D84A0[0];
-f32 z;
 reader.p=(u16 *)spaced;reader.next=next;
 out->l=x;out->r=x;
 f32 h=fn_80335280(writer);f32 zero=lbl_803D84A0[0];out->t=zero>h?h:zero;
 h=fn_80335280(writer);out->b=lbl_803D84A0[0]<h?h:lbl_803D84A0[0];
 *overflow=0;reader.p=start;saved=*out;
 u16 ch=(reader.*reader.next)();
-z=lbl_803D84A0[0];
 while(reader.p-start<=count) {
 if((s32)ch<32) {
-rect.l=x;rect.t=z;rect.r=z;rect.b=z;
+f32 z=lbl_803D84A0[0];
+rect.Set(x,z,z,z);
 ctx.p=reader.p;ctx.first=!spaced;
 fn_80330A30(writer,x);
 s32 result=fn_803353B0(writer)->process(&rect,ch,&ctx);
@@ -510,7 +511,7 @@ previous=reader.p;ch=(reader.*reader.next)();saved=*out;
 if(*overflow && previous){*out=saved;return previous-start;}
 return reader.p-start;
 }
-#pragma cplusplus reset
+#pragma pop
 
 #pragma cplusplus on
 extern "C" void fn_8032C8E0(Base8032B814 *arg0, s32 arg1) {
