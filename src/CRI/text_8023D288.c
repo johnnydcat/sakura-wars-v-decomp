@@ -8772,7 +8772,7 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
     counts[5] = 0;
 }
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
 #pragma global_optimizer off
 #pragma peephole off
 #pragma opt_propagation off
