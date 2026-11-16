@@ -902,7 +902,11 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  s32 i;
  void *node, *p;
  s32 tag;
- if(!fn_803251B0(arg1,0x524C5954))return 0;
+ u32 magic;
+ void *sig;
+ magic=0x524C5954;
+ sig=arg1;
+ if(!fn_803251B0(sig,magic))return 0;
  {
  res.a=0;res.b=0;res.c=0;res.d=arg2;
  parent=0;last=0;group=0;depth=0;
@@ -1353,9 +1357,9 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     b12 = c.b12;
     b23 = c.b23;
     nj = 3;
+    b27 = -(s32)c.b27 < 0;
     b25 = -(s32)c.b25 < 0;
     b24 = c.b24;
-    b27 = -(s32)c.b27 < 0;
     if (njr <= 3) nj = njr;
     ntr = c.ntr;
     nt = 4;
@@ -1686,16 +1690,19 @@ u8 *fn_80328CA0(BitObj *arg0) {
 }
 
 #pragma push
+#pragma dont_inline off
+static inline s32 Sum80328CC0(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, s32 base) {
+    return ((d + e) + (b + c)) + (a * 0x14 + (f + g)) + (base + (h + i));
+}
+#pragma pop
+
+#pragma push
 #pragma opt_common_subs off
 s32 fn_80328CC0(void *arg0) {
     u32 v;
-    s32 a, b, c;
 
     v = M2C_FIELD(arg0, u32 *, 0x4C);
-    b = ((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0));
-    a = (((v >> 4) & 4) + ((v >> 6) & 4)) + (((v >> 12) & 4) + ((v >> 5) & 4));
-    c = M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4));
-    return a + b + c;
+    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
 }
 #pragma pop
 
@@ -1876,8 +1883,8 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     s32 argCopy;
     s32 k0, k1, k2, k3;
     u32 f;
-    u8 *base;
-    u8 *p;
+    const u8 *base;
+    const u8 *p;
     s32 ok, both, ret, any, anyTex;
     u32 i;
     s32 r;
