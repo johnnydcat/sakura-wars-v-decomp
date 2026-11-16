@@ -8910,7 +8910,6 @@ state->callbacks[1].fn(((HookCallback *)lbl_80460E58)->arg);
 }
 return result;
 }
-#pragma opt_propagation on
 #pragma pop
 
 #pragma push
