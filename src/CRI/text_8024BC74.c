@@ -1,5 +1,6 @@
 /* Functions from 0x8024BC74 to 0x8025DC58, a part of text_8024B788.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+typedef struct CriScanResult59358 { s32 result; s32 found; } CriScanResult59358;
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -7359,6 +7360,7 @@ void fn_80251C54(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
+    s32 zero;
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
     M2C_FIELD(p, s32 *, 0x5C) = 0;
@@ -7373,9 +7375,10 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
+    zero = 0;
     M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x34F0) = 0;
+    M2C_FIELD(p, s32 *, 0x3C) = zero;
+    M2C_FIELD(p, s32 *, 0x34F0) = zero;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -9519,9 +9522,8 @@ s32 fn_80255568(void) {
 void fn_80255570(s32 arg0);
 #pragma cplusplus reset
 void fn_80255570(s32 arg0) {
-typedef struct { u16 masks[16]; s8 zigzag[64]; s8 quant[64]; u8 shift[32]; } JpegTbl;
 extern u8 lbl_80471DA8[];
-extern const JpegTbl lbl_803D1258;
+extern const u8 lbl_803D1258[];
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_804739E4,lbl_804739E8,lbl_804739EC,lbl_804739F0,lbl_804739F4,lbl_804739F8;
@@ -9530,17 +9532,17 @@ M2C_UNK memcpy(void*,const void*,u32);
 void fn_802864A0(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
-const JpegTbl *perm;
+const u8 *perm;
 u8 *work;
 const s8 *t1;
 const s8 *t2;
 s32 off;
 struct { s32 n; } index;
 work=lbl_80471DA8;
-perm=&lbl_803D1258;
+perm=lbl_803D1258;
 for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
-t1=perm->zigzag;
-t2=perm->quant;
+t1=(const s8*)(perm+0x20);
+t2=(const s8*)(perm+0x60);
 off=0;
 for(index.n=0;index.n<8;index.n++) {
 u8 *dst=(u8*)(arg0+off);
@@ -9558,8 +9560,8 @@ t2+=8;
 }
 M2C_FIELD(lbl_80471DA8+0x40,u8**,8)=(u8*)arg0+0x1120;
 M2C_FIELD(lbl_80471DA8+0x4C,u8**,8)=lbl_80471DA8;
-fn_802864A0((s32*)((u8*)arg0+0x1100),(s32*)perm->masks,8);
-memcpy((u8*)arg0+0x11E0,perm->shift,0x20);
+fn_802864A0((s32*)((u8*)arg0+0x1100),(s32*)perm,8);
+memcpy((u8*)arg0+0x11E0,perm+0xA0,0x20);
 M2C_FIELD(arg0,s32*,0x1200)=lbl_804739F8-0x10;
 M2C_FIELD(arg0,s32*,0x1204)=0x15;
 M2C_FIELD(arg0,s32*,0x1208)=lbl_804739F4-0x20;
@@ -9687,6 +9689,7 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 17; i++) {
         b[i] = 0;
     }
+    b = &b[0];
     for (i = 17; i < 34; i++) {
         b[i] = 0;
     }
@@ -11757,8 +11760,8 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     struct { s32 value; } n;
-    struct { s32 value; } ret;
     struct { s32 value; } found;
+    struct { s32 value; } ret;
     s32 size;
 
     self = (u8 *) arg0;
@@ -12835,8 +12838,8 @@ a+=stride; b+=stride; out+=2;
 case 3: { u32 b0,a1,b1,a0,b2; struct {u32 value;} a2; a-=3; b-=3; for(i=0;i<8;i++) {
 a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a0=*(u32*)a; b0=*(u32*)b; a2.value=*(u32*)(a+8); b2=*(u32*)(b+8);
-a2.value=(a1<<24)|(a2.value>>8); b2=(b1<<24)|(b2>>8);
 a0=(a0<<24)|(a1>>8); b0=(b0<<24)|(b1>>8);
+a2.value=(a1<<24)|(a2.value>>8); b2=(b1<<24)|(b2>>8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a2.value,b2);
 a+=stride; b+=stride; out+=2;
 } break; }
@@ -13018,8 +13021,7 @@ void fn_8025AF9C(void *arg0) {
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
-        s32 p0,p1,p2,p3,p4,p5,p6,p7;
-        s32 cur,prev;
+        s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
         s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
@@ -13374,6 +13376,7 @@ void fn_8025C00C(void) {
         p += 2;
     }
     for (i = 7; i >= 5; i--) {
+        m=i-1;
         v0 = (u8)i | 0x800; v1 = (u8)-i | 0x800;
         for (j = 0; j < 8; j++) p[j] = v0;
         p += 8;
@@ -13381,8 +13384,8 @@ void fn_8025C00C(void) {
         p += 8;
     }
     q = lbl_804729B0;
-    for (j = 0; j < 2; j++) *q++ = 0x7F;
-    v0 = (u8)i | 0x700; v1 = (u8)-i | 0x700;
+    for (i = 0; i < 2; i++) *q++ = 0x7F;
+    v0 = (u8)m | 0x700; v1 = (u8)-m | 0x700;
     for (j = 0; j < 16; j++) p[j] = v0;
     p += 16;
     for (j = 0; j < 16; j++) p[j] = v1;
