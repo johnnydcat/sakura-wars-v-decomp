@@ -5545,7 +5545,7 @@ typedef struct UnkCallback {
     /* 0xC */ s32 unkC;
 } UnkCallback;
 
-UnkCallback lbl_8045AB88;
+
 
 #pragma push
 #pragma peephole off
