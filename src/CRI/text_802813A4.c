@@ -9883,17 +9883,17 @@ s32 fn_802869F0(void *arg0) {
 
 #pragma push
 #pragma dont_inline off
-static inline s32 CriSum937F8(s32 v) {
-    return ((u32) v >> 31) + v;
-}
 static inline s32 CriRoundEven937F8(s32 v) {
-    return CriSum937F8(v) & ~1;
+    return (((u32) v >> 31) + v) & ~1;
 }
 #pragma pop
 
 #pragma opt_propagation off
 #pragma cplusplus off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
+#pragma cplusplus reset
+#pragma opt_propagation off
+#pragma cplusplus off
 #pragma cplusplus reset
 #pragma push
 #pragma opt_lifetimes off
@@ -9922,6 +9922,7 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x2C) = vh;
 }
 #pragma pop
+#pragma opt_propagation reset
 #pragma opt_propagation reset
 
 #pragma push
