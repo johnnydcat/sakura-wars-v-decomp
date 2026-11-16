@@ -5936,7 +5936,7 @@ extern "C" s32 fn_802C2DB0(s32, u32 *);
 #pragma opt_address_propagation off
 extern "C" void fn_800DD498(void *arg0) {
     extern s32 lbl_8056F4C0;
-    extern f32 lbl_8057212C;
+
     s32 state;
     u32 x;
     u32 y;
@@ -6060,7 +6060,7 @@ extern "C" void fn_800DD498(void *arg0) {
                     }
                 }
             }
-            M2C_FIELD(arg0, f32 *, 0x44) = lbl_8057212C;
+            M2C_FIELD(arg0, f32 *, 0x44) = 8.0f;
         } else if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x5C), u32 *, 0x54) & 0x01000000) {
             list = M2C_FIELD(arg0, void **, 0x60);
             cur = M2C_FIELD(list, s32 *, 0x34) <= 0 ? NULL : fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C));
@@ -6092,7 +6092,7 @@ extern "C" void fn_800DD498(void *arg0) {
                 }
             } else {
                 fn_8000CD34(3, 0, 0);
-                M2C_FIELD(arg0, f32 *, 0x44) = lbl_8057212C;
+                M2C_FIELD(arg0, f32 *, 0x44) = 8.0f;
             }
         }
         break;
@@ -6931,7 +6931,7 @@ void *fn_800DF998(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_803EDB70[];
 extern const s32 lbl_803BA698[5];
     extern f32 lbl_80572160;
-    u8 *obj = arg0;
+    u8 *obj = (u8 *)arg0;
     s32 *p;
     s32 off;
     u32 v;
@@ -9181,11 +9181,10 @@ flags=M2C_FIELD(file,u32*,4);
 if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
 {
-u32 hi=0x41420000;
-void *data,*rs,*map;
-data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),hi+0x4441,M2C_FIELD(file,s32*,0x4c));
+register void *data,*rs,*map;
+data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
-rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),hi+0x5253,M2C_FIELD(file,s32*,0x4c));
+rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 map=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x4c54484d,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
@@ -9664,9 +9663,9 @@ void fn_800E597C(void *arg0) {
     extern const ItemTable803BB5B8 lbl_803BB5B8[];
     extern const u8 lbl_803BB628[];
     extern const char *lbl_8056F4C8;
+    s32 off;
     struct ItemPtr {struct Item *v;} item;
     u8 *tbl;
-    s32 off;
     s32 *slot;
     const ItemTable803BB5B8 *e;
     s32 i;
@@ -9787,17 +9786,19 @@ void fn_800E5C68(s32 arg0) {
     s32 ko;
     s32 offset;
     const ItemTable803BB5B8 *e;
+    char *item;
     s32 n, i, j, k;
 
     e = &lbl_803BB5B8[arg0];
     n = (e->count + 8) / 9;
-    fn_8000ECA8((const void *)(lbl_803BB628 + 0x18), (void *)lbl_803F7308[arg0]);
+    item = lbl_803F7308[arg0];
+    fn_8000ECA8(lbl_803BB628 + 0x18, item);
     t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
         for (j = 0; j < 3; j++) {
             str = NULL;
-            offset = i * 126U + j * 42U;
+            offset = i * 0x7E + j * 0x2A;
             for (k = 0, ko = 0; k < 3; k++, ko += 0xE) {
                 if (fn_800785A0(*(s16 *)&t.value[ko + offset]) != 0) {
                     fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&t.value[ko + offset]);
@@ -13116,21 +13117,21 @@ s32 i; u8 k; u8 n; s32 r; s32 j; u32 c; u32 carryCount; s32 m; u8 q;
 if(count==0) return;
 n=lbl_803BC040[count]; fn_8037EEDC((s32)dst,0,n); k=0;
 for(i=count-1;i>=0;i--){
-u8 b=src[i]; s32 nibble; u8 *p;
-p=lbl_803F77F0[k]; nibble=b&15;
+struct { u8 value; } byte; s32 nibble; u8 *p; byte.value=src[i];
+p=lbl_803F77F0[k]; nibble=byte.value&15;
 for(r=0;r<nibble;r++) {
 for(j=n-lbl_803BBFBC[k],m=0;j<n;j++,m++) dst[j]+=p[m];
 }
 for(c=n-1,carryCount=c-(n-lbl_803BBFBC[k+1]);(s32)carryCount>0;carryCount--,c--){
-q=dst[c]/10; dst[c-1]+=q; dst[c]%=10;
+dst[c-1]+=(u8)(dst[c]/10); dst[c]%=10;
 }
 k++;
-p=lbl_803F77F0[k]; nibble=b>>4;
+p=lbl_803F77F0[k]; nibble=byte.value>>4;
 for(r=0;r<nibble;r++) {
 for(j=n-lbl_803BBFBC[k],m=0;j<n;j++,m++) dst[j]+=p[m];
 }
 for(c=n-1,carryCount=c-(n-lbl_803BBFBC[k+1]);(s32)carryCount>0;carryCount--,c--){
-q=dst[c]/10; dst[c-1]+=q; dst[c]%=10;
+dst[c-1]+=(u8)(dst[c]/10); dst[c]%=10;
 }
 k++;
 }
