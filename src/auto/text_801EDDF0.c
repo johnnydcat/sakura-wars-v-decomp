@@ -2,16 +2,12 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct Entry801EDDF0 { u8 *name; s32 id; s32 flag; } Entry801EDDF0;
-static Entry801EDDF0 lbl_8044B898[4];
-static Entry801EDDF0 lbl_8044B8C8[7];
-static Entry801EDDF0 lbl_8044B920[2];
-static Entry801EDDF0 lbl_8044B938[36];
-static Entry801EDDF0 lbl_8044BAE8[9];
-#define tblA_801EDDF0 lbl_8044B898
-#define tblE_801EDDF0 lbl_8044B8C8
-#define tblB_801EDDF0 lbl_8044B920
-#define tblC_801EDDF0 lbl_8044B938
-#define tblD_801EDDF0 lbl_8044BAE8
+extern u8 lbl_8044B898[];
+#define tblA_801EDDF0 ((Entry801EDDF0 *)(lbl_8044B898 + 0x00))
+#define tblE_801EDDF0 ((Entry801EDDF0 *)(lbl_8044B898 + 0x30))
+#define tblB_801EDDF0 ((Entry801EDDF0 *)(lbl_8044B898 + 0x88))
+#define tblC_801EDDF0 ((Entry801EDDF0 *)(lbl_8044B898 + 0xA0))
+#define tblD_801EDDF0 ((Entry801EDDF0 *)(lbl_8044B898 + 0x250))
 
 #pragma push
 #pragma dont_inline off
@@ -24,7 +20,7 @@ static inline void InitEntry801EDDF0(Entry801EDDF0 *entry, u8 *name, s32 id) {
 #pragma use_lmw_stmw on
 #pragma push
 #pragma cplusplus on
-#pragma opt_lifetimes off
+#pragma scheduling 750
 extern "C" void fn_801EDDF0(void) {
     extern u8 lbl_803C66C8[];
     u8 *s = lbl_803C66C8;
