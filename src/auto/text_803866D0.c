@@ -3698,8 +3698,9 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-s32 mode=0;
+s32 mode;
 u32 type;
+mode=0;
 lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
 switch(type) {
 case 0: case 1:
@@ -6549,7 +6550,6 @@ void fn_80392D70(void *arg0, void **arg1) {
 #pragma dont_inline on
 #pragma opt_propagation on
 #pragma global_optimizer off
-static inline s32 MulBpp80392(u32 sum, u32 bpp) { return sum * bpp; }
 #pragma push
 #pragma opt_lifetimes off
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
