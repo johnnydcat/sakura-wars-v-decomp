@@ -22,9 +22,12 @@ auto/text_8000B590.c:
 	.ctors      start:0x803B3084 end:0x803B3088
 
 auto/text_8000B5C4.c:
-	.text       start:0x8000B5C4 end:0x8006EF18
-	.ctors      start:0x803B3088 end:0x803B308C
+	.text       start:0x8000B5C4 end:0x8006EDB4
 	.bss        start:0x8043BB28 end:0x8043BBF8
+
+text_8006EDB4.c:
+	.text       start:0x8006EDB4 end:0x8006EF18
+	.ctors      start:0x803B3088 end:0x803B308C
 
 auto/text_8006EF18.c:
 	.text       start:0x8006EF18 end:0x8006F894
