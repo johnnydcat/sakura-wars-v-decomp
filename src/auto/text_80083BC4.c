@@ -35,5 +35,5 @@ void fn_80083BC4(void) {
 #pragma opt_propagation reset
 
 #pragma force_active on
-__declspec(section ".ctors") static void (*const lbl_803B30D0)(void) = fn_80083BC4;
+__declspec(section ".ctors") static void (*const lbl_803B30D0)(void) = (void (*)(void))fn_80083BC4;
 #pragma force_active reset
