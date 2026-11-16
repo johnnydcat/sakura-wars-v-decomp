@@ -8524,7 +8524,10 @@ c6:
     e = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x4C0));
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 3;
     if (cond) goto count;
-    if (UnitIsKind12_80192DD4(M2C_FIELD(arg0, void **, 0x4C))) goto count;
+    flag = 0;
+    a = M2C_FIELD(arg0, void **, 0x4C);
+    if (fn_801CC084(M2C_FIELD(a,s32*,0x94)) == 1 || fn_801CC084(M2C_FIELD(a,s32*,0x94)) == 2) flag = 1;
+    if (flag) goto count;
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 4;
     if (!cond) goto done6;
 count:
@@ -16762,8 +16765,8 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     u32 temp_r3;
     u32 temp_r3_12;
     u32 temp_r3_13;
-    s32 temp_r4_3;
     u32 temp_r3_2;
+    s32 temp_r4_3;
     u32 var_r25;
     void **temp_r4;
     u32 flagset;
