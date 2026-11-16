@@ -11,8 +11,9 @@ static TagEntry lbl_804030C8[4] = {{{1}}};
 static TagEntry lbl_80403138[2] = {{{1}}};
 
 static inline void StoreTag(u32 *dst, u32 tag) {
-    u32 value = tag;
-    *dst = __lwbrx(&value, 0);
+    struct { u32 value; } word;
+    word.value = tag;
+    *dst = __lwbrx(&word.value, 0);
 }
 
 static inline s32 SwapTag(s32 tag) {
