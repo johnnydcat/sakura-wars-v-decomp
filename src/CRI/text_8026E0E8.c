@@ -8098,7 +8098,6 @@ s32 fn_802732B0(void *arg0) {
 #pragma dont_inline off
 s32 fn_80273418(void *,u32 *,s32 *,s32,s32 *);
 s32 fn_8027350C(void *,u32,s32,s32 *,s32 *,s32);
-s64 fn_80270B2C(s32, u32, u32);
 u32 sp20;
 s32 sp1C,sp18,sp14,sp10,spC,sp8;
 s32 limit,result,handle,done;
