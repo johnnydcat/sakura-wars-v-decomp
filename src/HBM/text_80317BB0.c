@@ -500,6 +500,8 @@ struct VTyped {
     virtual void v16(); virtual void v17(); virtual void v20(s32);
 };
 extern "C" { static inline void **HBMGetNodeType(void *obj) { return ((VTyped*)obj)->getTypeInfo(); } }
+extern "C" { static inline int HBMIsDerivedFrom(void **t, void *type) { for(;t;t=(void**)*t){ if(t==(void**)type) return 1; } return 0; } }
+extern "C" { static inline void *HBMDynamicCast(void *obj, void *type) { return HBMIsDerivedFrom(HBMGetNodeType(obj),type)?obj:(void*)0; } }
 struct VHolder {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
