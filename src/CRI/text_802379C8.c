@@ -4484,9 +4484,9 @@ void fn_8023A97C(void *arg0);
 void fn_8023A97C(void *arg0) {
 s32 fn_8023C58C(void);
 s32 fn_8023C580(void *);
-s32 fn_8023C4B0(void *);
-s32 fn_8023C3CC(s32);
-s32 fn_8023C4C4(void *,u8 *);
+ s32 fn_8023C4B0(void *);
+ s32 fn_8023C3CC();
+ s32 fn_8023C4C4(void *,u8 *);
 s32 fn_8023C594(void *);
 s32 fn_8023B5D0(void *);
 s32 first[2], rest[2];
