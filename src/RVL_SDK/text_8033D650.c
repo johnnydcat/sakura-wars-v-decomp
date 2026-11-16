@@ -1122,9 +1122,9 @@ void fn_8033D690(void *arg0) {
     Point8033E870 *p, *q;
     p = (Point8033E870 *)((u8 *)arg0 + 0x114);
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
-    minus=lbl_805754B0; one=lbl_805754B4; lo=lbl_805754B8;
-    hi=lbl_805754BC;
-    zero=lbl_805754A8;
+    minus=-1.0f; one=1.0f; lo=-0.75f;
+    hi=0.75f;
+    zero=0.0f;
     scale=M2C_FIELD(arg0, f32 *, 0xd0);
     M2C_FIELD(arg0, f32 *, 0x528)=minus+lbl_8056F844;
     M2C_FIELD(arg0, f32 *, 0x530)=one-lbl_8056F844;
@@ -1669,12 +1669,12 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     }
 
     {
-        f32 sy = -kp->accXY.y;
-        f32 hx, hy, cx, cy, tx, ty;
+        f32 sy, hx, hy, cx, cy, tx, ty;
         hx = kp->dpd_hori.x * kp->accHori.x + kp->dpd_hori.y * kp->accHori.y;
         hy = -kp->dpd_hori.y * kp->accHori.x + kp->dpd_hori.x * kp->accHori.y;
         cx = lbl_805754AC * (kp->obj[0].x + kp->obj[1].x);
         cy = lbl_805754AC * (kp->obj[0].y + kp->obj[1].y);
+        sy = -kp->accXY.y;
         ty = hy * cx + hx * cy;
         tx = hx * cx - hy * cy;
         vec.x = kp->scale * (kp->center.x - tx);
