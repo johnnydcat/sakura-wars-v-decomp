@@ -1573,16 +1573,6 @@ void fn_80074008(void *arg0) {
 #pragma opt_strength_reduction off
 #pragma opt_common_subs on
 #pragma use_lmw_stmw off
-static inline void ResetState74134(void *const *pp, s32 *zero) {
-    void fn_8009429C(void *,s32 *);
-    void *p=*pp;
-    u32 flags=M2C_FIELD(p,u32*,4);
-    M2C_FIELD(p,s32*,0x38C)=0;
-    M2C_FIELD(p,u32*,4)=flags&~0x6000;
-    M2C_FIELD(p,s32*,0x388)=0;
-    *zero=0;
-    fn_8009429C(p,zero);
-}
 void fn_80074134(void *arg0) {
     M2C_UNK fn_800B9C4C(void *);
     void *fn_800A6B60(void);
