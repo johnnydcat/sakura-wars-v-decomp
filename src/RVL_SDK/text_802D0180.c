@@ -2064,7 +2064,6 @@ WUD_DEBUGPrint((s32)lbl_80419A68);WUD_DEBUGPrint((s32)lbl_80419A80);
 BTM_VendorSpecificCommand(0xFC4F,1,&lbl_805703B4,(void (*)(void))fn_802D09A0);
 }
 
-static u8 lbl_80419240[8] = { 0 };
 #pragma global_optimizer off
 void fn_802D0BC0(void) {
     void WUD_DEBUGPrint(s32, ...);
