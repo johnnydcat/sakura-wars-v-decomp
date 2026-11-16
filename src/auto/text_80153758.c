@@ -1195,25 +1195,6 @@ void fn_80155EC8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 2;
 }
 
-#pragma push
-#pragma optimization_level 2
-static inline void PositionRows80155F00(void *self, u32 count) {
-extern const f32 lbl_80573008,lbl_8057300C,lbl_80573010,lbl_80573014,lbl_80573018;
-f32 y=lbl_80573008;
-u32 i;
-for(i=0;i<count;i++){
-void *obj=M2C_FIELD(self,void***,0x60)[i];
-if(obj){
-u32 flags;
-M2C_FIELD(obj,f32*,0x9c)=lbl_8057300C;
-flags=M2C_FIELD(obj,u32*,0xf0);
-M2C_FIELD(obj,f32*,0xa0)=lbl_80573014*y+lbl_80573010;
-M2C_FIELD(obj,u32*,0xf0)=flags|0x80000000;
-}
-y+=lbl_80573018;
-}
-}
-#pragma pop
 
 #pragma opt_strength_reduction on
 void fn_80155F00(void *arg0){
