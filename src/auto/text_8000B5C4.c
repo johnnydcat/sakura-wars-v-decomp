@@ -13774,10 +13774,6 @@ s32 fn_80022970(void) {
     return lbl_8056FDB8;
 }
 
-#pragma push
-#pragma dont_inline off
-static inline void *P60_80022978(void *o) { return M2C_FIELD(o, void **, 0x60); }
-#pragma pop
 #pragma cplusplus off
 #pragma scheduling 750
 #pragma cplusplus off
