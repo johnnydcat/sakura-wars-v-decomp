@@ -796,8 +796,8 @@ extern "C" void fn_80207050(void *arg0) {
     typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
     Variant v1, v2, v;
     void *p29, *p30;
-    s32 n, i28, i25, i27, i24, i26, i31, value, count;
-    s32 i23;
+    s32 n, i28, i25, i27, i24, i23, i31, value, count;
+    s32 i26;
 void *a24p,*a28p,*a2cp,*a30p;
     s32 blocked,disallow;
     f32 fn_8009195C(void);s32 fn_80011CDC(s32);s32 fn_800160C8(void);
@@ -1246,6 +1246,7 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  extern const u8 lbl_803C92E8[176]; extern const s32 lbl_803C92D8[4];
  extern const void *lbl_8056F568,*lbl_8056F56C,*lbl_8056F570,*lbl_8056F574,*lbl_8056F578;
  u32 kind;
+ s32 zero;
  s32 i;
  void *self;
  s32 active[4];
@@ -1269,7 +1270,8 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  t3.v=fn_803AD888(&x,lbl_8056F568);x=t3;
  }
  if(fn_803AD36C(&x)==0xc0) {fn_800179FC(self,lbl_803C92E8+0x73,M2C_FIELD(self,s32*,0xf0));return 0;}
- active[1]=0;active[2]=0;active[3]=0;
+ zero=0;
+ active[1]=zero;active[2]=zero;active[3]=zero;
  t4.v=fn_803AD6E0((Pair*)&x,lbl_8056F56C,0);x=t4;
  message=lbl_803C92E8;
  while(fn_803AD36C(&x)!=0xc0) {
@@ -1288,7 +1290,7 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  i==fn_80096CC0(M2C_FIELD(M2C_FIELD(self,void**,0xa4),s32**,0x38)[slot],0x106))change=0;
  if(change) {
  a=i;fn_80096D40(M2C_FIELD(M2C_FIELD(self,void**,0xa4),s32**,0x38)[slot],2,&a);
- b=0;fn_80096D40(M2C_FIELD(M2C_FIELD(self,void**,0xa4),s32**,0x38)[slot],3,&b);
+ b=zero;fn_80096D40(M2C_FIELD(M2C_FIELD(self,void**,0xa4),s32**,0x38)[slot],3,&b);
  }
  }
  active[kind]=1;
