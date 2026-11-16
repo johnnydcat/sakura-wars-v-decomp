@@ -1877,6 +1877,7 @@ else fn_803885D4(p,buf,end);
 #pragma pop
 
 #pragma global_optimizer off
+#pragma opt_lifetimes off
 void fn_80388A78(void **arg0, s32 arg1, s32 arg2) {
 void fn_80388C98(void);
 s32 fn_80388CAC(s32);
@@ -4074,6 +4075,7 @@ void fn_8038DC5C(void *arg0, s32 arg1, f32 farg0) {
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma inline_depth 8
+#pragma opt_lifetimes off
 extern "C" s32 fn_8038DC78(void *arg0, u8 *arg1) {
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
@@ -4127,6 +4129,7 @@ return 1;
 }
 fn_80382D68(3,7); return 0;
 }
+#pragma opt_lifetimes reset
 #pragma pop
 void fn_8038DE78(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
