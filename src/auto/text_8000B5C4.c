@@ -45970,14 +45970,6 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 /* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
 #pragma push
-#pragma always_inline on
-static inline void fn_8006EDB4_set(s32 *e, const void *name, s32 value, s32 enabled) {
-    e[0] = (s32)name;
-    e[1] = value;
-    e[2] = enabled;
-}
-#pragma pop
-#pragma push
 #pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
