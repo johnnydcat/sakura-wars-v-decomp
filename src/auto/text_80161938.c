@@ -773,10 +773,10 @@ s32 fn_8016281C(void *arg0) {
     s32 flag;
     s32 state;
     u8 *found;
-    u8 *q;
 
     res = GetResource2816(arg0, 0);
     {
+        u8 *q;
         u32 *ids;
         for (q = arg0, ids = lbl_803C0780, i = 0; i < 4; i++, q += 4, ids++) {
             p = fn_8001787C(0x4C);
@@ -901,9 +901,10 @@ s32 fn_8016281C(void *arg0) {
     }
     }
     {
+        u32 n;
         found = FindStageEntry2816();
-        q = found ? (u8 *)M2C_FIELD(found, u32 *, 4) : 0;
-        if ((u32)q >= 2) {
+        n = found ? M2C_FIELD(found, u32 *, 4) : 0;
+        if (n >= 2) {
             state = fn_8019F8C0((u8 *)arg0 + 0x34);
             flag = 1;
             if (state == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
@@ -918,7 +919,7 @@ s32 fn_8016281C(void *arg0) {
         found = FindStageEntry2816();
         list = found ? M2C_FIELD(found, u32 **, 8) : NULL;
         key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
-        for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < (u32)q; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
+        for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < n; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
             if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
         }
     }
@@ -3484,6 +3485,13 @@ static inline void SndSetVolume(void *mgr, u32 vol) {
     fn_80362BB0(mgr);
     M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = vol & 0xFFFF;
 }
+typedef struct ObjA4Flags {
+    u32 pad : 28;
+    u32 b8 : 1;
+    u32 b4 : 1;
+    u32 b2 : 1;
+    u32 b1 : 1;
+} ObjA4Flags;
 static inline void SndPlay(void *obj, s32 id, s32 ch) {
     fn_800B9CC8(obj, 0, 0, M2C_FIELD(obj, s32 *, 0x1C), M2C_FIELD(obj, s32 *, 0x20), id, ch);
 }
@@ -3492,6 +3500,7 @@ static inline void SndPlay(void *obj, s32 id, s32 ch) {
 #pragma global_optimizer off
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
+#pragma opt_strength_reduction off
 extern "C" void fn_801684B0(void *arg0) {
     extern void *lbl_805709A0;
     M2C_UNK fn_80362BB0(void *);
@@ -9926,6 +9935,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  #pragma opt_common_subs on
  #pragma opt_propagation off
 void fn_801757AC(void *arg0) {
+#pragma opt_common_subs off
     M2C_UNK fn_8000D810(void *);
     void fn_8006063C(void *, void *);
     void fn_80175C1C(void *arg0, u32 arg1);
@@ -9986,6 +9996,7 @@ void fn_801757AC(void *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 4) &= ~0x20000000;
     fn_8000ECA8((const char *) lbl_803C1220 + 0xA1);
+#pragma opt_common_subs reset
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
