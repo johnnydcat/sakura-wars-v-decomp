@@ -2779,10 +2779,10 @@ static inline u8 *AllocDevSlotWithStrings_802CEA50(u8 *str) {
     extern u8 lbl_80419158[];
     extern u8 lbl_804AA480[1872];
     s32 level;
+    u8 *base;
     u8 *dev;
     u8 *q;
     s32 n;
-    u8 *base;
     level = OSDisableInterrupts();
     base = lbl_804AA480;
     if (base[0x6E9] == 0) {
@@ -2892,9 +2892,9 @@ s32 fn_802CEA50(void) {
         dev[0x5C] = 3;
         WUD_DEBUGPrint((s32)(str + 0x378), dev[0x40], dev[0x41], dev[0x42], dev[0x43], dev[0x44], dev[0x45]);
         WUD_DEBUGPrint((s32)(str + 0x5F0), dev);
-        memset(lbl_804AAD38 + (u8)added * 0x46 + 1, 0, 0x46);
-        memcpy(lbl_804AAD38 + (u8)added * 0x46 + 1, lbl_804AAD38 + 0x3D5, 6);
-        memcpy(lbl_804AAD38 + (u8)added * 0x46 + 7, lbl_804AAD38 + 0x3DB, 0x13);
+        memset(lbl_804AAD38 + 1 + (u8)added * 0x46, 0, 0x46);
+        memcpy(lbl_804AAD38 + 1 + (u8)added * 0x46, lbl_804AAD38 + 0x3D5, 6);
+        memcpy(lbl_804AAD38 + 7 + (u8)added * 0x46, lbl_804AAD38 + 0x3DB, 0x13);
         added++;
     }
     {
@@ -2905,9 +2905,9 @@ s32 fn_802CEA50(void) {
         s32 kk;
         s32 cnt;
         lbl_804AAD38[0] = added;
+        lbl_804AA480[0x6E9] = 1;
         cnt = lbl_804AC3E0[0];
         addr3 = lbl_804AC3E0 + 0x1AF;
-        lbl_804AA480[0x6E9] = 1;
         key3 = lbl_804AC3E0 + 0x1B5;
         link = lbl_804AC3E0 + 0x1F5;
         for (kk = 5; kk >= 0; kk--, addr3 -= 0x56, key3 -= 0x56, link -= 0x56) {
