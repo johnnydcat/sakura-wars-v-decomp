@@ -7041,22 +7041,22 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  for(i=0;i<inner;i++) {
  word=*(u32 *)src;
  a=__rlwimi((word>>8)&0xff00,word,0,0,7);
- b=MaskHi8024B348(word);
+ b=__rlwimi((word<<8)&0xff00,word,16,0,7);
  dest[0]&=a|0x00ff00ff;
  dest[1]&=b|0x00ff00ff;
  src+=stride; word=*(u32 *)src;
  a=__rlwimi((word>>8)&0xff00,word,0,0,7);
- b=MaskHi8024B348(word);
+ b=__rlwimi((word<<8)&0xff00,word,16,0,7);
  dest[2]&=a|0x00ff00ff;
  dest[3]&=b|0x00ff00ff;
  src+=stride; word=*(u32 *)src;
  a=__rlwimi((word>>8)&0xff00,word,0,0,7);
- b=MaskHi8024B348(word);
+ b=__rlwimi((word<<8)&0xff00,word,16,0,7);
  dest[4]&=a|0x00ff00ff;
  dest[5]&=b|0x00ff00ff;
  src+=stride; word=*(u32 *)src;
  a=__rlwimi((word>>8)&0xff00,word,0,0,7);
- b=MaskHi8024B348(word);
+ b=__rlwimi((word<<8)&0xff00,word,16,0,7);
  dest[6]&=a|0x00ff00ff;
  dest[7]&=b|0x00ff00ff;
  src+=stride;
@@ -7132,7 +7132,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation reset
 #pragma cplusplus off
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma cplusplus reset
