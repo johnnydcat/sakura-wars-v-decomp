@@ -18046,7 +18046,8 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s16 sx, sy, px, py;
     s16 cx1, cx2, cy1, cy2;
     s16 count;
-    void *posA, *posB, *obj;
+    register void *posA, *posB;
+    void *obj;
     s32 swap, rx, ry;
     s16 prevX, prevY;
     s16 i, ady;
@@ -18719,11 +18720,13 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
  s32 cx;
+ s32 flag;
  map=M2C_FIELD(arg0,void **,0x34);
  n=arg1-arg3;
  cx=arg1+arg3;
  xmin=n; xmax=cx;
- if(M2C_FIELD(map,s32 *,0x7C)==0) {
+ flag=M2C_FIELD(map,s32 *,0x7C);
+ if(flag==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
@@ -18746,6 +18749,12 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline s16 BoundSubS16(s32 a, s32 b) { return a - b; }
+static inline s16 BoundAddS16(s32 a, s32 b) { return a + b; }
+#pragma pop
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
