@@ -15,12 +15,12 @@ typedef struct {
 typedef struct {
     Entry80083BC4 entries[4];
     u8 pad[0x98];
-    Vec3i v0;
-    Vec3i v1;
-    Vec3i v2;
 } Table80083BC4;
 
-extern Table80083BC4 lbl_803E9250;
+static Table80083BC4 lbl_803E9250;
+static Vec3i lbl_803E9338;
+static Vec3i lbl_803E9344;
+static Vec3i lbl_803E9350;
 extern const Vec3i lbl_803C9750;
 
 #pragma opt_propagation off
