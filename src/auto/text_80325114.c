@@ -101,6 +101,9 @@ typedef struct {
     u32 ntrans : 4;
     u32 nlayer : 4;
 } Header8032;
+#pragma cplusplus on
+static inline bool IsSet8032(u32 x) { return x != 0; }
+#pragma cplusplus reset
 typedef struct { u32 a, b; } WordPair8032;
 typedef struct { WordPair8032 p0; f32 f; WordPair8032 p1; } JointEntry8032;
 typedef struct { u32 w0, w1; f32 f2; u32 w3, w4; } Entry8032;
