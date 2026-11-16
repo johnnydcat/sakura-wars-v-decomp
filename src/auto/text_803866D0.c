@@ -3082,7 +3082,6 @@ void fn_8038BBFC(void *arg0, void *original) {
     }
 }
 
-#pragma scheduling 860
 #pragma use_lmw_stmw on
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
@@ -3110,7 +3109,6 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     return lbl_8056D908;
 }
 #pragma use_lmw_stmw reset
-#pragma scheduling 750
 #pragma push
 #pragma global_optimizer off
 #pragma dont_inline on
