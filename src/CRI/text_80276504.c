@@ -12429,7 +12429,7 @@ static inline u64 GetTime802811F4(void *arg0) {
     return M2C_FIELD(lbl_80477270, s32 *, 0x19C);
 }
 
-#pragma opt_dead_code off
+#pragma opt_dead_assignments off
 #pragma cplusplus off
 u64 fn_802811F4(void *arg0);
 #pragma cplusplus reset
