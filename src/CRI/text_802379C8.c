@@ -4313,10 +4313,12 @@ void fn_8023A540(void) {
     void fn_8023BF80();
     void fn_8023BF84(void);
     extern s32 lbl_80454C08[];
-    extern const s32 lbl_803CC728[];
-    s32 spC = lbl_803CC728[0];
-    s32 sp8 = lbl_803CC728[0];
+    extern volatile const s32 lbl_803CC728[];
+    s32 spC;
+    s32 sp8;
 
+    (void) lbl_803CC728[0];
+    (void) lbl_803CC728[0];
     if (lbl_80454C08[0] == 0) {
         fn_8023B088(&spC, &sp8);
         fn_8023BF6C(spC, sp8);
@@ -5342,9 +5344,9 @@ s32 fn_8023C3CC(void *arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
-   self[0x349]=1;
-  M2C_FIELD(self,s32 *,0x34C)=0;
-  return 0;
+ self[0x349]=1;
+ M2C_FIELD(self,s32 *,0x34C)=0;
+ return 0;
 }
 #pragma pop
 #pragma pop
