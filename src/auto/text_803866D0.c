@@ -291,11 +291,6 @@ extern const s32 lbl_8056FB54;
 extern const f32 lbl_80575910, lbl_80575914;
 static inline f32 GetRenderScale(void) { extern s32 lbl_8056E500[]; return M2C_FIELD(lbl_8056E500, f32 *, 0x40); }
 static inline void SetRenderScale(f32 value) { extern s32 lbl_8056E500[]; M2C_FIELD(lbl_8056E500, f32 *, 0x40) = value; }
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 SwapRenderScaleP(f32 *rs) { extern f32 lbl_8056FB08; f32 old = rs[16]; rs[16] = lbl_8056FB08; return old; }
-#pragma pop
 
 extern s32 lbl_8056E020[];
 typedef struct CursorRec39D { s32 id; u32 x; u32 y; s32 pad; } CursorRec39D;
