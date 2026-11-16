@@ -8407,7 +8407,6 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  extern s32 lbl_80460E50[];
  HookState *state=&lbl_80460E38;
  s32 result;
-#pragma global_optimizer off
  if(state->callbacks[0].fn) {
  state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
  if(state->depth==0) state->state=1;
@@ -8422,7 +8421,6 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  }
  state->callbacks[1].fn(((HookCallback *)lbl_80460E50)->arg);
  }
-#pragma global_optimizer on
  return result;
 }
 #pragma use_lmw_stmw reset
@@ -8864,7 +8862,7 @@ void fn_80245CF0(void);
 #pragma cplusplus reset
 #pragma opt_propagation on
 #pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma peephole off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
@@ -8873,7 +8871,7 @@ void fn_80245CF0(void);
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma opt_propagation on
-#pragma peephole 3
+#pragma peephole 2
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *const state = &lbl_80460E38;
