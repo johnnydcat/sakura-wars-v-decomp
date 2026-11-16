@@ -10441,9 +10441,9 @@ void fn_80249188(void);
 #pragma push
 #pragma global_optimizer off
 void fn_80249188(void) {
-    M2C_UNK fn_802BB4A0(void);
+    M2C_UNK VIWaitForRetrace(void);
     M2C_UNK fn_80245990(s32, s32);
-    M2C_UNK fn_803540A0(volatile void *);
+    M2C_UNK OSResumeThread(volatile void *);
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
     void (*func)(s32);
@@ -10453,11 +10453,11 @@ void fn_80249188(void) {
 
     entry.p = (volatile s32 *) &p[0x68 / 4];
     while (p[0x9D8 / 4] == 1) {
-        fn_802BB4A0();
+        VIWaitForRetrace();
         tmp = p[0x4C / 4]++;
         fn_80245990(lbl_80450E24[0]++, tmp);
         if (p[0x390 / 4] == 0) {
-            fn_803540A0(&p[0x398 / 4]);
+            OSResumeThread(&p[0x398 / 4]);
             func = (void (*)(s32)) p[0x68 / 4];
             if (func) {
                 func(entry.p[1]);
