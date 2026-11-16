@@ -8784,16 +8784,16 @@ void fn_80245CF0(void);
 #pragma cplusplus reset
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = &lbl_80460E38;
+    volatile HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
-        memset(state->running, 0, 0x20);
-        memset(&state->callbacks[0], 0, 8);
-        memset(&state->callbacks[1], 0, 8);
-        memset(&state->extra[0], 0, 8);
-        memset(&state->extra[1], 0, 8);
-        counts.p = state->counts;
+        memset((void *)state->running, 0, 0x20);
+        memset((void *)&state->callbacks[0], 0, 8);
+        memset((void *)&state->callbacks[1], 0, 8);
+        memset((void *)&state->extra[0], 0, 8);
+        memset((void *)&state->extra[1], 0, 8);
+        counts.p = (s32 *)state->counts;
         counts.p[0] = 0;
         counts.p[1] = 0;
         counts.p[2] = 0;
@@ -10359,11 +10359,6 @@ void fn_80249034(void) {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 CriLoadOld8024(volatile void *p) { return M2C_FIELD(p, volatile s32 *, 0x18); }
-#pragma pop
 #pragma push
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
