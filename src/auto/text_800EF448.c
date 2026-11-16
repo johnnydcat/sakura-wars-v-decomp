@@ -650,20 +650,6 @@ static inline void Actor_Call19C8(void *arg0, s32 arg1) {
 extern M2C_UNK lbl_8056FF88;
 
 static inline void *ListEntry_800FCB24(void **list) { return *list; }
-static inline void SpawnEffects_800FCB24(void *arg0, s32 res, void *actor, const f32 *angles) {
-    void *fn_801B3700(void *, s32, s32, s32);
-    M2C_UNK fn_801B3040(void *, s32, s32);
-    void *eff;
-    s32 j;
-    f32 f;
-    for (j = 0; j < 3; j++) {
-        f = *angles;
-        eff = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), res, 0x2774, 0);
-        fn_801B3040(eff, M2C_FIELD(actor, s32 *, 0x90), -1);
-        M2C_FIELD(eff, f32 *, 0xFC) = f;
-        angles++;
-    }
-}
 
 static inline void *GetField88(void) {
     return (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL;
