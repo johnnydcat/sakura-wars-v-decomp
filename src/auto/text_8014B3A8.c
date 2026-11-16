@@ -1390,6 +1390,15 @@ static inline Rec8014 *findRec8014(RecTable8014 *tbl, s32 key) {
     }
     return 0;
 }
+static inline Rec8014 *findRecB8014(s32 key, RecTable8014 *tbl) {
+    u32 i;
+    for (i = 0; i < tbl->num; i++) {
+        if (tbl->recs[i].key == key) {
+            return &tbl->recs[i];
+        }
+    }
+    return 0;
+}
 static inline Rec8014 *findRecOwner8014(void *owner, s32 key) {
     RecTable8014 *tbl = (RecTable8014 *)M2C_FIELD(owner, void **, 0x50);
     u32 i;
@@ -2867,7 +2876,7 @@ extern "C" s32 fn_80150234(void *arg0) {
     extern s32 lbl_8056FFE8;
     s32 fn_8019F8C0(s32);
     extern const f32 lbl_80572F68, lbl_80572F6C, lbl_80572F78, lbl_80572F7C;
-    extern void *lbl_8056FF40, *lbl_8056FF68, *lbl_8056FF88, *lbl_8056FFBC;
+    extern void *lbl_8056FFBC, *lbl_8056FF68, *lbl_8056FF88, *lbl_8056FF40;
     u32 cur;
     int dir;
     s32 locked;
