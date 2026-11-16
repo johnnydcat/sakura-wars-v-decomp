@@ -210,7 +210,7 @@ void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 level;
 
     level = OSDisableInterrupts();
-    lbl_80570048 = (void (*)(s32))arg1;
+    lbl_80570048 = arg1;
     *arg0 = &lbl_80570050;
     fn_80214E88();
     OSRestoreInterrupts(level);
@@ -278,6 +278,12 @@ static inline void ExiUnlock80214A08(s32 level) {
 #pragma opt_propagation off
 #pragma push
 #pragma opt_propagation off
+#pragma push
+#pragma opt_propagation off
+#pragma push
+#pragma opt_propagation off
+#pragma push
+#pragma opt_propagation off
 s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -294,7 +300,6 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(level);
     return 0;
 }
-#pragma pop
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
@@ -371,8 +376,9 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     if (dir == 0) {
         u8 *data = arg0;
         v = *(volatile u32 *)0xCD006838;
-        for (j = 0; j < len; j++) {
-            *data++ = v >> ((3 - j) * 8);
+        for (j = 0; j < len; j++, data++) {
+            u32 shift = (3 - j) * 8;
+            *data = v >> shift;
         }
     }
     return 1;
