@@ -15943,7 +15943,7 @@ extern const f32 lbl_805726D0, lbl_805726DC;
 /* The actor's placement tail: keep the previous rotation, zero the offset and
    mark the transform dirty. */
 static inline void ResetPlacement80108E04(void *p) {
-    u32 b, a;
+    u32 a, b;
     a = M2C_FIELD(p, u32 *, 0xA4) | 0x2000000;
     b = M2C_FIELD(p, u32 *, 0xB0) | 0x40;
     M2C_FIELD(p, s32 *, 0xEC) = 0;
@@ -15978,7 +15978,7 @@ void fn_80108E04(void *arg0) {
     extern void *lbl_8056FF68;
     extern const f32 lbl_805726D0, lbl_805726D8, lbl_805726DC;
 
-    void *object[1];
+    struct { void *p; } object;
     void *r27;
     void *p;
     void *o;
@@ -16014,7 +16014,7 @@ f32 x,z,y;
 u32 flagsA,flagsB;
 f32 step;
 
-    object[0] = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x4E21, 0);
+    object.p = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x4E21, 0);
     r24 = M2C_FIELD(lbl_8056FFBC, s32 *, 0x3B4);
     r27 = (void *) (lbl_8056FFBC + 0x228);
     fn_8039EBA4(work.mtx);
@@ -16202,7 +16202,7 @@ fn_801B27DC(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x46C),res);
 o=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x46C);
 fn_801C8D28(o);
 fn_8039E9C0((u8*)o+0x150,(u8*)o+0x150,0x4000);
-fn_801B27DC(object[0],res2);
+fn_801B27DC(object.p,res2);
 fn_801B3A84(M2C_FIELD(arg0,s32*,0x2C),0x2B5C);
 fn_8039E28C(work.mtx);
 x=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x46C),f32*,0xBC);
@@ -16212,7 +16212,7 @@ fn_8039E338(work.mtx,work.mtx,&work.v2);
 fn_8039E270((u8*)eff+0x114,work.mtx);
 M2C_FIELD(eff,u32*,0xE8)|=2;
 fn_801B3040(effect2,M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x46C),s32*,0x90),-1);
-fn_801B3040(eff3,M2C_FIELD(object[0],s32*,0x90),-1);
+fn_801B3040(eff3,M2C_FIELD(object.p,s32*,0x90),-1);
 if(M2C_FIELD(arg0,s32*,0xF0))fn_801B4074(M2C_FIELD(arg0,s32*,0x2C),0x2710,0x4CE,1);
 if(M2C_FIELD(arg0,s32*,0xF4))fn_801B4074(M2C_FIELD(arg0,s32*,0x2C),0x2710,0x4D8,1);
 if(M2C_FIELD(arg0,s32*,0xF8))fn_801B4074(M2C_FIELD(arg0,s32*,0x2C),0x2710,0x4E2,1);
@@ -16249,9 +16249,9 @@ else if(i==0x16F && M2C_FIELD(arg0,s32*,0xF4)){
 p=M2C_FIELD(arg0,void**,0x2C);ActorVt_v44(p,0x1C,1);}
 else if(i==0x17D && M2C_FIELD(arg0,s32*,0xF0)){
 p=M2C_FIELD(arg0,void**,0x2C);ActorVt_v44(p,0x1D,1);}
-p=(void*)fn_8036B098(M2C_FIELD(object[0],void**,0x1A8),0);
-fn_801C8D28(object[0]);
-fn_8039E2A8(work.matrix2,(u8*)object[0]+0x150,p);
+p=(void*)fn_8036B098(M2C_FIELD(object.p,void**,0x1A8),0);
+fn_801C8D28(object.p);
+fn_8039E2A8(work.matrix2,(u8*)object.p+0x150,p);
 fn_8039E528(work.matrix3,work.matrix2);
 for(i=0,j=0;i<r24;r27=(u8*)r27+4,i++){
 if ((u32)__cntlzw(fn_801C113C(*(void**)r27)) >> 5){
@@ -16278,9 +16278,9 @@ M2C_FIELD(p,f32*,0xC8)=M2C_FIELD(arg0,f32*,0xEC);
 M2C_FIELD(p,u32*,0xA4)|=0x2000000;
 M2C_FIELD(p,u32*,0xB0)|=0x40;
 fn_801B28A4(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),s32*,0x46C));
-fn_801B28A4((s32)object[0]);
-M2C_FIELD(object[0],u32*,0xB0)|=4;
-M2C_FIELD(object[0],u32*,0xAC)&=~0x200;
+fn_801B28A4((s32)object.p);
+M2C_FIELD(object.p,u32*,0xB0)|=4;
+M2C_FIELD(object.p,u32*,0xAC)&=~0x200;
 M2C_FIELD(arg0,f32*,0x38)=lbl_805726D0;
 if(M2C_FIELD(arg0,s32*,0xF0)){
 p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,1,0);
