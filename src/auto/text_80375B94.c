@@ -7480,7 +7480,7 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
 #pragma peephole off
 #pragma optimization_level 4
 #pragma global_optimizer off
-#pragma peephole on
+#pragma peephole off
 #pragma push
 s32 fn_8037FF10(void *arg0) {
  M2C_UNK fn_802C1A30(void*,void*);
@@ -7558,7 +7558,7 @@ s32 fn_8037FF10(void *arg0) {
  if(!all)fn_80379EB8(lbl_803DA708+0xA3);
  node=M2C_FIELD(arg0,void**,0x488);linked=1;
  while(node){
- result=(*(s32(**)(void*))((u8*)*(void**)((u8*)node+0x10)+0xC))(node);
+ result=LinkNodeCheck(node);
  linked=linked&&result;node=M2C_FIELD(node,void**,0x18);
  }
  if(!linked)fn_80379EB8(lbl_803DA708+0xBE);
