@@ -6870,7 +6870,7 @@ extern "C" s32 fn_80264004(void *arg0,u8 *arg1){
   u32 *stream=M2C_FIELD(arg0,u32**,0x98c);
   u32 bits=current;
   u32 size;
-  s32 len,value,level,sign; s32 *dc; s32 dcValue;
+  s32 len,value,level,sign,run; s32 *dc; s32 dcValue;
   s8 *scan;
   if(count)bits|=next>>(32-count);
   size=M2C_FIELD(arg1,u8**,0x2c)[bits>>22];
