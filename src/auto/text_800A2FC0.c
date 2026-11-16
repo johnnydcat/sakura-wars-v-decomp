@@ -4533,6 +4533,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  M2C_FIELD(arg0,u32*,4)|=0x40000000;
  return 0;
 }
+#pragma opt_lifetimes reset
 #pragma dont_inline reset
 void fn_800AA45C(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
@@ -10896,10 +10897,9 @@ s32 tailOffset;
         fn_8000ED4C((char *) lbl_803B9500);
         return;
     }
-    z.value=lbl_80571E00;
     dist = 0;
-    i = 0;
-    while (i < n) {
+    for (i = 0; i < n; i++) {
+        z.value=lbl_80571E00;
         pos = forward ? arg1 + dist : arg1 - dist;
         sv = fn_8039DFA8(pos);
         cv = fn_8039DFF4(pos);
@@ -10914,7 +10914,6 @@ s32 tailOffset;
         color = fn_803A0C8C(arg3, arg4, t);
         M2C_FIELD((void*)pos, s32 *, 0x1C) = color;
         M2C_FIELD((void*)pos, s32 *, 0x0C) = color;
-        i++;
         dist += M2C_FIELD(arg0, s32 *, 0x18);
     }
     pos = arg2;
@@ -11147,10 +11146,10 @@ textured[2].color=textured[3].color=c1;
                     fn_80362968(lbl_805709A0);
                 }
             } else if(M2C_FIELD(record,s32*,0)==1) {
-                { struct { f32 v; } u0;
-                u0.v=one-t0;
+                { f32 u0;
+                u0=one-t0;
                 fn_800B75A8(record+0x28,
-                    (s32)(u0.v*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48)),
+                    (s32)(u0*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48)),
                     (s32)((one-t1)*(f32)M2C_FIELD(record,s32*,0x44)+t1*(f32)M2C_FIELD(record,s32*,0x48)),
                     c0,c1,arg3,farg2);
                 }
