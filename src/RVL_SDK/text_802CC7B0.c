@@ -2824,6 +2824,24 @@ static inline BOOL IsKnownDev_802CEA50(u8 *list, u8 *addr) {
 extern u8 lbl_804AA480[];
 static inline u8 *MgrCEA50(void) { return lbl_804AA480; }
 typedef struct { u8 hdr[0x8B8]; } MgrCEA50State;
+static inline u8 *AllocDevSlotMgr_802CEA50(u8 *str) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    void WUD_DEBUGPrint(s32, ...);
+    s32 level;
+    u8 *dev;
+    u8 *q;
+    s32 n;
+    u8 *base;
+    level = OSDisableInterrupts();
+    base = MgrCEA50();
+    if (base[0x6E9] == 0) {
+        q = base; dev = 0;
+        for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = base + 0xE4 + n * 0x60; break; }
+    } else dev = *M2C_FIELD(base, u8 ***, 0x18);
+    OSRestoreInterrupts(level);
+    return dev;
+}
 s32 fn_802CEA50(void) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
