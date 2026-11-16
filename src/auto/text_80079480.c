@@ -798,8 +798,7 @@ static inline void fn_8007AFAC_finish(void *arg0, s32 index) {
     obj->a4 = (s8) obj->a4;
     obj->ac = (s16) obj->ac;
     obj->done = TRUE;
-    obj->index = index;
-    sp8 = index;
+    obj->index = sp8 = index;
     fn_8009429C(arg0, &sp8);
 }
 
