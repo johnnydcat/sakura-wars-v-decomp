@@ -12853,6 +12853,7 @@ static inline void fn_8039EF84_apply(f32 *arg0, s32 arg1, f32 time, f32 scale) {
  }
  }
 }
+#pragma pop
 #pragma push
 #pragma opt_store_scheduling on
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
