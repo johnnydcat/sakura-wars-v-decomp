@@ -5185,11 +5185,11 @@ s32 fn_80240460(s32 arg0, s32 arg1);
 s32 fn_80240460(s32 arg0, s32 arg1) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
-    s32 fn_80240520();
+    s32 fn_80240520(void *, s32, s32, s32, s32);
     s32 temp_r31;
 
     fn_80240C08();
-    temp_r31 = fn_80240520(arg0, arg1, 0, 0, 0xFFFFF);
+    temp_r31 = fn_80240520((void *)arg0, arg1, 0, 0, 0xFFFFF);
     fn_80240C0C();
     return temp_r31;
 }
@@ -5204,11 +5204,11 @@ s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
-    s32 fn_80240520();
+    s32 fn_80240520(void *, s32, s32, s32, s32);
     s32 temp_r31;
 
     fn_80240C08();
-    temp_r31 = fn_80240520(arg0, arg1, arg2, arg3, arg4);
+    temp_r31 = fn_80240520((void *)arg0, arg1, arg2, arg3, arg4);
     fn_80240C0C();
     return temp_r31;
 }
