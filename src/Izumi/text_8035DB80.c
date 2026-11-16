@@ -4678,7 +4678,7 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma opt_lifetimes reset
 s32 fn_803639AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    M2C_UNK fn_8036367C(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8036367C();
     s32 fn_803730C8(s32, s32, s32, s32);
     M2C_UNK fn_80373240();
     s32 ret;
