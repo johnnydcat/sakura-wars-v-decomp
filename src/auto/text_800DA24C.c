@@ -8110,7 +8110,7 @@ void fn_800E2234(void) {
     s32 *var_r3;
 
     if (lbl_8056FEF0 == NULL) {
-        var_r3 = fn_8000D760(0x30);
+        var_r3 = (s32 *)fn_8000D760(0x30);
         if (var_r3 != NULL) {
             var_r3 = fn_800E1BD0(var_r3);
         }
