@@ -9279,7 +9279,7 @@ s32 fn_8027C594(void *arg0,s32 arg1);
 #pragma cplusplus reset
 s32 fn_8027C594(void *arg0,s32 arg1) {
  void fn_80286564(void *,s32,u32);
- void fn_8027C818(void *); void fn_8027DD5C(void *); void fn_8027E92C();
+ void fn_8027C818(void *); void fn_8027DD5C(void *); void fn_8027E92C(s32,void *);
  s32 fn_802807A4(s32,s32*,s32**); s32 fn_80280BE8(s32,s32);
  void fn_802812E0(void *); void fn_802822F0(void *);
  extern u8 lbl_80477270[];
@@ -10593,6 +10593,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma cplusplus off
 void fn_8027E92C();
 #pragma cplusplus reset
+#pragma optimization_level 4
 #pragma optimization_level 3
 void fn_8027E92C(s32 arg0, void *arg1) {
 s32 fn_8027F380(void *, s32 *, s32 *);
@@ -10792,7 +10793,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    M2C_FIELD(arg1, s32 *, 0x2D8) = (s32) M2C_FIELD(arg1, s32 *, 0x2AC);
+    M2C_FIELD(arg1, void **, 0x2D8) = M2C_FIELD(arg1, void **, 0x2AC);
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;
@@ -10808,7 +10809,6 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x5F4) = 0;
     M2C_FIELD(arg1, s32 *, 0x5F8) = -1;
 }
-#pragma optimization_level reset
 #pragma pop
 #pragma optimization_level reset
 #pragma opt_propagation reset
