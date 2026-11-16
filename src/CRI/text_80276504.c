@@ -10334,15 +10334,6 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
     return 0;
 }
 
-static inline s32 ClampStore8027E224(u8 *st, s32 addend, s32 v) {
-    s32 c = v >= 0 ? v : -1;
-    if (c == -1) {
-        return 0;
-    }
-    M2C_FIELD(st, s32 *, 0xDAC) = addend + c;
-    return 1;
-}
-
 #pragma push
 #pragma optimization_level 1
 #pragma cplusplus off
