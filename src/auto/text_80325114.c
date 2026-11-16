@@ -1138,7 +1138,6 @@ static inline void *New80326B(void *arg1, Resource80326 r) { void *p=(void *)MEM
 static inline void *New80326C(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&r);return p;}return 0; }
 static inline void *New80326D(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&r);return p;}return 0; }
 static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&r);return p;}return 0; }
-static inline void Copy80326(u32 *d, u32 x3, u32 x2, u32 x1, u32 x0) { d[0]=x0; d[1]=x1; d[2]=x2; d[3]=x3; }
 #pragma opt_common_subs reset
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
 {
