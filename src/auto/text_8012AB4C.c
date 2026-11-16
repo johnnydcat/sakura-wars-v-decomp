@@ -20883,13 +20883,6 @@ mark7=M2C_FIELD(M2C_FIELD(arg0,void***,0x60),void**,ob3); M2C_FIELD(mark7,u16*,0
 }
 }
 #pragma pop
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline s32 SlotIndex801490C0(u8 *entry, s32 k, s32 e1c, s32 e20) {
-    return e20 + e1c + (k + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1;
-}
-#pragma pop
 #pragma cplusplus on
 #pragma push
 #pragma opt_propagation off
