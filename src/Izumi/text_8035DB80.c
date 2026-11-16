@@ -5005,7 +5005,7 @@ s32 fn_80364318(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_803643B4(s32);
     M2C_UNK fn_803647B0(s32);
     M2C_UNK fn_80364E7C();
-    M2C_UNK fn_80364F88(s32, s32);
+    s32 fn_80364F88();
     M2C_UNK fn_803650D4(s32, s32, s32);
     M2C_UNK fn_80365220(s32, s32);
     fn_80364E7C();
