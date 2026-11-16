@@ -2100,7 +2100,6 @@ s32 fn_8029C920(void *arg0) {
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma global_optimizer on
-#pragma opt_loop_invariants off
 extern "C" void fn_8029C9F0(GroupList *arg0,s32 arg1){
 M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_803426F0(s32,s32);s32 fn_80342610(s32,s32);
