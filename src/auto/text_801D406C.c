@@ -31,6 +31,11 @@ static Vec3 lbl_80407748 = { 1, 1, 1 };
 static Vec3 lbl_80407754 = { 1, 1, 1 };
 static Vec3 lbl_80407760 = { 1, 1, 1 };
 static Vec3 lbl_8040776C = { 1, 1, 1 };
+static inline void CopyVec3_801D406C(Vec3 *dst, Vec3 *src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
