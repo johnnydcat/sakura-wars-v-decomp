@@ -12775,7 +12775,7 @@ s32 fn_80103A4C(void *arg0, void *arg1) {
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 604
 #pragma peephole off
 #pragma opt_lifetimes off
 void fn_80103ABC(s32 arg0, s32 arg1) {
