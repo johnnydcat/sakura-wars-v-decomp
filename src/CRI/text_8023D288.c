@@ -1230,13 +1230,6 @@ static struct HookSlot s_slots[8][6];
 static HookCallback lbl_804611A0[8];
 static s32 s_running[8];
 static s32 s_counts[8];
-#pragma cplusplus on
-struct ReportCallBte {
-    void (*fn)(s32, void *);
-    s32 arg;
-    void Call(void *message) { fn(arg, message); }
-};
-#pragma cplusplus reset
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
@@ -8443,13 +8436,15 @@ s32 fn_80245058();
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
+struct HookSlot *base;
 struct HookSlot *slot;
 s32 i;
-s32 remaining;
+s32 off;
 if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
-slot=state->slots[0];
-slot+=arg0*6;
-for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
+base=state->slots[0];
+off=arg0*6;
+slot=base+off;
+for(i=0;i<6;slot++,i++) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
 if(arg3) slot->unk8=(s32)arg3;
@@ -8549,17 +8544,16 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const u8 lbl_803CE0E0[440];
     HookState *state = &lbl_80460E38;
 
-#pragma cplusplus on
     if ((u32)arg1 > 5) {
-        { const u8 *message=lbl_803CE0E0 + 0xE9;
-if(message==NULL) ((ReportCallBte*)&state->report)->Call(NULL);
+        { const u8 *message=lbl_803CE0E0 + 0xE9; ReportHookBte *report=&state->report;
+if(message==NULL) report->fn(report->arg,NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((ReportCallBte*)&state->report)->Call(state->message);}}
+if(report->fn) report->fn(report->arg,state->message);}}
     } else if ((u32)arg0 > 7) {
-        { const u8 *message=lbl_803CE0E0 + 0x10B;
-if(message==NULL) ((ReportCallBte*)&state->report)->Call(NULL);
+        { const u8 *message=lbl_803CE0E0 + 0x10B; ReportHookBte *report=&state->report;
+if(message==NULL) report->fn(report->arg,NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((ReportCallBte*)&state->report)->Call(state->message);}}
+if(report->fn) report->fn(report->arg,state->message);}}
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -8568,16 +8562,15 @@ if(state->report.fn) ((ReportCallBte*)&state->report)->Call(state->message);}}
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131;
-if(message==NULL) ((ReportCallBte*)&state->report)->Call(NULL);
+        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; ReportHookBte *report=&state->report;
+if(message==NULL) report->fn(report->arg,NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((ReportCallBte*)&state->report)->Call(state->message);}}
+if(report->fn) report->fn(report->arg,state->message);}}
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
         else slot->unk8 = (s32)(lbl_803CE0E0 + 0x6D);
     }
-#pragma cplusplus reset
 }
 #pragma pop
 #pragma pop
