@@ -8274,7 +8274,7 @@ void fn_800B3584(void *, s32);
 static inline void State800B1AF8_0(void *arg0) {}
 static inline void State800B1AF8_1(void *arg0) { fn_800B3584(arg0, 1); }
 #pragma optimization_level 4
-#pragma peephole off
+#pragma peephole reset
 void fn_800B1AF8(void *arg0) {
     switch (M2C_FIELD(arg0, u32 *, 0x38)) {
     case 0:
@@ -8302,15 +8302,13 @@ void fn_800B1AF8(void *arg0) {
     case 8:
         fn_800B351C();
         return;
-    default:
-        return;
     }
+    return;
 done:
     return;
 one:
     fn_800B3584(arg0, 1);
 }
-#pragma peephole reset
 #pragma push
 #pragma optimization_level 3
 #pragma opt_propagation off
@@ -10487,8 +10485,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -11732,7 +11730,8 @@ u32 magic;
 u8 *d,*e,*base;
 void *font;
 u32 offset, size;
-u32 i;
+s32 i;
+FontNodeB8F94 *prev,*next;
 FontOwnerB8F94 *owner=arg0;
 fn_800177E8(arg0,arg1);
 M2C_FIELD(arg0,void**,0x10)=lbl_803EC750;
@@ -11765,8 +11764,10 @@ M2C_FIELD(arg0,u32*,0x1600)=0;
 M2C_FIELD(arg0,u32*,0x15fc)=0;
 M2C_FIELD(arg0,u16*,0x15fa)=0;
 for(i=1;i<125;i++) {
-owner->nodes[i].prev=&owner->nodes[i-1];
-owner->nodes[i].next=&owner->nodes[i+1];
+prev=&owner->nodes[i-1];
+next=&owner->nodes[i+1];
+owner->nodes[i].prev=prev;
+owner->nodes[i].next=next;
 owner->nodes[i].unk20=0;
 owner->nodes[i].unk1E=0;
 }
@@ -17845,12 +17846,9 @@ extern "C" void fn_800C59B0(void *arg0) {
     s32 v;
     struct ValueRef {s32 v;} valueRef;
     s32 w;
+    const void *self=arg0;
     u32 pairOffset;
-    struct { void *p; } holder;
-    void *self;
 
-    holder.p = arg0;
-    self = holder.p;
     row = 4;
     if (M2C_FIELD(self, void **, 0x14) == 0) {
         return;
