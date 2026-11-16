@@ -1531,7 +1531,7 @@ s32 fn_802BECB0(void) {
     while (--n >= 0) {
         entry=base[(u8)crc ^ *p++];
         crc >>= 8;
-        crc = entry ^ crc;
+        crc ^= entry;
     }
     return crc ^ -1;
 }
@@ -1557,17 +1557,17 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  u16 table0[3],table1[3],x[3],y[3];
  u8 *base=(u8*)lbl_804A6778;
  s32 i,j;
- u16 *v;u8 *info;u8 *out;
- M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
- M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
- if(arg1==0) {
- base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();info=base+0x418;
- if(M2C_FIELD(info,u32*,4)==crc) {
- v=(u16*)(base+0x400);out=base+0x430;
- for(i=0;i<4;i++,v+=3,out+=0x38) {
- u16 first=v[0];
- for(j=0;j<3;j++){if(M2C_FIELD(info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
+   u16 *v;u8 *info;u8 *out;
+  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
+  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
+  if(arg1==0) {
+  base[0x418]=lbl_8057032C;
+  {u32 crc=fn_802BECB0();info=base+0x418;
+  if(M2C_FIELD(info,u32*,4)==crc) {
+  v=(u16*)(base+0x400);out=base+0x430;
+  for(i=0;i<4;i++,v+=3,out+=0x38) {
+  u16 first=v[0];
+  for(j=0;j<3;j++){if(M2C_FIELD(info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
  {u16 *px=x,*py=y; f64 *m=(f64*)out,*b=(f64*)(out+0x18);
  for(j=0;j<2;j++,px++,py++,m++,b++) {
  f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
@@ -2101,7 +2101,7 @@ ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,6),M2C_FIELD(previous,s16*,6))>12;
 f=WpadFilterFF50(state,0,ax|(z|y));
 changed=(u8)(x|f);
 {
-u32 ax, ay, by, bx, cx, cy, dx, dy;
+s32 ax, ay, by, bx, cx, cy, dx, dy;
 ay=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0xa),M2C_FIELD(previous,s16*,0xa))>2;
 ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x8),M2C_FIELD(previous,s16*,0x8))>2;
 bx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x10),M2C_FIELD(previous,s16*,0x10))>2;
@@ -4460,12 +4460,11 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
     default:
       ((ClStatus *) (*status))->lx = (s16) ((d[0] & 0x3F) << 4);
       ((ClStatus *) (*status))->rx = (s16) ((d[1] & 0x3F) << 4);
-      { s16 a=d[0]>>3,b=d[1]>>5; a&=0x18; b&=6; ((ClStatus *)(*status))->ly=(s16)((s16)(d[2]>>7)|(a|b))<<5; }
+      { s16 a=d[0]>>3,b=d[1]>>5; b&=6; a&=0x18; ((ClStatus *)(*status))->ly=(s16)((s16)(d[2]>>7)|(a|b))<<5; }
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      { u32 buttons=d[4]; buttons=(u16)((buttons<<8)|d[5]);
-      ((ClStatus *)(*status))->button=buttons^0xFFFF; }
+      ((ClStatus *)(*status))->button=((d[4]<<8)|d[5])^0xFFFF;
       break;
 
   }
@@ -4627,7 +4626,7 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     void *q;
-    M2C_FIELD(out, u16 *, 0) = (u16)(((data[2] << 8) + data[1]) & 0x9F1F);
+    M2C_FIELD(out, u16 *, 0) = ((data[2] << 8) + data[1]) & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
     if (M2C_FIELD(p, u32 *, 0x8B8) <= 1) M2C_FIELD(out, s8 *, 0x29) = 0;
     else M2C_FIELD(out, s8 *, 0x29) = -4;
@@ -4817,9 +4816,10 @@ M2C_UNK memcpy(void*,void*,s32);
 s32 memcmp(void*,void*,s32);
 void *sp8=arg2;
 u16 btn;
+u8 *header=arg1+1;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-btn=((u16)(arg1[2]<<8)|arg1[1])&0x9F1F;
-M2C_FIELD(arg2,u16*,0)=btn;
+btn=((u16)(header[1]<<8)|header[0]);
+M2C_FIELD(arg2,u16*,0)=btn&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
