@@ -6410,27 +6410,20 @@ void fn_800F8CA8(void *arg0) {
 #pragma opt_lifetimes on
 #pragma scheduling 750
 void fn_800F8CE0(void *arg0) {
-    extern s32 lbl_8056FFBC;
-    struct { u32 value; } index;
-
-    fn_8018CEA4(arg0);
-    if (M2C_FIELD(arg0, u32 *, 0x4) & 0x40000000) {
-        return;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x88) != 1) {
-        return;
-    }
-    if (M2C_FIELD(arg0, f32 *, 0x64) <= M2C_FIELD(arg0, f32 *, 0x90)) {
-        return;
-    }
-    {
-        void **list = (void **)(lbl_8056FFBC + 0xBB4);
-        u32 n = ((u32 *)list)[-1];
-        for (index.value = 0; index.value < n; index.value++) {
-            M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
-        }
-    }
-    M2C_FIELD(arg0, s32 *, 0x88)++;
+ extern s32 lbl_8056FFBC;
+ struct { u32 value; } index;
+ fn_8018CEA4(arg0);
+ if (M2C_FIELD(arg0,u32 *,4)&0x40000000) return;
+ if (M2C_FIELD(arg0,s32 *,0x88)!=1) return;
+ if (M2C_FIELD(arg0,f32 *,0x64)<=M2C_FIELD(arg0,f32 *,0x90)) return;
+ {
+ void *const *list=(void **)(lbl_8056FFBC+0xBB4);
+ u32 n=((const u32 *)list)[-1];
+ for(index.value=0;index.value<n;index.value++){
+ M2C_FIELD(list[index.value],u32 *,0xB0)|=1;
+ }
+ }
+ M2C_FIELD(arg0,s32 *,0x88)++;
 }
 #pragma scheduling reset
 #pragma opt_common_subs reset
@@ -8625,6 +8618,7 @@ u8 *a,*b,*c,*p;
 u32 i;
 u32 index; void *obj,*table,*entry;
 f32 rate; u32 v3,v2,v1,v0;
+u32 *seed;
 base=lbl_803BC680;
 fn_803ABC68(arg0);
 p=M2C_FIELD(arg0,void**,0x4c);
@@ -8658,7 +8652,8 @@ fn_8036AEF4(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x46c),s32*,0
 rate=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0xed00000)==0xed00000)?lbl_805724D0:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x88)+=rate;
 if(M2C_FIELD(arg0,f32*,0x88)>=fn_8035FA74(M2C_FIELD(p,s32*,4)))M2C_FIELD(arg0,f32*,0x88)=lbl_805724D0;
-v0=M2C_FIELD(base,u32*,0x180);v1=M2C_FIELD(base,u32*,0x184);v2=M2C_FIELD(base,u32*,0x188);v3=M2C_FIELD(base,u32*,0x18c);
+seed=(u32*)(base+0x180);
+v0=seed[0];v1=seed[1];v2=seed[2];v3=seed[3];
 ((u32*)&dir)[0]=v0;((u32*)&dir)[2]=v2;((u32*)&dir)[1]=v1;((u32*)&dir)[3]=v3;
 list.p=(void**)((u8*)lbl_8056FFBC+0xbb4);
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184))fn_8039E750(&dir,M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184),&dir);
@@ -8743,7 +8738,15 @@ void fn_800FCB24(void *arg0, s32 arg1) {
         else if (q.x > lbl_805724D4) fn_801B4074(M2C_FIELD(arg0, s32 *, 0x4C), 0x16, 0x78, 1);
         else if (q.x < lbl_805724E8) fn_801B4074(M2C_FIELD(arg0, s32 *, 0x4C), 0x16, 0x82, 1);
         else fn_801B4074(M2C_FIELD(arg0, s32 *, 0x4C), 0x16, 0x8C, 1);
-        v = ActorSubResRefFDC48((void *const *)((u8 *)arg0 + 0x4C), 0x1B);
+        owner = M2C_FIELD(arg0, void **, 0x4C);
+        if (!M2C_FIELD(owner, void **, 0x21C)) v = 0;
+        else {
+            index = fn_801B2D10(owner, 0x1B);
+            table = M2C_FIELD(owner, void **, 0x21C);
+            if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = 0;
+            else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+            if (entry) { if (!M2C_FIELD(entry, u8 *, 9)) v = 0; else v = M2C_FIELD(entry, s32 *, 4); } else v = 0;
+        }
         for (i = 0; i < *SelectedCount37EB4(lbl_8056FFBC); i++) {
             obj = *list;
             pw = &w.x;
@@ -9845,6 +9848,11 @@ s32 fn_800FED50(void *arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_aliasing on
+static inline void ResetFED64(s32 arg0, f32 value) {
+    *(s32 *)(arg0 + 0x4CC) = 0;
+    *(s32 *)(arg0 + 0x4D8) = 0;
+    *(f32 *)(arg0 + 0x4DC) = value;
+}
 void fn_800FED64(s32 arg0, s32 arg1) {
     extern Vec4i_ED64 lbl_803BC860;
     extern Vec4i_ED64 lbl_803BC870;
@@ -9901,8 +9909,9 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    *(s32 *)(arg0 + 0x4D8) = *(s32 *)(arg0 + 0x4CC) = 0;
-    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
+    *(s32 *)(arg0 + 0x4CC) = 0;
+ *(s32 *)(arg0 + 0x4D8) = 0;
+ *(f32 *)(arg0 + 0x4DC) = 0.0;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -28056,7 +28065,7 @@ void fn_801200A4(s32 arg0, s32 arg1) {
     f32 t;
 
     if (arg1 < 0x2C) return;
-    if (arg1 <= 0x30) {
+ if (arg1 <= 0x30 || arg1 < 0x30) {
     if (lbl_8056FF88 != 0) {
         gfx = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
     } else {
@@ -28239,7 +28248,7 @@ void fn_801200A4(s32 arg0, s32 arg1) {
         }
         break;
     }
-    } else return;
+}
 }
 #pragma fp_contract reset
 
