@@ -1668,7 +1668,7 @@ s32 fn_80369468(void *arg0) {
     s32 fn_80367E34(void *);
     void fn_80368114(void *, s32, s32, s32 *);
     void fn_80368624(void *, s32, s32, s32 *);
-    void fn_8036888C();
+    void fn_8036888C(void *, s32, s32, s32 *);
     M2C_UNK fn_8039F0F0(void *, ...);
     extern u8 lbl_803D89E0[];
     extern s32 lbl_805709A0;
