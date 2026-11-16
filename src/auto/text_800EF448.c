@@ -18918,7 +18918,7 @@ static inline s32 InitHdr8010E650(void *s, u8 *vt) {
 }
 #pragma push
 #pragma opt_propagation off
-extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
+extern "C" s32 fn_8010E650(void *self, void *arg1, s32 arg2) {
     extern const f32 lbl_80572780;
     extern u8 lbl_803FBAC4[];
     extern void *lbl_8056FF68;
@@ -18929,7 +18929,7 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     void *res;
     s32 obj;
 
-    fn_801474CC((void *) self, (s32) arg1, 0xB, arg2);
+    fn_801474CC(self, (s32) arg1, 0xB, arg2);
     obj = M2C_FIELD(self, s32 *, 0x2C);
     M2C_FIELD(self, u8 **, 0x10) = lbl_803FBAC4;
     M2C_FIELD(self, u8 **, 0x14) = lbl_803FBAC4 + 0xC;
@@ -18956,7 +18956,7 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
         M2C_FIELD(lbl_8056FF68, s32 *, 0x244) = 0;
     }
     fn_8000ECA8(lbl_803BCBA0 + 0x3E);
-    return self;
+    return (s32) self;
 }
 #pragma pop
 #pragma cplusplus reset
