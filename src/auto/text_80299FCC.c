@@ -1337,17 +1337,21 @@ cur->notify(begin,end);
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma global_optimizer on
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
 #pragma push
 #pragma opt_propagation reset
 #pragma global_optimizer reset
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
+NotifyNode *node;
 s32 begin=start;
 s32 end=begin+size;
 OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
-NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
+node=(NotifyNode*)GetRangeList()->next;
+NotifyRangeNodesFrom(node,begin,end);
 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 }
-#pragma pop
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
@@ -3322,9 +3326,8 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    s32 zero;
+    s32 z2;
     s32 i;
-    s32 fill;
 
     fn_80298900();
     value1 = lbl_805750E8;
@@ -3343,13 +3346,12 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s8 *, 0xE9) = 0x40;
     M2C_FIELD(arg0, s32 *, 0xF0) = arg2;
     M2C_FIELD(arg0, f32 *, 0xD8) = value2;
-    fill = -1;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = fill;
+        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    fill = 0;
+    z2 = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = fill;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = z2;
     }
 }
 #pragma pop
@@ -3677,6 +3679,9 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 #pragma opt_propagation off
 #pragma opt_common_subs off
 #pragma opt_dead_assignments off
+static inline void *CriSlotValue802A00A0(s32 v) {
+    return (void *)v;
+}
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 fn_802A7B20(void);
   M2C_UNK fn_803519D0(s32);
