@@ -8047,6 +8047,9 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 }
 #pragma pop
 
+static const s32 blendDst80396190[4];
+static const s32 blendSrc80396190[8];
+static const s32 blendOp80396190[4];
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma dont_inline on
@@ -9577,7 +9580,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
       }
       {
         u16 raw = ((u16 *) arg2)[index];
-        u32 v = (u16) __lhbrx(&raw, 0);
+        u16 v = __lhbrx(&raw, 0);
         u32 b;
         u32 g;
         u32 r;
@@ -21087,6 +21090,8 @@ void *fn_803AF2B4(void *,s32);
 s32 fn_803AF3A8(void *);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 extern u8 *lbl_8056FC10;
+struct {s32 value;} attrsize;
+struct {s32 value;} totalsize;
 u8 *out;
 s32 attrlen;
 u8 *sizepos,*endpos;
@@ -21094,9 +21099,9 @@ s32 tag;
 u8 *attrs;
 s32 childsize,childlen;
 u8 *tail;
-s32 totalsize,totallen,shift,id,shift2;
+s32 totallen,shift,id,shift2;
 u8 *node,*p;
-s32 attrsize,len;
+s32 len;
 p=M2C_FIELD(arg2,u8**,8);
 if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
 p=M2C_FIELD(arg2,u8**,8);
@@ -21117,12 +21122,12 @@ p=M2C_FIELD(node,u8**,0);
 out+=fn_803AEA3C(arg0,out,node+4,p?p+12:lbl_8056FC10);
 node=M2C_FIELD(node,u8**,0x14);
 }
-attrsize=out-(u8*)arg1;
-attrlen=fn_803AEB8C((void*)arg0,attrsize);
+attrsize.value=out-(u8*)arg1;
+attrlen=fn_803AEB8C((void*)arg0,attrsize.value);
 if(attrlen<4) {
 shift=4-attrlen;
 fn_8037EDD0((s32)(endpos-shift),(s32)endpos,out-endpos);
-endpos-=shift;attrs-=shift;out-=shift;attrsize-=shift;
+endpos-=shift;attrs-=shift;out-=shift;attrsize.value-=shift;
 }
 node=fn_803AF2B4(arg2,0);
 while(node) {
@@ -21133,18 +21138,18 @@ childsize=out-(u8*)arg1;
 childlen=fn_803AEB8C((void*)arg0,childsize);
 *out=((childlen-1)<<2)|0xC0;
 out++;tail=out;out+=childlen;
-totalsize=out-(u8*)arg1;
-totallen=fn_803AEB8C((void*)arg0,totalsize);
+totalsize.value=out-(u8*)arg1;
+totallen=fn_803AEB8C((void*)arg0,totalsize.value);
 if(totallen<4) {
 shift2=4-totallen;
 fn_8037EDD0((s32)(attrs-shift2),(s32)attrs,out-attrs);
-out-=shift2;attrsize-=shift2;totalsize-=shift2;tail-=shift2;childsize-=shift2;
+out-=shift2;attrsize.value-=shift2;totalsize.value-=shift2;tail-=shift2;childsize-=shift2;
 }
 fn_803AEBE8((void*)arg0,tail,childsize,childlen);
 tag|=totallen-1;
 *(u8*)arg1=tag|((attrlen-1)<<2);
-fn_803AEBE8((void*)arg0,sizepos,attrsize,attrlen);
-fn_803AEBE8((void*)arg0,endpos,totalsize,totallen);
+fn_803AEBE8((void*)arg0,sizepos,attrsize.value,attrlen);
+fn_803AEBE8((void*)arg0,endpos,totalsize.value,totallen);
 return out-(u8*)arg1;
 }
 #pragma use_lmw_stmw reset
