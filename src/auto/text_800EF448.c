@@ -17663,6 +17663,11 @@ void fn_8010C698(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+static inline u8 *GetSlot_8010C708(u32 n) {
+    extern s32 lbl_8056FFBC;
+    return (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + n * 0x17C;
+}
+
 #pragma push
 #pragma opt_propagation off
 void fn_8010C708(void *arg0) {
