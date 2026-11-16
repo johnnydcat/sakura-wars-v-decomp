@@ -1800,7 +1800,7 @@ extern S8044E4F0 lbl_8044E4F0;
 #pragma push
 #pragma opt_common_subs reset
 #pragma global_optimizer off
-#pragma scheduling 604
+#pragma scheduling 7400
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
@@ -1840,10 +1840,12 @@ void fn_8022B988(void);
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
-    register S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
+    S8044E4F0 *p = &lbl_8044E4F0;
+    struct { S8044E4F0 *p; } base;
     register s32 sz = 0x20;
 
-    if (--*(volatile s32 *)&p->count == 0) {
+    base.p = p;
+    if (--base.p->count == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
