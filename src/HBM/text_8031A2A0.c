@@ -1736,7 +1736,6 @@ OSRestoreInterrupts(irq);
 }
 #pragma pop
 #pragma global_optimizer reset
-#pragma global_optimizer reset
 #pragma dont_inline on
 #pragma cplusplus off
 M2C_UNK fn_8031B350();
