@@ -551,7 +551,8 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-u8 lbl_804AA480[1872]={0};
+static u8 lbl_804AA480_pad[1872]={0};
+extern u8 lbl_804AA480[1872];
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -2005,7 +2006,7 @@ if((u32)lbl_805703D0==(u32)lbl_805703CC) {
 n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
 n=n<19?n:19;
 count=n; bytes=count*13; msg1[0]=count;
-CopyPatch802D0740(msg1,base+0x1A4,lbl_805703C5,bytes);
+{ u8 *records=base+0x1A4; memcpy(msg1+1,records+1,bytes); }
 lbl_805703C5+=count;
 fn_802D33E0((s32)(base+0x8C0));
 fn_802E223C(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650);
@@ -2032,27 +2033,26 @@ fn_802E1240(fn_802D0620);
 #pragma opt_lifetimes reset
 #pragma scheduling reset
 void fn_802D09A0(s32 arg0) {
-void fn_802D33E0(s32,...);
-void fn_802E223C(u16,u8,void*,void (*)(void));
-void fn_802E1240(void (*)(void));
-void fn_802D0740(s32);
+void WUD_DEBUGPrint(s32,...);
+void BTM_DeviceReset(void (*)(void));
+void BTM_VendorSpecificCommand(u16,u8,void *,void (*)(void));
 extern u8 lbl_80419158[];
 extern s32 lbl_805703C8,lbl_805703D0,lbl_805703CC;
 u8 *base=lbl_80419158;
 u8 msg[256];
 u8 n;
 struct {s32 value;} index;
-fn_802D33E0((s32)(base+0x8F8));
+WUD_DEBUGPrint((s32)(base+0x8F8));
 if(arg0) {
 n=(u32)lbl_805703D0<251?(u32)lbl_805703D0:251;
 msg[0]=lbl_805703C8; msg[1]=(u32)lbl_805703C8>>8; msg[2]=(u32)lbl_805703C8>>16; msg[3]=(u32)lbl_805703C8>>24;
 for(index.value=0;index.value<n;index.value++) msg[index.value+4]=((u8 *)(index.value+((u32)base+0xE8)))[8];
 lbl_805703CC=n;
-fn_802D33E0((s32)(base+0x8D8),n);
-fn_802E223C(0xFC4C,(u8)(n+4),msg,(void (*)(void))fn_802D0740);
+WUD_DEBUGPrint((s32)(base+0x8D8),n);
+BTM_VendorSpecificCommand(0xFC4C,(u8)(n+4),msg,(void (*)(void))fn_802D0740);
 } else {
-fn_802D33E0((s32)(base+0x8B0));
-fn_802E1240(fn_802D0620);
+WUD_DEBUGPrint((s32)(base+0x8B0));
+BTM_DeviceReset(fn_802D0620);
 }
 }
 
@@ -2552,7 +2552,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     void fn_802CE9E0(s32, s32);
     extern u8 lbl_80419158[], lbl_804AA480[1872];
     extern u8 lbl_805703D4;
-    
+
     u8 *str = lbl_80419158;
     u8 *p = lbl_804AA480;
     u8 *data = arg1;
@@ -2664,7 +2664,7 @@ reject5:
             if(memcmp(dev+0x40,data,6)==0) p[0xc]=0xff;
             if(data[6]==0x15) {
                 for(i=0;(u32)i<4;i++) {
-                    buf=lbl_804AAD38+((u8)i+0xa)*0x46+1;
+                    buf=(lbl_804AAD38+((u8)i+0xa)*0x46)+1;
                     if(memcmp(buf,data,6)==0) {
                         memset(buf,0,0x46);
                         lbl_805703D4=1;
