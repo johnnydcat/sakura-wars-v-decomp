@@ -3,9 +3,6 @@
 #include "stdarg.h"
 
 extern const char lbl_803C0CA8[];
-static inline u32 StageCount8016281C(void *found) {
-    return found ? M2C_FIELD(found, u32 *, 4) : 0;
-}
 extern s32 lbl_8056FF6C;
 extern void *lbl_805709A0;
 extern const f32 lbl_805731D0, lbl_805731D4, lbl_805731D8, lbl_805731DC;
@@ -929,7 +926,7 @@ s32 fn_8016281C(void *arg0) {
     {
         u32 n;
         found = FindStageEntry2816();
-        n = found ? M2C_FIELD(found, u32 *, 4) : 0;
+        n = StageCount8016281C(found);
         if (n >= 2) {
             state = fn_8019F8C0((u8 *)arg0 + 0x34);
             flag = 1;
