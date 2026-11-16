@@ -2663,7 +2663,8 @@ reject5:
             if(memcmp(dev+0x40,data,6)==0) p[0xc]=0xff;
             if(data[6]==0x15) {
                 for(i=0;(u32)i<4;i++) {
-                    buf=(lbl_804AAD38+((u8)i+0xa)*0x46)+1;
+                    u8 *rec=(lbl_804AAD38+((u8)i+0xa)*0x46);
+                    buf=rec+1;
                     if(memcmp(buf,data,6)==0) {
                         memset(buf,0,0x46);
                         lbl_805703D4=1;
