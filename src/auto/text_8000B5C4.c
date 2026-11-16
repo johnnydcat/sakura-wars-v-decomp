@@ -101,7 +101,7 @@ typedef struct Obj13520 { u8 pad0[0x6C]; void *object; u8 pad70[0x40]; void *buf
 extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
 #pragma push
-#pragma pool_data off
+#pragma pool_data on
 u8 lbl_8043BB28[0x18];
 static u8 selectionOptions8006CD08[0x40];
 static u8 selectionMode8006CD08[0x18];
