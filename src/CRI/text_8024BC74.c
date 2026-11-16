@@ -9855,6 +9855,14 @@ void fn_80256028(s32 arg0) {
 #pragma cplusplus off
 void fn_80256080(void *arg0);
 #pragma cplusplus reset
+static inline void CriSetEntries56080(void *arg0, s32 mode, s32 *p) {
+    s32 height = M2C_FIELD(arg0, s16 *, 0xC0E);
+    s32 width = M2C_FIELD(arg0, s16 *, 0xC0C);
+    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
+    p[1] = width;
+    p[3] = width;
+    p[5] = height; p[7] = height; p[9] = height; p[11] = height;
+}
 void fn_80256080(void *arg0) {
     s32 mode;
     CriEntries56080 entries;
