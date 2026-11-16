@@ -1587,6 +1587,10 @@ typedef struct Work802BEE30 {
  f64 out[28];
 } Work802BEE30;
 
+static inline u32 WorkInfoWord(u8 *info) { return M2C_FIELD(info, u32 *, 4); }
+
+static inline u8 WorkInfoFlag(u8 *info) { return M2C_FIELD(info, volatile u8 *, 3); }
+
 void fn_802BEE30(s32 arg0, s32 arg1) {
  extern u32 lbl_804A6778[];
  extern const u32 lbl_80575260,lbl_80575268;
@@ -4258,9 +4262,9 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
  void fn_802CC4E0(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
- s32 index=(u8)arg0*4;
+ s32 index;
  u8 *strings=(u8*)lbl_804178C0;
- u8 *p=*(u8**)((u8*)lbl_804A6CD0+index);
+ u8 *p;
  s32 level;
  u32 word;
  u16 high;
@@ -4270,6 +4274,8 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  s16 offset;
  u8 *q;
  void (*callback)(s32,s32);
+ index=(u8)arg0*4;
+ p=*(u8**)((u8*)lbl_804A6CD0+index);
  level=OSDisableInterrupts();
  if(arg1[3]&15){
  fn_802CC980((s32)(strings+0x464));M2C_FIELD(p,s32*,0x97c)=-1;
@@ -4472,7 +4478,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
   } ClStatus;
   extern void *lbl_804A6CD0[];
   u8 *p = lbl_804A6CD0[chan];
-  u8 *d = data;
+  const u8 *d = data;
   s16 v;
   s16 t;
   switch (format)
@@ -4504,7 +4510,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      ((ClStatus *)(*status))->button = ((u16)d[4] << 8 | (u16)d[5]) ^ 65535;
+      { u32 high=d[4]; u32 low=d[5]; u32 buttons=(high << 8) | low; ((ClStatus *)(*status))->button=(u16)(buttons ^ 0xFFFFu); }
       break;
 
   }
@@ -4858,9 +4864,8 @@ void fn_802CAD90(u8 chan,u8 *data,void *arg2) {
  s32 memcmp(void*,void*,s32);
  void *base=arg2;
  u8 *p=lbl_804A6CD0[chan];
- u16 hdr;
- hdr=((data[2]<<8)|data[1])&0x9f1f;
- M2C_FIELD(arg2,u16*,0)=hdr;
+ register u32 lo=data[1];
+ M2C_FIELD(arg2,u16*,0)=(u16)((lo|(data[2]<<8))&0x9f1f);
  M2C_FIELD(base,s8*,0x29)=-4;
  M2C_FIELD(base,u8*,0x28)=p[0x8c1];
  M2C_FIELD(p,s32*,0x848)=(data[1]>>7)&1;
