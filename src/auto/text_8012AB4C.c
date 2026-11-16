@@ -17644,6 +17644,7 @@ void fn_801424EC(void *arg0) {
 #pragma dont_inline off
 #pragma inline all
 #pragma inline_max_size 1000
+#pragma always_inline on
 static inline u8 *SwapAdd80142588(u8 *base, u32 v) {
     return base + __rlwimi(__rlwimi(__rlwimi(v << 24, v, 8, 8, 15), v, 24, 16, 23), v, 8, 24, 31);
 }
