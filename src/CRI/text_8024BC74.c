@@ -6298,7 +6298,7 @@ s32 fn_8024F868(void *arg0);
 static inline u32 SumParts8024F868(s32 b, s32 c, s32 d) {
     u32 sum = b;
     sum = (s32)sum + c;
-    return d + (s32)sum;
+    return (u32)d + sum;
 }
 #pragma pop
 s32 fn_8024F868(void *arg0) {
