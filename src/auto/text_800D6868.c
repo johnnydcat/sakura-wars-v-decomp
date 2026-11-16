@@ -4122,7 +4122,8 @@ void fn_8000BE78(void); void fn_8000BF20(void); s32 fn_8000C10C(void); u64 fn_80
 void fn_800D8064(s32,void*,s32);
 void fn_800C9F20(void*,s32,s32); s32 fn_800C9FA4(void*);
 void fn_80019518(void);
-extern void *lbl_8043B948[4]; extern s32 lbl_8056FCE4,lbl_8056FCE8;
+typedef struct PadsB948 { void *pad[4]; } PadsB948;
+extern PadsB948 lbl_8043B948; extern s32 lbl_8056FCE4,lbl_8056FCE8;
 extern const f32 lbl_80572088,lbl_8057208C;
     f32 timer;
     s32 temp_r0;
@@ -4469,19 +4470,19 @@ extern const f32 lbl_80572088,lbl_8057208C;
         break;
     case 0xC81:
         if (!(M2C_FIELD(M2C_FIELD(arg0,void**,0x70),u32*,4) & 0x80000000)) {
-            void **pads = lbl_8043B948;
             fn_8001788C((s32)arg0,(void*)(lbl_803BA128 + 0xB9));
             M2C_FIELD(arg0,s32*,0x4C) = (s32) (M2C_FIELD(arg0,s32*,0x4C) + 1);
-            M2C_FIELD(pads[0],s32*,0x40) = 0;
-            M2C_FIELD(pads[1],s32*,0x40) = 0;
-            M2C_FIELD(pads[2],s32*,0x40) = 0;
-            M2C_FIELD(pads[3],s32*,0x40) = 0;
+            M2C_FIELD(lbl_8043B948.pad[0],s32*,0x40) = 0;
+            M2C_FIELD(lbl_8043B948.pad[1],s32*,0x40) = 0;
+            M2C_FIELD(lbl_8043B948.pad[2],s32*,0x40) = 0;
+            M2C_FIELD(lbl_8043B948.pad[3],s32*,0x40) = 0;
             lbl_8056FCE8 = 1;
             fn_80019518();
         }
         break;
     }
 }
+#pragma pop
 #pragma opt_common_subs reset
 void fn_800D74F0(void *arg0) {
 s32 fn_8000C10C();
