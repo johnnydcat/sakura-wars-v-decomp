@@ -401,6 +401,15 @@ typedef struct SelectionPool67EE0 {
  Unk80065930 third[4];
 } SelectionPool67EE0;
 
+#pragma cplusplus on
+struct SelEntry67EE0 {
+ const void *name;
+ Unk80065930Pair pair;
+ SelEntry67EE0(const void *n, s32 v) { name = n; pair.unk0 = v; pair.unk4 = 1; }
+};
+inline void *operator new(unsigned long, SelEntry67EE0 *p) { return p; }
+#pragma cplusplus reset
+
 static inline void InitSelectionEntry(Unk80065930 *entry, const void *name, s32 value) {
  entry->unk0=(s32)name;
  entry->unk4.unk0=value;
@@ -8426,8 +8435,6 @@ extern "C" s32 fn_80016F70(void *arg0) {
     s32 fn_8001067C(void);
     extern s32 lbl_8043B210[24];
     extern void *lbl_8043B948[4];
-    void **base;
-    s32 i;
 
     fn_80017C04();
     fn_80017370();
@@ -8435,10 +8442,10 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
-    base = lbl_8043B948;
-    for (i = 0; i < 4; i++) {
-        M2C_FIELD(base[i], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    }
+    M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     return 1;
 }
 #pragma opt_strength_reduction reset
@@ -13882,7 +13889,7 @@ s32 arg3;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
-    M2C_FIELD(arg0, void **, 0x14) = NULL;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
     f = 0.0f;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
@@ -13892,7 +13899,7 @@ s32 arg3;
     M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
     M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
     M2C_FIELD(arg0, f32 *, 0x18) = f;
-    M2C_FIELD(arg0, void **, 0x1C) = NULL;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
     return arg0;
@@ -18941,7 +18948,6 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  u32 u2; f32 v2;
  u32 u3; f32 v3;
  s32 index;
- f32 spare;
  extern const f32 lbl_80571104;
  if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
  state=(u8*)arg0+0x40;
@@ -28330,7 +28336,7 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 #pragma global_optimizer on
 #pragma global_optimizer reset
 #pragma global_optimizer on
-void fn_80047690(s32 *arg0) {
+M2C_UNK fn_80047690(s32 *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
     void fn_803A12B0(void *, void *, f32);
@@ -45743,17 +45749,17 @@ extern char lbl_803E7708[];
 s32 y;
 void *p;
 s32 x;
-u32 base=(u32)lbl_803E7708;
+char *base=lbl_803E7708;
 s32 *a;
 s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-a=(s32 *)base;
-b=(s32 *)(base+0x10);
+a=(s32 *)((u8 *)base + 0);
+b=(s32 *)((u8 *)base + 0x10);
 while(p) {
-fn_8039F0F0((f32)x,(f32)y,(char *)base+0x208,
+fn_8039F0F0((f32)x,(f32)y,base+0x208,
 M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
 M2C_FIELD(p,s32 *,0x94),M2C_FIELD(p,s32 *,0x98),
 b[M2C_FIELD(p,s32 *,0xA4)],M2C_FIELD(p,s32 *,0xAC));
