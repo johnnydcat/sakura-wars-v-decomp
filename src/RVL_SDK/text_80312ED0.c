@@ -149,6 +149,20 @@ static inline void GXFlush80313320(void *gx) {
     *(volatile s32 *)0xCC008000 = 0;
     fn_802D5380();
 }
+static inline void GXSetDrawDone80313320(void) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    extern void *__GXData;
+    extern u8 lbl_80570610;
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    *(volatile u8 *)0xCC008000 = 0x61;
+    *(volatile u32 *)0xCC008000 = 0x45000002;
+    GXFlush80313320(__GXData);
+    lbl_80570610 = 0;
+    OSRestoreInterrupts(level);
+}
 #pragma pop
 #pragma push
 #pragma dont_inline off
