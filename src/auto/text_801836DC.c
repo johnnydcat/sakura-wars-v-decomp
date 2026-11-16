@@ -237,15 +237,6 @@ extern "C" s32 fn_8019A894(void *);
 extern "C" s32 fn_801B3688(const void *, s32);
 extern "C" void fn_80191700(s32);
 #pragma cplusplus reset
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 Lookup801A3E10(u32 idx, void *base) {
-    s32 **table = (s32**)M2C_FIELD(base,s32**,0x44);
-    if (table == 0 || idx >= (u32)M2C_FIELD(base,s32**,0x48)) return 0;
-    return M2C_FIELD(table,s32*,idx*4);
-}
-#pragma pop
 static inline void SoundRequest_Clear(void *p) { M2C_UNK fn_802A6B00(void *); if (p) fn_802A6B00(p); }
 static inline s32 SoundRequest_Type(void *p, s32 id, s32 kind) { s32 fn_801A1444(Arg801A1444,s32); if(kind>=0) return kind; return fn_801A1444(p,id); }
 s32 fn_80020690(s32,s32,s32);
