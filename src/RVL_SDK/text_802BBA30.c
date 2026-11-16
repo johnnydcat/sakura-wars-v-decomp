@@ -714,7 +714,7 @@ s32 stereo;
  return stereo;
 }
 
-static inline void VIAdjustConfigureBA30(u16 xOrigin,u16 width,u16 active) {
+static inline void VIAdjustConfigureBA30(u16 active,u16 xOrigin,u16 width) {
 extern s16 lbl_8057026C,lbl_8057026E;
 s32 limit,bottom,divisor,parity,y,maxX,x,adjustedY,fieldMode,top;
 u16 py,ph; s16 yo;
@@ -1232,7 +1232,7 @@ static inline void VISetPicConfigBA30(u16 fbSizeX,s32 xfbMode,u16 panPosX,u16 pa
 }
 
 #pragma global_optimizer off
-void fn_802BBA30(const u8 *rm) {
+void fn_802BBA30(const void *rm) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void OSReport(const char *, ...);
  void OSPanic(const char *, s32, const char *, ...);
