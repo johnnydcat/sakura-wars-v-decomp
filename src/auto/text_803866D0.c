@@ -3688,6 +3688,8 @@ typedef void Ret8038D124;
 #pragma use_lmw_stmw on
 #pragma push
 #pragma scheduling 601
+#pragma opt_propagation off
+#pragma global_optimizer on
 Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038C8B4();
@@ -6537,7 +6539,11 @@ void fn_80392D70(void *arg0, void **arg1) {
 
 #pragma dont_inline on
 #pragma opt_propagation on
+#pragma dont_inline on
+#pragma opt_propagation on
 #pragma global_optimizer off
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     u32 mask;
     if (arg0 == 8) {
@@ -6549,6 +6555,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     mask = arg3 & 3;
     return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 >> 3);
 }
+#pragma pop
 #pragma global_optimizer reset
 
 extern s32 lbl_80570B70;
@@ -12791,9 +12798,9 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  u64 bits;
  s32 *curves;
  f32 *values;
- s=scale;
- arg0=(f32*)dst;
  t=time;
+ arg0=(f32*)dst;
+ s=scale;
  bits=M2C_FIELD(arg1,u64*,0);
  curves=M2C_FIELD(arg1,s32**,8);
  values=M2C_FIELD(arg1,f32**,12);
@@ -17681,21 +17688,20 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
     s32 fn_803A942C(s32 *, s32);
     s32 fn_803A9124(void *, s32);
-    void *src = (void *) arg1;
     s32 c;
     s32 a, b, d;
     u32 buf[24];
     s32 n;
     u32 *p;
 
-    if (arg0 == 0 || arg1 == 0 || arg2 < 0 || (M2C_FIELD(src, u16 *, 0) & 0xFFF) <= arg2) {
+    if (arg0 == 0 || arg1 == 0 || arg2 < 0 || (M2C_FIELD(arg1, u16 *, 0) & 0xFFF) <= arg2) {
         return 0;
     }
     {
         s32 t0, t1, t2;
-        t2 = M2C_FIELD(src, s32 *, 0xC);
-        t1 = M2C_FIELD(src, s32 *, 8);
-        t0 = M2C_FIELD(src, s32 *, 4);
+        t2 = M2C_FIELD(arg1, s32 *, 0xC);
+        t1 = M2C_FIELD(arg1, s32 *, 8);
+        t0 = M2C_FIELD(arg1, s32 *, 4);
         c = arg2;
         p = buf;
         a = t0;
@@ -17707,7 +17713,7 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
             return 0;
         }
     }
-    for (c = (M2C_FIELD(src, u16 *, 0) & 0xFFF) - arg2; c > 0; c--) {
+    for (c = (M2C_FIELD(arg1, u16 *, 0) & 0xFFF) - arg2; c > 0; c--) {
         if (fn_803A922C(p, &a, &b, &d) == 0) {
             return 0;
         }
@@ -17912,6 +17918,8 @@ static inline void fn_803A966C_set(void *obj, f32 x, f32 y, f32 z, f32 r, f32 g,
 
 #pragma dont_inline off
 #pragma auto_inline off
+#pragma push
+#pragma opt_lifetimes off
 void fn_803A966C(void *arg0, void *arg1)
 {
     void fn_803A580C();
@@ -17943,6 +17951,7 @@ void fn_803A966C(void *arg0, void *arg1)
         M2C_FIELD(arg0, s32 *, 0x4C) = M2C_FIELD(arg1, s32 *, 0xC);
     }
 }
+#pragma pop
 #pragma dont_inline reset
 #pragma auto_inline reset
 
