@@ -9444,17 +9444,14 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
     fn_80385214(arg0, arg1, temp_r5, temp_r5 + 0x10);
 }
 
-#pragma opt_lifetimes on
 #pragma push
 #pragma scheduling 7400
-M2C_UNK fn_80383BFC(s32 arg0_,s32 arg1,s32 arg2_) {
+void *fn_80383BFC(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B58[],lbl_8056B760[];
-void *arg0=(void*)arg0_;
-void *arg2=(void*)arg2_;
 Param80382E3C s;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
-if(!arg1 || !arg0)return 0;
+if(!arg1 || !arg0)return NULL;
 if(!arg2)arg2=lbl_8056B760;
 v0=M2C_FIELD(arg0,s32*,0);
 v1=M2C_FIELD(arg0,s32*,4);
@@ -9484,12 +9481,12 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(void*volatile*)&s.param=arg2;
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
-*(void*volatile*)&s.a=lbl_80439B58;
+*(void*volatile*)&s.a=(void*)lbl_80439B58;
 *(void*volatile*)&s.b=lbl_8056B740;
 *(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
-return (s32)s.result;
+return s.result;
 }
 #pragma pop
 #pragma scheduling reset
