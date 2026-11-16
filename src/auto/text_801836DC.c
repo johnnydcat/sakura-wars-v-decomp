@@ -5027,7 +5027,7 @@ void fn_8018A8E0(void *arg0) {
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), s16 *, 0x1C) == 0)
             p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u8 **, 0x238) + 0x5BC;
         else
-            p = &M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u8 **, 0x238)[(M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0x94) - 1) * 8 + 0x6D4];
+            p = (u8 *) M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u8 **, 0x238) + ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0x94) - 1) * 8 + 0x6D4);
         fn_801A2CF0(Manager951B4(0xA8), M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
         if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11))
             fn_801A0C20(M2C_FIELD(Manager951B4(0x9C), s32 *, 0x48), 0x26, 0, 1, -1, 0.0f);
@@ -19224,7 +19224,7 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
     return 1;
 }
 
-void *fn_801A8EBC(void *self) {
+void *fn_801A8EBC(s32 selfArg) {
     s32 fn_801A9228(s32);
     s32 fn_8019F8C0(void *);
     s32 fn_80169A2C(s32, s32, s32);
@@ -19233,15 +19233,16 @@ void *fn_801A8EBC(void *self) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
-    struct {s32 value;} enabled;
     s32 type;
     u32 group;
+    void *self = (void *)selfArg;
+    struct {s32 value;} enabled;
     void *player;
     s32 st;
     u32 flags;
     void *found;
-    void *tbl;
     u32 rate;
+    void *tbl;
 
     type = M2C_FIELD(self, s32 *, 0x94);
     enabled.value = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
@@ -20093,16 +20094,15 @@ s32 fn_801C113C(void*);
 void fn_801A9A14(void*,s32,s32);
 
 void *world=(u8*)lbl_8056FFBC+0x64;
-void *actor;
 void *entry; void *p; void **ref;
 u32 i,j; s32 found,check;
-actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
-if(actor) {
-switch(M2C_FIELD(actor,s32*,0x3b4)) {
+p=M2C_FIELD(lbl_8056FFBC,void**,0x68);
+if(p) {
+switch(M2C_FIELD(p,s32*,0x3b4)) {
 case 0: case 3:
 fn_801AA14C(arg0);
-fn_801A9764(arg0,actor);
-check=fn_801C113C(actor)==0;
+fn_801A9764(arg0,p);
+check=fn_801C113C(p)==0;
 if(!check) {
 for(i=0;i<99;i++) {
 p=M2C_FIELD((u8*)arg0+i*4,void**,0x378);
@@ -25248,8 +25248,8 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         t0 = t0 | (t2 != 0 ? 4 : 0);
         t3 = fn_801CD99C(arg0);
         i += 1;
-        old = M2C_FIELD(arg0, s32 *, 0x4C);
-        M2C_FIELD(arg0, s32 *, 0x4C) = old | ((old & ~(0xF << shift)) | (((t0 | (t3 != 0 ? 8 : 0)) & 0xF) << shift));
+        old = M2C_FIELD(arg0, u32 *, 0x4C);
+        M2C_FIELD(arg0, s32 *, 0x4C) = ((old & ~(0xF << shift)) | (((t0 | (t3 != 0 ? 8 : 0)) & 0xF) << shift)) | old;
         shift += 4;
     } while (i < 6);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
