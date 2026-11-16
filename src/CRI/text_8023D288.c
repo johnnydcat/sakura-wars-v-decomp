@@ -8833,10 +8833,10 @@ void fn_80245DA8(void);
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state;
+ u8 *base;
  struct { s32 *p; } counts;
-#pragma peephole on
- state=&lbl_80460E38;
-#pragma peephole off
+ base=(u8 *)&lbl_80460E38;
+ state=(HookState *)base;
  state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
@@ -10390,12 +10390,13 @@ void fn_8024909C(void) {
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
-    s32 *sub;
+    register s32 *sub;
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (s32 *) (base + 4);
+        sub = (s32 *) base;
+        sub += 4;
         old = sub[6];
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), sub[0]);
@@ -10468,6 +10469,7 @@ void fn_80249188(void) {
 }
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
+#pragma peephole reset
 #pragma opt_propagation reset
 #pragma cplusplus off
 void fn_80249230(void);
@@ -10687,8 +10689,7 @@ void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *) base;
-        settings += 4;
+        settings = (s32 *)((u8 *)base + 0x10);
         if (arg0 == 0) {
             settings[5] = 0x10;
             base[4] = 1;
