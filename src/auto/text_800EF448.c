@@ -5539,7 +5539,7 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        CopyF4_800F732C(M2C_FIELD(arg0, void **, 0x8C), (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10);
+        CopyF4i_800F732C(M2C_FIELD(arg0, void **, 0x8C), arg0, index);
         obj = M2C_FIELD(arg0, void **, 0x46C);
         dst = M2C_FIELD(arg0, void **, 0x8C);
         temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
@@ -15980,9 +15980,12 @@ static inline void ResetPlacement80108E04(void *p) {
 /* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 static inline void NudgeActorPos80108E04(void *p) {
     f32 x, z, y;
-    x = M2C_FIELD(p, f32 *, 0xBC) + lbl_80572710;
-    z = M2C_FIELD(p, f32 *, 0xC4) + lbl_805726D0;
-    y = M2C_FIELD(p, f32 *, 0xC0) + lbl_805726D0;
+    x = M2C_FIELD(p, f32 *, 0xBC);
+    z = M2C_FIELD(p, f32 *, 0xC4);
+    y = M2C_FIELD(p, f32 *, 0xC0);
+    x += lbl_80572710;
+    z += lbl_805726D0;
+    y += lbl_805726D0;
     M2C_FIELD(p, f32 *, 0xBC) = x;
     M2C_FIELD(p, f32 *, 0xC0) = y;
     M2C_FIELD(p, f32 *, 0xC4) = z;
@@ -16005,12 +16008,12 @@ void fn_80108E04(void *arg0) {
     extern void *lbl_8056FF68;
     extern const f32 lbl_805726D0, lbl_805726D8, lbl_805726DC;
 
-    struct { void *p; } object;
+    union { void *p; s32 id; } object;
     void *r27;
     void *p;
     void *o;
-    register s32 res;
-    register s32 res2;
+    s32 res;
+    s32 res2;
     void *eff;
     void *eff3;
     void *effect2;
