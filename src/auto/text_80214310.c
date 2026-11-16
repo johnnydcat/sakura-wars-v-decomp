@@ -204,7 +204,7 @@ void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
 
     level = OSDisableInterrupts();
     lbl_80570048 = arg1;
-    *arg0 = (u8 *)((u32)&lbl_80570050 + (level & 0));
+    *arg0 = &lbl_80570050;
     fn_80214E88();
     OSRestoreInterrupts(level);
 }
@@ -263,6 +263,13 @@ static inline void ExiUnlock80214A08(s32 level) {
     lbl_80570050 = 0;
     OSRestoreInterrupts(lv);
 }
+static inline s32 ExiUnlockRet80214A08(s32 level) {
+    extern u8 lbl_80570050;
+    extern s32 lbl_80570058;
+    lbl_80570058 = 0;
+    lbl_80570050 = 0;
+    return level;
+}
 #pragma push
 #pragma opt_propagation off
 s32 fn_80214A08(s32 arg0, s32 arg1) {
@@ -272,7 +279,7 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     extern u8 lbl_80570050;
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
-    s32 level;
+    register s32 level;
 
     level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *)arg0, (arg1 + 3) & ~3);
@@ -282,6 +289,7 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     return 0;
 }
 #pragma pop
+#pragma scheduling reset
 #pragma scheduling reset
 #pragma push
 #pragma global_optimizer off
@@ -309,8 +317,8 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     size = (arg1 + 3) & ~3;
     cnt = lbl_8056F588;
     cnt++;
-    lbl_8056F588 = cnt;
     addr = EXI_bufAddr(cnt) | 0x80000000;
+    lbl_8056F588 = cnt;
     while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -508,7 +516,7 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma scheduling 7455
 #pragma opt_aliasing on
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
-    s32 data;
+    volatile s32 data;
     s32 cmd;
     s32 err;
     s32 *src = arg1;
@@ -522,7 +530,7 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     while (arg2 > 0) {
         data = *src;
         src++;
-        err |= fn_80214BA0(&data, 4, 1) == 0;
+        err |= fn_80214BA0((s32 *)&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
         arg2 -= 4;
