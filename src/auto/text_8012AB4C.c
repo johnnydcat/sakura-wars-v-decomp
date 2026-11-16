@@ -44,6 +44,7 @@ static inline void SetColor188CC(void *p, f32 *c) {
  MarkDirty188CC(p);
 }
 static inline int Lookup379A4(s32 queue,s32 id,s32 index) { int fn_8019F208(s32,s32,s32); return fn_8019F208(queue,id,index); }
+static inline s32 MapFlag7C(void *p) { return M2C_FIELD(p,s32*,0x7C); }
 
 extern s32 lbl_8056FFBC;
 static inline void *SelectionEntry36434(u32 index,u32 variant) {
@@ -15924,7 +15925,7 @@ extern "C" void fn_8013E914(void *arg0) {
     s32 n;
     ActorPos8013E914 *p;
     s32 i;
-    s32 offset;
+    u32 offset;
     f32 d;
     f32 scale;
     s32 pressed;
@@ -16095,7 +16096,7 @@ extern "C" void fn_8013E914(void *arg0) {
         ActorVt_v18(M2C_FIELD(arg0, void **, 0x2C), 0xC);
         M2C_FIELD(arg0, s32 *, 0x34) = 3;
     case 3:
-        for (i = 0, offset = 0; i < n; offset = ++i * 4) {
+        for (i = 0, offset = 0; i < n; offset = (u32)(++i) << 2) {
             p = *(ActorPos8013E914 **)((u8 *)base.value + offset);
             if (M2C_FIELD(p, s32 *, 0x94) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94)) continue;
             if (M2C_FIELD(p, s32 *, 0x94) == 0x44C) continue;
@@ -17114,8 +17115,8 @@ M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, s32 
 #define CALL(f) ((void (*)(void *, s32, s32, s32 *)) (f))(owner, arg1, arg2, arg4); break
 
     owner=arg0;
-    table = M2C_FIELD(arg3, void ***, 0x38);
     index = ((const u32 *)arg4)[arg5 + 2];
+    table = M2C_FIELD(arg3, void ***, 0x38);
     if (table == NULL || index >= M2C_FIELD(arg3, const u32 *, 0x3C)) {
         entry = NULL;
     } else {
@@ -18719,11 +18720,9 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
- s32 wrap;
  map=M2C_FIELD(arg0,void **,0x34);
- wrap=M2C_FIELD(map,s32 *,0x7C);
- xmin=arg1-arg3; xmax=arg1+arg3;
- if(wrap==0) {
+ {s32 cx=arg1; s32 r=arg3; xmin=cx-r; xmax=cx+r;}
+ if(!M2C_FIELD(map,s32 *,0x7C)) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
@@ -20586,7 +20585,7 @@ for(i=1;i<10;i++){e=(s32*)&lbl_80401440[i];if(e[0]==M2C_FIELD(self,s32*,0x19c)){
 if(M2C_FIELD(self,s32*,0x198)<0)M2C_FIELD(self,s32*,0x198)=0;
 e=(s32*)&lbl_80401440[M2C_FIELD(self,s32*,0x198)];
 manager=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x90):0;
-fn_8014B810(self,(e[5]*2+e[3])+(e[8]+e[9]+e[7])+1,M2C_FIELD(manager,s32*,0x54),0);
+fn_8014B810(self,(e[5]*2+e[3])+(e[8]+e[7]+e[9])+1,M2C_FIELD(manager,s32*,0x54),0);
 i=e[5];start=e[3]+1;
 for(count=0;count<M2C_FIELD(self,s32*,0x64);count++){
 M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],u32*,0xf0)&=~0x8000;
@@ -20601,7 +20600,7 @@ if(!IsLast48220(count,start,i,e))M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],u
 switch(M2C_FIELD(self,s32*,0x48)){
 case 1:
 count=e[5];start=e[3]+1;
-for(i=0;i<M2C_FIELD(self,s32*,0x64);i++){inside=0;if(start+count*2>i && i>=start+count)inside=1;if(!inside){M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1f8)=lbl_80572F04;M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1fc)=lbl_80572F04;}}
+for(i=0;i<M2C_FIELD(self,s32*,0x64);i++){inside=1;if(start+count>i || i>=start+count*2)inside=0;if(!inside){M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1f8)=lbl_80572F04;M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1fc)=lbl_80572F04;}}
 break;
 case 2:
 obj=M2C_FIELD(self,void***,0x60)[0];
@@ -20628,10 +20627,10 @@ for(id=1,offset=4;id<baseCount;offset+=4,id++){fn_80164F2C(root,M2C_FIELD(M2C_FI
 start=e[3];secondCount=e[5];k=e[4];
 for(offset=baseCount*4;baseCount<start+secondCount+1;offset+=4,baseCount++){fn_80164F2C(root,M2C_FIELD(M2C_FIELD(self,void**,0x60),void**,offset),ResolveNode48220(root,k));k+=0x1000000;}
 if(M2C_FIELD(self,s32*,0x48)==2){
-id=start+secondCount*2+1;k=e[6];end=e[3]+e[5]*2+e[7]+1;
+id=secondCount*2+start+1;k=e[6];end=e[3]+e[5]*2+e[7]+1;
 for(;id<end;id++){fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[id],ResolveNode48220(root,k));k+=0x1000000;}
 ids[0]=SwapId48220(0x43524144);ids[1]=SwapId48220(0x43524142);ids[2]=SwapId48220(0x43524145);ids[3]=SwapId48220(0x43524143);
-count=e[8]+e[7]+(e[3]+e[5]*2)+1;
+count=(e[3]+e[5]*2)+(e[7]+e[8])+1;
 for(j=0;end<count;end++,j++){if((u32)j>=4)break;fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[end],ResolveNode48220(root,ids[j]));}
 }
 switch(M2C_FIELD(self,s32*,0x48)){
