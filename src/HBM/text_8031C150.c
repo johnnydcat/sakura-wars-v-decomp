@@ -237,7 +237,16 @@ static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
           || M2C_FIELD(M2C_FIELD((u8 *)a0 + d * 4, void **, 0x2F0), s32 *, 0x14) == 1) return 0;
       return 1;
   }
-  static inline s32 FindHBMEntryQ(const s32 *tbl, s32 id, s32 type) {
+      static inline s32 FindHBMEntryR(const s32 *tbl, s32 id, s32 type) {
+        s32 k = 0;
+        while (k < 74) {
+            if (id == tbl[0] && tbl[1] == type) break;
+            ++k;
+            tbl += 2;
+        }
+        return k == 74 ? -1 : k;
+    }
+    static inline s32 FindHBMEntryQ(const s32 *tbl, s32 id, s32 type) {
       s32 k;
       for (k = 0; k < 74; tbl += 2, k++) {
           if (id == tbl[0] && tbl[1] == type) return k;
@@ -2513,7 +2522,6 @@ void fn_8031F890(void *arg0, void *arg1) {
     void fn_803201F0(void *, s32);
     void OSSetAlarm(void *, s64, void (*)(void *, void *));
     s32 k, n, r;
-    u8 *strs = lbl_80422F60;
     u8 *entry;
     u8 *obj;
     u8 *entry2;
@@ -2521,7 +2529,7 @@ void fn_8031F890(void *arg0, void *arg1) {
     u8 *alarmA;
     u32 hi;
     u8 *alarmB;
-    u8 *names,*name;
+    void **names, **name;
     u8 *o2, *o3;
     s32 (*cb)(s32, s32);
     HBMVec3 v[4];
@@ -2529,8 +2537,9 @@ void fn_8031F890(void *arg0, void *arg1) {
     HBMPointerPosition dir;
     HBMPointerPosition xy;
     u8 buf[8];
-    f32 z;
+    f32 z, x, y;
     f32 c334, c2e0, c33c, c338, c31c;
+    u8 *strs = lbl_80422F60;
     s32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0x45C) == 1) {
@@ -2544,7 +2553,6 @@ void fn_8031F890(void *arg0, void *arg1) {
         M2C_FIELD(arg0, s32 *, 0x454) = M2C_FIELD(arg0, s32 *, 0x458);
     }
 
-    names = strs + 0xAF0;
     c334 = 5.0f;
     c31c = 0.5f;
     c33c = 1.40625f;
@@ -2554,12 +2562,13 @@ void fn_8031F890(void *arg0, void *arg1) {
     entry = (u8 *) arg1;
     obj = (u8 *) arg0;
     entry2 = (u8 *) arg1;
-    hi = 0;
     anim = (u8 *) arg0 + 0x1AC;
     alarmA = (u8 *) arg0 + 0x468;
     alarmB = (u8 *) arg0 + 0x528;
 
+    names = (void **)(strs + 0xAF0);
     i = 0;
+    hi = 0;
     do {
         if (M2C_FIELD(entry, void **, 0) != NULL) {
             s32 state = (s8) M2C_FIELD(M2C_FIELD(entry, u8 **, 0), u8 *, 0x5D);
@@ -2569,12 +2578,10 @@ void fn_8031F890(void *arg0, void *arg1) {
                     (s32) (c31c + c334 / M2C_FIELD(M2C_FIELD(*(void **) lbl_804E7368, void **, 4), f32 *, 0x30))) {
                     if (state == 0 || state == -7) {
                         s32 en;
-                        if ((M2C_FIELD(entry, u32 *, 0xC) == 2 && M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5C) == 2)
-                            || (s8) M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5E) > 0) {
-                            en = 1;
-                        } else {
-                            en = 0;
-                        }
+                        if (M2C_FIELD(entry, u32 *, 0xC) != 2 || M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5C) != 2) {
+                            if ((s8) M2C_FIELD(M2C_FIELD(entry, void **, 0), u8 *, 0x5E) > 0) en = 1;
+                            else en = 0;
+                        } else en = 1;
                         fn_80319B80(M2C_FIELD(obj, void **, 0x2AC), entry2, en);
                         if (M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0x20) == 0) {
 #pragma cplusplus on
@@ -2696,10 +2703,11 @@ void fn_8031F890(void *arg0, void *arg1) {
 #pragma cplusplus on
                     o2 = (u8 *) ((VBinder *) M2C_FIELD(M2C_FIELD(obj, void **, 0x23C), void **, 0x10))->s13(M2C_FIELD(strs + 0x58, void **, 0), 1);
 #pragma cplusplus reset
-                    M2C_FIELD(o2, f32 *, 0x2C) = xy.x;
-                    M2C_FIELD(o2, f32 *, 0x30) = xy.y;
-                    v[0].x = xy.x;
-                    v[0].y = xy.y;
+                    x = xy.x; y = xy.y;
+                    M2C_FIELD(o2, f32 *, 0x2C) = x;
+                    M2C_FIELD(o2, f32 *, 0x30) = y;
+                    v[0].x = x;
+                    v[0].y = y;
                     v[0].z = c2e0;
                     M2C_FIELD(o2, f32 *, 0x34) = v[0].z;
                 }
@@ -2734,7 +2742,7 @@ void fn_8031F890(void *arg0, void *arg1) {
                 }
                 {
                     s32 j;
-                    for (j = 0, name=names; j < 4; j++, name+=4) {
+                    for (j = 0, name=names; j < 4; j++, name++) {
 #pragma cplusplus on
                         o2 = (u8 *) ((VBinder *) M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10))->s13(M2C_FIELD(name, void **, 0), 1);
 #pragma cplusplus reset
@@ -2767,7 +2775,7 @@ void fn_8031F890(void *arg0, void *arg1) {
         }
         hi += 0x10000;
         alarmB += 0x30;
-        names += 0x10;
+        names += 4;
         entry += 0x10;
         obj += 4;
         entry2 += 0x10;
@@ -3106,7 +3114,7 @@ s32 fn_80323B50();
 void fn_80317BF0(void*);
 extern const s32 lbl_803D80B0[];
 extern const s32 lbl_803D8110[];
-s32 idx,st,k,en,mode,flag; register s32 k1,k2,k3,k4;
+s32 idx,st,k,k1,k2,k3,k4,en,mode,flag;
 void *obj;
 idx=fn_80323B50(arg0);
 if(M2C_FIELD((u8*)arg0+idx*4,s32*,0x20)>0){
@@ -3151,15 +3159,15 @@ case 9:
 if(mode==0){
 k=FindHBMEntry(lbl_803D8110,5,3);
 en=1;
-k1=FindHBMEntryP(lbl_803D8110,4,2);
-k2=FindHBMEntryP(lbl_803D8110,5,3);
-k3=FindHBMEntryP(lbl_803D8110,4,0x13);
-k4=FindHBMEntryP(lbl_803D8110,5,0x14);
-if(flag!=2
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k1*4,void**,0x2F0),s32*,0x14)==1
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k2*4,void**,0x2F0),s32*,0x14)==1
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k3*4,void**,0x2F0),s32*,0x14)==1
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k4*4,void**,0x2F0),s32*,0x14)==1)en=0;
+k1=FindHBMEntryQ(lbl_803D8110,4,2);
+k2=FindHBMEntryQ(lbl_803D8110,5,3);
+k3=FindHBMEntryQ(lbl_803D8110,4,0x13);
+k4=FindHBMEntry(lbl_803D8110,5,0x14);
+if(!(flag==2
+&&M2C_FIELD(M2C_FIELD((u8*)arg0+k1*4,void**,0x2F0),s32*,0x14)!=1
+&&M2C_FIELD(M2C_FIELD((u8*)arg0+k2*4,void**,0x2F0),s32*,0x14)!=1
+&&M2C_FIELD(M2C_FIELD((u8*)arg0+k3*4,void**,0x2F0),s32*,0x14)!=1
+&&M2C_FIELD(M2C_FIELD((u8*)arg0+k4*4,void**,0x2F0),s32*,0x14)!=1))en=0;
 if(en){
 obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
 fn_80317BF0(obj);
@@ -3172,15 +3180,15 @@ M2C_FIELD(arg0,s32*,0x70)=k;
 }else if(mode==1){
 k=FindHBMEntry(lbl_803D8110,5,0x14);
 en=1;
-k1=FindHBMEntryP(lbl_803D8110,4,2);
-k2=FindHBMEntryP(lbl_803D8110,5,3);
-k3=FindHBMEntryP(lbl_803D8110,4,0x13);
-k4=FindHBMEntryP(lbl_803D8110,5,0x14);
-if(flag!=2
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k1*4,void**,0x2F0),s32*,0x14)==1
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k2*4,void**,0x2F0),s32*,0x14)==1
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k3*4,void**,0x2F0),s32*,0x14)==1
-||M2C_FIELD(M2C_FIELD((u8*)arg0+k4*4,void**,0x2F0),s32*,0x14)==1)en=0;
+k1=FindHBMEntryQ(lbl_803D8110,4,2);
+k2=FindHBMEntryQ(lbl_803D8110,5,3);
+k3=FindHBMEntryQ(lbl_803D8110,4,0x13);
+k4=FindHBMEntry(lbl_803D8110,5,0x14);
+if(!(flag==2
+&&M2C_FIELD(M2C_FIELD((u8*)arg0+k1*4,void**,0x2F0),s32*,0x14)!=1
+&&M2C_FIELD(M2C_FIELD((u8*)arg0+k2*4,void**,0x2F0),s32*,0x14)!=1
+&&M2C_FIELD(M2C_FIELD((u8*)arg0+k3*4,void**,0x2F0),s32*,0x14)!=1
+&&M2C_FIELD(M2C_FIELD((u8*)arg0+k4*4,void**,0x2F0),s32*,0x14)!=1))en=0;
 if(en){
 obj=M2C_FIELD((u8*)arg0+k*4,void**,0x2F0);
 fn_80317BF0(obj);
@@ -3852,7 +3860,6 @@ extern "C" void fn_803243F0(void *arg0, const ResNameList *arg1, ResAccessor *ar
 void fn_80324540(void *arg0, void **arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_80324540(void *arg0, void **arg1, s32 arg2) {
-    typedef struct VTable80324540 { u8 pad[0x3C]; void *(*a)(void *, void *, s32); void *(*b)(void *, void *, s32); } VTable80324540;
     M2C_UNK fn_8032AF30(void *, void *);
     M2C_UNK fn_8032A120(void *, void *);
     u8 *hdr;
@@ -3867,7 +3874,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
         p += table[i];
         if (p[0x15] == 0) {
-            r = ((VTable80324540 *)*arg1)->a(arg1, p, arg2);
+            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C))(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -3876,7 +3883,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
                 fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
             }
         } else {
-            r = ((VTable80324540 *)*arg1)->b(arg1, p, arg2);
+            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40))(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -3934,7 +3941,7 @@ static inline void HbmSetColorElement_80324700(HBMAnimatedPane *pane, u8 color, 
 extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u16 fn_80324050(FKey*,u32,f32);
     f32 fn_80324140(void*,u32,f32);
-    const f32 bias=lbl_803D8424[0];
+ const f32 bias=lbl_803D8424[0];
     u8 *resource;
     u8 *animation;
     u8 *group;
