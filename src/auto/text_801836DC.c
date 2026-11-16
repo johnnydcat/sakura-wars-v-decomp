@@ -13555,7 +13555,7 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x60) = zero;
     M2C_FIELD(arg0, f32 *, 0x6C) = f;
     M2C_FIELD(arg0, s32 *, 4) = flags;
-    fn_8000ECA8(str + 0x92, arg2);
+    fn_8000ECA8(str + 0x92, *(s32 *)((u8 *)arg0 + 0x68));
 }
 #pragma pop
 
@@ -21581,6 +21581,9 @@ static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
     for (i = 0; i < n; list++, i++) if (key == *list) return i;
 
     return -1;
+}
+static inline s32 StageLookupKeyB_801AD3F0(void *t, u32 count, s32 innerKey, u32 key) {
+    return StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(t, count, innerKey), StageEntryCountB_801AD3F0(t, count, innerKey), key);
 }
 #pragma opt_common_subs off
 extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
@@ -33958,7 +33961,7 @@ s32 bestx,besty;
 f32 radius,f;
 s16 dx,dy;
 s32 wrap;
-u32 i;
+u8 i;
 s16 nx,ny,e;
 s32 x,y;
 s32 best;
@@ -34024,7 +34027,7 @@ best=M2C_FIELD(cell,s16 *,0xE);
 do{
 fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
 for(i=0;i<4;i++){
-nx=bestx+lbl_80573898[(u8)i];ny=besty+lbl_805738A0[(u8)i];
+nx=bestx+lbl_80573898[i];ny=besty+lbl_805738A0[i];
 if(ny<0)continue;
 map=arg0->map;
 if(ny>=M2C_FIELD(map,s16 *,0x7A))continue;
@@ -34038,7 +34041,7 @@ e=M2C_FIELD(cell,s16 *,0xE);
 if(e==0)goto success;
 if((s16)best>e){best=e;bestx=nx;besty=ny;M2C_FIELD(cell,u32 *,4)|=0x80000000;break;}
 }
-}while((u8)i<4);
+}while(i<4);
 if((s16)best!=0)goto fail;
 success:
 M2C_FIELD(chosen,u32 *,4)|=0x40000000;
@@ -34438,8 +34441,9 @@ M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
 id=M2C_FIELD(actor,s32*,0x90);M2C_FIELD(query,s16*,0x80)=id;id=(s16)id;if(M2C_FIELD(query,s16*,0x82)<0)M2C_FIELD(query,s16*,0x82)=id;
 radius=M2C_FIELD(actor,f32*,0x264);
-sphere.center.x=((struct V4*)pointArg)->x;sphere.center.y=((struct V4*)pointArg)->y;sphere.center.z=((struct V4*)pointArg)->z;sphere.center.w=((struct V4*)pointArg)->w;
+sphere.center.x=((struct V4*)pointArg)->x;sphere.center.y=((struct V4*)pointArg)->y;
 sphere.radius=radius;
+sphere.center.z=((struct V4*)pointArg)->z;sphere.center.w=((struct V4*)pointArg)->w;
 *(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=sphere.radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
