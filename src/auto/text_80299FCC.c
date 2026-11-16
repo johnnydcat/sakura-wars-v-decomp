@@ -2,16 +2,12 @@
 #include "common.h"
 
 typedef const void *Arg8029D000;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline void ClearWords8029F3C0(s32 *p) {
  s32 i;
  for (i = 0; i < 16; i++) {
   p[i] = 0;
  }
 }
-#pragma pop
 static inline void InitMemberA0890(void *p) {
  extern u8 lbl_80415D10[];
  M2C_FIELD(p,s32 *,4)=0;
