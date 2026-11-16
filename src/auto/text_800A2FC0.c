@@ -4496,8 +4496,8 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
  dst=(f32*)record; src=(f32*)source;
- dst[0]=src[0];
- for(j=1;j<4;j++)dst[j]=src[j];
+ dst[0]=src[0]; dst[1]=src[1];
+ dst[2]=src[2]; dst[3]=src[3];
  dst=(f32*)(record+16); src=(f32*)(source+16);
  for(j=0;j<4;j++)((s32*)dst)[j]=((s32*)src)[j];
  dst=(f32*)(record+32); src=(f32*)(source+32);
@@ -10447,8 +10447,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
