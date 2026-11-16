@@ -4251,7 +4251,8 @@ u8 * fn_8023ED88(void);
 u8 * fn_8023ED88(void);
 #pragma cplusplus reset
 #pragma push
-#pragma opt_address_propagation off
+#pragma global_optimizer on
+#pragma opt_lifetimes off
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
@@ -4261,11 +4262,12 @@ u8 *fn_8023ED88(void) {
     W8023ED88 *p;
 
     p = (W8023ED88 *)lbl_804552B8;
-    t.v = p->v;
-    p->v = t.v;
+    t = *p;
+    *p = t;
     memset(lbl_80456278, 0, 0x100);
-    p[2].v = p[1].v = 0;
-    memset(&p[3], 0, 0xC);
+    M2C_FIELD(p, s32 *, 4) = 0;
+    M2C_FIELD(p, s32 *, 8) = 0;
+    memset((u8 *)p + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
 #pragma pop
@@ -8298,6 +8300,7 @@ M2C_UNK fn_80244D70(void) {
         }
         cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
+#pragma pop
 }
 #pragma pop
  #pragma opt_propagation reset
@@ -8490,21 +8493,14 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+#pragma opt_common_subs off
     void fn_80249920(s32, M2C_UNK, s32, s32);
     extern const u8 lbl_803CE0E0[440];
     HookState *state = &lbl_80460E38;
 
-    if ((u32)arg1 > 5) {
-        { const u8 *message=lbl_803CE0E0 + 0xE9; void *report=(u8*)state+0x124;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(report,s32*,0),NULL);
-else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(report,s32*,0),state->message);}}
-    } else if ((u32)arg0 > 7) {
-        { const u8 *message=lbl_803CE0E0 + 0x10B; void *report=(u8*)state+0x124;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(report,s32*,0),NULL);
-else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(report,s32*,0),state->message);}}
-    } else {
+    if ((u32)arg1 > 5) HookReport(state, lbl_803CE0E0 + 0xE9);
+    else if ((u32)arg0 > 7) HookReport(state, lbl_803CE0E0 + 0x10B);
+    else {
         u32 off, a;
         struct {u8 *p;} slots;
         struct HookSlot *slot;
@@ -8512,15 +8508,13 @@ if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; void *report=(u8*)state+0x124;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(report,s32*,0),NULL);
-else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(report,s32*,0),state->message);}}
+        if (slot->fn != 0) HookReport(state, lbl_803CE0E0 + 0x131);
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
         else slot->unk8 = (s32)(lbl_803CE0E0 + 0x6D);
     }
+#pragma opt_common_subs reset
 }
 #pragma pop
 #pragma opt_common_subs reset
@@ -8796,10 +8790,9 @@ void fn_80245CF0(void);
 #pragma opt_propagation on
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state;
+    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
-    state = &lbl_80460E38;
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
         memset(&state->callbacks[0], 0, 8);
@@ -10397,8 +10390,8 @@ void fn_8024909C(void) {
     if (base[0xE4] != 1) {
         sub = (s32 *) base;
         sub += 4;
-        old = sub[6];
         base[0x11] = 1;
+        old = sub[6];
         fn_803546C0((s32) (base + 0xE6), sub[0]);
         i = 0;
         do {
@@ -10516,10 +10509,8 @@ static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, v
 }
 
 #pragma push
-#pragma optimization_level 2
+#pragma global_optimizer off
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
-#pragma opt_propagation off
 #pragma cplusplus off
 void fn_80249288(void);
 #pragma cplusplus reset
@@ -10533,33 +10524,27 @@ void fn_80249288(void) {
   M2C_UNK fn_803546C0(s32,s32);
   extern volatile s32 lbl_80462198[];
   void (*func)(s32);
-  volatile u8 *callback;
-  volatile u8 *settings;
+  struct { volatile s32 *p; } settings;
+  struct { volatile s32 *p; } callback;
   s32 zero;
-  s32 ret;
-  s32 settingsOff;
-  s32 callbackOff;
   s32 result;
   volatile s32 *p;
   p=lbl_80462198;
   zero=0;
-  settingsOff=0x10;
-  callbackOff=0x68;
-  settings=(volatile u8 *)p+settingsOff;
-  callback=(volatile u8 *)p+callbackOff;
+  settings.p=(volatile s32 *)&p[0x10/4];
+  callback.p=(volatile s32 *)&p[0x68/4];
   while(p[0x9E8/4]==1) {
   p[0x54/4]++;
-  ret=fn_80245BD0();
-  result=ret;
+  result=fn_80245BD0();
   if(result==0 || p[0x44/4]==1) {
   if(p[0x44/4]==1) {
   p[0x44/4]=zero;
-  fn_803546C0((s32)(p+0x398/4),M2C_FIELD(settings,volatile s32 *,0x18));
+  fn_803546C0((s32)&p[0x398/4],settings.p[0x18/4]);
   }
   func=(void (*)(s32))p[0x68/4];
-  if(func) func(M2C_FIELD(callback,volatile s32 *,4));
-  if(result==0 && p[8/4]==1) OSResumeThread(p+0x6B8/4);
-  OSSuspendThread((void *)(p+0x398/4));
+  if(func) func(callback.p[1]);
+  if(result==0 && p[8/4]==1) OSResumeThread((volatile void *)&p[0x6B8/4]);
+  OSSuspendThread((void *)&p[0x398/4]);
   }
   }
   p[0x390/4]=1;
