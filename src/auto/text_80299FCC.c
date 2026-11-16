@@ -3679,9 +3679,6 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 #pragma opt_propagation off
 #pragma opt_common_subs off
 #pragma opt_dead_assignments off
-static inline void *CriSlotValue802A00A0(s32 v) {
-    return (void *)v;
-}
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 fn_802A7B20(void);
   M2C_UNK fn_803519D0(s32);
