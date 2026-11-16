@@ -2107,10 +2107,12 @@ lbl_80570AF8=mask;
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma push
 #pragma opt_lifetimes off
 void fn_803893C8(void *arg0,void *arg1,void *arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
 extern f32 lbl_805758F0;
 extern const f32 lbl_805758F8,lbl_805758EC;
+Color4f result, input, product;
 u32 i;
 s32 off16,off4,off8;
 f32 *weights;
@@ -2143,7 +2145,7 @@ M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,8) = weight*M2C_FIELD(sourc
 u32 *out=(u32*)((u8*)M2C_FIELD(arg0,void **,12)+(off4+dst4));
 u32 a=*out;
 u32 b=M2C_FIELD((u8*)M2C_FIELD(arg1,void **,12)+(off4+src4),u32*,0);
-Color4f result, input, product;
+
 f32 weight;
 
 weight=weights[27];
@@ -2182,7 +2184,7 @@ M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,4)=weight*input[1]+M2C_FIEL
 }
 }
 }
-#pragma opt_lifetimes reset
+#pragma pop
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 void fn_803898D0(Mesh803898D0 *dst, const Mesh803898D0 *src) {
@@ -3682,7 +3684,6 @@ void fn_8038D0F4(void *arg0) {
 #pragma scheduling 7400
 typedef void Ret8038D124;
 #pragma scheduling 750
-#pragma push
 #pragma use_lmw_stmw on
 #pragma push
 #pragma scheduling 601
@@ -3716,9 +3717,6 @@ fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
 if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
-#pragma pop
-#pragma use_lmw_stmw reset
-#pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -12761,6 +12759,21 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 
 #pragma opt_prologue reset
 #pragma opt_lifetimes reset
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
 #pragma push
 #pragma opt_store_scheduling off
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
@@ -12769,12 +12782,14 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
+ f32 s;
+ f32 *arg0;
  f32 t;
- f32 s=scale;
- f32 *arg0=(f32*)dst;
  u64 bits;
  s32 *curves;
  f32 *values;
+ s=scale;
+ arg0=(f32*)dst;
  t=time;
  bits=M2C_FIELD(arg1,u64*,0);
  curves=M2C_FIELD(arg1,s32**,8);
@@ -12805,7 +12820,6 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  }
  }
 }
-#pragma pop
 
 #pragma dont_inline on
 
