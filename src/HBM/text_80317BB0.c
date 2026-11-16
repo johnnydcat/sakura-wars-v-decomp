@@ -1346,7 +1346,7 @@ extern "C" void fn_80318B90(VNode *arg0, void *arg1) {
 #pragma opt_lifetimes off
 extern "C" void fn_80318BB0(void *arg0,void *arg1){
 #pragma global_optimizer off
-void *fn_803427D0(s32,s32);void *fn_8000D760(s32);void fn_80331200(void*,void*);
+void *MEMAllocFromAllocator(s32,s32);void *fn_8000D760(s32);void fn_80331200(void*,void*);
 extern s32 lbl_804E71A8[];
 void *tC8;
 void *tD8;
@@ -1371,8 +1371,8 @@ end=(u8*)arg1+4;
 while(link!=end){
 zero=0;
 if(M2C_FIELD(self,s32*,0x14)){
-node=fn_803427D0(M2C_FIELD(self,s32*,0x14),0x30);
-entry=fn_803427D0(M2C_FIELD(self,s32*,0x14),0x10);
+node=MEMAllocFromAllocator(M2C_FIELD(self,s32*,0x14),0x30);
+entry=MEMAllocFromAllocator(M2C_FIELD(self,s32*,0x14),0x10);
 if(node){id=lbl_804E71A8[0];M2C_FIELD(node,u8**,0)=tAD8;
 M2C_FIELD(node,u8*,0x18)=zero;M2C_FIELD(node,s32*,0x1c)=zero;M2C_FIELD(node,s32*,0x20)=id;
 M2C_FIELD(node,u8*,0x24)=zero;M2C_FIELD(node,s32*,0x28)=zero;
