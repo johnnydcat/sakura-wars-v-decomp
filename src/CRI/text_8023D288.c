@@ -10737,14 +10737,13 @@ void fn_802494A4(s32 arg0) {
     volatile s32 *base = lbl_80462198;
     s32 *settings;
 
-#pragma opt_strength_reduction off
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
+        settings = (s32 *)((u8 *)base + 0x10);
         if (arg0 == 0) {
-            settings = (s32 *)((u8 *)base + 0x10);
             settings[5] = 0x10;
             base[4] = 1;
             settings[1] = 8;
@@ -10753,7 +10752,6 @@ void fn_802494A4(s32 arg0) {
             settings[6] = 0x18;
         } else {
             s32 *src = (s32 *)arg0;
-            settings = (s32 *)((u8 *)base + 0x10);
             settings[5] = src[4];
             base[4] = src[0];
             settings[1] = src[1];
@@ -10777,7 +10775,6 @@ void fn_802494A4(s32 arg0) {
         fn_80245634(6, (void (*)(s32)) fn_8024909C, 0);
     }
     ((s32 *)base)[1]++;
-#pragma opt_strength_reduction on
 }
 #pragma pop
 #pragma cplusplus off
@@ -10795,6 +10792,7 @@ struct ThreadState80249608 { s32 w[5]; s32 state; };
 static inline s32 *ThreadStatePtr80249608(volatile s32 *p) { return (s32 *) ((volatile s32 *) p + 4); }
 static inline s32 ThreadStateState80249608(struct ThreadState80249608 *t) { return t->state; }
 static inline s32 ThreadStateAtInline80249608(u8 *h) { return M2C_FIELD(h, s32 *, 0x14); }
+inline s32 ThreadStateExternal80249608(u8 *h) { return M2C_FIELD(h, s32 *, 0x14); }
 static inline volatile struct ThreadState80249608 *CriSettingsPtr80249608(volatile s32 *p) { return (volatile struct ThreadState80249608 *) (p + 4); }
 static inline void CriSignal80249608(struct ThreadState80249608 *t, s32 *p) {
     s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
