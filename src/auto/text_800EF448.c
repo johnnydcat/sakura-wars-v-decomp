@@ -18689,6 +18689,7 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
 #pragma cplusplus reset
 s32 fn_8010EAA8(void *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
+    s32 fn_8010E278(s32, void *, s32);
     s32 fn_8010E650(s32, void *, s32);
     s32 p;
     void *q;
