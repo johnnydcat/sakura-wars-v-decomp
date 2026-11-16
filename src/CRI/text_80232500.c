@@ -4183,7 +4183,7 @@ void fn_802364F4(void *arg0);
 void fn_802364F4(void *arg0) {
  s32 fn_802335FC();
  u16 *src=M2C_FIELD(arg0,u16 **,0x48);
- u16 *left,*right; u16 (*stereo)[2];
+ s16 *left,*right;
  s32 offset;
  u16 *base;
  s32 i,n;
@@ -4194,10 +4194,10 @@ void fn_802364F4(void *arg0) {
  if(n>M2C_FIELD(arg0,s32 *,0x6C)) n=M2C_FIELD(arg0,s32 *,0x6C);
  if(n>M2C_FIELD(arg0,s32 *,0x4C)) n=M2C_FIELD(arg0,s32 *,0x4C);
  base=M2C_FIELD(arg0,u16 **,0x5C);
- left=base+offset;
+ left=(s16 *)(base+offset);
  if(M2C_FIELD(arg0,s8 *,0xE)==2){
- right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset); stereo=(u16 (*)[2])src;
- for(i=0;i<n;i++){left[i]=((stereo[i][0]&0xFF)<<8)|((stereo[i][0]>>8)&0xFF);right[i]=((stereo[i][1]&0xFF)<<8)|((stereo[i][1]>>8)&0xFF);}
+ right=(s16 *)(base+(M2C_FIELD(arg0,s32 *,0x64)+offset));
+ for(i=0;i<n;i++){left[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
  }else{
  for(i=0;i<n;i++) left[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
  }
