@@ -5823,7 +5823,7 @@ void fn_8037D1A4(void *arg0, s32 arg1) {
 }
 
 void *fn_8037D1B4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 fn_8037D510(s32, s32, s32, s32);
+    s32 fn_8037D510();
     extern u8 lbl_80439648[];
     s32 zero = 0;
 
@@ -6413,7 +6413,7 @@ f32 a[3], b[3], c[3];
 const f32 *p=src;
 f32 *ap=a, *bp=b, *cp=c;
 int i;
-f32 zero,c1,b1,b1t,twoYY,b0,fourX,k4,cross,k3,a1,twoX,k1,a0,t,k2,yy,xx;
+f32 zero,c1,b1,b1t,twoYY,b0,fourX,k4,cross,k1,a1,twoX,k3,a0,t,k2,yy,xx;
 zero=0.0f; k4=-4.0f; k3=-2.0f; k1=1.0f; k2=2.0f;
 yy=y*y; xx=x*x; twoYY=k2*yy; twoX=k2*x; fourX=k4*x;
 t=xx-k2*x; cross=twoX*y+yy; b1t=fourX*y-twoYY;
