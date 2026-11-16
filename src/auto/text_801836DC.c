@@ -26,6 +26,13 @@ typedef const void *Arg801C548C;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+static inline u32 Sum5C8019DFF8(u32 *p) {
+ return p[0] + p[1] + p[2] + p[3] + p[4];
+}
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void SetSlotLow8019C804(s32 id, u32 lo) {
  extern s32 lbl_8056FF6C;
  extern s32 lbl_8056FF68;
@@ -11335,9 +11342,9 @@ M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *temp_r0;
 
     fn_8019F090((void *) arg0);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = lbl_80405DD8;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((void **) arg0)[0] = lbl_80405DD8;
+    ((s32 *) arg0)[1] = arg1;
+    ((s32 *) arg0)[2] = 0;
     if (arg1 == 0) {
         M2C_FIELD(arg0, void **, 0xC) = NULL;
         M2C_FIELD(arg0, s32 *, 0x10) = 0;
@@ -25937,8 +25944,9 @@ void fn_801B7410(void *arg0) {
     void **list;
     struct {u8 *value;} elem;
     u32 n, i, j;
+    void *item;
     u8 *other;
-    void *o;
+    u8 *o;
     u8 *p;
     s32 ctx;
     u8 eye[0x10], at[0x10];
@@ -25947,7 +25955,6 @@ void fn_801B7410(void *arg0) {
     struct V4 seg[2];
     u8 mtx[0x30];
     f32 dist;
-    void *item;
 
     list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
