@@ -293,13 +293,19 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 size;
     u32 addr;
     s32 level;
+    u8 cnt;
+    u32 bit;
 
     level = OSDisableInterrupts();
     do {
         fn_80214F44(0x34000000, &spA, 1);
     } while (spA & 4);
     size = (arg1 + 3) & ~3;
-    addr = EXI_nextBuffer(&lbl_8056F588);
+    cnt = lbl_8056F588;
+    cnt++;
+    bit = cnt & 1;
+    lbl_8056F588 = cnt;
+    addr = ((((-(s32) bit & 0x800) + 0xD10000) << 6) & 0x3FFFFF00) | 0x80000000;
     while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -509,8 +515,8 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     }
     while (arg2 > 0) {
         data = *src;
+        src++;
         err |= fn_80214BA0(&data, 4, 1) == 0;
-        src = src + 1;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
         arg2 -= 4;
