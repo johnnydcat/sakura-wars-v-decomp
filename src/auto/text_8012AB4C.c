@@ -6,7 +6,8 @@
 #pragma inline_max_size 1000
 static inline s32 ActorCameraChanged_C16C(u32 current) {
  extern u32 lbl_8056FF10;
- return lbl_8056FF10 != current;
+ if (lbl_8056FF10 != current) return 1;
+ return 0;
 }
 #pragma pop
 M2C_UNK fn_801C19C8(void *, s32);
