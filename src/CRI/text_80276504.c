@@ -6154,7 +6154,7 @@ s32 fn_80276504(u8 *self, s32 *input, s32 stream, s32 flags, s32 *status) {
 void fn_8027E608(s32,s32,s32);s32 fn_8027E748(s32,s32);
 s32 fn_80272BE8(s32,s32);s32 fn_8027AB18(void*,s32,s32);
 s64 fn_80276C7C(void*,void*,void*,void*,s32,s64*,s32);
-void fn_80276F54(u8*,u8*,s32);void fn_802775AC(void*,void*,s64,s32);
+void fn_80276F54();void fn_802775AC(void*,void*,s64,s32);
 s32 fn_802779F8(void*,void*,void*,s32);
 s32 fn_8027DB18(void*,s32,u32,CriQueueEntry*);
 void fn_8027F824(s32*,s32*,s32*);
@@ -6172,11 +6172,11 @@ s32 feature,mode,height,changed,found,codec,enabled,test,delta,limit,channel,fir
 
 void (*callback)(s32,s32,s32);
 s32 cbarg;
-s32 *base,*last,*latest;
-CriTimeRecord76504 *rec;
+CriTimeRecord76504 *rec,*base,*last,*latest;
 s32 mask;
 mask=flags;
 state=M2C_FIELD(self,u8**,0x2068);decoder=M2C_FIELD(state,void**,0);packet=state+0x14;
+rec=(CriTimeRecord76504*)((u8*)self+0xda8);
 M2C_FIELD(self,s32*,0x3908)=0;
 fn_802581E4(decoder,M2C_FIELD(self,s32*,0x3904),M2C_FIELD(self,s32*,0x3900));
 initial=fn_80243920((void*)stream,0,1);
@@ -6230,12 +6230,11 @@ enabled=fn_8027E748((s32)self,0x34);
 if(!enabled){
 if(time<0&&M2C_FIELD(packet,s32*,0x30)!=0&&M2C_FIELD(packet,s8*,0x57)==0){
 if(mask){
-rec=(CriTimeRecord76504*)((u8*)self+0xdd4);rec++;
-last=rec->v;
-if(!last[0])test=0;
+last=rec+2;
+if(!last->v[0])test=0;
 else{
 a=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);fn_8027F824((s32*)&a,&t0,&rate);
-fn_8027F824(last+1,&t1,&rate);
+fn_8027F824(&last->v[1],&t1,&rate);
 limit=rate*fn_8027E748((s32)self,0x35);
 first=t0;lastTime=t1;
 if(first<=lastTime)test=1;else test=lastTime+limit<=first;
@@ -6248,22 +6247,19 @@ fn_8027E608((s32)self,0x34,1);enabled=1;
 }
 }
 if(enabled==1)fn_802775AC(self,packet,time,mask);
-rec=(CriTimeRecord76504*)((u8*)self+0xda8);rec++;
-base=rec->v;
-if(!base[0]){
+base=rec+1;
+if(!base->v[0]){
 b=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);((s32*)&b)[6]=0;
 fn_8027F824((s32*)&b,&n1,&n2);
-*(CriTimeBlock76504*)(base+1)=b;base[9]=n1;base[10]=n2;base[0]=1;
+*(CriTimeBlock76504*)&base->v[1]=b;base->v[9]=n1;base->v[10]=n2;base->v[0]=1;
 }
-rec=(CriTimeRecord76504*)((u8*)self+0xdd4);rec++;
-last=rec->v;
-rec++;rec++;
-latest=rec->v;
+last=rec+2;
+latest=rec+4;
 c=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);
 fn_8027F824((s32*)&c,&n0,&n3);
-*(CriTimeBlock76504*)(latest+1)=c;latest[9]=n0-M2C_FIELD(self,s32*,0xdf8);latest[10]=n3;latest[0]=1;
-if(last[9]<=latest[9]){
-*(CriTimeRecord76504*)last=*(CriTimeRecord76504*)latest;
+*(CriTimeBlock76504*)&latest->v[1]=c;latest->v[9]=n0-M2C_FIELD(self,s32*,0xdf8);latest->v[10]=n3;latest->v[0]=1;
+if(last->v[9]<=latest->v[9]){
+*last=*latest;
 }
 result=fn_802779F8(self,decoder,packet,(s32)input);
 logger=lbl_8047726C[0];if(logger){
@@ -6497,9 +6493,8 @@ s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
-const s32 *fpsTab=tabBase+0xf;
+s32 fps=tabBase[15+index];
 s32 rate=lbl_803D1EE0[index];
-s32 fps=fpsTab[index];
 
 s32 ticks;
 s32 remain,hours,minutes,seconds;
@@ -7924,14 +7919,13 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
         return fn_80272BE8(arg0, 0xFF000F1D);
     }
     t[4] = 0;
-    i = 0;
     t[0] = base;
     t[1] = count;
     t[2] = stride;
     t[3] = base;
     addr = base + stride;
     count--;
-    for (; i < (count < 16 ? count : 16); i++) {
+    for (i = 0; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
         t[6] = 0;
@@ -10596,12 +10590,14 @@ void fn_8027E92C(s32 arg0, void *arg1);
 #pragma cplusplus reset
 #pragma optimization_level 4
 #pragma optimization_level 3
+#pragma opt_store_scheduling on
 void fn_8027E92C(s32 arg0, void *arg1) {
 s32 fn_8027F380(void *, s32 *, s32 *);
 s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
+    s32 *src;
 
     M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
     M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
@@ -10794,7 +10790,8 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    M2C_FIELD(arg1, void **, 0x2D8) = M2C_FIELD(arg1, void **, 0x2AC);
+    src = (s32 *) arg1;
+    M2C_FIELD(arg1, void **, 0x2D8) = (void *) src[0xAB];
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;
