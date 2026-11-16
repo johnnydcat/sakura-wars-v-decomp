@@ -1,7 +1,6 @@
 /* Functions from 0x8023D288 to 0x80249CF4, a part of text_8023D288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-static volatile s32 lbl_80462198[0x2000];
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
