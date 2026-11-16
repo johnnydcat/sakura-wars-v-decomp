@@ -6266,13 +6266,6 @@ extern "C" void fn_800AE0E4(void *arg0) {
 }
 
 #pragma cplusplus off
-static inline void SetColorOffset_800AE144(void *p, const Vec4B111C *c) {
-    M2C_FIELD(p, s32 *, 0x90) = 1;
-    M2C_FIELD(p, f32 *, 0xA0) = 1.0f + c->w;
-    M2C_FIELD(p, f32 *, 0x94) = 1.0f + c->x;
-    M2C_FIELD(p, f32 *, 0x98) = 1.0f + c->y;
-    M2C_FIELD(p, f32 *, 0x9C) = 1.0f + c->z;
-}
 #pragma global_optimizer off
 void fn_800AE144(void *arg0) {
 M2C_UNK fn_8039E28C();
