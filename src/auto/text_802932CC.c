@@ -44,6 +44,7 @@ inline void *operator new(unsigned long, Big80293760 &p) { return &p; }
 inline void BigInit80293760(Big80293760 &p) { new (p) Big80293760; }
 struct Fade3_80293760 { FadeInit80294480 f[3]; Fade3_80293760() {} };
 inline void *operator new(unsigned long, Fade3_80293760 *p) throw() { return p; }
+struct Fade3Pair_80293760 { Fade3_80293760 a, b; Fade3Pair_80293760() {} void init() { new (this) Fade3Pair_80293760; } };
 #pragma cplusplus reset
 static inline f32 ClampFade80293C80(f32 v) {
 extern const f32 lbl_80574FB0,lbl_80574FB4;
