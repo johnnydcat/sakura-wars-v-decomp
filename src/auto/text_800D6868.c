@@ -1,21 +1,6 @@
 /* Functions from 0x800D6868 to 0x800DA24C, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-#pragma push
-#pragma dont_inline off
-#pragma inline all
-static inline void MenuFinishD6918(s32 next, void *self) {
-extern void *lbl_8043B948[4];
-extern s32 lbl_8056FCE8;
-M2C_FIELD(self,s32*,0x4C)=next;
-M2C_FIELD(lbl_8043B948[0],s32*,0x40)=0;
-M2C_FIELD(lbl_8043B948[1],s32*,0x40)=0;
-M2C_FIELD(lbl_8043B948[2],s32*,0x40)=0;
-M2C_FIELD(lbl_8043B948[3],s32*,0x40)=0;
-lbl_8056FCE8=1;
-}
-#pragma pop
-
 #pragma cplusplus on
 class MenuCFB4C;
 typedef void (MenuCFB4C::*MenuActionCFB4C)();
@@ -4128,8 +4113,10 @@ void *fn_800D6868(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
-#pragma push
-#pragma opt_lifetimes off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
 void fn_800D6918(void *self) {
 
 extern Triple lbl_803ED2E8;
@@ -4518,7 +4505,7 @@ extern const f32 lbl_80572088,lbl_8057208C;
     case 0xC81:                                     
         if (!(M2C_FIELD(M2C_FIELD(arg0,void**,0x70),u32*,4) & 0x80000000)) {
             fn_8001788C((s32)arg0,(void*)(lbl_803BA128 + 0xB9));
-            M2C_FIELD((s32)arg0,s32*,0x4C)++;
+            { s32 *state=(s32*)((u8*)self+0x4C); *state=*state+1; }
             M2C_FIELD(lbl_8043B948[0],s32*,0x40) = 0;
             M2C_FIELD(lbl_8043B948[1],s32*,0x40) = 0;
             M2C_FIELD(lbl_8043B948[2],s32*,0x40) = 0;
@@ -4529,7 +4516,6 @@ extern const f32 lbl_80572088,lbl_8057208C;
         break;
     }
 }
-#pragma pop
 #pragma opt_common_subs reset
 void fn_800D74F0(void *arg0) {
 s32 fn_8000C10C();
