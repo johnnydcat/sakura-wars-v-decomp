@@ -42,3 +42,6 @@ void fn_80098794(void) {
 }
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3104)(void) = fn_80098794;
+#pragma force_active reset
