@@ -42,6 +42,10 @@ static inline void ZeroSpan802559F8(s64 *p, s32 n) {
     s32 i;
     for (i = 0; i < n; i++) p[i] = 0;
 }
+static inline void ZeroSpanTail802559F8(s64 *p) {
+    s32 i;
+    for (i = 17; i < 79; i++) p[i] = 0;
+}
 #pragma pop
 
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
