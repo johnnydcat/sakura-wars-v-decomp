@@ -261,6 +261,16 @@ static inline void SetColors_800AC6A4(void *obj, Vtx18_800AC6A4 *v, s32 count, f
         v++;
     }
 }
+static inline void Quad4_800AC6A4(Vtx18_800AC6A4 *v, u8 *q30, u8 *q20, u8 *q40, u8 *q50, u32 col) {
+    { f32 x,y,u,t; t=M2C_FIELD(q30, f32 *, 0xC); u=M2C_FIELD(q30, f32 *, 8); y=M2C_FIELD(q30, f32 *, 4); x=M2C_FIELD(q30, f32 *, 0);
+      v[0].x=x; v[0].y=y; v[0].z=0.0f; v[0].u=u; v[0].v=t; v[0].c=col; }
+    { f32 x,y,u,t; t=M2C_FIELD(q20, f32 *, 0xC); u=M2C_FIELD(q20, f32 *, 8); y=M2C_FIELD(q20, f32 *, 4); x=M2C_FIELD(q20, f32 *, 0);
+      v[1].x=x; v[1].y=y; v[1].z=0.0f; v[1].u=u; v[1].v=t; v[1].c=col; }
+    { f32 x,y,u,t; t=M2C_FIELD(q40, f32 *, 0xC); u=M2C_FIELD(q40, f32 *, 8); y=M2C_FIELD(q40, f32 *, 4); x=M2C_FIELD(q40, f32 *, 0);
+      v[2].x=x; v[2].y=y; v[2].z=0.0f; v[2].u=u; v[2].v=t; v[2].c=col; }
+    { f32 x,y,u,t; t=M2C_FIELD(q50, f32 *, 0xC); u=M2C_FIELD(q50, f32 *, 8); y=M2C_FIELD(q50, f32 *, 4); x=M2C_FIELD(q50, f32 *, 0);
+      v[3].x=x; v[3].y=y; v[3].z=0.0f; v[3].u=u; v[3].v=t; v[3].c=col; }
+}
 static inline s32 Cull_800AC6A4(u8 *strip, void *data, void *mtx, f32 *rect, f32 scale, f32 (*quad)[4], f32 *pt) {
     M2C_UNK fn_8039E6D0();
     void fn_8039E5C8(s32, void *, s32);
