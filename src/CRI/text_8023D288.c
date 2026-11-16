@@ -1269,23 +1269,6 @@ static inline void HookReport2(HookState *state, const u8 *message) {
         }
     }
 }
-#pragma cplusplus on
-static inline void HookReportInvokeRef(ReportHookBte &report, void *message) {
-    ((void (*)(s32, void *))report.fn)(report.arg, message);
-}
-#pragma cplusplus reset
-static inline void HookReportRef(HookState *state, const u8 *message) {
-    void fn_80249920(s32, M2C_UNK, s32, s32);
-
-    if (message == NULL) {
-        HookReportInvokeRef(state->report, NULL);
-    } else {
-        fn_80249920((s32) state->message, 0x100, (s32) message, 0xFF);
-        if (state->report.fn != NULL) {
-            HookReportInvokeRef(state->report, state->message);
-        }
-    }
-}
 static inline s32 RunCallbacks(s32 type) {
     struct HookSlot *slot;
     s32 i;
@@ -8408,14 +8391,14 @@ s32 fn_80245058();
 s32 fn_80245058();
 #pragma cplusplus reset
 #pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 i;
 s32 remaining;
-if ((u32)arg0>7) { HookReportSlot(state,lbl_803CE0E0+0x47); return -1; }
+if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
 slot+=arg0*6;
 for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
@@ -8426,7 +8409,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) { HookReportSlot(state,lbl_803CE0E0+0x75); i=-1; }
+if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 #pragma pop
