@@ -30305,37 +30305,42 @@ void fn_8004B8A0(void *arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline off
+#pragma opt_common_subs off
 extern "C" void fn_8004B8E0(void *arg0) {
-    u32 raw;
-    u32 flags;
-    u32 off;
-    u32 count;
-    u32 i;
-    u32 val;
-    void *obj;
-    f32 scale;
-
-    flags = M2C_FIELD(arg0, u32 *, 0);
-    if ((flags & 0x40000000) || !(flags & 0x10000000)) {
-        return;
-    }
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
-    scale = fn_80023768(ABDA_SWAP32(raw),
-                        M2C_FIELD(arg0, f32 *, 0x34),
-                        ReadParticleFloat398CC(arg0, 0x10),
-                        ReadParticleFloat398CC(arg0, 0x14));
-    i = 0;
-    off = 0;
-    raw = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
-    count = ABDA_SWAP32(raw);
-    while (i < count) {
-        val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
-        val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
-        obj = M2C_FIELD(arg0, void **, 0x30);
-        ((VBase4Update *)obj)->v12(ABDA_SWAP32(val), scale);
-        off += 4;
-        i += 1;
-    }
+ u32 ub;
+ f32 vb;
+ u32 ua;
+ f32 va;
+ f32 value;
+ u32 raw;
+ u32 flags;
+ u32 off;
+ u32 count;
+ u32 i;
+ u32 val;
+ void *obj;
+ flags=M2C_FIELD(arg0,u32 *,0);
+ if((flags&0x40000000)||!(flags&0x10000000)) return;
+ va=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x14);
+ raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0xC);
+ ua=SwapU32p_8004747C(&va);
+ va=*(f32 *)&ua;
+ vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x10);
+ ub=SwapU32p_8004747C(&vb);
+ vb=*(f32 *)&ub;
+ value=fn_80023768(ABDA_SWAP32(raw),M2C_FIELD(arg0,f32 *,0x34),vb,va);
+ i = 0;
+ off = 0;
+ val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
+ count = ABDA_SWAP32(val);
+ while (i < count) {
+  val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
+  val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
+  obj = M2C_FIELD(arg0, void **, 0x30);
+  ((VBase4Update *)obj)->v12(ABDA_SWAP32(val), value);
+  off += 4;
+  i += 1;
+ }
 }
 #pragma pop
 #pragma cplusplus reset
