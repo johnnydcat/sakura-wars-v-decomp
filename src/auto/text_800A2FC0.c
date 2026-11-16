@@ -5414,7 +5414,7 @@ extern "C" void fn_800AC0A4(void *arg0) {
         }
     }
 }
-#pragma scheduling on
+#pragma scheduling reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
