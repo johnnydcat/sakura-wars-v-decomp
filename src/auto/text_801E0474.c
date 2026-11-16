@@ -3363,7 +3363,6 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     const f32 *a1 = (const f32 *)arg1;
     f32 f1;
     f32 x, y;
-    struct {u8 *p;} t0;
 
     table.p=(u8*)lbl_803C5C98;
     if (a1 == NULL || a2 == NULL) {
