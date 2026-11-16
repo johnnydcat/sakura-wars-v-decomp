@@ -8888,9 +8888,9 @@ s32 fn_8028B004(void *arg0) {
 #pragma push
 #pragma opt_common_subs off
 #pragma cplusplus off
-M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2);
+s32 fn_8028B088(void *h, s32 arg1, s32 arg2);
 #pragma cplusplus reset
-M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2) {
+s32 fn_8028B088(void *h, s32 arg1, s32 arg2) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
     void *arg0 = (void *)h;
@@ -9183,10 +9183,10 @@ M2C_UNK fn_8028B7E0(s32 arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 M2C_UNK fn_8028B7E0(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8028FE80(void);
-    M2C_UNK fn_8028B088(s32, s32, s32);
+    s32 fn_8028B088(void *, s32, s32);
 
     fn_8028FE80();
-    fn_8028B088(arg0, arg1, arg2);
+    fn_8028B088((void *)arg0, arg1, arg2);
 }
 
 #pragma cplusplus off
@@ -10898,7 +10898,7 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-200,a,b,0x81B);
 }
 lbl_8057010C=-200;return -200;
 }return -200;}
-result=fn_8028B088((s32)request,arg2,(s32)arg3);
+result=fn_8028B088(request,arg2,(s32)arg3);
 if(result<0){
 fn_8028AE84(M2C_FIELD(lbl_80570108,void**,0x20));
 fn_80290738(0,2,&mode);
@@ -11887,7 +11887,7 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  u8 hi,lo,mid;
  for(i=0;i<n;i++) {
  hash=arg0[i]*(hash+arg0[i]);
- for(j=i+1;j<n;j++) { s32 ch=arg0[j]; hash+=ch; }
+ for(j=i+1;j<n;j++) { s32 ch; ch=arg0[j]; hash+=ch; }
  }
  hash=hash+(hash<<20);
  lo=(u32)hash>>8;mid=(u32)hash>>16;hi=(u32)hash>>24;
