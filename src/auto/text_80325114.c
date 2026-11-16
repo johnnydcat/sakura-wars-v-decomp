@@ -490,10 +490,8 @@ void fn_80325540(s32 arg0, s32 arg1) {
 
 #pragma scheduling 7400
 extern volatile WGPipe8032 GXWGFifo_80325630 : 0xCC008000;
-void fn_80325630(s32 a, s32 b, s32 arg2, s32 c, Color32 *colors) {
+void fn_80325630(Pair32 *arg0, Pair32 *arg1, s32 arg2, s32 c, Color32 *colors) {
 Color32 *arg4=colors;
-Pair32 *arg0=(Pair32 *)a;
-Pair32 *arg1=(Pair32 *)b;
 M2C_UNK GXBegin(M2C_UNK,M2C_UNK,M2C_UNK);
 s32 i;
 GXBegin(0x80,0,4);
@@ -537,8 +535,8 @@ for(i=0;i<arg2;i++) {
 #pragma scheduling reset
 
 #pragma cplusplus on
-extern "C" void fn_80325630(s32,s32,s32,s32,Color32 *);
-void fn_80325630(s32,s32,s32,s32,Color32 *);
+extern "C" void fn_80325630(Pair32 *,Pair32 *,s32,s32,Color32 *);
+void fn_80325630(Pair32 *,Pair32 *,s32,s32,Color32 *);
 #pragma cplusplus off
 void fn_80325B90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Color32 *colors, u32 alpha) {
 Color32 out[4];
@@ -559,7 +557,7 @@ dst->channel.b=tmp.channel.b;
 dst->channel.a=tmp.channel.a;
 }
 }
-fn_80325630(arg0,arg1,arg2,arg3,(Color32 *)(colors ? (u32)out : 0));
+fn_80325630((Pair32 *)arg0,(Pair32 *)arg1,arg2,arg3,(Color32 *)(colors ? (u32)out : 0));
 }
 
 #pragma global_optimizer off
