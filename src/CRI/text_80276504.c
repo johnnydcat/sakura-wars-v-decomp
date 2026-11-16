@@ -12457,7 +12457,6 @@ lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8);
 return lbl_8048A000;
 }
 
-#pragma opt_dead_assignments reset
 #pragma pop
 #pragma cplusplus off
 void fn_802812E0(void *arg0);
