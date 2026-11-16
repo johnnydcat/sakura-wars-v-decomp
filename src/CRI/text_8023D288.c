@@ -10789,7 +10789,6 @@ s32 fn_802495F0(void) {
 }
 
 struct ThreadState80249608 { s32 w[5]; s32 state; };
-static s32 ThreadStateAtAuto80249608(u8 *h) { return M2C_FIELD(h, s32 *, 0x14); }
 static inline s32 *ThreadStatePtr80249608(volatile s32 *p) { return (s32 *) ((volatile s32 *) p + 4); }
 static inline s32 ThreadStateState80249608(struct ThreadState80249608 *t) { return t->state; }
 static inline s32 ThreadStateAtInline80249608(u8 *h) { return M2C_FIELD(h, s32 *, 0x14); }
@@ -10825,7 +10824,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  OSResumeThread((u8 *)p+0x78);
  while(p[0x9D4/4]==0) OSResumeThread((u8 *)p+0x78);
-   if(ThreadStateAtCall80249608((u8 *)p+0x10)!=0x10) {
+   if(ThreadStateAtAuto80249608((u8 *)p+0x10)!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
