@@ -26394,6 +26394,17 @@ s32 fn_801B8264(void *arg0, s32 arg1, void *arg2) {
 #pragma opt_common_subs off
 #pragma opt_propagation on
 #pragma dont_inline off
+static inline void *LinkedMatrix801B8538(void *self) {
+    Ret801C8D28 fn_801C8D28(void *);
+    void *linked = M2C_FIELD(self, void **, 0x46C);
+    if (linked) {
+        fn_801C8D28(linked);
+        return (u8 *)linked + 0x150;
+    }
+    fn_801C8D28(self);
+    return (u8 *)self + 0x150;
+}
+
 void fn_801B8538(s32 arg0) {
     Ret801C8D28 fn_801C8D28(void *);
     s32 fn_801C113C(void *);
@@ -26445,7 +26456,8 @@ void fn_801B8538(s32 arg0) {
     void *manager;
     void *other;
     struct Pointer {void *p;} q;
-    void *posQ;
+
+    u8 *posQ;
     void *posOther;
     void *mp;
     void *src;
