@@ -140,18 +140,17 @@ s32 fn_802057B0(void *arg0) {
     }
     M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
     M2C_FIELD(arg0, s32 *, 0xC8) = -1;
-    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
+    M2C_FIELD(arg0, void **, 0xC0) = NULL;
+    M2C_FIELD(arg0, void **, 0xD4) = NULL;
+    M2C_FIELD(arg0, void **, 0xD8) = NULL;
+    M2C_FIELD(arg0, void **, 0xDC) = NULL;
+    M2C_FIELD(arg0, void **, 0xE0) = NULL;
+    M2C_FIELD(arg0, void **, 0xE4) = NULL;
+    M2C_FIELD(arg0, void **, 0xE8) = NULL;
+    M2C_FIELD(arg0, void **, 0xEC) = NULL;
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
-    return 0;
+    M2C_FIELD(arg0, void **, 0x104) = NULL;
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
