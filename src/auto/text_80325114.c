@@ -894,7 +894,7 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
 #pragma global_optimizer on
 #pragma dont_inline on
 #pragma scheduling 750
-s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
+s32 fn_803266D0(void *arg0, u32 *arg1, u32 arg2) {
  void *fn_80326E60(u32,void*,Resource80326*);
  void fn_8032A530(u8*,u8*);
  Resource80326 res;
@@ -1142,8 +1142,6 @@ static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)MEM
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
 {
   void *p;
-  #pragma push
-  #pragma scheduling 601
   switch (tag)
   {
     case 0x70616E31:
@@ -1278,8 +1276,9 @@ extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
     }
 
   }
-  #pragma pop
+
   return 0;
+#pragma scheduling reset
 }
 
 #pragma cplusplus reset
@@ -1722,8 +1721,8 @@ extern "C" void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, 
         }
         temp_r6 = (arg7 + arg2) * sizeof(Transform32);
         temp_r5 = (arg1 << 5) & 0x1FE0;
-        temp_r6 += (((arg_sp14 + arg_spC) + (arg6 + arg3)) + ((arg_sp8 + arg5) + arg_sp10)) * 4;
-        temp_r5 = ((u8)arg4 * 16U) + (temp_r5 + temp_r6);
+        temp_r6 += (((arg_sp14 + arg_spC) + (arg6 + arg3)) + (arg_sp10 + (arg_sp8 + arg5))) * 4;
+        temp_r5 = ((u8)arg4 << 4) + (temp_r5 + temp_r6);
         temp_r3 = MEMAllocFromAllocator(lbl_804E73B8[0], temp_r5);
         M2C_FIELD(arg0, u32 *, 0x58) = temp_r3;
         if (temp_r3 != 0) {
