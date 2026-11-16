@@ -17422,7 +17422,7 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     s32 out[9]; u32 colWord,rowWord,maskWord,word;
     const u8 *src; u8 *dst; s32 *values;
     u32 hdr,low,mask;
-    s32 num,kind,valid,more,i,vn,vl,n;
+    s32 kind,num,valid,more,i,vn,vl,n;
     s32 k,cl;
     VifStateA9C20 *st;
     s32 bytes;
@@ -17517,7 +17517,7 @@ outp[4]=low&0x8000;outp[5]=low&0x4000;outp[6]=low&1023;outp[7]=(low<<2)&0xFFC;ou
 s32 samples,rem,bits,r,q,wl;
 if(cl<0 || (wl=s.wl)<0 || vn<0 || vl<0 || n<0) { bytes=0; goto size_done; }
 if(cl>=wl) samples=n;
-else { q=n/wl; r=n-q*wl; samples=cl*q; if(r>cl) r=cl; samples+=r; }
+else { q=n/wl; r=n%wl; samples=cl*q; if(r>cl) r=cl; samples+=r; }
 bits=(32>>vl)*samples; bits=(vn+1)*bits; rem=bits%32; if(rem) bits+=32-rem; bytes=bits/8;
 size_done:;
 }
@@ -18188,98 +18188,6 @@ case 201326592:fn_803A2F9C((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
 case 218103808:fn_803A2FB0((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
 case 234881024:fn_803A2FC4((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
 case 251658240:fn_803A2FD8((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
-}
-p+=4;if(bytes>0)p+=bytes;goto success;
-}
-goto failure;
-}
-success:M2C_FIELD(state,const u8 **,0x60)=p;valid=1;goto parsed;
-failure:valid=0;
-parsed:;
-return valid;
-}
-#pragma pop
-
-#pragma push
-#pragma dont_inline off
-static inline s32 DecodeStepA9C20(s32 state,s32 *rowv,s32 *colv,s32 *out) {
-u32 colWord,rowWord,maskWord,word;
-const u8 *p,*src; u8 *dst; s32 *values; s32 *outp;
-s32 kind,num,valid,bytes,i,vn,vl,n;
-u32 hdr,low,mask;
-p=M2C_FIELD(state,const u8 **,0x5C); word=*(u32*)p; hdr=__lwbrx(&word,0);
-num=(hdr>>16)&255; M2C_FIELD(state,s32*,0x64)=hdr&0x7F000000; M2C_FIELD(state,u32*,0x6C)=hdr&65535;
-if(!num)num=256;
-kind=M2C_FIELD(state,s32*,0x64); M2C_FIELD(state,s32*,0x68)=num;
-switch(kind) {
-case 0: p+=4;goto success;
-case 0x01000000: low=M2C_FIELD(state,u32*,0x6C); M2C_FIELD(state,s32*,8)=1; M2C_FIELD(state,s32*,0)=low&255; M2C_FIELD(state,s32*,4)=(low>>8)&255; p+=4; goto success;
-case 33554432:p+=4;goto success;
-case 50331648:p+=4;goto success;
-case 67108864:p+=4;goto success;
-case 0x05000000: low=M2C_FIELD(state,u32*,0x6C); M2C_FIELD(state,s32*,0x10)=1; M2C_FIELD(state,s32*,0xC)=low&3; p+=4;goto success;
-case 100663296:p+=4;goto success;
-case 117440512:p+=4;goto success;
-case 268435456:p+=4;goto success;
-case 285212672:p+=4;goto success;
-case 318767104:p+=4;goto success;
-case 335544320:p+=4;goto success;
-case 352321536:p+=4;goto success;
-case 385875968:p+=4;goto success;
-case 0x20000000:
-maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); M2C_FIELD(state,u32*,0x14)=mask;
-M2C_FIELD(state,u8*,24)=(mask>>0)&3;
-M2C_FIELD(state,u8*,25)=(mask>>2)&3;
-M2C_FIELD(state,u8*,26)=(mask>>4)&3;
-M2C_FIELD(state,u8*,27)=(mask>>6)&3;
-M2C_FIELD(state,u8*,28)=(mask>>8)&3;
-M2C_FIELD(state,u8*,29)=(mask>>10)&3;
-M2C_FIELD(state,u8*,30)=(mask>>12)&3;
-M2C_FIELD(state,u8*,31)=(mask>>14)&3;
-M2C_FIELD(state,u8*,32)=(mask>>16)&3;
-M2C_FIELD(state,u8*,33)=(mask>>18)&3;
-M2C_FIELD(state,u8*,34)=(mask>>20)&3;
-M2C_FIELD(state,u8*,35)=(mask>>22)&3;
-M2C_FIELD(state,u8*,36)=(mask>>24)&3;
-M2C_FIELD(state,u8*,37)=(mask>>26)&3;
-M2C_FIELD(state,u8*,38)=(mask>>28)&3;
-M2C_FIELD(state,u8*,39)=(mask>>30)&3;
-M2C_FIELD(state,s32*,0x28)=1; p+=8;goto success;
-case 0x30000000:
-src=p;dst=(u8*)state;values=rowv;
-for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; M2C_FIELD(dst,u32*,0x2C)=rowWord;dst+=4; *values++=__lwbrx(&rowWord,0); }
-M2C_FIELD(state,s32*,0x3C)=1;p+=20;goto success;
-case 0x31000000:
-src=p;dst=(u8*)state;values=colv;
-for(i=0;i<4;i++){ src+=4; colWord=*(u32*)src; M2C_FIELD(dst,u32*,0x40)=colWord;dst+=4; *values++=__lwbrx(&colWord,0); }
-M2C_FIELD(state,s32*,0x50)=1;p+=20;goto success;
-case 0x4A000000:p+=4; p+=num*8;goto success;
-case 0x50000000:
-n=M2C_FIELD(state,s32*,0x6C);if(!n)n=65536; bytes=n*16;p+=4;if(bytes>0)p+=bytes;goto success;
-case 0x51000000:
-n=M2C_FIELD(state,s32*,0x6C);if(!n)n=65536; bytes=n*16;p+=4;if(bytes>0)p+=bytes;goto success;
-default:
-if((hdr&0x60000000)==0x60000000) {
-low=M2C_FIELD(state,u32*,0x6C);n=M2C_FIELD(state,s32*,0x68);
-out[0]=kind&0x10000000;out[1]=kind&0x0F000000;
-vn=(u32)kind>>26&3;vl=(u32)kind>>24&3;out[2]=vn;out[3]=vl;
-out[4]=low&0x8000;out[5]=low&0x4000;out[6]=low&1023;out[7]=(low<<2)&0xFFC;out[8]=n;
-bytes=UnpackStateBytesA9C20(state,out[2],out[3],out[8]);
-outp=out;
-switch(out[1]){
-case 0:fn_803A2EE8(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
-case 16777216:fn_803A2EFC(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
-case 33554432:fn_803A2F10(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
-case 67108864:fn_803A2F24(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
-case 83886080:fn_803A2F38(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
-case 100663296:fn_803A2F4C(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
-case 134217728:fn_803A2F60(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
-case 150994944:fn_803A2F74(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
-case 167772160:fn_803A2F88(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
-case 201326592:fn_803A2F9C(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
-case 218103808:fn_803A2FB0(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
-case 234881024:fn_803A2FC4(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
-case 251658240:fn_803A2FD8(VifBufA9C20(state),state,(s32)outp,(s32)p);break;
 }
 p+=4;if(bytes>0)p+=bytes;goto success;
 }
