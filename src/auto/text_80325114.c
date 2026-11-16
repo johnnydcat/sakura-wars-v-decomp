@@ -1588,13 +1588,12 @@ extern "C" void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, 
             M2C_FIELD(arg0, u32 *, 0x4C) = (u32) (M2C_FIELD(arg0, u32 *, 0x4C) & 0x1F);
             M2C_FIELD(arg0, u32 *, 0x50) = (u32) (M2C_FIELD(arg0, u32 *, 0x50) & 0x1F);
         }
-        s32 allocator = lbl_804E73B8[0];
         temp_r6 = (arg7 + arg2) * sizeof(Transform32);
         temp_r5 = (arg1 << 5) & 0x1FE0;
         temp_r6 += (((arg_sp14 + arg_spC) + (arg6 + arg3)) + (arg5 + (arg_sp8 + arg_sp10))) * 4;
         temp_r5 += temp_r6;
         temp_r5 += (u8)arg4 << 4;
-        temp_r3 = MEMAllocFromAllocator(allocator, temp_r5);
+        temp_r3 = MEMAllocFromAllocator(lbl_804E73B8[0], temp_r5);
         M2C_FIELD(arg0, u32 *, 0x58) = temp_r3;
         if (temp_r3 != 0) {
             ((BitObj *)arg0)->unk4C_0 = arg1;
@@ -1685,13 +1684,6 @@ s32 fn_80328C80(void *arg0) {
 u8 *fn_80328CA0(BitObj *arg0) {
     return arg0->unk58 + arg0->unk4C_4 * 0x14 + arg0->unk4C_0 * 0x20;
 }
-
-#pragma push
-#pragma dont_inline off
-static inline s32 Sum80328CC0(s32 mul, s32 t1, s32 t2, s32 t3, s32 t4, s32 t6, s32 t7, s32 base, s32 t9, s32 t10) {
-    return (((t1 + t2) + (t3 + t4)) + (mul + (t6 + t7))) + (base + (t9 + t10));
-}
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
