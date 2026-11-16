@@ -12159,6 +12159,7 @@ void fn_8019B844(void *arg0) {
 
 #pragma push
 #pragma opt_common_subs off
+static inline void AdvanceStateB858(s32 *state) { ++*state; }
 void fn_8019B858(void *arg0) {
     void fn_800E2288(void);
     M2C_UNK fn_800A6B68(void *, s32, s32);
@@ -12426,7 +12427,7 @@ void fn_8019B858(void *arg0) {
             if (value == 2) { M2C_FIELD(arg0, s32 *, 0x4C) = 0x18; break; }
             M2C_FIELD(arg0, s32 *, 0x4C)++;
     case 19:
-            if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x4C) == 0) break;
+            if (M2C_FIELD((void *)M2C_FIELD(arg0, s32 *, 0x48), s32 *, 0x4C) == 0) break;
             if (M2C_FIELD(arg0, void **, 0x80)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x80), u32 *, 0x18) &= 0xF10F7FFF;
             if (M2C_FIELD(arg0, void **, 0x94)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), u32 *, 0x18) &= 0xF10F7FFF;
             if (M2C_FIELD(arg0, void **, 0x88)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u32 *, 0x18) &= 0xF10F7FFF;
@@ -12462,12 +12463,12 @@ void fn_8019B858(void *arg0) {
             if (p) ((VtStageUnit *)p)->v16();
 #pragma cplusplus reset
             M2C_FIELD(arg0, s32 *, 0x4C)++;
-            if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x4C)) M2C_FIELD(arg0, s32 *, 0x4C) = 0x13;
+            if (M2C_FIELD((void *)M2C_FIELD(arg0, s32 *, 0x48), s32 *, 0x4C)) M2C_FIELD(arg0, s32 *, 0x4C) = 0x13;
             break;
     case 22:
             fn_8018420C((void *)M2C_FIELD(arg0, s32 *, 0x98));
             M2C_FIELD(arg0, s32 *, 0x4C)++;
-            if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x4C) == 0) break;
+            if (M2C_FIELD((void *)M2C_FIELD(arg0, s32 *, 0x48), s32 *, 0x4C) == 0) break;
 #pragma cplusplus on
             ((VtState0 *)((u8 *)arg0 + 0x34))->v01(0);
 #pragma cplusplus reset
@@ -30357,10 +30358,10 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
     u32 *tbl;
-    s32 ia;
     s32 ib;
-    s32 b;
-    s32 a;
+    s32 ia;
+    u32 b;
+    u32 a;
 
     ret = 0;
     ib = M2C_FIELD(arg1, s32 *, 0x454) + 0xB0;
@@ -30368,10 +30369,10 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     tbl = (u32 *) lbl_8056FF68;
     b = tbl[ib];
     a = tbl[ia];
-    if ((a & 0xFU) == (b & 0xFU)) {
-        b = ((u32)b >> 4) & 0xFU;
-        a = ((u32)a >> 4) & 0xFU;
-        if ((u32)a == (u32)b) {
+    if ((a & 0xF) == (b & 0xF)) {
+        b = (b >> 4) & 0xF;
+        a = (a >> 4) & 0xF;
+        if (a == b) {
             ret = 1;
         }
     }
