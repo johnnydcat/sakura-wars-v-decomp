@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+char lbl_803E7708[0x300];
 
 void fn_8039F0F0(f32, f32, const char *, ...);
 #pragma push
