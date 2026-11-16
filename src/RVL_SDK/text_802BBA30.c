@@ -716,7 +716,7 @@ s32 stereo;
 
 static inline void VIAdjustConfigureBA30(u16 xOrigin,u16 width,u16 active) {
 extern s16 lbl_8057026C,lbl_8057026E;
-s32 limit,bottom,divisor,parity,y,maxX,x,adjustedY,fieldMode,top;
+s32 limit,bottom,parity,y,maxX,x,adjustedY,fieldMode,top,divisor;
 u16 py,ph; s16 yo;
  x=(s16)xOrigin+lbl_8057026C;
  maxX=720-width;
@@ -730,8 +730,11 @@ u16 py,ph; s16 yo;
  adjustedY=y>parity?y:parity;
  py=M2C_FIELD(lbl_804A66D8,u16*,2);ph=M2C_FIELD(lbl_804A66D8,u16*,6);
  limit=(s16)active*2-parity;
- bottom=yo+((s16)py+(s16)ph)-limit;
- top=((s16)py+yo)-parity;
+ bottom=(s16)py+(s16)ph;
+ bottom=yo+bottom;
+ bottom-=limit;
+ top=(s16)py+yo;
+ top-=parity;
 
  M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
  M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(bottom);
