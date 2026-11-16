@@ -9851,15 +9851,6 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 
 #pragma pop
 
-static inline u32 ShapeKind8038464C(const void *shape) { return M2C_FIELD(shape, const u32 *, 0) >> 28; }
-void fn_80384504(s32, const void *, s32, s32, s32);
-M2C_UNK fn_8038E4B0(s32);
-static inline void EmitShape8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    if (M2C_FIELD(arg1, const s16 *, 0x14) != 0) {
-        fn_8038E4B0(arg3);
-    }
-    fn_80384504(arg0, arg1, arg2, arg3, arg4);
-}
 #pragma use_lmw_stmw on
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80384504(s32, const void *, s32, s32, s32);
