@@ -6,6 +6,11 @@ typedef const f32 F80575600;
 
 static inline u16 Swap16(u16 v) { return (v>>8)|(v<<8); }
 static inline u32 Swap32(u32 v) { return ((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)); }
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline u32 SwapHalf80364F88(u16 v) { return (v >> 8) | (v << 8); }
+#pragma pop
 static inline f32 U16ToF80365934(u16 v) { return (f32)v; }
 static inline f32 S32ToF80365934(s32 v) { return (f32)v; }
 
@@ -5363,6 +5368,7 @@ return 1;
 s32 fn_80364F88(void *arg0, s32 arg1) {
     void fn_8037EDD0(s32, s32, s32);
     u16 a, b;
+    u32 ra, rb;
     u32 c, d, e;
     u16 cb, ca;
     u32 wc, wd, we;
@@ -5384,13 +5390,15 @@ s32 fn_80364F88(void *arg0, s32 arg1) {
     wc = ((c >> 24) | ((c >> 8) & 0xFF00)) | ((c << 24) | ((c << 8) & 0xFF0000));
     wd = ((d >> 24) | ((d >> 8) & 0xFF00)) | ((d << 24) | ((d << 8) & 0xFF0000));
     we = ((e >> 24) | ((e >> 8) & 0xFF00)) | ((e << 24) | ((e << 8) & 0xFF0000));
+    ra = (a >> 8) | (a << 8);
+    rb = (b >> 8) | (b << 8);
+    ca = ra & 0xFFFF;
+    cb = rb & 0xFFFF;
     M2C_FIELD(arg0, u32 *, 0xDC0) = wc;
     M2C_FIELD(arg0, u32 *, 0xDC4) = wd;
-    M2C_FIELD(arg0, u16 *, 0xDE2) = (a >> 8) | (a << 8);
-    M2C_FIELD(arg0, u16 *, 0xDE0) = (b >> 8) | (b << 8);
+    M2C_FIELD(arg0, u16 *, 0xDE2) = ra;
+    M2C_FIELD(arg0, u16 *, 0xDE0) = rb;
     M2C_FIELD(arg0, u32 *, 0xDD8) = we;
-    ca = (a >> 8) | (a << 8);
-    cb = (b >> 8) | (b << 8);
     if (cb > ca)
         ca = cb;
     result = fn_80363DDC(ca);
