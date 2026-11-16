@@ -3,11 +3,8 @@
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline s32 InitMenuItemE26B0(void *self, s32 index, const s8 *row) {
-    s32 entryType = row[1];
-    u8 raw = ((const u8*)row)[0];
+static inline void InitMenuItemE26B0(void *self, s32 index, s32 entryType) {
     M2C_FIELD((u8*)self+index*16,s32*,0xA0)=entryType;
-    return (s8)raw;
 }
 #pragma pop
 
