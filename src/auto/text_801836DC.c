@@ -659,11 +659,6 @@ struct V4 {
     f32 x, y, z, w;
 };
 typedef struct SphereC92AC { struct V4 center; f32 radius; } SphereC92AC;
-static inline void SphereInitC9A28(SphereC92AC *s, const struct V4 *p, f32 radius) {
-    s->center.x=p->x; s->center.y=p->y;
-    s->radius=radius;
-    s->center.z=p->z; s->center.w=p->w;
-}
 
 struct V4 fn_803A11D0(const struct V4 *, s32);
 M2C_UNK fn_803A1240(struct Quat *, s32, s32);
@@ -8529,7 +8524,12 @@ c6:
     e = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x4C0));
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 3;
     if (cond) goto count;
-    if (UnitIsKind12_80192DD4(arg0)) goto count;
+    flag = 0;
+    a = M2C_FIELD(arg0, void **, 0x4C);
+    if (fn_801CC084(M2C_FIELD(a, s32 *, 0x94)) == 1 || fn_801CC084(M2C_FIELD(a, s32 *, 0x94)) == 2) {
+        flag = 1;
+    }
+    if (flag) goto count;
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 4;
     if (!cond) goto done6;
 count:
@@ -18620,9 +18620,9 @@ z-=delta;pos+=M2C_FIELD(arg0,f32*,0x58);alpha+=step;
 }
 fn_8036E950();fn_8036E3A4();
 fn_80362968(lbl_805709A0);
-vi=(void*)lbl_805709A0;
-fn_80362BB0((s32)vi);
-M2C_FIELD(M2C_FIELD(vi,void**,0x120),u16*,0x42)=saved&0xFFFF;
+{void *restore=(void*)lbl_805709A0;
+fn_80362BB0((s32)restore);
+M2C_FIELD(M2C_FIELD(restore,void**,0x120),u16*,0x42)=saved&0xFFFF;}
 }
 }
 #pragma pop
@@ -34429,7 +34429,7 @@ extern const struct Quat lbl_803C4928;
 u8 query[0x88],ray[0x88],capsule[0x88];CapsuleCA56C shape;SphereC92AC sphere;u32 flags[5];RayCA56C first,second;
 struct V4 delta;struct Quat dir,a,b;
 struct V4 neg,sum,diff,added;struct V4 *dest;
-void *world,*sub,*hit,*hit2;s32 id,ang,raw;BOOL mode;f32 scale,lift,dx,dz;register f32 radius;u32 test;
+void *world,*sub,*hit,*hit2;s32 id,ang,raw;BOOL mode;f32 scale,lift,radius,dx,dz;u32 test;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
