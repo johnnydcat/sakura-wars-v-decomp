@@ -1,5 +1,13 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma always_inline on
+static inline void SetViewRatios8039C9B0(f32 *o, f32 extent) {
+    o[0x38 / 4] = o[0x14 / 4] / extent;
+    o[0x30 / 4] = o[0x10 / 4] / o[0xC / 4];
+}
+#pragma pop
+
 typedef u16 *E594Arg;
 
 typedef const void *Arg8038CDD8;
