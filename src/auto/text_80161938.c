@@ -9939,9 +9939,9 @@ s32 fn_80175520(void *arg0, void *arg1) {
  #pragma opt_common_subs reset
  #pragma use_lmw_stmw reset
 
- #pragma use_lmw_stmw on
- #pragma opt_common_subs on
- #pragma opt_propagation off
+#pragma use_lmw_stmw on
+#pragma opt_common_subs on
+#pragma opt_propagation off
 void fn_801757AC(void *arg0) {
     M2C_UNK fn_8000D810(void *);
     void fn_8006063C(void *, void *);
@@ -10004,9 +10004,8 @@ void fn_801757AC(void *arg0) {
     M2C_FIELD(arg0, u32 *, 4) &= ~0x20000000;
     fn_8000ECA8((const char *) lbl_803C1220 + 0xA1);
 }
+#pragma opt_lifetimes reset
 #pragma opt_propagation reset
-#pragma opt_common_subs reset
-#pragma use_lmw_stmw reset
 
 void fn_80175938(void) {
     Ret801757AC fn_801757AC();
