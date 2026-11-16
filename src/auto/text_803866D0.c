@@ -291,6 +291,7 @@ extern const s32 lbl_8056FB54;
 extern const f32 lbl_80575910, lbl_80575914;
 static inline f32 GetRenderScale(void) { extern s32 lbl_8056E500[]; return M2C_FIELD(lbl_8056E500, f32 *, 0x40); }
 static inline void SetRenderScale(f32 value) { extern s32 lbl_8056E500[]; M2C_FIELD(lbl_8056E500, f32 *, 0x40) = value; }
+static inline f32 SwapRenderScale(s32 *p) { extern f32 lbl_8056FB08; f32 old = M2C_FIELD(p, f32 *, 0x40); M2C_FIELD(p, f32 *, 0x40) = lbl_8056FB08; return old; }
 extern s32 lbl_8056E020[];
 typedef struct CursorRec39D { s32 id; u32 x; u32 y; s32 pad; } CursorRec39D;
 static inline void SetCursor39D(const CursorRec39D *tbl, s32 i) {
@@ -1067,7 +1068,7 @@ Color4f lbl_80439B98 = {1.0f, 1.0f, 1.0f, 1.0f};
 Color4f lbl_80439BA8 = {1.0f, 1.0f, 1.0f, 1.0f};
 
 #pragma push
-s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
+s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, GlowParams86D80 *arg4, s32 arg5) {
 M2C_UNK fn_802158B4();
 M2C_UNK fn_80312C50(s32,s32,s32,s32,s32,s32); M2C_UNK fn_80312EA0(u8);
 M2C_UNK fn_803133F0(void); M2C_UNK fn_80313CE0(s32); M2C_UNK fn_80313F20(u16,u16,u16,u16); M2C_UNK fn_80313F90(u16,u16,s32,s32); M2C_UNK fn_80314590(s32,u8);
@@ -1123,7 +1124,7 @@ extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758B
     if ((s32) lbl_8056FAD8 == 0) {
         return 0;
     }
-    if ((s32) M2C_FIELD(arg4,s32*,0x0) == 0) {
+    if (arg4->mode == 0) {
         return 0;
     }
     color = *(const Color4f*)lbl_803DAFB8;
@@ -1156,9 +1157,9 @@ extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758B
     fn_80316400(7, 0U, 1, 7, 0);
     fn_80316A50(0, 7, 0);
     fn_80313CE0(0);
-    temp_r0 = M2C_FIELD(arg4,s32*,0x0);
+    temp_r0 = arg4->mode;
     if(temp_r0==0) {
-        var_f1 = lbl_805758B0 * M2C_FIELD(arg4,f32*,0xC);
+        var_f1 = lbl_805758B0 * arg4->fade;
         var_f1 *= lbl_8056FADC;
         if (var_f1 > lbl_805758B0) {
             var_f1 = lbl_805758B0;
@@ -1194,9 +1195,9 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1;view[3]=temp_f2;
     fn_80386AB4(&cC0, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     fn_80316400(7, 0U, 0, 7, 0);
     fn_80316A90(1);
-    if ((u32) (M2C_FIELD(arg4,s32*,0x0) - 1) <= 2U) {
+    if ((u32) (arg4->mode - 1) <= 2U) {
         color.a = lbl_805758B4;
-        temp_f1_2 = lbl_805758B4 - M2C_FIELD(arg4,f32*,0xC);
+        temp_f1_2 = lbl_805758B4 - arg4->fade;
         temp_f1_2 *= lbl_8056FAE0;
         color.r = temp_f1_2;
         color.g = temp_f1_2;
@@ -1249,11 +1250,11 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1_3;view[3]=temp_f2_2;
         temp_f31 = lbl_805758B4;
         color.a = temp_f31;
         var_f29 = lbl_805758A0;
-        temp_f30 = (M2C_FIELD(arg4,f32*,0x4) * (f32) M2C_FIELD(arg1,u16*,0x6)) / (f32) var_r23;
+        temp_f30 = (arg4->scale * (f32) M2C_FIELD(arg1,u16*,0x6)) / (f32) var_r23;
 for (; var_f29 <= temp_f30; var_f29 += temp_f31) {
             temp_f28 = var_f29 * M2C_FIELD(render,f32*,0x34);
             temp_f28 *= M2C_FIELD(lbl_8056FAF0,f32*,0x4);
-            temp_f3 = M2C_FIELD(arg4,f32*,0x8) * (temp_f31 - (var_f29 / temp_f30));
+            temp_f3 = arg4->intensity * (temp_f31 - (var_f29 / temp_f30));
             temp_f0 = lbl_8056FAE8 * temp_f3;
             color.r = temp_f0;
             color.g = temp_f0;
@@ -1280,11 +1281,11 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1_4;view[3]=temp_f2_3;
         fn_80315350(tex2,0);
         var_f30 = lbl_805758A0;
         temp_f29 = lbl_805758B4;
-        temp_f31_2 = (M2C_FIELD(arg4,f32*,0x4) * (f32) M2C_FIELD(arg1,u16*,0x4)) / (f32) temp_r31;
+        temp_f31_2 = (arg4->scale * (f32) M2C_FIELD(arg1,u16*,0x4)) / (f32) temp_r31;
 for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             temp_f28_2 = var_f30 * M2C_FIELD(render,f32*,0x30);
             temp_f28_2 *= M2C_FIELD(lbl_8056FAF0,f32*,0x0);
-            temp_f4_2 = M2C_FIELD(arg4,f32*,0x8) * (temp_f29 - (var_f30 / temp_f31_2));
+            temp_f4_2 = arg4->intensity * (temp_f29 - (var_f30 / temp_f31_2));
             temp_f0_2 = lbl_8056FAE8 * temp_f4_2;
             color.r = temp_f0_2;
             color.g = temp_f0_2;
@@ -1295,7 +1296,7 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             fn_80386AB4(&c70, (s32) view[2], (s32) view[3], -temp_f28_2, lbl_805758A0);
 
         }
-        if (((s32) lbl_8056FAFC != 0) && (arg3 != NULL) && ((s32) M2C_FIELD(arg4,s32*,0x14) == 0)) {
+        if (((s32) lbl_8056FAFC != 0) && (arg3 != NULL) && (arg4->flag == 0)) {
             if ((s8) lbl_80570AD8 == 0) {
                 lbl_80570AD4 = lbl_8056FAE8;
                 lbl_80570AD8 = 1;
@@ -1303,7 +1304,7 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             color.r = lbl_80439B88.r * lbl_80570AD4;
             color.g = lbl_80439B88.g * lbl_80570AD4;
             color.b = lbl_80439B88.b * lbl_80570AD4;
-            color.a = M2C_FIELD(arg4,f32*,0x10);
+            color.a = arg4->alpha;
             fn_80315350(tex3,0);
             fn_803169A0(1, 4, 5, 0);
             c60 = color;
