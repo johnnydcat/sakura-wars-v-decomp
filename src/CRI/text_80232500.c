@@ -23,13 +23,7 @@ typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub802
 #pragma push
 #pragma sdata_threshold 0
 #pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
+
 #pragma pop
 typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
