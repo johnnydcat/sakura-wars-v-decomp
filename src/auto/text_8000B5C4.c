@@ -30304,17 +30304,17 @@ void fn_8004B8A0(void *arg0) {
 
 #pragma cplusplus on
 #pragma push
-#pragma opt_common_subs off
+#pragma dont_inline off
 extern "C" void fn_8004B8E0(void *arg0) {
     u32 raw;
+    u32 flags;
+    u32 off;
     u32 count;
     u32 i;
-    f32 scale;
-    void *self;
+    u32 val;
     void *obj;
-    u32 flags;
+    f32 scale;
 
-    self = arg0;
     flags = M2C_FIELD(arg0, u32 *, 0);
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
         return;
@@ -30324,12 +30324,17 @@ extern "C" void fn_8004B8E0(void *arg0) {
                         M2C_FIELD(arg0, f32 *, 0x34),
                         ReadParticleFloat398CC(arg0, 0x10),
                         ReadParticleFloat398CC(arg0, 0x14));
-    raw = *M2C_FIELD(M2C_FIELD(self, u32 **, 0x2C), u32 **, 0);
+    i = 0;
+    off = 0;
+    raw = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
     count = ABDA_SWAP32(raw);
-    for (i = 0; i < count; i++) {
-        obj = M2C_FIELD(self, void **, 0x30);
-        raw = *M2C_FIELD(((void **) M2C_FIELD(*M2C_FIELD(self, void ***, 0x2C), void **, 4))[i], u32 **, 4);
-        ((VBase4Update *) obj)->v12(ABDA_SWAP32(raw), scale);
+    while (i < count) {
+        val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
+        val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
+        obj = M2C_FIELD(arg0, void **, 0x30);
+        ((VBase4Update *)obj)->v12(ABDA_SWAP32(val), scale);
+        off += 4;
+        i += 1;
     }
 }
 #pragma pop
@@ -33112,6 +33117,7 @@ void fn_80051A70(void *arg0, void *arg1, f32 farg0) {
     f32 v50[4];
     f32 m40[4];
     f32 limit;
+    struct { f32 threshold; } time;
 f32 step;
     f32 t;
     void *p;
@@ -33129,7 +33135,8 @@ f32 step;
     }
     M2C_FIELD(arg0, f32 *, 0x9C) += farg0;
     p = M2C_FIELD(arg0, void **, 0x2C);
-    if (M2C_FIELD(arg0, f32 *, 0x9C) < SwapF32p_8004747C((f32 *) ((u8 *) p + 4))) return;
+    time.threshold=SwapF32p_8004747C((f32 *) ((u8 *) p + 4));
+    if (M2C_FIELD(arg0, f32 *, 0x9C) < time.threshold) return;
     if (farg0 >= 0.0001f) {
         k = M2C_FIELD(arg0, s32 *, 0x88) - 1;
         j = k * 0x10;
@@ -45707,7 +45714,7 @@ y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
 a=(s32 *)base;
-b=(s32 *)(base+0x10);
+b=a+4;
 while(p) {
 fn_8039F0F0((f32)x,(f32)y,base+0x208,
 M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
