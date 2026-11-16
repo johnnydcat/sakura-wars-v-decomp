@@ -7662,7 +7662,7 @@ case 36:
 case 37:
 case 38:
 case 39:
-{ s32 magnitude,scale,run; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
+{ s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  bits<<=1;size=M2C_FIELD(arg0,u32**,0x990)[bits>>25];
  M2C_FIELD(arg1,s32*,0)=size&255;
  if((s32)(size&255)!=64){
