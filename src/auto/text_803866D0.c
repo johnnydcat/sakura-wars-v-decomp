@@ -1,6 +1,11 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
 typedef u16 *E594Arg;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u8 *LightEntry8E20(u8 *base, s32 offset) { return base + offset; }
+#pragma pop
 
 typedef const void *Arg8038CDD8;
 extern s32 lbl_8056E020[];
@@ -2055,7 +2060,7 @@ lbl_80570AF8=0;
 for(n=4;n<15;n++) {
 light=lbl_8056D638+n*0x40;
 record=(u8 *)lbl_8056E020+n*0x50;
-if(!(M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1<<n))) continue;
+if(!(M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1u<<n))) continue;
 if(n<7) {
 u8 *entry=lbl_8056E678+0x98+offset;
 fn_803A1100(dir,(f32 *)entry);
@@ -2097,7 +2102,7 @@ break;
 default:continue;
 }
 }
-fn_80314860(light,1<<count);mask|=1<<count;count++;
+fn_80314860(light,1u<<count);mask|=1u<<count;count++;
 }
 lbl_80570AF8=mask;
 }
@@ -2130,16 +2135,16 @@ if(m200) {
 u8 *sourceBase=M2C_FIELD(arg1,u8 **,8);
 s32 index=off16+dst16;
 f32 weight=weights[9];
-M2C_FIELD(index+(u8*)M2C_FIELD(arg0,void **,8),f32*,0) = weight*M2C_FIELD(sourceBase,f32*,off16+src16)+M2C_FIELD(M2C_FIELD(arg0,u8 **,8),f32*,index);
-M2C_FIELD(index+(u8*)M2C_FIELD(arg0,void **,8),f32*,4) = weight*M2C_FIELD((off16+src16)+sourceBase,f32*,4)+M2C_FIELD(M2C_FIELD(arg0,u8 **,8),f32*,index+4);
-M2C_FIELD(index+(u8*)M2C_FIELD(arg0,void **,8),f32*,8) = weight*M2C_FIELD((off16+src16)+sourceBase,f32*,8)+M2C_FIELD(M2C_FIELD(arg0,u8 **,8),f32*,index+8);
+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,0) = weight*M2C_FIELD(sourceBase,f32*,off16+src16)+M2C_FIELD(M2C_FIELD(arg0,u8 **,8),f32*,index);
+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,4) = weight*M2C_FIELD(sourceBase+(off16+src16),f32*,4)+M2C_FIELD(M2C_FIELD(arg0,u8 **,8),f32*,index+4);
+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,8) = weight*M2C_FIELD(sourceBase+(off16+src16),f32*,8)+M2C_FIELD(M2C_FIELD(arg0,u8 **,8),f32*,index+8);
 }if(m100) {
 u8 *sourceBase=M2C_FIELD(arg1,u8 **,20);
 s32 index=off16+dst16;
 f32 weight=weights[0];
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,0) = weight*M2C_FIELD(sourceBase,f32*,off16+src16)+M2C_FIELD(M2C_FIELD(arg0,u8 **,20),f32*,index);
-M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,4) = weight*M2C_FIELD((off16+src16)+sourceBase,f32*,4)+M2C_FIELD(M2C_FIELD(arg0,u8 **,20),f32*,index+4);
-M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,8) = weight*M2C_FIELD((off16+src16)+sourceBase,f32*,8)+M2C_FIELD(M2C_FIELD(arg0,u8 **,20),f32*,index+8);
+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,4) = weight*M2C_FIELD(sourceBase+(off16+src16),f32*,4)+M2C_FIELD(M2C_FIELD(arg0,u8 **,20),f32*,index+4);
+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,8) = weight*M2C_FIELD(sourceBase+(off16+src16),f32*,8)+M2C_FIELD(M2C_FIELD(arg0,u8 **,20),f32*,index+8);
 }if(m800) {
 u32 *out=(u32*)((u8*)M2C_FIELD(arg0,void **,12)+(off4+dst4));
 u32 a=*out;
@@ -5765,9 +5770,8 @@ start=(u8*)arg0+0x114;
 count=M2C_FIELD(arg1,s32*,0);
 end=start+count*0x60;
 angle58=M2C_FIELD(arg1,f32*,0x58);
-
-v4=M2C_FIELD(arg1,f32*,0x4);v8=M2C_FIELD(arg1,f32*,0x8);vc=M2C_FIELD(arg1,f32*,0xc);v10=M2C_FIELD(arg1,f32*,0x10);
 c58=(f32)(s32)(lbl_80575980*angle58);c5c=(f32)(s32)(lbl_80575980*M2C_FIELD(arg1,f32*,0x5C));
+v4=M2C_FIELD(arg1,f32*,0x4);v8=M2C_FIELD(arg1,f32*,0x8);vc=M2C_FIELD(arg1,f32*,0xc);v10=M2C_FIELD(arg1,f32*,0x10);
 a14=M2C_FIELD(arg1,s32*,0x14);
 v18=M2C_FIELD(arg1,f32*,0x18);v1c=M2C_FIELD(arg1,f32*,0x1c);v20=M2C_FIELD(arg1,f32*,0x20);v24=M2C_FIELD(arg1,f32*,0x24);v28=M2C_FIELD(arg1,f32*,0x28);
 a2c=M2C_FIELD(arg1,s32*,0x2c);
@@ -8067,6 +8071,12 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma pool_data on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma dont_inline on
+#pragma pool_data on
+#pragma push
+#pragma opt_common_subs off
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
@@ -8229,6 +8239,8 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
 }
+#pragma pop
+#pragma dont_inline reset
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
