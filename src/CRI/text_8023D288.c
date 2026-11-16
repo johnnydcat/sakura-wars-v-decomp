@@ -10778,7 +10778,6 @@ void fn_80249608(void);
 #pragma cplusplus off
 void fn_80249608(void);
 #pragma cplusplus reset
-#pragma inline all
 void fn_80249608(void) {
  extern volatile s32 lbl_80462198[];
  extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
