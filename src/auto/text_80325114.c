@@ -2159,7 +2159,6 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     }
     return ret && ok;
 }
-#pragma opt_propagation reset
 #pragma inline_depth reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
