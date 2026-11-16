@@ -5240,14 +5240,15 @@ void fn_8026B7B4(void);
 void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
- f64 scale2,two52,bias,scale1,row,product;
+ f64 row,product;
  s32 i,j;
- CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
+ const f64 *c=(const f64*)&lbl_803D1648;
+ struct {CriCoefficientTables *value;} table;
  f64 *products;
  s16 *scaled1,*scaled2;
- t->handle=fn_8026C168();
- products=&t->products[0][0];scaled1=&t->scaled1[0][0];scaled2=&t->scaled2[0][0];
-
+ table.value=(CriCoefficientTables*)lbl_80473E58;
+ table.value->handle=fn_8026C168();
+ products=&table.value->products[0][0];scaled1=&table.value->scaled1[0][0];scaled2=&table.value->scaled2[0][0];
  for(i=0;i<8;i++) {
  row=lbl_803D1648[i];
  for(j=0;j<8;j++) {
