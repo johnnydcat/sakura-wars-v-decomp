@@ -8439,7 +8439,6 @@ value=M2C_FIELD(arg1,s32*,0x14);if(value!=M2C_FIELD(arg1,s32*,0x10))value=-value
  M2C_FIELD(arg0,u32**,0x98c)=stream;
    return M2C_FIELD(arg1,s32*,0x14);
  }
- extern "C" s32 fn_80264004(void *arg0,u8 *arg1){return fn_80264004_impl(arg0,arg1);}
  #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
