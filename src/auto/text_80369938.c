@@ -2240,7 +2240,7 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x68) = farg1;
+    M2C_FIELD((s32)arg0, f32 *, 0x68) = (f32) farg1;
     if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
@@ -2307,14 +2307,14 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  s32 *p5=arg5;
  u8 *out;
  u8 *p4=(u8*)arg4;
- s32 p3=arg3,p2=arg2,p1=arg1;
+ s32 p3,p2,p1;
  void *p0=arg0;
  s32 zero;
  const s32 *table=lbl_803D9CF0;
  s32 one=1;
  u8 *buf;
  s32 size,mode;
- zero=0;
+ p1=arg1; p2=arg2; p3=arg3; zero=0;
  while(p0) {
  if(fn_8036ABB4(p0)||fn_8036AD0C(p0)||M2C_FIELD(p0,s32*,0xC0)) {
  if(p4) {
@@ -6687,12 +6687,33 @@ void fn_80371F68(void *arg0, s32 arg1, s32 arg2) {
     fn_80371EB8(arg0, sp8[0], sp8[1], sp8[2]);
 }
 
+static inline void Blend80371FB8(f32 *out, const f32 *pos, const f32 *sp8, f32 farg0) {
+    f32 x;
+    f32 y;
+    f32 t;
+    f32 z;
+
+    t = sp8[0];
+    x = pos[0];
+    y = pos[1];
+    t = t * farg0 + x;
+    z = pos[2];
+    out[0] = t;
+    y = sp8[1] * farg0 + y;
+    out[1] = y;
+    z = sp8[2] * farg0 + z;
+    out[2] = z;
+}
+
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma push
 #pragma cplusplus off
 void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0);
 #pragma cplusplus reset
+#pragma opt_lifetimes off
+#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
 #pragma opt_lifetimes off
 void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_803A1100(f32 *, f32 *);
@@ -6702,7 +6723,7 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     f32 x;
     f32 y;
     f32 t;
-    f32 z;
+    register f32 z;
 
     fn_80371EA0(sp8, arg2, arg1);
     fn_803A1100(sp8, sp8);
