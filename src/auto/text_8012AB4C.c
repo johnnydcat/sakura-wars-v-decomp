@@ -44,7 +44,6 @@ static inline void SetColor188CC(void *p, f32 *c) {
  MarkDirty188CC(p);
 }
 static inline int Lookup379A4(s32 queue,s32 id,s32 index) { int fn_8019F208(s32,s32,s32); return fn_8019F208(queue,id,index); }
-static inline s32 MapFlag7C(void *p) { return M2C_FIELD(p,s32*,0x7C); }
 
 extern s32 lbl_8056FFBC;
 static inline void *SelectionEntry36434(u32 index,u32 variant) {
