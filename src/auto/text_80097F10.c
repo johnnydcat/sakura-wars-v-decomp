@@ -8,27 +8,29 @@ typedef struct {
     CopyVec3 v;
 } Entry80097F10;
 
-typedef struct {
-    Entry80097F10 entries[9];
-    u8 pad[0x4C];
-    CopyVec3 src[8];
-} Table80097F10;
-
-extern Table80097F10 lbl_803EAE60;
 extern const CopyVec3 lbl_803C9750;
 
-#pragma push
+static Entry80097F10 lbl_803EAE60[9] = { { { 1 } } };
+static u8 lbl_803EAF14[0x4C] = { 1 };
+static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
+
 #pragma use_lmw_stmw on
 void fn_80097F10(void) {
-    Table80097F10 *t = &lbl_803EAE60;
-    t->entries[0].v = t->src[0];
-    t->entries[1].v = t->src[1];
-    t->entries[2].v = t->src[2];
-    t->entries[3].v = t->src[3];
-    t->entries[4].v = t->src[4];
-    t->entries[5].v = t->src[5];
-    t->entries[6].v = t->src[6];
-    t->entries[7].v = t->src[7];
-    t->entries[8].v = lbl_803C9750;
+    lbl_803EAE60[0].v = lbl_803EAF60;
+    lbl_803EAE60[1].v = lbl_803EAF6C;
+    lbl_803EAE60[2].v = lbl_803EAF78;
+    lbl_803EAE60[3].v = lbl_803EAF84;
+    lbl_803EAE60[4].v = lbl_803EAF90;
+    lbl_803EAE60[5].v = lbl_803EAF9C;
+    lbl_803EAE60[6].v = lbl_803EAFA8;
+    lbl_803EAE60[7].v = lbl_803EAFB4;
+    lbl_803EAE60[8].v = lbl_803C9750;
 }
-#pragma pop
+#pragma use_lmw_stmw reset
