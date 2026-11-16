@@ -40,10 +40,10 @@ static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
 }
 
 static inline u32 AvgPelRounded60324(u32 a, u32 b) {
- u32 x = a ^ b;
- u32 lo = (x & 0x01010101) + (a & b);
- u32 hi = (x & 0xFEFEFEFE) >> 1;
- return hi + lo;
+ struct {u32 x,lo;} v;
+ v.x=a^b;
+ v.lo=(v.x&0x01010101)+(a&b);
+ return v.lo+((v.x&0xFEFEFEFE)>>1);
 }
 
 typedef struct CriThreads4935C {
