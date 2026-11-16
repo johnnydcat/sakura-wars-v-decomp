@@ -2395,13 +2395,6 @@ void fn_80373558(void) {
     OSResumeThread((s32)lbl_80510138);
 }
 
-static inline s32 WudScanPending(PendingEntry *e, s32 n) {
-    s32 i;
-    for (i = 0; i < n; i++) {
-        if (e[i].active) return 1;
-    }
-    return 0;
-}
 #pragma cplusplus off
 void fn_803735D4(void);
 #pragma cplusplus reset
