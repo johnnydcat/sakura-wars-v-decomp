@@ -38,14 +38,9 @@ typedef struct Cb80249188 { void (*fn)(s32); s32 arg; } Cb80249188;
 
 #pragma push
 #pragma dont_inline off
-#pragma always_inline on
 static inline void ZeroSpan802559F8(s64 *p, s32 n) {
     s32 i;
     for (i = 0; i < n; i++) p[i] = 0;
-}
-static inline void ZeroSpanTail802559F8(s64 *p) {
-    s32 i;
-    for (i = 17; i < 79; i++) p[i] = 0;
 }
 #pragma pop
 
