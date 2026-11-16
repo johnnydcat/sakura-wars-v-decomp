@@ -8865,7 +8865,7 @@ void fn_80245CF0(void) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma peephole off
+#pragma peephole 3
 #pragma opt_propagation off
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
@@ -8878,13 +8878,11 @@ void fn_80245DA8(void);
 #pragma opt_propagation on
 #pragma opt_lifetimes off
 void fn_80245DA8(void) {
+ extern HookState lbl_80460E38;
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state;
- s32 *cnt;
+ HookState *state = &lbl_80460E38;
  struct { s32 *p; } counts;
- state=&lbl_80460E38;
- cnt=(s32 *)&lbl_80460E38;
- cnt[0]--;
+ state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
  memset(&state->callbacks[0],0,8);
@@ -10437,7 +10435,7 @@ void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_8024909C(void) {
-    typedef struct { s32 head; u8 pad[0x14]; s32 value; } Sub;
+    typedef struct { s32 head; s32 unk4; s32 value; s32 unkC; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     void fn_80244ED8();
@@ -10449,7 +10447,7 @@ void fn_8024909C(void) {
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (Sub *) ((u32) base + 0x10);
+        sub = (Sub *) base + 1;
         old = sub->value;
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), sub->head);
@@ -10739,6 +10737,7 @@ void fn_802494A4(s32 arg0) {
     volatile s32 *base = lbl_80462198;
     s32 *settings;
 
+#pragma opt_strength_reduction off
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
         fn_80245CF0();
@@ -10778,6 +10777,7 @@ void fn_802494A4(s32 arg0) {
         fn_80245634(6, (void (*)(s32)) fn_8024909C, 0);
     }
     ((s32 *)base)[1]++;
+#pragma opt_strength_reduction on
 }
 #pragma pop
 #pragma cplusplus off
