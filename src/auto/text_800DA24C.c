@@ -9,15 +9,6 @@ typedef void (MenuCFB4C::*MenuActionCFB4C)();
 typedef const void *Arg800B4E48T;
 typedef const f32 F32_71F78;
 void fn_800C6094(void *);
-void fn_8000ECA8(const void *, ...);
-extern const u8 lbl_803BB628[];
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ReportName800E5C68(char *name) {
-    fn_8000ECA8(lbl_803BB628 + 0x18, name);
-}
-#pragma pop
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
