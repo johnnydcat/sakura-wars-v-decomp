@@ -2792,6 +2792,15 @@ static inline u8 *AllocDevSlotWithStrings_802CEA50(u8 *str) {
     OSRestoreInterrupts(level);
     return dev;
 }
+static inline BOOL IsKnownDev_802CEA50(u8 *list, u8 *addr) {
+    s32 fn_8021864C(void *, void *, s32);
+    s32 total = lbl_804AAD38[0];
+    s32 m;
+    for (m = 0; m < total; list += 0x46, m++) {
+        if (fn_8021864C(list, addr, 6) == 0) return 1;
+    }
+    return 0;
+}
 #pragma push
 #pragma opt_propagation off
 extern u8 lbl_804AA480[];
@@ -2905,9 +2914,9 @@ s32 fn_802CEA50(void) {
         s32 kk;
         s32 cnt;
         lbl_804AAD38[0] = added;
-        lbl_804AA480[0x6E9] = 1;
         cnt = lbl_804AC3E0[0];
         addr3 = lbl_804AC3E0 + 0x1AF;
+        MgrCEA50()[0x6E9] = 1;
         key3 = lbl_804AC3E0 + 0x1B5;
         link = lbl_804AC3E0 + 0x1F5;
         for (kk = 5; kk >= 0; kk--, addr3 -= 0x56, key3 -= 0x56, link -= 0x56) {
