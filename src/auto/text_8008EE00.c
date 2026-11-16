@@ -275,7 +275,14 @@ s32 fn_8008F528(s32 arg0) {
     return 0;
 }
 
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline s32 Sub8008F54C(s32 a, s32 b) { return a - b; }
+#pragma pop
+
 #pragma scheduling 750
+#pragma opt_lifetimes off
 s32 fn_8008F54C(s32 *arg0) {
 void fn_8000ED4C(void *, ...);
 extern s32 lbl_8056FE08;
@@ -292,6 +299,7 @@ a0=arg0[0];sp14=a6;sp18=a5;sp1C=a4;sp20=a3;sp24=a2;sp28=a0;sp10=rest;
 fn_80094714(obj,0x01031000,&sp28,&sp24,&sp20,&sp1C,&sp18,&sp14,&sp10);
 return 1;
 }
+#pragma opt_lifetimes reset
 #pragma scheduling reset
 
 s32 fn_8008F638(void) {
