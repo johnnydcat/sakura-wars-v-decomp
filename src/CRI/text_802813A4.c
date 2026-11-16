@@ -7054,9 +7054,11 @@ s64 latest;
 s64 predicted,limit,amount,steps,shift,average, input;
 struct { u64 value; } delta;
 struct { u32 *p; } log;
-s32 i,sum,mean,difference,length,value,previous,count,index;
+s32 i,sum,difference,length,value,previous,count,index;
 s64 out,in,rate,t;
 s32 ms,last;
+s32 mean;
+s64 threshold;
 U64Pair *clock=(U64Pair*)arg2;
 log.p=lbl_8048A008;
 if(clock->b==1 || M2C_FIELD(arg0,s32*,0)==0){*arg3=*arg1;return;}
@@ -7077,7 +7079,8 @@ if(M2C_FIELD(arg0,s32*,4)==1){
  memset((u8*)arg0+0x18,0,0xF0);M2C_FIELD(arg0,s32*,0x14)=0;M2C_FIELD(arg0,s32*,0x1AC)++;
  }else if(M2C_FIELD(arg0,s32*,0xC)==0)M2C_FIELD(arg0,s32*,8)=1;
 }
-M2C_FIELD(arg0,s64*,0x190)=(s64)arg1->a<M2C_FIELD(arg0,s64*,0x190)?M2C_FIELD(arg0,s64*,0x190):arg1->a;
+input=arg1->a;
+M2C_FIELD(arg0,s64*,0x190)=input<M2C_FIELD(arg0,s64*,0x190)?M2C_FIELD(arg0,s64*,0x190):input;
 predicted=M2C_FIELD(arg0,s64*,0x180)==-1?0:((s64)elapsed.a-M2C_FIELD(arg0,s64*,0x180))*(s64)arg1->b/(s64)elapsed.b+M2C_FIELD(arg0,s64*,0x188);
 if(M2C_FIELD(arg0,s32*,8)==0){
  if(M2C_FIELD(arg0,s64*,0x190)<predicted){
@@ -7096,11 +7099,11 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
  mean=sum/M2C_FIELD(arg0,s32*,0x10);M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
  average=mean;
- amount=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x138)/M2C_FIELD(arg0,s64*,0x140);
- if((average<0?-average:average)>amount){
- if(average>amount){steps=average*2/amount-1;M2C_FIELD(arg0,s32*,0x1A4)+=(s32)steps;}
- else {steps=average*2/amount+1;M2C_FIELD(arg0,s32*,0x1A8)+=(s32)-steps;}
- M2C_FIELD(arg0,s64*,0x180)=elapsed.a;shift=steps*amount/2;M2C_FIELD(arg0,s64*,0x188)=predicted+shift;
+ threshold=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x138)/M2C_FIELD(arg0,s64*,0x140);
+ if((average<0?-average:average)>threshold){
+ if(average>threshold){steps=average*2/threshold-1;M2C_FIELD(arg0,s32*,0x1A4)+=(s32)steps;}
+ else {steps=average*2/threshold+1;M2C_FIELD(arg0,s32*,0x1A8)+=(s32)-steps;}
+ shift=threshold*steps/2;M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=predicted+shift;
  for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)((s32*)arg0)[6+i]-=(s32)shift;
  sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
  M2C_FIELD(arg0,s32*,0x1B8)=sum/M2C_FIELD(arg0,s32*,0x10);
@@ -9829,6 +9832,7 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
+    return;
 }
 #pragma pop
 #pragma pop
@@ -9875,10 +9879,19 @@ s32 fn_802869F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x64);
 }
 
+#pragma push
+#pragma dont_inline off
+static inline s32 CriRoundEven937F8(s32 v) {
+    return v / 2 * 2;
+}
+#pragma pop
+
 #pragma opt_propagation off
 #pragma cplusplus off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
     s32 temp_r10;
@@ -9888,9 +9901,11 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     u32 temp_r5;
     u32 temp_r8;
 
-    temp_r10 = arg2 / 2 * 2;
-    temp_r11 = arg1 / 2 * 2;
+    temp_r5 = arg2 + ((u32) arg2 >> 31);
+    temp_r8 = arg1 + ((u32) arg1 >> 31);
+    temp_r10 = temp_r5 & 0xFFFFFFFE;
     temp_r31 = temp_r10 / 2;
+    temp_r11 = temp_r8 & 0xFFFFFFFE;
     temp_r9 = temp_r11 / 2;
     y = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
     yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - temp_r10);
@@ -9905,6 +9920,8 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x24) = v;
     M2C_FIELD(arg0, s32 *, 0x2C) = vh;
 }
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
 #pragma opt_propagation reset
 
 #pragma push
@@ -10211,6 +10228,8 @@ s32 fn_80287828(void) {
 #pragma cplusplus off
 void fn_80287830(void);
 #pragma cplusplus reset
+#pragma push
+#pragma peephole off
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
@@ -10220,9 +10239,11 @@ void fn_80287830(void) {
     void fn_80287C70(void);
     Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
+    u8 *tbl;
 
     if (p->unk0 < 1) {
-        p->unk8 = lbl_803D2460;
+        tbl = lbl_803D2460;
+        p->unk8 = tbl;
         memset(&p->unk10, 0, 0x528);
         q = &p->unk10;
         q->unk4 = 8;
@@ -10235,6 +10256,7 @@ void fn_80287830(void) {
         p->unk0 += 1;
     }
 }
+#pragma pop
 #pragma pop
 #pragma cplusplus off
 void fn_802878BC(void);
