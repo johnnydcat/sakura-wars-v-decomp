@@ -428,6 +428,7 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         return 0;
     }
 }
+#pragma opt_lifetimes reset
 #pragma pop
 #pragma cplusplus reset
 void fn_802B1D00(M2C_UNK arg0, void *arg1) {
