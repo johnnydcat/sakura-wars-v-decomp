@@ -2447,9 +2447,9 @@ extern "C" void fn_801EBCCC(void*);
 
 #pragma opt_common_subs off
 static inline void RequestSlots801E4890(void *arg0) {
-    s32 i;
     u8 *slot;
     u8 *rec;
+    s32 i;
     for (slot = (u8 *)arg0, rec = (u8 *)arg0, i = 0; i < 3; i++, slot += 4, rec += 36)
         if (!M2C_FIELD(slot, void **, 0xA0) && M2C_FIELD(rec, s32 *, 0x48C) != -1)
             fn_801F05E8(M2C_FIELD(arg0, void **, 0xB4), M2C_FIELD(rec, s32 *, 0x48C), i);
