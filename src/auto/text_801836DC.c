@@ -23625,9 +23625,21 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, u32 *, 0x1B4) = id;
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
     fn_801B39C0(arg0, old);
-    if (Actor_SwapMotion((void *)arg0, id) == NULL) {
-        return 0;
-    }
+{
+void *table,*next,*list,*previous;
+u32 index;
+list=M2C_FIELD(arg0,void**,0x21C);
+previous=M2C_FIELD(arg0,void**,0x1BC);
+if((M2C_FIELD(arg0,void**,0x1C0)=previous,list)==NULL) next=NULL;
+else {
+ index=fn_801B2D10((void*)arg0,id);
+ table=M2C_FIELD(arg0,void**,0x21C);
+ if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8)) next=NULL;
+ else next=M2C_FIELD(table,u8**,0x1C)+index*12;
+}
+M2C_FIELD(arg0,void**,0x1BC)=next;
+if(next==NULL)return 0;
+}
     zero = lbl_80573674;
     cur = M2C_FIELD(arg0, f32 *, 0x1D8);
     M2C_FIELD(arg0, u32 *, 0xB0) &= 0xFFFF;
@@ -25540,9 +25552,10 @@ void fn_80362410(void*,s32,s32);
 M2C_UNK fn_80362950(s32); M2C_UNK fn_80362968(s32);
 void fn_8036FED8(s32,s32);
 DrawQuad v;
-u32 colors[2];
+s32 colors[2];
 u32 a,b,c,d,e,f,g,h,j,k,l,m;
-u32 *table,*color;
+u32 *table;
+s32 *color;
 s32 i,n;
 void *ctx,*mat,*other;
 f32 left,top,z,y0,y1,dt,zz;
@@ -30346,7 +30359,7 @@ extern "C" s32 fn_801C03C4(void *arg0) {
 s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
-    u32 *tbl;
+    volatile u32 *tbl;
     s32 ib;
     s32 ia;
     u32 b;
