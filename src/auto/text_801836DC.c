@@ -32354,6 +32354,7 @@ u8 *arg1=(u8*)data;
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
+#pragma opt_propagation off
 extern "C" void fn_801C4808(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF68;
@@ -32370,7 +32371,6 @@ extern "C" void fn_801C4808(void *arg0) {
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
     struct { s32 * value; } base;
-    struct { void *value; } self;
     struct { u32 value; } count;
     struct { s32 value; } min;
     struct { s32 * value; } walk;
@@ -32390,6 +32390,7 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 v;
     s32 k;
 
+    struct { void *value; } self;
     self.value=arg0;
     for (k = 1; k < 8; k++) {
         ResetSlot_801C4808(k * 16 + 2);
