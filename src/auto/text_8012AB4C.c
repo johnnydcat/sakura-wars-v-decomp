@@ -14691,6 +14691,7 @@ break;
 }
 }
 #pragma cplusplus reset
+#pragma pool_data on
 
 s32 fn_8013CAEC(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
