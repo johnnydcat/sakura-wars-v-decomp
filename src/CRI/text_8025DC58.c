@@ -39,13 +39,6 @@ static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  return lo + ((x & 0xFEFEFEFE) >> 1);
 }
 
-static inline u32 AvgPelRounded60324(u32 a, u32 b) {
- struct {u32 x,lo;} v;
- v.x=a^b;
- v.lo=(v.x&0x01010101)+(a&b);
- return v.lo+((v.x&0xFEFEFEFE)>>1);
-}
-
 typedef struct CriThreads4935C {
  u8 pad0[0x10]; s32 config[7]; u8 pad2C[0x9F8-0x2C];
  u8 stack0[0x1000]; u8 pad19F8[0x318];
@@ -5962,6 +5955,10 @@ a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma dont_inline off
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma use_lmw_stmw on
 void fn_80260324(void *arg0) {
  u32 *dst;
  u8 *p;
