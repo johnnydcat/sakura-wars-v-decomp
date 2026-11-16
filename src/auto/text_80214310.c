@@ -512,9 +512,8 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma scheduling 7455
 #pragma opt_aliasing on
-#pragma opt_lifetimes off
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
-    volatile s32 data;
+    s32 data;
     s32 cmd;
     s32 err;
     s32 *src = arg1;
@@ -528,7 +527,7 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     while (arg2 > 0) {
         data = *src;
         src++;
-        err |= fn_80214BA0((s32 *)&data, 4, 1) == 0;
+        err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
         arg2 -= 4;
