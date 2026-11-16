@@ -794,7 +794,8 @@ extern "C" void fn_80207050(void *arg0) {
     typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
     Variant v1, v2, v;
     void *p29, *p30;
-    s32 n, i28, i25, i27, i24, i26, i23, i31, value, count;
+    s32 n, i28, i25, i27, i24, i23, i31, value, count;
+    s32 i26;
 void *a24p,*a28p,*a2cp,*a30p;
     s32 blocked,disallow;
     f32 fn_8009195C(void);s32 fn_80011CDC(s32);s32 fn_800160C8(void);
@@ -1244,9 +1245,8 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  extern const void *lbl_8056F568,*lbl_8056F56C,*lbl_8056F570,*lbl_8056F574,*lbl_8056F578;
  u32 kind;
  s32 zero;
-
- void *self;
  s32 i;
+ void *self;
  s32 active[4];
  const u8 *message;
  s32 count;
@@ -1280,7 +1280,7 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  p=M2C_FIELD(fn_80096314(M2C_FIELD(M2C_FIELD(self,void**,0xa4),s32*,0x40),2),void**,0x38);
  if(M2C_FIELD(p,u32*,4)&0x20000000)script=M2C_FIELD(p,s32*,0x34);else script=0;
  count=fn_8001ED38(script);
- for(i=zero;i<count;++i)if(id==fn_8001FEB8(script,i))break;
+ for(i=0;i<count;i++)if(id==fn_8001FEB8(script,i))break;
  if(i==count)fn_800179FC(self,message+0x8d,M2C_FIELD(self,s32*,0xf0));
  else {
  slot=lbl_803C92D8[kind];change=1;
