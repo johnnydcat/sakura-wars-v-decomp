@@ -4592,6 +4592,7 @@ s32 fn_8023F454(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 #pragma cplusplus off
 s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2);
 #pragma cplusplus reset
