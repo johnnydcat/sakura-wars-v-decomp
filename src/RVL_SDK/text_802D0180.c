@@ -72,9 +72,9 @@ u32 OSGetTick(void);
 #pragma dont_inline off
 static inline u8 WpadRotateByte(s32 value,u8 shift) { shift=shift%8; return (value<<shift)|(value>>(8-shift)); }
 #pragma pop
-static u16 lbl_804A65E8[60]={0};
-static u8 lbl_804A6660[120]={0};
-static u8 lbl_804A66D8[0x58]={0};
+extern u16 lbl_804A65E8[60];
+extern u8 lbl_804A6660[120];
+extern u8 lbl_804A66D8[0x58];
 #pragma global_optimizer off
 static inline s16 WpadDecodeIR7580(s16 low,s32 high) { return low|high; }
 #pragma global_optimizer reset
@@ -2530,7 +2530,7 @@ void fn_802D1B90(s32 arg0) {
 }
 
 #pragma optimization_level 2
-#pragma opt_common_subs off
+#pragma pool_data on
 void fn_802D1BD0(u32 arg0, u8 *arg1) {
     void WUD_DEBUGPrint(s32, ...);
     s32 OSDisableInterrupts(void);
@@ -2553,12 +2553,11 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_804AA480[1872];
     extern u8 lbl_805703D4;
     
-    u8 *base = lbl_804AA480;
     u8 *str = lbl_80419158;
-    u8 *p = base;
+    u8 *p = lbl_804AA480;
     u8 *data = arg1;
-    u8 *dev;
     u8 *q;
+    u8 *dev;
     u8 *buf;
     u8 *reason, *format;
     s32 i;
@@ -2591,12 +2590,12 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
         } else {
             p = data;
         }
-        device.p = base + 0x858;
+        device.p = lbl_804AACD8;
         if (device.p[0x5b] == 4) {
             fn_802D0F90(device.p + 0x40);
             btm_remove_acl(device.p + 0x40);
         }
-        (base + 0x858)[0x5a] = 1;
+        lbl_804AACD8[0x5a] = 1;
         level = OSDisableInterrupts();
         for (i = 0; i < 6; i++) {
             tmp[i] = p[5 - i];
@@ -2617,7 +2616,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
             return;
         }
         q = (u8 *) fn_802D1110(data);
-        dev = base + 0x858;
+        dev = lbl_804AACD8;
         if (memcmp(dev + 0x40, data, 6) == 0) {
             dev[0x59] = 0xc;
             if (q == NULL) q=dev;
@@ -2632,7 +2631,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
         WUD_DEBUGPrint((s32) (str + 0xbd0), data[0], data[1], data[2], data[3], data[4], data[5]);
         q = (u8 *) fn_802D1110(data);
         if(q == NULL) {
-            dev = base + 0x858;
+            dev = lbl_804AACD8;
             if(memcmp(data, dev + 0x40, 6) == 0) q = dev;
         }
         if(q == NULL) goto reject5;
@@ -2661,11 +2660,11 @@ reject5:
         if(q != NULL) {
             q[0x59]=1;
             p[0x6e5]--;
-            dev=base+0x858;
+            dev=lbl_804AACD8;
             if(memcmp(dev+0x40,data,6)==0) p[0xc]=0xff;
             if(data[6]==0x15) {
                 for(i=0;(u32)i<4;i++) {
-                    buf=base+0x8b8+((u8)i+0xa)*0x46+1;
+                    buf=lbl_804AAD38+((u8)i+0xa)*0x46+1;
                     if(memcmp(buf,data,6)==0) {
                         memset(buf,0,0x46);
                         lbl_805703D4=1;
@@ -2673,7 +2672,7 @@ reject5:
                 }
             }
         } else {
-            dev=base+0x858;
+            dev=lbl_804AACD8;
             if(memcmp(dev+0x40,data,6)==0) {
                 p[0xc]=0xff;
                 p[0x6e5]--;
@@ -2694,7 +2693,7 @@ reject5:
 #pragma global_optimizer reset
 #pragma optimization_level reset
 }
-#pragma opt_common_subs reset
+#pragma pool_data off
 void fn_802D2130(s32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_805703D6, lbl_805703D7;
     void WUD_DEBUGPrint(s32, ...);
