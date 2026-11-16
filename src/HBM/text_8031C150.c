@@ -3854,6 +3854,8 @@ extern "C" void fn_803243F0(void *arg0, const ResNameList *arg1, ResAccessor *ar
 #pragma cplusplus off
 void fn_80324540(void *arg0, void **arg1, s32 arg2);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
 void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     M2C_UNK fn_8032AF30(void *, void *);
     M2C_UNK fn_8032A120(void *, void *);
@@ -3977,9 +3979,7 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                 track=group+*tracks;
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
                 HBMAnimatedPane *pane=(HBMAnimatedPane*)arg2;
-                u8 color=__OSf32tou8(value+bias);
-                s32 elem=track[1];
-                pane->SetColorElement(elem,color);
+                pane->SetColorElement(track[1],__OSf32tou8(value+bias));
             }
             break; }
         }
