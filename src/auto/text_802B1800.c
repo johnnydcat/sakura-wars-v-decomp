@@ -359,8 +359,7 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(temp_r30, f32 *, 0x2C);
         {
             f32 y = M2C_FIELD(temp_r30, f32 *, 0x30);
-            f32 h = fn_802B3280(M2C_FIELD(arg3, void **, 0));
-            M2C_FIELD(arg1, f32 *, 0xC) = y + h;
+            M2C_FIELD(arg1, f32 *, 0xC) = y + fn_802B3280(M2C_FIELD(arg3, void **, 0));
         }
         {
             f32 b, r, t, l;
@@ -558,10 +557,10 @@ s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
             t = M2C_FIELD(arg1, f32 *, 4);
             l = M2C_FIELD(arg1, f32 *, 0);
             r = M2C_FIELD(arg1, f32 *, 8);
-            M2C_FIELD(arg1, f32 *, 4) = FSelect(b - t, t, b);
-            M2C_FIELD(arg1, f32 *, 0) = FSelect(r - l, l, r);
-            M2C_FIELD(arg1, f32 *, 8) = FSelect(r - l, r, l);
-            M2C_FIELD(arg1, f32 *, 0xC) = FSelect(b - t, b, t);
+            M2C_FIELD(arg1, f32 *, 4) = __fsel(b - t, t, b);
+            M2C_FIELD(arg1, f32 *, 0) = __fsel(r - l, l, r);
+            M2C_FIELD(arg1, f32 *, 8) = __fsel(r - l, r, l);
+            M2C_FIELD(arg1, f32 *, 0xC) = __fsel(b - t, b, t);
         }
         return 3;
     case 9:
@@ -596,10 +595,10 @@ s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
             t = M2C_FIELD(arg1, f32 *, 4);
             l = M2C_FIELD(arg1, f32 *, 0);
             r = M2C_FIELD(arg1, f32 *, 8);
-            M2C_FIELD(arg1, f32 *, 0) = FSelect(r - l, l, r);
-            M2C_FIELD(arg1, f32 *, 8) = FSelect(r - l, r, l);
-            M2C_FIELD(arg1, f32 *, 4) = FSelect(b - t, t, b);
-            M2C_FIELD(arg1, f32 *, 0xC) = FSelect(b - t, b, t);
+            M2C_FIELD(arg1, f32 *, 0) = __fsel(r - l, l, r);
+            M2C_FIELD(arg1, f32 *, 8) = __fsel(r - l, r, l);
+            M2C_FIELD(arg1, f32 *, 4) = __fsel(b - t, t, b);
+            M2C_FIELD(arg1, f32 *, 0xC) = __fsel(b - t, b, t);
         }
         return 1;
     default:
