@@ -11051,8 +11051,9 @@ s32 fn_800B7C78(void *arg0, f32 farg0) {
 
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
-static inline s32 InterpolateIntB7CC8(s32 a, s32 b, f32 t, f32 one) {
-    return (s32)((one-t)*(f32)a + t*(f32)b);
+static inline f32 EndpointB7CC8(s32 x) {
+    f32 result = x;
+    return result;
 }
 void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK fn_80362950(void *);
