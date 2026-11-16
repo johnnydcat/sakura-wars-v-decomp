@@ -22,6 +22,7 @@ extern Vec3 lbl_803C9750;
 typedef struct Table801D406C {
     Entry801D406C entries[6];
     u8 pad[0x4C];
+    Vec3 src[5];
 } Table801D406C;
 
 extern Table801D406C lbl_80407678;
