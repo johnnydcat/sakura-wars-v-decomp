@@ -26394,17 +26394,6 @@ s32 fn_801B8264(void *arg0, s32 arg1, void *arg2) {
 #pragma opt_common_subs off
 #pragma opt_propagation on
 #pragma dont_inline off
-static inline void *LinkedMatrix801B8538(void *self) {
-    Ret801C8D28 fn_801C8D28(void *);
-    void *linked = M2C_FIELD(self, void **, 0x46C);
-    if (linked) {
-        fn_801C8D28(linked);
-        return (u8 *)linked + 0x150;
-    }
-    fn_801C8D28(self);
-    return (u8 *)self + 0x150;
-}
-
 void fn_801B8538(s32 arg0) {
     Ret801C8D28 fn_801C8D28(void *);
     s32 fn_801C113C(void *);
@@ -26456,8 +26445,7 @@ void fn_801B8538(s32 arg0) {
     void *manager;
     void *other;
     struct Pointer {void *p;} q;
-
-    u8 *posQ;
+    void *posQ;
     void *posOther;
     void *mp;
     void *src;
@@ -26766,6 +26754,8 @@ blockB:
         }
         {
             f32 f3 = M2C_FIELD(manager, f32 *, 0x3048);
+            f32 zero=lbl_80573730;
+            f32 one=lbl_80573734;
             f32 f4 = -f0;
             f32 f5 = M2C_FIELD(manager, f32 *, 0x3050);
             f32 f6 = f3 + f0;
@@ -26776,36 +26766,36 @@ blockB:
 
             M2C_FIELD(mp, f32 *, 0) = f7;
             M2C_FIELD(mp, f32 *, 4) = f0;
-            M2C_FIELD(mp, f32 *, 8) = lbl_80573730;
-            M2C_FIELD(mp, f32 *, 0xC) = lbl_80573734;
+            M2C_FIELD(mp, f32 *, 8) = zero;
+            M2C_FIELD(mp, f32 *, 0xC) = one;
             M2C_FIELD(mp, f32 *, 0x10) = f6;
             M2C_FIELD(mp, f32 *, 0x14) = f0;
-            M2C_FIELD(mp, f32 *, 0x18) = lbl_80573730;
-            M2C_FIELD(mp, f32 *, 0x1C) = lbl_80573734;
+            M2C_FIELD(mp, f32 *, 0x18) = zero;
+            M2C_FIELD(mp, f32 *, 0x1C) = one;
             M2C_FIELD(mp, f32 *, 0x20) = f6;
             M2C_FIELD(mp, f32 *, 0x24) = f4;
-            M2C_FIELD(mp, f32 *, 0x28) = lbl_80573730;
-            M2C_FIELD(mp, f32 *, 0x2C) = lbl_80573734;
+            M2C_FIELD(mp, f32 *, 0x28) = zero;
+            M2C_FIELD(mp, f32 *, 0x2C) = one;
             M2C_FIELD(mp, f32 *, 0x30) = f7;
             M2C_FIELD(mp, f32 *, 0x34) = f4;
-            M2C_FIELD(mp, f32 *, 0x38) = lbl_80573730;
-            M2C_FIELD(mp, f32 *, 0x3C) = lbl_80573734;
+            M2C_FIELD(mp, f32 *, 0x38) = zero;
+            M2C_FIELD(mp, f32 *, 0x3C) = one;
             M2C_FIELD(mp, f32 *, 0x40) = f9;
             M2C_FIELD(mp, f32 *, 0x44) = f0;
             M2C_FIELD(mp, f32 *, 0x48) = f10;
-            M2C_FIELD(mp, f32 *, 0x4C) = lbl_80573734;
+            M2C_FIELD(mp, f32 *, 0x4C) = one;
             M2C_FIELD(mp, f32 *, 0x50) = f8;
             M2C_FIELD(mp, f32 *, 0x54) = f0;
             M2C_FIELD(mp, f32 *, 0x58) = f10;
-            M2C_FIELD(mp, f32 *, 0x5C) = lbl_80573734;
+            M2C_FIELD(mp, f32 *, 0x5C) = one;
             M2C_FIELD(mp, f32 *, 0x60) = f8;
             M2C_FIELD(mp, f32 *, 0x64) = f4;
             M2C_FIELD(mp, f32 *, 0x68) = f10;
-            M2C_FIELD(mp, f32 *, 0x6C) = lbl_80573734;
+            M2C_FIELD(mp, f32 *, 0x6C) = one;
             M2C_FIELD(mp, f32 *, 0x70) = f9;
             M2C_FIELD(mp, f32 *, 0x74) = f4;
             M2C_FIELD(mp, f32 *, 0x78) = f10;
-            M2C_FIELD(mp, f32 *, 0x7C) = lbl_80573734;
+            M2C_FIELD(mp, f32 *, 0x7C) = one;
         }
         fn_8039E6D0(mp, (u8 *) M2C_FIELD(self, void **, 0x8C) + 0x2FF0, mp, 8);
     }
