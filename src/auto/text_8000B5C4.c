@@ -406,6 +406,7 @@ struct SelEntry67EE0 {
  const void *name;
  Unk80065930Pair pair;
  SelEntry67EE0(const void *n, s32 v) { name = n; pair.unk0 = v; pair.unk4 = 1; }
+ void Set(const void *n, s32 v) { name = n; pair.unk0 = v; pair.unk4 = 1; }
 };
 inline void *operator new(unsigned long, SelEntry67EE0 &p) { return &p; }
 #pragma cplusplus reset
@@ -6493,9 +6494,6 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     s32 sprintf(char *,const char *,...);
     extern char lbl_803B6F6C[];
     extern const f32 lbl_80570E4C,lbl_80570E5C;
-    f32 level;
-    s32 slot;
-    slot=0;
     if(fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==5 || fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==0)
         fn_80013BF8((void*)arg0,0);
     sprintf((char*)arg0+0x698,(char*)lbl_803B6F6C+0x61,arg1,arg2);
@@ -6509,10 +6507,9 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),0,-128);
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),1,-128);
     }
-    level=lbl_80570E4C;
-    M2C_FIELD(arg0,f32*,0x68C)=level;
+    M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
     M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
-    fn_80013D00((s32)arg0,slot,level);
+    fn_80013D00((s32)arg0,0,lbl_80570E4C);
     return 0;
 }
 #pragma scheduling reset
