@@ -6490,11 +6490,9 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),0,-128);
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),1,-128);
     }
-    #pragma scheduling 604
     M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
     M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
     fn_80013D00((s32)arg0,0,lbl_80570E4C);
-    #pragma scheduling reset
     return 0;
 }
 #pragma scheduling reset
@@ -8405,6 +8403,13 @@ s32 fn_800171F8(s32 arg0) {
 
 extern s32 lbl_8043B210[24];
 extern void *lbl_8043B948[4];
+static inline void FillB948_80016F70(s32 unused, void **base) {
+    (void) unused;
+    M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(base[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(base[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(base[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+}
 #pragma cplusplus on
 #pragma cplusplus on
 extern "C" s32 fn_80016F70(void *arg0) {
@@ -45708,6 +45713,7 @@ void fn_8006EB50(void) {
 #pragma push
 #pragma opt_propagation off
 void fn_8006EB54(void *arg0) {
+typedef struct { s32 v[9]; } Rec8006EB54;
 void *fn_8007F9D4(s32, M2C_UNK);
 void *fn_8007FA0C(s32, void *, M2C_UNK);
 void fn_8039F0F0(f32,f32,const char *,...);
@@ -45716,14 +45722,16 @@ s32 y;
 void *p;
 s32 x;
 char *base=lbl_803E7708;
+Rec8006EB54 *rec;
 s32 *a;
 s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-a=(s32 *)base;
-b=(s32 *)(base+0x10);
+rec=(Rec8006EB54 *)base;
+a=rec->v;
+b=rec->v+4;
 while(p) {
 fn_8039F0F0((f32)x,(f32)y,base+0x208,
 M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
