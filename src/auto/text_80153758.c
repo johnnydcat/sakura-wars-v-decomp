@@ -1195,6 +1195,23 @@ void fn_80155EC8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 2;
 }
 
+static inline void PositionRows80155F00(void *self, u32 count) {
+extern const f32 lbl_80573008,lbl_8057300C,lbl_80573010,lbl_80573014,lbl_80573018;
+f32 y=lbl_80573008;
+u32 i;
+for(i=0;i<count;i++){
+void *obj=M2C_FIELD(self,void***,0x60)[i];
+if(obj){
+u32 flags;
+M2C_FIELD(obj,f32*,0x9c)=lbl_8057300C;
+flags=M2C_FIELD(obj,u32*,0xf0);
+M2C_FIELD(obj,f32*,0xa0)=lbl_80573014*y+lbl_80573010;
+M2C_FIELD(obj,u32*,0xf0)=flags|0x80000000;
+}
+y+=lbl_80573018;
+}
+}
+
 #pragma opt_strength_reduction on
 void fn_80155F00(void *arg0){
 M2C_UNK fn_8014BEA0(void*);
@@ -1214,7 +1231,7 @@ void *members[5];
 s32 ready[5];
 Motion80156A84 m1,m2,m3,m4,m5;
 u32 tagA,tagB,tagC,tagD;
-void *owner,*obj,*walk,*res,*context;
+void *owner,*obj,*res,*context;
 void **out,**mp;
 s32 *rp;
 s32 count,mainReady,i,j,level,priority,index,key,n;
@@ -1245,8 +1262,7 @@ M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[i],u16*,0x128)|=0x4000;
 y=lbl_80573008;
 loops=5;j=0;do{
 obj=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x60)+j,void**,0);if(obj){M2C_FIELD(obj,f32*,0x9c)=lbl_8057300C;flags=M2C_FIELD(obj,u32*,0xf0);M2C_FIELD(obj,f32*,0xa0)=lbl_80573014*y+lbl_80573010;M2C_FIELD(obj,u32*,0xf0)=flags|0x80000000;}y+=lbl_80573018;j+=4;
-loops--;
-}while(loops);
+}while(--loops);
 {
 s32 i,index;
 void **mp;
@@ -1324,15 +1340,18 @@ M2C_FIELD(M2C_FIELD((u8*)arg0+i*4,void**,0x194),s32*,0x74)=lbl_8056F500;
 }n++;
 }
 }
-walk=(u8*)arg0+i*4;
-M2C_FIELD(walk,void**,0x194)=fn_80163DF0(owner,0x3d);
-if(M2C_FIELD(walk,void**,0x194)){tagD=0x534c4c47;key=__lwbrx(&tagD,0);
+{
+struct {void **value;} slot;
+slot.value=(void**)((u8*)arg0+i*4);
+slot.value[0x194/4]=fn_80163DF0(owner,0x3d);
+if(slot.value[0x194/4]){tagD=0x534c4c47;key=__lwbrx(&tagD,0);
 #pragma cplusplus on
 res=M2C_FIELD(arg0,TagObj***,0x60)[21]->find(key);
 #pragma cplusplus reset
-fn_80164F2C(M2C_FIELD(arg0,void***,0x60)[21],M2C_FIELD(walk,void**,0x194),res);
+fn_80164F2C(M2C_FIELD(arg0,void***,0x60)[21],slot.value[0x194/4],res);
 
-if(!mainReady)M2C_FIELD(M2C_FIELD(walk,void**,0x194),s32*,0x74)=lbl_8056F504;
+if(!mainReady)M2C_FIELD(slot.value[0x194/4],s32*,0x74)=lbl_8056F504;
+}
 }
 ((void(*)(void*,void*,void**,s32,s32*))fn_801566A4)(arg0,owner,members,mainReady,ready);
 }
