@@ -21115,7 +21115,3 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
-const struct IntroConstantsC420 lbl_803BF5C8 = {
-{{0x459C4000,0x42A00000,0,0}}, {{0,0xC000,0,0}},
-{{0xC3910000,0x42CA0000,0x432D0000,0}}, {{0,0x42CA0000,0,0}}
-};
