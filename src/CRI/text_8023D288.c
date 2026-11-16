@@ -4254,6 +4254,8 @@ u8 * fn_8023ED88(void);
 #pragma global_optimizer on
 #pragma opt_lifetimes off
 u8 *fn_8023ED88(void) {
+    #pragma push
+    #pragma opt_propagation off
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
@@ -4268,6 +4270,7 @@ u8 *fn_8023ED88(void) {
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
     memset((u8 *)p + 0xC, 0, 0xC);
+    #pragma pop
     return lbl_80411EE8;
 }
 #pragma pop
@@ -5182,7 +5185,7 @@ s32 fn_80240460(s32 arg0, s32 arg1);
 s32 fn_80240460(s32 arg0, s32 arg1) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
-    s32 fn_80240520(s32, s32, s32, s32, s32);
+    s32 fn_80240520();
     s32 temp_r31;
 
     fn_80240C08();
@@ -5201,7 +5204,7 @@ s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 fn_802404C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
-    s32 fn_80240520(s32, s32, s32, s32, s32);
+    s32 fn_80240520();
     s32 temp_r31;
 
     fn_80240C08();
@@ -10375,17 +10378,20 @@ void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_8024909C(void) {
+    typedef struct { u8 pad[0x18]; s32 value; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     void fn_80244ED8();
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
+    Sub *sub;
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        old = *(s32 *) ((u8 *) &base[4] + 0x18);
+        sub = (Sub *) ((u8 *) base + 0x10);
+        old = sub->value;
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
