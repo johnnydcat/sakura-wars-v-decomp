@@ -18,10 +18,14 @@ static inline void SetEffectPositionW(void *p, f32 x, f32 z, f32 w, f32 y) {
     v[3] = w;
 }
 
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
 static inline void CopyWords4_801F4A54(u32 *out, const u32 *in) {
     u32 a = in[0], b = in[1], c = in[2], d = in[3];
     out[0] = a; out[1] = b; out[2] = c; out[3] = d;
 }
+#pragma pop
 
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
 
