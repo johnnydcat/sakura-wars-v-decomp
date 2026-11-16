@@ -20930,7 +20930,6 @@ void fn_800DBAE8(void *arg0);
 
 #pragma cplusplus on
 extern "C" void fn_800DBBF0(void *);
-extern "C" M2C_UNK fn_800C9F70(s32);
 extern "C" void *fn_800D6868(void *, s32, s32, s32, s32);
 extern "C" s32 fn_800DB77C(void);
 void fn_800DBBF0(void *arg0);
