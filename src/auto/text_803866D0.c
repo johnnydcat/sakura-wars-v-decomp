@@ -18228,8 +18228,9 @@ static inline s32 ParseHdrA9C20(s32 state, u32 hdr) {
     M2C_FIELD(state, s32 *, 0x64) = kind;
     M2C_FIELD(state, u32 *, 0x6C) = low;
     if (!num) num = 256;
+    kind = M2C_FIELD(state, s32 *, 0x64);
     M2C_FIELD(state, s32 *, 0x68) = num;
-    return num;
+    return kind;
 }
 
 #pragma scheduling 750
