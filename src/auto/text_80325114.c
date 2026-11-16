@@ -894,7 +894,7 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
 #pragma global_optimizer on
 #pragma dont_inline on
 #pragma scheduling 750
-s32 fn_803266D0(void *arg0, u32 *arg1, u32 arg2) {
+s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  void *fn_80326E60(u32,void*,Resource80326*);
  void fn_8032A530(u8*,u8*);
  Resource80326 res;
@@ -904,12 +904,11 @@ s32 fn_803266D0(void *arg0, u32 *arg1, u32 arg2) {
  s32 i;
  void *node, *p;
  s32 tag;
- if(fn_803251B0(arg1,0x524C5954)==0) { return 0; }
- {
+ if(!fn_803251B0(arg1,0x524C5954))return 0;
  res.a=0;res.b=0;res.c=0;res.d=arg2;
- parent=0;last=0;group=0;depth=0;
+ parent=0;last=0;group=0;depth=0;i=0;
  block=(u8*)arg1+M2C_FIELD(arg1,u16*,0xC);
- for(i=0;i<M2C_FIELD(arg1,u16*,0xE);i++,block+=M2C_FIELD(block,u32*,4)){
+ for(;i<M2C_FIELD(arg1,u16*,0xE);i++,block+=M2C_FIELD(block,u32*,4)){
  tag=*(s32*)block;
  switch(tag){
  case 'lyt1':
@@ -927,7 +926,7 @@ s32 fn_803266D0(void *arg0, u32 *arg1, u32 arg2) {
  case 'pae1':last=parent;parent=M2C_FIELD(parent,void**,0xC);break;
  case 'grp1':
  if(!group){
- group=1;p=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],12);
+ group=1;p=(void*)fn_803427D0(lbl_804E73B8[0],12);
  if(p){if(p){
  LayoutGroupHead8032 *h=(LayoutGroupHead8032*)p;
  LayoutGroupNode8032 *n=&h->node;
@@ -937,14 +936,13 @@ s32 fn_803266D0(void *arg0, u32 *arg1, u32 arg2) {
  M2C_FIELD(arg0,void**,0x14)=p;
  }else if(M2C_FIELD(arg0,void**,0x14)&&depth==1){
  void *allocated;
- node=M2C_FIELD(arg0,void**,0x10);allocated=(void*)MEMAllocFromAllocator(lbl_804E73B8[0],44);
+ node=M2C_FIELD(arg0,void**,0x10);allocated=(void*)fn_803427D0(lbl_804E73B8[0],44);
  if(allocated){p=allocated;if(p)p=fn_80326070(p,block,node);}else p=0;
  if(p)fn_80326300(M2C_FIELD(arg0,s32*,0x14),(s32)p);
  }break;
  case 'grs1':depth++;break;
  case 'gre1':depth--;break;
  }}
- }
  return 1;
 }
 #pragma scheduling reset
@@ -1814,13 +1812,57 @@ u8 *fn_80328CA0(BitObj *arg0) {
     return arg0->unk58 + arg0->unk4C_4 * 0x14 + arg0->unk4C_0 * 0x20;
 }
 
+static inline s32 MulA937F8(u32 x) {
+    return x * 0x14;
+}
+
 #pragma push
 #pragma opt_lifetimes off
 s32 fn_80328CC0(void *arg0) {
+    u32 am;
+    u32 a;
+    u32 g;
+    u32 f;
+    u32 e;
+    u32 c;
+    u32 d;
+    u32 b;
     u32 v;
+    s32 fg;
+    s32 bc;
+    u32 h;
+    u32 i;
+    s32 base;
+    s32 de;
+    s32 afg;
+    s32 x;
+    s32 hi;
+    s32 z;
 
     v = M2C_FIELD(arg0, u32 *, 0x4C);
-    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
+    base = M2C_FIELD(arg0, s32 *, 0x58);
+#pragma opt_propagation off
+#pragma global_optimizer off
+#pragma scheduling off
+    am = (v >> 24) & 0xF;
+    b = (v >> 4) & 4;
+    a = am * 0x14;
+    c = (v >> 6) & 4;
+    d = (v >> 12) & 4;
+    e = (v >> 5) & 4;
+    f = (v >> 18) & 0x3C;
+    g = (v >> 23) & 0x1E0;
+    fg = f + g;
+    h = (v >> 13) & 0x1C;
+    i = (v >> 3) & 4;
+    de = d + e;
+    bc = b + c;
+    afg = a + fg;
+    x = de + bc;
+    hi = h + i;
+    x = x + afg;
+    z = base + hi;
+    return x + z;
 }
 #pragma pop
 
@@ -2038,7 +2080,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
         f = M2C_FIELD(arg0, u32 *, 0x4C);
         colorw = -1;
         if ((f >> 7) & 1) {
-            p = M2C_FIELD(arg0, u8 **, 0x58) + ((((f >> 18) & 0x3C) + ((f >> 23) & 0x1E0)) + ((f >> 6) & 4) + ((f >> 24) & 0xF) * 0x14);
+            p = M2C_FIELD(arg0, u8 **, 0x58) + (((f >> 6) & 4) + ((f >> 24) & 0xF) * 0x14) + (((f >> 18) & 0x3C) + ((f >> 23) & 0x1E0));
             ((u8 *)&colorw)[0] = p[0];
             ((u8 *)&colorw)[1] = p[1];
             ((u8 *)&colorw)[2] = p[2];
