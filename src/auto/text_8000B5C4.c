@@ -394,6 +394,13 @@ typedef struct Unk80065930 {
     Unk80065930Pair unk4;
 } Unk80065930;
 
+typedef struct SelectionPool67EE0 {
+ Unk80065930 previous[9];
+ Unk80065930 first[1];
+ Unk80065930 second[2];
+ Unk80065930 third[4];
+} SelectionPool67EE0;
+
 static inline void InitSelectionEntry(Unk80065930 *entry, const void *name, s32 value) {
  entry->unk0=(s32)name;
  entry->unk4.unk0=value;
@@ -6457,6 +6464,7 @@ M2C_UNK fn_80013D00(s32,s32,f32);
 #pragma cplusplus off
 #pragma push
 #pragma push
+#pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma scheduling 7455
@@ -6482,12 +6490,13 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),0,-128);
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),1,-128);
     }
+    #pragma scheduling 604
     M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
     M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
     fn_80013D00((s32)arg0,0,lbl_80570E4C);
+    #pragma scheduling reset
     return 0;
 }
-#pragma pop
 #pragma scheduling reset
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
@@ -13860,13 +13869,11 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     void *p;
-    s32 zero;
     f32 f;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
-    zero = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = zero;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
     f = 0.0f;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
@@ -13876,7 +13883,7 @@ s32 arg3;
     M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
     M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
     M2C_FIELD(arg0, f32 *, 0x18) = f;
-    M2C_FIELD(arg0, s32 *, 0x1C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
     return arg0;
@@ -18913,7 +18920,7 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  s32 changed;
  u32 flag;
  void *data;
- f32 rawf,scale,curve,duration;
+ f32 cmpv,rawf,scale,curve,duration;
  u32 shape;
  u32 u0; f32 v0;
  u32 u1; f32 v1;
@@ -18946,7 +18953,8 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  data=M2C_FIELD(state,void**,0);
  rawf=M2C_FIELD(data,f32*,8);
  v0=rawf; u0=__lwbrx(&v0,0);
- if(lbl_80571104==*(f32*)&u0) M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);
+ cmpv=*(f32*)&u0;
+ if(lbl_80571104==cmpv) M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);
  else {
  v3=M2C_FIELD(data,f32*,0xC); index=__lwbrx(&v3,0); u3=index; curve=*(f32*)&u3;
  shape=M2C_FIELD(data,u32*,0x10);
@@ -31272,8 +31280,7 @@ extern "C" void fn_8004D754(void *arg0) {
  u32 i;
  u32 val;
  void *obj;
- void *self;
- self = arg0;
+ u32 *self;
  flags=M2C_FIELD(arg0,u32 *,0);
  if((flags&0x40000000)||!(flags&0x10000000)) return;
  va=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x1C);
@@ -31284,6 +31291,7 @@ extern "C" void fn_8004D754(void *arg0) {
  ub=SwapU32p_8004747C(&vb);
  vb=*(f32 *)&ub;
  value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),vb,va);
+ self = (u32 *)arg0;
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x2C), u32 **, 0), u32 *, 0);
@@ -40392,6 +40400,7 @@ void *head=arg3;
 f32 sphere[8];
 Vec4_80048EF0 copy,tmp;
 s32 filter;
+#pragma opt_lifetimes off
 handle=M2C_FIELD(owner,s32*,0x30);
 if(!handle) return 0;
 sphere[0]=M2C_FIELD(shape,f32*,0);
@@ -45549,11 +45558,11 @@ case 21:
 
 if(obj) {
  value130=M2C_FIELD(arg0,VValue**,0x10C)->v13();s32 index=fn_800B4718(&value130);if(index<0) index=0;
- event=(void*)((u8*)obj+index*4);
- {VValue *ctl=M2C_FIELD(arg0,VValue**,0x110);set23[0]=(M2C_FIELD(event,u32*,0x74)>>24);set23[1]=1;ctl->v14(set23);}
- {VValue *ctl=M2C_FIELD(arg0,VValue**,0x114);set24[0]=(M2C_FIELD(event,u32*,0x74)&255);set24[1]=1;ctl->v14(set24);}
- {VValue *ctl=M2C_FIELD(arg0,VValue**,0x118);set25[0]=((M2C_FIELD(event,u32*,0x74)>>8)&255);set25[1]=1;ctl->v14(set25);}
- {VValue *ctl=M2C_FIELD(arg0,VValue**,0x11C);set26[0]=((M2C_FIELD(event,u32*,0x74)>>16)&255);set26[1]=1;ctl->v14(set26);}
+ struct {const u32 *p;} color; color.p=(const u32*)obj+index;
+ {VValue *ctl=M2C_FIELD(arg0,VValue**,0x110);set23[0]=(color.p[29]>>24);set23[1]=1;ctl->v14(set23);}
+ {VValue *ctl=M2C_FIELD(arg0,VValue**,0x114);set24[0]=(color.p[29]&255);set24[1]=1;ctl->v14(set24);}
+ {VValue *ctl=M2C_FIELD(arg0,VValue**,0x118);set25[0]=((color.p[29]>>8)&255);set25[1]=1;ctl->v14(set25);}
+ {VValue *ctl=M2C_FIELD(arg0,VValue**,0x11C);set26[0]=((color.p[29]>>16)&255);set26[1]=1;ctl->v14(set26);}
 }
 group=fn_8007F8AC(manager,M2C_FIELD(M2C_FIELD(arg0,void**,0x108),s32*,0xF4));
 void *display=M2C_FIELD(arg0,void**,0x144);
