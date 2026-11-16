@@ -8058,9 +8058,6 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma pool_data on
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 TabWord80396190(const s32 *t, s32 i) { return t[i]; }
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
