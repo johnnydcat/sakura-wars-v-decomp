@@ -4329,7 +4329,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 sum;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
-    for (i = 0; i < entry->count; i++) {
+    for (i = 0; entry->count > i; i++) {
         sum += entry->items[i].value;
     }
     return sum;
@@ -6292,6 +6292,7 @@ u8 result[0x30],matrix[0x30];
 f32 base;
 Vec4B111C color;
 f32 blue,green,red,alphaRaw;
+struct { f32 value; } alpha;
 s32 enabled;
 u32 flags,c;
 void *mgr,*p;
@@ -6306,11 +6307,11 @@ M2C_FIELD(p,f32*,0x98)=1.0f;
 M2C_FIELD(p,f32*,0x9C)=1.0f;
 } else {
 alphaRaw=(s32)(c>>24)-255;
-color.w=0.003921568859368563f*alphaRaw;
+alpha.value=0.003921568859368563f*alphaRaw;
 red=0.003921568859368563f*((s32)((c>>16)&255)-255);
 green=0.003921568859368563f*((s32)((c>>8)&255)-255);
 blue=0.003921568859368563f*((s32)(c&255)-255);
-color.z=red; color.y=green; color.x=blue;
+color.w=alpha.value; color.z=red; color.y=green; color.x=blue;
 M2C_FIELD(p,s32*,0x90)=1;
 
 M2C_FIELD(p,f32*,0xA0)=1.0f+color.w;
@@ -17794,9 +17795,12 @@ extern "C" void fn_800C59B0(void *arg0) {
     s32 v;
     struct ValueRef {s32 v;} valueRef;
     s32 w;
-    void *self=arg0;
     u32 pairOffset;
+    struct { void *p; } holder;
+    void *self;
 
+    holder.p = arg0;
+    self = holder.p;
     row = 4;
     if (M2C_FIELD(self, void **, 0x14) == 0) {
         return;
