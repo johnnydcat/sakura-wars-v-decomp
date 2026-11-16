@@ -8289,7 +8289,7 @@ static inline BOOL UnitIsKind12_80192DD4(void *obj) {
 extern "C" void fn_80192DD4(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern const char lbl_803C24A0[];
-
+    extern f32 lbl_80573420, lbl_80573424, lbl_80573428, lbl_8057342C, lbl_80573430;
     u8 mtx[0x30];
     struct Quat q;
     void *p;
@@ -8421,7 +8421,7 @@ c5:
                     q.v[0] = 0;
                     q.v[2] = 0;
                     q.v[3] = 0;
-                    ((f32 *)q.v)[1] = 20.0f;
+                    ((f32 *)q.v)[1] = lbl_80573424;
                     fn_8039E338(mtx, mtx, &q);
                     fn_8039E270((u8 *)e + 0x114, (s32)mtx);
                     M2C_FIELD(e, u32 *, 0xE8) |= 2;
@@ -8439,7 +8439,7 @@ c5:
             }
         }
         if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11)) {
-            snd = 0.0f;
+            snd = lbl_80573420;
             k = -1;
             if (flag != 0) {
                 k = 0x20;
@@ -8450,12 +8450,12 @@ c5:
                 if (t == 3) goto s3;
                 switch(t) { case 7: goto sdone; default: goto sdef; }
             s0:
-                snd = 10.0f;
+                snd = lbl_80573428;
                 k = 0x21;
                 goto sdone;
             s12:
                 if (*(s32 *)lbl_8056FF68 == 1 && (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u32 *, 0xAC) & 0x40)) goto sdone;
-                snd = 10.0f;
+                snd = lbl_80573428;
                 k = 0x1F;
                 goto sdone;
             s3:
@@ -8480,7 +8480,7 @@ c5:
     a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238);
     if (p != 0 && a != 0) {
         r = UnitHpRatio_80192DD4(p);
-        if (r >= 0.3f) {
+        if (r >= lbl_80573430) {
             position.value = (s32 *)((u8 *)a + 0x5D4);
         } else {
             position.value = (s32 *)((u8 *)a + 0x5DC);
@@ -8500,7 +8500,7 @@ c6:
     a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238);
     if (p != 0 && a != 0) {
         r = UnitHpRatio_80192DD4(p);
-        if (r >= 0.3f) {
+        if (r >= lbl_80573430) {
             position.value = (s32 *)((u8 *)a + 0x5D4);
         } else {
             position.value = (s32 *)((u8 *)a + 0x5DC);
@@ -12620,11 +12620,8 @@ if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-u32 value;
-id+=0xB0;
-id*=4;
-value=M2C_FIELD(lbl_8056FF68,u32*,id);
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,id)=(value&~15)|(arg3&15);
+u32 value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -19262,10 +19259,10 @@ void *fn_801A8EBC(void *arg0) {
     void *tbl;
     u32 rate;
 
-    player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     type = M2C_FIELD(self, s32 *, 0x94);
     enabled.value = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
     group = M2C_FIELD(self, u32 *, 0x454);
+    player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     if (player == self) return NULL;
     if (fn_801A9228(8) != 0) return NULL;
     st = fn_8019F8C0((char *)self + 0x34);
@@ -26810,15 +26807,14 @@ blockB:
             f0 = M2C_FIELD(M2C_FIELD(manager, void **, 0x2FBC), f32 *, 0x14);
         }
         {
-            f32 f4,f7,f9,f3,f6,f8,f5,f10;
-            f3 = M2C_FIELD(manager, f32 *, 0x3048);
-            f4 = -f0;
-            f5 = M2C_FIELD(manager, f32 *, 0x3050);
-            f6 = f3 + f0;
-            f7 = -f3 - f0;
-            f8 = f5 * f6;
-            f9 = f5 * f7;
-            f10 = f31;
+            f32 f3 = M2C_FIELD(manager, f32 *, 0x3048);
+            f32 f4 = -f0;
+            f32 f5 = M2C_FIELD(manager, f32 *, 0x3050);
+            f32 f6 = f3 + f0;
+            f32 f7 = -f3 - f0;
+            f32 f8 = f5 * f6;
+            f32 f9 = f5 * f7;
+            f32 f10 = f31;
 
             M2C_FIELD(mp, f32 *, 0) = f7;
             M2C_FIELD(mp, f32 *, 4) = f0;
@@ -38432,4 +38428,8 @@ extern "C" void fn_8018F1C8(void *arg0) {
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-
+typedef struct ShadowFlagsB0 {
+    unsigned int high : 25;
+    unsigned int refresh : 1;
+    unsigned int low : 6;
+} ShadowFlagsB0;
