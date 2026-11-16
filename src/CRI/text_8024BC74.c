@@ -6566,7 +6566,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     CriConfig80 s;
     s32 w16, h16, hw, hh, frame, stride;
     s32 width,height;
-    s32 mode;
+    u32 mode;
     void *handle;
     a0 = arg0;
     a1 = arg1;
@@ -6641,7 +6641,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     frame=g[3];
     s.words[11] = lbl_804124B0[0];
     if (frame != 0) g[3] = frame - frame % s.words[11];
-    switch (M2C_FIELD(a1, s32 *, 0x24)) {
+    switch (M2C_FIELD(a1, u32 *, 0x24)) {
     case 0: mode = 3; break;
     case 1: mode = 1; break;
     case 2: mode = 2; break;
@@ -7326,12 +7326,12 @@ config[5]=M2C_FIELD(arg0,s32 *,20);
 config[6]=M2C_FIELD(arg0,s32 *,24);
 config[7]=M2C_FIELD(arg0,s32 *,28);
 cfg=config;
-CriSetInitPool519EC(g,lbl_803CFC88);
+M2C_FIELD(g,void **,0x3508)=lbl_803CFC88;
 fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
 fn_8022CDB0();fn_802426C4();fn_802418A4();fn_80243A18();
-if(fn_8024E7F0()!=0) {CriSetInitError519EC(g+16,-101);fn_8024E658((s32)(lbl_803CFFB0+0x27));}
+if(fn_8024E7F0()!=0) {M2C_FIELD(g+16,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
 fn_80251C54(cfg);
 lbl_80471D8C=0;
 if(fn_80251E80((s32)(M2C_FIELD(constants,f32 *,0x320)* *(f32 *)config+M2C_FIELD(constants,f32 *,0x31C)))!=0) fn_8024E658((s32)(lbl_803CFFB0+0x4C));
@@ -7360,7 +7360,6 @@ void fn_80251C54(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
-    s32 zero;
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
     M2C_FIELD(p, s32 *, 0x5C) = 0;
@@ -7375,10 +7374,9 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    zero = 0;
     M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = zero;
-    M2C_FIELD(p, s32 *, 0x34F0) = zero;
+    M2C_FIELD(p, s32 *, 0x3C) = 0;
+    M2C_FIELD(p, s32 *, 0x34F0) = 0;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -7430,6 +7428,8 @@ static inline u8 *Unk80251D28_SubOf(u8 *g) {
 #pragma cplusplus off
 void fn_80251D28(void);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
@@ -7485,6 +7485,7 @@ void fn_80251D28(void) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 0x6C);
     }
 }
+#pragma pop
 #pragma optimization_level reset
 #pragma opt_common_subs reset
 #pragma cplusplus off
@@ -8246,6 +8247,11 @@ void fn_802534A4(void *arg0) {
         }
     }
 }
+
+#pragma push
+#pragma dont_inline off
+static inline void SetS32_80253520(s32 *p, s32 v) { *p = v; }
+#pragma pop
 
 #pragma push
 #pragma cplusplus off
@@ -11758,8 +11764,8 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     struct { s32 value; } n;
-    struct { s32 value; } ret;
     struct { s32 value; } found;
+    struct { s32 value; } ret;
     s32 size;
 
     self = (u8 *) arg0;
@@ -13018,7 +13024,7 @@ void fn_8025AF9C(void *arg0) {
     b=M2C_FIELD(arg0,u8**,0x28);
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
-    for(count=0;count<8;count++) {
+    for(count=0;count!=8;count++) {
         s32 p0,p1,p2,p3,p4,p5,p6,p7,prev,cur;
         s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
@@ -13054,6 +13060,8 @@ s32 fn_8025B0B8(void) {
 #pragma cplusplus off
 void fn_8025B0C0(s32 arg0);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
 void fn_8025B0C0(s32 arg0) {
     void fn_8025B1C4(void);
     void fn_8025B6D8(void);
@@ -13073,6 +13081,7 @@ void fn_8025B0C0(s32 arg0) {
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
     extern u8 lbl_80472390[];
     u8 *const base = lbl_80472390;
+    u8 *base2;
     s32 *p;
 
     fn_8025B1C4();
@@ -13081,7 +13090,8 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(base);
+    base2 = lbl_80472390;
+    fn_8025C3FC(base2);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -13105,6 +13115,7 @@ void fn_8025B0C0(s32 arg0) {
         fn_802864A0(p - 0xC0, (s32 *)(base + 0x6B0), 0x20);
     }
 }
+#pragma pop
 #pragma pop
 
 #pragma cplusplus off
