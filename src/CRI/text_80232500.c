@@ -535,6 +535,7 @@ return 0;
 typedef struct CriCallbacks7E92C { u8 pad[0xD98]; s32 (*open)(void *, s32 *, s32 *); s32 (*close)(void *, s32 *, s32 *); s32 unused; s32 (*read)(void *, s32 *, s32 *); s32 (*seek)(void *, s32 *, s32 *); s32 (*tell)(void *, s32 *, s32 *); } CriCallbacks7E92C;
 extern u16 lbl_80472E80[128], lbl_80472F80[32];
 static inline void CriStoreSwap16(u16 *dst, u16 value) { __sthbrx(value,dst,0); }
+static inline u16 CriSwap16Value(u16 value) { return ((value & 0xFF) << 8) | ((value >> 8) & 0xFF); }
 #pragma push
 #pragma dont_inline off
 static inline u8 *CriFindPrefix(u8 *data,s32 size) {
@@ -4183,10 +4184,12 @@ void fn_802364F4(void *arg0);
 void fn_802364F4(void *arg0) {
  s32 fn_802335FC();
  u16 *src=M2C_FIELD(arg0,u16 **,0x48);
- u16 *left,*right;
+ u16 *left;
+u16 *right;
  s32 offset;
  u16 *base;
  s32 i,n;
+u16 value;
  if(M2C_FIELD(arg0,s32 *,4)==1 && fn_802335FC(M2C_FIELD(arg0,s32 *,8))==0){
  ((void (*)(s32,void *,void *,void *))M2C_FIELD(arg0,void **,0x78))(M2C_FIELD(arg0,s32 *,0x7C),&((s32 *)arg0)[26],&((s32 *)arg0)[27],&((s32 *)arg0)[28]);
  offset=M2C_FIELD(arg0,s32 *,0x68);
@@ -4197,7 +4200,7 @@ void fn_802364F4(void *arg0) {
  left=base+offset;
  if(M2C_FIELD(arg0,s8 *,0xE)==2){
  right=base+(M2C_FIELD(arg0,s32 *,0x64)+offset);
- for(i=0;i<n;i++){left[i]=((src[i*2]&0xFF)<<8)|((src[i*2]>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
+ for(i=0;i<n;i++){value=src[i*2];left[i]=((value&0xFF)<<8)|((value>>8)&0xFF);right[i]=((src[i*2+1]&0xFF)<<8)|((src[i*2+1]>>8)&0xFF);}
  }else{
  for(i=0;i<n;i++) left[i]=((src[i]&0xFF)<<8)|((src[i]>>8)&0xFF);
  }
