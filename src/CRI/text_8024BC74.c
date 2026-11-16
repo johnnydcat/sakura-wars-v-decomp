@@ -7451,8 +7451,6 @@ void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
     typedef void (*Fn)(void *, void *);
-    extern u8 lbl_8046E730[];
-    extern u8 lbl_8046E740[];
     extern u8 lbl_8041258C[];
     u8 *g;
     s32 *entry;
@@ -16899,5 +16897,3 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
-u8 lbl_8046E730[0x10];
-u8 lbl_8046E740[720];
