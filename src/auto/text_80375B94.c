@@ -9634,7 +9634,6 @@ void fn_80383FCC(void *arg0) {
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-#pragma opt_lifetimes off
 extern "C" s32 fn_80383FE0(void *arg0, TagSub *arg1, void *arg2) {
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
@@ -9657,7 +9656,7 @@ for(u32 j=0;j<(u32)M2C_FIELD(arg1,s16*,0);j++){
 u16 *pair=M2C_FIELD(arg1,u16**,4)+j*2;
 dstIndex=pair[1];
 u32 d=(u16)__lhbrx(&dstIndex,0);
-u32 *in; u32 *out;
+u32 *out; u32 *in;
 srcIndex=M2C_FIELD(arg1,u16**,4)[j*2];
 u32 s=(u16)__lhbrx(&srcIndex,0);
 in=(u32*)((u8*)arg2+s*48);
