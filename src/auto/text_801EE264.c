@@ -46,8 +46,6 @@ static inline f32 UnsignedFloat3848(u32 value) {
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
-typedef struct AnimHead7708 { u32 scale; u32 a[4]; } AnimHead7708;
-typedef struct AnimScale7708 { u32 bits; } AnimScale7708;
 typedef struct AnimEntry7708 { f32 scale; f32 a[4]; f32 b[4]; f32 pos[3]; } AnimEntry7708;
 typedef struct AnimVec4_7708 { f32 x, y, z, w; } AnimVec4_7708;
 typedef struct AnimVec3_7708 { f32 x, y, z; } AnimVec3_7708;
@@ -4463,10 +4461,7 @@ void fn_801F7020(void *arg0, void *arg1) {
     M2C_UNK fn_80369EA0(s32, s32, s32);
     extern const AnimEntry7708 lbl_803C7708[];
     extern const f32 lbl_8057448C, lbl_8057456C, lbl_80574570, lbl_80574574;
-    AnimEntry7708 storage;
-#pragma cplusplus on
-    AnimEntry7708 &d=storage;
-#pragma cplusplus reset
+    AnimEntry7708 d[1];
     f32 params[8];
     f32 pos[4];
     f32 sp10[4];
@@ -4479,15 +4474,15 @@ void fn_801F7020(void *arg0, void *arg1) {
  f32 az,ay,ax,aw,bz,by,bx,bw;
 
     i = fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34));
-    *(AnimVec4_7708 *)d.a=*(const AnimVec4_7708 *)lbl_803C7708[i].a;
-    *(u32 *)&d.scale=*(const u32 *)&lbl_803C7708[i].scale;
-    *(AnimVec4_7708 *)d.b=*(const AnimVec4_7708 *)lbl_803C7708[i].b;
-    *(AnimVec3_7708 *)d.pos=*(const AnimVec3_7708 *)lbl_803C7708[i].pos;
+    *(AnimVec4_7708 *)d[0].a=*(const AnimVec4_7708 *)lbl_803C7708[i].a;
+    *(u32 *)&d[0].scale=*(const u32 *)&lbl_803C7708[i].scale;
+    *(AnimVec4_7708 *)d[0].b=*(const AnimVec4_7708 *)lbl_803C7708[i].b;
+    *(AnimVec3_7708 *)d[0].pos=*(const AnimVec3_7708 *)lbl_803C7708[i].pos;
     r31 = 1;
-    bx=d.b[0]; by=d.b[1]; bz=d.b[2]; bw=d.b[3];
-    ax=d.a[0]; ay=d.a[1]; az=d.a[2]; aw=d.a[3];
+    bx=d[0].b[0]; by=d[0].b[1]; bz=d[0].b[2]; bw=d[0].b[3];
+    ax=d[0].a[0]; ay=d[0].a[1]; az=d[0].a[2]; aw=d[0].a[3];
     params[7] = aw;
-    f31 = d.scale;
+    f31 = d[0].scale;
     params[4] = ax;
     params[5] = ay;
     params[6] = az;
@@ -4514,7 +4509,7 @@ void fn_801F7020(void *arg0, void *arg1) {
             f31 = lbl_8057448C;
         }
     } else {
-        pz=d.pos[2]; py=d.pos[1]; px=d.pos[0];
+        pz=d[0].pos[2]; py=d[0].pos[1]; px=d[0].pos[0];
         pos[0]=px; pos[1]=py; pos[2]=pz;
         pos[3] = lbl_8057448C;
     }
