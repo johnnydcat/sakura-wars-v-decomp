@@ -1790,11 +1790,6 @@ typedef struct {
     s32 j;
 } S8044E4F0;
 
-typedef struct {
-    s32 count;
-    void *name;
-} S8044E4F0Hdr;
-
 extern S8044E4F0 lbl_8044E4F0;
 
 #pragma optimization_level 2
@@ -1842,6 +1837,7 @@ void fn_8022B988(void);
 #pragma opt_common_subs reset
 #pragma global_optimizer off
 #pragma opt_propagation off
+#pragma optimization_level 3
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
