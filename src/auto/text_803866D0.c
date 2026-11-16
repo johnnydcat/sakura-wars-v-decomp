@@ -9528,12 +9528,15 @@ base+=width*64;
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs on
+#pragma opt_strength_reduction off
+#pragma opt_common_subs on
 #pragma push
 #pragma opt_lifetimes on
 s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 {
   void fn_8039EBFC();
   void DCFlushRange(void *, u32);
+  u32 v;
   u8 second[512];
   u8 first[512];
   u32 i;
@@ -9597,12 +9600,12 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
       }
       {
         u16 raw = ((u16 *) arg2)[idx];
-        u32 v = (u16) __lhbrx(&raw, 0);
         u32 b;
         u32 g;
         u32 r;
         u8 a;
         u16 out;
+        v = (u16) __lhbrx(&raw, 0);
         a = -((v >> 15) & 1);
         r = ((v >> 7) & 0xF8) | 3;
         g = ((v >> 2) & 0xF8) | 3;
@@ -9627,7 +9630,6 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   DCFlushRange(M2C_FIELD(arg0, void **, 0xC), flushSize);
   return flushSize;
 }
-#pragma pop
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma auto_inline off
@@ -15533,7 +15535,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma push
 #pragma auto_inline off
 #pragma push
-#pragma peephole off
+#pragma peephole on
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 b, a, c, d, f, e, g, h;
