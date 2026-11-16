@@ -4582,13 +4582,6 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     fn_802371E8();
 }
 
-static inline void Latch8022EDE4(u8 *b) {
-    s32 prev = b[0x4B];
-    b[0x4C] = 1;
-    if (prev == 1) {
-        b[0x4B] = 0;
-    }
-}
 #pragma scheduling reset
 #pragma peephole reset
 M2C_UNK fn_8022EDE4(void *arg0) {
