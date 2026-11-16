@@ -20,14 +20,14 @@ static inline void Entry_setVec(Entry8008ED1C *e, const Vec3f *v) {
     e->v = *v;
 }
 
-static u8 lbl_803EA488[0x18] = { 1 };
-static Table8008ED1C lbl_803EA4A0 = { { { { 1 } } } };
-static Vec3f lbl_803EA5A8 = { 1.0f, 1.0f, 1.0f };
-static Vec3f lbl_803EA5B4 = { 1.0f, 1.0f, 1.0f };
-static Vec3f lbl_803EA5C0 = { 1.0f, 1.0f, 1.0f };
-static Vec3f lbl_803EA5CC = { 1.0f, 1.0f, 1.0f };
-static Vec3f lbl_803EA5D8 = { 1.0f, 1.0f, 1.0f };
-static Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
+__declspec(section ".data") static u8 lbl_803EA488[0x18] = { 1 };
+__declspec(section ".data") static Table8008ED1C lbl_803EA4A0 = { { { { 1 } } } };
+__declspec(section ".data") static Vec3f lbl_803EA5A8 = { 1.0f, 1.0f, 1.0f };
+__declspec(section ".data") static Vec3f lbl_803EA5B4 = { 1.0f, 1.0f, 1.0f };
+__declspec(section ".data") static Vec3f lbl_803EA5C0 = { 1.0f, 1.0f, 1.0f };
+__declspec(section ".data") static Vec3f lbl_803EA5CC = { 1.0f, 1.0f, 1.0f };
+__declspec(section ".data") static Vec3f lbl_803EA5D8 = { 1.0f, 1.0f, 1.0f };
+__declspec(section ".data") static Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
 extern const Vec3f lbl_803C9750;
 
 #pragma use_lmw_stmw on
