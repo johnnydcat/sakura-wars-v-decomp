@@ -261,6 +261,46 @@ static inline void SetColors_800AC6A4(void *obj, Vtx18_800AC6A4 *v, s32 count, f
         v++;
     }
 }
+static inline s32 Cull_800AC6A4(u8 *strip, void *data, void *mtx, f32 *rect, f32 scale, f32 (*quad)[4], f32 *pt) {
+    M2C_UNK fn_8039E6D0();
+    void fn_8039E5C8(s32, void *, s32);
+    s32 i;
+    s32 cull = 1;
+    f32 rad;
+    if (M2C_FIELD(data, u32 *, 4) < 400) {
+        { f32 x,y; y=M2C_FIELD(strip, f32 *, 0x14); x=M2C_FIELD(strip, f32 *, 0x10); quad[0][0]=x; quad[0][1]=y; }
+        quad[0][2] = 0.0f;
+        quad[0][3] = 1.0f;
+        { f32 x,y; y=M2C_FIELD(strip, f32 *, 0x1C); x=M2C_FIELD(strip, f32 *, 0x10); quad[1][0]=x; quad[1][1]=y; }
+        quad[1][2] = 0.0f;
+        quad[1][3] = 1.0f;
+        { f32 x,y; y=M2C_FIELD(strip, f32 *, 0x14); x=M2C_FIELD(strip, f32 *, 0x18); quad[2][0]=x; quad[2][1]=y; }
+        quad[2][2] = 0.0f;
+        quad[2][3] = 1.0f;
+        { f32 x,y; y=M2C_FIELD(strip, f32 *, 0x1C); x=M2C_FIELD(strip, f32 *, 0x18); quad[3][0]=x; quad[3][1]=y; }
+        quad[3][2] = 0.0f;
+        quad[3][3] = 1.0f;
+        fn_8039E6D0(quad, mtx, quad, 4);
+        for (i = 0; i < 4; i++) {
+            if (rect[0] <= quad[i][0] && rect[2] >= quad[i][0] && rect[1] <= quad[i][1] && rect[3] >= quad[i][1]) {
+                cull = 0;
+                break;
+            }
+        }
+    } else {
+        rad = M2C_FIELD(strip, f32 *, 0x18) * 0.5f * scale;
+        { f32 x,y; y=M2C_FIELD(strip, f32 *, 0x14); x=M2C_FIELD(strip, f32 *, 0x10); pt[0]=x; pt[1]=y; }
+        pt[2] = 0.0f;
+        pt[3] = 1.0f;
+        fn_8039E5C8((s32)pt, mtx, (s32)pt);
+        if (pt[0] + rad < rect[0] || pt[0] - rad > rect[2] || pt[1] + rad < rect[1] || pt[1] - rad > rect[3]) {
+            cull = 1;
+        } else {
+            cull = 0;
+        }
+    }
+    return cull;
+}
 static inline void SetXY_800AC6A4(f32 *p, f32 x, f32 y) {
     p[0] = x;
     p[1] = y;
@@ -5634,11 +5674,10 @@ void fn_800AC630(void *arg0) {
 }
 
 void fn_800AC6A4(void *arg0) {
-    typedef struct { f32 x, y, z, u, v; u32 c; } V18;
+    typedef Vtx18_800AC6A4 V18;
     typedef struct { u32 c[4]; } C16;
     void *fn_8000D760(s32);
     void fn_800AC630(void *);
-    u32 fn_800AD3B4(void *, s32, s32);
     s32 fn_800AD814(f32, f32);
     void fn_800AD88C(s32, s32, s32, s32, void *, void *, s32);
     void fn_800B3E2C(void *, s32);
@@ -5774,7 +5813,7 @@ void fn_800AC6A4(void *arg0) {
                     }
                 }
             } else {
-                rad = 0.5f * M2C_FIELD(strip, f32 *, 0x18) * scale;
+                rad = M2C_FIELD(strip, f32 *, 0x18) * 0.5f * scale;
                 { f32 x,y; y=M2C_FIELD(strip, f32 *, 0x14); x=M2C_FIELD(strip, f32 *, 0x10); pt[0]=x; pt[1]=y; }
                 pt[2] = 0.0f;
                 pt[3] = 1.0f;
@@ -5866,18 +5905,7 @@ void fn_800AC6A4(void *arg0) {
                 q50.p += 0x20;
             }
             if (multi) {
-                v = verts;
-                for (k = 0; k < nquads * 4; k++) {
-                    s32 x = (s32)(255.0f * (v->x / w));
-                    s32 y;
-                    if (x > 0xFF) x = 0xFF;
-                    if (x < 0) x = 0;
-                    y = (s32)(255.0f * (v->y / h));
-                    if (y > 0xFF) y = 0xFF;
-                    if (y < 0) y = 0;
-                    v->c = fn_800AD3B4(arg0, x, y);
-                    v++;
-                }
+                SetColors_800AC6A4(arg0, verts, nquads * 4, w, h);
             }
             if (i) {
                 fn_8036E6F8((s32)verts, nquads * 4, 4);
@@ -5905,18 +5933,7 @@ void fn_800AC6A4(void *arg0) {
                     q40.p += 0x10;
                 }
                 if (multi) {
-                    v = verts;
-                    for (k = 0; k < nquads * 4; k++) {
-                        s32 x = (s32)(255.0f * (v->x / w));
-                        s32 y;
-                        if (x > 0xFF) x = 0xFF;
-                        if (x < 0) x = 0;
-                        y = (s32)(255.0f * (v->y / h));
-                        if (y > 0xFF) y = 0xFF;
-                        if (y < 0) y = 0;
-                        v->c = fn_800AD3B4(arg0, x, y);
-                        v++;
-                    }
+                    SetColors_800AC6A4(arg0, verts, nquads * 4, w, h);
                 }
                 fn_8036E6F8((s32)verts, ntris * 3, 3);
             }
@@ -6305,7 +6322,7 @@ extern void *lbl_805709A0;
 u8 result[0x30],matrix[0x30];
 f32 base;
 Vec4B111C color;
-f32 blue,green,red,alphaRaw,spare;
+f32 blue,green,red,alphaRaw;
 struct { f32 value; } alpha;
 s32 enabled;
 u32 flags,c;
@@ -7405,8 +7422,7 @@ offset=(((u32)arg1[2])>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
 size=((((u32)arg1[1])>>24)|((((u32)arg1[1])>>8)&0xff00))|((((u32)arg1[1])<<24)|((((u32)arg1[1])<<8)&0xff0000));
 end=size+(u32)cur;
-index=0;
-while(cur && (u32)cur<end) {
+for(index=0;cur && (u32)cur<end;) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
 else {
 p=fn_8000D760(0x48);
@@ -10772,6 +10788,10 @@ void fn_800B7358(void) {
 
 }
 
+#pragma scheduling 750
+#pragma scheduling 750
+#pragma scheduling 750
+#pragma scheduling 750
 #pragma scheduling 750
 #pragma scheduling 750
 #pragma scheduling 750
