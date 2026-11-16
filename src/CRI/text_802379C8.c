@@ -5327,8 +5327,6 @@ s32 fn_8023C3CC(s32 arg0);
 #pragma cplusplus reset
 #pragma push
 #pragma scheduling 604
-#pragma inline all
-#pragma inline_max_size 1000
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma cplusplus off
