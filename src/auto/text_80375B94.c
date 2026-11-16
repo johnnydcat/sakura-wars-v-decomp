@@ -6541,7 +6541,7 @@ void fn_8037E42C(void *arg0) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     typedef struct Key58 {
         f32 f0;
@@ -6565,21 +6565,29 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     }
     src = (Key58 *)arg1;
     for (i = 0; i != (u32)arg2; i++, src++) {
-        s32 a, b;
-        f32 fa, fb;
         dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
         dst->f0 = src->f0;
-        a = src->i[0]; dst->i[0] = a; b = src->i[1]; dst->i[1] = b;
-        a = src->i[2]; dst->i[2] = a; b = src->i[3]; dst->i[3] = b;
-        a = src->i[4]; dst->i[4] = a; b = src->i[5]; dst->i[5] = b;
-        a = src->i[6]; dst->i[6] = a; b = src->i[7]; dst->i[7] = b;
-        a = src->i[8]; dst->i[8] = a; b = src->i[9]; dst->i[9] = b;
-        a = src->i[10]; dst->i[10] = a; b = src->i[11]; dst->i[11] = b;
-        a = src->i[12]; dst->i[12] = a; b = src->i[13]; dst->i[13] = b;
-        a = src->i[14]; dst->i[14] = a; b = src->i[15]; dst->i[15] = b;
-        fa = src->f[0]; dst->f[0] = fa; fb = src->f[1]; dst->f[1] = fb;
-        fa = src->f[2]; dst->f[2] = fa; fb = src->f[3]; dst->f[3] = fb;
-        fa = src->f[4]; dst->f[4] = fa;
+        dst->i[0] = src->i[0];
+        dst->i[1] = src->i[1];
+        dst->i[2] = src->i[2];
+        dst->i[3] = src->i[3];
+        dst->i[4] = src->i[4];
+        dst->i[5] = src->i[5];
+        dst->i[6] = src->i[6];
+        dst->i[7] = src->i[7];
+        dst->i[8] = src->i[8];
+        dst->i[9] = src->i[9];
+        dst->i[10] = src->i[10];
+        dst->i[11] = src->i[11];
+        dst->i[12] = src->i[12];
+        dst->i[13] = src->i[13];
+        dst->i[14] = src->i[14];
+        dst->i[15] = src->i[15];
+        dst->f[0] = src->f[0];
+        dst->f[1] = src->f[1];
+        dst->f[2] = src->f[2];
+        dst->f[3] = src->f[3];
+        dst->f[4] = src->f[4];
     }
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2 - 1;
