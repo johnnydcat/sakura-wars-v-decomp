@@ -12,15 +12,6 @@ void fn_800C6094(void *);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void ReportName800E5C68(char *name) {
-    void fn_8000ECA8(const void *, ...);
-    extern const u8 lbl_803BB628[];
-    fn_8000ECA8(lbl_803BB628 + 0x18, name);
-}
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline void DrawVertexE1084(s16 x, s16 y, u8 *alpha) {
 u8 a;
 *(volatile s16*)0xCC008000=x;
@@ -9798,7 +9789,7 @@ void fn_800E5C68(s32 arg0) {
 
     e = &lbl_803BB5B8[arg0];
     n = (e->count + 8) / 9;
-    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
+    ReportName800E5C68(lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
