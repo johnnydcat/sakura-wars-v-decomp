@@ -13,16 +13,6 @@ void fn_80156ED0(s32 arg0) {
     fn_8015598C(arg0 - 0x34);
 }
 
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void InitCriTab80156ED8(void *obj, u8 *vtab, u8 *base) {
-    M2C_FIELD(obj, void **, 0x10) = base;
-    M2C_FIELD(obj, void **, 0x34) = vtab;
-    M2C_FIELD(obj, u32 *, 0) = 0x474d4153;
-}
-#pragma pop
-
 #pragma global_optimizer off
 void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
 {
