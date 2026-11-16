@@ -7066,9 +7066,9 @@ void fn_800DFDB4(void) {
 
 #pragma dont_inline on
 void fn_800DFDD8(s32 arg0) {
-    void fn_800DFD18();
+    void fn_800DFD18(void *, s32);
 
-    fn_800DFD18(arg0, 1);
+    fn_800DFD18((void *)arg0, 1);
 }
 
 void fn_800DFDE0(s32 arg0) {
