@@ -1016,10 +1016,6 @@ static inline void TRKCopyVector(u32 offset) {
     fn_80224D90((void *) dest, 0x100);
 }
 
-static inline u32 Bit8022540C(s32 n) {
-    return 1U << n;
-}
-
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
@@ -1039,7 +1035,7 @@ void fn_8022540C(void) {
     table = lbl_8040C168;
     i = 0;
     do {
-        if ((mask & (1 << i)) != 0 && i != 4) {
+        if ((mask & Bit8022540C(i)) != 0 && i != 4) {
             TRKCopyVector(*table);
         }
         i++;
