@@ -2225,6 +2225,16 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 #pragma cplusplus reset
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
 
+static inline void ClampScale8036B320(void *p, f32 v) {
+    extern const f32 lbl_805756F4;
+    extern const f32 lbl_805756F0;
+    if (v < lbl_805756F0) {
+        M2C_FIELD(p, f32 *, 0x68) = lbl_805756F0;
+    } else if (v > lbl_805756F4) {
+        M2C_FIELD(p, f32 *, 0x68) = lbl_805756F4;
+    }
+}
+
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
@@ -3896,7 +3906,7 @@ extern const f32 lbl_80575718,lbl_8057571C;
 s32 nv;
 V4_8036DB68 *base,*buf,*tmprow,*src;
 s32 n1,n2,rows,pstep,pos,inner,i,idx,angle,j,r14,r3,tmp,astep;
-f32 one,x,y,sinv,cosv,zc,fx,fy;
+f32 sinv,cosv,one,x,y,zc,fx,fy;
 struct { f32 value; } sz,sy,sx;
 f32 zero;
 void *ctx=(void*)lbl_805709A0;
@@ -6699,8 +6709,8 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     f32 sp8[3];
     f32 x;
     f32 y;
-    f32 z;
     f32 t;
+    f32 z;
 
     fn_80371EA0(sp8, arg2, arg1);
     fn_803A1100(sp8, sp8);
@@ -6708,7 +6718,8 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    out[0] = (t * farg0) + x;
+    t = (t * farg0) + x;
+    out[0] = t;
     out[1] = (sp8[1] * farg0) + y;
     out[2] = (sp8[2] * farg0) + z;
 }
