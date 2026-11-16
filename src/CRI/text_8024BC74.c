@@ -7430,6 +7430,22 @@ static inline u8 *Unk80251D28_Sub(void) {
 static inline u8 *Unk80251D28_SubOf(u8 *g) {
     return g + 0x10;
 }
+static inline s32 Unk80251D28_Poll(u8 *p) {
+    s32 *entry;
+    s32 i, count;
+    entry = (s32 *) (p + 0x70);
+    count = 0;
+    i = 0;
+    do {
+        if (*entry == 1) {
+            fn_80251514(entry);
+            count++;
+        }
+        i++;
+        entry = (s32 *) ((u8 *) entry + 0x690);
+    } while (i < 8);
+    return count;
+}
 
 #pragma opt_propagation off
 #pragma optimization_level 2
@@ -9530,6 +9546,8 @@ s32 fn_80255568(void) {
 #pragma cplusplus off
 #pragma cplusplus reset
 typedef struct Work80255570 { u8 arr[0x40]; struct { u8 pad[8]; u8 *p; } a; struct { u8 pad[8]; u8 *p; } b; } Work80255570;
+#pragma push
+#pragma opt_common_subs off
 void fn_80255570(s32 arg0) {
 extern Work80255570 lbl_80471DA8;
 extern const u8 lbl_803D1258[];
@@ -9543,8 +9561,8 @@ void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
 const u8 *perm;
 u8 *work;
-const s8 *t1;
 const s8 *t2;
+const s8 *t1;
 s32 off;
 struct { s32 n; } index;
 work=lbl_80471DA8.arr;
@@ -9553,7 +9571,7 @@ for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
 t1=(const s8*)(perm+0x20);
 t2=(const s8*)(perm+0x60);
 off=0;
-for(index.n=0;index.n<8;index.n++) {
+for(index.n=8;index.n!=0;--index.n) {
 u8 *dst=(u8*)(arg0+off);
 dst[0x1120]=tbl[t1[0]]; work[tbl[off+0]]=t2[0];
 dst[0x1121]=tbl[t1[1]]; work[tbl[off+1]]=t2[1];
@@ -9585,6 +9603,7 @@ M2C_FIELD(arg0,s32*,0x1228)=lbl_804739E4-0x20;
 M2C_FIELD(arg0,s32*,0x122C)=0x0F;
 ((void (*)(void))fn_802609AC)();
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus off
@@ -13084,7 +13103,7 @@ void fn_8025B0C0(s32 arg0) {
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
     extern u8 lbl_80472390[];
-    u8 *const base = lbl_80472390;
+    u8 *base = lbl_80472390;
     s32 *p;
 
     fn_8025B1C4();
@@ -13093,7 +13112,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(lbl_80472390);
+    fn_8025C3FC(&base[0]);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -13493,7 +13512,7 @@ void fn_8025C00C(void)
   for (i = 1; i >= 1; i--)
   {
     v0 = ((u8) i) | 0x300;
-    v1 = ((u8) (-i)) | 0x300;
+    v1 = (-i) | 0x300;
     for (j = 0; j < 4; j++)
     {
       q[j] = v0;
