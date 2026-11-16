@@ -1759,7 +1759,7 @@ void fn_8033AB50(void *arg0) {
 void fn_8033AB60(s32 arg0) {
     extern s32 lbl_804E7AEC[8];
     void fn_803387F0(void *);
-    void fn_80339510(void *);
+    void fn_80339510();
     void fn_8035A870(void *);
     void fn_8033A150(void *);
     struct Owner {
