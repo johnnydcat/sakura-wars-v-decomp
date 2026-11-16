@@ -4327,12 +4327,10 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
     s32 sum;
-    SumItem *item;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) {
-        item = &entry->items[i];
-        sum += item->value;
+        sum += entry->items[i].value;
     }
     return sum;
 }
@@ -5407,16 +5405,14 @@ s32 fn_800AC080(void *arg0) {
 extern "C" void fn_800AC0A4(void *arg0) {
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
 
-    if (child != NULL) {
+    if (child) {
         delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
-            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-            M2C_FIELD(arg0, void **, 0x3C) = NULL;
-            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
-        }
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000 && M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+        fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
+        M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
     }
 }
 #pragma pop
@@ -5968,7 +5964,6 @@ ScriptValue original,swapped;
 u32 h0,h1,h2,h3,h4,h5;
 f32 h6,h7;
 u32 offset,a,b,hi,lo;
-u32 second;
 f32 f0,f1,f2,f3,v0,v1,v2,v3;
 u16 id;
 s16 count;
@@ -6005,14 +6000,11 @@ record=M2C_FIELD(group,s16*,2);count=record;record=__lhbrx(&count,0);M2C_FIELD(g
 record=M2C_FIELD(group,u32*,4);offset=record;record=__lwbrx(&offset,0);M2C_FIELD(group,u32*,4)=record;
 record=(s32)(group+record);
 j=0;
-k=M2C_FIELD(group,s16*,2);
-if(k>0) {
+if(M2C_FIELD(group,s16*,2)<=0) continue;
 for(;j<M2C_FIELD(group,s16*,2);j++) {
 k=M2C_FIELD((u8*)record,u32*,0);a=k;k=__lwbrx(&a,0);M2C_FIELD((u8*)record,u32*,0)=k;
 k=M2C_FIELD((u8*)record,u32*,4);b=k;k=__lwbrx(&b,0);M2C_FIELD((u8*)record,u32*,4)=k;
-k=M2C_FIELD((u8*)record,u32*,8);
-second=M2C_FIELD((u8*)record,u32*,12);
-original.value=((u64)(u32)k<<32)|second;
+original.value=M2C_FIELD((u8*)record,u64*,8);
 lo=original.words[0]; swapped.words[1]=__lwbrx(&lo,0);
 hi=original.words[1]; swapped.words[0]=__lwbrx(&hi,0);
 M2C_FIELD((u8*)record,u64*,8)=swapped.value;
@@ -6029,7 +6021,6 @@ v3=M2C_FIELD(v,f32*,44);*pw=__lwbrx(&v3,0);
 }
 record=record+(M2C_FIELD((u8*)record,s32*,4)-1)*16;
 record+=0x30;
-}
 }
 }
 }
@@ -9949,7 +9940,7 @@ void fn_800B5660(void *arg0) {
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
         cnt = lbl_8043B210[0];
-        coef = M2C_FIELD(lbl_8043B210, f32 *, 0x44);
+        coef = M2C_FIELD(&lbl_8043B210, f32 *, 0x44);
         speed = M2C_FIELD(arg0, f32 *, 0x48);
         prior = M2C_FIELD(arg0, f32 *, 0x3C);
         converted = (f32)cnt;
@@ -12891,9 +12882,11 @@ void fn_800BBD30(s32 arg0) {
     if (i == n) {
         ElemBBD30 *elem;
         ElemBBD30 *array;
+        s32 size;
 
         i--;
         n--;
+        size = n * 0x18;
         array = ((ElemBBD30*)state->entries);
         { struct {s32 v;} width;
         s32 height;
@@ -12905,7 +12898,7 @@ void fn_800BBD30(s32 arg0) {
         state->totalWidth = width.v;
         state->totalHeight = height-elem->unk14; }
         first = array[0].unk0;
-        fn_8037EDD0((s32) array, (s32) (array + 1), n * 0x18);
+        fn_8037EDD0((s32) array, (s32) (array + 1), size);
         ((ElemBBD30*)state->entries)[state->row].unk0 = first;
     }
     {
