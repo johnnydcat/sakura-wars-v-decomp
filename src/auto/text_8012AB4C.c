@@ -124,6 +124,8 @@ static inline u32 SwapId48220(u32 id) {return __lwbrx(&id,0);}
 static inline void SwapF32Ptr42588(f32 *p) { f32 v=*p; *(u32*)p=__lwbrx(&v,0); }
 static inline void SwapU32Ptr42588(u32 *p) { u32 v=*p; *p=__lwbrx(&v,0); }
 static inline void SwapS16Ptr42588(s16 *p) { s16 v=*p; *p=__lhbrx(&v,0); }
+static inline u32 SwapWord42588(u32 v) { return __rlwimi(__rlwinm(v,24,16,23),v,8,24,31) | __rlwimi(__rlwinm(v,8,8,15),v,24,0,7); }
+static inline u8 *SwapAdd42588(u8 *base, u32 v) { return base+__rlwimi(__rlwimi(__rlwimi(v<<24,v,8,8,15),v,24,16,23),v,8,24,31); }
 #pragma cplusplus on
 struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
 extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
@@ -7560,9 +7562,9 @@ void fn_8012FB20(void *arg0, void *arg1) {
     f32 best;
     const Vec4 *entry2;
     u8 *sel2;
-    s32 p1;
+    void *p1;
 
-    p1 = (s32)arg1;
+    p1 = arg1;
     p0 = arg0;
     if ((s32)p1 == 0) {
         return;
@@ -7584,7 +7586,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
                 M2C_FIELD(p1, f32 *, 0xC8) = entry->w;
                 M2C_FIELD(p1, u32 *, 0xA4) |= 0x02000000;
                 M2C_FIELD(p1, u32 *, 0xB0) |= 0x40;
-                if (fn_8012FD78(p0, (void*)p1) == 0) {
+                if (fn_8012FD78(p0, p1) == 0) {
                     dist = fn_80377728(pos, (u8 *)p1 + 0xBC);
                     if (dist < best) {
                         best = dist;
@@ -7611,7 +7613,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
                 M2C_FIELD(p1, f32 *, 0xC8) = entry2->w;
                 M2C_FIELD(p1, u32 *, 0xA4) |= 0x02000000;
                 M2C_FIELD(p1, u32 *, 0xB0) |= 0x40;
-                if (fn_8012FD78(p0, (void*)p1) == 0) {
+                if (fn_8012FD78(p0, p1) == 0) {
                     dist = fn_80377728(pos, (u8 *)p1 + 0xBC);
                     if (dist < best) {
                         best = dist;
@@ -17654,10 +17656,10 @@ M2C_UNK fn_8000ED4C(char *,...);
 f32 a,b,c,d,e;
 u32 f;
 s16 g,h,j,k;
-u32 x,y,off,offset;
+u32 x,off;
 u8 *src;
 s32 total;
-u8 *data,*hdr;
+u8 *hdr,*data;
 void *obj;
 f32 scale;
 M2C_FIELD(arg0,u32*,4)&=~0x20000000;
@@ -17666,10 +17668,8 @@ x=M2C_FIELD(arg1,u32*,8);
 off=__rlwimi(__rlwinm(x,24,16,23),x,8,24,31) | __rlwimi(__rlwinm(x,8,8,15),x,24,0,7);
 hdr=(u8*)arg1+off;
 if (M2C_FIELD(hdr,u32*,0)!=0x47444946) goto fail;
-offset=M2C_FIELD(hdr,u32*,4); y=M2C_FIELD(hdr,u32*,8);
-data=hdr+__rlwimi(__rlwimi(__rlwimi(y<<24,y,8,8,15),y,24,16,23),y,8,24,31);
-off=__rlwimi(__rlwinm(offset,24,16,23),offset,8,24,31) | __rlwimi(__rlwinm(offset,8,8,15),offset,24,0,7);
-src=off+data;
+data=hdr+__rlwimi(__rlwimi(__rlwimi(M2C_FIELD(hdr,u32*,8)<<24,M2C_FIELD(hdr,u32*,8),8,8,15),M2C_FIELD(hdr,u32*,8),24,16,23),M2C_FIELD(hdr,u32*,8),8,24,31);
+src=data+(__rlwimi(__rlwinm(M2C_FIELD(hdr,u32*,4),24,16,23),M2C_FIELD(hdr,u32*,4),8,24,31) | __rlwimi(__rlwinm(M2C_FIELD(hdr,u32*,4),8,8,15),M2C_FIELD(hdr,u32*,4),24,0,7));
 if(M2C_FIELD(src,u32*,0)!=0x4744434c) goto fail;
 a=M2C_FIELD(data,f32*,0); M2C_FIELD(data,u32*,0)=__lwbrx(&a,0);
 b=M2C_FIELD(data,f32*,4); M2C_FIELD(data,u32*,4)=__lwbrx(&b,0);
