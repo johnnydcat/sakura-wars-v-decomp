@@ -4253,9 +4253,8 @@ u8 * fn_8023ED88(void);
 #pragma cplusplus off
 u8 * fn_8023ED88(void);
 #pragma cplusplus reset
-#pragma push
-#pragma global_optimizer on
-#pragma opt_lifetimes off
+#pragma peephole off
+#pragma peephole off
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
@@ -4267,13 +4266,13 @@ u8 *fn_8023ED88(void) {
     p = (W8023ED88 *)lbl_804552B8;
     t = *p;
     *p = t;
+#pragma peephole on
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
     memset((u8 *)p + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
-#pragma pop
 #pragma pop
 #pragma push
 #pragma global_optimizer off
@@ -8406,25 +8405,17 @@ s32 fn_80245058();
 #pragma opt_lifetimes off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
-void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
-s32 i;
 s32 remaining;
+s32 i;
 if ((u32)arg0>7) {
-    if (lbl_803CE0E0+0x47 == NULL) {
-        state->report.fn(M2C_FIELD(&state->report, s32 *, 4), NULL);
-    } else {
-        fn_80249920((s32)state->message,0x100,(s32)(lbl_803CE0E0+0x47),0xFF);
-        if (state->report.fn != NULL) {
-            state->report.fn(M2C_FIELD(&state->report, s32 *, 4), state->message);
-        }
-    }
+    HookReportSlot(state, lbl_803CE0E0+0x47);
     return -1;
 }
 slot=state->slots[0];
 slot+=arg0*6;
-for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
+for(remaining=6,i=0;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
 if(arg3) slot->unk8=(s32)arg3;
@@ -8433,14 +8424,7 @@ break;
 }
 }
 if(i==6) {
-    if (lbl_803CE0E0+0x75 == NULL) {
-        state->report.fn(M2C_FIELD(&state->report, s32 *, 4), NULL);
-    } else {
-        fn_80249920((s32)state->message,0x100,(s32)(lbl_803CE0E0+0x75),0xFF);
-        if (state->report.fn != NULL) {
-            state->report.fn(M2C_FIELD(&state->report, s32 *, 4), state->message);
-        }
-    }
+    HookReportSlot(state, lbl_803CE0E0+0x75);
     i=-1;
 }
 return i;
@@ -10450,7 +10434,7 @@ void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_8024909C(void) {
-    typedef struct { s32 head; s32 unk4; s32 value; s32 unkC; } Sub;
+    typedef struct { s32 head; u8 pad[0x14]; s32 value; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     void fn_80244ED8();
