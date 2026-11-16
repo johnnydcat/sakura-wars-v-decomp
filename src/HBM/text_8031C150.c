@@ -237,21 +237,7 @@ static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
           || M2C_FIELD(M2C_FIELD((u8 *)a0 + d * 4, void **, 0x2F0), s32 *, 0x14) == 1) return 0;
       return 1;
   }
-              static inline void FindHBMEntryInto(s32 *out, const s32 *tbl, s32 id, s32 type) {
-    s32 k;
-    for (k=0; k<74; tbl+=2,k++) {
-        if (id==tbl[0] && tbl[1]==type) { *out=k; return; }
-    }
-    *out=-1;
-}
-static inline s32 FindHBMEntryFrom(const s32 *tbl, s32 id, s32 type, s32 k) {
-    tbl += k * 2;
-    for (; k < 74; tbl += 2, k++) {
-        if (id == tbl[0] && tbl[1] == type) return k;
-    }
-    return -1;
-}
-static inline s32 FindHBMEntryQ(const s32 *tbl, s32 id, s32 type) {
+              static inline s32 FindHBMEntryQ(const s32 *tbl, s32 id, s32 type) {
       s32 k;
       for (k = 0; k < 74; tbl += 2, k++) {
           if (id == tbl[0] && tbl[1] == type) return k;
@@ -3202,7 +3188,7 @@ case 9:
 if(mode==0){
 k=FindHBMEntry(lbl_803D8110,5,3);
 en=1;
-k1=FindHBMEntryFrom(lbl_803D8110,4,2,0);
+k1=FindHBMEntryQ(lbl_803D8110,4,2);
 k2=FindHBMEntryQ(lbl_803D8110,5,3);
 k3=FindHBMEntryQ(lbl_803D8110,4,0x13);
 k4=FindHBMEntry(lbl_803D8110,5,0x14);
@@ -3223,7 +3209,7 @@ M2C_FIELD(arg0,s32*,0x70)=k;
 }else if(mode==1){
 k=FindHBMEntry(lbl_803D8110,5,0x14);
 en=1;
-k1=FindHBMEntryFrom(lbl_803D8110,4,2,0);
+k1=FindHBMEntryQ(lbl_803D8110,4,2);
 k2=FindHBMEntryQ(lbl_803D8110,5,3);
 k3=FindHBMEntryQ(lbl_803D8110,4,0x13);
 k4=FindHBMEntry(lbl_803D8110,5,0x14);
