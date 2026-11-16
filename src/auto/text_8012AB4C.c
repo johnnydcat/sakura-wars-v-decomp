@@ -1,6 +1,14 @@
 /* Functions from 0x8012AB4C to 0x801497E4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline s32 ActorCameraChanged_C16C(u32 current) {
+ extern u32 lbl_8056FF10;
+ return lbl_8056FF10 != current;
+}
+#pragma pop
 M2C_UNK fn_801C19C8(void *, s32);
 s32 fn_8019F2E8(s32, s32, s32);
 
@@ -20899,9 +20907,9 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     u32 j;
     void *target;
     void *obj;
+    s32 k;
     s32 result;
     s32 sp8;
-    s32 k;
 
     if (M2C_FIELD(arg0, s32 *, 0x19C) != 0x12) return;
     {
