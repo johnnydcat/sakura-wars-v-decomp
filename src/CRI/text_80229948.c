@@ -1790,7 +1790,7 @@ typedef struct {
     s32 j;
 } S8044E4F0;
 
-S8044E4F0 lbl_8044E4F0;
+static S8044E4F0 lbl_8044E4F0;
 
 #pragma optimization_level 2
 #pragma optimization_level 4
@@ -1801,12 +1801,11 @@ S8044E4F0 lbl_8044E4F0;
 #pragma opt_common_subs reset
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern S8044E4F0 lbl_8044E4F0;
     extern u8 lbl_803CA768[];
     S8044E4F0 *p = &lbl_8044E4F0;
 
     p->name = lbl_803CA768;
-    if (*(s32 *) ((u8 *) p + 0) == 0) {
+    if (p->count == 0) {
         memset(p->a, 0, 0x340);
         memset(p->b, 0, 0x400);
         memset(p->c, 0xFF, 0x100);
