@@ -6,6 +6,7 @@ typedef void *Arg8037E640;
 typedef const s32 S32_80439B48;
 extern s32 lbl_805709D4;
 extern s32 lbl_805709D8;
+static inline void StoreF32D8036(f32 *p, f64 v) { *p = v; }
 
 
 #pragma push
@@ -3948,7 +3949,7 @@ tmprow=buf;
 for(i=arg2;i<arg3;i++){
 idx=i-arg2;
 if(i==0||i==n1-1){
-tmp=(i==0)?1:-1;
+if(i==0)tmp=1; else tmp=-1;
 zc=sz.value*(f32)tmp+farg0;
 for(j=0;j<n2;j++){
 dst=(V4_8036DB68*)((u8*)base+idx*16);
