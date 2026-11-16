@@ -6063,6 +6063,7 @@ void fn_8026077C(void *arg0) {
     u8 *b;
     s32 stride;
     u32 s0, s1;
+    u32 w1;
     u32 p0,p1,p2,p3,p4,p5,p6,p7;
 
     a=M2C_FIELD(arg0,u8**,0x24);
@@ -6080,8 +6081,9 @@ void fn_8026077C(void *arg0) {
         s0=a[6]+b[6]; p5=s0+s1+2;
         s1=a[7]+b[7]; p6=s1+s0+2;
         s0=a[8]+b[8]; p7=s0+s1+2;
+        w1=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31) | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
         out[0]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31) | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
-        out[1]=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31) | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
+        out[1]=w1;
         s1=a[9]+b[9]; p0=s1+s0+2;
         s0=a[10]+b[10]; p1=s0+s1+2;
         s1=a[11]+b[11]; p2=s1+s0+2;
@@ -7669,8 +7671,9 @@ case 39:
    M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
    bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,8)=bits&1;
-     }else{M2C_FIELD(arg1,s32*,0xc)=20;
-  M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
+        }else{M2C_FIELD(arg1,s32*,0xc)=20;
+   value=(s32)((bits>>11)&65535)>>2;
+   M2C_FIELD(arg1,s32*,0)=(s8)((u32)value>>8);
  value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
