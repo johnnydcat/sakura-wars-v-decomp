@@ -9819,7 +9819,7 @@ void fn_80255FE8(s32 arg0) {
 #pragma global_optimizer off
 #pragma opt_propagation off
 #pragma cplusplus off
-void fn_80256028(s32 arg0);
+void fn_80256028();
 #pragma cplusplus reset
 #pragma push
 #pragma global_optimizer off
