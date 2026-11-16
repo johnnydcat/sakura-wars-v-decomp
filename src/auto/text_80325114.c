@@ -1278,7 +1278,6 @@ extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
   }
 
   return 0;
-#pragma scheduling reset
 }
 
 #pragma cplusplus reset
