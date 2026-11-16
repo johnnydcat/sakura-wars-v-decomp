@@ -574,12 +574,14 @@ typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 typedef struct CriReadSlot { u8 state; u8 unk1; u8 kind; u8 unk3[0x61]; } CriReadSlot;
+static inline s32 ReadSlotIsReading(CriReadSlot *slot) {
+  return (s32)slot->state==1 && (s32)slot->kind==2;
+}
 static inline s32 ReadSlotBusy(u8 *slots) {
    s32 i; CriReadSlot *slot;
   slot=(CriReadSlot *)slots;
-    for(i=0;i<40;i++) {
-  if((s32)slot->state==1 && (s32)slot->kind==2) return 1;
-  slot++;
+    for(i=0;i<40;i++,slot++) {
+  if(ReadSlotIsReading(slot)) return 1;
  }
   return 0;
 }
