@@ -1690,13 +1690,6 @@ u8 *fn_80328CA0(BitObj *arg0) {
 }
 
 #pragma push
-#pragma dont_inline off
-static inline s32 Sum80328CC0(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i, s32 base) {
-    return ((d + e) + (b + c)) + (a * 0x14 + (f + g)) + (base + (h + i));
-}
-#pragma pop
-
-#pragma push
 #pragma opt_common_subs off
 s32 fn_80328CC0(void *arg0) {
     u32 v;
