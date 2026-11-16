@@ -21333,12 +21333,11 @@ void fn_801ACBDC(void *arg0) {
    M2C_FIELD(arg0,f32 *,0xC8) = M2C_FIELD(g,f32 *,0x80);
    M2C_FIELD(arg0,u32 *,0xA4) |= 0x02000000;
    M2C_FIELD(arg0,u32 *,0xB0) |= 0x40;
+   M2C_FIELD(arg0,s32 *,0x4DC) = flag;
   }
-  M2C_FIELD(arg0,s32 *,0x4DC) = flag;
   if (flag == 0) {
-   f32 dx, dz;
-   dz = pos.z - M2C_FIELD(arg0,f32 *,0xC4);
-   dx = pos.x - M2C_FIELD(arg0,f32 *,0xBC);
+   f32 dz = pos.z - M2C_FIELD(arg0,f32 *,0xC4);
+   f32 dx = pos.x - M2C_FIELD(arg0,f32 *,0xBC);
    M2C_FIELD(arg0,f32 *,0x3C0) = 0.0f;
    M2C_FIELD(arg0,f32 *,0x3BC) = dx;
    M2C_FIELD(arg0,f32 *,0x3C4) = dz;
