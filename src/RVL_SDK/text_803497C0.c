@@ -1795,6 +1795,9 @@ void ReportOSInfo(void) {
     OSReport(messages + 0x1D4, OSGetMEM2ArenaLo(), OSGetMEM2ArenaHi());
 }
 
+s32 __OSRebootParams[7];
+static u8 DriveInfo[0x20] __attribute__((aligned(32)));
+static u8 DriveBlock[0x30];
 #pragma global_optimizer off
 void OSInit(void) {
  void SIInit(void);
@@ -1815,7 +1818,8 @@ void OSInit(void) {
  void *bi; void *p;
  u32 revision, version, date;
  struct { u32 value; } required;
- GXColor fg, bg;
+ GXColor bg, fg;
+ GXColor *bgArg, *fgArg;
  static const GXColor fgInit = {255,255,255,0};
  static const GXColor bgInit = {0,0,255,0};
  OSIOSVersion ios;
@@ -1857,7 +1861,7 @@ void OSInit(void) {
  switch(*(u8 *)0x8000315C) { case 0x80: break; case 0x81: OSReport(messages+0x1F0); OSPanic("OS.c",0x481,messages+0x240); break; }
  switch(*(u8 *)0x8000315D) { case 0x80: break; case 0x81: OSReport(messages+0x258); OSPanic("OS.c",0x493,messages+0x240); break; }
  date=*(u32 *)0xC0003144; version=*(u32 *)0xC0003140;
- fgWord=*(const u32 *)&fgInit; bgWord=*(const u32 *)&bgInit;
+ bgWord=*(const u32 *)&bgInit; fgWord=*(const u32 *)&fgInit;
  ios.major=version>>24; ios.minor=version>>16; ios.micro=version>>8; ios.build=version;
  ios.month=((date>>20)&15)*10+((date>>16)&15);
  ios.day=((date>>12)&15)*10+((date>>8)&15);
@@ -1865,7 +1869,7 @@ void OSInit(void) {
  revision=version&0xFFFFFF;
  required.value=*(u32 *)0x80003188;
  if(ios.minor!=(required.value>>16)||(ios.minor==(required.value>>16)&&revision<required.value)) {
- OSReport(messages+0x2B0); *(u32 *)&fg=fgWord; *(u32 *)&bg=bgWord; OSFatal(bg,fg,messages+0x310); OSPanic("OS.c",0x4D4,messages+0x240); }
+ OSReport(messages+0x2B0); *(u32 *)&bg=bgWord; bgArg=&bg; *(u32 *)&fg=fgWord; fgArg=&fg; ((void (*)(GXColor *,GXColor *,const char *))OSFatal)(fgArg,bgArg,messages+0x310); OSPanic("OS.c",0x4D4,messages+0x240); }
  DVDInit();
  if(__OSIsGcam) *(u16 *)0x800030E6=0x9000;
  else if(!*(u16 *)0x800030E6) { DCInvalidateRange(reboot+0x20,0x20); DVDInquiryAsync(reboot+0x40,reboot+0x20,InquiryCallback); }
