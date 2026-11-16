@@ -1,5 +1,12 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma always_inline on
+static inline void ClearEntries8029F6A0(s32 *entries) {
+    int i;
+    for (i = 0; i < 16; ++i) entries[i] = 0;
+}
+#pragma pop
 typedef const void *Arg8029D000;
 static inline void ClearWords8029F3C0(s32 *p) {
  s32 i;
@@ -3236,22 +3243,9 @@ M2C_UNK fn_8029F3C0(void *arg0) {
         p[i] = -1;
     }
     q = (s32 *)((u8 *)arg0 + 0x100);
-    q[0]=0;
-q[1]=0;
-q[2]=0;
-q[3]=0;
-q[4]=0;
-q[5]=0;
-q[6]=0;
-q[7]=0;
-q[8]=0;
-q[9]=0;
-q[10]=0;
-q[11]=0;
-q[12]=0;
-q[13]=0;
-q[14]=0;
-q[15]=0;
+    for (i = 0; i < 16; i++) {
+        q[i] = 0;
+    }
     return (M2C_UNK) arg0;
 }
 #pragma pop
@@ -3319,11 +3313,11 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     f32 value2;
     f32 value1;
     s32 zero;
-    s32 i;
+    u32 i;
 
     fn_80298900();
-    value1 = lbl_805750E8;
-    value2 = lbl_805750EC;
+    value1 = 1.0f;
+    value2 = 0.0f;
     M2C_FIELD(arg0, s8 *, 0xCD) = 0;
     M2C_FIELD(arg0, s8 *, 0xCE) = 0;
     M2C_FIELD(arg0, f32 *, 0xD4) = value1;
