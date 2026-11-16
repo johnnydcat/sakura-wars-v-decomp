@@ -1,7 +1,6 @@
 /* Functions from 0x8008EE00 to 0x8008F680, found by decomp-toolkit. */
 #include "common.h"
 typedef struct Rest8008F54C { s32 value; } Rest8008F54C;
-typedef struct In8008F54C { s32 a0, a1, a2, a3, a4, a5, a6; } In8008F54C;
 #include "stdarg.h"
 
 #pragma cplusplus on
