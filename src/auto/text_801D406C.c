@@ -24,7 +24,7 @@ typedef struct Table801D406C {
     u8 pad[0x4C];
 } Table801D406C;
 
-Table801D406C lbl_80407678 = { { { 1 } } };
+static Table801D406C lbl_80407678 = { { { 1 } } };
 static Vec3 lbl_8040773C = { 1, 1, 1 };
 static Vec3 lbl_80407748 = { 1, 1, 1 };
 static Vec3 lbl_80407754 = { 1, 1, 1 };
