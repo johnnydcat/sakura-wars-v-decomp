@@ -6693,9 +6693,9 @@ static inline void Blend80371FB8(f32 *out, const f32 *pos, const f32 *sp8, f32 f
     f32 t;
     f32 z;
 
-    t = sp8[0];
     x = pos[0];
     y = pos[1];
+    t = sp8[0];
     t = t * farg0 + x;
     z = pos[2];
     out[0] = t;
