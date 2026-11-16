@@ -1,6 +1,9 @@
 /* Functions from 0x8024BC74 to 0x8025DC58, a part of text_8024B788.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
+extern u8 lbl_8046E730[];
+extern u8 lbl_8046E740[];
+
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
