@@ -5392,6 +5392,56 @@ void fn_8026BCBC(void *arg0, s32 arg1) {
     return;
 }
 
+#pragma push
+#pragma dont_inline off
+static inline void CriIdct1d8026BE60(s16 *p, s32 step, s32 sh) {
+    s32 x6, x4, x3, x2, x0;
+struct {s32 v;} x7, x5;
+    s32 x1;
+    s32 z13, z12, z11, z10, z5;
+    s32 t13, t12, t11, t10, t3, t2, t1, t0;
+    s32 tmp7, tmp6;
+    s32 tmp5, tmp4;
+
+    x1 = p[step];
+    x7.v = p[7*step];
+    x3 = p[3*step];
+    x5.v = p[5*step];
+    x2 = p[2*step];
+    x6 = p[6*step];
+    z12 = x1 - x7.v;
+    z10 = x5.v - x3;
+    z13 = x3 + x5.v;
+    z11 = x1 + x7.v;
+    t12 = x2 - x6;
+    t13 = x6 + x2;
+    z5 = (z10 - z12) * 0xC3EF;
+    tmp7 = (z13 + z11) << 16;
+    tmp6 = z12 * 0x11518 - z5 - tmp7;
+    tmp5 = (z11 - z13) * 0x16A0A - tmp6;
+    tmp4 = -((z5 - z10 * 0x29CF6) + tmp5);
+
+    x0 = p[0] << 16;
+    x4 = p[4*step] << 16;
+    t10 = x0 + x4;
+    t11 = x0 - x4;
+    t13 <<= 16;
+    t12 = t12 * 0x16A0A - t13;
+    t0 = t10 + t13;
+    t3 = t10 - t13;
+    t1 = t11 + t12;
+    t2 = t11 - t12;
+
+    p[0] = (t0 + tmp7 + (1 << (sh - 1))) >> sh;
+    p[step] = (t1 + tmp6 + (1 << (sh - 1))) >> sh;
+    p[2*step] = (t2 + tmp5 + (1 << (sh - 1))) >> sh;
+    p[3*step] = (t3 + tmp4 + (1 << (sh - 1))) >> sh;
+    p[4*step] = (t3 - tmp4 + (1 << (sh - 1))) >> sh;
+    p[5*step] = (t2 - tmp5 + (1 << (sh - 1))) >> sh;
+    p[6*step] = (t1 - tmp6 + (1 << (sh - 1))) >> sh;
+    p[7*step] = (t0 - tmp7 + (1 << (sh - 1))) >> sh;
+}
+#pragma pop
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 void fn_8026BE60(s16 *blk);
