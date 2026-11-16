@@ -2824,13 +2824,25 @@ static inline void AlarmOwner_StopAlarm1(AlarmOwner *owner) {
     owner->unk7 = 0;
 }
 
+static inline void AlarmOwner_Finish(AlarmOwner *owner) {
+    owner->unk10 = 1;
+    owner->unk8 = 0;
+    owner->flags[1] = 0;
+    owner->flags[2] = 0;
+    AlarmOwner_StopAlarm0(owner);
+    AlarmOwner_StopAlarm1(owner);
+    owner->unk6 = 0;
+    owner->flags[1] = 0;
+    owner->flags[2] = 1;
+    owner->unk7 = 0;
+}
+
 void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_802C5460(s32);
     s32 fn_802C54F0(s32, void *, s32);
     M2C_UNK fn_802BF754(void *, s32, void *, s32, void *);
-    void OSCancelAlarm(void *);
     M2C_UNK OSSetAlarm(void *, s64, void *);
     u64 OSGetTime();
     void fn_8029EF20(s32);
@@ -2874,22 +2886,20 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     }
     if (active) {
         level = OSDisableInterrupts();
-        if (!fn_802C5460(M2C_FIELD(arg0, s32 *, 0x34))) {
+        if (fn_802C5460(M2C_FIELD(arg0, s32 *, 0x34)) == 0) {
             OSRestoreInterrupts(level);
             return;
         }
-        empty = !arg0->flags[3];
+        empty = arg0->flags[3] == 0;
         arg0->flags[3] = 0;
         fn_802BF754(arg0->pad14, empty, arg1, 0x28, buf);
-        if (fn_802C54F0(M2C_FIELD(arg0, s32 *, 0x34), buf, 0x14)) {
+        if (fn_802C54F0(M2C_FIELD(arg0, s32 *, 0x34), buf, 0x14) != 0) {
             arg0->unk10 = 1;
             arg0->unk8 = 0;
             arg0->flags[1] = 0;
             arg0->flags[2] = 0;
-            OSCancelAlarm(arg0->alarm0);
-            arg0->unk6 = 0;
-            OSCancelAlarm(arg0->alarm1);
-            arg0->unk7 = 0;
+            AlarmOwner_StopAlarm0(arg0);
+            AlarmOwner_StopAlarm1(arg0);
             arg0->unk6 = 0;
             arg0->flags[1] = 0;
             arg0->flags[2] = 1;
@@ -2906,8 +2916,7 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
             M2C_FIELD(arg0, u64 *, 0xA0) = OSGetTime();
             arg0->unk6 = 1;
         }
-        OSCancelAlarm(arg0->alarm1);
-        arg0->unk7 = 0;
+        AlarmOwner_StopAlarm1(arg0);
         OSRestoreInterrupts(level);
     }
     if (stop) {
