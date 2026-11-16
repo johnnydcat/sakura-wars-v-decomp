@@ -15036,11 +15036,13 @@ u32 bits6; f32 raw6;
 u32 bits7; f32 raw7;
 u32 bits8; f32 raw8;
 u32 bits9; f32 raw9;
+const void *head;
 const void *data; s32 remainder,obj; f32 high,low0,low5,low7,low9, numerator, sample, upper5, upper7;
 
-if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32*,0x68))<1) goto fail;
-raw1=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc); bits1=__lwbrx(&raw1,0); low0=(*(f32*)&bits1);
-raw0=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0x50); bits0=__lwbrx(&raw0,0); numerator=(*(f32*)&bits0);
+head=M2C_FIELD(arg0,void **,0x2c);
+if((s32)ABDA_SWAP32(M2C_FIELD(head,u32*,0x68))<1) goto fail;
+raw1=M2C_FIELD(head,f32*,0xc); bits1=__lwbrx(&raw1,0); low0=(*(f32*)&bits1);
+raw0=M2C_FIELD(head,f32*,0x50); bits0=__lwbrx(&raw0,0); numerator=(*(f32*)&bits0);
 M2C_FIELD(arg0,f32*,0x50)=numerator/low0;
 while((raw2=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc),bits2=__lwbrx(&raw2,0), (sample=(*(f32*)&bits2),M2C_FIELD(arg0,f32*,0x50)*sample))<lbl_80571010) M2C_FIELD(arg0,f32*,0x50)+=lbl_8057100C;
 
@@ -35666,9 +35668,6 @@ if(M2C_FIELD(arg0,s32*,0x14C))fn_80362968((void*)lbl_805709A0);
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
-f32 fn_8039E128(f32);
-extern const f32 lbl_805715C8;
-static inline f32 RandSigned_80058EAC(f32 one) { return fn_8039E128(lbl_805715C8) - one; }
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
