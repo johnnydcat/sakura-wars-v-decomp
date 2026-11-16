@@ -3097,8 +3097,6 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     u16 sp8;
     u16 a;
     u16 b;
-    s32 ia;
-    s32 ib;
     s32 i;
     u16 *p;
 
@@ -3110,9 +3108,7 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
             a = __lhbrx(&spA, 0);
             sp8 = p[0];
             b = __lhbrx(&sp8, 0);
-            ia = a * 0x30;
-            ib = b * 0x30;
-            fn_8039EBFC(lbl_8056D908 + ia, arg1 + ib, 0x30);
+            fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
         }
@@ -6553,6 +6549,7 @@ void fn_80392D70(void *arg0, void **arg1) {
 #pragma dont_inline on
 #pragma opt_propagation on
 #pragma global_optimizer off
+static inline s32 MulBpp80392(u32 sum, u32 bpp) { return sum * bpp; }
 #pragma push
 #pragma opt_lifetimes off
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
@@ -9608,7 +9605,6 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
     u32 j;
     u32 idx;
     u32 bytes = desc[3];
-    u32 v;
     plane1 = first;
     dest = (u16 *) plane1;
     for (j = 0; j < (M2C_FIELD(arg0, u16 *, 0x16)); dest++, j++)
@@ -9623,12 +9619,12 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
       }
       {
         u16 raw = ((u16 *) arg2)[idx];
+        u32 v = (u16) __lhbrx(&raw, 0);
         u32 b;
         u32 g;
         u32 r;
         u8 a;
         u16 out;
-        v = (u16) __lhbrx(&raw, 0);
         a = -((v >> 15) & 1);
         r = ((v >> 7) & 0xF8) | 3;
         g = ((v >> 2) & 0xF8) | 3;
@@ -12853,6 +12849,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  s32 *curves;
  f32 *values;
  f32 t;
+#pragma scheduling 601
  s=scale;
  arg0=(f32*)dst;
  t=time;
@@ -12884,6 +12881,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  bits <<= 1; arg0++;
  }
  }
+#pragma scheduling reset
 }
 
 #pragma dont_inline on
@@ -21194,15 +21192,14 @@ u8 *out;
 s32 attrlen;
 u8 *sizepos,*endpos;
 s32 tag;
-struct {s32 value;} attrsize;
-s32 len;
 u8 *attrs;
 s32 childsize,childlen;
 u8 *tail;
-s32 shift2;
-u8 *node,*p;
 struct {s32 value;} totalsize;
-s32 totallen,shift,id;
+s32 totallen,shift,id,shift2;
+u8 *node,*p;
+struct {s32 value;} attrsize;
+s32 len;
 p=M2C_FIELD(arg2,u8**,8);
 if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
 p=M2C_FIELD(arg2,u8**,8);
