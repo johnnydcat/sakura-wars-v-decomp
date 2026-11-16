@@ -6532,7 +6532,7 @@ void fn_80392D70(void *arg0, void **arg1) {
 
 #pragma dont_inline on
 #pragma opt_propagation on
-#pragma global_optimizer on
+#pragma global_optimizer off
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     u32 mask;
     if (arg0 == 8) {
