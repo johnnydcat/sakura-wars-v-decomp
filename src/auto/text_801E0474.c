@@ -3732,7 +3732,6 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     return r31;
 }
 #pragma opt_strength_reduction reset
-#pragma opt_propagation reset
 
 s32 fn_801E7994(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x500) - 0x11) == 0;
