@@ -1140,12 +1140,13 @@ static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)MEM
 #pragma opt_common_subs off
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2) {
 void *p;
+struct { void *v; } hold;
 switch(tag) {
-case 0x70616E31: p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,arg1);return p;}return 0;
-case 0x70696331: { u32 copy[4]; u32 *s=(u32*)arg2; u32 a,d,c,b; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&copy);return p;}return 0;}
-case 0x74787431: { u32 copy[4]; u32 *s=(u32*)arg2; u32 a,d,c,b; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&copy);return p;}return 0;}
-case 0x776E6431: { u32 copy[4]; u32 *s=(u32*)arg2; u32 a,d,c,b; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&copy);return p;}return 0;}
-case 0x626E6431: { u32 copy[4]; u32 *s=(u32*)arg2; u32 a,d,c,b; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&copy);return p;}return 0;}
+case 0x70616E31: hold.v=arg1; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,hold.v);return p;}return 0;
+case 0x70696331: { u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; hold.v=arg1; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,hold.v,&copy);return p;}return 0;}
+case 0x74787431: { u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; hold.v=arg1; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,hold.v,&copy);return p;}return 0;}
+case 0x776E6431: { u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; hold.v=arg1; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,hold.v,&copy);return p;}return 0;}
+case 0x626E6431: { u32 copy[4]; u32 *s=(u32*)arg2; u32 d,c,b,a; a=s[0];b=s[1];c=s[2];d=s[3]; copy[0]=a;copy[1]=b;copy[2]=c;copy[3]=d; hold.v=arg1; p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,hold.v,&copy);return p;}return 0;}
 }
 return 0;
 }
@@ -1686,14 +1687,23 @@ u8 *fn_80328CA0(BitObj *arg0) {
 }
 
 #pragma push
+#pragma dont_inline off
+static inline s32 Sum80328CC0(s32 mul, s32 t1, s32 t2, s32 t3, s32 t4, s32 t6, s32 t7, s32 base, s32 t9, s32 t10) {
+    return (((t1 + t2) + (t3 + t4)) + (mul + (t6 + t7))) + (base + (t9 + t10));
+}
+#pragma pop
+
+#pragma push
 #pragma opt_common_subs off
 s32 fn_80328CC0(void *arg0) {
     u32 v;
+    s32 a, b, c;
 
     v = M2C_FIELD(arg0, u32 *, 0x4C);
-    return ((Bits80328CC0(v, 4, 4) + Bits80328CC0(v, 6, 4) + (Bits80328CC0(v, 12, 4) + Bits80328CC0(v, 5, 4))) +
-            (Bits80328CC0(v, 24, 0xF) * 0x14 + (Bits80328CC0(v, 18, 0x3C) + Bits80328CC0(v, 23, 0x1E0)))) +
-           (M2C_FIELD(arg0, s32 *, 0x58) + (Bits80328CC0(v, 13, 0x1C) + Bits80328CC0(v, 3, 4)));
+    b = ((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0));
+    a = (((v >> 4) & 4) + ((v >> 6) & 4)) + (((v >> 12) & 4) + ((v >> 5) & 4));
+    c = M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4));
+    return a + b + c;
 }
 #pragma pop
 
@@ -1861,6 +1871,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     extern s32 lbl_80423F00[];
     f32 desc[12];
     s32 tmp[8];
+    struct Pair { u32 hi, lo; };
     f32 mtx[6];
     extern f32 lbl_803D845C[];
     u8 used[10];
@@ -1956,7 +1967,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
         s32 *src = M2C_FIELD(arg0, s32 **, 0x58);
         r = 0;
         for (i = 0; i < (M2C_FIELD(arg0, u32 *, 0x50) >> 28); i++) {
-            ((u64 *)tmp)[0] = ((u64 *)src)[0]; ((u64 *)tmp)[1] = ((u64 *)src)[1]; ((u64 *)tmp)[2] = ((u64 *)src)[2]; ((u64 *)tmp)[3] = ((u64 *)src)[3];
+            ((struct Pair *)tmp)[0] = ((struct Pair *)src)[0]; ((struct Pair *)tmp)[1] = ((struct Pair *)src)[1]; ((struct Pair *)tmp)[2] = ((struct Pair *)src)[2]; ((struct Pair *)tmp)[3] = ((struct Pair *)src)[3];
             if ((u32)(GXGetTexObjFmt(tmp) - 8) <= 1) {
                 u8 *o = GXGetTexObjUserData(tmp);
                 if (o != NULL) {
@@ -1970,11 +1981,11 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
             src += 8;
         }
     }
-    *(u64 *)c0 = M2C_FIELD(arg0, u64 *, 0x24);
+    *(struct Pair *)c0 = M2C_FIELD(arg0, struct Pair *, 0x24);
     GXSetTevColorS10(1, c0);
-    *(u64 *)c1 = M2C_FIELD(arg0, u64 *, 0x2C);
+    *(struct Pair *)c1 = M2C_FIELD(arg0, struct Pair *, 0x2C);
     GXSetTevColorS10(2, c1);
-    *(u64 *)c2 = M2C_FIELD(arg0, u64 *, 0x34);
+    *(struct Pair *)c2 = M2C_FIELD(arg0, struct Pair *, 0x34);
     GXSetTevColorS10(3, c2);
     k0 = M2C_FIELD(arg0, s32 *, 0x3C);
     GXSetTevKColor(0, &k0);
