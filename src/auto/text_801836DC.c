@@ -1,8 +1,8 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-typedef struct A801A3494 { u8 pad[0x1000]; } A801A3494;
-typedef struct B801A3494 { u8 pad[0x1000]; } B801A3494;
+typedef struct A801A3494 { u32 tag; u32 flags; u8 pad08[8]; void *vt; u8 pad14[0x20]; void *sub; u8 pad38[0x200]; s32 unk238; u8 pad23C[0x290]; void **table; u32 count; } A801A3494;
+typedef struct B801A3494 { u8 pad[0x4C]; u32 count; u8 *entries; } B801A3494;
 typedef struct Obj80193AF0 { s32 id; u8 pad04[12]; u8 *vptr; u8 pad14[32]; u8 *stateVptr; u8 pad38[40]; s32 timer; f32 elapsed; } Obj80193AF0;
 typedef struct Timer8019E710 { u32 pad; u32 flags; u8 pad08[0x58]; s32 timer; s32 first; s32 second; f32 elapsed; } Timer8019E710;
 typedef struct ActorAAC28 { void *p; } ActorAAC28;
