@@ -8498,7 +8498,7 @@ s32 fn_80273EA0(void *arg0, s32 arg1, void *arg2, s32 arg3, s64 arg4) {
 #pragma use_lmw_stmw reset
 
 s32 fn_802740B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 fn_80271E20(s32, s32, s32, s32, s32 *);
+
     s32 fn_8027414C(s32, s32, s32, s32);
     s32 sp8;
 
