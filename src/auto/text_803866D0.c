@@ -1098,7 +1098,6 @@ extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758B
     f32 temp_f2;
     f32 temp_f2_2;
     f32 temp_f2_3;
-    f32 temp_f2_4;
     f32 temp_f2_5;
     f32 temp_f31_2;
     f32 temp_f3;
@@ -1282,8 +1281,7 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1_4;view[3]=temp_f2_3;
 for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             temp_f28_2 = var_f30 * M2C_FIELD(render,f32*,0x30);
             temp_f28_2 *= M2C_FIELD(lbl_8056FAF0,f32*,0x0);
-            temp_f2_4 = var_f30 / temp_f31_2;
-            temp_f4_2 = M2C_FIELD(arg4,f32*,0x8) * (temp_f29 - temp_f2_4);
+            temp_f4_2 = M2C_FIELD(arg4,f32*,0x8) * (temp_f29 - (var_f30 / temp_f31_2));
             temp_f0_2 = lbl_8056FAE8 * temp_f4_2;
             color.r = temp_f0_2;
             color.g = temp_f0_2;
@@ -1299,10 +1297,10 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
                 lbl_80570AD4 = lbl_8056FAE8;
                 lbl_80570AD8 = 1;
             }
-            color.a = M2C_FIELD(arg4,f32*,0x10);
             color.r = lbl_80439B88.r * lbl_80570AD4;
             color.g = lbl_80439B88.g * lbl_80570AD4;
             color.b = lbl_80439B88.b * lbl_80570AD4;
+            color.a = M2C_FIELD(arg4,f32*,0x10);
             fn_80315350(tex3,0);
             fn_803169A0(1, 4, 5, 0);
             c60 = color;
@@ -1313,10 +1311,10 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
         fn_80314590(M2C_FIELD(arg1,s32*,0x2C), 1);
         fn_803133F0();
         if (arg3 != NULL) {
-            color.a = lbl_80439B98.a;
             color.r = lbl_80439B98.r * lbl_8056FB00;
             color.g = lbl_80439B98.g * lbl_8056FB00;
             color.b = lbl_80439B98.b * lbl_8056FB00;
+            color.a = lbl_80439B98.a;
             temp_f1_6 = (f32)M2C_FIELD(arg3,u16*,4);
             temp_f2_5 = (f32)M2C_FIELD(arg3,u16*,6);
             zero = lbl_805758A0;
@@ -1878,6 +1876,8 @@ else fn_803885D4(p,buf,end);
 #pragma pop
 
 #pragma global_optimizer off
+#pragma push
+#pragma scheduling 7450
 void fn_80388A78(void **arg0, s32 arg1, s32 arg2) {
 void fn_80388C98(void);
 s32 fn_80388CAC(s32);
@@ -1914,6 +1914,7 @@ arg2--; arg1+=0x30;
 }
 M2C_FIELD(lbl_8056E500,f32*,0x40)=scale;
 }
+#pragma pop
 #pragma global_optimizer reset
 
 void fn_80388B9C(s32 arg0) {
@@ -3686,7 +3687,6 @@ void fn_8038D0F4(void *arg0) {
 typedef void Ret8038D124;
 #pragma scheduling 750
 #pragma push
-#pragma use_lmw_stmw on
 #pragma scheduling 601
 Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
@@ -3719,8 +3719,6 @@ fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
 if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
-#pragma scheduling reset
-#pragma use_lmw_stmw reset
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
@@ -11366,7 +11364,7 @@ void fn_8039C9B0(void)
   f32 c;
   f32 a;
   f32 scale;
-  f32 b;
+  f64 b;
   f32 d;
   f32 x;
   f32 w;
@@ -11407,7 +11405,7 @@ void fn_8039C9B0(void)
   y = fn_8039DF18(v[0x2C / 4] - v[0x1C / 4]);
   a = fn_8039DF18(v[0x28 / 4] - v[0x20 / 4]);
   d = fn_8039DF18(v[0x2C / 4] - v[0x24 / 4]);
-  b = y * k;
+  b = (f32)(y * k);
   d = d * k;
   o[0xC / 4] = (c >= a) ? (c) : (a);
   m = (b >= d) ? (b) : (d);
