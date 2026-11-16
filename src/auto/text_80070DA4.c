@@ -1682,7 +1682,12 @@ void fn_80074134(void *arg0) {
     state2:
         M2C_FIELD(arg0,s32*,0x58)=2;
         if(fn_80073678(arg0)>0)return;
-        ResetState74134(arg0,&zero);
+        flags=M2C_FIELD(arg0,u32*,4);
+        M2C_FIELD(arg0,u32*,4)=flags&~0x6000;
+        M2C_FIELD(arg0,s32*,0x38C)=0;
+        M2C_FIELD(arg0,s32*,0x388)=0;
+        zero=0;
+        fn_8009429C(arg0,&zero);
 }
 void fn_80074690(void *arg0) {
     M2C_UNK fn_800B9C4C(void *);
