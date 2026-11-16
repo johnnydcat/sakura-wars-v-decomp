@@ -1990,9 +1990,9 @@ void fn_802D0650(s32 arg0) {
 #pragma scheduling reset
 #pragma scheduling 7400
 void fn_802D0740(s32 arg0) {
-void fn_802D33E0(s32,...);
-void fn_802E1240(void (*)(void));
-void fn_802E223C(u16,u8,void*,void (*)(void));
+void WUD_DEBUGPrint(s32,...);
+void BTM_DeviceReset(void (*)(void));
+void BTM_VendorSpecificCommand(u16,u8,void*,void (*)(void));
 M2C_UNK memcpy(void*,void*,s32);
 extern u8 lbl_80419158[];
 extern u8 lbl_805703C5,lbl_805703C6;
@@ -2007,8 +2007,8 @@ n=n<19?n:19;
 count=n; bytes=count*13; msg1[0]=count;
 { u8 *records=base+0x1A4; memcpy(msg1+1,records+1,bytes); }
 lbl_805703C5+=count;
-fn_802D33E0((s32)(base+0x8C0));
-fn_802E223C(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650);
+WUD_DEBUGPrint((s32)(base+0x8C0));
+BTM_VendorSpecificCommand(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650);
 } else {
 remaining=(u32)lbl_805703D0-(u32)lbl_805703CC;
 chunk=remaining<251?remaining:251;
@@ -2018,12 +2018,12 @@ i.v=0;
 src.v=base+0xE8;
 for(;chunk>i.v;++i.v) msg[i.v+4]=*((u8 *)((lbl_805703CC+(u32)src.v)+i.v)+8);
 lbl_805703CC+=chunk;
-fn_802D33E0((s32)(base+0x8D8),lbl_805703CC);
-fn_802E223C(0xFC4C,(u8)(chunk+4),msg,(void (*)(void))fn_802D0740);
+WUD_DEBUGPrint((s32)(base+0x8D8),lbl_805703CC);
+BTM_VendorSpecificCommand(0xFC4C,(u8)(chunk+4),msg,(void (*)(void))fn_802D0740);
 }
 } else {
-fn_802D33E0((s32)(base+0x8B0));
-fn_802E1240(fn_802D0620);
+WUD_DEBUGPrint((s32)(base+0x8B0));
+BTM_DeviceReset(fn_802D0620);
 }
 }
 #pragma scheduling 7400
@@ -2066,31 +2066,31 @@ BTM_VendorSpecificCommand(0xFC4F,1,&lbl_805703B4,(void (*)(void))fn_802D09A0);
 
 #pragma global_optimizer off
 void fn_802D0BC0(void) {
-    void fn_802D33E0(s32, ...);
+    void WUD_DEBUGPrint(s32, ...);
     void fn_802D09A0(s32);
     void fn_802D0B60(void);
-    void fn_802E223C(u16, u8, void *, void (*)(void));
+    void BTM_VendorSpecificCommand(u16, u8, void *, void (*)(void));
     extern u8 lbl_80419158[];
     extern s32 __OSInIPL;
     extern u8 lbl_805703B4;
     extern s32 lbl_805703C8;
     extern s32 lbl_805703D0;
     u8 *t;
- u32 lo, hi, lo2, hi2;
+    u32 lo, hi, lo2, hi2;
 
-    fn_802D33E0((s32)(lbl_80419158 + 0x938));
+    WUD_DEBUGPrint((s32)(lbl_80419158 + 0x938));
     t = lbl_80419158 + 0xE8;
-    
- lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
- lo = (lo2 << 8) + t[1]; hi = (hi2 << 8) + t[5];
- lbl_805703C8 = (lo << 8) + lbl_80419158[0xE8];
- lbl_805703D0 = (hi << 8) + t[4];
+
+    lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
+    lo = (lo2 << 8) + t[1]; hi = (hi2 << 8) + t[5];
+    lbl_805703C8 = (lo << 8) + t[0];
+    lbl_805703D0 = (hi << 8) + t[4];
     if (__OSInIPL != 0) {
-        fn_802D33E0((s32)(lbl_80419158 + 0x954));
-        fn_802E223C(0xFC0A, 9, lbl_80419158 + 0xDC, fn_802D0B60);
+        WUD_DEBUGPrint((s32)(lbl_80419158 + 0x954));
+        BTM_VendorSpecificCommand(0xFC0A, 9, lbl_80419158 + 0xDC, fn_802D0B60);
     } else {
-        fn_802D33E0((s32)(lbl_80419158 + 0x928));
-        fn_802E223C(0xFC4F, 1, &lbl_805703B4, (void (*)(void))fn_802D09A0);
+        WUD_DEBUGPrint((s32)(lbl_80419158 + 0x928));
+        BTM_VendorSpecificCommand(0xFC4F, 1, &lbl_805703B4, (void (*)(void))fn_802D09A0);
     }
 }
 
@@ -2144,8 +2144,9 @@ BTA_DmSetVisibility(0,1);
 #pragma pool_data on
 void fn_802D0E30(void *arg0) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
- void *fn_802D1110(void *); s32 fn_8021864C(void *,void *,s32);
- void fn_802D33E0(s32,...); u8 fn_802DBBDC(void *,void *,s32,s32);
+ void WUD_DEBUGPrint(s32,...);
+ void *fn_802D1110(void *); s32 memcmp(void*,void*,s32);
+ u8 fn_802DBBDC(void *,void *,s32,s32);
  void fn_802DE278(void *,u16,u8,u8,BteDeviceConfig *);
  extern u8 lbl_80419158[];
  BteDeviceConfig config,copy;
@@ -2153,10 +2154,10 @@ void fn_802D0E30(void *arg0) {
  level=OSDisableInterrupts();
  p=fn_802D1110(arg0);
  status=fn_802DBBDC(p+0x40,p+0x46,0,0);
- fn_802D33E0((s32)(str+0x97C),status);
- if(fn_8021864C(p,str+0x268,16)==0 || (fn_8021864C(p,str+0x27C,16)==0 && lbl_8056F638)) {
- config.value=0xD9; config.data=lbl_80419158;
- fn_802D33E0((s32)(str+0x998));
+ WUD_DEBUGPrint((s32)(str+0x97C),status);
+ if(memcmp(p,str+0x268,16)==0 || (memcmp(p,str+0x27C,16)==0 && lbl_8056F638)) {
+ config.value=0xD9; M2C_FIELD(&config,s32*,4)=(s32)lbl_80419158;
+ WUD_DEBUGPrint((s32)(str+0x998));
  copy=config;
  fn_802DE278(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
  }
