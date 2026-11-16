@@ -1086,13 +1086,14 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 #pragma cplusplus reset
 #pragma push
 #pragma peephole off
-#pragma optimization_level 3
+#pragma optimization_level 2
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
-    u8 mode = M2C_FIELD(arg0, u8 *, 0xCC);
     f32 v[2];
+    u8 mode;
 
+    mode = M2C_FIELD(arg0, u8 *, 0xCC);
     v[0] = lbl_803D8478[0];
     v[1] = lbl_803D8478[0];
     switch (mode % 3) {
