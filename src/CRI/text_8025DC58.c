@@ -7755,14 +7755,12 @@ case 39:
    M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
    bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,8)=bits&1;
-     }else{
- value=(s8)((u32)((u16)(bits>>11)>>2)>>8);
- level=(s8)((bits>>13)&0xFF);
- M2C_FIELD(arg1,s32*,0)=value;
- M2C_FIELD(arg1,s32*,0xc)=20;
- if(!((bits>>13)&0x7F)){M2C_FIELD(arg1,s32*,0xc)=28;level=(level<<1)|((bits>>5)&0xFF);}
- if(level<0){M2C_FIELD(arg1,s32*,8)=1;level=-level;}else M2C_FIELD(arg1,s32*,8)=0;
- M2C_FIELD(arg1,s32*,4)=level;
+     }else{M2C_FIELD(arg1,s32*,0xc)=20;
+  M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
+ value=(s8)((bits>>13)&255);
+ if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
+ if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
+ M2C_FIELD(arg1,s32*,4)=value;
 }
  len=M2C_FIELD(arg1,s32*,0xc);
  count+=len; if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=len;
