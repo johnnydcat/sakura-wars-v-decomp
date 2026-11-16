@@ -3124,7 +3124,6 @@ void fn_8036108C(s32 arg0, void *arg1) {
 #pragma opt_lifetimes on
 #pragma push
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 s32 fn_803610E8(void *arg0, s32 arg1) {
     M2C_UNK fn_80388968(s32);
     M2C_UNK fn_80388A78(s32, s32, s32);
@@ -3160,9 +3159,8 @@ s32 fn_803610E8(void *arg0, s32 arg1) {
     s32 none;
     void *p;
     s32 context = arg1;
-    s32 b;
     void *self = arg0;
-    s32 e;
+    s32 b,e;
  struct {s32 v;} a;
     s32 idx;
     f32 x, y, z, w;
