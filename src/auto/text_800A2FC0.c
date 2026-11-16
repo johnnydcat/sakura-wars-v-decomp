@@ -4325,7 +4325,7 @@ typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEnt
 #pragma opt_lifetimes off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
-    s32 i;
+    register s32 i;
     s32 sum;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
@@ -5410,11 +5410,10 @@ extern "C" void fn_800AC0A4(void *arg0) {
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        void *obj = M2C_FIELD(arg0, void **, 0x3C);
-        if (obj != NULL) {
-            fn_8001169C(obj);
+        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
             M2C_FIELD(arg0, void **, 0x3C) = NULL;
-            M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & ~0x8000;
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
         }
     }
 }
@@ -5641,7 +5640,7 @@ void fn_800AC6A4(void *arg0) {
     C16 colors;
     f32 rect[4];
     f32 pt[4];
-    f32 (*mtx)[4];
+    void *mtx;
     void *data;
     s32 lastTex;
     f32 w, h;
@@ -5702,9 +5701,9 @@ void fn_800AC6A4(void *arg0) {
     w = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), f32 *, 0x44);
     h = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), f32 *, 0x48);
     fn_800B3E2C(rect, 0);
-    mtx = (f32 (*)[4])((u8 *)arg0 + 0x14);
-    scaleY = fn_8039DF20(mtx[0][1] * mtx[0][1] + mtx[1][1] * mtx[1][1]);
-    scaleX = fn_8039DF20(mtx[0][0] * mtx[0][0] + mtx[1][0] * mtx[1][0]);
+    mtx = (u8 *)arg0 + 0x14;
+    scaleY = fn_8039DF20(M2C_FIELD(mtx, f32 *, 4) * M2C_FIELD(mtx, f32 *, 4) + M2C_FIELD(mtx, f32 *, 0x14) * M2C_FIELD(mtx, f32 *, 0x14));
+    scaleX = fn_8039DF20(M2C_FIELD(mtx, f32 *, 0) * M2C_FIELD(mtx, f32 *, 0) + M2C_FIELD(mtx, f32 *, 0x10) * M2C_FIELD(mtx, f32 *, 0x10));
     scale = fn_8039DF20(scaleX * scaleY);
     k = 1;
     if ((M2C_FIELD(arg0, u32 *, 0x84) >> 24) == 0 && (M2C_FIELD(arg0, u32 *, 0x88) >> 24) == 0 &&
@@ -5743,7 +5742,7 @@ void fn_800AC6A4(void *arg0) {
                 { f32 x,y; y=M2C_FIELD(strip, f32 *, 0x1C); x=M2C_FIELD(strip, f32 *, 0x18); quad[3][0]=x; quad[3][1]=y; }
                 quad[3][2] = 0.0f;
                 quad[3][3] = 1.0f;
-                fn_8039E6D0(quad, (f32 (*)[4])((u8 *)arg0 + 0x14), quad, 4);
+                fn_8039E6D0(quad, mtx, quad, 4);
                 { f32 bottom, top, right, left; left=rect[0]; bottom=rect[3]; top=rect[1]; right=rect[2];
                 if (left <= quad[0][0] && right >= quad[0][0] && top <= quad[0][1] && bottom >= quad[0][1]) {
                     cull = 0;
@@ -5760,7 +5759,7 @@ void fn_800AC6A4(void *arg0) {
                 { f32 x,y; y=M2C_FIELD(strip, f32 *, 0x14); x=M2C_FIELD(strip, f32 *, 0x10); pt[0]=x; pt[1]=y; }
                 pt[2] = 0.0f;
                 pt[3] = 1.0f;
-                fn_8039E5C8((s32)pt, (f32 (*)[4])((u8 *)arg0 + 0x14), (s32)pt);
+                fn_8039E5C8((s32)pt, mtx, (s32)pt);
                 if (pt[0] + rad < rect[0] || pt[0] - rad > rect[2] || pt[1] + rad < rect[1] || pt[1] - rad > rect[3]) {
                     cull = 1;
                 } else {
@@ -6267,6 +6266,13 @@ extern "C" void fn_800AE0E4(void *arg0) {
 }
 
 #pragma cplusplus off
+static inline void SetColorOffset_800AE144(void *p, const Vec4B111C *c) {
+    M2C_FIELD(p, s32 *, 0x90) = 1;
+    M2C_FIELD(p, f32 *, 0xA0) = 1.0f + c->w;
+    M2C_FIELD(p, f32 *, 0x94) = 1.0f + c->x;
+    M2C_FIELD(p, f32 *, 0x98) = 1.0f + c->y;
+    M2C_FIELD(p, f32 *, 0x9C) = 1.0f + c->z;
+}
 #pragma global_optimizer off
 void fn_800AE144(void *arg0) {
 M2C_UNK fn_8039E28C();
@@ -9906,16 +9912,16 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
             u32 c0,c1,c2,c3;
             switch (arg3) {
             case 0:
-                                                c2 = (v << 24); c2 |= (obj->colors[2] & 0xFFFFFF);
+                                c2 = (v << 24); c2 |= (obj->colors[2] & 0xFFFFFF);
 c0 = (obj->colors[0] & 0xFFFFFF) | (v << 24);
-                c1 = (v << 24); c1 |= (obj->colors[1] & 0xFFFFFF);
+                c1 = (v << 24) | (obj->colors[1] & 0xFFFFFF);
                 c3 = (v << 24); c3 |= (obj->colors[3] & 0xFFFFFF);
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 1:
                                                 c2 = (v & 0xFF); c2 |= (obj->colors[2] & 0xFFFFFF00);
 c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
-                c1 = (v & 0xFF); c1 |= (obj->colors[1] & 0xFFFFFF00);
+                c1 = (v & 0xFF) | (obj->colors[1] & 0xFFFFFF00);
                 c3 = (v & 0xFF); c3 |= (obj->colors[3] & 0xFFFFFF00);
                 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
@@ -10448,8 +10454,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -17800,7 +17806,7 @@ extern "C" void fn_800C59B0(void *arg0) {
     struct ValueRef {s32 v;} valueRef;
     s32 w;
     void *self=arg0;
-    u32 pairOffset;
+    u8 *pairOffset;
 
     row = 4;
     if (M2C_FIELD(self, void **, 0x14) == 0) {
@@ -17815,19 +17821,19 @@ extern "C" void fn_800C59B0(void *arg0) {
                 if(j>=M2C_FIELD(M2C_FIELD(obj,void**,0x14),u32*,0x30)) v=0;
                 else v=M2C_FIELD(obj,s32**,0x2C)[j*2];
                 valueRef=*(struct ValueRef*)&v;
-                fn_8039F0F0(lbl_803B9A80 + 3, lbl_80571F80, (f32)((row+1)*12), M2C_FIELD(obj,s32**,0x20)[j], M2C_FIELD(obj,s32**,0x24)[j], (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x1C)+pairOffset)).a,valueRef.v);
+                fn_8039F0F0(lbl_803B9A80 + 3, lbl_80571F80, (f32)((row+1)*12), M2C_FIELD(obj,s32**,0x20)[j], M2C_FIELD(obj,s32**,0x24)[j], (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x1C)+(s32)pairOffset)).a,valueRef.v);
                 fn_800C1DB4(obj, (s32)buf, j);
                 fn_8039F0F0(lbl_803B9A80, lbl_80571F7C, (f32)((row + 2) * 12), buf);
                 fn_8039F0F0(lbl_803B9A80 + 3, lbl_80571F80, (f32)((row + 3) * 12), M2C_FIELD(obj, s32 **, 0x20)[j], M2C_FIELD(obj, s32 **, 0x24)[j],
-                            (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x1C)+pairOffset)).b,
-                            j >= M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30) ? 0 : (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x2C)+pairOffset)).b);
+                            (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x1C)+(s32)pairOffset)).b,
+                            j >= M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30) ? 0 : (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x2C)+(s32)pairOffset)).b);
                 row += 4;
             } else {
                 fn_800C1CA4(obj, (s32)buf, j);
                 fn_8039F0F0(lbl_803B9A80, lbl_80571F7C, (f32)(row * 12), buf);
                 fn_8039F0F0(lbl_803B9A80 + 3, lbl_80571F80, (f32)((row + 1) * 12), M2C_FIELD(obj, s32 **, 0x20)[j], M2C_FIELD(obj, s32 **, 0x24)[j],
-                            (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x1C)+pairOffset)).a,
-                            j >= M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30) ? 0 : (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x2C)+pairOffset)).a);
+                            (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x1C)+(s32)pairOffset)).a,
+                            j >= M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30) ? 0 : (*(ScnPair*)((u8*)M2C_FIELD(obj,ScnPair**,0x2C)+(s32)pairOffset)).a);
                 row += 2;
             }
         }
@@ -18215,7 +18221,7 @@ extern "C" void fn_800C685C(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
     u32 ii;
     u32 outerOff;
     void *elem;
-    bool flag27, flag26;
+    s32 flag27, flag26;
     u32 j;
     
     u32 v;
