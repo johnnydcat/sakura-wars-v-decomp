@@ -641,6 +641,7 @@ typedef struct Color4f {
 #pragma push
 #pragma dont_inline off
 static inline u32 PackColor893C8(const Color4f *c) { extern const f32 lbl_805758EC; u32 lo=(u8)(s32)(lbl_805758EC*c->r); u32 hi=((s32)(lbl_805758EC*c->b)<<16)&0xFF0000; lo=(lo&~0xFF00)|(((s32)(lbl_805758EC*c->g)<<8)&0xFF00); hi=(hi&~0xFF000000)|((s32)(lbl_805758EC*c->a)<<24); return lo|hi; }
+static inline f32 *WeightSlot893C8(void *base, u32 slot) { f32 *weights=(f32 *)base+slot; return weights; }
 static inline Color4f ScaleColor893C8(const Color4f *c, f32 w) { Color4f r; r.r=c->r*w; r.g=c->g*w; r.b=c->b*w; r.a=c->a*w; return r; }
 static inline Color4f AddColor893C8(const Color4f *a, const Color4f *b) { Color4f r; r.r=a->r+b->r; r.g=a->g+b->g; r.b=a->b+b->b; r.a=a->a+b->a; return r; }
 #pragma pop
@@ -2112,7 +2113,6 @@ lbl_80570AF8=mask;
 void fn_803893C8(void *arg0,void *arg1,void *arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
 extern f32 lbl_805758F0;
 extern const f32 lbl_805758F8,lbl_805758EC;
-Color4f result, input, product;
 u32 i;
 s32 off16,off4,off8;
 f32 *weights;
@@ -2145,7 +2145,7 @@ M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,8) = weight*M2C_FIELD(sourc
 u32 *out=(u32*)((u8*)M2C_FIELD(arg0,void **,12)+(off4+dst4));
 u32 a=*out;
 u32 b=M2C_FIELD((u8*)M2C_FIELD(arg1,void **,12)+(off4+src4),u32*,0);
-
+Color4f result, input, product;
 f32 weight;
 
 weight=weights[27];
@@ -12814,19 +12814,11 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
- f32 t;
- f32 *arg0;
- u64 bits;
- s32 *curves;
- f32 *values;
- f32 s;
- s=scale;
- arg0=(f32*)dst;
- t=time;
- bits=M2C_FIELD(arg1,u64*,0);
- curves=M2C_FIELD(arg1,s32**,8);
- values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&t);
+ f32 *arg0=(f32*)dst;
+ u64 bits=M2C_FIELD(arg1,u64*,0);
+ s32 *curves=M2C_FIELD(arg1,s32**,8);
+ f32 *values=M2C_FIELD(arg1,f32**,12);
+ fn_8039ADDC(&index,&time);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12844,7 +12836,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,s);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,scale);
  }
  curves++; values++;
  }
