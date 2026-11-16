@@ -574,14 +574,10 @@ typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
-   s32 i; u8 *slot;
+   s32 i, j; u8 *slot;
   slot=slots;
     for(i=0;i<32;i+=4,slot+=0x1f4) {
-  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
-  if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
-  if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
-  if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
-  if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
+  for(j=0;j<5;j++) { if((s32)slot[j*0x64]==1 && (s32)slot[j*0x64+2]==2) return 1; }
  }
   return 0;
 }
@@ -7093,7 +7089,8 @@ u8 sp88[64],sp48[64],sp8[64];
 u8 *message;
 CriRingBuffer42DE4 *state=(CriRingBuffer42DE4*)arg0;
 s32 size,available,limit;
-s32 oldAvailable,remainder,capacity,newPosition;
+u32 oldAvailable;
+s32 remainder,capacity,newPosition;
 void (*cb)(s32,s32);
 struct { s32 v; } oldTotal;
 if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);fn_80244D04(sp88);return;}
@@ -7111,7 +7108,7 @@ M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
 oldAvailable=state->available10;oldTotal.v=state->total28;
 newPosition=state->position14+arg2;capacity=state->size;
 state->position14= (remainder=newPosition%capacity);
-state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
+state->available10=oldAvailable-(u32)M2C_FIELD(arg3,s32*,4);
 state->total28=oldTotal.v+M2C_FIELD(arg3,s32*,4);
 }
 else if(arg1==1) {
@@ -7125,7 +7122,7 @@ M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
 oldAvailable=state->availableC;oldTotal.v=state->total30;
 newPosition=state->position18+arg2;capacity=state->size;
 state->position18= (remainder=newPosition%capacity);
-state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
+state->availableC=oldAvailable-(u32)M2C_FIELD(arg3,s32*,4);
 state->total30=oldTotal.v+M2C_FIELD(arg3,s32*,4);
 }
 else {M2C_FIELD(arg3,s32*,4)=0;M2C_FIELD(arg3,s32*,0)=0;
@@ -8435,22 +8432,14 @@ s32 fn_80245058();
 #pragma opt_lifetimes off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
-void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
-s32 remaining;
 s32 i;
-if ((u32)arg0>7) {
-    if (lbl_803CE0E0+0x47 == NULL) HookReportInvoke((u8 *)state + 0x120, NULL);
-    else {
-        fn_80249920((s32)state->message, 0x100, (s32)(lbl_803CE0E0+0x47), 0xFF);
-        if (state->report.fn != NULL) HookReportInvoke((u8 *)state + 0x120, state->message);
-    }
-    return -1;
-}
+s32 remaining;
+if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
 slot+=arg0*6;
-for(remaining=6,i=0;remaining;slot++,i++,remaining--) {
+for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
 if(arg3) slot->unk8=(s32)arg3;
@@ -8458,14 +8447,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) {
-    if (lbl_803CE0E0+0x75 == NULL) HookReportInvoke((u8 *)state + 0x120, NULL);
-    else {
-        fn_80249920((s32)state->message, 0x100, (s32)(lbl_803CE0E0+0x75), 0xFF);
-        if (state->report.fn != NULL) HookReportInvoke((u8 *)state + 0x120, state->message);
-    }
-    i=-1;
-}
+if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 
