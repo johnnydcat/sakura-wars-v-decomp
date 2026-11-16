@@ -107,6 +107,13 @@ static inline void SnapshotPadSample(void *dst,const void *src){
  M2C_FIELD(dst,u8*,95)=v26;
  M2C_FIELD(dst,PadExtension80*,0x60)=M2C_FIELD(src,PadExtension80*,0x60);
 }
+s32 fn_8037FB84(void *arg0, s32 arg1, f32 *arg2, f32 *arg3);
+static inline void UpdatePadSample(u8 *p){
+ f32 x,y;
+ SnapshotPadSample(p+0x68,p+0x490);
+ M2C_FIELD(p,s32*,0x120)=fn_8037FB84(p+0x490,M2C_FIELD(p,s32*,0x3090),&x,&y);
+ M2C_FIELD(p,f32*,0x118)=x;M2C_FIELD(p,f32*,0x11C)=y;
+}
 static inline void ResetSnapshotPadSample(void *dst,const void *src){
  u32 zero=0;
  u32 flags=zero|4;
@@ -3454,10 +3461,10 @@ M2C_UNK fn_803A1010(void *,void *);
     f32 *arg2=p2;
     f32 edges[3][8], ray[8], plane[8], points[8], distances[8], testRay[8], edgeRay[8], fallback[8], normal[4], hit[4], hit2[4];
     f32 *var_r22;
-    f32 *var_r23;
+    f32 *var_r25;
     f32 *var_r24;
     f32 *var_r24_2;
-    f32 *var_r25;
+    f32 *var_r23;
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f1_10;
