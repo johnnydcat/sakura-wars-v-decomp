@@ -2,11 +2,6 @@
 #include "common.h"
 
 static inline s32 TimerCompleteC8B0(void *p) { return M2C_FIELD(p,f32*,0x3c) >= M2C_FIELD(p,f32*,0x38); }
-static inline s32 WrapAngle_801DD7E4(s32 v) {
-    while (v > 0x8000) v -= 0x10000;
-    while (v < -0x8000) v += 0x10000;
-    return v;
-}
 typedef struct EntryDBF30 { u32 id, flags; char *name; u8 data[20]; } EntryDBF30;
 typedef struct ColorVertex { f32 x, y, z; u32 color; } ColorVertex;
 #define ANGLE_SIGN (~0x7FFFFFFF)
