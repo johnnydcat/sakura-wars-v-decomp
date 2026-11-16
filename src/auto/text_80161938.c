@@ -3500,7 +3500,7 @@ static inline void SndPlay(void *obj, s32 id, s32 ch) {
     fn_800B9CC8(obj, 0, 0, M2C_FIELD(obj, s32 *, 0x1C), M2C_FIELD(obj, s32 *, 0x20), id, ch);
 }
 #pragma push
-#pragma optimization_level 1
+#pragma optimization_level 2
 #pragma global_optimizer off
 #pragma opt_lifetimes on
 #pragma opt_common_subs off
@@ -3518,8 +3518,8 @@ extern "C" void fn_801684B0(void *arg0) {
     s32 flags;
 
     self = arg0;
-    flags = M2C_FIELD(arg0, s32 *, 0xA4);
-    if ((flags & 1) || (M2C_FIELD(arg0, s32 *, 0x4) & 0x40000000)) return;
+    flags = M2C_FIELD(arg0, volatile s32 *, 0xA4);
+    if ((flags & 1) || (M2C_FIELD(arg0, volatile s32 *, 0x4) & 0x40000000)) return;
     prev = 0;
     if (flags & 2) {
         mgr = lbl_805709A0;
@@ -3528,16 +3528,16 @@ extern "C" void fn_801684B0(void *arg0) {
         fn_80362BB0(mgr);
         M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = val & (u64)0xFFFF;
     }
-    if (M2C_FIELD(self, s32 *, 0xA4) & 4) {
-        M2C_FIELD(self, s32 *, 0xA4) &= ~4;
+    if (M2C_FIELD(self, volatile s32 *, 0xA4) & 4) {
+        M2C_FIELD(self, volatile s32 *, 0xA4) &= ~4;
         fn_800B9CC8(self, 0, 0, M2C_FIELD(self, s32 *, 0x1C), M2C_FIELD(self, s32 *, 0x20), M2C_FIELD(self, s32 *, 0xB4), 0);
     }
-    if (M2C_FIELD(self, s32 *, 0xA4) & 8) {
-        M2C_FIELD(self, s32 *, 0xA4) &= ~8;
+    if (M2C_FIELD(self, volatile s32 *, 0xA4) & 8) {
+        M2C_FIELD(self, volatile s32 *, 0xA4) &= ~8;
         fn_800B9CC8(self, 0, 0, M2C_FIELD(self, s32 *, 0x1C), M2C_FIELD(self, s32 *, 0x20), M2C_FIELD(self, s32 *, 0xB8), 1);
     }
     fn_800BA014(self);
-    if (M2C_FIELD(self, s32 *, 0xA4) & 2) {
+    if (M2C_FIELD(self, volatile s32 *, 0xA4) & 2) {
         mgr2 = lbl_805709A0;
         fn_80362BB0(mgr2);
         M2C_FIELD(M2C_FIELD(mgr2, void **, 0x120), u16 *, 0x42) = prev & (u64)0xFFFF;
@@ -12854,7 +12854,9 @@ static inline void ReadEntryIndices16D1F8(void *arg0, s32 *e, ScriptWord16D1F8 *
     e[4] = fn_801CD8C4(arg0, c, fn_801CD7AC(arg0));
 }
 
+#pragma push
 #pragma global_optimizer off
+#pragma opt_common_subs off
 s32 fn_8016D1F8(void *obj, void *arg1) {
     M2C_UNK fn_803AD26C(void *);
     u64 fn_803AD5E0(ScriptPair16D1F8 *, s32);
@@ -12887,7 +12889,7 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
     s32 one;
     const u8 *str;
     s32 zero;
-    u32 n[1];
+    struct { u32 value; } n;
     u32 row;
     struct { u8 *value; } entry;
     u32 m;
@@ -12980,8 +12982,8 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
         t38.v = fn_803AD5E0((ScriptPair16D1F8 *)((u8 *)arg0 + 0x14), 0);
         M2C_FIELD(arg0, s32 *, 0x14) = t38.i.hi;
         M2C_FIELD(arg0, s32 *, 0x18) = t38.i.lo;
-        n[0] = *(u32 *)(M2C_FIELD(arg0, u8 **, 0x50) + off);
-        for (i = 0, row=0; i < n[0]; row+=0x54, i++) {
+        n.value = *(u32 *)(M2C_FIELD(arg0, u8 **, 0x50) + off);
+        for (i = 0, row=0; i < n.value; row+=0x54, i++) {
             entry.value = *(u8 **)(off + M2C_FIELD(arg0, u32 *, 0x4C)) + row;
             M2C_FIELD(entry.value, s32 *, 0x4C) = zero;
             M2C_FIELD(entry.value, s32 *, 0x50) = zero;
@@ -13056,5 +13058,7 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
     fn_8000ECA8((const char *)(lbl_803C0D70 + 0xA1));
     return 1;
 }
+#pragma pop
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
