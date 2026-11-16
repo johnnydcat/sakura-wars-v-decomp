@@ -11328,7 +11328,7 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
-#pragma scheduling 603
+#pragma scheduling 601
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *fn_8019F090(void *);
     extern M2C_UNK lbl_80405DD8[6];
@@ -12600,8 +12600,11 @@ if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-s32 value=M2C_FIELD(lbl_8056FF68,s32*,(id+0xB0)*4);
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value & -16) | (arg3 & 15);
+u32 value;
+id+=0xB0;
+id*=4;
+value=M2C_FIELD(lbl_8056FF68,u32*,id);
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,id)=(value&~15)|(arg3&15);
 }}
 changed=1;
 }
