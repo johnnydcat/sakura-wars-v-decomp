@@ -237,15 +237,7 @@ static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
           || M2C_FIELD(M2C_FIELD((u8 *)a0 + d * 4, void **, 0x2F0), s32 *, 0x14) == 1) return 0;
       return 1;
   }
-      static inline s32 FindHBMEntryR(const s32 *tbl, s32 id, s32 type) {
-        u32 k;
-        const s32 *p;
-        for (k = 0, p = tbl; k < 74; p += 2, ++k) {
-            if (p[0] == id && p[1] == type) return k;
-        }
-        return -1;
-    }
-    static inline s32 FindHBMEntryQ(const s32 *tbl, s32 id, s32 type) {
+      static inline s32 FindHBMEntryQ(const s32 *tbl, s32 id, s32 type) {
       s32 k;
       for (k = 0; k < 74; tbl += 2, k++) {
           if (id == tbl[0] && tbl[1] == type) return k;
@@ -2963,8 +2955,6 @@ void fn_80320D60(s32 a0, s32 a1, void *a2);
 s32 fn_80323B50(void *, void *);
 #pragma cplusplus reset
 void fn_80320D60(s32 a0, s32 a1, void *a2) {
-    struct ButtonState { s32 count, pending, sound, action; };
-    struct ButtonState *button = (struct ButtonState *)((u8 *)a0 + 0x68);
     s32 idx;
     const f32 *const pool = lbl_803D80A8;
     void *obj;
@@ -2983,9 +2973,9 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
             fn_80317BF0(obj);
             M2C_FIELD(obj, s32 *, 0x14) = 1;
             if (M2C_FIELD(a0, s32 *, 0) == 0) {
-                if (button->count > 2) {
+                if (M2C_FIELD(a0, s32 *, 0x68) > 2) {
                     HBMNotify((void *)a0, 4);
-                    button->count = 0;
+                    M2C_FIELD(a0, s32 *, 0x68) = 0;
                 }
                 played = 1;
             }
@@ -3000,16 +2990,16 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
                     obj = M2C_FIELD(a0, void **, 0x424);
                     fn_80317BF0(obj);
                     M2C_FIELD(obj, s32 *, 0x14) = 1;
-                    button->action = 3;
-                    n = button->count;
-                    button->pending = 0;
+                    M2C_FIELD(a0, s32 *, 0x74) = 3;
+                    n = M2C_FIELD(a0, s32 *, 0x68);
+                    M2C_FIELD(a0, s32 *, 0x6C) = 0;
                     if (n > 2) {
                         HBMNotify((void *)a0, 4);
-                        button->count = 0;
+                        M2C_FIELD(a0, s32 *, 0x68) = 0;
                     }
                     played = 1;
                 } else {
-                    button->pending = 3;
+                    M2C_FIELD(a0, s32 *, 0x6C) = 3;
                 }
                 break;
             case 1:
@@ -3019,9 +3009,9 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
                     k=FindHBMEntry(lbl_803D8110,4,2);
                     en = 1;
                     {
-                    s32 a = FindHBMEntryQ(lbl_803D8110, 4, 2);
+                    u32 a = FindHBMEntryQ(lbl_803D8110, 4, 2);
                     s32 b = FindHBMEntryQ(lbl_803D8110, 5, 3);
-                    s32 c = FindHBMEntryQ(lbl_803D8110, 4, 0x13);
+                    u32 c = FindHBMEntryQ(lbl_803D8110, 4, 0x13);
                     s32 d = FindHBMEntry(lbl_803D8110, 5, 0x14);
                     if (state != 2
                         || M2C_FIELD(M2C_FIELD((u8 *)a0 + a * 4, void **, 0x2F0), s32 *, 0x14) == 1
@@ -3033,12 +3023,12 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
                         obj = M2C_FIELD((u8 *)a0 + k * 4, void **, 0x2F0);
                         fn_80317BF0(obj);
                         M2C_FIELD(obj, s32 *, 0x14) = 1;
-                        n = button->count;
+                        n = M2C_FIELD(a0, s32 *, 0x68);
                         M2C_FIELD(a0, s32 *, 0x78) = k;
                         M2C_FIELD(a0, s32 *, 0x70) = 0;
                         if (n > 2) {
                             HBMNotify((void *)a0, 4);
-                            button->count = 0;
+                            M2C_FIELD(a0, s32 *, 0x68) = 0;
                         }
                         played = 1;
                     } else {
@@ -3049,9 +3039,9 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
                     k=FindHBMEntry(lbl_803D8110,4,19);
                     en = 1;
                     {
-                    s32 a = FindHBMEntryQ(lbl_803D8110, 4, 2);
+                    u32 a = FindHBMEntryQ(lbl_803D8110, 4, 2);
                     s32 b = FindHBMEntryQ(lbl_803D8110, 5, 3);
-                    s32 c = FindHBMEntryQ(lbl_803D8110, 4, 0x13);
+                    u32 c = FindHBMEntryQ(lbl_803D8110, 4, 0x13);
                     s32 d = FindHBMEntry(lbl_803D8110, 5, 0x14);
                     if (state != 2
                         || M2C_FIELD(M2C_FIELD((u8 *)a0 + a * 4, void **, 0x2F0), s32 *, 0x14) == 1
@@ -3063,12 +3053,12 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
                         obj = M2C_FIELD((u8 *)a0 + k * 4, void **, 0x2F0);
                         fn_80317BF0(obj);
                         M2C_FIELD(obj, s32 *, 0x14) = 1;
-                        n = button->count;
+                        n = M2C_FIELD(a0, s32 *, 0x68);
                         M2C_FIELD(a0, s32 *, 0x78) = k;
                         M2C_FIELD(a0, s32 *, 0x70) = 0;
                         if (n > 2) {
                             HBMNotify((void *)a0, 4);
-                            button->count = 0;
+                            M2C_FIELD(a0, s32 *, 0x68) = 0;
                         }
                         played = 1;
                     } else {
