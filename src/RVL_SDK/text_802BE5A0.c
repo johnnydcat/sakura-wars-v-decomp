@@ -1587,10 +1587,6 @@ typedef struct Work802BEE30 {
  f64 out[28];
 } Work802BEE30;
 
-static inline u32 WorkInfoWord(u8 *info) { return M2C_FIELD(info, u32 *, 4); }
-
-static inline u8 WorkInfoFlag(u8 *info) { return M2C_FIELD(info, volatile u8 *, 3); }
-
 void fn_802BEE30(s32 arg0, s32 arg1) {
  extern u32 lbl_804A6778[];
  extern const u32 lbl_80575260,lbl_80575268;
