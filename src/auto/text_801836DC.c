@@ -237,6 +237,15 @@ extern "C" s32 fn_8019A894(void *);
 extern "C" s32 fn_801B3688(const void *, s32);
 extern "C" void fn_80191700(s32);
 #pragma cplusplus reset
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 Lookup801A3E10(u32 idx, void *base) {
+    s32 **table = (s32**)M2C_FIELD(base,s32**,0x44);
+    if (table == 0 || idx >= (u32)M2C_FIELD(base,s32**,0x48)) return 0;
+    return M2C_FIELD(table,s32*,idx*4);
+}
+#pragma pop
 static inline void SoundRequest_Clear(void *p) { M2C_UNK fn_802A6B00(void *); if (p) fn_802A6B00(p); }
 static inline s32 SoundRequest_Type(void *p, s32 id, s32 kind) { s32 fn_801A1444(Arg801A1444,s32); if(kind>=0) return kind; return fn_801A1444(p,id); }
 s32 fn_80020690(s32,s32,s32);
@@ -8309,7 +8318,7 @@ extern "C" void fn_80192DD4(void *arg0) {
     void *tmp;
     f32 r;
     f32 snd;
-    struct { f32 *value; } position;
+    s32 *position;
     BOOL cond;
     s32 flag;
     s32 obj3c;
@@ -8486,12 +8495,12 @@ c5:
     if (p != 0 && a != 0) {
         r = UnitHpRatio_80192DD4(p);
         if (r >= lbl_80573430) {
-            position.value = (f32 *)((u8 *)a + 0x5D4);
+            position = (s32 *)((u8 *)a + 0x5D4);
         } else {
-            position.value = (f32 *)((u8 *)a + 0x5DC);
+            position = (s32 *)((u8 *)a + 0x5DC);
         }
         if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-            fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, *(s32 *)position.value, 0, M2C_FIELD(position.value, f32 *, 4));
+            fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, *position, 0, M2C_FIELD(position, f32 *, 4));
         }
     }
     M2C_FIELD(arg0, u32 *, 4) |= 1;
@@ -8506,12 +8515,12 @@ c6:
     if (p != 0 && a != 0) {
         r = UnitHpRatio_80192DD4(p);
         if (r >= lbl_80573430) {
-            position.value = (f32 *)((u8 *)a + 0x5D4);
+            position = (s32 *)((u8 *)a + 0x5D4);
         } else {
-            position.value = (f32 *)((u8 *)a + 0x5DC);
+            position = (s32 *)((u8 *)a + 0x5DC);
         }
         if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-            fn_801A2FA0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, *(s32 *)position.value);
+            fn_801A2FA0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, *position);
         }
     }
     fn_80192CE0(arg0);
@@ -19232,9 +19241,9 @@ void *fn_801A8EBC(void *self) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
+    struct {s32 value;} enabled;
     s32 type;
     u32 group;
-    struct {s32 value;} enabled;
     void *player;
     s32 st;
     u32 flags;
