@@ -7069,7 +7069,7 @@ if(M2C_FIELD(arg0,s32*,4)==1){
  M2C_FIELD(arg0,s32*,8)=0;
  if(M2C_FIELD(arg0,s64*,0x180)==-1){M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=arg1->a;}
 }else if(M2C_FIELD(arg0,s32*,8)==0){
- if(M2C_FIELD(arg0,s64*,0x190)<(s64)arg1->a){
+ if((s64)arg1->a>M2C_FIELD(arg0,s64*,0x190)){
  M2C_FIELD(arg0,s32*,8)=1;
  if(M2C_FIELD(arg0,s64*,0x180)==-1)amount=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x158)/M2C_FIELD(arg0,s64*,0x160);
  else amount=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x168)/M2C_FIELD(arg0,s64*,0x170);
@@ -9806,7 +9806,7 @@ void fn_8028690C(void *arg0, s32 arg1) {
 #pragma global_optimizer on
 #pragma opt_lifetimes on
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling off
 #pragma cplusplus off
 void fn_80286914(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
@@ -9879,13 +9879,11 @@ s32 fn_802869F0(void *arg0) {
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
-    s32 vh, v, uh, u, yh, y;
+    s32 vh, v, uh, u, y, yh;
     s32 temp_r10;
     s32 temp_r11;
     s32 temp_r31;
     s32 temp_r9;
-    u32 temp_r5;
-    u32 temp_r8;
 
     temp_r10 = arg2 / 2 * 2;
     temp_r11 = arg1 / 2 * 2;
@@ -10217,7 +10215,7 @@ void fn_80287830(void) {
     void fn_80289068(void);
     void fn_80287E20(void);
     void fn_80287C70(void);
-    register Unk8048A038 *p = (Unk8048A038 *) lbl_8048A038;
+    Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
 
     if (p->unk0 < 1) {
