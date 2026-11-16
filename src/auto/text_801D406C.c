@@ -16,7 +16,7 @@ typedef struct Heap801D406C {
     u32 unkC;
 } Heap801D406C;
 
-extern Heap801D406C lbl_8044B838;
+extern volatile Heap801D406C lbl_8044B838;
 extern Vec3 lbl_803C9750;
 
 typedef struct Table801D406C {
@@ -33,7 +33,10 @@ static Vec3 lbl_8040776C = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
 void fn_801D406C(void) {
+    #pragma push
+    #pragma opt_propagation off
     u8 **heap = (u8 **)&lbl_8044B838;
     u8 *p = heap[0] + 8;
     heap[2] = p + 0x28;
@@ -44,6 +47,7 @@ void fn_801D406C(void) {
     lbl_80407678.entries[3].pos = lbl_80407760;
     lbl_80407678.entries[4].pos = lbl_8040776C;
     lbl_80407678.entries[5].pos = lbl_803C9750;
+    #pragma pop
 }
 
 #pragma force_active on
