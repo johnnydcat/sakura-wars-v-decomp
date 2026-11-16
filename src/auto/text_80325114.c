@@ -492,7 +492,7 @@ void fn_80325540(s32 arg0, s32 arg1) {
     }
 }
 
-#pragma scheduling 7400
+#pragma scheduling 8260
 extern volatile WGPipe8032 GXWGFifo_80325630 : 0xCC008000;
 void fn_80325630(Pair32 *arg0, Pair32 *arg1, s32 arg2, s32 c, Color32 *colors) {
 Color32 *arg4=colors;
@@ -904,11 +904,7 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  s32 i;
  void *node, *p;
  s32 tag;
- u32 magic;
- void *sig;
- magic=0x524C5954;
- sig=arg1;
- if(!fn_803251B0(sig,magic))return 0;
+ if(fn_803251B0(arg1,0x524C5954)==0) { return 0; }
  {
  res.a=0;res.b=0;res.c=0;res.d=arg2;
  parent=0;last=0;group=0;depth=0;
@@ -1146,6 +1142,8 @@ static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)MEM
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
 {
   void *p;
+  #pragma push
+  #pragma scheduling 601
   switch (tag)
   {
     case 0x70616E31:
@@ -1280,7 +1278,7 @@ extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
     }
 
   }
-
+  #pragma pop
   return 0;
 }
 
@@ -1407,8 +1405,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     u8 *tsrc;
     u8 *rsrc;
     u32 cur, initial4C, initial50;
-    u8 b12, b23, b24;
-    bool b25, b27;
+    u8 b12, b23, b24, b25, b27;
     u32 njr, ntr, nur;
     u8 *q;
     u8 *d2;
@@ -1468,14 +1465,11 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     tbl = arg1 + 0x40;
     h = (Header8032 *) (arg1 + 0x3C);
     c = *h;
-    u32 layersRaw = c.nlayer;
-    u32 transRaw = c.ntrans;
-    u32 recRaw = c.nrec;
-    off = layersRaw * 4 + 0x40;
+    off = c.nlayer * 4 + 0x40;
     tsrc = arg1 + off;
-    off += transRaw * 0x14;
+    off += c.ntrans * 0x14;
     rsrc = arg1 + off;
-    off += recRaw * 4;
+    off += c.nrec * 4;
 
     nlayer = 8;
     if (c.nlayer <= 8) nlayer = c.nlayer;
@@ -1606,23 +1600,26 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
         off += h->ntr * 4;
         if (nu != 0) {
             u32 v = M2C_FIELD(arg0, u32 *, 0x4C);
-            TexDef8032 *base = (TexDef8032 *) (M2C_FIELD(arg0, u8 **, 0x58) + (((((v >> 24) & 0xF) + ((v >> 13) & 3)) * 0x14) + ((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)
+            u32 i = arg0->unk50_18;
+            TexDef8032 *base = (TexDef8032 *) (M2C_FIELD(arg0, u8 **, 0x58) + (((((v >> 24) & 0xF) + ((v >> 18) & 3)) * 0x14) + ((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)
                 + (((v >> 12) & 4) + ((v >> 5) & 4) + (((v >> 4) & 4) + ((v >> 6) & 4))) + ((v >> 13) & 0x1C) + ((v >> 3) & 4)));
-            TexDef8032 def;
-            def.c0.b0 = 0xFF; def.c0.b1 = 4; def.c0.b2 = 0xFF; def.c0.b3 = 0;
-            def.c1.b0 = 0xFF; def.c1.b1 = 0xAF; def.c1.b2 = 0; def.c1.b3 = 0x61;
-            def.c2.b0 = 0x77; def.c2.b1 = 0x57; def.c2.b2 = 0; def.c2.b3 = 0x81;
-            def.c3.b0 = 0; def.c3.b1 = 0; def.c3.b2 = 0; def.c3.b3 = 0;
-            for (u32 i = arg0->unk50_18; i < nu; i++) {
-                base[i].c0.b0 = def.c0.b0; base[i].c0.b1 = def.c0.b1; base[i].c0.b2 = def.c0.b2; base[i].c0.b3 = def.c0.b3;
-                base[i].c1 = def.c1;
-                base[i].c2 = def.c2;
-                base[i].c3.b0 = def.c3.b0; base[i].c3.b1 = def.c3.b1; base[i].c3.b2 = def.c3.b2; base[i].c3.b3 = def.c3.b3;
+            if (i < nu) {
+                TexDef8032 def;
+                def.c0.b0 = 0xFF; def.c0.b1 = 4; def.c0.b2 = 0xFF; def.c0.b3 = 0;
+                def.c1.b0 = 0xFF; def.c1.b1 = 0xAF; def.c1.b2 = 0; def.c1.b3 = 0x61;
+                def.c2.b0 = 0x77; def.c2.b1 = 0x57; def.c2.b2 = 0; def.c2.b3 = 0x81;
+                def.c3.b0 = 0; def.c3.b1 = 0; def.c3.b2 = 0; def.c3.b3 = 0;
+                for (; i < nu; i++) {
+                    base[i].c0.b0 = def.c0.b0; base[i].c0.b1 = def.c0.b1; base[i].c0.b2 = def.c0.b2; base[i].c0.b3 = def.c0.b3;
+                    base[i].c1 = def.c1;
+                    base[i].c2 = def.c2;
+                    base[i].c3.b0 = def.c3.b0; base[i].c3.b1 = def.c3.b1; base[i].c3.b2 = def.c3.b2; base[i].c3.b3 = def.c3.b3;
+                }
             }
             arg0->unk50_18 = nu;
             v = M2C_FIELD(arg0, u32 *, 0x4C);
             s2 = arg1 + off;
-            d2 = M2C_FIELD(arg0, u8 **, 0x58) + (((((v >> 24) & 0xF) + ((v >> 13) & 3)) * 0x14) + ((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)
+            d2 = M2C_FIELD(arg0, u8 **, 0x58) + (((((v >> 24) & 0xF) + ((v >> 18) & 3)) * 0x14) + ((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)
                 + (((v >> 12) & 4) + ((v >> 5) & 4) + (((v >> 4) & 4) + ((v >> 6) & 4))) + ((v >> 13) & 0x1C) + ((v >> 3) & 4));
             for (s32 i = 0; i < nu; i++) {
                 M2C_FIELD(d2, u8 *, 0) = M2C_FIELD(s2, u8 *, 0);
