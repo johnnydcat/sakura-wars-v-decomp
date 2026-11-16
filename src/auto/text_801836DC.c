@@ -30328,18 +30328,6 @@ extern "C" s32 fn_801C03C4(void *arg0) {
 
 
 #pragma opt_lifetimes off
-static inline s32 SameNibbles801C0458(u32 a, u32 b) {
-    s32 ret = 0;
-    if ((a & 0xF) == (b & 0xF)) {
-        b = (b >> 4) & 0xF;
-        a = (a >> 4) & 0xF;
-        if (a == b) {
-            ret = 1;
-        }
-    }
-    return ret;
-}
-
 s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
