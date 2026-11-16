@@ -1528,8 +1528,8 @@ s32 fn_802BECB0(void) {
     extern s32 lbl_80570314;
     u8 buf[28];
     u32 *base=lbl_804A6778;
-    volatile u16 *v = (volatile u16 *)(base + 0x100);
-    volatile u8 *e = (volatile u8 *)(base + 0x106);
+    u16 *v = (u16 *)(base + 0x100);
+    u8 *e = (u8 *)(base + 0x106);
     u8 *p = buf;
     s32 n;
     u32 crc;
@@ -1601,7 +1601,9 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();info=base+0x418;
+ {u32 crc=fn_802BECB0();
+ info=base;
+ info=info+0x418;
  if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
@@ -4860,7 +4862,7 @@ void fn_802CAD90(u8 chan,u8 *data,void *arg2) {
   s32 memcmp(void*,void*,s32);
   void *base=arg2;
   u8 *p=lbl_804A6CD0[chan];
-  M2C_FIELD(arg2,u16*,0)=(u16)(((data[2]<<8)|data[1])&0x9f1f);
+  M2C_FIELD(arg2,u16*,0)=(u16)((((u16)data[2])<<8)|(u16)data[1])&0x9f1f;
   M2C_FIELD(base,s8*,0x29)=-4;
   M2C_FIELD(base,u8*,0x28)=p[0x8c1];
   M2C_FIELD(p,s32*,0x848)=(data[1]>>7)&1;
