@@ -6881,7 +6881,6 @@ extern "C" s32 fn_80264004(void *arg0,u8 *arg1){
  dcValue+=*dc;*dc=dcValue;
  M2C_FIELD(arg1,s16**,0x1c)[0]=dcValue<<3;
  M2C_FIELD(arg1,s32*,0x10)=0;M2C_FIELD(arg1,s32*,0x14)=0;
-
  scan=M2C_FIELD(arg0,s8**,0x9ac);
 for(;;){bits=current;if(count)bits|=next>>(32-count);
 switch(bits>>24){
@@ -6905,7 +6904,6 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=6;
 continue;
 }
-
 case 248:
 case 249:
 case 251:
@@ -6921,12 +6919,10 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=6;
 continue;
 }
-
 case 238:
 case 239:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -6946,7 +6942,6 @@ scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 236:
 case 237:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -6961,12 +6956,10 @@ scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 235:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -6985,7 +6978,6 @@ scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 234:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -6999,12 +6991,10 @@ scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 233:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7023,7 +7013,6 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 232:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7037,12 +7026,10 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*4)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 224:
 case 225:
 case 226:
@@ -7062,7 +7049,6 @@ scan+=1;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=3;
 continue;
 }
-
 case 220:
 case 221:
 case 223:
@@ -7072,7 +7058,6 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
@@ -7083,7 +7068,6 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=6;
 continue;
 }
-
 case 216:
 case 217:
 case 219:
@@ -7093,18 +7077,15 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=6;
 continue;
 }
-
 case 206:
 case 207:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7113,7 +7094,6 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
@@ -7124,7 +7104,6 @@ scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 204:
 case 205:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7133,18 +7112,15 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 203:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7152,7 +7128,6 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
@@ -7163,7 +7138,6 @@ scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 202:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7171,18 +7145,15 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 201:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7190,7 +7161,6 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
@@ -7201,7 +7171,6 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 200:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7209,18 +7178,15 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*4)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 192:
 case 193:
 case 194:
@@ -7235,12 +7201,10 @@ scan+=1;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=3;
 continue;
 }
-
 case 126:
 case 127:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7260,7 +7224,6 @@ scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 124:
 case 125:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7275,12 +7238,10 @@ scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 119:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7299,7 +7260,6 @@ scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 118:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7313,12 +7273,10 @@ scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 112:
 case 113:
 case 114:
@@ -7336,7 +7294,6 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=4;
 continue;
 }
-
 case 110:
 case 111:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7345,7 +7302,6 @@ raw=((u8 *)scan)[2];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
@@ -7356,7 +7312,6 @@ scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 108:
 case 109:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7365,18 +7320,15 @@ raw=((u8 *)scan)[2];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 103:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7384,7 +7336,6 @@ raw=((u8 *)scan)[2];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
@@ -7395,7 +7346,6 @@ scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 102:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7403,18 +7353,15 @@ raw=((u8 *)scan)[2];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 96:
 case 97:
 case 98:
@@ -7427,12 +7374,10 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=4;
 continue;
 }
-
 case 95:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7451,7 +7396,6 @@ scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 94:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7465,12 +7409,10 @@ scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 88:
 case 89:
 case 90:
@@ -7486,7 +7428,6 @@ scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=5;
 continue;
 }
-
 case 87:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7494,7 +7435,6 @@ raw=((u8 *)scan)[3];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
@@ -7505,7 +7445,6 @@ scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 86:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7513,18 +7452,15 @@ raw=((u8 *)scan)[3];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 80:
 case 81:
 case 82:
@@ -7535,12 +7471,10 @@ scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=5;
 continue;
 }
-
 case 79:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7559,7 +7493,6 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 78:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7573,12 +7506,10 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 72:
 case 73:
 case 74:
@@ -7594,7 +7525,6 @@ scan+=1;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=5;
 continue;
 }
-
 case 71:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7602,7 +7532,6 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*4)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
@@ -7613,7 +7542,6 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 70:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7621,18 +7549,15 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*4)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 64:
 case 65:
 case 66:
@@ -7643,12 +7568,10 @@ scan+=1;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*4)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=5;
 continue;
 }
-
 case 60:
 case 61:
 case 63:
@@ -7663,7 +7586,6 @@ scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=6;
 continue;
 }
-
 case 56:
 case 57:
 case 59:
@@ -7673,12 +7595,10 @@ scan+=4;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=6;
 continue;
 }
-
 case 52:
 case 53:
 case 55:
@@ -7693,7 +7613,6 @@ scan+=5;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=6;
 continue;
 }
-
 case 48:
 case 49:
 case 51:
@@ -7703,12 +7622,10 @@ scan+=5;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=6;
 continue;
 }
-
 case 44:
 case 45:
 case 47:
@@ -7723,7 +7640,6 @@ scan+=1;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=6;
 continue;
 }
-
 case 40:
 case 41:
 case 43:
@@ -7733,12 +7649,10 @@ scan+=1;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*6)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=6;
 continue;
 }
-
 case 32:
 case 33:
 case 34:
@@ -7747,7 +7661,7 @@ case 36:
 case 37:
 case 38:
 case 39:
-{ s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
+{ s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw; s32 sh;
  bits<<=1;size=M2C_FIELD(arg0,u32**,0x990)[bits>>25];
  M2C_FIELD(arg1,s32*,0)=size&255;
  if((s32)(size&255)!=64){
@@ -7755,8 +7669,8 @@ case 39:
    M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
    bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,8)=bits&1;
-     }else{M2C_FIELD(arg1,s32*,0xc)=20;
-  M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
+        }else{M2C_FIELD(arg1,s32*,0xc)=20;
+    M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
  value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
@@ -7773,7 +7687,6 @@ scan+=M2C_FIELD(arg1,s32*,0)+1;raw=*(u8 *)scan;index=(s8)raw;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 continue;
 }
-
 case 30:
 case 31:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7787,7 +7700,6 @@ scan+=6;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 28:
 case 29:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7796,12 +7708,10 @@ scan+=6;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 26:
 case 27:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7815,7 +7725,6 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 24:
 case 25:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7824,12 +7733,10 @@ scan+=2;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*4)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 22:
 case 23:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7843,7 +7750,6 @@ scan+=7;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 20:
 case 21:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7852,12 +7758,10 @@ scan+=7;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 18:
 case 19:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7871,7 +7775,6 @@ scan+=8;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 16:
 case 17:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -7880,12 +7783,10 @@ scan+=8;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
 continue;
 }
-
 case 15:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7898,7 +7799,6 @@ scan+=9;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 14:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7906,12 +7806,10 @@ scan+=9;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 13:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7924,7 +7822,6 @@ scan+=1;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 12:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7932,12 +7829,10 @@ scan+=1;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*8)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 11:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7950,7 +7845,6 @@ scan+=10;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 10:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7958,12 +7852,10 @@ scan+=10;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 9:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7976,7 +7868,6 @@ scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 8:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -7984,12 +7875,10 @@ scan+=3;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  factor=(M2C_FIELD(arg1,s32*,0x24)*4)*M2C_FIELD(arg1,u8**,0x20)[index];quant=factor>>4;factor=quant-1;quant=factor|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
 continue;
 }
-
 case 4:case 5:case 6:case 7:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
 bits<<=1;
@@ -8007,10 +7896,9 @@ scan+=M2C_FIELD(arg1,s32*,0)+1;raw=*(u8 *)scan;index=(s8)raw;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 len=M2C_FIELD(arg1,s32*,0xc);
-count+=len; if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=len;
+ count+=len; if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=len;
 continue;
 }
-
 case 2:
 case 3:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -8030,7 +7918,6 @@ scan+=M2C_FIELD(arg1,s32*,0)+1;raw=*(u8 *)scan;index=(s8)raw;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 continue;
 }
-
 case 1:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  M2C_FIELD(arg1,s32*,0xc)=13;
@@ -8049,24 +7936,23 @@ scan+=M2C_FIELD(arg1,s32*,0)+1;raw=*(u8 *)scan;index=(s8)raw;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 continue;
 }
-
-  case 0:
+case 0:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
-   bits<<=1;
-   if(bits>>24){M2C_FIELD(arg1,s32*,0xc)=14;bits>>=19;value=M2C_FIELD(arg0,s16**,0x99c)[bits>>1];}
-   else {
-    bits<<=8;
-    if((s32)bits<0){M2C_FIELD(arg1,s32*,0xc)=15;bits=(bits>>26)&31;value=M2C_FIELD(arg0,s16**,0x9a0)[bits>>1];}
-    else {bits<<=1;
-     if((s32)bits<0){M2C_FIELD(arg1,s32*,0xc)=16;bits=(bits>>26)&31;value=M2C_FIELD(arg0,s16**,0x9a4)[bits>>1];}
-     else {M2C_FIELD(arg1,s32*,0xc)=17;bits=(bits>>25)&31;value=M2C_FIELD(arg0,s16**,0x9a8)[bits>>1];}
-    }
-   }
-   len=M2C_FIELD(arg1,s32*,0xc);
-   M2C_FIELD(arg1,s32*,0)=value&255;
-   M2C_FIELD(arg1,s32*,4)=(s8)((u32)value>>8);
-   M2C_FIELD(arg1,s32*,8)=bits&1;
-   count+=len; if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=len;
+ bits<<=1;
+ if(bits>>24){M2C_FIELD(arg1,s32*,0xc)=14;bits>>=19;value=M2C_FIELD(arg0,s16**,0x99c)[bits>>1];}
+ else {
+  bits<<=8;
+  if((s32)bits<0){M2C_FIELD(arg1,s32*,0xc)=15;bits=(bits>>26)&31;value=M2C_FIELD(arg0,s16**,0x9a0)[bits>>1];}
+  else {bits<<=1;
+   if((s32)bits<0){M2C_FIELD(arg1,s32*,0xc)=16;bits=(bits>>26)&31;value=M2C_FIELD(arg0,s16**,0x9a4)[bits>>1];}
+   else {M2C_FIELD(arg1,s32*,0xc)=17;bits=(bits>>25)&31;value=M2C_FIELD(arg0,s16**,0x9a8)[bits>>1];}
+  }
+ }
+ len=M2C_FIELD(arg1,s32*,0xc);
+ M2C_FIELD(arg1,s32*,0)=value&255;
+ M2C_FIELD(arg1,s32*,4)=(s8)((u32)value>>8);
+ M2C_FIELD(arg1,s32*,8)=bits&1;
+ count+=len; if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=len;
 scan+=M2C_FIELD(arg1,s32*,0)+1;raw=*(u8 *)scan;index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  magnitude=M2C_FIELD(arg1,s32*,4)*2;scale=M2C_FIELD(arg1,s32*,0x24);factor=magnitude*scale;
@@ -8076,7 +7962,6 @@ scan+=M2C_FIELD(arg1,s32*,0)+1;raw=*(u8 *)scan;index=(s8)raw;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 continue;
 }
-
 case 254:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -8093,9 +7978,8 @@ raw=((u8 *)scan)[2];index=(s8)raw;
  quant=-quant;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
-goto finish;
+ goto finish;
 }
-
 case 250:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -8109,12 +7993,10 @@ raw=((u8 *)scan)[2];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
-goto finish;
+ goto finish;
 }
-
 case 240:
 case 241:
 case 242:
@@ -8132,9 +8014,8 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  quant=-quant;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=5;
-goto finish;
+ goto finish;
 }
-
 case 222:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -8142,7 +8023,6 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 raw=((u8 *)scan)[2];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
@@ -8151,9 +8031,8 @@ raw=((u8 *)scan)[2];index=(s8)raw;
  quant=-quant;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
-goto finish;
+ goto finish;
 }
-
 case 218:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -8161,18 +8040,15 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
 raw=((u8 *)scan)[2];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
-goto finish;
+ goto finish;
 }
-
 case 208:
 case 209:
 case 210:
@@ -8187,81 +8063,15 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=5;
-goto finish;
+ goto finish;
 }
-
-case 128:
-case 129:
-case 130:
-case 131:
-case 132:
-case 133:
-case 134:
-case 135:
-case 136:
-case 137:
-case 138:
-case 139:
-case 140:
-case 141:
-case 142:
-case 143:
-case 144:
-case 145:
-case 146:
-case 147:
-case 148:
-case 149:
-case 150:
-case 151:
-case 152:
-case 153:
-case 154:
-case 155:
-case 156:
-case 157:
-case 158:
-case 159:
-case 160:
-case 161:
-case 162:
-case 163:
-case 164:
-case 165:
-case 166:
-case 167:
-case 168:
-case 169:
-case 170:
-case 171:
-case 172:
-case 173:
-case 174:
-case 175:
-case 176:
-case 177:
-case 178:
-case 179:
-case 180:
-case 181:
-case 182:
-case 183:
-case 184:
-case 185:
-case 186:
-case 187:
-case 188:
-case 189:
-case 190:
-case 191:
+case 128: case 129: case 130: case 131: case 132: case 133: case 134: case 135: case 136: case 137: case 138: case 139: case 140: case 141: case 142: case 143: case 144: case 145: case 146: case 147: case 148: case 149: case 150: case 151: case 152: case 153: case 154: case 155: case 156: case 157: case 158: case 159: case 160: case 161: case 162: case 163: case 164: case 165: case 166: case 167: case 168: case 169: case 170: case 171: case 172: case 173: case 174: case 175: case 176: case 177: case 178: case 179: case 180: case 181: case 182: case 183: case 184: case 185: case 186: case 187: case 188: case 189: case 190: case 191:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
-count+=2; if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=2;
-goto finish;
+ count+=2; if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=2;
+ goto finish;
 }
-
 case 120:
 case 121:
 case 122:
@@ -8275,9 +8085,8 @@ raw=((u8 *)scan)[2];index=(s8)raw;
  quant=-quant;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=6;
-goto finish;
+ goto finish;
 }
-
 case 104:
 case 105:
 case 106:
@@ -8288,12 +8097,10 @@ raw=((u8 *)scan)[2];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=6;
-goto finish;
+ goto finish;
 }
-
 case 92:
 case 93:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -8305,9 +8112,8 @@ raw=((u8 *)scan)[3];index=(s8)raw;
  quant=-quant;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
-goto finish;
+ goto finish;
 }
-
 case 84:
 case 85:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -8316,12 +8122,10 @@ raw=((u8 *)scan)[3];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
-goto finish;
+ goto finish;
 }
-
 case 76:
 case 77:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -8333,9 +8137,8 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  quant=-quant;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
-goto finish;
+ goto finish;
 }
-
 case 68:
 case 69:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
@@ -8344,12 +8147,10 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*4)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=7;
-goto finish;
+ goto finish;
 }
-
 case 62:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -8360,9 +8161,8 @@ raw=((u8 *)scan)[4];index=(s8)raw;
  quant=-quant;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
-goto finish;
+ goto finish;
 }
-
 case 58:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -8370,12 +8170,10 @@ raw=((u8 *)scan)[4];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
-goto finish;
+ goto finish;
 }
-
 case 54:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -8386,9 +8184,8 @@ raw=((u8 *)scan)[5];index=(s8)raw;
  quant=-quant;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
-goto finish;
+ goto finish;
 }
-
 case 50:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -8396,12 +8193,10 @@ raw=((u8 *)scan)[5];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*2)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
-goto finish;
+ goto finish;
 }
-
 case 46:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -8412,9 +8207,8 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  quant=-quant;
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
-goto finish;
+ goto finish;
 }
-
 case 42:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
  count+=8;
@@ -8422,20 +8216,19 @@ raw=((u8 *)scan)[1];index=(s8)raw;
  M2C_FIELD(arg1,s32*,0x14)=index;
  dest=M2C_FIELD(arg1,s16**,0x1c)+index;
  quant=((((M2C_FIELD(arg1,s32*,0x24)*6)*M2C_FIELD(arg1,u8**,0x20)[index])>>4)-1)|1;
- 
  *dest=(quant*M2C_FIELD(arg0,s16**,0x9b4)[index]+0x400)>>11;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}else current<<=8;
-goto finish;
+ goto finish;
 }
 default:goto finish;
 }}
 finish:
-value=M2C_FIELD(arg1,s32*,0x14);if(value!=M2C_FIELD(arg1,s32*,0x10))value=-value;M2C_FIELD(arg1,s32*,0x14)=value;
- M2C_FIELD(arg0,u32*,0x980)=current;
- M2C_FIELD(arg0,u32*,0x984)=next;
- M2C_FIELD(arg0,s32*,0x988)=count;
- M2C_FIELD(arg0,u32**,0x98c)=stream;
- return M2C_FIELD(arg1,s32*,0x14);
+ value=M2C_FIELD(arg1,s32*,0x14);if(value!=M2C_FIELD(arg1,s32*,0x10))value=-value;M2C_FIELD(arg1,s32*,0x14)=value;
+  M2C_FIELD(arg0,u32*,0x980)=current;
+  M2C_FIELD(arg0,u32*,0x984)=next;
+  M2C_FIELD(arg0,s32*,0x988)=count;
+  M2C_FIELD(arg0,u32**,0x98c)=stream;
+  return M2C_FIELD(arg1,s32*,0x14);
 }
  #pragma use_lmw_stmw reset
 #pragma cplusplus reset
