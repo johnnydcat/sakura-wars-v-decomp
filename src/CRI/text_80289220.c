@@ -57,15 +57,6 @@ typedef struct Fn8023FF6CQuad { s32 x, y, z, w; } Fn8023FF6CQuad;
 #pragma always_inline on
 static inline void CriSetEntryActive(void *entry) { M2C_FIELD(entry,s32*,0x50)=1; }
 static inline void CriSetReady(void *h, u8 v) { M2C_FIELD(h,u8*,2)=v; }
-static inline void CriStartRead8028B088(void *h, s32 len, s32 id, s32 user) {
-    M2C_FIELD(h, s32 *, 0x20) = len;
-    M2C_FIELD(h, s16 *, 0x38) = 2;
-    M2C_FIELD(h, s16 *, 0x36) = 1;
-    M2C_FIELD(h, s32 *, 0x24) = 0;
-    M2C_FIELD(h, s32 *, 0x28) = 0;
-    M2C_FIELD(h, s32 *, 0x2C) = id;
-    M2C_FIELD(h, s32 *, 0x30) = user;
-}
 static inline void CriBuildColorTab8024B7D4(f32 *a, f32 *b, f32 *c, f32 *m, f32 **out, const f32 *k) {
  s32 i;
  for(i=0;i<256;i++) {
