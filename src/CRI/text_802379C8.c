@@ -4301,6 +4301,8 @@ void fn_8023A540(void);
 #pragma cplusplus off
 void fn_8023A540(void);
 #pragma cplusplus reset
+#pragma push
+#pragma global_optimizer off
 void fn_8023A540(void) {
     void fn_8023AD04(s32 *, s32 *);
     void fn_8023B088(s32 *, s32 *);
@@ -4313,21 +4315,22 @@ void fn_8023A540(void) {
     extern s32 lbl_80454C08[];
     extern const s32 lbl_803CC728[];
     s32 spC = lbl_803CC728[0];
-    u32 sp8 = (u32) lbl_803CC728[0];
+    s32 sp8 = lbl_803CC728[0];
 
     if (lbl_80454C08[0] == 0) {
-        fn_8023B088(&spC, (s32 *) &sp8);
-        fn_8023BF6C(spC, (s32) sp8);
-        fn_8023B0B4(&spC, (s32 *) &sp8);
-        fn_8023BF70(spC, (s32) sp8);
-        fn_80238448(&spC, (s32 *) &sp8);
-        fn_8023BF7C(spC, (s32) sp8);
-        fn_8023AD04(&spC, (s32 *) &sp8);
-        fn_8023BF80(spC, (s32) sp8);
+        fn_8023B088(&spC, &sp8);
+        fn_8023BF6C(spC, sp8);
+        fn_8023B0B4(&spC, &sp8);
+        fn_8023BF70(spC, sp8);
+        fn_80238448(&spC, &sp8);
+        fn_8023BF7C(spC, sp8);
+        fn_8023AD04(&spC, &sp8);
+        fn_8023BF80(spC, sp8);
         fn_8023BF84();
     }
     lbl_80454C08[0] += 1;
 }
+#pragma pop
 #pragma cplusplus off
 void fn_8023A5EC(void);
 #pragma cplusplus reset
@@ -4854,15 +4857,13 @@ void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2);
 void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  s32 first,second,total;
- if(arg0==0) return;
- {
+ if(arg0!=0) {
  memset((void *)arg0,0,0x2C);
  M2C_FIELD(arg0,s32 *,0x10)=0;
  M2C_FIELD(arg0,s32 *,4)=arg1;
  first=M2C_FIELD(*(void **)arg1,s32 (**)(s32,s32),0x24)(arg1,0);
  second=M2C_FIELD(*(void **)arg1,s32 (**)(s32,s32),0x24)(arg1,1);
- total=second;
- total+=first;
+ total=second+first;
  M2C_FIELD(arg0,s32 *,0x18)=total/4;
  M2C_FIELD(arg0,s32 *,0x24)=0;
  M2C_FIELD(arg0,s32 *,0x1C)=0;
@@ -5310,6 +5311,11 @@ void fn_8023C20C(s32 arg0) {
         memset((u8 *) arg0 + 0x3BC, 0, 8);
     }
 }
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CriSetFlag8023C3CC(u8 *p, u8 v) { p[0x349] = v; }
+#pragma pop
 #pragma push
 #pragma scheduling 604
 #pragma cplusplus off
