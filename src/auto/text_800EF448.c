@@ -218,7 +218,6 @@ static inline Vec4f_ED64 ActorPositionFC6F0(void *obj) {
  pos.v[3]=M2C_FIELD(obj,f32*,0xC8);
  return pos;
 }
-static inline void CopyVec4FC6F0(Vec4f_ED64 *d, const Vec4f_ED64 *s) { *d = *s; }
 extern const Vec4f_ED64 lbl_803BD4D0;
 extern f32 lbl_80572988, lbl_8057298C;
 
