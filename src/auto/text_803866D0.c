@@ -3684,6 +3684,7 @@ void fn_8038D0F4(void *arg0) {
 #pragma scheduling 7400
 typedef void Ret8038D124;
 #pragma scheduling 750
+#pragma push
 #pragma use_lmw_stmw on
 #pragma push
 #pragma scheduling 601
