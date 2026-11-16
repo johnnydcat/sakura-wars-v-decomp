@@ -7320,8 +7320,7 @@ u8 *g=lbl_8046E730;
 u8 *constants=lbl_803CFC88;
 void *obj;
 s32 *cfg;
-s32 *err;
-#pragma opt_propagation off
+u8 *err;
 if(!arg0) {fn_8024E658((s32)lbl_803CFFB0);return;}
 obj=M2C_FIELD(g,void **,8);
 if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+4);
@@ -7339,7 +7338,7 @@ fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
 fn_8022CDB0();fn_802426C4();fn_802418A4();fn_80243A18();
-if(fn_8024E7F0()!=0) {err=(s32 *)(g+16); err[0x68/4]=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
+if(fn_8024E7F0()!=0) {err=(u8 *)((u32)g+0x10); M2C_FIELD(err,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
 fn_80251C54(cfg);
 lbl_80471D8C=0;
 if(fn_80251E80((s32)(M2C_FIELD(constants,f32 *,0x320)* *(f32 *)config+M2C_FIELD(constants,f32 *,0x31C)))!=0) fn_8024E658((s32)(lbl_803CFFB0+0x4C));
@@ -7354,7 +7353,6 @@ fn_8024E5B4((s32)fn_80253E64,0,(s32)(lbl_803CFFB0+0x93));
 M2C_FIELD(g,s32 *,0)++;
 obj=M2C_FIELD(g,void **,8);
 if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+0x6C);
-#pragma opt_propagation reset
 }
 #pragma pop
 
@@ -9822,12 +9820,10 @@ void fn_80256028(s32 arg0);
 #pragma push
 #pragma global_optimizer off
 void fn_80256028(s32 arg0) {
-#pragma global_optimizer on
-    s32 mode;
+    s32 mode = 4;
+    CriEntries56080 entries;
     s32 buffer;
-    struct { s32 *p; } entries;
 
-    mode = 4;
     entries.p = (s32 *)(arg0 + 0xAD8);
     buffer = arg0 + 0x380;
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
@@ -9846,7 +9842,6 @@ void fn_80256028(s32 arg0) {
     entries.p[7] = 8;
     entries.p[9] = 8;
     entries.p[11] = 8;
-#pragma global_optimizer reset
 }
 #pragma pop
 #pragma pop
@@ -13052,6 +13047,7 @@ void fn_8025AF9C(void *arg0) {
     b=M2C_FIELD(arg0,u8**,0x28);
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
+#pragma opt_lifetimes off
     for(count=0;count<8;count++) {
         s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
         s32 a0=a[0], b0=b[0];
@@ -13071,6 +13067,7 @@ void fn_8025AF9C(void *arg0) {
              | __rlwimi(((p5+2)<<14)&0xFF0000,p4+2,22,0,7);
         a+=stride; b+=stride; out+=2;
     }
+#pragma opt_lifetimes reset
 }
 #pragma use_lmw_stmw reset
 #pragma pop
@@ -13117,7 +13114,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(lbl_80472390);
+    fn_8025C3FC(&lbl_80472390);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -16899,3 +16896,5 @@ extern s32 lbl_8048A02C;
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
+u8 lbl_8046E730[0x10];
+u8 lbl_8046E740[720];
