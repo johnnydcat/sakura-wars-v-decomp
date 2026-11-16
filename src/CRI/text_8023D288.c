@@ -10786,7 +10786,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  OSResumeThread((u8 *)p+0x78);
  while(p[0x9D4/4]==0) OSResumeThread((u8 *)p+0x78);
- if(ThreadStateStateAuto80249608((struct ThreadState80249608 *)((u8 *)p+0x10))!=0x10) {
+   if(ThreadStateAtInline80249608((u8 *)p+0x10)!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
