@@ -5,9 +5,6 @@
 static inline u32 SwapU32(u32 v) {
  return __lwbrx(&v, 0);
 }
-static inline void StoreSwap(u32 *dst, u32 v) {
- *dst = __lwbrx(&v, 0);
-}
 
 typedef struct {
     u8 pad0[8];
