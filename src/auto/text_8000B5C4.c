@@ -9,6 +9,16 @@ static inline void PrintXY8006E780(f32 y, f32 x, char *base, f32 a, f32 b) {
     fn_8039F0F0(x, y, base, a, b);
 }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void Copy4F8006164C(void *dst, const void *src) {
+    M2C_FIELD(dst, f32 *, 0x0) = M2C_FIELD(src, f32 *, 0x0);
+    M2C_FIELD(dst, f32 *, 0x4) = M2C_FIELD(src, f32 *, 0x4);
+    M2C_FIELD(dst, f32 *, 0x8) = M2C_FIELD(src, f32 *, 0x8);
+    M2C_FIELD(dst, f32 *, 0xC) = M2C_FIELD(src, f32 *, 0xC);
+}
+#pragma pop
 typedef void Ret803A0F2C;
 #pragma push
 #pragma dont_inline off
