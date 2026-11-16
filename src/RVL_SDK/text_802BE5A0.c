@@ -1596,8 +1596,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  u16 table0[3],table1[3],x[3],y[3];
  u8 *base=(u8*)lbl_804A6778;
  s32 i,j;
- register u8 *info;
- u16 *v;u8 *out;
+ u16 *v;u8 *info;u8 *out;
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
@@ -4318,6 +4317,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  if(arg2[0x28]!=p[0x8c1]){arg2[0x28]=p[0x8c1];M2C_FIELD(arg2,s8*,0x29)=-4;}
  OSRestoreInterrupts(level);
 }
+#pragma optimization_level reset
 #pragma pop
 
 #pragma global_optimizer off
