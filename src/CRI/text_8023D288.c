@@ -4639,25 +4639,16 @@ void fn_8023F7E4(void *object);
 #pragma cplusplus off
 void fn_8023F7E4(void *object);
 #pragma cplusplus reset
-s32 fn_80308C10(void *);
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 CriLockedCall8023F7E4(u8 *sub, void *h) { s32 r; M2C_FIELD(sub,s32*,8)=1; r=fn_80308C10((u8*)h+0x28); M2C_FIELD(sub,s32*,8)=0; return r; }
-static inline void CriClearFlag8023F7E4(u8 *sub) { M2C_FIELD(sub,u8*,4)=0; }
-#pragma pop
 void fn_8023F7E4(void *object) {
 #pragma opt_lifetimes on
 extern u8 lbl_804552B8[], lbl_803CD380[];
 u32 OSGetTick(void);
 void fn_803087A0(void);
-s32 fn_80308C10(void *);
 void *arg0=object;
 u32 wrap, elapsed, now;
 u32 start;
 u8 *p=lbl_804552B8;
 u8 *msg;
-u8 *sub;
 s32 result;
 void (*cb)(s32,u8*,void*);
 if (!arg0) {
@@ -4666,9 +4657,7 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=lbl_804552B8+12; M2C_FIELD(sub,s32*,8)=1;
-result=fn_80308C10((u8*)arg0+0x28);
-M2C_FIELD(sub,s32*,8)=0;
+result=CriLockedCall8023F7E4(lbl_804552B8+12,arg0);
 if(result<0) {
 msg=lbl_803CD380+0x16f;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -4688,7 +4677,7 @@ if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; sub=lbl_804552B8+12; M2C_FIELD(sub,u8*,4)=0;
+M2C_FIELD(arg0,u8*,2)=0; CriClearFlag8023F7E4(lbl_804552B8+12);
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
