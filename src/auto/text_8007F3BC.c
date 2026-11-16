@@ -25,6 +25,13 @@ static inline void SetVec8007F3BC(Vec3 *dst, s32 x, s32 y, s32 z) {
     dst->z = z;
 }
 
+static inline void SetEnt8007F3BC(Ent8007F3BC *dst, s32 x, s32 y, s32 z) {
+    s32 t = x;
+    dst->v.y = y;
+    dst->v.x = t;
+    dst->v.z = z;
+}
+
 #pragma opt_common_subs on
 #pragma opt_common_subs on
 #pragma opt_common_subs on
