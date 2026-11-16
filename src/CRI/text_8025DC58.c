@@ -7753,8 +7753,8 @@ case 39:
  M2C_FIELD(arg1,s32*,0)=size&255;
  if((s32)(size&255)!=64){
      M2C_FIELD(arg1,s32*,0xc)=size>>16;
-   bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
+   bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,8)=bits&1;
  }else{M2C_FIELD(arg1,s32*,0xc)=20;
  M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
