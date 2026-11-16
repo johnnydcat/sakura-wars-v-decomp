@@ -2029,9 +2029,6 @@ fn_802E1240(fn_802D0620);
 #pragma scheduling reset
 #pragma scheduling 7400
 
-extern u8 lbl_80419158[];
-static inline u32 SrcBase802D09A0(u8 *b) { return (u32)b + 0xE8; }
-
 #pragma opt_lifetimes reset
 #pragma scheduling reset
 void fn_802D09A0(s32 arg0) {
@@ -2049,7 +2046,7 @@ fn_802D33E0((s32)(base+0x8F8));
 if(arg0) {
 n=(u32)lbl_805703D0<251?(u32)lbl_805703D0:251;
 msg[0]=lbl_805703C8; msg[1]=(u32)lbl_805703C8>>8; msg[2]=(u32)lbl_805703C8>>16; msg[3]=(u32)lbl_805703C8>>24;
-for(index.value=0;index.value<n;index.value++) msg[index.value+4]=((u8 *)(index.value+((u32)base+0xE8)))[8];
+for(index.value=0;index.value<n;index.value++) msg[index.value+4]=((u8 *)(index.value+SrcBase802D09A0(base)))[8];
 lbl_805703CC=n;
 fn_802D33E0((s32)(base+0x8D8),n);
 fn_802E223C(0xFC4C,(u8)(n+4),msg,(void (*)(void))fn_802D0740);
