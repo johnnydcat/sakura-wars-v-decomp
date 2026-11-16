@@ -3688,6 +3688,7 @@ typedef void Ret8038D124;
 #pragma use_lmw_stmw on
 #pragma push
 #pragma scheduling 601
+#pragma peephole on
 Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038C8B4();
