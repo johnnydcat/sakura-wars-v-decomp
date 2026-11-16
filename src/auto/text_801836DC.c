@@ -23556,8 +23556,6 @@ void fn_801B0EA0(u8 *arg0) {
     }
 }
 
-#pragma push
-#pragma global_optimizer off
 #pragma opt_strength_reduction off
 s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_801B39C0(s32, s32);
@@ -25521,10 +25519,10 @@ void fn_80362410(void*,s32,s32);
 M2C_UNK fn_80362950(s32); M2C_UNK fn_80362968(s32);
 void fn_8036FED8(s32,s32);
 DrawQuad v;
-u32 colors[2];
+
 u32 a,b,c,d,e,f,g,h,j,k,l,m;
 u32 *table,*color;
-s32 n;
+s32 i,n;
 void *ctx,*mat,*other;
 f32 left,top,z,y0,y1,dt,zz;
 f32 width;
@@ -25540,10 +25538,9 @@ fn_8036FED8(M2C_FIELD(arg0,s32*,0x7C),1);fn_80362968(lbl_805709A0);
 left=lbl_805736E0+M2C_FIELD(arg0,f32*,0x84);
 top=lbl_805736E4+M2C_FIELD(arg0,f32*,0x88);
 right[0]=lbl_805736EC+left;bottom[0]=lbl_805736E0+top;
-colors[0]=lbl_805736D8;colors[1]=lbl_805736DC;
+{ u32 colors[2]={0xFF16291C,0xFF1B1B3E};
 step[0]=lbl_805736E8;
-color=colors;
-{ s32 i=0;
+color=colors;i=0;
 do {
 z=M2C_FIELD(arg0,f32*,0xA0);y0=10.0f*(f32)i+top;y1=10.0f*(f32)i+bottom[0];
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
