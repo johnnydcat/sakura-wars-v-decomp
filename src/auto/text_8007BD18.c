@@ -34,26 +34,24 @@ typedef struct { s32 unk00, unk04; DstRecord8007 d[10]; InitRecord8007 tail; } D
 typedef struct { u8 pad[0x160]; InitRecord8007 s[10]; } Src8007;
 
 #pragma use_lmw_stmw on
-#pragma optimization_level 3
-#pragma cplusplus off
-#pragma use_lmw_stmw on
+#pragma optimization_level 4
 void fn_8007BD18(void) {
-    extern const PtmfConst lbl_803C9750;
-
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x8) = lbl_803E8840_ptmf160;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x1C) = lbl_803E8840_ptmf16C;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x30) = lbl_803E8840_ptmf178;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x44) = lbl_803E8840_ptmf184;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x58) = lbl_803E8840_ptmf190;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x6C) = lbl_803E8840_ptmf19C;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x80) = lbl_803E8840_ptmf1A8;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0x94) = lbl_803E8840_ptmf1B4;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0xA8) = lbl_803E8840_ptmf1C0;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0xBC) = lbl_803E8840_ptmf1CC;
-    *(PtmfConst *)((u8 *)lbl_803E8840 + 0xD0) = lbl_803C9750;
+extern const PtmfConst lbl_803C9750[1];
+PtmfConst tail[1];
+tail[0]=lbl_803C9750[0];
+*(PtmfConst *)((u8 *)lbl_803E8840 + 8) = lbl_803E8840_ptmf160;
+*(PtmfConst *)((u8 *)lbl_803E8840 + 28) = lbl_803E8840_ptmf16C;
+*(PtmfConst *)((u8 *)lbl_803E8840 + 48) = lbl_803E8840_ptmf178;
+*(PtmfConst *)((u8 *)lbl_803E8840 + 68) = lbl_803E8840_ptmf184;
+*(PtmfConst *)((u8 *)lbl_803E8840 + 88) = lbl_803E8840_ptmf190;
+*(PtmfConst *)((u8 *)lbl_803E8840 + 108) = lbl_803E8840_ptmf19C;
+*(PtmfConst *)((u8 *)lbl_803E8840 + 128) = lbl_803E8840_ptmf1A8;
+*(PtmfConst *)((u8 *)lbl_803E8840 + 148) = lbl_803E8840_ptmf1B4;
+*(PtmfConst *)((u8 *)lbl_803E8840 + 168) = lbl_803E8840_ptmf1C0;
+*(PtmfConst *)((u8 *)lbl_803E8840 + 188) = lbl_803E8840_ptmf1CC;
+*(PtmfConst *)((u8 *)lbl_803E8840 + 0xD0) = tail[0];
 }
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
 
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
