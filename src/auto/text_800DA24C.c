@@ -5993,11 +5993,11 @@ extern "C" void fn_800DD498(void *arg0) {
     case 6:
         if (fn_800D657C() != 0) {
             if (fn_8000C308() != 0) {
-                SetStateDA7B8(arg0, (const Triple *)&lbl_803ED928);
+                SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED928);
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
-            SetStateDA7B8(arg0, (const Triple *)&lbl_803ED934);
+            SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED934);
             break;
         }
         delta = 0;
@@ -6071,23 +6071,23 @@ extern "C" void fn_800DD498(void *arg0) {
                 switch (id) {
                 case 0:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)&lbl_803ED940);
+                    SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED940);
                     break;
                 case 1:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)&lbl_803ED94C);
+                    SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED94C);
                     break;
                 case 2:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)&lbl_803ED958);
+                    SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED958);
                     break;
                 case 3:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)&lbl_803ED964);
+                    SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED964);
                     break;
                 case 4:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)&lbl_803ED970);
+                    SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED970);
                     break;
                 }
             } else {
@@ -9160,6 +9160,10 @@ extern "C" void fn_800E4040(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+extern "C" static inline void *FindChunk800E4204(void *arg0, u32 tag) {
+void *file=M2C_FIELD(arg0,void**,0xc0);
+return ((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),tag,M2C_FIELD(file,s32*,0x4c));
+}
 extern "C" void fn_800E4204(void *arg0) {
 s32 fn_80010E2C(s32,s32);
 void *fn_8000D760(s32);
@@ -9649,6 +9653,8 @@ void fn_800E58E8(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma push
+#pragma opt_lifetimes off
 void fn_800E597C(void *arg0) {
     struct Item { s16 id; s16 unk2; s16 val; u8 pad[8]; };
     void fn_8009429C(void *, s32 *);
@@ -9725,6 +9731,7 @@ void fn_800E597C(void *arg0) {
         break;
     }
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 
 void fn_800E5B48(void *arg0) {
@@ -9789,7 +9796,7 @@ void fn_800E5C68(s32 arg0) {
 
     e = &lbl_803BB5B8[arg0];
     n = (e->count + 8) / 9;
-    ReportName800E5C68(lbl_803F7308[arg0]);
+    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
     for (i = 0; i < n; i++) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
@@ -13110,7 +13117,7 @@ extern M2C_UNK lbl_803BC040[18];
 extern const u32 lbl_803BBFBC[];
 extern u8 *lbl_803F77F0[];
 M2C_UNK fn_8037EEDC(s32,u8,s32);
-u8 n; s32 i; u8 k; s32 r; s32 j; u32 c; u32 carryCount; s32 m; u8 q;
+s32 i; u8 k; u8 n; s32 r; s32 j; u32 c; u32 carryCount; s32 m; u8 q;
 if(count==0) return;
 n=lbl_803BC040[count]; fn_8037EEDC((s32)dst,0,n); k=0;
 for(i=count-1;i>=0;i--){
@@ -13568,7 +13575,7 @@ void fn_800EEAD8(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), s32 *, 0xE8) = 0x10;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), u32 *, 0xF0) |= 0x2000;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), u32 *, 0xF0) |= 0x1000;
-        for (k = 0, p = arg0; k < 6; k++, p += 4) {
+        for (k = 0, p = arg0; k != 6; p += 4, ++k) {
             obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), void **, 0x120);
             if (obj != NULL) {
 #pragma cplusplus on
