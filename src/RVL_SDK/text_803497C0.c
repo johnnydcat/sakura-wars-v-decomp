@@ -125,7 +125,7 @@ extern u32 BI2DebugFlagHolder_805706E8;
 extern u64 __OSStartTime;
 extern u8 __ArenaLo[], __ArenaHi[], _stack_addr[];
 extern char *__OSVersion;
-s32 __OSRebootParams[7];
+static s32 __OSRebootParams[7];
 static u8 lbl_804EDF60[0x20];
 static u8 lbl_804EDF80[0x30];
 typedef struct LoggingBuffersAsync { char message[256]; char header[256]; char record[256]; } LoggingBuffersAsync;
