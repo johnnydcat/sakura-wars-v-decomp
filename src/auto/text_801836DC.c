@@ -9954,8 +9954,8 @@ fn_801977C8();
 p=M2C_FIELD(arg0,void**,0x4C);
 switch(M2C_FIELD(p,s32*,0x3B4)){case 0:fn_801B1148((s32)p,16,0,-1);break;case 3:fn_801B1148((s32)p,17,0,-1);break;case 2:fn_801B1148((s32)p,18,0,-1);break;}
 if(Actor_IsOne(M2C_FIELD(arg0,void**,0x4C)))M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),u32*,0xB0)|=0x08000000;
-stage=lbl_8056FFBC; M2C_FIELD(stage,s32*,0xBB0)=0;
-list=(void**)((u8*)stage+0xBB4);count=(u32*)(list-1);
+stage=lbl_8056FFBC;
+count=(u32*)((u8*)stage+0xBB4); *--count=0; list=(void**)stage; list+=0x2ED;
 M2C_FIELD(lbl_8056FFBC,s32*,0xD40)=arg1;
 if(!target)return;
 p=M2C_FIELD(arg0,void**,0x4C);
@@ -18532,7 +18532,6 @@ void *vertices;
 s32 i;
 u8 *arg0=(u8*)input;
 const u32 *indices;
-void *vi;
 u32 color;
 struct {s32 n;} loop;
 u32 index;
@@ -18573,12 +18572,11 @@ delta=increment*depth;
 t=one-pos;
 z=t*depth;
 if(((s32 (*)(void*))fn_801A6F24)(arg0)){color1=0xFFFF8000;color2=0x72FF8000;}else{color1=0xFFBFBFBF;color2=color1;}
+state=(void*)lbl_805709A0;
 alpha=lbl_805735AC;
-vi=(void*)lbl_805709A0;
-state=M2C_FIELD(vi,void**,0x120);
-saved=M2C_FIELD(state,u16*,0x42);
-fn_80362BB0((s32)vi);
-M2C_FIELD(M2C_FIELD(vi,void**,0x120),u16*,0x42)=7000;
+saved=M2C_FIELD(M2C_FIELD(state,void**,0x120),u16*,0x42);
+fn_80362BB0((s32)state);
+M2C_FIELD(M2C_FIELD(state,void**,0x120),u16*,0x42)=7000;
 fn_80362950(lbl_805709A0);
 fn_8039E28C(fn_80362980(lbl_805709A0));
 ((void (*)(void))fn_8036E2B0)();
@@ -21682,7 +21680,7 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
         n1 = M2C_FIELD(tbl, u32 *, 0xB7C);
         idx1 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n1, stage), StageEntryCountB_801AD3F0(tbl, n1, stage), M2C_FIELD(sys, u32 *, 0x14));
         n2 = M2C_FIELD(tbl, u32 *, 0xB7C);
-        idx2 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n2, stage), StageEntryCountB_801AD3F0(tbl, n2, stage), M2C_FIELD(ctx, s32 *, 8));
+        idx2 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n2, stage), StageEntryCountB_801AD3F0(tbl, n2, stage), M2C_FIELD(ctx, u32 *, 8));
         if (idx1 >= 0 && (u32)idx1 < M2C_FIELD(arg0, u32 *, 0x14C)) {
             s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx1];
             void *cam;
@@ -32533,12 +32531,12 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x350)--;
 {u32 k;u32 off;void *q;u32 m,j;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x350);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x1C4))break;
-for(j=k;j<m;j++)M2C_FIELD(arg0,struct ShiftA**,0x48)->a[j]=M2C_FIELD(arg0,struct ShiftA**,0x48)->a[j+1];}
+for(j=k;j<m;j++){struct ShiftA *table=M2C_FIELD(arg0,struct ShiftA**,0x48);table->a[j]=table->a[j+1];}}
 if(M2C_FIELD(obj,s32*,0x4A4)>=0){M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x1C0)--;
 {u32 k;u32 off;void *q;u32 m,j;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x1C0);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x34))break;
-for(j=k;j<m;j++)M2C_FIELD(arg0,struct ShiftB**,0x48)->a[j]=M2C_FIELD(arg0,struct ShiftB**,0x48)->a[j+1];}
+for(j=k;j<m;j++){struct ShiftB *table=M2C_FIELD(arg0,struct ShiftB**,0x48);table->a[j]=table->a[j+1];}}
 if(obj)((ActorVt*)obj)->v11();
 }}}
 #pragma opt_lifetimes reset
