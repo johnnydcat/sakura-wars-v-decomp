@@ -1466,7 +1466,6 @@ void fn_80368624(void *arg0, s32 x, s32 y, s32 *rect) {
 
 #pragma scheduling 7400
 void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
-#pragma scheduling off
     extern f32 lbl_805756A8;
     extern const f64 lbl_805756B0;
     extern const f64 lbl_805756B8;
@@ -1511,8 +1510,9 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1F4), u64 *, 0x60) & 0xA00) {
                 if (M2C_FIELD(arg0, s32 *, 0x214) != 0) {
                     f = lbl_805756A8;
-                    { s32 *page = (s32 *)((u8 *)arg0 + 0x214); *page = *page - 1; }
-                    lbl_805709D4 = lbl_805709D8 = 0;
+                    M2C_FIELD(arg0, s32 *, 0x214)--;
+                    lbl_805709D8 = 0;
+                    lbl_805709D4 = 0;
                     M2C_FIELD(arg0, f32 *, 0x218) = f;
                 }
             }
@@ -1603,7 +1603,6 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     }
 #undef PRINT
 #undef STR
-#pragma scheduling reset
 }
 #pragma scheduling reset
 
@@ -1669,7 +1668,7 @@ s32 fn_80369468(void *arg0) {
     s32 fn_80367E34(void *);
     void fn_80368114(void *, s32, s32, s32 *);
     void fn_80368624(void *, s32, s32, s32 *);
-    void fn_8036888C(void *, s32, s32, s32 *);
+    void fn_8036888C();
     M2C_UNK fn_8039F0F0(void *, ...);
     extern u8 lbl_803D89E0[];
     extern s32 lbl_805709A0;
