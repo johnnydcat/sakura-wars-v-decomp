@@ -240,14 +240,6 @@ extern s32 lbl_8044ED74;
 #pragma pop
 extern u8 *lbl_8044E838[];
 extern const u8 lbl_803D1BD8[];
-static inline void CriSetStreamParams(void *stream, s32 size, s32 base, s32 total, s8 mode) {
-    M2C_FIELD(stream, s32 *, 0x110) = size;
-    M2C_FIELD(stream, u8 *, 0xE) = 0;
-    M2C_FIELD(stream, u8 *, 0xF) = mode;
-    lbl_8044ED70 = base;
-    lbl_8044ED74 = total / 2048;
-    M2C_FIELD(stream, s32 *, 8) = 0;
-}
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
