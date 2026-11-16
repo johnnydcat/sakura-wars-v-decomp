@@ -4168,12 +4168,12 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_FIELD(p,s32*,8)=arg0->unk1A8+arg0->unk1B0*16;
  fn_8039E270(m,M2C_FIELD(arg0->unk190,s32*,0x1C));
  arg0->unk1B0++;
- mask=0xFFFF;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  child=M2C_FIELD(p,void**,8);
  bits=M2C_FIELD(arg0->unk120,u32*,0x10);
  bits=M2C_FIELD(child,u32*,8)|bits;
  M2C_FIELD(child,u32*,8)=bits;
+ mask=0xFFFF;
  flags.value=mask&M2C_FIELD(arg0->unk120,u16*,0x42);
  flags.value=M2C_FIELD(p,u32*,0)|(flags.value<<12);
  flags.value|=arg1<<28;
@@ -5358,7 +5358,7 @@ return 1;
 }
 
 #pragma push
-#pragma scheduling 602
+#pragma scheduling 7400
 s32 fn_80364F88(void *arg0, s32 arg1) {
     void fn_8037EDD0(s32, s32, s32);
     u16 a, b;
