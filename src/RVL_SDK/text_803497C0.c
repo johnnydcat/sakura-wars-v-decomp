@@ -1799,6 +1799,8 @@ s32 __OSRebootParams[7];
 static u8 DriveInfo[0x20] __attribute__((aligned(32)));
 static u8 DriveBlock[0x30];
 #pragma global_optimizer off
+#pragma push
+#pragma pool_data on
 void OSInit(void) {
  void SIInit(void);
  void __OSInitAlarm(void); void __OSInitAudioSystem(void); void __OSInitMemoryProtection(void); void __OSInitSram(void); void __OSInitSystemCall(void); void __OSThreadInit(void); void __OSInitIPCBuffer(void);
