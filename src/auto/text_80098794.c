@@ -6,7 +6,7 @@ typedef struct { u32 w[3]; u32 pad[2]; } BteDst5_98794;
 
 
 #pragma use_lmw_stmw on
-#pragma opt_propagation off
+#pragma opt_propagation on
 typedef struct { s32 x, y, z; } Vec3_80098794;
 
 extern u8 lbl_80571AE0[];
