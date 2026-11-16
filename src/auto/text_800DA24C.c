@@ -7078,9 +7078,9 @@ void fn_800DFDE0(s32 arg0) {
 }
 
 void fn_800DFDE8(s32 arg0) {
-    void fn_800DFD80();
+    void fn_800DFD80(void *, s32);
 
-    fn_800DFD80(arg0, 1);
+    fn_800DFD80((void *)arg0, 1);
 }
 
 #pragma dont_inline off
