@@ -10445,8 +10445,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -11055,6 +11055,8 @@ static inline f32 EndpointB7CC8(s32 x) {
     f32 result = x;
     return result;
 }
+#pragma opt_propagation off
+#pragma global_optimizer off
 void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK fn_80362950(void *);
     M2C_UNK fn_80362968(void *);
@@ -11163,6 +11165,8 @@ textured[2].color=textured[3].color=c1;
         i++;
     }
 #pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma opt_propagation reset
 #pragma opt_lifetimes reset
 }
 
