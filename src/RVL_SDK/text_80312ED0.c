@@ -130,6 +130,8 @@ if(stage&1) return (M2C_FIELD(orders,u32*,offset)>>15)&7;
 return (M2C_FIELD(orders,u32*,offset)>>3)&7;
 }
 static inline s32 GXHasDirtyState(void *gx) { return M2C_FIELD(gx,s32*,0x5FC); }
+#pragma push
+#pragma always_inline on
 static inline void GXFlush80313320(void *gx) {
     void fn_80313770(void);
     void fn_802D5380(void);
