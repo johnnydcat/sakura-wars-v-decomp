@@ -7,13 +7,6 @@ typedef struct CriMode56080 { s32 value; } CriMode56080;
 typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
 
-#pragma push
-#pragma dont_inline off
-static inline void FillEntries80256028(s32 *e, s32 buf) {
-    e[0] = buf; e[2] = buf; e[4] = buf; e[6] = buf; e[8] = buf; e[10] = buf;
-    e[1] = 8; e[3] = 8; e[5] = 8; e[7] = 8; e[9] = 8; e[11] = 8;
-}
-#pragma pop
 
 #pragma push
 #pragma dont_inline off
