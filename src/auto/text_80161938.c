@@ -105,6 +105,31 @@ static inline u32 *GetStageList2816(void) {
     u8 *e = FindStageEntry2816();
     return e != NULL ? M2C_FIELD(e, u32 **, 8) : NULL;
 }
+s32 fn_8019F8C0(void *);
+static inline void InitStageCursor2816(void *arg0) {
+    u32 n;
+    u32 *list;
+    u32 key;
+    s32 flag;
+    n = GetStageCount2816();
+    if (n >= 2) {
+        flag = 1;
+        if (fn_8019F8C0((u8 *)arg0 + 0x34) == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
+            flag = 0;
+        }
+        if (flag) {
+            M2C_FIELD(arg0, s32 *, 0x1F0) = 1;
+            M2C_FIELD(arg0, s32 *, 0x1F4) = 1;
+            M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
+        }
+    }
+    list = GetStageList2816();
+    key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
+    for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < n; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
+        if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
+    }
+    M2C_FIELD(arg0, u32 *, 0x1C8) = list[M2C_FIELD(arg0, u32 *, 0x1C4)];
+}
 static inline void *GetIndexedEntry76(void *list,u32 index) {
 if(index>=M2C_FIELD(M2C_FIELD(list,void**,0x14),u32*,0x18)) return NULL;
 return M2C_FIELD(list,void***,0x1C)[index];
@@ -744,7 +769,7 @@ s32 fn_8016281C(void *arg0) {
     u32 key;
     s32 flag;
     s32 state;
-    u8 *found;
+    u32 n;
 
     res = GetResource2816(arg0, 0);
     {
@@ -872,27 +897,23 @@ s32 fn_8016281C(void *arg0) {
         }
     }
     }
-    {
-        found = FindStageEntry2816();
-        ent = found ? (void *) M2C_FIELD(found, u32 *, 4) : NULL;
-        if ((u32) ent >= 2) {
-            state = fn_8019F8C0((u8 *)arg0 + 0x34);
-            flag = 1;
-            if (state == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
-                flag = 0;
-            }
-            if (flag) {
-                M2C_FIELD(arg0, s32 *, 0x1F0) = 1;
-                M2C_FIELD(arg0, s32 *, 0x1F4) = 1;
-                M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
-            }
+    n = GetStageCount2816();
+    if (n >= 2) {
+        state = fn_8019F8C0((u8 *)arg0 + 0x34);
+        flag = 1;
+        if (state == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
+            flag = 0;
         }
-        found = FindStageEntry2816();
-        list = found ? M2C_FIELD(found, u32 **, 8) : NULL;
-        key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
-        for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < (u32) ent; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
-            if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
+        if (flag) {
+            M2C_FIELD(arg0, s32 *, 0x1F0) = 1;
+            M2C_FIELD(arg0, s32 *, 0x1F4) = 1;
+            M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
         }
+    }
+    list = GetStageList2816();
+    key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
+    for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < n; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
+        if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
     }
     M2C_FIELD(arg0, u32 *, 0x1C8) = list[M2C_FIELD(arg0, u32 *, 0x1C4)];
     return 1;
