@@ -7132,7 +7132,7 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma push
-#pragma opt_propagation reset
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma cplusplus reset
