@@ -6494,8 +6494,8 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     }
     level=lbl_80570E4C;
     M2C_FIELD(arg0,f32*,0x68C)=level;
-    slot=0;
     M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
+    slot=0;
     fn_80013D00((s32)arg0,slot,level);
     return 0;
 }
@@ -8417,6 +8417,8 @@ extern "C" s32 fn_80016F70(void *arg0) {
     s32 fn_800171F8(s32);
     void fn_80017BB8(void);
     s32 fn_8001067C(void);
+    extern s32 lbl_8043B210[24];
+    extern void *lbl_8043B948[4];
 
     fn_80017C04();
     fn_80017370();
@@ -12380,7 +12382,7 @@ s32 fn_8001F110(void *arg0, u32 arg1) {
 #pragma cplusplus on
 extern "C" s32 fn_8001F974(void *, s32, s32, u32, s32);
 extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
-    u32 a, b, c;
+    s32 a, b, c;
     f32 d, e, f, g, h, i, j, k, l, m, n, o, qq, rr;
     u32 s, t;
     f32 u, v, w;
@@ -16129,7 +16131,8 @@ next=j+1;out=self->vertices;SplineVertex27A10((Vtx_80025B28*)((u8*)out+vertexOff
 next=j+1;out=self->vertices;SplineVertex27A10(&out[next],b.x,b.y,b.z,u1,v1);
 break;
 }
-time-=step;if(time<lbl_80571030)time=lbl_80571030;
+time = time-step;
+time = time < lbl_80571030 ? lbl_80571030 : time;
 }
 }
 #pragma cplusplus off
@@ -18925,6 +18928,7 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  u32 u2; f32 v2;
  u32 u3; f32 v3;
  s32 index;
+ f32 spare;
  extern const f32 lbl_80571104;
  if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
  state=(u8*)arg0+0x40;
@@ -25894,7 +25898,7 @@ segment=0;
 remaining=lbl_805712E0;
 distance=remaining;
 if(!SwapU32_80048E44(M2C_FIELD(M2C_FIELD(self,void**,0x2c),u32*,4))) {
-for(j=0,step=0;j<M2C_FIELD(self,s32*,0x70)-1;j++,step+=24) {
+for(j=0,step=0;j<M2C_FIELD(self,s32*,0x70)-1;step+=24,j++) {
 points=M2C_FIELD(self,u8**,0x78);
 fn_803A1240(delta,points+(j+1)*24,points+step);
 remaining+=fn_803A1194(delta);
@@ -25917,7 +25921,7 @@ for(i=0;i<count.value;i++){
 points=M2C_FIELD(self,u8**,0x78);
 elapsed+=M2C_FIELD(points+i*24,s32*,0x10);
 if(M2C_FIELD(M2C_FIELD(self,void**,0x28),u16*,0x56)<elapsed){
-segment=i;elapsed-=M2C_FIELD(points+i*24,s32*,0x10);break;}
+segment=i;elapsed-=M2C_FIELD(points+segment*24,s32*,0x10);break;}
 }
 offset=segment*24;
 points=M2C_FIELD(self,u8**,0x78);
@@ -39675,7 +39679,7 @@ void *fn_80060E50(void *arg0) {
  void fn_8035F194(s32); void fn_8035F18C(s32);
  s32 fn_80061D94(void *,void *,s32,s32);
  M2C_UNK fn_800617C8(void *,s32);
- u32 count; void *end; u32 offset; void *node; void *self;
+ u32 count; u8 *end; u32 offset; void *node; void *self;
  s32 old1; s32 old2; void *old; void *result; u32 i; void *group;
  self=arg0;
  old1=fn_8035F198(); fn_8035F194(M2C_FIELD(self,u32*,0xAC)&8);
@@ -40013,7 +40017,7 @@ void fn_8006164C(void *arg0, void *arg1) {
         f32 w;
     } Vec4;
     typedef struct { f32 v; } F32;
-    register Vec4 q;
+    Vec4 q;
     Vec4 sp18;
     Vec4 sp8;
     F32 px, py, pz;
@@ -40276,7 +40280,7 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     u32 t3, t2, t1, t0;
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
-    f32 a, c, b;
+    f32 b, c, a;
     a = M2C_FIELD(arg2, f32 *, 0x60);
     c = M2C_FIELD(arg2, f32 *, 0x68);
     x = -a;
@@ -45716,6 +45720,7 @@ void fn_8006EB50(void) {
 #pragma push
 #pragma push
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_8006EB54(void *arg0) {
 void *fn_8007F9D4(s32, M2C_UNK);
 void *fn_8007FA0C(s32, void *, M2C_UNK);
