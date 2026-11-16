@@ -2552,8 +2552,8 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_804AA480[1872];
     extern u8 lbl_805703D4;
 
-    u8 *str = lbl_80419158;
     u8 *p = lbl_804AA480;
+    u8 *str = lbl_80419158;
     u8 *data = arg1;
     u8 *q;
     u8 *dev;
