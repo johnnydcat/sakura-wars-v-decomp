@@ -1832,6 +1832,8 @@ void fn_80229948(void) {
 #pragma optimization_level 2
 #pragma optimization_level 4
 void fn_8022B988(void);
+#pragma push
+#pragma opt_propagation off
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
@@ -1851,6 +1853,7 @@ void fn_802299FC(void) {
         memset(p->a, 0, 0x340);
     }
 }
+#pragma pop
 #pragma optimization_level 4
 #pragma optimization_level 4
 void fn_80229AA0(void) {
@@ -2164,7 +2167,6 @@ s32 fn_8022BC30(s32,s32,s32);
     s32 var_r3_2;
     s32 var_r3_3;
     s32 var_r3_4;
-    struct { s32 value; } var_r3_5;
     s32 var_r3_6;
     s32 var_r3_7;
     s32 var_r3_8;
@@ -2222,6 +2224,7 @@ s32 fn_8022BC30(s32,s32,s32);
     void *temp_r9_5;
     s32 game;
     void *active;
+    struct { s32 value; } var_r3_5;
 
     game = lbl_8044ED68;
     var_r28 = 0;
@@ -2912,7 +2915,7 @@ s32 fn_8022BB2C(void *arg0, s32 arg1, void *arg2) {
     s32 fn_8022F074(void *);
     s32 fn_8022F0B0(void *, s32);
     s32 fn_8022F1E0(void *, s32);
-    void fn_8022F2E8(s32);
+    void fn_8022F2E8();
     M2C_UNK fn_8022F418(s32, s32);
     s32 fn_8022FD14(void *, s32);
     void fn_8022FDD8(void *, u8);
@@ -3457,7 +3460,6 @@ void fn_8022CDB0(void) {
 #pragma opt_strength_reduction off
 #pragma global_optimizer off
 void fn_8022CEE0(void) {
-#pragma opt_lifetimes off
 void fn_80230878(void);
 void fn_80249860(void);
 void fn_8022E7CC(void);
