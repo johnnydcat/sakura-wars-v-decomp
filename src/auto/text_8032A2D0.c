@@ -613,23 +613,26 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
 
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
+    extern u8 lbl_80423F68[];
+
     if (arg0 != NULL) {
-        u8 *it;
-        u8 *end;
-        u8 *sp8;
-        u8 *current;
+        void *it;
+        void *end;
+        void *sp8;
+        void *current;
         DtorObj8032 *child;
 
         M2C_FIELD(arg0, void **, 0) = lbl_80423F68;
-        it = M2C_FIELD(arg0, u8 **, 0x14);
-        end = (u8 *) arg0 + 0x14;
+        it = M2C_FIELD(arg0, void **, 0x14);
+        end = (char *) arg0 + 0x14;
         while (it != end) {
             current = it;
-            it = M2C_FIELD(it, u8 **, 0);
+            it = M2C_FIELD(it, void **, 0);
             sp8 = current;
-            fn_80331160((char *) arg0 + 0x10, (void **)&sp8);
-            if (M2C_FIELD(current, u8 *, 0xCC) == 0) {
-                child = (DtorObj8032 *) (current - 4);
+            fn_80331160((char *) arg0 + 0x10, &sp8);
+            if (M2C_FIELD(current, u8 *, 0xCC) != 0) continue;
+            {
+                child = (DtorObj8032 *) ((char *) current - 4);
                 child->~DtorObj8032();
                 MEMFreeToAllocator(lbl_804E73B8[0], (s32) child);
             }
@@ -637,8 +640,9 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
         ((VObj8032A3 *) arg0)->s18(0);
         child = M2C_FIELD(arg0, DtorObj8032 **, 0x28);
         if (child != NULL && M2C_FIELD(child, u8 *, 0x54) == 0) {
+            s32 *heap = lbl_804E73B8;
             child->~DtorObj8032();
-            MEMFreeToAllocator(lbl_804E73B8[0], M2C_FIELD(arg0, s32 *, 0x28));
+            MEMFreeToAllocator(heap[0], M2C_FIELD(arg0, s32 *, 0x28));
         }
         if ((char *) arg0 + 0x1C != NULL) fn_803310D0((char *) arg0 + 0x1C, 0);
         if ((char *) arg0 + 0x10 != NULL) fn_803310D0((char *) arg0 + 0x10, 0);
@@ -1081,40 +1085,39 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 #pragma cplusplus reset
 #pragma push
 #pragma peephole off
-#pragma opt_lifetimes off
 #pragma optimization_level 3
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
-    f32 v[2];
-    u8 mode;
+    union { u64 u; f32 f[2]; } v;
+    s32 mode;
 
     mode = M2C_FIELD(arg0, u8 *, 0xCC);
-    v[0] = lbl_803D8478[0];
-    v[1] = lbl_803D8478[0];
+    v.f[0] = lbl_803D8478[0];
+    v.f[1] = lbl_803D8478[0];
     switch (mode % 3) {
     default:
-        v[0] = lbl_803D8478[0];
+        v.f[0] = lbl_803D8478[0];
         break;
     case 1:
-        v[0] = -M2C_FIELD(arg0, f32 *, 0x4C) * lbl_803D8490[0];
+        v.f[0] = -M2C_FIELD(arg0, f32 *, 0x4C) * lbl_803D8490[0];
         break;
     case 2:
-        v[0] = -M2C_FIELD(arg0, f32 *, 0x4C);
+        v.f[0] = -M2C_FIELD(arg0, f32 *, 0x4C);
         break;
     }
     switch (mode / 3) {
     default:
-        v[1] = lbl_803D8478[0];
+        v.f[1] = lbl_803D8478[0];
         break;
     case 1:
-        v[1] = -M2C_FIELD(arg0, f32 *, 0x50) * lbl_803D8490[0];
+        v.f[1] = -M2C_FIELD(arg0, f32 *, 0x50) * lbl_803D8490[0];
         break;
     case 2:
-        v[1] = -M2C_FIELD(arg0, f32 *, 0x50);
+        v.f[1] = -M2C_FIELD(arg0, f32 *, 0x50);
         break;
     }
-    return *(u64 *) v;
+    return v.u;
 }
 #pragma optimization_level reset
 #pragma pop
