@@ -183,9 +183,6 @@ static inline void ClearGroupList(GroupList *arg0) {
    }
  }
 
-static inline GroupLink *Head8029C4D0(GroupList *arg0) {
-    return &arg0->head;
-}
 
 
 
@@ -3354,13 +3351,10 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-#pragma push
-#pragma opt_propagation off
     zero = 0;
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
     }
-#pragma pop
 }
 #pragma cplusplus reset
 #pragma opt_common_subs reset
