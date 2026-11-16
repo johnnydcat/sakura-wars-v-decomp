@@ -6545,7 +6545,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
     mask = arg3 & 3;
-    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 >> 3);
+    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) * 16) + (mask + ((arg4 & 3) * 4))) * (arg0 >> 3);
 }
 #pragma global_optimizer reset
 
@@ -8054,6 +8054,11 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 }
 #pragma pop
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 TabWord80396190(const s32 *t, s32 i) { return t[i]; }
+#pragma pop
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma dont_inline on
