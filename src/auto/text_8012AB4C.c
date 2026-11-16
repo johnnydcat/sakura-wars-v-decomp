@@ -15409,12 +15409,7 @@ extern "C" void fn_8013DBF8(void *arg0, s32 arg1)
     case 12:
       if ((M2C_FIELD(arg0, s32 *, 0xA4)) & 0x01000000)
     {
-      void *g = lbl_8056FF68;
-      if (!(M2C_FIELD(arg0, s32 *, 0x4CC) & M2C_FIELD(g, s32 *, 0x244)) && lbl_8056FF6C == 0)
-      {
-        s32 sum = M2C_FIELD(g, s32 *, 0x244) + M2C_FIELD(arg0, s32 *, 0x4CC);
-        if (lbl_8056FF6C == 0) M2C_FIELD(g, s32 *, 0x244) = sum;
-      }
+      AddField244Bits(M2C_FIELD(arg0, s32 *, 0x4CC));
     }
       break;
 
