@@ -1016,13 +1016,21 @@ static inline void TRKCopyVector(u32 offset) {
     fn_80224D90((void *) dest, 0x100);
 }
 
+static inline u32 Bit8022540C(s32 n) {
+    return 1U << n;
+}
+
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma opt_propagation on
 void fn_8022540C(void) {
+    M2C_UNK fn_80224D90(void *, M2C_UNK);
+    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
     extern u8 gTRKCPUState[1072];
     extern s32 lbl_805700A8;
     extern u32 lbl_8040C168[];
+    extern u8 gTRKInterruptVectorTable[];
     u32 *table;
     s32 i;
     u32 mask;
@@ -1031,7 +1039,7 @@ void fn_8022540C(void) {
     table = lbl_8040C168;
     i = 0;
     do {
-        if ((mask & (1u << i)) && (i != 4)) {
+        if ((mask & (1 << i)) != 0 && i != 4) {
             TRKCopyVector(*table);
         }
         i++;
