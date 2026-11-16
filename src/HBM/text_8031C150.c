@@ -3855,7 +3855,7 @@ extern "C" void fn_803243F0(void *arg0, const ResNameList *arg1, ResAccessor *ar
 void fn_80324540(void *arg0, void **arg1, s32 arg2);
 #pragma cplusplus reset
 #pragma push
-#pragma scheduling off
+#pragma opt_common_subs off
 void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     M2C_UNK fn_8032AF30(void *, void *);
     M2C_UNK fn_8032A120(void *, void *);
@@ -3940,6 +3940,7 @@ static inline void HbmSetColorElement_80324700(HBMAnimatedPane *pane, u8 color, 
 }
 #pragma cplusplus on
 extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
+#pragma peephole on
     u16 fn_80324050(FKey*,u32,f32);
     f32 fn_80324140(void*,u32,f32);
  const f32 bias=lbl_803D8424[0];
@@ -3981,11 +3982,13 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
                 HBMAnimatedPane *pane=(HBMAnimatedPane*)arg2;
                 u8 color=__OSf32tou8(value+bias);
-                pane->SetColorElement(track[1],color);
+                s32 elem=track[1];
+                pane->SetColorElement(elem,color);
             }
             break; }
         }
     }
+#pragma peephole reset
 }
 #pragma cplusplus reset
 #pragma pop
