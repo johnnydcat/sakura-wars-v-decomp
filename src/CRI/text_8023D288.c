@@ -4639,6 +4639,13 @@ void fn_8023F7E4(void *object);
 #pragma cplusplus off
 void fn_8023F7E4(void *object);
 #pragma cplusplus reset
+s32 fn_80308C10(void *);
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 CriLockedCall8023F7E4(u8 *sub, void *h) { s32 r; M2C_FIELD(sub,s32*,8)=1; r=fn_80308C10((u8*)h+0x28); M2C_FIELD(sub,s32*,8)=0; return r; }
+static inline void CriClearFlag8023F7E4(u8 *sub) { M2C_FIELD(sub,u8*,4)=0; }
+#pragma pop
 void fn_8023F7E4(void *object) {
 #pragma opt_lifetimes on
 extern u8 lbl_804552B8[], lbl_803CD380[];
@@ -4971,7 +4978,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
