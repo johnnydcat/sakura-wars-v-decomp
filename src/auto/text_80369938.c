@@ -2293,7 +2293,7 @@ void fn_8036B3BC(void *arg0) {
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
 #pragma cplusplus off
-s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
+s32 fn_8036B3F4();
 #pragma cplusplus reset
 s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  s32 fn_8036BF48();
@@ -6709,8 +6709,8 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     t = sp8[0];
     x = pos[0];
     y = pos[1];
-    t = t * farg0 + x;
     z = pos[2];
+    t = t * farg0 + x;
     out[0] = t;
     y = sp8[1] * farg0 + y;
     out[1] = y;
