@@ -4589,24 +4589,20 @@ static inline void Latch8022EDE4(u8 *b) {
         b[0x4B] = 0;
     }
 }
-#pragma push
-#pragma scheduling off
-#pragma push
-#pragma peephole off
-M2C_UNK fn_8022EDE4(s32 arg0) {
+#pragma scheduling reset
+#pragma peephole reset
+M2C_UNK fn_8022EDE4(void *arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
     void fn_802371E8(void);
-    s32 prev;
 
     fn_802371E4();
     fn_802371E4();
     fn_802371DC();
     if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
-        prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
         M2C_FIELD(arg0, u8 *, 0x4C) = 1;
-        if (prev == 1) {
+        if ((s32) M2C_FIELD(arg0, u8 *, 0x4B) == 1) {
             M2C_FIELD(arg0, u8 *, 0x4B) = 0;
         }
     } else {
@@ -4622,8 +4618,6 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     fn_802371E0();
     fn_802371E8();
 }
-#pragma pop
-#pragma pop
 
 void fn_8022EE88(void *arg0) {
     void fn_802371DC(void);
@@ -4852,7 +4846,7 @@ static inline void CriFinish8022F270(void *arg0) {
 #pragma scheduling 7400
 #pragma push
 #pragma scheduling off
-#pragma opt_prologue on
+#pragma peephole on
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
  s32 prev;
