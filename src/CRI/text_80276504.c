@@ -6668,12 +6668,6 @@ static inline s32 FrameSizeRaw_80277C5C(s32 rw, s32 rh) {
     return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
 }
 
-static inline s32 FrameSizeAligned_80277C5C(s32 *w, s32 *h) {
-    *w = (*w + 15) / 16 * 16;
-    *h = (*h + 15) / 16 * 16;
-    return *h * ((*w + 31) / 32 * 32) + (*h / 2) * ((*w / 2 + 31) / 32 * 32) * 2 + 32;
-}
-
 static inline s32 FrameSize_80277C5C(s32 w, s32 h) {
     return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
 }
@@ -6706,8 +6700,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void fn_80279650(u8 *, s32 *, s32);
     s32 *dim = arg1;
     s32 sizeA;
-    s32 oldH, oldW, H, W;
-    s32 rawH=dim[1], rawW=dim[0];
+    s32 W, H, oldW, oldH;
+    s32 rawW=dim[0], rawH=dim[1];
     struct DimValue {s32 v;} width,height;
     s32 count, total, n, i, m; u8 *buf;
     void *out;
@@ -6733,11 +6727,13 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         n = count;
     } else {
         total = count * sizeA;
-        for (n = 1; n <= 16; n++) {
+        n=1;
+        while(n<=16) {
             if (n * arg2 > total) {
                 n--;
                 break;
             }
+            ++n;
         }
         if (n < count) {
             return fn_80272BE8((s32)self, 0xFF000F17);
