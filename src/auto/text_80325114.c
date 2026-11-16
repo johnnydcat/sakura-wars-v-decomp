@@ -1812,15 +1812,11 @@ u8 *fn_80328CA0(BitObj *arg0) {
     return arg0->unk58 + arg0->unk4C_4 * 0x14 + arg0->unk4C_0 * 0x20;
 }
 
-static inline s32 MulA937F8(u32 x) {
-    return x * 0x14;
-}
-
 #pragma push
 #pragma opt_lifetimes off
 s32 fn_80328CC0(void *arg0) {
     u32 am;
-    u32 a;
+    s32 a;
     u32 g;
     u32 f;
     u32 e;
@@ -1846,7 +1842,7 @@ s32 fn_80328CC0(void *arg0) {
 #pragma scheduling off
     am = (v >> 24) & 0xF;
     b = (v >> 4) & 4;
-    a = am * 0x14;
+    a = MulA937F8(am);
     c = (v >> 6) & 4;
     d = (v >> 12) & 4;
     e = (v >> 5) & 4;
