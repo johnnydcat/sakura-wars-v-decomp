@@ -8288,7 +8288,6 @@ static inline BOOL UnitIsKind12_80192DD4(void *unit) {
     return flag;
 }
 #pragma push
-#pragma opt_strength_reduction off
 extern "C" void fn_80192DD4(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern const char lbl_803C24A0[];
@@ -8489,7 +8488,7 @@ c5:
             position.value = (s32 *)((u8 *)a + 0x5DC);
         }
         if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-            fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, position.value[0], 0, ((f32 *)position.value)[1]);
+            fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, position.value[0], 0, M2C_FIELD(position.value, f32 *, 4));
         }
     }
     M2C_FIELD(arg0, u32 *, 4) |= 1;
@@ -8522,12 +8521,7 @@ c6:
     e = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x4C0));
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 3;
     if (cond) goto count;
-    flag = 0;
-    a = M2C_FIELD(arg0, void **, 0x4C);
-    if (fn_801CC084(M2C_FIELD(a, s32 *, 0x94)) == 1 || fn_801CC084(M2C_FIELD(a, s32 *, 0x94)) == 2) {
-        flag = 1;
-    }
-    if (flag) goto count;
+    if (UnitIsKind12_80192DD4(M2C_FIELD(arg0, void **, 0x4C))) goto count;
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 4;
     if (!cond) goto done6;
 count:
