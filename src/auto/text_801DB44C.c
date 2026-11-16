@@ -109,13 +109,13 @@ void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     M2C_FIELD(arg0, s32 *, 0x14) = arg6;
     M2C_FIELD(arg0, void **, 0x68) = arg7;
     M2C_FIELD(arg0, f32 *, 0x64) = 0.0f;
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+    if (arg6 != 0) {
         zero = 0;
         tbl = (s32 (*)[8]) lbl_803C5368;
-        count=tbl[M2C_FIELD(arg0, s32 *, 0x14)][4]; start=tbl[M2C_FIELD(arg0, s32 *, 0x14)][3];
+        count=tbl[arg6][4]; start=tbl[arg6][3];
         M2C_FIELD(arg0, s32 *, 0x1C) = start + count;
         M2C_FIELD(arg0, s32 *, 0x18) = start;
-        M2C_FIELD(arg0, s32 *, 0x54) = (count > 0 ? 0x80000000 : 0) | tbl[M2C_FIELD(arg0, s32 *, 0x14)][7];
+        M2C_FIELD(arg0, s32 *, 0x54) = (count > 0 ? 0x80000000 : 0) | tbl[arg6][7];
         M2C_FIELD(arg0, f32 *, 0x60) = 0.0f;
         M2C_FIELD(arg0, s32 *, 0x58) = 1;
         M2C_FIELD(arg0, s32 *, 0x28) = zero;
