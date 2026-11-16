@@ -11,17 +11,15 @@ typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
 
 
-static inline void CriSetEntriesAA4(void *arg0, s32 mode) {
-    CriEntries56080 entries;
+static inline void CriSetEntriesAA4(void *arg0, s32 mode, s32 *base) {
     s32 height;
     s32 width;
-    entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
     height = M2C_FIELD(arg0, s16 *, 0xC0E);
     width = M2C_FIELD(arg0, s16 *, 0xC0C);
-    entries.p[1] = width;
     M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    entries.p[3] = width;
-    entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
+    base[1] = width;
+    base[3] = width;
+    base[5] = height; base[7] = height; base[9] = height; base[11] = height;
 }
 
 #pragma push
