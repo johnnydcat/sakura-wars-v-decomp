@@ -5914,7 +5914,10 @@ void fn_800DD168(void *arg0) {
 }
 
 void fn_800DD048(void *); void fn_800DD110(void *); void fn_800DD168(void *);
-void fn_800DD498(void *); void fn_800DDBB4(void *); void fn_800DDDD8(void *);
+#pragma cplusplus on
+extern "C" void fn_800DD498(void *);
+#pragma cplusplus reset
+void fn_800DDBB4(void *); void fn_800DDDD8(void *);
 void fn_800DE340(void *); void fn_800DE420(void *); void fn_800DDF50(void *);
 void fn_800DE0C0(void *); void fn_800DE1F8(void *);
 #pragma push
