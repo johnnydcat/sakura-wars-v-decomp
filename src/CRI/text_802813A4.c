@@ -9822,6 +9822,7 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 sp10[2];
     s32 sp8[2];
     void *temp_r31;
+#pragma scheduling 750
 
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
@@ -9882,8 +9883,11 @@ s32 fn_802869F0(void *arg0) {
 
 #pragma push
 #pragma dont_inline off
+static inline s32 CriSum937F8(s32 v) {
+    return ((u32) v >> 31) + v;
+}
 static inline s32 CriRoundEven937F8(s32 v) {
-    return (((u32) v >> 31) + v) & ~1;
+    return CriSum937F8(v) & ~1;
 }
 #pragma pop
 
