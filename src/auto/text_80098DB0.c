@@ -31,7 +31,7 @@ static Triple98 lbl_803EB298 = { 1, 1, 1 };
 #pragma opt_store_scheduling on
 #pragma use_lmw_stmw on
 #pragma scheduling 750
-#pragma opt_store_scheduling off
+#pragma opt_store_scheduling on
 #pragma push
 #pragma optimization_level 3
 void fn_80098DB0(void) {
