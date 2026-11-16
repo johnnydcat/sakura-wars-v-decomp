@@ -1,6 +1,7 @@
 /* Functions from 0x801FB044 to 0x801FE4FC, found by decomp-toolkit. */
 #include "common.h"
 static inline u32 SwapWord801FB(u32 value) { return __rlwimi(__rlwimi(__rlwimi(value<<24,value,8,8,15),value,24,16,23),value,8,24,31); }
+static inline u32 SwapSum801FB(u32 b, u32 a) { return SwapWord801FB(b) + SwapWord801FB(a); }
 #pragma push
 #pragma dont_inline off
 void *fn_803AF448(void *);
@@ -126,7 +127,7 @@ M2C_FIELD(arg0,s32*,0x5c)=0;
 M2C_FIELD(arg0,s32*,0x60)=0;
 M2C_FIELD(arg0,s32*,0x64)=0;
 M2C_FIELD(arg0,s32*,0x68)=0;
-M2C_FIELD(arg0,s32*,0x6c)=0;
+M2C_FIELD((unsigned short)arg0,s32*,0x6c)=0;
 M2C_FIELD(arg0,s32*,0x70)=0;
 M2C_FIELD(arg0,s32*,0x74)=0;
 M2C_FIELD(arg0,s32*,0x78)=0;
@@ -220,7 +221,7 @@ s32 fn_801E6190(s32);void fn_801E7A70(s32);void fn_801FB8AC(void*);void fn_801FB
 M2C_UNK fn_8037EDD0(void*,void*,s32);
 extern const f32 lbl_805745C8,lbl_805745CC,lbl_805745D0,lbl_805745D4;
 extern const char lbl_803C8CD8[];extern s32 lbl_8043B948[];
-u32 state,a,sb,sa,b,flags;
+u32 state,a,b,flags;
 void *part,*p,*obj,*resource;
 s32 size,i;
 void *cursor;
@@ -235,9 +236,9 @@ if(obj){part=fn_800BE474(resource,1);obj=fn_800B82D0(obj,arg0,fn_800BE474(resour
 M2C_FIELD(arg0,void**,0x38)=obj;if(!obj)goto error;
 a=M2C_FIELD(fn_800BE474(resource,3),u32*,8);
 b=M2C_FIELD(fn_800BE474(resource,3),u32*,4);
-sa=__rlwimi(__rlwimi(__rlwimi(a<<24,a,8,8,15),a,24,16,23),a,8,24,31);
-sb=__rlwimi(__rlwimi(__rlwimi(b<<24,b,8,8,15),b,24,16,23),b,8,24,31);
-size=sb+sa;
+a=__rlwimi(__rlwimi(__rlwimi(a<<24,a,8,8,15),a,24,16,23),a,8,24,31);
+b=__rlwimi(__rlwimi(__rlwimi(b<<24,b,8,8,15),b,24,16,23),b,8,24,31);
+size=b+a;
 obj=fn_80010E2C(size,0);M2C_FIELD(arg0,void**,0x98)=obj;if(!obj)goto error;
 fn_8037EDD0(M2C_FIELD(arg0,void**,0x98),fn_800BE474(resource,3),size);
 obj=fn_8001BB14(0x3c);if(obj)obj=fn_8001E1F0(obj,M2C_FIELD(arg0,void**,0x98));
