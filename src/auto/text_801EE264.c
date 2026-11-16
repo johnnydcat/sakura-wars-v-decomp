@@ -47,6 +47,7 @@ static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[in
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
 typedef struct AnimHead7708 { u32 scale; u32 a[4]; } AnimHead7708;
+typedef struct AnimScale7708 { u32 bits; } AnimScale7708;
 typedef struct AnimEntry7708 { f32 scale; f32 a[4]; f32 b[4]; f32 pos[3]; } AnimEntry7708;
 typedef struct AnimVec4_7708 { f32 x, y, z, w; } AnimVec4_7708;
 typedef struct AnimVec3_7708 { f32 x, y, z; } AnimVec3_7708;
