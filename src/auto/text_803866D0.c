@@ -1914,7 +1914,6 @@ arg2--; arg1+=0x30;
 M2C_FIELD(lbl_8056E500,f32*,0x40)=scale;
 }
 #pragma global_optimizer reset
-#pragma opt_lifetimes reset
 
 void fn_80388B9C(s32 arg0) {
     extern s32 lbl_80570AE8;
