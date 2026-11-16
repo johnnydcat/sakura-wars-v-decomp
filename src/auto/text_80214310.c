@@ -194,6 +194,12 @@ void fn_80214890(s32 arg0, s32 arg1) {
 #pragma scheduling on
 #pragma scheduling on
 #pragma opt_lifetimes on
+extern void (*lbl_80570048)(s32);
+extern u8 lbl_80570050;
+static inline void SetHandler802148B4(u8 **flag, void (*cb)(s32)) {
+    *flag = &lbl_80570050;
+    lbl_80570048 = cb;
+}
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -514,8 +520,7 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
     while (arg2 > 0) {
-        data = *src;
-        src++;
+        data = *src++;
         err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
