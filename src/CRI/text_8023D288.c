@@ -4972,7 +4972,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -8890,10 +8890,11 @@ void fn_80245DA8(void);
 #pragma cplusplus reset
 #pragma opt_propagation on
 #pragma opt_lifetimes off
-void fn_80245DA8(void) {
+#pragma cplusplus on
+extern "C" void fn_80245DA8(void) {
  extern HookState lbl_80460E38;
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state = &lbl_80460E38;
+ HookState *const state = &lbl_80460E38;
  struct { s32 *p; } counts;
  state->unk0--;
  if(state->unk0!=0) return;
@@ -8908,6 +8909,7 @@ void fn_80245DA8(void) {
  state->unk3F8=0;
  memset(&state->report,0,8);
 }
+#pragma cplusplus reset
 #pragma pop
 #pragma push
 #pragma global_optimizer on
