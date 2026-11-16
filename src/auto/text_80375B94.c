@@ -9509,12 +9509,11 @@ extern "C" s32 fn_80383D94(void *arg0) {
     Hdr *hdr = (Hdr *) arg0;
     s32 result = 0;
     s32 count = lbl_80570AC0;
-    const u32 cap = hdr->unk4;
     u8 *dst;
     s32 i;
 
     hdr->unk8 = count;
-    if (((u32) (count * 0x30) >> 4) + 2 < cap) {
+    if (((u32) (count * 0x30) >> 4) + 2 < hdr->unk4) {
         hdr->unk30 = count;
         hdr->unk38 = 2;
         hdr->unk3C = 0;
