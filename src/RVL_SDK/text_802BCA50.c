@@ -1276,43 +1276,6 @@ static inline void I2CWait(s32 arg0) {
 }
 
 
-extern u32 lbl_8056F618;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void I2CWriteByte802BCF60(u8 data, s64 delay) {
-    u64 __OSGetSystemTime(void);
-    u64 __div2i(u64, u64);
-    s64 start;
-    s32 i;
-
-    for (i = 0; i < 8; i++) {
-        if (data & 0x80) {
-            if (lbl_8056F618 == 0) {
-                *(volatile u32 *)0xCD8000C0 &= ~0x8000;
-            } else {
-                *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
-            }
-        } else {
-            if (lbl_8056F618 == 0) {
-                *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
-            } else {
-                *(volatile u32 *)0xCD8000C0 &= ~0x8000;
-            }
-        }
-        start = __OSGetSystemTime();
-        while ((s64) __div2i((__OSGetSystemTime() - start) * 8, 0x1E6) < delay) {
-        }
-        *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
-        start = __OSGetSystemTime();
-        while ((s64) __div2i((__OSGetSystemTime() - start) * 8, 0x1E6) < delay) {
-        }
-        data <<= 1;
-        *(volatile u32 *)0xCD8000C0 &= ~0x4000;
-    }
-}
-#pragma pop
-
 #pragma global_optimizer off
 s32 fn_802BCC10(u8 data) {
     extern u32 lbl_8056F618;
