@@ -537,7 +537,7 @@ extern u16 lbl_80472E80[128], lbl_80472F80[32];
 static inline void CriStoreSwap16(u16 *dst, u16 value) { __sthbrx(value,dst,0); }
 #pragma push
 #pragma dont_inline off
-static inline u16 CriSwap16Value(u16 value) { return ((value & 0xFF) << 8) | ((value >> 8) & 0xFF); }
+static inline u32 CriSwap16Value(u16 value) { return ((value & 0xFF) << 8) | ((value >> 8) & 0xFF); }
 #pragma pop
 #pragma push
 #pragma dont_inline off
