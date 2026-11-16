@@ -10771,7 +10771,7 @@ static inline void CriSignal80249608(struct ThreadState80249608 *t, s32 *p) {
     p[0x70/4] = 1; fn_803546C0(lbl_8046A1C0[0], lbl_8046A1C4[0]); p[0x70/4] = 0;
     OSEnableScheduler(); OSRestoreInterrupts(enabled);
 }
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma opt_propagation off
 #pragma cplusplus off
 void fn_80249608(void);
@@ -10779,7 +10779,7 @@ void fn_80249608(void);
 #pragma cplusplus off
 void fn_80249608(void);
 #pragma cplusplus reset
-#pragma inline auto
+#pragma inline all
 void fn_80249608(void) {
  extern volatile s32 lbl_80462198[];
  extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
