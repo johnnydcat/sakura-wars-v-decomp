@@ -15258,9 +15258,6 @@ void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_801A3E10(void *);
     extern u8 lbl_8040096C[];
-    extern f32 lbl_80572E20;
-    extern f32 lbl_80572E24;
-    extern f32 lbl_80572E28;
     u8 *vt;
     f32 f0;
     f32 f1;
@@ -15275,7 +15272,7 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     ((M2C_UNK (*)(void *,void *,s32,s32,s32))fn_801A3E10)(arg0,arg1,arg2,arg3,arg4);
     vt = lbl_8040096C;
     f2 = M2C_FIELD(arg0, f32 *, 0xC4);
-    f1 = lbl_80572E20;
+    f1 = 0.0f;
     f0 = M2C_FIELD(arg0, f32 *, 0xBC);
     f3 = f2 + f1;
     flagsB0 = M2C_FIELD(arg0, u32 *, 0xB0);
@@ -15283,12 +15280,12 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     type = M2C_FIELD(arg0, u32 *, 0x454);
     flagsAC = M2C_FIELD(arg0, u32 *, 0xAC);
     flagsB0 |= 0x08000000;
-    f0 = lbl_80572E28;
+    f0 = 1.0f;
     flagsAC |= 0x2000;
     flagsA4 = M2C_FIELD(arg0, u32 *, 0xA4);
     f2 = M2C_FIELD(arg0, f32 *, 0xC0);
     flagsA4 |= 0x02000000;
-    f1 = lbl_80572E24;
+    f1 = 10.0f;
     flagsB0 |= 0x40;
     f1 = f2 + f1;
     M2C_FIELD(arg0, void **, 0x10) = vt;
@@ -15758,25 +15755,19 @@ void fn_8013E6C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma cplusplus on
 extern "C" void *fn_8013E738(void *arg0) {
-    M2C_UNK fn_801A3E10(void *);
-    f32 fn_800B4758(s32);
-    extern u8 lbl_80400D68[];
-    extern f32 lbl_80572E38;
-    struct Spheres { u8 pad0[0x4CC]; f32 cur; f32 step; } *sph;
-    f32 value;
-    f32 ratio;
-    f64 dbl;
-
-    fn_801A3E10(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_80400D68 + 0x38;
-    value = fn_800B4758(M2C_FIELD(arg0, s32 *, 0x238) + 0x7AC);
-    dbl = value;
-    ratio = (f32) dbl / lbl_80572E38;
-    M2C_FIELD(arg0, f32 *, 0x4CC) = value;
-    sph = (struct Spheres *) arg0;
-    sph->step = ratio;
-    return sph;
+ M2C_UNK fn_801A3E10(void *);
+ f32 fn_800B4758(s32);
+ extern u8 lbl_80400D68[];
+ f32 value;
+ f64 dbl;
+ fn_801A3E10(arg0);
+ M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
+ M2C_FIELD(arg0, void **, 0x34) = lbl_80400D68 + 0x38;
+ value = fn_800B4758(M2C_FIELD(arg0, s32 *, 0x238) + 0x7AC);
+ dbl = value;
+ M2C_FIELD(arg0, f32 *, 0x4D0) = (f32)dbl / 180.0f;
+ M2C_FIELD(arg0, f32 *, 0x4CC) = value;
+ return arg0;
 }
 #pragma cplusplus off
 
@@ -20550,7 +20541,7 @@ extern Entry lbl_80401440[16];
 extern const f32 lbl_80572EF0,lbl_80572EF4,lbl_80572EF8,lbl_80572F00;
 s32 i,start,count,end,id,baseCount,secondCount,inside,otherStart,inside2,k;
 u32 ids[4];s32 j;
-s32 *e; void *obj,*root,*manager;
+s32 *e; void *root,*obj,*manager;
 M2C_FIELD(self,s32*,0x19c)=fn_8019F8C0((s32)self+0x34);
 fn_8014BEA0(self);
 for(i=1;i<10;i++){e=(s32*)&lbl_80401440[i];if(e[0]==M2C_FIELD(self,s32*,0x19c)){M2C_FIELD(self,s32*,0x198)=i;break;}}
@@ -20561,7 +20552,7 @@ fn_8014B810(self,(e[5]*2+e[3])+(e[8]+e[9]+e[7])+1,M2C_FIELD(manager,s32*,0x54),0
 i=e[5];start=e[3]+1;
 for(count=0;count<M2C_FIELD(self,s32*,0x64);count++){
 M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],u32*,0xf0)&=~0x8000;
-inside=0;if(count>=1 && count<e[3]+1)inside=1;
+inside=(count>=1 && count<e[3]+1);
 if(inside)M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],s32*,0xe8)=401;
 else M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],s32*,0xe8)=400;
 M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],u32*,0xf0)|=0x1000;
@@ -20585,8 +20576,7 @@ obj=M2C_FIELD(self,void***,0x60)[0];SetFloat48220(obj,0xbc,lbl_80572F08);
 obj=M2C_FIELD(self,void***,0x60)[0];SetFloat48220(obj,0xc0,lbl_80572F08);
 for(count=0;count<M2C_FIELD(self,s32*,0x64);count++){
 M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],s32*,0x74)=lbl_8056F4D8;
-inside=IsMiddle48220(count,start,i);
-if(!inside){
+if(!IsMiddle48220(count,start,i)){
 if(!IsLast48220(count,start,i,e)){M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],f32*,0x1f8)=lbl_80572F08;M2C_FIELD(M2C_FIELD(self,void***,0x60)[count],f32*,0x1fc)=lbl_80572F08;}}
 }break;
 }
