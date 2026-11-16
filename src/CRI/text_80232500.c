@@ -3889,7 +3889,6 @@ void fn_80235B20(void *arg0);
 #pragma cplusplus reset
 void fn_80235B20(void *arg0)
 {
-  s32 new_var;
   s32 count;
   s32 b;
   void *a;
