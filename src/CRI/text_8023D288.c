@@ -6412,7 +6412,7 @@ void fn_80241F88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_80241F88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_80244C90();
     void fn_80244CD8();
-    void fn_80241FF0(s32, s32, s32, s32);
+    void fn_80241FF0();
 
     fn_80244C90();
     fn_80241FF0(arg0, arg1, arg2, arg3);
@@ -8852,8 +8852,7 @@ void fn_80245DA8(void);
 void fn_80245DA8(void);
 #pragma cplusplus reset
 #pragma opt_propagation on
-#pragma push
-#pragma peephole 3
+#pragma opt_lifetimes off
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state;
@@ -8872,7 +8871,6 @@ void fn_80245DA8(void) {
  state->unk3F8=0;
  memset(&state->report,0,8);
 }
-#pragma pop
 #pragma pop
 #pragma push
 #pragma global_optimizer on
