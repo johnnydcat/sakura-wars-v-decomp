@@ -2654,16 +2654,17 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     V4M rnd;
     f32 f31, f30, f29, f28, f27, f26, f25, f24;
     f32 s, c;
+    s32 size;
     s32 k;
     s32 outIdx;
     s32 off;
     u8 *buf2;
     u8 *buf1;
-    struct { s32 value; } boff;
+    s32 boff[1];
     s32 i;
     s32 n;
     s32 cnt;
-    const f32 *cfg;
+    f32 *cfg;
 
     n = M2C_FIELD(arg0, s32 *, 0x1C);
     cnt = 0;
@@ -2678,8 +2679,9 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         }
     }
     }
-    buf1 = (u8 *)fn_80388CAC(cnt * 16);
-    buf2 = (u8 *)fn_80388CAC(cnt * 16);
+    size = cnt * 16;
+    buf1 = (u8 *)fn_80388CAC(size);
+    buf2 = (u8 *)fn_80388CAC(size);
     cfg = (f32 *)lbl_8056E558;
     col = *(V4M *)&cfg[0x50 / 4];
     s = cfg[0x30 / 4];
@@ -2695,7 +2697,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         col.w = lbl_80439BC8[3];
     }
     f29 = lbl_80575908;
-    boff.value = 0;
+    boff[0] = 0;
     ((s32 *)mtx)[0] = 0;
     ((s32 *)mtx)[1] = 0;
     ((s32 *)mtx)[5] = 0;
@@ -2780,11 +2782,11 @@ void fn_8038A7F0(void *arg0, void *arg1) {
             k = (outIdx + j) * 16;
             fn_8039E5C8((f32 *)(buf1 + k), (s32)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + tri[j] * 16, s32 *, 0xC) * 0x30, &tv[j].pos.x);
             fn_8039E750((f32 *)(buf2 + k), (f32 *)((u8 *)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + tri[j] * 16, s32 *, 0xC) * 0x30), &tv[j].nrm.x);
-            M2C_FIELD(buf1 + boff.value + j * 16, s32 *, 0xC) = tri[j];
+            M2C_FIELD(buf1 + boff[0] + j * 16, s32 *, 0xC) = tri[j];
         }
         }
         outIdx += 3;
-        boff.value += 0x30;
+        boff[0] += 0x30;
     }
     M2C_FIELD(arg0, s32 *, 0) = outIdx;
     M2C_FIELD(arg0, u8 **, 8) = buf1;
@@ -6556,7 +6558,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
     mask = arg3 & 3;
-    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 / 8);
+    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 >> 3);
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -8095,6 +8097,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     u32 flags;
     u8 *anim;
     u32 cfg;
+    const s32 *tp;
     s32 noSrc;
     s32 noDst;
     s32 noOp;
@@ -8150,21 +8153,24 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl->dst[(flags >> 13) & 3];
+            tp = tbl->dst;
+            v = tp[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl->src[(flags >> 16) & 0xF];
+            tp = tbl->src;
+            v = tp[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl->op[(flags >> 21) & 3];
+            tp = tbl->op;
+            v = tp[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -15538,6 +15544,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma auto_inline off
 #pragma push
 #pragma peephole off
+#pragma scheduling off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 b, a, c, d, f, e, g, h;
