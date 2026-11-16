@@ -13,6 +13,12 @@ void fn_80156ED0(s32 arg0) {
     fn_8015598C(arg0 - 0x34);
 }
 
+static inline void InitCriTab80156ED8(void *obj, u8 *vtab, u8 *base) {
+    M2C_FIELD(obj, void **, 0x10) = base;
+    M2C_FIELD(obj, void **, 0x34) = vtab;
+    M2C_FIELD(obj, u32 *, 0) = 0x474d4153;
+}
+
 #pragma global_optimizer off
 void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
 {
@@ -38,10 +44,10 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   struct { u8 *p; } clear;
   u8 *vtab;
   fn_8014B41C(arg0, arg1, arg2);
-  vtab = lbl_80402B20 + 0x38;
   M2C_FIELD(arg0, void **, 0x10) = lbl_80402B20;
-  M2C_FIELD(arg0, u32 *, 0) = 0x474d4153;
+  vtab = lbl_80402B20 + 0x38;
   M2C_FIELD(arg0, void **, 0x34) = vtab;
+  M2C_FIELD(arg0, u32 *, 0) = 0x474d4153;
   M2C_FIELD(arg0, s32 *, 0x50) = 2;
   *((s32 *) (0x4c + ((s8 *) arg0))) = 0;
   table = lbl_80402718;
