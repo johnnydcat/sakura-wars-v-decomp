@@ -1,16 +1,6 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u8 *ActorTableA8E0(void *owner, void *actor, s32 offset) {
-    s32 index = M2C_FIELD(actor, s32 *, 0x94);
-    u8 *table = M2C_FIELD(owner, u8 **, 0x238);
-    return table + (index - 1) * 8 + offset;
-}
-#pragma pop
-
 typedef struct A801A3494 { u32 tag; u32 flags; u8 pad08[8]; void *vt; u8 pad14[0x20]; void *sub; u8 pad38[0x200]; s32 unk238; u8 pad23C[0x290]; void **table; u32 count; } A801A3494;
 typedef struct B801A3494 { u8 pad[0x4C]; u32 count; u8 *entries; } B801A3494;
 typedef struct Obj80193AF0 { s32 id; u8 pad04[12]; u8 *vptr; u8 pad14[32]; u8 *stateVptr; u8 pad38[40]; s32 timer; f32 elapsed; } Obj80193AF0;
@@ -5205,8 +5195,8 @@ void fn_8018A8E0(void *arg0) {
     }
     case 12:
     L_case12: {
-        void *effect, *resource, *entry, *transform, *linked, *actor;
-        s32 ready, index, i;
+        void *actor, *linked, *transform, *entry, *resource, *effect;
+        s32 i, index, ready;
         u8 *cursor;
         void *mgr;
         M2C_FIELD(arg0,s32*,0x60)=12;
@@ -5280,7 +5270,7 @@ void fn_8018A8E0(void *arg0) {
             index=(M2C_FIELD(lbl_8056FFBC,s32*,0x2F74)==0)?1:2;
             mgr=M2C_FIELD(arg0,void**,0x4C);
             entry=Actor_MotionEntry(mgr,0x25);
-            resource=entry?Motion_Part(entry,(u8)index):NULL;
+            if (entry) { resource=Motion_Part(entry,(u8)index); } else { resource=NULL; }
             effect=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),resource,0x28A3,1);
             if(effect) {
                 actor=M2C_FIELD(arg0,void**,0x4C);linked=M2C_FIELD(actor,void**,0x46C);
@@ -19278,6 +19268,7 @@ void *fn_801A8EBC(s32 selfArg) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
+    u32 rate;
     s32 type;
     u32 group;
     void *self = (void *)selfArg;
@@ -19288,7 +19279,6 @@ void *fn_801A8EBC(s32 selfArg) {
     void *found;
     void *tbl;
     s32 result;
-    u32 rate;
 
     type = M2C_FIELD(self, s32 *, 0x94);
     enabled.value = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
@@ -23623,7 +23613,7 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern char lbl_803C3450[];
     extern const f32 lbl_80573674, lbl_80573678;
     s32 sel;
-    s32 id;
+    u32 id;
     s32 old;
     u8 *entry;
     u8 *seg;
