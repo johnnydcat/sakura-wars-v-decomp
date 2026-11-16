@@ -8408,13 +8408,12 @@ struct HookSlot *slot;
 s32 i;
 s32 remaining;
 if ((u32)arg0>7) {
-    ReportHookBte *rep = &state->report;
     if (lbl_803CE0E0+0x47 == NULL) {
-        state->report.fn(rep->arg, NULL);
+        state->report.fn(M2C_FIELD(&state->report, s32 *, 4), NULL);
     } else {
         fn_80249920((s32)state->message,0x100,(s32)(lbl_803CE0E0+0x47),0xFF);
         if (state->report.fn != NULL) {
-            state->report.fn(rep->arg, state->message);
+            state->report.fn(M2C_FIELD(&state->report, s32 *, 4), state->message);
         }
     }
     return -1;
@@ -8430,13 +8429,12 @@ break;
 }
 }
 if(i==6) {
-    ReportHookBte *rep = &state->report;
     if (lbl_803CE0E0+0x75 == NULL) {
-        state->report.fn(rep->arg, NULL);
+        state->report.fn(M2C_FIELD(&state->report, s32 *, 4), NULL);
     } else {
         fn_80249920((s32)state->message,0x100,(s32)(lbl_803CE0E0+0x75),0xFF);
         if (state->report.fn != NULL) {
-            state->report.fn(rep->arg, state->message);
+            state->report.fn(M2C_FIELD(&state->report, s32 *, 4), state->message);
         }
     }
     i=-1;
@@ -8534,15 +8532,15 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     HookState *state = &lbl_80460E38;
 
     if ((u32)arg1 > 5) {
-        { const u8 *message=lbl_803CE0E0 + 0xE9; s32 *report=&((s32 *)state)[0x48];
-if(message==NULL) ((void (*)(s32,void*))report[0])(report[1],NULL);
+        { const u8 *message=lbl_803CE0E0 + 0xE9; void *report=&state->report;
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)report)[1],NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))report[0])(report[1],state->message);}}
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)report)[1],state->message);}}
     } else if ((u32)arg0 > 7) {
-        { const u8 *message=lbl_803CE0E0 + 0x10B; s32 *report=&((s32 *)state)[0x48];
-if(message==NULL) ((void (*)(s32,void*))report[0])(report[1],NULL);
+        { const u8 *message=lbl_803CE0E0 + 0x10B; void *report=&state->report;
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)report)[1],NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))report[0])(report[1],state->message);}}
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)report)[1],state->message);}}
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -8551,10 +8549,10 @@ if(state->report.fn) ((void (*)(s32,void*))report[0])(report[1],state->message);
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; s32 *report=&((s32 *)state)[0x48];
-if(message==NULL) ((void (*)(s32,void*))report[0])(report[1],NULL);
+        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; void *report=&state->report;
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)report)[1],NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))report[0])(report[1],state->message);}}
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)report)[1],state->message);}}
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -9694,7 +9692,7 @@ Ret80247EFC fn_80247EFC();
 Ret80247EFC fn_80247EFC();
 #pragma cplusplus reset
 #pragma opt_propagation off
-Ret80247EFC fn_80247EFC(void *arg0, s32 arg1) {
+Ret80247EFC fn_80247EFC(s32 arg0, s32 arg1) {
 void fn_8024750C(void); void fn_80247510(void);
 M2C_UNK fn_8035D820(s32, s32);
 M2C_UNK fn_8035D890(s32, u16 *);
@@ -9720,7 +9718,7 @@ h = M2C_FIELD(p, s32 *, 8);
 if (h != 0) {
 end = M2C_FIELD(arg0, s32 *, 0x18) * 2;
 addr = M2C_FIELD(p, u32 *, 0x10) + 0x80000000;
-end = (addr + end) - 2;
+end = end + addr - 2;
 current = addr + arg1;
 cmd[0] = one;
 cmd[1] = ten;
@@ -10791,6 +10789,7 @@ s32 fn_802495F0(void) {
 }
 
 struct ThreadState80249608 { s32 w[5]; s32 state; };
+static s32 ThreadStateAtAuto80249608(u8 *h) { return M2C_FIELD(h, s32 *, 0x14); }
 static inline s32 *ThreadStatePtr80249608(volatile s32 *p) { return (s32 *) ((volatile s32 *) p + 4); }
 static inline s32 ThreadStateState80249608(struct ThreadState80249608 *t) { return t->state; }
 static inline s32 ThreadStateAtInline80249608(u8 *h) { return M2C_FIELD(h, s32 *, 0x14); }
