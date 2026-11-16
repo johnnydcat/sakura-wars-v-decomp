@@ -781,7 +781,9 @@ static inline void fn_8007AFAC_finish(void *arg0, s32 index) {
     void fn_8009429C(void *, s32 *);
     struct {
         u8 pad0[4];
-        u32 flags;
+        u32 pad : 16;
+        u32 done : 1;
+        u32 rest : 15;
         u8 pad8[0x50];
         s32 state;
         u8 pad5C[0x48];
@@ -795,9 +797,9 @@ static inline void fn_8007AFAC_finish(void *arg0, s32 index) {
     obj->state++;
     obj->a4 = (s8) obj->a4;
     obj->ac = (s16) obj->ac;
-    obj->flags |= 0x8000;
+    obj->done = 1;
     obj->index = index;
-    sp8 = index;
+    sp8 = obj->index;
     fn_8009429C(arg0, &sp8);
 }
 
