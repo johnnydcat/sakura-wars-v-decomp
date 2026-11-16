@@ -2220,7 +2220,7 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 
 #pragma opt_common_subs off
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 #pragma cplusplus off
 #pragma cplusplus reset
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
@@ -2235,10 +2235,10 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     unsigned long temp_r5;
     f32 temp_f4;
 
+    temp_f3 = (f32) farg1;
     temp_r5 = M2C_FIELD(arg0, u32 *, 0x60);
     temp_f4 = M2C_FIELD(arg0, f32 *, 0x64);
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
-    temp_f3 = (f32) farg1;
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
     M2C_FIELD(arg0, f32 *, 0x68) = farg1;
