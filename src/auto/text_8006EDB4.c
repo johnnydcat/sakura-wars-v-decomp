@@ -20,14 +20,6 @@ typedef struct Tables8006EDB4 {
     u8 mode[0x18];
     u8 blend[0x60];
 } Tables8006EDB4;
-#pragma push
-#pragma dont_inline off
-static inline void InitEntry8006EDB4(Entry8006EDB4 *entry, void *name, s32 value) {
-    entry->name = name;
-    entry->a = value;
-    entry->b = 1;
-}
-#pragma pop
 
 extern u8 lbl_803E7708[];
 extern u8 lbl_8043BB28[];
