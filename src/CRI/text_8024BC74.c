@@ -9818,20 +9818,8 @@ void fn_80255FE8(s32 arg0) {
     fn_80256028(arg0);
 }
 
-static inline void CriInitEntries56028(s32 *arg0, s32 mode, s32 *entries, s32 buffer) {
+static inline void CriStoreMode56028(void *arg0, s32 mode) {
     M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    entries[0] = buffer;
-    entries[2] = buffer;
-    entries[4] = buffer;
-    entries[6] = buffer;
-    entries[8] = buffer;
-    entries[10] = buffer;
-    entries[1] = 8;
-    entries[3] = 8;
-    entries[5] = 8;
-    entries[7] = 8;
-    entries[9] = 8;
-    entries[11] = 8;
 }
 
 #pragma global_optimizer on
