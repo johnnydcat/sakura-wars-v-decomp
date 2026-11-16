@@ -6560,7 +6560,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     extern s32 lbl_8041383C[];
     s32 p30,p31;
     s32 save_count,save_w,save_h;
-    u32 p26;
+    s32 p26;
     void *a1,*a0;
     struct {s32 value;} p23,p22,p21,p20;
     s32 r19,r18,abuf,vbuf;
@@ -7359,6 +7359,12 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 #pragma global_optimizer off
 #pragma cplusplus off
 void fn_80251C54(void *arg0);
+#pragma cplusplus reset
+#pragma opt_store_scheduling on
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma opt_store_scheduling on
+#pragma cplusplus off
 #pragma cplusplus reset
 #pragma opt_store_scheduling on
 void fn_80251C54(void *arg0) {
@@ -9560,7 +9566,7 @@ for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
 t1=(const s8*)(perm+0x20);
 t2=(const s8*)(perm+0x60);
 off=0;
-for(index.n=8;index.n!=0;--index.n) {
+for(index.n=0;index.n<8;index.n++) {
 u8 *dst=(u8*)(arg0+off);
 dst[0x1120]=tbl[t1[0]]; work[tbl[off+0]]=t2[0];
 dst[0x1121]=tbl[t1[1]]; work[tbl[off+1]]=t2[1];
@@ -9699,28 +9705,28 @@ s32 fn_802559F8(void *arg0) {
     s32 size, flags, handle;
 
     a = (s64 *) arg0;
-    b = &((s64*)arg0)[17];
+    b = (s64 *) ((u8 *) arg0 + 0x88);
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
     for (i = 0; i < 17; i++) {
-        b[i] = (s64)0U;
+        b[i] = 0;
     }
     for (i = 17; i < 34; i++) {
-        b[i] = (s64)0U;
+        b[i] = 0;
     }
     for (i = 34; i < 51; i++) {
-        b[i] = (s64)0U;
+        b[i] = 0;
     }
     create = M2C_FIELD(arg0, CreateFn *, 0xD3C);
     size = M2C_FIELD(arg0, s32 *, 0xC8C);
     flags = M2C_FIELD(arg0, s32 *, 0xD4C);
     handle = M2C_FIELD(arg0, s32 *, 0xD0C);
     for (i = 51; i < 68; i++) {
-        b[i] = (s64)0U;
+        b[i] = 0;
     }
     for (i = 68; i < 79; i++) {
-        b[i] = (s64)0U;
+        b[i] = 0;
     }
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
@@ -9819,9 +9825,9 @@ void fn_80256028(s32 arg0) {
     s32 buffer;
     struct { s32 *p; } entries;
 
+    mode = 4;
     entries.p = (s32 *)(arg0 + 0xAD8);
     buffer = arg0 + 0x380;
-    mode = 4;
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
@@ -9849,11 +9855,12 @@ void fn_80256028(s32 arg0) {
 void fn_80256080(void *arg0);
 #pragma cplusplus reset
 void fn_80256080(void *arg0) {
- s32 mode = 4;
  CriEntries56080 entries;
+ s32 mode;
  s32 height;
  s32 width;
  entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
+ mode = 4;
  if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
  height = M2C_FIELD(arg0, s16 *, 0xC0E);
  width = M2C_FIELD(arg0, s16 *, 0xC0C);
@@ -13045,7 +13052,7 @@ void fn_8025AF9C(void *arg0) {
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
         s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
-        u8 a0=a[0], b0=b[0];
+        s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
         cur=a[1]+b[1]; p0=cur+prev; prev=cur;
@@ -13108,7 +13115,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(&base[0]);
+    fn_8025C3FC((void *)(&((struct { u8 b[0x400]; } *)lbl_80472390)->b));
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -13508,7 +13515,7 @@ void fn_8025C00C(void)
   for (i = 1; i >= 1; i--)
   {
     v0 = ((u8) i) | 0x300;
-    v1 = (-i) | 0x300;
+    v1 = ((u8) (-i)) | 0x300;
     for (j = 0; j < 4; j++)
     {
       q[j] = v0;
