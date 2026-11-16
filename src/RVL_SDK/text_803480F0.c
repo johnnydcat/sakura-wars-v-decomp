@@ -1810,7 +1810,7 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 nandConvertErrorCode();
     s32 nandIsInitialized();
     s32 fn_8030FE40(void *, void *, void *, void *, void *);
-    void fn_80348F90(s32, void *);
+    void fn_80348F90();
     extern u8 lbl_804278F0[];
 
     if (nandIsInitialized() == 0) {
@@ -1840,9 +1840,8 @@ if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
-void *cb = arg1;
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)cb+0xB0,(void*)fn_80348F90,cb);
+arg0=fn_8030FE40((void*)path,(u32*)arg1+0x2B,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
