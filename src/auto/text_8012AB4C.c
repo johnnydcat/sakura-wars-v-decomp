@@ -7250,7 +7250,7 @@ void fn_8012ED10(void *arg0) {
     void *fn_8018667C(s32, s32);
     u32 fn_800A8BDC(void *, s32, s32);
     f32 fn_800B4758(s32);
-    void fn_8012FB20();
+    void fn_8012FB20(void *, void *);
     void fn_80175294(void *);
     extern s32 lbl_8056FF88;
     extern const f32 lbl_80572BC8,lbl_80572BCC,lbl_80572BE0,lbl_80572BEC,lbl_80572BF0,lbl_80572BF4,lbl_80572BF8,lbl_80572BFC;
@@ -7549,7 +7549,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
     s32 fn_8012FD78(void *, void *);
     f32 fn_80377728(void *, void *);
     M2C_UNK fn_8039EBFC(void *, void *, s32);
-    register u32 idx;
+    register s32 idx;
     void *p0;
     const Vec4 *entry;
     u8 *sel;
@@ -7560,10 +7560,10 @@ void fn_8012FB20(void *arg0, void *arg1) {
     f32 best;
     const Vec4 *entry2;
     u8 *sel2;
-    void *p1;
+    s32 p1;
 
+    p1 = (s32)arg1;
     p0 = arg0;
-    p1 = arg1;
     if ((s32)p1 == 0) {
         return;
     }
@@ -7584,7 +7584,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
                 M2C_FIELD(p1, f32 *, 0xC8) = entry->w;
                 M2C_FIELD(p1, u32 *, 0xA4) |= 0x02000000;
                 M2C_FIELD(p1, u32 *, 0xB0) |= 0x40;
-                if (fn_8012FD78(p0, p1) == 0) {
+                if (fn_8012FD78(p0, (void*)p1) == 0) {
                     dist = fn_80377728(pos, (u8 *)p1 + 0xBC);
                     if (dist < best) {
                         best = dist;
@@ -7611,7 +7611,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
                 M2C_FIELD(p1, f32 *, 0xC8) = entry2->w;
                 M2C_FIELD(p1, u32 *, 0xA4) |= 0x02000000;
                 M2C_FIELD(p1, u32 *, 0xB0) |= 0x40;
-                if (fn_8012FD78(p0, p1) == 0) {
+                if (fn_8012FD78(p0, (void*)p1) == 0) {
                     dist = fn_80377728(pos, (u8 *)p1 + 0xBC);
                     if (dist < best) {
                         best = dist;
