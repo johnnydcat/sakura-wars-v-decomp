@@ -231,9 +231,8 @@ static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
   }
   static inline s32 FindHBMEntryQ(const s32 *tbl, s32 id, s32 type) {
       s32 k;
-      const s32 *p;
-      for (k = 0, p = tbl; k < 74; p += 2, k++) {
-          if (id == p[0] && p[1] == type) return k;
+      for (k = 0; k < 74; tbl += 2, k++) {
+          if (id == tbl[0] && tbl[1] == type) return k;
       }
       return -1;
   }
