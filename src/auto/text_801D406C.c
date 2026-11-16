@@ -22,14 +22,10 @@ extern Vec3 lbl_803C9750;
 typedef struct Table801D406C {
     Entry801D406C entries[6];
     u8 pad[0x4C];
+    Vec3 src[5];
 } Table801D406C;
 
-static Table801D406C lbl_80407678 = { { { 1 } } };
-static Vec3 lbl_8040773C = { 1, 1, 1 };
-static Vec3 lbl_80407748 = { 1, 1, 1 };
-static Vec3 lbl_80407754 = { 1, 1, 1 };
-static Vec3 lbl_80407760 = { 1, 1, 1 };
-static Vec3 lbl_8040776C = { 1, 1, 1 };
+extern Table801D406C lbl_80407678;
 
 #pragma use_lmw_stmw on
 void fn_801D406C(void) {
@@ -37,11 +33,11 @@ void fn_801D406C(void) {
     u8 *p = heap[0] + 8;
     heap[2] = p + 0x28;
     heap[1] = p;
-    lbl_80407678.entries[0].pos = lbl_8040773C;
-    lbl_80407678.entries[1].pos = lbl_80407748;
-    lbl_80407678.entries[2].pos = lbl_80407754;
-    lbl_80407678.entries[3].pos = lbl_80407760;
-    lbl_80407678.entries[4].pos = lbl_8040776C;
+    lbl_80407678.entries[0].pos = lbl_80407678.src[0];
+    lbl_80407678.entries[1].pos = lbl_80407678.src[1];
+    lbl_80407678.entries[2].pos = lbl_80407678.src[2];
+    lbl_80407678.entries[3].pos = lbl_80407678.src[3];
+    lbl_80407678.entries[4].pos = lbl_80407678.src[4];
     lbl_80407678.entries[5].pos = lbl_803C9750;
 }
 #pragma ANSI_alias reset
