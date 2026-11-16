@@ -3560,7 +3560,7 @@ void fn_800CD034(s32 arg0);
 
 #pragma cplusplus on
 #pragma push
-#pragma common_subs off
+#pragma common_subs on
 extern "C" M2C_UNK fn_800CD074(void *arg0, s32 arg1) {
     s32 fn_800D7E74(void *);
     s32 fn_800160C0(void);
@@ -3598,7 +3598,7 @@ extern "C" M2C_UNK fn_800CD074(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
     var = 5;
-    if (cond == 0) {
+    if (!cond) {
         var = cond;
     }
     M2C_FIELD(arg0, s32 *, 0x68) = var;
