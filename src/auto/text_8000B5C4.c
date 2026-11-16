@@ -768,6 +768,9 @@ static inline void SetAngles_80047690(s32 *dst, s32 a, s32 b, s32 c) {
     M2C_FIELD(dst, s32 *, 0x34) = b;
     M2C_FIELD(dst, s32 *, 0x38) = a;
 }
+static inline s32 *Self_80047690(s32 *p) {
+    return p;
+}
 
 
 extern const f32 lbl_80571324;
@@ -6209,7 +6212,6 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     extern s32 lbl_803B6F50[7];
     extern f32 lbl_80570E7C;
     typedef struct Tbl7 { s32 w[7]; } Tbl7;
-    typedef struct Prm5 { s32 a, b, c, d, e; } Prm5;
     Tbl7 tbl;
     void *obj;
     void *buf;
@@ -6235,13 +6237,13 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     fn_803B3008(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), (s32) (lbl_803B6F6C + 0x67));
     fn_803B2280(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0));
     id = 0;
-    M2C_FIELD(arg0, Prm5 *, 0xB8).a = 1;
+    M2C_FIELD(arg0, s32 *, 0xB8) = 1;
     obj = M2C_FIELD(arg0, void **, 0x6C);
-    M2C_FIELD(arg0, Prm5 *, 0xB8).b = arg3;
+    M2C_FIELD(arg0, s32 *, 0xBC) = arg3;
     fv = lbl_80570E7C;
-    M2C_FIELD(arg0, Prm5 *, 0xB8).c = arg4;
-    M2C_FIELD(arg0, Prm5 *, 0xB8).d = id;
-    M2C_FIELD(arg0, Prm5 *, 0xB8).e = arg5;
+    M2C_FIELD(arg0, s32 *, 0xC0) = arg4;
+    M2C_FIELD(arg0, s32 *, 0xC4) = id;
+    M2C_FIELD(arg0, s32 *, 0xC8) = arg5;
     fn_803B0320((s32) obj, fv);
     fn_800138F0(arg0, fn_8000FBD0());
     tbl = *(Tbl7 *) lbl_803B6F50;
