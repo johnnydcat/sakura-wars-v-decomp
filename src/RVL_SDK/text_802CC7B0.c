@@ -2805,13 +2805,14 @@ static inline BOOL IsKnownDev_802CEA50(u8 *list, u8 *addr) {
 #pragma opt_propagation off
 extern u8 lbl_804AA480[];
 static inline u8 *MgrCEA50(void) { return lbl_804AA480; }
+static inline void SetKnownDeviceCEA50(u8 *dev, u8 known) { dev[0x59] = known; dev[0x5B] = known; }
 typedef struct { u8 hdr[0x8B8]; } MgrCEA50State;
 s32 fn_802CEA50(void) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK memset(void *, s32, s32);
     M2C_UNK memcpy(void *, void *, s32);
-    s32 memcmp(void *, void *, s32);
+    s32 fn_8021864C(void *, void *, s32);
     void WUD_DEBUGPrint(s32, ...);
     void fn_802D11F0(u8 *);
     void fn_802CEA00();
@@ -2849,11 +2850,11 @@ s32 fn_802CEA50(void) {
     key = lbl_804AAD38 + 7;
     for (i = 0, added = 0; i < 10; i++, key += 0x46, addr += 0x46) {
         if (count == 0) break;
-        if (memcmp(key, str + 0x268, 0x10) != 0) memset(addr, 0, 0x46);
-        if (memcmp(addr, empty, 6) == 0) {
+        if (fn_8021864C(key, str + 0x268, 0x10) != 0) memset(addr, 0, 0x46);
+        if (fn_8021864C(addr, empty, 6) == 0) {
             if (i >= 9) continue;
             for (j = i + 1, k = lbl_804AAD38 + 7 + j * 0x46; j < 10; k += 0x46, j++) {
-                if (memcmp(k, str + 0x268, 0x10) == 0) {
+                if (fn_8021864C(k, str + 0x268, 0x10) == 0) {
                     memcpy(addr, lbl_804AAD38 + j * 0x46 + 1, 0x46);
                     memset(lbl_804AAD38 + j * 0x46 + 1, 0, 0x46);
                     goto found;
@@ -2883,7 +2884,7 @@ s32 fn_802CEA50(void) {
             count--;
         }
     }
-    if (lbl_8056F638 != 0 && memcmp(lbl_804AAD38 + 0x3DB, str + 0x27C, 0x10) == 0) {
+    if (lbl_8056F638 != 0 && fn_8021864C(lbl_804AAD38 + 0x3DB, str + 0x27C, 0x10) == 0) {
         dev = AllocDevSlotWithStrings_802CEA50(str);
         if (dev == NULL) {
             OSRestoreInterrupts(OSDisableInterrupts());
@@ -2916,19 +2917,19 @@ s32 fn_802CEA50(void) {
         lbl_804AAD38[0] = added;
         cnt = lbl_804AC3E0[0];
         addr3 = lbl_804AC3E0 + 0x1AF;
+        lbl_804AA480[0x6E9] = 1;
         key3 = lbl_804AC3E0 + 0x1B5;
         link = lbl_804AC3E0 + 0x1F5;
-        MgrCEA50()[0x6E9] = 1;
         for (kk = 5; kk >= 0; kk--, addr3 -= 0x56, key3 -= 0x56, link -= 0x56) {
             BOOL known;
             if (cnt == 0) break;
-            if (memcmp(addr3, empty, 6) == 0) continue;
+            if (fn_8021864C(addr3, empty, 6) == 0) continue;
             {
                 s32 m;
                 u8 *a = entries;
                 s32 total = lbl_804AAD38[0];
                 for (m = 0; m < total; a += 0x46, m++) {
-                    if (memcmp(a, addr3, 6) == 0) { known = 1; goto chk; }
+                    if (fn_8021864C(a, addr3, 6) == 0) { known = 1; goto chk; }
                 }
                 known = 0;
             }
@@ -2942,7 +2943,7 @@ s32 fn_802CEA50(void) {
                 dev3[0x59] = 1;
                 dev3[0x5B] = 1;
                 dev3[0x5C] = 3;
-                if (memcmp(dev3, str + 0x5FC, 0x13) == 0) {
+                if (fn_8021864C(dev3, str + 0x5FC, 0x13) == 0) {
                     dev3[0x57] = 2;
                     *(u16 *)(dev3 + 0x5E) = 0x8074;
                     dev3[0x58] = 3;
