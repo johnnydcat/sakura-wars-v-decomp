@@ -6174,7 +6174,7 @@ void (*callback)(s32,s32,s32);
 s32 cbarg;
 s32 *base,*last,*latest;
 CriTimeRecord76504 *rec;
-s32 mask = flags;
+s32 mask;
 mask=flags;
 state=M2C_FIELD(self,u8**,0x2068);decoder=M2C_FIELD(state,void**,0);packet=state+0x14;
 M2C_FIELD(self,s32*,0x3908)=0;
@@ -6699,7 +6699,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void fn_80279650(u8 *, s32 *, s32);
     s32 *dim = arg1;
     s32 sizeA;
-    s32 W, H, oldW, oldH;
+    s32 oldH, oldW;
+    s32 W, H;
     s32 rawW=dim[0], rawH=dim[1];
     struct DimValue {s32 v;} width,height;
     s32 count, total, n, i, m; u8 *buf;
@@ -6712,7 +6713,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     oldW=(self->w+15)/16*16;
     oldH=(self->h+15)/16*16;
     sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
-    
+
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
     arg2=H*((W+31)/32*32)+(H/2)*((W/2+31)/32*32)*2+32;
@@ -7930,8 +7931,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     t[3] = base;
     addr = base + stride;
     count--;
-    i = 0;
-    for (; i < (count < 16 ? count : 16); i++) {
+    for (i = 0; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
         t[6] = 0;
@@ -8663,7 +8663,7 @@ s32 fn_8027B170(s32 arg0);
 s32 fn_8027B170(s32 arg0) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 fn_80272D98();
-    void fn_8027B220(s32);
+    void fn_8027B220();
     extern u8 lbl_80414CE0[];
     extern void *lbl_8047726C[];
     void *p;
@@ -9397,6 +9397,7 @@ s32 fn_8027C940(s32 arg0);
 s32 fn_8027C940(s32 arg0) {
 s32 fn_80272D98(void *);
 void fn_802709C0(s32,s32,s32);
+s32 fn_80280C78(void *,s32,s32,s32 *,s32);
 s32 fn_8027CDF8(void *);
 void fn_80271E0C(void *);
 void fn_8026FE60(void *);
@@ -9407,21 +9408,22 @@ extern void *lbl_8047726C[];
 extern u8 lbl_80414714[];
 extern u8 lbl_80477270[];
 s32 lock2,lock1;
-s32 result,v,i;
+s32 result,v,state,i;
 void *p;
 void **slots;
 if(fn_80272D98((void *)arg0)) return fn_80272BE8(0,0xFF000131);
 p=lbl_8047726C[0];
 if(p) {M2C_FIELD(lbl_80414714,void **,12)=(void *)arg0; M2C_FIELD(*(void **)p,void (**)(void *,u8 *),0x24)(p,lbl_80414714+4);}
-if(M2C_FIELD(arg0,s32 *,0x54)==1) fn_802709C0(arg0,M2C_FIELD(arg0,s32 *,0x1FEC),0);
+state=M2C_FIELD((void *)arg0,s32 *,0x54);
+if(state==1) fn_802709C0((s32)arg0,M2C_FIELD((void *)arg0,s32 *,0x1FEC),0);
 else {
 v=CriStopState_8027C940((void *)arg0);
-if(v==0) {result=0;M2C_FIELD(arg0,s32 *,0x58)=result;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;M2C_FIELD(arg0,s32 *,0x54)=result;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=result;}
+if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;M2C_FIELD((void *)arg0,s32 *,0x54)=0;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=0;}
 }
 fn_80271E0C((u8 *)arg0+0x88);
 fn_8026FE60((void *)arg0);
 fn_80272DCC(&lock1);
-M2C_FIELD(arg0,s32 *,0x54)=0;M2C_FIELD(arg0,s32 *,0x58)=0;
+M2C_FIELD((void *)arg0,s32 *,0x54)=0;M2C_FIELD((void *)arg0,s32 *,0x58)=0;
 fn_80272DD0(&lock1);
 result=fn_80280BE8(arg0,4);
 fn_80272DCC(&lock2);
@@ -10745,7 +10747,29 @@ s32 fn_8027F518(void *, s32 *, s32 *);
     M2C_FIELD(arg1, s32 *, 0x27C) = 0;
     M2C_FIELD(arg1, s32 *, 0x2AC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
-    CriInitModeBlockE92C(arg1);
+    M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
+    M2C_FIELD(arg1, s32 *, 0x2EC) = 0;
+    M2C_FIELD(arg1, s32 *, 0x2F0) = 1;
+    M2C_FIELD(arg1, s32 *, 0x280) = -5;
+    M2C_FIELD(arg1, s32 *, 0x284) = 1;
+    M2C_FIELD(arg1, s32 *, 0x288) = -5;
+    M2C_FIELD(arg1, s32 *, 0x28C) = 1;
+    M2C_FIELD(arg1, s32 *, 0x290) = -1;
+    M2C_FIELD(arg1, s32 *, 0x294) = 1;
+    M2C_FIELD(arg1, s32 *, 0x298) = -5;
+    M2C_FIELD(arg1, s32 *, 0x29C) = 0x7FFFFFFF;
+    M2C_FIELD(arg1, s32 *, 0x2A0) = 0;
+    M2C_FIELD(arg1, s32 *, 0x2A4) = 0x7FFFFFFF;
+    M2C_FIELD(arg1, s32 *, 0x2A8) = 0;
+    M2C_FIELD(arg1, s32 *, 0x2B0) = 1;
+    M2C_FIELD(arg1, s32 *, 0x2B4) = 1;
+    M2C_FIELD(arg1, s32 *, 0x2B8) = 0;
+    M2C_FIELD(arg1, s32 *, 0x2BC) = 0;
+    M2C_FIELD(arg1, s32 *, 0x2C0) = 1;
+    M2C_FIELD(arg1, s32 *, 0x2C4) = 0x64;
+    M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
+    M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
+    M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
     M2C_FIELD(arg1, s32 *, 0x2D8) = (s32) M2C_FIELD(arg1, s32 *, 0x2AC);
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
@@ -12411,6 +12435,11 @@ static inline u64 GetTime802811F4(void *arg0) {
 #pragma cplusplus off
 u64 fn_802811F4(void *arg0);
 #pragma cplusplus reset
+#pragma push
+#pragma peephole off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma pop
 u64 fn_802811F4(void *arg0) {
 s32 fn_802868B4(void);
 u64 fn_802868E4(void);
