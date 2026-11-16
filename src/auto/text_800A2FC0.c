@@ -7348,6 +7348,11 @@ fail:
 #pragma use_lmw_stmw reset
 
 #pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 IdxStartB01D4(void) { return 0; }
+#pragma pop
+#pragma push
 #pragma global_optimizer off
 #pragma opt_lifetimes off
 s32 fn_800B01D4(void *arg0,s32 *arg1) {
