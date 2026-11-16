@@ -36,14 +36,24 @@ static inline void Vec3_Copy(Vec3 *dst, const Vec3 *src) {
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling 750
-#pragma peephole 3
-void fn_80095D3C(void) {
-    lbl_803EAB48[0].pos = lbl_803EAC58;
-    lbl_803EAB48[1].pos = lbl_803EAC64;
-    lbl_803EAB48[2].pos = lbl_803EAC70;
-    lbl_803EAB48[3].pos = lbl_803C9750;
-}
+#pragma scheduling reset
+#pragma scheduling reset
+#pragma scheduling 750
+#pragma scheduling 750
+#pragma opt_lifetimes on
+#pragma scheduling reset
 #pragma peephole reset
+void fn_80095D3C(void) {
+    s32 y = ((s32 *)&lbl_803EAC58)[1];
+    s32 x = ((s32 *)&lbl_803EAC58)[0];
+    u8 *d = (u8 *)&lbl_803EAB48;
+    ((s32 *)(d + 8))[1] = y;
+    ((s32 *)(d + 8))[0] = x;
+    ((s32 *)(d + 8))[2] = ((s32 *)&lbl_803EAC58)[2];
+    *(Vec3 *)(d + 0x1C) = lbl_803EAC64;
+    *(Vec3 *)(d + 0x30) = lbl_803EAC70;
+    *(Vec3 *)(d + 0x44) = lbl_803C9750;
+}
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30F4)(void) = fn_80095D3C;
