@@ -5,6 +5,10 @@ void *lbl_804A6CD0[4] = { 0 };
 u8 lbl_804A6CE0[4096] = { 0 };
 u8 lbl_804A7CE0[32] = { 0 };
 u8 lbl_804A7D00[9984] = { 0 };
+static u32 lbl_804A6778[0x100];
+static u8 lbl_804A6B78[0x18];
+static u8 lbl_804A6B90[0x18];
+static u8 lbl_804A6BA8[0xE0];
 s32 fn_802B90A0(s32,s32,s32,s32 *);
 void fn_802C7420(s32, s32);
 void fn_802B9A60(s32,s32,u32,s32,s32,s32);
@@ -1528,8 +1532,8 @@ s32 fn_802BECB0(void) {
     extern s32 lbl_80570314;
     u8 buf[28];
     u32 *base=lbl_804A6778;
-    u16 *v = (u16 *)(base + 0x100);
-    u8 *e = (u8 *)(base + 0x106);
+    volatile u16 *v = (volatile u16 *)(base + 0x100);
+    volatile u8 *e = (volatile u8 *)(base + 0x106);
     u8 *p = buf;
     s32 n;
     u32 crc;
@@ -1602,7 +1606,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
  {u32 crc=fn_802BECB0();
- info=base;
+ info=(u8*)lbl_804A6778;
  info=info+0x418;
  if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
@@ -4508,7 +4512,8 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      { u32 high=d[4]; u32 low=d[5]; u32 buttons=(high << 8) | low; ((ClStatus *)(*status))->button=(u16)(buttons ^ 0xFFFFu); }
+      len = d[4];
+      ((ClStatus *) (*status))->button = (u16) ((((u32) len << 8) | d[5]) ^ 0xFFFFu);
       break;
 
   }
