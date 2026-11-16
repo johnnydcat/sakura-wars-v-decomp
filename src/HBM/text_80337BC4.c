@@ -1076,7 +1076,7 @@ void fn_803398D0(void *arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     void fn_803387F0(void *);
-    void fn_80339510(void *);
+    void fn_80339510();
     void fn_8035A870(void *);
     M2C_UNK fn_80339540(void *);
     s32 i;
