@@ -6668,6 +6668,12 @@ static inline s32 FrameSizeRaw_80277C5C(s32 rw, s32 rh) {
     return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
 }
 
+static inline s32 FrameSizeAligned_80277C5C(s32 *w, s32 *h) {
+    *w = (*w + 15) / 16 * 16;
+    *h = (*h + 15) / 16 * 16;
+    return *h * ((*w + 31) / 32 * 32) + (*h / 2) * ((*w / 2 + 31) / 32 * 32) * 2 + 32;
+}
+
 static inline s32 FrameSize_80277C5C(s32 w, s32 h) {
     return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
 }
@@ -6700,8 +6706,8 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void fn_80279650(u8 *, s32 *, s32);
     s32 *dim = arg1;
     s32 sizeA;
-    s32 W, H, oldW, oldH;
-    s32 rawW=dim[0], rawH=dim[1];
+    s32 oldH, oldW, H, W;
+    s32 rawH=dim[1], rawW=dim[0];
     struct DimValue {s32 v;} width,height;
     s32 count, total, n, i, m; u8 *buf;
     void *out;
@@ -10574,7 +10580,6 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
-volatile s32 *vp;
 
     M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
     M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
@@ -10631,10 +10636,8 @@ volatile s32 *vp;
     M2C_FIELD(arg1, s32 *, 0x114) = 1;
     M2C_FIELD(arg1, s32 *, 0x13C) = 0x7FFFFFFF;
     M2C_FIELD(arg1, s32 *, 0x140) = 1;
-    M2C_FIELD(arg1, s32 *, 0x154) = -1;
-    M2C_FIELD(arg1, s32 *, 0x150) = -1;
-    M2C_FIELD(arg1, s32 *, 0x15C) = -1;
-    M2C_FIELD(arg1, s32 *, 0x158) = -1;
+    M2C_FIELD(arg1, s64 *, 0x150) = -1;
+    M2C_FIELD(arg1, s64 *, 0x158) = -1;
     M2C_FIELD(arg1, s32 *, 0x84) = 0;
     M2C_FIELD(arg1, s16 *, 0x88) = 0;
     M2C_FIELD(arg1, s16 *, 0x8A) = 0;
@@ -10742,8 +10745,7 @@ volatile s32 *vp;
     M2C_FIELD(arg1, s32 *, 0x274) = 0;
     M2C_FIELD(arg1, s32 *, 0x278) = 0;
     M2C_FIELD(arg1, s32 *, 0x27C) = 0;
-    vp = (volatile s32 *)arg1;
-    vp[0xAB] = 0;
+    M2C_FIELD(arg1, s32 *, 0x2AC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2E8) = -5;
     M2C_FIELD(arg1, s32 *, 0x2EC) = 0;
@@ -10768,7 +10770,7 @@ volatile s32 *vp;
     M2C_FIELD(arg1, s32 *, 0x2C8) = -1;
     M2C_FIELD(arg1, s32 *, 0x2CC) = 0;
     M2C_FIELD(arg1, s32 *, 0x2D0) = -1;
-    M2C_FIELD(arg1, s32 *, 0x2D8) = M2C_FIELD(arg1, s32 *, 0x2AC);
+    M2C_FIELD(arg1, s32 *, 0x2D8) = (s32) M2C_FIELD(arg1, s32 *, 0x2AC);
     M2C_FIELD(arg1, s32 *, 0x2E4) = 0;
     M2C_FIELD(arg1, s32 *, 0x2F4) = -1;
     M2C_FIELD(arg1, s32 *, 0x2F8) = 0;
