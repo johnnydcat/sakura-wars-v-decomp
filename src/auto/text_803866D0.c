@@ -2653,7 +2653,6 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     V4M rnd;
     f32 f31, f30, f29, f28, f27, f26, f25, f24;
     f32 s, c;
-    s32 size;
     s32 k;
     s32 outIdx;
     s32 off;
@@ -2678,9 +2677,8 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         }
     }
     }
-    size = cnt * 16;
-    buf1 = (u8 *)fn_80388CAC(size);
-    buf2 = (u8 *)fn_80388CAC(size);
+    buf1 = (u8 *)fn_80388CAC(cnt * 16);
+    buf2 = (u8 *)fn_80388CAC(cnt * 16);
     cfg = (f32 *)lbl_8056E558;
     col = *(V4M *)&cfg[0x50 / 4];
     s = cfg[0x30 / 4];
@@ -8090,9 +8088,9 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     u32 c;
     f32 tmp;
     struct { f32 value; } blend;
+    f32 *uv;
     u8 *seq;
     u8 *frame;
-    f32 *uv;
     u8 *node;
     u32 flags;
     u8 *anim;
@@ -15531,7 +15529,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma push
 #pragma auto_inline off
 #pragma push
-#pragma peephole off
+#pragma peephole on
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 b, a, c, d, f, e, g, h;
