@@ -4256,14 +4256,13 @@ u8 * fn_8023ED88(void);
 #pragma push
 #pragma global_optimizer on
 #pragma opt_lifetimes off
-#pragma peephole 1
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     volatile W8023ED88 t;
-    register W8023ED88 *p;
+    W8023ED88 *p;
 
     p = (W8023ED88 *)lbl_804552B8;
     t = *p;
