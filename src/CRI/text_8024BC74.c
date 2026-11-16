@@ -11,6 +11,19 @@ typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
 
 
+static inline void CriSetEntriesAA4(void *arg0, s32 mode) {
+    CriEntries56080 entries;
+    s32 height;
+    s32 width;
+    entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
+    height = M2C_FIELD(arg0, s16 *, 0xC0E);
+    width = M2C_FIELD(arg0, s16 *, 0xC0C);
+    entries.p[1] = width;
+    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
+    entries.p[3] = width;
+    entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
+}
+
 #pragma push
 #pragma dont_inline off
 static inline void CriResetBlockE92C(void *p) {
@@ -7335,12 +7348,12 @@ config[5]=M2C_FIELD(arg0,s32 *,20);
 config[6]=M2C_FIELD(arg0,s32 *,24);
 config[7]=M2C_FIELD(arg0,s32 *,28);
 cfg=config;
-M2C_FIELD(g,void **,0x3508)=lbl_803CFC88;
+M2C_FIELD(g,void **,0x3508)=(void*)(lbl_803CFC88+0);
 fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
 fn_8022CDB0();fn_802426C4();fn_802418A4();fn_80243A18();
-if(fn_8024E7F0()!=0) {M2C_FIELD(g+16,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
+if(fn_8024E7F0()!=0) {u8 *p=g+16;M2C_FIELD(p,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
 fn_80251C54(cfg);
 lbl_80471D8C=0;
 if(fn_80251E80((s32)(M2C_FIELD(constants,f32 *,0x320)* *(f32 *)config+M2C_FIELD(constants,f32 *,0x31C)))!=0) fn_8024E658((s32)(lbl_803CFFB0+0x4C));
@@ -9830,16 +9843,12 @@ void fn_80256028(s32 arg0);
 #pragma push
 #pragma global_optimizer off
 void fn_80256028(s32 arg0) {
-    s32 mode = 4;
     CriEntries56080 entries;
     s32 buffer;
 
     entries.p = (s32 *)(arg0 + 0xAD8);
     buffer = arg0 + 0x380;
-    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
-        mode = -1;
-    }
-    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
+    M2C_FIELD(arg0, s32 *, 0xAD4) = (M2C_FIELD(arg0, s32 *, 0xB24) == 0) ? -1 : 4;
     entries.p[0] = buffer;
     entries.p[2] = buffer;
     entries.p[4] = buffer;
@@ -13057,10 +13066,9 @@ void fn_8025AF9C(void *arg0) {
     b=M2C_FIELD(arg0,u8**,0x28);
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
-#pragma opt_lifetimes off
     for(count=0;count<8;count++) {
         s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
-        s32 a0=a[0], b0=b[0];
+        u8 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
         cur=a[1]+b[1]; p0=cur+prev; prev=cur;
@@ -13077,7 +13085,6 @@ void fn_8025AF9C(void *arg0) {
              | __rlwimi(((p5+2)<<14)&0xFF0000,p4+2,22,0,7);
         a+=stride; b+=stride; out+=2;
     }
-#pragma opt_lifetimes reset
 }
 #pragma use_lmw_stmw reset
 #pragma pop
@@ -13524,7 +13531,7 @@ void fn_8025C00C(void)
   for (i = 1; i >= 1; i--)
   {
     v0 = ((u8) i) | 0x300;
-    v1 = ((u8) (-i)) | 0x300;
+    v1 = (-i) | 0x300;
     for (j = 0; j < 4; j++)
     {
       q[j] = v0;
