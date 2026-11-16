@@ -8616,6 +8616,7 @@ state->state=0;
 state->callbacks[1].fn(lbl_80460E48[3]);
 }
 }
+#pragma peephole reset
 #pragma pop
 #pragma opt_common_subs reset
 #pragma cplusplus reset
