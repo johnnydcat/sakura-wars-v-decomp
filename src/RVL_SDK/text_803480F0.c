@@ -1829,11 +1829,15 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode(fn_8030FE40(fn_80348DF0(), (u8 *) arg4 + 0x9C, (u8 *) arg4 + 0xA0, (void *) fn_80348F90, arg4));
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline s32 nandReadNext80348F90(void *path, void *block) {
     s32 fn_8030FE40(void *, void *, void *, void *, void *);
     void fn_80348F90(s32, void *);
     return fn_8030FE40(path, (u8 *)block + 0xAC, (u8 *)block + 0xB0, (void *)fn_80348F90, block);
 }
+#pragma pop
 
 #pragma scheduling 7400
 #pragma scheduling 7400
