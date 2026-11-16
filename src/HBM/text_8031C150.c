@@ -2152,7 +2152,7 @@ case 5:case 6:
    if(!fn_8031A0D0(M2C_FIELD((u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x88))*4,void **,0x2ac)) || fn_80319E20(M2C_FIELD((u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x88))*4,void **,0x2ac),5)){M2C_FIELD(arg0,s32 *,0x14)=6;M2C_FIELD(arg0,s32 *,0x1c)=M2C_FIELD(arg0,s32 *,0x620);}
    if(++M2C_FIELD(arg0,s32 *,0x9c)>M2C_FIELD(arg0,s32 *,0x620)){M2C_FIELD(arg0,s32 *,0x14)=6;M2C_FIELD(arg0,s32 *,0x1c)=M2C_FIELD(arg0,s32 *,0x620);}
   } else if(++M2C_FIELD(arg0,s32 *,0x1c)>M2C_FIELD(arg0,s32 *,0x61c)) {
-   M2C_FIELD(arg0,s32 *,0x14)=7;if(!fn_802C1A10()){OSCancelAlarm((u8 *)arg0+0x5E8);OSSetAlarmUserData((u8 *)arg0+0x5E8,1);OSSetAlarm((u8 *)arg0+0x5E8,(*(u32 *)0x800000F8/4/1000)*100,fn_8031F780);}M2C_FIELD(arg0,u8 *,0x92)=1;
+   M2C_FIELD(arg0,s32 *,0x14)=7;if(!fn_802C1A10()){OSCancelAlarm((u8 *)arg0+0x5E8);OSSetAlarmUserData((u8 *)arg0+0x5E8,1);OSSetAlarm((u8 *)arg0+0x5E8,(*(u32 *)0x800000F8/4/1000)*101,fn_8031F780);}M2C_FIELD(arg0,u8 *,0x92)=1;
   }
  }else if(++M2C_FIELD(arg0,s32 *,0x1c)>M2C_FIELD(arg0,s32 *,0x61c)) {
   M2C_FIELD(arg0,s32 *,0x14)=7;if(!fn_802C1A10()){OSCancelAlarm((u8 *)arg0+0x5E8);OSSetAlarmUserData((u8 *)arg0+0x5E8,1);OSSetAlarm((u8 *)arg0+0x5E8,(*(u32 *)0x800000F8/4/1000)*100,fn_8031F780);}M2C_FIELD(arg0,u8 *,0x92)=1;
