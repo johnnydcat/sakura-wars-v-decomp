@@ -5998,7 +5998,8 @@ record=M2C_FIELD(group,s16*,2);count=record;record=__lhbrx(&count,0);M2C_FIELD(g
 record=M2C_FIELD(group,u32*,4);offset=record;record=__lwbrx(&offset,0);M2C_FIELD(group,u32*,4)=record;
 record=(s32)(group+record);
 j=0;
-if(M2C_FIELD(group,s16*,2)<=0) continue;
+k=M2C_FIELD(group,s16*,2);
+ if(k>0) {
 for(;j<M2C_FIELD(group,s16*,2);j++) {
 k=M2C_FIELD((u8*)record,u32*,0);a=k;k=__lwbrx(&a,0);M2C_FIELD((u8*)record,u32*,0)=k;
 k=M2C_FIELD((u8*)record,u32*,4);b=k;k=__lwbrx(&b,0);M2C_FIELD((u8*)record,u32*,4)=k;
@@ -6020,6 +6021,7 @@ v3=M2C_FIELD(v,f32*,44);*pw=__lwbrx(&v3,0);
 }
 record=record+(M2C_FIELD((u8*)record,s32*,4)-1)*16;
 record+=0x30;
+}
 }
 }
 }
@@ -6263,20 +6265,6 @@ extern "C" void fn_800AE0E4(void *arg0) {
 
 #pragma cplusplus off
 extern const f64 lbl_80571D88,lbl_80571D90;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 SignedToFloat800AE144(s32 value) {
- union { f64 d; u32 words[2]; } bits;
- bits.words[0]=0x43300000; bits.words[1]=(u32)value^0x80000000;
- return (f32)(bits.d-lbl_80571D88);
-}
-static inline f32 UnsignedToFloat800AE144(u32 value) {
- union { f64 d; u32 words[2]; } bits;
- bits.words[0]=0x43300000; bits.words[1]=value;
- return (f32)(bits.d-lbl_80571D90);
-}
-#pragma pop
 
 #pragma global_optimizer off
 void fn_800AE144(void *arg0) {
