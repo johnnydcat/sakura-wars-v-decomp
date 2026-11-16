@@ -10672,8 +10672,6 @@ void fn_8024935C(void) {
         OSRestoreInterrupts(enabled);
     }
 }
-#pragma opt_propagation reset
-#pragma peephole reset
 #pragma global_optimizer reset
 
 static inline volatile s32 *CriSettings802494A4(void) {
