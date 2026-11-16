@@ -570,6 +570,8 @@ struct VBase4Update {
     virtual void v11(); virtual void v12(u32, f32);
 };
 static inline f32 SwapF32_4D754(f32 v) { u32 u = __lwbrx(&v, 0); return *(f32 *)&u; }
+struct Data4DD0C { u32 **tbl; u8 pad[0x10]; u32 raw; f32 b; f32 a; };
+struct Obj4DD0C { u32 flags; u8 pad[0x28]; Data4DD0C *d; VBase4Update *obj; f32 scale; };
 struct VBase4Args {
     u8 pad[4];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -31363,6 +31365,7 @@ extern "C" void fn_8004DD0C(void *arg0) {
  u32 i;
  u32 val;
  void *obj;
+ void *self;
  if((M2C_FIELD(arg0,u32 *,0)&0x40000000)||!(M2C_FIELD(arg0,u32 *,0)&0x10000000)) return;
  va=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x1C);
  raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x14);
@@ -31371,15 +31374,16 @@ extern "C" void fn_8004DD0C(void *arg0) {
  vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18);
  ub=__lwbrx(&vb,0);
  vb=*(f32 *)&ub;
+ self=arg0;
  value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),vb,va);
  i = 0;
  off = 0;
- val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
+ val = M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x2C), u32 **, 0), u32 *, 0);
  count = ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF);
  while (i < count) {
-  val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
+  val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
   val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
-  obj = M2C_FIELD(arg0, void **, 0x30);
+  obj = M2C_FIELD(self, void **, 0x30);
   ((VBase4Update *)obj)->v12(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), value);
   off += 4;
   i += 1;
