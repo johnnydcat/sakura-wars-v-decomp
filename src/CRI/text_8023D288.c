@@ -8776,12 +8776,12 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 #pragma cplusplus off
-void fn_80245CF0(void);
+s32 fn_80245CF0(void);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_80245CF0(void);
+s32 fn_80245CF0(void);
 #pragma cplusplus reset
-void fn_80245CF0(void) {
+s32 fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
