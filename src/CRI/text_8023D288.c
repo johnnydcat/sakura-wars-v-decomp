@@ -4980,10 +4980,10 @@ s32 fn_802404C0(s32,s32,s32,s32,s32);
 Ret80240B80 fn_80240B80();
 #pragma use_lmw_stmw on
 #pragma cplusplus off
-void fn_8023FF6C(void *arg0);
+void fn_8023FF6C();
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_8023FF6C(void *arg0);
+void fn_8023FF6C();
 #pragma cplusplus reset
 void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
@@ -8366,6 +8366,10 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 #pragma cplusplus off
 s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 #pragma cplusplus reset
+#pragma push
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma use_lmw_stmw on
 s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  s32 fn_80245058(s32,s32,s32,s32);
  extern const u8 lbl_803CE0E0[440];
@@ -8405,7 +8409,6 @@ extern const u8 lbl_803CE0E0[440];
 void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
-s32 off;
 s32 i;
 s32 remaining;
 if ((u32)arg0>7) {
@@ -8419,9 +8422,8 @@ if ((u32)arg0>7) {
     }
     return -1;
 }
-off=arg0*6;
 slot=state->slots[0];
-slot+=off;
+slot+=arg0*6;
 for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
@@ -8837,6 +8839,16 @@ void fn_80245CF0(void);
 void fn_80245CF0(void);
 #pragma cplusplus reset
 #pragma opt_propagation on
+#pragma push
+#pragma global_optimizer off
+#pragma peephole off
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma opt_propagation on
 #pragma peephole 3
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -8861,6 +8873,7 @@ void fn_80245CF0(void) {
     state->unk0++;
 }
 #pragma peephole reset
+#pragma pop
 #pragma pop
 
 #pragma push
