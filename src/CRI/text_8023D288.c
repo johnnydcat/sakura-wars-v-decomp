@@ -1192,6 +1192,9 @@ static inline void HookCallback_Invoke(HookCallback *cb) {
 static inline s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
+static inline s32 HookCallback_GetArgV(volatile HookCallback *cb) {
+    return cb->arg;
+}
 #pragma cplusplus on
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
@@ -6433,7 +6436,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining, n, pos, out4;
+ s32 remaining, n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6459,11 +6462,9 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- pos=M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)=pos+arg2;
- out4=M2C_FIELD(arg3,s32*,4);
- M2C_FIELD(arg0,s32*,0xC)=remaining-out4;
+ M2C_FIELD(arg0,s32*,0x10)+=arg2;
+ M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -7067,7 +7068,7 @@ u8 sp88[64],sp48[64],sp8[64];
 u8 *message;
 CriRingBuffer42DE4 *state=(CriRingBuffer42DE4*)arg0;
 s32 size,available,limit;
-s32 oldAvailable,capacity,newPosition,remainder;
+s32 oldAvailable,remainder,capacity,newPosition;
 void (*cb)(s32,s32);
 struct { s32 v; } oldTotal;
 if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);fn_80244D04(sp88);return;}
@@ -10216,12 +10217,15 @@ void fn_80248E40(void *arg0, s32 arg1);
 #pragma cplusplus off
 void fn_80248E40(void *arg0, s32 arg1);
 #pragma cplusplus reset
+#pragma peephole on
 void fn_80248E40(void *arg0, s32 arg1) {
  u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
- a=-960; b=-960; c=-960; d=-960; i=0;
+ a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ p=arg0;
+ i=(s32)(p-(u8 *)arg0);
+ m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
@@ -10531,10 +10535,10 @@ void fn_80249288(void) {
   s32 callbackOff;
   s32 result;
   volatile s32 *p;
-  p=lbl_80462198;
-  zero=0;
   settingsOff=0x10;
   callbackOff=0x68;
+  p=lbl_80462198;
+  zero=0;
   settings=(volatile u8 *)p+settingsOff;
   callback=(volatile u8 *)p+callbackOff;
   while(p[0x9E8/4]==1) {
