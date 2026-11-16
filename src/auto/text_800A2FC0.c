@@ -6262,6 +6262,9 @@ extern "C" void fn_800AE0E4(void *arg0) {
 }
 
 extern const f64 lbl_80571D88,lbl_80571D90;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline f32 SignedToFloat800AE144(s32 value) {
  union { f64 d; u32 words[2]; } bits;
  bits.words[0]=0x43300000; bits.words[1]=(u32)value^0x80000000;
@@ -6272,6 +6275,7 @@ static inline f32 UnsignedToFloat800AE144(u32 value) {
  bits.words[0]=0x43300000; bits.words[1]=value;
  return (f32)(bits.d-lbl_80571D90);
 }
+#pragma pop
 
 #pragma cplusplus off
 #pragma global_optimizer off
