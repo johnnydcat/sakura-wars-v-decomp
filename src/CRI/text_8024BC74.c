@@ -7298,6 +7298,9 @@ void fn_802519E0(M2C_UNK arg0, s32 arg1) {
     fn_8024E658(arg1);
 }
 
+static inline void fn_802519EC_SetError(void *err, s32 code) { M2C_FIELD(err, s32 *, 0x68) = code; }
+static inline void fn_802519EC_SetTable(void *g, void *tbl) { M2C_FIELD(g, void **, 0x3508) = tbl; }
+
 #pragma opt_common_subs on
 #pragma push
 #pragma global_optimizer off
@@ -7389,8 +7392,7 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
     M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
-    M2C_FIELD(p, s32 *, 0x34F0) = 0;
+    M2C_FIELD(p, s32 *, 0x34F0) = M2C_FIELD(p, s32 *, 0x3C) = 0;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -13115,7 +13117,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC((void *)(&((struct { u8 b[0x400]; } *)lbl_80472390)->b));
+    fn_8025C3FC(&base[0]);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
