@@ -14087,11 +14087,6 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
     }
 }
 
-#pragma push
-#pragma always_inline on
-static inline f32 addv_80022F6C(f32 a, f32 b) { return a + b; }
-#pragma pop
-
 #pragma opt_strength_reduction reset
 #pragma cplusplus off
 #pragma scheduling 7400
@@ -40271,7 +40266,7 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
     struct Quat sp18;
     struct Quat sp8;
-    u32 t4, t3, t2, t1, t0;
+    u32 t3, t2, t1, t0;
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
     f32 b, c, a;
