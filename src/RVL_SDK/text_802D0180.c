@@ -2532,7 +2532,7 @@ void fn_802D1B90(s32 arg0) {
 #pragma pool_data on
 #pragma pool_data on
 static inline u8 *WUDRecordAddress(u8 *base, u32 index) {
-    return base + ((u8)index + 10) * 0x46 + 1;
+    return base + ((u8)index + 10) * 0x46;
 }
 void fn_802D1BD0(u32 arg0, u8 *arg1) {
     void WUD_DEBUGPrint(s32, ...);
