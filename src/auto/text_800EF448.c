@@ -650,6 +650,20 @@ static inline void Actor_Call19C8(void *arg0, s32 arg1) {
 extern M2C_UNK lbl_8056FF88;
 
 static inline void *ListEntry_800FCB24(void **list) { return *list; }
+static inline void SpawnEffects_800FCB24(void *arg0, s32 res, void *actor, const f32 *angles) {
+    void *fn_801B3700(void *, s32, s32, s32);
+    M2C_UNK fn_801B3040(void *, s32, s32);
+    void *eff;
+    s32 j;
+    f32 f;
+    for (j = 0; j < 3; j++) {
+        f = *angles;
+        eff = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), res, 0x2774, 0);
+        fn_801B3040(eff, M2C_FIELD(actor, s32 *, 0x90), -1);
+        M2C_FIELD(eff, f32 *, 0xFC) = f;
+        angles++;
+    }
+}
 
 static inline void *GetField88(void) {
     return (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL;
@@ -8743,17 +8757,9 @@ void fn_800FCB24(void *arg0, s32 arg1) {
         else if (q.x > lbl_805724D4) fn_801B4074(M2C_FIELD(arg0, s32 *, 0x4C), 0x16, 0x78, 1);
         else if (q.x < lbl_805724E8) fn_801B4074(M2C_FIELD(arg0, s32 *, 0x4C), 0x16, 0x82, 1);
         else fn_801B4074(M2C_FIELD(arg0, s32 *, 0x4C), 0x16, 0x8C, 1);
-        owner = M2C_FIELD(arg0, void **, 0x4C);
-        if (!M2C_FIELD(owner, void **, 0x21C)) v = 0;
-        else {
-            index = fn_801B2D10(owner, 0x1B);
-            table = M2C_FIELD(owner, void **, 0x21C);
-            if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = 0;
-            else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
-            if (entry) { if (!M2C_FIELD(entry, u8 *, 9)) v = 0; else v = M2C_FIELD(entry, s32 *, 4); } else v = 0;
-        }
+        v = ActorSubResRefFDC48((void *const *)((u8 *)arg0 + 0x4C), 0x1B);
         for (i = 0; i < *SelectedCount37EB4(lbl_8056FFBC); i++) {
-            obj = list[i];
+            obj = *list;
             pw = &w.x;
             for (j = 0; j < 3; j++) {
                 f = *pw;
@@ -8762,6 +8768,7 @@ void fn_800FCB24(void *arg0, s32 arg1) {
                 M2C_FIELD(eff, f32 *, 0xFC) = f;
                 pw++;
             }
+            list++;
         }
         break;
     case 0xD:
