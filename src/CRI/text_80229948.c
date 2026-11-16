@@ -1914,7 +1914,7 @@ s32 fn_80229C04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_r31;
 
     fn_802371E4();
-    var_r31 = fn_80229CAC(arg0, 0, 0, arg1, arg2, 0, 0xFFFFF, arg3, ((s32) lbl_8044ED78 + 0x1F) & ~0x1F, 0x800, 0);
+    var_r31 = fn_80229CAC(arg0, 0, 0, arg1, arg2, 0, 0xFFFFF, (void *)arg3, ((s32) lbl_8044ED78 + 0x1F) & ~0x1F, 0x800, 0);
     fn_802371E8();
     return var_r31;
 }
