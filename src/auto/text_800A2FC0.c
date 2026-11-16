@@ -9811,8 +9811,6 @@ void *fn_800B5224(void *arg0, u32 arg1) {
 }
 
 #pragma push
-#pragma global_optimizer on
-#pragma scheduling on
 #pragma opt_propagation off
 void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0) {
 extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
@@ -9905,7 +9903,7 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
  break;
         } case 8: {
             s32 v = (s32) farg0;
-            s32 c0,c1,c2,c3;
+            u32 c0,c1,c2,c3;
             switch (arg3) {
             case 0:
                                                 c2 = (v << 24); c2 |= (obj->colors[2] & 0xFFFFFF);
@@ -12870,7 +12868,7 @@ typedef struct BBD30StateView {
  } BBD30StateView;
 #pragma push
 #pragma opt_common_subs off
-void fn_800BBD30(s32 arg0) {
+void fn_800BBD30(void *arg0) {
     typedef struct ElemBBD30 {
         u8 *unk0;
         u8 pad4[0xA];
@@ -12900,15 +12898,10 @@ void fn_800BBD30(s32 arg0) {
         i--;
         n--;
         array = ((ElemBBD30*)state->entries);
-        { struct {s32 v;} width;
-        s32 height;
-        width.v=state->totalWidth;
         state->row = i;
         elem = &array[i];
-        height=state->totalHeight;
-        width.v -= elem->unk12;
-        state->totalWidth = width.v;
-        state->totalHeight = height-elem->unk14; }
+        state->totalWidth = state->totalWidth - elem->unk12;
+        state->totalHeight = state->totalHeight - elem->unk14;
         first = array[0].unk0;
         fn_8037EDD0((s32) array, (s32) (array + 1), n * 0x18);
         ((ElemBBD30*)state->entries)[state->row].unk0 = first;
@@ -12916,7 +12909,7 @@ void fn_800BBD30(s32 arg0) {
     {
         ElemBBD30 *elem = &((ElemBBD30*)state->entries)[state->row];
 
-        fn_800BB714((void *) arg0, elem->unk0, 0, 0, 0);
+        fn_800BB714(arg0, elem->unk0, 0, 0, 0);
         elem->unkE = 0;
         elem->unk10 = 0;
         elem->unk12 = 0;
