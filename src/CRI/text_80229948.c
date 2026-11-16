@@ -1799,7 +1799,7 @@ extern S8044E4F0 lbl_8044E4F0;
 #pragma optimization_level 4
 #pragma push
 #pragma opt_common_subs reset
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma scheduling 7400
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
