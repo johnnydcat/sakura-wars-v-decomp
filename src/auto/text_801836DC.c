@@ -6,6 +6,7 @@ typedef struct B801A3494 { u8 pad[0x4C]; u32 count; u8 *entries; } B801A3494;
 typedef struct Obj80193AF0 { s32 id; u8 pad04[12]; u8 *vptr; u8 pad14[32]; u8 *stateVptr; u8 pad38[40]; s32 timer; f32 elapsed; } Obj80193AF0;
 typedef struct Timer8019E710 { u32 pad; u32 flags; u8 pad08[0x58]; s32 timer; s32 first; s32 second; f32 elapsed; } Timer8019E710;
 typedef struct ActorAAC28 { void *p; } ActorAAC28;
+typedef struct AacPair { void *pad; void *p; } AacPair;
 
 typedef const f32 F32C801C;
 typedef struct VTable801C8D28 { u8 pad[0x60]; void (*call)(void *); } VTable801C8D28;
@@ -25934,7 +25935,7 @@ void fn_801B7410(void *arg0) {
     u32 n, i, j;
     void *item;
     u8 *other;
-    u8 *o;
+    void *o;
     u8 *p;
     s32 ctx;
     u8 eye[0x10], at[0x10];
@@ -30308,7 +30309,6 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     u32 b;
     u32 lo;
     u32 hi;
-    u32 blo;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
@@ -30318,8 +30318,7 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
     lo = a & 0xF;
     hi = (a >> 4) & 0xF;
-    blo = b & 0xF;
-    if (lo == blo && hi == ((b >> 4) & 0xF)) {
+    if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
         var_r3 = 1;
     }
     return var_r3;
