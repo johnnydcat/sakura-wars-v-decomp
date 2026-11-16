@@ -7029,10 +7029,17 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus reset
 #pragma push
+static inline void SwapPair8024B348(u32 *d, u32 word) {
+ u32 a = __rlwimi((word>>8)&0xff00,word,0,0,7);
+ u32 b = __rlwimi((word<<8)&0xff00,word,16,0,7);
+ d[0] &= a|0x00ff00ff;
+ d[1] &= b|0x00ff00ff;
+}
 #pragma opt_lifetimes off
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; s32 inner; s32 outer; s32 stride; s32 skip; s32 extra; u32 *dest; u32 *src; s32 i;
  u32 word; u32 a,b;
+#pragma opt_lifetimes on
  inner=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
  stride=arg0[3]>>2;
  skip=stride*4;
@@ -7091,7 +7098,6 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     struct {s32 v;} outer;
     s32 stride;
     u32 *dest;
-
     stride = arg0[3];
     rowSkip.v = stride*3;
     inner = arg1[1] / 4;
@@ -7102,7 +7108,8 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     for (j = 0; j < outer.v; j++) {
         for (i = 0; i < inner; i++) {
             struct P8024 r1,r2,r3;u8 *r4;
-            u32 a, b, c, d;
+            s32 a, b, c, d;
+#pragma opt_lifetimes on
             a=lut[*src.p++]; b=lut[*src.p++]; c=lut[*src.p++]; d=lut[*src.p++];
             dest[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
             dest[1] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
@@ -7143,6 +7150,14 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma cplusplus reset
 #pragma push
+#pragma opt_propagation off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma push
 #pragma scheduling 602
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
@@ -7158,7 +7173,6 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  *(volatile s32 *)&b[0]=b0; *(volatile s32 *)&b[1]=b1; *(volatile s32 *)&b[2]=b2; *(volatile s32 *)&b[3]=b3;
  if(mode==0) fn_8024B348(a,b); else fn_8024B4D8(a,b,(u8 *)mode);
 }
-#pragma pop
 #pragma pop
 
 typedef struct PtrRef8024B788 { void *p; } PtrRef8024B788;
