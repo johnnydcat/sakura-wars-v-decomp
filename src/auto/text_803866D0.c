@@ -9604,12 +9604,15 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
   }
   else
   {
+    u16 *src;
     u16 *dest;
+    u16 raw[1];
     u32 j;
     u32 idx;
     u32 bytes = desc[3];
     plane1 = first;
     dest = (u16 *) plane1;
+    src = raw;
     for (j = 0; j < (M2C_FIELD(arg0, u16 *, 0x16)); dest++, j++)
     {
       if ((M2C_FIELD(arg0, u16 *, 0x16)) > 16)
@@ -9621,7 +9624,6 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
         idx = j;
       }
       {
-        u16 raw[1];
         u32 v;
         u32 b;
         u32 g;
@@ -9629,7 +9631,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
         u8 a;
         u16 out;
         raw[0] = ((u16 *) arg2)[idx];
-        v = (u16) __lhbrx(raw, 0);
+        v = (u16) __lhbrx(src, 0);
         a = -((v >> 15) & 1);
         r = ((v >> 7) & 0xF8) | 3;
         g = ((v >> 2) & 0xF8) | 3;
@@ -12877,11 +12879,13 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
+ f32 s=scale;
  f32 *arg0=(f32*)dst;
+ f32 t=time;
  u64 bits=M2C_FIELD(arg1,u64*,0);
  s32 *curves=M2C_FIELD(arg1,s32**,8);
  f32 *values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&time);
+ fn_8039ADDC(&index,&t);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12899,7 +12903,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,scale);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,s);
  }
  curves++; values++;
  }
@@ -15614,8 +15618,8 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     b = (x & 0x200) >> 3;
     c = (x & 0x400) >> 5;
     d = (x & 0x800) >> 7;
-    f = (x >> 0xB) & 4;
     e = (x >> 9) & 8;
+    f = (x >> 0xB) & 4;
     g = (x >> 0xF) & 1;
     h = (x >> 0xD) & 2;
     b += c;
