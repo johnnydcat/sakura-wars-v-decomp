@@ -4641,6 +4641,7 @@ void fn_8023F7E4(void *object);
 void fn_8023F7E4(void *object);
 #pragma cplusplus reset
 void fn_8023F7E4(void *object) {
+#pragma opt_lifetimes on
 extern u8 lbl_804552B8[], lbl_803CD380[];
 u32 OSGetTick(void);
 void fn_803087A0(void);
@@ -4685,6 +4686,7 @@ M2C_FIELD(arg0,u8*,2)=0; sub=lbl_804552B8+12; M2C_FIELD(sub,u8*,4)=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
+#pragma opt_lifetimes off
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -4970,7 +4972,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -10517,6 +10519,9 @@ void fn_80249288(void);
 #pragma cplusplus off
 void fn_80249288(void);
 #pragma cplusplus reset
+#pragma optimization_level 1
+#pragma optimization_level 1
+#pragma optimization_level 1
 void fn_80249288(void) {
   s32 fn_80245BD0(void);
   M2C_UNK OSResumeThread(volatile void *);
@@ -10524,31 +10529,27 @@ void fn_80249288(void) {
   M2C_UNK fn_803546C0(s32,s32);
   extern volatile s32 lbl_80462198[];
   void (*func)(s32);
-  volatile u8 *callback;
-  volatile u8 *settings;
+  volatile s32 *callback;
+  volatile s32 *settings;
   s32 zero;
   s32 ret;
-  s32 settingsOff;
-  s32 callbackOff;
   s32 result;
   volatile s32 *p;
-  settingsOff=0x10;
-  callbackOff=0x68;
-  p=lbl_80462198;
-  zero=0;
-  settings=(volatile u8 *)p+settingsOff;
-  callback=(volatile u8 *)p+callbackOff;
+  p = lbl_80462198;
+  zero = 0;
+  settings = &p[0x10/4];
+  callback = &p[0x68/4];
   while(p[0x9E8/4]==1) {
   p[0x54/4]++;
   ret=fn_80245BD0();
   result=ret;
-  if(result==0 || p[0x44/4]==1) {
+  if(ret==0 || p[0x44/4]==1) {
   if(p[0x44/4]==1) {
   p[0x44/4]=zero;
-  fn_803546C0((s32)(p+0x398/4),M2C_FIELD(settings,volatile s32 *,0x18));
+  fn_803546C0((s32)(p+0x398/4),settings[6]);
   }
   func=(void (*)(s32))p[0x68/4];
-  if(func) func(M2C_FIELD(callback,volatile s32 *,4));
+  if(func) func(callback[1]);
   if(result==0 && p[8/4]==1) OSResumeThread(p+0x6B8/4);
   OSSuspendThread((void *)(p+0x398/4));
   }
@@ -10661,6 +10662,7 @@ void fn_802494A4(s32 arg0);
 #pragma push
 #pragma opt_propagation off
 void fn_802494A4(s32 arg0) {
+#pragma peephole off
     void fn_80245CF0(void);
     void fn_80245854(s32, s32);
     void fn_80245868(s32, s32);
@@ -10710,6 +10712,7 @@ void fn_802494A4(s32 arg0) {
         fn_80245634(6, (void (*)(s32)) fn_8024909C, 0);
     }
     ((s32 *)base)[1]++;
+#pragma peephole reset
 }
 #pragma pop
 #pragma pop
