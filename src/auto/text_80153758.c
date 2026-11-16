@@ -1,6 +1,5 @@
 /* Functions from 0x80153758 to 0x80156E50, found by decomp-toolkit. */
 #include "common.h"
-typedef struct RowCursor55F00 { s32 remaining; s32 offset; f32 y; } RowCursor55F00;
 static inline s32 ActorStateBlocked(void *self) {
     if (M2C_FIELD(self, u32 *, 4) & 0x40000000) return 1;
     if (M2C_FIELD(self, s32 *, 0x4C) == 8) return 1;
@@ -1220,7 +1219,7 @@ void *owner,*obj,*res,*context;
 void **out,**mp;
 s32 *rp;
 s32 count,mainReady,i,j,level,priority,index,key,n;
-s32 memberCount,loops;
+s32 memberCount; u32 loops;
 u32 k,flags;
 f32 py;
 f32 y;
@@ -1247,7 +1246,7 @@ M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[i],u16*,0x128)|=0x4000;
 y=lbl_80573008;
 loops=5;j=0;do{
 obj=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x60)+j,void**,0);if(obj){M2C_FIELD(obj,f32*,0x9c)=lbl_8057300C;flags=M2C_FIELD(obj,u32*,0xf0);M2C_FIELD(obj,f32*,0xa0)=lbl_80573014*y+lbl_80573010;M2C_FIELD(obj,u32*,0xf0)=flags|0x80000000;}y+=lbl_80573018;j+=4;
-}while(--loops != 0);
+}while(--loops > 0);
 {
 s32 i,index;
 void **mp;
