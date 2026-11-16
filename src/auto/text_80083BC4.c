@@ -7,28 +7,30 @@ typedef struct {
 } Vec3i;
 
 typedef struct {
-    u8 pad[0xE8];
+    u32 unk0;
+    void *unk4;
+    Vec3i v;
+} Entry80083BC4;
+
+typedef struct {
+    Entry80083BC4 entries[4];
+    u8 pad[0x98];
     Vec3i v0;
     Vec3i v1;
     Vec3i v2;
-} Blob80083BC4;
+} Table80083BC4;
 
-extern Blob80083BC4 lbl_803E9250;
+extern Table80083BC4 lbl_803E9250;
 extern const Vec3i lbl_803C9750;
 
 #pragma opt_propagation off
 void fn_80083BC4(void) {
-    s32 z, y, x;
-    Blob80083BC4 *d = &lbl_803E9250;
-    x = d->v0.x;
-    y = d->v0.y;
-    z = d->v0.z;
-    ((Vec3i *)((u8 *)d + 8))->y = y;
-    ((Vec3i *)((u8 *)d + 8))->x = x;
-    ((Vec3i *)((u8 *)d + 8))->z = z;
-    *(Vec3i *)((u8 *)d + 0x1C) = d->v1;
-    *(Vec3i *)((u8 *)d + 0x30) = d->v2;
-    *(Vec3i *)((u8 *)d + 0x44) = lbl_803C9750;
+    Table80083BC4 *d = &lbl_803E9250;
+    Vec3i *s = (Vec3i *)&lbl_803E9250.v0;
+    d->entries[0].v = s[0];
+    d->entries[1].v = s[1];
+    d->entries[2].v = s[2];
+    d->entries[3].v = lbl_803C9750;
 }
 #pragma opt_propagation reset
 
