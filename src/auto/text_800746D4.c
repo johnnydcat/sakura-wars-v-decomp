@@ -27,6 +27,7 @@ static Vec3 lbl_803E835C = { 1, 1, 1 };
 static Vec3 lbl_803E8368 = { 1, 1, 1 };
 static Vec3 lbl_803E8374 = { 1, 1, 1 };
 extern const Vec3 lbl_803C9750;
+static inline void CopyVec3_800746D4(Vec3 *dst, const Vec3 *src) { *dst = *src; }
 
 #pragma scheduling 7400
 #pragma use_lmw_stmw on
