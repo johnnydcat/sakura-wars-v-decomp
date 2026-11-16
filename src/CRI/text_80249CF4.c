@@ -7019,15 +7019,6 @@ M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f
 }
 }
 
-#pragma push
-#pragma dont_inline off
-static inline u32 MaskLo8024B348(u32 w) {
- return __rlwimi((w >> 8) & 0xff00, w, 0, 0, 7);
-}
-static inline u32 MaskHi8024B348(u32 w) {
- return __rlwimi((w << 8) & 0xff00, w, 16, 0, 7);
-}
-#pragma pop
 #pragma cplusplus off
 void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus reset
@@ -7041,7 +7032,7 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma opt_lifetimes on
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; s32 inner; s32 outer; s32 stride; s32 skip; s32 extra; u32 *dest; u32 *src; s32 i;
- u32 a,b; u32 word;
+ u32 word; u32 a,b;
  inner=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
  word=((const u32*)arg0)[3];
  stride=(s32)word>>2;
@@ -7049,24 +7040,23 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
  for(j=0;j<outer;j++) {
  for(i=0;i<inner;i++) {
- word=*(u32 *)src;
- a=__rlwimi((word>>8)&0xff00,word,0,0,7);
- b=__rlwimi((word<<8)&0xff00,word,16,0,7);
+ a=MaskLo8024B348(*(u32 *)src);
+ b=MaskHi8024B348(*(u32 *)src);
  dest[0]&=a|0x00ff00ff;
  dest[1]&=b|0x00ff00ff;
- src+=stride; word=*(u32 *)src;
- a=__rlwimi((word>>8)&0xff00,word,0,0,7);
- b=__rlwimi((word<<8)&0xff00,word,16,0,7);
+ src+=stride;
+ a=MaskLo8024B348(*(u32 *)src);
+ b=MaskHi8024B348(*(u32 *)src);
  dest[2]&=a|0x00ff00ff;
  dest[3]&=b|0x00ff00ff;
- src+=stride; word=*(u32 *)src;
- a=__rlwimi((word>>8)&0xff00,word,0,0,7);
- b=__rlwimi((word<<8)&0xff00,word,16,0,7);
+ src+=stride;
+ a=MaskLo8024B348(*(u32 *)src);
+ b=MaskHi8024B348(*(u32 *)src);
  dest[4]&=a|0x00ff00ff;
  dest[5]&=b|0x00ff00ff;
- src+=stride; word=*(u32 *)src;
- a=__rlwimi((word>>8)&0xff00,word,0,0,7);
- b=__rlwimi((word<<8)&0xff00,word,16,0,7);
+ src+=stride;
+ a=MaskLo8024B348(*(u32 *)src);
+ b=MaskHi8024B348(*(u32 *)src);
  dest[6]&=a|0x00ff00ff;
  dest[7]&=b|0x00ff00ff;
  src+=stride;
