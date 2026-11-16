@@ -25,6 +25,12 @@ static inline void SetVec8007F3BC(Vec3 *dst, s32 x, s32 y, s32 z) {
     dst->z = z;
 }
 
+static inline void CopyVecYXZ8007F3BC(Vec3 *d, const Vec3 *s) {
+    d->y = s->y;
+    d->x = s->x;
+    d->z = s->z;
+}
+
 #pragma opt_common_subs on
 #pragma opt_common_subs on
 #pragma push
