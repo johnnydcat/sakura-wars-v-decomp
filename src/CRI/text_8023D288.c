@@ -8887,7 +8887,6 @@ s32 fn_80245E70(s32 *arg0);
 #pragma cplusplus off
 s32 fn_80245E70(s32 *arg0);
 #pragma cplusplus reset
-#pragma opt_propagation off
 s32 fn_80245E70(s32 *arg0) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
