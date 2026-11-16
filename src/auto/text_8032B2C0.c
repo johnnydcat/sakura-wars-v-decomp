@@ -16,15 +16,6 @@ typedef struct Color8032B2C0 {
     u8 c[4];
 } Color8032B2C0;
 
-static inline s32 BuildColor8032B2C0(Color8032B2C0 *c, Color8032B2C0 *copy, s32 a) {
-    c->c[3] = 0;
-    c->c[0] = a;
-    c->c[1] = 4;
-    c->c[2] = 60;
-    *copy = *c;
-    return a;
-}
-
 #pragma cplusplus on
 struct Base8032B2C0 {
     virtual void v00();
