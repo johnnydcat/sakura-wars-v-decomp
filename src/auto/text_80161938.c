@@ -12825,12 +12825,12 @@ s32 fn_801CD7AC(void *);
 s32 fn_801CD8C4(void *, void *, s32);
 static inline void ReadEntryIndices16D1F8(void *arg0, s32 *e, ScriptWord16D1F8 *a, ScriptWord16D1F8 *b, ScriptWord16D1F8 *c) {
     s32 k;
-    struct { s32 *value; } p;
+    s32 *p;
     e[1] = fn_801CD8C4(arg0, a, fn_801CD7AC(arg0));
-    p.value = e;
+    p = e;
     for (k = 0; k < 2; k++) {
-        p.value[2] = fn_801CD8C4(arg0, b, fn_801CD7AC(arg0));
-        p.value++;
+        p[2] = fn_801CD8C4(arg0, b, fn_801CD7AC(arg0));
+        p++;
     }
     e[4] = fn_801CD8C4(arg0, c, fn_801CD7AC(arg0));
 }
