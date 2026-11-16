@@ -27,19 +27,18 @@ static Vec3 lbl_803E835C = { 1, 1, 1 };
 static Vec3 lbl_803E8368 = { 1, 1, 1 };
 static Vec3 lbl_803E8374 = { 1, 1, 1 };
 extern const Vec3 lbl_803C9750;
-static inline void CopyVec3_800746D4(Vec3 *dst, const Vec3 *src) { *dst = *src; }
 
 #pragma scheduling 7400
 #pragma use_lmw_stmw on
 #pragma peephole off
 void fn_800746D4(void) {
-    lbl_803E7FC0.entries[0].pos = lbl_803E8338;
-    lbl_803E7FC0.entries[1].pos = lbl_803E8344;
-    lbl_803E7FC0.entries[2].pos = lbl_803E8350;
-    lbl_803E7FC0.entries[3].pos = lbl_803E835C;
-    lbl_803E7FC0.entries[4].pos = lbl_803E8368;
-    lbl_803E7FC0.entries[5].pos = lbl_803E8374;
-    lbl_803E7FC0.entries[6].pos = lbl_803C9750;
+    CopyVec3_800746D4(&lbl_803E7FC0.entries[0].pos, &lbl_803E8338);
+    CopyVec3_800746D4(&lbl_803E7FC0.entries[1].pos, &lbl_803E8344);
+    CopyVec3_800746D4(&lbl_803E7FC0.entries[2].pos, &lbl_803E8350);
+    CopyVec3_800746D4(&lbl_803E7FC0.entries[3].pos, &lbl_803E835C);
+    CopyVec3_800746D4(&lbl_803E7FC0.entries[4].pos, &lbl_803E8368);
+    CopyVec3_800746D4(&lbl_803E7FC0.entries[5].pos, &lbl_803E8374);
+    CopyVec3_800746D4(&lbl_803E7FC0.entries[6].pos, &lbl_803C9750);
 }
 #pragma peephole reset
 #pragma use_lmw_stmw reset
