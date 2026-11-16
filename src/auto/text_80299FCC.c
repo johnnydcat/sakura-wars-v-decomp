@@ -2836,15 +2836,6 @@ static inline void AlarmOwner_Finish(AlarmOwner *owner) {
     owner->unk7 = 0;
 }
 
-static inline s32 AlarmOwner_Transmit(AlarmOwner *owner, void *data, void *buffer) {
-    M2C_UNK fn_802BF754(void *, s32, void *, s32, void *);
-    s32 fn_802C54F0(s32, void *, s32);
-    s32 first = owner->flags[3] == 0;
-    owner->flags[3] = 0;
-    fn_802BF754(owner->pad14, first, data, 0x28, buffer);
-    return fn_802C54F0(M2C_FIELD(owner, s32 *, 0x34), buffer, 0x14);
-}
-
 void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -2856,6 +2847,7 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     u64 OSGetTime();
     void fn_8029EF20(s32);
     void fn_8029EF70(s32);
+    u8 buf[0x14];
     s32 i;
     s32 empty;
     s32 *p;
@@ -2893,8 +2885,8 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
         stop = 1;
     }
     if (active) {
-        u8 buf[0x14];
-        level = OSDisableInterrupts();
+        const s32 savedLevel = OSDisableInterrupts();
+        level = savedLevel;
         if (fn_802C5460(M2C_FIELD(arg0, s32 *, 0x34)) == 0) {
             OSRestoreInterrupts(level);
             return;
