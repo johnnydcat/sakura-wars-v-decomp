@@ -6687,24 +6687,6 @@ void fn_80371F68(void *arg0, s32 arg1, s32 arg2) {
     fn_80371EB8(arg0, sp8[0], sp8[1], sp8[2]);
 }
 
-static inline void Blend80371FB8(f32 *out, const f32 *pos, const f32 *sp8, f32 farg0) {
-    f32 x;
-    f32 y;
-    f32 t;
-    f32 z;
-
-    x = pos[0];
-    y = pos[1];
-    t = sp8[0];
-    t = t * farg0 + x;
-    z = pos[2];
-    out[0] = t;
-    y = sp8[1] * farg0 + y;
-    out[1] = y;
-    z = sp8[2] * farg0 + z;
-    out[2] = z;
-}
-
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma push
