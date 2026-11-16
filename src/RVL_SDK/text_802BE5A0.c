@@ -563,10 +563,10 @@ static inline void WudFinalCmdP802C(u8 *p, void (*callback)(s32, s32)) {
 }
 static inline void WudReadDataP802C(u8 *p, u32 address, u16 size, void (*callback)(s32, s32)) {
     M2C_UNK memcpy(void*,void*,s32);
-    WudCommand7200 copy;
+    WudCommand7200 cmd;
     u32 addr;
     u16 len;
-    WudCommand7200 cmd;
+    WudCommand7200 copy;
     addr = address;
     len = size;
     cmd.command = 0x17;
