@@ -2050,10 +2050,10 @@ void OSSetAlarmUserData(void *,s32);
     s32 d,c,b,a,probe,index,k,j,i;
     void *pane;
     s32 (*callback)(s32,s32);
-         const f32 *pool;
-     u8 *strings;
-     pool=lbl_803D80A8;
-     strings=lbl_80422F60;
+               u8 *strings;
+      const f32 *pool;
+      pool=lbl_803D80A8;
+      strings=lbl_80422F60;
     void *obj;
 
     obj = M2C_FIELD(arg0, void **, 0x250);
@@ -2530,7 +2530,7 @@ void fn_8031F890(void *arg0, void *arg1) {
     u8 buf[8];
     f32 z, x, y;
     f32 c334, c2e0, c33c, c338, c31c;
-    const u8 *strs = lbl_80422F60;
+    u8 *strs = lbl_80422F60;
     s32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0x45C) == 1) {
@@ -2557,7 +2557,7 @@ void fn_8031F890(void *arg0, void *arg1) {
     alarmA = (u8 *) arg0 + 0x468;
     alarmB = (u8 *) arg0 + 0x528;
 
-    names = (u8 *)strs + 0xAF0;
+    names = strs + 0xAF0;
     i = 0;
     hi = 0;
     do {
