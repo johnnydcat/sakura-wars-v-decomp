@@ -2220,7 +2220,7 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 
 #pragma opt_common_subs off
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 2
 #pragma cplusplus off
 #pragma cplusplus reset
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
@@ -6709,8 +6709,8 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     t = sp8[0];
     x = pos[0];
     y = pos[1];
-    z = pos[2];
     t = t * farg0 + x;
+    z = pos[2];
     out[0] = t;
     y = sp8[1] * farg0 + y;
     out[1] = y;
