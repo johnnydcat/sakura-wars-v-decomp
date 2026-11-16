@@ -15298,7 +15298,7 @@ s32 fn_80240520();
 #pragma cplusplus off
 s32 fn_80240520();
 #pragma cplusplus reset
-s32 fn_80240520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 fn_80240520(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 u32 strlen(s8 *);
 extern const char lbl_803CD608[920];
 u8 *entry;
