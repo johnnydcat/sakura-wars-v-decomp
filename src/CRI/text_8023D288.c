@@ -8359,7 +8359,7 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 #pragma cplusplus reset
 s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
- s32 fn_80245058(s32,s32,s32,s32);
+ s32 fn_80245058();
  extern const u8 lbl_803CE0E0[440];
  extern s32 lbl_80460E48[];
  extern s32 lbl_80460E50[];
