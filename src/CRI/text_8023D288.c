@@ -10651,11 +10651,8 @@ void fn_80249358(void) {
 }
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
-static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
-    OSCreateThread(th, fn, 0, stack + size, size, prio, 1);
-}
-static inline s32 CriSetting4935C(volatile s32 *s, s32 i) {
-    return s[i];
+static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
+    OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
 }
 #pragma global_optimizer on
 #pragma cplusplus off
@@ -10849,7 +10846,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  OSResumeThread((u8 *)p+0x78);
  while(p[0x9D4/4]==0) OSResumeThread((u8 *)p+0x78);
-   if(ThreadStateAtAuto80249608((u8 *)p+0x10)!=0x10) {
+   if(ThreadStateAtInline80249608((u8 *)p+0x10)!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
