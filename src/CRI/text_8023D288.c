@@ -8506,7 +8506,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     HookState *state;
     state = &lbl_80460E38;
     if (state->callbacks[0].fn != NULL) {
-        state->callbacks[0].fn(lbl_80460E48[1]);
+        state->callbacks[0].fn(state->callbacks[0].arg);
         if (state->depth == 0) state->state = 1;
         state->depth = state->depth + 1;
     }
