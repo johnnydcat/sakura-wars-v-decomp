@@ -10449,8 +10449,7 @@ void fn_8024909C(void);
 void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
-static inline s32 SubValue8024909C(void *p) { return M2C_FIELD(p, s32 *, 0x18); }
-
+#pragma opt_common_subs off
 void fn_8024909C(void) {
     typedef struct { s32 head; s32 unk4; s32 value; s32 unkC; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
