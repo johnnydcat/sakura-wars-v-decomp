@@ -42,6 +42,14 @@ M2C_FIELD(self,s32*,off)=0;M2C_FIELD(self,s32*,off+16)=0;
 if(obj) {count=M2C_FIELD(obj,s32*,8)-1; M2C_FIELD(obj,s32*,8)=count; if(!count)fn_8037D0E8(obj,0);}
 M2C_FIELD(self,void**,off+4)=0;
 }
+static inline BOOL VariantsSame09AF4(void *self, void *manager, s32 q) {
+if (VariantInt((Variant *)((u8 *)self + 20)) != (M2C_FIELD(manager, void **, 0xb0) ? M2C_FIELD(M2C_FIELD(manager, void **, 0xb0), u16 *, 8) : 0)) return FALSE;
+if (VariantInt((Variant *)((u8 *)self + 40)) != (M2C_FIELD(manager, void **, 0xb0) ? M2C_FIELD(M2C_FIELD(manager, void **, 0xb0), u16 *, 10) : 0)) return FALSE;
+if (VariantInt((Variant *)((u8 *)self + 60)) != (M2C_FIELD(manager, void **, 0xb0) ? M2C_FIELD(M2C_FIELD(manager, void **, 0xb0), u16 *, 12) : 0)) return FALSE;
+if (VariantInt((Variant *)((u8 *)self + 80)) != (M2C_FIELD(manager, void **, 0xb0) ? M2C_FIELD(M2C_FIELD(manager, void **, 0xb0), u16 *, 14) : 0)) return FALSE;
+if (VariantInt((Variant *)((u8 *)self + 100)) != M2C_FIELD(q, s32 *, 0xf0)) return FALSE;
+return TRUE;
+}
 static inline void VariantRelease09AF4(Variant *v) {
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 if(&v->obj) {void *obj=v->obj;if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);}
