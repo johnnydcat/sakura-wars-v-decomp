@@ -1831,7 +1831,7 @@ void fn_8022B988(void);
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
-    S8044E4F0 *const p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
+    S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
 
     if (--p->count == 0) {
         fn_8022B988();
@@ -3453,6 +3453,7 @@ void fn_8022CDB0(void) {
 #pragma opt_strength_reduction off
 #pragma global_optimizer off
 void fn_8022CEE0(void) {
+#pragma opt_lifetimes off
 void fn_80230878(void);
 void fn_80249860(void);
 void fn_8022E7CC(void);
@@ -4589,9 +4590,9 @@ static inline void Latch8022EDE4(u8 *b) {
     }
 }
 #pragma push
-#pragma scheduling off
+#pragma scheduling reset
 #pragma push
-#pragma peephole off
+#pragma peephole reset
 M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
@@ -4851,20 +4852,22 @@ static inline void CriFinish8022F270(void *arg0) {
 #pragma scheduling 7400
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
-#pragma scheduling off
+ s32 zero = 0;
+ s32 one = 1;
+ s32 prev;
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
- M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,u8 *,2)=0; M2C_FIELD(arg0,s32 *,0x28)=0;
+ M2C_FIELD(arg0,u8 *,1)=one; M2C_FIELD(arg0,u8 *,2)=zero; M2C_FIELD(arg0,s32 *,0x28)=zero;
  fn_802371E0(); fn_802371E4(); fn_802371DC();
  if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
- M2C_FIELD(arg0,u8 *,0x4C)=1;
- if((s32)M2C_FIELD(arg0,u8 *,0x4B)==1) M2C_FIELD(arg0,u8 *,0x4B)=0;
- } else M2C_FIELD(arg0,u8 *,1)=1;
+ prev=M2C_FIELD(arg0,u8 *,0x4B);
+ M2C_FIELD(arg0,u8 *,0x4C)=one;
+ if(prev==1) M2C_FIELD(arg0,u8 *,0x4B)=zero;
+ } else M2C_FIELD(arg0,u8 *,1)=one;
  fn_802371E0(); fn_802371E8();
  for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
  fn_802371E8();
-#pragma scheduling on
 }
 #pragma opt_common_subs on
 #pragma optimization_level reset
