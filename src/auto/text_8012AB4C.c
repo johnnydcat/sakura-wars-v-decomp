@@ -18318,28 +18318,28 @@ static inline void InitTail80144264(s32 *t) {
 #pragma scheduling 7400
 #pragma push
 #pragma scheduling 7400
-extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
+extern "C" s32 fn_80144264(void *arg0, void *arg1) {
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_8000D868(s32, s32);
     extern u8 lbl_80401200[];
     extern const u8 lbl_803BF800[];
-    s32 base;
+    u8 *base;
 
-    base = (s32) arg1;
+    base = (u8 *) arg1;
     if (arg1 != NULL) {
-        base = (s32) arg1 + 0x34;
+        base = (u8 *) arg1 + 0x34;
     }
-    fn_8019A248(arg0, base);
-    fn_8000D868(arg0 + 0x14, 0);
+    fn_8019A248((s32) arg0, (s32) base);
+    fn_8000D868((s32) arg0 + 0x14, 0);
     M2C_FIELD(arg0, void **, 0) = lbl_80401200;
     M2C_FIELD(arg0, void **, 0x24) = lbl_80401200 + 0x14;
     M2C_FIELD(arg0, void **, 0x34) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x44) =
-        M2C_FIELD(arg0, s32 *, 0x186A58) = M2C_FIELD(arg0, s32 *, 0x186A5C) =
-        M2C_FIELD(arg0, s32 *, 0x186A60) = M2C_FIELD(arg0, s32 *, 0x186A64) =
-        M2C_FIELD(arg0, s32 *, 0x186A54) = 0;
+    M2C_FIELD(arg0, s32 *, 0x186A54) = M2C_FIELD(arg0, s32 *, 0x186A64) =
+        M2C_FIELD(arg0, s32 *, 0x186A60) = M2C_FIELD(arg0, s32 *, 0x186A5C) =
+        M2C_FIELD(arg0, s32 *, 0x186A58) = M2C_FIELD(arg0, s32 *, 0x44) =
+        M2C_FIELD(arg0, s32 *, 0x38) = 0;
     fn_8000ECA8((void *) lbl_803BF800);
-    return arg0;
+    return (s32) arg0;
 }
 #pragma pop
 #pragma opt_lifetimes reset
