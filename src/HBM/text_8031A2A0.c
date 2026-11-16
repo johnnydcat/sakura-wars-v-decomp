@@ -1693,10 +1693,11 @@ void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
 #pragma dont_inline on
 s32 fn_802D3580(void); void fn_802D3590(s32); void fn_8035A4C0(void);
 void fn_80337C70(void); void fn_803395D0(void); void fn_8033B0D0(void);
-s32 fn_802D3A00(s32,void*); s32 fn_802D3AA0(void*,s32,void*);
-void fn_80350F10(void*,void*,s32);
-s32 fn_80353A10(void*,void*,s32,void*,u32,s32,s32);
-void fn_803540A0(void*); s32 fn_8035C5D0(s32);
+s32 ARCInitHandle(s32,void*); s32 ARCOpen(void*,s32,void*);
+void OSInitMessageQueue(void*,void*,s32);
+s32 OSCreateThread(void*,void*,s32,void*,u32,s32,s32);
+void OSResumeThread(void*); s32 fn_8035C5D0(s32);
+s32 ARCGetStartAddrInMem(void*);
 s32 fn_8031ADD0(void); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 extern const f32 lbl_803D8070[]; extern char lbl_803D8084[]; extern void *lbl_804E7350[];
 u8 info1[12],info2[12]; s32 irq;
@@ -1718,22 +1719,23 @@ v[6].active=0; v[6].next=0; v[6].prev=0;
 M2C_FIELD(arg1,u32*,0x146B4)=0;M2C_FIELD(arg1,u32*,0x146B8)=0;
 M2C_FIELD(arg1,void**,0x146B0)=arg1+0x14700;
 M2C_FIELD(arg1,u32*,0x14334)=0;M2C_FIELD(arg1,u32*,0x14338)=0;M2C_FIELD(arg1,u32*,0x1433C)=0;M2C_FIELD(arg1,u32*,0x14340)=0;M2C_FIELD(arg1,u32*,0x14348)=0;
-if(!fn_802D3A00(arg0,arg1+0x1434C)) return;
-if(!fn_802D3AA0(arg1+0x1434C,(s32)lbl_803D8070,info1)) return;
-M2C_FIELD(arg1,s32*,0x146B4)=fn_802D41F0(info1);
-if(!fn_802D3AA0(arg1+0x1434C,(s32)lbl_803D8084,info2)) return;
-M2C_FIELD(arg1,s32*,0x146B8)=fn_802D41F0(info2);
-fn_80350F10(arg1+0x14680,arg1+0x146A0,4);
+if(!ARCInitHandle(arg0,arg1+0x1434C)) return;
+if(!ARCOpen(arg1+0x1434C,(s32)lbl_803D8070,info1)) return;
+M2C_FIELD(arg1,s32*,0x146B4)=ARCGetStartAddrInMem(info1);
+if(!ARCOpen(arg1+0x1434C,(s32)lbl_803D8084,info2)) return;
+M2C_FIELD(arg1,s32*,0x146B8)=ARCGetStartAddrInMem(info2);
+OSInitMessageQueue(arg1+0x14680,arg1+0x146A0,4);
 workSize=arg2-0x10000;
 stackSize=workSize-0x4700;
-if(!fn_80353A10(arg1+0x14368,fn_8031ADD0,0,M2C_FIELD(arg1,u8**,0x146B0)+stackSize,workSize-0x4700,4,0)) return;
+if(!OSCreateThread(arg1+0x14368,fn_8031ADD0,0,M2C_FIELD(arg1,u8**,0x146B0)+stackSize,workSize-0x4700,4,0)) return;
 lbl_804E7350[0]=arg1;
-fn_803540A0(arg1+0x14368);
+OSResumeThread(arg1+0x14368);
 irq=OSDisableInterrupts();
 M2C_FIELD(arg1,s32*,0x14348)=fn_8035C5D0((s32)fn_8031AD60);
 OSRestoreInterrupts(irq);
 }
 #pragma pop
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma dont_inline on
 #pragma cplusplus off
