@@ -8,6 +8,11 @@ static inline void *GetOtherActor57160(void *other) {
     return fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(other, s32 *, 0xD8));
 }
 
+static inline void *fn_80156ED8_vtab(void) {
+    extern u8 lbl_80402B20[];
+    return lbl_80402B20 + 0x38;
+}
+
 void fn_80156ED0(s32 arg0) {
     M2C_UNK fn_8015598C(s32);
     fn_8015598C(arg0 - 0x34);
@@ -36,12 +41,12 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   void *p;
   u8 *table;
   struct { u8 *p; } clear;
-  u8 *vtab;
+  u32 vtab;
   fn_8014B41C(arg0, arg1, arg2);
-  vtab = lbl_80402B20 + 0x38;
+  vtab = (u32)lbl_80402B20 + 0x38;
   M2C_FIELD(arg0, void **, 0x10) = lbl_80402B20;
   M2C_FIELD(arg0, u32 *, 0) = 0x474d4153;
-  M2C_FIELD(arg0, void **, 0x34) = vtab;
+  M2C_FIELD(arg0, void **, 0x34) = (void *)vtab;
   M2C_FIELD(arg0, s32 *, 0x50) = 2;
   *((s32 *) (0x4c + ((s8 *) arg0))) = 0;
   table = lbl_80402718;
