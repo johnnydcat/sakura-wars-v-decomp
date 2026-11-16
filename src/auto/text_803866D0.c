@@ -6556,7 +6556,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
     mask = arg3 & 3;
-    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 >> 3);
+    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + (arg4 & 3) * 4)) * (arg0 >> 3);
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -13169,12 +13169,12 @@ void fn_8039F828(f32 *m, const f32 *q) {
     two = lbl_80575BD0;
     y = vq[1];
     z = vq[2];
+    w = vq[3];
     x2 = two * x;
     y2 = two * y;
-    w = vq[3];
     z2 = two * z;
-    zero = lbl_80575BCC;
     w2 = two * w;
+    zero = lbl_80575BCC;
     yy = y2 * y;
     one = lbl_80575BC8;
     xx = x2 * x;
@@ -15535,7 +15535,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma push
 #pragma auto_inline off
 #pragma push
-#pragma peephole on
+#pragma peephole off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 b, a, c, d, f, e, g, h;
