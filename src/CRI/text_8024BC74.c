@@ -1023,7 +1023,7 @@ extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern const u32 lbl_803D1550[8];
-extern u8 lbl_80472390[];
+u8 lbl_80472390[1024];
 extern s32 lbl_80472790[];
 extern s32 lbl_80415778[6];
 
@@ -13518,7 +13518,7 @@ void fn_8025C00C(void)
   for (i = 1; i >= 1; i--)
   {
     v0 = ((u8) i) | 0x300;
-    v1 = ((u8) (-i)) | 0x300;
+    v1 = (-i) | 0x300;
     for (j = 0; j < 4; j++)
     {
       q[j] = v0;
