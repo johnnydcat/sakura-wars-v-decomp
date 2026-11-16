@@ -5523,7 +5523,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
+        mat = M2C_FIELD(arg0, void **, 0x238);
+        mat = (u8 *) mat + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
         CopyActor732C(dst, mat);
         obj = M2C_FIELD(arg0, void **, 0x46C);
@@ -27433,7 +27434,7 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = (const void *)(u32)tbl;
+        M2C_FIELD(arg0, const void **, 0x68) = tbl;
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
         M2C_FIELD(arg0, const void **, 0x70) = tbl + 0x38;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
