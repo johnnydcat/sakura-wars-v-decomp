@@ -6566,7 +6566,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     CriConfig80 s;
     s32 w16, h16, hw, hh, frame, stride;
     s32 width,height;
-    u32 mode;
+    s32 mode;
     void *handle;
     a0 = arg0;
     a1 = arg1;
@@ -6641,7 +6641,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     frame=g[3];
     s.words[11] = lbl_804124B0[0];
     if (frame != 0) g[3] = frame - frame % s.words[11];
-    switch (M2C_FIELD(a1, u32 *, 0x24)) {
+    switch (M2C_FIELD(a1, s32 *, 0x24)) {
     case 0: mode = 3; break;
     case 1: mode = 1; break;
     case 2: mode = 2; break;
@@ -7300,7 +7300,7 @@ void fn_802519E0(M2C_UNK arg0, s32 arg1) {
 #pragma cplusplus off
 void fn_802519EC(void *arg0);
 #pragma cplusplus reset
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma cplusplus off
 #pragma cplusplus reset
 void fn_802519EC(void *arg0) {
@@ -7364,6 +7364,7 @@ void fn_80251C54(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
+#pragma opt_common_subs off
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
     M2C_FIELD(p, s32 *, 0x5C) = 0;
@@ -7381,6 +7382,7 @@ void fn_80251C54(void *arg0) {
     M2C_FIELD(p, s32 *, 0x38) = 1;
     M2C_FIELD(p, s32 *, 0x3C) = 0;
     M2C_FIELD(p, s32 *, 0x34F0) = 0;
+#pragma opt_common_subs on
 }
 #pragma pop
 #pragma pop
@@ -9683,16 +9685,18 @@ s32 fn_802559F8(void *arg0) {
     s32 h0, h1, h2, h3, h4, h5;
     s64 *a;
     s64 *b;
+    u8 *base;
     u8 *desc;
     s32 i;
     CreateFn create;
     s32 size, flags, handle;
 
-    a = (s64 *) arg0;
+    base = arg0;
+    a = (s64 *) base;
+    b = (s64 *) (base + 0x88);
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
-    b = &a[i];
     for (i = 0; i < 17; i++) {
         b[i] = 0;
     }
@@ -11766,8 +11770,8 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     struct { s32 value; } n;
-    struct { s32 value; } found;
     struct { s32 value; } ret;
+    struct { s32 value; } found;
     s32 size;
 
     self = (u8 *) arg0;
@@ -13083,7 +13087,6 @@ void fn_8025B0C0(s32 arg0) {
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
     extern u8 lbl_80472390[];
     u8 *const base = lbl_80472390;
-    u8 *base2;
     s32 *p;
 
     fn_8025B1C4();
@@ -13092,8 +13095,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    base2 = lbl_80472390;
-    fn_8025C3FC(&((CriInfo64 *)base2)->words);
+    fn_8025C3FC(lbl_80472390);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
