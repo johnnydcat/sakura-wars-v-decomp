@@ -45721,6 +45721,7 @@ void fn_8006EB50(void) {
 #pragma push
 #pragma opt_propagation off
 #pragma opt_lifetimes off
+#pragma global_optimizer off
 void fn_8006EB54(void *arg0) {
 void *fn_8007F9D4(s32, M2C_UNK);
 void *fn_8007FA0C(s32, void *, M2C_UNK);
@@ -45748,6 +45749,7 @@ p=fn_8007FA0C(M2C_FIELD(arg0,s32 *,0x34),p,-1);
 }
 }
 }
+#pragma global_optimizer reset
 void *fn_8006EC50(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
