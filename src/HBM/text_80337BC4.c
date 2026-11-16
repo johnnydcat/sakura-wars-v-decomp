@@ -568,7 +568,7 @@ void fn_80337BD0(void *arg0) {
         q = (u8 *)t->c;
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
         M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = HbmLastB(p);
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(p + 254);
         M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
@@ -579,7 +579,7 @@ void fn_80337BD0(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
         M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = HbmLastA(p);
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 508);
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
@@ -947,12 +947,12 @@ void fn_803394E0(s32 arg0) {
 #pragma push
 #pragma auto_inline off
 #pragma push
-#pragma opt_store_scheduling on
+#pragma opt_store_scheduling off
 void fn_80339510(void *arg0) {
  extern s8 lbl_804E7428[16];
  extern s8 lbl_804E7438[96];
  s32 v = lbl_804E7438[(s32)arg0];
- if (v >= 0) { lbl_804E7428[v] = -1; lbl_804E7438[(s32)arg0] = -1; }
+ if (v >= 0) { lbl_804E7438[(s32)arg0] = lbl_804E7428[v] = -1; }
 }
 #pragma pop
 
@@ -997,7 +997,7 @@ void fn_803395D0(void) {
     s32 i;
 
     if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        table->unk4 = &table->unk8[0];
+        table->unk4 = table->unk8;
         for (i = 0; i < 16; i++) {
             table->unk4[i].unk8 = 0;
         }
