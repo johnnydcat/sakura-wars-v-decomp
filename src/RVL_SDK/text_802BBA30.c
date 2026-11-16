@@ -733,8 +733,7 @@ u16 py,ph; s16 yo;
  bottom=(s16)py+(s16)ph;
  bottom=yo+bottom;
  limit=bottom-limit;
- top=(s16)py+yo;
- top-=parity;
+ top=(s16)py+yo-parity;
 
  M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
  M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(limit);
@@ -1255,10 +1254,10 @@ void fn_802BBA30(const u8 *rm) {
  s32 width;
  u16 srcWidth,dispWidth,panX,scaledWidth;
  u8 pitch,offset;
- u32 tvInBootrom;
- s32 enabled;
  u32 tvInGame;
  char *msg=lbl_804168E8;
+ s32 enabled;
+ u32 tvInBootrom;
  enabled=OSDisableInterrupts();
  nonInter=M2C_FIELD(rm,u32*,0)&3;
  if(M2C_FIELD(lbl_804A66D8,u32*,0x24)!=nonInter){
@@ -1304,7 +1303,7 @@ void fn_802BBA30(const u8 *rm) {
  if(fieldMode != 0) width += width;
  scaledWidth=width;
  if(scaledWidth<dispWidth) {
- ratio=(dispWidth+((u32)scaledWidth<<8)-1)/dispWidth;
+ ratio=(((u32)scaledWidth<<8)+dispWidth-1)/dispWidth;
  dirty=lbl_80570278;
  lbl_8057027C|=0x04000000;lbl_80570278=dirty;
  dirty=lbl_80570278;
@@ -1343,7 +1342,7 @@ void fn_802BBA30(const u8 *rm) {
  M2C_FIELD(lbl_804A66D8,u8*,0x2C)=stride;
  if(fieldMode==0) pitch=stride;else pitch=stride*2;
  offset=panX%16;
- words=(offset+srcWidth+15)/16;
+ words=(srcWidth+offset+15)/16;
  dirty=lbl_80570278;
  lbl_8057027C|=0x08000000;
  M2C_FIELD(lbl_804A66D8,u8*,0x2D)=pitch;
