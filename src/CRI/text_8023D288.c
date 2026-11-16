@@ -4973,7 +4973,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -10449,6 +10449,8 @@ void fn_8024909C(void);
 void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
+static inline s32 SubValue8024909C(void *p) { return M2C_FIELD(p, s32 *, 0x18); }
+
 void fn_8024909C(void) {
     typedef struct { s32 head; s32 unk4; s32 value; s32 unkC; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
