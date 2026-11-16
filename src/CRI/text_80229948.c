@@ -4590,9 +4590,9 @@ static inline void Latch8022EDE4(u8 *b) {
     }
 }
 #pragma push
-#pragma scheduling reset
+#pragma scheduling off
 #pragma push
-#pragma peephole reset
+#pragma peephole off
 M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
@@ -4850,25 +4850,27 @@ static inline void CriFinish8022F270(void *arg0) {
 
 #pragma opt_lifetimes reset
 #pragma scheduling 7400
+#pragma push
+#pragma scheduling off
+#pragma opt_prologue on
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
- s32 zero = 0;
- s32 one = 1;
  s32 prev;
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
- M2C_FIELD(arg0,u8 *,1)=one; M2C_FIELD(arg0,u8 *,2)=zero; M2C_FIELD(arg0,s32 *,0x28)=zero;
+ M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,u8 *,2)=0; M2C_FIELD(arg0,s32 *,0x28)=0;
  fn_802371E0(); fn_802371E4(); fn_802371DC();
  if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
  prev=M2C_FIELD(arg0,u8 *,0x4B);
- M2C_FIELD(arg0,u8 *,0x4C)=one;
- if(prev==1) M2C_FIELD(arg0,u8 *,0x4B)=zero;
- } else M2C_FIELD(arg0,u8 *,1)=one;
+ M2C_FIELD(arg0,u8 *,0x4C)=1;
+ if(prev==1) M2C_FIELD(arg0,u8 *,0x4B)=0;
+ } else M2C_FIELD(arg0,u8 *,1)=1;
  fn_802371E0(); fn_802371E8();
  for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
  fn_802371E8();
 }
+#pragma pop
 #pragma opt_common_subs on
 #pragma optimization_level reset
 #pragma peephole off
