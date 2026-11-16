@@ -19237,7 +19237,6 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
     return 1;
 }
 
-#pragma opt_lifetimes off
 void *fn_801A8EBC(void *self) {
     s32 fn_801A9228(s32);
     s32 fn_8019F8C0(void *);
@@ -20108,15 +20107,16 @@ s32 fn_801C113C(void*);
 void fn_801A9A14(void*,s32,s32);
 
 void *world=(u8*)lbl_8056FFBC+0x64;
+void *actor;
 void *entry; void *p; void **ref;
 u32 i,j; s32 found,check;
-ref=M2C_FIELD(lbl_8056FFBC,void***,0x68);
-if(ref) {
-switch(M2C_FIELD(ref,s32*,0x3b4)) {
+actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
+if(actor) {
+switch(M2C_FIELD(actor,s32*,0x3b4)) {
 case 0: case 3:
 fn_801AA14C(arg0);
-fn_801A9764(arg0,ref);
-check=fn_801C113C(ref)==0;
+fn_801A9764(arg0,actor);
+check=fn_801C113C(actor)==0;
 if(!check) {
 for(i=0;i<99;i++) {
 p=M2C_FIELD((u8*)arg0+i*4,void**,0x378);
