@@ -133,43 +133,6 @@ static inline s32 GXHasDirtyState(void *gx) { return M2C_FIELD(gx,s32*,0x5FC); }
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-void fn_80313770(void);
-void fn_802D5380(void);
-static inline void GXFlush80313320(void *gx) {
-    if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
-        fn_80313770();
-    }
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    fn_802D5380();
-}
-static inline void GXSetDrawDone80313320(void) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    extern void *__GXData;
-    extern u8 lbl_80570610;
-    M2C_UNK level;
-    void *gx;
-
-    level = OSDisableInterrupts();
-    *(volatile u8 *)0xCC008000 = 0x61;
-    gx = __GXData;
-    *(volatile u32 *)0xCC008000 = 0x45000002;
-    GXFlush80313320(gx);
-    lbl_80570610 = 0;
-    OSRestoreInterrupts(level);
-    M2C_FIELD(gx, u16 *, 2) = 0;
-}
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline void GXFlushPrimitive(void *gx) {
     extern GXDataPointer __GXData;
     u32 i;
