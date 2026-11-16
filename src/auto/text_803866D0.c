@@ -4092,13 +4092,15 @@ f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
 u8 *p;
 union { u64 q; u32 w[2]; } value, r;
+u32 a;
 s32 off,half;
 s32 i=0;
 if(M2C_FIELD(data,s16*,4)>0) {
 for(off=0,half=0;i<M2C_FIELD(data,s16*,4);off+=16,half+=2,i++) {
 p=M2C_FIELD(data,u8**,12)+off;
 value.q=M2C_FIELD(p,u64*,0);
-r.w[1]=SwapU32(value.w[0]);
+a=value.w[0];
+r.w[1]=__lwbrx(&a,0);
 r.w[0]=SwapU32(value.w[1]);
 M2C_FIELD(p,u64*,0)=r.q;
 h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0)=__lhbrx(&h2,0);
@@ -8164,13 +8166,13 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_80395B20((f32 *)&vt[1], (f32 *)node);
         fn_80395B20((f32 *)&vt[2], (f32 *)node);
         fn_80395B20((f32 *)&vt[3], (f32 *)node);
-        seq = M2C_FIELD(node, u8 **, 0x98);
         frame = M2C_FIELD(anim, u8 **, 0x14);
+        seq = M2C_FIELD(node, u8 **, 0x98);
         uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1C) * 8 + 4);
-        a0 = uv[0]; b0 = __lwbrx(&a0, 0); r[0] = *(f32 *)&b0;
-        a1 = uv[2]; b1 = __lwbrx(&a1, 0); r[2] = *(f32 *)&b1;
-        a2 = uv[1]; b2 = __lwbrx(&a2, 0); r[1] = *(f32 *)&b2;
-        a3 = uv[3]; b3 = __lwbrx(&a3, 0); r[3] = *(f32 *)&b3;
+        a0 = uv[0]; b0 = __lwbrx((u32 *)&a0, 0); r[0] = *(f32 *)&b0;
+        a1 = uv[2]; b1 = __lwbrx((u32 *)&a1, 0); r[2] = *(f32 *)&b1;
+        a2 = uv[1]; b2 = __lwbrx((u32 *)&a2, 0); r[1] = *(f32 *)&b2;
+        a3 = uv[3]; b3 = __lwbrx((u32 *)&a3, 0); r[3] = *(f32 *)&b3;
         if (!(flags & 1)) {
             vt[0].u = vt[1].u = r[0];
             vt[2].u = vt[3].u = r[2];
@@ -8178,11 +8180,11 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             vt[1].v = vt[3].v = r[3];
         } else {
             uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1E) * 8 + 4);
-            a4 = uv[0]; b4 = __lwbrx(&a4, 0); s[0] = *(f32 *)&b4;
-            a5 = uv[2]; b5 = __lwbrx(&a5, 0); s[2] = *(f32 *)&b5;
-            a6 = uv[1]; b6 = __lwbrx(&a6, 0); s[1] = *(f32 *)&b6;
+            a4 = uv[0]; b4 = __lwbrx((u32 *)&a4, 0); s[0] = *(f32 *)&b4;
+            a5 = uv[2]; b5 = __lwbrx((u32 *)&a5, 0); s[2] = *(f32 *)&b5;
+            a6 = uv[1]; b6 = __lwbrx((u32 *)&a6, 0); s[1] = *(f32 *)&b6;
             blend.value = M2C_FIELD(seq, f32 *, 0x3C);
-            a7 = uv[3]; b7 = __lwbrx(&a7, 0); s[3] = *(f32 *)&b7;
+            a7 = uv[3]; b7 = __lwbrx((u32 *)&a7, 0); s[3] = *(f32 *)&b7;
             vt[0].u = vt[1].u = r[0] + blend.value * (s[0] - r[0]);
             vt[2].u = vt[3].u = r[2] + blend.value * (s[2] - r[2]);
             vt[0].v = vt[2].v = r[1] + blend.value * (s[1] - r[1]);
@@ -15042,14 +15044,17 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
     s32 width;
     s32 count;
     s32 table;
+    s32 mode;
     if (!arg0 || !obj1 || !obj2 || !arg3 || !callback4 || !callback5) return;
+    mode = M2C_FIELD(obj2,s32*,0);
     arg3 += 4;
     stream = arg3;
-    dest = arg0 + M2C_FIELD(obj2,s32*,0x1C) * 4;
+    arg3 = M2C_FIELD(obj2,s32*,0x1C);
+    dest = arg0 + arg3 * 4;
     remaining = M2C_FIELD(obj2,s32*,0x20);
     width = M2C_FIELD(obj1,s32*,0);
     count = M2C_FIELD(obj1,s32*,4);
-    if (M2C_FIELD(obj2,s32*,0)) table = obj1 + 0x18;
+    if (mode) table = obj1 + 0x18;
     else table = (s32)lbl_803DB958;
     if (width >= count) {
         do {
@@ -17076,13 +17081,17 @@ u32 count;
 s32 offset;
 u8 i;
 if(arg0 && arg1 && arg2){
-f32 x=M2C_FIELD(arg1,f32*,0), y=M2C_FIELD(arg1,f32*,4), z=M2C_FIELD(arg1,f32*,8);
-f32 c=(f32)M2C_FIELD(arg1,s32*,24)/lbl_80575C2C;
-f32 b=(f32)M2C_FIELD(arg1,s32*,20)/lbl_80575C2C;
-f32 a=(f32)M2C_FIELD(arg1,s32*,16)/lbl_80575C2C;
-u32 color=((M2C_FIELD(arg1,u32*,48)&255)|((M2C_FIELD(arg1,u32*,52)&255)<<8))|((M2C_FIELD(arg1,u32*,60)<<24)|((M2C_FIELD(arg1,u32*,56)&255)<<16));
+struct {f32 value;} a;
+f32 b,c;
+u32 color;
+f32 y,x,z;
+x=M2C_FIELD(arg1,f32*,0); y=M2C_FIELD(arg1,f32*,4); z=M2C_FIELD(arg1,f32*,8);
+a.value=(f32)M2C_FIELD(arg1,s32*,16)/32768.0f;
+b=(f32)M2C_FIELD(arg1,s32*,20)/32768.0f;
+c=(f32)M2C_FIELD(arg1,s32*,24)/32768.0f;
+color=((M2C_FIELD(arg1,u32*,48)&255)|((M2C_FIELD(arg1,u32*,52)&255)<<8))|((M2C_FIELD(arg1,u32*,60)<<24)|((M2C_FIELD(arg1,u32*,56)&255)<<16));
 M2C_FIELD(arg0,f32*,0)=x; M2C_FIELD(arg0,f32*,4)=y; M2C_FIELD(arg0,f32*,8)=z;
-M2C_FIELD(arg0,f32*,16)=a;M2C_FIELD(arg0,u32*,56)=color;M2C_FIELD(arg0,f32*,24)=c;M2C_FIELD(arg0,f32*,20)=b;
+M2C_FIELD(arg0,f32*,16)=a.value;M2C_FIELD(arg0,u32*,56)=color;M2C_FIELD(arg0,f32*,24)=c;M2C_FIELD(arg0,f32*,20)=b;
 fn_803A580C(arg0);fn_803A57F4((void*)arg0);
 uv[0]=fn_803A58AC(M2C_FIELD(arg1,s32*,64),1);
 uv[1]=fn_803A58AC(M2C_FIELD(arg1,s32*,68),1);
@@ -18217,26 +18226,22 @@ case 352321536:p+=4;goto success;
 case 385875968:p+=4;goto success;
 case 0x20000000:
 maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); M2C_FIELD(state,u32*,0x14)=mask;
-{
-u8 m0=mask&3,m1=(mask>>2)&3,m2=(mask>>4)&3,m3=(mask>>6)&3,m4=(mask>>8)&3,m5=(mask>>10)&3,m6=(mask>>12)&3,m7=(mask>>14)&3;
-u8 m8=(mask>>16)&3,m9=(mask>>18)&3,m10=(mask>>20)&3,m11=(mask>>22)&3,m12=(mask>>24)&3,m13=(mask>>26)&3,m14=(mask>>28)&3,m15=(mask>>30)&3;
-M2C_FIELD(state,u8*,24)=m0;
-M2C_FIELD(state,u8*,25)=m1;
-M2C_FIELD(state,u8*,26)=m2;
-M2C_FIELD(state,u8*,27)=m3;
-M2C_FIELD(state,u8*,28)=m4;
-M2C_FIELD(state,u8*,29)=m5;
-M2C_FIELD(state,u8*,30)=m6;
-M2C_FIELD(state,u8*,31)=m7;
-M2C_FIELD(state,u8*,32)=m8;
-M2C_FIELD(state,u8*,33)=m9;
-M2C_FIELD(state,u8*,34)=m10;
-M2C_FIELD(state,u8*,35)=m11;
-M2C_FIELD(state,u8*,36)=m12;
-M2C_FIELD(state,u8*,37)=m13;
-M2C_FIELD(state,u8*,38)=m14;
-M2C_FIELD(state,u8*,39)=m15;
-}
+M2C_FIELD(state,u8*,24)=(mask>>0)&3;
+M2C_FIELD(state,u8*,25)=(mask>>2)&3;
+M2C_FIELD(state,u8*,26)=(mask>>4)&3;
+M2C_FIELD(state,u8*,27)=(mask>>6)&3;
+M2C_FIELD(state,u8*,28)=(mask>>8)&3;
+M2C_FIELD(state,u8*,29)=(mask>>10)&3;
+M2C_FIELD(state,u8*,30)=(mask>>12)&3;
+M2C_FIELD(state,u8*,31)=(mask>>14)&3;
+M2C_FIELD(state,u8*,32)=(mask>>16)&3;
+M2C_FIELD(state,u8*,33)=(mask>>18)&3;
+M2C_FIELD(state,u8*,34)=(mask>>20)&3;
+M2C_FIELD(state,u8*,35)=(mask>>22)&3;
+M2C_FIELD(state,u8*,36)=(mask>>24)&3;
+M2C_FIELD(state,u8*,37)=(mask>>26)&3;
+M2C_FIELD(state,u8*,38)=(mask>>28)&3;
+M2C_FIELD(state,u8*,39)=(mask>>30)&3;
 M2C_FIELD(state,s32*,0x28)=1; p+=8;goto success;
 case 0x30000000:
 src=p;dst=(u8*)state;values=rowv;
