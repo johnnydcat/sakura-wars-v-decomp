@@ -17677,14 +17677,12 @@ void fn_8010C708(void *arg0) {
     M2C_UNK fn_801CAC58(void *);
     M2C_UNK fn_801CBE8C(s32);
     void fn_8010C890(void *);
-    extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572780, lbl_80572784;
     struct {
         void *items[8];
         s32 spec[8];
     } buf;
     f32 f31, f30, x, z, y, f3, xs;
-    u32 cursor;
     u8 *obj2;
     u8 *obj1;
     u32 count;
@@ -17706,12 +17704,12 @@ void fn_8010C708(void *arg0) {
     count = fn_801CC49C(buf.items, buf.spec);
     f30 = lbl_80572780;
     f31 = lbl_80572784;
-    for (i = 0, cursor = (u32)buf.items; i < count; cursor += 4, i++) {
-        p = *(void **)cursor;
+    for (i = 0; i < count; i++) {
+        p = buf.items[i];
         state = M2C_FIELD(p, s32 *, 0x454);
         switch (state) { case 0: t=1; break; case 1: t=2; break; default: continue; }
-        obj1 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + state * 0x17C;
-        obj2 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + t * 0x17C;
+        obj1 = GetSlot_8010C708(state);
+        obj2 = GetSlot_8010C708(t);
         fn_801C16CC(p, t);
         f3 = M2C_FIELD(obj2, f32 *, 0x94);
         y = M2C_FIELD(obj1, f32 *, 0x94);
