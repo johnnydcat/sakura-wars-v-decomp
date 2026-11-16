@@ -5,7 +5,7 @@ typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
 static char s_message_804EDC40[0x100];
 static char s_rBuf_804EDD40[0x100];
 static char s_wBuf_804EDE40[0x100];
-static u8 s_bssPad803407D0[8] = {0};
+u8 s_bssPad803407D0[8] = {0};
 u8 lbl_804E8200[0x15E0] = {0};
 u8 lbl_804E97E0[0x30] = {0};
 f64 lbl_804E9810[4] = {0};
@@ -2402,6 +2402,7 @@ void fn_803407C0(void) {
     fn_803407D0(0, 0);
 }
 
+#pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma global_optimizer on
