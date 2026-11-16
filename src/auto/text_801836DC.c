@@ -14969,9 +14969,9 @@ extern "C" s32 fn_801A0B1C(void *arg0, s32 arg1) {
     void *obj;
 
     fn_801A0730((s32) arg0);
-    if (!self->ready) {
+    if (!(M2C_FIELD(arg0, volatile u32 *, 4) & 1)) {
         self->state = 0;
-        self->failed = 1;
+        Actor_MarkStarted(arg0);
         return 0;
     }
     if (self->child != 0) {
@@ -21148,7 +21148,7 @@ static inline void SyncFromSrcAC8C0(void *arg0) {
 #pragma push
 #pragma scheduling 604
 #pragma opt_lifetimes off
-void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
+void *fn_801AC8C0(void *__restrict arg0, void *arg1, void *arg2, u32 arg3, void *__restrict arg4) {
     extern u8 lbl_80406808[];
     extern f32 lbl_80573600;
     void fn_801CAC58(void *);
@@ -23857,7 +23857,7 @@ vertices[3]=lbl_80573674;vertices[4]=lbl_80573674;
 vertices[9]=lbl_80573674;vertices[10]=lbl_80573678;
 vertices[15]=lbl_80573678;vertices[16]=lbl_80573674;
 vertices[21]=lbl_80573678;vertices[22]=lbl_80573678;
-if((*(const u32*)((const u8*)arg0+0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
+if((M2C_FIELD(arg0,volatile u32*,0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  stage=M2C_FIELD(lbl_8056FFBC,void**,0x60);
  if(!stage||!(M2C_FIELD(stage,u32*,4)&0x20000000)){fn_80174E6C(query,-1);return;}
  sphere[0]=M2C_FIELD(arg0,f32*,0xBC);sphere[1]=M2C_FIELD(arg0,f32*,0xC0);sphere[2]=M2C_FIELD(arg0,f32*,0xC4);sphere[3]=M2C_FIELD(arg0,f32*,0xC8);sphere[4]=distance;
@@ -23874,7 +23874,7 @@ if((*(const u32*)((const u8*)arg0+0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44
  if(!M2C_FIELD(arg0,s32*,0x218)){fn_80174E6C(query,-1);return;}
 }
 scale=M2C_FIELD(arg0,f32*,0x1A4)*(M2C_FIELD(M2C_FIELD(arg0,void**,0x238),f32*,0x398)*M2C_FIELD(arg0,f32*,0x194));
-i=0;if(count){matrix=(u8*)arg0;matrix=(u8*)matrix+0x150;defaultHit=lbl_8044AE5C;defaultPlane=lbl_803C3430;for(;i<count;i++){
+i=0;if(count){matrix=(u8*)arg0+0x150;defaultHit=lbl_8044AE5C;defaultPlane=lbl_803C3430;for(;i<count;i++){
  fn_801C8D28(arg0);
  if(!fn_800A8AD0(resource,&shape,i,matrix))continue;
  t1C0=V4_Add((struct V4*)&shape,(struct V4*)&shape.e);
@@ -30302,6 +30302,7 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     u32 b;
     u32 lo;
     u32 hi;
+    u32 blo;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
@@ -30311,7 +30312,8 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
     lo = a & 0xF;
     hi = (a >> 4) & 0xF;
-    if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
+    blo = b & 0xF;
+    if (lo == blo && hi == ((b >> 4) & 0xF)) {
         var_r3 = 1;
     }
     return var_r3;
@@ -33317,8 +33319,9 @@ return 1;
 #pragma pop
 #pragma cplusplus off
 
- #pragma push
- #pragma cplusplus on
+#pragma push
+#pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" void fn_801C6F0C(void *arg0) {
     extern void *lbl_8056FFBC;
     extern u8 lbl_8044AF00[];
