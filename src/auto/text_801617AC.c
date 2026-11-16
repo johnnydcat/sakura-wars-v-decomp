@@ -11,16 +11,13 @@ static TagEntry lbl_804030C8[4] = {{{1}}};
 static TagEntry lbl_80403138[2] = {{{1}}};
 
 static inline u32 SwapTag(u32 tag) {
-    u32 v = tag;
-    return __lwbrx(&v, 0);
+    return __lwbrx(&tag, 0);
 }
 
 #pragma opt_lifetimes off
 #pragma opt_store_scheduling off
 #pragma scheduling 7400
 void fn_801617AC(void) {
-TagEntry *p;
-u32 t;
 lbl_80402F08[0].tag=SwapTag(0x534C4842);
 lbl_80402F08[1].tag=SwapTag(0x534C4843);
 lbl_80402F08[2].tag=SwapTag(0x534C4844);
@@ -29,10 +26,8 @@ lbl_80402F08[4].tag=SwapTag(0x534C4846);
 lbl_80402F08[5].tag=SwapTag(0x534C4852);
 lbl_80402F08[6].tag=SwapTag(0x534C4855);
 lbl_80402F08[7].tag=SwapTag(0x534C484f);
-p=&lbl_80402F08[8];
-p->tag=SwapTag(0x534C4850);
-t=SwapTag(0x534C4848);
-lbl_80403020[0].tag=t;
+lbl_80402F08[8].tag=SwapTag(0x534C4850);
+lbl_80403020[0].tag=SwapTag(0x534C4848);
 lbl_80403020[1].tag=SwapTag(0x534C4849);
 lbl_80403020[2].tag=SwapTag(0x534C484a);
 lbl_80403020[3].tag=SwapTag(0x534C484b);
