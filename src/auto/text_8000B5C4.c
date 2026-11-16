@@ -407,7 +407,7 @@ struct SelEntry67EE0 {
  Unk80065930Pair pair;
  SelEntry67EE0(const void *n, s32 v) { name = n; pair.unk0 = v; pair.unk4 = 1; }
 };
-inline void *operator new(unsigned long, SelEntry67EE0 *p) { return p; }
+inline void *operator new(unsigned long, SelEntry67EE0 &p) { return &p; }
 #pragma cplusplus reset
 
 static inline void InitSelectionEntry(Unk80065930 *entry, const void *name, s32 value) {
