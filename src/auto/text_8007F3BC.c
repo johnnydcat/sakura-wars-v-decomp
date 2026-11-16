@@ -31,6 +31,12 @@ static inline void SetVecLate8007F3BC(s32 x, s32 y, s32 z, Vec3 *dst) {
     dst->z = z;
 }
 
+static inline void SetVecYXZ8007F3BC(Vec3 *dst, s32 y, s32 x, s32 z) {
+    dst->y = y;
+    dst->x = x;
+    dst->z = z;
+}
+
 #pragma opt_common_subs on
 #pragma opt_common_subs on
 #pragma push
