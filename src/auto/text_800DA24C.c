@@ -8302,6 +8302,7 @@ void fn_800E26B0(void *arg0) {
     s32 type;
     s32 value;
     s32 idx;
+    s32 off;
     s32 count;
     s32 a, done;
     s32 entryId, entryType;
@@ -8375,9 +8376,10 @@ void fn_800E26B0(void *arg0) {
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, p);
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
-                entryType=((u8*)q)[1];
+                off = idx * 0x10;
+                entryType=q[1];
                 rawId=((u8*)q)[0];
-                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = (s8)entryType;
+                M2C_FIELD((u8 *)arg0 + off, s32 *, 0xA0) = (s8)entryType;
                 entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
@@ -9798,7 +9800,7 @@ void fn_800E5C68(s32 arg0) {
     n = (e->count + 8) / 9;
     fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < n;) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
         for (j = 0; j < 3; j++) {
             str = NULL;
@@ -9816,6 +9818,7 @@ void fn_800E5C68(s32 arg0) {
                 fn_8037D0E8(p, 0);
             }
         }
+        i++;
     }
     fn_8000ECA8(lbl_803BB628 + 0x54);
 }
