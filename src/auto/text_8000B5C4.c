@@ -813,10 +813,12 @@ static inline f32 ReadMapF32_8004B8E0(void *map, s32 offset) {
     u32 bits = __lwbrx(&value, 0);
     return *(f32 *)&bits;
 }
-static inline f32 MapGain8004B8E0(void *map, f32 gain) {
+static inline f32 MapGain8004B8E0(void *map, void *obj) {
+    f32 a = ReadMapF32_8004B8E0(map, 0x14);
     u32 raw = M2C_FIELD(map, u32 *, 0xC);
-    return fn_80023768(ABDA_SWAP32(raw), gain,
-                       ReadMapF32_8004B8E0(map, 0x10), ReadMapF32_8004B8E0(map, 0x14));
+    f32 b = ReadMapF32_8004B8E0(map, 0x10);
+    u32 sw = ABDA_SWAP32(raw);
+    return fn_80023768(sw, M2C_FIELD(obj, f32 *, 0x34), b, a);
 }
 
 static inline f32 ReadSwapF32(f32 *p) {
@@ -28279,7 +28281,7 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 
 #pragma global_optimizer reset
 #pragma global_optimizer on
-void fn_80047690(void *arg0) {
+M2C_UNK fn_80047690(s32 *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
     void fn_803A12B0(void *, void *, f32);
@@ -28290,8 +28292,8 @@ void fn_80047690(void *arg0) {
     f32 sp8;
     void *obj;
     u32 raw;
-    s32 y;
     s32 z;
+    s32 y;
     f32 t;
     f32 scale;
     f32 base;
@@ -31223,6 +31225,9 @@ void fn_8004D714(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_8004D754(void *arg0) {
+ typedef struct { u32 *hdr; u32 unk4[4]; u32 raw14; f32 f18; f32 f1C; } Data;
+ typedef struct { u32 flags; u8 pad[0x28]; Data *data; void *obj; f32 scale; } Self;
+ Self *self = (Self *)arg0;
  u32 ub;
  f32 vb;
  u32 ua;
@@ -31235,16 +31240,16 @@ extern "C" void fn_8004D754(void *arg0) {
  u32 i;
  u32 val;
  void *obj;
- flags=M2C_FIELD(arg0,u32 *,0);
+ flags=self->flags;
  if((flags&0x40000000)||!(flags&0x10000000)) return;
- va=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x1C);
- raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x14);
+ va=self->data->f1C;
+ raw=self->data->raw14;
  ua=SwapU32p_8004747C(&va);
  va=*(f32 *)&ua;
- vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18);
+ vb=self->data->f18;
  ub=SwapU32p_8004747C(&vb);
  vb=*(f32 *)&ub;
- value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),vb,va);
+ value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),self->scale,vb,va);
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
