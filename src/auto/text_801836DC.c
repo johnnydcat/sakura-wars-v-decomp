@@ -25061,7 +25061,7 @@ void *fn_801B4B28(void *arg0, s32 arg1) {
 
 s32 fn_801B4B80(s32 arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    s32 fn_801B4C0C(s32, void *);
+    s32 fn_801B4C0C();
     M2C_UNK fn_803AD26C(void *);
     M2C_UNK fn_803AD27C(void *, s32);
     s32 fn_803AD31C(void *, s32);
@@ -26754,8 +26754,8 @@ blockB:
         }
         {
             f32 f3 = M2C_FIELD(manager, f32 *, 0x3048);
-            f32 zero=lbl_80573730;
-            f32 one=lbl_80573734;
+            const f32 zero=lbl_80573730;
+            const f32 one=lbl_80573734;
             f32 f4 = -f0;
             f32 f5 = M2C_FIELD(manager, f32 *, 0x3050);
             f32 f6 = f3 + f0;
