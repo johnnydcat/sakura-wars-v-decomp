@@ -11328,7 +11328,7 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
-#pragma scheduling 7450
+#pragma scheduling 603
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *fn_8019F090(void *);
     extern M2C_UNK lbl_80405DD8[6];
@@ -12459,14 +12459,13 @@ void fn_8019B858(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 0x13;
             break;
     case 23:
-        break;
     case 24:
-        break;
     case 25:
-        break;
+        goto done;
     default:
         break;
     }
+done:
     f = (M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000 ? lbl_805734FC : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     if (lbl_8056FF70 != 0) fn_8001A7F8((void *)lbl_8056FF70, f);
 }
@@ -12601,8 +12600,8 @@ if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-u32 value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value&~15)|((u8)arg3&15);
+s32 value=M2C_FIELD(lbl_8056FF68,s32*,(id+0xB0)*4);
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value & -16) | (arg3 & 15);
 }}
 changed=1;
 }
@@ -26456,7 +26455,7 @@ void fn_801B8538(s32 arg0) {
     void *other;
     struct Pointer {void *p;} q;
     void *posQ;
-
+    void *posOther;
     void *mp;
     void *src;
     u32 flags, mask;
@@ -26720,15 +26719,15 @@ blockB:
         other = fn_8019F630((u8 *) lbl_8056FFBC + 0x64, 0);
         fn_801C8D28(other);
         other=(u8*)other+0x29C;
-        other=other;
-        f30 = f30 < fn_80377728(posQ,other) ? f30 : fn_80377728(posQ,other);
+        posOther=other;
+        f30 = f30 < fn_80377728(posQ,posOther) ? f30 : fn_80377728(posQ,posOther);
         M2C_FIELD(M2C_FIELD(self, void **, 0x8C), f32 *, 0x2FE4) = lbl_80573748 * f30;
-        ((void (*)(struct V4 *, const void *, const void *))fn_803A1240)(&result5, (struct V4 *) (posQ), other);
+        ((void (*)(struct V4 *, const void *, const void *))fn_803A1240)(&result5, (struct V4 *) (posQ), posOther);
         pos = result5;
         fn_803A1100((struct Quat *) &pos, (struct Quat *) &pos);
         ((void (*)(struct V4 *, const void *, f32))fn_803A12B0)(&result6, &pos, M2C_FIELD(M2C_FIELD(self, void **, 0x8C), f32 *, 0x2FE4));
         offset = result6;
-        ((void (*)(struct V4 *, const void *, const void *))fn_803A11D0)(&result7, (struct V4 *) (other), &offset);
+        ((void (*)(struct V4 *, const void *, const void *))fn_803A11D0)(&result7, (struct V4 *) (posOther), &offset);
         sum = result7;
         pos.x=sum.x; pos.y=sum.y; pos.z=sum.z; pos.w=sum.w;
         manager=lbl_8056FFBC;
@@ -26742,7 +26741,7 @@ blockB:
         closest.y = closest.y - pos.y;
         closest.z = closest.z - pos.z;
         fn_803A1100((struct Quat *) &closest, (struct Quat *) &closest);
-        ((void (*)(struct V4 *, const void *, const void *))fn_803A1240)(&result8, (struct V4 *) ((u8*)q.p+0x29C), other);
+        ((void (*)(struct V4 *, const void *, const void *))fn_803A1240)(&result8, (struct V4 *) ((u8*)q.p+0x29C), posOther);
         sep = result8;
         seg.x=sep.x; seg.y=sep.y; seg.z=sep.z; seg.w=sep.w;
         fn_803A1100((struct Quat *) &seg, (struct Quat *) &seg);
@@ -26763,14 +26762,15 @@ blockB:
             f0 = M2C_FIELD(M2C_FIELD(manager, void **, 0x2FBC), f32 *, 0x14);
         }
         {
-            f32 f3 = M2C_FIELD(manager, f32 *, 0x3048);
-            f32 f4 = -f0;
-            f32 f5 = M2C_FIELD(manager, f32 *, 0x3050);
-            f32 f6 = f3 + f0;
-            f32 f7 = -f3 - f0;
-            f32 f8 = f5 * f6;
-            f32 f9 = f5 * f7;
-            f32 f10 = f31;
+            f32 f4,f7,f9,f3,f6,f8,f5,f10;
+            f3 = M2C_FIELD(manager, f32 *, 0x3048);
+            f4 = -f0;
+            f5 = M2C_FIELD(manager, f32 *, 0x3050);
+            f6 = f3 + f0;
+            f7 = -f3 - f0;
+            f8 = f5 * f6;
+            f9 = f5 * f7;
+            f10 = f31;
 
             M2C_FIELD(mp, f32 *, 0) = f7;
             M2C_FIELD(mp, f32 *, 4) = f0;
