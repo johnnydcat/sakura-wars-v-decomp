@@ -275,7 +275,7 @@ s32 fn_8008F528(s32 arg0) {
     return 0;
 }
 
-#pragma scheduling 750
+#pragma scheduling reset
 s32 fn_8008F54C(s32 *arg0) {
 void fn_8000ED4C(void *, ...);
 extern s32 lbl_8056FE08;
