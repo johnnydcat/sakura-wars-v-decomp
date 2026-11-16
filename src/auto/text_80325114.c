@@ -488,7 +488,7 @@ void fn_80325540(s32 arg0, s32 arg1) {
     }
 }
 
-#pragma scheduling 750
+#pragma scheduling 604
 extern volatile WGPipe8032 GXWGFifo_80325630 : 0xCC008000;
 void fn_80325630(s32 a, s32 b, s32 arg2, s32 c, Color32 *colors) {
 Color32 *arg4=colors;
