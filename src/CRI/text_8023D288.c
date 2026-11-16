@@ -8772,7 +8772,6 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
     counts[5] = 0;
 }
 #pragma push
-#pragma optimization_level 3
 #pragma global_optimizer off
 #pragma peephole off
 #pragma opt_propagation off
@@ -8785,7 +8784,7 @@ void fn_80245CF0(void);
 #pragma cplusplus reset
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = (HookState *)(u32)&lbl_80460E38;
+    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
