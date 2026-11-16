@@ -5176,7 +5176,9 @@ void fn_800DBBF0(void *arg0) {
 }
 
 void *fn_800DCA10(void *, s32);
-s32 fn_8001941C(s32);
+#pragma cplusplus on
+extern "C" s32 fn_8001941C(s32);
+#pragma cplusplus reset
 s32 fn_80011DF4(s32, s32, s32, s32);
 s32 fn_80011F10(s32);
 void fn_800DF8CC(void *);
