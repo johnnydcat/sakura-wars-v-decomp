@@ -15077,10 +15077,6 @@ void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, voi
     arg6(arg0, arg1, arg2, arg3, arg4 + temp_r3 * 4, temp_r3, arg7);
 }
 
-static inline void fn_803A2D3C_CallDefault(s32 dest, s32 obj1, s32 obj2, s32 stream, s32 table, s32 i, void (*callback)()) {
-    fn_803A2C8C(dest, obj1, obj2, stream, table, i, (void (*)(s32, s32, s32, s32, s32, s32, s32))callback, (s32)fn_803A2C60);
-}
-
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)()) {
