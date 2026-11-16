@@ -10618,6 +10618,7 @@ static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size,
     OSCreateThread(th, fn, 0, stack + size, size, prio, 1);
 }
 #pragma global_optimizer off
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_8024935C(void);
 #pragma cplusplus reset
