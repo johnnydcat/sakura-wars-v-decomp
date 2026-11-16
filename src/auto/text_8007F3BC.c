@@ -25,15 +25,30 @@ static inline void SetVec8007F3BC(Vec3 *dst, s32 x, s32 y, s32 z) {
     dst->z = z;
 }
 
+#pragma opt_common_subs on
+#pragma opt_common_subs on
+#pragma opt_common_subs on
+#pragma opt_common_subs on
+#pragma opt_common_subs on
+#pragma opt_common_subs on
+#pragma push
+#pragma opt_lifetimes on
+#pragma opt_common_subs on
+#pragma opt_common_subs on
+#pragma opt_common_subs on
+#pragma opt_common_subs on
+#pragma opt_common_subs on
+#pragma opt_common_subs on
+#pragma push
+#pragma opt_lifetimes on
 void fn_8007F3BC(void) {
     extern const Vec3 lbl_803C9750;
     s32 x = sSrcA8007F3BC.x;
     s32 y = sSrcA8007F3BC.y;
     u8 *d = (u8 *)&sTable8007F3BC;
-    Vec3 *p0 = (Vec3 *)(d + 8);
-    p0->y = y;
-    p0->x = x;
-    p0->z = sSrcA8007F3BC.z;
+    ((Vec3 *)(d + 8))->y = y;
+    ((Vec3 *)(d + 8))->x = x;
+    ((Vec3 *)(d + 8))->z = sSrcA8007F3BC.z;
     *(Vec3 *)(d + 0x1C) = sSrcB8007F3BC;
     *(Vec3 *)(d + 0x30) = sSrcC8007F3BC;
     *(Vec3 *)(d + 0x44) = lbl_803C9750;
