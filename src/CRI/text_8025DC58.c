@@ -6862,7 +6862,7 @@ s32 fn_802609C4(void *mpv, MpvBlkPrm *prm) {
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" s32 fn_80264004(void *arg0,u8 *arg1){
+static s32 fn_80264004_impl(void *arg0,u8 *arg1){
  u32 current=M2C_FIELD(arg0,u32*,0x980);
  u32 next=M2C_FIELD(arg0,u32*,0x984);
  s32 count=M2C_FIELD(arg0,s32*,0x988);
