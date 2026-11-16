@@ -30281,7 +30281,11 @@ extern "C" void fn_8004B8E0(void *arg0) {
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
         return;
     }
-    scale = ParticleGain8004B8E0(arg0);
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
+    scale = fn_80023768(ABDA_SWAP32(raw),
+                        M2C_FIELD(arg0, f32 *, 0x34),
+                        ReadParticleFloat398CC(arg0, 0x10),
+                        ReadParticleFloat398CC(arg0, 0x14));
     raw = *M2C_FIELD(M2C_FIELD(arg0, u32 **, 0x2C), u32 **, 0);
     count = ABDA_SWAP32(raw);
     for (i = 0; i < count; i++) {
@@ -35795,12 +35799,12 @@ for(i=0,tableOffset=0,vectorOffset=0,curveOffset=0;i<M2C_FIELD(arg0,volatile u32
 point=(f32*)(M2C_FIELD(arg0,u8**,0x68)+vectorOffset);
 data=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),void**,0x30),u8**,4),void**,tableOffset),f32**,4);
 if(arg2){
-SetVec4_80031B38(point,SwapF32p_8004747C(data+3),SwapF32p_8004747C(data+5),SwapF32p_8004747C(data+7),one);
-if(lbl_805715C0!=SwapF32p_8004747C(data+4)||lbl_805715C0!=SwapF32p_8004747C(data+6)||lbl_805715C0!=SwapF32p_8004747C(data+8)){
+SetVec4_80031B38(point,SwapF32Pair_8005F35C(data+3),SwapF32Pair_8005F35C(data+5),SwapF32Pair_8005F35C(data+7),one);
+if(lbl_805715C0!=SwapF32Pair_8005F35C(data+4)||lbl_805715C0!=SwapF32Pair_8005F35C(data+6)||lbl_805715C0!=SwapF32Pair_8005F35C(data+8)){
 SetVec4_80031B38(point,
-SwapF32p_8004747C(data+4)*(fn_8039E128(lbl_805715C8)-one)+point[0],
-SwapF32p_8004747C(data+6)*(fn_8039E128(lbl_805715C8)-one)+point[1],
-SwapF32p_8004747C(data+8)*(fn_8039E128(lbl_805715C8)-one)+point[2],one);
+SwapF32Pair_8005F35C(data+4)*(fn_8039E128(lbl_805715C8)-one)+point[0],
+SwapF32Pair_8005F35C(data+6)*(fn_8039E128(lbl_805715C8)-one)+point[1],
+SwapF32Pair_8005F35C(data+8)*(fn_8039E128(lbl_805715C8)-one)+point[2],one);
 }}
 switch((s32)SwapU32_80048E44(((u32*)data)[1])){
 case -1:
