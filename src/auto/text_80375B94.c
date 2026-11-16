@@ -9444,6 +9444,7 @@ void fn_80383BF0(void *arg0, M2C_UNK arg1) {
     fn_80385214(arg0, arg1, temp_r5, temp_r5 + 0x10);
 }
 
+#pragma opt_lifetimes on
 #pragma push
 #pragma scheduling 7400
 void *fn_80383BFC(void *arg0,s32 arg1,void *arg2) {
