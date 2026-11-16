@@ -7310,7 +7310,7 @@ extern u8 lbl_8056FBAC;
     u8 *temp_r28;
     u8 *temp_r5;
 
-    {const TexSetupTable *cursor=&src->table; table=*cursor++;}
+    table=src->table;
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -21776,11 +21776,3 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2) {
     node[1] = (s32)rep;
 }
 #pragma use_lmw_stmw reset
-#pragma push
-#pragma pool_data off
-const Data803DB500 lbl_803DB500 = {
-{{{{0,0,1}},{{2,2,3}},{{4,4,5}},{{6,6,7}}}},
-{{10,19,60}},{{1,1,45}},{{0,0,48}},0,
-{{{{1,4,30}},{{1,5,33}},{{1,6,60}},{{1,7,60}}}}
-};
-#pragma pop
