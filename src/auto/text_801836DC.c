@@ -25105,10 +25105,8 @@ u64 fn_803AD5E0(s32, s32);
 #pragma always_inline on
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
     Word801CE w;
-    s32 *dst = (s32 *)(obj + 0x14);
     w.v = fn_803AD5E0(src, 0);
-    dst[0] = w.i.hi;
-    dst[1] = w.i.lo;
+    M2C_FIELD(obj, Word801CE *, 0x14).v = w.v;
 }
 #pragma pop
 
