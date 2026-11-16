@@ -6918,6 +6918,14 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
+s64 fn_80270B2C(s64 cur, u32 newlo) {
+    s32 hi = (s32) ((u64) cur >> 32);
+    s32 carry = (u32) cur > newlo;
+    s64 sum = (s64) carry + (s64) hi;
+
+    return (sum << 32) | newlo;
+}
+
 #pragma scheduling 7450
 #pragma scheduling reset
 
@@ -7339,7 +7347,7 @@ void fn_80271E0C(void *arg0) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
+s32 fn_80271E20(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     void fn_8026C190(void *, const void *, u32);
     void *fn_80282778(s32, s32, void *);
     void fn_8028280C(void *);
@@ -8497,7 +8505,7 @@ s32 fn_802740B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_8027414C(s32, s32, s32, s32);
     s32 sp8;
 
-    if (fn_80271E20(arg0, arg1, arg2, arg3, &sp8) != 0) {
+    if (fn_80271E20((void *)arg0, arg1, arg2, arg3, &sp8) != 0) {
         if (sp8 != 0) {
             fn_8027414C(arg0, 0, arg2 - 0x12, arg3 + 0x12);
         }
