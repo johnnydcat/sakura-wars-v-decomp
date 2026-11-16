@@ -3889,7 +3889,7 @@ void fn_80235B20(void *arg0);
 #pragma cplusplus reset
 void fn_80235B20(void *arg0)
 {
-  s32 new_var;
+
   s32 count;
   s32 b;
   void *a;
@@ -3902,8 +3902,8 @@ void fn_80235B20(void *arg0)
     s32 cur;
     s32 extent;
     s32 first;
-    s32 base;
     s32 size;
+    s32 base;
     size = M2C_FIELD(arg0, s32 *, 0x58);
     pos = M2C_FIELD(arg0, s32 *, 0x70);
     base = M2C_FIELD(arg0, s32 *, 0x68);
@@ -3950,15 +3950,14 @@ void fn_80235B20(void *arg0)
   {
     a = (void *) (M2C_FIELD(arg0, s32 *, 8));
     b = (M2C_FIELD(arg0, s32 *, 0x5C)) + ((M2C_FIELD(arg0, s32 *, 0x68)) * 2);
-    new_var = M2C_FIELD(arg0, s32 *, 0x48);
-    fn_8023366C(a, new_var, count, b, b + ((M2C_FIELD(arg0, s32 *, 0x64)) * 2));
+    fn_8023366C(a, M2C_FIELD(arg0,s32*,0x48), count, b, b + ((M2C_FIELD(arg0, s32 *, 0x64)) * 2));
     fn_802336A0(a);
   }
   else
   {
     a = (void *) (M2C_FIELD(arg0, s32 *, 8));
     b = (M2C_FIELD(arg0, s32 *, 0x5C)) + ((M2C_FIELD(arg0, s32 *, 0x68)) * 2);
-    fn_80233604(a, new_var, count, b, 0);
+    fn_80233604(a, M2C_FIELD(arg0,s32*,0x48), count, b, 0);
     fn_802336A0(a);
   }
 }
