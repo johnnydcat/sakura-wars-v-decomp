@@ -13523,9 +13523,9 @@ void fn_800EE7F8(void *arg0) {
 }
 
 static inline void ShowSlots800EEAD8(void *arg0) {
-    s32 k;
-    u8 *p;
     void *obj;
+    u8 *p;
+    s32 k;
     for (k = 0, p = arg0; k < 6; k++, p += 4) {
         obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), void **, 0x120);
         if (obj != NULL) {
