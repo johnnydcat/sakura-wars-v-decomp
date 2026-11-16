@@ -15,7 +15,6 @@ typedef struct { u8 len; u8 s[12]; } BteStr13_802D0650;
 typedef struct { u8 pad[0x1A4]; BteStr13_802D0650 rec[32]; } BteCfgS_802D0650;
 typedef struct { u8 pad[0x1A4]; BteRec13_802D0650 rec[32]; } BteCfg_802D0650;
 typedef struct { u8 pad[0xE8]; u8 buf[0x100]; } BteBufE8_802D0740;
-static u8 lbl_80419240[8] = { 0 };
 static inline u32 ReadU32BE802D0BC0(const u8 *p) {
     return (((((p[3] << 8) + p[2]) << 8) + p[1]) << 8) + p[0];
 }
@@ -1991,6 +1990,7 @@ void fn_802D0650(s32 arg0) {
 #pragma scheduling reset
 #pragma scheduling 7400
 void fn_802D0740(s32 arg0) {
+#pragma peephole off
 void fn_802D33E0(s32,...);
 void fn_802E1240(void (*)(void));
 void fn_802E223C(u16,u8,void*,void (*)(void));
@@ -2001,12 +2001,16 @@ extern s32 lbl_805703C8,lbl_805703CC,lbl_805703D0;
 u8 msg1[256]; u8 msg[256];
 u8 *base=lbl_80419158;
 s32 n; u8 count; u8 chunk; s32 bytes; struct { s32 v; } i; u32 address,remaining; struct { u8 *v; } src;
+u8 *records;
 if(arg0) {
 if((u32)lbl_805703D0==(u32)lbl_805703CC) {
-n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
+records=base+0x1A4;
+n=*records;
+records++;
+lbl_805703C5=0; lbl_805703C6=n;
 n=n<19?n:19;
 count=n; bytes=count*13; msg1[0]=count;
-{ u8 *records=base+0x1A4; memcpy(msg1+1,records+1,bytes); }
+memcpy(msg1+1,records,bytes);
 lbl_805703C5+=count;
 fn_802D33E0((s32)(base+0x8C0));
 fn_802E223C(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650);
@@ -2026,6 +2030,7 @@ fn_802E223C(0xFC4C,(u8)(chunk+4),msg,(void (*)(void))fn_802D0740);
 fn_802D33E0((s32)(base+0x8B0));
 fn_802E1240(fn_802D0620);
 }
+#pragma peephole reset
 }
 #pragma scheduling 7400
 
@@ -2156,7 +2161,7 @@ void fn_802D0E30(void *arg0) {
  status=fn_802DBBDC(p+0x40,p+0x46,0,0);
  WUD_DEBUGPrint((s32)(str+0x97C),status);
  if(fn_8021864C(p,str+0x268,16)==0 || (fn_8021864C(p,str+0x27C,16)==0 && lbl_8056F638)) {
- config.value=0xD9; config.data=lbl_80419158;
+ config.value=0xD9; config.data=(void *)(s32)lbl_80419158;
  WUD_DEBUGPrint((s32)(str+0x998));
  copy=config;
  fn_802DE278(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
