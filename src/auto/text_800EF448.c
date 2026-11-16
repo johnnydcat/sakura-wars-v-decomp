@@ -5505,7 +5505,7 @@ void fn_800F72F4(s32 arg0) {
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma inline_depth 8
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 void fn_800F732C(void *arg0, s32 arg1) {
     s32 fn_800F6F0C(void *);
     M2C_UNK fn_801C8D28(void *);
