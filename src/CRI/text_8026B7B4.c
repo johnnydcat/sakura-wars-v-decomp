@@ -5297,7 +5297,7 @@ extern u8 lbl_80474060[];
 struct { s16 temp[64]; f64 output[64], input[64]; } work;
 s16 *row;
 s32 i,j; struct {s16 *p;} quant; struct {f64 *p;} in,out;
-const f64 *c=lbl_803D1648;
+const f64 *c=(const f64*)&lbl_803D1648;
 memset(lbl_80474160,0,0x2000);
 fn_8026B490();
 row=lbl_80474160;
