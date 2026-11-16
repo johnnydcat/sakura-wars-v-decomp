@@ -2121,15 +2121,13 @@ u32 i;
 s32 off16,off4,off8;
 f32 *weights;
 u32 m200; s32 src16,dst16; u32 m100,m800; s32 dst4,src4; u32 m1000; s32 src8,dst8; u32 m2000;
-s32 wofs;
 if(!M2C_FIELD(arg0,void **,8) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,36)) flags&=~512U;
 if(!M2C_FIELD(arg0,void **,20) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,0)) flags&=~256U;
 if(!M2C_FIELD(arg0,void **,12) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,108)) flags&=~2048U;
 if(!M2C_FIELD(arg0,void **,16) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,144)) flags&=~4096U;
 if(!M2C_FIELD(arg0,void **,24) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,180)) flags&=~8192U;
 if(!M2C_FIELD(arg0,void **,40) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,72)) flags&=~1024U;
-wofs=slot*4;
-weights=(f32*)((u8*)arg2+wofs);
+weights=(f32*)((u8*)arg2+slot*4);
 m200=flags&512; src16=src*16; dst16=dst*16; m100=flags&256; m800=flags&0x800; dst4=dst*4; src4=src*4; m1000=flags&4096; src8=src*8; dst8=dst*8; m2000=flags&8192;
 off16=0;off4=0;off8=0;
 for(i=0;i<count;i++) {
