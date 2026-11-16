@@ -1825,12 +1825,13 @@ void OSInit(void) {
  OSIOSVersion ios;
  char *messages=OSMessages_804279A0;
  u8 *reboot=(u8 *)__OSRebootParams;
+ OSExecRebootParams *params=(OSExecRebootParams *)__OSRebootParams;
  u32 fgWord, bgWord;
  if(AreWeInitialized_805706C4) return;
  AreWeInitialized_805706C4=1;
  __OSStartTime=__OSGetSystemTime();
  OSDisableInterrupts();
- __OSGetExecParams(&__OSRebootParams[0]);
+ __OSGetExecParams((s32 *)reboot);
  PPCMtmmcr0(0); PPCMtmmcr1(0); PPCMtpmc1(0); PPCMtpmc2(0); PPCMtpmc3(0); PPCMtpmc4(0);
  PPCMthid4(0x83900000); PPCDisableSpeculation(); PPCSetFpNonIEEEMode();
  BootInfo_805706F0=(void *)0x80000000;
