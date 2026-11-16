@@ -88,6 +88,28 @@ static inline s32 GetResource2816(void *obj, u32 n) {
 }
 extern void *lbl_8056FF68;
 extern void *lbl_8056FFBC;
+
+#pragma push
+#pragma dont_inline off
+#pragma inline all
+#pragma inline_max_size 1000
+static inline void FinishStage66BF0(void *arg0, void *sub) {
+    u8 busy;
+    void *obj;
+            busy = 0;
+            obj = M2C_FIELD(sub,void **,0x8C);
+            if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
+                busy = 1;
+            }
+            if (busy == 0) {
+                if (fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)) == NULL ||
+                    (M2C_FIELD(fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)), u32 *, 0x54) & 0x100000)) {
+                    M2C_FIELD(obj, u32 *, 4) &= ~0x10;
+                }
+            }
+            M2C_FIELD(arg0, s32 *, 0x4C) = 9;
+}
+#pragma pop
 static inline void *FindStageEntry2816(void) {
     void *t;
     s32 key;
@@ -3515,7 +3537,7 @@ extern "C" void fn_801684B0(void *arg0) {
         val = M2C_FIELD(arg0, u32 *, 0xB0);
         prev = M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42);
         fn_80362BB0(mgr);
-        M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = val & (0x10000 - 1);
+        M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = val & (u64)0xFFFF;
     }
     if (M2C_FIELD(self, s32 *, 0xA4) & 4) {
         M2C_FIELD(self, s32 *, 0xA4) &= ~4;
@@ -3529,7 +3551,7 @@ extern "C" void fn_801684B0(void *arg0) {
     if (M2C_FIELD(self, s32 *, 0xA4) & 2) {
         mgr2 = lbl_805709A0;
         fn_80362BB0(mgr2);
-        M2C_FIELD(M2C_FIELD(mgr2, void **, 0x120), u16 *, 0x42) = prev & (0x10000 - 1);
+        M2C_FIELD(M2C_FIELD(mgr2, void **, 0x120), u16 *, 0x42) = prev & (u64)0xFFFF;
     }
 }
 #pragma pop
@@ -9865,8 +9887,9 @@ s32 fn_80175520(void *arg0, void *arg1) {
  M2C_FIELD(arg0,s32*,0x114)=alloc;
  if(!alloc) goto fail;
  fn_8037EEDC(alloc,0,size);
- zero=0;
- for(i=0,off=0;i<count;off+=0x17C,i++) {
+ off=0;
+ zero=(s32)off;
+ for(i=0;i<count;off+=0x17C,i++) {
  u8 *tbl;
  module=M2C_FIELD(lbl_8056FFBC,void**,0x50);
  res=module ? (u8*)M2C_FIELD(module,void**,0x20)+off : NULL;
@@ -9916,11 +9939,11 @@ s32 fn_80175520(void *arg0, void *arg1) {
  M2C_FIELD(arg0,u32*,4)|=0x20000000;
  fn_8000ECA8((const char*)lbl_803C1220+0x38);
  return 1;
-   fail:
-  fn_8000ED4C((const char*)lbl_803C1220+0x68);
-  fn_801757AC(arg0);
-  return 0;
- }
+ fail:
+ fn_8000ED4C((const char*)lbl_803C1220+0x68);
+ fn_801757AC(arg0);
+ return 0;
+}
  #pragma opt_common_subs reset
  #pragma use_lmw_stmw reset
 
