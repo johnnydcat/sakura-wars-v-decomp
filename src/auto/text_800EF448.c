@@ -5501,10 +5501,11 @@ void fn_800F72F4(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma inline_depth 8
+#pragma opt_lifetimes off
 void fn_800F732C(void *arg0, s32 arg1) {
     s32 fn_800F6F0C(void *);
     M2C_UNK fn_801C8D28(void *);
@@ -5512,12 +5513,12 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *mat;
-    void *dst;
     f32 temp_f1;
     s32 index;
 
     if (arg1 == 0x10) {
+        void *mat;
+        void *dst;
         index = fn_800F6F0C(arg0) + 1;
         if (index > 4) {
             index = 4;
@@ -5543,6 +5544,7 @@ void fn_800F732C(void *arg0, s32 arg1) {
         ((M2C_UNK (*)(void *, s32)) fn_801BC388)(arg0, arg1);
     }
 }
+#pragma opt_lifetimes reset
 #pragma pop
 void fn_800F7408(void *arg0) {
     M2C_UNK fn_801B7410(void *);
@@ -6412,11 +6414,19 @@ void fn_800F8CA8(void *arg0) {
 }
 
 #pragma opt_lifetimes on
+#pragma opt_lifetimes on
+#pragma opt_lifetimes on
+#pragma opt_lifetimes on
+#pragma opt_lifetimes on
+#pragma opt_lifetimes on
+#pragma opt_lifetimes on
 #pragma push
 #pragma opt_dead_assignments off
 void fn_800F8CE0(void *arg0) {
     extern s32 lbl_8056FFBC;
     struct { u32 value; } index;
+    void **list;
+    u32 n;
 
     fn_8018CEA4(arg0);
     if (M2C_FIELD(arg0, u32 *, 0x4) & 0x40000000) {
@@ -6428,12 +6438,10 @@ void fn_800F8CE0(void *arg0) {
     if (M2C_FIELD(arg0, f32 *, 0x64) <= M2C_FIELD(arg0, f32 *, 0x90)) {
         return;
     }
-    {
-        void **list = (void **)(lbl_8056FFBC + 0xBB4);
-        u32 n = ((u32 *)list)[-1];
-        for (index.value = 0; index.value < n; index.value++) {
-            M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
-        }
+    list = (void **)(lbl_8056FFBC + 0xBB4);
+    n = ((u32 *)list)[-1];
+    for (index.value = 0; index.value < n; index.value++) {
+        M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
 }
@@ -12771,9 +12779,9 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     extern const f32 lbl_80572608;
     extern const f32 lbl_8057260C;
     extern const f32 lbl_805725F8;
-    u32 a4;
-    u32 ac;
     u32 b0;
+    u32 ac;
+    u32 a4;
 
     if (arg1 != 0) {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
