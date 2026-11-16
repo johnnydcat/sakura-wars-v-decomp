@@ -8876,7 +8876,7 @@ void fn_80245DA8(void);
 void fn_80245DA8(void);
 #pragma cplusplus reset
 #pragma opt_propagation on
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 void fn_80245DA8(void) {
  extern HookState lbl_80460E38;
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
