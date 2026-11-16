@@ -20,6 +20,14 @@ typedef struct Tables8006EDB4 {
     u8 mode[0x18];
     u8 blend[0x60];
 } Tables8006EDB4;
+#pragma push
+#pragma dont_inline off
+static inline void InitEntry8006EDB4(Entry8006EDB4 *entry, void *name, s32 value) {
+    entry->name = name;
+    entry->a = value;
+    entry->b = 1;
+}
+#pragma pop
 
 extern u8 lbl_803E7708[];
 extern u8 lbl_8043BB28[];
@@ -53,12 +61,12 @@ void fn_8006EDB4(void) {
     extern u8 lbl_8056EEF8;
     extern u8 lbl_8056EF00;
     u8 *base;
-    u8 *q;
+    struct {u8 *ptr;} q;
     u8 *r;
     u8 *s;
 
     base = lbl_8043BB28;
-    q = base + 0x18;
+    q.ptr = base + 0x18;
     r = base + 0x58;
     s = base + 0x70;
     M2C_FIELD(s, s32 *, 0x34) = 5;
@@ -69,20 +77,20 @@ void fn_8006EDB4(void) {
     M2C_FIELD(base, s32 *, 0x10) = 1;
     M2C_FIELD(base, s32 *, 0x14) = 1;
     M2C_FIELD(base, u8 **, 0x18) = &lbl_8056EED0;
-    M2C_FIELD(q, s32 *, 0x4) = -1;
-    M2C_FIELD(q, s32 *, 0x8) = 1;
-    M2C_FIELD(q, u8 **, 0xC) = lbl_803E7708 + 0x38C;
-    M2C_FIELD(q, s32 *, 0x10) = 0;
-    M2C_FIELD(q, s32 *, 0x14) = 1;
-    M2C_FIELD(q, u8 **, 0x18) = lbl_803E7708 + 0x398;
-    M2C_FIELD(q, s32 *, 0x1C) = 1;
-    M2C_FIELD(q, s32 *, 0x20) = 1;
-    M2C_FIELD(q, u8 **, 0x24) = lbl_803E7708 + 0x3A8;
-    M2C_FIELD(q, s32 *, 0x28) = 2;
-    M2C_FIELD(q, s32 *, 0x2C) = 1;
-    M2C_FIELD(q, u8 **, 0x30) = lbl_803E7708 + 0x3B4;
-    M2C_FIELD(q, s32 *, 0x34) = 3;
-    M2C_FIELD(q, s32 *, 0x38) = 1;
+    M2C_FIELD(q.ptr, s32 *, 0x4) = -1;
+    M2C_FIELD(q.ptr, s32 *, 0x8) = 1;
+    M2C_FIELD(q.ptr, u8 **, 0xC) = lbl_803E7708 + 0x38C;
+    M2C_FIELD(q.ptr, s32 *, 0x10) = 0;
+    M2C_FIELD(q.ptr, s32 *, 0x14) = 1;
+    M2C_FIELD(q.ptr, u8 **, 0x18) = lbl_803E7708 + 0x398;
+    M2C_FIELD(q.ptr, s32 *, 0x1C) = 1;
+    M2C_FIELD(q.ptr, s32 *, 0x20) = 1;
+    M2C_FIELD(q.ptr, u8 **, 0x24) = lbl_803E7708 + 0x3A8;
+    M2C_FIELD(q.ptr, s32 *, 0x28) = 2;
+    M2C_FIELD(q.ptr, s32 *, 0x2C) = 1;
+    M2C_FIELD(q.ptr, u8 **, 0x30) = lbl_803E7708 + 0x3B4;
+    M2C_FIELD(q.ptr, s32 *, 0x34) = 3;
+    M2C_FIELD(q.ptr, s32 *, 0x38) = 1;
     M2C_FIELD(base, u8 **, 0x58) = &lbl_8056EED4;
     M2C_FIELD(r, s32 *, 0x4) = 3;
     M2C_FIELD(r, s32 *, 0x8) = 1;
