@@ -255,6 +255,14 @@ s32 fn_80214964(void) {
 
 #pragma scheduling 750
 #pragma scheduling reset
+static inline void ExiUnlock80214A08(s32 level) {
+    M2C_UNK OSRestoreInterrupts(s32);
+    extern u8 lbl_80570050;
+    extern s32 lbl_80570058;
+    lbl_80570058 = 0;
+    lbl_80570050 = 0;
+    OSRestoreInterrupts(level);
+}
 #pragma push
 #pragma opt_lifetimes off
 s32 fn_80214A08(s32 arg0, s32 arg1) {
