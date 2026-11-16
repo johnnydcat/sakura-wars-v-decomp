@@ -1334,11 +1334,14 @@ cur->notify(begin,end);
 #pragma opt_propagation off
 #pragma global_optimizer on
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
+s32 fn_802A7B20(void);
+M2C_UNK fn_803519D0(s32);
+M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
-OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+fn_803519D0(fn_802A7B20()+0x354);
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
-OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
@@ -2833,6 +2836,70 @@ static inline void AlarmOwner_Finish(AlarmOwner *owner) {
     owner->unk7 = 0;
 }
 
+static inline void AlarmOwner_Update(AlarmOwner *arg0, void *arg1, s32 active, s32 start, s32 stop) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 fn_802C5460(s32);
+    s32 fn_802C54F0(s32, void *, s32);
+    M2C_UNK fn_802BF754(void *, s32, void *, s32, void *);
+    void OSCancelAlarm(void *);
+    M2C_UNK OSSetAlarm(void *, s64, void *);
+    u64 OSGetTime();
+    void fn_8029EF20(s32);
+    void fn_8029EF70(s32);
+    u8 buf[0x14];
+    s32 level;
+
+    s32 empty;
+    if (active) {
+        level = OSDisableInterrupts();
+        if (fn_802C5460(M2C_FIELD(arg0, s32 *, 0x34)) == 0) {
+            OSRestoreInterrupts(level);
+            return;
+        }
+        empty = arg0->flags[3] == 0;
+        arg0->flags[3] = 0;
+        fn_802BF754(arg0->pad14, empty, arg1, 0x28, buf);
+        if (fn_802C54F0(M2C_FIELD(arg0, s32 *, 0x34), buf, 0x14) != 0) {
+            arg0->unk10 = 1;
+            arg0->unk8 = 0;
+            arg0->flags[1] = 0;
+            arg0->flags[2] = 0;
+            OSCancelAlarm(arg0->alarm0);
+            M2C_FIELD(arg0, u8 *, 6) = 0;
+            OSCancelAlarm(arg0->alarm1);
+            M2C_FIELD(arg0, volatile u8 *, 7) = 0;
+            arg0->flags[6] = 0;
+            arg0->flags[1] = 0;
+            arg0->flags[2] = 1;
+            arg0->flags[7] = 0;
+            OSRestoreInterrupts(level);
+            return;
+        }
+        OSRestoreInterrupts(level);
+    }
+    if (start) {
+        level = OSDisableInterrupts();
+        if (M2C_FIELD(arg0, u8 *, 6) == 0) {
+            OSSetAlarm(arg0->alarm0, (s64)(*(u32 *)0x800000F8 / 4) * 480, fn_8029EF20);
+            M2C_FIELD(arg0, u64 *, 0xA0) = OSGetTime();
+            M2C_FIELD(arg0, u8 *, 6) = 1;
+        }
+        OSCancelAlarm(arg0->alarm1);
+        M2C_FIELD(arg0, u8 *, 7) = 0;
+        OSRestoreInterrupts(level);
+    }
+    if (stop) {
+        level = OSDisableInterrupts();
+        M2C_FIELD(arg0, u8 *, 7) = 1;
+        OSCancelAlarm(arg0->alarm1);
+        OSSetAlarm(arg0->alarm1, *(u32 *)0x800000F8 / 4, fn_8029EF70);
+        OSRestoreInterrupts(level);
+    }
+    arg0->flags[1] = active;
+}
+
+
 void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -3203,39 +3270,40 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     s16 *p;
     s32 *q;
     s32 i;
+    s32 zero = 0;
     fn_80298840(arg0);
-    M2C_FIELD(arg0, s32 *, 0xB4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xB4) = zero;
+    M2C_FIELD(arg0, s32 *, 0xB8) = zero;
+    M2C_FIELD(arg0, s32 *, 0xC0) = zero;
+    M2C_FIELD(arg0, s32 *, 0xC4) = zero;
     M2C_FIELD(arg0, void **, 0) = lbl_80415C70;
     M2C_FIELD(arg0, void **, 0xBC) = lbl_80415C70 + 0x24;
     M2C_FIELD(arg0, void **, 0xC8) = lbl_80415C70 + 0x38;
-    M2C_FIELD(arg0, s8 *, 0xCC) = 0;
-    M2C_FIELD(arg0, s8 *, 0xCD) = 0;
-    M2C_FIELD(arg0, s8 *, 0xCE) = 0;
-    M2C_FIELD(arg0, s8 *, 0xCF) = 0;
+    M2C_FIELD(arg0, s8 *, 0xCC) = zero;
+    M2C_FIELD(arg0, s8 *, 0xCD) = zero;
+    M2C_FIELD(arg0, s8 *, 0xCE) = zero;
+    M2C_FIELD(arg0, s8 *, 0xCF) = zero;
     M2C_FIELD(arg0, f32 *, 0xD4) = 1.0f;
     M2C_FIELD(arg0, f32 *, 0xD8) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xDC) = zero;
     M2C_FIELD(arg0, f32 *, 0xE0) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0xD0) = 1.0f;
-    M2C_FIELD(arg0, s32 *, 0x160) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x160) = zero;
+    M2C_FIELD(arg0, s32 *, 0xE4) = zero;
+    M2C_FIELD(arg0, s32 *, 0xF8) = zero;
+    M2C_FIELD(arg0, s32 *, 0xFC) = zero;
     M2C_FIELD(arg0, s16 *, 0xEC) = 0x78;
     M2C_FIELD(arg0, s8 *, 0xEA) = 0x30;
     M2C_FIELD(arg0, s8 *, 0xE8) = 0x7F;
     M2C_FIELD(arg0, s8 *, 0xE9) = 0x40;
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xF0) = zero;
     p = (s16 *)((u8 *)arg0 + 0x140);
     for (i = 0; i < 16; i++) {
         p[i] = -1;
     }
     q = (s32 *)((u8 *)arg0 + 0x100);
     for (i = 0; i < 16; i++) {
-        q[i] = i - i;
+        q[i] = 0;
     }
     return (M2C_UNK) arg0;
 }
