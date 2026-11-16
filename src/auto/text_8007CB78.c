@@ -239,6 +239,16 @@ void fn_8007D070(void *arg0) {
 
 #pragma opt_propagation off
 #pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
+#pragma opt_propagation off
+#pragma dont_inline off
 #pragma auto_inline off
 void fn_8007D0B8(void *arg0){
 void *fn_8001787C(s32);void *fn_8000D760(s32);void *fn_80010E2C(s32,s32);void *fn_80077FA8(void*);
@@ -427,8 +437,11 @@ M2C_FIELD(obj,u32*,4)|=0x8000;resultDone=0;fn_8009429C(obj,&resultDone);break;
 }
 }
 #pragma auto_inline reset
-#pragma dont_inline reset
-#pragma opt_propagation reset
+
+static inline void *NextChunk_8007DF10(void *chunk, u32 tag) {
+    void *fn_800A8D38(void *, s32, s32, s32);
+    return fn_800A8D38(chunk, tag + 0x4341, 1, 0);
+}
 
 #pragma opt_propagation off
 void fn_8007DF10(void *arg0) {
@@ -457,6 +470,7 @@ void fn_8007DF10(void *arg0) {
     s32 count, i, j, n;
     u32 raw;
     u32 taghi;
+    u32 busy;
 
     id1 = M2C_FIELD(arg0, s32 *, 0x38);
     id2 = M2C_FIELD(arg0, s32 *, 0x3C);
@@ -511,7 +525,8 @@ void fn_8007DF10(void *arg0) {
         M2C_FIELD(arg0, void **, 0x538) = p;
         M2C_FIELD(arg0, s32 *, 0x58) += 1;
     case 3:
-        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x538), u32 *, 4) & 0x80000000) return;
+        busy = M2C_FIELD(M2C_FIELD(arg0, void **, 0x538), u32 *, 4) & 0x80000000;
+        if (busy) return;
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x538), u32 *, 4) & 0x40000000) {
             fn_800179FC(arg0, lbl_803E8B5C);
             p = M2C_FIELD(arg0, void **, 0x538);
@@ -564,15 +579,15 @@ void fn_8007DF10(void *arg0) {
                         if (id2 == M2C_FIELD(q, s16 *, 2)) break;
                     }
                     if (j == M2C_FIELD(p, s32 *, 8)) break;
-                    taghi = (u32) fn_800A8D38((u8 *) p + M2C_FIELD(p, u32 *, 0), 0x4D444347, j, 0);
+                    chunk.value = fn_800A8D38((u8 *) p + M2C_FIELD(p, u32 *, 0), 0x4D444347, j, 0);
                     p = fn_8001787C(0x50);
                     if (p != NULL) {
-                        p = fn_800AC25C(p, arg0, (void *) taghi);
+                        p = fn_800AC25C(p, arg0, chunk.value);
                     }
                     found = p;
                     break;
                 }
-                chunk.value = fn_800A8D38(chunk.value, taghi + 0x4341, 1, 0);
+                chunk.value = fn_800A8D38(chunk.value, (u32)chunk.value + 0x4341, 1, 0);
             }
             if (found == NULL) {
                 p = M2C_FIELD(arg0, void **, 0x538);
