@@ -5051,7 +5051,7 @@ void fn_8018A8E0(void *arg0) {
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), s16 *, 0x1C) == 0)
             p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u8 **, 0x238) + 0x5C4;
         else
-            p = (u8 *) M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u8 **, 0x238) + ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), s32 *, 0x94) - 1) * 8 + 0x704);
+            p = &M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u8 **, 0x238)[(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), s32 *, 0x94) - 1) * 8 + 0x704];
         fn_801A2CF0(Manager951B4(0xA8), M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
         if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11))
             fn_801A0C20(M2C_FIELD(Manager951B4(0x9C), s32 *, 0x48), 0x26, 0, 1, -1, 0.0f);
@@ -19285,12 +19285,10 @@ void *fn_801A8EBC(s32 selfArg) {
                 }
             }
         } else {
-            void *cand;
             for (i = 0; i < n.value; list++, i++) {
-                cand = *list;
-                if ((u32)(M2C_FIELD(cand, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(cand, u32 *, 0xA4) & 0x01000000)
-                    && group == M2C_FIELD(cand, u32 *, 0x454)) {
-                    found = cand;
+                if ((u32)(M2C_FIELD(*list, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(*list, u32 *, 0xA4) & 0x01000000)
+                    && group == M2C_FIELD(*list, u32 *, 0x454)) {
+                    found = *list;
                     break;
                 }
             }
