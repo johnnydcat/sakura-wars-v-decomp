@@ -3897,7 +3897,7 @@ void fn_80235B20(void *arg0)
     s32 pos;
     s32 end60;
     s32 last;
-    s32 rem;
+    struct { s32 value; } rem;
     s32 cur;
     s32 extent;
     s32 first;
@@ -3909,20 +3909,20 @@ void fn_80235B20(void *arg0)
     end60 = M2C_FIELD(arg0, s32 *, 0x60);
     ch = M2C_FIELD(arg0, s32 *, 0x50);
     count = M2C_FIELD(arg0, s32 *, 0x4C);
-    rem = size - 1;
+    rem.value = size - 1;
     last = ((pos + size) - 1) / size;
     first = ((size + (end60 - base)) - 1) / size;
-    rem -= ((pos + size) - 1) % size;
+    rem.value -= ((pos + size) - 1) % size;
     count /= ch;
     cur = M2C_FIELD(arg0, s32 *, 0x6C);
     extent = first * size;
-    if ((last < first) && (((base + extent) - rem) < (M2C_FIELD(arg0, s32 *, 0x60))))
+    if ((last < first) && (((base + extent) - rem.value) < (M2C_FIELD(arg0, s32 *, 0x60))))
     {
       first += 1;
     }
     if (pos < cur)
     {
-      cur += rem;
+      cur += rem.value;
     }
     if (count > (cur / size))
     {
