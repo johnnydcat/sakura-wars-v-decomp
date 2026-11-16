@@ -8249,11 +8249,6 @@ void fn_802534A4(void *arg0) {
 }
 
 #pragma push
-#pragma dont_inline off
-static inline void SetS32_80253520(s32 *p, s32 v) { *p = v; }
-#pragma pop
-
-#pragma push
 #pragma cplusplus off
 void fn_80253520(void *arg0, s32 *arg1, s32 *arg2);
 #pragma cplusplus reset
