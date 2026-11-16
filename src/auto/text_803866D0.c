@@ -1,7 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
 typedef u16 *E594Arg;
-typedef union { u8 uc; u16 us; u32 ui; f32 f; } WGPipeA08C;
 
 
 typedef const void *Arg8038CDD8;
