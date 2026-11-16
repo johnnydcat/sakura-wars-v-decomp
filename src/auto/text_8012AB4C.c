@@ -13619,7 +13619,7 @@ extern "C" void fn_8013AC4C(void *arg0) {
     extern void *lbl_8056FF68;
     extern u8 lbl_803BF548[];
     u32 n;
-    s32 vol;
+    void **src;
     void *owner;
     void *table;
     void *entry;
@@ -13641,13 +13641,13 @@ extern "C" void fn_8013AC4C(void *arg0) {
         fn_8019C7D0((void *)lbl_8056FF88, M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x454), 0);
         switch (M2C_FIELD(lbl_8056FF68, s32 *, 0x244)) {
         case 0:
-            vol = 100;
+            src = (void **)100;
             break;
         case 1:
-            vol = 200;
+            src = (void **)200;
             break;
         case 2:
-            vol = 300;
+            src = (void **)300;
             break;
         }
         owner = M2C_FIELD(arg0, void **, 0x2C);
@@ -13664,7 +13664,7 @@ extern "C" void fn_8013AC4C(void *arg0) {
         }
         p = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), value, 0x2968, 0);
         if (p) {
-            ((V4 *)((u8 *)p + 0x14))->v03(vol, 1);
+            ((V4 *)((u8 *)p + 0x14))->v03((s32)src, 1);
         }
         owner = M2C_FIELD(arg0, void **, 0x2C);
         if (M2C_FIELD(owner, void **, 0x21C) == NULL) value = 0;
@@ -13680,7 +13680,7 @@ extern "C" void fn_8013AC4C(void *arg0) {
         }
         p = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), value, 0x2968, 0);
         if (p) {
-            ((V4 *)((u8 *)p + 0x14))->v03(vol, 1);
+            ((V4 *)((u8 *)p + 0x14))->v03((s32)src, 1);
         }
         if (M2C_FIELD(lbl_8056FF68, s32 *, 0x240) == 0) {
             M2C_FIELD(arg0, ActorVt **, 0x2C)->v44(0x1B, 1, -1);
@@ -13701,7 +13701,6 @@ extern "C" void fn_8013AC4C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34)++;
     case 3:
         {
-            void **src;
             u32 *count;
             void **list;
             u32 i;
