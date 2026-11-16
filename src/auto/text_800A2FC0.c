@@ -11157,9 +11157,6 @@ textured[2].color=textured[3].color=c1;
         }
         i++;
     }
-#pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma opt_propagation reset
 #pragma opt_lifetimes reset
 }
 
