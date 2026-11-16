@@ -1190,9 +1190,9 @@ extern "C" void fn_801635C0(void *arg0, s32 arg1, s32 arg2) {
     u32 n;
     void *base;
     void *u;
+    void *m2;
     void *m1;
     s32 old;
-    void *m2;
     void *m3;
     u32 i;
     s32 id;
@@ -4423,8 +4423,8 @@ M2C_UNK fn_8039E28C(void *);
 M2C_UNK fn_8039E544(void *, void *);
 M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
 M2C_UNK fn_8039E338(void *, void *, void *);
-void *arg2;
 ScriptTmp stack354;
+void *arg2;
 ScriptTmp stack340;
 f32 stack330[4];
 f32 stack320[4];
@@ -12886,7 +12886,7 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
     s32 one;
     const u8 *str;
     s32 zero;
-    struct { u32 value; } n;
+    u32 n[1];
     u32 row;
     struct { u8 *value; } entry;
     u32 m;
@@ -12979,8 +12979,8 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
         t38.v = fn_803AD5E0((ScriptPair16D1F8 *)((u8 *)arg0 + 0x14), 0);
         M2C_FIELD(arg0, s32 *, 0x14) = t38.i.hi;
         M2C_FIELD(arg0, s32 *, 0x18) = t38.i.lo;
-        n.value = *(u32 *)(M2C_FIELD(arg0, u8 **, 0x50) + off);
-        for (i = 0, row=0; i < n.value; row+=0x54, i++) {
+        n[0] = *(u32 *)(M2C_FIELD(arg0, u8 **, 0x50) + off);
+        for (i = 0, row=0; i < n[0]; row+=0x54, i++) {
             entry.value = *(u8 **)(off + M2C_FIELD(arg0, u32 *, 0x4C)) + row;
             M2C_FIELD(entry.value, s32 *, 0x4C) = zero;
             M2C_FIELD(entry.value, s32 *, 0x50) = zero;
