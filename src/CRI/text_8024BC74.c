@@ -9810,7 +9810,7 @@ s32 fn_80255EA0(void *arg0) {
 void fn_80255FE8(s32 arg0);
 #pragma cplusplus reset
 void fn_80255FE8(s32 arg0) {
-    void fn_80256028(s32);
+    void fn_80256028();
     void fn_8025A3C4();
     M2C_UNK fn_8025F7F0();
     fn_8025A3C4(arg0 + 0xA4C);
@@ -9856,20 +9856,19 @@ void fn_80256028(s32 arg0) {
 void fn_80256080(void *arg0);
 #pragma cplusplus reset
 void fn_80256080(void *arg0) {
-    s32 mode;
-    CriEntries56080 entries;
-    s32 height;
-    s32 width;
-
-    mode = 4;
-    entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
-    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
-    height = M2C_FIELD(arg0, s16 *, 0xC0E);
-    width = M2C_FIELD(arg0, s16 *, 0xC0C);
-    entries.p[1] = width;
-    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    entries.p[3] = width;
-    entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
+ CriEntries56080 entries;
+ s32 mode;
+ s32 height;
+ s32 width;
+ entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
+ mode = 4;
+ if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
+ height = M2C_FIELD(arg0, s16 *, 0xC0E);
+ width = M2C_FIELD(arg0, s16 *, 0xC0C);
+ entries.p[1] = width;
+ M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
+ entries.p[3] = width;
+ entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
 }
 #pragma pop
 #pragma peephole on
