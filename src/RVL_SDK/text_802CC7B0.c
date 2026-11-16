@@ -2792,26 +2792,7 @@ static inline u8 *AllocDevSlotWithStrings_802CEA50(u8 *str) {
     OSRestoreInterrupts(level);
     return dev;
 }
-static inline u8 *AllocDevSlotAt_802CEA50(s32 address, u8 *str) {
-    s32 OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(s32);
-    void WUD_DEBUGPrint(s32, ...);
-    extern u8 lbl_80419158[];
-    extern u8 lbl_804AA480[1872];
-    s32 level;
-    u8 *dev;
-    u8 *q;
-    s32 n;
-    u8 *base;
-    level = OSDisableInterrupts();
-    base = (u8*)address;
-    if (base[0x6E9] == 0) {
-        q = base; dev = 0;
-        for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = base + 0xE4 + n * 0x60; break; }
-    } else dev = *M2C_FIELD(base, u8 ***, 0x18);
-    OSRestoreInterrupts(level);
-    return dev;
-}
+
 static inline BOOL IsKnownDev_802CEA50(u8 *list, u8 *addr) {
     s32 memcmp(void *, void *, s32);
     s32 total = lbl_804AAD38[0];
@@ -2953,8 +2934,8 @@ s32 fn_802CEA50(void) {
                 known = 0;
             }
         chk:
-            if (known) continue;
-            dev3 = AllocDevSlotAt_802CEA50((s32)lbl_804AA480,str);
+            if (!known) {
+            dev3 = AllocDevSlotWithStrings_802CEA50(str);
             if (dev3) {
                 memcpy(dev3 + 0x40, addr3, 6);
                 memcpy(dev3, key3, 0x40);
@@ -2971,6 +2952,7 @@ s32 fn_802CEA50(void) {
                 WUD_DEBUGPrint((s32)(str + 0x5F0), dev3);
                 fn_802D11F0(dev3);
                 cnt--;
+            }
             }
         }
     }
