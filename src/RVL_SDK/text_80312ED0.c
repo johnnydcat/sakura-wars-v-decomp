@@ -1427,24 +1427,23 @@ PPCSync();
 
 #pragma push
 #pragma opt_lifetimes off
+#pragma scheduling 601
 void fn_80313320(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK OSSleepThread(void *);
-    void __GXSetDirtyState(void);
-    void PPCSync(void);
+    void fn_80313770(void);
+    void fn_802D5380(void);
     extern void *__GXData;
     extern u8 lbl_80570610;
     extern M2C_UNK lbl_80570608;
-    M2C_UNK level;
+    M2C_UNK level = OSDisableInterrupts();
     void *gx;
-
-    level = OSDisableInterrupts();
     *(volatile u8 *)0xCC008000 = 0x61;
     gx = __GXData;
     *(volatile u32 *)0xCC008000 = 0x45000002;
     if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
-        __GXSetDirtyState();
+        fn_80313770();
     }
     *(volatile s32 *)0xCC008000 = 0;
     *(volatile s32 *)0xCC008000 = 0;
@@ -1455,7 +1454,7 @@ void fn_80313320(void) {
     *(volatile s32 *)0xCC008000 = 0;
     *(volatile s32 *)0xCC008000 = 0;
 
-    PPCSync();
+    fn_802D5380();
     lbl_80570610 = 0;
     OSRestoreInterrupts(level);
     M2C_FIELD(gx, u16 *, 2) = 0;
