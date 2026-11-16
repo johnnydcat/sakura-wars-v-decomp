@@ -6541,7 +6541,7 @@ void fn_8037E42C(void *arg0) {
 }
 
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     typedef struct Key58 {
         f32 f0;
@@ -6565,29 +6565,21 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     }
     src = (Key58 *)arg1;
     for (i = 0; i != (u32)arg2; i++, src++) {
+        s32 a, b;
+        f32 fa, fb;
         dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
         dst->f0 = src->f0;
-        dst->i[0] = src->i[0];
-        dst->i[1] = src->i[1];
-        dst->i[2] = src->i[2];
-        dst->i[3] = src->i[3];
-        dst->i[4] = src->i[4];
-        dst->i[5] = src->i[5];
-        dst->i[6] = src->i[6];
-        dst->i[7] = src->i[7];
-        dst->i[8] = src->i[8];
-        dst->i[9] = src->i[9];
-        dst->i[10] = src->i[10];
-        dst->i[11] = src->i[11];
-        dst->i[12] = src->i[12];
-        dst->i[13] = src->i[13];
-        dst->i[14] = src->i[14];
-        dst->i[15] = src->i[15];
-        dst->f[0] = src->f[0];
-        dst->f[1] = src->f[1];
-        dst->f[2] = src->f[2];
-        dst->f[3] = src->f[3];
-        dst->f[4] = src->f[4];
+        a = src->i[0]; dst->i[0] = a; b = src->i[1]; dst->i[1] = b;
+        a = src->i[2]; dst->i[2] = a; b = src->i[3]; dst->i[3] = b;
+        a = src->i[4]; dst->i[4] = a; b = src->i[5]; dst->i[5] = b;
+        a = src->i[6]; dst->i[6] = a; b = src->i[7]; dst->i[7] = b;
+        a = src->i[8]; dst->i[8] = a; b = src->i[9]; dst->i[9] = b;
+        a = src->i[10]; dst->i[10] = a; b = src->i[11]; dst->i[11] = b;
+        a = src->i[12]; dst->i[12] = a; b = src->i[13]; dst->i[13] = b;
+        a = src->i[14]; dst->i[14] = a; b = src->i[15]; dst->i[15] = b;
+        fa = src->f[0]; dst->f[0] = fa; fb = src->f[1]; dst->f[1] = fb;
+        fa = src->f[2]; dst->f[2] = fa; fb = src->f[3]; dst->f[3] = fb;
+        fa = src->f[4]; dst->f[4] = fa;
     }
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2 - 1;
@@ -9082,6 +9074,7 @@ s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
 Param80382E3C s;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
+s32 zero;
 if(!arg1 || !arg0)return NULL;
 if(!arg2)arg2=lbl_8056B760;
 v0=M2C_FIELD(arg0,s32*,0);
@@ -9096,6 +9089,7 @@ v8=M2C_FIELD(arg0,s32*,32);
 v9=M2C_FIELD(arg0,s32*,36);
 v10=M2C_FIELD(arg0,s32*,40);
 v11=M2C_FIELD(arg0,s32*,44);
+zero=0;
 *(volatile s32*)&s.count=arg1;
 *(volatile s32*)&s.fields[0]=v0;
 *(volatile s32*)&s.fields[1]=v1;
@@ -9110,11 +9104,11 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.fields[10]=v10;
 *(volatile s32*)&s.fields[11]=v11;
 *(void*volatile*)&s.param=arg2;
-*(volatile s32*)&s.zero2=0;
-*(volatile s32*)&s.zero1=0;
+*(volatile s32*)&s.zero2=zero;
+*(volatile s32*)&s.zero1=zero;
 *(void*volatile*)&s.a=lbl_80439B38;
 *(void*volatile*)&s.b=lbl_8056B740;
-*(void*volatile*)&s.result=0;
+*(void*volatile*)&s.result=(void*)zero;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
