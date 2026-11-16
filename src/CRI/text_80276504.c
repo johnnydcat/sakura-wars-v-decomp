@@ -6699,8 +6699,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void fn_80279650(u8 *, s32 *, s32);
     s32 *dim = arg1;
     s32 sizeA;
-    s32 oldH, oldW;
-    s32 W, H;
+    s32 W, H, oldW, oldH;
     s32 rawW=dim[0], rawH=dim[1];
     struct DimValue {s32 v;} width,height;
     s32 count, total, n, i, m; u8 *buf;
@@ -6713,7 +6712,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     oldW=(self->w+15)/16*16;
     oldH=(self->h+15)/16*16;
     sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
-
+    
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
     arg2=H*((W+31)/32*32)+(H/2)*((W/2+31)/32*32)*2+32;
@@ -7902,6 +7901,16 @@ void fn_8027A054(s32 arg0) {
     fn_8027A06C(arg0, lbl_80489F58.unk70, lbl_80489F58.unk74, lbl_80489F58.unk78);
 }
 
+#pragma push
+#pragma dont_inline off
+static inline void CriSetupDescA06C(s32 *t, s32 base, s32 count, s32 stride, s32 zero) {
+    t[0] = base;
+    t[1] = count;
+    t[2] = stride;
+    t[3] = base;
+    t[4] = zero;
+}
+#pragma pop
 #pragma push
 #pragma opt_store_scheduling on
 #pragma cplusplus off
