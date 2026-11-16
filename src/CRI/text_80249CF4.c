@@ -7015,12 +7015,6 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus off
 void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus reset
-static inline u32 SwzLo8024B348(u32 w) {
- return __rlwimi((w>>8)&0xff00,w,0,0,7);
-}
-static inline u32 SwzHi8024B348(u32 w) {
- return __rlwimi((w<<8)&0xff00,w,16,0,7);
-}
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; s32 inner; s32 outer; s32 stride; s32 skip; s32 extra; u32 *dest; u32 *src; s32 i;
  u32 a,b; u32 word;
