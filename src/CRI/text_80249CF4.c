@@ -6171,18 +6171,31 @@ void fn_80249CF4(void);
 #pragma cplusplus off
 void fn_80249CF4(void);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
 void fn_80249CF4(void) {
-extern f32 lbl_8046C500[],lbl_8046C900[],lbl_8046CD00[],lbl_8046D100[],lbl_8046D500[];
+    extern f32 lbl_8046C500[];
+    extern f32 lbl_8046C900[];
+    extern f32 lbl_8046CD00[];
+    extern f32 lbl_8046D100[];
+    extern f32 lbl_8046D500[];
+    f32 v;
+    s32 i;
 
-f32 v; s32 i;
-for(i=0;i<256;i++){
-v=1.16438353f*(f32)(i-16);
-lbl_8046C500[i]=0.5f+v;
-v=-0.391607136f*(f32)(i-128); lbl_8046C900[i]=v;
-v=2.01723218f*(f32)(i-128); lbl_8046CD00[i]=v;
-v=1.59602666f*(f32)(i-128); lbl_8046D100[i]=v;
-v=-0.812812448f*(f32)(i-128); lbl_8046D500[i]=v;
-}}
+    for (i = 0; i < 0x100; i++) {
+        v = 1.16438353f * (f32)(i - 0x10);
+        lbl_8046C500[i] = 0.5f + v;
+        v = -0.391607136f * (f32)(i - 0x80);
+        lbl_8046C900[i] = v;
+        v = 2.01723218f * (f32)(i - 0x80);
+        lbl_8046CD00[i] = v;
+        v = 1.59602666f * (f32)(i - 0x80);
+        lbl_8046D100[i] = v;
+        v = -0.812812448f * (f32)(i - 0x80);
+        lbl_8046D500[i] = v;
+    }
+}
+#pragma pop
 #pragma pop
 #pragma cplusplus off
 void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2);
@@ -7006,6 +7019,15 @@ M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f
 }
 }
 
+#pragma push
+#pragma dont_inline off
+static inline u32 MaskLo8024B348(u32 w) {
+ return __rlwimi((w >> 8) & 0xff00, w, 0, 0, 7);
+}
+static inline u32 MaskHi8024B348(u32 w) {
+ return __rlwimi((w << 8) & 0xff00, w, 16, 0, 7);
+}
+#pragma pop
 #pragma cplusplus off
 void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus reset
@@ -7015,11 +7037,14 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus off
 void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_lifetimes on
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; s32 inner; s32 outer; s32 stride; s32 skip; s32 extra; u32 *dest; u32 *src; s32 i;
  u32 a,b; u32 word;
  inner=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
- stride=arg0[3]>>2;
+ word=((const u32*)arg0)[3];
+ stride=(s32)word>>2;
  skip=stride*4;
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
  for(j=0;j<outer;j++) {
@@ -7067,35 +7092,35 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut);
 #pragma cplusplus reset
 void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     struct P8024 { u8 *p; };
-    u8 *src;
+    struct {u8 *p;} src;
     s32 extra;
-    s32 rowSkip;
+    struct {s32 v;} rowSkip;
     s32 j;
     s32 i;
     s32 inner;
-    s32 outer;
+    struct {s32 v;} outer;
     s32 stride;
     u32 *dest;
 
-    inner = arg1[1] / 4;
-    outer = arg1[2] / 4;
-    extra = (arg1[3] - arg1[1]) / 4;
     stride = arg0[3];
-    rowSkip = stride*3;
-    src = (u8 *) arg0[0];
+    rowSkip.v = stride*3;
+    inner = arg1[1] / 4;
+    outer.v = arg1[2] / 4;
+    extra = (arg1[3] - arg1[1]) / 4;
+    src.p = (u8 *) arg0[0];
     dest = (u32 *) arg1[0];
-    for (j = 0; j < outer; j++) {
+    for (j = 0; j < outer.v; j++) {
         for (i = 0; i < inner; i++) {
-            struct P8024 r1, r2, r3, r4;
+            struct P8024 r1,r2,r3;u8 *r4;
             u32 a, b, c, d;
-            a=lut[*src++]; b=lut[*src++]; c=lut[*src++]; d=lut[*src++];
+            a=lut[*src.p++]; b=lut[*src.p++]; c=lut[*src.p++]; d=lut[*src.p++];
             dest[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
             dest[1] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
-            r1.p = src + stride;
-            a=lut[r1.p[-4]]; b=lut[r1.p[-3]]; c=lut[r1.p[-2]]; d=lut[r1.p[-1]];
+            r1.p = src.p + stride;
             r2.p = r1.p + stride;
             r3.p = r2.p + stride;
-            r4.p = r3.p + stride;
+            r4 = r3.p + stride;
+            a=lut[r1.p[-4]]; b=lut[r1.p[-3]]; c=lut[r1.p[-2]]; d=lut[r1.p[-1]];
             dest[2] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
             dest[3] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
             a=lut[r2.p[-4]]; b=lut[r2.p[-3]]; c=lut[r2.p[-2]]; d=lut[r2.p[-1]];
@@ -7104,14 +7129,14 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
             a=lut[r3.p[-4]]; b=lut[r3.p[-3]]; c=lut[r3.p[-2]]; d=lut[r3.p[-1]];
             dest[6] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
             dest[7] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
-            r4.p -= 4;
-            src = r4.p - stride * 4;
-            src += 4;
+            r4 -= 4;
+            src.p = r4 - stride * 4;
+            src.p += 4;
             dest += 16;
         }
-        src += rowSkip;
+        src.p += rowSkip.v;
         dest += extra * 16;
-        src += arg0[3] - arg1[1];
+        src.p += arg0[3] - arg1[1];
     }
 }
 #pragma pop
@@ -7127,6 +7152,8 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma cplusplus off
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma cplusplus reset
+#pragma push
+#pragma scheduling 602
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
  void fn_8024B348(Arg8024B4D8, Arg8024B4D8);
@@ -7139,8 +7166,9 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  b0=M2C_FIELD(arg1,s32 *,4); b1=M2C_FIELD(arg1,s32 *,8); b2=M2C_FIELD(arg1,s32 *,12); b3=M2C_FIELD(arg1,s32 *,16);
  *(volatile s32 *)&a[0]=a0; *(volatile s32 *)&a[1]=a1; *(volatile s32 *)&a[2]=a2; *(volatile s32 *)&a[3]=a3; *(volatile s32 *)&a[4]=a4; *(volatile s32 *)&a[5]=a5;
  *(volatile s32 *)&b[0]=b0; *(volatile s32 *)&b[1]=b1; *(volatile s32 *)&b[2]=b2; *(volatile s32 *)&b[3]=b3;
- switch(mode) { case 0: fn_8024B348(a,b); break; default: fn_8024B4D8(a,b,(u8 *)mode); break; }
+ if(mode==0) fn_8024B348(a,b); else fn_8024B4D8(a,b,(u8 *)mode);
 }
+#pragma pop
 #pragma pop
 
 typedef struct PtrRef8024B788 { void *p; } PtrRef8024B788;
