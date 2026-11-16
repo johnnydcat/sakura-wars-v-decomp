@@ -2835,8 +2835,8 @@ static inline u8 *AllocDevSlotMgr_802CEA50(u8 *str) {
     u8 *base;
     level = OSDisableInterrupts();
     base = MgrCEA50();
+    dev = 0;
     if (base[0x6E9] == 0) {
-        dev = 0;
         q = base;
         for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = base + 0xE4 + n * 0x60; break; }
     } else dev = *M2C_FIELD(base, u8 ***, 0x18);
@@ -2944,6 +2944,7 @@ s32 fn_802CEA50(void) {
         added++;
     }
     {
+        BOOL known;
         u8 *dev3;
         u8 *addr3;
         u8 *key3;
@@ -2957,7 +2958,6 @@ s32 fn_802CEA50(void) {
         key3 = lbl_804AC3E0 + 0x1B5;
         link = lbl_804AC3E0 + 0x1F5;
         for (kk = 5; kk >= 0; kk--, addr3 -= 0x56, key3 -= 0x56, link -= 0x56) {
-            BOOL known;
             if (cnt == 0) break;
             if (fn_8021864C(addr3, empty, 6) == 0) continue;
             {
