@@ -1,6 +1,16 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u8 *ActorTableA8E0(void *owner, void *actor, s32 offset) {
+    s32 index = M2C_FIELD(actor, s32 *, 0x94);
+    u8 *table = M2C_FIELD(owner, u8 **, 0x238);
+    return table + (index - 1) * 8 + offset;
+}
+#pragma pop
+
 typedef struct A801A3494 { u32 tag; u32 flags; u8 pad08[8]; void *vt; u8 pad14[0x20]; void *sub; u8 pad38[0x200]; s32 unk238; u8 pad23C[0x290]; void **table; u32 count; } A801A3494;
 typedef struct B801A3494 { u8 pad[0x4C]; u32 count; u8 *entries; } B801A3494;
 typedef struct Obj80193AF0 { s32 id; u8 pad04[12]; u8 *vptr; u8 pad14[32]; u8 *stateVptr; u8 pad38[40]; s32 timer; f32 elapsed; } Obj80193AF0;
@@ -5195,8 +5205,8 @@ void fn_8018A8E0(void *arg0) {
     }
     case 12:
     L_case12: {
-        void *actor, *linked, *transform, *entry, *resource, *effect;
-        s32 i, index, ready;
+        void *effect, *resource, *entry, *transform, *linked, *actor;
+        s32 ready, index, i;
         u8 *cursor;
         void *mgr;
         M2C_FIELD(arg0,s32*,0x60)=12;
@@ -25133,7 +25143,7 @@ static inline void Seek801B4C0C(u8 *obj, s32 src) {
 #pragma global_optimizer off
 #pragma dont_inline off
 s32 fn_801B4C0C(s32 object, void *arg1) {
-    u8 *p;
+    char *p;
     s32 j;
     s32 i;
     s32 shift;
@@ -25206,7 +25216,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x39C) = fn_801CD99C(arg0);
     M2C_FIELD(arg0, s32 *, 0x3A0) = fn_801CD99C(arg0);
     M2C_FIELD(arg0, f32 *, 0x3A4) = fn_801CD9C0(arg0);
-    p = arg0;
+    p = (char *)arg0;
     i = 0;
     do {
         M2C_FIELD(p, f32 *, 0x3A8) = fn_801CD9C0(arg0);
@@ -25297,7 +25307,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
     fn_801CD9E8(arg0, (f32 *)(arg0 + 0x88));
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0;
+    p = (char *)arg0;
     i = 0;
     do {
         M2C_FIELD(p, s32 *, 0x70) = fn_801CD99C(arg0);
@@ -25305,7 +25315,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 4;
     } while (i < 6);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x98;
+    p = (char *)arg0 + 0x98;
     i = 0;
     do {
         fn_801CDA38(arg0, (f32 *)(p));
@@ -25313,7 +25323,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 0x10;
     } while (i < 0xF);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x188;
+    p = (char *)arg0 + 0x188;
     i = 0;
     do {
         fn_801CDA38(arg0, (f32 *)(p));
@@ -25334,7 +25344,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x324) = fn_801CD9C0(arg0);
     M2C_FIELD(arg0, s32 *, 0x328) = fn_801CD99C(arg0);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0;
+    p = (char *)arg0;
     i = 0;
     do {
         M2C_FIELD(p, f32 *, 0x32C) = fn_801CD9C0(arg0);
@@ -25361,7 +25371,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     M2C_FIELD(arg0, s16 *, 0x27A) = fn_801CD99C(arg0);
     M2C_FIELD(arg0, s16 *, 0x27C) = fn_801CD99C(arg0);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x554;
+    p = (char *)arg0 + 0x554;
     i = 0;
     do {
         Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
@@ -25371,7 +25381,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 8;
     } while (i < 0x17);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x6D4;
+    p = (char *)arg0 + 0x6D4;
     i = 0;
     do {
         M2C_FIELD(p, s32 *, 0x0) = fn_801CD99C(arg0);
@@ -25380,7 +25390,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 8;
     } while (i < 6);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x704;
+    p = (char *)arg0 + 0x704;
     i = 0;
     do {
         M2C_FIELD(p, s32 *, 0x0) = fn_801CD99C(arg0);
@@ -25389,7 +25399,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 8;
     } while (i < 6);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x3B0;
+    p = (char *)arg0 + 0x3B0;
     i = 0;
     do {
         Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
@@ -25400,7 +25410,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 0xC;
     } while (i < 0x23);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0 + 0x60C;
+    p = (char *)arg0 + 0x60C;
     i = 0;
     do {
         Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
@@ -25417,7 +25427,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
     fn_801CDA38(arg0, (f32 *)(arg0 + 0x774));
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = arg0;
+    p = (char *)arg0;
     i = 0;
     do {
         M2C_FIELD(p, f32 *, 0x7AC) = fn_801CD9C0(arg0);
