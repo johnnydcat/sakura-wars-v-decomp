@@ -4262,6 +4262,22 @@ u8 * fn_8023ED88(void);
 #pragma peephole off
 #pragma peephole off
 #pragma optimization_level 4
+#pragma push
+#pragma global_optimizer on
+#pragma optimization_level 2
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma optimization_level 4
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
@@ -4280,6 +4296,7 @@ u8 *fn_8023ED88(void) {
     memset((u8 *)p + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
+#pragma pop
 #pragma pop
 #pragma push
 #pragma global_optimizer off
@@ -4669,7 +4686,7 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=lbl_804552B8+12; M2C_FIELD(sub,s32*,8)=1;
+sub=(u8*)((u32)p+12); M2C_FIELD(sub,s32*,8)=1;
 result=fn_80308C10((u8*)arg0+0x28);
 M2C_FIELD(sub,s32*,8)=0;
 if(result<0) {
@@ -4980,7 +4997,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -8453,7 +8470,6 @@ if(i==6) {
 }
 return i;
 }
-#pragma pop
 
 #pragma use_lmw_stmw reset
 
@@ -8931,6 +8947,7 @@ s32 fn_80245E70(s32 *arg0);
 #pragma cplusplus off
 s32 fn_80245E70(s32 *arg0);
 #pragma cplusplus reset
+#pragma peephole on
 #pragma peephole on
 s32 fn_80245E70(s32 *arg0) {
 extern const u8 lbl_803CE0E0[440];
