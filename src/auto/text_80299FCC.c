@@ -1,6 +1,7 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
 #pragma push
+#pragma dont_inline off
 #pragma always_inline on
 static inline void ClearEntries8029F6A0(s32 *entries) {
     int i;
