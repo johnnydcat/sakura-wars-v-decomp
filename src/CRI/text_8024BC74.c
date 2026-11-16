@@ -7298,9 +7298,6 @@ void fn_802519E0(M2C_UNK arg0, s32 arg1) {
     fn_8024E658(arg1);
 }
 
-static inline void fn_802519EC_SetError(void *err, s32 code) { M2C_FIELD(err, s32 *, 0x68) = code; }
-static inline void fn_802519EC_SetTable(void *g, void *tbl) { M2C_FIELD(g, void **, 0x3508) = tbl; }
-
 #pragma opt_common_subs on
 #pragma push
 #pragma global_optimizer off
