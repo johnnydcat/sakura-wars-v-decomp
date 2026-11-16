@@ -5056,6 +5056,7 @@ void fn_8025DC58(void) {
     *(u8 **) (blob + 0x126C) = blob + 0x1030;
 }
 #pragma optimization_level reset
+#pragma pop
 
 #pragma push
 #pragma pool_data on
