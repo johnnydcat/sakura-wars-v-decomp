@@ -2778,11 +2778,12 @@ static inline u8 *AllocDevSlotWithStrings_802CEA50(u8 *str) {
     void WUD_DEBUGPrint(s32, ...);
     extern u8 lbl_80419158[];
     extern u8 lbl_804AA480[1872];
-    u8 *base;
+    s32 level;
     u8 *dev;
     u8 *q;
     s32 n;
-    s32 level = OSDisableInterrupts();
+    u8 *base;
+    level = OSDisableInterrupts();
     base = lbl_804AA480;
     if (base[0x6E9] == 0) {
         q = base; dev = 0;
@@ -2811,11 +2812,14 @@ s32 fn_802CEA50(void) {
     void SCFlushAsync(s32);
     extern u8 lbl_80419158[];
     extern s32 lbl_8056F638;
-    u8 empty[6];
     u8 *str;
-    u8 *dev;
-    u8 *q;
+    s32 n;
+    u8 *k;
+    s32 j;
     s32 level;
+    u8 *dev;
+    u8 empty[6];
+    u8 *q;
     u8 *key;
     u8 *addr;
     u8 *entries;
@@ -2834,15 +2838,12 @@ s32 fn_802CEA50(void) {
     addr = entries;
     count = lbl_804AAD38[0];
     key = lbl_804AAD38 + 7;
-    added = 0;
-    for (i = 0; i < 10; i++, addr += 0x46, key += 0x46) {
+    for (i = 0, added = 0; i < 10; i++, addr += 0x46, key += 0x46) {
         if (count == 0) break;
         if (fn_8021864C(key, str + 0x268, 0x10) != 0) memset(addr, 0, 0x46);
         if (fn_8021864C(addr, empty, 6) == 0) {
-            s32 j;
-            u8 *k;
             if (i >= 9) continue;
-            for (j = i + 1, k = lbl_804AAD38 + j * 0x46 + 7; j < 10; k += 0x46, j++) {
+            for (j = i + 1, k = ((u8 (*)[0x46])lbl_804AAD38)[j] + 7; j < 10; k += 0x46, j++) {
                 if (fn_8021864C(k, str + 0x268, 0x10) == 0) {
                     memcpy(addr, lbl_804AAD38 + j * 0x46 + 1, 0x46);
                     memset(lbl_804AAD38 + j * 0x46 + 1, 0, 0x46);
@@ -2854,9 +2855,8 @@ s32 fn_802CEA50(void) {
     found:
         level = OSDisableInterrupts();
         if (lbl_804AA480[0x6E9] == 0) {
-            s32 n;
             q = lbl_804AA480; dev = 0;
-            for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = lbl_804AA480 + n * 0x60 + 0xE4; break; }
+            for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = ((u8 (*)[0x60])lbl_804AA480)[n] + 0xE4; break; }
         } else dev = *M2C_FIELD(lbl_804AA480, u8 ***, 0x18);
         OSRestoreInterrupts(level);
         if (dev) {
@@ -2899,14 +2899,14 @@ s32 fn_802CEA50(void) {
     }
     {
         u8 *link;
-        s32 k;
+        s32 kk;
         lbl_804AAD38[0] = added;
         count = lbl_804AC3E0[0];
         addr = lbl_804AC3E0 + 0x1AF;
         lbl_804AA480[0x6E9] = 1;
         key = lbl_804AC3E0 + 0x1B5;
         link = lbl_804AC3E0 + 0x1F5;
-        for (k = 5; k >= 0; k--, key -= 0x56, link -= 0x56, addr -= 0x56) {
+        for (kk = 5; kk >= 0; kk--, key -= 0x56, link -= 0x56, addr -= 0x56) {
             BOOL known;
             if (count == 0) break;
             if (fn_8021864C(addr, empty, 6) == 0) continue;
@@ -2914,7 +2914,7 @@ s32 fn_802CEA50(void) {
                 u8 *a = entries;
                 s32 total = lbl_804AAD38[0];
                 s32 m;
-                for (m = 0; m < total; m++, a += 0x46) {
+                for (m = 0; m < total; a += 0x46, m++) {
                     if (fn_8021864C(a, addr, 6) == 0) { known = 1; goto chk; }
                 }
                 known = 0;
