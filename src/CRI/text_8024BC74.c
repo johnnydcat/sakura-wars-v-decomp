@@ -1023,7 +1023,7 @@ extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern const u32 lbl_803D1550[8];
-u8 lbl_80472390[1024];
+extern u8 lbl_80472390[];
 extern s32 lbl_80472790[];
 extern s32 lbl_80415778[6];
 
@@ -13118,7 +13118,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(&((s32 *)base)[0]);
+    fn_8025C3FC(base);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
