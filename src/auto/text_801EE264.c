@@ -27,7 +27,7 @@ extern s32 lbl_80408988[];
 extern u8 lbl_803C6B18[];
 extern const f32 lbl_805743D8, lbl_805743FC, lbl_80574450;
 extern const f32 lbl_80574418, lbl_8057441C, lbl_80574420, lbl_80574424, lbl_80574428, lbl_8057442C, lbl_80574430, lbl_80574434, lbl_80574438, lbl_8057443C, lbl_80574440, lbl_80574444, lbl_80574448, lbl_8057444C;
-const f64 lbl_80574458 = 4503599627370496.0;
+extern const f64 lbl_80574458;
 extern const f32 lbl_805743DC, lbl_805743F0;
 extern const f32 lbl_80574460, lbl_80574464, lbl_80574468, lbl_8057446C, lbl_80574470, lbl_80574474;
 static inline u32 SwapLoadE3FC(u32 x) { return ((x>>8)&0xFF00)|(x>>24)|(((x<<8)&0xFF0000)|(x<<24)); }
@@ -2689,8 +2689,9 @@ void fn_801F37E4(void *arg0) {
 #pragma push
 #pragma opt_lifetimes off
 
-#pragma push
-#pragma scheduling 750
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_801F3848(void *arg0) {
 M2C_UNK fn_8039E28C(f32*); M2C_UNK fn_8039E9C0(f32*,f32*,s32); M2C_UNK fn_803A12B0(s32,f32); M2C_UNK fn_803A1010(); M2C_UNK fn_803A1100(f32*,f32*); void fn_8039E338(void*,void*,void*);
 f32 fn_80377728(void*,void*); s32 fn_80381544(f32); f32 fn_8039E128(f32); s32 fn_8039E1C8(s32); M2C_UNK fn_803A11D0(void*,void*,void*);
@@ -2837,7 +2838,6 @@ done:
         var_r20 += 0x6C;
     }
 }
-#pragma pop
 #pragma pop
 
 #pragma global_optimizer off
@@ -4460,9 +4460,9 @@ void fn_801F7020(void *arg0, void *arg1) {
  f32 az,ay,ax,aw,bz,by,bx,bw;
 
     i = fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34));
-    d.a = lbl_803C7708[i].a;
-    *(u32 *)&d.scale=*(const u32 *)&lbl_803C7708[i].scale;
-    d.b = lbl_803C7708[i].b;
+    *(AnimVec4_7708 *)((u8 *)&d+4)=*(const AnimVec4_7708 *)((const u8 *)&lbl_803C7708[i]+4);
+    *(u32 *)&d=*(const u32 *)&lbl_803C7708[i];
+    *(AnimVec4_7708 *)((u8 *)&d+20)=*(const AnimVec4_7708 *)((const u8 *)&lbl_803C7708[i]+20);
     d.pos = lbl_803C7708[i].pos;
     r31 = 1;
     bx=d.b.x; by=d.b.y; bz=d.b.z; bw=d.b.w;
