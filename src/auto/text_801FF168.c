@@ -10,7 +10,7 @@ typedef struct {
 
 NameEntry lbl_8044BB58[7];
 
-static inline void NameEntry_init(char *name, s32 id, s32 flag, NameEntry *e) {
+static inline void NameEntry_init(NameEntry *e, char *name, s32 id, s32 flag) {
     e->name = name;
     e->id = id;
     e->flag = flag;
@@ -30,9 +30,9 @@ void fn_801FF168(void)
   char *n4 = s + 0x1d3;
   char *n5 = s + 0x1db;
   char *n6 = s + 0x1e3;
-  lbl_8044BB58[0].name = n0;
-  *(s32 *)((char *)lbl_8044BB58 + 4) = 1;
   *(s32 *)((char *)lbl_8044BB58 + 8) = 1;
+  *(s32 *)((char *)lbl_8044BB58 + 4) = 1;
+  lbl_8044BB58[0].name = n0;
   lbl_8044BB58[1].name = s + 0x1bb;
   *(s32 *)((char *)lbl_8044BB58 + 0x10) = 2;
   *(s32 *)((char *)lbl_8044BB58 + 0x14) = 1;
