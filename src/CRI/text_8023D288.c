@@ -8577,6 +8577,7 @@ void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2);
 #pragma cplusplus reset
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8*,...);
