@@ -63,21 +63,6 @@ static inline void assignA040(QuatA040 *q, const QuatA040 *r) { q->x=r->x; q->y=
 void fn_80171F90(void *, void *, void *, void *);
 void fn_801720E0(void *, void *, void *, void *);
 void fn_80171598(void *, void *, void *, void *);
-static inline BOOL IsStopped80170570(void) {
-    extern const f32 lbl_80573200;
-    extern void *lbl_8056FFBC;
-    return lbl_80573200 == M2C_FIELD(lbl_8056FFBC, f32 *, 0x3094) && M2C_FIELD(lbl_8056FFBC, f32 *, 0x30A4) > lbl_80573200;
-}
-static inline void GetPosRot80170570(void *arg0, void *arg1, void *pos, void *rot) {
-    u32 flags = M2C_FIELD(arg0, u32 *, 4);
-    if (flags & 0x80) {
-        fn_80171F90(arg0, arg1, pos, rot);
-    } else if ((flags & 0x100) || (flags & 0x200)) {
-        fn_801720E0(arg0, arg1, pos, rot);
-    } else {
-        fn_80171598(arg0, arg1, pos, rot);
-    }
-}
 extern void *lbl_8056FFE8;
 void *fn_8019F284(void *, s32);
     typedef struct {
