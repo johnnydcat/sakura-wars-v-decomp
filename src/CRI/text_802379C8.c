@@ -3520,6 +3520,18 @@ static inline f32 CriDot32(const f32 *a, const f32 *b) {
     s += a[24]*b[24]; s += a[25]*b[25]; s += a[26]*b[26]; s += a[27]*b[27]; s += a[28]*b[28]; s += a[29]*b[29]; s += a[30]*b[30]; s += a[31]*b[31];
     return s;
 }
+static inline f32 CriDot20(const f32 *a, const f32 *b) {
+    f32 s;
+    s = a[0]*b[0]; s += a[1]*b[1]; s += a[2]*b[2]; s += a[3]*b[3]; s += a[4]*b[4]; s += a[5]*b[5]; s += a[6]*b[6]; s += a[7]*b[7];
+    s += a[8]*b[8]; s += a[9]*b[9]; s += a[10]*b[10]; s += a[11]*b[11]; s += a[12]*b[12]; s += a[13]*b[13]; s += a[14]*b[14]; s += a[15]*b[15];
+    s += a[16]*b[16]; s += a[17]*b[17]; s += a[18]*b[18]; s += a[19]*b[19];
+    return s;
+}
+static inline f32 CriDot12(f32 s, const f32 *a, const f32 *b) {
+    s += a[20]*b[20]; s += a[21]*b[21]; s += a[22]*b[22]; s += a[23]*b[23];
+    s += a[24]*b[24]; s += a[25]*b[25]; s += a[26]*b[26]; s += a[27]*b[27]; s += a[28]*b[28]; s += a[29]*b[29]; s += a[30]*b[30]; s += a[31]*b[31];
+    return s;
+}
 #pragma pop
 #pragma pop
 #pragma push
@@ -4312,17 +4324,18 @@ void fn_8023A540(void) {
     void fn_8023BF84(void);
     extern s32 lbl_80454C08[];
     extern const s32 lbl_803CC728[];
-    s32 spC = lbl_803CC728[0], sp8 = lbl_803CC728[0];
+    s32 spC = lbl_803CC728[0];
+    u32 sp8 = (u32) lbl_803CC728[0];
 
     if (lbl_80454C08[0] == 0) {
-        fn_8023B088(&spC, &sp8);
-        fn_8023BF6C(spC, sp8);
-        fn_8023B0B4(&spC, &sp8);
-        fn_8023BF70(spC, sp8);
-        fn_80238448(&spC, &sp8);
-        fn_8023BF7C(spC, sp8);
-        fn_8023AD04(&spC, &sp8);
-        fn_8023BF80(spC, sp8);
+        fn_8023B088(&spC, (s32 *) &sp8);
+        fn_8023BF6C(spC, (s32) sp8);
+        fn_8023B0B4(&spC, (s32 *) &sp8);
+        fn_8023BF70(spC, (s32) sp8);
+        fn_80238448(&spC, (s32 *) &sp8);
+        fn_8023BF7C(spC, (s32) sp8);
+        fn_8023AD04(&spC, (s32 *) &sp8);
+        fn_8023BF80(spC, (s32) sp8);
         fn_8023BF84();
     }
     lbl_80454C08[0] += 1;
@@ -4853,13 +4866,15 @@ void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2);
 void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  s32 first,second,total;
- if(arg0!=0) {
+ if(arg0==0) return;
+ {
  memset((void *)arg0,0,0x2C);
  M2C_FIELD(arg0,s32 *,0x10)=0;
  M2C_FIELD(arg0,s32 *,4)=arg1;
  first=M2C_FIELD(*(void **)arg1,s32 (**)(s32,s32),0x24)(arg1,0);
  second=M2C_FIELD(*(void **)arg1,s32 (**)(s32,s32),0x24)(arg1,1);
- total=second+first;
+ total=second;
+ total+=first;
  M2C_FIELD(arg0,s32 *,0x18)=total/4;
  M2C_FIELD(arg0,s32 *,0x24)=0;
  M2C_FIELD(arg0,s32 *,0x1C)=0;
@@ -5333,7 +5348,8 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
  self[0x349]=1;
- return M2C_FIELD(self,s32 *,0x34C)=0;
+ M2C_FIELD(self,s32 *,0x34C)=0;
+ return 0;
 }
 #pragma pop
 
