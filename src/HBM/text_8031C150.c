@@ -227,10 +227,18 @@ static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
     for (k = 0; k < 74; k++, p += 2) {
         if (id == p[0] && p[1] == type) return k;
     }
-    return -1;
-}
-
-#pragma pop
+          return -1;
+  }
+  static inline s32 FindHBMEntryQ(const s32 *tbl, s32 id, s32 type) {
+      s32 k;
+      const s32 *p;
+      for (k = 0, p = tbl; k < 74; p += 2, k++) {
+          if (id == p[0] && p[1] == type) return k;
+      }
+      return -1;
+  }
+  
+  #pragma pop
 extern s32 lbl_80422EA0[28];
 typedef struct HBMSource8031 {
     u8 pad0[0x10];
@@ -2995,10 +3003,10 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
                     k=FindHBMEntry(lbl_803D8110,4,2);
                     en = 1;
                     {
-                    s32 a = FindHBMEntry(lbl_803D8110, 4, 2);
-                    s32 b = FindHBMEntry(lbl_803D8110, 5, 3);
-                    s32 c = FindHBMEntry(lbl_803D8110, 4, 0x13);
-                    s32 d = FindHBMEntry(lbl_803D8110, 5, 0x14);
+                    s32 a = FindHBMEntryP(lbl_803D8110, 4, 2);
+                    s32 b = FindHBMEntryP(lbl_803D8110, 5, 3);
+                    s32 c = FindHBMEntryP(lbl_803D8110, 4, 0x13);
+                    s32 d = FindHBMEntryP(lbl_803D8110, 5, 0x14);
                     if (state != 2
                         || M2C_FIELD(M2C_FIELD((u8 *)a0 + a * 4, void **, 0x2F0), s32 *, 0x14) == 1
                         || M2C_FIELD(M2C_FIELD((u8 *)a0 + b * 4, void **, 0x2F0), s32 *, 0x14) == 1
@@ -3025,10 +3033,10 @@ void fn_80320D60(s32 a0, s32 a1, void *a2) {
                     k=FindHBMEntry(lbl_803D8110,4,19);
                     en = 1;
                     {
-                    s32 a = FindHBMEntry(lbl_803D8110, 4, 2);
-                    s32 b = FindHBMEntry(lbl_803D8110, 5, 3);
-                    s32 c = FindHBMEntry(lbl_803D8110, 4, 0x13);
-                    s32 d = FindHBMEntry(lbl_803D8110, 5, 0x14);
+                    s32 a = FindHBMEntryP(lbl_803D8110, 4, 2);
+                    s32 b = FindHBMEntryP(lbl_803D8110, 5, 3);
+                    s32 c = FindHBMEntryP(lbl_803D8110, 4, 0x13);
+                    s32 d = FindHBMEntryP(lbl_803D8110, 5, 0x14);
                     if (state != 2
                         || M2C_FIELD(M2C_FIELD((u8 *)a0 + a * 4, void **, 0x2F0), s32 *, 0x14) == 1
                         || M2C_FIELD(M2C_FIELD((u8 *)a0 + b * 4, void **, 0x2F0), s32 *, 0x14) == 1
