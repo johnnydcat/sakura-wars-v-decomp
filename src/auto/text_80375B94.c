@@ -75,7 +75,7 @@ static inline void SnapshotPadSample(void *dst,const void *src){
  s32 v21=M2C_FIELD(src,s32*,84);
  s32 v22=M2C_FIELD(src,s32*,88);
  u8 v23=M2C_FIELD(src,u8*,92);
- u8 v24=(u8)M2C_FIELD(src,s8*,93);
+ u8 v24=M2C_FIELD(src,u8*,93);
  u8 v25=M2C_FIELD(src,u8*,94);
  u8 v26=M2C_FIELD(src,u8*,95);
  M2C_FIELD(dst,s32*,0)=v0;
@@ -7460,8 +7460,8 @@ s32 fn_8037FF10(void *arg0) {
  extern const f32 lbl_80575830,lbl_80575834;
  f32 x,y;
  s32 result,i;
- s32 all;
- s32 linked;
+ u32 all;
+ u32 linked;
  void *node;
  u8 *src,*dst;
  s32 next,clear,slots;
