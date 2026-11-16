@@ -10467,7 +10467,6 @@ void fn_80249188(void) {
 }
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
-#pragma peephole reset
 #pragma opt_propagation reset
 #pragma cplusplus off
 void fn_80249230(void);
