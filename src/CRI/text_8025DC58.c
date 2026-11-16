@@ -7674,7 +7674,7 @@ case 39:
    M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
    bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,8)=bits&1;
-            }else{s32 esc;M2C_FIELD(arg1,s32*,0xc)=20;
+            }else{s32 esc;M2C_FIELD(arg1,s32*,0xc)=21;
   esc=(s32)((bits>>11)&65535)>>2;
   M2C_FIELD(arg1,s32*,0)=(s8)((u32)esc>>8);
  value=(s8)((bits>>13)&255);
