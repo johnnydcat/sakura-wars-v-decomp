@@ -193,7 +193,7 @@ void fn_80214890(s32 arg0, s32 arg1) {
 
 #pragma scheduling on
 #pragma scheduling on
-#pragma scheduling 750
+#pragma scheduling 7400
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -265,7 +265,7 @@ static inline void ExiUnlock80214A08(s32 level) {
 }
 #pragma push
 #pragma opt_lifetimes off
-s32 fn_80214A08(s32 arg0, s32 arg1) {
+s32 fn_80214A08(void *arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_8021516C(u32, s32 *, s32);
@@ -273,14 +273,12 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
     s32 level;
-    s32 lv;
 
     level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *)arg0, (arg1 + 3) & ~3);
-    lv = level;
     lbl_80570058 = 0;
     lbl_80570050 = 0;
-    OSRestoreInterrupts(lv);
+    OSRestoreInterrupts(level);
     return 0;
 }
 #pragma opt_lifetimes reset
@@ -314,7 +312,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     cnt++;
     lbl_8056F588 = cnt;
     addr = EXI_bufAddr(cnt) | 0x80000000;
-    while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
+    while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
     }
     do {
         fn_80214F44(0x34000000, &sp9, 1);
@@ -509,6 +507,7 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma opt_common_subs off
 #pragma scheduling reset
 #pragma scheduling 7455
+#pragma opt_aliasing on
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     s32 data;
     s32 cmd;
@@ -523,8 +522,8 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     }
     while (arg2 > 0) {
         data = *src;
-        err |= fn_80214BA0(&data, 4, 1) == 0;
         src++;
+        err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
         arg2 -= 4;
@@ -533,7 +532,7 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     *(volatile u32 *)0xCD006828 = val & 0x405;
     return err == 0;
 }
-#pragma scheduling reset
+#pragma opt_aliasing off
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
