@@ -3957,7 +3957,7 @@ void fn_80235B20(void *arg0)
   {
     a = (void *) (M2C_FIELD(arg0, s32 *, 8));
     b = (M2C_FIELD(arg0, s32 *, 0x5C)) + ((M2C_FIELD(arg0, s32 *, 0x68)) * 2);
-    fn_80233604(a, new_var, count, b, 0);
+    fn_80233604(a, M2C_FIELD(arg0, s32 *, 0x48), count, b, 0);
     fn_802336A0(a);
   }
 }
