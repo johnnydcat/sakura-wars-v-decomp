@@ -8403,6 +8403,9 @@ s32 fn_800171F8(s32 arg0) {
 
 extern s32 lbl_8043B210[24];
 extern void *lbl_8043B948[4];
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
 static inline void FillB948_80016F70(s32 unused, void **base) {
     (void) unused;
     M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
@@ -8410,6 +8413,7 @@ static inline void FillB948_80016F70(s32 unused, void **base) {
     M2C_FIELD(base[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(base[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
 }
+#pragma pop
 #pragma cplusplus on
 #pragma cplusplus on
 extern "C" s32 fn_80016F70(void *arg0) {
