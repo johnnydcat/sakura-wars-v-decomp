@@ -9722,7 +9722,7 @@ void fn_800FEA48(void *arg0, s32 arg1) {
 M2C_UNK fn_801BC2B8();
 void fn_800FEBF4(void *);
 s32 fn_800FED50(void *);
-void fn_800FED64(s32,s32);
+void fn_800FED64();
 M2C_UNK fn_801C319C(s32);
 extern s32 lbl_8056FFBC, lbl_8056FF88;
 extern void *lbl_8056FF68;
