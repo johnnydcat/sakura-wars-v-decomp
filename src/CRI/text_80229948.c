@@ -1921,7 +1921,7 @@ s32 fn_80229C04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
-s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 a8, s32 a9, s32 a10) {
+s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, void *arg7, s32 a8, s32 a9, s32 a10) {
     M2C_UNK fn_80237FF8(s32);
     void *fn_8022B1B4(void);
     s32 fn_8022F00C(void *);
@@ -2109,10 +2109,11 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
         M2C_FIELD(arg7, s32 *, 0x114) = arg5;
     }
     M2C_FIELD(arg7, s32 *, 0x110) = sp8;
-    M2C_FIELD(arg7, u8 *, 0xE) = M2C_FIELD(arg7, s32 *, 8) = 0;
+    M2C_FIELD(arg7, u8 *, 0xE) = 0;
     M2C_FIELD(arg7, u8 *, 0xF) = (s8) a10;
-    lbl_8044ED74 = a9 / 2048;
     lbl_8044ED70 = a8;
+    lbl_8044ED74 = a9 / 2048;
+    M2C_FIELD(arg7, s32 *, 8) = 0;
     return 0;
 }
 #pragma opt_common_subs reset
