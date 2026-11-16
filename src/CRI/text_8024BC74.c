@@ -9558,7 +9558,7 @@ void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
 Work80255570 *w;
 const u8 *perm;
-u8 *work;
+u8 *__restrict work;
 const s8 *t1;
 const s8 *t2;
 s32 off;
@@ -13518,7 +13518,7 @@ void fn_8025C00C(void)
   for (i = 1; i >= 1; i--)
   {
     v0 = ((u8) i) | 0x300;
-    v1 = (-i) | 0x300;
+    v1 = ((u8) (-i)) | 0x300;
     for (j = 0; j < 4; j++)
     {
       q[j] = v0;
