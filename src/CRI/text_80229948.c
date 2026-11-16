@@ -1790,6 +1790,11 @@ typedef struct {
     s32 j;
 } S8044E4F0;
 
+typedef struct {
+    s32 count;
+    void *name;
+} S8044E4F0Hdr;
+
 extern S8044E4F0 lbl_8044E4F0;
 
 #pragma optimization_level 2
@@ -1841,8 +1846,11 @@ void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
+    s32 n;
 
-    if (--p->count == 0) {
+    n = p->count - 1;
+    p->count = n;
+    if (n == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
