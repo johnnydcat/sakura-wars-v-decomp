@@ -276,6 +276,7 @@ void fn_8039EF84(s32, s32, f32, f32);
 typedef struct { f32 x, y, z, u, v; u32 c; } Vertex8039318C;
 typedef struct { f32 x, y, z; } Vec8039318C;
 typedef struct { f32 x, y, z, w; } Vec4_803922EC;
+typedef struct Srt8038E078 { f32 px, py, pz, pad0; f32 qx, qy, qz, qw; f32 sx, sy, sz, pad1; } Srt8038E078;
 static inline void CopyBytes80392E38(u8 *dst, const u8 *src, s32 n) { s32 i; for (i = 0; i < n; i++) dst[i] = src[i]; }
 static inline void CopyBytesR80392E38(const u8 *src, u8 *dst, s32 n) { s32 i; for (i = 0; i < n; i++) dst[i] = src[i]; }
 static inline void Vec8039318C_Set(f32 *v, f32 x, f32 y, f32 z) { v[0]=x; v[1]=y; v[2]=z; }
@@ -11412,12 +11413,11 @@ void fn_8039C9B0(void)
   b = y * k;
   d = d * k;
   o[0xC / 4] = (c >= a) ? (c) : (a);
-  m = (b >= d) ? (b) : (d);
-  o[0x1C / 4] = m;
-  o[0x38 / 4] = o[0x14 / 4] / ((f32) m);
+  m = o[0x1C / 4] = (b >= d) ? (b) : (d);
   o[0x30 / 4] = o[0x10 / 4] / o[0xC / 4];
-  o[0x34 / 4] = -o[0x30 / 4];
+  o[0x38 / 4] = o[0x14 / 4] / ((f32) m);
   o[0x3C / 4] = -o[0x38 / 4];
+  o[0x34 / 4] = -o[0x30 / 4];
   y = v[0x38 / 4];
   c = v[0x30 / 4] * o[0xC / 4];
   k = (v[0x34 / 4] * ((f32) m)) / k;
@@ -12776,8 +12776,8 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
- f32 s=scale;
  f32 t=time;
+ f32 s=scale;
  u64 bits=M2C_FIELD(arg1,u64*,0);
  s32 *curves=M2C_FIELD(arg1,s32**,8);
  f32 *values=M2C_FIELD(arg1,f32**,12);
@@ -13093,11 +13093,10 @@ void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
     arg0[3] = q[3];
 }
 
-void fn_8039F828(f32 *m, const f32 *q) {
+void fn_8039F828(f32 *m, const volatile f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
     extern f32 lbl_80575BD0;
-    const volatile f32 *vq = q;
     f32 zz;
     f32 yy;
     f32 xx;
@@ -13118,11 +13117,11 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 a;
     f32 b;
 
-    x = vq[0];
+    x = q[0];
     two = lbl_80575BD0;
-    y = vq[1];
-    z = vq[2];
-    w = vq[3];
+    y = q[1];
+    z = q[2];
+    w = q[3];
     x2 = two * x;
     y2 = two * y;
     z2 = two * z;
