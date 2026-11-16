@@ -7336,7 +7336,6 @@ void fn_80190DF4(void *arg0) {
     void *entry;
     u32 index;
     void *mgr;
-    s32 kind;
 
     M2C_FIELD(arg0, f32 *, 0x64) = lbl_805733D8;
     if (Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C))) {
@@ -7451,7 +7450,7 @@ void fn_80190DF4(void *arg0) {
     mgr = lbl_8056FF88;
     fn_801AFCEC(mgr ? M2C_FIELD(mgr, void **, 0x88) : NULL);
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11)) {
-        kind = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C)) ? 0x1B : 0x1A;
+        s32 kind = Actor_IsOne(M2C_FIELD(arg0, void **, 0x4C)) ? 0x1B : 0x1A;
         mgr = lbl_8056FF88;
         fn_801A0C20(M2C_FIELD(mgr ? M2C_FIELD(mgr, void **, 0x9C) : NULL, s32 *, 0x48), kind, 0, 1, -1, lbl_805733D8);
     }
@@ -25104,9 +25103,13 @@ u64 fn_803AD5E0(s32, s32);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+static inline Word801CE Tell801B4C0C(s32 src) {
+    Word801CE w;
+    w.v = fn_803AD5E0(src, 0);
+    return w;
+}
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
-    u64 w[1];
-    M2C_FIELD(obj, u64 *, 0x14) = w[0] = fn_803AD5E0(src, 0);
+    M2C_FIELD(obj, Word801CE *, 0x14) = Tell801B4C0C(src);
 }
 #pragma pop
 
