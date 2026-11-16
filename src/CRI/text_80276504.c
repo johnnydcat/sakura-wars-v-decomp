@@ -8810,7 +8810,7 @@ M2C_FIELD(arg0,u32*,0x276C)=now;
     M2C_FIELD(arg0,u64*,0x2770)=duration;
    M2C_FIELD(arg0,s32*,0x2778)=rate;
    if(elapsed!=0){
-      seconds=(f32)elapsed;
+      seconds=((f32 (*)(s32,u32))fn_80215E78)((s32)(elapsed>>32),(u32)elapsed);
     M2C_FIELD(arg0,f32*,0x277C)=fn_80215E78((s64)M2C_FIELD(arg0,s32*,0x2778)*M2C_FIELD(arg0,s64*,0x2770))/seconds;
 }
 var_r3_2=0;
