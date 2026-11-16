@@ -947,7 +947,7 @@ void fn_803394E0(s32 arg0) {
 #pragma push
 #pragma auto_inline off
 #pragma push
-#pragma opt_store_scheduling on
+#pragma opt_store_scheduling off
 void fn_80339510(void *arg0) {
  extern s8 lbl_804E7428[16];
  extern s8 lbl_804E7438[96];
@@ -997,7 +997,7 @@ void fn_803395D0(void) {
     s32 i;
 
     if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        table->unk4 = table->unk8;
+        table->unk4 = &table->unk8[0];
         for (i = 0; i < 16; i++) {
             table->unk4[i].unk8 = 0;
         }
