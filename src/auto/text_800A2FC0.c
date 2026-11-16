@@ -4479,7 +4479,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  u32 i,v;
  u8 *record;
  s32 j;
- u32 word;
+ f32 *dst, *src;
  fn_800AA45C(arg0);
  if(M2C_FIELD(arg1,u32*,0)==0x47434F44){
  v=M2C_FIELD(arg1,u32*,4);
@@ -4493,9 +4493,12 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  source=(u8*)arg1+v;
  for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
- for(j=0;j<4;j++)((f32*)record)[j]=((f32*)source)[j];
- for(j=0;j<4;j++){v=((u32*)(source+16))[j];((u32*)(record+16))[j]=v;}
- for(j=0;j<4;j++)((f32*)(record+32))[j]=((f32*)(source+32))[j];
+ dst=(f32*)record; src=(f32*)source;
+ for(j=0;j<4;j++)*dst++=*src++;
+ dst=(f32*)(record+16); src=(f32*)(source+16);
+ for(j=0;j<4;j++)*(u32*)dst++=*(u32*)src++;
+ dst=(f32*)(record+32); src=(f32*)(source+32);
+ for(j=0;j<4;j++)*dst++=*src++;
  M2C_FIELD(record,u32*,0x60)=M2C_FIELD(source,u32*,0x30);
  M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
  M2C_FIELD(record,u32*,0x68)=0;M2C_FIELD(record,u32*,0x6C)=0;M2C_FIELD(record,u32*,0x70)=0;M2C_FIELD(record,u32*,0x74)=0;
@@ -5396,6 +5399,7 @@ s32 fn_800AC080(void *arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma opt_lifetimes off
+#pragma scheduling off
 extern "C" void fn_800AC0A4(void *arg0) {
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
 
