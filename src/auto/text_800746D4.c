@@ -17,7 +17,12 @@ typedef struct Entry {
 typedef struct Table800746D4 {
     Entry entries[7];
     u8 pad[0x2EC];
-    Vec3 src[6];
+    Vec3 src0;
+    Vec3 src1;
+    Vec3 src2;
+    Vec3 src3;
+    Vec3 src4;
+    Vec3 src5;
 } Table800746D4;
 
 extern Table800746D4 lbl_803E7FC0;
@@ -28,12 +33,12 @@ extern const Vec3 lbl_803C9750;
 #pragma peephole off
 void fn_800746D4(void) {
 #pragma opt_lifetimes on
-    lbl_803E7FC0.entries[0].pos = lbl_803E7FC0.src[0];
-    lbl_803E7FC0.entries[1].pos = lbl_803E7FC0.src[1];
-    lbl_803E7FC0.entries[2].pos = lbl_803E7FC0.src[2];
-    lbl_803E7FC0.entries[3].pos = lbl_803E7FC0.src[3];
-    lbl_803E7FC0.entries[4].pos = lbl_803E7FC0.src[4];
-    lbl_803E7FC0.entries[5].pos = lbl_803E7FC0.src[5];
+    lbl_803E7FC0.entries[0].pos = lbl_803E7FC0.src0;
+    lbl_803E7FC0.entries[1].pos = lbl_803E7FC0.src1;
+    lbl_803E7FC0.entries[2].pos = lbl_803E7FC0.src2;
+    lbl_803E7FC0.entries[3].pos = lbl_803E7FC0.src3;
+    lbl_803E7FC0.entries[4].pos = lbl_803E7FC0.src4;
+    lbl_803E7FC0.entries[5].pos = lbl_803E7FC0.src5;
     lbl_803E7FC0.entries[6].pos = lbl_803C9750;
 #pragma opt_lifetimes reset
 }
