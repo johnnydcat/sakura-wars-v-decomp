@@ -12,13 +12,18 @@ static inline int EqualVec8032B2C0(const f32 *a, const f32 *b) {
  return a[0] == b[0] && a[1] == b[1];
 }
 
-static inline s32 One8032B2C0(void) {
- return 1;
-}
-
 typedef struct Color8032B2C0 {
     u8 c[4];
 } Color8032B2C0;
+
+static inline s32 BuildColor8032B2C0(Color8032B2C0 *c, Color8032B2C0 *copy, s32 a) {
+    c->c[3] = 0;
+    c->c[0] = a;
+    c->c[1] = 4;
+    c->c[2] = 60;
+    *copy = *c;
+    return a;
+}
 
 #pragma cplusplus on
 struct Base8032B2C0 {
