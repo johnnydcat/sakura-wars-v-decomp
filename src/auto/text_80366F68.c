@@ -833,6 +833,7 @@ u8 *p = arg0;
 s32 i;
 s32 k;
 struct { u32 v; } j;
+Ent66 *e;
 struct { u8 *v; } q;
 for (i = 0; i < 256; i++, p += 12) {
 M2C_FIELD(p, u16 *, 0x14) = i;
@@ -842,7 +843,7 @@ M2C_FIELD(p, Ent66 **, 0x1C) = &pool->ent[i + 1];
 }
 q.v = arg0;
 for (k = 0, j.v = 0; k < 32; k++, j.v += 8, q.v += 12) {
-Ent66 *e = &pool->ent[j.v];
+e = &pool->ent[j.v];
 M2C_FIELD(q.v, Ent66 **, 0xC1C) = e;
 M2C_FIELD(q.v, Ent66 **, 0xC18) = e;
 M2C_FIELD(q.v, Ent66 **, 0xC14) = e;
@@ -1465,6 +1466,7 @@ void fn_80368624(void *arg0, s32 x, s32 y, s32 *rect) {
 
 #pragma scheduling 7400
 void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
+#pragma scheduling off
     extern f32 lbl_805756A8;
     extern const f64 lbl_805756B0;
     extern const f64 lbl_805756B8;
@@ -1509,9 +1511,8 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1F4), u64 *, 0x60) & 0xA00) {
                 if (M2C_FIELD(arg0, s32 *, 0x214) != 0) {
                     f = lbl_805756A8;
-                    M2C_FIELD(arg0, s32 *, 0x214)--;
-                    lbl_805709D8 = 0;
-                    lbl_805709D4 = 0;
+                    { s32 *page = (s32 *)((u8 *)arg0 + 0x214); *page = *page - 1; }
+                    lbl_805709D4 = lbl_805709D8 = 0;
                     M2C_FIELD(arg0, f32 *, 0x218) = f;
                 }
             }
@@ -1602,6 +1603,7 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
     }
 #undef PRINT
 #undef STR
+#pragma scheduling reset
 }
 #pragma scheduling reset
 
