@@ -414,8 +414,6 @@ void fn_801D76C8(void *arg0) {
     static const s32 colorsA[7] = {0xFFEEBA31, 0xFF71DF5E, 0xFF55E3E4, 0xFF55E3E4, 0xFF55E3E4, 0xFF4D96F9, 0xFF594FE1};
     static const s32 colorsB[7] = {0xFFFFFF9E, 0xFFC8FFDB, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFE6FFFF, 0xFFCFFFFF, 0xFFDBEAFF};
     static const s32 flags[8] = {1, 1, 1, 0, 0, 1, 1, 0};
-    extern f32 lbl_80573BF8;
-    f32 scale = lbl_80573BF8;
     Config801D76C8 *config = (Config801D76C8 *)((u8 *)arg0 + 0x48);
 
     config->count = 7;
@@ -423,7 +421,7 @@ void fn_801D76C8(void *arg0) {
     config->second = (void *)colorsB;
     config->color = 0xC0222D34;
     config->third = (void *)flags;
-    config->scale = scale;
+    config->scale = 16.0f;
 }
 #pragma pop
 #pragma push
@@ -904,9 +902,8 @@ void fn_801D8390(void *arg0) {
     case 0:
         { s32 offset, j;
         s32 count = 19;
-        s32 w;
         for (j = 0, offset = 0; j < count; j++, offset += 4) {
-            w = 3;
+            s32 w = 3;
             fn_80096D40(M2C_FIELD((u8 *)M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), void **, 0x38) + offset, s32 *, 0), 3, &w);
         }
 }
