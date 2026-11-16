@@ -8290,7 +8290,6 @@ M2C_UNK fn_80244D70(void);
 #pragma push
 #pragma opt_common_subs off
 M2C_UNK fn_80244D70(void) {
-#pragma opt_lifetimes on
     extern HookState lbl_80460E38;
     extern s32 lbl_80460E50[];
     extern const u8 lbl_803CE0E0[440];
@@ -8409,12 +8408,18 @@ s32 fn_80245058();
 #pragma opt_lifetimes off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
+void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
+ReportHookBte *rep=&state->report;
 struct HookSlot *slot;
 s32 remaining;
 s32 i;
 if ((u32)arg0>7) {
-    HookReportSlot(state, lbl_803CE0E0+0x47);
+    if (lbl_803CE0E0+0x47 == NULL) rep->fn(rep->arg, NULL);
+    else {
+        fn_80249920((s32)state->message, 0x100, (s32)(lbl_803CE0E0+0x47), 0xFF);
+        if (rep->fn != NULL) rep->fn(rep->arg, state->message);
+    }
     return -1;
 }
 slot=state->slots[0];
@@ -8428,7 +8433,11 @@ break;
 }
 }
 if(i==6) {
-    HookReportSlot(state, lbl_803CE0E0+0x75);
+    if (lbl_803CE0E0+0x75 == NULL) rep->fn(rep->arg, NULL);
+    else {
+        fn_80249920((s32)state->message, 0x100, (s32)(lbl_803CE0E0+0x75), 0xFF);
+        if (rep->fn != NULL) rep->fn(rep->arg, state->message);
+    }
     i=-1;
 }
 return i;
@@ -8524,15 +8533,15 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     HookState *state = &lbl_80460E38;
 
     if ((u32)arg1 > 5) {
-        { const u8 *message=lbl_803CE0E0 + 0xE9; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)report)[1],NULL);
+        { const u8 *message=lbl_803CE0E0 + 0xE9; ReportHookBte *report=&state->report;
+if(message==NULL) report->fn(report->arg,NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)report)[1],state->message);}}
+if(report->fn) report->fn(report->arg,state->message);}}
     } else if ((u32)arg0 > 7) {
-        { const u8 *message=lbl_803CE0E0 + 0x10B; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)report)[1],NULL);
+        { const u8 *message=lbl_803CE0E0 + 0x10B; ReportHookBte *report=&state->report;
+if(message==NULL) report->fn(report->arg,NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)report)[1],state->message);}}
+if(report->fn) report->fn(report->arg,state->message);}}
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -8541,10 +8550,10 @@ if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)repo
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)report)[1],NULL);
+        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; ReportHookBte *report=&state->report;
+if(message==NULL) report->fn(report->arg,NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(((s32*)report)[1],state->message);}}
+if(report->fn) report->fn(report->arg,state->message);}}
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -10634,7 +10643,7 @@ void fn_80249358(void) {
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
 static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
-    OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
+    OSCreateThread(th, fn, 0, stackEnd + size, size, prio, 1);
 }
 #pragma global_optimizer off
 #pragma cplusplus off
@@ -10746,7 +10755,7 @@ void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *)lbl_80462198 + 4;
+        settings = (s32 *)((u8 *)base + 0x10);
         if (arg0 == 0) {
             settings[5] = 0x10;
             base[4] = 1;
