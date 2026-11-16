@@ -6010,16 +6010,6 @@ blk=heap+(hdr-0x30);
 return 1;
 }
 #pragma opt_common_subs reset
-static inline void HeapUnlinkPrev(u8 **head, u8 *blk, u8 *prev) {
-    if (prev != NULL) {
-        M2C_FIELD(prev, u8 **, 0x8) = M2C_FIELD(blk, u8 **, 0x8);
-    }
-    if (M2C_FIELD(blk, u8 **, 0x8) != NULL) {
-        M2C_FIELD(M2C_FIELD(blk, u8 **, 0x8), u8 **, 0xC) = M2C_FIELD(blk, u8 **, 0xC);
-    } else {
-        *head = M2C_FIELD(blk, u8 **, 0xC);
-    }
-}
 static inline void HeapUnlink(u8 **head, u8 *blk) {
     if (M2C_FIELD(blk, u8 **, 0xC) != NULL) {
         M2C_FIELD(M2C_FIELD(blk, u8 **, 0xC), u8 **, 0x8) = M2C_FIELD(blk, u8 **, 0x8);
