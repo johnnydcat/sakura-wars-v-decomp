@@ -18046,8 +18046,7 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     s16 sx, sy, px, py;
     s16 cx1, cx2, cy1, cy2;
     s16 count;
-    register void *posA, *posB;
-    void *obj;
+    void *posA, *posB, *obj;
     s32 swap, rx, ry;
     s16 prevX, prevY;
     s16 i, ady;
@@ -18064,7 +18063,7 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (M2C_FIELD(arg1, s32 *, 0x40) == 1) {
     height = M2C_FIELD(arg1, f32 *, 0x20);
     posA = (u8 *)arg1 + 0x10;
-    posB = arg1;
+    posB = (u8 *)arg1;
     fn_801428B4((void *)arg0, &x1, &y1, arg1);
     fn_801428B4((void *)arg0, &x2, &y2, posA);
 
@@ -18749,12 +18748,6 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline s16 BoundSubS16(s32 a, s32 b) { return a - b; }
-static inline s16 BoundAddS16(s32 a, s32 b) { return a + b; }
-#pragma pop
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
