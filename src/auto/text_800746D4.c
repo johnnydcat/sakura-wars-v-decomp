@@ -34,12 +34,12 @@ extern const Vec3 lbl_803C9750;
 #pragma peephole off
 void fn_800746D4(void) {
 #pragma opt_lifetimes on
-    lbl_803E7FC0.entries[0].pos = lbl_803E8338;
-    lbl_803E7FC0.entries[1].pos = lbl_803E8344;
-    lbl_803E7FC0.entries[2].pos = lbl_803E8350;
-    lbl_803E7FC0.entries[3].pos = lbl_803E835C;
-    lbl_803E7FC0.entries[4].pos = lbl_803E8368;
-    lbl_803E7FC0.entries[5].pos = lbl_803E8374;
+    lbl_803E7FC0.entries[0].pos = lbl_803E7FC0.src[0];
+    lbl_803E7FC0.entries[1].pos = lbl_803E7FC0.src[1];
+    lbl_803E7FC0.entries[2].pos = lbl_803E7FC0.src[2];
+    lbl_803E7FC0.entries[3].pos = lbl_803E7FC0.src[3];
+    lbl_803E7FC0.entries[4].pos = lbl_803E7FC0.src[4];
+    lbl_803E7FC0.entries[5].pos = lbl_803E7FC0.src[5];
     lbl_803E7FC0.entries[6].pos = lbl_803C9750;
 #pragma opt_lifetimes reset
 }
