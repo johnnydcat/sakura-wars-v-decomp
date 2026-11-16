@@ -1573,6 +1573,15 @@ void fn_80074008(void *arg0) {
 #pragma opt_strength_reduction off
 #pragma opt_common_subs on
 #pragma use_lmw_stmw off
+static inline void ResetState74134(void *p, s32 *zero) {
+    void fn_8009429C(void *,s32 *);
+    u32 flags=M2C_FIELD(p,u32*,4);
+    M2C_FIELD(p,s32*,0x38C)=0;
+    M2C_FIELD(p,u32*,4)=flags&~0x6000;
+    M2C_FIELD(p,s32*,0x388)=0;
+    *zero=0;
+    fn_8009429C(p,zero);
+}
 void fn_80074134(void *arg0) {
     M2C_UNK fn_800B9C4C(void *);
     void *fn_800A6B60(void);
@@ -1622,7 +1631,15 @@ void fn_80074134(void *arg0) {
             if(skip) {
                 M2C_FIELD(arg0,u32*,4)|=0x1000;
                 if(M2C_FIELD(arg0,f32*,0x374)>lbl_80571838) {
-                    cell=GetCell74134(arg0);
+                    s32 col;
+                    s32 row;
+                    u8 *data;
+                    s32 width;
+                    data=M2C_FIELD(arg0,u8**,0x368);
+                    row=M2C_FIELD(arg0,s32*,0x360);
+                    col=M2C_FIELD(arg0,s32*,0x35C);
+                    if(!data || col>(width=M2C_FIELD(arg0,s32*,0x36C)+2) || row>M2C_FIELD(arg0,s32*,0x370))cell=0;
+                    else cell=data+(col+row*width)*12;
                     M2C_FIELD(cell,f32*,4)=M2C_FIELD(arg0,f32*,0x374)+fn_80091774();
                 }
             }
@@ -1664,9 +1681,9 @@ void fn_80074134(void *arg0) {
     state2:
         M2C_FIELD(arg0,s32*,0x58)=2;
         if(fn_80073678(arg0)>0)return;
-        v=M2C_FIELD(arg0,u32*,4);
         M2C_FIELD(arg0,s32*,0x38C)=0;
-        M2C_FIELD(arg0,u32*,4)=(u32)v&~0x6000;
+        flags=M2C_FIELD(arg0,u32*,4);
+        M2C_FIELD(arg0,u32*,4)=flags&~0x6000;
         M2C_FIELD(arg0,s32*,0x388)=0;
         zero=0;
         fn_8009429C(arg0,&zero);
