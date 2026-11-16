@@ -9,12 +9,6 @@ typedef struct {
 } Vec3;
 
 typedef struct {
-    s32 y;
-    s32 x;
-    s32 z;
-} Vec3yxz8007F3BC;
-
-typedef struct {
     u8 pad[8];
     Vec3 v;
 } Ent8007F3BC;
