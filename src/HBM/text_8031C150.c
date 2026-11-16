@@ -3892,7 +3892,6 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
         }
     }
 }
-#pragma pop
 
 void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
     s32 fn_80325150(void *);
