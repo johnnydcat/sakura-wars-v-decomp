@@ -245,6 +245,22 @@ static inline f32 MtxScale_800AC6A4(const f32 *m) {
     f32 sx = fn_8039DF20(m[0] * m[0] + m[4] * m[4]);
     return fn_8039DF20(sx * sy);
 }
+typedef struct Vtx18_800AC6A4 { f32 x, y, z, u, v; u32 c; } Vtx18_800AC6A4;
+u32 fn_800AD3B4(void *, s32, s32);
+static inline void SetColors_800AC6A4(void *obj, Vtx18_800AC6A4 *v, s32 count, f32 w, f32 h) {
+    s32 i;
+    for (i = 0; i < count; i++) {
+        s32 x = (s32)(255.0f * (v->x / w));
+        s32 y;
+        if (x > 0xFF) x = 0xFF;
+        if (x < 0) x = 0;
+        y = (s32)(255.0f * (v->y / h));
+        if (y > 0xFF) y = 0xFF;
+        if (y < 0) y = 0;
+        v->c = fn_800AD3B4(obj, x, y);
+        v++;
+    }
+}
 static inline void SetXY_800AC6A4(f32 *p, f32 x, f32 y) {
     p[0] = x;
     p[1] = y;
@@ -5639,7 +5655,6 @@ void fn_800AC6A4(void *arg0) {
     void fn_803744FC(s32, s32);
     s32 fn_803983B8();
     s32 fn_803983C0();
-    f32 fn_8039DF20(f32);
     void fn_8039E5C8(s32, void *, s32);
     M2C_UNK fn_8039E6D0();
     extern C16 lbl_803B9088;
@@ -5651,11 +5666,11 @@ void fn_800AC6A4(void *arg0) {
     C16 colors;
     f32 rect[4];
     f32 pt[4];
-    const f32 *mtx;
+    void *mtx;
     void *data;
     s32 lastTex;
     f32 w, h;
-    f32 scaleX, scaleY, scale;
+    f32 scale;
     f32 rad;
     s32 i, j, k, cull, multi, nquads, ntris, a, b, n;
     u32 tex0, tex1;
@@ -5712,10 +5727,8 @@ void fn_800AC6A4(void *arg0) {
     w = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), f32 *, 0x44);
     h = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), f32 *, 0x48);
     fn_800B3E2C(rect, 0);
-    mtx = (const f32 *)((u8 *)arg0 + 0x14);
-    scaleY = fn_8039DF20(M2C_FIELD(mtx, f32 *, 4) * M2C_FIELD(mtx, f32 *, 4) + M2C_FIELD(mtx, f32 *, 0x14) * M2C_FIELD(mtx, f32 *, 0x14));
-    scaleX = fn_8039DF20(M2C_FIELD(mtx, f32 *, 0) * M2C_FIELD(mtx, f32 *, 0) + M2C_FIELD(mtx, f32 *, 0x10) * M2C_FIELD(mtx, f32 *, 0x10));
-    scale = fn_8039DF20(scaleX * scaleY);
+    mtx = (u8 *)arg0 + 0x14;
+    scale = MtxScale_800AC6A4(mtx);
     k = 1;
     if ((M2C_FIELD(arg0, u32 *, 0x84) >> 24) == 0 && (M2C_FIELD(arg0, u32 *, 0x88) >> 24) == 0 &&
         (M2C_FIELD(arg0, u32 *, 0x8C) >> 24) == 0 && (M2C_FIELD(arg0, u32 *, 0x90) >> 24) == 0) {
@@ -5753,24 +5766,19 @@ void fn_800AC6A4(void *arg0) {
                 { f32 x,y; y=M2C_FIELD(strip, f32 *, 0x1C); x=M2C_FIELD(strip, f32 *, 0x18); quad[3][0]=x; quad[3][1]=y; }
                 quad[3][2] = 0.0f;
                 quad[3][3] = 1.0f;
-                fn_8039E6D0(quad, (void*)mtx, quad, 4);
-                { f32 bottom, top, right, left; left=rect[0]; bottom=rect[3]; top=rect[1]; right=rect[2];
-                if (left <= quad[0][0] && right >= quad[0][0] && top <= quad[0][1] && bottom >= quad[0][1]) {
-                    cull = 0;
-                } else if (left <= quad[1][0] && right >= quad[1][0] && top <= quad[1][1] && bottom >= quad[1][1]) {
-                    cull = 0;
-                } else if (left <= quad[2][0] && right >= quad[2][0] && top <= quad[2][1] && bottom >= quad[2][1]) {
-                    cull = 0;
-                } else if (left <= quad[3][0] && right >= quad[3][0] && top <= quad[3][1] && bottom >= quad[3][1]) {
-                    cull = 0;
-                }
+                fn_8039E6D0(quad, mtx, quad, 4);
+                for (i = 0; i < 4; i++) {
+                    if (rect[0] <= quad[i][0] && rect[2] >= quad[i][0] && rect[1] <= quad[i][1] && rect[3] >= quad[i][1]) {
+                        cull = 0;
+                        break;
+                    }
                 }
             } else {
-                rad = M2C_FIELD(strip, f32 *, 0x18) * 0.5f * scale;
+                rad = 0.5f * M2C_FIELD(strip, f32 *, 0x18) * scale;
                 { f32 x,y; y=M2C_FIELD(strip, f32 *, 0x14); x=M2C_FIELD(strip, f32 *, 0x10); pt[0]=x; pt[1]=y; }
                 pt[2] = 0.0f;
                 pt[3] = 1.0f;
-                fn_8039E5C8((s32)pt, (void*)mtx, (s32)pt);
+                fn_8039E5C8((s32)pt, mtx, (s32)pt);
                 if (pt[0] + rad < rect[0] || pt[0] - rad > rect[2] || pt[1] + rad < rect[1] || pt[1] - rad > rect[3]) {
                     cull = 1;
                 } else {
