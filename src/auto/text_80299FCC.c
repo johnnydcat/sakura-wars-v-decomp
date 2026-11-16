@@ -2851,7 +2851,7 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 fn_802C5460(s32);
     s32 fn_802C54F0(s32, void *, s32);
     M2C_UNK fn_802BF754(void *, s32, void *, s32, void *);
-    void fn_8034B0C0(void *);
+    void OSCancelAlarm(void *);
     M2C_UNK OSSetAlarm(void *, s64, void *);
     u64 OSGetTime();
     void fn_8029EF20(s32);
@@ -2910,10 +2910,10 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
             arg0->unk8 = zero;
             arg0->flags[1] = zero;
             arg0->flags[2] = zero;
-            fn_8034B0C0(arg0->alarm0);
+            OSCancelAlarm(arg0->alarm0);
             M2C_FIELD(arg0, u8 *, 6) = zero;
-            fn_8034B0C0(arg0->alarm1);
-            M2C_FIELD(arg0, volatile u8 *, 7) = zero;
+            OSCancelAlarm(arg0->alarm1);
+            arg0->unk7 = zero;
             arg0->flags[6] = zero;
             arg0->flags[1] = zero;
             arg0->flags[2] = 1;
@@ -2930,14 +2930,14 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
             M2C_FIELD(arg0, u64 *, 0xA0) = OSGetTime();
             M2C_FIELD(arg0, u8 *, 6) = 1;
         }
-        fn_8034B0C0(arg0->alarm1);
+        OSCancelAlarm(arg0->alarm1);
         M2C_FIELD(arg0, u8 *, 7) = 0;
         OSRestoreInterrupts(level);
     }
     if (stop) {
         stopLevel = OSDisableInterrupts();
         M2C_FIELD(arg0, u8 *, 7) = 1;
-        fn_8034B0C0(arg0->alarm1);
+        OSCancelAlarm(arg0->alarm1);
         OSSetAlarm(arg0->alarm1, *(u32 *)0x800000F8 / 4, fn_8029EF70);
         OSRestoreInterrupts(stopLevel);
     }
