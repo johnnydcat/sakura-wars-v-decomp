@@ -1,5 +1,11 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+static inline void SetSoundSend3(f32 *dst, f32 a, f32 b, f32 c) {
+    dst[0] = a; dst[1] = b; dst[2] = c;
+}
+static inline void SetSoundSend4(f32 *dst, f32 a, f32 b, f32 c, f32 d) {
+    dst[0] = a; dst[1] = b; dst[2] = c; dst[3] = d;
+}
 typedef const void *Arg8029D000;
 static inline void ClearWords8029F3C0(s32 *p) {
  s32 i;
@@ -2843,6 +2849,7 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 fn_802C5460(s32);
     s32 fn_802C54F0(s32, void *, s32);
     M2C_UNK fn_802BF754(void *, s32, void *, s32, void *);
+    void fn_8034B0C0(void *);
     M2C_UNK OSSetAlarm(void *, s64, void *);
     u64 OSGetTime();
     void fn_8029EF20(s32);
@@ -2894,7 +2901,18 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
         arg0->flags[3] = 0;
         fn_802BF754(arg0->pad14, empty, arg1, 0x28, buf);
         if (fn_802C54F0(M2C_FIELD(arg0, s32 *, 0x34), buf, 0x14) != 0) {
-            AlarmOwner_Finish(arg0);
+            arg0->unk10 = 1;
+            arg0->unk8 = 0;
+            arg0->flags[1] = 0;
+            arg0->flags[2] = 0;
+            fn_8034B0C0(arg0->alarm0);
+            M2C_FIELD(arg0, u8 *, 6) = 0;
+            fn_8034B0C0(arg0->alarm1);
+            M2C_FIELD(arg0, volatile u8 *, 7) = 0;
+            arg0->flags[6] = 0;
+            arg0->flags[1] = 0;
+            arg0->flags[2] = 1;
+            arg0->flags[7] = 0;
             OSRestoreInterrupts(level);
             return;
         }
@@ -2902,18 +2920,19 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     }
     if (start) {
         level = OSDisableInterrupts();
-        if (arg0->unk6 == 0) {
+        if (M2C_FIELD(arg0, u8 *, 6) == 0) {
             OSSetAlarm(arg0->alarm0, (s64)(*(u32 *)0x800000F8 / 4) * 480, fn_8029EF20);
             M2C_FIELD(arg0, u64 *, 0xA0) = OSGetTime();
-            arg0->unk6 = 1;
+            M2C_FIELD(arg0, u8 *, 6) = 1;
         }
-        AlarmOwner_StopAlarm1(arg0);
+        fn_8034B0C0(arg0->alarm1);
+        M2C_FIELD(arg0, u8 *, 7) = 0;
         OSRestoreInterrupts(level);
     }
     if (stop) {
         level = OSDisableInterrupts();
-        arg0->unk7 = 1;
-        OSCancelAlarm(arg0->alarm1);
+        M2C_FIELD(arg0, u8 *, 7) = 1;
+        fn_8034B0C0(arg0->alarm1);
         OSSetAlarm(arg0->alarm1, *(u32 *)0x800000F8 / 4, fn_8029EF70);
         OSRestoreInterrupts(level);
     }
