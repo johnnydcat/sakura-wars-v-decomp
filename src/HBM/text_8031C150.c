@@ -2050,10 +2050,10 @@ void OSSetAlarmUserData(void *,s32);
     s32 d,c,b,a,probe,index,k,j,i;
     void *pane;
     s32 (*callback)(s32,s32);
-         const f32 *pool;
-    u8 *strings;
-    pool=lbl_803D80A8;
-    strings=lbl_80422F60;
+              u8 *strings;
+     const f32 *pool;
+     pool=lbl_803D80A8;
+     strings=lbl_80422F60;
     void *obj;
 
     obj = M2C_FIELD(arg0, void **, 0x250);
@@ -3256,7 +3256,6 @@ void fn_80322680(s32 arg0,s32 arg1) {
     extern M2C_UNK lbl_804E7368[24];
     u16 c;
     u8 *walk;
-    const f32 *pool=lbl_803D80A8;
     s32 id,index,found,count,sel;
     void *cfg;
     s32 len;
@@ -3342,8 +3341,8 @@ foundType:
             I(0x84)--;
             index=FIND(I(0x84)+21,10);M2C_FIELD(PX(0x2F0),s32*,0x14)=0;
             index=FIND(I(0x84)+21,9);HBMStartAnimation(PX(0x2F0));
-            if(I(0x84)==0){HBMNotify((void*)arg0,12);HBMSetVolumeAllPool((void*)arg0,pool);}
-            else {HBMNotify((void*)arg0,10);HBMSetVolumeAllPool((void*)arg0,pool);}
+            if(I(0x84)==0){HBMNotify((void*)arg0,12);HBMSetVolumeAllPool((void*)arg0,lbl_803D80A8);}
+            else {HBMNotify((void*)arg0,10);HBMSetVolumeAllPool((void*)arg0,lbl_803D80A8);}
             index=FIND(11,5);HBMStartAnimation(PX(0x2F0));
         }else HBMNotify((void*)arg0,13);
         break;
@@ -3352,8 +3351,8 @@ foundType:
         if(I(0x84)<10){
             index=FIND(I(0x84)+21,9);M2C_FIELD(PX(0x2F0),s32*,0x14)=0;
             index=FIND(I(0x84)+21,10);HBMStartAnimation(PX(0x2F0));I(0x84)++;
-            if(I(0x84)==10){HBMNotify((void*)arg0,11);HBMSetVolumeAllPool((void*)arg0,pool);}
-            else{HBMNotify((void*)arg0,9);HBMSetVolumeAllPool((void*)arg0,pool);}
+            if(I(0x84)==10){HBMNotify((void*)arg0,11);HBMSetVolumeAllPool((void*)arg0,lbl_803D80A8);}
+            else{HBMNotify((void*)arg0,9);HBMSetVolumeAllPool((void*)arg0,lbl_803D80A8);}
             index=FIND(12,5);HBMStartAnimation(PX(0x2F0));
         }else HBMNotify((void*)arg0,13);
         break;
@@ -3848,7 +3847,6 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2);
 void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     M2C_UNK fn_8032AF30(void *, void *);
     M2C_UNK fn_8032A120(void *, void *);
-    void **vt;
     u8 *hdr;
     u8 *p;
     s32 *table;
@@ -3861,8 +3859,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
         p += table[i];
         if (p[0x15] == 0) {
-            vt = (void **)*arg1;
-            r = ((void *(*)(void *, void *, s32))vt[0x3C / 4])(arg1, p, arg2);
+            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C))(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -3871,8 +3868,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
                 fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
             }
         } else {
-            vt = (void **)*arg1;
-            r = ((void *(*)(void *, void *, s32))vt[0x40 / 4])(arg1, p, arg2);
+            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40))(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
