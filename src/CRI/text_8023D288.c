@@ -1,6 +1,8 @@
 /* Functions from 0x8023D288 to 0x80249CF4, a part of text_8023D288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
+u8 zzProbeData[24];
+
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
@@ -8410,15 +8412,14 @@ s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
-ReportHookBte *rep=&state->report;
 struct HookSlot *slot;
 s32 remaining;
 s32 i;
 if ((u32)arg0>7) {
-    if (lbl_803CE0E0+0x47 == NULL) rep->fn(rep->arg, NULL);
+    if (lbl_803CE0E0+0x47 == NULL) HookReportInvoke((u8 *)state + 0x120, NULL);
     else {
         fn_80249920((s32)state->message, 0x100, (s32)(lbl_803CE0E0+0x47), 0xFF);
-        if (rep->fn != NULL) rep->fn(rep->arg, state->message);
+        if (state->report.fn != NULL) HookReportInvoke((u8 *)state + 0x120, state->message);
     }
     return -1;
 }
@@ -8433,10 +8434,10 @@ break;
 }
 }
 if(i==6) {
-    if (lbl_803CE0E0+0x75 == NULL) rep->fn(rep->arg, NULL);
+    if (lbl_803CE0E0+0x75 == NULL) HookReportInvoke((u8 *)state + 0x120, NULL);
     else {
         fn_80249920((s32)state->message, 0x100, (s32)(lbl_803CE0E0+0x75), 0xFF);
-        if (rep->fn != NULL) rep->fn(rep->arg, state->message);
+        if (state->report.fn != NULL) HookReportInvoke((u8 *)state + 0x120, state->message);
     }
     i=-1;
 }
