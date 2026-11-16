@@ -23737,7 +23737,6 @@ fail:
     fn_8000ED4C(lbl_803C3450, M2C_FIELD(arg0, s32 *, 0x90), id);
     return 0;
 }
-#pragma pop
 #pragma opt_strength_reduction reset
 void fn_801B1968(void *arg0) {
 f32 fn_801BC04C();
