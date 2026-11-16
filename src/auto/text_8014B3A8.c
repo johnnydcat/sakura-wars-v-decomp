@@ -1,5 +1,8 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+extern "C" void fn_8019C7D0(void *, u32, s32);
+#pragma cplusplus reset
 typedef void Ret80153488;
 #pragma cplusplus on
 extern "C" s32 fn_80188764(void);
