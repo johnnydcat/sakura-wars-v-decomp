@@ -27,6 +27,26 @@ static inline Word *SetWordValue(Word *dst, Word src) {
     return dst;
 }
 
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline s32 StoreTail_802057B0(s32 z, void *arg0) {
+    extern const f32 lbl_8057490C;
+    M2C_FIELD(arg0, s32 *, 0xC0) = z;
+    M2C_FIELD(arg0, s32 *, 0xD4) = z;
+    M2C_FIELD(arg0, s32 *, 0xD8) = z;
+    M2C_FIELD(arg0, s32 *, 0xDC) = z;
+    M2C_FIELD(arg0, s32 *, 0xE0) = z;
+    M2C_FIELD(arg0, s32 *, 0xE4) = z;
+    M2C_FIELD(arg0, s32 *, 0xE8) = z;
+    M2C_FIELD(arg0, s32 *, 0xEC) = z;
+    M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
+    M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
+    M2C_FIELD(arg0, s32 *, 0x104) = z;
+    return z;
+}
+#pragma pop
+
 
 
 
@@ -93,7 +113,7 @@ s32 fn_802057B0(void *arg0) {
     extern const f32 lbl_8057490C, lbl_80574910;
     s32 len;
     char *str;
-    s32 z;
+    register s32 z;
 
     M2C_FIELD(arg0, f32 *, 0x94) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0x98) = lbl_80574910;
@@ -140,8 +160,7 @@ s32 fn_802057B0(void *arg0) {
         M2C_FIELD(arg0, void **, 0xBC) = NULL;
     }
     M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
-    {
-    s32 z = 0;
+    z = 0;
     M2C_FIELD(arg0, s32 *, 0xC8) = -1;
     M2C_FIELD(arg0, s32 *, 0xC0) = z;
     M2C_FIELD(arg0, s32 *, 0xD4) = z;
@@ -154,7 +173,7 @@ s32 fn_802057B0(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
     M2C_FIELD(arg0, s32 *, 0x104) = z;
-    }
+    return z;
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
