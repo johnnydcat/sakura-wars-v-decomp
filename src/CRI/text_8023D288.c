@@ -574,9 +574,9 @@ typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 ReadSlotBusy(u8 *slots) {
-  s32 i; u8 *slot;
- slot=slots;
-   for(i=0;i<32;i+=4,slot+=0x1f4) {
+   struct { s32 n; } index; u8 *slot;
+  slot=slots;
+    for(index.n=0;index.n<32;index.n+=4,slot+=0x1f4) {
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
   if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
   if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
@@ -4257,14 +4257,12 @@ u8 * fn_8023ED88(void);
 #pragma global_optimizer on
 #pragma opt_lifetimes off
 u8 *fn_8023ED88(void) {
-    #pragma push
-    #pragma peephole 2
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     volatile W8023ED88 t;
-    W8023ED88 *p;
+    register W8023ED88 *p;
 
     p = (W8023ED88 *)lbl_804552B8;
     t = *p;
@@ -4273,7 +4271,6 @@ u8 *fn_8023ED88(void) {
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
     memset((u8 *)p + 0xC, 0, 0xC);
-    #pragma pop
     return lbl_80411EE8;
 }
 #pragma pop
@@ -4975,7 +4972,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8310,6 +8307,7 @@ M2C_UNK fn_80244D70(void) {
         }
         cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
+#pragma pop
 }
 #pragma pop
  #pragma opt_propagation reset
