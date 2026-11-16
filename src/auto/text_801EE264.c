@@ -10,13 +10,11 @@ static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 12) = w;
 }
 
-static inline void SetEffectPositionW(void *p, f32 x, f32 z, f32 w, f32 y) {
-    f32 *v = (f32 *)p;
-    v[1] = y;
-    v[0] = x;
-    v[2] = z;
-    v[3] = w;
-}
+typedef struct { f32 v[4]; } TexV4_801F4A54;
+static const TexV4_801F4A54 src803C76F8 = { { 1.0f, 0.0f, 1.0f, 0.0f } };
+static const f32 pad803C76F8[0xD8] = { 1.0f };
+static const TexV4_801F4A54 src803C7A68 = { { 1.0f, 1.0f, 1.0f, 1.0f } };
+static const TexV4_801F4A54 src803C7A78 = { { 1.0f, 1.0f, 1.0f, 1.0f } };
 
 #pragma push
 #pragma inline all
@@ -4806,7 +4804,7 @@ default: M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
 { const RouteNode7ADC *src=table+M2C_FIELD(arg0,s32*,0x68);
 node=*src; z=src->z; x=src->x; }
-*(u32*)&point[0]=0; *(u32*)&point[1]=0; *(u32*)&point[2]=0; *(u32*)&point[3]=0;
+*(u32*)&point[0]=0; *(u32*)&point[2]=0; *(u32*)&point[1]=0; *(u32*)&point[3]=0;
 point[2]=z; point[0]=x;
 ((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,point);
 if(fn_80377728((u8*)arg0+0x3C,(u8*)arg0+0x4C)>lbl_8057459C) { M2C_FIELD(arg0,s32*,0x7C)=0; return; }
