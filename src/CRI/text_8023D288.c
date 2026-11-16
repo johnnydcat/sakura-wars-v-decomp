@@ -10583,29 +10583,29 @@ void fn_8024935C(void) {
     M2C_UNK OSDisableScheduler(void);
     M2C_UNK OSEnableScheduler(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    s32 *thread;
     s32 *p;
+    volatile s32 *settings;
     u8 *stack;
     u8 *end;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
-    thread = p + 4;
-    stack = (u8 *)(p + 0x27E);
+    settings = lbl_80462198 + 4;
+    stack = (u8 *)lbl_80462198 + 0x9F8;
     end = stack + 0x1000;
-    CriCreateThread4935C(p + 0x1E, fn_80249158, end, 0x1000, thread[1]);
-    stack = (u8 *)(p + 0x744);
+    CriCreateThread4935C(p + 0x1E, fn_80249158, end, 0x1000, settings[1]);
+    stack = (u8 *)lbl_80462198 + 0x1D10;
     end = stack + 0x2000;
-    CriCreateThread4935C(p + 0x67E, fn_80249188, end, 0x2000, thread[3]);
-    stack = (u8 *)(p + 0x100A);
+    CriCreateThread4935C(p + 0x67E, fn_80249188, end, 0x2000, settings[3]);
+    stack = (u8 *)lbl_80462198 + 0x4028;
     end = stack + 0x2000;
-    CriCreateThread4935C(p + 0xF44, fn_80249230, end, 0x2000, thread[4]);
-    stack = (u8 *)(p + 0x180A);
+    CriCreateThread4935C(p + 0xF44, fn_80249230, end, 0x2000, settings[4]);
+    stack = (u8 *)lbl_80462198 + 0x6028;
     end = stack + 0x2000;
-    CriCreateThread4935C(p + 0xE6, fn_80249288, end, 0x2000, thread[6]);
+    CriCreateThread4935C(p + 0xE6, fn_80249288, end, 0x2000, settings[6]);
     lbl_8046A1C0[0] = OSGetCurrentThread();
-    if (thread[5] != 0x10) {
+    if (settings[5] != 0x10) {
         enabled = OSDisableInterrupts();
         OSDisableScheduler();
         p[0x70 / 4] = 1;
