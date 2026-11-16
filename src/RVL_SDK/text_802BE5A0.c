@@ -4256,7 +4256,7 @@ OSRestoreInterrupts(level);
 void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
- void fn_802CC4E0(s32,void*,u16,s32);
+ void WPADiDecode(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
  s32 index;
  u8 *strings=(u8*)lbl_804178C0;
@@ -4299,7 +4299,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  if((u8)(p[0x98d]+0xfe)<=1){
  fn_802CC980((s32)(strings+0x4d8));
  fn_802CC980((s32)(strings+0x4e4),count,low);
- fn_802CC4E0(arg0,M2C_FIELD(p,void**,0x974),count,low);
+ WPADiDecode(arg0,M2C_FIELD(p,void**,0x974),count,low);
  }
  }
  word=M2C_FIELD(p,u32*,0x978);

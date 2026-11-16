@@ -40,6 +40,7 @@ auto/text_8006F940.c:
 auto/text_80070C78.c:
 	.text       start:0x80070C78 end:0x80070DA4
 	.ctors      start:0x803B3090 end:0x803B3094
+	.data       start:0x803E7C98 end:0x803E7F10
 
 auto/text_80070DA4.c:
 	.text       start:0x80070DA4 end:0x800746D4
@@ -258,6 +259,7 @@ auto/text_8009802C.c:
 auto/text_80098794.c:
 	.text       start:0x80098794 end:0x800988B0
 	.ctors      start:0x803B3104 end:0x803B3108
+	.data       start:0x803EAFC0 end:0x803EB120
 
 auto/text_800988B0.c:
 	.text       start:0x800988B0 end:0x80098DB0
@@ -315,6 +317,7 @@ auto/text_800EF3E4.c:
 
 auto/text_800EF448.c:
 	.text       start:0x800EF448 end:0x80122C74
+	.rodata     start:0x803BD190 end:0x803BD4A0
 
 auto/text_80122C74.c:
 	.text       start:0x80122C74 end:0x80128778
@@ -438,6 +441,7 @@ auto/text_801D2668.c:
 auto/text_801D406C.c:
 	.text       start:0x801D406C end:0x801D4150
 	.ctors      start:0x803B314C end:0x803B3150
+	.data       start:0x80407678 end:0x80407778
 
 auto/text_801D4150.c:
 	.text       start:0x801D4150 end:0x801D6D70
@@ -903,6 +907,8 @@ RVL_SDK/vi/vi3in1.c:
 RVL_SDK/text_802BE5A0.c:
 	.text       start:0x802BE5A0 end:0x802CB6E4
 	.rodata     start:0x803D7AE0 end:0x803D7B20
+	.bss        start:0x804A6778 end:0x804A6B78
+	.sbss       start:0x80570314 end:0x80570318
 
 RVL_SDK/wpad/WPADEncrypt.c:
 	.text       start:0x802CB6F0 end:0x802CC7B0 align:16
@@ -1137,6 +1143,7 @@ RVL_SDK/bte/hidh_api.c:
 
 RVL_SDK/bte/hidh_conn.c:
 	.text       start:0x802EF0A4 end:0x802F10E4
+	.data       start:0x8041D208 end:0x8041D5F0
 
 RVL_SDK/bte/l2c_api.c:
 	.text       start:0x802F10E4 end:0x802F1CB0
@@ -1660,12 +1667,14 @@ RVL_SDK/ax/AXAux.c:
 
 RVL_SDK/text_8035B3E0.c:
 	.text       start:0x8035B3E0 end:0x8035C1E0 align:16
+	.bss        start:0x804FA880 end:0x804FB5E0
 
 RVL_SDK/ax/AXOut.c:
 	.text       start:0x8035C1E0 end:0x8035C558
 
 RVL_SDK/text_8035C560.c:
 	.text       start:0x8035C560 end:0x8035DB80 align:16
+	.sdata2     start:0x805758F8 end:0x80575908
 
 Izumi/text_8035DB80.c:
 	.text       start:0x8035DB80 end:0x80365A94
@@ -1701,7 +1710,7 @@ auto/text_8038669C.c:
 
 auto/text_803866D0.c:
 	.text       start:0x803866D0 end:0x803AF6FC
-	.rodata     start:0x803DB7D0 end:0x803DB860
+	.rodata     start:0x803DB588 end:0x803DB860
 	.data       start:0x80439B68 end:0x80439C88
 
 auto/text_803AF6FC.c:

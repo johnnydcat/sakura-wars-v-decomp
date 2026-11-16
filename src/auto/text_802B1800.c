@@ -335,8 +335,8 @@ s32 fn_802B19E0(M2C_UNK arg0, s32 arg1, void *arg2) {
 #pragma opt_store_scheduling off
 #pragma opt_propagation off
 extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
-    f32 fn_802B3220(void *);
-    f32 fn_802B3280(void *);
+    f32 GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *);
+    f32 GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *);
     f32 fn_802B3840(void *);
     f32 temp_f31;
     f32 temp_f30;
@@ -360,7 +360,7 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(temp_r30, f32 *, 0x2C);
         {
             f32 y = M2C_FIELD(temp_r30, f32 *, 0x30);
-            M2C_FIELD(arg1, f32 *, 0xC) = y + fn_802B3280(M2C_FIELD(arg3, void **, 0));
+            M2C_FIELD(arg1, f32 *, 0xC) = y + GetFontHeight__Q34nw4r2ut10CharWriterCFv(M2C_FIELD(arg3, void **, 0));
         }
         {
             f32 dt;
@@ -390,7 +390,7 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
             if (M2C_FIELD(temp_r31, u8 *, 0x43) != 0) {
                 var_f1 = M2C_FIELD(temp_r31, f32 *, 0x44);
             } else {
-                var_f1 = fn_802B3220(temp_r31);
+                var_f1 = GetFontWidth__Q34nw4r2ut10CharWriterCFv(temp_r31);
             }
             {
                 f32 period = (f32) temp_r30_2 * var_f1;
@@ -406,7 +406,7 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         }
         M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(temp_r29, f32 *, 0x2C);
         M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(temp_r29, f32 *, 0x30);
-        M2C_FIELD(arg1, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 4) + fn_802B3280(temp_r29);
+        M2C_FIELD(arg1, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 4) + GetFontHeight__Q34nw4r2ut10CharWriterCFv(temp_r29);
         {
             f32 dt;
             f32 r;
