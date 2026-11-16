@@ -4534,6 +4534,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  M2C_FIELD(arg0,u32*,4)|=0x40000000;
  return 0;
 }
+#pragma opt_propagation reset
 #pragma opt_lifetimes reset
 #pragma dont_inline reset
 void fn_800AA45C(void *arg0) {
