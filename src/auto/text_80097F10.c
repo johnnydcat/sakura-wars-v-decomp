@@ -12,26 +12,29 @@ typedef struct {
 
 extern const CopyVec3 lbl_803C9750;
 
-typedef struct {
-    Entry80097F10 e[9];
-    u8 pad[0x4C];
-    CopyVec3 sv[8];
-} Big80097F10;
-
-Big80097F10 lbl_803EAE60 = { { { { 1 } } } };
+Entry80097F10 lbl_803EAE60[9] = { { { 1 } } };
+u8 lbl_803EAF14[0x4C] = { 1 };
+CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
+CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
+CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
+CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
+CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
+CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
+CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
+CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_80097F10(void) {
-    s32 *s0 = (s32 *) &lbl_803EAE60.sv[0];
-    s32 *s1 = (s32 *) &lbl_803EAE60.sv[1];
-    s32 *s2 = (s32 *) &lbl_803EAE60.sv[2];
-    s32 *s3 = (s32 *) &lbl_803EAE60.sv[3];
-    s32 *s4 = (s32 *) &lbl_803EAE60.sv[4];
-    s32 *s5 = (s32 *) &lbl_803EAE60.sv[5];
-    s32 *s6 = (s32 *) &lbl_803EAE60.sv[6];
-    s32 *s7 = (s32 *) &lbl_803EAE60.sv[7];
+    s32 *s0 = (s32 *) &lbl_803EAF60;
+    s32 *s1 = (s32 *) &lbl_803EAF6C;
+    s32 *s2 = (s32 *) &lbl_803EAF78;
+    s32 *s3 = (s32 *) &lbl_803EAF84;
+    s32 *s4 = (s32 *) &lbl_803EAF90;
+    s32 *s5 = (s32 *) &lbl_803EAF9C;
+    s32 *s6 = (s32 *) &lbl_803EAFA8;
+    s32 *s7 = (s32 *) &lbl_803EAFB4;
     s32 *s8 = (s32 *) &lbl_803C9750;
-    s32 *d = (s32 *) lbl_803EAE60.e;
+    s32 *d = (s32 *) lbl_803EAE60;
 
     d[2] = s0[0];
     d[3] = s0[1];
