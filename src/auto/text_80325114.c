@@ -1,5 +1,11 @@
 /* Functions from 0x80325120 to 0x8032A2D0, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma push
+#pragma inline all
+static inline u8 *TransformStorage285E0(u32 bits,u8 *base) {
+return base + (((bits >> 0xCU) & 4) + ((bits >> 5U) & 4) + (((bits >> 4U) & 4) + ((bits >> 6U) & 4)) + ((((bits >> 0x18U) & 0xF) * 0x14) + (((bits >> 0x12U) & 0x3C) + ((bits >> 0x17U) & 0x1E0))) + (((bits >> 0xDU) & 0x1C) + ((bits >> 3U) & 4)));
+}
+#pragma pop
 
 void fn_80325CD0(const u64 *, const void *, s32 *);
 #pragma push
@@ -515,11 +521,11 @@ for(i=0;i<arg2;i++) {
 *(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][1].x;
 *(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][1].y;
 }
-{ f32 x, y;
+{ f32 x; f64 y;
 x=arg0->x; y=arg0->y;
 x+=arg1->x;
 *(volatile f32 *)0xCC008000=x;
-*(volatile f32 *)0xCC008000=y+arg1->y;
+*(volatile f32 *)0xCC008000=(f32)y+arg1->y;
 }
 if(arg4) *(volatile u32 *)0xCC008000=arg4[3].word;
 for(i=0;i<arg2;i++) {
