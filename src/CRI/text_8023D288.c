@@ -6428,14 +6428,14 @@ void fn_80241FF0();
 #pragma cplusplus reset
 #pragma push
 #pragma opt_propagation off
-void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_80241FF0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
  void fn_80244D04(void *);
  void fn_80249918(void *,s32,void *);
  void fn_8024992C(void *,s32,void *);
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 pos, remaining, n;
+ s32 remaining, n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6461,9 +6461,8 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- pos=M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)=pos+arg2;
+ M2C_FIELD(arg0,s32*,0x10)+=arg2;
  M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
@@ -10398,15 +10397,13 @@ void fn_80249034(void) {
 }
 
 #pragma push
-#pragma opt_strength_reduction off
-#pragma opt_propagation off
+#pragma optimization_level 1
 #pragma cplusplus off
 void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma cplusplus off
 void fn_8024909C(void);
 #pragma cplusplus reset
-#pragma opt_common_subs off
 void fn_8024909C(void) {
     typedef struct { u8 pad[0x18]; s32 value; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
