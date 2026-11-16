@@ -4074,7 +4074,6 @@ void fn_8038DC5C(void *arg0, s32 arg1, f32 farg0) {
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma inline_depth 8
-#pragma opt_lifetimes off
 extern "C" s32 fn_8038DC78(void *arg0, u8 *arg1) {
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
@@ -17435,9 +17434,9 @@ void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; u32 n; index+=4; n=0; q=arg1+index; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n<<2; goto valid_command;}
+   case 1: {u32 *q; u32 n=0; index+=4; q=arg1+index; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n<<2; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 *q; u32 n; index+=8; n=0; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
+   case 3: {u32 *q; u32 n=0; index+=8; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
@@ -18263,7 +18262,7 @@ s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
 s32 num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
 u32 kind;
-u32 hdr,low;
+u32 hdr,low,mask;
 if(count>0) {
 if(!data) return 0;
 rowv=(s32*)((u8*)state+0x2C);
@@ -18292,32 +18291,25 @@ case 318767104:p+=4;goto success;
 case 335544320:p+=4;goto success;
 case 352321536:p+=4;goto success;
 case 385875968:p+=4;goto success;
-case 0x20000000: {
-u8 v0,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15;
-u32 mask;
+case 0x20000000:
 maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); M2C_FIELD(state,u32*,0x14)=mask;
-v0=mask&3; v1=(mask>>2)&3; v2=(mask>>4)&3; v3=(mask>>6)&3;
-v4=(mask>>8)&3; v5=(mask>>10)&3; v6=(mask>>12)&3; v7=(mask>>14)&3;
-v8=(mask>>16)&3; v9=(mask>>18)&3; v10=(mask>>20)&3; v11=(mask>>22)&3;
-v12=(mask>>24)&3; v13=(mask>>26)&3; v14=(mask>>28)&3; v15=(mask>>30)&3;
-M2C_FIELD(state,u8*,24)=v0;
-M2C_FIELD(state,u8*,25)=v1;
-M2C_FIELD(state,u8*,26)=v2;
-M2C_FIELD(state,u8*,27)=v3;
-M2C_FIELD(state,u8*,28)=v4;
-M2C_FIELD(state,u8*,29)=v5;
-M2C_FIELD(state,u8*,30)=v6;
-M2C_FIELD(state,u8*,31)=v7;
-M2C_FIELD(state,u8*,32)=v8;
-M2C_FIELD(state,u8*,33)=v9;
-M2C_FIELD(state,u8*,34)=v10;
-M2C_FIELD(state,u8*,35)=v11;
-M2C_FIELD(state,u8*,36)=v12;
-M2C_FIELD(state,u8*,37)=v13;
-M2C_FIELD(state,u8*,38)=v14;
-M2C_FIELD(state,u8*,39)=v15;
+M2C_FIELD(state,u8*,24)=(mask>>0)&3;
+M2C_FIELD(state,u8*,25)=(mask>>2)&3;
+M2C_FIELD(state,u8*,26)=(mask>>4)&3;
+M2C_FIELD(state,u8*,27)=(mask>>6)&3;
+M2C_FIELD(state,u8*,28)=(mask>>8)&3;
+M2C_FIELD(state,u8*,29)=(mask>>10)&3;
+M2C_FIELD(state,u8*,30)=(mask>>12)&3;
+M2C_FIELD(state,u8*,31)=(mask>>14)&3;
+M2C_FIELD(state,u8*,32)=(mask>>16)&3;
+M2C_FIELD(state,u8*,33)=(mask>>18)&3;
+M2C_FIELD(state,u8*,34)=(mask>>20)&3;
+M2C_FIELD(state,u8*,35)=(mask>>22)&3;
+M2C_FIELD(state,u8*,36)=(mask>>24)&3;
+M2C_FIELD(state,u8*,37)=(mask>>26)&3;
+M2C_FIELD(state,u8*,38)=(mask>>28)&3;
+M2C_FIELD(state,u8*,39)=(mask>>30)&3;
 M2C_FIELD(state,s32*,0x28)=1; p+=8;goto success;
-}
 case 0x30000000:
 src=p;dst=(u8*)state;values=rowv;
 for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; M2C_FIELD(dst,u32*,0x2C)=rowWord;dst+=4; *values++=__lwbrx(&rowWord,0); }
