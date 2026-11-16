@@ -801,6 +801,13 @@ static inline f32 ReadParticleFloat398CC(void *obj, s32 offset) {
     return *(f32 *)&bits;
 }
 
+f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2);
+static inline f32 ParticleGain8004B8E0(void *obj) {
+    u32 raw = M2C_FIELD(M2C_FIELD(obj, void **, 0x2C), u32 *, 0xC);
+    return fn_80023768(ABDA_SWAP32(raw), M2C_FIELD(obj, f32 *, 0x34),
+                       ReadParticleFloat398CC(obj, 0x10), ReadParticleFloat398CC(obj, 0x14));
+}
+
 static inline f32 ReadSwapF32(f32 *p) {
     f32 v = *p;
     u32 u = __lwbrx(&v, 0);
