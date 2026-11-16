@@ -5973,7 +5973,8 @@ u8 *group;
 u32 *px;
 u8 *v;
 u32 *py,*pz,*pw;
-s32 i,j,k;
+s32 i,j;
+register s32 k;
 s32 record;
 u8 *arg1=(u8*)data;
 
@@ -6001,14 +6002,16 @@ record=M2C_FIELD(group,u16*,0);id=record;record=__lhbrx(&id,0);M2C_FIELD(group,u
 record=M2C_FIELD(group,s16*,2);count=record;record=__lhbrx(&count,0);M2C_FIELD(group,s16*,2)=record;
 record=M2C_FIELD(group,u32*,4);offset=record;record=__lwbrx(&offset,0);M2C_FIELD(group,u32*,4)=record;
 record=(s32)(group+record);
+k=M2C_FIELD(group,s16*,2);
 j=0;
-if(M2C_FIELD(group,s16*,2)<=0) continue;
+if(k<=0) continue;
 for(;j<M2C_FIELD(group,s16*,2);j++) {
 k=M2C_FIELD((u8*)record,u32*,0);a=k;k=__lwbrx(&a,0);M2C_FIELD((u8*)record,u32*,0)=k;
 k=M2C_FIELD((u8*)record,u32*,4);b=k;k=__lwbrx(&b,0);M2C_FIELD((u8*)record,u32*,4)=k;
-original.value=M2C_FIELD((u8*)record,u64*,8);
-lo=original.words[0]; swapped.words[1]=__lwbrx(&lo,0);
-hi=original.words[1]; swapped.words[0]=__lwbrx(&hi,0);
+k=M2C_FIELD((u8*)record,u32*,8); pw=(u32*)M2C_FIELD((u8*)record,u32*,12);
+original.value=((u64)(u32)k<<32)|(u32)pw;
+lo=original.words[0]; k=__lwbrx(&lo,0); swapped.words[1]=k;
+hi=original.words[1]; pw=(u32*)__lwbrx(&hi,0); swapped.words[0]=(u32)pw;
 M2C_FIELD((u8*)record,u64*,8)=swapped.value;
 f0=M2C_FIELD((u8*)record,f32*,16);k=__lwbrx(&f0,0);M2C_FIELD((u8*)record,u32*,16)=k;
 f1=M2C_FIELD((u8*)record,f32*,20);k=__lwbrx(&f1,0);M2C_FIELD((u8*)record,u32*,20)=k;
@@ -9803,6 +9806,10 @@ void *fn_800B5224(void *arg0, u32 arg1) {
     return NULL;
 }
 
+static inline u32 ColA_B527C(u32 c, s32 v) { return (c & 0xFFFFFF) | (v << 24); }
+static inline u32 ColB_B527C(u32 c, s32 v) { return (c & 0xFFFFFF00) | (v & 0xFF); }
+static inline u32 ColG_B527C(u32 c, s32 v) { return (c & 0xFFFF00FF) | ((v << 8) & 0xFF00); }
+static inline u32 ColR_B527C(u32 c, s32 v) { return (c & 0xFF00FFFF) | ((v << 16) & 0xFF0000); }
 #pragma push
 #pragma global_optimizer on
 #pragma scheduling on
@@ -10443,7 +10450,7 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
@@ -17335,8 +17342,7 @@ struct {u32 value;} off;
     M2C_FIELD(arg0, u32 *, 0x20) = __lwbrx(&sp40, 0);
     if (n != 0) {
         M2C_FIELD(arg0, u32 *, 0x14) = n + (u32) arg0;
-        i=0; off.value=0;
-        while (i < M2C_FIELD(arg0, u32 *, 0x10)) {
+        for (off.value = i = 0; i < M2C_FIELD(arg0, u32 *, 0x10); off.value += sizeof(void *), i += 1) {
             sp3C = M2C_FIELD(M2C_FIELD(arg0,u8 **,0x14),u32 *,off.value);
             M2C_FIELD(M2C_FIELD(arg0,u8 **,0x14),u32 *,off.value) = __lwbrx(&sp3C, 0);
             M2C_FIELD(M2C_FIELD(arg0,u8 **,0x14),u32 *,off.value) += (u32) arg0;
@@ -17353,8 +17359,6 @@ struct {u32 value;} off;
             if (fn_800C4D7C((void *) M2C_FIELD(M2C_FIELD(arg0,u8 **,0x14),u32 *,off.value)) == 0) {
                 return 0;
             }
-            ++i;
-            off.value+=sizeof(u32);
         }
     }
     if (M2C_FIELD(arg0, volatile u32 *, 0x1C) != 0) {
@@ -17363,8 +17367,7 @@ struct {u32 value;} off;
         sp20 = M2C_FIELD(arg0, u32 *, 0x18);
         M2C_FIELD(arg0, u32 *, 0x18) = __lwbrx(&sp20, 0);
         M2C_FIELD(arg0, u32 *, 0x1C) += (u32) arg0;
-        i=0; off.value=0;
-        while (i < M2C_FIELD(arg0, u32 *, 0x18)) {
+        for (off.value = i = 0; i < M2C_FIELD(arg0, u32 *, 0x18); off.value += sizeof(void *), i += 1) {
             sp1C = M2C_FIELD(M2C_FIELD(arg0,u8 **,0x1C),u32 *,off.value);
             M2C_FIELD(M2C_FIELD(arg0,u8 **,0x1C),u32 *,off.value) = __lwbrx(&sp1C, 0);
             M2C_FIELD(M2C_FIELD(arg0,u8 **,0x1C),u32 *,off.value) += (u32) arg0;
@@ -17381,8 +17384,6 @@ struct {u32 value;} off;
             if (fn_800C4E24((void *) M2C_FIELD(M2C_FIELD(arg0,u8 **,0x1C),u32 *,off.value)) == 0) {
                 return 0;
             }
-            ++i;
-            off.value+=sizeof(u32);
         }
     }
     return 1;
