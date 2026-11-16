@@ -9413,7 +9413,7 @@ void fn_8027C910(void *arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline off
 #pragma opt_propagation off
 #pragma cplusplus off
-s32 fn_8027C940(s32 arg0);
+s32 fn_8027C940();
 #pragma cplusplus reset
 #pragma optimization_level 3
 s32 fn_8027C940(s32 arg0) {
