@@ -12758,6 +12758,9 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 
 #pragma opt_prologue reset
 #pragma opt_lifetimes reset
+static inline void CurveFind8039EF84(s32 *index, f32 time) {
+ fn_8039ADDC(index, &time);
+}
 static inline f32 CurveEval8039EF84(s32 curve, f32 time, s32 input, f32 scale) {
  return fn_8039EDB4((CurveArg8039EDB4)curve, input, time, scale);
 }
