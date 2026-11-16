@@ -18900,6 +18900,7 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 }
 
 #pragma cplusplus on
+static inline int IsZeroF0082F328(f32 v) { return lbl_80571104 == v; }
 extern "C" void fn_8002F328(void *arg0, f32 dt) {
 
  void *state;
@@ -32995,7 +32996,7 @@ u32 offset; f32 *values; f32 *previous;
 void *initial;void *data; struct {void *p;} typeData; void *tail;
 f32 *p;
 u32 startFrame, endFrame;
-s32 kind,i,count; s32 allocationSize;
+s32 kind,i,count; s32 trackIndex; s32 allocationSize;
 f32 duration; f32 frameTime;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000)return;
 initial=M2C_FIELD(arg0,void**,0x2C);
@@ -33067,8 +33068,8 @@ if(SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x34))){
 if(!fn_800539CC(arg0))goto fail;
 }else M2C_FIELD(arg0,s32*,0x50)=0;
 count=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),u32*,0));
-for(i=0;i<count;i++){
-p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[i],f32**,4);
+for(trackIndex=0;trackIndex<count;trackIndex++){
+p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[trackIndex],f32**,4);
 frameTime=ReadSwapF32(p);
 if(frameTime<0.0f)goto fail;
 frameTime=ReadSwapF32(p);
