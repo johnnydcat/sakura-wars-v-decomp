@@ -127,7 +127,7 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void SCGetBtDeviceInfoArray(void *);
 
-f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
+extern f32 lbl_804AA400[], lbl_804AA410[], lbl_804AA420[], lbl_804AA430[], lbl_804AA440[];
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
@@ -4504,7 +4504,7 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      ((ClStatus *) (*status))->button = ((d[4] << 8) | d[5]) ^ 0xFFFF;
+      ((ClStatus *)(*status))->button = ((u16)d[4] << 8 | (u16)d[5]) ^ 65535;
       break;
 
   }
@@ -4858,7 +4858,9 @@ void fn_802CAD90(u8 chan,u8 *data,void *arg2) {
  s32 memcmp(void*,void*,s32);
  void *base=arg2;
  u8 *p=lbl_804A6CD0[chan];
- M2C_FIELD(arg2,u16*,0)=(data[1]|((data[2]<<8)&0xff00u))&0x9f1f;
+ u16 hdr;
+ hdr=((data[2]<<8)|data[1])&0x9f1f;
+ M2C_FIELD(arg2,u16*,0)=hdr;
  M2C_FIELD(base,s8*,0x29)=-4;
  M2C_FIELD(base,u8*,0x28)=p[0x8c1];
  M2C_FIELD(p,s32*,0x848)=(data[1]>>7)&1;
