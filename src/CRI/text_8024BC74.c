@@ -9806,7 +9806,7 @@ s32 fn_80255EA0(void *arg0) {
 void fn_80255FE8(s32 arg0);
 #pragma cplusplus reset
 void fn_80255FE8(s32 arg0) {
-    void fn_80256028();
+    void fn_80256028(s32);
     void fn_8025A3C4();
     M2C_UNK fn_8025F7F0();
     fn_8025A3C4(arg0 + 0xA4C);
@@ -9823,13 +9823,13 @@ void fn_80256028();
 #pragma cplusplus reset
 #pragma push
 #pragma global_optimizer off
-void fn_80256028(s32 arg0) {
-    register s32 mode = 4;
+void fn_80256028(void *arg0) {
+    s32 mode = 4;
     CriEntries56080 entries;
     s32 buffer;
 
-    entries.p = (s32 *)(arg0 + 0xAD8);
-    buffer = arg0 + 0x380;
+    entries.p = (s32 *)((s32)arg0 + 0xAD8);
+    buffer = (s32)arg0 + 0x380;
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
