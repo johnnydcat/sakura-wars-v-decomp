@@ -10,50 +10,44 @@ typedef struct {
     CopyVec3 v;
 } Entry80097F10;
 
-extern const CopyVec3 lbl_803C9750;
+typedef struct {
+    Entry80097F10 e[9];
+    u8 pad[0x4C];
+    CopyVec3 v[8];
+} Big80097F10;
 
-static Entry80097F10 lbl_803EAE60[9] = { { { 1 } } };
-static u8 lbl_803EAF14[0x4C] = { 1 };
-static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
-static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
+extern Big80097F10 lbl_803EAE60;
+extern const CopyVec3 lbl_803C9750;
 
 #pragma use_lmw_stmw on
 void fn_80097F10(void) {
-    Entry80097F10 *d = lbl_803EAE60;
-
-    d[0].v.x = lbl_803EAF60.x;
-    d[0].v.y = lbl_803EAF60.y;
-    d[0].v.z = lbl_803EAF60.z;
-    d[1].v.x = lbl_803EAF6C.x;
-    d[1].v.y = lbl_803EAF6C.y;
-    d[1].v.z = lbl_803EAF6C.z;
-    d[2].v.x = lbl_803EAF78.x;
-    d[2].v.y = lbl_803EAF78.y;
-    d[2].v.z = lbl_803EAF78.z;
-    d[3].v.x = lbl_803EAF84.x;
-    d[3].v.y = lbl_803EAF84.y;
-    d[3].v.z = lbl_803EAF84.z;
-    d[4].v.x = lbl_803EAF90.x;
-    d[4].v.y = lbl_803EAF90.y;
-    d[4].v.z = lbl_803EAF90.z;
-    d[5].v.x = lbl_803EAF9C.x;
-    d[5].v.y = lbl_803EAF9C.y;
-    d[5].v.z = lbl_803EAF9C.z;
-    d[6].v.x = lbl_803EAFA8.x;
-    d[6].v.y = lbl_803EAFA8.y;
-    d[6].v.z = lbl_803EAFA8.z;
-    d[7].v.x = lbl_803EAFB4.x;
-    d[7].v.y = lbl_803EAFB4.y;
-    d[7].v.z = lbl_803EAFB4.z;
-    d[8].v.x = lbl_803C9750.x;
-    d[8].v.y = lbl_803C9750.y;
-    d[8].v.z = lbl_803C9750.z;
+    lbl_803EAE60.e[0].v.x = lbl_803EAE60.v[0].x;
+    lbl_803EAE60.e[0].v.y = lbl_803EAE60.v[0].y;
+    lbl_803EAE60.e[0].v.z = lbl_803EAE60.v[0].z;
+    lbl_803EAE60.e[1].v.x = lbl_803EAE60.v[1].x;
+    lbl_803EAE60.e[1].v.y = lbl_803EAE60.v[1].y;
+    lbl_803EAE60.e[1].v.z = lbl_803EAE60.v[1].z;
+    lbl_803EAE60.e[2].v.x = lbl_803EAE60.v[2].x;
+    lbl_803EAE60.e[2].v.y = lbl_803EAE60.v[2].y;
+    lbl_803EAE60.e[2].v.z = lbl_803EAE60.v[2].z;
+    lbl_803EAE60.e[3].v.x = lbl_803EAE60.v[3].x;
+    lbl_803EAE60.e[3].v.y = lbl_803EAE60.v[3].y;
+    lbl_803EAE60.e[3].v.z = lbl_803EAE60.v[3].z;
+    lbl_803EAE60.e[4].v.x = lbl_803EAE60.v[4].x;
+    lbl_803EAE60.e[4].v.y = lbl_803EAE60.v[4].y;
+    lbl_803EAE60.e[4].v.z = lbl_803EAE60.v[4].z;
+    lbl_803EAE60.e[5].v.x = lbl_803EAE60.v[5].x;
+    lbl_803EAE60.e[5].v.y = lbl_803EAE60.v[5].y;
+    lbl_803EAE60.e[5].v.z = lbl_803EAE60.v[5].z;
+    lbl_803EAE60.e[6].v.x = lbl_803EAE60.v[6].x;
+    lbl_803EAE60.e[6].v.y = lbl_803EAE60.v[6].y;
+    lbl_803EAE60.e[6].v.z = lbl_803EAE60.v[6].z;
+    lbl_803EAE60.e[7].v.x = lbl_803EAE60.v[7].x;
+    lbl_803EAE60.e[7].v.y = lbl_803EAE60.v[7].y;
+    lbl_803EAE60.e[7].v.z = lbl_803EAE60.v[7].z;
+    lbl_803EAE60.e[8].v.x = lbl_803C9750.x;
+    lbl_803EAE60.e[8].v.y = lbl_803C9750.y;
+    lbl_803EAE60.e[8].v.z = lbl_803C9750.z;
 }
 #pragma use_lmw_stmw reset
 
