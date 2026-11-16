@@ -40,7 +40,7 @@ static inline void SetVec8007F3BC(Vec3 *dst, s32 x, s32 y, s32 z) {
 #pragma opt_common_subs on
 #pragma opt_common_subs on
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_8007F3BC(void) {
     extern const Vec3 lbl_803C9750;
     s32 x = sSrcA8007F3BC.x;
