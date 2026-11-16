@@ -732,14 +732,14 @@ u16 py,ph; s16 yo;
  limit=(s16)active*2-parity;
  bottom=(s16)py+(s16)ph;
  bottom=yo+bottom;
- bottom-=limit;
+ limit=bottom-limit;
  top=(s16)py+yo;
  top-=parity;
 
  M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
- M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(bottom);
+ M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(limit);
  M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top)/divisor;
- M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(bottom)/divisor;
+ M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(limit)/divisor;
 
 }
 
@@ -1304,7 +1304,7 @@ void fn_802BBA30(const u8 *rm) {
  if(fieldMode != 0) width += width;
  scaledWidth=width;
  if(scaledWidth<dispWidth) {
- ratio=(((u32)scaledWidth<<8)+dispWidth-1)/dispWidth;
+ ratio=(dispWidth+((u32)scaledWidth<<8)-1)/dispWidth;
  dirty=lbl_80570278;
  lbl_8057027C|=0x04000000;lbl_80570278=dirty;
  dirty=lbl_80570278;
@@ -1318,17 +1318,20 @@ void fn_802BBA30(const u8 *rm) {
  lbl_8057027C|=0x04000000;lbl_80570278=dirty;
  }
  setHorizontalRegs((u8*)timing,M2C_FIELD(lbl_804A66D8,u16*,8),dispWidth);
- stride=(M2C_FIELD(lbl_804A66D8,u16*,0x12)+15)/16;
- panX=M2C_FIELD(lbl_804A66D8,u16*,0x16);
- srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);
  dirty=lbl_80570278;
  M2C_FIELD(lbl_804A6660,u16*,0x16)=M2C_FIELD(timing,u8*,0xC)|(M2C_FIELD(timing,u16*,0x10)<<5);
  lbl_8057027C=lbl_8057027C;
  lbl_80570278=dirty|0x100000;
+ fieldMode=M2C_FIELD(lbl_804A66D8,s32*,0x20);
+ stride=(M2C_FIELD(lbl_804A66D8,u16*,0x12)+15)/16;
+ panX=M2C_FIELD(lbl_804A66D8,u16*,0x16);
+
  dirty=lbl_80570278;
  M2C_FIELD(lbl_804A6660,u16*,0x14)=M2C_FIELD(timing,u8*,0xE)|(M2C_FIELD(timing,u16*,0x14)<<5);
  lbl_8057027C=lbl_8057027C;
  lbl_80570278=dirty|0x200000;
+ srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);
+
  dirty=lbl_80570278;
  M2C_FIELD(lbl_804A6660,u16*,0x1A)=M2C_FIELD(timing,u8*,0xD)|(M2C_FIELD(timing,u16*,0x12)<<5);
  lbl_8057027C=lbl_8057027C;
@@ -1338,9 +1341,9 @@ void fn_802BBA30(const u8 *rm) {
  lbl_8057027C=lbl_8057027C;
  lbl_80570278=dirty|0x80000;
  M2C_FIELD(lbl_804A66D8,u8*,0x2C)=stride;
- if(M2C_FIELD(lbl_804A66D8,s32*,0x20)==0) pitch=stride;else pitch=stride*2;
+ if(fieldMode==0) pitch=stride;else pitch=stride*2;
  offset=panX%16;
- words=(srcWidth+offset+15)/16;
+ words=(offset+srcWidth+15)/16;
  dirty=lbl_80570278;
  lbl_8057027C|=0x08000000;
  M2C_FIELD(lbl_804A66D8,u8*,0x2D)=pitch;
