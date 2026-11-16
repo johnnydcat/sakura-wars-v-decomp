@@ -18630,9 +18630,9 @@ z-=delta;pos+=M2C_FIELD(arg0,f32*,0x58);alpha+=step;
 }
 fn_8036E950();fn_8036E3A4();
 fn_80362968(lbl_805709A0);
-{void *restore=(void*)lbl_805709A0;
-fn_80362BB0((s32)restore);
-M2C_FIELD(M2C_FIELD(restore,void**,0x120),u16*,0x42)=saved&0xFFFF;}
+vi=(void*)lbl_805709A0;
+fn_80362BB0((s32)vi);
+M2C_FIELD(M2C_FIELD(vi,void**,0x120),u16*,0x42)=saved&0xFFFF;
 }
 }
 #pragma pop
@@ -20111,6 +20111,38 @@ void fn_801AABD8(void *arg0) {
 
 #pragma opt_loop_invariants reset
 #pragma opt_loop_invariants reset
+static inline void UpdateLinkFlags_801AAC28(void *arg0) {
+    s32 fn_8019F284(void *, s32);
+    void *entry; void *p; void **ref;
+    u32 i, j; s32 found;
+    for (i = 0; i < 99; i++) {
+        p = M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x378);
+        if (p) {
+            entry = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(p, s32 *, 0xd8));
+            if (entry) {
+                found = 0;
+                if (M2C_FIELD(arg0, s32 *, 0x4c)) {
+                    ref = M2C_FIELD(lbl_8056FFBC, void ***, 0xd40);
+                    if (ref ? *ref : 0) {
+                        p = ref ? *ref : 0;
+                        if (M2C_FIELD(p, u32 *, 0x90) == M2C_FIELD(entry, u32 *, 0x90)) found = 1;
+                    }
+                }
+                if (!found) {
+                    for (j = 0; j < 99; j++) {
+                        p = M2C_FIELD((u8 *)arg0 + j * 4, void **, 0x50);
+                        if (p) {
+                            void *q = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(p, s32 *, 0xd8));
+                            if (M2C_FIELD(q, u32 *, 0x90) == M2C_FIELD(entry, u32 *, 0x90)) { found = 1; break; }
+                        }
+                    }
+                }
+                if (found) M2C_FIELD(M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x378), u32 *, 0x18) |= 0x0ef08000;
+                else M2C_FIELD(M2C_FIELD((u8 *)arg0 + i * 4, void **, 0x378), u32 *, 0x18) &= 0xf10f7fff;
+            }
+        }
+    }
+}
 void fn_801AAC28(void *arg0) {
 s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
@@ -25950,10 +25982,11 @@ void fn_801B7410(void *arg0) {
     extern const f64 lbl_80573740;
     extern const f32 lbl_803C4938[4];
     u32 count;
+    s32 active;
     void **list;
     struct {u8 *value;} elem;
     u32 n, i, j;
-
+    void *item;
     u8 *other;
     u8 *o;
     u8 *p;
@@ -25981,9 +26014,10 @@ void fn_801B7410(void *arg0) {
         fn_801CDD3C(mtx, eye, (s32) at, 0);
         fn_8036EEEC(ctx, mtx, &box, &box);
     }
+    active = 0;
     n = 0;
     for (i = 0; i < count; list++, i++) {
-        void *item = *list;
+        item = *list;
         #pragma cplusplus on
 if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
 #pragma cplusplus reset
@@ -26018,7 +26052,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
             M2C_FIELD(elem.value, s32 *, 0x38) = M2C_FIELD(elem.value, s32 *, 0x18);
             M2C_FIELD(elem.value, s32 *, 0x3C) = M2C_FIELD(elem.value, s32 *, 0x1C);
             M2C_FIELD(elem.value, s32 *, 0x40) = M2C_FIELD(elem.value, s32 *, 0x20);
-            M2C_FIELD(elem.value, s32 *, 0x50) = 0;
+            M2C_FIELD(elem.value, s32 *, 0x50) = active;
             elem.value += 0x54;
         }
     }
@@ -26028,6 +26062,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
     pos2[0].z = M2C_FIELD(arg0, f32 *, 0x2A4);
     pos2[0].w = M2C_FIELD(arg0, f32 *, 0x2A8);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) = 0;
+    active = 1;
     for (i = 0; i < n; i++) {
         other = (u8 *) M2C_FIELD(arg0, void **, 0x8C) + i * 0x54;
         elem.value = other + 0xE74;
@@ -26053,9 +26088,9 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
                         seg[1].w = q2.w;
                         if (!(fn_80377D60(0, 0, pos2, seg) > M2C_FIELD(M2C_FIELD(o, u8 **, 0xEBC), f32 *, 0x20))) {
                             if (M2C_FIELD(o, f32 *, 0xEB8) > lbl_80573738 + M2C_FIELD(elem.value, f32 *, 0x44)) {
-                                M2C_FIELD(o, s32 *, 0xEC4) = 1;
+                                M2C_FIELD(o, s32 *, 0xEC4) = active;
                             } else {
-                                M2C_FIELD(elem.value, s32 *, 0x50) = 1;
+                                M2C_FIELD(elem.value, s32 *, 0x50) = active;
                                 break;
                             }
                         }
@@ -26103,8 +26138,8 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
         }
     }
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0xCE0) = -1;
-    { void *item = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
-    fn_801AAA58(M2C_FIELD(item, void **, 0x54), arg0); }
+    item = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
+    fn_801AAA58(M2C_FIELD(item, void **, 0x54), arg0);
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
@@ -34447,8 +34482,10 @@ M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
 id=M2C_FIELD(actor,s32*,0x90);M2C_FIELD(query,s16*,0x80)=id;id=(s16)id;if(M2C_FIELD(query,s16*,0x82)<0)M2C_FIELD(query,s16*,0x82)=id;
-radius=M2C_FIELD(actor,f32*,0x264);V4_CopyFloats(&sphere.center,(struct V4*)pointArg);sphere.radius=radius;
-*(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
+radius=M2C_FIELD(actor,f32*,0x264);
+sphere.center.x=((struct V4*)pointArg)->x;sphere.center.y=((struct V4*)pointArg)->y;sphere.center.z=((struct V4*)pointArg)->z;sphere.center.w=((struct V4*)pointArg)->w;
+sphere.radius=radius;
+*(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=sphere.radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
 world=M2C_FIELD(lbl_8056FFBC,void**,0x60);sub=world;if(world)sub=(u8*)world+0x104;
