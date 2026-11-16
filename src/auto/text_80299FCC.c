@@ -2810,7 +2810,20 @@ void fn_8029E880(void *arg0, s32 arg1) {
     }
 }
 
+void OSCancelAlarm(void *);
+
 #pragma push
+#pragma dont_inline off
+static inline void AlarmOwner_StopAlarm0(AlarmOwner *owner) {
+    OSCancelAlarm(owner->alarm0);
+    owner->unk6 = 0;
+}
+
+static inline void AlarmOwner_StopAlarm1(AlarmOwner *owner) {
+    OSCancelAlarm(owner->alarm1);
+    owner->unk7 = 0;
+}
+
 void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -2827,7 +2840,6 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 empty;
     s32 *p;
     s32 level;
-    s32 first;
     s32 start;
     s32 stop;
     s32 active;
@@ -2862,14 +2874,14 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     }
     if (active) {
         level = OSDisableInterrupts();
-        if (fn_802C5460(M2C_FIELD(arg0, s32 *, 0x34)) == 0) {
+        if (!fn_802C5460(M2C_FIELD(arg0, s32 *, 0x34))) {
             OSRestoreInterrupts(level);
             return;
         }
-        first = arg0->flags[3] == 0;
+        empty = !arg0->flags[3];
         arg0->flags[3] = 0;
-        fn_802BF754(arg0->pad14, first, arg1, 0x28, buf);
-        if (fn_802C54F0(M2C_FIELD(arg0, s32 *, 0x34), buf, 0x14) != 0) {
+        fn_802BF754(arg0->pad14, empty, arg1, 0x28, buf);
+        if (fn_802C54F0(M2C_FIELD(arg0, s32 *, 0x34), buf, 0x14)) {
             arg0->unk10 = 1;
             arg0->unk8 = 0;
             arg0->flags[1] = 0;
@@ -3180,7 +3192,7 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_UNK fn_80298840(void *);
     extern u8 lbl_80415C70[];
     s16 *p;
-    u32 *q;
+    s32 *q;
     s32 i;
     fn_80298840(arg0);
     M2C_FIELD(arg0, s32 *, 0xB4) = 0;
@@ -3212,9 +3224,9 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     for (i = 0; i < 16; i++) {
         p[i] = -1;
     }
-    q = (u32 *)((u8 *)arg0 + 0x100);
-    for (i = 0; i < 16; i++) {
-        q[i] = 0u;
+    q = (s32 *)((u8 *)arg0 + 0x100);
+    for (i = 16; i > 0; i--) {
+        *q++ = 0;
     }
     return (M2C_UNK) arg0;
 }
