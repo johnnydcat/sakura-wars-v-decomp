@@ -8,15 +8,6 @@ struct FadeArrayAB7B0 { FadeItemAB7B0 items[7]; };
 struct FadeArray8AB7B0 { FadeItemAB7B0 items[8]; };
 struct FadeHolderAB7B0 { u8 pad0[0xE30]; FadeItemAB7B0 items[8]; };
 inline void *operator new(unsigned long, FadeHolderAB7B0 &p) { return &p; }
-struct FadeItemsAB7B0 {
-    s32 pad0;
-    s32 pad1;
-    FadeItemAB7B0 items[8];
-};
-inline void *operator new(unsigned long, FadeItemsAB7B0 &p) { return &p; }
-extern "C" static inline void InitItemsAB7B0(void *base) {
-    new (*(FadeItemsAB7B0 *) ((char *) base + 0xE28)) FadeItemsAB7B0;
-}
 #pragma cplusplus reset
 #pragma cplusplus on
 struct SoundCommandB730 { virtual s32 slot0(); virtual s32 slot1(); virtual s32 slot2(); };
