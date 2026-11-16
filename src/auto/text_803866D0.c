@@ -8047,9 +8047,6 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 }
 #pragma pop
 
-static const s32 blendDst80396190[4];
-static const s32 blendSrc80396190[8];
-static const s32 blendOp80396190[4];
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma dont_inline on
