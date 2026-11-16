@@ -355,6 +355,8 @@ class HitTest { public: virtual s32 test(void *); };
 struct HashBucket { void *head, *used, *free; };
 class HashCache { public: u8 pad[16]; virtual void v0(); virtual s32 load(u32, u32, u32); };
 static inline s32 HashCacheLoad(void *cache, u32 id, u32 key, u32 value) { return ((HashCache*)cache)->load(id,key,value); }
+class LinkNode { public: u8 pad[16]; virtual void v0(); virtual s32 check(); };
+static inline s32 LinkNodeCheck(void *node) { return ((LinkNode*)node)->check(); }
 #pragma cplusplus reset
 #pragma cplusplus on
 class StreamTarget;
@@ -7556,7 +7558,7 @@ s32 fn_8037FF10(void *arg0) {
  if(!all)fn_80379EB8(lbl_803DA708+0xA3);
  node=M2C_FIELD(arg0,void**,0x488);linked=1;
  while(node){
- result=((s32(*)(void*))M2C_FIELD(M2C_FIELD(node,void**,0x10),void**,0xC))(node);
+ result=(*(s32(**)(void*))((u8*)*(void**)((u8*)node+0x10)+0xC))(node);
  linked=linked&&result;node=M2C_FIELD(node,void**,0x18);
  }
  if(!linked)fn_80379EB8(lbl_803DA708+0xBE);
