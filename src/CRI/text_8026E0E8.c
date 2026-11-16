@@ -6921,8 +6921,9 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 s64 fn_80270B2C(s64 cur, u32 newlo) {
     s32 hi = (s32) ((u64) cur >> 32);
     s32 carry = (u32) cur > newlo;
-    s64 sum = (s64) carry + (s64) hi;
+    s64 sum = (s64) carry;
 
+    sum = (s64) hi + sum;
     return (sum << 32) | newlo;
 }
 
@@ -7756,6 +7757,7 @@ s32 fn_802728E4(s32 *arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
+#pragma opt_store_scheduling off
 s32 fn_802729C4(s32 *arg0) {
  void fn_80286564(void *, s32, u32);
  void fn_8026C190();
