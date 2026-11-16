@@ -10,11 +10,6 @@ void fn_802C7420(s32, s32);
 void fn_802B9A60(s32,s32,u32,s32,s32,s32);
 void fn_802B99E0(s32,s32,s32,s32,s32,s32,M2C_UNK);
 typedef struct WudBodyFC60 { u8 *value; } WudBodyFC60;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u8 *InfoPtr_802BEE30(u8 *base) { return base + 0x418; }
-#pragma pop
 
 typedef struct { u8 b[13]; } BteRec13_802D0650;
 typedef struct { u8 len; u8 s[12]; } BteStr13_802D0650;
@@ -1533,8 +1528,8 @@ s32 fn_802BECB0(void) {
     extern s32 lbl_80570314;
     u8 buf[28];
     u32 *base=lbl_804A6778;
-    u16 *v = (u16 *)(base + 0x100);
-    u8 *e = (u8 *)(base + 0x106);
+    volatile u16 *v = (volatile u16 *)(base + 0x100);
+    volatile u8 *e = (volatile u8 *)(base + 0x106);
     u8 *p = buf;
     s32 n;
     u32 crc;
