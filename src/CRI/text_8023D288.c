@@ -4261,11 +4261,11 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     volatile W8023ED88 t;
-    W8023ED88 *p;
+    void *p;
 
-    p = (W8023ED88 *)lbl_804552B8;
-    t = *p;
-    *p = t;
+    p = lbl_804552B8;
+    t = *(W8023ED88 *)p;
+    *(W8023ED88 *)p = t;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
@@ -4643,15 +4643,16 @@ void fn_8023F7E4(void *object);
 void fn_8023F7E4(void *object);
 #pragma cplusplus reset
 void fn_8023F7E4(void *object) {
-#pragma opt_lifetimes on
 extern u8 lbl_804552B8[], lbl_803CD380[];
 u32 OSGetTick(void);
 void fn_803087A0(void);
+s32 fn_80308C10(void *);
 void *arg0=object;
 u32 wrap, elapsed, now;
 u32 start;
 u8 *p=lbl_804552B8;
 u8 *msg;
+u8 *sub;
 s32 result;
 void (*cb)(s32,u8*,void*);
 if (!arg0) {
@@ -4660,7 +4661,9 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-result=CriLockedCall8023F7E4(lbl_804552B8+12,arg0);
+sub=lbl_804552B8+12; M2C_FIELD(sub,s32*,8)=1;
+result=fn_80308C10((u8*)arg0+0x28);
+M2C_FIELD(sub,s32*,8)=0;
 if(result<0) {
 msg=lbl_803CD380+0x16f;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -4680,11 +4683,10 @@ if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; CriClearFlag8023F7E4(lbl_804552B8+12);
+M2C_FIELD(arg0,u8*,2)=0; sub=lbl_804552B8+12; M2C_FIELD(sub,u8*,4)=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
-#pragma opt_lifetimes off
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -8363,7 +8365,6 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  extern const u8 lbl_803CE0E0[440];
  extern s32 lbl_80460E48[];
  extern s32 lbl_80460E50[];
- extern HookState lbl_80460E38;
  HookState *state=&lbl_80460E38;
  s32 result;
  if(state->callbacks[0].fn) {
@@ -8500,10 +8501,24 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
     extern const u8 lbl_803CE0E0[440];
     HookState *state = &lbl_80460E38;
+    ReportHookBte *rep;
 
-    if ((u32)arg1 > 5) HookReport(state, lbl_803CE0E0 + 0xE9);
-    else if ((u32)arg0 > 7) HookReport(state, lbl_803CE0E0 + 0x10B);
-    else {
+    rep = &state->report;
+    if ((u32)arg1 > 5) {
+        const u8 *message = lbl_803CE0E0 + 0xE9;
+        if (message == NULL) rep->fn(rep->arg, NULL);
+        else {
+            fn_80249920((s32)state->message, 0x100, (s32)message, 0xFF);
+            if (rep->fn != NULL) rep->fn(rep->arg, state->message);
+        }
+    } else if ((u32)arg0 > 7) {
+        const u8 *message = lbl_803CE0E0 + 0x10B;
+        if (message == NULL) rep->fn(rep->arg, NULL);
+        else {
+            fn_80249920((s32)state->message, 0x100, (s32)message, 0xFF);
+            if (rep->fn != NULL) rep->fn(rep->arg, state->message);
+        }
+    } else {
         u32 off, a;
         struct {u8 *p;} slots;
         struct HookSlot *slot;
@@ -8511,7 +8526,14 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) HookReport(state, lbl_803CE0E0 + 0x131);
+        if (slot->fn != 0) {
+            const u8 *message = lbl_803CE0E0 + 0x131;
+            if (message == NULL) rep->fn(rep->arg, NULL);
+            else {
+                fn_80249920((s32)state->message, 0x100, (s32)message, 0xFF);
+                if (rep->fn != NULL) rep->fn(rep->arg, state->message);
+            }
+        }
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -8830,6 +8852,8 @@ void fn_80245DA8(void);
 void fn_80245DA8(void);
 #pragma cplusplus reset
 #pragma opt_propagation on
+#pragma push
+#pragma peephole 3
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state;
@@ -8848,6 +8872,7 @@ void fn_80245DA8(void) {
  state->unk3F8=0;
  memset(&state->report,0,8);
 }
+#pragma pop
 #pragma pop
 #pragma push
 #pragma global_optimizer on
@@ -10738,6 +10763,9 @@ static inline s32 *ThreadStatePtr80249608(volatile s32 *p) { return (s32 *) ((vo
 static inline s32 ThreadStateState80249608(struct ThreadState80249608 *t) { return t->state; }
 static inline s32 ThreadStateAtInline80249608(u8 *h) { return M2C_FIELD(h, s32 *, 0x14); }
 static inline volatile struct ThreadState80249608 *CriSettingsPtr80249608(volatile s32 *p) { return (volatile struct ThreadState80249608 *) (p + 4); }
+#pragma cplusplus on
+static inline s32 ThreadStateRef80249608(struct ThreadState80249608 &t) { return t.state; }
+#pragma cplusplus off
 static inline void CriSignal80249608(struct ThreadState80249608 *t, s32 *p) {
     s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_803546C0(s32,s32);
