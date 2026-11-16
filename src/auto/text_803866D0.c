@@ -3699,9 +3699,10 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
+s32 mode;
 u32 type;
-s32 mode = 0;
 type=M2C_FIELD(arg0,u32*,0)>>28;
+mode=0;
 lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
@@ -4210,7 +4211,7 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 604
 void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
  f32 *out=(f32 *)arg0; const f32 *a=(const f32 *)arg1, *b=(const f32 *)arg2;
  extern const f32 lbl_80575958, lbl_8057595C;
@@ -8078,6 +8079,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma push
 #pragma opt_common_subs off
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
+    typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
@@ -8103,7 +8105,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noSrc;
     s32 noDst;
     s32 noOp;
-    const s32 (*tbl)[4];
+    const BlendTbl *tbl;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -8111,7 +8113,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 dst;
     s32 op;
 
-    tbl = (const s32 (*)[4])lbl_803DB588;
+    tbl = (const BlendTbl *)lbl_803DB588;
     cfg = M2C_FIELD(arg1, u32 *, 8);
     vt[3].z = z;
     vt[2].z = z;
@@ -8155,21 +8157,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl[0][(flags >> 13) & 3];
+            v = tbl->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl[1][(flags >> 16) & 0xF];
+            v = tbl->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl[3][(flags >> 21) & 3];
+            v = tbl->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
@@ -9619,15 +9621,13 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
         idx = j;
       }
       {
-        u32 v;
-        u16 raw;
+        u16 raw = ((u16 *) arg2)[idx];
+        u32 v = (u16) __lhbrx(&raw, 0);
         u32 b;
         u32 g;
         u32 r;
         u8 a;
         u16 out;
-        raw = ((u16 *) arg2)[idx];
-        v = ReadSwapU16(&raw);
         a = -((v >> 15) & 1);
         r = ((v >> 7) & 0xF8) | 3;
         g = ((v >> 2) & 0xF8) | 3;
@@ -12841,17 +12841,46 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_lifetimes reset
 #pragma push
 #pragma opt_store_scheduling on
+#pragma opt_store_scheduling on
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma opt_store_scheduling on
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
+ f32 t=time;
  f32 *arg0=(f32*)dst;
  u64 bits=M2C_FIELD(arg1,u64*,0);
  s32 *curves=M2C_FIELD(arg1,s32**,8);
  f32 *values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&time);
+ fn_8039ADDC(&index,&t);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12869,7 +12898,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,scale);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,scale);
  }
  curves++; values++;
  }
@@ -13182,14 +13211,15 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 c1;
     f32 c2;
     f32 c3;
-    const f32 two = lbl_80575BD0;
+    f32 two;
     f32 w;
-    const f32 one = lbl_80575BC8;
-    const f32 zero = lbl_80575BCC;
+    f32 one;
+    f32 zero;
     f32 a;
     f32 b;
 
     x = vq[0];
+    two = lbl_80575BD0;
     y = vq[1];
     z = vq[2];
     w = vq[3];
@@ -13197,7 +13227,9 @@ void fn_8039F828(f32 *m, const f32 *q) {
     y2 = two * y;
     z2 = two * z;
     w2 = two * w;
+    zero = lbl_80575BCC;
     yy = y2 * y;
+    one = lbl_80575BC8;
     xx = x2 * x;
     zz = z2 * z;
     m[3] = zero;
@@ -15558,6 +15590,14 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma push
 #pragma auto_inline off
 #pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
+#pragma auto_inline off
+#pragma push
 #pragma peephole off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
@@ -15573,8 +15613,8 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     b = (x & 0x200) >> 3;
     c = (x & 0x400) >> 5;
     d = (x & 0x800) >> 7;
-    e = (x >> 9) & 8;
     f = (x >> 0xB) & 4;
+    e = (x >> 9) & 8;
     g = (x >> 0xF) & 1;
     h = (x >> 0xD) & 2;
     b += c;
@@ -17492,8 +17532,7 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     s32 out[9]; u32 colWord,rowWord,maskWord,word;
     const u8 *src; u8 *dst; s32 *values;
     u32 hdr,low,mask;
-    s32 kind,valid,more,i,vn,vl,n;
-    u32 num;
+    s32 kind,num,valid,more,i,vn,vl,n;
     s32 k,cl;
     VifStateA9C20 *st;
     s32 bytes;
