@@ -8,16 +8,18 @@ typedef struct { u32 w[3]; u32 pad[2]; } BteDst5_98794;
 #pragma use_lmw_stmw on
 typedef struct { s32 x, y, z; } Vec3_80098794;
 
+#pragma cplusplus on
 typedef struct { s32 a, b; void *f; } Pmf_98794;
 typedef struct { s32 id; const char *name; Pmf_98794 fn; } Entry_98794;
-extern char lbl_80571AE0[], lbl_80571AE8[], lbl_80571AEC[], lbl_80571AF4[];
-extern char lbl_80571AFC[], lbl_80571B04[], lbl_803B88C0[], lbl_803B88CC[];
-void fn_80098654(); void fn_803ABC60(); void fn_803ABC64(); void fn_80098704();
-void fn_803ABC6C(); void fn_803ABC70(); void fn_803ABC74(); void fn_803ABC78();
-void fn_803ABC7C(); void fn_803ABC80(); void fn_803ABC88(); void fn_800074F8();
-void fn_800986E4(); void fn_8009807C(); void fn_8009878C();
-void fn_80098114(); void fn_80098230(); void fn_800983D4(); void fn_80098334();
-void fn_80098384(); void fn_8009857C(); void fn_80098594(); void fn_800985B0();
+extern "C" char lbl_80571AE0[], lbl_80571AE8[], lbl_80571AEC[], lbl_80571AF4[];
+extern "C" char lbl_80571AFC[], lbl_80571B04[], lbl_803B88C0[], lbl_803B88CC[];
+extern "C" void fn_80098654(); extern "C" void fn_803ABC60(); extern "C" void fn_803ABC64(); extern "C" void fn_80098704();
+extern "C" void fn_803ABC6C(); extern "C" void fn_803ABC70(); extern "C" void fn_803ABC74(); extern "C" void fn_803ABC78();
+extern "C" void fn_803ABC7C(); extern "C" void fn_803ABC80(); extern "C" void fn_803ABC88(); extern "C" void fn_800074F8();
+extern "C" void fn_800986E4(); extern "C" void fn_8009807C(); extern "C" void fn_8009878C();
+extern "C" void fn_80098114(); extern "C" void fn_80098230(); extern "C" void fn_800983D4(); extern "C" void fn_80098334();
+extern "C" void fn_80098384(); extern "C" void fn_8009857C(); extern "C" void fn_80098594(); extern "C" void fn_800985B0();
+extern "C" void fn_80098794(void);
 
 Entry_98794 lbl_803EAFC0[9] = {
     { 1, lbl_80571AE0 }, { 2, lbl_80571AE8 }, { 3, lbl_80571AEC },
@@ -39,34 +41,17 @@ static Pmf_98794 pmf6_98794 = { 0, -1, fn_80098594 };
 static Pmf_98794 pmf7_98794 = { 0, -1, fn_800985B0 };
 
 void fn_80098794(void) {
-    extern u8 lbl_803C9750[];
-    M2C_FIELD(lbl_803EAFC0, s32 *, 8) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x100);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0xC) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x104);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x10) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x108);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x1C) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x10C);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x20) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x110);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x24) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x114);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x30) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x118);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x34) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x11C);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x38) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x120);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x44) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x124);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x48) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x128);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x4C) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x12C);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x58) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x130);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x5C) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x134);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x60) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x138);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x6C) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x13C);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x70) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x140);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x74) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x144);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x80) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x148);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x84) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x14C);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x88) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x150);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x94) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x154);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x98) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x158);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0x9C) = M2C_FIELD(lbl_803EAFC0, s32 *, 0x15C);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0xA8) = M2C_FIELD(lbl_803C9750, s32 *, 0);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0xAC) = M2C_FIELD(lbl_803C9750, s32 *, 4);
-    M2C_FIELD(lbl_803EAFC0, s32 *, 0xB0) = M2C_FIELD(lbl_803C9750, s32 *, 8);
+    extern Pmf_98794 lbl_803C9750;
+    Entry_98794 *e = lbl_803EAFC0;
+    e[0].fn.a = pmf0_98794.a; e[0].fn.b = pmf0_98794.b; e[0].fn.f = pmf0_98794.f;
+    e[1].fn.a = pmf1_98794.a; e[1].fn.b = pmf1_98794.b; e[1].fn.f = pmf1_98794.f;
+    e[2].fn.a = pmf2_98794.a; e[2].fn.b = pmf2_98794.b; e[2].fn.f = pmf2_98794.f;
+    e[3].fn.a = pmf3_98794.a; e[3].fn.b = pmf3_98794.b; e[3].fn.f = pmf3_98794.f;
+    e[4].fn.a = pmf4_98794.a; e[4].fn.b = pmf4_98794.b; e[4].fn.f = pmf4_98794.f;
+    e[5].fn.a = pmf5_98794.a; e[5].fn.b = pmf5_98794.b; e[5].fn.f = pmf5_98794.f;
+    e[6].fn.a = pmf6_98794.a; e[6].fn.b = pmf6_98794.b; e[6].fn.f = pmf6_98794.f;
+    e[7].fn.a = pmf7_98794.a; e[7].fn.b = pmf7_98794.b; e[7].fn.f = pmf7_98794.f;
+    e[8].fn.a = lbl_803C9750.a; e[8].fn.b = lbl_803C9750.b; e[8].fn.f = lbl_803C9750.f;
 }
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
