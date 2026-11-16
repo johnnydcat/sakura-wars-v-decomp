@@ -101,7 +101,7 @@ typedef struct Obj13520 { u8 pad0[0x6C]; void *object; u8 pad70[0x40]; void *buf
 extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
 #pragma push
-#pragma pool_data on
+#pragma pool_data off
 u8 lbl_8043BB28[0x18];
 static u8 selectionOptions8006CD08[0x40];
 static u8 selectionMode8006CD08[0x18];
@@ -13865,10 +13865,12 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     void *p;
+    f32 f;
 
     fn_8001BAB4(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    f = 0.0f;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
@@ -13876,7 +13878,7 @@ s32 arg3;
     M2C_FIELD(arg0, void **, 8) = p;
     M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
     M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
-    M2C_FIELD(arg0, f32 *, 0x18) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0x18) = f;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
