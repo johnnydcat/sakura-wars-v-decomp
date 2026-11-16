@@ -96,6 +96,8 @@ extern u8 lbl_80439F78[];
 #pragma dont_inline off
 static inline void InitIter738BC(Iter80073 *it) { fn_803AD000(it); it->vtable=lbl_80439F78; }
 static inline s32 StringEqual738BC(void *a,void *b) { return fn_8021C530(a,b)==0; }
+extern char *lbl_8056FC10;
+static inline char *StringText738BC(void *s) { return s ? (char*)s+0xC : lbl_8056FC10; }
 static inline void ReleaseString738BC(void *p) {
     M2C_UNK fn_8037D0E8(void*,s32);
     if(p && --M2C_FIELD(p,s32*,8)==0)fn_8037D0E8(p,0);
