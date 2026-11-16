@@ -5112,7 +5112,7 @@ s32 fn_800F6B1C(s32 arg0, s32 arg1) {
 
 s32 fn_800F6B34(void *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
-    s32 fn_800F6230(s32, void *, s32, s32);
+    s32 fn_800F6230();
     s32 temp_r3;
     void *var_r4;
 
@@ -5517,8 +5517,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
     s32 index;
 
     if (arg1 == 0x10) {
-        void *mat;
-        void *dst;
+        f32 *mat;
+        f32 *dst;
         index = fn_800F6F0C(arg0) + 1;
         if (index > 4) {
             index = 4;
@@ -5526,15 +5526,15 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
-        dst = M2C_FIELD(arg0, void **, 0x8C);
-        M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
-        M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
-        M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
-        M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(mat, f32 *, 0xA4);
+        mat = (f32 *)((u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10);
+        dst = M2C_FIELD(arg0, f32 **, 0x8C);
+        dst[0x13B] = mat[0x26];
+        dst[0x13C] = mat[0x27];
+        dst[0x13D] = mat[0x28];
+        dst[0x13E] = mat[0x29];
         obj = M2C_FIELD(arg0, void **, 0x46C);
-        dst = M2C_FIELD(arg0, void **, 0x8C);
-        temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
+        dst = M2C_FIELD(arg0, f32 **, 0x8C);
+        temp_f1 = dst[0x13C];
         M2C_FIELD(arg0, f32 *, 0xC0) = temp_f1 + M2C_FIELD(obj, f32 *, 0xC0);
         fn_801C8D28(obj);
         fn_801C8D28(arg0);
@@ -12779,23 +12779,24 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     extern const f32 lbl_80572608;
     extern const f32 lbl_8057260C;
     extern const f32 lbl_805725F8;
+    void *p = (void *) arg1;
     u32 b0;
-    u32 ac;
     u32 a4;
+    u32 ac;
 
-    if (arg1 != 0) {
-        b0 = M2C_FIELD(arg1, u32 *, 0xB0);
-        a4 = M2C_FIELD(arg1, u32 *, 0xA4);
-        ac = M2C_FIELD(arg1, u32 *, 0xAC);
-        M2C_FIELD(arg1, u32 *, 0xAC) = ac | 0xA20;
-        M2C_FIELD(arg1, s32 *, 0x48) = 2;
-        M2C_FIELD(arg1, f32 *, 0xBC) = lbl_80572608;
-        M2C_FIELD(arg1, f32 *, 0xC0) = lbl_8057260C;
-        M2C_FIELD(arg1, f32 *, 0xC4) = lbl_80572608;
-        M2C_FIELD(arg1, f32 *, 0xC8) = lbl_805725F8;
-        M2C_FIELD(arg1, u32 *, 0xA4) = a4 | 0x2000000;
-        M2C_FIELD(arg1, u32 *, 0xB0) = b0 | 0x44;
-        M2C_FIELD(arg1, s32 *, 0x3D4) = arg0 + 0x50C;
+    if (p != 0) {
+        b0 = M2C_FIELD(p, u32 *, 0xB0);
+        a4 = M2C_FIELD(p, u32 *, 0xA4);
+        ac = M2C_FIELD(p, u32 *, 0xAC);
+        M2C_FIELD(p, u32 *, 0xAC) = ac | 0xA20;
+        M2C_FIELD(p, s32 *, 0x48) = 2;
+        M2C_FIELD(p, f32 *, 0xBC) = lbl_80572608;
+        M2C_FIELD(p, f32 *, 0xC0) = lbl_8057260C;
+        M2C_FIELD(p, f32 *, 0xC4) = lbl_80572608;
+        M2C_FIELD(p, f32 *, 0xC8) = lbl_805725F8;
+        M2C_FIELD(p, u32 *, 0xA4) = a4 | 0x2000000;
+        M2C_FIELD(p, u32 *, 0xB0) = b0 | 0x44;
+        M2C_FIELD(p, s32 *, 0x3D4) = arg0 + 0x50C;
         fn_801CBE8C(arg1);
     }
 }
@@ -15978,6 +15979,8 @@ static inline void NudgeActorPos80108E04(void *p) {
     M2C_FIELD(p, u32 *, 0xA4) |= 0x2000000;
     M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
 }
+#pragma push
+#pragma opt_dead_code off
 void fn_80108E04(void *arg0) {
     typedef struct { f32 x, y, z, w; } Vec4_80108E04;
     M2C_UNK fn_8019F2E8();
@@ -16438,6 +16441,7 @@ M2C_FIELD(arg0,u32*,4)|=0x8000000;
 break;
     }
 }
+#pragma pop
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 #pragma pop
@@ -18661,11 +18665,11 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBAF0;
-    void *owner = M2C_FIELD(arg0, void **, 0x2C);
+    s32 owner = M2C_FIELD(arg0, s32 *, 0x2C);
     M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
-    fn_801B3A84((s32) owner, 0x1ADB2);
+    fn_801B3A84(owner, 0x1ADB2);
     obj = M2C_FIELD(arg0, void **, 0x2C);
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
@@ -28433,10 +28437,10 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
     void *chara;
     BOOL isThree;
     BOOL alt;
-    register void **list;
-    register u32 count;
-    register s32 animId;
-    register s32 resId;
+    void **list;
+    u32 count;
+    s32 animId;
+    s32 resId;
 #define OWN M2C_FIELD(arg0, void **, 0x4C)
 #define OWNI M2C_FIELD(arg0, s32 *, 0x4C)
 
