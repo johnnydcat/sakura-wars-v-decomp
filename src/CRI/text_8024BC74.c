@@ -7304,7 +7304,8 @@ void fn_802519EC(void *arg0) {
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
-void fn_80251C54(void *);s32 fn_80251E80(s32);
+void fn_80251C54(void *);
+s32 fn_80251E80(s32);
 void fn_802532D8(void *,M2C_UNK,s32);
 s32 fn_80253AC8(void);s32 fn_80253C20(s32);s32 fn_80253E64(s32);
 s32 config[8];
@@ -7324,7 +7325,7 @@ config[5]=M2C_FIELD(arg0,s32 *,20);
 config[6]=M2C_FIELD(arg0,s32 *,24);
 config[7]=M2C_FIELD(arg0,s32 *,28);
 cfg=config;
-M2C_FIELD(g,void **,0x3508)=(void *)&lbl_803CFC88;
+M2C_FIELD(g,void **,0x3508)=lbl_803CFC88;
 fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
@@ -9792,13 +9793,13 @@ void fn_80255FE8(s32 arg0) {
 void fn_80256028(s32 arg0);
 #pragma cplusplus reset
 void fn_80256028(s32 arg0) {
-    s32 mode;
+    register s32 mode;
     struct { s32 *p; } entries;
     s32 buffer;
 
-    mode = 4;
     entries.p = (s32 *)(arg0 + 0xAD8);
     buffer = arg0 + 0x380;
+    mode = 4;
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
@@ -13018,7 +13019,7 @@ void fn_8025AF9C(void *arg0) {
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
         s32 p0,p1,p2,p3,p4,p5,p6,p7;
-        s32 prev,cur;
+        s32 cur,prev;
         s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
@@ -13342,7 +13343,7 @@ static inline s16 *VlcFill_8025C00C(s16 *p, u16 v, s32 n) {
 
 static inline s16 *VlcFillPair_8025C00C(s16 *p, s32 len, s32 v, s32 n) {
     s32 j;
-    u16 a = v | (len << 8);
+    u16 a = (u8)v | (len << 8);
     u16 b = (u8)-v | (len << 8);
     for (j = 0; j < n; j++) p[j] = a;
     p += n;
@@ -13359,21 +13360,21 @@ void fn_8025C00C(void) {
 
     for (i = 0; i < 24; i++) *p++ = 0x7F;
     for (i = 16; i >= 11; i--) {
-        v0 = i | 0xB00; v1 = (u8)-i | 0xB00;
+        v0 = (u8)i | 0xB00; v1 = (u8)-i | 0xB00;
         for (j = 0; j < 1; j++) p[j] = v0;
         p++;
         for (j = 0; j < 1; j++) p[j] = v1;
         p++;
     }
     for (i = 10; i >= 8; i--) {
-        v0 = i | 0xA00; v1 = (u8)-i | 0xA00;
+        v0 = (u8)i | 0xA00; v1 = (u8)-i | 0xA00;
         for (j = 0; j < 2; j++) p[j] = v0;
         p += 2;
         for (j = 0; j < 2; j++) p[j] = v1;
         p += 2;
     }
     for (i = 7; i >= 5; i--) {
-        v0 = i | 0x800; v1 = (u8)-i | 0x800;
+        v0 = (u8)i | 0x800; v1 = (u8)-i | 0x800;
         for (j = 0; j < 8; j++) p[j] = v0;
         p += 8;
         for (j = 0; j < 8; j++) p[j] = v1;
@@ -13381,35 +13382,36 @@ void fn_8025C00C(void) {
     }
     q = lbl_804729B0;
     for (i = 0; i < 2; i++) *q++ = 0x7F;
-    m = 4;
-    v0 = m | 0x700; v1 = (u8)-m | 0x700;
+    for(m=4;m>=4;m--) {
+    v0 = (u8)m | 0x700; v1 = (u8)-m | 0x700;
     for (j = 0; j < 16; j++) p[j] = v0;
     p += 16;
     for (j = 0; j < 16; j++) p[j] = v1;
     p += 16;
+    }
     for (i = 3; i >= 3; i--) {
-        v0 = i | 0x500; v1 = (u8)-i | 0x500;
+        v0 = (u8)i | 0x500; v1 = (u8)-i | 0x500;
         for (j = 0; j < 1; j++) q[j] = v0;
         q++;
         for (j = 0; j < 1; j++) q[j] = v1;
         q++;
     }
     for (i = 2; i >= 2; i--) {
-        v0 = i | 0x400; v1 = (u8)-i | 0x400;
+        v0 = (u8)i | 0x400; v1 = (u8)-i | 0x400;
         for (j = 0; j < 2; j++) q[j] = v0;
         q += 2;
         for (j = 0; j < 2; j++) q[j] = v1;
         q += 2;
     }
     for (i = 1; i >= 1; i--) {
-        v0 = i | 0x300; v1 = (u8)-i | 0x300;
+        v0 = (u8)i | 0x300; v1 = (u8)-i | 0x300;
         for (j = 0; j < 4; j++) q[j] = v0;
         q += 4;
         for (j = 0; j < 4; j++) q[j] = v1;
         q += 4;
     }
     for (i = 0; i >= 0; i--) {
-        v0 = i | 0x100;
+        v0 = (u8)i | 0x100;
         for (j = 0; j < 16; j++) q[j] = v0;
         q += 16;
     }
