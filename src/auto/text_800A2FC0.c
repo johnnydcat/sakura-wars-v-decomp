@@ -473,7 +473,7 @@ s32 fn_800AF76C(void *arg0,s32 *arg1) {
 s32 fn_800AFD60(void*,s32*);
 s32 fn_800AFEDC(void*,s32*);
 s32 fn_800B0058(void*,s32*);
-s32 fn_800B01D4();
+s32 fn_800B01D4(void*,s32*);
 s32 fn_800B035C(void*,s32*);
 s32 fn_800B04DC(void*,s32*);
 s32 *fn_800BE5A4(s32*);
