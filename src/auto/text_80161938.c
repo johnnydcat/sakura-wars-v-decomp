@@ -60,6 +60,19 @@ static inline QuatA040 conjugateA040(const QuatA040 *q) {
 }
 static inline void setA040(QuatA040 *q, f32 x, f32 y, f32 z, f32 w) { q->x=x; q->y=y; q->z=z; q->w=w; }
 static inline void assignA040(QuatA040 *q, const QuatA040 *r) { q->x=r->x; q->y=r->y; q->z=r->z; q->w=r->w; }
+void fn_80171F90(void *, void *, void *, void *);
+void fn_801720E0(void *, void *, void *, void *);
+void fn_80171598(void *, void *, void *, void *);
+static inline void GetPosRot80170570(void *arg0, void *arg1, void *pos, void *rot) {
+    u32 flags = M2C_FIELD(arg0, u32 *, 4);
+    if (flags & 0x80) {
+        fn_80171F90(arg0, arg1, pos, rot);
+    } else if ((flags & 0x100) || (flags & 0x200)) {
+        fn_801720E0(arg0, arg1, pos, rot);
+    } else {
+        fn_80171598(arg0, arg1, pos, rot);
+    }
+}
 extern void *lbl_8056FFE8;
 void *fn_8019F284(void *, s32);
     typedef struct {
@@ -769,7 +782,7 @@ s32 fn_8016281C(void *arg0) {
     u32 key;
     s32 flag;
     s32 state;
-    u32 n;
+    u8 *found;
 
     res = GetResource2816(arg0, 0);
     {
@@ -897,23 +910,28 @@ s32 fn_8016281C(void *arg0) {
         }
     }
     }
-    n = GetStageCount2816();
-    if (n >= 2) {
-        state = fn_8019F8C0((u8 *)arg0 + 0x34);
-        flag = 1;
-        if (state == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
-            flag = 0;
+    {
+        u32 n;
+        found = FindStageEntry2816();
+        n = found ? M2C_FIELD(found, u32 *, 4) : 0;
+        if (n >= 2) {
+            state = fn_8019F8C0((u8 *)arg0 + 0x34);
+            flag = 1;
+            if (state == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
+                flag = 0;
+            }
+            if (flag) {
+                M2C_FIELD(arg0, s32 *, 0x1F0) = 1;
+                M2C_FIELD(arg0, s32 *, 0x1F4) = 1;
+                M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
+            }
         }
-        if (flag) {
-            M2C_FIELD(arg0, s32 *, 0x1F0) = 1;
-            M2C_FIELD(arg0, s32 *, 0x1F4) = 1;
-            M2C_FIELD(arg0, s32 *, 0x1F8) = 1;
+        found = FindStageEntry2816();
+        list = found ? M2C_FIELD(found, u32 **, 8) : NULL;
+        key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
+        for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < n; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
+            if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
         }
-    }
-    list = GetStageList2816();
-    key = M2C_FIELD(lbl_8056FF68, u32 *, 8);
-    for (M2C_FIELD(arg0, u32 *, 0x1C4) = 0; M2C_FIELD(arg0, u32 *, 0x1C4) < n; M2C_FIELD(arg0, u32 *, 0x1C4)++) {
-        if (key == list[M2C_FIELD(arg0, u32 *, 0x1C4)]) break;
     }
     M2C_FIELD(arg0, u32 *, 0x1C8) = list[M2C_FIELD(arg0, u32 *, 0x1C4)];
     return 1;
