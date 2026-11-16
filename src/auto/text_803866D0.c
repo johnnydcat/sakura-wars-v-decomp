@@ -18390,7 +18390,7 @@ s32 fn_803AA360(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) {
 #pragma global_optimizer on
 s32 fn_803AA400(void *arg0, const void *arg1) {
 #pragma dont_inline on
-s32 fn_803A9C20(s32,s32,s32,const u8*,s32);
+s32 fn_803A9C20();
 u8 buffer[0x4000];
 u32 state[28];
 s32 i;
