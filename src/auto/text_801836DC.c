@@ -306,9 +306,8 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
     u32 index;
-    void *prev = M2C_FIELD(p, void **, 0x1BC);
     void *list = M2C_FIELD(p, void **, 0x21C);
-    M2C_FIELD(p, void **, 0x1C0) = prev;
+    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
     if (list == NULL) {
         next = NULL;
     } else {
@@ -25519,7 +25518,7 @@ void fn_80362410(void*,s32,s32);
 M2C_UNK fn_80362950(s32); M2C_UNK fn_80362968(s32);
 void fn_8036FED8(s32,s32);
 DrawQuad v;
-u32 colors[2];
+struct { u32 value[2]; } palette;
 u32 a,b,c,d,e,f,g,h,j,k,l,m;
 u32 *table,*color;
 s32 i,n;
@@ -25538,9 +25537,9 @@ fn_8036FED8(M2C_FIELD(arg0,s32*,0x7C),1);fn_80362968(lbl_805709A0);
 left=lbl_805736E0+M2C_FIELD(arg0,f32*,0x84);
 top=lbl_805736E4+M2C_FIELD(arg0,f32*,0x88);
 right[0]=lbl_805736EC+left;bottom[0]=lbl_805736E0+top;
-colors[0]=lbl_805736D8;colors[1]=lbl_805736DC;
+palette.value[0]=lbl_805736D8;palette.value[1]=lbl_805736DC;
 step[0]=lbl_805736E8;
-color=colors;i=0;
+color=palette.value;i=0;
 do {
 z=M2C_FIELD(arg0,f32*,0xA0);y0=10.0f*(f32)i+top;y1=10.0f*(f32)i+bottom[0];
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
