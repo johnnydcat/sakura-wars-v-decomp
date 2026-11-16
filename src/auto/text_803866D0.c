@@ -7432,7 +7432,7 @@ void *fn_8039C840(void);
 f64 fn_80223C80(f64);
 void fn_80346570(void *,f32,f32,f32,f32);
 M2C_UNK fn_80346660(u8 *,f32,f32,f32,f32,f32,f32);
-M2C_UNK GXSetProjection(u8 *,s32);
+M2C_UNK fn_80316EE0(u8 *,s32);
 f32 x,y,aspect,near,far,angle,ox,oy,sx,sy;
 f32 *p;
 fn_8039C840();
@@ -7442,23 +7442,22 @@ if(arg0) {
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
-{f32 ty; f32 tx;
- {f32 k4;
-  k4=lbl_8056FBC4;
-  sy=k4*p[19]; sx=p[20]*lbl_8056FBC8;
-  tx=p[10]; ty=p[11];
+{f32 tx=p[10]; f32 ty=p[11];
+ {f32 k19, k4;
+  k4=lbl_8056FBC4; k19=p[19];
+  sy=k4*k19; sx=p[20]*lbl_8056FBC8;
   ox=lbl_805759B4-(lbl_805759C4-k4/x);
   oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
  }
  x=ty/sx; y=tx/sy;}
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
-GXSetProjection((u8*)lbl_8056DF30,0);
+fn_80316EE0((u8*)lbl_8056DF30,0);
 } else {
 f32 z=lbl_805759B0;
 f32 a=lbl_8056FBBC;
 fn_80346660((u8*)lbl_8056DEF0,z,y,z,x,lbl_8056FBB8,a);
-GXSetProjection((u8*)lbl_8056DEF0,1);
+fn_80316EE0((u8*)lbl_8056DEF0,1);
 }
 }
 
@@ -9618,13 +9617,15 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
         idx = j;
       }
       {
-        u16 raw = ((u16 *) arg2)[idx];
-        u32 v = (u16) __lhbrx(&raw, 0);
+        u32 v;
+        u16 raw;
         u32 b;
         u32 g;
         u32 r;
         u8 a;
         u16 out;
+        raw = ((u16 *) arg2)[idx];
+        v = (u16) __lhbrx(&raw, 0);
         a = -((v >> 15) & 1);
         r = ((v >> 7) & 0xF8) | 3;
         g = ((v >> 2) & 0xF8) | 3;
@@ -15565,7 +15566,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma push
 #pragma auto_inline off
 #pragma push
-#pragma peephole off
+#pragma peephole on
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 b, a, c, d, f, e, g, h;
