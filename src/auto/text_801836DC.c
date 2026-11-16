@@ -8647,13 +8647,12 @@ void fn_80193AE8(s32 arg0) {
 #pragma cplusplus on
 extern "C" void *fn_80193AF0(void *arg0) {
  extern u8 lbl_804058A8[];
- extern f32 lbl_80573438;
  Obj80193AF0 *obj = (Obj80193AF0 *)arg0;
  u8 *p;
  f32 v;
  fn_801BE204(arg0);
  p=lbl_804058A8;
- v=lbl_80573438;
+ v=0.0f;
  obj->vptr=p;
  obj->stateVptr=p+0x38;
  obj->id=0x4E544445;
@@ -10514,13 +10513,13 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
         ((ActorVt *) temp)->v44(2, 1, -1);
     }
     #pragma cplusplus reset
-    arg1 = fn_801B3700(temp, arg1, -1, 0);
-    if (arg1 == NULL) {
+    arg2 = fn_801B3700(temp, arg1, -1, 0);
+    if (arg2 == NULL) {
         return;
     }
-    fn_801B3040(arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
-    fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
-    M2C_FIELD(arg1, u32 *, 0xE8) |= 3;
+    fn_801B3040(arg2, M2C_FIELD(temp, s32 *, 0x90), arg3);
+    fn_8039E270((u8 *) arg2 + 0x114, (s32) sp8);
+    M2C_FIELD(arg2, u32 *, 0xE8) |= 3;
 }
 #pragma opt_propagation reset
 
@@ -13543,8 +13542,8 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     s32 zero;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
-    f = lbl_80573508;
     str = lbl_803C2878;
+    f = lbl_80573508;
     zero = 0;
     flags |= 2;
     M2C_FIELD(arg0, s32 *, 0x64) = arg1;
@@ -25868,15 +25867,15 @@ fn_8036EEEC((s32)context,fn_8035EB38(M2C_FIELD(camera,void**,0x24)),&pos,(u8*)ar
 f32 minimum, depth, vertical, horizontal;
 f32 depthOffset, baseDepth, yOffset, yValue, xOffset, xValue;
 xValue=M2C_FIELD(arg0,f32*,0x84);
-xOffset=lbl_80573714;
+xOffset=40.0f;
 yValue=M2C_FIELD(arg0,f32*,0x88);
 xValue-=xOffset;
 horizontal=xValue;
-yOffset=lbl_80573718;
-minimum=lbl_805736C0;
+yOffset=24.0f;
+minimum=0.0f;
 yValue-=yOffset;
 vertical=yValue;
-baseDepth=lbl_805736E4;
+baseDepth=2.0f;
 depthOffset=M2C_FIELD(arg0,f32*,0xA0);
 M2C_FIELD(arg0,f32*,0x84)=horizontal;
 depth=baseDepth+depthOffset;
@@ -26457,7 +26456,7 @@ void fn_801B8538(s32 arg0) {
     void *other;
     struct Pointer {void *p;} q;
     void *posQ;
-    void *posOther;
+
     void *mp;
     void *src;
     u32 flags, mask;
@@ -26721,15 +26720,15 @@ blockB:
         other = fn_8019F630((u8 *) lbl_8056FFBC + 0x64, 0);
         fn_801C8D28(other);
         other=(u8*)other+0x29C;
-        posOther=other;
-        f30 = f30 < fn_80377728(posQ,posOther) ? f30 : fn_80377728(posQ,posOther);
+        other=other;
+        f30 = f30 < fn_80377728(posQ,other) ? f30 : fn_80377728(posQ,other);
         M2C_FIELD(M2C_FIELD(self, void **, 0x8C), f32 *, 0x2FE4) = lbl_80573748 * f30;
-        ((void (*)(struct V4 *, const void *, const void *))fn_803A1240)(&result5, (struct V4 *) (posQ), posOther);
+        ((void (*)(struct V4 *, const void *, const void *))fn_803A1240)(&result5, (struct V4 *) (posQ), other);
         pos = result5;
         fn_803A1100((struct Quat *) &pos, (struct Quat *) &pos);
         ((void (*)(struct V4 *, const void *, f32))fn_803A12B0)(&result6, &pos, M2C_FIELD(M2C_FIELD(self, void **, 0x8C), f32 *, 0x2FE4));
         offset = result6;
-        ((void (*)(struct V4 *, const void *, const void *))fn_803A11D0)(&result7, (struct V4 *) (posOther), &offset);
+        ((void (*)(struct V4 *, const void *, const void *))fn_803A11D0)(&result7, (struct V4 *) (other), &offset);
         sum = result7;
         pos.x=sum.x; pos.y=sum.y; pos.z=sum.z; pos.w=sum.w;
         manager=lbl_8056FFBC;
@@ -26743,7 +26742,7 @@ blockB:
         closest.y = closest.y - pos.y;
         closest.z = closest.z - pos.z;
         fn_803A1100((struct Quat *) &closest, (struct Quat *) &closest);
-        ((void (*)(struct V4 *, const void *, const void *))fn_803A1240)(&result8, (struct V4 *) ((u8*)q.p+0x29C), posOther);
+        ((void (*)(struct V4 *, const void *, const void *))fn_803A1240)(&result8, (struct V4 *) ((u8*)q.p+0x29C), other);
         sep = result8;
         seg.x=sep.x; seg.y=sep.y; seg.z=sep.z; seg.w=sep.w;
         fn_803A1100((struct Quat *) &seg, (struct Quat *) &seg);
@@ -34419,7 +34418,7 @@ extern const struct Quat lbl_803C4928;
 u8 query[0x88],ray[0x88],capsule[0x88];CapsuleCA56C shape;SphereC92AC sphere;u32 flags[5];RayCA56C first,second;
 struct V4 delta;struct Quat dir,a,b;
 struct V4 neg,sum,diff,added;struct V4 *dest;
-void *world,*sub,*hit;void *hit2;s32 id,ang,raw;BOOL mode;f32 scale,lift,radius,dx,dz;
+void *world,*sub,*hit;void *hit2;s32 id,ang,raw;BOOL mode;f32 scale,lift,radius,dx,dz;BOOL test;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
@@ -34450,13 +34449,10 @@ first.start.x=((struct V4*)pointArg)->x;first.start.z=((struct V4*)pointArg)->z;
 first.delta.x=delta.x;first.delta.y=delta.y;first.delta.z=delta.z;first.delta.w=delta.w;
 *(RayCA56C*)ray=first;M2C_FIELD(ray,s32*,0x40)=4;fn_8006063C(ray+0x4C,ray);
 world=M2C_FIELD(lbl_8056FFBC,void**,0x60);sub=world;if(world)sub=(u8*)world+0x104;
-{BOOL test;
-test=fn_80060E00((u8*)world+0x48,sub,ray,flags,1)!=0;
-sum=V4_Add((struct V4*)pointArg,&delta);
+sum=V4_Add((struct V4*)pointArg,(test=fn_80060E00((u8*)world+0x48,sub,ray,flags,1)!=0,&delta));
 V4_CopyFloats((struct V4*)&second.start,&sum);
 second.start.y+=test?lbl_805738C0:lbl_805738C8;
 second.delta.x=lbl_805738BC;second.delta.y=test?lbl_805738CC:lbl_805738D0;second.delta.z=lbl_805738BC;second.delta.w=lbl_805738C0;
-}
 *(RayCA56C*)ray=second;M2C_FIELD(ray,s32*,0x40)=4;fn_8006063C(ray+0x4C,ray);
 fn_80175364(flags,1);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
 world=M2C_FIELD(lbl_8056FFBC,void**,0x60);sub=world;if(world)sub=(u8*)world+0x104;
