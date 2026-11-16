@@ -6177,6 +6177,7 @@ s32 cbarg;
 s32 *base,*last,*latest;
 CriTimeRecord76504 *rec;
 s32 mask;
+mask=flags;
 state=M2C_FIELD(self,u8**,0x2068);decoder=M2C_FIELD(state,void**,0);packet=state+0x14;
 M2C_FIELD(self,s32*,0x3908)=0;
 fn_802581E4(decoder,M2C_FIELD(self,s32*,0x3904),M2C_FIELD(self,s32*,0x3900));
@@ -6198,7 +6199,7 @@ if(result)return result;
 if(*status==-2)return 0;
 *status=fn_80257EB0(decoder,packet);
 if(*status)return fn_80272BE8((s32)self,0xff000f05);
-feature=flags&0x40;
+feature=mask&0x40;
 if(feature&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4))){*status=-2;return 0;}
 mode=M2C_FIELD(packet,s32*,0x18);
 if(mode==1)M2C_FIELD(state,s32*,0xfc)=0;
@@ -6224,7 +6225,7 @@ if(M2C_FIELD(self,s32*,0x88)&&M2C_FIELD(self,s32*,0xf4)!=-1)codec=M2C_FIELD(self
 time=fn_80276C7C((u8*)self+0xd98,(u8*)other+0xa0,packet,&queue,changed,&outTime,codec);
 }
 M2C_FIELD(state,s64*,0x100)=outTime;
-if(!(flags&M2C_FIELD(state,s32*,8)))return 0;
+if(!(mask&M2C_FIELD(state,s32*,8)))return 0;
 fn_80276F54(self,packet,M2C_FIELD(state,s32*,0x98));
 mask=M2C_FIELD(state,s32*,0x98);
 enabled=fn_8027E748((s32)self,0x34);
@@ -6249,8 +6250,7 @@ fn_8027E608((s32)self,0x34,1);enabled=1;
 }
 }
 if(enabled==1)fn_802775AC(self,packet,time,mask);
-rec=(CriTimeRecord76504*)((u8*)self+0xda8);rec++;
-base=rec->v;
+base=((CriTimeRecord76504*)((u8*)self+0xda8)+1)->v;
 if(!base[0]){
 b=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);((s32*)&b)[6]=0;
 fn_8027F824((s32*)&b,&n1,&n2);
@@ -6382,8 +6382,10 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
             if (end < start) {
                 end += 0x400;
             }
-            for (i = start + 1; i < end; i++) {
+            i = start + 1;
+            while (i < end) {
                 ring[i % 64].a = -1;
+                i++;
             }
         }
     }
@@ -6712,11 +6714,11 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     oldW=(self->w+15)/16*16;
     oldH=(self->h+15)/16*16;
     sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
-    count = self->count;
-    out = self->out;
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
     arg2=H*((W+31)/32*32)+(H/2)*((W/2+31)/32*32)*2+32;
+    count = self->count;
+    out = self->out;
     width=*(struct DimValue*)&W; height=*(struct DimValue*)&H;
     if (arg2 * 2 > sizeA * 2) {
         return fn_80272BE8((s32)self, 0xFF000F17);
@@ -7908,7 +7910,6 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 *t = (s32 *)(arg0 + 0x38F8);
-    s32 zero;
     s32 addr;
     s32 i;
 
@@ -7923,8 +7924,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     if (count < M2C_FIELD(arg0, s32 *, 0x30) + 3) {
         return fn_80272BE8(arg0, 0xFF000F1D);
     }
-    zero = 0;
-    t[4] = zero;
+    t[4] = 0;
     t[0] = base;
     t[1] = count;
     t[2] = stride;
@@ -7934,7 +7934,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     for (i = 0; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
-        t[6] = zero;
+        t[6] = 0;
         t += 2;
     }
     return 0;
@@ -8805,9 +8805,9 @@ status_done:
                         temp_r28 = 0;
                         if ((s32) M2C_FIELD(arg0,s32*,0x980) == 0) {
                             if (fn_8027BAC8((s32)arg0) != 0) {
-                                u32 count = M2C_FIELD(arg0,s32*,0x984) + 1;
+                                u32 count = M2C_FIELD(arg0,s32*,0x984);
                                 M2C_FIELD(arg0,s32*,0x980) = 1;
-                                M2C_FIELD(arg0,s32*,0x984) = count;
+                                M2C_FIELD(arg0,s32*,0x984) = count + 1;
                                 temp_r28 = fn_8027AD7C(arg0, M2C_FIELD(arg0,s32*,0x980));
                             }
                         } else if (fn_8027BD80((s32)arg0) != 0) {
@@ -12457,6 +12457,7 @@ lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8);
 return lbl_8048A000;
 }
 
+#pragma opt_dead_code reset
 #pragma pop
 #pragma cplusplus off
 void fn_802812E0(void *arg0);
