@@ -6239,8 +6239,9 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     fn_803B0320((s32) obj, fv);
     fn_800138F0(arg0, fn_8000FBD0());
     tbl = *(Tbl7 *) lbl_803B6F50;
+    p = tbl.w;
     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = id;
-    for (p = tbl.w; *p; ++p) {
+    for (; *p; ++p) {
         if (fn_8021C530(arg2, *p) == 0) {
             M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 1;
             break;
@@ -39641,6 +39642,10 @@ void fn_80060E00(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80060E50(arg0);
 }
 
+static inline u32 TableCount80060E50(void *self) {
+    return M2C_FIELD(M2C_FIELD(self,void**,8),u32*,0);
+}
+
 static inline void *SavedNode80060E50(void *self, void *group, u32 i) {
     void *node;
     if (i == M2C_FIELD(self,u32*,0x10)) {
@@ -40368,13 +40373,14 @@ return 1;
 
 #pragma push
 #pragma opt_propagation off
+#pragma opt_common_subs off
 s32 fn_80062138(void *arg0,void *arg1,s32 arg2,void *arg3) {
 s32 fn_8035F214(s32,void *,void *,s32);
 s32 fn_8035F198(void);
 f32 fn_803A10FC(void *,void *);
-void *const owner=arg1;
+extern const f32 lbl_805716F0;
+void *owner=arg1;
 s32 handle;
-s32 filter;
 void *next;
 void *shape=arg0;
 void *p;
@@ -40382,6 +40388,7 @@ void *after;
 void *head=arg3;
 f32 sphere[8];
 Vec4_80048EF0 copy,tmp;
+s32 filter;
 handle=M2C_FIELD(owner,s32*,0x30);
 if(!handle) return 0;
 sphere[0]=M2C_FIELD(shape,f32*,0);
@@ -40402,7 +40409,7 @@ next=M2C_FIELD(p,void**,0x80);
 fn_803A1240(&tmp,shape,p);
 copy=tmp;
 M2C_FIELD(p,f32*,0x74)=fn_803A10FC((u8*)p+0x10,&copy);
-if(filter && !(M2C_FIELD(p,f32*,0x74)>0.0f)) {
+if(filter && !(M2C_FIELD(p,f32*,0x74)>lbl_805716F0)) {
 if(!M2C_FIELD(p,void**,0x7C)) {
 next=M2C_FIELD(p,void**,0x80);
 if(next) {
