@@ -9879,10 +9879,6 @@ s32 fn_802869F0(void *arg0) {
 #pragma cplusplus off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
-static inline void ShearRow802869F8(s32 *row, s32 w, s32 h) {
-    row[1] = w * row[2] + (h + row[1]);
-    row[3] = row[3] - w;
-}
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
     s32 temp_r10;
