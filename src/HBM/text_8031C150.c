@@ -2068,8 +2068,8 @@ void OSSetAlarmUserData(void *,s32);
     s32 d,c,b,a,probe,index,k,j,i;
     void *pane;
     s32 (*callback)(s32,s32);
-     const f32 *pool;
      u8 *strings;
+     const f32 *pool;
 void **names;
      pool=lbl_803D80A8;
      strings=lbl_80422F60;
@@ -3872,6 +3872,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     u8 *p;
     s32 *table;
     void *r;
+    void *(*fn)(void *, void *, s32);
     u16 i;
 
     i = 0;
@@ -3880,8 +3881,8 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
         p += table[i];
         if (p[0x15] == 0) {
-            void **vt = *arg1;
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(vt, void **, 0x3C))(arg1, p, arg2);
+            fn = (void *(*)(void *, void *, s32))((void **)(*arg1))[15];
+            r = fn(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -3890,8 +3891,8 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
                 fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
             }
         } else {
-            void **vt = *arg1;
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(vt, void **, 0x40))(arg1, p, arg2);
+            fn = (void *(*)(void *, void *, s32))((void **)(*arg1))[16];
+            r = fn(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
