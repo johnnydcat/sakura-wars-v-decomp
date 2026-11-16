@@ -2861,6 +2861,12 @@ static inline void selectOrDefault50234(void *self, void *target) {
     }
 }
 
+#pragma push
+#pragma opt_lifetimes off
+static inline s32 Mismatch454_80150234(void *obj, void *state) {
+    return M2C_FIELD(obj, u32 *, 0x454) != M2C_FIELD(state, u32 *, 0x8);
+}
+
 extern "C" s32 fn_80150234(void *arg0) {
     s32 fn_80188764(void);
     void fn_80151718(void *);
@@ -2876,7 +2882,7 @@ extern "C" s32 fn_80150234(void *arg0) {
     extern s32 lbl_8056FFE8;
     s32 fn_8019F8C0(s32);
     extern const f32 lbl_80572F68, lbl_80572F6C, lbl_80572F78, lbl_80572F7C;
-    extern void *lbl_8056FFBC, *lbl_8056FF68, *lbl_8056FF88, *lbl_8056FF40;
+    extern void *lbl_8056FF40, *lbl_8056FF68, *lbl_8056FF88, *lbl_8056FFBC;
     u32 cur;
     int dir;
     s32 locked;
@@ -3043,6 +3049,7 @@ extern "C" s32 fn_80150234(void *arg0) {
     fn_8019C7D0(lbl_8056FF88, next, 0);
     return 1;
 }
+#pragma pop
 
 #pragma cplusplus off
 
