@@ -573,11 +573,12 @@ return 0;
 typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
+typedef struct CriReadSlot { u8 state; u8 unk1; u8 kind; u8 unk3[0x61]; } CriReadSlot;
 static inline s32 ReadSlotBusy(u8 *slots) {
-   s32 i, j; u8 *slot;
-  slot=slots;
+   s32 i; CriReadSlot *slot;
+  slot=(CriReadSlot *)slots;
     for(i=0;i<40;i++) {
-  if((s32)slot[i*0x64]==1 && (s32)slot[i*0x64+2]==2) return 1;
+  if((s32)slot[i].state==1 && (s32)slot[i].kind==2) return 1;
  }
   return 0;
 }
@@ -8855,7 +8856,7 @@ void fn_80245CF0(void);
 #pragma peephole 3
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *const state = &lbl_80460E38;
+    register HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
