@@ -3884,6 +3884,7 @@ s32 fn_80235B18(void *arg0) {
 }
 
 #pragma opt_common_subs off
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_80235B20(void *arg0);
 #pragma cplusplus reset
