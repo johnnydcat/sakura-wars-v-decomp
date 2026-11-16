@@ -4527,6 +4527,14 @@ void fn_803634E4(s32 arg0) {
 #pragma use_lmw_stmw on
 #pragma push
 #pragma opt_lifetimes on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma push
+#pragma opt_lifetimes on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma push
+#pragma opt_lifetimes on
 void fn_803634F0(s32 arg0,s32 low,s32 high) {
 SortEntry803634 *a=(SortEntry803634*)arg0;
 u64 pivot=a[low+(high-low)/2].key;
@@ -4550,8 +4558,6 @@ if(!less) j--;
 if(low<j) fn_803634F0(arg0,low,j);
 if(i<high) fn_803634F0(arg0,i,high);
 }
-
-void fn_803634F0();
 
 void fn_8036365C(s32 arg0, s32 arg1) {
     
