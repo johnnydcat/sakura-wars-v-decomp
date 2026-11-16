@@ -4498,7 +4498,8 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
  dst=(f32*)record; src=(f32*)source;
- for(j=0;j<4;j++)dst[j]=src[j];
+ dst[0]=src[0];
+ for(j=1;j<4;j++)dst[j]=src[j];
  dst=(f32*)(record+16); src=(f32*)(source+16);
  for(j=0;j<4;j++)((s32*)dst)[j]=((s32*)src)[j];
  dst=(f32*)(record+32); src=(f32*)(source+32);
@@ -10444,8 +10445,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -17798,15 +17799,14 @@ void fn_800C59B0(void *arg0) {
     s32 v;
     struct ValueRef {s32 v;} valueRef;
     s32 w;
-    u8 *self=arg0;
+    void *self;
     u32 pairOffset;
 
     row = 4;
-    if (M2C_FIELD(self, void **, 0x14) == 0) {
+    if (M2C_FIELD(arg0, void **, 0x14) == 0) {
         return;
     }
-    i = 0;
-    while ( i < M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x14), void **, 0x14), u32 *, 0x10)) {
+    for (self = arg0, i = 0; i < M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x14), void **, 0x14), u32 *, 0x10); i++) {
         obj = ScnElemC59B0(M2C_FIELD(self, void **, 0x14), i);
         for (j = 0, pairOffset = 0; j < M2C_FIELD(M2C_FIELD(obj, void **, 0x14), u32 *, 0x30); j++, pairOffset+=8) {
             if (M2C_FIELD(M2C_FIELD(obj, void **, 0x14), s32 *, 0x40) != 0) {
@@ -17831,7 +17831,6 @@ void fn_800C59B0(void *arg0) {
                 row += 2;
             }
         }
-        i++;
     }
     idx = M2C_FIELD(self, s32 *, 0x48);
     if (idx < 0) {
