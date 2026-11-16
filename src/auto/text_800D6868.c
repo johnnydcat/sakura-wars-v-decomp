@@ -4117,7 +4117,7 @@ void *fn_800D6868(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
-static inline void MenuClearPadsD6918(void *self, s32 next, void **pads) {
+static inline void MenuClearPadsD6918(s32 next, void **pads, void *self) {
     M2C_FIELD(self, s32 *, 0x4C) = next;
     M2C_FIELD(pads[0], s32 *, 0x40) = 0;
     M2C_FIELD(pads[1], s32 *, 0x40) = 0;
