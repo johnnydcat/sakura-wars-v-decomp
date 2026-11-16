@@ -12718,9 +12718,13 @@ f32 fn_8039ECE0(const void *arg0, s32 arg1) {
 typedef struct Curve8039EDB4 { u16 f0; u16 f2; u32 f4; u32 f8; } Curve8039EDB4;
 typedef const Curve8039EDB4 *CurveArg8039EDB4;
 f32 fn_8039EDB4(CurveArg8039EDB4, s32, f32, f32);
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline f32 CurveEval8039EF84(s32 curve, s32 input, f32 time, f32 scale) {
     return fn_8039EDB4((CurveArg8039EDB4)curve, input, time, scale);
 }
+#pragma pop
 f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma dont_inline on
  extern f32 lbl_80575BA8,lbl_80575BAC;
@@ -12845,8 +12849,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- s32 idx=index.value;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,idx,t,s);
+ if(curve) *arg0+=CurveEval8039EF84(curve,index.value,t,s);
  }
  curves++; values++;
  }
