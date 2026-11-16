@@ -667,11 +667,11 @@ static inline void PushBack80326(s32 list, void *node) { s32 sp8; int fn_803311B
 #pragma push
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
+#pragma cplusplus on
+extern "C" {
 void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 fn_803427D0(s32,s32);
-int fn_803311B0();
 extern u8 lbl_80423E68[];
-void *end;
 s32 offset;
 u8 *entries;
 s32 i;
@@ -694,13 +694,15 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-end=(u8*)arg0+0x10;
-fn_803311B0((u8*)arg0+0xC,&end,insert);
+It80326 iter((u8*)arg0+0x10);
+fn_803311B0((s32)((u8*)arg0+0xC),&iter,insert);
 }
 }
 }
 return arg0;
 }
+}
+#pragma cplusplus reset
 #pragma opt_lifetimes reset
 #pragma cplusplus off
 #pragma cplusplus off
@@ -892,7 +894,6 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
 s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  void *fn_80326E60(u32,void*,Resource80326*);
  void fn_8032A530(u8*,u8*);
- void *head=arg1;
  Resource80326 res;
  void *parent, *last;
  s32 group, depth;
@@ -900,11 +901,13 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  s32 i;
  void *node, *p;
  s32 tag;
- if(!fn_803251B0(head,0x524C5954))return 0;
+ struct { void *data; } header;
+ header.data=arg1;
+ if(!fn_803251B0(header.data,0x524C5954))return 0;
  res.a=0;res.b=0;res.c=0;res.d=arg2;
  parent=0;last=0;group=0;depth=0;i=0;
- block=(u8*)head+M2C_FIELD(head,u16*,0xC);
- for(;i<M2C_FIELD(head,u16*,0xE);i++,block+=M2C_FIELD(block,u32*,4)){
+ block=(u8*)arg1+M2C_FIELD(arg1,u16*,0xC);
+ for(;i<M2C_FIELD(arg1,u16*,0xE);i++,block+=M2C_FIELD(block,u32*,4)){
  tag=*(s32*)block;
  switch(tag){
  case 'lyt1':
@@ -1677,12 +1680,10 @@ u8 *fn_80328CA0(BitObj *arg0) {
 
 #pragma push
 s32 fn_80328CC0(void *arg0) {
-    s32 base;
     u32 v;
 
     v = M2C_FIELD(arg0, u32 *, 0x4C);
-    base = M2C_FIELD(arg0, s32 *, 0x58);
-    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (base + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
+    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
 }
 #pragma pop
 
