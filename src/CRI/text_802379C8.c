@@ -4854,23 +4854,23 @@ void fn_8023B1D0();
 #pragma cplusplus off
 void fn_8023B1D0();
 #pragma cplusplus reset
-void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2) {
+void fn_8023B1D0(void *arg0, s32 arg1, s32 arg2) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  s32 first,second,total;
  if(arg0!=0) {
  memset((void *)arg0,0,0x2C);
- M2C_FIELD(arg0,s32 *,0x10)=0;
  M2C_FIELD(arg0,s32 *,4)=arg1;
+ M2C_FIELD(arg0,s32 *,0x10)=0;
  first=M2C_FIELD(*(void **)arg1,s32 (**)(s32,s32),0x24)(arg1,0);
  second=M2C_FIELD(*(void **)arg1,s32 (**)(s32,s32),0x24)(arg1,1);
  total=second+first;
  M2C_FIELD(arg0,s32 *,0x18)=total/4;
+ M2C_FIELD(arg0,s32 *,0x14)=total;
  M2C_FIELD(arg0,s32 *,0x24)=0;
  M2C_FIELD(arg0,s32 *,0x1C)=0;
  M2C_FIELD(arg0,s32 *,0x20)=0;
  M2C_FIELD(arg0,s32 *,0x28)=0;
  M2C_FIELD(arg0,s32 *,0)=1;
- M2C_FIELD(arg0,s32 *,0x14)=total;
  }
 }
 #pragma scheduling reset
