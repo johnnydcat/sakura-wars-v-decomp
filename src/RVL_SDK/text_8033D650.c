@@ -2,13 +2,13 @@
 #include "common.h"
 typedef struct { char shutdown[52]; char suspend[52]; char sync[64]; } OSNetMessages;
 typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
-static char s_message_804EDC40[0x100];
-static char s_rBuf_804EDD40[0x100];
-static char s_wBuf_804EDE40[0x100];
 u8 lbl_804E8200[0x15E0] = {0};
 u8 lbl_804E97E0[0x30] = {0};
 f64 lbl_804E9810[4] = {0};
 f64 lbl_804E9830[4] = {0};
+static char s_message_804EDC40[0x100];
+static char s_rBuf_804EDD40[0x100];
+static char s_wBuf_804EDE40[0x100];
 #pragma push
 #pragma pool_data on
 static M2C_UNK Control_804EF140[100] = {0};
@@ -2416,6 +2416,10 @@ extern f32 lbl_8056F81C,lbl_8056F830,lbl_8056F848,lbl_8056F894;
 extern u32 lbl_8056F820,lbl_8056F824,lbl_8056F828,lbl_8056F82C,lbl_80570650,lbl_80570654;
 extern u8 lbl_80570664,lbl_8057067A,lbl_8057067B,lbl_8057067C,lbl_8057067D,lbl_8057067E;extern u16 lbl_80570678;
 extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_805754F8,lbl_805754FC;extern f64 lbl_805754E0;
+extern u8 lbl_804E8200[];
+extern u8 lbl_804E97E0[];
+extern f64 lbl_804E9810[];
+extern f64 lbl_804E9830[];
 
     u8 *var_r19;
     f32 temp_f0;
