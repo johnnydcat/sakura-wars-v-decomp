@@ -354,12 +354,6 @@ static inline void SetEightPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *
 
 
 #pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline f32 MulF32_8032D680(f32 a, f32 b) { return a * b; }
-#pragma pop
-
-#pragma push
 #pragma sdata2_threshold 0
 #pragma push
 #pragma cplusplus on
