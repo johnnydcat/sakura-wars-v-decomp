@@ -18218,6 +18218,20 @@ return valid;
 }
 #pragma pop
 
+static inline s32 ParseHdrA9C20(s32 state, u32 hdr) {
+    u32 kind, low;
+    s32 num;
+
+    num = (hdr >> 16) & 255;
+    kind = hdr & 0x7F000000;
+    low = hdr & 65535;
+    M2C_FIELD(state, s32 *, 0x64) = kind;
+    M2C_FIELD(state, u32 *, 0x6C) = low;
+    if (!num) num = 256;
+    M2C_FIELD(state, s32 *, 0x68) = num;
+    return num;
+}
+
 #pragma scheduling 750
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
