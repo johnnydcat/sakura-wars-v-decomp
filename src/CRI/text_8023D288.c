@@ -9673,10 +9673,10 @@ static inline void SetLoop80247EFC(s32 h, u32 addr, u32 end, u32 mid) {
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
-Ret80247EFC fn_80247EFC(s32 arg0, s32 arg1);
+Ret80247EFC fn_80247EFC();
 #pragma cplusplus reset
 #pragma cplusplus off
-Ret80247EFC fn_80247EFC(s32 arg0, s32 arg1);
+Ret80247EFC fn_80247EFC();
 #pragma cplusplus reset
 #pragma opt_propagation off
 Ret80247EFC fn_80247EFC(s32 arg0, s32 arg1) {
