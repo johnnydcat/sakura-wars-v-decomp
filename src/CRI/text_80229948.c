@@ -1799,14 +1799,18 @@ extern S8044E4F0 lbl_8044E4F0;
 #pragma optimization_level 4
 #pragma push
 #pragma opt_common_subs reset
+#pragma global_optimizer off
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
+    extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = &lbl_8044E4F0;
+    struct { S8044E4F0 *p; } base;
     s32 n;
 
+    base.p = p;
     p->name = lbl_803CA768;
-    n = p->count;
+    n = base.p->count;
     if (n == 0) {
         memset(p->a, 0, 0x340);
         memset(p->b, 0, 0x400);
@@ -2523,9 +2527,7 @@ loop_84:
             lbl_8044ED74 = 0;
             return lbl_8044ED6C;
         }
-        temp_r0_11 = var_r4 * 2;
-        var_r4 += 1;
-        var_r28[var_r4-1] = (s16) var_r7;
+        var_r28[var_r4++] = (s16) var_r7;
         lbl_8044ED60 = var_r4;
 block_97:
         if (var_r4 >= (s32) M2C_FIELD(temp_r30,s32*,0x8)) {
