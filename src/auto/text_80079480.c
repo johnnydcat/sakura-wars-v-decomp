@@ -780,6 +780,7 @@ void fn_8007AE78(void *arg0) {
 static inline void fn_8007AFAC_finish(void *arg0, s32 index) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
+    M2C_FIELD(arg0, s32 *, 0x58)++;
     M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (s8) M2C_FIELD(arg0, s32 *, 0xA4);
     M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (s16) M2C_FIELD(arg0, s32 *, 0xAC);
     ((struct { u32 pad : 16; u32 done : 1; u32 rest : 15; } *) ((u8 *) arg0 + 4))->done = 1;
@@ -825,7 +826,6 @@ void fn_8007AFAC(void *arg0) {
     void *sp14;
     s32 sp10;
     void *spC;
-    s32 sp8;
     void *mgr;
     void *c8;
     void *v128;
@@ -941,7 +941,6 @@ void fn_8007AFAC(void *arg0) {
         return;
     case 4: {
         s32 count;
-        struct { u32 pad : 16; u32 done : 1; u32 rest : 15; } *flags;
         count = 0;
         node = (void *) fn_80079A30(arg0, -1);
         while (node != NULL) {
@@ -955,14 +954,8 @@ void fn_8007AFAC(void *arg0) {
         } else {
             fn_80079CF0(arg0);
         }
-        M2C_FIELD(arg0, s32 *, 0x58) += 1;
-        M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (s8) M2C_FIELD(arg0, s32 *, 0xA4);
-        M2C_FIELD(arg0, s32 *, 0xAC) = (s32) (s16) M2C_FIELD(arg0, s32 *, 0xAC);
-        flags = (void *) ((u8 *) arg0 + 4);
-        flags->done = 1;
-        M2C_FIELD(arg0, s32 *, 0x20C) = 0;
-        sp8 = 0;
-        fn_8009429C(arg0, &sp8);
+        M2C_FIELD(arg0, s32 *, 0x58)++;
+        fn_8007AFAC_finish(arg0, 0);
         break;
     }
     }
