@@ -5998,7 +5998,7 @@ record=M2C_FIELD(group,s16*,2);count=record;record=__lhbrx(&count,0);M2C_FIELD(g
 record=M2C_FIELD(group,u32*,4);offset=record;record=__lwbrx(&offset,0);M2C_FIELD(group,u32*,4)=record;
 record=(s32)(group+record);
 j=0;
-if((k=M2C_FIELD(group,s16*,2))<=0) continue;
+if(M2C_FIELD(group,s16*,2)<=0) continue;
 for(;j<M2C_FIELD(group,s16*,2);j++) {
 k=M2C_FIELD((u8*)record,u32*,0);a=k;k=__lwbrx(&a,0);M2C_FIELD((u8*)record,u32*,0)=k;
 k=M2C_FIELD((u8*)record,u32*,4);b=k;k=__lwbrx(&b,0);M2C_FIELD((u8*)record,u32*,4)=k;
@@ -6261,6 +6261,7 @@ extern "C" void fn_800AE0E4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x124) = -1;
 }
 
+#pragma cplusplus off
 extern const f64 lbl_80571D88,lbl_80571D90;
 #pragma push
 #pragma dont_inline off
@@ -6277,7 +6278,6 @@ static inline f32 UnsignedToFloat800AE144(u32 value) {
 }
 #pragma pop
 
-#pragma cplusplus off
 #pragma global_optimizer off
 void fn_800AE144(void *arg0) {
 M2C_UNK fn_8039E28C();
