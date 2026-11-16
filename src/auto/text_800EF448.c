@@ -47,12 +47,16 @@ typedef struct Data80128778 {
     u8 r2[1][0x1C];
     u8 r3[1][0x1C];
 } Data80128778;
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
 static inline void CopyActor732C(void *dst, void *src) {
  M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(src,f32*,0x98);
  M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(src,f32*,0x9C);
  M2C_FIELD(dst,f32*,0x4F4)=M2C_FIELD(src,f32*,0xA0);
  M2C_FIELD(dst,f32*,0x4F8)=M2C_FIELD(src,f32*,0xA4);
 }
+#pragma pop
 static inline void MarkDirty188CC(void *p) {
  M2C_FIELD(p,s32*,0xA4)|=0x2000000;
  M2C_FIELD(p,s32*,0xB0)|=0x40;
@@ -5510,6 +5514,7 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
+    void *mat;
     void *dst;
     f32 temp_f1;
     s32 index;
@@ -5522,10 +5527,12 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        CopyF4i_800F732C(M2C_FIELD(arg0, void **, 0x8C), arg0, index);
-        obj = M2C_FIELD(arg0, void **, 0x46C);
+        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
-        temp_f1 = M2C_FIELD(dst, f32 *, 0x4F0);
+        CopyActor732C(dst, mat);
+        obj = M2C_FIELD(arg0, void **, 0x46C);
+        mat = M2C_FIELD(arg0, void **, 0x8C);
+        temp_f1 = M2C_FIELD(mat, f32 *, 0x4F0);
         M2C_FIELD(arg0, f32 *, 0xC0) = temp_f1 + M2C_FIELD(obj, f32 *, 0xC0);
         fn_801C8D28(obj);
         fn_801C8D28(arg0);
@@ -15988,7 +15995,7 @@ void fn_80108E04(void *arg0) {
     extern void *lbl_8056FF68;
     extern const f32 lbl_805726D0, lbl_805726D8, lbl_805726DC;
 
-    union { void *p; s32 id; } object;
+    struct { void *p; } object;
     void *r27;
     void *p;
     void *o;
@@ -27430,7 +27437,7 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = lbl_803BD190;
+        M2C_FIELD(arg0, const void **, 0x68) = (const void *)(u32)tbl;
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
         M2C_FIELD(arg0, const void **, 0x70) = tbl + 0x38;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
