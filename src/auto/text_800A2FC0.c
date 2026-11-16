@@ -5404,18 +5404,15 @@ s32 fn_800AC080(void *arg0) {
 #pragma opt_lifetimes off
 extern "C" void fn_800AC0A4(void *arg0) {
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
-    void *p;
 
     if (child != NULL) {
         delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        p = M2C_FIELD(arg0, void **, 0x3C);
-        if (p != NULL) {
-            fn_8001169C(p);
-            p = NULL;
-            M2C_FIELD(arg0, void **, 0x3C) = p;
+        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
+            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
             M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
         }
     }
@@ -11053,6 +11050,10 @@ s32 fn_800B7C78(void *arg0, f32 farg0) {
 }
 
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
+static inline s32 InterpolateIntB7CC8(s32 a, s32 b, f32 t, f32 one) {
+    return (s32)((one-t)*(f32)a + t*(f32)b);
+}
 void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK fn_80362950(void *);
     M2C_UNK fn_80362968(void *);
@@ -11160,6 +11161,7 @@ textured[2].color=textured[3].color=c1;
         }
         i++;
     }
+#pragma opt_common_subs reset
 #pragma opt_lifetimes reset
 }
 
@@ -18215,7 +18217,7 @@ extern "C" void fn_800C685C(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
     u32 ii;
     u32 outerOff;
     void *elem;
-    s32 flag27, flag26;
+    bool flag27, flag26;
     u32 j;
     
     u32 v;
@@ -18299,10 +18301,11 @@ extern "C" void fn_800C685C(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
                     if (n != 0) fn_800C2588(elem, (s32) arg0 + 0x30, j);
                     if (arg3 != 0) {
                         s32 manager=M2C_FIELD(arg0,s32*,0x7C);
-                        void *object=elem;
+                        struct ObjectRef {void *p;} object;
+                        object=*(ObjectRef*)&elem;
                         n = 2;
                         if (j == 0) n = 1;
-                        fn_800C4170(manager, object, n, j);
+                        fn_800C4170(manager, object.p, n, j);
                     }
                 } else {
                     flag27 = 1;
