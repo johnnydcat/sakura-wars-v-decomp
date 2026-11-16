@@ -42461,11 +42461,6 @@ static inline s32 DefaultContext_80066FA4(s32 ctx) {
     ctx = lbl_805709A0;
     return ctx;
 }
-static inline void InitEntry_80066FA4(u8 *entry, const u8 *name, s32 value, s32 flag) {
-    M2C_FIELD(entry, const u8 **, 0) = name;
-    M2C_FIELD(entry, s32 *, 4) = value;
-    M2C_FIELD(entry, s32 *, 8) = flag;
-}
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_propagation off
