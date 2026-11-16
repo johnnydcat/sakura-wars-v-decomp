@@ -1,7 +1,7 @@
 /* Functions from 0x8025DC58 to 0x8026B7B4, a part of text_8025DC58.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-static inline void CriSetAC64004(void *p, s32 value, s32 sign) {
+static inline void CriSetAC64004(void *p, s32 sign, s32 value) {
     M2C_FIELD(p, s32 *, 4) = value;
     M2C_FIELD(p, s32 *, 8) = sign;
 }
