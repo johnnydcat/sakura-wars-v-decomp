@@ -1,11 +1,5 @@
 /* Functions from 0x80325120 to 0x8032A2D0, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma push
-#pragma inline all
-static inline u8 *TransformStorage285E0(u32 bits,u8 *base) {
-return base + (((bits >> 0xCU) & 4) + ((bits >> 5U) & 4) + (((bits >> 4U) & 4) + ((bits >> 6U) & 4)) + ((((bits >> 0x18U) & 0xF) * 0x14) + (((bits >> 0x12U) & 0x3C) + ((bits >> 0x17U) & 0x1E0))) + (((bits >> 0xDU) & 0x1C) + ((bits >> 3U) & 4)));
-}
-#pragma pop
 
 void fn_80325CD0(const u64 *, const void *, s32 *);
 #pragma push
@@ -1724,8 +1718,8 @@ extern "C" void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, 
             M2C_FIELD(arg0, u32 *, 0x4C) = (u32) (M2C_FIELD(arg0, u32 *, 0x4C) & 0x1F);
             M2C_FIELD(arg0, u32 *, 0x50) = (u32) (M2C_FIELD(arg0, u32 *, 0x50) & 0x1F);
         }
-        temp_r6 = (arg7 + arg2) * sizeof(Transform32);
-        temp_r5 = (arg1 << 5) & 0x1FE0;
+        temp_r6 = (arg7 + arg2) * 20;
+        temp_r5 = ((u8)arg1) * 32;
         temp_r6 += (((arg_sp14 + arg_spC) + (arg6 + arg3)) + (arg_sp10 + (arg_sp8 + arg5))) * 4;
         temp_r5 = ((u8)arg4 << 4) + (temp_r5 + temp_r6);
         temp_r3 = MEMAllocFromAllocator(lbl_804E73B8[0], temp_r5);
