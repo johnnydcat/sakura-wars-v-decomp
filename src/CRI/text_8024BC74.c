@@ -6567,6 +6567,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     void *a1,*a0;
     struct {s32 value;} p23,p22,p21,p20;
     s32 r19,r18,abuf,vbuf;
+    s32 *g;
     s32 bufA[2];
     s32 bufB[16];
     CriConfig80 s;
@@ -6574,7 +6575,6 @@ s32 fn_80250168(void *arg0, void *arg1) {
     s32 width,height;
     s32 mode;
     void *handle;
-    s32 *g;
     a0 = arg0;
     a1 = arg1;
     g = lbl_8046E678;
@@ -9818,6 +9818,22 @@ void fn_80255FE8(s32 arg0) {
     fn_80256028(arg0);
 }
 
+static inline void CriInitEntries56028(s32 *arg0, s32 mode, s32 *entries, s32 buffer) {
+    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
+    entries[0] = buffer;
+    entries[2] = buffer;
+    entries[4] = buffer;
+    entries[6] = buffer;
+    entries[8] = buffer;
+    entries[10] = buffer;
+    entries[1] = 8;
+    entries[3] = 8;
+    entries[5] = 8;
+    entries[7] = 8;
+    entries[9] = 8;
+    entries[11] = 8;
+}
+
 #pragma global_optimizer on
 #pragma push
 #pragma global_optimizer off
@@ -9832,9 +9848,9 @@ void fn_80256028(void *arg0) {
     s32 buffer;
     CriEntries56080 entries;
 
+    mode = 4;
     entries.p = (s32 *)((u8 *)arg0 + 0xAD8);
     buffer = (s32)((u8 *)arg0 + 0x380);
-    mode = 4;
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
@@ -13058,7 +13074,7 @@ void fn_8025AF9C(void *arg0) {
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
         s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
-        u8 a0=a[0], b0=b[0];
+        s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
         cur=a[1]+b[1]; p0=cur+prev; prev=cur;
