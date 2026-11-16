@@ -25,6 +25,12 @@ static inline void SetVec8007F3BC(Vec3 *dst, s32 x, s32 y, s32 z) {
     dst->z = z;
 }
 
+static inline void CopyVecA8007F3BC(Vec3 *d) {
+    d->y = sSrcA8007F3BC.y;
+    d->x = sSrcA8007F3BC.x;
+    d->z = sSrcA8007F3BC.z;
+}
+
 static inline void CopyVecYXZ8007F3BC(Vec3 *d, const Vec3 *s) {
     d->y = s->y;
     d->x = s->x;
@@ -33,11 +39,12 @@ static inline void CopyVecYXZ8007F3BC(Vec3 *d, const Vec3 *s) {
 
 #pragma opt_common_subs on
 #pragma opt_common_subs on
+#pragma opt_common_subs on
 #pragma push
 #pragma opt_lifetimes on
 void fn_8007F3BC(void) {
     extern const Vec3 lbl_803C9750;
-    sTable8007F3BC[0].v = sSrcA8007F3BC;
+    *(Vec3 *)&sTable8007F3BC[0].v = *(const Vec3 *)&sSrcA8007F3BC;
     sTable8007F3BC[1].v = sSrcB8007F3BC;
     sTable8007F3BC[2].v = sSrcC8007F3BC;
     sTable8007F3BC[3].v = lbl_803C9750;
