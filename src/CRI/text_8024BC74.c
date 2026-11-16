@@ -6291,6 +6291,16 @@ void fn_8024F6C8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *ar
 #pragma cplusplus off
 s32 fn_8024F868(void *arg0);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_common_subs off
+#pragma push
+#pragma inline all
+static inline u32 SumParts8024F868(s32 b, s32 c, s32 d) {
+    u32 sum = b;
+    sum = (s32)sum + c;
+    return d + (s32)sum;
+}
+#pragma pop
 s32 fn_8024F868(void *arg0) {
  M2C_UNK fn_8024E658(s32,...);
  s32 fn_80255568(void);
@@ -6326,6 +6336,7 @@ s32 fn_8024F868(void *arg0) {
  if(fn_8024EBDC(arg0)==1) result+=0x20000;
  return total+result;
 }
+#pragma pop
 #pragma opt_strength_reduction reset
 #pragma cplusplus off
 s32 fn_8024FA7C(void *arg0);
@@ -7364,6 +7375,7 @@ void fn_80251C54(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
+    s32 zero;
 
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
@@ -7379,9 +7391,10 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
+    zero = 0;
     M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
-    M2C_FIELD(p, s32 *, 0x34F0) = 0;
+    M2C_FIELD(p, s32 *, 0x3C) = zero;
+    M2C_FIELD(p, s32 *, 0x34F0) = zero;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -9808,14 +9821,17 @@ void fn_80255FE8(s32 arg0) {
 #pragma cplusplus off
 void fn_80256028(s32 arg0);
 #pragma cplusplus reset
+#pragma push
+#pragma global_optimizer off
 void fn_80256028(s32 arg0) {
+#pragma global_optimizer on
     s32 mode;
-    struct { s32 *p; } entries;
     s32 buffer;
+    struct { s32 *p; } entries;
 
-    mode = 4;
     entries.p = (s32 *)(arg0 + 0xAD8);
     buffer = arg0 + 0x380;
+    mode = 4;
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
@@ -9832,7 +9848,9 @@ void fn_80256028(s32 arg0) {
     entries.p[7] = 8;
     entries.p[9] = 8;
     entries.p[11] = 8;
+#pragma global_optimizer reset
 }
+#pragma pop
 #pragma pop
 #pragma global_optimizer off
 #pragma push
@@ -12824,6 +12842,8 @@ void fn_8025A3F0(void *arg0) {
 #pragma cplusplus off
 void fn_8025A8D0(void *arg0);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_common_subs off
 void fn_8025A8D0(void *arg0) {
 u32 *out; u8 *a,*b; s32 stride,i;
 a=M2C_FIELD(arg0,u8**,0x24); b=M2C_FIELD(arg0,u8**,0x28);
@@ -12858,6 +12878,7 @@ a+=stride; b+=stride; out+=2;
 } break; }
 }
 }
+#pragma pop
 #pragma cplusplus off
 void fn_8025AD5C(void *arg0);
 #pragma cplusplus reset
@@ -13070,7 +13091,7 @@ s32 fn_8025B0B8(void) {
 void fn_8025B0C0(s32 arg0);
 #pragma cplusplus reset
 #pragma push
-#pragma opt_propagation off
+#pragma optimization_level 3
 void fn_8025B0C0(s32 arg0) {
     void fn_8025B1C4(void);
     void fn_8025B6D8(void);
