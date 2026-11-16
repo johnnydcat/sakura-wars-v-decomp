@@ -87,6 +87,15 @@ extern "C" M2C_UNK fn_80011F78(void *);
 extern "C" M2C_UNK fn_800121FC(void *);
 #pragma cplusplus reset
 
+static inline void SetRange801DB44C(void *obj, s32 *row) {
+    s32 start, count;
+    count = row[4];
+    start = row[3];
+    M2C_FIELD(obj, s32 *, 0x1C) = start + count;
+    M2C_FIELD(obj, s32 *, 0x18) = start;
+    M2C_FIELD(obj, s32 *, 0x54) = (count > 0 ? 0x80000000 : 0) | row[7];
+}
+
 #pragma push
 #pragma global_optimizer off
 void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, void *arg7) {
@@ -109,13 +118,13 @@ void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     M2C_FIELD(arg0, s32 *, 0x14) = arg6;
     M2C_FIELD(arg0, void **, 0x68) = arg7;
     M2C_FIELD(arg0, f32 *, 0x64) = 0.0f;
-    if (arg6 != 0) {
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         zero = 0;
         tbl = (s32 (*)[8]) lbl_803C5368;
-        count=tbl[arg6][4]; start=tbl[arg6][3];
+        count=tbl[M2C_FIELD(arg0, s32 *, 0x14)][4]; start=tbl[M2C_FIELD(arg0, s32 *, 0x14)][3];
         M2C_FIELD(arg0, s32 *, 0x1C) = start + count;
         M2C_FIELD(arg0, s32 *, 0x18) = start;
-        M2C_FIELD(arg0, s32 *, 0x54) = (count > 0 ? 0x80000000 : 0) | tbl[arg6][7];
+        M2C_FIELD(arg0, s32 *, 0x54) = (count > 0 ? 0x80000000 : 0) | tbl[M2C_FIELD(arg0, s32 *, 0x14)][7];
         M2C_FIELD(arg0, f32 *, 0x60) = 0.0f;
         M2C_FIELD(arg0, s32 *, 0x58) = 1;
         M2C_FIELD(arg0, s32 *, 0x28) = zero;
