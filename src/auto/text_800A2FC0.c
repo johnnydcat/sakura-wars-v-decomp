@@ -379,10 +379,6 @@ static inline void releaseRef(void **slot) {
 }
 #pragma pop
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
-#pragma push
-#pragma always_inline on
-static inline void SetColorAE144(Vec4B111C *p,f32 x,f32 y,f32 z,f32 w) { p->w=w;p->z=z;p->y=y;p->x=x; }
-#pragma pop
 typedef struct Rotation4AA110 { s32 x,y,z,w; } Rotation4AA110;
 
 typedef struct ItemTable803BB5B8 { s32 unk0; u8 *tbl; s32 count; } ItemTable803BB5B8;
