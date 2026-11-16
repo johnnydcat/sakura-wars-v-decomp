@@ -3561,7 +3561,6 @@ block_25:
             invalid = lbl_805757C0;
             var_r30 = 0;
             maxT = lbl_805757B4;
-            var_r20 = 8;
             for (; var_r30 < var_r31; var_r25 += 4, var_r30++) {
                 var_r24 = &edges[0][0];
                 var_r21_2 = arg1;
@@ -3633,7 +3632,7 @@ block_25:
                 if (var_r30 == 0) {
                     *arg2 = distances[7];
                 }
-                for (var_r21_3=var_r20-1;var_r21_3>=0;--var_r21_3) {
+                for (var_r21_3=7;var_r21_3>=0;--var_r21_3) {
                     f32 d=distances[var_r21_3];
                     if(d>=zero && d<*arg2) *arg2=d;
                 }
@@ -6628,12 +6627,13 @@ f32 fn_8037E5C4(f32 arg0, f32 arg1, f32 arg2) {
 #pragma opt_propagation off
 void fn_8037E640(void *arg0, void *arg1, void *arg2, void *arg3) {
 f32 minusBias,plusBias;
-f32 temp_f12_2,a,b,c,d,g,h,i,j,k,l,m,one,dx,dy,temp_f0,temp_f1,temp_f2,temp_f2_2,temp_f3,var_f4,var_f5,temp_f1b;
+f32 temp_f12_2,a,b,c,d,g,h,i,j,k,l,m,one,dx,dy,temp_f0,temp_f1,temp_f2,temp_f3,var_f4,var_f5,temp_f1b;
+struct { f32 value; } product;
 temp_f1=M2C_FIELD(arg1,f32*,0x0);var_f4=M2C_FIELD(arg2,f32*,0x0);var_f5=M2C_FIELD(arg3,f32*,0x0);
 if(temp_f1>var_f4){temp_f0=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);var_f4+=temp_f0;var_f5+=temp_f0;}
 else if(var_f4>var_f5)var_f5+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);
 temp_f0=var_f4-temp_f1;
-one=lbl_805757D0;
+one=1.0f;
 temp_f2=var_f5-temp_f1;
 temp_f1b=var_f5-var_f4;
 temp_f3=M2C_FIELD(arg2,f32*,0x48);
@@ -6648,14 +6648,14 @@ j=one-m;
 minusBias=one-temp_f3;
 plusBias=one+temp_f3;
 k=l*minusBias;
-temp_f2_2=l*plusBias;
+product.value=l*plusBias;
 temp_f12_2=one+m;
 dx=M2C_FIELD(arg3,f32*,0x8)-g;
-b=j*temp_f2_2;
+b=j*product.value;
 d=j*k;
 dy=g-M2C_FIELD(arg1,f32*,0x8);
 a=temp_f12_2*k;
-c=temp_f12_2*temp_f2_2;
+c=temp_f12_2*product.value;
 M2C_FIELD(arg2,f32*,0x18)=var_f4*(a*dy+b*dx);
 M2C_FIELD(arg2,f32*,0x28)=var_f5*(c*dy+d*dx);
 dx=M2C_FIELD(arg3,f32*,0xC)-i;
@@ -7440,6 +7440,7 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
 #pragma optimization_level 4
 #pragma global_optimizer off
 #pragma peephole on
+#pragma push
 s32 fn_8037FF10(s32 arg0) {
  M2C_UNK fn_802C1A30(void*,void*);
  M2C_UNK fn_802C6C00(void*);
@@ -7529,6 +7530,7 @@ s32 fn_8037FF10(s32 arg0) {
  }
  return 1;
 }
+#pragma pop
 #pragma global_optimizer reset
 #pragma optimization_level reset
 #pragma peephole reset
@@ -9225,10 +9227,9 @@ s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern S32_80439B48 lbl_80439B48[];
 extern s32 lbl_8056B760[],lbl_8056B740[];
 Param80382E3C s;
+s32 zero = 0;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
-s32 zero;
 if(!arg1 || !arg0)return NULL;
-zero=0;
 if(!arg2)arg2=lbl_8056B760;
 v0=M2C_FIELD(arg0,s32*,0);
 v1=M2C_FIELD(arg0,s32*,4);
@@ -9506,15 +9507,19 @@ s32 fn_80383D94(s32 arg0) {
     Hdr *hdr = (Hdr *) arg0;
     s32 result = 0;
     u32 cap = hdr->unk4;
+    s32 size;
     s32 count = lbl_80570AC0;
     u8 *dst;
     s32 i;
 
+    size = count * 0x30;
     hdr->unk8 = count;
-    if (((u32) (count * 0x30) >> 4) + 2 < cap) {
+    if (((u32) size >> 4) + 2 < cap) {
         hdr->unk30 = count;
+        {
         hdr->unk38 = 2;
         hdr->unk3C = 0;
+        }
         if (count != 0) {
             dst = (u8 *) hdr->data;
             hdr->unk24 = lbl_8056B770[0].unk2C;
