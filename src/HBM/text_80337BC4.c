@@ -545,6 +545,12 @@ static inline u16 HbmDbToVolume(s32 db) {
 static inline u16 HbmMixVolume(s32 a, s32 b) {
     return HbmDbToVolume(a + b);
 }
+static inline s32 HbmLastB(u8 *p) {
+    return *(s16 *)(p + 254);
+}
+static inline s32 HbmLastA(u8 *p) {
+    return *(s32 *)(p + 508);
+}
 
 #pragma push
 #pragma opt_propagation off
@@ -559,6 +565,7 @@ void fn_80337BD0(void *arg0) {
     if ((u32)lbl_804E7498[0] == 2) {
         u8 *q;
         u8 *p;
+        s16 *last;
         s32 j2;
         s32 i2;
         i2 = i * 2;
@@ -568,18 +575,21 @@ void fn_80337BD0(void *arg0) {
         q = (u8 *)t->c;
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
         M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(p + 254);
+        last = (s16 *)(p + 254);
+        M2C_FIELD(arg0, s32 *, 0x24) = *last;
         M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
         u8 *p;
+        s32 *last;
         s32 i4;
         i4 = i * 4;
         p = (u8 *)t->a;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
         M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 508);
+        last = (s32 *)(p + 508);
+        M2C_FIELD(arg0, s32 *, 0x24) = *last;
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
@@ -952,7 +962,7 @@ void fn_80339510(void *arg0) {
  extern s8 lbl_804E7428[16];
  extern s8 lbl_804E7438[96];
  s32 v = lbl_804E7438[(s32)arg0];
- if (v >= 0) { lbl_804E7438[(s32)arg0] = lbl_804E7428[v] = -1; }
+ if (v >= 0) { lbl_804E7428[v] = -1; lbl_804E7438[(s32)arg0] = -1; }
 }
 #pragma pop
 
@@ -989,19 +999,17 @@ M2C_UNK fn_80339540(void *arg0) {
 #pragma opt_common_subs off
 #pragma opt_common_subs on
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 void fn_803395D0(void) {
     s32 fn_8035A570(void);
     extern void *lbl_804E7AE8[];
     AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
-    AlarmEntry **slot;
     s32 i;
 
     if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        slot = &table->unk4;
-        *slot = table->unk8;
+        table->unk4 = &table->unk8[0];
         for (i = 0; i < 16; i++) {
-            M2C_FIELD((u8 *) *slot + i * 0x4C, s32 *, 8) = 0;
+            table->unk4[i].unk8 = 0;
         }
         table->unk0 = 0;
         table->unk4C8 = 1;
