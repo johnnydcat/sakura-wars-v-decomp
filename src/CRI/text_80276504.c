@@ -7902,34 +7902,7 @@ void fn_8027A054(s32 arg0) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-#pragma inline all
-#pragma inline_max_size 1000
-static inline s32 CriSetupDescA06C(s32 *t, s32 base, s32 count, s32 stride, s32 zero) {
-    s32 addr;
-    s32 i;
-
-    t[0] = base;
-    t[1] = count;
-    t[2] = stride;
-    t[3] = base;
-    t[4] = zero;
-    addr = base + stride;
-    count--;
-    for (i = 0; i < (count < 16 ? count : 16); i++) {
-        t[5] = addr;
-        addr += stride;
-        t[6] = zero;
-        t += 2;
-    }
-    return 0;
-}
-#pragma pop
-#pragma push
 #pragma opt_store_scheduling on
-#pragma inline all
-#pragma inline_max_size 1000
 #pragma cplusplus off
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 #pragma cplusplus reset
