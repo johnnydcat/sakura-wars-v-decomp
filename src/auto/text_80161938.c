@@ -784,7 +784,6 @@ s32 fn_8016281C(void *arg0) {
     s32 fn_801CC804(s32);
     s32 fn_8019F8C0(void *);
     extern u32 lbl_803C0780[];
-    u32 n;
     s32 res0;
     s32 i;
     s32 res;
@@ -797,6 +796,7 @@ s32 fn_8016281C(void *arg0) {
     s32 flag;
     s32 state;
     u8 *found;
+    u32 n;
 
     res = GetResource2816(arg0, 0);
     {
@@ -3801,6 +3801,7 @@ void fn_80168DA4(s32 arg0, s32 arg1) {
 extern "C" void *fn_80168DAC(void *);
 #pragma cplusplus off
 #pragma push
+#pragma optimization_level 3
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 void *fn_80168DAC(void *arg0) {
@@ -9954,7 +9955,7 @@ void fn_801757AC(void *arg0) {
     u32 i2;
     u8 *entry2;
     u32 j2;
-    s32 off2;
+    u32 off2;
     u8 *item2;
     s32 itemoff2;
 
