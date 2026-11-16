@@ -8,6 +8,8 @@ struct FadeArrayAB7B0 { FadeItemAB7B0 items[7]; };
 struct FadeArray8AB7B0 { FadeItemAB7B0 items[8]; };
 struct FadeHolderAB7B0 { u8 pad0[0xE30]; FadeItemAB7B0 items[8]; };
 inline void *operator new(unsigned long, FadeHolderAB7B0 &p) { return &p; }
+struct FadeHolder7AB7B0 { u8 pad0[0xE40]; FadeItemAB7B0 items[7]; FadeHolder7AB7B0() {} };
+inline void *operator new(unsigned long, FadeHolder7AB7B0 &p) { return &p; }
 #pragma cplusplus reset
 #pragma cplusplus on
 struct SoundCommandB730 { virtual s32 slot0(); virtual s32 slot1(); virtual s32 slot2(); };
@@ -618,6 +620,8 @@ void fn_802AB7A0(s32 arg0) {
 
 #pragma cplusplus reset
 #pragma opt_unroll_loops off
+#pragma cplusplus reset
+#pragma opt_unroll_loops off
 #pragma push
 #pragma optimization_level 2
 void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -628,7 +632,6 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         s32 d;
     } Item;
     M2C_UNK fn_802989B0(void *, s32, s32);
-    void * __ct__Q44nw4r3snd6detail10StrmPlayerFv(void *);
     extern u8 lbl_80415E78[];
     extern const f32 lbl_80575170;
     Item *end;
@@ -658,7 +661,6 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return arg0;
 }
-#pragma pop
 
 #pragma push
 #pragma optimization_level 3
