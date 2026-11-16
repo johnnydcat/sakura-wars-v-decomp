@@ -5976,15 +5976,15 @@ void *fn_8037D4C8(s32 *arg0, s32 arg1) {
 s32 fn_8037D510(s32 arg0, s32 arg1, s32 arg2, s32 name) {
 extern u8 lbl_803DA3E8[];
 u8 *heap=(u8*)arg0; u32 size=arg1, align=arg2, hdr, rem; u8 *blk;
-s32 magic;
+u32 magic;
 if(!heap){fn_80379EB8(lbl_803DA3E8+0x17,name);return 0;}
 hdr=0x70; rem=(u32)(heap+0x70)%align;
 if(rem)hdr=align-rem+0x70;
 if(size<=hdr){fn_80379DBC(lbl_803DA3E8+0x30,name);return 0;}
 blk=heap+(hdr-0x30);
 magic=0x42485A49;
-*(s32*)heap=magic;
-*(s32*)(heap+4)=12;
+*(u32*)heap=magic;
+*(u32*)(heap+4)=12;
 *(u8**)(heap+8)=heap;
 *(u32*)(heap+12)=size;
 *(u32*)(heap+16)=align;
@@ -5993,12 +5993,12 @@ magic=0x42485A49;
 *(s32*)(heap+28)=0;
 *(s32*)(heap+32)=1;
 *(s32*)(heap+40)=1;
-*(s32*)(heap+44)=name;
+*(u32*)(heap+44)=name;
 *(s32*)(heap+52)=16;
 *(s32*)(heap+36)=0;
 *(s32*)(heap+48)=0;
 *(s32*)(blk+4)=0;
-*(s32*)blk=0x485A49;
+*(u32*)blk=0x485A49;
 *(s32*)(blk+8)=0;
 *(s32*)(blk+12)=0;
 *(s32*)(blk+16)=0;
@@ -6635,7 +6635,7 @@ temp_f1=M2C_FIELD(arg1,f32*,0x0);var_f4=M2C_FIELD(arg2,f32*,0x0);var_f5=M2C_FIEL
 if(temp_f1>var_f4){temp_f0=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);var_f4+=temp_f0;var_f5+=temp_f0;}
 else if(var_f4>var_f5)var_f5+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);
 temp_f0=var_f4-temp_f1;
-one=lbl_805757D0;
+one=1.0f;
 temp_f2=var_f5-temp_f1;
 temp_f1b=var_f5-var_f4;
 temp_f3=M2C_FIELD(arg2,f32*,0x48);
@@ -6646,11 +6646,11 @@ i=M2C_FIELD(arg2,f32*,0xC);
 var_f5=temp_f1b/temp_f2;
 h=M2C_FIELD(arg2,f32*,0x10);
 l=one-M2C_FIELD(arg2,f32*,0x44);
+j=one-m;
 minusBias=one-temp_f3;
 plusBias=one+temp_f3;
 k=l*minusBias;
 product.value=l*plusBias;
-j=one-m;
 temp_f12_2=one+m;
 dx=M2C_FIELD(arg3,f32*,0x8)-g;
 b=j*product.value;
@@ -7465,10 +7465,11 @@ s32 fn_8037FF10(void *arg0) {
  void *node;
  u8 *src,*dst;
  s32 next,clear,slots;
+ s32 status;
  switch(M2C_FIELD(arg0,s32*,0x480)){
  default:M2C_FIELD(arg0,s32*,0x480)=-1;break;
  case 0:case 500:
- next=501;clear=0;slots=16;
+ slots=16;clear=0;next=501;
  M2C_FIELD(arg0,s32*,0x484)=slots;
  M2C_FIELD(arg0,s32*,0x30B0)=clear;
  M2C_FIELD(arg0,s32*,0x480)=next;
@@ -7496,7 +7497,8 @@ s32 fn_8037FF10(void *arg0) {
  case 1:fn_80341670();fn_8033D650(0,-128);break;
  case 2:fn_80341680();fn_8033D650(0,-128);break;
  }
- switch(M2C_FIELD(arg0,s8*,0x4ED)){
+ status=M2C_FIELD(arg0,s8*,0x4ED);
+ switch(status){
  case -7:break;
  case 0:
  SnapshotPadSample((u8*)arg0+0x68,(u8*)arg0+0x490);
@@ -9612,7 +9614,7 @@ void fn_80383FCC(void *arg0) {
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
-extern "C" s32 fn_80383FE0(void *arg0, TagSub *arg1, s32 arg2) {
+extern "C" s32 fn_80383FE0(void *arg0, TagSub *arg1, void *arg2) {
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
 extern void (*lbl_80570AC4)(void *);
@@ -9737,7 +9739,7 @@ return result;
 #pragma push
 #pragma dont_inline on
 s32 fn_80384414(void *arg0, TagTable *arg1, s32 arg2) {
-    s32 fn_80383FE0(void *, TagSub *, s32);
+    s32 fn_80383FE0(void *, TagSub *, void *);
     u32 mask;
     u32 match;
     TagItem *item;
@@ -9760,7 +9762,7 @@ s32 fn_80384414(void *arg0, TagTable *arg1, s32 arg2) {
         if (match == (key & mask)) {
             M2C_FIELD(arg0, u32 *, 0x70) = key;
             for (j = 0; j < item->count; j++) {
-                if (fn_80383FE0(arg0, &item->subs[j], arg2) != 0) {
+                if (fn_80383FE0(arg0, &item->subs[j], (void *)arg2) != 0) {
                     if (fn_80383F80() != 0) {
                         return 1;
                     }
