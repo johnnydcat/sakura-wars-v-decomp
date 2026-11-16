@@ -4968,7 +4968,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8454,24 +8454,25 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
 M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-extern const u8 lbl_803CE0E0[440];
-void fn_80244E00(const u8 *, ...);
-void fn_80245488(s32,s32,s32,s32,s32);
-HookState *state=&lbl_80460E38;
-if(state->callbacks[0].fn != NULL) {
-state->callbacks[0].fn(((HookCallback*)lbl_80460E48)->arg);
-if(state->depth==0) state->state=1;
-state->depth++;
-}
-fn_80245488(arg0,arg1,arg2,arg3,arg4);
-if(state->callbacks[1].fn != NULL) {
-state->depth--;
-if(state->depth==0) {
-if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
-state->state=0;
-}
-state->callbacks[1].fn(((HookCallback*)lbl_80460E48+1)->arg);
-}
+    extern const u8 lbl_803CE0E0[440];
+    void fn_80244E00(const u8 *, ...);
+    void fn_80245488(s32, s32, s32, s32, s32);
+    HookState *state;
+    state = &lbl_80460E38;
+    if (state->callbacks[0].fn != NULL) {
+        state->callbacks[0].fn(lbl_80460E48[1]);
+        if (state->depth == 0) state->state = 1;
+        state->depth = state->depth + 1;
+    }
+    fn_80245488(arg0, arg1, arg2, arg3, arg4);
+    if (state->callbacks[1].fn != NULL) {
+        state->depth = state->depth - 1;
+        if (state->depth == 0) {
+            if (state->state != 1) fn_80244E00(lbl_803CE0E0, state->state, 1);
+            state->state = 0;
+        }
+        state->callbacks[1].fn(lbl_80460E48[3]);
+    }
 }
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
@@ -8487,23 +8488,32 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void fn_80249920(s32, M2C_UNK, s32, s32);
     extern const u8 lbl_803CE0E0[440];
     HookState *state = &lbl_80460E38;
 
     if ((u32)arg1 > 5) {
-        HookReport2(state, lbl_803CE0E0 + 0xE9);
+        { const u8 *message=lbl_803CE0E0 + 0xE9; void *report=(u8*)state+0x124;
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(report,s32*,0),NULL);
+else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(report,s32*,0),state->message);}}
     } else if ((u32)arg0 > 7) {
-        HookReport2(state, lbl_803CE0E0 + 0x10B);
+        { const u8 *message=lbl_803CE0E0 + 0x10B; void *report=(u8*)state+0x124;
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(report,s32*,0),NULL);
+else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(report,s32*,0),state->message);}}
     } else {
-        u32 off;
-        s32 a;
+        u32 off, a;
         struct {u8 *p;} slots;
         struct HookSlot *slot;
-        a = arg0 * 0x48;
+        a = (u32)arg0 * 0x48;
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) HookReport2(state, lbl_803CE0E0 + 0x131);
+        if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; void *report=(u8*)state+0x124;
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(report,s32*,0),NULL);
+else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,-4))(M2C_FIELD(report,s32*,0),state->message);}}
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -8824,7 +8834,9 @@ void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state;
  struct { s32 *p; } counts;
+#pragma peephole on
  state=&lbl_80460E38;
+#pragma peephole off
  state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
@@ -8852,7 +8864,6 @@ s32 fn_80245E70(s32 *arg0);
 s32 fn_80245E70(s32 *arg0);
 #pragma cplusplus reset
 s32 fn_80245E70(s32 *arg0) {
-extern s32 lbl_80460E50[];
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
 s32 result; s32 old;
@@ -8870,7 +8881,7 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-state->callbacks[1].fn(((HookCallback *)lbl_80460E50)->arg);
+state->callbacks[1].fn(((HookCallback *)lbl_80460E58)->arg);
 }
 }
 return result;
@@ -9665,7 +9676,7 @@ h = M2C_FIELD(p, s32 *, 8);
 if (h != 0) {
 end = M2C_FIELD(arg0, s32 *, 0x18) * 2;
 addr = M2C_FIELD(p, u32 *, 0x10) + 0x80000000;
-end = (end - 2) + addr;
+end = end + addr - 2;
 current = addr + arg1;
 cmd[0] = one;
 cmd[1] = ten;
@@ -10426,6 +10437,8 @@ void fn_80249188(void);
 #pragma cplusplus off
 void fn_80249188(void);
 #pragma cplusplus reset
+#pragma global_optimizer off
+#pragma opt_strength_reduction off
 void fn_80249188(void) {
     M2C_UNK VIWaitForRetrace(void);
     M2C_UNK fn_80245990(s32, s32);
@@ -10453,6 +10466,8 @@ void fn_80249188(void) {
     }
     p[0x9DC / 4] = 1;
 }
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
 #pragma opt_propagation reset
 #pragma cplusplus off
 void fn_80249230(void);
