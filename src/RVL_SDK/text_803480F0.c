@@ -1829,16 +1829,6 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode(fn_8030FE40(fn_80348DF0(), (u8 *) arg4 + 0x9C, (u8 *) arg4 + 0xA0, (void *) fn_80348F90, arg4));
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 nandReadNext80348F90(void *path, void *block) {
-    s32 fn_8030FE40(void *, void *, void *, void *, void *);
-    void fn_80348F90(s32, void *);
-    return fn_8030FE40(path, (u8 *)block + 0xAC, (u8 *)block + 0xB0, (void *)fn_80348F90, block);
-}
-#pragma pop
-
 #pragma scheduling 7400
 #pragma scheduling 7400
 void fn_80348F90(s32 arg0, void *arg1) {
@@ -1851,7 +1841,7 @@ path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+arg0=nandReadNext80348F90((void*)path,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
