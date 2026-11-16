@@ -1,14 +1,5 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void SetViewRatios8039C9B0(f32 *o, f32 extent) {
-    o[0x38 / 4] = o[0x14 / 4] / extent;
-    o[0x30 / 4] = o[0x10 / 4] / o[0xC / 4];
-}
-#pragma pop
-
 typedef u16 *E594Arg;
 
 typedef const void *Arg8038CDD8;
@@ -11354,6 +11345,8 @@ void fn_8039C85C(void) {
     fn_8039C9B0();
 }
 
+#pragma push
+#pragma dont_inline off
 void fn_8039C9B0(void)
 {
   extern const f32 lbl_80575A84;
@@ -11370,7 +11363,7 @@ void fn_8039C9B0(void)
   f32 c;
   f32 a;
   f32 scale;
-  f64 b;
+  f32 b;
   f32 d;
   f32 x;
   f32 w;
@@ -11411,7 +11404,7 @@ void fn_8039C9B0(void)
   y = fn_8039DF18(v[0x2C / 4] - v[0x1C / 4]);
   a = fn_8039DF18(v[0x28 / 4] - v[0x20 / 4]);
   d = fn_8039DF18(v[0x2C / 4] - v[0x24 / 4]);
-  b = (f32)(y * k);
+  b = y * k;
   d = d * k;
   o[0xC / 4] = (c >= a) ? (c) : (a);
   m = (b >= d) ? (b) : (d);
@@ -11438,6 +11431,7 @@ void fn_8039C9B0(void)
   o[0x44 / 4] = (-y) * sb;
   o[0x48 / 4] = (-k) * sb;
 }
+#pragma pop
 
 void fn_8039CC5C(s32 arg0) {
     extern s32 lbl_8056E500[];
