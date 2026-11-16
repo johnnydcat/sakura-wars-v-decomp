@@ -7301,6 +7301,8 @@ void fn_802519E0(M2C_UNK arg0, s32 arg1) {
 void fn_802519EC(void *arg0);
 #pragma cplusplus reset
 #pragma global_optimizer on
+#pragma cplusplus off
+#pragma cplusplus reset
 void fn_802519EC(void *arg0) {
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
@@ -7354,6 +7356,8 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 #pragma cplusplus off
 void fn_80251C54(void *arg0);
 #pragma cplusplus reset
+#pragma push
+#pragma global_optimizer off
 void fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
     extern f32 lbl_803CFFAC[];
@@ -7378,6 +7382,7 @@ void fn_80251C54(void *arg0) {
     M2C_FIELD(p, s32 *, 0x3C) = 0;
     M2C_FIELD(p, s32 *, 0x34F0) = 0;
 }
+#pragma pop
 #pragma pop
 #pragma opt_store_scheduling reset
 extern u8 lbl_8046E740[];
@@ -9522,8 +9527,9 @@ s32 fn_80255568(void) {
 #pragma cplusplus off
 void fn_80255570(s32 arg0);
 #pragma cplusplus reset
+typedef struct Work80255570 { u8 arr[0x40]; struct { u8 pad[8]; u8 *p; } a; struct { u8 pad[8]; u8 *p; } b; } Work80255570;
 void fn_80255570(s32 arg0) {
-extern struct { u8 arr[0x40]; struct { u8 pad[8]; u8 *p; } a; struct { u8 pad[8]; u8 *p; } b; } lbl_80471DA8;
+extern Work80255570 lbl_80471DA8;
 extern const u8 lbl_803D1258[];
 #pragma push
 #pragma sdata_threshold 0
@@ -9796,10 +9802,11 @@ void fn_80255FE8(s32 arg0) {
 void fn_80256028(s32 arg0);
 #pragma cplusplus reset
 void fn_80256028(s32 arg0) {
-    s32 mode = 4;
-    s32 buffer;
+    s32 mode;
     struct { s32 *p; } entries;
+    s32 buffer;
 
+    mode = 4;
     entries.p = (s32 *)(arg0 + 0xAD8);
     buffer = arg0 + 0x380;
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
@@ -13019,8 +13026,8 @@ void fn_8025AF9C(void *arg0) {
     b=M2C_FIELD(arg0,u8**,0x28);
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
-    for(count=0;count!=8;count++) {
-        s32 p0,p1,p2,p3,p4,p5,p6,p7,prev,cur;
+    for(count=0;count<8;count++) {
+        s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
         s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
@@ -13086,7 +13093,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BEC4();
     fn_8025C00C();
     base2 = lbl_80472390;
-    fn_8025C3FC(base2);
+    fn_8025C3FC(&((CriInfo64 *)base2)->words);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
