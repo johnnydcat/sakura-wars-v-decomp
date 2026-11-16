@@ -1,5 +1,6 @@
 /* Functions from 0x802BE5A0 to 0x802CB6E4, split off text_802BCA50.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+u32 lbl_804A6778[256];
 u8 lbl_804A6CA0[48] = { 0 };
 void *lbl_804A6CD0[4] = { 0 };
 u8 lbl_804A6CE0[4096] = { 0 };
@@ -1601,9 +1602,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();
- info=(u8*)lbl_804A6778;
- info=info+0x418;
+ {u32 crc=fn_802BECB0();info=base+0x418;
  if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
