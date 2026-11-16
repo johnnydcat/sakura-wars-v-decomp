@@ -10759,7 +10759,9 @@ s32 fn_802495F0(void) {
 }
 
 struct ThreadState80249608 { s32 w[5]; s32 state; };
+#pragma always_inline on
 static s32 ThreadStateStateAuto80249608(struct ThreadState80249608 *t) { return t->state; }
+#pragma always_inline reset
 static inline s32 *ThreadStatePtr80249608(volatile s32 *p) { return (s32 *) ((volatile s32 *) p + 4); }
 static inline s32 ThreadStateState80249608(struct ThreadState80249608 *t) { return t->state; }
 static inline s32 ThreadStateAtInline80249608(u8 *h) { return M2C_FIELD(h, s32 *, 0x14); }
@@ -10786,6 +10788,7 @@ void fn_80249608(void);
 void fn_80249608(void);
 #pragma cplusplus reset
 void fn_80249608(void) {
+#pragma dont_inline off
  extern volatile s32 lbl_80462198[];
  extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
  M2C_UNK fn_803546C0(s32,s32); M2C_UNK OSResumeThread(volatile void *); void OSCancelThread(void *); s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
@@ -10798,13 +10801,14 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  OSResumeThread((u8 *)p+0x78);
  while(p[0x9D4/4]==0) OSResumeThread((u8 *)p+0x78);
- if(ThreadStateAtInline80249608((u8 *)p+0x10)!=0x10) {
+ if(ThreadStateStateAuto80249608((struct ThreadState80249608 *)((u8 *)p+0x10))!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
  }
  fn_80245DA8();
  }
+#pragma dont_inline on
 }
 #pragma opt_propagation reset
 #pragma global_optimizer reset
