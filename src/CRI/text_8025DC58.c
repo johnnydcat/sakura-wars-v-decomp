@@ -5943,10 +5943,9 @@ a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
 case 3: { u32 a0,b0,a1,b1,a2,b2,a3,b3,a4,b4; a-=3; b-=3; for(i=0;i<16;i++) {
 __dcbt(b,stride);
-a0=*(u32*)a; a1=*(u32*)(a+4); a2=*(u32*)(a+8);
-a3=*(u32*)(a+12); a4=*(u32*)(a+16);
-b0=*(u32*)b; b1=*(u32*)(b+4); b2=*(u32*)(b+8);
-b3=*(u32*)(b+12); b4=*(u32*)(b+16);
+a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
+a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
+a4=*(u32*)(a+16); b4=*(u32*)(b+16);
 x0=(a0<<24)|(a1>>8); y0=(b0<<24)|(b1>>8);
 x1=(a1<<24)|(a2>>8); y1=(b1<<24)|(b2>>8);
 x2=(a2<<24)|(a3>>8); y2=(b2<<24)|(b3>>8);
@@ -7679,9 +7678,9 @@ case 39:
    M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
    bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,8)=bits&1;
-     }else{M2C_FIELD(arg1,s32*,0xc)=20;
-  M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
- value=(s8)((bits>>13)&255);
+        }else{M2C_FIELD(arg1,s32*,0xc)=20;
+   { s32 hi=(s32)((bits>>11)&65535)>>2; M2C_FIELD(arg1,s32*,0)=(s8)((u32)hi>>8); }
+  value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
  M2C_FIELD(arg1,s32*,4)=value;
@@ -8231,7 +8230,7 @@ raw=((u8 *)scan)[1];index=(s8)raw;
 goto finish;
 }
 default:goto finish;
- }}
+}}
 finish:
  value=M2C_FIELD(arg1,s32*,0x14);if(value!=M2C_FIELD(arg1,s32*,0x10))value=-value;M2C_FIELD(arg1,s32*,0x14)=value;
   M2C_FIELD(arg0,u32*,0x980)=current;
