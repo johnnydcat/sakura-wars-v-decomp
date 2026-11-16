@@ -18704,7 +18704,6 @@ if(!link)M2C_FIELD(cell.ptr,u32*,4)&=~0x0C000000;
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
-static inline s16 Span45118(s32 centre, s32 radius) { return centre + radius; }
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 #pragma cplusplus on
