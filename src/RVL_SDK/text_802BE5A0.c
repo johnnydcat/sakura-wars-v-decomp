@@ -1,13 +1,5 @@
 /* Functions from 0x802BE5A0 to 0x802CB6E4, split off text_802BCA50.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void SetButtonsRef802C9BA0(void *const *status, u8 *const *data) {
-    u8 *d=*data;
-    M2C_FIELD(*status,u16*,0x2A)=((d[4]<<8)|d[5])^0xFFFF;
-}
-#pragma pop
 u8 lbl_804A6CA0[48] = { 0 };
 void *lbl_804A6CD0[4] = { 0 };
 u8 lbl_804A6CE0[4096] = { 0 };
@@ -4470,7 +4462,8 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len)
       ((ClStatus *) (*status))->ry = (s16) ((d[2] & 0x1F) << 5);
       ((ClStatus *) (*status))->tl = (u8) (((((s16) (d[2] >> 2)) & 0x18) | (d[3] >> 5)) << 3);
       ((ClStatus *) (*status))->tr = (u8) ((d[3] & 0x1F) << 3);
-      ((ClStatus *) (*status))->button = ((d[4] << 8) | d[5]) ^ 0xFFFF;
+      { u32 buttons=d[4]; buttons=(u16)((buttons<<8)|d[5]);
+      ((ClStatus *)(*status))->button=buttons^0xFFFF; }
       break;
 
   }
