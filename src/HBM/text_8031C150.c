@@ -3857,6 +3857,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     u8 *p;
     s32 *table;
     void *r;
+    void *slot;
     u16 i;
 
     i = 0;
@@ -3865,7 +3866,8 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
         p += table[i];
         if (p[0x15] == 0) {
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C))(arg1, p, arg2);
+            slot = ((void **)*arg1)[0xF];
+            r = ((void *(*)(void *, void *, s32))slot)(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -3874,7 +3876,8 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
                 fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
             }
         } else {
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40))(arg1, p, arg2);
+            slot = ((void **)*arg1)[0x10];
+            r = ((void *(*)(void *, void *, s32))slot)(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -3925,7 +3928,7 @@ static inline u8 __OSf32tou8(register f32 arg) {
     r = *(u8 *)ptr;
     return r;
 }
-static inline void HbmSetColorElement_80324700(HBMAnimatedPane *pane, u8 color, s32 elem) {
+static inline void HbmSetColorElement_80324700(HBMAnimatedPane *pane, s32 elem, u8 color) {
     pane->SetColorElement(elem, color);
 }
 #pragma cplusplus on
@@ -3970,7 +3973,9 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                 track=group+*tracks;
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
                 value+=bias;
-                HbmSetColorElement_80324700((HBMAnimatedPane*)arg2,__OSf32tou8(value),track[1]);
+                u8 elem=track[1];
+                u8 color=__OSf32tou8(value);
+                HbmSetColorElement_80324700((HBMAnimatedPane*)arg2,color,elem);
             }
             break; }
         }
