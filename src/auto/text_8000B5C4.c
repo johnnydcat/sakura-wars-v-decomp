@@ -39646,10 +39646,6 @@ static inline void *SavedNode80060E50(void *self, void *group, u32 i) {
     return M2C_FIELD(group,void**,0x48);
 }
 
-static inline u32 GroupCount80060E50(void *self) {
-    return M2C_FIELD(M2C_FIELD(self,void**,8),u32*,0);
-}
-
 #pragma push
 void *fn_80060E50(void *arg0) {
  s32 fn_8035F198(void); s32 fn_8035F190(void);
@@ -39662,7 +39658,7 @@ void *fn_80060E50(void *arg0) {
  old1=fn_8035F198(); fn_8035F194(M2C_FIELD(self,u32*,0xAC)&8);
  old2=fn_8035F190(); fn_8035F18C(M2C_FIELD(self,u32*,0xAC)&16);
  old=M2C_FIELD(self,void**,0xA4); result=fn_80060D60(self);
- i=M2C_FIELD(self,u32*,0x10); count=M2C_FIELD(M2C_FIELD(self,void**,8),u32*,0);
+ i=M2C_FIELD(self,u32*,0x10); count=GroupCount80060E50(self);
  offset=i*4;
  for(;i<count;offset+=4,i++) {
  if(M2C_FIELD(self,s32*,0)<0||i==M2C_FIELD(self,u32*,0)) {
