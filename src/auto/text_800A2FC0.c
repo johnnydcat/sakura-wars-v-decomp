@@ -473,7 +473,7 @@ s32 fn_800AF76C(void *arg0,s32 *arg1) {
 s32 fn_800AFD60(void*,s32*);
 s32 fn_800AFEDC(void*,s32*);
 s32 fn_800B0058(void*,s32*);
-s32 fn_800B01D4(void*,s32*);
+s32 fn_800B01D4();
 s32 fn_800B035C(void*,s32*);
 s32 fn_800B04DC(void*,s32*);
 s32 *fn_800BE5A4(s32*);
@@ -7378,7 +7378,7 @@ offset=((((u32)arg1[2])>>8)&0xff00)|(offset&0xffff00ff);
 offset=(((u32)arg1[2])>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
 size=((((u32)arg1[1])>>24)|((((u32)arg1[1])>>8)&0xff00))|((((u32)arg1[1])<<24)|((((u32)arg1[1])<<8)&0xff0000));
-end=size+(u32)cur;
+end=size+offset+(u32)arg1;
 for(index=0;cur && (u32)cur<end;) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
 else {
@@ -17293,7 +17293,6 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp3C;
     u32 sp38;
     u32 sp34;
-    struct {u32 value;} off;
     u32 sp30;
     u32 sp2C;
     u32 sp28;
@@ -17306,6 +17305,7 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 spC;
     u32 sp8;
     u32 i;
+struct {u32 value;} off;
     u32 n;
     u32 n2;
 
