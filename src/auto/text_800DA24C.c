@@ -7072,9 +7072,9 @@ void fn_800DFDD8(s32 arg0) {
 }
 
 void fn_800DFDE0(s32 arg0) {
-    void fn_800DFD4C();
+    void fn_800DFD4C(void *, s32);
 
-    fn_800DFD4C(arg0, 1);
+    fn_800DFD4C((void *)arg0, 1);
 }
 
 void fn_800DFDE8(s32 arg0) {
