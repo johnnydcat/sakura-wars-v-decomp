@@ -86,10 +86,6 @@ virtual void slot0();
 virtual void slot1();
 virtual void notify(s32,s32);
 };
-struct RangeNodeC : RangeNodeLinks {
-virtual void slot0();
-virtual void notify(s32,s32);
-};
 extern "C" {
 void *fn_8029B4C0(void *,s32);
 s32 OSDisableInterrupts(void);
