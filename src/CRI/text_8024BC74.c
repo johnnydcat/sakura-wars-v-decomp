@@ -7300,11 +7300,12 @@ void fn_802519E0(M2C_UNK arg0, s32 arg1) {
 #pragma cplusplus off
 void fn_802519EC(void *arg0);
 #pragma cplusplus reset
+#pragma global_optimizer on
 void fn_802519EC(void *arg0) {
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
-void fn_80251C54(void *);
+s32 fn_80251C54(void *);
 s32 fn_80251E80(s32);
 void fn_802532D8(void *,M2C_UNK,s32);
 s32 fn_80253AC8(void);s32 fn_80253C20(s32);s32 fn_80253E64(s32);
@@ -7351,9 +7352,9 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 #pragma push
 #pragma global_optimizer off
 #pragma cplusplus off
-void fn_80251C54(void *arg0);
+s32 fn_80251C54(void *arg0);
 #pragma cplusplus reset
-void fn_80251C54(void *arg0) {
+s32 fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
     extern f32 lbl_803CFFAC[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -9521,7 +9522,7 @@ s32 fn_80255568(void) {
 void fn_80255570(s32 arg0);
 #pragma cplusplus reset
 void fn_80255570(s32 arg0) {
-extern u8 lbl_80471DA8[];
+extern struct { u8 arr[0x40]; struct { u8 pad[8]; u8 *p; } a; struct { u8 pad[8]; u8 *p; } b; } lbl_80471DA8;
 extern const u8 lbl_803D1258[];
 #pragma push
 #pragma sdata_threshold 0
@@ -9537,7 +9538,7 @@ const s8 *t1;
 const s8 *t2;
 s32 off;
 struct { s32 n; } index;
-work=lbl_80471DA8;
+work=lbl_80471DA8.arr;
 perm=lbl_803D1258;
 for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
 t1=(const s8*)(perm+0x20);
@@ -9557,8 +9558,8 @@ off+=8;
 t1+=8;
 t2+=8;
 }
-M2C_FIELD(lbl_80471DA8+0x40,u8**,8)=(u8*)arg0+0x1120;
-M2C_FIELD(lbl_80471DA8+0x4C,u8**,8)=lbl_80471DA8;
+lbl_80471DA8.a.p=(u8*)arg0+0x1120;
+lbl_80471DA8.b.p=lbl_80471DA8.arr;
 fn_802864A0((s32*)((u8*)arg0+0x1100),(s32*)perm,8);
 memcpy((u8*)arg0+0x11E0,perm+0xA0,0x20);
 M2C_FIELD(arg0,s32*,0x1200)=lbl_804739F8-0x10;
@@ -9795,13 +9796,12 @@ void fn_80255FE8(s32 arg0) {
 void fn_80256028(s32 arg0);
 #pragma cplusplus reset
 void fn_80256028(s32 arg0) {
-    register s32 mode;
-    struct { s32 *p; } entries;
+    s32 mode = 4;
     s32 buffer;
+    struct { s32 *p; } entries;
 
     entries.p = (s32 *)(arg0 + 0xAD8);
     buffer = arg0 + 0x380;
-    mode = 4;
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
@@ -11803,7 +11803,10 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(self, s32 *, 0xD94) = size;
         memcpy(M2C_FIELD(self, s32 *, 0xD8C), buf, size);
     }
-    return found.value != 0 ? found.value : ret.value;
+    if (found.value != 0) {
+        ret.value = found.value;
+    }
+    return ret.value;
 }
 #pragma use_lmw_stmw reset
 
@@ -13070,7 +13073,7 @@ void fn_8025B0C0(s32 arg0) {
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
     extern u8 lbl_80472390[];
-    u8 *base = lbl_80472390;
+    u8 *const base = lbl_80472390;
     s32 *p;
 
     fn_8025B1C4();
