@@ -131,6 +131,7 @@ return (M2C_FIELD(orders,u32*,offset)>>3)&7;
 }
 static inline s32 GXHasDirtyState(void *gx) { return M2C_FIELD(gx,s32*,0x5FC); }
 #pragma push
+#pragma dont_inline off
 #pragma always_inline on
 static inline void GXFlush80313320(void *gx) {
     void fn_80313770(void);
