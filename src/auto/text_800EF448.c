@@ -1776,9 +1776,9 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
     extern const f32 lbl_805723B8;
     extern const f32 lbl_805723BC;
     void *other;
+    void *p;
     void *obj;
     s32 type;
-    void *p;
 
     obj = M2C_FIELD(arg0, void **, 0x4C);
     type = M2C_FIELD(obj, s32 *, 0x94);
@@ -1789,11 +1789,7 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
     }
     p = (void *) lbl_8056FF88;
     other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-    if (p != NULL) {
-        p = M2C_FIELD(p, void **, 0x88);
-    } else {
-        p = NULL;
-    }
+    p = p != NULL ? M2C_FIELD(p, void **, 0x88) : NULL;
     if (p != NULL) {
         fn_801AF724(p, M2C_FIELD(obj, s32 *, 0x90), M2C_FIELD(other, s32 *, 0x90), 0, 1,
                     lbl_805723B8, lbl_805723BC, lbl_805723BC);
@@ -18910,10 +18906,10 @@ static inline void SetVtbl8010E650(void *s, u8 *vt) {
     M2C_FIELD(s, u8 **, 0x14) = vt + 0xC;
 }
 static inline s32 InitHdr8010E650(void *s, u8 *vt) {
-    s32 obj;
+    u8 *vt2 = vt + 0xC;
     M2C_FIELD(s, u8 **, 0x10) = vt;
-    obj = M2C_FIELD(s, s32 *, 0x2C);
-    M2C_FIELD(s, u8 **, 0x14) = vt + 0xC;
+    s32 obj = M2C_FIELD(s, s32 *, 0x2C);
+    M2C_FIELD(s, u8 **, 0x14) = vt2;
     return obj;
 }
 #pragma push
