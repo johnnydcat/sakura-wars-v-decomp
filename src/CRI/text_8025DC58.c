@@ -5950,7 +5950,6 @@ a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 }
 }
 #pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
 #pragma pop
 
 #pragma dont_inline off
@@ -7753,14 +7752,13 @@ case 39:
  M2C_FIELD(arg1,s32*,0)=size&255;
  if((s32)(size&255)!=64){
      M2C_FIELD(arg1,s32*,0xc)=size>>16;
-   M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
    bits >>= 33-(size>>16);
+   M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
    M2C_FIELD(arg1,s32*,8)=bits&1;
- }else{s32 w; M2C_FIELD(arg1,s32*,0xc)=20;
- w=(s32)((bits>>11)&65535)>>2;
- M2C_FIELD(arg1,s32*,0)=(s8)((u32)w>>8);
+  }else{M2C_FIELD(arg1,s32*,0xc)=20;
+ M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
  value=(s8)((bits>>13)&255);
- if((w&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
+ if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
  M2C_FIELD(arg1,s32*,4)=value;
 }
