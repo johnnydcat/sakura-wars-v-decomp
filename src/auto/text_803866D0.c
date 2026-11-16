@@ -5529,6 +5529,8 @@ fail:
     return 0;
 }
 
+typedef struct ClipWork90EEC { u32 zero[4]; f32 t[4]; f32 v[4]; } ClipWork90EEC;
+
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
