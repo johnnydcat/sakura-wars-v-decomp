@@ -1023,7 +1023,7 @@ extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern const u32 lbl_803D1550[8];
-u8 lbl_80472390[1024];
+extern u8 lbl_80472390[];
 extern s32 lbl_80472790[];
 extern s32 lbl_80415778[6];
 
@@ -9704,23 +9704,23 @@ s32 fn_802559F8(void *arg0) {
     typedef void (*BindFn)(s32, s32);
     s32 h0, h1, h2, h3, h4, h5;
     s64 *a;
-    s64 *b;
+    CriZeroSub559F8 *b;
     u8 *desc;
     s32 i, j;
     CreateFn create;
     s32 size, flags, handle;
 
     a = (s64 *) arg0;
-    b = (s64 *) ((u8 *) arg0 + 0x88);
+    b = (CriZeroSub559F8 *) ((u8 *) arg0 + 0x88);
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
     for (i = 0; i < 17; i++) {
-        b[i] = 0;
+        b->pre[i] = 0;
     }
-    for (j = 1; j < 3; j++) {
+    for (j = 0; j < 2; j++) {
         for (i = 0; i < 17; i++) {
-            b[j * 17 + i] = 0;
+            b->arr[i + j * 17] = 0;
         }
     }
     create = M2C_FIELD(arg0, CreateFn *, 0xD3C);
@@ -9728,10 +9728,10 @@ s32 fn_802559F8(void *arg0) {
     flags = M2C_FIELD(arg0, s32 *, 0xD4C);
     handle = M2C_FIELD(arg0, s32 *, 0xD0C);
     for (i = 51; i < 68; i++) {
-        b[i] = 0;
+        b->arr[i-17] = 0;
     }
     for (i = 68; i < 79; i++) {
-        b[i] = 0;
+        b->arr[i-17] = 0;
     }
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
@@ -13093,6 +13093,7 @@ void fn_8025B0C0(s32 arg0);
 #pragma push
 #pragma optimization_level 3
 void fn_8025B0C0(s32 arg0) {
+    typedef struct BaseB0 { u8 first[1024]; } BaseB0;
     void fn_8025B1C4(void);
     void fn_8025B6D8(void);
     void fn_8025BA74(void);
@@ -13118,7 +13119,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(base);
+    fn_8025C3FC(&((BaseB0 *)lbl_80472390)->first[0]);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
