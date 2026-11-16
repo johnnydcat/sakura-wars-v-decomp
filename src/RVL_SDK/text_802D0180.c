@@ -2561,7 +2561,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     u8 *data = arg1;
     u8 *q;
     u8 *dev;
-    struct { u8 *address; } buf;
+    u8 *buf;
     u8 *reason, *format;
     s32 i;
     s32 level;
@@ -2667,9 +2667,9 @@ reject5:
             if(memcmp(dev+0x40,data,6)==0) p[0xc]=0xff;
             if(data[6]==0x15) {
                 for(i=0;(u32)i<4;i++) {
-                    buf.address=lbl_804AAD38+((u8)i+0xa)*0x46+1;
-                    if(memcmp(buf.address,data,6)==0) {
-                        memset(buf.address,0,0x46);
+                    buf=lbl_804AAD38+((u8)i+0xa)*0x46+1;
+                    if(memcmp(buf,data,6)==0) {
+                        memset(buf,0,0x46);
                         lbl_805703D4=1;
                     }
                 }
