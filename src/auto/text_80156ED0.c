@@ -14,8 +14,6 @@ void fn_80156ED0(s32 arg0) {
 }
 
 #pragma global_optimizer off
-#pragma opt_common_subs off
-static inline u8 *CriVtab80156ED8(u8 *p) { return p + 0x38; }
 void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
 {
   void fn_8014B41C(void *, s32, s32);
@@ -40,7 +38,7 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   struct { u8 *p; } clear;
   u8 *vtab;
   fn_8014B41C(arg0, arg1, arg2);
-  vtab = CriVtab80156ED8(lbl_80402B20);
+  vtab = lbl_80402B20 + 0x38;
   M2C_FIELD(arg0, void **, 0x10) = lbl_80402B20;
   M2C_FIELD(arg0, u32 *, 0) = 0x474d4153;
   M2C_FIELD(arg0, void **, 0x34) = vtab;
