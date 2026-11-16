@@ -25,12 +25,6 @@ static inline u32 ReadU32BE802D0BC0(const u8 *p) {
 static inline void fn_802D6FF0_clear(u8 *p) { *p = 0; }
 #pragma pop
 extern u16 lbl_8056F648[4],lbl_8056F650[4];
-#pragma push
-#pragma peephole off
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 WpadAttachBit8CD0(const u8 *d){ return (d[3] & 2) >> 1; }
-#pragma pop
 s32 DCFlushRange(s32,s32);
 #pragma push
 #pragma dont_inline off
