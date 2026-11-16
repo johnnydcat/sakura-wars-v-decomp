@@ -1272,17 +1272,6 @@ static inline void InitRotMotion8015(RotMotion8015 *m, void *node, s32 angle, f3
     m->b = speed;
     m->c = lbl_80573054;
 }
-static inline s32 InitRotDegrees8015(RotMotion8015 *m, void *node, s32 degrees, f32 speed) {
-    extern const f32 lbl_80573054;
-    s32 angle = AngleFixed8015(degrees);
-    m->cur = M2C_FIELD(node, s32 *, 0xD4);
-    m->a = lbl_80573054;
-    m->type = 1;
-    m->angle = angle;
-    m->b = speed;
-    m->c = lbl_80573054;
-    return angle;
-}
 static inline void SetOffsetAngle8015(void *node, s32 base, s32 degrees) {
     s32 angle = AngleFixed8015(degrees);
     M2C_FIELD(node, s32 *, 0xD4) = base + angle;
@@ -1330,15 +1319,15 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
             fn_8037EDD0((u8 *)node + 0x19C, &sub, 0x18);
         }
     } else {
-        s32 a = AngleFixed8015(self->rot + delta);
-        void *n = self->nodes[12];
-        M2C_FIELD(n, s32 *, 0xD4) = a;
-        M2C_FIELD(n, u32 *, 0xF0) |= 0x80000000;
+        angle = AngleFixed8015(self->rot + delta);
+        node = self->nodes[12];
+        M2C_FIELD(node, s32 *, 0xD4) = angle;
+        M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
         for (i = 13; i < 21; i++) {
             s32 next = AngleFixed8015(lbl_803C0250[i - 13][0]);
-            n = self->nodes[i];
-            M2C_FIELD(n, s32 *, 0xD4) = a + next;
-            M2C_FIELD(n, u32 *, 0xF0) |= 0x80000000;
+            node = self->nodes[i];
+            M2C_FIELD(node, s32 *, 0xD4) = angle + next;
+            M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
         }
     }
     self->rot = (self->rot + delta) % 360;
