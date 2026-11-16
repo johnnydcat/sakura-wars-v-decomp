@@ -6333,7 +6333,7 @@ s64 fn_80276C7C(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s64 *a
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma cplusplus off
-void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2);
+void fn_80276F54();
 #pragma cplusplus reset
 void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     typedef struct { s16 a; s16 b; } RingEnt;
@@ -7906,13 +7906,12 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 *t = (s32 *)(arg0 + 0x38F8);
     s32 addr;
     s32 i;
+    s32 j;
 
     if (base == 0 || count == 0 || stride == 0) {
-        t[0] = 0; t[1] = 0; t[2] = 0; t[3] = 0; t[4] = 0; t[5] = 0; t[6] = 0; t[7] = 0;
-        t[8] = 0; t[9] = 0; t[10] = 0; t[11] = 0; t[12] = 0; t[13] = 0; t[14] = 0; t[15] = 0;
-        t[16] = 0; t[17] = 0; t[18] = 0; t[19] = 0; t[20] = 0; t[21] = 0; t[22] = 0; t[23] = 0;
-        t[24] = 0; t[25] = 0; t[26] = 0; t[27] = 0; t[28] = 0; t[29] = 0; t[30] = 0; t[31] = 0;
-        t[32] = 0; t[33] = 0; t[34] = 0; t[35] = 0; t[36] = 0;
+        for (j = 0; j < 37; j++) {
+            t[j] = 0;
+        }
         return 0;
     }
     if (count < M2C_FIELD(arg0, s32 *, 0x30) + 3) {
