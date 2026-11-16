@@ -4621,10 +4621,9 @@ if(offset+size>length){size=length-offset;if(size<0){M2C_FIELD(arg0,u8*,2)=1;sub
 aligned=(size+31)&~31;DCInvalidateRange((void*)arg2,aligned);
 if(!lbl_80456270[0])result=fn_80304210((u8*)arg0+0x28,arg2,aligned,offset,fn_8023FBA4,2);
 else result=fn_80304300((u8*)arg0+0x28,arg2,aligned,offset,2);
-if(!result)return 0;
-M2C_FIELD(arg0,u8*,2)=2;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
-}
- #pragma opt_lifetimes reset
+ if(!result)return 0;
+ M2C_FIELD(arg0,u8*,2)=2;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
+ }
  #pragma opt_common_subs reset
  #pragma global_optimizer reset
  #pragma use_lmw_stmw reset
