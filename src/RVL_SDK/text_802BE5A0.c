@@ -2406,7 +2406,7 @@ void OSInitThreadQueue(void*);void OSCreateAlarm(void*);M2C_UNK OSRegisterVersio
 s64 OSGetTime(void);void OSSetPeriodicAlarm(void*,s64,s64,void(*)(void));
 void fn_802C14B0(s32);void fn_802CC980(s32,...);
 s32 fn_8034AC50(void);u8 fn_8034ACE0(void);
-u8 fn_80358F50(void);u8 fn_80359030(void);u8 fn_80358FC0(void);u8 fn_80359090(void);
+u8 SCGetBtDpdSensibility(void);u8 SCGetWpadSensorBarPosition(void);u8 SCGetWpadMotorMode(void);u8 SCGetWpadSpeakerVolume(void);
 extern u8 lbl_804A6CA0[48],lbl_80570370,lbl_8057037E,lbl_8057037D,lbl_8057037C,lbl_80570377,lbl_80570334,lbl_80570375;
 extern u16 lbl_80570332;extern s32 lbl_80570378;
 void **slot;s32 level;u8 *a,*b,*c;s32 i;u8 *p;u32 value;u8 volume,v;
@@ -2433,9 +2433,9 @@ fn_802CC980((s32)lbl_80417600,p);
 p=lbl_804A7D00;slot=lbl_804A6CD0;i=0;a=&lbl_80570370;b=&lbl_80570338;c=&lbl_8057033C;
 do {*slot=p;*a=0;M2C_FIELD(p,s32*,0x8A4)=0;fn_802C14B0(i);OSInitThreadQueue(p+0x8E4);i++;*b=0;*c=0;p+=0x9C0;slot++;a++;b++;c++;}while(i<4);
 lbl_8057037E=5;lbl_80570380=fn_8034AC50();lbl_80570384=fn_8034ACE0();
-value=fn_80358F50();if(value<1)value=1;if(value>5)value=5;lbl_8057037D=value;
-lbl_8057037C=fn_80359030()==1;lbl_80570378=fn_80358FC0()==1;
-v=fn_80359090();volume=v;if(v==0)volume=0;if(v>=127)volume=127;lbl_80570377=volume;
+value=SCGetBtDpdSensibility();if(value<1)value=1;if(value>5)value=5;lbl_8057037D=value;
+lbl_8057037C=SCGetWpadSensorBarPosition()==1;lbl_80570378=SCGetWpadMotorMode()==1;
+v=SCGetWpadSpeakerVolume();volume=v;if(v==0)volume=0;if(v>=127)volume=127;lbl_80570377=volume;
 lbl_80570332=0;lbl_80570334=0;lbl_80570336=0;lbl_80570375=0;lbl_80570376=1;*(s8*)&lbl_80570374=-1;lbl_80570368=0;
 OSRegisterVersion((s32)lbl_8056F640);
 if(lbl_80570348)lbl_80570348();if(lbl_8057034C)lbl_8057034C();if(lbl_80570350)lbl_80570350();if(lbl_80570354)lbl_80570354();
@@ -4215,7 +4215,7 @@ OSRestoreInterrupts(level);
 void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
- void fn_802CC4E0(s32,void*,u16,s32);
+ void WPADiDecode(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
  
  u8 *strings=(u8*)lbl_804178C0;
@@ -4258,7 +4258,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  if((u8)(p[0x98d]+0xfe)<=1){
  fn_802CC980((s32)(strings+0x4d8));
  fn_802CC980((s32)(strings+0x4e4),count,low);
- fn_802CC4E0(arg0,M2C_FIELD(p,void**,0x974),count,low);
+ WPADiDecode(arg0,M2C_FIELD(p,void**,0x974),count,low);
  }
  }
  word=M2C_FIELD(p,u32*,0x978);

@@ -355,7 +355,7 @@ static u8 lbl_804E7128[0x80];
 __declspec(section ".rodata") u8 lbl_804E5EE0[0x8C];
 __declspec(section ".rodata") u8 lbl_804E5F6C[0xD4];
 __declspec(section ".rodata") static u8 lbl_804E60C0[0x80];
-__declspec(section ".rodata") static u8 lbl_804E6040[0x80];
+__declspec(section ".rodata") static u8 __ErrorInfo[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -900,11 +900,11 @@ void fn_803094D0(u32 arg0) {
     count = lbl_8057053C + 1;
     if (arg0 == count * 0x80) {
         if (lbl_8057053C == 0) {
-            buf = lbl_804E6040;
+            buf = __ErrorInfo;
             M2C_FIELD(buf, u32 *, 0x18) = count % 7;
         }
-        DCFlushRange(lbl_804E6040, 0x80);
-        if (fn_80347320(lbl_804E5EE0, lbl_804E6040, 0x80, fn_80309470, lbl_804E5F6C) != 0) {
+        DCFlushRange(__ErrorInfo, 0x80);
+        if (fn_80347320(lbl_804E5EE0, __ErrorInfo, 0x80, fn_80309470, lbl_804E5F6C) != 0) {
             if (NANDCloseAsync(lbl_804E5EE0, fn_80309440, lbl_804E5F6C) != 0) {
                 cb = lbl_80570540[0];
                 if (cb != NULL) {
@@ -938,11 +938,11 @@ void fn_803095D0(u32 arg0) {
             count = lbl_8057053C + 1;
             if ((u32) -1 == count * 0x80) {
                 if (lbl_8057053C == 0) {
-                    buf = lbl_804E6040;
+                    buf = __ErrorInfo;
                     M2C_FIELD(buf, u32 *, 0x18) = count % 7;
                 }
-                DCFlushRange(lbl_804E6040, 0x80);
-                if (fn_80347320(lbl_804E5EE0, lbl_804E6040, 0x80, fn_80309470, lbl_804E5F6C) != 0) {
+                DCFlushRange(__ErrorInfo, 0x80);
+                if (fn_80347320(lbl_804E5EE0, __ErrorInfo, 0x80, fn_80309470, lbl_804E5F6C) != 0) {
                     if (NANDCloseAsync(lbl_804E5EE0, fn_80309440, lbl_804E5F6C) != 0) {
                         cb = lbl_80570540[0];
                         if (cb != NULL) {
@@ -1012,7 +1012,7 @@ void fn_803097F0(u32 arg0) {
             }
         }
     } else {
-        b0 = lbl_804E6040;
+        b0 = __ErrorInfo;
         M2C_FIELD(b0, u32 *, 0x18) = 1;
         if (fn_80347320(lbl_804E5EE0, b0, 0x80, fn_80309470, lbl_804E5F6C) != 0) {
             if (NANDCloseAsync(lbl_804E5EE0, fn_80309440, lbl_804E5F6C) != 0) {
@@ -1037,7 +1037,7 @@ void fn_803098E0(s32 arg0) {
 
     if (arg0 == 0) {
         lbl_8057053C = 0;
-        err = lbl_804E6040;
+        err = __ErrorInfo;
         M2C_FIELD(err, s32 *, 0x18) = 1;
         if (fn_80347320(lbl_804E5EE0, lbl_804E60C0, 0x80, fn_803095D0, lbl_804E5F6C) != 0) {
             cb = lbl_80570540[0];
@@ -1067,7 +1067,7 @@ void fn_80309980(u32 arg0) {
 
     if (arg0 == 0x80) {
         if (fn_80347230(lbl_804E5EE0, lbl_804E60C0, 0x80, fn_803097F0, lbl_804E5F6C) != 0) {
-            buf = lbl_804E6040;
+            buf = __ErrorInfo;
             M2C_FIELD(buf, u32 *, 0x18) = 1;
             if (fn_80347320(lbl_804E5EE0, buf, 0x80, fn_80309470, lbl_804E5F6C) != 0) {
                 if (NANDCloseAsync(lbl_804E5EE0, fn_80309440, lbl_804E5F6C) != 0) {
@@ -1110,7 +1110,7 @@ void fn_80309A80(s32 arg0) {
             }
         } else {
             lbl_8057053C = 0;
-            buf = lbl_804E6040;
+            buf = __ErrorInfo;
             M2C_FIELD(buf, u32 *, 0x18) = 1;
             if (fn_80347320(lbl_804E5EE0, lbl_804E60C0, 0x80, fn_803095D0, lbl_804E5F6C) != 0) {
                 cb = lbl_80570540[0];

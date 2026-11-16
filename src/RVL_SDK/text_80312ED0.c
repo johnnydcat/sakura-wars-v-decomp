@@ -355,7 +355,7 @@ static u8 lbl_804E7128[0x80];
 __declspec(section ".rodata") u8 lbl_804E5EE0[0x8C];
 __declspec(section ".rodata") u8 lbl_804E5F6C[0xD4];
 __declspec(section ".rodata") static u8 lbl_804E60C0[0x80];
-__declspec(section ".rodata") static u8 lbl_804E6040[0x80];
+__declspec(section ".rodata") static u8 __ErrorInfo[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -1431,8 +1431,8 @@ void fn_80313320(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK OSSleepThread(void *);
-    void fn_80313770(void);
-    void fn_802D5380(void);
+    void __GXSetDirtyState(void);
+    void PPCSync(void);
     extern void *__GXData;
     extern u8 lbl_80570610;
     extern M2C_UNK lbl_80570608;
@@ -1444,7 +1444,7 @@ void fn_80313320(void) {
     gx = __GXData;
     *(volatile u32 *)0xCC008000 = 0x45000002;
     if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
-        fn_80313770();
+        __GXSetDirtyState();
     }
     *(volatile s32 *)0xCC008000 = 0;
     *(volatile s32 *)0xCC008000 = 0;
@@ -1455,7 +1455,7 @@ void fn_80313320(void) {
     *(volatile s32 *)0xCC008000 = 0;
     *(volatile s32 *)0xCC008000 = 0;
 
-    fn_802D5380();
+    PPCSync();
     lbl_80570610 = 0;
     OSRestoreInterrupts(level);
     M2C_FIELD(gx, u16 *, 2) = 0;

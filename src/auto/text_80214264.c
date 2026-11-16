@@ -9,7 +9,7 @@ typedef struct S3 {
 } S3;
 
 s32 lbl_8040B3C0[25] = {1};
-static u8 lbl_8040B424[0x7C] = {1};
+static u8 jumptable_8040B424[0x7C] = {1};
 #pragma push
 #pragma sdata_threshold 0
 static u8 lbl_8040B4A0[4] = {1};

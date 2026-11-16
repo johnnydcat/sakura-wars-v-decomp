@@ -14,7 +14,7 @@ extern const Vec3 lbl_803C9750;
 
 static u8 lbl_80408070[0x218] = { 1 };
 static Entry801DED7C lbl_80408288[4] = { { { 1 } } };
-static u8 lbl_804082D8[0xF0] = { 1 };
+static u8 jumptable_804082D8[0xF0] = { 1 };
 static Vec3 lbl_804083C8 = { 1, 1, 1 };
 static Vec3 lbl_804083D4 = { 1, 1, 1 };
 static Vec3 lbl_804083E0 = { 1, 1, 1 };

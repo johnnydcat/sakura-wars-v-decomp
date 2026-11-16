@@ -355,7 +355,7 @@ static u8 lbl_804E7128[0x80];
 __declspec(section ".rodata") u8 lbl_804E5EE0[0x8C];
 __declspec(section ".rodata") u8 lbl_804E5F6C[0xD4];
 __declspec(section ".rodata") static u8 lbl_804E60C0[0x80];
-__declspec(section ".rodata") static u8 lbl_804E6040[0x80];
+__declspec(section ".rodata") static u8 __ErrorInfo[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -1023,9 +1023,9 @@ s32 DVDLowPrepareStatusRegister(void *arg0);
 #pragma opt_propagation reset
 
 M2C_UNK *DVDLowGetImmBufferReg(void) {
-    extern M2C_UNK lbl_804E61E0[24];
+    extern M2C_UNK diRegValCache[24];
 
-    return *(M2C_UNK **) lbl_804E61E0;
+    return *(M2C_UNK **) diRegValCache;
 }
 
 s32 DVDLowUnmaskStatusInterrupts(void) {
@@ -1039,11 +1039,11 @@ s32 DVDLowMaskCoverInterrupt(void) {
 #pragma opt_propagation off
 s32 fn_8030C6E0(void *arg0) {
 extern char lbl_804210D0[];
-extern DVDAsyncRequest lbl_804E6160[4];
+extern DVDAsyncRequest dvdContexts[4];
 extern M2C_UNK lbl_804E6300[24];
-extern s32 lbl_8056F780, lbl_8057055C, lbl_80570560;
-extern u8 *lbl_80570574;
-extern u8 lbl_80570558;
+extern s32 DiFD, freeCommandBuf, freeDvdContext;
+extern u8 *diCommand;
+extern u8 requestInProgress;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 char *messages;
@@ -1055,15 +1055,15 @@ u32 requests;
 s32 offset;
 u32 active;
 messages=lbl_804210D0;
-index=lbl_8057055C+1;
-lbl_8057055C=index;
-if(index>=4) { index=0; lbl_8057055C=0; }
-lbl_80570574[index<<5]=0x96;
-index=lbl_80570560;
+index=freeCommandBuf+1;
+freeCommandBuf=index;
+if(index>=4) { index=0; freeCommandBuf=0; }
+diCommand[index<<5]=0x96;
+index=freeDvdContext;
 active=1;
-lbl_80570558=active;
+requestInProgress=active;
 offset=index<<5;
-requests=(u32)lbl_804E6160;
+requests=(u32)dvdContexts;
 entry=(DVDAsyncRequest *)(requests+offset);
 state=entry->busy;
 if((u32)(state!=0)==1) {
@@ -1079,10 +1079,10 @@ while(1) {}
 *(s32 *)((u32)requests+offset)=(s32)arg0;
 entry->active=active;
 entry->busy=active;
-lbl_80570560=index+1;
-if(lbl_80570560>=4) lbl_80570560=0;
-block=&lbl_804E6160[index];
-result=IOS_IoctlAsync(lbl_8056F780,0x96,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x20,(M2C_UNK)lbl_804E6300,0x20,(M2C_UNK*)doTransactionCallback,block);
+freeDvdContext=index+1;
+if(freeDvdContext>=4) freeDvdContext=0;
+block=&dvdContexts[index];
+result=IOS_IoctlAsync(DiFD,0x96,(s32)(diCommand+(freeCommandBuf<<5)),0x20,(M2C_UNK)lbl_804E6300,0x20,(M2C_UNK*)doTransactionCallback,block);
 if(result!=0) {
 OSReport(messages+0xE3C,result);
 block->busy=0;
@@ -1097,10 +1097,10 @@ return 1;
 #pragma global_optimizer off
 s32 fn_8030C880(s32 arg0) {
 extern char lbl_804210D0[];
-extern DVDAsyncRequest lbl_804E6160[4];
-extern s32 lbl_8056F780, lbl_8057055C, lbl_80570560;
-extern u8 *lbl_80570574;
-extern u8 lbl_80570558;
+extern DVDAsyncRequest dvdContexts[4];
+extern s32 DiFD, freeCommandBuf, freeDvdContext;
+extern u8 *diCommand;
+extern u8 requestInProgress;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 char *messages;
@@ -1114,15 +1114,15 @@ u32 requests;
 s32 offset;
 u32 active;
 messages=lbl_804210D0;
-next=lbl_8057055C+1;
-lbl_8057055C=next;
-if(next>=4) { next=0; lbl_8057055C=0; }
-lbl_80570574[next<<5]=0x86;
-index=lbl_80570560;
+next=freeCommandBuf+1;
+freeCommandBuf=next;
+if(next>=4) { next=0; freeCommandBuf=0; }
+diCommand[next<<5]=0x86;
+index=freeDvdContext;
 active=1;
-lbl_80570558=active;
+requestInProgress=active;
 offset=index<<5;
-requests=(u32)lbl_804E6160;
+requests=(u32)dvdContexts;
 entry=(DVDAsyncRequest *)(requests+offset);
 state=entry->busy;
 if((u32)(state!=0)==1) {
@@ -1138,10 +1138,10 @@ while(1) {}
 *(s32 *)((u32)requests+offset)=arg0;
 entry->active=active;
 entry->busy=active;
-lbl_80570560=index+1;
-if(lbl_80570560>=4) lbl_80570560=0;
-block=&lbl_804E6160[index];
-result=IOS_IoctlAsync(lbl_8056F780,0x86,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x20,0,0,(M2C_UNK*)doTransactionCallback,block);
+freeDvdContext=index+1;
+if(freeDvdContext>=4) freeDvdContext=0;
+block=&dvdContexts[index];
+result=IOS_IoctlAsync(DiFD,0x86,(s32)(diCommand+(freeCommandBuf<<5)),0x20,0,0,(M2C_UNK*)doTransactionCallback,block);
 if(result!=0) {
 OSReport(messages+0xE84,result);
 block->busy=0;
