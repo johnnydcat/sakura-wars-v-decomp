@@ -4110,6 +4110,9 @@ void *fn_800D6868(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 extern void *lbl_8043B948[4];
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void ClearPads800D6918(void) {
     M2C_FIELD(lbl_8043B948[0], s32 *, 0x40) = 0;
     M2C_FIELD(lbl_8043B948[1], s32 *, 0x40) = 0;
