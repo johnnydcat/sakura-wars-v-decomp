@@ -235,7 +235,6 @@ typedef struct { f32 x,y,z,w; } V4_8036DB68;
 static inline void SetSphereVertex(V4_8036DB68 *v, f32 x, f32 y, f32 z, f32 w) { v->x=x; v->y=y; v->z=z; v->w=w; }
 #pragma cplusplus on
 struct InitHeap726DC { u8 pad[16]; virtual void destroy(s32); };
-static inline s32 TexBufPages726DC(s32 w, s32 h) { return (((w * ((h + 31) & ~31) * 4) + 8191) & ~8191) >> 13; }
 #pragma cplusplus reset
 extern const f32 lbl_80575788,lbl_8057578C,lbl_80575790,lbl_80575794,lbl_80575798,lbl_8057579C,lbl_805757A0;
 M2C_UNK fn_80379EB8(void *, ...);
