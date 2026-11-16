@@ -6197,16 +6197,17 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     }
     fn_803B3008(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), (s32) (lbl_803B6F6C + 0x67));
     fn_803B2280(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0));
+    id = 0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 1;
     obj = M2C_FIELD(arg0, void **, 0x6C);
     M2C_FIELD(arg0, s32 *, 0xBC) = arg3;
     M2C_FIELD(arg0, s32 *, 0xC0) = arg4;
-    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC4) = id;
     M2C_FIELD(arg0, s32 *, 0xC8) = arg5;
     fn_803B0320((s32) obj, 448.0f);
     fn_800138F0(arg0, fn_8000FBD0());
     tbl = *(Tbl7 *) lbl_803B6F50;
-    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 0;
+    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = id;
     for (p = tbl.w; *p; ++p) {
         if (fn_8021C530(arg2, *p) == 0) {
             M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 1;
@@ -39567,7 +39568,6 @@ static inline void *SavedNode80060E50(void *self, void *group, u32 i) {
 }
 
 #pragma push
-#pragma scheduling 602
 void *fn_80060E50(void *arg0) {
  s32 fn_8035F198(void); s32 fn_8035F190(void);
  void fn_8035F194(s32); void fn_8035F18C(s32);
