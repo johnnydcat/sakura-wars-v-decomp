@@ -328,40 +328,6 @@ extern "C" void fn_8032D570(void *arg0, Vec2f8032 *arg1, Rect8032 *arg2, u8 arg3
 }
 
 const f32 lbl_803D84B8[1] = { 0.0f };
-const f64 lbl_803D84C0 = 4503599627370496.0;
-const f64 lbl_803D84C8 = 6755399441055744.0;
-
-typedef union S32F64DC60 {
-    f64 d;
-    struct { u32 hi, lo; } w;
-} S32F64DC60;
-
-static inline f32 S32ToF32DC60(s32 v) {
-    S32F64DC60 u;
-    u.w.hi = 0x43300000;
-    u.w.lo = (u32)v ^ 0x80000000u;
-    return (f32)(u.d - lbl_803D84C8);
-}
-
-static inline f32 U32ToF32DC60(u32 v) {
-    S32F64DC60 u;
-    u.w.hi = 0x43300000;
-    u.w.lo = v;
-    return (f32)(u.d - lbl_803D84C0);
-}
-
-static inline void SetPieceUV8032c(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
-    extern u8 lbl_80424138[];
-    u8 *T = lbl_80424138 + kind * 10;
-    f32 *s = &tex.x;
-    u8 i2 = T[8];
-    u8 i1 = T[9];
-    qa[i2] = qc[i2] = U32ToF32DC60(T[a + i2]);
-    qa[i1] = qb[i1] = U32ToF32DC60(T[a + i1]);
-    qd[i2] = qb[i2] = U32ToF32DC60(T[a + i2]) + size[0] / (s[i2] * S32ToF32DC60(T[bx + i2] - T[a + i2]));
-    qd[i1] = qc[i1] = U32ToF32DC60(T[a + i1]) + size[1] / (s[i1] * S32ToF32DC60(T[by + i1] - T[a + i1]));
-}
-
 static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
     extern u8 lbl_80424138[];
     u8 *T = lbl_80424138 + kind * 10;
