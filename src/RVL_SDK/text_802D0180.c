@@ -16,10 +16,9 @@ typedef struct { u8 pad[0x1A4]; BteStr13_802D0650 rec[32]; } BteCfgS_802D0650;
 typedef struct { u8 pad[0x1A4]; BteRec13_802D0650 rec[32]; } BteCfg_802D0650;
 typedef struct { u8 pad[0xE8]; u8 buf[0x100]; } BteBufE8_802D0740;
 static u8 lbl_80419240[8] = { 0 };
-static inline void CopyPatch802D0740(u8 *dst, const u8 *src, u8 count, s32 bytes) {
+static inline void CopyPatch802D0740(u8 *dst, u8 *records, s32 start, s32 bytes) {
     M2C_UNK memcpy(void*,void*,s32);
-    dst[0] = count;
-    memcpy(dst + 1, (void *)(src + 1), bytes);
+    memcpy(dst + 1, records + start * 0xD + 1, bytes);
 }
 static inline u32 ReadU32BE802D0BC0(const u8 *p) {
     return (((((p[3] << 8) + p[2]) << 8) + p[1]) << 8) + p[0];
@@ -2010,7 +2009,7 @@ if((u32)lbl_805703D0==(u32)lbl_805703CC) {
 n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
 n=n<19?n:19;
 count=n; bytes=count*13; msg1[0]=count;
-{ u8 *records=base+0x1A4; memcpy(msg1+1,records+1,bytes); }
+{ u8 *records=base+0x1A4; memcpy(msg1+1,records+lbl_805703C5*13+1,bytes); }
 lbl_805703C5+=count;
 fn_802D33E0((s32)(base+0x8C0));
 fn_802E223C(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650);
