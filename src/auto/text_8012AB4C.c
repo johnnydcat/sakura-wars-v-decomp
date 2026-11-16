@@ -13588,8 +13588,6 @@ extern "C" void fn_8013AC4C(void *arg0) {
     extern s32 lbl_8056FFBC, lbl_8056FF6C;
     extern void *lbl_8056FF68;
     extern u8 lbl_803BF548[];
-    extern f32 lbl_80572D98, lbl_80572D9C;
-    s32 vol;
     void *owner;
     void *table;
     void *entry;
@@ -13602,11 +13600,13 @@ extern "C" void fn_8013AC4C(void *arg0) {
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
     case 0:
         fn_8019C7D0((void *)lbl_8056FF88, M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x454), 0);
-        fn_801A5B18(M2C_FIELD(arg0, void **, 0x2C), 6, 0, 0, 1, lbl_80572D98);
+        fn_801A5B18(M2C_FIELD(arg0, void **, 0x2C), 6, 0, 0, 1, 0.0f);
         p = M2C_FIELD(arg0, void **, 0x2C);
         fn_801BFED8(p, M2C_FIELD(p, s16 *, 0x7E));
         M2C_FIELD(arg0, s32 *, 0x34)++;
     case 1:
+    {
+        s32 vol;
         fn_801C16CC(M2C_FIELD(arg0, void **, 0x2C), M2C_FIELD(lbl_8056FF68, s32 *, 0x244));
         fn_8019C7D0((void *)lbl_8056FF88, M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x454), 0);
         switch (M2C_FIELD(lbl_8056FF68, s32 *, 0x244)) {
@@ -13652,6 +13652,7 @@ extern "C" void fn_8013AC4C(void *arg0) {
         if (p) {
             ((V4 *)((u8 *)p + 0x14))->v03(vol, 1);
         }
+    }
         if (M2C_FIELD(lbl_8056FF68, s32 *, 0x240) == 0) {
             M2C_FIELD(arg0, ActorVt **, 0x2C)->v44(0x1B, 1, -1);
         } else {
@@ -13682,9 +13683,12 @@ extern "C" void fn_8013AC4C(void *arg0) {
             u32 off;
             s32 done;
             u32 j;
-            list = (void **)(lbl_8056FFBC + 0xBB4);
-            count = (u32 *)((s8 *)list - 4);
-            *count = 0;
+            u8 *stage;
+            stage = (u8 *)lbl_8056FFBC;
+            count = (u32 *)(stage + 0xBB4);
+            *--count = 0;
+            list = (void **)stage;
+            list += 0x2ED;
             i = 0;
             base2 = (void *)lbl_8056FFBC;
             n = M2C_FIELD(base2, u32 *, 0x3B4);
@@ -13714,12 +13718,9 @@ extern "C" void fn_8013AC4C(void *arg0) {
         off = 0;
         for (; j < *count; list++, j++) {
             void *elem = *list;
-            f32 scale, speed;
             fn_801CE010((void *)(lbl_8056FF18 + off), (u8 *)elem + 0x150);
-            scale=lbl_80572D9C;
-            speed=lbl_80572D98;
             M2C_FIELD(elem, u32 *, 0xA4) &= ~0x02000000;
-            fn_801AF724(cam, M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x90), M2C_FIELD(elem, s32 *, 0x90), 0, 1, scale, angle, speed);
+            fn_801AF724(cam, M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x90), M2C_FIELD(elem, s32 *, 0x90), 0, 1, 2.0f, angle, 0.0f);
             done++;
             off += 0x14;
             if (done >= 3) break;
@@ -14505,6 +14506,7 @@ extern "C" void *fn_8013C36C(void *arg0, s32 arg1) {
 
 #pragma cplusplus reset
 #pragma dont_inline on
+#pragma pool_data off
 #pragma cplusplus on
 extern "C" void fn_8013C420(void *arg0) {
 #pragma cplusplus reset
