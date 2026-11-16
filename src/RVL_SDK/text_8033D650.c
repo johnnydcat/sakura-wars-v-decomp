@@ -217,7 +217,7 @@ extern f32 lbl_8056F838, lbl_8056F844, lbl_8056F84C, lbl_80570680, lbl_80570684;
 extern u16 lbl_8056F840;
 extern f32 lbl_805754A8, lbl_805754B0, lbl_805754B4, lbl_805754B8, lbl_805754BC;
 static inline void KpadAverageF7A0(f64 *out,const f64 *sample,u16 count) { *out=((f64)(count-1)* *out+*sample)/(f64)count; }
-static inline void KpadFilterF7A0(f64 *out,const f64 *sample,f32 weight,f32 one) { *out=(weight* *out+*sample)/(one+weight); }
+static inline void KpadFilterF7A0(f64 *out,const f64 *sample,f32 weight,f32 one) { struct { f64 value; } product; product.value=weight* *out; product.value+=*sample; *out=product.value/(one+weight); }
 static inline void KpadNormalizeF7A0(f32 *out, s32 min, s32 value, s32 max) {
  if(value<=min)*out=lbl_805754A8;else if(value>=max)*out=lbl_805754B4;else *out=(f32)(value-min)/(f32)(max-min);
 }
@@ -2045,10 +2045,10 @@ KpadFilterF7A0(&lbl_804E9830[3],s3,w,1.0f);
                 count = lbl_80570678 + 1;
                 n = count;
                 lbl_80570678 = count;
-                lbl_804E9810[0]=((f64)(n-1)*lbl_804E9810[0]+first)/(f64)n;
-                lbl_804E9810[1]=((f64)(n-1)*lbl_804E9810[1]+*s1)/(f64)n;
-                lbl_804E9810[2]=((f64)(n-1)*lbl_804E9810[2]+*s2)/(f64)n;
-                lbl_804E9810[3]=((f64)(n-1)*lbl_804E9810[3]+*s3)/(f64)n;
+                {struct {f64 value;} sum;sum.value=(f64)(n-1)*lbl_804E9810[0];sum.value+=first;lbl_804E9810[0]=sum.value/(f64)n;}
+                {struct {f64 value;} sum;sum.value=(f64)(n-1)*lbl_804E9810[1];sum.value+=*s1;lbl_804E9810[1]=sum.value/(f64)n;}
+                {struct {f64 value;} sum;sum.value=(f64)(n-1)*lbl_804E9810[2];sum.value+=*s2;lbl_804E9810[2]=sum.value/(f64)n;}
+                {struct {f64 value;} sum;sum.value=(f64)(n-1)*lbl_804E9810[3];sum.value+=*s3;lbl_804E9810[3]=sum.value/(f64)n;}
                 if ((f32)(u32)n == w) {
                     lbl_8057067B = 0;
                     M2C_FIELD(p, s32 *, 0x48) = fn_802BF670(&lbl_80570670, arg1, lbl_804E9810[0] + lbl_804E9810[1] + lbl_804E9810[2] + lbl_804E9810[3]);
