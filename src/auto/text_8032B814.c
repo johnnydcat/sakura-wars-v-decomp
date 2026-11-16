@@ -463,7 +463,10 @@ extern "C" void fn_8032BD70(void *arg0) {
 }
 #pragma fp_contract reset
 
-static inline f32 zero32C490(void) { return lbl_803D84A0[0]; }
+static inline void fillRect32C490(Rect32 *r, f32 l) {
+    f32 z = lbl_803D84A0[0];
+    r->l = l; r->t = z; r->r = z; r->b = z;
+}
 #pragma push
 #pragma opt_lifetimes off
 extern "C" s32 fn_8032C490(f32 *arg0,void *writer,u16 *start,s32 count,u8 *overflow,f32 limit) {
