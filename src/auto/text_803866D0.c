@@ -1112,7 +1112,7 @@ extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758B
     f32 var_f1;
     f32 var_f29;
     s32 temp_r0;
-    s32 *render;
+    void *render;
     u32 temp_r31;
     u32 temp_r3;
     u32 var_r23;
@@ -3085,6 +3085,11 @@ void fn_8038BBFC(void *arg0, void *original) {
 }
 
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
@@ -3092,6 +3097,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     u16 sp8;
     u16 a;
     u16 b;
+    s32 ia;
+    s32 ib;
     s32 i;
     u16 *p;
 
@@ -3103,14 +3110,15 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
             a = __lhbrx(&spA, 0);
             sp8 = p[0];
             b = __lhbrx(&sp8, 0);
-            fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
+            ia = a * 0x30;
+            ib = b * 0x30;
+            fn_8039EBFC(lbl_8056D908 + ia, arg1 + ib, 0x30);
             i--;
             p += 2;
         }
     }
     return lbl_8056D908;
 }
-#pragma use_lmw_stmw reset
 #pragma push
 #pragma global_optimizer off
 #pragma dont_inline on
@@ -6556,7 +6564,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
     mask = arg3 & 3;
-    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 >> 3);
+    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 << 2) & 0xC))) * (arg0 >> 3);
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -7437,10 +7445,11 @@ if(arg0) {
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
-{f32 tx=p[10]; f32 ty=p[11];
+{f32 ty; f32 tx;
  {f32 k4;
   k4=lbl_8056FBC4;
   sy=k4*p[19]; sx=p[20]*lbl_8056FBC8;
+  tx=p[10]; ty=p[11];
   ox=lbl_805759B4-(lbl_805759C4-k4/x);
   oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
  }
@@ -9525,6 +9534,21 @@ base+=width*64;
 }
 }
 
+static inline u16 ConvertRGB5A3_80398D20(u32 v) {
+  u32 b;
+  u32 g;
+  u32 r;
+  u8 a;
+  a = -((v >> 15) & 1);
+  r = ((v >> 7) & 0xF8) | 3;
+  g = ((v >> 2) & 0xF8) | 3;
+  b = ((v << 3) & 0xF8) | 3;
+  if (a >= 0xE0) {
+    return (((b << 7) & 0x7C00) | ((g << 2) & 0x3E0)) | (((r >> 3) & 31) | 0x8000);
+  }
+  return ((((b << 4) & 0xF00) | (g & 0xF0)) | ((r >> 4) & 15)) | ((a << 7) & 0x7000);
+}
+
 #pragma opt_strength_reduction off
 #pragma opt_common_subs on
 #pragma opt_strength_reduction off
@@ -9535,7 +9559,6 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 {
   void fn_8039EBFC();
   void DCFlushRange(void *, u32);
-  u32 v;
   u8 second[512];
   u8 first[512];
   u32 i;
@@ -9585,6 +9608,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
     u32 j;
     u32 idx;
     u32 bytes = desc[3];
+    u32 v;
     plane1 = first;
     dest = (u16 *) plane1;
     for (j = 0; j < (M2C_FIELD(arg0, u16 *, 0x16)); dest++, j++)
@@ -12823,12 +12847,19 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
- f32 *arg0=(f32*)dst;
- u64 bits=M2C_FIELD(arg1,u64*,0);
- s32 *curves=M2C_FIELD(arg1,s32**,8);
- f32 *values=M2C_FIELD(arg1,f32**,12);
- f32 *ptime=&time;
- fn_8039ADDC(&index,ptime);
+ f32 s;
+ f32 *arg0;
+ u64 bits;
+ s32 *curves;
+ f32 *values;
+ f32 t;
+ s=scale;
+ arg0=(f32*)dst;
+ t=time;
+ bits=M2C_FIELD(arg1,u64*,0);
+ curves=M2C_FIELD(arg1,s32**,8);
+ values=M2C_FIELD(arg1,f32**,12);
+ fn_8039ADDC(&index,&t);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12846,7 +12877,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,scale);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,s);
  }
  curves++; values++;
  }
@@ -13145,7 +13176,7 @@ void fn_8039F828(f32 *m, const f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
     extern f32 lbl_80575BD0;
-    const volatile f32 (*vq)[4] = (const volatile f32 (*)[4]) q;
+    const volatile f32 *vq = q;
     f32 zz;
     f32 yy;
     f32 xx;
@@ -13166,11 +13197,11 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 a;
     f32 b;
 
-    x = (*vq)[0];
+    x = vq[0];
     two = lbl_80575BD0;
-    y = (*vq)[1];
-    z = (*vq)[2];
-    w = (*vq)[3];
+    y = vq[1];
+    z = vq[2];
+    w = vq[3];
     x2 = two * x;
     y2 = two * y;
     z2 = two * z;
@@ -17439,9 +17470,9 @@ void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; u32 n=0; index+=4; q=arg1+index; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n<<2; goto valid_command;}
+   case 1: {u32 *q; s32 n=0; index+=4; q=arg1+index; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n<<2; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 *q; u32 n=0; index+=8; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
+   case 3: {u32 *q; s32 n=0; index+=8; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
