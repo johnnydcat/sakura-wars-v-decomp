@@ -7300,7 +7300,7 @@ void fn_802519E0(M2C_UNK arg0, s32 arg1) {
 #pragma cplusplus off
 void fn_802519EC(void *arg0);
 #pragma cplusplus reset
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma cplusplus off
 #pragma cplusplus reset
 void fn_802519EC(void *arg0) {
