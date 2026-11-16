@@ -9576,7 +9576,6 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
     u32 j;
     u32 idx;
     u32 bytes = desc[3];
-    u16 raw;
     plane1 = first;
     dest = (u16 *) plane1;
     for (j = 0; j < (M2C_FIELD(arg0, u16 *, 0x16)); dest++, j++)
@@ -9590,17 +9589,17 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
         idx = j;
       }
       {
+        u16 raw = ((u16 *) arg2)[idx];
+        u32 v = (u16) __lhbrx(&raw, 0);
         u32 b;
         u32 g;
         u32 r;
         u8 a;
         u16 out;
-        raw = ((u16 *) arg2)[idx];
-        idx = (u16) __lhbrx(&raw, 0);
-        a = -((idx >> 15) & 1);
-        r = ((idx >> 7) & 0xF8) | 3;
-        g = ((idx >> 2) & 0xF8) | 3;
-        b = ((idx << 3) & 0xF8) | 3;
+        a = -((v >> 15) & 1);
+        r = ((v >> 7) & 0xF8) | 3;
+        g = ((v >> 2) & 0xF8) | 3;
+        b = ((v << 3) & 0xF8) | 3;
         if (a >= 0xE0)
         {
           u32 greenBlue = ((b << 7) & 0x7C00) | ((g << 2) & 0x3E0);
@@ -9888,7 +9887,7 @@ Color4f c;
 Color4b packed,passed;
 f32 a,pw,ph,right,bottom;
 s32 width,height;
-f32 y2,x2,y,x;
+f32 x,y,y2,x2;
  f32 right2,bottom2;
 fn_80313CE0(0);fn_803169F0(1);fn_80316A20(0);fn_80316A50(0,lbl_8056FBD0,0);
 fn_80312EA0(1);fn_80314AA0(1);fn_80316630(1);
@@ -15078,6 +15077,10 @@ void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, voi
     }
     temp_r3 = fn_803A2C68(arg5);
     arg6(arg0, arg1, arg2, arg3, arg4 + temp_r3 * 4, temp_r3, arg7);
+}
+
+static inline s32 fn_803A2D3C_tailCb(void) {
+    return (s32) fn_803A2C60;
 }
 
 #pragma use_lmw_stmw on
