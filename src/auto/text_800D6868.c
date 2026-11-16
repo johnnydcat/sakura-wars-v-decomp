@@ -4482,7 +4482,6 @@ extern const f32 lbl_80572088,lbl_8057208C;
         break;
     }
 }
-#pragma pop
 #pragma opt_common_subs reset
 void fn_800D74F0(void *arg0) {
 s32 fn_8000C10C();
