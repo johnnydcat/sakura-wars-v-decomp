@@ -13121,7 +13121,6 @@ void fn_8025B0C0(s32 arg0) {
     void fn_8025DC58(void);
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
-    extern u8 lbl_80472390[];
     typedef struct { s32 unk0; } S8025B0C0;
     u8 *base = lbl_80472390;
     s32 *p;
