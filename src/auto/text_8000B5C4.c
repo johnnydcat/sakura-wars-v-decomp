@@ -22,6 +22,7 @@ static inline void PrintCompEntry8006EB54(s32 *a, s32 *b, char *base, void *p, f
 #pragma pop
 s32 fn_8038155C();
 typedef const f32 F32_710A8;
+const f64 lbl_80570EE8 = 4503599627370496.0;
 typedef struct LookupState80023428 { u8 index; u8 unk1[7]; } LookupState80023428;
 void fn_803A1100(s32,s32);
 static inline void Vec4Normalize_inl(void *v) { fn_803A1100((s32)v, (s32)v); }
@@ -6220,7 +6221,7 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
 
     fn_800137A0(arg0);
     obj = (void *)fn_8000D760(0x1D0);
-    if (obj) {
+    if (obj != NULL) {
         obj = fn_803B0BC0(obj, 1, arg1, arg2);
     }
     id = M2C_FIELD(arg0, s32 *, 0xB4);
@@ -18916,7 +18917,7 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  s32 changed;
  u32 flag;
  void *data;
- f32 cmpv,rawf,scale,curve,duration;
+ f32 scale,curve,duration,rawf;
  u32 shape;
  u32 u0; f32 v0;
  u32 u1; f32 v1;
@@ -18949,8 +18950,7 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  data=M2C_FIELD(state,void**,0);
  rawf=M2C_FIELD(data,f32*,8);
  v0=rawf; u0=__lwbrx(&v0,0);
- cmpv=*(f32*)&u0;
- if(lbl_80571104==cmpv) M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);
+ if(lbl_80571104==*(f32*)&u0) M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);
  else {
  v3=M2C_FIELD(data,f32*,0xC); index=__lwbrx(&v3,0); u3=index; curve=*(f32*)&u3;
  shape=M2C_FIELD(data,u32*,0x10);
@@ -45708,7 +45708,6 @@ void fn_8006EB50(void) {
 #pragma push
 #pragma opt_propagation off
 void fn_8006EB54(void *arg0) {
-typedef struct { s32 v[9]; } Rec8006EB54;
 void *fn_8007F9D4(s32, M2C_UNK);
 void *fn_8007FA0C(s32, void *, M2C_UNK);
 void fn_8039F0F0(f32,f32,const char *,...);
@@ -45717,16 +45716,14 @@ s32 y;
 void *p;
 s32 x;
 char *base=lbl_803E7708;
-Rec8006EB54 *rec;
 s32 *a;
 s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-rec=(Rec8006EB54 *)base;
-a=rec->v;
-b=rec->v+4;
+a=(s32 *)base;
+b=(s32 *)(base+0x10);
 while(p) {
 fn_8039F0F0((f32)x,(f32)y,base+0x208,
 M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
