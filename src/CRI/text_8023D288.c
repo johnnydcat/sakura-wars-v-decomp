@@ -4975,7 +4975,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -10674,6 +10674,7 @@ void fn_8024935C(void) {
     }
 }
 #pragma opt_propagation reset
+#pragma peephole reset
 #pragma global_optimizer reset
 
 static inline volatile s32 *CriSettings802494A4(void) {
@@ -10716,15 +10717,15 @@ void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *const volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
+    s32 *settings;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
+        settings = (s32 *)((u8 *)base + 0x10);
         if (arg0 == 0) {
-            const s32 off = 0x10;
-            s32 *settings = (s32 *)((u8 *)base + off);
             settings[5] = 0x10;
             base[4] = 1;
             settings[1] = 8;
@@ -10733,8 +10734,6 @@ void fn_802494A4(s32 arg0) {
             settings[6] = 0x18;
         } else {
             s32 *src = (s32 *)arg0;
-            const s32 off = 0x10;
-            s32 *settings = (s32 *)((u8 *)base + off);
             settings[5] = src[4];
             base[4] = src[0];
             settings[1] = src[1];
