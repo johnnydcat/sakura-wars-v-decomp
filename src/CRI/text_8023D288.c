@@ -573,8 +573,6 @@ return 0;
 typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
-#pragma push
-#pragma opt_dead_code off
 static inline s32 ReadSlotBusy(u8 *slots) {
    s32 i; u8 *slot;
   slot=slots;
