@@ -570,8 +570,6 @@ struct VBase4Update {
     virtual void v11(); virtual void v12(u32, f32);
 };
 static inline f32 SwapF32_4D754(f32 v) { u32 u = __lwbrx(&v, 0); return *(f32 *)&u; }
-struct Data4DD0C { u32 **tbl; u8 pad[0x10]; u32 raw; f32 b; f32 a; };
-struct Obj4DD0C { u32 flags; u8 pad[0x28]; Data4DD0C *d; VBase4Update *obj; f32 scale; };
 struct VBase4Args {
     u8 pad[4];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
