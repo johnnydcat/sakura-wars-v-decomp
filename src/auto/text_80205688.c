@@ -1232,13 +1232,6 @@ return;
  }
  }
 
-u32 fn_8001FEB8(s32,s32);
-static inline s32 FindScriptIndex(s32 script,u32 id,s32 count) {
- s32 i;
- for(i=0;i<count;i++)if(id==fn_8001FEB8(script,i))break;
- return i;
-}
-
 #pragma push
 #pragma use_lmw_stmw on
 s32 fn_80208E28(void *arg0,s32 arg1) {
