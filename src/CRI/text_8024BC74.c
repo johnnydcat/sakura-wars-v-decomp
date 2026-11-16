@@ -11,19 +11,6 @@ typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
 
 
-static inline void CriSetEntriesAA4(void *arg0, s32 mode) {
-    CriEntries56080 entries;
-    s32 height;
-    s32 width;
-    entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
-    height = M2C_FIELD(arg0, s16 *, 0xC0E);
-    width = M2C_FIELD(arg0, s16 *, 0xC0C);
-    entries.p[-1] = mode;
-    entries.p[1] = width;
-    entries.p[3] = width;
-    entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
-}
-
 #pragma push
 #pragma dont_inline off
 static inline void CriResetBlockE92C(void *p) {
@@ -9723,7 +9710,7 @@ s32 fn_802559F8(void *arg0) {
     s64 *a;
     s64 *b;
     u8 *desc;
-    s32 i;
+    s32 i, j;
     CreateFn create;
     s32 size, flags, handle;
 
@@ -9735,11 +9722,10 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 17; i++) {
         b[i] = 0;
     }
-    for (i = 17; i < 34; i++) {
-        b[i] = 0;
-    }
-    for (i = 34; i < 51; i++) {
-        b[i] = 0;
+    for (j = 1; j < 3; j++) {
+        for (i = 0; i < 17; i++) {
+            b[j * 17 + i] = 0;
+        }
     }
     create = M2C_FIELD(arg0, CreateFn *, 0xD3C);
     size = M2C_FIELD(arg0, s32 *, 0xC8C);
@@ -9871,19 +9857,20 @@ void fn_80256028(s32 arg0) {
 void fn_80256080(void *arg0);
 #pragma cplusplus reset
 void fn_80256080(void *arg0) {
- CriEntries56080 entries;
- s32 mode;
- s32 height;
- s32 width;
- entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
- mode = 4;
- if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
- height = M2C_FIELD(arg0, s16 *, 0xC0E);
- width = M2C_FIELD(arg0, s16 *, 0xC0C);
- entries.p[1] = width;
- M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
- entries.p[3] = width;
- entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
+    s32 mode;
+    CriEntries56080 entries;
+    s32 height;
+    s32 width;
+
+    mode = 4;
+    entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
+    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
+    height = M2C_FIELD(arg0, s16 *, 0xC0E);
+    width = M2C_FIELD(arg0, s16 *, 0xC0C);
+    entries.p[1] = width;
+    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
+    entries.p[3] = width;
+    entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
 }
 #pragma pop
 #pragma peephole on
