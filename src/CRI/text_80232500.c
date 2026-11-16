@@ -3962,6 +3962,7 @@ void fn_80235B20(void *arg0)
   }
 }
 #pragma opt_common_subs reset
+#pragma opt_propagation reset
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline off
