@@ -348,7 +348,7 @@ static inline s32 inline_80272D28(void *arg0) {
 }
 static inline void *inline_8023D288(void *table, s8 *name) {
     extern s32 lbl_80454E2C[];
-    s32 fn_8021C64C(void *, s8 *, s32);
+    s32 strncmp(void *, s8 *, s32);
     s32 count;
     s32 i;
 
@@ -357,7 +357,7 @@ static inline void *inline_8023D288(void *table, s8 *name) {
     }
     count = lbl_80454E2C[0];
     for (i = 0; i < count; i++, table = (u8 *)table + 0x10) {
-        if (fn_8021C64C(table, name, 0xC) == 0) {
+        if (strncmp(table, name, 0xC) == 0) {
             return table;
         }
     }
@@ -448,7 +448,7 @@ M2C_UNK strcpy(void *dst, void *src);
 s32 strncpy(s32 dst, s32 src, s32 n);
 s32 fn_8021C4B8(void *dst, void *src);
 s32 fn_8021C4E4(s32 dst, s32 src, s32 n);
-s32 fn_8021C64C(void *str1, s8 *str2, s32 n);
+s32 strncmp(void *str1, s8 *str2, s32 n);
 char *strchr(const char *str, int chr);
 #pragma pop
 u8 *fn_8021C6BC(u8 *str, u8 *pat);

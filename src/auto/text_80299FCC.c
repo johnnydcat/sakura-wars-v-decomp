@@ -3129,7 +3129,7 @@ void *fn_8029F2A0(void *arg0) {
 }
 
 s32 fn_8029F2B0(void **arg0, const char *arg1, s32 *arg2) {
-    s32 fn_8021C64C(const char *, void *, u32);
+    s32 strncmp(const char *, void *, u32);
     u32 strlen(const char *);
     u8 *entry;
     u32 count;
@@ -3149,7 +3149,7 @@ s32 fn_8029F2B0(void **arg0, const char *arg1, s32 *arg2) {
     cursor = base;
     for (i = 0; i < count; i++) {
         entry = base + M2C_FIELD(cursor, u32 *, 0xC);
-        if (len == M2C_FIELD(entry, u32 *, 0xC) && fn_8021C64C(arg1, entry + 0x10, len) == 0) {
+        if (len == M2C_FIELD(entry, u32 *, 0xC) && strncmp(arg1, entry + 0x10, len) == 0) {
             *arg2 = M2C_FIELD(entry, s32 *, 8);
             return 1;
         }

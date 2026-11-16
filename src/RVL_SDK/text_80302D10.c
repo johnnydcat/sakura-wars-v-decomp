@@ -4464,14 +4464,14 @@ void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32)) {
 
 s32 DVDCompareDiskID(const char *a, const char *b)
 {
-    s32 fn_8021C64C(const char *, const char *, u32);
+    s32 strncmp(const char *, const char *, u32);
 
     if (a[0] != 0 && b[0] != 0) {
-        if (fn_8021C64C(a, b, 4) != 0) {
+        if (strncmp(a, b, 4) != 0) {
             return 0;
         }
     }
-    if (a[4] == 0 || b[4] == 0 || fn_8021C64C(a + 4, b + 4, 2) != 0) {
+    if (a[4] == 0 || b[4] == 0 || strncmp(a + 4, b + 4, 2) != 0) {
         return 0;
     }
     if (((const u8 *)a)[6] != 0xFF && ((const u8 *)b)[6] != 0xFF && ((const u8 *)a)[6] != ((const u8 *)b)[6]) {
@@ -6325,7 +6325,7 @@ s32 EXIImm(s32 chan,s32 *buf,s32 len,s32 type,s32 callback){
 
 #pragma pop
 
-s32 fn_8030D710(s32 chan, s32 *buf, s32 len, s32 type)
+s32 EXIImmEx(s32 chan, s32 *buf, s32 len, s32 type)
 {
 #pragma scheduling reset
 #pragma global_optimizer reset

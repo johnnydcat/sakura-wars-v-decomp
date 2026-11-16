@@ -457,46 +457,46 @@ static inline void CriSetCodePair(s16* p, int v, int len, int cnt) {
 #pragma push
 #pragma dont_inline off
 static inline u8 *CriLookupNameE338(u8 *base,s8 *name) {
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
 u32 i;s32 len;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(strncmp(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
 }
 static inline u8 *CriLookupNameE338c(u8 *base,s8 *name) {
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
 s32 len;u32 i;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(strncmp(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
 }
 static inline u8 *CriLookupNameE338a(u8 *base,s8 *name) {
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
 u8 *entry;s32 len;u32 i;
 len=strlen(name);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(strncmp(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
 }
  static inline u8 *CriLookupNameE338b(s8 *name,u8 *base) {
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
 u8 *entry;s32 len;u32 i;
 len=strlen(name);entry=base+0x150;i=0;
- for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+ for(;;){if(strncmp(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
  }
  static inline u8 *CriLookupNameE338e(s8 *name,u8 *base) {
- u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+ u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
  u32 i;s32 len;u8 *entry;
  len=strlen(name);entry=base+0x150;i=0;
- for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+ for(;;){if(strncmp(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
  }
 static inline u8 *CriLookupNameE338f(u8 *base,s8 *name) {
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
 struct N { s8 *p; } nm;u8 *entry;s32 len;u32 i;
 nm.p=name;len=strlen(nm.p);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(nm.p,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(strncmp(nm.p,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
 }
 static inline u8 *CriLookupNameE338g(u8 *base,s8 *name) {
- u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+ u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
  struct N { s8 *p; } nm;struct E { u8 *p; } ent;s32 len;u32 i;
  nm.p=name;len=strlen(nm.p);ent.p=base+0x150;i=0;
- for(;;){if(fn_8021C64C(nm.p,(s8*)ent.p+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;ent.p+=16;if(i>=32)return 0;}
+ for(;;){if(strncmp(nm.p,(s8*)ent.p+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;ent.p+=16;if(i>=32)return 0;}
 }
 static inline s32 CriOpenNameE338(u8 *base,s8 *name,u8 *found,s8 *file){
 extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
@@ -656,7 +656,7 @@ static inline s32 CriFindEmptyRegistration(u8 *base) {
  return i;
 }
 static inline void *CriRegisterNamedEntry(u8 *base, void *name, void *result) {
-u32 strlen(s8*); s32 fn_8021C64C(void*,s8*,s32); M2C_UNK memcpy();
+u32 strlen(s8*); s32 strncmp(void*,s8*,s32); M2C_UNK memcpy();
 u8 *entry;
 void *registered=result;
 u32 i;
@@ -665,7 +665,7 @@ void *found;
 s32 slot;
 length=strlen((s8*)name);i=0;entry=base+0x150;
 for(;;) {
-   if(fn_8021C64C(name,(s8*)entry+4,length)==0){u32 off=i<<4;u8 *slots=base+0x150;found=*(void**)(slots+off);break;}
+   if(strncmp(name,(s8*)entry+4,length)==0){u32 off=i<<4;u8 *slots=base+0x150;found=*(void**)(slots+off);break;}
   i++;entry+=16;if(i>=32){found=0;break;}
  }
  if(found) return registered;
@@ -1538,7 +1538,7 @@ static inline s32 inline_80272D28(void *arg0) {
 }
 static inline void *inline_8023D288(void *table, s8 *name) {
     extern s32 lbl_80454E2C[];
-    s32 fn_8021C64C(void *, s8 *, s32);
+    s32 strncmp(void *, s8 *, s32);
     s32 count;
     s32 i;
 
@@ -1547,7 +1547,7 @@ static inline void *inline_8023D288(void *table, s8 *name) {
     }
     count = lbl_80454E2C[0];
     for (i = 0; i < count; i++, table = (u8 *)table + 0x10) {
-        if (fn_8021C64C(table, name, 0xC) == 0) {
+        if (strncmp(table, name, 0xC) == 0) {
             return table;
         }
     }
@@ -1641,7 +1641,7 @@ M2C_UNK strcpy(void *dst, void *src);
 s32 strncpy(s32 dst, s32 src, s32 n);
 s32 fn_8021C4B8(void *dst, void *src);
 s32 fn_8021C4E4(s32 dst, s32 src, s32 n);
-s32 fn_8021C64C(void *str1, s8 *str2, s32 n);
+s32 strncmp(void *str1, s8 *str2, s32 n);
 char *strchr(const char *str, int chr);
 #pragma pop
 u8 *fn_8021C6BC(u8 *str, u8 *pat);
@@ -3587,7 +3587,7 @@ void fn_8023D360(void *arg0, void *arg1, M2C_UNK arg2);
 void fn_8023D360(void *arg0, void *arg1, M2C_UNK arg2) {
 extern s32 lbl_80454E30[];
 extern const u8 lbl_803CC7D0[];
-s32 fn_8021C64C(void*,s8*,s32);
+s32 strncmp(void*,s8*,s32);
 u32 strlen(s8*);
 M2C_UNK memcpy(void*,const void*,u32);
 s32 result;
@@ -3627,7 +3627,7 @@ void fn_8023D5C8(s32 arg0) {
     extern s32 lbl_80454E30[];
     extern const u8 lbl_803CC7D0[];
     u32 strlen(s8 *);
-    s32 fn_8021C64C(void *, s8 *, s32);
+    s32 strncmp(void *, s8 *, s32);
     struct Table *table = (struct Table *) lbl_80454E30;
     struct Slot *entry;
     s32 len;
@@ -3642,7 +3642,7 @@ void fn_8023D5C8(s32 arg0) {
     len = strlen((s8 *) arg0);
     entry = table->slots;
     for (i = 0; i < 0x20; i++, entry++) {
-        if (fn_8021C64C((void *) arg0, entry->name, len) == 0) {
+        if (strncmp((void *) arg0, entry->name, len) == 0) {
             struct Slot *slots = table->slots;
             slots += i;
             slots->name[0] = 0;
@@ -3662,7 +3662,7 @@ void fn_8023D67C(void *arg0) {
  extern const u8 lbl_803CC7D0[];
  u32 strlen(s8 *);
  M2C_UNK memcpy();
- s32 fn_8021C64C(void *,s8 *,s32);
+ s32 strncmp(void *,s8 *,s32);
  u8 *base=(u8*)lbl_80454E30;
  s32 found, i;
  u8 *entry;
@@ -3680,7 +3680,7 @@ void fn_8023D67C(void *arg0) {
  entry=base+0x150;
  i=0;
  for(;;) {
- if(fn_8021C64C(arg0,(s8*)entry+4,length)==0) {found=1;break;}
+ if(strncmp(arg0,(s8*)entry+4,length)==0) {found=1;break;}
  i++;entry+=16;if(i>=32) {found=0;break;}
  }
  if(found==1) {memcpy(base+0x350,arg0,length+1);return;}
@@ -3704,7 +3704,7 @@ s32 fn_8023D7BC(s32 a0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 s32 fn_8023D7BC(s32 a0, s32 arg1, s32 arg2) {
 extern s32 lbl_80454E30[];extern const u8 lbl_803CC7D0[];
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);M2C_UNK memcpy(void*,const void*,u32);
+u32 strlen(s8*);s32 strncmp(void*,s8*,s32);M2C_UNK memcpy(void*,const void*,u32);
 void fn_80249918(void*,s32,void*);void fn_80249940(s32,s32,s32,...);void fn_8023DCEC(s8*,s8*,s8*);
 s8 path[0x12C],file[0x12C];u8 *base=(u8*)lbl_80454E30;
 s8 *name;u8 *found;u8 *slot;s32 i;s32 len,ret;u8 *p;
@@ -3723,7 +3723,7 @@ s8 *lookup=name;
 if(!lookup)lookup=(s8*)base+0x350;
 {s32 l;u32 k;u8 *entry;
 l=strlen(lookup);entry=base+0x150;k=0;
-for(;;){if(fn_8021C64C(lookup,(s8*)entry+4,l)==0){u32 off=k<<4;u8 *slots=base+0x150;p=*(u8**)(slots+off);break;}k++;entry+=16;if(k>=32){p=0;break;}}
+for(;;){if(strncmp(lookup,(s8*)entry+4,l)==0){u32 off=k<<4;u8 *slots=base+0x150;p=*(u8**)(slots+off);break;}k++;entry+=16;if(k>=32){p=0;break;}}
 }
 if(!p)ret=0;else {query=M2C_FIELD(p,s32(**)(s32,s32,s32,s32),0x60);if(query)ret=query(0,100,0,0);else ret=0;}
 if(ret==1){fn_80249918(base+0x35C,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0+0x115),lookup,base+0x35C);}
@@ -3995,7 +3995,7 @@ s32 fn_8023E338(s32 a0);
 #pragma cplusplus reset
 s32 fn_8023E338(s32 a0){
 extern s32 lbl_80454E30[];extern const u8 lbl_803CC7D0[];
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);M2C_UNK memcpy(void*,const void*,u32);
+u32 strlen(s8*);s32 strncmp(void*,s8*,s32);M2C_UNK memcpy(void*,const void*,u32);
 void fn_80249918(void*,s32,void*);void fn_80249940(s32,s32,s32,...);
 s8 path[0x12C],file[0x12C];u8 *base=(u8*)lbl_80454E30;
 s8 *name; s8 *arg0=(s8*)a0;u8 *found,*entry2;s32 len,ret;u32 j; s8 *lookup; s32 len2; u32 i; u8 *entry;
@@ -4009,7 +4009,7 @@ if(!path[0]){len=strlen((s8*)base+0x350);if(!*(s8*)(base+0x350))path[0]=0;else m
 lookup=name;
 if(!lookup)lookup=(s8*)base+0x350;
 len2=strlen(lookup);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(lookup,(s8*)entry+4,len2)==0){u32 off=i<<4;u8 *slots=base+0x150;found=*(u8**)(slots+off);break;}i++;entry+=16;if(i>=32){found=0;break;}}
+for(;;){if(strncmp(lookup,(s8*)entry+4,len2)==0){u32 off=i<<4;u8 *slots=base+0x150;found=*(u8**)(slots+off);break;}i++;entry+=16;if(i>=32){found=0;break;}}
 if(!found)ret=0;else {query=M2C_FIELD(found,s32(**)(s32,s32,s32,s32),0x60);if(query)ret=query(0,100,0,0);else ret=0;}
 if(ret==1){fn_80249918(base+0x35C,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0+0x115),lookup,base+0x35C);}
 }
@@ -4114,7 +4114,7 @@ s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3) {
     extern s32 lbl_80454E30[];
     extern const u8 lbl_803CC7D0[];
     u32 strlen(s8 *);
-    s32 fn_8021C64C(void *, s8 *, s32);
+    s32 strncmp(void *, s8 *, s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     u8 *base = (u8 *)lbl_80454E30;
     void (*cb)(s32, const u8 *, s32);
@@ -4142,7 +4142,7 @@ s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3) {
         return -1;
     }
     len = strlen((s8 *)name); entry = base + 0x150; i = 0;
-    for (;;) { if (fn_8021C64C(name, (s8 *)entry + 4, len) == 0) { off = i << 4; slots = base + 0x150; found = *(u8 **)(slots + off); break; } i++; entry += 16; if (i >= 32) { found = 0; break; } }
+    for (;;) { if (strncmp(name, (s8 *)entry + 4, len) == 0) { off = i << 4; slots = base + 0x150; found = *(u8 **)(slots + off); break; } i++; entry += 16; if (i >= 32) { found = 0; break; } }
     if (found == 0) {
         cb = M2C_FIELD(base, void (**)(s32, const u8 *, s32), 0);
         if (cb) cb(M2C_FIELD(base, s32 *, 4), lbl_803CC7D0 + 0x9E5, 0);
@@ -4169,12 +4169,12 @@ s32 fn_8023EA24(u8 *arg0,s32 arg1);
 #pragma cplusplus reset
 s32 fn_8023EA24(u8 *arg0,s32 arg1) {
 extern s32 lbl_80454E30[]; extern const u8 lbl_803CC7D0[];
-u32 strlen(s8*); s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*); s32 strncmp(void*,s8*,s32);
 s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i, off; u8 *slots; void *found; s32 len; u8 *entry;
 if(!arg0) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2569,0); return -1; }
 if(!arg1) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2606,0); return -1; }
 len=strlen((s8*)arg0); entry=base+0x150; i=0;
-for(;;) { if(fn_8021C64C((void*)arg0,(s8*)entry+4,len)==0) {off=i<<4; slots=base+0x150; found=*(void**)(slots+off);break;} i++;entry+=16;if(i>=32) {found=0;break;} }
+for(;;) { if(strncmp((void*)arg0,(s8*)entry+4,len)==0) {off=i<<4; slots=base+0x150; found=*(void**)(slots+off);break;} i++;entry+=16;if(i>=32) {found=0;break;} }
 if(!found) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2643,0); return -1; }
 memset(params,0,20);params[1]=arg1;
 if(M2C_FIELD(found,void**,0x60)) return ((s32(*)(void*,s32,s32,s32))M2C_FIELD(found,void**,0x60))(params,3,0,0);
@@ -4191,12 +4191,12 @@ s32 fn_8023EB8C(u8 *arg0,s32 arg1,s32 *arg2);
 #pragma cplusplus reset
 s32 fn_8023EB8C(u8 *arg0,s32 arg1,s32 *arg2) {
 extern s32 lbl_80454E30[]; extern const u8 lbl_803CC7D0[];
-u32 strlen(s8*); s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*); s32 strncmp(void*,s8*,s32);
 s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i, off; u8 *slots; void *found; s32 len; u8 *entry;
 if(!arg0) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xA75,0); return -1; }
 if(!arg1) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xA9E,0); return -1; }
 len=strlen((s8*)arg0); entry=base+0x150; i=0;
-for(;;) { if(fn_8021C64C((void*)arg0,(s8*)entry+4,len)==0) {off=i<<4; slots=base+0x150; found=*(void**)(slots+off);break;} i++;entry+=16;if(i>=32) {found=0;break;} }
+for(;;) { if(strncmp((void*)arg0,(s8*)entry+4,len)==0) {off=i<<4; slots=base+0x150; found=*(void**)(slots+off);break;} i++;entry+=16;if(i>=32) {found=0;break;} }
 if(!found) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xAC7,0); return -1; }
 memset(params,0,20);params[1]=arg1;params[2]=(s32)arg2;
 if(M2C_FIELD(found,void**,0x60)) return ((s32(*)(void*,s32,s32,s32))M2C_FIELD(found,void**,0x60))(params,5,0,0);
@@ -8140,7 +8140,7 @@ M2C_FIELD(arg3,s32 *,4)=0;
 p=M2C_FIELD(arg0,s8 **,0);
 end=p+M2C_FIELD(arg0,s32 *,4);
 while(p<end) {
-if(fn_8021C64C(p,(s8*)arg1,7)==0) {
+if(strncmp(p,(s8*)arg1,7)==0) {
 M2C_FIELD(arg3,void **,0)=p+16;
 value=lbl_80412048[p[8]];
 value=value*16+lbl_80412048[p[9]];
@@ -8152,7 +8152,7 @@ value=value*16+lbl_80412048[p[14]];
 M2C_FIELD(arg3,s32 *,4)=value;
 break;
 }
-if(arg2 && fn_8021C64C(p,(s8*)arg2,7)==0) return 0;
+if(arg2 && strncmp(p,(s8*)arg2,7)==0) return 0;
 value=lbl_80412048[p[8]];
 value=value*16+lbl_80412048[p[9]];
 value=value*16+lbl_80412048[p[10]];

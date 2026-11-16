@@ -456,46 +456,46 @@ static inline void CriSetCodePair(s16* p, int v, int len, int cnt) {
 #pragma push
 #pragma dont_inline off
 static inline u8 *CriLookupNameE338(u8 *base,s8 *name) {
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
 u32 i;s32 len;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(strncmp(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
 }
 static inline u8 *CriLookupNameE338c(u8 *base,s8 *name) {
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
 s32 len;u32 i;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(strncmp(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
 }
 static inline u8 *CriLookupNameE338a(u8 *base,s8 *name) {
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
 u8 *entry;s32 len;u32 i;
 len=strlen(name);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(strncmp(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
 }
  static inline u8 *CriLookupNameE338b(s8 *name,u8 *base) {
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
 u8 *entry;s32 len;u32 i;
 len=strlen(name);entry=base+0x150;i=0;
- for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+ for(;;){if(strncmp(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
  }
  static inline u8 *CriLookupNameE338e(s8 *name,u8 *base) {
- u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+ u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
  u32 i;s32 len;u8 *entry;
  len=strlen(name);entry=base+0x150;i=0;
- for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+ for(;;){if(strncmp(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
  }
 static inline u8 *CriLookupNameE338f(u8 *base,s8 *name) {
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
 struct N { s8 *p; } nm;u8 *entry;s32 len;u32 i;
 nm.p=name;len=strlen(nm.p);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(nm.p,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(strncmp(nm.p,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
 }
 static inline u8 *CriLookupNameE338g(u8 *base,s8 *name) {
- u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+ u32 strlen(s8*);s32 strncmp(void*,s8*,s32);
  struct N { s8 *p; } nm;struct E { u8 *p; } ent;s32 len;u32 i;
  nm.p=name;len=strlen(nm.p);ent.p=base+0x150;i=0;
- for(;;){if(fn_8021C64C(nm.p,(s8*)ent.p+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;ent.p+=16;if(i>=32)return 0;}
+ for(;;){if(strncmp(nm.p,(s8*)ent.p+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;ent.p+=16;if(i>=32)return 0;}
 }
 static inline s32 CriOpenNameE338(u8 *base,s8 *name,u8 *found,s8 *file){
 extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
@@ -655,7 +655,7 @@ static inline s32 CriFindEmptyRegistration(u8 *base) {
  return i;
 }
 static inline void *CriRegisterNamedEntry(u8 *base, void *name, void *result) {
-u32 strlen(s8*); s32 fn_8021C64C(void*,s8*,s32); M2C_UNK memcpy();
+u32 strlen(s8*); s32 strncmp(void*,s8*,s32); M2C_UNK memcpy();
 u8 *entry;
 void *registered=result;
 u32 i;
@@ -664,7 +664,7 @@ void *found;
 s32 slot;
 length=strlen((s8*)name);i=0;entry=base+0x150;
 for(;;) {
-   if(fn_8021C64C(name,(s8*)entry+4,length)==0){u32 off=i<<4;u8 *slots=base+0x150;found=*(void**)(slots+off);break;}
+   if(strncmp(name,(s8*)entry+4,length)==0){u32 off=i<<4;u8 *slots=base+0x150;found=*(void**)(slots+off);break;}
   i++;entry+=16;if(i>=32){found=0;break;}
  }
  if(found) return registered;
@@ -1518,7 +1518,7 @@ static inline s32 inline_80272D28(void *arg0) {
 }
 static inline void *inline_8023D288(void *table, s8 *name) {
     extern s32 lbl_80454E2C[];
-    s32 fn_8021C64C(void *, s8 *, s32);
+    s32 strncmp(void *, s8 *, s32);
     s32 count;
     s32 i;
 
@@ -1527,7 +1527,7 @@ static inline void *inline_8023D288(void *table, s8 *name) {
     }
     count = lbl_80454E2C[0];
     for (i = 0; i < count; i++, table = (u8 *)table + 0x10) {
-        if (fn_8021C64C(table, name, 0xC) == 0) {
+        if (strncmp(table, name, 0xC) == 0) {
             return table;
         }
     }
@@ -1621,7 +1621,7 @@ M2C_UNK strcpy(void *dst, void *src);
 s32 strncpy(s32 dst, s32 src, s32 n);
 s32 fn_8021C4B8(void *dst, void *src);
 s32 fn_8021C4E4(s32 dst, s32 src, s32 n);
-s32 fn_8021C64C(void *str1, s8 *str2, s32 n);
+s32 strncmp(void *str1, s8 *str2, s32 n);
 char *strchr(const char *str, int chr);
 #pragma pop
 u8 *fn_8021C6BC(u8 *str, u8 *pat);
@@ -6480,7 +6480,7 @@ return 0;
 s32 fn_8026E040(u8 *arg0, s32 arg1, s32 *arg2);
 #pragma cplusplus reset
 s32 fn_8026E040(u8 *arg0, s32 arg1, s32 *arg2) {
-    s32 fn_8021C64C(void *, s8 *, s32);
+    s32 strncmp(void *, s8 *, s32);
     extern s8 lbl_803D17E0[];
 
     *arg2 = 0x120;
@@ -6493,7 +6493,7 @@ s32 fn_8026E040(u8 *arg0, s32 arg1, s32 *arg2) {
     if (arg0[1] != 0) {
         return 0;
     }
-    return fn_8021C64C(arg0 + 0x11A, lbl_803D17E0, 6) == 0;
+    return strncmp(arg0 + 0x11A, lbl_803D17E0, 6) == 0;
 }
 
 #pragma cplusplus off

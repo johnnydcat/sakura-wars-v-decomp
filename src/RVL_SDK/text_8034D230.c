@@ -1361,7 +1361,7 @@ f32 fn_80346B60(void);
 
 #pragma push
 #pragma auto_inline off
-s32 fn_80346BC0(void *arg0, s32 arg1, s32 arg2);
+s32 NANDPrivateCreate(void *arg0, s32 arg1, s32 arg2);
 
 s32 fn_80346CB0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
@@ -1373,7 +1373,7 @@ s32 fn_80346ED0(const char *arg0);
 
 #pragma push
 #pragma auto_inline off
-s32 fn_80346F80(void *arg0);
+s32 NANDPrivateDelete(void *arg0);
 
 s32 fn_80347020(const char *arg0, s32 arg1, void *arg2);
 
@@ -1386,7 +1386,7 @@ s32 fn_803471C0(s32 *arg0, s32 arg1, s32 arg2);
 
 #pragma use_lmw_stmw off
 s32 fn_80347230(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
-s32 fn_803472B0(s32 *arg0, s32 arg1, s32 arg2);
+s32 NANDWrite(s32 *arg0, s32 arg1, s32 arg2);
 
 __declspec(noinline) s32 fn_80347320(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 
@@ -1411,7 +1411,7 @@ void fn_803479D0(s32 arg0, void *arg1);
 
 #pragma push
 #pragma auto_inline off
-s32 fn_80347A50(void *arg0, void *arg1);
+s32 NANDPrivateGetStatus(void *arg0, void *arg1);
 
 s32 fn_80347AC0(void *arg0, void *arg1, s32 arg2, void *arg3);
 
@@ -1735,7 +1735,7 @@ void PPCMtmsr(u32);
 u32 PPCMffpscr(void);
 void PPCMtfpscr(u32);
 extern void (*__OSErrorTable[])(s16,void*,...);
-extern u32 lbl_8056F928;
+extern u32 __OSFpscrEnableBits;
 void (*old)(u16,void*,...);
 s32 enabled,i;
 u32 msr,fpscr;
@@ -1755,9 +1755,9 @@ p1=(u32*)((u8*)thread+0x90);p2=(u32*)((u8*)thread+0x1C8);
 for(i=0;i<64;i+=2) {p1[i+1]=0xFFFFFFFF;p1[i]=0xFFFFFFFF;p2[i+1]=0xFFFFFFFF;p2[i]=0xFFFFFFFF;}
 M2C_FIELD(thread,u32*,0x194)=4;
 }
-M2C_FIELD(thread,u32*,0x194)=(M2C_FIELD(thread,u32*,0x194)|(lbl_8056F928&0xF8))&0x6005F8FF;
+M2C_FIELD(thread,u32*,0x194)=(M2C_FIELD(thread,u32*,0x194)|(__OSFpscrEnableBits&0xF8))&0x6005F8FF;
 }
-msr|=0x900;fpscr|=lbl_8056F928&0xF8;
+msr|=0x900;fpscr|=__OSFpscrEnableBits&0xF8;
 } else {
 for(thread=*(void**)0x800000DC;thread!=NULL;thread=M2C_FIELD(thread,void**,0x2FC)) {
 M2C_FIELD(thread,u32*,0x19C)&=~0x900;
@@ -2057,7 +2057,7 @@ void fn_8034DED0(s32 entry,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 argc,s32 *arg
 s32 OSDisableInterrupts(void);s32 OSEnableInterrupts(void);M2C_UNK __OSMaskInterrupts(s32);M2C_UNK __OSUnmaskInterrupts(s32);void OSReport(const char*,...);void ICInvalidateRange(void*,u32);void fn_80351870(u32);void fn_80308840(s32);void fn_80308850(void);void __DVDPrepareResetAsync(void(*)(void));
 void fn_80308500(void*,void*,u32,s32,s32,s32);s32 fn_803086D0(void*);void fn_80352510(void);
 s32 ESP_InitLib(void);s32 ESP_GetTitleId(void*);void ESP_CloseLib(void);
-s32 fn_8021AD08(char*,u32,const char*,...);s32 fn_8021C64C(const char*,const char*,s32);
+s32 fn_8021AD08(char*,u32,const char*,...);s32 strncmp(const char*,const char*,s32);
 M2C_UNK memcpy(void*,void*,s32);
 extern s32 lbl_80570718,lbl_8057071C,lbl_80570728,__DVDLayoutFormat;
 extern char lbl_8056F930[8],lbl_80428630[];
@@ -2086,7 +2086,7 @@ fn_80308500(b150,header,32,offset,0,0);while(fn_803086D0(b150)!=0){if(fn_803086D
 offset=BootOffsetDED0(b180);
 fn_80308500(b1b0,(void*)0x81200000,(M2C_FIELD(header,u32*,20)+31)&~31,offset+8,0,0);while(fn_803086D0(b1b0)!=0){if(fn_803086D0(b1b0)>2||fn_803086D0(b1b0)<0)fn_80352510();}
 ICInvalidateRange((void*)0x81200000,(M2C_FIELD(header,u32*,20)+31)&~31);
-if(fn_8021C64C((char*)header,lbl_80428630,10)>0)newFormat=1;else newFormat=0;
+if(strncmp((char*)header,lbl_80428630,10)>0)newFormat=1;else newFormat=0;
 if(newFormat){
 if((u32)entry==0xFFFFFFFF){
 offset=BootOffsetDED0(bf0);
@@ -2687,9 +2687,9 @@ extern s64 __OSExpireTime;
 extern s32 __OSExpireSetExpiredFlag;
 extern void (*__OSExpireCallback)(void);
 extern u8 lbl_80435538[];
-s32 fn_80347A50(void *, void *);
-s32 fn_80346F80(void *);
-s32 fn_80346BC0(void *, s32, s32);
+s32 NANDPrivateGetStatus(void *, void *);
+s32 NANDPrivateDelete(void *);
+s32 NANDPrivateCreate(void *, s32, s32);
 s32 fn_80356A50(void);
 void fn_803525C0(void);
 s32 OSCreateThread(void *, void *, void *, void *, u32, s32, s32);

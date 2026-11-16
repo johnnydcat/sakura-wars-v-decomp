@@ -46,7 +46,7 @@
  */
 
 // .bss
-tRFC_CB rfc_cb;
+extern tRFC_CB rfc_cb; /* the game's rfc_cb lies outside this file's split */
 
 /*******************************************************************************
  * functions

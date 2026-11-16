@@ -331,7 +331,7 @@ static inline s32 inline_80272D28(void *arg0) {
 
 static inline void *inline_8023D288(void *table, s8 *name) {
     extern s32 lbl_80454E2C[];
-    s32 fn_8021C64C(void *, s8 *, s32);
+    s32 strncmp(void *, s8 *, s32);
     s32 count;
     s32 i;
 
@@ -340,7 +340,7 @@ static inline void *inline_8023D288(void *table, s8 *name) {
     }
     count = lbl_80454E2C[0];
     for (i = 0; i < count; i++, table = (u8 *)table + 0x10) {
-        if (fn_8021C64C(table, name, 0xC) == 0) {
+        if (strncmp(table, name, 0xC) == 0) {
             return table;
         }
     }

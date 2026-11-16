@@ -677,13 +677,13 @@ void fn_80346570(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f);
 #pragma push
 #pragma auto_inline off
-s32 fn_80346BC0(void *arg0, s32 arg1, s32 arg2);
+s32 NANDPrivateCreate(void *arg0, s32 arg1, s32 arg2);
 s32 fn_80346DD0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 #pragma pop
 s32 fn_80346ED0(const char *arg0);
 #pragma push
 #pragma auto_inline off
-s32 fn_80346F80(void *arg0);
+s32 NANDPrivateDelete(void *arg0);
 s32 fn_80347020(const char *arg0, s32 arg1, void *arg2);
 #pragma pop
 s32 fn_80347100(const char *arg0, s32 arg1, void *arg2);
@@ -691,7 +691,7 @@ s32 fn_80347100(const char *arg0, s32 arg1, void *arg2);
 s32 fn_803471C0(s32 *arg0, s32 arg1, s32 arg2);
 #pragma use_lmw_stmw off
 s32 fn_80347230(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
-s32 fn_803472B0(s32 *arg0, s32 arg1, s32 arg2);
+s32 NANDWrite(s32 *arg0, s32 arg1, s32 arg2);
 s32 fn_80347320(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 s32 fn_803473A0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 s32 fn_80347450(void *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4);
@@ -704,7 +704,7 @@ void fn_803477E0(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3);
 void fn_803479D0(s32 arg0, void *arg1);
 #pragma push
 #pragma auto_inline off
-s32 fn_80347A50(void *arg0, void *arg1);
+s32 NANDPrivateGetStatus(void *arg0, void *arg1);
 s32 fn_80347AC0(void *arg0, void *arg1, s32 arg2, void *arg3);
 s32 fn_80347B50(void *arg0, void *arg1, s32 arg2, void *arg3);
 s32 NANDOpen(s32 arg0, void *arg1, s32 arg2);
@@ -939,9 +939,9 @@ extern s64 __OSExpireTime;
 extern s32 __OSExpireSetExpiredFlag;
 extern void (*__OSExpireCallback)(void);
 extern u8 lbl_80435538[];
-s32 fn_80347A50(void *, void *);
-s32 fn_80346F80(void *);
-s32 fn_80346BC0(void *, s32, s32);
+s32 NANDPrivateGetStatus(void *, void *);
+s32 NANDPrivateDelete(void *);
+s32 NANDPrivateCreate(void *, s32, s32);
 s32 fn_80356A50(void);
 void fn_803525C0(void);
 s32 OSCreateThread(void *, void *, void *, void *, u32, s32, s32);

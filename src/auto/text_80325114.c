@@ -324,13 +324,13 @@ struct ListOwner8032 {
 
 #pragma dont_inline on
 s32 fn_80325120(void *arg0, s32 arg1) {
-    s32 fn_8021C64C(void *, s32, s32);
-    return fn_8021C64C(arg0, arg1, 0x10) == 0;
+    s32 strncmp(void *, s32, s32);
+    return strncmp(arg0, arg1, 0x10) == 0;
 }
 
 s32 fn_80325150(void *arg0, s32 arg1) {
-    s32 fn_8021C64C(void *, s32, s32);
-    return fn_8021C64C(arg0, arg1, 0x14) == 0;
+    s32 strncmp(void *, s32, s32);
+    return strncmp(arg0, arg1, 0x14) == 0;
 }
 #pragma dont_inline reset
 

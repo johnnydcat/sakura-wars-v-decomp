@@ -47,7 +47,7 @@
  */
 
 // .sdata2
-BD_ADDR const BT_BD_ANY = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
+extern BD_ADDR const BT_BD_ANY; /* {0xff x6}: the game's lies outside this file's split */
 
 /*******************************************************************************
  * functions

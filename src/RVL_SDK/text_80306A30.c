@@ -1096,7 +1096,7 @@ s32 EXIImm(s32 chan,s32 *buf,s32 len,s32 type,s32 callback);
 
 #pragma pop
 
-s32 fn_8030D710(s32 chan, s32 *buf, s32 len, s32 type);
+s32 EXIImmEx(s32 chan, s32 *buf, s32 len, s32 type);
 #pragma scheduling reset
 #pragma global_optimizer reset
 #pragma peephole reset
