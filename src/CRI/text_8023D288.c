@@ -10438,7 +10438,6 @@ void fn_80249188(void);
 #pragma cplusplus reset
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
-#pragma peephole off
 void fn_80249188(void) {
     M2C_UNK VIWaitForRetrace(void);
     M2C_UNK fn_80245990(s32, s32);
