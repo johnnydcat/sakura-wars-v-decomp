@@ -69,6 +69,11 @@ typedef struct {
     f32 y;
 } Pair32;
 typedef struct { f32 x,y,angle,sx,sy; } Transform32;
+static inline u8 *LayoutCell803285E0(u8 *base, const u32 *counts) {
+    u32 bits = *counts;
+    return base + ((bits >> 24) & 15) * sizeof(Transform32)
+        + (((bits >> 18) & 0x3C) + ((bits >> 23) & 0x1E0));
+}
 typedef struct { u8 pad0[0x3C]; s32 w3C, w40, w44, w48; } Words3C8032;
 typedef struct {
     u32 pad0 : 4;
@@ -898,9 +903,7 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  s32 i;
  void *node, *p;
  s32 tag;
- struct { void *data; } header;
- header.data=arg1;
- if(!fn_803251B0(header.data,0x524C5954))return 0;
+ if(!fn_803251B0(&M2C_FIELD(arg1,u32*,0),0x524C5954))return 0;
  res.a=0;res.b=0;res.c=0;res.d=arg2;
  parent=0;last=0;group=0;depth=0;i=0;
  block=(u8*)arg1+M2C_FIELD(arg1,u16*,0xC);
@@ -1403,7 +1406,7 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
         {
             s2 = rsrc;
             d2 = p;
-            for (u32 i = 0; i < arg0->unk50_8; i++) {
+            for (s32 i = 0; i < arg0->unk50_8; i++) {
                 d2[0] = s2[0]; d2[1] = s2[1]; d2[2] = s2[2]; d2[3] = s2[3];
                 s2 += 4; d2 += 4;
             }
@@ -1623,7 +1626,7 @@ p->x=value[0]; p->y=value[1]; p->angle=lbl_803D8460[0]; p->sx=value[2]; p->sy=va
             ((BitObj *)((u8 *)arg0+4))->unk4C_23 = ((BitObj *)arg0)->unk4C_23;
             if ((M2C_FIELD(arg0, volatile u32 *, 0x50) >> 8U) & 1) {
                 u32 bits = M2C_FIELD(arg0, volatile u32 *, 0x4C);
-                u8 *cell = M2C_FIELD(arg0, u8 **, 0x58) + (((bits >> 0x18U) & 0xF) * 0x14) + (((bits >> 0x12U) & 0x3C) + ((bits >> 0x17U) & 0x1E0));
+                u8 *cell = M2C_FIELD(arg0, u8 **, 0x58) + (((bits >> 24) & 15) * sizeof(Transform32)) + ((((bits >> 20) & 15) * sizeof(u32)) + ((bits >> 28) * 32));
                 cell[0] = 1;
                 cell[1] = 1;
                 cell[2] = 0;
@@ -1632,13 +1635,13 @@ p->x=value[0]; p->y=value[1]; p->angle=lbl_803D8460[0]; p->sx=value[2]; p->sy=va
             ((BitObj *)((u8 *)arg0+4))->unk4C_24 = ((BitObj *)arg0)->unk4C_24;
             if ((M2C_FIELD(arg0, volatile u32 *, 0x50) >> 7U) & 1) {
                 u32 bits = M2C_FIELD(arg0, volatile u32 *, 0x4C);
-                u8 *cell = M2C_FIELD(arg0, u8 **, 0x58) + (((bits >> 0x18U) & 0xF) * 0x14) + (((bits >> 0x12U) & 0x3C) + ((bits >> 0x17U) & 0x1E0));
+                u8 *cell = M2C_FIELD(arg0, u8 **, 0x58) + (((bits >> 24) & 15) * sizeof(Transform32)) + ((((bits >> 20) & 15) * sizeof(u32)) + ((bits >> 28) * 32));
                 *(s32 *)(cell + ((bits >> 6U) & 4)) = -1;
             }
             ((BitObj *)((u8 *)arg0+4))->unk4C_17 = ((BitObj *)arg0)->unk4C_17;
             if ((M2C_FIELD(arg0, volatile u32 *, 0x50) >> 0xEU) & 1) {
                 u32 bits = M2C_FIELD(arg0, volatile u32 *, 0x4C);
-                u8 *cell = M2C_FIELD(arg0, u8 **, 0x58) + ((((bits >> 0x18U) & 0xF) * 0x14) + (((bits >> 0x12U) & 0x3C) + ((bits >> 0x17U) & 0x1E0))) + (((bits >> 5U) & 4) + ((bits >> 6U) & 4));
+                u8 *cell = M2C_FIELD(arg0, u8 **, 0x58) + ((((bits >> 24) & 15) * sizeof(Transform32)) + ((((bits >> 20) & 15) * sizeof(u32)) + ((bits >> 28) * 32))) + (((bits >> 5U) & 4) + ((bits >> 6U) & 4));
                 cell[0] = 0xE4;
                 cell[1] = 0xC0;
                 cell[2] = 0xD5;
@@ -1647,7 +1650,7 @@ p->x=value[0]; p->y=value[1]; p->angle=lbl_803D8460[0]; p->sx=value[2]; p->sy=va
             ((BitObj *)((u8 *)arg0+4))->unk4C_25 = ((BitObj *)arg0)->unk4C_25;
             if ((M2C_FIELD(arg0, volatile u32 *, 0x50) >> 6U) & 1) {
                 u32 bits = M2C_FIELD(arg0, volatile u32 *, 0x4C);
-                u8 *cell = M2C_FIELD(arg0, u8 **, 0x58) + (((bits >> 0x18U) & 0xF) * 0x14) + (((bits >> 0x12U) & 0x3C) + ((bits >> 0x17U) & 0x1E0)) + (((bits >> 6U) & 4) + (((bits >> 0xCU) & 4) + ((bits >> 5U) & 4)));
+                u8 *cell = M2C_FIELD(arg0, u8 **, 0x58) + (((bits >> 24) & 15) * sizeof(Transform32)) + ((((bits >> 20) & 15) * sizeof(u32)) + ((bits >> 28) * 32)) + (((bits >> 6U) & 4) + (((bits >> 0xCU) & 4) + ((bits >> 5U) & 4)));
                 cell[0] = 0x77;
                 cell[1] = 0;
                 cell[2] = 0;
@@ -1656,7 +1659,7 @@ p->x=value[0]; p->y=value[1]; p->angle=lbl_803D8460[0]; p->sx=value[2]; p->sy=va
             ((BitObj *)((u8 *)arg0+4))->unk4C_26 = ((BitObj *)arg0)->unk4C_26;
             if ((M2C_FIELD(arg0, volatile u32 *, 0x50) >> 5U) & 1) {
                 u32 bits = M2C_FIELD(arg0, volatile u32 *, 0x4C);
-                u8 *cell = M2C_FIELD(arg0, u8 **, 0x58) + ((((bits >> 0x18U) & 0xF) * 0x14) + (((bits >> 0x12U) & 0x3C) + ((bits >> 0x17U) & 0x1E0))) + ((((bits >> 4U) & 4) + ((bits >> 6U) & 4)) + (((bits >> 0xCU) & 4) + ((bits >> 5U) & 4)));
+                u8 *cell = M2C_FIELD(arg0, u8 **, 0x58) + ((((bits >> 24) & 15) * sizeof(Transform32)) + ((((bits >> 20) & 15) * sizeof(u32)) + ((bits >> 28) * 32))) + ((((bits >> 4U) & 4) + ((bits >> 6U) & 4)) + (((bits >> 0xCU) & 4) + ((bits >> 5U) & 4)));
                 cell[0] = 1;
                 cell[1] = 4;
                 cell[2] = 5;
