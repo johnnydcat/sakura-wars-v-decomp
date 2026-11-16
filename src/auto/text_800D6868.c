@@ -4119,6 +4119,7 @@ static inline void ClearPads800D6918(void) {
     M2C_FIELD(lbl_8043B948[2], s32 *, 0x40) = 0;
     M2C_FIELD(lbl_8043B948[3], s32 *, 0x40) = 0;
 }
+#pragma pop
 
 void fn_800D6918(void *self) {
 
