@@ -7069,22 +7069,22 @@ void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_80244C90();
     void fn_80244CD8();
-    void fn_80242DE4(void *, s32, s32, s32);
+    void fn_80242DE4(void *, s32, s32, void *);
 
     fn_80244C90();
-    fn_80242DE4((void *)arg0, arg1, arg2, arg3);
+    fn_80242DE4((void *)arg0, arg1, arg2, (void *)arg3);
     fn_80244CD8();
 }
 
 #pragma global_optimizer off
 #pragma opt_lifetimes off
 #pragma cplusplus off
-void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,void *arg3);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,s32 arg3);
+void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,void *arg3);
 #pragma cplusplus reset
-void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
+void fn_80242DE4(void *arg0,s32 arg1,s32 arg2,void *arg3) {
 void fn_80244D04(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
