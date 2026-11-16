@@ -8385,10 +8385,10 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 #pragma use_lmw_stmw reset
 #pragma pop
 #pragma cplusplus off
-s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 fn_80245058();
 #pragma cplusplus reset
 #pragma cplusplus off
-s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 fn_80245058();
 #pragma cplusplus reset
 #pragma push
 #pragma opt_propagation off
