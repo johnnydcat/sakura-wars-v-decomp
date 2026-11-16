@@ -16719,6 +16719,7 @@ static inline void *TableEntry801A3E10(void *obj, s32 off, u32 index) {
 #pragma dont_inline off
 #pragma global_optimizer off
 #pragma opt_common_subs off
+#pragma opt_aliasing off
 void *fn_801A3E10(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 M2C_UNK fn_800177E8(void*,s32);M2C_UNK fn_8019A248(s32,s32);void fn_80174E00(void*,s32);
 void *fn_8000D760(s32);void *fn_8001787C(s32);
@@ -33522,14 +33523,13 @@ extern "C" void fn_801C6F0C(void *arg0) {
                 if (i < count - 1) {
                     u32 n = count - 1 - i;
                     Sel *p = &table[i];
-                    while (n != 0) {
+                    for (; n; --n) {
                         p->id = p[1].id;
                         p->dist = p[1].dist;
                         p->score = p[1].score;
                         p->kind = p[1].kind;
                         p++;
-                        n--;
-                    }
+                        }
                 }
                 count--;
             } else {
@@ -33594,13 +33594,12 @@ extern "C" void fn_801C6F0C(void *arg0) {
             p = &table[bestIndex];
             if ((u32)bestIndex < count - 1) {
                 n = count - 1 - bestIndex;
-                while (n != 0) {
+                for (; n; --n) {
                     p->id = p[1].id;
                     p->dist = p[1].dist;
                     p->score = p[1].score;
                     p->kind = p[1].kind;
                     p++;
-                    n--;
                 }
             }
             count--;
