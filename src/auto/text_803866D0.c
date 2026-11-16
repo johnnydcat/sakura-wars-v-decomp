@@ -293,7 +293,7 @@ static inline f32 GetRenderScale(void) { extern s32 lbl_8056E500[]; return M2C_F
 static inline void SetRenderScale(f32 value) { extern s32 lbl_8056E500[]; M2C_FIELD(lbl_8056E500, f32 *, 0x40) = value; }
 #pragma push
 #pragma dont_inline off
-#pragma always_inline on
+#pragma auto_inline off
 static inline f32 SwapRenderScale(f32 *rs) { extern f32 lbl_8056FB08; f32 old = rs[16]; rs[16] = lbl_8056FB08; return old; }
 #pragma pop
 extern s32 lbl_8056E020[];
