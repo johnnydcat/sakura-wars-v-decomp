@@ -42,11 +42,7 @@ typedef struct Flags8007 { u32 tag; u32 high:25; u32 hidden:1; u32 low:6; } Flag
 typedef union Color8007 { u32 value; struct { u32 alpha:8; u32 rgb:24; } bits; } Color8007;
 
 static inline u32 SetAlpha8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xFFFFFF; c.bits.alpha=alpha; return c.value; }
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline u32 FloatAlpha8007(u32 rgb, f32 alpha) { Color8007 c; c.value=rgb; c.bits.alpha=(s32)alpha; return c.value; }
-#pragma pop
+
 
 static inline void SetAlpha4_8007(void *node,f32 a) {
     void *p=M2C_FIELD(node,void**,0xA8);
@@ -1060,6 +1056,7 @@ f32 delta,duration,alpha,other;
 s32 count,mode,flags;
 void *node,*p;
 Color8007 color;
+Color8007 first;
 count=M2C_FIELD(arg0,s32*,0x34);
 if(count>=1)duration=M2C_FIELD(arg0,f32*,0x38);else duration=lbl_805718FC;
 if(duration<=lbl_805718F8)duration=lbl_805718F8;
@@ -1098,7 +1095,9 @@ case 2:other=lbl_805718F8;alpha=M2C_FIELD(arg0,f32*,0x210)/duration;break;
 for(node=(void*)fn_80079A30(arg0,-1);node;node=(void*)fn_80079A64(arg0,(s32)node,-1)){
 if(fn_800787D8(node)<=2U){
 p=M2C_FIELD(node,void**,0xA8);
-M2C_FIELD(p,u32*,116)=FloatAlpha8007(M2C_FIELD(p,u32*,116),lbl_80571900*other);
+first.value=M2C_FIELD(p,u32*,116)&0xFFFFFF;
+first.bits.alpha=(s32)(lbl_80571900*other);
+M2C_FIELD(p,u32*,116)=first.value;
 color.value=M2C_FIELD(p,u32*,120)&0xFFFFFF;
 color.bits.alpha=(s32)(lbl_80571900*other);
 M2C_FIELD(p,u32*,120)=color.value;
@@ -1110,7 +1109,9 @@ color.bits.alpha=(s32)(lbl_80571900*other);
 M2C_FIELD(p,u32*,128)=color.value;
 }else{
 p=M2C_FIELD(node,void**,0xA8);
-M2C_FIELD(p,u32*,116)=FloatAlpha8007(M2C_FIELD(p,u32*,116),lbl_80571900*alpha);
+first.value=M2C_FIELD(p,u32*,116)&0xFFFFFF;
+first.bits.alpha=(s32)(lbl_80571900*alpha);
+M2C_FIELD(p,u32*,116)=first.value;
 color.value=M2C_FIELD(p,u32*,120)&0xFFFFFF;
 color.bits.alpha=(s32)(lbl_80571900*alpha);
 M2C_FIELD(p,u32*,120)=color.value;
