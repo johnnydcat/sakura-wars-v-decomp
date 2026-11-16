@@ -5358,11 +5358,10 @@ return 1;
 }
 
 #pragma push
-#pragma scheduling 602
+#pragma scheduling 604
 s32 fn_80364F88(void *arg0, s32 arg1) {
     void fn_8037EDD0(s32, s32, s32);
     u16 a, b;
-    u16 max;
     u32 c, d, e;
     u32 ra, rb;
     u32 wc, wd, we;
@@ -5388,15 +5387,14 @@ s32 fn_80364F88(void *arg0, s32 arg1) {
     wc = ((c >> 24) | ((c >> 8) & 0xFF00)) | ((c << 24) | ((c << 8) & 0xFF0000));
     wd = ((d >> 24) | ((d >> 8) & 0xFF00)) | ((d << 24) | ((d << 8) & 0xFF0000));
     we = ((e >> 24) | ((e >> 8) & 0xFF00)) | ((e << 24) | ((e << 8) & 0xFF0000));
-    max = a;
     if (b > a)
-        max = b;
+        a = b;
     M2C_FIELD(arg0, u32 *, 0xDC0) = wc;
     M2C_FIELD(arg0, u32 *, 0xDC4) = wd;
     M2C_FIELD(arg0, u16 *, 0xDE2) = ra;
     M2C_FIELD(arg0, u16 *, 0xDE0) = rb;
     M2C_FIELD(arg0, u32 *, 0xDD8) = we;
-    result = fn_80363DDC(max);
+    result = fn_80363DDC(a);
     M2C_FIELD(arg0, u16 *, 0xDE8) = result;
     M2C_FIELD(arg0, u16 *, 0xDE6) = result * 16;
     return 1;
