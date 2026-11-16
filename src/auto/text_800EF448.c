@@ -5498,23 +5498,6 @@ void fn_800F72F4(s32 arg0) {
 }
 
 #pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void CopyF4_800F732C(void *dst, u8 *src) {
-    M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(src, f32 *, 0x98);
-    M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(src, f32 *, 0x9C);
-    M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(src, f32 *, 0xA0);
-    M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(src, f32 *, 0xA4);
-}
-static inline void CopyF4i_800F732C(void *dst, void *arg0, s32 index) {
-    u8 *src = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
-    M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(src, f32 *, 0x98);
-    M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(src, f32 *, 0x9C);
-    M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(src, f32 *, 0xA0);
-    M2C_FIELD(dst, f32 *, 0x4F8) = M2C_FIELD(src, f32 *, 0xA4);
-}
-#pragma pop
-#pragma push
 #pragma opt_propagation off
 #pragma dont_inline off
 #pragma auto_inline on
