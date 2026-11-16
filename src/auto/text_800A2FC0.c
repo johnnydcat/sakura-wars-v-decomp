@@ -5400,10 +5400,10 @@ s32 fn_800AC080(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void fn_800AC0A4(void *arg0) {
-    DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
+    void *child = M2C_FIELD(arg0, void **, 0x48);
 
     if (child != NULL) {
-        delete child;
+        delete (DelObj10 *)child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
@@ -5414,7 +5414,6 @@ extern "C" void fn_800AC0A4(void *arg0) {
         }
     }
 }
-#pragma scheduling reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
