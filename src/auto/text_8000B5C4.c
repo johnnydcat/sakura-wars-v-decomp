@@ -15115,29 +15115,29 @@ s32 fn_80024FD8(void) {
 #pragma dont_inline off
 #pragma global_optimizer off
 #pragma cplusplus on
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 extern "C" void fn_80024FE0(void *arg0) {
 s32 fn_8037D2CC(s32,s32,s32); s32 fn_8037E314(s32,s32,s32);
 void fn_8036EB8C(s32,void*,void*); void fn_8002576C(void*,f32);
 extern s32 lbl_8056FDA0,lbl_805709A0;
 extern const f32 lbl_8057100C,lbl_80571010,lbl_80571014,lbl_80571018;
-struct {f32 raw; u32 bits;} value0;
-struct {f32 raw; u32 bits;} value1;
-struct {f32 raw; u32 bits;} value2;
-struct {f32 raw; u32 bits;} value3;
-struct {f32 raw; u32 bits;} value4;
-struct {f32 raw; u32 bits;} value5;
-struct {f32 raw; u32 bits;} value6;
-struct {f32 raw; u32 bits;} value7;
-struct {f32 raw; u32 bits;} value8;
-struct {f32 raw; u32 bits;} value9;
+u32 bits0; f32 raw0;
+u32 bits1; f32 raw1;
+u32 bits2; f32 raw2;
+u32 bits3; f32 raw3;
+u32 bits4; f32 raw4;
+u32 bits5; f32 raw5;
+u32 bits6; f32 raw6;
+u32 bits7; f32 raw7;
+u32 bits8; f32 raw8;
+u32 bits9; f32 raw9;
 void *data; s32 remainder,obj; f32 high,low0,low5,low7,low9, numerator, sample, upper5, upper7;
 
 if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32*,0x68))<1) goto fail;
-value1.raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc); value1.bits=__lwbrx(&value1.raw,0); low0=(*(f32*)&value1.bits);
-value0.raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0x50); value0.bits=__lwbrx(&value0.raw,0); numerator=(*(f32*)&value0.bits);
+raw1=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc); bits1=__lwbrx(&raw1,0); low0=(*(f32*)&bits1);
+raw0=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0x50); bits0=__lwbrx(&raw0,0); numerator=(*(f32*)&bits0);
 M2C_FIELD(arg0,f32*,0x50)=numerator/low0;
-while((value2.raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc),value2.bits=__lwbrx(&value2.raw,0), (sample=(*(f32*)&value2.bits),M2C_FIELD(arg0,f32*,0x50)*sample))<lbl_80571010) M2C_FIELD(arg0,f32*,0x50)+=lbl_8057100C;
+while((raw2=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc),bits2=__lwbrx(&raw2,0), (sample=(*(f32*)&bits2),M2C_FIELD(arg0,f32*,0x50)*sample))<lbl_80571010) M2C_FIELD(arg0,f32*,0x50)+=lbl_8057100C;
 
 M2C_FIELD(arg0,s32*,0x40)=(s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32*,0x10))+1;
 M2C_FIELD(arg0,s32*,0x38)=(s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32*,0x14));
@@ -15167,17 +15167,17 @@ if(!M2C_FIELD(arg0,s32*,0x70))goto fail;
 fn_8036EB8C(M2C_FIELD(lbl_805709A0,s32*,0x28),(u8*)arg0+0x5C,(u8*)arg0+0x60);
 
 data=M2C_FIELD(arg0,void **,0x2c);
-value3.raw=M2C_FIELD(data,f32*,0x28); value3.bits=__lwbrx(&value3.raw,0);
-M2C_FIELD(arg0,f32*,0x54)=(*(f32*)&value3.bits)*lbl_80571014;
-value5.raw=M2C_FIELD(data,f32*,0x2c); value5.bits=__lwbrx(&value5.raw,0); low5=(*(f32*)&value5.bits);
-value4.raw=M2C_FIELD(data,f32*,0x28); value4.bits=__lwbrx(&value4.raw,0); upper5=(*(f32*)&value4.bits);
+raw3=M2C_FIELD(data,f32*,0x28); bits3=__lwbrx(&raw3,0);
+M2C_FIELD(arg0,f32*,0x54)=(*(f32*)&bits3)*lbl_80571014;
+raw5=M2C_FIELD(data,f32*,0x2c); bits5=__lwbrx(&raw5,0); low5=(*(f32*)&bits5);
+raw4=M2C_FIELD(data,f32*,0x28); bits4=__lwbrx(&raw4,0); upper5=(*(f32*)&bits4);
 M2C_FIELD(arg0,f32*,0x58)=(upper5-low5)/(lbl_80571018*(f32)((s32)SwapU32Ld_8002D3C4(&M2C_FIELD(data,u32*,0x14))));
-value7.raw=M2C_FIELD(data,f32*,0x58); value7.bits=__lwbrx(&value7.raw,0); low7=(*(f32*)&value7.bits);
-value6.raw=M2C_FIELD(data,f32*,0x5c); value6.bits=__lwbrx(&value6.raw,0); upper7=(*(f32*)&value6.bits);
+raw7=M2C_FIELD(data,f32*,0x58); bits7=__lwbrx(&raw7,0); low7=(*(f32*)&bits7);
+raw6=M2C_FIELD(data,f32*,0x5c); bits6=__lwbrx(&raw6,0); upper7=(*(f32*)&bits6);
 M2C_FIELD(arg0,f32*,0x64)=upper7-low7;
-value9.raw=M2C_FIELD(data,f32*,0x60); value9.bits=__lwbrx(&value9.raw,0); low9=(*(f32*)&value9.bits);
-value8.raw=M2C_FIELD(data,f32*,0x64); value8.bits=__lwbrx(&value8.raw,0);
-M2C_FIELD(arg0,f32*,0x68)=(high=(*(f32*)&value8.bits))-low9;
+raw9=M2C_FIELD(data,f32*,0x60); bits9=__lwbrx(&raw9,0); low9=(*(f32*)&bits9);
+raw8=M2C_FIELD(data,f32*,0x64); bits8=__lwbrx(&raw8,0);
+M2C_FIELD(arg0,f32*,0x68)=(high=(*(f32*)&bits8))-low9;
 fn_8002576C(arg0,high);
 return;
 fail:
@@ -28261,6 +28261,21 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 
 #pragma global_optimizer reset
 #pragma global_optimizer on
+s32 fn_80381544(f32);
+extern f32 lbl_805713CC;
+static inline void SetAngles_80047690(s32 *dst, Vec4_8003EB0C *v) {
+    s32 z;
+    s32 y;
+    f32 t;
+    t = v->z;
+    z = fn_80381544(lbl_805713CC * t);
+    t = v->y;
+    y = fn_80381544(lbl_805713CC * t);
+    t = v->x;
+    dst[0] = fn_80381544(lbl_805713CC * t);
+    dst[1] = y;
+    dst[2] = z;
+}
 void fn_80047690(void *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
@@ -30259,6 +30274,8 @@ void fn_8004B8A0(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma opt_common_subs off
 extern "C" void fn_8004B8E0(void *arg0) {
     u32 flags;
     void *p;
@@ -30302,6 +30319,7 @@ extern "C" void fn_8004B8E0(void *arg0) {
         i += 1;
     }
 }
+#pragma pop
 #pragma cplusplus reset
 
 void *fn_8004BA20(void *arg0) {
