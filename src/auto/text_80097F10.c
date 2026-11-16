@@ -11,10 +11,9 @@ typedef struct {
 typedef struct {
     Entry80097F10 entries[9];
     u8 pad[0x4C];
-    CopyVec3 src[8];
 } Table80097F10;
 
-Table80097F10 lbl_803EAE60 = { { { { 1 } } }, { 0 }, { { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 } } };
+Table80097F10 lbl_803EAE60 = { { { { 1 } } } };
 static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
 static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
 static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
