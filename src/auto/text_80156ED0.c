@@ -38,11 +38,9 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   u8 *table;
   struct { u8 *p; } clear;
   u8 *vtab;
-  u8 *base;
   fn_8014B41C(arg0, arg1, arg2);
-  base = lbl_80402B20;
-  vtab = base + 0x38;
-  M2C_FIELD(arg0, void **, 0x10) = base;
+  vtab = CriVtab80156ED8(lbl_80402B20);
+  M2C_FIELD(arg0, void **, 0x10) = lbl_80402B20;
   M2C_FIELD(arg0, u32 *, 0) = 0x474d4153;
   M2C_FIELD(arg0, void **, 0x34) = vtab;
   M2C_FIELD(arg0, s32 *, 0x50) = 2;
@@ -93,6 +91,7 @@ void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
   new_var = arg0;
   return new_var;
 }
+#pragma optimization_level 4
 #pragma global_optimizer reset
 void *fn_8015709C(void *arg0, s32 arg1) {
     M2C_UNK fn_8014B4FC(void *, s32);
