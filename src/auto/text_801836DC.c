@@ -14945,7 +14945,7 @@ extern "C" void *fn_8001787C(s32);
 #pragma scheduling reset
 #pragma opt_lifetimes on
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 7450
 extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     struct Self {
         u8 pad0[4];
