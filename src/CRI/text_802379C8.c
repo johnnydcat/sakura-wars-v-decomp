@@ -5318,6 +5318,8 @@ static inline void CriSetFlag8023C3CC(u8 *p, u8 v) { p[0x349] = v; }
 #pragma pop
 #pragma push
 #pragma scheduling 604
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
 #pragma cplusplus off
 s32 fn_8023C3CC(s32 arg0);
 #pragma cplusplus reset
