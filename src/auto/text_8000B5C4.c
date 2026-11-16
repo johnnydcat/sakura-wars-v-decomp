@@ -805,7 +805,10 @@ f32 fn_80023768(s32 arg0, f32 farg0, f32 farg1, f32 farg2);
 static inline f32 ParticleGain8004B8E0(void *obj) {
     u32 raw = M2C_FIELD(M2C_FIELD(obj, void **, 0x2C), u32 *, 0xC);
     return fn_80023768(ABDA_SWAP32(raw), M2C_FIELD(obj, f32 *, 0x34),
-                                               ReadParticleFloat398CC(obj, 0x10), ReadParticleFloat398CC(obj, 0x14));
+                                                ReadParticleFloat398CC(obj, 0x10), ReadParticleFloat398CC(obj, 0x14));
+}
+static inline f32 Gain8004B8E0(void *obj) {
+    return M2C_FIELD(obj, f32 *, 0x34);
 }
 
 
@@ -28268,6 +28271,15 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 #pragma global_optimizer on
 #pragma global_optimizer reset
 #pragma global_optimizer on
+#pragma global_optimizer reset
+#pragma global_optimizer on
+#pragma global_optimizer reset
+#pragma global_optimizer on
+#pragma global_optimizer reset
+#pragma global_optimizer on
+#pragma global_optimizer reset
+#pragma global_optimizer on
+#pragma opt_propagation off
 M2C_UNK fn_80047690(s32 *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
@@ -28282,17 +28294,19 @@ M2C_UNK fn_80047690(s32 *arg0) {
     f32 t;
     f32 scale;
     f32 base;
+    s32 *self;
+    self = arg0;
     obj = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(obj, u32 *, 0x20);
     t = fn_80022DB8(arg0, ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF));
-    sp8 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x1C);
+    sp8 = M2C_FIELD(M2C_FIELD(self, void **, 0x2C), f32 *, 0x1C);
     spC = __lwbrx(&sp8, 0);
-    scale = M2C_FIELD(arg0, f32 *, 0x40);
+    scale = M2C_FIELD(self, f32 *, 0x40);
     base = *(f32 *)&spC;
     fn_8039DFA8(fn_80381544(lbl_805713CC * (scale * t + base)));
-    ((void (*)(void *, void *)) fn_803A12B0)(&sp20, (char *)arg0 + 0x54);
+    ((void (*)(void *, void *)) fn_803A12B0)(&sp20, (char *)self + 0x54);
     sp30 = sp20;
-    fn_803A11D0(&sp10, (char *)arg0 + 0x44, &sp30, M2C_FIELD(&sp30,s32 *,8), M2C_FIELD(&sp30,s32 *,4), M2C_FIELD(&sp30,s32 *,0));
+    fn_803A11D0(&sp10, (char *)self + 0x44, &sp30, M2C_FIELD(&sp30,s32 *,8), M2C_FIELD(&sp30,s32 *,4), M2C_FIELD(&sp30,s32 *,0));
     sp40 = sp10;
     {
         s32 z;
@@ -28302,11 +28316,12 @@ M2C_UNK fn_80047690(s32 *arg0) {
         t = sp40.y;
         y = fn_80381544(lbl_805713CC * t);
         t = sp40.x;
-        M2C_FIELD(arg0,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
-        M2C_FIELD(arg0,s32 *,0x38) = z;
-        M2C_FIELD(arg0,s32 *,0x34) = y;
+        M2C_FIELD(self,s32 *,0x30) = fn_80381544(lbl_805713CC * t);
+        M2C_FIELD(self,s32 *,0x38) = z;
+        M2C_FIELD(self,s32 *,0x34) = y;
     }
 }
+#pragma opt_propagation reset
 void fn_800477BC(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
