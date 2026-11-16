@@ -4824,7 +4824,7 @@ s32 fn_800F6100(void *arg0, s32 arg1) {
     return fn_801C8110(arg0, arg1);
 }
 
-s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
+s32 fn_800F6230(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     s32 fn_800F6AA4();
     M2C_UNK fn_801B27DC(void *, s32);
@@ -4834,7 +4834,6 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_803BC430[];
     extern const f32 lbl_80572420;
     extern void *lbl_8056FF68;
-    void *arg0 = (void *) self;
     void *actor;
     void *owner;
     void *table;
@@ -4846,14 +4845,12 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     s32 n;
     u32 index;
     s32 value;
-    u8 *base;
     s32 raw;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
-    base = lbl_803F89F4 + 0xC;
-    M2C_FIELD(arg0, void **, 0x14) = base;
-    owner=M2C_FIELD(arg0,void**,0x2C);
-    M2C_FIELD(arg0, void **, 0x10) = base - 0xC;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803F89F4;
+    owner = M2C_FIELD(arg0, void **, 0x2C);
+    M2C_FIELD(arg0, void **, 0x14) = lbl_803F89F4 + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
@@ -4910,7 +4907,7 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
         ActorVt_v44(M2C_FIELD(arg0, void **, 0x2C), 0xA, 1);
     }
     fn_8000ECA8(lbl_803BC430, M2C_FIELD(arg0, s32 *, 0x40));
-    return self;
+    return (s32) arg0;
 }
 
 #pragma push
