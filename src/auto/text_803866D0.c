@@ -5288,7 +5288,7 @@ void fn_8039E2BC(s32,s32);
 M2C_UNK fn_8039E37C(s32,s32);
 void fn_8039E2A8(s32,s32,s32);
 void fn_8039F7B4(f32*,const f32*);
-void fn_8039F828(f32*,const f32*);
+void fn_8039F828();
 extern s32 lbl_80570AE8;
 f32 m[12];
 f32 q[4];
