@@ -3,7 +3,8 @@
 #include "common.h"
 
 static inline u32 SwapU32(u32 v) {
-    return __lwbrx(&v, 0);
+    u32 *p = &v;
+    return __lwbrx(p, 0);
 }
 
 typedef struct {
