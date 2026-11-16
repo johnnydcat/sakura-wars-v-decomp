@@ -1523,28 +1523,29 @@ void fn_802BEBD0(void) {
 
 #pragma global_optimizer off
 s32 fn_802BECB0(void) {
+#pragma dont_inline on
     extern u32 lbl_804A6778[];
     extern s32 lbl_80570314;
     u8 buf[28];
-    u32 *base = lbl_804A6778;
-    u16 *v = (u16 *) (base + 0x100);
-    u8 *e = (u8 *) (base + 0x106);
+    u32 *base=lbl_804A6778;
+    u16 *v = (u16 *)(base + 0x100);
+    u8 *e = (u8 *)(base + 0x106);
     u8 *p = buf;
     s32 n;
     u32 crc;
     u32 entry;
-    u16 x0 = v[0];
-    u16 x1 = v[3];
-    u16 x2 = v[6];
-    u16 x3 = v[9];
-    u16 x4 = v[1];
-    u16 x5 = v[4];
-    u16 x6 = v[7];
-    u16 x7 = v[10];
-    u16 x8 = v[2];
-    u16 x9 = v[5];
-    u16 x10 = v[8];
-    u16 x11 = v[11];
+    u16 x0=v[0];
+    u16 x1=v[3];
+    u16 x2=v[6];
+    u16 x3=v[9];
+    u16 x4=v[1];
+    u16 x5=v[4];
+    u16 x6=v[7];
+    u16 x7=v[10];
+    u16 x8=v[2];
+    u16 x9=v[5];
+    u16 x10=v[8];
+    u16 x11=v[11];
     buf[0] = (x0 >> 8) & 0xFF; buf[1] = x0 & 0xFF;
     buf[2] = (x1 >> 8) & 0xFF; buf[3] = x1 & 0xFF;
     buf[4] = (x2 >> 8) & 0xFF; buf[5] = x2 & 0xFF;
@@ -1565,9 +1566,9 @@ s32 fn_802BECB0(void) {
         fn_802BEBD0();
     }
     crc = -1;
-    n = 28;
+ n=28;
     while (--n >= 0) {
-        entry = base[(u8) crc ^ *p++];
+        entry=base[(u8)crc ^ *p++];
         crc >>= 8;
         crc ^= entry;
     }
@@ -1577,7 +1578,7 @@ s32 fn_802BECB0(void) {
 #pragma fp_contract off
 #pragma function_align 4
 #pragma opt_propagation off
-#pragma opt_common_subs off
+#pragma opt_common_subs on
 typedef struct Work802BEE30 {
  u8 pad[0x400];
  u16 v[12];
@@ -1601,11 +1602,11 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
  {u32 crc=fn_802BECB0();info=base+0x418;
- if(M2C_FIELD(info,u32*,4)==crc) {
+ if(((u32*)info)[1]==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
  u16 first=v[0];
- for(j=0;j<3;j++){if(M2C_FIELD(info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
+ for(j=0;j<3;j++){if(((volatile u8*)info)[3]==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
  {u16 *px=x,*py=y; f64 *m=(f64*)out,*b=(f64*)(out+0x18);
  for(j=0;j<2;j++,px++,py++,m++,b++) {
  f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
@@ -1877,10 +1878,10 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
 #pragma opt_common_subs off
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
+const f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
 s32 hi, mid;
 s32 i,sign,b2,b1,b0,base,qpart,spart,hpart;
 s32 predictor,step,delta,remainder,half,quarter;
-const f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
 memset(output,0,(count+1)/2);
 if(!(flags&1)) {predictor=0;step=127;delta=0;remainder=0;half=0;quarter=0;}
 else {predictor=state[0];step=state[1];delta=state[2];remainder=state[3];half=state[4];quarter=state[5];}
@@ -2580,6 +2581,7 @@ if(status!=-1){q2=lbl_804A6CD0[arg0];level=OSDisableInterrupts();id=M2C_FIELD(q2
 }}
 
 #pragma global_optimizer off
+#pragma opt_lifetimes off
 void fn_802C1CB0(s32 arg0,s32 arg1) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
@@ -2589,13 +2591,13 @@ extern char lbl_8041760C[],lbl_80417644[],lbl_8056F658[4];
 WudCommand7200 copy0,cmd0,copy1,cmd1,copy2,cmd2,copy3,cmd3,copy4,cmd4,copy5,cmd5;
 u32 address2,address3,address4;
 u16 size2,size3,size4;
-u16 size;
+s32 size;
 s32 level,inner;
 u8 *p=lbl_804A6CD0[arg0];
-s32 address;
+u32 address;
 u8 mask;
 s8 count0,count1,count2,count3;
-s32 pos,end,diff,equal;
+s32 pos,end;
 if(arg1==-1)return;
 level=OSDisableInterrupts();
 M2C_FIELD(p,s32*,0x8E0)=arg1==0;
@@ -2663,6 +2665,7 @@ cmd5.command=0x15;cmd5.length=1;cmd5.data[0]=0;cmd5.callback=0;cmd5.unk28=0;
 copy5=cmd5;
 WudPushPtr802C(p,&copy5);
 }
+#pragma opt_lifetimes reset
 #pragma global_optimizer reset
 
 s32 fn_802C25B0(void *arg0) {
@@ -4855,7 +4858,7 @@ void fn_802CAD90(u8 chan,u8 *data,void *arg2) {
  s32 memcmp(void*,void*,s32);
  void *base=arg2;
  u8 *p=lbl_804A6CD0[chan];
- M2C_FIELD(arg2,u16*,0)=(data[1]|(data[2]<<8))&0x9f1f;
+ M2C_FIELD(arg2,u16*,0)=(data[1]|((data[2]<<8)&0xff00u))&0x9f1f;
  M2C_FIELD(base,s8*,0x29)=-4;
  M2C_FIELD(base,u8*,0x28)=p[0x8c1];
  M2C_FIELD(p,s32*,0x848)=(data[1]>>7)&1;
