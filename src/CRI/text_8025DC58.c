@@ -5601,7 +5601,7 @@ M2C_FIELD(arg0,s32*,0xCDC)++;
 #pragma opt_strength_reduction off
 void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     s32 off;
-    s16 n;
+    s16 n; s32 cn;
     u8 *d;
     u8 *s;
     u64 a, b;
@@ -5616,9 +5616,9 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
     *(u64 *)d = a; \
     *(u64 *)(d + n * 8) = b;
 #define Y_NEXT() d += n * 16; s += n * 16;
-#define C_ROW_Z() __dcbz(d, 0); a = ((u64 *)s)[0]; b = ((u64 *)s)[1]; s += n * 8; ((u64 *)d)[0] = a; ((u64 *)d)[1] = b;
-#define C_ROW() a = ((u64 *)s)[0]; b = ((u64 *)s)[1]; s += n * 8; ((u64 *)d)[0] = a; ((u64 *)d)[1] = b;
-#define C_NEXT() d += n * 8;
+#define C_ROW_Z() __dcbz(d, 0); a = ((u64 *)s)[0]; b = ((u64 *)s)[1]; s += cn * 8; ((u64 *)d)[0] = a; ((u64 *)d)[1] = b;
+#define C_ROW() a = ((u64 *)s)[0]; b = ((u64 *)s)[1]; s += cn * 8; ((u64 *)d)[0] = a; ((u64 *)d)[1] = b;
+#define C_NEXT() d += cn * 8;
 
     off = arg0[0];
     n = M2C_FIELD(arg2, s16 *, 0xC) / 8;
@@ -5640,7 +5640,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
         Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
     }
     off = arg0[1];
-    n = M2C_FIELD(arg2, s16 *, 0xE) / 8;
+    cn = M2C_FIELD(arg2, s16 *, 0xE) / 8;
     if (!(off & 0x1F)) {
         s = ((u8 **)arg1)[2] + off;
         d = ((u8 **)arg2)[2] + off;
@@ -7753,12 +7753,11 @@ case 39:
  M2C_FIELD(arg1,s32*,0)=size&255;
  if((s32)(size&255)!=64){
      M2C_FIELD(arg1,s32*,0xc)=size>>16;
-   M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
    bits >>= 33-(size>>16);
-   M2C_FIELD(arg1,s32*,8)=(bits&1)!=0;
+   M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
+   M2C_FIELD(arg1,s32*,8)=bits&1;
  }else{M2C_FIELD(arg1,s32*,0xc)=20;
- value=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
- M2C_FIELD(arg1,s32*,0)=value;
+ M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
  value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
@@ -8437,8 +8436,8 @@ value=M2C_FIELD(arg1,s32*,0x14);if(value!=M2C_FIELD(arg1,s32*,0x10))value=-value
  M2C_FIELD(arg0,u32*,0x984)=next;
  M2C_FIELD(arg0,s32*,0x988)=count;
  M2C_FIELD(arg0,u32**,0x98c)=stream;
-   return M2C_FIELD(arg1,s32*,0x14);
- }
+ return M2C_FIELD(arg1,s32*,0x14);
+}
  #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
