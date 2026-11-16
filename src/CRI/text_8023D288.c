@@ -1204,6 +1204,17 @@ typedef struct ReportHookBte {
     /* 0x00 */ void (*fn)(s32, void *);
     /* 0x04 */ s32 arg;
 } ReportHookBte;
+
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline s32 HookCallback_ArgReg(HookCallback *cb) {
+    return cb->arg;
+}
+static inline void HookReportArgReg(ReportHookBte *r, s32 v) {
+    r->arg = v;
+}
+#pragma pop
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
     /* 0x04 */ volatile s32 depth;
@@ -8297,6 +8308,7 @@ M2C_UNK fn_80244D70(void) {
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
     HookCallback *cb = &state->callbacks[1];
+#pragma peephole off
 
     if (cb->fn != NULL) {
         state->depth = state->depth - 1;
@@ -8308,6 +8320,7 @@ M2C_UNK fn_80244D70(void) {
         }
         cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
+#pragma peephole reset
 #pragma pop
 }
 #pragma pop
