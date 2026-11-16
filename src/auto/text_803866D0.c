@@ -21629,10 +21629,3 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2) {
     node[1] = (s32)rep;
 }
 #pragma use_lmw_stmw reset
-#pragma push
-#pragma always_inline on
-static inline void SetViewRatios8039C9B0(f32 *o, f32 extent) {
-    o[0x38 / 4] = o[0x14 / 4] / extent;
-    o[0x30 / 4] = o[0x10 / 4] / o[0xC / 4];
-}
-#pragma pop
