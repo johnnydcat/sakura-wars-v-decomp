@@ -9883,7 +9883,7 @@ s32 fn_802869F0(void *arg0) {
 #pragma push
 #pragma dont_inline off
 static inline s32 CriRoundEven937F8(s32 v) {
-    return (((u32) v >> 31) + v) & ~1;
+    return (s32) ((((u32) v >> 31) + (u32) v) & ~1u);
 }
 #pragma pop
 
