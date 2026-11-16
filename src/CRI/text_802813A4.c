@@ -7051,11 +7051,11 @@ extern const char lbl_803D2114[];extern s32 lbl_804761A0;
 char text[256];
 U64Pair elapsed;
 s64 latest;
+s64 epoch;
 s64 predicted,limit,amount,steps,shift,average, input;
 struct { u64 value; } delta;
 struct { u32 *p; } log;
-s32 i,difference,length,value,previous,count,index;
-struct { s32 value; } sum;
+s32 i,sum,difference,length,value,previous,count,index;
 s64 out,in,rate,t;
 s32 ms,last;
 s32 mean;
@@ -7082,7 +7082,8 @@ if(M2C_FIELD(arg0,s32*,4)==1){
 }
 input=arg1->a;
 M2C_FIELD(arg0,s64*,0x190)=input<M2C_FIELD(arg0,s64*,0x190)?M2C_FIELD(arg0,s64*,0x190):input;
-predicted=M2C_FIELD(arg0,s64*,0x180)==-1?0:((s64)elapsed.a-M2C_FIELD(arg0,s64*,0x180))*(s64)arg1->b/(s64)elapsed.b+M2C_FIELD(arg0,s64*,0x188);
+epoch=M2C_FIELD(arg0,s64*,0x180);
+predicted=epoch==-1?0:((s64)elapsed.a-epoch)*(s64)arg1->b/(s64)elapsed.b+M2C_FIELD(arg0,s64*,0x188);
 if(M2C_FIELD(arg0,s32*,8)==0){
  if(M2C_FIELD(arg0,s64*,0x190)<predicted){
  if(M2C_FIELD(arg0,s32*,0xC)){M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=M2C_FIELD(arg0,s64*,0x190);}
@@ -7097,8 +7098,8 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  memset((u8*)arg0+0x18,0,0xF0);M2C_FIELD(arg0,s32*,0x14)=0;M2C_FIELD(arg0,s32*,0x1AC)++;M2C_FIELD(arg0,s32*,0x1B0)++;
  }else{
  ((s32*)arg0)[6+M2C_FIELD(arg0,s32*,0x14)++%M2C_FIELD(arg0,s32*,0x10)]=(s32)delta.value;
- sum.value=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum.value+=((s32*)arg0)[6+i];
- mean=sum.value/M2C_FIELD(arg0,s32*,0x10);M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
+ sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
+ mean=sum/M2C_FIELD(arg0,s32*,0x10);M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
  average=mean;
  threshold=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x138)/M2C_FIELD(arg0,s64*,0x140);
  if((average<0?-average:average)>threshold){
@@ -7106,8 +7107,8 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  else {steps=average*2/threshold+1;M2C_FIELD(arg0,s32*,0x1A8)+=(s32)-steps;}
  shift=threshold*steps/2;M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=predicted+shift;
  for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)((s32*)arg0)[6+i]-=(s32)shift;
- sum.value=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum.value+=((s32*)arg0)[6+i];
- M2C_FIELD(arg0,s32*,0x1B8)=sum.value/M2C_FIELD(arg0,s32*,0x10);
+ sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
+ M2C_FIELD(arg0,s32*,0x1B8)=sum/M2C_FIELD(arg0,s32*,0x10);
  }
  }
 }
