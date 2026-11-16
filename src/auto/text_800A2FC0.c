@@ -4994,7 +4994,7 @@ void fn_800AB130(void *arg0) {
 void fn_800AB390(void *arg0) {
     void fn_800B9C4C();
     M2C_UNK fn_800BB240();
-    void fn_800BBD30(s32);
+    void fn_800BBD30();
     u8 *e;
     s32 j;
     s32 i;
@@ -5403,17 +5403,19 @@ s32 fn_800AC080(void *arg0) {
 #pragma push
 #pragma opt_lifetimes off
 extern "C" void fn_800AC0A4(void *arg0) {
-#pragma opt_lifetimes on
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
+    void *p;
 
     if (child != NULL) {
         delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
-            fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+        p = M2C_FIELD(arg0, void **, 0x3C);
+        if (p != NULL) {
+            fn_8001169C(p);
+            p = NULL;
+            M2C_FIELD(arg0, void **, 0x3C) = p;
             M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
         }
     }
@@ -5974,8 +5976,7 @@ u8 *group;
 u32 *px;
 u8 *v;
 u32 *py,*pz,*pw;
-s32 i,j;
-register s32 k;
+s32 i,j,k;
 s32 record;
 u8 *arg1=(u8*)data;
 
@@ -6003,9 +6004,8 @@ record=M2C_FIELD(group,u16*,0);id=record;record=__lhbrx(&id,0);M2C_FIELD(group,u
 record=M2C_FIELD(group,s16*,2);count=record;record=__lhbrx(&count,0);M2C_FIELD(group,s16*,2)=record;
 record=M2C_FIELD(group,u32*,4);offset=record;record=__lwbrx(&offset,0);M2C_FIELD(group,u32*,4)=record;
 record=(s32)(group+record);
-k=M2C_FIELD(group,s16*,2);
 j=0;
-if(k<=0) continue;
+if((k=M2C_FIELD(group,s16*,2))<=0) continue;
 for(;j<M2C_FIELD(group,s16*,2);j++) {
 k=M2C_FIELD((u8*)record,u32*,0);a=k;k=__lwbrx(&a,0);M2C_FIELD((u8*)record,u32*,0)=k;
 k=M2C_FIELD((u8*)record,u32*,4);b=k;k=__lwbrx(&b,0);M2C_FIELD((u8*)record,u32*,4)=k;
@@ -8236,7 +8236,10 @@ void fn_800B1AF8(void *arg0) {
     void fn_800B3518(void);
     void fn_800B351C(void);
     void fn_800B3584(void *, s32);
-    switch (M2C_FIELD(arg0, u32 *, 0x38)) {
+    u32 state;
+
+    state = M2C_FIELD(arg0, u32 *, 0x38);
+    switch (state) {
     case 0:
         goto done;
     case 1:
@@ -9902,7 +9905,7 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
  break;
         } case 8: {
             s32 v = (s32) farg0;
-            u32 c0,c1,c2,c3;
+            s32 c0,c1,c2,c3;
             switch (arg3) {
             case 0:
                                                 c2 = (v << 24); c2 |= (obj->colors[2] & 0xFFFFFF);
@@ -17312,6 +17315,7 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp3C;
     u32 sp38;
     u32 sp34;
+    struct {u32 value;} off;
     u32 sp30;
     u32 sp2C;
     u32 sp28;
@@ -17324,7 +17328,6 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 spC;
     u32 sp8;
     u32 i;
-    register struct {u32 value;} off;
     u32 n;
     u32 n2;
 
