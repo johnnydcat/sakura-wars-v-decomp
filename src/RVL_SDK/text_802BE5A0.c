@@ -541,8 +541,8 @@ static inline void WudWriteByte802C(u8 *p, u8 value, u32 address, void (*callbac
     WudPushPtr802C(p, &copy);
 }
 static inline void WudSimpleCmdP802C(u8 *p, u32 command, u8 data, void (*callback)(s32, s32)) {
-    WudCommand7200 copy;
     WudCommand7200 cmd;
+    WudCommand7200 copy;
     cmd.length = 1;
     cmd.data[0] = data;
     cmd.command = command;
