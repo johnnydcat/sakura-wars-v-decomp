@@ -12427,14 +12427,14 @@ void fn_8019B858(void *arg0) {
             if (value == 2) { M2C_FIELD(arg0, s32 *, 0x4C) = 0x18; break; }
             M2C_FIELD(arg0, s32 *, 0x4C)++;
     case 19:
-            if (M2C_FIELD((void *)M2C_FIELD(arg0, s32 *, 0x48), s32 *, 0x4C) == 0) break;
+            if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x4C) == 0) break;
             if (M2C_FIELD(arg0, void **, 0x80)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x80), u32 *, 0x18) &= 0xF10F7FFF;
             if (M2C_FIELD(arg0, void **, 0x94)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), u32 *, 0x18) &= 0xF10F7FFF;
             if (M2C_FIELD(arg0, void **, 0x88)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u32 *, 0x18) &= 0xF10F7FFF;
             M2C_FIELD(arg0, u32 *, 0x18) &= ~0x200000;
             M2C_FIELD(arg0, s32 *, 0x4C)++;
             break;
-    case 20:
+    case 21:
             size = fn_8019CF60(arg0, (s32 *)(fn_800D9798() + 0x980)) + 0x980;
             if (size > (u32)fn_800D97D4()) {
                 fn_8000ED4C((char *)(lbl_803C25B8 + 0x3A), size, fn_800D97D4());
@@ -12451,7 +12451,7 @@ void fn_8019B858(void *arg0) {
             if (M2C_FIELD(arg0, void **, 0x88)) M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u32 *, 0x18) &= 0xF10F7FFF;
             M2C_FIELD(arg0, u32 *, 0x18) &= ~0x200000;
             M2C_FIELD(arg0, s32 *, 0x4C)++;
-    case 21:
+    case 22:
             fn_800A6B68(&d, 1, 5);
             value = VariantToInt801A(&d);
             if (&d.obj != NULL) { obj = d.obj; if (obj && --M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
@@ -12463,12 +12463,14 @@ void fn_8019B858(void *arg0) {
             if (p) ((VtStageUnit *)p)->v16();
 #pragma cplusplus reset
             M2C_FIELD(arg0, s32 *, 0x4C)++;
-            if (M2C_FIELD((void *)M2C_FIELD(arg0, s32 *, 0x48), s32 *, 0x4C)) M2C_FIELD(arg0, s32 *, 0x4C) = 0x13;
+    case 23:
+            if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x4C)) M2C_FIELD(arg0, s32 *, 0x4C) = 0x13;
             break;
-    case 22:
+    case 24:
             fn_8018420C((void *)M2C_FIELD(arg0, s32 *, 0x98));
             M2C_FIELD(arg0, s32 *, 0x4C)++;
-            if (M2C_FIELD((void *)M2C_FIELD(arg0, s32 *, 0x48), s32 *, 0x4C) == 0) break;
+    case 25:
+            if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x4C) == 0) break;
 #pragma cplusplus on
             ((VtState0 *)((u8 *)arg0 + 0x34))->v01(0);
 #pragma cplusplus reset
@@ -12478,9 +12480,7 @@ void fn_8019B858(void *arg0) {
 #pragma cplusplus reset
             M2C_FIELD(arg0, s32 *, 0x4C) = 0x13;
             break;
-    case 23:
-    case 24:
-    case 25:
+    case 20:
         goto done;
     default:
         break;
