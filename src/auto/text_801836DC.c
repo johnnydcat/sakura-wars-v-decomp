@@ -8275,14 +8275,14 @@ static inline void UnitPlayBgmMode_80192DD4(s32 *pos, s32 mode) {
     }
 }
 static inline BOOL UnitIsKind12_80192DD4(void *obj) {
-    void *unit;
-    struct { BOOL value; } flag;
-    flag.value = 0;
-    unit = M2C_FIELD(obj, void **, 0x4C);
-    if (fn_801CC084(M2C_FIELD(unit, s32 *, 0x94)) == 1 || fn_801CC084(M2C_FIELD(unit, s32 *, 0x94)) == 2) {
-        flag.value = 1;
+    struct {void *value;} unit;
+    BOOL flag;
+    flag = 0;
+    unit.value = M2C_FIELD(obj, void **, 0x4C);
+    if (fn_801CC084(M2C_FIELD(unit.value, s32 *, 0x94)) == 1 || fn_801CC084(M2C_FIELD(unit.value, s32 *, 0x94)) == 2) {
+        flag = 1;
     }
-    return flag.value;
+    return flag;
 }
 #pragma push
 #pragma opt_strength_reduction off
