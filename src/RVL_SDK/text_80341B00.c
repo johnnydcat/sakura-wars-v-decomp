@@ -155,6 +155,7 @@ extern char OSMessages_804279A0[];
 extern u32 *BI2DebugFlag_805706EC;
 
 typedef struct ExpBlock { u16 signature, flags; u32 size; struct ExpBlock *prev, *next; } ExpBlock;
+typedef struct ExpRegion { u8 *start, *end; } ExpRegion;
 typedef union ExpBlockFlags { u16 value; struct { u16 direction:1; u16 padding:7; u16 group:8; } bits; } ExpBlockFlags;
 static inline void InitExpUsedBlock(ExpBlock *block, u32 size, u32 direction, u32 padding) {
  ExpBlockFlags flags;
@@ -1202,67 +1203,148 @@ M2C_UNK MEMiFinalizeHeap(u32 *arg0);
 
 #pragma push
 #pragma global_optimizer on
-s32 fn_80341B00(void *arg0,void *arg1,u8 *arg2,u32 arg3,s32 arg4) {
- M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
- u8 *start; u8 *end; u8 *header;
- void *prev; void *next; u8 *base;
- u32 bytes;
- prev=M2C_FIELD(arg1,void**,8);
- end=(u8*)(arg3+arg2);
- base=(u8*)arg1-((M2C_FIELD(arg1,u16*,2)>>8)&127);
- header=(u8*)(arg2-16);
- next=M2C_FIELD(arg1,void**,12);
- start=header;
- arg3=(u32)arg1+M2C_FIELD(arg1,u32*,4)+16;
- if(prev) M2C_FIELD(prev,void**,12)=next; else M2C_FIELD(arg0,void**,0)=next;
- if(next) M2C_FIELD(next,void**,8)=prev; else M2C_FIELD(arg0,void**,4)=prev;
- if((u32)(header-base)<20 || (arg4==0 && !((M2C_FIELD(arg0,u16*,18)>>1)&1))) start=base;
- else {
- M2C_FIELD(base,u16*,0)=0x4652; M2C_FIELD(base,u16*,2)=0;
- M2C_FIELD(base,u32*,4)=header-(base+16);
- M2C_FIELD(base,void**,12)=0;M2C_FIELD(base,void**,8)=prev;
- if(prev) {next=M2C_FIELD(prev,void**,12);M2C_FIELD(prev,void**,12)=base;}
- else {next=M2C_FIELD(arg0,void**,0);M2C_FIELD(arg0,void**,0)=base;}
- M2C_FIELD(base,void**,12)=next;
- if(next) M2C_FIELD(next,void**,8)=base;else M2C_FIELD(arg0,void**,4)=base;
- prev=base;
- }
- if((u32)(((u8*)arg3)-end)<20 || ((u32)arg4==1 && !((M2C_FIELD(arg0,u16*,18)>>1)&1))) end=((u8*)arg3);
- else {
- M2C_FIELD(end,u16*,0)=0x4652;M2C_FIELD(end,u16*,2)=0;
- M2C_FIELD(end,u32*,4)=((u8*)arg3)-(end+16);
- M2C_FIELD(end,void**,12)=0;M2C_FIELD(end,void**,8)=prev;
- if(prev) {next=M2C_FIELD(prev,void**,12);M2C_FIELD(prev,void**,12)=end;}
- else {next=M2C_FIELD(arg0,void**,0);M2C_FIELD(arg0,void**,0)=end;}
- M2C_FIELD(end,void**,12)=next;
- if(next) M2C_FIELD(next,void**,8)=end;else M2C_FIELD(arg0,void**,4)=end;
- }
- bytes=end-start;
- if(M2C_FIELD(arg0,u32*,-4)&1) memset(start,0,bytes);
- {
- u32 size=end-(header+16);
- u32 padding=header-start;
- ExpBlockFlags flags;
- flags.value=0;
- flags.bits.padding=padding;
- flags.bits.direction=arg4;
- M2C_FIELD(header,u16*,0)=0x5544;
-
- M2C_FIELD(header,u32*,4)=size;
- M2C_FIELD(header,void**,8)=0;M2C_FIELD(header,void**,12)=0;
- M2C_FIELD(header,u16*,2)=flags.value;
- flags.bits.group=M2C_FIELD(arg0,u16*,16);
- M2C_FIELD(header,u16*,2)=flags.value;
- }
- {void *tail=M2C_FIELD(arg0,void**,12);
- prev=tail;
- M2C_FIELD(header,void**,8)=prev;
- if(prev) {next=M2C_FIELD(prev,void**,12);M2C_FIELD(prev,void**,12)=header;}
- else {next=M2C_FIELD(arg0,void**,8);M2C_FIELD(arg0,void**,8)=header;}
- M2C_FIELD(header,void**,12)=next;
- if(next) M2C_FIELD(next,void**,8)=header;else M2C_FIELD(arg0,void**,12)=header;
- }
- return (s32)arg2;
+s32 fn_80341B00(void *arg0, void *arg1, u8 *arg2, u32 arg3, s32 arg4)
+{
+  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+  u8 *start;
+  u8 *end;
+  u8 *header;
+  void *prev;
+  void *next;
+  u8 *base;
+  u32 bytes;
+  prev = M2C_FIELD(arg1, void **, 8);
+  end = arg3 + ((u8 *) arg2);
+  header = (u8 *) (arg2 - 16);
+  next = M2C_FIELD(arg1, void **, 12);
+  start = header;
+  base = ((u8 *) arg1) - (((M2C_FIELD(arg1, u16 *, 2)) >> 8) & 127);
+  arg3 = 16;
+  arg3 = (((u32) arg1) + (M2C_FIELD(arg1, u32 *, 4))) + arg3;
+  if (prev)
+  {
+    M2C_FIELD(prev, void **, 12) = next;
+  }
+  else
+  {
+    M2C_FIELD(arg0, void **, 0) = next;
+  }
+  if (next)
+  {
+    M2C_FIELD(next, void **, 8) = prev;
+  }
+  else
+  {
+    M2C_FIELD(arg0, void **, 4) = prev;
+  }
+  if ((((u32) (header - base)) < 20) || ((arg4 == 0) && (!(((M2C_FIELD(arg0, u16 *, 18)) >> 1) & 1))))
+  {
+    start = base;
+  }
+  else
+  {
+    M2C_FIELD(base, u16 *, 0) = 0x4652;
+    M2C_FIELD(base, u16 *, 2) = 0;
+    M2C_FIELD(base, u32 *, 4) = header - (base + 16);
+    M2C_FIELD(base, void **, 12) = 0;
+    M2C_FIELD(base, void **, 8) = prev;
+    if (prev)
+    {
+      next = M2C_FIELD(prev, void **, 12);
+      M2C_FIELD(prev, void **, 12) = base;
+    }
+    else
+    {
+      next = M2C_FIELD(arg0, void **, 0);
+      M2C_FIELD(arg0, void **, 0) = base;
+    }
+    M2C_FIELD(base, void **, 12) = next;
+    if (next)
+    {
+      M2C_FIELD(next, void **, 8) = base;
+    }
+    else
+    {
+      M2C_FIELD(arg0, void **, 4) = base;
+    }
+    prev = base;
+  }
+  if ((((u32) (((u8 *) arg3) - end)) < 20) || ((((u32) arg4) == 1) && (!(((M2C_FIELD(arg0, u16 *, 18)) >> 1) & 1))))
+  {
+    end = (u8 *) arg3;
+  }
+  else
+  {
+    M2C_FIELD(end, u16 *, 0) = 0x4652;
+    M2C_FIELD(end, u16 *, 2) = 0;
+    M2C_FIELD(end, u32 *, 4) = ((u8 *) arg3) - (end + 16);
+    M2C_FIELD(end, void **, 12) = 0;
+    M2C_FIELD(end, void **, 8) = prev;
+    if (prev)
+    {
+      next = M2C_FIELD(prev, void **, 12);
+      M2C_FIELD(prev, void **, 12) = end;
+    }
+    else
+    {
+      next = M2C_FIELD(arg0, void **, 0);
+      M2C_FIELD(arg0, void **, 0) = end;
+    }
+    M2C_FIELD(end, void **, 12) = next;
+    if (next)
+    {
+      M2C_FIELD(next, void **, 8) = end;
+    }
+    else
+    {
+      M2C_FIELD(arg0, void **, 4) = end;
+    }
+  }
+  bytes = end - start;
+  if ((M2C_FIELD(arg0, u32 *, (-4))) & 1)
+  {
+    memset(start, 0, bytes);
+  }
+  {
+    u32 size = end - (header + 16);
+    u32 padding = header - start;
+    ExpBlockFlags flags;
+    flags.value = 0;
+    flags.bits.direction = arg4;
+    flags.bits.padding = padding;
+    M2C_FIELD(header, u16 *, 0) = 0x5544;
+    M2C_FIELD(header, u32 *, 4) = size;
+    M2C_FIELD(header, void **, 8) = 0;
+    M2C_FIELD(header, void **, 12) = 0;
+    M2C_FIELD(header, u16 *, 2) = flags.value;
+    flags.bits.group = M2C_FIELD(arg0, u16 *, 16);
+    M2C_FIELD(header, u16 *, 2) = flags.value;
+  }
+  {
+    void *tail = M2C_FIELD(arg0, void **, 12);
+    prev = tail;
+    M2C_FIELD(header, void **, 8) = prev;
+    if (prev)
+    {
+      next = M2C_FIELD(prev, void **, 12);
+      M2C_FIELD(prev, void **, 12) = header;
+    }
+    else
+    {
+      next = M2C_FIELD(arg0, void **, 8);
+      M2C_FIELD(arg0, void **, 8) = header;
+    }
+    M2C_FIELD(header, void **, 12) = next;
+    if (next)
+    {
+      M2C_FIELD(next, void **, 8) = header;
+    }
+    else
+    {
+      M2C_FIELD(arg0, void **, 12) = header;
+    }
+  }
+  return (s32) arg2;
 }
   #pragma pop
 
