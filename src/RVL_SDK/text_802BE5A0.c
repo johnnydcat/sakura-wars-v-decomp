@@ -10,6 +10,11 @@ void fn_802C7420(s32, s32);
 void fn_802B9A60(s32,s32,u32,s32,s32,s32);
 void fn_802B99E0(s32,s32,s32,s32,s32,s32,M2C_UNK);
 typedef struct WudBodyFC60 { u8 *value; } WudBodyFC60;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u8 *InfoPtr_802BEE30(u8 *base) { return base + 0x418; }
+#pragma pop
 
 typedef struct { u8 b[13]; } BteRec13_802D0650;
 typedef struct { u8 len; u8 s[12]; } BteStr13_802D0650;
@@ -1596,7 +1601,8 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  u16 table0[3],table1[3],x[3],y[3];
  u8 *base=(u8*)lbl_804A6778;
  s32 i,j;
- u16 *v;u8 *info;u8 *out;
+ register u8 *info;
+ u16 *v;u8 *out;
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
