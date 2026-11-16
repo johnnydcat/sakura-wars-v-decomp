@@ -7065,6 +7065,7 @@ extern u8 lbl_803CDD58[552];
 u8 sp88[64],sp48[64],sp8[64];
 u8 *message;
 CriRingBuffer42DE4 *state=(CriRingBuffer42DE4*)arg0;
+s32 *out=(s32*)arg3;
 s32 size,available,limit;
 s32 oldAvailable,remainder,capacity,newPosition;
 void (*cb)(s32,s32);
@@ -7077,31 +7078,31 @@ if(arg1==0) {
 available=state->extra+(size-state->position14);
 limit=state->available10;
 if(limit<available) available=limit;
-M2C_FIELD(arg3,s32*,4)=available;
+out[1]=available;
 if(available<arg2) arg2=available;
-M2C_FIELD(arg3,s32*,4)=arg2;
-M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
+out[1]=arg2;
+out[0]=state->data+state->position14;
 oldAvailable=state->available10;oldTotal.v=state->total28;
 newPosition=state->position14+arg2;capacity=state->size;
 state->position14= (remainder=newPosition%capacity);
-state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
-state->total28=oldTotal.v+M2C_FIELD(arg3,s32*,4);
+state->available10=oldAvailable-out[1];
+state->total28=oldTotal.v+out[1];
 }
 else if(arg1==1) {
 available=state->extra+(size-state->position18);
 limit=state->availableC;
 if(limit<available) available=limit;
-M2C_FIELD(arg3,s32*,4)=available;
+out[1]=available;
 if(available<arg2) arg2=available;
-M2C_FIELD(arg3,s32*,4)=arg2;
-M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
+out[1]=arg2;
+out[0]=state->data+state->position18;
 oldAvailable=state->availableC;oldTotal.v=state->total30;
 newPosition=state->position18+arg2;capacity=state->size;
 state->position18= (remainder=newPosition%capacity);
-state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
-state->total30=oldTotal.v+M2C_FIELD(arg3,s32*,4);
+state->availableC=oldAvailable-out[1];
+state->total30=oldTotal.v+out[1];
 }
-else {M2C_FIELD(arg3,s32*,4)=0;M2C_FIELD(arg3,s32*,0)=0;
+else {out[1]=0;out[0]=0;
 cb=state->callback;
 if(cb) cb(state->context,-3);
 }
@@ -8299,7 +8300,6 @@ M2C_UNK fn_80244D70(void) {
         }
         cb->fn(((HookCallback *)lbl_80460E50)->arg);
     }
-#pragma pop
 }
 #pragma pop
  #pragma opt_propagation reset
@@ -8398,7 +8398,7 @@ HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 i;
 s32 remaining;
-if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
+if ((u32)arg0>7) { HookReportSlot(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
 slot+=arg0*6;
 for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
@@ -8409,7 +8409,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
+if(i==6) { HookReportSlot(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 #pragma pop
@@ -10243,6 +10243,8 @@ void fn_80248E40(void *arg0, s32 arg1);
 void fn_80248E40(void *arg0, s32 arg1);
 #pragma cplusplus reset
 #pragma peephole on
+#pragma push
+#pragma optimization_level 3
 void fn_80248E40(void *arg0, s32 arg1) {
  u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
@@ -10269,6 +10271,7 @@ void fn_80248E40(void *arg0, s32 arg1) {
  }
  }
 }
+#pragma pop
 #pragma scheduling reset
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
@@ -10598,8 +10601,8 @@ void fn_80249358(void) {
 }
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
-static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
-    OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
+static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
+    OSCreateThread(th, fn, 0, stack + size, size, prio, 1);
 }
 #pragma global_optimizer off
 #pragma cplusplus off
@@ -10698,15 +10701,14 @@ void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *const volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
-    s32 *settings;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *)((u8 *)base + 0x10);
         if (arg0 == 0) {
+            s32 *settings = (s32 *)((u8 *)base + 0x10);
             settings[5] = 0x10;
             base[4] = 1;
             settings[1] = 8;
@@ -10714,6 +10716,7 @@ void fn_802494A4(s32 arg0) {
             settings[4] = 0xE;
             settings[6] = 0x18;
         } else {
+            s32 *settings = (s32 *)((u8 *)base + 0x10);
             s32 *src = (s32 *)arg0;
             settings[5] = src[4];
             base[4] = src[0];
