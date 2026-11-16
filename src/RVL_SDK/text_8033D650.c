@@ -5,10 +5,12 @@ typedef struct ThreadLinks54340 { void *next, *prev; } ThreadLinks54340;
 static char s_message_804EDC40[0x100];
 static char s_rBuf_804EDD40[0x100];
 static char s_wBuf_804EDE40[0x100];
+static u8 bssPadA_803407D0[8] = {0};
 u8 lbl_804E8200[0x15E0] = {0};
 u8 lbl_804E97E0[0x30] = {0};
 f64 lbl_804E9810[4] = {0};
 f64 lbl_804E9830[4] = {0};
+static u8 bssPadB_803407D0[8] = {0};
 #pragma push
 #pragma pool_data on
 static M2C_UNK Control_804EF140[100] = {0};
@@ -1670,16 +1672,15 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
 
     {
         f32 sy = -kp->accXY.y;
-        f32 hx, hy, cx, cy, tx;
-        struct { f32 value; } ty;
+        f32 hx, hy, cx, cy, tx, ty;
         hx = kp->dpd_hori.x * kp->accHori.x + kp->dpd_hori.y * kp->accHori.y;
         hy = -kp->dpd_hori.y * kp->accHori.x + kp->dpd_hori.x * kp->accHori.y;
         cx = 0.5f * (kp->obj[0].x + kp->obj[1].x);
         cy = 0.5f * (kp->obj[0].y + kp->obj[1].y);
-        ty.value = hy * cx + hx * cy;
+        ty = hy * cx + hx * cy;
         tx = hx * cx - hy * cy;
         vec.x = kp->scale * (kp->center.x - tx);
-        vec.y = kp->scale * (kp->center.y - ty.value);
+        vec.y = kp->scale * (kp->center.y - ty);
         pos.x = kp->accXY.x * vec.y + sy * vec.x;
         pos.y = -kp->accXY.x * vec.x - kp->accXY.y * vec.y;
     }
@@ -2402,6 +2403,17 @@ void fn_803407C0(void) {
     fn_803407D0(0, 0);
 }
 
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma global_optimizer on
+#pragma global_optimizer on
 #pragma global_optimizer on
 #pragma opt_common_subs off
 void fn_803407D0(s32 arg0, u32 arg1) {
