@@ -14947,7 +14947,8 @@ extern "C" void *fn_8001787C(s32);
 #pragma opt_lifetimes on
 #pragma push
 #pragma scheduling 750
-extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
+#pragma opt_common_subs off
+extern "C" s32 fn_801A0B1C(void *arg0, s32 arg1) {
     struct Self {
         u8 pad0[4];
         u32 busy : 1;
@@ -14968,7 +14969,7 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     struct Self *self = (struct Self *) arg0;
     void *obj;
 
-    fn_801A0730(arg0);
+    fn_801A0730((s32) arg0);
     if (!self->ready) {
         self->state = 0;
         self->failed = 1;
@@ -14981,7 +14982,7 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     self->v11c = fn_800121E8();
     obj = fn_8001787C(0x68);
     if (obj != 0) {
-        obj = fn_8000D224((s32) obj, arg0, lbl_803C2BB0 + 0x5B, arg1);
+        obj = fn_8000D224((s32) obj, (s32) arg0, lbl_803C2BB0 + 0x5B, arg1);
     }
     self->child = (ActorVt *) obj;
     self->v114 = arg1;
@@ -21673,7 +21674,8 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
     }
     case 0xA: {
         void *sys, *tbl;
-        s32 stage, idx1, idx2;
+        s32 stage, idx1;
+        s32 idx2;
         u32 n1, n2;
         s32 ctx;
         if (M2C_FIELD(arg0, void **, 0x140) == NULL) break;
@@ -21684,7 +21686,7 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
         n1 = M2C_FIELD(tbl, u32 *, 0xB7C);
         idx1 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n1, stage), StageEntryCountB_801AD3F0(tbl, n1, stage), M2C_FIELD(sys, u32 *, 0x14));
         n2 = M2C_FIELD(tbl, u32 *, 0xB7C);
-        idx2 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n2, stage), StageEntryCountB_801AD3F0(tbl, n2, stage), M2C_FIELD(ctx, u32 *, 8));
+        idx2 = StageListIndexOf_801AD3F0(StageEntryListB_801AD3F0(tbl, n2, (u32)stage), StageEntryCountB_801AD3F0(tbl, n2, (u32)stage), M2C_FIELD(ctx, u32 *, 8));
         if (idx1 >= 0 && (u32)idx1 < M2C_FIELD(arg0, u32 *, 0x14C)) {
             s32 *rec = M2C_FIELD(arg0, s32 ***, 0x148)[idx1];
             void *cam;
@@ -23735,6 +23737,7 @@ fail:
     fn_8000ED4C(lbl_803C3450, M2C_FIELD(arg0, s32 *, 0x90), id);
     return 0;
 }
+#pragma opt_lifetimes reset
 #pragma opt_strength_reduction reset
 void fn_801B1968(void *arg0) {
 f32 fn_801BC04C();
@@ -25922,7 +25925,6 @@ void fn_801B7410(void *arg0) {
     extern const f64 lbl_80573740;
     extern const f32 lbl_803C4938[4];
     u32 count;
-    s32 active;
     void **list;
     struct {u8 *value;} elem;
     u32 n, i, j;
@@ -25954,7 +25956,6 @@ void fn_801B7410(void *arg0) {
         fn_801CDD3C(mtx, eye, (s32) at, 0);
         fn_8036EEEC(ctx, mtx, &box, &box);
     }
-    active = 0;
     n = 0;
     for (i = 0; i < count; list++, i++) {
         item = *list;
@@ -25992,7 +25993,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
             M2C_FIELD(elem.value, s32 *, 0x38) = M2C_FIELD(elem.value, s32 *, 0x18);
             M2C_FIELD(elem.value, s32 *, 0x3C) = M2C_FIELD(elem.value, s32 *, 0x1C);
             M2C_FIELD(elem.value, s32 *, 0x40) = M2C_FIELD(elem.value, s32 *, 0x20);
-            M2C_FIELD(elem.value, s32 *, 0x50) = active;
+            M2C_FIELD(elem.value, s32 *, 0x50) = 0;
             elem.value += 0x54;
         }
     }
@@ -26002,7 +26003,6 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
     pos2[0].z = M2C_FIELD(arg0, f32 *, 0x2A4);
     pos2[0].w = M2C_FIELD(arg0, f32 *, 0x2A8);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) = 0;
-    active = 1;
     for (i = 0; i < n; i++) {
         other = (u8 *) M2C_FIELD(arg0, void **, 0x8C) + i * 0x54;
         elem.value = other + 0xE74;
@@ -26028,9 +26028,9 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
                         seg[1].w = q2.w;
                         if (!(fn_80377D60(0, 0, pos2, seg) > M2C_FIELD(M2C_FIELD(o, u8 **, 0xEBC), f32 *, 0x20))) {
                             if (M2C_FIELD(o, f32 *, 0xEB8) > lbl_80573738 + M2C_FIELD(elem.value, f32 *, 0x44)) {
-                                M2C_FIELD(o, s32 *, 0xEC4) = active;
+                                M2C_FIELD(o, s32 *, 0xEC4) = 1;
                             } else {
-                                M2C_FIELD(elem.value, s32 *, 0x50) = active;
+                                M2C_FIELD(elem.value, s32 *, 0x50) = 1;
                                 break;
                             }
                         }
