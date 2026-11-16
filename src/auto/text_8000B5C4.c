@@ -34707,7 +34707,7 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern void *lbl_803E6AB8[];
     extern const f32 lbl_805715A0;
     s32 count;
-    u32 raw;
+    s32 total;
     u32 end;
     u32 start;
 #define HDR(off) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u32 *, off)
@@ -34722,9 +34722,8 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
         M2C_FIELD(arg0, s32 *, 0x40) = SwapU32_80048E44(HDR(8));
     }
     M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x3C) * M2C_FIELD(arg0, s32 *, 0x40);
-    if (count != 0) {
-    raw = HDR(0xC);
-    if ((s32)SwapU32_80048E44(raw) < count
+    if (count != 0
+        && (s32)SwapU32_80048E44(HDR(0xC)) < count
         && (s32)SwapU32_80048E44(HDR(0x14)) >= 0
         && (s32)SwapU32_80048E44(HDR(0x14)) < M2C_FIELD(arg0, s32 *, 0x38)
         && (s32)SwapU32_80048E44(HDR(0x18)) >= 0
@@ -34765,7 +34764,6 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
             && !(ReadSwapF32(M2C_FIELD(arg0, f32 **, 0x2C)) < lbl_805715A8)) {
             return arg0;
         }
-    }
     }
 #undef HDR
     M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
@@ -40526,7 +40524,7 @@ fn_803787CC(&point,p,segment);
 fn_803A1240(&tmp,&point,p);
 copy=tmp;
 M2C_FIELD(p,f32*,0x74)=fn_803A10FC(&((Vec4_80048EF0 *) p)[1],&copy);
-if(filter && !(M2C_FIELD(p,volatile f32*,0x74)>lbl_805716F0)) {
+if(filter && !(M2C_FIELD(p,f32*,0x74)>lbl_805716F0)) {
 if(!M2C_FIELD(p,void**,0x7C)) {
 void *nx=M2C_FIELD(p,void**,0x80);
 if(nx) {
