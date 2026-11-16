@@ -291,6 +291,7 @@ extern const s32 lbl_8056FB54;
 extern const f32 lbl_80575910, lbl_80575914;
 static inline f32 GetRenderScale(void) { extern s32 lbl_8056E500[]; return M2C_FIELD(lbl_8056E500, f32 *, 0x40); }
 static inline void SetRenderScale(f32 value) { extern s32 lbl_8056E500[]; M2C_FIELD(lbl_8056E500, f32 *, 0x40) = value; }
+static inline f32 SwapRenderScaleP(f32 *rs) { extern f32 lbl_8056FB08; f32 old = rs[16]; rs[16] = lbl_8056FB08; return old; }
 
 extern s32 lbl_8056E020[];
 typedef struct CursorRec39D { s32 id; u32 x; u32 y; s32 pad; } CursorRec39D;
@@ -3699,10 +3700,10 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-s32 mode;
 u32 type;
-mode=0;
-lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
+s32 mode = 0;
+type=M2C_FIELD(arg0,u32*,0)>>28;
+lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -9552,6 +9553,7 @@ static inline u16 ConvertRGB5A3_80398D20(u32 v) {
 #pragma opt_common_subs on
 #pragma push
 #pragma opt_lifetimes on
+#pragma opt_lifetimes off
 s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 {
   void fn_8039EBFC();
@@ -12852,6 +12854,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 *values;
  f32 t;
 #pragma scheduling 601
+#pragma opt_store_scheduling off
  s=scale;
  arg0=(f32*)dst;
  t=time;
@@ -12883,6 +12886,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  bits <<= 1; arg0++;
  }
  }
+#pragma opt_store_scheduling on
 #pragma scheduling reset
 }
 
@@ -13190,15 +13194,14 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 c1;
     f32 c2;
     f32 c3;
-    f32 two;
+    const f32 two = lbl_80575BD0;
     f32 w;
-    f32 one;
-    f32 zero;
+    const f32 one = lbl_80575BC8;
+    const f32 zero = lbl_80575BCC;
     f32 a;
     f32 b;
 
     x = vq[0];
-    two = lbl_80575BD0;
     y = vq[1];
     z = vq[2];
     w = vq[3];
@@ -13206,9 +13209,7 @@ void fn_8039F828(f32 *m, const f32 *q) {
     y2 = two * y;
     z2 = two * z;
     w2 = two * w;
-    zero = lbl_80575BCC;
     yy = y2 * y;
-    one = lbl_80575BC8;
     xx = x2 * x;
     zz = z2 * z;
     m[3] = zero;
@@ -15564,6 +15565,8 @@ s32 fn_803A3628(void *arg0, void *arg1) {
     return 1;
 }
 
+#pragma push
+#pragma auto_inline off
 #pragma push
 #pragma auto_inline off
 #pragma push
@@ -21193,7 +21196,7 @@ extern u8 *lbl_8056FC10;
 u8 *out;
 s32 attrlen;
 u8 *sizepos,*endpos;
-register s32 tag;
+s32 tag;
 u8 *attrs;
 s32 childsize,childlen;
 u8 *tail;
@@ -21201,7 +21204,7 @@ struct {s32 value;} totalsize;
 s32 totallen,shift,id,shift2;
 u8 *node,*p;
 struct {s32 value;} attrsize;
-register s32 len;
+s32 len;
 p=M2C_FIELD(arg2,u8**,8);
 if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
 p=M2C_FIELD(arg2,u8**,8);
