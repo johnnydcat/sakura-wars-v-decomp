@@ -5901,7 +5901,7 @@ b=M2C_FIELD(arg0,u8**,0x28); a=M2C_FIELD(arg0,u8**,0x24);
 out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
 __dcbt(b,0);
 switch((u32)a&3) {
-case 0: { u32 a0,b0,a1,b1,a2,b2,a3,b3; for(i=0;i<16;i++) {
+case 0: { u32 a0,b0,b1,a1,a2,b2,a3,b3; for(i=0;i<16;i++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
@@ -7669,8 +7669,9 @@ case 39:
    M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
    bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,8)=bits&1;
-     }else{M2C_FIELD(arg1,s32*,0xc)=20;
-  M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
+           }else{M2C_FIELD(arg1,s32*,0xc)=20;
+   value=(s32)((bits>>11)&65535)>>2;
+   M2C_FIELD(arg1,s32*,0)=(s8)((u32)value>>8);
  value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
