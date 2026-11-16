@@ -10931,7 +10931,7 @@ void fn_8024986C(s32 arg0);
 void fn_8024986C(s32 arg0);
 #pragma cplusplus reset
 void fn_8024986C(s32 arg0) {
-    Ret80247EFC fn_80247EFC(s32, s32);
+    Ret80247EFC fn_80247EFC();
     void fn_80247BFC(s32, s32);
     M2C_UNK fn_80247B38(s32);
 
