@@ -32504,15 +32504,15 @@ q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x4E0);
 for(k=0,off=0;k<m;off+=4,k++)if(M2C_FIELD((u8*)q+off,u32*,0x354)==arg1)break;
 if(k<m){for(;k<m-1;k++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+k*4,u32*,0x354)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+k*4,u32*,0x354+4);M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x4E0)--;}}
 M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x350)--;
-{u32 off;void *q;u32 m,k,j;
+{u32 off;void *q;u32 m,j,k;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x350);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x1C4))break;
-j=k;for(;j<m;j=j+1)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,void**,0x1C4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,void**,0x1C4+4);}
+j=k;for(;j<m;++j)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4+4);}
 if(M2C_FIELD(obj,s32*,0x4A4)>=0){M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x1C0)--;
-{u32 off;void *q;u32 m,k,j;
+{u32 off;void *q;u32 m,j,k;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x1C0);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x34))break;
-j=k;for(;j<m;j=j+1)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,void**,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,void**,0x34+4);}
+j=k;for(;j<m;++j)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34+4);}
 if(obj)((ActorVt*)obj)->v11();
 }}}
 #pragma opt_lifetimes reset
