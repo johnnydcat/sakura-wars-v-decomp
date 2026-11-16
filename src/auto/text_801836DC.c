@@ -19237,13 +19237,15 @@ void *fn_801A8EBC(void *arg0) {
     u32 group;
     struct {s32 value;} enabled;
     void *player;
+    void *manager;
     s32 st;
     u32 flags;
     void *found;
     void *tbl;
     u32 rate;
 
-    player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    manager = lbl_8056FFBC;
+    player = M2C_FIELD(manager, void **, 0x68);
     type = M2C_FIELD(self, s32 *, 0x94);
     enabled.value = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
     group = M2C_FIELD(self, u32 *, 0x454);
@@ -33940,6 +33942,42 @@ extern "C" void fn_801428B4(void *,s16 *,s16 *,void *);
 extern "C" f64 fn_80223EB0(f64);
 extern "C" M2C_UNK fn_80142AF8(s32,s32,s16,s16,M2C_UNK);
 extern "C" M2C_UNK fn_801C8B90(void *);
+static inline s32 TracePathC835C(TileSearchC835C *arg0, void *arg1, void *chosen, s32 bestx, s32 besty, s16 *pcx, s16 *pcy) {
+extern const s16 lbl_80573898[4],lbl_805738A0[4];
+extern const char lbl_803C48B8[];
+void *map,*cell;
+s32 wrap,best;
+u8 i;
+s16 nx,ny,e;
+map=arg0->map;wrap=M2C_FIELD(map,s32 *,0x7C);
+cell=CellAt801C8958(map,(s16)bestx,(s16)besty);
+best=M2C_FIELD(cell,s16 *,0xE);
+do{
+fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
+for(i=0;i<4;i++){
+nx=bestx+lbl_80573898[i];ny=besty+lbl_805738A0[i];
+if(ny<0)continue;
+map=arg0->map;
+if(ny>=M2C_FIELD(map,s16 *,0x7A))continue;
+if(!wrap){if(nx<0 || nx>=M2C_FIELD(map,s16 *,0x78))continue;}
+cell=CellAt801C8958(map,nx,ny);
+if(!cell)continue;
+u32 flags=M2C_FIELD(cell,u32 *,4);
+if(!(flags&0x02000000))continue;
+if(nx!=*pcx || ny!=*pcy){if(flags&0x0C000000)continue;if(flags&4)continue;}
+e=M2C_FIELD(cell,s16 *,0xE);
+if(e==0)goto success;
+if((s16)best>e){best=e;bestx=nx;besty=ny;M2C_FIELD(cell,u32 *,4)|=0x80000000;break;}
+}
+}while(i<4);
+if((s16)best!=0)goto fail;
+success:
+M2C_FIELD(chosen,u32 *,4)|=0x40000000;
+fn_8000ECA8(lbl_803C48B8,M2C_FIELD(arg1,s32 *,0x90),(s16)bestx,(s16)besty);
+return 1;
+fail:
+fn_801C8B90(arg0);return 0;
+}
 #pragma opt_propagation off
 #pragma dont_inline off
 extern "C" s32 fn_801C835C(TileSearchC835C *arg0, void *arg1, s32 arg2) {
@@ -34463,8 +34501,8 @@ first.delta.x=delta.x;first.delta.y=delta.y;first.delta.z=delta.z;first.delta.w=
 world=M2C_FIELD(lbl_8056FFBC,void**,0x60);sub=world;if(world)sub=(u8*)world+0x104;
 sum=V4_Add((struct V4*)pointArg,(test=fn_80060E00((u8*)world+0x48,sub,ray,flags,1)!=0,&delta));
 V4_CopyFloats((struct V4*)&second.start,&sum);
-second.start.y+=test?lbl_805738C0:lbl_805738C8;
-second.delta.x=lbl_805738BC;second.delta.y=test?lbl_805738CC:lbl_805738D0;second.delta.z=lbl_805738BC;second.delta.w=lbl_805738C0;
+second.start.y+=test?lbl_805738C8:lbl_805738C0;
+second.delta.x=lbl_805738BC;second.delta.y=test?lbl_805738D0:lbl_805738CC;second.delta.z=lbl_805738BC;second.delta.w=lbl_805738C0;
 *(RayCA56C*)ray=second;M2C_FIELD(ray,s32*,0x40)=4;fn_8006063C(ray+0x4C,ray);
 fn_80175364(flags,1);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
 world=M2C_FIELD(lbl_8056FFBC,void**,0x60);sub=world;if(world)sub=(u8*)world+0x104;
