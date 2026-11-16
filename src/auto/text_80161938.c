@@ -3790,6 +3790,8 @@ void fn_80168DA4(s32 arg0, s32 arg1) {
 extern "C" void *fn_80168DAC(void *);
 #pragma cplusplus off
 #pragma push
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void *fn_80168DAC(void *arg0) {
 void fn_801CD6E4(void *);
 extern s32 lbl_80403580[];
