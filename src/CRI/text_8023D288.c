@@ -10464,10 +10464,10 @@ void fn_8024909C(void) {
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (Sub *) base + 1;
+        sub = (Sub *) ((u8 *) base + 0x10);
         old = sub->value;
         base[0x11] = 1;
-        fn_803546C0((s32) (base + 0xE6), sub->head);
+        fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
         do {
             OSResumeThread(base + 0xE6);
