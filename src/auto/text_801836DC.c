@@ -21286,7 +21286,6 @@ void fn_801ACBC8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4CC) = 1;
 }
 
-static inline void SetSnapFlag801ACBDC(void *arg0, s32 flag) { M2C_FIELD(arg0,s32 *,0x4DC) = flag; }
 #pragma push
 #pragma opt_common_subs off
 void fn_801ACBDC(void *arg0) {
@@ -21334,8 +21333,8 @@ void fn_801ACBDC(void *arg0) {
    M2C_FIELD(arg0,u32 *,0xA4) |= 0x02000000;
    M2C_FIELD(arg0,u32 *,0xB0) |= 0x40;
   }
-  M2C_FIELD(arg0,s32 *,0x4DC) = flag;
-  if (M2C_FIELD(arg0,s32 *,0x4DC) == 0) {
+  SetSnapFlag801ACBDC(arg0, flag);
+  if (flag == 0) {
    f32 dz = pos.z - M2C_FIELD(arg0,f32 *,0xC4);
    f32 dx = pos.x - M2C_FIELD(arg0,f32 *,0xBC);
    M2C_FIELD(arg0,f32 *,0x3C0) = 0.0f;
