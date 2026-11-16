@@ -9690,11 +9690,6 @@ static inline void SetLoop80247EFC(s32 h, u32 addr, u32 end, u32 mid) {
     fn_8035D890(h, cmd);
 }
 #pragma always_inline reset
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u32 CriLoopEnd80247EFC(u32 addr, u32 len2) { return addr + len2 - 2; }
-#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
