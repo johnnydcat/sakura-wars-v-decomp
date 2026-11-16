@@ -24,17 +24,18 @@ typedef struct Table801D406C {
     u8 pad[0x4C];
 } Table801D406C;
 
-Table801D406C lbl_80407678 = { { { 1 } } };
-Vec3 lbl_8040773C = { 1, 1, 1 };
-Vec3 lbl_80407748 = { 1, 1, 1 };
-Vec3 lbl_80407754 = { 1, 1, 1 };
-Vec3 lbl_80407760 = { 1, 1, 1 };
-Vec3 lbl_8040776C = { 1, 1, 1 };
+static Table801D406C lbl_80407678 = { { { 1 } } };
+static Vec3 lbl_8040773C = { 1, 1, 1 };
+static Vec3 lbl_80407748 = { 1, 1, 1 };
+static Vec3 lbl_80407754 = { 1, 1, 1 };
+static Vec3 lbl_80407760 = { 1, 1, 1 };
+static Vec3 lbl_8040776C = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
+#pragma use_lmw_stmw on
+#pragma ANSI_alias off
 void fn_801D406C(void) {
     u8 **heap = (u8 **)&lbl_8044B838;
     u8 *p = heap[0] + 8;
@@ -47,7 +48,6 @@ void fn_801D406C(void) {
     lbl_80407678.entries[4].pos = lbl_8040776C;
     lbl_80407678.entries[5].pos = lbl_803C9750;
 }
-#pragma optimize_for_size reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B314C)(void) = fn_801D406C;
