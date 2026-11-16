@@ -14998,7 +14998,6 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
 }
 #pragma pop
 #pragma cplusplus reset
-#pragma scheduling 750
 
 s32 fn_801A0BFC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4) & 0x20000000;
