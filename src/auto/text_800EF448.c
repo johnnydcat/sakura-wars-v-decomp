@@ -27417,8 +27417,6 @@ void fn_8011EEE4(void) {
 
 }
 
-__declspec(section ".data") static const u8 lbl_803BD190[784];
-
 #pragma opt_lifetimes off
 void *fn_8011EEE8(void *arg0) {
     M2C_UNK fn_8018D934();
