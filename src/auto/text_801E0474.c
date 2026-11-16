@@ -3372,8 +3372,9 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     r31 = 1;
     switch (fn_801E7ABC(a0)) {
     case 0:
+        t0 = (f32 (*)[4])(table.p + 0x438);
         if (a1[0] < lbl_80574234 && a1[2] < lbl_8057423C) {
-            fn_8039EBFC(a2, table.p + 0x438, 0x10);
+            fn_8039EBFC(a2, t0[0], 0x10);
             f1 = a1[0];
             if (f1 < a2[0]) {
                 a2[0] = f1;
