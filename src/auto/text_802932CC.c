@@ -25,6 +25,7 @@ struct FadeInit80294480 {
   FadeInit80294480() { v.start = lbl_80574FB0; v.end = lbl_80574FB0; v.max = 0; v.cur = 0; }
 };
 struct FadeArray80294480 { FadeInit80294480 item[2]; };
+struct Fade3Array80294480 { FadeInit80294480 item[3]; };
 #pragma cplusplus reset
 static inline void FadeCtor80294480(Fade80294480 *p) {
   p->start = lbl_80574FB0;
@@ -444,6 +445,10 @@ extern "C" void *fn_80293990(void *,s32);
 extern "C" void fn_80215630(void *,void (*)(void *),void *(*)(void *,s32),s32,s32);
 #pragma global_optimizer on
 #pragma opt_unroll_loops off
+#pragma global_optimizer on
+#pragma cplusplus on
+#pragma global_optimizer on
+#pragma opt_unroll_loops off
 #pragma push
 #pragma opt_unroll_loops on
 extern "C" M2C_UNK fn_80293760(void *arg0)
@@ -566,7 +571,6 @@ extern "C" M2C_UNK fn_80293760(void *arg0)
   M2C_FIELD(self, s32 *, 252) = 0;
   return (s32) arg0;
 }
-#pragma pop
 #pragma global_optimizer reset
 #pragma cplusplus off
 void fn_80293970(void *arg0) {
