@@ -2403,7 +2403,9 @@ void fn_803407C0(void) {
 }
 
 #pragma global_optimizer on
-#pragma opt_common_subs on
+#pragma opt_common_subs off
+#pragma push
+#pragma optimization_level 3
 void fn_803407D0(s32 arg0, u32 arg1) {
  s32 interrupts;
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
