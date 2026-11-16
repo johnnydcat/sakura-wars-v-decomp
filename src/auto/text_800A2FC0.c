@@ -5415,6 +5415,7 @@ extern "C" void fn_800AC0A4(void *arg0) {
         }
     }
 }
+#pragma opt_epilogue reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
