@@ -8054,11 +8054,6 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 }
 #pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 TabWord80396190(const s32 *t, s32 i) { return t[i]; }
-#pragma pop
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma dont_inline on
