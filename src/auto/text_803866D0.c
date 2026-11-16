@@ -291,6 +291,11 @@ extern const s32 lbl_8056FB54;
 extern const f32 lbl_80575910, lbl_80575914;
 static inline f32 GetRenderScale(void) { extern s32 lbl_8056E500[]; return M2C_FIELD(lbl_8056E500, f32 *, 0x40); }
 static inline void SetRenderScale(f32 value) { extern s32 lbl_8056E500[]; M2C_FIELD(lbl_8056E500, f32 *, 0x40) = value; }
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 SwapRenderScale(f32 *rs) { extern f32 lbl_8056FB08; f32 old = rs[16]; rs[16] = lbl_8056FB08; return old; }
+#pragma pop
 extern s32 lbl_8056E020[];
 typedef struct CursorRec39D { s32 id; u32 x; u32 y; s32 pad; } CursorRec39D;
 static inline void SetCursor39D(const CursorRec39D *tbl, s32 i) {
@@ -6561,7 +6566,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
     mask = arg3 & 3;
-    return (arg0 >> 3) * ((mask + ((arg4 << 2) & 0xC)) + ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4)));
+    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 >> 3);
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -21192,7 +21197,7 @@ extern u8 *lbl_8056FC10;
 u8 *out;
 s32 attrlen;
 u8 *sizepos,*endpos;
-s32 tag;
+register s32 tag;
 u8 *attrs;
 s32 childsize,childlen;
 u8 *tail;
@@ -21200,7 +21205,7 @@ struct {s32 value;} totalsize;
 s32 totallen,shift,id,shift2;
 u8 *node,*p;
 struct {s32 value;} attrsize;
-s32 len;
+register s32 len;
 p=M2C_FIELD(arg2,u8**,8);
 if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
 p=M2C_FIELD(arg2,u8**,8);
