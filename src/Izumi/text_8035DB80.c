@@ -6,11 +6,6 @@ typedef const f32 F80575600;
 
 static inline u16 Swap16(u16 v) { return (v>>8)|(v<<8); }
 static inline u32 Swap32(u32 v) { return ((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)); }
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline u32 SwapHalf80364F88(u16 v) { return (v >> 8) | (v << 8); }
-#pragma pop
 static inline f32 U16ToF80365934(u16 v) { return (f32)v; }
 static inline f32 S32ToF80365934(s32 v) { return (f32)v; }
 
