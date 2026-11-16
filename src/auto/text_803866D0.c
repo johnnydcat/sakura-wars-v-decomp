@@ -317,6 +317,7 @@ void fn_8039CEF4(f32, f32, f32, f32);
 #pragma dont_inline off
 #pragma always_inline on
 #pragma global_optimizer off
+static inline f64 ParticleIntToDouble914D0(s32 value) { union { f64 d; u32 w[2]; } bits; extern const f64 lbl_80575998; bits.w[0]=0x43300000; bits.w[1]=(u32)value ^ 0x80000000; return bits.d-lbl_80575998; }
 static inline void SetParticleVec4914D0(Vec4_803922EC *out,f32 x,f32 y,f32 z,f32 w) { out->x=x;out->y=y;out->z=z;out->w=w; }
 static inline void InitParticle914D0(void *arg0,u8 *start,u8 *end,s32 count,f32 v9c,s32 a84,s32 a80,s32 a74,f32 v70,f32 v6c,f32 v68,f32 v64,f32 v60,f32 v5c,f32 v58,f32 v54,f32 v50,f32 v4c,f32 v48,f32 v44,f32 v40,f32 v3c,f32 v38,f32 v34,f32 v30,s32 a2c,f32 v28,f32 v24,f32 v20,f32 v1c,f32 v18,s32 a14,f32 v10,f32 vc,f32 v8,f32 v4) {
 extern const f32 lbl_80575984;
