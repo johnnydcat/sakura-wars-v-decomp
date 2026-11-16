@@ -4256,6 +4256,7 @@ u8 * fn_8023ED88(void);
 #pragma push
 #pragma global_optimizer on
 #pragma opt_lifetimes off
+#pragma peephole 1
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
@@ -8405,6 +8406,7 @@ extern const u8 lbl_803CE0E0[440];
 void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
+s32 off;
 s32 i;
 s32 remaining;
 if ((u32)arg0>7) {
@@ -8418,8 +8420,9 @@ if ((u32)arg0>7) {
     }
     return -1;
 }
+off=arg0*6;
 slot=state->slots[0];
-slot+=arg0*6;
+slot+=off;
 for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
@@ -10272,13 +10275,12 @@ void fn_80248E40(void *arg0, s32 arg1);
 #pragma push
 #pragma optimization_level 3
 void fn_80248E40(void *arg0, s32 arg1) {
- u8 *p; u8 *q; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
+ u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
  p=arg0;
- q=arg0;
- i=(s32)(p-q);
+ i=(s32)(p-(u8 *)arg0);
  m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
