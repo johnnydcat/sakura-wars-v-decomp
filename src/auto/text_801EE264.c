@@ -10,6 +10,14 @@ static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 12) = w;
 }
 
+static inline void SetEffectPositionW(void *p, f32 x, f32 z, f32 w, f32 y) {
+    f32 *v = (f32 *)p;
+    v[1] = y;
+    v[0] = x;
+    v[2] = z;
+    v[3] = w;
+}
+
 typedef struct { f32 v[4]; } TexV4_801F4A54;
 static const TexV4_801F4A54 src803C76F8 = { { 1.0f, 0.0f, 1.0f, 0.0f } };
 static const f32 pad803C76F8[0xD8] = { 1.0f };
