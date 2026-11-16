@@ -12368,7 +12368,7 @@ s32 fn_800BA7E8(void *arg0, void *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f
 #pragma dont_inline off
 u8 *fn_800BAA9C(void *arg0, u8 *arg1) {
     void fn_800BB80C(void*,void*);
-    void fn_800BBD30(s32);
+    void fn_800BBD30();
     f32 fn_800BB714(void*,u8*,BB714Arg,s32,s32);
     s32 fn_800BBC18(void*,u8**,f32*);
     s32 fn_800BBC7C(void*,u8**,s32*);
