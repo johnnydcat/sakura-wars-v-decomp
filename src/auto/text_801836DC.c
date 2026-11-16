@@ -38428,8 +38428,3 @@ extern "C" void fn_8018F1C8(void *arg0) {
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
-typedef struct ShadowFlagsB0 {
-    unsigned int high : 25;
-    unsigned int refresh : 1;
-    unsigned int low : 6;
-} ShadowFlagsB0;
