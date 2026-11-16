@@ -1769,6 +1769,9 @@ void *fn_800F0C64(void *arg0) {
 
 #pragma push
 #pragma cats on
+#pragma push
+#pragma cats on
+#pragma opt_lifetimes off
 void fn_800F0CA8(void *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
@@ -1801,6 +1804,9 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
 out:
     return;
 }
+#pragma opt_lifetimes reset
+#pragma cplusplus reset
+#pragma pop
 #pragma cplusplus reset
 #pragma pop
 
@@ -5519,8 +5525,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        dst = M2C_FIELD(arg0, void **, 0x8C);
         mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
+        dst = M2C_FIELD(arg0, void **, 0x8C);
         M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
         M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
         M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
@@ -12758,7 +12764,8 @@ s32 fn_80103A4C(void *arg0, void *arg1) {
 }
 
 #pragma push
-#pragma scheduling 7455
+#pragma scheduling 7450
+#pragma peephole off
 void fn_80103ABC(s32 arg0, s32 arg1) {
     M2C_UNK fn_801CBE8C(s32);
     extern const f32 lbl_80572608;
@@ -12767,7 +12774,6 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     u32 a4;
     u32 ac;
     u32 b0;
-#pragma scheduling 7450
 
     if (arg1 != 0) {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
@@ -12785,7 +12791,6 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
         fn_801CBE8C(arg1);
     }
 }
-#pragma scheduling reset
 #pragma pop
 #pragma push
 #pragma dont_inline off
@@ -27405,7 +27410,6 @@ void *fn_8011EEE8(void *arg0) {
     extern u8 lbl_803FD698[];
     extern const f32 lbl_80572940;
     const u8 *tbl = lbl_803BD190;
-    const void *first = &tbl[0];
 
     fn_8018D934();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FD698;
@@ -27415,7 +27419,7 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = first;
+        M2C_FIELD(arg0, const void **, 0x68) = tbl;
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
         M2C_FIELD(arg0, const void **, 0x70) = tbl + 0x38;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
