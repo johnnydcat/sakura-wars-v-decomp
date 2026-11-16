@@ -3850,7 +3850,7 @@ f64 fn_8021C728(s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned
 }
 
 void fn_8021DA4C(s32 str) {
-    f64 fn_8021C728();
+    f64 fn_8021C728(s32, void *, void *, s32 *, s32 *);
     extern s32 errno;
     s32 info[2];
     s32 overflow;
