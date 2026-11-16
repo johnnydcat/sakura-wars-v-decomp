@@ -717,7 +717,6 @@ s32 stereo;
 static inline void VIAdjustConfigureBA30(u16 xOrigin,u16 width,u16 active) {
 extern s16 lbl_8057026C,lbl_8057026E;
 s32 limit,bottom,divisor,parity,y,maxX,x,adjustedY,fieldMode,top;
- s32 negative,positive;
 u16 py,ph; s16 yo;
  x=(s16)xOrigin+lbl_8057026C;
  maxX=720-width;
@@ -738,10 +737,9 @@ u16 py,ph; s16 yo;
  top-=parity;
 
  M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
- negative=VINegativePart(top); positive=VIPositivePart(bottom);
- M2C_FIELD(lbl_804A66D8,u16*,12)=ph+negative-positive;
- M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-negative/divisor;
- M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+negative/divisor-positive/divisor;
+ M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(bottom);
+ M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top)/divisor;
+ M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(bottom)/divisor;
 
 }
 
