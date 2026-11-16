@@ -3912,7 +3912,7 @@ static inline u8 __OSf32tou8(register f32 arg) {
     r = *(u8 *)ptr;
     return r;
 }
-static inline void HbmSetColorRef_80324700(HBMAnimatedPane *pane, const u8 &elem, u8 color) {
+static inline void HbmSetColorRef_80324700(HBMAnimatedPane *pane, u8 elem, const u8 &color) {
     pane->SetColorElement(elem, color);
 }
 static inline void HbmSetColorElement_80324700(HBMAnimatedPane *pane, u8 color, s32 elem) {
@@ -3959,7 +3959,7 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                 track=group+*tracks;
                 f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
                 value+=bias;
-                ((HBMAnimatedPane*)arg2)->SetColorElement(track[1],__OSf32tou8(value));
+                HbmSetColorRef_80324700((HBMAnimatedPane*)arg2,track[1],__OSf32tou8(value));
             }
             break; }
         }
