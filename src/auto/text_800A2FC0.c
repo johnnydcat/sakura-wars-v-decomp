@@ -228,8 +228,6 @@ struct VAt10b { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual vo
 #pragma cplusplus reset
 typedef struct TextPropertiesBC29C { u32 unk0,flags; u8 pad8[0x1C]; f32 bounds[4]; f32 scale,unk38,unk3C; u32 color,shadowColor; u8 unk48,unk49,pad4A[10]; f32 value; } TextPropertiesBC29C;
 static inline void SetTextValueBC29C(void *obj, f32 value) { u32 flags=M2C_FIELD(obj,u32*,4); M2C_FIELD(obj,f32*,0x54)=value; M2C_FIELD(obj,u32*,4)=flags|0x4000; }
-void fn_800BBADC(void*,f32);
-static inline void SetScaleBC29C(void *obj, f32 v) { M2C_FIELD(obj,f32*,0x34)=v; fn_800BBADC(obj,v); }
 static inline u32 TextColorBC29C(u32 color) { u32 result=color&0xFF000000; result=(result&~0xFF00)|(color&0xFF00); result=(result&~0xFF0000)|((color<<16)&0xFF0000); return (result&~0xFF)|((color>>16)&0xFF); }
 typedef struct TransformB527C { u8 pad0[0x74]; u32 colors[4]; u8 pad84[0x18]; f32 position[4]; f32 offset[4]; f32 scale[4]; s32 rotation[3]; u8 padD8[0x18]; u32 flags; } TransformB527C;
 typedef struct PointC0658 { f32 x,y; } PointC0658;
@@ -9944,35 +9942,35 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
  break;
         } case 8: {
             s32 v = (s32) farg0;
-            u32 c[4];
+            u32 c0,c1,c2,c3;
             switch (arg3) {
             case 0:
-                                                c[2] = (v << 24); c[2] |= (obj->colors[2] & 0xFFFFFF);
-c[0] = (obj->colors[0] & 0xFFFFFF) | (v << 24);
-                c[1] = (v << 24); c[1] |= (obj->colors[1] & 0xFFFFFF);
-                c[3] = (v << 24); c[3] |= (obj->colors[3] & 0xFFFFFF);
-                obj->colors[0]=c[0]; obj->colors[1]=c[1]; obj->colors[2]=c[2]; obj->colors[3]=c[3];
+                                                c2 = (v << 24); c2 |= (obj->colors[2] & 0xFFFFFF);
+c0 = (obj->colors[0] & 0xFFFFFF) | (v << 24);
+                c1 = (v << 24); c1 |= (obj->colors[1] & 0xFFFFFF);
+                c3 = (v << 24); c3 |= (obj->colors[3] & 0xFFFFFF);
+                obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 1:
-                                                c[2] = (v & 0xFF); c[2] |= (obj->colors[2] & 0xFFFFFF00);
-c[0] = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
-                c[1] = (v & 0xFF); c[1] |= (obj->colors[1] & 0xFFFFFF00);
-                c[3] = (v & 0xFF); c[3] |= (obj->colors[3] & 0xFFFFFF00);
-                obj->colors[0]=c[0]; obj->colors[1]=c[1]; obj->colors[2]=c[2]; obj->colors[3]=c[3];
+                                                c2 = (v & 0xFF); c2 |= (obj->colors[2] & 0xFFFFFF00);
+c0 = (obj->colors[0] & 0xFFFFFF00) | (v & 0xFF);
+                c1 = (v & 0xFF); c1 |= (obj->colors[1] & 0xFFFFFF00);
+                c3 = (v & 0xFF); c3 |= (obj->colors[3] & 0xFFFFFF00);
+                obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 2:
-                                c[1] = (obj->colors[1] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                c[2] = (obj->colors[2] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                c[3] = (obj->colors[3] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                c[0] = (obj->colors[0] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
-                obj->colors[0]=c[0]; obj->colors[1]=c[1]; obj->colors[2]=c[2]; obj->colors[3]=c[3];
+                                c1 = (obj->colors[1] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+                c2 = (obj->colors[2] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+                c3 = (obj->colors[3] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+                c0 = (obj->colors[0] & 0xFFFF00FF) | ((v << 8) & 0xFF00);
+                obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             case 3:
-                                c[1] = (obj->colors[1] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-                c[2] = (obj->colors[2] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-                c[3] = (obj->colors[3] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-                c[0] = (obj->colors[0] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
-                obj->colors[0]=c[0]; obj->colors[1]=c[1]; obj->colors[2]=c[2]; obj->colors[3]=c[3];
+                                c1 = (obj->colors[1] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+                c2 = (obj->colors[2] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+                c3 = (obj->colors[3] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+                c0 = (obj->colors[0] & 0xFF00FFFF) | ((v << 16) & 0xFF0000);
+                obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3;
                 return;
             }
             break;
@@ -13164,7 +13162,8 @@ void fn_800BC238(void *arg0, void *arg1) {
 #pragma global_optimizer on
 #pragma cplusplus on
 extern "C" s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
-extern const f32 lbl_80571E40,lbl_80571E80;
+extern const f32 lbl_80571E40;
+extern const f64 lbl_80571E80;
 void *arg0=(void*)a0;void *arg1=(void*)a1;u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 color,packed,flags;u8 ch; f32 a,b,c,d;
 fn_800B071C(table,arg1);
 if(index<0 || index>=(s32)fn_800B0960(table))return 0;
@@ -13191,10 +13190,12 @@ M2C_FIELD(arg0,f32*,0x28)=c;M2C_FIELD(arg0,f32*,0x2C)=b;M2C_FIELD(arg0,f32*,0x30
 color=fn_800B0A58(table,index,6,0);
 packed=(color&0xFF000000)|(color&0xFF00);
 packed=(packed&~0xFF0000)|((color<<16)&0xFF0000);packed=(packed&~0xFF)|((color>>16)&0xFF);
-M2C_FIELD(arg0,f32*,0x34)=lbl_80571E80;
+M2C_FIELD(arg0,f32*,0x34)=*(const f32*)&lbl_80571E80;
 M2C_FIELD(arg0,u32*,0x40)=packed;
 fn_800BBADC(arg0,M2C_FIELD(arg0,f32*,0x34));
-SetTextValueBC29C(arg0,fn_800B0ADC(table,index,9,lbl_80571E40));
+d=fn_800B0ADC(table,index,9,lbl_80571E40);
+flags=M2C_FIELD(arg0,u32*,4)|0x4000;
+M2C_FIELD(arg0,f32*,0x54)=d;M2C_FIELD(arg0,u32*,4)=flags;
 M2C_FIELD(arg0,f32*,0x38)=fn_800B0ADC(table,index,10,lbl_80571E40);
 fn_800BBAA4(arg0,fn_800B0ADC(table,index,11,lbl_80571E40));
 M2C_FIELD(arg0,u8*,0x49)=fn_800B0A58(table,index,12,0);
