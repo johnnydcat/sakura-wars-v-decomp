@@ -8416,8 +8416,8 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
+    M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     base = lbl_8043B948;
-    M2C_FIELD(base[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(base[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(base[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     M2C_FIELD(base[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
@@ -19218,7 +19218,7 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 }
 
 void fn_8002FE7C(void *arg0, f32 delta) {
-s32 fn_800301E0(void *,s32,s32,void *);
+s32 fn_800301E0();
 u8 *p;
 s32 offset,i;
 u32 start;
