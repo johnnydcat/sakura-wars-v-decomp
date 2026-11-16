@@ -8,18 +8,17 @@ typedef struct { u32 w[3]; u32 pad[2]; } BteDst5_98794;
 #pragma use_lmw_stmw on
 typedef struct { s32 x, y, z; } Vec3_80098794;
 
-#pragma cplusplus on
+#pragma opt_propagation off
 typedef struct { s32 a, b; void *f; } Pmf_98794;
 typedef struct { s32 id; const char *name; Pmf_98794 fn; } Entry_98794;
-extern "C" char lbl_80571AE0[], lbl_80571AE8[], lbl_80571AEC[], lbl_80571AF4[];
-extern "C" char lbl_80571AFC[], lbl_80571B04[], lbl_803B88C0[], lbl_803B88CC[];
-extern "C" void fn_80098654(); extern "C" void fn_803ABC60(); extern "C" void fn_803ABC64(); extern "C" void fn_80098704();
-extern "C" void fn_803ABC6C(); extern "C" void fn_803ABC70(); extern "C" void fn_803ABC74(); extern "C" void fn_803ABC78();
-extern "C" void fn_803ABC7C(); extern "C" void fn_803ABC80(); extern "C" void fn_803ABC88(); extern "C" void fn_800074F8();
-extern "C" void fn_800986E4(); extern "C" void fn_8009807C(); extern "C" void fn_8009878C();
-extern "C" void fn_80098114(); extern "C" void fn_80098230(); extern "C" void fn_800983D4(); extern "C" void fn_80098334();
-extern "C" void fn_80098384(); extern "C" void fn_8009857C(); extern "C" void fn_80098594(); extern "C" void fn_800985B0();
-extern "C" void fn_80098794(void);
+extern char lbl_80571AE0[], lbl_80571AE8[], lbl_80571AEC[], lbl_80571AF4[];
+extern char lbl_80571AFC[], lbl_80571B04[], lbl_803B88C0[], lbl_803B88CC[];
+void fn_80098654(); void fn_803ABC60(); void fn_803ABC64(); void fn_80098704();
+void fn_803ABC6C(); void fn_803ABC70(); void fn_803ABC74(); void fn_803ABC78();
+void fn_803ABC7C(); void fn_803ABC80(); void fn_803ABC88(); void fn_800074F8();
+void fn_800986E4(); void fn_8009807C(); void fn_8009878C();
+void fn_80098114(); void fn_80098230(); void fn_800983D4(); void fn_80098334();
+void fn_80098384(); void fn_8009857C(); void fn_80098594(); void fn_800985B0();
 
 Entry_98794 lbl_803EAFC0[9] = {
     { 1, lbl_80571AE0 }, { 2, lbl_80571AE8 }, { 3, lbl_80571AEC },
