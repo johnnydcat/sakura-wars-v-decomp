@@ -17654,7 +17654,7 @@ M2C_UNK fn_8000ED4C(char *,...);
 f32 a,b,c,d,e;
 u32 f;
 s16 g,h,j,k;
-u32 x,off;
+u32 x,y,off,offset;
 u8 *src;
 s32 total;
 u8 *hdr,*data;
@@ -17666,8 +17666,10 @@ x=M2C_FIELD(arg1,u32*,8);
 off=__rlwimi(__rlwinm(x,24,16,23),x,8,24,31) | __rlwimi(__rlwinm(x,8,8,15),x,24,0,7);
 hdr=(u8*)arg1+off;
 if (M2C_FIELD(hdr,u32*,0)!=0x47444946) goto fail;
-data=hdr+__rlwimi(__rlwimi(__rlwimi(M2C_FIELD(hdr,u32*,8)<<24,M2C_FIELD(hdr,u32*,8),8,8,15),M2C_FIELD(hdr,u32*,8),24,16,23),M2C_FIELD(hdr,u32*,8),8,24,31);
-src=data+(__rlwimi(__rlwinm(M2C_FIELD(hdr,u32*,4),24,16,23),M2C_FIELD(hdr,u32*,4),8,24,31) | __rlwimi(__rlwinm(M2C_FIELD(hdr,u32*,4),8,8,15),M2C_FIELD(hdr,u32*,4),24,0,7));
+offset=M2C_FIELD(hdr,u32*,4); y=M2C_FIELD(hdr,u32*,8);
+data=hdr+__rlwimi(__rlwimi(__rlwimi(y<<24,y,8,8,15),y,24,16,23),y,8,24,31);
+off=__rlwimi(__rlwinm(offset,24,16,23),offset,8,24,31) | __rlwimi(__rlwinm(offset,8,8,15),offset,24,0,7);
+src=data+off;
 if(M2C_FIELD(src,u32*,0)!=0x4744434c) goto fail;
 a=M2C_FIELD(data,f32*,0); M2C_FIELD(data,u32*,0)=__lwbrx(&a,0);
 b=M2C_FIELD(data,f32*,4); M2C_FIELD(data,u32*,4)=__lwbrx(&b,0);
@@ -18702,6 +18704,7 @@ if(!link)M2C_FIELD(cell.ptr,u32*,4)&=~0x0C000000;
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
+static inline s16 Span45118(s32 centre, s32 radius) { return centre + radius; }
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 #pragma cplusplus on
@@ -18717,9 +18720,11 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
+ s32 wrap;
  map=M2C_FIELD(arg0,void **,0x34);
+ wrap=M2C_FIELD(map,s32 *,0x7C);
  xmin=arg1-arg3; xmax=arg1+arg3;
- if(M2C_FIELD(map,s32 *,0x7C)==0) {
+ if(wrap==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
