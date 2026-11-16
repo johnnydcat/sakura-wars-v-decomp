@@ -545,12 +545,6 @@ static inline u16 HbmDbToVolume(s32 db) {
 static inline u16 HbmMixVolume(s32 a, s32 b) {
     return HbmDbToVolume(a + b);
 }
-static inline s32 HbmLastB(u8 *p) {
-    return *(s16 *)(p + 254);
-}
-static inline s32 HbmLastA(u8 *p) {
-    return *(s32 *)(p + 508);
-}
 
 #pragma push
 #pragma opt_propagation off
@@ -565,7 +559,6 @@ void fn_80337BD0(void *arg0) {
     if ((u32)lbl_804E7498[0] == 2) {
         u8 *q;
         u8 *p;
-        s16 *last;
         s32 j2;
         s32 i2;
         i2 = i * 2;
@@ -575,21 +568,18 @@ void fn_80337BD0(void *arg0) {
         q = (u8 *)t->c;
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
         M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
-        last = (s16 *)(p + 254);
-        M2C_FIELD(arg0, s32 *, 0x24) = *last;
+        M2C_FIELD(arg0, s32 *, 0x24) = HbmLastB(p);
         M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
         M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
         u8 *p;
-        s32 *last;
         s32 i4;
         i4 = i * 4;
         p = (u8 *)t->a;
         M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
         M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
         M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
-        last = (s32 *)(p + 508);
-        M2C_FIELD(arg0, s32 *, 0x24) = *last;
+        M2C_FIELD(arg0, s32 *, 0x24) = HbmLastA(p);
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
