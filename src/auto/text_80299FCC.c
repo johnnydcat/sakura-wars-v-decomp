@@ -2837,6 +2837,22 @@ static inline void AlarmOwner_Finish(AlarmOwner *owner) {
     owner->unk7 = 0;
 }
 
+static inline s32 AlarmOwner_Transmit(AlarmOwner *owner, void *data) {
+    s32 fn_802C54F0(s32, void *, s32);
+    M2C_UNK fn_802BF754(void *, s32, void *, s32, void *);
+    u8 buf[0x14];
+    s32 first;
+
+    first = owner->flags[3] == 0;
+    owner->flags[3] = 0;
+    fn_802BF754(owner->pad14, first, data, 0x28, buf);
+    if (fn_802C54F0(M2C_FIELD(owner, s32 *, 0x34), buf, 0x14) != 0) {
+        AlarmOwner_Finish(owner);
+        return 1;
+    }
+    return 0;
+}
+
 static inline s32 AlarmOwner_Send(AlarmOwner *owner, void *data) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
