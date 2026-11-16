@@ -3574,16 +3574,12 @@ extern "C" void OSSetAlarm(void *, s64, void (*)(void *, void *));
 #pragma opt_common_subs off
 #pragma fp_precision single
 extern "C" void fn_80323E10(void *arg0) {
-    extern const f64 lbl_803D83B8;
+    void *obj;
     void (*cb)(s32, s32);
     f32 f;
     register s32 state;
     u8 *p;
     s32 i;
-    union {
-        f64 d;
-        s32 w[2];
-    } u;
 
     if (M2C_FIELD(arg0, u8 *, 0x9A) == 0) {
         M2C_FIELD(arg0, u8 *, 0x9A) = 1;
@@ -3623,14 +3619,13 @@ extern "C" void fn_80323E10(void *arg0) {
             M2C_FIELD(arg0, u8 *, 0x99) = 1;
             break;
         }
-        u.w[1] = M2C_FIELD(arg0, s32 *, 0x458) ^ 0x80000000;
+        obj = M2C_FIELD(arg0, void **, 4);
         M2C_FIELD(arg0, s32 *, 0x14) = 0x13;
-        u.w[0] = 0x43300000;
-        f = (f32) (u.d - 4503601774854144.0);
         M2C_FIELD(arg0, s32 *, 0x45C) = 1;
         M2C_FIELD(arg0, s32 *, 0xB8) = 2;
+        f = (f32) M2C_FIELD(arg0, s32 *, 0x458);
         M2C_FIELD(arg0, f32 *, 0x79C) = f;
-        cb = M2C_FIELD(M2C_FIELD(arg0, void **, 4), void (**)(s32, s32), 0x14);
+        cb = M2C_FIELD(obj, void (**)(s32, s32), 0x14);
         if (cb != NULL) {
             cb(3, (s32) f);
         }
@@ -3857,6 +3852,7 @@ extern "C" void fn_803243F0(void *arg0, const ResNameList *arg1, ResAccessor *ar
 void fn_80324540(void *arg0, void **arg1, s32 arg2);
 #pragma cplusplus reset
 void fn_80324540(void *arg0, void **arg1, s32 arg2) {
+    typedef struct VTable80324540 { u8 pad[0x3C]; void *(*a)(void *, void *, s32); void *(*b)(void *, void *, s32); } VTable80324540;
     M2C_UNK fn_8032AF30(void *, void *);
     M2C_UNK fn_8032A120(void *, void *);
     u8 *hdr;
@@ -3871,7 +3867,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
         p += table[i];
         if (p[0x15] == 0) {
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C))(arg1, p, arg2);
+            r = ((VTable80324540 *)*arg1)->a(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -3880,7 +3876,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
                 fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
             }
         } else {
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40))(arg1, p, arg2);
+            r = ((VTable80324540 *)*arg1)->b(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
