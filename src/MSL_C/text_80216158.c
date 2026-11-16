@@ -2873,7 +2873,7 @@ void *__va_arg(va_list,s32);
 char *fn_8021AED0();
 u64 fn_8021DEBC(s32,s32,void*,void*,s32*,s32*,s32*);
 M2C_UNK fn_8021DAA8(s32,s32,void*,s32*,s32*,s32*,s32*);
-f64 fn_8021C728();
+ f64 fn_8021C728(s32,void*,void*,s32*,s32*);
 extern f32 __float_nan[];
 const u8 *ctypeBase;
 s64 signed64=0;
