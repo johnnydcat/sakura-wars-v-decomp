@@ -9882,7 +9882,8 @@ s32 fn_802869F0(void *arg0) {
 #pragma push
 #pragma dont_inline off
 static inline s32 CriRoundEven937F8(s32 v) {
-    return v / 2 * 2;
+    v /= 2;
+    return v * 2;
 }
 #pragma pop
 
@@ -9894,25 +9895,21 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma opt_lifetimes off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
-    s32 temp_r10;
-    s32 temp_r11;
-    s32 temp_r31;
-    s32 temp_r9;
-    u32 temp_r5;
-    u32 temp_r8;
+    s32 b;
+    s32 a;
+    s32 b2;
+    s32 a2;
 
-    temp_r5 = arg2 + ((u32) arg2 >> 31);
-    temp_r8 = arg1 + ((u32) arg1 >> 31);
-    temp_r10 = temp_r5 & 0xFFFFFFFE;
-    temp_r31 = temp_r10 / 2;
-    temp_r11 = temp_r8 & 0xFFFFFFFE;
-    temp_r9 = temp_r11 / 2;
-    y = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
-    yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - temp_r10);
-    u = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)));
-    uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31);
-    v = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
-    vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
+    b = CriRoundEven937F8(arg2);
+    a = CriRoundEven937F8(arg1);
+    b2 = b / 2;
+    a2 = a / 2;
+    y = (s32) ((b * M2C_FIELD(arg0, s32 *, 8)) + (a + M2C_FIELD(arg0, s32 *, 4)));
+    yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - b);
+    u = (s32) ((b2 * M2C_FIELD(arg0, s32 *, 0x18)) + (a2 + M2C_FIELD(arg0, s32 *, 0x14)));
+    uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - b2);
+    v = (s32) ((b2 * M2C_FIELD(arg0, s32 *, 0x28)) + (a2 + M2C_FIELD(arg0, s32 *, 0x24)));
+    vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - b2);
     M2C_FIELD(arg0, s32 *, 4) = y;
     M2C_FIELD(arg0, s32 *, 0xC) = yh;
     M2C_FIELD(arg0, s32 *, 0x14) = u;
