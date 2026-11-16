@@ -2945,7 +2945,7 @@ f32 fn_8039DF18(f32);
 extern const f32 lbl_805757B4, lbl_805757BC;
 f32 dir[4], delta[4], point[4];
 f32 length, distance;
-f32 nx, ny, nz, dx, dy, dz;
+f32 nx, ny, nz, dy, dx, dz;
 length=fn_8039DF20(arg1[4]*arg1[4]+arg1[5]*arg1[5]+arg1[6]*arg1[6]);
 nz=arg1[6]/length; ny=arg1[5]/length; nx=arg1[4]/length;
 dir[0]=nx; dir[1]=ny; dir[2]=nz; dir[3]=lbl_805757B4;
@@ -7504,6 +7504,7 @@ s32 fn_8037FF10(void *arg0) {
  s32 next,clear,slots;
  s32 status;
  switch(M2C_FIELD(arg0,s32*,0x480)){
+ case -1:
  default:M2C_FIELD(arg0,s32*,0x480)=-1;break;
  case 0:case 500:
  slots=16;clear=0;next=501;
