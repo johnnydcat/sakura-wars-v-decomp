@@ -315,12 +315,6 @@ extern const f32 lbl_80575B10, lbl_80575B14, lbl_80575B18, lbl_80575B1C, lbl_805
 extern const f32 lbl_80575B28, lbl_80575B2C, lbl_80575B30, lbl_80575B34, lbl_80575B38, lbl_80575B3C, lbl_80575B40;
 extern const f64 lbl_80575AD8;
 extern const CursorRec39D lbl_80439C08, lbl_80439C38, lbl_80439C88, lbl_80439CB8, lbl_80439CF8, lbl_80439D38, lbl_80439D78, lbl_80439D98, lbl_80439DC8, lbl_80439DE8, lbl_80439DF8, lbl_80439E08, lbl_80439E28, lbl_80439E38;
-extern const f64 lbl_80575998;
-static inline f32 SignedFloat914D0(s32 value) {
-    union { f64 d; u32 words[2]; } bits;
-    bits.words[0]=0x43300000; bits.words[1]=(u32)value^0x80000000;
-    return (f32)(bits.d-lbl_80575998);
-}
 void fn_8039CEF4(f32, f32, f32, f32);
 #pragma push
 #pragma dont_inline off
@@ -9655,7 +9649,7 @@ u8 *data=(u8*)dataArg;u8 *src;u32 width=widthArg;
 void DCFlushRange(void*,u32);void fn_8039EBFC();
 extern const u16 lbl_803DB640[];extern const u32 lbl_803DB680[];
 u16 plane1[16],plane2[16];
-u32 tiles4,pixels,y4,x4,row4,group4,bytes;s32 n4;u32 i;u32 offset;
+u32 tiles4,pixels,y4,x4,row4,group4,bytes;s32 n4;u32 i;s32 offset;
 pixels=width*height;bytes=(tex->bits*pixels)>>3;
 tex->width=width;tex->height=height;tex->unk58=0;
 tex->logw=0;for(i=width-1;i;i>>=1)tex->logw++;
@@ -9699,7 +9693,7 @@ offset+=(u16)(((((u32)(bits*w)*h)>>3)+255)>>8);
 if(width>1)width>>=1;if(height>1)height>>=1;
 }}
 for(;i<7;i++){tex->levels[i]=0;tex->offsets[i]=0;tex->sizes[i]=0;}
-tex->total=offset;tex->flags=tex->flags|(0x8000|(format&15));return bytes;
+tex->total=offset;tex->flags=(tex->flags|0x8000)|(format&15);return bytes;
 }
 #pragma opt_lifetimes reset
 
