@@ -9487,7 +9487,7 @@ void fn_80383D20(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" s32 fn_80383D94(s32 arg0) {
+extern "C" s32 fn_80383D94(void *arg0) {
     typedef struct {
         s32 unk0;
         u32 unk4;
