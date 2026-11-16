@@ -808,6 +808,17 @@ static inline f32 ParticleGain8004B8E0(void *obj) {
                        ReadParticleFloat398CC(obj, 0x10), ReadParticleFloat398CC(obj, 0x14));
 }
 
+static inline f32 ReadMapF32_8004B8E0(void *map, s32 offset) {
+    f32 value = M2C_FIELD(map, f32 *, offset);
+    u32 bits = __lwbrx(&value, 0);
+    return *(f32 *)&bits;
+}
+static inline f32 MapGain8004B8E0(void *map, f32 gain) {
+    u32 raw = M2C_FIELD(map, u32 *, 0xC);
+    return fn_80023768(ABDA_SWAP32(raw), gain,
+                       ReadMapF32_8004B8E0(map, 0x10), ReadMapF32_8004B8E0(map, 0x14));
+}
+
 static inline f32 ReadSwapF32(f32 *p) {
     f32 v = *p;
     u32 u = __lwbrx(&v, 0);
@@ -15128,23 +15139,23 @@ s32 fn_8037D2CC(s32,s32,s32); s32 fn_8037E314(s32,s32,s32);
 void fn_8036EB8C(s32,void*,void*); void fn_8002576C(void*,f32);
 extern s32 lbl_8056FDA0,lbl_805709A0;
 extern const f32 lbl_8057100C,lbl_80571010,lbl_80571014,lbl_80571018;
-u32 bits0; f32 raw0;
-u32 bits1; f32 raw1;
-u32 bits2; f32 raw2;
-u32 bits3; f32 raw3;
-u32 bits4; f32 raw4;
-u32 bits5; f32 raw5;
-u32 bits6; f32 raw6;
-u32 bits7; f32 raw7;
-u32 bits8; f32 raw8;
-u32 bits9; f32 raw9;
+f32 value0[2];
+f32 value1[2];
+f32 value2[2];
+f32 value3[2];
+f32 value4[2];
+f32 value5[2];
+f32 value6[2];
+f32 value7[2];
+f32 value8[2];
+f32 value9[2];
 void *data; s32 remainder,obj; f32 high,low0,low5,low7,low9, numerator, sample, upper5, upper7;
 
 if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32*,0x68))<1) goto fail;
-raw1=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc); bits1=__lwbrx(&raw1,0); low0=(*(f32*)&bits1);
-raw0=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0x50); bits0=__lwbrx(&raw0,0); numerator=(*(f32*)&bits0);
+value1[0]=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc); (*(u32*)&value1[1])=__lwbrx(&value1[0],0); low0=(*(f32*)&(*(u32*)&value1[1]));
+value0[0]=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0x50); (*(u32*)&value0[1])=__lwbrx(&value0[0],0); numerator=(*(f32*)&(*(u32*)&value0[1]));
 M2C_FIELD(arg0,f32*,0x50)=numerator/low0;
-while((raw2=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc),bits2=__lwbrx(&raw2,0), (sample=(*(f32*)&bits2),M2C_FIELD(arg0,f32*,0x50)*sample))<lbl_80571010) M2C_FIELD(arg0,f32*,0x50)+=lbl_8057100C;
+while((value2[0]=M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),f32*,0xc),(*(u32*)&value2[1])=__lwbrx(&value2[0],0), (sample=(*(f32*)&(*(u32*)&value2[1])),M2C_FIELD(arg0,f32*,0x50)*sample))<lbl_80571010) M2C_FIELD(arg0,f32*,0x50)+=lbl_8057100C;
 
 M2C_FIELD(arg0,s32*,0x40)=(s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32*,0x10))+1;
 M2C_FIELD(arg0,s32*,0x38)=(s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void **,0x2c),u32*,0x14));
@@ -15171,21 +15182,20 @@ M2C_FIELD(arg0,s32*,0x90)=obj; if(!obj)goto fail;
 }
 M2C_FIELD(arg0,s32*,0x70)=fn_800241D8(M2C_FIELD(arg0,void **,0x28));
 if(!M2C_FIELD(arg0,s32*,0x70))goto fail;
-data=(u8*)arg0+0x5C;
-fn_8036EB8C(M2C_FIELD(lbl_805709A0,s32*,0x28),data,(u8*)arg0+0x60);
+fn_8036EB8C(M2C_FIELD(lbl_805709A0,s32*,0x28),(u8*)arg0+0x5C,(u8*)arg0+0x60);
 
 data=M2C_FIELD(arg0,void **,0x2c);
-raw3=M2C_FIELD(data,f32*,0x28); bits3=__lwbrx(&raw3,0);
-M2C_FIELD(arg0,f32*,0x54)=(*(f32*)&bits3)*lbl_80571014;
-raw5=M2C_FIELD(data,f32*,0x2c); bits5=__lwbrx(&raw5,0); low5=(*(f32*)&bits5);
-raw4=M2C_FIELD(data,f32*,0x28); bits4=__lwbrx(&raw4,0); upper5=(*(f32*)&bits4);
+value3[0]=M2C_FIELD(data,f32*,0x28); (*(u32*)&value3[1])=__lwbrx(&value3[0],0);
+M2C_FIELD(arg0,f32*,0x54)=(*(f32*)&(*(u32*)&value3[1]))*lbl_80571014;
+value5[0]=M2C_FIELD(data,f32*,0x2c); (*(u32*)&value5[1])=__lwbrx(&value5[0],0); low5=(*(f32*)&(*(u32*)&value5[1]));
+value4[0]=M2C_FIELD(data,f32*,0x28); (*(u32*)&value4[1])=__lwbrx(&value4[0],0); upper5=(*(f32*)&(*(u32*)&value4[1]));
 M2C_FIELD(arg0,f32*,0x58)=(upper5-low5)/(lbl_80571018*(f32)((s32)SwapU32Ld_8002D3C4(&M2C_FIELD(data,u32*,0x14))));
-raw7=M2C_FIELD(data,f32*,0x58); bits7=__lwbrx(&raw7,0); low7=(*(f32*)&bits7);
-raw6=M2C_FIELD(data,f32*,0x5c); bits6=__lwbrx(&raw6,0); upper7=(*(f32*)&bits6);
+value7[0]=M2C_FIELD(data,f32*,0x58); (*(u32*)&value7[1])=__lwbrx(&value7[0],0); low7=(*(f32*)&(*(u32*)&value7[1]));
+value6[0]=M2C_FIELD(data,f32*,0x5c); (*(u32*)&value6[1])=__lwbrx(&value6[0],0); upper7=(*(f32*)&(*(u32*)&value6[1]));
 M2C_FIELD(arg0,f32*,0x64)=upper7-low7;
-raw9=M2C_FIELD(data,f32*,0x60); bits9=__lwbrx(&raw9,0); low9=(*(f32*)&bits9);
-raw8=M2C_FIELD(data,f32*,0x64); bits8=__lwbrx(&raw8,0);
-M2C_FIELD(arg0,f32*,0x68)=(high=(*(f32*)&bits8))-low9;
+value9[0]=M2C_FIELD(data,f32*,0x60); (*(u32*)&value9[1])=__lwbrx(&value9[0],0); low9=(*(f32*)&(*(u32*)&value9[1]));
+value8[0]=M2C_FIELD(data,f32*,0x64); (*(u32*)&value8[1])=__lwbrx(&value8[0],0);
+M2C_FIELD(arg0,f32*,0x68)=(high=(*(f32*)&(*(u32*)&value8[1])))-low9;
 fn_8002576C(arg0,high);
 return;
 fail:
