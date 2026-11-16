@@ -1577,7 +1577,7 @@ s32 fn_802BECB0(void) {
 #pragma global_optimizer reset
 #pragma fp_contract off
 #pragma function_align 4
-#pragma opt_propagation on
+#pragma opt_propagation off
 #pragma opt_common_subs off
 typedef struct Work802BEE30 {
  u8 pad[0x400];
