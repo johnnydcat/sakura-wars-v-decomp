@@ -155,13 +155,16 @@ static inline void GXSetDrawDone80313320(void) {
     extern void *__GXData;
     extern u8 lbl_80570610;
     M2C_UNK level;
+    void *gx;
 
     level = OSDisableInterrupts();
     *(volatile u8 *)0xCC008000 = 0x61;
+    gx = __GXData;
     *(volatile u32 *)0xCC008000 = 0x45000002;
-    GXFlush80313320(__GXData);
+    GXFlush80313320(gx);
     lbl_80570610 = 0;
     OSRestoreInterrupts(level);
+    M2C_FIELD(gx, u16 *, 2) = 0;
 }
 #pragma pop
 #pragma push
