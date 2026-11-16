@@ -4344,14 +4344,15 @@ void * fn_80122BE0(void *arg0);
 extern "C" void fn_80122C2C(void *arg0);
 
 #pragma cplusplus off
-static const ActorPresetTable5 tbl0 = {
+const ActorPresetTable5 lbl_803BDAA0[1] = {{
     {{1000, 0, 0.0f, 0.0f, 550.0f, 0, 0},
      {2000, 0, 0.0f, 0.0f, 75.0f, 0, 0},
      {4000, 0, 0.0f, 500.0f, 650.0f, 0, 0},
      {5000, 0, 0.0f, 700.0f, 650.0f, 0, 0},
      {7000, 0, 0.0f, -300.0f, 600.0f, 0, 0}},
     0,
-};
+}};
+#define tbl0 lbl_803BDAA0[0]
 static const ActorPreset tbl1[52] = {
     {1002, 1, -30.0f, -50.0f, 15.0f, 0, 0x4000},
     {1003, 1, 40.0f, -30.0f, -15.0f, 0, 0x471C},
