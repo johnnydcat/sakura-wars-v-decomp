@@ -922,8 +922,8 @@ void fn_8029A710(void *arg0, s32 arg1) {
     void SetRemoteOutVolume__Q44nw4r3snd6detail5VoiceFif(s32, s32, f32);
     void SoundStop(void *);
     extern const f32 lbl_80575040, lbl_80575044, lbl_80575048, lbl_8057504C, lbl_80575050;
-    f32 pos[3];
-    f32 scale[4];
+    struct { f32 x,y,z; } pos;
+    struct { f32 x,y,z,w; } scale;
     f32 fade;
     f32 vol;
     f32 pan;
@@ -1020,12 +1020,13 @@ void fn_8029A710(void *arg0, s32 arg1) {
     mode.v = M2C_FIELD(arg0, u8 *, 0x3C);
     f24 = lbl_80575040;
     f24 += M2C_FIELD(arg0, f32 *, 0x60);
-    for (i = 0; i < 3; i++) {
-        pos[i] = ((f32 *)((u8 *)arg0 + 0x64))[i] + lbl_80575040;
-    }
-    for (i = 0; i < 4; i++) {
-        scale[i] = ((f32 *)((u8 *)arg0 + 0x70))[i] * lbl_80575044;
-    }
+    pos.x = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x64);
+    pos.y = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x68);
+    pos.z = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x6C);
+    scale.x = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x70);
+    scale.y = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x74);
+    scale.z = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x78);
+    scale.w = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x7C);
     if (arg1 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
             max = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -1061,10 +1062,10 @@ void fn_8029A710(void *arg0, s32 arg1) {
     SetMainOutVolume__Q44nw4r3snd6detail5VoiceFf(M2C_FIELD(arg0, s32 *, 0xD0), f25);
     SetMainSend__Q44nw4r3snd6detail5VoiceFf(M2C_FIELD(arg0, s32 *, 0xD0), f24);
     for (i = 0; i < 3; i++) {
-        SetFxSend__Q44nw4r3snd6detail5VoiceFQ34nw4r3snd6AuxBusf(M2C_FIELD(arg0, s32 *, 0xD0), i, pos[i]);
+        SetFxSend__Q44nw4r3snd6detail5VoiceFQ34nw4r3snd6AuxBusf(M2C_FIELD(arg0, s32 *, 0xD0), i, ((f32 *)&pos)[i]);
     }
     for (i = 0; i < 4; i++) {
-        SetRemoteOutVolume__Q44nw4r3snd6detail5VoiceFif(M2C_FIELD(arg0, s32 *, 0xD0), i, scale[i]);
+        SetRemoteOutVolume__Q44nw4r3snd6detail5VoiceFif(M2C_FIELD(arg0, s32 *, 0xD0), i, ((f32 *)&scale)[i]);
     }
 }
 #pragma cplusplus reset
@@ -1333,16 +1334,22 @@ cur->notify(begin,end);
 #pragma global_optimizer on
 #pragma opt_propagation off
 #pragma global_optimizer on
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma push
+#pragma opt_propagation reset
+#pragma global_optimizer reset
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
-s32 fn_802A7B20(void);
-M2C_UNK fn_803519D0(s32);
-M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
-fn_803519D0(fn_802A7B20()+0x354);
+OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
-fn_80351AB0(fn_802A7B20()+0x354);
+OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 }
+#pragma pop
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
@@ -2836,13 +2843,15 @@ static inline void AlarmOwner_Finish(AlarmOwner *owner) {
     owner->unk7 = 0;
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_802C5460(s32);
     s32 fn_802C54F0(s32, void *, s32);
     M2C_UNK fn_802BF754(void *, s32, void *, s32, void *);
-    void OSCancelAlarm(void *);
+    void fn_8034B0C0(void *);
     M2C_UNK OSSetAlarm(void *, s64, void *);
     u64 OSGetTime();
     void fn_8029EF20(s32);
@@ -2852,6 +2861,8 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 empty;
     s32 *p;
     s32 level;
+    s32 stopLevel;
+    s32 zero;
     s32 start;
     s32 stop;
     s32 active;
@@ -2885,28 +2896,28 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
         stop = 1;
     }
     if (active) {
-        const s32 savedLevel = OSDisableInterrupts();
-        level = savedLevel;
+        level = OSDisableInterrupts();
         if (fn_802C5460(M2C_FIELD(arg0, s32 *, 0x34)) == 0) {
             OSRestoreInterrupts(level);
             return;
         }
+        zero = 0;
         empty = arg0->flags[3] == 0;
-        arg0->flags[3] = 0;
+        arg0->flags[3] = zero;
         fn_802BF754(arg0->pad14, empty, arg1, 0x28, buf);
         if (fn_802C54F0(M2C_FIELD(arg0, s32 *, 0x34), buf, 0x14) != 0) {
             arg0->unk10 = 1;
-            arg0->unk8 = 0;
-            arg0->flags[1] = 0;
-            arg0->flags[2] = 0;
-            OSCancelAlarm(arg0->alarm0);
-            M2C_FIELD(arg0, u8 *, 6) = 0;
-            OSCancelAlarm(arg0->alarm1);
-            M2C_FIELD(arg0, volatile u8 *, 7) = 0;
-            arg0->flags[6] = 0;
-            arg0->flags[1] = 0;
+            arg0->unk8 = zero;
+            arg0->flags[1] = zero;
+            arg0->flags[2] = zero;
+            fn_8034B0C0(arg0->alarm0);
+            M2C_FIELD(arg0, u8 *, 6) = zero;
+            fn_8034B0C0(arg0->alarm1);
+            M2C_FIELD(arg0, volatile u8 *, 7) = zero;
+            arg0->flags[6] = zero;
+            arg0->flags[1] = zero;
             arg0->flags[2] = 1;
-            arg0->flags[7] = 0;
+            arg0->flags[7] = zero;
             OSRestoreInterrupts(level);
             return;
         }
@@ -2919,19 +2930,20 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
             M2C_FIELD(arg0, u64 *, 0xA0) = OSGetTime();
             M2C_FIELD(arg0, u8 *, 6) = 1;
         }
-        OSCancelAlarm(arg0->alarm1);
+        fn_8034B0C0(arg0->alarm1);
         M2C_FIELD(arg0, u8 *, 7) = 0;
         OSRestoreInterrupts(level);
     }
     if (stop) {
-        level = OSDisableInterrupts();
+        stopLevel = OSDisableInterrupts();
         M2C_FIELD(arg0, u8 *, 7) = 1;
-        OSCancelAlarm(arg0->alarm1);
+        fn_8034B0C0(arg0->alarm1);
         OSSetAlarm(arg0->alarm1, *(u32 *)0x800000F8 / 4, fn_8029EF70);
-        OSRestoreInterrupts(level);
+        OSRestoreInterrupts(stopLevel);
     }
     arg0->flags[1] = active;
 }
+#pragma pop
 #pragma pop
 void fn_8029EC30(s32 arg0, s32 arg1) {
     void *fn_8029EFE0(void);
@@ -3302,14 +3314,17 @@ return (s32)arg0;
 #pragma scheduling reset
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
-#pragma opt_lifetimes off
+#pragma push
+#pragma opt_strength_reduction off
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
+    s32 zero;
     s32 i;
+    s32 fill;
 
     fn_80298900();
     value1 = lbl_805750E8;
@@ -3328,14 +3343,16 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s8 *, 0xE9) = 0x40;
     M2C_FIELD(arg0, s32 *, 0xF0) = arg2;
     M2C_FIELD(arg0, f32 *, 0xD8) = value2;
+    fill = -1;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
+        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = fill;
     }
+    fill = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = fill;
     }
 }
-#pragma opt_lifetimes reset
+#pragma pop
 #pragma opt_common_subs reset
 #pragma opt_common_subs reset
 #pragma opt_common_subs reset
