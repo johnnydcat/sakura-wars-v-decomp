@@ -321,7 +321,7 @@ void fn_8039CEF4(f32, f32, f32, f32);
 #pragma always_inline on
 #pragma global_optimizer off
 static inline void SetParticleVec4914D0(Vec4_803922EC *out,f32 x,f32 y,f32 z,f32 w) { out->x=x;out->y=y;out->z=z;out->w=w; }
-static inline void InitParticle914D0(void *arg0,u8 *start,u8 *end,s32 count,f32 v9c,s32 a84,s32 a80,s32 a74,f32 v70,f32 v6c,f32 v68,f32 v64,f32 v60,s32 v5c,s32 v58,f32 v54,f32 v50,f32 v4c,f32 v48,f32 v44,f32 v40,f32 v3c,f32 v38,f32 v34,f32 v30,s32 a2c,f32 v28,f32 v24,f32 v20,f32 v1c,f32 v18,s32 a14,f32 v10,f32 vc,f32 v8,f32 v4) {
+static inline void InitParticle914D0(void *arg0,u8 *start,u8 *end,s32 count,f32 v9c,s32 a84,s32 a80,s32 a74,f32 v70,f32 v6c,f32 v68,f32 v64,f32 v60,f32 v5c,f32 v58,f32 v54,f32 v50,f32 v4c,f32 v48,f32 v44,f32 v40,f32 v3c,f32 v38,f32 v34,f32 v30,s32 a2c,f32 v28,f32 v24,f32 v20,f32 v1c,f32 v18,s32 a14,f32 v10,f32 vc,f32 v8,f32 v4) {
 extern const f32 lbl_80575984;
 M2C_FIELD(arg0,void**,0)=start;M2C_FIELD(arg0,void**,8)=end;M2C_FIELD(arg0,s32*,0xC)=0;M2C_FIELD(arg0,s32*,4)=count;
  SetParticleVec4914D0((Vec4_803922EC*)((u8*)arg0+0x10),v4,v8,vc,v10);
@@ -2126,7 +2126,7 @@ if(!M2C_FIELD(arg0,void **,12) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,
 if(!M2C_FIELD(arg0,void **,16) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,144)) flags&=~4096U;
 if(!M2C_FIELD(arg0,void **,24) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,180)) flags&=~8192U;
 if(!M2C_FIELD(arg0,void **,40) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,72)) flags&=~1024U;
-weights=(f32*)arg2+slot;
+weights=(f32*)((u8*)arg2+slot*4);
 m200=flags&512; src16=src*16; dst16=dst*16; m100=flags&256; m800=flags&0x800; dst4=dst*4; src4=src*4; m1000=flags&4096; src8=src*8; dst8=dst*8; m2000=flags&8192;
 off16=0;off4=0;off8=0;
 for(i=0;i<count;i++) {
