@@ -9832,7 +9832,6 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
-    return;
 }
 #pragma pop
 #pragma pop
@@ -9882,7 +9881,8 @@ s32 fn_802869F0(void *arg0) {
 #pragma push
 #pragma dont_inline off
 static inline s32 CriRoundEven937F8(s32 v) {
-    return (((u32) v >> 31) + v) & ~1;
+    v += (u32) v >> 31;
+    return v & ~1;
 }
 #pragma pop
 
@@ -9890,7 +9890,7 @@ static inline s32 CriRoundEven937F8(s32 v) {
 #pragma cplusplus off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
-#pragma opt_propagation off
+#pragma push
 #pragma opt_lifetimes off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
@@ -9916,8 +9916,7 @@ void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x24) = v;
     M2C_FIELD(arg0, s32 *, 0x2C) = vh;
 }
-#pragma opt_lifetimes reset
-#pragma opt_propagation reset
+#pragma pop
 #pragma opt_propagation reset
 
 #pragma push
@@ -10225,6 +10224,7 @@ s32 fn_80287828(void) {
 void fn_80287830(void);
 #pragma cplusplus reset
 #pragma push
+#pragma global_optimizer on
 #pragma peephole off
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
@@ -10235,11 +10235,9 @@ void fn_80287830(void) {
     void fn_80287C70(void);
     Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
-    u8 *tbl;
 
     if (p->unk0 < 1) {
-        tbl = lbl_803D2460;
-        p->unk8 = tbl;
+        p->unk8 = lbl_803D2460;
         memset(&p->unk10, 0, 0x528);
         q = &p->unk10;
         q->unk4 = 8;
