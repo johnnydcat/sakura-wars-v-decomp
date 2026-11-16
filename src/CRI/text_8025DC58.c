@@ -5553,7 +5553,6 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
 #undef AVG_PK
 #undef AVG_CL
 }
-#pragma peephole reset
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
 
