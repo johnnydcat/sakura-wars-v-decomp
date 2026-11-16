@@ -2923,29 +2923,30 @@ extern "C" f32 fn_80377790(const f32 *p,const f32 *q,f32 *arg2) {
 
 #pragma push
 #pragma opt_propagation off
-f32 fn_803778A8(const f32 *arg0, const f32 *arg1, CollVec4 *out) {
+f32 fn_803778A8(const void *arg0, const f32 *arg1, CollVec4 *out) {
 f32 fn_8039DF18(f32);
 extern const f32 lbl_805757B4, lbl_805757BC;
+const CollVec4 *pos = (const CollVec4 *)arg0;
 f32 dir[4], delta[4], point[4];
 f32 length, distance;
 f32 nx, ny, nz, dx, dy, dz;
 length=fn_8039DF20(arg1[4]*arg1[4]+arg1[5]*arg1[5]+arg1[6]*arg1[6]);
 nz=arg1[6]/length; ny=arg1[5]/length; nx=arg1[4]/length;
 dir[0]=nx; dir[1]=ny; dir[2]=nz; dir[3]=lbl_805757B4;
-dz=arg0[2]-arg1[2]; dx=arg0[0]-arg1[0]; dy=arg0[1]-arg1[1];
+dz=pos->z-arg1[2]; dx=pos->x-arg1[0]; dy=pos->y-arg1[1];
 delta[0]=dx; delta[1]=dy; delta[2]=dz; delta[3]=lbl_805757B4;
 distance=__fabsf(dir[0]*delta[0]+dir[1]*delta[1]+dir[2]*delta[2]);
 if(out) {
-point[0]=dir[0]*distance+arg0[0]; point[1]=dir[1]*distance+arg0[1]; point[2]=dir[2]*distance+arg0[2]; point[3]=lbl_805757B4;
+point[0]=dir[0]*distance+pos->x; point[1]=dir[1]*distance+pos->y; point[2]=dir[2]*distance+pos->z; point[3]=lbl_805757B4;
 if(fn_8039DF18(arg1[4]*(point[0]-arg1[0])+arg1[5]*(point[1]-arg1[1])+arg1[6]*(point[2]-arg1[2]))<lbl_805757BC) {
 f32 w,x,y,z;
 z=point[2]; y=point[1]; x=point[0]; w=lbl_805757B4;
 out->x=x; out->y=y; out->z=z; out->w=w;
 } else {
 f32 z,y,x;
-z=-dir[2]*distance+arg0[2];
-y=-dir[1]*distance+arg0[1];
-x=-dir[0]*distance+arg0[0];
+z=-dir[2]*distance+pos->z;
+y=-dir[1]*distance+pos->y;
+x=-dir[0]*distance+pos->x;
 out->w=lbl_805757B4;
 out->y=y;
 out->x=x;
@@ -6411,12 +6412,12 @@ f32 a[3], b[3], c[3];
 const f32 *p=src;
 f32 *ap=a, *bp=b, *cp=c;
 int i;
-f32 zero,c1,b1,b1t,twoYY,b0,fourX,k4,cross,k1,a1,twoX,k3,a0,t,k2,yy,xx;
+f32 zero,c1,b1,b1t,twoYY,b0,fourX,k4,cross,k3,a1,twoX,k1,a0,t,k2,yy,xx;
 zero=0.0f; k4=-4.0f; k3=-2.0f; k1=1.0f; k2=2.0f;
 yy=y*y; xx=x*x; twoYY=k2*yy; twoX=k2*x; fourX=k4*x;
-t=xx-k2*x; cross=twoX*y+yy; b1t=fourX*y-twoYY;
+t=xx-k2*x; a0=k1+t; a1=k3*xx+twoX; cross=twoX*y+yy; b1t=fourX*y-twoYY;
 b0=cross-k2*y; b1=k2*y+b1t;
-a0=k1+t; a1=k3*xx+twoX; c1=k4*yy;
+c1=k4*yy;
 a[2]=xx; b[2]=cross; a[0]=a0; a[1]=a1;
 b[0]=b0; b[1]=b1; c[0]=twoYY; c[1]=c1; c[2]=twoYY;
 dst[0]=zero; dst[1]=zero; dst[2]=zero;
@@ -6435,6 +6436,7 @@ dst[2]=d2; dst[6]=d6; dst[10]=d10;
 }
 dst[15]=src[3];
 }
+#pragma optimization_level reset
 #pragma optimization_level reset
 
 #pragma dont_inline off
@@ -6624,7 +6626,7 @@ f32 fn_8037E5C4(f32 arg0, f32 arg1, f32 arg2) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation on
 void fn_8037E640(void *arg0, void *arg1, void *arg2, void *arg3) {
 f32 minusBias,plusBias;
 f32 temp_f12_2,a,b,c,d,g,h,i,j,k,l,m,one,dx,dy,temp_f0,temp_f1,temp_f2,temp_f3,var_f4,var_f5,temp_f1b;
@@ -7417,6 +7419,29 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
 #pragma optimization_level 4
 #pragma global_optimizer off
 #pragma peephole off
+#pragma opt_common_subs off
+#pragma optimization_level 4
+#pragma global_optimizer off
+#pragma peephole off
+#pragma optimization_level 4
+#pragma global_optimizer off
+#pragma peephole off
+#pragma optimization_level 4
+#pragma global_optimizer off
+#pragma opt_propagation off
+#pragma peephole off
+#pragma optimization_level 4
+#pragma global_optimizer off
+#pragma peephole off
+#pragma optimization_level 4
+#pragma global_optimizer off
+#pragma peephole off
+#pragma optimization_level 4
+#pragma global_optimizer off
+#pragma peephole off
+#pragma optimization_level 4
+#pragma global_optimizer off
+#pragma peephole on
 #pragma opt_common_subs off
 #pragma optimization_level 4
 #pragma global_optimizer off
@@ -9075,12 +9100,12 @@ void fn_80382E20(void *arg0) {
 
 #pragma push
 #pragma scheduling 7400
+#pragma opt_propagation off
 void *fn_80382E3C(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
 Param80382E3C s;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
-s32 zero;
 if(!arg1 || !arg0)return NULL;
 if(!arg2)arg2=lbl_8056B760;
 v0=M2C_FIELD(arg0,s32*,0);
@@ -9095,7 +9120,6 @@ v8=M2C_FIELD(arg0,s32*,32);
 v9=M2C_FIELD(arg0,s32*,36);
 v10=M2C_FIELD(arg0,s32*,40);
 v11=M2C_FIELD(arg0,s32*,44);
-zero=0;
 *(volatile s32*)&s.count=arg1;
 *(volatile s32*)&s.fields[0]=v0;
 *(volatile s32*)&s.fields[1]=v1;
@@ -9110,11 +9134,11 @@ zero=0;
 *(volatile s32*)&s.fields[10]=v10;
 *(volatile s32*)&s.fields[11]=v11;
 *(void*volatile*)&s.param=arg2;
-*(volatile s32*)&s.zero2=zero;
-*(volatile s32*)&s.zero1=zero;
+*(volatile s32*)&s.zero2=0;
+*(volatile s32*)&s.zero1=0;
 *(void*volatile*)&s.a=lbl_80439B38;
 *(void*volatile*)&s.b=lbl_8056B740;
-*(void*volatile*)&s.result=(void*)zero;
+*(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
