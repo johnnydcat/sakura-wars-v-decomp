@@ -8370,6 +8370,9 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
+#pragma push
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
 #pragma use_lmw_stmw on
 s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  s32 fn_80245058(s32,s32,s32,s32);
@@ -8394,7 +8397,6 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  }
  return result;
 }
-#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma pop
 #pragma cplusplus off
@@ -10631,8 +10633,8 @@ void fn_80249358(void) {
 }
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
-static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
-    OSCreateThread(th, fn, 0, stack + size, size, prio, 1);
+static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
+    OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
 }
 static inline volatile s32 *CriSettings802494A4(void) {
     extern volatile s32 lbl_80462198[];
@@ -10744,7 +10746,7 @@ void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        settings = (s32 *)((u8 *)base + 0x10);
+        settings = (s32 *)lbl_80462198 + 4;
         if (arg0 == 0) {
             settings[5] = 0x10;
             base[4] = 1;
