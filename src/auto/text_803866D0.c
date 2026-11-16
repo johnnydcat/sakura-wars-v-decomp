@@ -276,7 +276,6 @@ void fn_8039EF84(s32, s32, f32, f32);
 typedef struct { f32 x, y, z, u, v; u32 c; } Vertex8039318C;
 typedef struct { f32 x, y, z; } Vec8039318C;
 typedef struct { f32 x, y, z, w; } Vec4_803922EC;
-typedef struct Srt8038E078 { f32 px, py, pz, pad0; f32 qx, qy, qz, qw; f32 sx, sy, sz, pad1; } Srt8038E078;
 static inline void CopyBytes80392E38(u8 *dst, const u8 *src, s32 n) { s32 i; for (i = 0; i < n; i++) dst[i] = src[i]; }
 static inline void CopyBytesR80392E38(const u8 *src, u8 *dst, s32 n) { s32 i; for (i = 0; i < n; i++) dst[i] = src[i]; }
 static inline void Vec8039318C_Set(f32 *v, f32 x, f32 y, f32 z) { v[0]=x; v[1]=y; v[2]=z; }
