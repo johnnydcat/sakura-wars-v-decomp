@@ -4261,11 +4261,10 @@ u8 *fn_8023ED88(void) {
     W8023ED88 *p;
 
     p = (W8023ED88 *)lbl_804552B8;
-    t = p[0];
-    p[0] = t;
+    t.v = p->v;
+    p->v = t.v;
     memset(lbl_80456278, 0, 0x100);
-    p[1].v = 0;
-    p[2].v = 0;
+    p[2].v = p[1].v = 0;
     memset(&p[3], 0, 0xC);
     return lbl_80411EE8;
 }
@@ -4969,7 +4968,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -7061,7 +7060,7 @@ u8 sp88[64],sp48[64],sp8[64];
 u8 *message;
 CriRingBuffer42DE4 *state=(CriRingBuffer42DE4*)arg0;
 s32 size,available,limit;
-s32 oldAvailable,remainder,capacity,newPosition;
+s32 oldAvailable,capacity,newPosition,remainder;
 void (*cb)(s32,s32);
 struct { s32 v; } oldTotal;
 if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);fn_80244D04(sp88);return;}
@@ -9661,7 +9660,7 @@ h = M2C_FIELD(p, s32 *, 8);
 if (h != 0) {
 end = M2C_FIELD(arg0, s32 *, 0x18) * 2;
 addr = M2C_FIELD(p, u32 *, 0x10) + 0x80000000;
-end = end + addr - 2;
+end = (end - 2) + addr;
 current = addr + arg1;
 cmd[0] = one;
 cmd[1] = ten;
