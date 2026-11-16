@@ -767,7 +767,7 @@ config.libs = [
             Object(NonMatching, "RVL_SDK/dvd/dvd_80308E30.c", cflags=cflags_rvl),
             Object(Matching, "RVL_SDK/dvd/dvdqueue.c", cflags=cflags_rvl),
             Object(NonMatching, "RVL_SDK/text_80309440.c"),
-            Object(NonMatching, "RVL_SDK/dvd/dvdidutils.c", cflags=cflags_rvl),
+            Object(Matching, "RVL_SDK/dvd/dvdidutils.c", cflags=cflags_rvl),
             Object(NonMatching, "RVL_SDK/text_80309F50.c"),
             Object(NonMatching, "RVL_SDK/dvd/dvdDeviceError.c", cflags=cflags_rvl),
             Object(NonMatching, "RVL_SDK/dvd/dvd_broadway.c", cflags=cflags_rvl),
