@@ -3531,6 +3531,8 @@ void fn_80238790(f32 *in, f32 *c, f32 *out);
 void fn_80238790(f32 *in, f32 *c, f32 *out);
 #pragma cplusplus reset
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
+    struct {f32 v;} accum;
+    struct {f32 v;} result;
     f32 *base = c;
     f32 *lo = out;
     f32 *hi = out + 32;
@@ -3538,8 +3540,6 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *hi2 = out + 63;
     s32 i;
     f32 total;
- struct {f32 v;} accum;
-    struct {f32 v;} result;
 
 #define DOT32(a, b) \
     accum.v = a[0]*b[0]; accum.v += a[1]*b[1]; accum.v += a[2]*b[2]; accum.v += a[3]*b[3]; accum.v += a[4]*b[4]; accum.v += a[5]*b[5]; accum.v += a[6]*b[6]; accum.v += a[7]*b[7]; \
@@ -4314,9 +4314,10 @@ void fn_8023A540(void) {
     void fn_8023BF84(void);
     extern s32 lbl_80454C08[];
     extern const s32 lbl_803CC728[];
-    s32 spC = lbl_803CC728[0];
-    s32 sp8 = lbl_803CC728[0];
+    s32 spC, sp8;
 
+    spC = lbl_803CC728[0];
+    sp8 = lbl_803CC728[0];
     if (lbl_80454C08[0] == 0) {
         fn_8023B088(&spC, &sp8);
         fn_8023BF6C(spC, sp8);
@@ -5312,12 +5313,23 @@ void fn_8023C20C(s32 arg0) {
     }
 }
 #pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CriSetFlag8023C349(s32 v, void *h) { M2C_FIELD(h, u8 *, 0x349) = v; }
+#pragma pop
+#pragma push
 #pragma scheduling 604
 #pragma cplusplus off
 s32 fn_8023C3CC(s32 arg0);
 #pragma cplusplus reset
 #pragma cplusplus off
 s32 fn_8023C3CC(s32 arg0);
+#pragma cplusplus reset
+#pragma push
+#pragma scheduling 604
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
 #pragma cplusplus reset
 s32 fn_8023C3CC(s32 arg0) {
  s32 fn_8023B5D8(void *);
@@ -5336,10 +5348,10 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- self[0x349]=1;
- M2C_FIELD(self,s32 *,0x34C)=0;
- return 0;
+ M2C_FIELD(self,u8 *,0x349)=1;
+ return M2C_FIELD(self,s32 *,0x34C)=0;
 }
+#pragma pop
 #pragma pop
 
 #pragma dont_inline off
