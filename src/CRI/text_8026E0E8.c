@@ -9069,7 +9069,7 @@ s32 fn_80275098(void *arg0) {
     void fn_802709C0(s32, s32, s32);
     s32 fn_802709D8(s32, s32);
     void fn_80270A2C(void *, s32 *, s32 *);
-    s64 fn_80270B2C(s32, u32, u32);
+    s64 fn_80270B2C();
     s32 fn_80272890(void *);
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 fn_80272D98(void *);
