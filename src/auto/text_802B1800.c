@@ -23,6 +23,17 @@ static inline void UtRect_Normalize(UtRect_802B1800 *rect) {
     rect->top = FSelect(b - t, t, b);
     rect->bottom = FSelect(b - t, b, t);
 }
+static inline void UtRect_NormalizeB(UtRect_802B1800 *rect) {
+    f32 b = rect->bottom;
+    f32 r = rect->right;
+    f32 t = rect->top;
+    f32 l = rect->left;
+
+    rect->left = FSelect(r - l, l, r);
+    rect->right = FSelect(r - l, r, l);
+    rect->top = FSelect(b - t, t, b);
+    rect->bottom = FSelect(b - t, b, t);
+}
 typedef void Ret802B1200;
 #pragma cplusplus on
 struct WsdSource {
@@ -334,8 +345,8 @@ s32 fn_802B19E0(M2C_UNK arg0, s32 arg1, void *arg2) {
 #pragma peephole on
 #pragma opt_store_scheduling off
 extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
-    f32 GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *);
-    f32 GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *);
+    f32 fn_802B3220(void *);
+    f32 fn_802B3280(void *);
     f32 fn_802B3840(void *);
     f32 temp_f31;
     f32 temp_f30;
@@ -359,18 +370,25 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(temp_r30, f32 *, 0x2C);
         {
             f32 y = M2C_FIELD(temp_r30, f32 *, 0x30);
-            M2C_FIELD(arg1, f32 *, 0xC) = y + GetFontHeight__Q34nw4r2ut10CharWriterCFv(M2C_FIELD(arg3, void **, 0));
+            M2C_FIELD(arg1, f32 *, 0xC) = y + fn_802B3280(M2C_FIELD(arg3, void **, 0));
         }
         {
-            f32 b, r, t, l;
+            f32 dt;
+            f32 dl;
+            f32 b;
+            f32 r;
+            f32 t;
+            f32 l;
             b = M2C_FIELD(arg1, f32 *, 0xC);
             t = M2C_FIELD(arg1, f32 *, 4);
             l = M2C_FIELD(arg1, f32 *, 0);
             r = M2C_FIELD(arg1, f32 *, 8);
-            M2C_FIELD(arg1, f32 *, 4) = FSelect(b - t, t, b);
-            M2C_FIELD(arg1, f32 *, 0) = FSelect(r - l, l, r);
-            M2C_FIELD(arg1, f32 *, 8) = FSelect(r - l, r, l);
-            M2C_FIELD(arg1, f32 *, 0xC) = FSelect(b - t, b, t);
+            dt = b - t;
+            dl = r - l;
+            M2C_FIELD(arg1, f32 *, 4) = FSelect(dt, t, b);
+            M2C_FIELD(arg1, f32 *, 0) = FSelect(dl, l, r);
+            M2C_FIELD(arg1, f32 *, 8) = FSelect(dl, r, l);
+            M2C_FIELD(arg1, f32 *, 0xC) = FSelect(dt, b, t);
         }
         return 3;
     case 9:
@@ -382,7 +400,7 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
             if (M2C_FIELD(temp_r31, u8 *, 0x43) != 0) {
                 var_f1 = M2C_FIELD(temp_r31, f32 *, 0x44);
             } else {
-                var_f1 = GetFontWidth__Q34nw4r2ut10CharWriterCFv(temp_r31);
+                var_f1 = fn_802B3220(temp_r31);
             }
             {
                 f32 period = (f32) temp_r30_2 * var_f1;
@@ -398,17 +416,24 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
         }
         M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(temp_r29, f32 *, 0x2C);
         M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(temp_r29, f32 *, 0x30);
-        M2C_FIELD(arg1, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 4) + GetFontHeight__Q34nw4r2ut10CharWriterCFv(temp_r29);
+        M2C_FIELD(arg1, f32 *, 0xC) = M2C_FIELD(arg1, f32 *, 4) + fn_802B3280(temp_r29);
         {
-            f32 b, r, t, l;
+            f32 dt;
+            f32 dl;
+            f32 b;
+            f32 r;
+            f32 t;
+            f32 l;
             b = M2C_FIELD(arg1, f32 *, 0xC);
             t = M2C_FIELD(arg1, f32 *, 4);
             l = M2C_FIELD(arg1, f32 *, 0);
             r = M2C_FIELD(arg1, f32 *, 8);
-            M2C_FIELD(arg1, f32 *, 0) = FSelect(r - l, l, r);
-            M2C_FIELD(arg1, f32 *, 8) = FSelect(r - l, r, l);
-            M2C_FIELD(arg1, f32 *, 4) = FSelect(b - t, t, b);
-            M2C_FIELD(arg1, f32 *, 0xC) = FSelect(b - t, b, t);
+            dt = b - t;
+            dl = r - l;
+            M2C_FIELD(arg1, f32 *, 0) = FSelect(dl, l, r);
+            M2C_FIELD(arg1, f32 *, 8) = FSelect(dl, r, l);
+            M2C_FIELD(arg1, f32 *, 4) = FSelect(dt, t, b);
+            M2C_FIELD(arg1, f32 *, 0xC) = FSelect(dt, b, t);
         }
         return 1;
     default:
@@ -557,10 +582,10 @@ s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
             t = M2C_FIELD(arg1, f32 *, 4);
             l = M2C_FIELD(arg1, f32 *, 0);
             r = M2C_FIELD(arg1, f32 *, 8);
-            M2C_FIELD(arg1, f32 *, 4) = __fsel(b - t, t, b);
-            M2C_FIELD(arg1, f32 *, 0) = __fsel(r - l, l, r);
-            M2C_FIELD(arg1, f32 *, 8) = __fsel(r - l, r, l);
-            M2C_FIELD(arg1, f32 *, 0xC) = __fsel(b - t, b, t);
+            M2C_FIELD(arg1, f32 *, 4) = FSelect(b - t, t, b);
+            M2C_FIELD(arg1, f32 *, 0) = FSelect(r - l, l, r);
+            M2C_FIELD(arg1, f32 *, 8) = FSelect(r - l, r, l);
+            M2C_FIELD(arg1, f32 *, 0xC) = FSelect(b - t, b, t);
         }
         return 3;
     case 9:
@@ -595,10 +620,10 @@ s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
             t = M2C_FIELD(arg1, f32 *, 4);
             l = M2C_FIELD(arg1, f32 *, 0);
             r = M2C_FIELD(arg1, f32 *, 8);
-            M2C_FIELD(arg1, f32 *, 0) = __fsel(r - l, l, r);
-            M2C_FIELD(arg1, f32 *, 8) = __fsel(r - l, r, l);
-            M2C_FIELD(arg1, f32 *, 4) = __fsel(b - t, t, b);
-            M2C_FIELD(arg1, f32 *, 0xC) = __fsel(b - t, b, t);
+            M2C_FIELD(arg1, f32 *, 0) = FSelect(r - l, l, r);
+            M2C_FIELD(arg1, f32 *, 8) = FSelect(r - l, r, l);
+            M2C_FIELD(arg1, f32 *, 4) = FSelect(b - t, t, b);
+            M2C_FIELD(arg1, f32 *, 0xC) = FSelect(b - t, b, t);
         }
         return 1;
     default:
