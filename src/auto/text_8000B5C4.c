@@ -13810,7 +13810,7 @@ s32 fn_80022970(void) {
 #pragma cplusplus off
 #pragma scheduling 750
 #pragma cplusplus off
-#pragma scheduling 750
+#pragma scheduling 7450
 Ret80022978 fn_80022978(arg0, arg1, arg2, arg3)
 void *arg0;
 void *arg1;
@@ -13837,6 +13837,7 @@ s32 arg3;
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
     return arg0;
 }
+#pragma scheduling 750
 
 #pragma dont_inline on
 M2C_UNK fn_80022A28(void *arg0, s32 arg1) {
