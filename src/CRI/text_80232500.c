@@ -3892,50 +3892,50 @@ void fn_80235B20(void *arg0)
   s32 count;
   s32 b;
   void *a;
+  s32 extent;
+  s32 t;
+  s32 end60;
   s32 ch;
+  s32 pos;
+  s32 last;
+  s32 cur;
+  s32 rem;
+  s32 first;
+  s32 base;
+  s32 size;
+
+  size = M2C_FIELD(arg0, s32 *, 0x58);
+  pos = M2C_FIELD(arg0, s32 *, 0x70);
+  base = M2C_FIELD(arg0, s32 *, 0x68);
+  end60 = M2C_FIELD(arg0, s32 *, 0x60);
+  ch = M2C_FIELD(arg0, s32 *, 0x50);
+  count = M2C_FIELD(arg0, s32 *, 0x4C);
+  cur = M2C_FIELD(arg0, s32 *, 0x6C);
+  t = (pos + size) - 1;
+  last = t / size;
+  rem = (size - 1) - (t % size);
+  first = ((size + (end60 - base)) - 1) / size;
+  count /= ch;
+  extent = first * size;
+  if ((last < first) && (((base + extent) - rem) < end60))
   {
-    s32 pos;
-    s32 end60;
-    s32 last;
-    struct { s32 value; } rem;
-    s32 cur;
-    s32 extent;
-    s32 first;
-    s32 base;
-    s32 size;
-    size = M2C_FIELD(arg0, s32 *, 0x58);
-    pos = M2C_FIELD(arg0, s32 *, 0x70);
-    base = M2C_FIELD(arg0, s32 *, 0x68);
-    end60 = M2C_FIELD(arg0, s32 *, 0x60);
-    ch = M2C_FIELD(arg0, s32 *, 0x50);
-    count = M2C_FIELD(arg0, s32 *, 0x4C);
-    rem.value = size - 1;
-    last = ((pos + size) - 1) / size;
-    first = ((size + (end60 - base)) - 1) / size;
-    rem.value -= ((pos + size) - 1) % size;
-    count /= ch;
-    cur = M2C_FIELD(arg0, s32 *, 0x6C);
-    extent = first * size;
-    if ((last < first) && (((base + extent) - rem.value) < (M2C_FIELD(arg0, s32 *, 0x60))))
-    {
-      first += 1;
-    }
-    if (pos < cur)
-    {
-      cur += rem.value;
-    }
-    if (count > (cur / size))
-    {
-      count = cur / size;
-    }
-    if (count > last)
-    {
-      count = last;
-    }
-    if (count > first)
-    {
-      count = first;
-    }
+    first += 1;
+  }
+  if (pos < cur)
+  {
+    cur += rem;
+  }
+  if (count > (cur / size))
+  {
+    count = cur / size;
+  }
+  if (count > last)
+  {
+    count = last;
+  }
+  if (count > first)
+  {
+    count = first;
   }
   if (ch == 2)
   {
