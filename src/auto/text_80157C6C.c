@@ -1297,6 +1297,7 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     Rot8015 base;
     Rot8015 sub;
     s32 angle;
+    s32 current;
     void *node;
     s32 offset;
     s32 i;
@@ -1312,9 +1313,10 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
         }
         angle = AngleFixed8015(self->rot + delta);
         node = self->nodes[12];
-        base.cur = M2C_FIELD(node, s32 *, 0xD4);
+        current = M2C_FIELD(node,s32*,0xD4);
         base.a = lbl_80573054;
         base.type = 1;
+        base.cur = current;
         base.angle = angle;
         base.b = speed;
         base.c = lbl_80573054;
