@@ -9658,7 +9658,7 @@ void fn_800FE830(void *arg0) {
     extern const f32 lbl_80572528, lbl_8057252C;
     M2C_UNK fn_803ABC68(void *);
     s32 fn_800FED50(void *);
-    void fn_800FED64();
+    void fn_800FED64(void *, s32);
     u32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, s32, s32, s32);
     M2C_UNK fn_801B27DC(void *, s32);
