@@ -81,6 +81,8 @@ typedef struct { TexSetupTriple v[4]; } TexSetupTable;
 typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
 typedef struct { TexSetupTable table; TexSetupTriple t80, t40, t20; s32 unk54; TexSetupTable defaults; } Data803DB500;
 extern const Data803DB500 lbl_803DB500;
+static inline TexSetupTable CopySetupTable942C4(const TexSetupTable *src) { return *src; }
+static inline TexSetupTriple CopySetupTriple942C4(const TexSetupTriple *src) { return *src; }
 extern u8 lbl_80439BB8[],lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
 extern s32 lbl_8056FB24,lbl_8056FB28,lbl_8056FB2C,lbl_8056FB30,lbl_80570AF8,lbl_80570B08,lbl_80570B0C;
 extern const f32 lbl_805758EC;
@@ -7279,7 +7281,7 @@ extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056EAF0[];
 extern u8 lbl_8056FBAC;
 
-    const Data803DB500 *src = &lbl_803DB500;
+    const u8 *data = (const u8*)&lbl_803DB500;
     TexSetupTable table, defaults;
     TexSetupTriple t80, t40, t20;
     TexSetupContext context;
@@ -7303,7 +7305,7 @@ extern u8 lbl_8056FBAC;
     u8 *temp_r28;
     u8 *temp_r5;
 
-    {const TexSetupTable *cursor=&src->table; table=*cursor++;}
+    {const TexSetupTable *cursor=(const TexSetupTable*)data; table=*cursor++;}
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -7311,11 +7313,11 @@ extern u8 lbl_8056FBAC;
         ctx->coord = fn_80393C0C(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x88));
         ctx->mapping = (u8*)&table + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) * 0xC);
         if ((u32)arg2==0x80) {
-t80=src->t80;ctx->settings=t80;} else if ((u32)arg2==0x40) {
-t40=src->t40;ctx->settings=t40;} else if ((u32)arg2==0x20) {
-t20=src->t20;ctx->settings=t20;} else {
+t80=*(const TexSetupTriple*)(data+0x30);ctx->settings=t80;} else if ((u32)arg2==0x40) {
+t40=*(const TexSetupTriple*)(data+0x3c);ctx->settings=t40;} else if ((u32)arg2==0x20) {
+t20=*(const TexSetupTriple*)(data+0x48);ctx->settings=t20;} else {
             temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
-            {const TexSetupTable *cursor=&src->defaults; defaults=*cursor++;}
+            {const TexSetupTable *cursor=(const TexSetupTable*)(data+0x58); defaults=*cursor++;}
             ctx->settings=*(TexSetupTriple*)temp_r28;
             if ((s32) arg2 == 0) {
                 ctx->settings.v[2] = 0x3C;
@@ -17471,7 +17473,8 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     s32 out[9]; u32 colWord,rowWord,maskWord,word;
     const u8 *src; u8 *dst; s32 *values;
     u32 hdr,low,mask;
-    s32 kind,num,valid,more,i,vn,vl,n;
+    s32 kind,valid,more,i,vn,vl,n;
+    u32 num;
     s32 k,cl;
     VifStateA9C20 *st;
     s32 bytes;
@@ -17506,9 +17509,8 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
 p=st->current; word=*(u32*)p; hdr=__lwbrx(&word,0);
 num=(hdr>>16)&255; st->kind=hdr&0x7F000000; st->immediate=hdr&65535;
 if(!num)num=256;
-kind=st->kind;
 st->num=num;
-switch(kind) {
+switch(kind=st->kind) {
 case 0: p+=4;goto success;
 case 0x01000000: low=st->immediate; st->cycleSet=1; st->cl=low&255; st->wl=(low>>8)&255; p+=4; goto success;
 case 33554432:p+=4;goto success;
