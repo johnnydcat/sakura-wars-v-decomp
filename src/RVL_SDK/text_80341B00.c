@@ -1262,14 +1262,13 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  M2C_FIELD(header,void**,12)=next;
  if(next) M2C_FIELD(next,void**,8)=header;else M2C_FIELD(arg0,void**,12)=header;
  }
-   return arg2;
-  }
+ return arg2;
+}
   #pragma pop
 
 #pragma pop
 #pragma opt_lifetimes off
 s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_80341B00(void *, void *, u32, u32, s32);
     struct {
         u8 pad[0x12];
         u16 rsv : 15;
