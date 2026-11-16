@@ -18772,11 +18772,10 @@ extern "C" s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
   n=fn_80142D30(map,x,y);
   if(n<0 || n>=M2C_FIELD(map,s32 *,0x48)) cell=0;
   else cell=(u8 *)M2C_FIELD(map,void **,0x4C)+n*16;
-  if(fn_80145B7C((void *const *)cell,M2C_FIELD(M2C_FIELD(arg0,void **,0x38),s32 *,0x45C),arg5,lbl_8056FF20)) return 1;
-  }
-  } return 0;
+   if(fn_80145B7C((void *const *)cell,M2C_FIELD(M2C_FIELD(arg0,void **,0x38),s32 *,0x45C),arg5,lbl_8056FF20)) return 1;
+ }
+ } return 0;
 }
-#pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
