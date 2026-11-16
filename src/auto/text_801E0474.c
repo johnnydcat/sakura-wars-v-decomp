@@ -2506,7 +2506,7 @@ extern "C" void fn_801E4890(void *arg0) {
     case 3:
         if (!(M2C_FIELD(M2C_FIELD(arg0,void**,0xAC),u32*,4)&0x20000000)) break;
         if(fn_801E9438(arg0,7)) {
-            s32 n; void *ctx;
+            long n; void *ctx;
             ctx=fn_801E61BC(arg0);
             if(!fn_801E0EAC(ctx)) break;
             fn_801E0EC4(ctx,fn_801EEED8(M2C_FIELD(arg0,s32*,0xB0)));
@@ -2540,9 +2540,10 @@ case 7:
  for(slot=(u8*)arg0,rec=(u8*)arg0,i=0;i<3;i++,slot+=4,rec+=36) if(M2C_FIELD(slot,void**,0xA0)&&M2C_FIELD(rec,s32*,0x48C)==-1) {p=M2C_FIELD(slot,void**,0xA0);if(p) {((VChild*)p)->destroy();M2C_FIELD(slot,void**,0xA0)=0;}}
  if(fn_801E9438(arg0,4)) {if(fn_801E9438(arg0,17)) fn_801E9400(arg0,17,0);break;}
  fn_801E9400(arg0,0,0);
- if(fn_801E9438(arg0,13)) {((void(*)(void*,s32))fn_801F0420)(M2C_FIELD(arg0,void**,0xB4),M2C_FIELD(arg0,s32*,0x468));M2C_FIELD(arg0,s32*,0x500)=8;break;}
- M2C_FIELD(arg0,s32*,0x500)=8;
+ if(fn_801E9438(arg0,13)) {((void(*)(void*,s32))fn_801F0420)(M2C_FIELD(arg0,void**,0xB4),M2C_FIELD(arg0,s32*,0x468));}
+ M2C_FIELD(arg0,s32*,0x500)=8;break;
 case 8:
+ M2C_FIELD(arg0,s32*,0x500)=8;
  if(!fn_801F0328(M2C_FIELD(arg0,void**,0xB4))) break;
  if(M2C_FIELD(arg0,s32*,0x468)==6) {if(!fn_801E9438(arg0,17)) fn_801EB238(arg0);fn_801EBB88(arg0);}
  fn_801EB0B4(arg0);
@@ -2569,10 +2570,12 @@ case 11:
  if(fn_801E9438(arg0,21)) break;
  if(M2C_FIELD(arg0,void**,0x94)) {
  if(M2C_FIELD(arg0,s32*,0x468)!=6&&!fn_801E9438(arg0,17)&&!fn_801E9438(arg0,18)&&!fn_801E9438(arg0,19)) {
- if(!fn_801FB884(M2C_FIELD(arg0,void**,0x94))) break;fn_801E9400(arg0,19,0);
+ if(!fn_801FB884(M2C_FIELD(arg0,void**,0x94))) break;
  }
- if(!fn_801E9438(arg0,17)&&!fn_801E9438(arg0,18)) {fn_801EB238(arg0);fn_801EC084(arg0);}
+ fn_801E9400(arg0,19,0);
+ if(!fn_801E9438(arg0,17)&&!fn_801E9438(arg0,18)) {fn_801EB238(arg0);}
  }
+ fn_801EC084(arg0);
  fn_801EBB88(arg0);
  if(M2C_FIELD(arg0,void**,0x9C)) {M2C_FIELD(arg0,void**,0x98)=M2C_FIELD(arg0,void**,0x9C);M2C_FIELD(arg0,void**,0x9C)=0;}
  M2C_FIELD(arg0,s32*,0x51C)=0;
@@ -3360,6 +3363,7 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     const f32 *a1 = (const f32 *)arg1;
     f32 f1;
     f32 x, y;
+    f32 (*t0)[4];
 
     table.p=(u8*)lbl_803C5C98;
     if (a1 == NULL || a2 == NULL) {
