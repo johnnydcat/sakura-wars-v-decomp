@@ -1504,7 +1504,6 @@ s32 MEMGetNextListObject(void *arg0, s32 arg1);
 #pragma global_optimizer on
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
-    extern AiTables lbl_80426B88;
     s16 *vol;
     s16 *sur;
     s32 *vol32;
@@ -1512,16 +1511,16 @@ void fn_80342930(void *arg0) {
     s32 right;
     s32 invLeft;
     s32 invRight;
-    u8 *base;
+    AiTables *tables;
 
+    tables = &lbl_80426B88;
     left = M2C_FIELD(arg0, s32 *, 0x18);
     right = M2C_FIELD(arg0, s32 *, 0x1C);
     invLeft = 0x7F - left;
     invRight = 0x7F - right;
-    base = (u8 *)&lbl_80426B88;
     if (lbl_8057069C == 3) {
-        vol = (s16 *)(base + 0x990);
-        sur = (s16 *)(base + 0xA90);
+        vol = tables->volume16;
+        sur = tables->surround;
         M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
         M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
         M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
@@ -1529,7 +1528,7 @@ void fn_80342930(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = sur[invLeft];
         M2C_FIELD(arg0, s32 *, 0x38) = sur[left];
     } else {
-        vol32 = (s32 *)(base + 0x790);
+        vol32 = tables->volume;
         M2C_FIELD(arg0, s32 *, 0x24) = vol32[left];
         M2C_FIELD(arg0, s32 *, 0x28) = vol32[invLeft];
         M2C_FIELD(arg0, s32 *, 0x2C) = vol32[invRight];
