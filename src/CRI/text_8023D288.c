@@ -578,7 +578,8 @@ static inline s32 ReadSlotBusy(u8 *slots) {
    s32 i; CriReadSlot *slot;
   slot=(CriReadSlot *)slots;
     for(i=0;i<40;i++) {
-  if((s32)slot[i].state==1 && (s32)slot[i].kind==2) return 1;
+  CriReadSlot *s=&slot[i];
+  if((s32)s->state==1 && (s32)s->kind==2) return 1;
  }
   return 0;
 }
