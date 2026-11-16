@@ -4629,7 +4629,6 @@ M2C_FIELD(arg0,u8*,2)=2;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 }
  #pragma opt_common_subs reset
  #pragma global_optimizer reset
- #pragma opt_propagation reset
  #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
