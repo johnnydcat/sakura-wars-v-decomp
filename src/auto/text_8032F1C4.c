@@ -1083,34 +1083,37 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 }
 
 #pragma dont_inline off
-#pragma push
-#pragma pool_data off
+#pragma pool_data on
 void fn_80331020(void *arg0, s32 arg1) {
     typedef struct {
         s32 a;
         s32 b;
-        s32 c;
+        void *c;
     } Triple;
-    extern Triple lbl_80425338[4];
-    Triple *tbl;
 
-    tbl = lbl_80425338;
     switch (arg1) {
-    case 0:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[0];
-        return;
-    case 1:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[1];
-        return;
-    case 2:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[2];
-        return;
-    default:
-        *(Triple *) ((u8 *) arg0 + 4) = tbl[3];
+    case 0: {
+        static Triple k0 = { 0, -1, (void *) fn_8032F500 };
+        *(Triple *) ((u8 *) arg0 + 4) = k0;
         return;
     }
+    case 1: {
+        static Triple k1 = { 0, -1, (void *) fn_8032F580 };
+        *(Triple *) ((u8 *) arg0 + 4) = k1;
+        return;
+    }
+    case 2: {
+        static Triple k2 = { 0, -1, (void *) fn_8032F5C0 };
+        *(Triple *) ((u8 *) arg0 + 4) = k2;
+        return;
+    }
+    default: {
+        static Triple k3 = { 0, -1, (void *) fn_8032F5A0 };
+        *(Triple *) ((u8 *) arg0 + 4) = k3;
+        return;
+    }
+    }
 }
-#pragma pop
 void *fn_803310D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *var_r7;
@@ -1670,8 +1673,7 @@ s32 fn_80331CF0(M2C_UNK arg0, s32 arg1, void *arg2) {
 }
 
 
-#pragma push
-#pragma fp_relaxed on
+#pragma force_fp_precision off
 s32 fn_80331E50(void *arg0, f32 *rect, s32 type, void **arg3) {
 f32 fn_80330770(void *);
 f32 fn_803307E0(void *);
@@ -1749,7 +1751,6 @@ default:
 return 0;
 }
 }
-#pragma pop
 
 void fn_80332090(M2C_UNK arg0, void *arg1) {
     f32 fn_803328C0(void *);
@@ -1881,10 +1882,10 @@ f7 = rect[0];
 f5 = rect[2];
 f2 = f0 - f6;
 f3 = f5 - f7;
-rect[1] = (f32)__fsel(f2, f6, f0);
-rect[0] = (f32)__fsel(f3, f7, f5);
-rect[2] = (f32)__fsel(f3, f5, f7);
-rect[3] = (f32)__fsel(f2, f0, f6);
+rect[1] = __fsel(f2, f6, f0);
+rect[0] = __fsel(f3, f7, f5);
+rect[2] = __fsel(f3, f5, f7);
+rect[3] = __fsel(f2, f0, f6);
 return 3;
 case 9:
 r29 = arg3[0];
@@ -1914,10 +1915,10 @@ f0 = f2 + f0;
 f4 = rect[2];
 f3 = f0 - f2;
 f5 = f4 - f6;
-rect[0] = (f32)__fsel(f5, f6, f4);
-rect[2] = (f32)__fsel(f5, f4, f6);
-rect[1] = (f32)__fsel(f3, f2, f0);
-rect[3] = (f32)__fsel(f3, f0, f2);
+rect[0] = __fsel(f5, f6, f4);
+rect[2] = __fsel(f5, f4, f6);
+rect[1] = __fsel(f3, f2, f0);
+rect[3] = __fsel(f3, f0, f2);
 return 1;
 default:
 return 0;
