@@ -714,7 +714,7 @@ s32 stereo;
  return stereo;
 }
 
-static inline void VIAdjustConfigureBA30(u16 active,u16 xOrigin,u16 width) {
+static inline void VIAdjustConfigureBA30(u16 xOrigin,u16 width,u16 active) {
 extern s16 lbl_8057026C,lbl_8057026E;
 s32 limit,bottom,divisor,parity,y,maxX,x,adjustedY,fieldMode,top;
 u16 py,ph; s16 yo;
@@ -1232,7 +1232,7 @@ static inline void VISetPicConfigBA30(u16 fbSizeX,s32 xfbMode,u16 panPosX,u16 pa
 }
 
 #pragma global_optimizer off
-void fn_802BBA30(const void *rm) {
+void fn_802BBA30(const u8 *rm) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void OSReport(const char *, ...);
  void OSPanic(const char *, s32, const char *, ...);
@@ -1298,7 +1298,7 @@ void fn_802BBA30(const void *rm) {
  M2C_FIELD(lbl_804A66D8,s32*,0x44)=M2C_FIELD(lbl_804A66D8,u32*,0x24)==3;
  timing=getTiming((M2C_FIELD(lbl_804A66D8,u32*,0x28)<<2)+M2C_FIELD(lbl_804A66D8,u32*,0x24));
  M2C_FIELD(lbl_804A66D8,void**,0x54)=timing;
- VIAdjustConfigureBA30(M2C_FIELD(lbl_804A66D8,u16*,0),M2C_FIELD(lbl_804A66D8,u16*,4),M2C_FIELD(timing,u16*,2));
+ VIAdjustConfigureBA30(M2C_FIELD(timing,u16*,2),M2C_FIELD(lbl_804A66D8,u16*,0),M2C_FIELD(lbl_804A66D8,u16*,4));
  fieldMode=VISetControlBA30(timing);
  dispWidth=M2C_FIELD(lbl_804A66D8,u16*,4);srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);width=srcWidth;
  if(fieldMode) width=(u16)width*2;
