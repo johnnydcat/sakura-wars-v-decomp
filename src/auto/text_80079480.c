@@ -46,10 +46,8 @@ static inline u32 SetAlpha8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xF
 static inline void SetAlpha4_8007(void *node,f32 a) {
     void *p=M2C_FIELD(node,void**,0xA8);
     Color8007 color;
-    f32 s;
-    color.value=M2C_FIELD(p,u32*,116)&0xFFFFFF;
-    s=255.0f*a;
-    color.bits.alpha=(s32)s; M2C_FIELD(p,u32*,116)=color.value;
+    f32 s=255.0f*a;
+    color.value=M2C_FIELD(p,u32*,116)&0xFFFFFF; color.bits.alpha=(s32)s; M2C_FIELD(p,u32*,116)=color.value;
     color.value=M2C_FIELD(p,u32*,120)&0xFFFFFF; color.bits.alpha=(s32)s; M2C_FIELD(p,u32*,120)=color.value;
     color.value=M2C_FIELD(p,u32*,124)&0xFFFFFF; color.bits.alpha=(s32)s; M2C_FIELD(p,u32*,124)=color.value;
     color.value=M2C_FIELD(p,u32*,128)&0xFFFFFF; color.bits.alpha=(s32)s; M2C_FIELD(p,u32*,128)=color.value;
