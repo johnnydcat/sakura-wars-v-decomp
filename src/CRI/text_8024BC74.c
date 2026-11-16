@@ -7335,12 +7335,12 @@ config[5]=M2C_FIELD(arg0,s32 *,20);
 config[6]=M2C_FIELD(arg0,s32 *,24);
 config[7]=M2C_FIELD(arg0,s32 *,28);
 cfg=config;
-M2C_FIELD(g,void **,0x3508)=(void*)(lbl_803CFC88+0);
+M2C_FIELD(g,void **,0x3508)=lbl_803CFC88;
 fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
 fn_8022CDB0();fn_802426C4();fn_802418A4();fn_80243A18();
-if(fn_8024E7F0()!=0) {u8 *p=g+16;M2C_FIELD(p,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
+if(fn_8024E7F0()!=0) {M2C_FIELD(g+16,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
 fn_80251C54(cfg);
 lbl_80471D8C=0;
 if(fn_80251E80((s32)(M2C_FIELD(constants,f32 *,0x320)* *(f32 *)config+M2C_FIELD(constants,f32 *,0x31C)))!=0) fn_8024E658((s32)(lbl_803CFFB0+0x4C));
@@ -7378,12 +7378,10 @@ void fn_80251C54(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
-    s32 zero, one;
-
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
     M2C_FIELD(p, s32 *, 0x5C) = 0;
-    if (arg0) {
+    if (arg0 != NULL) {
         M2C_FIELD(p, f32 *, 4) = M2C_FIELD(arg0, f32 *, 0);
         M2C_FIELD(p, s32 *, 8) = M2C_FIELD(arg0, s32 *, 4);
         M2C_FIELD(p, s32 *, 0xC) = M2C_FIELD(arg0, s32 *, 8);
@@ -7394,11 +7392,9 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    zero = 0;
-    one = 1;
-    M2C_FIELD(p, s32 *, 0x38) = one;
-    M2C_FIELD(p, s32 *, 0x3C) = zero;
-    M2C_FIELD(p, s32 *, 0x34F0) = zero;
+    M2C_FIELD(p, s32 *, 0x38) = 1;
+    M2C_FIELD(p, s32 *, 0x3C) = 0;
+    M2C_FIELD(p, s32 *, 0x34F0) = 0;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -9703,6 +9699,8 @@ static inline void ClearTail_802559F8(s64 *p) {
 #pragma cplusplus off
 s32 fn_802559F8(void *arg0);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_strength_reduction off
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
@@ -9766,6 +9764,7 @@ s32 fn_802559F8(void *arg0) {
     M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
     return 0;
 }
+#pragma pop
 #pragma opt_strength_reduction reset
 
 #pragma use_lmw_stmw on
@@ -9817,6 +9816,22 @@ void fn_80255FE8(s32 arg0) {
     fn_8025A3C4(arg0 + 0xA4C);
     fn_8025F7F0(arg0 + 0xA4C);
     fn_80256028(arg0);
+}
+
+static inline void CriFill56028(void *a0, s32 mode, s32 *base, s32 *buffer) {
+    M2C_FIELD(a0, s32 *, 0xAD4) = mode;
+    base[0] = (s32)buffer;
+    base[2] = (s32)buffer;
+    base[4] = (s32)buffer;
+    base[6] = (s32)buffer;
+    base[8] = (s32)buffer;
+    base[10] = (s32)buffer;
+    base[1] = 8;
+    base[3] = 8;
+    base[5] = 8;
+    base[7] = 8;
+    base[9] = 8;
+    base[11] = 8;
 }
 
 #pragma global_optimizer on
