@@ -5948,7 +5948,6 @@ a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
 }
 }
-#pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma pop
