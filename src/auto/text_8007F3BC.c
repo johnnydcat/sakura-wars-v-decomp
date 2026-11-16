@@ -19,11 +19,15 @@ static Vec3 sSrcA8007F3BC = { 0 };
 static Vec3 sSrcB8007F3BC = { 0 };
 static Vec3 sSrcC8007F3BC = { 0 };
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void SetVec8007F3BC(Vec3 *dst, s32 x, s32 y, s32 z) {
     dst->y = y;
     dst->x = x;
     dst->z = z;
 }
+#pragma pop
 
 #pragma opt_common_subs on
 #pragma opt_common_subs on
