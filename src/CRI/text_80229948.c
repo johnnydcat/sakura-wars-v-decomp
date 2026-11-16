@@ -3031,7 +3031,7 @@ s32 fn_8022BEFC(s32 arg0, s32 arg1, s32 arg2) {
 
 #pragma global_optimizer off
 s32 fn_8022BF7C(void *arg0) {
- void fn_8022F2E8(s32); void fn_802371DC(void); void fn_802371E0(void);
+ void fn_8022F2E8(); void fn_802371DC(void); void fn_802371E0(void);
  s32 fn_8022F108(void*); void fn_8022CC38(s32,s32);
  M2C_UNK fn_80237FF8(s32); extern const u8 lbl_803CA7C8[];
  u16 serial; void *entry; s32 index2; void *entry2; void *child; s8 state;
