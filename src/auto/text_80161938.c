@@ -3485,20 +3485,13 @@ static inline void SndSetVolume(void *mgr, u32 vol) {
     fn_80362BB0(mgr);
     M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = vol & 0xFFFF;
 }
-typedef struct ObjA4Flags {
-    u32 pad : 28;
-    u32 b8 : 1;
-    u32 b4 : 1;
-    u32 b2 : 1;
-    u32 b1 : 1;
-} ObjA4Flags;
 static inline void SndPlay(void *obj, s32 id, s32 ch) {
     fn_800B9CC8(obj, 0, 0, M2C_FIELD(obj, s32 *, 0x1C), M2C_FIELD(obj, s32 *, 0x20), id, ch);
 }
 #pragma push
 #pragma optimization_level 1
 #pragma global_optimizer off
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 extern "C" void fn_801684B0(void *arg0) {
