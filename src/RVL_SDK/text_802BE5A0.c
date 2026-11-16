@@ -551,8 +551,8 @@ static inline void WudSimpleCmdP802C(u8 *p, u32 command, u8 data, void (*callbac
     WudPushPtr802C(p, &copy);
 }
 static inline void WudFinalCmdP802C(u8 *p, void (*callback)(s32, s32)) {
-    WudCommand7200 copy;
     WudCommand7200 cmd;
+    WudCommand7200 copy;
     cmd.command = 0x15;
     cmd.length = 1;
     cmd.data[0] = 0;
