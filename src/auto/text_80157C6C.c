@@ -1272,17 +1272,6 @@ static inline void InitRotMotion8015(RotMotion8015 *m, void *node, s32 angle, f3
     m->b = speed;
     m->c = lbl_80573054;
 }
-static inline s32 BuildBaseAngle8015(s32 degrees, void *node, RotMotion8015 *m, f32 speed) {
-    extern const f32 lbl_80573054;
-    s32 angle = AngleFixed8015(degrees);
-    m->cur = M2C_FIELD(node, s32 *, 0xD4);
-    m->a = lbl_80573054;
-    m->type = 1;
-    m->angle = angle;
-    m->b = speed;
-    m->c = lbl_80573054;
-    return angle;
-}
 static inline void SetOffsetAngle8015(void *node, s32 base, s32 degrees) {
     s32 angle = AngleFixed8015(degrees);
     M2C_FIELD(node, s32 *, 0xD4) = base + angle;
