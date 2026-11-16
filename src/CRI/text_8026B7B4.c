@@ -5250,9 +5250,9 @@ void fn_8026B7B4(void) {
  table.value->handle=fn_8026C168();
  products=&table.value->products[0][0];scaled1=&table.value->scaled1[0][0];scaled2=&table.value->scaled2[0][0];
  for(i=0;i<8;i++) {
- row=lbl_803D1648[i];
+ row=((const f64*)&lbl_803D1648)[i];
  for(j=0;j<8;j++) {
- product=row*lbl_803D1648[j];
+ product=row*((const f64*)&lbl_803D1648)[j];
  products[i*8+j]=product;
  scaled1[i*8+j]=CriFloorPlain8026B944(131072.0*product+0.5);
  scaled2[i*8+j]=CriFloorPlain8026B944(2097152.0*product+0.5);
