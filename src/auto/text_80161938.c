@@ -12843,13 +12843,13 @@ void *fn_8016F164(void *arg0, s32 arg1, s32 arg2) {
 s32 fn_801CD7AC(void *);
 s32 fn_801CD8C4(void *, void *, s32);
 static inline void ReadEntryIndices16D1F8(void *arg0, s32 *e, ScriptWord16D1F8 *a, ScriptWord16D1F8 *b, ScriptWord16D1F8 *c) {
-    s32 k;
-    struct { s32 *value; } p;
+    u32 k;
+    s32 *p;
     e[1] = fn_801CD8C4(arg0, a, fn_801CD7AC(arg0));
-    p.value = e;
+    p = e;
     for (k = 0; k < 2; k++) {
-        p.value[2] = fn_801CD8C4(arg0, b, fn_801CD7AC(arg0));
-        p.value++;
+        p[2] = fn_801CD8C4(arg0, b, fn_801CD7AC(arg0));
+        p++;
     }
     e[4] = fn_801CD8C4(arg0, c, fn_801CD7AC(arg0));
 }
@@ -12880,7 +12880,6 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
     ScriptWord16D1F8 cC8, cC0, cB8;
     ScriptWord16D1F8 tB0, tA8, tA0, t98, t90, t88, t80, t78, t70, t68, t60, t58, t50;
     ScriptWord16D1F8 t48, t40, t38, t30, t28, t20, t18, t10, t8;
-    u32 n[1];
     u32 off;
     u32 count;
     u32 i;
@@ -12888,6 +12887,7 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
     s32 one;
     const u8 *str;
     s32 zero;
+    u32 n[1];
     u32 row;
     struct { u8 *value; } entry;
     u32 m;
