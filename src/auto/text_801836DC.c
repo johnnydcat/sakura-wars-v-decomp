@@ -14990,7 +14990,6 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     extern const char lbl_803C2BB0[];
     struct Self *self = (struct Self *) arg0;
     void *obj;
-    s32 ret;
 
     fn_801A0730(arg0);
     if (!self->ready) {
@@ -15010,15 +15009,13 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     self->child = (ActorVt *) obj;
     self->v114 = arg1;
     {
-        struct {s32 value;} r;
-        r.value = fn_80012054(arg1);
+        s32 r = fn_80012054(arg1);
         u32 flags = M2C_FIELD(arg0, u32 *, 4);
-        ret = 1;
-        self->v118 = r.value;
-        self->state = ret;
+        self->v118 = r;
+        self->state = 1;
         M2C_FIELD(arg0, u32 *, 4) = flags | 0x80000000;
     }
-    return ret;
+    return 1;
 }
 #pragma scheduling reset
 #pragma cplusplus reset
@@ -25109,12 +25106,9 @@ u64 fn_803AD5E0(s32, s32);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline u64 Tell801B4C0C(s32 src) {
-    u64 w = fn_803AD5E0(src, 0);
-    return w;
-}
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
-    M2C_FIELD(obj, u64 *, 0x14) = Tell801B4C0C(src);
+    Word801CE w;
+    w.v = M2C_FIELD(obj, Word801CE *, 0x14).v = fn_803AD5E0(src, 0);
 }
 #pragma pop
 
