@@ -10383,16 +10383,13 @@ void fn_8024909C(void) {
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
-    register s32 *sub;
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (s32 *) base;
-        sub += 4;
+        old = *(s32 *) ((u8 *) &base[4] + 0x18);
         base[0x11] = 1;
-        old = sub[6];
-        fn_803546C0((s32) (base + 0xE6), sub[0]);
+        fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
         do {
             OSResumeThread(base + 0xE6);
@@ -10509,8 +10506,10 @@ static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, v
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma optimization_level 2
 #pragma use_lmw_stmw on
+#pragma optimize_for_size on
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_80249288(void);
 #pragma cplusplus reset
@@ -10524,27 +10523,33 @@ void fn_80249288(void) {
   M2C_UNK fn_803546C0(s32,s32);
   extern volatile s32 lbl_80462198[];
   void (*func)(s32);
-  struct { volatile s32 *p; } settings;
-  struct { volatile s32 *p; } callback;
+  volatile u8 *callback;
+  volatile u8 *settings;
   s32 zero;
+  s32 ret;
+  s32 settingsOff;
+  s32 callbackOff;
   s32 result;
   volatile s32 *p;
   p=lbl_80462198;
   zero=0;
-  settings.p=(volatile s32 *)&p[0x10/4];
-  callback.p=(volatile s32 *)&p[0x68/4];
+  settingsOff=0x10;
+  callbackOff=0x68;
+  settings=(volatile u8 *)p+settingsOff;
+  callback=(volatile u8 *)p+callbackOff;
   while(p[0x9E8/4]==1) {
   p[0x54/4]++;
-  result=fn_80245BD0();
+  ret=fn_80245BD0();
+  result=ret;
   if(result==0 || p[0x44/4]==1) {
   if(p[0x44/4]==1) {
   p[0x44/4]=zero;
-  fn_803546C0((s32)&p[0x398/4],settings.p[0x18/4]);
+  fn_803546C0((s32)(p+0x398/4),M2C_FIELD(settings,volatile s32 *,0x18));
   }
   func=(void (*)(s32))p[0x68/4];
-  if(func) func(callback.p[1]);
-  if(result==0 && p[8/4]==1) OSResumeThread((volatile void *)&p[0x6B8/4]);
-  OSSuspendThread((void *)&p[0x398/4]);
+  if(func) func(M2C_FIELD(callback,volatile s32 *,4));
+  if(result==0 && p[8/4]==1) OSResumeThread(p+0x6B8/4);
+  OSSuspendThread((void *)(p+0x398/4));
   }
   }
   p[0x390/4]=1;
