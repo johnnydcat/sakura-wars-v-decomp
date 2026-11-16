@@ -2225,16 +2225,6 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 #pragma cplusplus reset
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
 
-static inline void ClampScale8036B320(void *p, f32 v) {
-    extern const f32 lbl_805756F4;
-    extern const f32 lbl_805756F0;
-    if (v < lbl_805756F0) {
-        M2C_FIELD(p, f32 *, 0x68) = lbl_805756F0;
-    } else if (v > lbl_805756F4) {
-        M2C_FIELD(p, f32 *, 0x68) = lbl_805756F4;
-    }
-}
-
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
