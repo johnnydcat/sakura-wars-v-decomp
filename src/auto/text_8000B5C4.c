@@ -946,6 +946,13 @@ static inline void SetVec4Rev_800376C4(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[3] = w; dst[2] = z; dst[1] = y; dst[0] = x;
 }
 
+static inline void SetVec4ZYX_800376C4(f32 *dst, f32 z, f32 y, f32 x, f32 w) {
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    dst[3] = w;
+}
+
 static inline f32 SwapF32v_800376C4(f32 x) {
     f32 v;
     u32 u;
@@ -15971,7 +15978,7 @@ extern const f32 lbl_80571040;
 SplineState27A10 *self=(SplineState27A10*)arg0;
 Vec80036E70 a,b,dir,camera,uvdir;
 f32 u0,v0,u1,v1;
-f32 width,time,step,frac,denom,zero;
+f32 zero,width,time,step,frac,denom;
 s32 vertexOffset,j,i,index,next;
 u32 raw;
 f32 *p;
