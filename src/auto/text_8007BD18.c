@@ -34,11 +34,11 @@ typedef struct { s32 unk00, unk04; DstRecord8007 d[10]; InitRecord8007 tail; } D
 typedef struct { u8 pad[0x160]; InitRecord8007 s[10]; } Src8007;
 
 #pragma use_lmw_stmw on
+#pragma scheduling 750
 #pragma optimization_level 4
 void fn_8007BD18(void) {
 extern const PtmfConst lbl_803C9750[1];
-PtmfConst tail[1];
-tail[0]=lbl_803C9750[0];
+PtmfConst tail = lbl_803C9750[0];
 *(PtmfConst *)((u8 *)lbl_803E8840 + 8) = lbl_803E8840_ptmf160;
 *(PtmfConst *)((u8 *)lbl_803E8840 + 28) = lbl_803E8840_ptmf16C;
 *(PtmfConst *)((u8 *)lbl_803E8840 + 48) = lbl_803E8840_ptmf178;
@@ -49,7 +49,7 @@ tail[0]=lbl_803C9750[0];
 *(PtmfConst *)((u8 *)lbl_803E8840 + 148) = lbl_803E8840_ptmf1B4;
 *(PtmfConst *)((u8 *)lbl_803E8840 + 168) = lbl_803E8840_ptmf1C0;
 *(PtmfConst *)((u8 *)lbl_803E8840 + 188) = lbl_803E8840_ptmf1CC;
-*(PtmfConst *)((u8 *)lbl_803E8840 + 0xD0) = tail[0];
+*(PtmfConst *)((u8 *)lbl_803E8840 + 0xD0) = tail;
 }
 #pragma use_lmw_stmw reset
 
