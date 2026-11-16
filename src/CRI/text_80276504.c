@@ -8686,7 +8686,7 @@ s32 fn_8027B170(s32 arg0) {
 
 #pragma opt_lifetimes off
 #pragma cplusplus off
-void fn_8027B220(s32 arg);
+void fn_8027B220();
 #pragma cplusplus reset
 void fn_8027B220(s32 arg) {
 void *arg0=(void*)arg;
