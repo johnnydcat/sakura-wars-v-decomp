@@ -540,6 +540,25 @@ static inline void WudWriteByte802C(u8 *p, u8 value, u32 address, void (*callbac
     copy = cmd;
     WudPushPtr802C(p, &copy);
 }
+static inline void WudReadDataP802C(u8 *p, u32 address, u16 size, void (*callback)(s32, s32)) {
+    M2C_UNK memcpy(void*,void*,s32);
+    WudCommand7200 copy;
+    u32 addr;
+    u16 len;
+    WudCommand7200 cmd;
+    addr = address;
+    len = size;
+    cmd.command = 0x17;
+    cmd.length = 6;
+    cmd.callback = callback;
+    memcpy(cmd.data, &addr, 4);
+    memcpy(cmd.data + 4, &len, 2);
+    cmd.size = len;
+    cmd.buffer = (s32)(p + 0x934);
+    cmd.address = addr;
+    copy = cmd;
+    WudPushPtr802C(p, &copy);
+}
 extern s32 lbl_805703A8;
 extern u8 lbl_805703B5;
 extern void (*lbl_8056F634)(void);
