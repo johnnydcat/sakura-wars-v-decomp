@@ -4255,15 +4255,14 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
-    volatile W8023ED88 *const p = (volatile W8023ED88 *)lbl_804552B8;
     volatile W8023ED88 t;
 
-    t = *p;
-    *p = t;
+    t = *(volatile W8023ED88 *)lbl_804552B8;
+    *(volatile W8023ED88 *)lbl_804552B8 = t;
     memset(lbl_80456278, 0, 0x100);
-    M2C_FIELD((void *)p, s32 *, 4) = 0;
-    M2C_FIELD((void *)p, s32 *, 8) = 0;
-    memset((u8 *)p + 0xC, 0, 0xC);
+    M2C_FIELD(lbl_804552B8, s32 *, 4) = 0;
+    M2C_FIELD(lbl_804552B8, s32 *, 8) = 0;
+    memset(lbl_804552B8 + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
 #pragma pop
@@ -4965,7 +4964,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -10360,6 +10359,11 @@ void fn_80249034(void) {
     }
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 CriLoadOld8024(volatile void *p) { return M2C_FIELD(p, volatile s32 *, 0x18); }
+#pragma pop
 #pragma push
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
