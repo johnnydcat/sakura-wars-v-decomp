@@ -3081,8 +3081,6 @@ void fn_8036101C(s32 arg0, s32 arg1) {
     fn_80373B24(arg0, 1);
 }
 
-static inline void *SceneCamera(void *self) { return (u8 *)M2C_FIELD(self, void **, 0xC) + 0x30; }
-
 #pragma push
 #pragma dont_inline on
 void fn_80361024(s32 arg0, void *arg1) {
