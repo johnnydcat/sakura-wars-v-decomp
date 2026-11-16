@@ -9818,25 +9818,6 @@ void fn_80255FE8(s32 arg0) {
     fn_80256028(arg0);
 }
 
-static inline void CriFill56028(void *a0, s32 mode, s32 *base, s32 *buffer) {
-    CriEntries56080 entries;
-
-    entries.p = base;
-    M2C_FIELD(a0, s32 *, 0xAD4) = mode;
-    entries.p[0] = (s32)buffer;
-    entries.p[2] = (s32)buffer;
-    entries.p[4] = (s32)buffer;
-    entries.p[6] = (s32)buffer;
-    entries.p[8] = (s32)buffer;
-    entries.p[10] = (s32)buffer;
-    entries.p[1] = 8;
-    entries.p[3] = 8;
-    entries.p[5] = 8;
-    entries.p[7] = 8;
-    entries.p[9] = 8;
-    entries.p[11] = 8;
-}
-
 #pragma global_optimizer on
 #pragma push
 #pragma global_optimizer off
