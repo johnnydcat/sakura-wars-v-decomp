@@ -716,11 +716,6 @@ static inline f32 SwapF32Res_80026DE4(f32 *p) {
     return r;
 }
 
-static inline s32 SwapFloatAbove38DA4(f32 *p, f32 threshold) {
-    f32 value = SwapF32Res_80026DE4(p);
-    return value > threshold;
-}
-
 static inline f32 SwapF32p_8004747C(f32 *p) {
  f32 v;
  u32 u;
