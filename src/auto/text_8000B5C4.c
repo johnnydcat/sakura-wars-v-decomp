@@ -716,12 +716,6 @@ static inline f32 SwapF32Res_80026DE4(f32 *p) {
     return r;
 }
 
-static inline void SwapF32To_80051A70(f32 *dst, const f32 *src) {
-    f32 v = *src;
-    u32 u = SwapU32p_8004747C(&v);
-    *dst = *(f32 *)&u;
-}
-
 static inline f32 SwapF32p_8004747C(f32 *p) {
  f32 v;
  u32 u;
@@ -30251,16 +30245,18 @@ extern "C" void fn_8004B8E0(void *arg0) {
     f32 scale;
     void *obj;
     u32 flags;
+    void *self;
 
-    flags = M2C_FIELD(arg0, u32 *, 0);
+    self = arg0;
+    flags = M2C_FIELD(self, u32 *, 0);
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
         return;
     }
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
+    raw = M2C_FIELD(M2C_FIELD(self, void **, 0x2C), u32 *, 0xC);
     scale = fn_80023768(ABDA_SWAP32(raw),
-                        M2C_FIELD(arg0, f32 *, 0x34),
-                        ReadParticleFloat398CC(arg0, 0x10),
-                        ReadParticleFloat398CC(arg0, 0x14));
+                        M2C_FIELD(self, f32 *, 0x34),
+                        ReadParticleFloat398CC(self, 0x10),
+                        ReadParticleFloat398CC(self, 0x14));
     raw = *M2C_FIELD(M2C_FIELD(arg0, u32 **, 0x2C), u32 **, 0);
     count = ABDA_SWAP32(raw);
     for (i = 0; i < count; i++) {
@@ -33027,6 +33023,8 @@ M2C_FIELD(arg0,u32*,0)|=0x40000000;
 #pragma opt_lifetimes reset
 
 #pragma opt_lifetimes on
+#pragma push
+#pragma opt_common_subs off
 void fn_80051A70(void *arg0, void *arg1, f32 farg0) {
     M2C_UNK fn_803A1010();
     M2C_UNK fn_803A1018();
@@ -33156,6 +33154,7 @@ f32 step;
     }
     fn_800538BC(arg0);
 }
+#pragma pop
 
 #pragma global_optimizer reset
 #pragma dont_inline reset
