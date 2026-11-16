@@ -1230,6 +1230,10 @@ static s32 s_counts[8];
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
+static inline void HookState_InvokeAt(HookState *state, s32 i) {
+    HookCallback *cb = &state->callbacks[i];
+    cb->fn(cb->arg);
+}
 static inline HookCallback *BteCallback1(HookState *state) {
     return &state->callbacks[1];
 }
@@ -10693,7 +10697,6 @@ void fn_802494A4(s32 arg0);
 #pragma push
 #pragma opt_propagation off
 void fn_802494A4(s32 arg0) {
-#pragma peephole off
     void fn_80245CF0(void);
     void fn_80245854(s32, s32);
     void fn_80245868(s32, s32);
@@ -10743,7 +10746,6 @@ void fn_802494A4(s32 arg0) {
         fn_80245634(6, (void (*)(s32)) fn_8024909C, 0);
     }
     ((s32 *)base)[1]++;
-#pragma peephole reset
 }
 #pragma pop
 #pragma pop
