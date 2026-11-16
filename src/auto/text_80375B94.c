@@ -9536,10 +9536,8 @@ extern "C" s32 fn_80383D94(void *arg0) {
 
 #pragma dont_inline on
 void fn_80383E68(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_80383BFC(s32, s32, s32);
-
     fn_80383D20((void *) arg0, arg2);
-    fn_80383BFC(arg1, arg2, arg3);
+    ((void (*)(s32, s32, s32))fn_80383BFC)(arg1, arg2, arg3);
     fn_80383D94((void *) arg0);
 }
 #pragma dont_inline off
