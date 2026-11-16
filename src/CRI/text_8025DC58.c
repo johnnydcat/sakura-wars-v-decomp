@@ -1,7 +1,6 @@
 /* Functions from 0x8025DC58 to 0x8026B7B4, a part of text_8025DC58.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
 
-u8 lbl_80472390[0x1700];
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
