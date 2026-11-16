@@ -3718,6 +3718,9 @@ fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
 if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
+#pragma pop
+#pragma use_lmw_stmw reset
+#pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
 
