@@ -271,9 +271,11 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 fn_8021516C(u32, s32 *, s32);
     extern u32 lbl_80570054;
     s32 level;
+    u32 addr;
 
     level = OSDisableInterrupts();
-    fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *)arg0, (arg1 + 3) & ~3);
+    addr = ((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00;
+    fn_8021516C(addr, (s32 *)arg0, (arg1 + 3) & ~3);
     ExiUnlock80214A08(level);
     return 0;
 }
@@ -298,7 +300,6 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     u32 addr;
     s32 level;
     u8 cnt;
-    u32 bit;
 
     level = OSDisableInterrupts();
     do {
@@ -307,9 +308,8 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     size = (arg1 + 3) & ~3;
     cnt = lbl_8056F588;
     cnt++;
-    bit = cnt & 1;
     lbl_8056F588 = cnt;
-    addr = ((((-(s32) bit & 0x800) + 0xD10000) << 6) & 0x3FFFFF00) | 0x80000000;
+    addr = EXI_bufAddr(cnt) | 0x80000000;
     while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -352,9 +352,11 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     } while (v & 1);
     if (dir == 0) {
         u8 *data = arg0;
+        u8 byte;
         v = *(volatile u32 *)0xCD006838;
         for (i = 0; i < len; i++) {
-            *data++ = v >> ((3 - i) * 8);
+            byte = v >> ((3-i)*8);
+            *data++ = byte;
         }
     }
     return 1;
