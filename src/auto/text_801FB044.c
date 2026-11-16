@@ -126,7 +126,7 @@ M2C_FIELD(arg0,s32*,0x5c)=0;
 M2C_FIELD(arg0,s32*,0x60)=0;
 M2C_FIELD(arg0,s32*,0x64)=0;
 M2C_FIELD(arg0,s32*,0x68)=0;
-M2C_FIELD(arg0,s32*,0x6c)=0;
+M2C_FIELD((unsigned short)arg0,s32*,0x6c)=0;
 M2C_FIELD(arg0,s32*,0x70)=0;
 M2C_FIELD(arg0,s32*,0x74)=0;
 M2C_FIELD(arg0,s32*,0x78)=0;
@@ -148,6 +148,7 @@ fn_800179FC(arg0,lbl_803C8CD8);
 M2C_FIELD(arg0,u32*,4)|=0x40000000;
 return arg0;
 }
+#pragma scheduling reset
 extern "C" void *fn_801FB1C8(void *arg0, s32 arg1) {
     extern u8 lbl_80409D10[];
     M2C_UNK fn_80010E90(void *, s32);
@@ -234,7 +235,7 @@ M2C_FIELD(arg0,void**,0x38)=obj;if(!obj)goto error;
 a=M2C_FIELD(fn_800BE474(resource,3),u32*,8);
 b=M2C_FIELD(fn_800BE474(resource,3),u32*,4);
 sa=__rlwimi(__rlwimi(__rlwimi(a<<24,a,8,8,15),a,24,16,23),a,8,24,31);
-sb=__rlwimi(__rlwimi(__rlwimi(b<<24,b,8,8,15),b,24,16,23),b,8,24,31);
+sb=__rlwimi(__rlwimi(__rlwimi(b*0x1000000,b,8,8,15),b,24,16,23),b,8,24,31);
 size=sb+sa;
 obj=fn_80010E2C(size,0);M2C_FIELD(arg0,void**,0x98)=obj;if(!obj)goto error;
 fn_8037EDD0(M2C_FIELD(arg0,void**,0x98),fn_800BE474(resource,3),size);
