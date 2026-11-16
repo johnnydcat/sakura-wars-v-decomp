@@ -307,7 +307,8 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *next;
     u32 index;
     void *list = M2C_FIELD(p, void **, 0x21C);
-    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
+    void *prev = M2C_FIELD(p, void **, 0x1BC);
+    M2C_FIELD(p, void **, 0x1C0) = prev;
     if (list == NULL) {
         next = NULL;
     } else {
@@ -4985,7 +4986,7 @@ void fn_8018A8E0(void *arg0) {
     u8 *cursor13;
     s32 i13;
     void *stage;
-    s32 value, base, count, kind;
+    s32 value, base, count, kind, idx3;
     struct {s32 value;} valid0,valid1,valid2,valid3;
     void *mgr, *v, *actorA, *p, *actorB;
     fn_803ABC60();
@@ -5026,8 +5027,10 @@ void fn_8018A8E0(void *arg0) {
         if (!fn_8018C560(arg0, 0)) break;
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), s16 *, 0x1C) == 0)
             p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u8 **, 0x238) + 0x5BC;
-        else
-            p = &M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u8 **, 0x238)[(M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0x94) - 1) * 8 + 0x6D4];
+        else {
+            idx3 = (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), s32 *, 0x94) - 1) * 8 + 0x6D4;
+            p = &M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), u8 **, 0x238)[idx3];
+        }
         fn_801A2CF0(Manager951B4(0xA8), M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
         if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11))
             fn_801A0C20(M2C_FIELD(Manager951B4(0x9C), s32 *, 0x48), 0x26, 0, 1, -1, 0.0f);
@@ -5050,8 +5053,10 @@ void fn_8018A8E0(void *arg0) {
         if (!fn_8018C560(arg0, 1)) break;
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), s16 *, 0x1C) == 0)
             p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u8 **, 0x238) + 0x5C4;
-        else
-            p = &M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u8 **, 0x238)[(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), s32 *, 0x94) - 1) * 8 + 0x704];
+        else {
+            idx3 = (M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), s32 *, 0x94) - 1) * 8 + 0x704;
+            p = &M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u8 **, 0x238)[idx3];
+        }
         fn_801A2CF0(Manager951B4(0xA8), M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
         if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11))
             fn_801A0C20(M2C_FIELD(Manager951B4(0x9C), s32 *, 0x48), 0x26, 0, 1, -1, 0.0f);
@@ -19242,6 +19247,7 @@ void *fn_801A8EBC(s32 selfArg) {
     u32 flags;
     void *found;
     void *tbl;
+    s32 result;
     u32 rate;
 
     type = M2C_FIELD(self, s32 *, 0x94);
@@ -19286,9 +19292,10 @@ void *fn_801A8EBC(s32 selfArg) {
             }
         } else {
             for (i = 0; i < n.value; list++, i++) {
-                if ((u32)(M2C_FIELD(*list, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(*list, u32 *, 0xA4) & 0x01000000)
-                    && group == M2C_FIELD(*list, u32 *, 0x454)) {
-                    found = *list;
+                e = *list;
+                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                    && group == M2C_FIELD(e, u32 *, 0x454)) {
+                    found = e;
                     break;
                 }
             }
@@ -19300,7 +19307,6 @@ void *fn_801A8EBC(s32 selfArg) {
         Variant v;
         void *obj;
         s32 count;
-        s32 result;
         fn_800A6B68(&v, 1, 9);
         if (v.type == 0) {
             result = v.value.i;
@@ -20092,16 +20098,17 @@ s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
 void fn_801A9A14(void*,s32,s32);
 
+void *actor;
 void *world=(u8*)lbl_8056FFBC+0x64;
 void *entry; void *p; void **ref;
 u32 i,j; s32 found,check;
-p=M2C_FIELD(lbl_8056FFBC,void**,0x68);
-if(p) {
-switch(M2C_FIELD(p,s32*,0x3b4)) {
+actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
+if(actor) {
+switch(M2C_FIELD(actor,s32*,0x3b4)) {
 case 0: case 3:
 fn_801AA14C(arg0);
-fn_801A9764(arg0,p);
-check=fn_801C113C(p)==0;
+fn_801A9764(arg0,actor);
+check=fn_801C113C(actor)==0;
 if(!check) {
 for(i=0;i<99;i++) {
 p=M2C_FIELD((u8*)arg0+i*4,void**,0x378);
@@ -21141,7 +21148,7 @@ static inline void SyncFromSrcAC8C0(void *arg0) {
 #pragma push
 #pragma scheduling 604
 #pragma opt_lifetimes off
-void *fn_801AC8C0(void *__restrict arg0, void *arg1, void *arg2, u32 arg3, void *__restrict arg4) {
+void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     extern u8 lbl_80406808[];
     extern f32 lbl_80573600;
     void fn_801CAC58(void *);
