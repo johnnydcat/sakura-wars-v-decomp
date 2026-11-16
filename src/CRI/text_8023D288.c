@@ -10439,7 +10439,7 @@ void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_8024909C(void) {
-    typedef struct { s32 head; s32 unk4; s32 value; s32 unkC; } Sub;
+    typedef struct { s32 head; u8 pad[0x14]; s32 value; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     void fn_80244ED8();
@@ -10451,7 +10451,7 @@ void fn_8024909C(void) {
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (Sub *) base + 1;
+        sub = (Sub *) ((u8 *) base + 0x10);
         old = sub->value;
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), sub->head);
