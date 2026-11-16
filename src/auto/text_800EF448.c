@@ -4651,6 +4651,7 @@ void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
 
 #pragma push
 #pragma optimization_level 3
+#pragma opt_lifetimes off
 void fn_800F5CFC(void *arg0) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057241C;
