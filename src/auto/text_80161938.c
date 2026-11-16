@@ -9873,7 +9873,6 @@ s32 fn_80175520(void *arg0, void *arg1) {
   fn_801757AC(arg0);
   return 0;
  }
- #pragma opt_propagation reset
  #pragma opt_common_subs reset
  #pragma use_lmw_stmw reset
 
