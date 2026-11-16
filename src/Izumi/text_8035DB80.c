@@ -3160,7 +3160,7 @@ s32 fn_803610E8(void *arg0, s32 arg1) {
     void *p;
     s32 context = arg1;
     void *self = arg0;
-    s32 b,e;
+    s32 e,b;
  struct {s32 v;} a;
     s32 idx;
     f32 x, y, z, w;
@@ -4530,11 +4530,11 @@ void fn_803634F0(s32 arg0,s32 low,s32 high) {
 SortEntry803634 *a=(SortEntry803634*)arg0;
 u64 pivot=a[low+(high-low)/2].key;
 s32 i=low,j=high;
-SortEntry803634 tmp;
 while(i<j) {
 if(a[i].key<pivot) {i++; continue;}
 if(a[j].key>pivot) {j--; continue;}
-{ tmp.key=a[i].key; tmp.value=a[i].value; tmp.extra=a[i].extra;
+{ SortEntry803634 tmp;
+tmp.key=a[i].key; tmp.value=a[i].value; tmp.extra=a[i].extra;
 a[i].key=a[j].key; a[i].value=a[j].value; a[i].extra=a[j].extra;
 a[j].key=tmp.key; a[j].value=tmp.value; a[j].extra=tmp.extra; }
 i++; j--;
@@ -5363,7 +5363,6 @@ return 1;
 s32 fn_80364F88(void *arg0, s32 arg1) {
     void fn_8037EDD0(s32, s32, s32);
     u16 a, b;
-    u32 ra, rb;
     u32 c, d, e;
     u16 cb, ca;
     u32 wc, wd, we;
@@ -5384,15 +5383,13 @@ s32 fn_80364F88(void *arg0, s32 arg1) {
     e = M2C_FIELD(arg0, u32 *, 0xDD8);
     wc = ((c >> 24) | ((c >> 8) & 0xFF00)) | ((c << 24) | ((c << 8) & 0xFF0000));
     wd = ((d >> 24) | ((d >> 8) & 0xFF00)) | ((d << 24) | ((d << 8) & 0xFF0000));
+    ca = (a >> 8) | (a << 8);
+    cb = (b >> 8) | (b << 8);
     we = ((e >> 24) | ((e >> 8) & 0xFF00)) | ((e << 24) | ((e << 8) & 0xFF0000));
-    ra = (a >> 8) | (a << 8);
-    rb = (b >> 8) | (b << 8);
-    ca = ra & 0xFFFF;
-    cb = rb & 0xFFFF;
     M2C_FIELD(arg0, u32 *, 0xDC0) = wc;
     M2C_FIELD(arg0, u32 *, 0xDC4) = wd;
-    M2C_FIELD(arg0, u16 *, 0xDE2) = ra;
-    M2C_FIELD(arg0, u16 *, 0xDE0) = rb;
+    M2C_FIELD(arg0, u16 *, 0xDE2) = ca;
+    M2C_FIELD(arg0, u16 *, 0xDE0) = cb;
     M2C_FIELD(arg0, u32 *, 0xDD8) = we;
     if (cb > ca)
         ca = cb;
@@ -5614,12 +5611,13 @@ s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
     return fn_80365934(arg0, arg1, arg2, temp_r3);
 }
 
-#pragma opt_lifetimes off
+#pragma push
+#pragma opt_lifetimes on
 s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3) {
 extern const f32 lbl_80575690;
 f32 temp_f2;
-u16 var_r7;
-u16 var_r8;
+register u16 var_r8;
+register u16 var_r7;
 if(M2C_FIELD(arg0,s32*,0xE44)==0)return 0;
 var_r8=0;var_r7=0;
 if(arg3&1)var_r8=1;
@@ -5637,7 +5635,7 @@ M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE0)+var_r7*M2C_FIELD
 M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE2)+var_r8*M2C_FIELD(arg0,u16*,0xDE8));
 return M2C_FIELD(arg0,s32*,0xE44);
 }
-#pragma opt_lifetimes reset
+#pragma pop
 #pragma opt_propagation on
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
