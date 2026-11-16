@@ -6557,7 +6557,46 @@ void fn_8037E42C(void *arg0) {
 }
 
 #pragma push
+typedef struct Key8037E458 {
+    f32 f0;
+    s32 i[16];
+    f32 f[5];
+} Key8037E458;
+static inline void CopyKeys8037E458(void *self, Key8037E458 *src, s32 off, s32 count) {
+    Key8037E458 *dst;
+    s32 i;
+    for (i = 0; i < count; i++, src++) {
+        dst = (Key8037E458 *)((u8 *)M2C_FIELD(self, void **, 0x14) + off);
+        dst->f0 = src->f0;
+        dst->i[0] = src->i[0];
+        dst->i[1] = src->i[1];
+        dst->i[2] = src->i[2];
+        dst->i[3] = src->i[3];
+        dst->i[4] = src->i[4];
+        dst->i[5] = src->i[5];
+        dst->i[6] = src->i[6];
+        dst->i[7] = src->i[7];
+        dst->i[8] = src->i[8];
+        dst->i[9] = src->i[9];
+        dst->i[10] = src->i[10];
+        dst->i[11] = src->i[11];
+        dst->i[12] = src->i[12];
+        dst->i[13] = src->i[13];
+        dst->i[14] = src->i[14];
+        dst->i[15] = src->i[15];
+        dst->f[0] = src->f[0];
+        dst->f[1] = src->f[1];
+        dst->f[2] = src->f[2];
+        dst->f[3] = src->f[3];
+        dst->f[4] = src->f[4];
+        off += 0x58;
+    }
+}
+#pragma pop
+#pragma push
 #pragma opt_lifetimes on
+#pragma inline all
+#pragma inline_max_size 2000
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     typedef struct Key58 {
         f32 f0;
@@ -6685,7 +6724,6 @@ dy=h-M2C_FIELD(arg1,f32*,0x10);
 M2C_FIELD(arg2,f32*,0x20)=var_f4*(a*dy+b*dx);
 M2C_FIELD(arg2,f32*,0x30)=var_f5*(c*dy+d*dx);
 }
-#pragma pop
 
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *p = (f32 *)arg1;
