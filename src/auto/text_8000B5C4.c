@@ -3923,7 +3923,7 @@ if(q) {q->v03(); M2C_FIELD(arg0,void **,12)=0;}
 #pragma dont_inline on
 s32 fn_80010104(s32 arg0, void *input, s32 arg2) {
  s32 fn_80010E2C(s32,s32);
- s32 fn_8000FD50(s32,s32,s32,s32);
+ s32 fn_8000FD50();
  void fn_8001026C(void *);
  extern u8 lbl_803B3E68[];
  s32 off;
@@ -8410,6 +8410,7 @@ extern "C" s32 fn_80016F70(void *arg0) {
     s32 fn_8001067C(void);
     extern s32 lbl_8043B210[24];
     extern void *lbl_8043B948[4];
+    void **base;
 
     fn_80017C04();
     fn_80017370();
@@ -8417,10 +8418,11 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
+    base = lbl_8043B948;
     M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(lbl_8043B948[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(lbl_8043B948[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(base[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(base[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(base[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     return 1;
 }
 #pragma opt_strength_reduction reset
@@ -13858,13 +13860,11 @@ s32 arg3;
     void fn_8001BAB4(void *);
     extern M2C_UNK lbl_803E5180[16];
     void *p;
-    s32 zero;
     f32 f;
 
     fn_8001BAB4(arg0);
-    zero = 0;
     M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
-    M2C_FIELD(arg0, s32 *, 0x14) = zero;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
     f = 0.0f;
     M2C_FIELD(arg0, void **, 0x20) = arg1;
     M2C_FIELD(arg0, s32 *, 0x24) = arg2;
@@ -13874,7 +13874,7 @@ s32 arg3;
     M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
     M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
     M2C_FIELD(arg0, f32 *, 0x18) = f;
-    M2C_FIELD(arg0, s32 *, 0x1C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
     M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
     return arg0;
@@ -18408,11 +18408,10 @@ struct Obj_8002D3C4 : Obj_8002D3C4_Base {
     virtual void vf1();
     virtual void vf2(s32, f32);
 };
-extern "C" void fn_8002D3C4(void *arg0) {
+extern "C" void fn_8002D3C4(s32 arg0) {
     typedef struct { u8 pad[0xC]; f32 c; f32 d; u8 pad2[4]; } Ent;
-    void **new_var;
+    s32 *new_var;
     void *node;
-    s32 converted;
     s32 r, n, i, j, k, outer, base;
     u32 raw, flag;
     f32 step, inc, v;
@@ -18431,8 +18430,7 @@ extern "C" void fn_8002D3C4(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = r;
         if (r == 0) goto fail;
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x4);
-        converted = (((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000)));
-        step = lbl_805710E0 / (f32)converted;
+        step = lbl_805710E0 / (f32)(s32)(((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000)));
         outer = total / (s32)SwapU32_80048E44(raw);
         for (i = 0; i < outer; i++) {
             for (j = 0; j < (s32)SwapU32_80048E44(raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x4)); j++) {
@@ -18446,8 +18444,7 @@ extern "C" void fn_8002D3C4(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = r;
         if (r == 0) goto fail;
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x4);
-        converted = (((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000)));
-        step = lbl_805710E0 / (f32)(converted - 1);
+        step = lbl_805710E0 / (f32)((s32)(((((s32)raw >> 24) & 0xFF) | (((s32)raw >> 8) & 0xFF00)) | (((s32)raw << 24) | (((s32)raw << 8) & 0xFF0000))) - 1);
         outer = total / ((s32)SwapU32_80048E44(raw) * 2);
         for (i = 0; i < outer; i++) {
             base = i * (s32)SwapU32_80048E44(raw) * 2;
@@ -28306,7 +28303,7 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 #pragma global_optimizer on
 #pragma global_optimizer reset
 #pragma global_optimizer on
-M2C_UNK fn_80047690(s32 *arg0) {
+void fn_80047690(s32 *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
     void fn_803A12B0(void *, void *, f32);
@@ -40258,9 +40255,7 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     u32 t3, t2, t1, t0;
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
-    register f32 b;
-    f32 c;
-    register f32 a;
+    f32 a, c, b;
     a = M2C_FIELD(arg2, f32 *, 0x60);
     c = M2C_FIELD(arg2, f32 *, 0x68);
     x = -a;
