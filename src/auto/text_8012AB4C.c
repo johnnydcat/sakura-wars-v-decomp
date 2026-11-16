@@ -301,14 +301,6 @@ static inline void SetPos8013E914(void *p, f32 x, f32 y, f32 z, f32 w) {
     a->flagsA4 |= 0x2000000;
     a->flagsB0 |= 0x40;
 }
-static inline void AddActorBit8013E914(s32 bit) {
-    extern s32 lbl_8056FF6C;
-    extern void *lbl_8056FF68;
-    if (lbl_8056FF6C == 0) {
-        s32 total = bit + M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
-        if (lbl_8056FF6C == 0) M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = total;
-    }
-}
 static inline void AddPos8013E914(void *p, f32 x, f32 y, f32 z) {
     ActorPos8013E914 *a = (ActorPos8013E914 *)p;
     SetPos8013E914(p, a->x + x, a->y + y, a->z + z, 1.0f);
