@@ -8897,9 +8897,9 @@ void fn_80245DA8(void) {
 }
 #pragma pop
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma peephole on
-#pragma opt_propagation off
+#pragma opt_propagation on
 #pragma opt_strength_reduction on
 #pragma opt_common_subs on
 #pragma cplusplus off
