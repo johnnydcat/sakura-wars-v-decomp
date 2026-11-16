@@ -133,9 +133,9 @@ static inline s32 GXHasDirtyState(void *gx) { return M2C_FIELD(gx,s32*,0x5FC); }
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+void fn_80313770(void);
+void fn_802D5380(void);
 static inline void GXFlush80313320(void *gx) {
-    void fn_80313770(void);
-    void fn_802D5380(void);
     if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
