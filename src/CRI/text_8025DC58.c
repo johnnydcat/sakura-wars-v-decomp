@@ -5553,6 +5553,7 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
 #undef AVG_PK
 #undef AVG_CL
 }
+#pragma peephole reset
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
 
@@ -5900,7 +5901,7 @@ b=M2C_FIELD(arg0,u8**,0x28); a=M2C_FIELD(arg0,u8**,0x24);
 out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
 __dcbt(b,0);
 switch((u32)a&3) {
-case 0: { u32 a1,b1,a0,b0,a2,b2,a3,b3; for(i=0;i<16;i++) {
+case 0: { u32 a0,b0,a1,b1,a2,b2,a3,b3; for(i=0;i<16;i++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
