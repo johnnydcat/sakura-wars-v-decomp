@@ -6921,10 +6921,9 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-typedef struct CriPair80270B2C { s32 lo; u32 hi; } CriPair80270B2C;
-static inline s64 CriAddCarry80270B2C(CriPair80270B2C cur, u32 newlo) {
-    s32 lo = cur.lo;
-    s32 carry = cur.hi > newlo;
+static inline s64 CriAddCarry80270B2C(s64 cur, u32 newlo) {
+    s32 lo = (s32) cur;
+    s32 carry = (u32) ((u64) cur >> 32) > newlo;
     return (((s64) carry + lo) << 32) | newlo;
 }
 #pragma pop
