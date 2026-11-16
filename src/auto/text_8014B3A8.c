@@ -2863,10 +2863,6 @@ static inline void selectOrDefault50234(void *self, void *target) {
 
 #pragma push
 #pragma opt_lifetimes off
-static inline s32 Mismatch454_80150234(void *obj, void *state) {
-    return M2C_FIELD(obj, u32 *, 0x454) != M2C_FIELD(state, u32 *, 0x8);
-}
-
 extern "C" s32 fn_80150234(void *arg0) {
     s32 fn_80188764(void);
     void fn_80151718(void *);
