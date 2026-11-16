@@ -4942,6 +4942,12 @@ void fn_8023FD20(void) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma dont_inline off
+static inline void CriActivateBlock8023FDC0(void *p) {
+    M2C_FIELD(p, u32 *, 0x50) = 1;
+}
+#pragma pop
 extern "C" void fn_8023FDC0(void *arg) {
     extern u8 lbl_803CD5B0[88];
     u32 strlen(s8 *);
@@ -10716,13 +10722,14 @@ void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *const volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
-    register s32 *settings = (s32 *)((u8 *)base + 0x10);
+    s32 *settings;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
+        settings = (s32 *)((u8 *)base + 0x10);
         if (arg0 == 0) {
             settings[5] = 0x10;
             base[4] = 1;
