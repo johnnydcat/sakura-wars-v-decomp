@@ -8804,7 +8804,6 @@ void fn_80245CF0(void) {
     }
     state->unk0++;
 }
-#pragma optimization_level reset
 #pragma pop
 
 #pragma push
