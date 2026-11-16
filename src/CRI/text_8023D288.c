@@ -4258,7 +4258,7 @@ u8 * fn_8023ED88(void);
 #pragma opt_lifetimes off
 u8 *fn_8023ED88(void) {
     #pragma push
-    #pragma opt_propagation off
+    #pragma peephole 2
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
@@ -4267,7 +4267,7 @@ u8 *fn_8023ED88(void) {
     W8023ED88 *p;
 
     p = (W8023ED88 *)lbl_804552B8;
-    t = *(W8023ED88 *)lbl_804552B8;
+    t = *p;
     *p = t;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
@@ -4975,7 +4975,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -10614,8 +10614,8 @@ void fn_80249358(void) {
 }
 
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
-static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
-    OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
+static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size, s32 prio) {
+    OSCreateThread(th, fn, 0, stack + size, size, prio, 1);
 }
 #pragma global_optimizer off
 #pragma cplusplus off
