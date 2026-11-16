@@ -6557,6 +6557,9 @@ void fn_8037E42C(void *arg0) {
 }
 
 #pragma push
+#pragma inline all
+#pragma inline_max_size 2000
+#pragma opt_lifetimes on
 typedef struct Key8037E458 {
     f32 f0;
     s32 i[16];
