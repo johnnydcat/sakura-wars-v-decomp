@@ -12,6 +12,15 @@ void fn_800C6094(void *);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+static inline void ReportName800E5C68(char *name) {
+    void fn_8000ECA8(const void *, ...);
+    extern const u8 lbl_803BB628[];
+    fn_8000ECA8(lbl_803BB628 + 0x18, name);
+}
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void DrawVertexE1084(s16 x, s16 y, u8 *alpha) {
 u8 a;
 *(volatile s16*)0xCC008000=x;
