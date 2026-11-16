@@ -5,7 +5,7 @@
 #pragma dont_inline off
 #pragma always_inline on
 static inline s64 CriAddNewLo80270B2C(s64 cur, u32 newlo) {
-    u32 carry = (u32)cur > newlo;
+    s64 carry = (u32)cur > newlo;
     return (((cur >> 32) + carry) << 32) | newlo;
 }
 #pragma pop
