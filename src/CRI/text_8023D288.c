@@ -8270,6 +8270,7 @@ M2C_UNK fn_80244D70(void);
 M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
 #pragma peephole off
+#pragma opt_lifetimes on
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern s32 lbl_80460E50[];
