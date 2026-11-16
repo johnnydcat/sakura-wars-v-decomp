@@ -40440,12 +40440,6 @@ s32 fn_80062494(void *arg0, void *arg1, void *arg2, void *arg3) {
     return 1;
 }
 #pragma global_optimizer reset
-static inline void CopyVec4_800626D8(Vec4_80048EF0 *dst, const void *src) {
-    dst->x = M2C_FIELD(src, f32 *, 0);
-    dst->y = M2C_FIELD(src, f32 *, 4);
-    dst->z = M2C_FIELD(src, f32 *, 8);
-    dst->w = M2C_FIELD(src, f32 *, 12);
-}
 s32 fn_800626D8(void *arg0,void *arg1,s32 arg2,void *arg3) {
 s32 fn_8035F27C(s32,void *,void *,s32);
 s32 fn_8035F198(void);
@@ -40476,7 +40470,7 @@ return 0;
 if(arg3) {
 p=arg3;
 hit.value=fn_8035F198();
-segment[0].x=M2C_FIELD(arg0,f32*,0);segment[0].y=M2C_FIELD(arg0,f32*,4);segment[0].z=M2C_FIELD(arg0,f32*,8);segment[0].w=M2C_FIELD(arg0,f32*,12);
+CopyVec4_800626D8(&segment[0],arg0);
 fn_803A1240(&dirTmp,&((Vec4_80048EF0 *) arg0)[1],arg0);
 dir=dirTmp;
 segment[1].x=dir.x;segment[1].y=dir.y;segment[1].z=dir.z;segment[1].w=dir.w;
