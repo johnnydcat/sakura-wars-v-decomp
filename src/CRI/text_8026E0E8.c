@@ -6920,7 +6920,10 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma scheduling 7450
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    return CriAddCarry80270B2C(((s64) (u32) arg1 << 32) | (u32) arg0, arg2);
+    s32 carry = arg1 > arg2;
+
+    arg1 = arg2;
+    return (((s64) carry + arg0) << 32) | arg1;
 }
 #pragma scheduling reset
 
@@ -8095,6 +8098,7 @@ s32 fn_802732B0(void *arg0) {
 #pragma dont_inline off
 s32 fn_80273418(void *,u32 *,s32 *,s32,s32 *);
 s32 fn_8027350C(void *,u32,s32,s32 *,s32 *,s32);
+s64 fn_80270B2C();
 u32 sp20;
 s32 sp1C,sp18,sp14,sp10,spC,sp8;
 s32 limit,result,handle,done;
