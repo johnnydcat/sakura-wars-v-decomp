@@ -1810,7 +1810,6 @@ void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
 #pragma global_optimizer on
 #pragma opt_common_subs on
 #pragma inline_depth(0)
-#pragma opt_propagation off
 s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     M2C_UNK GXSetNumChans(M2C_UNK);
     M2C_UNK GXSetNumTexGens(M2C_UNK);
