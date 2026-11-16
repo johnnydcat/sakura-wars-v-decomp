@@ -217,7 +217,7 @@ extern f32 lbl_8056F838, lbl_8056F844, lbl_8056F84C, lbl_80570680, lbl_80570684;
 extern u16 lbl_8056F840;
 extern f32 lbl_805754A8, lbl_805754B0, lbl_805754B4, lbl_805754B8, lbl_805754BC;
 static inline void KpadAverageF7A0(f64 *out,const f64 *sample,u16 count) { *out=((f64)(count-1)* *out+*sample)/(f64)count; }
-static inline void KpadFilterF7A0(f64 *out,const f64 *sample,f32 weight,f32 one) { *out=(weight* *out+*sample)/(one+weight); }
+static inline void KpadFilterF7A0(f64 *out,const f64 *sample,f32 weight,f32 one) { f64 product = weight * *out; product += *sample; *out=product/(one+weight); }
 static inline void KpadNormalizeF7A0(f32 *out, s32 min, s32 value, s32 max) {
  if(value<=min)*out=lbl_805754A8;else if(value>=max)*out=lbl_805754B4;else *out=(f32)(value-min)/(f32)(max-min);
 }
@@ -1933,13 +1933,12 @@ void fn_8033F7A0(void *arg0, void *status) {
         if (M2C_FIELD(arg0, u8 *, 0x555) != 0) {
             f32 one;
             f32 half;
-            u32 y;
             u32 x;
+            u32 y;
             f32 zero;
  M2C_FIELD(arg0,u8*,0x555)=0;
  zero=0.0f;x=M2C_FIELD(&lbl_80570668,u32*,0);y=lbl_8057066C;half=-1.0f;one=1.0f;
-            M2C_FIELD(p, u32 *, 0) = x;
-            M2C_FIELD(p, u32 *, 4) = y;
+            M2C_FIELD(p, Vec2D690 *, 0) = lbl_80570668;
             M2C_FIELD(p, f32 *, 0x8) = M2C_FIELD(p, f32 *, 0x10) = zero;
             M2C_FIELD(p, f32 *, 0xC) = half;
             M2C_FIELD(p, f32 *, 0x14) = one;
