@@ -6010,6 +6010,16 @@ blk=heap+(hdr-0x30);
 return 1;
 }
 #pragma opt_common_subs reset
+static inline void HeapUnlinkPrev(u8 **head, u8 *blk, u8 *prev) {
+    if (prev != NULL) {
+        M2C_FIELD(prev, u8 **, 0x8) = M2C_FIELD(blk, u8 **, 0x8);
+    }
+    if (M2C_FIELD(blk, u8 **, 0x8) != NULL) {
+        M2C_FIELD(M2C_FIELD(blk, u8 **, 0x8), u8 **, 0xC) = M2C_FIELD(blk, u8 **, 0xC);
+    } else {
+        *head = M2C_FIELD(blk, u8 **, 0xC);
+    }
+}
 static inline void HeapUnlink(u8 **head, u8 *blk) {
     if (M2C_FIELD(blk, u8 **, 0xC) != NULL) {
         M2C_FIELD(M2C_FIELD(blk, u8 **, 0xC), u8 **, 0x8) = M2C_FIELD(blk, u8 **, 0x8);
@@ -6688,8 +6698,7 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     ref = p[0x11];
     scale = d0 - ref;
 
-    p2 = p[2];
-    d = b[2] - p2;
+    d = b[2] - (p2 = p[2]);
     e = a[2] - p2;
     w = lbl_805757EC - pos / (lbl_805757D8 * len);
     p[10] = scale * (d * c + (d * w + f * (e - d * c)));
@@ -9637,7 +9646,7 @@ for(u32 j=0;j<(u32)M2C_FIELD(arg1,s16*,0);j++){
 u16 *pair=M2C_FIELD(arg1,u16**,4)+j*2;
 dstIndex=pair[1];
 u32 d=(u16)__lhbrx(&dstIndex,0);
-u32 *out; u32 *in;
+u32 *in; u32 *out;
 srcIndex=M2C_FIELD(arg1,u16**,4)[j*2];
 u32 s=(u16)__lhbrx(&srcIndex,0);
 in=(u32*)((u8*)arg2+s*48);
@@ -9968,7 +9977,7 @@ s32 fn_803855D0(void *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restrict arg3)
  fn_803A1240(&raw8,(s32)arg2,(s32)arg1);t8=raw8;
  d.x=t8.x;d.y=t8.y;d.z=t8.z;d.w=t8.w;
  rr=*arg3**arg3;
- len2=d.z*d.z+(d.x*d.x+d.y*d.y);
+ len2=d.x*d.x+d.y*d.y+d.z*d.z;
  if(len2<=rr) {
  f32 qw,qz,qy,qx;
  qx=arg1[0].x;qy=arg1[0].y;qz=arg1[0].z;qw=arg1[0].w;
@@ -9983,7 +9992,7 @@ s32 fn_803855D0(void *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restrict arg3)
  fn_803A1240(&raw9,(s32)arg2,(s32)(arg1+1));t9=raw9;
  d.x=t9.x;d.y=t9.y;d.z=t9.z;d.w=t9.w;
  rr=*arg3**arg3;
- len2=d.z*d.z+(d.x*d.x+d.y*d.y);
+ len2=d.x*d.x+d.y*d.y+d.z*d.z;
  if(len2<=rr) {
  f32 qw,qz,qy,qx;
  qx=arg1[1].x;qy=arg1[1].y;qz=arg1[1].z;qw=arg1[1].w;
@@ -9998,7 +10007,7 @@ s32 fn_803855D0(void *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restrict arg3)
  fn_803A1240(&raw10,(s32)arg2,(s32)(arg1+2));t10=raw10;
  d.x=t10.x;d.y=t10.y;d.z=t10.z;d.w=t10.w;
  rr=*arg3**arg3;
- len2=d.z*d.z+(d.x*d.x+d.y*d.y);
+ len2=d.x*d.x+d.y*d.y+d.z*d.z;
  if(len2<=rr) {
  f32 qw,qz,qy,qx;
  qx=arg1[2].x;qy=arg1[2].y;qz=arg1[2].z;qw=arg1[2].w;
