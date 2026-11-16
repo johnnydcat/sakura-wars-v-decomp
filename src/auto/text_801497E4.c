@@ -3,8 +3,7 @@
 #include "common.h"
 
 static inline u32 SwapU32(u32 v) {
-    u32 *p = &v;
-    return __lwbrx(p, 0);
+    return __lwbrx(&v, 0);
 }
 
 typedef struct {
@@ -21,10 +20,10 @@ typedef struct {
 
 
 #pragma push
-#pragma opt_instruction_scheduling on
+#pragma scheduling 7400
 void fn_801497E4(void) {
     extern u8 lbl_80401440[];
- u32 first, second;
+ u32 second, first;
 
     M2C_FIELD(lbl_80401440, u32 *, 0x8) = SwapU32(0x49454141);
     M2C_FIELD(lbl_80401440, u32 *, 0x80) = SwapU32(0x41454141);
