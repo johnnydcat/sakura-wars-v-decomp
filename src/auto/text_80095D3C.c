@@ -32,20 +32,18 @@ static inline void Vec3_Copy(Vec3 *dst, const Vec3 *src) {
     dst->y = src->y;
     dst->z = src->z;
 }
-static inline void Vec3_Set(Vec3 *dst, const Vec3 *src) {
-    *dst = *src;
-}
 
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling 750
+#pragma peephole 3
 void fn_80095D3C(void) {
     lbl_803EAB48[0].pos = lbl_803EAC58;
     lbl_803EAB48[1].pos = lbl_803EAC64;
     lbl_803EAB48[2].pos = lbl_803EAC70;
     lbl_803EAB48[3].pos = lbl_803C9750;
 }
-#pragma scheduling reset
+#pragma peephole reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B30F4)(void) = fn_80095D3C;
