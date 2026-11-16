@@ -3898,32 +3898,32 @@ void fn_80235B20(void *arg0)
     s32 pos;
     s32 end60;
     s32 last;
-    struct {s32 value;} padding;
+    s32 rem;
     s32 cur;
     s32 extent;
     s32 first;
-    s32 size;
     s32 base;
+    s32 size;
     size = M2C_FIELD(arg0, s32 *, 0x58);
     pos = M2C_FIELD(arg0, s32 *, 0x70);
     base = M2C_FIELD(arg0, s32 *, 0x68);
     end60 = M2C_FIELD(arg0, s32 *, 0x60);
     ch = M2C_FIELD(arg0, s32 *, 0x50);
     count = M2C_FIELD(arg0, s32 *, 0x4C);
-    padding.value = size - 1;
+    rem = size - 1;
     last = ((pos + size) - 1) / size;
     first = ((size + (end60 - base)) - 1) / size;
-    padding.value -= ((pos + size) - 1) % size;
+    rem -= ((pos + size) - 1) % size;
     count /= ch;
     cur = M2C_FIELD(arg0, s32 *, 0x6C);
     extent = first * size;
-    if ((last < first) && (((base + extent) - padding.value) < (M2C_FIELD(arg0, s32 *, 0x60))))
+    if ((last < first) && (((base + extent) - rem) < (M2C_FIELD(arg0, s32 *, 0x60))))
     {
       first += 1;
     }
     if (pos < cur)
     {
-      cur += padding.value;
+      cur += rem;
     }
     if (count > (cur / size))
     {
@@ -3950,15 +3950,14 @@ void fn_80235B20(void *arg0)
   {
     a = (void *) (M2C_FIELD(arg0, s32 *, 8));
     b = (M2C_FIELD(arg0, s32 *, 0x5C)) + ((M2C_FIELD(arg0, s32 *, 0x68)) * 2);
-    new_var = M2C_FIELD(arg0, s32 *, 0x48);
-    fn_8023366C(a, new_var, count, b, b + ((M2C_FIELD(arg0, s32 *, 0x64)) * 2));
-    fn_802336A0(a);
-  }
-  else
-  {
-    a = (void *) (M2C_FIELD(arg0, s32 *, 8));
-    b = (M2C_FIELD(arg0, s32 *, 0x5C)) + ((M2C_FIELD(arg0, s32 *, 0x68)) * 2);
-    fn_80233604(a, M2C_FIELD(arg0, s32 *, 0x48), count, b, 0);
+          fn_8023366C(a, M2C_FIELD(arg0, s32 *, 0x48), count, b, b + ((M2C_FIELD(arg0, s32 *, 0x64)) * 2));
+      fn_802336A0(a);
+    }
+    else
+    {
+      a = (void *) (M2C_FIELD(arg0, s32 *, 8));
+      b = (M2C_FIELD(arg0, s32 *, 0x5C)) + ((M2C_FIELD(arg0, s32 *, 0x68)) * 2);
+      fn_80233604(a, M2C_FIELD(arg0, s32 *, 0x48), count, b, 0);
     fn_802336A0(a);
   }
 }
