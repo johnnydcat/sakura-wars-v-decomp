@@ -106,8 +106,7 @@ static char wudEventString464[] = "BTA_HH_GET_IDLE_EVT\n";
 static char wudEventString488[] = "BTA_HH_GET_DCSP_EVT\n";
 static char wudEventString512[] = "BTA_HH_API_ERR_EVT\n";
 #pragma pop
-extern u8 lbl_80419158[];
-static u8 lbl_804AA480[1872];
+extern u8 lbl_80419158[],lbl_804AA480[1872];
 extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
 extern s32 lbl_805703B8,lbl_805703C0;
 extern u32 lbl_805703BC;
