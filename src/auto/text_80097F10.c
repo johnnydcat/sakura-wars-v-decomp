@@ -3,32 +3,36 @@
 #include "common.h"
 typedef struct {
     f32 x, y, z;
-} Vec3_80097F10;
+} CopyVec3;
 
 typedef struct {
-    s32 a, b;
-    Vec3_80097F10 v;
+    u32 unk0[2];
+    CopyVec3 v;
 } Entry80097F10;
 
-typedef struct {
-    Entry80097F10 e[9];
-    u8 pad[0x4C];
-    Vec3_80097F10 v[8];
-} Big80097F10;
+extern const CopyVec3 lbl_803C9750;
 
-extern Big80097F10 lbl_803EAE60;
-extern const Vec3_80097F10 lbl_803C9750;
+static Entry80097F10 lbl_803EAE60[9] = { { { 1 } } };
+static u8 lbl_803EAF14[0x4C] = { 1 };
+static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_80097F10(void) {
-    lbl_803EAE60.e[0].v = lbl_803EAE60.v[0];
-    lbl_803EAE60.e[1].v = lbl_803EAE60.v[1];
-    lbl_803EAE60.e[2].v = lbl_803EAE60.v[2];
-    lbl_803EAE60.e[3].v = lbl_803EAE60.v[3];
-    lbl_803EAE60.e[4].v = lbl_803EAE60.v[4];
-    lbl_803EAE60.e[5].v = lbl_803EAE60.v[5];
-    lbl_803EAE60.e[6].v = lbl_803EAE60.v[6];
-    lbl_803EAE60.e[7].v = lbl_803EAE60.v[7];
-    lbl_803EAE60.e[8].v = lbl_803C9750;
+    lbl_803EAE60[0].v = lbl_803EAF60;
+    lbl_803EAE60[1].v = lbl_803EAF6C;
+    lbl_803EAE60[2].v = lbl_803EAF78;
+    lbl_803EAE60[3].v = lbl_803EAF84;
+    lbl_803EAE60[4].v = lbl_803EAF90;
+    lbl_803EAE60[5].v = lbl_803EAF9C;
+    lbl_803EAE60[6].v = lbl_803EAFA8;
+    lbl_803EAE60[7].v = lbl_803EAFB4;
+    lbl_803EAE60[8].v = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
