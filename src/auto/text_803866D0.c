@@ -6531,6 +6531,7 @@ void fn_80392D70(void *arg0, void **arg1) {
 #pragma global_optimizer off
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     u32 mask;
+ struct {u32 value;} scale;
     if (arg0 == 8) {
         return (((arg3 >> 3) + (arg4 >> 2) * ((arg1 + 7) >> 3)) << 5) + ((arg3 & 7) + ((arg4 & 3) << 3));
     }
@@ -6538,7 +6539,8 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
     mask = arg3 & 3;
-    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 >> 3);
+ scale.value = arg0 >> 3;
+    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * scale.value;
 }
 #pragma global_optimizer reset
 
@@ -21637,7 +21639,3 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2) {
     node[1] = (s32)rep;
 }
 #pragma use_lmw_stmw reset
-
-static const s32 blendDst80396190[4] = {0, 0, 1, 2};
-static const s32 blendSrc80396190[8] = {1, 1, 2, 3, 4, 5, 6, 7};
-static const s32 blendOp80396190[4] = {0, 1, 2, 3};
