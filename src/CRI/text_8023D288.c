@@ -10396,13 +10396,15 @@ void fn_80249034(void) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_strength_reduction off
+#pragma opt_propagation off
 #pragma cplusplus off
 void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma cplusplus off
 void fn_8024909C(void);
 #pragma cplusplus reset
+#pragma opt_common_subs off
 void fn_8024909C(void) {
     typedef struct { u8 pad[0x18]; s32 value; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
