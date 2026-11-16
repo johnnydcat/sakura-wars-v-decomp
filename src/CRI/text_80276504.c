@@ -7903,12 +7903,24 @@ void fn_8027A054(s32 arg0) {
 
 #pragma push
 #pragma dont_inline off
-static inline void CriSetupDescA06C(s32 *t, s32 base, s32 count, s32 stride, s32 zero) {
+static inline s32 CriSetupDescA06C(s32 *t, s32 base, s32 count, s32 stride, s32 zero) {
+    s32 addr;
+    s32 i;
+
     t[0] = base;
     t[1] = count;
     t[2] = stride;
     t[3] = base;
     t[4] = zero;
+    addr = base + stride;
+    count--;
+    for (i = 0; i < (count < 16 ? count : 16); i++) {
+        t[5] = addr;
+        addr += stride;
+        t[6] = zero;
+        t += 2;
+    }
+    return 0;
 }
 #pragma pop
 #pragma push
