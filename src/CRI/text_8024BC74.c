@@ -1,6 +1,5 @@
 /* Functions from 0x8024BC74 to 0x8025DC58, a part of text_8024B788.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-typedef struct CriScanResult59358 { s32 result; s32 found; } CriScanResult59358;
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
@@ -11760,8 +11759,8 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     struct { s32 value; } n;
-    struct { s32 value; } found;
     struct { s32 value; } ret;
+    struct { s32 value; } found;
     s32 size;
 
     self = (u8 *) arg0;
@@ -11804,10 +11803,7 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(self, s32 *, 0xD94) = size;
         memcpy(M2C_FIELD(self, s32 *, 0xD8C), buf, size);
     }
-    if (found.value != 0) {
-        ret.value = found.value;
-    }
-    return ret.value;
+    return found.value != 0 ? found.value : ret.value;
 }
 #pragma use_lmw_stmw reset
 
