@@ -7029,7 +7029,17 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus reset
 #pragma push
+#pragma dont_inline off
+static inline u32 MaskHi8024B348(u32 w) {
+    return __rlwimi((w<<8)&0xff00,w,16,0,7);
+}
+#pragma pop
+#pragma push
 #pragma opt_lifetimes on
+#pragma push
+#pragma opt_lifetimes off
+#pragma push
+#pragma opt_lifetimes off
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; s32 inner; s32 outer; s32 stride; s32 skip; s32 extra; u32 *dest; u32 *src; s32 i;
  u32 word; u32 a,b;
@@ -7040,23 +7050,24 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
  for(j=0;j<outer;j++) {
  for(i=0;i<inner;i++) {
- a=MaskLo8024B348(*(u32 *)src);
- b=MaskHi8024B348(*(u32 *)src);
+ word=*(u32 *)src;
+ a=__rlwimi((word>>8)&0xff00,word,0,0,7);
+ b=__rlwimi((word<<8)&0xff00,word,16,0,7);
  dest[0]&=a|0x00ff00ff;
  dest[1]&=b|0x00ff00ff;
- src+=stride;
- a=MaskLo8024B348(*(u32 *)src);
- b=MaskHi8024B348(*(u32 *)src);
+ src+=stride; word=*(u32 *)src;
+ a=__rlwimi((word>>8)&0xff00,word,0,0,7);
+ b=__rlwimi((word<<8)&0xff00,word,16,0,7);
  dest[2]&=a|0x00ff00ff;
  dest[3]&=b|0x00ff00ff;
- src+=stride;
- a=MaskLo8024B348(*(u32 *)src);
- b=MaskHi8024B348(*(u32 *)src);
+ src+=stride; word=*(u32 *)src;
+ a=__rlwimi((word>>8)&0xff00,word,0,0,7);
+ b=__rlwimi((word<<8)&0xff00,word,16,0,7);
  dest[4]&=a|0x00ff00ff;
  dest[5]&=b|0x00ff00ff;
- src+=stride;
- a=MaskLo8024B348(*(u32 *)src);
- b=MaskHi8024B348(*(u32 *)src);
+ src+=stride; word=*(u32 *)src;
+ a=__rlwimi((word>>8)&0xff00,word,0,0,7);
+ b=__rlwimi((word<<8)&0xff00,word,16,0,7);
  dest[6]&=a|0x00ff00ff;
  dest[7]&=b|0x00ff00ff;
  src+=stride;
