@@ -23556,6 +23556,8 @@ void fn_801B0EA0(u8 *arg0) {
     }
 }
 
+#pragma push
+#pragma global_optimizer off
 #pragma opt_strength_reduction off
 s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_801B39C0(s32, s32);
