@@ -5524,6 +5524,7 @@ fail:
 }
 
 typedef struct ClipWork90EEC { u32 zero[4]; f32 t[4]; f32 v[4]; } ClipWork90EEC;
+typedef struct ClipDistances90EEC { f32 c[8]; f32 res[4]; } ClipDistances90EEC;
 
 #pragma push
 #pragma dont_inline off
