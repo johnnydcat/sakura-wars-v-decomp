@@ -210,8 +210,11 @@ void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 level;
 
     level = OSDisableInterrupts();
+    #pragma push
+    #pragma scheduling off
     lbl_80570048 = arg1;
     *arg0 = &lbl_80570050;
+    #pragma pop
     fn_80214E88();
     OSRestoreInterrupts(level);
 }
