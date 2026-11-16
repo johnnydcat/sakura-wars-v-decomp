@@ -4980,10 +4980,10 @@ s32 fn_802404C0(s32,s32,s32,s32,s32);
 Ret80240B80 fn_80240B80();
 #pragma use_lmw_stmw on
 #pragma cplusplus off
-void fn_8023FF6C();
+void fn_8023FF6C(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_8023FF6C();
+void fn_8023FF6C(void *arg0);
 #pragma cplusplus reset
 void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
