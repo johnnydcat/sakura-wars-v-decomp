@@ -2028,7 +2028,6 @@ BTM_DeviceReset(fn_802D0620);
 }
 }
 #pragma scheduling 7400
-#pragma opt_common_subs reset
 
 #pragma opt_lifetimes reset
 #pragma scheduling reset
