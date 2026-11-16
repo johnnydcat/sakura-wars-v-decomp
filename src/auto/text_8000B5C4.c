@@ -6289,7 +6289,7 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
 M2C_UNK fn_800136A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern s32 lbl_8056FCF4;
     extern s32 lbl_8056FCF8;
-    s32 fn_80013520(s32, s32, s32, s32, s32, s32);
+    s32 fn_80013520();
     s32 *entry;
 
     entry = (s32 *) lbl_8056FCF4;
@@ -22684,7 +22684,7 @@ void fn_800376C4(void *arg0) {
             work.b[3] = SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x20));
             work.c = SwapU32_80048E44(M2C_FIELD(src, u32 *, 0x2C));
             work.d = SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x30));
-            SetVec4ZYX_800376C4(work.e, SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x3C)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x38)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x34)), one = lbl_805711B4);
+            SetVec4ZYX_800376C4(work.e, SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x3C)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x38)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x34)), one = 1.0f);
             work.f = SwapU32_80048E44(M2C_FIELD(src, u32 *, 0x40));
             SetVec4YZX_800376C4(work.g, SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x48)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x4C)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x44)), one);
             SetVec4XZY_800376C4(work.h, SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x50)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x58)), SwapF32Res_80026DE4(&M2C_FIELD(src, f32 *, 0x54)), one);
