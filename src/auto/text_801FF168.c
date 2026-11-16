@@ -18,7 +18,6 @@ static inline void NameEntry_init(char *name, s32 id, s32 flag, NameEntry *e) {
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-#pragma optimization_level 3
 #pragma opt_propagation off
 #pragma global_optimizer off
 void fn_801FF168(void)
