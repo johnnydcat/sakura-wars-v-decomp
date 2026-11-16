@@ -275,15 +275,13 @@ s32 fn_8008F528(s32 arg0) {
     return 0;
 }
 
-#pragma scheduling reset
 s32 fn_8008F54C(s32 *arg0) {
 void fn_8000ED4C(void *, ...);
 extern s32 lbl_8056FE08;
 void fn_80094714(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*,s32*);
 extern u8 lbl_803EA8B0[30], lbl_803EA8D0[24];
 s32 sp28,sp24,sp20,sp1C,sp18,sp14,sp10;
-register s32 rest;
-s32 a3,a2,a4,a5,a6,a0;
+s32 rest,a3,a2,a4,a5,a6,a0;
 s32 obj;
 if((obj=lbl_8056FE08)==0){fn_8000ED4C(lbl_803EA8B0);return 0;}
 a5=arg0[5];a4=arg0[4];a6=arg0[6];a2=arg0[2];a3=arg0[3];
