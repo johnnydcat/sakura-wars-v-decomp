@@ -8063,6 +8063,7 @@ static inline s32 TabWord80396190(const s32 *t, s32 i) { return t[i]; }
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma pool_data on
+#pragma always_inline on
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
@@ -13125,8 +13126,8 @@ void fn_8039F828(f32 *m, const f32 *q) {
     z = vq[2];
     x2 = two * x;
     y2 = two * y;
-    w = vq[3];
     z2 = two * z;
+    w = vq[3];
     zero = lbl_80575BCC;
     w2 = two * w;
     yy = y2 * y;
