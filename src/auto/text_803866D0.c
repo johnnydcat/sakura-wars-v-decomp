@@ -15123,6 +15123,7 @@ void fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
+#pragma optimize_for_size reset
 void fn_803A2EE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_803A2D3C(s32, s32, s32, s32, void (*)(), void (*)());
     void fn_803A288C();
@@ -15530,6 +15531,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma auto_inline off
 #pragma push
 #pragma peephole on
+#pragma opt_strength_reduction off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 b, a, c, d, f, e, g, h;
