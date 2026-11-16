@@ -7298,7 +7298,7 @@ extern u8 lbl_8056FBAC;
     u8 *temp_r28;
     u8 *temp_r5;
 
-    table=src->table;
+    {const TexSetupTable *cursor=&src->table; table=*cursor++;}
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -7310,7 +7310,7 @@ t80=src->t80;ctx->settings=t80;} else if ((u32)arg2==0x40) {
 t40=src->t40;ctx->settings=t40;} else if ((u32)arg2==0x20) {
 t20=src->t20;ctx->settings=t20;} else {
             temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
-            defaults=src->defaults;
+            {const TexSetupTable *cursor=&src->defaults; defaults=*cursor++;}
             ctx->settings=*(TexSetupTriple*)temp_r28;
             if ((s32) arg2 == 0) {
                 ctx->settings.v[2] = 0x3C;
@@ -12717,6 +12717,10 @@ f32 fn_8039ECE0(const void *arg0, s32 arg1) {
 #pragma scheduling reset
 typedef struct Curve8039EDB4 { u16 f0; u16 f2; u32 f4; u32 f8; } Curve8039EDB4;
 typedef const Curve8039EDB4 *CurveArg8039EDB4;
+f32 fn_8039EDB4(CurveArg8039EDB4, s32, f32, f32);
+static inline f32 CurveEval8039EF84(s32 curve, s32 input, f32 time, f32 scale) {
+    return fn_8039EDB4((CurveArg8039EDB4)curve, input, time, scale);
+}
 f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma dont_inline on
  extern f32 lbl_80575BA8,lbl_80575BAC;
@@ -12786,6 +12790,25 @@ f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_lifetimes reset
 #pragma push
 #pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling off
+#pragma opt_prologue reset
+#pragma opt_lifetimes reset
+#pragma push
+#pragma opt_store_scheduling on
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  struct {s32 value;} index;
  f32 temp1;
@@ -12822,7 +12845,8 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index.value,t,s);
+ s32 idx=index.value;
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,idx,t,s);
  }
  curves++; values++;
  }
@@ -17412,9 +17436,9 @@ void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; u32 n; index+=4; n=0; q=arg1+index; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n*4; goto valid_command;}
+   case 1: {u32 *q; u32 n; index+=4; n=0; q=arg1+index; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n<<2; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 *q; u32 n; index+=8; n=0; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
+   case 3: {u32 *q; u32 n; index+=8; n=0; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
