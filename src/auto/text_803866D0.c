@@ -280,13 +280,6 @@ typedef struct { f32 x, y, z, w; } Vec4_803922EC;
 static inline void CopyBytes80392E38(u8 *dst, const u8 *src, s32 n) { s32 i; for (i = 0; i < n; i++) dst[i] = src[i]; }
 static inline void CopyBytesR80392E38(const u8 *src, u8 *dst, s32 n) { s32 i; for (i = 0; i < n; i++) dst[i] = src[i]; }
 static inline void Vec8039318C_Set(f32 *v, f32 x, f32 y, f32 z) { v[0]=x; v[1]=y; v[2]=z; }
-static inline Vec8039318C Lerp3Vec8039318C(const f32 *a, const f32 *b, f32 s, f32 t) {
-    Vec8039318C r;
-    r.x = a[0]*s + b[0]*t;
-    r.y = a[1]*s + b[1]*t;
-    r.z = a[2]*s + b[2]*t;
-    return r;
-}
 extern u8 lbl_80439F30[];
 extern s32 lbl_80570BC0;
 extern const f32 lbl_80575AC0;
