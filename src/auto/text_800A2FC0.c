@@ -7345,14 +7345,15 @@ fail:
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_lifetimes off
-s32 fn_800B01D4(void *arg0,s32 *arg1) {
+#pragma opt_lifetimes on
+s32 fn_800B01D4(s32 arg0Arg,s32 *arg1) {
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
 void *fn_8000D760(s32);
 void *fn_80370FFC(void *,s32,s32);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 s32 *fn_800BE5A4(s32 *);
+void *arg0=(void *)arg0Arg;
 s32 *cur;
 u8 *table;
 u32 end;
@@ -7378,7 +7379,7 @@ offset=((((u32)arg1[2])>>8)&0xff00)|(offset&0xffff00ff);
 offset=(((u32)arg1[2])>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
 size=((((u32)arg1[1])>>24)|((((u32)arg1[1])>>8)&0xff00))|((((u32)arg1[1])<<24)|((((u32)arg1[1])<<8)&0xff0000));
-end=size+offset+(u32)arg1;
+end=size+(u32)cur;
 for(index=0;cur && (u32)cur<end;) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
 else {
