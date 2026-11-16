@@ -106,7 +106,7 @@ static char wudEventString464[] = "BTA_HH_GET_IDLE_EVT\n";
 static char wudEventString488[] = "BTA_HH_GET_DCSP_EVT\n";
 static char wudEventString512[] = "BTA_HH_API_ERR_EVT\n";
 #pragma pop
-u8 lbl_80419158[0x9FC] = {0x05,0x01,0x09,0x05};
+static u8 lbl_80419158[0x9FC] = {0x05,0x01,0x09,0x05};
 extern u8 lbl_804AA480[1872];
 extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
 extern s32 lbl_805703B8,lbl_805703C0;
@@ -2147,7 +2147,7 @@ BTA_DmSetVisibility(0,1);
 void fn_802D0E30(void *arg0) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); s32 fn_8021864C(void *,void *,s32);
- void fn_802D33E0(s32,...); u8 fn_802DBBDC(void *,void *,s32,s32);
+ void WUD_DEBUGPrint(s32,...); u8 fn_802DBBDC(void *,void *,s32,s32);
  void fn_802DE278(void *,u16,u8,u8,BteDeviceConfig *);
  extern u8 lbl_80419158[];
  BteDeviceConfig config,copy;
@@ -2155,10 +2155,10 @@ void fn_802D0E30(void *arg0) {
  level=OSDisableInterrupts();
  p=fn_802D1110(arg0);
  status=fn_802DBBDC(p+0x40,p+0x46,0,0);
- fn_802D33E0((s32)(str+0x97C),status);
+ WUD_DEBUGPrint((s32)(str+0x97C),status);
  if(fn_8021864C(p,str+0x268,16)==0 || (fn_8021864C(p,str+0x27C,16)==0 && lbl_8056F638)) {
  config.value=0xD9; config.data=lbl_80419158;
- fn_802D33E0((s32)(str+0x998));
+ WUD_DEBUGPrint((s32)(str+0x998));
  copy=config;
  fn_802DE278(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
  }
