@@ -185,3 +185,6 @@ void fn_8008CB24(void) {
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma pop
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30DC)(void) = fn_8008CB24;
+#pragma force_active reset
