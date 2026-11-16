@@ -21834,7 +21834,7 @@ extern "C" void fn_801ADA10(void *arg0) {
     }
     M2C_FIELD(arg0, f32 *, 0x144) -= dec;
     M2C_FIELD(arg0, f32 *, 0x144) = M2C_FIELD(arg0, f32 *, 0x144) > lbl_80573618 ? M2C_FIELD(arg0, f32 *, 0x144) : lbl_80573618;
-    ((void (*)(void *))fn_801AB478)(arg0);
+    fn_801AB478((s32) arg0);
 }
 #pragma cplusplus reset
 
