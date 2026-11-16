@@ -1825,7 +1825,6 @@ void OSInit(void) {
  OSIOSVersion ios;
  char *messages=OSMessages_804279A0;
  u8 *reboot=(u8 *)__OSRebootParams;
- OSExecRebootParams *params=(OSExecRebootParams *)__OSRebootParams;
  u32 fgWord, bgWord;
  if(AreWeInitialized_805706C4) return;
  AreWeInitialized_805706C4=1;
