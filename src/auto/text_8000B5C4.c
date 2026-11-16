@@ -19313,6 +19313,24 @@ void fn_80030118(void *arg0) {
 }
 
 #pragma dont_inline reset
+static inline s32 UpdateRow_800301E0(void *self, s32 off, s32 flag, u8 *row, void *obj) {
+    f32 fn_800303C4(void *, s32, f32, f32);
+    extern const f32 lbl_8057110C;
+    f64 t;
+    M2C_FIELD(row, f32 *, 0x48) = M2C_FIELD(row, f32 *, 0x4C);
+    M2C_FIELD(row, void **, 0x40) = M2C_FIELD(M2C_FIELD(obj, void ***, 4)[M2C_FIELD(row, s32 *, 0x50)], void **, 4);
+    if (flag != 0) {
+        t = M2C_FIELD(row, f32 *, 0x54) = fn_800303C4(self, off, SwapF32p_8004747C(M2C_FIELD(row, f32 **, 0x40) + 3), SwapF32p_8004747C(M2C_FIELD(row, f32 **, 0x40) + 4));
+        M2C_FIELD(row, f32 *, 0x58) = (f32) t;
+    }
+    M2C_FIELD(row, f32 *, 0x4C) = fn_800303C4(self, off + 1, SwapF32p_8004747C(M2C_FIELD(row, f32 **, 0x40)), SwapF32p_8004747C(M2C_FIELD(row, f32 **, 0x40) + 1));
+    M2C_FIELD(row, f32 *, 0x60) = fn_800303C4(self, off + 2, SwapF32p_8004747C(M2C_FIELD(row, f32 **, 0x40) + 5), SwapF32p_8004747C(M2C_FIELD(row, f32 **, 0x40) + 6));
+    if (lbl_8057110C == M2C_FIELD(row, f32 *, 0x58)) {
+        M2C_FIELD(row, f32 *, 0x44) = M2C_FIELD(row, f32 *, 0x4C);
+        return 0;
+    }
+    return 1;
+}
 #pragma global_optimizer reset
 #pragma global_optimizer on
 s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
@@ -19325,10 +19343,10 @@ s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     case 1: other=M2C_FIELD(arg0,void **,0x24); obj=M2C_FIELD(arg0,void **,0x28); off=M2C_FIELD(obj,u16 *,0x56); off=fn_8038155C(obj,other,M2C_FIELD(other,f32 *,0x30))+(arg1+off); break;
     }
     obj = M2C_FIELD(arg0, void ***, 0x2C)[arg1];
-    arg1 = (s32)((u8 *) arg0 + arg1 * 0x24);
+    arg1 = (s32)arg0 + arg1 * 0x24;
     M2C_FIELD(arg1, f32 *, 0x48) = M2C_FIELD(arg1, f32 *, 0x4C);
     M2C_FIELD(arg1, void **, 0x40) = M2C_FIELD(M2C_FIELD(obj, void ***, 4)[M2C_FIELD(arg1, s32 *, 0x50)], void **, 4);
-    if (arg2 != 0) {
+    if (arg2) {
         t = M2C_FIELD(arg1, f32 *, 0x54) = fn_800303C4(arg0, off, SwapF32p_8004747C(M2C_FIELD(arg1, f32 **, 0x40) + 3), SwapF32p_8004747C(M2C_FIELD(arg1, f32 **, 0x40) + 4));
         M2C_FIELD(arg1, f32 *, 0x58) = (f32) t;
     }
