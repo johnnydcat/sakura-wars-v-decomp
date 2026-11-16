@@ -4970,7 +4970,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -6433,7 +6433,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining, n;
+ s32 pos, remaining, n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -6459,8 +6459,9 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
+ pos=M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)+=arg2;
+ M2C_FIELD(arg0,s32*,0x10)=pos+arg2;
  M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
@@ -8362,6 +8363,7 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  extern const u8 lbl_803CE0E0[440];
  extern s32 lbl_80460E48[];
  extern s32 lbl_80460E50[];
+ extern HookState lbl_80460E38;
  HookState *state=&lbl_80460E38;
  s32 result;
  if(state->callbacks[0].fn) {
@@ -8389,6 +8391,8 @@ s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
@@ -8409,6 +8413,7 @@ break;
 if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
+#pragma pop
 
 #pragma use_lmw_stmw reset
 
@@ -8786,6 +8791,7 @@ void fn_80245CF0(void);
 void fn_80245CF0(void);
 #pragma cplusplus reset
 #pragma opt_propagation on
+#pragma peephole 3
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
@@ -8808,6 +8814,7 @@ void fn_80245CF0(void) {
     }
     state->unk0++;
 }
+#pragma peephole reset
 #pragma pop
 
 #pragma push
@@ -10385,13 +10392,11 @@ void fn_8024909C(void) {
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
-    Sub *sub;
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (Sub *) ((u8 *) base + 0x10);
-        old = sub->value;
+        old = ((Sub *) ((u8 *) base + 0x10))->value;
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
