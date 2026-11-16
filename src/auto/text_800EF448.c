@@ -5501,11 +5501,11 @@ void fn_800F72F4(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_propagation on
+#pragma opt_propagation off
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma inline_depth 8
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_800F732C(void *arg0, s32 arg1) {
     s32 fn_800F6F0C(void *);
     M2C_UNK fn_801C8D28(void *);
