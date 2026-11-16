@@ -528,7 +528,7 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     }
     while (arg2 > 0) {
         data = *src;
-        src = (s32 *)((u8 *)src + ((data & 0xC0000000) - (data & 0xC0000000)) + 4);
+        src++;
         err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
