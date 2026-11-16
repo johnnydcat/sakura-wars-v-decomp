@@ -23,18 +23,6 @@ static inline void UtRect_Normalize(UtRect_802B1800 *rect) {
     rect->top = FSelect(b - t, t, b);
     rect->bottom = FSelect(b - t, b, t);
 }
-/* same Normalize, fields written top-first (the order 0x802B1B10 case 10 uses) */
-static inline void UtRect_NormalizeTop_802B1B10(UtRect_802B1800 *rect) {
-    f32 t = rect->top;
-    f32 l = rect->left;
-    f32 r = rect->right;
-    f32 b = rect->bottom;
-
-    rect->top = FSelect(b - t, t, b);
-    rect->left = FSelect(r - l, l, r);
-    rect->right = FSelect(r - l, r, l);
-    rect->bottom = FSelect(b - t, b, t);
-}
 typedef void Ret802B1200;
 #pragma cplusplus on
 struct WsdSource {
@@ -375,6 +363,8 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
             M2C_FIELD(arg1, f32 *, 0xC) = y + fn_802B3280(M2C_FIELD(arg3, void **, 0));
         }
         {
+            f32 dt;
+            f32 dl;
             f32 b;
             f32 r;
             f32 t;
@@ -383,10 +373,12 @@ extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
             t = M2C_FIELD(arg1, f32 *, 4);
             l = M2C_FIELD(arg1, f32 *, 0);
             r = M2C_FIELD(arg1, f32 *, 8);
-            M2C_FIELD(arg1, f32 *, 4) = FSelect(b - t, t, b);
-            M2C_FIELD(arg1, f32 *, 0) = FSelect(r - l, l, r);
-            M2C_FIELD(arg1, f32 *, 8) = FSelect(r - l, r, l);
-            M2C_FIELD(arg1, f32 *, 0xC) = FSelect(b - t, b, t);
+            dt = b - t;
+            dl = r - l;
+            M2C_FIELD(arg1, f32 *, 4) = FSelect(dt, t, b);
+            M2C_FIELD(arg1, f32 *, 0) = FSelect(dl, l, r);
+            M2C_FIELD(arg1, f32 *, 8) = FSelect(dl, r, l);
+            M2C_FIELD(arg1, f32 *, 0xC) = FSelect(dt, b, t);
         }
         return 3;
     case 9:
