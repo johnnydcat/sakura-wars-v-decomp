@@ -6668,19 +6668,6 @@ static inline s32 FrameSize_80277C5C(s32 w, s32 h) {
     return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
 }
 
-static inline void SetPlanesWH_80277C5C(s32 w, s32 h, void *out, s32 *cur) {
-    M2C_FIELD(out, s16 *, 0xD6) = (w + 31) / 32 * 32;
-    M2C_FIELD(out, s16 *, 0xD4) = (w / 2 + 31) / 32 * 32;
-    M2C_FIELD(out, s32 *, 0xD0) = cur[0];
-    M2C_FIELD(out, s32 *, 0xC8) = M2C_FIELD(out, s32 *, 0xD0) + h * ((w + 31) / 32 * 32);
-    M2C_FIELD(out, s32 *, 0xCC) = M2C_FIELD(out, s32 *, 0xC8) + (h / 2) * ((w / 2 + 31) / 32 * 32);
-    M2C_FIELD(out, s16 *, 0xE6) = (w + 31) / 32 * 32;
-    M2C_FIELD(out, s16 *, 0xE4) = (w / 2 + 31) / 32 * 32;
-    M2C_FIELD(out, s32 *, 0xE0) = cur[1];
-    M2C_FIELD(out, s32 *, 0xD8) = M2C_FIELD(out, s32 *, 0xE0) + h * ((w + 31) / 32 * 32);
-    M2C_FIELD(out, s32 *, 0xDC) = M2C_FIELD(out, s32 *, 0xD8) + (h / 2) * ((w / 2 + 31) / 32 * 32);
-}
-
 static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
     M2C_FIELD(out, s16 *, 0xD6) = (w + 31) / 32 * 32;
     M2C_FIELD(out, s16 *, 0xD4) = (w / 2 + 31) / 32 * 32;
@@ -6721,7 +6708,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     ctx = (u8 *)arg0 + 0x27f8;
     oldW=(self->w+15)/16*16;
     oldH=(self->h+15)/16*16;
-    sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
+    sizeA=FrameSizeRaw_80277C5C(self->w,self->h);
     
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
