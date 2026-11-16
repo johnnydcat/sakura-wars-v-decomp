@@ -808,18 +808,6 @@ static inline f32 ParticleGain8004B8E0(void *obj) {
                        ReadParticleFloat398CC(obj, 0x10), ReadParticleFloat398CC(obj, 0x14));
 }
 
-static inline f32 ReadMapF32_8004B8E0(void *map, s32 offset) {
-    f32 value = M2C_FIELD(map, f32 *, offset);
-    u32 bits = __lwbrx(&value, 0);
-    return *(f32 *)&bits;
-}
-static inline f32 MapGain8004B8E0(void *map, void *obj) {
-    f32 a = ReadMapF32_8004B8E0(map, 0x14);
-    u32 raw = M2C_FIELD(map, u32 *, 0xC);
-    f32 b = ReadMapF32_8004B8E0(map, 0x10);
-    u32 sw = ABDA_SWAP32(raw);
-    return fn_80023768(sw, M2C_FIELD(obj, f32 *, 0x34), b, a);
-}
 
 static inline f32 ReadSwapF32(f32 *p) {
     f32 v = *p;
