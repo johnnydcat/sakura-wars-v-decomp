@@ -698,8 +698,8 @@ static inline u32 SwapU32p_8004747C(void *p) {
     return __lwbrx(p, 0);
 }
 
-static inline f32 ScaleRef8004DD0C(void *const *owner) {
-    return M2C_FIELD(*owner, f32 *, 0x34);
+static inline f32 *ScaleRef8004DD0C(void *const *owner) {
+    return &M2C_FIELD(*owner, f32 *, 0x34);
 }
 
 static inline f32 SwapF32Pair_8005F35C(f32 *p) {
