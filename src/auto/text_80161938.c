@@ -63,6 +63,11 @@ static inline void assignA040(QuatA040 *q, const QuatA040 *r) { q->x=r->x; q->y=
 void fn_80171F90(void *, void *, void *, void *);
 void fn_801720E0(void *, void *, void *, void *);
 void fn_80171598(void *, void *, void *, void *);
+static inline BOOL IsStopped80170570(void) {
+    extern const f32 lbl_80573200;
+    extern void *lbl_8056FFBC;
+    return lbl_80573200 == M2C_FIELD(lbl_8056FFBC, f32 *, 0x3094) && M2C_FIELD(lbl_8056FFBC, f32 *, 0x30A4) > lbl_80573200;
+}
 static inline void GetPosRot80170570(void *arg0, void *arg1, void *pos, void *rot) {
     u32 flags = M2C_FIELD(arg0, u32 *, 4);
     if (flags & 0x80) {
@@ -7614,9 +7619,6 @@ void fn_80170570(void *arg0, void *arg1) {
     typedef struct { QuatA040 p, n; } Hit8;
     typedef struct { QuatA040 origin, dir; } Ray8;
     extern const f32 lbl_80573200, lbl_80573208;
-    void fn_80171F90(void *, void *, void *, void *);
-    void fn_801720E0(void *, void *, void *, void *);
-    void fn_80171598(void *, void *, void *, void *);
     M2C_UNK fn_803A1240();
     void fn_803A1100(void *, void *);
     f32 fn_803A1194(void *);
@@ -7631,7 +7633,6 @@ void fn_80170570(void *arg0, void *arg1) {
     M2C_UNK fn_800B167C(s32, void *);
     M2C_UNK fn_800B15F8(s32, void *);
     f64 fn_8022457C(f32, f32);
-    const f32 *state;
     u32 flags;
     QuatA040 *res;
     void *w, *p;
@@ -7643,17 +7644,9 @@ void fn_80170570(void *arg0, void *arg1) {
     Hit8 hitA, hitB;
     QuatA040 pos, rot, c78, v68, t58, c48, c38, t28, t18, t8;
 
-    flags = M2C_FIELD(arg0, u32 *, 4);
-    if (flags & 0x80) {
-        fn_80171F90(arg0, arg1, &pos, &rot);
-    } else if ((flags & 0x100) || (flags & 0x200)) {
-        fn_801720E0(arg0, arg1, &pos, &rot);
-    } else {
-        fn_80171598(arg0, arg1, &pos, &rot);
-    }
-    state = (const f32 *)lbl_8056FFBC;
+    GetPosRot80170570(arg0, arg1, &pos, &rot);
     radius = M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), f32 *, 0x20);
-    if (lbl_80573200 == state[0x3094/4] && state[0x30A4/4] > lbl_80573200 &&
+    if (lbl_80573200 == M2C_FIELD(lbl_8056FFBC, f32 *, 0x3094) && M2C_FIELD(lbl_8056FFBC, f32 *, 0x30A4) > lbl_80573200 &&
         (M2C_FIELD(arg1, u32 *, 0xA8) & 1)) {
         M2C_FIELD(arg0, u32 *, 4) &= ~2;
     }
@@ -7736,14 +7729,7 @@ void fn_80170570(void *arg0, void *arg1) {
             }
         }
     }
-    flags = M2C_FIELD(arg0, u32 *, 4);
-    if (flags & 0x80) {
-        fn_80171F90(arg0, arg1, &pos, &rot);
-    } else if ((flags & 0x100) || (flags & 0x200)) {
-        fn_801720E0(arg0, arg1, &pos, &rot);
-    } else {
-        fn_80171598(arg0, arg1, &pos, &rot);
-    }
+    GetPosRot80170570(arg0, arg1, &pos, &rot);
     fn_800B167C(M2C_FIELD(arg0, s32 *, 0x50), &rot);
     fn_800B15F8(M2C_FIELD(arg0, s32 *, 0x50), &pos);
     dz = pos.z - rot.z;
