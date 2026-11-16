@@ -1880,6 +1880,7 @@ void OSInit(void) {
  if(!__OSInIPL&&!__OSInNandBoot) __OSInitPlayTime();
  if(!__OSInIPL&&!__OSInNandBoot&&!__OSInReboot) __OSStartPlayRecord();
 }
+#pragma pop
 #pragma global_optimizer reset
 #pragma push
 #pragma opt_lifetimes off
