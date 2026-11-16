@@ -11328,7 +11328,7 @@ void fn_8019A240(s32 arg0) {
     fn_800FA2E8(arg0 - 0x34);
 }
 
-#pragma scheduling 601
+#pragma scheduling 7450
 M2C_UNK fn_8019A248(s32 arg0, s32 arg1) {
     void *fn_8019F090(void *);
     extern M2C_UNK lbl_80405DD8[6];
@@ -14943,8 +14943,7 @@ extern "C" s32 fn_80012054(s32);
 extern "C" s32 fn_800121E8();
 extern "C" void *fn_8001787C(s32);
 #pragma scheduling reset
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     struct Self {
         u8 pad0[4];
@@ -14992,7 +14991,6 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma pop
 #pragma cplusplus reset
 
 s32 fn_801A0BFC(void *arg0) {
