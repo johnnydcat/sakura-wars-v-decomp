@@ -409,6 +409,7 @@ extern "C" static inline s32 ActorVt_v21(void *obj) { return ((ActorVt *) obj)->
 extern "C" static inline void ActorVt_v45(void *obj, s32 arg) { ((ActorVt *) obj)->v45(arg); }
 extern "C" static inline void ActorApply255DC(void *actor, void *self) { M2C_FIELD(self, s32 *, 0x6C) = 1; M2C_FIELD(actor, s32 *, 0xF0) = M2C_FIELD(self, s32 *, 0x68); M2C_FIELD(actor, u32 *, 0xA4) |= 0x2000000; M2C_FIELD(actor, u32 *, 0xB0) |= 0x40; }
 
+extern "C" static inline void SelfApply255DC(void *self, void *actor) { M2C_FIELD(self, s32 *, 0x6C) = 1; M2C_FIELD(actor, s32 *, 0xF0) = M2C_FIELD(self, s32 *, 0x68); M2C_FIELD(actor, u32 *, 0xA4) |= 0x2000000; M2C_FIELD(actor, u32 *, 0xB0) |= 0x40; }
 extern "C" static inline void ActorVt_v48(void *obj) { ((ActorVt *) obj)->v48(); }
 
 extern "C" s32 fn_801CC084(s32);
@@ -5701,6 +5702,8 @@ extern "C" void fn_80126034(void *arg0) {
 }
 
 extern "C" void fn_80127E7C(s32 arg0, s32 arg1);
+#pragma push
+#pragma opt_propagation off
 extern "C" void fn_80126108(void *arg0, s32 arg1) {
     void *fn_8036B098(s32, s32);
     M2C_UNK fn_8039E2A8(void *, void *, void *);
@@ -5712,7 +5715,7 @@ extern "C" void fn_80126108(void *arg0, s32 arg1) {
     u8 mtx[0x30];
     EffectStep232D4 desc2;
     Vec4 dir,dir2,pos;
-    u32 n,pick,k,next;struct{u32 v;} count;
+    u32 n,k,next;struct{u32 v;} count;
     s32 isThree;
     struct{void **v;} list;
     u8 *slot;
@@ -5816,7 +5819,7 @@ extern "C" void fn_80126108(void *arg0, s32 arg1) {
         }
         break;
     }
-    case 0x30: { u32 i;
+    case 0x30: { u32 pick,i;
 
         M2C_FIELD(arg0,s32*,0x9C)=0;
         fn_801B3A84(OWNI,0x2724);fn_801B3A84(OWNI,0x272E);fn_801B3A84(OWNI,50010);fn_801B3A84(OWNI,50020);
@@ -5857,7 +5860,7 @@ desc[0].animation=GetActorAnimationA9B8(OWN,animId.v,9);desc[0].effect=GetActorE
         fn_801B4100(OWNI,eff,0x190);fn_801B4100(OWNI,eff,0x1A4);fn_801B4074(OWNI,eff,0x1B8,1);fn_801B417C(OWNI,0x29CC);
         break;
     }
-    case 0x31: { u32 i;
+    case 0x31: { u32 pick,i;
 
         fn_801B3A84(OWNI,0x2710);fn_801B3A84(OWNI,0x271A);fn_801B3A84(OWNI,0x2724);fn_801B3A84(OWNI,0x272E);fn_801B3A84(OWNI,50010);
         fn_80127D18((s32)arg0,&dir2);M2C_FIELD(OWN,s32*,0xF0)=fn_8039E0C4(-dir2.x,-dir2.z);
@@ -5894,6 +5897,7 @@ desc[0].animation=GetActorAnimationA9B8(OWN,animId.v,9);desc[0].effect=GetActorE
 #undef OWN
 #undef OWNI
 }
+#pragma pop
 
 #pragma cplusplus reset
 void fn_80127D18(M2C_UNK arg0, Vec4 *arg1) {
