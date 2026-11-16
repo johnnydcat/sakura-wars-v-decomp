@@ -1716,8 +1716,8 @@ extern "C" void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, 
             M2C_FIELD(arg0, u32 *, 0x4C) = (u32) (M2C_FIELD(arg0, u32 *, 0x4C) & 0x1F);
             M2C_FIELD(arg0, u32 *, 0x50) = (u32) (M2C_FIELD(arg0, u32 *, 0x50) & 0x1F);
         }
-        temp_r6 = (arg7 + arg2) * 20;
-        temp_r5 = ((u8)arg1) * 32;
+        temp_r6 = (arg7 + arg2) * sizeof(Transform32);
+        temp_r5 = (arg1 << 5) & 0x1FE0;
         temp_r6 += (((arg_sp14 + arg_spC) + (arg6 + arg3)) + (arg_sp10 + (arg_sp8 + arg5))) * 4;
         temp_r5 = ((u8)arg4 << 4) + (temp_r5 + temp_r6);
         temp_r3 = MEMAllocFromAllocator(lbl_804E73B8[0], temp_r5);
@@ -1815,9 +1815,8 @@ u8 *fn_80328CA0(BitObj *arg0) {
 #pragma push
 #pragma opt_lifetimes off
 s32 fn_80328CC0(void *arg0) {
-    u32 am;
-    s32 a;
     u32 g;
+    s32 a;
     u32 f;
     u32 e;
     u32 c;
@@ -1830,19 +1829,18 @@ s32 fn_80328CC0(void *arg0) {
     u32 i;
     s32 base;
     s32 de;
+    s32 hi;
     s32 afg;
     s32 x;
-    s32 hi;
+    s32 t;
     s32 z;
 
     v = M2C_FIELD(arg0, u32 *, 0x4C);
     base = M2C_FIELD(arg0, s32 *, 0x58);
 #pragma opt_propagation off
 #pragma global_optimizer off
-#pragma scheduling off
-    am = (v >> 24) & 0xF;
+    a = ((v >> 24) & 0xF) * 0x14;
     b = (v >> 4) & 4;
-    a = MulA937F8(am);
     c = (v >> 6) & 4;
     d = (v >> 12) & 4;
     e = (v >> 5) & 4;
@@ -1856,9 +1854,9 @@ s32 fn_80328CC0(void *arg0) {
     afg = a + fg;
     x = de + bc;
     hi = h + i;
-    x = x + afg;
+    t = x + afg;
     z = base + hi;
-    return x + z;
+    return t + z;
 }
 #pragma pop
 
