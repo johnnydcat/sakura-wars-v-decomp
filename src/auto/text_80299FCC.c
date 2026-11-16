@@ -1920,14 +1920,15 @@ static inline void DestroyNodes8029C4D0(CallbackGroup *group) {
 #pragma cplusplus off
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_propagation off
 void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1800(void*,s32);
  M2C_UNK fn_8000D810(void*);
  M2C_UNK fn_802B1960(s32,s32);
  M2C_UNK fn_80342420(s32);
  M2C_UNK fn_80342570(s32,s32);
- struct { CallbackNode *p; } node;
  struct { GroupLink *p; } link;
+ CallbackNode *node;
  CallbackGroup *group;
  if(arg0!=0) {
  if(arg0->handle!=0) {
@@ -1936,9 +1937,9 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
    while(arg0->count!=0) {
     group=link.p->next;
     if(group!=0) {
-     for(node.p=&group->head;node.p!=group->head.prev;) {
-      node.p=node.p->next;
-      if(node.p!=0 && node.p->func!=0) node.p->func(node.p->arg0,node.p->arg1,node.p->arg2);
+     for(node=&group->head;node!=group->head.prev;) {
+      node=node->next;
+      if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
      }
      if(&group->count!=0)fn_802B1800(&group->count,0);
     }
@@ -3206,52 +3207,48 @@ void fn_8029F370(void) {
 }
 
 #pragma push
-#pragma opt_common_subs off
-#pragma opt_loop_invariants on
-#pragma opt_strength_reduction off
+#pragma dont_inline off
 M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_UNK fn_80298840(void *);
     extern u8 lbl_80415C70[];
     s16 *p;
     s32 *q;
     s32 i;
-    s32 zero = 0;
+    s32 zero;
     fn_80298840(arg0);
-    M2C_FIELD(arg0, s32 *, 0xB4) = zero;
-    M2C_FIELD(arg0, s32 *, 0xB8) = zero;
-    M2C_FIELD(arg0, s32 *, 0xC0) = zero;
-    M2C_FIELD(arg0, s32 *, 0xC4) = zero;
+    M2C_FIELD(arg0, s32 *, 0xB4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
     M2C_FIELD(arg0, void **, 0) = lbl_80415C70;
     M2C_FIELD(arg0, void **, 0xBC) = lbl_80415C70 + 0x24;
     M2C_FIELD(arg0, void **, 0xC8) = lbl_80415C70 + 0x38;
-    M2C_FIELD(arg0, s8 *, 0xCC) = zero;
-    M2C_FIELD(arg0, s8 *, 0xCD) = zero;
-    M2C_FIELD(arg0, s8 *, 0xCE) = zero;
-    M2C_FIELD(arg0, s8 *, 0xCF) = zero;
+    M2C_FIELD(arg0, s8 *, 0xCC) = 0;
+    M2C_FIELD(arg0, s8 *, 0xCD) = 0;
+    M2C_FIELD(arg0, s8 *, 0xCE) = 0;
+    M2C_FIELD(arg0, s8 *, 0xCF) = 0;
     M2C_FIELD(arg0, f32 *, 0xD4) = 1.0f;
     M2C_FIELD(arg0, f32 *, 0xD8) = 0.0f;
-    M2C_FIELD(arg0, s32 *, 0xDC) = zero;
+    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, f32 *, 0xE0) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0xD0) = 1.0f;
-    M2C_FIELD(arg0, s32 *, 0x160) = zero;
-    M2C_FIELD(arg0, s32 *, 0xE4) = zero;
-    M2C_FIELD(arg0, s32 *, 0xF8) = zero;
-    M2C_FIELD(arg0, s32 *, 0xFC) = zero;
+    M2C_FIELD(arg0, s32 *, 0x160) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
     M2C_FIELD(arg0, s16 *, 0xEC) = 0x78;
     M2C_FIELD(arg0, s8 *, 0xEA) = 0x30;
     M2C_FIELD(arg0, s8 *, 0xE8) = 0x7F;
     M2C_FIELD(arg0, s8 *, 0xE9) = 0x40;
-    M2C_FIELD(arg0, s32 *, 0xF0) = zero;
+    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
     p = (s16 *)((u8 *)arg0 + 0x140);
     for (i = 0; i < 16; i++) {
         p[i] = -1;
     }
     q = (s32 *)((u8 *)arg0 + 0x100);
-    {
-        s32 none = 0;
-        for (i = 0; i < 16; i++) {
-            q[i] = none;
-        }
+    zero = 0;
+    for (i = 0; i < 16; i++) {
+        q[i] = zero;
     }
     return (M2C_UNK) arg0;
 }
