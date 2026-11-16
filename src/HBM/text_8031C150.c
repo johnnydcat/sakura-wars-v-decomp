@@ -2050,9 +2050,7 @@ void OSSetAlarmUserData(void *,s32);
     s32 d,c,b,a,probe,index,k,j,i;
     void *pane;
     s32 (*callback)(s32,s32);
-               u8 *strings;
-      const f32 *pool;
-      pool=lbl_803D80A8;
+             u8 *strings;
       strings=lbl_80422F60;
     void *obj;
 
