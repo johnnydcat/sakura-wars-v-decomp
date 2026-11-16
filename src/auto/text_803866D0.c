@@ -9533,6 +9533,7 @@ base+=width*64;
 #pragma opt_common_subs on
 #pragma push
 #pragma opt_lifetimes on
+#pragma opt_common_subs off
 s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
 {
   void fn_8039EBFC();
@@ -9599,8 +9600,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
         idx = j;
       }
       {
-        u16 raw = ((u16 *) arg2)[idx];
-        u32 v = (u16) __lhbrx(&raw, 0);
+        u32 v = (u16) SwapU16(((u16 *) arg2)[idx]);
         u32 b;
         u32 g;
         u32 r;
@@ -18276,12 +18276,14 @@ static inline s32 ParseHdrA9C20(s32 state, u32 hdr) {
 }
 
 #pragma scheduling 750
+#pragma scheduling 750
+#pragma scheduling 750
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
 s32 num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
 u32 kind;
-u32 hdr,low,mask;
+u32 hdr,low;
 if(count>0) {
 if(!data) return 0;
 rowv=(s32*)((u8*)state+0x2C);
@@ -18310,25 +18312,32 @@ case 318767104:p+=4;goto success;
 case 335544320:p+=4;goto success;
 case 352321536:p+=4;goto success;
 case 385875968:p+=4;goto success;
-case 0x20000000:
-maskWord=*(u32*)(p+4); hdr=__lwbrx(&maskWord,0); M2C_FIELD(state,u32*,0x14)=hdr;
-M2C_FIELD(state,u8*,24)=(hdr>>0)&3;
-M2C_FIELD(state,u8*,25)=(hdr>>2)&3;
-M2C_FIELD(state,u8*,26)=(hdr>>4)&3;
-M2C_FIELD(state,u8*,27)=(hdr>>6)&3;
-M2C_FIELD(state,u8*,28)=(hdr>>8)&3;
-M2C_FIELD(state,u8*,29)=(hdr>>10)&3;
-M2C_FIELD(state,u8*,30)=(hdr>>12)&3;
-M2C_FIELD(state,u8*,31)=(hdr>>14)&3;
-M2C_FIELD(state,u8*,32)=(hdr>>16)&3;
-M2C_FIELD(state,u8*,33)=(hdr>>18)&3;
-M2C_FIELD(state,u8*,34)=(hdr>>20)&3;
-M2C_FIELD(state,u8*,35)=(hdr>>22)&3;
-M2C_FIELD(state,u8*,36)=(hdr>>24)&3;
-M2C_FIELD(state,u8*,37)=(hdr>>26)&3;
-M2C_FIELD(state,u8*,38)=(hdr>>28)&3;
-M2C_FIELD(state,u8*,39)=(hdr>>30)&3;
+case 0x20000000: {
+u8 v0,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15;
+u32 mask;
+maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); M2C_FIELD(state,u32*,0x14)=mask;
+v0=mask&3; v1=(mask>>2)&3; v2=(mask>>4)&3; v3=(mask>>6)&3;
+v4=(mask>>8)&3; v5=(mask>>10)&3; v6=(mask>>12)&3; v7=(mask>>14)&3;
+v8=(mask>>16)&3; v9=(mask>>18)&3; v10=(mask>>20)&3; v11=(mask>>22)&3;
+v12=(mask>>24)&3; v13=(mask>>26)&3; v14=(mask>>28)&3; v15=(mask>>30)&3;
+M2C_FIELD(state,u8*,24)=v0;
+M2C_FIELD(state,u8*,25)=v1;
+M2C_FIELD(state,u8*,26)=v2;
+M2C_FIELD(state,u8*,27)=v3;
+M2C_FIELD(state,u8*,28)=v4;
+M2C_FIELD(state,u8*,29)=v5;
+M2C_FIELD(state,u8*,30)=v6;
+M2C_FIELD(state,u8*,31)=v7;
+M2C_FIELD(state,u8*,32)=v8;
+M2C_FIELD(state,u8*,33)=v9;
+M2C_FIELD(state,u8*,34)=v10;
+M2C_FIELD(state,u8*,35)=v11;
+M2C_FIELD(state,u8*,36)=v12;
+M2C_FIELD(state,u8*,37)=v13;
+M2C_FIELD(state,u8*,38)=v14;
+M2C_FIELD(state,u8*,39)=v15;
 M2C_FIELD(state,s32*,0x28)=1; p+=8;goto success;
+}
 case 0x30000000:
 src=p;dst=(u8*)state;values=rowv;
 for(i=0;i<4;i++){ src+=4; rowWord=*(u32*)src; M2C_FIELD(dst,u32*,0x2C)=rowWord;dst+=4; *values++=__lwbrx(&rowWord,0); }
@@ -21175,23 +21184,24 @@ extern u8 *lbl_8056FC10;
 u8 *out;
 s32 attrlen;
 u8 *sizepos,*endpos;
-s32 tag;
+struct {s32 value;} tag;
+struct {s32 value;} attrsize;
+s32 len;
 u8 *attrs;
 s32 childsize,childlen;
 u8 *tail;
-struct {s32 value;} totalsize;
-s32 totallen,shift,id,shift2;
+s32 shift2;
 u8 *node,*p;
-struct {s32 value;} attrsize;
-s32 len;
+struct {s32 value;} totalsize;
+s32 totallen,shift,id;
 p=M2C_FIELD(arg2,u8**,8);
 if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
 p=M2C_FIELD(arg2,u8**,8);
 id=fn_803AE4B4((void*)arg0,p?p+12:lbl_8056FC10);
 len=fn_803AEB8C((void*)arg0,id);
-tag=(len-1)<<4;
+tag.value=(len-1)<<4;
 out=(u8*)arg1+1;
-*(u8*)arg1=tag|15;
+*(u8*)arg1=tag.value|15;
 fn_803AEBE8((void*)arg0,out,id,len);
 out+=len;sizepos=out;
 fn_803AEBE8((void*)arg0,out,0,4);
@@ -21228,8 +21238,8 @@ fn_8037EDD0((s32)(attrs-shift2),(s32)attrs,out-attrs);
 out-=shift2;attrsize.value-=shift2;totalsize.value-=shift2;tail-=shift2;childsize-=shift2;
 }
 fn_803AEBE8((void*)arg0,tail,childsize,childlen);
-tag|=totallen-1;
-*(u8*)arg1=tag|((attrlen-1)<<2);
+tag.value|=totallen-1;
+*(u8*)arg1=tag.value|((attrlen-1)<<2);
 fn_803AEBE8((void*)arg0,sizepos,attrsize.value,attrlen);
 fn_803AEBE8((void*)arg0,endpos,totalsize.value,totallen);
 return out-(u8*)arg1;
