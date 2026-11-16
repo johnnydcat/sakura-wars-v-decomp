@@ -3975,7 +3975,7 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                 value+=bias;
                 u8 color=__OSf32tou8(value);
                 u8 elem=track[1];
-                HbmSetColorElement_80324700((HBMAnimatedPane*)arg2,elem,color);
+                HbmSetColorElement_80324700((HBMAnimatedPane*)arg2,color,elem);
             }
             break; }
         }
