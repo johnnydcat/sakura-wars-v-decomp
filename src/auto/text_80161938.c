@@ -3,6 +3,9 @@
 #include "stdarg.h"
 
 extern const char lbl_803C0CA8[];
+static inline u32 StageCount8016281C(void *found) {
+    return found ? M2C_FIELD(found, u32 *, 4) : 0;
+}
 extern s32 lbl_8056FF6C;
 extern void *lbl_805709A0;
 extern const f32 lbl_805731D0, lbl_805731D4, lbl_805731D8, lbl_805731DC;
@@ -9943,7 +9946,6 @@ s32 fn_80175520(void *arg0, void *arg1) {
  #pragma opt_common_subs on
  #pragma opt_propagation off
 void fn_801757AC(void *arg0) {
-#pragma opt_common_subs off
     M2C_UNK fn_8000D810(void *);
     void fn_8006063C(void *, void *);
     void fn_80175C1C(void *arg0, u32 arg1);
@@ -10004,7 +10006,6 @@ void fn_801757AC(void *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 4) &= ~0x20000000;
     fn_8000ECA8((const char *) lbl_803C1220 + 0xA1);
-#pragma opt_common_subs reset
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
