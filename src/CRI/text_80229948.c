@@ -1802,10 +1802,11 @@ extern S8044E4F0 lbl_8044E4F0;
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
-    S8044E4F0 *p = &lbl_8044E4F0;
+    S8044E4F0 *p = &lbl_8044E4F0 + 0;
+    s32 i = 0;
 
-    p->name = lbl_803CA768;
-    if (p->count == 0) {
+    p[i].name = lbl_803CA768;
+    if (p[i].count == 0) {
         memset(p->a, 0, 0x340);
         memset(p->b, 0, 0x400);
         memset(p->c, 0xFF, 0x100);
@@ -4536,6 +4537,13 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     fn_802371E8();
 }
 
+static inline void Latch8022EDE4(u8 *b) {
+    s32 prev = b[0x4B];
+    b[0x4C] = 1;
+    if (prev == 1) {
+        b[0x4B] = 0;
+    }
+}
 #pragma push
 #pragma scheduling off
 #pragma push
