@@ -5,6 +5,7 @@
 #pragma push
 #pragma always_inline on
 static inline void *RegionEntry6AF0(void *table, s32 index) { return (u8 *)table + index * 16; }
+static inline u8 *RegionTable6AF0(void) { extern s32 lbl_803C5C98[]; return (u8 *)lbl_803C5C98; }
 #pragma pop
 
 typedef struct Table6AF0 {
@@ -3353,14 +3354,15 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     extern const f32 lbl_80574350, lbl_80574358, lbl_8057435C, lbl_80574360;
     extern const f32 lbl_80574364, lbl_80574368;
     s32 r31;
-    f32 *a3 = (f32 *)arg3;
     f32 *a2 = (f32 *)arg2;
     u8 *a0 = (u8 *)arg0;
-    u8 *base = (u8 *)lbl_803C5C98;
+    struct {u8 *p; f32 *angle;} table;
     f32 *a1 = (f32 *)arg1;
     f32 f1;
     f32 x, y;
 
+    table.angle=(f32*)arg3;
+    table.p=(u8*)lbl_803C5C98;
     if (a1 == NULL || a2 == NULL) {
         return 0;
     }
@@ -3368,28 +3370,28 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     switch (fn_801E7ABC(a0)) {
     case 0:
         if (a1[0] < lbl_80574234 && a1[2] < lbl_8057423C) {
-            fn_8039EBFC(a2, base + 0x438, 0x10);
+            fn_8039EBFC(a2, table.p + 0x438, 0x10);
             f1 = a1[0];
             if (f1 < a2[0]) {
                 a2[0] = f1;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_80574204;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574240;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574240;
             }
         } else if (a1[0] > lbl_80574244 && a1[0] < lbl_80574248 && a1[2] > lbl_8057423C) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x438,1), 0x10);
+            fn_8039EBFC(a2, table.p + 0x438 + 0x10, 0x10);
             f1 = a1[2];
             a2[2] = f1;
             if (f1 < lbl_80574240) {
                 a2[2] = lbl_80574240;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805741F8;
-            if (a3 != NULL) {
-                a3[0] = lbl_8057424C;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_8057424C;
             }
         } else if (a1[0] > lbl_80574250 && a1[0] < lbl_80574254 && a1[2] > lbl_80574258) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x438,2), 0x10);
+            fn_8039EBFC(a2, table.p + 0x438 + 0x20, 0x10);
             f1 = a1[0];
             a2[0] = f1;
             if (f1 < lbl_8057425C) {
@@ -3399,19 +3401,19 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a2[0] = lbl_80574260;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_80574264;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574268;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574268;
             }
         } else if (a1[0] >= lbl_80574254) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x438,3), 0x10);
+            fn_8039EBFC(a2, table.p + 0x438 + 0x30, 0x10);
             f1 = a1[0];
             a2[0] = f1;
             if (f1 < lbl_8057426C) {
                 a2[0] = lbl_8057426C;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_80574264;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574270;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574270;
             }
         } else {
             r31 = 0;
@@ -3423,18 +3425,18 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
         break;
     case 1:
         if (a1[0] < lbl_80574274 && a1[2] < lbl_80574250 && a1[2] > lbl_80574244) {
-            fn_8039EBFC(a2, base + 0x4E8, 0x10);
+            fn_8039EBFC(a2, table.p + 0x4E8, 0x10);
             f1 = a1[0];
             a2[0] = f1;
             if (f1 > lbl_80574278) {
                 a2[0] = lbl_80574278;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_80574264;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574248;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574248;
             }
         } else if (a1[0] < lbl_8057424C && a1[2] > lbl_8057425C) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x4E8,1), 0x10);
+            fn_8039EBFC(a2, table.p + 0x4E8 + 0x10, 0x10);
             f1 = a1[2];
             a2[2] = f1;
             if (f1 > lbl_8057427C) {
@@ -3448,23 +3450,23 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
             a2[0] = x;
             a2[1] = y;
             M2C_FIELD(a0, f32 *, 0x554) = lbl_80574294;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574248;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574248;
             }
         } else if (a1[0] < lbl_8057424C && a1[2] <= lbl_8057425C && a1[2] > lbl_80574298) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x4E8,2), 0x10);
+            fn_8039EBFC(a2, table.p + 0x4E8 + 0x20, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805741FC;
-            if (a3 != NULL) {
-                a3[0] = lbl_8057429C;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_8057429C;
             }
         } else if (a1[0] > lbl_8057425C && a1[2] > lbl_805742A0) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x4E8,3), 0x10);
+            fn_8039EBFC(a2, table.p + 0x4E8 + 0x30, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742A4;
-            if (a3 != NULL) {
-                a3[0] = lbl_8057423C;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_8057423C;
             }
         } else if (a1[0] > lbl_8057425C && a1[2] <= lbl_805742A0) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x4E8,4), 0x10);
+            fn_8039EBFC(a2, table.p + 0x4E8 + 0x40, 0x10);
             f1 = a1[0];
             a2[0] = f1;
             if (f1 < lbl_805742A8) {
@@ -3474,11 +3476,11 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a2[0] = lbl_805742AC;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742A4;
-            if (a3 != NULL) {
-                a3[0] = lbl_805742B0;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_805742B0;
             }
         } else if (a1[2] < lbl_805742B4) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x4E8,5), 0x10);
+            fn_8039EBFC(a2, table.p + 0x4E8 + 0x50, 0x10);
             f1 = a1[2];
             a2[2] = f1;
             if (f1 > lbl_805742B8) {
@@ -3488,8 +3490,8 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a2[2] = lbl_805742BC;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_80574264;
-            if (a3 != NULL) {
-                a3[0] = lbl_805742C0;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_805742C0;
             }
         } else {
             r31 = 0;
@@ -3502,13 +3504,13 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     case 2:
         f1 = a1[0];
         if (f1 < lbl_80574274) {
-            fn_8039EBFC(a2, base + 0x478, 0x10);
+            fn_8039EBFC(a2, table.p + 0x478, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805741FC;
-            if (a3 != NULL) {
-                a3[0] = lbl_8057429C;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_8057429C;
             }
         } else if (f1 > lbl_805742C4 && f1 < lbl_805742C8 && a1[2] < lbl_80574234 && a1[2] > lbl_805742CC) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x478,1), 0x10);
+            fn_8039EBFC(a2, table.p + 0x478 + 0x10, 0x10);
             f1 = a1[2];
             a2[2] = f1;
             if (f1 > lbl_805742D0) {
@@ -3518,43 +3520,43 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a2[2] = lbl_805742D4;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_80574264;
-            if (a3 != NULL) {
-                a3[0] = lbl_805742D8;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_805742D8;
             }
         } else if (a1[2] > lbl_80574288) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x478,2), 0x10);
+            fn_8039EBFC(a2, table.p + 0x478 + 0x20, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805741FC;
-            if (a3 != NULL) {
-                a3[0] = lbl_8057429C;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_8057429C;
             }
         } else if (a1[0] > lbl_80574248 && a1[2] >= lbl_805742DC && a1[2] <= lbl_80574288) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x478,3), 0x10);
+            fn_8039EBFC(a2, table.p + 0x478 + 0x30, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742E0;
-            if (a3 != NULL) {
-                a3[0] = lbl_805742E4;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_805742E4;
             }
         } else if (a1[2] < lbl_805742E8 && a1[2] > lbl_805742EC) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x478,4), 0x10);
+            fn_8039EBFC(a2, table.p + 0x478 + 0x40, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742F0;
-            if (a3 != NULL) {
-                a3[0] = lbl_8057429C;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_8057429C;
             }
         } else if (a1[0] > lbl_8057424C && a1[2] < lbl_805742F4 && a1[2] > lbl_805742F8) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x478,5), 0x10);
+            fn_8039EBFC(a2, table.p + 0x478 + 0x50, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805741FC;
-            if (a3 != NULL) {
-                a3[0] = lbl_8057429C;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_8057429C;
             }
         } else if (a1[2] < lbl_805742FC) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x478,6), 0x10);
+            fn_8039EBFC(a2, table.p + 0x478 + 0x60, 0x10);
             f1 = a1[2];
             a2[2] = f1;
             if (f1 > lbl_80574300) {
                 a2[2] = lbl_80574300;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742A4;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574250;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574250;
             }
         } else {
             r31 = 0;
@@ -3566,7 +3568,7 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
         break;
     case 3:
         if (a1[0] > lbl_80574250 && a1[2] < lbl_80574304 && a1[2] > lbl_80574274) {
-            fn_8039EBFC(a2, base + 0x548, 0x10);
+            fn_8039EBFC(a2, table.p + 0x548, 0x10);
             f1 = a1[0];
             a2[0] = f1;
             if (f1 < lbl_80574288) {
@@ -3576,11 +3578,11 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a2[0] = lbl_80574308;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_80574264;
-            if (a3 != NULL) {
-                a3[0] = lbl_805742B0;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_805742B0;
             }
         } else if (a1[0] < lbl_80574258 && a1[0] > lbl_8057430C && a1[2] < lbl_80574304) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x548,1), 0x10);
+            fn_8039EBFC(a2, table.p + 0x548 + 0x10, 0x10);
             f1 = a1[2];
             a2[2] = f1;
             if (f1 > lbl_80574310) {
@@ -3590,28 +3592,28 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a2[2] = lbl_80574314;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_80574318;
-            if (a3 != NULL) {
-                a3[0] = lbl_8057429C;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_8057429C;
             }
         } else if (a1[0] > lbl_8057431C && a1[2] < lbl_80574314 && a1[2] > lbl_805742B4) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x548,2), 0x10);
+            fn_8039EBFC(a2, table.p + 0x548 + 0x20, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_80574320;
-            if (a3 != NULL) {
-                a3[0] = lbl_8057429C;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_8057429C;
             }
         } else if (a1[2] < lbl_80574274) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x548,3), 0x10);
+            fn_8039EBFC(a2, table.p + 0x548 + 0x30, 0x10);
             f1 = a1[2];
             a2[2] = f1;
             if (f1 > lbl_80574314) {
                 a2[2] = lbl_80574314;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805741FC;
-            if (a3 != NULL) {
-                a3[0] = lbl_8057431C;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_8057431C;
             }
         } else if (a1[0] < lbl_80574324 && a1[2] < lbl_80574328) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x548,4), 0x10);
+            fn_8039EBFC(a2, table.p + 0x548 + 0x40, 0x10);
             f1 = a1[0];
             a2[0] = f1;
             if (f1 < lbl_8057432C) {
@@ -3621,44 +3623,44 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
                 a2[0] = lbl_80574330;
             }
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742A4;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574334;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574334;
             }
         } else if (a1[0] >= lbl_80574324 && a1[0] <= lbl_8057430C && a1[2] < lbl_80574328) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x548,5), 0x10);
+            fn_8039EBFC(a2, table.p + 0x548 + 0x50, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_80574210;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574334;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574334;
             }
         } else if (a1[0] < lbl_80574338 && a1[2] > lbl_80574278) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x548,6), 0x10);
+            fn_8039EBFC(a2, table.p + 0x548 + 0x60, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742A4;
-            if (a3 != NULL) {
-                a3[0] = lbl_8057429C;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_8057429C;
             }
         } else if (a1[0] >= lbl_8057433C && a1[0] <= lbl_80574340 && a1[2] > lbl_80574304) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x548,7), 0x10);
+            fn_8039EBFC(a2, table.p + 0x548 + 0x70, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742F0;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574334;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574334;
             }
         } else if (a1[0] >= lbl_8057431C && a1[0] <= lbl_80574278 && a1[2] > lbl_80574304) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x548,8), 0x10);
+            fn_8039EBFC(a2, table.p + 0x548 + 0x80, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742F0;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574334;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574334;
             }
         } else if (a1[0] >= lbl_80574344 && a1[0] < lbl_8057431C && a1[2] > lbl_80574304) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x548,9), 0x10);
+            fn_8039EBFC(a2, table.p + 0x548 + 0x90, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742F0;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574334;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574334;
             }
         } else if (a1[0] >= lbl_80574348 && a1[0] <= lbl_8057434C && a1[2] > lbl_80574304) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x548,10), 0x10);
+            fn_8039EBFC(a2, table.p + 0x548 + 0xA0, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742F0;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574334;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574334;
             }
         } else {
             r31 = 0;
@@ -3669,45 +3671,45 @@ s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
         }
         break;
     case 4:
-        fn_8039EBFC(a2, base + 0x5F8, 0x10);
+        fn_8039EBFC(a2, table.p + 0x5F8, 0x10);
         break;
     case 5:
         f1 = a1[0];
         if (f1 > lbl_80574350) {
-            fn_8039EBFC(a2, base + 0x608, 0x10);
+            fn_8039EBFC(a2, table.p + 0x608, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805741FC;
-            if (a3 != NULL) {
-                a3[0] = lbl_805742B0;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_805742B0;
             }
         } else if (f1 > lbl_80574354 && f1 < lbl_80574358 && a1[2] < lbl_8057424C) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x608,1), 0x10);
+            fn_8039EBFC(a2, table.p + 0x608 + 0x10, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805741FC;
-            if (a3 != NULL) {
-                a3[0] = lbl_805742B0;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_805742B0;
             }
         } else if (a1[0] > lbl_8057435C && a1[2] < lbl_8057423C && a1[2] > lbl_805742D0) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x608,2), 0x10);
+            fn_8039EBFC(a2, table.p + 0x608 + 0x20, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742A4;
-            if (a3 != NULL) {
-                a3[0] = lbl_805742B0;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_805742B0;
             }
         } else if (a1[0] > lbl_80574360 && a1[0] < lbl_8057431C && a1[2] < lbl_8057424C) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x608,3), 0x10);
+            fn_8039EBFC(a2, table.p + 0x608 + 0x30, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805742A4;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574304;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574304;
             }
         } else if (a1[0] > lbl_80574364 && a1[0] < lbl_80574368 && a1[2] < lbl_80574248) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x608,4), 0x10);
+            fn_8039EBFC(a2, table.p + 0x608 + 0x40, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805741FC;
-            if (a3 != NULL) {
-                a3[0] = lbl_805742B0;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_805742B0;
             }
         } else if (a1[0] < lbl_80574258 && a1[2] >= lbl_80574248) {
-            fn_8039EBFC(a2, RegionEntry6AF0(base + 0x608,5), 0x10);
+            fn_8039EBFC(a2, table.p + 0x608 + 0x50, 0x10);
             M2C_FIELD(a0, f32 *, 0x554) = lbl_805741FC;
-            if (a3 != NULL) {
-                a3[0] = lbl_80574248;
+            if (table.angle != NULL) {
+                table.angle[0] = lbl_80574248;
             }
         } else {
             r31 = 0;
