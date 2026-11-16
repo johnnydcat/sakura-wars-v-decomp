@@ -3531,8 +3531,6 @@ void fn_80238790(f32 *in, f32 *c, f32 *out);
 void fn_80238790(f32 *in, f32 *c, f32 *out);
 #pragma cplusplus reset
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
-    struct {f32 v;} accum;
-    struct {f32 v;} result;
     f32 *base = c;
     f32 *lo = out;
     f32 *hi = out + 32;
@@ -3540,6 +3538,8 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *hi2 = out + 63;
     s32 i;
     f32 total;
+ struct {f32 v;} accum;
+    struct {f32 v;} result;
 
 #define DOT32(a, b) \
     accum.v = a[0]*b[0]; accum.v += a[1]*b[1]; accum.v += a[2]*b[2]; accum.v += a[3]*b[3]; accum.v += a[4]*b[4]; accum.v += a[5]*b[5]; accum.v += a[6]*b[6]; accum.v += a[7]*b[7]; \
@@ -4849,10 +4849,10 @@ void fn_8023B1B8(void *arg0) {
 typedef struct Unk8023B1D0 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; s32 unk20; s32 unk24; s32 unk28; } Unk8023B1D0;
 #pragma scheduling on
 #pragma cplusplus off
-void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2);
+void fn_8023B1D0();
 #pragma cplusplus reset
 #pragma cplusplus off
-void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2);
+void fn_8023B1D0();
 #pragma cplusplus reset
 void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
@@ -5333,7 +5333,6 @@ s32 fn_8023C3CC(s32 arg0) {
  void fn_8023C960(void *,void *,void *,void *,void *);
  u8 *self=(u8 *)arg0;
  s32 status;
- s32 ret;
  if(!M2C_FIELD(self,void **,0x350)) return -1;
  status=fn_8023B5D8(M2C_FIELD(self,void **,0x350));
  if(status==-1) return -1;
@@ -5343,10 +5342,8 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- ret=0;
  self[0x349]=1;
- M2C_FIELD(self,s32 *,0x34C)=ret;
- return ret;
+ return M2C_FIELD(self,s32 *,0x34C)=0;
 }
 #pragma pop
 #pragma pop
