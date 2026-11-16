@@ -2225,6 +2225,8 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 #pragma cplusplus reset
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1);
 
+#pragma push
+#pragma always_inline on
 static inline void Clamp8036B320(void *arg0, f32 v) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
@@ -2234,6 +2236,7 @@ static inline void Clamp8036B320(void *arg0, f32 v) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F4;
     }
 }
+#pragma pop
 
 #pragma global_optimizer off
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
@@ -3910,7 +3913,6 @@ s32 n1,n2,rows,pstep,pos,inner,i,idx,angle,j,r14,r3,tmp,astep;
 f32 one,x,y,sinv,cosv,zc,fx,fy;
 struct { f32 value; } sz,sy,sx;
 f32 zero;
-f32 offset=farg0;
 void *ctx=(void*)lbl_805709A0;
 V4_8036DB68 *dstrow,*dst;
 s32 sp8=arg4;
@@ -3960,19 +3962,19 @@ for(i=arg2;i<arg3;i++){
 idx=i-arg2;
 if(i==0||i==n1-1){
 tmp=(i==0)?1:-1;
-zc=sz.value*(f32)tmp+offset;
+zc=sz.value*(f32)tmp+farg0;
 for(j=0;j<n2;j++){
-V4_8036DB68 *pole=base+idx;
-pole->x=zero;
-pole->y=zero;
-pole->z=zc;
-pole->w=one;
+dst=(V4_8036DB68*)((u8*)base+idx*16);
+dst->x=zero;
+dst->y=zero;
+dst->z=zc;
+dst->w=one;
 idx+=rows;
 }
 }else{
 sinv=fn_8039DFA8(pos);
 cosv=fn_8039DFF4(pos);
-zc=sz.value*cosv+offset;
+zc=sz.value*cosv+farg0;
 fx=sx.value*sinv;
 fy=sy.value*sinv;
 dstrow=tmprow;
