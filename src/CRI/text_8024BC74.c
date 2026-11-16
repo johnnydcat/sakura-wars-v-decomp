@@ -3,6 +3,7 @@
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
+static inline void CriSetEntries56080(s32 *p, s32 w, s32 h) { p[1] = w; p[3] = w; p[5] = h; p[7] = h; p[9] = h; p[11] = h; }
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
@@ -6560,7 +6561,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
     extern s32 lbl_8041383C[];
     s32 p30,p31;
     s32 save_count,save_w,save_h;
-    s32 p26;
+    u32 p26;
     void *a1,*a0;
     struct {s32 value;} p23,p22,p21,p20;
     s32 r19,r18,abuf,vbuf;
@@ -9701,28 +9702,28 @@ s32 fn_802559F8(void *arg0) {
     s32 size, flags, handle;
 
     a = (s64 *) arg0;
-    b = (s64 *) ((u8 *) arg0 + 0x88);
+    b = &((s64*)arg0)[17];
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
     for (i = 0; i < 17; i++) {
-        b[i] = 0;
+        b[i] = (s64)0U;
     }
     for (i = 17; i < 34; i++) {
-        b[i] = 0;
+        b[i] = (s64)0U;
     }
     for (i = 34; i < 51; i++) {
-        b[i] = 0;
+        b[i] = (s64)0U;
     }
     create = M2C_FIELD(arg0, CreateFn *, 0xD3C);
     size = M2C_FIELD(arg0, s32 *, 0xC8C);
     flags = M2C_FIELD(arg0, s32 *, 0xD4C);
     handle = M2C_FIELD(arg0, s32 *, 0xD0C);
     for (i = 51; i < 68; i++) {
-        b[i] = 0;
+        b[i] = (s64)0U;
     }
     for (i = 68; i < 79; i++) {
-        b[i] = 0;
+        b[i] = (s64)0U;
     }
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
@@ -13048,7 +13049,7 @@ void fn_8025AF9C(void *arg0) {
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
         s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
-        s32 a0=a[0], b0=b[0];
+        u8 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
         cur=a[1]+b[1]; p0=cur+prev; prev=cur;
