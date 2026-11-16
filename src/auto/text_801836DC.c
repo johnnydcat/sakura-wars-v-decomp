@@ -302,6 +302,23 @@ static inline void *Actor_MotionEntry(const void *p, s32 id) {
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) return NULL;
     return M2C_FIELD(table, u8 **, 0x1C) + index * 12;
 }
+static inline void *Actor_SwapMotionPrevious(void *previous, void *p, s32 id) {
+    void *table;
+    void *next;
+    u32 index;
+    void *list = M2C_FIELD(p, void **, 0x21C);
+    M2C_FIELD(p, void **, 0x1C0) = previous;
+    if (list == NULL) {
+        next = NULL;
+    } else {
+        index = fn_801B2D10(p, id);
+        table = M2C_FIELD(p, void **, 0x21C);
+        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
+        else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
+    }
+    M2C_FIELD(p, void **, 0x1BC) = next;
+    return M2C_FIELD(p, void **, 0x1BC);
+}
 static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
@@ -23863,7 +23880,7 @@ vertices[3]=lbl_80573674;vertices[4]=lbl_80573674;
 vertices[9]=lbl_80573674;vertices[10]=lbl_80573678;
 vertices[15]=lbl_80573678;vertices[16]=lbl_80573674;
 vertices[21]=lbl_80573678;vertices[22]=lbl_80573678;
-if((M2C_FIELD(arg0,volatile u32*,0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
+if((*(const u32*)((const u8*)arg0+0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  stage=M2C_FIELD(lbl_8056FFBC,void**,0x60);
  if(!stage||!(M2C_FIELD(stage,u32*,4)&0x20000000)){fn_80174E6C(query,-1);return;}
  sphere[0]=M2C_FIELD(arg0,f32*,0xBC);sphere[1]=M2C_FIELD(arg0,f32*,0xC0);sphere[2]=M2C_FIELD(arg0,f32*,0xC4);sphere[3]=M2C_FIELD(arg0,f32*,0xC8);sphere[4]=distance;
