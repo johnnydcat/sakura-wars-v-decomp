@@ -1325,7 +1325,7 @@ s32 fn_802BCC10(u8 data) {
     return 1;
 }
 
-static inline s64 I2CDelayCF60(void) { s64 delay = 2; return delay; }
+#pragma opt_loop_invariants off
 #pragma opt_loop_invariants off
 s32 fn_802BCF60(u8 arg0,u8 *arg1,s32 arg2) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
@@ -1333,7 +1333,7 @@ extern u32 lbl_8056F618;
 extern s32 lbl_805702F0;
 u64 __OSGetSystemTime(void); u64 __div2i(u64,u64);
 s64 delay;
-s64 start0,start1,start2,start3,start4,start5,start6,start7;
+s64 start0,start1,start3,start2,start5,start4,start7,start6;
 s32 level;
 s32 count;
 u8 *p;
@@ -1396,6 +1396,7 @@ if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 &= ~0x8000; } else { *(volatil
 OSRestoreInterrupts(level);
 return 1;
 }
+#pragma opt_loop_invariants reset
 #pragma opt_loop_invariants off
 
 #pragma global_optimizer reset
