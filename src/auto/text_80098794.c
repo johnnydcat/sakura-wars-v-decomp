@@ -7,6 +7,7 @@ typedef struct { u32 w[3]; u32 pad[2]; } BteDst5_98794;
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation on
+#pragma scheduling off
 typedef struct { s32 x, y, z; } Vec3_80098794;
 
 extern u8 lbl_80571AE0[];
@@ -51,16 +52,34 @@ static Vec3_80098794 handler6_98794 = {0,-1,(s32)fn_80098594};
 static Vec3_80098794 handler7_98794 = {0,-1,(s32)fn_800985B0};
 extern const Vec3_80098794 lbl_803C9750;
 void fn_80098794(void) {
-    u8 *d=(u8*)lbl_803EAFC0;
-    *(Vec3_80098794 *)(d+8)=handler0_98794;
-    *(Vec3_80098794 *)(d+28)=handler1_98794;
-    *(Vec3_80098794 *)(d+48)=handler2_98794;
-    *(Vec3_80098794 *)(d+68)=handler3_98794;
-    *(Vec3_80098794 *)(d+88)=handler4_98794;
-    *(Vec3_80098794 *)(d+108)=handler5_98794;
-    *(Vec3_80098794 *)(d+128)=handler6_98794;
-    *(Vec3_80098794 *)(d+148)=handler7_98794;
-    *(Vec3_80098794 *)(d+0xa8)=lbl_803C9750;
+ u8 *d=(u8*)lbl_803EAFC0;
+ *(s32 *)(d+8)=handler0_98794.x;
+ *(s32 *)(d+12)=handler0_98794.y;
+ *(s32 *)(d+16)=handler0_98794.z;
+ *(s32 *)(d+28)=handler1_98794.x;
+ *(s32 *)(d+32)=handler1_98794.y;
+ *(s32 *)(d+36)=handler1_98794.z;
+ *(s32 *)(d+48)=handler2_98794.x;
+ *(s32 *)(d+52)=handler2_98794.y;
+ *(s32 *)(d+56)=handler2_98794.z;
+ *(s32 *)(d+68)=handler3_98794.x;
+ *(s32 *)(d+72)=handler3_98794.y;
+ *(s32 *)(d+76)=handler3_98794.z;
+ *(s32 *)(d+88)=handler4_98794.x;
+ *(s32 *)(d+92)=handler4_98794.y;
+ *(s32 *)(d+96)=handler4_98794.z;
+ *(s32 *)(d+108)=handler5_98794.x;
+ *(s32 *)(d+112)=handler5_98794.y;
+ *(s32 *)(d+116)=handler5_98794.z;
+ *(s32 *)(d+128)=handler6_98794.x;
+ *(s32 *)(d+132)=handler6_98794.y;
+ *(s32 *)(d+136)=handler6_98794.z;
+ *(s32 *)(d+148)=handler7_98794.x;
+ *(s32 *)(d+152)=handler7_98794.y;
+ *(s32 *)(d+156)=handler7_98794.z;
+ *(s32 *)(d+168)=lbl_803C9750.x;
+ *(s32 *)(d+172)=lbl_803C9750.y;
+ *(s32 *)(d+176)=lbl_803C9750.z;
 }
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
