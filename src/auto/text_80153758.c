@@ -1,5 +1,6 @@
 /* Functions from 0x80153758 to 0x80156E50, found by decomp-toolkit. */
 #include "common.h"
+typedef struct RowCursor55F00 { s32 remaining; s32 offset; f32 y; } RowCursor55F00;
 static inline s32 ActorStateBlocked(void *self) {
     if (M2C_FIELD(self, u32 *, 4) & 0x40000000) return 1;
     if (M2C_FIELD(self, s32 *, 0x4C) == 8) return 1;
@@ -411,8 +412,8 @@ void fn_801541F8(void *arg0, s32 arg1) {
     for (n = 0; n < 100; n++) o->list[n] = 0;
     o->pos = o->count;
     o->total = o->count + 1;
-    for (i = 0; i < o->count; i++) {
-        obj = o->members[i];
+    for (i = 0, j = 0; i < o->count; j += 4, i++) {
+        obj = *(void **)((u8 *)o->members + j);
         if (obj != player.p && level.value <= M2C_FIELD(obj, s32 *, 0x98)) {
             o->pos = i;
             break;
@@ -432,7 +433,8 @@ void fn_801541F8(void *arg0, s32 arg1) {
         o->icons[i] = fn_80163DF0(o->list[i], 0x29);
     }
     for (i = 0; i < o->total; i++) {
-        if (M2C_FIELD(o->list[i], u32 *, 0x90) == M2C_FIELD(arg.p, u32 *, 0x90)) {
+        u32 id = M2C_FIELD(o->list[i], u32 *, 0x90);
+        if (id == M2C_FIELD(arg.p, u32 *, 0x90)) {
             o->mine = i;
             o->rate = fn_80381588(i);
             break;
@@ -455,8 +457,7 @@ void fn_801541F8(void *arg0, s32 arg1) {
         }
     }
     grp = 0;
-    cnt = 0;
-    for (i = 0; i < o->numParts; i++) {
+    for (i = 0, cnt = 0; i < o->numParts; i++) {
         switch (i) {
         case 0:
             fn_80165394(o->parts[i], 0, 0, -1, lbl_80572F98, lbl_80572F98);
@@ -1246,7 +1247,7 @@ M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[i],u16*,0x128)|=0x4000;
 y=lbl_80573008;
 loops=5;j=0;do{
 obj=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x60)+j,void**,0);if(obj){M2C_FIELD(obj,f32*,0x9c)=lbl_8057300C;flags=M2C_FIELD(obj,u32*,0xf0);M2C_FIELD(obj,f32*,0xa0)=lbl_80573014*y+lbl_80573010;M2C_FIELD(obj,u32*,0xf0)=flags|0x80000000;}y+=lbl_80573018;j+=4;
-}while(--loops);
+}while(--loops != 0);
 {
 s32 i,index;
 void **mp;
