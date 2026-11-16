@@ -3694,9 +3694,9 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-u32 type = M2C_FIELD(arg0,u32*,0)>>28;
-s32 mode = 0;
-lbl_80570AF0=type;
+s32 mode=0;
+u32 type;
+lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -7438,9 +7438,9 @@ aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
 {f32 tx=p[10]; f32 ty=p[11];
- {f32 k19, k4;
-  k4=lbl_8056FBC4; k19=p[19];
-  sy=k4*k19; sx=p[20]*lbl_8056FBC8;
+ {f32 k4;
+  k4=lbl_8056FBC4;
+  sy=k4*p[19]; sx=p[20]*lbl_8056FBC8;
   ox=lbl_805759B4-(lbl_805759C4-k4/x);
   oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
  }
@@ -7455,7 +7455,6 @@ fn_80346660((u8*)lbl_8056DEF0,z,y,z,x,lbl_8056FBB8,a);
 fn_80316EE0((u8*)lbl_8056DEF0,1);
 }
 }
-#pragma opt_lifetimes reset
 
 void fn_80394D28(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_8056E558[96];
@@ -11428,8 +11427,10 @@ void fn_8039C9B0(void)
   m = o[0x1C / 4] = (b >= d) ? (b) : (d);
   o[0x30 / 4] = o[0x10 / 4] / o[0xC / 4];
   o[0x38 / 4] = o[0x14 / 4] / ((f32) m);
-  o[0x3C / 4] = -o[0x38 / 4];
-  o[0x34 / 4] = -o[0x30 / 4];
+  w = -o[0x30 / 4];
+ h = -o[0x38 / 4];
+ o[0x34 / 4] = w;
+ o[0x3C / 4] = h;
   y = v[0x38 / 4];
   c = v[0x30 / 4] * o[0xC / 4];
   k = (v[0x34 / 4] * ((f32) m)) / k;
@@ -21157,7 +21158,7 @@ extern u8 *lbl_8056FC10;
 u8 *out;
 s32 attrlen;
 u8 *sizepos,*endpos;
-struct {s32 value;} tag;
+s32 tag;
 struct {s32 value;} attrsize;
 s32 len;
 u8 *attrs;
@@ -21172,9 +21173,9 @@ if((p?M2C_FIELD(p,s32*,4):0)==0) fn_803AEDE8(arg2+8);
 p=M2C_FIELD(arg2,u8**,8);
 id=fn_803AE4B4((void*)arg0,p?p+12:lbl_8056FC10);
 len=fn_803AEB8C((void*)arg0,id);
-tag.value=(len-1)<<4;
+tag=(len-1)<<4;
 out=(u8*)arg1+1;
-*(u8*)arg1=tag.value|15;
+*(u8*)arg1=tag|15;
 fn_803AEBE8((void*)arg0,out,id,len);
 out+=len;sizepos=out;
 fn_803AEBE8((void*)arg0,out,0,4);
@@ -21211,8 +21212,8 @@ fn_8037EDD0((s32)(attrs-shift2),(s32)attrs,out-attrs);
 out-=shift2;attrsize.value-=shift2;totalsize.value-=shift2;tail-=shift2;childsize-=shift2;
 }
 fn_803AEBE8((void*)arg0,tail,childsize,childlen);
-tag.value|=totallen-1;
-*(u8*)arg1=tag.value|((attrlen-1)<<2);
+tag|=totallen-1;
+*(u8*)arg1=tag|((attrlen-1)<<2);
 fn_803AEBE8((void*)arg0,sizepos,attrsize.value,attrlen);
 fn_803AEBE8((void*)arg0,endpos,totalsize.value,totallen);
 return out-(u8*)arg1;
