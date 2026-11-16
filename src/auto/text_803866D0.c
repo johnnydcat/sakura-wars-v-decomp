@@ -2056,17 +2056,17 @@ u8 *record;
 f32 angle;
 lbl_80570AF8=0;
 for(n=4;n<15;n++) {
-if((M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1<<n)) == 0) continue;
 light=lbl_8056D638+n*0x40;
 record=(u8 *)lbl_8056E020+n*0x50;
+if((M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1<<n)) == 0) continue;
 if(n<7) {
 u8 *entry=lbl_8056E678+0x98+offset;
 fn_803A1100(dir,(f32 *)entry);
 pos[0]=dir[0]*lbl_8056FB18;pos[1]=dir[1]*lbl_8056FB18;pos[2]=dir[2]*lbl_8056FB18;
 if(lbl_80570AFC) {color.r=lbl_8056FB1C[0];color.g=lbl_8056FB1C[1];color.b=lbl_8056FB1C[2];color.a=lbl_8056FB1C[3];}
 else {fn_80388D7C(c,(f32 *)(entry+0x10),(s32)entry);color.r=(s32)(lbl_805758EC*c[0]);color.g=(s32)(lbl_805758EC*c[1]);color.b=(s32)(lbl_805758EC*c[2]);color.a=(s32)(lbl_805758EC*c[3]);}
-{Color4b copy=color;fn_80314850(light,&copy);}
-fn_80314820(light,pos[0],pos[1],pos[2]);fn_80314830(light,dir[0],dir[1],dir[2]);fn_80314730(light,lbl_805758E8,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0);fn_80314750(light,0,lbl_805758E8,lbl_805758F4);
+{Color4b copy=color;GXInitLightColor(light,&copy);}
+GXInitLightPos(light,pos[0],pos[1],pos[2]);GXInitLightDir(light,dir[0],dir[1],dir[2]);GXInitLightAttn(light,lbl_805758E8,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0);GXInitLightDistAttn(light,0,lbl_805758E8,lbl_805758F4);
 used++;offset+=0x20;
 } else {
 u32 type=M2C_FIELD(record,u32 *,-0xBC);
@@ -2075,33 +2075,33 @@ switch(type & 255) {
 case 1:
 dir[0]=M2C_FIELD(entry,f32 *,0xF8);dir[1]=M2C_FIELD(entry,f32 *,0xFC);dir[2]=M2C_FIELD(entry,f32 *,0x100);
 fn_80388D7C(c,(f32 *)(entry+0x128),(s32)dir);color.r=(s32)(lbl_805758EC*c[0]);color.g=(s32)(lbl_805758EC*c[1]);color.b=(s32)(lbl_805758EC*c[2]);color.a=(s32)(lbl_805758EC*c[3]);
-{Color4b copy=color;fn_80314850(light,&copy);}
-pos[0]=dir[0]*lbl_8056FB18;pos[1]=dir[1]*lbl_8056FB18;pos[2]=dir[2]*lbl_8056FB18;fn_80314820(light,pos[0],pos[1],pos[2]);fn_80314830(light,dir[0],dir[1],dir[2]);fn_80314730(light,lbl_805758E8,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0);fn_80314750(light,0,lbl_805758E8,lbl_805758F4);
+{Color4b copy=color;GXInitLightColor(light,&copy);}
+pos[0]=dir[0]*lbl_8056FB18;pos[1]=dir[1]*lbl_8056FB18;pos[2]=dir[2]*lbl_8056FB18;GXInitLightPos(light,pos[0],pos[1],pos[2]);GXInitLightDir(light,dir[0],dir[1],dir[2]);GXInitLightAttn(light,lbl_805758E8,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0);GXInitLightDistAttn(light,0,lbl_805758E8,lbl_805758F4);
 break;
 case 2:
 color.r=(s32)(lbl_805758EC*M2C_FIELD(entry,f32 *,0x128));color.g=(s32)(lbl_805758EC*M2C_FIELD(entry,f32 *,0x12C));color.b=(s32)(lbl_805758EC*M2C_FIELD(entry,f32 *,0x130));color.a=(s32)(lbl_805758EC*M2C_FIELD(entry,f32 *,0x134));
 pos[0]=M2C_FIELD(entry,f32 *,0x108);pos[1]=M2C_FIELD(entry,f32 *,0x10C);pos[2]=M2C_FIELD(entry,f32 *,0x110);
 dir[0]=M2C_FIELD(entry,f32 *,0xF8);dir[1]=M2C_FIELD(entry,f32 *,0xFC);dir[2]=M2C_FIELD(entry,f32 *,0x100);
-{Color4b copy=color;fn_80314850(light,&copy);}
+{Color4b copy=color;GXInitLightColor(light,&copy);}
 fn_8039DF20(M2C_FIELD(entry,f32 *,0x120));
 angle=fn_8039DF20(M2C_FIELD(entry,f32 *,0x124));
-fn_80314820(light,pos[0],pos[1],pos[2]);
-fn_80314730(light,lbl_805758E8,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0);
-fn_80314750(light,2,angle,lbl_8056FB20);
+GXInitLightPos(light,pos[0],pos[1],pos[2]);
+GXInitLightAttn(light,lbl_805758E8,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0);
+GXInitLightDistAttn(light,2,angle,lbl_8056FB20);
 break;
 case 0x12:
 if(used>=3) continue;
 entry=lbl_8056E678+0x98+offset;
 fn_803A1100(dir,(f32 *)entry);pos[0]=dir[0]*lbl_8056FB18;pos[1]=dir[1]*lbl_8056FB18;pos[2]=dir[2]*lbl_8056FB18;
 fn_80388D7C(c,(f32 *)(entry+0x10),(s32)entry);color.r=(s32)(lbl_805758EC*c[0]);color.g=(s32)(lbl_805758EC*c[1]);color.b=(s32)(lbl_805758EC*c[2]);color.a=(s32)(lbl_805758EC*c[3]);
-{Color4b copy=color;fn_80314850(light,&copy);}
-fn_80314820(light,pos[0],pos[1],pos[2]);fn_80314830(light,dir[0],dir[1],dir[2]);fn_80314730(light,lbl_805758E8,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0);fn_80314750(light,0,lbl_805758E8,lbl_805758F4);
+{Color4b copy=color;GXInitLightColor(light,&copy);}
+GXInitLightPos(light,pos[0],pos[1],pos[2]);GXInitLightDir(light,dir[0],dir[1],dir[2]);GXInitLightAttn(light,lbl_805758E8,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0);GXInitLightDistAttn(light,0,lbl_805758E8,lbl_805758F4);
 used++;offset+=0x20;
 break;
 default:continue;
 }
 }
-fn_80314860(light,1<<count);mask|=1<<count;count++;
+GXLoadLightObjImm(light,1<<count);mask|=1<<count;count++;
 }
 lbl_80570AF8=mask;
 }
@@ -5523,9 +5523,6 @@ fail:
     return 0;
 }
 
-typedef struct ClipWork90EEC { u32 zero[4]; f32 t[4]; f32 v[4]; } ClipWork90EEC;
-typedef struct ClipDistances90EEC { f32 c[8]; f32 res[4]; } ClipDistances90EEC;
-
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -6560,7 +6557,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
     mask = arg3 & 3;
-    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + (arg4 & 3) * 4)) * (arg0 >> 3);
+    return ((((arg4 >> 2) * ((arg1 + 3) >> 2) + (arg3 >> 2)) << 4) + (mask + ((arg4 & 3) << 2))) * (arg0 >> 3);
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -13144,6 +13141,8 @@ void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
     arg0[3] = q[3];
 }
 
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
 void fn_8039F828(f32 *m, const f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
