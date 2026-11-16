@@ -9146,8 +9146,8 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(void*volatile*)&s.param=arg2;
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
-*(void*volatile*)&s.a=lbl_80439B38;
-*(void*volatile*)&s.b=lbl_8056B740;
+s.a=lbl_80439B38;
+s.b=lbl_8056B740;
 *(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
