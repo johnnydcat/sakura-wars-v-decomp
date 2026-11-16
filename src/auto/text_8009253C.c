@@ -205,29 +205,17 @@ const f64 lbl_80571A68 = 4503599627370496.0;
 void fn_80092828(void *arg0) {
     extern u8 lbl_8043B210[];
     extern const f32 lbl_80571A50, lbl_80571A54, lbl_80571A58, lbl_80571A5C, lbl_80571A60, lbl_80571A64;
-    extern const s32 lbl_803B8678[];
     s16 fn_8037F71C(void *, s32);
     s32 fn_80092AF8(void *, s32, s32);
     f32 fn_80293440(f32);
     f32 fn_8039DFF4(s32);
     f32 fn_8039DFA8(s32);
-    struct {const f32 *p;} angles;
-    struct {const f32 *p;} dirs;
-    struct {const s8 (*p)[5];} idxmap;
-    u8 *base;
-struct {u8 *p;} globals;
     Sub8009 *p;
     s32 i, idx1, idx2, angle;
     f32 scale, f27, f26, f0, f1, f2;
 
-    base = (u8 *)lbl_803B8678;
-globals.p=lbl_8043B210;
-    idxmap.p = (const s8 (*)[5])(base + 0x50);
-    dirs.p = (const f32 *)(base + 0x40);
-    angles.p = (const f32 *)(base + 0x28);
     p = (Sub8009 *)arg0;
-    i = 0;
-    do {
+    for (i = 0; i < 2; i++) {
         if (i == 0) {
             idx1 = 1;
             idx2 = 0;
@@ -236,14 +224,14 @@ globals.p=lbl_8043B210;
             idx2 = 4;
         }
         scale = (f32)M2C_FIELD(lbl_8043B210, u32 *, 0);
-        M2C_FIELD(p->obj, f32 *, 0x2C) = scale * M2C_FIELD(globals.p, f32 *, 0x44);
+        M2C_FIELD(p->obj, f32 *, 0x2C) = scale * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
         p->unk98 = fn_80092AF8(arg0, (s16)fn_8037F71C(p->obj, idx1), p->unk98);
         p->unk9C = fn_80092AF8(arg0, -(s16)fn_8037F71C(p->obj, idx2), p->unk9C);
         if (M2C_FIELD(p->obj, u32 *, 0x4C) & 0x02000000) {
-            if (p->unk98 == 2 && p->unk9C == 2) f26 = *(const f32 *)(base + 0x40);
-            else f26 = dirs.p[3];
+            if (p->unk98 == 2 && p->unk9C == 2) f26 = lbl_803B86B8[0];
+            else f26 = lbl_803B86B8[3];
         } else {
-            f26 = dirs.p[idxmap.p[p->unk98][p->unk9C]];
+            f26 = lbl_803B86B8[lbl_803B86C8[p->unk98][p->unk9C]];
         }
         if (p->unk98 == 2) {
             f27 = lbl_80571A50;
@@ -252,7 +240,7 @@ globals.p=lbl_8043B210;
             f27 = (p->unk98 > 2) ? f26 : -f26;
             f26 = lbl_80571A50;
         } else {
-            angle = (s32)(lbl_80571A58 * (lbl_80571A54 * fn_80293440(angles.p[p->unk9C] / angles.p[p->unk98])));
+            angle = (s32)(lbl_80571A58 * (lbl_80571A54 * fn_80293440(lbl_803B86A0[p->unk9C] / lbl_803B86A0[p->unk98])));
             f27 = f26 * fn_8039DFF4(angle);
             f26 = f26 * fn_8039DFA8(angle);
             if (p->unk98 < 2) {
@@ -276,7 +264,7 @@ globals.p=lbl_8043B210;
         p->unkA8 = f1;
         p->unkAC = f2;
         p = (Sub8009 *)((u8 *)p + 0x1C);
-    } while (++i < 2);
+    }
 }
 #pragma pop
 
