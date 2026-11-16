@@ -5242,7 +5242,7 @@ void fn_8026B7B4(void) {
  void fn_8026B944(void);
  f64 row,product;
  s32 i,j;
- const f64 *c=(const f64*)&lbl_803D1648;
+ const f64 *c=lbl_803D1648;
  struct {CriCoefficientTables *value;} table;
  f64 *products;
  s16 *scaled1,*scaled2;
