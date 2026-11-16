@@ -3419,6 +3419,7 @@ void fn_8038C7AC(const void *arg0, const void *arg1) {
 #pragma pop
 
 #pragma dont_inline on
+#pragma dont_inline on
 void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  M2C_UNK fn_80314AA0(s32); M2C_UNK fn_80316630(u8); M2C_UNK fn_80312EA0(u8); M2C_UNK fn_803164D0(s32,s32,s32,s32); int fn_80315F90(); M2C_UNK fn_80314AD0();
  void fn_803149C0(s32,Color4b);
@@ -3467,9 +3468,11 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  for(i=0,groupOffset=0;i<M2C_FIELD(arg1,u32*,0);groupOffset+=16,i++){
  group=(u8*)M2C_FIELD(arg1,void**,4)+groupOffset;
  for(j=0,itemOffset=0;j<M2C_FIELD(group,u32*,8);itemOffset+=12,j++){
- void *item=(u8*)M2C_FIELD(group,void**,12)+itemOffset;
- u8 *matrices=fn_8038BD7C(item,arg2);
- Mesh803898D0 *original=M2C_FIELD(item,Mesh803898D0**,8);
+ u8 *matrices;
+ Mesh803898D0 *original;
+ arg0=(u8*)M2C_FIELD(group,void**,12)+itemOffset;
+ matrices=fn_8038BD7C(arg0,arg2);
+ original=M2C_FIELD(arg0,Mesh803898D0**,8);
  if(!original)fn_8039EBF0((s32)out,56);
  else{
  f32 *selected,*normals,*vertices;
@@ -3688,12 +3691,11 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
+u32 flags = *(u32 *)arg0;
 s32 mode=0;
 u32 type;
-type=M2C_FIELD(arg0,u32*,0);
-type>>=28;
-lbl_80570AF0=type;
-switch(M2C_FIELD(arg0,u32*,0)>>28) {
+lbl_80570AF0=type=flags>>28;
+switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
 return;
@@ -4208,7 +4210,7 @@ void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
  f32 x,y,z;
  pos.x=a[0]*s+b[0]*t; pos.y=a[1]*s+b[1]*t; pos.z=a[2]*s+b[2]*t;
  out[0]=pos.x;
- { f32 bz=b[6], bw=b[7], az=a[6], aw=a[7];
+ { f32 az=a[6], bz=b[6], aw=a[7], bw=b[7];
  out[1]=pos.y; out[2]=pos.z;
  if(ax*bx+ay*by+az*bz+aw*bw>lbl_80575958) {
  out[4]=ax*s+bx*t; out[5]=ay*s+by*t; out[6]=az*s+bz*t; out[7]=aw*s+bw*t;
