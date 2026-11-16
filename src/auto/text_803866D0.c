@@ -699,6 +699,10 @@ static inline u16 SwapU16(u16 v) {
     return __lhbrx(&v, 0);
 }
 
+static inline u16 ReadSwapU16(void *p) {
+    return __lhbrx(p, 0);
+}
+
 static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
@@ -9627,6 +9631,7 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
         u8 a;
         u16 out;
         raw = ((u16 *) arg2)[idx];
+        v = raw;
         v = (u16) __lhbrx(&raw, 0);
         a = -((v >> 15) & 1);
         r = ((v >> 7) & 0xF8) | 3;
@@ -9893,22 +9898,23 @@ s32 fn_8039A03C(void *arg0, void *arg1) {
     return temp_r31;
 }
 
+#pragma dont_inline on
 void fn_8039A08C(s32 color) {
 #pragma dont_inline on
-M2C_UNK GXSetNumTexGens(u8); M2C_UNK GXSetNumChans(s32); M2C_UNK GXSetNumTevStages(u8);
-M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32);
+M2C_UNK fn_80312EA0(u8); M2C_UNK fn_80314AA0(s32); M2C_UNK fn_80316630(u8);
+M2C_UNK fn_80312C50(s32,s32,s32,s32,s32,s32);
 M2C_UNK fn_80345F00();
 
-M2C_UNK GXSetCullMode(s32); M2C_UNK GXSetChanCtrl();
-M2C_UNK fn_803169A0(s32,s32,s32,s32); M2C_UNK GXLoadTexObj(u8*,M2C_UNK);
-M2C_UNK GXSetTevColorIn(s32,s32,s32,s32,s32); M2C_UNK GXSetTevAlphaIn(s32,s32,s32,s32,s32);
-M2C_UNK GXSetTevColorOp(s32,s32,s32,s32,s32,s32); M2C_UNK GXSetTevAlphaOp(s32,s32,s32,s32,s32,s32);
-M2C_UNK GXSetTevSwapMode(s32,s32,s32); M2C_UNK GXSetTevOrder(s32,s32,s32,s32);
+M2C_UNK fn_80313CE0(s32); M2C_UNK fn_80314AD0();
+M2C_UNK fn_803169A0(s32,s32,s32,s32); M2C_UNK fn_80315350(u8*,M2C_UNK);
+M2C_UNK fn_80316030(s32,s32,s32,s32,s32); M2C_UNK fn_80316070(s32,s32,s32,s32,s32);
+M2C_UNK fn_803160B0(s32,s32,s32,s32,s32,s32); M2C_UNK fn_80316110(s32,s32,s32,s32,s32,s32);
+M2C_UNK fn_80316340(s32,s32,s32); M2C_UNK fn_803164D0(s32,s32,s32,s32);
 
 void fn_803169F0(s32); void fn_80316A20(s32); void fn_80316A50(s32,s32,s32);
-void GXSetChanMatColor(s32,Color4b);
+void fn_803149C0(s32,Color4b);
 M2C_UNK fn_80346660(u8*,f32,f32,f32,f32,f32,f32);
-M2C_UNK GXSetProjection(u8*,s32);
+M2C_UNK fn_80316EE0(u8*,s32);
 extern u8 lbl_8056DFE8[];
 extern s32 lbl_8056FBD0,lbl_8056FBD4,lbl_8056FBD8,lbl_8056FBDC,lbl_8056FBE0;
 extern f32 lbl_80570BA0,lbl_80570BA4;
@@ -9920,12 +9926,12 @@ f32 a,pw,ph,right,bottom;
 s32 width,height;
 f32 x,y,x2,y2;
  f32 right2,bottom2;
-GXSetCullMode(0);fn_803169F0(1);fn_80316A20(0);fn_80316A50(0,lbl_8056FBD0,0);
-GXSetNumTexGens(1);GXSetNumChans(1);GXSetNumTevStages(1);
-GXSetChanCtrl(4,0,0,0,0,0,2);GXSetTevSwapMode(0,0,0);GXSetTevOrder(0,0,0,4);
-GXSetTexCoordGen2(0,1,4,0x3C,0,0x7D);GXLoadTexObj(lbl_8056DFE8,0);
-GXSetTevColorIn(0,8,15,10,15);GXSetTevColorOp(0,8,0,0,1,0);
-GXSetTevAlphaIn(0,6,7,6,5);GXSetTevAlphaOp(0,0,0,0,1,0);fn_803169A0(1,0,3,5);
+fn_80313CE0(0);fn_803169F0(1);fn_80316A20(0);fn_80316A50(0,lbl_8056FBD0,0);
+fn_80312EA0(1);fn_80314AA0(1);fn_80316630(1);
+fn_80314AD0(4,0,0,0,0,0,2);fn_80316340(0,0,0);fn_803164D0(0,0,0,4);
+fn_80312C50(0,1,4,0x3C,0,0x7D);fn_80315350(lbl_8056DFE8,0);
+fn_80316030(0,8,15,10,15);fn_803160B0(0,8,0,0,1,0);
+fn_80316070(0,6,7,6,5);fn_80316110(0,0,0,0,1,0);fn_803169A0(1,0,3,5);
 c=*arg0;
 a=1.0f-arg0->a;
 c.r=1.0f-arg0->r;c.r*=a;
@@ -9933,12 +9939,12 @@ c.g=1.0f-arg0->g;c.g*=a;
 c.b=1.0f-arg0->b;c.b*=a;
 c.a=1.0f;
 packed.r=255.0f*c.r;packed.g=255.0f*c.g;packed.b=255.0f*c.b;packed.a=255.0f*c.a;
-passed=packed;GXSetChanMatColor(4,passed);
+passed=packed;fn_803149C0(4,passed);
 pw=(f32)lbl_8056FBD4;ph=(f32)lbl_8056FBD8;
 fn_80346660(projection,0.0f,ph,0.0f,pw,0.0f,-16777215.0f);
-GXSetProjection(projection,1);GXClearVtxDesc();GXSetVtxDesc(9,1);GXSetVtxDesc(13,1);
-GXSetVtxAttrFmt(0,9,1,4,0);GXSetVtxAttrFmt(0,13,1,4,0);fn_80345F00(matrix);GXLoadPosMtxImm(matrix,0);GXSetCurrentMtx(0);
-GXBegin(0x80,0,4);
+fn_80316EE0(projection,1);fn_803127D0();fn_80312380(9,1);fn_80312380(13,1);
+fn_80312810(0,9,1,4,0);fn_80312810(0,13,1,4,0);fn_80345F00(matrix);fn_80316FA0(matrix,0);fn_80317050(0);
+fn_803139F0(0x80,0,4);
 width=lbl_8056FBDC;
 x=lbl_80570BA0;y=lbl_80570BA4;
 x2=lbl_80570BA0;
@@ -12846,21 +12852,11 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
- f32 s;
- f32 *arg0;
- u64 bits;
- s32 *curves;
- f32 *values;
- f32 t;
-#pragma scheduling 601
-#pragma opt_store_scheduling off
- s=scale;
- arg0=(f32*)dst;
- t=time;
- bits=M2C_FIELD(arg1,u64*,0);
- curves=M2C_FIELD(arg1,s32**,8);
- values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&t);
+ f32 *arg0=(f32*)dst;
+ u64 bits=M2C_FIELD(arg1,u64*,0);
+ s32 *curves=M2C_FIELD(arg1,s32**,8);
+ f32 *values=M2C_FIELD(arg1,f32**,12);
+ fn_8039ADDC(&index,&time);
  if(curves==0) {
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
@@ -12878,15 +12874,13 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,t,s);
+ if(curve) *arg0+=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,scale);
  }
  curves++; values++;
  }
  bits <<= 1; arg0++;
  }
  }
-#pragma opt_store_scheduling on
-#pragma scheduling reset
 }
 
 #pragma dont_inline on
