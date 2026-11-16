@@ -1,12 +1,5 @@
 /* Functions from 0x800DA24C to 0x800EF3E4, a part of text_800A2FC0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void InitMenuItemE26B0(void *self, s32 index, s32 entryType) {
-    M2C_FIELD((u8*)self+index*16,s32*,0xA0)=entryType;
-}
-#pragma pop
 
 /* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
 u32 data_803ED5F8[9] = { 0x00000000, 0xFFFFFFFF, 0x800DA50C, 0x00000000, 0xFFFFFFFF, 0x800DA68C, 0x00000000, 0xFFFFFFFF, 0x800DA7B8 };
