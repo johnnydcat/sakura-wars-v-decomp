@@ -1,9 +1,5 @@
 /* Functions from 0x80325120 to 0x8032A2D0, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-
-static inline u32 Bits80328CC0(u32 v, u32 sh, u32 m) {
-    return (v >> sh) & m;
-}
 void fn_80325CD0(const u64 *, const void *, s32 *);
 #pragma push
 #pragma dont_inline off
@@ -1695,7 +1691,9 @@ s32 fn_80328CC0(void *arg0) {
     u32 v;
 
     v = M2C_FIELD(arg0, u32 *, 0x4C);
-    return (((v >> 4) & 4) + ((v >> 6) & 4) + (((v >> 12) & 4) + ((v >> 5) & 4))) + (((v >> 24) & 0xF) * 0x14 + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 13) & 0x1C) + ((v >> 3) & 4)));
+    return ((Bits80328CC0(v, 4, 4) + Bits80328CC0(v, 6, 4) + (Bits80328CC0(v, 12, 4) + Bits80328CC0(v, 5, 4))) +
+            (Bits80328CC0(v, 24, 0xF) * 0x14 + (Bits80328CC0(v, 18, 0x3C) + Bits80328CC0(v, 23, 0x1E0)))) +
+           (M2C_FIELD(arg0, s32 *, 0x58) + (Bits80328CC0(v, 13, 0x1C) + Bits80328CC0(v, 3, 4)));
 }
 #pragma pop
 
