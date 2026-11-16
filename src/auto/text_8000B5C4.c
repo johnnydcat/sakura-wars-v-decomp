@@ -707,10 +707,10 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
 }
 
 static inline f32 SwapF32Result_80026DE4(f32 *p) {
-    f32 raw = *p;
-    struct { u32 bits; } result;
+    union { f32 value; u32 bits; } raw, result;
+    raw.value = *p;
     result.bits = SwapU32p_8004747C(&raw);
-    return *(f32 *)&result.bits;
+    return result.value;
 }
 
 static inline f32 SwapF32Res_80026DE4(f32 *p) {
@@ -15757,7 +15757,7 @@ void fn_8036EB8C(s32,void*,void*); void fn_80027540(void*,f32);
 extern s32 lbl_8056FDA0; extern s32 lbl_805709A0; 
 void *data; s32 obj, count; f32 low,high;
 data=M2C_FIELD(arg0,void**,0x2C);
-if(SwapF32Pair_8005F35C(&M2C_FIELD(data,f32*,0x40)) > SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x6C)))
+if(SwapF32Pair_8005F35C(&M2C_FIELD(data,f32*,0x40)) > SwapF32Result_80026DE4(&M2C_FIELD(data,f32*,0x6C)))
 { count=fn_80381544(255.0f*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x40))/SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))); M2C_FIELD(arg0,s32*,0x6C)=count; }
 else { count=fn_80381544(255.0f*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x6C))/SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))); M2C_FIELD(arg0,s32*,0x6C)=count; }
 while((f32)M2C_FIELD(arg0,s32*,0x6C)*SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,0xC))<255.0f) M2C_FIELD(arg0,s32*,0x6C)++;
