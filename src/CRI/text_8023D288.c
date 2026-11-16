@@ -6429,22 +6429,24 @@ void fn_80241FF0();
 #pragma push
 #pragma opt_propagation off
 void fn_80241FF0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
+ typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 size; s32 pos; s32 base; s32 unk18; void (*cb)(s32,s32); s32 cbarg; } Strm;
+ typedef struct { s32 ptr; s32 len; } Out;
  void fn_80244D04(void *);
  void fn_80249918(void *,s32,void *);
  void fn_8024992C(void *,s32,void *);
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining, n;
- void (*cb)(s32,s32);
- if(!arg0) {
+ Strm *s = arg0;
+ Out *out = arg3;
+ if(!s) {
  message=lbl_803CDBF8+0xC;
  fn_80249918(sp48,64,lbl_803CDBF8+0xBF);
  fn_8024992C(sp48,64,message);
  fn_80244D04(sp48);
  return;
  }
- if(!M2C_FIELD(arg0,s32*,4)) {
+ if(!s->unk4) {
  message=lbl_803CDBF8+0x33;
  fn_80249918(sp8,64,lbl_803CDBF8+0xCB);
  fn_8024992C(sp8,64,message);
@@ -6452,24 +6454,21 @@ void fn_80241FF0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
  return;
  }
  if(arg1==0) {
- M2C_FIELD(arg3,s32*,4)=0;
- M2C_FIELD(arg3,s32*,0)=0;
+ out->len=0;
+ out->ptr=0;
  return;
  }
  if(arg1==1) {
- n=M2C_FIELD(arg0,s32*,0xC);
- if(n<arg2)arg2=n;
- M2C_FIELD(arg3,s32*,4)=arg2;
- M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)+=arg2;
- M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
+ if(s->size<arg2)arg2=s->size;
+ out->len=arg2;
+ out->ptr=s->base+s->pos;
+ s->pos+=arg2;
+ s->size-=out->len;
  return;
  }
- M2C_FIELD(arg3,s32*,4)=0;
- M2C_FIELD(arg3,s32*,0)=0;
- cb=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
- if(cb)cb(M2C_FIELD(arg0,s32*,0x20),-3);
+ out->len=0;
+ out->ptr=0;
+ if(s->cb)s->cb(s->cbarg,-3);
 }
 #pragma pop
  #pragma global_optimizer reset
