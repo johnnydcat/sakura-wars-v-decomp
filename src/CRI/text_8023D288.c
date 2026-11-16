@@ -4980,7 +4980,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -10448,33 +10448,6 @@ void fn_80249034(void) {
     }
 }
 
-#pragma push
-#pragma always_inline on
-static inline void fn_8024909C_Update(volatile s32 *p, volatile s32 *sub) {
-    M2C_UNK OSResumeThread(volatile void *);
-    M2C_UNK fn_803546C0(s32, s32);
-    void fn_80244ED8();
-    extern const char lbl_803CE864[];
-    s32 old;
-    s32 i;
-
-    old = sub[6];
-    p[0x11] = 1;
-    fn_803546C0((s32) (p + 0xE6), p[4]);
-    i = 0;
-    do {
-        OSResumeThread(p + 0xE6);
-        if (p[0x11] == 0) {
-            break;
-        }
-        i++;
-    } while (i < 200000000);
-    if (i == 200000000) {
-        fn_80244ED8((s32) lbl_803CE864);
-    }
-    fn_803546C0((s32) (p + 0xE6), old);
-}
-#pragma pop
 #pragma push
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
