@@ -2113,7 +2113,6 @@ lbl_80570AF8=mask;
 #pragma dont_inline off
 #pragma push
 #pragma opt_lifetimes off
-static inline f32 *SlotWeights893C8(void *base, u32 slot) { return (f32 *)((u8 *)base + slot * 4); }
 void fn_803893C8(void *arg0,void *arg1,void *arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
 extern f32 lbl_805758F0;
 extern const f32 lbl_805758F8,lbl_805758EC;
