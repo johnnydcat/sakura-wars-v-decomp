@@ -997,9 +997,7 @@ M2C_FIELD(node,u32*,32)=stateFlags;
 node=M2C_FIELD(arg0,u8**,0x64);
 stateFlags=M2C_FIELD(arg0,u32*,84);
 M2C_FIELD(node,u32*,36)=stateFlags;
-node=M2C_FIELD(arg0,u8**,0x64);
-stateFlags=M2C_FIELD(arg0,u32*,88);
-M2C_FIELD(node,u32*,40)=stateFlags;
+M2C_FIELD(M2C_FIELD(arg0,void**,0x64),u32*,40)=M2C_FIELD(arg0,u32*,88);
 M2C_FIELD(arg0,void**,0x64)=0;
 goto next;
 }
