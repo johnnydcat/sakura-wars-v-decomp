@@ -1009,7 +1009,7 @@ extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern const u32 lbl_803D1550[8];
-extern u8 lbl_80472390[];
+u8 lbl_80472390[0x1700];
 extern s32 lbl_80472790[];
 extern s32 lbl_80415778[6];
 
@@ -5481,7 +5481,7 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
     s32 i;
     u32 a0, b0, a1, b1;
 #define AVG_PK(a, b) (((((b) & 0xFF) + (((a) & 0xFF) + 1)) >> 1 & 0xFF) | (((((b) >> 8 & 0xFF) + (((a) >> 8 & 0xFF) + 1)) << 7 & 0xFF00) | (((((b) >> 16 & 0xFF) + (((a) >> 16 & 0xFF) + 1)) << 15 & 0xFF0000) | ((((b) >> 24) + (((a) >> 24) + 1)) << 23 & 0xFF000000))))
-#define AVG_CL(a, b, d) (clip[((((a) & 0xFF) + 1 + ((b) & 0xFF)) >> 1) + (d)[3]] | ((clip[((((a) >> 8 & 0xFF) + 1 + ((b) >> 8 & 0xFF)) >> 1) + (d)[2]] << 8) | ((clip[((((a) >> 16 & 0xFF) + 1 + ((b) >> 16 & 0xFF)) >> 1) + (d)[1]] << 16) | (clip[((((a) >> 24) + 1 + ((b) >> 24)) >> 1) + (d)[0]] << 24))))
+#define AVG_CL(a, b, d) (clip[((((a) & 0xFF) + 1 + ((b) & 0xFF)) >> 1) + (d)[3]] | ((clip[((((a) >> 8 & 0xFF) + 1 + ((b) >> 8 & 0xFF)) >> 1) + (d)[2]] << 8 & 0xFF00) | ((clip[((((a) >> 16 & 0xFF) + 1 + ((b) >> 16 & 0xFF)) >> 1) + (d)[1]] << 16 & 0xFF0000) | (clip[((((a) >> 24) + 1 + ((b) >> 24)) >> 1) + (d)[0]] << 24))))
 
     blk = (u32 *)((u8 *)arg1 + 4);
     dc = M2C_FIELD(arg0, s16 **, 0x4);
@@ -5900,7 +5900,7 @@ b=M2C_FIELD(arg0,u8**,0x28); a=M2C_FIELD(arg0,u8**,0x24);
 out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
 __dcbt(b,0);
 switch((u32)a&3) {
-case 0: { u32 a0,b0,a1,b1,a2,b2,a3,b3; for(i=0;i<16;i++) {
+case 0: { u32 a1,b1,a0,b0,a2,b2,a3,b3; for(i=0;i<16;i++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
@@ -6058,7 +6058,7 @@ void fn_8026077C(void *arg0) {
     u8 *b;
     s32 stride;
     u32 s0, s1;
-    u32 p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15;
+    u32 p0,p1,p2,p3,p4,p5,p6,p7;
 
     a=M2C_FIELD(arg0,u8**,0x24);
     b=M2C_FIELD(arg0,u8**,0x28);
@@ -6068,25 +6068,25 @@ void fn_8026077C(void *arg0) {
         __dcbt(b,stride);
         s0=a[0]+b[0];
         s1=a[1]+b[1]; p0=s1+s0+2;
-        s0=a[2]+b[2]; p1=s0+s1+2;
+        s0=a[2]+b[2]; p1=s1+s0+2;
         s1=a[3]+b[3]; p2=s1+s0+2;
-        s0=a[4]+b[4]; p3=s0+s1+2;
+        s0=a[4]+b[4]; p3=s1+s0+2;
         s1=a[5]+b[5]; p4=s1+s0+2;
-        s0=a[6]+b[6]; p5=s0+s1+2;
+        s0=a[6]+b[6]; p5=s1+s0+2;
         s1=a[7]+b[7]; p6=s1+s0+2;
-        s0=a[8]+b[8]; p7=s0+s1+2;
+        s0=a[8]+b[8]; p7=s1+s0+2;
         out[0]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31) | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
         out[1]=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31) | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
-        s1=a[9]+b[9]; p8=s1+s0+2;
-        s0=a[10]+b[10]; p9=s0+s1+2;
-        s1=a[11]+b[11]; p10=s1+s0+2;
-        s0=a[12]+b[12]; p11=s0+s1+2;
-        s1=a[13]+b[13]; p12=s1+s0+2;
-        s0=a[14]+b[14]; p13=s0+s1+2;
-        s1=a[15]+b[15]; p14=s1+s0+2;
-        p15=a[16]+s1+b[16]+2;
-        out[16]=__rlwimi(((p10)<<6)&0xFF00,p11,30,24,31) | __rlwimi(((p9)<<14)&0xFF0000,p8,22,0,7);
-        out[17]=__rlwimi(((p14)<<6)&0xFF00,p15,30,24,31) | __rlwimi(((p13)<<14)&0xFF0000,p12,22,0,7);
+        s1=a[9]+b[9]; p0=s1+s0+2;
+        s0=a[10]+b[10]; p1=s1+s0+2;
+        s1=a[11]+b[11]; p2=s1+s0+2;
+        s0=a[12]+b[12]; p3=s1+s0+2;
+        s1=a[13]+b[13]; p4=s1+s0+2;
+        s0=a[14]+b[14]; p5=s1+s0+2;
+        s1=a[15]+b[15]; p6=s1+s0+2;
+        p7=a[16]+s1+b[16]+2;
+        out[16]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31) | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
+        out[17]=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31) | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
         a+=stride; b+=stride; out+=2;
         if(count==7) out+=16;
     }
@@ -9334,9 +9334,9 @@ void fn_8026B588(f64 *arg0, f64 *arg1) {
 
 void fn_8026B594(f64 *arg0, f64 *arg1, f64 mtx[8][8]) {
 extern const f64 lbl_803D1640[];
+f64 sum;
 f64 tmp[64];
 s32 i,j,k;
-f64 sum;
 for(i=0;i<8;i++) { for(j=0;j<8;j++) { sum=lbl_803D1640[0]; for(k=0;k<8;k++) sum+=mtx[k][j]*arg0[i*8+k]; tmp[i*8+j]=sum; } }
 for(i=0;i<8;i++) { for(j=0;j<8;j++) { sum=lbl_803D1640[0]; for(k=0;k<8;k++) sum+=mtx[k][j]*tmp[k*8+i]; arg1[j*8+i]=sum; } }
 }
