@@ -4673,6 +4673,7 @@ void fn_802CA290(u8 chan, u8 *data, void *out) {
     M2C_FIELD(out, s16 *, 4) = (s16)((s16)((s16)(data[4] << 2) & ~3) | (s16)((data[2] >> 4) & 2)) - M2C_FIELD(q, s16 *, 0x876);
     M2C_FIELD(out, s16 *, 6) = (s16)((s16)((s16)(data[5] << 2) & ~3) | (s16)((data[2] >> 5) & 2)) - M2C_FIELD(q, s16 *, 0x878);
 }
+#pragma opt_strength_reduction reset
 #pragma global_optimizer reset
 #pragma global_optimizer off
 void fn_802CA3A0(u8 chan,u8 *data,void *arg2) {
@@ -4846,6 +4847,8 @@ memcpy(lbl_804AA450,data+6,16);
 #pragma global_optimizer reset
 
 #pragma global_optimizer off
+#pragma push
+#pragma opt_lifetimes off
 void fn_802CAD90(u8 chan,u8 *data,void *arg2) {
  void fn_802C9480(s32,void**,u32,void*,s32);
  void WPADiDecode(s32,void*,u16,s32);
@@ -4853,8 +4856,7 @@ void fn_802CAD90(u8 chan,u8 *data,void *arg2) {
  s32 memcmp(void*,void*,s32);
  void *base=arg2;
  u8 *p=lbl_804A6CD0[chan];
- u32 lo=data[1];
- M2C_FIELD(arg2,u16*,0)=(lo|(data[2]<<8))&0x9f1f;
+ M2C_FIELD(arg2,u16*,0)=(data[1]|(data[2]<<8))&0x9f1f;
  M2C_FIELD(base,s8*,0x29)=-4;
  M2C_FIELD(base,u8*,0x28)=p[0x8c1];
  M2C_FIELD(p,s32*,0x848)=(data[1]>>7)&1;
@@ -4863,6 +4865,7 @@ void fn_802CAD90(u8 chan,u8 *data,void *arg2) {
  WPADiDecode(chan,data+13,9,0);
  if(M2C_FIELD(p,s32*,0x840) && memcmp(lbl_804AA450,(void*)lbl_803D7B60,9)==0 && M2C_FIELD(base,s8*,0x29)==0) M2C_FIELD(base,s8*,0x29)=-7;
 }
+#pragma pop
 #pragma global_optimizer on
 void fn_802CAEA0(u8 chan,u8 *data,void *arg2) {
  void fn_802C9480(s32,void**,u32,void*,s32);
