@@ -10657,7 +10657,7 @@ static inline void CriCreateThread4935C(void *th, void *fn, u8 *stack, s32 size,
 static inline s32 CriSetting4935C(volatile s32 *s, s32 i) {
     return s[i];
 }
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma cplusplus off
 void fn_8024935C(void);
 #pragma cplusplus reset
