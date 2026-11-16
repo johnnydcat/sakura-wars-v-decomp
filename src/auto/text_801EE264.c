@@ -20,9 +20,11 @@ static inline void SetEffectPositionW(void *p, f32 x, f32 z, f32 w, f32 y) {
 
 typedef struct { f32 v[4]; } TexV4_801F4A54;
 static const TexV4_801F4A54 src803C76F8 = { { 1.0f, 0.0f, 1.0f, 0.0f } };
+/* lbl_803C7708[0..0x35F], kept only so the colours below stay at their original
+   offsets (0x370/0x380) from lbl_803C76F8; nothing reads this. */
 static const f32 pad803C76F8[0xD8] = { 1.0f };
 static const TexV4_801F4A54 src803C7A68 = { { 1.0f, 1.0f, 1.0f, 1.0f } };
-static const TexV4_801F4A54 src803C7A78 = { { 1.0f, 1.0f, 1.0f, 1.0f } };
+static const TexV4_801F4A54 src803C7A78 = { { 1.0f, 1.0f, 1.0f, 0.0f } };
 
 #pragma push
 #pragma inline all
