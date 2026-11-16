@@ -30305,7 +30305,6 @@ void fn_8004B8A0(void *arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline off
-#pragma opt_common_subs off
 extern "C" void fn_8004B8E0(void *arg0) {
  u32 ub;
  f32 vb;
