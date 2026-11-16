@@ -6148,9 +6148,9 @@ s32 fn_80276340(void *arg0);
 #pragma push
 #pragma dont_inline off
 #pragma cplusplus off
-s32 fn_80276504();
+s32 fn_80276504(u8 *self, s32 *input, s32 stream, s32 flags, s32 *status);
 #pragma cplusplus reset
-s32 fn_80276504(void *self, s32 *input, s32 stream, s32 flags, s32 *status) {
+s32 fn_80276504(u8 *self, s32 *input, s32 stream, s32 flags, s32 *status) {
 void fn_8027E608(s32,s32,s32);s32 fn_8027E748(s32,s32);
 s32 fn_80272BE8(s32,s32);s32 fn_8027AB18(void*,s32,s32);
 s64 fn_80276C7C(void*,void*,void*,void*,s32,s64*,s32);
@@ -6215,7 +6215,7 @@ callback=M2C_FIELD(self,void(**)(s32,s32,s32),0xd64);cbarg=M2C_FIELD(self,s32*,0
 if(callback){found=fn_80257470(input[0],input[1],1);if(found)callback(cbarg,input[0],found+4-input[0]);}
 }
 found=fn_80257470(input[0],input[1],4);changed=M2C_FIELD(state,s32*,0x98);other=M2C_FIELD(self,void**,0x2068);
-channel=M2C_FIELD(self,s32*,0x2070);time=-1;outTime=time;
+channel=M2C_FIELD(self,s32*,0x2070);time=-1;outTime=-1;
 if(found){
 fn_8027DB18(self,channel,found,&queue);
 codec=lbl_803D1EE0[M2C_FIELD(packet,s32*,0x10)];
