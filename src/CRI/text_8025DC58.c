@@ -5023,6 +5023,8 @@ static const u32 lbl_803D15F0[4] = {
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
 #pragma optimization_level 2
 void fn_8025DC58(void) {
     u8 *self;
@@ -5894,6 +5896,9 @@ void fn_8025F81C(void *arg0) {
     }
     }
 }
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
@@ -7674,7 +7679,7 @@ case 39:
    M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
    bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,8)=bits&1;
-            }else{M2C_FIELD(arg1,s32*,0xc)=20;
+     }else{ value=(s8)((bits>>13)&255); M2C_FIELD(arg1,s32*,0xc)=20;
   M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
  value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
@@ -8226,7 +8231,7 @@ raw=((u8 *)scan)[1];index=(s8)raw;
 goto finish;
 }
 default:goto finish;
-}}
+ }}
 finish:
  value=M2C_FIELD(arg1,s32*,0x14);if(value!=M2C_FIELD(arg1,s32*,0x10))value=-value;M2C_FIELD(arg1,s32*,0x14)=value;
   M2C_FIELD(arg0,u32*,0x980)=current;
