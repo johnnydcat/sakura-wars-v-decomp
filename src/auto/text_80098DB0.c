@@ -29,6 +29,11 @@ static Triple98 lbl_803EB298 = { 1, 1, 1 };
 #pragma use_lmw_stmw on
 #pragma scheduling 750
 #pragma opt_store_scheduling on
+#pragma use_lmw_stmw on
+#pragma scheduling 750
+#pragma opt_store_scheduling off
+#pragma push
+#pragma optimization_level 3
 void fn_80098DB0(void) {
     lbl_803EB120_t.e[0].v = lbl_803EB238;
     lbl_803EB120_t.e[1].v = lbl_803EB244;
@@ -41,6 +46,7 @@ void fn_80098DB0(void) {
     lbl_803EB120_t.e[8].v = lbl_803EB298;
     lbl_803EB120_t.e[9].v = lbl_803C9750;
 }
+#pragma pop
 #pragma opt_store_scheduling on
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
