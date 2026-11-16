@@ -809,8 +809,7 @@ static inline f32 ReadSwapF32(f32 *p) {
 f32 fn_8039E128(f32);
 extern const f32 lbl_805710D8;
 static inline f32 RandAroundP_8002DC58(const f32 *base, f32 half, f32 range) {
-    f32 r = *base - half * lbl_805710D8 + fn_8039E128(range);
-    return r;
+    return *base - half * lbl_805710D8 + fn_8039E128(range);
 }
 extern const f32 lbl_8057124C;
 static inline f32 RandAroundP_8003D2D0(const f32 *base, f32 half, f32 range) {
