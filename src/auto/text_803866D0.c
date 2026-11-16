@@ -3688,7 +3688,6 @@ typedef void Ret8038D124;
 #pragma use_lmw_stmw on
 #pragma push
 #pragma scheduling 601
-#pragma peephole on
 Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038C8B4();
@@ -8140,21 +8139,24 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = tbl[0 + ((flags >> 13) & 3)];
+            const s32 *sub = tbl;
+            v = sub[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = tbl[4 + ((flags >> 16) & 0xF)];
+            const s32 *sub = tbl + 4;
+            v = sub[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = tbl[12 + ((flags >> 21) & 3)];
+            const s32 *sub = tbl + 12;
+            v = sub[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
