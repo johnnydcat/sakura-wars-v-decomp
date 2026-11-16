@@ -1230,10 +1230,6 @@ static s32 s_counts[8];
 static inline void HookReportInvoke(void *report, void *message) {
     ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
-static inline void HookState_InvokeAt(HookState *state, s32 i) {
-    HookCallback *cb = &state->callbacks[i];
-    cb->fn(cb->arg);
-}
 static inline HookCallback *BteCallback1(HookState *state) {
     return &state->callbacks[1];
 }
