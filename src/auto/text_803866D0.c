@@ -9599,7 +9599,8 @@ s32 fn_80398D20(void *arg0, s32 arg1, u8 *arg2)
         idx = j;
       }
       {
-        u32 v = (u16) SwapU16(((u16 *) arg2)[idx]);
+        u16 raw = ((u16 *) arg2)[idx];
+        u32 v = (u16) __lhbrx(&raw, 0);
         u32 b;
         u32 g;
         u32 r;
@@ -18240,26 +18241,6 @@ return valid;
 }
 #pragma pop
 
-static inline void SetMaskA9C20(u32 mask, s32 state) {
-M2C_FIELD(state,u32*,0x14)=mask;
-M2C_FIELD(state,u8*,24)=(mask>>0)&3;
-M2C_FIELD(state,u8*,25)=(mask>>2)&3;
-M2C_FIELD(state,u8*,26)=(mask>>4)&3;
-M2C_FIELD(state,u8*,27)=(mask>>6)&3;
-M2C_FIELD(state,u8*,28)=(mask>>8)&3;
-M2C_FIELD(state,u8*,29)=(mask>>10)&3;
-M2C_FIELD(state,u8*,30)=(mask>>12)&3;
-M2C_FIELD(state,u8*,31)=(mask>>14)&3;
-M2C_FIELD(state,u8*,32)=(mask>>16)&3;
-M2C_FIELD(state,u8*,33)=(mask>>18)&3;
-M2C_FIELD(state,u8*,34)=(mask>>20)&3;
-M2C_FIELD(state,u8*,35)=(mask>>22)&3;
-M2C_FIELD(state,u8*,36)=(mask>>24)&3;
-M2C_FIELD(state,u8*,37)=(mask>>26)&3;
-M2C_FIELD(state,u8*,38)=(mask>>28)&3;
-M2C_FIELD(state,u8*,39)=(mask>>30)&3;
-M2C_FIELD(state,s32*,0x28)=1;
-}
 static inline s32 ParseHdrA9C20(s32 state, u32 hdr) {
     u32 kind, low;
     s32 num;
