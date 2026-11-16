@@ -5242,13 +5242,11 @@ void fn_8026B7B4(void) {
  void fn_8026B944(void);
  f64 row,product;
  s32 i,j;
- const f64 *c=lbl_803D1648;
- struct {CriCoefficientTables *value;} table;
+ CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
  f64 *products;
  s16 *scaled1,*scaled2;
- table.value=(CriCoefficientTables*)lbl_80473E58;
- table.value->handle=fn_8026C168();
- products=&table.value->products[0][0];scaled1=&table.value->scaled1[0][0];scaled2=&table.value->scaled2[0][0];
+ t->handle=fn_8026C168();
+ products=&t->products[0][0];scaled1=&t->scaled1[0][0];scaled2=&t->scaled2[0][0];
  for(i=0;i<8;i++) {
  row=lbl_803D1648[i];
  for(j=0;j<8;j++) {
@@ -5297,7 +5295,7 @@ extern u8 lbl_80474060[];
 struct { s16 temp[64]; f64 output[64], input[64]; } work;
 s16 *row;
 s32 i,j; struct {s16 *p;} quant; struct {f64 *p;} in,out;
-const f64 *c=lbl_803D1648;
+const f64 *c=(const f64*)&lbl_803D1648;
 memset(lbl_80474160,0,0x2000);
 fn_8026B490();
 row=lbl_80474160;
@@ -5461,16 +5459,17 @@ struct {s32 v;} x7, x5;
         p[7] = (t0 - tmp7 + 0x8000) >> 16;
     }
 
+    p = blk;
     i = 9;
     while (i--) {
-        x1 = blk[8];
-        x7.v = blk[56];
-        x3 = blk[24];
-        x5.v = blk[40];
-        x2 = blk[16];
-        x6 = blk[48];
-        x0 = blk[0] << 16;
-        x4 = blk[32] << 16;
+        x1 = p[8];
+        x7.v = p[56];
+        x3 = p[24];
+        x5.v = p[40];
+        x2 = p[16];
+        x6 = p[48];
+        x0 = p[0] << 16;
+        x4 = p[32] << 16;
         z12 = x1 - x7.v;
         z10 = x5.v - x3;
         z13 = x3 + x5.v;
@@ -5492,15 +5491,15 @@ struct {s32 v;} x7, x5;
         t1 = t11 + t12;
         t2 = t11 - t12;
 
-        blk[0] = (t0 + tmp7 + 0x200000) >> 22;
-        blk[8] = (t1 + tmp6 + 0x200000) >> 22;
-        blk[16] = (t2 + tmp5 + 0x200000) >> 22;
-        blk[24] = (t3 + tmp4 + 0x200000) >> 22;
-        blk[32] = (t3 - tmp4 + 0x200000) >> 22;
-        blk[40] = (t2 - tmp5 + 0x200000) >> 22;
-        blk[48] = (t1 - tmp6 + 0x200000) >> 22;
-        blk[56] = (t0 - tmp7 + 0x200000) >> 22;
-        blk++;
+        p[0] = (t0 + tmp7 + 0x200000) >> 22;
+        p[8] = (t1 + tmp6 + 0x200000) >> 22;
+        p[16] = (t2 + tmp5 + 0x200000) >> 22;
+        p[24] = (t3 + tmp4 + 0x200000) >> 22;
+        p[32] = (t3 - tmp4 + 0x200000) >> 22;
+        p[40] = (t2 - tmp5 + 0x200000) >> 22;
+        p[48] = (t1 - tmp6 + 0x200000) >> 22;
+        p[56] = (t0 - tmp7 + 0x200000) >> 22;
+        p++;
     }
 }
 
