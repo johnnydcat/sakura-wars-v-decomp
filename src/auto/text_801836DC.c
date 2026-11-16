@@ -10465,12 +10465,7 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 }
 
 #pragma opt_propagation reset
-static inline void SpawnRef80198684(void *obj, void **value) {
-    void *fn_801B3700(void *, void *, s32, s32);
-    *value = fn_801B3700(obj, *value, -1, 0);
-}
-
-void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
+void fn_80198684(void *arg0, register Arg80198684 arg1, void *arg2, s32 arg3) {
     s32 fn_8019F284(void *, s32);
     s32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, void *, s32, s32);
@@ -10479,13 +10474,13 @@ void fn_80198684(void *arg0, Arg80198684 arg1, void *arg2, s32 arg3) {
     M2C_UNK fn_8039E414(void *, void *);
     extern s32 lbl_8056FF50;
     f32 sp8[12];
-    void *entry;
+    register void *entry;
     void *table;
     void *child;
     u32 index;
     s32 id;
     s32 type;
-    void *temp;
+    register void *temp;
 
     temp = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xF0));
     if (temp == NULL || (type = M2C_FIELD(temp, s32 *, 0x94)) == 6 || type == 0xC356) {
