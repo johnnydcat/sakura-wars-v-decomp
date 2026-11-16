@@ -239,6 +239,12 @@ static inline void SetVtx_800AC6A4(void *v, f32 x, f32 y, f32 z, f32 u, f32 t, u
     M2C_FIELD(v, f32 *, 0x10) = t;
     M2C_FIELD(v, u32 *, 0x14) = c;
 }
+f32 fn_8039DF20(f32);
+static inline f32 MtxScale_800AC6A4(const f32 *m) {
+    f32 sy = fn_8039DF20(m[1] * m[1] + m[5] * m[5]);
+    f32 sx = fn_8039DF20(m[0] * m[0] + m[4] * m[4]);
+    return fn_8039DF20(sx * sy);
+}
 static inline void SetXY_800AC6A4(f32 *p, f32 x, f32 y) {
     p[0] = x;
     p[1] = y;
@@ -6291,7 +6297,7 @@ extern void *lbl_805709A0;
 u8 result[0x30],matrix[0x30];
 f32 base;
 Vec4B111C color;
-f32 blue,green,red,alphaRaw;
+f32 blue,green,red,alphaRaw,spare;
 struct { f32 value; } alpha;
 s32 enabled;
 u32 flags,c;
@@ -7370,7 +7376,7 @@ u8 *table;
 u32 end;
 u32 offset,size;
 void *p;
-u32 index;
+s32 index;
 s32 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x44)=count;
 if(!count) return 1;
@@ -7384,7 +7390,6 @@ table=(u8 *)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x4C),(s32)table,M2C_FIELD(arg0,s32 *,0x44)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x50),(s32)table+M2C_FIELD(arg0,s32 *,0x44)*4,M2C_FIELD(arg0,s32 *,0x44)*4);
 
-index=0;
 offset=((u32)arg1[2])<<24;
 offset=((((u32)arg1[2])<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((((u32)arg1[2])>>8)&0xff00)|(offset&0xffff00ff);
@@ -7392,6 +7397,7 @@ offset=(((u32)arg1[2])>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
 size=((((u32)arg1[1])>>24)|((((u32)arg1[1])>>8)&0xff00))|((((u32)arg1[1])<<24)|((((u32)arg1[1])<<8)&0xff0000));
 end=size+(u32)cur;
+index=0;
 while(cur && (u32)cur<end) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
 else {
@@ -8312,6 +8318,7 @@ if(lbl_8056FE6C!=1)break;
 if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 switch(lbl_8056FE64){
 case -6:
+goto state20;
 case 0:
 goto state20;
 case -12:
@@ -8424,9 +8431,9 @@ pos+=0x3FFF;
 lo=(u32)(pos>>14);
 hi=(u32)(pos>>32);
 lo+=(M2C_FIELD(base,u32*,0x14)*0x1200+0xA09F)>>14;
-fail=0;
 lbl_8056FE64=result;lbl_8056FE6C=0;
 M2C_FIELD(arg0,s32*,0xCC)=-1;
+fail=0;
 if(fn_800B379C(arg0,fn_80348EE0((s32)lo,type,(u8*)arg0+0xCC,fn_800B377C,(u8*)arg0+0xD0))){
 M2C_FIELD(arg0,s32*,0x1E8)=fail;
 goto error;
@@ -10446,8 +10453,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -10757,6 +10764,8 @@ void fn_800B7358(void) {
 
 }
 
+#pragma scheduling 750
+#pragma scheduling 750
 #pragma scheduling 750
 #pragma scheduling 750
 s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
