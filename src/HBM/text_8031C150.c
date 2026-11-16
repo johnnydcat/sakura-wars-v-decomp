@@ -1,6 +1,5 @@
 /* Functions from 0x8031C150 to 0x803250FC, a part of text_80317BB0.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-static inline f32 HBMValueToFloat80323(s32 value) { return (f32)value; }
 /* This file's .rodata from 0x803D80A8, as the game has it (the pane and animation tables), then the functions' literal
    constants, which mwcc adds after them in order of use. */
 const f32 lbl_803D80A8[2] = { 3.57331108e-43f, 0.0f }; /* the game's bytes: 0x000000FF, 0 */
