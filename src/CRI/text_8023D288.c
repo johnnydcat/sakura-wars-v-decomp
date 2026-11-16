@@ -1204,17 +1204,6 @@ typedef struct ReportHookBte {
     /* 0x00 */ void (*fn)(s32, void *);
     /* 0x04 */ s32 arg;
 } ReportHookBte;
-
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline s32 HookCallback_ArgReg(HookCallback *cb) {
-    return cb->arg;
-}
-static inline void HookReportArgReg(ReportHookBte *r, s32 v) {
-    r->arg = v;
-}
-#pragma pop
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
     /* 0x04 */ volatile s32 depth;
