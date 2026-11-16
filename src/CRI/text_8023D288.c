@@ -4938,11 +4938,6 @@ void fn_8023FD20(void) {
     fn_80240C14(lock);
 }
 
-static inline s32 fn_8023FDC0_SetPlaying(u8 *obj) {
-    M2C_FIELD(obj, u8 *, 2) = 1;
-    return 1;
-}
-
 #pragma cplusplus on
 extern "C" void fn_8023FDC0(void *arg) {
     extern u8 lbl_803CD5B0[88];
