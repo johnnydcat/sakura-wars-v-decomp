@@ -16908,12 +16908,7 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
         var_r0 = (void **)(M2C_FIELD(temp_r4_2,s32*,temp_r3*4));
     }
     M2C_FIELD(arg0,void**,0x238) = var_r0;
-    temp_r3_2 = (u32)(M2C_FIELD(arg4,s32*,0x10));
-    if (((temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44))) == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
-        var_r0_2 = (s32)(0);
-    } else {
-        var_r0_2 = (s32)(M2C_FIELD(temp_r4_3,s32*,temp_r3_2*4));
-    }
+    var_r0_2 = Lookup801A3E10((u32)(M2C_FIELD(arg4,s32*,0x10)), temp_r30);
     M2C_FIELD(arg0,s32*,0x23C) = var_r0_2;
     temp_r4_4 = (void **)(M2C_FIELD(arg0,s32**,0x238));
     M2C_FIELD(arg0,s32*,0x94) = (s32) M2C_FIELD(temp_r4_4,s32*,0x1C);
