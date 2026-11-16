@@ -8390,28 +8390,14 @@ s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
-void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
-ReportHookBte *report;
-void (*call)(s32, void *);
 struct HookSlot *slot;
 s32 i;
 s32 remaining;
-if ((u32)arg0>7) {
-report=&state->report;
-if (lbl_803CE0E0+0x47==0) { call=report->fn; call(report->arg,0); }
-else {
-fn_80249920((s32)state->message,0x100,(s32)(lbl_803CE0E0+0x47),0xFF);
-call=report->fn;
-if(call) call(report->arg,state->message);
-}
-return -1;
-}
+if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
 slot=state->slots[0];
-i=0;
-remaining=6;
 slot+=arg0*6;
-for(;remaining;slot++,i++,remaining--) {
+for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
 if(arg3) slot->unk8=(s32)arg3;
@@ -8419,16 +8405,7 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) {
-report=&state->report;
-if (lbl_803CE0E0+0x75==0) { call=report->fn; call(report->arg,0); }
-else {
-fn_80249920((s32)state->message,0x100,(s32)(lbl_803CE0E0+0x75),0xFF);
-call=report->fn;
-if(call) call(report->arg,state->message);
-}
-i=-1;
-}
+if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 
@@ -10470,21 +10447,20 @@ void fn_80249188(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
     void (*func)(s32);
-    volatile u8 *entry;
-    s32 *counter = lbl_80450E24;
+    struct { volatile s32 *p; } entry;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
-    entry = (volatile u8 *) &p[0x68 / 4];
+    entry.p = (volatile s32 *) &p[0x68 / 4];
     while (p[0x9D8 / 4] == 1) {
         fn_802BB4A0();
         tmp = p[0x4C / 4]++;
-        fn_80245990(counter[0]++, tmp);
+        fn_80245990(lbl_80450E24[0]++, tmp);
         if (p[0x390 / 4] == 0) {
             fn_803540A0(&p[0x398 / 4]);
-            func = (void (*)(s32)) M2C_FIELD(entry, volatile s32 *, 0);
-            if (func != NULL) {
-                func(M2C_FIELD(entry, volatile s32 *, 4));
+            func = (void (*)(s32)) p[0x68 / 4];
+            if (func) {
+                func(entry.p[1]);
             }
         }
     }
