@@ -127,7 +127,7 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void SCGetBtDeviceInfoArray(void *);
 
-f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
+extern f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
@@ -1489,11 +1489,12 @@ s32 fn_802BECB0(void) {
     extern s32 lbl_80570314;
     u8 buf[28];
     u32 *base=lbl_804A6778;
-    u16 *v = (u16 *)&lbl_804A6778[0x100];
-    u8 *e = (u8 *)&lbl_804A6778[0x106];
+    u16 *v = (u16 *)(base + 0x100);
+    u8 *e = (u8 *)(base + 0x106);
     u8 *p = buf;
     s32 n;
     u32 crc;
+    u32 entry;
     u16 x0=v[0];
     u16 x1=v[3];
     u16 x2=v[6];
@@ -1528,7 +1529,9 @@ s32 fn_802BECB0(void) {
     crc = -1;
  n=28;
     while (--n >= 0) {
-        crc = (crc >> 8) ^ base[(u8)crc ^ *p++];
+        entry=base[(u8)crc ^ *p++];
+        crc >>= 8;
+        crc = entry ^ crc;
     }
     return crc ^ -1;
 }
@@ -1852,7 +1855,7 @@ if(remainder>=step){b2=1;remainder-=step;}
 half=step/2;if(remainder>=half){b1=1;remainder-=half;}
 quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
 qpart=quarter*b0;base=quarter/2;spart=step*b2;hpart=half*b1;
-delta=(1-sign*2)*((qpart+spart)+(base+hpart));
+delta=(1-sign*2)*(qpart+spart+(hpart+base));
 if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
 predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
 hi=b2*4; b1*=2; mid=b1;
