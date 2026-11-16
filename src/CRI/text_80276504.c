@@ -398,13 +398,6 @@ M2C_FIELD(p,s32*,0x54)=1;
 M2C_FIELD(p,s32*,0x58)=1;
 return 0;
 }
-static inline s32 CriStartLoopB220(void *p, s32 on) {
-s32 fn_8027AD7C(void*,s32);
-s32 count=M2C_FIELD(p,s32*,0x984);
-M2C_FIELD(p,s32*,0x980)=on;
-M2C_FIELD(p,s32*,0x984)=count+1;
-return fn_8027AD7C(p,on);
-}
 static inline s32 CriFinishPlaybackB220(void *p) {
 u64 fn_8028111C(void*);u64 fn_802811F4(void*);f32 fn_80215E78(s64);
 s32 result= CriResetStateB220(p);
