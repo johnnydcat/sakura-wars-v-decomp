@@ -580,10 +580,6 @@ static inline void WudReadDataP802C(u8 *p, u32 address, u16 size, void (*callbac
     copy = cmd;
     WudPushPtr802C(p, &copy);
 }
-static inline void WudReadFinalP802C(u8 *p, u32 address, u16 size, void (*callback)(s32, s32)) {
-    WudReadDataP802C(p, address, size, callback);
-    WudFinalCmdP802C(p, 0);
-}
 extern s32 lbl_805703A8;
 extern u8 lbl_805703B5;
 extern void (*lbl_8056F634)(void);
