@@ -240,9 +240,10 @@ static inline void ResetSnapshotPadSampleZ(void *dst,const void *src,u32 zero){
 }
 static inline void ResetCopyPadSample(u8 *dst,const u8 *src){
  u32 zero=0;
+ u32 flags=(u8)zero|4;
  M2C_FIELD(dst,s32*,0x120)=zero;
  M2C_FIELD(dst,u16*,0x1C)=zero;
- M2C_FIELD(dst,u8*,0x1A)=(u8)zero|4;
+ M2C_FIELD(dst,u8*,0x1A)=flags;
  CopyPadSample(dst+0x68,src+0x490);
 }
 static inline void ResetCopyPadSampleZ(u8 *dst,const u8 *src,u32 zero){
@@ -7498,7 +7499,6 @@ s32 fn_8037FF10(void *arg0) {
  u32 all;
  u32 linked;
  void *node;
- u8 *src,*dst;
  s32 next,clear,slots;
  s32 status;
  switch(M2C_FIELD(arg0,s32*,0x480)){
@@ -7547,10 +7547,7 @@ s32 fn_8037FF10(void *arg0) {
  case -7:break;
  case 0:fn_802C2CF0(i);
  case -1:
- dst=(u8*)arg0+i*0x118;src=(u8*)arg0+i*0xB00;
- M2C_FIELD(dst,s32*,0x120)=0;M2C_FIELD(dst,u16*,0x1C)=0;M2C_FIELD(dst,u8*,0x1A)=0;
- M2C_FIELD(dst,u8*,0x1A)|=4;
- CopyPadSample(dst+0x68,src+0x490);break;
+ ResetCopyPadSample((u8*)arg0+i*0x118,(u8*)arg0+i*0xB00);break;
  }
  }
  for(i=0;i<M2C_FIELD(arg0,s32*,0x478);i++){
