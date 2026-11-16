@@ -5357,13 +5357,14 @@ M2C_FIELD(arg0,u16*,0xDE6)=result*16;
 return 1;
 }
 
-#pragma push
-#pragma scheduling 602
+#pragma opt_propagation off
+#pragma opt_propagation off
+#pragma opt_propagation off
 s32 fn_80364F88(void *arg0, s32 arg1) {
     void fn_8037EDD0(s32, s32, s32);
     u16 a, b;
     u32 c, d, e;
-    u32 ra, rb;
+    u16 cb, ca;
     u32 wc, wd, we;
     s32 result;
 
@@ -5380,26 +5381,23 @@ s32 fn_80364F88(void *arg0, s32 arg1) {
     c = M2C_FIELD(arg0, u32 *, 0xDC0);
     d = M2C_FIELD(arg0, u32 *, 0xDC4);
     e = M2C_FIELD(arg0, u32 *, 0xDD8);
-    ra = (a >> 8) | (a << 8);
-    rb = (b >> 8) | (b << 8);
-    a = (u16) ra;
-    b = (u16) rb;
     wc = ((c >> 24) | ((c >> 8) & 0xFF00)) | ((c << 24) | ((c << 8) & 0xFF0000));
     wd = ((d >> 24) | ((d >> 8) & 0xFF00)) | ((d << 24) | ((d << 8) & 0xFF0000));
     we = ((e >> 24) | ((e >> 8) & 0xFF00)) | ((e << 24) | ((e << 8) & 0xFF0000));
-    if (b > a)
-        a = b;
     M2C_FIELD(arg0, u32 *, 0xDC0) = wc;
     M2C_FIELD(arg0, u32 *, 0xDC4) = wd;
-    M2C_FIELD(arg0, u16 *, 0xDE2) = ra;
-    M2C_FIELD(arg0, u16 *, 0xDE0) = rb;
+    M2C_FIELD(arg0, u16 *, 0xDE2) = (a >> 8) | (a << 8);
+    M2C_FIELD(arg0, u16 *, 0xDE0) = (b >> 8) | (b << 8);
     M2C_FIELD(arg0, u32 *, 0xDD8) = we;
-    result = fn_80363DDC(a);
+    ca = (a >> 8) | (a << 8);
+    cb = (b >> 8) | (b << 8);
+    if (cb > ca)
+        ca = cb;
+    result = fn_80363DDC(ca);
     M2C_FIELD(arg0, u16 *, 0xDE8) = result;
     M2C_FIELD(arg0, u16 *, 0xDE6) = result * 16;
     return 1;
 }
-#pragma pop
 s32 fn_803650D4(s32 arg0, s32 arg1, s32 arg2) {
  void *fn_8037CF7C(s32,s32);
  void fn_8037EDD0(s32,s32,s32);
@@ -5521,7 +5519,7 @@ void fn_80365474(void *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, 
  u32 px;
  s32 dx;
  u8 mask, initial, value;
- u16 output;
+ u32 output;
  u32 col,row;
  s32 offset;
  if(clip==0) clip=width;
@@ -5548,10 +5546,10 @@ void fn_80365474(void *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, 
    case 16:
     if(value>0xF) value>>=4;
     mask>>=4; if(!mask) {mask=initial; offset++;}
-    { u32 pixel=value; if(pixel) { if(px&1) pixel=value<<4; output=pixel; } }
+    { u32 pixel=value; if(pixel) { if(px&1) pixel=value<<4; output=(u8)pixel; } }
     break;
    }
-   if(col<clip && (u8)output) dst[(dx+M2C_FIELD(arg0,u16 *,0xDE4)*(s32)(y+row))/2]|=output;
+   if(col<clip && ((output << 24) != 0)) dst[(dx+M2C_FIELD(arg0,u16 *,0xDE4)*(s32)(y+row))/2]|=output;
    output=0;
   }
  }
