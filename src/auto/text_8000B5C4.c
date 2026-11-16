@@ -8398,14 +8398,6 @@ s32 fn_800171F8(s32 arg0) {
 
 extern s32 lbl_8043B210[24];
 extern void *lbl_8043B948[4];
-#pragma cplusplus off
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void storef80016F70(void *p, f32 v) {
-    M2C_FIELD(p, f32 *, 0x2C) = v;
-}
-#pragma pop
 #pragma cplusplus on
 extern "C" s32 fn_80016F70(void *arg0) {
 #pragma cplusplus off
