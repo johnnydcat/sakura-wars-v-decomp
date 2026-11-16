@@ -2805,7 +2805,6 @@ static inline BOOL IsKnownDev_802CEA50(u8 *list, u8 *addr) {
 #pragma opt_propagation off
 extern u8 lbl_804AA480[];
 static inline u8 *MgrCEA50(void) { return lbl_804AA480; }
-static inline void SetKnownDeviceCEA50(u8 *dev, u8 known) { dev[0x59] = known; dev[0x5B] = known; }
 typedef struct { u8 hdr[0x8B8]; } MgrCEA50State;
 s32 fn_802CEA50(void) {
     s32 OSDisableInterrupts(void);
@@ -2940,8 +2939,7 @@ s32 fn_802CEA50(void) {
                 memcpy(dev3 + 0x40, addr3, 6);
                 memcpy(dev3, key3, 0x40);
                 memcpy(dev3 + 0x46, link, 0x10);
-                dev3[0x59] = 1;
-                dev3[0x5B] = 1;
+                SetKnownDeviceCEA50(dev3, 1);
                 dev3[0x5C] = 3;
                 if (fn_8021864C(dev3, str + 0x5FC, 0x13) == 0) {
                     dev3[0x57] = 2;
