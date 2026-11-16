@@ -1420,7 +1420,7 @@ void fn_80319E80(void *arg0) {
 #pragma opt_propagation off
 #pragma scheduling 750
 #pragma cplusplus off
-void fn_80319E90(s32 arg0);
+void fn_80319E90();
 #pragma cplusplus reset
 void fn_80319E90(s32 arg0) {
 extern u8 lbl_804E7278[];
@@ -1429,22 +1429,19 @@ u64 OSGetTime();
 u8 fn_802C1A60(s32);
 s32 fn_802C3C40(s32);
 M2C_UNK fn_802C3C90(s32,s32,s32);
-void OSSetAlarmUserData(void *,s32);
-M2C_UNK OSCancelAlarm(void *);
+void fn_8034B4F0(void *,s32);
+M2C_UNK fn_8034B0C0(void *);
 void OSSetAlarm(void *,s64,void (*)(void *,void *));
 void fn_803198B0(void);
 s32 channel;
 s32 channel2;
 void *alarm;
-u8 one;
 channel = M2C_FIELD(arg0, s32 *, 0);
 if (fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), channel) == 0) {
 if (M2C_FIELD(arg0, u8 *, 0x42)) {
 if (!M2C_FIELD(arg0, u8 *, 0x43)) {
-u64 t = OSGetTime();
-one = 1;
-M2C_FIELD(arg0, u64 *, 0x38) = t;
-M2C_FIELD(arg0, u8 *, 0x43) = one;
+M2C_FIELD(arg0, u64 *, 0x38) = OSGetTime();
+M2C_FIELD(arg0, u8 *, 0x43) = 1;
 } else if (((u32)OSGetTime() - M2C_FIELD(arg0, u32 *, 0x3c)) / (*(u32*)0x800000F8/4/1000) >= 1000) {
 M2C_FIELD(arg0, u8 *, 0x42) = 0;
 M2C_FIELD(arg0, u8 *, 0x43) = 0;
@@ -1457,8 +1454,8 @@ M2C_FIELD(arg0, u8 *, 0x43) = 0;
 if (fn_802C3C40(channel) != 0) {
 fn_802C3C90(channel, 2, 0);
 alarm = lbl_804E7278 + channel * 0x30;
-OSSetAlarmUserData(alarm, channel);
-OSCancelAlarm(alarm);
+fn_8034B4F0(alarm, channel);
+fn_8034B0C0(alarm);
 OSSetAlarm(alarm, (*(u32*)0x800000F8/4/1000)*1000, (void (*)(void *,void *))fn_803198B0);
 M2C_FIELD(arg0, u8 *, 0x41) = 1;
 }
@@ -1467,8 +1464,8 @@ channel2 = M2C_FIELD(arg0, s32 *, 0);
 if (fn_802C3C40(channel2) != 0) {
 fn_802C3C90(channel2, 2, 0);
 alarm = lbl_804E7278 + channel2 * 0x30;
-OSSetAlarmUserData(alarm, channel2);
-OSCancelAlarm(alarm);
+fn_8034B4F0(alarm, channel2);
+fn_8034B0C0(alarm);
 OSSetAlarm(alarm, (*(u32*)0x800000F8/4/1000)*1000, (void (*)(void *,void *))fn_803198B0);
 M2C_FIELD(arg0, u8 *, 0x41) = 1;
 }
