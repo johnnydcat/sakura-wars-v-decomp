@@ -4317,7 +4317,6 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  if(arg2[0x28]!=p[0x8c1]){arg2[0x28]=p[0x8c1];M2C_FIELD(arg2,s8*,0x29)=-4;}
  OSRestoreInterrupts(level);
 }
-#pragma optimization_level reset
 #pragma pop
 
 #pragma global_optimizer off
