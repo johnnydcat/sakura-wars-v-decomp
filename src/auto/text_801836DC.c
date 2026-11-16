@@ -21567,6 +21567,11 @@ static inline u32 *StageEntryListB_801AD3F0(void *t, u32 count, s32 innerKey) {
     u8 *e = FindStageEntryB_801AD3F0(t, count, innerKey);
     return e ? M2C_FIELD(e, u32 **, 8) : 0;
 }
+static inline s32 StageListIndexRef_801AD3F0(u32 *list, u32 n, const u32 &key) {
+    s32 i;
+    for (i = 0; i < n; list++, i++) if (key == *list) return i;
+    return -1;
+}
 static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
     s32 i;
     for (i = 0; i < n; list++, i++) if (key == *list) return i;
