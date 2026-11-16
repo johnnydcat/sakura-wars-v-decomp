@@ -5399,7 +5399,6 @@ s32 fn_800AC080(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus on
-#pragma opt_epilogue off
 extern "C" void fn_800AC0A4(void *arg0) {
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
 
