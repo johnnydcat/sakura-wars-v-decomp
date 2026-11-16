@@ -807,9 +807,6 @@ static inline f32 ParticleGain8004B8E0(void *obj) {
     return fn_80023768(ABDA_SWAP32(raw), M2C_FIELD(obj, f32 *, 0x34),
                                                 ReadParticleFloat398CC(obj, 0x10), ReadParticleFloat398CC(obj, 0x14));
 }
-static inline f32 Gain8004B8E0(void *obj) {
-    return M2C_FIELD(obj, f32 *, 0x34);
-}
 
 
 
