@@ -197,13 +197,14 @@ void fn_80214890(s32 arg0, s32 arg1) {
 #pragma scheduling on
 #pragma scheduling on
 #pragma scheduling 750
+#pragma opt_lifetimes off
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     void fn_80214E88(void);
     extern void (*lbl_80570048)(s32);
     extern u8 lbl_80570050;
-    s32 level;
+    register s32 level;
 
     level = OSDisableInterrupts();
     lbl_80570048 = arg1;
@@ -278,7 +279,7 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     extern u8 lbl_80570050;
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
-    s32 level;
+    u32 level;
 
     level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *)arg0, (arg1 + 3) & ~3);
@@ -308,17 +309,13 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 size;
     u32 addr;
     s32 level;
-    u8 cnt;
 
     level = OSDisableInterrupts();
     do {
         fn_80214F44(0x34000000, &spA, 1);
     } while (spA & 4);
     size = (arg1 + 3) & ~3;
-    cnt = lbl_8056F588;
-    cnt++;
-    lbl_8056F588 = cnt;
-    addr = EXI_bufAddr(cnt) | 0x80000000;
+    addr = EXI_nextBuffer(&lbl_8056F588) | 0x80000000;
     while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
@@ -514,7 +511,8 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma opt_aliasing off
 #pragma opt_common_subs off
 #pragma scheduling reset
-#pragma scheduling 7455
+#pragma scheduling off
+#pragma opt_aliasing on
 #pragma opt_aliasing on
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     s32 data;
@@ -530,8 +528,8 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     }
     while (arg2 > 0) {
         data = *src;
+        src = (s32 *)((u8 *)src + ((data & 0xC0000000) - (data & 0xC0000000)) + 4);
         err |= fn_80214BA0(&data, 4, 1) == 0;
-        src++;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
         arg2 -= 4;
@@ -540,8 +538,6 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     *(volatile u32 *)0xCD006828 = val & 0x405;
     return err == 0;
 }
-#pragma opt_aliasing off
-#pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
 #pragma scheduling reset
