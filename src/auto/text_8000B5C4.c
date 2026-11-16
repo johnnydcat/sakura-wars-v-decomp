@@ -809,7 +809,8 @@ static inline f32 ReadSwapF32(f32 *p) {
 f32 fn_8039E128(f32);
 extern const f32 lbl_805710D8;
 static inline f32 RandAroundP_8002DC58(const f32 *base, f32 half, f32 range) {
-    return *base - half * lbl_805710D8 + fn_8039E128(range);
+    f32 r = *base - half * lbl_805710D8 + fn_8039E128(range);
+    return r;
 }
 extern const f32 lbl_8057124C;
 static inline f32 RandAroundP_8003D2D0(const f32 *base, f32 half, f32 range) {
@@ -42752,6 +42753,8 @@ lbl_8056FDD9=1;
 if((s8)lbl_8056FDDA==0) {
 Entry80067EE0 *table=(Entry80067EE0*)(base+120);
 table->name=lbl_803B8170+27; table->value=-1; table->one=1;
+table->one=0; table->value=0;
+table->one=0;
 M2C_FIELD(table,const u8**,12)=lbl_803B8170+32;
 M2C_FIELD(table,s32*,16)=1; M2C_FIELD(table,s32*,20)=1;
 lbl_8056FDDA=1;
