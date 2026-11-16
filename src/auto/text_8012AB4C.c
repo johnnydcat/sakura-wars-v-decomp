@@ -20909,10 +20909,12 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0x19C) != 0x12) return;
     {
     void **list = M2C_FIELD(arg0, void ***, 0x60);
+    s32 *e;
     obj = list[0];
     entry = (u8 *)&lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
-    k = M2C_FIELD(entry, s32 *, 0xC);
-    target = *(void **)((u8 *)list + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C) + (k + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1) * 4);
+    e = (s32 *)entry;
+    k = e[3];
+    target = *(void **)((u8 *)list + (e[8] + e[7] + (k + e[5] * 2) + 1) * 4);
     }
     i = 1;
     j = 0;
@@ -20933,7 +20935,6 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     result = __lwbrx(&sp8,0);
     fn_80164F2C(obj, target, ResolveNode48220(obj, M2C_FIELD(entry, s32 *, 8) + result));
 }
-#pragma opt_propagation off
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
