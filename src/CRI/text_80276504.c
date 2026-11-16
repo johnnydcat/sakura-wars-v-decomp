@@ -9416,7 +9416,7 @@ void fn_8027C910(void *arg0, s32 arg1, s32 arg2) {
 s32 fn_8027C940();
 #pragma cplusplus reset
 #pragma optimization_level 3
-s32 fn_8027C940(s32 arg0) {
+s32 fn_8027C940(void *arg0) {
 s32 fn_80272D98(void *);
 void fn_802709C0(s32,s32,s32);
 s32 fn_80280C78(void *,s32,s32,s32 *,s32);
@@ -9440,14 +9440,14 @@ state=M2C_FIELD((void *)arg0,s32 *,0x54);
 if(state==1) fn_802709C0((s32)arg0,M2C_FIELD((void *)arg0,s32 *,0x1FEC),0);
 else {
 v=CriStopState_8027C940((void *)arg0);
-if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;M2C_FIELD((void *)arg0,s32 *,0x54)=0;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=0;}
+if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD((void *)arg0,s32 *,0x54)=0;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=0;}
 }
 fn_80271E0C((u8 *)arg0+0x88);
 fn_8026FE60((void *)arg0);
 fn_80272DCC(&lock1);
 M2C_FIELD((void *)arg0,s32 *,0x54)=0;M2C_FIELD((void *)arg0,s32 *,0x58)=0;
 fn_80272DD0(&lock1);
-result=fn_80280BE8(arg0,4);
+result=fn_80280BE8((s32)arg0,4);
 fn_80272DCC(&lock2);
 slots=(void **)(lbl_80477270+0x1FC);
 for(i=0;i<8;i++,slots++) if(*slots==(void *)arg0) *slots=0;
