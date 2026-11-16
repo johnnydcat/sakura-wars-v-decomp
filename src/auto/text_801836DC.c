@@ -8279,8 +8279,8 @@ static inline void UnitPlayBgmMode_80192DD4(s32 *pos, s32 mode) {
     }
 }
 static inline BOOL UnitIsKind12_80192DD4(void *obj) {
-    void *unit;
     BOOL flag;
+    void *unit;
     flag = 0;
     unit = M2C_FIELD(obj, void **, 0x4C);
     if (fn_801CC084(M2C_FIELD(unit, s32 *, 0x94)) == 1 || fn_801CC084(M2C_FIELD(unit, s32 *, 0x94)) == 2) {
@@ -25518,7 +25518,7 @@ void fn_80362410(void*,s32,s32);
 M2C_UNK fn_80362950(s32); M2C_UNK fn_80362968(s32);
 void fn_8036FED8(s32,s32);
 DrawQuad v;
-
+u32 colors[2];
 u32 a,b,c,d,e,f,g,h,j,k,l,m;
 u32 *table,*color;
 s32 i,n;
@@ -25536,8 +25536,8 @@ fn_80362950(lbl_805709A0);mat=(void*)fn_80362980(lbl_805709A0);fn_8039E338(mat,m
 fn_8036FED8(M2C_FIELD(arg0,s32*,0x7C),1);fn_80362968(lbl_805709A0);
 left=lbl_805736E0+M2C_FIELD(arg0,f32*,0x84);
 top=lbl_805736E4+M2C_FIELD(arg0,f32*,0x88);
-right[0]=lbl_805736EC+left;bottom[0]=lbl_805736E0+top;
-{ u32 colors[2]={0xFF16291C,0xFF1B1B3E};
+colors[0]=lbl_805736D8;right[0]=lbl_805736EC+left;
+colors[1]=lbl_805736DC;bottom[0]=lbl_805736E0+top;
 step[0]=lbl_805736E8;
 color=colors;i=0;
 do {
@@ -25548,7 +25548,6 @@ M2C_FIELD(&v,f32*,32)=right[0];M2C_FIELD(&v,f32*,36)=y0;M2C_FIELD(&v,f32*,40)=z;
 M2C_FIELD(&v,f32*,48)=right[0];M2C_FIELD(&v,f32*,52)=y1;M2C_FIELD(&v,f32*,56)=z;v.words[15]=*color;
 fn_80362410(&v,4,0);i++;color++;
 }while(i<2);
-}
 other=M2C_FIELD(arg0,void**,0x48);
 if(!M2C_FIELD(other,s32*,0x48)||M2C_FIELD(other,s32*,0x94)==0x4E26)table=lbl_80406AF0;else table=lbl_80406B08;
 width=lbl_805736EC*M2C_FIELD(arg0,f32*,0x4C);
@@ -32473,7 +32472,7 @@ extern "C" void *fn_801CE0D8(void);
 #pragma cplusplus on
 #pragma global_optimizer on
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 extern "C" void fn_801C4BD0(void *arg0, u32 arg1) {
 extern const char lbl_803C4670[];
 extern F32C801C lbl_8057386C;
@@ -32516,12 +32515,12 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x350)--;
 {u32 off;void *q;u32 m,k,j;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x350);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x1C4))break;
-for(j=k;j<m;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4+4);}
+j=k;for(;j<m;++j)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4+4);}
 if(M2C_FIELD(obj,s32*,0x4A4)>=0){M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x1C0)--;
 {u32 off;void *q;u32 m,k,j;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x1C0);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x34))break;
-for(j=k;j<m;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34+4);}
+j=k;for(;j<m;++j)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34+4);}
 if(obj)((ActorVt*)obj)->v11();
 }}}
 #pragma opt_lifetimes reset
@@ -34429,8 +34428,9 @@ M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
 id=M2C_FIELD(actor,s32*,0x90);M2C_FIELD(query,s16*,0x80)=id;id=(s16)id;if(M2C_FIELD(query,s16*,0x82)<0)M2C_FIELD(query,s16*,0x82)=id;
+sphere.center.x=((struct V4*)pointArg)->x;sphere.center.y=((struct V4*)pointArg)->y;
 radius=M2C_FIELD(actor,f32*,0x264);
-sphere.center.x=((struct V4*)pointArg)->x;sphere.center.y=((struct V4*)pointArg)->y;sphere.center.z=((struct V4*)pointArg)->z;sphere.center.w=((struct V4*)pointArg)->w;
+sphere.center.z=((struct V4*)pointArg)->z;sphere.center.w=((struct V4*)pointArg)->w;
 sphere.radius=radius;
 *(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=sphere.radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
