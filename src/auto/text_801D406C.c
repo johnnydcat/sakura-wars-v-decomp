@@ -32,29 +32,18 @@ static Vec3 lbl_80407760 = { 1, 1, 1 };
 static Vec3 lbl_8040776C = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CriInitHeap801D406C(void) {
+#pragma use_lmw_stmw on
+void fn_801D406C(void) {
     u8 **heap = (u8 **)&lbl_8044B838;
     u8 *p = heap[0] + 8;
     heap[2] = p + 0x28;
     heap[1] = p;
-}
-static inline void CriInitTable801D406C(void) {
     lbl_80407678.entries[0].pos = lbl_8040773C;
     lbl_80407678.entries[1].pos = lbl_80407748;
     lbl_80407678.entries[2].pos = lbl_80407754;
     lbl_80407678.entries[3].pos = lbl_80407760;
     lbl_80407678.entries[4].pos = lbl_8040776C;
     lbl_80407678.entries[5].pos = lbl_803C9750;
-}
-#pragma pop
-
-#pragma use_lmw_stmw on
-void fn_801D406C(void) {
-    CriInitHeap801D406C();
-    CriInitTable801D406C();
 }
 
 #pragma force_active on
