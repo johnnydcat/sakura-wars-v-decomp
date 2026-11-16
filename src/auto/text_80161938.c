@@ -7627,6 +7627,8 @@ fn_800B15F8(M2C_FIELD(arg0,s32*,0x50),pos);
 }}
 }
 
+#pragma push
+#pragma opt_common_subs off
 void fn_80170570(void *arg0, void *arg1) {
     typedef struct { QuatA040 p, n; } Hit8;
     typedef struct { QuatA040 origin, dir; } Ray8;
@@ -7768,6 +7770,7 @@ void fn_80170570(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x70) = fn_80381544(lbl_80573208 * (f32)fn_8022457C(dx, dz));
     fn_80174E6C(shape, -1);
 }
+#pragma pop
 
 #pragma opt_strength_reduction reset
 void fn_80170BC4(void *arg0, void *arg1) {
