@@ -6455,9 +6455,10 @@ M2C_UNK fn_80013D00(s32,s32,f32);
 #pragma cplusplus off
 #pragma cplusplus off
 #pragma push
+#pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma scheduling 7451
+#pragma scheduling 7455
 s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     s32 fn_80230D1C(s32);
     M2C_UNK fn_8022CFE0(s32,void *);
@@ -6485,9 +6486,7 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     fn_80013D00((s32)arg0,0,lbl_80570E4C);
     return 0;
 }
-#pragma scheduling reset
-#pragma opt_propagation reset
-#pragma opt_common_subs reset
+#pragma pop
 #pragma scheduling reset
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
@@ -8407,8 +8406,7 @@ extern "C" s32 fn_80016F70(void *arg0) {
     void fn_80017BB8(void);
     s32 fn_8001067C(void);
     extern s32 lbl_8043B210[24];
-    extern void *lbl_8043B948[4];
-    void **base;
+    extern void *lbl_8043B948[];
 
     fn_80017C04();
     fn_80017370();
@@ -8417,10 +8415,9 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_80017BB8();
     fn_8001067C();
     M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    base = lbl_8043B948;
-    M2C_FIELD(base[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(base[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(base[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     return 1;
 }
 #pragma opt_strength_reduction reset
@@ -19312,12 +19309,11 @@ void fn_80030118(void *arg0) {
 #pragma dont_inline reset
 #pragma global_optimizer reset
 #pragma global_optimizer on
-s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
+s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2) {
     extern const f32 lbl_8057110C;
     f32 fn_800303C4(void *, s32, f32, f32);
     s32 off=0; u32 v; void *obj; void *other; f64 t;
     v = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x10);
-    if (arg2) v = v;
     switch ((s32)SwapU32_80048E44(v)) {
     case 0: off=M2C_FIELD(M2C_FIELD(arg0,void **,0x28),u16 *,0x56); fn_80022D94(arg0); off=fn_8038155C()+(arg1+off); break;
     case 1: other=M2C_FIELD(arg0,void **,0x24); obj=M2C_FIELD(arg0,void **,0x28); off=M2C_FIELD(obj,u16 *,0x56); off=fn_8038155C(obj,other,M2C_FIELD(other,f32 *,0x30))+(arg1+off); break;
@@ -45962,6 +45958,11 @@ extern const u8 lbl_803B8170[];
 extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 
 /* fn_8006EDB4 is this file's static initialiser (.ctors): it fills the selection tables pooled above. */
+static inline void fn_8006EDB4_set(s32 *e, const void *name, s32 value, s32 enabled) {
+    e[0] = (s32)name;
+    e[1] = value;
+    e[2] = enabled;
+}
 #pragma push
 #pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
