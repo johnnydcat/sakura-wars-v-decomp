@@ -7755,7 +7755,7 @@ s32 fn_802728E4(s32 *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma opt_propagation off
 s32 fn_802729C4(s32 *arg0) {
  void fn_80286564(void *, s32, u32);
