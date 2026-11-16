@@ -2030,7 +2030,7 @@ fn_802E1240(fn_802D0620);
 #pragma scheduling 7400
 
 extern u8 lbl_80419158[];
-static inline u8 *SrcBase802D09A0(void) { return lbl_80419158 + 0xE8; }
+static inline u8 *SrcBase802D09A0(u8 *b) { return b + 0xE8; }
 
 #pragma opt_lifetimes reset
 #pragma scheduling reset
