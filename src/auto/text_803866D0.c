@@ -315,6 +315,12 @@ extern const f32 lbl_80575B10, lbl_80575B14, lbl_80575B18, lbl_80575B1C, lbl_805
 extern const f32 lbl_80575B28, lbl_80575B2C, lbl_80575B30, lbl_80575B34, lbl_80575B38, lbl_80575B3C, lbl_80575B40;
 extern const f64 lbl_80575AD8;
 extern const CursorRec39D lbl_80439C08, lbl_80439C38, lbl_80439C88, lbl_80439CB8, lbl_80439CF8, lbl_80439D38, lbl_80439D78, lbl_80439D98, lbl_80439DC8, lbl_80439DE8, lbl_80439DF8, lbl_80439E08, lbl_80439E28, lbl_80439E38;
+extern const f64 lbl_80575998;
+static inline f32 SignedFloat914D0(s32 value) {
+    union { f64 d; u32 words[2]; } bits;
+    bits.words[0]=0x43300000; bits.words[1]=(u32)value^0x80000000;
+    return (f32)(bits.d-lbl_80575998);
+}
 void fn_8039CEF4(f32, f32, f32, f32);
 #pragma push
 #pragma dont_inline off
@@ -2056,9 +2062,9 @@ u8 *record;
 f32 angle;
 lbl_80570AF8=0;
 for(n=4;n<15;n++) {
+if((M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1<<n)) == 0) continue;
 light=lbl_8056D638+n*0x40;
 record=(u8 *)lbl_8056E020+n*0x50;
-if((M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1<<n)) == 0) continue;
 if(n<7) {
 u8 *entry=lbl_8056E678+0x98+offset;
 fn_803A1100(dir,(f32 *)entry);
@@ -2126,7 +2132,7 @@ if(!M2C_FIELD(arg0,void **,12) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,
 if(!M2C_FIELD(arg0,void **,16) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,144)) flags&=~4096U;
 if(!M2C_FIELD(arg0,void **,24) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,180)) flags&=~8192U;
 if(!M2C_FIELD(arg0,void **,40) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,72)) flags&=~1024U;
-weights=(f32*)((u8*)arg2+slot*4);
+weights=(f32*)arg2+slot;
 m200=flags&512; src16=src*16; dst16=dst*16; m100=flags&256; m800=flags&0x800; dst4=dst*4; src4=src*4; m1000=flags&4096; src8=src*8; dst8=dst*8; m2000=flags&8192;
 off16=0;off4=0;off8=0;
 for(i=0;i<count;i++) {
@@ -9897,7 +9903,7 @@ Color4f c;
 Color4b packed,passed;
 f32 a,pw,ph,right,bottom;
 s32 width,height;
-f32 x,y,y2,x2;
+f32 x,y,x2,y2;
  f32 right2,bottom2;
 fn_80313CE0(0);fn_803169F0(1);fn_80316A20(0);fn_80316A50(0,lbl_8056FBD0,0);
 fn_80312EA0(1);fn_80314AA0(1);fn_80316630(1);
