@@ -733,6 +733,15 @@ static inline f32 SwapF32_8004B150(f32 *p) {
  u=SwapU32p_8004747C(&v.value);
  return *(f32 *)&u;
 }
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline void SwapPosition_80051A70(void *source, u32 *dest) {
+    M2C_FIELD(dest, f32 *, 0) = SwapF32p_8004747C((f32 *)((u8 *)source+0x14));
+    M2C_FIELD(dest, f32 *, 4) = SwapF32p_8004747C((f32 *)((u8 *)source+0x18));
+    M2C_FIELD(dest, f32 *, 8) = SwapF32p_8004747C((f32 *)((u8 *)source+0x1C));
+}
+#pragma pop
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
