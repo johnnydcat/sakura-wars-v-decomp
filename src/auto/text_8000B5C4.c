@@ -39642,10 +39642,6 @@ void fn_80060E00(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80060E50(arg0);
 }
 
-static inline u32 TableCount80060E50(void *self) {
-    return M2C_FIELD(M2C_FIELD(self,void**,8),u32*,0);
-}
-
 static inline void *SavedNode80060E50(void *self, void *group, u32 i) {
     void *node;
     if (i == M2C_FIELD(self,u32*,0x10)) {
