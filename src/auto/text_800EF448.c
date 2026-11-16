@@ -4669,7 +4669,7 @@ void fn_800F5CFC(void *arg0) {
     {
         void **list = (void **)(lbl_8056FFBC + 0xBB4);
         u32 n = ((u32 *)list)[-1];
-        for (index.value = 0; n > index.value; index.value++) {
+        for (index.value = 0; index.value < n; index.value++) {
             M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
         }
     }
@@ -8767,12 +8767,11 @@ void fn_800FCB24(void *arg0, s32 arg1) {
         for (i = 0; i < *SelectedCount37EB4(lbl_8056FFBC); i++) {
             obj = *list;
             pw = &w.x;
-            for (j = 0; j < 3; j++) {
+            for (j = 0; j < 3; j++, pw++) {
                 f = *pw;
                 eff = (void *)fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), v, 0x2774, 0);
                 fn_801B3040(eff, M2C_FIELD(obj, s32 *, 0x90), -1);
                 M2C_FIELD(eff, f32 *, 0xFC) = f;
-                pw++;
             }
             list++;
         }
@@ -12772,7 +12771,7 @@ s32 fn_80103A4C(void *arg0, void *arg1) {
 }
 
 #pragma push
-#pragma scheduling 7450
+#pragma scheduling 7400
 #pragma peephole off
 void fn_80103ABC(s32 arg0, s32 arg1) {
     M2C_UNK fn_801CBE8C(s32);
@@ -18663,12 +18662,14 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     void *obj;
     void *p;
     void *actor;
+    s32 zero;
 
+    zero = 0;
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBAF0;
     s32 owner = M2C_FIELD(arg0, s32 *, 0x2C);
     M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = zero;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
     fn_801B3A84(owner, 0x1ADB2);
     obj = M2C_FIELD(arg0, void **, 0x2C);
@@ -20067,7 +20068,7 @@ extern "C" void fn_8011052C(void *arg0) {
     u32 index;
     void *table;
     void *entry;
-    void *manager;
+
 
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
     case 0: {
@@ -20102,10 +20103,10 @@ extern "C" void fn_8011052C(void *arg0) {
         if (M2C_FIELD(arg0, f32 *, 0x38) > lbl_805727B8) break;
         M2C_FIELD(arg0, s32 *, 0x34)++;
     case 2: {
-        manager = (void *)lbl_8056FFBC;
-        count = (s32 *)((u8 *)manager + 0xBB4);
+        sub = (void *)lbl_8056FFBC;
+        count = (s32 *)((u8 *)sub + 0xBB4);
         *--count = 0;
-        list = (void **)manager;
+        list = (void **)sub;
         list += 0x2ED;
         n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         src = (void **)(lbl_8056FFBC + 0x228);
@@ -20159,9 +20160,9 @@ extern "C" void fn_8011052C(void *arg0) {
                     M2C_FIELD(arg0, u32 *, 0x40)++;
                 }
                 M2C_FIELD(arg0, ActorVt **, 0x2C)->v45(0x1B);
-                manager=(void*)lbl_8056FF88;
-                if ((manager != NULL ? M2C_FIELD((void *)lbl_8056FF88, s32 *, 0xA8) : 0) != 0) {
-                    fn_801A2FA0(manager != NULL ? M2C_FIELD((void *)lbl_8056FF88, s32 *, 0xA8) : 0, M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x238), s32 *, 0x5EC));
+                sub=(void*)lbl_8056FF88;
+                if ((sub != NULL ? M2C_FIELD((void *)lbl_8056FF88, s32 *, 0xA8) : 0) != 0) {
+                    fn_801A2FA0(sub != NULL ? M2C_FIELD((void *)lbl_8056FF88, s32 *, 0xA8) : 0, M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x238), s32 *, 0x5EC));
                 }
                 M2C_FIELD(arg0, f32 *, 0x38) = lbl_805727B8;
                 M2C_FIELD(arg0, s32 *, 0x34)++;
