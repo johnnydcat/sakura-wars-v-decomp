@@ -4330,7 +4330,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) {
-        sum += entry->items[i].value;
+        sum = sum + entry->items[i].value;
     }
     return sum;
 }
@@ -5408,6 +5408,7 @@ s32 fn_800AC080(void *arg0) {
 #pragma cplusplus reset
 #pragma cplusplus on
 extern "C" void fn_800AC0A4(void *arg0) {
+#pragma scheduling 7455
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
 
     if (child != NULL) {
@@ -5421,6 +5422,7 @@ extern "C" void fn_800AC0A4(void *arg0) {
             M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
         }
     }
+#pragma scheduling reset
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -10765,7 +10767,7 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         return 0;
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < 2; p += 8, arg3 += 2, i++) {
         for (j = 0; j < 2; j++) {
             c = M2C_FIELD(arg1, u32 *, 0x30);
             if (c != 0xFFFFFFFF) {
@@ -10778,8 +10780,6 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
                 arg3[j] = ((u32 *)(p + 0x84))[j];
             }
         }
-        p += 8;
-        arg3 += 2;
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
@@ -10874,7 +10874,6 @@ struct {f32 value;} z;
     u8 *p;
 s32 tailOffset;
     s32 v[4];
-    f32 es, ec;
 
     forward = 1;
     dir = arg2 - arg1;
@@ -10914,15 +10913,15 @@ s32 tailOffset;
         dist += M2C_FIELD(arg0, s32 *, 0x18);
     }
     pos = arg2;
-    es = fn_8039DFA8(pos);
-    ec = fn_8039DFF4(pos);
+    sv = fn_8039DFA8(pos);
+    cv = fn_8039DFF4(pos);
     tailOffset = n * 0x20;
     p = buf + tailOffset;
     q = buf + (n * 2 + 1) * 0x10;
-    M2C_FIELD(buf + tailOffset, f32 *, 0x00) = M2C_FIELD(arg0, f32 *, 0x08) * ec + M2C_FIELD(arg0, f32 *, 0x00);
-    M2C_FIELD(p, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x0C) * es;
-    M2C_FIELD(q, f32 *, 0x00) = M2C_FIELD(arg0, f32 *, 0x10) * ec + M2C_FIELD(arg0, f32 *, 0x00);
-    M2C_FIELD(q, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x14) * es;
+    M2C_FIELD(buf + tailOffset, f32 *, 0x00) = M2C_FIELD(arg0, f32 *, 0x08) * cv + M2C_FIELD(arg0, f32 *, 0x00);
+    M2C_FIELD(p, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x0C) * sv;
+    M2C_FIELD(q, f32 *, 0x00) = M2C_FIELD(arg0, f32 *, 0x10) * cv + M2C_FIELD(arg0, f32 *, 0x00);
+    M2C_FIELD(q, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x14) * sv;
     M2C_FIELD(q, f32 *, 0x08) = lbl_80571E00;
     M2C_FIELD(p, f32 *, 0x08) = lbl_80571E00;
     M2C_FIELD(p, s32 *, 0x0C) = arg4;
