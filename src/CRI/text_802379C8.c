@@ -5314,7 +5314,7 @@ void fn_8023C20C(s32 arg0) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void CriSetFlag8023C349(s32 v, void *h) {
+static __inline void CriSetFlag8023C349(s32 v, void *h) {
     M2C_FIELD(h, u8 *, 0x349) = v;
 }
 #pragma pop
