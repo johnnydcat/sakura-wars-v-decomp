@@ -1,5 +1,9 @@
 /* Functions from 0x80325120 to 0x8032A2D0, a part of text_80325114.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+
+static inline u32 Bits80328CC0(u32 v, u32 sh, u32 m) {
+    return (v >> sh) & m;
+}
 void fn_80325CD0(const u64 *, const void *, s32 *);
 #pragma push
 #pragma dont_inline off
