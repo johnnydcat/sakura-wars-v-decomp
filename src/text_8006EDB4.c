@@ -102,7 +102,7 @@ extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
 #pragma push
 #pragma pool_data on
-u8 s_bssPad8006EDB4[16];
+u8 s_bssPad8006EDB4[16] = {0};
 u8 lbl_8043BB28[0x18];
 static u8 selectionOptions8006CD08[0x40];
 static u8 selectionMode8006CD08[0x18];
