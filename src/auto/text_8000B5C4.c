@@ -23212,7 +23212,7 @@ void fn_80038DA4(f32 *arg0) {
     M2C_FIELD(arg0, f32 *, 0xBC) = lbl_805711C8 / fn_80381560(M2C_FIELD(arg0, s32 *, 0x94));
     M2C_FIELD(arg0, f32 *, 0xC0) = lbl_805711C8 / fn_80381560(M2C_FIELD(arg0, s32 *, 0x98));
     M2C_FIELD(arg0, f32 *, 0xA0) = SwapF32Res_80026DE4(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x70));
-    if (0.0001f < SwapF32Res_80026DE4(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x70)) && 0.0001f < SwapF32Res_80026DE4(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xD0))) {
+    if (SwapF32v_800376C4(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x70)) > lbl_805711CC && SwapF32v_800376C4(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xD0)) > lbl_805711CC) {
         for (acc = lbl_805711C0; acc < SwapF32_8004B150(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xD0));
              acc += SwapF32_8004B150(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x70))) {
             for (i = 0; p = M2C_FIELD(arg0, void **, 0x2C), raw = M2C_FIELD(p, u32 *, 0x74), i < (s32) ABDA_SWAP32(raw); i++) {
