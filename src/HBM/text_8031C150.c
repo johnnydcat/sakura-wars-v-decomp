@@ -229,6 +229,14 @@ static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
     }
           return -1;
   }
+  static inline BOOL HBMSoundBtnIdle(s32 a0, s32 state, s32 a, s32 b, s32 c, s32 d) {
+      if (state != 2
+          || M2C_FIELD(M2C_FIELD((u8 *)a0 + a * 4, void **, 0x2F0), s32 *, 0x14) == 1
+          || M2C_FIELD(M2C_FIELD((u8 *)a0 + b * 4, void **, 0x2F0), s32 *, 0x14) == 1
+          || M2C_FIELD(M2C_FIELD((u8 *)a0 + c * 4, void **, 0x2F0), s32 *, 0x14) == 1
+          || M2C_FIELD(M2C_FIELD((u8 *)a0 + d * 4, void **, 0x2F0), s32 *, 0x14) == 1) return 0;
+      return 1;
+  }
   static inline s32 FindHBMEntryQ(const s32 *tbl, s32 id, s32 type) {
       s32 k;
       for (k = 0; k < 74; tbl += 2, k++) {
