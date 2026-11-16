@@ -6396,21 +6396,9 @@ void fn_800F8CA8(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void SetFlags800FAll(void **list, u32 n) {
-    struct { u32 value; } index;
-
-    for (index.value = 0; index.value < n; index.value++) {
-        M2C_FIELD(list[index.value], u32 *, 0xB0) |= 1;
-    }
-}
-#pragma pop
-
 #pragma opt_lifetimes on
 #pragma push
-#pragma opt_dead_assignments on
+#pragma opt_dead_assignments off
 void fn_800F8CE0(void *arg0) {
     extern s32 lbl_8056FFBC;
     struct { u32 value; } index;
