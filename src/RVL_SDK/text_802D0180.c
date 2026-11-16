@@ -2531,7 +2531,7 @@ void fn_802D1B90(s32 arg0) {
 
 #pragma optimization_level 2
 #pragma pool_data on
-static inline u8 *WudStoredAddress1BD0(s32 index) { return lbl_804AAD38 + (index + 10) * 0x46 + 1; }
+#pragma pool_data on
 void fn_802D1BD0(u32 arg0, u8 *arg1) {
     void WUD_DEBUGPrint(s32, ...);
     s32 OSDisableInterrupts(void);
@@ -2554,8 +2554,8 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_804AA480[1872];
     extern u8 lbl_805703D4;
     
-    u8 *str = lbl_80419158;
-    u8 *p;
+    u8 *str;
+    u8 *p = lbl_804AA480;
     u8 *data = arg1;
     u8 *q;
     u8 *dev;
@@ -2567,7 +2567,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     u32 status;
     u8 tmp[6];
 
-    p=lbl_804AA480;
+    str=lbl_80419158;
     WUD_DEBUGPrint((s32) (str + 0xa7c));
     switch (arg0) {
     case 0:
@@ -2695,6 +2695,7 @@ reject5:
 #pragma global_optimizer reset
 #pragma optimization_level reset
 }
+#pragma pool_data off
 #pragma pool_data off
 void fn_802D2130(s32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_805703D6, lbl_805703D7;
