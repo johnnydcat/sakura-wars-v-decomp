@@ -1202,17 +1202,17 @@ M2C_UNK MEMiFinalizeHeap(u32 *arg0);
 
 #pragma push
 #pragma global_optimizer on
-s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
+s32 fn_80341B00(void *arg0,void *arg1,u8 *arg2,u32 arg3,s32 arg4) {
  M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  u8 *start; u8 *end; u8 *header;
  void *prev; void *next; u8 *base;
  u32 bytes;
  prev=M2C_FIELD(arg1,void**,8);
- end=arg3+(u8*)arg2;
+ end=(u8*)(arg3+arg2);
+ base=(u8*)arg1-((M2C_FIELD(arg1,u16*,2)>>8)&127);
  header=(u8*)(arg2-16);
  next=M2C_FIELD(arg1,void**,12);
  start=header;
- base=(u8*)arg1-((M2C_FIELD(arg1,u16*,2)>>8)&127);
  arg3=(u32)arg1+M2C_FIELD(arg1,u32*,4)+16;
  if(prev) M2C_FIELD(prev,void**,12)=next; else M2C_FIELD(arg0,void**,0)=next;
  if(next) M2C_FIELD(next,void**,8)=prev; else M2C_FIELD(arg0,void**,4)=prev;
@@ -1262,7 +1262,7 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  M2C_FIELD(header,void**,12)=next;
  if(next) M2C_FIELD(next,void**,8)=header;else M2C_FIELD(arg0,void**,12)=header;
  }
- return arg2;
+ return (s32)arg2;
 }
   #pragma pop
 
@@ -1305,7 +1305,7 @@ s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
         }
     }
     if (found != NULL) {
-        return fn_80341B00(list, found, addr, arg1, 0);
+        return fn_80341B00(list, found, (u8 *)addr, arg1, 0);
     }
     return 0;
 }
@@ -1349,7 +1349,7 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
         }
     }
     if (found != NULL) {
-        return fn_80341B00(list, found, addr, arg1, 1);
+        return fn_80341B00(list, found, (u8 *)addr, arg1, 1);
     }
     return 0;
 }
