@@ -35,10 +35,11 @@ typedef struct { u8 pad[0x160]; InitRecord8007 s[10]; } Src8007;
 
 #pragma use_lmw_stmw on
 #pragma optimization_level 4
+#pragma use_lmw_stmw on
+#pragma optimization_level 4
 void fn_8007BD18(void) {
 extern const PtmfConst lbl_803C9750[1];
-PtmfConst tail[1];
-tail[0]=lbl_803C9750[0];
+PtmfConst null = lbl_803C9750[0];
 *(PtmfConst *)((u8 *)lbl_803E8840 + 8) = lbl_803E8840_ptmf160;
 *(PtmfConst *)((u8 *)lbl_803E8840 + 28) = lbl_803E8840_ptmf16C;
 *(PtmfConst *)((u8 *)lbl_803E8840 + 48) = lbl_803E8840_ptmf178;
@@ -49,9 +50,14 @@ tail[0]=lbl_803C9750[0];
 *(PtmfConst *)((u8 *)lbl_803E8840 + 148) = lbl_803E8840_ptmf1B4;
 *(PtmfConst *)((u8 *)lbl_803E8840 + 168) = lbl_803E8840_ptmf1C0;
 *(PtmfConst *)((u8 *)lbl_803E8840 + 188) = lbl_803E8840_ptmf1CC;
-*(PtmfConst *)((u8 *)lbl_803E8840 + 0xD0) = tail[0];
+*(PtmfConst *)((u8 *)lbl_803E8840 + 0xD0) = null;
 }
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 
 #pragma optimization_level reset
 #pragma use_lmw_stmw reset
+
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B30AC)(void) = fn_8007BD18;
+#pragma force_active reset
