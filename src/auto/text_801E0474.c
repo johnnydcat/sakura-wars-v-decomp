@@ -3330,6 +3330,7 @@ s32 fn_801E6AE8(void *arg0) {
 }
 
 #pragma opt_strength_reduction off
+#pragma opt_propagation off
 s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 fn_801E7ABC(void *);
     void fn_8039EBFC(void *, void *, s32);
