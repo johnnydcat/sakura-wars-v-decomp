@@ -8309,7 +8309,7 @@ extern "C" void fn_80192DD4(void *arg0) {
     void *tmp;
     f32 r;
     f32 snd;
-    struct { s32 *value; } position;
+    struct { f32 *value; } position;
     BOOL cond;
     s32 flag;
     s32 obj3c;
@@ -8486,12 +8486,12 @@ c5:
     if (p != 0 && a != 0) {
         r = UnitHpRatio_80192DD4(p);
         if (r >= lbl_80573430) {
-            position.value = (s32 *)((u8 *)a + 0x5D4);
+            position.value = (f32 *)((u8 *)a + 0x5D4);
         } else {
-            position.value = (s32 *)((u8 *)a + 0x5DC);
+            position.value = (f32 *)((u8 *)a + 0x5DC);
         }
         if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-            fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, position.value[0], 0, M2C_FIELD(position.value, f32 *, 4));
+            fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, *(s32 *)position.value, 0, M2C_FIELD(position.value, f32 *, 4));
         }
     }
     M2C_FIELD(arg0, u32 *, 4) |= 1;
@@ -8506,12 +8506,12 @@ c6:
     if (p != 0 && a != 0) {
         r = UnitHpRatio_80192DD4(p);
         if (r >= lbl_80573430) {
-            position.value = (s32 *)((u8 *)a + 0x5D4);
+            position.value = (f32 *)((u8 *)a + 0x5D4);
         } else {
-            position.value = (s32 *)((u8 *)a + 0x5DC);
+            position.value = (f32 *)((u8 *)a + 0x5DC);
         }
         if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-            fn_801A2FA0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, position.value[0]);
+            fn_801A2FA0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, *(s32 *)position.value);
         }
     }
     fn_80192CE0(arg0);
@@ -8524,10 +8524,7 @@ c6:
     e = (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x4C0));
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 3;
     if (cond) goto count;
-    flag = 0;
-    a = M2C_FIELD(arg0, void **, 0x4C);
-    if (fn_801CC084(M2C_FIELD(a,s32*,0x94)) == 1 || fn_801CC084(M2C_FIELD(a,s32*,0x94)) == 2) flag = 1;
-    if (flag) goto count;
+    if (UnitIsKind12_80192DD4(M2C_FIELD(arg0, void **, 0x4C))) goto count;
     cond = fn_801CC084(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) == 4;
     if (!cond) goto done6;
 count:
@@ -16902,9 +16899,8 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
         var_r0 = (void **)(M2C_FIELD(temp_r4_2,s32*,temp_r3*4));
     }
     M2C_FIELD(arg0,void**,0x238) = var_r0;
-    temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44));
     temp_r3_2 = (u32)(M2C_FIELD(arg4,s32*,0x10));
-    if ((temp_r4_3 == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
+    if (((temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44))) == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
         var_r0_2 = (s32)(0);
     } else {
         var_r0_2 = (s32)(M2C_FIELD(temp_r4_3,s32*,temp_r3_2*4));
