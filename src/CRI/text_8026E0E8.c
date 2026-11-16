@@ -6918,7 +6918,7 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
-#pragma scheduling 7450
+#pragma scheduling 7400
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
     s32 carry = arg1 > arg2;
 
@@ -7762,7 +7762,7 @@ s32 fn_802729C4(s32 *arg0) {
  s32 fn_80280634(void *, s32);
  extern u8 lbl_80477270[804];
  extern u8 lbl_803D1CF8[404];
- struct {s32 value;} result;
+ union {s32 value; s32 word;} result;
 
  s32 err;
  s32 a, b;
@@ -7774,7 +7774,7 @@ s32 fn_802729C4(s32 *arg0) {
  a = arg0[0];
  M2C_FIELD(lbl_80477270, s32 *, 0x190) = a;
  M2C_FIELD(lbl_80477270, s32 *, 0x194) = b;
- M2C_FIELD(lbl_80477270, s32 *, 0x198) = result.value;
+ M2C_FIELD(lbl_80477270, s32 *, 0x198) = result.word;
  M2C_FIELD(lbl_80477270, s32 *, 0x1F8) = 0x5A5A5A5A;
  fn_8027E8C8(lbl_80477270 + 0x19C, b);
  fn_8026FA8C(lbl_80477270 + 0x1B0);
