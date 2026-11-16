@@ -14,6 +14,22 @@ static inline void CriResetBlockE92C(void *p) {
     ((s16*)p)[16]=0; ((s16*)p)[17]=0;
 }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 CriDot20_80238790(const f32 *a, const f32 *b) {
+    f32 s = a[0]*b[0]; s += a[1]*b[1]; s += a[2]*b[2]; s += a[3]*b[3]; s += a[4]*b[4]; s += a[5]*b[5]; s += a[6]*b[6]; s += a[7]*b[7];
+    s += a[8]*b[8]; s += a[9]*b[9]; s += a[10]*b[10]; s += a[11]*b[11]; s += a[12]*b[12]; s += a[13]*b[13]; s += a[14]*b[14]; s += a[15]*b[15];
+    s += a[16]*b[16]; s += a[17]*b[17]; s += a[18]*b[18]; s += a[19]*b[19];
+    return s;
+}
+static inline f32 CriDot32_80238790(const f32 *a, const f32 *b) {
+    f32 s = CriDot20_80238790(a, b);
+    s += a[20]*b[20]; s += a[21]*b[21]; s += a[22]*b[22]; s += a[23]*b[23];
+    s += a[24]*b[24]; s += a[25]*b[25]; s += a[26]*b[26]; s += a[27]*b[27]; s += a[28]*b[28]; s += a[29]*b[29]; s += a[30]*b[30]; s += a[31]*b[31];
+    return s;
+}
+#pragma pop
 typedef struct HookOwner57B40 { s32 address; } HookOwner57B40;
 extern void *lbl_80471E10[];
 typedef const s32 *Arg8024B4D8;
@@ -4296,8 +4312,7 @@ void fn_8023A540(void) {
     void fn_8023BF84(void);
     extern s32 lbl_80454C08[];
     extern const s32 lbl_803CC728[];
-    s32 spC = lbl_803CC728[0];
-    s32 sp8 = lbl_803CC728[0];
+    s32 spC = lbl_803CC728[0], sp8 = lbl_803CC728[0];
 
     if (lbl_80454C08[0] == 0) {
         fn_8023B088(&spC, &sp8);
@@ -5301,32 +5316,24 @@ s32 fn_8023C3CC(s32 arg0);
 s32 fn_8023C3CC(s32 arg0);
 #pragma cplusplus reset
 s32 fn_8023C3CC(s32 arg0) {
-    typedef struct {
-        u8 pad0[0x349];
-        u8 ready;
-        u8 pad1[2];
-        s32 state;
-    } Tail;
-    s32 fn_8023B5D8(void *);
-    s32 fn_8023C5BC(void *,void *);
-    void fn_8023C6DC(void *,void *);
-    void fn_8023C7D0(void *,void *,void *);
-    void fn_8023C960(void *,void *,void *,void *,void *);
-    u8 *self=(u8 *)arg0;
-    Tail *tail=(Tail *)arg0;
-    s32 status;
-    if(!M2C_FIELD(self,void **,0x350)) return -1;
-    status=fn_8023B5D8(M2C_FIELD(self,void **,0x350));
-    if(status==-1) return -1;
-    if(status!=1) return 1;
-    if(fn_8023B4D8(M2C_FIELD(self,void **,0x350),20)==0) return -1;
-    if(fn_8023C5BC(M2C_FIELD(self,void **,0x350),self+0x358)<0) return -1;
-    fn_8023C6DC(self+0x358,self+0x388);
-    fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
-    fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
-    tail->ready=1;
-    tail->state=0;
-    return 0;
+ s32 fn_8023B5D8(void *);
+ s32 fn_8023C5BC(void *,void *);
+ void fn_8023C6DC(void *,void *);
+ void fn_8023C7D0(void *,void *,void *);
+ void fn_8023C960(void *,void *,void *,void *,void *);
+ u8 *self=(u8 *)arg0;
+ s32 status;
+ if(!M2C_FIELD(self,void **,0x350)) return -1;
+ status=fn_8023B5D8(M2C_FIELD(self,void **,0x350));
+ if(status==-1) return -1;
+ if(status!=1) return 1;
+ if(fn_8023B4D8(M2C_FIELD(self,void **,0x350),20)==0) return -1;
+ if(fn_8023C5BC(M2C_FIELD(self,void **,0x350),self+0x358)<0) return -1;
+ fn_8023C6DC(self+0x358,self+0x388);
+ fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
+ fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
+ self[0x349]=1;
+ return M2C_FIELD(self,s32 *,0x34C)=0;
 }
 #pragma pop
 
