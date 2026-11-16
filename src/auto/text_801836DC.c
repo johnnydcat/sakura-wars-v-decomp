@@ -13314,14 +13314,10 @@ s32 fn_8019DFF8(void) {
     extern struct { u32 a; u32 b; u32 c[5]; u32 h; } lbl_804060D0;
     extern s32 *lbl_8056FF90;
     u32 sum;
-    s32 i;
 
     lbl_804060D0.a = lbl_8056FF90[0];
     lbl_804060D0.b = lbl_8056FF90[1];
-    sum = 0;
-    for (i = 0; i < 5; i++) {
-        sum += lbl_804060D0.c[i];
-    }
+    sum = Sum5_8019DFF8(lbl_804060D0.c);
     if (sum > lbl_804060D0.b) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
         return 0;
@@ -30338,6 +30334,18 @@ extern "C" s32 fn_801C03C4(void *arg0) {
 
 
 #pragma opt_lifetimes off
+static inline s32 SameNibbles801C0458(u32 a, u32 b) {
+    s32 ret = 0;
+    if ((a & 0xF) == (b & 0xF)) {
+        b = (b >> 4) & 0xF;
+        a = (a >> 4) & 0xF;
+        if (a == b) {
+            ret = 1;
+        }
+    }
+    return ret;
+}
+
 s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
