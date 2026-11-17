@@ -6220,6 +6220,7 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
 #pragma scheduling 604
 #pragma opt_store_scheduling off
 extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+#pragma scheduling 750
     void *fn_803B0BC0(void *, s32, s32, s32);
     void *fn_8001787C(s32);
     void *fn_800BCC64(void *, s32, s32);
@@ -6259,8 +6260,8 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     }
     fn_803B3008(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), (s32) (lbl_803B6F6C + 0x67));
     fn_803B2280(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0));
+    id = 0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 1;
-    id = M2C_FIELD(arg0, s32 *, 0xB8) - 1;
     obj = M2C_FIELD(arg0, void **, 0x6C);
     M2C_FIELD(arg0, s32 *, 0xBC) = arg3;
     fv = lbl_80570E7C;
@@ -6278,6 +6279,7 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
         }
     }
     return 1;
+#pragma scheduling reset
 }
 #pragma opt_store_scheduling reset
 #pragma opt_store_scheduling reset
@@ -45688,8 +45690,6 @@ if(M2C_FIELD(pad,u32*,0x4C)&0x80) {{f32 base=M2C_FIELD(obj,f32*,0xBC);M2C_FIELD(
 #pragma cplusplus reset
 #pragma pop
 
-#pragma opt_common_subs off
-#pragma opt_common_subs on
 static inline BOOL IsWindowOwner6E780(void *self) { return M2C_FIELD(M2C_FIELD(self,void**,0x38),void**,8)==self; }
 static inline void GetTextPos6E780(void *self, s32 *x, s32 *y) {
  void *w=M2C_FIELD(self,void**,0x38);
