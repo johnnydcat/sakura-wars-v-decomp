@@ -33,23 +33,82 @@ static inline void CopyInitMember80080BA4(InitMember80080BA4 *dst, const InitMem
 #pragma optimization_level 3
 #pragma use_lmw_stmw on
 #pragma optimization_level 3
-void fn_80080BA4(void) {
-    extern const PtmfConst lbl_803C9750;
-    PtmfConst src;
-
-    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0x8) = lbl_803E8D78_ptmf130;
-    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0x1C) = lbl_803E8D78_ptmf13C;
-    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0x30) = lbl_803E8D78_ptmf148;
-    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0x44) = lbl_803E8D78_ptmf154;
-    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0x58) = lbl_803E8D78_ptmf160;
-    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0x6C) = lbl_803E8D78_ptmf16C;
-    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0x80) = lbl_803E8D78_ptmf178;
-    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0x94) = lbl_803E8D78_ptmf184;
-    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0xA8) = lbl_803E8D78_ptmf190;
-    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0xBC) = lbl_803E8D78_ptmf19C;
-    src = lbl_803C9750;
-    *(PtmfConst *)((u8 *)lbl_803E8D78 + 0xD0) = src;
+#pragma cplusplus on
+#pragma optimization_level 4
+#pragma global_optimizer on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma optimization_level 3
+#pragma use_lmw_stmw on
+#pragma optimization_level 3
+#pragma cplusplus on
+#pragma optimization_level 4
+#pragma global_optimizer on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma optimization_level 3
+#pragma use_lmw_stmw on
+#pragma optimization_level 3
+#pragma cplusplus on
+#pragma optimization_level 4
+#pragma global_optimizer on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma optimization_level 3
+#pragma use_lmw_stmw on
+#pragma optimization_level 3
+#pragma cplusplus on
+#pragma optimization_level 4
+#pragma global_optimizer on
+#pragma cplusplus on
+#pragma optimization_level 4
+#pragma global_optimizer on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma optimization_level 3
+#pragma use_lmw_stmw on
+#pragma optimization_level 3
+#pragma cplusplus on
+#pragma optimization_level 4
+#pragma global_optimizer on
+#pragma cplusplus on
+#pragma optimization_level 4
+#pragma global_optimizer on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma optimization_level 3
+#pragma use_lmw_stmw on
+#pragma optimization_level 3
+#pragma cplusplus on
+#pragma optimization_level 4
+#pragma global_optimizer on
+#pragma cplusplus on
+#pragma optimization_level 4
+#pragma global_optimizer on
+#pragma use_lmw_stmw on
+#pragma scheduling 750
+#pragma opt_store_scheduling on
+extern "C" void fn_80080BA4(void) {
+extern const PtmfConst lbl_803C9750;
+PtmfConst *t = (PtmfConst *)((u8 *)lbl_803E8D78 + 8);
+t[0] = lbl_803E8D78_ptmf130;
+*(PtmfConst *)((u8 *)t + 20) = lbl_803E8D78_ptmf13C;
+*(PtmfConst *)((u8 *)t + 40) = lbl_803E8D78_ptmf148;
+*(PtmfConst *)((u8 *)t + 60) = lbl_803E8D78_ptmf154;
+*(PtmfConst *)((u8 *)t + 80) = lbl_803E8D78_ptmf160;
+*(PtmfConst *)((u8 *)t + 100) = lbl_803E8D78_ptmf16C;
+*(PtmfConst *)((u8 *)t + 120) = lbl_803E8D78_ptmf178;
+*(PtmfConst *)((u8 *)t + 140) = lbl_803E8D78_ptmf184;
+*(PtmfConst *)((u8 *)t + 160) = lbl_803E8D78_ptmf190;
+*(PtmfConst *)((u8 *)t + 180) = lbl_803E8D78_ptmf19C;
+*(PtmfConst *)((u8 *)t + 200) = lbl_803C9750;
 }
+#pragma scheduling reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma optimization_level 3
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 
