@@ -1239,7 +1239,7 @@ extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
       {
         if (p)
         {
-          p = ((void *(*)(void *,void *,void *)) fn_8032CCD0)(p, (void *) a1, &copy);
+          p = fn_8032CCD0(p, (void *) a1, &copy);
         }
         return p;
       }
