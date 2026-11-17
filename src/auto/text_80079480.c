@@ -42,6 +42,7 @@ typedef struct Flags8007 { u32 tag; u32 high:25; u32 hidden:1; u32 low:6; } Flag
 typedef union Color8007 { u32 value; struct { u32 alpha:8; u32 rgb:24; } bits; } Color8007;
 
 static inline u32 SetAlpha8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xFFFFFF; c.bits.alpha=alpha; return c.value; }
+static inline Color8007 WithAlpha8007(Color8007 color, f32 a) { color.value &= 0xFFFFFF; color.bits.alpha = (s32)a; return color; }
 
 
 static inline void SetAlpha4_8007(void *node,f32 a) {
@@ -867,7 +868,8 @@ void fn_8007AFAC(void *arg0) {
     void *q3;
     s32 n;
     s32 i;
-    struct {s32 state, a4, ac, zero;} update;
+    s32 zero;
+    s32 state, a4, ac;
 
     mgr = fn_80095D1C(0x10A);
     fn_80095D1C(0x105);
@@ -986,16 +988,16 @@ void fn_8007AFAC(void *arg0) {
         } else {
             fn_80079CF0(arg0);
         }
-        update.zero=0;
-        update.state=M2C_FIELD(arg0,s32*,0x58)+1;
-        update.a4=(s8)M2C_FIELD(arg0,s32*,0xA4);
-        update.ac=(s16)M2C_FIELD(arg0,s32*,0xAC);
-        M2C_FIELD(arg0,s32*,0x58)=update.state;
-        M2C_FIELD(arg0,s32*,0xA4)=update.a4;
-        M2C_FIELD(arg0,s32*,0xAC)=update.ac;
+        zero=0;
+        state=M2C_FIELD(arg0,s32*,0x58)+1;
+        a4=(s8)M2C_FIELD(arg0,s32*,0xA4);
+        ac=(s16)M2C_FIELD(arg0,s32*,0xAC);
+        M2C_FIELD(arg0,s32*,0x58)=state;
+        M2C_FIELD(arg0,s32*,0xA4)=a4;
+        M2C_FIELD(arg0,s32*,0xAC)=ac;
         ((struct { u32 pad : 16; u32 done : 1; u32 rest : 15; } *) ((u8 *) arg0 + 4))->done = 1;
-        M2C_FIELD(arg0, s32 *, 0x20C) = update.zero;
-        sp8 = update.zero;
+        M2C_FIELD(arg0, s32 *, 0x20C) = zero;
+        sp8 = zero;
         fn_8009429C(arg0, &sp8);
         break;
     }
@@ -1097,31 +1099,31 @@ case 2:other=lbl_805718F8;alpha=M2C_FIELD(arg0,f32*,0x210)/duration;break;
 for(node=(void*)fn_80079A30(arg0,-1);node;node=(void*)fn_80079A64(arg0,(s32)node,-1)){
 if(fn_800787D8(node)<=2U){
 p=M2C_FIELD(node,void**,0xA8);
-color.value=M2C_FIELD(p,u32*,116)&0xFFFFFF;
-color.bits.alpha=(s32)(lbl_80571900*other);
+color.value=(M2C_FIELD(p,u32*,116)<<8)>>8;
+color.bits.alpha=(u8)(s32)(lbl_80571900*other);
 M2C_FIELD(p,u32*,116)=color.value;
 color.value=M2C_FIELD(p,u32*,120)&0xFFFFFF;
-color.bits.alpha=(s32)(lbl_80571900*other);
+color.bits.alpha=(u8)(s32)(lbl_80571900*other);
 M2C_FIELD(p,u32*,120)=color.value;
 color.value=M2C_FIELD(p,u32*,124)&0xFFFFFF;
-color.bits.alpha=(s32)(lbl_80571900*other);
+color.bits.alpha=(u8)(s32)(lbl_80571900*other);
 M2C_FIELD(p,u32*,124)=color.value;
 color.value=M2C_FIELD(p,u32*,128)&0xFFFFFF;
-color.bits.alpha=(s32)(lbl_80571900*other);
+color.bits.alpha=(u8)(s32)(lbl_80571900*other);
 M2C_FIELD(p,u32*,128)=color.value;
 }else{
 p=M2C_FIELD(node,void**,0xA8);
-color.value=M2C_FIELD(p,u32*,116)&0xFFFFFF;
-color.bits.alpha=(s32)(lbl_80571900*alpha);
+color.value=(M2C_FIELD(p,u32*,116)<<8)>>8;
+color.bits.alpha=(u8)(s32)(lbl_80571900*alpha);
 M2C_FIELD(p,u32*,116)=color.value;
 color.value=M2C_FIELD(p,u32*,120)&0xFFFFFF;
-color.bits.alpha=(s32)(lbl_80571900*alpha);
+color.bits.alpha=(u8)(s32)(lbl_80571900*alpha);
 M2C_FIELD(p,u32*,120)=color.value;
 color.value=M2C_FIELD(p,u32*,124)&0xFFFFFF;
-color.bits.alpha=(s32)(lbl_80571900*alpha);
+color.bits.alpha=(u8)(s32)(lbl_80571900*alpha);
 M2C_FIELD(p,u32*,124)=color.value;
 color.value=M2C_FIELD(p,u32*,128)&0xFFFFFF;
-color.bits.alpha=(s32)(lbl_80571900*alpha);
+color.bits.alpha=(u8)(s32)(lbl_80571900*alpha);
 M2C_FIELD(p,u32*,128)=color.value;
 }
 }
