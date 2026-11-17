@@ -22,7 +22,6 @@ u8 *pixels; void *unkE3C; void *texture; void *unkE44; s32 material; u8 *widths;
 extern u8 lbl_80438A60[];
 #include "stdarg.h"
 typedef struct SortEntry803634 { u64 key; u32 value; u32 extra; } SortEntry803634;
-typedef struct SortEntry803634b { u64 key; u64 data; } SortEntry803634b;
 
 extern s32 lbl_8056FAB0;
 extern u8 lbl_8056FAB4;
