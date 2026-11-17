@@ -5475,6 +5475,7 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
 }
 
 #pragma global_optimizer on
+#pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
 void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
