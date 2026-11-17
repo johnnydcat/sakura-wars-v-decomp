@@ -1,13 +1,6 @@
 /* Functions from 0x800DCE94 to 0x800EF3E4, a part of text_800DA24C.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void StoreEntryType26B0(s32 entryType, s32 index, void *actor) {
-    M2C_FIELD((u8 *)actor + index * 16, s32 *, 0xA0) = entryType;
-}
-#pragma pop
+
 
 /* 0x803ED5F8..0x803ED61C: what this file's .data starts with in the game (objects the code here only declares) */
 extern u32 data_803ED5F8[9];
@@ -7235,8 +7228,8 @@ void fn_800E26B0(void *arg0) {
     s32 idx;
     s32 count;
     s32 a, done;
-    s32 entryId, entryType;
-    u8 rawId;
+    s32 entryId;
+    struct { s32 type; u8 id; } info;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case -1:
@@ -7306,10 +7299,10 @@ void fn_800E26B0(void *arg0) {
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, p);
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
-                entryType=q[1];
-                entryId=((u8*)q)[0];
-                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = entryType;
-                entryId=(s8)entryId;
+                info.type=q[1];
+                info.id=((u8*)q)[0];
+                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = info.type;
+                entryId=(s8)info.id;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
                     switch (type) {
