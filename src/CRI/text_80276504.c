@@ -6343,8 +6343,9 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     typedef struct { s16 a; s16 b; } RingEnt;
     typedef struct { s32 w[11]; } Blk44;
     void fn_8027F824(s32 *, s32 *, s32 *);
-    s32 start;
     s32 end;
+    s32 start;
+    s32 reset=arg2;
     RingEnt *ring;
     u8 *mgr;
     u8 *p;
@@ -6368,7 +6369,7 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0xDCC) = M2C_FIELD(arg1, s32 *, 0x14);
     M2C_FIELD(arg0, s16 *, 0xDD0) = M2C_FIELD(arg1, s8 *, 0x54);
     M2C_FIELD(arg0, s16 *, 0xDD2) = 0;
-    if (arg2 != 0) {
+    if (reset != 0) {
         for (i = 0; i < 64; i++) {
             ring[i].a = -1;
         }
@@ -6377,11 +6378,11 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
         p = M2C_FIELD(mgr, u8 **, 0xEC);
         if (p != NULL) {
             end = M2C_FIELD(arg1, s32 *, 0x14);
-            start = M2C_FIELD(p, s32 *, 0x7C);
-            if (end < start) {
+            arg2 = M2C_FIELD(p, s32 *, 0x7C);
+            if (end < arg2) {
                 end += 0x400;
             }
-            for (i = start + 1; i < end; i++) {
+            for (i = arg2 + 1; i < end; i++) {
                 ring[i % 64].a = -1;
             }
         }
@@ -6389,7 +6390,7 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     i = M2C_FIELD(arg1, s32 *, 0x14) % 64;
     ring[i].a = M2C_FIELD(arg0, s16 *, 0xDD0);
     e = &ring[i];
-    if (arg2 != 0) {
+    if (reset != 0) {
         e->b = 0;
     } else if (M2C_FIELD(arg1, s32 *, 0x14) == 0 && ring[0].b == -1) {
         ring[0].b = 0;
@@ -13744,4 +13745,8 @@ extern s32 lbl_8048A02C;
 #pragma fp_relaxed on
 #pragma fp_contract on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+#pragma pop
+#pragma push
+#pragma inline all
+static inline s32 RingIndex80276F54(s32 index) { return index % 64; }
 #pragma pop
