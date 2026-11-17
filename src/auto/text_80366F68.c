@@ -1510,9 +1510,10 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x1F4), u64 *, 0x60) & 0xA00) {
                 if (M2C_FIELD(arg0, s32 *, 0x214) != 0) {
                     f = lbl_805756A8;
+                    v=0;
                     M2C_FIELD(arg0, s32 *, 0x214)--;
-                    lbl_805709D8 = 0;
-                    lbl_805709D4 = 0;
+                    lbl_805709D8 = v;
+                    lbl_805709D4 = v;
                     M2C_FIELD(arg0, f32 *, 0x218) = f;
                 }
             }
@@ -4132,3 +4133,12 @@ void fn_803864E0(const Color4f *arg0);
 void fn_80386590(Color4f *arg0);
 
 void fn_803865B8(void);
+static inline void ResetViewerOffsets6888C(s32 *page, f32 *scale) {
+    extern s32 lbl_805709D8, lbl_805709D4;
+    extern f32 lbl_805756A8;
+    f32 initial = lbl_805756A8;
+    --*page;
+    lbl_805709D8 = 0;
+    lbl_805709D4 = 0;
+    *scale = initial;
+}
