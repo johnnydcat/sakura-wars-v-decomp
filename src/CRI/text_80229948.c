@@ -2475,8 +2475,8 @@ loop_57:
     }
     var_r27_2 = 1;
 block_77:
-    temp_r29 = (s32) (lbl_8044ED74 << 0xB) / 4;
     var_r3_5.value = var_r27_2 * 4;
+    temp_r29 = (s32) (lbl_8044ED74 << 0xB) / 4;
     var_r4 = lbl_8044ED60;
     for (; var_r27_2 < temp_r29; var_r27_2 += 2, var_r3_5.value += 8) {
         if ((s32) M2C_FIELD(temp_r30,u8*,0xF) == 1) {
