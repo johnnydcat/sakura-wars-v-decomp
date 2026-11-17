@@ -4657,18 +4657,18 @@ if(!arg2){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x14E;if
 valid=1;if(M2C_FIELD(arg0,s8*,2)!=1 && M2C_FIELD(arg0,s8*,2)!=0)valid=0;if(!valid)return 0;
 length=M2C_FIELD(arg0,s32*,12);valid2=1;if(length!=0 && length!=10)valid2=0;if(!valid2)return 0;
 if(CriSlotReadingF4B4(base+0x18))return 0;
-if(!arg1){sub=base+12;sub[4]=M2C_FIELD(arg0,u8*,2)=1;return 0;}
+if(!arg1){sub=base;sub+=12;sub[4]=M2C_FIELD(arg0,u8*,2)=1;return 0;}
 M2C_FIELD(arg0,s32*,0x20)=0;M2C_FIELD(arg0,s32*,8)=arg2;M2C_FIELD(arg0,s32*,0x24)=arg1;
 slot=base+0x18;
 for(i=0;i<40;i++,slot+=0x64)if((s32)slot[0]==1)fn_8023EDFC(slot);
 block=M2C_FIELD(arg0,s32*,0x10);offset=M2C_FIELD(arg0,s32*,0x1C)*block;
 block=M2C_FIELD(arg0,s32*,0x24)*block;len=M2C_FIELD(arg0,s32*,0x14);
-if(offset+block>len){block=len-offset;if(block<0){sub=base+12;sub[4]=M2C_FIELD(arg0,u8*,2)=1;return arg1;}}
+if(offset+block>len){block=len-offset;if(block<0){sub=base;sub+=12;sub[4]=M2C_FIELD(arg0,u8*,2)=1;return arg1;}}
 aligned=(block+31)&~31;DCInvalidateRange((void*)arg2,aligned);
 if(!lbl_80456270[0])result=DVDReadAsyncPrio((u8*)arg0+0x28,arg2,aligned,offset,fn_8023FBA4,2);
 else result=DVDReadPrio((u8*)arg0+0x28,arg2,aligned,offset,2);
 if(!result)return 0;
-sub=base+12;sub[4]=M2C_FIELD(arg0,u8*,2)=2;return M2C_FIELD(arg0,s32*,0x24);
+sub=base;sub+=12;sub[4]=M2C_FIELD(arg0,u8*,2)=2;return M2C_FIELD(arg0,s32*,0x24);
 }
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
@@ -4705,6 +4705,7 @@ s32 fn_80308C10(void *);
 void *arg0=object;
 u32 wrap, elapsed, now;
 u32 start;
+u32 rate;
 u8 *p=lbl_804552B8;
 u8 *msg;
 u8 *sub;
@@ -4716,15 +4717,17 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=lbl_804552B8+12; SetWord8023F7E4(sub,1);
+sub=lbl_804552B8+12; M2C_FIELD(sub,s32*,8)=1;
 result=fn_80308C10((u8*)arg0+0x28);
-SetWord8023F7E4(sub,0);
+M2C_FIELD(sub,s32*,8)=0;
 if(result<0) {
 msg=lbl_803CD380+0x16f;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 } else {
-start=OSGetTick()/(*(u32*)0x800000F8/4/1000);
+now=OSGetTick();
+rate=*(u32*)0x800000F8/4/1000;
+start=now/rate;
 wrap=-1-start;
 while((M2C_FIELD(arg0,s32*,12)==0 || M2C_FIELD(arg0,s32*,12)==10)==0) {
 result=fn_803086D0((u8*)arg0+0x28);
@@ -8592,14 +8595,14 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     if ((u32)arg1 > 5) {
         { const u8 *message=lbl_803CE0E0 + 0xE9; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32 *)report),NULL);
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32 *)report),state->message);}}
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
     } else if ((u32)arg0 > 7) {
         { const u8 *message=lbl_803CE0E0 + 0x10B; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32 *)report),NULL);
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32 *)report),state->message);}}
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
     } else {
         u32 off, a;
         struct {u8 *p;} slots;
@@ -8609,9 +8612,9 @@ if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallbac
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
         if (slot->fn != 0) { const u8 *message=lbl_803CE0E0 + 0x131; void *report=&state->report;
-if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32 *)report),NULL);
+if(message==NULL) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),NULL);
 else {fn_80249920((s32)state->message,0x100,(s32)message,0xFF);
-if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(HookCallback_ArgWord((s32 *)report),state->message);}}
+if(state->report.fn) ((void (*)(s32,void*))M2C_FIELD(report,s32*,0))(M2C_FIELD(report,s32*,4),state->message);}}
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
@@ -10504,7 +10507,7 @@ void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_8024909C(void) {
-    typedef struct { s32 head; s32 unk4; s32 value; s32 unkC; } Sub;
+    typedef struct { s32 head; u8 pad[0x14]; s32 value; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     void fn_80244ED8();
@@ -10516,10 +10519,10 @@ void fn_8024909C(void) {
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (Sub *) base + 1;
+        sub = (Sub *) ((u8 *) base + 0x10);
         old = sub->value;
         base[0x11] = 1;
-        fn_803546C0((s32) (base + 0xE6), sub->head);
+        fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
         do {
             OSResumeThread(base + 0xE6);
@@ -10804,7 +10807,7 @@ void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *const volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
-    s32 *settings;
+    register s32 *settings;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
