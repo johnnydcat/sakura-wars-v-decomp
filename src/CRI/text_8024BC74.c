@@ -9713,7 +9713,7 @@ s32 fn_802559F8(void *arg0);
 #pragma use_lmw_stmw on
 #pragma scheduling 750
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
@@ -9871,10 +9871,10 @@ void fn_80256080(void *arg0);
 #pragma cplusplus reset
 #pragma scheduling 750
 void fn_80256080(void *arg0) {
- CriEntries56080 entries;
  s32 mode;
  s32 height;
  s32 width;
+ CriEntries56080 entries;
  entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
  mode = 4;
  if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
@@ -13124,7 +13124,6 @@ void fn_8025B0C0(s32 arg0) {
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
     u8 *base = (u8 *)lbl_80472390;
     s32 *p;
-    u8 *off;
 
     fn_8025B1C4();
     fn_8025B6D8();
@@ -13132,8 +13131,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    off = base;
-    fn_8025C3FC(off + 0x0);
+    fn_8025C3FC(&base[0]);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
