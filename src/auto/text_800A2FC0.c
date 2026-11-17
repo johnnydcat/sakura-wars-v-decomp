@@ -5751,6 +5751,7 @@ void fn_800AC6A4(void *arg0) {
     idx = M2C_FIELD(arg0, s32 *, 0x11C);
     data = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), void **, 0x38);
     if (idx < 0 || idx >= M2C_FIELD(data, s32 *, 0xC)) return;
+    mtx = (u8 *)arg0 + 0x14;
     if (M2C_FIELD(arg0, s32 *, 0x124) == 0) {
         u8 *s = (u8 *)data + M2C_FIELD(data, s32 *, 0x10);
         u8 *e;
@@ -5788,7 +5789,6 @@ void fn_800AC6A4(void *arg0) {
     w = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), f32 *, 0x44);
     h = M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), f32 *, 0x48);
     fn_800B3E2C(rect, 0);
-    mtx = (u8 *)arg0 + 0x14;
     scale = MtxScale_800AC6A4(mtx);
     k = 1;
     if ((M2C_FIELD(arg0, u32 *, 0x84) >> 24) == 0 && (M2C_FIELD(arg0, u32 *, 0x88) >> 24) == 0 &&
@@ -10507,8 +10507,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
