@@ -6606,7 +6606,7 @@ s32 fn_80250168(void *arg0, void *arg1) {
         hw = hh * hw;
         stride = (w16 + 31) / 32 * 32;
         hw *= 2;
-        hw = h16 * stride + hw + 32;
+        hw = hw + h16 * stride + 32;
         g[8] = hw * 2;
         g[9] = vbuf * hw;
     }
@@ -9720,7 +9720,6 @@ s32 fn_802559F8(void *arg0);
 #pragma scheduling 750
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_store_scheduling off
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
