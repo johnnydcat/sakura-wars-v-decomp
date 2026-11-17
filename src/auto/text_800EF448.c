@@ -16006,9 +16006,9 @@ void fn_80108E04(void *arg0) {
     void *o;
     s32 res;
     s32 res2; s32 animation;
-    void *effect2;
-    void *eff3;
     void *eff;
+    void *eff3;
+    void *effect2;
     s32 r24;
     M2C_UNK fn_801CBE8C(s32);
 M2C_UNK fn_801CAC58(void *);
@@ -31723,3 +31723,11 @@ extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3);
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
+#pragma push
+#pragma pool_data on
+static const f32 FC6F0Positions0[6][4] = {{0,288,780,0},{-40,300,780,0},{32,258,780,0},{40,300,780,0},{-32,258,780,0},{0,328,780,0}};
+static const f32 FC6F0Positions1[6][4] = {{780,396,10,0},{780,408,-30,0},{780,366,42,0},{780,408,50,0},{780,366,-22,0},{780,436,10,0}};
+static const f32 FC6F0Positions2[6][4] = {{-780,396,10,0},{-780,408,-30,0},{-780,366,42,0},{-780,408,50,0},{-780,366,-22,0},{-780,436,10,0}};
+static const f32 FC6F0Positions3[6][4] = {{0,528,-780,0},{-40,540,-780,0},{32,498,-780,0},{40,540,-780,0},{-32,498,-780,0},{0,568,-780,0}};
+static const Vec4f_ED64 FC6F0Direction = {{0,0,1,0}};
+#pragma pop
