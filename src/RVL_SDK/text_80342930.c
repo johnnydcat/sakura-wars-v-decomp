@@ -1539,26 +1539,22 @@ static inline void SetAiVolumeFields(void *obj, AiTables *tables) {
 }
 #pragma pop
 
-#pragma global_optimizer on
-#pragma global_optimizer on
-#pragma push
-#pragma opt_lifetimes off
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
     s16 *vol;
     s16 *sur;
     s32 *vol32;
     s32 left;
-    s32 right;
-    s32 invLeft;
     s32 invRight;
+    s32 invLeft;
+    s32 right;
     AiTables *tables;
 
+    tables = &lbl_80426B88;
     left = M2C_FIELD(arg0, s32 *, 0x18);
     right = M2C_FIELD(arg0, s32 *, 0x1C);
     invLeft = 0x7F - left;
     invRight = 0x7F - right;
-    tables = &lbl_80426B88;
     if (lbl_8057069C == 3) {
         vol = tables->volume16;
         sur = tables->surround;
@@ -1578,7 +1574,6 @@ void fn_80342930(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
 }
-#pragma pop
 
 u16 fn_803429F0(s32 arg0) {
     if (arg0 <= -0x388) {
