@@ -6517,6 +6517,7 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     extern const f32 lbl_80570E4C,lbl_80570E5C;
     f32 a;
     f32 b;
+    s32 z;
     if(fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==5 || fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==0)
         fn_80013BF8((void*)arg0,0);
     sprintf((char*)arg0+0x698,(char*)lbl_803B6F6C+0x61,arg1,arg2);
@@ -6533,8 +6534,9 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     a = lbl_80570E4C;
     b = lbl_80570E5C;
     M2C_FIELD(arg0,f32*,0x68C) = a;
+    z = 0;
     M2C_FIELD(arg0,f32*,0x694) = b;
-    fn_80013D00((s32)arg0,0,a);
+    fn_80013D00((s32)arg0,z,a);
     return 0;
 }
 #pragma scheduling reset
@@ -18968,7 +18970,7 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  s32 changed;
  u32 flag;
  void *data;
- f32 scale,curve,duration;
+ f32 rawf,scale,curve,duration;
  u32 shape;
  u32 u0; f32 v0;
  u32 u1; f32 v1;
@@ -18999,16 +19001,16 @@ extern "C" void fn_8002F328(void *arg0, f32 dt) {
  M2C_FIELD(state,f32*,0x14)-=M2C_FIELD(state,f32*,0x18);
  M2C_FIELD(state,f32*,0x18)=dt;
  data=M2C_FIELD(state,void**,0);
- v0=M2C_FIELD(data,f32*,8);
- u0=__lwbrx(&v0,0);
+ rawf=M2C_FIELD(data,f32*,8);
+ v0=rawf; u0=__lwbrx(&v0,0);
  if(lbl_80571104==*(f32*)&u0) M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);
  else {
  v3=M2C_FIELD(data,f32*,0xC); index=__lwbrx(&v3,0); u3=index; curve=*(f32*)&u3;
  shape=M2C_FIELD(data,u32*,0x10);
- v2=v0; index=__lwbrx(&v2,0); u2=index; duration=*(f32*)&u2;
- v1=v0; u1=__lwbrx(&v1,0);
+ v2=rawf; index=__lwbrx(&v2,0); u2=index; duration=*(f32*)&u2;
+ v1=rawf; u1=__lwbrx(&v1,0);
  scale=fn_800232F0(arg0,SwapU32_80048E44(M2C_FIELD(data,u32*,4)),SwapU32_80048E44(shape),*(f32*)&u1-M2C_FIELD(state,f32*,0x14),duration,curve);
- M2C_FIELD(state,f32*,4)=scale*(M2C_FIELD(state,f32*,0xC)-M2C_FIELD(state,f32*,0x8))+M2C_FIELD(state,f32*,0x8);
+ M2C_FIELD(state,f32*,4)=scale*(M2C_FIELD(state,f32*,0xC)-M2C_FIELD(state,f32*,8))+M2C_FIELD(state,f32*,8);
  }
  }
  next:
@@ -31381,6 +31383,7 @@ extern "C" void fn_8004D754(void *arg0) {
  }
 }
 #pragma cplusplus reset
+#pragma scheduling reset
 #pragma auto_inline on
  void fn_8004D894(void *arg0) {
 
@@ -40360,7 +40363,7 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     u32 t3, t2, t1, t0;
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
-    f32 b, c, a;
+    f32 b, a, c;
     a = M2C_FIELD(arg2, f32 *, 0x60);
     c = M2C_FIELD(arg2, f32 *, 0x68);
     x = -a;
@@ -45821,7 +45824,7 @@ s32 y;
 void *p;
 s32 x;
 char *base=lbl_803E7708;
-s32 *a;
+register s32 *a;
 s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
