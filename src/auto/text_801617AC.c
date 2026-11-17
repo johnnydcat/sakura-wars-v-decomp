@@ -14,9 +14,44 @@ static inline u32 SwapTag(u32 tag) {
     return __lwbrx(&tag, 0);
 }
 
+static inline void PutTag(TagEntry *e, u32 tag) {
+    e->tag = __lwbrx(&tag, 0);
+}
+
 #pragma opt_lifetimes off
 #pragma opt_store_scheduling off
 #pragma scheduling 7400
+#pragma opt_store_scheduling off
+#pragma scheduling 7400
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling on
+#pragma scheduling 7400
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma scheduling 7400
+#pragma opt_store_scheduling off
+#pragma scheduling 7400
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling on
+#pragma scheduling 7400
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma scheduling 7400
+#pragma opt_store_scheduling off
+#pragma scheduling 7400
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling on
+#pragma scheduling 7400
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling off
+#pragma scheduling 7400
+#pragma opt_store_scheduling off
+#pragma scheduling 7400
+#pragma opt_lifetimes off
+#pragma opt_store_scheduling on
+#pragma scheduling 7400
+#pragma scheduling 750
+#pragma opt_store_scheduling on
 void fn_801617AC(void) {
 lbl_80402F08[0].tag=SwapTag(0x534C4842);
 lbl_80402F08[1].tag=SwapTag(0x534C4843);
@@ -37,3 +72,4 @@ lbl_804030C8[1].tag=SwapTag(0x534C484e);
 lbl_804030C8[2].tag=SwapTag(0x534C4855);
 lbl_80403138[0].tag=SwapTag(0x534C4847);
 }
+#pragma scheduling 7400
