@@ -22,8 +22,6 @@ extern const Vec3_80200CD4 lbl_803C9750;
 #pragma scheduling 750
 #pragma opt_lifetimes off
 #pragma scheduling 7400
-#pragma push
-#pragma opt_prolog_epilog on
 void fn_80200CD4(void) {
     u8 *d = (u8 *)&lbl_8040A138;
     u64 pair = ((u64)(u32)lbl_8040A188.x << 32) | (u64)(u32)lbl_8040A188.y;
@@ -33,4 +31,3 @@ void fn_80200CD4(void) {
     *(Vec3_80200CD4 *)(d + 0x30) = lbl_8040A1A0;
     *(Vec3_80200CD4 *)(d + 0x44) = lbl_803C9750;
 }
-#pragma pop
