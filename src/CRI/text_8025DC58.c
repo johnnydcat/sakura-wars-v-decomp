@@ -41,10 +41,6 @@ static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  return lo + ((x & 0xFEFEFEFE) >> 1);
 }
 
-static inline u32 AvgPelShift80260324(u32 a, u32 b, s32 s) {
- return AvgPel8025A8D0((a<<s)|(b>>(32-s)), (a<<(s+8))|(b>>(24-s)));
-}
-
 typedef struct CriThreads4935C {
  u8 pad0[0x10]; s32 config[7]; u8 pad2C[0x9F8-0x2C];
  u8 stack0[0x1000]; u8 pad19F8[0x318];
