@@ -12443,7 +12443,6 @@ extern "C" s32 fn_8001F974(void *, s32, s32, u32, s32);
 #pragma cplusplus on
 #pragma push
 #pragma scheduling 750
-#pragma peephole off
 extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     u32 a, b, c;
     f32 d, e, f, g, h, i, j, k, l, m, n, o, qq, rr;
@@ -12453,10 +12452,9 @@ extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     f32 dd, ee, ff, gg;
     u32 hh, ii, jj, kk, ll, mm, nn;
     u32 index;
-    
+    u32 swapped;
     void *obj;
     u8 *p;
-u32 swapped;
 
     obj = M2C_FIELD(arg0, void **, 0xC);
     obj = M2C_FIELD(obj, void ***, 0x28)[arg1];
