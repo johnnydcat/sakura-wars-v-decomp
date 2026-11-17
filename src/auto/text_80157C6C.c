@@ -424,11 +424,6 @@ void fn_80157C74(s32 arg0, s32 arg1) {
 #pragma push
 #pragma opt_pointer_aliasing off
 #pragma scheduling 750
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 AngleDeg80157(s32 v) { return (v << 16) / 360; }
-#pragma pop
 extern "C" void fn_80157C7C(void *arg0)
 {
   extern u8 lbl_80402800[];
