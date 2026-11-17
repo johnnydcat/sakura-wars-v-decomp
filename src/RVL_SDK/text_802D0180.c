@@ -2013,8 +2013,8 @@ BTM_VendorSpecificCommand(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650)
 remaining=(u32)lbl_805703D0-(u32)lbl_805703CC;
 chunk=remaining<251?remaining:251;
 address=lbl_805703C8+lbl_805703CC;
-msg[0]=address;msg[1]=address>>8;msg[2]=address>>16;msg[3]=address>>24;
 i.v=0;
+msg[0]=address;msg[1]=address>>8;msg[2]=address>>16;msg[3]=address>>24;
 src.v=base+0xE8;
 for(;chunk>i.v;++i.v) msg[i.v+4]=*((u8 *)((lbl_805703CC+(u32)src.v)+i.v)+8);
 lbl_805703CC+=chunk;
@@ -2033,31 +2033,29 @@ BTM_DeviceReset(fn_802D0620);
 #pragma opt_lifetimes reset
 #pragma scheduling reset
 void fn_802D09A0(s32 arg0) {
- void WUD_DEBUGPrint(s32,...);
- void BTM_DeviceReset(void (*)(void));
- void BTM_VendorSpecificCommand(u16,u8,void*,void (*)(void));
- void fn_802D0740(s32);
- void fn_802D0620(void);
- extern u8 lbl_80419158[];
- extern s32 lbl_805703C8,lbl_805703D0,lbl_805703CC;
- struct {s32 value;} index;
- u8 *base=lbl_80419158;
- u8 msg[256];
- u8 n;
- WUD_DEBUGPrint((s32)(base+0x8F8));
- if(arg0) {
-  n=(u32)lbl_805703D0<251?(u32)lbl_805703D0:251;
-  msg[0]=lbl_805703C8; msg[1]=(u32)lbl_805703C8>>8; msg[2]=(u32)lbl_805703C8>>16; msg[3]=(u32)lbl_805703C8>>24;
-  index.value=0;
-  for(;n>index.value;index.value++) msg[index.value+4]=((u8 *)(index.value+((u32)base+0xE8)))[8];
-  lbl_805703CC=n;
-  WUD_DEBUGPrint((s32)(base+0x8D8),n);
-  BTM_VendorSpecificCommand(0xFC4C,(u8)(n+4),msg,(void (*)(void))fn_802D0740);
- } else {
-  WUD_DEBUGPrint((s32)(base+0x8B0));
-  BTM_DeviceReset(fn_802D0620);
-   }
- }
+void WUD_DEBUGPrint(s32,...);
+void BTM_VendorSpecificCommand(u16,u8,void*,void (*)(void));
+void BTM_DeviceReset(void (*)(void));
+void fn_802D0740(s32);
+extern u8 lbl_80419158[];
+extern s32 lbl_805703C8,lbl_805703D0,lbl_805703CC;
+u8 *base=lbl_80419158;
+u8 msg[256];
+u8 n;
+struct {s32 value;} index;
+WUD_DEBUGPrint((s32)(base+0x8F8));
+if(arg0) {
+n=(u32)lbl_805703D0<251?(u32)lbl_805703D0:251;
+msg[0]=lbl_805703C8; msg[1]=(u32)lbl_805703C8>>8; msg[2]=(u32)lbl_805703C8>>16; msg[3]=(u32)lbl_805703C8>>24;
+for(index.value=0;index.value<n;index.value++) msg[index.value+4]=((u8 *)(index.value+((u32)base+0xE8)))[8];
+lbl_805703CC=n;
+WUD_DEBUGPrint((s32)(base+0x8D8),n);
+BTM_VendorSpecificCommand(0xFC4C,(u8)(n+4),msg,(void (*)(void))fn_802D0740);
+} else {
+WUD_DEBUGPrint((s32)(base+0x8B0));
+BTM_DeviceReset(fn_802D0620);
+}
+}
 
  void fn_802D0B60(void) {
 void WUD_DEBUGPrint(s32,...);void fn_802D09A0(s32);
@@ -2097,6 +2095,7 @@ void fn_802D0BC0(void) {
     }
 }
 
+#pragma global_optimizer off
 M2C_UNK fn_802D0CC0(void) {
 void WUD_DEBUGPrint(s32,...);
 void BTA_DmSetDeviceName(void *);
@@ -2568,8 +2567,8 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_804AA480[1872];
     extern u8 lbl_805703D4;
 
-    u8 *str;
-    u8 *p = &lbl_804AA480[0];
+    u8 *str = lbl_80419158;
+    u8 *p = lbl_804AA480;
     u8 *data = arg1;
     u8 *q;
     u8 *dev;
@@ -2581,7 +2580,6 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     u32 status;
     u8 tmp[6];
 
-    str = lbl_80419158;
     WUD_DEBUGPrint((s32) (str + 0xa7c));
     switch (arg0) {
     case 0:
