@@ -25,6 +25,13 @@ static inline f32 DeltaLenSq(const void *a, const void *b, f32 *delta) {
  delta[1]=y; delta[0]=x; delta[2]=z;
  return delta[2]*delta[2]+(delta[0]*delta[0]+delta[1]*delta[1]);
 }typedef struct { u32 x,y; } PadCopyPair;
+#pragma push
+#pragma always_inline on
+#pragma inline all
+static inline f32 LenSqD803855D0(const f32 *v) {
+ return v[2]*v[2]+(v[0]*v[0]+v[1]*v[1]);
+}
+#pragma pop
 static inline void CopyPadSample(void *dst, const void *src) {
  M2C_FIELD(dst,s32*,0)=M2C_FIELD(src,s32*,0);
  M2C_FIELD(dst,s32*,4)=M2C_FIELD(src,s32*,4);
@@ -9274,6 +9281,7 @@ extern s32 lbl_8056B740[],lbl_8056B760[];
 Param80382E3C s;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
 void *b;
+void *z;
 if(!arg1 || !arg0)return NULL;
 if(!arg2)arg2=lbl_8056B760;
 v0=M2C_FIELD(arg0,s32*,0);
@@ -9302,12 +9310,13 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.fields[10]=v10;
 *(volatile s32*)&s.fields[11]=v11;
 *(void*volatile*)&s.param=arg2;
-*(volatile s32*)&s.zero2=0;
-*(volatile s32*)&s.zero1=0;
+z=NULL;
+*(volatile s32*)&s.zero2=(s32)z;
+*(volatile s32*)&s.zero1=(s32)z;
 *(void*volatile*)&s.a=(void*)lbl_80439B48;
 b=(void*)lbl_8056B740;
 *(void*volatile*)&s.b=b;
-*(void*volatile*)&s.result=NULL;
+*(void*volatile*)&s.result=z;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
@@ -9955,7 +9964,7 @@ s32 fn_80385214(void *arg0, s32 a1, s32 a2, s32 a3) {
 }
 
 #pragma scheduling 750
-s32 fn_803855D0(void *arg0,CollVec4 *__restrict arg1,CollVec4 *__restrict arg2,f32 *__restrict arg3) {
+s32 fn_803855D0(void *arg0,CollVec4 * arg1,CollVec4 * arg2,f32 *__restrict arg3) {
  M2C_UNK fn_803A1240(void*,s32,s32);
  M2C_UNK fn_803A1018(s32,void*,void*);
  M2C_UNK fn_803A1100(f32*,f32*);
@@ -10000,13 +10009,13 @@ s32 fn_803855D0(void *arg0,CollVec4 *__restrict arg1,CollVec4 *__restrict arg2,f
  } else if(u<=lbl_80575878 && v<=lbl_80575878) {
  fn_803A1240(&raw8,(s32)arg2,(s32)arg1);t8=raw8;
  d.x=t8.x;d.y=t8.y;d.z=t8.z;d.w=t8.w;
- len2=d.x*d.x+d.y*d.y+d.z*d.z;
  rr=*arg3**arg3;
+ len2=d.x*d.x+d.y*d.y+d.z*d.z;
  if(len2<=rr) {
- f32 qz,qx,qw,qy;
- qw=arg1[0].w;qx=arg1[0].x;qy=arg1[0].y;qz=arg1[0].z;
- M2C_FIELD(arg0,f32*,8)=qx;M2C_FIELD(arg0,f32*,12)=qy;
- M2C_FIELD(arg0,f32*,16)=qz;M2C_FIELD(arg0,f32*,20)=qw;
+ f32 qw,qz,qy,qx;
+ qx=arg1[0].x;qy=arg1[0].y;qz=arg1[0].z;qw=arg1[0].w;
+ M2C_FIELD(arg0,volatile f32*,8)=qx;M2C_FIELD(arg0,volatile f32*,12)=qy;
+ M2C_FIELD(arg0,volatile f32*,16)=qz;M2C_FIELD(arg0,volatile f32*,20)=qw;
  M2C_FIELD(arg0,f32*,24)=normal.x;M2C_FIELD(arg0,f32*,28)=normal.y;
  M2C_FIELD(arg0,f32*,32)=normal.z;M2C_FIELD(arg0,f32*,36)=normal.w;
  M2C_FIELD(arg0,f32*,44)=len2;
@@ -10015,13 +10024,13 @@ s32 fn_803855D0(void *arg0,CollVec4 *__restrict arg1,CollVec4 *__restrict arg2,f
  } else if(u>=lbl_8057587C && u-v>=lbl_8057587C) {
  fn_803A1240(&raw9,(s32)arg2,(s32)(arg1+1));t9=raw9;
  d.x=t9.x;d.y=t9.y;d.z=t9.z;d.w=t9.w;
- len2=d.x*d.x+d.y*d.y+d.z*d.z;
  rr=*arg3**arg3;
+ len2=d.x*d.x+d.y*d.y+d.z*d.z;
  if(len2<=rr) {
- f32 qz,qx,qw,qy;
- qw=arg1[1].w;qx=arg1[1].x;qy=arg1[1].y;qz=arg1[1].z;
- M2C_FIELD(arg0,f32*,8)=qx;M2C_FIELD(arg0,f32*,12)=qy;
- M2C_FIELD(arg0,f32*,16)=qz;M2C_FIELD(arg0,f32*,20)=qw;
+ f32 qw,qz,qy,qx;
+ qx=arg1[1].x;qy=arg1[1].y;qz=arg1[1].z;qw=arg1[1].w;
+ M2C_FIELD(arg0,volatile f32*,8)=qx;M2C_FIELD(arg0,volatile f32*,12)=qy;
+ M2C_FIELD(arg0,volatile f32*,16)=qz;M2C_FIELD(arg0,volatile f32*,20)=qw;
  M2C_FIELD(arg0,f32*,24)=normal.x;M2C_FIELD(arg0,f32*,28)=normal.y;
  M2C_FIELD(arg0,f32*,32)=normal.z;M2C_FIELD(arg0,f32*,36)=normal.w;
  M2C_FIELD(arg0,f32*,44)=len2;
@@ -10030,13 +10039,13 @@ s32 fn_803855D0(void *arg0,CollVec4 *__restrict arg1,CollVec4 *__restrict arg2,f
  } else if(v>=lbl_8057587C && v-u>=lbl_8057587C) {
  fn_803A1240(&raw10,(s32)arg2,(s32)(arg1+2));t10=raw10;
  d.x=t10.x;d.y=t10.y;d.z=t10.z;d.w=t10.w;
- len2=d.x*d.x+d.y*d.y+d.z*d.z;
  rr=*arg3**arg3;
+ len2=d.x*d.x+d.y*d.y+d.z*d.z;
  if(len2<=rr) {
- f32 qz,qx,qw,qy;
- qw=arg1[2].w;qx=arg1[2].x;qy=arg1[2].y;qz=arg1[2].z;
- M2C_FIELD(arg0,f32*,8)=qx;M2C_FIELD(arg0,f32*,12)=qy;
- M2C_FIELD(arg0,f32*,16)=qz;M2C_FIELD(arg0,f32*,20)=qw;
+ f32 qw,qz,qy,qx;
+ qx=arg1[2].x;qy=arg1[2].y;qz=arg1[2].z;qw=arg1[2].w;
+ M2C_FIELD(arg0,volatile f32*,8)=qx;M2C_FIELD(arg0,volatile f32*,12)=qy;
+ M2C_FIELD(arg0,volatile f32*,16)=qz;M2C_FIELD(arg0,volatile f32*,20)=qw;
  M2C_FIELD(arg0,f32*,24)=normal.x;M2C_FIELD(arg0,f32*,28)=normal.y;
  M2C_FIELD(arg0,f32*,32)=normal.z;M2C_FIELD(arg0,f32*,36)=normal.w;
  M2C_FIELD(arg0,f32*,44)=len2;
@@ -10060,8 +10069,8 @@ s32 fn_803855D0(void *arg0,CollVec4 *__restrict arg1,CollVec4 *__restrict arg2,f
  if(dd>=r2)return 0;
  de=dd;
  px=arg1[0].x;py=arg1[0].y;pz=arg1[0].z;pw=arg1[0].w;
- M2C_FIELD(arg0,f32*,8)=px;M2C_FIELD(arg0,f32*,12)=py;
- M2C_FIELD(arg0,f32*,16)=pz;M2C_FIELD(arg0,f32*,20)=pw;
+ M2C_FIELD(arg0,volatile f32*,8)=px;M2C_FIELD(arg0,volatile f32*,12)=py;
+ M2C_FIELD(arg0,volatile f32*,16)=pz;M2C_FIELD(arg0,volatile f32*,20)=pw;
  } else {
  fn_803A12B0(&raw13,&e,s);t13=raw13;
  fn_803A11D0(&raw14.x,&t13,arg1);t14=raw14;
@@ -10091,8 +10100,8 @@ s32 fn_803855D0(void *arg0,CollVec4 *__restrict arg1,CollVec4 *__restrict arg2,f
  if(dd>=r2)return 0;
  de=dd;
  px=arg1[0].x;py=arg1[0].y;pz=arg1[0].z;pw=arg1[0].w;
- M2C_FIELD(arg0,f32*,8)=px;M2C_FIELD(arg0,f32*,12)=py;
- M2C_FIELD(arg0,f32*,16)=pz;M2C_FIELD(arg0,f32*,20)=pw;
+ M2C_FIELD(arg0,volatile f32*,8)=px;M2C_FIELD(arg0,volatile f32*,12)=py;
+ M2C_FIELD(arg0,volatile f32*,16)=pz;M2C_FIELD(arg0,volatile f32*,20)=pw;
  } else {
  fn_803A12B0(&raw17,&e,s);t17=raw17;
  fn_803A11D0(&raw18.x,&t17,arg1);t18=raw18;
@@ -10122,8 +10131,8 @@ s32 fn_803855D0(void *arg0,CollVec4 *__restrict arg1,CollVec4 *__restrict arg2,f
  if(dd>=r2)return 0;
  de=dd;
  px=arg1[1].x;py=arg1[1].y;pz=arg1[1].z;pw=arg1[1].w;
- M2C_FIELD(arg0,f32*,8)=px;M2C_FIELD(arg0,f32*,12)=py;
- M2C_FIELD(arg0,f32*,16)=pz;M2C_FIELD(arg0,f32*,20)=pw;
+ M2C_FIELD(arg0,volatile f32*,8)=px;M2C_FIELD(arg0,volatile f32*,12)=py;
+ M2C_FIELD(arg0,volatile f32*,16)=pz;M2C_FIELD(arg0,volatile f32*,20)=pw;
  } else {
  fn_803A12B0(&raw21,&e,s);t21=raw21;
  fn_803A11D0(&raw22.x,&t21,arg1+1);t22=raw22;
