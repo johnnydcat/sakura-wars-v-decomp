@@ -25942,7 +25942,7 @@ u32 jx; f32 bx; u32 jy; f32 by; u32 jz; f32 bz;
 f32 remaining, distance,length;
 u32 elapsed;
 s32 segment;
-void * __restrict self=arg0;
+void *self=arg0;
 s32 j,step;
 s32 total,sum; struct { u32 value; } count;
 u32 closed;
@@ -40480,7 +40480,6 @@ return 1;
 }
 
 #pragma push
-#pragma opt_propagation off
 s32 fn_80062138(void *arg0,void *arg1,s32 arg2,void *arg3) {
 s32 fn_8035F214(s32,void *,void *,s32);
 s32 fn_8035F198(void);
@@ -43065,10 +43064,11 @@ lbl_8056FDDA=1;
 }
 if((s8)lbl_8056FDDB==0) {
 u8 *table=base+144;
-M2C_FIELD(table,const u8**,0)=lbl_803B8170+27;
-M2C_FIELD(table,const u8**,12)=lbl_803B8170+41;
-M2C_FIELD(table,const u8**,24)=lbl_803B8170+50;
-M2C_FIELD(table,const u8**,36)=lbl_803B8170+56;
+const u8 *n0=lbl_803B8170+27,*n1=lbl_803B8170+41,*n2=lbl_803B8170+50,*n3=lbl_803B8170+56;
+M2C_FIELD(table,const u8**,0)=n0;
+M2C_FIELD(table,const u8**,12)=n1;
+M2C_FIELD(table,const u8**,24)=n2;
+M2C_FIELD(table,const u8**,36)=n3;
 M2C_FIELD(table,s32*,4)=-1; M2C_FIELD(table,s32*,8)=1;
 M2C_FIELD(table,s32*,16)=2; M2C_FIELD(table,s32*,20)=1;
 M2C_FIELD(table,s32*,28)=4; M2C_FIELD(table,s32*,32)=1;
