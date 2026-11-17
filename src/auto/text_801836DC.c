@@ -13345,12 +13345,11 @@ s32 fn_8019DFF8(void) {
     extern const char lbl_803C2668[];
     extern struct { u32 a; u32 b; u32 c[5]; u32 h; } lbl_804060D0;
     extern s32 *lbl_8056FF90;
-    u32 sum;
+    u32 sum = 0;
     s32 i;
 
     lbl_804060D0.a = lbl_8056FF90[0];
     lbl_804060D0.b = lbl_8056FF90[1];
-    sum = 0;
     for (i = 0; i < 5; i++) {
         sum += lbl_804060D0.c[i];
     }
@@ -19333,9 +19332,8 @@ void *fn_801A8EBC(s32 selfArg) {
             }
         } else {
             for (i = 0; i < n.value; list++, i++) {
-                kind = M2C_FIELD(*list, u32 *, 0x94);
                 e = *list;
-                if ((u32)(kind - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
                     && group == M2C_FIELD(e, u32 *, 0x454)) {
                     found = e;
                     break;
@@ -30369,11 +30367,11 @@ typedef struct {
 #pragma cplusplus on
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
-    u32 hi;
-    u32 lo;
-    u32 b;
-    u32 a;
     s32 var_r3;
+    u32 a;
+    u32 b;
+    u32 lo;
+    u32 hi;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
@@ -30383,8 +30381,10 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
     lo = a & 0xF;
     hi = (a >> 4) & 0xF;
-    if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
-        var_r3 = 1;
+    if (lo == (b & 0xF)) {
+        if (hi == ((b >> 4) & 0xF)) {
+            var_r3 = 1;
+        }
     }
     return var_r3;
 }
@@ -30392,6 +30392,10 @@ extern "C" s32 fn_801C03C4(void *arg0) {
 
 
 #pragma opt_lifetimes off
+static inline u32 GetTblEntry_801C0458(s32 id) {
+    extern s32 lbl_8056FF68;
+    return ((u32 *) lbl_8056FF68)[id + 0xB0];
+}
 s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
@@ -33410,6 +33414,7 @@ extern "C" void fn_801C6F0C(void *arg0) {
     void *found;
     void *res;
     s32 value;
+    u32 cost;
     
 
     {
@@ -33427,7 +33432,7 @@ extern "C" void fn_801C6F0C(void *arg0) {
     res = M2C_FIELD(config, void **, 0x23C);
     {
         s32 *ids = (s32 *)((u8 *)res + 0x28);
-        u32 cost, k;
+        u32 k;
         if (((VtActionSelector*)arg0)->CanSelect(1) != 0) {
             cost = ((VtActionSelector*)arg0)->SelectCost(1);
             if ((u32)value >= cost) {
@@ -33629,8 +33634,8 @@ extern "C" void fn_801C6F0C(void *arg0) {
                     m = (s32)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), u32 *, 0x328);
                 }
                 {
-                    u32 cost = (u32)m * ((VtActionSelector*)arg0)->SelectCost(3);
-                    if (m != 0 && (u32)value >= cost) {
+                    u32 mcost = (u32)m * ((VtActionSelector*)arg0)->SelectCost(3);
+                    if (m != 0 && (u32)value >= mcost) {
                         void *o = fn_801478F4(M2C_FIELD(arg0, void **, 0x50), 3);
                         M2C_FIELD(o, s32 *, 0x54) = 0;
                         M2C_FIELD(o, s32 *, 0x38) = m;
@@ -33653,12 +33658,12 @@ extern "C" void fn_801C6F0C(void *arg0) {
 block_123:
     {
         u8 *chance = M2C_FIELD(res, u8 **, 0x1C);
-        u32 cost;
+        u32 cc;
         if (((VtActionSelector*)arg0)->CanSelect(7) != 0) {
-            cost = ((VtActionSelector*)arg0)->SelectCost(7);
-            if ((u32)value >= cost && (u32)fn_8039E1C8(0x64) < (u32)chance[0]) {
+            cc = ((VtActionSelector*)arg0)->SelectCost(7);
+            if ((u32)value >= cc && (u32)fn_8039E1C8(0x64) < (u32)chance[0]) {
                 fn_801478F4(M2C_FIELD(arg0, void **, 0x50), 7);
-                value -= cost;
+                value -= cc;
                 M2C_FIELD(arg0, s32 *, 0x7C)++;
             }
         }
