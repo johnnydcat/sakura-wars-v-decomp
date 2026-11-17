@@ -9847,22 +9847,7 @@ void fn_80256028(void *arg0);
 #pragma global_optimizer off
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
-static inline void SetSlotTable80256028(s32 *p, s32 buffer) {
-    p[0] = buffer;
-    p[2] = buffer;
-    p[4] = buffer;
-    p[6] = buffer;
-    p[8] = buffer;
-    p[10] = buffer;
-    p[1] = 8;
-    p[3] = 8;
-    p[5] = 8;
-    p[7] = 8;
-    p[9] = 8;
-    p[11] = 8;
-}
 void fn_80256028(void *arg0) {
-#pragma opt_strength_reduction on
     s32 mode;
     s32 *p;
     s32 buffer;
@@ -9874,19 +9859,7 @@ void fn_80256028(void *arg0) {
         mode = -1;
     }
     M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    p[0] = buffer;
-    p[2] = buffer;
-    p[4] = buffer;
-    p[6] = buffer;
-    p[8] = buffer;
-    p[10] = buffer;
-    p[1] = 8;
-    p[3] = 8;
-    p[5] = 8;
-    p[7] = 8;
-    p[9] = 8;
-    p[11] = 8;
-#pragma opt_strength_reduction off
+    SetSlotTable80256028(p, buffer);
 }
 #pragma opt_strength_reduction on
 #pragma pop
