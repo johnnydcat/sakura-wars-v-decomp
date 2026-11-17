@@ -573,9 +573,10 @@ return 0;
 typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
-static inline s32 CriSlotReadingF4B4(u8 *slot) {
- s32 i;
- for(i=0;i<40;slot+=100,i++) {
+static inline s32 CriSlotReadingF4B4(u8 *slots) {
+ s32 i; u8 *slot;
+ slot=slots;
+ for(i=0;i<40;i++,slot+=100) {
  if((s32)slot[0]==1 && ((s8*)slot)[2]==2)return 1;
  }
  return 0;
@@ -4629,7 +4630,7 @@ if(arg1<0){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x130;i
 if(!arg2){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x14E;if(cb)cb(M2C_FIELD(base,s32*,8),msg,arg0);return 0;}
 valid=1;if(M2C_FIELD(arg0,s8*,2)!=1 && M2C_FIELD(arg0,s8*,2)!=0)valid=0;if(!valid)return 0;
 length=M2C_FIELD(arg0,s32*,12);valid2=1;if(length!=0 && length!=10)valid2=0;if(!valid2)return 0;
-if(ReadSlotBusy(base+0x18))return 0;
+if(CriSlotReadingF4B4(base+0x18))return 0;
 if(!arg1){M2C_FIELD(arg0,u8*,2)=1;sub=base+12;sub[4]=1;return 0;}
 M2C_FIELD(arg0,s32*,0x20)=0;M2C_FIELD(arg0,s32*,8)=arg2;M2C_FIELD(arg0,s32*,0x24)=arg1;
 slot=base+0x18;
