@@ -4404,6 +4404,8 @@ extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
 
+#pragma pop
+
 #pragma force_active on
 void fn_8006EDB4(void);
 __declspec(section ".ctors") static void (*const lbl_803B3088)(void) = (void (*)(void))fn_8006EDB4;
