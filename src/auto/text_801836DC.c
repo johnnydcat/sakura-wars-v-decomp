@@ -9634,7 +9634,7 @@ extern u8 lbl_80405B10[];
 extern const f32 lbl_80573470,lbl_80573474,lbl_80573478,lbl_8057347C,lbl_80573480;
 u8 points[4][0x58];
 struct V4 delta;
-f32 extra,y,scale;
+f32 scale,extra,y;
 void *target;
 void *actor,*effect,*resource;
 fn_801BE204(arg0,arg1,arg2,arg3,arg4);
@@ -9655,11 +9655,11 @@ fn_8037ED84(points[0],lbl_80573470,M2C_FIELD(actor,f32*,0xBC),M2C_FIELD(actor,f3
 scale=lbl_80573474;
 if(arg4==0){
 y=delta.y;
-extra=y>=lbl_80573470?lbl_80573470:lbl_80573478*fn_8039DF18(y);
-fn_8037ED84(points[1],M2C_FIELD(arg0,f32*,0x8C)*scale,delta.x*scale+M2C_FIELD(actor,f32*,0xBC),extra+(delta.y*scale+M2C_FIELD(actor,f32*,0xC0)),delta.z*scale+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
+if(y>=lbl_80573470) extra=lbl_80573470; else extra=lbl_80573478*fn_8039DF18(y);
+fn_8037ED84(points[1],M2C_FIELD(arg0,f32*,0x8C)*scale,delta.x*scale+M2C_FIELD(actor,f32*,0xBC),(delta.y*scale+M2C_FIELD(actor,f32*,0xC0))+extra,delta.z*scale+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 y=delta.y;extra=lbl_80573470;scale=lbl_8057347C;
 if(y>=extra)extra=lbl_80573478*fn_8039DF18(y);
-fn_8037ED84(points[2],M2C_FIELD(arg0,f32*,0x8C)*scale,delta.x*scale+M2C_FIELD(actor,f32*,0xBC),extra+(delta.y*scale+M2C_FIELD(actor,f32*,0xC0)),delta.z*scale+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
+fn_8037ED84(points[2],M2C_FIELD(arg0,f32*,0x8C)*scale,delta.x*scale+M2C_FIELD(actor,f32*,0xBC),(delta.y*scale+M2C_FIELD(actor,f32*,0xC0))+extra,delta.z*scale+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 }else{
 fn_8037ED84(points[1],M2C_FIELD(arg0,f32*,0x8C)*scale,delta.x*scale+M2C_FIELD(actor,f32*,0xBC),lbl_80573480+M2C_FIELD(actor,f32*,0xC0),delta.z*scale+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 fn_8037ED84(points[2],M2C_FIELD(arg0,f32*,0x8C)*lbl_8057347C,delta.x*lbl_8057347C+M2C_FIELD(actor,f32*,0xBC),lbl_80573480+M2C_FIELD(actor,f32*,0xC0),delta.z*lbl_8057347C+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
@@ -19273,6 +19273,12 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
 #pragma always_inline on
 static inline s32 TypeNear801A8EBC(void *cand) {
  return (u32)(M2C_FIELD(cand, s32 *, 0x94) - 3000) <= 4;
+}
+static inline void *MatchNear801A8EBC(void *cand, u32 group) {
+ if (!TypeNear801A8EBC(cand)) return NULL;
+ if (!(M2C_FIELD(cand, u32 *, 0xA4) & 0x01000000)) return NULL;
+ if (group != M2C_FIELD(cand, u32 *, 0x454)) return NULL;
+ return cand;
 }
 #pragma pop
 
