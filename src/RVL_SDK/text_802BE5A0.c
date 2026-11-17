@@ -1579,7 +1579,7 @@ s32 fn_802BECB0(void) {
 #pragma fp_contract off
 #pragma function_align 4
 #pragma opt_propagation off
-#pragma opt_common_subs on
+#pragma opt_common_subs off
 typedef struct Work802BEE30 {
  u8 pad[0x400];
  u16 v[12];
@@ -1900,8 +1900,8 @@ remainder=__abs(sample-predictor);
 if(remainder>=step){b2=1;remainder-=step;}
 half=step/2;if(remainder>=half){b1=1;remainder-=half;}
 quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
-base=quarter/2;qpart=quarter*b0;hpart=half*b1;spart=step*b2;
-delta=((qpart+spart)+(hpart+base))*(1-sign*2);
+qpart=quarter*b0;base=quarter/2;spart=step*b2;hpart=half*b1;
+delta=(1-sign*2)*((qpart+spart)+(hpart+base));
 if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
 predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
 hi=b2*4; b1*=2; mid=b1;
