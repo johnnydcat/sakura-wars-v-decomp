@@ -18465,8 +18465,7 @@ extern "C" void fn_8002D3C4(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x88) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x30));
     M2C_FIELD(arg0, u32 *, 0x8C) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x34));
     total = ((s32)(SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x40)) / SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x3C))) + 1) * SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x4)) * SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x48));
-    switch (SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x0))) {
-case 0: {
+    if (SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x0)) == 0) {
         r = fn_8037D2CC(lbl_8056FDA0, total * 0x18, 0);
         M2C_FIELD(arg0, s32 *, 0x34) = r;
         if (r == 0) goto fail;
@@ -18479,8 +18478,7 @@ case 0: {
                 M2C_FIELD(arg0, Ent **, 0x34)[i * (s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x4)) + j].d = (f32)j * step;
             }
         }
-    } break;
-default: {
+    } else {
         total *= 2;
         r = fn_8037D2CC(lbl_8056FDA0, total * 0x18, 0);
         M2C_FIELD(arg0, s32 *, 0x34) = r;
@@ -18499,7 +18497,6 @@ default: {
                 column+=2;
             }
         }
-    }
     }
     for (k = 0; (u32)k < SwapU32_80048E44(*M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0x90)); k++) {
         f32 *e = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x90), void ***, 4)[k], f32 **, 4);
@@ -31476,6 +31473,7 @@ void fn_8004DCCC(void *arg0) {
 #pragma dont_inline off
 
 #pragma cplusplus on
+#pragma scheduling 603
 extern "C" void fn_8004DD0C(void *arg0) {
  u32 ub;
  f32 vb;
@@ -31510,6 +31508,7 @@ extern "C" void fn_8004DD0C(void *arg0) {
   i += 1;
  }
 }
+#pragma scheduling reset
 #pragma cplusplus reset
 
 void fn_8004DE4C(void *arg0) {
