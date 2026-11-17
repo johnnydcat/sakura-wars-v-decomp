@@ -8376,7 +8376,7 @@ ret=status;
 done:
 return ret;
 }
-#pragma opt_register_coloring reset
+#pragma pop
 
 s32 fn_80273D0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     s32 fn_8027E748(s32, s32);
