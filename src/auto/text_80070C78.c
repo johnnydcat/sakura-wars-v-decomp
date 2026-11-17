@@ -35,7 +35,7 @@ static V3_80070C78 lbl_803E7EE0 = { 0, 0, (s32)0x800703E4 };
 static V3_80070C78 lbl_803E7EEC = { 0, 0, (s32)0x800704E4 };
 static V3_80070C78 lbl_803E7EF8 = { 0, 0, (s32)0x80070A14 };
 static V3_80070C78 lbl_803E7F04 = { 0, 0, (s32)0x80070A60 };
-#pragma peephole off
+#pragma use_lmw_stmw on
 void fn_80070C78(void) {
     lbl_803E7C98.face[0].v = lbl_803E7EB0;
     lbl_803E7C98.face[1].v = lbl_803E7EBC;
@@ -49,6 +49,7 @@ void fn_80070C78(void) {
     lbl_803E7D98.sprite[2].v = lbl_803E7C98.face[6].v;
 }
 #pragma peephole reset
+#pragma pool_data reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B3090)(void) = fn_80070C78;
