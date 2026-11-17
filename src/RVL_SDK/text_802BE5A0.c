@@ -2133,9 +2133,10 @@ if(count>=1U) { p[0x8CD]=1; p[0x8CE]=0; }
 }
 #pragma pop
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 s32 fn_802BFF50(void *state,void *current,void *previous){
-s32 x,z,ax,f;
+s32 x,z,ax;
+u32 f;
 u32 y;
 s32 leftScale,rightScale,triggerScale,i;
 u32 changed;
