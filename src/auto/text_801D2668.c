@@ -255,26 +255,29 @@ static inline void *GetCtx_801D2AD8(void) {
 #pragma global_optimizer on
 #pragma push
 #pragma opt_lifetimes off
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma scheduling 750
 void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
-s32 fn_8007ECAC(void);
-void *fn_80095D1C(s32);
-void fn_801D2CA8(void *, void *, f32, f32, f32);
-void fn_80362998(s32, s32);
-extern s32 lbl_805709A0;
-s32 mgr, id;
-void *p;
-if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
-p = fn_80095D1C(0x11C);
-mgr = lbl_805709A0;
-id = fn_8007ECAC();
-fn_80362998(mgr, id);
-fn_801D2CA8(arg0, (void*)arg1,
-(M2C_FIELD(p,f32*,0x94)*M2C_FIELD(p,f32*,0xA4))/(f32)M2C_FIELD(p,s32*,0x9C),
-(M2C_FIELD(p,f32*,0x98)*M2C_FIELD(p,f32*,0xA4))/(f32)M2C_FIELD(p,s32*,0xA0),farg0);
+    s32 fn_8007ECAC(void);
+    void *fn_80095D1C(s32);
+    void fn_801D2CA8(void *, void *, f32, f32, f32);
+    void fn_80362998(s32, s32);
+    extern s32 lbl_805709A0;
+    s32 mgr;
+    void *p;
+
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
+        p = fn_80095D1C(0x11C);
+        mgr = lbl_805709A0;
+        fn_80362998(mgr, fn_8007ECAC());
+        fn_801D2CA8(arg0, (void *)arg1,
+                    (M2C_FIELD(p, f32 *, 0x94) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0x9C),
+                    (M2C_FIELD(p, f32 *, 0x98) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0xA0),
+                    farg0);
+    }
 }
-}
+#pragma pop
+#pragma global_optimizer on
 #pragma scheduling reset
 #pragma opt_lifetimes on
 #pragma opt_lifetimes on
