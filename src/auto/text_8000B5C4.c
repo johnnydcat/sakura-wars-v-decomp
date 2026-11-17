@@ -6259,8 +6259,8 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     }
     fn_803B3008(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), (s32) (lbl_803B6F6C + 0x67));
     fn_803B2280(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0));
-    id = 0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 1;
+    id = M2C_FIELD(arg0, s32 *, 0xB8) - 1;
     obj = M2C_FIELD(arg0, void **, 0x6C);
     M2C_FIELD(arg0, s32 *, 0xBC) = arg3;
     fv = lbl_80570E7C;
@@ -45698,6 +45698,7 @@ static inline void GetTextPos6E780(void *self, s32 *x, s32 *y) {
 }
 #pragma opt_lifetimes off
 void fn_8006E780(void *arg0) {
+#pragma global_optimizer off
  extern char lbl_803E7708[];
  extern s32 lbl_805709A0;
  extern const f32 lbl_80571810,lbl_80571828;
@@ -45721,7 +45722,7 @@ void fn_8006E780(void *arg0) {
  f32 px,py;
  f32 ax,bx;
  void *o;
- s32 *p;
+ void *p;
  void *ctx;
  s32 mgr;
  u16 old;
@@ -45730,10 +45731,10 @@ void fn_8006E780(void *arg0) {
  mgr=fn_80095D1C(0x105);
  if(mgr==0) return;
  o=0;
- p=(s32*)fn_8007F8AC(mgr,M2C_FIELD(M2C_FIELD(arg0,void**,0x108),s32*,0xf4));
+ p=fn_8007F8AC(mgr,M2C_FIELD(M2C_FIELD(arg0,void**,0x108),s32*,0xf4));
  if(p) o=M2C_FIELD(p,void**,0xb8);
  if(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),void**,8)!=arg0) return;
- p=M2C_FIELD(arg0,s32**,0x38);
+ p=M2C_FIELD(arg0,void**,0x38);
  { s32 x=M2C_FIELD(p,s32*,0x18)+M2C_FIELD(p,s32*,0xc)*0x14;
  s.y=M2C_FIELD(p,s32*,0x1c); s.x=x; }
  if(o) {
@@ -45748,8 +45749,7 @@ void fn_8006E780(void *arg0) {
  bx=M2C_FIELD(o,f32*,0xb0); ax=M2C_FIELD(o,f32*,0xac);
  fn_8039F0F0(px,py,str+0x1a0,ax,bx);
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  px=(f32)s.x; py=(f32)s.y;
-  fn_8039F0F0(px,py,str+0x1b4,M2C_FIELD(o,s32*,0xd4));
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1b4,M2C_FIELD(o,s32*,0xd4));
   f5=M2C_FIELD(o,f32*,0xac);
   f6=M2C_FIELD(o,f32*,0xb0);
   f0=lbl_80571828;
@@ -45790,6 +45790,7 @@ void fn_8006E780(void *arg0) {
   fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1fc);
  }
 }
+#pragma global_optimizer reset
 
 void fn_8006EB50(void) {
 
