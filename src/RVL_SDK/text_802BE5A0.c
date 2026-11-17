@@ -1522,6 +1522,12 @@ void fn_802BEBD0(void) {
     lbl_80570314 = 1;
 }
 
+#pragma push
+#pragma dont_inline off
+static inline u16 ReadU16_802BECB0(const u16 *p, s32 i) { return p[i]; }
+static inline u8 ReadU8_802BECB0(const u8 *p, s32 i) { return p[i]; }
+static inline u32 ReadU32_802BECB0(const u32 *p, u32 i) { return p[i]; }
+#pragma pop
 #pragma global_optimizer off
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
@@ -1588,6 +1594,9 @@ typedef struct Work802BEE30 {
  f64 out[28];
 } Work802BEE30;
 
+#pragma fp_contract off
+#pragma function_align 4
+#pragma opt_propagation off
 void fn_802BEE30(s32 arg0, s32 arg1) {
  extern u32 lbl_804A6778[];
  extern const u32 lbl_80575260,lbl_80575268;
@@ -1625,6 +1634,9 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  }
  }
 }
+#pragma opt_propagation reset
+#pragma function_align reset
+#pragma fp_contract reset
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma function_align reset
@@ -2589,16 +2601,17 @@ M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
 s32 fn_802C6C10(void*,u32,u8,s32);
 void fn_802CC980(s32,...);
 extern char lbl_8041760C[],lbl_80417644[],lbl_8056F658[4];
-WudCommand7200 copy0,cmd0,copy1,cmd1,copy2,cmd2,copy3,cmd3;
-u32 address2,address3;
-u16 size2,size3;
-u16 size;
-s32 level,inner;
+WudCommand7200 copy0,cmd0,copy1,cmd1,copy2,cmd2,copy3,cmd3,copy4,cmd4,copy5,cmd5;
+u32 address2,address3,address4;
+u16 size2,size3,size4;
+s16 size;
+s32 inner;
+s32 level;
 u8 *p=lbl_804A6CD0[arg0];
 s32 address;
 u8 mask;
 s8 count0,count1,count2,count3;
-s32 pos,end;
+s32 pos,end,diff,equal;
 if(arg1==-1)return;
 level=OSDisableInterrupts();
 M2C_FIELD(p,s32*,0x8E0)=arg1==0;
@@ -2657,8 +2670,14 @@ memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy3,0x30);
 pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
 p[0x161]=pos==end?0:pos+1;
 OSRestoreInterrupts(level);}
-WudReadDataP802C(p,address,size,fn_802C1AF0);
-WudFinalCmdP802C(p,0);
+address4=address;size4=size;cmd4.command=0x17;cmd4.length=6;cmd4.callback=fn_802C1AF0;
+memcpy(cmd4.data,&address4,4);memcpy(cmd4.data+4,&size4,2);
+cmd4.size=size4;cmd4.buffer=(s32)(p+0x934);cmd4.address=address4;
+copy4=cmd4;
+WudPushPtr802C(p,&copy4);
+cmd5.command=0x15;cmd5.length=1;cmd5.data[0]=0;cmd5.callback=0;cmd5.unk28=0;
+copy5=cmd5;
+WudPushPtr802C(p,&copy5);
 }
 #pragma opt_lifetimes reset
 #pragma global_optimizer reset
@@ -4853,7 +4872,7 @@ void fn_802CAD90(u8 chan,u8 *data,void *arg2) {
   s32 memcmp(void*,void*,s32);
   void *base=arg2;
   u8 *p=lbl_804A6CD0[chan];
-  M2C_FIELD(arg2,u16*,0)=(u16)((u16)data[1]|(u16)((u16)data[2]<<8))&0x9f1f;
+  M2C_FIELD(arg2,u16*,0)=((data[2]<<8)|data[1])&0x9f1f;
   M2C_FIELD(base,s8*,0x29)=-4;
   M2C_FIELD(base,u8*,0x28)=p[0x8c1];
   M2C_FIELD(p,s32*,0x848)=(data[1]>>7)&1;
