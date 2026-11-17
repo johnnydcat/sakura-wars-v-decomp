@@ -1272,9 +1272,6 @@ static inline void HookReport2(HookState *state, const u8 *message) {
         }
     }
 }
-static inline void HookReportVia(ReportHookBte *rep, void *message) {
-    rep->fn(rep->arg, message);
-}
 static inline s32 RunCallbacks(s32 type) {
     struct HookSlot *slot;
     s32 i;
