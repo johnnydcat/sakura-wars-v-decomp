@@ -8929,7 +8929,26 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma peephole 3
 #pragma peephole 16
 void fn_80245CF0(void) {
-    HookState_Reset();
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    HookState *state = &lbl_80460E38;
+    struct { s32 *p; } counts;
+
+    if (state->unk0 == 0) {
+        memset(state->running, 0, 0x20);
+        memset(&state->callbacks[0], 0, 8);
+        memset(&state->callbacks[1], 0, 8);
+        memset(&state->extra[0], 0, 8);
+        memset(&state->extra[1], 0, 8);
+        counts.p = state->counts;
+        counts.p[0] = 0;
+        counts.p[1] = 0;
+        counts.p[2] = 0;
+        counts.p[3] = 0;
+        counts.p[4] = 0;
+        counts.p[5] = 0;
+        state->unk3F8 = 0;
+    }
+    state->unk0++;
 }
 #pragma pop
 
@@ -10872,6 +10891,7 @@ s32 fn_802495F0(void) {
 }
 
 struct ThreadState80249608 { s32 w[5]; s32 state; };
+struct ThreadSub80249608 { u8 pad[0x10]; u8 arr[1]; };
 static inline s32 *ThreadStatePtr80249608(volatile s32 *p) { return (s32 *) ((volatile s32 *) p + 4); }
 static inline s32 ThreadStateState80249608(struct ThreadState80249608 *t) { return t->state; }
 static inline s32 ThreadStateAtInline80249608(u8 *h) { return M2C_FIELD(h, s32 *, 0x14); }
