@@ -12,16 +12,7 @@ typedef struct {
 
 extern const CopyVec3 lbl_803C9750;
 
-typedef struct {
-    Entry80097F10 dst[9];
-    u8 pad[0x4C];
-    CopyVec3 src[8];
-} Blob80097F10;
-
-Blob80097F10 lbl_803EAE60 = { { { { 1 } } }, { 1 }, {
-    { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 },
-    { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 }, { 1, 1, 1 },
-} };
+Entry80097F10 lbl_803EAE60[9] = { { { 1 } } };
 static u8 lbl_803EAF14[0x4C] = { 1 };
 static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
 static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
