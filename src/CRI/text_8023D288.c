@@ -8543,6 +8543,9 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus off
 M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
+static inline s32 HookCallbackArg80245390(HookCallback *cb) {
+    return cb->arg;
+}
 M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
@@ -8550,7 +8553,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     HookState *state;
     state = &lbl_80460E38;
     if (state->callbacks[0].fn != NULL) {
-        state->callbacks[0].fn(state->callbacks[0].arg);
+        state->callbacks[0].fn(HookCallbackArg80245390(&state->callbacks[0]));
         if (state->depth == 0) state->state = 1;
         state->depth = state->depth + 1;
     }
@@ -8561,7 +8564,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             if (state->state != 1) fn_80244E00(lbl_803CE0E0, state->state, 1);
             state->state = 0;
         }
-        state->callbacks[1].fn(state->callbacks[1].arg);
+        state->callbacks[1].fn(HookCallbackArg80245390(&state->callbacks[1]));
     }
 }
 #pragma use_lmw_stmw reset
