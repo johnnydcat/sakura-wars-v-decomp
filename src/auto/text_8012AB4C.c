@@ -14534,26 +14534,6 @@ extern "C" void *fn_8013C36C(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma inline all
-#pragma inline_max_size 1000
-#pragma cplusplus on
-static inline void CreateEffect_8013C420(void *arg0, s32 manager) {
-#pragma cplusplus reset
-void *fn_801C39F0(s32,s32,s32,s32,void*,void*,s32);
-f32 position[4] = {5000.0f,80.0f,0.0f,0.0f};
-s32 rotation[4] = {0,0xC000,0,0};
-s32 val;
-void *owner;
-void *effect;
-if(manager) val=M2C_FIELD(manager,s32*,0x88); else val=0;
-owner=M2C_FIELD(arg0,void**,0x2C);
-effect=fn_801C39F0(val,M2C_FIELD(owner,s32*,0x90),0,M2C_FIELD(owner,s32*,0x454),position,rotation,-1);
-M2C_FIELD(arg0,void**,0x3C)=effect;
-M2C_FIELD(arg0,s32*,0x34)=2;
-}
-#pragma pop
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma cplusplus on
