@@ -1236,6 +1236,14 @@ static inline void HookReportInvoke(void *report, void *message) {
 static inline HookCallback *BteCallback1(HookState *state) {
     return &state->callbacks[1];
 }
+static inline void HookCallback_InvokeAt(HookState *state, s32 idx) {
+    HookCallback *cb;
+    cb = &state->callbacks[idx];
+    cb->fn(cb->arg);
+}
+static inline void HookReportSetArg(ReportHookBte *rh, s32 arg) {
+    rh->arg = arg;
+}
 static inline void HookReportSlot(HookState *state, const u8 *message) {    void fn_80249920(s32, M2C_UNK, s32, s32);
     if (message == NULL) HookReportInvoke(&state->report, NULL);
     else {
@@ -8522,26 +8530,12 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void fn_80249920(s32, M2C_UNK, s32, s32);
     extern const u8 lbl_803CE0E0[440];
-    extern HookState lbl_80460E38;
     HookState *state = &lbl_80460E38;
 
-    if ((u32)arg1 > 5) {
-        const u8 *message = lbl_803CE0E0 + 0xE9;
-        if (message == NULL) lbl_80460E38.report.fn(lbl_80460E38.report.arg, NULL);
-        else {
-            fn_80249920((s32)lbl_80460E38.message, 0x100, (s32)message, 0xFF);
-            if (lbl_80460E38.report.fn) lbl_80460E38.report.fn(lbl_80460E38.report.arg, lbl_80460E38.message);
-        }
-    } else if ((u32)arg0 > 7) {
-        const u8 *message = lbl_803CE0E0 + 0x10B;
-        if (message == NULL) lbl_80460E38.report.fn(lbl_80460E38.report.arg, NULL);
-        else {
-            fn_80249920((s32)lbl_80460E38.message, 0x100, (s32)message, 0xFF);
-            if (lbl_80460E38.report.fn) lbl_80460E38.report.fn(lbl_80460E38.report.arg, lbl_80460E38.message);
-        }
-    } else {
+    if ((u32)arg1 > 5) HookReportSlot(state, lbl_803CE0E0 + 0xE9);
+    else if ((u32)arg0 > 7) HookReportSlot(state, lbl_803CE0E0 + 0x10B);
+    else {
         u32 off, a;
         struct {u8 *p;} slots;
         struct HookSlot *slot;
@@ -8549,14 +8543,7 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         slots.p = (u8 *)state + 0x128;
         off = (u32)arg1 * 0xC;
         slot = (struct HookSlot *)(slots.p + a + off);
-        if (slot->fn != 0) {
-            const u8 *message = lbl_803CE0E0 + 0x131;
-            if (message == NULL) lbl_80460E38.report.fn(lbl_80460E38.report.arg, NULL);
-            else {
-                fn_80249920((s32)lbl_80460E38.message, 0x100, (s32)message, 0xFF);
-                if (lbl_80460E38.report.fn) lbl_80460E38.report.fn(lbl_80460E38.report.arg, lbl_80460E38.message);
-            }
-        }
+        if (slot->fn != 0) HookReportSlot(state, lbl_803CE0E0 + 0x131);
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
         if (arg4 != 0) slot->unk8 = arg4;
