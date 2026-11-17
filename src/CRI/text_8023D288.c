@@ -8900,14 +8900,14 @@ void fn_80245CF0(void);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
-#pragma opt_propagation off
-#pragma peephole off
+#pragma opt_propagation on
+#pragma peephole 3
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state;
     struct { s32 *p; } counts;
 
-    state = &lbl_80460E38;
+    state = (HookState *)&lbl_80460E38.unk0;
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
         memset(&state->callbacks[0], 0, 8);
