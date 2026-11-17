@@ -6694,7 +6694,7 @@ void fn_80371F68(void *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus off
 void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0);
 #pragma cplusplus reset
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 #pragma push
 #pragma cplusplus off
 #pragma cplusplus reset
