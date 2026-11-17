@@ -4417,9 +4417,9 @@ typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEnt
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
-    SumEntry *entry;
     s32 i;
     s32 sum;
+    SumEntry *entry;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) {
@@ -10507,8 +10507,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
