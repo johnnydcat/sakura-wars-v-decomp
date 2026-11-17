@@ -6172,7 +6172,7 @@ void fn_80249CF4(void);
 void fn_80249CF4(void);
 #pragma cplusplus reset
 #pragma push
-#pragma opt_propagation off
+#pragma scheduling 750
 void fn_80249CF4(void) {
     extern f32 lbl_8046C500[];
     extern f32 lbl_8046C900[];
@@ -7030,21 +7030,40 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma cplusplus reset
 #pragma push
 #pragma opt_lifetimes off
+#pragma push
+#pragma opt_lifetimes off
+#pragma push
+#pragma opt_lifetimes off
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; s32 inner; s32 outer; s32 stride; s32 skip; s32 extra; u32 *dest; u32 *src; s32 i;
+ u32 a,b;
+ u32 word;
  inner=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
  stride=arg0[3]>>2;
  skip=stride*4;
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
  for(j=0;j<outer;j++) {
  for(i=0;i<inner;i++) {
- SwapPair8024B348(dest,*(u32 *)src);
- src+=stride;
- SwapPair8024B348(dest+2,*(u32 *)src);
- src+=stride;
- SwapPair8024B348(dest+4,*(u32 *)src);
- src+=stride;
- SwapPair8024B348(dest+6,*(u32 *)src);
+ word=*(u32 *)src;
+ a=__rlwimi((word>>8)&0xff00,word,0,0,7);
+ b=__rlwimi((word<<8)&0xff00,word,16,0,7);
+ dest[0]&=a|0x00ff00ff;
+ dest[1]&=b|0x00ff00ff;
+ src+=stride; word=*(u32 *)src;
+ a=__rlwimi((word>>8)&0xff00,word,0,0,7);
+ b=__rlwimi((word<<8)&0xff00,word,16,0,7);
+ dest[2]&=a|0x00ff00ff;
+ dest[3]&=b|0x00ff00ff;
+ src+=stride; word=*(u32 *)src;
+ a=__rlwimi((word>>8)&0xff00,word,0,0,7);
+ b=__rlwimi((word<<8)&0xff00,word,16,0,7);
+ dest[4]&=a|0x00ff00ff;
+ dest[5]&=b|0x00ff00ff;
+ src+=stride; word=*(u32 *)src;
+ a=__rlwimi((word>>8)&0xff00,word,0,0,7);
+ b=__rlwimi((word<<8)&0xff00,word,16,0,7);
+ dest[6]&=a|0x00ff00ff;
+ dest[7]&=b|0x00ff00ff;
  src+=stride;
  src-=skip; src++;
  dest+=16;
@@ -7066,7 +7085,18 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut);
 #pragma cplusplus off
 void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut);
 #pragma cplusplus reset
-void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
+#pragma use_lmw_stmw on
+#pragma global_optimizer on
+#pragma push
+#pragma opt_common_subs off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
+void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 * __restrict lut) {
+#pragma opt_lifetimes on
     struct P8024 { u8 *p; };
     struct {u8 *p;} src;
     s32 extra;
@@ -7076,35 +7106,37 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
     s32 inner;
     struct {s32 v;} outer;
     s32 stride;
-    u32 *dest;
+    u32 * __restrict dest;
+    s32 rowBytes;
+
+    rowBytes=arg1[1];
     stride = arg0[3];
     rowSkip.v = stride*3;
-    inner = arg1[1] / 4;
+    inner = rowBytes / 4;
     outer.v = arg1[2] / 4;
-    extra = (arg1[3] - arg1[1]) / 4;
+    extra = (arg1[3] - rowBytes) / 4;
     src.p = (u8 *) arg0[0];
     dest = (u32 *) arg1[0];
     for (j = 0; j < outer.v; j++) {
         for (i = 0; i < inner; i++) {
             struct P8024 r1,r2,r3;u8 *r4;
-            s32 a, b, c, d;
-#pragma opt_lifetimes on
+            u32 value, mask, d, c, b, a;
             a=lut[*src.p++]; b=lut[*src.p++]; c=lut[*src.p++]; d=lut[*src.p++];
-            dest[0] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            dest[1] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
+            value = dest[0]; mask = __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF; dest[0] = value & mask;
+            value = dest[1]; mask = __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF; dest[1] = value & mask;
             r1.p = src.p + stride;
             r2.p = r1.p + stride;
             r3.p = r2.p + stride;
             r4 = r3.p + stride;
             a=lut[r1.p[-4]]; b=lut[r1.p[-3]]; c=lut[r1.p[-2]]; d=lut[r1.p[-1]];
-            dest[2] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            dest[3] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
+            value = dest[2]; mask = __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF; dest[2] = value & mask;
+            value = dest[3]; mask = __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF; dest[3] = value & mask;
             a=lut[r2.p[-4]]; b=lut[r2.p[-3]]; c=lut[r2.p[-2]]; d=lut[r2.p[-1]];
-            dest[4] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            dest[5] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
+            value = dest[4]; mask = __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF; dest[4] = value & mask;
+            value = dest[5]; mask = __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF; dest[5] = value & mask;
             a=lut[r3.p[-4]]; b=lut[r3.p[-3]]; c=lut[r3.p[-2]]; d=lut[r3.p[-1]];
-            dest[6] &= __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF;
-            dest[7] &= __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF;
+            value = dest[6]; mask = __rlwimi(b<<8,a,24,0,7) | 0x00FF00FF; dest[6] = value & mask;
+            value = dest[7]; mask = __rlwimi(d<<8,c,24,0,7) | 0x00FF00FF; dest[7] = value & mask;
             r4 -= 4;
             src.p = r4 - stride * 4;
             src.p += 4;
@@ -7115,6 +7147,8 @@ void fn_8024B4D8(Arg8024B4D8 arg0, Arg8024B4D8 arg1, u8 *lut) {
         src.p += arg0[3] - arg1[1];
     }
 }
+#pragma pop
+#pragma use_lmw_stmw reset
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma push
@@ -7136,8 +7170,12 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
+#pragma scheduling 604
+#pragma scheduling 7400
+#pragma scheduling 745
 #pragma push
-#pragma scheduling 602
+#pragma opt_propagation off
+#pragma scheduling off
 void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  void fn_8024B4D8(Arg8024B4D8, Arg8024B4D8, u8 *);
  void fn_8024B348(Arg8024B4D8, Arg8024B4D8);
@@ -7152,7 +7190,7 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  *(volatile s32 *)&b[0]=b0; *(volatile s32 *)&b[1]=b1; *(volatile s32 *)&b[2]=b2; *(volatile s32 *)&b[3]=b3;
  if(mode==0) fn_8024B348(a,b); else fn_8024B4D8(a,b,(u8 *)mode);
 }
-#pragma pop
+#pragma scheduling 7400
 
 typedef struct PtrRef8024B788 { void *p; } PtrRef8024B788;
 #pragma push
