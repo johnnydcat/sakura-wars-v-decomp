@@ -8281,9 +8281,6 @@ static inline s32 UnitSlotValue_80192DD4(void *unit) {
     return 0;
 }
 typedef struct UnitSound_80192DD4 { s32 id; f32 volume; } UnitSound_80192DD4;
-static inline void UnitPlayVolume_80192DD4(void *manager, s32 id, s32 mode, const f32 *volume) {
-    fn_801A2CF0(manager, id, mode, *volume);
-}
 
 static inline void UnitPlayBgm_80192DD4(s32 *pos) {
     if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
@@ -23885,7 +23882,6 @@ struct V4 t1C0,t1B0,t1A0,t190,t180,t170,t160,t150,t140,t130,t120,t110;
 u32 tag;
 f32 opacity,distance,scale,offset,width,hitDistance;
 u8 *defaultHit,*defaultPlane;
-s32 queryType;
 u32 count;
 void *matrix;
 void *object,*hit,*resource;
@@ -23941,7 +23937,7 @@ if((M2C_FIELD(arg0,const u32*,0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  if(!M2C_FIELD(arg0,s32*,0x218)){fn_80174E6C(query,-1);return;}
 }
 scale=M2C_FIELD(arg0,f32*,0x1A4)*(M2C_FIELD(M2C_FIELD(arg0,void**,0x238),f32*,0x398)*M2C_FIELD(arg0,f32*,0x194));
-i=0;if(count){queryType=4;matrix=(u8*)arg0+0x150;defaultHit=lbl_8044AE5C;defaultPlane=lbl_803C3430;for(;i<count;i++){
+i=0;if(count){matrix=(u8*)arg0+0x150;defaultHit=lbl_8044AE5C;defaultPlane=lbl_803C3430;for(;i<count;i++){
  fn_801C8D28(arg0);
  if(!fn_800A8AD0(resource,&shape,i,matrix))continue;
  t1C0=V4_Add((struct V4*)&shape,(struct V4*)&shape.e);
@@ -23949,7 +23945,7 @@ i=0;if(count){queryType=4;matrix=(u8*)arg0+0x150;defaultHit=lbl_8044AE5C;default
  t1A0=V4_Scale((struct V4*)arg2,lbl_80573680);
  t1B0=V4_Sub(&center,&t1A0);V4_CopyFloats(&ray[0],&t1B0);
  t190=V4_Scale((struct V4*)arg2,lbl_80573680+distance);V4_CopyFloats(&ray[1],&t190);
- *(struct V4*)query=ray[0];*(struct V4*)(query+16)=ray[1];M2C_FIELD(query,s32*,0x40)=queryType;fn_8006063C(query+0x4C,query);
+ *(struct V4*)query=ray[0];*(struct V4*)(query+16)=ray[1];M2C_FIELD(query,s32*,0x40)=4;fn_8006063C(query+0x4C,query);
  hit=0;
  if(M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  if(!(s8)lbl_8056FFF0){fn_80061720(lbl_8044AE5C);__register_global_object(lbl_8044AE5C,fn_80060C20,lbl_8044AE50);lbl_8056FFF0=1;}
@@ -23975,7 +23971,7 @@ i=0;if(count){queryType=4;matrix=(u8*)arg0+0x150;defaultHit=lbl_8044AE5C;default
  fn_803A0ED0(&color,lbl_803C4948,(s32)arg3,opacity*((distance-offset)/distance));
  color.w*=scale;
  red=(s32)(lbl_80573688*color.x);green=(s32)(lbl_80573688*color.y);alpha=(s32)(lbl_80573688*color.w);blue=(s32)(lbl_80573688*color.z);
-rg=(u8)red;rg=(rg&~0xFF00)|((green<<8)&0xFF00);ba=(blue<<16)&0xFF0000;ba=(alpha<<24)|(ba&~0xFF000000);packed=ba|rg;
+rg=(u8)red;rg=(rg&~0xFF00)|((green<<8)&0xFF00);packed=(blue<<16)&0xFF0000;packed=(alpha<<24)|(packed&~0xFF000000);packed|=rg;
  t170=V4_Add((struct V4*)hit,(struct V4*)((u8*)hit+0x10));V4_CopyFloats(&plane[0],&t170);
 {
  f32 dw,dz,dy,dx,sw,sz,sy,sx,nw;
@@ -24000,7 +23996,7 @@ rg=(u8)red;rg=(rg&~0xFF00)|((green<<8)&0xFF00);ba=(blue<<16)&0xFF0000;ba=(alpha<
  t130=V4_Sub(&point,&diagonal1);V4_CopyFloats(&vertex,&t130);vertices[6]=vertex.x;vertices[7]=vertex.y;vertices[8]=vertex.z;((u32*)vertices)[11]=packed;
  t120=V4_Add(&end,&diagonal1);V4_CopyFloats(&vertex,&t120);vertices[12]=vertex.x;vertices[13]=vertex.y;vertices[14]=vertex.z;((u32*)vertices)[17]=packed;
  t110=V4_Add(&end,&diagonal2);V4_CopyFloats(&vertex,&t110);vertices[18]=vertex.x;vertices[19]=vertex.y;vertices[20]=vertex.z;((u32*)vertices)[23]=packed;
- fn_8036E6F8(vertices,queryType,queryType);
+ fn_8036E6F8(vertices,4,4);
 }
 }
 fn_80174E6C(query,-1);
