@@ -550,7 +550,6 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-u8 lbl_804AA480[1872]={0};
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -2072,6 +2071,7 @@ void fn_802D0BC0(void) {
     void fn_802D0B60(void);
     void BTM_VendorSpecificCommand(u16, u8, void *, void (*)(void));
     extern u8 lbl_80419158[];
+    extern u8 lbl_80419240[8];
     extern s32 __OSInIPL;
     extern u8 lbl_805703B4;
     extern s32 lbl_805703C8;
@@ -2080,7 +2080,7 @@ void fn_802D0BC0(void) {
  u32 lo, hi, lo2, hi2;
 
     WUD_DEBUGPrint((s32)(lbl_80419158 + 0x938));
-    t = lbl_80419158 + 0xE8;
+    t = lbl_80419240;
     
  lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
  lo = (lo2 << 8) + t[1]; hi = (hi2 << 8) + t[5];
@@ -2543,8 +2543,8 @@ void fn_802D1B90(s32 arg0) {
 #pragma pool_data on
 #pragma pool_data on
 #pragma pool_data on
-#pragma scheduling 750
 void fn_802D1BD0(u32 arg0, u8 *arg1) {
+#pragma opt_lifetimes off
     void WUD_DEBUGPrint(s32, ...);
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -2706,6 +2706,7 @@ reject5:
 #pragma global_optimizer reset
 #pragma optimization_level reset
 }
+#pragma opt_lifetimes reset
 #pragma scheduling reset
 void fn_802D2130(s32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_805703D6, lbl_805703D7;
