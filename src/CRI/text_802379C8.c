@@ -3530,6 +3530,9 @@ void fn_80238790(f32 *in, f32 *c, f32 *out);
 #pragma cplusplus off
 void fn_80238790(f32 *in, f32 *c, f32 *out);
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation on
+#pragma opt_lifetimes off
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *base = c;
     f32 *lo = out;
@@ -3571,6 +3574,7 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     out[48] = -total;
 #undef DOT32
 }
+#pragma pop
 #pragma pop
 
 #pragma cplusplus off
