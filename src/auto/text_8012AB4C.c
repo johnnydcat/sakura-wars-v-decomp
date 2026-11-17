@@ -15917,7 +15917,6 @@ static inline s32 UnitSlotValue2_8013E914(void *obj) {
 }
 #pragma push
 #pragma dont_inline off
-#pragma scheduling 601
 extern "C" void fn_8013E914(void *arg0) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF88;
