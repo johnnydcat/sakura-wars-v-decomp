@@ -82,8 +82,8 @@ void *fn_80205688(void *arg0, M2C_UNK arg1) {
       return arg0;
   }
 
-  #pragma opt_common_subs off
-  #pragma opt_propagation off
+  #pragma opt_common_subs on
+#pragma opt_propagation on
 s32 fn_802057B0(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
     void *fn_803ACD98(void *, char *, s32, s32);
@@ -93,6 +93,8 @@ s32 fn_802057B0(void *arg0) {
     extern const f32 lbl_8057490C, lbl_80574910;
     s32 len;
     char *str;
+    s32 z;
+    s32 neg;
 
     M2C_FIELD(arg0, f32 *, 0x94) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0x98) = lbl_80574910;
@@ -138,20 +140,22 @@ s32 fn_802057B0(void *arg0) {
     } else {
         M2C_FIELD(arg0, void **, 0xBC) = NULL;
     }
+    neg = -1;
     M2C_FIELD(arg0, f32 *, 0xC4) = lbl_8057490C;
-    M2C_FIELD(arg0, s32 *, 0xC8) = -1;
-    M2C_FIELD(arg0, s32 *, 0xC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xEC) = 0;
+    z = 0;
+    M2C_FIELD(arg0, s32 *, 0xC8) = neg;
+    M2C_FIELD(arg0, s32 *, 0xC0) = z;
+    M2C_FIELD(arg0, s32 *, 0xD4) = z;
+    M2C_FIELD(arg0, s32 *, 0xD8) = z;
+    M2C_FIELD(arg0, s32 *, 0xDC) = z;
+    M2C_FIELD(arg0, s32 *, 0xE0) = z;
+    M2C_FIELD(arg0, s32 *, 0xE4) = z;
+    M2C_FIELD(arg0, s32 *, 0xE8) = z;
+    M2C_FIELD(arg0, s32 *, 0xEC) = z;
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
-    return M2C_FIELD(arg0,s32*,0x104);
+    M2C_FIELD(arg0, s32 *, 0x104) = z;
+    return z;
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
@@ -794,12 +798,11 @@ extern "C" void fn_80207050(void *arg0) {
     extern void *lbl_8056FC10;
     extern const u8 lbl_803C92E8[176];
     typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
-    s32 i23;
-Variant v1, v2, v;
+    Variant v1, v2, v;
     void *p29, *p30;
-    s32 n, i28, i25, i27, i24, i31, value, count;
+    s32 n, i28, i25, i27, i24, i23, i26, i31, value, count;
 void *a24p,*a28p,*a2cp,*a30p;
-    s32 blocked,disallow; s32 i26;
+    s32 blocked,disallow;
     f32 fn_8009195C(void);s32 fn_80011CDC(s32);s32 fn_800160C8(void);
     s32 menuB,menuA,param;
     void *a34;
@@ -839,7 +842,7 @@ extern const f32 lbl_80574920;
     else if (v1.type == 1) value = (s32) v1.value.f;
     else value = 0;
     i26 = 0;
-    if (0 == value) {
+    if (value == 0) {
         if ((u32)__cvt_fp2unsigned(lbl_80574930 * (M2C_FIELD(arg0, f32 *, 0x94) * M2C_FIELD(arg0, f32 *, 0x98))) == 0xff) i26 = 1;
     }
     if (&v1.obj != NULL && (ref=v1.obj) != NULL) {
@@ -1251,8 +1254,8 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  s32 i;
  void *self;
  s32 active[4];
- const u8 *message;
  s32 count;
+ const u8 *message;
  u32 id;
  s32 script;
  Pair src;
