@@ -4983,7 +4983,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -8424,30 +8424,19 @@ s32 fn_80245058();
 #pragma cplusplus reset
 #pragma push
 #pragma opt_lifetimes off
-#pragma push
-#pragma opt_lifetimes off
-#pragma opt_common_subs off
+#pragma opt_propagation off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
-struct HookSlot *slot;
-s32 i;
-s32 remaining;
-if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
-slot=state->slots[0];
-slot+=arg0*6;
-for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
-if(slot->fn==0) {
-slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
-if(arg3) slot->unk8=(s32)arg3;
-else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
-break;
-}
-}
-if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
+struct HookSlot *slot; s32 i; s32 off; struct HookSlot *base;
+if ((u32)arg0>7) { HookReport2(state,lbl_803CE0E0+0x47); return -1; }
+base=state->slots[0]; off=arg0*6;
+for(i=0, slot=base+off;i<6;i++) { if(slot->fn==0) { slot->fn=(s32(*)(s32))arg1; slot->arg=arg2;
+    if(arg3) slot->unk8=(s32)arg3; else slot->unk8=(s32)(lbl_803CE0E0+0x6d); break; } slot++; }
+if(i==6) { HookReport2(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
-#pragma pop
+#pragma opt_propagation reset
 
 #pragma use_lmw_stmw reset
 
