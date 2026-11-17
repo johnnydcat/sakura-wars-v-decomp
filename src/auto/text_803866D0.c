@@ -3695,15 +3695,15 @@ typedef void Ret8038D124;
 #pragma use_lmw_stmw on
 #pragma push
 #pragma scheduling 601
-void fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
+Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-s32 mode = 0;
-u32 type = M2C_FIELD(arg0,u32*,0)>>28;
-lbl_80570AF0 = type;
+s32 mode=0;
+u32 type;
+lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -9906,6 +9906,15 @@ s32 fn_8039A03C(void *arg0, void *arg1) {
     return temp_r31;
 }
 
+static inline void Pos3f_8039A08C(f32 x, f32 y, f32 z) {
+    *(volatile f32 *)0xCC008000 = x;
+    *(volatile f32 *)0xCC008000 = y;
+    *(volatile f32 *)0xCC008000 = z;
+}
+static inline void Tex2f_8039A08C(f32 s, f32 t) {
+    *(volatile f32 *)0xCC008000 = s;
+    *(volatile f32 *)0xCC008000 = t;
+}
 #pragma dont_inline on
 void fn_8039A08C(s32 color) {
 #pragma dont_inline on
@@ -12888,9 +12897,9 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
   union {u32 i; f32 f;} swap1;
   f32 temp2;
   union {u32 i; f32 f;} swap2;
-  f32 s;
-  f32 *arg0;
   f32 t;
+  f32 *arg0;
+  f32 s;
   u64 bits;
   s32 *curves;
   f32 *values;
@@ -21309,7 +21318,7 @@ fn_8037EDD0((s32)(attrs-shift2),(s32)attrs,out-attrs);
 out-=shift2;attrsize.value-=shift2;totalsize.value-=shift2;tail-=shift2;childsize-=shift2;
 }
 fn_803AEBE8((void*)arg0,tail,childsize,childlen);
-tag=(totallen-1)|tag;
+tag|=totallen-1;
 *(u8*)arg1=tag|((attrlen-1)<<2);
 fn_803AEBE8((void*)arg0,sizepos,attrsize.value,attrlen);
 fn_803AEBE8((void*)arg0,endpos,totalsize.value,totallen);
