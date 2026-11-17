@@ -9709,17 +9709,15 @@ static inline void ClearTail_802559F8(s64 *p) {
 #pragma cplusplus off
 s32 fn_802559F8(void *arg0);
 #pragma cplusplus reset
-#pragma scheduling 750
 #pragma use_lmw_stmw on
-#pragma scheduling 750
 #pragma push
 #pragma opt_lifetimes off
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
     s32 h0, h1, h2, h3, h4, h5;
-    s64 *a;
     CriZeroSub559F8 *b;
+    s64 *a;
     u8 *desc;
     s32 i;
 CreateFn create;
