@@ -327,26 +327,6 @@ static inline void *Actor_SwapMotion(void *p, s32 id) {
     M2C_FIELD(p, void **, 0x1BC) = next;
     return M2C_FIELD(p, void **, 0x1BC);
 }
-
-#pragma push
-#pragma always_inline on
-static inline void Actor_SetMotion1148(void *p, s32 id) {
-    void *table;
-    void *next;
-    u32 index;
-    void *list = M2C_FIELD(p, void **, 0x21C);
-    M2C_FIELD(p, void **, 0x1C0) = M2C_FIELD(p, void **, 0x1BC);
-    if (list == NULL) next = NULL;
-    else {
-        index = fn_801B2D10(p, id);
-        table = M2C_FIELD(p, void **, 0x21C);
-        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
-        else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
-    }
-    M2C_FIELD(p, void **, 0x1BC) = next;
-}
-#pragma pop
-
 static inline void *Actor_MotionRes(void *p, s32 id) {
     void *table;
     void *entry;
