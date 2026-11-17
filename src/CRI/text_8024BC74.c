@@ -8,6 +8,20 @@ extern u8 lbl_8046E740[];
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 
+static inline void CriInitEntries56080(void *arg0, s32 mode) {
+    CriEntries56080 entries;
+    s32 height;
+    s32 width;
+
+    entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
+    height = M2C_FIELD(arg0, s16 *, 0xC0E);
+    width = M2C_FIELD(arg0, s16 *, 0xC0C);
+    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
+    entries.p[1] = width;
+    entries.p[3] = width;
+    entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
+}
+
 typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
 
@@ -6323,7 +6337,7 @@ s32 fn_8024F868(void *arg0) {
  frame=h*((w+31)/32*32)+(h/2)*((w/2+31)/32*32)*2+32;
  size=count*frame;extra=frame*2;
  }
- extra=a-(-extra); size=(u32)extra+(u32)size; size+=e;
+ extra=a-(-extra); size=(u32)extra+(u32)size; extra=e; size+=extra;
  sum2=b; sum2=(s32)sum2+c; sum2=d-(-(s32)sum2);
  size=(u32)sum2+(u32)size;
  size=(u32)f+(u32)size;
@@ -9706,8 +9720,7 @@ s32 fn_802559F8(void *arg0) {
     s64 *a;
     CriZeroSub559F8 *b;
     u8 *desc;
-    s32 i;
-    struct {s32 n;} index;
+    s32 i, j;
     CreateFn create;
     s32 size, flags, handle;
 
@@ -9719,9 +9732,9 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 17; i++) {
         b->pre[i] = 0;
     }
-    for (index.n = 0; index.n < 2; index.n++) {
+    for (j = 0; j < 2; j++) {
         for (i = 0; i < 17; i++) {
-            b->arr[index.n * 17 + i] = 0;
+            b->arr[j * 17 + i] = 0;
         }
     }
     create = M2C_FIELD(arg0, CreateFn *, 0xD3C);
@@ -12870,7 +12883,7 @@ a+=stride; b+=stride; out+=2;
 } break; }
 case 3: { u32 b0,a1,b1,a0,b2; struct {u32 value;} a2; a-=3; b-=3; for(i=0;i<8;i++) {
 a1=*(u32*)(a+4); b1=*(u32*)(b+4);
-a2.value=*(u32*)(a+8); a0=*(u32*)a; b0=*(u32*)b; b2=*(u32*)(b+8);
+a0=*(u32*)a; b0=*(u32*)b; a2.value=*(u32*)(a+8); b2=*(u32*)(b+8);
 a0=(a0<<24)|(a1>>8); b0=(b0<<24)|(b1>>8);
 a2.value=(a1<<24)|(a2.value>>8); b2=(b1<<24)|(b2>>8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a2.value,b2);
@@ -13054,8 +13067,9 @@ void fn_8025AF9C(void *arg0) {
     b=M2C_FIELD(arg0,u8**,0x28);
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
-    for(count=8;count>0;count--) {
-        s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
+    for(count=0;count<8;count++) {
+        s32 prev,cur,p1,p2,p3,p4,p5,p6,p7;
+        u32 p0;
         s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
@@ -13119,7 +13133,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(((BaseB0 *)lbl_80472390)[0].first);
+    fn_8025C3FC((s32 *)&((BaseB0 *)base)->first[0]);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
