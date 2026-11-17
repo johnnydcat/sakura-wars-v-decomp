@@ -628,8 +628,7 @@ void fn_802AB7A0(s32 arg0) {
 #pragma optimization_level 2
 #pragma optimization_level 2
 #pragma push
-#pragma optimization_level 4
-#pragma opt_unroll_loops off
+#pragma optimization_level 2
 #pragma cplusplus on
 extern "C" void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct {
