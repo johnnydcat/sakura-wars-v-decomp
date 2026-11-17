@@ -3,9 +3,9 @@
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void ClearRingGap6F54(s16 *ring,s32 start,s32 end) {
+static inline void ClearRingGap6F54(s16 *ring,s32 end,s32 start) {
     s32 i;
-    for(i=++start;i<end;i++) ring[2*(i%64)]=-1;
+    for(i=start+1;i<end;i++) ring[2*(i%64)]=-1;
 }
 #pragma pop
 
