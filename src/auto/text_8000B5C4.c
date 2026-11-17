@@ -19389,6 +19389,8 @@ s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
         return 0;
     }
     return 1;
+#pragma global_optimizer reset
+#pragma cplusplus reset
 }
 #pragma dont_inline on
 f32 fn_800303C4(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
@@ -45697,7 +45699,6 @@ static inline void GetTextPos6E780(void *self, s32 *x, s32 *y) {
  *y=M2C_FIELD(w,s32*,0x1c);
 }
 #pragma opt_lifetimes off
-#pragma global_optimizer off
 void fn_8006E780(void *arg0) {
  extern char lbl_803E7708[];
  extern s32 lbl_805709A0;
