@@ -8369,7 +8369,7 @@ if(fn_800B379C(arg0,lbl_8056FE64))goto error;
 {s32 result=lbl_8056FE64;
 if(result==-6)goto state20;
 if(result<-6){switch(result){case -12:goto state40;default:goto out;}}
-else{switch(result){case 0:goto state20;default:goto out;}}}
+else{if(result==0)goto state20;else return;}}
 case 20:
 state20:
 M2C_FIELD(arg0,s32*,0x3C)=20;
@@ -8532,6 +8532,7 @@ break;
 out:
 ;
 }
+#pragma optimization_level 3
 #pragma pop
 
 #pragma opt_common_subs off
@@ -10499,8 +10500,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -13226,8 +13227,8 @@ M2C_FIELD(arg0,f32*,0x34)=lbl_80571E80;
 M2C_FIELD(arg0,u32*,0x40)=packed;
 fn_800BBADC(arg0,M2C_FIELD(arg0,f32*,0x34));
 d=fn_800B0ADC(table,index,9,lbl_80571E40);
-flags=M2C_FIELD(arg0,u32*,4);
-M2C_FIELD(arg0,f32*,0x54)=d;M2C_FIELD(arg0,u32*,4)=flags|0x4000;
+flags=M2C_FIELD(arg0,u32*,4)|0x4000;
+M2C_FIELD(arg0,f32*,0x54)=d;M2C_FIELD(arg0,u32*,4)=flags;
 M2C_FIELD(arg0,f32*,0x38)=fn_800B0ADC(table,index,10,lbl_80571E40);
 fn_800BBAA4(arg0,fn_800B0ADC(table,index,11,lbl_80571E40));
 M2C_FIELD(arg0,u8*,0x49)=fn_800B0A58(table,index,12,0);
