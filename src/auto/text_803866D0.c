@@ -1,8 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
 
-const f64 lbl_80575998 = 4503599627370496.0;
-
 typedef u16 *E594Arg;
 
 
