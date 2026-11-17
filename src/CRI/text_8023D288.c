@@ -4278,11 +4278,13 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     W8023ED88 *p;
+    volatile W8023ED88 *vp;
     volatile W8023ED88 t;
 
     p = (W8023ED88 *)lbl_804552B8;
+    vp = (volatile W8023ED88 *)p;
 #pragma peephole off
-    t = *p;
+    t = *vp;
 #pragma peephole on
     *p = t;
     memset(lbl_80456278, 0, 0x100);
@@ -8891,7 +8893,7 @@ void fn_80245CF0(void);
 #pragma cplusplus reset
 #pragma opt_propagation on
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma peephole off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
@@ -8900,12 +8902,13 @@ void fn_80245CF0(void);
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma opt_propagation on
-#pragma peephole 3
+#pragma peephole off
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = &lbl_80460E38;
+    HookState *state;
     struct { s32 *p; } counts;
 
+    state = &lbl_80460E38;
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
         memset(&state->callbacks[0], 0, 8);
