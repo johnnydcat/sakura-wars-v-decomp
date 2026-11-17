@@ -1,14 +1,5 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void InitSendsA710(f32 *pos, f32 *scale, f32 p0, f32 p2, f32 p1, f32 s0, f32 s2, f32 s1, f32 s3) {
- extern const f32 lbl_80575040, lbl_80575044;
- pos[0]=p0;pos[1]=p1;pos[2]=p2;
- scale[0]=s0;scale[1]=s1;scale[2]=s2;scale[3]=s3;
-}
-#pragma pop
 
 typedef const void *Arg8029D000;
 static inline void ClearWords8029F3C0(s32 *p) {
@@ -1031,13 +1022,13 @@ void fn_8029A710(void *arg0, s32 arg1) {
     mode.v = M2C_FIELD(arg0, u8 *, 0x3C);
     f24 = lbl_80575040;
     f24 += M2C_FIELD(arg0, f32 *, 0x60);
-    pos[0] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x64);
-    pos[1] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x68);
-    pos[2] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x6C);
-    scale[0] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x70);
-    scale[1] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x74);
-    scale[2] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x78);
-    scale[3] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x7C);
+    pos[0] = lbl_80575040; pos[0] += M2C_FIELD(arg0, f32 *, 0x64);
+    pos[1] = lbl_80575040; pos[1] += M2C_FIELD(arg0, f32 *, 0x68);
+    pos[2] = lbl_80575040; pos[2] += M2C_FIELD(arg0, f32 *, 0x6C);
+    scale[0] = lbl_80575044; scale[0] *= M2C_FIELD(arg0, f32 *, 0x70);
+    scale[1] = lbl_80575044; scale[1] *= M2C_FIELD(arg0, f32 *, 0x74);
+    scale[2] = lbl_80575044; scale[2] *= M2C_FIELD(arg0, f32 *, 0x78);
+    scale[3] = lbl_80575044; scale[3] *= M2C_FIELD(arg0, f32 *, 0x7C);
     if (arg1 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
             max = M2C_FIELD(arg0, s32 *, 0x8C);
