@@ -20,14 +20,14 @@ extern const CopyVec3 lbl_803C9750;
 
 Entry80097F10 lbl_803EAE60[9] = { { { 1 } } };
 static u8 lbl_803EAF14[0x4C] = { 1 };
-__declspec(section ".data") static const CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
-__declspec(section ".data") static const CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
-__declspec(section ".data") static const CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
-__declspec(section ".data") static const CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
-__declspec(section ".data") static const CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
-__declspec(section ".data") static const CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
-__declspec(section ".data") static const CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
-__declspec(section ".data") static const CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
+static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
 void fn_80097F10(void) {
