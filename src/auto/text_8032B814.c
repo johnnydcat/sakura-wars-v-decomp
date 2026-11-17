@@ -467,7 +467,6 @@ extern "C" void fn_8032BD70(void *arg0) {
 #pragma opt_lifetimes on
 #pragma push
 #pragma opt_lifetimes off
-static inline void InitRect8032C490(Rect32 *r, f32 x) { f32 z=lbl_803D84A0[0]; r->l=x; r->t=z; r->r=z; r->b=z; }
 extern "C" s32 fn_8032C490(f32 *arg0,void *writer,u16 *start,s32 count,u8 *overflow,f32 limit) {
 Rect32 *out=(Rect32 *)arg0;
 Context32 ctx={writer,start,0,0,0};
