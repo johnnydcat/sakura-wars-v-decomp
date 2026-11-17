@@ -3333,7 +3333,6 @@ s32 fn_801E6AE8(void *arg0) {
 
 #pragma push
 #pragma scheduling 750
-#pragma global_optimizer off
 s32 fn_801E6AF0(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     typedef struct { u8 pad[0x438]; f32 c0[4][4]; f32 c2[7][4]; f32 c1[6][4]; f32 c3[11][4]; f32 c4[4]; f32 c5[6][4]; } Tbl;
     s32 fn_801E7ABC(void *);
