@@ -703,10 +703,10 @@ static inline BOOL Actor_IsKind(void *arg0, s32 kind) {
 
 static inline void *GetTableEntry40C68(void *list, u32 index) {
     void **table = M2C_FIELD(list, void ***, 0x38);
-    if (table != NULL && index < M2C_FIELD(list, u32 *, 0x3C)) {
-        return table[index];
+    if (table == NULL || index >= M2C_FIELD(list, u32 *, 0x3C)) {
+        return NULL;
     }
-    return NULL;
+    return table[index];
 }
 
 static inline s32 GetListEntry(s32 *items, u32 count, s32 index) {
