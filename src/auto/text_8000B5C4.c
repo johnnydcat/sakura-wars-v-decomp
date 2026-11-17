@@ -34861,9 +34861,10 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern void *lbl_803E6AB8[];
     extern const f32 lbl_805715A0;
     s32 count;
+    s32 total;
     u32 end;
     u32 start;
-#define HDR(off) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u32 *, off)
+#define HDR(off) M2C_FIELD(M2C_FIELD(arg0, const u8 **, 0x2C), u32 *, off)
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, void **, 4) = lbl_803E6AB8;
@@ -40364,16 +40365,6 @@ static inline void QuatSet_61D18(Quat_61D18 *dst, Quat_61D18 q) {
     dst->w = q.w;
 }
 #pragma scheduling off
-typedef struct {
-    u8 pad0[0x60];
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-    u8 pad1[8];
-    s32 id;
-} Trans;
-
 void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
     struct Quat sp18;
