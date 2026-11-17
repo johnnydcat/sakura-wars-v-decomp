@@ -15963,16 +15963,6 @@ extern const f32 lbl_80572710;
 extern const f32 lbl_805726D0, lbl_805726DC;
 /* The actor's placement tail: keep the previous rotation, zero the offset and
    mark the transform dirty. */
-static inline void ResetPlacementValues80108E04(void *p, s32 rotation, s32 zero) {
-    u32 a, b;
-    a = M2C_FIELD(p, u32 *, 0xA4) | 0x2000000;
-    b = M2C_FIELD(p, u32 *, 0xB0) | 0x40;
-    M2C_FIELD(p, s32 *, 0xEC) = zero;
-    M2C_FIELD(p, s32 *, 0xF0) = rotation;
-    M2C_FIELD(p, s32 *, 0xF4) = zero;
-    M2C_FIELD(p, u32 *, 0xA4) = a;
-    M2C_FIELD(p, u32 *, 0xB0) = b;
-}
 static inline void ResetPlacement80108E04(void *p) {
     u32 a, b;
     a = M2C_FIELD(p, u32 *, 0xA4) | 0x2000000;
@@ -16368,7 +16358,7 @@ M2C_FIELD(p,f32*,0xBC)=work.position.x;
 M2C_FIELD(p,f32*,0xC0)=work.position.y;
 M2C_FIELD(p,f32*,0xC4)=work.position.z;
 M2C_FIELD(p,f32*,0xC8)=work.position.w;
-ResetPlacementValues80108E04(p,0xC000,0);
+ResetPlacement80108E04(p);
 }
 p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,3,0);
 if(p && M2C_FIELD(arg0,s32*,0xF4)){
@@ -16381,7 +16371,7 @@ M2C_FIELD(p,f32*,0xBC)=work.position.x;
 M2C_FIELD(p,f32*,0xC0)=work.position.y;
 M2C_FIELD(p,f32*,0xC4)=work.position.z;
 M2C_FIELD(p,f32*,0xC8)=work.position.w;
-ResetPlacementValues80108E04(p,0xC000,0);
+ResetPlacement80108E04(p);
 }
 p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,6,0);
 if(p && M2C_FIELD(arg0,s32*,0xF8)){
@@ -16394,7 +16384,7 @@ M2C_FIELD(p,f32*,0xBC)=work.position.x;
 M2C_FIELD(p,f32*,0xC0)=work.position.y;
 M2C_FIELD(p,f32*,0xC4)=work.position.z;
 M2C_FIELD(p,f32*,0xC8)=work.position.w;
-ResetPlacementValues80108E04(p,0xC000,0);
+ResetPlacement80108E04(p);
 }
 M2C_FIELD(arg0,s32*,0x3C)=0;
 M2C_FIELD(arg0,s32*,0x34)=8;
@@ -16408,10 +16398,10 @@ break;
             res2=0;
             if(fn_801CC084(M2C_FIELD(p,s32*,0x94))==1 || fn_801CC084(M2C_FIELD(p,s32*,0x94))==2)res2=1;
             if(res2){
-                p=*(void**)r27;
-                if(M2C_FIELD(p,u32*,0x454)==3){
-                    fn_801AF86C((s32)effect2,M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),s32*,0x90),M2C_FIELD(p,s32*,0x90),lbl_805726D0);
-                    M2C_FIELD(p,u32*,0xA4)|=0x8000;
+                res2=*(s32*)r27;
+                if(M2C_FIELD((void*)res2,u32*,0x454)==3){
+                    fn_801AF86C((s32)effect2,M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),s32*,0x90),M2C_FIELD((void*)res2,s32*,0x90),lbl_805726D0);
+                    M2C_FIELD((void*)res2,u32*,0xA4)|=0x8000;
                     res=1;
                 }
             }
