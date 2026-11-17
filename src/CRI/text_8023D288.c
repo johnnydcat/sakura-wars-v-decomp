@@ -4286,8 +4286,8 @@ u8 *fn_8023ED88(void) {
     volatile W8023ED88 t;
     W8023ED88 *p;
 
-    t = *(volatile W8023ED88 *)lbl_804552B8;
     p = (W8023ED88 *)lbl_804552B8;
+    t = *p;
     *p = t;
 #pragma peephole on
     memset(lbl_80456278, 0, 0x100);
@@ -8293,6 +8293,12 @@ M2C_UNK fn_80244D08(void);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus reset
 M2C_UNK fn_80244D08(void) {
  extern HookState lbl_80460E38;
  HookState *state = &lbl_80460E38;
@@ -8302,7 +8308,6 @@ M2C_UNK fn_80244D08(void) {
  return state->depth++;
  }
 }
-#pragma pop
 #pragma opt_propagation reset
 #pragma pop
 #pragma opt_propagation reset
@@ -10652,6 +10657,7 @@ void fn_80249358(void) {
     ((M2C_UNK (*)())fn_80245764)();
 }
 
+static volatile s32 lbl_80462198[0x2000];
 s32 OSCreateThread(void *, void *, s32, void *, s32, s32, s32);
 static inline void CriCreateThread4935C(void *th, void *fn, u8 *stackEnd, s32 size, s32 prio) {
     OSCreateThread(th, fn, 0, stackEnd, size, prio, 1);
