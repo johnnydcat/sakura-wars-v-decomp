@@ -1799,8 +1799,7 @@ extern S8044E4F0 lbl_8044E4F0;
 #pragma optimization_level 4
 #pragma push
 #pragma opt_common_subs reset
- #pragma global_optimizer off
- #pragma scheduling 7400
+#pragma opt_address_propagation off
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
@@ -1850,13 +1849,10 @@ void fn_8022B988(void);
 #pragma optimization_level 3
 #pragma peephole on
 void fn_802299FC(void) {
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
-    struct { S8044E4F0 *p; } base;
 
-    base.p = p;
-    if (--M2C_FIELD(base.p, s32 *, 0) == 0) {
+    if (--p->count == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -2179,7 +2175,7 @@ s32 fn_8022BC30(s32,s32,s32);
     struct { s32 value; } temp_r8_5;
     struct { s32 value; } temp_r8_6;
     s32 var_r31;
-    s32 temp_r29;
+    register s32 temp_r29;
     s32 var_r3;
     s32 var_r3_2;
     s32 var_r3_3;
@@ -3822,7 +3818,8 @@ void fn_8022D6A8(void *arg0) {
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
  M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
- if(range.size<=0){
+ n=range.size;
+ if(n<=0){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
@@ -3831,7 +3828,8 @@ void fn_8022D6A8(void *arg0) {
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
-  if(range.size<0x10){
+  n=range.size;
+  if(n<0x10){
    M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
