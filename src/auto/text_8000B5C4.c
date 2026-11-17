@@ -6504,9 +6504,9 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     s32 sprintf(char *,const char *,...);
     extern char lbl_803B6F6C[];
     extern const f32 lbl_80570E4C,lbl_80570E5C;
-    s32 i = 0;
+    f32 s;
     if(fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==5 || fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==0)
-        fn_80013BF8((void*)arg0,i);
+        fn_80013BF8((void*)arg0,0);
     sprintf((char*)arg0+0x698,(char*)lbl_803B6F6C+0x61,arg1,arg2);
     if(arg4) fn_8022CFE0(M2C_FIELD(arg0,s32*,0x680),(u8*)arg0+0x698);
     else fn_80230050(M2C_FIELD(arg0,s32*,0x680),(u8*)arg0+0x698);
@@ -6518,10 +6518,8 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),0,-128);
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),1,-128);
     }
-    M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
-    M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
-    fn_80013D00((s32)arg0,i,lbl_80570E4C);
-    return i;
+    fn_80013D00((s32)arg0,0,(s=M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C,M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C,s));
+    return 0;
 }
 #pragma opt_propagation reset
 #pragma scheduling reset
@@ -42997,6 +42995,7 @@ void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
 #pragma optimization_level 2
 #pragma dont_inline off
 #pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_80067EE0(void *arg0,s32 arg1) {
 typedef struct Entry80067EE0 { const u8 *name; s32 value; s32 one; } Entry80067EE0;
 extern u8 lbl_8043BA68[192];
