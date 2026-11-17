@@ -13299,12 +13299,12 @@ void fn_8039F828(f32 *m, const f32 *q) {
     two = lbl_80575BD0;
     y = vq[1];
     z = vq[2];
-    w = vq[3];
     x2 = two * x;
     y2 = two * y;
+    w = vq[3];
+    zero = lbl_80575BCC;
     z2 = two * z;
     w2 = two * w;
-    zero = lbl_80575BCC;
     yy = y2 * y;
     one = lbl_80575BC8;
     xx = x2 * x;
@@ -13331,6 +13331,7 @@ void fn_8039F828(f32 *m, const f32 *q) {
     m[2] = a + b;
     m[8] = a - b;
 }
+#pragma scheduling 750
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma peephole reset
@@ -17654,7 +17655,7 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     st = &s;
     do {
 p=st->current; word=*(u32*)p; hdr=__lwbrx(&word,0);
-num=(hdr>>16)&255; st->kind=hdr&0x7F000000; st->immediate=hdr&65535;
+num=(hdr>>16)&255; low=hdr&65535; kind=hdr&0x7F000000; st->kind=kind; st->immediate=low;
 if(!num)num=256;
 st->num=num;
 switch(kind=st->kind) {
@@ -17673,23 +17674,23 @@ case 335544320:p+=4;goto success;
 case 352321536:p+=4;goto success;
 case 385875968:p+=4;goto success;
 case 0x20000000:
-maskWord=*(u32*)(p+4); size=__lwbrx(&maskWord,0); st->mask=size;
-st->selectors[0]=(size>>0)&3;
-st->selectors[1]=(size>>2)&3;
-st->selectors[2]=(size>>4)&3;
-st->selectors[3]=(size>>6)&3;
-st->selectors[4]=(size>>8)&3;
-st->selectors[5]=(size>>10)&3;
-st->selectors[6]=(size>>12)&3;
-st->selectors[7]=(size>>14)&3;
-st->selectors[8]=(size>>16)&3;
-st->selectors[9]=(size>>18)&3;
-st->selectors[10]=(size>>20)&3;
-st->selectors[11]=(size>>22)&3;
-st->selectors[12]=(size>>24)&3;
-st->selectors[13]=(size>>26)&3;
-st->selectors[14]=(size>>28)&3;
-st->selectors[15]=(size>>30)&3;
+maskWord=*(u32*)(p+4); mask=__lwbrx(&maskWord,0); st->mask=mask;
+st->selectors[0]=(mask>>0)&3;
+st->selectors[1]=(mask>>2)&3;
+st->selectors[2]=(mask>>4)&3;
+st->selectors[3]=(mask>>6)&3;
+st->selectors[4]=(mask>>8)&3;
+st->selectors[5]=(mask>>10)&3;
+st->selectors[6]=(mask>>12)&3;
+st->selectors[7]=(mask>>14)&3;
+st->selectors[8]=(mask>>16)&3;
+st->selectors[9]=(mask>>18)&3;
+st->selectors[10]=(mask>>20)&3;
+st->selectors[11]=(mask>>22)&3;
+st->selectors[12]=(mask>>24)&3;
+st->selectors[13]=(mask>>26)&3;
+st->selectors[14]=(mask>>28)&3;
+st->selectors[15]=(mask>>30)&3;
 st->maskSet=1; p+=8;goto success;
 case 0x30000000:
 src=p;dst=statep;values=rowvp;
