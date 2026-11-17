@@ -5052,7 +5052,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8359,7 +8359,7 @@ M2C_UNK fn_80244D08(void) {
  extern HookState lbl_80460E38;
  HookState *state = &lbl_80460E38;
  if (state->callbacks[0].fn) {
- state->callbacks[0].fn(((HookCallback *)lbl_80460E48)->arg);
+ state->callbacks[0].fn(((HookCallback *)((u8 *)lbl_80460E48 + 0))->arg);
  if (state->depth == 0) state->state = 1;
  return state->depth++;
  }
@@ -8918,6 +8918,7 @@ void fn_80245CF0(void);
 #pragma peephole 12
 #pragma peephole 3
 #pragma peephole 16
+#pragma scheduling reset
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
@@ -8957,14 +8958,16 @@ void fn_80245DA8(void);
 #pragma opt_propagation on
 #pragma opt_lifetimes off
 #pragma push
-#pragma cplusplus off
-#pragma opt_lifetimes on
+#pragma opt_common_subs reset
+#pragma global_optimizer off
+#pragma scheduling 7400
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state;
+ HookState *state = &lbl_80460E38;
+ struct { HookState *p; } base;
  struct { s32 *p; } counts;
- state=&lbl_80460E38;
- state->unk0--;
+ base.p = state;
+ base.p->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
  memset(&state->callbacks[0],0,8);
