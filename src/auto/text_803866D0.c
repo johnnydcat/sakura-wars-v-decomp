@@ -9918,6 +9918,7 @@ static inline void Tex2f_8039A08C(f32 s, f32 t) {
     *(volatile f32 *)0xCC008000 = s;
     *(volatile f32 *)0xCC008000 = t;
 }
+#pragma pop
 #pragma dont_inline on
 void fn_8039A08C(s32 color) {
 #pragma dont_inline on
