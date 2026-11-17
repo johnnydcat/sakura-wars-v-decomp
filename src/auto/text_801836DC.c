@@ -12606,6 +12606,7 @@ s32 fn_801C2B50(void*);
 #pragma global_optimizer on
 #pragma cplusplus on
 #pragma dont_inline off
+#pragma dont_inline off
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
 extern s32 lbl_8056FF6C;
 s32 changed, reload;
@@ -12641,7 +12642,7 @@ M2C_FIELD(arg0,u32*,0x54)&=~2;
 if(M2C_FIELD(arg0,s32*,0x94))fn_801757AC(M2C_FIELD(arg0,s32*,0x94));
 fn_8018609C(M2C_FIELD(arg0,s32*,0x80));
 if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
-if(!lbl_8056FF6C)SetSlotLow8019C804(M2C_FIELD(lbl_8056FF68,s32*,8),arg3);
+if(!lbl_8056FF6C)SetSlotLow8019C804(arg3,M2C_FIELD(lbl_8056FF68,s32*,8));
 changed=1;
 }
 if(arg7 || (arg4>=0 && arg4!=M2C_FIELD(lbl_8056FF68,s32*,0x204)))fn_801863A4(M2C_FIELD(arg0,void**,0x80),arg4);
@@ -19325,10 +19326,10 @@ void *fn_801A8EBC(s32 selfArg) {
             }
         } else {
             for (i = 0; i < n.value; list++, i++) {
-                e = *list;
-                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
-                    && group == M2C_FIELD(e, u32 *, 0x454)) {
-                    found = e;
+                selfArg = (s32)*list;
+                if ((u32)(M2C_FIELD((void *)selfArg, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD((void *)selfArg, u32 *, 0xA4) & 0x01000000)
+                    && group == M2C_FIELD((void *)selfArg, u32 *, 0x454)) {
+                    found = (void *)selfArg;
                     break;
                 }
             }
@@ -23647,20 +23648,21 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
     fn_801B39C0(arg0, old);
     {
-void *table, *next;
-u32 index;
-void *list=M2C_FIELD(arg0,void**,0x21C);
-M2C_FIELD(arg0,void**,0x1C0)=M2C_FIELD(arg0,void**,0x1BC);
-if((s32)list==0) next=NULL;
-else {
-index=fn_801B2D10((void*)arg0,id);
-table=M2C_FIELD(arg0,void**,0x21C);
-if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8)) next=NULL;
-else next=M2C_FIELD(table,u8**,0x1C)+index*12;
-}
-M2C_FIELD(arg0,void**,0x1BC)=next;
-if(next==NULL) return 0;
-}
+        void *table, *next;
+        u32 index;
+        void *list = M2C_FIELD(arg0, void **, 0x21C);
+        void *prev = M2C_FIELD(arg0, void **, 0x1BC);
+        M2C_FIELD(arg0, void **, 0x1C0) = prev;
+        if ((s32)list == 0) next = NULL;
+        else {
+            index = fn_801B2D10((void *)arg0, id);
+            table = M2C_FIELD(arg0, void **, 0x21C);
+            if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
+            else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
+        }
+        M2C_FIELD(arg0, void **, 0x1BC) = next;
+        if (next == NULL) return 0;
+    }
     zero = lbl_80573674;
     cur = M2C_FIELD(arg0, f32 *, 0x1D8);
     M2C_FIELD(arg0, u32 *, 0xB0) &= 0xFFFF;
@@ -25564,8 +25566,7 @@ M2C_FIELD(v,f32*,48)=x1;M2C_FIELD(v,f32*,52)=y1;M2C_FIELD(v,f32*,56)=z;v->words[
 }
 #pragma opt_common_subs off
 void fn_801B618C(void *arg0) {
-extern f32 lbl_805736C0,lbl_805736D4,lbl_805736E0,lbl_805736E4,lbl_805736EC;
-extern const f32 lbl_805736E8;
+extern f32 lbl_805736C0,lbl_805736D4,lbl_805736E0,lbl_805736E4,lbl_805736E8,lbl_805736EC;
 extern u32 lbl_805736D8,lbl_805736DC;
 extern u32 lbl_80406AF0[],lbl_80406B08[];
 extern s32 lbl_805709A0;
@@ -25578,13 +25579,14 @@ void fn_8036FED8(s32,s32);
 DrawQuad v;
 u32 colors[2];
 u32 a,b,c,d,e,f,g,h,j,k,l,m;
-u32 *table; const u32 *color;
+u32 *table,*color;
 s32 i,n;
 void *ctx,*mat,*other;
 f32 left,top,z,y0,y1,dt,zz;
 f32 width;
 f32 right[1];
 f32 bottom[1];
+f32 step[1];
 u32 ca,cb,tag;
 if((M2C_FIELD(arg0,u32*,4)&0x40000000)||!fn_801B6EE0(arg0)||!M2C_FIELD(arg0,s32*,0xB0)||M2C_FIELD(arg0,f32*,0x94)>lbl_805736C0)return;
 fn_801B7178(arg0);fn_8000FC28();fn_8000FB90(2);ctx=fn_8000FBB0(2);
@@ -25594,12 +25596,11 @@ fn_8036FED8(M2C_FIELD(arg0,s32*,0x7C),1);fn_80362968(lbl_805709A0);
 left=lbl_805736E0+M2C_FIELD(arg0,f32*,0x84);
 top=lbl_805736E4+M2C_FIELD(arg0,f32*,0x88);
 right[0]=lbl_805736EC+left;bottom[0]=lbl_805736E0+top;
-colors[0]=lbl_805736D8;
-color=colors;
-i=0;
-colors[1]=lbl_805736DC;
+colors[0]=lbl_805736D8;colors[1]=lbl_805736DC;
+step[0]=lbl_805736E8;
+color=colors;i=0;
 do {
-z=M2C_FIELD(arg0,f32*,0xA0);y0=lbl_805736E8*(f32)i+top;y1=lbl_805736E8*(f32)i+bottom[0];
+z=M2C_FIELD(arg0,f32*,0xA0);y0=step[0]*(f32)i+top;y1=step[0]*(f32)i+bottom[0];
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
 M2C_FIELD(&v,f32*,16)=left;M2C_FIELD(&v,f32*,20)=y1;M2C_FIELD(&v,f32*,24)=z;v.words[7]=*color;
 M2C_FIELD(&v,f32*,32)=right[0];M2C_FIELD(&v,f32*,36)=y0;M2C_FIELD(&v,f32*,40)=z;v.words[11]=*color;
@@ -25984,7 +25985,7 @@ void fn_801B7410(void *arg0) {
     u32 count;
     void **list;
     struct {u8 *value;} elem;
-    u32 n; s32 i, j;
+    u32 n, i, j;
     void *item;
     u8 *other;
     u8 *o;
@@ -33381,6 +33382,7 @@ return 1;
 
 #pragma push
 #pragma cplusplus on
+#pragma opt_lifetimes off
 extern "C" void fn_801C6F0C(void *arg0) {
     extern void *lbl_8056FFBC;
     extern u8 lbl_8044AF00[];
@@ -34080,8 +34082,8 @@ if(obj)obj=fn_80145C34(obj,arg0->map);
 arg0->path=obj;
 if(!obj)return 0;
 map=arg0->map;wrap=M2C_FIELD(map,s32 *,0x7C);
-obj=CellAt801C8958(map,(s16)bestx,(s16)besty);
-best=M2C_FIELD(obj,s16 *,0xE);
+cell=CellAt801C8958(map,(s16)bestx,(s16)besty);
+best=M2C_FIELD(cell,s16 *,0xE);
 do{
 fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
 for(i=0;i<4;i++){
@@ -34090,14 +34092,14 @@ if(ny<0)continue;
 map=arg0->map;
 if(ny>=M2C_FIELD(map,s16 *,0x7A))continue;
 if(!wrap){if(nx<0 || nx>=M2C_FIELD(map,s16 *,0x78))continue;}
-obj=CellAt801C8958(map,nx,ny);
-if(!obj)continue;
-u32 flags=M2C_FIELD(obj,u32 *,4);
+cell=CellAt801C8958(map,nx,ny);
+if(!cell)continue;
+u32 flags=M2C_FIELD(cell,u32 *,4);
 if(!(flags&0x02000000))continue;
 if(nx!=cx || ny!=cy){if(flags&0x0C000000)continue;if(flags&4)continue;}
-e=M2C_FIELD(obj,s16 *,0xE);
+e=M2C_FIELD(cell,s16 *,0xE);
 if(e==0)goto success;
-if((s16)best>e){best=e;bestx=nx;besty=ny;M2C_FIELD(obj,u32 *,4)|=0x80000000;break;}
+if((s16)best>e){best=e;bestx=nx;besty=ny;M2C_FIELD(cell,u32 *,4)|=0x80000000;break;}
 }
 }while(i<4);
 if((s16)best!=0)goto fail;
