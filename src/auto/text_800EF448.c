@@ -15978,9 +15978,8 @@ static inline void ResetPlacement80108E04(void *p) {
 }
 /* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 static inline void NudgeActorPos80108E04(void *p) {
-    f32 z, y;
-    f32 x = M2C_FIELD(p, f32 *, 0xBC);
-    x += lbl_80572710;
+    f32 x, z, y;
+    x = M2C_FIELD(p, f32 *, 0xBC) + lbl_80572710;
     z = M2C_FIELD(p, f32 *, 0xC4) + lbl_805726D0;
     y = M2C_FIELD(p, f32 *, 0xC0) + lbl_805726D0;
     M2C_FIELD(p, f32 *, 0xBC) = x;
