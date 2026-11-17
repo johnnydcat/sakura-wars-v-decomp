@@ -31345,6 +31345,7 @@ void fn_8004D714(void *arg0) {
     }
 }
 
+#pragma scheduling 970
 #pragma cplusplus on
 extern "C" void fn_8004D754(void *arg0) {
  u32 ub;
