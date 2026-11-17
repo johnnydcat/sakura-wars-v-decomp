@@ -27423,7 +27423,6 @@ void fn_8011EEE4(void) {
 
 }
 
-#pragma pool_data off
 void *fn_8011EEE8(void *arg0) {
     M2C_UNK fn_8018D934();
     extern const u8 lbl_803BD190[];
