@@ -890,6 +890,7 @@ s32 fn_8027E748(s32, s32);
 extern s32 lbl_805700FC, lbl_805700F8, lbl_805700F4, lbl_805700F0;
 extern const s32 lbl_803D1C64[25];
 extern u8 lbl_804552C4[12];
+static u8 lbl_804552C4s[12];
 s32 fn_80304440(void *);
 s32 fn_803086D0(void *);
 void DCStoreRange(void *, u32);
@@ -4663,6 +4664,7 @@ s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
+#pragma opt_propagation off
 s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2){
 extern u8 lbl_804552B8[],lbl_803CD380[];extern s32 lbl_80456270[];
 M2C_UNK DCInvalidateRange(void*,u32);s32 DVDReadAsyncPrio(void*,s32,s32,s32,void(*)(void),s32);s32 DVDReadPrio(void*,s32,s32,s32,s32);void fn_8023FBA4(void);
@@ -4675,19 +4677,20 @@ if(!arg2){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x14E;if
 valid=1;if(M2C_FIELD(arg0,s8*,2)!=1 && M2C_FIELD(arg0,s8*,2)!=0)valid=0;if(!valid)return 0;
 length=M2C_FIELD(arg0,s32*,12);valid2=1;if(length!=0 && length!=10)valid2=0;if(!valid2)return 0;
 if(CriSlotReadingF4B4(base+0x18))return 0;
-if(!arg1){sub=base;sub+=12;sub[4]=M2C_FIELD(arg0,u8*,2)=1;return 0;}
+if(!arg1){M2C_FIELD(arg0,u8*,2)=1;sub=base+12;sub[4]=1;return 0;}
 M2C_FIELD(arg0,s32*,0x20)=0;M2C_FIELD(arg0,s32*,8)=arg2;M2C_FIELD(arg0,s32*,0x24)=arg1;
 slot=base+0x18;
 for(i=0;i<40;i++,slot+=0x64)if((s32)slot[0]==1)fn_8023EDFC(slot);
 block=M2C_FIELD(arg0,s32*,0x10);offset=M2C_FIELD(arg0,s32*,0x1C)*block;
 block=M2C_FIELD(arg0,s32*,0x24)*block;len=M2C_FIELD(arg0,s32*,0x14);
-if(offset+block>len){block=len-offset;if(block<0){sub=base;sub+=12;sub[4]=M2C_FIELD(arg0,u8*,2)=1;return arg1;}}
+if(offset+block>len){block=len-offset;if(block<0){M2C_FIELD(arg0,u8*,2)=1;sub=base+12;sub[4]=1;return arg1;}}
 aligned=(block+31)&~31;DCInvalidateRange((void*)arg2,aligned);
 if(!lbl_80456270[0])result=DVDReadAsyncPrio((u8*)arg0+0x28,arg2,aligned,offset,fn_8023FBA4,2);
 else result=DVDReadPrio((u8*)arg0+0x28,arg2,aligned,offset,2);
 if(!result)return 0;
-sub=base;sub+=12;sub[4]=M2C_FIELD(arg0,u8*,2)=2;return M2C_FIELD(arg0,s32*,0x24);
+M2C_FIELD(arg0,u8*,2)=2;sub=base+12;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 }
+#pragma opt_propagation reset
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 #pragma opt_common_subs reset
@@ -8915,26 +8918,7 @@ void fn_80245CF0(void);
 #pragma opt_common_subs off
 #pragma peephole 8
 void fn_80245CF0(void) {
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = &lbl_80460E38;
-    struct { s32 *p; } counts;
-
-    if (state->unk0 == 0) {
-        memset(state->running, 0, 0x20);
-        memset(&state->callbacks[0], 0, 8);
-        memset(&state->callbacks[1], 0, 8);
-        memset(&state->extra[0], 0, 8);
-        memset(&state->extra[1], 0, 8);
-        counts.p = state->counts;
-        counts.p[0] = 0;
-        counts.p[1] = 0;
-        counts.p[2] = 0;
-        counts.p[3] = 0;
-        counts.p[4] = 0;
-        counts.p[5] = 0;
-        state->unk3F8 = 0;
-    }
-    state->unk0++;
+    HookState_Reset();
 }
 #pragma peephole reset
 #pragma pop
