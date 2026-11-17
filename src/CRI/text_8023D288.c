@@ -4303,13 +4303,14 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_80456278[];
     W8023ED88 *p;
     volatile W8023ED88 t;
+    u8 *buf;
 
     p = (W8023ED88 *)lbl_804552B8;
-#pragma peephole off
+    buf = lbl_80456278;
     t = *(volatile W8023ED88 *)p;
-#pragma peephole on
     *p = t;
-    memset(lbl_80456278, 0, 0x100);
+    memset(buf, 0, 0x100);
+#pragma peephole on
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
     memset((u8 *)p + 0xC, 0, 0xC);
@@ -4704,6 +4705,10 @@ M2C_FIELD(arg0,u8*,2)=2;sub=base;sub+=12;sub[4]=2;return M2C_FIELD(arg0,s32*,0x2
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
+typedef struct CricGlobal8023F7E4 {
+    u8 pad0[0xC];
+    u8 sub;
+} CricGlobal8023F7E4;
 static inline void SetWord8023F7E4(u8 *sub, s32 value) { M2C_FIELD(sub, s32 *, 8) = value; }
 #pragma push
 #pragma opt_lifetimes off
@@ -8347,6 +8352,8 @@ M2C_UNK fn_80244D08(void);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
 M2C_UNK fn_80244D08(void) {
  extern HookState lbl_80460E38;
  HookState *state = &lbl_80460E38;
@@ -8356,6 +8363,8 @@ M2C_UNK fn_80244D08(void) {
  return state->depth++;
  }
 }
+#pragma opt_propagation reset
+#pragma pop
 #pragma opt_propagation reset
 #pragma pop
 #pragma opt_propagation reset
