@@ -32,10 +32,6 @@ static V3_80070C78 lbl_803E7EE0 = { 0, 0, (s32)0x800703E4 };
 static V3_80070C78 lbl_803E7EEC = { 0, 0, (s32)0x800704E4 };
 static V3_80070C78 lbl_803E7EF8 = { 0, 0, (s32)0x80070A14 };
 static V3_80070C78 lbl_803E7F04 = { 0, 0, (s32)0x80070A60 };
-#pragma peephole off
-#pragma peephole off
-#pragma pool_data on
-#pragma pool_data on
 #pragma use_lmw_stmw on
 void fn_80070C78(void) {
  Entry80070C78 *d = (Entry80070C78 *)lbl_803E7C98;
