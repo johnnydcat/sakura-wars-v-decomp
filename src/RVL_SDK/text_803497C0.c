@@ -127,9 +127,9 @@ extern u8 __ArenaLo[], __ArenaHi[], _stack_addr[];
 extern char *__OSVersion;
 #pragma push
 #pragma pool_data on
-static s32 __OSRebootParams[7];
-static u8 OSInquiryBuffer[32] __attribute__((aligned(32)));
-static u8 OSInquiryCommand[48];
+static s32 __OSRebootParams[7] = {0};
+static u8 OSInquiryBuffer[32] __attribute__((aligned(32))) = {0};
+static u8 OSInquiryCommand[48] = {0};
 #pragma pop
 typedef struct LoggingBuffersAsync { char message[256]; char header[256]; char record[256]; } LoggingBuffersAsync;
 static inline void TerminateAsyncBuffer(char *buffer, u32 size) { buffer[size - 1] = 0; }
