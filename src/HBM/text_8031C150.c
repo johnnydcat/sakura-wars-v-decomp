@@ -1282,6 +1282,7 @@ void fn_8031B830(void);
 typedef void Ret8031CBB0;
 #pragma push
 #pragma always_inline on
+#pragma dont_inline off
 static inline f32 HBMScaleToFloat(f64 value) { return value; }
 #pragma pop
 
