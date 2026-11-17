@@ -7397,8 +7397,7 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
+    M2C_FIELD(p, u64 *, 0x38) = 0x100000000ULL;
     M2C_FIELD(p, s32 *, 0x34F0) = 0;
 }
 #pragma pop
@@ -9702,6 +9701,9 @@ static inline void ClearTail_802559F8(s64 *p) {
 s32 fn_802559F8(void *arg0);
 #pragma cplusplus reset
 #pragma scheduling 750
+#pragma use_lmw_stmw on
+#pragma scheduling 750
+#pragma use_lmw_stmw on
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
@@ -9760,6 +9762,9 @@ s32 fn_802559F8(void *arg0) {
     M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
     return 0;
 }
+#pragma use_lmw_stmw reset
+#pragma scheduling 750
+#pragma use_lmw_stmw reset
 #pragma scheduling 750
 #pragma opt_strength_reduction reset
 
@@ -9829,30 +9834,32 @@ void fn_80256028(void *arg0);
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma global_optimizer off
+#pragma global_optimizer off
+static inline void Init56028(void *a0, s32 mode) {
+    CriSlot56028 *e = (CriSlot56028 *)((u8 *)a0 + 0xAD8);
+    s32 *buffer = (s32 *)((u8 *)a0 + 0x380);
+    M2C_FIELD(a0, s32 *, 0xAD4) = mode;
+    e[0].p = buffer;
+    e[1].p = buffer;
+    e[2].p = buffer;
+    e[3].p = buffer;
+    e[4].p = buffer;
+    e[5].p = buffer;
+    e[0].n = 8;
+    e[1].n = 8;
+    e[2].n = 8;
+    e[3].n = 8;
+    e[4].n = 8;
+    e[5].n = 8;
+}
 void fn_80256028(void *arg0) {
     s32 mode;
-    s32 *p;
-    s32 buffer;
 
     mode = 4;
-    p = (s32 *)((u8 *)arg0 + 0xAD8);
-    buffer = (s32)((u8 *)arg0 + 0x380);
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
-    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    p[0] = buffer;
-    p[2] = buffer;
-    p[4] = buffer;
-    p[6] = buffer;
-    p[8] = buffer;
-    p[10] = buffer;
-    p[1] = 8;
-    p[3] = 8;
-    p[5] = 8;
-    p[7] = 8;
-    p[9] = 8;
-    p[11] = 8;
+    Init56028(arg0, mode);
 }
 #pragma pop
 #pragma global_optimizer off
@@ -9864,11 +9871,11 @@ void fn_80256080(void *arg0);
 #pragma scheduling 750
 void fn_80256080(void *arg0) {
  CriEntries56080 entries;
- register s32 mode;
+ s32 mode;
  s32 height;
  s32 width;
- entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
  mode = 4;
+ entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
  if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
  height = M2C_FIELD(arg0, s16 *, 0xC0E);
  width = M2C_FIELD(arg0, s16 *, 0xC0C);
