@@ -2147,7 +2147,6 @@ BTA_DmSetVisibility(0,1);
 #pragma global_optimizer on
 #pragma global_optimizer on
 #pragma pool_data on
-typedef struct { u8 hid[0x9FC]; } WudBlock802D0180;
 #pragma push
 #pragma global_optimizer off
 void fn_802D0E30(void *arg0) {
