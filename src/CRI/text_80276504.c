@@ -7927,8 +7927,6 @@ void fn_8027A054(s32 arg0) {
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 #pragma cplusplus reset
 #pragma opt_store_scheduling off
-#pragma dont_inline off
-#pragma always_inline on
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 *t = (s32 *)(arg0 + 0x38F8);
