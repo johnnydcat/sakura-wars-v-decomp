@@ -3,6 +3,21 @@
 #include "common.h"
 typedef struct { s32 x, y, z; } V3_80070C78;
 typedef struct { s32 hdr[2]; V3_80070C78 v; } Entry80070C78;
+typedef struct Data80070C78 {
+    Entry80070C78 face[7];   /* 0x000 */
+    u8 faceMsg[0x74];        /* 0x08C */
+    Entry80070C78 sprite[3]; /* 0x100 */
+    u8 spriteMsg[0xDC];      /* 0x13C */
+    V3_80070C78 src0;        /* 0x218 */
+    V3_80070C78 src1;        /* 0x224 */
+    V3_80070C78 src2;        /* 0x230 */
+    V3_80070C78 src3;        /* 0x23C */
+    V3_80070C78 src4;        /* 0x248 */
+    V3_80070C78 src5;        /* 0x254 */
+    V3_80070C78 src6;        /* 0x260 */
+    V3_80070C78 src7;        /* 0x26C */
+} Data80070C78;
+
 
 extern const V3_80070C78 lbl_803C9750;
 
@@ -24,6 +39,9 @@ V3_80070C78 lbl_803E7F04 = { 0, 0, (s32)0x80070A60 };
 #pragma pool_data on
 #pragma peephole off
 #pragma peephole off
+#pragma peephole off
+#pragma peephole off
+#pragma pool_data on
 #pragma peephole off
 #pragma peephole off
 #pragma pool_data on
