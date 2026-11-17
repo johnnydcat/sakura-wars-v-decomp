@@ -2066,7 +2066,6 @@ BTM_VendorSpecificCommand(0xFC4F,1,&lbl_805703B4,(void (*)(void))fn_802D09A0);
 }
 
 #pragma global_optimizer off
-#pragma global_optimizer on
 void fn_802D0BC0(void) {
     void WUD_DEBUGPrint(s32, ...);
     void fn_802D09A0(s32);
