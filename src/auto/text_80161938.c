@@ -4431,7 +4431,7 @@ M2C_UNK fn_8039E28C(void *);
 M2C_UNK fn_8039E544(void *, void *);
 M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
 M2C_UNK fn_8039E338(void *, void *, void *);
-u8 *temp_r27; void *arg2;
+u8 *temp_r27;
 void *released;
 ScriptTmp stack354;
 ScriptTmp stack340;
