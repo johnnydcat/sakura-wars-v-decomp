@@ -41,10 +41,7 @@ struct Big80293760 {
 };
 inline void Big80293760::init() { new (this) Big80293760; }
 inline void *operator new(unsigned long, Big80293760 &p) { return &p; }
-#pragma push
-#pragma new_check off
 inline void BigInit80293760(Big80293760 &p) { new (p) Big80293760; }
-#pragma pop
 #pragma cplusplus reset
 static inline f32 ClampFade80293C80(f32 v) {
 extern const f32 lbl_80574FB0,lbl_80574FB4;
