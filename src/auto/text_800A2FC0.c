@@ -8539,7 +8539,6 @@ fn_800B3568(arg0);
 fn_800B3584(arg0,0);
 break;
 }
-#pragma peephole on
 }
 #pragma pop
 
