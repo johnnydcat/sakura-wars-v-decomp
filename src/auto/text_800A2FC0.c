@@ -13229,7 +13229,7 @@ M2C_FIELD(arg0,u8*,0x48)=fn_800B0A58(table,index,16,0);
 fn_800BB284(arg0,1,fn_800B0ADC(table,index,17,lbl_80571E40),fn_800B0ADC(table,index,18,lbl_80571E40));
 return 1;
 }
-#pragma scheduling 750
+#pragma scheduling reset
 #pragma cplusplus reset
 #pragma global_optimizer reset
 #pragma pop
