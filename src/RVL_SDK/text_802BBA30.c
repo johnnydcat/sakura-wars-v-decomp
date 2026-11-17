@@ -744,17 +744,17 @@ u16 ph,py; s16 yo;
 }
 static inline void VIAdjustConfigureBaseBA30(u8 *cfg,u16 active,u16 xOrigin,u16 width) {
 extern s16 lbl_8057026C,lbl_8057026E;
-s32 top,fieldMode,adjustedY,x,maxX,y,divisor,parity,bottom,limit;
+s32 limit,bottom,parity,divisor,y,maxX,x,adjustedY,fieldMode,top;
 u16 ph,py; s16 yo;
  x=(s16)xOrigin+lbl_8057026C;
  maxX=720-width;
  maxX=x>maxX?maxX:(x<0?0:x);
  M2C_FIELD(cfg,u16*,8)=maxX;
- fieldMode=M2C_FIELD(cfg,s32*,0x20);
- divisor=((u32)__cntlzw(fieldMode)>>5)+1;
- py=M2C_FIELD(cfg,u16*,2);yo=lbl_8057026E;
+  py=M2C_FIELD(cfg,u16*,2);yo=lbl_8057026E;
  parity=py&1;
  y=(s16)py+yo;
+ fieldMode=M2C_FIELD(cfg,s32*,0x20);
+ divisor=((u32)__cntlzw(fieldMode)>>5)+1;
  adjustedY=y>parity?y:parity;
  py=M2C_FIELD(cfg,u16*,2);ph=M2C_FIELD(cfg,u16*,6);
  limit=(s16)active*2-parity;
