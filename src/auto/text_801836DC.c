@@ -32547,7 +32547,7 @@ extern "C" void *fn_801CE0D8(void);
 #pragma cplusplus on
 #pragma global_optimizer on
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 extern "C" void fn_801C4BD0(void *arg0, u32 arg1) {
 extern const char lbl_803C4670[];
 extern F32C801C lbl_8057386C;
@@ -32590,14 +32590,12 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x350)--;
 {u32 k;u32 off;void *q;u32 m,j;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x350);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x1C4))break;
-j=k;
-while(j<m){M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4+4);j++;}}
+for(j=k;j<m;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4+4);}
 if(M2C_FIELD(obj,s32*,0x4A4)>=0){M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x1C0)--;
 {u32 k;u32 off;void *q;u32 m,j;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x1C0);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x34))break;
-j=k;
-while(j<m){M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34+4);j++;}}
+for(j=k;j<m;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34+4);}
 if(obj)((ActorVt*)obj)->v11();
 }}}
 #pragma opt_lifetimes reset
