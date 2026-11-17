@@ -1589,7 +1589,7 @@ u16 fn_803429F0(s32 arg0) {
 }
 
 #pragma push
-#pragma inline_max_size 0
+#pragma dont_inline on
 void fn_80342A30(void) {
  s32 fn_8035A570(void);
  s32 fn_8035DB30(void);
