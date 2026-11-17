@@ -19265,9 +19265,6 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
 static inline s32 TypeNear801A8EBC(void *cand) {
  return (u32)(M2C_FIELD(cand, s32 *, 0x94) - 3000) <= 4;
 }
-static inline BOOL IsNearPartner801A8EBC(void *cand, u32 group) {
- return TypeNear801A8EBC(cand) && (M2C_FIELD(cand, u32 *, 0xA4) & 0x01000000) && group == M2C_FIELD(cand, u32 *, 0x454);
-}
 #pragma pop
 
 void *fn_801A8EBC(s32 selfArg) {
@@ -19315,10 +19312,10 @@ void *fn_801A8EBC(s32 selfArg) {
         void **list;
         struct {u32 value;} n;
         u32 i;
-        void *e;
         n.value = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         list = (void **)((char *)lbl_8056FFBC + 0x228);
         if (isUnset(M2C_FIELD(self, s32 *, 0x94))) {
+            void *e;
             for (i = 0; i < n.value; list++, i++) {
                 e = *list;
                 if ((M2C_FIELD(e, u32 *, 0xA4) & 0x01000000) && isUnset(M2C_FIELD(e, s32 *, 0x94))
@@ -19332,12 +19329,9 @@ void *fn_801A8EBC(s32 selfArg) {
             }
         } else {
             for (i = 0; i < n.value; list++, i++) {
-                s32 t;
-                e = *list;
-                t = M2C_FIELD(e, s32 *, 0x94);
-                if (t >= 3000 && t <= 3004 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
-                    && group == M2C_FIELD(e, u32 *, 0x454)) {
-                    found = e;
+                if (TypeNear801A8EBC(*list) && (M2C_FIELD(*list, u32 *, 0xA4) & 0x01000000)
+                    && group == M2C_FIELD(*list, u32 *, 0x454)) {
+                    found = *list;
                     break;
                 }
             }
