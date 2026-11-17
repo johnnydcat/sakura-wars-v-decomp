@@ -5850,7 +5850,6 @@ r=fn_8039E128(amplitude.value);
 sum.value=r-M2C_FIELD(arg1,f32*,0xA0);sum.value*=scale;M2C_FIELD(particle,f32*,0x58)=sum.value;
 }
 }
-#pragma scheduling reset
 #pragma opt_lifetimes reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
