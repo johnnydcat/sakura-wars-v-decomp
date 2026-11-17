@@ -7321,54 +7321,54 @@ void fn_802519EC(void *arg0);
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802519EC(void *arg0) {
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
- void fn_80251C54(void *);
- s32 fn_80251E80(s32);
- void fn_802532D8(void *,M2C_UNK,s32);
- s32 fn_80253AC8(void);s32 fn_80253C20(s32);s32 fn_80253E64(s32);
- s32 config[8];
- u8 *g=lbl_8046E730;
- u8 *constants=lbl_803CFC88;
- void *obj;
- s32 *cfg;
- if(!arg0) {fn_8024E658((s32)lbl_803CFFB0);return;}
- obj=M2C_FIELD(g,void **,8);
- if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+4);
- memset(config,0,32);
- *(f32 *)config=*(f32 *)arg0;
- config[1]=1;config[2]=1;
- config[3]=M2C_FIELD(arg0,s32 *,12);
- config[4]=M2C_FIELD(arg0,s32 *,16);
- config[5]=M2C_FIELD(arg0,s32 *,20);
- config[6]=M2C_FIELD(arg0,s32 *,24);
- config[7]=M2C_FIELD(arg0,s32 *,28);
- cfg=config;
- M2C_FIELD(g,void **,0x3508)=lbl_803CFC88;
- fn_8024E50C();
- config[2]-=2;if(config[2]<0) config[2]=0;
- if(M2C_FIELD(g,s32 *,0)==0) {
- fn_8022CDB0();fn_802426C4();fn_802418A4();fn_80243A18();
- if(fn_8024E7F0()!=0) {M2C_FIELD(g+16,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
- fn_80251C54(cfg);
- lbl_80471D8C=0;
- if(fn_80251E80((s32)(M2C_FIELD(constants,f32 *,0x320)* *(f32 *)config+M2C_FIELD(constants,f32 *,0x31C)))!=0) fn_8024E658((s32)(lbl_803CFFB0+0x4C));
- M2C_FIELD(g,s32 *,4)=1;
- fn_802532D8(0,0x1B,(s32)*(f32 *)config);
- fn_802532D8(0,7,1);
- fn_8023FCAC();fn_8023FBB4((s32)fn_802519E0,0);fn_8024E8FC();
- fn_8024E554(2,(s32)fn_80253AC8,0,(s32)(lbl_803CFFB0+0x68));
- fn_8024E604((s32)fn_80253C20,0,(s32)(lbl_803CFFB0+0x7E));
- fn_8024E5B4((s32)fn_80253E64,0,(s32)(lbl_803CFFB0+0x93));
- }
- M2C_FIELD(g,s32 *,0)++;
- obj=M2C_FIELD(g,void **,8);
- if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+0x6C);
- }
- #pragma pop
+void fn_80251C54(void *);
+s32 fn_80251E80(s32);
+void fn_802532D8(void *,M2C_UNK,s32);
+s32 fn_80253AC8(void);s32 fn_80253C20(s32);s32 fn_80253E64(s32);
+s32 config[8];
+u8 *g=lbl_8046E730;
+u8 *constants=lbl_803CFC88;
+void *obj;
+s32 *cfg;
+if(!arg0) {fn_8024E658((s32)lbl_803CFFB0);return;}
+obj=M2C_FIELD(g,void **,8);
+if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+4);
+memset(config,0,32);
+*(f32 *)config=*(f32 *)arg0;
+config[1]=1;config[2]=1;
+config[3]=M2C_FIELD(arg0,s32 *,12);
+config[4]=M2C_FIELD(arg0,s32 *,16);
+config[5]=M2C_FIELD(arg0,s32 *,20);
+config[6]=M2C_FIELD(arg0,s32 *,24);
+config[7]=M2C_FIELD(arg0,s32 *,28);
+cfg=config;
+M2C_FIELD(g,void **,0x3508)=lbl_803CFC88;
+fn_8024E50C();
+config[2]-=2;if(config[2]<0) config[2]=0;
+if(M2C_FIELD(g,s32 *,0)==0) {
+fn_8022CDB0();fn_802426C4();fn_802418A4();fn_80243A18();
+if(fn_8024E7F0()!=0) {M2C_FIELD(g+16,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
+fn_80251C54(cfg);
+lbl_80471D8C=0;
+if(fn_80251E80((s32)(M2C_FIELD(constants,f32 *,0x320)* *(f32 *)config+M2C_FIELD(constants,f32 *,0x31C)))!=0) fn_8024E658((s32)(lbl_803CFFB0+0x4C));
+M2C_FIELD(g,s32 *,4)=1;
+fn_802532D8(0,0x1B,(s32)*(f32 *)config);
+fn_802532D8(0,7,1);
+fn_8023FCAC();fn_8023FBB4((s32)fn_802519E0,0);fn_8024E8FC();
+fn_8024E554(2,(s32)fn_80253AC8,0,(s32)(lbl_803CFFB0+0x68));
+fn_8024E604((s32)fn_80253C20,0,(s32)(lbl_803CFFB0+0x7E));
+fn_8024E5B4((s32)fn_80253E64,0,(s32)(lbl_803CFFB0+0x93));
+}
+M2C_FIELD(g,s32 *,0)++;
+obj=M2C_FIELD(g,void **,8);
+if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+0x6C);
+}
+#pragma pop
  #pragma pop
  
  #pragma push
@@ -9849,17 +9849,30 @@ void fn_80256028(void *arg0);
 #pragma opt_strength_reduction off
 void fn_80256028(void *arg0) {
     s32 mode;
+    s32 *base;
     s32 *p;
     s32 buffer;
 
     mode = 4;
-    p = (s32 *)((u8 *)arg0 + 0xAD8);
+    base = (s32 *)((u8 *)arg0 + 0xAD4);
+    p = base + 1;
     buffer = (s32)((u8 *)arg0 + 0x380);
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
-    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    SetSlotTable80256028(p, buffer);
+    *base = mode;
+    p[0] = buffer;
+    p[2] = buffer;
+    p[4] = buffer;
+    p[6] = buffer;
+    p[8] = buffer;
+    p[10] = buffer;
+    p[1] = 8;
+    p[3] = 8;
+    p[5] = 8;
+    p[7] = 8;
+    p[9] = 8;
+    p[11] = 8;
 }
 #pragma opt_strength_reduction on
 #pragma pop
@@ -9872,7 +9885,7 @@ void fn_80256080(void *arg0);
 #pragma scheduling 750
 void fn_80256080(void *arg0) {
  CriEntries56080 entries;
- register s32 mode;
+ s32 mode;
  s32 height;
  s32 width;
  entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
@@ -11805,7 +11818,8 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     struct { s32 value; } n;
-    struct { s32 value; } ret, found;
+    struct { s32 value; } ret;
+    struct { s32 value; } found;
     s32 size;
 
     self = (u8 *) arg0;
@@ -13081,7 +13095,7 @@ void fn_8025AF9C(void *arg0) {
         cur=a[7]+b[7]; p6=cur+prev;
         p7=a[8]+cur+b[8];
         out[0]=__rlwimi(((p2+2)<<6)&0xFF00,p3+2,30,24,31)
-             | __rlwimi(((p1+1)<<14)&0xFF0000,p0+2,22,0,7);
+             | __rlwimi(((p1+2)<<14)&0xFF0000,p0+2,22,0,7);
         out[1]=__rlwimi(((p6+2)<<6)&0xFF00,p7+2,30,24,31)
              | __rlwimi(((p5+2)<<14)&0xFF0000,p4+2,22,0,7);
         a+=stride; b+=stride; out+=2;
@@ -13106,6 +13120,7 @@ void fn_8025B0C0(s32 arg0);
 #pragma push
 #pragma optimization_level 3
 void fn_8025B0C0(s32 arg0) {
+    typedef struct { s16 head[0x20]; } Hdr;
     void fn_8025B1C4(void);
     void fn_8025B6D8(void);
     void fn_8025BA74(void);
@@ -13122,7 +13137,8 @@ void fn_8025B0C0(s32 arg0) {
     void fn_8025DC58(void);
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
-    u8 *base = (u8 *)lbl_80472390;
+    extern u8 lbl_80472390[];
+    u8 *base = lbl_80472390;
     s32 *p;
 
     fn_8025B1C4();
@@ -13131,7 +13147,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(&base[0]);
+    fn_8025C3FC(&((Hdr *) base)->head[0]);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -13455,8 +13471,8 @@ void fn_8025C00C(void)
 
   for (i = 7; i >= 5; i--)
   {
-    v0 = (i & 0xFF) | 0x800;
-    v1 = ((-i) & 0xFF) | 0x800;
+    v0 = ((u8) i) | 0x800;
+    v1 = ((u8) (-i)) | 0x800;
     for (j = 0; j < 8; j++)
     {
       tables.first[j] = v0;
