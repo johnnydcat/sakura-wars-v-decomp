@@ -5500,10 +5500,10 @@ extern "C" void fn_800AC0A4(void *arg0) {
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
         if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
             fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-            M2C_FIELD(arg0, void **, 0x3C) = NULL;
-            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
         }
     }
+    M2C_FIELD(arg0, void **, 0x3C) = NULL;
+    M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -17841,8 +17841,8 @@ void fn_8039F0F0(const char *, ...);
 extern const char lbl_803B9A80[];
 extern f32 lbl_80571F7C;
 extern f32 lbl_80571F80;
-#pragma push
 #pragma cplusplus on
+#pragma scheduling 750
 extern "C" void fn_800C59B0(void *arg0) {
     void fn_800C1CA4(void *, s32, s32);
     void fn_800C1D2C(void *, s32, s32);
@@ -17860,7 +17860,7 @@ extern "C" void fn_800C59B0(void *arg0) {
     u32 n;
     u32 k;
     void *e;
-    struct IndexRef {s32 i;} index, secondIndex;
+    struct {s32 i;} index;
     s32 v;
     struct ValueRef {s32 v;} valueRef;
     s32 w;
@@ -17904,25 +17904,22 @@ extern "C" void fn_800C59B0(void *arg0) {
         w = M2C_FIELD(M2C_FIELD(ScnElem1C(M2C_FIELD(self, void **, 0x14), index.i), void **, 0x14), s32 *, 0x10);
     }
     fn_8039F0F0(lbl_803B9A80 + 0x11, lbl_80571F7C, (f32)((row + 1) * 12), w);
-    secondIndex = *(IndexRef*)((u8*)self+0x4C);
-    if (secondIndex.i < 0) {
-        w = -1;
-    } else {
-        w = M2C_FIELD(M2C_FIELD(ScnElem1C(M2C_FIELD(self, void **, 0x14), secondIndex.i), void **, 0x14), s32 *, 0x10);
-    }
+    w = ScnIndexValueC59B0(self, M2C_FIELD(self,s32*,0x4C));
     fn_8039F0F0(lbl_803B9A80 + 0x23, lbl_80571F7C, (f32)((row + 2) * 12), w);
     row += 4;
     n = M2C_FIELD(M2C_FIELD(M2C_FIELD(self, void **, 0x14), void **, 0x14), u32 *, 0x18);
-    for (k = 0; k < n; row++, k++) {
+    for (k = 0; k < n; k++) {
         e = ScnElem1C(M2C_FIELD(self, void **, 0x14), k);
         if (M2C_FIELD(e, u32 *, 4) & 1) {
             void *t = fn_800C19F8(M2C_FIELD(self, void **, 0x14), M2C_FIELD(e, s32 *, 0x20));
             fn_8039F0F0(lbl_803B9A80 + 0x35, lbl_80571F7C, (f32)(row * 12), M2C_FIELD(M2C_FIELD(e, void **, 0x14), s32 *, 0x10),
                         M2C_FIELD(M2C_FIELD(t, void **, 0x14), s32 *, 0x10));
+            row++;
         }
     }
 }
-#pragma pop
+#pragma scheduling reset
+#pragma cplusplus reset
 #pragma opt_lifetimes reset
 
 #pragma opt_common_subs reset
