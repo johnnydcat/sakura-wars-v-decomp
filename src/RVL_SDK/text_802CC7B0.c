@@ -2778,11 +2778,11 @@ static inline u8 *AllocDevSlotWithStrings_802CEA50(u8 *str) {
     void WUD_DEBUGPrint(s32, ...);
     extern u8 lbl_80419158[];
     extern u8 lbl_804AA480[1872];
+    u8 *base;
     s32 level;
     u8 *dev;
     u8 *q;
     s32 n;
-    u8 *base;
     level = OSDisableInterrupts();
     base = lbl_804AA480;
     if (base[0x6E9] == 0) {
