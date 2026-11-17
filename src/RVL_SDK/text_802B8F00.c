@@ -1222,6 +1222,8 @@ s32 fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 static inline void StoreLE16_802B9BA0(u16 *p, u16 v) { __sthbrx(v, p, 0); }
 
+#pragma push
+#pragma scheduling 7400
 #pragma global_optimizer off
 s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s32 arg7,s32 arg8,u8 arg9) {
  void *iosAllocAligned(s32,u32,u32);
@@ -1233,7 +1235,7 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s
  extern char lbl_804160B8[];
  extern s32 lbl_8056F5E8;
  char *base=lbl_804160B8;
- void *vectors;
+ void * __restrict vectors;
  u8 *reqType;
  u8 *request;
  void *pad;
@@ -1244,7 +1246,6 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s
  s32 error;
  u8 wordSize, byteSize;
  u8 padding;
- u8 *const *flushPtr;
  u16 flushSize;
  if((arg6==0 && arg5!=0) || ((u32)arg6&0x1F)) {
  arg0=-4;USB_ERR(base+0x48C);
@@ -1274,7 +1275,6 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s
  wordSize=2;
  flushSize=0x20;
  StoreLE16_802B9BA0(value,arg3);
- flushPtr=(u8*const*)vectors;
  StoreLE16_802B9BA0(index,arg4);
  StoreLE16_802B9BA0(length,arg5);
  *(u8*)pad=padding;
@@ -1285,7 +1285,7 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s
  M2C_FIELD(vectors,void**,32)=length;M2C_FIELD(vectors,u32*,36)=wordSize;
  M2C_FIELD(vectors,void**,40)=pad;M2C_FIELD(vectors,u32*,44)=byteSize;
  M2C_FIELD(vectors,void**,48)=arg6;M2C_FIELD(vectors,u32*,52)=arg5;
- Flush802B9BA0(*flushPtr,flushSize);
+ Flush802B9BA0(reqType,flushSize);
  DCFlushRange((s32)request,0x20);DCFlushRange((s32)pad,0x20);
  DCFlushRange((s32)value,0x20);DCFlushRange((s32)index,0x20);DCFlushRange((s32)length,0x20);
  DCFlushRange((s32)vectors,0xE0);
