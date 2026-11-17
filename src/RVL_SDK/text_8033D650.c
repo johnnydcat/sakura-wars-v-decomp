@@ -1724,7 +1724,6 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     }
     kp->dpd_valid = valid;
 }
-#pragma pop
 #pragma global_optimizer reset
 void fn_8033EFC0(void *arg0, void *arg1) {
     extern const f32 lbl_805754D0, lbl_805754D4, lbl_805754D8;
