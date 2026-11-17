@@ -397,7 +397,6 @@ void fn_801541F8(void *arg0, s32 arg1) {
     struct { void **p; } arrays;
     s32 sel, d;
     s32 n;
-    void *empty;
     u32 i, j, grp, k, group;
     struct { void *p; } player;
     struct { s32 value; } level;
@@ -410,8 +409,7 @@ void fn_801541F8(void *arg0, s32 arg1) {
     player.p = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     level.value = fn_801BEBE8(player.p);
     fn_80154FC4(arg0);
-    empty=0;
-    for (n = 0; n < 100; n++) o->list[n] = empty;
+    for (n = 0; n < 100; n++) o->list[n] = 0;
     o->pos = o->count;
     o->total = o->count + 1;
     for (i = 0, j = 0; i < o->count; j += 4, i++) {
@@ -529,10 +527,10 @@ void fn_801541F8(void *arg0, s32 arg1) {
         if (arrays.p[idx] == 0 || idx == 0) continue;
         switch (idx) {
         case 1:
-            j = o->count * 6 + 5;
+            d = o->count * 6 + 5;
             tag1 = 0x534C5442;
             key = __lwbrx(&tag1, 0);
-            j *= 4;
+            j = d * 4;
             obj = *(void **)((u8 *)arrays.p + j);
 #pragma cplusplus on
             res = ((TagObj *)obj)->find(key);
@@ -655,6 +653,7 @@ void fn_801541F8(void *arg0, s32 arg1) {
         }
     }
 }
+#pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 
