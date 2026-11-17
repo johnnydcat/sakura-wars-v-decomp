@@ -16747,17 +16747,6 @@ void fn_801A3E08(s32 arg0, s32 arg1) {
     fn_801A3D90((char *) arg0 - 0x34, arg1);
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-#pragma global_optimizer off
-static inline void SetActorIds801A3E10(s16 *ids, void *actor) {
-    s16 id = M2C_FIELD(actor,s32*,0x90);
-    ids[0] = id;
-    if (ids[1] < 0) ids[1] = id;
-}
-#pragma pop
-
 static inline void *TableEntry801A3E10(void *obj, s32 off, u32 index) {
     void **table = M2C_FIELD(obj, void ***, off);
     if (table == NULL || index >= (u32) M2C_FIELD(obj, s32 *, off + 4)) return NULL;
@@ -34549,7 +34538,7 @@ M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
 id=M2C_FIELD(actor,s32*,0x90);M2C_FIELD(query,s16*,0x80)=id;id=(s16)id;if(M2C_FIELD(query,s16*,0x82)<0)M2C_FIELD(query,s16*,0x82)=id;
-V4_CopyFloats(&sphere.center,(struct V4*)pointArg);radius=M2C_FIELD(actor,f32*,0x264);sphere.radius=radius;
+radius=M2C_FIELD(actor,f32*,0x264);V4_CopyFloats(&sphere.center,(struct V4*)pointArg);sphere.radius=radius;
 *(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=sphere.radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
