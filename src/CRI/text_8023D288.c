@@ -1333,15 +1333,12 @@ static inline void HookCounts_Clear(s32 *counts) {
     counts[4] = 0;
     counts[5] = 0;
 }
-static inline HookState *HookState_Get(void) {
-    return &lbl_80460E38;
-}
 static inline void HookState_Reset(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state;
     struct { s32 *p; } counts;
 
-    state = HookState_Get();
+    state = &lbl_80460E38;
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
         memset(&state->callbacks[0], 0, 8);
