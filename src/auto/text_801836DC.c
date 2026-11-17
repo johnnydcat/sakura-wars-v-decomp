@@ -16934,8 +16934,9 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
         var_r0 = (void **)(M2C_FIELD(temp_r4_2,s32*,temp_r3*4));
     }
     M2C_FIELD(arg0,void**,0x238) = var_r0;
+    temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44));
     temp_r3_2 = (u32)(M2C_FIELD(arg4,s32*,0x10));
-    if (((temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44))) == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
+    if ((temp_r4_3 == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
         var_r0_2 = (s32)(0);
     } else {
         var_r0_2 = (s32)(M2C_FIELD(temp_r4_3,s32*,temp_r3_2*4));
@@ -33472,12 +33473,11 @@ extern "C" void fn_801C6F0C(void *arg0) {
                 case 0:
                 case 1:
                 case 2: {
-                    u32 id = (u32)M2C_FIELD(entry, s32 *, 0);
                     u32 save = 1;
-                    if (M2C_FIELD(arg0, u32 *, 0x284) == id) save = 0;
-                    else if (M2C_FIELD(arg0, u32 *, 0x288) == id) save = 0;
-                    else if (M2C_FIELD(arg0, u32 *, 0x28C) == id) save = 0;
-                    else if (M2C_FIELD(arg0, u32 *, 0x290) == id) save = 0;
+                    if (M2C_FIELD(entry, u32 *, 0) == M2C_FIELD(arg0, u32 *, 0x284)) save = 0;
+                    else if (M2C_FIELD(entry, u32 *, 0) == M2C_FIELD(arg0, u32 *, 0x288)) save = 0;
+                    else if (M2C_FIELD(entry, u32 *, 0) == M2C_FIELD(arg0, u32 *, 0x28C)) save = 0;
+                    else if (M2C_FIELD(entry, u32 *, 0) == M2C_FIELD(arg0, u32 *, 0x290)) save = 0;
                     if (save != 0) result = fn_801C835C(arg0, (void *)M2C_FIELD(entry, s32 *, 0), (s32)M2C_FIELD(entry, s32 *, 0xC));
                     break;
                 }
@@ -33561,12 +33561,11 @@ extern "C" void fn_801C6F0C(void *arg0) {
         Sel *table = (Sel *)lbl_8044AF00;
         u32 count = M2C_FIELD(lbl_8044AF00, u32 *, 0x630);
         for (u32 i = 0; count > i; i++) {
-            u32 id = table[i].id;
             u32 sel = 0;
-            if (M2C_FIELD(arg0, u32 *, 0x284) == id) sel = 1;
-            else if (M2C_FIELD(arg0, u32 *, 0x288) == id) sel = 1;
-            else if (M2C_FIELD(arg0, u32 *, 0x28C) == id) sel = 1;
-            else if (M2C_FIELD(arg0, u32 *, 0x290) == id) sel = 1;
+            if (M2C_FIELD(arg0, u32 *, 0x284) == table[i].id) sel = 1;
+            else if (M2C_FIELD(arg0, u32 *, 0x288) == table[i].id) sel = 1;
+            else if (M2C_FIELD(arg0, u32 *, 0x28C) == table[i].id) sel = 1;
+            else if (M2C_FIELD(arg0, u32 *, 0x290) == table[i].id) sel = 1;
             if (sel != 0) {
                 for (s32 j = i; (u32)j < count - 1; j++) {
                     table[j].id = table[j + 1].id;
