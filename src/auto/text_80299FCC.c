@@ -1352,7 +1352,7 @@ cur->notify(begin,end);
 #pragma global_optimizer reset
 #pragma opt_propagation off
 #pragma global_optimizer on
-#pragma opt_lifetimes on
+#pragma opt_common_subs off
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 M2C_UNK OSLockMutex(s32);
@@ -1363,7 +1363,7 @@ OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 }
-#pragma opt_lifetimes reset
+#pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
@@ -3363,6 +3363,7 @@ return (s32)arg0;
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus on
+#pragma global_optimizer off
 extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
