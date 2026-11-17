@@ -10477,7 +10477,6 @@ void fn_8024909C(void) {
         fn_803546C0((s32) (base + 0xE6), old);
     }
 }
-#pragma peephole reset
 #pragma opt_common_subs reset
 #pragma pop
 #pragma cplusplus off
