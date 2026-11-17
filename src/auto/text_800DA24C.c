@@ -5994,11 +5994,11 @@ extern "C" void fn_800DD498(void *arg0) {
     case 6:
         if (fn_800D657C() != 0) {
             if (fn_8000C308() != 0) {
-                SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED928);
+                {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(&lbl_803ED928);StateObj34 *self=(StateObj34*)arg0;self->state=next;self->unk4C=0;}
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
-            SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED934);
+            {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(&lbl_803ED934);StateObj34 *self=(StateObj34*)arg0;self->state=next;self->unk4C=0;}
             break;
         }
         delta = 0;
@@ -6072,23 +6072,23 @@ extern "C" void fn_800DD498(void *arg0) {
                 switch (id) {
                 case 0:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED940);
+                    {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(&lbl_803ED940);StateObj34 *self=(StateObj34*)arg0;self->state=next;self->unk4C=0;}
                     break;
                 case 1:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED94C);
+                    {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(&lbl_803ED94C);StateObj34 *self=(StateObj34*)arg0;self->state=next;self->unk4C=0;}
                     break;
                 case 2:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED958);
+                    {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(&lbl_803ED958);StateObj34 *self=(StateObj34*)arg0;self->state=next;self->unk4C=0;}
                     break;
                 case 3:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED964);
+                    {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(&lbl_803ED964);StateObj34 *self=(StateObj34*)arg0;self->state=next;self->unk4C=0;}
                     break;
                 case 4:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)(const void *)&lbl_803ED970);
+                    {typedef void (StateObj34::*State)();const State &next=*reinterpret_cast<const State*>(&lbl_803ED970);StateObj34 *self=(StateObj34*)arg0;self->state=next;self->unk4C=0;}
                     break;
                 }
             } else {
@@ -8303,7 +8303,6 @@ void fn_800E26B0(void *arg0) {
     s32 type;
     s32 value;
     s32 idx;
-s32 *entry;
     s32 count;
     s32 a, done;
     s32 entryId, entryType;
@@ -8377,10 +8376,9 @@ s32 *entry;
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, p);
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
-                entryType=q[1];
+                entryType=(u8)q[1];
                 rawId=((u8*)q)[0];
-                entry=(s32*)arg0+idx*4;
-entry[0xA0/4]=entryType;
+                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = (s8)entryType;
                 entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
@@ -9181,16 +9179,17 @@ s32 col;
 void *file,*p;
 u32 flags,raw;
 s32 id,type,slot,size;
+void *data;
 if(M2C_FIELD(arg0,u32*,4)&0x8000) return;
 file=M2C_FIELD(arg0,void**,0xc0);
 flags=M2C_FIELD(file,u32*,4);
 if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
 {
-void *data,*rs,*map;
-data=((void*(*)(u32*,s32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
+void *rs,*map;
+data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
-rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41420000|0x5253,M2C_FIELD(file,s32*,0x4c));
+rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 map=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x4c54484d,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
@@ -9657,7 +9656,7 @@ void fn_800E58E8(void *arg0) {
 
 #pragma use_lmw_stmw on
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_800E597C(void *arg0) {
     struct Item { s16 id; s16 unk2; s16 val; u8 pad[8]; };
     void fn_8009429C(void *, s32 *);
@@ -9794,7 +9793,6 @@ void fn_800E5C68(s32 arg0) {
     struct Str *p;
     s32 ko;
     s32 offset;
-    s32 base;
     const ItemTable803BB5B8 *e;
     s32 n, i, j, k;
 
@@ -9802,13 +9800,12 @@ void fn_800E5C68(s32 arg0) {
     n = (e->count + 8) / 9;
     fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
-    for (i = 0; i < n; i++) {
-        base = i * 0x7E;
+    for (i = 0; i < n; ++i) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
-        for (j = 0; j < 3; j++) {
+        for (j = 0; j < 3; ++j) {
             str = NULL;
-            offset = base + j * 0x2A;
-            for (k = 0, ko = 0; k < 3; k++, ko += 0xE) {
+            offset = i * 0x7E + j * 0x2A;
+            for (k = 0, ko = 0; k < 3; ++k, ko += 0xE) {
                 if (fn_800785A0(*(s16 *)&t.value[ko + offset]) != 0) {
                     fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&t.value[ko + offset]);
                 } else {
@@ -13580,7 +13577,7 @@ void fn_800EEAD8(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), s32 *, 0xE8) = 0x10;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), u32 *, 0xF0) |= 0x2000;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), u32 *, 0xF0) |= 0x1000;
-        for (k = 0, p = arg0; k != 6; p += 4, ++k) {
+        for (k = 0, p = arg0; k < 6; k++, p += 4) {
             obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), void **, 0x120);
             if (obj != NULL) {
 #pragma cplusplus on
