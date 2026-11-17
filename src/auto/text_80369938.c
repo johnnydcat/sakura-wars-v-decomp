@@ -2236,23 +2236,21 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
     f32 temp_f5;
-    f32 temp_f3;
+    register f32 temp_f3;
     unsigned long temp_r5;
     f32 temp_f4;
-    f32 *dst;
 
-    temp_f3 = farg1;
+    temp_f3 = (f32) farg1;
     temp_r5 = M2C_FIELD(arg0, u32 *, 0x60);
     temp_f4 = M2C_FIELD(arg0, f32 *, 0x64);
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    dst = &M2C_FIELD(arg0, f32 *, 0x68);
-    *dst = farg1;
+    M2C_FIELD((s32)arg0, f32 *, 0x68) = (f32) farg1;
     if (temp_f3 < lbl_805756F0) {
-        *dst = lbl_805756F0;
+        M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
-        *dst = lbl_805756F4;
+        M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F4;
     }
     if (M2C_FIELD(arg0, u32 *, 0x60) != temp_r5 || M2C_FIELD(arg0, f32 *, 0x64) != temp_f4 || M2C_FIELD(arg0, f32 *, 0x68) != temp_f5) {
         M2C_FIELD(arg0, s32 *, 0xF4) = 1;
@@ -3891,6 +3889,7 @@ s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
+#pragma cplusplus on
 extern "C" s32 fn_8036DB68(const s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
 #pragma cplusplus off
 s32 fn_80372F34(s32);
@@ -3904,7 +3903,7 @@ extern const f32 lbl_80575718,lbl_8057571C;
 s32 nv;
 V4_8036DB68 *base,*buf,*tmprow,*src;
 s32 n1,n2,rows,pstep,pos,inner,i,idx,angle,j,r14,r3,tmp,astep;
-f32 sinv,one,x,y,cosv,zc,fx,fy;
+f32 one,x,y,sinv,cosv,zc,fy,fx;
 struct { f32 value; } sz,sy,sx;
 f32 zero;
 void *ctx=(void*)lbl_805709A0;
@@ -3969,8 +3968,8 @@ idx+=rows;
 sinv=fn_8039DFA8(pos);
 cosv=fn_8039DFF4(pos);
 zc=sz.value*cosv+farg0;
-fx=sx.value*sinv;
 fy=sy.value*sinv;
+fx=sx.value*sinv;
 dstrow=tmprow;
 dst=src;
 for(j=0;j<n2;j++){
@@ -4005,7 +4004,8 @@ else r3=fn_80362438(base,nv,rows,arg1);
 if(r14!=0&&r3!=0)return 1;
 return 0;
 }
-
+#pragma cplusplus off
+#pragma pop
 #pragma cplusplus off
 s32 fn_8036E17C(void *arg0,s32 arg1);
 #pragma cplusplus reset
@@ -6710,7 +6710,6 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     f32 x;
     f32 y;
     f32 t;
-    f32 w;
 
     fn_80371EA0(sp8, arg2, arg1);
     fn_803A1100(sp8, sp8);
@@ -6718,13 +6717,14 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     x = pos[0];
     y = pos[1];
     t = t * farg0 + x;
-    {
-        f32 z = pos[2];
-        out[0] = t;
-        y = sp8[1] * farg0 + y;
-        out[1] = y;
-        out[2] = sp8[2] * farg0 + z;
-    }
+    x = pos[2];
+    out[0] = t;
+    t = sp8[1];
+    y = t * farg0 + y;
+    out[1] = y;
+    y = sp8[2];
+    x = y * farg0 + x;
+    out[2] = x;
 }
 
 #pragma use_lmw_stmw on
