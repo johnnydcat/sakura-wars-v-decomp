@@ -7926,8 +7926,8 @@ void fn_8027A054(s32 arg0) {
 #pragma cplusplus off
 #pragma dont_inline off
 #pragma always_inline on
-static inline void InitBufferHeader8027(s32 *t, s32 base, s32 count, s32 stride) {
- t[0]=base; t[1]=count; t[2]=stride; t[3]=base; t[4]=0;
+static inline void InitBufferHeader8027(s32 *t, s32 base, s32 count, s32 stride, s32 zero) {
+ t[0]=base; t[1]=count; t[2]=stride; t[3]=base; t[4]=zero;
 }
 #pragma always_inline reset
 #pragma dont_inline reset
