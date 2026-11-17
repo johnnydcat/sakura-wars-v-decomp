@@ -582,7 +582,7 @@ void fn_8007DF10(void *arg0) {
                     found = p;
                     break;
                 }
-                chunk.value = fn_800A8D38(chunk.value, (u32)chunk.value + 0x4341, 1, 0);
+                chunk.value = fn_800A8D38(chunk.value, taghi + 0x4341, 1, 0);
             }
             if (found == NULL) {
                 p = M2C_FIELD(arg0, void **, 0x538);
