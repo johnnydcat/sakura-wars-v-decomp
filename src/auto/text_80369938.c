@@ -3885,8 +3885,6 @@ s32 fn_8036DAF8(const s32 *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
-extern const f64 lbl_80575720 = 4503599627370496.0;
-
 extern "C" s32 fn_8036DB68(const s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
 #pragma cplusplus off
 s32 fn_80372F34(s32);
