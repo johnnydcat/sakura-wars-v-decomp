@@ -39,13 +39,6 @@ static inline void SetSlotLow8019C804(s32 id, u32 lo) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline u32 MergeNibble8019C804(u32 value, u32 lo) {
- return (value & ~15u) | (lo & 15);
-}
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline void AdvanceMotion907C8(void *arg0, s32 offset) {
  extern void *lbl_8056FFC8;
  extern const f32 lbl_805733D8,lbl_805733E8;
@@ -20520,7 +20513,8 @@ y=M2C_FIELD(arg0,f32*,0x50)+M2C_FIELD(&step,f32*,4);
 z=M2C_FIELD(arg0,f32*,0x54)+M2C_FIELD(&step,f32*,8);
 M2C_FIELD(arg0,f32*,0x4C)=x;M2C_FIELD(arg0,f32*,0x50)=y;M2C_FIELD(arg0,f32*,0x54)=z;
 }
- fn_800AED0C(state,1,0x1B59,0,0);
+ mode=0;active=0;
+ fn_800AED0C(state,1,0x1B59,mode,active);
  table=M2C_FIELD(lbl_8056FFBC,void**,0x50);
  if(table)row=(u8*)M2C_FIELD(table,void**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C;else row=0;
  if(row)mode=M2C_FIELD(row,s32*,0);else mode=0;
