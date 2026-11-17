@@ -8448,6 +8448,7 @@ extern void *lbl_8043B948[4];
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
+static const f64 lbl_80570EE8 = 4503599627370496.0;
 extern "C" s32 fn_80016F70(void *arg0) {
 #pragma cplusplus off
     void fn_80017C04(void);
