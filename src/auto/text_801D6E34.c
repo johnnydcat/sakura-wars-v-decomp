@@ -1306,7 +1306,6 @@ void fn_801D8390(void *arg0) {
 #undef ARR
 #undef PRESSED
 }
-#pragma opt_common_subs reset
 #pragma pop
 
 #pragma use_lmw_stmw on
