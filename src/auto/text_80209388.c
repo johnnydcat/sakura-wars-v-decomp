@@ -392,7 +392,7 @@ void fn_80209AF4(void *arg0)
     }
       send:
     ta = VariantInt((Variant *) (((u8 *) arg0) + 20));
-      tb = VariantInt((Variant *) new_var);
+      tb = VariantInt((Variant *) (((u8 *) arg0) + 40));
       tc = VariantInt((Variant *) (((u8 *) arg0) + 60));
       td = VariantInt((Variant *) (((u8 *) arg0) + 80));
       te = VariantInt((Variant *) (((u8 *) arg0) + 100));
