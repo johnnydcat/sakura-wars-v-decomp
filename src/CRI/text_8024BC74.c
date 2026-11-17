@@ -9862,7 +9862,6 @@ void fn_80256028(void *arg0) {
     ((s32 *)base)[9] = 8;
     ((s32 *)base)[11] = 8;
 }
-#pragma opt_common_subs reset
 #pragma pop
 #pragma pop
 #pragma global_optimizer off
