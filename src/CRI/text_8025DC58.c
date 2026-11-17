@@ -5475,7 +5475,6 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
 }
 
 #pragma global_optimizer on
-#pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_lifetimes off
 void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
@@ -5505,7 +5504,7 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
         if (((u32)dst & 0x1F) == 0) {
             if (arg2 >= 0) {
                 dc += 0x40;
-                for (i = 0; i != 8; ++i) {
+                for (i = 0; i < 8; i++) {
                     a0 = src0[0];
                     b0 = src1[0];
 
@@ -5528,7 +5527,7 @@ dst[1] = l | h;
                     dst = (u32 *)((u8 *)dst + pitch);
                 }
             } else {
-                for (i = 0; i != 8; ++i) {
+                for (i = 0; i < 8; i++) {
                     a0 = src0[0];
                     b0 = src1[0];
 
@@ -5556,7 +5555,7 @@ dst[1] = l | h;
             }
         } else if (arg2 >= 0) {
             dc += 0x40;
-            for (i = 0; i != 8; ++i) {
+            for (i = 0; i < 8; i++) {
                 a0 = src0[0];
                 b0 = src1[0];
 
@@ -5578,7 +5577,7 @@ dst[1] = l | h;
                 dst = (u32 *)((u8 *)dst + pitch);
             }
         } else {
-            for (i = 0; i != 8; ++i) {
+            for (i = 0; i < 8; i++) {
                 a0 = src0[0];
                 b0 = src1[0];
 
