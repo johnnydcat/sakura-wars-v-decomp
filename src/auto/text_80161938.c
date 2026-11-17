@@ -4633,7 +4633,7 @@ temp_ret_4.v = fn_803AD5E0((ScriptPair16D1F8 *)((u8 *)arg0 + 0x14), 0);
 
 M2C_FIELD(arg0, s32 *, 0x14) = temp_ret_4.i.hi;
 M2C_FIELD(arg0, s32 *, 0x18) = temp_ret_4.i.lo;
-M2C_FIELD(arg0, f32 *, 0x21C) = 0.0f;
+M2C_FIELD(arg0, f32 *, 0x21C) = fn_801CD9C0(arg0);
 stack298[0] = M2C_FIELD(arg0, s32 *, 0x14);
 stack298[1] = M2C_FIELD(arg0, s32 *, 0x18);
 temp_r3_5 = fn_803AD4A0((ScriptPair16D1F8 *)(arg0 + 0x14));
