@@ -6228,6 +6228,26 @@ typedef struct MpvBlkPrm {
 #define IN_STORE_RL() {                                                                                   s32 lv = prm->level * 2;                                                                         s32 val;                                                                                             val = ((prm->qmat[prm->last] * (lv * prm->qscale)) >> 4) - 1;                                        val |= 1;                                                                                            if (prm->sign) val = -val;                                                                           prm->coef[prm->last] = (val * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11;           }
 #define NI_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 NI_STORE_RL();                                                                                   }
 #define IN_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 IN_STORE_RL();                                                                                   }
+#define IN_COEF_PRM_B() {                                                                                 \
+    s32 idx_, mag_, fac_, q_; u32 w_;                                                                   \
+    scan += prm->run + 1;                                                                               \
+    idx_ = (s8) *(u8 *) scan;                                                                           \
+    prm->last = idx_;                                                                                   \
+    mag_ = prm->level * 2; fac_ = mag_ * prm->qscale;                                                   \
+    w_ = prm->qmat[idx_]; q_ = ((((s32) w_ * fac_) >> 4) - 1) | 1;                                      \
+    if (prm->sign) q_ = -q_;                                                                            \
+    prm->coef[idx_] = (q_ * M2C_FIELD(mpv, s16 **, 0x9B4)[idx_] + 0x400) >> 11;                         \
+}
+#define NI_COEF_PRM_B() {                                                                                 \
+    s32 idx_, mag_, fac_, q_; u32 w_;                                                                   \
+    scan += prm->run + 1;                                                                               \
+    idx_ = (s8) *(u8 *) scan;                                                                           \
+    prm->last = idx_;                                                                                   \
+    mag_ = prm->level * 2 + 1; fac_ = mag_ * prm->qscale;                                               \
+    w_ = prm->qmat[idx_]; q_ = ((((s32) w_ * fac_) >> 4) - 1) | 1;                                      \
+    if (prm->sign) q_ = -q_;                                                                            \
+    prm->coef[idx_] = (q_ * M2C_FIELD(mpv, s16 **, 0x9B4)[idx_] + 0x400) >> 11;                         \
+}
 #define NI_STORE_ENTRY(e, s) {                                                                        \
     prm->run = (e) & 0xFF;                                                         \
     prm->level = (s8) ((e) >> 8);                                                    \
@@ -6251,8 +6271,8 @@ typedef struct MpvBlkPrm {
 /* intra block, the DC read from a 16-bit window through the mask table at mpv + 0x9B0 (and scaled by 8) */
 s32 fn_802609C4(void *mpv, MpvBlkPrm *prm) {
     u32 current, next, bits;
-    u32 *stream;
     s32 count, index, quant, level, len, run, tmp;
+    u32 *stream;
     u32 top;
     s8 *scan;
     u32 entry;
@@ -6635,17 +6655,23 @@ s32 fn_802609C4(void *mpv, MpvBlkPrm *prm) {
             bits <<= 1;
             entry = M2C_FIELD(mpv, u32 **, 0x990)[bits >> 25];
             prm->run = entry & 0xFF;
-            if ((entry & 0xFF) == 0x40) {
-                NI_ESCAPE();
-            } else {
+            if ((s32) (entry & 0xFF) != 0x40) {
                 len = entry >> 16;
                 prm->len = len;
                 prm->level = (s8) (entry >> 8);
-                prm->sign = (bits >> (33 - len)) & 1;
+                bits >>= 33 - len;
+                prm->sign = bits & 1;
+            } else {
+                prm->len = 20;
+                prm->run = (s8) ((u32) ((s32) ((bits >> 11) & 65535) >> 2) >> 8);
+                level = (s8) ((bits >> 13) & 255);
+                if (((bits >> 13) & 127) == 0) { level = (level << 1) | ((bits >> 5) & 255); prm->len = 28; }
+                if (level < 0) { prm->sign = 1; level = -level; } else prm->sign = 0;
+                prm->level = level;
             }
             count += prm->len;
             NI_ADVANCE(prm->len);
-            IN_COEF_PRM();
+            IN_COEF_PRM_B();
             continue;
         case 30: case 31:
             scan += 6; prm->last = *scan;
@@ -6746,27 +6772,29 @@ s32 fn_802609C4(void *mpv, MpvBlkPrm *prm) {
         case 4: case 5: case 6: case 7:
             bits <<= 1;
             NI_ESCAPE();
-            IN_COEF_PRM();
+            IN_COEF_PRM_B();
             count += prm->len;
             NI_ADVANCE(prm->len);
             continue;
         case 2: case 3:
             prm->len = 11;
-            bits = (bits >> 21) & 0x3ff;
+            bits >>= 21;
+            bits &= 0x3ff;
             count += 11;
             e16 = M2C_FIELD(mpv, s16 **, 0x994)[bits >> 1];
             NI_STORE_ENTRY(e16, bits);
-            NI_ADVANCE(11);
-            IN_COEF_PRM();
+            NI_ADVANCE(prm->len);
+            IN_COEF_PRM_B();
             continue;
         case 1:
             prm->len = 13;
-            bits = (bits >> 19) & 0xfff;
+            bits >>= 19;
+            bits &= 0xfff;
             count += 13;
             e16 = M2C_FIELD(mpv, s16 **, 0x998)[bits >> 1];
             NI_STORE_ENTRY(e16, bits);
-            NI_ADVANCE(13);
-            IN_COEF_PRM();
+            NI_ADVANCE(prm->len);
+            IN_COEF_PRM_B();
             continue;
         case 0:
             bits <<= 1;
@@ -6780,7 +6808,7 @@ s32 fn_802609C4(void *mpv, MpvBlkPrm *prm) {
             NI_STORE_ENTRY(e16, bits);
             count += len;
             NI_ADVANCE(len);
-            IN_COEF_PRM();
+            IN_COEF_PRM_B();
             continue;
         case 254:
             prm->last = scan[1];
@@ -8293,9 +8321,12 @@ finish:
 
 #pragma use_lmw_stmw on
 extern "C" s32 fn_80267624(void *mpv, MpvBlkPrm *prm) {
-    u32 current, next, bits;
     u32 *stream;
-    s32 count, index, quant, level, len, run, tmp;
+    u32 current;
+    u32 next;
+    s32 count;
+    u32 bits;
+    s32 index, quant, level, len, run, tmp;
     u32 top;
     s8 *scan;
     u32 entry;
@@ -8716,7 +8747,7 @@ decoded:
             }
             count += prm->len;
             NI_ADVANCE(prm->len);
-            NI_COEF_PRM();
+            NI_COEF_PRM_B();
             continue;
         case 30: case 31:
             scan += 6; prm->last = *scan;
@@ -8817,7 +8848,7 @@ decoded:
         case 4: case 5: case 6: case 7:
             bits <<= 1;
             NI_ESCAPE();
-            NI_COEF_PRM();
+            NI_COEF_PRM_B();
             count += prm->len;
             NI_ADVANCE(prm->len);
             continue;
@@ -8828,7 +8859,7 @@ decoded:
             e16 = M2C_FIELD(mpv, s16 **, 0x994)[bits >> 1];
             NI_STORE_ENTRY(e16, bits);
             NI_ADVANCE(11);
-            NI_COEF_PRM();
+            NI_COEF_PRM_B();
             continue;
         case 1:
             prm->len = 13;
@@ -8837,7 +8868,7 @@ decoded:
             e16 = M2C_FIELD(mpv, s16 **, 0x998)[bits >> 1];
             NI_STORE_ENTRY(e16, bits);
             NI_ADVANCE(13);
-            NI_COEF_PRM();
+            NI_COEF_PRM_B();
             continue;
         case 0:
             bits <<= 1;
@@ -8851,7 +8882,7 @@ decoded:
             NI_STORE_ENTRY(e16, bits);
             count += len;
             NI_ADVANCE(len);
-            NI_COEF_PRM();
+            NI_COEF_PRM_B();
             continue;
         case 254:
             prm->last = scan[1];
