@@ -12641,9 +12641,10 @@ if(M2C_FIELD(arg0,s32*,0x94))fn_801757AC(M2C_FIELD(arg0,s32*,0x94));
 fn_8018609C(M2C_FIELD(arg0,s32*,0x80));
 if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
-s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
+u32 value; s32 id;
+id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-u32 value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
+value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
 if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value&~15)|(arg3&15);
 }}
 changed=1;
@@ -25565,7 +25566,6 @@ M2C_FIELD(v,f32*,32)=x1;M2C_FIELD(v,f32*,36)=y0;M2C_FIELD(v,f32*,40)=z;v->words[
 M2C_FIELD(v,f32*,48)=x1;M2C_FIELD(v,f32*,52)=y1;M2C_FIELD(v,f32*,56)=z;v->words[15]=c1;
 }
 #pragma opt_common_subs off
-#pragma scheduling 750
 void fn_801B618C(void *arg0) {
 extern f32 lbl_805736C0,lbl_805736D4,lbl_805736E0,lbl_805736E4,lbl_805736E8,lbl_805736EC;
 extern u32 lbl_805736D8,lbl_805736DC;
@@ -25597,9 +25597,9 @@ fn_8036FED8(M2C_FIELD(arg0,s32*,0x7C),1);fn_80362968(lbl_805709A0);
 left=lbl_805736E0+M2C_FIELD(arg0,f32*,0x84);
 top=lbl_805736E4+M2C_FIELD(arg0,f32*,0x88);
 right[0]=lbl_805736EC+left;bottom[0]=lbl_805736E0+top;
-color=colors;i=0;
 colors[0]=lbl_805736D8;colors[1]=lbl_805736DC;
 step[0]=lbl_805736E8;
+color=colors;i=0;
 do {
 z=M2C_FIELD(arg0,f32*,0xA0);y0=step[0]*(f32)i+top;y1=step[0]*(f32)i+bottom[0];
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
