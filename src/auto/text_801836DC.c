@@ -25140,8 +25140,10 @@ u64 fn_803AD5E0(s32, s32);
 #pragma dont_inline off
 #pragma always_inline on
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
-    union { u64 v; struct {u32 hi,lo;} i; } w;
-    w.v = M2C_FIELD(obj, u64 *, 0x14) = fn_803AD5E0(src, 0);
+    Word801CE w;
+    w.v = fn_803AD5E0(src, 0);
+    M2C_FIELD(obj, s32 *, 0x18) = w.i.lo;
+    M2C_FIELD(obj, s32 *, 0x14) = w.i.hi;
 }
 #pragma pop
 
