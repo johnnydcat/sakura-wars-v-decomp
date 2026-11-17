@@ -21618,12 +21618,6 @@ static inline u32 *StageEntryListB_801AD3F0(void *t, u32 count, s32 innerKey) {
     u8 *e = FindStageEntryB_801AD3F0(t, count, innerKey);
     return e ? M2C_FIELD(e, u32 **, 8) : 0;
 }
-static inline s32 StageListIndexOfK_801AD3F0(u32 key, u32 *list, u32 n) {
-    s32 i;
-    for (i = 0; i < n; list++, i++) if (key == *list) return i;
-
-    return -1;
-}
 static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
     s32 i;
     for (i = 0; i < n; list++, i++) if (key == *list) return i;
@@ -25980,8 +25974,9 @@ void fn_801B7410(void *arg0) {
     extern const f64 lbl_80573740;
     extern const f32 lbl_803C4938[4];
     u32 count;
+    void *actor = arg0;
     void **list;
-    union {u8 *value; u32 address;} elem;
+    struct {u8 *value;} elem;
     u32 n, i, j;
     void *item;
     u8 *other;
@@ -25999,12 +25994,12 @@ void fn_801B7410(void *arg0) {
     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
     elem.value = (u8 *) M2C_FIELD(arg0, void **, 0x8C) + 0xE74;
     ctx = M2C_FIELD((void *) lbl_805709A0, s32 *, 0x28);
-    fn_801C8D28(arg0);
+    fn_801C8D28(actor);
     box.x = M2C_FIELD(arg0, f32 *, 0x29C);
     box.y = M2C_FIELD(arg0, f32 *, 0x2A0);
     box.z = M2C_FIELD(arg0, f32 *, 0x2A4);
     box.w = M2C_FIELD(arg0, f32 *, 0x2A8);
-    if (Actor_fn_801C113C_Is0(arg0)) {
+    if (Actor_fn_801C113C_Is0(actor)) {
         box.y = lbl_80573730;
     } else {
         fn_8016F50C((s32) (lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x8C) : NULL), (s32) arg0, eye, at, 0);
@@ -26031,7 +26026,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
                 M2C_FIELD(elem.value, f32 *, 8) = neg2.y;
                 M2C_FIELD(elem.value, f32 *, 0xC) = neg2.z;
                 M2C_FIELD(elem.value, f32 *, 0x10) = neg2.w;
-            } else if (Actor_fn_801C113C_Is0(arg0)) {
+            } else if (Actor_fn_801C113C_Is0(actor)) {
                 Vec4Copy_Set((Vec4Copy *)(elem.value+4),pos.x-box.x,lbl_80573730,pos.z-box.z,lbl_80573734);
             } else {
                 Vec4Copy_Set((Vec4Copy *)(elem.value+4),pos.x-box.x,lbl_80573730,pos.y-box.y,lbl_80573734);
@@ -26052,7 +26047,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
             elem.value += 0x54;
         }
     }
-    fn_801C8D28(arg0);
+    fn_801C8D28(actor);
     pos2[0].x = M2C_FIELD(arg0, f32 *, 0x29C);
     pos2[0].y = M2C_FIELD(arg0, f32 *, 0x2A0);
     pos2[0].z = M2C_FIELD(arg0, f32 *, 0x2A4);
@@ -26066,7 +26061,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
             pos2[1].y = M2C_FIELD(elem.value, f32 *, 8);
             pos2[1].z = M2C_FIELD(elem.value, f32 *, 0xC);
             pos2[1].w = M2C_FIELD(elem.value, f32 *, 0x10);
-            if (Actor_fn_801C113C_Is0(arg0)) {
+            if (Actor_fn_801C113C_Is0(actor)) {
                 for (j = i + 1; j < n; j++) {
                     o = (u8 *) M2C_FIELD(arg0, void **, 0x8C) + j * 0x54;
                     if (M2C_FIELD(o, void **, 0xE74) != arg0 && M2C_FIELD(o, s32 *, 0xEC4) == 0) {
