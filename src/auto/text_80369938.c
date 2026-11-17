@@ -2297,7 +2297,7 @@ void fn_8036B3BC(void *arg0) {
 #pragma cplusplus off
 s32 fn_8036B3F4();
 #pragma cplusplus reset
-s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 *arg5) {
+s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  s32 fn_8036BF48();
  s32 fn_80372F34(s32);
  M2C_UNK fn_8037EDD0(void*,void*,s32);
@@ -2305,10 +2305,9 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 *arg5) {
  void fn_8038E8AC(void*,s32);
  extern const s32 lbl_803D9CF0[];
  extern s32 lbl_805709A0;
- void *ctx;
+ void *ctx=(void*)lbl_805709A0;
  s32 *p5=arg5;
- u8 *out;
- struct {u8 *value;} parent;
+ u8 *p4=(u8*)arg4;
  s32 p3=arg3,p2=arg2,p1=arg1;
  void *p0=arg0;
  s32 zero;
@@ -2316,40 +2315,38 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 *arg5) {
  s32 one=1;
  u8 *buf;
  s32 size,mode;
- parent.value=arg4;
  zero=0;
- ctx=(void*)lbl_805709A0;
  while(p0) {
  if(fn_8036ABB4(p0)||fn_8036AD0C(p0)||M2C_FIELD(p0,s32*,0xC0)) {
- if(parent.value) {
- fn_8038E8AC(M2C_FIELD(parent.value,u8**,4)+0x40,M2C_FIELD(parent.value,s32*,0x94));
+ if(p4) {
+ fn_8038E8AC(M2C_FIELD(p4,u8**,4)+0x40,M2C_FIELD(p4,s32*,0x94));
  fn_8036BF48(p0);fn_8038E8AC(0,0);
  } else fn_8036BF48(p0);
  }
- out=(u8*)fn_80372F34(0xAC);if(!out)return 0;
+ arg4=fn_80372F34(0xAC);if(!arg4)return 0;
  M2C_FIELD(ctx,s32*,0x124)=one;
- M2C_FIELD(out,s32*,0x88)=M2C_FIELD(ctx,s32*,0x120);
+ M2C_FIELD(arg4,s32*,0x88)=M2C_FIELD(ctx,s32*,0x120);
  M2C_FIELD(ctx,s32*,0x184)=one;
  fn_80369F88(M2C_FIELD(ctx,Struct80369F88**,0x180));
- M2C_FIELD(out,s32*,0x8C)=M2C_FIELD(ctx,s32*,0x180);
- fn_8039EBFC(out,(s32)p0+0x3C,0x40);
- M2C_FIELD(out,s32*,0x94)=M2C_FIELD(p0,s32*,0xF0);
- M2C_FIELD(out,s32*,0x98)=p1;M2C_FIELD(out,s32*,0x9C)=p2;M2C_FIELD(out,s32*,0xA0)=p3;
+ M2C_FIELD(arg4,s32*,0x8C)=M2C_FIELD(ctx,s32*,0x180);
+ fn_8039EBFC((void*)arg4,(s32)p0+0x3C,0x40);
+ M2C_FIELD(arg4,s32*,0x94)=M2C_FIELD(p0,s32*,0xF0);
+ M2C_FIELD(arg4,s32*,0x98)=p1;M2C_FIELD(arg4,s32*,0x9C)=p2;M2C_FIELD(arg4,s32*,0xA0)=p3;
  mode=M2C_FIELD(p0,s32*,0xC8);if(!mode)mode=M2C_FIELD(ctx,s32*,0x6C);
- M2C_FIELD(out,s32*,0x90)=table[mode];
- if(M2C_FIELD(out,s32*,0x90)) {
- if(!M2C_FIELD(p0,s32*,0xC8))fn_8039EBFC(out+0x40,(s32)ctx+0x2C,0x40);
- else fn_8039EBFC(out+0x40,(s32)p0+0x7C,0x40);
+ M2C_FIELD(arg4,s32*,0x90)=table[mode];
+ if(M2C_FIELD(arg4,s32*,0x90)) {
+ if(!M2C_FIELD(p0,s32*,0xC8))fn_8039EBFC((u8*)arg4+0x40,(s32)ctx+0x2C,0x40);
+ else fn_8039EBFC((u8*)arg4+0x40,(s32)p0+0x7C,0x40);
  }
  if(M2C_FIELD(p0,void**,0xCC)) {
  size=M2C_FIELD(p0,s32*,0xD0);buf=(u8*)fn_80372F34(size);if(!buf)return 0;
  fn_8037EDD0(buf,M2C_FIELD(p0,void**,0xCC),size);
- M2C_FIELD(out,void**,0xA4)=buf;M2C_FIELD(out,s32*,0xA8)=size;
- } else { M2C_FIELD(out,void**,0xA4)=(void*)zero;M2C_FIELD(out,s32*,0xA8)=zero; }
- M2C_FIELD(p0,s32*,0xFC)=zero;M2C_FIELD(out,u8**,0x84)=parent.value;M2C_FIELD(out,void**,0x80)=(void*)zero;
- *p5=(s32)out;p5=(s32*)(out+0x80);
+ M2C_FIELD(arg4,void**,0xA4)=buf;M2C_FIELD(arg4,s32*,0xA8)=size;
+ } else { M2C_FIELD(arg4,void**,0xA4)=(void*)zero;M2C_FIELD(arg4,s32*,0xA8)=zero; }
+ M2C_FIELD(p0,s32*,0xFC)=zero;M2C_FIELD(arg4,u8**,0x84)=p4;M2C_FIELD(arg4,void**,0x80)=(void*)zero;
+ *p5=arg4;p5=(s32*)(arg4+0x80);
  if(M2C_FIELD(p0,void**,0xC0)) {
- p5=(s32*)fn_8036B3F4(M2C_FIELD(p0,void**,0xC0),p1,p2,p3,out,p5);if(!p5)return 0;
+ p5=(s32*)fn_8036B3F4(M2C_FIELD(p0,void**,0xC0),p1,p2,p3,arg4,p5);if(!p5)return 0;
  }
  p0=M2C_FIELD(p0,void**,0xC4);
  }
@@ -6709,7 +6706,7 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     f32 x;
     f32 y;
     f32 t;
-    f32 z;
+    f32 w;
 
     fn_80371EA0(sp8, arg2, arg1);
     fn_803A1100(sp8, sp8);
@@ -6717,11 +6714,13 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     x = pos[0];
     y = pos[1];
     t = t * farg0 + x;
-    z = pos[2];
-    out[0] = t;
-    y = sp8[1] * farg0 + y;
-    out[1] = y;
-    out[2] = sp8[2] * farg0 + z;
+    {
+        f32 z = pos[2];
+        out[0] = t;
+        y = sp8[1] * farg0 + y;
+        out[1] = y;
+        out[2] = sp8[2] * farg0 + z;
+    }
 }
 #pragma pop
 
