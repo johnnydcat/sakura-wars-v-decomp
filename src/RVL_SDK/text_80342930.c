@@ -1543,13 +1543,13 @@ void fn_80342930(arg0, tables)
 void *arg0;
 AiTables *tables;
 {
-    extern u32 lbl_8057069C;
-    s16 *vol;
-    s16 *sur;
-    s32 *vol32;
     s32 left;
-    s32 invRight;
     s32 invLeft;
+    s16 *sur;
+    s32 invRight;
+    s16 *vol;
+    s32 *vol32;
+    extern u32 lbl_8057069C;
     s32 right;
 
     tables = &lbl_80426B88;

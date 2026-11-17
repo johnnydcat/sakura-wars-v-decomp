@@ -25168,11 +25168,15 @@ static inline void Seek801B4C0C(u8 *obj, s32 src) {
 #pragma dont_inline off
 #pragma scheduling 750
 s32 fn_801B4C0C(s32 object, void *arg1) {
-    u8 *p;
-    s32 j;
-    s32 i;
+    s32 t1;
+    s32 t0;
+    s32 t3;
     s32 shift;
-    s32 t0, t1, t2, t3, old;
+    s32 i;
+    s32 j;
+    s32 old;
+    s32 t2;
+    u8 *p;
     u8 *arg0 = (u8 *)object;
     s32 fn_801CD99C(void *);
     f32 fn_801CD9C0(void *);

@@ -6565,10 +6565,14 @@ s32 fn_80250168(void *arg0, void *arg1) {
     extern s32 lbl_8046E678[];
     extern s32 lbl_80413818[];
     extern s32 lbl_8041383C[];
-    s32 p30,p31;
-    s32 save_count,save_w,save_h;
     s32 p26;
-    void *a1,*a0;
+    s32 p30;
+    s32 save_count;
+    s32 save_w;
+    s32 save_h;
+    s32 p31;
+    void *a1;
+    void *a0;
     struct {s32 value;} p23,p22,p21,p20;
     s32 r19,r18,abuf,vbuf;
     s32 *g;

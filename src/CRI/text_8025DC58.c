@@ -5941,7 +5941,14 @@ void fn_8025F81C(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 void fn_8025FE6C(void *arg0) {
-u32 x0,y0,x1,y1,x2,y2,x3,y3;
+    u32 y1;
+    u32 x1;
+    u32 x3;
+    u32 x0;
+    u32 x2;
+    u32 y3;
+    u32 y2;
+    u32 y0;
 u32 *out; u8 *a,*b; s32 stride,i;
 struct {s32 row;} loop;
 b=M2C_FIELD(arg0,u8**,0x28); a=M2C_FIELD(arg0,u8**,0x24);
