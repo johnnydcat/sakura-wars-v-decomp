@@ -1436,6 +1436,17 @@ static inline void changeScene50234(void *obj) {
         fn_8019C7D0(lbl_8056FF88, M2C_FIELD(obj, u32 *, 0x454), 0);
     }
 }
+#pragma push
+#pragma inline_max_size 1000
+static inline void notifyScenePair(void *state, void *cfg) {
+    extern void *lbl_8056FF88;
+    void fn_8019C7D0(void *, u32, s32);
+    void *o = M2C_FIELD(state, void **, 0x68);
+    if (M2C_FIELD(o, u32 *, 0x454) != M2C_FIELD(cfg, u32 *, 0x8)) {
+        fn_8019C7D0(lbl_8056FF88, M2C_FIELD(o, u32 *, 0x454), 0);
+    }
+}
+#pragma pop
 static inline u32 countRec50234(RecTable8014 *table,s32 key) { Rec8014 *r=findRec8014(table,key); return r ? r->count : 0; }
 static inline u32 *listRec50234(RecTable8014 *table,s32 key) { Rec8014 *r=findRec8014(table,key); return r ? (u32*)r->pad[0] : 0; }
 static inline s32 indexRec50234(RecTable8014 *table, s32 key, u32 value) {
@@ -2888,12 +2899,12 @@ extern "C" s32 fn_80150234(void *arg0) {
     s32 mode;
     long next;
     s32 idx;
-    register void *target;
+    void *targetValue; void *&target=targetValue;
     s32 count;
     Rec8014 *r2;
     register void *obj;
     Rec8014 *rec;
-    s32 key;
+    s32 keyValue; s32 &key=keyValue;
 
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         var_r0 = 0;
