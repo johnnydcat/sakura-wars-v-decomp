@@ -10494,8 +10494,6 @@ void fn_800B6B1C(void) {
 
 }
 
-#pragma push
-#pragma global_optimizer off
 void fn_800B6B20(void *arg0) {
     extern const f32 lbl_80571DF8;
     extern const f32 lbl_80571DFC;
