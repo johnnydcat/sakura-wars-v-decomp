@@ -39747,7 +39747,7 @@ void *fn_80060E50(void *arg0) {
  void fn_8035F194(s32); void fn_8035F18C(s32);
  s32 fn_80061D94(void *,void *,s32,s32);
  M2C_UNK fn_800617C8(void *,s32);
- u32 count; void *end; u32 offset; void *node; void *self;
+ u32 count; u8 *end; u32 offset; void *node; void *self;
  s32 old1; s32 old2; void *old; void *result; u32 i; void *group;
  self=arg0;
  old1=fn_8035F198(); fn_8035F194(M2C_FIELD(self,u32*,0xAC)&8);
@@ -40475,9 +40475,7 @@ void *after;
 void *head=arg3;
 f32 sphere[8];
 Vec4_80048EF0 copy,tmp;
-u32 filter;
-handle=M2C_FIELD(owner,s32*,0x30);
-if(!handle) return 0;
+if(!(handle=M2C_FIELD(owner,s32*,0x30))) return 0;
 sphere[0]=M2C_FIELD(shape,f32*,0);
 sphere[1]=M2C_FIELD(shape,f32*,4);
 sphere[2]=M2C_FIELD(shape,f32*,8);
@@ -40490,13 +40488,13 @@ return 0;
 }
 if(head) {
 p=head;
-filter=fn_8035F198();
-for(;p;) {
+handle=fn_8035F198();
+while(p) {
 next=M2C_FIELD(p,void**,0x80);
 fn_803A1240(&tmp,shape,p);
 copy=tmp;
 M2C_FIELD(p,f32*,0x74)=fn_803A10FC((u8*)p+0x10,&copy);
-if(filter != 0 && !(M2C_FIELD(p,f32*,0x74)>lbl_805716F0)) {
+if(handle && !(M2C_FIELD(p,f32*,0x74)>lbl_805716F0)) {
 if(!M2C_FIELD(p,void**,0x7C)) {
 next=M2C_FIELD(p,void**,0x80);
 if(next) {
@@ -45698,7 +45696,6 @@ static inline void GetTextPos6E780(void *self, s32 *x, s32 *y) {
  *x=M2C_FIELD(w,s32*,0x18)+M2C_FIELD(w,s32*,0xc)*0x14;
  *y=M2C_FIELD(w,s32*,0x1c);
 }
-#pragma opt_lifetimes off
 void fn_8006E780(void *arg0) {
  extern char lbl_803E7708[];
  extern s32 lbl_805709A0;
