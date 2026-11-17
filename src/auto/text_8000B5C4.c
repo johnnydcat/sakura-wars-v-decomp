@@ -25911,6 +25911,10 @@ s32 fn_80041ED0(void) {
     return 0x3F;
 }
 
+#pragma global_optimizer off
+#pragma opt_common_subs off
+#pragma global_optimizer off
+#pragma opt_propagation off
 void fn_80041ED8(void *arg0) {
 s32 fn_8037D2CC(s32,s32,s32);
 void fn_803A1100(s32,s32);
@@ -33242,9 +33246,10 @@ f32 step;
         v70[1] = 0;
         v70[2] = 0;
         v70[3] = 0;
-        M2C_FIELD(v70, f32 *, 0) = SwapF32Pair_8005F35C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x14));
-        M2C_FIELD(v70, f32 *, 4) = SwapF32Pair_8005F35C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x18));
-        M2C_FIELD(v70, f32 *, 8) = SwapF32Pair_8005F35C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x1C));
+        p = M2C_FIELD(arg0, void **, 0x2C);
+        M2C_FIELD(v70, f32 *, 0) = SwapF32Pair_8005F35C((f32 *) ((u8 *) p + 0x14));
+        M2C_FIELD(v70, f32 *, 4) = SwapF32Pair_8005F35C((f32 *) ((u8 *) p + 0x18));
+        M2C_FIELD(v70, f32 *, 8) = SwapF32Pair_8005F35C((f32 *) ((u8 *) p + 0x1C));
         fn_803A11D0(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, void **, 0x54), v70);
     }
     i = M2C_FIELD(arg0, s32 *, 0x8C);
