@@ -2126,9 +2126,8 @@ if(!M2C_FIELD(arg0,void **,12) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,
 if(!M2C_FIELD(arg0,void **,16) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,144)) flags&=~4096U;
 if(!M2C_FIELD(arg0,void **,24) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,180)) flags&=~8192U;
 if(!M2C_FIELD(arg0,void **,40) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,72)) flags&=~1024U;
-m200=flags&512;
-weights=(f32*)((u8*)arg2+slot*4);
-src16=src*16; dst16=dst*16; m100=flags&256; m800=flags&0x800; dst4=dst*4; src4=src*4; m1000=flags&4096; src8=src*8; dst8=dst*8; m2000=flags&8192;
+weights=(f32*)((u8*)arg2+(s32)(slot*4));
+m200=flags&512; src16=src*16; dst16=dst*16; m100=flags&256; m800=flags&0x800; dst4=dst*4; src4=src*4; m1000=flags&4096; src8=src*8; dst8=dst*8; m2000=flags&8192;
 off16=0;off4=0;off8=0;
 for(i=0;i<count;i++) {
 if(m200) {
@@ -2226,7 +2225,7 @@ if(src->items) { dst->items=(void*)fn_80388CAC(src->count24*24); fn_8039EBFC(dst
 void fn_80389A68(void *arg0, s32 arg1) {
 
  M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
- void fn_803893C8(void*,void*,void*,u32,u32,u32,u32,u32);
+ void fn_803893C8();
  extern f32 lbl_805758E8;
  f32 weights[6][9];
  Mesh803898D0 out;
@@ -9970,7 +9969,7 @@ GXSetProjection(projection,1);GXClearVtxDesc();GXSetVtxDesc(9,1);GXSetVtxDesc(13
 GXSetVtxAttrFmt(0,9,1,4,0);GXSetVtxAttrFmt(0,13,1,4,0);fn_80345F00(matrix);GXLoadPosMtxImm(matrix,0);GXSetCurrentMtx(0);
 GXBegin(0x80,0,4);
 width=lbl_8056FBDC;
-y=lbl_80570BA4;x=lbl_80570BA0;
+x=lbl_80570BA0;y=lbl_80570BA4;
 x2=lbl_80570BA0;
 right=(f32)((f64)width+x2);
 *(volatile f32*)0xCC008000=x;
