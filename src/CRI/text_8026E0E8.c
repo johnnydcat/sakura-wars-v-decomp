@@ -7760,6 +7760,7 @@ s32 fn_802728E4(s32 *arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
+#pragma opt_common_subs on
 s32 fn_802729C4(s32 *arg0) {
  void fn_80286564(void *, s32, u32);
  void fn_8026C190();
@@ -8375,7 +8376,7 @@ ret=status;
 done:
 return ret;
 }
-#pragma pop
+#pragma opt_register_coloring reset
 
 s32 fn_80273D0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     s32 fn_8027E748(s32, s32);
