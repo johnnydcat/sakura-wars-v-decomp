@@ -303,6 +303,22 @@ static inline void *Actor_MotionEntry(const void *p, s32 id) {
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) return NULL;
     return M2C_FIELD(table, u8 **, 0x1C) + index * 12;
 }
+static inline void *Actor_SwapMotion1148(void *previous, void *p, s32 id) {
+    void *table, *next;
+    u32 index;
+    void *list = M2C_FIELD(p, void **, 0x21C);
+    M2C_FIELD(p, void **, 0x1C0) = previous;
+    if (list == NULL) next = NULL;
+    else {
+        index = fn_801B2D10(p, id);
+        table = M2C_FIELD(p, void **, 0x21C);
+        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
+        else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
+    }
+    M2C_FIELD(p, void **, 0x1BC) = next;
+    return M2C_FIELD(p, void **, 0x1BC);
+}
+
 static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
@@ -26011,7 +26027,6 @@ void fn_801B7410(void *arg0) {
         fn_8036EEEC(ctx, mtx, &box, &box);
     }
     n = 0;
-    ctx = 0;
     for (i = 0; i < count; list++, i++) {
         item = *list;
         #pragma cplusplus on
@@ -26048,7 +26063,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
             M2C_FIELD(elem.value, s32 *, 0x38) = M2C_FIELD(elem.value, s32 *, 0x18);
             M2C_FIELD(elem.value, s32 *, 0x3C) = M2C_FIELD(elem.value, s32 *, 0x1C);
             M2C_FIELD(elem.value, s32 *, 0x40) = M2C_FIELD(elem.value, s32 *, 0x20);
-            M2C_FIELD(elem.value, s32 *, 0x50) = ctx;
+            M2C_FIELD(elem.value, s32 *, 0x50) = 0;
             elem.value += 0x54;
         }
     }
@@ -34080,8 +34095,8 @@ if(obj)obj=fn_80145C34(obj,arg0->map);
 arg0->path=obj;
 if(!obj)return 0;
 map=arg0->map;wrap=M2C_FIELD(map,s32 *,0x7C);
-cell=CellAt801C8958(map,(s16)bestx,(s16)besty);
-best=M2C_FIELD(cell,s16 *,0xE);
+obj=CellAt801C8958(map,(s16)bestx,(s16)besty);
+best=M2C_FIELD(obj,s16 *,0xE);
 do{
 fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
 for(i=0;i<4;i++){
@@ -34090,14 +34105,14 @@ if(ny<0)continue;
 map=arg0->map;
 if(ny>=M2C_FIELD(map,s16 *,0x7A))continue;
 if(!wrap){if(nx<0 || nx>=M2C_FIELD(map,s16 *,0x78))continue;}
-cell=CellAt801C8958(map,nx,ny);
-if(!cell)continue;
-u32 flags=M2C_FIELD(cell,u32 *,4);
+obj=CellAt801C8958(map,nx,ny);
+if(!obj)continue;
+u32 flags=M2C_FIELD(obj,u32 *,4);
 if(!(flags&0x02000000))continue;
 if(nx!=cx || ny!=cy){if(flags&0x0C000000)continue;if(flags&4)continue;}
-e=M2C_FIELD(cell,s16 *,0xE);
+e=M2C_FIELD(obj,s16 *,0xE);
 if(e==0)goto success;
-if((s16)best>e){best=e;bestx=nx;besty=ny;M2C_FIELD(cell,u32 *,4)|=0x80000000;break;}
+if((s16)best>e){best=e;bestx=nx;besty=ny;M2C_FIELD(obj,u32 *,4)|=0x80000000;break;}
 }
 }while(i<4);
 if((s16)best!=0)goto fail;
