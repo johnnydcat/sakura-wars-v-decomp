@@ -10611,14 +10611,6 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma opt_propagation on
 #pragma opt_lifetimes on
 #pragma opt_propagation off
-static inline void fn_8027E92C_setCallbacks(s32 obj, void *a, void *b, s32 c, void *d, void *e, void *f) {
-    M2C_FIELD(obj, void **, 0xD98) = a;
-    M2C_FIELD(obj, void **, 0xD9C) = b;
-    M2C_FIELD(obj, s32 *, 0xDA0) = c;
-    M2C_FIELD(obj, void **, 0xDA4) = d;
-    M2C_FIELD(obj, void **, 0xDA8) = e;
-    M2C_FIELD(obj, void **, 0xDAC) = f;
-}
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus off
@@ -10635,12 +10627,7 @@ s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
 
-    M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
-    M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
-    M2C_FIELD(arg0, s32 *, 0xDA0) = 0;
-    M2C_FIELD(arg0, void * *, 0xDA4) = (void *) &fn_8027F458;
-    M2C_FIELD(arg0, void * *, 0xDA8) = (void *) &fn_8027F494;
-    M2C_FIELD(arg0, void * *, 0xDAC) = (void *) &fn_8027F518;
+    fn_8027E92C_setCallbacks(arg0, (void *) &fn_8027F380, (void *) &fn_8027F3E8, 0, (void *) &fn_8027F458, (void *) &fn_8027F494, (void *) &fn_8027F518);
     M2C_FIELD(arg1, s32 *, 0x18) = 0;
     M2C_FIELD(arg1, s32 *, 0x1C) = 0;
     M2C_FIELD(arg1, s32 *, 0x20) = 0;
