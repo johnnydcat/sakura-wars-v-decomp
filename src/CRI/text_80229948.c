@@ -1802,7 +1802,6 @@ extern S8044E4F0 lbl_8044E4F0;
 #pragma global_optimizer off
 #pragma scheduling 7400
 void fn_80229948(void) {
-#pragma scheduling 750
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
     extern S8044E4F0 lbl_8044E4F0;
@@ -1854,7 +1853,7 @@ void fn_802299FC(void) {
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
 
-    if ((p->count -= 1) == 0) {
+    if (!--p->count) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -2141,6 +2140,12 @@ s32 fn_8022A338(s32 arg0) {
     return temp_r31;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 CriOff8022A378(s32 v) { return v; }
+#pragma pop
+
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 s32 fn_8022A378(s32 arg0) {
@@ -2182,7 +2187,6 @@ s32 fn_8022BC30(s32,s32,s32);
     s32 var_r3_2;
     s32 var_r3_3;
     s32 var_r3_4;
-    struct { s32 value; } var_r3_5;
     s32 var_r3_6;
     s32 var_r3_7;
     s32 var_r3_8;
@@ -2240,6 +2244,7 @@ s32 fn_8022BC30(s32,s32,s32);
     void *temp_r9_5;
     s32 game;
     void *active;
+    struct { s32 value; } var_r3_5;
 
     game = lbl_8044ED68;
     var_r28 = 0;
@@ -3823,34 +3828,34 @@ void fn_8022D6A8(void *arg0) {
  M2C_UNK memcpy();
  extern u8 lbl_803CB248[]; extern void (*lbl_80451A9C[])(void *, s32);
  BufRange range, rest;
- struct {s32 size;} length;
+ s32 length;
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
- M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
- length.size=range.size;
- if(length.size<=0){
-  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+ M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
+ length=range.size;
+ if(length<=0){
+  M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
  if(M2C_FIELD(handle,s16*,0x9A)==0&&M2C_FIELD(handle,s16*,0x98)!=0xD){
   char *p; s32 i;
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
-  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
-  length.size=range.size;
-  if(length.size<0x10){
-   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+  M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
+  length=range.size;
+  if(length<0x10){
+   M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
  }
  if(M2C_FIELD(handle,s16*,0x9A)==0&&M2C_FIELD(handle,s16*,0x98)!=0xD){
   n=fn_80235478(handle,range.start);
   if(n==0||n>range.size){
-   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+   M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
   if(n<0){
-   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+   M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    if(fn_80234DF4()==0) fn_8023807C((s32)lbl_803CB248,(s32)(lbl_803CB248+0x1E));
    M2C_FIELD(arg0,u8*,1)=4;
    return;
@@ -3868,11 +3873,11 @@ void fn_8022D6A8(void *arg0) {
  if(fn_802355B0((s32)handle)==2) memcpy((u8*)arg0+0x60,(void*)range.start,range.size<0x40?range.size:0x40);
  type=fn_802355B0((s32)handle);
  if((u32)(type-10)<=3||type==20||type==15){
-  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+  M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
  } else {
   fn_802449D0(&range,n,&range,&rest);
-  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&range);
-  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&rest);
+  M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x20)(stream,0,&range);
+  M2C_FIELD(*(void**)stream,s32 (**)(void*,s32,BufRange*),0x1C)(stream,1,&rest);
  }
  if(M2C_FIELD(handle,s32*,0xE0)&&lbl_80451A9C[0]) lbl_80451A9C[0](handle,M2C_FIELD(handle,s32*,0x14));
  M2C_FIELD(arg0,u8*,1)=2;
