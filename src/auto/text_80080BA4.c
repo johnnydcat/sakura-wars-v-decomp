@@ -87,7 +87,6 @@ static inline void CopyInitMember80080BA4(InitMember80080BA4 *dst, const InitMem
 #pragma global_optimizer on
 #pragma use_lmw_stmw on
 #pragma scheduling 750
-#pragma opt_store_scheduling on
 extern "C" void fn_80080BA4(void) {
 extern const PtmfConst lbl_803C9750;
 PtmfConst *t = (PtmfConst *)((u8 *)lbl_803E8D78 + 8);
