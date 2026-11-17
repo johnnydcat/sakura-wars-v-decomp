@@ -16456,19 +16456,19 @@ void *fn_8000D760(s32);
 void *fn_801A31F0(void*,void*,s32,u8*);
 void fn_8037EEDC(void*,s32,s32);
 extern u8 lbl_804063A8[];
-u32 count;
 void *buf;
 void *obj;
 s32 i;
 fn_801A3E10(arg0,arg1,arg2,arg3,arg4);
-count=M2C_FIELD(arg4,u32*,0x4C);
+{
+u32 count=M2C_FIELD(arg4,u32*,0x4C);
 M2C_FIELD(arg0,u32*,0x4D0)=count;
 M2C_FIELD(arg0,void**,0x10)=lbl_804063A8;
 M2C_FIELD(arg0,void**,0x34)=lbl_804063A8+0x38;
 M2C_FIELD(arg0,u32*,0)=0x544E554D;
 M2C_FIELD(arg0,u32*,0x4CC)=0;
-
 buf=fn_8000D7B8(count*4);
+}
 M2C_FIELD(arg0,void**,0x4CC)=buf;
 if(buf!=NULL) {
 fn_8037EEDC(buf,0,M2C_FIELD(arg0,u32*,0x4D0)*4);
@@ -19329,14 +19329,13 @@ void *fn_801A8EBC(s32 selfArg) {
                 }
             }
         } else {
-            void *cand;
             for (i = 0; i < n.value; list++, i++) {
-                cand = *list;
-                if ((u32)(M2C_FIELD(cand, s32 *, 0x94) - 3000) > 4) continue;
-                if (!(M2C_FIELD(cand, u32 *, 0xA4) & 0x01000000)) continue;
-                if (group != M2C_FIELD(cand, u32 *, 0x454)) continue;
-                found = cand;
-                break;
+                e = *list;
+                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                    && group == M2C_FIELD(e, u32 *, 0x454)) {
+                    found = e;
+                    break;
+                }
             }
         }
     }
@@ -21197,7 +21196,7 @@ static inline void SyncFromSrcAC8C0(void *arg0) {
 #pragma push
 #pragma scheduling 604
 #pragma opt_lifetimes off
-void *fn_801AC8C0(void *__restrict arg0, void *arg1, void *arg2, u32 arg3, void *__restrict arg4) {
+void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     extern u8 lbl_80406808[];
     extern f32 lbl_80573600;
     void fn_801CAC58(void *);
@@ -25145,7 +25144,7 @@ static inline void Seek801B4C0C(u8 *obj, s32 src) {
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma dont_inline off
-#pragma scheduling 750
+#pragma scheduling 7400
 s32 fn_801B4C0C(s32 object, void *arg1) {
     u8 *p;
     s32 j;
@@ -26503,7 +26502,7 @@ void fn_801B8538(s32 arg0) {
     void *manager;
     void *other;
     struct Pointer {void *p;} q;
-    void *posQ;
+    const void *posQ;
     void *posOther;
     void *mp;
     u8 *src;
@@ -26769,7 +26768,7 @@ blockB:
         fn_801C8D28(other);
         other=(u8*)other+0x29C;
         posOther=other;
-        f30 = f30 < fn_80377728(posQ,posOther) ? f30 : fn_80377728(posQ,posOther);
+        f30 = f30 < fn_80377728((void*)posQ,posOther) ? f30 : fn_80377728((void*)posQ,posOther);
         M2C_FIELD(M2C_FIELD(self, void **, 0x8C), f32 *, 0x2FE4) = lbl_80573748 * f30;
         ((void (*)(struct V4 *, const void *, const void *))fn_803A1240)(&result5, (struct V4 *) (posQ), posOther);
         pos = result5;
@@ -33552,10 +33551,8 @@ extern "C" void fn_801C6F0C(void *arg0) {
         goto block_123;
     }
     {
-        const u8 *base = lbl_8044AF00;
-Sel *table = (Sel *)base;
-        u32 count;
-count = M2C_FIELD(lbl_8044AF00, u32 *, 0x630);
+        Sel *table = (Sel *)lbl_8044AF00;
+        u32 count = M2C_FIELD(lbl_8044AF00, u32 *, 0x630);
         for (u32 i = 0; count > i; i++) {
             u32 id = table[i].id;
             u32 sel = 0;
@@ -34513,6 +34510,7 @@ fn_801B7C8C((s32)actor);
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
+#pragma opt_propagation off
 extern "C" s32 fn_801C9A28(void *actor, void *pointArg, void *dirArg) {
 #pragma cplusplus off
 #pragma cplusplus off
@@ -34594,6 +34592,7 @@ lift=M2C_FIELD(actor,f32*,0x264);M2C_FIELD(lbl_8056FFBC,f32*,0x78)-=lift;
 if(fn_801CA40C(actor,(f32*)((u8*)lbl_8056FFBC+0x74))){fn_80174E6C(capsule,-1);fn_80174E6C(ray,-1);fn_80174E6C(query,-1);return 0;}
 fn_80174E6C(capsule,-1);fn_80174E6C(ray,-1);fn_80174E6C(query,-1);return 1;
 }
+#pragma opt_propagation reset
 #pragma push
 #pragma opt_common_subs off
 s32 fn_801CA40C(const void *arg0, const f32 *arg1) {
