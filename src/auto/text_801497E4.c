@@ -42,7 +42,7 @@ typedef struct {
 #pragma optimization_level 3
 #pragma push
 #pragma scheduling 750
-#pragma optimization_level 3
+#pragma optimization_level 4
 #pragma opt_store_scheduling off
 void fn_801497E4(void) {
     extern u8 lbl_80401440[];
