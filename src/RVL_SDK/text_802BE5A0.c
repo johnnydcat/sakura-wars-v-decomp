@@ -1608,7 +1608,8 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();info=base+0x418;
+ info=base+0x418;
+ {u32 crc=fn_802BECB0();
  if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
@@ -4701,7 +4702,6 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
 }
 #pragma scheduling reset
 #pragma global_optimizer off
-#pragma scheduling 7400
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     void *q;
