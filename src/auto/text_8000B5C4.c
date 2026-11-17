@@ -30548,7 +30548,6 @@ extern "C" void fn_8004BCA8(void *arg0) {
  }
 }
 #pragma cplusplus reset
-#pragma scheduling reset
 #pragma dont_inline on
 
 M2C_UNK fn_8004BDE8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
