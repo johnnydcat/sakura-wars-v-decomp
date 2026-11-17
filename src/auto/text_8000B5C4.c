@@ -703,6 +703,15 @@ static inline u32 SwapU32_80048E44(u32 x) {
     return ABDA_SWAP32(x);
 }
 
+static inline u32 SwapU32Ex_800564BC(u32 x) {
+    u32 hi = __rlwinm(x, 24, 16, 23);
+    u32 lo = __rlwinm(x, 8, 8, 15);
+
+    hi = __rlwimi(hi, x, 8, 24, 31);
+    lo = __rlwimi(lo, x, 24, 0, 7);
+    return hi | lo;
+}
+
 static inline u32 SwapU32Ld_8002D3C4(u32 *p) {
     return SwapU32_80048E44(*p);
 }
@@ -6231,6 +6240,7 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     extern s32 lbl_803B6F50[7];
     extern f32 lbl_80570E7C;
     typedef struct Tbl7 { s32 w[7]; } Tbl7;
+    Tbl7 tbl;
     void *obj;
     void *buf;
     s32 *p;
@@ -6264,14 +6274,12 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     M2C_FIELD(arg0, s32 *, 0xC8) = arg5;
     fn_803B0320((s32) obj, fv);
     fn_800138F0(arg0, fn_8000FBD0());
-    {
-        Tbl7 tbl = *(Tbl7 *) lbl_803B6F50;
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = id;
-        for (p = tbl.w; *p; ++p) {
-            if (fn_8021C530(arg2, *p) == 0) {
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 1;
-                break;
-            }
+    tbl = *(Tbl7 *) lbl_803B6F50;
+    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = id;
+    for (p = tbl.w; *p; ++p) {
+        if (fn_8021C530(arg2, *p) == 0) {
+            M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 1;
+            break;
         }
     }
     return 1;
@@ -43009,9 +43017,9 @@ lbl_8056FDD9=1;
 }
 if((s8)lbl_8056FDDA==0) {
 Entry80067EE0 *table=(Entry80067EE0*)(base+120);
-table->value=-1;
-table->name=lbl_803B8170+27;
-table->one=1;
+table->name=lbl_803B8170+27; table->value=-1; table->one=1;
+table->one=0; table->value=0;
+table->one=0;
 M2C_FIELD(table,const u8**,12)=lbl_803B8170+32;
 M2C_FIELD(table,s32*,16)=1; M2C_FIELD(table,s32*,20)=1;
 lbl_8056FDDA=1;
