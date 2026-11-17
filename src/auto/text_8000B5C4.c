@@ -30521,7 +30521,6 @@ void fn_8004BC68(void *arg0) {
 
 #pragma dont_inline off
 #pragma cplusplus on
-#pragma scheduling 603
 extern "C" void fn_8004BCA8(void *arg0) {
   u32 ub;
   f32 vb;
@@ -40644,11 +40643,11 @@ extern const f32 lbl_805716F0;
 f32 sphere[12];
 Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
 f32 fn_803A1194(void *);
-void *next;
-void *self=arg0;
-void *p;
-s32 filter;
 s32 handle=M2C_FIELD(arg1,s32*,0x30);
+void *self=arg0;
+void *next;
+s32 filter;
+void *p;
 if(!handle) return 0;
 sphere[0]=M2C_FIELD(self,f32*,0);
 sphere[1]=M2C_FIELD(self,f32*,4);
