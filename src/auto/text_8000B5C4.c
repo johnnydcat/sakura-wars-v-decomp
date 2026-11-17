@@ -996,23 +996,6 @@ static inline void SetVec4YZX_800376C4(f32 *dst, f32 y, f32 z, f32 x, f32 w) {
     dst[3] = w;
 }
 
-static inline void SetVec4WZYX_800376C4(f32 *dst, f32 w, f32 z, f32 y, f32 x) {
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-    dst[3] = w;
-}
-
-static inline void SetVec4KR_800376C4(dst, x, y, z, w)
-    f32 *dst;
-    f32 w, z, y, x;
-{
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-    dst[3] = w;
-}
-
 static inline void SetVec4XZY_800376C4(f32 *dst, f32 x, f32 z, f32 y, f32 w) {
     dst[0] = x;
     dst[1] = y;
