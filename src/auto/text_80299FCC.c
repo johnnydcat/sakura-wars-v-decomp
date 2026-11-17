@@ -1981,9 +1981,10 @@ if(arg0->handle==0) return 0;
 block=fn_80342450(arg0->handle,0x14,4);
 if(block==0){ok=0;}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos1=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos1,nn);ok=1;}
 if(!ok) return 0;
-return 1;
-}
-#pragma pop
+ return 1;
+ }
+ #pragma peephole reset
+ #pragma pop
 #pragma cplusplus reset
 #pragma global_optimizer reset
 
