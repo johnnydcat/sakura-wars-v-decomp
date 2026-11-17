@@ -9865,8 +9865,8 @@ void fn_80256028(void *arg0) {
 void fn_80256080(void *arg0);
 #pragma cplusplus reset
 void fn_80256080(void *arg0) {
- CriEntries56080 entries;
  s32 mode;
+ CriEntries56080 entries;
  s32 height;
  s32 width;
  entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
@@ -13396,7 +13396,6 @@ static inline s16 *VlcFillPair_8025C00C(s16 *p, s32 len, s32 v, s32 n) {
     return p;
 }
 
-#pragma scheduling 602
 void fn_8025C00C(void)
 {
   struct {s16 *first; s16 *second;} tables;
