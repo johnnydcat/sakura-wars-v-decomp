@@ -825,8 +825,6 @@ void fn_801D8350(void *arg0) {
 
 #pragma push
 #pragma scheduling 750
-#pragma push
-#pragma opt_common_subs off
 void fn_801D8390(void *arg0) {
     s32 fn_80095D1C(s32);
     void fn_800943B0(s32, s32, void *);
