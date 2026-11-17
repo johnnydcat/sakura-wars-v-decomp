@@ -5234,9 +5234,9 @@ void fn_8026B490(void);
 void fn_8026B588(f64 *arg0, f64 *arg1, f64 mtx[8][8]);
 
 static s32 s_coefHandle;
-static f64 s_coefProducts[64];
-static s16 s_coefScaled1[64];
-static s16 s_coefScaled2[64];
+static f64 s_coefProducts[8][8];
+static s16 s_coefScaled1[8][8];
+static s16 s_coefScaled2[8][8];
 #pragma dont_inline off
 #pragma cplusplus off
 void fn_8026B7B4(void);
@@ -5244,23 +5244,21 @@ void fn_8026B7B4(void);
 void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
- static struct { s32 handle; f64 products[64]; } t;
- static s16 scaled1[64];
- static s16 scaled2[64];
  f64 row,product;
  s32 i,j;
- t.handle=fn_8026C168();
+ s_coefHandle=fn_8026C168();
  for(i=0;i<8;i++) {
   row=lbl_803D1648[i];
   for(j=0;j<8;j++) {
    product=row*lbl_803D1648[j];
-   t.products[i*8+j]=product;
-   scaled1[i*8+j]=CriFloorPlain8026B944(131072.0*product+0.5);
-   scaled2[i*8+j]=CriFloorPlain8026B944(2097152.0*product+0.5);
+   s_coefProducts[i][j]=product;
+   s_coefScaled1[i][j]=CriFloorPlain8026B944(131072.0*product+0.5);
+   s_coefScaled2[i][j]=CriFloorPlain8026B944(2097152.0*product+0.5);
   }
  }
  fn_8026B944();
 }
+#pragma opt_lifetimes reset
 #pragma dont_inline reset
 #pragma cplusplus off
 void fn_8026B920(void *arg0);
