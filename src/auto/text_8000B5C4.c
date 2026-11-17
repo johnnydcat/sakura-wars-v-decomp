@@ -31473,7 +31473,6 @@ void fn_8004DCCC(void *arg0) {
 #pragma dont_inline off
 
 #pragma cplusplus on
-#pragma scheduling 601
 extern "C" void fn_8004DD0C(void *arg0) {
  u32 ub;
  f32 vb;
@@ -31508,7 +31507,6 @@ extern "C" void fn_8004DD0C(void *arg0) {
   i += 1;
  }
 }
-#pragma scheduling reset
 #pragma cplusplus reset
 
 void fn_8004DE4C(void *arg0) {
@@ -33047,7 +33045,7 @@ s32 fn_80051528(void) {
 #pragma global_optimizer off
 #pragma push
 #pragma opt_lifetimes off
-void fn_80051530(void *arg0) {
+void fn_80051530(void * __restrict arg0) {
 void fn_800537EC(void *); s32 fn_80053948(void *); s32 fn_800539CC(void *);
 s32 fn_8037D2CC(s32,s32,s32); f32 fn_80381560(s32);
 u32 offset; f32 *values; f32 *previous;
