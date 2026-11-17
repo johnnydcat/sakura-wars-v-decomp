@@ -45697,8 +45697,8 @@ static inline void GetTextPos6E780(void *self, s32 *x, s32 *y) {
  *y=M2C_FIELD(w,s32*,0x1c);
 }
 #pragma opt_lifetimes off
-void fn_8006E780(void *arg0) {
 #pragma global_optimizer off
+void fn_8006E780(void *arg0) {
  extern char lbl_803E7708[];
  extern s32 lbl_805709A0;
  extern const f32 lbl_80571810,lbl_80571828;
