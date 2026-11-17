@@ -31510,7 +31510,6 @@ extern "C" void fn_8004DD0C(void *arg0) {
   i += 1;
  }
 }
-#pragma scheduling reset
 #pragma cplusplus reset
 
 void fn_8004DE4C(void *arg0) {
