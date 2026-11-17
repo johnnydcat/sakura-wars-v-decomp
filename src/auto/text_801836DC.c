@@ -18644,7 +18644,9 @@ z-=delta;pos+=M2C_FIELD(arg0,f32*,0x58);alpha+=step;
 }
 fn_8036E950();fn_8036E3A4();
 fn_80362968(lbl_805709A0);
-fn_801A73DC_SetDepth((void*)lbl_805709A0,saved&0xFFFF);
+{void *restore=(void*)lbl_805709A0;
+fn_80362BB0((s32)restore);
+M2C_FIELD(M2C_FIELD(restore,void**,0x120),u16*,0x42)=saved&0xFFFF;}
 }
 }
 #pragma pop
