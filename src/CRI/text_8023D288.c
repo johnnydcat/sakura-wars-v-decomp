@@ -1204,9 +1204,6 @@ static inline s32 HookCallback_GetArg(HookCallback *cb) {
 static inline s32 HookCallback_ArgWord(s32 *cb) {
     return cb[1];
 }
-static s32 HookCallback_LoadArg(HookCallback *cb) {
-    return cb->arg;
-}
 #pragma cplusplus on
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
@@ -8920,8 +8917,28 @@ void fn_80245CF0(void);
 #pragma opt_common_subs off
 #pragma peephole 12
 #pragma peephole 3
+#pragma peephole 16
 void fn_80245CF0(void) {
-    HookState_Reset();
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    HookState *const state = &lbl_80460E38;
+    struct { s32 *p; } counts;
+
+    if (state->unk0 == 0) {
+        memset(state->running, 0, 0x20);
+        memset(&state->callbacks[0], 0, 8);
+        memset(&state->callbacks[1], 0, 8);
+        memset(&state->extra[0], 0, 8);
+        memset(&state->extra[1], 0, 8);
+        counts.p = state->counts;
+        counts.p[0] = 0;
+        counts.p[1] = 0;
+        counts.p[2] = 0;
+        counts.p[3] = 0;
+        counts.p[4] = 0;
+        counts.p[5] = 0;
+        state->unk3F8 = 0;
+    }
+    state->unk0++;
 }
 #pragma pop
 
