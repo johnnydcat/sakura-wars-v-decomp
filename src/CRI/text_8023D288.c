@@ -3,6 +3,7 @@
 #pragma push
 #pragma always_inline on
 static inline s32 RingRemainder42DE4(s32 position, s32 capacity) { return position % capacity; }
+static inline s32 RingConsume42DE4(s32 available, s32 *output) { return available - output[1]; }
 #pragma pop
 
 
@@ -7097,8 +7098,7 @@ u8 sp88[64],sp48[64],sp8[64];
 u8 *message;
 CriRingBuffer42DE4 *state=(CriRingBuffer42DE4*)arg0;
 s32 size,available,limit;
-u32 oldAvailable;
-s32 remainder,capacity,newPosition;
+s32 oldAvailable,remainder,capacity,newPosition;
 void (*cb)(s32,s32);
 struct { s32 v; } oldTotal;
 if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);fn_80244D04(sp88);return;}
@@ -7115,8 +7115,8 @@ M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
 oldAvailable=state->available10;oldTotal.v=state->total28;
 newPosition=state->position14+arg2;capacity=state->size;
-state->position14= (remainder=newPosition%capacity);
-state->available10=oldAvailable-(u32)M2C_FIELD(arg3,s32*,4);
+state->position14= (remainder=RingRemainder42DE4(newPosition,capacity));
+state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total28=oldTotal.v+M2C_FIELD(arg3,s32*,4);
 }
 else if(arg1==1) {
@@ -7129,8 +7129,8 @@ M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
 oldAvailable=state->availableC;oldTotal.v=state->total30;
 newPosition=state->position18+arg2;capacity=state->size;
-state->position18= (remainder=newPosition%capacity);
-state->availableC=oldAvailable-(u32)M2C_FIELD(arg3,s32*,4);
+state->position18= (remainder=RingRemainder42DE4(newPosition,capacity));
+state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total30=oldTotal.v+M2C_FIELD(arg3,s32*,4);
 }
 else {M2C_FIELD(arg3,s32*,4)=0;M2C_FIELD(arg3,s32*,0)=0;
