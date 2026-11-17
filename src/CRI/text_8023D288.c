@@ -5059,7 +5059,7 @@ void fn_8023FF6C(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 750
 void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
     s32 cnt;
