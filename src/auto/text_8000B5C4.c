@@ -723,12 +723,6 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
     return pair[1];
 }
 
-static inline void ReadPosition_80051A70(f32 *src, f32 *dst) {
-    dst[0] = SwapF32Pair_8005F35C(src + 5);
-    dst[1] = SwapF32Pair_8005F35C(src + 6);
-    dst[2] = SwapF32Pair_8005F35C(src + 7);
-}
-
 static inline f32 SwapF32Res_80026DE4(f32 *p) {
     f32 v;
     u32 u;
@@ -33166,7 +33160,7 @@ void fn_80051A70(void *arg0, void *arg1, f32 farg0) {
     s32 fn_8039E1C8(s32);
     M2C_UNK fn_8039E528(f32 *, void *);
     extern s32 lbl_805709A0;
-    u32 v70[4];
+    s32 v70[4];
     f32 v60[4];
     f32 v50[4];
     f32 m40[4];
