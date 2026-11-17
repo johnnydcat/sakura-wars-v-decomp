@@ -6508,6 +6508,7 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     s32 sprintf(char *,const char *,...);
     extern char lbl_803B6F6C[];
     extern const f32 lbl_80570E4C,lbl_80570E5C;
+    struct Pair68C { f32 a; f32 pad; f32 b; } *pr;
     if(fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==5 || fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==0)
         fn_80013BF8((void*)arg0,0);
     sprintf((char*)arg0+0x698,(char*)lbl_803B6F6C+0x61,arg1,arg2);
@@ -6521,10 +6522,10 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),0,-128);
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),1,-128);
     }
-    M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
-    M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
-    arg1 = 0;
-    fn_80013D00((s32)arg0,arg1,lbl_80570E4C);
+    pr = (struct Pair68C *)((char*)arg0+0x68C);
+    pr->a=lbl_80570E4C;
+    pr->b=lbl_80570E5C;
+    fn_80013D00((s32)arg0,0,lbl_80570E4C);
     return 0;
 }
 #pragma opt_propagation reset
@@ -16109,7 +16110,7 @@ extern const f32 lbl_80571040;
 SplineState27A10 *self=(SplineState27A10*)arg0;
 Vec80036E70 a,b,dir,camera,uvdir;
 f32 u0,v0,u1,v1;
-f32 width,time,step,frac,denom,zero;
+f32 width,frac,denom,zero,time,step;
 s32 vertexOffset,j,i,index,next;
 u32 raw;
 f32 *p;
@@ -43043,7 +43044,6 @@ void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
 #pragma push
 #pragma optimization_level 2
 #pragma dont_inline off
-#pragma opt_propagation off
 void fn_80067EE0(void *arg0,s32 arg1) {
 typedef struct Entry80067EE0 { const u8 *name; s32 value; s32 one; } Entry80067EE0;
 extern u8 lbl_8043BA68[192];
