@@ -286,7 +286,6 @@ static inline void ExiUnlock80214A08(s32 level) {
 #pragma opt_propagation off
 #pragma push
 #pragma opt_propagation off
-#pragma global_optimizer off
 s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -305,7 +304,6 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(arg);
     return 0;
 }
-#pragma global_optimizer reset
 #pragma pop
 #pragma scheduling reset
 #pragma scheduling reset
