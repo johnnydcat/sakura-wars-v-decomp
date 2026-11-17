@@ -20138,8 +20138,9 @@ s32 fn_801C113C(void*);
 void fn_801A9A14(void*,s32,s32);
 
 void *world=(u8*)lbl_8056FFBC+0x64;
-void *entry; void *p; void **ref; void *actor;
+void *entry; void *p; void **ref;
 u32 i,j; s32 found,check;
+void *actor;
 actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
 if(actor) {
 switch(M2C_FIELD(actor,s32*,0x3b4)) {
@@ -25131,8 +25132,7 @@ u64 fn_803AD5E0(s32, s32);
 #pragma always_inline on
 static inline void Seek801B4C0C(u8 *obj, s32 src) {
     Word801CE w;
-    w.v = fn_803AD5E0(src, 0);
-    M2C_FIELD(obj, Word801CE *, 0x14) = w;
+    w.v = M2C_FIELD(obj, Word801CE *, 0x14).v = fn_803AD5E0(src, 0);
 }
 #pragma pop
 
