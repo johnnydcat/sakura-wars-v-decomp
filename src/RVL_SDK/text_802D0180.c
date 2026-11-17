@@ -2086,16 +2086,15 @@ void fn_802D0BC0(void) {
     extern u8 lbl_805703B4;
     extern s32 lbl_805703C8;
     extern s32 lbl_805703D0;
-    u8 *t;
+        struct { u8 *v; } t;
  u32 lo, hi, lo2, hi2;
-
+ 
     WUD_DEBUGPrint((s32)(lbl_80419158 + 0x938));
-    t = lbl_80419240;
-    
- lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
- lo = (lo2 << 8) + t[1]; hi = (hi2 << 8) + t[5];
+    t.v = lbl_80419158 + 0xE8;
+ lo2 = (t.v[3] << 8) + t.v[2]; hi2 = (t.v[7] << 8) + t.v[6];
+ lo = (lo2 << 8) + t.v[1]; hi = (hi2 << 8) + t.v[5];
  lbl_805703C8 = (lo << 8) + lbl_80419158[0xE8];
- lbl_805703D0 = (hi << 8) + t[4];
+ lbl_805703D0 = (hi << 8) + t.v[4];
     if (__OSInIPL != 0) {
         WUD_DEBUGPrint((s32)(lbl_80419158 + 0x954));
         BTM_VendorSpecificCommand(0xFC0A, 9, lbl_80419158 + 0xDC, fn_802D0B60);
