@@ -2538,6 +2538,8 @@ void fn_80344240(void *arg0, s32 arg1) {
     M2C_FIELD(p, s32 *, 4) |= 0x10000000;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_80344270(void *arg0, s32 arg1) {
     void fn_80342930();
     extern u8 *lbl_80570690;
@@ -2548,6 +2550,7 @@ void fn_80344270(void *arg0, s32 arg1) {
     fn_80342930(p);
     M2C_FIELD(p, s32 *, 4) |= 0x40000000;
 }
+#pragma pop
 
 void fn_803442E0(void *arg0, s32 arg1) {
     extern u8 *lbl_80570690;
