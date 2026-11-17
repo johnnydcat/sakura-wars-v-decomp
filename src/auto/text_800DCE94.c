@@ -8837,6 +8837,7 @@ void fn_800E5C68(s32 arg0) {
     }
     fn_8000ECA8(lbl_803BB628 + 0x54);
 }
+#pragma scheduling reset
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset
