@@ -197,7 +197,7 @@ void fn_80214890(s32 arg0, s32 arg1) {
 #pragma scheduling on
 #pragma scheduling on
 #pragma scheduling 750
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 #pragma scheduling 7400
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
@@ -205,10 +205,12 @@ void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     void fn_80214E88(void);
     extern void (*lbl_80570048)(s32);
     extern u8 lbl_80570050;
+    void (*cb)(s32);
     s32 level;
 
+    cb = arg1;
     level = OSDisableInterrupts();
-    lbl_80570048 = arg1;
+    lbl_80570048 = cb;
     *arg0 = &lbl_80570050;
     fn_80214E88();
     OSRestoreInterrupts(level);
