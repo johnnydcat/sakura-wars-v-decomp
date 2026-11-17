@@ -7318,7 +7318,7 @@ void fn_802519EC(void *arg0) {
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
-s32 fn_80251C54(void *);
+void fn_80251C54(void *);
 s32 fn_80251E80(s32);
 void fn_802532D8(void *,M2C_UNK,s32);
 s32 fn_80253AC8(void);s32 fn_80253C20(s32);s32 fn_80253E64(s32);
@@ -7366,7 +7366,7 @@ if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+
 #pragma push
 #pragma global_optimizer off
 #pragma cplusplus off
-s32 fn_80251C54(void *arg0);
+void fn_80251C54(void *arg0);
 #pragma cplusplus reset
 #pragma opt_store_scheduling on
 #pragma cplusplus off
@@ -7377,8 +7377,29 @@ s32 fn_80251C54(void *arg0);
 #pragma opt_store_scheduling on
 #pragma push
 #pragma global_optimizer on
-s32 fn_80251C54(void *arg0) {
-    return 0;
+void fn_80251C54(void *arg0) {
+    extern u8 lbl_8046E740[];
+    extern f32 lbl_803CFFAC[];
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    void fn_8025446C(s32);
+    u8 *p = lbl_8046E740;
+    memset(p, 0, 0x34F8);
+    fn_8025446C(0);
+    M2C_FIELD(p, s32 *, 0x5C) = 0;
+    if (arg0 != NULL) {
+        M2C_FIELD(p, f32 *, 4) = M2C_FIELD(arg0, f32 *, 0);
+        M2C_FIELD(p, s32 *, 8) = M2C_FIELD(arg0, s32 *, 4);
+        M2C_FIELD(p, s32 *, 0xC) = M2C_FIELD(arg0, s32 *, 8);
+        M2C_FIELD(p, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0xC);
+    } else {
+        M2C_FIELD(p, f32 *, 4) = lbl_803CFFAC[0];
+        M2C_FIELD(p, s32 *, 8) = 1;
+        M2C_FIELD(p, s32 *, 0xC) = 1;
+        M2C_FIELD(p, s32 *, 0x10) = 0;
+    }
+    M2C_FIELD(p, s32 *, 0x3C) = 0;
+    M2C_FIELD(p, s32 *, 0x38) = 1;
+    M2C_FIELD(p, s32 *, 0x34F0) = 0;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -12861,9 +12882,9 @@ c1=(a1<<16)|*(u16*)(a+8); d1=(b1<<16)|*(u16*)(b+8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(c1,d1);
 a+=stride; b+=stride; out+=2;
 } break; }
-case 3: { u32 b0,a1,b1,a0,b2; struct {u32 value;} a2; a-=3; b-=3; for(i=0;i<8;i++) {
+case 3: { u32 b0,a1,b1,a0,b2; union {u32 value;u32 raw;} a2; a-=3; b-=3; for(i=0;i<8;i++) {
 a1=*(u32*)(a+4); b1=*(u32*)(b+4);
-a0=*(u32*)a; b0=*(u32*)b; a2.value=*(u32*)(a+8); b2=*(u32*)(b+8);
+a0=*(u32*)a; b0=*(u32*)b; a2.raw=*(u32*)(a+8); b2=*(u32*)(b+8);
 a0=(a0<<24)|(a1>>8); b0=(b0<<24)|(b1>>8);
 a2.value=(a1<<24)|(a2.value>>8); b2=(b1<<24)|(b2>>8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a2.value,b2);
