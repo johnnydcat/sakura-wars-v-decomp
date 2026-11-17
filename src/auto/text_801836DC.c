@@ -279,8 +279,9 @@ static inline u8 *Motion_Seg(const void *set, u8 index) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline u8 *ActorSoundBase_8018A8E0(void *owner, void *other) {
-    return M2C_FIELD(owner, u8 **, 0x238) + (M2C_FIELD(other, s32 *, 0x94) - 1) * 8;
+static inline u8 *MotionPartIndex_8018A8E0(u8 index, const void *set) {
+    if (index >= M2C_FIELD(set, u8 *, 9)) return NULL;
+    return M2C_FIELD(set, u8 **, 4) + index * 12;
 }
 #pragma pop
 static inline u8 *Motion_Part(const void *set, u8 index) {
@@ -5177,8 +5178,8 @@ void fn_8018A8E0(void *arg0) {
             if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x11))
                 fn_801A0C20(M2C_FIELD(Manager951B4(0x9C), s32 *, 0x48), 0x2F, 0, 1, -1, 0.0f);
         }
-        if (!(M2C_FIELD(arg0, f32 *, 0x68) >= 110.0f)) break;
-        goto L_case12;
+        if (M2C_FIELD(arg0, f32 *, 0x68) >= 110.0f) goto L_case12;
+        break;
     }
     case 11:
     L_case11: {void *mgr;
@@ -5277,8 +5278,7 @@ void fn_8018A8E0(void *arg0) {
             index=(M2C_FIELD(lbl_8056FFBC,s32*,0x2F74)==0)?1:2;
             mgr=M2C_FIELD(arg0,void**,0x4C);
             entry=Actor_MotionEntry(mgr,0x25);
-            if (entry) { resource=Motion_Part(entry,(u8)index); } else { resource=NULL; }
-            effect=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),resource,0x28A3,1);
+            effect=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),entry ? Motion_Part(entry,(u8)index) : NULL,0x28A3,1);
             if(effect) {
                 actor=M2C_FIELD(arg0,void**,0x4C);linked=M2C_FIELD(actor,void**,0x46C);
                 if(linked){fn_801C8D28(linked);transform=(u8*)linked+0x150;}
@@ -19333,7 +19333,7 @@ void *fn_801A8EBC(s32 selfArg) {
         } else {
             for (i = 0; i < n.value; list++, i++) {
                 e = *list;
-                if ((u32)(World_TypeOf(e) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
                     && group == M2C_FIELD(e, u32 *, 0x454)) {
                     found = e;
                     break;
@@ -25149,9 +25149,9 @@ static inline void Seek801B4C0C(u8 *obj, s32 src) {
 #pragma dont_inline off
 #pragma scheduling 750
 s32 fn_801B4C0C(s32 object, void *arg1) {
-    s8 *p;
-    s32 i;
+    u8 *p;
     s32 j;
+    s32 i;
     s32 shift;
     s32 t0, t1, t2, t3, old;
     u8 *arg0 = (u8 *)object;
@@ -25222,7 +25222,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x39C) = fn_801CD99C(arg0);
     M2C_FIELD(arg0, s32 *, 0x3A0) = fn_801CD99C(arg0);
     M2C_FIELD(arg0, f32 *, 0x3A4) = fn_801CD9C0(arg0);
-    p = (s8 *)arg0;
+    p = arg0;
     i = 0;
     do {
         M2C_FIELD(p, f32 *, 0x3A8) = fn_801CD9C0(arg0);
@@ -25313,7 +25313,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
     fn_801CD9E8(arg0, (f32 *)(arg0 + 0x88));
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = (s8 *)arg0;
+    p = arg0;
     i = 0;
     do {
         M2C_FIELD(p, s32 *, 0x70) = fn_801CD99C(arg0);
@@ -25321,7 +25321,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 4;
     } while (i < 6);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = (s8 *)arg0 + 0x98;
+    p = arg0 + 0x98;
     i = 0;
     do {
         fn_801CDA38(arg0, (f32 *)(p));
@@ -25329,7 +25329,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 0x10;
     } while (i < 0xF);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = (s8 *)arg0 + 0x188;
+    p = arg0 + 0x188;
     i = 0;
     do {
         fn_801CDA38(arg0, (f32 *)(p));
@@ -25350,7 +25350,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     M2C_FIELD(arg0, f32 *, 0x324) = fn_801CD9C0(arg0);
     M2C_FIELD(arg0, s32 *, 0x328) = fn_801CD99C(arg0);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = (s8 *)arg0;
+    p = arg0;
     i = 0;
     do {
         M2C_FIELD(p, f32 *, 0x32C) = fn_801CD9C0(arg0);
@@ -25377,7 +25377,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     M2C_FIELD(arg0, s16 *, 0x27A) = fn_801CD99C(arg0);
     M2C_FIELD(arg0, s16 *, 0x27C) = fn_801CD99C(arg0);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = (s8 *)arg0 + 0x554;
+    p = arg0 + 0x554;
     i = 0;
     do {
         Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
@@ -25387,7 +25387,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 8;
     } while (i < 0x17);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = (s8 *)arg0 + 0x6D4;
+    p = arg0 + 0x6D4;
     i = 0;
     do {
         M2C_FIELD(p, s32 *, 0x0) = fn_801CD99C(arg0);
@@ -25396,7 +25396,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 8;
     } while (i < 6);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = (s8 *)arg0 + 0x704;
+    p = arg0 + 0x704;
     i = 0;
     do {
         M2C_FIELD(p, s32 *, 0x0) = fn_801CD99C(arg0);
@@ -25405,7 +25405,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 8;
     } while (i < 6);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = (s8 *)arg0 + 0x3B0;
+    p = arg0 + 0x3B0;
     i = 0;
     do {
         Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
@@ -25416,7 +25416,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
         p += 0xC;
     } while (i < 0x23);
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = (s8 *)arg0 + 0x60C;
+    p = arg0 + 0x60C;
     i = 0;
     do {
         Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
@@ -25433,7 +25433,7 @@ s32 fn_801B4C0C(s32 object, void *arg1) {
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
     fn_801CDA38(arg0, (f32 *)(arg0 + 0x774));
     Seek801B4C0C(arg0, (s32)(arg0 + 0x14));
-    p = (s8 *)arg0;
+    p = arg0;
     i = 0;
     do {
         M2C_FIELD(p, f32 *, 0x7AC) = fn_801CD9C0(arg0);
