@@ -7681,7 +7681,7 @@ extern "C" s32 fn_80264004(void *arg0,u8 *arg1){
     bits >>= 33-(size>>16);
     M2C_FIELD(arg1,s32*,8)=bits&1;
       }else{M2C_FIELD(arg1,s32*,0xc)=20;
-         M2C_FIELD(arg1,s32*,0)=(s8)((u32)((u16)(bits>>11)>>2)>>8);
+         { s32 run; run=(s8)((u32)((u16)(bits>>11)>>2)>>8); M2C_FIELD(arg1,s32*,0)=run; }
    value=(s8)((bits>>13)&255);
   if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
   if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
