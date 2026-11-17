@@ -198,7 +198,7 @@ void fn_80214890(s32 arg0, s32 arg1) {
 #pragma scheduling on
 #pragma scheduling 750
 #pragma opt_lifetimes off
-#pragma scheduling 7400
+#pragma scheduling off
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -285,13 +285,12 @@ static inline void ExiUnlock80214A08(s32 level) {
 s32 fn_80214A08(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_8021516C(u32, s32 *, s32);
+    s32 fn_8021516C(u32, s32 *, s32);
     extern u8 lbl_80570050;
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
-    u32 level;
+    s32 level = OSDisableInterrupts();
 
-    level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *)arg0, (arg1 + 3) & ~3);
     lbl_80570058 = 0;
     lbl_80570050 = 0;
@@ -545,23 +544,25 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 #pragma opt_aliasing on
 #pragma scheduling 7455
 #pragma opt_aliasing on
-#pragma opt_aliasing on
-#pragma scheduling 7455
-#pragma opt_aliasing on
-#pragma scheduling 7455
-#pragma opt_aliasing on
-#pragma scheduling 7455
+#pragma scheduling reset
+#pragma scheduling 7450
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
-    s32 data; s32 cmd; s32 err; s32 *src = arg1; u32 val;
+    s32 data;
+    s32 cmd;
+    s32 err;
+    s32 *src = arg1;
+    u32 val;
+
     cmd = arg0;
     *(volatile u32 *)0xCD006828 = (*(volatile u32 *)0xCD006828 & 0x405) | 0xC0;
     err = fn_80214BA0(&cmd, 4, 1) == 0;
-    while (*(volatile u32 *)0xCD006834 & 1) {}
+    while (*(volatile u32 *)0xCD006834 & 1) {
+    }
     while (arg2 > 0) {
-        data = *src;
-        ++src;
+        data = *src++;
         err |= fn_80214BA0(&data, 4, 1) == 0;
-        while (*(volatile u32 *)0xCD006834 & 1) {}
+        while (*(volatile u32 *)0xCD006834 & 1) {
+        }
         arg2 -= 4;
     }
     val = *(volatile u32 *)0xCD006828;
@@ -569,11 +570,7 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     return err == 0;
 }
 #pragma scheduling reset
-#pragma opt_aliasing reset
 #pragma scheduling reset
-#pragma opt_aliasing reset
-#pragma scheduling reset
-#pragma opt_aliasing reset
 #pragma scheduling reset
 #pragma opt_aliasing reset
 
