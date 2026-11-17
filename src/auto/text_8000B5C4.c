@@ -43043,6 +43043,7 @@ void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
 #pragma push
 #pragma optimization_level 2
 #pragma dont_inline off
+#pragma opt_propagation off
 void fn_80067EE0(void *arg0,s32 arg1) {
 typedef struct Entry80067EE0 { const u8 *name; s32 value; s32 one; } Entry80067EE0;
 extern u8 lbl_8043BA68[192];
