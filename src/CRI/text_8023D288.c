@@ -573,18 +573,16 @@ return 0;
 typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
+#pragma push
+#pragma opt_strength_reduction on
 static inline s32 ReadSlotBusy(u8 *slots) {
-   s32 i; u8 *slot;
-  slot=slots;
-    for(i=0;i<32;i+=4,slot+=0x1f4) {
-  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
-  if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
-  if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
-  if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
-  if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
+   s32 i;
+   for(i=0;i<40;i++) {
+  if((s32)slots[i*0x64]==1 && (s32)slots[i*0x64+2]==2) return 1;
  }
-  return 0;
+   return 0;
 }
+#pragma pop
 extern void (*lbl_80415790[10])(void *,void *,void *);
 static inline s32 CriKeyIsZero92680(u8 *key,s32 size) {
 while(size>0) { if(*key!=0)return 0; key++;size--; }
@@ -9737,7 +9735,7 @@ h = M2C_FIELD(p, s32 *, 8);
 if (h != 0) {
 end = M2C_FIELD(arg0, s32 *, 0x18) * 2;
 addr = M2C_FIELD(p, u32 *, 0x10) + 0x80000000;
-end = end + addr - 2;
+end = addr + end - 2;
 current = addr + arg1;
 cmd[0] = one;
 cmd[1] = ten;
