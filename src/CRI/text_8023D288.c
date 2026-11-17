@@ -1984,7 +1984,6 @@ void fn_80231690(s32);
 void fn_8023FBB4(s32,s32);
 void fn_80249864(void);
 s32 fn_8022E780(void);
-void fn_80245CF0(void);
 M2C_UNK fn_80245390(M2C_UNK,s32,s32,s32,s32);
 s32 fn_80244F60(s32,s32,s32,s32,s32);
 #pragma opt_propagation off
@@ -4727,7 +4726,6 @@ s32 fn_80308C10(void *);
 void *arg0=object;
 u32 wrap, elapsed, now;
 u32 start;
-u32 rate;
 u8 *p=lbl_804552B8;
 u8 *msg;
 u8 *sub;
@@ -4747,9 +4745,7 @@ msg=lbl_803CD380+0x16f;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 } else {
-now=OSGetTick();
-rate=*(u32*)0x800000F8/4/1000;
-start=now/rate;
+start=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 wrap=-1-start;
 while((M2C_FIELD(arg0,s32*,12)==0 || M2C_FIELD(arg0,s32*,12)==10)==0) {
 result=fn_803086D0((u8*)arg0+0x28);
@@ -5052,7 +5048,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8958,16 +8954,15 @@ void fn_80245DA8(void);
 #pragma opt_propagation on
 #pragma opt_lifetimes off
 #pragma push
-#pragma opt_common_subs reset
 #pragma global_optimizer off
+#pragma opt_common_subs reset
 #pragma scheduling 7400
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- HookState *state = &lbl_80460E38;
- struct { HookState *p; } base;
+ HookState *state;
  struct { s32 *p; } counts;
- base.p = state;
- base.p->unk0--;
+ state=&lbl_80460E38;
+ state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
  memset(&state->callbacks[0],0,8);
@@ -9809,8 +9804,7 @@ for (i = 0, one = 1, ten = 10; i < (s8)((u8 *)arg0)[3]; i++) {
 h = M2C_FIELD(p, s32 *, 8);
 if (h != 0) {
 end = M2C_FIELD(arg0, s32 *, 0x18) * 2;
-addr = M2C_FIELD(p, u32 *, 0x10);
-addr += 0x80000000;
+addr = M2C_FIELD(p, u32 *, 0x10) + 0x80000000;
 end = end + addr - 2;
 current = addr + arg1;
 cmd[0] = one;
