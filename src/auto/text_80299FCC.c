@@ -1302,6 +1302,14 @@ node=(NotifyNode*)node->next;
 cur->notify(begin,end);
 }
 }
+static inline void NotifyRangeNodesCmp(s32 begin, s32 end) {
+NotifyNode *node=(NotifyNode*)GetRangeList()->next;
+while((NotifyNode*)&GetRangeList()->next!=node) {
+NotifyNode *cur=node;
+node=(NotifyNode*)node->next;
+cur->notify(begin,end);
+}
+}
 static inline void NotifyRangeNodesRev(s32 begin, s32 end, NotifyNode *node) {
 while(node!=(NotifyNode*)&GetRangeList()->next) {
 NotifyNode *cur=node;
@@ -1364,14 +1372,10 @@ cur->notify(begin,end);
 #pragma opt_propagation off
 #pragma global_optimizer on
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
-s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
-M2C_UNK OSLockMutex(s32);
-M2C_UNK OSUnlockMutex(s32);
 s32 begin=start;
 s32 end=begin+size;
-OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
-NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
-OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
+RangeLock354 lock;
+NotifyRangeNodesN(begin,end);
 }
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
