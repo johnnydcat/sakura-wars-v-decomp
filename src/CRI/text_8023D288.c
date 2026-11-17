@@ -10363,6 +10363,7 @@ void fn_80248E40(void *arg0, s32 arg1) {
  }
  }
 }
+#pragma optimization_level 3
 #pragma scheduling reset
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
