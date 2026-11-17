@@ -23,6 +23,10 @@ typedef struct { u8 pad[0x50]; u8 b7:1; u8 b6:1; u8 rest:6; } Flags8032;
 #pragma cplusplus on
 extern "C" s32 MEMAllocFromAllocator(s32,s32);
 extern "C" void *fn_8032A2D0(void *,void *);
+extern "C" void *fn_8032B2C0(void *,void *,void *);
+extern "C" void *fn_8032B880(void *,void *,void *);
+extern "C" void *fn_8032CCD0(void *,void *,void *);
+extern "C" void *fn_80324FA0(void *,void *,void *);
 
 #pragma cplusplus reset
 #pragma cplusplus on
