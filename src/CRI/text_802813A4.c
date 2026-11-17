@@ -10246,8 +10246,9 @@ void fn_80287830(void);
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma peephole on
+#pragma opt_strength_reduction off
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
