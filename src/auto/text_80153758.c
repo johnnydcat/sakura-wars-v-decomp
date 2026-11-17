@@ -347,8 +347,9 @@ M2C_FIELD(arg0,u32*,0x338)=next;M2C_FIELD(arg0,f32*,0x33C)=fn_80381588(next);
 #pragma dont_inline off
 #pragma inline all
 static inline void ClearList1541F8(void *p) {
+    struct List { u8 pad[0x1A4]; void *list[100]; } *o=(struct List*)p;
     s32 i;
-    for(i=0;i<100;i++) M2C_FIELD(p,void**,0x1A4+i*4)=0;
+    for(i=0;i<100;i++) o->list[i]=0;
 }
 #pragma pop
 void fn_801541F8(void *arg0, s32 arg1) {
