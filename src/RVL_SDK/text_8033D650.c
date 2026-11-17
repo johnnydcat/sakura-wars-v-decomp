@@ -1673,6 +1673,7 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     }
 
     {
+        
         f32 ty, tx, cy, cx, hy, hx, sx, sy;
         f32 dx=kp->dpd_hori.x, dy=kp->dpd_hori.y, ax=kp->accHori.x, ay=kp->accHori.y;
         hx = dx * ax + dy * ay;
