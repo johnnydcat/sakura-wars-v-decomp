@@ -7338,7 +7338,7 @@ void fn_802519EC(void *arg0) {
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
- s32 fn_80251C54(void *);
+ void fn_80251C54(void *);
  s32 fn_80251E80(s32);
  void fn_802532D8(void *,M2C_UNK,s32);
  s32 fn_80253AC8(void);s32 fn_80253C20(s32);s32 fn_80253E64(s32);
@@ -7386,7 +7386,7 @@ M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  #pragma push
  #pragma global_optimizer off
  #pragma cplusplus off
- s32 fn_80251C54(void *arg0);
+ void fn_80251C54(void *arg0);
  #pragma cplusplus reset
  #pragma opt_store_scheduling on
  #pragma cplusplus off
@@ -7397,7 +7397,7 @@ M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
  #pragma opt_store_scheduling on
  #pragma push
  #pragma global_optimizer on
- s32 fn_80251C54(void *arg0) {
+ void fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
     extern f32 lbl_803CFFAC[];
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
