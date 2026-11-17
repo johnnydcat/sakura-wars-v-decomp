@@ -131,7 +131,7 @@ static inline void TerminateAsyncBuffer(char *buffer, u32 size) { buffer[size - 
 extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_80570858,*lbl_80570854;
 extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
-typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u16 format, columns, rows, sheetWidth, sheetHeight, widthOffset; u32 imageOffset; } Font8034FEF0;
+typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u16 format, columns, rows, sheetWidth, sheetHeight, widthOffset; u32 imageOffset; u32 unk28; u8 palette[256]; } Font8034FEF0;
 u8 DefaultThread_804EE358[0x318];
 u8 lbl_804EE670[256];
 u8 lbl_804EE770[712];
@@ -2359,14 +2359,15 @@ s32 glyph;
 s32 next;
 s32 sheet, rem;
 s32 index, row, col;
-s32 ybase, xbase, x, y;
+s32 y, x, xbase, ybase;
 s32 sx, sy, dx;
-s32 sourceRow, sourceY, destRow;
+s32 destRow, sourceY, sourceRow;
 u32 destY;
-u8 *data, *palette;
+u8 *palette, *data;
 u16 enc = fn_8034F730();
 
 next=((s32 (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,(void**)&font,&glyph);
+palette=(u8*)font+0x2C;
 sheet=font->columns*font->rows;
 index=glyph/sheet;
 rem=glyph-index*sheet;
@@ -2376,7 +2377,6 @@ ybase=row*font->height;
 xbase=col*font->width;
 data=(u8*)font+font->imageOffset;
 data+=((u32)(index*font->sheetSize))>>1;
-palette=(u8*)font+0x2C;
 for(y=0;y<font->height;y++) {
 sy=ybase+y;
 sourceRow=sy/8;
@@ -2404,7 +2404,7 @@ if(dx%2) mask=0xF;
 dst[offset]=old|(u8)(color&mask);
 }
 }
-if(arg4) *arg4=((u8*)font+font->widthOffset)[glyph];
+if(arg4) { u8 *widths=(u8*)font+font->widthOffset; *arg4=widths[glyph]; }
 return next;
 }
 #pragma pop
