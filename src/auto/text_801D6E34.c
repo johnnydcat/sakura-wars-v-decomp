@@ -1428,12 +1428,3 @@ if(str && *str) { value = StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=val
 void fn_801D9B7C(void) {
 
 }
-
-const Table803C5170 lbl_803C5170 = {
-    { 1.0f, 1.0f, 1.0f, 1.0f, 1.5f, 1.5f, 2.0f },
-    { 7, 6, 5 },
-    { 1, 4, 3 },
-    { 0x1F, 0x1E, 0x1D },
-    { 10, 9, 8 },
-    { 0x1C, 0x1B, 0x1A }
-};
