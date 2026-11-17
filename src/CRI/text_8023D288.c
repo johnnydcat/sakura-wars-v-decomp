@@ -8847,7 +8847,7 @@ void fn_80245CF0(void);
 #pragma peephole 3
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    register HookState *state = &lbl_80460E38;
+    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
@@ -10477,6 +10477,7 @@ void fn_8024909C(void) {
         fn_803546C0((s32) (base + 0xE6), old);
     }
 }
+#pragma peephole reset
 #pragma opt_common_subs reset
 #pragma pop
 #pragma cplusplus off
