@@ -2052,14 +2052,12 @@ Color4b color;
 u32 count=0,mask=0,used=0,n;
 u32 offset=0;
 u8 *light;
-u8 *record;
 
 f32 angle;
 lbl_80570AF8=0;
 for(n=4;n<15;n++) {
 light=lbl_8056D638+n*0x40;
-record=(u8 *)lbl_8056E020+n*0x50;
-if(!(M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1<<n))) continue;
+if(!(lbl_8056E020[0xAC/4]&(1<<n))) continue;
 if(n<7) {
 struct {u8 *ptr;} current;current.ptr=lbl_8056E678+0x98+offset;
 fn_803A1100(dir,(f32 *)current.ptr);
@@ -2070,7 +2068,7 @@ else {fn_80388D7C(c,(f32 *)(current.ptr+0x10),(s32)current.ptr);color.r=(s32)(lb
 GXInitLightPos(light,pos[0],pos[1],pos[2]);GXInitLightDir(light,dir[0],dir[1],dir[2]);GXInitLightAttn(light,lbl_805758E8,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0,lbl_805758F0);GXInitLightDistAttn(light,0,lbl_805758E8,lbl_805758F4);
 used++;offset+=0x20;
 } else {
-u32 type=M2C_FIELD(record,u32 *,-0xBC);
+u32 type=lbl_8056E020[(n-7)*20+93];
 struct {u8 *ptr;} current;current.ptr=lbl_8056E678+(s32)(n-7)*0x50;
 switch(type & 255) {
 case 1:
@@ -2628,6 +2626,7 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
 
 #pragma dont_inline off
 #pragma push
+#pragma opt_lifetimes off
 void fn_8038A7F0(void *arg0, void *arg1) {
     typedef struct { V4M pos; V4M nrm; f32 pad[3]; } TriVtx;
     s32 fn_80388CAC(s32);
@@ -7445,7 +7444,7 @@ f64 fn_80223C80(f64);
 void fn_80346570(void *,f32,f32,f32,f32);
 M2C_UNK fn_80346660(u8 *,f32,f32,f32,f32,f32,f32);
 M2C_UNK GXSetProjection(u8 *,s32);
-f32 x,y,aspect,near,far,angle,ox,oy,sx,sy;
+f32 sx,sy,x,y,aspect,near,far,angle,ox,oy;
 f32 *p;
 fn_8039C840();
 p=(f32*)lbl_8056E500;
@@ -7454,13 +7453,11 @@ if(arg0) {
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
-{f32 tx=p[10]; f32 ty=p[11];
- {f32 k19, k4;
-  k4=lbl_8056FBC4; k19=p[19];
-  sy=k4*k19; sx=p[20]*lbl_8056FBC8;
-  ox=lbl_805759B4-(lbl_805759C4-k4/x);
-  oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
- }
+{f32 ty, q20, tx, k8, k19, k4;
+ k4=lbl_8056FBC4; k8=lbl_8056FBC8; k19=p[19]; q20=p[20]; tx=p[10]; ty=p[11];
+ sy=k4*k19; sx=q20*k8;
+ ox=lbl_805759B4-(lbl_805759C4-k4/x);
+ oy=lbl_805759B4-(lbl_805759C4-k8/y);
  x=ty/sx; y=tx/sy;}
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
@@ -8086,7 +8083,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma pool_data on
-#pragma opt_propagation off
+#pragma opt_propagation reset
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
@@ -8256,7 +8253,6 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
 }
-#pragma opt_propagation reset
 #pragma dont_inline reset
 #pragma dont_inline reset
 
@@ -9974,7 +9970,7 @@ GXSetProjection(projection,1);GXClearVtxDesc();GXSetVtxDesc(9,1);GXSetVtxDesc(13
 GXSetVtxAttrFmt(0,9,1,4,0);GXSetVtxAttrFmt(0,13,1,4,0);fn_80345F00(matrix);GXLoadPosMtxImm(matrix,0);GXSetCurrentMtx(0);
 GXBegin(0x80,0,4);
 width=lbl_8056FBDC;
-x=lbl_80570BA0;y=lbl_80570BA4;
+y=lbl_80570BA4;x=lbl_80570BA0;
 x2=lbl_80570BA0;
 right=(f32)((f64)width+x2);
 *(volatile f32*)0xCC008000=x;
@@ -12914,9 +12910,9 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
   u64 bits;
   s32 *curves;
   f32 *values;
-  t = time;
-  arg0 = (f32*)dst;
   s = scale;
+  arg0 = (f32*)dst;
+  t = time;
   bits = M2C_FIELD(arg1,u64*,0);
   curves = M2C_FIELD(arg1,s32**,8);
   values = M2C_FIELD(arg1,f32**,12);
@@ -13263,9 +13259,9 @@ void fn_8039F828(f32 *m, const f32 *q) {
     two = lbl_80575BD0;
     y = vq[1];
     z = vq[2];
-    w = vq[3];
     x2 = two * x;
     y2 = two * y;
+    w = vq[3];
     z2 = two * z;
     w2 = two * w;
     zero = lbl_80575BCC;
