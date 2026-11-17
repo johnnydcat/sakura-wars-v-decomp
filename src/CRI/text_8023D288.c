@@ -5059,7 +5059,7 @@ void fn_8023FF6C(void *arg0);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma push
-#pragma scheduling 601
+#pragma scheduling 602
 void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
     s32 cnt;
@@ -8721,20 +8721,23 @@ void fn_80245764(void (*arg0)(s32, void *), s32 arg1) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8 *, ...);
 HookState *state = &lbl_80460E38;
+HookCallback *cb;
 if (state->callbacks[0].fn != NULL) {
-HookCallback_Invoke(&state->callbacks[0]);
+cb = state->callbacks;
+cb->fn(cb->arg);
 if (state->depth == 0) state->state = 1;
 ++state->depth;
 }
 state->report.fn = arg0;
-state->report.arg = arg1;
+state->report.arg = (s32)(u32)(u16)arg1;
 if (state->callbacks[1].fn != NULL) {
 --state->depth;
 if (state->depth == 0) {
 if (state->state != 1) fn_80244E00(lbl_803CE0E0, state->state, 1);
 state->state = 0;
 }
-HookCallback_Invoke(&state->callbacks[1]);
+cb = state->callbacks + 1;
+cb->fn(cb->arg);
 }
 }
 #pragma opt_propagation reset
