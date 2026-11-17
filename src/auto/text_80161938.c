@@ -771,7 +771,12 @@ void fn_801625E8(void *arg0) {
 
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-#pragma opt_lifetimes off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
 s32 fn_8016281C(void *arg0) {
     void *fn_8001787C(s32);
     void *fn_8014796C(void *, void *);
@@ -925,10 +930,10 @@ s32 fn_8016281C(void *arg0) {
     }
     }
     {
-        s32 n;
+        u32 n;
         found = FindStageEntry2816();
-        n = found ? M2C_FIELD(found, s32 *, 4) : 0;
-        if ((u32) n >= 2) {
+        n = found ? M2C_FIELD(found, u32 *, 4) : 0;
+        if (n >= 2) {
             state = fn_8019F8C0((u8 *)arg0 + 0x34);
             flag = 1;
             if (state == 4 && M2C_FIELD(lbl_8056FF68, s32 *, 0x248) == 0) {
@@ -952,6 +957,8 @@ s32 fn_8016281C(void *arg0) {
 fail:
     return 0;
 }
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
 #pragma opt_lifetimes reset
 
 #pragma cplusplus on
@@ -4422,8 +4429,7 @@ M2C_UNK fn_8039E28C(void *);
 M2C_UNK fn_8039E544(void *, void *);
 M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
 M2C_UNK fn_8039E338(void *, void *, void *);
-void *arg2;
-u8 *temp_r27; void *released;
+u8 *temp_r27; void *arg2; void *released;
 ScriptTmp stack354;
 ScriptTmp stack340;
 f32 stack330[4];
