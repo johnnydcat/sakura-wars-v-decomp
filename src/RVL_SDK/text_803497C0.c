@@ -125,7 +125,12 @@ extern u32 BI2DebugFlagHolder_805706E8;
 extern u64 __OSStartTime;
 extern u8 __ArenaLo[], __ArenaHi[], _stack_addr[];
 extern char *__OSVersion;
-extern s32 __OSRebootParams[7];
+#pragma push
+#pragma pool_data on
+static s32 __OSRebootParams[7];
+static u8 OSInquiryBuffer[32] __attribute__((aligned(32)));
+static u8 OSInquiryCommand[48];
+#pragma pop
 typedef struct LoggingBuffersAsync { char message[256]; char header[256]; char record[256]; } LoggingBuffersAsync;
 static inline void TerminateAsyncBuffer(char *buffer, u32 size) { buffer[size - 1] = 0; }
 extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_80570858,*lbl_80570854;
@@ -1829,7 +1834,7 @@ void OSInit(void) {
  AreWeInitialized_805706C4=1;
  __OSStartTime=__OSGetSystemTime();
  OSDisableInterrupts();
- __OSGetExecParams((s32 *)reboot);
+ __OSGetExecParams(&__OSRebootParams[0]);
  PPCMtmmcr0(0); PPCMtmmcr1(0); PPCMtpmc1(0); PPCMtpmc2(0); PPCMtpmc3(0); PPCMtpmc4(0);
  PPCMthid4(0x83900000); PPCDisableSpeculation(); PPCSetFpNonIEEEMode();
  BootInfo_805706F0=(void *)0x80000000;
