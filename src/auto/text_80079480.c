@@ -809,7 +809,8 @@ static inline void fn_8007AFAC_finish(void *arg0, s32 index) {
     obj->a4 = (s8) obj->a4;
     obj->ac = (s16) obj->ac;
     obj->done = TRUE;
-    obj->index = sp8 = index;
+    obj->index = index;
+    sp8 = index;
     fn_8009429C(arg0, &sp8);
 }
 
@@ -1056,7 +1057,7 @@ f32 delta,duration,alpha,other;
 s32 count,mode,flags;
 void *node,*p;
 Color8007 color;
-Color8007 first;
+s32 k;
 count=M2C_FIELD(arg0,s32*,0x34);
 if(count>=1)duration=M2C_FIELD(arg0,f32*,0x38);else duration=lbl_805718FC;
 if(duration<=lbl_805718F8)duration=lbl_805718F8;
@@ -1095,32 +1096,18 @@ case 2:other=lbl_805718F8;alpha=M2C_FIELD(arg0,f32*,0x210)/duration;break;
 for(node=(void*)fn_80079A30(arg0,-1);node;node=(void*)fn_80079A64(arg0,(s32)node,-1)){
 if(fn_800787D8(node)<=2U){
 p=M2C_FIELD(node,void**,0xA8);
-first.value=M2C_FIELD(p,u32*,116)&0xFFFFFF;
-first.bits.alpha=(s32)(lbl_80571900*other);
-M2C_FIELD(p,u32*,116)=first.value;
-color.value=M2C_FIELD(p,u32*,120)&0xFFFFFF;
+for(k=0;k<4;k++){
+color.value=((u32*)((u8*)p+116))[k]&0xFFFFFF;
 color.bits.alpha=(s32)(lbl_80571900*other);
-M2C_FIELD(p,u32*,120)=color.value;
-color.value=M2C_FIELD(p,u32*,124)&0xFFFFFF;
-color.bits.alpha=(s32)(lbl_80571900*other);
-M2C_FIELD(p,u32*,124)=color.value;
-color.value=M2C_FIELD(p,u32*,128)&0xFFFFFF;
-color.bits.alpha=(s32)(lbl_80571900*other);
-M2C_FIELD(p,u32*,128)=color.value;
+((u32*)((u8*)p+116))[k]=color.value;
+}
 }else{
 p=M2C_FIELD(node,void**,0xA8);
-first.value=M2C_FIELD(p,u32*,116)&0xFFFFFF;
-first.bits.alpha=(s32)(lbl_80571900*alpha);
-M2C_FIELD(p,u32*,116)=first.value;
-color.value=M2C_FIELD(p,u32*,120)&0xFFFFFF;
+for(k=0;k<4;k++){
+color.value=((u32*)((u8*)p+116))[k]&0xFFFFFF;
 color.bits.alpha=(s32)(lbl_80571900*alpha);
-M2C_FIELD(p,u32*,120)=color.value;
-color.value=M2C_FIELD(p,u32*,124)&0xFFFFFF;
-color.bits.alpha=(s32)(lbl_80571900*alpha);
-M2C_FIELD(p,u32*,124)=color.value;
-color.value=M2C_FIELD(p,u32*,128)&0xFFFFFF;
-color.bits.alpha=(s32)(lbl_80571900*alpha);
-M2C_FIELD(p,u32*,128)=color.value;
+((u32*)((u8*)p+116))[k]=color.value;
+}
 }
 }
 if(!(M2C_FIELD(arg0,f32*,0x210)>lbl_805718EC))++M2C_FIELD(arg0,s32*,0x58);
