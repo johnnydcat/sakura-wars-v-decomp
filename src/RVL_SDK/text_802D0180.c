@@ -2081,7 +2081,6 @@ void fn_802D0BC0(void) {
     void fn_802D0B60(void);
     void BTM_VendorSpecificCommand(u16, u8, void *, void (*)(void));
     extern u8 lbl_80419158[];
-    extern u8 lbl_80419240[8];
     extern s32 __OSInIPL;
     extern u8 lbl_805703B4;
     extern s32 lbl_805703C8;
