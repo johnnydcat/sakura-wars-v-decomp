@@ -1582,6 +1582,7 @@ s32 fn_802BECB0(void) {
     }
     return crc ^ -1;
 }
+#pragma pop
 #pragma global_optimizer reset
 #pragma fp_contract off
 #pragma function_align 4
