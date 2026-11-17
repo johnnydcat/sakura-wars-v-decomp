@@ -1,5 +1,8 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+static inline s32 HandleOfOwner80062138(void *owner) {
+    return M2C_FIELD(owner, s32 *, 0x30);
+}
 
 void fn_8039F0F0(f32, f32, const char *, ...);
 #pragma push
@@ -33045,14 +33048,14 @@ s32 fn_80051528(void) {
 #pragma global_optimizer off
 #pragma push
 #pragma opt_lifetimes off
-void fn_80051530(void * __restrict arg0) {
+void fn_80051530(void *arg0) {
 void fn_800537EC(void *); s32 fn_80053948(void *); s32 fn_800539CC(void *);
 s32 fn_8037D2CC(s32,s32,s32); f32 fn_80381560(s32);
 u32 offset; f32 *values; f32 *previous;
 void *initial;void *data; struct {void *p;} typeData; void *tail;
 f32 *p;
 u32 startFrame, endFrame;
-s32 kind,i,count; s32 trackIndex; void *trackData; s32 allocationSize;
+s32 kind,i,count; void *trackData; s32 allocationSize;
 f32 duration; f32 frameTime;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000)return;
 initial=M2C_FIELD(arg0,void**,0x2C);
@@ -33126,8 +33129,8 @@ if(!fn_800539CC(arg0))goto fail;
 trackData=M2C_FIELD(arg0,void**,0x2C);
 trackData=M2C_FIELD(trackData,void**,0xA4);
 count=SwapU32_80048E44(M2C_FIELD(trackData,u32*,0));
-for(trackIndex=0;trackIndex<count;trackIndex++){
-p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[trackIndex],f32**,4);
+for(i=0;i<count;i++){
+p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[i],f32**,4);
 frameTime=SwapF32p_8004747C(p);
 if(frameTime<0.0f)goto fail;
 frameTime=ReadSwapF32(p);
