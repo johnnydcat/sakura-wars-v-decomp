@@ -653,10 +653,11 @@ void fn_801D6A14(Obj801D4150 *arg0, f32 arg1);
 #pragma dont_inline off
 #pragma opt_common_subs off
 #pragma opt_propagation off
-static inline void SetRanges5818(void *p, f32 c, f32 a, f32 d, f32 b) {
- f32 hi=M2C_FIELD(p,f32*,0xC0);
- f32 lo=M2C_FIELD(p,f32*,0xBC);
- f32 delta=hi-lo;
+static inline void SetRanges5818(void *p, f32 a, f32 b, f32 c, f32 d) {
+ extern const f32 lbl_80573B28;
+ f32 hi,lo,delta;
+ a/=lbl_80573B28;b/=lbl_80573B28;c/=lbl_80573B28;d/=lbl_80573B28;
+ hi=M2C_FIELD(p,f32*,0xC0);lo=M2C_FIELD(p,f32*,0xBC);delta=hi-lo;
  M2C_FIELD(p,f32*,0xE4)=lo+delta*a;
  M2C_FIELD(p,f32*,0xE8)=lo+delta*b;
  M2C_FIELD(p,f32*,0xEC)=lo+delta*c;
@@ -782,7 +783,7 @@ s32 v46;
         t1=((f32)M2C_FIELD(arg0,s32 *,0x40)-lbl_80573B24)/lbl_80573B28;
         t2=((f32)M2C_FIELD(arg0,s32 *,0x44)-lbl_80573B24)/lbl_80573B28;
         t3=((f32)M2C_FIELD(arg0,s32 *,0x48)-lbl_80573B24)/lbl_80573B28;
-        SetRanges5818(arg0, t1,t3,normalized.value,t2);
+        SetRanges5818(arg0, t2,normalized.value,t3,t1);
         fn_801D6A14(arg0, lbl_80573B14);
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x9C), f32 *, 0x38) = M2C_FIELD(arg0, f32 *, 0x38);
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x9C), u32 *, 0x4) |= 0x4000;
