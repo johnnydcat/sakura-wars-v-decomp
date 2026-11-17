@@ -324,7 +324,7 @@ static inline void SetParticleVec4914D0(Vec4_803922EC *out,f32 x,f32 y,f32 z,f32
 static inline void InitParticle914D0(void *arg0,u8 *start,u8 *end,s32 count,f32 v9c,s32 a84,s32 a80,s32 a74,f32 v70,f32 v6c,f32 v68,f32 v64,f32 v60,f32 v5c,f32 v58,f32 v54,f32 v50,f32 v4c,f32 v48,f32 v44,f32 v40,f32 v3c,f32 v38,f32 v34,f32 v30,s32 a2c,f32 v28,f32 v24,f32 v20,f32 v1c,f32 v18,s32 a14,f32 v10,f32 vc,f32 v8,f32 v4) {
 extern const f32 lbl_80575984;
 M2C_FIELD(arg0,void**,0)=start;M2C_FIELD(arg0,void**,8)=end;M2C_FIELD(arg0,s32*,0xC)=0;M2C_FIELD(arg0,s32*,4)=count;
- SetParticleVec4914D0((Vec4_803922EC*)((u8*)arg0+0x10),v4,v8,vc,v10);
+ M2C_FIELD(arg0,f32*,0x10)=v4;M2C_FIELD(arg0,f32*,0x14)=v8;M2C_FIELD(arg0,f32*,0x18)=vc;M2C_FIELD(arg0,f32*,0x1C)=v10;
 M2C_FIELD(arg0,s32*,0x24)=a14;
 M2C_FIELD(arg0,f32*,0x28)=v18;
 M2C_FIELD(arg0,f32*,0x2c)=v1c;
@@ -2113,7 +2113,7 @@ lbl_80570AF8=mask;
 #pragma dont_inline off
 #pragma push
 #pragma opt_lifetimes off
-void fn_803893C8(void *arg0,void *arg1,void *arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
+void fn_803893C8(void *arg0,void *arg1,void * __restrict arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
 extern f32 lbl_805758F0;
 extern const f32 lbl_805758F8,lbl_805758EC;
 u32 i;
@@ -8085,8 +8085,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma pool_data on
-#pragma push
-#pragma opt_common_subs off
+#pragma opt_strength_reduction off
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
@@ -8249,7 +8248,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
 }
-#pragma pop
+#pragma opt_strength_reduction reset
 #pragma dont_inline reset
 #pragma dont_inline reset
 
