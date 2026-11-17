@@ -4950,7 +4950,6 @@ void fn_8023FD20(void) {
 }
 
 #pragma cplusplus on
-#pragma opt_propagation off
 extern "C" void fn_8023FDC0(void *arg) {
     extern u8 lbl_803CD5B0[88];
     u32 strlen(s8 *);
