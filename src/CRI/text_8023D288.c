@@ -1195,6 +1195,13 @@ static inline s32 HookCallback_GetArg(HookCallback *cb) {
 static inline s32 HookCallback_ArgWord(s32 *cb) {
     return cb[1];
 }
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static void HookCallback_InvokeLate(HookCallback *cb) {
+    cb->fn(cb->arg);
+}
+#pragma pop
 #pragma cplusplus on
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
@@ -10447,7 +10454,7 @@ void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_8024909C(void) {
-    typedef struct { s32 head; u8 pad[0x14]; s32 value; } Sub;
+    typedef struct { s32 head; s32 unk4; s32 value; s32 unkC; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     void fn_80244ED8();
@@ -10459,7 +10466,7 @@ void fn_8024909C(void) {
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (Sub *) ((u8 *) base + 0x10);
+        sub = (Sub *) base + 1;
         old = sub->value;
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), sub->head);
