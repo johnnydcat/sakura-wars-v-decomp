@@ -2632,7 +2632,7 @@ void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_8038A7F0(void *arg0, void *arg1) {
     typedef struct { V4M pos; V4M nrm; f32 pad[3]; } TriVtx;
     s32 fn_80388CAC(s32);
@@ -2667,9 +2667,11 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     s32 k;
     s32 outIdx;
     s32 off;
-    u8 *buf2;
-    u8 *buf1;
-    struct { s32 value; } boff;
+    struct {
+        s32 value;
+        u8 *b2;
+        u8 *b1;
+    } out;
     s32 i;
     s32 n;
     s32 cnt;
@@ -2689,8 +2691,8 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     }
     }
     size = cnt * 16;
-    buf1 = (u8 *)fn_80388CAC(size);
-    buf2 = (u8 *)fn_80388CAC(size);
+    out.b1 = (u8 *)fn_80388CAC(size);
+    out.b2 = (u8 *)fn_80388CAC(size);
     cfg = (f32 *)lbl_8056E558;
     col = *(V4M *)&cfg[0x50 / 4];
     s = cfg[0x30 / 4];
@@ -2706,7 +2708,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         col.w = lbl_80439BC8[3];
     }
     f29 = lbl_80575908;
-    boff.value = 0;
+    out.value = 0;
     ((s32 *)mtx)[0] = 0;
     ((s32 *)mtx)[1] = 0;
     ((s32 *)mtx)[5] = 0;
@@ -2789,17 +2791,17 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         s32 j;
         for (j = 0; j < 3; j++) {
             k = (outIdx + j) * 16;
-            fn_8039E5C8((f32 *)(buf1 + k), (s32)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + tri[j] * 16, s32 *, 0xC) * 0x30, &tv[j].pos.x);
-            fn_8039E750((f32 *)(buf2 + k), (f32 *)((u8 *)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + tri[j] * 16, s32 *, 0xC) * 0x30), &tv[j].nrm.x);
-            M2C_FIELD(buf1 + boff.value + j * 16, s32 *, 0xC) = tri[j];
+            fn_8039E5C8((f32 *)(out.b1 + k), (s32)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + tri[j] * 16, s32 *, 0xC) * 0x30, &tv[j].pos.x);
+            fn_8039E750((f32 *)(out.b2 + k), (f32 *)((u8 *)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + tri[j] * 16, s32 *, 0xC) * 0x30), &tv[j].nrm.x);
+            M2C_FIELD(out.b1 + out.value + j * 16, s32 *, 0xC) = tri[j];
         }
         }
         outIdx += 3;
-        boff.value += 0x30;
+        out.value += 0x30;
     }
     M2C_FIELD(arg0, s32 *, 0) = outIdx;
-    M2C_FIELD(arg0, u8 **, 8) = buf1;
-    M2C_FIELD(arg0, u8 **, 0x14) = buf2;
+    M2C_FIELD(arg0, u8 **, 8) = out.b1;
+    M2C_FIELD(arg0, u8 **, 0x14) = out.b2;
 #undef CP
 }
 #pragma pop
@@ -17705,7 +17707,7 @@ s32 samples,rem,bits,r,q,wl;
 if(cl<0 || (wl=s.wl)<0 || vn<0 || vl<0 || n<0) { bytes=0; goto size_done; }
 if(cl>=wl) samples=n;
 else { q=n/wl; r=n%wl; samples=cl*q; if(r>cl) r=cl; samples+=r; }
-bits=(32>>vl)*samples; bits=(vn+1)*bits; rem=bits%32; if(rem != 0) bits=bits-rem+32; bytes=bits/8;
+bits=(32>>vl)*samples; bits=(vn+1)*bits; rem=bits%32; if(rem) bits+=32-rem; bytes=bits/8;
 size_done:;
 }
 switch(outp[1]){
