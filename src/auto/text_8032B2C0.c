@@ -169,15 +169,6 @@ extern "C" void fn_8032B4C0(Base8032B2C0 *arg0, s32 arg1) {
 #pragma push
 #pragma opt_propagation off
 #pragma opt_lifetimes on
-#pragma push
-#pragma dont_inline off
-static inline s32 CriFillColor8032B510(Color8032B2C0 *copy, u8 r, u8 g, u8 b, u8 a) {
-    Color8032B2C0 color;
-    color.c[3] = a; color.c[0] = r; color.c[1] = g; color.c[2] = b;
-    *copy = color;
-    return r;
-}
-#pragma pop
 extern "C" void fn_8032B510(void *arg0, s32 arg1) {
   f32 zero[2]; f32 size[2]; Color8032B2C0 copy, color;
   s32 one; s32 idx; u32 n; void *p; u32 flags; u8 *dst; s32 equal;
