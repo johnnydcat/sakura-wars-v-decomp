@@ -1466,10 +1466,6 @@ void fn_80313320(void) {
     }
     OSRestoreInterrupts(level2);
 }
-#pragma pop
-#pragma push
-#pragma opt_lifetimes off
-#pragma scheduling 7400
 
 void fn_803133F0(void) {
     extern GXDataPointer __GXData;
