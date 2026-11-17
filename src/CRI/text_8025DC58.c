@@ -6025,6 +6025,7 @@ void fn_80260324(void *arg0) {
  struct {s32 row;} loop;
  u32 a,b,c,x2,y2,d,x0,x1,x3,y0,y1,f;
 struct {u32 b,c,d,f;} words;
+u32 result;
  p=M2C_FIELD(arg0,u8**,0x24);
  dst=M2C_FIELD(arg0,u32**,0x18);
  stride=M2C_FIELD(arg0,s32*,0x20);
@@ -6056,13 +6057,14 @@ a=M2C_FIELD(p,u32*,0);words.b=M2C_FIELD(p,u32*,4);words.c=M2C_FIELD(p,u32*,8);wo
 x0=(a<<8)|(words.b>>24);
 e=(a<<16)|(words.b>>16);
 x1=(words.b<<8)|(words.c>>24);
-a=(words.b<<16)|(words.c>>16);
+y1=(words.b<<16)|(words.c>>16);
 x2=(words.c<<8)|(words.d>>24);
 y2=(words.c<<16)|(words.d>>16);
 x3=(words.d<<8)|(words.f>>24);
 y3=(words.d<<16)|(words.f>>16);
-dst[0]=AvgPel8025A8D0(e,x0);
-dst[1]=AvgPel8025A8D0(a,x1);
+result=AvgPel8025A8D0(e,x0);
+dst[0]=result;
+dst[1]=AvgPel8025A8D0(y1,x1);
 dst[16]=AvgPel8025A8D0(y2,x2);
 dst[17]=AvgPel8025A8D0(y3,x3);
 p+=stride;dst+=2;if(loop.row==7)dst+=16;
@@ -6076,13 +6078,13 @@ a=M2C_FIELD(p,u32*,0);words.b=M2C_FIELD(p,u32*,4);words.c=M2C_FIELD(p,u32*,8);wo
 x0=(a<<16)|(words.b>>16);
 e=(a<<24)|(words.b>>8);
 x1=(words.b<<16)|(words.c>>16);
-a=(words.b<<24)|(words.c>>8);
+y1=(words.b<<24)|(words.c>>8);
 x2=(words.c<<16)|(words.d>>16);
 y2=(words.c<<24)|(words.d>>8);
 x3=(words.d<<16)|(words.f>>16);
 y3=(words.d<<24)|(words.f>>8);
 dst[0]=AvgPel8025A8D0(e,x0);
-dst[1]=AvgPel8025A8D0(a,x1);
+dst[1]=AvgPel8025A8D0(y1,x1);
 dst[16]=AvgPel8025A8D0(y2,x2);
 dst[17]=AvgPel8025A8D0(y3,x3);
 p+=stride;dst+=2;if(loop.row==7)dst+=16;
@@ -6096,13 +6098,13 @@ a=M2C_FIELD(p,u32*,0);words.b=M2C_FIELD(p,u32*,4);words.c=M2C_FIELD(p,u32*,8);wo
 x0=words.b;
 e=(a<<24)|(words.b>>8);
 x1=words.c;
-a=(words.b<<24)|(words.c>>8);
+y1=(words.b<<24)|(words.c>>8);
 x2=words.d;
 y2=(words.c<<24)|(words.d>>8);
 x3=words.f;
 y3=(words.d<<24)|(words.f>>8);
 dst[0]=AvgPel8025A8D0(e,x0);
-dst[1]=AvgPel8025A8D0(a,x1);
+dst[1]=AvgPel8025A8D0(y1,x1);
 dst[16]=AvgPel8025A8D0(y2,x2);
 dst[17]=AvgPel8025A8D0(y3,x3);
 p+=stride;dst+=2;if(loop.row==7)dst+=16;
@@ -7730,7 +7732,7 @@ case 39:
    bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,8)=bits&1;
      }else{   M2C_FIELD(arg1,s32*,0xc)=20;
-   { s32 run=(s32)((bits>>11)&65535)>>2; M2C_FIELD(arg1,s32*,0)=(s8)((u32)run>>8); }
+   M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
   value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
