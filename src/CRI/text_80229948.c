@@ -1090,18 +1090,6 @@ typedef struct {
     s32 start;
     s32 size;
 } BufRange;
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline s32 ReturnShortRange_8022D6A8(void *stream, BufRange *range, s32 size, s32 minimum) {
- if (minimum == 0 ? size <= 0 : size < minimum) {
-  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,range);
-  return 1;
- }
- return 0;
-}
-#pragma pop
-
 typedef struct CriStreamStateDAEC { u8 pad[0x14]; BufRange range; } CriStreamStateDAEC;
 #pragma push
 #pragma dont_inline off
@@ -1811,8 +1799,8 @@ extern S8044E4F0 lbl_8044E4F0;
 #pragma optimization_level 4
 #pragma push
 #pragma opt_common_subs reset
- #pragma global_optimizer off
- #pragma scheduling 7400
+#pragma global_optimizer off
+#pragma scheduling 7400
 void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
@@ -1838,7 +1826,7 @@ void fn_80229948(void) {
     }
     p->count++;
 }
-    #pragma pop
+#pragma pop
 #pragma optimization_level 4
 
 #pragma optimization_level 3
