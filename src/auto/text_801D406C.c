@@ -35,9 +35,31 @@ static Vec3 lbl_8040776C = { 1, 1, 1 };
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma opt_aliasing off
+#pragma opt_propagation off
 void fn_801D406C(void) {
-    u8 **heap = (u8 **)&lbl_8044B838;
-    u8 *p = heap[0] + 8;
+    u32 *heap = (u32 *)&lbl_8044B838;
+    u32 p = heap[0] + 8;
     heap[2] = p + 0x28;
     heap[1] = p;
     lbl_80407678.entries[0].pos = lbl_8040773C;
@@ -47,6 +69,7 @@ void fn_801D406C(void) {
     lbl_80407678.entries[4].pos = lbl_8040776C;
     lbl_80407678.entries[5].pos = lbl_803C9750;
 }
+#pragma opt_aliasing reset
 
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B314C)(void) = fn_801D406C;
