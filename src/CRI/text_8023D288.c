@@ -8897,17 +8897,6 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 }
 #pragma push
 #pragma global_optimizer off
-#pragma peephole off
-#pragma opt_propagation off
-#pragma opt_strength_reduction off
-#pragma opt_propagation on
-#pragma peephole 4
-#pragma peephole 2
-#pragma peephole 1
-#pragma opt_common_subs off
-#pragma peephole 12
-#pragma peephole 3
-#pragma peephole 16
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
@@ -8988,8 +8977,6 @@ s32 fn_80245E70(s32 *arg0);
 #pragma peephole on
 s32 fn_80245E70(s32 *arg0) {
 extern const u8 lbl_803CE0E0[440];
-extern s32 lbl_80460E48[];
-extern s32 lbl_80460E50[];
 HookState *state=&lbl_80460E38;
 s32 result; s32 old;
 if(state->unk3F8) result=((s32 (*)(s32 *))state->unk3F8)(arg0);
@@ -9006,7 +8993,7 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-state->callbacks[1].fn(((HookCallback *)lbl_80460E50)->arg);
+state->callbacks[1].fn(((HookCallback *)lbl_80460E58)->arg);
 }
 }
 return result;
