@@ -4597,10 +4597,10 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
  M2C_FIELD(record,u32*,0x68)=0;M2C_FIELD(record,u32*,0x6C)=0;M2C_FIELD(record,u32*,0x70)=0;M2C_FIELD(record,u32*,0x74)=0;
  M2C_FIELD(record,f32*,0x78)=lbl_80571CF8;
- M2C_FIELD(record,u32*,0)=SwapFloatAD508((f32*)(record+0));
- M2C_FIELD(record,u32*,4)=SwapFloatAD508((f32*)(record+4));
- M2C_FIELD(record,u32*,8)=SwapFloatAD508((f32*)(record+8));
- M2C_FIELD(record,u32*,12)=SwapFloatAD508((f32*)(record+12));
+   SwapFloatAD508((f32*)(record+0));
+  SwapFloatAD508((f32*)(record+4));
+  SwapFloatAD508((f32*)(record+8));
+  SwapFloatAD508((f32*)(record+12));
  SwapWordPtrAD508((u32*)(record+16));
  SwapWordPtrAD508((u32*)(record+20));
  SwapWordPtrAD508((u32*)(record+24));
@@ -5724,25 +5724,24 @@ void fn_800AC6A4(void *arg0) {
     C16 colors;
     f32 rect[4];
     f32 pt[4];
-    s32 triangleIndex;
-    u8 *strip;
-    u8 *hdr;
-    s32 multi;
     void *mtx;
     void *data;
     s32 lastTex;
     f32 w, h;
     f32 scale;
     f32 rad;
-    s32 i, j, k, cull, nquads, ntris, a, b, n;
+    s32 i, j, k, cull, multi, nquads, ntris, a, b, n;
     u32 tex0, tex1;
     f32 texWidth, texHeight;
     u32 col;
+    u8 *strip;
+    u8 *hdr;
     struct {u8 *p;} q20, q30, q40, q50;
     V18 *v;
     void *obj;
     void *tex;
     s32 idx;
+    s32 triangleIndex;
 
     colors = lbl_803B9088;
     if (M2C_FIELD(arg0, void **, 0x110) == NULL || !(M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), u32 *, 4) & 0x20000000)) return;
@@ -5891,7 +5890,7 @@ void fn_800AC6A4(void *arg0) {
             }
             v = verts;
             i = 0;
-            for (triangleIndex = 0; triangleIndex < nquads; triangleIndex++) {
+            for (k = 0; k < nquads; k++) {
                 if (j) {
                     fn_800AD88C((s32)(4.0f * (M2C_FIELD(strip, f32 *, 0x48) - M2C_FIELD(strip, f32 *, 0x28))),
                                 (s32)(4.0f * (M2C_FIELD(strip, f32 *, 0x4C) - M2C_FIELD(strip, f32 *, 0x2C))),
@@ -6340,11 +6339,10 @@ M2C_UNK fn_8001A974(s32);
 M2C_UNK fn_8001AAF0(s32);
 s32 fn_8001B544(s32);
 extern void *lbl_805709A0;
-extern const f32 lbl_80571D78,lbl_80571D7C,lbl_80571D80;
 u8 result[0x30],matrix[0x30];
 f32 base;
 Vec4B111C color;
-f32 alphaRaw,red,green,blue;
+f32 blue,green,red,alphaRaw;
 struct { f32 value; } alpha;
 s32 enabled;
 u32 flags,c;
@@ -6354,23 +6352,23 @@ if(p) {
 c=M2C_FIELD(arg0,u32*,0x84);
 if(c==0xFFFFFFFF) {
 M2C_FIELD(p,s32*,0x90)=0;
-M2C_FIELD(p,f32*,0xA0)=lbl_80571D78;
-M2C_FIELD(p,f32*,0x94)=lbl_80571D78;
-M2C_FIELD(p,f32*,0x98)=lbl_80571D78;
-M2C_FIELD(p,f32*,0x9C)=lbl_80571D78;
+M2C_FIELD(p,f32*,0xA0)=1.0f;
+M2C_FIELD(p,f32*,0x94)=1.0f;
+M2C_FIELD(p,f32*,0x98)=1.0f;
+M2C_FIELD(p,f32*,0x9C)=1.0f;
 } else {
 alphaRaw=(s32)(c>>24)-255;
-alpha.value=lbl_80571D80*alphaRaw;
-red=lbl_80571D80*((s32)((c>>16)&255)-255);
-green=lbl_80571D80*((s32)((c>>8)&255)-255);
-blue=lbl_80571D80*((s32)(c&255)-255);
+alpha.value=0.003921568859368563f*alphaRaw;
+red=0.003921568859368563f*((s32)((c>>16)&255)-255);
+green=0.003921568859368563f*((s32)((c>>8)&255)-255);
+blue=0.003921568859368563f*((s32)(c&255)-255);
 color.w=alpha.value; color.z=red; color.y=green; color.x=blue;
 M2C_FIELD(p,s32*,0x90)=1;
 
-M2C_FIELD(p,f32*,0xA0)=lbl_80571D78+color.w;
-M2C_FIELD(p,f32*,0x94)=lbl_80571D78+color.x;
-M2C_FIELD(p,f32*,0x98)=lbl_80571D78+color.y;
-M2C_FIELD(p,f32*,0x9C)=lbl_80571D78+color.z;
+M2C_FIELD(p,f32*,0xA0)=1.0f+color.w;
+M2C_FIELD(p,f32*,0x94)=1.0f+color.x;
+M2C_FIELD(p,f32*,0x98)=1.0f+color.y;
+M2C_FIELD(p,f32*,0x9C)=1.0f+color.z;
 }
 fn_8039E28C(matrix);
 fn_800B3CA0(result,M2C_FIELD(lbl_805709A0,s32*,0x28),M2C_FIELD(lbl_805709A0,s32*,0x24),matrix,(u8*)arg0+0x14);
@@ -6392,7 +6390,7 @@ else M2C_FIELD(arg0,u16*,0x11C)&=0x7FFF;
 }
 fn_80362BB0(mgr);
 fn_8035E06C(M2C_FIELD(mgr,void**,0x120),0,flags);
-M2C_FIELD(arg0,f32*,0x118)=lbl_80571D7C;
+M2C_FIELD(arg0,f32*,0x118)=0.0f;
 fn_80362968(mgr);
 }
 }
