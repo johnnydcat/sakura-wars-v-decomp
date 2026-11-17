@@ -16,15 +16,14 @@ static Entry801EDDF0 lbl_8044BAE8[9];
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void InitEntry801EDDF0(Entry801EDDF0 *entry, u8 *name, s32 id) {
- entry->id=id; entry->name=name; entry->flag=1;
+static inline void InitEntry801EDDF0(Entry801EDDF0 *entry, u8 *name, s32 id, s32 flag) {
+ entry->id=id; entry->name=name; entry->flag=flag;
 }
 #pragma pop
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-#pragma push
 #pragma cplusplus on
-#pragma scheduling 750
+#pragma scheduling 7400
 extern "C" void fn_801EDDF0(void) {
     extern u8 lbl_803C66C8[];
     u8 *s = lbl_803C66C8;
@@ -92,7 +91,7 @@ extern "C" void fn_801EDDF0(void) {
     D[7].name = s + 0x21A; D[7].flag = 1; D[7].id = 8;
     D[8].name = s + 0x2E6; D[8].flag = 1; D[8].id = 9;
 }
-#pragma pop
+#pragma scheduling 750
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B316C)(void) = fn_801EDDF0;
 #pragma force_active reset
