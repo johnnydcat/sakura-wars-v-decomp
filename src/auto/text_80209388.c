@@ -84,6 +84,14 @@ static inline const char *VariantStr80209388(void *self) {
  return (const char *)lbl_8056FC10;
 }
 
+static inline const char *VariantStrAt80209388(void *self, s32 off) {
+ extern u32 lbl_8056ED60[2];
+ extern void *lbl_8056FC10;
+ if (M2C_FIELD(self, s32 *, off + 0x10) != 2) return (const char *)lbl_8056ED60;
+ if (M2C_FIELD(self, void **, off) != NULL) return M2C_FIELD(self, const char **, off) + 0xC;
+ return (const char *)lbl_8056FC10;
+}
+
 #pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
@@ -384,7 +392,7 @@ void fn_80209AF4(void *arg0)
     }
       send:
     ta = VariantInt((Variant *) (((u8 *) arg0) + 20));
-      tb = VariantInt((Variant *) (((u8 *) arg0) + 40));
+      tb = VariantInt((Variant *) new_var);
       tc = VariantInt((Variant *) (((u8 *) arg0) + 60));
       td = VariantInt((Variant *) (((u8 *) arg0) + 80));
       te = VariantInt((Variant *) (((u8 *) arg0) + 100));
