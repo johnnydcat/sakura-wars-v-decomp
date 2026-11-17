@@ -943,7 +943,7 @@ void fn_8029A710(void *arg0, s32 arg1) {
     u8 alpha;
     s32 cur, max;
     u16 count, total;
-    union { s32 v; } mode;
+    struct { s32 v; } mode;
 
     if (M2C_FIELD(arg0, u8 *, 0x36) == 0) {
         return;
@@ -1022,13 +1022,13 @@ void fn_8029A710(void *arg0, s32 arg1) {
     mode.v = M2C_FIELD(arg0, u8 *, 0x3C);
     f24 = lbl_80575040;
     f24 += M2C_FIELD(arg0, f32 *, 0x60);
-    pos[0] = lbl_80575040; pos[0] += M2C_FIELD(arg0, f32 *, 0x64);
-    pos[1] = lbl_80575040; pos[1] += M2C_FIELD(arg0, f32 *, 0x68);
-    pos[2] = lbl_80575040; pos[2] += M2C_FIELD(arg0, f32 *, 0x6C);
-    scale[0] = lbl_80575044; scale[0] *= M2C_FIELD(arg0, f32 *, 0x70);
-    scale[1] = lbl_80575044; scale[1] *= M2C_FIELD(arg0, f32 *, 0x74);
-    scale[2] = lbl_80575044; scale[2] *= M2C_FIELD(arg0, f32 *, 0x78);
-    scale[3] = lbl_80575044; scale[3] *= M2C_FIELD(arg0, f32 *, 0x7C);
+    pos[0] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x64);
+    pos[1] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x68);
+    pos[2] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x6C);
+    scale[0] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x70);
+    scale[1] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x74);
+    scale[2] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x78);
+    scale[3] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x7C);
     if (arg1 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
             max = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -1291,6 +1291,13 @@ node=(NotifyNode*)node->next;
 cur->notify(begin,end);
 }
 }
+static inline void NotifyRangeNodesFrom(s32 begin, s32 end, NotifyNode *node) {
+while(node!=(NotifyNode*)&GetRangeList()->next) {
+NotifyNode *cur=node;
+node=(NotifyNode*)node->next;
+cur->notify(begin,end);
+}
+}
 static inline void NotifyRangeNodesRev(s32 begin, s32 end, NotifyNode *node) {
 while(node!=(NotifyNode*)&GetRangeList()->next) {
 NotifyNode *cur=node;
@@ -1352,6 +1359,7 @@ cur->notify(begin,end);
 #pragma global_optimizer reset
 #pragma opt_propagation off
 #pragma global_optimizer on
+#pragma opt_lifetimes on
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 M2C_UNK OSLockMutex(s32);
@@ -1362,6 +1370,7 @@ OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
 OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 }
+#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
@@ -1980,7 +1989,7 @@ M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_80342420(s32);s32 fn_80342390(u32,u32,s32);
 void *fn_80342450(s32,s32,s32);M2C_UNK fn_802B1930(s32,s32*,void*);
 s32 pos1;void *block,*nn;GroupLink *link;u32 start,end;s32 ok;
-if(arg0->handle){if((u32)arg0->handle!=0){if(arg0->count)link=&arg0->head;while(arg0->count!=0){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);fn_80342420(arg0->handle);arg0->handle=0;}}
+if(arg0->handle){if((u32)arg0->handle!=0){if(arg0->count!=0)link=&arg0->head;while(arg0->count!=0){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);fn_80342420(arg0->handle);arg0->handle=0;}}
 end=arg1+arg2;start=(arg1+3)&~3;
 if(start>end) return 0;
 arg0->handle=fn_80342390(start,end-start,0);
@@ -3367,7 +3376,7 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    s32 zero;
+    u8 zero;
     s32 i;
 
     fn_80298900();
