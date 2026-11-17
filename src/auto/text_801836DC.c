@@ -30,10 +30,10 @@ typedef const void *Arg801C548C;
 static inline void SetSlotLow8019C804(s32 id, u32 lo) {
  extern s32 lbl_8056FF6C;
  extern s32 lbl_8056FF68;
- u32 *table;
  if(!lbl_8056FF6C){
- table=(u32*)lbl_8056FF68;
- lo=(table[0]&0)|lo;
+ u32 *slot=&M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
+ id=*slot;
+ if(!lbl_8056FF6C)*slot=(id&~15)|(lo&15);
  }
 }
 #pragma pop
