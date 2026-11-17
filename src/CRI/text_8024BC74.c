@@ -13114,8 +13114,7 @@ s32 fn_8025B0B8(void) {
 void fn_8025B0C0(s32 arg0);
 #pragma cplusplus reset
 #pragma push
-#pragma optimization_level 4
-#pragma opt_propagation on
+#pragma optimization_level 3
 void fn_8025B0C0(s32 arg0) {
     typedef struct BaseB0 { u8 first[1024]; } BaseB0;
     void fn_8025B1C4(void);
@@ -13134,7 +13133,7 @@ void fn_8025B0C0(s32 arg0) {
     void fn_8025DC58(void);
     s32 *fn_8025DD2C();
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
-    u8 *base = lbl_80472390;
+    BaseB0 *base = (BaseB0 *)lbl_80472390;
     s32 *p;
 
     fn_8025B1C4();
@@ -13143,7 +13142,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(lbl_80472390);
+    fn_8025C3FC(&base->first);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
