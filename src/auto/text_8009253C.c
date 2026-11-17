@@ -562,7 +562,8 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
             b = (c & 0xFF00) >> 8;
             g = (c >> 16) & 0xFF;
             r = c >> 24;
-            s = ((u32)g * 0x96 + 0xFF) >> 8;
+            s = ((u32)g * 0x96 + 0xFF);
+            s=(s&0xFFFFFF00u)>>8;
             t = (((u32)r * 0x4C + 0xFF) >> 8) + s;
             blue = ((u32)b * 0x1D + 0xFF);
             blue = (blue & 0xFFFFFF00u)>>8;
@@ -1000,9 +1001,7 @@ M2C_FIELD(node,u32*,32)=stateFlags;
 node=M2C_FIELD(arg0,u8**,0x64);
 stateFlags=M2C_FIELD(arg0,u32*,84);
 M2C_FIELD(node,u32*,36)=stateFlags;
-node=M2C_FIELD(arg0,u8**,0x64);
-stateFlags=M2C_FIELD(arg0,u32*,88);
-M2C_FIELD(node,u32*,40)=stateFlags;
+M2C_FIELD(M2C_FIELD(arg0,u8**,0x64),u32*,40)=M2C_FIELD(arg0,u32*,88);
 M2C_FIELD(arg0,void**,0x64)=0;
 goto next;
 }
