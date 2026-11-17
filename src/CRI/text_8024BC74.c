@@ -7376,7 +7376,6 @@ void fn_80251C54(void *arg0);
 #pragma opt_store_scheduling on
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling 602
 void fn_80251C54(void *arg0) {
 extern u8 lbl_8046E740[]; extern f32 lbl_803CFFAC[];
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK); void fn_8025446C(s32);
