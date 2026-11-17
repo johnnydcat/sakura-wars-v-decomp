@@ -788,7 +788,7 @@ void fn_8007AE78(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma push
 #pragma dont_inline off
-static inline void fn_8007AFAC_finish(void *arg0, s32 *message, s32 index) {
+static inline void fn_8007AFAC_finish(void *arg0, s32 index) {
     void fn_8009429C(void *, s32 *);
     struct {
         u8 pad0[4];
@@ -804,6 +804,7 @@ static inline void fn_8007AFAC_finish(void *arg0, s32 *message, s32 index) {
         u8 padB0[0x15C];
         s32 index;
     } *obj = arg0;
+    s32 sp8;
     s32 state, a4, ac;
     state = obj->state + 1;
     a4 = (s8) obj->a4;
@@ -813,8 +814,8 @@ static inline void fn_8007AFAC_finish(void *arg0, s32 *message, s32 index) {
     obj->ac = ac;
     obj->done = TRUE;
     obj->index = index;
-    *message = index;
-    fn_8009429C(arg0, message);
+    sp8 = index;
+    fn_8009429C(arg0, &sp8);
 }
 
 #pragma push
@@ -866,8 +867,7 @@ void fn_8007AFAC(void *arg0) {
     void *q3;
     s32 n;
     s32 i;
-    s32 zero;
-    s32 state, a4, ac;
+    struct {s32 state, a4, ac, zero;} update;
 
     mgr = fn_80095D1C(0x10A);
     fn_80095D1C(0x105);
@@ -986,16 +986,16 @@ void fn_8007AFAC(void *arg0) {
         } else {
             fn_80079CF0(arg0);
         }
-        zero=0;
-        state=M2C_FIELD(arg0,s32*,0x58)+1;
-        a4=(s8)M2C_FIELD(arg0,s32*,0xA4);
-        ac=(s16)M2C_FIELD(arg0,s32*,0xAC);
-        M2C_FIELD(arg0,s32*,0x58)=state;
-        M2C_FIELD(arg0,s32*,0xA4)=a4;
-        M2C_FIELD(arg0,s32*,0xAC)=ac;
+        update.zero=0;
+        update.state=M2C_FIELD(arg0,s32*,0x58)+1;
+        update.a4=(s8)M2C_FIELD(arg0,s32*,0xA4);
+        update.ac=(s16)M2C_FIELD(arg0,s32*,0xAC);
+        M2C_FIELD(arg0,s32*,0x58)=update.state;
+        M2C_FIELD(arg0,s32*,0xA4)=update.a4;
+        M2C_FIELD(arg0,s32*,0xAC)=update.ac;
         ((struct { u32 pad : 16; u32 done : 1; u32 rest : 15; } *) ((u8 *) arg0 + 4))->done = 1;
-        M2C_FIELD(arg0, s32 *, 0x20C) = zero;
-        sp8 = M2C_FIELD(arg0, s32 *, 0x20C);
+        M2C_FIELD(arg0, s32 *, 0x20C) = update.zero;
+        sp8 = update.zero;
         fn_8009429C(arg0, &sp8);
         break;
     }
