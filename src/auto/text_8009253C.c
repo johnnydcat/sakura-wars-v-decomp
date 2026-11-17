@@ -497,10 +497,6 @@ break;
 }
 }
 
-static inline u32 Scale800930(u32 v, u32 w) {
-    return (v * w + 0xFF) >> 8;
-}
-
 #pragma opt_unroll_loops off
 void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
     void *fn_8037EDD0(void *, const void *, u32);
