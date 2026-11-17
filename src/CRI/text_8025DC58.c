@@ -5606,8 +5606,6 @@ dst[1] = l | h;
 #undef AVG_PK
 #undef AVG_CL
 }
-#pragma opt_propagation reset
-#pragma opt_strength_reduction reset
 #pragma opt_lifetimes reset
 #pragma global_optimizer reset
 #pragma opt_lifetimes reset
