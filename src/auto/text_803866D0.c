@@ -13269,7 +13269,7 @@ void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
 
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
-#pragma scheduling 603
+#pragma scheduling 604
 void fn_8039F828(f32 *m, const f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
