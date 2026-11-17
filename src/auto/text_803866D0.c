@@ -5784,14 +5784,6 @@ s32 fn_803914B0(s32 *arg0) {
 #pragma global_optimizer off
 #pragma dont_inline off
 #pragma scheduling 750
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 QuantizeAngle914D0(f32 value) {
-    extern const f32 lbl_80575980;
-    return (f32)(s32)(lbl_80575980 * value);
-}
-#pragma pop
 void fn_803914D0(void *arg0,void *arg1,s32 arg2) {
 f32 fn_8039E128(f32);
 extern u8 lbl_803DAFC8[];
