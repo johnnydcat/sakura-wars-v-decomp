@@ -7776,11 +7776,11 @@ s32 fn_802729C4(s32 *arg0) {
 
  fn_80286564(lbl_80477270, 0, 0xC7);
  fn_8026C190(lbl_80477270, lbl_803D1CF8, 0x190);
+ result.value = 0;
  b = arg0[1];
  a = arg0[0];
  M2C_FIELD(lbl_80477270, s32 *, 0x190) = a;
  M2C_FIELD(lbl_80477270, s32 *, 0x194) = b;
- result.value = 0;
  M2C_FIELD(lbl_80477270, s32 *, 0x198) = result.value;
  M2C_FIELD(lbl_80477270, s32 *, 0x1F8) = 0x5A5A5A5A;
  fn_8027E8C8(lbl_80477270 + 0x19C, b);
@@ -8306,7 +8306,14 @@ void fn_80273898(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
 
 #pragma push
 #pragma opt_register_coloring off
-s32 fn_802739F4(void *arg0,s32 arg1,s32 arg2,s32 *arg3,s32 *arg4) {
+#pragma optimization_level 3
+s32 fn_802739F4(arg0,arg1,arg2,arg3,arg4)
+void *arg0;
+s32 arg2;
+s32 arg1;
+s32 *arg3;
+s32 *arg4;
+{
 extern s32 lbl_80477F28[];
 extern s32 (*lbl_803D1C18[])(void*,s32,s32,s32,s32,s32,void*);
 s32 fn_802709D8(s32,s32);
