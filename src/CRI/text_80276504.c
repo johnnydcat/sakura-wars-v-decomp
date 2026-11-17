@@ -1,14 +1,5 @@
 /* Functions from 0x80276504 to 0x802813A4, a part of text_8026E0E8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ClearRingGap6F54(s16 *ring,s32 end,s32 start) {
-    s32 i;
-    for(i=start+1;i<end;i++) ring[2*(i%64)]=-1;
-}
-#pragma pop
-
 /* This file's .rodata from 0x803D1EE0: the frame rates (x1000) by stream kind, the timecode converters by kind and
    field mode, then the functions' literal constants. */
 typedef void (*CriTimecodeFn)(s32, s32 *, s32 *, s32 *, s32);
@@ -6398,7 +6389,9 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
             if (end < start) {
                 end += 0x400;
             }
-            ClearRingGap6F54((s16*)ring,start,end);
+            for (i = start + 1; i < end; i++) {
+                ring[i % 64].a = -1;
+            }
         }
     }
     i = M2C_FIELD(arg1, s32 *, 0x14) % 64;
