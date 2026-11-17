@@ -5411,7 +5411,7 @@ s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
 ycoord=*(struct Coord*)((u8*)arg4+0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
-hy=(ycoord.value>>31)+ycoord.value; hx=(x>>31)+x; tableoff=mode*16;
+hx=(x>>31)+x; hy=(ycoord.value>>31)+ycoord.value; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
 address.value=arg2[0]+(hx>>2);
 table=(u8 *)lbl_80473A20+tableoff+((ycoord.value*8)&8);
@@ -5990,11 +5990,11 @@ out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 out[16]=AvgPel8025A8D0(a2,b2); out[17]=AvgPel8025A8D0(a3,b3);
 a+=stride; b+=stride; out+=2; if(i==7) out+=16;
 } break; }
-case 3: { u32 a0,b0,a1,b1,a2,b2,a3,b3,a4,b4; a-=3; b-=3; for(loop.row=0;loop.row<16;loop.row++) {
+case 3: { u32 a0,b0,a1,b1,a2,b2,a4,b4,a3,b3; a-=3; b-=3; for(loop.row=0;loop.row<16;loop.row++) {
 __dcbt(b,stride);
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
-a2=*(u32*)(a+8); b2=*(u32*)(b+8); a3=*(u32*)(a+12); b3=*(u32*)(b+12);
-a4=*(u32*)(a+16); b4=*(u32*)(b+16);
+a2=*(u32*)(a+8); b2=*(u32*)(b+8); a4=*(u32*)(a+16); b4=*(u32*)(b+16);
+a3=*(u32*)(a+12); b3=*(u32*)(b+12);
 x0=(a0<<24)|(a1>>8); y0=(b0<<24)|(b1>>8);
 x1=(a1<<24)|(a2>>8); y1=(b1<<24)|(b2>>8);
 x2=(a2<<24)|(a3>>8); y2=(b2<<24)|(b3>>8);
@@ -6056,13 +6056,13 @@ a=M2C_FIELD(p,u32*,0);words.b=M2C_FIELD(p,u32*,4);words.c=M2C_FIELD(p,u32*,8);wo
 x0=(a<<8)|(words.b>>24);
 e=(a<<16)|(words.b>>16);
 x1=(words.b<<8)|(words.c>>24);
-y1=(words.b<<16)|(words.c>>16);
+a=(words.b<<16)|(words.c>>16);
 x2=(words.c<<8)|(words.d>>24);
 y2=(words.c<<16)|(words.d>>16);
 x3=(words.d<<8)|(words.f>>24);
 y3=(words.d<<16)|(words.f>>16);
 dst[0]=AvgPel8025A8D0(e,x0);
-dst[1]=AvgPel8025A8D0(y1,x1);
+dst[1]=AvgPel8025A8D0(a,x1);
 dst[16]=AvgPel8025A8D0(y2,x2);
 dst[17]=AvgPel8025A8D0(y3,x3);
 p+=stride;dst+=2;if(loop.row==7)dst+=16;
@@ -6076,13 +6076,13 @@ a=M2C_FIELD(p,u32*,0);words.b=M2C_FIELD(p,u32*,4);words.c=M2C_FIELD(p,u32*,8);wo
 x0=(a<<16)|(words.b>>16);
 e=(a<<24)|(words.b>>8);
 x1=(words.b<<16)|(words.c>>16);
-y1=(words.b<<24)|(words.c>>8);
+a=(words.b<<24)|(words.c>>8);
 x2=(words.c<<16)|(words.d>>16);
 y2=(words.c<<24)|(words.d>>8);
 x3=(words.d<<16)|(words.f>>16);
 y3=(words.d<<24)|(words.f>>8);
 dst[0]=AvgPel8025A8D0(e,x0);
-dst[1]=AvgPel8025A8D0(y1,x1);
+dst[1]=AvgPel8025A8D0(a,x1);
 dst[16]=AvgPel8025A8D0(y2,x2);
 dst[17]=AvgPel8025A8D0(y3,x3);
 p+=stride;dst+=2;if(loop.row==7)dst+=16;
@@ -6096,13 +6096,13 @@ a=M2C_FIELD(p,u32*,0);words.b=M2C_FIELD(p,u32*,4);words.c=M2C_FIELD(p,u32*,8);wo
 x0=words.b;
 e=(a<<24)|(words.b>>8);
 x1=words.c;
-y1=(words.b<<24)|(words.c>>8);
+a=(words.b<<24)|(words.c>>8);
 x2=words.d;
 y2=(words.c<<24)|(words.d>>8);
 x3=words.f;
 y3=(words.d<<24)|(words.f>>8);
 dst[0]=AvgPel8025A8D0(e,x0);
-dst[1]=AvgPel8025A8D0(y1,x1);
+dst[1]=AvgPel8025A8D0(a,x1);
 dst[16]=AvgPel8025A8D0(y2,x2);
 dst[17]=AvgPel8025A8D0(y3,x3);
 p+=stride;dst+=2;if(loop.row==7)dst+=16;
@@ -7729,9 +7729,9 @@ case 39:
    M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
    bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,8)=bits&1;
-     }else{M2C_FIELD(arg1,s32*,0xc)=20;
-  M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
- value=(s8)((bits>>13)&255);
+     }else{   M2C_FIELD(arg1,s32*,0xc)=20;
+   { s32 run=(s32)((bits>>11)&65535)>>2; s32 runByte=(u32)run>>8; M2C_FIELD(arg1,s32*,0)=(s8)runByte; }
+  value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
  M2C_FIELD(arg1,s32*,4)=value;
@@ -7940,13 +7940,12 @@ scan+=3;raw=*(u8 *)scan;index=(s8)raw;
 continue;
 }
 case 4:case 5:case 6:case 7:
-{ s32 extended; s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
+{ s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
 bits<<=1;
 M2C_FIELD(arg1,s32*,0xc)=20;
- extended=((bits>>13)&127)==0;
- M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
+ { s32 run=(s32)((bits>>11)&65535)>>2; s32 runByte=(u32)run>>8; M2C_FIELD(arg1,s32*,0)=(s8)runByte; }
  value=(s8)((bits>>13)&255);
- if(extended){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
+ if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
  M2C_FIELD(arg1,s32*,4)=value;
 scan+=M2C_FIELD(arg1,s32*,0)+1;raw=*(u8 *)scan;index=(s8)raw;
