@@ -545,7 +545,7 @@ s32 fn_802B1E90(M2C_UNK arg0, s32 arg1, void *arg2) {
     }
 }
 
-#pragma scheduling reset
+#pragma scheduling 750
 s32 fn_802B1FC0(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
     f32 GetFontWidth__Q34nw4r2ut10CharWriterCFv(void *);
     f32 GetFontHeight__Q34nw4r2ut10CharWriterCFv(void *);
