@@ -4429,8 +4429,8 @@ M2C_UNK fn_8039E28C(void *);
 M2C_UNK fn_8039E544(void *, void *);
 M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
 M2C_UNK fn_8039E338(void *, void *, void *);
-void *arg2;
 u8 *temp_r27; void *released;
+void *arg2;
 ScriptTmp stack354;
 ScriptTmp stack340;
 f32 stack330[4];
@@ -12871,6 +12871,15 @@ static inline void ReadEntryIndices16D1F8(void *arg0, s32 *e, ScriptWord16D1F8 *
 #pragma push
 #pragma global_optimizer off
 #pragma opt_common_subs off
+#pragma opt_common_subs off
+#pragma push
+#pragma global_optimizer off
+#pragma opt_common_subs off
+#pragma push
+#pragma global_optimizer off
+#pragma opt_common_subs off
+#pragma push
+#pragma global_optimizer off
 s32 fn_8016D1F8(void *obj, void *arg1) {
     M2C_UNK fn_803AD26C(void *);
     u64 fn_803AD5E0(ScriptPair16D1F8 *, s32);
@@ -13072,6 +13081,9 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
     fn_8000ECA8((const char *)(lbl_803C0D70 + 0xA1));
     return 1;
 }
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
