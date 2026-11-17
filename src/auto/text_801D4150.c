@@ -653,6 +653,15 @@ void fn_801D6A14(Obj801D4150 *arg0, f32 arg1);
 #pragma dont_inline off
 #pragma opt_common_subs off
 #pragma opt_propagation off
+static inline void SetRanges5818(void *p, f32 a, f32 b, f32 c, f32 d) {
+ f32 hi=M2C_FIELD(p,f32*,0xC0);
+ f32 lo=M2C_FIELD(p,f32*,0xBC);
+ f32 delta=hi-lo;
+ M2C_FIELD(p,f32*,0xE4)=lo+delta*a;
+ M2C_FIELD(p,f32*,0xE8)=lo+delta*b;
+ M2C_FIELD(p,f32*,0xEC)=lo+delta*c;
+ M2C_FIELD(p,f32*,0xF0)=lo+delta*d;
+}
 void fn_801D5818(void *arg0) {
     M2C_UNK fn_80095D1C(s32);
     M2C_UNK fn_800943B0(s32, s32, s32 *);
@@ -675,7 +684,6 @@ void fn_801D5818(void *arg0) {
     extern const f32 lbl_80573B24;
     extern const f32 lbl_80573B28;
     f32 old, x, y;
-    f32 t1,t2,t3;
     struct {f32 value;} normalized;
     struct {f32 value;} shake;
     s32 sp;
@@ -742,6 +750,7 @@ s32 v46;
     f32 lo;
     f32 c0;
     f32 d;
+    f32 t1,t2,t3;
     s32 a;
     s32 b;
     s32 i;
