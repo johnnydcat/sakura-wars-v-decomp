@@ -6122,10 +6122,6 @@ break;
 #pragma scheduling 750
 #pragma push
 #pragma opt_common_subs off
-static inline void PackPair8026077C(u32 p0,u32 p1,u32 p2,u32 p3,u32 p4,u32 p5,u32 p6,u32 p7,u32 *out) {
-    out[0]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31) | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
-    out[1]=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31) | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
-}
 void fn_8026077C(void *arg0) {
     s32 count;
     u32 *out;
@@ -6150,8 +6146,7 @@ void fn_8026077C(void *arg0) {
         s0=a[6]+b[6]; p5=s0+s1+2;
         s1=a[7]+b[7]; p6=s1+s0+2;
         s0=a[8]+b[8]; p7=s0+s1+2;
-        out[0]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31) | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
-        out[1]=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31) | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
+        PackPair8026077C(p0,p1,p2,p3,p4,p5,p6,p7,out);
         s1=a[9]+b[9]; p0=s1+s0+2;
         s0=a[10]+b[10]; p1=s0+s1+2;
         s1=a[11]+b[11]; p2=s1+s0+2;
@@ -6160,8 +6155,7 @@ void fn_8026077C(void *arg0) {
         s0=a[14]+b[14]; p5=s0+s1+2;
         s1=a[15]+b[15]; p6=s1+s0+2;
         p7=a[16]+s1+b[16]+2;
-        out[16]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31) | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
-        out[17]=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31) | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
+        PackPair8026077C(p0,p1,p2,p3,p4,p5,p6,p7,out+16);
         a+=stride; b+=stride; out+=2;
         if(count==7) out+=16;
     }
