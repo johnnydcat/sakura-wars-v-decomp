@@ -244,8 +244,20 @@ static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
       for (k = 0; k < 74; tbl += 2, k++) {
           if (id == tbl[0] && tbl[1] == type) return k;
       }
-                              return -1;
+                                                             return -1;
       }
+static inline BOOL HBMSoundBtnsIdle(void *a0, s32 state) {
+    s32 a = FindHBMEntryQ(lbl_803D8110, 4, 2);
+    s32 b = FindHBMEntryQ(lbl_803D8110, 5, 3);
+    s32 c = FindHBMEntryQ(lbl_803D8110, 4, 0x13);
+    s32 d = FindHBMEntry(lbl_803D8110, 5, 0x14);
+    if (state != 2
+        || M2C_FIELD(M2C_FIELD((u8 *)a0 + a * 4, void **, 0x2F0), s32 *, 0x14) == 1
+        || M2C_FIELD(M2C_FIELD((u8 *)a0 + b * 4, void **, 0x2F0), s32 *, 0x14) == 1
+        || M2C_FIELD(M2C_FIELD((u8 *)a0 + c * 4, void **, 0x2F0), s32 *, 0x14) == 1
+        || M2C_FIELD(M2C_FIELD((u8 *)a0 + d * 4, void **, 0x2F0), s32 *, 0x14) == 1) return 0;
+    return 1;
+}
       
       #pragma pop
 extern s32 lbl_80422EA0[28];
@@ -2115,8 +2127,9 @@ void OSSetAlarmUserData(void *,s32);
     s32 (*callback)(s32,s32);
  const u8 *nameBase;
      const f32 *pool;
-     const u8 *strings=lbl_80422F60;
+     s32 strings;
 void *const *names;
+     strings=(s32)lbl_80422F60;
      pool=lbl_803D80A8;
 names=(void *const *)(strings+0x9E4);nameBase=(const u8 *)(strings+0x9E4);
     register void *obj;
@@ -3931,7 +3944,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
         p += table[i];
         if (p[0x15] == 0) {
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C))(arg1, p, arg2);
+            r = ((void *(*)(void *, void *, s32))((void **)*arg1)[15])(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -3940,7 +3953,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
                 fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
             }
         } else {
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40))(arg1, p, arg2);
+            r = ((void *(*)(void *, void *, s32))((void **)*arg1)[16])(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
