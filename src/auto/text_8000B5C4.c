@@ -813,6 +813,7 @@ s32 fn_8038155C();
 extern const f32 lbl_805711C4;
 return (u8)fn_8038155C(lbl_805711C4*r) | (((u8)fn_8038155C(lbl_805711C4*g)<<8) | ((fn_8038155C(lbl_805711C4*a)<<24) | ((u8)fn_8038155C(lbl_805711C4*b)<<16)));
 }
+static inline f32 Scale34_8004DD0C(void *o) { return M2C_FIELD(o,f32*,0x34); }
 static inline f32 ReadParticleFloat398CC(void *obj, s32 offset) {
     f32 value = M2C_FIELD(M2C_FIELD(obj,void **,0x2C),f32 *,offset);
     u32 bits = __lwbrx(&value,0);
