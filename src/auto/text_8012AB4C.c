@@ -191,6 +191,11 @@ static inline BOOL IsTypeCategory(s32 type, s32 category) {
 
 typedef struct { s32 v[4]; } Vec4i_ED64;
 typedef struct { f32 v[4]; } Vec4f_ED64;
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline void CopyV4_188CC(Vec4f_ED64 *dst, const Vec4f_ED64 *src) { *dst = *src; }
+#pragma pop
 typedef struct { s32 v[15]; } DirectionTable15860;
 extern const Vec4i_ED64 lbl_803BCFB8;
 extern const DirectionTable15860 lbl_803BCFC8;
@@ -15946,7 +15951,7 @@ extern "C" void fn_8013E914(void *arg0) {
     s32 n;
     ActorPos8013E914 *p;
     s32 i;
-    s32 offset;
+    u32 offset;
     f32 d;
     f32 scale;
     s32 pressed;
@@ -17135,13 +17140,27 @@ static inline void *GetTableEntry_80140C68(void *list, u32 index) {
 #pragma cplusplus off
 #pragma cplusplus off
 #pragma scheduling 7400
+#pragma opt_prologue on
+#pragma scheduling 7400
+#pragma opt_prologue off
+#pragma scheduling 7400
 M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, Cmd40C68 * __restrict arg4, s32 arg5) {
     M2C_UNK fn_801A3494();
+    void **table;
+    const u32 *slot;
+    u32 index;
     void *entry;
     void *obj;
 #define CALL(f) ((void (*)(void *, s32, s32, Cmd40C68 *)) (f))(arg0, arg1, arg2, arg4); break
 
-    entry = GetTableEntry40C68(arg3, arg4->ids[arg5]);
+    table = M2C_FIELD(arg3, void ***, 0x38);
+    slot = &arg4->ids[arg5];
+    index = *slot;
+    if (table == NULL || index >= M2C_FIELD(arg3, u32 *, 0x3C)) {
+        entry = NULL;
+    } else {
+        entry = table[index];
+    }
     switch (M2C_FIELD(entry, s32 *, 0x1C)) {
     case 1: case 0xC351: CALL(fn_80128C8C);
     case 2: case 0xC352: CALL(fn_8011D690);
@@ -17265,6 +17284,10 @@ M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, Cmd4
 #undef CALL
 }
 #pragma scheduling reset
+#pragma scheduling reset
+#pragma opt_prologue reset
+#pragma scheduling reset
+#pragma opt_prologue reset
 void *fn_80141A98(void *arg0) {
     M2C_UNK fn_801CD6E4(void *);
     extern u8 lbl_80401190[];
@@ -18571,7 +18594,7 @@ TileCapsule seg;
 TileCapsule *cam2;
 void **n2;
 void **n3;
-s32 saved,va,vb,vc,k;
+s32 saved,vb,vc,k;
 void *r;
 void *r3;
 u8 *ob1;
@@ -18670,7 +18693,7 @@ if(fn_803767F0(&box,(s32)&seg)){fn_801C7B98(ctl,x,y,10000);break;}
 if(tflags&0x10){
 p=M2C_FIELD(arg0,TileActor**,0x38);
 saved=M2C_FIELD(p,s32*,0x3B4);
-va=p->v30(0,0);
+linkedFlags.value=p->v30(0,0);
 vb=M2C_FIELD(arg0,TileActor**,0x38)->v32(0,0);
 vc=M2C_FIELD(arg0,TileActor**,0x38)->v33(0,0,1);
 for(n3=*(void***)cell.ptr;n3;n3=(void**)n3[1]){
@@ -18679,7 +18702,7 @@ if(M2C_FIELD(ob3,s8*,0x84))continue;
 if(M2C_FIELD(ob3,s16*,0x82)<0)continue;
 r3=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(ob3,s16*,0x82));
 if(!r3)continue;
-if(va){
+if(linkedFlags.value){
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x3B4)!=2)fn_801C06D0(M2C_FIELD(arg0,void**,0x38),2);
 if(M2C_FIELD(arg0,TileActor**,0x38)->v43(r3)&&(k=ctl->v20(r3,0))>0){
 fn_801C7A68(ctl,r3,0,k);continue;
@@ -18698,7 +18721,7 @@ fn_801C7A68(ctl,r3,1,k);
 }
 }
 }
-if(saved!=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x3B4))fn_801C06D0(M2C_FIELD(arg0,TileActor**,0x38),saved);
+if(saved!=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x3B4))fn_801C06D0(M2C_FIELD(arg0,void**,0x38),saved);
 }
 }
 M2C_FIELD(cell.ptr,s16*,0xE)=depth;
@@ -18751,16 +18774,14 @@ if(!link)M2C_FIELD(cell.ptr,u32*,4)&=~0x0C000000;
 #pragma scheduling 750
 #pragma push
 #pragma opt_common_subs on
-extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
- s32 fn_80142D30(void *,s16,s32);
+extern "C" s32 fn_80145118(const void *arg0,s16 arg1,s16 arg2,s16 arg3,s16 arg4,s32 arg5) {
+ s32 fn_80142D30(void*,s16,s16);
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
- s32 t;
  map=M2C_FIELD(arg0,void **,0x34);
- t=arg1;
- xmin=t-arg3;
- xmax=t+arg3;
+ xmin=(s16)(arg1-arg3);
+ xmax=(s16)(arg1+arg3);
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
