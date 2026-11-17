@@ -17659,7 +17659,7 @@ M2C_UNK fn_8000ED4C(char *,...);
 f32 a,b,c,d,e;
 u32 f;
 s16 g,h,j,k;
-u32 x,y,off,offset;
+u32 x,off,offset;
 u8 *src;
 s32 total;
 u8 *hdr,*data;
@@ -17671,8 +17671,8 @@ x=M2C_FIELD(arg1,u32*,8);
 off=__rlwimi(__rlwinm(x,24,16,23),x,8,24,31) | __rlwimi(__rlwinm(x,8,8,15),x,24,0,7);
 hdr=(u8*)arg1+off;
 if (M2C_FIELD(hdr,u32*,0)!=0x47444946) goto fail;
-offset=M2C_FIELD(hdr,u32*,4); y=M2C_FIELD(hdr,u32*,8);
-data=__rlwimi(__rlwimi(__rlwimi(y<<24,y,8,8,15),y,24,16,23),y,8,24,31)+hdr;
+offset=M2C_FIELD(hdr,u32*,4); x=M2C_FIELD(hdr,u32*,8);
+data=hdr+__rlwimi(__rlwimi(__rlwimi(x<<24,x,8,8,15),x,24,16,23),x,8,24,31);
 off=__rlwimi(__rlwinm(offset,24,16,23),offset,8,24,31) | __rlwimi(__rlwinm(offset,8,8,15),offset,24,0,7);
 src=data+off;
 if(M2C_FIELD(src,u32*,0)!=0x4744434c) goto fail;
@@ -20816,14 +20816,6 @@ void fn_80148CE8(void *arg0) {
     }
 }
 
-#pragma push
-#pragma dont_inline off
-static inline s32 Index_80148D34(u8 *e) {
-    s32 hi = M2C_FIELD(e, s32 *, 0x20) + M2C_FIELD(e, s32 *, 0x1C);
-    s32 lo = M2C_FIELD(e, s32 *, 0xC) + M2C_FIELD(e, s32 *, 0x14) * 2;
-    return hi + lo + 1;
-}
-#pragma pop
 #pragma push
 #pragma cplusplus on
 #pragma global_optimizer off
