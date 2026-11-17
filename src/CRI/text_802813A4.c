@@ -7099,8 +7099,8 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  memset((u8*)arg0+0x18,0,0xF0);M2C_FIELD(arg0,s32*,0x14)=0;M2C_FIELD(arg0,s32*,0x1AC)++;M2C_FIELD(arg0,s32*,0x1B0)++;
  }else{
  ((s32*)arg0)[6+M2C_FIELD(arg0,s32*,0x14)++%M2C_FIELD(arg0,s32*,0x10)]=(s32)delta.value;
- sum=0;for(index=0;index<M2C_FIELD(arg0,s32*,0x10);index++)sum+=((s32*)arg0)[6+index];
- mean=sum/index;M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
+ sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
+ mean=sum/i;M2C_FIELD(arg0,s32*,0x1B4)=mean;M2C_FIELD(arg0,s32*,0x1B8)=mean;
  average=mean;
  threshold=(s64)arg1->b*M2C_FIELD(arg0,s64*,0x138)/M2C_FIELD(arg0,s64*,0x140);
  if((average<0?-average:average)>threshold){
@@ -7108,8 +7108,8 @@ if(M2C_FIELD(arg0,s32*,8)==0){
  else {steps=average*2/threshold+1;M2C_FIELD(arg0,s32*,0x1A8)+=(s32)-steps;}
  shift=threshold*steps/2;M2C_FIELD(arg0,s64*,0x180)=elapsed.a;M2C_FIELD(arg0,s64*,0x188)=predicted+shift;
  for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)((s32*)arg0)[6+i]-=(s32)shift;
- sum=0;for(index=0;index<M2C_FIELD(arg0,s32*,0x10);index++)sum+=((s32*)arg0)[6+index];
- M2C_FIELD(arg0,s32*,0x1B8)=sum/index;
+ sum=0;for(i=0;i<M2C_FIELD(arg0,s32*,0x10);i++)sum+=((s32*)arg0)[6+i];
+ M2C_FIELD(arg0,s32*,0x1B8)=sum/i;
  }
  }
 }
@@ -9846,7 +9846,6 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
         fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
-    return;
 }
 #pragma pop
 #pragma pop
@@ -10248,7 +10247,7 @@ void fn_80287830(void);
 #pragma cplusplus reset
 #pragma push
 #pragma global_optimizer on
-#pragma peephole off
+#pragma peephole on
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
