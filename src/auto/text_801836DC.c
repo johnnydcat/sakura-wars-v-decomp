@@ -19272,6 +19272,13 @@ static inline void *Elem801A8EBC(void **list) {
  return *list;
 }
 #pragma pop
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline s32 Near801A8EBC(void *e) {
+ return (u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4;
+}
+#pragma pop
 
 void *fn_801A8EBC(s32 selfArg) {
     s32 fn_801A9228(s32);
