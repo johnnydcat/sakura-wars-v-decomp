@@ -10246,8 +10246,8 @@ void fn_80287830(void);
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma push
-#pragma global_optimizer on
-#pragma peephole off
+#pragma global_optimizer off
+#pragma peephole on
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
@@ -10257,9 +10257,11 @@ void fn_80287830(void) {
     void fn_80287C70(void);
     Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
+    void *msg;
 
     if (p->unk0 < 1) {
-        p->unk8 = lbl_803D2460;
+        msg = lbl_803D2460;
+        p->unk8 = msg;
         memset(&p->unk10, 0, 0x528);
         q = &p->unk10;
         q->unk4 = 8;
