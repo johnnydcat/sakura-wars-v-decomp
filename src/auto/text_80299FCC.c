@@ -3361,7 +3361,7 @@ return (s32)arg0;
 #pragma global_optimizer reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus on
-#pragma opt_common_subs off
+#pragma opt_propagation off
 extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80298900();
     extern f32 lbl_805750E8;
