@@ -35,7 +35,9 @@ static V3_80070C78 lbl_803E7EE0 = { 0, 0, (s32)0x800703E4 };
 static V3_80070C78 lbl_803E7EEC = { 0, 0, (s32)0x800704E4 };
 static V3_80070C78 lbl_803E7EF8 = { 0, 0, (s32)0x80070A14 };
 static V3_80070C78 lbl_803E7F04 = { 0, 0, (s32)0x80070A60 };
+#pragma push
 #pragma peephole off
+#pragma scheduling 602
 void fn_80070C78(void) {
     lbl_803E7C98.face[0].v = lbl_803E7EB0;
     lbl_803E7C98.face[1].v = lbl_803E7EBC;
