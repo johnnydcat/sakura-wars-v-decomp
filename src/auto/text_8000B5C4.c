@@ -18599,6 +18599,9 @@ void fn_8002DB00(void *arg0) {
 #pragma cplusplus off
 #pragma cplusplus off
 #pragma scheduling 750
+static inline void InitParticle_8002DC58(void *obj, void *owner, s32 buf, f32 *acc, f32 *vel, f32 *res, u32 tag, u32 count, f32 a, f32 b, u32 flags, f32 c) {
+    fn_8002CD4C(obj, (s32)owner, lbl_8056FDA0, M2C_FIELD(owner, void ***, 0x38), abda_swap32s(tag), (s32)acc, (s32)vel, (s32)res, abda_swap32s(count), abda_swap32s(flags), buf, a, b, c);
+}
 s32 fn_8002DC58(void *arg0) {
 M2C_UNK fn_8035E898(s32, void *);M2C_UNK fn_803A11D0(void*,void*,void*);M2C_UNK fn_803A1018(f32 *, f32 *, f32 *);
 M2C_UNK fn_8039EBFC(M2C_UNK, M2C_UNK, s32);f32 fn_8039E128(f32);s32 fn_8039E1C8(s32);
@@ -18709,8 +18712,7 @@ tail=M2C_FIELD(arg0,u8**,0x2C);
 n=abda_swap32s(M2C_FIELD(tail,u32*,0x4C));
 if(n==1){
 fn_803A1240(dir,res,pos);fn_803A1100((s32)dir,(s32)dir);
-t=SwapF32Pair_8005F35C((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x68));
-s=t+fn_8039E128(SwapF32Pair_8005F35C((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x6C))-SwapF32Pair_8005F35C((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x68)));
+s=RandSpeed_8002DC58(SwapF32Pair_8005F35C((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x68)),SwapF32Pair_8005F35C((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x6C)),SwapF32Pair_8005F35C((f32*)(M2C_FIELD(arg0,u8**,0x2C)+0x68)));
 if(fn_803A1194(dir)<lbl_805710F0){
 x=fn_8039E128(lbl_805710F8)-lbl_805710E0;
 y=fn_8039E128(lbl_805710F8)-lbl_805710E0;
