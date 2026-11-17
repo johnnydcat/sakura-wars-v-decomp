@@ -19269,14 +19269,7 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma always_inline on
 static inline s32 TypeNear801A8EBC(void *cand) {
- return M2C_FIELD(cand, s32 *, 0x94) - 3000;
-}
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void *Elem801A8EBC(void **p) {
- return *p;
+ return (u32)(M2C_FIELD(cand, s32 *, 0x94) - 3000) <= 4;
 }
 #pragma pop
 
@@ -19343,7 +19336,7 @@ void *fn_801A8EBC(s32 selfArg) {
         } else {
             for (i = 0; i < n.value; list++, i++) {
                 e = *list;
-                if ((u32)TypeNear801A8EBC(e) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                if (4 >= (u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
                     && group == M2C_FIELD(e, u32 *, 0x454)) {
                     found = e;
                     break;
@@ -34543,7 +34536,7 @@ M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
 id=M2C_FIELD(actor,s32*,0x90);M2C_FIELD(query,s16*,0x80)=id;id=(s16)id;if(M2C_FIELD(query,s16*,0x82)<0)M2C_FIELD(query,s16*,0x82)=id;
-radius=M2C_FIELD(actor,const f32*,0x264);V4_CopyFloats(&sphere.center,(struct V4*)pointArg);sphere.radius=radius;
+sphere.center.x=((struct V4*)pointArg)->x;sphere.center.y=((struct V4*)pointArg)->y;sphere.center.z=((struct V4*)pointArg)->z;radius=M2C_FIELD(actor,f32*,0x264);sphere.center.w=((struct V4*)pointArg)->w;sphere.radius=radius;
 *(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=sphere.radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
