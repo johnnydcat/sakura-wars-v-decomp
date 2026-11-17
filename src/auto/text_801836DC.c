@@ -5292,7 +5292,7 @@ void fn_8018A8E0(void *arg0) {
         mgr=M2C_FIELD(arg0,void**,0x4C);
         effect=fn_801B3700(M2C_FIELD(arg0,void**,0x4C),Actor_SubResource(mgr,0x25),0x28A3,0);
         p=(void*)Manager951B4(0xB4);
-        kind=M2C_FIELD(lbl_8056FFBC,s32*,0x2F74)==0;
+        ready=M2C_FIELD(lbl_8056FFBC,s32*,0x2F74)==0;
         if(p && lbl_8056FFD0) fn_801A2734((void*)lbl_8056FFD0,0x5E,30.0f);
         if(effect && Actor_IsOne(M2C_FIELD(arg0,void**,0x4C))) {
             actor=M2C_FIELD(arg0,void**,0x4C);linked=M2C_FIELD(actor,void**,0x46C);
@@ -5303,7 +5303,7 @@ void fn_8018A8E0(void *arg0) {
             fn_8039E338(matFinal,transform,offset2);
             fn_8039E270((u8*)effect+0x114,(s32)matFinal);
             M2C_FIELD(effect,u32*,0xE8)|=2;
-            if(kind) {
+            if(ready) {
 #pragma cplusplus on
                 ((ClipObj*)((u8*)effect+0x14))->v03(0x58,1);
 #pragma cplusplus reset
@@ -13326,7 +13326,7 @@ void fn_8019DFC4(s32 arg0) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 s32 fn_8019DFF8(void) {
     M2C_UNK fn_8000ED4C(char *, ...);
     M2C_UNK fn_8008F54C();
@@ -25975,13 +25975,13 @@ void fn_801B7410(void *arg0) {
     u8 *other;
     u8 *o;
     u8 *p;
+    s32 ctx;
     u8 eye[0x10], at[0x10];
     struct V4 box, pos, neg2, q2, neg, q;
     struct V4 pos2[2];
     struct V4 seg[2];
     u8 mtx[0x30];
     f32 dist;
-    s32 ctx;
 
     list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
@@ -30345,17 +30345,23 @@ typedef struct {
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
+    u32 *tbl;
+    s32 ia;
+    s32 ib;
     u32 a;
+    u32 b;
     u32 lo;
     u32 hi;
-    u32 b;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
     }
     var_r3 = 0;
-    a = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4);
-    b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
+    tbl = (u32 *) lbl_8056FF68;
+    ia = M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0;
+    ib = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
+    a = tbl[ia];
+    b = tbl[ib];
     lo = a & 0xF;
     hi = (a >> 4) & 0xF;
     if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
