@@ -14557,14 +14557,6 @@ extern "C" void *fn_8013C36C(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma cplusplus on
-#pragma push
-#pragma always_inline on
-static inline void Copy16_8013C420(void *dst, const void *src) {
-    u32 *d = (u32 *)dst;
-    const u32 *s = (const u32 *)src;
-    d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3];
-}
-#pragma pop
 extern "C" void fn_8013C420(void *arg0) {
 #pragma cplusplus reset
 u32 fn_801B2D10(void*,s32);
