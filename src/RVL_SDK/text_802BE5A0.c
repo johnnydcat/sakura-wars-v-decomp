@@ -39,7 +39,7 @@ static inline void Flush802B9BA0(void *ptr,u32 size){ DCFlushRange((s32)ptr,size
 #pragma pop
 #pragma push
 #pragma dont_inline off
-static inline s32 WpadAbsDeltaFF50(s32 a,s32 b){if(a-b<0)return b-a;return a-b;}
+static inline s32 WpadAbsDeltaFF50(s32 a,s32 b){s32 original=a;a-=b;if(a<0)a=b-original;return a;}
 static inline s32 WpadThresholdFF50(s32 a,s32 b,s32 limit){s32 delta=a-b;if(delta<0)delta=b-a;return delta>limit;}
 static inline s32 WpadMotionFF50(const void *current,const void *previous,s32 offset,s32 limit) {
 s32 y,x,z;
@@ -2195,7 +2195,7 @@ break;
 case 13:case 14:
 changed|=M2C_FIELD(current,u8*,0x46)!=M2C_FIELD(previous,u8*,0x46);
 changed|=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x44),M2C_FIELD(previous,u16*,0x44))>32;
-i=5;do{changed|=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x2a),M2C_FIELD(current,u16*,0x36))>32;current=(u8*)current+2;}while(--i);
+for(i=0;i<5;i++){changed|=WpadAbsDeltaFF50(M2C_FIELD(current,u16*,0x2a),M2C_FIELD(current,u16*,0x36))>32;current=(u8*)current+2;}
 break;
 }
 }
