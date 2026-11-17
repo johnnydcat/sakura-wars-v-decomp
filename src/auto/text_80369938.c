@@ -2232,6 +2232,8 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 #pragma inline all
 #pragma inline_max_size 1000
 #pragma fp_store on
+#pragma push
+#pragma opt_common_subs off
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     extern const f32 lbl_805756F4;
     extern const f32 lbl_805756F0;
@@ -2246,7 +2248,7 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    M2C_FIELD((s32)arg0, f32 *, 0x68) = (f32) farg1;
+    M2C_FIELD((s32)arg0, f32 *, 0x68) = farg1;
     if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
@@ -2258,11 +2260,12 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     }
 }
 #pragma pop
+#pragma pop
 
 #pragma cplusplus off
-void fn_8036B394(void *arg0, f32 arg1, f64 arg2);
+void fn_8036B394(void *arg0, f32 arg1, f32 arg2);
 #pragma cplusplus reset
-void fn_8036B394(void *arg0, f32 arg1, f64 arg2) {
+void fn_8036B394(void *arg0, f32 arg1, f32 arg2) {
     fn_8036B320(arg0, M2C_FIELD(arg0, u32 *, 0xE0), arg1, arg2);
 }
 
