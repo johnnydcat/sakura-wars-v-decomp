@@ -7089,7 +7089,7 @@ u8 sp88[64],sp48[64],sp8[64];
 u8 *message;
 CriRingBuffer42DE4 *state=(CriRingBuffer42DE4*)arg0;
 s32 size,available,limit;
-s32 oldAvailable,remainder,capacity; u32 newPosition;
+s32 oldAvailable,remainder,capacity,newPosition;
 void (*cb)(s32,s32);
 struct { s32 v; } oldTotal;
 if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);fn_80244D04(sp88);return;}
@@ -7104,11 +7104,10 @@ M2C_FIELD(arg3,s32*,4)=available;
 if(available<arg2) arg2=available;
 M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
-oldAvailable=state->available10;oldTotal.v=state->total28;
 newPosition=state->position14+arg2;capacity=state->size;
-state->position14= (remainder=Mod42DE4((s32)newPosition,capacity));
-state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
-state->total28=oldTotal.v+M2C_FIELD(arg3,s32*,4);
+state->position14= (remainder=newPosition%capacity);
+state->available10 -= M2C_FIELD(arg3,s32*,4);
+state->total28 += M2C_FIELD(arg3,s32*,4);
 }
 else if(arg1==1) {
 available=state->extra+(size-state->position18);
@@ -7118,11 +7117,10 @@ M2C_FIELD(arg3,s32*,4)=available;
 if(available<arg2) arg2=available;
 M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
-oldAvailable=state->availableC;oldTotal.v=state->total30;
 newPosition=state->position18+arg2;capacity=state->size;
-state->position18= (remainder=Mod42DE4((s32)newPosition,capacity));
-state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
-state->total30=oldTotal.v+M2C_FIELD(arg3,s32*,4);
+state->position18= (remainder=newPosition%capacity);
+state->availableC -= M2C_FIELD(arg3,s32*,4);
+state->total30 += M2C_FIELD(arg3,s32*,4);
 }
 else {M2C_FIELD(arg3,s32*,4)=0;M2C_FIELD(arg3,s32*,0)=0;
 cb=state->callback;
@@ -10471,7 +10469,7 @@ void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
 void fn_8024909C(void) {
-    typedef struct { s32 head; u8 pad[0x14]; s32 value; } Sub;
+    typedef struct { s32 head; s32 unk4; s32 value; s32 unkC; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK OSResumeThread(volatile void *);
     void fn_80244ED8();
@@ -10483,7 +10481,7 @@ void fn_8024909C(void) {
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (Sub *) ((u8 *) base + 0x10);
+        sub = (Sub *) base + 1;
         old = sub->value;
         base[0x11] = 1;
         fn_803546C0((s32) (base + 0xE6), sub->head);
