@@ -36,18 +36,7 @@ static inline void CopyWords4_801F4A54(u32 *out, const u32 *in) {
 #pragma pop
 
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void RoutePoint7ADC(f32 *point, f32 x, f32 z) {
-    *(u32 *)&point[0] = 0;
-    *(u32 *)&point[2] = 0;
-    *(u32 *)&point[1] = 0;
-    *(u32 *)&point[3] = 0;
-    point[0] = x;
-    point[2] = z;
-}
-#pragma pop
+
 
 
 
@@ -1675,6 +1664,7 @@ void fn_801F151C(void *arg0) {
     extern char lbl_803C7628[];
     extern void *lbl_8043B948[4];
     u8 *cursor;
+    s32 data;
 
 
     switch (M2C_FIELD(arg0, s32 *, 0x1C0)) {
@@ -1697,7 +1687,6 @@ void fn_801F151C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x1C0) = 1;
     }
     case 1: {
-        s32 data;
         u8 *q;
         s32 j;
         s32 i;
@@ -1755,12 +1744,11 @@ void fn_801F151C(void *arg0) {
     case 4: {
         u8 *q;
         s32 i;
-        s32 n;
         for (q = arg0, i = 0; i < M2C_FIELD(arg0, s32 *, 0x1B8); q += 4, i++) {
             if (*M2C_FIELD(q, u32 **, 0x3C) & 0x80000000) return;
         }
         if (fn_801E4294(M2C_FIELD(arg0, s32 *, 0x6C)) == 0) return;
-        for (cursor = arg0, n = 0; n < M2C_FIELD(arg0, s32 *, 0x1B8); cursor += 4, n++) {
+        for (cursor = arg0, i = 0; i < M2C_FIELD(arg0, s32 *, 0x1B8); cursor += 4, i++) {
             if (fn_8001AC78(M2C_FIELD(cursor, s32 *, 0x5C), M2C_FIELD(cursor, s32 *, 0x3C), 0, 0, 0, 0) == 0) {
                 fn_800179FC(arg0, lbl_803C7628 + 0x37);
                 M2C_FIELD(arg0, s32 *, 0x1C0) = -1;
@@ -1804,7 +1792,7 @@ void fn_801F151C(void *arg0) {
             fn_801E79A8(M2C_FIELD(arg0, s32 *, 0x34)) || fn_801E79E0(M2C_FIELD(arg0, s32 *, 0x34))) {
             M2C_FIELD(arg0, s32 *, 0x1BC) = -1;
         } else {
-            s32 data = fn_801E8A44(M2C_FIELD(arg0, s32 *, 0x34));
+            data = fn_801E8A44(M2C_FIELD(arg0, s32 *, 0x34));
             r = fn_801F2124(arg0, fn_801E7A9C(M2C_FIELD(arg0, s32 *, 0x34)));
             M2C_FIELD(arg0, s32 *, 0x1BC) = r;
             if (r >= 0) {
