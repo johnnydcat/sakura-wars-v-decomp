@@ -9813,7 +9813,7 @@ void fn_8028690C(void *arg0, s32 arg1) {
 #pragma push
 #pragma scheduling 7400
 #pragma cplusplus off
-s32 fn_80286914();
+void fn_80286914(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 #pragma scheduling 750
 #pragma scheduling 750
@@ -9822,7 +9822,7 @@ s32 fn_80286914();
 #pragma global_optimizer on
 #pragma opt_lifetimes on
 #pragma scheduling reset
-s32 fn_80286914(void *arg0, s32 arg1, s32 arg2) {
+void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
     extern const u8 lbl_803D2210[16];
