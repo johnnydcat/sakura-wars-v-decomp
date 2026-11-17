@@ -63,3 +63,6 @@ void fn_801FF168(void)
   lbl_8044BB58[6].flag = 1;
 }
 #pragma global_optimizer off
+#pragma force_active on
+__declspec(section ".ctors") static void (*const lbl_803B3178)(void) = (void (*)(void))fn_801FF168;
+#pragma force_active reset
