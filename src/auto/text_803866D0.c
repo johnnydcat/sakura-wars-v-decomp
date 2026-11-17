@@ -5783,7 +5783,7 @@ s32 fn_803914B0(s32 *arg0) {
 #pragma dont_inline off
 #pragma global_optimizer off
 #pragma dont_inline off
-#pragma scheduling 750
+#pragma opt_lifetimes off
 void fn_803914D0(void *arg0,void *arg1,s32 arg2) {
 f32 fn_8039E128(f32);
 extern u8 lbl_803DAFC8[];
