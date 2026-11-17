@@ -1539,7 +1539,10 @@ static inline void SetAiVolumeFields(void *obj, AiTables *tables) {
 }
 #pragma pop
 
-void fn_80342930(void *arg0) {
+void fn_80342930(arg0, tables)
+void *arg0;
+AiTables *tables;
+{
     extern u32 lbl_8057069C;
     s16 *vol;
     s16 *sur;
@@ -1548,7 +1551,6 @@ void fn_80342930(void *arg0) {
     s32 invRight;
     s32 invLeft;
     s32 right;
-    AiTables *tables;
 
     tables = &lbl_80426B88;
     left = M2C_FIELD(arg0, s32 *, 0x18);
@@ -1586,6 +1588,8 @@ u16 fn_803429F0(s32 arg0) {
     return lbl_80426B88.pad0[arg0];
 }
 
+#pragma push
+#pragma inline_max_size 0
 void fn_80342A30(void) {
  s32 fn_8035A570(void);
  s32 fn_8035DB30(void);
