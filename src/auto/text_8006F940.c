@@ -11,9 +11,6 @@ void fn_8037D0E8(void *, s32);
 M2C_UNK fn_8009429C(void *, s32 *);
 M2C_UNK fn_800179FC(void *, char *, ...);
 extern M2C_UNK lbl_803E7C98[54];
-static inline u32 Swap32_8006FFBC(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
-static inline u32 LoadLE32_8006FFBC(u32 x) { return __lwbrx(&x, 0); }
-static inline s16 LoadLE16_8006FFBC(s16 x) { return (s16)__lhbrx(&x, 0); }
 static inline void PushIntArg6FBD4(void *list, s32 v) {
     u8 *q = (u8 *)fn_803AF448(list);
     void *str;
@@ -303,7 +300,6 @@ extern "C" void fn_8006FFBC(void *arg0) {
     Obj *o;
     void *p;
     u8 *e;
-    u8 *ent;
     s16 *py;
     s16 *px;
     s32 count;
@@ -371,16 +367,16 @@ extern "C" void fn_8006FFBC(void *arg0) {
         t32b = M2C_FIELD(sec, u32 *, 4);
         hsize = __lwbrx(&t32b, 0);
         px=&t16a; py=&t16b;
-        ent = sec;
+        e = sec;
         chunk = sec + hsize;
         for (i = 0; i < count; i++) {
             if (M2C_FIELD(chunk, u32 *, 0) != 0x48544558) {
                 fn_800179FC(arg0, base + 0xB4);
                 goto fail;
             }
-            t16a = M2C_FIELD(ent, s16 *, 0x10);
+            t16a = M2C_FIELD(e, s16 *, 0x10);
             x = (s16)__lhbrx(px, 0);
-            t16b = M2C_FIELD(ent, s16 *, 0x12);
+            t16b = M2C_FIELD(e, s16 *, 0x12);
             y = (s16)__lhbrx(py, 0);
             if (y == M2C_FIELD(arg0, s32 *, 0x44) && x == M2C_FIELD(arg0, s32 *, 0x40)) {
                 break;
@@ -391,7 +387,7 @@ extern "C" void fn_8006FFBC(void *arg0) {
                 chunk = (u8 *)(((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) +
                         (((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))) + (u32)chunk));
             }
-            ent += 4;
+            e += 4;
         }
         if (i == count) {
             chunk = (u8 *)hdr + off + hsize;
