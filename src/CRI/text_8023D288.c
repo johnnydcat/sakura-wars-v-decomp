@@ -1333,6 +1333,29 @@ static inline void HookCounts_Clear(s32 *counts) {
     counts[4] = 0;
     counts[5] = 0;
 }
+static inline void HookState_Reset(void) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    HookState *state;
+    struct { s32 *p; } counts;
+
+    state = &lbl_80460E38;
+    if (state->unk0 == 0) {
+        memset(state->running, 0, 0x20);
+        memset(&state->callbacks[0], 0, 8);
+        memset(&state->callbacks[1], 0, 8);
+        memset(&state->extra[0], 0, 8);
+        memset(&state->extra[1], 0, 8);
+        counts.p = state->counts;
+        counts.p[0] = 0;
+        counts.p[1] = 0;
+        counts.p[2] = 0;
+        counts.p[3] = 0;
+        counts.p[4] = 0;
+        counts.p[5] = 0;
+        state->unk3F8 = 0;
+    }
+    state->unk0++;
+}
 typedef struct SavedInfo {
     u32 words[9];
 } SavedInfo;
