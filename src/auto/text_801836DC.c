@@ -4986,10 +4986,10 @@ void fn_8018A8E0(void *arg0) {
     u8 *cursor;
     u8 *cursor13;
     s32 i13;
-    void *stage;
     s32 value, base, count, kind, idx3;
     struct {s32 value;} valid0,valid1,valid2,valid3;
     void *mgr, *v, *actorA, *p, *actorB;
+    void *stage;
     fn_803ABC60();
     if (M2C_FIELD(arg0, u32 *, 0x48) & 3) return;
     if (lbl_8056FF40 == 0 || fn_80188764() == 0) kind=0;
@@ -5075,7 +5075,6 @@ void fn_8018A8E0(void *arg0) {
         }
         M2C_FIELD(arg0,s32*,0x60)++;
     case 9: {
-        void *stage9;
         M2C_FIELD(arg0, s32 *, 0x60) = 9;
         if (!(M2C_FIELD(arg0, u32 *, 4) & 4) && M2C_FIELD(arg0, f32 *, 0x68) >= 100.0f) {
             v = M2C_FIELD(arg0, void **, 0x4C);
@@ -5094,7 +5093,7 @@ void fn_8018A8E0(void *arg0) {
             if (!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68, s32 *, 0x290) = value;
             actorA = M2C_FIELD(arg0, void **, 0x8C);
             count = 0;
-            stage9 = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+            stage = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
             valid0.value=0;
             if (M2C_FIELD(actorA, s32 *, 0x94) >= 2 && M2C_FIELD(actorA, s32 *, 0x94) < 7) valid0.value=1;
             if (valid0.value) {
@@ -5104,9 +5103,9 @@ void fn_8018A8E0(void *arg0) {
             if (valid1.value) {
                     v = (void*)fn_801A23B4(M2C_FIELD(actorA, s32 *, 0x94), M2C_FIELD(actorB,s32*,0x94));
                     if ((s32)v >= 0
-                        && (u32) M2C_FIELD(lbl_8056FF68, s32 *, ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) * 16) + 5) * 4) < (u32) M2C_FIELD(stage9, s32 *, 0x188)) {
+                        && (u32) M2C_FIELD(lbl_8056FF68, s32 *, ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) * 16) + 5) * 4) < (u32) M2C_FIELD(stage, s32 *, 0x188)) {
                         count = 1;
-                        base = M2C_FIELD(stage9, s32 *, 0x184);
+                        base = M2C_FIELD(stage, s32 *, 0x184);
                         fn_800A6B68(&a, 1, (s32)v);
                         value = VariantToInt801A(&a);
                         reference.slot=&a.obj;VariantRelease(reference.slot);
@@ -5126,9 +5125,9 @@ void fn_8018A8E0(void *arg0) {
             if (valid3.value) {
                     v = (void*)fn_801A23B4(M2C_FIELD(actorB,s32*,0x94), M2C_FIELD(actorA, s32 *, 0x94));
                     if ((s32)v >= 0
-                        && (u32) M2C_FIELD(lbl_8056FF68, s32 *, ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) * 16) + 5) * 4) < (u32) M2C_FIELD(stage9, s32 *, 0x188)) {
+                        && (u32) M2C_FIELD(lbl_8056FF68, s32 *, ((M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) * 16) + 5) * 4) < (u32) M2C_FIELD(stage, s32 *, 0x188)) {
                         count = 1;
-                        base = M2C_FIELD(stage9, s32 *, 0x184);
+                        base = M2C_FIELD(stage, s32 *, 0x184);
                         fn_800A6B68(&c, 1, (s32)v);
                         value = VariantToInt801A(&c);
                         reference.slot=&c.obj;VariantRelease(reference.slot);
@@ -18539,6 +18538,11 @@ M2C_UNK fn_801A738C(void *arg0) {
 
 void fn_801A73D8(void) {
 
+}
+
+static inline void fn_801A73DC_SetDepth(void *vi, u16 value) {
+    fn_80362BB0((s32)vi);
+    M2C_FIELD(M2C_FIELD(vi, void **, 0x120), u16 *, 0x42) = value;
 }
 
 #pragma push
