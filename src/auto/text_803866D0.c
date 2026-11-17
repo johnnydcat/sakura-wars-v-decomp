@@ -1069,6 +1069,7 @@ Color4f lbl_80439B98 = {1.0f, 1.0f, 1.0f, 1.0f};
 Color4f lbl_80439BA8 = {1.0f, 1.0f, 1.0f, 1.0f};
 
 #pragma push
+#pragma scheduling 750
 s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void * __restrict arg4, s32 arg5) {
 M2C_UNK __cvt_fp2unsigned();
 M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32); M2C_UNK GXSetNumTexGens(u8);
@@ -3716,9 +3717,8 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-s32 mode;
+s32 mode=0;
 u32 type;
-mode = 0;
 lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
 switch(type) {
 case 0: case 1:
@@ -5804,7 +5804,6 @@ start=(u8*)arg0+0x114;
 count=M2C_FIELD(arg1,s32*,0);
 end=start+count*0x60;
 angle58=M2C_FIELD(arg1,f32*,0x58);
-c58=(f32)(s32)(lbl_80575980*angle58);c5c=(f32)(s32)(lbl_80575980*M2C_FIELD(arg1,f32*,0x5C));
 
 v4=M2C_FIELD(arg1,f32*,0x4);v8=M2C_FIELD(arg1,f32*,0x8);vc=M2C_FIELD(arg1,f32*,0xc);v10=M2C_FIELD(arg1,f32*,0x10);
 a14=M2C_FIELD(arg1,s32*,0x14);
@@ -5815,6 +5814,7 @@ v44=M2C_FIELD(arg1,f32*,0x44);v48=M2C_FIELD(arg1,f32*,0x48);v4c=M2C_FIELD(arg1,f
 v60=M2C_FIELD(arg1,f32*,0x60);v64=M2C_FIELD(arg1,f32*,0x64);v68=M2C_FIELD(arg1,f32*,0x68);v6c=M2C_FIELD(arg1,f32*,0x6c);v70=M2C_FIELD(arg1,f32*,0x70);
 a74=M2C_FIELD(arg1,s32*,0x74);a80=M2C_FIELD(arg1,s32*,0x80);a84=M2C_FIELD(arg1,s32*,0x84);
 v9c=M2C_FIELD(arg1,f32*,0x9c);
+c58=(f32)(s32)(lbl_80575980*angle58);c5c=(f32)(s32)(lbl_80575980*M2C_FIELD(arg1,f32*,0x5C));
 InitParticle914D0(arg0,start,end,count,v4,v8,vc,v10,v9c,a84,a80,a74,v70,v6c,v68,v64,v60,c5c,c58,v54,v50,v4c,v48,v44,v40,v3c,v38,v34,v30,a2c,v28,v24,v20,v1c,v18,a14);
 kind=M2C_FIELD(arg1,u32*,0x88);
 amount=M2C_FIELD(arg1,u32*,0x8C);limit=M2C_FIELD(table+0x490,u32*,kind*4);
@@ -12970,12 +12970,11 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
   } else {
   while(bits != 0) {
   if(bits & 0x8000000000000000ULL) {
-  f32 sum;
   temp2=*values;
   swap2.i=__lwbrx(&temp2,0);
   *arg0=swap2.f;
   {s32 curve=*curves;
-  if(curve) { sum=fn_8039EDB4((CurveArg8039EDB4)curve,index,time,scale); *arg0=*arg0+sum; }
+  if(curve) { *arg0 += fn_8039EDB4((CurveArg8039EDB4)curve,index,time,scale); }
   }
   curves++; values++;
   }
@@ -13277,7 +13276,7 @@ void fn_8039F828(f32 *m, const f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
     extern f32 lbl_80575BD0;
-    const volatile f32 *vq = q;
+    struct { f32 x, y, z, w; } volatile *qq = (void *)q;
     f32 zz;
     f32 yy;
     f32 xx;
@@ -13298,11 +13297,11 @@ void fn_8039F828(f32 *m, const f32 *q) {
     f32 a;
     f32 b;
 
-    x = vq[0];
+    x = qq->x;
     two = lbl_80575BD0;
-    y = vq[1];
-    z = vq[2];
-    w = vq[3];
+    y = qq->y;
+    z = qq->z;
+    w = qq->w;
     x2 = two * x;
     y2 = two * y;
     z2 = two * z;
@@ -15698,7 +15697,7 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     s32 b, a, c, d, f, e, g, h;
     s32 x;
 
-    if (!arg0 || !arg1) {
+    if ((arg0 == NULL) || (arg1 == NULL)) {
         return 0;
     }
     sp8 = *(u16 *)arg1;
@@ -21312,20 +21311,14 @@ M2C_UNK fn_8037EDD0(s32,s32,s32);
 extern u8 *lbl_8056FC10;
 u8 *out;
 s32 attrlen;
-u8 *sizepos;
-u8 *endpos;
+u8 *sizepos,*endpos;
 s32 tag;
 u8 *attrs;
-s32 childsize;
-s32 childlen;
+s32 childsize,childlen;
 u8 *tail;
 struct {s32 value;} totalsize;
-s32 totallen;
-s32 shift;
-s32 id;
-s32 shift2;
-u8 *node;
-u8 *p;
+s32 totallen,shift,id,shift2;
+u8 *node,*p;
 struct {s32 value;} attrsize;
 s32 len;
 p=M2C_FIELD(arg2,u8**,8);
