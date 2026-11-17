@@ -744,7 +744,7 @@ u16 ph,py; s16 yo;
 }
 static inline void VIAdjustConfigureBaseBA30(u8 *cfg,u16 active,u16 xOrigin,u16 width) {
 extern s16 lbl_8057026C,lbl_8057026E;
-s32 limit,bottom,parity,divisor,y,maxX,x,adjustedY,fieldMode,top;
+s32 top,fieldMode,adjustedY,x,maxX,y,divisor,parity,bottom,limit;
 u16 ph,py; s16 yo;
  x=(s16)xOrigin+lbl_8057026C;
  maxX=720-width;
@@ -1354,7 +1354,7 @@ void fn_802BBA30(const u8 *rm) {
  M2C_FIELD(lbl_804A66D8,s32*,0x44)=M2C_FIELD(lbl_804A66D8,u32*,0x24)==3;
  timing=getTiming((M2C_FIELD(lbl_804A66D8,u32*,0x28)<<2)+M2C_FIELD(lbl_804A66D8,u32*,0x24));
  M2C_FIELD(lbl_804A66D8,void**,0x54)=timing;
- VIAdjustConfigureOrderBA30(M2C_FIELD(timing,u16*,2),M2C_FIELD(lbl_804A66D8,u16*,0),M2C_FIELD(lbl_804A66D8,u16*,4));
+ VIAdjustConfigureBaseBA30(lbl_804A66D8,M2C_FIELD(timing,u16*,2),M2C_FIELD(lbl_804A66D8,u16*,0),M2C_FIELD(lbl_804A66D8,u16*,4));
  fieldMode=VISetControlBA30(timing);
  dispWidth=M2C_FIELD(lbl_804A66D8,u16*,4);srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);width=srcWidth;
  if(fieldMode != 0) width += width;
