@@ -5597,16 +5597,6 @@ void fn_8012C130(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline int RefDiffFF10(u32 ref) {
- extern u32 lbl_8056FF10;
- u32 v = ref;
- return lbl_8056FF10 != v;
-}
-#pragma pop
-
 #pragma scheduling 750
 void fn_8012C16C(void *arg0)
 {
