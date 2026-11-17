@@ -9559,7 +9559,7 @@ M2C_UNK memcpy(void*,const void*,u32);
 void fn_802864A0(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
-Work80255570 *__restrict w;
+Work80255570 *w;
 const u8 *perm;
 u8 *work;
 const s8 *t1;
@@ -9569,7 +9569,7 @@ struct { s32 n; } index;
 w=&lbl_80471DA8;
 perm=lbl_803D1258;
 for(index.n=0;index.n<64;index.n++) tbl[index.n]=index.n;
-work=lbl_80471DA8.arr;
+work=(u8*)&lbl_80471DA8;
 t1=(const s8*)(perm+0x20);
 t2=(const s8*)(perm+0x60);
 off=0;
@@ -9831,7 +9831,7 @@ void fn_80256028(void *arg0);
 #pragma global_optimizer off
 #pragma cplusplus off
 #pragma cplusplus reset
-static inline void InitEntryTable56028(void *arg0, s32 mode, s32 *p) {
+static inline void InitEntryTable56028(void *arg0, s32 *p, s32 mode) {
     CriEntries56080 entries;
     s32 buffer;
 
