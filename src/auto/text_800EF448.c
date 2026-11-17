@@ -28707,7 +28707,6 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
 #undef OWN
 #undef OWNI
 }
-#pragma global_optimizer reset
 #pragma opt_propagation reset
 
 #pragma cplusplus reset
