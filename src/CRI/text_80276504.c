@@ -10613,7 +10613,7 @@ s32 fn_8027F518(void *, s32 *, s32 *);
 #pragma push
 #pragma opt_propagation off
 #pragma cplusplus off
-void fn_8027E92C(s32 arg0, void *arg1);
+void fn_8027E92C();
 #pragma cplusplus reset
 #pragma optimization_level 4
 #pragma optimization_level 3
