@@ -1,5 +1,10 @@
 /* Functions from 0x8023D288 to 0x80249CF4, a part of text_8023D288.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma push
+#pragma always_inline on
+static inline s32 RingRemainder42DE4(s32 position, s32 capacity) { return position % capacity; }
+#pragma pop
+
 
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
