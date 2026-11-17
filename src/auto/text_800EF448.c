@@ -6423,13 +6423,6 @@ void fn_800F8CA8(void *arg0) {
 #pragma opt_lifetimes on
 #pragma opt_lifetimes on
 #pragma opt_lifetimes on
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CriMark8056FFBC(void *e) {
-    M2C_FIELD(e, u32 *, 0xB0) |= 1;
-}
-#pragma pop
 void fn_800F8CE0(void *arg0) {
     extern s32 lbl_8056FFBC;
     struct { u32 value; } index;
