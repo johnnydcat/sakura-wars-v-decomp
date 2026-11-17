@@ -93,7 +93,7 @@ s32 one=1, two=2, four=4;
     D[7].name = s + 0x21A; D[7].flag = one; D[7].id = 8;
     D[8].name = s + 0x2E6; D[8].flag = one; D[8].id = 9;
 }
-#pragma scheduling 750
+#pragma pop
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B316C)(void) = fn_801EDDF0;
 #pragma force_active reset
