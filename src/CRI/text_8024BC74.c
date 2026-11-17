@@ -6552,7 +6552,7 @@ return;
 s32 fn_80250168(void *arg0, void *arg1);
 #pragma cplusplus reset
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 s32 fn_80250168(void *arg0, void *arg1) {
     M2C_UNK fn_8024E658(s32, ...);
     void fn_80255404(void *);
