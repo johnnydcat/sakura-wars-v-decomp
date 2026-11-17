@@ -10833,7 +10833,7 @@ void fn_800B7358(void) {
 #pragma scheduling 750
 #pragma scheduling 750
 #pragma scheduling 750
-#pragma scheduling 601
+#pragma scheduling 750
 s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     void fn_8039E2A8(s32, void *, void *);
     u8 *p = arg0;
@@ -10938,6 +10938,7 @@ void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
     s32 fn_803A0C8C(s32, s32, f32);
     extern u8 lbl_803B9500[];
     extern void *lbl_805709A0;
+    extern const f32 lbl_80571E00;
     s32 verts;
     u8 *buf;
     s32 n;
@@ -10973,7 +10974,7 @@ s32 tailOffset;
     dist = 0;
     i = 0;
     while (i < n) {
-        z.value=0.0f;
+        z.value=lbl_80571E00;
         pos = forward ? arg1 + dist : arg1 - dist;
         sv = fn_8039DFA8(pos);
         cv = fn_8039DFF4(pos);
@@ -11001,8 +11002,8 @@ s32 tailOffset;
     M2C_FIELD(p, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x0C) * sv;
     M2C_FIELD(q, f32 *, 0x00) = M2C_FIELD(arg0, f32 *, 0x10) * cv + M2C_FIELD(arg0, f32 *, 0x00);
     M2C_FIELD(q, f32 *, 0x04) = M2C_FIELD(arg0, f32 *, 0x04) - M2C_FIELD(arg0, f32 *, 0x14) * sv;
-    M2C_FIELD(q, f32 *, 0x08) = 0.0f;
-    M2C_FIELD(p, f32 *, 0x08) = 0.0f;
+    M2C_FIELD(q, f32 *, 0x08) = lbl_80571E00;
+    M2C_FIELD(p, f32 *, 0x08) = lbl_80571E00;
     M2C_FIELD(p, s32 *, 0x0C) = arg4;
     M2C_FIELD(q, s32 *, 0x0C) = arg4;
     fn_80362950(lbl_805709A0);
