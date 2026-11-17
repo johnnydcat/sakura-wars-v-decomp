@@ -552,7 +552,6 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
         u32 t;
         u32 s;
         u32 blue;
-        u32 green;
         kr = (u32)(M2C_FIELD(arg0, f32 *, 0x18));
         kg = (u32)(M2C_FIELD(arg0, f32 *, 0x1C));
         kb = (u32)(M2C_FIELD(arg0, f32 *, 0x20));
@@ -563,8 +562,8 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
             b = (c & 0xFF00) >> 8;
             g = (c >> 16) & 0xFF;
             r = c >> 24;
-            green = ((u32)g * 0x96 + 0xFF) >> 8;
-            t = (((u32)r * 0x4C + 0xFF) >> 8) + green;
+            s = ((u32)g * 0x96 + 0xFF) >> 8;
+            t = (((u32)r * 0x4C + 0xFF) >> 8) + s;
             blue = ((u32)b * 0x1D + 0xFF);
             blue = (blue & 0xFFFFFF00u)>>8;
             gray = t + blue;
@@ -896,8 +895,8 @@ for(;;){
 stateFlags=M2C_FIELD(arg0,u32*,4);
 node=M2C_FIELD(arg0,u8**,0x60);
 M2C_FIELD(arg0,s32*,0x5c)=0;
-M2C_FIELD(arg0,u32*,4)&=0x7fffffff;
 M2C_FIELD(arg0,u32*,4)=stateFlags&0xdfffffff;
+M2C_FIELD(arg0,u32*,4)&=0x7fffffff;
 if(!node)return;
 if(M2C_FIELD(node,u32*,0)!=2)break;
 fn_80095484(arg0,node);
