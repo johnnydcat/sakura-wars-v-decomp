@@ -8933,6 +8933,7 @@ void fn_80245CF0(void) {
 #pragma push
 #pragma opt_propagation off
 #pragma peephole 3
+#pragma opt_strength_reduction off
 #pragma cplusplus off
 void fn_80245DA8(void);
 #pragma cplusplus reset
