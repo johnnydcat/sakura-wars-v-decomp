@@ -1325,7 +1325,14 @@ void fn_80073830(void *arg0) {
 
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
 #pragma global_optimizer off
+#pragma scheduling 601
 void fn_800738BC(void *arg0,void *arg1) {
 M2C_UNK fn_8037D0E8(void*,s32);
 s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
@@ -1437,6 +1444,11 @@ fn_803AD01C(&it,0);
 ReleaseString738BC(str);
 return;
 }
+#pragma scheduling reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 
 void fn_80073DD0(void *arg0) {
