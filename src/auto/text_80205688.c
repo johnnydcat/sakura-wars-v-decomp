@@ -82,8 +82,7 @@ void *fn_80205688(void *arg0, M2C_UNK arg1) {
       return arg0;
   }
 
-  #pragma optimization_level 3
-#pragma opt_common_subs off
+  #pragma opt_common_subs off
 #pragma opt_propagation off
 s32 fn_802057B0(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
@@ -155,7 +154,8 @@ s32 fn_802057B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xEC) = z;
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
-    return M2C_FIELD(arg0, s32 *, 0x104) = z;
+    M2C_FIELD(arg0, s32 *, 0x104) = z;
+    return z;
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
