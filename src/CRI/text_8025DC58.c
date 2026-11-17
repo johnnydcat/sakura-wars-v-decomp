@@ -5516,14 +5516,14 @@ h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = (h >> 1) + 
 l |= h; dst[k] = l;
 
     blk = (u32 *)((u8 *)arg1 + 4);
-    dc = M2C_FIELD(arg0, s16 **, 0x4);
-    src0 = M2C_FIELD(arg0, u32 **, 0x8);
-    src1 = M2C_FIELD(arg0, u32 **, 0xC);
-    clip = M2C_FIELD(arg0, u8 **, 0x0);
     for (n = 0; n < 6; n++, arg2 <<= 1) {
         dst = (u32 *)blk[0];
         pitch = blk[1];
         blk += 2;
+        clip = M2C_FIELD(arg0, u8 **, 0x0);
+        dc = M2C_FIELD(arg0, s16 **, 0x4);
+        src0 = M2C_FIELD(arg0, u32 **, 0x8);
+        src1 = M2C_FIELD(arg0, u32 **, 0xC);
         if (((u32)dst & 0x1F) == 0) {
             if (arg2 >= 0) {
                 dc += 0x40;
@@ -5927,6 +5927,12 @@ void fn_8025F81C(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
 #pragma push
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
@@ -5990,6 +5996,7 @@ a+=stride; b+=stride; out+=2; if(loop.row==7) out+=16;
 } break; }
 }
 }
+#pragma pop
 #pragma pop
 #pragma pop
 
@@ -6066,99 +6073,99 @@ a+=stride; b+=stride; out+=2; if(loop.row==7) out+=16;
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 void fn_80260324(void *arg0) {
- u32 *dst;
- u8 *p;
- s32 stride;
- u32 y3;
- u32 e;
- s32 i;
- struct {s32 row;} loop;
- u32 a,b,c,x2,y2,d,x0,x1,x3,y0,y1,f;
-struct {u32 b,c,d,f;} words;
- p=M2C_FIELD(arg0,u8**,0x24);
- dst=M2C_FIELD(arg0,u32**,0x18);
- stride=M2C_FIELD(arg0,s32*,0x20);
- switch((u32)p&3) {
-case 0:
-for(i=0;i<16;i++){
-__dcbt(p,stride);
-a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);e=M2C_FIELD(p,u8*,16);
-x3=d;
-y3=(d<<8)|e;
-x0=a;
-y0=(a<<8)|(b>>24);
-x1=b;
-y1=(b<<8)|(c>>24);
-x2=c;
-y2=(c<<8)|(d>>24);
-dst[0]=AvgPel8025A8D0(x0,y0);
-dst[1]=AvgPel8025A8D0(x1,y1);
-dst[16]=AvgPel8025A8D0(x2,y2);
-dst[17]=AvgPel8025A8D0(x3,y3);
-p+=stride;dst+=2;if(i==7)dst+=16;
-}
-break;
-case 1:
-p-=1;
-for(loop.row=0;loop.row<16;loop.row++){
-__dcbt(p,stride);
-a=M2C_FIELD(p,u32*,0);words.b=M2C_FIELD(p,u32*,4);words.c=M2C_FIELD(p,u32*,8);words.d=M2C_FIELD(p,u32*,12);words.f=M2C_FIELD(p,u32*,16);
-x0=(a<<8)|(words.b>>24);
-e=(a<<16)|(words.b>>16);
-x1=(words.b<<8)|(words.c>>24);
-y1=(words.b<<16)|(words.c>>16);
-x2=(words.c<<8)|(words.d>>24);
-y2=(words.c<<16)|(words.d>>16);
-x3=(words.d<<8)|(words.f>>24);
-y3=(words.d<<16)|(words.f>>16);
-dst[0]=AvgPel8025A8D0(e,x0);
-dst[1]=AvgPel8025A8D0(y1,x1);
-dst[16]=AvgPel8025A8D0(y2,x2);
-dst[17]=AvgPel8025A8D0(y3,x3);
-dst+=2;if(loop.row==7)dst+=16;p+=stride;
-}
-break;
-case 2:
-p-=2;
-for(loop.row=0;loop.row<16;loop.row++){
-__dcbt(p,stride);
-a=M2C_FIELD(p,u32*,0);words.b=M2C_FIELD(p,u32*,4);words.c=M2C_FIELD(p,u32*,8);words.d=M2C_FIELD(p,u32*,12);words.f=M2C_FIELD(p,u32*,16);
-x0=(a<<16)|(words.b>>16);
-e=(a<<24)|(words.b>>8);
-x1=(words.b<<16)|(words.c>>16);
-y1=(words.b<<24)|(words.c>>8);
-x2=(words.c<<16)|(words.d>>16);
-y2=(words.c<<24)|(words.d>>8);
-x3=(words.d<<16)|(words.f>>16);
-y3=(words.d<<24)|(words.f>>8);
-dst[0]=AvgPel8025A8D0(e,x0);
-dst[1]=AvgPel8025A8D0(y1,x1);
-dst[16]=AvgPel8025A8D0(y2,x2);
-dst[17]=AvgPel8025A8D0(y3,x3);
-p+=stride;dst+=2;if(loop.row==7)dst+=16;
-}
-break;
-case 3:
-p-=3;
-for(loop.row=0;loop.row<16;loop.row++){
-__dcbt(p,stride);
-a=M2C_FIELD(p,u32*,0);words.b=M2C_FIELD(p,u32*,4);words.c=M2C_FIELD(p,u32*,8);words.d=M2C_FIELD(p,u32*,12);words.f=M2C_FIELD(p,u32*,16);
-x0=words.b;
-e=(a<<24)|(words.b>>8);
-x1=words.c;
-y1=(words.b<<24)|(words.c>>8);
-x2=words.d;
-y2=(words.c<<24)|(words.d>>8);
-x3=words.f;
-y3=(words.d<<24)|(words.f>>8);
-dst[0]=AvgPel8025A8D0(e,x0);
-dst[1]=AvgPel8025A8D0(y1,x1);
-dst[16]=AvgPel8025A8D0(y2,x2);
-dst[17]=AvgPel8025A8D0(y3,x3);
-p+=stride;dst+=2;if(loop.row==7)dst+=16;
-}
-break;
-}
+  u32 *dst;
+  u8 *p;
+  s32 stride;
+  u32 y3;
+  u32 e;
+  s32 i;
+  struct {s32 row;} loop;
+  u32 a,b,c,x2,y2,d,x0,x1,x3,y0,y1,f;
+ struct {u32 b,c,d,f;} words;
+  p=M2C_FIELD(arg0,u8**,0x24);
+  dst=M2C_FIELD(arg0,u32**,0x18);
+  stride=M2C_FIELD(arg0,s32*,0x20);
+  switch((u32)p&3) {
+ case 0:
+ for(i=0;i<16;i++){
+ __dcbt(p,stride);
+ a=M2C_FIELD(p,u32*,0);b=M2C_FIELD(p,u32*,4);c=M2C_FIELD(p,u32*,8);d=M2C_FIELD(p,u32*,12);e=M2C_FIELD(p,u8*,16);
+ x3=d;
+ y3=(d<<8)|e;
+ x0=a;
+ y0=(a<<8)|(b>>24);
+ x1=b;
+ y1=(b<<8)|(c>>24);
+ x2=c;
+ y2=(c<<8)|(d>>24);
+ dst[0]=AvgPel8025A8D0(x0,y0);
+ dst[1]=AvgPel8025A8D0(x1,y1);
+ dst[16]=AvgPel8025A8D0(x2,y2);
+ dst[17]=AvgPel8025A8D0(x3,y3);
+ p+=stride;dst+=2;if(i==7)dst+=16;
+ }
+ break;
+ case 1:
+ p-=1;
+ for(loop.row=0;loop.row<16;loop.row++){
+ __dcbt(p,stride);
+ a=M2C_FIELD(p,u32*,0);words.b=M2C_FIELD(p,u32*,4);words.c=M2C_FIELD(p,u32*,8);words.d=M2C_FIELD(p,u32*,12);words.f=M2C_FIELD(p,u32*,16);
+ x0=(a<<8)|(words.b>>24);
+ e=(a<<16)|(words.b>>16);
+ x1=(words.b<<8)|(words.c>>24);
+ y1=(words.b<<16)|(words.c>>16);
+ x2=(words.c<<8)|(words.d>>24);
+ y2=(words.c<<16)|(words.d>>16);
+ x3=(words.d<<8)|(words.f>>24);
+ y3=(words.d<<16)|(words.f>>16);
+ dst[0]=AvgPel8025A8D0(e,x0);
+ dst[1]=AvgPel8025A8D0(y1,x1);
+ dst[16]=AvgPel8025A8D0(y2,x2);
+ dst[17]=AvgPel8025A8D0(y3,x3);
+ dst+=2;if(loop.row==7)dst+=16;p+=stride;
+ }
+ break;
+ case 2:
+ p-=2;
+ for(loop.row=0;loop.row<16;loop.row++){
+ __dcbt(p,stride);
+ a=M2C_FIELD(p,u32*,0);words.b=M2C_FIELD(p,u32*,4);words.c=M2C_FIELD(p,u32*,8);words.d=M2C_FIELD(p,u32*,12);words.f=M2C_FIELD(p,u32*,16);
+ x0=(a<<16)|(words.b>>16);
+ e=(a<<24)|(words.b>>8);
+ x1=(words.b<<16)|(words.c>>16);
+ y1=(words.b<<24)|(words.c>>8);
+ x2=(words.c<<16)|(words.d>>16);
+ y2=(words.c<<24)|(words.d>>8);
+ x3=(words.d<<16)|(words.f>>16);
+ y3=(words.d<<24)|(words.f>>8);
+ dst[0]=AvgPel8025A8D0(e,x0);
+ dst[1]=AvgPel8025A8D0(y1,x1);
+ dst[16]=AvgPel8025A8D0(y2,x2);
+ dst[17]=AvgPel8025A8D0(y3,x3);
+ p+=stride;dst+=2;if(loop.row==7)dst+=16;
+ }
+ break;
+ case 3:
+ p-=3;
+ for(loop.row=0;loop.row<16;loop.row++){
+ __dcbt(p,stride);
+ a=M2C_FIELD(p,u32*,0);words.b=M2C_FIELD(p,u32*,4);words.c=M2C_FIELD(p,u32*,8);words.d=M2C_FIELD(p,u32*,12);words.f=M2C_FIELD(p,u32*,16);
+ x0=words.b;
+ e=(a<<24)|(words.b>>8);
+ x1=words.c;
+ y1=(words.b<<24)|(words.c>>8);
+ x2=words.d;
+ y2=(words.c<<24)|(words.d>>8);
+ x3=words.f;
+ y3=(words.d<<24)|(words.f>>8);
+ dst[0]=AvgPel8025A8D0(e,x0);
+ dst[1]=AvgPel8025A8D0(y1,x1);
+ dst[16]=AvgPel8025A8D0(y2,x2);
+ dst[17]=AvgPel8025A8D0(y3,x3);
+ p+=stride;dst+=2;if(loop.row==7)dst+=16;
+ }
+ break;
+ }
 }
 
 #pragma scheduling 750
@@ -6280,7 +6287,7 @@ typedef struct MpvBlkPrm {
 #define NI_STORE2(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; prm->coef[prm->last] = ((((quant - 1) | 1) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last]) + 0x400) >> 11; }
 #define NI_STORE2N(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; prm->coef[prm->last] = ((-((quant - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
 /* non-intra: quant is materialised in its own register, the forced-odd level lives in val */
-#define NI_STORE3(f, neg) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; quant = quant - 1; quant |= 1; if (neg) prm->coef[prm->last] = ((-quant) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; else prm->coef[prm->last] = (quant * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
+#define NI_STORE3(f, neg) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; if (neg) prm->coef[prm->last] = ((-((quant - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; else prm->coef[prm->last] = ((((quant - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
 #define NI_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 NI_STORE_RL();                                                                                   }
 #define IN_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 IN_STORE_RL();                                                                                   }
 #define IN_COEF_PRM_B() {                                                                                 \
