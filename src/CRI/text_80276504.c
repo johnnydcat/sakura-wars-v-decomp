@@ -6151,7 +6151,7 @@ s32 fn_80276340(void *arg0);
 s32 fn_80276504(u8 *self, s32 *input, s32 stream, s32 flags, s32 *status);
 #pragma cplusplus reset
 #pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 fn_80276504(u8 *self, s32 *input, s32 stream, s32 flags, s32 *status) {
 void fn_8027E608(s32,s32,s32);s32 fn_8027E748(s32,s32);
 s32 fn_80272BE8(s32,s32);s32 fn_8027AB18(void*,s32,s32);
@@ -6567,7 +6567,6 @@ M2C_FIELD(out,s32*,12)=minutes;
 M2C_FIELD(out,s32*,16)=seconds;
 M2C_FIELD(out,s32*,20)=last.value;
 }
-#pragma scheduling reset
 #pragma pop
 
 #pragma push
@@ -6709,7 +6708,7 @@ static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
 #pragma cplusplus off
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-#pragma scheduling 7400
+#pragma scheduling 604
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     typedef struct {
         u8 p0[0x40]; s32 mode; u8 p1[0x2068 - 0x44]; void *out;
@@ -6720,20 +6719,20 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void fn_80279650(u8 *, s32 *, s32);
     s32 *dim = arg1;
     s32 sizeA;
-    s32 W, H, oldW, oldH;
+    s32 W, H;
     s32 rawW=dim[0], rawH=dim[1];
     struct DimValue {s32 v;} width,height;
     u8 *buf; s32 used, m, i, n, total, count;
     void *out;
     u8 *ctx;
     Dec *self;
+    s32 hVal, wVal;
 
     self = arg0;
     ctx = (u8 *)arg0 + 0x27f8;
-    oldW=(self->w+15)/16*16;
-    oldH=(self->h+15)/16*16;
-    sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
-    
+    hVal = self->h;
+    wVal = self->w;
+    sizeA = FrameSizeRaw_80277C5C(wVal, hVal);
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
     arg2=FrameSizeRaw_80277C5C(rawW,rawH);
@@ -7927,7 +7926,7 @@ void fn_8027A054(s32 arg0) {
 #pragma cplusplus off
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 #pragma cplusplus reset
-#pragma opt_store_scheduling off
+#pragma opt_store_scheduling on
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 *t = (s32 *)(arg0 + 0x38F8);
@@ -7951,8 +7950,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     t[2] = stride;
     t[3] = base;
     addr = base + stride;
-    count--;
-    for (i = 0; i < (count < 16 ? count : 16); i++) {
+    for (i = 0; i < (count - 1 < 16 ? count - 1 : 16); i++) {
         t[5] = addr;
         addr += stride;
         t[6] = 0;
