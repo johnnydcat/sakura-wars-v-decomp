@@ -16751,7 +16751,11 @@ void fn_801A3E08(s32 arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma always_inline on
 #pragma global_optimizer off
-static inline s32 ActorId801A3E10(void *actor) { return M2C_FIELD(actor,s32*,0x90); }
+static inline void SetActorIds801A3E10(s16 *ids, void *actor) {
+    s16 id = M2C_FIELD(actor,s32*,0x90);
+    ids[0] = id;
+    if (ids[1] < 0) ids[1] = id;
+}
 #pragma pop
 
 static inline void *TableEntry801A3E10(void *obj, s32 off, u32 index) {
