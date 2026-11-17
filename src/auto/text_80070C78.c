@@ -21,42 +21,32 @@ typedef struct Data80070C78 {
 
 extern const V3_80070C78 lbl_803C9750;
 
-Data80070C78 lbl_803E7C98 = {
-    { { { 1 } }, { { 1 } }, { { 1 } }, { { 1 } }, { { 1 } }, { { 1 } }, { { 1 } } },
-    { 1 },
-    { { { 1 } }, { { 1 } }, { { 1 } } },
-    { 1 },
-    { 0, 0, (s32)0x8006FF48 },
-    { 0, 0, (s32)0x8006FF74 },
-    { 0, 0, (s32)0x800705D4 },
-    { 0, 0, (s32)0x8006FFBC },
-    { 0, 0, (s32)0x800703E4 },
-    { 0, 0, (s32)0x800704E4 },
-    { 0, 0, (s32)0x80070A14 },
-    { 0, 0, (s32)0x80070A60 },
-};
-void fn_80070C78(void) {
-    Entry80070C78 *face = lbl_803E7C98.face;
-    Entry80070C78 *sprite = lbl_803E7C98.sprite;
-    V3_80070C78 *p0 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x218);
-    V3_80070C78 *p1 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x224);
-    V3_80070C78 *p2 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x230);
-    V3_80070C78 *p3 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x23C);
-    V3_80070C78 *p4 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x248);
-    V3_80070C78 *p5 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x254);
-    V3_80070C78 *p6 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x260);
-    V3_80070C78 *p7 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x26C);
+typedef struct { Entry80070C78 face[7]; u8 msg[0x74]; } FaceTable80070C78;
+typedef struct { Entry80070C78 sprite[3]; u8 msg[0xDC]; } SpriteTable80070C78;
 
-    face[0].v = *p0;
-    face[1].v = *p1;
-    face[2].v = *p2;
-    face[3].v = *p3;
-    face[4].v = *p4;
-    face[5].v = *p5;
-    face[6].v = lbl_803C9750;
-    sprite[0].v = *p6;
-    sprite[1].v = *p7;
-    sprite[2].v = face[6].v;
+FaceTable80070C78 lbl_803E7C98 = { { { { 1 } } } };
+SpriteTable80070C78 lbl_803E7D98 = { { { { 1 } } } };
+
+static V3_80070C78 lbl_803E7EB0 = { 0, 0, (s32)0x8006FF48 };
+static V3_80070C78 lbl_803E7EBC = { 0, 0, (s32)0x8006FF74 };
+static V3_80070C78 lbl_803E7EC8 = { 0, 0, (s32)0x800705D4 };
+static V3_80070C78 lbl_803E7ED4 = { 0, 0, (s32)0x8006FFBC };
+static V3_80070C78 lbl_803E7EE0 = { 0, 0, (s32)0x800703E4 };
+static V3_80070C78 lbl_803E7EEC = { 0, 0, (s32)0x800704E4 };
+static V3_80070C78 lbl_803E7EF8 = { 0, 0, (s32)0x80070A14 };
+static V3_80070C78 lbl_803E7F04 = { 0, 0, (s32)0x80070A60 };
+#pragma peephole off
+void fn_80070C78(void) {
+    lbl_803E7C98.face[0].v = lbl_803E7EB0;
+    lbl_803E7C98.face[1].v = lbl_803E7EBC;
+    lbl_803E7C98.face[2].v = lbl_803E7EC8;
+    lbl_803E7C98.face[3].v = lbl_803E7ED4;
+    lbl_803E7C98.face[4].v = lbl_803E7EE0;
+    lbl_803E7C98.face[5].v = lbl_803E7EEC;
+    lbl_803E7C98.face[6].v = lbl_803C9750;
+    lbl_803E7D98.sprite[0].v = lbl_803E7EF8;
+    lbl_803E7D98.sprite[1].v = lbl_803E7F04;
+    lbl_803E7D98.sprite[2].v = lbl_803E7C98.face[6].v;
 }
 #pragma peephole reset
 #pragma peephole reset
