@@ -3,8 +3,8 @@
 extern u8 lbl_803EAAD8[];
 #pragma cplusplus on
 struct EventMachine93E54 { u8 pad[0x70]; void (EventMachine93E54::*handler)(); };
-struct EventFlags93E54 { u32 active:1; u32 pad1:1; u32 running:1; u32 rest:29; };
 #pragma cplusplus reset
+struct EventFlags93E54 { u32 active:1; u32 pad1:1; u32 running:1; u32 rest:29; };
 
 typedef struct Event80093760 {
     s32 unk0, unk4;
