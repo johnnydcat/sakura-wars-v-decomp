@@ -11,7 +11,7 @@ typedef struct Tbl801EDDF0 {
  Entry801EDDF0 D[9];
  u8 pad2BC[4];
 } Tbl801EDDF0;
-Tbl801EDDF0 lbl_8044B898;
+extern Tbl801EDDF0 lbl_8044B898;
 #define tblA_801EDDF0 lbl_8044B898.A
 #define tblE_801EDDF0 lbl_8044B898.E
 #define tblB_801EDDF0 lbl_8044B898.B
