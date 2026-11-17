@@ -2591,7 +2591,7 @@ if(status!=-1){q2=lbl_804A6CD0[arg0];level=OSDisableInterrupts();id=M2C_FIELD(q2
 }}
 
 #pragma global_optimizer off
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 void fn_802C1CB0(s32 arg0,s32 arg1) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
