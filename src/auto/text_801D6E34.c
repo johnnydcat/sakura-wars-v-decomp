@@ -92,17 +92,6 @@ typedef struct {
     s32 unk48;
 } Obj801D7628;
 
-typedef struct Table801D8390 {
-    f32 speeds[7];
-    s32 openA[3];
-    s32 moveA[3];
-    s32 moveB[3];
-    s32 closeA[3];
-    s32 closeB[3];
-} Table801D8390;
-
-extern const s32 lbl_803C5170[];
-
 void *fn_801D6E34(void *arg0, void *owner) {
     void fn_801D6EE4(void *);
     M2C_UNK fn_800177E8();
