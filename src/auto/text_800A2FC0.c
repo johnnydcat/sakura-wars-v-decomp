@@ -11230,10 +11230,7 @@ textured[2].color=textured[3].color=c1;
             } else if(M2C_FIELD(record,s32*,0)==1) {
                 { struct { f32 v; } u0;
                 u0.v=one-t0;
-                fn_800B75A8(record+0x28,
-                    (s32)(u0.v*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48)),
-                    (s32)((one-t1)*(f32)M2C_FIELD(record,s32*,0x44)+t1*(f32)M2C_FIELD(record,s32*,0x48)),
-                    c0,c1,arg3,farg2);
+DrawRange800B7CC8(record,c0,c1,arg3,farg2,t0,one-t1,t1,u0.v);
                 }
             }
             distance+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14)+off,f32*,4);
