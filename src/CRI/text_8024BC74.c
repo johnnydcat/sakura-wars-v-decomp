@@ -9835,31 +9835,30 @@ void fn_80256028(void *arg0);
 #pragma cplusplus reset
 #pragma global_optimizer off
 #pragma global_optimizer off
-static inline void Init56028(void *a0, s32 mode) {
-    CriSlot56028 *e = (CriSlot56028 *)((u8 *)a0 + 0xAD8);
-    s32 *buffer = (s32 *)((u8 *)a0 + 0x380);
-    M2C_FIELD(a0, s32 *, 0xAD4) = mode;
-    e[0].p = buffer;
-    e[1].p = buffer;
-    e[2].p = buffer;
-    e[3].p = buffer;
-    e[4].p = buffer;
-    e[5].p = buffer;
-    e[0].n = 8;
-    e[1].n = 8;
-    e[2].n = 8;
-    e[3].n = 8;
-    e[4].n = 8;
-    e[5].n = 8;
-}
 void fn_80256028(void *arg0) {
     s32 mode;
+    s32 *p;
+    s32 buffer;
 
     mode = 4;
+    p = (s32 *)((u8 *)arg0 + 0xAD8);
+    buffer = (s32)((u8 *)arg0 + 0x380);
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
-    Init56028(arg0, mode);
+    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
+    p[0] = buffer;
+    p[2] = buffer;
+    p[4] = buffer;
+    p[6] = buffer;
+    p[8] = buffer;
+    p[10] = buffer;
+    p[1] = 8;
+    p[3] = 8;
+    p[5] = 8;
+    p[7] = 8;
+    p[9] = 8;
+    p[11] = 8;
 }
 #pragma pop
 #pragma global_optimizer off
