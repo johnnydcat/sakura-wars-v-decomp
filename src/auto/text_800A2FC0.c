@@ -8532,7 +8532,6 @@ break;
 out:
 ;
 }
-#pragma optimization_level 3
 #pragma pop
 
 #pragma opt_common_subs off
