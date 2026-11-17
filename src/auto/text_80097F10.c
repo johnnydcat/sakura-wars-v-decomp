@@ -11,7 +11,7 @@ typedef struct {
 } Entry80097F10;
 
 extern const CopyVec3 lbl_803C9750;
-extern Entry80097F10 lbl_803EAE60[9];
+extern s32 lbl_803EAE60[];
 extern u8 lbl_803EAF14[0x4C];
 extern CopyVec3 lbl_803EAF60;
 extern CopyVec3 lbl_803EAF6C;
