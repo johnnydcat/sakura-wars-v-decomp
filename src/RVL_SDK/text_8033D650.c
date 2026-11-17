@@ -1571,6 +1571,8 @@ return 1;
 
 extern f32 lbl_805754AC;
 #pragma global_optimizer on
+#pragma push
+#pragma scheduling 750
 void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     Vec2D690 pos, vec;
     f32 f, vlen;
@@ -1671,7 +1673,6 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     }
 
     {
-        
         f32 ty, tx, cy, cx, hy, hx, sx, sy;
         f32 dx=kp->dpd_hori.x, dy=kp->dpd_hori.y, ax=kp->accHori.x, ay=kp->accHori.y;
         hx = dx * ax + dy * ay;
