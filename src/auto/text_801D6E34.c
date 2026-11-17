@@ -9,6 +9,8 @@ static inline void Append_801D98C0(void **self, void **value, char *str, s32 n) 
     if (!*value) *value = fn_803ACD98(self,str,n,0);
     else *value = fn_803ACF1C(self,*value,str,n);
 }
+extern const s32 lbl_803C5170[22];
+
 static inline void *StrCat_801D98C0(void **self, void *cur, char *s, s32 n) {
     if (s == 0 || n <= 0) return cur;
     if (cur == 0) return fn_803ACD98(self,s,n,0);
