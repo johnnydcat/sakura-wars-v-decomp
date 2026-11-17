@@ -3783,8 +3783,6 @@ void fn_802C7420(s32 chan, s32 result) {
     }
 }
 
-f32 lbl_804AA400[4], lbl_804AA410[4], lbl_804AA420[4], lbl_804AA430[4], lbl_804AA440[4];
-
 #pragma push
 #pragma dont_inline off
 void fn_802C7580(s32 arg0,s32 arg1) {
