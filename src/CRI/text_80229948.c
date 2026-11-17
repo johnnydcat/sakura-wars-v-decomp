@@ -1790,7 +1790,7 @@ typedef struct {
     s32 j;
 } S8044E4F0;
 
-extern S8044E4F0 lbl_8044E4F0;
+S8044E4F0 lbl_8044E4F0;
 
 #pragma optimization_level 2
 #pragma optimization_level 4
@@ -1838,15 +1838,17 @@ void fn_8022B988(void);
 #pragma global_optimizer off
 #pragma opt_propagation off
 #pragma optimization_level 3
+#pragma push
+#pragma opt_common_subs reset
+#pragma global_optimizer off
+#pragma opt_propagation off
+#pragma optimization_level 2
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
-    s32 n;
 
-    n = p->count - 1;
-    p->count = n;
-    if (n == 0) {
+    if (--M2C_FIELD(p, volatile s32 *, 0) == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -1860,7 +1862,6 @@ void fn_802299FC(void) {
         memset(p->a, 0, 0x340);
     }
 }
-#pragma pop
 #pragma optimization_level 4
 #pragma optimization_level 4
 void fn_80229AA0(void) {
@@ -2175,7 +2176,7 @@ s32 fn_8022BC30(s32,s32,s32);
     s32 var_r3_2;
     s32 var_r3_3;
     s32 var_r3_4;
-    struct { s32 value; } var_r3_5;
+    struct { u32 value; } var_r3_5;
     s32 var_r3_6;
     s32 var_r3_7;
     s32 var_r3_8;
@@ -2538,7 +2539,7 @@ loop_84:
             lbl_8044ED74 = 0;
             return lbl_8044ED6C;
         }
-        var_r28[var_r4++] = (s16) var_r7;
+        var_r28[(u32)var_r4++] = (s16) var_r7;
         lbl_8044ED60 = var_r4;
 block_97:
         if (var_r4 >= (s32) M2C_FIELD(temp_r30,s32*,0x8)) {
@@ -3802,6 +3803,9 @@ void fn_8022D670(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_propagation on
+#pragma push
+#pragma use_lmw_stmw on
+#pragma opt_propagation on
 void fn_8022D6A8(void *arg0) {
  s32 fn_802356A0(void *); s32 fn_802355B8(void *); s32 fn_80235478();
  s32 fn_802355B0(s32); s32 fn_802355C0(s32);
@@ -3861,7 +3865,6 @@ void fn_8022D6A8(void *arg0) {
  if(M2C_FIELD(handle,s32*,0xE0)&&lbl_80451A9C[0]) lbl_80451A9C[0](handle,M2C_FIELD(handle,s32*,0x14));
  M2C_FIELD(arg0,u8*,1)=2;
 }
-#pragma pop
 
 s32 fn_802355C0(s32);
 
