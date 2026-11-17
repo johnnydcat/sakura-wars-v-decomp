@@ -3722,7 +3722,6 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 #pragma opt_propagation off
 #pragma opt_common_subs off
 #pragma opt_dead_assignments off
-#pragma scheduling 750
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
   s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
   M2C_UNK OSLockMutex(s32);
