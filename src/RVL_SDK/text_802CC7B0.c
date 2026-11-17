@@ -2772,7 +2772,7 @@ static inline u8 *AllocDevSlot_802CEA50(void) {
     OSRestoreInterrupts(level);
     return dev;
 }
-static inline u8 *AllocDevSlotFromBase_802CEA50(u8 *base, u8 *str) {
+static inline u8 *AllocDevSlotFromBase_802CEA50(u8 *str, u8 *base) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     void WUD_DEBUGPrint(s32, ...);
