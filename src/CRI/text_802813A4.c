@@ -7040,6 +7040,16 @@ arg3->a=output.a;
 arg3->b=arg1->b;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 CriAvgWindow1A4(s32 *values, s32 count) {
+    s32 i, sum = 0;
+    for (i = 0; i < count; i++) sum += values[i];
+    return sum / count;
+}
+#pragma pop
+
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 #pragma cplusplus off
