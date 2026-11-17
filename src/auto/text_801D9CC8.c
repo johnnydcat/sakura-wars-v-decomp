@@ -382,7 +382,7 @@ void fn_801DA690(void *arg0) {
 extern "C" void fn_801DA6D0(void *obj) {
 s32 fn_80095D1C(s32);void fn_800943B0(s32,s32,void*);M2C_UNK fn_8009429C(void*,s32*);
 s32 fn_80096D40(s32,s32,void*);M2C_UNK fn_80096DC8(s32,s32,s32*,s32*);M2C_UNK fn_80096EF0(s32,s32,void*,void*,void*,void*);
-M2C_UNK fn_80096C94(s32);void fn_801DA574(void*);void fn_801DB0DC(void *__restrict,s32);void fn_801DB29C(void*,s32);
+M2C_UNK fn_80096C94(s32);void fn_801DA574(void*);void fn_801DB0DC(void*,s32);void fn_801DB29C(void*,s32);
 void fn_8000CD34(s32,s32,s32);s32 fn_80092B6C(u64);void fn_800BDB64(s32);f32 fn_8039E128(f32);
 extern const char lbl_803C52F8[];extern s32 lbl_8044B870[];
 u8 *strp,*item;s32 i;s32 selected;f32 old;
