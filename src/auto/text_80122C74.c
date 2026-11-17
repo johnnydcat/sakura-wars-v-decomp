@@ -4563,14 +4563,14 @@ EffectStep232D4 step;
 Vec4 directionA,directionB;
 UnkVec4_1045 position;
 struct {s32 v;} special;
-s32 animationKind,kind,action,resource,check;
+s32 animationKind,action,resource,check;
 s32 variant;
 s32 nextVariant;
 u32 i,j;
 struct {u32 v;} n;
 u32 total;
 void *self=arg0;
-f32 value;u32 actorIndex;
+f32 value;u32 actorIndex;s32 kind;
 void *effect,*actor,*owner,*manager;
 struct {void *p;} lead;
 struct {void **p;} actors;
@@ -5390,12 +5390,6 @@ void fn_801255A0(void *arg0) {
     M2C_FIELD(temp_r3, s32 *, 0xAC) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xAC) & 0xFFFFFBFF);
 }
 
-static inline void ActorSetTail801255DC(void *arg0, void *actor) {
-    M2C_FIELD(actor, s32 *, 0xF0) = M2C_FIELD(arg0, s32 *, 0x68);
-    M2C_FIELD(actor, u32 *, 0xA4) |= 0x2000000;
-    M2C_FIELD(actor, u32 *, 0xB0) |= 0x40;
-}
-
 #pragma global_optimizer off
 #pragma dont_inline off
 #pragma cplusplus on
@@ -5404,7 +5398,7 @@ extern "C" void fn_801255DC(void *arg0) {
  M2C_UNK fn_80197B48(); M2C_UNK fn_801B41DC(s32,s32); M2C_UNK fn_801B4214(s32,s32);
  f32 fn_8039DFA8(s32);
  extern const f32 lbl_80572A70,lbl_80572A74,lbl_80572A78,lbl_80572A7C,lbl_80572A80;
- f32 angle, current, height; void *actor;
+ f32 angle, current, height; void *actor; void *tail;
  fn_80197B48();
  if(M2C_FIELD(arg0,s32 *,0x60)) {
  angle=(f32)M2C_FIELD(arg0,s32 *,0x64);
@@ -5430,11 +5424,11 @@ extern "C" void fn_801255DC(void *arg0) {
  fn_801B4214((s32)M2C_FIELD(arg0,void **,0x4C),0x283C);
  actor=M2C_FIELD(arg0,void **,0x4C);
  ((ActorVt *) actor)->v45(3);
+ tail=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(arg0,s32 *,0x6C)=1;
- actor=M2C_FIELD(arg0,void **,0x4C);
- M2C_FIELD(actor,s32 *,0xF0)=M2C_FIELD(arg0,s32 *,0x68);
- M2C_FIELD(actor,u32 *,0xA4)|=0x2000000;
- M2C_FIELD(actor,u32 *,0xB0)|=0x40;
+ M2C_FIELD(tail,s32 *,0xF0)=M2C_FIELD(arg0,s32 *,0x68);
+ M2C_FIELD(tail,u32 *,0xA4)|=0x2000000;
+ M2C_FIELD(tail,u32 *,0xB0)|=0x40;
  } else {
  actor=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(arg0,s32 *,0x68)=M2C_FIELD(actor,s32 *,0xF0);
