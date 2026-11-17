@@ -1067,6 +1067,8 @@ Color4f lbl_80439B88 = {1.0f, 1.0f, 1.0f, 1.0f};
 Color4f lbl_80439B98 = {1.0f, 1.0f, 1.0f, 1.0f};
 Color4f lbl_80439BA8 = {1.0f, 1.0f, 1.0f, 1.0f};
 
+static inline Color4f ScaleColorRGB86D80(const Color4f *c, f32 k) { Color4f r; r.r=c->r*k; r.g=c->g*k; r.b=c->b*k; r.a=c->a; return r; }
+
 #pragma push
 s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void * __restrict arg4, s32 arg5) {
 M2C_UNK __cvt_fp2unsigned();
@@ -1087,7 +1089,6 @@ extern const f32 lbl_805758A0,lbl_805758B0,lbl_805758B4,lbl_805758B8,lbl_805758B
     f32 savedView[6], view[6];
     u8 tex0[32], tex1[32], tex2[32], tex3[32];
     Color4f color, savedColor, oldColor;
-    Color4f cC0,cB0,cA0,c90,c80,c70,c60,c50,c40,c30,c20,c10;
     u32 cull;
     f32 zero;
     f32 temp_f0;
@@ -1191,8 +1192,7 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1;view[3]=temp_f2;
     GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
     fn_803169A0(1, 1, 0, 5);
     GXLoadTexObj(tex0,0);
-    cC0 = lbl_80439B68;
-    fn_80386AB4(&cC0, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
+    ((void (*)(Color4f,s32,s32,f32,f32))fn_80386AB4)(lbl_80439B68, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     GXSetAlphaCompare(7, 0U, 0, 7, 0);
     fn_80316A90(1);
     if ((u32) (M2C_FIELD(arg4,s32*,0x0) - 1) <= 2U) {
@@ -1215,8 +1215,7 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1;view[3]=temp_f2;
         } else {
             fn_803169A0(3, 0, 0, 5);
         }
-        cB0 = color;
-        fn_80386C4C(&cB0, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
+        ((void (*)(Color4f,s32,s32,f32,f32))fn_80386C4C)(color, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     }
     GXSetTexCopySrc((u16) view[0], (u16) view[1], (u16) view[2], (u16) view[3]);
     GXSetTexCopyDst(M2C_FIELD(arg1,u16*,0x4), M2C_FIELD(arg1,u16*,0x6), M2C_FIELD(arg1,s32*,0x14), (u8) lbl_80570AD0);
@@ -1259,10 +1258,8 @@ for (; var_f29 <= temp_f30; var_f29 += temp_f31) {
             color.r = temp_f0;
             color.g = temp_f0;
             color.b = temp_f0;
-            cA0 = color;
-            fn_80386AB4(&cA0, (s32) view[2], (s32) view[3], lbl_805758A0, temp_f28);
-            c90 = color;
-            fn_80386AB4(&c90, (s32) view[2], (s32) view[3], lbl_805758A0, -temp_f28);
+            ((void (*)(Color4f,s32,s32,f32,f32))fn_80386AB4)(color, (s32) view[2], (s32) view[3], lbl_805758A0, temp_f28);
+            ((void (*)(Color4f,s32,s32,f32,f32))fn_80386AB4)(color, (s32) view[2], (s32) view[3], lbl_805758A0, -temp_f28);
 
         }
         GXSetTexCopySrc((u16) view[0], (u16) view[1], (u16) view[2], (u16) view[3]);
@@ -1290,10 +1287,8 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             color.r = temp_f0_2;
             color.g = temp_f0_2;
             color.b = temp_f0_2;
-            c80 = color;
-            fn_80386AB4(&c80, (s32) view[2], (s32) view[3], temp_f28_2, lbl_805758A0);
-            c70 = color;
-            fn_80386AB4(&c70, (s32) view[2], (s32) view[3], -temp_f28_2, lbl_805758A0);
+            ((void (*)(Color4f,s32,s32,f32,f32))fn_80386AB4)(color, (s32) view[2], (s32) view[3], temp_f28_2, lbl_805758A0);
+            ((void (*)(Color4f,s32,s32,f32,f32))fn_80386AB4)(color, (s32) view[2], (s32) view[3], -temp_f28_2, lbl_805758A0);
 
         }
         if (((s32) lbl_8056FAFC != 0) && (arg3 != NULL) && ((s32) M2C_FIELD(arg4,s32*,0x14) == 0)) {
@@ -1312,8 +1307,7 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             color.a = M2C_FIELD(arg4,f32*,0x10);
             GXLoadTexObj(tex3,0);
             fn_803169A0(1, 4, 5, 0);
-            c60 = color;
-            fn_80386AB4(&c60, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
+            ((void (*)(Color4f,s32,s32,f32,f32))fn_80386AB4)(color, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
         }
         GXSetTexCopySrc((u16) view[0], (u16) view[1], (u16) view[2], (u16) view[3]);
         GXSetTexCopyDst(M2C_FIELD(arg1,u16*,0x4), M2C_FIELD(arg1,u16*,0x6), M2C_FIELD(arg1,s32*,0x14), (u8) lbl_80570AD0);
@@ -1342,8 +1336,7 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
             fn_803169A0(1, 1, 0, 5);
             GXLoadTexObj(tex1,0);
-            c50 = color;
-            fn_80386AB4(&c50, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
+            ((void (*)(Color4f,s32,s32,f32,f32))fn_80386AB4)(color, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
             GXSetTexCopySrc((u16) view[0], (u16) view[1], (u16) view[2], (u16) view[3]);
             GXSetTexCopyDst(M2C_FIELD(arg3,u16*,0x4), M2C_FIELD(arg3,u16*,0x6), M2C_FIELD(arg3,s32*,0x14), (u8) lbl_80570ADC);
             GXCopyTex(M2C_FIELD(arg3,s32*,0x2C), 1);
@@ -1365,16 +1358,14 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
     GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
     GXLoadTexObj(tex0,0);
     fn_803169A0(1, 1, 0, 5);
-    c40 = lbl_80439B68;
-    fn_80386AB4(&c40, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
+    ((void (*)(Color4f,s32,s32,f32,f32))fn_80386AB4)(lbl_80439B68, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     fn_803169A0(1, 4, 1, 0);
     GXLoadTexObj(tex1,0);
     color.r = lbl_80439BA8.r * lbl_8056FAE8;
     color.g = lbl_80439BA8.g * lbl_8056FAE8;
     color.b = lbl_80439BA8.b * lbl_8056FAE8;
     color.a = lbl_80439BA8.a;
-    c30 = color;
-    fn_80386AB4(&c30, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
+    ((void (*)(Color4f,s32,s32,f32,f32))fn_80386AB4)(color, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     if ((s32) lbl_80570AE0 != 0) {
         GXSetTevColorIn(0, 0xF, 8, 0xA, 0xF);
         GXSetTevColorOp(0, 0, 0, 0, 1, 0);
@@ -1382,12 +1373,10 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
         GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
         fn_803169A0(0, 1, 0, 5);
         GXLoadTexObj(tex1,0);
-        c20 = lbl_80439B68;
-        fn_80386AB4(&c20, 0x80, 0x80, lbl_805758A0, lbl_805758BC);
+        ((void (*)(Color4f,s32,s32,f32,f32))fn_80386AB4)(lbl_80439B68, 0x80, 0x80, lbl_805758A0, lbl_805758BC);
         fn_803169A0(0, 1, 0, 5);
         GXLoadTexObj(tex0,0);
-        c10 = lbl_80439B68;
-        fn_80386AB4(&c10, 0x80, 0x80, lbl_805758A0, lbl_805758C0);
+        ((void (*)(Color4f,s32,s32,f32,f32))fn_80386AB4)(lbl_80439B68, 0x80, 0x80, lbl_805758A0, lbl_805758C0);
     }
     GXSetViewport(savedView[0], savedView[1], savedView[2], savedView[3], savedView[4], savedView[5]);
     fn_80316BA0(&cull);
@@ -2130,7 +2119,7 @@ if(!M2C_FIELD(arg0,void **,12) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,
 if(!M2C_FIELD(arg0,void **,16) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,144)) flags&=~4096U;
 if(!M2C_FIELD(arg0,void **,24) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,180)) flags&=~8192U;
 if(!M2C_FIELD(arg0,void **,40) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,72)) flags&=~1024U;
-weights=(f32*)((u32)arg2+slot*4);
+weights=(f32*)((u8*)arg2+slot*4);
 m200=flags&512; src16=src*16; dst16=dst*16; m100=flags&256; m800=flags&0x800; dst4=dst*4; src4=src*4; m1000=flags&4096; src8=src*8; dst8=dst*8; m2000=flags&8192;
 off16=0;off4=0;off8=0;
 for(i=0;i<count;i++) {
@@ -2646,7 +2635,6 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     extern const f32 lbl_80575908;
     extern f32 lbl_8057590C, lbl_805758E8;
 #define CP(d, s) {struct {const V4M *p;} ptr; ptr.p = &(s); (d).x=ptr.p->x; (d).y=ptr.p->y; (d).z=ptr.p->z; (d).w=ptr.p->w;}
-    struct { s32 value; u8 *b2; u8 *b1; } out;
     TriVtx tv[3];
     f32 mtx[12];
     V4M a2;
@@ -2667,6 +2655,9 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     s32 k;
     s32 outIdx;
     s32 off;
+    u8 *buf2;
+    u8 *buf1;
+    struct { s32 value; } boff;
     s32 i;
     s32 n;
     s32 cnt;
@@ -2686,8 +2677,8 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     }
     }
     size = cnt * 16;
-    out.b1 = (u8 *)fn_80388CAC(size);
-    out.b2 = (u8 *)fn_80388CAC(size);
+    buf1 = (u8 *)fn_80388CAC(size);
+    buf2 = (u8 *)fn_80388CAC(size);
     cfg = (f32 *)lbl_8056E558;
     col = *(V4M *)&cfg[0x50 / 4];
     s = cfg[0x30 / 4];
@@ -2703,7 +2694,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         col.w = lbl_80439BC8[3];
     }
     f29 = lbl_80575908;
-    out.value = 0;
+    boff.value = 0;
     ((s32 *)mtx)[0] = 0;
     ((s32 *)mtx)[1] = 0;
     ((s32 *)mtx)[5] = 0;
@@ -2786,17 +2777,17 @@ void fn_8038A7F0(void *arg0, void *arg1) {
         s32 j;
         for (j = 0; j < 3; j++) {
             k = (outIdx + j) * 16;
-            fn_8039E5C8((f32 *)(out.b1 + k), (s32)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + tri[j] * 16, s32 *, 0xC) * 0x30, &tv[j].pos.x);
-            fn_8039E750((f32 *)(out.b2 + k), (f32 *)((u8 *)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + tri[j] * 16, s32 *, 0xC) * 0x30), &tv[j].nrm.x);
-            M2C_FIELD(out.b1 + out.value + j * 16, s32 *, 0xC) = tri[j];
+            fn_8039E5C8((f32 *)(buf1 + k), (s32)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + tri[j] * 16, s32 *, 0xC) * 0x30, &tv[j].pos.x);
+            fn_8039E750((f32 *)(buf2 + k), (f32 *)((u8 *)arg1 + M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + tri[j] * 16, s32 *, 0xC) * 0x30), &tv[j].nrm.x);
+            M2C_FIELD(buf1 + boff.value + j * 16, s32 *, 0xC) = tri[j];
         }
         }
         outIdx += 3;
-        out.value += 0x30;
+        boff.value += 0x30;
     }
     M2C_FIELD(arg0, s32 *, 0) = outIdx;
-    M2C_FIELD(arg0, u8 **, 8) = out.b1;
-    M2C_FIELD(arg0, u8 **, 0x14) = out.b2;
+    M2C_FIELD(arg0, u8 **, 8) = buf1;
+    M2C_FIELD(arg0, u8 **, 0x14) = buf2;
 #undef CP
 }
 #pragma pop
@@ -3104,8 +3095,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     extern u8 lbl_8056D908[];
     u16 spA;
     u16 sp8;
-    u32 a;
-    u32 b;
+    u16 a;
+    u16 b;
     s32 i;
     u16 *p;
 
@@ -3114,9 +3105,9 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
             spA = p[1];
-            a = __lhbrx(&spA, 0) & 0xFFFF;
+            a = __lhbrx(&spA, 0);
             sp8 = p[0];
-            b = __lhbrx(&sp8, 0) & 0xFFFF;
+            b = __lhbrx(&sp8, 0);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
@@ -4224,15 +4215,15 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
 #pragma push
 #pragma scheduling 750
 void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
- extern const f32 lbl_80575958, lbl_8057595C;
- Vec8039318C pos;
  f32 *out=(f32 *)arg0; const f32 *a=(const f32 *)arg1, *b=(const f32 *)arg2;
+ extern const f32 lbl_80575958, lbl_8057595C;
  f32 s;
  if(t>lbl_8057595C) t=lbl_8057595C; else if(t<lbl_80575958) t=lbl_80575958;
  s=lbl_8057595C-t;
  for(;count>0;count--,out+=12,a+=12,b+=12) {
  f32 bx=b[4], by=b[5];
  f32 ax=a[4], ay=a[5];
+ Vec8039318C pos;
  f32 x,y,z;
  pos.x=a[0]*s+b[0]*t; pos.y=a[1]*s+b[1]*t; pos.z=a[2]*s+b[2]*t;
  out[0]=pos.x;
@@ -5788,8 +5779,6 @@ if(arg0==0 || arg1==0)return;
 start=(u8*)arg0+0x114;
 count=M2C_FIELD(arg1,s32*,0);
 end=start+count*0x60;
-angle58=M2C_FIELD(arg1,f32*,0x58);
-c58=(f32)(s32)(lbl_80575980*angle58);c5c=(f32)(s32)(lbl_80575980*M2C_FIELD(arg1,f32*,0x5C));
 v4=M2C_FIELD(arg1,f32*,0x4);v8=M2C_FIELD(arg1,f32*,0x8);vc=M2C_FIELD(arg1,f32*,0xc);v10=M2C_FIELD(arg1,f32*,0x10);
 a14=M2C_FIELD(arg1,s32*,0x14);
 v18=M2C_FIELD(arg1,f32*,0x18);v1c=M2C_FIELD(arg1,f32*,0x1c);v20=M2C_FIELD(arg1,f32*,0x20);v24=M2C_FIELD(arg1,f32*,0x24);v28=M2C_FIELD(arg1,f32*,0x28);
@@ -5799,6 +5788,8 @@ v44=M2C_FIELD(arg1,f32*,0x44);v48=M2C_FIELD(arg1,f32*,0x48);v4c=M2C_FIELD(arg1,f
 v60=M2C_FIELD(arg1,f32*,0x60);v64=M2C_FIELD(arg1,f32*,0x64);v68=M2C_FIELD(arg1,f32*,0x68);v6c=M2C_FIELD(arg1,f32*,0x6c);v70=M2C_FIELD(arg1,f32*,0x70);
 a74=M2C_FIELD(arg1,s32*,0x74);a80=M2C_FIELD(arg1,s32*,0x80);a84=M2C_FIELD(arg1,s32*,0x84);
 v9c=M2C_FIELD(arg1,f32*,0x9c);
+angle58=M2C_FIELD(arg1,f32*,0x58);
+c58=(f32)(s32)(lbl_80575980*angle58);c5c=(f32)(s32)(lbl_80575980*M2C_FIELD(arg1,f32*,0x5C));
 InitParticle914D0(arg0,start,end,count,v9c,a84,a80,a74,v70,v6c,v68,v64,v60,c5c,c58,v54,v50,v4c,v48,v44,v40,v3c,v38,v34,v30,a2c,v28,v24,v20,v1c,v18,a14,v10,vc,v8,v4);
 kind=M2C_FIELD(arg1,u32*,0x88);
 amount=M2C_FIELD(arg1,u32*,0x8C);limit=M2C_FIELD(table+0x490,u32*,kind*4);
@@ -7309,7 +7300,6 @@ extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056EAF0[];
 extern u8 lbl_8056FBAC;
 
-    const Data803DB500 *src = &lbl_803DB500;
     TexSetupTable table, defaults;
     TexSetupTriple t80, t40, t20;
     TexSetupContext context;
@@ -7334,7 +7324,7 @@ extern u8 lbl_8056FBAC;
     u8 *temp_r28;
     u8 *temp_r5;
 
-    table=src->table;
+    table=lbl_803DB500.table;
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -7342,11 +7332,11 @@ extern u8 lbl_8056FBAC;
         ctx->coord = fn_80393C0C(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x88));
         ctx->mapping = (u8*)&table + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) * 0xC);
         if (flags==0x80) {
-t80=src->t80;ctx->settings=t80;} else if (flags==0x40) {
-t40=src->t40;ctx->settings=t40;} else if (flags==0x20) {
-t20=src->t20;ctx->settings=t20;} else {
+t80=lbl_803DB500.t80;ctx->settings=t80;} else if (flags==0x40) {
+t40=lbl_803DB500.t40;ctx->settings=t40;} else if (flags==0x20) {
+t20=lbl_803DB500.t20;ctx->settings=t20;} else {
             temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
-            defaults=src->defaults;
+            defaults=lbl_803DB500.defaults;
             ctx->settings=*(TexSetupTriple*)temp_r28;
             if ((s32) arg2 == 0) {
                 ctx->settings.v[2] = 0x3C;
@@ -9707,8 +9697,8 @@ u16 plane1[16],plane2[16];
 u32 tiles4,pixels,y4,x4,row4,group4,bytes;s32 n4;u32 i;s32 offset;
 pixels=width*height;bytes=(tex->bits*pixels)>>3;
 tex->width=width;tex->height=height;tex->unk58=0;
-tex->logw=0;for(widthArg=width-1;widthArg;widthArg=(u32)widthArg>>1)tex->logw++;
-tex->logh=0;for(widthArg=height-1;widthArg;widthArg=(u32)widthArg>>1)tex->logh++;
+tex->logw=0;for(i=width-1;i;i>>=1)tex->logw++;
+tex->logh=0;for(i=height-1;i;i>>=1)tex->logh++;
 if(mip)tex->mips=lbl_803DB680[tex->logw];else tex->mips=1;
 if(data){
 src=(u8*)fn_80388C88();
@@ -9949,7 +9939,6 @@ static inline void Tex2f_8039A08C(f32 s, f32 t) {
 #pragma pop
 #pragma dont_inline on
 void fn_8039A08C(s32 color) {
-#pragma dont_inline on
 M2C_UNK GXSetNumTexGens(u8); M2C_UNK GXSetNumChans(s32); M2C_UNK GXSetNumTevStages(u8);
 M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32);
 M2C_UNK fn_80345F00();
@@ -13255,6 +13244,7 @@ void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
 
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
+#pragma scheduling 750
 void fn_8039F828(f32 *m, const f32 *q) {
     extern f32 lbl_80575BC8;
     extern f32 lbl_80575BCC;
@@ -17605,8 +17595,7 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     VifStateA9C20 s;
     s32 out[9]; u32 colWord,rowWord,maskWord,word;
     const u8 *src; u8 *dst; s32 *values;
-    u32 low,mask;
-    s32 hdr;
+    u32 hdr,low,mask;
     s32 kind,num,valid,more,i,vn,vl,n;
     s32 k,cl;
     VifStateA9C20 *st;
@@ -17703,7 +17692,7 @@ s32 samples,rem,bits,r,q,wl;
 if(cl<0 || (wl=s.wl)<0 || vn<0 || vl<0 || n<0) { bytes=0; goto size_done; }
 if(cl>=wl) samples=n;
 else { q=n/wl; r=n%wl; samples=cl*q; if(r>cl) r=cl; samples+=r; }
-bits=(32>>vl)*samples; bits=(vn+1)*bits; rem=bits%32; if(rem) bits+=32-rem; bytes=bits/8;
+bits=(32>>vl)*samples; bits=(vn+1)*bits; rem=bits%32; if(rem != 0) bits=bits-rem+32; bytes=bits/8;
 size_done:;
 }
 switch(outp[1]){
