@@ -12652,7 +12652,7 @@ M2C_FIELD(arg0,u32*,0x54)&=~2;
 if(M2C_FIELD(arg0,s32*,0x94))fn_801757AC(M2C_FIELD(arg0,s32*,0x94));
 fn_8018609C(M2C_FIELD(arg0,s32*,0x80));
 if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
-if(!lbl_8056FF6C)SetSlotLow8019C804B(M2C_FIELD(lbl_8056FF68,s32*,8),(s32*)lbl_8056FF68,arg3);
+if(!lbl_8056FF6C)SetSlotLow8019C804(arg3,M2C_FIELD(lbl_8056FF68,s32*,8));
 changed=1;
 }
 if(arg7 || (arg4>=0 && arg4!=M2C_FIELD(lbl_8056FF68,s32*,0x204)))fn_801863A4(M2C_FIELD(arg0,void**,0x80),arg4);
