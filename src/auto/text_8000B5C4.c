@@ -26028,10 +26028,6 @@ rotateMinus:fn_800429C0(self,delta,(f32*)((u8*)self+0x60),-0x4000);
 rotateEnd:fn_8004277C(self,(u8*)self+0x60,delta);
 } else M2C_FIELD(self,u32*,0)|=0x40000000;
 }
-#pragma global_optimizer reset
-#pragma opt_propagation reset
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
 
 void fn_80042718(void *arg0, s32 arg1) {
     M2C_UNK fn_8039E338(s32, s32, s32);
