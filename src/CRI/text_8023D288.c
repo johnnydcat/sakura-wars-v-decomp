@@ -10446,11 +10446,6 @@ void fn_8024909C(void);
 void fn_8024909C(void);
 #pragma cplusplus reset
 #pragma opt_common_subs off
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 ReadOld8024909C(volatile s32 *p) { return p[6]; }
-#pragma pop
 void fn_8024909C(void) {
     typedef struct { s32 head; u8 pad[0x14]; s32 value; } Sub;
     M2C_UNK fn_803546C0(s32, s32);
