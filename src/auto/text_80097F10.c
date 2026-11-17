@@ -10,12 +10,6 @@ typedef struct {
     CopyVec3 v;
 } Entry80097F10;
 
-typedef struct {
-    Entry80097F10 e[9];
-    u8 pad[0x4C];
-    CopyVec3 s[8];
-} Blob80097F10;
-
 extern const CopyVec3 lbl_803C9750;
 
 Entry80097F10 lbl_803EAE60[9] = { { { 1 } } };
