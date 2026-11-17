@@ -3959,7 +3959,6 @@ void fn_80324640(void *arg0, struct { u8 pad0[4]; u8 list[4]; } *arg1) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline off
-#pragma scheduling 750
 /* The SDK's fast float-to-u8 cast through the paired-single quantiser (GQR2), as in the SS decomp's OSFastCast.h (CC0). */
 static inline u8 __OSf32tou8(register f32 arg) {
     f32 a;
