@@ -12606,8 +12606,8 @@ s32 fn_801C2B50(void*);
 #pragma inline all
 static inline void StoreSlotLow8019C804(u32 value, s32 offset, u32 lo) {
  extern s32 lbl_8056FF68, lbl_8056FF6C;
- offset=(value+0xB0)*4;
  if (!lbl_8056FF6C) {
+ offset=(value+0xB0)*4;
  value=M2C_FIELD(lbl_8056FF68,u32*,offset);
  if (!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,u32*,offset)=(value&~15)|(lo&15);
  }
