@@ -4892,7 +4892,7 @@ u32 fn_802183B0(u16*,s8*,u32);
 s32 fn_80218330(u16*,u8*,s32);
 extern const char lbl_803CA3C0[];
 #pragma global_optimizer on
-s32 fn_8021FC9C(s32 (*output_fn)(void *, const u16 *, u32), void *output_arg, void *format, void *arg, s32 check) {
+s32 fn_8021FC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 check) {
     extern const u16 lbl_8040C088[];
     extern const char lbl_803CA3C0[];
     u16 pad = ' ';
@@ -4905,8 +4905,8 @@ s32 fn_8021FC9C(s32 (*output_fn)(void *, const u16 *, u32), void *output_arg, vo
     s32 length;
     s32 num_u16s;
     const u16 *wide_lits = lbl_8040C088;
-    s32 total = 0;
-    u16 *format_ptr = (u16 *) format;
+    s32 total;
+    u16 *format_ptr;
     u16 *percent;
     void *__va_arg(va_list, s32);
     const u16 *fn_8021E500(const u16 *, va_list *, wprint_format *);
@@ -4921,19 +4921,19 @@ u32 strlen(s8 *);
     u16 *fn_8021F50C(u16 *, wprint_format *, f64);
     u16 *fn_8021EF90(u16 *, wprint_format *, f64);
 
-    while (*format_ptr != 0) {
+    for (total=0, format_ptr=(u16*)format; *format_ptr != 0;) {
         percent = fn_802207D0(format_ptr, '%');
         if (percent == 0) {
             length = fn_80220720(format_ptr);
             total += length;
-            if (length != 0 && output_fn(output_arg, format_ptr, length) == 0) {
+            if (length != 0 && ((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, format_ptr, length) == 0) {
                 return -1;
             }
             break;
         }
         length = percent - format_ptr;
         total += length;
-        if (length != 0 && output_fn(output_arg, format_ptr, length) == 0) {
+        if (length != 0 && ((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, format_ptr, length) == 0) {
             return -1;
         }
         format_ptr = (u16 *) fn_8021E500(percent, (va_list *) arg, &format_spec);
@@ -5088,7 +5088,7 @@ case 'c': {u16_ptr=buffer;if(format_spec.argument_options==5){buffer[0]=*(s32*)_
         fail:
             length = fn_80220720(percent);
             total += length;
-            if (length != 0 && output_fn(output_arg, percent, length) == 0) {
+            if (length != 0 && ((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, percent, length) == 0) {
                 return -1;
             }
             return total;
@@ -5102,7 +5102,7 @@ case 'c': {u16_ptr=buffer;if(format_spec.argument_options==5){buffer[0]=*(s32*)_
                 pad = ' ';
             }
             if ((*u16_ptr == '+' || *u16_ptr == '-' || *u16_ptr == ' ') && pad == '0') {
-                if (output_fn(output_arg, u16_ptr, 1) == 0) {
+                if (((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, u16_ptr, 1) == 0) {
                     return -1;
                 }
                 u16_ptr++;
@@ -5113,26 +5113,26 @@ case 'c': {u16_ptr=buffer;if(format_spec.argument_options==5){buffer[0]=*(s32*)_
                 if (length < 2) {
                     return -1;
                 }
-                if (output_fn(output_arg, u16_ptr, 2) == 0) {
+                if (((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, u16_ptr, 2) == 0) {
                     return -1;
                 }
                 length -= 2;
                 u16_ptr += 2;
             }
             while (num_u16s < format_spec.field_width) {
-                if (output_fn(output_arg, &pad, 1) == 0) {
+                if (((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, &pad, 1) == 0) {
                     return -1;
                 }
                 num_u16s++;
             }
         }
-        if (length != 0 && output_fn(output_arg, u16_ptr, length) == 0) {
+        if (length != 0 && ((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, u16_ptr, length) == 0) {
             return -1;
         }
         if (format_spec.justification_options == 0) {
             while (num_u16s < format_spec.field_width) {
                 u16 left_pad = ' ';
-                if (output_fn(output_arg, &left_pad, 1) == 0) {
+                if (((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, &left_pad, 1) == 0) {
                     return -1;
                 }
                 num_u16s++;
@@ -5163,7 +5163,7 @@ void fn_80220628(void *arg0, s32 arg1, u32 arg2) {
 }
 
 s32 fn_80220694(u16 *str, u32 max, void *fmt, void *args) {
-    s32 fn_8021FC9C();
+    s32 fn_8021FC9C(void *, void *, void *, void *, s32);
     u32 ctx[3];
     s32 count;
 
