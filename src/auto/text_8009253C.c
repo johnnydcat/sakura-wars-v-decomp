@@ -3,7 +3,7 @@
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
-static inline u32 Gray930F8(u32 g, u32 r, u32 b) {
+static inline u32 Gray930F8(u32 r, u32 b, u32 g) {
  u32 green = (g * 150 + 255) >> 8;
  u32 red = (r * 76 + 255) >> 8;
  u32 blue = (b * 29 + 255) >> 8;
