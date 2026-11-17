@@ -1012,7 +1012,7 @@ extern void (*lbl_804761A4)(void *,s32,s32,s32);
 #pragma pop
 void fn_8026EAF8(void *, u8 *, s32, s32 *);
 extern const u32 lbl_803D1550[8];
-extern u8 lbl_80472390[];
+static u8 lbl_80472390[0x1670];
 extern s32 lbl_80472790[];
 extern s32 lbl_80415778[6];
 
@@ -5475,7 +5475,8 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
 }
 
 #pragma global_optimizer on
-#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
+#pragma opt_lifetimes off
 void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
     u8 *clip;
     s16 *dc;
@@ -5487,6 +5488,7 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
     s32 pitch;
     s32 i;
     u32 a0, b0, a1, b1;
+    s32 ah, bh, am, bm; u32 h, m, l;
 #define AVG_PK(a, b) ((((((a) & 0xFF) + 1) + ((b) & 0xFF)) >> 1 & 0xFF) | (((((b) >> 8 & 0xFF) + (((a) >> 8 & 0xFF) + 1)) << 7 & 0xFF00) | (((((b) >> 16 & 0xFF) + (((a) >> 16 & 0xFF) + 1)) << 15 & 0xFF0000) | ((((b) >> 24) + (((a) >> 24) + 1)) << 23 & 0xFF000000))))
 #define AVG_CL(a, b, d) (clip[((((a) & 0xFF) + 1 + ((b) & 0xFF)) >> 1) + (d)[3]] | ((clip[((((a) >> 8 & 0xFF) + 1 + ((b) >> 8 & 0xFF)) >> 1) + (d)[2]] << 8) | ((clip[((((a) >> 16 & 0xFF) + 1 + ((b) >> 16 & 0xFF)) >> 1) + (d)[1]] << 16) | (clip[((((a) >> 24) + 1 + ((b) >> 24)) >> 1) + (d)[0]] << 24))))
 
@@ -5502,27 +5504,49 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
         if (((u32)dst & 0x1F) == 0) {
             if (arg2 >= 0) {
                 dc += 0x40;
-                for (i = 8; i != 0; i--) {
+                for (i = 0; i != 8; ++i) {
                     a0 = src0[0];
                     b0 = src1[0];
-                    a1 = src0[1];
-                    b1 = src1[1];
+
                     __dcbz(dst, 0);
-                    dst[0] = AVG_PK(a0, b0);
-                    dst[1] = AVG_PK(a1, b1);
+                    ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
+h = ah + 1; m = am + 1; h += bh; m += bm;
+ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
+l = am + 1; l += bm;
+m = ((m << 15) & 0xFF0000) | ((h << 23) & 0xFF000000); h = ah + 1; h += bh; h = ((h << 7) & 0xFF00) | m; l = (l >> 1) & 255;
+dst[0] = l | h;
+                    a0 = src0[1]; b0 = src1[1];
+ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
+h = ah + 1; m = am + 1; h += bh; m += bm;
+ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
+l = am + 1; l += bm;
+m = ((m << 15) & 0xFF0000) | ((h << 23) & 0xFF000000); h = ah + 1; h += bh; h = ((h << 7) & 0xFF00) | m; l = (l >> 1) & 255;
+dst[1] = l | h;
                     src0 += 2;
                     src1 += 2;
                     dst = (u32 *)((u8 *)dst + pitch);
                 }
             } else {
-                for (i = 8; i != 0; i--) {
+                for (i = 0; i != 8; ++i) {
                     a0 = src0[0];
                     b0 = src1[0];
-                    a1 = src0[1];
-                    b1 = src1[1];
+
                     __dcbz(dst, 0);
-                    dst[0] = AVG_CL(a0, b0, dc);
-                    dst[1] = AVG_CL(a1, b1, dc + 4);
+                    ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
+h = ah + 1; m = am + 1; h += bh; m += bm;
+h = clip[(h >> 1) + dc[0]]; m = clip[(m >> 1) + dc[1]];
+ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
+l = am + 1; l += bm;
+m = (m << 16) | (h << 24); h = ah + 1; h += bh; h = clip[(h >> 1) + dc[2]]; l = clip[(l >> 1) + dc[3]]; h = (h << 8) | m;
+dst[0] = l | h;
+                    a0 = src0[1]; b0 = src1[1];
+ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
+h = ah + 1; m = am + 1; h += bh; m += bm;
+h = clip[(h >> 1) + dc[4]]; m = clip[(m >> 1) + dc[5]];
+ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
+l = am + 1; l += bm;
+m = (m << 16) | (h << 24); h = ah + 1; h += bh; h = clip[(h >> 1) + dc[6]]; l = clip[(l >> 1) + dc[7]]; h = (h << 8) | m;
+dst[1] = l | h;
                     src0 += 2;
                     src1 += 2;
                     dc += 8;
@@ -5531,25 +5555,47 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
             }
         } else if (arg2 >= 0) {
             dc += 0x40;
-            for (i = 8; i != 0; i--) {
+            for (i = 0; i != 8; ++i) {
                 a0 = src0[0];
                 b0 = src1[0];
-                a1 = src0[1];
-                b1 = src1[1];
-                dst[0] = AVG_PK(a0, b0);
-                dst[1] = AVG_PK(a1, b1);
+
+                ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
+h = ah + 1; m = am + 1; h += bh; m += bm;
+ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
+l = am + 1; l += bm;
+m = ((m << 15) & 0xFF0000) | ((h << 23) & 0xFF000000); h = ah + 1; h += bh; h = ((h << 7) & 0xFF00) | m; l = (l >> 1) & 255;
+dst[0] = l | h;
+                a0 = src0[1]; b0 = src1[1];
+ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
+h = ah + 1; m = am + 1; h += bh; m += bm;
+ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
+l = am + 1; l += bm;
+m = ((m << 15) & 0xFF0000) | ((h << 23) & 0xFF000000); h = ah + 1; h += bh; h = ((h << 7) & 0xFF00) | m; l = (l >> 1) & 255;
+dst[1] = l | h;
                 src0 += 2;
                 src1 += 2;
                 dst = (u32 *)((u8 *)dst + pitch);
             }
         } else {
-            for (i = 8; i != 0; i--) {
+            for (i = 0; i != 8; ++i) {
                 a0 = src0[0];
                 b0 = src1[0];
-                a1 = src0[1];
-                b1 = src1[1];
-                dst[0] = AVG_CL(a0, b0, dc);
-                dst[1] = AVG_CL(a1, b1, dc + 4);
+
+                ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
+h = ah + 1; m = am + 1; h += bh; m += bm;
+h = clip[(h >> 1) + dc[0]]; m = clip[(m >> 1) + dc[1]];
+ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
+l = am + 1; l += bm;
+m = (m << 16) | (h << 24); h = ah + 1; h += bh; h = clip[(h >> 1) + dc[2]]; l = clip[(l >> 1) + dc[3]]; h = (h << 8) | m;
+dst[0] = l | h;
+                a0 = src0[1]; b0 = src1[1];
+ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
+h = ah + 1; m = am + 1; h += bh; m += bm;
+h = clip[(h >> 1) + dc[4]]; m = clip[(m >> 1) + dc[5]];
+ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
+l = am + 1; l += bm;
+m = (m << 16) | (h << 24); h = ah + 1; h += bh; h = clip[(h >> 1) + dc[6]]; l = clip[(l >> 1) + dc[7]]; h = (h << 8) | m;
+dst[1] = l | h;
                 src0 += 2;
                 src1 += 2;
                 dc += 8;
@@ -5560,8 +5606,9 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
 #undef AVG_PK
 #undef AVG_CL
 }
-#pragma use_lmw_stmw reset
+#pragma opt_lifetimes reset
 #pragma global_optimizer reset
+#pragma opt_lifetimes reset
 
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
@@ -7893,12 +7940,13 @@ scan+=3;raw=*(u8 *)scan;index=(s8)raw;
 continue;
 }
 case 4:case 5:case 6:case 7:
-{ s32 value; s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
+{ s32 extended; s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
 bits<<=1;
 M2C_FIELD(arg1,s32*,0xc)=20;
+ extended=((bits>>13)&127)==0;
  M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
  value=(s8)((bits>>13)&255);
- if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
+ if(extended){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
  M2C_FIELD(arg1,s32*,4)=value;
 scan+=M2C_FIELD(arg1,s32*,0)+1;raw=*(u8 *)scan;index=(s8)raw;
