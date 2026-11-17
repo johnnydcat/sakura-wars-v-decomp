@@ -9862,10 +9862,9 @@ void fn_80256028(void *arg0) {
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
-static inline void Fill56080(void *arg0, s32 mode) {
+static inline void Fill56080(void *arg0, s32 mode, s32 *p) {
     s32 height = M2C_FIELD(arg0, s16 *, 0xC0E);
     s32 width = M2C_FIELD(arg0, s16 *, 0xC0C);
-    s32 *p = (s32 *)((u8 *)arg0 + 0xAA4);
     p[1] = width;
     M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
     p[3] = width;
