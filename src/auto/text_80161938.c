@@ -1009,6 +1009,7 @@ extern "C" void fn_803A12B0(void *, void *, f32);
 extern "C" M2C_UNK fn_803A1240(void *, void *, void *);
 static inline bool IsModelKind3_62FC8(void *actor) { return fn_801CC084(M2C_FIELD(actor, s32 *, 0x94)) == 3; }
 static inline bool IsMode_62FC8(void *actor, s32 m) { return fn_801C113C(actor) == m; }
+static inline u32 ZeroFrom62FC8(const u32 *p) { return *p; }
 
 #pragma push
 #pragma opt_common_subs off
@@ -4431,8 +4432,8 @@ M2C_UNK fn_8039E28C(void *);
 M2C_UNK fn_8039E544(void *, void *);
 M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
 M2C_UNK fn_8039E338(void *, void *, void *);
-u8 *temp_r27;
-void *released;
+void *arg2;
+u8 *temp_r27; void *released;
 ScriptTmp stack354;
 ScriptTmp stack340;
 f32 stack330[4];
@@ -4607,6 +4608,7 @@ struct {u32 n;} firstCount;
 u32 var_r28_u32;
 u8 * var_r23_u8;
 u8 * var_r24_u8;
+arg2 = input2;
 fn_803AD26C(&stack298[0]);
 temp_ret.v = fn_803AD5E0((ScriptPair16D1F8 *)(arg1), 0);
 
@@ -5404,11 +5406,11 @@ M2C_FIELD(arg0, s32 *, 0xB8C) = fn_801CD99C(arg0);
 M2C_FIELD(arg0, f32 *, 0xB90) = fn_801CD9C0(arg0);
 M2C_FIELD(arg0, f32 *, 0xB94) = fn_801CD9C0(arg0);
 M2C_FIELD(arg0, s32 *, 0xB98) = fn_80381544(lbl_805731D0 * fn_801CD9C0(arg0));
-if (input2 == 0) {
+if (arg2 == 0) {
 fn_8000ECA8(lbl_803C0CA8);
 return 1;
 }
-temp_ret_64.v = fn_803AD5E0(input2, 0);
+temp_ret_64.v = fn_803AD5E0(arg2, 0);
 
 
 M2C_FIELD(arg0, s32 *, 0x18) = temp_ret_64.i.lo;
@@ -12903,6 +12905,7 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
     extern const f32 lbl_805731E0;
     extern const f32 lbl_805731E4;
     extern const f32 lbl_805731E8;
+    u32 n[1];
     ScriptWord16D1F8 cC8, cC0, cB8;
     ScriptWord16D1F8 tB0, tA8, tA0, t98, t90, t88, t80, t78, t70, t68, t60, t58, t50;
     ScriptWord16D1F8 t48, t40, t38, t30, t28, t20, t18, t10, t8;
@@ -12913,7 +12916,6 @@ s32 fn_8016D1F8(void *obj, void *arg1) {
     s32 one;
     const u8 *str;
     s32 zero;
-    u32 n[1];
     u32 row;
     struct { u8 *value; } entry;
     u32 m;
