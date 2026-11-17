@@ -8574,6 +8574,8 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus off
 M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #pragma cplusplus reset
+#pragma push
+#pragma global_optimizer off
 M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
@@ -8595,6 +8597,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         state->callbacks[1].fn(state->callbacks[1].arg);
     }
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
