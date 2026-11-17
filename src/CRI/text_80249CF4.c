@@ -6171,7 +6171,11 @@ void fn_80249CF4(void);
 #pragma cplusplus off
 void fn_80249CF4(void);
 #pragma cplusplus reset
-#pragma push
+#pragma global_optimizer off
+#pragma opt_lifetimes on
+#pragma scheduling 750
+#pragma global_optimizer off
+#pragma opt_lifetimes off
 #pragma scheduling 750
 void fn_80249CF4(void) {
     extern f32 lbl_8046C500[];
@@ -6195,7 +6199,12 @@ void fn_80249CF4(void) {
         lbl_8046D500[i] = v;
     }
 }
-#pragma pop
+#pragma global_optimizer reset
+#pragma opt_lifetimes reset
+#pragma scheduling reset
+#pragma opt_lifetimes reset
+#pragma global_optimizer reset
+#pragma scheduling reset
 #pragma pop
 #pragma cplusplus off
 void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2);
@@ -7034,10 +7043,10 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma opt_lifetimes off
 #pragma push
 #pragma opt_lifetimes off
+#pragma opt_lifetimes off
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; s32 inner; s32 outer; s32 stride; s32 skip; s32 extra; u32 *dest; u32 *src; s32 i;
- u32 a,b;
- u32 word;
+ u32 word; u32 b;
  inner=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
  stride=arg0[3]>>2;
  skip=stride*4;
@@ -7045,24 +7054,20 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  for(j=0;j<outer;j++) {
  for(i=0;i<inner;i++) {
  word=*(u32 *)src;
- a=__rlwimi((word>>8)&0xff00,word,0,0,7);
  b=__rlwimi((word<<8)&0xff00,word,16,0,7);
- dest[0]&=a|0x00ff00ff;
+ dest[0]&=__rlwimi((word>>8)&0xff00,word,0,0,7)|0x00ff00ff;
  dest[1]&=b|0x00ff00ff;
  src+=stride; word=*(u32 *)src;
- a=__rlwimi((word>>8)&0xff00,word,0,0,7);
  b=__rlwimi((word<<8)&0xff00,word,16,0,7);
- dest[2]&=a|0x00ff00ff;
+ dest[2]&=__rlwimi((word>>8)&0xff00,word,0,0,7)|0x00ff00ff;
  dest[3]&=b|0x00ff00ff;
  src+=stride; word=*(u32 *)src;
- a=__rlwimi((word>>8)&0xff00,word,0,0,7);
  b=__rlwimi((word<<8)&0xff00,word,16,0,7);
- dest[4]&=a|0x00ff00ff;
+ dest[4]&=__rlwimi((word>>8)&0xff00,word,0,0,7)|0x00ff00ff;
  dest[5]&=b|0x00ff00ff;
  src+=stride; word=*(u32 *)src;
- a=__rlwimi((word>>8)&0xff00,word,0,0,7);
  b=__rlwimi((word<<8)&0xff00,word,16,0,7);
- dest[6]&=a|0x00ff00ff;
+ dest[6]&=__rlwimi((word>>8)&0xff00,word,0,0,7)|0x00ff00ff;
  dest[7]&=b|0x00ff00ff;
  src+=stride;
  src-=skip; src++;
@@ -7071,6 +7076,7 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  src+=skip-inner; dest+=extra*16;
  }
 }
+#pragma opt_lifetimes off
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
@@ -7182,7 +7188,7 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  s32 a[8], b[6];
  s32 b3,b2,b1,b0,a5,a4,a3,a2,a1,a0;
  s32 mode;
- mode = *arg2;
+ mode=*arg2;
  a0=M2C_FIELD(arg0,s32 *,4); a1=M2C_FIELD(arg0,s32 *,0x14); a2=M2C_FIELD(arg0,s32 *,0x24);
  a3=M2C_FIELD(arg0,s32 *,0x10); a4=M2C_FIELD(arg0,s32 *,0x20); a5=M2C_FIELD(arg0,s32 *,0x30);
  b0=M2C_FIELD(arg1,s32 *,4); b1=M2C_FIELD(arg1,s32 *,8); b2=M2C_FIELD(arg1,s32 *,12); b3=M2C_FIELD(arg1,s32 *,16);
