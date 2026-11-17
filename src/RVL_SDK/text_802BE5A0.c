@@ -6,6 +6,8 @@
 static inline u32 ReadButtons802C9010(u32 low, u8 high) { return low | ((u32)high << 8); }
 #pragma pop
 u32 lbl_804A6778[256];
+static u16 lbl_804A6B78_v[12];
+static u8 lbl_804A6B78_e[4];
 u8 lbl_804A6CA0[48] = { 0 };
 void *lbl_804A6CD0[4] = { 0 };
 u8 lbl_804A6CE0[4096] = { 0 };
@@ -1890,9 +1892,8 @@ M2C_UNK memset(void*,s32,s32);
 s32 hi, mid;
 s32 i,sign,b2,b1,b0,base,qpart,spart,hpart;
 s32 predictor,step,delta,remainder,half,quarter;
-s32 size=(count+1)/2;
 f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
-memset(output,0,size);
+memset(output,0,(count+1)/2);
 if(!(flags&1)) {predictor=0;step=127;delta=0;remainder=0;half=0;quarter=0;}
 else {predictor=state[0];step=state[1];delta=state[2];remainder=state[3];half=state[4];quarter=state[5];}
 for(i=0;i<count;i++) {
