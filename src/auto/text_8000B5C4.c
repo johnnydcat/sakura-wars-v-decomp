@@ -8426,6 +8426,7 @@ extern s32 lbl_8043B210[24];
 extern void *lbl_8043B948[4];
 #pragma push
 #pragma dont_inline off
+#pragma always_inline on
 static inline void SetCameraTime80016F70(s32 *time, void **cams) {
     M2C_FIELD(cams[0], f32 *, 0x2C) = (f32) (u32) *time;
     M2C_FIELD(cams[1], f32 *, 0x2C) = (f32) (u32) *time;
