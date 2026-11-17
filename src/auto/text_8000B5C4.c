@@ -26028,6 +26028,10 @@ rotateMinus:fn_800429C0(self,delta,(f32*)((u8*)self+0x60),-0x4000);
 rotateEnd:fn_8004277C(self,(u8*)self+0x60,delta);
 } else M2C_FIELD(self,u32*,0)|=0x40000000;
 }
+#pragma global_optimizer reset
+#pragma opt_propagation reset
+#pragma global_optimizer reset
+#pragma opt_common_subs reset
 
 void fn_80042718(void *arg0, s32 arg1) {
     M2C_UNK fn_8039E338(s32, s32, s32);
@@ -33197,7 +33201,6 @@ void fn_80051A70(void *arg0, void *arg1, f32 farg0) {
     M2C_UNK fn_8039E528(f32 *, void *);
     extern s32 lbl_805709A0;
     u32 v70[4];
-    f32 decoded;
     f32 v60[4];
     f32 v50[4];
     f32 m40[4];
@@ -33239,12 +33242,9 @@ f32 step;
         v70[1] = 0;
         v70[2] = 0;
         v70[3] = 0;
-        decoded = SwapF32PairB_80051A70((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x14));
-        M2C_FIELD(v70, f32 *, 0) = decoded;
-        decoded = SwapF32PairB_80051A70((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x18));
-        M2C_FIELD(v70, f32 *, 4) = decoded;
-        decoded = SwapF32PairB_80051A70((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x1C));
-        M2C_FIELD(v70, f32 *, 8) = decoded;
+        M2C_FIELD(v70, f32 *, 0) = SwapF32Pair_8005F35C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x14));
+        M2C_FIELD(v70, f32 *, 4) = SwapF32Pair_8005F35C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x18));
+        M2C_FIELD(v70, f32 *, 8) = SwapF32Pair_8005F35C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x1C));
         fn_803A11D0(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, void **, 0x54), v70);
     }
     i = M2C_FIELD(arg0, s32 *, 0x8C);
