@@ -997,6 +997,12 @@ static inline void SetVec4YZX_800376C4(f32 *dst, f32 y, f32 z, f32 x, f32 w) {
     dst[3] = w;
 }
 
+static inline void SetVec4WXYZ_800376C4(f32 *dst, f32 w, f32 x, f32 y, f32 z) {
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    dst[3] = w;
+}
 static inline void SetVec4XZY_800376C4(f32 *dst, f32 x, f32 z, f32 y, f32 w) {
     dst[0] = x;
     dst[1] = y;
@@ -12449,7 +12455,6 @@ s32 fn_8001F110(void *arg0, u32 arg1) {
 
 #pragma cplusplus on
 extern "C" s32 fn_8001F974(void *, s32, s32, u32, s32);
-#pragma cplusplus on
 #pragma push
 #pragma scheduling 750
 extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
@@ -12561,8 +12566,6 @@ extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     }
     return 0;
 }
-#pragma pop
-#pragma cplusplus reset
 #pragma cplusplus reset
 
 s32 fn_8001F808(void *arg0, s32 arg1) {
@@ -39756,7 +39759,7 @@ void *fn_80060E50(void *arg0) {
  void fn_8035F194(s32); void fn_8035F18C(s32);
  s32 fn_80061D94(void *,void *,s32,s32);
  M2C_UNK fn_800617C8(void *,s32);
- u32 count; void *end; u32 offset; void *node; void *self;
+ u32 count; register void *end; u32 offset; void *node; void *self;
  s32 old1; s32 old2; void *old; void *result; u32 i; void *group;
  self=arg0;
  old1=fn_8035F198(); fn_8035F194(M2C_FIELD(self,u32*,0xAC)&8);
@@ -40362,14 +40365,12 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     f32 w, z, y, x;
     f32 rw, rz, ry, rx;
     f32 b, c, a;
-    s32 *flag;
     a = M2C_FIELD(arg2, f32 *, 0x60);
     c = M2C_FIELD(arg2, f32 *, 0x68);
     x = -a;
     b = M2C_FIELD(arg2, f32 *, 0x64);
     z = -c;
-    flag = (s32 *)(arg2 + 0x78);
-    *flag = arg1;
+    M2C_FIELD(arg2, s32 *, 0x78) = arg1;
     y = -b;
     w = M2C_FIELD(arg2, f32 *, 0x6C);
     sp8.x = x;
