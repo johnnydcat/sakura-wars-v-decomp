@@ -15985,7 +15985,7 @@ static inline void ResetPlacement80108E04(void *p) {
 }
 /* Slide the actor along +X and re-centre its Y/Z, then mark it dirty. */
 static inline void NudgeActorPos80108E04(void *p) {
-    f32 x, z, y;
+    f32 y, z, x;
     x = M2C_FIELD(p, f32 *, 0xBC) + lbl_80572710;
     z = M2C_FIELD(p, f32 *, 0xC4) + lbl_805726D0;
     y = M2C_FIELD(p, f32 *, 0xC0) + lbl_805726D0;
@@ -16368,7 +16368,7 @@ M2C_FIELD(p,f32*,0xBC)=work.position.x;
 M2C_FIELD(p,f32*,0xC0)=work.position.y;
 M2C_FIELD(p,f32*,0xC4)=work.position.z;
 M2C_FIELD(p,f32*,0xC8)=work.position.w;
-ResetPlacement80108E04(p);
+ResetPlacementValues80108E04(p,0xC000,0);
 }
 p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,3,0);
 if(p && M2C_FIELD(arg0,s32*,0xF4)){
@@ -16381,7 +16381,7 @@ M2C_FIELD(p,f32*,0xBC)=work.position.x;
 M2C_FIELD(p,f32*,0xC0)=work.position.y;
 M2C_FIELD(p,f32*,0xC4)=work.position.z;
 M2C_FIELD(p,f32*,0xC8)=work.position.w;
-ResetPlacement80108E04(p);
+ResetPlacementValues80108E04(p,0xC000,0);
 }
 p=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,6,0);
 if(p && M2C_FIELD(arg0,s32*,0xF8)){
@@ -16394,7 +16394,7 @@ M2C_FIELD(p,f32*,0xBC)=work.position.x;
 M2C_FIELD(p,f32*,0xC0)=work.position.y;
 M2C_FIELD(p,f32*,0xC4)=work.position.z;
 M2C_FIELD(p,f32*,0xC8)=work.position.w;
-ResetPlacement80108E04(p);
+ResetPlacementValues80108E04(p,0xC000,0);
 }
 M2C_FIELD(arg0,s32*,0x3C)=0;
 M2C_FIELD(arg0,s32*,0x34)=8;
