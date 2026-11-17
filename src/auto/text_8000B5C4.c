@@ -1003,6 +1003,16 @@ static inline void SetVec4WZYX_800376C4(f32 *dst, f32 w, f32 z, f32 y, f32 x) {
     dst[3] = w;
 }
 
+static inline void LoadVec3Rev_800376C4(f32 *dst, f32 *s, f32 w) {
+    f32 z = SwapF32Res_80026DE4(&s[2]);
+    f32 y = SwapF32Res_80026DE4(&s[1]);
+    f32 x = SwapF32Res_80026DE4(&s[0]);
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    dst[3] = w;
+}
+
 static inline void SetVec4XZY_800376C4(f32 *dst, f32 x, f32 z, f32 y, f32 w) {
     dst[0] = x;
     dst[1] = y;
@@ -40497,8 +40507,8 @@ s32 fn_8035F214(s32,void *,void *,s32);
 s32 fn_8035F198(void);
 f32 fn_803A10FC(void *,void *);
 extern const f32 lbl_805716F0;
-s32 handle;
 void *owner=arg1;
+s32 handle;
 void *next;
 void *shape=arg0;
 void *p;
@@ -40506,7 +40516,7 @@ void *after;
 void *head=arg3;
 f32 sphere[8];
 Vec4_80048EF0 copy,tmp;
-
+s32 filter;
 handle=M2C_FIELD(owner,s32*,0x30);
 if(!handle) return 0;
 sphere[0]=M2C_FIELD(shape,f32*,0);
@@ -40521,13 +40531,13 @@ return 0;
 }
 if(head) {
 p=head;
-handle=fn_8035F198();
+filter=fn_8035F198();
 while(p) {
 next=M2C_FIELD(p,void**,0x80);
 fn_803A1240(&tmp,shape,p);
 copy=tmp;
 M2C_FIELD(p,f32*,0x74)=fn_803A10FC((u8*)p+0x10,&copy);
-if(handle && !(M2C_FIELD(p,f32*,0x74)>lbl_805716F0)) {
+if(filter && !(M2C_FIELD(p,f32*,0x74)>lbl_805716F0)) {
 if(!M2C_FIELD(p,void**,0x7C)) {
 next=M2C_FIELD(p,void**,0x80);
 if(next) {
