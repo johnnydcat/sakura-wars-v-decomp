@@ -2045,7 +2045,7 @@ void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
     arg0[3] = arg1[3];
 }
 
-#pragma scheduling 7450
+#pragma scheduling 604
 void fn_80388E20(void) {
 f32 pos[4],dir[4],c[4];
 Color4b color;
@@ -7498,13 +7498,11 @@ if(arg0) {
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
-{f32 tx=p[10]; f32 ty=p[11];
- {f32 k19, k4;
-  k4=lbl_8056FBC4; k19=p[19];
-  sy=k4*k19; sx=p[20]*lbl_8056FBC8;
-  ox=lbl_805759B4-(lbl_805759C4-k4/x);
-  oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
- }
+{f32 ty,q20,tx,k8,k19,k4;
+ k4=lbl_8056FBC4; k8=lbl_8056FBC8; k19=p[19]; q20=p[20]; tx=p[10]; ty=p[11];
+ sy=k4*k19; sx=q20*k8;
+ ox=lbl_805759B4-(lbl_805759C4-k4/x);
+ oy=lbl_805759B4-(lbl_805759C4-k8/y);
  x=ty/sx; y=tx/sy;}
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
