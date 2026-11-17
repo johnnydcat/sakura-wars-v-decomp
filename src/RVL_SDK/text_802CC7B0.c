@@ -2798,17 +2798,15 @@ static inline u8 *AllocDevSlotB_802CEA50(u8 *str) {
     M2C_UNK OSRestoreInterrupts(s32);
     void WUD_DEBUGPrint(s32, ...);
     extern u8 lbl_804AA480[1872];
-    u8 *base;
     s32 level;
     u8 *dev;
     u8 *q;
     s32 n;
     level = OSDisableInterrupts();
-    base = lbl_804AA480;
-    if (base[0x6E9] == 0) {
-        q = base; dev = 0;
-        for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = base + 0xE4 + n * 0x60; break; }
-    } else dev = *M2C_FIELD(base, u8 ***, 0x18);
+    if (lbl_804AA480[0x6E9] == 0) {
+        q = lbl_804AA480; dev = 0;
+        for (n = 0; n < 10; q += 0x60, n++) if (q[0x13D] == 0) { WUD_DEBUGPrint((s32)(str + 0x2CC), n); dev = lbl_804AA480 + 0xE4 + n * 0x60; break; }
+    } else dev = *M2C_FIELD(lbl_804AA480, u8 ***, 0x18);
     OSRestoreInterrupts(level);
     return dev;
 }
