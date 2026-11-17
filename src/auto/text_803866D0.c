@@ -1069,6 +1069,7 @@ Color4f lbl_80439B98 = {1.0f, 1.0f, 1.0f, 1.0f};
 Color4f lbl_80439BA8 = {1.0f, 1.0f, 1.0f, 1.0f};
 
 #pragma push
+#pragma opt_lifetimes off
 s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void * __restrict arg4, s32 arg5) {
 M2C_UNK __cvt_fp2unsigned();
 M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32); M2C_UNK GXSetNumTexGens(u8);
@@ -8121,7 +8122,6 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma pool_data on
 #pragma opt_propagation reset
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
-    typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const BlendTblShared lbl_803DB588;
     struct { f32 x, y, z, u, v; u32 c; } vt[4];
     f32 r[4];
@@ -8148,7 +8148,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 noSrc;
     s32 noDst;
     s32 noOp;
-    const BlendTbl *tbl;
+    const BlendTblShared *tbl;
     s32 noCull;
     s32 tex;
     s32 cull;
@@ -8156,7 +8156,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
     s32 dst;
     s32 op;
 
-    tbl = (const BlendTbl *)&lbl_803DB588;
+    tbl = &lbl_803DB588;
     cfg = M2C_FIELD(arg1, u32 *, 8);
     vt[3].z = z;
     vt[2].z = z;
@@ -8200,24 +8200,21 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
             fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            const s32 *row = &tbl->dst[0];
-            v = row[(flags >> 13) & 3];
+            v = tbl->dst[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
                 fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            const s32 *row = &tbl->src[0];
-            v = row[(flags >> 16) & 0xF];
+            v = tbl->src[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
                 fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            const s32 *row = &tbl->op[0];
-            v = row[(flags >> 21) & 3];
+            v = tbl->op[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
                 fn_80392858((s32)arg0, v);
