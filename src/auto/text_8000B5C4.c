@@ -997,12 +997,6 @@ static inline void SetVec4YZX_800376C4(f32 *dst, f32 y, f32 z, f32 x, f32 w) {
     dst[3] = w;
 }
 
-static inline void SetVec4WXYZ_800376C4(f32 *dst, f32 w, f32 x, f32 y, f32 z) {
-    dst[3] = w;
-    dst[2] = z;
-    dst[1] = y;
-    dst[0] = x;
-}
 static inline void SetVec4XZY_800376C4(f32 *dst, f32 x, f32 z, f32 y, f32 w) {
     dst[0] = x;
     dst[1] = y;
@@ -39754,6 +39748,8 @@ static inline void *SavedNode80060E50(void *self, void *group, u32 i) {
 }
 
 #pragma opt_lifetimes off
+#pragma push
+#pragma scheduling 750
 void *fn_80060E50(void *arg0) {
  s32 fn_8035F198(void); s32 fn_8035F190(void);
  void fn_8035F194(s32); void fn_8035F18C(s32);
@@ -39791,7 +39787,7 @@ void *fn_80060E50(void *arg0) {
  }
  fn_8035F194(old1);fn_8035F18C(old2);return 0;
 }
-#pragma opt_lifetimes reset
+#pragma pop
 
 void fn_80061018(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 fn_8006103C(void *, s32);
