@@ -497,6 +497,10 @@ break;
 }
 }
 
+static inline u32 Scale800930(u32 v, u32 w) {
+    return (v * w + 0xFF) >> 8;
+}
+
 #pragma opt_unroll_loops off
 void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
     void *fn_8037EDD0(void *, const void *, u32);
@@ -962,7 +966,8 @@ M2C_FIELD(node,u8*,0x40)|=0x10;
 run:
 stateFlags=M2C_FIELD(arg0,u32*,4)|0xa0000000;
 node=M2C_FIELD(arg0,u8**,0x60);
-M2C_FIELD(arg0,s32*,0x5c)=2;
+type=2;
+M2C_FIELD(arg0,s32*,0x5c)=type;
 M2C_FIELD(arg0,u32*,4)=stateFlags;
 M2C_FIELD(arg0,u8**,0x64)=node;
 #pragma cplusplus on
