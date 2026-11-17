@@ -34864,7 +34864,6 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern void *lbl_803E6AB8[];
     extern const f32 lbl_805715A0;
     s32 count;
-    
     u32 end;
     u32 start;
 #define HDR(off) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u32 *, off)
@@ -40096,19 +40095,6 @@ void fn_80061648(void) {
     M2C_UNK fn_8039E544();
     fn_8039E544();
 }
-
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline Vec4_8003EB0C LoadVec4_8006164C(const void *p) {
-    Vec4_8003EB0C v;
-    v.x = M2C_FIELD(p, f32 *, 0);
-    v.y = M2C_FIELD(p, f32 *, 4);
-    v.z = M2C_FIELD(p, f32 *, 8);
-    v.w = M2C_FIELD(p, f32 *, 0xC);
-    return v;
-}
-#pragma pop
 
 #pragma opt_lifetimes on
 #pragma opt_lifetimes on
