@@ -3146,8 +3146,6 @@ case 8: if(mode==2){ k=FindHBMEntry(lbl_803D8110,18,11); obj=M2C_FIELD((u8*)a0+k
 #pragma always_inline on
 #pragma inline_depth(8)
 #pragma opt_lifetimes off
-#pragma opt_common_subs off
-#pragma scheduling 7400
 #pragma cplusplus off
 void fn_80321BB0(void *arg0, s32 arg1);
 #pragma cplusplus reset
@@ -3337,8 +3335,10 @@ void fn_80322680(s32 arg0,s32 arg1) {
     if(I(0x14)==2 && id!=-1){
     mode=I(0);
     if(mode==0 && id<I(0xC)){
+        s32 nid;
         count=I(0x10);
-        I(0xB8)=id+1;
+        nid=id+1;
+        I(0xB8)=nid;
         index=FindHBMEntryCount(lbl_803D80B0,count,id+4,1);
         I(0x18)=index;HBMStartAnimation(PX(0x2C0));
         HBMNotify((void*)arg0,5);
