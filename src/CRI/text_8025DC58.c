@@ -6040,6 +6040,13 @@ a+=stride; b+=stride; out+=2; if(loop.row==7) out+=16;
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma use_lmw_stmw on
 void fn_80260324(void *arg0) {
  u32 *dst;
  u8 *p;
@@ -6255,7 +6262,7 @@ typedef struct MpvBlkPrm {
 #define NI_STORE2(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; prm->coef[prm->last] = ((((quant - 1) | 1) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last]) + 0x400) >> 11; }
 #define NI_STORE2N(f) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; prm->coef[prm->last] = ((-((quant - 1) | 1)) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
 /* non-intra: quant is materialised in its own register, the forced-odd level lives in val */
-#define NI_STORE3(f, neg) { s32 lq; lq = (f) * prm->qscale; quant = (lq * prm->qmat[prm->last]) >> 4; quant = quant - 1; quant |= 1; if (neg) prm->coef[prm->last] = ((-quant) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; else prm->coef[prm->last] = (quant * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
+#define NI_STORE3(f, neg) { s32 lq; lq = (f) * prm->qscale; tmp = (lq * prm->qmat[prm->last]) >> 4; quant = tmp - 1; quant |= 1; if (neg) prm->coef[prm->last] = ((-quant) * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; else prm->coef[prm->last] = (quant * M2C_FIELD(mpv, s16 **, 0x9B4)[prm->last] + 0x400) >> 11; }
 #define NI_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 NI_STORE_RL();                                                                                   }
 #define IN_COEF_PRM() {                                                                                   scan += prm->run;                                                                                    prm->last = *++scan;                                                                                 IN_STORE_RL();                                                                                   }
 #define IN_COEF_PRM_B() {                                                                                 \
@@ -8366,6 +8373,7 @@ finish:
 
 #pragma push
 #pragma scheduling 750
+#pragma cplusplus on
 extern "C" s32 fn_80267624(void *mpv, MpvBlkPrm *prm) {
     s8 *scan;
     u32 current;
@@ -9065,6 +9073,7 @@ decoded:
     M2C_FIELD(mpv, u32 **, 0x98C) = stream;
     return prm->last;
 }
+#pragma cplusplus reset
 #pragma pop
 
 #pragma cplusplus reset
