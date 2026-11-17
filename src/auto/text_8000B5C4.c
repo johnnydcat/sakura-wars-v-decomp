@@ -30551,6 +30551,7 @@ extern "C" void fn_8004BCA8(void *arg0) {
   i += 1;
  }
 }
+#pragma pop
 #pragma cplusplus reset
 #pragma dont_inline on
 
