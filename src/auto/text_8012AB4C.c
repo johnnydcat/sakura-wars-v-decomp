@@ -1,6 +1,15 @@
 /* Functions from 0x8012AB4C to 0x801497E4, a part of text_800EF448.c cut where an original source file begins (its data is first in its sections). */
 #pragma function_align 4
 #include "common.h"
+typedef struct InitVec8013C420 { u32 v[4]; } InitVec8013C420;
+extern const InitVec8013C420 lbl_803BF5C8[4];
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CopyInitVec8013C420(void *dst, const InitVec8013C420 *src) {
+    *(InitVec8013C420*)dst = *src;
+}
+#pragma pop
 M2C_UNK fn_801C19C8(void *, s32);
 s32 fn_8019F2E8(s32, s32, s32);
 
@@ -14739,7 +14748,6 @@ break;
 }
 }
 }
-#pragma cplusplus reset
 
 s32 fn_8013CAEC(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
@@ -18095,7 +18103,7 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     f32 height, scale;
     u32 flags;
     s32 kind;
-    s32 pointerSwap;
+    u32 pointerSwap;
     s16 tx1, tx2, ty1, ty2;
 
     if (M2C_FIELD(arg1, s8 *, 0x84) == 2) {
@@ -18120,11 +18128,11 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (y1 > y2) swap = 1;
     }
     if (swap) {
-        pointerSwap = *(s32 *)&posB ^ *(s32 *)&posA;
-        *(s32 *)&posA ^= pointerSwap;
+        pointerSwap = *(u32 *)&posB ^ *(u32 *)&posA;
+        *(u32 *)&posA ^= pointerSwap;
+        *(u32 *)&posB = pointerSwap ^ *(u32 *)&posA;
         x2 ^= (x1 ^= x2); x1 = x2 ^ x1;
         y2 ^= (y1 ^= y2); y1 = y2 ^ y1;
-        *(s32 *)&posB = pointerSwap ^ *(s32 *)&posA;
     }
 
     if (M2C_FIELD(arg0, s32 *, 0x7C) == 0) {
