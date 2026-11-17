@@ -419,8 +419,8 @@ static inline void WudPushPtr802C(u8 *p, WudCommand7200 *cmd) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
-    s32 level = OSDisableInterrupts();
     s32 pos, end;
+    s32 level = OSDisableInterrupts();
     if ((u32)(*(s32 *)(p + 0x168) - 1) == (u32)WudQueueCount802C(p)) {
         OSRestoreInterrupts(level);
         return;
