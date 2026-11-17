@@ -8356,7 +8356,6 @@ extern "C" s32 fn_80267624(void *mpv, MpvBlkPrm *prm) {
     s32 tmp;
     u32 next;
     s32 quant;
-    s32 val;
     s32 level;
     s32 run;
     s32 len;
