@@ -12643,7 +12643,12 @@ M2C_FIELD(arg0,u32*,0x54)&=~2;
 if(M2C_FIELD(arg0,s32*,0x94))fn_801757AC(M2C_FIELD(arg0,s32*,0x94));
 fn_8018609C(M2C_FIELD(arg0,s32*,0x80));
 if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
-if(!lbl_8056FF6C)SetSlotLow8019C804(arg3,M2C_FIELD(lbl_8056FF68,s32*,8));
+if(!lbl_8056FF6C){
+s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
+if(!lbl_8056FF6C){
+u32 value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value&~15)|(arg3&15);
+}}
 changed=1;
 }
 if(arg7 || (arg4>=0 && arg4!=M2C_FIELD(lbl_8056FF68,s32*,0x204)))fn_801863A4(M2C_FIELD(arg0,void**,0x80),arg4);
@@ -21616,6 +21621,12 @@ static inline u32 *StageEntryListB_801AD3F0(void *t, u32 count, s32 innerKey) {
     return e ? M2C_FIELD(e, u32 **, 8) : 0;
 }
 static inline s32 StageListIndexOf_801AD3F0(u32 *list, u32 n, u32 key) {
+    s32 i;
+    for (i = 0; i < n; list++, i++) if (key == *list) return i;
+
+    return -1;
+}
+static inline s32 StageListIndexOfKey_801AD3F0(u32 key, u32 *list, u32 n) {
     s32 i;
     for (i = 0; i < n; list++, i++) if (key == *list) return i;
 
@@ -33402,7 +33413,6 @@ extern "C" void fn_801C6F0C(void *arg0) {
     void *found;
     void *res;
     s32 value;
-    u32 cost;
     
 
     {
@@ -33420,7 +33430,7 @@ extern "C" void fn_801C6F0C(void *arg0) {
     res = M2C_FIELD(config, void **, 0x23C);
     {
         s32 *ids = (s32 *)((u8 *)res + 0x28);
-        u32 k;
+        u32 cost, k;
         if (((VtActionSelector*)arg0)->CanSelect(1) != 0) {
             cost = ((VtActionSelector*)arg0)->SelectCost(1);
             if ((u32)value >= cost) {
@@ -33542,15 +33552,17 @@ extern "C" void fn_801C6F0C(void *arg0) {
                     if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), u32 *, 0x328) < (u32)value) {
                         n = (s32)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), u32 *, 0x328);
                     }
-                    cost = (u32)n * ((VtActionSelector*)arg0)->SelectCost(3);
-                    if (n != 0 && (u32)value >= cost) {
-                        void *o = fn_801478F4(M2C_FIELD(arg0, void **, 0x50), 3);
-                        M2C_FIELD(o, s32 *, 0x54) = 0;
-                        M2C_FIELD(o, s32 *, 0x38) = n;
-                        M2C_FIELD(o, s32 *, 0x3C) = M2C_FIELD(found, s32 *, 0);
-                        M2C_FIELD(arg0, s32 *, 0x6C)++;
-                        M2C_FIELD(arg0, s32 *, 0x288) = M2C_FIELD(found, s32 *, 0);
-                        return;
+                    {
+                        u32 cost = (u32)n * ((VtActionSelector*)arg0)->SelectCost(3);
+                        if (n != 0 && (u32)value >= cost) {
+                            void *o = fn_801478F4(M2C_FIELD(arg0, void **, 0x50), 3);
+                            M2C_FIELD(o, s32 *, 0x54) = 0;
+                            M2C_FIELD(o, s32 *, 0x38) = n;
+                            M2C_FIELD(o, s32 *, 0x3C) = M2C_FIELD(found, s32 *, 0);
+                            M2C_FIELD(arg0, s32 *, 0x6C)++;
+                            M2C_FIELD(arg0, s32 *, 0x288) = M2C_FIELD(found, s32 *, 0);
+                            return;
+                        }
                     }
                 }
             }
@@ -33619,15 +33631,17 @@ extern "C" void fn_801C6F0C(void *arg0) {
                 if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), u32 *, 0x328) < (u32)value) {
                     m = (s32)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), u32 *, 0x328);
                 }
-                cost = (u32)m * ((VtActionSelector*)arg0)->SelectCost(3);
-                if (m != 0 && (u32)value >= cost) {
-                    void *o = fn_801478F4(M2C_FIELD(arg0, void **, 0x50), 3);
-                    M2C_FIELD(o, s32 *, 0x54) = 0;
-                    M2C_FIELD(o, s32 *, 0x38) = m;
-                    M2C_FIELD(o, s32 *, 0x3C) = (s32)bestId;
-                    M2C_FIELD(arg0, s32 *, 0x288) = (s32)bestId;
-                    M2C_FIELD(arg0, s32 *, 0x6C)++;
-                    return;
+                {
+                    u32 cost = (u32)m * ((VtActionSelector*)arg0)->SelectCost(3);
+                    if (m != 0 && (u32)value >= cost) {
+                        void *o = fn_801478F4(M2C_FIELD(arg0, void **, 0x50), 3);
+                        M2C_FIELD(o, s32 *, 0x54) = 0;
+                        M2C_FIELD(o, s32 *, 0x38) = m;
+                        M2C_FIELD(o, s32 *, 0x3C) = (s32)bestId;
+                        M2C_FIELD(arg0, s32 *, 0x288) = (s32)bestId;
+                        M2C_FIELD(arg0, s32 *, 0x6C)++;
+                        return;
+                    }
                 }
             }
             for (s32 j = bestIndex; (u32)j < count - 1; j++) {
@@ -33642,6 +33656,7 @@ extern "C" void fn_801C6F0C(void *arg0) {
 block_123:
     {
         u8 *chance = M2C_FIELD(res, u8 **, 0x1C);
+        u32 cost;
         if (((VtActionSelector*)arg0)->CanSelect(7) != 0) {
             cost = ((VtActionSelector*)arg0)->SelectCost(7);
             if ((u32)value >= cost && (u32)fn_8039E1C8(0x64) < (u32)chance[0]) {
@@ -33977,6 +33992,8 @@ extern "C" void fn_801428B4(void *,s16 *,s16 *,void *);
 extern "C" f64 fn_80223EB0(f64);
 extern "C" M2C_UNK fn_80142AF8(s32,s32,s16,s16,M2C_UNK);
 extern "C" M2C_UNK fn_801C8B90(void *);
+#pragma opt_propagation off
+#pragma dont_inline off
 #pragma opt_propagation off
 #pragma dont_inline off
 #pragma opt_propagation off
@@ -34519,7 +34536,7 @@ M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80174E00(query,0);
 id=M2C_FIELD(actor,s32*,0x90);M2C_FIELD(query,s16*,0x80)=id;id=(s16)id;if(M2C_FIELD(query,s16*,0x82)<0)M2C_FIELD(query,s16*,0x82)=id;
-V4_CopyFloats(&sphere.center,(struct V4*)pointArg);radius=M2C_FIELD(actor,f32*,0x264);sphere.radius=radius;
+radius=M2C_FIELD(actor,f32*,0x264);V4_CopyFloats(&sphere.center,(struct V4*)pointArg);sphere.radius=radius;
 *(struct Quat*)query=*(struct Quat*)&sphere.center;M2C_FIELD(query,f32*,16)=sphere.radius;M2C_FIELD(query,s32*,0x40)=0;fn_8006063C(query+0x4C,query);
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 fn_80175364(flags,3);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
