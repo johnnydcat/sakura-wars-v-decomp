@@ -1011,9 +1011,8 @@ static inline void TRKCopyVector(u32 offset) {
     M2C_UNK fn_80224D90(void *, M2C_UNK);
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
     extern u8 gTRKInterruptVectorTable[];
-    const u8 *src = gTRKInterruptVectorTable + offset;
     u8 *dest = fn_802253A4((u8 *) offset);
-    fn_80224EF0((void *) dest, src, 0x100);
+    fn_80224EF0((void *) dest, gTRKInterruptVectorTable + offset, 0x100);
     fn_80224D90((void *) dest, 0x100);
 }
 
