@@ -1530,17 +1530,18 @@ void fn_802BEBD0(void) {
 #pragma global_optimizer off
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
+    typedef struct Ctx802BECB0 { u32 tab[0x100]; u16 key[12]; u8 tail[4]; } Ctx802BECB0;
     extern u32 lbl_804A6778[];
     extern s32 lbl_80570314;
     u8 buf[28];
-    u32 *base=lbl_804A6778;
-    volatile u16 *v = (volatile u16 *)(base + 0x100);
-    volatile u8 *e = (volatile u8 *)(base + 0x106);
+    Ctx802BECB0 *base = (Ctx802BECB0 *)lbl_804A6778;
+    volatile u16 *v = base->key;
+    volatile u8 *e = base->tail;
     u8 *p = buf;
     s32 n;
     u32 crc;
     u32 entry;
-    u16 x0=*(volatile u16 *)((u8 *)base + 0x400);
+    u16 x0=v[0];
     u16 x1=v[3];
     u16 x2=v[6];
     u16 x3=v[9];
@@ -1574,7 +1575,7 @@ s32 fn_802BECB0(void) {
     crc = -1;
  n=28;
     while (--n >= 0) {
-        entry=base[(u8)crc ^ *p++];
+        entry=base->tab[(u8)crc ^ *p++];
         crc >>= 8;
         crc ^= entry;
     }
@@ -1608,7 +1609,7 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();info=&base[0x418];
+ {u32 crc=fn_802BECB0();info=base+0x418;
  if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
@@ -2590,7 +2591,7 @@ if(status!=-1){q2=lbl_804A6CD0[arg0];level=OSDisableInterrupts();id=M2C_FIELD(q2
 }}
 
 #pragma global_optimizer off
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_802C1CB0(s32 arg0,s32 arg1) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
@@ -4202,7 +4203,7 @@ void (*callback)(s32,s32);
 fn_802CC980((s32)lbl_80417CF8);
 level=OSDisableInterrupts();
 if(!M2C_FIELD(p,s32*,0x8DC)) { OSRestoreInterrupts(level);return; }
-M2C_FIELD(p,s32*,0x840)=(s32)((data[3]&2)<<16)>>17;
+M2C_FIELD(p,s32*,0x840)=(s32)((data[3] & 2) << 16) >> 17;
 M2C_FIELD(p,s32*,0x844)=data[3]&1;
 p[0x84D]=(data[3]>>4)&15;
 p[0x84E]=0;
@@ -4704,7 +4705,7 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     void *q;
-    M2C_FIELD(out, u16 *, 0) = ((data[2] << 8) + data[1]) & 0x9F1F;
+    M2C_FIELD(out, u16 *, 0) = ((data[2] << 8) + (data[1] & 0xFF)) & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
     if (M2C_FIELD(p, u32 *, 0x8B8) <= 1) M2C_FIELD(out, s8 *, 0x29) = 0;
     else M2C_FIELD(out, s8 *, 0x29) = -4;
