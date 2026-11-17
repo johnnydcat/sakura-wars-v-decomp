@@ -8415,6 +8415,7 @@ extern "C" s32 fn_80267624(void *mpv, MpvBlkPrm *prm) {
     u32 e16;
     u32 *stream;
     s32 quant;
+    s32 hi;
     {
         u64 *blk = (u64 *) prm->coef;
         blk[0] = 0; blk[1] = 0; blk[2] = 0; blk[3] = 0; blk[4] = 0; blk[5] = 0; blk[6] = 0; blk[7] = 0;
