@@ -1748,7 +1748,6 @@ void fn_8031CB20(void *arg0) {
 #pragma cplusplus off
 Ret8031CBB0 fn_8031CBB0();
 #pragma cplusplus reset
-#pragma dont_inline off
 Ret8031CBB0 fn_8031CBB0(void *arg0) {
  s32 AXFXReverbHiShutdown(void*);
  s32 fn_802C1A10(void);
