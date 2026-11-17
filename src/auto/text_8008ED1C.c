@@ -16,14 +16,14 @@ typedef struct {
     u8 pad[0x7C];
 } Table8008ED1C;
 
-static u8 lbl_803EA488[0x18] = { 1 };
-static Table8008ED1C lbl_803EA4A0 = { { { { 1 } } } };
-static Vec3f lbl_803EA5A8 = { 1.0f, 1.0f, 1.0f };
-static Vec3f lbl_803EA5B4 = { 1.0f, 1.0f, 1.0f };
-static Vec3f lbl_803EA5C0 = { 1.0f, 1.0f, 1.0f };
-static Vec3f lbl_803EA5CC = { 1.0f, 1.0f, 1.0f };
-static Vec3f lbl_803EA5D8 = { 1.0f, 1.0f, 1.0f };
-static Vec3f lbl_803EA5E4 = { 1.0f, 1.0f, 1.0f };
+u8 lbl_803EA488[0x18];
+Table8008ED1C lbl_803EA4A0;
+Vec3f lbl_803EA5A8;
+Vec3f lbl_803EA5B4;
+Vec3f lbl_803EA5C0;
+Vec3f lbl_803EA5CC;
+Vec3f lbl_803EA5D8;
+Vec3f lbl_803EA5E4;
 extern const Vec3f lbl_803C9750;
 
 #pragma use_lmw_stmw on
@@ -33,6 +33,8 @@ extern const Vec3f lbl_803C9750;
 #pragma scheduling 740
 #pragma use_lmw_stmw on
 #pragma scheduling 740
+#pragma scheduling 750
+#pragma use_lmw_stmw on
 #pragma scheduling 750
 void fn_8008ED1C(void) {
 lbl_803EA4A0.entries[0].v = lbl_803EA5A8;
