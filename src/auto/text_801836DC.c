@@ -12601,18 +12601,6 @@ s32 fn_801C2B50(void*);
 #pragma global_optimizer on
 #pragma cplusplus on
 #pragma opt_lifetimes off
-#pragma push
-#pragma dont_inline off
-#pragma inline all
-static inline void StoreSlotLow8019C804(u32 lo, u32 value) {
- extern s32 lbl_8056FF68, lbl_8056FF6C;
- s32 offset;
- if (!lbl_8056FF6C) {
- offset=(value+0xB0)*4;
- value=M2C_FIELD(lbl_8056FF68,u32*,offset);
- if (!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,u32*,offset)=(value&~15)|(lo&15);
- }
-}
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
 extern s32 lbl_8056FF6C;
 s32 changed, reload;
