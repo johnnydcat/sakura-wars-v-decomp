@@ -5894,7 +5894,7 @@ void fn_800AC6A4(void *arg0) {
             }
             v = verts;
             i = 0;
-            for (k = 0; k < nquads; k++) {
+            for (quadIndex = 0; quadIndex < nquads; quadIndex++) {
                 if (j) {
                     fn_800AD88C((s32)(4.0f * (M2C_FIELD(strip, f32 *, 0x48) - M2C_FIELD(strip, f32 *, 0x28))),
                                 (s32)(4.0f * (M2C_FIELD(strip, f32 *, 0x4C) - M2C_FIELD(strip, f32 *, 0x2C))),
