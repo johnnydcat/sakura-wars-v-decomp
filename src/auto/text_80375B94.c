@@ -539,13 +539,6 @@ static inline void SetCollisionVector(CollVec4 *dst, f32 w, f32 z, f32 y, f32 x)
 static inline void CopyCollisionVectorRef(CollVec4 *dst, const CollVec4 *src) { f32 w,z,y,x; x=src->x;y=src->y;z=src->z;w=src->w;dst->x=x;dst->y=y;dst->z=z;dst->w=w; }
 static inline void CopyCollisionVector(CollVec4 *dst, f32 x, f32 y, f32 z, f32 w) { dst->x=x;dst->y=y;dst->z=z;dst->w=w; }
 static inline CollVec4 MakeCollisionVector(f32 x,f32 y,f32 z) { CollVec4 v; extern const f32 lbl_805757B4; v.x=x;v.y=y;v.z=z;v.w=lbl_805757B4;return v; }
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 CollLenXY803855D0(const CollVec4 *v) { return v->x*v->x + v->y*v->y; }
-#pragma pop
 
 typedef struct CollSphere {
     CollVec4 center;
@@ -3574,7 +3567,7 @@ M2C_UNK fn_803A1010(void *,void *);
         f32 f, e, d, c, b, a;
         a=M2C_FIELD(arg0,f32 *,0); b=M2C_FIELD(arg0,f32 *,4); c=M2C_FIELD(arg0,f32 *,8);
         d=M2C_FIELD(arg0,f32 *,16); e=M2C_FIELD(arg0,f32 *,20); f=M2C_FIELD(arg0,f32 *,24);
-        points[6]=f; points[5]=e; points[4]=d; points[2]=c; points[1]=b; points[0]=a;
+        points[0]=a; points[1]=b; points[2]=c; points[4]=d; points[5]=e; points[6]=f;
         }
 block_25:
         if ((s32)arg2 != 0) {
