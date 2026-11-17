@@ -8637,7 +8637,7 @@ Vec4f_ED64 oldpos,out,dir;
 u8 *base;
 struct {void **p;} list;
 u8 *a,*b,*c,*p;
-u32 i;
+s32 i;
 u32 index; void *obj,*table,*entry;
 f32 rate; u32 v3,v2,v1,v0;
 base=lbl_803BC680;
@@ -8678,7 +8678,8 @@ v0=M2C_FIELD(base,u32*,0x180);v1=M2C_FIELD(base,u32*,0x184);v2=M2C_FIELD(base,u3
 list.p=(void**)((u8*)lbl_8056FFBC+0xbb4);
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184))fn_8039E750(&dir,M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184),&dir);
 a=base;b=base+0x60;c=base+0xc0;
-for(base+=0x120,i=0;i<M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);i++){
+base=base+0x120;
+for(i=0;i<M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);i++){
 obj=*list.p;
 oldpos.v[0]=M2C_FIELD(obj,f32*,0xBC);
 oldpos.v[1]=M2C_FIELD(obj,f32*,0xC0);
@@ -15962,6 +15963,16 @@ extern const f32 lbl_80572710;
 extern const f32 lbl_805726D0, lbl_805726DC;
 /* The actor's placement tail: keep the previous rotation, zero the offset and
    mark the transform dirty. */
+static inline void ResetPlacementValues80108E04(void *p, s32 rotation, s32 zero) {
+    u32 a, b;
+    a = M2C_FIELD(p, u32 *, 0xA4) | 0x2000000;
+    b = M2C_FIELD(p, u32 *, 0xB0) | 0x40;
+    M2C_FIELD(p, s32 *, 0xEC) = zero;
+    M2C_FIELD(p, s32 *, 0xF0) = rotation;
+    M2C_FIELD(p, s32 *, 0xF4) = zero;
+    M2C_FIELD(p, u32 *, 0xA4) = a;
+    M2C_FIELD(p, u32 *, 0xB0) = b;
+}
 static inline void ResetPlacement80108E04(void *p) {
     u32 a, b;
     a = M2C_FIELD(p, u32 *, 0xA4) | 0x2000000;
@@ -20050,7 +20061,7 @@ extern "C" void fn_8011052C(void *arg0) {
     extern void *lbl_8056FF40;
     extern void *lbl_8056FFC8;
     extern const f32 lbl_805727B8, lbl_805727BC, lbl_805727C0, lbl_805727C4, lbl_805727C8;
-    void *field88;
+
     s32 pressed;
     f32 dt;
     void *sub;
@@ -20073,6 +20084,7 @@ extern "C" void fn_8011052C(void *arg0) {
     void *table;
     void *entry;
     void *manager;
+    void *field88;
 
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
     case 0: {
