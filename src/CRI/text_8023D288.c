@@ -1208,6 +1208,10 @@ static inline s32 HookCallback_ArgWord(s32 *cb) {
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
 }
+extern "C" static inline s32 HookCallback_ArgRefP(HookCallback *cb) {
+    HookCallback &r = *cb;
+    return r.arg;
+}
 #pragma cplusplus reset
 typedef struct ReportHookBte {
     /* 0x00 */ void (*fn)(s32, void *);
@@ -4657,18 +4661,18 @@ if(!arg2){cb=M2C_FIELD(base,void(**)(s32,u8*,void*),4);msg=lbl_803CD380+0x14E;if
 valid=1;if(M2C_FIELD(arg0,s8*,2)!=1 && M2C_FIELD(arg0,s8*,2)!=0)valid=0;if(!valid)return 0;
 length=M2C_FIELD(arg0,s32*,12);valid2=1;if(length!=0 && length!=10)valid2=0;if(!valid2)return 0;
 if(CriSlotReadingF4B4(base+0x18))return 0;
-if(!arg1){M2C_FIELD(arg0,u8*,2)=1;sub=base+12;sub[4]=1;return 0;}
+if(!arg1){M2C_FIELD(arg0,u8*,2)=1;sub=CriGrpF4B4(base);sub[4]=1;return 0;}
 M2C_FIELD(arg0,s32*,0x20)=0;M2C_FIELD(arg0,s32*,8)=arg2;M2C_FIELD(arg0,s32*,0x24)=arg1;
 slot=base+0x18;
 for(i=0;i<40;i++,slot+=0x64)if((s32)slot[0]==1)fn_8023EDFC(slot);
 block=M2C_FIELD(arg0,s32*,0x10);offset=M2C_FIELD(arg0,s32*,0x1C)*block;
 block=M2C_FIELD(arg0,s32*,0x24)*block;len=M2C_FIELD(arg0,s32*,0x14);
-if(offset+block>len){block=len-offset;if(block<0){M2C_FIELD(arg0,u8*,2)=1;sub=base+12;sub[4]=1;return arg1;}}
+if(offset+block>len){block=len-offset;if(block<0){M2C_FIELD(arg0,u8*,2)=1;sub=CriGrpF4B4(base);sub[4]=1;return arg1;}}
 aligned=(block+31)&~31;DCInvalidateRange((void*)arg2,aligned);
 if(!lbl_80456270[0])result=DVDReadAsyncPrio((u8*)arg0+0x28,arg2,aligned,offset,fn_8023FBA4,2);
 else result=DVDReadPrio((u8*)arg0+0x28,arg2,aligned,offset,2);
 if(!result)return 0;
-M2C_FIELD(arg0,u8*,2)=2;sub=base+12;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
+M2C_FIELD(arg0,u8*,2)=2;sub=CriGrpF4B4(base);sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 }
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
@@ -8469,13 +8473,14 @@ s32 fn_80245058();
 #pragma cplusplus reset
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 7400
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
 MsgHook *h;
-struct HookSlot *slot; s32 i; s32 off; struct HookSlot *base;
+struct HookSlot *slot; s32 i; u32 off; struct HookSlot *base;
 h=(MsgHook *)(void *)&state->report;
 if ((u32)arg0>7) {
  const u8 *msg=lbl_803CE0E0+0x47;
@@ -8486,8 +8491,8 @@ if ((u32)arg0>7) {
  }
  return -1;
 }
-base=state->slots[0]; off=arg0*6;
-for(i=0, slot=base+off;i<6;i++) { if(slot->fn==0) { slot->fn=(s32(*)(s32))arg1; slot->arg=arg2;
+off=(u32)arg0*6; base=state->slots[0];
+for(i=0, slot=off+base;i<6;i++) { if(slot->fn==0) { slot->fn=(s32(*)(s32))arg1; slot->arg=arg2;
     if(arg3) slot->unk8=(s32)arg3; else slot->unk8=(s32)(lbl_803CE0E0+0x6d); break; } slot++; }
 if(i==6) {
  const u8 *msg=lbl_803CE0E0+0x75;
@@ -8500,7 +8505,7 @@ if(i==6) {
 }
 return i;
 }
-#pragma scheduling reset
+#pragma pop
 
 #pragma use_lmw_stmw reset
 
@@ -8899,6 +8904,10 @@ void fn_80245CF0(void);
 #pragma peephole 2
 #pragma peephole 1
 #pragma opt_common_subs off
+#pragma push
+#pragma global_optimizer off
+#pragma opt_common_subs reset
+#pragma scheduling 7400
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
@@ -8921,6 +8930,7 @@ void fn_80245CF0(void) {
     }
     state->unk0++;
 }
+#pragma pop
 #pragma pop
 
 #pragma push
@@ -10789,7 +10799,7 @@ void fn_802494A4(s32 arg0);
 #pragma cplusplus off
 #pragma cplusplus reset
 #pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_802494A4(s32 arg0) {
     void fn_80245CF0(void);
     void fn_80245854(s32, s32);
