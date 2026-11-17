@@ -382,7 +382,7 @@ void fn_801DA690(void *arg0) {
 extern "C" void fn_801DA6D0(void *obj) {
 s32 fn_80095D1C(s32);void fn_800943B0(s32,s32,void*);M2C_UNK fn_8009429C(void*,s32*);
 s32 fn_80096D40(s32,s32,void*);M2C_UNK fn_80096DC8(s32,s32,s32*,s32*);M2C_UNK fn_80096EF0(s32,s32,void*,void*,void*,void*);
-M2C_UNK fn_80096C94(s32);void fn_801DA574(void*);void fn_801DB0DC(void*,s32);void fn_801DB29C(void*,s32);
+M2C_UNK fn_80096C94(s32);void fn_801DA574(void*);void fn_801DB0DC(void *__restrict,s32);void fn_801DB29C(void*,s32);
 void fn_8000CD34(s32,s32,s32);s32 fn_80092B6C(u64);void fn_800BDB64(s32);f32 fn_8039E128(f32);
 extern const char lbl_803C52F8[];extern s32 lbl_8044B870[];
 u8 *strp,*item;s32 i;s32 selected;f32 old;
@@ -452,6 +452,7 @@ M2C_FIELD(obj,u32*,0x4)&=~0x80;{s32 result=M2C_FIELD((u8*)obj+M2C_FIELD(obj,s32*
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 void fn_801DB0DC(void *arg0, s32 arg1) {
     s32 fn_80096D40(s32,s32,void *);
     M2C_UNK fn_80096C94(s32);
@@ -460,10 +461,11 @@ void fn_801DB0DC(void *arg0, s32 arg1) {
     extern s32 lbl_803C52B0[][3];
     extern s32 lbl_8044B870[];
     extern s32 lbl_8056FC10;
+    s32 handle;
     s32 a,b,c,d;
     char *e;
     s32 f,g;
-    s32 index,handle;
+    s32 index;
     char *value;
     u8 *p;
     s32 offset;
@@ -473,7 +475,8 @@ void fn_801DB0DC(void *arg0, s32 arg1) {
     b=1;
     fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x94),void **,0x38),s32 *,0xC),3,&b);
     c=*(s32 *)((u8 *)lbl_8044B870+(M2C_FIELD(arg0,s32 *,0x9C)-1)*12+arg1*4);
-    M2C_FIELD((void *)fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x94),void **,0x38),s32 *,0x1C)),s32 *,0xDC)=fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x94),void **,0x38),s32 *,8),0x102,&c);
+    handle=fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x94),void **,0x38),s32 *,8),0x102,&c);
+    M2C_FIELD((void *)fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x94),void **,0x38),s32 *,0x1C)),s32 *,0xDC)=handle;
     p=arg0;
     for(i=0;i<M2C_FIELD(arg0,s32 *,0x9C);p+=8,i++){
         index=M2C_FIELD(p,s32 *,0xA4);
@@ -491,6 +494,7 @@ void fn_801DB0DC(void *arg0, s32 arg1) {
     g=M2C_FIELD((u8 *)arg0+M2C_FIELD(arg0,s32 *,0xB8)*8,s32 *,0xA4)+1;
     fn_800943B0(handle,0x10021004,&g);
 }
+#pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 
 void fn_801DB29C(void *arg0, s32 arg1) {
