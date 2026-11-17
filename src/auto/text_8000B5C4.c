@@ -30512,8 +30512,6 @@ void fn_8004BC68(void *arg0) {
 
 #pragma dont_inline off
 #pragma cplusplus on
-#pragma push
-#pragma scheduling 602
 extern "C" void fn_8004BCA8(void *arg0) {
  u32 ub;
  f32 vb;
