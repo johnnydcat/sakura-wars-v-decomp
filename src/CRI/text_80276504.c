@@ -6708,7 +6708,7 @@ static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
 #pragma cplusplus off
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3);
 #pragma cplusplus reset
-#pragma scheduling 750
+#pragma scheduling 7400
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     typedef struct {
         u8 p0[0x40]; s32 mode; u8 p1[0x2068 - 0x44]; void *out;
@@ -6726,13 +6726,10 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void *out;
     u8 *ctx;
     Dec *self;
-    s32 hVal, wVal;
 
     self = arg0;
     ctx = (u8 *)arg0 + 0x27f8;
-    hVal = self->h;
-    wVal = self->w;
-    sizeA = FrameSizeRaw_80277C5C(wVal, hVal);
+    sizeA = FrameSizeRaw_80277C5C(self->w, self->h);
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
     arg2=FrameSizeRaw_80277C5C(rawW,rawH);
