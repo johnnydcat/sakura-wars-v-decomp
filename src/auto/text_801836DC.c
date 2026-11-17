@@ -276,6 +276,13 @@ static inline u8 *Motion_Seg(const void *set, u8 index) {
     if (index >= M2C_FIELD(set, u8 *, 8)) return NULL;
     return M2C_FIELD(set, u8 **, 0) + index * 0x28;
 }
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u8 *ActorSoundBase_8018A8E0(void *owner, void *other) {
+    return M2C_FIELD(owner, u8 **, 0x238) + (M2C_FIELD(other, s32 *, 0x94) - 1) * 8;
+}
+#pragma pop
 static inline u8 *Motion_Part(const void *set, u8 index) {
     if (index >= M2C_FIELD(set, u8 *, 9)) return NULL;
     return M2C_FIELD(set, u8 **, 4) + index * 12;
@@ -19330,7 +19337,7 @@ void *fn_801A8EBC(s32 selfArg) {
         } else {
             for (i = 0; i < n.value; list++, i++) {
                 e = *list;
-                if ((u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                if ((u32)(World_TypeOf(e) - 3000) <= 4 && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
                     && group == M2C_FIELD(e, u32 *, 0x454)) {
                     found = e;
                     break;
