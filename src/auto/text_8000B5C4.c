@@ -1003,13 +1003,6 @@ static inline void SetVec4XZY_800376C4(f32 *dst, f32 x, f32 z, f32 y, f32 w) {
     dst[3] = w;
 }
 
-static inline void SetVec4WZYX_800376C4(f32 *dst, f32 w, f32 z, f32 y, f32 x) {
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-    dst[3] = w;
-}
-
 static inline f32 SwapF32v_800376C4(f32 x) {
     f32 v;
     u32 u;
@@ -34868,8 +34861,8 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern void *lbl_803E6AB8[];
     extern const f32 lbl_805715A0;
     s32 count;
-    u32 end;
     u32 raw;
+    u32 end;
     u32 start;
 #define HDR(off) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u32 *, off)
 
@@ -34893,7 +34886,8 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
         M2C_FIELD(arg0, f32 *, 0x4C) = lbl_805715A0;
         M2C_FIELD(arg0, f32 *, 0x58) = lbl_805715A4;
         M2C_FIELD(arg0, f32 *, 0x54) = lbl_805715A4;
-        end = HDR(0x18);
+        raw = HDR(0x18);
+        end = raw;
         start = HDR(0x14);
         if ((s32)SwapU32_80048E44(start) == (s32)SwapU32_80048E44(end)) {
             M2C_FIELD(arg0, s32 *, 0x44) = 4;
