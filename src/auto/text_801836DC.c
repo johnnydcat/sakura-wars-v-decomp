@@ -27,7 +27,7 @@ typedef const void *Arg801C548C;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void SetSlotLow8019C804(s32 id, u32 lo) {
+static inline void SetSlotLow8019C804(u32 lo, s32 id) {
  extern s32 lbl_8056FF6C;
  extern s32 lbl_8056FF68;
  if(!lbl_8056FF6C){
@@ -25984,7 +25984,7 @@ void fn_801B7410(void *arg0) {
     u32 count;
     void **list;
     struct {u8 *value;} elem;
-    u32 n, j, i;
+    u32 n; s32 i, j;
     void *item;
     u8 *other;
     u8 *o;
