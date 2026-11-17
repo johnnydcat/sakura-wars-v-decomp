@@ -10227,8 +10227,8 @@ s32 fn_80287828(void) {
 void fn_80287830(void);
 #pragma cplusplus reset
 #pragma push
-#pragma global_optimizer off
-#pragma peephole on
+#pragma global_optimizer on
+#pragma peephole off
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
