@@ -9813,9 +9813,6 @@ void fn_8028690C(void *arg0, s32 arg1) {
 #pragma push
 #pragma scheduling 7400
 #pragma cplusplus off
-static inline void SetDone_80286914(void *obj) {
-    M2C_FIELD(obj, s32 *, 0x14) = 1;
-}
 void fn_80286914(void *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 #pragma scheduling 750
@@ -9845,11 +9842,10 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     sp10[1] = arg2;
     if (fn_80244A28(sp10, lbl_803D2210, lbl_803D2210 + 5, sp8) == 0) {
         fn_80287F10(temp_r31, 0, 0);
-        goto done;
+    } else {
+        fn_80287F10(temp_r31, sp8[0], sp8[1]);
     }
-    fn_80287F10(temp_r31, sp8[0], sp8[1]);
-done:
-    M2C_FIELD(arg0, s32 *, 0x14) = 1;
+    SetDone_80286914(arg0);
 }
 #pragma pop
 #pragma pop
