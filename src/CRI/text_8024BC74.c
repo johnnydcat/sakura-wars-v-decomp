@@ -9870,8 +9870,8 @@ static inline void Fill56080(void *arg0, s32 mode) {
     height = M2C_FIELD(arg0, s16 *, 0xC0E);
     width = M2C_FIELD(arg0, s16 *, 0xC0C);
     entries.p[1] = width;
-    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
     entries.p[3] = width;
+    M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
     entries.p[5] = height;
     entries.p[7] = height;
     entries.p[9] = height;
