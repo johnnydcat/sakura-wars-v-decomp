@@ -22,8 +22,9 @@ static inline void InitEntry801EDDF0(Entry801EDDF0 *entry, u8 *name, s32 id) {
 #pragma pop
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma push
 #pragma cplusplus on
-#pragma scheduling 7400
+#pragma scheduling 750
 extern "C" void fn_801EDDF0(void) {
     extern u8 lbl_803C66C8[];
     u8 *s = lbl_803C66C8;
