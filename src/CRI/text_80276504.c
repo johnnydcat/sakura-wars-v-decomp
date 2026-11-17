@@ -1,5 +1,14 @@
 /* Functions from 0x80276504 to 0x802813A4, a part of text_8026E0E8.c cut where an original source file begins (its data is first in its sections). */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void ClearRingGap6F54(s16 *ring,s32 start,s32 end) {
+    s32 i;
+    for(i=start+1;i<end;i++) ring[2*(i%64)]=-1;
+}
+#pragma pop
+
 /* This file's .rodata from 0x803D1EE0: the frame rates (x1000) by stream kind, the timecode converters by kind and
    field mode, then the functions' literal constants. */
 typedef void (*CriTimecodeFn)(s32, s32 *, s32 *, s32 *, s32);
@@ -6514,7 +6523,7 @@ extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
 const s32 *fpsTab=tabBase+0xf;
-s32 rate;
+s32 rate=lbl_803D1EE0[index];
 s32 fps;
 
 s32 ticks;
@@ -6525,7 +6534,6 @@ s32 tens;
 const s32 *table;
 fpsTab+=index;
 fps=*fpsTab;
-rate=lbl_803D1EE0[index];
 ticks=(s32)fn_80286634(time,rate*2,90000000);
 frames=ticks>>1;
 frames-=offset;
