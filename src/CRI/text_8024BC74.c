@@ -15,7 +15,6 @@ static inline void InitEntries56080(void *arg0, s32 mode) {
  s32 height;
  s32 width;
  entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
- if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
  height = M2C_FIELD(arg0, s16 *, 0xC0E);
  width = M2C_FIELD(arg0, s16 *, 0xC0C);
  entries.p[1] = width;
