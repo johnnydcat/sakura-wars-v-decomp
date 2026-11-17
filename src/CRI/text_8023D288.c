@@ -4262,29 +4262,14 @@ u8 * fn_8023ED88(void);
 #pragma peephole off
 #pragma peephole off
 #pragma optimization_level 4
-#pragma push
-#pragma global_optimizer on
-#pragma optimization_level 2
-#pragma cplusplus off
-#pragma cplusplus reset
-#pragma cplusplus off
-#pragma cplusplus reset
-#pragma peephole off
-#pragma peephole off
-#pragma peephole off
-#pragma peephole off
-#pragma peephole off
-#pragma peephole off
-#pragma peephole off
-#pragma peephole off
-#pragma optimization_level 4
+#pragma opt_strength_reduction off
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
-    volatile W8023ED88 t;
     W8023ED88 *p;
+    volatile W8023ED88 t;
 
     p = (W8023ED88 *)lbl_804552B8;
     t = *p;
@@ -4296,7 +4281,7 @@ u8 *fn_8023ED88(void) {
     memset((u8 *)p + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
-#pragma pop
+#pragma opt_strength_reduction reset
 #pragma pop
 #pragma push
 #pragma global_optimizer off
@@ -4625,6 +4610,7 @@ s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2);
 #pragma cplusplus off
 s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2);
 #pragma cplusplus reset
+#pragma opt_lifetimes off
 s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2){
 extern u8 lbl_804552B8[],lbl_803CD380[];extern s32 lbl_80456270[];
 M2C_UNK DCInvalidateRange(void*,u32);s32 DVDReadAsyncPrio(void*,s32,s32,s32,void(*)(void),s32);s32 DVDReadPrio(void*,s32,s32,s32,s32);void fn_8023FBA4(void);
@@ -4650,6 +4636,7 @@ else result=DVDReadPrio((u8*)arg0+0x28,arg2,aligned,offset,2);
 if(!result)return 0;
 M2C_FIELD(arg0,u8*,2)=2;sub=base+12;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 }
+#pragma opt_lifetimes reset
  #pragma opt_common_subs reset
  #pragma global_optimizer reset
  #pragma use_lmw_stmw reset
@@ -8320,6 +8307,7 @@ M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_propagation off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern s32 lbl_80460E50[];
@@ -8442,24 +8430,22 @@ s32 fn_80245058();
 #pragma opt_common_subs off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
-HookState *state = &lbl_80460E38;
-struct HookSlot *base;
+HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 i;
-s32 off;
-if ((u32)arg0 > 7) { HookReport(state, lbl_803CE0E0 + 0x47); return -1; }
-base = state->slots[0];
-off = arg0 * 6;
-slot = base + off;
-for (i = 0; i < 6; slot++, i++) {
-if (slot->fn == 0) {
-slot->fn = (s32 (*)(s32))arg1; slot->arg = arg2;
-if (arg3) slot->unk8 = (s32)arg3;
-else slot->unk8 = (s32)(lbl_803CE0E0 + 0x6D);
+s32 remaining;
+if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
+slot=state->slots[0];
+slot+=arg0*6;
+for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
+if(slot->fn==0) {
+slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
+if(arg3) slot->unk8=(s32)arg3;
+else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if (i == 6) { HookReport(state, lbl_803CE0E0 + 0x75); i = -1; }
+if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
 return i;
 }
 #pragma pop
@@ -8877,7 +8863,7 @@ void fn_80245CF0(void);
 #pragma peephole 3
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    register HookState *state = &lbl_80460E38;
+    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
