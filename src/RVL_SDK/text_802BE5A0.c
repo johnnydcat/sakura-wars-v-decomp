@@ -39,7 +39,7 @@ static inline void Flush802B9BA0(void *ptr,u32 size){ DCFlushRange((s32)ptr,size
 #pragma pop
 #pragma push
 #pragma dont_inline off
-static inline s32 WpadAbsDeltaFF50(s32 a,s32 b){return a-b<0 ? b-a : a-b;}
+static inline s32 WpadAbsDeltaFF50(s32 a,s32 b){if(a-b>=0)return a-b;return b-a;}
 static inline s32 WpadThresholdFF50(s32 a,s32 b,s32 limit){s32 delta=a-b;if(delta<0)delta=b-a;return delta>limit;}
 static inline s32 WpadMotionFF50(const void *current,const void *previous,s32 offset,s32 limit) {
 s32 y,x,z;
@@ -2150,7 +2150,7 @@ ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,6),M2C_FIELD(previous,s16*,6))>12;
 f=WpadFilterFF50(state,0,ax|(z|y));
 changed=(u8)(x|f);
 {
-s32 ax, ay, by, bx, cx, cy, dx, dy;
+u32 ax, ay, by, bx, cx, cy, dx, dy;
 ay=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0xa),M2C_FIELD(previous,s16*,0xa))>2;
 ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x8),M2C_FIELD(previous,s16*,0x8))>2;
 bx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x10),M2C_FIELD(previous,s16*,0x10))>2;
@@ -2159,7 +2159,7 @@ cx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x18),M2C_FIELD(previous,s16*,0x18))>
 cy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x1a),M2C_FIELD(previous,s16*,0x1a))>2;
 dx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x20),M2C_FIELD(previous,s16*,0x20))>2;
 dy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x22),M2C_FIELD(previous,s16*,0x22))>2;
-f=WpadFilterFF50(state,1,dy|((dx|(cx|(bx|ax)))|(cy|(by|ay))));
+f=WpadFilterFF50(state,1,dy|((dx|(bx|ax))|((cx|cy)|(by|ay))));
 }
 changed=(u8)(changed|f);
 }
