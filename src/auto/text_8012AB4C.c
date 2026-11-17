@@ -303,10 +303,7 @@ static inline void SetPos8013E914(void *p, f32 x, f32 y, f32 z, f32 w) {
 }
 static inline void AddPos8013E914(void *p, f32 x, f32 y, f32 z) {
     ActorPos8013E914 *a = (ActorPos8013E914 *)p;
-    f32 nx = a->x + x;
-    f32 ny = a->y + y;
-    f32 nz = a->z + z;
-    SetPos8013E914(p, nx, ny, nz, 1.0f);
+    SetPos8013E914(p, a->x + x, a->y + y, a->z + z, 1.0f);
 }
 static inline void SetPosV8013E914(void *p, const f32 *v) {
     M2C_FIELD(p, f32 *, 0xBC) = v[0];
