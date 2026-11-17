@@ -16938,8 +16938,8 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
         var_r0 = (void **)(M2C_FIELD(temp_r4_2,s32*,temp_r3*4));
     }
     M2C_FIELD(arg0,void**,0x238) = var_r0;
-    temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44));
     temp_r3_2 = (u32)(M2C_FIELD(arg4,s32*,0x10));
+    temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44));
     if ((temp_r4_3 == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
         var_r0_2 = (s32)(0);
     } else {
@@ -21727,8 +21727,8 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
     }
     case 0xA: {
         void *sys, *tbl;
-        s32 stage, idx2, idx1;
-        u32 n2, n1;
+        s32 stage, idx1, idx2;
+        u32 n1, n2;
         s32 ctx;
         if (M2C_FIELD(arg0, void **, 0x140) == NULL) break;
         sys = lbl_8056FFBC;
@@ -26011,6 +26011,7 @@ void fn_801B7410(void *arg0) {
         fn_8036EEEC(ctx, mtx, &box, &box);
     }
     n = 0;
+    ctx = 0;
     for (i = 0; i < count; list++, i++) {
         item = *list;
         #pragma cplusplus on
@@ -26047,7 +26048,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
             M2C_FIELD(elem.value, s32 *, 0x38) = M2C_FIELD(elem.value, s32 *, 0x18);
             M2C_FIELD(elem.value, s32 *, 0x3C) = M2C_FIELD(elem.value, s32 *, 0x1C);
             M2C_FIELD(elem.value, s32 *, 0x40) = M2C_FIELD(elem.value, s32 *, 0x20);
-            M2C_FIELD(elem.value, s32 *, 0x50) = 0;
+            M2C_FIELD(elem.value, s32 *, 0x50) = ctx;
             elem.value += 0x54;
         }
     }
@@ -34033,10 +34034,8 @@ f32 radius,f;
 s16 dx,dy;
 s32 wrap;
 u8 i;
-s16 nx;
-s32 y;
-s16 ny,e;
-s32 x;
+s16 nx,ny,e;
+s32 x,y;
 s32 best;
 mgr=M2C_FIELD(lbl_8056FFBC,void **,0x68);
 old=M2C_FIELD(mgr,s32 *,0x3B4);
