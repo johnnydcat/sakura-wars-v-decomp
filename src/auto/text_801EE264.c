@@ -67,18 +67,7 @@ typedef struct AnimEntry7708 { f32 scale; f32 a[4]; f32 b[4]; f32 pos[3]; } Anim
 typedef struct AnimVec4_7708 { f32 x, y, z, w; } AnimVec4_7708;
 typedef struct AnimVec3_7708 { f32 x, y, z; } AnimVec3_7708;
 typedef struct AnimRow7708 { f32 scale; AnimVec4_7708 a; AnimVec4_7708 b; AnimVec3_7708 pos; } AnimRow7708;
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CopyAnimEntry7708(u32 scale, AnimEntry7708 *d, const AnimEntry7708 *s) {
- *(AnimVec4_7708 *)d->a=*(const AnimVec4_7708 *)s->a;
- *(u32 *)&d->scale=scale;
- *(AnimVec4_7708 *)d->b=*(const AnimVec4_7708 *)s->b;
- *(AnimVec3_7708 *)d->pos=*(const AnimVec3_7708 *)s->pos;
-}
-#pragma pop
+
 extern u8 lbl_803C6C70[];
 extern u8 lbl_803C6C84[];
 extern u8 lbl_803C6C98[];
@@ -4467,8 +4456,9 @@ void fn_801F6F5C(void *arg0, s32 arg1) {
 
 #pragma global_optimizer off
 #pragma fp_contract off
-#pragma scheduling on
+#pragma scheduling 750
 #pragma opt_propagation off
+#pragma inline all
 void fn_801F7020(void *arg0, void *arg1) {
     s32 fn_801E7A80(s32);
     s32 fn_801E7ABC(s32);
@@ -4483,7 +4473,7 @@ void fn_801F7020(void *arg0, void *arg1) {
     M2C_UNK fn_80369EA0(s32, s32, s32);
     extern const AnimEntry7708 lbl_803C7708[];
     extern const f32 lbl_8057448C, lbl_8057456C, lbl_80574570, lbl_80574574;
-    AnimEntry7708 d;
+    AnimRow7708 d;
     f32 params[8];
     f32 pos[4];
     f32 sp10[4];
@@ -4496,13 +4486,13 @@ void fn_801F7020(void *arg0, void *arg1) {
  f32 az,ay,ax,aw,bz,by,bx,bw;
 
     i = fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34));
-    *(AnimVec4_7708 *)d.a=*(const AnimVec4_7708 *)lbl_803C7708[i].a;
+    *(AnimVec4_7708 *)&d.a.x=*(const AnimVec4_7708 *)lbl_803C7708[i].a;
     *(u32 *)&d.scale=*(const u32 *)&lbl_803C7708[i].scale;
-    *(AnimVec4_7708 *)d.b=*(const AnimVec4_7708 *)lbl_803C7708[i].b;
-    *(AnimVec3_7708 *)d.pos=*(const AnimVec3_7708 *)lbl_803C7708[i].pos;
+    *(AnimVec4_7708 *)&d.b.x=*(const AnimVec4_7708 *)lbl_803C7708[i].b;
+    *(AnimVec3_7708 *)&d.pos.x=*(const AnimVec3_7708 *)lbl_803C7708[i].pos;
     r31 = 1;
-    bx=d.b[0]; by=d.b[1]; bz=d.b[2]; bw=d.b[3];
-    ax=d.a[0]; ay=d.a[1]; az=d.a[2]; aw=d.a[3];
+    bx=d.b.x; by=d.b.y; bz=d.b.z; bw=d.b.w;
+    ax=d.a.x; ay=d.a.y; az=d.a.z; aw=d.a.w;
     params[7] = aw;
     f31 = d.scale;
     params[4] = ax;
@@ -4531,7 +4521,7 @@ void fn_801F7020(void *arg0, void *arg1) {
             f31 = lbl_8057448C;
         }
     } else {
-        pz=d.pos[2]; py=d.pos[1]; px=d.pos[0];
+        pz=d.pos.z; py=d.pos.y; px=d.pos.x;
         pos[0]=px; pos[1]=py; pos[2]=pz;
         pos[3] = lbl_8057448C;
     }
@@ -4548,6 +4538,7 @@ void fn_801F7020(void *arg0, void *arg1) {
         fn_80369EA0(M2C_FIELD(arg1, s32 *, 0x180), 0, handle);
     }
 }
+#pragma inline reset
 #pragma opt_propagation reset
 #pragma scheduling reset
 #pragma fp_contract reset
