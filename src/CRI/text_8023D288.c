@@ -1213,6 +1213,14 @@ typedef struct ReportHookBte {
     /* 0x00 */ void (*fn)(s32, void *);
     /* 0x04 */ s32 arg;
 } ReportHookBte;
+typedef struct HookArgBase0 {
+    u8 pad[0x10];
+    HookCallback cb[1];
+} HookArgBase0;
+typedef struct HookArgBase1 {
+    u8 pad[0x18];
+    HookCallback cb[1];
+} HookArgBase1;
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
     /* 0x04 */ volatile s32 depth;
