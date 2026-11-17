@@ -2045,7 +2045,7 @@ void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
     arg0[3] = arg1[3];
 }
 
-#pragma scheduling 604
+#pragma scheduling 750
 void fn_80388E20(void) {
 f32 pos[4],dir[4],c[4];
 Color4b color;
