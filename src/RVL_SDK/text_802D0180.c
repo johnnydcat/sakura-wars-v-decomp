@@ -2081,7 +2081,7 @@ void fn_802D0BC0(void) {
  u32 lo, hi, lo2, hi2;
 
     WUD_DEBUGPrint((s32)(lbl_80419158 + 0x938));
-    t = lbl_80419240;
+    t = lbl_80419158 + 0xE8;
     
  lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
  lo = (lo2 << 8) + t[1]; hi = (hi2 << 8) + t[5];
@@ -2567,7 +2567,8 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_804AA480[1872];
     extern u8 lbl_805703D4;
 
-    u8 *str, *p;
+    register u8 *str = lbl_80419158;
+    register u8 *p = lbl_804AA480;
     u8 *data = arg1;
     u8 *q;
     u8 *dev;
@@ -2579,8 +2580,6 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     u32 status;
     u8 tmp[6];
 
-    str = lbl_80419158;
-    p = lbl_804AA480;
     WUD_DEBUGPrint((s32) (str + 0xa7c));
     switch (arg0) {
     case 0:
