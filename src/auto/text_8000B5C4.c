@@ -723,15 +723,6 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
     return pair[1];
 }
 
-#pragma push
-#pragma inline all
-static inline void ReadPosition_80051A70(f32 *src, u32 *out) {
-    out[0]=0; out[1]=0; out[2]=0; out[3]=0;
-    ((f32 *)out)[0]=SwapF32Pair_8005F35C(src+5);
-    ((f32 *)out)[1]=SwapF32Pair_8005F35C(src+6);
-    ((f32 *)out)[2]=SwapF32Pair_8005F35C(src+7);
-}
-#pragma pop
 
 static inline f32 SwapF32Res_80026DE4(f32 *p) {
     f32 v;
@@ -33068,6 +33059,7 @@ s32 fn_80051528(void) {
 void fn_80051530(void *arg0) {
 void fn_800537EC(void *); s32 fn_80053948(void *); s32 fn_800539CC(void *);
 s32 fn_8037D2CC(s32,s32,s32); f32 fn_80381560(s32);
+extern const f32 lbl_805714E8;
 u32 offset; f32 *values; f32 *previous;
 void *initial;void *data; struct {void *p;} typeData; void *tail;
 f32 *p;
@@ -33131,7 +33123,7 @@ M2C_FIELD(arg0,s32*,0x4C)=fn_8037D2CC(lbl_8056FDA0,20,0);
 M2C_FIELD(arg0,s32*,0x54)=fn_8037D2CC(lbl_8056FDA0,M2C_FIELD(arg0,s32*,0x88)*16,0);
 if(!fn_80053948(arg0))goto fail;
 if(!M2C_FIELD(arg0,void**,0x4C))goto fail;
-M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),f32*,0)=0.0f;
+M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),f32*,0)=lbl_805714E8;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),f32*,4)=lbl_805714EC/fn_80381560(M2C_FIELD(arg0,s32*,0x88));
 for(i=2,offset=8;i<M2C_FIELD(arg0,s32*,0x88);i++,offset+=4){
 values=M2C_FIELD(arg0,f32**,0x4C);
@@ -33149,7 +33141,7 @@ count=SwapU32_80048E44(M2C_FIELD(trackData,u32*,0));
 for(trackIndex=0;trackIndex<count;trackIndex++){
 p=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4)[trackIndex],f32**,4);
 frameTime=ReadSwapF32(p);
-if(frameTime<0.0f)goto fail;
+if(frameTime<lbl_805714E8)goto fail;
 frameTime=ReadSwapF32(p);
 M2C_FIELD(arg0,f32*,0xA4)+=frameTime;
 }
