@@ -711,8 +711,8 @@ static inline void *GetTableEntry40C68(void *list, u32 index) {
 
 static inline void *GetTableEntryAt40C68(void *list, s32 *ids, s32 n) {
     void **table = M2C_FIELD(list, void ***, 0x38);
-    s32 * __restrict slot = &ids[n + 2];
-    u32 index = *slot;
+    s32 * __restrict slot = &ids[n];
+    u32 index = slot[2];
     if (table == NULL || index >= M2C_FIELD(list, u32 *, 0x3C)) {
         return NULL;
     }
