@@ -2040,10 +2040,10 @@ void fn_802D09A0(s32 arg0) {
  void fn_802D0620(void);
  extern u8 lbl_80419158[];
  extern s32 lbl_805703C8,lbl_805703D0,lbl_805703CC;
+ struct {s32 value;} index;
  u8 *base=lbl_80419158;
  u8 msg[256];
  u8 n;
- struct {s32 value;} index;
  WUD_DEBUGPrint((s32)(base+0x8F8));
  if(arg0) {
   n=(u32)lbl_805703D0<251?(u32)lbl_805703D0:251;
@@ -2074,7 +2074,6 @@ void fn_802D0BC0(void) {
     void fn_802D0B60(void);
     void BTM_VendorSpecificCommand(u16, u8, void *, void (*)(void));
     extern u8 lbl_80419158[];
-    extern u8 lbl_80419240[8];
     extern s32 __OSInIPL;
     extern u8 lbl_805703B4;
     extern s32 lbl_805703C8;
@@ -2083,7 +2082,7 @@ void fn_802D0BC0(void) {
  u32 lo, hi, lo2, hi2;
 
     WUD_DEBUGPrint((s32)(lbl_80419158 + 0x938));
-    t = lbl_80419240;
+    t = lbl_80419158 + 0xE8;
     
  lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
  lo = (lo2 << 8) + t[1]; hi = (hi2 << 8) + t[5];
@@ -2546,7 +2545,7 @@ void fn_802D1B90(s32 arg0) {
 #pragma pool_data on
 #pragma pool_data on
 #pragma pool_data on
-#pragma pool_data on
+#pragma scheduling 750
 void fn_802D1BD0(u32 arg0, u8 *arg1) {
     void WUD_DEBUGPrint(s32, ...);
     s32 OSDisableInterrupts(void);
@@ -2569,7 +2568,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_804AA480[1872];
     extern u8 lbl_805703D4;
 
-    u8 *str = (u8 *)(u32)lbl_80419158;
+    u8 *str;
     u8 *p = &lbl_804AA480[0];
     u8 *data = arg1;
     u8 *q;
@@ -2582,6 +2581,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     u32 status;
     u8 tmp[6];
 
+    str = lbl_80419158;
     WUD_DEBUGPrint((s32) (str + 0xa7c));
     switch (arg0) {
     case 0:
@@ -2709,7 +2709,7 @@ reject5:
 #pragma global_optimizer reset
 #pragma optimization_level reset
 }
-#pragma pool_data off
+#pragma scheduling reset
 void fn_802D2130(s32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_805703D6, lbl_805703D7;
     void WUD_DEBUGPrint(s32, ...);
