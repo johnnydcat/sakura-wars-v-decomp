@@ -8321,16 +8321,21 @@ finish:
 
 #pragma use_lmw_stmw on
 extern "C" s32 fn_80267624(void *mpv, MpvBlkPrm *prm) {
-    u32 *stream;
-    u32 current;
-    u32 next;
-    s32 count;
-    u32 bits;
-    s32 index, quant, level, len, run, tmp;
-    u32 top;
     s8 *scan;
+    u32 current;
+    s32 index;
+    s32 tmp;
+    u32 next;
+    s32 quant;
+    s32 level;
+    s32 run;
+    s32 len;
+    s32 count;
+    u32 top;
+    u32 bits;
     u32 entry;
     u32 e16;
+    u32 *stream;
     {
         u64 *blk = (u64 *) prm->coef;
         blk[0] = 0; blk[1] = 0; blk[2] = 0; blk[3] = 0; blk[4] = 0; blk[5] = 0; blk[6] = 0; blk[7] = 0;
