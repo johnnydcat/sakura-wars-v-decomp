@@ -1280,12 +1280,6 @@ void fn_8031B710(const HBMSource8031 *arg0);
 #pragma opt_common_subs reset
 void fn_8031B830(void);
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-#pragma global_optimizer off
-static inline f32 HBMFloatFromDouble(f64 value) { return (f32)value; }
-#pragma pop
 typedef void Ret8031CBB0;
 
 
@@ -1754,7 +1748,7 @@ void fn_8031CB20(void *arg0) {
 #pragma cplusplus off
 Ret8031CBB0 fn_8031CBB0();
 #pragma cplusplus reset
-#pragma optimization_level 3
+#pragma dont_inline off
 Ret8031CBB0 fn_8031CBB0(void *arg0) {
  s32 AXFXReverbHiShutdown(void*);
  s32 fn_802C1A10(void);
@@ -1784,7 +1778,7 @@ Ret8031CBB0 fn_8031CBB0(void *arg0) {
    u8 flag;
   f32 f30,f31,q;
   f32 fd;
-  double d;
+  struct { double value; } d;
  s=lbl_80422F60+0x58;
  t=lbl_803D80A8;
  if(M2C_FIELD(arg0,u8*,0x94)==0){
@@ -1840,8 +1834,8 @@ Ret8031CBB0 fn_8031CBB0(void *arg0) {
   fd=-1000.0f;
   owner=(u8*)arg0;
   loc.sc[0]=fd;
-  d=fd;
-  f30=(f32)d;
+  d.value=fd;
+  f30=(f32)d.value;
   f31=0.0f;
   loc.sc[1]=loc.sc[0];
   for(i=0;i<4;i++){
@@ -1901,7 +1895,6 @@ Ret8031CBB0 fn_8031CBB0(void *arg0) {
    M2C_FIELD(arg0,s32*,0x458)=(s32)q;
  }
 }
-#pragma optimization_level reset
 #pragma pop
 
 void fn_802C52D0(s32, f32);
