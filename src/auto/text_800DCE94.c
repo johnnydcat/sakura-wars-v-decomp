@@ -8731,6 +8731,7 @@ void fn_800E597C(void *arg0) {
         break;
     }
 }
+#pragma scheduling reset
 #pragma pop
 #pragma use_lmw_stmw reset
 
