@@ -1571,24 +1571,6 @@ return 1;
 
 extern f32 lbl_805754AC;
 #pragma global_optimizer on
-static inline Vec2D690 TransformDpd8033E9F0(KPadDpd8033E9F0 *kp, Vec2D690 *work) {
-Vec2D690 pos;
-        f32 ty, tx, cy, cx, hy, hx, sx, sy;
-        f32 dx=kp->dpd_hori.x, dy=kp->dpd_hori.y, ax=kp->accHori.x, ay=kp->accHori.y;
-        hx = dx * ax + dy * ay;
-        hy = -dy * ax + dx * ay;
-        cx = 0.5f * (kp->obj[0].x + kp->obj[1].x);
-        cy = 0.5f * (kp->obj[0].y + kp->obj[1].y);
-        ty = hy * cx + hx * cy;
-        tx = hx * cx - hy * cy;
-        work->x = kp->scale * (kp->center.x - tx);
-        work->y = kp->scale * (kp->center.y - ty);
-        sy=kp->accXY.y; sx=kp->accXY.x;
-        pos.x = -sy * work->x + sx * work->y;
-        pos.y = -sx * work->x - sy * work->y;
-return pos;
-}
-
 void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     Vec2D690 pos, vec;
     f32 f, vlen;
