@@ -210,9 +210,10 @@ void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     extern void (*lbl_80570048)(s32);
     extern u8 lbl_80570050;
     s32 level;
+    void (*cb)(s32) = arg1;
 
     level = OSDisableInterrupts();
-    lbl_80570048 = arg1;
+    lbl_80570048 = cb;
     *arg0 = &lbl_80570050;
     fn_80214E88();
     OSRestoreInterrupts(level);
@@ -294,13 +295,15 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
     s32 level;
+    s32 zero;
     s32 arg;
 
     level = OSDisableInterrupts();
-    arg = level;
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *)arg0, (arg1 + 3) & ~3);
-    lbl_80570058 = 0;
-    lbl_80570050 = 0;
+    zero = 0;
+    arg = level;
+    lbl_80570058 = zero;
+    lbl_80570050 = zero;
     OSRestoreInterrupts(arg);
     return 0;
 }
@@ -361,7 +364,7 @@ void fn_80214B9C(void) {
 
 }
 
-#pragma scheduling 7400
+#pragma scheduling 602
 #pragma opt_propagation on
 s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
     u32 v;
@@ -569,8 +572,8 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     }
     while (arg2 > 0) {
         data = *src;
-        err |= fn_80214BA0(&data, 4, 1) == 0;
         src++;
+        err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
         arg2 -= 4;
