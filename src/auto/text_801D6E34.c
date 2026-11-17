@@ -101,7 +101,7 @@ typedef struct Table801D8390 {
     s32 closeB[3];
 } Table801D8390;
 
-extern const Table801D8390 lbl_803C5170;
+extern const s32 lbl_803C5170[];
 
 void *fn_801D6E34(void *arg0, void *owner) {
     void fn_801D6EE4(void *);
