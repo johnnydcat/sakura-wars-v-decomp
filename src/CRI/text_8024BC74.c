@@ -11803,7 +11803,6 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2);
 #pragma cplusplus reset
 #pragma push
 #pragma scheduling 750
-#pragma opt_lifetimes off
 s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     s32 fn_802573D0(u8 *);
     s32 fn_80259508(void *, u8 *, s32);
