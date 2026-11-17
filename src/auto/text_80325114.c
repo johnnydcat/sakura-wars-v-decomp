@@ -1125,15 +1125,15 @@ extern "C" void fn_80326CB0(void *arg0, s32 arg1) {
 #pragma global_optimizer reset
 extern "C" s32 MEMAllocFromAllocator(s32,s32);
 extern "C" void *fn_8032A2D0(void *,void *);
-extern "C" void *fn_8032B2C0(void *,void *,void *);
-extern "C" void *fn_8032B880(void *,void *,void *);
-extern "C" void *fn_8032CCD0(void *,void *,void *);
-extern "C" void *fn_80324FA0(void *,void *,void *);
+extern "C" void *fn_8032B2C0(void *,void *,Resource80326);
+extern "C" void *fn_8032B880(void *,void *,Resource80326);
+extern "C" void *fn_8032CCD0(void *,void *,Resource80326);
+extern "C" void *fn_80324FA0(void *,void *,Resource80326);
 static inline void *New80326A(void *arg1) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,arg1);return p;}return 0; }
-static inline void *New80326B(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&r);return p;}return 0; }
-static inline void *New80326C(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&r);return p;}return 0; }
-static inline void *New80326D(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&r);return p;}return 0; }
-static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&r);return p;}return 0; }
+static inline void *New80326B(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,r);return p;}return 0; }
+static inline void *New80326C(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,r);return p;}return 0; }
+static inline void *New80326D(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,r);return p;}return 0; }
+static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)MEMAllocFromAllocator(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,r);return p;}return 0; }
 #pragma opt_common_subs reset
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2)
 {
