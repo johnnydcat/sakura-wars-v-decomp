@@ -4437,6 +4437,7 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  }
 }
 }
+#pragma opt_propagation reset
 #pragma dont_inline reset
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
