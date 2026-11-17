@@ -716,14 +716,14 @@ s32 stereo;
 
 static inline void VIAdjustConfigureBA30(u16 xOrigin,u16 width,u16 active) {
 extern s16 lbl_8057026C,lbl_8057026E;
-s32 limit,bottom,parity,y,maxX,x,adjustedY,fieldMode,top; struct {s32 value;} divisor;
+s32 limit,bottom,parity,divisor,y,maxX,x,adjustedY,fieldMode,top;
 u16 ph,py; s16 yo;
  x=(s16)xOrigin+lbl_8057026C;
  maxX=720-width;
  maxX=x>maxX?maxX:(x<0?0:x);
  M2C_FIELD(lbl_804A66D8,u16*,8)=maxX;
  fieldMode=M2C_FIELD(lbl_804A66D8,s32*,0x20);
- divisor.value=((u32)__cntlzw(fieldMode)>>5)+1;
+ divisor=((u32)__cntlzw(fieldMode)>>5)+1;
  py=M2C_FIELD(lbl_804A66D8,u16*,2);yo=lbl_8057026E;
  parity=py&1;
  y=(s16)py+yo;
@@ -738,8 +738,8 @@ u16 ph,py; s16 yo;
 
  M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
  M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(limit);
- M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top)/divisor.value;
- M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor.value-VIPositivePart(limit)/divisor.value;
+ M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top)/divisor;
+ M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(limit)/divisor;
 
 }
 
