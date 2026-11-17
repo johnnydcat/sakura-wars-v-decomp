@@ -1826,7 +1826,6 @@ extern S8044E4F0 lbl_8044E4F0;
     }
             p->count++;
     }
-    #pragma peephole reset
     #pragma pop
 #pragma optimization_level 4
 
