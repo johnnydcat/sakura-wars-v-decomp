@@ -2090,8 +2090,6 @@ void fn_8031D380(u8 *arg0, s32 *arg1) {
 #pragma opt_common_subs off
 #pragma cplusplus on
 #pragma inline_depth(1)
-#pragma push
-#pragma global_optimizer off
 extern "C" void fn_8031D5F0(void *arg0, s32 arg1) {
 extern u8 lbl_80422F60[];
 extern const f32 lbl_803D80A8[];
