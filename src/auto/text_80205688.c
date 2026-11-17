@@ -154,11 +154,11 @@ s32 fn_802057B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xEC) = z;
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
-    M2C_FIELD(arg0, s32 *, 0x104) = z;
-    return z;
+    return M2C_FIELD(arg0, s32 *, 0x104) = z;
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
+#pragma opt_lifetimes reset
 
 #pragma cplusplus on
 extern "C" void fn_8020596C(void *arg0) {
