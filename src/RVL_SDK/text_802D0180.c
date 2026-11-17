@@ -550,18 +550,18 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-extern u8 lbl_804AA480[1872];
-extern u8 lbl_804AABD0[264];
-extern u8 lbl_804AACD8[96];
-extern u8 lbl_804AAD38[1128];
-extern u8 lbl_804AB1A0[160];
-extern s32 lbl_804AB240[16];
-extern u8 lbl_804AB280[140];
-extern u8 lbl_804AB30C[212];
-extern u8 lbl_804AB3E0[4096];
-extern u8 lbl_804AC3E0[520];
-extern u16 lbl_804AC5E8[16];
-extern u16 lbl_804AC608[16];
+u8 lbl_804AA480[1872]={0};
+static u8 lbl_804AABD0[264]={0};
+static u8 lbl_804AACD8[96]={0};
+static u8 lbl_804AAD38[1128]={0};
+static u8 lbl_804AB1A0[160]={0};
+static s32 lbl_804AB240[16]={0};
+static u8 lbl_804AB280[140]={0};
+static u8 lbl_804AB30C[212]={0};
+static u8 lbl_804AB3E0[4096]={0};
+static u8 lbl_804AC3E0[520]={0};
+static u16 lbl_804AC5E8[16]={0};
+static u16 lbl_804AC608[16]={0};
 #pragma pop
 static inline s32 WudBusy802CFE00(void) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
