@@ -48,10 +48,6 @@ static inline void ZeroSpan802559F8(s64 *p, s32 n) {
 }
 #pragma pop
 
-static inline u32 JoinPel8025A8D0(u32 high, u32 low) {
-    return (high << 24) | (low >> 8);
-}
-
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
@@ -9867,8 +9863,8 @@ void fn_80256080(void *arg0) {
  s32 mode;
  s32 height;
  s32 width;
- mode = 4;
  entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
+ mode = 4;
  if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
  height = M2C_FIELD(arg0, s16 *, 0xC0E);
  width = M2C_FIELD(arg0, s16 *, 0xC0C);
