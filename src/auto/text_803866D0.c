@@ -9906,6 +9906,9 @@ s32 fn_8039A03C(void *arg0, void *arg1) {
     return temp_r31;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void Pos3f_8039A08C(f32 x, f32 y, f32 z) {
     *(volatile f32 *)0xCC008000 = x;
     *(volatile f32 *)0xCC008000 = y;
