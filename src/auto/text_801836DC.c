@@ -12606,7 +12606,11 @@ s32 fn_801C2B50(void*);
 #pragma inline all
 static inline void StoreSlotLow8019C804(u32 value, s32 offset, u32 lo) {
  extern s32 lbl_8056FF68, lbl_8056FF6C;
+ offset=(value+0xB0)*4;
+ if (!lbl_8056FF6C) {
+ value=M2C_FIELD(lbl_8056FF68,u32*,offset);
  if (!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,u32*,offset)=(value&~15)|(lo&15);
+ }
 }
 extern "C" s32 fn_8019C804(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
 extern s32 lbl_8056FF6C;
@@ -12646,10 +12650,9 @@ if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-u32 value;
-s32 offset=(id+0xB0)*4;
-value=M2C_FIELD(lbl_8056FF68,u32*,offset);
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,offset)=(value&~15)|(arg3&15);
+u32 value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
+id += 0xB0;
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,id*4)=(value&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -12666,6 +12669,7 @@ M2C_FIELD(arg0,s32*,0x4C)=2;
 }
 return changed;
 }
+#pragma pop
 #pragma opt_lifetimes reset
 #pragma exceptions on
 #pragma global_optimizer reset
