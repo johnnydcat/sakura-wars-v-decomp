@@ -16935,7 +16935,9 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
         var_r0 = (void **)(M2C_FIELD(temp_r4_2,s32*,temp_r3*4));
     }
     M2C_FIELD(arg0,void**,0x238) = var_r0;
-    if ((((temp_r3_2 = (u32)(M2C_FIELD(arg4,s32*,0x10))), ((temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44))) == 0))) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
+    temp_r3_2 = (u32)(M2C_FIELD(arg4,s32*,0x10));
+    temp_r4_3 = (s32)(M2C_FIELD(temp_r30,s32**,0x44));
+    if ((temp_r4_3 == 0) || (temp_r3_2 >= (u32) M2C_FIELD(temp_r30,s32**,0x48))) {
         var_r0_2 = (s32)(0);
     } else {
         var_r0_2 = (s32)(M2C_FIELD(temp_r4_3,s32*,temp_r3_2*4));
@@ -20482,7 +20484,8 @@ void fn_801AB478(s32 self){
  extern void *lbl_8056FFBC,*lbl_8056FFC8,*lbl_8056FFE8;
  extern const f32 lbl_805735D8,lbl_805735DC;
  u8 state[0x18];
- struct V4 direction,step,copy,delta,result;
+ struct V4 direction,step,copy,delta;
+struct Quat result;
  void *cam,*actor,*table,*row,*scene;
  s32 mode,active;u32 flags;
  f32 speed,rate,distance,factor,finalSpeed,x,y,z;
@@ -20501,10 +20504,7 @@ void fn_801AB478(s32 self){
  distance=rate*speed;if(distance>lbl_805735DC)distance=lbl_805735DC;
  fn_803A1240((struct Quat*)&delta,(s32)arg0+0x5C,(s32)arg0+0x4C);copy=delta;
  fn_803A12B0((struct Quat*)&result,(struct Quat*)&copy,distance);
- M2C_FIELD(&step,u32*,0)=M2C_FIELD(&result,u32*,0);
-M2C_FIELD(&step,u32*,4)=M2C_FIELD(&result,u32*,4);
-M2C_FIELD(&step,u32*,8)=M2C_FIELD(&result,u32*,8);
-M2C_FIELD(&step,u32*,12)=M2C_FIELD(&result,u32*,12);
+ step=*(struct V4*)&result;
  {
 x=M2C_FIELD(&step,f32*,0)+M2C_FIELD(arg0,f32*,0x4C);
 y=M2C_FIELD(arg0,f32*,0x50)+M2C_FIELD(&step,f32*,4);
@@ -32423,7 +32423,7 @@ u8 *arg1=(u8*)data;
 #pragma pop
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma opt_propagation off
 #pragma opt_lifetimes on
 extern "C" void fn_801C4808(void *arg0) {
@@ -32441,7 +32441,7 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
-    struct { void *value; } self;
+    struct { s32 * value; } walk;
     struct { s32 * value; } base;
     struct { u32 value; } count;
     struct { s32 value; } min;
@@ -32460,7 +32460,7 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 st;
     s32 v;
     s32 k;
-    struct { s32 * value; } walk;
+    struct { void * value; } self;
 
     self.value=arg0;
     for (k = 1; k < 8; k++) {
@@ -34026,9 +34026,7 @@ f32 rect[4],left[4],right[4],pos[4];
 s16 cx,cy,lx,ly,rx,ry,bx,by;
 u32 mask;
 s32 mode;
-void *chosen;
-TileMapC835C *map;
-void *cell,*obj;
+void *chosen,*map,*cell,*obj,*tmap;
 s32 old;
 void *c;
 void *mgr;
@@ -34096,17 +34094,17 @@ obj=fn_8000D760(0x24);
 if(obj)obj=fn_80145C34(obj,arg0->map);
 arg0->path=obj;
 if(!obj)return 0;
-map=(TileMapC835C*)arg0->map;wrap=map->unk7C;
-cell=CellAt801C8958(map,(s16)bestx,(s16)besty);
+tmap=arg0->map;wrap=M2C_FIELD(tmap,s32 *,0x7C);
+cell=CellAt801C8958(tmap,(s16)bestx,(s16)besty);
 best=M2C_FIELD(cell,s16 *,0xE);
 do{
 fn_80145D54(arg0->path,(s16)bestx,(s16)besty);
 for(i=0;i<4;i++){
 nx=bestx+lbl_80573898[i];ny=besty+lbl_805738A0[i];
 if(ny<0)continue;
-map=(TileMapC835C*)arg0->map;
-if(ny>=map->unk7A)continue;
-if(!wrap){if(nx<0 || nx>=map->unk78)continue;}
+map=arg0->map;
+if(ny>=M2C_FIELD(map,s16 *,0x7A))continue;
+if(!wrap){if(nx<0 || nx>=M2C_FIELD(map,s16 *,0x78))continue;}
 cell=CellAt801C8958(map,nx,ny);
 if(!cell)continue;
 u32 flags=M2C_FIELD(cell,u32 *,4);
