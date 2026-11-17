@@ -19372,6 +19372,7 @@ void fn_80030118(void *arg0) {
 #pragma dont_inline reset
 #pragma global_optimizer reset
 #pragma global_optimizer on
+#pragma global_optimizer off
 s32 fn_800301E0(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     extern const f32 lbl_8057110C;
     f32 fn_800303C4(void *, s32, f32, f32);
