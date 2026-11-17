@@ -43,10 +43,6 @@ struct VObj80092720 {
 };
 #pragma cplusplus reset
 
-static inline void SetState93E54(u8 *p, s32 st, u32 fl) {
-    M2C_FIELD(p, s32 *, 0x5c) = st;
-    M2C_FIELD(p, u32 *, 4) = fl & 0x7fffffff;
-}
 typedef struct Flags93E54 { u32 b31 : 1; u32 pad0 : 1; u32 b29 : 1; u32 pad1 : 29; } Flags93E54;
 typedef struct { s32 x, y; } Pair8009;
 typedef struct { s16 v[4]; Pair8009 a; Pair8009 b; } Elem8009;
