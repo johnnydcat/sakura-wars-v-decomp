@@ -18653,7 +18653,7 @@ s32 fn_8010E1D8(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma scheduling 750
+#pragma scheduling 7450
 #pragma opt_common_subs off
 extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     extern const f32 lbl_80572780;
