@@ -2066,7 +2066,7 @@ BTM_VendorSpecificCommand(0xFC4F,1,&lbl_805703B4,(void (*)(void))fn_802D09A0);
 
 #pragma opt_propagation off
 #pragma global_optimizer off
-static void ReadWords802D0BC0(u8 *t) {
+static inline void ReadWords802D0BC0(u8 *t) {
     extern s32 lbl_805703C8, lbl_805703D0;
     extern u8 lbl_80419158[];
     u32 lo2, hi2, lo, hi;
