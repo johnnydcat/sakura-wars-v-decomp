@@ -5233,6 +5233,10 @@ void fn_8026B490(void);
 #pragma use_lmw_stmw reset
 void fn_8026B588(f64 *arg0, f64 *arg1, f64 mtx[8][8]);
 
+static s32 s_coefHandle;
+static f64 s_coefProducts[64];
+static s16 s_coefScaled1[64];
+static s16 s_coefScaled2[64];
 #pragma dont_inline off
 #pragma cplusplus off
 void fn_8026B7B4(void);
@@ -5240,21 +5244,20 @@ void fn_8026B7B4(void);
 void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
+ static struct { s32 handle; f64 products[64]; } t;
+ static s16 scaled1[64];
+ static s16 scaled2[64];
  f64 row,product;
  s32 i,j;
- CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
- f64 *products;
- s16 *scaled1,*scaled2;
- t->handle=fn_8026C168();
- products=&t->products[0][0];scaled1=&t->scaled1[0][0];scaled2=&t->scaled2[0][0];
+ t.handle=fn_8026C168();
  for(i=0;i<8;i++) {
- row=lbl_803D1648[i];
- for(j=0;j<8;j++) {
- product=row*lbl_803D1648[j];
- products[i*8+j]=product;
- scaled1[i*8+j]=CriFloorPlain8026B944(131072.0*product+0.5);
- scaled2[i*8+j]=CriFloorPlain8026B944(2097152.0*product+0.5);
- }
+  row=lbl_803D1648[i];
+  for(j=0;j<8;j++) {
+   product=row*lbl_803D1648[j];
+   t.products[i*8+j]=product;
+   scaled1[i*8+j]=CriFloorPlain8026B944(131072.0*product+0.5);
+   scaled2[i*8+j]=CriFloorPlain8026B944(2097152.0*product+0.5);
+  }
  }
  fn_8026B944();
 }
@@ -5396,8 +5399,8 @@ void fn_8026BE60(s16 *blk);
 #pragma cplusplus reset
 void fn_8026BE60(s16 *blk) {
     s32 i;
-    s32 x6, x4, x3, x2, x0;
-struct {s32 v;} x7, x5;
+    s32 x6, x4, x3, x0;
+    struct {s32 v;} x7, x5, x2;
     s32 x1;
     s32 z13, z12, z11, z10, z5;
     s32 t13, t12, t11, t10, t3, t2, t1, t0;
@@ -5423,16 +5426,16 @@ struct {s32 v;} x7, x5;
         x7.v = p[7];
         x3 = p[3];
         x5.v = p[5];
-        x2 = p[2];
+        x2.v = p[2];
         x6 = p[6];
         x4 = p[4];
         z12 = x1 - x7.v;
         z10 = x5.v - x3;
         z13 = x3 + x5.v;
-        z11 = x1 + x7.v;
-        t12 = x2 - x6;
-        t13 = x6 + x2;
+        t12 = x2.v - x6;
+        t13 = x6 + x2.v;
         z5 = (z10 - z12) * 0xC3EF;
+        z11 = x1 + x7.v;
         tmp7 = (z13 + z11) << 16;
         tmp6 = z12 * 0x11518 - z5 - tmp7;
         tmp5 = (z11 - z13) * 0x16A0A - tmp6;
@@ -5466,17 +5469,17 @@ struct {s32 v;} x7, x5;
         x7.v = p[56];
         x3 = p[24];
         x5.v = p[40];
-        x2 = p[16];
+        x2.v = p[16];
         x6 = p[48];
         x0 = p[0] << 16;
         x4 = p[32] << 16;
         z12 = x1 - x7.v;
         z10 = x5.v - x3;
         z13 = x3 + x5.v;
-        z11 = x1 + x7.v;
-        t12 = x2 - x6;
-        t13 = x6 + x2;
+        t12 = x2.v - x6;
+        t13 = x6 + x2.v;
         z5 = (z10 - z12) * 0xC3EF;
+        z11 = x1 + x7.v;
         tmp7 = (z13 + z11) << 16;
         tmp6 = z12 * 0x11518 - z5 - tmp7;
         tmp5 = (z11 - z13) * 0x16A0A - tmp6;
