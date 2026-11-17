@@ -311,13 +311,13 @@ static inline s32 Cull_800AC6A4(u8 *strip, void *data, void *mtx, f32 *rect, f32
     }
     return cull;
 }
-static inline void BindTex_800AC6A4(void *obj, s32 *last, s32 tex) {
+static inline void BindTex_800AC6A4(void *obj, s32 *last, s32 *tex) {
     M2C_UNK fn_8036E4D0();
     M2C_UNK fn_8036E664(s32);
-    if (*last != tex) {
+    if (*last != *tex) {
         fn_8036E4D0(M2C_FIELD(obj, void **, 0x114));
         fn_8036E664(M2C_FIELD(obj, s32 *, 0x98));
-        *last = tex;
+        *last = *tex;
     }
 }
 static inline void SetXY_800AC6A4(f32 *p, f32 x, f32 y) {
