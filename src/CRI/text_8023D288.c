@@ -1264,9 +1264,6 @@ static inline void HookReport(HookState *state, const u8 *message) {
         }
     }
 }
-static inline void HookReportByVal(ReportHookBte r, void *message) {
-    r.fn(r.arg, message);
-}
 static inline void HookReportInvokeFn(void *report, void *message) {
     void (*fn)(s32, void *) = M2C_FIELD(report, void (**)(s32, void *), 0);
     fn(M2C_FIELD(report, s32 *, 4), message);
@@ -4719,9 +4716,9 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=lbl_804552B8+12; M2C_FIELD(sub,s32*,8)=1;
+sub=lbl_804552B8+12; SetWord8023F7E4(sub,1);
 result=fn_80308C10((u8*)arg0+0x28);
-M2C_FIELD(sub,s32*,8)=0;
+SetWord8023F7E4(sub,0);
 if(result<0) {
 msg=lbl_803CD380+0x16f;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
