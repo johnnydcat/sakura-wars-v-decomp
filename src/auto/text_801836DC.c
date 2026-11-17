@@ -25596,9 +25596,9 @@ fn_8036FED8(M2C_FIELD(arg0,s32*,0x7C),1);fn_80362968(lbl_805709A0);
 left=lbl_805736E0+M2C_FIELD(arg0,f32*,0x84);
 top=lbl_805736E4+M2C_FIELD(arg0,f32*,0x88);
 right[0]=lbl_805736EC+left;bottom[0]=lbl_805736E0+top;
+color=colors;i=0;
 colors[0]=lbl_805736D8;colors[1]=lbl_805736DC;
 step[0]=lbl_805736E8;
-color=colors;i=0;
 do {
 z=M2C_FIELD(arg0,f32*,0xA0);y0=step[0]*(f32)i+top;y1=step[0]*(f32)i+bottom[0];
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
@@ -25670,6 +25670,7 @@ if(M2C_FIELD(arg0,f32*,0x98)<0.0f){M2C_FIELD(arg0,s16*,0x60)=0;M2C_FIELD(arg0,s1
 }
 fn_8000FC40();
 }
+#pragma scheduling reset
 #pragma opt_common_subs reset
 s32 fn_801B69D8(void *arg0) {
     s32 fn_801B6EE0();
@@ -30391,9 +30392,10 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
     u32 *tbl;
-    s32 ib, a;
+    s32 ib;
     s32 ia;
     u32 b;
+    u32 a;
 
     ret = 0;
     ib = M2C_FIELD(arg1, s32 *, 0x454) + 0xB0;
@@ -30401,7 +30403,7 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     tbl = (u32 *) lbl_8056FF68;
     b = tbl[ib];
     arg0 = (void *) tbl[ia];
-    a = (s32) arg0;
+    a = (u32) arg0;
     if ((a & 0xF) == (b & 0xF)) {
         b = (b >> 4) & 0xF;
         if (((a >> 4) & 0xF) == b) {
