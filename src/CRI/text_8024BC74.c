@@ -7,6 +7,23 @@ extern u8 lbl_8046E740[];
 
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline void InitEntries56080(void *arg0, s32 mode) {
+ CriEntries56080 entries;
+ s32 height;
+ s32 width;
+ entries.p = (s32 *)((u8 *)arg0 + 0xAA4);
+ if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) mode = -1;
+ height = M2C_FIELD(arg0, s16 *, 0xC0E);
+ width = M2C_FIELD(arg0, s16 *, 0xC0C);
+ entries.p[1] = width;
+ M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
+ entries.p[3] = width;
+ entries.p[5] = height; entries.p[7] = height; entries.p[9] = height; entries.p[11] = height;
+}
+#pragma pop
 typedef struct Ro801CFC88Sub { f32 v[0xC9]; } Ro801CFC88Sub;
 typedef struct Ro801CFC88 { Ro801CFC88Sub sub; } Ro801CFC88;
 
@@ -7376,28 +7393,24 @@ void fn_80251C54(void *arg0);
 #pragma push
 #pragma global_optimizer on
 void fn_80251C54(void *arg0) {
-    extern u8 lbl_8046E740[];
-    extern f32 lbl_803CFFAC[];
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    void fn_8025446C(s32);
-    u8 *p = lbl_8046E740;
-    memset(p, 0, 0x34F8);
-    fn_8025446C(0);
-    M2C_FIELD(p, s32 *, 0x5C) = 0;
-    if (arg0 != NULL) {
-        M2C_FIELD(p, f32 *, 4) = M2C_FIELD(arg0, f32 *, 0);
-        M2C_FIELD(p, s32 *, 8) = M2C_FIELD(arg0, s32 *, 4);
-        M2C_FIELD(p, s32 *, 0xC) = M2C_FIELD(arg0, s32 *, 8);
-        M2C_FIELD(p, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0xC);
-    } else {
-        M2C_FIELD(p, f32 *, 4) = lbl_803CFFAC[0];
-        M2C_FIELD(p, s32 *, 8) = 1;
-        M2C_FIELD(p, s32 *, 0xC) = 1;
-        M2C_FIELD(p, s32 *, 0x10) = 0;
-    }
-    M2C_FIELD(p, s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
-    M2C_FIELD(p, s32 *, 0x34F0) = 0;
+extern u8 lbl_8046E740[]; extern f32 lbl_803CFFAC[];
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK); void fn_8025446C(s32);
+s32 zero = 0; s32 one = 1;
+u8 *p = lbl_8046E740;
+memset(p,0,0x34F8); fn_8025446C(0);
+M2C_FIELD(p,s32 *,0x5C)=0;
+if(arg0 != NULL) {
+M2C_FIELD(p,f32 *,4)=M2C_FIELD(arg0,f32 *,0);
+M2C_FIELD(p,s32 *,8)=M2C_FIELD(arg0,s32 *,4);
+M2C_FIELD(p,s32 *,0xC)=M2C_FIELD(arg0,s32 *,8);
+M2C_FIELD(p,s32 *,0x10)=M2C_FIELD(arg0,s32 *,0xC);
+} else {
+M2C_FIELD(p,f32 *,4)=lbl_803CFFAC[0];
+M2C_FIELD(p,s32 *,8)=1; M2C_FIELD(p,s32 *,0xC)=1; M2C_FIELD(p,s32 *,0x10)=0;
+}
+M2C_FIELD(p,s32 *,0x38)=one;
+M2C_FIELD(p,s32 *,0x3C)=zero;
+M2C_FIELD(p,s32 *,0x34F0)=zero;
 }
 #pragma pop
 #pragma opt_store_scheduling reset
@@ -12873,7 +12886,7 @@ a+=stride; b+=stride; out+=2;
 } break; }
 case 3: { u32 b0,a1,b1,a0,b2; struct {u32 value;} a2; a-=3; b-=3; for(i=0;i<8;i++) {
 a1=*(u32*)(a+4); b1=*(u32*)(b+4);
-a0=*(u32*)a; b0=*(u32*)b; a2.value=*(u32*)(a+8); b2=*(u32*)(b+8);
+a2.value=*(u32*)(a+8); a0=*(u32*)a; b0=*(u32*)b; b2=*(u32*)(b+8);
 a0=(a0<<24)|(a1>>8); b0=(b0<<24)|(b1>>8);
 a2.value=(a1<<24)|(a2.value>>8); b2=(b1<<24)|(b2>>8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a2.value,b2);
@@ -13396,16 +13409,16 @@ static inline s16 *VlcFillPair_8025C00C(s16 *p, s32 len, s32 v, s32 n) {
 
 void fn_8025C00C(void)
 {
-  struct { s16 *first; s16 *second; } tables;
+  s16 *p = lbl_804728A8;
+  s16 *q;
   u16 v0;
   u16 v1;
   s32 i;
   s32 j;
   s32 m;
-  tables.first=lbl_804728A8;
   for (i = 0; i < 24; i++)
   {
-    *(tables.first++) = 0x7F;
+    *(p++) = 0x7F;
   }
 
   for (i = 16; i >= 11; i--)
@@ -13414,16 +13427,16 @@ void fn_8025C00C(void)
     v1 = ((u8) (-i)) | 0xB00;
     for (j = 0; j < 1; j++)
     {
-      tables.first[j] = v0;
+      p[j] = v0;
     }
 
-    tables.first++;
+    p++;
     for (j = 0; j < 1; j++)
     {
-      tables.first[j] = v1;
+      p[j] = v1;
     }
 
-    tables.first++;
+    p++;
   }
 
   for (i = 10; i >= 8; i--)
@@ -13432,16 +13445,16 @@ void fn_8025C00C(void)
     v1 = ((u8) (-i)) | 0xA00;
     for (j = 0; j < 2; j++)
     {
-      tables.first[j] = v0;
+      p[j] = v0;
     }
 
-    tables.first += 2;
+    p += 2;
     for (j = 0; j < 2; j++)
     {
-      tables.first[j] = v1;
+      p[j] = v1;
     }
 
-    tables.first += 2;
+    p += 2;
   }
 
   for (i = 7; i >= 5; i--)
@@ -13450,55 +13463,55 @@ void fn_8025C00C(void)
     v1 = ((u8) (-i)) | 0x800;
     for (j = 0; j < 8; j++)
     {
-      tables.first[j] = v0;
+      p[j] = v0;
     }
 
-    tables.first += 8;
+    p += 8;
     for (j = 0; j < 8; j++)
     {
-      tables.first[j] = v1;
+      p[j] = v1;
     }
 
-    tables.first += 8;
+    p += 8;
   }
 
   m = i;
-  tables.second = lbl_804729B0;
+  q = lbl_804729B0;
   for (i = 0; i < 2; i++)
   {
-    *(tables.second++) = 0x7F;
+    *(q++) = 0x7F;
   }
 
   v0 = ((u8) m) | 0x700;
   v1 = ((u8) (-m)) | 0x700;
   for (j = 0; j < 16; j++)
   {
-    tables.first[j] = v0;
+    p[j] = v0;
   }
 
-  tables.first += 16;
+  p += 16;
   for (j = 0; j < 16; j++)
   {
-    tables.first[j] = v1;
+    p[j] = v1;
   }
 
-  tables.first += 16;
+  p += 16;
   for (i = 3; i >= 3; i--)
   {
     v0 = ((u8) i) | 0x500;
     v1 = ((u8) (-i)) | 0x500;
     for (j = 0; j < 1; j++)
     {
-      tables.second[j] = v0;
+      q[j] = v0;
     }
 
-    tables.second++;
+    q++;
     for (j = 0; j < 1; j++)
     {
-      tables.second[j] = v1;
+      q[j] = v1;
     }
 
-    tables.second++;
+    q++;
   }
 
   for (i = 2; i >= 2; i--)
@@ -13507,34 +13520,34 @@ void fn_8025C00C(void)
     v1 = ((u8) (-i)) | 0x400;
     for (j = 0; j < 2; j++)
     {
-      tables.second[j] = v0;
+      q[j] = v0;
     }
 
-    tables.second += 2;
+    q += 2;
     for (j = 0; j < 2; j++)
     {
-      tables.second[j] = v1;
+      q[j] = v1;
     }
 
-    tables.second += 2;
+    q += 2;
   }
 
   for (i = 1; i >= 1; i--)
   {
     v0 = ((u8) i) | 0x300;
-    v1 = ((u8)(-i)) | 0x300;
+    v1 = (-i) | 0x300;
     for (j = 0; j < 4; j++)
     {
-      tables.second[j] = v0;
+      q[j] = v0;
     }
 
-    tables.second += 4;
+    q += 4;
     for (j = 0; j < 4; j++)
     {
-      tables.second[j] = v1;
+      q[j] = v1;
     }
 
-    tables.second += 4;
+    q += 4;
   }
 
   for (i = 0; i >= 0; i--)
@@ -13542,10 +13555,10 @@ void fn_8025C00C(void)
     v0 = ((u8) i) | 0x100;
     for (j = 0; j < 16; j++)
     {
-      tables.second[j] = v0;
+      q[j] = v0;
     }
 
-    tables.second += 16;
+    q += 16;
   }
 
 }
