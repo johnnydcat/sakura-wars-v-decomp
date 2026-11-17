@@ -18449,22 +18449,24 @@ struct Obj_8002D3C4 : Obj_8002D3C4_Base {
 };
 extern "C" void fn_8002D3C4(void *arg0) {
     typedef struct { u8 pad[0xC]; f32 c; f32 d; u8 pad2[4]; } Ent;
-    void *&self=arg0;
+    void **new_var;
     void *node;
     s32 r, n, i, j, k, outer, base;
     s32 column;
     u32 raw, flag;
     f32 step, inc, v;
     s32 total;
+    new_var = &arg0;
     if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) return;
-    r = fn_800241D8(M2C_FIELD(self, void **, 0x28));
+    r = fn_800241D8(M2C_FIELD((*new_var), void **, 0x28));
     M2C_FIELD(arg0, s32 *, 0x30) = r;
     if (r == 0) goto fail;
     node = M2C_FIELD(arg0, void **, 0x2C);
     M2C_FIELD(arg0, u32 *, 0x88) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x30));
     M2C_FIELD(arg0, u32 *, 0x8C) = SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x34));
     total = ((s32)(SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x40)) / SwapF32p_8004747C(&M2C_FIELD(node, f32 *, 0x3C))) + 1) * SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x4)) * SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x48));
-    if (SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x0)) == 0) {
+    switch (SwapU32_80048E44(M2C_FIELD(node, u32 *, 0x0))) {
+case 0: {
         r = fn_8037D2CC(lbl_8056FDA0, total * 0x18, 0);
         M2C_FIELD(arg0, s32 *, 0x34) = r;
         if (r == 0) goto fail;
@@ -18477,7 +18479,8 @@ extern "C" void fn_8002D3C4(void *arg0) {
                 M2C_FIELD(arg0, Ent **, 0x34)[i * (s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x4)) + j].d = (f32)j * step;
             }
         }
-    } else {
+    } break;
+default: {
         total *= 2;
         r = fn_8037D2CC(lbl_8056FDA0, total * 0x18, 0);
         M2C_FIELD(arg0, s32 *, 0x34) = r;
@@ -18496,6 +18499,7 @@ extern "C" void fn_8002D3C4(void *arg0) {
                 column+=2;
             }
         }
+    }
     }
     for (k = 0; (u32)k < SwapU32_80048E44(*M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0x90)); k++) {
         f32 *e = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x90), void ***, 4)[k], f32 **, 4);
@@ -31472,7 +31476,6 @@ void fn_8004DCCC(void *arg0) {
 #pragma dont_inline off
 
 #pragma cplusplus on
-#pragma scheduling 750
 extern "C" void fn_8004DD0C(void *arg0) {
  u32 ub;
  f32 vb;
