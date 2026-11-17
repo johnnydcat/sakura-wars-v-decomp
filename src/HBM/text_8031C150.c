@@ -3146,6 +3146,7 @@ case 8: if(mode==2){ k=FindHBMEntry(lbl_803D8110,18,11); obj=M2C_FIELD((u8*)a0+k
 #pragma always_inline on
 #pragma inline_depth(8)
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
 #pragma scheduling 7400
 #pragma cplusplus off
 void fn_80321BB0(void *arg0, s32 arg1);
@@ -3155,8 +3156,9 @@ s32 fn_80323B50();
 void fn_80317BF0(void*);
 extern const s32 lbl_803D80B0[];
 extern const s32 lbl_803D8110[];
-s32 idx,st,k,k2,k4,mode,flag;
-s32 third,first;
+s32 idx;
+s32 k4,first,k2,third;
+s32 st,k,mode,flag;
 void *obj;
 struct {s32 value;} enabled;
 idx=fn_80323B50(arg0);
