@@ -3,13 +3,9 @@
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
-static inline void ResetPage6888C(s32 zero, s32 page, void *obj) {
+static inline void ClearScroll6888C(void) {
  extern s32 lbl_805709D8, lbl_805709D4;
- extern f32 lbl_805756A8;
- f32 zoom=lbl_805756A8;
- M2C_FIELD(obj,s32*,0x214)=page-1;
- lbl_805709D8=zero;lbl_805709D4=zero;
- M2C_FIELD(obj,f32*,0x218)=zoom;
+ lbl_805709D8=0;lbl_805709D4=0;
 }
 #pragma pop
 typedef struct { f32 value; } CurveScalar8037;
@@ -1523,9 +1519,9 @@ void fn_8036888C(void *arg0, s32 arg1, s32 arg2, s32 *arg3) {
                 v = M2C_FIELD(arg0, s32 *, 0x214);
                 if (v != 0) {
                     f = lbl_805756A8;
-                    M2C_FIELD(arg0, s32 *, 0x214) = v - 1;
-                    lbl_805709D8 = 0;
-                    lbl_805709D4 = 0;
+                    --v;
+                    M2C_FIELD(arg0, s32 *, 0x214) = v;
+                    lbl_805709D8 = lbl_805709D4 = 0;
                     M2C_FIELD(arg0, f32 *, 0x218) = f;
                 }
             }
