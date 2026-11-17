@@ -1245,6 +1245,9 @@ static inline void HookReportInvoke(void *report, void *message) {
 static inline HookCallback *BteCallback1(HookState *state) {
     return &state->callbacks[1];
 }
+static inline HookCallback *BteCallback0(HookState *state) {
+    return &state->callbacks[0];
+}
 static inline void HookReportSlot(HookState *state, const u8 *message) {    void fn_80249920(s32, M2C_UNK, s32, s32);
     if (message == NULL) HookReportInvoke(&state->report, NULL);
     else {
@@ -5044,7 +5047,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8926,7 +8929,7 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma peephole 16
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    register HookState *state = &lbl_80460E38;
+    HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
