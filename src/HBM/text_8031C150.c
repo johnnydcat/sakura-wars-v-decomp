@@ -244,13 +244,6 @@ static inline s32 FindHBMEntryP(const s32 *tbl, s32 id, s32 type) {
       }
                               return -1;
       }
-static inline s32 FindHBMEntryR(const s32 *tbl, s32 id, s32 type) {
-    s32 k;
-    for (k = 0; k < 74; k++, tbl += 2) {
-        if (id == tbl[0] && tbl[1] == type) return k;
-    }
-    return -1;
-}
       
       #pragma pop
 extern s32 lbl_80422EA0[28];
