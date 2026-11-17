@@ -29,15 +29,23 @@ void fn_80070C78(void) {
  Data80070C78 *p = (Data80070C78 *)&lbl_803E7C98;
  Entry80070C78 *d = p->face;
  Entry80070C78 *e = p->sprite;
- d[0].v = p->src0;
- d[1].v = p->src1;
- d[2].v = p->src2;
- d[3].v = p->src3;
- d[4].v = p->src4;
- d[5].v = p->src5;
+ V3_80070C78 *s0 = &p->src0;
+ V3_80070C78 *s1 = &p->src1;
+ V3_80070C78 *s2 = &p->src2;
+ V3_80070C78 *s3 = &p->src3;
+ V3_80070C78 *s4 = &p->src4;
+ V3_80070C78 *s5 = &p->src5;
+ V3_80070C78 *s6 = &p->src6;
+ V3_80070C78 *s7 = &p->src7;
+ d[0].v = *s0;
+ d[1].v = *s1;
+ d[2].v = *s2;
+ d[3].v = *s3;
+ d[4].v = *s4;
+ d[5].v = *s5;
  d[6].v = lbl_803C9750;
- e[0].v = p->src6;
- e[1].v = p->src7;
+ e[0].v = *s6;
+ e[1].v = *s7;
  e[2].v = lbl_803C9750;
 }
 
