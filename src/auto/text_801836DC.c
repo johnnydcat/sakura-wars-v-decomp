@@ -19268,16 +19268,7 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
 static inline s32 TypeNear801A8EBC(void *cand) {
  return (u32)(M2C_FIELD(cand, s32 *, 0x94) - 3000) <= 4;
 }
-static inline void *Elem801A8EBC(void **list) {
- return *list;
-}
-#pragma pop
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline s32 Near801A8EBC(void *e) {
- return (u32)(M2C_FIELD(e, s32 *, 0x94) - 3000) <= 4;
-}
+
 #pragma pop
 
 void *fn_801A8EBC(s32 selfArg) {
@@ -19343,7 +19334,7 @@ void *fn_801A8EBC(s32 selfArg) {
         } else {
             for (i = 0; i < n.value; list++, i++) {
                 e = *list;
-                if (TypeNear801A8EBC(e) && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
+                if (Near801A8EBC(e) && (M2C_FIELD(e, u32 *, 0xA4) & 0x01000000)
                     && group == M2C_FIELD(e, u32 *, 0x454)) {
                     found = e;
                     break;
@@ -23891,7 +23882,6 @@ struct V4 test[2],plane[2],line[2];
 struct V4 center,color,point,end,side,cross,diagonal1,diagonal2,vertex;
 struct V4 t1C0,t1B0,t1A0,t190,t180,t170,t160,t150,t140,t130,t120,t110;
 u32 tag;
-s32 queryType=4;
 f32 opacity,distance,scale,offset,width,hitDistance;
 u8 *defaultHit,*defaultPlane;
 u32 count;
@@ -23932,7 +23922,7 @@ vertices[3]=lbl_80573674;vertices[4]=lbl_80573674;
 vertices[9]=lbl_80573674;vertices[10]=lbl_80573678;
 vertices[15]=lbl_80573678;vertices[16]=lbl_80573674;
 vertices[21]=lbl_80573678;vertices[22]=lbl_80573678;
-if((*(const u32*)((const u8*)arg0+0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
+if((M2C_FIELD(arg0,volatile u32*,0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  stage=M2C_FIELD(lbl_8056FFBC,void**,0x60);
  if(!stage||!(M2C_FIELD(stage,u32*,4)&0x20000000)){fn_80174E6C(query,-1);return;}
  sphere[0]=M2C_FIELD(arg0,f32*,0xBC);sphere[1]=M2C_FIELD(arg0,f32*,0xC0);sphere[2]=M2C_FIELD(arg0,f32*,0xC4);sphere[3]=M2C_FIELD(arg0,f32*,0xC8);sphere[4]=distance;
@@ -23957,7 +23947,7 @@ i=0;if(count){matrix=(u8*)arg0+0x150;defaultHit=lbl_8044AE5C;defaultPlane=lbl_80
  t1A0=V4_Scale((struct V4*)arg2,lbl_80573680);
  t1B0=V4_Sub(&center,&t1A0);V4_CopyFloats(&ray[0],&t1B0);
  t190=V4_Scale((struct V4*)arg2,lbl_80573680+distance);V4_CopyFloats(&ray[1],&t190);
- *(struct V4*)query=ray[0];*(struct V4*)(query+16)=ray[1];M2C_FIELD(query,s32*,0x40)=queryType;fn_8006063C(query+0x4C,query);
+ *(struct V4*)query=ray[0];*(struct V4*)(query+16)=ray[1];M2C_FIELD(query,s32*,0x40)=4;fn_8006063C(query+0x4C,query);
  hit=0;
  if(M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  if(!(s8)lbl_8056FFF0){fn_80061720(lbl_8044AE5C);__register_global_object(lbl_8044AE5C,fn_80060C20,lbl_8044AE50);lbl_8056FFF0=1;}
