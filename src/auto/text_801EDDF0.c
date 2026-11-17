@@ -2,8 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct Entry801EDDF0 { u8 *name; s32 id; s32 flag; } Entry801EDDF0;
+static u32 pad801EDDF0_a;
 static Entry801EDDF0 lbl_8044B898[4];
 static Entry801EDDF0 lbl_8044B8C8[7];
+static u32 pad801EDDF0_b;
 static Entry801EDDF0 lbl_8044B920[2];
 static Entry801EDDF0 lbl_8044B938[36];
 static Entry801EDDF0 lbl_8044BAE8[9];
@@ -24,10 +26,8 @@ static inline void InitEntry801EDDF0(Entry801EDDF0 *entry, u8 *name, s32 id) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
-#pragma push
-#pragma cplusplus on
-#pragma scheduling 750
-extern "C" void fn_801EDDF0(void) {
+#pragma optimization_level 3
+void fn_801EDDF0(void) {
     extern u8 lbl_803C66C8[];
     u8 *s = lbl_803C66C8;
 #define A tblA_801EDDF0
@@ -84,17 +84,16 @@ extern "C" void fn_801EDDF0(void) {
     C[33].flag = 1; C[33].name = s + 0x2B8; C[33].id = 603;
     C[34].flag = 1; C[34].name = s + 0x2C0; C[34].id = 604;
     C[35].flag = 1; C[35].name = s + 0x2CA; C[35].id = 605;
-    D[0].name = s + 0x2D3; D[0].flag = 1; D[0].id = 1;
-    D[1].name = s + 0x2DA; D[1].flag = 1; D[1].id = 2;
-    D[2].name = s + 0x2E1; D[2].flag = 1; D[2].id = 3;
-    D[3].name = s + 0x1F8; D[3].flag = 1; D[3].id = 4;
-    D[4].name = s + 0x243; D[4].flag = 1; D[4].id = 5;
-    D[5].name = s + 0x27D; D[5].flag = 1; D[5].id = 6;
-    D[6].name = s + 0x229; D[6].flag = 1; D[6].id = 7;
-    D[7].name = s + 0x21A; D[7].flag = 1; D[7].id = 8;
-    D[8].name = s + 0x2E6; D[8].flag = 1; D[8].id = 9;
+    D[0].name = s + 0x2D3; D[0].id = 1; D[0].flag = 1;
+    D[1].name = s + 0x2DA; D[1].id = 2; D[1].flag = 1;
+    D[2].name = s + 0x2E1; D[2].id = 3; D[2].flag = 1;
+    D[3].name = s + 0x1F8; D[3].id = 4; D[3].flag = 1;
+    D[4].name = s + 0x243; D[4].id = 5; D[4].flag = 1;
+    D[5].name = s + 0x27D; D[5].id = 6; D[5].flag = 1;
+    D[6].name = s + 0x229; D[6].id = 7; D[6].flag = 1;
+    D[7].name = s + 0x21A; D[7].id = 8; D[7].flag = 1;
+    D[8].name = s + 0x2E6; D[8].id = 9; D[8].flag = 1;
 }
-#pragma pop
 #pragma force_active on
 __declspec(section ".ctors") static void (*const lbl_803B316C)(void) = fn_801EDDF0;
 #pragma force_active reset
