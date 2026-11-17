@@ -33383,7 +33383,6 @@ return 1;
 
 #pragma push
 #pragma cplusplus on
-#pragma opt_lifetimes off
 extern "C" void fn_801C6F0C(void *arg0) {
     extern void *lbl_8056FFBC;
     extern u8 lbl_8044AF00[];
@@ -33417,8 +33416,9 @@ extern "C" void fn_801C6F0C(void *arg0) {
 
     res = M2C_FIELD(config, void **, 0x23C);
     {
+        u32 cost;
         s32 *ids = (s32 *)((u8 *)res + 0x28);
-        u32 cost, k;
+        u32 k;
         if (((VtActionSelector*)arg0)->CanSelect(1) != 0) {
             cost = ((VtActionSelector*)arg0)->SelectCost(1);
             if ((u32)value >= cost) {
@@ -33562,10 +33562,10 @@ extern "C" void fn_801C6F0C(void *arg0) {
         u32 count = M2C_FIELD(lbl_8044AF00, u32 *, 0x630);
         for (u32 i = 0; count > i; i++) {
             u32 sel = 0;
-            if (M2C_FIELD(arg0, u32 *, 0x284) == table[i].id) sel = 1;
-            else if (M2C_FIELD(arg0, u32 *, 0x288) == table[i].id) sel = 1;
-            else if (M2C_FIELD(arg0, u32 *, 0x28C) == table[i].id) sel = 1;
-            else if (M2C_FIELD(arg0, u32 *, 0x290) == table[i].id) sel = 1;
+            if (table[i].id == M2C_FIELD(arg0, u32 *, 0x284)) sel = 1;
+            else if (table[i].id == M2C_FIELD(arg0, u32 *, 0x288)) sel = 1;
+            else if (table[i].id == M2C_FIELD(arg0, u32 *, 0x28C)) sel = 1;
+            else if (table[i].id == M2C_FIELD(arg0, u32 *, 0x290)) sel = 1;
             if (sel != 0) {
                 for (s32 j = i; (u32)j < count - 1; j++) {
                     table[j].id = table[j + 1].id;
