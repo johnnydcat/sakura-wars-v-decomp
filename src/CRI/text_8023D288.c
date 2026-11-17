@@ -10336,7 +10336,7 @@ void fn_80248E40(void *arg0, s32 arg1);
 #pragma cplusplus reset
 #pragma peephole on
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
 void fn_80248E40(void *arg0, s32 arg1) {
  u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
