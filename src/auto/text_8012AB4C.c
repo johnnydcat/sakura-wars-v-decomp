@@ -7248,7 +7248,7 @@ void fn_8012ED10(void *arg0) {
     void *fn_8018667C(s32, s32);
     u32 fn_800A8BDC(void *, s32, s32);
     f32 fn_800B4758(s32);
-    void fn_8012FB20(void *, void *);
+    void fn_8012FB20();
     void fn_80175294(void *);
     extern s32 lbl_8056FF88;
     extern const f32 lbl_80572BC8,lbl_80572BCC,lbl_80572BE0,lbl_80572BEC,lbl_80572BF0,lbl_80572BF4,lbl_80572BF8,lbl_80572BFC;
@@ -7545,11 +7545,11 @@ void fn_8012ED10(void *arg0) {
 
 #pragma push
 #pragma global_optimizer off
-void fn_8012FB20(void *arg0, void *p1) {
+void fn_8012FB20(void *arg0, void *arg1) {
     s32 fn_8012FD78(void *, void *);
     f32 fn_80377728(void *, void *);
     M2C_UNK fn_8039EBFC(void *, void *, s32);
-    register s32 idx;
+    s32 idx;
     void *p0;
     const Vec4 *entry;
     u8 *sel;
@@ -7560,7 +7560,9 @@ void fn_8012FB20(void *arg0, void *p1) {
     f32 best;
     const Vec4 *entry2;
     u8 *sel2;
+    void *p1;
 
+    p1 = arg1;
     p0 = arg0;
     if ((s32)p1 == 0) {
         return;
@@ -7589,7 +7591,7 @@ void fn_8012FB20(void *arg0, void *p1) {
                         idx = i;
                         fn_8039EBFC((u8 *)p1 + 0xCC, (u8 *)p1 + 0xBC, 0x10);
                         if (dist < lim) {
-                            break;
+                            goto found;
                         }
                     }
                 }
@@ -7616,7 +7618,7 @@ void fn_8012FB20(void *arg0, void *p1) {
                         idx = i;
                         fn_8039EBFC((u8 *)p1 + 0xCC, (u8 *)p1 + 0xBC, 0x10);
                         if (dist < lim) {
-                            break;
+                            goto found;
                         }
                     }
                 }
@@ -7625,13 +7627,14 @@ void fn_8012FB20(void *arg0, void *p1) {
             entry2--;
         }
     }
+found:
     M2C_FIELD(p1, f32 *, 0xBC) = pos[0];
     M2C_FIELD(p1, f32 *, 0xC0) = pos[1];
     M2C_FIELD(p1, f32 *, 0xC4) = pos[2];
     M2C_FIELD(p1, f32 *, 0xC8) = pos[3];
     M2C_FIELD(p1, u32 *, 0xA4) |= 0x02000000;
     M2C_FIELD(p1, u32 *, 0xB0) |= 0x40;
-    M2C_FIELD((u8 *)p0 + idx * 4, u32 *, 0x5C) = 1;
+    ((s32 *)((u8 *)p0 + 0x5C))[idx] = 1;
 }
 #pragma pop
 
