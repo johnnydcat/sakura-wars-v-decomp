@@ -1076,6 +1076,7 @@ void fn_8029A710(void *arg0, s32 arg1) {
         SetRemoteOutVolume__Q44nw4r3snd6detail5VoiceFif(M2C_FIELD(arg0, s32 *, 0xD0), i, scale[i]);
     }
 }
+#pragma scheduling reset
 #pragma cplusplus off
 #pragma opt_common_subs reset
 void fn_8029ADF0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
