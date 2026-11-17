@@ -812,24 +812,6 @@ void fn_801D8350(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-typedef struct Table803C5170 {
-    f32 speeds[7];
-    s32 openA[3];
-    s32 moveA[3];
-    s32 moveB[3];
-    s32 closeA[3];
-    s32 closeB[3];
-} Table803C5170;
-
-static const Table803C5170 lbl_803C5170 = {
-    { 1.0f, 1.0f, 1.0f, 1.0f, 1.5f, 1.5f, 2.0f },
-    { 7, 6, 5 },
-    { 1, 4, 3 },
-    { 0x1F, 0x1E, 0x1D },
-    { 10, 9, 8 },
-    { 0x1C, 0x1B, 0x1A },
-};
-
 #pragma push
 #pragma scheduling 750
 #pragma push
