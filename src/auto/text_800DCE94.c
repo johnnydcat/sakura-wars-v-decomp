@@ -7301,8 +7301,8 @@ void fn_800E26B0(void *arg0) {
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
                 entryType=q[1];
                 rawId=((u8*)q)[0];
-                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = entryType;
                 entryId=(s8)rawId;
+                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = entryType;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
                     switch (type) {
@@ -8135,6 +8135,7 @@ void *fn_8000D760(s32);
 void *fn_80370FFC(void*,s32,s32);
 void fn_800E4040(void*);
 extern const char lbl_803BAA1C[];
+u32 hi;
 s32 off,row;
 u8 *chunks;
 s32 i;
@@ -8150,9 +8151,10 @@ if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
 {
 void *data,*rs,*map;
-data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
+hi=0x41420000;
+data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),hi+0x4441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
-rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
+rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),hi+0x5253,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 map=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x4c54484d,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
@@ -8790,6 +8792,7 @@ void fn_800E5C68(s32 arg0);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
+#pragma scheduling 750
 void fn_800E5C68(s32 arg0) {
     struct Str { u8 pad[8]; s32 ref; };
     struct TBox { u8 *value; };
