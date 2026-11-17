@@ -15443,7 +15443,3 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma cplusplus reset
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
 #pragma pop
-#pragma push
-#pragma always_inline on
-static inline s32 RingRemainder42DE4(s32 position, s32 capacity) { return position % capacity; }
-#pragma pop
