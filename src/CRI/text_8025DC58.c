@@ -5606,6 +5606,7 @@ dst[1] = l | h;
 #undef AVG_PK
 #undef AVG_CL
 }
+#pragma opt_propagation reset
 #pragma opt_lifetimes reset
 #pragma global_optimizer reset
 #pragma opt_lifetimes reset
@@ -6025,7 +6026,6 @@ void fn_80260324(void *arg0) {
  struct {s32 row;} loop;
  u32 a,b,c,x2,y2,d,x0,x1,x3,y0,y1,f;
 struct {u32 b,c,d,f;} words;
-u32 result;
  p=M2C_FIELD(arg0,u8**,0x24);
  dst=M2C_FIELD(arg0,u32**,0x18);
  stride=M2C_FIELD(arg0,s32*,0x20);
@@ -6062,8 +6062,7 @@ x2=(words.c<<8)|(words.d>>24);
 y2=(words.c<<16)|(words.d>>16);
 x3=(words.d<<8)|(words.f>>24);
 y3=(words.d<<16)|(words.f>>16);
-result=AvgPel8025A8D0(e,x0);
-dst[0]=result;
+dst[0]=AvgPel8025A8D0(e,x0);
 dst[1]=AvgPel8025A8D0(y1,x1);
 dst[16]=AvgPel8025A8D0(y2,x2);
 dst[17]=AvgPel8025A8D0(y3,x3);
@@ -7731,9 +7730,9 @@ case 39:
    M2C_FIELD(arg1,s32*,4)=(s8)(size>>8);
    bits >>= 33-(size>>16);
    M2C_FIELD(arg1,s32*,8)=bits&1;
-     }else{   M2C_FIELD(arg1,s32*,0xc)=20;
-   M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
-  value=(s8)((bits>>13)&255);
+     }else{M2C_FIELD(arg1,s32*,0xc)=20;
+  M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
+ value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
  M2C_FIELD(arg1,s32*,4)=value;
@@ -7945,7 +7944,7 @@ case 4:case 5:case 6:case 7:
 { s32 magnitude,scale; u32 weight; s32 factor; s16 *dest; s32 quant,index; u8 raw;
 bits<<=1;
 M2C_FIELD(arg1,s32*,0xc)=20;
- { s32 run=(s32)((bits>>11)&65535)>>2; s32 runByte=(u32)run>>8; M2C_FIELD(arg1,s32*,0)=(s8)runByte; }
+ M2C_FIELD(arg1,s32*,0)=(s8)((u32)((s32)((bits>>11)&65535)>>2)>>8);
  value=(s8)((bits>>13)&255);
  if(((bits>>13)&127)==0){value=(value<<1)|((bits>>5)&255);M2C_FIELD(arg1,s32*,0xc)=28;}
  if(value<0){M2C_FIELD(arg1,s32*,8)=1;value=-value;}else M2C_FIELD(arg1,s32*,8)=0;
