@@ -4,7 +4,7 @@
 #pragma push
 #pragma dont_inline off
 #pragma inline all
-static inline f32 JumpHeight95D74(f32 extra, f32 dy, f32 scale, f32 base) { return (dy * scale + base) + extra; }
+static inline f32 JumpHeight95D74(f32 height, f32 extra) { return height + extra; }
 #pragma pop
 typedef struct A801A3494 { u32 tag; u32 flags; u8 pad08[8]; void *vt; u8 pad14[0x20]; void *sub; u8 pad38[0x200]; s32 unk238; u8 pad23C[0x290]; void **table; u32 count; } A801A3494;
 typedef struct B801A3494 { u8 pad[0x4C]; u32 count; u8 *entries; } B801A3494;
