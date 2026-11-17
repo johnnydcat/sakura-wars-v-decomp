@@ -170,14 +170,6 @@ static inline f32 SignedIntToFloat73340(s32 value) {
     bits.words[1] = (u32)value ^ 0x80000000;
     return (f32)(bits.d - lbl_80573340);
 }
-extern const f64 lbl_805736F0;
-static inline f32 IntToFloat736F0(s32 value) {
-    union { f64 d; u32 words[2]; } bits;
-    bits.words[0] = 0x43300000;
-    bits.words[1] = (u32)value ^ 0x80000000;
-    return (f32)(bits.d - lbl_805736F0);
-}
-const f64 lbl_805736F0 = 4503599627370496.0;
 extern const f32 lbl_805734F8,lbl_805734FC;
 extern const char lbl_803C25B8[];
 extern const f32 lbl_805735E8;
@@ -25577,8 +25569,7 @@ void fn_8036FED8(s32,s32);
 DrawQuad v;
 u32 colors[2];
 u32 a,b,c,d,e,f,g,h,j,k,l,m;
-u32 *table;
-const u32 *color;
+u32 *table,*color;
 s32 i,n;
 void *ctx,*mat,*other;
 f32 left,top,z,y0,y1,dt,zz;
@@ -25599,7 +25590,7 @@ colors[0]=lbl_805736D8;colors[1]=lbl_805736DC;
 step[0]=lbl_805736E8;
 color=colors;i=0;
 do {
-z=M2C_FIELD(arg0,f32*,0xA0);y0=top+step[0]*(f32)i;y1=bottom[0]+step[0]*(f32)i;
+z=M2C_FIELD(arg0,f32*,0xA0);y0=step[0]*(f32)i+top;y1=step[0]*(f32)i+bottom[0];
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
 M2C_FIELD(&v,f32*,16)=left;M2C_FIELD(&v,f32*,20)=y1;M2C_FIELD(&v,f32*,24)=z;v.words[7]=*color;
 M2C_FIELD(&v,f32*,32)=right[0];M2C_FIELD(&v,f32*,36)=y0;M2C_FIELD(&v,f32*,40)=z;v.words[11]=*color;
