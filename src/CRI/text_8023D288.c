@@ -4996,7 +4996,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -8440,22 +8440,24 @@ s32 fn_80245058();
 #pragma opt_lifetimes off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
-HookState *state=&lbl_80460E38;
-struct HookSlot (*slots)[6];
+HookState *state = &lbl_80460E38;
+struct HookSlot *base;
 struct HookSlot *slot;
 s32 i;
-if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
-slots=state->slots;
-slot=slots[arg0];
-for(i=0;i<6;slot++,i++) {
-if(slot->fn==0) {
-slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
-if(arg3) slot->unk8=(s32)arg3;
-else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
+s32 off;
+if ((u32)arg0 > 7) { HookReport(state, lbl_803CE0E0 + 0x47); return -1; }
+base = state->slots[0];
+off = arg0 * 6;
+slot = base + off;
+for (i = 0; i < 6; slot++, i++) {
+if (slot->fn == 0) {
+slot->fn = (s32 (*)(s32))arg1; slot->arg = arg2;
+if (arg3) slot->unk8 = (s32)arg3;
+else slot->unk8 = (s32)(lbl_803CE0E0 + 0x6D);
 break;
 }
 }
-if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
+if (i == 6) { HookReport(state, lbl_803CE0E0 + 0x75); i = -1; }
 return i;
 }
 
@@ -8904,11 +8906,9 @@ void fn_80245DA8(void);
 #pragma cplusplus on
 extern "C" void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- register HookState *state;
+ HookState *state;
  struct { s32 *p; } counts;
-#pragma peephole on
  state=&lbl_80460E38;
-#pragma peephole off
  state->unk0--;
  if(state->unk0!=0) return;
  memset(state->running,0,0x20);
