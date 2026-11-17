@@ -2057,9 +2057,9 @@ u8 *record;
 f32 angle;
 lbl_80570AF8=0;
 for(n=4;n<15;n++) {
-if(!(M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1<<n))) continue;
 light=lbl_8056D638+n*0x40;
 record=(u8 *)lbl_8056E020+n*0x50;
+if(!(M2C_FIELD(lbl_8056E020,u32 *,0xAC)&(1<<n))) continue;
 if(n<7) {
 struct {u8 *ptr;} current;current.ptr=lbl_8056E678+0x98+offset;
 fn_803A1100(dir,(f32 *)current.ptr);
@@ -3099,8 +3099,8 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 spA;
-    u16 sp8;
+    volatile u16 spA;
+    volatile u16 sp8;
     u16 a;
     u16 b;
     s32 i;
@@ -3111,9 +3111,9 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
             spA = p[1];
-            a = __lhbrx(&spA, 0);
+            a = __lhbrx((void *)&spA, 0);
             sp8 = p[0];
-            b = __lhbrx(&sp8, 0);
+            b = __lhbrx((void *)&sp8, 0);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
@@ -5562,7 +5562,7 @@ s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
     u32 n21, n22;
     u32 all, flags;
     u32 c1, c0, flags2, c2, c3;
-    f64 b, a;
+    f64 a, b;
     s32 ret;
     u32 total;
     p0 = (f32 *)arg0_;
@@ -5759,7 +5759,7 @@ s32 fn_803914B0(s32 *arg0) {
 
 #pragma global_optimizer off
 #pragma dont_inline off
-void fn_803914D0(void * __restrict arg0,void * __restrict arg1,s32 arg2) {
+void fn_803914D0(void *arg0,void *arg1,s32 arg2) {
 f32 fn_8039E128(f32);
 extern u8 lbl_803DAFC8[];
 extern const f32 lbl_80575980,lbl_80575984,lbl_80575988,lbl_8057598C,lbl_80575990,lbl_80575994;
@@ -7454,11 +7454,13 @@ if(arg0) {
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
-{f32 ty,q20,tx,k8,k19,k4;
- k4=lbl_8056FBC4; k8=lbl_8056FBC8; k19=p[19]; q20=p[20]; tx=p[10]; ty=p[11];
- sy=k4*k19; sx=q20*k8;
- ox=lbl_805759B4-(lbl_805759C4-k4/x);
- oy=lbl_805759B4-(lbl_805759C4-k8/y);
+{f32 tx=p[10]; f32 ty=p[11];
+ {f32 k19, k4;
+  k4=lbl_8056FBC4; k19=p[19];
+  sy=k4*k19; sx=p[20]*lbl_8056FBC8;
+  ox=lbl_805759B4-(lbl_805759C4-k4/x);
+  oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
+ }
  x=ty/sx; y=tx/sy;}
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
@@ -10890,9 +10892,9 @@ void fn_8039B944(s32 arg0, s32 arg1) {
     lbl_80570BBC = arg1;
 }
 
-    static const f32 lightDefaultA8039[4] = {0.0f, 0.0f, 0.0f, 1.0f};
-    static const f32 lightDefaultB8039[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-    static const f32 lightDefaultC8039[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+    const f32 lightDefaultA8039[4] = {0.0f, 0.0f, 0.0f, 1.0f};
+    const f32 lightDefaultB8039[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    const f32 lightDefaultC8039[8] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
     static const f32 lightDefaultD8039[20] = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
 void fn_8039B950(void) {
     extern s32 lbl_8056E020[];
@@ -18377,7 +18379,7 @@ static inline s32 ParseHdrA9C20(s32 state, u32 hdr) {
 #pragma scheduling 750
 #pragma scheduling 750
 
-s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 * __restrict data,s32 count) {
+s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
 s32 num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
