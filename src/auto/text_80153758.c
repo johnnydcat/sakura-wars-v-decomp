@@ -653,7 +653,6 @@ void fn_801541F8(void *arg0, s32 arg1) {
         }
     }
 }
-#pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 
