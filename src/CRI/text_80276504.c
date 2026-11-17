@@ -6513,10 +6513,8 @@ s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
-const u8 *fpsTab=(const u8*)(tabBase+0xf);
-s32 off=index*4;
-s32 rate=*(const s32*)((const u8*)lbl_803D1EE0+off);
-s32 fps=*(const s32*)(fpsTab+off);
+s32 rate=lbl_803D1EE0[index];
+s32 fps;
 
 s32 ticks;
 s32 remain,hours,minutes,seconds;
@@ -6524,6 +6522,8 @@ struct {s32 value;} last;
 s32 frames;
 s32 tens;
 const s32 *table;
+table=tabBase+0xf;
+fps=table[index];
 ticks=(s32)fn_80286634(time,rate*2,90000000);
 frames=ticks>>1;
 frames-=offset;
@@ -10618,8 +10618,6 @@ void fn_8027E92C(s32 arg0, void *arg1);
 #pragma optimization_level 4
 #pragma optimization_level 3
 #pragma opt_store_scheduling on
-#pragma push
-#pragma global_optimizer off
 void fn_8027E92C(s32 arg0, void *arg1) {
 s32 fn_8027F380(void *, s32 *, s32 *);
 s32 fn_8027F3E8(void *, s32 *, s32 *);
