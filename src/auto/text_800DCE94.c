@@ -36,6 +36,13 @@ static inline u32 KeepSwapB474(u32 v) {
 }
 
 #pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void SetItemTypeE26B0(void *state, s32 index, s32 type) {
+    M2C_FIELD((u8*)state + index * 16, s32*, 0xA0) = (s8)type;
+}
+#pragma pop
 typedef struct MenuItemE26B0 { s32 id, copy, status, type; } MenuItemE26B0;
 typedef struct MenuStateE26B0 { u8 pad[0x94]; MenuItemE26B0 items[72]; s32 count; s32 enabled[8]; void *child, *window; } MenuStateE26B0;
 
@@ -8804,12 +8811,12 @@ void fn_800E5C68(s32 arg0) {
     n = (e->count + 8) / 9;
     fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
     t = *(struct TBox *)&e->tbl;
-    for (i = 0; i < n; ++i) {
+    for (i = 0; i < n; i++) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
-        for (j = 0; j < 3; ++j) {
+        for (j = 0; j < 3; j++) {
             str = NULL;
             offset = i * 0x7E + j * 0x2A;
-            for (k = 0, ko = 0; k < 3; ++k, ko += 0xE) {
+            for (k = 0, ko = 0; k < 3; k++, ko += 0xE) {
                 if (fn_800785A0(*(s16 *)&t.value[ko + offset]) != 0) {
                     fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&t.value[ko + offset]);
                 } else {
