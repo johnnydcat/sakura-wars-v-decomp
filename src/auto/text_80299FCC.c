@@ -1346,14 +1346,12 @@ cur->notify(begin,end);
 #pragma opt_propagation off
 #pragma global_optimizer on
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
-s32 fn_802A7B20(void);
-M2C_UNK fn_803519D0(s32);
-M2C_UNK fn_80351AB0(s32);
+s32 GetInstance__Q44nw4r3snd6detail11SoundThreadFv(void);
 s32 begin=start;
 s32 end=begin+size;
-fn_803519D0(fn_802A7B20()+0x354);
+OSLockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
-fn_80351AB0(fn_802A7B20()+0x354);
+OSUnlockMutex(GetInstance__Q44nw4r3snd6detail11SoundThreadFv()+0x354);
 }
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset
@@ -1969,7 +1967,8 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
 #pragma opt_propagation off
 #pragma global_optimizer on
 #pragma opt_dead_code on
-s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
+ #pragma peephole off
+ s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
 M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_80342420(s32);s32 fn_80342390(u32,u32,s32);
 void *fn_80342450(s32,s32,s32);M2C_UNK fn_802B1930(s32,s32*,void*);
