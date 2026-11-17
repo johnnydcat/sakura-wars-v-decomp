@@ -17658,6 +17658,9 @@ static inline u32 GridSwapOffset(u32 offset) {
     return __rlwimi(__rlwinm(offset,24,16,23),offset,8,24,31) | __rlwimi(__rlwinm(offset,8,8,15),offset,24,0,7);
 }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma inline all
 extern "C" s32 fn_80142588(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 extern char lbl_803BF788[];
 extern s32 lbl_8056FF9C;
