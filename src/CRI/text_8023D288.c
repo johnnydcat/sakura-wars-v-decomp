@@ -8917,8 +8917,7 @@ void fn_80245CF0(void);
 #pragma opt_common_subs off
 #pragma peephole 12
 #pragma peephole 3
-#pragma peephole on
-#pragma scheduling reset
+#pragma peephole 16
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
