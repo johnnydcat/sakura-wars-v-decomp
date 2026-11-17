@@ -8345,6 +8345,7 @@ finish:
 
 #pragma push
 #pragma scheduling 750
+#pragma opt_propagation off
 extern "C" s32 fn_80267624(void *mpv, MpvBlkPrm *prm) {
     s8 *scan;
     u32 current;
