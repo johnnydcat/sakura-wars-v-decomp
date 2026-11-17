@@ -6401,6 +6401,7 @@ fn_80362968(mgr);
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
+#pragma cplusplus reset
 
 #pragma cplusplus reset
 
