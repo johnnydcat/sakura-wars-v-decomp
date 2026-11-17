@@ -1,5 +1,10 @@
 /* Functions from 0x802B8F00 to 0x802BA378, split off text_802B8F00.c around the SDK's original files; the declarations are that file's. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma inline all
+static inline u8 *USBSetupRequestBytes(u8 *type, u8 *request, u8 typeValue, u8 requestValue) { *type=typeValue; *request=requestValue; return type; }
+#pragma pop
 u8 lbl_804A6CA0[48];
 void *lbl_804A6CD0[4];
 u8 lbl_804A6CE0[4096];
@@ -1241,7 +1246,7 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,void *arg6,s
  u16 *length;
  void *req;
  s32 error;
- u16 wordSize; u8 byteSize;
+ u32 wordSize, byteSize;
  u8 padding;
  u8 *flushPtr;
  u32 flushSize;
