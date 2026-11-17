@@ -1570,7 +1570,7 @@ return 1;
 }
 
 extern f32 lbl_805754AC;
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     Vec2D690 pos, vec;
     f32 f, vlen;
