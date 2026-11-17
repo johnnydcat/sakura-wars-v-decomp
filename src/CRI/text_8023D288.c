@@ -10723,8 +10723,6 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
     M2C_FIELD(s, s32 *, 0x10) = M2C_FIELD(src, s32 *, 0xC);
     M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
 }
-volatile s32 lbl_80462198[4];
-s32 lbl_804621A8[7];
 #pragma push
 #pragma cplusplus off
 #pragma cplusplus off
