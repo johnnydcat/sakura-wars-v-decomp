@@ -1294,6 +1294,14 @@ node=(NotifyNode*)node->next;
 cur->notify(begin,end);
 }
 }
+static inline void NotifyRangeNodesN(s32 begin, s32 end) {
+NotifyNode *node=(NotifyNode*)GetRangeList()->next;
+while(node!=(NotifyNode*)&GetRangeList()->next) {
+NotifyNode *cur=node;
+node=(NotifyNode*)node->next;
+cur->notify(begin,end);
+}
+}
 static inline void NotifyRangeNodesRev(s32 begin, s32 end, NotifyNode *node) {
 while(node!=(NotifyNode*)&GetRangeList()->next) {
 NotifyNode *cur=node;
@@ -3370,20 +3378,19 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    u8 flag;
+    s32 zero;
     s32 i;
 
     fn_80298900();
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
-    flag = 0;
-    M2C_FIELD(arg0, u8 *, 0xCD) = flag;
-    M2C_FIELD(arg0, u8 *, 0xCE) = flag;
+    M2C_FIELD(arg0, s8 *, 0xCD) = 0;
+    M2C_FIELD(arg0, s8 *, 0xCE) = 0;
     M2C_FIELD(arg0, f32 *, 0xD4) = value1;
-    M2C_FIELD(arg0, s32 *, 0xDC) = flag;
+    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, f32 *, 0xE0) = value2;
     M2C_FIELD(arg0, f32 *, 0xD0) = value1;
-    M2C_FIELD(arg0, s32 *, 0x160) = flag;
+    M2C_FIELD(arg0, s32 *, 0x160) = 0;
     M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
     M2C_FIELD(arg0, s16 *, 0xEC) = 0x78;
     M2C_FIELD(arg0, s8 *, 0xEA) = 0x30;
@@ -3394,8 +3401,9 @@ extern "C" void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
+    zero = arg1 & 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
     }
 }
 #pragma cplusplus reset
