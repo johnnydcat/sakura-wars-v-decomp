@@ -14,10 +14,6 @@ static inline u32 SwapTag(u32 tag) {
     return __lwbrx(&tag, 0);
 }
 
-static inline void PutTag(TagEntry *e, u32 tag) {
-    e->tag = __lwbrx(&tag, 0);
-}
-
 #pragma opt_lifetimes off
 #pragma opt_store_scheduling off
 #pragma scheduling 7400
