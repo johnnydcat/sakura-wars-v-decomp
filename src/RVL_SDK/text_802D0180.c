@@ -2095,7 +2095,6 @@ void fn_802D0BC0(void) {
     }
 }
 
-#pragma global_optimizer off
 M2C_UNK fn_802D0CC0(void) {
 void WUD_DEBUGPrint(s32,...);
 void BTA_DmSetDeviceName(void *);
