@@ -1676,8 +1676,8 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
         f32 dx=kp->dpd_hori.x, dy=kp->dpd_hori.y, ax=kp->accHori.x, ay=kp->accHori.y;
         hx = dx * ax + dy * ay;
         hy = -dy * ax + dx * ay;
-        cx = lbl_805754AC * (kp->obj[0].x + kp->obj[1].x);
-        cy = lbl_805754AC * (kp->obj[0].y + kp->obj[1].y);
+        cx = 0.5f * (kp->obj[0].x + kp->obj[1].x);
+        cy = 0.5f * (kp->obj[0].y + kp->obj[1].y);
         ty = hy * cx + hx * cy;
         tx = hx * cx - hy * cy;
         vec.x = kp->scale * (kp->center.x - tx);
@@ -2435,7 +2435,19 @@ extern u32 lbl_8056F820,lbl_8056F824,lbl_8056F828,lbl_8056F82C,lbl_80570650,lbl_
 extern u8 lbl_80570664,lbl_8057067A,lbl_8057067B,lbl_8057067C,lbl_8057067D,lbl_8057067E;extern u16 lbl_80570678;
 extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_805754F8,lbl_805754FC;extern f64 lbl_805754E0;
 
+    s32 var_r31;
+    s32 err;
+    s32 zeroD;
+    u16 pitch;
+    s32 zeroC;
+    s32 zeroB;
+    s32 one;
+    s32 zeroA;
+    void (*fnA)(s32, s32);
+    u8 *base;
     u8 *var_r19;
+    u32 temp_r18;
+    u32 var_r17;
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -2449,11 +2461,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
     f32 temp_f3;
     f32 var_f1;
     s32 var_r15;
-    s32 var_r17;
-    s32 var_r31;
     s32 var_r4;
-    s32 zeroA, zeroB, zeroC, zeroD;
-    u32 temp_r18;
     u32 var_r5;
     f32 *temp_r14;
     u8 *temp_r3;
@@ -2462,18 +2470,27 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
     u8 value;
     if ((s32) lbl_80570664 == 0) {
         fn_802C1990();
-        memset(lbl_804E8200, 0, 0x15E0);
+        base = lbl_804E8200;
+        memset(base, 0, 0x15E0);
         value = fn_802C5700();
         temp_f29 = lbl_805754B4;
         lbl_8056F848 = temp_f29 + (f32)value;
-        zeroD = zeroC = zeroB = zeroA = var_r17 = 0;
+        var_r17 = 0;
+        zeroD = var_r17;
+        zeroC = zeroD;
+        zeroB = zeroD;
+        zeroA = zeroD;
         temp_f30 = lbl_805754E0;
         temp_f31 = lbl_805754A8;
-        var_r19 = lbl_804E8200;
+        var_r19 = base;
         temp_r18 = arg1 >> 2U;
+        fnA = fn_80340C20;
+        err = -1;
+        one = 1;
+        pitch = 0x9C40;
         var_r31 = 0;
         do {
-            M2C_FIELD(var_r19, s32 *, 0x550) = fn_802C2ED0(var_r17, fn_80340C20);
+            M2C_FIELD(var_r19, s32 *, 0x550) = fn_802C2ED0(var_r17, fnA);
             M2C_FIELD(var_r19, s32 *, 0x54C) = fn_802C2E40(var_r17, &fn_80340F00);
             M2C_FIELD(var_r19, u8 *, 0x557) = zeroA;
             lbl_8057067E = zeroA;
@@ -2483,7 +2500,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
             lbl_80570678 = zeroA;
             lbl_8057067B = zeroA;
             for(j=0;j<4;j++){ lbl_804E9810[j]=temp_f30; lbl_804E9830[j]=temp_f30; }
-            M2C_FIELD(var_r19, u8 *, 0x556) = 1;
+            M2C_FIELD(var_r19, u8 *, 0x556) = one;
             M2C_FIELD(var_r19, u8 *, 0x559) = fn_802C5790(var_r17);
             var_f27 = lbl_805754B4;
             M2C_FIELD(var_r19, u8 *, 0x5C) = 0xFD;
@@ -2523,16 +2540,16 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
             M2C_FIELD(var_r19, s32 *, 0x568) = zeroC;
             M2C_FIELD(var_r19, s32 *, 0x564) = zeroC;
             M2C_FIELD(var_r19, s32 *, 0x560) = zeroC;
-            M2C_FIELD(var_r19, u16 *, 0x504) = 0x9C40;
+            M2C_FIELD(var_r19, u16 *, 0x504) = pitch;
             M2C_FIELD(var_r19, u16 *, 0x506) = zeroC;
             M2C_FIELD(var_r19, u16 *, 0x500) = zeroC;
-            M2C_FIELD(var_r19, u16 *, 0x502) = 0x9C40;
+            M2C_FIELD(var_r19, u16 *, 0x502) = pitch;
             M2C_FIELD(var_r19, u16 *, 0x508) = zeroC;
-            M2C_FIELD(var_r19, u16 *, 0x50A) = 0x9C40;
+            M2C_FIELD(var_r19, u16 *, 0x50A) = pitch;
             M2C_FIELD(var_r19, u8 *, 0x55F) = zeroC;
-            M2C_FIELD(var_r19, u8 *, 0x55C) = 1;
-            M2C_FIELD(var_r19, u8 *, 0x55D) = 1;
-            M2C_FIELD(var_r19, u8 *, 0x574) = 1;
+            M2C_FIELD(var_r19, u8 *, 0x55C) = one;
+            M2C_FIELD(var_r19, u8 *, 0x55D) = one;
+            M2C_FIELD(var_r19, u8 *, 0x574) = one;
             M2C_FIELD(var_r19, u8 *, 0x55E) = zeroC;
             if (((s32) arg1 != 0) && (arg0 != 0)) {
                 M2C_FIELD(var_r19, s32 *, 0x4C0) = temp_r18;
@@ -2542,16 +2559,16 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
                 M2C_FIELD(var_r19, s32 *, 0x4BC) = zeroD;
             }
             temp_r3 = var_r19 + 0x13c;
-            for(j=0;j<16;j++,temp_r3+=0x38) M2C_FIELD(temp_r3,s8*,0x29)=-1;
+            for(j=0;j<16;j++,temp_r3+=0x38) M2C_FIELD(temp_r3,s8*,0x29)=err;
             for (var_r5=0,var_r4=0; var_r5 < M2C_FIELD(var_r19, u32 *, 0x4C0); var_r5++,var_r4+=0x38) {
                 temp_r3 = (u8*)M2C_FIELD(var_r19, s32 *, 0x4BC) + var_r4;
-                M2C_FIELD(temp_r3, s8 *, 0x29) = -1;
+                M2C_FIELD(temp_r3, s8 *, 0x29) = err;
             }
             var_r17 += 1;
             var_r31 = var_r17 * 0x38;
             var_r19 = lbl_804E8200 + var_r17 * 0x578;
         } while (var_r17 < 4);
-        fn_802C7410(1);
+        fn_802C7410(one);
         temp_f28_2 = lbl_8056F830;
         interrupts=OSDisableInterrupts();
         lbl_8056F830 = temp_f28_2;
@@ -2560,13 +2577,13 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
         lbl_80570680 = temp_f0_3;
         OSRestoreInterrupts(interrupts);
         var_r15 = 3;
-        var_r16 = lbl_804E8200 + 0x1068;
+        var_r16 = base + 0x1068;
         do {
             if (fn_802C1A50() == 3) {
                 fn_802C3350(var_r15, 0);
             }
             var_r15 -= 1;
-            M2C_FIELD(var_r16, u8 *, 0x554) = 1;
+            M2C_FIELD(var_r16, u8 *, 0x554) = one;
             var_r16 -= 0x578;
         } while (var_r15 >= 0);
         temp_r14 = (f32 *)lbl_804E97E0;
@@ -2589,6 +2606,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
     }
 }
 #pragma opt_common_subs reset
+#pragma opt_propagation on
 #pragma push
 #pragma optimization_level 3
 void fn_80340C20(s32 arg0, s32 arg1) {
