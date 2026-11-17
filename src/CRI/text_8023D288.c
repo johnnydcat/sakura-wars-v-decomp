@@ -576,7 +576,7 @@ static inline void CriSetReadStat(u8 *obj,u8 *grp,s32 v) { obj[2]=v; grp[4]=v; }
 static inline s32 CriSlotReadingF4B4(u8 *slots) {
  u8 *slot; s32 i;
  slot=slots;
- for(i=0;i<40;i++,slot+=100) {
+ for(i=0;i<40;slot+=100,i++) {
  if((s32)slot[0]==1 && ((s8*)slot)[2]==2)return 1;
  }
  return 0;
@@ -4280,9 +4280,10 @@ u8 *fn_8023ED88(void) {
     volatile W8023ED88 t;
 
     p = (W8023ED88 *)lbl_804552B8;
+#pragma peephole off
     t = *p;
-    *p = t;
 #pragma peephole on
+    *p = t;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
