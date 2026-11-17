@@ -5489,7 +5489,7 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
     s32 pitch;
     s32 i;
     u32 a0, b0, a1, b1;
-    s32 ah, bh, am, bm; u32 h, m, l;
+    u32 ah, bh, am, bm; u32 h, m, l;
 #define AVG_PK(a, b) ((((((a) & 0xFF) + 1) + ((b) & 0xFF)) >> 1 & 0xFF) | (((((b) >> 8 & 0xFF) + (((a) >> 8 & 0xFF) + 1)) << 7 & 0xFF00) | (((((b) >> 16 & 0xFF) + (((a) >> 16 & 0xFF) + 1)) << 15 & 0xFF0000) | ((((b) >> 24) + (((a) >> 24) + 1)) << 23 & 0xFF000000))))
 #define AVG_CL(a, b, d) (clip[((((a) & 0xFF) + 1 + ((b) & 0xFF)) >> 1) + (d)[3]] | ((clip[((((a) >> 8 & 0xFF) + 1 + ((b) >> 8 & 0xFF)) >> 1) + (d)[2]] << 8) | ((clip[((((a) >> 16 & 0xFF) + 1 + ((b) >> 16 & 0xFF)) >> 1) + (d)[1]] << 16) | (clip[((((a) >> 24) + 1 + ((b) >> 24)) >> 1) + (d)[0]] << 24))))
 
@@ -5540,7 +5540,7 @@ h = clip[(h >> 1) + dc[0]]; m = clip[(m >> 1) + dc[1]];
 ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
 a0 = src0[1]; b0 = src1[1];
 l = am + 1; l += bm;
-m = (m << 16) | (h << 24); h = ah + 1; h += bh; h = clip[(h >> 1) + dc[2]]; l = clip[(l >> 1) + dc[3]]; h = (h << 8) | m;
+h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = clip[(h >> 1) + dc[2]]; l = clip[(l >> 1) + dc[3]]; h = (h << 8) & 0xFF00; h |= m;
 dst[0] = l | h;
                     
 ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
@@ -5548,7 +5548,7 @@ h = ah + 1; m = am + 1; h += bh; m += bm;
 h = clip[(h >> 1) + dc[4]]; m = clip[(m >> 1) + dc[5]];
 ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
 l = am + 1; l += bm;
-m = (m << 16) | (h << 24); h = ah + 1; h += bh; h = clip[(h >> 1) + dc[6]]; l = clip[(l >> 1) + dc[7]]; h = (h << 8) | m;
+h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = clip[(h >> 1) + dc[6]]; l = clip[(l >> 1) + dc[7]]; h = (h << 8) & 0xFF00; h |= m;
 dst[1] = l | h;
                     src0 += 2;
                     src1 += 2;
@@ -5591,7 +5591,7 @@ h = clip[(h >> 1) + dc[0]]; m = clip[(m >> 1) + dc[1]];
 ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
 a0 = src0[1]; b0 = src1[1];
 l = am + 1; l += bm;
-m = (m << 16) | (h << 24); h = ah + 1; h += bh; h = clip[(h >> 1) + dc[2]]; l = clip[(l >> 1) + dc[3]]; h = (h << 8) | m;
+h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = clip[(h >> 1) + dc[2]]; l = clip[(l >> 1) + dc[3]]; h = (h << 8) & 0xFF00; h |= m;
 dst[0] = l | h;
                 
 ah = a0 >> 24; am = (a0 >> 16) & 255; bh = b0 >> 24; bm = (b0 >> 16) & 255;
@@ -5599,7 +5599,7 @@ h = ah + 1; m = am + 1; h += bh; m += bm;
 h = clip[(h >> 1) + dc[4]]; m = clip[(m >> 1) + dc[5]];
 ah = (a0 >> 8) & 255; am = a0 & 255; bh = (b0 >> 8) & 255; bm = b0 & 255;
 l = am + 1; l += bm;
-m = (m << 16) | (h << 24); h = ah + 1; h += bh; h = clip[(h >> 1) + dc[6]]; l = clip[(l >> 1) + dc[7]]; h = (h << 8) | m;
+h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = clip[(h >> 1) + dc[6]]; l = clip[(l >> 1) + dc[7]]; h = (h << 8) & 0xFF00; h |= m;
 dst[1] = l | h;
                 src0 += 2;
                 src1 += 2;
@@ -8372,7 +8372,6 @@ extern "C" s32 fn_80267624(void *mpv, MpvBlkPrm *prm) {
     s32 index;
     s32 tmp;
     u32 next;
-    s32 quant;
     s32 level;
     s32 run;
     s32 len;
@@ -8382,6 +8381,7 @@ extern "C" s32 fn_80267624(void *mpv, MpvBlkPrm *prm) {
     u32 entry;
     u32 e16;
     u32 *stream;
+    s32 quant;
     {
         u64 *blk = (u64 *) prm->coef;
         blk[0] = 0; blk[1] = 0; blk[2] = 0; blk[3] = 0; blk[4] = 0; blk[5] = 0; blk[6] = 0; blk[7] = 0;
@@ -8412,7 +8412,7 @@ extern "C" s32 fn_80267624(void *mpv, MpvBlkPrm *prm) {
                 prm->level = (s8) (entry >> 8);
                 prm->sign = (bits >> (33 - len)) & 1;
             } else {
-                { level=(s32)((bits>>11)&65535)>>2; prm->run=(s8)((u32)level>>8); level=(s8)((bits>>13)&255); prm->len=20; if(!(level&127)){prm->len=28;level=(level<<1)|((bits>>5)&255);} if(level<0){prm->sign=1;level=-level;}else prm->sign=0; prm->level=level; }
+                { run=(s32)((bits>>11)&65535)>>2; prm->run=(s8)((u32)run>>8); level=(s8)((bits>>13)&255); prm->len=20; if(!(level&127)){prm->len=28;level=(level<<1)|((bits>>5)&255);} if(level<0){prm->sign=1;level=-level;}else prm->sign=0; prm->level=level; }
             }
             goto decoded;
         case 4: case 5: case 6: case 7:
@@ -8793,7 +8793,7 @@ decoded:
                 prm->len = len;
                 prm->level = (s8) (entry >> 8);
                 bits >>= 33-len; prm->sign = bits & 1;
-            } else { { level=(s32)((bits>>11)&65535)>>2; prm->run=(s8)((u32)level>>8); level=(s8)((bits>>13)&255); prm->len=20; if(!(level&127)){prm->len=28;level=(level<<1)|((bits>>5)&255);} if(level<0){prm->sign=1;level=-level;}else prm->sign=0; prm->level=level; } }
+            } else { { run=(s32)((bits>>11)&65535)>>2; prm->run=(s8)((u32)run>>8); level=(s8)((bits>>13)&255); prm->len=20; if(!(level&127)){prm->len=28;level=(level<<1)|((bits>>5)&255);} if(level<0){prm->sign=1;level=-level;}else prm->sign=0; prm->level=level; } }
             count += prm->len;
             NI_ADVANCE(prm->len);
             NI_COEF_PRM_B();
