@@ -322,8 +322,8 @@ pal16:M2C_FIELD(obj,s32*,0x528)=16;goto palEnd;
 pal256:M2C_FIELD(obj,s32*,0x528)=256;
 palEnd:;
 }
-end=ChunkNext(M2C_FIELD(obj,u8**,0x540));
-for(chunk=header+M2C_FIELD(header,s32*,4);chunk<end;chunk=ChunkNext(chunk)){
+chunk=header+M2C_FIELD(header,s32*,4);end=ChunkNext(M2C_FIELD(obj,u8**,0x540));
+for(;chunk<end;chunk=ChunkNext(chunk)){
 flags=M2C_FIELD(chunk,u32*,0);
 if(flags==0x4d444347)goto graphic;
 if(flags==0x4d4e4341)goto animation;
@@ -381,7 +381,7 @@ p=M2C_FIELD(obj,u8**,0xd0);if(p){
 ((Node8007E*)p)->destroy();
 #pragma cplusplus reset
 M2C_FIELD(obj,void**,0xd0)=0;}}
-prev=0;node=M2C_FIELD(obj,u8**,0xd4);while(node){flags=M2C_FIELD(M2C_FIELD(node,void**,8),u32*,4);if(flags&0x80000000)return;
+node=M2C_FIELD(obj,u8**,0xd4);prev=0;while(node){flags=M2C_FIELD(M2C_FIELD(node,void**,8),u32*,4);if(flags&0x80000000)return;
 if(flags&0x40000000){fn_800179FC(obj,messages+0xa0,M2C_FIELD(obj,s32*,0x94),M2C_FIELD(obj,s32*,0x98));
 if(prev)M2C_FIELD(prev,void**,16)=M2C_FIELD(node,void**,16);else M2C_FIELD(obj,void**,0xd4)=M2C_FIELD(node,void**,16);
 fn_8007CEE4(obj,node);if(node)fn_8000D810(node);if(prev)node=M2C_FIELD(prev,u8**,16);else node=M2C_FIELD(obj,u8**,0xd4);
