@@ -785,7 +785,7 @@ s32 fn_8016281C(void *arg0) {
     s32 fn_801CC804(s32);
     s32 fn_8019F8C0(void *);
     extern u32 lbl_803C0780[];
-
+    s32 res0;
     s32 i;
     s32 res;
     void *p;
@@ -832,8 +832,7 @@ s32 fn_8016281C(void *arg0) {
             }
         }
     }
-    {
-    s32 res0 = GetResource2816(arg0, 0);
+    res0 = GetResource2816(arg0, 0);
     M2C_FIELD(arg0, s32 *, 0x1B8) = M2C_FIELD(lbl_8056FFBC, s32 *, 0x224);
     M2C_FIELD(arg0, s32 *, 0x1B0) = fn_8000D7B8(M2C_FIELD(arg0, s32 *, 0x1B8) << 2);
     if (M2C_FIELD(arg0, s32 *, 0x1B0) == 0) goto fail;
@@ -923,7 +922,6 @@ s32 fn_8016281C(void *arg0) {
                 fn_80147AE4(*(void **)(M2C_FIELD(arg0, u8 **, 0x1B0) + off), res0, kind, 0);
             }
         }
-    }
     }
     }
     {
@@ -3803,8 +3801,6 @@ void fn_80168DA4(s32 arg0, s32 arg1) {
 extern "C" void *fn_80168DAC(void *);
 #pragma cplusplus off
 #pragma push
-#pragma opt_strength_reduction off
-#pragma opt_lifetimes off
 void *fn_80168DAC(void *arg0) {
 void fn_801CD6E4(void *);
 extern s32 lbl_80403580[];
@@ -4590,7 +4586,7 @@ u8 *temp_r3_95;
 u8 *temp_r3_96;
 u8 *temp_r5_2;
 u8 *temp_r5_3;
-u32 var_r23_s32;
+s32 var_r23_s32;
 s32 var_r24_s32;
 s32 var_r27_s32;
 s32 var_r28_s32;
@@ -4600,7 +4596,7 @@ struct {u32 n;} firstCount;
 u32 var_r28_u32;
 u8 * var_r23_u8;
 u8 * var_r24_u8;
-arg2  =  input2;
+arg2 = input2;
 fn_803AD26C(&stack298[0]);
 temp_ret.v = fn_803AD5E0((ScriptPair16D1F8 *)(arg1), 0);
 
@@ -9872,6 +9868,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  s32 i;
  s32 off2,slot2,off,itemoff2,itemoff,dataoff;
  void *res,*data,*module;
+ void *zero = NULL;
  u32 count;
  count=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),u32*,0x1C);
  size=count*8;
@@ -9887,7 +9884,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  entry=tbl+i*8;
  n=M2C_FIELD(res,u32*,0x108);
  M2C_FIELD(entry,u32*,4)=n;
- M2C_FIELD(tbl,void**,i*8)=NULL;
+ M2C_FIELD(tbl,void**,i*8)=zero;
  if(n) {
  alloc=fn_8000D7B8(n*4);
  M2C_FIELD(entry,s32*,0)=alloc;
@@ -9899,7 +9896,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  M2C_FIELD(M2C_FIELD(entry,void**,0),void**,itemoff)=obj;
  obj=M2C_FIELD(M2C_FIELD(entry,void**,0),void**,itemoff);
  data=(u8*)M2C_FIELD(res,void**,0x104)+dataoff;
- M2C_FIELD(obj,void**,0)=NULL;
+ M2C_FIELD(obj,void**,0)=zero;
  M2C_FIELD(obj,s32*,0x8C)=M2C_FIELD(data,s32*,0);
  M2C_FIELD(obj,s32*,0x90)=M2C_FIELD(data,s32*,4);
  M2C_FIELD(obj,s32*,0x94)=M2C_FIELD(data,s32*,8);
