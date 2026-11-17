@@ -2944,7 +2944,7 @@ f32 fn_8039DF18(f32);
 extern const f32 lbl_805757B4, lbl_805757BC;
 f32 dir[4], delta[4], point[4];
 f32 length, distance;
-f32 nx, ny, nz, dx, dy, dz;
+f32 nx, ny, nz, dy, dx, dz;
 length=fn_8039DF20(arg1[4]*arg1[4]+arg1[5]*arg1[5]+arg1[6]*arg1[6]);
 nz=arg1[6]/length; ny=arg1[5]/length; nx=arg1[4]/length;
 dir[0]=nx; dir[1]=ny; dir[2]=nz; dir[3]=lbl_805757B4;
@@ -6555,7 +6555,6 @@ void fn_8037E42C(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling 750
 #pragma opt_lifetimes off
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     typedef struct Key58 {
