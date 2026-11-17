@@ -12368,7 +12368,7 @@ void fn_80102EAC(u8 *arg0) {
     s32 fn_80103810(s32, s32, s32);
     M2C_UNK fn_801CBE8C(s32);
     s32 fn_80103A4C(void *, void *);
-    void fn_80103ABC(s32, s32);
+    void fn_80103ABC();
     M2C_UNK fn_8016FB80(s32);
     M2C_UNK fn_800B167C(s32, f32 *);
     extern M2C_UNK lbl_8056FFBC, lbl_8056FF88;
@@ -20114,13 +20114,13 @@ extern "C" void fn_8011052C(void *arg0) {
         n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         src = (void **)(lbl_8056FFBC + 0x228);
         for (i = 0; i < n; i++) {
-            sub = *src;
-            M2C_FIELD(sub, u32 *, 0xA4) &= ~0x01000000;
-            if (M2C_FIELD(arg0, void **, 0x2C) != sub && M2C_FIELD(sub, u32 *, 0x454) == 1) {
-                bool inactive = fn_801CC084(M2C_FIELD(sub, s32 *, 0x94)) == 0;
+            a = *src;
+            M2C_FIELD(a, u32 *, 0xA4) &= ~0x01000000;
+            if (M2C_FIELD(arg0, void **, 0x2C) != a && M2C_FIELD(a, u32 *, 0x454) == 1) {
+                bool inactive = fn_801CC084(M2C_FIELD(a, s32 *, 0x94)) == 0;
                 if (inactive) {
-                    M2C_FIELD(sub, u32 *, 0xA4) |= 0x01000000;
-                    list[*count] = sub;
+                    M2C_FIELD(a, u32 *, 0xA4) |= 0x01000000;
+                    list[*count] = a;
                     (*count)++;
                 }
             }
@@ -20201,11 +20201,11 @@ extern "C" void fn_8011052C(void *arg0) {
                 fn_801C8D28(o);
                 fn_8039E270((u8 *)e1 + 0x114, (u8 *)o + 0x150);
                 M2C_FIELD(e1, u32 *, 0xE8) |= 2;
-                list = M2C_FIELD(arg0, void ***, 0x2C);
-                if (!M2C_FIELD(list, void **, 0x21C)) res = 0;
+                owner = M2C_FIELD(arg0, void **, 0x2C);
+                if (!M2C_FIELD(owner, void **, 0x21C)) res = 0;
                 else {
-                    index = fn_801B2D10(list, 0x45);
-                    table = M2C_FIELD(list, void **, 0x21C);
+                    index = fn_801B2D10(owner, 0x45);
+                    table = M2C_FIELD(owner, void **, 0x21C);
                     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
                     else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
                     if (entry) {
@@ -20213,19 +20213,19 @@ extern "C" void fn_8011052C(void *arg0) {
                         else res = M2C_FIELD(entry, s32 *, 4);
                     } else res = 0;
                 }
-                list = (void **)fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), res, 0x30D42, 0);
+                e2 = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), res, 0x30D42, 0);
                 fn_801C8D28(o);
-                fn_8039E270((u8 *)list + 0x114, (u8 *)o + 0x150);
-                M2C_FIELD(list, u32 *, 0xE8) |= 2;
+                fn_8039E270((u8 *)e2 + 0x114, (u8 *)o + 0x150);
+                M2C_FIELD(e2, u32 *, 0xE8) |= 2;
                 fn_801C19C8(M2C_FIELD(arg0, void **, 0x2C), 0x14);
             } else {
                 e1 = (void *)fn_801B4334(M2C_FIELD(arg0, s32 *, 0x2C), 0x30D41);
                 ((UnkSelectionOwner *)e1)->selection.v06(M2C_FIELD(arg0, s32 *, 0x40) + 0x3DD);
-                list = M2C_FIELD(arg0, void ***, 0x2C);
-                if (!M2C_FIELD(list, void **, 0x21C)) res = 0;
+                owner = M2C_FIELD(arg0, void **, 0x2C);
+                if (!M2C_FIELD(owner, void **, 0x21C)) res = 0;
                 else {
-                    index = fn_801B2D10(list, 0x46);
-                    table = M2C_FIELD(list, void **, 0x21C);
+                    index = fn_801B2D10(owner, 0x46);
+                    table = M2C_FIELD(owner, void **, 0x21C);
                     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
                     else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
                     if (entry) {
@@ -20233,15 +20233,15 @@ extern "C" void fn_8011052C(void *arg0) {
                         else res = M2C_FIELD(entry, s32 *, 4);
                     } else res = 0;
                 }
-                list = (void **)fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), res, 0x30D43, 0);
+                e2 = fn_801B3700(M2C_FIELD(arg0, void **, 0x2C), res, 0x30D43, 0);
                 fn_801C8D28(o);
-                fn_8039E270((u8 *)list + 0x114, (u8 *)o + 0x150);
-                M2C_FIELD(list, u32 *, 0xE8) |= 2;
+                fn_8039E270((u8 *)e2 + 0x114, (u8 *)o + 0x150);
+                M2C_FIELD(e2, u32 *, 0xE8) |= 2;
             }
             ((UnkSelectionOwner *)e1)->selection.v03(M2C_FIELD(arg0, s32 *, 0x40) + 0x3DE, 1);
             M2C_FIELD(arg0, ActorVt **, 0x2C)->v44(0x1B, 0, -1);
             M2C_FIELD(arg0, u32 *, 0x40)++;
-            if (M2C_FIELD(arg0, u32 *, 0x40) < M2C_FIELD(arg0, s32 *, 0x3C)) {
+            if (M2C_FIELD(arg0, u32 *, 0x40) < M2C_FIELD(arg0, u32 *, 0x3C)) {
                 M2C_FIELD(arg0, f32 *, 0x38) = lbl_805727C8 + fn_8039E128(lbl_805727C8);
             } else {
                 M2C_FIELD(arg0, f32 *, 0x38) = lbl_805727BC;
@@ -28412,6 +28412,7 @@ extern "C" void fn_80120950(void *arg0) {
     fn_8018CEA4(self);
 }
 
+#pragma push
 #pragma opt_propagation off
 extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
     extern const f32 lbl_80572994;
@@ -28707,7 +28708,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
 #undef OWN
 #undef OWNI
 }
-#pragma opt_propagation reset
+#pragma pop
 
 #pragma cplusplus reset
 
