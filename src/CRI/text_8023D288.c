@@ -10454,36 +10454,6 @@ void fn_80249034(void) {
 }
 
 #pragma push
-#pragma always_inline on
-static inline void fn_8024909C_Update(volatile s32 *p, volatile s32 *settings) {
-    M2C_UNK fn_803546C0(s32, s32);
-    M2C_UNK OSResumeThread(volatile void *);
-    void fn_80244ED8();
-    extern const char lbl_803CE864[];
-    s32 old;
-    s32 i;
-
-    if (p[0xE4 / 4] != 1) {
-        old = settings[6];
-        p[0x11] = 1;
-        fn_803546C0((s32) (p + 0xE6), p[4]);
-        i = 0;
-        do {
-            OSResumeThread(p + 0xE6);
-            if (p[0x11] == 0) {
-                break;
-            }
-            i++;
-        } while (i < 200000000);
-        if (i == 200000000) {
-            fn_80244ED8((s32) lbl_803CE864);
-        }
-        fn_803546C0((s32) (p + 0xE6), old);
-    }
-}
-#pragma pop
-
-#pragma push
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma cplusplus off
