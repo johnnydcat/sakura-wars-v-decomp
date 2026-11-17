@@ -17607,7 +17607,8 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     VifStateA9C20 s;
     s32 out[9]; u32 colWord,rowWord,maskWord,word;
     const u8 *src; u8 *dst; s32 *values;
-    u32 hdr,low,mask;
+    u32 low,mask;
+    s32 hdr;
     s32 kind,num,valid,more,i,vn,vl,n;
     s32 k,cl;
     VifStateA9C20 *st;
@@ -17641,7 +17642,7 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     st = &s;
     do {
 p=st->current; word=*(u32*)p; hdr=__lwbrx(&word,0);
-st->kind=hdr&0x7F000000; st->immediate=hdr&65535; num=(hdr>>16)&255;
+num=(hdr>>16)&255; st->kind=hdr&0x7F000000; st->immediate=hdr&65535;
 if(!num)num=256;
 st->num=num;
 switch(kind=st->kind) {
@@ -18397,13 +18398,6 @@ static inline s32 ParseHdrA9C20(s32 state, u32 hdr) {
     return num;
 }
 
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
-
-#pragma scheduling 750
-#pragma scheduling 750
-#pragma scheduling 750
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values; s32 *outp,*rowv,*colv;
