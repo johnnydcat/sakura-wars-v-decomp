@@ -6513,7 +6513,8 @@ s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
 const s32 *tabBase=(const s32*)(lbl_803D1C28);
-s32 rate=lbl_803D1EE0[index];
+const s32 *fpsTab=tabBase+0xf;
+s32 rate;
 s32 fps;
 
 s32 ticks;
@@ -6522,8 +6523,9 @@ struct {s32 value;} last;
 s32 frames;
 s32 tens;
 const s32 *table;
-table=tabBase+0xf;
-fps=table[index];
+fpsTab+=index;
+fps=*fpsTab;
+rate=lbl_803D1EE0[index];
 ticks=(s32)fn_80286634(time,rate*2,90000000);
 frames=ticks>>1;
 frames-=offset;
@@ -6730,7 +6732,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     oldW=(self->w+15)/16*16;
     oldH=(self->h+15)/16*16;
     sizeA=oldH*((oldW+31)/32*32)+(oldH/2)*((oldW/2+31)/32*32)*2+32;
-
+    
     W = (rawW + 15) / 16 * 16;
     H = (rawH + 15) / 16 * 16;
     arg2=FrameSizeRaw_80277C5C(rawW,rawH);
@@ -7922,6 +7924,11 @@ void fn_8027A054(s32 arg0) {
 #pragma push
 #pragma opt_store_scheduling on
 #pragma cplusplus off
+#pragma dont_inline off
+static inline void InitBufferHeader8027(s32 *t, s32 base, s32 count, s32 stride) {
+ t[0]=base; t[1]=count; t[2]=stride; t[3]=base; t[4]=0;
+}
+#pragma dont_inline reset
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 #pragma cplusplus reset
 #pragma opt_store_scheduling off
@@ -10624,19 +10631,13 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
-    struct { s32 (*open)(void *,s32 *,s32 *); s32 (*close)(void *,s32 *,s32 *); s32 zero; s32 (*read)(void *,s32 *,s32 *); s32 (*seek)(void *,s32 *,s32 *); s32 (*tell)(void *,s32 *,s32 *); } cb;
-    cb.open = &fn_8027F380;
-    cb.close = &fn_8027F3E8;
-    cb.zero = 0;
-    cb.read = &fn_8027F458;
-    cb.seek = &fn_8027F494;
-    cb.tell = &fn_8027F518;
-    M2C_FIELD(arg0, void * *, 0xD98) = (void *)cb.open;
-    M2C_FIELD(arg0, void * *, 0xD9C) = (void *)cb.close;
-    M2C_FIELD(arg0, s32 *, 0xDA0) = cb.zero;
-    M2C_FIELD(arg0, void * *, 0xDA4) = (void *)cb.read;
-    M2C_FIELD(arg0, void * *, 0xDA8) = (void *)cb.seek;
-    M2C_FIELD(arg0, void * *, 0xDAC) = (void *)cb.tell;
+
+    M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
+    M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
+    M2C_FIELD(arg0, s32 *, 0xDA0) = 0;
+    M2C_FIELD(arg0, void * *, 0xDA4) = (void *) &fn_8027F458;
+    M2C_FIELD(arg0, void * *, 0xDA8) = (void *) &fn_8027F494;
+    M2C_FIELD(arg0, void * *, 0xDAC) = (void *) &fn_8027F518;
     M2C_FIELD(arg1, s32 *, 0x18) = 0;
     M2C_FIELD(arg1, s32 *, 0x1C) = 0;
     M2C_FIELD(arg1, s32 *, 0x20) = 0;
