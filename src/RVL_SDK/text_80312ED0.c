@@ -1427,8 +1427,7 @@ PPCSync();
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_store_scheduling off
-#pragma scheduling 601
+#pragma scheduling 7400
 void fn_80313320(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
