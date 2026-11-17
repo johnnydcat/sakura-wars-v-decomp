@@ -4983,7 +4983,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8429,13 +8429,15 @@ s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
+MsgHook *h;
 struct HookSlot *slot; s32 i; s32 off; struct HookSlot *base;
+h=(MsgHook *)(void *)&state->report;
 if ((u32)arg0>7) {
  const u8 *msg=lbl_803CE0E0+0x47;
- if (msg==0) HookReportInvokeFn(&state->report,0);
+ if (msg==0) h->func(h->arg,0);
  else {
   fn_80249920((s32)state->message,0x100,(s32)msg,0xff);
-  if(state->report.fn) HookReportInvokeFn(&state->report,state->message);
+  if(state->report.fn) h->func(h->arg,state->message);
  }
  return -1;
 }
@@ -8444,10 +8446,10 @@ for(i=0, slot=base+off;i<6;i++) { if(slot->fn==0) { slot->fn=(s32(*)(s32))arg1; 
     if(arg3) slot->unk8=(s32)arg3; else slot->unk8=(s32)(lbl_803CE0E0+0x6d); break; } slot++; }
 if(i==6) {
  const u8 *msg=lbl_803CE0E0+0x75;
- if (msg==0) HookReportInvokeFn(&state->report,0);
+ if (msg==0) h->func(h->arg,0);
  else {
   fn_80249920((s32)state->message,0x100,(s32)msg,0xff);
-  if(state->report.fn) HookReportInvokeFn(&state->report,state->message);
+  if(state->report.fn) h->func(h->arg,state->message);
  }
  i=-1;
 }
@@ -10721,6 +10723,8 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
     M2C_FIELD(s, s32 *, 0x10) = M2C_FIELD(src, s32 *, 0xC);
     M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
 }
+volatile s32 lbl_80462198[4];
+s32 lbl_804621A8[7];
 #pragma push
 #pragma cplusplus off
 #pragma cplusplus off
