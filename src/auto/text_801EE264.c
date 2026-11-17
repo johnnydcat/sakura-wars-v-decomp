@@ -67,6 +67,16 @@ typedef struct AnimEntry7708 { f32 scale; f32 a[4]; f32 b[4]; f32 pos[3]; } Anim
 typedef struct AnimVec4_7708 { f32 x, y, z, w; } AnimVec4_7708;
 typedef struct AnimVec3_7708 { f32 x, y, z; } AnimVec3_7708;
 typedef struct AnimRow7708 { f32 scale; AnimVec4_7708 a; AnimVec4_7708 b; AnimVec3_7708 pos; } AnimRow7708;
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline void CopyAnimEntry7708(u32 scale, AnimEntry7708 *d, const AnimEntry7708 *s) {
+ *(AnimVec4_7708 *)d->a=*(const AnimVec4_7708 *)s->a;
+ *(u32 *)&d->scale=scale;
+ *(AnimVec4_7708 *)d->b=*(const AnimVec4_7708 *)s->b;
+ *(AnimVec3_7708 *)d->pos=*(const AnimVec3_7708 *)s->pos;
+}
+#pragma pop
 extern u8 lbl_803C6C70[];
 extern u8 lbl_803C6C84[];
 extern u8 lbl_803C6C98[];
@@ -1742,11 +1752,12 @@ void fn_801F151C(void *arg0) {
     case 4: {
         u8 *q;
         s32 i;
+        s32 n;
         for (q = arg0, i = 0; i < M2C_FIELD(arg0, s32 *, 0x1B8); q += 4, i++) {
             if (*M2C_FIELD(q, u32 **, 0x3C) & 0x80000000) return;
         }
         if (fn_801E4294(M2C_FIELD(arg0, s32 *, 0x6C)) == 0) return;
-        for (cursor = arg0, i = 0; i < M2C_FIELD(arg0, s32 *, 0x1B8); cursor += 4, i++) {
+        for (cursor = arg0, n = 0; n < M2C_FIELD(arg0, s32 *, 0x1B8); cursor += 4, n++) {
             if (fn_8001AC78(M2C_FIELD(cursor, s32 *, 0x5C), M2C_FIELD(cursor, s32 *, 0x3C), 0, 0, 0, 0) == 0) {
                 fn_800179FC(arg0, lbl_803C7628 + 0x37);
                 M2C_FIELD(arg0, s32 *, 0x1C0) = -1;
@@ -2706,6 +2717,15 @@ void fn_801F37E4(void *arg0) {
 #pragma push
 #pragma opt_lifetimes off
 
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_propagation off
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+#pragma opt_propagation off
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
 #pragma opt_propagation off
