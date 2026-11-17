@@ -30394,7 +30394,7 @@ extern "C" s32 fn_801C03C4(void *arg0) {
 #pragma opt_lifetimes off
 static inline u32 GetTblEntry_801C0458(s32 id) {
     extern s32 lbl_8056FF68;
-    return ((u32 *) lbl_8056FF68)[id + 0xB0];
+    return *(u32 *) (lbl_8056FF68 + (id + 0xB0) * 4);
 }
 s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
