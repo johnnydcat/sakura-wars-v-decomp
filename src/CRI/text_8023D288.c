@@ -8490,16 +8490,23 @@ s32 fn_80245058();
 #pragma opt_lifetimes off
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
+void fn_80249920(s32, M2C_UNK, s32, s32);
 HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 i;
 s32 remaining;
-if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
-i=0;
-remaining=6;
+if ((u32)arg0>7) {
+u8 *report=(u8 *)state+0x120;
+if (lbl_803CE0E0+0x47 == NULL) ((void (*)(s32, void *))*(void **)report)(*(s32 *)(report+4), NULL);
+else {
+fn_80249920((s32)state->message, 0x100, (s32)(lbl_803CE0E0+0x47), 0xFF);
+if(*(void **)report) ((void (*)(s32, void *))*(void **)report)(*(s32 *)(report+4), state->message);
+}
+return -1;
+}
 slot=state->slots[0];
 slot+=arg0*6;
-for(;remaining;slot++,i++,remaining--) {
+for(i=0,remaining=6;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
 if(arg3) slot->unk8=(s32)arg3;
@@ -8507,7 +8514,15 @@ else slot->unk8=(s32)(lbl_803CE0E0+0x6d);
 break;
 }
 }
-if(i==6) { HookReport(state,lbl_803CE0E0+0x75); i=-1; }
+if(i==6) {
+u8 *report=(u8 *)state+0x120;
+if (lbl_803CE0E0+0x75 == NULL) ((void (*)(s32, void *))*(void **)report)(*(s32 *)(report+4), NULL);
+else {
+fn_80249920((s32)state->message, 0x100, (s32)(lbl_803CE0E0+0x75), 0xFF);
+if(*(void **)report) ((void (*)(s32, void *))*(void **)report)(*(s32 *)(report+4), state->message);
+}
+i=-1;
+}
 return i;
 }
 #pragma pop
@@ -8911,7 +8926,7 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma peephole 16
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    HookState *state = &lbl_80460E38;
+    register HookState *state = &lbl_80460E38;
     struct { s32 *p; } counts;
 
     if (state->unk0 == 0) {
@@ -8953,10 +8968,10 @@ void fn_80245DA8(void);
 #pragma scheduling 7400
 void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
- register HookState *state;
+ HookState *state;
  struct { s32 *p; } counts;
  state=&lbl_80460E38;
- state->unk0--;
+ state->unk0-=1;
  if(state->unk0==0) {
   memset(state->running,0,0x20);
   memset(&state->callbacks[0],0,8);
@@ -10813,7 +10828,6 @@ void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *const volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
-    union { u8 *bytes; s32 *words; } sel;
     s32 *settings;
 
     (void) lbl_803CE860[0];
@@ -10821,9 +10835,7 @@ void fn_802494A4(s32 arg0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
-        sel.bytes = (u8 *) base;
-        sel.bytes += 0x10;
-        settings = sel.words;
+        settings = (s32 *) &base[4];
         if (arg0 == 0) {
             settings[5] = 0x10;
             base[4] = 1;
