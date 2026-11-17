@@ -32,7 +32,7 @@ static inline Word *SetWordValue(Word *dst, Word src) {
 
 void *fn_80205688(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
-          s32 fn_802057B0();
+          void fn_802057B0();
       M2C_UNK fn_8009518C(void *, void *);
       extern M2C_UNK lbl_8040A730[38];
       extern M2C_UNK lbl_8040A5E8[40];
@@ -84,7 +84,7 @@ void *fn_80205688(void *arg0, M2C_UNK arg1) {
 
   #pragma opt_common_subs off
   #pragma opt_propagation off
-s32 fn_802057B0(void *arg0) {
+void fn_802057B0(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
     void *fn_803ACD98(void *, char *, s32, s32);
     s32 strlen(const char *);
@@ -151,7 +151,7 @@ s32 fn_802057B0(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
     M2C_FIELD(arg0, s32 *, 0x104) = 0;
-    return 0;
+
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
@@ -794,12 +794,12 @@ extern "C" void fn_80207050(void *arg0) {
     extern void *lbl_8056FC10;
     extern const u8 lbl_803C92E8[176];
     typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
-    Variant v1, v2, v;
+    s32 i23;
+Variant v1, v2, v;
     void *p29, *p30;
-    s32 n, i28, i25, i27, i24, i23, i26, i31, value, count;
-
+    s32 n, i28, i25, i27, i24, i31, value, count;
 void *a24p,*a28p,*a2cp,*a30p;
-    s32 blocked,disallow;
+    s32 blocked,disallow; s32 i26;
     f32 fn_8009195C(void);s32 fn_80011CDC(s32);s32 fn_800160C8(void);
     s32 menuB,menuA,param;
     void *a34;
@@ -839,7 +839,7 @@ extern const f32 lbl_80574920;
     else if (v1.type == 1) value = (s32) v1.value.f;
     else value = 0;
     i26 = 0;
-    if (value == 0) {
+    if (0 == value) {
         if ((u32)__cvt_fp2unsigned(lbl_80574930 * (M2C_FIELD(arg0, f32 *, 0x94) * M2C_FIELD(arg0, f32 *, 0x98))) == 0xff) i26 = 1;
     }
     if (&v1.obj != NULL && (ref=v1.obj) != NULL) {
