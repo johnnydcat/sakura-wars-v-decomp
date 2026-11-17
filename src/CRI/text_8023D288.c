@@ -1195,13 +1195,6 @@ static inline s32 HookCallback_GetArg(HookCallback *cb) {
 static inline s32 HookCallback_ArgWord(s32 *cb) {
     return cb[1];
 }
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline s32 HookCallback_ArgAt(HookCallback *cb) {
-    return cb->arg;
-}
-#pragma pop
 #pragma cplusplus on
 static inline s32 HookCallback_GetArgRef(HookCallback &cb) {
     return cb.arg;
@@ -10329,7 +10322,6 @@ void fn_80248E40(void *arg0, s32 arg1) {
  }
  }
 }
-#pragma pop
 #pragma scheduling reset
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
