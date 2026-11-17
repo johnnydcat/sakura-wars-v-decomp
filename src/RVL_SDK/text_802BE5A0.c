@@ -4353,7 +4353,7 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void ApplyCalib802C9480(f32 *cal, s32 co, void **outp) {
+static inline void ApplyCalib802C9480(f32 *cal, s32 chan, void **outp) {
  extern const f32 lbl_80575308;
  f64 fn_80224434(f64); f64 fn_80224028(f64);
  u32 j;
@@ -4361,13 +4361,13 @@ static inline void ApplyCalib802C9480(f32 *cal, s32 co, void **outp) {
  s32 off=(u8)j*8;u8 *base=(u8*)*outp;u8 *q=base+off;s16 x=M2C_FIELD(q,s16*,8);
  if(x!=0 || M2C_FIELD(q,s16*,10)!=0x2ff) {
  u8 *p=base+off;
- f32 dx=(f32)x+M2C_FIELD((u8*)cal+co,f32*,0)-M2C_FIELD((u8*)cal+co,f32*,0x20);
+ f32 dx=(f32)x+cal[chan]-cal[chan+8];
  f32 tmp;
- f32 dy=(f32)M2C_FIELD(p,s16*,10)+M2C_FIELD((u8*)cal+co,f32*,0x10)-M2C_FIELD((u8*)cal+co,f32*,0x30);
- tmp=dy*(f32)fn_80224434(lbl_80575308*M2C_FIELD((u8*)cal+co,f32*,0x40));
- M2C_FIELD(p,s16*,8)=(s16)(s32)(M2C_FIELD((u8*)cal+co,f32*,0x20)+(dx*(f32)fn_80224028(lbl_80575308*M2C_FIELD((u8*)cal+co,f32*,0x40))-tmp));
- tmp=dy*(f32)fn_80224028(lbl_80575308*M2C_FIELD((u8*)cal+co,f32*,0x40));
- M2C_FIELD((u8*)*outp+off,s16*,10)=(s16)(s32)(M2C_FIELD((u8*)cal+co,f32*,0x30)+(dx*(f32)fn_80224434(lbl_80575308*M2C_FIELD((u8*)cal+co,f32*,0x40))+tmp));
+ f32 dy=(f32)M2C_FIELD(p,s16*,10)+cal[chan+4]-cal[chan+12];
+ tmp=dy*(f32)fn_80224434(lbl_80575308*cal[chan+16]);
+ M2C_FIELD(p,s16*,8)=(s16)(s32)(cal[chan+8]+(dx*(f32)fn_80224028(lbl_80575308*cal[chan+16])-tmp));
+ tmp=dy*(f32)fn_80224028(lbl_80575308*cal[chan+16]);
+ M2C_FIELD((u8*)*outp+off,s16*,10)=(s16)(s32)(cal[chan+12]+(dx*(f32)fn_80224434(lbl_80575308*cal[chan+16])+tmp));
  }
  }
 }
