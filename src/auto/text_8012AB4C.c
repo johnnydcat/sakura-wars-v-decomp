@@ -709,6 +709,12 @@ static inline void *GetTableEntry40C68(void *list, u32 index) {
     return table[index];
 }
 
+typedef struct {
+    s32 state;
+    s32 unk4;
+    u32 ids[1];
+} Cmd40C68;
+
 static inline void *GetTableEntryAt40C68(void * __restrict list, const s32 *slot) {
     void **table = M2C_FIELD(list, void ***, 0x38);
     u32 index = slot[2];
