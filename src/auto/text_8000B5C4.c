@@ -8438,13 +8438,6 @@ extern void *lbl_8043B948[4];
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
-extern "C" static inline void SetCamTimes80016F70(s32 unused, void **cams) {
-    M2C_FIELD(cams[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(cams[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(cams[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(cams[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-}
-
 extern "C" s32 fn_80016F70(void *arg0) {
 #pragma cplusplus off
     void fn_80017C04(void);
