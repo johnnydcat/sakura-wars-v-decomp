@@ -3706,16 +3706,16 @@ typedef void Ret8038D124;
 #pragma push
 #pragma use_lmw_stmw on
 #pragma scheduling 601
+#pragma scheduling 601
 Ret8038D124 fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
+s32 mode=0;
 u32 type;
-u32 mode=0;
-type=M2C_FIELD(arg0,u32*,0)>>28;
-lbl_80570AF0=type;
+lbl_80570AF0=type=M2C_FIELD(arg0,u32*,0)>>28;
 switch(type) {
 case 0: case 1:
 if(lbl_8056FB10==-1) goto go;
@@ -3736,6 +3736,7 @@ fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
 if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
+#pragma scheduling reset
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -7482,10 +7483,11 @@ angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
 {f32 ty, q20, tx, k8, k19, k4;
  k4=lbl_8056FBC4; k8=lbl_8056FBC8; k19=p[19]; q20=p[20]; tx=p[10]; ty=p[11];
- sy=k4*k19; sx=q20*k8;
+ 
  ox=lbl_805759B4-(lbl_805759C4-k4/x);
  oy=lbl_805759B4-(lbl_805759C4-k8/y);
- x=ty/sx; y=tx/sy;}
+ k8 *= q20; k19 = k4 * k19;
+ x=ty/k8; y=tx/k19;}
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
 GXSetProjection((u8*)lbl_8056DF30,0);
@@ -12946,9 +12948,9 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
   u64 bits;
   s32 *curves;
   f32 *values;
-  s = scale;
-  arg0 = (f32*)dst;
   t = time;
+  arg0 = (f32*)dst;
+  s = scale;
   bits = M2C_FIELD(arg1,u64*,0);
   curves = M2C_FIELD(arg1,s32**,8);
   values = M2C_FIELD(arg1,f32**,12);
@@ -15688,7 +15690,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma opt_strength_reduction off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
-    s32 b, a, c, d, f, e, g, h;
+    s32 b, a, c, d, e, f, g, h;
     s32 x;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
@@ -17587,9 +17589,9 @@ void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; s32 n=0; index+=4; q=(u32 *)((u8 *)arg1+(index<<2)); if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n<<2; goto valid_command;}
+   case 1: {u32 *q; u32 n; index+=4; q=(u32 *)((u8 *)arg1+(index<<2)); n=0; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n<<2; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 *q; s32 n=0; index+=8; q=(u32 *)((u8 *)arg1+(index<<2)); if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
+   case 3: {u32 *q; u32 n; index+=8; q=(u32 *)((u8 *)arg1+(index<<2)); n=0; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
