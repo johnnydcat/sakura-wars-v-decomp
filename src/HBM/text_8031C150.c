@@ -1401,6 +1401,7 @@ void fn_8031C150(void *arg0) {
     s32 fn_8021C530();
     void fn_803311E0();
     M2C_UNK fn_80345F00();
+    const f32 *pool = lbl_803D80A8;
     HBMPointerPosition pos;
     Mtx1C150 matrix;
     char text[0x40];
@@ -1745,7 +1746,6 @@ void fn_8031CB20(void *arg0) {
 
 #pragma push
 #pragma dont_inline on
-#pragma opt_common_subs off
 #pragma cplusplus off
 Ret8031CBB0 fn_8031CBB0();
 #pragma cplusplus reset
