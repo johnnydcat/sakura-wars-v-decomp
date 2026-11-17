@@ -8323,6 +8323,7 @@ done:
     return;
 one:
     fn_800B3584(arg0, 1);
+    return;
 }
 #pragma push
 #pragma optimization_level 3
@@ -10503,8 +10504,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -17862,7 +17863,7 @@ extern "C" void fn_800C59B0(void *arg0) {
     u32 row;
     u32 i;
     void *obj;
-    u32 j;
+    register u32 j;
     u32 n;
     u32 k;
     void *e;
@@ -17871,7 +17872,7 @@ extern "C" void fn_800C59B0(void *arg0) {
     struct ValueRef {s32 v;} valueRef;
     s32 w;
     const void *self=arg0;
-    u32 pairOffset;
+    
 
     row = 4;
     if (M2C_FIELD(self, void **, 0x14) == 0) {
