@@ -6687,7 +6687,7 @@ static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
 
 #pragma push
 #pragma cplusplus off
-s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3);
+s32 fn_80277C5C();
 #pragma cplusplus reset
 #pragma scheduling 7400
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
