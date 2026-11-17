@@ -332,8 +332,9 @@ s32 fn_802B19E0(M2C_UNK arg0, s32 arg1, void *arg2) {
 #pragma cplusplus on
 #pragma push
 #pragma peephole on
-#pragma opt_store_scheduling on
-#pragma opt_propagation on
+#pragma opt_store_scheduling off
+#pragma opt_propagation off
+#pragma opt_lifetimes on
 extern "C" s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
     f32 fn_802B3220(void *);
     f32 fn_802B3280(void *);
