@@ -723,7 +723,7 @@ u16 ph,py; s16 yo;
  maxX=x>maxX?maxX:(x<0?0:x);
  M2C_FIELD(lbl_804A66D8,u16*,8)=maxX;
  fieldMode=M2C_FIELD(lbl_804A66D8,s32*,0x20);
- divisor=(fieldMode==0)+1;
+ divisor=((u32)__cntlzw(fieldMode)>>5)+1;
  py=M2C_FIELD(lbl_804A66D8,u16*,2);yo=lbl_8057026E;
  parity=py&1;
  y=(s16)py+yo;
@@ -733,8 +733,7 @@ u16 ph,py; s16 yo;
  bottom=(s16)py+(s16)ph;
  bottom=yo+bottom;
  limit=bottom-limit;
- top=(s16)py+yo;
- top-=parity;
+ top=y-parity;
 
  M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
  M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(limit);
