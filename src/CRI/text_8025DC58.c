@@ -5409,9 +5409,9 @@ void *sub;
 void (*f)(void *); void (*g)(void *);
 s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
-ycoord=*(struct Coord*)((u8*)arg4+0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
-mode=M2C_FIELD(arg0,s32 *,0xB1C);
-hx=(x>>31)+x; hy=(ycoord.value>>31)+ycoord.value; tableoff=mode*16;
+x=M2C_FIELD(arg4,u32 *,0x18); hx=(x>>31)+x;
+ycoord=*(struct Coord*)((u8*)arg4+0x1C); hy=(ycoord.value>>31)+ycoord.value;
+mode=M2C_FIELD(arg0,s32 *,0xB1C); tableoff=mode*16;
 dy=x&1;
 offx=arg2[1]+((s32)x>>1);
 address.value=arg2[0]+(hx>>2);
@@ -6080,6 +6080,7 @@ a+=stride; b+=stride; out+=2; if(loop.row==7) out+=16;
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 void fn_80260324(void *arg0) {
+ /* planarity-lift / pel averaging: four byte-phase cases */
  u32 *dst;
  u8 *p;
  s32 stride;
