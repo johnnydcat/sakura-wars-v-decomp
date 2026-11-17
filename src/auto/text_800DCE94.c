@@ -8655,7 +8655,7 @@ void fn_800E58E8(void *arg0) {
 
 #pragma use_lmw_stmw on
 #pragma push
-#pragma opt_lifetimes on
+#pragma opt_lifetimes off
 #pragma cplusplus off
 void fn_800E597C(void *arg0);
 #pragma cplusplus reset
