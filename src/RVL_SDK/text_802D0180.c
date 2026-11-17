@@ -550,18 +550,18 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-u8 lbl_804AA480[1872]={0};
-static u8 lbl_804AABD0[264]={0};
-static u8 lbl_804AACD8[96]={0};
-static u8 lbl_804AAD38[1128]={0};
-static u8 lbl_804AB1A0[160]={0};
-static s32 lbl_804AB240[16]={0};
-static u8 lbl_804AB280[140]={0};
-static u8 lbl_804AB30C[212]={0};
-static u8 lbl_804AB3E0[4096]={0};
-static u8 lbl_804AC3E0[520]={0};
-static u16 lbl_804AC5E8[16]={0};
-static u16 lbl_804AC608[16]={0};
+extern u8 lbl_804AA480[1872];
+extern u8 lbl_804AABD0[264];
+extern u8 lbl_804AACD8[96];
+extern u8 lbl_804AAD38[1128];
+extern u8 lbl_804AB1A0[160];
+extern s32 lbl_804AB240[16];
+extern u8 lbl_804AB280[140];
+extern u8 lbl_804AB30C[212];
+extern u8 lbl_804AB3E0[4096];
+extern u8 lbl_804AC3E0[520];
+extern u16 lbl_804AC5E8[16];
+extern u16 lbl_804AC608[16];
 #pragma pop
 static inline s32 WudBusy802CFE00(void) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
@@ -1999,7 +1999,7 @@ extern u8 lbl_805703C5,lbl_805703C6;
 extern s32 lbl_805703C8,lbl_805703CC,lbl_805703D0;
 u8 msg1[256]; u8 msg[256];
 u8 *base=lbl_80419158;
-s32 n; u8 count; u8 chunk; s32 bytes; struct { s32 v; } i; u32 address,remaining; struct { u8 *v; } src;
+s32 n; u8 count; u8 chunk; s32 bytes; struct { s32 v; } i; u32 address,remaining;
 if(arg0) {
 if((u32)lbl_805703D0==(u32)lbl_805703CC) {
 n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
@@ -2015,8 +2015,7 @@ chunk=remaining<251?remaining:251;
 address=lbl_805703C8+lbl_805703CC;
 msg[0]=address;msg[1]=address>>8;msg[2]=address>>16;msg[3]=address>>24;
 i.v=0;
-src.v=base+0xE8;
-for(;chunk>i.v;++i.v) msg[i.v+4]=*((u8 *)((lbl_805703CC+(u32)src.v)+i.v)+8);
+for(;chunk>i.v;++i.v) msg[i.v+4]=base[(u32)lbl_805703CC+0xE8+i.v+8];
 lbl_805703CC+=chunk;
 WUD_DEBUGPrint((s32)(base+0x8D8),lbl_805703CC);
 BTM_VendorSpecificCommand(0xFC4C,(u8)(chunk+4),msg,(void (*)(void))fn_802D0740);
@@ -2072,6 +2071,7 @@ void fn_802D0BC0(void) {
     void fn_802D0B60(void);
     void BTM_VendorSpecificCommand(u16, u8, void *, void (*)(void));
     extern u8 lbl_80419158[];
+    extern u8 lbl_80419240[8];
     extern s32 __OSInIPL;
     extern u8 lbl_805703B4;
     extern s32 lbl_805703C8;
@@ -2080,7 +2080,7 @@ void fn_802D0BC0(void) {
  u32 lo, hi, lo2, hi2;
 
     WUD_DEBUGPrint((s32)(lbl_80419158 + 0x938));
-    t = lbl_80419158 + 0xE8;
+    t = lbl_80419240;
     
  lo2 = (t[3] << 8) + t[2]; hi2 = (t[7] << 8) + t[6];
  lo = (lo2 << 8) + t[1]; hi = (hi2 << 8) + t[5];
@@ -2160,7 +2160,7 @@ void fn_802D0E30(void *arg0) {
  status=BTA_DmAddDevice(p+0x40,p+0x46,0,0);
  WUD_DEBUGPrint((s32)(str+0x97C),status);
  if(memcmp(p,str+0x268,16)==0 || (memcmp(p,str+0x27C,16)==0 && lbl_8056F638)) {
- config.value=0xD9; config.data=lbl_80419158;
+ config.value=0xD9; config.data=(void *)&lbl_80419158;
  WUD_DEBUGPrint((s32)(str+0x998));
  copy=config;
  BTA_HhAddDev(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
@@ -2566,8 +2566,8 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_804AA480[1872];
     extern u8 lbl_805703D4;
 
-    register u8 *str = lbl_80419158;
-    register u8 *p = lbl_804AA480;
+    register u8 *str;
+    register u8 *p;
     u8 *data = arg1;
     u8 *q;
     u8 *dev;
@@ -2579,6 +2579,8 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     u32 status;
     u8 tmp[6];
 
+    p = lbl_804AA480;
+    str = lbl_80419158;
     WUD_DEBUGPrint((s32) (str + 0xa7c));
     switch (arg0) {
     case 0:
