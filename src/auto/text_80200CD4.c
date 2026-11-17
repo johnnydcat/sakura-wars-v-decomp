@@ -12,16 +12,6 @@ static Vec3_80200CD4 lbl_8040A194;
 static Vec3_80200CD4 lbl_8040A1A0;
 extern const Vec3_80200CD4 lbl_803C9750;
 
-#pragma scheduling 750
-#pragma scheduling reset
-#pragma scheduling 750
-#pragma opt_lifetimes off
-#pragma scheduling 7400
-#pragma scheduling 750
-#pragma scheduling reset
-#pragma scheduling 750
-#pragma opt_lifetimes off
-#pragma scheduling 7400
 void fn_80200CD4(void) {
     u8 *d = (u8 *)&lbl_8040A138;
     u64 pair = ((u64)(u32)lbl_8040A188.x << 32) | (u64)(u32)lbl_8040A188.y;
