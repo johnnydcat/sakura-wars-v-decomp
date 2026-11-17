@@ -336,7 +336,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     bit = cnt & 1;
     lbl_8056F588 = cnt;
     addr = ((((-bit & 0x800) + 0xD10000) << 6) & 0x3FFFFF00) | 0x80000000;
-    while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
+    while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
         fn_80214F44(0x34000000, &sp9, 1);
