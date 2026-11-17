@@ -25,14 +25,6 @@ static inline void CriResetBlockE92C(void *p) {
     words[4]=0; words[5]=0; words[6]=0; words[7]=0;
     ((s16*)p)[16]=0; ((s16*)p)[17]=0;
 }
-static inline void CriSetCallbacksE92C(void *h, void *a, void *b, void *c, void *d, void *e) {
-    M2C_FIELD(h, void **, 0xD98) = a;
-    M2C_FIELD(h, void **, 0xD9C) = b;
-    M2C_FIELD(h, s32 *, 0xDA0) = 0;
-    M2C_FIELD(h, void **, 0xDA4) = c;
-    M2C_FIELD(h, void **, 0xDA8) = d;
-    M2C_FIELD(h, void **, 0xDAC) = e;
-}
 #pragma pop
 typedef struct HookOwner57B40 { s32 address; } HookOwner57B40;
 extern void *lbl_80471E10[];
@@ -6725,7 +6717,6 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 fn_80272BE8(s32, s32);
     void fn_80279650(u8 *, s32 *, s32);
     s32 *dim = arg1;
-    Dec *self;
     s32 sizeA;
     s32 W, H, oldW, oldH;
     s32 rawW=dim[0], rawH=dim[1];
@@ -6733,7 +6724,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     u8 *buf; s32 used, m, i, n, total, count;
     void *out;
     u8 *ctx;
-
+    Dec *self;
 
     self = arg0;
     ctx = (u8 *)arg0 + 0x27f8;
@@ -10635,13 +10626,18 @@ s32 fn_8027F3E8(void *, s32 *, s32 *);
 s32 fn_8027F458(void *, s32 *, s32 *);
 s32 fn_8027F494(void *, s32 *, s32 *);
 s32 fn_8027F518(void *, s32 *, s32 *);
+    void *e = (void *)fn_8027F518;
+    void *d = (void *)fn_8027F494;
+    void *c = (void *)fn_8027F458;
+    void *b = (void *)fn_8027F3E8;
+    void *a = (void *)fn_8027F380;
 
-    M2C_FIELD(arg0, void * *, 0xD98) = (void *) &fn_8027F380;
-    M2C_FIELD(arg0, void * *, 0xD9C) = (void *) &fn_8027F3E8;
+    M2C_FIELD(arg0, void **, 0xD98) = a;
+    M2C_FIELD(arg0, void **, 0xD9C) = b;
     M2C_FIELD(arg0, s32 *, 0xDA0) = 0;
-    M2C_FIELD(arg0, void * *, 0xDA4) = (void *) &fn_8027F458;
-    M2C_FIELD(arg0, void * *, 0xDA8) = (void *) &fn_8027F494;
-    M2C_FIELD(arg0, void * *, 0xDAC) = (void *) &fn_8027F518;
+    M2C_FIELD(arg0, void **, 0xDA4) = c;
+    M2C_FIELD(arg0, void **, 0xDA8) = d;
+    M2C_FIELD(arg0, void **, 0xDAC) = e;
     M2C_FIELD(arg1, s32 *, 0x18) = 0;
     M2C_FIELD(arg1, s32 *, 0x1C) = 0;
     M2C_FIELD(arg1, s32 *, 0x20) = 0;
