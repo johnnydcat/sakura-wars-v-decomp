@@ -5,7 +5,7 @@
 #pragma always_inline on
 static inline void ClearRingGap6F54(s16 *ring,s32 start,s32 end) {
     s32 i;
-    for(i=start+1;i<end;i++) ring[2*(i%64)]=-1;
+    for(i=++start;i<end;i++) ring[2*(i%64)]=-1;
 }
 #pragma pop
 
@@ -6398,9 +6398,7 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
             if (end < start) {
                 end += 0x400;
             }
-            for (i = start + 1; i < end; i++) {
-                ring[i % 64].a = -1;
-            }
+            ClearRingGap6F54((s16*)ring,start,end);
         }
     }
     i = M2C_FIELD(arg1, s32 *, 0x14) % 64;
