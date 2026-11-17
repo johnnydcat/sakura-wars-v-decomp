@@ -64,6 +64,13 @@ typedef struct CriFsTableD7BC { u8 pad0[0x10]; CriFsSlotD7BC slots[40]; } CriFsT
 typedef struct CriZeroSub559F8 { s64 pre[17]; s64 arr[62]; } CriZeroSub559F8;
 typedef struct CriZeroObj559F8 { s64 first[17]; CriZeroSub559F8 sub; } CriZeroObj559F8;
 typedef struct CriPtr559F8 { s64 *p; } CriPtr559F8;
+static inline void ZeroSub802559F8(CriZeroSub559F8 *s) {
+    s32 i;
+    for (i = 0; i < 17; i++) s->arr[i] = 0;
+    for (i = 0; i < 17; i++) s->arr[17 + i] = 0;
+    for (i = 0; i < 17; i++) s->arr[34 + i] = 0;
+    for (i = 0; i < 11; i++) s->arr[51 + i] = 0;
+}
 void __dcbi(void *, unsigned int);
 void __dcbz_l(void *, unsigned int);
 typedef struct Fn8023FF6CQuad { s32 x, y, z, w; } Fn8023FF6CQuad;
@@ -9839,28 +9846,28 @@ void fn_80256028(void *arg0);
 #pragma cplusplus reset
 void fn_80256028(void *arg0) {
     s32 mode;
-    u32 base;
+    s32 *p;
     s32 buffer;
 
     mode = 4;
-    base = (u32)((u8 *)arg0 + 0xAD8);
+    p = (s32 *)((u8 *)arg0 + 0xAD8);
     buffer = (s32)((u8 *)arg0 + 0x380);
     if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
     M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    ((s32 *)base)[0] = buffer;
-    ((s32 *)base)[2] = buffer;
-    ((s32 *)base)[4] = buffer;
-    ((s32 *)base)[6] = buffer;
-    ((s32 *)base)[8] = buffer;
-    ((s32 *)base)[10] = buffer;
-    ((s32 *)base)[1] = 8;
-    ((s32 *)base)[3] = 8;
-    ((s32 *)base)[5] = 8;
-    ((s32 *)base)[7] = 8;
-    ((s32 *)base)[9] = 8;
-    ((s32 *)base)[11] = 8;
+    p[0] = buffer;
+    p[2] = buffer;
+    p[4] = buffer;
+    p[6] = buffer;
+    p[8] = buffer;
+    p[10] = buffer;
+    p[1] = 8;
+    p[3] = 8;
+    p[5] = 8;
+    p[7] = 8;
+    p[9] = 8;
+    p[11] = 8;
 }
 #pragma pop
 #pragma pop
