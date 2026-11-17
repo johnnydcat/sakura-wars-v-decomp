@@ -14,7 +14,7 @@ void fn_80156ED0(s32 arg0) {
 }
 
 #pragma global_optimizer off
-#pragma scheduling 750
+#pragma scheduling 602
 void *fn_80156ED8(void *arg0, s32 arg1, s32 arg2)
 {
   void fn_8014B41C(void *, s32, s32);
