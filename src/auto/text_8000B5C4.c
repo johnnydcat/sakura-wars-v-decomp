@@ -725,10 +725,8 @@ static inline f32 SwapF32Pair_8005F35C(f32 *p) {
 
 #pragma push
 #pragma inline all
-static inline void ReadPosition_80051A70(void *obj, u32 *out) {
-    f32 *src;
+static inline void ReadPosition_80051A70(f32 *src, u32 *out) {
     out[0]=0; out[1]=0; out[2]=0; out[3]=0;
-    src=M2C_FIELD(obj, f32 **, 0x2C);
     ((f32 *)out)[0]=SwapF32Pair_8005F35C(src+5);
     ((f32 *)out)[1]=SwapF32Pair_8005F35C(src+6);
     ((f32 *)out)[2]=SwapF32Pair_8005F35C(src+7);
@@ -33227,13 +33225,7 @@ f32 step;
         fn_80053DBC(arg0, (s32) M2C_FIELD(arg0, void **, 0x54), (s32) arg1);
     } else {
         fn_8039E528((f32 *) M2C_FIELD(arg0, void **, 0x54), arg1);
-        v70[0] = 0;
-        v70[1] = 0;
-        v70[2] = 0;
-        v70[3] = 0;
-        M2C_FIELD(v70, f32 *, 0) = SwapF32Pair_8005F35C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x14));
-        M2C_FIELD(v70, f32 *, 4) = SwapF32Pair_8005F35C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x18));
-        M2C_FIELD(v70, f32 *, 8) = SwapF32Pair_8005F35C((f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x2C) + 0x1C));
+        ReadPosition_80051A70(arg0,v70);
         fn_803A11D0(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, void **, 0x54), v70);
     }
     i = M2C_FIELD(arg0, s32 *, 0x8C);
