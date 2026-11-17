@@ -1068,7 +1068,7 @@ Color4f lbl_80439B98 = {1.0f, 1.0f, 1.0f, 1.0f};
 Color4f lbl_80439BA8 = {1.0f, 1.0f, 1.0f, 1.0f};
 
 #pragma push
-s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
+s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void * __restrict arg4, s32 arg5) {
 M2C_UNK __cvt_fp2unsigned();
 M2C_UNK GXSetTexCoordGen2(s32,s32,s32,s32,s32,s32); M2C_UNK GXSetNumTexGens(u8);
 M2C_UNK fn_803133F0(void); M2C_UNK GXSetCullMode(s32); M2C_UNK GXSetTexCopySrc(u16,u16,u16,u16); M2C_UNK GXSetTexCopyDst(u16,u16,s32,s32); M2C_UNK GXCopyTex(s32,u8);
@@ -4247,6 +4247,7 @@ void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
  }
 }
 
+#pragma scheduling 750
 static inline void SwapMtxT_8038E1F4(f32 *dst, const f32 *src) {
     dst[0] = SwapF32(src[0]);
     dst[1] = SwapF32(src[4]);
@@ -7304,6 +7305,7 @@ extern u8 lbl_8056FBAC;
     u8 *temp_r30;
     struct {s32 value;} coordLocal;
     u8 *mapping;
+    u32 flags=arg2;
     u32 var_r26;
     u32 var_r27;
     u32 var_r28;
@@ -7325,9 +7327,9 @@ extern u8 lbl_8056FBAC;
         ctx->stage = fn_80393BFC(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x94));
         ctx->coord = fn_80393C0C(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x88));
         ctx->mapping = (u8*)&table + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) * 0xC);
-        if ((u32)arg2==0x80) {
-t80=src->t80;ctx->settings=t80;} else if ((u32)arg2==0x40) {
-t40=src->t40;ctx->settings=t40;} else if ((u32)arg2==0x20) {
+        if (flags==0x80) {
+t80=src->t80;ctx->settings=t80;} else if (flags==0x40) {
+t40=src->t40;ctx->settings=t40;} else if (flags==0x20) {
 t20=src->t20;ctx->settings=t20;} else {
             temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
             defaults=src->defaults;
@@ -7345,7 +7347,7 @@ t20=src->t20;ctx->settings=t20;} else {
         { u32 mode=M2C_FIELD(lbl_8056E4A0,u32*,0x2C);
         s32 *state=lbl_8056E020;
         switch(mode) { case 0:var_r27=0;var_r26=0;break;case 1:var_r27=1;var_r26=1;break;case 2:var_r27=1;var_r26=1;break;case 3:var_r27=1;var_r26=1;break; }
-        if((u32)arg2==0x80) {var_r29=0;var_r28=0;}
+        if(flags==0x80) {var_r29=0;var_r28=0;}
         else {
         s32 mode2=M2C_FIELD(state,s32*,0x48);
         switch(mode2) { case 0:var_r29=1;var_r28=1;break;case 1:var_r29=0;var_r28=1;break;case 2:var_r29=1;var_r28=0;break;case 3:var_r29=0;var_r28=0;break; }
@@ -8086,7 +8088,7 @@ void fn_80395B64(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
 #pragma dont_inline on
 #pragma dont_inline on
 #pragma pool_data on
-#pragma opt_strength_reduction off
+#pragma opt_propagation off
 void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
     typedef struct { s32 dst[4]; s32 src[8]; s32 op[4]; } BlendTbl;
     extern const s32 lbl_803DB588[];
@@ -8256,7 +8258,7 @@ void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 coun
         fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
 }
-#pragma opt_strength_reduction reset
+#pragma opt_propagation reset
 #pragma dont_inline reset
 #pragma dont_inline reset
 
@@ -17620,8 +17622,8 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
 p=st->current; word=*(u32*)p; hdr=__lwbrx(&word,0);
 num=(hdr>>16)&255; st->kind=hdr&0x7F000000; st->immediate=hdr&65535;
 if(!num)num=256;
-kind=st->kind;
 st->num=num;
+kind=M2C_FIELD(statep,s32*,0x64);
 switch(kind) {
 case 0: p+=4;goto success;
 case 0x01000000: low=st->immediate; st->cycleSet=1; st->cl=low&255; st->wl=(low>>8)&255; p+=4; goto success;
