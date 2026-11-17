@@ -1009,7 +1009,7 @@ extern "C" void fn_803A12B0(void *, void *, f32);
 extern "C" M2C_UNK fn_803A1240(void *, void *, void *);
 static inline bool IsModelKind3_62FC8(void *actor) { return fn_801CC084(M2C_FIELD(actor, s32 *, 0x94)) == 3; }
 static inline bool IsMode_62FC8(void *actor, s32 m) { return fn_801C113C(actor) == m; }
-static inline u32 ZeroFrom62FC8(const u32 *p) { return *p; }
+
 
 #pragma push
 #pragma opt_common_subs off
