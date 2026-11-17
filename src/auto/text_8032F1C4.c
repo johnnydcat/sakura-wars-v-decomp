@@ -437,6 +437,8 @@ static inline void OSu16tof32(u16 *in, volatile f32 *out) {
     *out = __OSu16tof32(in);
 }
 
+#pragma push
+#pragma fp_contract off
 f32 fn_8032F2C0(f32 farg0, f32 farg1) {
     typedef struct {
         f32 a;
@@ -517,8 +519,7 @@ f32 fn_8032F2C0(f32 farg0, f32 farg1) {
         v = farg0 / den; v = v * p[3];
         OSf32tou16(&v, &idx);
         OSu16tof32(&idx, &fidx);
-        b = (v - fidx) * lbl_80425230[idx].b;
-        a = b + lbl_80425230[idx].a;
+        a = lbl_80425230[idx].a + (v - fidx) * lbl_80425230[idx].b;
         return bias - a;
     } else {
         u16 idx;
@@ -531,11 +532,11 @@ f32 fn_8032F2C0(f32 farg0, f32 farg1) {
         v = farg0 / den; v = v * p[3];
         OSf32tou16(&v, &idx);
         OSu16tof32(&idx, &fidx);
-        b = (v - fidx) * lbl_80425230[idx].b;
-        a = b + lbl_80425230[idx].a;
+        a = lbl_80425230[idx].a + (v - fidx) * lbl_80425230[idx].b;
         return bias + a;
     }
 }
+#pragma pop
 #pragma pop
 
 s32 fn_8032F480(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
