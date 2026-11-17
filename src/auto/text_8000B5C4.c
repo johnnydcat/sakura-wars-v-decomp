@@ -45744,7 +45744,6 @@ void fn_8006EB50(void) {
 #pragma push
 #pragma push
 #pragma opt_propagation off
-#pragma opt_common_subs off
 void fn_8006EB54(void *arg0) {
 void *fn_8007F9D4(s32, M2C_UNK);
 void *fn_8007FA0C(s32, void *, M2C_UNK);
