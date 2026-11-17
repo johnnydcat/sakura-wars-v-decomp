@@ -25997,11 +25997,11 @@ if(remaining<=lbl_805712E8){segment=j;break;}
 }
 } else {
 sum=0;count.value=M2C_FIELD(self,s32*,0x70);points=M2C_FIELD(self,u8**,0x78);for(i=1;i<=(s32)count.value-1;i++,points+=24)sum+=M2C_FIELD(points,s32*,0x10);
-elapsed=0;count.value=M2C_FIELD(self,s32*,0x70)-1;
-for(i=0,offset=0;i<count.value;offset+=24,i++){
+elapsed=0;count.value=M2C_FIELD(self,s32*,0x70);header=M2C_FIELD(self,void**,0x28);
+for(i=0,offset=0;i<(s32)count.value-1;offset+=24,i++){
 points=M2C_FIELD(self,u8**,0x78);
 elapsed+=M2C_FIELD(points+offset,s32*,0x10);
-if(M2C_FIELD(M2C_FIELD(self,void**,0x28),u16*,0x56)<elapsed){
+if(M2C_FIELD(header,u16*,0x56)<elapsed){
 segment=i;elapsed-=M2C_FIELD(points+i*24,s32*,0x10);break;}
 }
 offset=segment*24;
@@ -30406,7 +30406,6 @@ void fn_8004B8A0(void *arg0) {
 #pragma push
 #pragma dont_inline off
 #pragma opt_lifetimes on
-#pragma scheduling 603
 extern "C" void fn_8004B8E0(void *arg0) {
  u32 ub;
  f32 vb;
@@ -34861,9 +34860,7 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern void *lbl_803E6AB8[];
     extern const f32 lbl_805715A0;
     s32 count;
-    u32 raw;
     u32 end;
-    u32 start;
 #define HDR(off) M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u32 *, off)
 
     fn_80022978(arg0);
@@ -34877,7 +34874,7 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     }
     M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x3C) * M2C_FIELD(arg0, s32 *, 0x40);
     if (count != 0
-        && (s32)SwapU32_80048E44(raw = HDR(0xC)) < count
+        && (s32)SwapU32_80048E44(HDR(0xC)) < count
         && (s32)SwapU32_80048E44(HDR(0x14)) >= 0
         && (s32)SwapU32_80048E44(HDR(0x14)) < M2C_FIELD(arg0, s32 *, 0x38)
         && (s32)SwapU32_80048E44(HDR(0x18)) >= 0
@@ -34886,22 +34883,21 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
         M2C_FIELD(arg0, f32 *, 0x4C) = lbl_805715A0;
         M2C_FIELD(arg0, f32 *, 0x58) = lbl_805715A4;
         M2C_FIELD(arg0, f32 *, 0x54) = lbl_805715A4;
-        raw = HDR(0x18);
-        end = raw;
-        start = HDR(0x14);
-        if ((s32)SwapU32_80048E44(start) == (s32)SwapU32_80048E44(end)) {
+        end = HDR(0x18);
+        arg2 = HDR(0x14);
+        if ((s32)SwapU32_80048E44(arg2) == (s32)SwapU32_80048E44(end)) {
             M2C_FIELD(arg0, s32 *, 0x44) = 4;
         } else {
             switch ((s32)SwapU32_80048E44(HDR(0x20))) {
             case 0:
-                if ((s32)SwapU32_80048E44(start) < (s32)SwapU32_80048E44(end)) {
+                if ((s32)SwapU32_80048E44(arg2) < (s32)SwapU32_80048E44(end)) {
                     M2C_FIELD(arg0, s32 *, 0x44) = 0;
                 } else {
                     M2C_FIELD(arg0, s32 *, 0x44) = 1;
                 }
                 break;
             case 1:
-                if ((s32)SwapU32_80048E44(start) < (s32)SwapU32_80048E44(end)) {
+                if ((s32)SwapU32_80048E44(arg2) < (s32)SwapU32_80048E44(end)) {
                     M2C_FIELD(arg0, s32 *, 0x44) = 2;
                 } else {
                     M2C_FIELD(arg0, s32 *, 0x44) = 3;
