@@ -17372,6 +17372,7 @@ block_118:
     fn_80379EB8(lbl_803B9898 + 0x1AD, (u8 *) arg0 + 0x80);
     return 0;
 }
+#pragma pop
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
