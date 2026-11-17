@@ -5044,7 +5044,7 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
         M2C_FIELD(arg0, s8 *, 2) = 1;
-        M2C_FIELD(e, u32 *, 0x50) = 1;
+        { struct {u32 active;} state={1}; M2C_FIELD(e, u32 *, 0x50) = state.active; }
     }
 }
 #pragma cplusplus reset
@@ -8369,6 +8369,7 @@ M2C_UNK fn_80244D70(void);
 #pragma cplusplus reset
 #pragma push
 #pragma opt_common_subs off
+static inline s32 HookArg80244D70(HookCallback *cb) { return cb->arg; }
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern s32 lbl_80460E50[];
@@ -8926,26 +8927,7 @@ static inline void ClearHookCounts80245CF0(s32 *counts) {
 #pragma peephole 3
 #pragma peephole 16
 void fn_80245CF0(void) {
-    HookState *state = &lbl_80460E38;
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    struct { s32 *p; } counts;
-
-    if (state->unk0 == 0) {
-        memset(state->running, 0, 0x20);
-        memset(&state->callbacks[0], 0, 8);
-        memset(&state->callbacks[1], 0, 8);
-        memset(&state->extra[0], 0, 8);
-        memset(&state->extra[1], 0, 8);
-        counts.p = state->counts;
-        counts.p[0] = 0;
-        counts.p[1] = 0;
-        counts.p[2] = 0;
-        counts.p[3] = 0;
-        counts.p[4] = 0;
-        counts.p[5] = 0;
-        state->unk3F8 = 0;
-    }
-    state->unk0++;
+    HookState_Reset();
 }
 #pragma pop
 
