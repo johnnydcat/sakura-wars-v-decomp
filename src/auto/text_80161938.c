@@ -5405,7 +5405,7 @@ M2C_FIELD(arg0, s32 *, 0xB8C) = fn_801CD99C(arg0);
 M2C_FIELD(arg0, f32 *, 0xB90) = fn_801CD9C0(arg0);
 M2C_FIELD(arg0, f32 *, 0xB94) = fn_801CD9C0(arg0);
 M2C_FIELD(arg0, s32 *, 0xB98) = fn_80381544(lbl_805731D0 * fn_801CD9C0(arg0));
-if (arg2 == 0) {
+if (input2 == 0) {
 fn_8000ECA8(lbl_803C0CA8);
 return 1;
 }
