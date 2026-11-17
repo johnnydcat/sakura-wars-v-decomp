@@ -12635,8 +12635,8 @@ if(!lbl_8056FF6C){
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
 u32 value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
-id=(id+0xB0)*4;
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,id)=(value&~15)|(arg3&15);
+value &= ~15;
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=value | (arg3&15);
 }}
 changed=1;
 }
@@ -20462,7 +20462,6 @@ void fn_801AB468(void *arg0) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_propagation off
 #pragma auto_inline off
 void fn_801AB478(s32 self){
  void *arg0=(void*)self;
