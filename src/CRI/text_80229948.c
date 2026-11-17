@@ -1801,7 +1801,7 @@ extern S8044E4F0 lbl_8044E4F0;
 #pragma opt_common_subs reset
  #pragma global_optimizer off
  #pragma scheduling 7400
- void fn_80229948(void) {
+void fn_80229948(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_803CA768[];
     extern S8044E4F0 lbl_8044E4F0;
@@ -1853,8 +1853,10 @@ void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
+    struct { S8044E4F0 *p; } base;
 
-    if (--M2C_FIELD(p, volatile s32 *, 0) == 0) {
+    base.p = p;
+    if (--M2C_FIELD(base.p, s32 *, 0) == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -2187,7 +2189,7 @@ s32 fn_8022BC30(s32,s32,s32);
     s32 var_r3_7;
     s32 var_r3_8;
     s32 var_r3_9;
-    s32 var_r7;
+    u32 var_r7;
     s8 var_r0;
     u16 temp_r4_11;
     u16 temp_r4_14;
@@ -2545,7 +2547,7 @@ loop_84:
             lbl_8044ED74 = 0;
             return lbl_8044ED6C;
         }
-        var_r28[var_r4++] = (s16) var_r7;
+        var_r28[var_r4++] = (s16)(u16)var_r7;
         lbl_8044ED60 = var_r4;
 block_97:
         if (var_r4 >= (s32) M2C_FIELD(temp_r30,s32*,0x8)) {
@@ -3494,11 +3496,11 @@ Unk8022CEE0 *state;
 u8 *p;
 s32 i;
 state=&lbl_80450E10;
-if(M2C_FIELD(state, s32 *, 0x0)<=0) {
+if(state->count<=0) {
 fn_80244ED8((s32)(lbl_803CAFF8+0x33));
 return;
 }
-if(--M2C_FIELD(state, s32 *, 0x0)==0) {
+if(--state->count==0) {
 fn_80230878();
 fn_80249860();
 fn_802299FC();
@@ -3516,16 +3518,12 @@ fn_80242720();
 fn_80243A74();
 fn_802371E0();
 fn_802371B0();
-p=state->records[0];
-i=0;
-do {
+for(p=state->records[0], i=0; i<16; i++, p+=0xC4) {
 if((s8)*p!=0) {
 fn_80244ED8((s32)(lbl_803CAFF8+0x7E));
 fn_802305E0((s32)p);
 }
-i++;
-p+=0xC4;
-} while(i<16);
+}
 }
 }
 #pragma pop
@@ -3812,7 +3810,6 @@ void fn_8022D670(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_propagation on
-#pragma scheduling 750
 void fn_8022D6A8(void *arg0) {
  s32 fn_802356A0(void *); s32 fn_802355B8(void *); s32 fn_80235478();
  s32 fn_802355B0(s32); s32 fn_802355C0(s32);
