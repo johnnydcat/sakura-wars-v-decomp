@@ -714,7 +714,7 @@ s32 stereo;
  return stereo;
 }
 
-static inline void VIAdjustConfigureBA30(u16 xOrigin,u16 width,s32 active) {
+static inline void VIAdjustConfigureBA30(u16 xOrigin,u16 width,u16 active) {
 extern s16 lbl_8057026C,lbl_8057026E;
 s32 limit,bottom,parity,divisor,y,maxX,x,adjustedY,fieldMode,top;
 u16 ph,py; s16 yo;
