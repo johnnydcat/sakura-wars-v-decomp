@@ -25,13 +25,6 @@ static inline f32 DeltaLenSq(const void *a, const void *b, f32 *delta) {
  delta[1]=y; delta[0]=x; delta[2]=z;
  return delta[2]*delta[2]+(delta[0]*delta[0]+delta[1]*delta[1]);
 }typedef struct { u32 x,y; } PadCopyPair;
-#pragma push
-#pragma always_inline on
-#pragma inline all
-static inline f32 LenSqD803855D0(const f32 *v) {
- return v[2]*v[2]+(v[0]*v[0]+v[1]*v[1]);
-}
-#pragma pop
 static inline void CopyPadSample(void *dst, const void *src) {
  M2C_FIELD(dst,s32*,0)=M2C_FIELD(src,s32*,0);
  M2C_FIELD(dst,s32*,4)=M2C_FIELD(src,s32*,4);
