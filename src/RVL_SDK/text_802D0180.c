@@ -550,7 +550,7 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-u8 lbl_804AA480[1872]={0};
+extern u8 lbl_804AA480[1872];
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -2564,7 +2564,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     void OSReport(const char *, ...);
     void fn_802D2DF0(u32, u8 *);
     void fn_802CE9E0(s32, s32);
-    extern u8 lbl_80419158[], lbl_804AA480[1872];
+    extern u8 lbl_804AA480[1872], lbl_80419158[];
     extern u8 lbl_805703D4;
 
     u8 *str = lbl_80419158;
