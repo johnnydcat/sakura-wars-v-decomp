@@ -13570,7 +13570,6 @@ void fn_8025C00C(void)
   }
 
 }
-#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma cplusplus off
