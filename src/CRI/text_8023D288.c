@@ -5,6 +5,9 @@
 typedef struct CriEntries56080 { s32 *p; } CriEntries56080;
 typedef struct CriMode56080 { s32 value; } CriMode56080;
 
+typedef struct Sub804552C4 { u8 pad0[4]; u8 f4; u8 pad5[3]; s32 f8; } Sub804552C4;
+typedef struct Blk804552B8 { u8 pad0[0xC]; Sub804552C4 state; } Blk804552B8;
+
 #pragma push
 #pragma dont_inline off
 static inline void CriResetBlockE92C(void *p) {
