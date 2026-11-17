@@ -813,7 +813,6 @@ s32 fn_8038155C();
 extern const f32 lbl_805711C4;
 return (u8)fn_8038155C(lbl_805711C4*r) | (((u8)fn_8038155C(lbl_805711C4*g)<<8) | ((fn_8038155C(lbl_805711C4*a)<<24) | ((u8)fn_8038155C(lbl_805711C4*b)<<16)));
 }
-static inline f32 Scale34_8004DD0C(void *o) { return M2C_FIELD(o,f32*,0x34); }
 static inline f32 ReadParticleFloat398CC(void *obj, s32 offset) {
     f32 value = M2C_FIELD(M2C_FIELD(obj,void **,0x2C),f32 *,offset);
     u32 bits = __lwbrx(&value,0);
@@ -40642,12 +40641,11 @@ f32 sphere[12];
 Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
 f32 fn_803A1194(void *);
 void *next;
-s32 filter;
-s32 handle;
 void *self=arg0;
+struct { s32 v; } state;
 void *p;
-handle=M2C_FIELD(arg1,s32*,0x30);
-if(!handle) return 0;
+state.v=M2C_FIELD(arg1,s32*,0x30);
+if(!state.v) return 0;
 sphere[0]=M2C_FIELD(self,f32*,0);
 sphere[1]=M2C_FIELD(self,f32*,4);
 sphere[2]=M2C_FIELD(self,f32*,8);
@@ -40658,13 +40656,13 @@ sphere[6]=M2C_FIELD(self,f32*,24);
 sphere[7]=M2C_FIELD(self,f32*,28);
 sphere[8]=M2C_FIELD(self,f32*,32);
 if(arg3) fn_8006188C(arg3);
-if(!fn_8035F27C(handle,arg1,sphere,arg2)) {
+if(!fn_8035F27C(state.v,arg1,sphere,arg2)) {
 if(arg3) fn_800618D8();
 return 0;
 }
 if(arg3) {
 p=arg3;
-filter=fn_8035F198();
+state.v=fn_8035F198();
 segment[0].x=M2C_FIELD(self,f32*,0);segment[0].y=M2C_FIELD(self,f32*,4);segment[0].z=M2C_FIELD(self,f32*,8);segment[0].w=M2C_FIELD(self,f32*,12);
 fn_803A1240(&dirTmp,&((Vec4_80048EF0 *) self)[1],self);
 dir=dirTmp;
@@ -40675,7 +40673,7 @@ fn_803787CC(&point,p,segment);
 fn_803A1240(&tmp,&point,p);
 copy=tmp;
 M2C_FIELD(p,f32*,0x74)=fn_803A10FC(&((Vec4_80048EF0 *) p)[1],&copy);
-if(filter && !(M2C_FIELD(p,volatile f32*,0x74)>lbl_805716F0)) {
+if(state.v && !(M2C_FIELD(p,volatile f32*,0x74)>lbl_805716F0)) {
 if(!M2C_FIELD(p,void**,0x7C)) {
 void *nx=M2C_FIELD(p,void**,0x80);
 if(nx) {
