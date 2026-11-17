@@ -49,6 +49,11 @@ typedef struct ColorVertex { f32 x, y, z; u32 color; } ColorVertex;
     } \
     while (v < -0x8000) v += 0x10000;
 f32 fn_8039DF18(f32);
+static inline s32 WrapAngleDD7E4(s32 a) {
+    while (a > 0x8000) a -= 0x10000;
+    while (a < -0x8000) a += 0x10000;
+    return a;
+}
 #define ANGLE_SUB_OK(t) (!(((t) & 0x80000000) == 0x80000000 && ((t) & 0x80000000) != (((t) - 0x8000) & 0x80000000)))
 #define ANGLE_ADD_OK(t) (!((((t) - 0x8000) & 0x80000000) == 0 && (((t) + 0x7FFF) & 0x80000000) != 0))
 #define ANGLE_WRAP(v, expr) \
@@ -932,6 +937,7 @@ s32 fn_801DD798(void *arg0) {
     return 4;
 }
 
+#pragma push
 #pragma opt_common_subs off
 void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
     extern const f32 lbl_80573DC8;
@@ -965,9 +971,8 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
             M2C_FIELD(o, u32 *, 0x54) |= 0x08000000;
             M2C_FIELD(o, s32 *, 0x24) = r;
         }
-        d=M2C_FIELD(o,s32*,0x20)-M2C_FIELD(o,s32*,0x24);
-while(d>0x8000)d-=0x10000;
-while(d< -0x8000)d+=0x10000;
+        for (d=M2C_FIELD(o,s32*,0x20)-M2C_FIELD(o,s32*,0x24); d>0x8000; d-=0x10000) {}
+        for (; d< -0x8000; d+=0x10000) {}
         fn_8037EDD0((u8 *)o + 0x2C, (u8 *)o + 0x30, 0x24);
         lo = (u16)(M2C_FIELD(o, s32 *, 0x18) - 0x2000);
         hi = (u16)(M2C_FIELD(o, s32 *, 0x18) + 0x2000);
@@ -979,7 +984,7 @@ while(d< -0x8000)d+=0x10000;
             }
             M2C_FIELD(o, u32 *, 0x54) = (M2C_FIELD(o, u32 *, 0x54) | 0x80000) & ~0x10000000;
         } else {
-            lo = (lo + 0x8000) & 0xFFFF;
+            lo = (u16)(lo+0x8000);
             M2C_FIELD(o, u32 *, 0x54) &= ~0x80000;
             hi = (u16)(hi+0x8000);
             cur.value = M2C_FIELD(o, s32 *, 0x20);
@@ -1062,9 +1067,8 @@ while(d< -0x8000)d+=0x10000;
         }
     }
     ok = 1;
-    d=M2C_FIELD(o,s32*,0x20)-M2C_FIELD(o,s32*,0x24);
-while(d>0x8000)d-=0x10000;
-while(d< -0x8000)d+=0x10000;
+    for (d=M2C_FIELD(o,s32*,0x20)-M2C_FIELD(o,s32*,0x24); d>0x8000; d-=0x10000) {}
+    for (; d< -0x8000; d+=0x10000) {}
     fn_8037EDD0((u8 *)o + 0x2C, (u8 *)o + 0x30, 0x24);
     f = M2C_FIELD(o, u32 *, 0x54);
     M2C_FIELD(o, s32 *, 0x50) = d;
@@ -1148,7 +1152,7 @@ while(d< -0x8000)d+=0x10000;
         M2C_FIELD(o, u32 *, 0x54) &= ~0x10000000;
     }
 }
-#pragma opt_common_subs reset
+#pragma pop
 
 void fn_801DE120(void *arg0, s32 *arg1, s32 *arg2, f32 x) {
     s32 fn_803A0C8C(s32, s32, f32);
