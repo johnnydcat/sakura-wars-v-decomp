@@ -25132,16 +25132,7 @@ s32 fn_801B4B80(s32 arg0, s32 arg1) {
 }
 
 u64 fn_803AD5E0(s32, s32);
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void Seek801B4C0C(u8 *obj, s32 src) {
-    Word801CE w;
-    w.v = fn_803AD5E0(src, 0);
-    M2C_FIELD(obj, Word801CE *, 0x14).i.lo = w.i.lo;
-    M2C_FIELD(obj, Word801CE *, 0x14).i.hi = w.i.hi;
-}
-#pragma pop
+#define Seek801B4C0C(obj, src) { Word801CE w_; w_.v = fn_803AD5E0((src), 0); M2C_FIELD((obj), Word801CE *, 0x14).i.lo = w_.i.lo; M2C_FIELD((obj), Word801CE *, 0x14).i.hi = w_.i.hi; }
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
