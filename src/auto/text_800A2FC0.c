@@ -5745,6 +5745,7 @@ void fn_800AC6A4(void *arg0) {
     void *tex;
     s32 idx;
     s32 triangleIndex;
+    s32 quadIndex;
 
     colors = lbl_803B9088;
     if (M2C_FIELD(arg0, void **, 0x110) == NULL || !(M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), u32 *, 4) & 0x20000000)) return;
