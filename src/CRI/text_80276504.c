@@ -6508,6 +6508,7 @@ static inline s32 TableEntryD776D0(const s32 *t, s32 i) { return t[i]; }
 #pragma cplusplus off
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out);
 #pragma cplusplus reset
+#pragma scheduling 750
 void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
@@ -6566,6 +6567,7 @@ M2C_FIELD(out,s32*,12)=minutes;
 M2C_FIELD(out,s32*,16)=seconds;
 M2C_FIELD(out,s32*,20)=last.value;
 }
+#pragma scheduling reset
 #pragma pop
 
 #pragma push
@@ -7925,8 +7927,9 @@ void fn_8027A054(s32 arg0) {
 #pragma cplusplus off
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride);
 #pragma cplusplus reset
-#pragma opt_store_scheduling off
+#pragma opt_store_scheduling on
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
+#pragma opt_store_scheduling on
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 *t = (s32 *)(arg0 + 0x38F8);
     s32 addr;
@@ -7949,14 +7952,14 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     t[2] = stride;
     t[3] = base;
     addr = base + stride;
-    count--;
-    for (i = 0; i < (count < 16 ? count : 16); i++) {
+    for (i = 0; i < (count - 1 < 16 ? count - 1 : 16); i++) {
         t[5] = addr;
         addr += stride;
         t[6] = 0;
         t += 2;
     }
     return 0;
+#pragma opt_store_scheduling reset
 }
 #pragma opt_store_scheduling reset
 #pragma pop
