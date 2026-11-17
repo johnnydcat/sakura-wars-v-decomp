@@ -11,17 +11,16 @@ typedef struct {
 } Entry80097F10;
 
 extern const CopyVec3 lbl_803C9750;
-
-Entry80097F10 lbl_803EAE60[9] = { { { 1 } } };
-static u8 lbl_803EAF14[0x4C] = { 1 };
-static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF84 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
-static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
-static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
+extern Entry80097F10 lbl_803EAE60[9];
+extern u8 lbl_803EAF14[0x4C];
+extern CopyVec3 lbl_803EAF60;
+extern CopyVec3 lbl_803EAF6C;
+extern CopyVec3 lbl_803EAF78;
+extern CopyVec3 lbl_803EAF84;
+extern CopyVec3 lbl_803EAF90;
+extern CopyVec3 lbl_803EAF9C;
+extern CopyVec3 lbl_803EAFA8;
+extern CopyVec3 lbl_803EAFB4;
 
 #pragma use_lmw_stmw on
 void fn_80097F10(void) {
