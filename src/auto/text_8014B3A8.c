@@ -1442,7 +1442,7 @@ static inline void notifyScenePair(void *state, void *cfg) {
     extern void *lbl_8056FF88;
     void fn_8019C7D0(void *, u32, s32);
     void *o = M2C_FIELD(state, void **, 0x68);
-    if (M2C_FIELD(o, u32 *, 0x454) != M2C_FIELD(cfg, u32 *, 0x8)) {
+    if (M2C_FIELD(cfg, u32 *, 0x8) != M2C_FIELD(o, u32 *, 0x454)) {
         fn_8019C7D0(lbl_8056FF88, M2C_FIELD(o, u32 *, 0x454), 0);
     }
 }
