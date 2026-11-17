@@ -191,11 +191,6 @@ static inline BOOL IsTypeCategory(s32 type, s32 category) {
 
 typedef struct { s32 v[4]; } Vec4i_ED64;
 typedef struct { f32 v[4]; } Vec4f_ED64;
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void CopyV4_188CC(Vec4f_ED64 *dst, const Vec4f_ED64 *src) { *dst = *src; }
-#pragma pop
 typedef struct { s32 v[15]; } DirectionTable15860;
 extern const Vec4i_ED64 lbl_803BCFB8;
 extern const DirectionTable15860 lbl_803BCFC8;
@@ -16096,27 +16091,27 @@ extern "C" void fn_8013E914(void *arg0) {
         break;
     case 2:
         for (i = 0; i < n; i++) {
-            p = (ActorPos8013E914 *)base.value[i];
-            if (IsTypeCategory(M2C_FIELD(p, s32 *, 0x94), 4)) continue;
-            if (IsTypeCategory(M2C_FIELD(p, s32 *, 0x94), 5)) continue;
-            if (M2C_FIELD(p, s32 *, 0x94) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94)) continue;
-            if (M2C_FIELD(p, s32 *, 0x94) == 0x44C) continue;
-            if (fn_8013F544(arg0, p) != 0) continue;
-            v18.v[0] = M2C_FIELD(p, f32 *, 0xBC);
-            v18.v[1] = M2C_FIELD(p, f32 *, 0xC0);
-            v18.v[2] = M2C_FIELD(p, f32 *, 0xC4);
-            v18.v[3] = M2C_FIELD(p, f32 *, 0xC8);
+            e2 = (ActorPos8013E914 *)base.value[i];
+            if (IsTypeCategory(M2C_FIELD(e2, s32 *, 0x94), 4)) continue;
+            if (IsTypeCategory(M2C_FIELD(e2, s32 *, 0x94), 5)) continue;
+            if (M2C_FIELD(e2, s32 *, 0x94) == M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94)) continue;
+            if (M2C_FIELD(e2, s32 *, 0x94) == 0x44C) continue;
+            if (fn_8013F544(arg0, e2) != 0) continue;
+            v18.v[0] = M2C_FIELD(e2, f32 *, 0xBC);
+            v18.v[1] = M2C_FIELD(e2, f32 *, 0xC0);
+            v18.v[2] = M2C_FIELD(e2, f32 *, 0xC4);
+            v18.v[3] = M2C_FIELD(e2, f32 *, 0xC8);
             if (v18.v[0] * v18.v[0] + v18.v[2] * v18.v[2] < 136000.0f) {
                 v18.v[1] = 0.0f;
                 fn_803A1100(&v8, &v18);
                 fn_803A12B0(&v8, &v8, -120.0f);
                 fn_803A11D0(v18.v, v18.v, (s32)&v8);
                 v18.v[1] = -300.0f;
-                SetPosV8013E914(p, v18.v);
-                fn_801CBE8C((s32)p);
+                SetPosV8013E914(e2, v18.v);
+                fn_801CBE8C((s32)e2);
             } else {
-                fn_801CAD48(p, &v18, 0, 0, 0);
-                SetPosV8013E914(p, v18.v);
+                fn_801CAD48(e2, &v18, 0, 0, 0);
+                SetPosV8013E914(e2, v18.v);
             }
         }
         ActorVt_v18(M2C_FIELD(arg0, void **, 0x2C), 0xC);
@@ -17698,7 +17693,8 @@ M2C_UNK fn_8000ED4C(char *,...);
 f32 a,b,c,d,e;
 u32 f;
 s16 g,h,j,k;
-u32 x,y,off,offset;
+u32 x,y,off;
+s32 offset;
 u8 *src;
 s32 total;
 u8 *hdr,*data;
@@ -18123,9 +18119,7 @@ extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (y1 > y2) swap = 1;
     }
     if (swap) {
-        posA = (void *)((s32)posB ^ (s32)posA);
-        posB = (void *)((s32)posB ^ (s32)posA);
-        posA = (void *)((s32)posA ^ (s32)posB);
+        *(s32 *)&posB ^= *(s32 *)&posA ^= *(s32 *)&posB ^= *(s32 *)&posA;
         x2 ^= (x1 ^= x2); x1 = x2 ^ x1;
         y2 ^= (y1 ^= y2); y1 = y2 ^ y1;
     }
