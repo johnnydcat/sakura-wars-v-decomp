@@ -17,7 +17,7 @@ static Entry801EDDF0 lbl_8044BAE8[9];
 #pragma dont_inline off
 #pragma always_inline on
 static inline void InitEntry801EDDF0(Entry801EDDF0 *entry, u8 *name, s32 id, s32 flag) {
- entry->id=id; entry->name=name; entry->flag=flag;
+ entry->name=name; entry->id=id; entry->flag=flag;
 }
 #pragma pop
 #pragma use_lmw_stmw on
