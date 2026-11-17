@@ -303,22 +303,6 @@ static inline void *Actor_MotionEntry(const void *p, s32 id) {
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) return NULL;
     return M2C_FIELD(table, u8 **, 0x1C) + index * 12;
 }
-static inline void *Actor_SwapMotion1148(void *previous, void *p, s32 id) {
-    void *table, *next;
-    u32 index;
-    void *list = M2C_FIELD(p, void **, 0x21C);
-    M2C_FIELD(p, void **, 0x1C0) = previous;
-    if (list == NULL) next = NULL;
-    else {
-        index = fn_801B2D10(p, id);
-        table = M2C_FIELD(p, void **, 0x21C);
-        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) next = NULL;
-        else next = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
-    }
-    M2C_FIELD(p, void **, 0x1BC) = next;
-    return M2C_FIELD(p, void **, 0x1BC);
-}
-
 static inline void *Actor_SwapMotion(void *p, s32 id) {
     void *table;
     void *next;
@@ -8333,7 +8317,6 @@ extern "C" void fn_80192DD4(void *arg0) {
     f32 r;
     f32 snd;
     const UnitSound_80192DD4 *position;
- s32 mode;
     BOOL cond;
     s32 flag;
     s32 obj3c;
@@ -8508,14 +8491,14 @@ c5:
     p = (void *)fn_8019F208((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), s32 *, 0x800), 0);
     a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238);
     if (p != 0 && a != 0) {
-        mode=0; r = UnitHpRatio_80192DD4(p);
+        r = UnitHpRatio_80192DD4(p);
         if (r >= lbl_80573430) {
             position = (UnitSound_80192DD4 *)((u8 *)a + 0x5D4);
         } else {
             position = (UnitSound_80192DD4 *)((u8 *)a + 0x5DC);
         }
         if ((lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0) != 0) {
-            fn_801A2CF0(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, position->id, mode, position->volume);
+            ((s32 (*)(void *, s32, f32, s32))fn_801A2CF0)(lbl_8056FF88 != 0 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88, void **, 0xA8) : 0, position->id, position->volume, 0);
         }
     }
     M2C_FIELD(arg0, u32 *, 4) |= 1;
@@ -23671,9 +23654,21 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, u32 *, 0x1B4) = id;
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(obj, s32 *, 0x40);
     fn_801B39C0(arg0, old);
-    if (Actor_SwapMotion((void *)arg0, id) == NULL) {
-        return 0;
-    }
+    {
+void *table, *next;
+u32 index;
+void *list=M2C_FIELD(arg0,void**,0x21C);
+M2C_FIELD(arg0,void**,0x1C0)=M2C_FIELD(arg0,void**,0x1BC);
+if((s32)list==0) next=NULL;
+else {
+index=fn_801B2D10((void*)arg0,id);
+table=M2C_FIELD(arg0,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8)) next=NULL;
+else next=M2C_FIELD(table,u8**,0x1C)+index*12;
+}
+M2C_FIELD(arg0,void**,0x1BC)=next;
+if(next==NULL) return 0;
+}
     zero = lbl_80573674;
     cur = M2C_FIELD(arg0, f32 *, 0x1D8);
     M2C_FIELD(arg0, u32 *, 0xB0) &= 0xFFFF;
@@ -25609,8 +25604,8 @@ top=lbl_805736E4+M2C_FIELD(arg0,f32*,0x88);
 right[0]=lbl_805736EC+left;bottom[0]=lbl_805736E0+top;
 colors[0]=lbl_805736D8;
 color=colors;
-colors[1]=lbl_805736DC;
 i=0;
+colors[1]=lbl_805736DC;
 do {
 z=M2C_FIELD(arg0,f32*,0xA0);y0=lbl_805736E8*(f32)i+top;y1=lbl_805736E8*(f32)i+bottom[0];
 M2C_FIELD(&v,f32*,0)=left;M2C_FIELD(&v,f32*,4)=y0;M2C_FIELD(&v,f32*,8)=z;v.words[3]=*color;
