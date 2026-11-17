@@ -8891,7 +8891,7 @@ void fn_80245CF0(void);
 #pragma cplusplus reset
 #pragma opt_propagation on
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma peephole off
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
