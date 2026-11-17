@@ -4568,6 +4568,8 @@ void *fn_800AA090(void *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma push
+#pragma scheduling 750
 s32 fn_800AA110(void *arg0, void *arg1) {
  void fn_800AA45C(void*);
  s32 fn_8000D7B8(s32);
@@ -4597,18 +4599,18 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
  M2C_FIELD(record,u32*,0x68)=0;M2C_FIELD(record,u32*,0x6C)=0;M2C_FIELD(record,u32*,0x70)=0;M2C_FIELD(record,u32*,0x74)=0;
  M2C_FIELD(record,f32*,0x78)=lbl_80571CF8;
-   SwapFloatAD508((f32*)(record+0));
-  SwapFloatAD508((f32*)(record+4));
-  SwapFloatAD508((f32*)(record+8));
-  SwapFloatAD508((f32*)(record+12));
+ SwapFloatAD508((f32*)(record+0));
+ SwapFloatAD508((f32*)(record+4));
+ SwapFloatAD508((f32*)(record+8));
+ SwapFloatAD508((f32*)(record+12));
  SwapWordPtrAD508((u32*)(record+16));
  SwapWordPtrAD508((u32*)(record+20));
  SwapWordPtrAD508((u32*)(record+24));
  SwapWordPtrAD508((u32*)(record+28));
-   SwapFloatAD508((f32*)(record+32));
-  SwapFloatAD508((f32*)(record+36));
-  SwapFloatAD508((f32*)(record+40));
-  SwapFloatAD508((f32*)(record+44));
+ SwapFloatAD508((f32*)(record+32));
+ SwapFloatAD508((f32*)(record+36));
+ SwapFloatAD508((f32*)(record+40));
+ SwapFloatAD508((f32*)(record+44));
  SwapWordPtrAD508((u32*)(record+96));
  SwapWordPtrAD508((u32*)(record+100));
  if(lbl_80571CF8!=M2C_FIELD(record,f32*,0)||lbl_80571CF8!=M2C_FIELD(record,f32*,4)||lbl_80571CF8!=M2C_FIELD(record,f32*,8))M2C_FIELD(record,u32*,0x6C)|=1;
@@ -4624,6 +4626,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  M2C_FIELD(arg0,u32*,4)|=0x40000000;
  return 0;
 }
+#pragma pop
 void fn_800AA45C(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp_r0;
@@ -13226,6 +13229,7 @@ M2C_FIELD(arg0,u8*,0x48)=fn_800B0A58(table,index,16,0);
 fn_800BB284(arg0,1,fn_800B0ADC(table,index,17,lbl_80571E40),fn_800B0ADC(table,index,18,lbl_80571E40));
 return 1;
 }
+#pragma scheduling 750
 #pragma cplusplus reset
 #pragma global_optimizer reset
 #pragma pop
