@@ -11628,7 +11628,7 @@ top--; lo=lows[top]; hi=highs[top];
 #pragma global_optimizer off
 #pragma dont_inline off
 #pragma cplusplus on
-#pragma scheduling 7455
+#pragma scheduling 750
 extern "C" void fn_8001D424(void *arg0) {
 extern s32 lbl_805709A0,lbl_8056FDA0;
 M2C_UNK fn_80362950(void *); M2C_UNK fn_80362968(void *);
@@ -45720,8 +45720,8 @@ void fn_8006E780(void *arg0) {
  s32 fn_8000FC40(void);
  char *str=lbl_803E7708;
  struct { s32 x, y; f32 pts[5][4]; } s;
- f32 py,px;
- f32 bx,ax;
+ f32 px,py;
+ f32 ax,bx;
  void *o;
  void *p;
  void *ctx;
@@ -45734,8 +45734,8 @@ void fn_8006E780(void *arg0) {
  o=0;
  p=fn_8007F8AC(mgr,M2C_FIELD(M2C_FIELD(arg0,void**,0x108),s32*,0xf4));
  if(p) o=M2C_FIELD(p,void**,0xb8);
- if(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),void**,8)!=arg0) return;
- p=M2C_FIELD(arg0,void**,0x38);
+ { void *owner=M2C_FIELD(arg0,void**,0x38); if(M2C_FIELD(owner,void**,8)!=arg0) return; }
+ p=(void*)M2C_FIELD(arg0,u32*,0x38);
  { s32 x=M2C_FIELD(p,s32*,0x18)+M2C_FIELD(p,s32*,0xc)*0x14;
  s.y=M2C_FIELD(p,s32*,0x1c); s.x=x; }
  if(o) {
