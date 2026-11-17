@@ -1,15 +1,5 @@
 /* Functions from 0x8009253C to 0x800954E0, found by decomp-toolkit. */
 #include "common.h"
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline u32 Gray930F8(u32 r, u32 b, u32 g) {
- u32 green = (g * 150 + 255) >> 8;
- u32 red = r;
- u32 blue = (b * 29 + 255) >> 8;
- return red + green + blue;
-}
-#pragma pop
 extern u8 lbl_803EAAD8[];
 #pragma cplusplus on
 struct EventMachine93E54 { u8 pad[0x70]; void (EventMachine93E54::*handler)(); };
@@ -562,6 +552,7 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
         u32 t;
         u32 s;
         u32 blue;
+        u32 green;
         kr = (u32)(M2C_FIELD(arg0, f32 *, 0x18));
         kg = (u32)(M2C_FIELD(arg0, f32 *, 0x1C));
         kb = (u32)(M2C_FIELD(arg0, f32 *, 0x20));
@@ -572,8 +563,8 @@ void fn_800930F8(u8 *arg0, u32 *dst, const u32 *src, s32 n) {
             b = (c & 0xFF00) >> 8;
             g = (c >> 16) & 0xFF;
             r = c >> 24;
-            s = ((u32)g * 0x96 + 0xFF) >> 8;
-            t = (((u32)r * 0x4C + 0xFF) >> 8) + s;
+            green = ((u32)g * 0x96 + 0xFF) >> 8;
+            t = (((u32)r * 0x4C + 0xFF) >> 8) + green;
             blue = ((u32)b * 0x1D + 0xFF);
             blue = (blue & 0xFFFFFF00u)>>8;
             gray = t + blue;
