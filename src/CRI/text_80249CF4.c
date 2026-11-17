@@ -7043,7 +7043,7 @@ void fn_8024B348(const s32 *arg0, const s32 *arg1);
 #pragma opt_lifetimes off
 #pragma push
 #pragma opt_lifetimes off
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_8024B348(const s32 *arg0, const s32 *arg1) {
  s32 j; s32 inner; s32 outer; s32 stride; s32 skip; s32 extra; u32 *dest; u32 *src; s32 i;
  u32 word; u32 b;
