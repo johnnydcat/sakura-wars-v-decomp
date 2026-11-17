@@ -21,11 +21,10 @@ typedef struct Data80070C78 {
 
 extern const V3_80070C78 lbl_803C9750;
 
-typedef struct { Entry80070C78 face[7]; u8 msg[0x74]; } FaceTable80070C78;
-typedef struct { Entry80070C78 sprite[3]; u8 msg[0xDC]; } SpriteTable80070C78;
-
-static FaceTable80070C78 lbl_803E7C98 = { { { { 1 } } } };
-static SpriteTable80070C78 lbl_803E7D98 = { { { { 1 } } } };
+static Entry80070C78 lbl_803E7C98[7] = { { 1 } };
+static u8 lbl_803E7D84[0x74] = { 1 };
+static Entry80070C78 lbl_803E7D98[3] = { { 1 } };
+static u8 lbl_803E7F60[0xDC] = { 1 };
 
 static V3_80070C78 lbl_803E7EB0 = { 0, 0, (s32)0x8006FF48 };
 static V3_80070C78 lbl_803E7EBC = { 0, 0, (s32)0x8006FF74 };
@@ -35,19 +34,21 @@ static V3_80070C78 lbl_803E7EE0 = { 0, 0, (s32)0x800703E4 };
 static V3_80070C78 lbl_803E7EEC = { 0, 0, (s32)0x800704E4 };
 static V3_80070C78 lbl_803E7EF8 = { 0, 0, (s32)0x80070A14 };
 static V3_80070C78 lbl_803E7F04 = { 0, 0, (s32)0x80070A60 };
-#pragma peephole off
+#pragma peephole on
+#pragma use_lmw_stmw on
 void fn_80070C78(void) {
-    lbl_803E7C98.face[0].v = lbl_803E7EB0;
-    lbl_803E7C98.face[1].v = lbl_803E7EBC;
-    lbl_803E7C98.face[2].v = lbl_803E7EC8;
-    lbl_803E7C98.face[3].v = lbl_803E7ED4;
-    lbl_803E7C98.face[4].v = lbl_803E7EE0;
-    lbl_803E7C98.face[5].v = lbl_803E7EEC;
-    lbl_803E7C98.face[6].v = lbl_803C9750;
-    lbl_803E7D98.sprite[0].v = lbl_803E7EF8;
-    lbl_803E7D98.sprite[1].v = lbl_803E7F04;
-    lbl_803E7D98.sprite[2].v = lbl_803E7C98.face[6].v;
+    lbl_803E7C98[0].v = lbl_803E7EB0;
+    lbl_803E7C98[1].v = lbl_803E7EBC;
+    lbl_803E7C98[2].v = lbl_803E7EC8;
+    lbl_803E7C98[3].v = lbl_803E7ED4;
+    lbl_803E7C98[4].v = lbl_803E7EE0;
+    lbl_803E7C98[5].v = lbl_803E7EEC;
+    lbl_803E7C98[6].v = lbl_803C9750;
+    lbl_803E7D98[0].v = lbl_803E7EF8;
+    lbl_803E7D98[1].v = lbl_803E7F04;
+    lbl_803E7D98[2].v = lbl_803C9750;
 }
+#pragma use_lmw_stmw reset
 #pragma peephole reset
 
 #pragma force_active on
