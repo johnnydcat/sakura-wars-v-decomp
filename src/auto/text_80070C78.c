@@ -35,18 +35,28 @@ Data80070C78 lbl_803E7C98 = {
     { 0, 0, (s32)0x80070A14 },
     { 0, 0, (s32)0x80070A60 },
 };
-#pragma peephole off
 void fn_80070C78(void) {
-    lbl_803E7C98.face[0].v = lbl_803E7C98.src0;
-    lbl_803E7C98.face[1].v = lbl_803E7C98.src1;
-    lbl_803E7C98.face[2].v = lbl_803E7C98.src2;
-    lbl_803E7C98.face[3].v = lbl_803E7C98.src3;
-    lbl_803E7C98.face[4].v = lbl_803E7C98.src4;
-    lbl_803E7C98.face[5].v = lbl_803E7C98.src5;
-    lbl_803E7C98.face[6].v = lbl_803C9750;
-    lbl_803E7C98.sprite[0].v = lbl_803E7C98.src6;
-    lbl_803E7C98.sprite[1].v = lbl_803E7C98.src7;
-    lbl_803E7C98.sprite[2].v = lbl_803E7C98.face[6].v;
+    Entry80070C78 *face = lbl_803E7C98.face;
+    Entry80070C78 *sprite = lbl_803E7C98.sprite;
+    V3_80070C78 *p0 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x218);
+    V3_80070C78 *p1 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x224);
+    V3_80070C78 *p2 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x230);
+    V3_80070C78 *p3 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x23C);
+    V3_80070C78 *p4 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x248);
+    V3_80070C78 *p5 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x254);
+    V3_80070C78 *p6 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x260);
+    V3_80070C78 *p7 = (V3_80070C78 *)((u8 *)&lbl_803E7C98 + 0x26C);
+
+    face[0].v = *p0;
+    face[1].v = *p1;
+    face[2].v = *p2;
+    face[3].v = *p3;
+    face[4].v = *p4;
+    face[5].v = *p5;
+    face[6].v = lbl_803C9750;
+    sprite[0].v = *p6;
+    sprite[1].v = *p7;
+    sprite[2].v = face[6].v;
 }
 #pragma peephole reset
 #pragma peephole reset
