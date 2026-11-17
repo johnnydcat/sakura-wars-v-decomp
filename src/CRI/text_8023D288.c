@@ -4640,11 +4640,6 @@ s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2);
 #pragma cplusplus reset
 #pragma cplusplus off
 #pragma cplusplus reset
-#pragma use_lmw_stmw on
-#pragma global_optimizer off
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
-#pragma opt_propagation off
 s32 fn_8023F4B4(void *object,s32 arg1,s32 arg2){
 extern u8 lbl_804552B8[],lbl_803CD380[];extern s32 lbl_80456270[];
 M2C_UNK DCInvalidateRange(void*,u32);s32 DVDReadAsyncPrio(void*,s32,s32,s32,void(*)(void),s32);s32 DVDReadPrio(void*,s32,s32,s32,s32);void fn_8023FBA4(void);
@@ -4675,6 +4670,8 @@ sub=base;sub+=12;sub[4]=M2C_FIELD(arg0,u8*,2)=2;return M2C_FIELD(arg0,s32*,0x24)
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
@@ -8933,8 +8930,10 @@ void fn_80245DA8(void);
 #pragma cplusplus reset
 #pragma opt_propagation on
 #pragma opt_lifetimes off
-#pragma cplusplus on
-extern "C" void fn_80245DA8(void) {
+#pragma push
+#pragma cplusplus off
+#pragma opt_lifetimes on
+void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state;
  struct { s32 *p; } counts;
@@ -8952,7 +8951,7 @@ extern "C" void fn_80245DA8(void) {
  state->unk3F8=0;
  memset(&state->report,0,8);
 }
-#pragma cplusplus reset
+#pragma pop
 #pragma pop
 #pragma push
 #pragma global_optimizer on
@@ -10796,7 +10795,7 @@ void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *const volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
-    register s32 *settings;
+    s32 *settings;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
