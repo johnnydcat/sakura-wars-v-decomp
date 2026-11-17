@@ -703,15 +703,6 @@ static inline u32 SwapU32_80048E44(u32 x) {
     return ABDA_SWAP32(x);
 }
 
-static inline u32 SwapU32Ex_800564BC(u32 x) {
-    u32 hi = __rlwinm(x, 24, 16, 23);
-    u32 lo = __rlwinm(x, 8, 8, 15);
-
-    hi = __rlwimi(hi, x, 8, 24, 31);
-    lo = __rlwimi(lo, x, 24, 0, 7);
-    return hi | lo;
-}
-
 static inline u32 SwapU32Ld_8002D3C4(u32 *p) {
     return SwapU32_80048E44(*p);
 }
@@ -40611,10 +40602,11 @@ f32 sphere[12];
 Vec4_80048EF0 segment[2], point, copy, dir, dirTmp, tmp;
 f32 fn_803A1194(void *);
 void *next;
-s32 handle;
+s32 filter;
 void *self=arg0;
 void *p;
-handle=M2C_FIELD(arg1,s32*,0x30);
+{
+s32 handle=M2C_FIELD(arg1,s32*,0x30);
 if(!handle) return 0;
 sphere[0]=M2C_FIELD(self,f32*,0);
 sphere[1]=M2C_FIELD(self,f32*,4);
@@ -40630,8 +40622,8 @@ if(!fn_8035F27C(handle,arg1,sphere,arg2)) {
 if(arg3) fn_800618D8();
 return 0;
 }
+}
 if(arg3) {
-s32 filter;
 p=arg3;
 filter=fn_8035F198();
 segment[0].x=M2C_FIELD(self,f32*,0);segment[0].y=M2C_FIELD(self,f32*,4);segment[0].z=M2C_FIELD(self,f32*,8);segment[0].w=M2C_FIELD(self,f32*,12);
