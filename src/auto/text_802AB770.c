@@ -626,6 +626,10 @@ void fn_802AB7A0(s32 arg0) {
 #pragma optimization_level 2
 #pragma optimization_level 2
 #pragma optimization_level 2
+#pragma optimization_level 2
+#pragma push
+#pragma optimization_level 4
+#pragma opt_unroll_loops off
 #pragma cplusplus on
 extern "C" void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct {
@@ -635,11 +639,12 @@ extern "C" void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         s32 d;
     } Item;
     M2C_UNK __ct__Q44nw4r3snd6detail10BasicSoundFii(void *, s32, s32);
+    void *__ct__Q44nw4r3snd6detail10StrmPlayerFv(void *);
     extern u8 __vt__Q44nw4r3snd6detail9StrmSound[];
     extern const f32 lbl_80575170;
     Item *end;
     Item *p;
-    s32 n;
+    u32 n;
 
     __ct__Q44nw4r3snd6detail10BasicSoundFii(arg0, arg2, arg3);
     M2C_FIELD(arg0, void **, 0) = __vt__Q44nw4r3snd6detail9StrmSound;
@@ -660,11 +665,12 @@ extern "C" void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             p->c = 0;
             p->d = 0;
             p++;
-        } while (--n > 0);
+        } while (--n != 0);
     }
     return arg0;
 }
 #pragma cplusplus reset
+#pragma optimization_level 2
 
 #pragma push
 #pragma optimization_level 3
