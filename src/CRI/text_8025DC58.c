@@ -5409,7 +5409,7 @@ void *sub;
 void (*f)(void *); void (*g)(void *);
 s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
-ycoord=*(struct Coord*)((u8*)arg4+0x1C); x=(u32)M2C_FIELD(arg4,u32 *,0x18);
+ycoord=*(struct Coord*)((u8*)arg4+0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
 hx=(x>>31)+x; hy=(ycoord.value>>31)+ycoord.value; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
@@ -5515,14 +5515,15 @@ l = am + 1; l += bm; \
 h <<= 24; m = (m << 16) & 0xFF0000; m |= h; h = ah + 1; h += bh; h = (h >> 1) + dc[k * 4 + 2]; l = (l >> 1) + dc[k * 4 + 3]; h = clip[h]; l = clip[l]; h = (h << 8) & 0xFF00; h |= m; \
 l |= h; dst[k] = l;
 
-    blk = (u32 *)arg1;
+    blk = (u32 *)((u8 *)arg1 + 4);
     dc = M2C_FIELD(arg0, s16 **, 0x4);
     src0 = M2C_FIELD(arg0, u32 **, 0x8);
     src1 = M2C_FIELD(arg0, u32 **, 0xC);
     clip = M2C_FIELD(arg0, u8 **, 0x0);
     for (n = 0; n < 6; n++, arg2 <<= 1) {
-        dst = (u32 *)blk[n * 2 + 1];
-        pitch = blk[n * 2 + 2];
+        dst = (u32 *)blk[0];
+        pitch = blk[1];
+        blk += 2;
         if (((u32)dst & 0x1F) == 0) {
             if (arg2 >= 0) {
                 dc += 0x40;
@@ -8392,10 +8393,10 @@ finish:
 #pragma scheduling 750
 #pragma cplusplus on
 extern "C" s32 fn_80267624(void *mpv, MpvBlkPrm *prm) {
-    s32 tmp;
     s8 *scan;
     u32 current;
     s32 index;
+    s32 tmp;
     u32 next;
     s32 level;
     s32 run;
@@ -8464,7 +8465,7 @@ decoded:
     NI_ADVANCE(prm->len);
     scan = M2C_FIELD(mpv, s8 **, 0x9AC) + prm->run;
     prm->last = prm->first = *scan;
-    {s32 lv=prm->level*2+1; s32 prod=prm->qmat[prm->last]*(lv*prm->qscale); tmp=(prod>>4)-1; quant=tmp|1; if(prm->sign)quant=-quant; prm->coef[prm->last]=(quant*M2C_FIELD(mpv,s16**,0x9B4)[prm->last]+0x400)>>11;}
+    {s32 lv=prm->level*2+1; tmp=((prm->qmat[prm->last]*(lv*prm->qscale))>>4)-1; quant=tmp|1; if(prm->sign)quant=-quant; prm->coef[prm->last]=(quant*M2C_FIELD(mpv,s16**,0x9B4)[prm->last]+0x400)>>11;}
     for (;;) {
         bits = current;
         if (count) bits |= next >> (32 - count);
